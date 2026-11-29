@@ -1,6 +1,6 @@
 # Full-target research
 
-Checked on 29 November 2026. All eight original questions are open in this work. A theorem which eliminates an approach, reformulates the target, or proves a special case has its own statement. The Lean libraries build those statements. They do not postulate a solution to any of the eight.
+This proof record covers the eight original questions. All eight full statements remain open in this work. The [research queue](RESEARCH.md#active-research-order) also lists the three Rule 30 prize problems, scheduled after Nos. 1 and 2. Each reduction or special case below has its own statement and scope.
 
 | Full target | Checked progress | Remaining mathematical obligation |
 | --- | --- | --- |

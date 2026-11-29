@@ -1,6 +1,27 @@
 # Research scope and prior work
 
-The first round investigates two targets. The other six remain candidates. Status was checked against public sources on 2026-11-29. A complete conjecture and a restricted result have different acceptance criteria.
+## Active research order
+
+Updated 30 November 2026 (Asia/Shanghai). The register contains **11 targets**. The original eight retain their numbers. **No. 3 is the sole active mathematical target.** Finishing No. 3 means deciding the real same-degree density question at degree 32, the last alternative left by the checked theorem. After No. 3, complete Nos. 1 and 2, then the three Wolfram Rule 30 problems, then Nos. 4–8. Their placement in the queue does not imply a current proof or prize application.
+
+| Sequence | Stable ID | Target | Start condition |
+| --- | --- | --- | --- |
+| 1 | 3 | Real six-product polynomial coverage (MF-25) | Active |
+| 2–3 | 1, 2 | Arbitrary four-node collocation (IE-28) and the unrestricted seven-input integer ReLU multiplier | Complete No. 3 |
+| 4 | R30-1 | Starting from one black cell, does the center column ever become periodic? The quantifiers allow every positive period and every onset time. | Complete both Nos. 1 and 2 |
+| 5 | R30-2 | Starting from the same single seed, does the fraction of black cells in the first n values of the center column converge to one half? | After R30-1 |
+| 6 | R30-3 | What computational effort is required for the nth center cell? Match the model to the sponsor's formulation before formalizing a lower bound or algorithm. | After R30-2 |
+| 7–11 | 4, 5, 6, 7, 8 | Rational joint spectral radius, bounded continuous Skolem, random-sign permanent, classical OMv, and periodic flow around a cylinder | Complete all three Rule 30 problems |
+
+### Rule 30 prize and verification rules
+
+Wolfram offers **US$10,000 for each complete problem**. The public submissions dashboard showed zero entries tagged **Prize Claimed** when checked. This tag denotes committee acceptance. The first complete correct solution received by Wolfram takes priority under the rules. A proof for period two alone is a partial result on R30-1. [Prize terms](https://rule30prize.org/) · [Official submissions and award tags](https://www.wolframcloud.com/obj/rule-30-prize/Agents/submissions)
+
+Use the sponsor's Lean statements and checker for R30-1 and R30-2. For R30-3 the kit distinguishes several complexity formulations and currently routes formal submissions through the partial-result checker; the committee assesses the computation model and the claim. Existing submissions and Lean code are prior work to check before starting. Recheck the prize and pending-claim status at that time. [Official Lean kit](https://github.com/WolframInstitute/Rule30PrizeKit) · [Submission instructions](https://www.wolframcloud.com/obj/rule-30-prize/Agents/)
+
+## Original eight problem statements
+
+The entries below describe the initial literature audit on 29 November 2026. The ongoing proof record is maintained in [FRONTIERS.md](FRONTIERS.md).
 
 | Target | Full mathematical question | Prior work and current scope |
 | --- | --- | --- |
@@ -13,4 +34,4 @@ The first round investigates two targets. The other six remain candidates. Statu
 | Classical online Boolean matrix-vector multiplication | Does bounded-error online multiplication admit truly subcubic total runtime? | The sponsor lists €500 for the plain conjecture, expiring in 2028. [Sponsor](https://sites.google.com/site/dannanongkai/open) |
 | Periodic flow around a cylinder | Does the specified two-dimensional flow admit a nonconstant time-periodic solution in the stated Reynolds-number regime? | The sponsor describes a US$1,000 prize for publication of the requested result. [Sponsor's statement](https://people.cs.uchicago.edu/~ridg/prizes/strouhalprize.pdf) |
 
-Neither first-round target has a confirmed fixed cash prize. No prize or journal submission has been made. The research notes and proofs are available for independent review. AI assistance was used in deriving the results, generating code and drafting the notes.
+Neither of the original first-round targets (Nos. 1 and 2) has a confirmed fixed cash prize. No prize or journal submission has been made. AI assistance was used in deriving the results, generating code and drafting the notes.
