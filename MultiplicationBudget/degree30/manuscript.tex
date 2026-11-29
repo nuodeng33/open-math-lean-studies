@@ -4,27 +4,24 @@
 \hypersetup{hidelinks}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
-\title{Real polynomial evaluation with six nonscalar multiplications}
+\title{Real polynomial evaluation with six products\\
+and a conjecture on coefficient closure}
 \author{Research draft for author review}
 \date{30 November 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-In the straight-line model with inputs $1,X$ and free real linear
-combinations, we construct an exact six-multiplication evaluation scheme
-for each real polynomial of degree thirty. A dyadic certificate proves local
-surjectivity of a coefficient map at the target $X^{30}$. Rescaling the
-variable and the output extends the result to all real polynomials of that
-degree. An independent gate-degree certificate excludes degrees 29 and 31
-with six gates. Consequently every degree-30 polynomial has minimum cost
-six in this model. Every degree-31 polynomial requires seven products for
-exact evaluation, but is a coefficient limit of exact degree-32
-six-product outputs. A second construction evaluates every real polynomial
-of degree sixteen with at most five products, and hence every even real
-polynomial of degree thirty-two with at most six. For general real
-degree-32 polynomials with every noncubic coefficient fixed, a third
-certificate gives exact six-product programs on both tails of the cubic
-coefficient. Joint density of the three degree-32 families remains open.
+The real clause of Conjecture 5.2 of Jarlebring and Lorentzon predicts
+that 30 is the largest degree fully covered by the closure of all real
+six-product outputs. We prove that their real Zariski closure contains
+every polynomial of degree at most 32. Even the Euclidean closure
+contains every polynomial of degree at most 31. Both lower bounds
+exclude the proposed value. For exact computation, every polynomial
+of degree 30 has minimum cost six, and every
+polynomial of degree 31 has minimum cost seven. We also construct exact
+six-product programs for all even degree-32 targets and for both tails
+of each degree-32 cubic-coefficient line. The separate question of real
+Euclidean density with same-degree approximants remains open at degree 32.
 \end{abstract}
 
 \section{Statement}
@@ -36,6 +33,12 @@ and supplies a convergent approximation procedure for these weights.
 This is the scalar polynomial model for a
 size-independent matrix polynomial algorithm: substitute any square matrix
 for $X$ and its identity matrix for $1$.
+
+Two closure conventions enter the problem. In the published model the
+closure is taken over the whole six-product image, whose outputs have
+degrees at most 64. In the MF-25 catalog a degree-$r$ target must be
+approximated by outputs of degree exactly $r$. We retain these
+conventions in the statements below.
 
 \begin{theorem}
 Every $p\in\mathbb R[X]$ of degree exactly $30$ can be evaluated with six
@@ -208,6 +211,55 @@ The exact minimum of seven products for $q$ is compatible with this
 theorem because the approximants $p_s$ have degree 32. At degree 31 the
 MF-25 density condition requires approximants of degree 31.
 
+\section{The real clause of the full-output closure conjecture}
+
+Let $\mathcal C_6\subseteq\mathbb R^{65}$ be the coefficient vectors of
+all real polynomials computable with at most six products. Pad the
+vectors of lower-degree polynomials by zeros. Write $L_j$ for the
+linear subspace of polynomials of degree at most $j$ in this ambient
+space. Let $\Pi_j$ denote the real polynomials of degree exactly $j$.
+For a closure convention $\tau$, put
+\[
+  M_\tau(6)=\max\{j\in\{0,\ldots,64\}:\Pi_j\subseteq
+                \overline{\mathcal C_6}^{\,\tau}\}.
+\]
+The real clause of Conjecture 5.2 in the published version of
+\cite{JL} asserts the value 30. Section 2.2 defines the closure in
+the Zariski sense, and formulas (1.2) and (5.1) take the closure of
+the full image before testing containment.
+
+\begin{theorem}\label{thm:ambient}
+For real six-product programs,
+\[
+  L_{31}\subseteq\overline{\mathcal C_6}^{\,\mathrm{Eucl}},
+  \qquad L_{32}\subseteq\overline{\mathcal C_6}^{\,\mathrm{Zar}}.
+\]
+In particular \(M_{\mathrm{Eucl}}(6)\ge31\) and
+\(M_{\mathrm{Zar}}(6)\ge32\). The real value 30 in the published
+conjecture is false.
+\end{theorem}
+\begin{proof}
+Appending zero coefficients in degrees 33 through 64 is a continuous
+linear embedding of the coefficient space used in
+Theorem~\ref{thm:border}. All its approximating polynomials belong to
+$\mathcal C_6$. This gives the first inclusion.
+
+For the second, the circuit family with degree-20 and degree-12
+operands in its last product has a nonempty Euclidean open subset of
+$L_{32}$ in its image. For example, the coefficient cube in the proof
+of Theorem~\ref{thm:border} has nonempty
+interior in $L_{32}$. If a real polynomial in the 65 coefficients
+vanishes on $\mathcal C_6$, its restriction to $L_{32}$ therefore
+vanishes on a nonempty open subset of $\mathbb R^{33}$. Its restriction
+is identically zero. Intersecting all such zero sets gives the real
+Zariski closure and proves the second inclusion.
+\end{proof}
+
+The theorem gives lower bounds. Determining the exact maxima would
+also require upper bounds for the unrestricted closures. The complex
+clause of Conjecture 5.2 and the real same-degree decision are separate
+questions.
+
 \section{Both tails of the cubic coefficient}
 
 Set $\varepsilon=2^{-26}$ and
@@ -308,6 +360,9 @@ The command \texttt{lake build} also checks the following modules.
   \texttt{Degree31BoundaryCube}. Its application to limits in
   Theorem~\ref{thm:border} is verified in
   \texttt{MultiplicationDegree31Border}.
+  \item \texttt{Degree31AmbientClosure} checks
+  Theorem~\ref{thm:ambient} in 65 coordinates and the resulting
+  refutation for the two real closure conventions.
   \item \texttt{Degree32CubicResult} checks the sparse target cube.
   \texttt{MultiplicationCubicTail} checks the explicit threshold in
   Theorem~\ref{thm:tails}. The companion
@@ -322,6 +377,10 @@ results include Jarlebring and Lorentzon's
 \href{https://doi.org/10.1137/25M1779036}{polynomial-set model} and
 the large-degree evaluation algorithms of
 \href{https://arxiv.org/abs/2607.28286}{Ib\'a\~nez et al.}
-The same-degree real closure and the possible coverage at 32 are logically
-separate from the exact degree-30 theorem.
+\begin{thebibliography}{9}
+\bibitem{JL} E. Jarlebring and G. Lorentzon,
+\emph{The Polynomial Set Associated with a Fixed Number of Matrix-Matrix
+Multiplications}, SIAM Journal on Applied Algebra and Geometry (2026).
+\href{https://doi.org/10.1137/25M1779036}{doi:10.1137/25M1779036}.
+\end{thebibliography}
 \end{document}

@@ -2,6 +2,15 @@
 
 Lean 4 research on real polynomial evaluation, four-stage collocation and seven-input ReLU networks, with human-readable arguments and reproducible checks. The full questions and the bounds of each theorem are recorded in the research register. Historical priority has not been independently established.
 
+## Full six-product closure over the reals
+
+The real clause of Jarlebring and Lorentzon's Conjecture 5.2 predicts 30
+for the maximum taken after closing the full six-product output set. Lean
+proves a lower bound of 32 for the paper's real Zariski closure and 31
+for full-output Euclidean closure. Both bounds exclude 30. The separate
+MF-25 same-degree question below remains open.
+[Published conjecture](https://epubs.siam.org/doi/10.1137/25M1779036) · [Lean refutation](MatrixFormal/MatrixCertificates/Degree31AmbientClosure.lean)
+
 ## Exact multiplication cost at degree 30
 
 Every real polynomial of degree exactly 30 has minimum straight-line cost **six nonscalar multiplications** when real linear combinations of available registers are free. Every polynomial of degree exactly 31 has minimum cost **seven**. Lean checks the coefficient certificate, scaling argument, gate-count lower bounds, and the exclusion of dense coverage at every degree above 32. The remaining question is global six-product same-degree density at degree 32.

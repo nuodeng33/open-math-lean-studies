@@ -2,6 +2,24 @@
 
 Start with 1 and x, allow arbitrary real linear combinations, and charge one gate when two available polynomials are multiplied. For the real same-degree formulation of MF-25, the maximum **d(6) is 30 or 32**. Both bounds and the omission of 31 are checked directly from the definitions in [Lean](../MatrixFormal/MatrixCertificates/MultiplicationDichotomy.lean). The existence proof gives exact representations for every real polynomial of degree 30. The particular real degree-30 truncated Taylor polynomial constructed by Jarlebring and Lorentzon is an earlier result.
 
+## The real clause of the published closure conjecture
+
+Jarlebring and Lorentzon's Conjecture 5.2 predicts the value 30 for real
+coefficients when the closure is taken over the **full** six-product output
+set. Equations (1.2) and (5.1) put the closure before the test of a fixed
+target degree. Section 2.2 specifies Zariski closure.
+[Published paper](https://epubs.siam.org/doi/10.1137/25M1779036)
+
+In the ambient space of 65 real coefficients, the Euclidean closure of that
+output set contains every polynomial of degree at most 31. Its real Zariski
+closure contains every polynomial of degree at most 32. Consequently the
+predicted maximum of 30 is false under the stated real Zariski convention
+and also under the full-output Euclidean convention. These lower bounds
+leave the exact unrestricted maxima and the complex-coefficient clause
+undetermined. The MF-25 catalog takes the real Euclidean closure of outputs
+of the target degree only. Its six-product decision remains open.
+[Formal definitions and refutation](../MatrixFormal/MatrixCertificates/Degree31AmbientClosure.lean) · [Catalog definition](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/3de4136c98c213ce2ee322256b305e85d37c1d92/matrix-functions-and-stability/MF-25/README.md#problem-statement)
+
 ## The degree-32 decision on a common open set
 
 Write `v = (v₀,…,v₃₂)` for the coefficients in increasing degree. There is
