@@ -51,12 +51,11 @@ On Boolean inputs only the first positive margin survives.
 
 ## An explicit positive interpolation result
 
-**For every finite collection of integer vectors, there is one bias-free
+**For every finite collection of arbitrary real seven-vectors, there is one bias-free
 two-hidden-layer network with integer weights which agrees with MAX7 on all
 nonnegative real rays through those vectors.** In particular, no finite
-set of rational input evaluations can exclude an integer-weight solution
-of unrestricted width. A finite set of rational vectors lies on
-integer-generated rays by clearing a positive common denominator in each vector.
+set of real input evaluations can distinguish MAX7 from all integer-weight
+networks of unrestricted width at this depth.
 
 For an integer bound $K\ge0$, the first layer computes positive coordinate
 differences. At each coordinate let
@@ -78,9 +77,11 @@ Add these gates with signs $(-1)^{|T|}$, and add $x_0$. A gate with a
 positive penalty contributes zero. For the first maximizing coordinate
 exactly the empty subset has zero penalty. For every later maximizer the
 subsets cancel in pairs by toggling an earlier maximizer. The linear
-signals use signed ReLU pairs within the stated depth. Given a finite sample,
-choose $K$ to dominate its largest gap. Positive homogeneity then gives the
-real-ray conclusion. The network depends on $K$. The existence of one
+signals use signed ReLU pairs within the stated depth. For a finite sample of
+arbitrary real vectors, take an integer $K$ at least
+$(M(x)-x_0)/q_i(x)$ for every sample and every strictly positive deficit.
+Then any nonzero penalty sum in a gate suppresses its output. Positive
+homogeneity gives the ray conclusion. The network depends on $K$. The existence of one
 integer network for all real inputs remains open for multiplier two.
 
 ## Reproduction
@@ -89,7 +90,7 @@ The project pins Lean 4.24.0 and mathlib. With elan and Git available, run
 from this directory:
 
 ~~~sh
-lake exe cache get Mathlib.Data.Real.Basic Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Tactic.Ring
+lake exe cache get Mathlib.Data.Real.Basic Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Tactic.Ring Mathlib.Data.Real.Archimedean Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Tactic.Linarith
 lake build
 python anchor_search.py
 ~~~
@@ -99,7 +100,7 @@ features and independently searches orbit evaluations over two and three
 input levels. The Lean project checks the 79-point certificate, transfer to
 real inputs, gate-depth membership, and the interpolation statements using
 the kernel. Its principal results are Max7.RealModel.anchors_not_max_multiple,
-Max7.Bounded.network_correct, and Max7.RealModel.interpolate_rays.
+Max7.Bounded.network_correct, and Max7.RealSamples.interpolate_real_rays.
 The build prints their axiom dependencies. Max7.heavy_not_in_span checks
 the example involving a competitor of weight two.
 

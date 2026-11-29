@@ -2,6 +2,9 @@ name: Verify research results
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   exact-certificates:
     runs-on: ubuntu-24.04
@@ -40,7 +43,7 @@ jobs:
           lake build MatrixCertificates.Result
       - name: Fetch ReLU proof dependencies
         if: matrix.project == 'ReluResearch'
-        run: lake exe cache get Mathlib.Data.Real.Basic Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Tactic.Ring
+        run: lake exe cache get Mathlib.Data.Real.Basic Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Tactic.Ring Mathlib.Data.Real.Archimedean Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Tactic.Linarith
       - name: Verify two-hidden-layer results
         if: matrix.project == 'ReluResearch'
         run: lake build

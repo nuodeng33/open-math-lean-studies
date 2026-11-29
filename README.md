@@ -16,9 +16,9 @@ The Lean theorem uses the ascending nodes and actual real integrals. The proof c
 
 For a class of two-hidden-layer integer ReLU networks built from anchored comparison gates, a signed functional on 79 integer input points rules out every nonzero integer multiple of the seven-input maximum. The number of gates and their output coefficients can vary. The definition of the gate class is given in the research note.
 
-For the larger class of bias-free integer-weight networks with two hidden layers, any finite set of rational inputs can be matched exactly, together with their nonnegative rays. The network may depend on the chosen inputs. The original question asks whether one fixed network computes twice the maximum everywhere on real seven-dimensional space.
+For the larger class of bias-free integer-weight networks with two hidden layers, any finite set of real seven-vectors admits one network that matches the maximum at every chosen point. The construction is positively homogeneous, so it also matches on the nonnegative rays through those points. The network may depend on the sample. The original question asks whether one fixed network computes twice the maximum everywhere on real seven-dimensional space.
 
-[Proof and architecture definitions](ReluResearch/README.md) · [Real-input Lean theorems](ReluResearch/ReluResearch/Max7Real.lean)
+[Proof and architecture definitions](ReluResearch/README.md) · [Restricted obstruction](ReluResearch/ReluResearch/Max7Real.lean) · [Arbitrary finite real samples](ReluResearch/ReluResearch/Max7RealSamples.lean)
 
 ## Reproduce the checks
 
@@ -34,7 +34,7 @@ lake exe cache get Mathlib.Tactic Mathlib.Topology.MetricSpace.Contracting Mathl
 lake build MatrixCertificates.Result
 
 cd ../ReluResearch
-lake exe cache get Mathlib.Data.Real.Basic Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Tactic.Ring
+lake exe cache get Mathlib.Data.Real.Basic Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Tactic.Ring Mathlib.Data.Real.Archimedean Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Tactic.Linarith
 lake build
 ```
 
