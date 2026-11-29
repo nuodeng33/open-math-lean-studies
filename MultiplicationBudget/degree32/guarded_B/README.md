@@ -48,6 +48,27 @@ upper rows decreases row 19 by `t6 z` and preserves `t6`. If `t6 ≠ 0`,
 Vanishing guards require separate analysis. In particular a chart member with
 `a=0` and a seven-coordinate regular point with `t6=0` occur in the tests.
 
+## The projected prefix guard
+
+For every monic centered degree-32 polynomial, `guarded_product20_iff`
+identifies two existential statements. On the wire side there are 35 real
+weights whose output is the target and whose normalized octic and
+degree-twelve registers satisfy Δ ≠ 0. On the effective side there are 17
+real prefix coordinates satisfying Δ ≠ 0 and zero fourteen-pivot remainder.
+The backward construction produces weights in the original product20 wire
+and preserves both registers. A target with more than one representation
+can have different guard values at those representations.
+
+The theorem `closure_guardedBOutputs` identifies the coefficient-space
+closure of this guarded model with the closure of **all monic centered B
+outputs**. In a singular representation, shift the two quartic coefficients
+`s,t` by the same real number while keeping the readout fixed. The output
+varies continuously and the prefix guard is a quadratic with leading
+coefficient 2, so guarded outputs approximate the given target. This
+argument concerns Δ; the seven- and six-parameter inverses additionally
+require their own nonzero solve coefficients. The degree-32 decision still
+depends on the union of the three charts.
+
 ## Verification
 
 - [Lean](../../../MatrixFormal/MatrixCertificates/Degree32BLinear.lean)
