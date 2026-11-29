@@ -74,6 +74,39 @@ establishes that this polynomial is nonzero but does not give explicit
 coefficients for it.
 [Ambient test](../MatrixFormal/MatrixCertificates/MultiplicationFivefold.lean) · [Translation of each chart](../MatrixFormal/MatrixCertificates/MultiplicationWireTranslation.lean)
 
+### Testing a proposed open gap
+
+The three shapes have a common rule for checking a proposed gap. In
+normalized weights let \(K=O_3-gO_4\), where \(O\) is the degree-eight
+register and \(g\) is the cubic coefficient of the normalized quartic.
+Outputs on the fivefold slice with \(K=0\) in a normalized witness lie
+on a proper algebraic hypersurface. For \(K\ne0\), eliminating the five
+low readout weights gives 28 explicit polynomial numerators \(N_j\),
+with \(N_j=Kp_{j+5}\) for \(0\le j\le27\).
+[Guard theorem](../MatrixFormal/MatrixCertificates/MultiplicationFivefoldOcticGuard.lean) · [Numerator equations](../MatrixFormal/MatrixCertificates/MultiplicationFivefoldSOS.lean)
+
+Fix a center \(y\) in these 28 coefficient coordinates with \(y_{27}\ne0\)
+and a radius \(\varepsilon>0\). For each shape, a certificate consists of
+a nonzero polynomial \(h\) and finitely many polynomials \(f_i\) satisfying
+\[
+ h^2\left(\sum_{j=0}^{27}(N_j-Ky_j)^2-\varepsilon^2K^2\right)=\sum_i f_i^2.
+\]
+Lean proves that three such identities at the same center and radius imply
+\(d(6)=30\). They would exclude regular outputs throughout the ball and
+all three chart images on a nonempty relatively open subset of it. The
+certificate theorem is conditional. No triple of identities is known here.
+[Decision theorem](../MatrixFormal/MatrixCertificates/MultiplicationFivefoldSOS.lean)
+
+One proposed ball has been eliminated from consideration. Its center has
+five zero low coefficients and uses the coefficients of degrees 5 through
+32 from \((X+131/256)^{32}+(X+131/256)^{31}\). An explicit rational
+square16 circuit has the same five exact zeros and differs from the center
+by less than \(2^{-97}\) in every coefficient. Its sum of squared errors is
+less than \(2^{-160}\), so it lies strictly inside the proposed Euclidean
+ball of radius \(2^{-80}\). Its normalized weights also satisfy \(K<-9\).
+The required square16 certificate at this center and radius is therefore
+impossible. [Rational witness](../MatrixFormal/MatrixCertificates/FivefoldBallWitness.lean) · [Lean exclusion of the proposed certificate](../MatrixFormal/MatrixCertificates/FivefoldBallNoSOS.lean)
+
 ## Exact cost and limits at degree 31
 
 Fix any real polynomial \(q\) of degree exactly 31. It requires seven
