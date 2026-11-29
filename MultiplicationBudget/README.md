@@ -21,6 +21,17 @@ polynomial. The proof gives no explicit `H` or missed target. A miss at a
 target of unknown membership in `U` leaves the density question open.
 [Formal statement and proof](../MatrixFormal/MatrixCertificates/MultiplicationGenericExact.lean)
 
+## Both tails of every cubic-coefficient line
+
+Fix the 32 noncubic coefficients of a real polynomial of degree 32, including
+its nonzero leading coefficient. Every sufficiently large positive or negative
+value of the cubic coefficient then gives an exact six-product output.
+The proof verifies a 33-dimensional coefficient cube around a rational
+polynomial of the form `x³² + κ x³`. A signed input dilation gives an
+explicit sufficient threshold for each choice of the fixed coefficients.
+The bounded interval between the two tails is where a possible omission
+on that line remains to be decided. [Certificate and threshold](degree32/cubic/README.md) · [Lean proof](../MatrixFormal/MatrixCertificates/MultiplicationCubicTail.lean)
+
 ## Exact coverage for even polynomials of degree 32
 
 Every real polynomial of degree exactly 16 can be evaluated using at most

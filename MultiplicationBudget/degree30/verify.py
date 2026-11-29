@@ -23,7 +23,8 @@ def const(v,pow2):
     scaled=v*(DEN >> pow2)
     return scaled, scaled
 
-def polynomial_jets(params,col):
+def polynomial_jets(params,col,ops=OPS,degrees=(0,1,2,4,8,10,20,30)):
+    """Evaluate monic product registers and their linear readout in wire order."""
     z=(ZERO,ZERO); one=(ONE,ZERO)
     pol=[[one],[z,one]]
     def plus(a,b):return add(a[0],b[0]),add(a[1],b[1])
@@ -32,7 +33,7 @@ def polynomial_jets(params,col):
         for i,b in enumerate(term):target[i]=plus(target[i],times(c,b))
     def parameter(k):return params[k],(ONE if k==col else ZERO)
     cursor=0
-    for l,r in OPS:
+    for l,r in ops:
         factors=[]
         for t in (l,r):
             f=pol[t].copy()
@@ -44,9 +45,9 @@ def polynomial_jets(params,col):
         for i,v in enumerate(a):
             for j,u in enumerate(b):p[i+j]=plus(p[i+j],times(v,u))
         pol.append(p)
-    assert cursor==27 and [len(p)-1 for p in pol]==[0,1,2,4,8,10,20,30]
-    out=[z]*31
-    for i,p in enumerate(pol):accumulated(out,parameter(27+i),p)
+    assert tuple(len(p)-1 for p in pol)==degrees and cursor+len(pol)==len(params)
+    out=[z]*(degrees[-1]+1)
+    for i,p in enumerate(pol):accumulated(out,parameter(cursor+i),p)
     return out
 
 def invertible_mod(A,p):

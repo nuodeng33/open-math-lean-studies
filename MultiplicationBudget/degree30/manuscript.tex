@@ -20,8 +20,9 @@ with six gates. Consequently every degree-30 polynomial has minimum cost
 six in this model. A second construction evaluates every real polynomial
 of degree sixteen with at most five products, and hence every even real
 polynomial of degree thirty-two with at most six. For general real
-degree-32 targets we give an exact coverage criterion on a common dense
-open set. Whether the three circuit families cover that set remains open.
+degree-32 polynomials with every noncubic coefficient fixed, a third
+certificate gives exact six-product programs on both tails of the cubic
+coefficient. Joint density of the three degree-32 families remains open.
 \end{abstract}
 
 \section{Statement}
@@ -172,6 +173,48 @@ Finally, a degree-32 polynomial with vanishing odd coefficients has the
 form $f(X^2)$ with $\deg f=16$. One extra product computes $X^2$.
 \end{proof}
 
+\section{Both tails of the cubic coefficient}
+
+Set $\varepsilon=2^{-26}$ and
+$\kappa=-788978928213/70368744177664$. The family with successive
+product degrees $2,4,8,12,20,32$ contains the entire closed coefficient
+cube of radius $\varepsilon$ about $q_*(X)=X^{32}+\kappa X^3$ in
+$\mathbb R^{33}$. The certificate varies 33 of the 35 raw circuit
+weights. On the source cube of radius $r=3/524288$, it verifies a
+contraction factor below $0.48$, preconditioned center error at most
+$2136/2^{80}$ and preconditioner norm below $190$. In particular
+\[
+      2136/2^{80} + 190\varepsilon + 0.48r < r .
+\]
+The preconditioner is invertible. The fixed-point argument of section 3
+applies simultaneously to all 33 coefficients, including the leading one.
+
+\begin{theorem}\label{thm:tails}
+Fix real coefficients $p_i$ for $0\le i\le32$, $i\ne3$, with
+$L=p_{32}\ne0$. Set
+\[
+  A=\max\!\left(1,\max_{\substack{0\le i<32\\ i\ne3}}
+       \frac{|p_i|}{\varepsilon |L|}\right).
+\]
+For every real $b$ satisfying $|b|>|\kappa L| A^{29}$, the polynomial
+$P_b(X)=bX^3+\sum_{0\le i\le32,\,i\ne3}p_iX^i$ can be evaluated with
+at most six nonscalar products.
+\end{theorem}
+
+\begin{proof}
+Choose the real $t$ with $t^{29}=\kappa L/b$.
+Then $0<|t|<1/A$. In $q(X)=t^{32}P_b(X/t)/L$, the leading
+coefficient is one and the cubic coefficient is $\kappa$. For each
+remaining $i<32$ the absolute coefficient is
+$|p_i/L|\,|t|^{32-i}\le\varepsilon$. Hence $q$ is in the certified
+cube, and $P_b(X)=(L/t^{32})q(tX)$ has the same product bound.
+\end{proof}
+
+The threshold depends on the fixed noncubic coefficients. The theorem
+leaves open whether bounded intervals on some lines contain targets
+outside the closure of the exactly degree-32 outputs obtainable with at
+most six products.
+
 \section{A common open set for the remaining decision}
 
 Write $v=(v_0,\ldots,v_{32})$ for the coefficients in increasing degree,
@@ -221,11 +264,15 @@ axiom list consists of \texttt{propext}, \texttt{Classical.choice} and
 also checks the upper bound and the two-value conclusion directly for the
 supremum in the same-degree real closure model.
 
-The command \texttt{lake build} also checks two further modules.
+The command \texttt{lake build} also checks the following modules.
 \begin{itemize}
   \item \texttt{Degree32EvenResult} checks
   Theorem~\ref{thm:even} on the actual five-gate program. Its rank
   certificate uses 17 evaluation points and a free output scale.
+  \item \texttt{Degree32CubicResult} checks the sparse target cube.
+  \texttt{MultiplicationCubicTail} checks the explicit threshold in
+  Theorem~\ref{thm:tails}. The companion
+  \texttt{degree32/cubic/verify.py} replays the integer interval bounds.
   \item \texttt{MultiplicationGenericExact} checks
   Theorem~\ref{thm:open} for the original degree-32 coefficient space.
 \end{itemize}
