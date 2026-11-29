@@ -8,6 +8,8 @@ Every real polynomial of degree exactly 30 has minimum straight-line cost **six 
 
 [Paper draft (PDF)](MultiplicationBudget/degree30/manuscript.pdf) · [Exact degree-30 cost](MatrixFormal/MatrixCertificates/Degree30Result.lean) · [Exact degree-31 cost](MatrixFormal/MatrixCertificates/Degree31Result.lean) · [The full maximum is 30 or 32](MatrixFormal/MatrixCertificates/MultiplicationDichotomy.lean) · [Certificate and replay](MultiplicationBudget/degree30)
 
+For degree 32, Lean certifies that global density is equivalent to density of the union of three register schedules. Their final two products have degrees 16 then 32, 20 then 32, or 24 then 32. Each image contains a real open set. The theorem leaves open whether the union misses an open region. [Classification and verification](MatrixFormal/MatrixCertificates/MultiplicationClassifyResult.lean)
+
 ## A positive diagonal on a full interval of collocation grids
 
 For every real $q$ between $1/3$ and $1/2$, inclusive, consider the nodes $(q^3,q^2,q,1)$. Let $A$ be their four-stage integration matrix. Entry $(i,j)$ is the integral of the $j$-th Lagrange basis polynomial from zero to node $i$. There exists a positive real diagonal matrix $D$, depending on $q$, such that

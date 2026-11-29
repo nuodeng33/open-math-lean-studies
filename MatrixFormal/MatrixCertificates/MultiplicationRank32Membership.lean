@@ -195,11 +195,15 @@ private theorem computes_product24 (p : Fin 35 → ℝ) :
   have hc : C (p 27) ∈ W6 := by simpa using scaled (p 27) h6_0
   exact .finish (by avail32)
 
-theorem output_computes (s : Shape) (v : R33) : Computes (inputs ℝ) 6 (output s v) := by
+theorem wire_computes (s : Shape) (p : Fin 35 → ℝ) :
+    Computes (inputs ℝ) 6 (wire s (fun j=>C (p j)) X) := by
   cases s
   · exact computes_square16 _
   · exact computes_product20 _
   · exact computes_product24 _
+
+theorem output_computes (s : Shape) (v : R33) : Computes (inputs ℝ) 6 (output s v) :=
+  wire_computes s (weights v)
 
 end
 end MultiplicationBudget.Rank32

@@ -35,17 +35,21 @@ private def level (x : BPoly) : Budget := ⟨x.cap⟩
 private theorem no_overflow (s : Shape) : (wire s (fun _=>(⟨0⟩:Budget)) ⟨1⟩).n=32 := by
   cases s <;> decide +kernel
 
-theorem output_deg (s : Shape) (v : R33) : (output s v).natDegree ≤ 32 := by
-  let co (k : Fin 35) : BPoly := ⟨C (weights v k),0,by simp⟩
+theorem wire_degree (s : Shape) (p : Fin 35 → ℝ) :
+    (wire s (fun k=>C (p k)) X).natDegree ≤ 32 := by
+  let co (k : Fin 35) : BPoly := ⟨C (p k),0,by simp⟩
   let x : BPoly := ⟨X,1,by simp⟩
   have val := wire_map s BPoly.val (fun _ _=>rfl) (fun _ _=>rfl) co x
-  change (wire s co x).val = output s v at val
+  change (wire s co x).val = wire s (fun k=>C (p k)) X at val
   have e := wire_map s level (fun _ _=>rfl) (fun _ _=>rfl) co x
   have cap : (wire s co x).cap = 32 := by
     change (level (wire s co x)).n = 32
     rw [e]
     exact no_overflow s
   simpa only [val,cap] using (wire s co x).bound
+
+theorem output_deg (s : Shape) (v : R33) : (output s v).natDegree ≤ 32 :=
+  wire_degree s (weights v)
 
 theorem samples_eval (s : Shape) (v : R33) (i : Fin 33) :
     samples s v i = (output s v).eval (i.val:ℝ) := by
