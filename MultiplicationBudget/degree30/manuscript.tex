@@ -1,11 +1,12 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \title{Six multiplications suffice for every real polynomial of degree thirty}
 \author{Research draft for author review}
-\date{29 November 2026}
+\date{30 November 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -16,7 +17,11 @@ surjectivity of a coefficient map at the target $X^{30}$. Rescaling the
 variable and the output extends the result to all real polynomials of that
 degree. An independent gate-degree certificate excludes degrees 29 and 31
 with six gates. Consequently every degree-30 polynomial has minimum cost
-six in this model. Real coverage at degree 32 remains open.
+six in this model. A second construction evaluates every real polynomial
+of degree sixteen with at most five products, and hence every even real
+polynomial of degree thirty-two with at most six. For general real
+degree-32 targets we give an exact coverage criterion on a common dense
+open set. Whether the three circuit families cover that set remains open.
 \end{abstract}
 
 \section{Statement}
@@ -111,8 +116,99 @@ degrees after at most six gates by
 If any degree-30 output took at most five gates, one further product
 with the available input $X$ would give a degree-31 output.
 Conversely, any degree-31 polynomial is $Xq+p(0)$ with $\deg q=30$,
-so it has minimum cost seven. This last corollary is checked in
-\texttt{MatrixCertificates.Degree31Result}.
+so it has minimum cost seven. The Lean module \texttt{Degree31Result}
+checks this corollary.
+
+\section{Every even polynomial of degree thirty-two}
+
+\begin{theorem}\label{thm:even}
+Every real polynomial of degree exactly $16$ has a program using at most
+five nonscalar products. Every real polynomial of degree exactly $32$
+whose odd coefficients all vanish has a program using at most six.
+\end{theorem}
+
+\begin{proof}
+In the variable $y$, let $C,D$ be monic of degrees $4,6$, respectively,
+and let $B,E$ have degree at most two. Consider the monic outputs
+\[
+    G=D\{C(D+B)+E\}+256.
+\]
+Compute $y^2$ with one product. The degree-four monic polynomial $C$
+costs one further product, since $y^2(y^2+c_3y)$ supplies its two highest
+terms. Divide $D=Cq+r$, where $q$ is monic quadratic and $\deg r\le3$.
+Writing $r_3=[y^3]r$, the identity
+\[
+     D=(C+r_3 y)q+(r-r_3yq)
+\]
+computes $D$ in one more product because the parenthesized remainder has
+degree at most two. The final two products form $C(D+B)$ and multiply
+its sum with $E$ by $D$.
+
+Take
+\[
+\begin{aligned}
+C&=(y^2+2y+2)^2, & D&=(y^4-4)(y^2-2y+2),\\
+B&=0,             & E&=32(y^2+2y+2).
+\end{aligned}
+\]
+Here $CD+E=(y^8+16)(y^2+2y+2)$, so $G=y^{16}$. Vary the
+coefficients of $C,D,B,E$ in that order, omitting the two fixed leading
+coefficients and using increasing degrees in each block. For output rows
+$[y^j]G$ with $0\le j\le15$, the columns of the Jacobian are the
+corresponding coefficients of
+\[
+\begin{array}{c|c|c|c}
+y^i D^2 & y^i(2CD+E) & y^i CD & y^i D\\
+0\le i\le3 & 0\le i\le5 & 0\le i\le2 & 0\le i\le2.
+\end{array}
+\]
+At the displayed point the integer determinant is $-2^{46}$, which is
+$19$ modulo $101$. The inverse function theorem gives a neighborhood of
+$y^{16}$ in the monic degree-16 coefficient space. For any degree-16
+polynomial $f$ with leading coefficient $L$, the monic polynomials
+$t^{16}f(y/t)/L$ lie in this neighborhood for sufficiently small $t>0$.
+Reversing the input and output scalings preserves the product bound.
+Finally, a degree-32 polynomial with vanishing odd coefficients has the
+form $f(X^2)$ with $\deg f=16$. One extra product computes $X^2$.
+\end{proof}
+
+\section{A common open set for the remaining decision}
+
+Write $v=(v_0,\ldots,v_{32})$ for the coefficients in increasing degree,
+and let $S$ be the set of exact degree-32 outputs obtainable with at most
+six products. Describe each product by the degrees of the heads of its
+two operands. The first four pairs are $(1,1),(2,2),(4,4),(8,4)$.
+The last two pairs in the three families are respectively
+\[
+ ((12,4),(16,16)),\qquad ((12,8),(20,12)),\qquad ((12,12),(24,8)).
+\]
+In each family the lower-register corrections to the operands and the
+final readout carry free real weights, as specified in
+\href{https://github.com/nuodeng33/open-math-lean-studies/blob/ee3cc9328ef75e77bc062f8346457285a6b55001/MatrixFormal/MatrixCertificates/MultiplicationGenericExact.lean}{the formal chart images}.
+Write $I$ for the union of those three images.
+
+\begin{theorem}\label{thm:open}
+There is a nonzero $H\in\mathbb R[v_0,\ldots,v_{32}]$ such that, on the
+nonempty open set $U=\{v:v_{32}H(v)\ne0\}$, membership in the Euclidean
+closure of $S$ is equivalent to membership in $I$. With the same $H$,
+$d(6)=32$ holds exactly when $U\subseteq I$, and $d(6)=30$ holds exactly
+when $U\setminus I$ is nonempty. For each $v\in U\setminus I$ there is
+a positive-radius ball about $v$ disjoint from $S$.
+\end{theorem}
+
+The classification places all the remaining outputs on a proper
+algebraic hypersurface. An exact change of generators preserves the
+entire real image of each of the three families while reducing its 35
+weights to 33. For each resulting square polynomial map, algebraic
+dependence of its 33 coordinate functions and one source coordinate gives
+a polynomial relation. Away from the zeros of its leading coefficient,
+the univariate root bound keeps that source coordinate bounded over a
+convergent sequence of targets. Doing this for all source coordinates
+gives a convergent subsequence and an exact preimage of the limit.
+Taking the product of the finitely many exceptional polynomials gives
+the common open set. It is dense in the degree-32 target space.
+Theorem~\ref{thm:open} gives no explicit $H$ and does not establish
+either alternative.
 
 \section{Reproduction and scope}
 Run \texttt{python verify.py} in this directory for a standard-library
@@ -123,7 +219,17 @@ combines both directions in the straight-line program model. Its transitive
 axiom list consists of \texttt{propext}, \texttt{Classical.choice} and
 \texttt{Quot.sound}. Building \texttt{MatrixCertificates.MultiplicationDichotomy}
 also checks the upper bound and the two-value conclusion directly for the
-supremum in the same-degree real closure model. Code discovery,
+supremum in the same-degree real closure model.
+
+The command \texttt{lake build} also checks two further modules.
+\begin{itemize}
+  \item \texttt{Degree32EvenResult} checks
+  Theorem~\ref{thm:even} on the actual five-gate program. Its rank
+  certificate uses 17 evaluation points and a free output scale.
+  \item \texttt{MultiplicationGenericExact} checks
+  Theorem~\ref{thm:open} for the original degree-32 coefficient space.
+\end{itemize}
+Code discovery,
 proof development, and drafting used AI assistance; historical priority
 and journal acceptance have not been determined. The subjects of neighboring
 results include Jarlebring and Lorentzon's
