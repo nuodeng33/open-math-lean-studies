@@ -93,6 +93,27 @@ Euclidean coefficient closure as all centered B outputs. The pointwise
 equivalences require a regular witness in the target fibre. A fibre with
 only singular witnesses is covered by the closure theorem.
 
+## When approximation gives an exact real circuit
+
+Write a centered monic target as `x^32 + y30*x^30 + ... + y0`.
+`generic_exact_B` proves that there is a nonzero polynomial `h(y0,...,y30)`
+such that, whenever `h(y) ≠ 0`, the target is a limit of B outputs exactly
+when its six equations admit a real solution satisfying the four guards.
+In particular, at such a target the solution supplies an exact B circuit.
+
+The proof includes the 17 prefix coordinates and 14 readout coefficients
+in a single polynomial map. Each source coordinate satisfies a polynomial
+relation over the target coefficients. Outside the zeros of the chosen
+leading coefficients, Cauchy bounds keep preimages of a convergent target
+sequence bounded. A further polynomial relation ensures that a limit of
+regular witnesses still passes the guards there.
+
+`centered_B_dense_iff_principal_six` consequently characterizes density of
+B by exact regular solvability at every target outside the zero set of
+some nonzero polynomial. The theorem establishes existence of an exceptional
+polynomial. Its coefficients and the global real solvability decision remain
+unknown. [Lean proofs](../../../MatrixFormal/MatrixCertificates/Degree32BGeneric.lean)
+
 ## Verification
 
 - [Lean](../../../MatrixFormal/MatrixCertificates/Degree32BLinear.lean)
@@ -109,7 +130,7 @@ only singular witnesses is covered by the closure theorem.
   through both inverses, perturb every remaining residual, and exercise all
   four singular guards. These tests require only the standard library.
 - Run `python test_recover.py` and `python verify_symbolic.py` here. From
-  MatrixFormal, run `lake --no-cache build MatrixCertificates.Degree32BLinear`.
+  MatrixFormal, run `lake --no-cache build MatrixCertificates.Degree32BGeneric MatrixFormal`.
 
 The density of the degree-32 image and the existence of a real root of the
 six residuals for arbitrary targets remain open.
