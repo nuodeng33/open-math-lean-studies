@@ -21,6 +21,7 @@ import MatrixCertificates.MultiplicationDegree31Border
 import MatrixCertificates.MultiplicationMonomialRays
 import MatrixCertificates.Degree31AmbientClosure
 import MatrixCertificates.Degree32SevenCost
+import MatrixCertificates.MultiplicationFivefold
 import MatrixFormal.Frontier.JointRadius
 import MatrixFormal.Frontier.OnlineHints
 import MatrixFormal.Frontier.PeriodicFlow

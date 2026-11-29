@@ -47,6 +47,24 @@ polynomial. The proof gives no explicit `H` or missed target. A miss at a
 target of unknown membership in `U` leaves the density question open.
 [Formal statement and proof](../MatrixFormal/MatrixCertificates/MultiplicationGenericExact.lean)
 
+## Testing only targets with a fivefold root
+
+It suffices to test the targets `x⁵r(x)` for all real polynomials `r` of
+degree exactly 27. The value `d(6) = 32` holds if and only if every such
+target belongs to the closure of the three chart images in the full 33
+coefficient coordinates. The approximating circuits can vary the five low
+coefficients. A single target in this family outside the closure would
+give `d(6) = 30`.
+
+For a degree-32 target `p`, put `μ = −p₃₁/(32p₃₂)`. The real polynomial
+`p'''(x) − (x−μ)p''''(x)` has degree 29 and hence a real root `t`.
+Subtracting `p''''(t)(x−μ)⁴/24` cancels the third and fourth derivatives
+there. Subtracting the Taylor quadratic of the remainder gives a zero of
+multiplicity at least five. To transfer approximations back, each actual
+chart provides its own centroid quartic and the three quadratic readout
+terms. Their coefficients converge under this construction.
+[Lean equivalence](../MatrixFormal/MatrixCertificates/MultiplicationFivefold.lean)
+
 ## Exact cost and limits at degree 31
 
 Fix any real polynomial \(q\) of degree exactly 31. It requires seven
