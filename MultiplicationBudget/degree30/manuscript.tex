@@ -304,6 +304,16 @@ most six products.
 
 \section{A common open set for the remaining decision}
 
+Every real polynomial $p$ of degree 32 admits a seven-product program.
+Write $p=X^2q+\ell$, with $\deg q=30$ and $\deg\ell\le1$. The six-product
+construction for $q$ retains $X^2$. In general its first product of two
+affine inputs can be recovered from $1,X,X^2$, so $X^2$ itself may be
+used as the first gate. Multiplying $q$ by this register and adding
+$\ell$ finishes the program. Consequently $d(6)=30$ holds exactly when
+some nonempty open set of degree-32 targets has minimum cost seven
+at every point. The open set is needed since $d(6)$ is defined using
+coefficient closure.
+
 Write $v=(v_0,\ldots,v_{32})$ for the coefficients in increasing degree,
 and let $S$ be the set of exact degree-32 outputs obtainable with at most
 six products. Describe each product by the degrees of the heads of its
@@ -369,6 +379,8 @@ The command \texttt{lake build} also checks the following modules.
   \texttt{degree32/cubic/verify.py} replays the integer interval bounds.
   \item \texttt{MultiplicationGenericExact} checks
   Theorem~\ref{thm:open} for the original degree-32 coefficient space.
+  \texttt{Degree32SevenCost} checks the seven-product upper bound and
+  the open-set criterion for its optimality.
 \end{itemize}
 Code discovery,
 proof development, and drafting used AI assistance; historical priority

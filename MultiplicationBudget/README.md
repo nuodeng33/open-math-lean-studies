@@ -22,6 +22,14 @@ of the target degree only. Its six-product decision remains open.
 
 ## The degree-32 decision on a common open set
 
+Every real polynomial of degree exactly 32 can be evaluated using **at most
+seven** products. Write it as \(X^2q+\ell\) with \(\deg q=30\) and \(\ell\)
+affine. The six-product computation of \(q\) can start with the register
+\(X^2\), which is then available for the seventh product. In particular,
+\(d(6)=30\) is equivalent to existence of a nonempty open region of real
+degree-32 targets whose minimum cost is exactly seven.
+[Upper bound and open-set equivalence](../MatrixFormal/MatrixCertificates/Degree32SevenCost.lean)
+
 Write `v = (v₀,…,v₃₂)` for the coefficients in increasing degree. There is
 a nonzero real polynomial `H` in these 33 variables such that the same
 nonempty set `U = {v | v₃₂ ≠ 0 and H(v) ≠ 0}` has both properties below.

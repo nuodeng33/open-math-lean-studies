@@ -13,6 +13,30 @@ Updated 30 November 2026 (Asia/Shanghai). The register contains **11 targets**. 
 | 6 | R30-3 | What computational effort is required for the nth center cell? Match the model to the sponsor's formulation before formalizing a lower bound or algorithm. | After R30-2 |
 | 7–11 | 4, 5, 6, 7, 8 | Rational joint spectral radius, bounded continuous Skolem, random-sign permanent, classical OMv, and periodic flow around a cylinder | Complete all three Rule 30 problems |
 
+### Publishing the six-product result
+
+The GitHub draft gives a refutation of the real clause of Jarlebring and
+Lorentzon's Conjecture 5.2 for the closure of all outputs. It leaves the
+MF-25 same-degree decision open. The public version includes the LaTeX source,
+PDF and Lean theorem. A reviewer can enter `MatrixFormal` and run
+`lake build MatrixCertificates.Degree31AmbientClosure` with the pinned
+toolchain. [Draft](MultiplicationBudget/degree30/manuscript.pdf) · [LaTeX source](MultiplicationBudget/degree30/manuscript.tex) · [Formal theorem](MatrixFormal/MatrixCertificates/Degree31AmbientClosure.lean)
+
+For an arXiv preprint, the submitting author should review the proofs, set
+the byline and supply the LaTeX source, title, abstract, subject category
+and license through a registered account. Endorsement can be required for
+a new author or category. The manuscript has no external figure files.
+[arXiv submission instructions](https://info.arxiv.org/help/submit/index.html) · [Endorsement](https://info.arxiv.org/help/endorsement.html)
+
+For a SIAM journal submission, the human authors must be able to defend
+the work. SIAM requires disclosure of AI use in the acknowledgements or
+declarations and a statement accepting responsibility for the content.
+The current draft retains a byline for author review. [SIAM editorial policy](https://epubs.siam.org/artificial-intelligence)
+
+As of 30 November 2026, the primary sources reviewed for this particular
+conjecture identify no fixed cash award or claim procedure. The Rule 30
+awards below apply to different statements. [Published conjecture](https://epubs.siam.org/doi/10.1137/25M1779036) · [MF-25 catalog entry](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/3de4136c98c213ce2ee322256b305e85d37c1d92/matrix-functions-and-stability/MF-25/README.md)
+
 ### Rule 30 prize and verification rules
 
 Wolfram offers **US$10,000 for each complete problem**. The public submissions dashboard showed zero entries tagged **Prize Claimed** when checked. This tag denotes committee acceptance. The first complete correct solution received by Wolfram takes priority under the rules. A proof for period two alone is a partial result on R30-1. [Prize terms](https://rule30prize.org/) · [Official submissions and award tags](https://www.wolframcloud.com/obj/rule-30-prize/Agents/submissions)
