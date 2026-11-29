@@ -10,6 +10,9 @@ import MatrixCertificates.MultiplicationRank32Open
 import MatrixCertificates.MultiplicationHighStrip
 import MatrixCertificates.MultiplicationClassifyResult
 import MatrixCertificates.MultiplicationHole
+import MatrixCertificates.Degree32BLinear
+import MatrixCertificates.MultiplicationUniversalQuery
+import MatrixCertificates.MultiplicationOddFiber
 import MatrixFormal.Frontier.JointRadius
 import MatrixFormal.Frontier.OnlineHints
 import MatrixFormal.Frontier.PeriodicFlow

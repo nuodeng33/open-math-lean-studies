@@ -16,6 +16,7 @@ jobs:
       - run: python3 SkolemResearch/skolem.py --demo
       - run: python3 MultiplicationBudget/degree30/verify.py
       - run: python3 MultiplicationBudget/sample_check.py
+      - run: python3 MultiplicationBudget/degree32/query_checks/test_universal_query.py
   lean:
     runs-on: ubuntu-24.04
     strategy:
