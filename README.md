@@ -40,4 +40,4 @@ lake build
 
 On machines with limited RAM, build the eight row modules sequentially before building the matrix theorem, as in the [continuous integration job](.github/workflows/verify.yml). The headline proofs report their transitive axioms; the reports contain only standard Lean/Mathlib axioms. The matrix manuscript is a research draft. AI assistance was used for the derivations, formal proofs, code, and exposition.
 
-[Candidate register, sources and prize status](RESEARCH.md)
+[Research on all eight targets and verification boundaries](FRONTIERS.md) · [Original candidate register, sources and prize status](RESEARCH.md)

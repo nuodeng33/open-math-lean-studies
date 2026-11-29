@@ -227,6 +227,10 @@ private theorem maxHom : Hom realMax := by
       simpa only [mul_max_of_nonneg _ _ ht] using ih (max a (x i))
   exact aux indices (x 0)
 
+/-- Scaling the seven inputs by the same nonnegative scalar scales their maximum. -/
+theorem realMax_posHom (x : Row) (t : ℝ) (ht : 0 ≤ t) :
+    realMax (fun i => t * x i) = t * realMax x := maxHom x t ht
+
 /-- One network also matches the whole nonnegative real ray through each sample. -/
 theorem interpolate_real_rays (xs : List Row) :
     ∃ f : Map7, TwoHidden f ∧ ∀ x ∈ xs, ∀ t : ℝ, 0 ≤ t →

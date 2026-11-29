@@ -1,2 +1,9 @@
 import MatrixFormal.Bridge
 import MatrixCertificates.Result
+import MatrixCertificates.FullFourPencil
+import MatrixCertificates.MultiplicationDegree
+import MatrixFormal.Frontier.JointRadius
+import MatrixFormal.Frontier.OnlineHints
+import MatrixFormal.Frontier.PeriodicFlow
+import MatrixFormal.Frontier.PermanentTarget
+import MatrixFormal.Frontier.SkolemConvex

@@ -2,3 +2,5 @@ import ReluResearch.Max7
 import ReluResearch.Max7Bounded
 import ReluResearch.Max7Real
 import ReluResearch.Max7RealSamples
+import ReluResearch.AffineTarget
+import ReluResearch.FullCyclicSymmetry
