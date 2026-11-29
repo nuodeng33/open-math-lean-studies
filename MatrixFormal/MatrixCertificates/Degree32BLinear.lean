@@ -1,5 +1,5 @@
 import MatrixCertificates.MultiplicationOcticSection
-import MatrixCertificates.MultiplicationRank32Model
+import MatrixCertificates.MultiplicationRank32Coefficients
 
 /-! Exact linear algebra used in the seven-coordinate inverse of the centered
 product20 chart. Polynomial coefficients remain real throughout. -/
@@ -1075,6 +1075,1085 @@ theorem closure_guardedBOutputs : closure guardedBOutputs = closure centeredBOut
     apply image_closure_subset_closure_image cont
     exact ⟨0,approachable u v w s t,rfl⟩
 
+/-! ### Changes to the octic constant and the two low degree-twelve weights -/
+
+structure BPoint where
+  u : ℝ
+  v : ℝ
+  w : ℝ
+  s : ℝ
+  t : ℝ
+  b₀ : ℝ
+  b₁ : ℝ
+  b₂ : ℝ
+  b₄ : ℝ
+  d₈ : ℝ
+  d₆ : ℝ
+  d₅ : ℝ
+  d₄ : ℝ
+  d₃ : ℝ
+  d₂ : ℝ
+  d₁ : ℝ
+  d₀ : ℝ
+
+namespace BPoint
+def c (x : BPoint) := oct x.u x.v x.w + low x.b₀ x.b₁ x.b₂ x.b₄
+def d (x : BPoint) := twelve x.u x.v x.w x.s x.t x.d₈ x.d₆ x.d₅ x.d₄ x.d₃ x.d₂ x.d₁ x.d₀
+def rem (x : BPoint) (p : ℝ[X]) := (peel (bBasis x.c x.d) (p-x.c*x.d^2)).2
+def coeffA (x : BPoint) (p : ℝ[X]) := (p-x.c*x.d^2).coeff 28
+def delta (x : BPoint) := prefixDelta x.u x.v x.w x.s x.t
+def q (x : BPoint) := x.d₈-x.b₄-x.u*x.s
+def quartic (x : BPoint) := X^4+C x.s*X^2+C x.t*X+C x.q
+def e (x : BPoint) := x.d-x.c*x.quartic
+def lambda (x : BPoint) := x.e.coeff 3+(x.s-x.u)*x.e.coeff 5+(x.t-x.v)*x.e.coeff 6
+
+theorem topPair (x : BPoint) : Top x.c 8 0 ∧ Top x.d 12 0 := normal_top ..
+
+private theorem dtable (x : BPoint) :
+    x.d.coeff 12=1 ∧ x.d.coeff 11=0 ∧ x.d.coeff 10=x.u+x.s ∧ x.d.coeff 9=x.v+x.t := by
+  simp only [d,twelve,low,coeff_add,coeff_C_mul,coeff_X_pow,coeff_X,coeff_C]; norm_num
+
+private theorem ctable (x : BPoint) :
+    x.c.coeff 8=1 ∧ x.c.coeff 7=0 ∧ x.c.coeff 6=x.u ∧ x.c.coeff 5=x.v := by
+  simp only [c,oct,low,coeff_add,coeff_C_mul,coeff_X_pow,coeff_X,coeff_C]; norm_num
+
+private theorem eform (x : BPoint) :
+    x.e = C (x.d₆-x.b₂-x.b₄*x.s-x.v*x.t-x.u*x.q)*X^6 +
+    C (x.d₅-x.b₁-x.w*x.s-x.b₄*x.t-x.v*x.q)*X^5+C (x.d₄-x.b₀-x.b₂*x.s-x.w*x.t-x.b₄*x.q)*X^4+
+    C (x.d₃-x.b₁*x.s-x.b₂*x.t-x.w*x.q)*X^3+C (x.d₂-x.b₀*x.s-x.b₁*x.t-x.b₂*x.q)*X^2+
+    C (x.d₁-x.b₀*x.t-x.b₁*x.q)*X+C (x.d₀-x.b₀*x.q) := by
+  simp only [e,d,c,quartic,q,oct,low,twelve,map_sub,map_add,map_mul]; ring
+
+theorem eDegree (x : BPoint) : x.e.natDegree ≤ 6 := by rw [eform]; compute_degree!
+
+theorem eSix (x : BPoint) : x.e.coeff 6=tSix x.u x.v x.s x.t x.b₂ x.b₄ x.d₈ x.d₆ := by
+  rw [eform]; simp only [coeff_add,coeff_C_mul,coeff_X_pow,coeff_X,coeff_C,tSix,q]; norm_num
+
+theorem eFive (x : BPoint) : x.e.coeff 5=x.d₅-x.b₁-x.w*x.s-x.b₄*x.t-x.v*x.q := by
+  rw [eform]; simp only [coeff_add,coeff_C_mul,coeff_X_pow,coeff_X,coeff_C]; norm_num
+
+theorem eThree (x : BPoint) : x.e.coeff 3=x.d₃-x.b₁*x.s-x.b₂*x.t-x.w*x.q := by
+  rw [eform]; simp only [coeff_add,coeff_C_mul,coeff_X_pow,coeff_X]; norm_num
+
+end BPoint
+
+private theorem peel_add_snd (fs : List ℝ[X]) (p q : ℝ[X]) :
+    (peel fs (p+q)).2=(peel fs p).2+(peel fs q).2 := by
+  induction fs generalizing p q with
+  | nil => rfl
+  | cons f fs ih =>
+    simp only [peel,coeff_add,add_smul]
+    rw [show p+q-(p.coeff f.natDegree • f+q.coeff f.natDegree • f) =
+      (p-p.coeff f.natDegree • f)+(q-q.coeff f.natDegree • f) by abel,ih]
+
+private theorem peel_sub_snd (fs : List ℝ[X]) (p q : ℝ[X]) :
+    (peel fs (p-q)).2=(peel fs p).2-(peel fs q).2 := by
+  have eq := peel_add_snd fs (p-q) q
+  rw [sub_add_cancel] at eq
+  rw [eq]; abel
+
+private theorem peel_preserve (fs : List ℝ[X]) (p : ℝ[X]) (j N : ℕ) (bound : p.natDegree ≤ N)
+    (protect : ∀ f ∈ fs, N < f.natDegree ∨ f.coeff j=0) : (peel fs p).2.coeff j=p.coeff j := by
+  induction fs generalizing p with
+  | nil => rfl
+  | cons f fs ih =>
+    have cond := protect _ (List.mem_cons_self ..)
+    have next := fun g hg => protect g (List.mem_cons_of_mem f hg)
+    by_cases hf : N < f.natDegree
+    · simp only [peel,coeff_eq_zero_of_natDegree_lt (bound.trans_lt hf),zero_smul,sub_zero,ih p bound next]
+    · have bnd : (p-p.coeff f.natDegree • f).natDegree ≤ N :=
+        (natDegree_sub_le ..).trans (max_le bound ((natDegree_smul_le _ _).trans (le_of_not_gt hf)))
+      simp only [peel,ih _ bnd next,coeff_sub,coeff_smul,cond.resolve_left hf,smul_zero,sub_zero]
+
+private def pivDegrees : List ℕ := [28,24,22,21,20,16,14,13,12,8,4,2,1,0]
+
+private theorem basis_degree_list (x : BPoint) (P : ℕ → Prop) :
+    (∀ f ∈ bBasis x.c x.d, P f.natDegree) ↔ ∀ i ∈ pivDegrees, P i := by
+  obtain ⟨ch,dh⟩ := x.topPair
+  norm_num [bBasis,pivDegrees,List.forall_mem_cons,natDegree_mul,ch.monic.ne_zero,dh.monic.ne_zero,ch.deg,dh.deg]
+
+private theorem fixed_rem (x y : BPoint) (p : ℝ[X]) : (peel (bBasis y.c y.d) (x.rem p)).2=x.rem p := by
+  have ch := x.topPair.1
+  have dh := x.topPair.2
+  have piv := peel_pivots _ (p-x.c*x.d^2) (bBasis_echelon _ _ ch.monic dh.monic ch.deg dh.deg)
+  have hx := (basis_degree_list x (fun j => (x.rem p).coeff j=0)).mp piv
+  have hy := (basis_degree_list y (fun j => (x.rem p).coeff j=0)).mpr hx
+  have zeroList (fs : List ℝ[X]) (f : ℝ[X]) (hz : ∀ g ∈ fs, f.coeff g.natDegree=0) :
+      (peel fs f).2=f := by
+    induction fs with
+    | nil => rfl
+    | cons g fs ih => simp only [peel,hz g (by simp),zero_smul,sub_zero,ih (fun v hv => hz v (by simp [hv]))]
+  exact zeroList _ _ hy
+
+private theorem zero_readout (x : BPoint) {U V R : ℝ[X]}
+    (hU : U ∈ W5 x.c) (hV : V ∈ W5 x.c) (hR : R ∈ W5 x.c) :
+    (peel (bBasis x.c x.d) (x.d*(x.c*U+V)+R)).2=0 := by
+  obtain ⟨w,hw,eq⟩ := fourteen hU hV hR (d:=x.d) (by rfl)
+  have e : x.d*(x.c*U+V)+R=linearPart (bBasis x.c x.d) w := by linear_combination eq
+  have ⟨c,d⟩ := x.topPair
+  exact (peel_zero_iff _ _ (bBasis_echelon _ _ c.monic d.monic c.deg d.deg)).mpr ⟨w,hw,e⟩
+
+/-- Extract the original highest pivot and three low-degree linear forms.
+The residual may be arbitrary; this is an exact decomposition for every target. -/
+private theorem decompose (x : BPoint) (p : ℝ[X]) :
+    ∃ h₀ h₁ h₂ h₄ v₀ v₁ v₂ v₄ : ℝ, ∃ R ∈ W5 x.c,
+    p=x.c*x.d^2 + x.d*(C (x.coeffA p)*x.c^2+x.c*low h₀ h₁ h₂ h₄+low v₀ v₁ v₂ v₄)+R+x.rem p := by
+  let fs := bBasis x.c x.d
+  let z := peel fs (p-x.c*x.d^2)
+  let ws := z.1
+  have hz : ws.length=14 := peel_length ..
+  have id := peel_identity fs (p-x.c*x.d^2)
+  change p-x.c*x.d^2 = linearPart fs ws + x.rem p at id
+  have ha : ws.head? = some (x.coeffA p) := by
+    obtain ⟨ch,dh⟩ := x.topPair
+    simp [ws,z,fs,bBasis,peel, BPoint.coeffA, natDegree_mul,ch.monic.ne_zero,dh.monic.ne_zero,ch.deg,dh.deg]
+  clear_value ws
+  rcases ws with _ | ⟨a,ws⟩ <;> simp at hz
+  simp at ha; subst a
+  rcases ws with _ | ⟨h₄,ws⟩ <;> simp at hz
+  rcases ws with _ | ⟨h₂,ws⟩ <;> simp at hz
+  rcases ws with _ | ⟨h₁,ws⟩ <;> simp at hz
+  rcases ws with _ | ⟨h₀,ws⟩ <;> simp at hz
+  rcases ws with _ | ⟨v₄,ws⟩ <;> simp at hz
+  rcases ws with _ | ⟨v₂,ws⟩ <;> simp at hz
+  rcases ws with _ | ⟨v₁,ws⟩ <;> simp at hz
+  rcases ws with _ | ⟨v₀,ws⟩ <;> simp at hz
+  rcases ws with _ | ⟨rc,ws⟩ <;> simp at hz
+  rcases ws with _ | ⟨r₄,ws⟩ <;> simp at hz
+  rcases ws with _ | ⟨r₂,ws⟩ <;> simp at hz
+  rcases ws with _ | ⟨r₁,ws⟩ <;> simp at hz
+  rcases ws with _ | ⟨r₀,ws⟩ <;> simp at hz
+  subst ws
+  have ⟨one,xx,x2,x4,hc⟩ := inW5 x.c
+  refine ⟨h₀,h₁,h₂,h₄,v₀,v₁,v₂,v₄,C rc*x.c+low r₀ r₁ r₂ r₄,
+    (W5 x.c).add_mem (scaled _ hc) (lowMem one xx x2 x4 r₀ r₁ r₂ r₄),?_⟩
+  simp only [fs,bBasis,linearPart,smul_eq_C_mul] at id
+  simp only [low]; linear_combination id
+
+private theorem member5 {c g r : ℝ[X]} (hc : c ∈ W5 g) (hr : r ∈ W5 c) : r ∈ W5 g := by
+  obtain ⟨a,b,e,f,k,rfl⟩ := repr5 hr
+  have ⟨one,xx,x2,x4,_⟩ := inW5 g
+  exact (W5 g).add_mem (lowMem one xx x2 x4 a b e f) (scaled _ hc)
+
+private theorem change_middle (x y : BPoint) (p U : ℝ[X]) (b : ℝ)
+    (cy : y.c=x.c+C b) (dy : y.d=x.d+U) (hU : U ∈ W5 y.c) (du : U.natDegree ≤ 2) :
+    ∃ L : ℝ[X], L.natDegree≤14 ∧ y.rem p = x.rem p -
+      (peel (bBasis y.c y.d) (C b*x.d*x.e+C (x.coeffA p)*U*x.c^2+L)).2 := by
+  obtain ⟨h₀,h₁,h₂,h₄,v₀,v₁,v₂,v₄,R,hR,rep⟩ := decompose x p
+  let H := low h₀ h₁ h₂ h₄
+  let V := low v₀ v₁ v₂ v₄
+  let G := C (x.coeffA p)*x.c+H-C b*x.quartic
+  let L := U*(x.c*H+V-C b*x.c*x.quartic)-y.c*U^2
+  have ⟨one,xx,x2,x4,cg⟩ := inW5 y.c
+  have xc : x.c ∈ W5 y.c := by rw [show x.c=y.c-C b by rw [cy]; abel]; exact (W5 _).sub_mem cg (scalarMem _ one)
+  have xq : x.quartic ∈ W5 y.c := by
+    unfold BPoint.quartic
+    exact (W5 _).add_mem ((W5 _).add_mem ((W5 _).add_mem x4 (scaled _ x2)) (scaled _ xx)) (scalarMem _ one)
+  have hg : G ∈ W5 y.c := (W5 _).sub_mem ((W5 _).add_mem (scaled _ xc) (lowMem one xx x2 x4 h₀ h₁ h₂ h₄)) (scaled _ xq)
+  have hu' : G-C 2*U ∈ W5 y.c := (W5 _).sub_mem hg (scaled 2 hU)
+  have hv' : V-C b*G ∈ W5 y.c := (W5 _).sub_mem (lowMem one xx x2 x4 v₀ v₁ v₂ v₄) (scaled _ hg)
+  have hid : p-y.c*y.d^2 =
+      (y.d*(y.c*(G-C 2*U)+(V-C b*G))+R)+x.rem p-
+      (C b*x.d*x.e+C (x.coeffA p)*U*x.c^2+L) := by
+    change p=x.c*x.d^2+x.d*(C (x.coeffA p)*x.c^2+x.c*H+V)+R+x.rem p at rep
+    conv_lhs => rw [rep]
+    simp only [L,G,BPoint.e,cy,dy,map_ofNat]; ring
+  have dc := x.topPair.1.deg
+  have dc' := y.topPair.1.deg
+  have vdeg : V.natDegree≤4 := by dsimp [V,low]; compute_degree!
+  have hdeg : H.natDegree≤4 := by dsimp [H,low]; compute_degree!
+  have qdeg : x.quartic.natDegree≤4 := by unfold BPoint.quartic; compute_degree!
+  refine ⟨L,?_,?_⟩
+  · dsimp only [L]; compute_degree <;> omega
+  · unfold BPoint.rem
+    rw [hid,peel_sub_snd,peel_add_snd,zero_readout y hu' hv' (member5 xc hR),zero_add,fixed_rem]; rfl
+
+private theorem convolution_tables (x : BPoint) :
+    (x.d*x.e).coeff 18=x.e.coeff 6 ∧ (x.d*x.e).coeff 17=x.e.coeff 5 ∧
+    (x.d*x.e).coeff 15=x.e.coeff 3+(x.u+x.s)*x.e.coeff 5+(x.v+x.t)*x.e.coeff 6 ∧
+    (x.c^2).coeff 16=1 ∧ (x.c^2).coeff 15=0 ∧ (x.c^2).coeff 14=2*x.u ∧ (x.c^2).coeff 13=2*x.v := by
+  obtain ⟨d12,d11,d10,d9⟩ := x.dtable
+  obtain ⟨c8,c7,c6,c5⟩ := x.ctable
+  have dz (i : ℕ) (hi : 12 < i) : x.d.coeff i=0 := coeff_eq_zero_of_natDegree_lt (x.topPair.2.deg.trans_lt hi)
+  have cz (i : ℕ) (hi : 8 < i) : x.c.coeff i=0 := coeff_eq_zero_of_natDegree_lt (x.topPair.1.deg.trans_lt hi)
+  have ez (i : ℕ) (hi : 6 < i) : x.e.coeff i=0 := coeff_eq_zero_of_natDegree_lt (x.eDegree.trans_lt hi)
+  norm_num [sq,coeff_mul,Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk,Finset.sum_range_succ,
+    d12,d11,d10,d9,c8,c7,c6,c5,dz,cz,ez] <;> ring <;> simp
+
+/-- With input degree at most 18, only the degree-16 pivot can affect a lower
+row among 15,17,18. Its predecessor coefficient vanishes by centering. -/
+private theorem middle_unchanged (x : BPoint) (P : ℝ[X]) (deg : P.natDegree≤18)
+    (j : ℕ) (hj : j=15 ∨ j=17 ∨ j=18) :
+    (peel (bBasis x.c x.d) P).2.coeff j=P.coeff j := by
+  obtain ⟨c,d⟩ := x.topPair
+  apply peel_preserve _ _ _ _ deg
+  have d11 := x.dtable.2.1
+  rcases hj with rfl|rfl|rfl <;> simp only [bBasis,List.forall_mem_cons]
+  all_goals repeat' apply And.intro
+  all_goals first
+    | (solve | left; norm_num [natDegree_mul,c.monic.ne_zero,d.monic.ne_zero,c.deg,d.deg])
+    | (solve | right; apply coeff_eq_zero_of_natDegree_lt; norm_num [natDegree_mul,c.monic.ne_zero,d.monic.ne_zero,c.deg,d.deg])
+    | right; simpa only [show (15:ℕ)=11+4 by decide,coeff_mul_X_pow] using d11
+    | simp
+
+private theorem bounded_high (x : BPoint) (P : ℝ[X]) (N : ℕ) (hp : P.natDegree≤N) (i : ℕ) (hi : N < i) :
+    (peel (bBasis x.c x.d) P).2.coeff i=0 := by
+  rw [peel_preserve _ _ _ N hp (fun f _ => by
+    by_cases h : N < f.natDegree
+    · exact Or.inl h
+    · exact Or.inr (coeff_eq_zero_of_natDegree_lt ((le_of_not_gt h).trans_lt hi)))]
+  exact coeff_eq_zero_of_natDegree_lt (hp.trans_lt hi)
+
+def BPoint.middle (x : BPoint) (b e₂ e₁ : ℝ) : BPoint :=
+  {x with b₀:=x.b₀+b,d₂:=x.d₂+e₂,d₁:=x.d₁+e₁}
+
+theorem middle_rows (x : BPoint) (p : ℝ[X]) (b e₂ e₁ : ℝ) :
+    let y := x.middle b e₂ e₁
+    let a := x.coeffA p
+    let t₆ := x.e.coeff 6
+    let t₅ := x.e.coeff 5
+    let t₃ := x.e.coeff 3
+    (∀ j : ℕ, 18 < j → (y.rem p).coeff j=(x.rem p).coeff j) ∧
+    (y.rem p).coeff 18=(x.rem p).coeff 18-(t₆*b+a*e₂) ∧
+    (y.rem p).coeff 17=(x.rem p).coeff 17-(t₅*b+a*e₁) ∧
+    (y.rem p).coeff 15=(x.rem p).coeff 15-
+      ((t₃+(x.u+x.s)*t₅+(x.v+x.t)*t₆)*b+2*a*(x.v*e₂+x.u*e₁)) := by
+  let y := x.middle b e₂ e₁
+  let U : ℝ[X] := C e₂*X^2+C e₁*X
+  have cy : y.c=x.c+C b := by dsimp only [y,BPoint.middle,BPoint.c,low]; rw [map_add]; abel
+  have dy : y.d=x.d+U := by dsimp only [y,BPoint.middle,BPoint.d,twelve,low,U]; simp only [map_add]; ring
+  have du : U.natDegree≤2 := by dsimp [U]; compute_degree!
+  obtain ⟨one,xx,x2,_,_⟩ := inW5 y.c
+  have um : U ∈ W5 y.c := (W5 _).add_mem (scaled _ x2) (scaled _ xx)
+  obtain ⟨L,hl,rep⟩ := change_middle x y p U b cy dy um du
+  let T := C b*x.d*x.e+C (x.coeffA p)*U*x.c^2
+  have ddeg := x.topPair.2.deg
+  have cdeg := x.topPair.1.deg
+  have edeg := x.eDegree
+  have cap : T.natDegree≤18 := by dsimp only [T]; compute_degree <;> omega
+  have cap' : (T+L).natDegree≤18 := (natDegree_add_le ..).trans (max_le cap (by omega))
+  change y.rem p=x.rem p-(peel (bBasis y.c y.d) (T+L)).2 at rep
+  have mid (j : ℕ) (hj : j=15 ∨ j=17 ∨ j=18) :
+      (y.rem p).coeff j=(x.rem p).coeff j-T.coeff j := by
+    rw [rep,coeff_sub,middle_unchanged y _ cap' j hj,coeff_add,
+      coeff_eq_zero_of_natDegree_lt (hl.trans_lt (by rcases hj with rfl|rfl|rfl <;> decide)),add_zero]
+  obtain ⟨v18,v17,v15,c16,c15,c14,c13⟩ := convolution_tables x
+  have M : T = C b*(x.d*x.e)+C (x.coeffA p)*(C e₂*(x.c^2*X^2)+C e₁*(x.c^2*X)) := by
+    dsimp only [T,U]; ring
+  dsimp only
+  change (∀ j : ℕ, 18 < j → (y.rem p).coeff j=(x.rem p).coeff j) ∧ _
+  refine ⟨fun j h => by rw [rep,coeff_sub,bounded_high y _ 18 cap' j h,sub_zero],?_,?_,?_⟩
+  all_goals change (y.rem p).coeff _ = _
+  · rw [mid 18 (by simp),M]
+    norm_num [coeff_add,coeff_C_mul,coeff_mul_X_pow',coeff_mul_X,v18,c16,
+      coeff_eq_zero_of_natDegree_lt (show (x.c^2).natDegree<17 by rw [natDegree_pow,cdeg]; decide)] <;> ring
+  · rw [mid 17 (by simp),M]
+    norm_num [coeff_add,coeff_C_mul,coeff_mul_X_pow',coeff_mul_X,v17,c16,c15] <;> ring
+  · rw [mid 15 (by simp),M]
+    norm_num [coeff_add,coeff_C_mul,coeff_mul_X_pow',coeff_mul_X,v15,c14,c13] <;> ring
+
+/-! ### Changing the degree-twelve constant -/
+
+private def divSquare (x : BPoint) : ℝ[X] :=
+  low (2*x.b₄+x.u^2-x.d₈-(x.u-x.s)*(x.u+x.s)) (x.v-x.t) (x.u-x.s) 1
+
+/-- After monic division of C² by D, its eleventh coefficient is Δ. -/
+private theorem square_residue (x : BPoint) :
+    (x.c^2-x.d*divSquare x).natDegree≤11 ∧
+    (x.c^2-x.d*divSquare x).coeff 11=x.delta := by
+  have dc := x.topPair.1.deg
+  have dd := x.topPair.2.deg
+  obtain ⟨d12,d11,d10,d9⟩ := x.dtable
+  obtain ⟨c8,c7,c6,c5⟩ := x.ctable
+  obtain ⟨_,_,_,c16,c15,c14,c13⟩ := convolution_tables x
+  have cz (i : ℕ) (hi : 8 < i) : x.c.coeff i=0 := coeff_eq_zero_of_natDegree_lt (dc.trans_lt hi)
+  have dz (i : ℕ) (hi : 12 < i) : x.d.coeff i=0 := coeff_eq_zero_of_natDegree_lt (dd.trans_lt hi)
+  have c4 : x.c.coeff 4=x.b₄ := by simp only [BPoint.c,oct,low,coeff_add,coeff_C_mul,coeff_X_pow,coeff_X,coeff_C]; norm_num
+  have c3 : x.c.coeff 3=x.w := by simp only [BPoint.c,oct,low,coeff_add,coeff_C_mul,coeff_X_pow,coeff_X,coeff_C]; norm_num
+  have d8 : x.d.coeff 8=x.d₈ := by simp only [BPoint.d,twelve,low,coeff_add,coeff_C_mul,coeff_X_pow,coeff_X,coeff_C]; norm_num
+  have d7 : x.d.coeff 7=x.w+x.u*x.t+x.v*x.s := by simp only [BPoint.d,twelve,low,coeff_add,coeff_C_mul,coeff_X_pow,coeff_X,coeff_C]; norm_num
+  have pair : (x.c^2).coeff 12=2*x.b₄+x.u^2 ∧ (x.c^2).coeff 11=2*x.w+2*x.u*x.v := by
+    norm_num [sq,coeff_mul,Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk,Finset.sum_range_succ,cz,c8,c7,c6,c5,c4,c3] <;> ring <;> simp
+  have J : x.d*divSquare x = C (2*x.b₄+x.u^2-x.d₈-(x.u-x.s)*(x.u+x.s))*x.d +
+      C (x.v-x.t)*(x.d*X)+C (x.u-x.s)*(x.d*X^2)+x.d*X^4 := by
+    simp only [divSquare,low,map_one]; ring
+  have cap : (x.c^2-x.d*divSquare x).natDegree≤16 := by
+    have jj : (divSquare x).natDegree≤4 := by unfold divSquare low; compute_degree!
+    compute_degree <;> omega
+  constructor
+  · apply natDegree_le_iff_coeff_eq_zero.mpr
+    intro i hi
+    by_cases h : 16 < i
+    · exact coeff_eq_zero_of_natDegree_lt (cap.trans_lt h)
+    · have le : i≤16 := le_of_not_gt h
+      interval_cases i <;> rw [J] <;> simp only [coeff_sub,coeff_add,coeff_C_mul,coeff_mul_X_pow',coeff_mul_X] <;>
+        norm_num [coeff_sub,coeff_add,coeff_C_mul,coeff_mul_X_pow',coeff_mul_X,
+          c16,c15,c14,c13,pair.1,dz,d12,d11,d10,d9,d8] <;> ring
+  · rw [J]
+    simp only [coeff_sub,coeff_add,coeff_C_mul,coeff_mul_X_pow',coeff_mul_X]
+    norm_num [coeff_sub,coeff_add,coeff_C_mul,coeff_mul_X_pow',coeff_mul_X,pair.2,d11,d10,d9,d7,BPoint.delta,prefixDelta]
+    ring
+
+private theorem quartic_residue (x : BPoint) (a b c e : ℝ) :
+    (x.c*low a b c e-C e*x.d).natDegree≤10 := by
+  have dc := x.topPair.1.deg
+  have dd := x.topPair.2.deg
+  have q : (low a b c e).natDegree≤4 := by unfold low; compute_degree!
+  have bound : (x.c*low a b c e-C e*x.d).natDegree≤12 := by compute_degree <;> omega
+  have exp : x.c*low a b c e = C a*x.c+C b*(x.c*X)+C c*(x.c*X^2)+C e*(x.c*X^4) := by
+    unfold low; ring
+  have cz (i : ℕ) (hi : 8 < i) : x.c.coeff i=0 := coeff_eq_zero_of_natDegree_lt (dc.trans_lt hi)
+  obtain ⟨c8,c7,_,_⟩ := x.ctable
+  obtain ⟨d12,d11,_,_⟩ := x.dtable
+  apply natDegree_le_iff_coeff_eq_zero.mpr
+  intro i hi
+  by_cases h : 12 < i
+  · exact coeff_eq_zero_of_natDegree_lt (bound.trans_lt h)
+  · have j : i≤12 := le_of_not_gt h
+    interval_cases i <;> rw [exp] <;> norm_num [coeff_sub,coeff_add,coeff_C_mul,coeff_mul_X_pow',coeff_mul_X,cz,c8,c7,d12,d11]
+
+def BPoint.shiftConstant (x : BPoint) (h : ℝ) : BPoint := {x with d₀:=x.d₀+h}
+
+theorem constant_rows (x : BPoint) (p : ℝ[X]) (h : ℝ) :
+    let y := x.shiftConstant h
+    (∀ j : ℕ, 11 < j → (y.rem p).coeff j=(x.rem p).coeff j) ∧
+    (y.rem p).coeff 11=(x.rem p).coeff 11-x.coeffA p*x.delta*h := by
+  let y := x.shiftConstant h
+  have cy : y.c=x.c := rfl
+  have dy : y.d=x.d+C h := by dsimp only [y,BPoint.shiftConstant,BPoint.d,twelve,low]; simp only [map_add]; abel
+  obtain ⟨h₀,h₁,h₂,h₄,v₀,v₁,v₂,v₄,R,hR,rep⟩ := decompose x p
+  let H := low h₀ h₁ h₂ h₄
+  let V := low v₀ v₁ v₂ v₄
+  let a := x.coeffA p
+  let J := divSquare y
+  let K := y.c^2-y.d*J
+  let L := C h*(y.c*H-C h₄*y.d + V) - y.c*(C h)^2
+  have ⟨one,xx,x2,x4,cg⟩ := inW5 y.c
+  have jm : J ∈ W5 y.c := lowMem one xx x2 x4 _ _ _ _
+  have hu : C a*y.c+H-C (2*h) ∈ W5 y.c := (W5 _).sub_mem ((W5 _).add_mem (scaled _ cg)
+    (lowMem one xx x2 x4 h₀ h₁ h₂ h₄)) (scalarMem _ one)
+  have hv : V-C (a*h)*J-C (h*h₄) ∈ W5 y.c := (W5 _).sub_mem ((W5 _).sub_mem
+    (lowMem one xx x2 x4 v₀ v₁ v₂ v₄) (scaled _ jm)) (scalarMem _ one)
+  let S := y.d*(y.c*(C a*y.c+H-C (2*h))+(V-C (a*h)*J-C (h*h₄)))+R
+  have hid : p-y.c*y.d^2 = S+x.rem p-(C (a*h)*K+L) := by
+    change p=x.c*x.d^2+x.d*(C a*x.c^2+x.c*H+V)+R+x.rem p at rep
+    conv_lhs => rw [rep]
+    simp only [S,K,L,cy,dy,map_mul,map_ofNat]; ring
+  have eq : y.rem p=x.rem p-(peel (bBasis y.c y.d) (C (a*h)*K+L)).2 := by
+    unfold BPoint.rem
+    rw [hid,peel_sub_snd,peel_add_snd,zero_readout y hu hv hR,zero_add,fixed_rem]; rfl
+  have kbound : K.natDegree≤11 := (square_residue y).1
+  have tbound : (y.c*H-C h₄*y.d).natDegree≤10 := quartic_residue y h₀ h₁ h₂ h₄
+  have vbound : V.natDegree≤4 := by dsimp only [V,low]; compute_degree!
+  have dc := y.topPair.1.deg
+  have lbound : L.natDegree≤10 := by
+    have cap := (natDegree_add_le (y.c*H-C h₄*y.d) V).trans (max_le tbound (vbound.trans (by decide : 4≤10)))
+    exact (natDegree_sub_le ..).trans (max_le ((natDegree_C_mul_le _ _).trans cap)
+      (by compute_degree <;> omega))
+  have total : (C (a*h)*K+L).natDegree≤11 := (natDegree_add_le ..).trans
+    (max_le ((natDegree_C_mul_le _ _).trans kbound) (lbound.trans (by decide)))
+  dsimp only
+  change (∀ j : ℕ, 11 < j → (y.rem p).coeff j=(x.rem p).coeff j) ∧ _
+  refine ⟨fun j hi => by rw [eq,coeff_sub,bounded_high y _ 11 total j hi,sub_zero],?_⟩
+  have fix : ∀ f ∈ bBasis y.c y.d, 11 < f.natDegree ∨ f.coeff 11=0 := by
+    have degrees := (basis_degree_list y (fun j=>11 < j ∨ j < 11)).mpr (by decide)
+    intro f hf; rcases degrees f hf with gt|lt
+    · exact Or.inl gt
+    · exact Or.inr (coeff_eq_zero_of_natDegree_lt lt)
+  change (y.rem p).coeff 11=_
+  rw [eq,coeff_sub,peel_preserve _ _ 11 11 total fix,coeff_add,
+    coeff_eq_zero_of_natDegree_lt (lbound.trans_lt (by decide : 10<11)),add_zero,coeff_C_mul]
+  change _ - a*h*K.coeff 11 = _
+  rw [show K.coeff 11=y.delta from (square_residue y).2]
+  change _-a*h*x.delta = _-a*x.delta*h
+  ring
+
+/-! ### Recovery of the six upper rows -/
+
+theorem upper_heads (x : BPoint) (p : ℝ[X]) :
+    (x.rem p).coeff 30=p.coeff 30-(3*x.u+2*x.s) ∧
+    (x.rem p).coeff 29=p.coeff 29-(3*x.v+2*x.t) ∧
+    (x.rem p).coeff 27=p.coeff 27-(3*x.w+4*(x.u*(x.v+x.t)+x.v*(x.u+x.s))-4*x.u*x.v+2*(x.u+x.s)*(x.v+x.t)) := by
+  obtain ⟨ch,dh⟩ := x.topPair
+  obtain ⟨c8,c7,c6,c5⟩ := x.ctable
+  obtain ⟨d12,d11,d10,d9⟩ := x.dtable
+  have d7 : x.d.coeff 7=x.w+x.u*x.t+x.v*x.s := by simp only [BPoint.d,twelve,low,coeff_add,coeff_C_mul,coeff_X_pow,coeff_X,coeff_C]; norm_num
+  have c3 : x.c.coeff 3=x.w := by simp only [BPoint.c,oct,low,coeff_add,coeff_C_mul,coeff_X_pow,coeff_X,coeff_C]; norm_num
+  have cz (i : ℕ) (hi : 8 < i) : x.c.coeff i=0 := coeff_eq_zero_of_natDegree_lt (ch.deg.trans_lt hi)
+  have dz (i : ℕ) (hi : 12 < i) : x.d.coeff i=0 := coeff_eq_zero_of_natDegree_lt (dh.deg.trans_lt hi)
+  have d2z (i : ℕ) (hi : 24 < i) : (x.d^2).coeff i=0 := coeff_eq_zero_of_natDegree_lt (by rw [natDegree_pow,dh.deg]; omega)
+  have values : (x.d^2).coeff 24=1 ∧ (x.d^2).coeff 23=0 ∧ (x.d^2).coeff 22=2*(x.u+x.s) ∧
+      (x.d^2).coeff 21=2*(x.v+x.t) ∧ (x.d^2).coeff 19=2*(x.w+x.u*x.t+x.v*x.s)+2*(x.u+x.s)*(x.v+x.t) := by
+    norm_num [sq,coeff_mul,Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk,Finset.sum_range_succ,
+      dz,d12,d11,d10,d9,d7] <;> ring <;> simp
+  obtain ⟨dc24,dc23,dc22,dc21,dc19⟩ := values
+  have main (j : ℕ) (hj : j=27 ∨ j=29 ∨ j=30) : (x.rem p).coeff j=p.coeff j-(x.c*x.d^2).coeff j := by
+    have tot := dh.mul (ch.mul ch)
+    have hnext : (x.d*(x.c*x.c)).coeff 27=0 := by
+      have eq := tot.next
+      rw [nextCoeff_of_natDegree_pos (by have := tot.deg; omega),tot.deg] at eq
+      simpa using eq
+    unfold BPoint.rem
+    rw [peel_preserve _ _ _ _ le_rfl _,coeff_sub]
+    intro f hf; right
+    have mem : ∀ f ∈ bBasis x.c x.d, f.coeff j=0 := by
+      rcases hj with rfl|rfl|rfl <;> simp only [bBasis,List.forall_mem_cons]
+      all_goals repeat' apply And.intro
+      all_goals first | exact hnext | (solve | apply coeff_eq_zero_of_natDegree_lt; norm_num [natDegree_mul,ch.monic.ne_zero,dh.monic.ne_zero,ch.deg,dh.deg]) | simp
+    exact mem _ hf
+  rw [main 30 (by simp),main 29 (by simp),main 27 (by simp)]
+  rw [show (x.c*x.d^2).coeff 30 = 3*x.u+2*x.s by
+        rw [coeff_mul,Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
+        norm_num [Finset.sum_range_succ,cz,d2z,c8,c7,c6,dc24,dc23,dc22]; ring,
+      show (x.c*x.d^2).coeff 29 = 3*x.v+2*x.t by
+        rw [coeff_mul,Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
+        norm_num [Finset.sum_range_succ,cz,d2z,c8,c7,c6,c5,dc24,dc23,dc22,dc21]; ring]
+  simp only [true_and,sub_right_inj]
+  rw [coeff_mul,Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
+  norm_num [Finset.sum_range_succ,cz,d2z,c8,c7,c6,c5,c3,dc24,dc23,dc22,dc21,dc19]; ring
+
+/-- Increment d6, d5, or d3 by z. Its highest changed nonpivot row has
+coefficient shift 2z; all rows above it stay fixed. -/
+private theorem upper_step (x y : BPoint) (p : ℝ[X]) (k : ℕ) (hk : k=6 ∨ k=5 ∨ k=3) (z : ℝ)
+    (cy : y.c=x.c) (dy : y.d=x.d+C z*X^k) :
+    (∀ j : ℕ, 20+k < j → (y.rem p).coeff j=(x.rem p).coeff j) ∧
+    (y.rem p).coeff (20+k)=(x.rem p).coeff (20+k)-2*z := by
+  obtain ⟨h₀,h₁,h₂,h₄,v₀,v₁,v₂,v₄,R,hR,rep⟩ := decompose x p
+  let a := x.coeffA p
+  let H := low h₀ h₁ h₂ h₄
+  let V := low v₀ v₁ v₂ v₄
+  let F := C a*x.c^2 + x.c*H + V
+  let U : ℝ[X] := C z*X^k
+  let L := x.c*U^2+U*F
+  let M := C (2*z)*((x.c*x.d)*X^k)+L
+  have ⟨one,xx,x2,x4,cg⟩ := inW5 y.c
+  rw [← cy] at hR
+  have hu : C a*y.c+H ∈ W5 y.c := (W5 _).add_mem (scaled _ cg) (lowMem one xx x2 x4 h₀ h₁ h₂ h₄)
+  have hv : V ∈ W5 y.c := lowMem one xx x2 x4 v₀ v₁ v₂ v₄
+  have eq : y.rem p=x.rem p-(peel (bBasis y.c y.d) M).2 := by
+    have hid : p-y.c*y.d^2 = (y.d*(y.c*(C a*y.c+H)+V)+R)+x.rem p-M := by
+      change p=x.c*x.d^2+x.d*F+R+x.rem p at rep
+      conv_lhs => rw [rep]
+      simp only [M,L,U,F,cy,dy,map_mul,map_ofNat]; ring
+    change (peel (bBasis y.c y.d) (p-y.c*y.d^2)).2=_
+    rw [hid,peel_sub_snd,peel_add_snd,zero_readout y hu hv hR,zero_add,fixed_rem]
+  obtain ⟨ch,dh⟩ := x.topPair
+  have dc := ch.deg
+  have dd := dh.deg
+  have dF : F.natDegree≤16 := by
+    have hh : H.natDegree≤4 := by dsimp only [H,low]; compute_degree!
+    have vv : V.natDegree≤4 := by dsimp only [V,low]; compute_degree!
+    dsimp only [F]; compute_degree <;> omega
+  have dU : U.natDegree≤k := (natDegree_C_mul_le ..).trans (by simp)
+  have dL : L.natDegree<20+k := by
+    dsimp only [L]; compute_degree <;> rcases hk with rfl|rfl|rfl <;> omega
+  have dM : M.natDegree≤20+k := by
+    dsimp only [M]; compute_degree <;> omega
+  have lead : (x.c*x.d).coeff 20=1 := by
+    have top := ch.mul dh
+    rw [← show (x.c*x.d).natDegree=20 from top.deg,coeff_natDegree,top.monic.leadingCoeff]
+  have prevent := (basis_degree_list y (fun i=>20+k < i ∨ i < 20+k)).mpr (by rcases hk with rfl|rfl|rfl <;> decide)
+  refine ⟨fun j hi => by rw [eq,coeff_sub,bounded_high y _ _ dM j hi,sub_zero],?_⟩
+  rw [eq,coeff_sub,peel_preserve _ _ _ _ dM (fun f hf => (prevent f hf).imp id coeff_eq_zero_of_natDegree_lt)]
+  dsimp only [M]
+  rw [coeff_add,coeff_C_mul,coeff_mul_X_pow,coeff_eq_zero_of_natDegree_lt dL,lead,mul_one,add_zero]
+
+/-! ### The six-coordinate real inverse -/
+
+structure SixCoordinates where
+  u : ℝ
+  v : ℝ
+  b₄ : ℝ
+  b₂ : ℝ
+  d₈ : ℝ
+  d₄ : ℝ
+
+def BPoint.free (x : BPoint) : SixCoordinates := ⟨x.u,x.v,x.b₄,x.b₂,x.d₈,x.d₄⟩
+
+def startPoint (p : ℝ[X]) (f : SixCoordinates) : BPoint :=
+  let d10 := (p.coeff 30-f.u)/2
+  let d9 := (p.coeff 29-f.v)/2
+  let w := (p.coeff 27-4*(f.u*d9+f.v*d10)+4*f.u*f.v-2*d10*d9)/3
+  ⟨f.u,f.v,w,d10-f.u,d9-f.v,0,0,f.b₂,f.b₄,f.d₈,0,0,f.d₄,0,0,0,0⟩
+
+def BPoint.add6 (x : BPoint) (z : ℝ) := {x with d₆:=x.d₆+z}
+def BPoint.add5 (x : BPoint) (z : ℝ) := {x with d₅:=x.d₅+z}
+def BPoint.add3 (x : BPoint) (z : ℝ) := {x with d₃:=x.d₃+z}
+def BPoint.addC1 (x : BPoint) (z : ℝ) :=
+  {x with b₁:=x.b₁+z,d₅:=x.d₅-z/2,d₃:=x.d₃-x.s*z/2}
+
+def StepAt (x y : BPoint) (p : ℝ[X]) (n : ℕ) (response : ℝ) : Prop :=
+  (∀ j : ℕ, n < j → (y.rem p).coeff j=(x.rem p).coeff j) ∧
+    (y.rem p).coeff n=(x.rem p).coeff n-response
+
+theorem step6 (x : BPoint) (p : ℝ[X]) (z : ℝ) : StepAt x (x.add6 z) p 26 (2*z) := by
+  apply upper_step x (x.add6 z) p 6 (Or.inl rfl) z rfl
+  simp only [BPoint.d,BPoint.add6,twelve,map_add]; ring
+
+theorem step5 (x : BPoint) (p : ℝ[X]) (z : ℝ) : StepAt x (x.add5 z) p 25 (2*z) := by
+  apply upper_step x (x.add5 z) p 5 (Or.inr (Or.inl rfl)) z rfl
+  simp only [BPoint.d,BPoint.add5,twelve,map_add]; ring
+
+theorem step3 (x : BPoint) (p : ℝ[X]) (z : ℝ) : StepAt x (x.add3 z) p 23 (2*z) := by
+  apply upper_step x (x.add3 z) p 3 (Or.inr (Or.inr rfl)) z rfl
+  simp only [BPoint.d,BPoint.add3,twelve,map_add]; ring
+
+theorem stepC (x : BPoint) (p : ℝ[X]) (z : ℝ) : StepAt x (x.addC1 z) p 19 (z*x.e.coeff 6) := by
+  have shift := c1_shift p x.u x.v x.w x.s x.t x.b₀ x.b₁ x.b₂ x.b₄ x.d₈ x.d₆ x.d₅ x.d₄ x.d₃ x.d₂ x.d₁ x.d₀ z
+  constructor
+  · intro j hj; simpa only [if_neg (by omega : j≠19),sub_zero] using shift j hj.le
+  · rw [x.eSix]; exact (by simpa only [if_true] using shift 19 le_rfl)
+
+def solveUpper (p : ℝ[X]) (f : SixCoordinates) : BPoint :=
+  let x := startPoint p f
+  let y := x.add6 ((x.rem p).coeff 26/2)
+  let z := y.add5 ((y.rem p).coeff 25/2)
+  z.add3 ((z.rem p).coeff 23/2)
+
+def solve19 (p : ℝ[X]) (x : BPoint) : BPoint := x.addC1 ((x.rem p).coeff 19/x.e.coeff 6)
+
+def solveMiddle (p : ℝ[X]) (x : BPoint) : BPoint :=
+  let r := x.rem p
+  let b := (r.coeff 15-2*x.v*r.coeff 18-2*x.u*r.coeff 17)/x.lambda
+  x.middle b ((r.coeff 18-x.e.coeff 6*b)/x.coeffA p) ((r.coeff 17-x.e.coeff 5*b)/x.coeffA p)
+
+def solve11 (p : ℝ[X]) (x : BPoint) : BPoint :=
+  x.shiftConstant ((x.rem p).coeff 11/(x.coeffA p*x.delta))
+
+def sixPoint (p : ℝ[X]) (f : SixCoordinates) : BPoint :=
+  solve11 p (solveMiddle p (solve19 p (solveUpper p f)))
+
+def sixRows : List ℕ := [10,9,7,6,5,3]
+
+def StrongAt (x : BPoint) (p : ℝ[X]) : Prop :=
+  x.delta≠0 ∧ x.e.coeff 6≠0 ∧ x.lambda≠0 ∧ x.coeffA p≠0
+
+/-- All four guards used by the explicit inverse, along with the six final
+coefficient equations. There are six real coordinates in f. -/
+def SixAccepts (p : ℝ[X]) (f : SixCoordinates) : Prop :=
+  let a := solveUpper p f
+  let b := solve19 p a
+  let c := solveMiddle p b
+  a.e.coeff 6≠0 ∧ b.lambda≠0 ∧ b.coeffA p≠0 ∧ c.delta≠0 ∧ c.coeffA p≠0 ∧
+    ∀ j ∈ sixRows, ((solve11 p c).rem p).coeff j=0
+
+def Clear (x : BPoint) (p : ℝ[X]) (rows : List ℕ) : Prop := ∀ i ∈ rows, (x.rem p).coeff i=0
+
+theorem StepAt.clear {x y : BPoint} {p : ℝ[X]} {n : ℕ} {z : ℝ} {rows : List ℕ}
+    (step : StepAt x y p n z) (hi : ∀ i∈rows, n < i) :
+    Clear y p rows ↔ Clear x p rows := by
+  constructor <;> intro hz i mem
+  · rw [← step.1 i (hi i mem)]; exact hz i mem
+  · rw [step.1 i (hi i mem)]; exact hz i mem
+
+theorem StepAt.insert {x y : BPoint} {p : ℝ[X]} {n : ℕ} {z : ℝ} {rows : List ℕ}
+    (step : StepAt x y p n z) (hi : ∀ i∈rows, n < i)
+    (hz : z=(x.rem p).coeff n) (h : Clear x p rows) : Clear y p (n::rows) := by
+  intro i hi'
+  rcases List.mem_cons.mp hi' with rfl|tail
+  · rw [step.2,hz,sub_self]
+  · exact (step.clear hi).mpr h i tail
+
+theorem solveUpper_clear (p : ℝ[X]) (f : SixCoordinates) :
+    Clear (solveUpper p f) p [23,25,26,27,29,30] := by
+  let x := startPoint p f
+  let y := x.add6 ((x.rem p).coeff 26/2)
+  let z := y.add5 ((y.rem p).coeff 25/2)
+  have base : Clear x p [27,29,30] := by
+    obtain ⟨h30,h29,h27⟩ := upper_heads x p
+    simp [Clear,List.forall_mem_cons,h27,h29,h30]
+    dsimp [x,startPoint]; split_ands <;> ring
+  have h6 : Clear y p [26,27,29,30] := (step6 x p _).insert (by decide) (by ring) base
+  have h5 : Clear z p [25,26,27,29,30] := (step5 y p _).insert (by decide) (by ring) h6
+  exact (step3 z p _).insert (by decide) (by ring) h5
+
+theorem solve19_clear (p : ℝ[X]) (x : BPoint) (t : x.e.coeff 6≠0)
+    (h : Clear x p [23,25,26,27,29,30]) :
+    Clear (solve19 p x) p [19,23,25,26,27,29,30] :=
+  (stepC x p _).insert (by decide) (div_mul_cancel₀ _ t) h
+
+theorem lambda_formula (x : BPoint) :
+    x.lambda=x.e.coeff 3+(x.u+x.s-2*x.u)*x.e.coeff 5+(x.v+x.t-2*x.v)*x.e.coeff 6 := by
+  unfold BPoint.lambda; ring
+
+theorem solveMiddle_clear (p : ℝ[X]) (x : BPoint) (hl : x.lambda≠0) (ha : x.coeffA p≠0)
+    (h : Clear x p [19,23,25,26,27,29,30]) :
+    Clear (solveMiddle p x) p [15,17,18,19,23,25,26,27,29,30] := by
+  let r := x.rem p
+  let b := (r.coeff 15-2*x.v*r.coeff 18-2*x.u*r.coeff 17)/x.lambda
+  let e₂ := (r.coeff 18-x.e.coeff 6*b)/x.coeffA p
+  let e₁ := (r.coeff 17-x.e.coeff 5*b)/x.coeffA p
+  have ⟨hi,h18,h17,h15⟩ := middle_rows x p b e₂ e₁
+  have ⟨a,b',c⟩ := (affine_rows_iff (x.coeffA p) (x.e.coeff 6) (x.e.coeff 5) (x.e.coeff 3)
+    (x.u+x.s) (x.v+x.t) x.u x.v b e₂ e₁ (r.coeff 18) (r.coeff 17) (r.coeff 15) ha
+    (lambda_formula x ▸ hl)).mpr ⟨by rw [← lambda_formula],rfl,rfl⟩
+  change Clear (x.middle b e₂ e₁) p _
+  intro i mem
+  simp only [List.mem_cons] at mem
+  rcases mem with rfl|rfl|rfl|tail
+  · exact h15.trans (sub_eq_zero.mpr c)
+  · exact h17.trans (sub_eq_zero.mpr b')
+  · exact h18.trans (sub_eq_zero.mpr a)
+  · rw [hi i (by rcases tail with rfl|rfl|rfl|rfl|rfl|rfl|rfl|hh <;> first | decide | contradiction)]
+    exact h i (by simpa only [List.mem_cons] using tail)
+
+theorem solve11_clear (p : ℝ[X]) (x : BPoint) (hd : x.delta≠0) (ha : x.coeffA p≠0)
+    (h : Clear x p [15,17,18,19,23,25,26,27,29,30]) :
+    Clear (solve11 p x) p [11,15,17,18,19,23,25,26,27,29,30] := by
+  have ⟨hi,he⟩ := constant_rows x p ((x.rem p).coeff 11/(x.coeffA p*x.delta))
+  apply (show StepAt x (solve11 p x) p 11 _ from ⟨hi,he⟩).insert (by decide) _ h
+  exact mul_div_cancel₀ _ (mul_ne_zero ha hd)
+
+theorem accepted_rem (p : ℝ[X]) (hp : p.natDegree≤32) (hm : p.coeff 32=1) (hc : p.coeff 31=0)
+    (f : SixCoordinates) (h : SixAccepts p f) : (sixPoint p f).rem p=0 := by
+  obtain ⟨ht,hl,ha,hd,ha',six⟩ := h
+  have main := solve11_clear p _ hd ha' (solveMiddle_clear p _ hl ha (solve19_clear p _ ht (solveUpper_clear p f)))
+  let x := sixPoint p f
+  apply (zero_iff_seventeen p hp hm hc x.u x.v x.w x.s x.t x.b₀ x.b₁ x.b₂ x.b₄ x.d₈ x.d₆ x.d₅ x.d₄ x.d₃ x.d₂ x.d₁ x.d₀).mpr
+  intro i mem
+  change (x.rem p).coeff i=0
+  change Clear x p [11,15,17,18,19,23,25,26,27,29,30] at main
+  change Clear x p sixRows at six
+  have cover : ∀ j ∈ solvedRows ++ sevenRows,
+      j ∈ [11,15,17,18,19,23,25,26,27,29,30] ∨ j ∈ sixRows := by decide
+  rcases cover i mem with yes|yes
+  · exact main _ yes
+  · exact six _ yes
+
+/-! ### Reconstruction of every regular witness -/
+
+@[ext] theorem BPoint.ext_all {x y : BPoint} (u:x.u=y.u) (v:x.v=y.v) (w:x.w=y.w)
+    (s:x.s=y.s) (t:x.t=y.t) (b₀:x.b₀=y.b₀) (b₁:x.b₁=y.b₁) (b₂:x.b₂=y.b₂) (b₄:x.b₄=y.b₄)
+    (d₈:x.d₈=y.d₈) (d₆:x.d₆=y.d₆) (d₅:x.d₅=y.d₅) (d₄:x.d₄=y.d₄) (d₃:x.d₃=y.d₃)
+    (d₂:x.d₂=y.d₂) (d₁:x.d₁=y.d₁) (d₀:x.d₀=y.d₀) : x=y := by cases x; cases y; simp_all
+
+theorem upper_rebuild (x : BPoint) (p : ℝ[X]) (b0:x.b₀=0) (b1:x.b₁=0)
+    (d2:x.d₂=0) (d1:x.d₁=0) (d0:x.d₀=0) (h : Clear x p [23,25,26,27,29,30]) :
+    solveUpper p x.free=x := by
+  let a := {x with d₆:=0,d₅:=0,d₃:=0}
+  let b := a.add6 x.d₆
+  let c := b.add5 x.d₅
+  have eq : c.add3 x.d₃=x := by apply BPoint.ext_all <;> simp [a,b,c,BPoint.add3,BPoint.add5,BPoint.add6]
+  have hz (i) (hi : i ∈ [23,25,26,27,29,30]) := h i hi
+  obtain ⟨h30,h29,h27⟩ := upper_heads x p
+  have s : (p.coeff 30-x.u)/2-x.u=x.s := by linarith only [h30,hz 30 (by decide)]
+  have t : (p.coeff 29-x.v)/2-x.v=x.t := by linarith only [h29,hz 29 (by decide)]
+  have du : (p.coeff 30-x.u)/2=x.u+x.s := by linarith only [s]
+  have dv : (p.coeff 29-x.v)/2=x.v+x.t := by linarith only [t]
+  have w : (p.coeff 27-4*(x.u*(x.v+x.t)+x.v*(x.u+x.s))+4*x.u*x.v-2*(x.u+x.s)*(x.v+x.t))/3=x.w := by
+    linarith only [h27,hz 27 (by decide)]
+  have start : startPoint p x.free=a := by
+    apply BPoint.ext_all <;> dsimp only [startPoint,BPoint.free,a] <;> first | assumption | (symm; assumption) | rfl | (rw [du,dv]; exact w)
+  have ⟨higher3,h3⟩ := step3 c p x.d₃
+  have ⟨higher5,h5⟩ := step5 b p x.d₅
+  have ⟨_,h6⟩ := step6 a p x.d₆
+  change (b.rem p).coeff 26=_ at h6
+  change (c.rem p).coeff 25=_ at h5
+  rw [eq,hz 23 (by decide)] at h3
+  have z25 : (c.rem p).coeff 25=0 := by rw [← higher3 25 (by decide),eq,hz 25 (by decide)]
+  have z26 : (b.rem p).coeff 26=0 := by rw [← higher5 26 (by decide),← higher3 26 (by decide),eq,hz 26 (by decide)]
+  rw [z25] at h5; rw [z26] at h6
+  dsimp only [solveUpper]
+  rw [start,show (a.rem p).coeff 26/2=x.d₆ by linarith only [h6]]
+  change (b.add5 ((b.rem p).coeff 25/2)).add3 _=_
+  rw [show (b.rem p).coeff 25/2=x.d₅ by linarith only [h5]]
+  change c.add3 ((c.rem p).coeff 23/2)=_
+  rw [show (c.rem p).coeff 23/2=x.d₃ by linarith only [h3],eq]
+
+theorem coeffA_low (x y : BPoint) (p U : ℝ[X]) (b : ℝ) (du : U.natDegree ≤ 2)
+    (cy : y.c=x.c+C b) (dy : y.d=x.d+U) : y.coeffA p=x.coeffA p := by
+  have dc := y.topPair.1.deg
+  have dd := x.topPair.2.deg
+  have id : y.c*y.d^2-x.c*x.d^2=C b*x.d^2+2*y.c*x.d*U+y.c*U^2 := by rw [cy,dy]; ring
+  have bound : (y.c*y.d^2-x.c*x.d^2).natDegree<28 := by rw [id]; compute_degree <;> omega
+  have top := coeff_eq_zero_of_natDegree_lt bound
+  rw [coeff_sub,sub_eq_zero] at top
+  simp only [BPoint.coeffA,coeff_sub,top]
+
+theorem middle_invariants (x : BPoint) (p : ℝ[X]) (b e₂ e₁ : ℝ) :
+    let y:=x.middle b e₂ e₁
+    y.delta=x.delta ∧ y.e.coeff 6=x.e.coeff 6 ∧ y.lambda=x.lambda ∧ y.coeffA p=x.coeffA p := by
+  let y:=x.middle b e₂ e₁
+  refine ⟨rfl,?_,?_,?_⟩
+  · rw [BPoint.eSix,BPoint.eSix]; rfl
+  · simp only [BPoint.lambda,BPoint.eThree,BPoint.eFive,BPoint.eSix,BPoint.q,BPoint.middle]
+  · apply coeffA_low x y p (C e₂*X^2+C e₁*X) b (by compute_degree!)
+    · dsimp only [y,BPoint.middle,BPoint.c,low]; simp only [map_add]; abel
+    · dsimp only [y,BPoint.middle,BPoint.d,twelve,low]; simp only [map_add]; ring
+
+theorem constant_invariants (x : BPoint) (p : ℝ[X]) (h : ℝ) :
+    let y:=x.shiftConstant h
+    y.delta=x.delta ∧ y.e.coeff 6=x.e.coeff 6 ∧ y.lambda=x.lambda ∧ y.coeffA p=x.coeffA p := by
+  let y:=x.shiftConstant h
+  refine ⟨rfl,?_,?_,?_⟩
+  · rw [BPoint.eSix,BPoint.eSix]; rfl
+  · simp only [BPoint.lambda,BPoint.eThree,BPoint.eFive,BPoint.eSix,BPoint.q,BPoint.shiftConstant]
+  · apply coeffA_low x y p (C h) 0 (by simp) (by simp [y,BPoint.shiftConstant,BPoint.c])
+    dsimp only [y,BPoint.shiftConstant,BPoint.d,twelve,low]; simp only [map_add]; abel
+
+theorem solveMiddle_inv (p : ℝ[X]) (x : BPoint) :
+    let y:=solveMiddle p x
+    y.delta=x.delta ∧ y.e.coeff 6=x.e.coeff 6 ∧ y.lambda=x.lambda ∧ y.coeffA p=x.coeffA p :=
+  middle_invariants x p _ _ _
+
+theorem solve11_inv (p : ℝ[X]) (x : BPoint) :
+    let y:=solve11 p x
+    y.delta=x.delta ∧ y.e.coeff 6=x.e.coeff 6 ∧ y.lambda=x.lambda ∧ y.coeffA p=x.coeffA p :=
+  constant_invariants x p _
+
+theorem accepted_strong (p : ℝ[X]) (f : SixCoordinates) (h : SixAccepts p f) :
+    StrongAt (sixPoint p f) p := by
+  let a := solveUpper p f
+  let b := solve19 p a
+  let c := solveMiddle p b
+  obtain ⟨ht,hl,ha,hd,hc,_⟩ := h
+  obtain ⟨zd,ze,zl,za⟩ := solve11_inv p c
+  obtain ⟨_,ce,cl,_⟩ := solveMiddle_inv p b
+  have be : b.e.coeff 6=a.e.coeff 6 := by first | rfl | (simp only [BPoint.eSix] <;> rfl)
+  unfold StrongAt sixPoint
+  change (solve11 p c).delta≠0 ∧ (solve11 p c).e.coeff 6≠0 ∧ (solve11 p c).lambda≠0 ∧ (solve11 p c).coeffA p≠0
+  rw [zd,ze,zl,za,ce,cl,be]; exact ⟨hd,ht,hl,hc⟩
+
+theorem recovers_witness (x : BPoint) (p : ℝ[X]) (strong : StrongAt x p) (hit : x.rem p=0) :
+    SixAccepts p x.free ∧ sixPoint p x.free=x := by
+  let b := {x with b₀:=0,d₂:=0,d₁:=0,d₀:=0}
+  let a := {b with b₁:=0,d₅:=b.d₅+b.b₁/2,d₃:=b.d₃+b.s*b.b₁/2}
+  let c := b.middle x.b₀ x.d₂ x.d₁
+  have xb : a.addC1 x.b₁=b := by apply BPoint.ext_all <;> simp [a,b,BPoint.addC1] <;> ring
+  have endEq : c.shiftConstant x.d₀=x := by apply BPoint.ext_all <;> simp [c,b,BPoint.middle,BPoint.shiftConstant]
+  have ⟨xs,xt,xl,xa⟩ := strong
+  have ⟨cd,ct,cl,ca⟩ := constant_invariants c p x.d₀
+  rw [endEq] at cd ct cl ca
+  have ⟨bd,bt,bl,ba⟩ := middle_invariants b p x.b₀ x.d₂ x.d₁
+  change c.delta=b.delta at bd
+  change c.e.coeff 6=b.e.coeff 6 at bt
+  change c.lambda=b.lambda at bl
+  change c.coeffA p=b.coeffA p at ba
+  have at6 : a.e.coeff 6=b.e.coeff 6 := by first | rfl | (simp only [BPoint.eSix] <;> rfl)
+  have ha : a.e.coeff 6≠0 := by rwa [at6,← bt,← ct]
+  have hb : b.lambda≠0 := by rwa [← bl,← cl]
+  have hw : b.coeffA p≠0 := by rwa [← ba,← ca]
+  have hcd : c.delta≠0 := cd ▸ xs
+  have hca : c.coeffA p≠0 := ca ▸ xa
+  have ⟨above11,row11⟩ := constant_rows c p x.d₀
+  rw [endEq,hit] at above11 row11
+  have cz (i : ℕ) (hi : 11 < i) : (c.rem p).coeff i=0 := (above11 _ hi).symm.trans (coeff_zero _)
+  have ⟨above18,r18,r17,r15⟩ := middle_rows b p x.b₀ x.d₂ x.d₁
+  change ∀ j : ℕ, 18 < j → (c.rem p).coeff j=(b.rem p).coeff j at above18
+  have bz (i : ℕ) (hi : 18 < i) : (b.rem p).coeff i=0 := (above18 _ hi).symm.trans (cz i (by omega))
+  have ⟨above19,r19⟩ := stepC a p x.b₁
+  rw [xb] at above19 r19
+  have aclear : Clear a p [23,25,26,27,29,30] := by
+    intro i hi
+    have big : 19 < i := (show ∀ j∈[23,25,26,27,29,30], 19 < j by decide) i hi
+    exact (above19 _ big).symm.trans (bz _ (by omega))
+  have upper : solveUpper p x.free=a := upper_rebuild a p rfl rfl rfl rfl rfl aclear
+  have seed : solve19 p a=b := by
+    unfold solve19
+    rw [show (a.rem p).coeff 19/a.e.coeff 6=x.b₁ by
+      apply (div_eq_iff ha).mpr
+      rw [bz 19 (by decide)] at r19; linarith only [r19],xb]
+  have rmid : solveMiddle p b=c := by
+    rw [show (b.middle x.b₀ x.d₂ x.d₁).rem p=c.rem p by rfl,cz _ (by decide)] at r18 r17 r15
+    have vals := (affine_rows_iff (b.coeffA p) (b.e.coeff 6) (b.e.coeff 5) (b.e.coeff 3)
+      (b.u+b.s) (b.v+b.t) b.u b.v x.b₀ x.d₂ x.d₁ ((b.rem p).coeff 18) ((b.rem p).coeff 17)
+      ((b.rem p).coeff 15) hw (lambda_formula b ▸ hb)).mp
+      ⟨by linarith only [r18],by linarith only [r17],by linarith only [r15]⟩
+    rw [←lambda_formula] at vals
+    obtain ⟨v0,v2,v1⟩ := vals
+    dsimp only [solveMiddle]
+    rw [←v0,←v2,←v1]
+  have final : solve11 p c=x := by
+    unfold solve11
+    rw [coeff_zero,eq_comm,sub_eq_zero] at row11
+    rw [show (c.rem p).coeff 11/(c.coeffA p*c.delta)=x.d₀ from
+      ((constant_recovery _ _ _ _ hca hcd).mp row11).symm,endEq]
+  constructor
+  · dsimp only [SixAccepts]
+    rw [upper,seed,rmid,final]
+    exact ⟨ha,hb,hw,hcd,hca,fun j _ => by rw [hit,coeff_zero]⟩
+  · unfold sixPoint; rw [upper,seed,rmid,final]
+
+/-! ### Pointwise equivalence on the projected regular stratum -/
+
+/-- Polynomial in the actual source weights, over any commutative ring.
+The octic and degree-twelve polynomials here use exactly the raw wire's
+registers, before any inverse has been performed. -/
+def registerPair {K : Type*} [CommRing K] (z : Fin 35 → K) : K[X] × K[X] :=
+  let a : K[X] := X*X
+  let b := (a+C (z 0)*X)*(a+C (z 1)*X)
+  let g := (b+C (z 2)*X+C (z 3)*a)*(b+C (z 4)*X+C (z 5)*a)
+  let d := (b+C (z 6)*X+C (z 7)*a)*(g+C (z 8)*X+C (z 9)*a+C (z 10)*b)
+  (g+C (z 11)*X+C (z 12)*a+C (z 13)*b+C (z 26),
+   d+C (z 18)*X+C (z 19)*a+C (z 20)*b+C (z 21)*g+C (z 33))
+
+def guardValue {K : Type*} [CommRing K] (c d p : K[X]) : K :=
+  let u := c.coeff 6
+  let v := c.coeff 5
+  let s := d.coeff 10-u
+  let t := d.coeff 9-v
+  let q := d.coeff 8-c.coeff 4-u*s
+  let E := d-c*(X^4+C s*X^2+C t*X+C q)
+  let delta := c.coeff 3-u*t-v*s+2*s*t
+  let lambda := E.coeff 3+(s-u)*E.coeff 5+(t-v)*E.coeff 6
+  delta*E.coeff 6*lambda*(p-c*d^2).coeff 28
+
+def sourceGuard {K : Type*} [CommRing K] (z : Fin 35 → K) : K :=
+  guardValue (registerPair z).1 (registerPair z).2 (Rank32.wire .product20 (fun i=>C (z i)) X)
+
+private theorem reg_guard (x : BPoint) (p : ℝ[X]) :
+    guardValue x.c x.d p = x.delta*x.e.coeff 6*x.lambda*x.coeffA p := by
+  obtain ⟨_,_,c6,c5⟩ := x.ctable
+  obtain ⟨_,_,d10,d9⟩ := x.dtable
+  have c4 : x.c.coeff 4=x.b₄ := by simp only [BPoint.c,oct,low,coeff_add,coeff_C_mul,coeff_X_pow,coeff_X,coeff_C]; norm_num
+  have c3 : x.c.coeff 3=x.w := by simp only [BPoint.c,oct,low,coeff_add,coeff_C_mul,coeff_X_pow,coeff_X,coeff_C]; norm_num
+  have d8 : x.d.coeff 8=x.d₈ := by simp only [BPoint.d,twelve,low,coeff_add,coeff_C_mul,coeff_X_pow,coeff_X,coeff_C]; norm_num
+  simp only [guardValue,c6,c5,d10,d9,c4,c3,d8,add_sub_cancel_left]
+  rfl
+
+private theorem reg_guard_ne (x : BPoint) (p : ℝ[X]) : guardValue x.c x.d p≠0 ↔ StrongAt x p := by
+  rw [reg_guard]
+  simp [StrongAt,and_assoc]
+
+/-- The extra inverse guards are predicates of a source, projected to
+targets by existential quantification. -/
+def RegularProduct20 (p : ℝ[X]) : Prop :=
+  ∃ z : Fin 35 → ℝ, p=Rank32.wire .product20 (fun i=>C (z i)) X ∧ sourceGuard z≠0
+
+theorem regular_product20_iff_six (p : ℝ[X]) (hp : p.natDegree≤32) (hm : p.coeff 32=1) (hc : p.coeff 31=0) :
+    RegularProduct20 p ↔ ∃ f : SixCoordinates, SixAccepts p f := by
+  constructor
+  · rintro ⟨z,eq,good⟩
+    obtain ⟨a,b⟩ := wire_heads z
+    rw [← eq] at a b
+    have one := a.symm.trans hm
+    rw [one,one_mul,hc] at b
+    obtain ⟨u,v,w,s,t,b₀,b₁,b₂,b₄,d₈,d₆,d₅,d₄,d₃,d₂,d₁,d₀,Ceq,Deq⟩ :=
+      wire_prefix_coordinates z (by linarith only [b])
+    let x : BPoint := ⟨u,v,w,s,t,b₀,b₁,b₂,b₄,d₈,d₆,d₅,d₄,d₃,d₂,d₁,d₀⟩
+    change wireC z=x.c at Ceq
+    change wireD z=x.d at Deq
+    change guardValue (wireC z) (wireD z) _ ≠ 0 at good
+    rw [← eq,Ceq,Deq] at good
+    have ⟨ch,dh⟩ := x.topPair
+    have hit : x.rem p=0 := by
+      apply (bModel_iff p _ _ ch.monic dh.monic ch.deg dh.deg).mpr
+      rw [← Ceq,← Deq,eq]
+      exact product20_centered z (eq ▸ hm) (eq ▸ hc)
+    exact ⟨x.free,(recovers_witness x p ((reg_guard_ne ..).mp good) hit).1⟩
+  · rintro ⟨f,accept⟩
+    let x := sixPoint p f
+    have good : StrongAt x p := accepted_strong _ _ accept
+    have hit : x.rem p=0 := accepted_rem _ hp hm hc _ accept
+    obtain ⟨z,eq,Ceq,Deq,_,_⟩ := wire_of_peel_zero p x.u x.v x.w x.s x.t x.b₀ x.b₁ x.b₂ x.b₄ x.d₈
+      x.d₆ x.d₅ x.d₄ x.d₃ x.d₂ x.d₁ x.d₀ good.1 hit
+    refine ⟨z,eq,?_⟩
+    change guardValue (wireC z) (wireD z) _ ≠ 0
+    change wireC z=x.c at Ceq
+    change wireD z=x.d at Deq
+    rw [Ceq,Deq,← eq]
+    exact (reg_guard_ne x p).mpr good
+
+/-- This is the projection of the regular stratum into the previously
+verified Δ-only guarded effective model. -/
+theorem effective_of_six (p : ℝ[X]) (hp : p.natDegree≤32) (hm : p.coeff 32=1) (hc : p.coeff 31=0)
+    (h : ∃ f : SixCoordinates, SixAccepts p f) : GuardedEffective p := by
+  obtain ⟨f,accept⟩ := h
+  let x := sixPoint p f
+  exact ⟨x.u,x.v,x.w,x.s,x.t,x.b₀,x.b₁,x.b₂,x.b₄,x.d₈,x.d₆,x.d₅,x.d₄,x.d₃,x.d₂,x.d₁,x.d₀,
+    (accepted_strong p f accept).1,accepted_rem p hp hm hc f accept⟩
+
+private theorem map_wire_polys {K L : Type*} [CommRing K] [CommRing L] (φ : K→+*L) (z : Fin 35→K) :
+    (Rank32.wire .product20 (fun i=>C (z i)) X).map φ =
+    Rank32.wire .product20 (fun i=>C (φ (z i))) X := by
+  simp only [Rank32.wire,Polynomial.map_add,Polynomial.map_mul,map_C,map_X]
+
+private theorem sourceGuard_map {K L : Type*} [CommRing K] [CommRing L] (φ : K→+*L) (z : Fin 35→K) :
+    φ (sourceGuard z)=sourceGuard (fun i=>φ (z i)) := by
+  let c := (registerPair z).1
+  let d := (registerPair z).2
+  let p := Rank32.wire .product20 (fun i=>C (z i)) X
+  have cm : c.map φ = (registerPair (fun i=>φ (z i))).1 := by
+    simp [registerPair,c,Polynomial.map_add,Polynomial.map_mul]
+  have dm : d.map φ = (registerPair (fun i=>φ (z i))).2 := by
+    simp [registerPair,d,Polynomial.map_add,Polynomial.map_mul]
+  have pm := map_wire_polys φ z
+  change φ (guardValue c d p)=guardValue _ _ _
+  rw [← cm,← dm,← pm]
+  simp only [guardValue,coeff_map,map_add,map_mul,map_sub,map_ofNat,map_pow,
+    ← Polynomial.map_pow,← Polynomial.map_mul,← Polynomial.map_add,← Polynomial.map_sub,
+    ← map_C,← map_X φ,coeff_map]
+  rfl
+
+theorem exists_good_weights :
+    ∃ z : Fin 35→ℝ, z 34=1 ∧ z 0+z 1=0 ∧ sourceGuard z≠0 := by
+  let x : BPoint := ⟨0,0,1,0,0,0,0,0,0,0,1,0,0,1,0,0,0⟩
+  let p := x.c*x.d^2+x.d*(x.c*x.c)
+  have ch := x.topPair.1
+  have dh := x.topPair.2
+  have a : x.coeffA p=1 := by
+    have top := dh.mul (ch.mul ch)
+    change (x.c*x.d^2+x.d*(x.c*x.c)-x.c*x.d^2).coeff 28=1
+    rw [add_sub_cancel_left,← show (x.d*(x.c*x.c)).natDegree=28 from top.deg,coeff_natDegree,top.monic.leadingCoeff]
+  have nonzero : StrongAt x p := by
+    norm_num [StrongAt,BPoint.delta,prefixDelta,BPoint.lambda,BPoint.eThree,BPoint.eFive,BPoint.eSix,
+      BPoint.q,tSix,a,x]
+  have hit : x.rem p=0 := by
+    apply (bModel_iff p _ _ ch.monic dh.monic ch.deg dh.deg).mpr
+    refine ⟨[1,0,0,0,0,0,0,0,0,0,0,0,0,0],rfl,?_⟩
+    simp [bBasis,linearPart,p]
+  obtain ⟨z,eq,Ceq,Deq,hm,hc⟩ := wire_of_peel_zero p x.u x.v x.w x.s x.t x.b₀ x.b₁ x.b₂ x.b₄ x.d₈
+    x.d₆ x.d₅ x.d₄ x.d₃ x.d₂ x.d₁ x.d₀ nonzero.1 hit
+  refine ⟨z,hm,hc,?_⟩
+  change guardValue (wireC z) (wireD z) _≠0
+  change wireC z=x.c at Ceq
+  change wireD z=x.d at Deq
+  rw [Ceq,Deq,← eq]
+  exact (reg_guard_ne x p).mpr nonzero
+
+/-! ### Density of regular weights in the centered raw source -/
+
+def normalizedSources : Set (Fin 35 → ℝ) := {z | z 34=1 ∧ z 0+z 1=0}
+def regularSources : Set (Fin 35 → ℝ) := {z | z ∈ normalizedSources ∧ sourceGuard z≠0}
+
+/-- Retraction onto the actual centered-monic affine plane of raw weights. -/
+def normalizeWeights {K : Type*} [CommRing K] (z : Fin 35→K) (i : Fin 35) : K :=
+  if i=34 then 1 else if i=1 then -z 0 else z i
+
+def sourceGuardPolynomial : MvPolynomial (Fin 35) ℝ :=
+  sourceGuard (normalizeWeights (fun i=>MvPolynomial.X i))
+
+private theorem normalized_mem (z : Fin 35→ℝ) : normalizeWeights z∈normalizedSources := by
+  simp [normalizedSources,normalizeWeights,show (0 : Fin 35)≠34 by decide,show (1 : Fin 35)≠34 by decide]
+
+private theorem normalized_fix (z : Fin 35→ℝ) (h : z∈normalizedSources) : normalizeWeights z=z := by
+  obtain ⟨one,sum⟩ := h
+  funext i
+  by_cases a : i=34
+  · subst i; simp [normalizeWeights,one]
+  by_cases b : i=1
+  · subst i; simp [normalizeWeights,show (1 : Fin 35)≠34 by decide]; linarith only [sum]
+  · simp [normalizeWeights,a,b]
+
+theorem sourceGuardPolynomial_eval (z : Fin 35→ℝ) :
+    MvPolynomial.eval z sourceGuardPolynomial = sourceGuard (normalizeWeights z) := by
+  rw [sourceGuardPolynomial,sourceGuard_map]
+  congr 1; funext i
+  by_cases a : i=34 <;> by_cases b : i=1 <;> simp [normalizeWeights,a,b]
+
+theorem sourceGuardPolynomial_ne_zero : sourceGuardPolynomial≠0 := by
+  obtain ⟨z,one,center,good⟩ := exists_good_weights
+  intro eq
+  have e := sourceGuardPolynomial_eval z
+  rw [eq,map_zero,normalized_fix z ⟨one,center⟩] at e
+  exact good e.symm
+
+theorem closure_regularSources : closure regularSources = normalizedSources := by
+  have closed : IsClosed normalizedSources := (isClosed_eq (continuous_apply 34) continuous_const).inter
+    (isClosed_eq ((continuous_apply 0).add (continuous_apply 1)) continuous_const)
+  apply le_antisymm (closure_minimal (fun _ h => h.1) closed)
+  let A := {y : Fin 35→ℝ | MvPolynomial.eval y sourceGuardPolynomial ≠ 0}
+  have den : Dense A := by
+    intro y
+    by_contra missing
+    apply sourceGuardPolynomial_ne_zero
+    apply Dimension.zero_of_vanish_on_open _ isClosed_closure.isOpen_compl ⟨y,missing⟩
+    intro z hz
+    by_contra nz
+    exact hz (subset_closure (show z∈A from nz))
+  have cont : Continuous (normalizeWeights (K:=ℝ)) := by
+    apply continuous_pi; intro i
+    by_cases a : i=34 <;> by_cases b : i=1 <;> simp [normalizeWeights,a,b] <;> fun_prop
+  have img : (normalizeWeights (K:=ℝ)) '' A ⊆ regularSources := by
+    rintro _ ⟨z,hz,rfl⟩
+    exact ⟨normalized_mem z,(sourceGuardPolynomial_eval z) ▸ hz⟩
+  intro z hz
+  rw [← normalized_fix z hz]
+  exact closure_mono img (image_closure_subset_closure_image cont ⟨z,den z,rfl⟩)
+
+def wireVector (z : Fin 35→ℝ) (i : Fin 33) : ℝ :=
+  (Rank32.wire .product20 (fun i=>C (z i)) X).coeff i
+
+private theorem wireVector_cont : Continuous wireVector := by
+  apply continuous_pi
+  intro i
+  let g : (MvPolynomial (Fin 35) ℝ)[X] :=
+    Rank32.wire .product20 (fun j=>C (MvPolynomial.X j)) X
+  have e (z : Fin 35→ℝ) : wireVector z i = MvPolynomial.eval z (g.coeff i) := by
+    have m := map_wire_polys (MvPolynomial.eval z) (fun j=>MvPolynomial.X j)
+    change g.map (MvPolynomial.eval z) = _ at m
+    rw [← coeff_map,m]
+    simp [wireVector]
+  simp_rw [e]
+  exact MvPolynomial.continuous_eval _
+
+def sixBOutputs : Set (Fin 33→ℝ) :=
+  {y | ∃ p : ℝ[X], p.natDegree≤32 ∧ p.coeff 32=1 ∧ p.coeff 31=0 ∧
+    (∃ f : SixCoordinates, SixAccepts p f) ∧ ∀ i : Fin 33, y i=p.coeff i}
+
+theorem centered_image : centeredBOutputs = wireVector '' normalizedSources := by
+  ext y
+  constructor
+  · rintro ⟨z,one,center,e⟩
+    exact ⟨z,⟨one,center⟩,(funext e).symm⟩
+  · rintro ⟨z,⟨one,center⟩,rfl⟩
+    exact ⟨z,one,center,fun _=>rfl⟩
+
+theorem six_image : sixBOutputs = wireVector '' regularSources := by
+  ext y
+  constructor
+  · rintro ⟨p,hp,hm,hc,six,coords⟩
+    obtain ⟨z,e,good⟩ := (regular_product20_iff_six p hp hm hc).mpr six
+    have ⟨one,center⟩ := wire_heads z
+    rw [← e] at one center
+    have h := one.symm.trans hm
+    rw [h,one_mul,hc] at center
+    exact ⟨z,⟨⟨h,by linarith only [center]⟩,good⟩,funext fun i=>by rw [coords i,e]; rfl⟩
+  · rintro ⟨z,⟨⟨hm,hc⟩,good⟩,rfl⟩
+    let p := Rank32.wire .product20 (fun i=>C (z i)) X
+    have d : p.natDegree≤32 := Rank32.wire_degree _ _
+    obtain ⟨one,center⟩ := wire_heads z
+    have e : p.coeff 32=1 := one.trans hm
+    have f : p.coeff 31=0 := by simpa only [hc,mul_zero] using center
+    exact ⟨p,d,e,f,(regular_product20_iff_six p d e f).mp ⟨z,rfl,good⟩,fun _=>rfl⟩
+
+/-- All four inverse guards may be imposed when taking the coefficient
+closure of the monic centered product20 chart. This follows from a
+nonzero polynomial on its actual raw parameter plane. -/
+theorem closure_sixBOutputs : closure sixBOutputs = closure centeredBOutputs := by
+  rw [six_image,centered_image]
+  apply le_antisymm (closure_mono (Set.image_mono (fun _ h=>h.1)))
+  apply closure_minimal _ isClosed_closure
+  rw [← closure_regularSources]
+  exact image_closure_subset_closure_image wireVector_cont
+
+/-- The seventeen-coordinate side of the regular exact-membership theorem. -/
+def RegularEffective (p : ℝ[X]) : Prop := ∃ x : BPoint, StrongAt x p ∧ x.rem p=0
+
+theorem regular_effective_iff_six (p : ℝ[X]) (hp : p.natDegree≤32) (hm : p.coeff 32=1)
+    (hc : p.coeff 31=0) : RegularEffective p ↔ ∃ f : SixCoordinates, SixAccepts p f := by
+  constructor
+  · rintro ⟨x,good,hit⟩; exact ⟨x.free,(recovers_witness x p good hit).1⟩
+  · rintro ⟨f,pass⟩; exact ⟨sixPoint p f,accepted_strong p f pass,accepted_rem p hp hm hc f pass⟩
+
+theorem regular_product20_iff_effective (p : ℝ[X]) (hp : p.natDegree≤32) (hm : p.coeff 32=1)
+    (hc : p.coeff 31=0) : RegularProduct20 p ↔ RegularEffective p :=
+  (regular_product20_iff_six p hp hm hc).trans (regular_effective_iff_six p hp hm hc).symm
+
+theorem regular_product20_guarded (p : ℝ[X]) (hp : p.natDegree≤32) (hm : p.coeff 32=1)
+    (hc : p.coeff 31=0) (good : RegularProduct20 p) : GuardedProduct20 p :=
+  (guarded_product20_iff p hm hc).mpr
+    (effective_of_six p hp hm hc ((regular_product20_iff_six p hp hm hc).mp good))
+
+#print axioms middle_rows
+#print axioms constant_rows
+#print axioms regular_effective_iff_six
+#print axioms regular_product20_iff_six
+#print axioms regular_product20_iff_effective
+#print axioms regular_product20_guarded
+#print axioms sourceGuardPolynomial_ne_zero
+#print axioms closure_regularSources
+#print axioms closure_sixBOutputs
 #print axioms closure_guardedBOutputs
 #print axioms guarded_product20_iff
 #print axioms c1_zero_iff

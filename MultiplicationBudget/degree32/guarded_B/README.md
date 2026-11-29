@@ -64,10 +64,34 @@ closure of this guarded model with the closure of **all monic centered B
 outputs**. In a singular representation, shift the two quartic coefficients
 `s,t` by the same real number while keeping the readout fixed. The output
 varies continuously and the prefix guard is a quadratic with leading
-coefficient 2, so guarded outputs approximate the given target. This
-argument concerns Δ; the seven- and six-parameter inverses additionally
-require their own nonzero solve coefficients. The degree-32 decision still
-depends on the union of the three charts.
+coefficient 2, so guarded outputs approximate the given target.
+
+## The regular B chart and six equations
+
+For a monic centered target of degree 32, `regular_product20_iff_six`
+proves that the following conditions are equivalent.
+
+1. Some assignment of the original 35 real product20 weights produces the
+   target and has `a·Δ·lambda·t6 ≠ 0`.
+2. Some six real values `c6,c5,c4,c2,d8,d4` pass the inverse guards and
+   give zero remainder in degrees `10,9,7,6,5,3`.
+
+The theorem `regular_effective_iff_six` gives the same equivalence starting
+from the 17 effective coordinates. `recovers_witness` proves the inverse
+returns the original regular witness at its six given coordinates.
+`middle_rows` verifies rows 18, 17 and 15 directly on the polynomial pivot
+remainder. `constant_rows` verifies the degree-11 slope `a·Δ` and proves
+all higher rows stay fixed during this final solve.
+
+The simultaneous guard is a polynomial on the original affine plane
+`z34=1, z0+z1=0` of centered raw weights. Lean proves its restriction to
+that plane is nonzero. The proof constructs actual raw weights for a source
+with all four factors equal to one (`a=Δ=lambda=t6=1`).
+`closure_regularSources` proves its nonvanishing locus is dense in that
+plane, and `closure_sixBOutputs` proves that its outputs have the same
+Euclidean coefficient closure as all centered B outputs. The pointwise
+equivalences require a regular witness in the target fibre. A fibre with
+only singular witnesses is covered by the closure theorem.
 
 ## Verification
 
@@ -76,15 +100,11 @@ depends on the union of the three charts.
   wire gives the displayed prefix coordinates and a zero fourteen-pivot
   remainder, including at singular coordinates. Conversely, a zero remainder
   and nonzero prefix delta construct a six-product program starting from 1
-  and X. The kernel also verifies the complete list of seventeen residual
-  rows, the scalar inverse of rows 18,17,15,11, and the exact change in the
-  literal pivot remainder when c1 varies. In particular, the exact unique
-  solution of row 19 on the t6 guard is the theorem `c1_zero_iff`.
-- [Polynomial identity checks](verify_symbolic.py) verify the link from
-  the computed coefficient remainders to these affine rows in
-  `Q[p0,…,p30,c6,c5,c4,c2,c1,d8,d4,b,e2,e1,h,z]`; this step uses
-  python-flint 0.9.0. They also check that arbitrary constructed B outputs
-  recover their original upper parameters.
+  and X. Lean verifies all seventeen rows, the four intermediate affine identities,
+  the six-coordinate inverse, and the density statement for raw weights.
+- [Polynomial identity checks](verify_symbolic.py) independently verify
+  the affine coefficient identities over rational polynomial rings using
+  python-flint 0.9.0.
 - [Rational tests](test_recover.py) reconstruct twelve seeded programs
   through both inverses, perturb every remaining residual, and exercise all
   four singular guards. These tests require only the standard library.
