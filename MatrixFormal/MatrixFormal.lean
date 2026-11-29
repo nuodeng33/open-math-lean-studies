@@ -2,6 +2,8 @@ import MatrixFormal.Bridge
 import MatrixCertificates.Result
 import MatrixCertificates.FullFourPencil
 import MatrixCertificates.MultiplicationDegree
+import MatrixCertificates.Degree30Result
+import MatrixCertificates.MultiplicationOpen
 import MatrixFormal.Frontier.JointRadius
 import MatrixFormal.Frontier.OnlineHints
 import MatrixFormal.Frontier.PeriodicFlow

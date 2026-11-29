@@ -1,6 +1,12 @@
 # Four-stage collocation and seven-input ReLU networks
 
-Two Lean 4 research studies, each with a human-readable argument and reproducible checks. Both address restricted questions within open problems. The general four-stage collocation question and the unrestricted seven-input multiplier question remain open in the public sources we checked on 29 November 2026. Historical priority has not been independently established.
+Lean 4 research on real polynomial evaluation, four-stage collocation and seven-input ReLU networks, with human-readable arguments and reproducible checks. The full questions and the bounds of each theorem are recorded in the research register. Historical priority has not been independently established.
+
+## Exact multiplication cost at degree 30
+
+Every real polynomial of degree exactly 30 has minimum straight-line cost **six nonscalar multiplications** when real linear combinations of available registers are free. Lean checks an interval certificate for every coefficient vector in a neighborhood of the monomial, the scaling argument that covers all inputs of that degree, and the impossibility of using five gates. The six-product same-degree density problem at degree 32 remains open.
+
+[Paper draft (PDF)](MultiplicationBudget/degree30/manuscript.pdf) · [Lean theorem](MatrixFormal/MatrixCertificates/Degree30Result.lean) · [Exact certificate and replay](MultiplicationBudget/degree30)
 
 ## A positive diagonal on a full interval of collocation grids
 
@@ -28,10 +34,12 @@ Use Lean and Lake via elan with the committed Lean 4.24.0 toolchain and Mathlib 
 python3 MatrixResearch/verify.py
 python3 MatrixResearch/replay.py
 python3 ReluResearch/anchor_search.py
+python3 MultiplicationBudget/degree30/verify.py
 
 cd MatrixFormal
 lake exe cache get Mathlib.Tactic Mathlib.Topology.MetricSpace.Contracting Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff Mathlib.LinearAlgebra.Lagrange Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 lake build MatrixCertificates.Result
+lake build MatrixCertificates.Degree30Result
 
 cd ../ReluResearch
 lake exe cache get Mathlib.Data.Real.Basic Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Tactic.Ring Mathlib.Data.Real.Archimedean Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Tactic.Linarith

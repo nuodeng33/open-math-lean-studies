@@ -14,6 +14,8 @@ jobs:
       - run: python3 MatrixResearch/replay.py
       - run: python3 ReluResearch/anchor_search.py
       - run: python3 SkolemResearch/skolem.py --demo
+      - run: python3 MultiplicationBudget/degree30/verify.py
+      - run: python3 MultiplicationBudget/sample_check.py
   lean:
     runs-on: ubuntu-24.04
     strategy:
@@ -41,6 +43,21 @@ jobs:
             for row in 0 1 2 3; do
               lake build "MatrixCertificates.Data${patch}Row${row}"
             done
+          done
+          # Each derivative row is a separate checked proof. Limit the number
+          # elaborated concurrently so the public runner stays within its RAM.
+          for first in $(seq 0 2 30); do
+            second=$((first + 1))
+            printf -v module 'MatrixCertificates.MultiplicationThirtyRows.R%02d' "$first"
+            modules=("$module")
+            if [ "$second" -lt 31 ]; then
+              printf -v module 'MatrixCertificates.MultiplicationThirtyRows.R%02d' "$second"
+              modules+=("$module")
+            fi
+            lake build "${modules[@]}"
+          done
+          for group in 0 1 2 3; do
+            lake build "MatrixCertificates.MultiplicationThirtyBounds${group}"
           done
           lake build
       - name: Verify two-hidden-layer results

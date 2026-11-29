@@ -1,0 +1,14 @@
+import MatrixCertificates.MultiplicationThirtyModel
+import MatrixCertificates.IntervalBounds
+
+namespace MultiplicationBudget.Degree30.Checks
+open MatrixCertificates.Dyadic
+set_option Elab.async false
+set_option maxRecDepth 12000
+set_option maxHeartbeats 0
+
+theorem center22 : chart cp 22 = fc 22 := by rfl
+theorem jac22 : (chart inputJet 22).slope = ji 22 := by
+  funext j; fin_cases j <;> rfl
+
+end MultiplicationBudget.Degree30.Checks

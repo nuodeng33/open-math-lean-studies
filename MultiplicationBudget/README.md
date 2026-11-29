@@ -1,0 +1,52 @@
+# Six-product real polynomial evaluation
+
+Start with 1 and x, allow arbitrary real linear combinations, and charge one gate when two available polynomials are multiplied. For the real same-degree formulation of MF-25, the results below and the catalog's upper bound leave two possibilities: **d(6) is 30 or 32**. The existence proof gives exact representations for every real polynomial of degree 30. The particular real degree-30 truncated Taylor polynomial constructed by Jarlebring and Lorentzon is an earlier result.
+
+## Why the certificate covers every degree-30 polynomial
+
+The six products have pivot degrees 2, 4, 8, 10, 20 and 30. Their operands are monic linear combinations of earlier gates. There are 27 input weights and eight final output weights, all scalar, so selecting or varying these weights costs no additional polynomial products. The file [chart definition](../MatrixFormal/MatrixCertificates/MultiplicationThirty.lean) specifies their order and defines the coefficient map Φ by ordinary convolution. Coordinates 0 through 30 include the leading coefficient.
+
+Write M for the coefficient vector of x³⁰. The [certificate](degree30/certificate.json) fixes four of the 35 parameters and varies the other 31 within radius r = 2⁻³¹ of their listed dyadic centers c. It supplies a rational square matrix R. For each target y with max |yᵢ − Mᵢ| ≤ 2⁻⁵⁶ we solve Φ(c+x) = y with ‖x‖∞ ≤ r. The notation c+x here inserts the 31 offsets in the indicated coordinates of c. Consider the map
+
+    H(x) = x − R(Φ(c+x) − y).
+
+Compute interval enclosures for all coefficients and for their changes on this box. A constant contributes zero change. For two inputs x,z and scalar registers u,v, expand u(x)v(x) − u(z)v(z) as (u(x)−u(z))v(x) + u(z)(v(x)−v(z)). Thus the coefficient changes equal J(x,z)(x−z) for some matrix J whose entries lie inside the computed intervals. This finite-difference identity suffices even without a derivative argument.
+
+The independent one-file verifier uses integers with denominator 2⁸⁰; each multiplication rounds its lower endpoint downward and its upper endpoint upward. It obtains
+
+| Quantity | Verified upper bound |
+|---|---:|
+| ‖I−R J(x,z)‖∞ | 150535536026752455641 / 2⁸⁰ |
+| ‖R(Φ(c)−M)‖∞ | 3066595643 / 2⁸⁰ |
+| Worst-case ‖H(x)‖∞ | 75482991212 / 2⁸⁰ |
+
+The last numerator is smaller than 562949953421312, the numerator of r with the same denominator. H is a contraction mapping the closed box to itself. The rational preconditioner is invertible: its integer numerator matrix has full rank modulo 101. At its fixed point Φ(c+x)=y.
+
+For arbitrary real p(x) of degree 30, divide by its nonzero leading coefficient a. Then qₛ(x)=p(sx)/(a s³⁰) is monic. Its finitely many lower coefficients tend to zero as s tends to infinity. For sufficiently large positive s the coefficient vector belongs to the verified cube, hence qₛ has a six-product program. Substituting x/s and multiplying the output by a s³⁰ recovers p with the same budget.
+
+## Which degrees can occur
+
+Record a finite superset S of the degrees of the elements in each available linear space; zero is counted as degree 0. A product of positive factor degrees a,b has degree a+b. When this is a new degree a linear combination cannot cancel its leading term against an old output. If the sum is already in S a cancellation can create a lower degree. The stronger rule used here keeps track of previously multiplied pairs of degrees. If the same pair was used before, subtract suitable scalar multiples of the earlier factors. Let P(a) be the greatest member of S below a, with default zero. The difference of the new product and a multiple of the old product has degree at most max(P(a)+b, a+P(b)). All resulting degrees are therefore in S or below this bound. The [Lean proof](../MatrixFormal/MatrixCertificates/MultiplicationDegree.lean) verifies this rule over any field and checks every branch through six gates.
+
+The resulting list consists of 0 through 28, and 30, 32, 33, 34, 36, 40, 48, 64. In particular no polynomial of degree 31 occurs, irrespective of coefficients. Degree 29 is excluded as well. A five-gate program producing any degree-30 polynomial could be extended by multiplying its output by x. This would produce a degree-31 polynomial in six gates. Consequently every real polynomial of degree exactly 30 requires precisely six nonscalar multiplications.
+
+## What the degree-32 Jacobian proves
+
+Jarlebring and Lorentzon's reduction (4.14) uses degrees 2, 4, 8, 12, 20, 32. Among 34 scalar parameters fix parameter 29 (zero-based indexing) at the given sample. The 33 remaining parameters have a square coefficient Jacobian whose determinant is 53 modulo 101. A second calculation samples at 0,…,32 and uses finite differences modulo 101². The sampled determinant is 66; the Vandermonde determinant relating the two calculations is 87 modulo 101. Full rank gives real local coverage, so this chart has full coefficient dimension. Establishing density throughout the real coefficient space requires an additional argument. Over the complex numbers a dominant polynomial map has constructible image containing a Zariski open dense subset, giving same-degree complex density at 32.
+
+## Reproduction
+
+From this directory run the following commands with Python 3:
+
+    python degree30/verify.py
+    python jacobian32.py
+    python sample_check.py
+
+NumPy and SciPy are used only in the optional search: run python degree30/discover.py 3 candidate.json, then python degree30/prepare.py candidate.json regenerated.json. The rational verifier reads the distributed certificate independently of the search. Lean build targets are recorded in the project documentation.
+
+## Sources and scope
+
+- [MF-25 at the checked catalog revision](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/3de4136c98c213ce2ee322256b305e85d37c1d92/matrix-functions-and-stability/MF-25/README.md) gives 24 ≤ d(6) ≤ 32 for this real same-degree closure and d(5)=20. The upper bound 32 used here is from that source.
+- [E. Jarlebring and G. Lorentzon, SIAM Journal on Applied Algebra and Geometry (2026)](https://doi.org/10.1137/25M1779036) describes the degree-30 real and degree-32 complex numerical constructions, its parameter reductions and the distinction between exact and closure targets. Their ambient closure permits degree changes that the MF-25 definition excludes.
+- [The two-product-savings MATLAB scheme (2026), equation (24)](https://arxiv.org/html/2607.28286v1) uses seven products at degree 30. Its numerical stability assumptions and product budget differ from the existence claim here.
+- No monetary award for MF-25 was identified. Earlier work may contain overlapping results. Claims of publication priority require a wider literature review.

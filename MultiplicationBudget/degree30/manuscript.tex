@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Six multiplications suffice for every real polynomial of degree thirty}
+\author{Research draft for author review}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the straight-line model with inputs $1,X$ and free real linear
+combinations, we construct an exact six-multiplication evaluation scheme
+for each real polynomial of degree thirty. A dyadic certificate proves local
+surjectivity of a coefficient map at the target $X^{30}$. Rescaling the
+variable and the output extends the result to all real polynomials of that
+degree. An independent gate-degree certificate excludes degrees 29 and 31
+with six gates. Consequently every degree-30 polynomial has minimum cost
+six in this model. Real coverage at degree 32 remains open.
+\end{abstract}
+
+\section{Statement}
+In each gate one multiplies two real linear combinations of all the
+previously available polynomials. All these combinations and the final
+linear readout are free. Choosing the real weights is coefficient
+preprocessing outside the gate count. The certificate proves existence
+and supplies a convergent approximation procedure for these weights.
+This is the scalar polynomial model for a
+size-independent matrix polynomial algorithm: substitute any square matrix
+for $X$ and its identity matrix for $1$.
+
+\begin{theorem}
+Every $p\in\mathbb R[X]$ of degree exactly $30$ can be evaluated with six
+nonscalar multiplications and cannot be evaluated with five or fewer.
+\end{theorem}
+
+Let $d(6)$ be the largest degree $r$ for which the exactly degree-$r$
+outputs of six or fewer products are dense in the real degree-$r$
+coefficient locus. Our result provides exact, hence dense, coverage at
+30. The \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/3de4136c98c213ce2ee322256b305e85d37c1d92/matrix-functions-and-stability/MF-25/README.md}{MF-25 catalog}
+previously recorded $24\le d(6)\le32$. Combining its recorded upper
+bound with our exclusion of 31 leaves $d(6)\in\{30,32\}$. The upper bound
+in this comparison is taken from that source. Exclusion of a single
+degree does not imply exclusion of all larger degrees.
+
+\section{The six-gate family}
+The following table defines a normalized family. Begin with $Q_0=1$
+and $Q_1=X$. For each row defining $Q_{a+b}$ multiply two monic factors
+with respective heads $Q_a$ and $Q_b$. To a head $Q_h$ add a separate
+free real multiple of each earlier $Q_j$ with $1\le j<h$. Form the output
+from independent multiples of the eight registers including $Q_0$.
+\begin{center}
+\begin{tabular}{c|cccccc}
+Output degree & 2 & 4 & 8 & 10 & 20 & 30\\
+First head $a$ & 1 & 2 & 4 & 2 & 10 & 10\\
+Second head $b$ & 1 & 2 & 4 & 8 & 10 & 20
+\end{tabular}
+\end{center}
+There are 27 factor parameters and eight readout parameters. Fix four of
+the 35 and vary the 31 specified in \texttt{certificate.json}. Let
+$F(x)\in\mathbb R^{31}$ be the output coefficients ordered from
+degree zero to degree thirty, at displacement $x$ from the specified
+center. The values of the center, active indices and preconditioner $R$
+are published in the accompanying machine-readable certificate.
+
+\section{Exact local coverage}
+Write $e$ for the coefficient vector of $X^{30}$. For
+$\|y-e\|_\infty\le2^{-56}$ define $H_y(x)=x-R(F(x)-y)$ on the closed
+cube $\|x\|_\infty\le r=2^{-31}$. All numerical bounds below are
+integers divided by $2^{80}$.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Quantity bounded from above & numerator\\
+\midrule
+$\|R(F(0)-e)\|_\infty$ & 3\,066\,595\,643\\
+Lipschitz constant of $H_y$ on the cube & 150\,535\,536\,026\,752\,455\,641\\
+Maximum displacement $\|H_y(x)\|_\infty$ & 75\,482\,991\,212\\
+Cube radius $r$ (exact) & 562\,949\,953\,421\,312\\
+\bottomrule
+\end{tabular}
+\end{center}
+Interval endpoints are rounded outwards after multiplication. For two
+inputs, the identity $ab-a'b'=(a-a')b+a'(b-b')$ propagates enclosures
+of simultaneous secant coefficients through the arithmetic circuit.
+After applying $R$ to the coefficient rows, the sum of absolute
+upper bounds in each row of $I-RJ$ bounds its induced sup norm. The
+fixed-point map thus sends the closed cube into itself and contracts it.
+Banach's theorem gives a fixed point. The rational matrix $R$ is
+nonsingular (it also passes a separate modular test), so $F(x)=y$.
+The certificate establishes this for every target in the cube.
+
+\section{Dilation and optimality}
+If $p$ has leading coefficient $L\ne0$, define
+$p_t(X)=t^{30}p(X/t)/L$ for $t>0$. As $t$ decreases to zero, the
+coefficients of $p_t$ tend to those of $X^{30}$. Choose $t$ small
+enough to fall in the certified cube, then substitute $tX$ for $X$ and
+multiply the output by $L/t^{30}$. These are free modifications.
+
+For the lower bound on cost, the accompanying degree-filtration proof
+accounts for possible leading-coefficient cancellations when products are
+adjoined to the available linear span. It bounds the possible natural
+degrees after at most six gates by
+\[
+ \{0,\ldots,28\}\ \cup\ \{30,32,33,34,36,40,48,64\}.
+\]
+If any degree-30 output took at most five gates, one further product
+with the available input $X$ would give a degree-31 output.
+
+\section{Reproduction and scope}
+Run \texttt{python verify.py} in this directory for a standard-library
+exact rational-interval replay. In the repository's \texttt{MatrixFormal}
+project run \texttt{lake build MatrixCertificates.Degree30Result}.
+The theorem \texttt{MultiplicationBudget.minimal\_cost\_degree\_thirty}
+combines both directions in the straight-line program model. Its transitive
+axiom list consists of \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. Code discovery,
+proof development, and drafting used AI assistance; historical priority
+and journal acceptance have not been determined. The subjects of neighboring
+results include Jarlebring and Lorentzon's
+\href{https://doi.org/10.1137/25M1779036}{polynomial-set model} and
+the large-degree evaluation algorithms of
+\href{https://arxiv.org/abs/2607.28286}{Ib\'a\~nez et al.}
+The same-degree real closure and the possible coverage at 32 are logically
+separate from the exact degree-30 theorem.
+\end{document}
