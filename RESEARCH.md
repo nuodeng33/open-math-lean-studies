@@ -1,0 +1,16 @@
+# Research scope and prior work
+
+The first round investigates two targets. The other six remain candidates. Status was checked against public sources on 2026-11-29. A complete conjecture and a restricted result have different acceptance criteria.
+
+| Target | Full mathematical question | Prior work and current scope |
+| --- | --- | --- |
+| Four-stage collocation (IE-28) | For every four distinct positive nodes, does some positive diagonal give a nilpotent stiff-limit iteration matrix? | Holden obtained local certificates, low-dimensional results and special families. The present target is the compact family of nodes `(q³,q²,q,1)` with `1/3 ≤ q ≤ 1/2`. [Catalog and references](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/3de4136c98c213ce2ee322256b305e85d37c1d92/linear-systems-and-elimination/IE-28/README.md) |
+| Integer two-hidden-layer ReLU networks | Is twice the maximum of seven real inputs representable using integer parameters? | Cheng gives a sixfold construction and rules out some dictionaries. The present experiment studies a precisely defined class of anchored comparison gates. [Preprint](https://arxiv.org/abs/2611.27018) |
+| Six-product polynomial evaluation (MF-25) | Is the largest real same-degree approximation coverage degree 30 at six nonscalar products? | Published catalog bounds are 24 and 32. Complex ambient closure defines a different target. [Catalog](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/3de4136c98c213ce2ee322256b305e85d37c1d92/matrix-functions-and-stability/MF-25/README.md) |
+| Joint spectral radius (MF-04) | Is every finite nonnegative rational matrix family spectrally maximizing at some finite word? | Equivalent formulation via binary pairs, with the three-dimensional binary case covered. [Catalog](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/3de4136c98c213ce2ee322256b305e85d37c1d92/matrix-functions-and-stability/MF-04/README.md) |
+| Bounded continuous Skolem (MF-20) | Does a total decision algorithm detect zero hitting on a bounded rational interval for arbitrary algebraic-real linear-system data? | The full bounded problem has a Schanuel-conditional decidability result. [ICALP paper](https://doi.org/10.4230/LIPIcs.ICALP.2016.100) |
+| Rademacher permanent (RA-16) | Does the nth root of the probability of a zero permanent converge to zero? | An exponential upper bound with a fixed decay constant is known. [Original bound](https://arxiv.org/abs/2509.22577) |
+| Classical online Boolean matrix-vector multiplication | Does bounded-error online multiplication admit truly subcubic total runtime? | The sponsor lists €500 for the plain conjecture, expiring in 2028. [Sponsor](https://sites.google.com/site/dannanongkai/open) |
+| Periodic flow around a cylinder | Does the specified two-dimensional flow admit a nonconstant time-periodic solution in the stated Reynolds-number regime? | The sponsor describes a US$1,000 prize for publication of the requested result. [Sponsor's statement](https://people.cs.uchicago.edu/~ridg/prizes/strouhalprize.pdf) |
+
+Neither first-round target has a confirmed fixed cash prize. No prize or journal submission has been made. The research notes and proofs are available for independent review. AI assistance was used in deriving the results, generating code and drafting the notes.

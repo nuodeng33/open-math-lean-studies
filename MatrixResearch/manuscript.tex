@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\diag}{\operatorname{diag}}
+\title{Positive diagonal preconditioners with nilpotent stiff limits
+for four geometric collocation nodes}
+\author{Research draft for author review}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the nodes \(q^3,q^2,q,1\) and \(1/3\le q\le 1/2\), we give an
+exact rational certificate for the existence of a positive diagonal
+\(D\) for which \((I-D^{-1}A)^4=0\), where \(A\) is the collocation
+integration matrix. Two affine predictors cover the full closed parameter
+interval. Each predictor defines a contraction on a fixed four-dimensional
+cube. Two Python implementations check its coefficient bounds, one by symbolic
+expansion and one by determinant interpolation. An additional Lean~4
+formalization checks the statement for the original nodal integration matrix.
+\end{abstract}
+
+\section{Statement and context}
+For four distinct positive nodes \(c_i\), write \(\ell_j\) for their
+Lagrange basis and \(A_{ij}=\int_0^{c_i}\ell_j(t)\,dt\).
+For a fixed diagonal preconditioner the stiff limit of the stage iteration
+is \(I-D^{-1}A\). Van der Houwen and de Swart~\cite{Houwen} posed the
+positive diagonal nilpotence question. The diagonal MIN-SR-S construction
+of \v{C}aklovi\'c et al.~\cite{Caklovic} uses the associated determinant
+equations. Holden~\cite{Holden} proved several existence results, including
+arbitrary pairs and triples, scaled Laguerre nodes and nodes near confluence.
+His local certificates use rigorous enclosures for a preconditioned
+nonlinear map. We adopt this latter approach and use affine prediction in
+the geometric ratio \(q\).
+
+\begin{theorem}
+For every \(q\in[1/3,1/2]\), the four-stage collocation matrix with nodes
+\((q^3,q^2,q,1)\) admits a positive real diagonal matrix \(D\) with
+\((I-D^{-1}A)^4=0\).
+\end{theorem}
+
+The two four-stage boxes in Holden's certificate table have third nodes
+\(0.6\pm10^{-5}\) and \(0.75\pm10^{-4}\). Our third node is at most
+\(1/2\), so both boxes are disjoint from the present parameter curve.
+The theorem concerns one family of nodes and allows \(D\) to vary with
+\(q\). The full arbitrary-node conjecture remains outside its scope.
+
+\section{Four polynomial equations}
+Reverse the node order and number the rows \(i=0,\ldots,3\), so that
+\(c_i=q^i\). Node reordering conjugates the integration matrix by a
+permutation. Put \(W_{ij}=c_i^{j+1}\), \(W'_{ij}=(j+1)c_i^j\) and
+\(V_{ij}=c_i^j\), for \(0\le i,j\le3\). Integrating each derivative
+at the four nodes gives \(AW'=W\). The matrices \(V,W,W'\) are invertible
+by the Vandermonde identity and positivity of the nodes.
+Writing \(d_i=c_i z_i\) gives
+\[
+ \frac{\det(\lambda W-DW')}{\prod_i c_i}
+ =\det\big[q^{ij}(\lambda-(j+1)z_i)\big]_{ij}.
+\]
+For \(1\le k\le4\) define
+\[
+ F_k(q,z)=\sum_{\sigma\in S_4}\mathrm{sgn}(\sigma)\,
+ q^{\sum_i i\sigma(i)-4}
+ \left(e_k\big((\sigma(i)+1)z_i\,:\,0\le i\le3\big)-\binom4k\right),
+\]
+where \(e_k\) denotes the elementary symmetric polynomial.
+Rearrangement gives \(4\le\sum_i i\sigma(i)\le14\).
+Comparison of coefficients shows that all four equations \(F_k=0\)
+are equivalent to
+\(\det(\lambda W-DW')=\det(W)(\lambda-1)^4\).
+In particular \(DA^{-1}=DW'W^{-1}\) then has characteristic polynomial
+\((\lambda-1)^4\). Its similar matrix \(B=A^{-1}D\) satisfies
+\((B-I)^4=0\) by Cayley--Hamilton. Since \(B\) is invertible and
+commutes with \(B-I\), \((I-B^{-1})^4=B^{-4}(B-I)^4=0\),
+as required.
+
+\section{Parametric fixed points}
+On each patch \([m-h,m+h]\), write \(q=m+hu\) with \(|u|\le1\).
+The certificate supplies a center \(b\), slope \(s\), common positive
+radius \(r\), and invertible matrix \(R\), all dyadic rationals. Set
+\[
+  z=b+su+rw,\qquad H_i(u,w)=w_i-r^{-1}(RF(q,z))_i .
+\]
+Use the convention \(w_S=\prod_{j\in S}w_j\), including \(w_\emptyset=1\).
+Write \(H_i(u,w)=\sum_{S,j} a_{iSj}u^jw_S\). This expansion is square-free
+in each correction variable, since \(F\) is multi-affine in \(z\);
+the degree in \(u\) is at most \(14\). Define
+\[
+ M=\max_i\sum_{S,j}|a_{iSj}|,\qquad
+ L=\max_i\sum_{S,j}|S|\,|a_{iSj}|.
+\]
+For \(w,w'\in[-1,1]^4\), expansion of \(w_S-w'_S\) by replacing its
+factors one at a time gives
+\(|w_S-w'_S|\le|S|\|w-w'\|_\infty\). Thus \(M<1\) makes \(H\)
+a self-map of the closed cube, and \(L<1\) makes it a contraction,
+uniformly in \(u\). For each \(u\), Banach's theorem gives a fixed
+point \(w\). Invertibility of \(R\) implies \(F(q,z)=0\), and
+\(b_i-|s_i|-r>0\) implies all \(d_i>0\).
+
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Closed interval & strict upper bound on \(M\) & strict upper bound on \(L\)\\
+\midrule
+\([1/3,5/12]\)& \(595475/10^6\)& \(646496/10^6\)\\
+\([5/12,1/2]\)& \(629071/10^6\)& \(680625/10^6\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both rows have \(h=1/24\) and \(r=37282702/2^{32}\).
+Each denominator for entries of \(b,s,R\) divides \(2^{32}\). The
+companion file \texttt{certificate.json} supplies all numerators.
+
+\section{Verification and scope}
+Run \texttt{python verify.py} to reproduce every strict bound, both
+invertibility tests, every positivity test, and exact interval coverage.
+Run \texttt{python replay.py} for an independent check using
+Gaussian elimination on the unexpanded determinant and interpolation.
+It samples at fifteen distinct integer values of \(u\), all sixteen
+Boolean correction vectors, and four values of \(\lambda\) after
+subtracting the common leading term. These grids determine the
+polynomials exactly by the degree and multi-affinity bounds above.
+The larger interpolation values of \(u\) evaluate a polynomial
+identity and impose no additional assumptions on the original \(q\).
+Both checkers use standard-library rational arithmetic and are in
+\texttt{MatrixResearch/}. The optional certificate generator uses
+floating-point Newton iterates solely to choose candidate rational data.
+
+\newpage
+The formal proof uses Lean 4.24.0 and the mathlib revision recorded in
+the project's Lake manifest. From the repository root, run
+\begin{verbatim}
+cd MatrixFormal
+lake build MatrixCertificates.Result
+\end{verbatim}
+The declaration
+\texttt{MatrixCertificates.geometric\_four\_stage\_ascending}
+quantifies every real \(q\) in the closed interval, asserts the existence
+of a positive diagonal, and proves that the fourth matrix power
+vanishes for the ascending nodal integral matrix. The formalization
+checks the coefficient identities, the rational contraction bounds,
+the fixed-point argument, and the connection to the collocation
+matrix. The Lean command \verb|#print axioms| on this theorem reports
+only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+Reviewers can regenerate the eight rows of Lean coefficients from the
+JSON input using \texttt{python MatrixResearch/export\_lean.py}
+from the repository root. Reconstruction requires only the Python
+standard library.
+
+The theorem asserts existence; the two patchwise solutions need not
+coincide at their common endpoint. The draft has not been submitted
+to a journal or a prize committee. Historical priority and relevance
+for publication require separate assessment. AI assistance was used
+to derive, implement, formalize, and explain the certificate.
+
+\begin{thebibliography}{9}
+\bibitem{Houwen} P.~J. van der Houwen and J.~J.~B. de Swart,
+Triangularly implicit iteration methods for ODE-IVP solvers,
+\emph{SIAM J. Sci. Comput.} 18 (1997), 41--55.
+\href{https://doi.org/10.1137/S1064827595287456}{doi:10.1137/S1064827595287456}.
+\bibitem{Caklovic} G. \v{C}aklovi\'c, T. Lunet, S. G\"otschel and D. Ruprecht,
+Improving efficiency of parallel across the method spectral deferred corrections,
+\emph{SIAM J. Sci. Comput.} 47 (2025), A430--A453.
+\href{https://doi.org/10.1137/24M1649800}{doi:10.1137/24M1649800}.
+\bibitem{Holden} S. Holden, IE-28: Rigorous extensions and exact certificates,
+12 September 2026.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/3de4136c98c213ce2ee322256b305e85d37c1d92/references/holden-ie-extensions-2026-09-13/manuscripts/IE-28}{Manuscript and certificate archive}.
+\end{thebibliography}
+\end{document}

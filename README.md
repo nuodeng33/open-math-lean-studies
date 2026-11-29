@@ -1,0 +1,43 @@
+# Four-stage collocation and seven-input ReLU networks
+
+Two Lean 4 research studies, each with a human-readable argument and reproducible checks. Both address restricted questions within open problems. The general four-stage collocation question and the unrestricted seven-input multiplier question remain open in the public sources we checked on 29 November 2026. Historical priority has not been independently established.
+
+## A positive diagonal on a full interval of collocation grids
+
+For every real $q$ between $1/3$ and $1/2$, inclusive, consider the nodes $(q^3,q^2,q,1)$. Let $A$ be their four-stage integration matrix. Entry $(i,j)$ is the integral of the $j$-th Lagrange basis polynomial from zero to node $i$. There exists a positive real diagonal matrix $D$, depending on $q$, such that
+
+$$ (I-D^{-1}A)^4=0. $$
+
+The Lean theorem uses the ascending nodes and actual real integrals. The proof covers the continuum with two rational contraction certificates, split at $q=5/12$. The existence statement allows different local solutions at the shared endpoint. The general research question allows any four distinct positive nodes.
+
+[Paper draft (PDF)](MatrixResearch/manuscript.pdf) · [LaTeX source](MatrixResearch/manuscript.tex) · [Formal theorem](MatrixFormal/MatrixCertificates/Result.lean) · [Exact certificate](MatrixResearch/certificate.json)
+
+## A separation result for MAX7 and a limit of sample-based testing
+
+For a class of two-hidden-layer integer ReLU networks built from anchored comparison gates, a signed functional on 79 integer input points rules out every nonzero integer multiple of the seven-input maximum. The number of gates and their output coefficients can vary. The definition of the gate class is given in the research note.
+
+For the larger class of bias-free integer-weight networks with two hidden layers, any finite set of rational inputs can be matched exactly, together with their nonnegative rays. The network may depend on the chosen inputs. The original question asks whether one fixed network computes twice the maximum everywhere on real seven-dimensional space.
+
+[Proof and architecture definitions](ReluResearch/README.md) · [Real-input Lean theorems](ReluResearch/ReluResearch/Max7Real.lean)
+
+## Reproduce the checks
+
+Use Lean and Lake via elan with the committed Lean 4.24.0 toolchain and Mathlib manifests. Python 3 with its standard library suffices for both certificate replays and the ReLU witness. The optional matrix certificate discovery script uses NumPy.
+
+```sh
+python3 MatrixResearch/verify.py
+python3 MatrixResearch/replay.py
+python3 ReluResearch/anchor_search.py
+
+cd MatrixFormal
+lake exe cache get Mathlib.Tactic Mathlib.Topology.MetricSpace.Contracting Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff Mathlib.LinearAlgebra.Lagrange Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+lake build MatrixCertificates.Result
+
+cd ../ReluResearch
+lake exe cache get Mathlib.Data.Real.Basic Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Tactic.Ring
+lake build
+```
+
+On machines with limited RAM, build the eight row modules sequentially before building the matrix theorem, as in the [continuous integration job](.github/workflows/verify.yml). The headline proofs report their transitive axioms; the reports contain only standard Lean/Mathlib axioms. The matrix manuscript is a research draft. AI assistance was used for the derivations, formal proofs, code, and exposition.
+
+[Candidate register, sources and prize status](RESEARCH.md)
