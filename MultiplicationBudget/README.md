@@ -2,6 +2,52 @@
 
 Start with 1 and x, allow arbitrary real linear combinations, and charge one gate when two available polynomials are multiplied. For the real same-degree formulation of MF-25, the maximum **d(6) is 30 or 32**. Both bounds and the omission of 31 are checked directly from the definitions in [Lean](../MatrixFormal/MatrixCertificates/MultiplicationDichotomy.lean). The existence proof gives exact representations for every real polynomial of degree 30. The particular real degree-30 truncated Taylor polynomial constructed by Jarlebring and Lorentzon is an earlier result.
 
+## The degree-32 decision on a common open set
+
+Write `v = (v₀,…,v₃₂)` for the coefficients in increasing degree. There is
+a nonzero real polynomial `H` in these 33 variables such that the same
+nonempty set `U = {v | v₃₂ ≠ 0 and H(v) ≠ 0}` has both properties below.
+
+* `d(6) = 32` if and only if every target in `U` is represented exactly by
+  at least one of the three circuit families in the degree-32 classification.
+* `d(6) = 30` if and only if at least one target in `U` is represented by
+  none of the three families. Every such target is the center of an open
+  ball disjoint from all exact degree-32 outputs using at most six products.
+
+`common_open_decides` proves both equivalences for the original real targets
+with arbitrary nonzero leading coefficient. It uses an exact reduction of
+each family's 35 real weights to 33 real weights and a common exceptional
+polynomial. The proof gives no explicit `H` or missed target. A miss at a
+target of unknown membership in `U` leaves the density question open.
+[Formal statement and proof](../MatrixFormal/MatrixCertificates/MultiplicationGenericExact.lean)
+
+## Exact coverage for even polynomials of degree 32
+
+Every real polynomial of degree exactly 16 can be evaluated using at most
+five nonscalar products. If `p` has degree exactly 32 and all its odd
+coefficients vanish, then `p(x) = q(x²)` with `q` of degree 16. Computing
+`x²` first gives a six-product upper bound for every such `p`.
+[Lean statements](../MatrixFormal/MatrixCertificates/Degree32EvenResult.lean)
+
+The construction for degree 16 uses monic polynomials `C,D` of degrees 4
+and 6 and polynomials `B,E` of degree at most 2. An anchor for the output
+`D(C(D+B)+E)+256` is given by
+
+```text
+C = (y²+2y+2)²
+D = (y⁴−4)(y²−2y+2)
+B = 0
+E = 32(y²+2y+2).
+```
+
+This gives `y¹⁶` exactly. The Lean proof varies the gate weights and a
+free scalar on the final product. It verifies an invertible derivative
+at 17 distinct evaluation points, which determine a polynomial of degree
+at most 16. The inverse function theorem gives a neighborhood of `y¹⁶`,
+and real input and output scaling then reach every polynomial of degree
+exactly 16.
+[Gate construction](../MatrixFormal/MatrixCertificates/Degree32EvenProgram.lean) · [Rank certificate](../MatrixFormal/MatrixCertificates/Degree32EvenCert.lean)
+
 ## Why the certificate covers every degree-30 polynomial
 
 The six products have pivot degrees 2, 4, 8, 10, 20 and 30. Their operands are monic linear combinations of earlier gates. There are 27 input weights and eight final output weights, all scalar, so selecting or varying these weights costs no additional polynomial products. The file [chart definition](../MatrixFormal/MatrixCertificates/MultiplicationThirty.lean) specifies their order and defines the coefficient map Φ by ordinary convolution. Coordinates 0 through 30 include the leading coefficient.

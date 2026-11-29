@@ -97,8 +97,10 @@ only singular witnesses is covered by the closure theorem.
 
 Write a centered monic target as `x^32 + y30*x^30 + ... + y0`.
 `generic_exact_B` proves that there is a nonzero polynomial `h(y0,...,y30)`
-such that, whenever `h(y) ≠ 0`, the target is a limit of B outputs exactly
-when its six equations admit a real solution satisfying the four guards.
+such that, whenever `h(y) ≠ 0`, the target is a limit of centered monic B
+outputs exactly when its six equations admit a real solution satisfying
+the inverse's nonzero conditions. The same `h` works for every target.
+The six real coordinates of a solution may depend on the target.
 In particular, at such a target the solution supplies an exact B circuit.
 
 The proof includes the 17 prefix coordinates and 14 readout coefficients
@@ -110,9 +112,9 @@ regular witnesses still passes the guards there.
 
 `centered_B_dense_iff_principal_six` consequently characterizes density of
 B by exact regular solvability at every target outside the zero set of
-some nonzero polynomial. The theorem establishes existence of an exceptional
-polynomial. Its coefficients and the global real solvability decision remain
-unknown. [Lean proofs](../../../MatrixFormal/MatrixCertificates/Degree32BGeneric.lean)
+some nonzero polynomial. The proof supplies an existence theorem for `h`.
+An explicit choice of its coefficients and real solvability throughout that
+principal open would require further work. [Lean proofs](../../../MatrixFormal/MatrixCertificates/Degree32BGeneric.lean)
 
 ## Verification
 
