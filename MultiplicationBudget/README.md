@@ -43,6 +43,20 @@ explicit sufficient threshold for each choice of the fixed coefficients.
 The bounded interval between the two tails is where a possible omission
 on that line remains to be decided. [Certificate and threshold](degree32/cubic/README.md) · [Lean proof](../MatrixFormal/MatrixCertificates/MultiplicationCubicTail.lean)
 
+## Straight lines through the monomial
+
+Let `q` be any real polynomial of degree at most 32 whose cubic coefficient
+is nonzero. For all sufficiently small nonzero real `t`, the polynomial
+`x³² + t q(x)` has degree 32 and an exact six-product program. The two signs
+of `t` are both allowed. If `q` has degree 31, the same line is also covered
+for all sufficiently large `|t|` by the degree-31 result above.
+
+In the full 33-dimensional coefficient space, the ordinary tangent cone of
+the exact degree-32 outputs at `x³²` is the whole space. This rules out an
+open cone of missing ordinary directions there. It leaves open a gap that
+narrows between directions as it approaches the monomial.
+[Ray and tangent-cone theorems](../MatrixFormal/MatrixCertificates/MultiplicationMonomialRays.lean)
+
 ## Exact coverage for even polynomials of degree 32
 
 Every real polynomial of degree exactly 16 can be evaluated using at most
