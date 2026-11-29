@@ -74,22 +74,24 @@ theorem target_coeff (κ : ℤ) (i : Fin 33) :
   have g' : i.val≠3 := fun e=>g (Fin.ext e)
   simp [h,g,h',g',scaled]
 
-theorem covers_of_bounds (d : Box) (κ eta eb rb lb : ℤ)
+/-- A dyadic certificate in the raw product20 chart covers every target in
+its full 33-coefficient cube. All integer numerators share denominator 2^80. -/
+theorem covers_raw_of_bounds (d : Box) (target : Fin 33 → ℤ) (eta eb rb lb : ℤ)
     (rnum : Fin 33 → Fin 33 → ℤ) (fc : Fin 33 → I) (ji : RI 33)
     (hrad : 0 ≤ d.radius) (heta : 0 ≤ eta) (he : 0 ≤ eb) (hrb : 0 ≤ rb)
     (hl : 0 ≤ lb) (hL : lb < scale) (room : eb*scale+rb*eta+lb*d.radius ≤ d.radius*scale)
     (hcenter : ∀ i, chart (cp d) i = fc i)
     (hjac : ∀ i, (chart (inputJet d) i).slope = ji i)
     (boundJ : ∀ i, rowBound (errI (fun k j=>I.point (rnum k j)) ji i) ≤ lb)
-    (boundC : ∀ i, (dotI (fun j=>I.point (rnum i j)) (fun j=>fc j + -(I.point (targetRaw κ j)))).bound ≤ eb)
+    (boundC : ∀ i, (dotI (fun j=>I.point (rnum i j)) (fun j=>fc j + -(I.point (target j)))).bound ≤ eb)
     (boundR : ∀ i, rowBound (fun j=>I.point (rnum i j)) ≤ rb)
     (p : ℝ[X]) (hd : p.natDegree ≤ 32)
-    (near : ∀ i : Fin 33, |(targetPoly κ).coeff i.val - p.coeff i.val| ≤ scaled eta) :
+    (near : ∀ i : Fin 33, |scaled (target i) - p.coeff i.val| ≤ scaled eta) :
     Computes (inputs ℝ) 6 p := by
-  let base (i : Fin 33) := scaled (targetRaw κ i)
+  let base (i : Fin 33) := scaled (target i)
   let R (i j : Fin 33) := scaled (rnum i j)
   have hh := roots_of_raw (fun w=>chart (par d w)) base (fun i => (chart (inputJet d) i).val)
-    (fun j=>fc j + -(I.point (targetRaw κ j))) (fun k j=>I.point (rnum k j)) ji R
+    (fun j=>fc j + -(I.point (target j))) (fun k j=>I.point (rnum k j)) ji R
     d.radius eta eb rb lb hrad heta he hrb hl hL room (fun i j=>I.mem_point _)
   have hf (i) : Covers {x : V 33 | ‖x‖ ≤ scaled d.radius}
       (⟨(chart (inputJet d) i).val,ji i⟩ : Jet 33) (fun x => chart (par d x) i) := by
@@ -102,11 +104,11 @@ theorem covers_of_bounds (d : Box) (κ eta eb rb lb : ℤ)
     have pack (z : Jet 33) : (⟨z.val,z.slope⟩ : Jet 33) = z := rfl
     rw [eq,pack]
     exact system_cover d i
-  have hc (i : Fin 33) : (fc i + -(I.point (targetRaw κ i))).Mem (chart (par d 0) i - base i) := by
+  have hc (i : Fin 33) : (fc i + -(I.point (target i))).Mem (chart (par d 0) i - base i) := by
     rw [←hcenter]
     exact (system_center d i).add (I.mem_point _).neg
   obtain ⟨w,_,hw⟩ := hh hf hc boundJ boundC boundR (fun i=>p.coeff i.val)
-    (fun i=>by simpa only [base,← target_coeff] using near i)
+    near
   have eq : Rank32.wire .product20 (fun j=>C (par d w j)) X = p := by
     ext i
     by_cases lt : i < 33
@@ -115,5 +117,21 @@ theorem covers_of_bounds (d : Box) (κ eta eb rb lb : ℤ)
       rw [coeff_eq_zero_of_natDegree_lt (hh.trans_lt (by omega)),
         coeff_eq_zero_of_natDegree_lt (hd.trans_lt (by omega))]
   exact eq ▸ Rank32.wire_computes .product20 (par d w)
+
+theorem covers_of_bounds (d : Box) (κ eta eb rb lb : ℤ)
+    (rnum : Fin 33 → Fin 33 → ℤ) (fc : Fin 33 → I) (ji : RI 33)
+    (hrad : 0 ≤ d.radius) (heta : 0 ≤ eta) (he : 0 ≤ eb) (hrb : 0 ≤ rb)
+    (hl : 0 ≤ lb) (hL : lb < scale) (room : eb*scale+rb*eta+lb*d.radius ≤ d.radius*scale)
+    (hcenter : ∀ i, chart (cp d) i = fc i)
+    (hjac : ∀ i, (chart (inputJet d) i).slope = ji i)
+    (boundJ : ∀ i, rowBound (errI (fun k j=>I.point (rnum k j)) ji i) ≤ lb)
+    (boundC : ∀ i, (dotI (fun j=>I.point (rnum i j)) (fun j=>fc j + -(I.point (targetRaw κ j)))).bound ≤ eb)
+    (boundR : ∀ i, rowBound (fun j=>I.point (rnum i j)) ≤ rb)
+    (p : ℝ[X]) (hd : p.natDegree ≤ 32)
+    (near : ∀ i : Fin 33, |(targetPoly κ).coeff i.val - p.coeff i.val| ≤ scaled eta) :
+    Computes (inputs ℝ) 6 p := by
+  apply covers_raw_of_bounds d (targetRaw κ) eta eb rb lb rnum fc ji
+    hrad heta he hrb hl hL room hcenter hjac boundJ boundC boundR p hd
+  simpa only [target_coeff] using near
 
 end MultiplicationBudget.Cubic32

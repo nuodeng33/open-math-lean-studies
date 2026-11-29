@@ -17,6 +17,7 @@ import MatrixCertificates.MultiplicationOddFiber
 import MatrixCertificates.MultiplicationGenericExact
 import MatrixCertificates.Degree32EvenResult
 import MatrixCertificates.MultiplicationCubicTail
+import MatrixCertificates.MultiplicationDegree31Border
 import MatrixFormal.Frontier.JointRadius
 import MatrixFormal.Frontier.OnlineHints
 import MatrixFormal.Frontier.PeriodicFlow

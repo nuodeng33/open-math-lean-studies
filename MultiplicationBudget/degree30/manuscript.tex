@@ -4,7 +4,7 @@
 \hypersetup{hidelinks}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
-\title{Six multiplications suffice for every real polynomial of degree thirty}
+\title{Real polynomial evaluation with six nonscalar multiplications}
 \author{Research draft for author review}
 \date{30 November 2026}
 \begin{document}
@@ -17,7 +17,9 @@ surjectivity of a coefficient map at the target $X^{30}$. Rescaling the
 variable and the output extends the result to all real polynomials of that
 degree. An independent gate-degree certificate excludes degrees 29 and 31
 with six gates. Consequently every degree-30 polynomial has minimum cost
-six in this model. A second construction evaluates every real polynomial
+six in this model. Every degree-31 polynomial requires seven products for
+exact evaluation, but is a coefficient limit of exact degree-32
+six-product outputs. A second construction evaluates every real polynomial
 of degree sixteen with at most five products, and hence every even real
 polynomial of degree thirty-two with at most six. For general real
 degree-32 polynomials with every noncubic coefficient fixed, a third
@@ -173,6 +175,39 @@ Finally, a degree-32 polynomial with vanishing odd coefficients has the
 form $f(X^2)$ with $\deg f=16$. One extra product computes $X^2$.
 \end{proof}
 
+\section{Degree thirty-one in the ambient coefficient closure}
+
+\begin{theorem}\label{thm:border}
+For every real polynomial $q$ of degree exactly $31$ there exists
+$\delta>0$ such that every real $s$ with $0<|s|<\delta$ gives an exact
+six-product program for $q+sX^{32}$. In $\mathbb R^{33}$ the closure of
+the exactly degree-32 six-product outputs contains the entire hyperplane
+$v_{32}=0$.
+\end{theorem}
+
+\begin{proof}
+A dyadic certificate for the family with product degrees $2,4,8,12,20,32$
+verifies a closed 33-dimensional coefficient cube of radius $2^{-38}$
+about $X^{32}+X^{31}$. With $r=2^{-23}$ the integer interval replay
+bounds the contraction factor by $1/2$, the preconditioned center error
+by $117354/2^{80}$, and the preconditioner norm by $10815$. These
+bounds give $117354/2^{80}+10815\cdot2^{-38}+r/2<r$. Invertibility
+and the fixed-point argument therefore give exact programs throughout
+the target cube.
+
+Let $a=[X^{31}]q\ne0$, set $h=a/s$ and put $p_s=q+sX^{32}$.
+In $p_s(hX)/(a h^{31})$ the coefficients in degrees 32 and 31 are both
+one. Its remaining coefficients are $(q_i/a)(s/a)^{31-i}$, which tend
+to zero as $s$ tends to zero from either side. Reverse the two scalings
+to obtain a program for $p_s$. Thus $q$ is in the ambient closure.
+The degree-31 polynomials are dense in the hyperplane $v_{32}=0$,
+which proves the second assertion.
+\end{proof}
+
+The exact minimum of seven products for $q$ is compatible with this
+theorem because the approximants $p_s$ have degree 32. At degree 31 the
+MF-25 density condition requires approximants of degree 31.
+
 \section{Both tails of the cubic coefficient}
 
 Set $\varepsilon=2^{-26}$ and
@@ -269,6 +304,10 @@ The command \texttt{lake build} also checks the following modules.
   \item \texttt{Degree32EvenResult} checks
   Theorem~\ref{thm:even} on the actual five-gate program. Its rank
   certificate uses 17 evaluation points and a free output scale.
+  \item The cube at $X^{32}+X^{31}$ is verified in
+  \texttt{Degree31BoundaryCube}. Its application to limits in
+  Theorem~\ref{thm:border} is verified in
+  \texttt{MultiplicationDegree31Border}.
   \item \texttt{Degree32CubicResult} checks the sparse target cube.
   \texttt{MultiplicationCubicTail} checks the explicit threshold in
   Theorem~\ref{thm:tails}. The companion

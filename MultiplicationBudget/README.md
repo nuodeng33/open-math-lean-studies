@@ -21,6 +21,17 @@ polynomial. The proof gives no explicit `H` or missed target. A miss at a
 target of unknown membership in `U` leaves the density question open.
 [Formal statement and proof](../MatrixFormal/MatrixCertificates/MultiplicationGenericExact.lean)
 
+## Exact cost and limits at degree 31
+
+Fix any real polynomial \(q\) of degree exactly 31. It requires seven
+nonscalar products to compute exactly. Nevertheless, \(q+sX^{32}\) is
+an exact six-product output for every sufficiently small nonzero real \(s\),
+of either sign. Every lower coefficient of \(q\) is held fixed.
+Consequently the entire hyperplane of polynomials of degree at most 31
+lies in the coefficient closure of the **exactly degree-32** six-product
+outputs in \(\mathbb R^{33}\). MF-25 uses same-degree approximants in its
+definition of \(d(6)\). [Formal statement and proof](../MatrixFormal/MatrixCertificates/MultiplicationDegree31Border.lean)
+
 ## Both tails of every cubic-coefficient line
 
 Fix the 32 noncubic coefficients of a real polynomial of degree 32, including

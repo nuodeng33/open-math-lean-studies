@@ -19,6 +19,7 @@ jobs:
       - run: python3 MultiplicationBudget/degree32/query_checks/test_universal_query.py
       - run: python3 MultiplicationBudget/degree32/guarded_B/test_recover.py
       - run: python3 MultiplicationBudget/degree32/cubic/verify.py
+      - run: python3 MultiplicationBudget/degree32/degree31_boundary/verify.py
   lean:
     runs-on: ubuntu-24.04
     strategy:
@@ -47,7 +48,7 @@ jobs:
             MatrixFormal/.lake/build/lib/lean/MatrixCertificates/MultiplicationThirtyRows
             MatrixFormal/.lake/build/ir/MatrixCertificates/MultiplicationThirtyRows
           key: lean-rows-v1-${{ runner.os }}-${{ hashFiles('MatrixFormal/lean-toolchain', 'MatrixFormal/lake-manifest.json', 'MatrixFormal/lakefile.toml', 'MatrixFormal/MatrixCertificates/Interval*.lean', 'MatrixFormal/MatrixCertificates/Degree30Tools.lean', 'MatrixFormal/MatrixCertificates/MultiplicationThirty*.lean', 'MatrixFormal/MatrixCertificates/MultiplicationThirtyRows/*.lean') }}
-      - name: Verify matrix and polynomial theorems
+      - name: Verify matrix and degree-30 certificate rows
         if: matrix.project == 'MatrixFormal'
         run: |
           for patch in 0 1; do
@@ -70,11 +71,21 @@ jobs:
           for group in 0 1 2 3; do
             lake build "MatrixCertificates.MultiplicationThirtyBounds${group}"
           done
-          for group in 0 2; do
-            lake build "MatrixCertificates.Degree32CubicChecks${group}" \
-              "MatrixCertificates.Degree32CubicChecks$((group + 1))"
+      - name: Verify the product20 inverse
+        if: matrix.project == 'MatrixFormal'
+        run: lake build MatrixCertificates.Degree32BLinear
+      - name: Verify degree-32 coefficient cubes
+        if: matrix.project == 'MatrixFormal'
+        run: |
+          for family in Degree32Cubic Degree31Boundary; do
+            for group in 0 2; do
+              lake build "MatrixCertificates.${family}Checks${group}" \
+                "MatrixCertificates.${family}Checks$((group + 1))"
+            done
           done
-          lake build
+      - name: Verify the complete matrix theorem library
+        if: matrix.project == 'MatrixFormal'
+        run: lake build
       - name: Verify two-hidden-layer results
         if: matrix.project == 'ReluResearch'
         run: lake build
