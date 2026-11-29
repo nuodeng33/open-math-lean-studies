@@ -50,11 +50,13 @@ target of unknown membership in `U` leaves the density question open.
 ## Testing only targets with a fivefold root
 
 It suffices to test the targets `x⁵r(x)` for all real polynomials `r` of
-degree exactly 27. The value `d(6) = 32` holds if and only if every such
-target belongs to the closure of the three chart images in the full 33
-coefficient coordinates. The approximating circuits can vary the five low
-coefficients. A single target in this family outside the closure would
-give `d(6) = 30`.
+degree exactly 27. The value `d(6) = 32` holds if and only if the exact
+outputs of the three charts with coefficients 0 through 4 equal to zero
+are dense in this slice. Here the approximating polynomials also have all
+five low coefficients exactly zero. Consequently `d(6) = 30` holds if and
+only if some nonempty relatively open subset of this slice contains no
+such output. A gap in a single chart would still require checking the other two.
+[Intrinsic density and relative-hole theorems](../MatrixFormal/MatrixCertificates/MultiplicationFivefoldSlice.lean)
 
 For a degree-32 target `p`, put `μ = −p₃₁/(32p₃₂)`. The real polynomial
 `p'''(x) − (x−μ)p''''(x)` has degree 29 and hence a real root `t`.
@@ -62,8 +64,15 @@ Subtracting `p''''(t)(x−μ)⁴/24` cancels the third and fourth derivatives
 there. Subtracting the Taylor quadratic of the remainder gives a zero of
 multiplicity at least five. To transfer approximations back, each actual
 chart provides its own centroid quartic and the three quadratic readout
-terms. Their coefficients converge under this construction.
-[Lean equivalence](../MatrixFormal/MatrixCertificates/MultiplicationFivefold.lean)
+terms. Their coefficients converge under this construction. This first
+gives an ambient-closure test. Input translation preserves each chart,
+including at degenerate source weights. After the centroid-quartic and
+quadratic corrections and an input translation, the global equivalence
+between closure membership and exact membership pulls back to the set
+where a single polynomial in 28 slice parameters is nonzero. The proof
+establishes that this polynomial is nonzero but does not give explicit
+coefficients for it.
+[Ambient test](../MatrixFormal/MatrixCertificates/MultiplicationFivefold.lean) · [Translation of each chart](../MatrixFormal/MatrixCertificates/MultiplicationWireTranslation.lean)
 
 ## Exact cost and limits at degree 31
 
