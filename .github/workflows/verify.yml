@@ -4,7 +4,7 @@ permissions:
   contents: read
 concurrency:
   group: verify-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   exact-certificates:
     runs-on: ubuntu-24.04
@@ -36,7 +36,15 @@ jobs:
         run: |
           mapfile -t imports < <(git grep -h '^import Mathlib\.' -- '*.lean' | awk '{print $2}' | sort -u)
           lake exe cache get "${imports[@]}"
-      - name: Verify four-stage theorem
+      - name: Reuse identically sourced degree-30 row proofs
+        if: matrix.project == 'MatrixFormal'
+        uses: actions/cache@v4
+        with:
+          path: |
+            MatrixFormal/.lake/build/lib/lean/MatrixCertificates/MultiplicationThirtyRows
+            MatrixFormal/.lake/build/ir/MatrixCertificates/MultiplicationThirtyRows
+          key: lean-rows-v1-${{ runner.os }}-${{ hashFiles('MatrixFormal/lean-toolchain', 'MatrixFormal/lake-manifest.json', 'MatrixFormal/lakefile.toml', 'MatrixFormal/MatrixCertificates/Interval*.lean', 'MatrixFormal/MatrixCertificates/Degree30Tools.lean', 'MatrixFormal/MatrixCertificates/MultiplicationThirty*.lean', 'MatrixFormal/MatrixCertificates/MultiplicationThirtyRows/*.lean') }}
+      - name: Verify matrix and polynomial theorems
         if: matrix.project == 'MatrixFormal'
         run: |
           for patch in 0 1; do
@@ -63,3 +71,8 @@ jobs:
       - name: Verify two-hidden-layer results
         if: matrix.project == 'ReluResearch'
         run: lake build
+      - name: Check the degree-32 chart lemmas
+        if: matrix.project == 'MatrixFormal'
+        run: |
+          lake env lean ../MultiplicationBudget/degree32/alternative/WeightedFiber.lean
+          lake env lean ../MultiplicationBudget/degree32/alternative/CubicLift.lean

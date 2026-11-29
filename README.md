@@ -4,9 +4,9 @@ Lean 4 research on real polynomial evaluation, four-stage collocation and seven-
 
 ## Exact multiplication cost at degree 30
 
-Every real polynomial of degree exactly 30 has minimum straight-line cost **six nonscalar multiplications** when real linear combinations of available registers are free. Lean checks an interval certificate for every coefficient vector in a neighborhood of the monomial, the scaling argument that covers all inputs of that degree, and the impossibility of using five gates. The six-product same-degree density problem at degree 32 remains open.
+Every real polynomial of degree exactly 30 has minimum straight-line cost **six nonscalar multiplications** when real linear combinations of available registers are free. Every polynomial of degree exactly 31 has minimum cost **seven**. Lean checks the coefficient certificate, scaling argument, gate-count lower bounds, and the exclusion of dense coverage at every degree above 32. The remaining question is global six-product same-degree density at degree 32.
 
-[Paper draft (PDF)](MultiplicationBudget/degree30/manuscript.pdf) · [Lean theorem](MatrixFormal/MatrixCertificates/Degree30Result.lean) · [Exact certificate and replay](MultiplicationBudget/degree30)
+[Paper draft (PDF)](MultiplicationBudget/degree30/manuscript.pdf) · [Exact degree-30 cost](MatrixFormal/MatrixCertificates/Degree30Result.lean) · [Exact degree-31 cost](MatrixFormal/MatrixCertificates/Degree31Result.lean) · [The full maximum is 30 or 32](MatrixFormal/MatrixCertificates/MultiplicationDichotomy.lean) · [Certificate and replay](MultiplicationBudget/degree30)
 
 ## A positive diagonal on a full interval of collocation grids
 

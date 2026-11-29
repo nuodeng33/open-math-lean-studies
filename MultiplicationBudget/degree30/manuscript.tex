@@ -38,10 +38,14 @@ Let $d(6)$ be the largest degree $r$ for which the exactly degree-$r$
 outputs of six or fewer products are dense in the real degree-$r$
 coefficient locus. Our result provides exact, hence dense, coverage at
 30. The \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/3de4136c98c213ce2ee322256b305e85d37c1d92/matrix-functions-and-stability/MF-25/README.md}{MF-25 catalog}
-previously recorded $24\le d(6)\le32$. Combining its recorded upper
-bound with our exclusion of 31 leaves $d(6)\in\{30,32\}$. The upper bound
-in this comparison is taken from that source. Exclusion of a single
-degree does not imply exclusion of all larger degrees.
+previously recorded $24\le d(6)\le32$. We independently formalize the
+upper bound by normalizing the finitely many growing degree paths above
+32. Each such degree-$r$ family is covered by polynomial charts with
+fewer than $r+1$ parameters. The images lie in a proper algebraic
+hypersurface, so their finite union is not dense in the leading-coefficient
+locus over the reals. This bound and the degree-31 exclusion yield
+$d(6)\in\{30,32\}$. Exclusion of a single degree alone would not imply
+exclusion of larger degrees.
 
 \section{The six-gate family}
 The following table defines a normalized family. Begin with $Q_0=1$
@@ -106,6 +110,9 @@ degrees after at most six gates by
 \]
 If any degree-30 output took at most five gates, one further product
 with the available input $X$ would give a degree-31 output.
+Conversely, any degree-31 polynomial is $Xq+p(0)$ with $\deg q=30$,
+so it has minimum cost seven. This last corollary is checked in
+\texttt{MatrixCertificates.Degree31Result}.
 
 \section{Reproduction and scope}
 Run \texttt{python verify.py} in this directory for a standard-library
@@ -114,7 +121,9 @@ project run \texttt{lake build MatrixCertificates.Degree30Result}.
 The theorem \texttt{MultiplicationBudget.minimal\_cost\_degree\_thirty}
 combines both directions in the straight-line program model. Its transitive
 axiom list consists of \texttt{propext}, \texttt{Classical.choice} and
-\texttt{Quot.sound}. Code discovery,
+\texttt{Quot.sound}. Building \texttt{MatrixCertificates.MultiplicationDichotomy}
+also checks the upper bound and the two-value conclusion directly for the
+supremum in the same-degree real closure model. Code discovery,
 proof development, and drafting used AI assistance; historical priority
 and journal acceptance have not been determined. The subjects of neighboring
 results include Jarlebring and Lorentzon's
