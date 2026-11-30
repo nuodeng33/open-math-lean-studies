@@ -19,6 +19,8 @@ Every real polynomial of degree exactly 30 has minimum straight-line cost **six 
 
 For degree 32, Lean certifies that global density is equivalent to density of the union of three register schedules. Their final two products have degrees 16 then 32, 20 then 32, or 24 then 32. Each image contains a real open set. The theorem leaves open whether the union misses an open region. [Classification and verification](MatrixFormal/MatrixCertificates/MultiplicationClassifyResult.lean)
 
+In the centered effective model for the 20 then 32 schedule, two explicit integer parameter vectors give the same polynomial. Lean proves that every sufficiently close centered monic target has two actual six-product circuits with different degree-eight coefficients in the degree-twelve register. A separate exact interval calculation gives at least 314 distinct degree-six coefficients of the degree-eight register throughout a neighborhood of the first benchmark target. This bounds the generic degree of the centered effective map from below. Its parity remains open. [Two-branch Lean proof](MatrixFormal/MatrixCertificates/Degree32TwoBranches.lean) · [314-branch certificates and verifier](https://github.com/nuodeng33/open-math-lean-studies/releases/download/mf25-degree32-sample-2048/b-314-branches.zip)
+
 ## A positive diagonal on a full interval of collocation grids
 
 For every real $q$ between $1/3$ and $1/2$, inclusive, consider the nodes $(q^3,q^2,q,1)$. Let $A$ be their four-stage integration matrix. Entry $(i,j)$ is the integral of the $j$-th Lagrange basis polynomial from zero to node $i$. There exists a positive real diagonal matrix $D$, depending on $q$, such that

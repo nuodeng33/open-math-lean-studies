@@ -12,6 +12,7 @@ import MatrixCertificates.MultiplicationClassifyResult
 import MatrixCertificates.MultiplicationHole
 import MatrixCertificates.Degree32BLinear
 import MatrixCertificates.Degree32BGeneric
+import MatrixCertificates.Degree32TwoBranches
 import MatrixCertificates.Degree32FiveCoefficients
 import MatrixCertificates.MultiplicationUniversalQuery
 import MatrixCertificates.MultiplicationOddFiber
