@@ -1,5 +1,7 @@
 # 研究成果与未决问题
 
+2026 年 11 月 30 日。**MF-25 同次模型的最终取值仍开放。** [Lean 阅读导航](MatrixFormal/README.md) · [计算证书与复算指南](MultiplicationBudget/degree32/parity/README.md)
+
 ## MF-25 还差哪一步
 
 从 $1,x$ 出发，允许免费取已有寄存器的实线性组合，只计两个寄存器表达式相乘的次数。对次数恰为 $r$ 的实多项式，要求逼近它的六次乘法输出也恰为 $r$ 次，并在实系数的欧氏拓扑下收敛。记满足全体目标均可这样逼近的最大次数为 $d(6)$。Lean 已证明 **$d(6)=30$ 或 $32$**。决定答案还需要判断三类电路在 32 次实系数空间中的像的并集是否稠密。[原题](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/3de4136c98c213ce2ee322256b305e85d37c1d92/matrix-functions-and-stability/MF-25/README.md) · [Lean 中的定义和二择一定理](MatrixFormal/MatrixCertificates/MultiplicationDichotomy.lean) · [三类电路的等价命题](MatrixFormal/MatrixCertificates/MultiplicationClassifyResult.lean)
@@ -28,6 +30,18 @@
 B 类已有的三个连续坐标交换给出泛型复次数 36、354、2,658。完整 B 映射还剩两次交换，其泛型次数的奇偶性仍未知。已公开的 314 个局部实分支为下界。在有序参数空间中，A 和 C 的交换对称性给出一般实目标上有限复纤维的偶性。三者都未给出共同空洞或全局覆盖。[B 类交换证书](https://github.com/nuodeng33/open-math-lean-studies/releases/download/mf25-degree32-sample-2048/B-field-exchange-2658.zip) · [314 分支证书](https://github.com/nuodeng33/open-math-lean-studies/releases/download/mf25-degree32-sample-2048/b-314-branches.zip) · [A、C 的 Lean 偶性定理](MatrixFormal/MatrixCertificates/MultiplicationSwapParity.lean)
 
 要得出 30，一条充分路线是找到三类实像的并集的闭包遗漏的非空实开集。有限参数求解失败仍须排除参数发散时逼近目标的可能。要得出 32，需要证明该并集在所有实 32 次目标中稠密。上述计算已经纳入一个无穷远情形，两条路线均未走通。[开放集判据](MatrixFormal/MatrixCertificates/Degree32SevenCost.lean)
+
+## B 类奇偶性算到了哪里
+
+判定 32 的一条充分路线，是证明 B 类映射在稠密的实目标集上具有奇数个不同的复原像。非实原像成共轭对，因此每个这样的目标都有实原像。项目在特征零的一般纤维上计数，须保留重数及可能逃向无穷远的分支。相反，判定 30 可以通过一个非空实开集实现，只要证明其中所有目标都与三类六乘法输出隔开。[Lean 奇纤维判据](MatrixFormal/MatrixCertificates/MultiplicationOddFiber.lean) · [共同开集上的等价判据](MatrixFormal/MatrixCertificates/MultiplicationGenericExact.lean)
+
+| B 类的算术记录 | 结论 | 证据类型 |
+| --- | --- | --- |
+| 132 个稳定赋值位置 | 129 个已有单独奇偶性。第 4、5 组的贡献之和为偶数，两组各自奇偶仍未知。合并后有 131 个位置计入小计，小计为奇数。第 1 组是稳定部分唯一尚影响总和的一项。 | 特征零论证、精确计算与[逐组账本](MultiplicationBudget/degree32/parity/checkpoint.json) |
+| 第 21 组 | 已证明整组贡献为偶数。可能中心的一个坐标只能落在次数为 82、82、164、280 的四个不可约因子上。上界论证检查了 212 个锥，两条独立的精确计算核对了特征零原方程。 | [发布证书](https://github.com/nuodeng33/open-math-lean-studies/releases/tag/mf25-parity-checkpoint-20261130) |
+| 非稳定部分 | 在指定筛查中，1,055 个互不重叠的区域已有 666 个排除。余下至多 389 个，其中 367 个通过现有必要条件，21 个求解超时，1 个达到枚举限额。每个区域可能含有零个或多个真实分支。 | 分区记录、求解回执和未决状态 |
+
+因此，若以 $s_1$ 和 $n$ 分别记第 1 组与全部非稳定分支的贡献，则 B 类总次数满足 $D_B\equiv1+s_1+n\pmod 2$。两项仍未定。即使最终算出 B 类总次数为偶数，也仍需其他论证才能区分 30 和 32。本轮的稳定组与非稳定分区结论属于计算代数研究，最终取值尚无 Lean 证明。[证据范围与复算命令](MultiplicationBudget/degree32/parity/README.md)
 
 ## 其他题目与论文
 

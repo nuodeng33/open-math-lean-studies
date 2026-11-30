@@ -1,5 +1,7 @@
 # Six-product real polynomial evaluation
 
+[November 2026 research summary (中文)](../RESULTS.zh-CN.md) · [Stable parity ledger and data check](degree32/parity/README.md)
+
 Start with 1 and x, allow arbitrary real linear combinations, and charge one gate when two available polynomials are multiplied. For the real same-degree formulation of MF-25, the maximum **d(6) is 30 or 32**. Both bounds and the omission of 31 are checked directly from the definitions in [Lean](../MatrixFormal/MatrixCertificates/MultiplicationDichotomy.lean). The existence proof gives exact representations for every real polynomial of degree 30. The particular real degree-30 truncated Taylor polynomial constructed by Jarlebring and Lorentzon is an earlier result.
 
 ## The real clause of the published closure conjecture
@@ -19,6 +21,14 @@ leave the exact unrestricted maxima and the complex-coefficient clause
 undetermined. The MF-25 catalog takes the real Euclidean closure of outputs
 of the target degree only. Its six-product decision remains open.
 [Formal definitions and refutation](../MatrixFormal/MatrixCertificates/Degree31AmbientClosure.lean) · [Catalog definition](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/3de4136c98c213ce2ee322256b305e85d37c1d92/matrix-functions-and-stability/MF-25/README.md#problem-statement)
+
+## Degree-32 local and arithmetic certificates
+
+In the centered effective model for the 20 then 32 schedule, two explicit integer parameter vectors give the same polynomial. Lean proves that every sufficiently close centered monic target has two actual six-product circuits with different degree-eight coefficients in the degree-twelve register. A separate exact interval calculation gives at least 314 distinct degree-six coefficients of the degree-eight register throughout a neighborhood of the first benchmark target. This bounds the generic degree of the centered effective map from below. Its parity remains open. [Two-branch Lean proof](../MatrixFormal/MatrixCertificates/Degree32TwoBranches.lean) · [314-branch certificates and verifier](https://github.com/nuodeng33/open-math-lean-studies/releases/download/mf25-degree32-sample-2048/b-314-branches.zip)
+
+Over characteristic zero, three successive coordinate exchanges for the centered effective B map have generic degrees 36, 354, and 2,658. The computations keep the remaining source and target coordinates as independent parameters. Two more exchanges are needed for the full degree. Lean checks the general field-norm identity that preserves multiplicity in an exchange. The accompanying archive gives the pole arguments and exact arithmetic checks for the three degrees. For the ordered normalized A and C maps, Lean proves even cardinality of every finite complex fibre over real targets outside a proper algebraic exception. [Field-exchange theorem](../MatrixFormal/MatrixCertificates/MultiplicationFieldExchange.lean) · [Three degree certificates](https://github.com/nuodeng33/open-math-lean-studies/releases/download/mf25-degree32-sample-2048/B-field-exchange-2658.zip) · [A and C parity](../MatrixFormal/MatrixCertificates/MultiplicationSwapParity.lean)
+
+For the normalized A and C charts, a real unordered pair of operand rows lifts to two real rows exactly when its symmetric rank-at-most-one matrix of half-difference products has nonnegative trace. Positive trace gives two orderings, and negative trace gives conjugate rows. For C an explicit rational degree-32 target has both types of representation throughout a neighborhood in the 33 real coefficients. The A certificate obtains coexistence near a separate target by a submersion argument. Deciding whether the three real charts jointly miss an open set still requires a global argument. [Lean real-lift criterion](../MatrixFormal/MatrixCertificates/MultiplicationRealFactorDescent.lean) · [C neighborhood theorem](../MatrixFormal/MatrixCertificates/Product24TwinNeighborhood.lean) · [Exact A and C certificates](https://github.com/nuodeng33/open-math-lean-studies/releases/download/mf25-degree32-sample-2048/AC-real-forms.zip)
 
 ## The degree-32 decision on a common open set
 
