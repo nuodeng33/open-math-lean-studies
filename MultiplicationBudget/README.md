@@ -4,6 +4,8 @@
 
 Start with 1 and x, allow arbitrary real linear combinations, and charge one gate when two available polynomials are multiplied. For the real same-degree formulation of MF-25, the maximum **d(6) is 30 or 32**. Both bounds and the omission of 31 are checked directly from the definitions in [Lean](../MatrixFormal/MatrixCertificates/MultiplicationDichotomy.lean). The existence proof gives exact representations for every real polynomial of degree 30. The particular real degree-30 truncated Taylor polynomial constructed by Jarlebring and Lorentzon is an earlier result.
 
+[MF-25 preprint, v2](https://doi.org/10.5281/zenodo.24690891) · [Taylor preprint](https://doi.org/10.5281/zenodo.24690907)
+
 ## The real clause of the published closure conjecture
 
 Jarlebring and Lorentzon's Conjecture 5.2 predicts the value 30 for real
@@ -16,9 +18,7 @@ In the ambient space of 65 real coefficients, the Euclidean closure of that
 output set contains every polynomial of degree at most 31. Its real Zariski
 closure contains every polynomial of degree at most 32. Consequently the
 predicted maximum of 30 is false under the stated real Zariski convention
-and also under the full-output Euclidean convention. These lower bounds
-leave the exact unrestricted maxima and the complex-coefficient clause
-undetermined. The MF-25 catalog takes the real Euclidean closure of outputs
+and also under the full-output Euclidean convention. These direct real bounds complement the earlier [complex full-output degree-34 result](https://github.com/QwersykBot/six-product-closure/tree/61426df9115228e69820a5d218fd729c11cbc859), which already implies the real Zariski inclusion. The exact real Euclidean maximum is not determined here. The MF-25 catalog takes the real Euclidean closure of outputs
 of the target degree only. Its six-product decision remains open.
 [Formal definitions and refutation](../MatrixFormal/MatrixCertificates/Degree31AmbientClosure.lean) · [Catalog definition](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/3de4136c98c213ce2ee322256b305e85d37c1d92/matrix-functions-and-stability/MF-25/README.md#problem-statement)
 

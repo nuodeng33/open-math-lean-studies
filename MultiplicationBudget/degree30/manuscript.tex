@@ -1,30 +1,42 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
-\hypersetup{hidelinks}
+\hypersetup{hidelinks,pdfauthor={Minrui Xu},pdftitle={Real Polynomial Evaluation with Six Products: Exact Costs and Euclidean Closure}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
-\title{Real polynomial evaluation with six products\\
-and a conjecture on coefficient closure:\\[0.4em]
-{\large Disproof of the real case of Jarlebring and Lorentzon's Conjecture 5.2}}
-\author{Minrui Xu}
-\date{30 November 2026}
+\title{Real Polynomial Evaluation with Six Products:\\ Exact Costs and Euclidean Closure}
+\author{Minrui Xu\\{\small\href{https://orcid.org/0009-0004-9123-7093}{ORCID 0009-0004-9123-7093}}}
+\date{1 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-The real clause of Conjecture 5.2 of Jarlebring and Lorentzon predicts
-that 30 is the largest degree fully covered by the closure of all real
-six-product outputs. We prove that their real Zariski closure contains
-every polynomial of degree at most 32. Even the Euclidean closure
-contains every polynomial of degree at most 31. Both lower bounds
-exclude the proposed value. For exact computation, every polynomial
-of degree 30 has minimum cost six, and every
-polynomial of degree 31 has minimum cost seven. We also construct exact
-six-product programs for all even degree-32 targets and for both tails
-of each degree-32 cubic-coefficient line. The separate question of real
-Euclidean density with same-degree approximants remains open at degree 32.
+In the real straight-line model with free linear combinations, every polynomial of degree exactly 30 has minimum cost six nonscalar multiplications, and every polynomial of degree exactly 31 has minimum cost seven. For MF-25, which requires same-degree approximants, the six-product maximum is therefore either 30 or 32. Degree-32 density remains open. We give a direct real proof that the Euclidean closure of all six-product outputs contains every real polynomial of degree at most 31, and that their real Zariski closure contains every polynomial of degree at most 32. The latter contradicts the real clause of Jarlebring and Lorentzon's Conjecture 5.2 and already follows from earlier complex ambient-closure work. The degree-32 results also cover every even target and both tails on each line obtained by varying the cubic coefficient. Lean checks the exact-cost, closure and coverage theorems.
 \end{abstract}
 
+\paragraph{Prior work and scope.} Jarlebring and Lorentzon's published conjecture concerns the closure of the
+whole output set~\cite{JL}. For seven products Webb proved complex closure
+degree 47~\cite{W}. QwersykBot adapted Webb's approach to six products,
+obtaining complex closure degree 34~\cite{Q}. This earlier result already
+implies the real Zariski inclusion below. Jarlebring also \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/396\#issuecomment-7220352789}{reported two independent prior agent claims} on November 27.
+The catalog~\cite{N396} instead requires real Euclidean approximation at fixed
+degree. PR~398~\cite{N398} supplied the upper bound 32 and PR~402~\cite{N402} exact coverage at 24.
+Here the lower bound rises to 30 and exact degree 31 is excluded.
+
+Paterson and Stockmeyer introduced the classical nonscalar cost model~\cite{PS}.
+Fasi quantified product counts within the Paterson--Stockmeyer family and related
+rational schemes~\cite{Fasi}. Sastre and collaborators developed lower-product
+evaluation schemes~\cite{Sastre,SI}; optimized Taylor approximations and
+numerical stability are studied in~\cite{BBC,I}. Here cost counts exact
+polynomial identities using arbitrary real scalar weights. Matching a
+Taylor expansion through a given order alone does not give such an identity.
+
+\paragraph{Contribution.}
+The ambient Zariski implication is prior mathematics. The argument in
+Section~\ref{sec:ambient} gives an independent real proof and a Lean
+formalization. The explicit real Euclidean degenerations supply different
+information. The exact costs at degrees 30 and 31 improve the catalog
+bound; the certified enclosures and their arithmetic replay document the
+constructions. We claim no historical priority for the closure disproof.
 \section{Statement}
 In each gate one multiplies two real linear combinations of all the
 previously available polynomials. All these combinations and the final
@@ -49,7 +61,7 @@ nonscalar multiplications and cannot be evaluated with five or fewer.
 Let $d(6)$ be the largest degree $r$ for which the exactly degree-$r$
 outputs of six or fewer products are dense in the real degree-$r$
 coefficient locus. Our result provides exact, hence dense, coverage at
-30. The \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/3de4136c98c213ce2ee322256b305e85d37c1d92/matrix-functions-and-stability/MF-25/README.md}{MF-25 catalog}
+30. The \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/d93f90a789551c66ebfce8d54400ab2f7377f55d/matrix-functions-and-stability/MF-25/README.md}{MF-25 catalog}
 previously recorded $24\le d(6)\le32$. We independently formalize the
 upper bound by normalizing the finitely many growing degree paths above
 32. Each such degree-$r$ family is covered by polynomial charts with
@@ -73,7 +85,7 @@ Second head $b$ & 1 & 2 & 4 & 8 & 10 & 20
 \end{tabular}
 \end{center}
 There are 27 factor parameters and eight readout parameters. Fix four of
-the 35 and vary the 31 specified in \texttt{certificate.json}. Let
+the 35 and vary the 31 specified in \texttt{degree30/certificate.json}. Let
 $F(x)\in\mathbb R^{31}$ be the output coefficients ordered from
 degree zero to degree thirty, at displacement $x$ from the specified
 center. The values of the center, active indices and preconditioner $R$
@@ -113,10 +125,38 @@ coefficients of $p_t$ tend to those of $X^{30}$. Choose $t$ small
 enough to fall in the certified cube, then substitute $tX$ for $X$ and
 multiply the output by $L/t^{30}$. These are free modifications.
 
-For the lower bound on cost, the accompanying degree-filtration proof
-accounts for possible leading-coefficient cancellations when products are
-adjoined to the available linear span. It bounds the possible natural
-degrees after at most six gates by
+For the lower bound we use a finite cover of possible degrees. At a gate let
+$V$ be the available linear span and let $S$ contain the natural degrees
+of all its elements (with zero assigned degree zero). Start with $S=\{0,1\}$.
+Keep a history $H$ of ordered operand-degree pairs already used: for every
+$(a,b)\in H$, some $F,G,FG\in V$ witness those degrees. A new gate with
+operands $f,g\in V$ of degrees $a,b$ enlarges $V$ to $V+\mathbb R fg$.
+Every possible readout has the form $v+cfg$ with $v\in V$. A constant
+operand enlarges no span. For positive operand degrees use these rules:
+\begin{itemize}
+\item For a new pair with $a+b\notin S$, add $a+b$ to $S$.
+If $c\ne0$, the product term and $v$ cannot have the same degree.
+\item For a new pair with $a+b\in S$, allow \emph{every} degree from
+zero through $a+b$ as well as $S$. This includes all cancellations
+against the old span, even if several successive coefficients vanish.
+\item For a repeated pair, let $a^-$ be the largest member of $S$ below
+$a$, and define $b^-$ similarly. Subtract suitable multiples of the
+earlier operands to write $f=\alpha F+u$, $g=\beta G+w$. Matching the
+leading coefficients gives $\deg u\le a^-$, $\deg w\le b^-$ for
+nonzero remainders, since both remainders belong to $V$. Now
+\[
+ fg-\alpha\beta FG=u g+\alpha Fw .
+\]
+The removed product is already in $V$. Add all degrees through
+$\max(a^-+b,a+b^-)$ to $S$: adding the error to an old element either
+preserves its higher degree or stays within this bound.
+\end{itemize}
+Insert $(a,b)$ into $H$ and recurse over every ordered pair in the
+current finite cover. Induction on the gates includes every actual program;
+the cover need not be sharp. With $k$ gates left, a branch may stop when
+$2^k\max S\le28$, since one gate at most doubles the maximal degree.
+Checking all budgets from zero to six gives the following necessary
+condition on the final natural degree:
 \[
  \{0,\ldots,28\}\ \cup\ \{30,32,33,34,36,40,48,64\}.
 \]
@@ -212,7 +252,7 @@ The exact minimum of seven products for $q$ is compatible with this
 theorem because the approximants $p_s$ have degree 32. At degree 31 the
 MF-25 density condition requires approximants of degree 31.
 
-\section{The real clause of the full-output closure conjecture}
+\section{The real clause of the full-output closure conjecture}\label{sec:ambient}
 
 Let $\mathcal C_6\subseteq\mathbb R^{65}$ be the coefficient vectors of
 all real polynomials computable with at most six products. Pad the
@@ -256,10 +296,15 @@ is identically zero. Intersecting all such zero sets gives the real
 Zariski closure and proves the second inclusion.
 \end{proof}
 
-The theorem gives lower bounds. Determining the exact maxima would
-also require upper bounds for the unrestricted closures. The complex
-clause of Conjecture 5.2 and the real same-degree decision are separate
-questions.
+The bounds above follow from real circuits. They do not assert
+priority for the ambient-closure disproof. QwersykBot's earlier complex
+closure result gives maximum 34. For the universal circuit map defined
+over the reals, a real equation vanishing on its real image pulls back
+to the zero polynomial, hence also vanishes on the complex image.
+Complex coverage through 34 therefore already implies real Zariski
+coverage through 34. This argument does not imply real Euclidean
+coverage or exact representation. Our contribution here is the direct
+real proof, the real Euclidean boundary result and their formalization.
 
 \section{Both tails of the cubic coefficient}
 
@@ -298,67 +343,16 @@ $|p_i/L|\,|t|^{32-i}\le\varepsilon$. Hence $q$ is in the certified
 cube, and $P_b(X)=(L/t^{32})q(tX)$ has the same product bound.
 \end{proof}
 
-The threshold depends on the fixed noncubic coefficients. The theorem
-leaves open whether bounded intervals on some lines contain targets
-outside the closure of the exactly degree-32 outputs obtainable with at
-most six products.
-
-\section{A common open set for the remaining decision}
-
-Every real polynomial $p$ of degree 32 admits a seven-product program.
-Write $p=X^2q+\ell$, with $\deg q=30$ and $\deg\ell\le1$. The six-product
-construction for $q$ retains $X^2$. In general its first product of two
-affine inputs can be recovered from $1,X,X^2$, so $X^2$ itself may be
-used as the first gate. Multiplying $q$ by this register and adding
-$\ell$ finishes the program. Consequently $d(6)=30$ holds exactly when
-some nonempty open set of degree-32 targets has minimum cost seven
-at every point. The open set is needed since $d(6)$ is defined using
-coefficient closure.
-
-Write $v=(v_0,\ldots,v_{32})$ for the coefficients in increasing degree,
-and let $S$ be the set of exact degree-32 outputs obtainable with at most
-six products. Describe each product by the degrees of the heads of its
-two operands. The first four pairs are $(1,1),(2,2),(4,4),(8,4)$.
-The last two pairs in the three families are respectively
-\[
- ((12,4),(16,16)),\qquad ((12,8),(20,12)),\qquad ((12,12),(24,8)).
-\]
-In each family the lower-register corrections to the operands and the
-final readout carry free real weights, as specified in
-\href{https://github.com/nuodeng33/open-math-lean-studies/blob/ee3cc9328ef75e77bc062f8346457285a6b55001/MatrixFormal/MatrixCertificates/MultiplicationGenericExact.lean}{the formal chart images}.
-Write $I$ for the union of those three images.
-
-\begin{theorem}\label{thm:open}
-There is a nonzero $H\in\mathbb R[v_0,\ldots,v_{32}]$ such that, on the
-nonempty open set $U=\{v:v_{32}H(v)\ne0\}$, membership in the Euclidean
-closure of $S$ is equivalent to membership in $I$. With the same $H$,
-$d(6)=32$ holds exactly when $U\subseteq I$, and $d(6)=30$ holds exactly
-when $U\setminus I$ is nonempty. For each $v\in U\setminus I$ there is
-a positive-radius ball about $v$ disjoint from $S$.
-\end{theorem}
-
-The classification places all the remaining outputs on a proper
-algebraic hypersurface. An exact change of generators preserves the
-entire real image of each of the three families while reducing its 35
-weights to 33. For each resulting square polynomial map, algebraic
-dependence of its 33 coordinate functions and one source coordinate gives
-a polynomial relation. Away from the zeros of its leading coefficient,
-the univariate root bound keeps that source coordinate bounded over a
-convergent sequence of targets. Doing this for all source coordinates
-gives a convergent subsequence and an exact preimage of the limit.
-Taking the product of the finitely many exceptional polynomials gives
-the common open set. It is dense in the degree-32 target space.
-Theorem~\ref{thm:open} gives no explicit $H$ and does not establish
-either alternative.
+The threshold depends on the fixed noncubic coefficients. The global same-degree density question at degree 32 remains open.
 
 \section{Reproduction and scope}
-Run \texttt{python verify.py} in this directory for a standard-library
+Run \texttt{python degree30/verify.py} in the companion archive for a standard-library
 exact rational-interval replay. In the repository's \texttt{MatrixFormal}
-project run \texttt{lake build MatrixCertificates.Degree30Result}.
-The theorem \texttt{MultiplicationBudget.minimal\_cost\_degree\_thirty}
+project run \texttt{lake build MatrixCertificates.}\allowbreak\texttt{Degree30Result}.
+The theorem \texttt{MultiplicationBudget.}\allowbreak\texttt{minimal\_cost\_degree\_thirty}
 combines both directions in the straight-line program model. Its transitive
 axiom list consists of \texttt{propext}, \texttt{Classical.choice} and
-\texttt{Quot.sound}. Building \texttt{MatrixCertificates.MultiplicationDichotomy}
+\texttt{Quot.sound}. Building \texttt{MatrixCertificates.}\allowbreak\texttt{MultiplicationDichotomy}
 also checks the upper bound and the two-value conclusion directly for the
 supremum in the same-degree real closure model.
 
@@ -378,22 +372,57 @@ The command \texttt{lake build} also checks the following modules.
   \texttt{MultiplicationCubicTail} checks the explicit threshold in
   Theorem~\ref{thm:tails}. The companion
   \texttt{degree32/cubic/verify.py} replays the integer interval bounds.
-  \item \texttt{MultiplicationGenericExact} checks
-  Theorem~\ref{thm:open} for the original degree-32 coefficient space.
-  \texttt{Degree32SevenCost} checks the seven-product upper bound and
-  the open-set criterion for its optimality.
 \end{itemize}
-Code discovery,
-proof development, and drafting used AI assistance; historical priority
-and journal acceptance have not been determined. The subjects of neighboring
-results include Jarlebring and Lorentzon's
-\href{https://doi.org/10.1137/25M1779036}{polynomial-set model} and
-the large-degree evaluation algorithms of
-\href{https://arxiv.org/abs/2607.28286}{Ib\'a\~nez et al.}
-\begin{thebibliography}{9}
-\bibitem{JL} E. Jarlebring and G. Lorentzon,
-\emph{The Polynomial Set Associated with a Fixed Number of Matrix-Matrix
-Multiplications}, SIAM Journal on Applied Algebra and Geometry (2026).
-\href{https://doi.org/10.1137/25M1779036}{doi:10.1137/25M1779036}.
+
+\paragraph{Pinned replay.}
+The audit baseline uses Lean 4.24.0 with mathlib pinned to the following revision.\par\noindent
+\texttt{f897ebcf72cd16f89ab4577d0c826cd14afaafc7}\par\noindent From a fresh clone of the
+\href{https://github.com/nuodeng33/open-math-lean-studies}{research repository}, run
+{\small\begin{verbatim}
+git checkout 9104b63a34c6dadfb6c05da4d97fc76ffe391ef5
+cd MatrixFormal
+lake exe cache get
+lake build MatrixCertificates.Degree30Result
+lake build MatrixCertificates.Degree31Result
+lake build MatrixCertificates.MultiplicationDichotomy
+lake build MatrixCertificates.Degree32EvenResult
+lake build MatrixCertificates.Degree31AmbientClosure
+lake build MatrixCertificates.MultiplicationCubicTail
+\end{verbatim}}
+The \href{https://github.com/nuodeng33/open-math-lean-studies/tree/9104b63a34c6dadfb6c05da4d97fc76ffe391ef5/MatrixFormal}{baseline source} has a \href{https://github.com/nuodeng33/open-math-lean-studies/actions/runs/46383561782}{successful baseline CI}; \href{https://github.com/nuodeng33/open-math-lean-studies/actions/runs/46459988451}{CI for the seven-module layout}. The separate
+\href{https://github.com/nuodeng33/open-math-lean-studies/tree/069e572ba678d7f2de31a98475f99c0839af2139/MatrixFormal/MatrixCertificates/Degree32BLinear}{seven-module source layout} is commit
+\texttt{069e572ba678d7f2de31a98475f99c0839af2139}. The theorem audit reports only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+From the extracted companion archive, use Python 3 with assertions enabled:
+{\small\begin{verbatim}
+python degree30/verify.py
+python degree32/degree31_boundary/verify.py
+python degree32/cubic/verify.py
+\end{verbatim}}
+SHA-256 digests of the exact certificate inputs:
+{\scriptsize\begin{verbatim}
+degree30/certificate.json
+8ac96271d7e413a2aae533a6b19cb980eeb8cdea937875a95dc9d1efccc2bb64
+degree32/degree31_boundary/certificate.json
+432e1419aa2f55c6073af22cc7e0312a64894570cb6b32b5eaf3ab07cbdf7654
+degree32/cubic/certificate.json
+5903361171e0b8beca4cd9925d7736dcd1d4bad32ee6a36630ca6055a00ce6f8
+\end{verbatim}}
+\paragraph{AI assistance.}
+OpenAI Codex assisted with mathematical exploration, drafting, and development
+of the verification code. The named author is responsible for the manuscript.
+\begin{thebibliography}{10}
+\bibitem{PS} Michael S. Paterson and Larry J. Stockmeyer, \href{https://doi.org/10.1137/0202007}{\emph{On the number of nonscalar multiplications necessary to evaluate polynomials}}. SIAM Journal on Computing 2(1), 60--66 (1973). \href{https://doi.org/10.1137/0202007}{doi:10.1137/0202007}.
+\bibitem{Sastre} Jorge Sastre, \href{https://doi.org/10.1016/j.laa.2017.11.010}{\emph{Efficient evaluation of matrix polynomials}}. Linear Algebra and its Applications 539, 229--250 (2018). \href{https://doi.org/10.1016/j.laa.2017.11.010}{doi:10.1016/j.laa.2017.11.010}.
+\bibitem{BBC} Philipp Bader, Sergio Blanes and Fernando Casas, \href{https://doi.org/10.3390/math7121174}{\emph{Computing the matrix exponential with an optimized Taylor polynomial approximation}}. Mathematics 7(12), article 1174 (2019). \href{https://doi.org/10.3390/math7121174}{doi:10.3390/math7121174}.
+\bibitem{Fasi} Massimiliano Fasi, \href{https://doi.org/10.1016/j.laa.2019.04.001}{\emph{Optimality of the Paterson--Stockmeyer method for evaluating matrix polynomials and rational matrix functions}}. Linear Algebra and its Applications 574, 182--200 (2019). \href{https://doi.org/10.1016/j.laa.2019.04.001}{doi:10.1016/j.laa.2019.04.001}.
+\bibitem{SI} Jorge Sastre and Javier Ib\'a\~nez, \href{https://doi.org/10.3390/math9141600}{\emph{Efficient evaluation of matrix polynomials beyond the Paterson--Stockmeyer method}}. Mathematics 9(14), article 1600 (2021). \href{https://doi.org/10.3390/math9141600}{doi:10.3390/math9141600}.
+\bibitem{I} J. Ib\'a\~nez, J. Sastre, J. M. Alonso and E. Defez, \href{https://arxiv.org/abs/2607.28286v4}{\emph{A MATLAB tool for the stable generation of matrix polynomial evaluation schemes with two-product savings}}. arXiv:2607.28286v4, September 23, 2026. \href{https://doi.org/10.48550/arXiv.2607.28286}{arXiv DOI}.
+\bibitem{JL} Elias Jarlebring and Gustaf Lorentzon, \href{https://doi.org/10.1137/25M1779036}{\emph{The polynomial set associated with a fixed number of matrix-matrix multiplications}}. SIAM Journal on Applied Algebra and Geometry 10(3), 549--581 (2026). \href{https://doi.org/10.1137/25M1779036}{doi:10.1137/25M1779036}.
+\bibitem{W} Marcus Webb, \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/4a5350b08fd6138f78a973a3858337a11c58f166/references/webb-mf14-degree47-2026-09-17/proof.tex}{\emph{The exact seven-product closure degree is forty-seven}}. Manuscript dated September 17, 2026, archived in OpenProblemsInNLA (MF-14).
+\bibitem{Q} Autonomous agent collective (QwersykBot), \href{https://github.com/QwersykBot/six-product-closure/tree/61426df9115228e69820a5d218fd729c11cbc859}{\emph{The complex polynomial closure degree for six products is 34}}. Manuscript and certificate, November 26, 2026, commit \texttt{61426df}.
+\bibitem{N396} Elias Jarlebring, \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/396}{\emph{Add MF-25 polynomial degree conjecture}}. OpenProblemsInNLA PR 396, November 27, 2026.
+\bibitem{N398} ajt60gaibb, \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/398}{\emph{MF-25: prove the six-product upper bound $d(6)\le32$}}. OpenProblemsInNLA PR 398, November 27, 2026.
+\bibitem{N402} ajt60gaibb, \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/402}{\emph{Prove the MF-25 five-product case and advance seven open entries}}. OpenProblemsInNLA PR 402, November 28, 2026.
 \end{thebibliography}
 \end{document}

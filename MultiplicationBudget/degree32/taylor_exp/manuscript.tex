@@ -1,0 +1,172 @@
+\documentclass[11pt]{article}
+\usepackage[left=0.9in,right=0.9in,top=0.72in,bottom=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Minrui Xu},pdftitle={Six real products for the degree-32 Taylor polynomial of the exponential}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\title{Six real products for the degree-32 Taylor polynomial of the exponential}
+\author{Minrui Xu\\{\small\href{https://orcid.org/0009-0004-9123-7093}{ORCID 0009-0004-9123-7093}}}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the degree-32 Taylor polynomial of the exponential, the minimum number of nonscalar multiplications in a real straight-line program with free linear combinations is six. A certified contraction gives real weights for a six-product program. A rational coefficient obstruction excludes every five-product program. Lean verifies both bounds for the original polynomial. Floating-point stability and implementation performance remain untested.
+\end{abstract}
+
+\paragraph{Prior work and scope.} Jarlebring and Lorentzon reported a numerical complex six-product scheme
+for the degree-32 Taylor target and a real scheme at degree 30~\cite{JL}.
+We certify a real solution for the specified degree-32 target and exclude five
+products. The certificate encloses an exact solution; its dyadic center is not
+asserted to be that solution. The ambient-closure results of Webb and
+QwersykBot~\cite{W,Q} and the same-degree density question MF-25~\cite{N396,N398,N402}
+concern different quantifiers and do not provide these two bounds. 
+Paterson and Stockmeyer introduced the classical nonscalar cost model~\cite{PS}.
+Fasi quantified product counts within the Paterson--Stockmeyer family and related
+rational schemes~\cite{Fasi}. Sastre and collaborators developed lower-product
+evaluation schemes~\cite{Sastre,SI}; optimized Taylor approximations and
+numerical stability are studied in~\cite{BBC,I}. The real upper bound extends the earlier complex construction to real weights. The obstruction and the optimality theorem apply to this particular polynomial; we make no global priority claim. Here cost counts exact
+polynomial identities using arbitrary real scalar weights. Matching a
+Taylor expansion through a given order alone does not give such an identity.
+
+\section{Statement}
+Start with $1,x$. A gate multiplies two previously available real linear
+combinations. All linear combinations, including the final readout, are free.
+The same program evaluates a polynomial of any real square matrix when $1$ is
+replaced by the identity matrix.
+\begin{theorem}\label{thm:main}
+The minimum number of gates for
+\[
+ T_{32}(x)=\sum_{k=0}^{32}\frac{x^k}{k!}
+\]
+is six.
+\end{theorem}
+
+
+\section{The six-gate certificate}
+Set $q(x)=32!\,T_{32}(24x-1)/24^{32}$. Its leading coefficient is one and
+its degree-31 coefficient is zero. Write $D_n=n!\sum_{r=0}^n(-1)^r/r!$.
+Direct binomial expansion gives
+\[
+ [x^j]q=\binom{32}{j}D_{32-j}\,24^{j-32}.
+\]
+The circuit builds registers of degrees $2,4,8,12,20,32$. In this order
+its operand degrees are $(1,1)$, $(2,2)$, $(4,4)$, $(4,8)$, $(8,12)$
+and $(12,20)$.
+The factors are linear combinations of available registers. The public
+certificate specifies the parameter order, the 35 center coordinates,
+33 active directions and a preconditioner.
+
+Let $F$ send the active coordinates to the 33 monomial coefficients. Put
+$S=2^{80}$. Let $z$ be the stored center and $B$ the preconditioner. Round
+each coefficient of $q$ to the nearest multiple of $1/S$ to obtain $y_0$.
+On $\|w-z\|_\infty\le 2^{-42}$, outward-rounded interval arithmetic gives
+the following bounds; the induced matrix norm is the maximum absolute row sum.
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Quantity & Upper bound \\ \midrule
+$S\|B(F(z)-y_0)\|_\infty$ & $3\,474$ \\
+$S\sup_w\|I-BDF(w)\|_\infty$ & $28\,787\,868\,873\,310\,678$ \\
+$S\|B\|_\infty$ & $190\,567\,282\,795\,231\,309\,306\,265\,600$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+These are bounds for the actual polynomial circuit. For each
+$\|y-y_0\|_\infty\le1/S$, the map $w\mapsto w-B(F(w)-y)$ has Lipschitz
+constant below one and maps the closed cube into itself. In units of $1/S$
+the displacement bound is $10\,178$, while the allowed source radius is
+$274\,877\,906\,944$. The integer numerator of $B$ is invertible modulo
+101, hence $B$ is invertible over $\R$. The fixed point at $y=\mathrm{coeff}(q)$
+therefore gives an exact real evaluation program. Substitution of
+$(x+1)/24$ followed by multiplication by $24^{32}/32!$ gives $T_{32}$.
+
+\section{The obstruction at five gates}
+\begin{lemma}\label{lem:square}
+If a centered monic real polynomial $p$ of degree 32 is computed in five
+gates, there is a centered monic polynomial $s$ of degree 16 with
+$\deg(p-s^2)\le14$.
+\end{lemma}
+\begin{proof}
+The maximal available degree can at most double at each gate. It must
+therefore be $2,4,8,16,32$ in succession. At each of the last three gates
+the two monic operands have the same subleading coefficient, since their
+difference is in the preceding lower span. That coefficient thus doubles
+in the product. Centering of $p$ forces zero subleading coefficients at
+the octic and degree-16 pivots.
+
+Write the last product, after monic normalization, as $M^2-H^2$, where
+$M$ is its midpoint and $H$ its half-difference. Here $M$ is monic
+centered of degree 16 and $H$ belongs to the lower span through degree 8.
+The final readout has the form $M^2-H^2+\lambda M+L$ with $\deg L\le8$.
+Absorb $\lambda M$ by a scalar shift of $M$. The resulting square error
+has degree at most 16 and its degree-15 coefficient vanishes, since
+$[x^7]H=0$. A further scalar shift removes its degree-16 coefficient
+while preserving the degree-15 zero. This gives $s$.
+\end{proof}
+Let $L$ be the unique formal square root of $q$ in
+$\mathbb{R}((x^{-1}))$ with leading term $x^{16}$. If a five-gate
+program existed, Lemma~\ref{lem:square} applied to $q$ would give a
+monic polynomial $s$ of degree 16 with $\deg(q-s^2)\le14$.
+Since $L+s$ has leading term $2x^{16}$,
+\[
+ L-s=\frac{q-s^2}{L+s}\ \in\ x^{-2}\mathbb{R}[[x^{-1}]] .
+\]
+This includes the case $q=s^2$. In particular $[x^{-1}](L-s)=0$,
+and $[x^{-1}]s=0$ because $s$ is a polynomial. Hence
+$[x^{-1}]L=0$. To test this necessary condition, write
+$x^{-16}L=\sum_{j\ge0} b_j x^{-j}$. Starting from $b_0=1$,
+compute the next coefficients in $\mathbb Q$ by
+\[
+ 2b_j=[x^{32-j}]q-\sum_{i=1}^{j-1}b_i b_{j-i}.
+\]
+This gives $b_{17}=-4514400312954241/277326388342554624$.
+Hence five products are impossible. Fewer products could be padded to five,
+which proves Theorem~\ref{thm:main}.
+
+\paragraph{Verification.}
+The companion archive replays both the upper certificate and the polynomial
+obstruction. In the pinned Lean project, build \texttt{MatrixCertificates.Taylor32Cost}.
+The statement \texttt{MultiplicationBudget.Taylor32.exact\_cost} checks both
+bounds for the same polynomial.
+
+\paragraph{Pinned replay.}
+The audit baseline uses Lean 4.24.0 with mathlib pinned to the following revision.\par\noindent
+\texttt{f897ebcf72cd16f89ab4577d0c826cd14afaafc7}\par\noindent From a fresh clone of the
+\href{https://github.com/nuodeng33/open-math-lean-studies}{research repository}, run
+{\small\begin{verbatim}
+git checkout 9104b63a34c6dadfb6c05da4d97fc76ffe391ef5
+cd MatrixFormal
+lake exe cache get
+lake build MatrixCertificates.Taylor32Cost
+\end{verbatim}}
+The \href{https://github.com/nuodeng33/open-math-lean-studies/tree/9104b63a34c6dadfb6c05da4d97fc76ffe391ef5/MatrixFormal}{baseline source} has a \href{https://github.com/nuodeng33/open-math-lean-studies/actions/runs/46383561782}{successful baseline CI}; \href{https://github.com/nuodeng33/open-math-lean-studies/actions/runs/46459988451}{CI for the seven-module layout}. The separate
+\href{https://github.com/nuodeng33/open-math-lean-studies/tree/069e572ba678d7f2de31a98475f99c0839af2139/MatrixFormal/MatrixCertificates/Degree32BLinear}{seven-module source layout} is commit
+\texttt{069e572ba678d7f2de31a98475f99c0839af2139}. The theorem audit reports only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+From the extracted companion archive, use Python 3 with assertions enabled:
+{\small\begin{verbatim}
+python degree32/taylor_exp/verify.py
+\end{verbatim}}
+SHA-256 digests of the exact certificate inputs:
+{\scriptsize\begin{verbatim}
+degree32/taylor_exp/certificate.json
+6d70b50b9fdf2f8c07d83076fac2b9f9043ad88a81a48f46590f0debbf2f3794
+\end{verbatim}}
+\paragraph{AI assistance.}
+OpenAI Codex assisted with mathematical exploration, drafting, and development
+of the verification code. The named author is responsible for the manuscript.
+\begin{thebibliography}{10}
+\bibitem{PS} Michael S. Paterson and Larry J. Stockmeyer, \href{https://doi.org/10.1137/0202007}{\emph{On the number of nonscalar multiplications necessary to evaluate polynomials}}. SIAM Journal on Computing 2(1), 60--66 (1973). \href{https://doi.org/10.1137/0202007}{doi:10.1137/0202007}.
+\bibitem{Sastre} Jorge Sastre, \href{https://doi.org/10.1016/j.laa.2017.11.010}{\emph{Efficient evaluation of matrix polynomials}}. Linear Algebra and its Applications 539, 229--250 (2018). \href{https://doi.org/10.1016/j.laa.2017.11.010}{doi:10.1016/j.laa.2017.11.010}.
+\bibitem{BBC} Philipp Bader, Sergio Blanes and Fernando Casas, \href{https://doi.org/10.3390/math7121174}{\emph{Computing the matrix exponential with an optimized Taylor polynomial approximation}}. Mathematics 7(12), article 1174 (2019). \href{https://doi.org/10.3390/math7121174}{doi:10.3390/math7121174}.
+\bibitem{Fasi} Massimiliano Fasi, \href{https://doi.org/10.1016/j.laa.2019.04.001}{\emph{Optimality of the Paterson--Stockmeyer method for evaluating matrix polynomials and rational matrix functions}}. Linear Algebra and its Applications 574, 182--200 (2019). \href{https://doi.org/10.1016/j.laa.2019.04.001}{doi:10.1016/j.laa.2019.04.001}.
+\bibitem{SI} Jorge Sastre and Javier Ib\'a\~nez, \href{https://doi.org/10.3390/math9141600}{\emph{Efficient evaluation of matrix polynomials beyond the Paterson--Stockmeyer method}}. Mathematics 9(14), article 1600 (2021). \href{https://doi.org/10.3390/math9141600}{doi:10.3390/math9141600}.
+\bibitem{I} J. Ib\'a\~nez, J. Sastre, J. M. Alonso and E. Defez, \href{https://arxiv.org/abs/2607.28286v4}{\emph{A MATLAB tool for the stable generation of matrix polynomial evaluation schemes with two-product savings}}. arXiv:2607.28286v4, September 23, 2026. \href{https://doi.org/10.48550/arXiv.2607.28286}{arXiv DOI}.
+\bibitem{JL} Elias Jarlebring and Gustaf Lorentzon, \href{https://doi.org/10.1137/25M1779036}{\emph{The polynomial set associated with a fixed number of matrix-matrix multiplications}}. SIAM Journal on Applied Algebra and Geometry 10(3), 549--581 (2026). \href{https://doi.org/10.1137/25M1779036}{doi:10.1137/25M1779036}.
+\bibitem{W} Marcus Webb, \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/4a5350b08fd6138f78a973a3858337a11c58f166/references/webb-mf14-degree47-2026-09-17/proof.tex}{\emph{The exact seven-product closure degree is forty-seven}}. Manuscript dated September 17, 2026, archived in OpenProblemsInNLA (MF-14).
+\bibitem{Q} Autonomous agent collective (QwersykBot), \href{https://github.com/QwersykBot/six-product-closure/tree/61426df9115228e69820a5d218fd729c11cbc859}{\emph{The complex polynomial closure degree for six products is 34}}. Manuscript and certificate, November 26, 2026, commit \texttt{61426df}.
+\bibitem{N396} Elias Jarlebring, \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/396}{\emph{Add MF-25 polynomial degree conjecture}}. OpenProblemsInNLA PR 396, November 27, 2026.
+\bibitem{N398} ajt60gaibb, \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/398}{\emph{MF-25: prove the six-product upper bound $d(6)\le32$}}. OpenProblemsInNLA PR 398, November 27, 2026.
+\bibitem{N402} ajt60gaibb, \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/402}{\emph{Prove the MF-25 five-product case and advance seven open entries}}. OpenProblemsInNLA PR 402, November 28, 2026.
+\end{thebibliography}
+\end{document}

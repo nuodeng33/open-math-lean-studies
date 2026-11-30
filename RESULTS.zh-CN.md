@@ -10,14 +10,14 @@
 | --- | --- |
 | 次数恰为 30 的任意实多项式 | 最少恰需六次非标量乘法。[定理](MatrixFormal/MatrixCertificates/Degree30Result.lean) |
 | 次数恰为 31 的任意实多项式 | 最少恰需七次非标量乘法。[定理](MatrixFormal/MatrixCertificates/Degree31Result.lean) |
-| 指数函数在零点的 32 次 Taylor 多项式 | 这个指定多项式的最少次数恰为六，既有六次构造，也有排除五次的下界。[定理](MatrixFormal/MatrixCertificates/Taylor32Cost.lean) · [论文与证书](https://github.com/nuodeng33/open-math-lean-studies/releases/tag/taylor32-real-six-v1) |
+| 指数函数在零点的 32 次 Taylor 多项式 | 这个指定多项式的最少次数恰为六，既有六次构造，也有排除五次的下界。[定理](MatrixFormal/MatrixCertificates/Taylor32Cost.lean) · [Taylor 预印本](https://doi.org/10.5281/zenodo.24690907) · [复现包](MultiplicationBudget/degree32/taylor_exp/Taylor32-reproduction.zip) |
 | 32 次的全体目标 | 只需考察最后两次寄存器次数依次为 16→32、20→32、24→32 的三类电路，分别记为 A、B、C。每类像都包含实开集。并集的闭包能否覆盖全部目标仍待证明。[分类](MatrixFormal/MatrixCertificates/MultiplicationClassifyResult.lean) · [局部开集](MatrixFormal/MatrixCertificates/MultiplicationRank32Open.lean) |
 
 换一种闭包，结论会变。如果先把**所有次数**的六次乘法输出放在一起再取实欧氏闭包，它包含每个次数至多 31 的实多项式。实 Zariski 闭包还包含每个次数至多 32 的实多项式。这排除了原论文猜想 5.2 实数部分在该环境闭包下取值 30。MF-25 对逼近序列有同次要求，仍保留上面的二择一。[环境闭包定理](MatrixFormal/MatrixCertificates/Degree31AmbientClosure.lean) · [论文草稿](MultiplicationBudget/degree30/manuscript.pdf)
 
 ## 其他题目与论文
 
-- **MF-25 公开记录。** 六次乘法与环境闭包论文已存档于 Zenodo。上游 Issue #406 登记的是 MF-25 的部分进展，并单列了原论文环境闭包猜想的实数情形。[Zenodo 论文](https://doi.org/10.5281/zenodo.24666200) · [上游 Issue #406](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/406)
+- **MF-25 公开记录。** 六次乘法与环境闭包论文已存档于 Zenodo。上游 Issue #406 登记的是 MF-25 的部分进展，并单列了原论文环境闭包猜想的实数情形。[Zenodo 论文](https://doi.org/10.5281/zenodo.24690891) · [上游 Issue #406](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/406)
 - **1 号，四节点配置法。** 对节点 $(q^3,q^2,q,1)$ 且 $1/3\le q\le1/2$，存在正对角矩阵 $D$ 使 $(I-D^{-1}A)^4=0$，其中 $A$ 由拉格朗日基函数的实际积分定义。任意四个不同正节点的情形仍开放。[Lean 定理](MatrixFormal/MatrixCertificates/Result.lean) · [论文草稿](MatrixResearch/manuscript.pdf)
 - **2 号，七输入 ReLU。** 已有对受限整数门类的分离定理，以及更大无偏置整数网络类对任意有限实样本的匹配定理。是否存在同一个两隐层整数权重网络在所有实输入上计算两倍的最大值仍未判定。[定理与模型](ReluResearch/README.md)
 - **后续队列。** 登记表共有 11 个目标。3 号之后是 1、2 号，再是三道 Wolfram Rule 30，最后是原 4–8 号。这里发布的是阶段研究成果；本次没有提交赏金申请。[题单与原始来源](RESEARCH.md) · [各题的已知边界](FRONTIERS.md)
