@@ -129,9 +129,8 @@ theorem normalize (p : ℝ[X]) (hp : p.natDegree=32) :
       · rw [k4,sub_self]
   · rw [off]; change f=r+k+a; dsimp only [r]; abel
 
-open private MultiplicationBudget.Degree32BLinear.Top
-  MultiplicationBudget.Degree32BLinear.Top.mul MultiplicationBudget.Degree32BLinear.Top.small
-  MultiplicationBudget.Degree32BLinear.top_quad from MatrixCertificates.Degree32BLinear
+open private MultiplicationBudget.Degree32BLinear.Top.small
+  MultiplicationBudget.Degree32BLinear.top_quad from MatrixCertificates.Degree32BLinear.Pivots
 
 private abbrev Head (p : ℝ[X]) (n : ℕ) (v : ℝ) :=
   MultiplicationBudget.Degree32BLinear.Top p n ((n:ℝ)/4*v)

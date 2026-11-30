@@ -8,9 +8,7 @@ namespace MultiplicationBudget.BBranchCoordinate
 open Polynomial Degree32BLinear
 noncomputable section
 
-open private MultiplicationBudget.Degree32BLinear.q4
-  MultiplicationBudget.Degree32BLinear.q8
-  MultiplicationBudget.Degree32BLinear.wire_heads from MatrixCertificates.Degree32BLinear
+
 
 def rawSix (z : Fin 35 → ℝ) : ℝ :=
   (z 0 + z 1)^2 + 2 * z 0 * z 1 + z 3 + z 5

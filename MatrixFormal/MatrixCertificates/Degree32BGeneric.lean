@@ -136,8 +136,7 @@ private theorem generic_square_exact {n : ℕ} (F : Fin n→Poly n) (g : Poly n)
   exact nv.1 ha
 
 open Degree32BLinear
-open private MultiplicationBudget.Degree32BLinear.reg_guard_ne
-  MultiplicationBudget.Degree32BLinear.wire_heads from MatrixCertificates.Degree32BLinear
+open private MultiplicationBudget.Degree32BLinear.reg_guard_ne from MatrixCertificates.Degree32BLinear.Regular
 
 /-- Source coordinates 0 through 16 are the prefix, followed by the fourteen
 echelon readout weights in descending order. -/

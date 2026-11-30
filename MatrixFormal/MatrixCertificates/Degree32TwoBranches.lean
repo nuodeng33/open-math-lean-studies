@@ -25,10 +25,7 @@ open private MultiplicationBudget.Degree32BGeneric.readout
   MultiplicationBudget.Degree32BGeneric.prefixPoint
   MultiplicationBudget.Degree32BGeneric.centeredPoly
   MultiplicationBudget.Degree32BGeneric.centeredPoly_data from MatrixCertificates.Degree32BGeneric
-open private MultiplicationBudget.Degree32BLinear.Top.mul
-  MultiplicationBudget.Degree32BLinear.basis_degree_list
-  MultiplicationBudget.Degree32BLinear.pivDegrees
-  MultiplicationBudget.Degree32BLinear.linearPart_high from MatrixCertificates.Degree32BLinear
+open private MultiplicationBudget.Degree32BLinear.pivDegrees from MatrixCertificates.Degree32BLinear.RowChanges
 open private MultiplicationBudget.Rank32.lift_det from MatrixCertificates.MultiplicationRank32Model
 open private MultiplicationBudget.Chart.surj_of_det_ne from MatrixCertificates.MultiplicationLocal
 
