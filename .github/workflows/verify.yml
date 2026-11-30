@@ -19,6 +19,7 @@ jobs:
       - run: python3 MultiplicationBudget/degree32/query_checks/test_universal_query.py
       - run: python3 MultiplicationBudget/degree32/guarded_B/test_recover.py
       - run: python3 MultiplicationBudget/degree32/cubic/verify.py
+      - run: python3 MultiplicationBudget/degree32/taylor_exp/verify.py
       - run: python3 MultiplicationBudget/degree32/degree31_boundary/verify.py
   lean:
     runs-on: ubuntu-24.04

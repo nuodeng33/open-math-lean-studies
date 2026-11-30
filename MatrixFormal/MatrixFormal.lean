@@ -30,6 +30,7 @@ import MatrixCertificates.MultiplicationFivefoldSlice
 import MatrixCertificates.FivefoldBallNoSOS
 import MatrixCertificates.MultiplicationRealFactorDescent
 import MatrixCertificates.Product24TwinNeighborhood
+import MatrixCertificates.Taylor32Cost
 import MatrixFormal.Frontier.JointRadius
 import MatrixFormal.Frontier.OnlineHints
 import MatrixFormal.Frontier.PeriodicFlow

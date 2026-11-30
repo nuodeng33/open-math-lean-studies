@@ -11,6 +11,10 @@ for full-output Euclidean closure. Both bounds exclude 30. The separate
 MF-25 same-degree question below remains open.
 [Published conjecture](https://epubs.siam.org/doi/10.1137/25M1779036) · [Lean refutation](MatrixFormal/MatrixCertificates/Degree31AmbientClosure.lean)
 
+## Real evaluation of the degree-32 Taylor polynomial
+
+The degree-32 Taylor polynomial of the exponential has exact real multiplication cost six. A verified real circuit attains the bound, and the degree-15 square-error obstruction rules out all five-gate programs. [Proof and replay](MultiplicationBudget/degree32/taylor_exp/README.md)
+
 ## Exact multiplication cost at degree 30
 
 Every real polynomial of degree exactly 30 has minimum straight-line cost **six nonscalar multiplications** when real linear combinations of available registers are free. Every polynomial of degree exactly 31 has minimum cost **seven**. Lean checks the coefficient certificate, scaling argument, gate-count lower bounds, and the exclusion of dense coverage at every degree above 32. The remaining question is global six-product same-degree density at degree 32.
