@@ -2,7 +2,9 @@
 
 [中文成果总览](RESULTS.zh-CN.md) · [Guide to the Lean proofs](MatrixFormal/README.md) · [All research targets](FRONTIERS.md)
 
-**How many matrix products suffice for a real polynomial?** In the MF-25 same-degree Euclidean model, every polynomial of degree 30 has exact cost six, and every polynomial of degree 31 has exact cost seven. The maximum degree attainable densely with six products is **30 or 32**. Degree 32 remains open. [Lean dichotomy](MatrixFormal/MatrixCertificates/MultiplicationDichotomy.lean) · [Paper draft](MultiplicationBudget/degree30/manuscript.pdf)
+**How many multiplications does a real polynomial require?** Starting from 1 and x, with real linear combinations free, the minimum number of nonscalar multiplications is **six** for every real polynomial of degree exactly 30 and **seven** for every real polynomial of degree exactly 31. [Degree 30 proof](MatrixFormal/MatrixCertificates/Degree30Result.lean) · [Degree 31 proof](MatrixFormal/MatrixCertificates/Degree31Result.lean)
+
+MF-25 asks which degrees admit approximation of every real target by **outputs of the same degree**, using at most six products and Euclidean convergence of coefficients. The largest such degree is 30 or 32. Density at degree 32 remains open. Jarlebring and Lorentzon’s published Conjecture 5.2 instead takes the Zariski closure of **all** six-product outputs before testing degree coverage. The real clause predicts 30, but that closure contains every real polynomial of degree at most 32. [Lean dichotomy](MatrixFormal/MatrixCertificates/MultiplicationDichotomy.lean) · [Ambient closure proof](MatrixFormal/MatrixCertificates/Degree31AmbientClosure.lean) · [Preprint](https://doi.org/10.5281/zenodo.24666200)
 
 | Question | Result and evidence |
 | --- | --- |
