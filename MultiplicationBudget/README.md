@@ -1,6 +1,6 @@
 # Six-product real polynomial evaluation
 
-[November 2026 research summary (中文)](../RESULTS.zh-CN.md) · [Stable parity ledger and data check](degree32/parity/README.md)
+[November 2026 research summary (中文)](../RESULTS.zh-CN.md)
 
 Start with 1 and x, allow arbitrary real linear combinations, and charge one gate when two available polynomials are multiplied. For the real same-degree formulation of MF-25, the maximum **d(6) is 30 or 32**. Both bounds and the omission of 31 are checked directly from the definitions in [Lean](../MatrixFormal/MatrixCertificates/MultiplicationDichotomy.lean). The existence proof gives exact representations for every real polynomial of degree 30. The particular real degree-30 truncated Taylor polynomial constructed by Jarlebring and Lorentzon is an earlier result.
 
@@ -22,13 +22,9 @@ undetermined. The MF-25 catalog takes the real Euclidean closure of outputs
 of the target degree only. Its six-product decision remains open.
 [Formal definitions and refutation](../MatrixFormal/MatrixCertificates/Degree31AmbientClosure.lean) · [Catalog definition](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/3de4136c98c213ce2ee322256b305e85d37c1d92/matrix-functions-and-stability/MF-25/README.md#problem-statement)
 
-## Degree-32 local and arithmetic certificates
+## Established chart results
 
-In the centered effective model for the 20 then 32 schedule, two explicit integer parameter vectors give the same polynomial. Lean proves that every sufficiently close centered monic target has two actual six-product circuits with different degree-eight coefficients in the degree-twelve register. A separate exact interval calculation gives at least 314 distinct degree-six coefficients of the degree-eight register throughout a neighborhood of the first benchmark target. This bounds the generic degree of the centered effective map from below. Its parity remains open. [Two-branch Lean proof](../MatrixFormal/MatrixCertificates/Degree32TwoBranches.lean) · [314-branch certificates and verifier](https://github.com/nuodeng33/open-math-lean-studies/releases/download/mf25-degree32-sample-2048/b-314-branches.zip)
-
-Over characteristic zero, three successive coordinate exchanges for the centered effective B map have generic degrees 36, 354, and 2,658. The computations keep the remaining source and target coordinates as independent parameters. Two more exchanges are needed for the full degree. Lean checks the general field-norm identity that preserves multiplicity in an exchange. The accompanying archive gives the pole arguments and exact arithmetic checks for the three degrees. For the ordered normalized A and C maps, Lean proves even cardinality of every finite complex fibre over real targets outside a proper algebraic exception. [Field-exchange theorem](../MatrixFormal/MatrixCertificates/MultiplicationFieldExchange.lean) · [Three degree certificates](https://github.com/nuodeng33/open-math-lean-studies/releases/download/mf25-degree32-sample-2048/B-field-exchange-2658.zip) · [A and C parity](../MatrixFormal/MatrixCertificates/MultiplicationSwapParity.lean)
-
-For the normalized A and C charts, a real unordered pair of operand rows lifts to two real rows exactly when its symmetric rank-at-most-one matrix of half-difference products has nonnegative trace. Positive trace gives two orderings, and negative trace gives conjugate rows. For C an explicit rational degree-32 target has both types of representation throughout a neighborhood in the 33 real coefficients. The A certificate obtains coexistence near a separate target by a submersion argument. Deciding whether the three real charts jointly miss an open set still requires a global argument. [Lean real-lift criterion](../MatrixFormal/MatrixCertificates/MultiplicationRealFactorDescent.lean) · [C neighborhood theorem](../MatrixFormal/MatrixCertificates/Product24TwinNeighborhood.lean) · [Exact A and C certificates](https://github.com/nuodeng33/open-math-lean-studies/releases/download/mf25-degree32-sample-2048/AC-real-forms.zip)
+The two-branch neighborhood theorem and the real-lift criterion are public Lean results. The rational partial-fiber certificate, finite-field identity and characteristic-zero local chart certificate each apply only to their stated system. [Two real branches](../MatrixFormal/MatrixCertificates/Degree32TwoBranches.lean) · [Real descent](../MatrixFormal/MatrixCertificates/MultiplicationRealFactorDescent.lean) · [Finished certificates and their scope](degree32/a_exchange/README.md)
 
 ## The degree-32 decision on a common open set
 
@@ -83,39 +79,6 @@ where a single polynomial in 28 slice parameters is nonzero. The proof
 establishes that this polynomial is nonzero but does not give explicit
 coefficients for it.
 [Ambient test](../MatrixFormal/MatrixCertificates/MultiplicationFivefold.lean) · [Translation of each chart](../MatrixFormal/MatrixCertificates/MultiplicationWireTranslation.lean)
-
-### Testing a proposed open gap
-
-The three shapes have a common rule for checking a proposed gap. In
-normalized weights let \(K=O_3-gO_4\), where \(O\) is the degree-eight
-register and \(g\) is the cubic coefficient of the normalized quartic.
-Outputs on the fivefold slice with \(K=0\) in a normalized witness lie
-on a proper algebraic hypersurface. For \(K\ne0\), eliminating the five
-low readout weights gives 28 explicit polynomial numerators \(N_j\),
-with \(N_j=Kp_{j+5}\) for \(0\le j\le27\).
-[Guard theorem](../MatrixFormal/MatrixCertificates/MultiplicationFivefoldOcticGuard.lean) · [Numerator equations](../MatrixFormal/MatrixCertificates/MultiplicationFivefoldSOS.lean)
-
-Fix a center \(y\) in these 28 coefficient coordinates with \(y_{27}\ne0\)
-and a radius \(\varepsilon>0\). For each shape, a certificate consists of
-a nonzero polynomial \(h\) and finitely many polynomials \(f_i\) satisfying
-\[
- h^2\left(\sum_{j=0}^{27}(N_j-Ky_j)^2-\varepsilon^2K^2\right)=\sum_i f_i^2.
-\]
-Lean proves that three such identities at the same center and radius imply
-\(d(6)=30\). They would exclude regular outputs throughout the ball and
-all three chart images on a nonempty relatively open subset of it. The
-certificate theorem is conditional. No triple of identities is known here.
-[Decision theorem](../MatrixFormal/MatrixCertificates/MultiplicationFivefoldSOS.lean)
-
-One proposed ball has been eliminated from consideration. Its center has
-five zero low coefficients and uses the coefficients of degrees 5 through
-32 from \((X+131/256)^{32}+(X+131/256)^{31}\). An explicit rational
-square16 circuit has the same five exact zeros and differs from the center
-by less than \(2^{-97}\) in every coefficient. Its sum of squared errors is
-less than \(2^{-160}\), so it lies strictly inside the proposed Euclidean
-ball of radius \(2^{-80}\). Its normalized weights also satisfy \(K<-9\).
-The required square16 certificate at this center and radius is therefore
-impossible. [Rational witness](../MatrixFormal/MatrixCertificates/FivefoldBallWitness.lean) · [Lean exclusion of the proposed certificate](../MatrixFormal/MatrixCertificates/FivefoldBallNoSOS.lean)
 
 ## Exact cost and limits at degree 31
 

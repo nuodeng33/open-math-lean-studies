@@ -130,13 +130,4 @@ From this directory run the following using Python and python-flint 0.9:
 python normalize.py
 python six_chart.py
 python five_chart.py
-python remaining_axis.py 12 5 6 2 1
 ~~~
-
-The final script computes rational functions *exactly* under one
-$\mathbb F_{1009}$ specialization, in each of the five coordinates in turn.
-Their reduced numerator degrees range from 26 to 193. Each five-way gcd
-in the consistent test is linear, recovering the planted value. These
-specializations do not determine the generic complex degree or ensure
-real roots for unrestricted inputs. The optional eliminate.py exports the
-intermediate 12-equation finite-field system in msolve format.

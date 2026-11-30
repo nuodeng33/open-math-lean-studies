@@ -21,7 +21,6 @@ jobs:
       - run: python3 MultiplicationBudget/degree32/cubic/verify.py
       - run: python3 MultiplicationBudget/degree32/taylor_exp/verify.py
       - run: python3 MultiplicationBudget/degree32/degree31_boundary/verify.py
-      - run: python3 MultiplicationBudget/degree32/parity/check_checkpoint.py
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

@@ -1,6 +1,6 @@
 # Full-target research
 
-This proof record covers the eight original questions. All eight full statements remain open in this work. The [research queue](RESEARCH.md#active-research-order) also lists the three Rule 30 prize problems, scheduled after Nos. 1 and 2. The [November 30 summary](RESULTS.zh-CN.md) and [B-family parity record](MultiplicationBudget/degree32/parity/README.md) give the latest six-product results. Each reduction or special case below has its own statement and scope.
+This proof record covers the eight original questions. All eight full statements remain open in this work. The [research queue](RESEARCH.md#active-research-order) also lists the three Rule 30 prize problems, scheduled after Nos. 1 and 2. The [November 30 summary](RESULTS.zh-CN.md) gives the latest six-product results. Each reduction or special case below has its own statement and scope.
 
 | Full target | Checked progress | Remaining mathematical obligation |
 | --- | --- | --- |
