@@ -2,6 +2,8 @@
 
 Lean 4 research on real polynomial evaluation, four-stage collocation and seven-input ReLU networks, with human-readable arguments and reproducible checks. The full questions and the bounds of each theorem are recorded in the research register. Historical priority has not been independently established.
 
+[中文成果总览](RESULTS.zh-CN.md) · [Degree-32 real-geometry certificates](MultiplicationBudget/degree32/a_exchange/)
+
 ## Full six-product closure over the reals
 
 The real clause of Jarlebring and Lorentzon's Conjecture 5.2 predicts 30
