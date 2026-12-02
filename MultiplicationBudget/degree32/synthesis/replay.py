@@ -47,6 +47,7 @@ SCRIPTS = (
     "weighted_b_direction.py",
     "five_mark_horizontal.py",
     "q_last_angle.py",
+    "flag_chow.py",
 )
 
 ALGEBRA_SCRIPTS = (
@@ -80,6 +81,11 @@ ALGEBRA_SCRIPTS = (
     "quartic_scale_jet.py",
     "quartic_scale_boundary.py",
     "sextic_resonance.py",
+    "weak_quintic_angles.py",
+    "resonant_linear_slot.py",
+    "resonant_finite_slot.py",
+    "balanced_pade_high_curve.py",
+    "quartic_scale_image.py",
     "balanced_pade_tail_axes.py",
     "dominant_octic_head.py",
 )
