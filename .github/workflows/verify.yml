@@ -119,6 +119,10 @@ jobs:
           dir=../MultiplicationBudget/degree32/synthesis
           mapfile -t imports < <(awk '/^import Mathlib\./ {print $2}' "$dir"/*.lean "$dir"/inputs/contact/Contact.lean | sort -u)
           lake exe cache get "${imports[@]}"
+          synth_cache="$RUNNER_TEMP/mf25-synthesis-olean"
+          mkdir -p "$synth_cache"
+          lake env lean -M 1600 -j 1 --root="$dir" -o "$synth_cache/GenericPencil.olean" "$dir/GenericPencil.lean"
+          export LEAN_PATH="$synth_cache${LEAN_PATH:+:$LEAN_PATH}"
           for proof in "$dir"/inputs/contact/Contact.lean "$dir"/*.lean; do
             lake env lean -M 1600 -j 1 "$proof"
           done

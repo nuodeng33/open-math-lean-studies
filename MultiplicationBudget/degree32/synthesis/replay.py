@@ -50,6 +50,8 @@ SCRIPTS = (
     "flag_chow.py",
     "strong_slot_support.py",
     "head_surface.py",
+    "fixed_flag_norm.py",
+    "even_axis_angular.py",
 )
 
 ALGEBRA_SCRIPTS = (
@@ -80,6 +82,8 @@ ALGEBRA_SCRIPTS = (
     "subdominant_quintic.py",
     "first_gap_conics.py",
     "dominant_quintic.py",
+    "quintic_finite_angle.py",
+    "quintic_pole_angle.py",
     "quartic_scale_jet.py",
     "quartic_scale_boundary.py",
     "sextic_resonance.py",
@@ -91,6 +95,10 @@ ALGEBRA_SCRIPTS = (
     "balanced_pade_high_curve.py",
     "quartic_scale_image.py",
     "quartic_scale_last.py",
+    "quartic_sextic_radius.py",
+    "quartic_sextic_obstruction.py",
+    "balanced_pade_angle_index.py",
+    "balanced_pade_signed_angle.py",
     "balanced_pade_tail_axes.py",
     "dominant_octic_head.py",
 )

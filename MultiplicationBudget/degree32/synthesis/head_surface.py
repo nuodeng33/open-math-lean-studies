@@ -1,6 +1,7 @@
 """Check the three prefix quadrics, intersection fields and the order-two filter."""
 from fractions import Fraction as Q
 from itertools import product
+from math import comb
 
 
 def high(A,B,k,l,chi):
@@ -50,4 +51,9 @@ if __name__=="__main__":
         high(*args)
     check_curves()
     first_jet_degrees()
+    for j in (4,5,6):
+        parts=[comb(j,i)*comb(32-j,12-i) for i in range(j+1)]
+        assert sum(parts)==comb(32,12)
+        assert {i for i,x in enumerate(parts) if x%2}=={4,j-4}
     print("Three head equations; two quadratic fields; no possible first-product 27th pivot.")
+    print("Universal low multiplication: only ordered splits {4,j-4} have odd weight.")

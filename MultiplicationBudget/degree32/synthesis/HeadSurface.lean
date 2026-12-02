@@ -38,8 +38,16 @@ theorem first_jet_excluded (i j k l : ℕ) (hij : i+j≤6)
     (hs : k+l=27) (ht : k+j≤8 ∨ i+l≤8 ∨ k+j=i+l) : False := by
   omega
 
+/-- The surviving universal multiplicities at the low-degree centre.
+These are the ambient binary-form product, before imposing the gate flags. -/
+theorem ambient_odd_splits (j i : Fin 7) (hj : 4 ≤ j.val) (hi : i.val ≤ j.val) :
+    (Nat.choose j.val i.val * Nat.choose (32-j.val) (12-i.val)) % 2 = 1 ↔
+      i.val=4 ∨ i.val=j.val-4 := by
+  fin_cases j <;> fin_cases i <;> first | contradiction | decide | omega
+
 #print axioms three_head_rows
 #print axioms first_pair
 #print axioms second_pair
 #print axioms first_jet_excluded
+#print axioms ambient_odd_splits
 end MF25.HeadSurface
