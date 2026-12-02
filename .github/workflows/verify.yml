@@ -24,8 +24,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install exact arithmetic for the square16 certificates
-        run: python -m pip install -r MultiplicationBudget/degree32/a_exchange/r5_line/requirements.txt
+      - name: Install arithmetic and hull proposals for the degree-32 certificates
+        run: python -m pip install -r MultiplicationBudget/degree32/a_exchange/r5_line/requirements.txt scipy==1.15.3
+      - name: Verify the MF-25 synthesis and degree-240 boundary
+        working-directory: MultiplicationBudget/degree32/synthesis
+        run: |
+          python -B replay.py
+          python -B five_residue_degree.py
+          python -B residue_upper.py
       - name: Replay rational, modular and boundary certificates
         working-directory: MultiplicationBudget/degree32/a_exchange
         run: |
@@ -108,3 +114,12 @@ jobs:
         run: |
           lake env lean ../MultiplicationBudget/degree32/alternative/WeightedFiber.lean
           lake env lean ../MultiplicationBudget/degree32/alternative/CubicLift.lean
+      - name: Check the MF-25 synthesis proofs in the pinned Lean kernel
+        if: matrix.project == 'MatrixFormal'
+        run: |
+          dir=../MultiplicationBudget/degree32/synthesis
+          mapfile -t imports < <(awk '/^import Mathlib\./ {print $2}' "$dir"/*.lean "$dir"/inputs/contact/Contact.lean | sort -u)
+          lake exe cache get "${imports[@]}"
+          for proof in "$dir"/inputs/contact/Contact.lean "$dir"/*.lean; do
+            lake env lean -M 1600 -j 1 "$proof"
+          done

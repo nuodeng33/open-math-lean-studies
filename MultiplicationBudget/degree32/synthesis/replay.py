@@ -26,6 +26,17 @@ SCRIPTS = (
     "root_pencil_curve.py",
     "five_next.py",
     "vertical_next.py",
+    "a_prefix_inverse.py",
+    "a_quartic_wall.py",
+    "c_wall_duals.py",
+    "c_norm_filter.py",
+    "repeated_root_pencil.py",
+    "two_support.py",
+    "sparse_directions.py",
+    "vertical_third.py",
+    "five_third.py",
+    "five_residue_rur.py",
+    "h_zero.py",
 )
 
 
