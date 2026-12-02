@@ -37,6 +37,13 @@ SCRIPTS = (
     "five_third.py",
     "five_residue_rur.py",
     "h_zero.py",
+    "d1_chart.py",
+    "d1_simple_fiber.py",
+    "rur_support_data.py",
+    "vertical_endpoint.py",
+    "prefix_condition.py",
+    "equivariant_b11.py",
+    "weighted_b_direction.py",
 )
 
 

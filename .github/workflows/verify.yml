@@ -30,6 +30,7 @@ jobs:
         working-directory: MultiplicationBudget/degree32/synthesis
         run: |
           python -B replay.py
+          python -B b11_regular_arc.py --clang clang
           python -B five_residue_degree.py
           python -B residue_upper.py
       - name: Replay rational, modular and boundary certificates

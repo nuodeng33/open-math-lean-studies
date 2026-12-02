@@ -95,7 +95,7 @@
        2\lambda\{(L_6,L_5,L_3)+
            \pi_{\rm low}(J-2wV)/(2u)\}\ \longrightarrow -K .       \tag{2}
 \]
-常数项 \(cQ_J\) 在免费空间。因 \(y,z\) 整，\(\lambda\) 有极点时 (2) 仍给 \(\bar T_6=\bar T_5=\bar T_3=0\)。
+\(cQ_J\) 的低三列至多含 \(cuj\) 的三次槽：若 \(\lambda\) 为单位则除以 \(u^3\) 后剩余为零，若 \(\lambda\) 有极点则在 (2) 左侧额外有 \(O(\lambda j)\)。此时十一行给 \(qc=O(1+qu)\)，连同 \(c\) 至少为 \(u^2\) 得 \(qc=O(1)\)，故 \(\lambda j=o(1)\)。因 \(y,z\) 整，\(\lambda\) 有极点时 (2) 仍给 \(\bar T_6=\bar T_5=\bar T_3=0\)。
 
 若 \(t\) 整，\(y,z\) 整使 \(\bar\eta_1(t)=\bar\eta_2(t)=0\)。于是
 \[
