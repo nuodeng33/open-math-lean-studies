@@ -72,6 +72,9 @@ ALGEBRA_SCRIPTS = (
     "balanced_head.py",
     "odd_head_cubic.py",
     "balanced_head_conic.py",
+    "balanced_pade_axes.py",
+    "balanced_pade_boundary.py",
+    "subdominant_quintic.py",
     "dominant_octic_head.py",
 )
 
