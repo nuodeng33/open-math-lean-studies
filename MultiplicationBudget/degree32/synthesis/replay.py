@@ -20,6 +20,12 @@ SCRIPTS = (
     "four_real_branches.py",
     "schubert_direction.py",
     "schubert_vertical.py",
+    "bc_common.py",
+    "tail_signs.py",
+    "cofactor_monodromy.py",
+    "root_pencil_curve.py",
+    "five_next.py",
+    "vertical_next.py",
 )
 
 
