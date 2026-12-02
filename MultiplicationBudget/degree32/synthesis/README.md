@@ -6,6 +6,8 @@
 
 在 A、B、C 三类共同的实稠密性问题上，可以预先指定六个简单实根为 \(-2,-1,0,1,2,5\)。只检验这个固定六次式与首一 26 次多项式的乘积，仍可双向决定原题。还可选实根数为零、二、四的特定六次式。另一个经验证的选择 \(X^6-X\) 将切片条件化为五周期系数和。固定切片的参数原像各为单个有理整完全交，泛型次数与原图一致。
 
+若要求余因子也严格为正，可用相距 \(\epsilon\) 的四个节点分裂原来的四重根，再以同一间距分裂二重根。对充分小的正 \(\epsilon\) 测试这族六实节点与正余因子，同样与原题等价。若存在共同缺口，一个固定的有理正余因子及其邻域可对全部充分小 \(\epsilon\) 同时见证失败。因而只在恰有六个简单实根的实开层上证明三类稠密也足以定案。[联合测试与正切片证明](joint-real-test.md)
+
 ## 四份报告的审计结论
 
 | 原报告及其计数对象 | 审计通过的核心命题 | 限定与新进展 |
@@ -63,7 +65,7 @@ inputs 目录保存四份报告各一份原文以及实际用于审计的原证�
 python -B replay.py
 ~~~
 
-在仓库既有 Lean **4.24.0** 与配套 Mathlib 环境中，原 inputs/contact/Contact.lean 和下列五个新增文件均已内核检查。可从 MatrixFormal 运行以下命令，更换最后的文件名即可复核各模块。
+在仓库既有 Lean **4.24.0** 与配套 Mathlib 环境中，原 inputs/contact/Contact.lean 和下列六个新增文件均已内核检查。可从 MatrixFormal 运行以下命令，更换最后的文件名即可复核各模块。
 
 ~~~sh
 lake env lean -M 1400 -j 1 ../MultiplicationBudget/degree32/synthesis/FourRealBranches.lean
@@ -74,7 +76,8 @@ lake env lean -M 1400 -j 1 ../MultiplicationBudget/degree32/synthesis/FourRealBr
 | [ContactRank.lean](ContactRank.lean) | 两个余式坐标的变分、分离与非零子式处 Cramer 读出 |
 | [CyclicSlice.lean](CyclicSlice.lean) | 任意交换环中的五周期、自由余式、特征零 Bézout 整数恒等式 |
 | [FiveBridge.lean](FiveBridge.lean) | 守卫对照、三次首项、赋值权不等式及偶程序向 B 的局部恒等式 |
-| [FourRealBranches.lean](FourRealBranches.lean) | 四个指定有理有序原像对所有输入的完整多项式相等 |
+| [FourRealBranches.lean](FourRealBranches.lean) | 四个指定有理有序原像的完整多项式相等；两个代表点处，原门的三十三个方向导数模 101 给出三十三个取样坐标的单位矩阵 |
+| [RealBranchOpen.lean](RealBranchOpen.lean) | 从 \(n\) 个已知正则实分支和一个分离的额外实原像，在正则点开稠密及局部开映射假设下，得到恰当开集上至少 \(n+1\) 个不同正则原像 |
 | [SchubertDirection.lean](SchubertDirection.lean) | 特征二 Frobenius 行、三角换元、竖直守卫所用代数恒等式 |
 
 完整的 \(56\)、\(N\ge58\)、五个实逆分支、整完全交、固定六次切片稠密等价和三图迹型判据均为本分支中的**经典数学证明**。整数恒等式、有限域秩或有限域有理函数非恒零的见证属于**精确计算证书**。需要继续形式化的连接包括 Laurent 截断对原六门的正确性、图闭包上 Cartier 重数、DVR 的基变换、各标记的全局次数、实隐函数传递以及全部边界覆盖。本次没有端到端的 MF-25 定案定理。
