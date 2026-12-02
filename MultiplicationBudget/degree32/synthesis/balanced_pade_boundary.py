@@ -6,7 +6,7 @@ certificates are checked directly before using any resultant-degree upper bound.
 from flint import fmpq_mpoly_ctx, fmpq, nmod_mpoly_ctx
 
 
-def boundary_equations():
+def boundary_equations(tail="boundary"):
     C=fmpq_mpoly_ctx.get(('b','s','u','v','t'))
     b,s,u,v,t=C.gens()
     zero,one=C.constant(0),C.constant(1)
@@ -40,12 +40,26 @@ def boundary_equations():
     h6,h5,h3=[pi[i]-pi[8]*octic[i] for i in (6,5,3)]
     # Odd coefficient rows are in units of B*A^((weight-3)/2).
     k,l=-3*one/2,-3*one/2
-    s4=(l*h6+k*h5-h3)/10
+    s4=pi[8] if tail=="degree_two_u" else (l*h6+k*h5-h3)/10
     s2,s1=h6-(k-1)*s4,h5-(l-1)*s4
     _,rem=div(mul([zero,s1,s2,zero,s4],mean),octic)
-    f=[x-y for x,y in zip(j,rem)]
-    return C,[W[i] for i in (13,14,15,17)]+[
-        f[7],f[6]*v-f[5]*u,f[6]*(T[9]+T[7]+T[6])-f[3]*u]
+    f=list(j) if tail=="constant_s" else [x-y for x,y in zip(j,rem)]
+    t3=T[9]+T[7]+T[6]
+    low=[f[7]]
+    if tail in ("boundary","constant_s"):
+        low.extend((f[6]*v-f[5]*u,f[6]*t3-f[3]*u))
+    elif tail=="linear_u":
+        low.append(f[6]*(v*s2-t3*s4)+u*(f[3]*s4-f[5]*s2))
+    elif tail=="quadratic_u":
+        low.append(f[6]*v*s1-f[5]*(u*s1-t3*s4)-f[3]*v*s4)
+    elif tail=="degree_two_u":
+        d=s4*t3-u*s1-v*s2
+        n=s4*f[3]-s1*f[6]-s2*f[5]
+        low.append(2*(d*f[6]-u*n)*(d*f[5]-v*n)
+                   -(l*s2+k*s1-5*s4/2-h3)*(s4*d)**2)
+    else:
+        raise ValueError(tail)
+    return C,[W[i] for i in (13,14,15,17)]+low
 
 
 def divide_units(f,units):
@@ -65,8 +79,8 @@ def substitute_numerator(C,f,idx,num,den):
     return divide_units(ans,[den])
 
 
-def rational_plane_polys():
-    C,eq=boundary_equations()
+def rational_plane_polys(tail="boundary"):
+    C,eq=boundary_equations(tail)
     b,s,u,v,t=C.gens()
     pivot=eq[0].derivative(3)
     assert pivot==u/3

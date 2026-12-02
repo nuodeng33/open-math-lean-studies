@@ -75,6 +75,12 @@ ALGEBRA_SCRIPTS = (
     "balanced_pade_axes.py",
     "balanced_pade_boundary.py",
     "subdominant_quintic.py",
+    "first_gap_conics.py",
+    "dominant_quintic.py",
+    "quartic_scale_jet.py",
+    "quartic_scale_boundary.py",
+    "sextic_resonance.py",
+    "balanced_pade_tail_axes.py",
     "dominant_octic_head.py",
 )
 
