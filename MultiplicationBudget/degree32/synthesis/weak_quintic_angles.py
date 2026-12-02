@@ -61,7 +61,9 @@ def equations():
         dz=f.degrees()[4]
         h=sum((ctx.from_dict({(a,0,b,c,0):coef})*(-f0)**e*f1**(dz-e)
                for (a,i,b,c,e),coef in f.to_dict().items()),zero)
-        while not h%w:h=h//w
+        assert not h % w**4
+        h=h//w**4
+        assert h % w
         while not h%f1:h=h//f1
         out.append(h)
     return out,f0,f1
