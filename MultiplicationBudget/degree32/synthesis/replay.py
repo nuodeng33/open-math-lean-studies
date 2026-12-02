@@ -50,6 +50,7 @@ SCRIPTS = (
     "flag_chow.py",
     "strong_slot_support.py",
     "head_surface.py",
+    "upper_product_pole.py",
     "fixed_flag_norm.py",
     "even_axis_angular.py",
 )
@@ -98,6 +99,8 @@ ALGEBRA_SCRIPTS = (
     "quartic_sextic_radius.py",
     "quartic_sextic_obstruction.py",
     "quartic_weak_gap.py",
+    "quartic_weak_axes.py",
+    "quartic_nonic_lift.py",
     "even_axis_height.py",
     "balanced_pade_angle_index.py",
     "balanced_pade_signed_angle.py",
