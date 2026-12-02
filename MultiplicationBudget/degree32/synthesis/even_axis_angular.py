@@ -73,19 +73,29 @@ def search(prime):
         raise ValueError("Search uses the displayed small prime fields.")
     lookup=np.array([0]+[pow(i,-1,p) for i in range(1,p)],dtype=np.int64)
     inv=lambda x:lookup[x%p]
-    # Fix the outer two coordinates, evaluate the other three together.
-    t,w,r=np.indices((p,p-1,p),dtype=np.int64).reshape(3,-1)
+    # The ninth and seventh rows are quadratic in r. On the open set where
+    # their leading-term cancellation leaves a nonzero slope, solve for r.
+    # This optional search uses at most four p^4 vector entries per prime.
+    G,t,w=np.indices((p,p,p-1),dtype=np.int64).reshape(3,-1)
     w=w+1; found=[]
     for S in range(p):
-        for G in range(p):
-            low,aux=angular((S,G,t,w,r),p,inv)
-            E,_,pivot,ten,gap,phi,m11=aux
-            ok=(E!=0)&(ten!=0)&(pivot!=0)&(gap==0)&(phi==0)&(m11==(10*w)%p)
-            for a in low:ok&=(a==0)
-            for i in np.flatnonzero(ok):
-                row=tuple(map(int,(S,G,t[i],w[i],r[i])))
-                found.append(row)
-                print("candidate",p,row,flush=True)
+        head=(S,G,t,w)
+        f0,_=angular(head+(0,),p,inv)
+        fp,_=angular(head+(1,),p,inv)
+        fm,_=angular(head+(-1,),p,inv)
+        a=[((fp[i]+fm[i])*inv(2)-f0[i])%p for i in (0,1)]
+        b=[(fp[i]-a[i]-f0[i])%p for i in (0,1)]
+        slope=(a[0]*b[1]-a[1]*b[0])%p
+        r=(-(a[0]*f0[1]-a[1]*f0[0])*inv(slope))%p
+        low,aux=angular(head+(r,),p,inv)
+        E,_,pivot,ten,gap,phi,m11=aux
+        ok=(slope!=0)&(E!=0)&(ten!=0)&(pivot!=0)&(gap==0)&(phi==0)&(m11==(10*w)%p)
+        for a in low:
+            ok&=(a==0)
+        for i in np.flatnonzero(ok):
+            row=tuple(map(int,(S,G[i],t[i],w[i],r[i])))
+            found.append(row)
+            print("candidate",p,row,flush=True)
     return found
 
 

@@ -43,7 +43,7 @@ These are the ambient binary-form product, before imposing the gate flags. -/
 theorem ambient_odd_splits (j i : Fin 7) (hj : 4 ≤ j.val) (hi : i.val ≤ j.val) :
     (Nat.choose j.val i.val * Nat.choose (32-j.val) (12-i.val)) % 2 = 1 ↔
       i.val=4 ∨ i.val=j.val-4 := by
-  fin_cases j <;> fin_cases i <;> first | contradiction | decide | omega
+  fin_cases j <;> fin_cases i <;> first | contradiction | decide
 
 #print axioms three_head_rows
 #print axioms first_pair

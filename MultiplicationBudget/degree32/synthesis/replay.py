@@ -97,6 +97,8 @@ ALGEBRA_SCRIPTS = (
     "quartic_scale_last.py",
     "quartic_sextic_radius.py",
     "quartic_sextic_obstruction.py",
+    "quartic_weak_gap.py",
+    "even_axis_height.py",
     "balanced_pade_angle_index.py",
     "balanced_pade_signed_angle.py",
     "balanced_pade_tail_axes.py",
