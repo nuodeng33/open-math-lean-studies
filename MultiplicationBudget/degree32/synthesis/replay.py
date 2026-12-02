@@ -1,6 +1,7 @@
 """Replay the four source reports and the synthesis arithmetic with standard Python."""
 
 import hashlib
+from argparse import ArgumentParser
 from pathlib import Path
 import subprocess
 import sys
@@ -44,20 +45,53 @@ SCRIPTS = (
     "prefix_condition.py",
     "equivariant_b11.py",
     "weighted_b_direction.py",
+    "five_mark_horizontal.py",
+    "q_last_angle.py",
+)
+
+ALGEBRA_SCRIPTS = (
+    "five_residue_degree.py",
+    "residue_upper.py",
+    "q_cubic_boundary.py",
+    "q_pole_deep.py",
+    "d1_horizontal_upper.py",
+    "d1_horizontal_boundary.py",
+    "d1_native_rur.py",
+    "d1_endpoints.py",
+    "d1_finite_poles.py",
+    "d1_collision_poles.py",
+    "d1_ray_poles.py",
+    "d1_cone_poles.py",
+    "d1_ordinary_exhaustion.py",
+    "d1_bzero.py",
+    "d1_nzero.py",
+    "d1_nzero_jets.py",
+    "pole_permutations.py",
+    "d1_frobenius.py",
+    "high_head_shapes.py",
+    "balanced_head.py",
+    "odd_head_cubic.py",
+    "balanced_head_conic.py",
+    "dominant_octic_head.py",
 )
 
 
 def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--with-algebra",action="store_true",
+                        help="also use python-flint, SymPy, NumPy and SciPy for the boundary certificates")
+    args=parser.parse_args()
     inputs = ROOT / "inputs"
     for row in (inputs / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
         digest, name = row.split("  ", 1)
         if hashlib.sha256((inputs / name).read_bytes()).hexdigest() != digest:
             raise ValueError(f"Input hash mismatch for {name}")
     print("All source hashes match.", flush=True)
-    for name in SCRIPTS:
+    scripts=SCRIPTS+ALGEBRA_SCRIPTS if args.with_algebra else SCRIPTS
+    for name in scripts:
         print(name, flush=True)
         subprocess.run([sys.executable, "-B", str(ROOT / name)], cwd=ROOT, check=True)
-    print(f"Passed all {len(SCRIPTS)} exact checks.")
+    print(f"Passed all {len(scripts)} exact checks.")
 
 
 if __name__ == "__main__":

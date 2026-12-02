@@ -16,33 +16,33 @@ def trim(f):
     return f
 
 
-def plus(a,b,sign=1):
+def plus(a,b,sign=1,prime=P):
     r=a[:]+[0]*max(0,len(b)-len(a))
     for i,x in enumerate(b):
-        r[i]=(r[i]+sign*x)%P
+        r[i]=(r[i]+sign*x)%prime
     return trim(r)
 
 
-def times(a,b):
+def times(a,b,prime=P):
     if not a or not b:
         return []
     r=[0]*(len(a)+len(b)-1)
     for i,x in enumerate(a):
         for j,y in enumerate(b):
             r[i+j]+=x*y
-    return trim([x%P for x in r])
+    return trim([x%prime for x in r])
 
 
-def divrem(a,b):
+def divrem(a,b,prime=P):
     a=a[:]
     q=[0]*max(0,len(a)-len(b)+1)
-    inv=pow(b[-1],-1,P)
+    inv=pow(b[-1],-1,prime)
     while a and len(a)>=len(b):
         k=len(a)-len(b)
-        m=a[-1]*inv%P
+        m=a[-1]*inv%prime
         q[k]=m
         for j,x in enumerate(b):
-            a[k+j]=(a[k+j]-m*x)%P
+            a[k+j]=(a[k+j]-m*x)%prime
         trim(a)
     return trim(q),a
 
