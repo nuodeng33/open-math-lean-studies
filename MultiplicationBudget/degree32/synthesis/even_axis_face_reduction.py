@@ -13,7 +13,7 @@ def primitive(p):
     return p.context().from_dict(sub)
 
 
-def eliminate(fs,maxterms=1500):
+def eliminate(fs,maxterms=1500,*,pivots=None):
     ring=fs[0].context()
     for _ in range(20):
         fs=[primitive(f) for f in fs if f]
@@ -40,6 +40,8 @@ def eliminate(fs,maxterms=1500):
             for ix,co in block.items():row+=ring.from_dict(co)*q**ix*p**(n-ix)
             if len(row.to_dict())>maxterms:return fs,False
             new.append(row)
+        if pivots is not None:
+            pivots.append((j,p,q))
         fs=new
     return fs,False
 

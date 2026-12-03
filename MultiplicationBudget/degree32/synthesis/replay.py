@@ -125,6 +125,7 @@ ALGEBRA_SCRIPTS = (
     "even_axis_binary_neighbours.py",
     "even_axis_weight_64.py",
     "even_axis_tropical_components.py",
+    "even_axis_tropical_carriers.py",
     "balanced_unit_reduction.py",
     "balanced_binomial_moments.py",
     "balanced_octic_finite.py",
