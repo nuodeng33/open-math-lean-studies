@@ -33,6 +33,16 @@ def main():
         assert all(int(v)%2**n==0 for v in p.to_dict().values())
         return F.from_dict({m:int(v)//2**n%2 for m,v in p.to_dict().items()})
     j,c,b,a,t,e,l,h,s,k=F.gens()
+    # The late linear outputs need no prior coordinate bounds.
+    from even_axis_binary_32 import normalized_rows
+    W0,raw=normalized_rows()
+    v0,c0,b0,a0,t0,e0,l0,g0,s0,k0=W0.gens()
+    readout=3*b0-3*a0-1
+    assert raw[1].derivative(9)==-readout and raw[7].derivative(6)==readout
+    assert all(raw[1].degrees()[i]<=0 for i in (4,6,7))
+    assert all(raw[7].degrees()[i]<=0 for i in (4,7,9))
+    assert raw[3].degrees()[7]==1 and raw[3].degrees()[4]==1
+    assert raw[3].derivative(7).derivative(4)==W0.constant(1)
     # Raw F0 = A0 + 4*T*A1, where J,H have already been divided by 2.
     x=list(Z.gens());x[0]=2*J;x[7]=2*H
     even=r[0].compose(*x)
@@ -82,5 +92,40 @@ def main():
     print("The terminal numerator divided by eight forces a primitive cube root in the residue field.")
 
 
+def open_middle():
+    from even_axis_null_fifteen import native
+    # All calculations retain arbitrary a,B,Q and both initially free angles.
+    Z,_,p,_=native_system(0)
+    J,C,B,A,T,E,L,H,S,K=Z.gens()
+    F=nmod_mpoly_ctx.get(Z.names(),2)
+    j,c,b,a,t,e,l,h,s,k=F.gens();q=1+e
+    def red(poly,order=0):
+        assert all(int(n)%2**order==0 for n in poly.to_dict().values())
+        return F.from_dict({m:int(n)//2**order%2 for m,n in poly.to_dict().items()})
+    at_zero={4:0};at_origin={0:0,4:0,7:0}
+    assert red(p[3].derivative(4))==h and red(p[4].derivative(4))==q*j+h
+    assert red(p[3].subs(at_origin))==c*c*l
+    assert red(p[4].subs(at_origin))==c*c*(b*q+l)
+    assert red(p[5].subs(at_zero))==c*c*h
+    assert not red(p[5].subs(at_origin),1) % (c*c)
+    assert red(p[5].derivative(4),2)==c*l+(a+1)*h
+
+    _,f=native()
+    g=list(map(red,f))
+    assert g[3]==c*c*a*a+t*(b*a*q+b*h+a**3)
+    assert g[4]==j*b*t*q+c*c*(b*b*q+a*a)+t*(b*b*a*q+b*h+a**3)
+    assert g[0]==c*((j+b*a+a)*c+b*t)
+    # At the remaining d=0 centre the second row equals a^4 B.
+    ring=Laurent(2)
+    av,bv,tv,qv,ib,_,_=ring.ring.gens()
+    zero=ring.ring.constant(0)
+    point=[av*(bv+1),zero,bv,av,zero,qv-1,zero,av*qv+av**3*ib,zero,zero]
+    reduced_at_c_and_t_zero=g[2].subs({1:0,4:0})
+    assert all(reduced_at_c_and_t_zero.degrees()[i]<=0 for i in (6,8,9))
+    assert ring.eval(f[2],point)==ring.reduce(av**4*bv)
+    print("Every point of the open interval 0<delta<1 contradicts the residual a^4*B, including at even local degree.")
+
+
 if __name__=="__main__":
     main()
+    open_middle()

@@ -18,6 +18,13 @@ def native():
 
 def initial_unit_chart():
     Z,ff=native()
+    F=nmod_mpoly_ctx.get(Z.names(),2)
+    j,c,b,a,t,e,l,h,s,k=F.gens()
+    q=e+1
+    residual=[F.from_dict({m:int(co)%2 for m,co in f.to_dict().items()}) for f in ff]
+    assert residual[0]==c*(j*c+c*a*(b+1)+b*t)
+    assert residual[3]==c*c*a*a+t*(b*a*q+b*h+a**3)
+    assert residual[5]==c*(c*(b*a*q+b*h+a**3)+a*a*t)
     xs=list(Z.gens());xs[4]*=xs[1]
     F2=[f.compose(*xs) for f in ff]
     W=Laurent(('a','b','z','q'),64);a,b,z,q,ia,ib,iz,iq=W.ring.gens();zero=W.ring.constant(0)
@@ -118,6 +125,26 @@ def finite_field(F,units):
     return K,(ar,br,zr,qq)
 
 
+def dropped_unit(W,r,F):
+    # Additional branch if the original second and first sextic slots need only be integral.
+    A,B,Z,Q=F[0].context().gens()
+    assert F[2].subs({2:1})==A*(B+1)**2
+    assert F[0].subs({1:1,2:1})==A+Q
+    a,b,z,q,*_=W.ring.gens()
+    def div2(f):
+        assert all(int(co)%2==0 for co in f.to_dict().values())
+        return W.ring.from_dict({m:int(co)//2 for m,co in f.to_dict().items()})
+    g=z**5*(a*a+a*z+z*z)**2*(a**3+b*b*q+a*a)
+    h=W.red(b*z**9*div2(r[2])+a**4*z*z*(a-z)**2*div2(r[0]))
+    other=W.bit(W.red(h-(b-a)**2*g),1)
+    # At the common residue b=z=q=a, this is a^11*(a^3+1).
+    dd={}
+    for m,co in other.to_dict().items():
+        k=sum(int(m[j]-m[j+4]) for j in range(4))
+        dd[k]=(dd.get(k,0)+int(co))%2
+    assert sorted(k for k,c in dd.items() if c)==[11,14]
+
+
 def guards(W,x,K,point):
     def ev(p):
         res=K.zero()
@@ -146,6 +173,7 @@ def guards(W,x,K,point):
 def main():
     W,x,r=initial_unit_chart()
     F,units=constraints(W,x,r)
+    dropped_unit(W,r,F)
     K,point=finite_field(F,units)
     guards(W,x,K,point)
     print("One simple odd local degree at the zero-mixed-weight chart, with f=15 and e=1.")
