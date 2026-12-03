@@ -1,0 +1,39 @@
+name: Independent complete proof files
+on:
+  push:
+    paths:
+      - 'MatrixFormal/IndependentChecks/**'
+      - '.github/workflows/independent-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  standalone:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        proof: [Degree30ResultStandalone, Taylor32CostStandalone]
+    defaults:
+      run:
+        working-directory: MatrixFormal
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          use-mathlib-cache: false
+          lake-package-directory: MatrixFormal
+      - name: Fetch pinned imports
+        run: |
+          imports=$(awk '/^import / {print $2}' IndependentChecks/${{ matrix.proof }}.lean)
+          lake exe cache get $imports
+      - name: Check complete proof and audit axioms
+        run: |
+          set -o pipefail
+          lake env lean IndependentChecks/${{ matrix.proof }}.lean | tee independent-check.log
+          if grep -E 'sorryAx|Lean.ofReduceBool|uses .sorry.' independent-check.log; then
+            exit 1
+          fi
