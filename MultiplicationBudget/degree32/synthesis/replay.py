@@ -133,6 +133,12 @@ ALGEBRA_SCRIPTS = (
     "superquartic_collar.py",
     "even_axis_trigonal.py",
     "even_axis_trigonal_degree.py",
+    "even_axis_trigonal_moduli.py",
+    "even_axis_trigonal_pair.py",
+    "even_axis_trigonal_pair_points.py",
+    "balanced_unit_sigma_projection.py",
+    "balanced_sigma_general_projection.py",
+    "balanced_sigma_horizontal.py",
     "balanced_unit_reduction.py",
     "balanced_binomial_moments.py",
     "balanced_octic_finite.py",
@@ -179,7 +185,8 @@ def main():
     scripts=SCRIPTS+ALGEBRA_SCRIPTS if args.with_algebra else SCRIPTS
     for name in scripts:
         print(name, flush=True)
-        subprocess.run([sys.executable, "-B", str(ROOT / name)], cwd=ROOT, check=True)
+        options = ["--rational"] if name == "even_axis_trigonal_pair.py" else []
+        subprocess.run([sys.executable, "-B", str(ROOT / name), *options], cwd=ROOT, check=True)
     print(f"Passed all {len(scripts)} exact checks.")
 
 

@@ -100,6 +100,7 @@ def two_failed_pivots():
                         for i,q in enumerate(m[0])),ring.constant(0)))
     minors=[det([mat[i] for i in ids]) for ids in combinations(range(5),4)]
     assert [p.degrees()[1] for p in minors]==[13,13,14,14,14]
+    assert all(int(z.denominator)%13 for q in [vc,tc,*minors] for z in q.to_dict().values())
     fs=[to_univariate(p.subs({3:0}),1,13) for p in minors]
     assert [p.degree() for p in fs]==[13,13,14,14,14]
     assert int(fs[0].resultant(fs[1]))==2
