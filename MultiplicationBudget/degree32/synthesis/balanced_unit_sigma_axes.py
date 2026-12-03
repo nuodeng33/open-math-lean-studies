@@ -1,6 +1,6 @@
 """Native high equations and true remainder rows on the sigma-zero unit chart."""
 from flint import fmpq_mpoly_ctx
-def axes(which):
+def axes(which, raw=False):
     C=fmpq_mpoly_ctx.get(("q","i","b","s","u","a","x"))
     q,inv,b,s,u,a,x=C.gens()
     one,zero=C.constant(1),C.constant(0)
@@ -66,6 +66,8 @@ def axes(which):
     assert slopes[0]==20*q
     rr=[norm((slopes[0]*v-f[0]*g)*q**4) for v,g in zip(f[1:],slopes[1:])]
     assert all(p.degrees()[1]==0 for p in rr)
+    if raw:
+        return C,gap,phi,rr
     Q=C.from_dict({e:v for e,v in (gap/5).to_dict().items() if e[0]==0})
     eq=q*q+Q
     phi=phi%eq

@@ -69,6 +69,10 @@ def degree_certificate():
             term = term * coeff(columns[j],i) % precision
         norm += term
     assert set(norm.to_dict()) == {(0,0,4,2)}
+    prime=8101
+    c=norm.to_dict()[(0,0,4,2)]
+    assert int(c.numerator)%prime and int(c.denominator)%prime
+    assert all(int(k.denominator)%prime for g in (eq,phi,f) for k in g.to_dict().values())
     print("Degree in u is 6*87 - 4 = 518. Leading coefficient is a nonzero rational times b^2.")
 
 

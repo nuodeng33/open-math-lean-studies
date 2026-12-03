@@ -3,7 +3,7 @@ import Mathlib.Tactic
 namespace MF25.BalancedSigmaFinite
 
 section
-variable {K A : Type*} [Field K] [CommRing A] [Algebra K A]
+variable {K A : Type*} [CommRing K] [CommRing A] [Algebra K A]
 
 private theorem multiple_mem (V : Submodule K A) (a x : A)
     (i j : ℕ) (S : Finset (ℕ × ℕ)) (c : ℕ × ℕ → K) (r : A)
@@ -65,6 +65,18 @@ theorem cleared_term {R : Type*} [CommRing R] (a d n : R)
     (d^i*a^i)*d^(m-i) = a^i*(d^i*d^(m-i)) := by ring
     _ = a^i*d^m := by rw [← pow_add, Nat.add_sub_of_le hi]
 
+/-- Evaluating an integral tail after the first surviving coefficient gives
+a nonzero value on a nonzero element of the residue kernel. -/
+theorem initial_unit_obstruction {R k : Type*} [CommRing R] [IsDomain R]
+    [Field k] (red : R →+* k) {q unit rest : R} (m : ℕ)
+    (hq : q ≠ 0) (hq₀ : red q = 0) (hu : red unit ≠ 0) :
+    q^m * (unit + q*rest) ≠ 0 := by
+  apply mul_ne_zero (pow_ne_zero m hq)
+  intro h
+  apply hu
+  simpa [hq₀] using congrArg red h
+
+#print axioms initial_unit_obstruction
 #print axioms nine_monomials
 #print axioms cleared_term
 end MF25.BalancedSigmaFinite

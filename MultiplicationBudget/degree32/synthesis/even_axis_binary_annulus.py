@@ -109,12 +109,19 @@ def open_middle():
     assert red(p[5].subs(at_zero))==c*c*h
     assert not red(p[5].subs(at_origin),1) % (c*c)
     assert red(p[5].derivative(4),2)==c*l+(a+1)*h
+    # Stronger exact expansions permit Q to be nonunit throughout delta<1.
+    assert red(p[0].subs(at_zero)-J*C*C,1)==a**4*j+a*(b+1)*c*c
+    assert red(p[5].subs(at_zero)-H*C*C,1)==a**4*h+a*(q+l)*c*c
+    assert p[5].degrees()[7]==1
 
     _,f=native()
     g=list(map(red,f))
     assert g[3]==c*c*a*a+t*(b*a*q+b*h+a**3)
     assert g[4]==j*b*t*q+c*c*(b*b*q+a*a)+t*(b*b*a*q+b*h+a**3)
     assert g[0]==c*((j+b*a+a)*c+b*t)
+    v=list(F.gens())
+    v[4]=v[1]=F.constant(0)
+    assert g[2].compose(*v)==b*(j+a*(b+1))*(h+a*q)+j*a**3+a**4
     # At the remaining d=0 centre the second row equals a^4 B.
     ring=Laurent(2)
     av,bv,tv,qv,ib,_,_=ring.ring.gens()
@@ -126,6 +133,43 @@ def open_middle():
     print("Every point of the open interval 0<delta<1 contradicts the residual a^4*B, including at even local degree.")
 
 
+def middle_readout_pivot():
+    # Q may vanish; choose the eighth row and first row to solve K, J
+    # after H and S, instead of using the Q-Jacobian column.
+    pol=annulus()
+    from even_axis_weight_64 import Laurent as FourVariableLaurent
+    W=FourVariableLaurent(('a','b','u','q'),16)
+    a,b,u,q,ia,ib,iu,iq=W.ring.gens()
+    c=a*a*(a+1)*ib+a*(a+1)+b
+    j=a*(b+1);h=a*q+a**3*ib
+    x=[j,c,b,a,u,q-1,W.ring.constant(0),h,a**4,u*a**5]
+    x[6]=W.bit(W.red(W.eval(pol[7],x)*ib**2),0)
+    piv=[(3,7,ib),(2,8,ib),(8,9,ia**2),(1,0,iu*ia**4),(0,1,ib),(7,6,ib**2)]
+    for ix,(i,j,inv) in enumerate(piv):
+        assert W.bit(W.red(W.eval(pol[i].derivative(j),x)*inv),0)==W.ring.constant(1)
+        assert all(not W.bit(W.eval(pol[i].derivative(k),x),0) for _,k,_ in piv[ix+1:])
+        assert not W.bit(W.eval(pol[i],x),0)
+    for k in (1,2):
+        for i,j,inv in piv:
+            err=W.bit(W.eval(pol[i],x),k)
+            x[j]+=2**k*W.bit(W.red(inv*err),0)
+        assert all(not W.bit(W.eval(pol[i],x),k) for i,_,_ in piv)
+    e,s,f,n=[W.eval(pol[i],x) for i in (4,5,6,9)]
+    assert all(not any(m[7] for m in g.to_dict()) for g in x+[e,s,f,n])
+    assert W.bit(n,2)==W.bit(W.red(a*a*(a+b)**2),0)
+    g=W.bit(e,1).subs({3:0})
+    assert g==W.bit(W.red(a**5*b*u*(a**3*u+1)),0)
+    d=W.bit(W.red(f-s),1).subs({3:0})
+    # Now Q = 0, B = a, u = a⁻³ in the residue field.
+    data={}
+    for m,v in d.to_dict().items():
+        power=int(m[0]+m[1]-m[4]-m[5]-3*(m[2]-m[6]))
+        data[power]=(data.get(power,0)+int(v))%2
+    assert {k for k,v in data.items() if v}=={4}
+    print("At delta=1, Q nonunit and J=O(2), the readout pivots force a^4=0.")
+
+
 if __name__=="__main__":
     main()
     open_middle()
+    middle_readout_pivot()

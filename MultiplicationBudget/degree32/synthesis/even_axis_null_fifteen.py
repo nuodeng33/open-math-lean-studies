@@ -16,7 +16,7 @@ def native():
         ff.append(p//(2**ord2))
     return Z,ff
 
-def initial_unit_chart():
+def initial_unit_chart(alternate=False):
     Z,ff=native()
     F=nmod_mpoly_ctx.get(Z.names(),2)
     j,c,b,a,t,e,l,h,s,k=F.gens()
@@ -34,6 +34,9 @@ def initial_unit_chart():
     x[8]=W.bit(W.red(W0(2)*ib*iz**3),0);x[9]=W.bit(W.red(W0(1)*ib),0);x[6]=W.bit(W.red(W0(7)*ib**2),0)
     piv=[(5,7),(3,1),(4,0),(2,8),(1,9),(7,6)]
     invs=[ib*iz**4,ia**2*iz**2,ib*iz**3*iq,ib*iz**3,ib,ib**2]
+    if alternate:
+        piv[2]=(0,0)
+        invs[2]=iz**4
     assert all(not W0(i) for i in range(10))
     for l,((i,j),v0) in enumerate(zip(piv,invs)):
      assert W.bit(W.red(W.eval(F2[i].derivative(j),x)*v0),0)==W.ring.constant(1)
@@ -42,7 +45,9 @@ def initial_unit_chart():
      for (i,j),inv in zip(piv,invs):
       h=W.bit(W.eval(F2[i],x),m);x[j]+=2**m*W.bit(W.red(inv*h),0)
      assert all(not W.bit(W.eval(F2[i],x),m) for i,j in piv)
-    r=[W.eval(F2[i],x) for i in (0,6,8,9)]
+    r=[W.eval(F2[i],x) for i in ((4,6,8,9) if alternate else (0,6,8,9))]
+    if alternate:
+        assert all(not any(m[7] for m in p.to_dict()) for p in r+x)
     return W,x,r
 
 def toplain(p):
@@ -145,6 +150,54 @@ def dropped_unit(W,r,F):
     assert sorted(k for k,c in dd.items() if c)==[11,14]
 
 
+def vanishing_Q():
+    W,x,r=initial_unit_chart(alternate=True)
+    ends=[]
+    for f,n in ((r[0],1),(r[1],2),(r[2],1),(W.red(r[3]-r[2]),2)):
+        p=W.bit(f,n)
+        assert any(m[3]==0 for m in p.to_dict())  # toplain removes no Q at this step
+        assert not any(m[7] for m in p.to_dict())
+        g=toplain(p)
+        a,b,z,q=g.context().gens()
+        g=g.subs({3:0}).compose(a,a*b,a*z,q)
+        for unit in (a,b,z):
+            while not g%unit:g=g//unit
+        ends.append(g)
+    f,g,_,h=ends
+    cubic=z**3+z**2+1
+    assert f==cubic*(z**2+z+1)**2
+    assert h%cubic==(z+1)*(b+1)**2 and g.subs({1:1})%cubic==z+1
+    print("At Q=0, T at the middle scale and C a unit, the remaining cubic angle gives incompatible rows.")
+
+
+def last_corner(equations):
+    # At the unique possible F2 residual corner with c_norm=Q-1=0,
+    # eliminate Q between rows 1 and 2 before using the square-small y+1.
+    a,y,z,q=equations[0].context().gens()
+    m=equations[1].derivative(3);n=equations[2].derivative(3)
+    assert equations[1].degrees()[3]==equations[2].degrees()[3]==1
+    assert not (m*equations[2]-n*equations[1])%(y+1)**2
+    central={0:1,1:1,2:1,3:1}
+    assert m.subs(central)==1 and not n.subs(central)
+    Z,rows=native()
+    sub=list(Z.gens());sub[4]*=sub[1]
+    rows=[p.compose(*sub) for p in rows]
+    def value(poly,coordinates):
+        from math import prod
+        return sum(int(v)*prod(c**int(k) for c,k in zip(coordinates,mon))
+                   for mon,v in poly.to_dict().items())%16
+    point=[1,1,1,1,1,0,0,1,0,0]
+    order=[(5,7),(3,1),(4,0),(2,8),(1,9),(7,6)]
+    for step in range(4):
+        for i,j in order:
+            err=value(rows[i],point)
+            assert err%2**step==0
+            point[j]+=2**step*((err//2**step)%2)
+        assert all(value(rows[i],point)%2**(step+1)==0 for i,_ in order)
+    assert [value(rows[i],point) for i in (0,6,8,9)]==[0,8,8,0]
+    print("The last c_norm=E_norm=0 residual point has third divided Witt coefficient 1.")
+
+
 def guards(W,x,K,point):
     def ev(p):
         res=K.zero()
@@ -174,6 +227,8 @@ def main():
     W,x,r=initial_unit_chart()
     F,units=constraints(W,x,r)
     dropped_unit(W,r,F)
+    last_corner(F)
+    vanishing_Q()
     K,point=finite_field(F,units)
     guards(W,x,K,point)
     print("One simple odd local degree at the zero-mixed-weight chart, with f=15 and e=1.")
