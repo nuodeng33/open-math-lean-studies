@@ -116,6 +116,25 @@ def nonmonomial_circuit():
     x=-second*(u-3*h*first/(4*xi))/(2*xi)
     y=-first*(v-3*h*second/(4*xi))/(2*xi)
     assert x+y==q2-d and x*y==G*first*second/(4*xi**2)
+    # Decode the divisor from its external coordinates and the marked high point.
+    # The two independent low slots then recover the actual displacement.
+    recovered_u=-2*xi*x/second+3*h*first/(4*xi)
+    recovered_v=-2*xi*y/first+3*h*second/(4*xi)
+    empty=star[:]
+    empty[1]=empty[2]=0
+    er=src.reverse_series(empty,8,17)
+    base_tau=src.sdiv(src.ssqrt(src.sdiv(src.reverse_series(target,32,17),er)),er)
+    reconstructed=[a,b,s,2*(base_tau[6]-recovered_u)/3,2*(base_tau[7]-recovered_v)/3]
+    apparatus=setup(target,reconstructed)
+    assert apparatus[0]==C
+    vals=[src.tail(target,apparatus,Q(2),Q(j))[0] for j in (0,1,-1)]
+    zero,plus,minus=vals
+    lin=[(p-m)/2 for p,m in zip(plus,minus)]
+    square=[(p+m)/2-z for p,m,z in zip(plus,minus,zero)]
+    denominator=square[1]*lin[0]-square[0]*lin[1]
+    assert denominator
+    rr=-(square[1]*zero[0]-square[0]*zero[1])/denominator
+    assert rr==-3 and not any(src.tail(target,apparatus,Q(2),rr)[0])
     print("Original ordered circuit reproduces the general ellipse at these four external coordinates:",a,b,s,xi)
 
 def main():
