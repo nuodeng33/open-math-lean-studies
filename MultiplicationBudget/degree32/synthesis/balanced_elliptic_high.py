@@ -119,6 +119,21 @@ def sample_fiber(params):
     P,rem=divmod(scaled,normgap)
     assert not rem and P.degrees()[2]==0
     assert P.subs({0:0}).degrees()[1]==36 and P.derivative(0).degrees()[1]==34
+    # Only the two-dimensional algebra at each q is used in this readout.
+    # The target is the polynomial obtained independently by exact division above.
+    data=[]
+    for value in range(1,40):
+        nu=normgap.subs({1:value})
+        if not nu:
+            continue
+        at=scaled.subs({1:value})/nu.leading_coefficient()
+        data.append((value,at.subs({0:0}).leading_coefficient(),at.derivative(0).leading_coefficient()))
+        if len(data)==37:
+            break
+    assert len(data)==37
+    constant=P.subs({0:0})
+    assert all(y==constant.subs({1:x}).leading_coefficient() for x,y,_ in data)
+    assert all(y==P.derivative(0).subs({1:x}).leading_coefficient() for x,_,y in data)
     N=uni(norm(F))
     assert N.degree()==74 and N.gcd(N.derivative()).degree()==0
     assert N.gcd(uni(norm(h))).degree()==0
