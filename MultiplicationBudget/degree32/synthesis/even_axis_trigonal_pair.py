@@ -152,5 +152,8 @@ if __name__=='__main__':
     parser.add_argument('--rational',action='store_true',help='run the two integer resultants')
     args=parser.parse_args()
     exceptional_fields()
-    scalar_part(None if args.rational else PRIME)
+    *_, points = scalar_part(None if args.rational else PRIME)
+    if args.rational:
+        from even_axis_trigonal_arithmetic import verify
+        verify(points)
     print('Exact exceptional fibers empty; pencil gcd degrees 891, 423, 198.')
