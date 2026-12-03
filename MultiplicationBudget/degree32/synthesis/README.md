@@ -1,6 +1,6 @@
 # MF-25 六乘法问题：四份报告的综合审计与新结果
 
-**原 B 有序泛型次数满足 \(N\ge2107\)。八次高位发散的总贡献模二及 \(d(6)\) 仍未确定。** 同一十次无穷远处，有限高位至少贡献 1611；前缀为单位的四次发散整区模二贡献为 1，且有一个实际贡献 99 的闭点；六次槽发散处已证 29 个不同的实十一阶角；前缀消失的另一三次头上至少有六个十三阶角。因此可相加的下界为 \(1611+99+29\cdot11+6\cdot13\)。[完整模二账](fifth-stage.md) · [十三阶分歧](quartic-singular-thirteen.md) · [29 个实分支](even-axis-real.md) · [99 的唯一提升](quartic-nonic-place.md) · [二参数末行](even-axis-pencil.md)
+**原 B 有序泛型次数满足 \(N\ge2344\)。八次高位发散的总贡献模二及 \(d(6)\) 仍未确定。** 同一十次无穷远处，有限高位至少贡献 1611，前缀为单位的四次发散图含一个精确贡献 99 的闭点，六次槽发散处已验证 29 个不同的实十一阶角，前缀消失的三次头在所列守卫上另有一个精确贡献 \(13\cdot21=273\) 的闭点；另一零五次头有一个不同的 \(14\cdot3=42\) 闭点。[十四阶闭点](quartic-special-fourteen.md)。[十三阶闭点的精确次数](nonunit-thirteen-degree.md) · [完整模二账](fifth-stage.md) · [29 条实分支](even-axis-real.md) · [九九闭点](quartic-nonic-place.md) · [十一阶图的双变量末行](even-axis-pencil.md) [十一阶角的二进连通分量](even-axis-tropical-components.md)
 
 高位发散时，六次项主导、五次项发散且三个低头满足精确阶界的一整个区域，在代数闭包上也无分支。均衡双头方面，余下的奇贡献只能来自缩放后可还原为原有序电路的有限单项式源。[次强五次项的排除定理](subdominant-quintic.md) · [均衡头的有限源](balanced-pade-boundary.md)
 
