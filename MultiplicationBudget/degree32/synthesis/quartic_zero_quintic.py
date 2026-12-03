@@ -65,11 +65,26 @@ def native_support():
         rows.append(C.from_dict(out))
     return C,rows
 
-def support():
+from functools import lru_cache
+
+
+@lru_cache(None)
+def prove_weight(c,diff):
     from fractions import Fraction
-    from functools import lru_cache
     from scipy.optimize import linprog
     import numpy as np
+    # Exact Farkas identity. LP only proposes the coefficients.
+    weights=[row for row,strict in c]
+    strict=[int(v) for _,v in c]
+    sol=linprog([1]*len(c),A_eq=np.array(weights).T,b_eq=diff,
+                A_ub=[[-n for n in strict]],b_ub=[-1/100],method='highs')
+    assert sol.success,(c,diff)
+    x=[Fraction(float(n)).limit_denominator(100_000) for n in sol.x]
+    assert min(x)>=0 and sum(n*v for n,v in zip(x,strict))>0
+    assert all(sum(x[i]*weights[i][j] for i in range(len(c)))==diff[j] for j in range(6)),(c,diff,x,sol.x)
+
+
+def support():
     ctx,rows=native_support()
     _,_,_,_,_,_,_,_,T,*_=ctx.gens()
     test={m[6:]:v for m,v in rows[2].to_dict().items() if m[:6]==(1,0,0,2,0,0)}
@@ -83,20 +98,9 @@ def support():
     def neg(x):return tuple(-i for i in x)
     def sub(x,y):return plus(x,neg(y))
     def mult(n,x):return tuple(n*i for i in x)
-    @lru_cache(None)
-    def prove(c,diff):
-        # Exact Farkas identity. LP only proposes the coefficients.
-        weights=[row for row,strict in c]
-        strict=[int(v) for _,v in c]
-        sol=linprog([1]*len(c),A_eq=np.array(weights).T,b_eq=diff,
-                    A_ub=[[-n for n in strict]],b_ub=[-1/100],method='highs')
-        assert sol.success,(c,diff)
-        x=[Fraction(float(n)).limit_denominator(100_000) for n in sol.x]
-        assert min(x)>=0 and sum(n*v for n,v in zip(x,strict))>0
-        assert all(sum(x[i]*weights[i][j] for i in range(len(c)))==diff[j] for j in range(6)),(c,diff,x,sol.x)
     def check(n,baseline,keep,conditions):
         for mon in s[n]-set(keep):
-            prove(tuple(conditions),sub(mon,baseline))
+            prove_weight(tuple(conditions),sub(mon,baseline))
     base=[(sub(H,P),True),(P,True),(R,True),(sub(P,G),True),(plus(H,G,G),True),(sub(J,P),True),(B,True)]
     I=base+[(sub(R,G),True)];II=base+[(sub(G,R),False)]
     gp=plus(G,P);grr=plus(G,R,R); pr=plus(P,R);rrr=mult(3,R)

@@ -201,6 +201,7 @@ def rational_triple_pole():
     s_new=s+1/n
     assert (a*n-c10+2*l*s_new)/(4*l)-q==1/(2*n)
     print("h=0, unit q, C0 with pole: triangular rational e=3, f=1 leading system verified")
+    return angular_h,s,q
 
 
 def main():

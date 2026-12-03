@@ -92,18 +92,18 @@ def main():
         v=-q[0]/q[1]
         eval_at=lambda f:polynomial(f)(v)
         pivot=eval_at(den)
-        assert pivot and hh.derivative()(v)
+        assert not pivot.is_zero() and not hh.derivative()(v).is_zero()
         t=eval_at(num)/pivot
         E,_,_,_,Z=[eval_at(f) for f in cof]
-        assert Z and E
+        assert not Z.is_zero() and not E.is_zero()
         ee,lo,li=[eval_at(cof[i])/Z for i in (0,1,2)]
         a,b=field(2),field(3)
         S=-((b/4+3*a/4-field(1)/16)*ee-3*b+11*a-field(19)/4-3*lo-2*li)/10
         w=a-field(3)/8+S/2
-        assert w
+        assert not w.is_zero()
         D=ring([t,v,c,b,a,-field(1)/2,field(1)])
         y=ring.gen()
-        assert ((y**16)%D)[5]
+        assert not ((y**16)%D)[5].is_zero()
     # Certified specializations of the same primitive norm divisor.
     def cycle_type(a,b,prime):
         sup=None
