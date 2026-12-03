@@ -111,6 +111,9 @@ def leading_columns():
     assert coefficient(0,(0,0,2,1,0))==-3
     assert coefficient(3,(0,1,1,1,1))==0
     assert coefficient(3,(0,0,1,1,1))==-4
+    assert not any(e[3] for e in rr[1].to_dict())
+    assert coefficient(1,(0,0,3,0,0)).subs({6:0})==-Y29
+    assert coefficient(1,(0,1,1,0,0)).subs({6:0})==-6*H5
     print("B=0: the mixed pg column is 4*(Y29*p0 - D5/M); the r^2*g column vanishes.")
 
 

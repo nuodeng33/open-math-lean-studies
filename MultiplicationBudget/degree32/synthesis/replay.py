@@ -137,6 +137,7 @@ ALGEBRA_SCRIPTS = (
     "thirteen_monodromy.py",
     "quartic_special_fourteen.py",
     "half_special_shifts.py",
+    "quartic_half_second.py",
     "quartic_singular_opposite.py",
     "quartic_linear_head_weighted.py",
     "quartic_linear_head_last.py",

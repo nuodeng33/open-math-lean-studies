@@ -29,6 +29,18 @@ theorem second_ratios (a b p U V t g : K) (hb : b≠0) (hp : p≠0)
 theorem pole_parity (u p c s e : ℤ) (hc : 2*u=p+c) (he : e= -c-2*s) :
     e%2=p%2 := by omega
 
+/-- The surviving fifth coefficient on the first special angle is nonzero. -/
+theorem first_angle_fifth (y : K) (hy : y ≠ 0) :
+    (-y)*(-4/3)-6*y ≠ 0 := by
+  intro h
+  apply hy
+  linear_combination (-3/14:K)*h
+
+theorem first_angle_even (d₄ d₈ d₀ s : ℤ)
+    (h : 2*d₄=d₈+d₀) (h' : 2*d₈+d₀=4*s) : d₈%2=0 := by omega
+
+#print axioms first_angle_fifth
+#print axioms first_angle_even
 #print axioms first_ratio
 #print axioms second_ratios
 #print axioms pole_parity
