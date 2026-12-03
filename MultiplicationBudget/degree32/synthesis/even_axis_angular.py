@@ -4,7 +4,7 @@ All divisions use unit pivots. The six outputs are the true low remainders.
 from itertools import permutations
 
 
-def angular(coords, modulus, inverse):
+def angular(coords, modulus, inverse, *, divisors=False):
     S,G,t,w,r=coords
     def mod(a):return a%modulus
     half=inverse(2)
@@ -61,7 +61,11 @@ def angular(coords, modulus, inverse):
         return f[:12]
     Y=[0]*33;Y[32]=1;Y[29]=e
     n=rem(Y);g=rem(mul(C,u,16))
-    n=add(n,scale(-n[11]*inverse(mod(10*w)),g))
+    correction=mod(-n[11]*inverse(mod(10*w)))
+    if divisors:
+        shift=mod(correction*half)
+        return C,add(D,[shift]),add(m,scale(-1,u),[-shift]),e
+    n=add(n,scale(correction,g))
     n=add(n,scale(-n[8],C))
     return [n[j] for j in (9,7,6,5,3)], [e,dc,det,n[10],gap,phi,g[11]]
 
