@@ -28,6 +28,18 @@ theorem pair_norm {R : Type*} [CommRing R] (x y a b d q D : R)
     (a+b*x)*(a+b*y)=a^2+a*b*(q^2-d)+D*b^2 := by
   linear_combination a*b*s+b^2*p
 
+/-- The split-gap relation for unscaled generic targets. -/
+theorem general_gap {F : Type*} [Field F] [CharZero F]
+    (u v κ l ξ q h n s W : F) (hξ : ξ ≠ 0)
+    (gap : h*q^2+2*W+2*u*v/3-n*s-3*h*s^2/4=0)
+    (slope : -2*ξ*q^2=n+3*h*s/2+κ*v+l*u) :
+    (u-3*h*κ/(4*ξ))*(v-3*h*l/(4*ξ)) =
+     9*h^2*κ*l/(16*ξ^2)-3*W+3*h*n/(4*ξ)+9*h^2*s/(8*ξ)+3*n*s/2+9*h*s^2/8 := by
+  linear_combination (norm := (field_simp [hξ] <;> ring)) (3/2)*gap + (3*h/(4*ξ))*slope
+
+theorem generic_pole_budget : 2*24+2*(22-2)=88 := by decide
+#print axioms general_gap
+#print axioms generic_pole_budget
 #print axioms slope_gauge
 #print axioms product_gap
 #print axioms cubic_equation

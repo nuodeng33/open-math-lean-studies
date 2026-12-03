@@ -154,6 +154,7 @@ ALGEBRA_SCRIPTS = (
     "fixed_c_product_degree.py",
     "tilted_ninth.py",
     "balanced_elliptic_high.py",
+    "global_elliptic_bounds.py",
     "tilted_finite_small_q.py",
     "tilted_finite_large_q.py",
     "tilted_quartic_double.py",
