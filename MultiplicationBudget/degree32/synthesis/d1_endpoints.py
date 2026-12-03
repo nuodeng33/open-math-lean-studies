@@ -27,7 +27,7 @@ GROUPS=[
 ]
 
 
-def heads(native,group,loss=0):
+def heads(native,group,loss=0,slope=0):
     where,e,weights,count,pole=group
     parent=native[0].context()
     target=fmpq_mpoly_ctx.get(tuple(parent.names()[:5])+("p2","p3","gamma")+tuple(parent.names()[9:]))
@@ -70,7 +70,7 @@ def heads(native,group,loss=0):
             result[later]=triples[later][2]-ratio*triples[earlier][2]
             assert result[later]
         last_weight+=e
-    assert last_weight+(e if where=="zero" else 0)==-pole
+    assert last_weight+(e if where=="zero" or slope else 0)==-pole
     return result
 
 
@@ -90,19 +90,19 @@ def specialize(rows):
     return result
 
 
-def check():
+def check(slope=0, groups=GROUPS, certificate=None):
     import d1_native_rur as native_check
     # Reuse field arithmetic with a configurable modulus polynomial.
     F=native_check.F
     assert native_check.p==P
-    _,native=universal_rows(True)
-    doc=json.loads(Path(__file__).with_name("d1-endpoint-rur.json").read_text())
-    assert len(doc)==len(GROUPS)
+    _,native=universal_rows(True,slope=slope)
+    doc=certificate or json.loads(Path(__file__).with_name("d1-endpoint-rur.json").read_text())
+    assert len(doc)==len(groups)
     totals={"zero":0,"infinity":0}
     horizontal={"zero":0,"infinity":0}
-    for group,entry in zip(GROUPS,doc):
+    for group,entry in zip(groups,doc):
         where,e,weights,count,pole=group
-        polys=specialize(heads(native,group))
+        polys=specialize(heads(native,group,slope=slope))
         F.m=nmod_poly(entry["modulus"],P)
         assert F.m.degree()==count and F.m[count]==1
         assert F.m.gcd(F.m.derivative()).degree()==0
@@ -120,7 +120,7 @@ def check():
         assert points[0].inv() and points[1].inv()
         # The primitive element is a known linear form, not an extra
         # coordinate of a covering of the initial system.
-        lin=sum(((i+1)*x for i,x in enumerate(points)),F(0))
+        lin=sum((c*x for c,x in zip(entry.get("marker",(1,2,3,4,5)),points)),F(0))
         assert not (lin-F(nmod_poly([0,1],P)))
         jac=[[ev(f.derivative(j)) for j in range(5)] for f in polys[:5]]
         assert native_check.det([row[:] for row in jac]).inv()
@@ -131,8 +131,8 @@ def check():
         else:
             # Three leading s-coordinates vanish. Lift the actual system two
             # more orders to prove these points enter the horizontal torus.
-            first=specialize(heads(native,group,1))[:5]
-            second=specialize(heads(native,group,2))[:5]
+            first=specialize(heads(native,group,1,slope))[:5]
+            second=specialize(heads(native,group,2,slope))[:5]
             def solve(rhs):
                 a=[row[:]+[v] for row,v in zip(jac,rhs)]
                 for i in range(5):

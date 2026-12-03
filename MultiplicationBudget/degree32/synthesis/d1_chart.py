@@ -21,7 +21,7 @@ def trim_series(y,c,maxj):
     return W,rad
 
 
-def primitives(Y,x,s,c2,c1,t):
+def primitives(Y,x,s,c2,c1,t,slope=0):
     """Y is reversed (deficits), t is the constant of the shifted octic."""
     head2,head3,head5=Y[2],Y[3],Y[5]
     gamma=(7*head2*head3-8*head5)/15
@@ -32,17 +32,18 @@ def primitives(Y,x,s,c2,c1,t):
     C=[t,c1,c2,chi,s,B,A,0,1]
     W,rad=trim_series(Y,C[::-1],17)
     n=rad[9]+(A-k)*rad[7]+(B-l)*rad[6]
-    theta=-n/B;w=-W[13]/B;q=w/theta
+    beam=B+slope*A
+    theta=-n/beam;w=-W[13]/beam;q=w/theta
     D=W[:13][::-1]
-    D[2]-=w;D[0]+=w*A
-    high=[W[14]-w*(A*A-s),W[15]-w*(2*A*B-chi),
-          W[17]-w*(2*A*chi+2*B*s-3*A*A*B-c1)]
+    D[2]-=w;D[1]-=slope*w;D[0]+=w*A
+    high=[W[14]-w*(A*A-s-slope*B),W[15]-w*(2*A*B-chi+slope*(A*A-s)),
+          W[17]-w*(2*A*chi+2*B*s-3*A*A*B-c1+slope*(2*A*s+B*B-A**3-c2))]
     return C,D,g2,g1,theta,w,q,high
 
 
-def direction(C,D,g2,g1,g,theta,q):
+def direction(C,D,g2,g1,g,theta,q,slope=0):
     G=[g,g1,g2,0,1]
-    f=conv(G,D);f[10]-=theta
+    f=conv(G,D);f[10]-=theta;f[9]-=slope*theta
     def monic(p,den):
         z=list(p);v=[0]*(len(z)-len(den)+1)
         for j in reversed(range(len(v))):
@@ -59,10 +60,10 @@ def direction(C,D,g2,g1,g,theta,q):
     return [r[i]-b[i] for i in (6,5,3)],K,r[7]-b[7],V
 
 
-def rows(Y,variables):
+def rows(Y,variables,slope=0):
     x,s,c2,c1,t,g=variables
-    C,D,g2,g1,theta,w,q,high=primitives(Y,x,s,c2,c1,t)
-    low,_,_,_=direction(C,D,g2,g1,g,theta,q)
+    C,D,g2,g1,theta,w,q,high=primitives(Y,x,s,c2,c1,t,slope)
+    low,_,_,_=direction(C,D,g2,g1,g,theta,q,slope)
     return high+low
 
 

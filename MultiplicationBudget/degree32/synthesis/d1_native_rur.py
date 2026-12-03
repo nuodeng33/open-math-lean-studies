@@ -80,9 +80,9 @@ def native(params):
     tail=add(conv([s0,s1,s2,0,s4],add(m,u)),sc(d,conv(c,u)),sc(b,c),[r0,r1,r2,0,r4])
     return [head[i] if i>=17 or i==15 else tail[i] for i in range(31)]
 
-def check(horizontal=False):
-    global doc
-    if horizontal:
+def check(horizontal=False, certificate=None, slope=0, expected_count=None):
+    doc=certificate or json.loads(Path(__file__).with_name("d1-820-rur.json").read_text())
+    if horizontal and certificate is None:
         doc=json.loads(Path(__file__).with_name("d1-40-rur.json").read_text())
     assert p==65521
     Y=doc['Y']
@@ -98,8 +98,8 @@ def check(horizontal=False):
         s,c2,c1,t,g=v
         r=[x]+v
         y=list(map(F,Y))
-        C,D,g2,g1,theta,w,q,high=primitives(y,x,*v[:4])
-        low,K,r7,V=direction(C,D,g2,g1,g,theta,q)
+        C,D,g2,g1,theta,w,q,high=primitives(y,x,*v[:4],slope=slope)
+        low,K,r7,V=direction(C,D,g2,g1,g,theta,q,slope=slope)
         assert not any((high[:2] if horizontal else high)+low+[r7,K[3]]+K[5:])
         assert theta.inv() and w.inv() and q.inv()
         G=[g,g1,g2,0,1]
@@ -108,7 +108,7 @@ def check(horizontal=False):
         U=sc(q,add(C2,[-mu]))
         M=add(D,sc(-q,C2))
         # G*D' = Cold*C2+theta*x^10 + E', E' in <1,x,x²,x⁴>.
-        rest=add(conv(G,D),sc(-1,conv(Cold,C2)),[0]*10+[-theta])
+        rest=add(conv(G,D),sc(-1,conv(Cold,C2)),[0]*9+[-slope*theta,-theta])
         assert all(not a for i,a in enumerate(rest) if i not in (0,1,2,4))
         correction=sc(1/theta,add(sc(-1,rest),sc(mu*q,G)))
         small=add(U,sc(-q,Cold))
@@ -129,7 +129,7 @@ def check(horizontal=False):
             return out
         values=native_map(base)
         for i,vv in enumerate(values):
-            expected=y[32-i] if i>=17 or i==15 else F(int(i==10))
+            expected=y[32-i] if i>=17 or i==15 else F(int(i==10)+slope*int(i==9))
             if horizontal and i==15:expected=x
             assert not vv-expected
         columns=[]
@@ -139,7 +139,7 @@ def check(horizontal=False):
         det(columns).inv()
         degrees.append(f.degree())
         print('native 31-row simple block',f.degree(),flush=True)
-    assert sum(degrees)==(40 if horizontal else 820)
+    assert sum(degrees)==((40 if horizontal else 820) if expected_count is None else expected_count)
     print('Certified distinct geometric points:',sum(degrees))
 
 def trim_horizontal(y,c):

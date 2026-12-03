@@ -40,8 +40,8 @@ def solve(M,b):
             if i!=j:a[j]=[(s-a[j][i]*t)%P for s,t in zip(a[j],a[i])]
     return [row[-1] for row in a]
 
-def main():
-    C,native=universal_rows()
+def main(slope=0):
+    C,native=universal_rows(slope=slope)
     V=list(C.gens());u,v,s,t,g,A,B,k,l=V[:9]
     a,b=A-2*k,B-2*l
     ctx=nmod_mpoly_ctx.get(('d','e','x','y','z'),P)
@@ -116,7 +116,7 @@ def main():
             h=[sum(z[i]*z[j]*value(f.derivative(i).derivative(j),x) for i in range(5) for j in range(5))*pow(2,-1,P)%P for f in R]
             zz=solve(mat,[-h[i]%P for i in good])
             transverse=(h[3]+sum(J[3][i+1]*zz[i] for i in range(4)))%P
-            assert transverse in (30,92)
+            assert transverse in ((30,92) if slope==0 else (195,932))
     print("One transverse ray point; two transverse-quadratic cone points. Excess length 5.")
 
 if __name__=="__main__":main()

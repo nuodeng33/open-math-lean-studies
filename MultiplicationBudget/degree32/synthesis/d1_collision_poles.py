@@ -7,8 +7,8 @@ from d1_horizontal_upper import universal_rows
 from d1_native_rur import F,p
 
 
-def main():
-    C,raw=universal_rows(with_last=True)
+def main(slope=0):
+    C,raw=universal_rows(with_last=True,slope=slope)
     # epsilon=1/T6, T5=epsilon*V, g=G, t=T/epsilon and
     # B-l=epsilon*L. The five active columns below encode L,V,s,T,G.
     def layer(f,j):

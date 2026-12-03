@@ -5,11 +5,19 @@ from itertools import combinations
 from math import factorial
 
 
-def universal_rows(with_last=False, free_residues=False):
+def universal_rows(with_last=False, free_residues=False, slope=0):
     stop=18 if with_last else 17
     names=["u","v","s","t","g","A","B","k","l"]+[f"P{i}" for i in range(4,stop) if i!=5]
     ring=fmpq_mpoly_ctx.get(tuple(names))
     u,v,s,t,g,A,B,k,l,*pars=ring.gens()
+    return native_rows(ring,(u,v,s,t,g),(A,B,k,l),pars,with_last,free_residues,slope)
+
+
+def native_rows(ring, variables, heads, pars, with_last=False, free_residues=False, slope=0):
+    """Construct the same section over either symbolic or specialized exact coefficients."""
+    stop=18 if with_last else 17
+    u,v,s,t,g=variables
+    A,B,k,l=heads
     zero,one=ring.constant(0),ring.constant(1)
     chi=A*l+B*k-2*k*l
     Y=dict(zip([i for i in range(4,stop) if i!=5],pars))
@@ -43,10 +51,11 @@ def universal_rows(with_last=False, free_residues=False):
         n=T[9]+(A-k)*v+(B-l)*u
         assert n==nvar and W[13]==bvar+u*v/3-n*s/2
     qn=W[13]
+    beam=B+slope*A
     c=[zero,c1,c2,chi,s,B,A,zero,one]
     G=[g,B-l,A-k,zero,one]
-    d=[a*B for a in W[:13][::-1]]
-    d[2]+=qn;d[0]-=A*qn
+    d=[a*beam for a in W[:13][::-1]]
+    d[2]+=qn;d[1]+=slope*qn;d[0]-=A*qn
     def mul(a,b):
         f=[zero]*(len(a)+len(b)-1)
         for i,x in enumerate(a):
@@ -58,22 +67,22 @@ def universal_rows(with_last=False, free_residues=False):
             out[j]=f[j+len(b)-1]
             for i,x in enumerate(b): f[i+j]-=out[j]*x
         return out,f[:len(b)-1]
-    f=mul(G,d);f[10]+=n
+    f=mul(G,d);f[10]+=n;f[9]+=slope*n
     qq,r=div(f,c)
-    vnum=[(qq[i]-c[i]*B)*n-2*qn*B*G[i] for i in range(5)]
+    vnum=[(qq[i]-c[i]*beam)*n-2*qn*beam*G[i] for i in range(5)]
     cst=2*qn*vnum[4]
     vnum=[a*n for a in vnum];vnum[0]-=cst
     _,rem=div(mul(G,vnum),c)
     lo=[r[i]*n**3-2*qn*rem[i] for i in (6,5,3)]
-    hi=[B*(W[14]-t*u/2)+qn*(A*A-s),
-        B*(W[15]-t*v/2)+qn*(2*A*B-chi)]
+    hi=[beam*(W[14]-t*u/2)+qn*(A*A-s-slope*B),
+        beam*(W[15]-t*v/2)+qn*(2*A*B-chi+slope*(A*A-s))]
     if with_last:
-        lo.append(B*(W[17]-t*T[9]/2)+qn*(2*A*chi+2*B*s-3*A*A*B-c1))
+        lo.append(beam*(W[17]-t*T[9]/2)+qn*(2*A*chi+2*B*s-3*A*A*B-c1+slope*(2*A*s+B*B-A**3-c2)))
     return ring,hi+lo
 
 
-def main():
-    _,rows=universal_rows()
+def main(slope=0):
+    _,rows=universal_rows(slope=slope)
     ss=[sorted({tuple(map(int,k[:5])) for k in f.to_dict()}) for f in rows]
     vols=[];h={};mv=0
     for count in range(1,6):

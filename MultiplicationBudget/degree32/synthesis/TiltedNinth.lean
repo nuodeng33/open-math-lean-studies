@@ -41,6 +41,21 @@ theorem quartic_alternative {K : Type*} [Field K] [CharZero K] (p r b : K)
     linear_combination 3*u-12*p*v
 
 #print axioms quartic_alternative
+/-- Common low direction in the two missing slots fixes the original
+finite heads, so that the remaining square depends on one independent label. -/
+theorem proportional_gaps {K : Type*} [Field K] [CharZero K]
+    (ν a b A B A₀ B₀ U V L h W : K)
+    (Adef : a=A-A₀) (Bdef : b=B-B₀) (head : B+ν*A=0)
+    (direction : V=ν*U) (readout : 5*b/4+L*V=ν*(5*a/4+L*U))
+    (high : 8*U*V=9*h) (cubic : h=W/3+10*a*b) :
+    b=ν*a ∧ 2*ν*A=ν*A₀-B₀ ∧ (8*ν)*U^2=3*W+90*a*b := by
+  rw [direction] at readout high
+  have hb : b=ν*a := by linear_combination (4/5)*readout
+  refine ⟨hb,?_,?_⟩
+  · linear_combination head+Bdef-ν*Adef-hb
+  · linear_combination high+9*cubic
+
+#print axioms proportional_gaps
 #print axioms tilted_order
 #print axioms unit_even
 #print axioms tenth_reduces_to_zero

@@ -8,8 +8,8 @@ from d1_finite_poles import hyperbola
 from d1_native_rur import F,p
 
 
-def main():
-    C,raw=universal_rows(with_last=True)
+def main(slope=0):
+    C,raw=universal_rows(with_last=True,slope=slope)
     ring=list(C.gens());eps,u,v,t,g,A,B,k,l=ring[:9]
     a,b=A-2*k,B-2*l
     def angular(f):
@@ -26,23 +26,23 @@ def main():
     assert r4[0]*r5[1]==r4[1]*r5[0]
     # Relative normalization of the raw rows: B*n^3 multiplies the
     # actual low remainder; B multiplies the high coefficient constraints.
-    nb=raw[2].derivative(4).subs({0:1,1:0,4:0})/B
+    nb=raw[2].derivative(4).subs({0:1,1:0,4:0})/(B+slope*A)
     combined=a*rows[3]-b*rows[2]+6*nb*(a*rows[1]-b*rows[0])/5
     Ray=angular(combined.derivative(0).subs({0:0}))
     assert list(Ray)==[0]
     zz=Ray[0]/nb
     supp=hyperbola(zz)
-    assert (min(k[1] for k in supp),max(k[1] for k in supp))==(-4,3)
+    assert (min(k[1] for k in supp),max(k[1] for k in supp))==(-4,3+int(bool(slope)))
     doc=json.loads(Path(__file__).with_name("d1-820-rur.json").read_text())
     Y=doc["Y"];gamma=(7*Y[2]*Y[3]-8*Y[5])*pow(15,-1,p)%p
     constants=[Y[2],Y[3],gamma]+[Y[j] for j in range(4,18) if j!=5]
-    pp=[0]*8
+    degree=7+int(bool(slope));pp=[0]*(degree+1)
     for idx,c in supp.items():
         z=c.numerator*pow(c.denominator,-1,p)%p
         for y,j in zip(constants,idx[2:]):z=z*pow(y,int(j),p)%p
         pp[idx[1]+4]=(pp[idx[1]+4]+z)%p
     F.m=P7=nmod_poly(pp,p)
-    assert P7.degree()==7 and P7.gcd(P7.derivative()).degree()==0
+    assert P7.degree()==degree and P7.gcd(P7.derivative()).degree()==0
     x=F(nmod_poly([0,1],p));x.inv()
     af,bf=(Y[2]+x)/4,(Y[3]+gamma/x)/4
     kf,lf=(Y[2]-3*af)/2,(Y[3]-3*bf)/2
@@ -79,7 +79,7 @@ def main():
     slope=[F(1)]+[-M[i][0] for i in range(4)]
     assert not sum((val(rows[3].derivative(i),z)*slope[i] for i in range(5)),F(0))
     sum((val(rows[5].derivative(i),z)*slope[i] for i in range(5)),F(0)).inv()
-    print("Seven simple zeros of the ordinary ray pivot; all seven output poles have order two.")
+    print(f"{degree} simple ordinary ray zeros, each giving output pole order two.")
 
 
 if __name__=='__main__':main()

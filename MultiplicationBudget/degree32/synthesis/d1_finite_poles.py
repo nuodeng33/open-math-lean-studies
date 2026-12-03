@@ -31,8 +31,8 @@ def hyperbola(f):
     return {k:v for k,v in ans.items() if v}
 
 
-def run():
-    ring,raw=universal_rows()
+def run(slope=0):
+    ring,raw=universal_rows(slope=slope)
     F=[]
     for f in raw[2:4]:
         factors=f.subs({0:0,1:0,4:0}).factor()[1]
@@ -45,14 +45,17 @@ def run():
             for j in range(3)]
         assert all(not c%n**j for j,c in enumerate(co))
         reduced.append([c/n**j for j,c in enumerate(co)])
-        assert not co[2].subs({6:0})
+        assert not co[2]%(ring.gen(6)+slope*ring.gen(5))
     a,b=reduced
     assert not (a[2]*b[0]-b[2]*a[0])%n and not (a[2]*b[1]-b[2]*a[1])%n
 
     both=[hyperbola(f) for f in F]
     ranges=[[(min(k[1] for k in ff if k[0]==j),max(k[1] for k in ff if k[0]==j))
             for j in range(3)] for ff in both]
-    assert ranges==[[(-9,11),(-9,9),(-6,7)],[(-10,10),(-8,8),(-8,5)]]
+    expected_ranges=[[(-9,11),(-9,9),(-6,7)],[(-10,10),(-8,8),(-8,5)]]
+    if slope:
+        expected_ranges=[[(-10,12),(-9,10),(-6,8)],[(-10,11),(-9,9),(-8,6)]]
+    assert ranges==expected_ranges
     doc=json.loads(Path(__file__).with_name("d1-820-rur.json").read_text())
     p=doc["p"];Y=doc["Y"]
     gamma=(7*Y[2]*Y[3]-8*Y[5])*pow(15,-1,p)%p
@@ -66,15 +69,15 @@ def run():
             c[k[1]+offset]=(c[k[1]+offset]+v)%p
         return nmod_poly(c,p)
     x=nmod_poly([0,1],p)
-    a,b=[[at(f,j,t) for j in range(3)] for f,t in zip(both,[9,10])]
+    a,b=[[at(f,j,t) for j in range(3)] for f,t in zip(both,[9+int(bool(slope)),10])]
     l0=a[2]*b[0]-b[2]*a[0];l1=a[2]*b[1]-b[2]*a[1]
     resultant=(a[2]*l0*l0-a[1]*l0*l1+a[0]*l1*l1)//a[2]
-    nx=at(hyperbola(n),0,3);bx=Y[3]*x+gamma
-    c,rem=divmod(resultant,x*x*bx*nx**6)
-    assert not rem and c.degree()==33 and c.gcd(c.derivative()).degree()==0
+    nx=at(hyperbola(n),0,3);bx=slope*x*x+(Y[3]+slope*Y[2])*x+gamma
+    c,rem=divmod(resultant,x**(4 if slope else 2)*bx*nx**6)
+    assert not rem and c.degree()==(36 if slope else 33) and c.gcd(c.derivative()).degree()==0
     assert (x*bx*nx*a[2]*b[2]*l1).gcd(c).degree()==0
     print("Ordinary finite t-pole centres: two quadratic row supports",ranges)
-    print("Sylvester degree 72, automatic factors of degrees 2, 1, 36; exactly 33 simple poles.")
+    print(f"Sylvester degree {resultant.degree()}, exactly {c.degree()} simple poles.")
 
 
 if __name__=="__main__":run()
