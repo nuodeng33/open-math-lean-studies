@@ -26,5 +26,15 @@ theorem cross_eq_of_samples {K : Type*} [Field K] (P Q A B : K[X])
 
 theorem sample_budget : max (5163+1525) (5348+1577) < 6926 := by decide
 #print axioms cross_eq_of_samples
+/-- Thirty-seven evaluations determine each coefficient of the elliptic
+coordinate readout of degrees at most 36 and 34. -/
+theorem elliptic_samples {K : Type*} [Field K] (P Q : K[X])
+    (samples : Finset K) (hp : P.natDegree ≤ 36) (hq : Q.natDegree ≤ 36)
+    (hsize : 37 ≤ samples.card) (h : ∀ x ∈ samples, P.eval x=Q.eval x) : P=Q := by
+  have test := cross_eq_of_samples P 1 Q 1 samples 36
+    (by simpa using hp) (by simpa using hq) (by omega) (by simpa using h)
+  simpa using test
+
+#print axioms elliptic_samples
 #print axioms sample_budget
 end MF25.TerminalNormInterpolation
