@@ -84,7 +84,7 @@ def main():
         assert all(max(abs(x-y) for x,y in zip(point,other))>2*RADIUS for other in certified)
         certified.append(point)
     assert len(certified)==29 and sum(signs)==10
-    print("Real boxes with unit E, w and tenth residual:",len(certified),"with positive tenth coefficients",sum(signs))
+    print(f"Certified {len(certified)} real boxes with unit E, w and tenth residual; {sum(signs)} of the latter are positive.")
 
 
 if __name__=="__main__":

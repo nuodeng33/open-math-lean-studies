@@ -41,7 +41,7 @@ def regular_inner():
     print("The leading native even, odd and mixed coefficients at B=0 match the two angular reductions.")
 
 
-def native_support():
+def native_support(include_tenth=False):
     C=fmpq_mpoly_ctx.get(('e','p','r','g','v','B','A','S','T','H','h6','h5','h3','J28','J26','J25','J24','J23','J22','J21','J20','J19','J18','J17','J16','J15','J14','J13','J12','J11','J9','J8','J7','J6','J5','J4','J3'))
     e,p,r,g,v,B,A,S,T,H,F,G,I,*target=C.gens();zero,one=C.constant(0),C.constant(1)
     k=(S-3*A)/2;l=(T-3*B)/2
@@ -56,7 +56,9 @@ def native_support():
     for j,h,powr in ((6,A,2),(5,B,3),(3,chi,5)):
         Y0[j]-=Y0[8]*h*e**powr
     rows=[]
-    for j,d in [(6,2),(5,3),(9,3),(3,5),(7,5),(11,5)]:
+    slots=[(6,2),(5,3),(9,3),(3,5),(7,5),(11,5)]
+    if include_tenth:slots.append((10,2))
+    for j,d in slots:
         f=Y0[j]/(e**d); out={}
         for mon,val in f.to_dict().items():
             n=mon[0];assert n%4==0
