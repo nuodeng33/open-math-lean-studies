@@ -126,9 +126,20 @@ def main():
     assert left==((2,3,3),[8,5,2],[8,5,0],(7,10),22)
     assert right==((2,3,3),[8,5,0],[8,5,2],(7,10),22)
     assert 2*24+2*(22-2)==88
+    # At q=0 the coefficient of u in the recovered constant shift is integral.
+    # V*y-U*z cancels the octic constant. Only the explicit high rows carry c.
+    c_linear=0
+    c_constant=7
+    parallel_difference=1
+    row_linear=max(0,3+c_linear)
+    cross_linear=max(0,parallel_difference+c_linear)
+    cross_constant=max(6,parallel_difference+c_constant)
+    zero_pole=max(10+2*cross_linear,row_linear+cross_linear+cross_constant,2*cross_constant)
+    assert (row_linear,cross_linear,cross_constant,zero_pole)==(3,1,8,16)
+    assert 2*zero_pole+2*(22-2)==72
     actual_values()
     nonmonomial_circuit()
-    print("Uniform horizontal degree in [72,88]. The four remaining true rows each separate the sample pair.")
+    print("Exact generic horizontal degree 72. The four remaining true rows each separate the sample pair.")
 
 
 if __name__=="__main__":

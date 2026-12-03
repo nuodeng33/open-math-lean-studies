@@ -35,9 +35,15 @@ theorem general_gap {F : Type*} [Field F] [CharZero F]
     (slope : -2*ξ*q^2=n+3*h*s/2+κ*v+l*u) :
     (u-3*h*κ/(4*ξ))*(v-3*h*l/(4*ξ)) =
      9*h^2*κ*l/(16*ξ^2)-3*W+3*h*n/(4*ξ)+9*h^2*s/(8*ξ)+3*n*s/2+9*h*s^2/8 := by
-  linear_combination (norm := (field_simp [hξ] <;> ring)) (3/2)*gap + (3*h/(4*ξ))*slope
+  linear_combination (norm := (field_simp [hξ]; ring)) (3/2)*gap + (3*h/(4*ξ))*slope
 
-theorem generic_pole_budget : 2*24+2*(22-2)=88 := by decide
+theorem generic_pole_budget : 2*16+2*(22-2)=72 := by decide
+/-- The common octic-constant term cancels from the linear combination
+of the two true low displacements, before any valuation estimate. -/
+theorem common_shift {K : Type*} [CommRing K] (v u q y z E H t : K)
+    (hy : q*y=E+t*u) (hz : q*z=H+t*v) : q*(v*y-u*z)=v*E-u*H := by
+  linear_combination v*hy-u*hz
+#print axioms common_shift
 #print axioms general_gap
 #print axioms generic_pole_budget
 #print axioms slope_gauge
