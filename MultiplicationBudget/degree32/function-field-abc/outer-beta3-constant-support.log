@@ -1,0 +1,9 @@
+C3 weight5 exact 6*h*a - 2*h*A - 2*a*U - 2*u + F
+t degrees: [(23, 0), (19, 1), (18, 1), (17, 1), (15, 1)]
+low support sizes [(6, 18), (9, 34), (5, 18), (11, 48), (7, 61), (3, 68), ('prefix', 6)] high [(23, 16), (19, 28), (18, 16), (17, 16), (15, 66)]
+R10 2*i low {6: 0, 9: 2*J0, 5: 0, 11: 2*J0*i - 6*a*k - 6*h*l + 2*v, 7: -4*J0*a - 4*h*i - 6*k*l, 3: -4*J0*l - 4*i*k, 'prefix': -F + 6*a*h + 3*u}
+high {23: -4*F*q - 60*a*h*q - 6*a*k - 6*h*l + 10*q*u + 2*v, 19: -F*t + 6*a*h*t - 6*a*k*q - 6*h*l*q - 6*k*l + 2*q*v + 3*t*u, 18: -64*a*q**3 - 2*i*q - 20*l*q**2 + 3*l*t, 17: -2*J0*q - 64*h*q**3 - 20*k*q**2 + 3*k*t, 15: -8*F*q**3 + 2*F*q*t + 8*J0*a*q + 224*a*h*q**3 + 72*a*h*q*t + 80*a*k*q**2 + 9*a*k*t + 8*h*i*q + 80*h*l*q**2 + 9*h*l*t + 24*k*l*q + 16*q**3*u - 4*q*t*u + t*v}
+active post low {23: -2*F*q/3 - 80*a*h*q - 1/2, 19: 6*k**2 - q/2, 18: -64*a*q**3 + 20*k*q**2 - 3*k*t - q, 17: -64*h*q**3 - 20*k*q**2 + 3*k*t - q, 15: -8*F*q**3/3 + 192*a*h*q**3 + 80*a*k*q**2 + 12*a*k*t + 4*a*q - 80*h*k*q**2 - 12*h*k*t + 4*h*q - 24*k**2*q - 3*t/4}
+t pole k zero slopes {18: 0, 17: 0, 15: -3/4}
+inactive post low {23: -2*F*q/3 - 80*a*h*q, 19: -6*k*l, 18: -64*a*q**3 - 20*l*q**2 + 3*l*t, 17: -64*h*q**3 - 20*k*q**2 + 3*k*t, 15: -8*F*q**3/3 + 192*a*h*q**3 + 80*a*k*q**2 + 12*a*k*t + 80*h*l*q**2 + 12*h*l*t + 24*k*l*q}
+Exact b-only first-layer rate tests verified.
