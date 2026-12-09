@@ -1,0 +1,11 @@
+C3 weight5 exact 6*h*a - 2*h*A - 2*a*U - 2*u + F
+t degrees: [(23, 0), (19, 1), (18, 1), (17, 1), (15, 1)]
+low support sizes [(6, 18), (9, 34), (5, 18), (11, 48), (7, 61), (3, 68), ('prefix', 6)] high [(23, 16), (19, 28), (18, 16), (17, 16), (15, 66)]
+L {9: 12*b*h*p**2 - 6*b*h*r - 6*b*k*p + 6*h*p**5 - 20*h*p**3*r + 12*h*p*r**2 - 5*k*p**4 + 12*k*p**2*r - 3*k*r**2, 5: 4*b*h*p**3 + 6*b*k*p**2 - 6*b*k*r + 2*h*p**6 - 5*h*p**4*r + h*r**3 + k*p**5 - 8*k*p**3*r + 9*k*p*r**2} H17cubic -64*h H17slope 6*h*p + 3*k
+p 0 Qdom coeffs [-3, -6*b] Tdom coeffs [-6*b, 1]
+elim 3
+elim 1
+p 1 Qdom coeffs [-6*b - 3*r**2 + 12*r - 5, -6*b*r + 6*b + 9*r**2 - 8*r + 1] Tdom coeffs [-6*b*r + 24*b + 18*r**2 - 44*r + 16, 12*b*r - 8*b + r**3 - 18*r**2 + 11*r]
+elim -6*(3*r**3 - 6*r**2 + 9*r - 4)
+elim -2*(r + 16)*(3*r**3 - 6*r**2 + 9*r - 4)
+Exact untruncated high17 q and t support verified.
