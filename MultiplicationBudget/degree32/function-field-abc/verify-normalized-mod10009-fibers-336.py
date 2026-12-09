@@ -69,4 +69,4 @@ for q,e in ff:
         print("SURVIVOR",q.as_expr(),[str(c) for c in F],flush=True)
     print('332 exact finite-characteristic fiber before/after guard',results[-1],flush=True)
 print('332 regular affine projection over GF(10009), not a characteristic-zero claim',results,flush=True)
-\nassert len(results)==21 and all(row[-1]==0 for row in results)\n
+assert len(results)==21 and all(row[-1]==0 for row in results)
