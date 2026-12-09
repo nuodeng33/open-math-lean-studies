@@ -1,0 +1,46 @@
+C3 weight5 exact 6*h*a - 2*h*A - 2*a*U - 2*u + F
+t degrees: [(23, 0), (19, 1), (18, 1), (17, 1), (15, 1)]
+low support sizes [(6, 18), (9, 34), (5, 18), (11, 48), (7, 61), (3, 68), ('prefix', 6)] high [(23, 16), (19, 28), (18, 16), (17, 16), (15, 66)]
+245: the bounded early-even original low rows force r U=8 J0 and the universal odd baseline, including both rank losses.
+259: p-unit d9 lift, even rank locus, and cubic mixed-pivot square class checked.
+260: pure i gives the original intrinsic quadratic 3r^2+6r-7.
+260: q pole, h pinned, remaining low rank is three whenever l is nonzero.
+260: t pole, two high pins, remaining low rank is two whenever a is nonzero.
+260: tied pole, three high pins, original low rows uniquely recover J0.
+261: H18 plus three high residuals forbid any nonzero odd difference at q=0.
+261: low rows recover J0 on both non-pure-i charts, including a=0.
+262: corrected high determinant and intrinsic quadratic exceptions verified.
+262: both resonant q values have rigid profile even at t=0.
+262: the remaining t=0 kernel directions are ruled out after saturation by q.
+263: lost mixed pivot projects only to even degrees or the excluded low-rank cubic.
+263: regular mixed pivot projects only to even degrees or the excluded low-rank cubic.
+264: exact high baseline bounds hold coefficientwise, including corrected H15 minus Y3*H18/2.
+264: original low baseline cancels through the requisite even classes before taking residues.
+264: delayed odd linearization reuses the certified bounded and dominant-pole ranks.
+265: exact q-cubic H17 and affine H23 feedback coefficients verified.
+265: tied poles force the nonzero fifth-order obstruction 64*Delta/5.
+265: faster t with a q pole is excluded by the exact inhomogeneous low system.
+268: the nonresonant singular high system is inconsistent (exact augmented minor).
+268: all three singular high resonances require intrinsic quadratic fields; a=0 has determinant 144*t.
+268: all five correction coordinates have unique rational recovery on the remaining odd high-e unit chart.
+268: the regular l=-2 unit face is excluded by the original inhomogeneous low rows.
+268: the two bounded q resonances on the a=0 chart are also excluded.
+275 singular a=0 F degrees 12 31
+275 singular a=0 augmented 0 30 gcd deg 8
+275 singular a=0 augmented 1 31 gcd deg 8
+275 singular a=0 augmented 2 32 gcd deg 8
+275 singular a=0 augmented 3 32 gcd deg 8
+275 singular a=0 projection irreducibles [(r**2 + 2*r - 7/3, 2)]
+275 singular a=0 finished
+276 even polynomial i**2*(-3*r**2 - 6*r + 7) + i*(-6*r**2 + 28*r - 18) - 9*r**3 + 18*r**2 - 27*r + 12 LC -3*r**2 - 6*r + 7
+276 constraint -12*HH0 - 6*KH0 - q**2 + 3*q - 3/2
+276 constraint 24*HH0*t + 5*q**2 - 3*q*t/2 - 15*q/2 + 3*t/2 + 5/2
+276 constraint -64*HH0*q**3 + 120*HH0*q**2 + 6*HH0*q*r - 72*HH0*q + 6*HH0*t + 10*HH0 - 2*JH0*q - 20*KH0*q**2 + 36*KH0*q + 3*KH0*t - 15*KH0
+276 regular a=0 row and projection 128 258 258
+276 regular a=0 row and projection 238 478 210
+276 regular a=0 row and projection 323 647 210
+276 factors [(r**2 + 2*r - 7/3, 2, 59), (r**23 + 12475*r**22/108 - 224069*r**21/432 + 348703*r**20/432 + 1069943*r**19/1944 - 26359861*r**18/5832 + 302518159*r**17/34992 - 287888245*r**16/34992 + 23439667*r**15/13122 + 4498570*r**14/729 - 4373301391*r**13/472392 + 920167567*r**12/157464 - 136987427*r**11/708588 - 681935579*r**10/236196 + 1119148273*r**9/472392 - 1115861459*r**8/4251528 - 148616975*r**7/118098 + 3232575091*r**6/2125764 - 8892106435*r**5/8503056 + 4252062361*r**4/8503056 - 725572547*r**3/4251528 + 56492969*r**2/1417176 - 48548015*r/8503056 + 3215221/8503056, 23, 4)]
+276 specialize odd 23 row degree 1
+276 checked specialized row ['low determinant zero']
+276 odd implications ['low determinant zero']
+276 all regular a=0 odd high-e double-unit places excluded by exact specialization.
