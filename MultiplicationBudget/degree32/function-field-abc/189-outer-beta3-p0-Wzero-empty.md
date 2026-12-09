@@ -1,0 +1,10 @@
+# 189. No active outer poles at p0/r-unit with W=0
+Use the active p0/r-unit first-layer scale of 102 and the class-order assumptions of 172–173. In the scale extension W=0 says b²=−1/12. As in 102, both alternate combined odd pivots are units, and the complementary class-three rank cannot drop there under that chart's hypotheses. We prove emptiness over the exact quadratic field, not evenness inferred from the scaling extension.
+
+The exact first-layer low reductions are independent of q,t. The coefficientwise high equations of 172 apply with p=0, with H15+tH23 formed before pruning terms. Extract the four necessary systems (q dominates, t dominates with q a pole, t is a pole with q integral, tied rates). All further arithmetic in the replay is over Q[√−3], not a finite field or numerical approximation. Picking the other b sign is obtained by the quadratic-field automorphism.
+
+If the completed low determinant is a unit, use the alternate odd and ordinary low reconstruction of 102. In each rate impose the leading high equations along with (w,W_{m alt} D s -1=0), which imposes only nonzero conditions of the actual chart. In the two alternate odd charts the exact Gröbner basis is [1] in all four rate types. No high t/s or free-input pivot is assumed.
+
+If the completed determinant vanishes, the exact reconstruction of 102 fixes the odd free input and nonzero s, with a free even input a. Regenerate this reconstruction, verify all six original low equations, and rebuild the upper equations. The four rate-specific high systems alone already have the unit ideal in the remaining variables in each alternate chart; the frozen equation is not needed. In particular the proof uses neither a sign-based parity guess nor a claim about the lifted scale's degree.
+
+Replay with `bash replay-outer-beta3-p0-Wzero.sh`. Together with 187–188 this accounts for these specified active p0/r-unit outer regions. It does not extend the first-layer order bounds, account for p=r=0 or inactive feedback, or decide global B parity.
