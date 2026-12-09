@@ -31,3 +31,10 @@ assert gcd(rem(odd.det().subs(b,3*r-2),3*r*r+6*r-7,r),3*r*r+6*r-7).is_number
 print('i direction quadratic',res,'odd det at i direction',rem(odd.det().subs(b,3*r-2),3*r*r+6*r-7,r))
 print('odd determinant factors',factor(odd.det()))
 print('i-chart determinant coprime',gcd(rem(odd.det().subs(b,3*r-2),3*r*r+6*r-7,r),3*r*r+6*r-7))
+C7=row(lo[7]); C_u,C_v,C_F=[C7.coeff(z) for z in (u,v,F)]
+T=C_F+C_u/3
+s1=expand(A1*T-C_v*B1);s2=expand(A2*T-C_v*B2)
+P8=45*r**8-18*r**7-66*r**6-6*r**5+188*r**4-230*r**3+129*r*r-36*r+4
+G=gcd(resultant(odd.det(),s1,b),resultant(odd.det(),s2,b))
+assert Poly(G,r).monic()==Poly(P8,r).monic() and Poly(P8,r).is_irreducible
+print('F-free s slope simultaneous vanishing forces irreducible degree',Poly(P8,r).degree(),flush=True)
