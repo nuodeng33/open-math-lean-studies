@@ -94,3 +94,15 @@ fixed J guard, P19,P23 s degrees -inf -inf -inf
 special 3*r**3 - 6*r**2 + 9*r - 4 b gcd b - 2*CRootOf(3*r**3 - 6*r**2 + 9*r - 4, 0) + CRootOf(3*r**3 - 6*r**2 + 9*r - 4, 0)**2/2 + 5/6
 B coeff divisibility [True, True]
 J free, guard zero True
+free s, nonzero J pivot, r support [(2, 4), (26, 1), (36, 4), (42, 2)]
+component (6, 11) special r support [(2, 2), (36, 1), (42, 1)]
+component (8, 16) special r support [(3, 8), (6, 4), (25, 1), (42, 1)]
+odd special r degree 25 b gcd degree 1 all guard coefficients zero
+odd special r degree 3 b gcd degree 2 all guard coefficients zero
+component (2, 5) special r support [(3, 4), (6, 2), (25, 1)]
+odd special r degree 25 b gcd degree 1 all guard coefficients zero
+odd special r degree 3 b gcd degree 2 all guard coefficients zero
+tfast s pivot (6, 12, 0, 0, 0, 0, 0) intercept (5, 11, 0, 0, 0, 0, 0)
+tfast plane gcd []
+qintegral s pivot (6, 12, 0, 0, 0, 0, 0) intercept (5, 11, 0, 0, 0, 0, 0)
+qintegral plane gcd []

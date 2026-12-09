@@ -18,3 +18,5 @@ run outer-beta3-critical-commonJ.py
 run outer-beta3-critical-vertical.py
 run outer-beta3-exact-high-weights.py
 run outer-beta3-critical-lost-t17.py
+run outer-beta3-critical-lost-s23.py
+run outer-beta3-unbounded-tfast-pivots.py

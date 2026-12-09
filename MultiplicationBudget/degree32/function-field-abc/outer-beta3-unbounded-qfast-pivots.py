@@ -25,7 +25,9 @@ for mode in ('qfast','critical'):
  Q={n:sat(subst(V,'s',L,M),G2)for n,V in P.items()if n!=23}
  print(mode,[(n,F.degrees(),len(F.to_dict()))for n,F in Q.items()],flush=True)
  if mode=='qfast':
-  H=Q[19].gcd(Q[18]).gcd(Q[15]);print('plane gcd',H.degrees(),flush=True)
+  H=Q[19].gcd(Q[18]).gcd(Q[15]);assert H and H.total_degree()==0
+  assert not Q['freeze0']
+  print('plane gcd',H.degrees(),flush=True)
  else:
   A0=Q[19].resultant(Q[18],'J0');B0=Q[19].resultant(Q[15],'J0');H=A0.gcd(B0)
   print('plane resultant degrees',[V.degrees()for V in (A0,B0,H)],flush=True)
