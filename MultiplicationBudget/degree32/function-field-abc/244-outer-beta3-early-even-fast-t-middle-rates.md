@@ -71,18 +71,19 @@ coefficient (64Δ−44S)/5; its contribution is at
 least K since K−μ≤5. In the q² and q terms use
 the 223 removals and bounds as in 228: the linear
 m and T17 coefficients have order ≥e, J has order
-≥L, and every m-free remainder is at least K.
+≥L, and count each q power in the m-free bound below.
 The remaining q⁰ terms require the sharper checks:
-the m-linear and T17 coefficients both have order
-≥e+μ after the d6 lift (verified on the entire
-quadrilateral). The B1 multiplier is integral, and
-the m-free part has order ≥K by the exact box of
-223. Higher m powers in all removals are also
-above K: in 223 their coefficients have order
-≥e−3(j−1) for degree j, so with M≥L>3 they
-give at least L+e before any q gain, and the exact
-quadrilateral check below additionally proves
-the missing μ gain for q⁰.
+the positive-degree m coefficients have order
+≥e+μ−3(j−1) in degree j, and the T17 coefficient
+has order ≥e+μ after the d6 lift. The B1 multipliers
+are integral. For q² and q the degree-at-least-two
+m coefficients are integral by 223, so 2M>L+e
+suffices before the q gain. For the m-free remainders
+of q², q and q⁰, check the order including each
+q power directly on the upper triangle with vertices
+(2/3,0), (2/3,4/3), (2,4). The coarse min(5,K)
+bound from 223 alone would not suffice here.
+The replay verifies all these stronger bounds.
 
 The t slope initial at order K is therefore the
 expression of 227:

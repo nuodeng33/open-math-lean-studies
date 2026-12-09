@@ -27,4 +27,9 @@ for j in range(1,DX.degree()+1):
 for j in range(1,Poly(F0,m).degree()+1):
     middle_box(Poly(F0,m).nth(j),weights,lambda ee,mm:ee+mm-3*(j-1),lift=True)
 middle_box(f17.xreplace(change),weights,lambda ee,mm:ee+mm,lift=True)
+# m-free terms, including each outer q power, on the upper cone:
+vh=((Q(2,3),0),(Q(2,3),Q(4,3)),(2,4))
+for jp,source in [(2,Poly(Z2,m)),(1,X),(0,Poly(F0,m))]:
+    val=source.nth(0)-(2*d[2]*J if jp==1 else 0)
+    middle_box(val,weights,lambda ee,mm:3+3*ee,jp,lift=True)
 print('244: full high-e middle rates admit both affine bootstraps and the original R removals.')
