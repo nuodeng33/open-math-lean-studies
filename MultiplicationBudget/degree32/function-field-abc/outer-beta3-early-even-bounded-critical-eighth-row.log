@@ -1,0 +1,25 @@
+C3 weight5 exact 6*h*a - 2*h*A - 2*a*U - 2*u + F
+t degrees: [(23, 0), (19, 1), (18, 1), (17, 1), (15, 1)]
+low support sizes [(6, 18), (9, 34), (5, 18), (11, 48), (7, 61), (3, 68), ('prefix', 6)] high [(23, 16), (19, 28), (18, 16), (17, 16), (15, 66)]
+245: the bounded early-even original low rows force r U=8 J0 and the universal odd baseline, including both rank losses.
+246: exact early rows force the bounded odd baseline without assuming a higher tilt order.
+210: Q_R=(64*Delta-44*S)/5.
+210: T_R-(3/4)(A0+B1) has initial coefficient -5/4*d2^3*Y3 in the stated cone.
+210: q² coefficient cancels at e+3, including at gamma=2e.
+211: Xi-2*d4*S and the corrected t residual have unique d2^3*Y3 leads for every 0<e<2 when v(m)>3.
+215: exact removals bound B0 and the q² coefficient above 3+2e for the qualifying tied places.
+215: the q coefficient of R also cancels at e+3 on the actual profile.
+216: residual constant terms are above 13/3 at e=2/3 and at least min(5,3+2e) until e=2.
+216: linear coefficients and the T17 multiplier have order at least e over the full order range.
+217: the A0, H17 q², and R q and q² initial cancellations hold on the corrected faster-t profile.
+219: high-row bounds support the slow-q threshold gamma >= (2-e)/2 for e > 2/3.
+220: removing T17 from H17 q² and reusing the affine H19 identity yields the bootstrap bounds.
+221: the only low-order q-linear residual after exact removals is 2*d2*(8*d11-d8*Y3).
+222: original low R5 linearization is -J*(4bp+p^4-6p²r+3r²)/8 after the H17 and m replacements.
+223: exact low-R5/H17 bootstrap and all three low-q removals pass on 0<e<2.
+247: bounded low/high feedback has the stated rank and exact baseline gap.
+248: the nonzero frozen input excludes every high-e bounded feedback-gap subchart.
+251: Gröbner leading monomials: [(1, 0, 0), (0, 1, 0), (0, 0, 27)]
+251: intrinsic mixed critical polynomial, primitive coefficients: [454371554660441495961600000, 3226879466894061364838400000, 8200908716244720678862848000, -1795309895027474477088768000, -58405533700536825615168307200, -137900028530871546484359168000, -125795952996329564473959383040, 56352970593691196008672788480, 330934578991327310240236437504, 589404369103936449276939337728, 840005181804294849325518815232, 1174459033584177800529978589184, 1421607759836994797730101460992, 1425950891482225293248679641088, 1249589749086365700795804942336, 989170564126028906967299260416, 702926904728009532435675217920, 442024547041265195848445263872, 241764259968867901107762782208, 111299850979683123632359440384, 41205697679069031683056098816, 11690643840008225191227222912, 2413561444277671501968572640, 338478364587711378447935568, 28677366332964360314192304, 1145699982060675565224942, 15460298177737301056305, -159189876057280240575]
+251: regular critical residue has a necessary degree-27 constant subfield, not a parity conclusion.
+252: eighth-row augmented minor contradicts the intrinsic degree-27 critical polynomial.
