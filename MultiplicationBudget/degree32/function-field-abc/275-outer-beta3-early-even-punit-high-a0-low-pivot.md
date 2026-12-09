@@ -1,0 +1,9 @@
+# 275. The a=0 inhomogeneous mixed low pivot cannot vanish at an odd high-e unit place
+
+Keep the p-unit, high e, q and t unit, finite odd-residue chart, now normalized to a=0,l=1. This is separate from the a=1 degree-61 projection in 272. The calculation uses the original even equations and the original inhomogeneous low system; no assumptions on q other than the scope of the high-e equations are needed.
+
+The coefficient of b in e10 is 2i-6. If it vanished, the remaining term would be -3r²-6r+7, a nonsplit quadratic over Q, impossible over the frozen generic field at an odd-degree place. Solve b from e10, and retain the numerator Y1 of e6 after the substitution. Let F be the determinant of the mixed low matrix and G_j its four augmented determinants obtained by replacing the j-th column by the negative source. If the mixed matrix is singular and compatible, all these determinants vanish.
+
+Substitute the rational b expression (known nonzero denominator) and eliminate i by computing the resultant of Y1 with each determinant numerator. The first resultant has degree 31 in r, and the other four have degrees 30,31,32,32. The gcd has degree 8 and its only squarefree factor is the same nonsplit quadratic -3r²-6r+7. Hence no compatible singular low system can occur on this odd place. Exact rational factorization and the intrinsic degree criterion prove the exclusion, not a finite-field check.
+
+For regular a=0, H,K,J,V therefore recover directly from the low system in the two intrinsic variables i,r, with b already recovered via e10. In the high H23 row the q coefficient is identically 1 on a=0 after the Delta normalization, so q itself can be solved from the low corrections, then t from H18. This reduces the next check to bivariate regular compatibility. The regular case, other charts, and global B-fibre parity/d(6) are not solved here.
