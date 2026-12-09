@@ -1,0 +1,14 @@
+# 177. All active guarded outer poles at β=3α have even contribution
+Keep the original p=1 active first-layer and W,D-unit hypotheses of 173. This closes the unequal-rate cases of 176 when the specified high pivots are lost. It leaves the first-layer bounds outside this region and failures of the lower guards open.
+
+## First (J) pivot lost
+Let A J+B be the chosen high17 leading equation. Its two coefficients A,B then vanish. Their b-resultant is nonzero. For q-dominance the irreducible r-support has degrees 1,2,3, and for t-dominance it has degrees 1,3,3, independently of whether q is integral. The degree-two r support contributes only even residue degree for the original r-invariant, by 175. For every odd-degree factor the exact b-gcd over its residue field is linear.
+* For q-dominance, on the cubic support the guard is identically zero in J,s. The sole remaining rational r is 1/3, with b=1/6.
+* For t-dominance, the guard vanishes similarly at r=-16 and on 3r³−6r²+9r−4=0. The remaining support is 4r³−3r²+2r−1=0.
+
+In each of the two surviving residue fields, high15 is affine in s. For q-dominance or t-dominance with q having a pole, use high19 as an alternate necessary row. For integral q, take the q-resultant of high19 and high23 (both affine in q). Clearing denominators after substituting s from high15 gives a nonzero J condition of degree 3,3,6 in the three regimes respectively. This is a necessary equation even at a zero high15 slope: both its slope and intercept would have to vanish, in which case the homogeneous evaluation still vanishes. The gcd in J of the high15 and alternate-row coefficients in s is constant, so no candidate J leaves s free. Thus J,s and f/s² are algebraic in these odd-degree base fields, incompatible with generic τ.
+
+## Second (s) pivot lost with the first pivot nonzero
+Recover J first, and retain that denominator in the guard. The slope and intercept of the chosen s equation have no common curve in (b,r); hence b,r,J are algebraic. If the alternate row (high18 for q-dominance, high15 for t-dominance) does not vanish identically in s, then s is algebraic, excluding generic τ. Otherwise include its s coefficients in the common zero system. The gcd of the b-resultants restricts q-dominance to irreducible r degrees 1 and 2, and both t-dominance cases to an irreducible cubic. The degree-two support is even. In each odd support the exact b-gcd is quadratic and the complete guard polynomial is zero modulo that gcd, coefficient by coefficient. Therefore no odd contribution survives.
+
+Together with 173–176, this proves the scoped parity statement for all q/t outer poles with the stated first-layer, active, p1, and W,D-unit guards. Some strata are empty, while on others only their contribution is shown even. This is not the global B-fiber parity or a conclusion about d(6).

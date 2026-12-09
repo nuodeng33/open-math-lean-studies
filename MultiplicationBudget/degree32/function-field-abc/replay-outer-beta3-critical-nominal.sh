@@ -20,3 +20,5 @@ run outer-beta3-exact-high-weights.py
 run outer-beta3-critical-lost-t17.py
 run outer-beta3-critical-lost-s23.py
 run outer-beta3-unbounded-tfast-pivots.py
+run outer-beta3-unequal-lost-first.py
+run outer-beta3-unequal-lost-second.py
