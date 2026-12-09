@@ -1,0 +1,9 @@
+# 201. Tied outer poles exclude early class-one order below one
+
+Keep the original hypotheses of 199 for the first odd orders, but do not invert W. Let the least class-one order be 0<a<1, and suppose the place has odd residue degree. As in the first half of 199 the least class-three order exceeds a. Suppose q has a pole and v(t)=3v(q), measured as usual in units of v(η). Write h,k for the initial coefficients of D9,D5 at order a; at least one is nonzero.
+
+In the raw exact normalized coefficient recursion (script variables d3=D9 and d7=D5), H18 has q³ coefficient −64d2+24Y2 of order at least 2 and no mixed qt. Its q², q and constant coefficients have order at least 2a; its t coefficient is 3d3² plus terms of order strictly greater than 2a. These bounds are verified monomial by monomial after the exact high27 substitution, using affine weights tested at both endpoints a=0 and a=1. The substituted d5 is no longer a free input. The frozen coefficients Yj have order at least j. Since 2a<2 and v(q)<0, all terms other than 3td3² have order strictly larger than 2a+v(t). The original H18 equation in characteristic zero therefore forces h=0.
+
+The H17 cubic coefficient −64d3+24Y3 now has order strictly greater than a. The coefficients of q², q and 1 have order at least a, so none can contribute at order a+v(t). The t coefficient at order a is 6ph+3k=3k, which must vanish. This contradicts the choice of a. The argument uses neither a low pivot nor an upper inverse, and includes p=1, p=0 with r a unit, and constant quartic support. Together with 200 this covers all outer rates with 0<a<1 at odd residues on p=0/r-unit. Tied rates at a=1 or above, earlier p1 exceptional supports at unequal rates, and class-two orders below 2 are not covered. This is not total B-fibre parity.
+
+Run `./replay-outer-beta3-early-tied-H18.sh` with Python and SymPy for the exact coefficient and weight checks.
