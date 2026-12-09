@@ -8,4 +8,4 @@ for f in mf25-resonance-original-leading-rows.py outer-beta3-exact-high-weights.
 done
 cd "$work"
 "${PYTHON:-python3}" mf25-resonance-original-leading-rows.py
-"${PYTHON:-python3}" outer-beta3-early-even-active.py outer-beta3-early-even-p0-fast-t.py
+"${PYTHON:-python3}" outer-beta3-early-even-p0-fast-t.py

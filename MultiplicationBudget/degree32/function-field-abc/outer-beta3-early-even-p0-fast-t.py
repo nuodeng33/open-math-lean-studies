@@ -28,12 +28,13 @@ assert expand(out[17,(0,1)].subs(S)-3*k)==0
 S[k]=0
 assert expand(out[15,(0,1)].subs(S)-3*v)==0
 S[v]=0
-assert expand(out[23,(1,0)].subs(S)+80*a*h)==0
+assert expand(out[23,(1,0)].subs(S)+10*a*(8*h-3*U))==0
 assert out[23,(0,0)].subs(S)==0
 S.update({A:0,F:0,u:a*(U-2*h)})
 assert expand(expr(lo[5]).subs(S)-r*r*(h*r-3*J0))==0
 assert expand(expr(lo['prefix']).subs(S))==0
 assert expand(expr(lo[11]).subs(S)-16*a*r*(-J0-U*r+3*h*r)/3)==0
 assert expand(expr(lo[3]).subs(S)-a*r*r*(5*J0-13*U*r+33*h*r)/3)==0
-print('Faster t pins k=v=0; H23 initial polynomial is -80*a*h*q.')
-print('Low R5 gives r*h=3*J0; low R11 and R3 give r*U=8*J0. q pole excluded if J0 nonzero.')
+print('Faster t pins k=v=0; H23 initial polynomial is -10*a*(8*h-3*U)*q.')
+assert expand(out[23,(1,0)].subs(S).subs({h:3*J0/r,U:8*J0/r}))==0
+print('Low R5 gives r*h=3*J0; low R11 and R3 give r*U=8*J0. H23 slope cancels at this profile.')
