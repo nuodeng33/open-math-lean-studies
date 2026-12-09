@@ -1,0 +1,43 @@
+q pivot 23 p 65537 b/r necessary [(19, (16, 34)), (18, (32, 68)), (15, (34, 72))]
+r support factors [((0, 1), 2, 'r + 21845'), ((0, 2), 3, 'r^2 + 17708*r + 24110'), ((0, 2), 3, 'r^2 + 28435*r + 52441'), ((0, 2), 3, 'r^2 + 54265*r + 4852'), ((0, 3), 3, 'r^3 + 32769*r^2 + 27303*r + 30950'), ((0, 17), 3, None), ((0, 37), 3, None), ((0, 1), 8, 'r + 15801'), ((0, 1), 8, 'r + 28306'), ((0, 1), 8, 'r + 52254'), ((0, 58), 8, None), ((0, 3), 32, 'r^3 + 65535*r^2 + 3*r + 43690'), ((0, 1), 40, 'r + 14737'), ((0, 2), 40, 'r^2 + 16496*r + 55670'), ((0, 3), 40, 'r^3 + 34300*r^2 + 53802*r + 14989')]
+q pivot 23 p 0 b/r necessary [(19, (16, 34)), (18, (32, 68)), (15, (34, 72))]
+r support factors [((0, 1), 2, '3*r - 2'), ((0, 3), 3, '36*r^3 + 18*r^2 - 147*r + 71'), ((0, 60), 3, None), ((0, 61), 8, None), ((0, 3), 32, '3*r^3 - 6*r^2 + 9*r - 4'), ((0, 6), 40, '12*r^6 - 48*r^5 + 95*r^4 - 104*r^3 + 78*r^2 - 36*r + 7')]
+starting r fiber 1 2
+r degree 1 norm multiplicity 2 b before/after guard 0 0
+remaining b-fiber degrees []
+starting r fiber 3 3
+r degree 3 norm multiplicity 3 b before/after guard 0 0
+starting r fiber 3 32
+start r 61 8
+rank bound 61 65537 2
+exact gcd and guard 61 2 all guard-zero 74099 768
+start r 3 32
+rank bound 3 65537 4
+exact gcd and guard 3 4 all guard-zero 65539 2
+lzero degrees (6, 13) (8, 16) common component (0, 0)
+lzero common factors []
+lzero projection (0, 129) factors [((0, 44), 1, None), ((0, 61), 1, None), ((0, 3), 2, '3*r^3 - 6*r^2 + 9*r - 4'), ((0, 6), 3, '12*r^6 - 48*r^5 + 95*r^4 - 104*r^3 + 78*r^2 - 36*r + 7')]
+qzero degrees (7, 17) (8, 16) common component (0, 0)
+qzero common factors []
+qzero projection (0, 163) factors [((0, 60), 1, None), ((0, 61), 1, None), ((0, 3), 4, '3*r^3 - 6*r^2 + 9*r - 4'), ((0, 6), 5, '12*r^6 - 48*r^5 + 95*r^4 - 104*r^3 + 78*r^2 - 36*r + 7')]
+lzero r support roots? False same b? False [False] guard unit? True
+qzero r support roots? False same b? False [True] guard unit? True
+starting r fiber 3 2
+r degree 3 norm multiplicity 2 b before/after guard 1 0
+remaining b-fiber degrees []
+starting r fiber 3 4
+r degree 3 norm multiplicity 4 b before/after guard 2 0
+remaining b-fiber degrees []
+start r 61 1
+rank bound 61 65537 1
+exact gcd and guard 61 1 some survive 74099 768
+start r 61 1
+rank bound 61 65537 1
+exact gcd and guard 61 1 all guard-zero 74099 768
+655xx, r degree, source projection gcd, common high23 gcd, stable 65537 58 0 0 True
+EXCLUDED characteristic zero by unit rank
+rank solutions
+matrix built
+p=0 r=1 b,h,a,u,prefix residual: 0 3 -3/56 -3/28 -16/7
+p=0 r=1 b,h,a,u,prefix residual: 1/2 1 -1/24 29/108 -4/9
+p=0 r=1 b,h,a,u,prefix residual: -1/2 1 -1/24 29/108 -4/9
