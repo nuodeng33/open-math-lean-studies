@@ -1,0 +1,125 @@
+8 U support [('189*B + 592', 1, 1)]
+9 U support [('189*B + 592', 1, 1)]
+11 U support [('189*B + 592', 1, 1)]
+14 U support [('189*B + 592', 1, 1)]
+17 U support [('27*B + 64', 1, 1)]
+22 U support [('189*B + 592', 1, 1)]
+23 U support [('189*B + 592', 1, 1)]
+24 U support [('189*B + 592', 1, 1)]
+counts {(('189*B + 592', 1),): 7, (('27*B + 64', 1),): 1}
+m1-mhalf
+H19 (-1, -1) value 0 normal [-34022489999284408578304526736459319738368000, 0]
+H18r (-2, -3) value 0 normal [98677102585655994745774844138484837309707473307161255091644681087924454188657674289152000000, 0]
+H15r (-4, -4) value 0 normal [-825652175860145187113942068867486103676559718331656926893288948393694999756151301164079010283520000000, 0]
+S (-1, -1) value 0 normal [-192827434462378721280/7, 539245755110522880]
+T (0, 0) value 0 normal [192/7, 0]
+m2-m1
+H19 (-2, -1) value 0 normal [-34022489999284408578304526736459319738368000, 0]
+H18r (-7, -3) value 0 normal [98677102585655994745774844138484837309707473307161255091644681087924454188657674289152000000, 0]
+H15r (-8, -4) value 0 normal [-825652175860145187113942068867486103676559718331656926893288948393694999756151301164079010283520000000, 0]
+S (-2, -1) value 0 normal [-192827434462378721280/7, 539245755110522880]
+T (0, 0) value 0 normal [192/7, 0]
+below-m2
+H19 (-2, -2) value 0 normal [-10070657039788184939178139913991958642556928000/49, 0]
+H18r (-7, -4) value 0 normal [98677102585655994745774844138484837309707473307161255091644681087924454188657674289152000000, 0]
+H15r (-8, -4) value 0 normal [-825652175860145187113942068867486103676559718331656926893288948393694999756151301164079010283520000000, 0]
+S (-2, -1) value 0 normal [-192827434462378721280/7, 539245755110522880]
+T (0, 0) value 0 normal [192/7, 0]
+m1-mhalf exact nonzero slope after restricting graph to u=v=t, first degree 5
+m2-m1 exact nonzero slope after restricting graph to u=v=t, first degree 5
+below-m2 exact nonzero slope after restricting graph to u=v=t, first degree 4
+mhalf
+leading values [('H19', 'zero'), ('H18r', 'zero'), ('H15r', 'zero'), ('S', 'zero'), ('T', 'zero'), ('a', 'zero')]
+minor 0 1 []
+minor 0 2 zero
+minor 1 2 []
+minor 3 4 []
+high joint rank loss []
+m1
+leading values [('H19', 'zero'), ('H18r', 'zero'), ('H15r', 'zero'), ('S', 'zero'), ('T', 'zero'), ('a', 'zero')]
+minor 0 1 zero
+minor 0 2 zero
+minor 1 2 zero
+minor 3 4 [('v', 1)]
+high joint rank loss zero
+m2
+leading values [('H19', 'zero'), ('H18r', 'zero'), ('H15r', 'zero'), ('S', 'zero'), ('T', 'zero'), ('a', 'zero')]
+minor 0 1 zero
+minor 0 2 zero
+minor 1 2 zero
+minor 3 4 [('v', 1)]
+high joint rank loss zero
+mhalf
+H18r u power 1 value 0 new rank det: zero
+H15r u power 1 value 0 new rank det: zero
+m1
+H18r u power 1 value 0 new rank det: [('2368*v^2 + 81', 1), ('v', 3)]
+H15r u power 1 value 0 new rank det: zero
+m2
+H18r u power 1 value 0 new rank det: [('296*v + 49', 1), ('19240*v - 441', 1), ('v', 5)]
+H15r u power 1 value 0 new rank det: [('296*v + 49', 1), ('v', 6)]
+mhalf exact nonzero slope after restricting graph to v=1,u=t, first degree 3
+m1 exact nonzero slope after restricting graph to v=1,u=t, first degree 2
+m2 exact nonzero slope after restricting graph to v=1,u=t, first degree 3
+qzero-edge
+leading values [('H19', 'zero'), ('H18r', 'zero'), ('H15r', 'zero'), ('S', 'zero'), ('T', 'zero'), ('a', [])]
+minor 0 1 zero
+minor 0 2 zero
+minor 1 2 zero
+minor 3 4 zero
+high joint rank loss zero
+qzero-edge
+H18r u power 1 value -33073358060211842634392374172464137317640021750221062551314845087308645240822261761446160784851218097975576095736018904973049856000000000*v - 1378056585842160109766348923852672388235000906259210939638118545304526885034260906726923366035467420748982337322334121040543744000000000 new rank det: [('24*v + 1', 1), ('54*v - 7', 1)]
+H15r u power 1 value 1137675087291612657217691278091418101041259781570955268058915529649459148488886763739405410156721429234674590097730542163869984910034862080000000000*v + 47403128637150527384070469920475754210052490898789802835788147068727464520370281822475225423196726218111441254072105923494582704584785920000000000 new rank det: [('24*v + 1', 1), ('54*v - 7', 1)]
+extra power W (0, 0)
+extra power P (1, 0)
+extra power Q (1, 0)
+H19 value False gradient BB,U,u,v nonzero [False, False, True, False]
+H18r value False gradient BB,U,u,v nonzero [False, False, True, False]
+H15r value False gradient BB,U,u,v nonzero [False, False, True, False]
+S value False gradient BB,U,u,v nonzero [False, False, True, False]
+T value False gradient BB,U,u,v nonzero [False, False, True, False]
+a value True gradient BB,U,u,v nonzero [True, True, True, False]
+H18rr value False gradient BB,U,u,v nonzero [True, True, False, True]
+H15rr value False gradient BB,U,u,v nonzero [True, True, False, True]
+W value True gradient BB,U,u,v nonzero [True, False, False, False]
+P value False gradient BB,U,u,v nonzero [False, False, True, False]
+Q value False gradient BB,U,u,v nonzero [False, False, True, False]
+([1, -37/256, 0, -2]
+[0,       0, 1,  0]
+[0,       0, 0,  0]
+[0,       0, 0,  0]
+[0,       0, 0,  0], 2)
+implicit pivot high row indices (0, 1) condition 2
+third high leading total degree -1 factors []
+high additional degree 1 factors []
+high additional degree 2 factors []
+W leading total degree 0 factors []
+P_h leading total degree -1 factors []
+Q_h leading total degree -1 factors []
+s0_h leading total degree -1 factors []
+T leading total degree -1 factors []
+H18r leading total degree -1 factors []
+H15r leading total degree -1 factors []
+implicit u expansion -8991/4096*Y^2 - 243/8*Y*H
+m1-mhalf
+2 H18r new degrees (10, 18, 69, 36) removed powers [1, 1] value zero True dB,dU nonzero [False, False]
+2 H15r new degrees (10, 22, 91, 47) removed powers [1, 1] value zero True dB,dU nonzero [False, False]
+3 H18r new degrees (8, 18, 70, 36) removed powers [0, 1] value zero True dB,dU nonzero [True, True]
+3 H15r new degrees (10, 22, 91, 47) removed powers [1, 1] value zero True dB,dU nonzero [False, False]
+m2-m1
+2 H18r new degrees (9, 19, 40, 37) removed powers [1, 1] value zero True dB,dU nonzero [True, True]
+2 H15r new degrees (11, 24, 51, 48) removed powers [1, 1] value zero True dB,dU nonzero [True, False]
+3 H18r new degrees (8, 18, 41, 36) removed powers [0, 1] value zero True dB,dU nonzero [True, False]
+3 H15r new degrees (10, 22, 52, 47) removed powers [0, 1] value zero True dB,dU nonzero [True, False]
+below-m2
+2 H18r new degrees (9, 19, 40, 5) removed powers [1, 0] value zero True dB,dU nonzero [True, True]
+2 H15r new degrees (11, 24, 51, 5) removed powers [1, 0] value zero True dB,dU nonzero [True, True]
+3 H18r new degrees (14, 33, 73, 3) removed powers [0, 1] value zero True dB,dU nonzero [False, False]
+3 H15r new degrees (16, 39, 84, 3) removed powers [0, 1] value zero True dB,dU nonzero [False, False]
+special v=-49/296 exact alternate rank H18r True
+special v=-49/296 exact alternate rank H15r True
+S,T repivot mod u powers 1 multipliers 7776 -1347806247344815472640
+quotient value and gradient 0 [-38337599924474751221760, 5540981239084241387520, 30935655906134804398080, 76675199848949502443520]
+rank for S and quotient True
+rank for T and quotient True

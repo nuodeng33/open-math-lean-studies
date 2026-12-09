@@ -1,0 +1,48 @@
+k lift (41, 4) 1 to [((41, 2), 1), ((41, 2), 1)]
+k lift (32, 2) 6 to [((32, 1), 1), ((32, 1), 1)]
+h lift (41, 4) 1 to [((41, 2), 1), ((41, 2), 1)]
+h lift (32, 2) 6 to [((32, 1), 1), ((32, 1), 1)]
+starting lift k 2 0 z degree 41
+actual same q gcd degree 1
+freeze numerators degrees ((-1, 0), (-1, 0)) ((-1, 0), (-1, 0))
+starting lift k 2 1 z degree 41
+actual same q gcd degree 0
+starting lift k 1 0 z degree 32
+actual same q gcd degree -1
+starting lift k 1 1 z degree 32
+actual same q gcd degree 0
+starting lift h 2 0 z degree 41
+actual same q gcd degree 1
+freeze numerators degrees ((-1, 0), (-1, 0)) ((-1, 0), (-1, 0))
+starting lift h 2 1 z degree 41
+actual same q gcd degree 0
+starting lift h 1 0 z degree 32
+actual same q gcd degree -1
+starting lift h 1 1 z degree 32
+actual same q gcd degree 0
+linear sign k 0
+odd pivot {0: (13, 4)}
+low pivot {}
+t pivot {0: (27, 22)}
+s pivot {1: (64, 34), 0: (62, 31)}
+s numerator {1: (77, 52), 0: (75, 49)}
+all q-polynomials identically zero
+linear sign k 1
+odd pivot {0: (13, 4)}
+low pivot {0: (103, 51)}
+t pivot {0: (35, 30)}
+s pivot {1: (71, 41), 0: (70, 39)}
+s numerator {1: (93, 68), 0: (92, 66)}
+linear sign h 0
+odd pivot {0: (12, 4)}
+low pivot {}
+t pivot {0: (26, 22)}
+s pivot {1: (62, 34), 0: (60, 31)}
+s numerator {1: (75, 52), 0: (73, 49)}
+all q-polynomials identically zero
+linear sign h 1
+odd pivot {0: (12, 4)}
+low pivot {0: (101, 52)}
+t pivot {0: (34, 30)}
+s pivot {1: (70, 42), 0: (69, 40)}
+s numerator {1: (91, 68), 0: (90, 66)}

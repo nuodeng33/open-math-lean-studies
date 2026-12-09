@@ -1,0 +1,37 @@
+t17 [((2, 4, 1, 0, 0, 0, 0), 1, 15)]
+t17 1 80*b^2*J0 - 16*b*r^3*J0 + 72*b*r^2*J0 - 208*b*r*J0 - 12*b*r + 56*b*J0 + 8*b + 48*r^4*J0 - 128*r^3*J0 - r^3 + 192*r^2*J0 + 18*r^2 - 96*r*J0 - 11*r + 16*J0
+gcd guard (0, 0, 0, 0, 0, 0, 0)
+q23 [((8, 16, 2, 0, 0, 0, 0), 1, 249)]
+gcd guard (0, 0, 0, 0, 0, 0, 0)
+freeze [((8, 16, 2, 0, 0, 0, 0), 1, 253)]
+gcd guard (0, 0, 0, 0, 0, 0, 0)
+t17 bad J slope/common intercept gcd []
+t17 fail ordinary J and q: freeze/high bidegrees [(6, 12, 0, 0, 0, 0, 0), (19, 41, 0, 0, 0, 0, 0)] common curves []
+t17 resultant b-elimination degree 294
+t17 resultant r factors [(7, 1), (107, 1), (46, 3), (3, 14)]
+H19 t-degree 0
+t17 with H19 remainder r factors [(46, 2), (3, 8)]
+q23 fail univariate-J resultant common curves [((8, 17, 0, 0, 0, 0, 0), 1)]
+t17 small remaining factor [('4*r^3 - 3*r^2 + 2*r - 1', 8)]
+t17 remainder bidegree (12, 26, 0, 0, 0, 0, 0)
+t17 simultaneous J coeffs zero r support [('r + 16', 1), ('3*r^3 - 6*r^2 + 9*r - 4', 1), ('4*r^3 - 3*r^2 + 2*r - 1', 1)]
+freeze leading loss gcd b/r [((8, 16, 0, 0, 0, 0, 0), 1)]
+q23 loss QF b/r [((8, 17, 0, 0, 0, 0, 0), 1), ((6, 11, 0, 0, 0, 0, 0), 2)]
+q23 loss Q0 b/r [((8, 17, 0, 0, 0, 0, 0), 1), ((5, 12, 0, 0, 0, 0, 0), 2)]
+t17 J-free r r + 16 b-slope zero False W identically zero True D identically zero True freeze leading zero False
+t17 J-free r 3*r^3 - 6*r^2 + 9*r - 4 b-slope zero False W identically zero True D identically zero True freeze leading zero True
+t17 J-free r 4*r^3 - 3*r^2 + 2*r - 1 b-slope zero False W identically zero False D identically zero False freeze leading zero False
+t17 cubic free J freeze degree (0, 2, 2, 0, 0, 0, 0) q slope degree (0, 2, 2, 0, 0, 0, 0)
+q23 fail raw gcd [((8, 17, 0, 0, 0, 0, 0), 1), ((2, 5, 0, 0, 0, 0, 0), 4)] degrees in J 2 2 2 1
+q23 fail G-resultant factors [((8, 16, 0, 0, 0, 0, 0), 1), ((8, 17, 0, 0, 0, 0, 0), 1), ((2, 5, 0, 0, 0, 0, 0), 10)]
+q23 support (8, 17) Q,F G on curve zero True exception bidegree (15, 31)
+q23 support (8, 17) Q,q0 G on curve zero True exception bidegree (14, 32)
+q23 support (8, 17) F,q0 G on curve zero True exception bidegree (14, 32)
+q23 raw support W guards [((8, 17), False), ((2, 5), True)]
+q23 simultaneous line loss resultant r factors [(44, 1, ''), (8, 2, '45*r^8 - 18*r^7 - 66*r^6 - 6*r^5 + 188*r^4 - 230*r^3 + 129*r^2 - 36*r + 4'), (61, 2, ''), (6, 3, '12*r^6 - 48*r^5 + 95*r^4 - 104*r^3 + 78*r^2 - 36*r + 7')]
+exact degrees 6 19 12 common degree 2 after guard 0
+common b**2 + b*(-3*CRootOf(4*x**3 - 3*x**2 + 2*x - 1, 0) + 1/2 + 3*CRootOf(4*x**3 - 3*x**2 + 2*x - 1, 0)**2/2) - 101/256 + 39*CRootOf(4*x**3 - 3*x**2 + 2*x - 1, 0)/128 + 249*CRootOf(4*x**3 - 3*x**2 + 2*x - 1, 0)**2/256
+J-free cubic factor degrees [(2, 1)]
+J-free cubic coefficients b**2 + b*(-57261584871*CRootOf(4*x**3 - 3*x**2 + 2*x - 1, 0)/93898359380 + 3238530621/18779671876 + 4452462573*CRootOf(4*x**3 - 3*x**2 + 2*x - 1, 0)**2/4694917969) - 33447580197*CRootOf(4*x**3 - 3*x**2 + 2*x - 1, 0)/2629154062640 + 606364080027*CRootOf(4*x**3 - 3*x**2 + 2*x - 1, 0)**2/657288515660 + 196114255797/525830812528
+J-free q-slope common degree 0
+norm of J-free discriminant is nonsquare: -3403007049846390388992/49201461463480100359375

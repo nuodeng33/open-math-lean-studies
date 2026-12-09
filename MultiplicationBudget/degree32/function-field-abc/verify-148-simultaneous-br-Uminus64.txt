@@ -1,0 +1,145 @@
+cell 22 rays [(4, 2, -3, -1), (13, 6, -9, -5)] basis ['T - 131072/6561', 'x + 64/27', 'y + 177147/8388608']
+cell 24 rays [(5, 2, -3, -3), (13, 6, -9, -5)] basis ['T - 536870912/4782969', 'x + 27/64', 'y + 177147/8388608']
+cell 41 rays [(3, 2, -3, 1), (4, 2, -3, -1)] basis ['T - 131072/6561', 'x + 64/27', 'y + 177147/8388608']
+cell 66 rays [(13, 6, -9, -5)] basis ['T*z**6 + 3/128', 'x + 16*z**2/3', 'y - 8*z**3']
+cell 123 rays [(4, 2, -3, -1)] basis ['T*x + T/6 - 81*x**2/128 - 27*x/256', 'T*y*z + 9*x**2*z + 3*x*z/2 + 6', 'x**3*z + x**2*z/6 + 2*x/3 + 1/9', 'x*y + 64*x/27 + y/6 + 32/81']
+pos
+W (2, 0) value []
+P (3, 1) value zero
+Q (5, 1) value zero
+s0 (4, 0) value zero
+guard (3, 0) value zero
+19 (3, 1) value zero
+18 (2, 2) value zero
+15 (4, 2) value zero
+qpivot (5, 0) value []
+normal rank 19 18 []
+normal rank 19 15 []
+normal rank 19 s0 []
+normal rank 19 guard []
+normal rank 18 15 []
+normal rank 18 s0 []
+normal rank 18 guard []
+normal rank 15 s0 []
+normal rank 15 guard []
+normal rank s0 guard zero
+neg-small
+W (-2, 0) value []
+P (0, 1) value zero
+Q (-2, 1) value zero
+s0 (-5, 0) value zero
+guard (-4, 0) value zero
+19 (0, 1) value zero
+18 (5, 2) value zero
+15 (0, 2) value zero
+qpivot (-8, 0) value []
+normal rank 19 18 []
+normal rank 19 15 zero
+normal rank 19 s0 []
+normal rank 19 guard []
+normal rank 18 15 []
+normal rank 18 s0 []
+normal rank 18 guard []
+normal rank 15 s0 []
+normal rank 15 guard []
+normal rank s0 guard zero
+neg-mid
+W (-2, -2) value []
+P (0, -2) value zero
+Q (-2, -4) value zero
+s0 (-5, -5) value zero
+guard (-4, -4) value zero
+19 (0, -2) value zero
+18 (5, -1) value zero
+15 (0, -4) value zero
+qpivot (-8, -8) value []
+normal rank 19 18 []
+normal rank 19 15 zero
+normal rank 19 s0 []
+normal rank 19 guard []
+normal rank 18 15 []
+normal rank 18 s0 []
+normal rank 18 guard []
+normal rank 15 s0 []
+normal rank 15 guard []
+normal rank s0 guard zero
+zero
+W (0, 0) value [('v', 2)]
+P (1, -2) value zero
+Q (1, -2) value zero
+s0 (0, -2) value zero
+guard (0, 0) value zero
+19 (1, -4) value zero
+18 (2, -8) value zero
+15 (2, -8) value zero
+qpivot (0, 0) value [('180*v^3 + 90*v^2 - 83*v - 14', 1), ('v', 5)]
+normal rank 19 18 [('6*v + 1', 2), ('v', 14)]
+normal rank 19 15 [('6*v + 1', 2), ('v', 16)]
+normal rank 19 s0 [('6*v + 1', 2), ('v', 12)]
+normal rank 19 guard [('6*v + 1', 2), ('v', 9)]
+normal rank 18 15 [('60*v^3 + 30*v^2 + 4*v + 3', 1), ('6*v + 1', 2), ('v', 18)]
+normal rank 18 s0 [('6*v + 1', 2), ('v', 14)]
+normal rank 18 guard [('6*v + 1', 2), ('v', 11)]
+normal rank 15 s0 [('120*v^3 + 60*v^2 + 8*v + 3', 1), ('6*v + 1', 2), ('v', 16)]
+normal rank 15 guard [('120*v^3 + 60*v^2 + 8*v + 3', 1), ('6*v + 1', 2), ('v', 13)]
+normal rank s0 guard zero
+neg-third
+W (-2, 0) value []
+P (0, 1) value zero
+Q (-2, 1) value zero
+s0 (-5, 0) value zero
+guard (-4, 0) value zero
+19 (0, 1) value zero
+18 (5, 2) value zero
+15 (0, 2) value zero
+qpivot (-8, 0) value []
+normal rank 19 18 [('320*v + 9', 1)]
+normal rank 19 15 zero
+normal rank 19 s0 []
+normal rank 19 guard []
+normal rank 18 15 [('320*v + 9', 1)]
+normal rank 18 s0 [('320*v + 9', 1)]
+normal rank 18 guard [('320*v + 9', 1)]
+normal rank 15 s0 []
+normal rank 15 guard []
+normal rank s0 guard zero
+pos
+axis 2 strip (1, 1) s0 value zero pivot multiplier zero det zero
+axis 2 strip (1, 1) guard value zero pivot multiplier zero det zero
+axis 3 strip (0, 1) s0 value zero pivot multiplier [] det []
+axis 3 strip (0, 1) guard value zero pivot multiplier [] det []
+neg-small
+axis 2 strip (2, 1) s0 value zero pivot multiplier [] det []
+axis 2 strip (2, 1) guard value zero pivot multiplier [] det []
+axis 3 strip (2, 1) s0 value zero pivot multiplier [] det []
+axis 3 strip (2, 1) guard value zero pivot multiplier [] det []
+neg-mid
+axis 2 strip (2, 0) s0 value zero pivot multiplier [] det []
+axis 2 strip (2, 0) guard value zero pivot multiplier [] det []
+axis 3 strip (3, 1) s0 value zero pivot multiplier zero det zero
+axis 3 strip (3, 1) guard value zero pivot multiplier zero det zero
+zero
+axis 2 strip (1, 0) s0 value zero pivot multiplier [('v', 3)] det [('6*v + 1', 1), ('180*v^3 + 90*v^2 - 83*v - 14', 1), ('v', 11)]
+axis 2 strip (1, 0) guard value zero pivot multiplier [] det [('6*v + 1', 1), ('180*v^3 + 90*v^2 - 83*v - 14', 1), ('v', 8)]
+axis 3 strip (0, 1) s0 value zero pivot multiplier zero det zero
+axis 3 strip (0, 1) guard value zero pivot multiplier [] det zero
+neg-third
+axis 2 strip (2, 1) s0 value zero pivot multiplier [] det []
+axis 2 strip (2, 1) guard value zero pivot multiplier [] det []
+axis 3 strip (2, 1) s0 value zero pivot multiplier [] det []
+axis 3 strip (2, 1) guard value zero pivot multiplier [] det []
+H19 pivot 0
+19 zero on initial guard to order 2: True linear guard-difference coefficients []
+18 zero on initial guard to order 2: True linear guard-difference coefficients [((1, 1, 0), '-24802395209478333853583999990878844089270272000'), ((1, 0, 1), '1175817254375269160466204444012034090157998080000')]
+15 zero on initial guard to order 2: True linear guard-difference coefficients []
+s0 zero on initial guard to order 2: False linear guard-difference coefficients [((1, 1, 0), '4792199990559343902720'), ((1, 0, 0), '28753199943356063416320')]
+guard zero on initial guard to order 2: False linear guard-difference coefficients [((1, 1, 0), '4608'), ((1, 0, 0), '27648')]
+P zero on initial guard to order 2: False linear guard-difference coefficients [((1, 1, 0), '-199674999606639329280'), ((1, 0, 0), '-1198049997639835975680')]
+Q zero on initial guard to order 2: True linear guard-difference coefficients []
+W zero on initial guard to order 2: False linear guard-difference coefficients []
+19-18 zero on initial guard to order 2: True linear guard-difference coefficients []
+19-15 zero on initial guard to order 2: True linear guard-difference coefficients [((1, 1, 0), '6094241916545714144236395653069523366999646850970751234515227389212412005075122272804712684778946560000000')]
+18-15 zero on initial guard to order 2: True linear guard-difference coefficients []
+axis pivot factor 9*U - 32*V
+high18 axis vanishing exact? True
+divided 19-15 axis vanishing exact? True

@@ -1,0 +1,31 @@
+shift 0 slopes [('-3/2', 20), ('-2', 2), ('-5/2', 2), ('-4', 1)]
+bounds [Fraction(3022, 1), Fraction(3638, 1)]
+shift x slopes [('-3/2', 20), ('-2', 2), ('-5/2', 2), ('-4', 1)]
+bounds [Fraction(3022, 1), Fraction(3638, 1)]
+shift x^2 slopes [('-2', 22), ('-5/2', 2), ('-4', 1)]
+bounds [Fraction(3382, 1), Fraction(4058, 1)]
+shift (-1)*x^2 + x slopes [('-2', 22), ('-5/2', 2), ('-4', 1)]
+bounds [Fraction(3382, 1), Fraction(4058, 1)]
+scale 5 0 initial degrees [24, 44, 53] common cluster (1/12, [(12*x^2 + 1, 1)])
+scale 5 1 initial degrees [24, 44, 53] common cluster (1/12, [(12*x^2 + 1, 1)])
+exact infinity norm drop in t 0 18
+exact infinity norm drop in t 1 18
+raw degrees and removed (0, 3013) (1, [])
+r elimination 0 (0, 3013) (0, 3013)
+raw degrees and removed (0, 3629) (1, [])
+r elimination 1 (0, 3629) (0, 2322)
+bound 1 12 blowup precision 6 zero? True
+bound 1 12 blowup precision 4 zero? True
+bound 3 128 blowup precision 16 zero? True
+bound 3 136
+bound 6 134 blowup precision 22 zero? True
+bound 6 136
+q15 alone divides by one q1
+exact rank upper 1 2
+exact rank upper 3 8
+exact rank upper 6 8
+exact rank upper 115 2 q1 smooth
+exact rank upper 144 1 q1 smooth
+exact guard zero in small fiber 1
+exact guard zero in small fiber 3
+exact guard zero in small fiber 6

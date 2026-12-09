@@ -1,0 +1,15 @@
+low11 residual A*U*p*(32*y - 1)*(b + 2*p**3 - 3*p*r)/16
+cross correction {y: 1/32}
+6 all-drift residual 0
+9 all-drift residual 0
+5 all-drift residual 0
+11 all-drift residual 0
+7 all-drift residual (2*A*J0*b + 4*A*J0*p**3 - 6*A*J0*p*r + 12*A*b*h*p**2 - 6*A*b*h*r - 6*A*b*k*p + 6*A*h*p**5 - 20*A*h*p**3*r + 12*A*h*p*r**2 - 5*A*k*p**4 + 12*A*k*p**2*r - 3*A*k*r**2 + 12*U*a*b*p**2 - 6*U*a*b*r + 6*U*a*p**5 - 20*U*a*p**3*r + 12*U*a*p*r**2 + 2*U*b*i - 6*U*b*l*p + 4*U*i*p**3 - 6*U*i*p*r - 5*U*l*p**4 + 12*U*l*p**2*r - 3*U*l*r**2)/4
+3 all-drift residual (-4*A*J0*b*p - A*J0*p**4 + 6*A*J0*p**2*r - 3*A*J0*r**2 + 4*A*b*h*p**3 + 6*A*b*k*p**2 - 6*A*b*k*r + 2*A*h*p**6 - 5*A*h*p**4*r + A*h*r**3 + A*k*p**5 - 8*A*k*p**3*r + 9*A*k*p*r**2 + 4*U*a*b*p**3 + 2*U*a*p**6 - 5*U*a*p**4*r + U*a*r**3 - 4*U*b*i*p + 6*U*b*l*p**2 - 6*U*b*l*r - U*i*p**4 + 6*U*i*p**2*r - 3*U*i*r**2 + U*l*p**5 - 8*U*l*p**3*r + 9*U*l*p*r**2)/8
+prefix all-drift residual 0
+23 all-drift residual 0
+19 all-drift residual 0
+18 all-drift residual 0
+17 all-drift residual 0
+15 all-drift residual (-2*A*J0*q + 10*A*h*p**3 - 72*A*h*p**2*q + 120*A*h*p*q**2 + 6*A*h*p*t - 64*A*h*q**3 + 6*A*h*q*r - 15*A*k*p**2 + 36*A*k*p*q - 20*A*k*q**2 + 3*A*k*t + 10*U*a*p**3 - 72*U*a*p**2*q + 120*U*a*p*q**2 + 6*U*a*p*t - 64*U*a*q**3 + 6*U*a*q*r - 2*U*i*q - 15*U*l*p**2 + 36*U*l*p*q - 20*U*l*q**2 + 3*U*l*t)/2
+verified: only residual forcing on solutions is (A*nu+U)*rho/4 in low7
