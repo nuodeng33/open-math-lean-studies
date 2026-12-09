@@ -7,3 +7,6 @@ In the raw exact normalized coefficient recursion (script variables d3=D9 and d7
 The H17 cubic coefficient −64d3+24Y3 now has order strictly greater than a. The coefficients of q², q and 1 have order at least a, so none can contribute at order a+v(t). The t coefficient at order a is 6ph+3k=3k, which must vanish. This contradicts the choice of a. The argument uses neither a low pivot nor an upper inverse, and includes p=1, p=0 with r a unit, and constant quartic support. Together with 200 this covers all outer rates with 0<a<1 at odd residues on p=0/r-unit. Tied rates at a=1 or above, earlier p1 exceptional supports at unequal rates, and class-two orders below 2 are not covered. This is not total B-fibre parity.
 
 Run `./replay-outer-beta3-early-tied-H18.sh` with Python and SymPy for the exact coefficient and weight checks.
+
+## Faster t-pole
+Exactly the same coefficients exclude a faster t-pole for 0<a<1, including integral q. Both rate conditions just used (tied or faster t) say v(t)<0 and v(t)≤3 min(v(q),0). Thus v(t)<i v(q) for i=0,1,2 (with zero q treated by omitting its positive powers), and v(t)≤3v(q). The strict weights in H18 again force h=0, and then those in H17 force k=0. In particular the t-dominant r=−16 and cubic potential supports in 200 cannot occur with 0<a<1. The faster q-pole is not covered by these inequalities.
