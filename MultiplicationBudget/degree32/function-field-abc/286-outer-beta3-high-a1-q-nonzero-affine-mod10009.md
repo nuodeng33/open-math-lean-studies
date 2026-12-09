@@ -1,3 +1,5 @@
+> **Retracted as a claim about MF-25:** this calculation used a non-equivalent normalization. See the [audit and correction](315-normalization-correction-and-retraction.md).
+
 # Certified affine guarded exclusion over GF(10009) for the nonzero q-slope scout
 
 **Scope:** finite-field result for necessary equations on the a=1 regular mixed low chart; not a characteristic-zero elimination or a global parity result.

@@ -1,3 +1,5 @@
+> **Retracted as a claim about MF-25:** this calculation used a non-equivalent normalization. See the [audit and correction](315-normalization-correction-and-retraction.md).
+
 # Exact double-infinity corner support at 10111
 
 For the three rational necessary polynomials Z,W,H17, suppose both b and r have negative valuation over a finite extension of Q_10111, and write their negative valuations as u,v>0. The exposed positive-weight vertices of each Newton polygon are 10111-adic units (verified coefficient by coefficient). All coefficients are integral at 10111. Therefore the smallest term valuation is reached on the face maximizing i·u+j·v, and at least two terms must attain it. There are only two common slopes, u/v=3/2 and u/v=2. This part is exact, not just a scatter of reductions of the original coefficients.

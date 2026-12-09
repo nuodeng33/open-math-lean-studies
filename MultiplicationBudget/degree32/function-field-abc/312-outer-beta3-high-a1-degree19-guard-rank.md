@@ -1,3 +1,5 @@
+> **Retracted as a claim about MF-25:** this calculation used a non-equivalent normalization. See the [audit and correction](315-normalization-correction-and-retraction.md).
+
 # Exclusion of the degree-19 affine multiple-guard center
 
 Work at 10111 in the regular a=1 mixed chart. Of the two odd affine guard centers left by certificate 308, the degree-19 center (coordinate r factor with constant 3145) has A and L+2A units, while D and S vanish. The residue matrix of the original mixed low system has rank three with compatible source. Its kernel has four nonzero entries, so its solution set is a constant vector plus one parameter times this kernel. The coefficient snapshot accompanying this certificate is the homogeneous 4-by-4 matrix after the low row cross product, with the source multiplied by A. The exact regeneration uses M=Hmix[a,l,i := A,L,I] and the augmented column A·src in the named source of certificate 286, with src independent of a,l,i.

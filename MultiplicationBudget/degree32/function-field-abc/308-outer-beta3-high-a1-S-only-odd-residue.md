@@ -1,3 +1,5 @@
+> **Retracted as a claim about MF-25:** this calculation used a non-equivalent normalization. See the [audit and correction](315-normalization-correction-and-retraction.md).
+
 # Exclusion at the seven odd-degree S-only affine reductions
 
 At 10111 the affine polynomial residues are the jointly certified 10111 projection/fibers. Every odd-degree residual b-over-r root is linear over its r factor (the possible cubic test uses gcd with b^(10111^(3a))−b; b-gcd degree at most four). Among the nine odd r/b centers, seven have only S=0 from the guard A D S (L+2A); A,D,L+2A remain units. The other two, of degrees 3 and 19, have multiple guards and are not treated here. This package uses the exact recovered numerators reduced into each point's residue field; it replays the classification and the z residue test. Data regenerate using certificate 294 (10111 projections) and the exact Cramer prefix of 286 (A,D,S,L,I and N_K, etc.).

@@ -1,3 +1,5 @@
+> **Retracted as a claim about MF-25:** this calculation used a non-equivalent normalization. See the [audit and correction](315-normalization-correction-and-retraction.md).
+
 # Finite-coordinate certificate for the rational necessary system
 
 The rational formulas giving Z and W already force a finite set of candidate coordinates over the algebraic closure of Q. Both polynomials are primitive over Q[r] when considered as polynomials in b. At r=0 their full b-degrees 20 and 42 survive modulo 10111, with nonzero resultant 8479. Thus the b-resultant over Q[r] is nonzero, not just over the finite field, and any common point projects to one of its roots. The Sylvester bidegree bound is 3524. The exact content of Z equals one, so no specialization at an algebraic r annihilates Z identically and each b-fiber has at most 20 points.

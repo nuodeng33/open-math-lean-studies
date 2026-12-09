@@ -1,3 +1,5 @@
+> **Retracted as a claim about MF-25:** this calculation used a non-equivalent normalization. See the [audit and correction](315-normalization-correction-and-retraction.md).
+
 # Exact projective-axis obstruction for the a=1 nonzero q-slope scout
 
 Along the b-infinity axis with r finite, set the homogenizing b coordinate to zero using the bidegrees of the three necessary residual polynomials. Compute the exact Q[r] gcd of their leading b coefficients and remove all factors meeting the leading guard. The remaining primitive polynomial, up to the monic normalizing scalar, is the square of 54 r^4 + 261 r^3 − 489 r^2 + 135 r + 31. This quartic is irreducible over Q by the Rabin test after reduction mod 11. Each of these projective-axis residue points over Q therefore has degree four. For r infinity with b finite the exact gcd is one, before any guard is applied. The double-infinity corner remains outside this statement. These are exact necessary-equation boundary loci, not an assertion that an actual characteristic-zero affine solution or family specializes to them.

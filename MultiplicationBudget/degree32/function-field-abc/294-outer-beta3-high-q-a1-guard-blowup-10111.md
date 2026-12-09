@@ -1,3 +1,5 @@
+> **Retracted as a claim about MF-25:** this calculation used a non-equivalent normalization. See the [audit and correction](315-normalization-correction-and-retraction.md).
+
 # Exclude the rational b-infinity boundary over the 10111-adic integers
 
 Let s=1/b be the projective coordinate and u=r+1. Consider a point of the three necessary equations over any finite extension of Q_10111 with s nonzero and s,u in the maximal ideal. The homogenized Z equation starts with a unit times (3u−4s)^2, with every other term of total degree at least 3. Comparing valuations forces v(u)=v(s) and u/s=4/3 in the residue field. Put z=u/s−4/3. The Z equation after division by s² starts with A z²+B sz+C s², A,C units and later terms of total degree at least 3. Again v(z)=v(s), so l=z/s is integral and must reduce to −223/36 or −235/36. The exact normalized H17 equation after the same two substitutions has no term below s^6; its s^6 coefficient at those two residues is respectively 3715 and 3681 mod 10111. Either is a unit, a contradiction.
