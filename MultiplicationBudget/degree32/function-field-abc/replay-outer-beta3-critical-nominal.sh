@@ -16,3 +16,4 @@ run outer-beta3-unbounded-normal-scout.py
 run outer-beta3-unbounded-qfast-pivots.py
 run outer-beta3-critical-commonJ.py
 run outer-beta3-critical-vertical.py
+run outer-beta3-exact-high-weights.py
