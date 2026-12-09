@@ -1,0 +1,50 @@
+C3 weight5 exact 6*h*a - 2*h*A - 2*a*U - 2*u + F
+t degrees: [(23, 0), (19, 1), (18, 1), (17, 1), (15, 1)]
+low support sizes [(6, 18), (9, 34), (5, 18), (11, 48), (7, 61), (3, 68), ('prefix', 6)] high [(23, 16), (19, 28), (18, 16), (17, 16), (15, 66)]
+odd D factor (-12*b**2*r + 10*b**2 - 2*b*r**3 + 36*b*r**2 - 38*b*r + 10*b + 6*r**4 - 31*r**3 + 36*r**2 - 15*r + 2)/3
+three-even determinant factors [((2, 5, 0), 2), ((6, 12, 1), 1)]
+det coeff J degree 1
+Cramer a 20
+Cramer l 21
+Cramer i 21
+23 (8, 17, 2, 1, 0, 0) (8, 17, 1, 0, 0, 0) 383
+19 (9, 18, 2, 1, 0, 0) (9, 18, 1, 0, 0, 0) 473
+17 (2, 4, 1, 0, 1, 0) (2, 5, 0, 0, 0, 0) 28
+18 (5, 10, 1, 0, 1, 0) (6, 12, 1, 0, 0, 0) 147
+15 (9, 18, 2, 1, 1, 0) (9, 18, 1, 0, 0, 0) 934
+t loss first J resultant factor degrees [((1, 2, 0, 0, 0, 0), 1), ((2, 5, 0, 0, 0, 0), 1)]
+solved t residuals [(23, (8, 17, 2, 1, 0, 0), 383), (19, (9, 18, 2, 1, 0, 0), 473), (18, (7, 14, 2, 0, 0, 0), 192), (15, (11, 22, 3, 1, 0, 0), 953)]
+critical deg E/J pair (45, 98) (58, 120) common r support [((0, 30), 1), ((0, 1), 2), ((0, 26), 2), ((0, 5), 3), ((0, 2), 7), ((0, 13), 8)]
+Dloss active J r support [((0, 26), 1), ((0, 2), 2), ((0, 13), 3)]
+Dloss lost J r support [((0, 2), 1)]
+t loss r support [((0, 5), 1), ((0, 13), 1)]
+all pair r support [(30, 1), ('3*r - 2', 2), (26, 2), ('42*r^5 - 69*r^4 + 16*r^3 + 18*r^2 - 10*r - 1', 3), ('9*r^2 - 22*r + 11', 7), ('108*r^13 + 4320*r^12 - 34164*r^11 + 129033*r^10 - 276372*r^9 + 364596*r^8 - 296904*r^7 + 125634*r^6 + 8096*r^5 - 41604*r^4 + 20836*r^3 - 2715*r^2 - 944*r + 256', 8)]
+Dloss r odd factors [('108*r^13 + 4320*r^12 - 34164*r^11 + 129033*r^10 - 276372*r^9 + 364596*r^8 - 296904*r^7 + 125634*r^6 + 8096*r^5 - 41604*r^4 + 20836*r^3 - 2715*r^2 - 944*r + 256', 3)]
+tloss r odd factors [('42*r^5 - 69*r^4 + 16*r^3 + 18*r^2 - 10*r - 1', 1), ('108*r^13 + 4320*r^12 - 34164*r^11 + 129033*r^10 - 276372*r^9 + 364596*r^8 - 296904*r^7 + 125634*r^6 + 8096*r^5 - 41604*r^4 + 20836*r^3 - 2715*r^2 - 944*r + 256', 1)]
+Dloss odd r 13 b gcd 1 b factors [1]
+ odd b degree 1 guard coefficients nonzero []
+tloss odd r 5 b gcd 1 b factors [1]
+ odd b degree 1 guard coefficients nonzero [(1, 0, 0, 0), (0, 0, 0, 0)]
+remaining test degrees [(1, 0), (1, 0), (2, 1), (2, 1)] guard degrees (1, 0)
+ J gcd 1 guard coefficients after J gcd [0]
+t-loss quintic remaining F terms [(0, True), (1, True)]
+t-loss quintic remaining F terms [(0, False), (1, True)]
+tloss odd r 13 b gcd 1 b factors [1]
+ odd b degree 1 guard coefficients nonzero []
+critical odd r 1 b gcd 1 b factors [1]
+ odd b degree 1 guard coefficients nonzero []
+critical odd r 5 b gcd 1 b factors [1]
+ odd b degree 1 guard coefficients nonzero [(2, 0, 0, 0), (1, 0, 0, 0), (0, 0, 0, 0)]
+remaining test degrees [(-inf, -inf), (3, 0), (4, 0), (2, 1), (2, 1), (3, 1)] guard degrees (2, 0)
+ J gcd 1 guard coefficients after J gcd []
+critical odd r 13 b gcd 1 b factors [1]
+ odd b degree 1 guard coefficients nonzero []
+A1-drop rational b,r W 194/81
+A1-drop rational b,r D -6122925568/129140163*J0 + 183663680/14348907
+23 (8, 17, 2, 1, 0, 0) (8, 17, 1, 0, 0, 0) 383
+19 (9, 20, 2, 1, 0, 0) (9, 19, 1, 0, 0, 0) 526
+17 (2, 4, 1, 0, 1, 0) (2, 5, 0, 0, 0, 0) 28
+18 (5, 10, 1, 0, 1, 0) (6, 12, 1, 0, 0, 0) 147
+15 (9, 20, 2, 1, 1, 0) (9, 19, 1, 0, 0, 0) 1028
+D-loss Cramer remainders [True, True, True]
+A1-loss critical high ideal degrees 1 unit True
