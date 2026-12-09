@@ -1,0 +1,7 @@
+# Exact specialization of the degree-61 a=1 low-pivot candidate
+
+Scope: the rank-two even profile of the original high-e p-unit q,t double-unit chart with a=1 and singular mixed low pivot. This is the remaining degree-61 projection of certificate 272. It is not an exclusion or a solution of generic B parity.
+
+At rank two the even equations are encoded by the cross vector (A,L,I); A≠0 means scaling to a=1 is legitimate. The mixed inhomogeneous determinant F and four Cramer-column determinants vanish. Their simultaneous r-projection has just one relevant odd irreducible factor P61. For the first pair (F,X0), compute the subresultants as polynomials in b over QQ[r]. The resultant becomes zero modulo P61 and the next subresultant specializes to a nonzero linear polynomial. The subresultant lies in the ideal of F,X0, so the only possible b is −constant/leading coefficient in QQ[r]/(P61). This also fixes l and i under normalization.
+
+Scaled Horner evaluation checks all five necessary determinants vanish at this b and that A≠0. To prove the first 3×3 minor is nonzero in QQ[r]/(P61), reduce integral-at-107 coefficients at r=102, a root of P61 modulo 107. The linear denominator is a unit and b=89; the minor is 91 modulo 107. This is a one-way nonvanishing certificate for a number-field element, not a proof that reducing the rest of the circuit at 107 controls characteristic zero. Therefore the exact mixed low matrix has rank three and its augmented vector is compatible, leaving a single scalar freedom. The high equations still need to be imposed.
