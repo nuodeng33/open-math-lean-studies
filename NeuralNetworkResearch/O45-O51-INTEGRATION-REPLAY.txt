@@ -1,9 +1,10 @@
 MAIS O45/O51 integration replay, 2026-12-11 (Asia/Shanghai)
 Verified pre-integration audit source: 7c49b3974af0a01b127b6d7cde67c307a8201808
-Verified follow-up proof and manuscript source: 3c6385e4b73b052a1fa4ef4943d6f676f4d434ae
+Verified follow-up proof and manuscript source: 213129b9672d726050fb178d35068e2a1d3b04f4
+Earlier physical endpoint replay: b51cdd82fc1b836360cfb120e021631da328e025
 Earlier strict-ceiling replay: 008d3dac829b797a8f380e3e7ad23872bc858a2d
 Earlier integrated replay: 426ad3e4bb47b936a46d57d7712d04e19eb68439
-Verified Formal subtree: bb0b2c28b941923621b9911cef09aa78a25aaa20
+Verified Formal subtree: dc486615517d0b29e93819787c689bf44c71a6bf
 MAIS submission snapshot: 19f05330e6cc64c0976f92f09a120d40a0387752
 Main research engineering audit: 7a949d28f15686909e94452217afe7d70e71f2eb
 Main research integration evidence: 47da76f1a7eb10ded8ebd3fed85fc8d053354dd2
@@ -11,11 +12,14 @@ Lean 4.24.0. The original lockfile supplies the nine revisions below.
 
 Builds and comparison
 Audit snapshot full Lake build: exit 0, 3357 jobs, 373 named results.
-Follow-up full Lake build: exit 0, 3369 jobs, 428 named results.
+Follow-up full Lake build: exit 0, 3456 jobs, 436 named results.
 All 373 original declarations have identical named axiom sets.
-All 55 additional declarations use the same three standard axioms.
-All 420 previously checked follow-up results are still identical.
-Eight new named reports verify the physical local endpoint and the cutoff formula.
+All 63 additional declarations use the same three standard axioms.
+All 428 previously checked follow-up results are still identical.
+Eight new named reports cover the field differential criterion, elimination,
+both finite guarded O51 lists, and the rational isolating intervals.
+The additional mathlib import closure built from the unchanged manifest.
+The previous eight named reports verify the physical local endpoint and the cutoff formula.
 The proof uses the unique admissible stationary root and discharges both
 local hypotheses of the generic cutoff theorem.
 The three additional O51 ceiling reports are:
@@ -27,6 +31,8 @@ MAISSelectionScaleGap.lean also appear in the follow-up build.
 MAISO45Integrals.lean with --trust=0: exit 0, 13 named reports.
 MAISO51PureLocal.lean with --trust=0: exit 0, 6 named reports.
 MAISO51Threshold.lean with --trust=0: exit 0, 11 named reports.
+MAISStationaryValues.lean with --trust=0: exit 0, 4 named reports.
+MAISO51FiniteValues.lean with --trust=0: exit 0, 4 named reports.
 O5KernelCheckpoint.lean with --trust=0: exit 0, 30 named reports.
 The O5 checkpoint axiom sets match the main research integration replay.
 
@@ -37,6 +43,8 @@ MAISO45OptimalDictionaries: MAISO45
 MAISO51Attainment: MAISO51Global
 MAISO51PureLocal: MAISO51Sign, MAISO51Attainment
 MAISO51Threshold: MAISO51Phase, MAISO51Attainment, MAISO51PureLocal
+MAISStationaryValues: mathlib only
+MAISO51FiniteValues: MAISStationaryValues, MAISO51Threshold
 
 Lean package revisions checked against lake-manifest.json
 plausible: dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805
@@ -51,7 +59,7 @@ mathlib: f897ebcf72cd16f89ab4577d0c826cd14afaafc7
 
 Manuscripts built from the committed LaTeX with Tectonic
 MAIS-O45.pdf: 10 pages, SHA256 98bfebd3efa1493f649684660424507f834983c7199fa9d2030b6b6273c8de47
-MAIS-O51.pdf: 12 pages, SHA256 7cc0b7d59a67376ac0a346e599532f3b8237b8f59b6bfc4064abcbffda501c86
+MAIS-O51.pdf: 12 pages, SHA256 e2555ab9dd17736ac5d6dfb32caaf7102b197f05c10676b0224b65ccffb59e74
 
 Exact arithmetic checkers, all exit 0
 NeuralNetworkResearch/verify_adjacent_kernel.py
@@ -112,6 +120,10 @@ MAIS.O51Attainment.rowRisk_gt_clipped_variance
 MAIS.O51Candidates.beats_pure_iff_lt_sup
 MAIS.O51Candidates.positive_interference_tie_le_sup
 MAIS.O51Candidates.threshold_left_secants_approximate_max_interference
+MAIS.O51FiniteValues.cutoffCandidates_finite
+MAIS.O51FiniteValues.cutoff_value_isolating_interval
+MAIS.O51FiniteValues.gain_value_isolating_interval
+MAIS.O51FiniteValues.paperGainCandidates_finite
 MAIS.O51Phase.cutoff_candidate_realizes_tie
 MAIS.O51Phase.mixed_global_has_profiled_chart
 MAIS.O51Phase.mixed_global_has_profiled_polynomial_candidate
@@ -134,6 +146,10 @@ MAIS.O51Threshold.threshold_le_baseline
 MAIS.O51Threshold.threshold_left_secants
 MAIS.O51Threshold.threshold_lt_baseline
 MAIS.O51Threshold.threshold_root_iff_mixed_tie
+MAIS.StationaryValues.exists_elimination_polynomial
+MAIS.StationaryValues.isAlgebraic_of_differential_eq_zero
+MAIS.StationaryValues.stationary_values_have_polynomial
+MAIS.StationaryValues.stationary_values_have_polynomial_over_extension
 
 All follow-up Lake axiom reports
 MAIS.Alignment.constant_loss: Classical.choice, Quot.sound, propext
@@ -288,6 +304,10 @@ MAIS.O51Candidates.profiled_ray_global_stationary: Classical.choice, Quot.sound,
 MAIS.O51Candidates.stationaryRatio_of_localMax_on_chamberClosure: Classical.choice, Quot.sound, propext
 MAIS.O51Candidates.threshold_eq_endpoint_or_mixed_tie: Classical.choice, Quot.sound, propext
 MAIS.O51Candidates.threshold_left_secants_approximate_max_interference: Classical.choice, Quot.sound, propext
+MAIS.O51FiniteValues.cutoffCandidates_finite: Classical.choice, Quot.sound, propext
+MAIS.O51FiniteValues.cutoff_value_isolating_interval: Classical.choice, Quot.sound, propext
+MAIS.O51FiniteValues.gain_value_isolating_interval: Classical.choice, Quot.sound, propext
+MAIS.O51FiniteValues.paperGainCandidates_finite: Classical.choice, Quot.sound, propext
 MAIS.O51Global.candidate_wins_iff_global: Classical.choice, Quot.sound, propext
 MAIS.O51Global.lower_bound_pure_objective: Classical.choice, Quot.sound, propext
 MAIS.O51Global.objective_opposite_ray: Classical.choice, Quot.sound, propext
@@ -552,6 +572,10 @@ MAIS.SingleNeuronSpectrum.TrajectoryConditions.limitConditions: Classical.choice
 MAIS.SingleNeuronSpectrum.TrajectoryConditions.no_single_frequency: Classical.choice, Quot.sound, propext
 MAIS.SingleNeuronSpectrum.cellLoss_lower: Classical.choice, Quot.sound, propext
 MAIS.SingleNeuronSpectrum.sinusoid_level_card_le_two: Classical.choice, Quot.sound, propext
+MAIS.StationaryValues.exists_elimination_polynomial: Classical.choice, Quot.sound, propext
+MAIS.StationaryValues.isAlgebraic_of_differential_eq_zero: Classical.choice, Quot.sound, propext
+MAIS.StationaryValues.stationary_values_have_polynomial: Classical.choice, Quot.sound, propext
+MAIS.StationaryValues.stationary_values_have_polynomial_over_extension: Classical.choice, Quot.sound, propext
 MAIS.anchored_alignment_feasible: Classical.choice, Quot.sound, propext
 MAIS.anchored_contrast: Classical.choice, Quot.sound, propext
 MAIS.anchored_row_alignment: Classical.choice, Quot.sound, propext
@@ -600,6 +624,18 @@ MAIS.O51Threshold.threshold_le_baseline: Classical.choice, Quot.sound, propext
 MAIS.O51Threshold.threshold_left_secants: Classical.choice, Quot.sound, propext
 MAIS.O51Threshold.threshold_lt_baseline: Classical.choice, Quot.sound, propext
 MAIS.O51Threshold.threshold_root_iff_mixed_tie: Classical.choice, Quot.sound, propext
+
+Standalone stationary elimination verification with --trust=0
+MAIS.StationaryValues.exists_elimination_polynomial: Classical.choice, Quot.sound, propext
+MAIS.StationaryValues.isAlgebraic_of_differential_eq_zero: Classical.choice, Quot.sound, propext
+MAIS.StationaryValues.stationary_values_have_polynomial: Classical.choice, Quot.sound, propext
+MAIS.StationaryValues.stationary_values_have_polynomial_over_extension: Classical.choice, Quot.sound, propext
+
+Standalone O51 finite values verification with --trust=0
+MAIS.O51FiniteValues.cutoffCandidates_finite: Classical.choice, Quot.sound, propext
+MAIS.O51FiniteValues.cutoff_value_isolating_interval: Classical.choice, Quot.sound, propext
+MAIS.O51FiniteValues.gain_value_isolating_interval: Classical.choice, Quot.sound, propext
+MAIS.O51FiniteValues.paperGainCandidates_finite: Classical.choice, Quot.sound, propext
 
 Standalone O5 checkpoint verification with --trust=0
 MAIS.SelectionAnalyticEndpoint.cubic_tensor_endpoint: Classical.choice, Quot.sound, propext
