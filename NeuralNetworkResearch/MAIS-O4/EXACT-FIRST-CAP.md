@@ -52,3 +52,26 @@ $$
 Thus $0<b(q)<a(q)/2$ for positive small $q$, and the branch does lie on the side where the expression equals the actual row risk. The branch is stationary in the full six-parameter box: the partial derivatives of each kind agree by symmetry, and their sum is zero on the common-parameter restriction. Strong convexity and localization identify it with the global minimizer.
 
 The exact cap value in this regime is therefore $3R(q,a(q),b(q))$. Its expansion is $3q^2/8+7q^3/1024+O(q^4)$, independent through degree three of the unknown coefficient of order $q^2$ in $a$ and order $q^3$ in $b$. The Taylor coefficients and Jacobian were checked by exact symbolic manipulation. The localization, strong convexity and implicit-function steps are classical.
+
+## An explicit sparse interval at the first cap
+
+The equilateral conclusion at $c=1/2$ holds for every $0<q\le10^{-8}$. The unit equilateral trial with zero biases has loss at most $3q^2$. It reconstructs on the empty and singleton supports. On a support of size $k\ge2$, each residual is bounded in magnitude by its own input, giving conditional mean loss at most $k/3\le1$. The probability of at least two active inputs is at most $3q^2$. Every optimizer uses three columns by the first packing jump.
+
+Each own singleton integral of an optimizer is at most $3q/(1-q)^2<4q$. In each of $[1/8,3/8]$ and $[5/8,7/8]$ there is a point with absolute residual at most $4\sqrt q$. Both preactivations are positive there. Subtracting affine residuals at the points, separated by at least $1/4$, gives $|a_i-1|\le32\sqrt q$. One substitution gives $|b_i|\le32\sqrt q$. Both bounds are less than $1/100$. Packing fixes the absolute normalized off-diagonals at $1/2$. A positive off-diagonal would have magnitude at least $99/200$. On the partner singleton, the zero-target row would predict at least $99/400-1/100$ when the active input is at least $1/2$. This event has probability $q(1-q)^2/2$, so its loss would exceed $3q^2$. Thus every off-diagonal is negative.
+
+Fix this signed geometry and the box $|a_i-1|,|b_i|\le1/100$. The own singleton Hessian before its support weight is bounded below by $(3/100)\operatorname{Id}$ in $(a_i,b_i)$. The affine Hessian minus $(1/10)\operatorname{Id}$ has positive principal minors. The clipping correction for negative $b_i$ is $g(a_i)b_i^3$ with $g(a)=(a^{-1}+a^{-2})/3$. On the box, $|g|\le1$, $|g'|\le2$, and $|g''|\le4$. The absolute row sums of its Hessian are bounded by $0.061$, giving the asserted lower bound. The empty support gives a convex term.
+
+For an absent target with one uniform partner the loss is $b_+^3 f(a_i,a_j)$ with $f=2/(3\sqrt{a_i a_j})$. Differentiation on the box gives $\|\nabla f\|\le1$ and $\|D^2 f\|\le2$. The pure bias second derivative is nonnegative, and the remaining Hessian has norm at most $3(1/100)^2+2(1/100)^3<1/1000$. There are six such terms, each of weight at most $q$.
+
+For supports with at least two active inputs, each conditional row loss has Hessian norm bounded by $100$ after integrating its own input if active. For that case the inner loss is $\phi_a(z)$ with shifted intercept $z=b_i-\sum_{j\ne i}\sqrt{a_i a_j}X_j/2$. Its gradient has norm at most $4$ because $|z|\le1.02$ and $|a_i-1|\le0.01$. On the partially clipped chamber its Hessian in $(a,z)$ is
+$$
+2\int_{\xi}^1 (x,1)(x,1)^\top\,dx
+-\frac{2\xi}{a}(\xi,1)(\xi,1)^\top,\qquad \xi=-z/a .
+$$
+The norm is at most $9$. On the unclipped chamber only the integral remains with lower endpoint zero, and the wholly clipped chamber has zero Hessian. The gradient is continuous at the chamber boundaries. The map to $(a_i,z)$ has Jacobian norm at most $3$ and $\|D^2z\|\le4$ by differentiating the square roots on the box. The chain rule gives $9\cdot3^2+4\cdot4<100$. For an absent target, use $z_+^2$ whose gradient is bounded by $3$ on this range and whose second derivative is at most $2$. These bounds are preserved by averaging over the partners. The total weight of these supports is at most $3q^2$ and there are three rows.
+
+The full loss therefore has every segment's second derivative bounded below, per squared unit direction, by
+$$
+\frac{3}{100}q(1-q)^2-\frac{6}{1000}q-900q^2 .
+$$
+This is positive for $0<q\le10^{-8}$. The piecewise bounds imply the segment inequality since the gradients are continuous across the hinges. Strict convexity in the box and symmetry under permutation force equal lengths and biases in the global optimizer. The symmetric profile gives the exact value $q-3A(q)$.

@@ -17,6 +17,19 @@ open scoped BigOperators
 
 namespace MAIS.O4RowEfficiency
 
+/-- The between-component variance of two endpoint atoms and one midpoint
+component, with endpoint weights at least k times the component weight. -/
+theorem endpoint_pair_mixture_lower {a b k : ℝ} (hk : 0 ≤ k)
+    (ha : k ≤ a) (hb : k ≤ b) :
+    k / 2 ≤ (a * b + (a + b) / 4) / (a + b + 1) := by
+  have hden : 0 < a + b + 1 := by linarith
+  have hprod : 0 ≤ (a - k) * (b - k) :=
+    mul_nonneg (sub_nonneg.mpr ha) (sub_nonneg.mpr hb)
+  have hsum : 0 ≤ (2 * k + 1) * ((a - k) + (b - k)) :=
+    mul_nonneg (by linarith) (by linarith)
+  apply (le_div_iff₀ hden).mpr
+  nlinarith only [hprod, hsum]
+
 noncomputable section
 
 variable {ι : Type*} [Fintype ι]
@@ -249,6 +262,7 @@ theorem active_columns_le_below_first_cap {n m : ℕ} (hn : 0 < n)
 end
 
 #print axioms sum_rowEfficiency_le_trace
+#print axioms endpoint_pair_mixture_lower
 #print axioms sum_rowEfficiency_le_rank
 #print axioms quartet_gain_lt
 #print axioms first_cap_lower

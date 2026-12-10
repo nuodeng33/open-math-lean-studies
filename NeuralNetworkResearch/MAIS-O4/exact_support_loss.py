@@ -140,8 +140,42 @@ def check_second_planar_jump_trial():
     assert 224*quadratic-9*denominator > 0
     assert 224*(2*quadratic*cutoff_hi+linear)+18*denominator*(1-cutoff_hi) < 0
 
+    t_lo,t_hi = Q(38268,100000),Q(38269,100000)
+    assert (1-2*t_lo*t_lo)**2 > Q(1,2) > (1-2*t_hi*t_hi)**2
+    assert min(Q(3,8),(1+2*t_lo**2-2*t_hi**3-4*t_hi**4+8*t_lo**6)/3) > Q(93,250)
+    assert (2-Q(5,7))/12 > Q(93,1000)
+
+    def sparse_pair_numerator(q):
+        return 2000*(1+q)*numerator(q)+93*denominator*q*(8-11*q+5*q*q)
+
+    cutoff_hi = Q(191,1000)
+    assert sparse_pair_numerator(Q(190,1000)) > 0 > sparse_pair_numerator(cutoff_hi)
+    cubic = 2000*quadratic+465*denominator
+    square = 2000*(quadratic+linear)-1023*denominator
+    first = 2000*(linear+constant)+744*denominator
+    assert cubic > 0 > square
+    assert 3*cubic*cutoff_hi**2+first < 0
+
+
+def check_second_rational_square():
+    from sympy import interpolate, symbols
+    from verify_four_line_cap import bernstein_lower_bound
+
+    columns = ((Q(43,50),0), (0,Q(103,100)), (-Q(73,100),-Q(73,100)), (Q(61,100),-Q(61,100)))
+    gram = tuple(tuple(x*u+y*v for u,v in columns) for x,y in columns)
+    biases = (-Q(1,25), Q(3,100), Q(3,100), -Q(1,25))
+    assert all(row.count(0) == 1 for row in gram)
+    assert all(2*gram[i][j]**2 == gram[i][i]*gram[j][j]
+               for i in range(4) for j in range(i) if gram[i][j])
+    q, dummy = symbols("q dummy")
+    loss = interpolate([(t,model_loss(gram,biases,t)) for t in (Q(0),Q(1,3),Q(2,3),Q(1))],q)
+    difference = (1+q)*(q/3-q*q/4-loss)+Q(93,2000)*q*q*(8-11*q+5*q*q)
+    intervals = ((Q(9,50),Q(269,1000)),(Q(0),Q(1)))
+    assert bernstein_lower_bound(difference,(q,dummy),intervals) > 0
+
 
 if __name__ == "__main__":
     check_exact_losses()
     check_second_planar_jump_trial()
-    print("exact support losses: pure storage, zero-bias pairs, affine simplexes, and second planar jump trial passed")
+    check_second_rational_square()
+    print("exact support losses and both second-cap jump trials passed")

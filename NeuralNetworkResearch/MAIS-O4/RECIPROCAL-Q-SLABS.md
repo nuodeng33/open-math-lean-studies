@@ -2,7 +2,7 @@
 
 For every
 $$
-q=1-S\ \in\ [6/25,4/5]\ \cup\ [89999/100000,90001/100000],
+q=1-S\ \in\ [19/100,4/5]\ \cup\ [89999/100000,90001/100000],
 $$
 the three-feature frontier at the first planar cap is exactly the optimized [symmetric equilateral value](EQUILATERAL-ALL-SPARSITIES.md):
 $$
@@ -51,6 +51,8 @@ For tied weights, $u_{ij}u_{ji}=1/4$ and $p(u_{ij})+p(u_{ji})=0$. The row inequa
 
 | Activation interval | Accepted rational subintervals |
 | --- | ---: |
+| $[19/100,1/5]$ | 164 |
+| $[1/5,6/25]$ | 460 |
 | $[6/25,13/50]$ | 88 |
 | $[13/50,29/100]$ | 133 |
 | $[29/100,7/20]$ | 157 |
@@ -72,6 +74,8 @@ The adaptive driver splits an activation subinterval if a comparison cannot be c
 Run the following from the repository root with SymPy and Node.js available. The optional worker count controls parallel subinterval checks.
 
 ```text
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.19 0.20 --polynomial-local --width 1/4096 --jobs 4
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.20 0.24 --polynomial-local --width 1/1536 --jobs 3
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.24 0.26 --jobs 4
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.26 0.29 --jobs 2
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.29 0.35 --polynomial-local --width 1/1536 --jobs 4

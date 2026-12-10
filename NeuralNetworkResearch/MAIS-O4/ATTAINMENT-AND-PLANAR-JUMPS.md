@@ -122,3 +122,42 @@ $$
 P_{3,2,1-q}(c_4)>\frac{9}{112}\,q^2(1-q/2).
 $$
 The sum of this lower bound and $v-L_4(q)$ has the sign of $224N(q)+9Dq(2-q)$. The polynomial is decreasing on $[0,157/1000]$ and its signs at $156/1000$ and $157/1000$ are positive and negative, respectively. These are rational comparisons. Therefore the trial beats the left limit for $0<q\le\beta$, including the root by strictness of the three-column bound.
+
+### A sparse-pair estimation bound
+
+The same trial gives a strict second jump for all $0<q\le\gamma$, where $\gamma$ is the root in $(190/1000,191/1000)$ of
+$$
+2000(1+q)N(q)+93Dq(8-11q+5q^2).
+$$
+This interval uses the uncertainty between the singleton and two-active supports when estimating a coordinate from a row score.
+
+Let $X,Y$ be independent sparse-uniform inputs with activation $p\in(0,1)$ and set $s=1-p$. The minimum squared error for estimating $X$ from $X\pm rY$ is at least $p^2(1+3s)g(r)$ for either sign and all $r\ge0$, with $g$ as above. The case $r=0$ is immediate. For $r>0$, let $t$ be the observed score. On the two-active support the conditional interval of $X$ has length $\ell$ and density weight $W=p^2\ell/r$. Its conditional variance contributes $W\ell^2/12$ to the unnormalized error density. An available singleton contributes a point at an endpoint of that interval, with density weight $A=ps$ or $A=ps/r$. In either case $A/W\ge s/p$ since $\ell\le\min(1,r)$. The between-component contribution from these two supports is at least
+$$
+\frac{AW}{A+W}\frac{\ell^2}{4}\ \ge\ W s\frac{\ell^2}{4}.
+$$
+Any other support can only increase the minimum unnormalized error. The zero-support atom has target zero.
+
+For the negative sign a singleton is available over the full interval of two-active scores, except at endpoints of measure zero. For the positive sign there are two singleton endpoints on $0<t<\min(1,r)$. Write $a=A/W$ and $b=B/W$ for their normalized weights. The between-component error there is
+$$
+W\ell^2\frac{ab+(a+b)/4}{a+b+1}.
+$$
+The ratio increases in each weight and at $a=b=s/p$ it equals $s/(2p)\ge s/2$. On the positive-sign tail $\max(1,r)<t<1+r$, neither singleton is available. The integral of $\ell^3$ on that tail equals its integral on $0<t<\min(1,r)$, since the respective lengths are $1+r-t$ and $t$. The double contribution at the two-singleton end thus covers the missing contribution at the other end. In both signs the integrated between-component error is at least $3s$ times the two-active conditional variance. The variance integral from the preceding section is $p^2g(r)$, proving the bound.
+
+Apply the sparse-pair bound at $p=2q/(1+q)$ and weight it by $w=(1-q)(1+q)^2/4$ for each pair of rows. The two-active weight $wp^2$ is $q^2(1-q)$, the weight of that pair's support with the third input absent. The singleton weight $wp(1-p)$ is $q(1-q)^2/2$. Thus the two pair estimates involving any one row use at most its original singleton weight. Their combined empty-support weight is $2w(1-p)^2=(1-q)^3/2$, also within its original weight. Every row can therefore be counted by adding the three weighted pair estimates, with the all-active support still available. On that support, revealing the remaining input as above gives at least half the sum of the two-active conditional variance bounds.
+
+For the three nonzero columns at $c_4$, the sum of $g(r)+g(s)$ over the row pairs is at least $\sum_{i<j}2g(\rho_{ij})$. Here $\rho_{ij}$ is the absolute normalized correlation. If the product of the signed off-diagonals is negative, the [three-feature pair optimization](THREE-FEATURE-HIGH-SPARSITY.md#2-exact-optimization-of-the-pair-coefficient) gives $\sum_{i<j}2g(\rho_{ij})\ge A(c_4)/4>93/1000$, using the envelope $A$ of that note. The last inequality follows by bounding $t_{c_4}$ between $38268/100000$ and $38269/100000$ in the formula for $F$, and comparing with $3/8$. If the product is nonnegative, the normalized Gram determinant forces $\sum_{i<j}\rho_{ij}^2\ge1$. Then $\sum_{i<j}2g(\rho_{ij})\ge(2-c_4)/12>93/1000$.
+
+For $0<q\le27/100$ these estimates imply
+$$
+P_{3,2,1-q}(c_4)>
+\frac{93}{1000}\,q^2\left[(1-q)\frac{4-2q}{1+q}+\frac q2\right].
+$$
+If a column is zero, its loss $v\ge q(1/3-27/400)$ on this interval already exceeds the right side, whose bracket is at most $9/2$. The strict bound for an attained optimum follows in either case. Adding $v-L_4(q)$ and clearing the positive denominator gives the cubic above. Its derivative is negative from zero to $191/1000$ and its endpoint signs at $190/1000$ and $191/1000$ are positive and negative. The trial is therefore strictly better than the left limit up to and including $\gamma$.
+
+### A second rational trial covering activation through $269/1000$
+
+Use the four columns $(43/50,0)$, $(0,103/100)$, $(-73/100,-73/100)$ and $(61/100,-61/100)$, with respective biases $-1/25,3/100,3/100,-1/25$. They have the same four equally spaced projective lines. Let $L'_4(q)$ be their loss. Each row ignores its orthogonal partner, so $L'_4$ has degree at most three. The [exact support verifier](exact_support_loss.py) evaluates it at four rational points and checks that every Bernstein coefficient of
+$$
+(1+q)\bigl(v-L'_4(q)\bigr)+\frac{93}{2000}q^2(8-11q+5q^2)
+$$
+is positive on $[9/50,269/1000]$. The sparse-pair estimation bound therefore puts this trial strictly below the left limit on that whole interval. Its overlap with $(0,\gamma]$ proves a strict second packing jump, and $c^*\ge1/\sqrt2$, for every $m\ge4$ and every $0<q\le269/1000$.

@@ -26,6 +26,7 @@ The current development project keeps imports at the level of proof modules. Lak
 | [`MAIS.O4RowEfficiency.sum_rowEfficiency_le_trace`](MAISO4RowEfficiency.lean) | For real matrices with $P^\top=P$, $P^2=P$ and $GP=G$, the sum of the squared diagonal entries of $G$ divided by their row squared norms is at most $\operatorname{tr}P$. Zero rows have efficiency zero. |
 | [`MAIS.O4RowEfficiency.sum_rowEfficiency_le_rank`](MAISO4RowEfficiency.lean) | The sum of row efficiencies of any finite real square matrix is at most its rank. The proof projects onto the row space and applies the trace bound. |
 | [`MAIS.O4RowEfficiency.quartet_gain_lt`](MAISO4RowEfficiency.lean) | For rank at most two, the ordinary row tangents and one strict strengthened tangent imply the total four-row gain bound used at the second packing cap. |
+| [`MAIS.O4RowEfficiency.endpoint_pair_mixture_lower`](MAISO4RowEfficiency.lean) | In the sparse-pair estimation bound, normalized endpoint weights $a,b\ge k\ge0$ give a between-component variance factor of at least $k/2$. |
 | [`MAIS.O4RowEfficiency.first_cap_lower`](MAISO4RowEfficiency.lean) | An $(n+1)$-by-$(n+1)$ normalized Gram matrix of rank at most $n$ has cap at least $1/n$. |
 | [`MAIS.O4FirstCap.frontier_eq_below_first_cap`](MAISO4FirstCap.lean) | For $m\ge n>0$ and $0\le c<1/n$, the exact tied frontier is $(m-n)v$ under the sparse-uniform product law. |
 | [`MAIS.O4FirstCap.frontier_lt_at_first_cap`](MAISO4FirstCap.lean) | For $m>n\ge2$ and $0\le S<1$, the tied frontier at $1/n$ is strictly below $(m-n)v$. |
@@ -47,6 +48,7 @@ The first-cap result connects the tied encoder and clipping calculation to the a
 | [`MAIS.O6QuadraticSlices.quadraticWindow_volume_le`](MAISO6QuadraticSlices.lean) | For $a\ne0$, the real set $\{x:|ax^2+bx+c|\le\delta\}$ has volume at most $2\sqrt{2\delta/|a|}$ by completing the square and translation invariance. |
 | [`MAIS.O6QuadraticSlices.outerProduct_cross_support`](MAISO6QuadraticSlices.lean) | The cross block of a symmetric outer product with diagonal left and right blocks has at most one nonzero entry. |
 | [`MAIS.O6QuadraticSlices.compression_cross_support`](MAISO6QuadraticSlices.lean) | The linearized block constraints at a singleton phase force the cross block to vanish away from the singleton. |
+| [`MAIS.O6QuadraticSlices.productWindow_slice_volume`](MAISO6QuadraticSlices.lean) | For $x\ne0$, the slice $\{y:|xy+c|\le\delta\}$ has length $2\delta/|x|$ when $\delta\ge0$. |
 
 `lake build MAISO6` and direct `lean --trust=0` checks of both modules passed. The axiom reports list `propext`, `Classical.choice` and `Quot.sound`. The remaining formalization steps for the [high-width proof](../MAIS-O6/HIGH-WIDTH-COUNTEREXAMPLE.md) are product-cube integration and the Gaussian characteristic-function estimate, the regular parameter construction in the existing O6 statement, and the deductions for the local volume exponent. The [upstream O6 problem statement](https://github.com/cslib-community/cslib-frontier/pull/8874) supplies the network and LLC definitions and the theorem for using a certified separation.
 

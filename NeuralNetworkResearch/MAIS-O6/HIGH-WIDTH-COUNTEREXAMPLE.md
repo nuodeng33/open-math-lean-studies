@@ -66,6 +66,8 @@ $$
 $$
 On the dyadic shells of Section 1, sum this estimate up to $L$ of order $R$ and use probability one on higher shells. This gives $|\phi(\xi)|\lesssim (1+\log R)^2/(R\sqrt\delta)$.
 
+The [product-band slice length](../Formal/MAISO6QuadraticSlices.lean) and the two cross-block support lemmas are verified in Lean. The bound after integration over the slices and frequencies uses the classical argument here.
+
 On the unit sphere the directions within distance $z$ of the finitely many $\mathcal L_\alpha$ have surface measure $O(z^{M-p})$ for $0<z<1/2$. For each $\mathcal L_\alpha$, parametrize by the perpendicular coordinate in its $(M-p)$-dimensional ball and a unit direction in $\mathcal L_\alpha$. The surface density is bounded for perpendicular norm below $1/2$. Consequently the angular integral of $\delta^{-N/2}$ is finite for $N/2<M-p$.
 
 Take $N=M$ at $H=M$ and $N=M+1$ at $H>M$. Both satisfy the angular condition when $p\ge3$. The remaining $H-N$ characteristic factors have modulus at most one. For $H>M$ the radial integral of $R^{M-1-N}(1+\log R)^{2N}$ converges. For $H=M$ retain the Gaussian from Section 1. Splitting the integral at $R=1/r$ and rescaling the tail by $r$ bounds the integral by $O((1+\log(1/r))^{2M+1})$. This gives

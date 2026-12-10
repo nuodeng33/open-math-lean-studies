@@ -141,9 +141,34 @@ theorem quadraticWindow_volume_le {a b c δ : ℝ} (ha : a ≠ 0) (hδ : 0 ≤ �
   rw [hset, measure_preimage_add_right]
   exact squareWindow_volume_le h _ (div_nonneg hδ (abs_nonneg a))
 
+/-- Exact length of a slice of a translated product level band. -/
+theorem productWindow_slice_volume {x c δ : ℝ} (hx : x ≠ 0) :
+    volume {y : ℝ | |x * y + c| ≤ δ} = ENNReal.ofReal (2 * δ / |x|) := by
+  have positive {a d : ℝ} (ha : 0 < a) :
+      volume {y : ℝ | |a * y + d| ≤ δ} = ENNReal.ofReal (2 * δ / a) := by
+    have hset : {y : ℝ | |a * y + d| ≤ δ} = Icc ((-δ - d) / a) ((δ - d) / a) := by
+      ext y
+      change |a * y + d| ≤ δ ↔ y ∈ Icc ((-δ - d) / a) ((δ - d) / a)
+      rw [abs_le, mem_Icc, div_le_iff₀ ha, le_div_iff₀ ha]
+      constructor <;> rintro ⟨hlo,hhi⟩ <;> constructor <;> linarith
+    rw [hset, Real.volume_Icc, ← sub_div]
+    congr 2
+    ring
+  rcases lt_or_gt_of_ne hx with hn | hp
+  · have hset : {y : ℝ | |x * y + c| ≤ δ} = {y : ℝ | |(-x) * y + (-c)| ≤ δ} := by
+      ext y
+      have heq : (-x) * y + (-c) = -(x * y + c) := by ring
+      change |x * y + c| ≤ δ ↔ |(-x) * y + (-c)| ≤ δ
+      rw [heq, abs_neg]
+    rw [hset, abs_of_neg hn]
+    exact positive (neg_pos.mpr hn)
+  · rw [abs_of_pos hp]
+    exact positive hp
+
 #print axioms squareWindow_volume_le
 #print axioms quadraticWindow_volume_le
 #print axioms outerProduct_cross_support
 #print axioms compression_cross_support
+#print axioms productWindow_slice_volume
 
 end MAIS.O6QuadraticSlices
