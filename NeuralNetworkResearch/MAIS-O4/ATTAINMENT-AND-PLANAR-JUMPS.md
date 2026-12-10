@@ -24,6 +24,16 @@ $$
 \qquad q\psi(a)>v.
 $$
 
+The exact conditional own-row bound over the full mixture, including at small lengths, is
+$$
+\inf_z\mathbb E[(X-(aX+z)_+)^2]=
+\begin{cases}
+(1-a)^2v,&0\le a\le1,\\
+q(a-1)^2/[3(a+1)^2],&a\ge1 .
+\end{cases}
+$$
+For $0\le a\le1$, the $a$-Lipschitz prediction has variance at most $a^2v$ by the independent-copy variance identity. The reverse triangle inequality for the centered variables gives the lower bound. The affine offset $z=(1-a)u$ attains it. For $a\ge1$ the best nonnegative bias is zero, while the active uniform minimum at $z=-a(a-1)/(a+1)$ also shuts the zero atom. This gives the second case. Conditioning on the other inputs gives this same lower bound for each row of the full model. In particular a sublevel $L\le U<v$ forces every squared length $a_i\ge1-\sqrt{U/v}>0$.
+
 Delete column $i$ and give its output bias $u$. This costs $v$ on row $i$. For each remaining row $j$, condition its old squared error on $X_i=t$; the other input coordinates retain their product law. Pick a minimizer $t_j\in[0,1]$ of this continuous conditional risk, and add $\langle W_j,W_i\rangle t_j$ to its bias. The resulting row risk is at most the original average. The $t_j$ may differ because each output has its own bias. Deletion removes ordered penalty terms, and every surviving pair still obeys its cap. Consequently any column with $a_i\ge K$ can be deleted with strict improvement. Repeat at most $m$ times. All entries of the resulting Gram matrix have absolute value at most $K$. Raising any bias below $-mK$ to that value preserves the zero output. Lowering one above $1+mK$ to that value keeps the prediction at least $1$ while decreasing it. Neither change raises the loss.
 
 The cap constraint is closed, including vanishing columns, since it is given by the squared polynomial pair inequalities. The compact restricted domain is nonempty and its objective continuous. This proves attainment even at $\lambda=0$. For near minimizers there is also a quantitative bound: deleting a single column proves $E_\lambda-\inf E_\lambda\ge q\psi(a_i)-v$ for $a_i\ge1$, with the infimum under the same cap. Thus, for any fixed gap strictly below $q^2/4$, the corresponding sublevel above the infimum has bounded weights. The row-wise deletion step extends the scalar estimate in issue 37 to arbitrary dimensions, caps and penalties.

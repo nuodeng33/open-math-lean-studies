@@ -6,6 +6,8 @@ $$
 $$
 In that dense interval every unconstrained optimizer has no collinear pair. Together with the [high-sparsity critical-cap theorem](HIGH-SPARSITY-CRITICAL-CAP.md), which gives $c^*(3,2,S)=1$ for $S$ sufficiently close to one, this shows that the critical cap depends on sparsity. The exact value in the dense regime is still open here.
 
+For the three-feature first packing cap itself, the [dense first-cap theorem](DENSE-FIRST-CAP.md) gives the exact global equilateral value on a positive-sparsity rectangle. The collinear exclusion below also extends to every pair $(m,n)=(n+1,n)$ with $n\ge2$.
+
 ## 1. Exact reduction at coherence one, at every sparsity
 
 Let $F_2(S)$ be the unrestricted tied one-axis two-feature infimum from [O49](../MAIS-O49/PROOF.md#3-general-mn-and-a-precise-rank-one-reduction). Consider a three-feature model with a nonzero collinear pair. Conditional on the third input, its two paired rows have the same lengths and mutual Gram entry, and the conditioned input adds a constant shift to each bias. Their conditional sum of row losses is therefore at least $F_2(S)$ by the product input law. The other row's loss is nonnegative. Conversely, the one-axis infimum is attained by [compactness](ATTAINMENT-AND-PLANAR-JUMPS.md#1-a-common-compact-search-domain), with two nonzero columns because [the strict one-axis comparison](../MAIS-O49/PROOF.md#2-improve-the-orthogonal-candidate-even-at-arbitrarily-low-positive-sparsity) gives $F_2(S)<v$. Put this optimizer on one hidden axis and a unit singleton with zero bias on the other. Its coherence is one and its loss is exactly $F_2(S)$.
@@ -59,5 +61,15 @@ $$
 The last quantity is positive for $q\ge2999/3000$ by the rational check in the verifier. The same witness has loss below $v$, so it also beats any configuration with a zero column.
 
 By [attainment](ATTAINMENT-AND-PLANAR-JUMPS.md#1-a-common-compact-search-domain), an unconstrained optimum exists. All such optima therefore have three positive lengths and coherence strictly less than one. This proves the claimed strict dense-regime separation in O4(3).
+
+## 4. Extension to every width with one excess feature
+
+Fix $n\ge2$ and $m=n+1$. In a model with a nonzero collinear pair, condition on all other inputs and on both pair inputs being sampled continuously. The other inputs change only the two bias offsets for the pair. Thus the two-input lower bound in §2 applies without change, and the total loss is at least $q^2(1/12-1/10000)$.
+
+Conversely put the three-feature affine equilateral witness from §3 on two hidden axes and place each of the other $n-2$ features on a separate orthogonal axis with unit slope and zero bias. Those singleton rows reconstruct exactly. The total witness risk is precisely $L_\triangle(q)$, which is below both the collinear bound and $v$ for $0<S\le1/3000$. Every optimizer therefore has all $n+1$ columns nonzero and no pair collinear. Attainment and Welch give
+$$
+\frac1n\le c^*(n+1,n,S)<1\qquad (0<S\le1/3000).
+$$
+Together with the [high-sparsity critical-cap theorem](HIGH-SPARSITY-CRITICAL-CAP.md), this proves sparsity dependence for every $m=n+1$.
 
 Run `python -B NeuralNetworkResearch/MAIS-O4/verify_dense_critical_cap.py` from the repository root. It checks the two gain bounds and the rational comparison. A separate Sol review checked the conditioning, gain moments and equilateral comparison, and reran the certificate. The conditional reduction and its consequences use the classical proof above.
