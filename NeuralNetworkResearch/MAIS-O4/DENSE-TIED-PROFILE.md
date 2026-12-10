@@ -258,3 +258,5 @@ $$
 Then $a_{\max}\le(0.69+0.07)/(1-0.07)$ and every $a_i\ge0.64-0.07(a_{\max}+1)>1/2$. Every global minimizer attaining the benchmark in this null-direction band therefore lies in the strict convexity region from Section 6. In particular there is at most one minimizing Gram and bias vector for each such fixed null direction.
 
 For $z=(1,1,1)/\sqrt3$, the equilateral Gram attains the benchmark and has this null direction. It is stationary under all fixed-null variations: permutation symmetry makes the three edge-weight derivatives equal, and the optimized common scale makes their sum zero. Each bias derivative vanishes by Section 1. The equilateral Gram lies in the same strict convexity region, by the bounds above applied to this stationary point, or directly from its certified parameters. It follows that it is the unique global minimizer at this fixed null direction. The comparison over different null directions remains open. [Equilateral parameters and stationarity](DENSE-FIRST-CAP.md)
+
+The [near-balanced comparison](DENSE-NEAR-BALANCED.md) rules out every other null direction in the band $0.31\le z_i^2\le0.36$.
