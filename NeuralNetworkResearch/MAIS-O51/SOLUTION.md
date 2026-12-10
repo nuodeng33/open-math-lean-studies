@@ -15,7 +15,7 @@ L=L_1+I L_2,\quad L_1=\mathbb E[(X-\widehat X)^2],\quad
 L_2=\mathbb E[(Y-\widehat Y)^2],\qquad
 R=2w_1^2w_2^2,\quad E_\lambda=L+\lambda R.
 $$
-This is [MAIS-O51](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O51.md). Call a configuration **pure** when just one weight is nonzero and **mixed** when both are nonzero. A mixed configuration with opposite signs is **balanced** if its two magnitudes agree.
+This is MAIS-O51 [1](#references), based on the unregularized toy model of Elhage et al. [2](#references). Call a configuration **pure** when just one weight is nonzero and **mixed** when both are nonzero. A mixed configuration with opposite signs is **balanced** if its two magnitudes agree.
 
 The mean and variance of a feature are $\mu=q/2$ and $v=q/3-\mu^2$. Let
 $$
@@ -48,6 +48,8 @@ Both gaps are strict. The bounds vary continuously with the parameters, so this 
 ## 2. Variance, attainment, and the signs of the weights
 
 ### 2.1. A conditional variance bound
+
+The conditional variance argument and its unweighted pure-storage bound appear in ChengXinbu's contribution to MAIS-O47 [3](#references).
 
 Let $a=w_1^2$ and condition on $Y$. The output as a function of $X$ is nondecreasing and $a$-Lipschitz. If $a<1$, the residual increases by at least $(1-a)(x-x')$ whenever $x>x'$. The identity $\operatorname{Var}(Z)=\mathbb E[(Z-Z')^2]/2$ for independent copies therefore gives
 $$
@@ -230,7 +232,7 @@ $$
 $$
 The coordinate $z$ must be constant on the component. Otherwise it is transcendental over the algebraically closed coefficient field and can be included in a transcendence basis. In characteristic zero the derivation taking it to one and the other basis elements to zero extends to the algebraic extension, contradicting $dz=0$. There are finitely many irreducible components. The product of their linear factors in $z$ vanishes on the variety, so a power of it lies in the ideal by the Nullstellensatz. Extension of a Gröbner basis to the algebraic closure shows that the elimination ideal in $z$ is also nonzero over the original coefficient field. For an empty variety the ideal contains one.
 
-To evaluate a list, compute a lexicographic Gröbner basis of the specialized equations with $w,t,h,k$ eliminated before $z$. Isolate the common real roots of its nonzero univariate members, then retain a root only if the original equations and their real guards are feasible at that value. For real-algebraic input, exact real algebraic feasibility, for instance by sign-invariant cylindrical algebraic decomposition, performs this last step. It also yields a description of the solution sets used in (9) if they are needed. Over arbitrary real inputs the formulas define the phase sets via ordered-field signs and roots. Specializing first handles degenerate or nonisolated spatial stationary sets. Their stationary values are still finite by the preceding argument.
+To evaluate a list, compute a lexicographic Gröbner basis of the specialized equations with $w,t,h,k$ eliminated before $z$. Isolate the common real roots of its nonzero univariate members, then retain a root only if the original equations and their real guards are feasible at that value. For real-algebraic input, sign-invariant cylindrical algebraic decomposition [4](#references) performs this feasibility test. It also yields a description of the solution sets used in (9) if they are needed. Over arbitrary real inputs the formulas define the phase sets via ordered-field signs and roots. Specializing first handles degenerate or nonisolated spatial stationary sets. Their stationary values are still finite by the preceding argument.
 
 
 ## 5. The disappearance of mixed storage
@@ -371,9 +373,11 @@ $$
 $$
 The cubic has value $1/9$ at $2/3$ and positive derivative throughout the slice. The quadratic trial's positive minimizer therefore beats $v$ at $Sv/2$. The strict improvement persists slightly above that penalty, which proves $\Lambda>\ell$ and hence a positive jump by Sections 5.2–5.3.
 
-## Sources and computational checks
+The two bounds give a certified slice of the phase diagram. At $I=1$ and $2/3\le S<1$, Section 6.3 gives $Sv/2<\Lambda$, and Section 2.1 excludes a mixed tie at $\lambda=v$. Since the transition on this slice is first-order, $\Lambda<v$.
 
-The model and the penalty are from [MAIS-O51](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O51.md), which frames the question using the unregularized toy model of [Elhage et al.](https://transformer-circuits.pub/2022/toy_model/index.html#superposition-as-a-phase-change). The conditional variance approach and an unweighted pure-storage bound were given by ChengXinbu in [the MAIS-O47 discussion](https://github.com/Math-for-AI-Safety/MAIS/issues/37).
+**Figure 1.** [Certified phase bounds for $I=1$, $2/3\le S<1$](certified-phase-slice.pdf). The hatched band contains the first-order transition. Equations (14)–(16) determine its location within that band.
+
+## Reproducibility
 
 The accompanying [geometry checker](verify_global_structure.py) checks the rational witnesses using exact arithmetic and compares the corner moments to polygon quadrature. The [stationary-value checker](verify_stationary_selector.py) verifies the chamber identities, the local threshold calculation and the high-sparsity trial polynomial. The algebraic predicates and completeness proofs above specify the full real-parameter partition. The computations check particular identities and witnesses, and the connected cells of a parameter-space decomposition have not been enumerated.
 
@@ -382,3 +386,10 @@ The accompanying [geometry checker](verify_global_structure.py) checks the ratio
 #### AI assistance
 
 OpenAI Codex assisted with mathematical exploration, drafting, and development of the verification code. The named author is responsible for the manuscript.
+
+## References
+
+1. Math for AI Safety. *MAIS-O51: The regularized phase diagram of the smallest model*. [Problem statement](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O51.md).
+2. N. Elhage et al. *Toy Models of Superposition*. Transformer Circuits Thread, 2022. [arXiv:2209.10652](https://arxiv.org/abs/2209.10652).
+3. ChengXinbu. *MAIS-O47, part (2): An elementary candidate solution via strong regularization*. MAIS issue 37, 2026. [Discussion and proof](https://github.com/Math-for-AI-Safety/MAIS/issues/37).
+4. S. Basu, R. Pollack, and M.-F. Roy. *Algorithms in Real Algebraic Geometry*, second edition. Springer, 2006. [doi:10.1007/3-540-33099-2](https://doi.org/10.1007/3-540-33099-2).

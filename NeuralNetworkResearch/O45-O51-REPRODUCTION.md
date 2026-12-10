@@ -52,4 +52,6 @@ tectonic NeuralNetworkResearch/MAIS-O45/MAIS-O45.tex
 tectonic NeuralNetworkResearch/MAIS-O51/MAIS-O51.tex
 ```
 
+The O51 LaTeX build uses the adjacent [vector phase slice](MAIS-O51/certified-phase-slice.pdf). To regenerate it, run `python -B NeuralNetworkResearch/MAIS-O51/plot_certified_slice.py` with ReportLab installed.
+
 The manuscripts use Minrui Xu's existing byline and ORCID format, with the same two-sentence AI assistance disclosure as the earlier papers. The [MAIS contribution guide](https://github.com/Math-for-AI-Safety/MAIS/blob/main/contributing/solutions.md) asks for a PDF or preprint on the existing issue for each problem. The discussion threads are [O45, issue #62](https://github.com/Math-for-AI-Safety/MAIS/issues/62) and [O51, issue #65](https://github.com/Math-for-AI-Safety/MAIS/issues/65).

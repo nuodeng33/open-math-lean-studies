@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[letterpaper,margin=1.06in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,array,booktabs,microtype}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,graphicx,microtype}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \allowdisplaybreaks[2]
@@ -19,7 +19,7 @@
 We determine the recovery region for the four signed coordinate directions at every finite dictionary width. An adjacent-sector identity reduces the population objective to exact local integrals. A cyclic recurrence and Hall's criterion turn these integrals into a quantifier-free parameter test for every width, including ties between optimal dictionaries. We also give an overcomplete scalar example in which penalized training makes recovery unavoidable, while unpenalized training admits a population-optimal dictionary that fails recovery.
 \end{abstract}
 
-For a dictionary of the four signed coordinate directions, a first-quadrant input can be coded optimally using just the two positive atoms. The same reduction works between consecutive atoms of any dictionary of distinct unit directions. Integrating the resulting two-atom problems gives an exact algebraic description of the recovery region and generates a quantifier-free membership test for each finite width. \href{https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O45.md}{MAIS-O45}
+For a dictionary of the four signed coordinate directions, a first-quadrant input can be coded optimally using just the two positive atoms. The same reduction works between consecutive atoms of any dictionary of distinct unit directions. Integrating the resulting two-atom problems gives an exact algebraic description of the recovery region and generates a quantifier-free membership test for each finite width. See MAIS-O45 \cite{r1} and the ReLU model of Elhage et al.~\cite{r2}.
 
 For the training question, a two-feature network with one hidden coordinate already exhibits transfer. The interference penalty makes the network store one feature at unit scale. Without the penalty, every training optimum stores both features, yet an optimal dictionary can explain its activations using one atom. The interpreter has three available slots in this example.
 
@@ -175,7 +175,7 @@ On \(0<\tau<\sqrt2\), the gain set \(A_d\) has a largest element, by attainment 
 
 \section{2. An overcomplete transfer example}\label{an-overcomplete-transfer-example}
 
-ChengXinbu's \href{https://github.com/Math-for-AI-Safety/MAIS/issues/37}{MAIS-O47 contribution} supplies the variance method behind the strong-penalty comparison, a boundary instance of the projection trial, and the scalar slope formula used below. The \href{https://github.com/nuodeng33/open-math-lean-studies/blob/codex/mais-o45-o51-solutions/NeuralNetworkResearch/MAIS-O4/ATTAINMENT-AND-PLANAR-JUMPS.md}{compact attainment argument} uses the same row-specific averaging when deleting a column. \href{https://github.com/Math-for-AI-Safety/MAIS/issues/20}{MAIS issue \#20} contains a prior antipodal recovery example based on singleton events.
+ChengXinbu's MAIS-O47 contribution \cite{r3} supplies the variance method behind the strong-penalty comparison, a boundary instance of the projection trial, and the scalar slope formula used below. The compact attainment argument \cite{r4} uses the same row-specific averaging when deleting a column. Sneiderman and GPT-5.6 Sol \cite{r5} give a prior antipodal recovery example based on singleton events.
 
 \textbf{Theorem 2 (Transfer).} The parameters
 
@@ -252,7 +252,7 @@ For an unpenalized training optimum with both columns of the same sign, an atom 
 
 \section{3. A polynomial elimination procedure}\label{a-polynomial-elimination-procedure}
 
-Theorem 1 uses elimination over the reals. The following finite sign procedure gives one implementation and specifies how it treats equality cases. Standard real closed field quantifier elimination also applies to the same input formulas. \href{https://link.springer.com/book/10.1007/3-540-33099-2}{Basu, Pollack and Roy, \emph{Algorithms in Real Algebraic Geometry}, Chapter 14}
+Theorem 1 uses elimination over the reals. The following finite sign procedure gives one implementation and specifies how it treats equality cases. Standard real closed field quantifier elimination also applies to the same input formulas. See Basu, Pollack and Roy \cite{r6}, Chapter 14.
 
 It suffices to eliminate \(\exists t\) from a Boolean formula of polynomial sign tests in \((x,t)\), where \(x\) denotes all remaining variables. Process nested quantifiers from the inside out, using \(\forall t\,F=\neg\exists t\,\neg F\). Let \(p_1,\ldots,p_s\) be the polynomials tested. Branch on the signs of their coefficients in \(t\) to fix their degrees and leading signs at \(x\), recording any identically zero polynomials. On each branch let \(P\) be the product of the nonconstant polynomials. If this list is empty, evaluate the original Boolean formula on the constant signs. Otherwise, the sign vector is constant on each open interval complementary to the real roots of \(P\). On the two unbounded ends its signs follow from degree parity and leading signs. Between any consecutive distinct real roots of \(P\), Rolle's theorem gives a root of \(P'\) in the open interval. Thus all attainable sign vectors occur either in the unbounded end tests or at real roots of \(PP'\).
 
@@ -282,4 +282,15 @@ All signature steps can branch by choosing the first available nonzero pivot in 
 
 \paragraph{AI assistance.}
 OpenAI Codex assisted with mathematical exploration, drafting, and development of the verification code. The named author is responsible for the manuscript.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{r1} Math for AI Safety. \emph{MAIS-O45: Does penalizing interference make features recoverable by dictionary learning?} \href{https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O45.md}{Problem statement}.
+\bibitem{r2} N. Elhage et al.~\emph{Toy Models of Superposition}. Transformer Circuits Thread, 2022. \href{https://arxiv.org/abs/2209.10652}{arXiv:2209.10652}.
+\bibitem{r3} ChengXinbu. \emph{MAIS-O47, part (2): An elementary candidate solution via strong regularization}. MAIS issue 37, 2026. \href{https://github.com/Math-for-AI-Safety/MAIS/issues/37}{Discussion and proof}.
+\bibitem{r4} \emph{Attainment at every coherence cap and three planar discontinuities}. MAIS-O4 research note, 2026. \href{https://github.com/nuodeng33/open-math-lean-studies/blob/6d21d7649b243b2c7e7ec5af9966287e373e45fc/NeuralNetworkResearch/MAIS-O4/ATTAINMENT-AND-PLANAR-JUMPS.md\#1-a-common-compact-search-domain}{Compact search domain}.
+\bibitem{r5} R. Sneiderman and GPT-5.6 Sol. \emph{MAIS-O46: Lower coherence, worse recovery}. MAIS issue 20, 2026. \href{https://github.com/Math-for-AI-Safety/MAIS/issues/20}{Candidate proof}.
+\bibitem{r6} S. Basu, R. Pollack, and M.-F. Roy. \emph{Algorithms in Real Algebraic Geometry}, second edition. Springer, 2006. \href{https://doi.org/10.1007/3-540-33099-2}{doi:10.1007/3-540-33099-2}.
+\end{thebibliography}
+
 \end{document}

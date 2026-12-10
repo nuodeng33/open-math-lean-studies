@@ -1,6 +1,6 @@
 # Antipodal dictionary recovery and interference-penalty transfer
 
-For a dictionary of the four signed coordinate directions, a first-quadrant input can be coded optimally using just the two positive atoms. The same reduction works between consecutive atoms of any dictionary of distinct unit directions. Integrating the resulting two-atom problems gives an exact algebraic description of the recovery region and generates a quantifier-free membership test for each finite width. [MAIS-O45](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O45.md)
+For a dictionary of the four signed coordinate directions, a first-quadrant input can be coded optimally using just the two positive atoms. The same reduction works between consecutive atoms of any dictionary of distinct unit directions. Integrating the resulting two-atom problems gives an exact algebraic description of the recovery region and generates a quantifier-free membership test for each finite width. See MAIS-O45 [1](#references) and the ReLU model of Elhage et al. [2](#references).
 
 For the training question, a two-feature network with one hidden coordinate already exhibits transfer. The interference penalty makes the network store one feature at unit scale. Without the penalty, every training optimum stores both features, yet an optimal dictionary can explain its activations using one atom. The interpreter has three available slots in this example.
 
@@ -161,7 +161,7 @@ On $0<\tau<\sqrt2$, the gain set $A_d$ has a largest element, by attainment and 
 
 ## 2. An overcomplete transfer example
 
-ChengXinbu's [MAIS-O47 contribution](https://github.com/Math-for-AI-Safety/MAIS/issues/37) supplies the variance method behind the strong-penalty comparison, a boundary instance of the projection trial, and the scalar slope formula used below. The [compact attainment argument](../MAIS-O4/ATTAINMENT-AND-PLANAR-JUMPS.md) uses the same row-specific averaging when deleting a column. [MAIS issue #20](https://github.com/Math-for-AI-Safety/MAIS/issues/20) contains a prior antipodal recovery example based on singleton events.
+ChengXinbu's MAIS-O47 contribution [3](#references) supplies the variance method behind the strong-penalty comparison, a boundary instance of the projection trial, and the scalar slope formula used below. The compact attainment argument [4](#references) uses the same row-specific averaging when deleting a column. Sneiderman and GPT-5.6 Sol [5](#references) give a prior antipodal recovery example based on singleton events.
 
 **Theorem 2 (Transfer).** The parameters
 
@@ -252,7 +252,7 @@ For an unpenalized training optimum with both columns of the same sign, an atom 
 
 ## 3. A polynomial elimination procedure
 
-Theorem 1 uses elimination over the reals. The following finite sign procedure gives one implementation and specifies how it treats equality cases. Standard real closed field quantifier elimination also applies to the same input formulas. [Basu, Pollack and Roy, *Algorithms in Real Algebraic Geometry*, Chapter 14](https://link.springer.com/book/10.1007/3-540-33099-2)
+Theorem 1 uses elimination over the reals. The following finite sign procedure gives one implementation and specifies how it treats equality cases. Standard real closed field quantifier elimination also applies to the same input formulas. See Basu, Pollack and Roy [6](#references), Chapter 14.
 
 It suffices to eliminate $\exists t$ from a Boolean formula of polynomial sign tests in $(x,t)$, where $x$ denotes all remaining variables. Process nested quantifiers from the inside out, using $\forall t\,F=\neg\exists t\,\neg F$. Let $p_1,\ldots,p_s$ be the polynomials tested. Branch on the signs of their coefficients in $t$ to fix their degrees and leading signs at $x$, recording any identically zero polynomials. On each branch let $P$ be the product of the nonconstant polynomials. If this list is empty, evaluate the original Boolean formula on the constant signs. Otherwise, the sign vector is constant on each open interval complementary to the real roots of $P$. On the two unbounded ends its signs follow from degree parity and leading signs. Between any consecutive distinct real roots of $P$, Rolle's theorem gives a root of $P'$ in the open interval. Thus all attainable sign vectors occur either in the unbounded end tests or at real roots of $PP'$.
 
@@ -287,3 +287,12 @@ All signature steps can branch by choosing the first available nonzero pivot in 
 #### AI assistance
 
 OpenAI Codex assisted with mathematical exploration, drafting, and development of the verification code. The named author is responsible for the manuscript.
+
+## References
+
+1. Math for AI Safety. *MAIS-O45: Does penalizing interference make features recoverable by dictionary learning?* [Problem statement](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O45.md).
+2. N. Elhage et al. *Toy Models of Superposition*. Transformer Circuits Thread, 2022. [arXiv:2209.10652](https://arxiv.org/abs/2209.10652).
+3. ChengXinbu. *MAIS-O47, part (2): An elementary candidate solution via strong regularization*. MAIS issue 37, 2026. [Discussion and proof](https://github.com/Math-for-AI-Safety/MAIS/issues/37).
+4. *Attainment at every coherence cap and three planar discontinuities*. MAIS-O4 research note, 2026. [Compact search domain](https://github.com/nuodeng33/open-math-lean-studies/blob/6d21d7649b243b2c7e7ec5af9966287e373e45fc/NeuralNetworkResearch/MAIS-O4/ATTAINMENT-AND-PLANAR-JUMPS.md#1-a-common-compact-search-domain).
+5. R. Sneiderman and GPT-5.6 Sol. *MAIS-O46: Lower coherence, worse recovery*. MAIS issue 20, 2026. [Candidate proof](https://github.com/Math-for-AI-Safety/MAIS/issues/20).
+6. S. Basu, R. Pollack, and M.-F. Roy. *Algorithms in Real Algebraic Geometry*, second edition. Springer, 2006. [doi:10.1007/3-540-33099-2](https://doi.org/10.1007/3-540-33099-2).
