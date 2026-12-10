@@ -50,10 +50,12 @@ The Lean project pins Lean 4.24.0 and the mathlib revision in its manifest. With
 cd NeuralNetworkResearch/Formal
 lake exe cache get
 lake build
+lake env lean --trust=0 MAISO45Integrals.lean
+lake env lean --trust=0 MAISO51Threshold.lean
 lake env lean --trust=0 O5KernelCheckpoint.lean
 ```
 
-The [integrated replay](O45-O51-INTEGRATION-REPLAY.txt) records the verified source and named axiom sets. The target files print the axioms of the main checked lemmas. The expected list uses only `propext`, `Classical.choice`, and `Quot.sound`. The manuscripts identify the parts established by classical proofs.
+The [integrated replay](O45-O51-INTEGRATION-REPLAY.txt) records the verified source and named axiom sets. The [main research replay](https://github.com/nuodeng33/open-math-lean-studies/blob/47da76f1a7eb10ded8ebd3fed85fc8d053354dd2/NeuralNetworkResearch/audit/INTEGRATION-REPLAY.txt) retains the independent engineering audit. The target files print the axioms of the main checked lemmas. The expected list uses only `propext`, `Classical.choice`, and `Quot.sound`. The manuscripts identify the parts established by classical proofs.
 
 Build each PDF directly from its corresponding LaTeX source with Tectonic:
 
