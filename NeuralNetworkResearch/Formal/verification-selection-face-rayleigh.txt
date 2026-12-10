@@ -1,0 +1,30 @@
+Verified 2026-12-10 21:36:01 +08:00
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Cached dependency revisions match lake-manifest.json.
+Pinned Mathlib revision f897ebcf72cd16f89ab4577d0c826cd14afaafc7.
+Built the missing Mathlib spectral theorem and its missing dependency object files from that cached pinned source.
+
+Working directory E:/mais-neural-research/NeuralNetworkResearch/Formal
+LEAN_PATH contains .lake/build/lib/lean and the dependency build directories under E:/open-math-lab/MatrixFormal/.lake/packages.
+Command: E:/open-math-lab/MatrixFormal/.tools/lean-4.24.0-windows/bin/lean.exe --trust=0 -o .lake/build/lib/lean/MAISSelectionFaceRayleigh.olean MAISSelectionFaceRayleigh.lean
+MAISSelectionFaceRayleigh.lean SHA-256 D6298B814957E043DA3CECE1A742D644628462C4458FDEB467B0744D27FD8A61
+
+'MAIS.SelectionFaceRayleigh.rayleigh_eq_weighted_eigenvalues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionFaceRayleigh.residual_sq_eq_weighted_deviation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MAIS.SelectionFaceRayleigh.halfGap_mul_abs_rayleigh_sub_le_residual_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MAIS.SelectionFaceRayleigh.halfGap_sq_le_residual_sq_of_all_eigenvalues_separated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MAIS.SelectionFaceRayleigh.exists_uniform_rayleigh_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionFaceRayleigh.eventually_hasEigenvalue_of_residual_tendsto_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+Lean exit code 0.
+Emitted MAISSelectionFaceRayleigh.olean (468272 bytes).
+
+Mathlib diagonalization identifies the Rayleigh quotient and the squared residual with the spectral mean and variance on a unit vector. One common positive gap works for a finite family of symmetric operators, including varying face dimensions. In faces without the reference eigenvalue, the near-reference residual has a uniform positive lower bound. A vanishing residual near the reference value therefore eventually selects only faces with that eigenvalue.

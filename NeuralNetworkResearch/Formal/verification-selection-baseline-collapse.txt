@@ -1,0 +1,19 @@
+Verified 2026-12-10 21:33:16 +08:00
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+The cached mathlib revision f897ebcf72cd16f89ab4577d0c826cd14afaafc7 and all dependency revisions matched lake-manifest.json.
+
+Working directory E:/mais-neural-research/NeuralNetworkResearch/Formal
+LEAN_PATH contains .lake/build/lib/lean and the package build directories under E:/open-math-lab/MatrixFormal/.lake/packages.
+Command: E:/open-math-lab/MatrixFormal/.tools/lean-4.24.0-windows/bin/lean.exe --trust=0 -o .lake/build/lib/lean/MAISSelectionBaselineCollapse.olean MAISSelectionBaselineCollapse.lean
+MAISSelectionBaselineCollapse.lean SHA-256 93DEF6A6616EE39271946792E90CCFC5B77FD5EE0A01A273EF87D924C5C81B0A
+
+'MAIS.SelectionBaselineCollapse.tiltedVariance_pos_of_center_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionBaselineCollapse.tableVariance_pos_of_center_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionBaselineCollapse.critical_energy_lt_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionBaselineCollapse.tendsto_zero_of_baseline_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean exit code 0.
+Emitted MAISSelectionBaselineCollapse.olean (263824 bytes).
+Import smoke check with --trust=0: verified strict variance positivity at every finite tilt of the two-entry row (0,1). Lean exit code 0.
+
+At positive decay, every nonzero Clarke-critical point lies strictly below the origin in objective value. On the baseline side, an integral Clarke trajectory whose energy always stays at least that of the origin converges to zero. The trajectory theorem takes the path, its a.e. derivative and Clarke inclusion, its interval FTC, and the baseline bound as hypotheses. It does not assume a parameter limit.

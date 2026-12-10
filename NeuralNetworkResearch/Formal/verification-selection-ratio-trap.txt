@@ -1,0 +1,26 @@
+Verified 2026-12-10 21:25:19 +08:00
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+
+All cached dependency revisions matched lake-manifest.json.
+mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+
+MAISSelectionRatioTrap.lean SHA-256 72D624BD66AE49220F30E901D518EBDFB9DC10EA115F1D93D5189699E119119C
+MAISSelectionSlowTime.lean SHA-256 B341387615091DC197E8124AC69186ECF7D3506E3E48DC3E92239E9CED6BB7BA
+
+Working directory E:/mais-neural-research/NeuralNetworkResearch/Formal
+LEAN_PATH contains this project and the pinned dependency builds in E:/open-math-lab/MatrixFormal/.lake/packages.
+Command: E:/open-math-lab/MatrixFormal/.tools/lean-4.24.0-windows/bin/lean.exe --trust=0 -o .lake/build/lib/lean/MAISSelectionRatioTrap.olean MAISSelectionRatioTrap.lean
+
+'MAIS.SelectionRatioTrap.sub_le_of_stays_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionRatioTrap.le_of_started_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionRatioTrap.le_after_trapping_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionRatioTrap.hasDerivAt_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionRatioTrap.ratioVelocity_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionRatioTrap.ratio_eventually_trapped_of_logDeriv_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MAIS.SelectionRatioTrap.ratio_eventually_trapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean exit code 0
+Emitted MAISSelectionRatioTrap.olean (596992 bytes)
+Import smoke check with --trust=0: applied the explicit-time and eventual-ratio versions to u(t) = 2-t with threshold 1 and rate 1/2, using the denominator s(t) = 1 for the ratio version. Lean exit code 0.

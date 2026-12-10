@@ -1,3 +1,13 @@
+import MAISSelectionAngularVelocity
+import MAISSelectionBaselineCollapse
+import MAISSelectionCriticalLimit
+import MAISSelectionExponentialEnvelope
+import MAISSelectionFaceOperator
+import MAISSelectionFaceRayleigh
+import MAISSelectionNormalizedFlow
+import MAISSelectionRatioTrap
+import MAISSelectionScaleGap
+import MAISSelectionUniformFace
 import MAISSelectionAnalyticEndpoint
 import MAISSelectionAngularLength
 import MAISSelectionEnergy
@@ -38,3 +48,14 @@ This audits the listed components rather than the full trajectory theorem. -/
 #print axioms MAIS.SelectionRadialFlow.hasDerivAt_normSq_normalized
 #print axioms MAIS.SelectionTaylorRemainder.exists_relative_remainder_bound
 #print axioms MAIS.SelectionSlowDissipation.correctedQuotient_deriv_le
+#print axioms MAIS.SelectionAngularVelocity.ae_angular_equation_on_shrinking_tail
+#print axioms MAIS.SelectionBaselineCollapse.tendsto_zero_of_baseline_bound
+#print axioms MAIS.SelectionCriticalLimit.critical_of_cluster_of_integral_velocity
+#print axioms MAIS.SelectionExponentialEnvelope.normSq_exponential_envelope_of_energyGap_limit
+#print axioms MAIS.SelectionFaceOperator.actual_face_velocity
+#print axioms MAIS.SelectionFaceRayleigh.exists_uniform_rayleigh_gap
+#print axioms MAIS.SelectionNormalizedFlow.energyGap_antitone_of_zero_limit
+#print axioms MAIS.SelectionRatioTrap.ratio_eventually_trapped
+#print axioms MAIS.SelectionScaleGap.correlation_tendsto_of_zero_limit
+#print axioms MAIS.SelectionScaleGap.scaleDerivative_bounds
+#print axioms MAIS.SelectionUniformFace.ae_actual_face_equation_on_shrinking_tail

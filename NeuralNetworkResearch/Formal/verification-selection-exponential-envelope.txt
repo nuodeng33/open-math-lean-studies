@@ -1,0 +1,31 @@
+Verified 2026-12-10 21:34:11 +08:00
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+
+All cached dependency revisions matched lake-manifest.json.
+mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+
+MAISSelectionExponentialEnvelope.lean SHA-256 8F93CBE1A0521EA72F7B655DDFFE6ECDFD288F6F808786F23382A54670DAA94B
+MAISSelectionSlowTime.lean SHA-256 B341387615091DC197E8124AC69186ECF7D3506E3E48DC3E92239E9CED6BB7BA
+MAISSelectionNormalizedFlow.lean SHA-256 1F73D205BF4B17F492FEFCEFEBFF0F8FADF10E3F46EF6CC34A10A3D63E76948D
+
+Working directory E:/mais-neural-research/NeuralNetworkResearch/Formal
+LEAN_PATH contains this project and the pinned dependency builds in E:/open-math-lab/MatrixFormal/.lake/packages.
+Command: E:/open-math-lab/MatrixFormal/.tools/lean-4.24.0-windows/bin/lean.exe --trust=0 -o .lake/build/lib/lean/MAISSelectionExponentialEnvelope.olean MAISSelectionExponentialEnvelope.lean
+
+'MAIS.SelectionExponentialEnvelope.antitoneOn_of_ae_hasDerivAt_nonpos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MAIS.SelectionExponentialEnvelope.exponential_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionExponentialEnvelope.exponential_envelope_of_gap_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MAIS.SelectionExponentialEnvelope.locallyLipschitzOn_normSq_of_integral_velocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MAIS.SelectionExponentialEnvelope.normSq_exponential_envelope_of_energyGap_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+Lean exit code 0
+Emitted MAISSelectionExponentialEnvelope.olean (519384 bytes)
+Import smoke check with --trust=0: applied the integrating-factor theorem to exp(-t), and the late positive-gap theorem to s(t) = exp(-4t), gap = 1, slope = 0. Lean exit code 0.

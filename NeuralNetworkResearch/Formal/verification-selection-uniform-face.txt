@@ -1,0 +1,20 @@
+Verified 2026-12-10 21:29:38 +08:00
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+The cached mathlib revision f897ebcf72cd16f89ab4577d0c826cd14afaafc7 and all dependency revisions matched lake-manifest.json.
+
+Working directory E:/mais-neural-research/NeuralNetworkResearch/Formal
+LEAN_PATH contains .lake/build/lib/lean and the package build directories under E:/open-math-lab/MatrixFormal/.lake/packages.
+Command: E:/open-math-lab/MatrixFormal/.tools/lean-4.24.0-windows/bin/lean.exe --trust=0 -o .lake/build/lib/lean/MAISSelectionUniformFace.olean MAISSelectionUniformFace.lean
+MAISSelectionUniformFace.lean SHA-256 DE486FC98E9223915C9165EC673A645AC07DE9D737863A7B49A849A309EA3B5F
+
+'MAIS.SelectionUniformFace.maskPlane_eq_tiedPlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionUniformFace.uniform_velocity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionUniformFace.actual_face_equation_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionUniformFace.ae_actual_face_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionUniformFace.ae_actual_face_equation_on_shrinking_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean exit code 0.
+Emitted MAISSelectionUniformFace.olean (797088 bytes).
+Import smoke check with --trust=0: instantiated the uniform constants and tied-plane identity for singleton width and group. Lean exit code 0.
+
+One local radius and one remainder constant are valid for every pair of active and tied masks. For a differentiable-almost-everywhere path satisfying the Euclidean Clarke inclusion and converging to zero, equation (1) holds almost everywhere on a tail. The error is bounded by K times the Euclidean parameter norm times the supremum norm of the actual centered logit tensor. The theorem takes the Clarke trajectory and its parameter limit as inputs.

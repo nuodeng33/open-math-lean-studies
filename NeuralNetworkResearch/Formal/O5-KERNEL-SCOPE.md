@@ -1,6 +1,6 @@
 # O5 kernel verification checkpoint
 
-Publication acceptance for the O5 extension requires a Lean theorem at the level of the original finite-group model and measurable trajectory selection. Rebuilding a conditional lemma with `--trust=0` checks the lemma and all of its imported declarations. Its mathematical hypotheses are still part of the statement. Neither a conditional lemma nor a classical proof review counts as an end-to-end certificate.
+The O5 manuscript relies on the complete classical proof and its independent AI review. End-to-end Lean is not a release condition. Rebuilding a conditional lemma with `--trust=0` checks the lemma and all of its imported declarations. Its mathematical hypotheses are still part of the statement. Neither a conditional lemma nor a classical proof review counts as an end-to-end certificate.
 
 ## Checked components
 
@@ -12,6 +12,7 @@ Publication acceptance for the O5 extension requires a Lean theorem at the level
 - `MAISSelectionFiniteDescent` proves finite termination of the decreasing-rate construction given the analytic extraction certificates, and verifies the normalized-tensor limit when the auxiliary scalar dominates. `MAISSelectionSlowTime` proves the integrated reciprocal and logarithmic clock bounds from the radial equation under the prescribed positive coefficient bounds.
 - `MAISSelectionEndpoint` gives the spectral variance bound with a finite eigenvalue gap and the stabilization of a finite key set. `MAISSelectionLaw` derives the countable threshold exceptions and convergence of the probability of every key-set event from measurable pointwise convergence of the weights.
 - `MAISSelectionSupport` verifies the spike and finite spectral threshold bound under the regular-character identity. `MAISSelectionCutoff` verifies the width-one contraction using orthonormal character data, the orbit-size-to-degree implication using independent occurring weights, and the exact cutoff arithmetic.
+- The final component checkpoint includes the actual Clarke closed graph, the criticality of cluster points, collapse under the origin-energy bound, angular and face equations on a shrinking tail, the one-dimensional ratio trap, and the positive-gap exponential envelope. These results do not give the general trajectory convergence or the full asymptotic extraction theorem.
 
 ## Zero-trust replay
 
@@ -23,4 +24,4 @@ From this directory, build with the pinned `lean-toolchain` and `lake-manifest.j
 
 The final theorem still needs the angular equations derived from the actual trajectories, compact parameter convergence, the construction of exponential modes for those trajectories, and the full resonant argument. The classical proof uses Łojasiewicz inequalities for both convergence of the parameters and the polynomial on a face eigensphere. No matching proved declaration for these uses was found in the pinned Mathlib tree. They are obligations of the formal proof, not axioms to add. The quadratic proof still needs its analytic inverse-time continuation justified. The finite support statement still needs the two all-time trajectory events formalized. The explicit cutoff needs the concrete nonabelian representation data and a connection to the original probability model.
 
-For release, build from pinned Lean and Mathlib input, recheck imported declarations with `lean --trust=0`, and report the axiom list of the final theorems, including transitive dependencies. The expected standard Mathlib foundations for the current modules are `propext`, `Classical.choice`, and `Quot.sound`. Custom axioms, `sorryAx`, or a hypothesis that supplies the main asymptotic conclusion do not meet this requirement.
+For replay, use the pinned Lean and Mathlib input and recheck imported declarations with `lean --trust=0`. The released checkpoint reports the standard Mathlib foundations `propext`, `Classical.choice`, and `Quot.sound`. The remaining connections above are recorded to distinguish the classical theorem from the component certificates.

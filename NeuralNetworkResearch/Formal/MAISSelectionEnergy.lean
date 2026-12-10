@@ -52,7 +52,8 @@ theorem normSq_nonneg (v : Params I G) : 0 ≤ normSq v := by
   positivity
 
 omit [Group G] in
-private theorem norm_sq_le_normSq (v : Params I G) : ‖v‖ ^ 2 ≤ normSq v := by
+/-- The squared maximum coordinate is bounded by the squared Euclidean norm. -/
+theorem norm_sq_le_normSq (v : Params I G) : ‖v‖ ^ 2 ≤ normSq v := by
   apply (Real.le_sqrt (norm_nonneg _) (normSq_nonneg v)).mp
   have hs := Real.sqrt_nonneg (normSq v)
   have h (w : G → ℝ) (a : G) : (w a) ^ 2 ≤ sqNorm w :=
@@ -328,18 +329,16 @@ theorem integral_energy_on_interval (rate T : ℝ) (x v : ℝ → Params I G)
   change -(∫ t in a..b, normSq (v t)) = objective rate (x b) - objective rate (x a) at hFTC
   linarith
 
-/-- The elementary integral formulation of the velocity gives the Lipschitz
-bound needed in the energy identity. The bound itself follows from the
-Clarke inclusion on the compact range of the trajectory. -/
-theorem integral_energy_of_integral_velocity (rate T : ℝ) (x v : ℝ → Params I G)
+/-- The Clarke inclusion gives a Lipschitz bound on any compact trajectory
+interval when the path increments are integrals of its velocity. -/
+theorem trajectory_lipschitz_of_integral_velocity (rate T : ℝ) (x v : ℝ → Params I G)
     (hx : ContinuousOn x (Ici T))
     (hvel : ∀ᵐ t : ℝ, T < t → HasDerivAt x (v t) t)
     (hflow : ∀ᵐ t : ℝ, T < t → -euclideanCovector (v t) ∈ clarke rate (x t))
-    {a b : ℝ} (ha : T ≤ a) (hab : a ≤ b)
+    {a b : ℝ} (ha : T ≤ a) (_hab : a ≤ b)
     (hFTC : ∀ u z, u ∈ Icc a b → z ∈ Icc a b → u ≤ z →
       (∫ t in u..z, v t) = x z - x u) :
-    IntervalIntegrable (fun t => normSq (v t)) volume a b ∧
-      (∫ t in a..b, normSq (v t)) = objective rate (x a) - objective rate (x b) := by
+    ∃ K : ℝ≥0, LipschitzOnWith K x (Icc a b) := by
   obtain ⟨R, hR⟩ := isCompact_Icc.exists_bound_of_continuousOn
     (hx.mono (show Icc a b ⊆ Ici T from fun _ ht => ha.trans ht.1))
   obtain ⟨C, hC⟩ := bounded_frozenObjective_fderiv (I := I) (G := G) rate R
@@ -370,21 +369,37 @@ theorem integral_energy_of_integral_velocity (rate T : ℝ) (x v : ℝ → Param
       exact ht ⟨hu.1.trans_lt hmem.1, hmem.2.trans hz.2⟩
     have hi := intervalIntegral.norm_integral_le_of_norm_le_const_ae hv
     rwa [hFTC u z hu hz huz, ← dist_eq_norm, ← Real.dist_eq] at hi
-  apply integral_energy_on_interval rate T x v hx hvel hflow ha hab
-  apply LipschitzOnWith.of_dist_le_mul
+  refine ⟨C, LipschitzOnWith.of_dist_le_mul ?_⟩
   intro u hu z hz
   rcases le_total z u with huz | hzu
   · exact seg hz hu huz
   · rw [dist_comm (x u), dist_comm u]
     exact seg hu hz hzu
 
+/-- The elementary integral formulation of the velocity gives the Lipschitz
+bound needed in the energy identity. The bound itself follows from the
+Clarke inclusion on the compact range of the trajectory. -/
+theorem integral_energy_of_integral_velocity (rate T : ℝ) (x v : ℝ → Params I G)
+    (hx : ContinuousOn x (Ici T))
+    (hvel : ∀ᵐ t : ℝ, T < t → HasDerivAt x (v t) t)
+    (hflow : ∀ᵐ t : ℝ, T < t → -euclideanCovector (v t) ∈ clarke rate (x t))
+    {a b : ℝ} (ha : T ≤ a) (hab : a ≤ b)
+    (hFTC : ∀ u z, u ∈ Icc a b → z ∈ Icc a b → u ≤ z →
+      (∫ t in u..z, v t) = x z - x u) :
+    IntervalIntegrable (fun t => normSq (v t)) volume a b ∧
+      (∫ t in a..b, normSq (v t)) = objective rate (x a) - objective rate (x b) := by
+  obtain ⟨_, hLip⟩ := trajectory_lipschitz_of_integral_velocity rate T x v hx hvel hflow ha hab hFTC
+  exact integral_energy_on_interval rate T x v hx hvel hflow ha hab hLip
+
 #print axioms euclideanCovector_apply_self
+#print axioms norm_sq_le_normSq
 #print axioms ae_tangent_of_hasDerivAt
 #print axioms ae_hasDerivAt_objective
 #print axioms ae_hasDerivAt_energy
 #print axioms ae_hasDerivAt_energy_on_tail
 #print axioms lipschitzOnWith_objective_closedBall
 #print axioms integral_energy_on_interval
+#print axioms trajectory_lipschitz_of_integral_velocity
 #print axioms integral_energy_of_integral_velocity
 
 end

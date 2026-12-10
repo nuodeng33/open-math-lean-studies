@@ -1,0 +1,35 @@
+Verified 2026-12-10 21:28:06 +08:00
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Cached dependency revisions match lake-manifest.json.
+Pinned Mathlib revision f897ebcf72cd16f89ab4577d0c826cd14afaafc7.
+
+Working directory E:/mais-neural-research/NeuralNetworkResearch/Formal
+LEAN_PATH contains .lake/build/lib/lean and the dependency build directories under E:/open-math-lab/MatrixFormal/.lake/packages.
+Command: E:/open-math-lab/MatrixFormal/.tools/lean-4.24.0-windows/bin/lean.exe --trust=0 -o .lake/build/lib/lean/MAISSelectionCriticalLimit.olean MAISSelectionCriticalLimit.lean
+MAISSelectionCriticalLimit.lean SHA-256 1A0C3A0D41D6696609C99ADC8D38E0C8993B54B5B5F9227430B9EC55456064BE
+
+'MAIS.SelectionCriticalLimit.mem_closure_strictRegion_maskAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionCriticalLimit.mem_reachable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionCriticalLimit.clarke_eq_convexHull_reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionCriticalLimit.isClosed_clarke_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionCriticalLimit.speed_gap_of_not_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionCriticalLimit.critical_of_tendsto_of_integral_velocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MAIS.SelectionCriticalLimit.objective_antitone_of_integral_velocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MAIS.SelectionCriticalLimit.uniformContinuousOn_of_integral_velocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MAIS.SelectionCriticalLimit.critical_of_cluster_of_integral_velocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MAIS.SelectionCriticalLimit.exists_critical_cluster_of_integral_velocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+Lean exit code 0.
+Emitted MAISSelectionCriticalLimit.olean (1375888 bytes).
+
+Reachable covectors are exactly the frozen objective gradients of attainable strict gate masks. Every parameter cluster point for a nonnegative decay Clarke trajectory in the integral formulation is critical. Positive decay guarantees a compact initial sublevel and the existence of a critical subsequential limit. The statements do not assert convergence of the whole trajectory.
