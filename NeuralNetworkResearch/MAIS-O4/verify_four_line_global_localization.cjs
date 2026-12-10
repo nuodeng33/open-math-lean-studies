@@ -51,14 +51,19 @@ const positive = x => x.map(v => Math.max(0, v));
 const unit = x => x.map(v => Math.min(1, Math.max(0, v)));
 const cube = x => mul(square(x), x);
 const midpoint = x => (x[0] + x[1]) * 0.5;
-const cap = around(0.79828142, 0.79828144);
-const sine = sqrt(sub(one, square(cap)));
-const saturated = mul(cap, sub(three, mul(point(4), square(cap))));
-const lossCeiling = decimal(0.05704616)[1];
 const thresholdMax = decimal(0.46)[1];
 const edges = [[0, 3], [0, 2], [1, 3]];
 
-function geometry(w) {
+function angularBounds(cap) {
+    const sine = sqrt(sub(one, square(cap)));
+    // The saturated endpoint decreases with c throughout this cap range.
+    assert(cap[0] > 0.5 && cap[1] < 1);
+    const endpoint = c => mul(c, sub(three, mul(point(4), square(c))));
+    const saturated = [endpoint(point(cap[1]))[0], endpoint(point(cap[0]))[1]];
+    return {cap, sine, saturated};
+}
+
+function geometry({cap, sine}, w) {
     const r = sqrt(sub(one, square(w)));
     const p = positive(sub(mul(sine, r), mul(cap, w)));
     const dp = sub(zero, add(cap, div(mul(sine, w), r)));
@@ -83,6 +88,30 @@ function biasSign(t, a, ratios) {
     return sub(mul(add(one, t), u), mul(point(a), add(square(u), leakage)));
 }
 
+// Floating-point bisection only proposes threshold bounds. Each proposed
+// rejection or tightened bound is separately checked by the interval sign.
+function approximateBiasSign(t, a, ratios) {
+    let leakage = 0;
+    for (const ratio of ratios) {
+        if (ratio > t) {
+            const active = ratio-t;
+            leakage += active*active/ratio;
+        }
+    }
+    const u = 1-t;
+    return (1+t)*u-a*(u*u+leakage);
+}
+
+function proposeThreshold(a, ratios) {
+    let lo = 0, hi = thresholdMax;
+    for (let step = 0; step < 16; ++step) {
+        const mid = midpoint([lo, hi]);
+        if (approximateBiasSign(mid, a, ratios) < 0) lo = mid;
+        else hi = mid;
+    }
+    return midpoint([lo, hi]);
+}
+
 function profileThresholds(a, weights) {
     const ratios = a.map(() => []);
     for (const [edge, [i, j]] of edges.entries()) {
@@ -93,24 +122,17 @@ function profileThresholds(a, weights) {
     for (const [i, range] of a.entries()) {
         const low = ratios[i].map(r => r[0]);
         const high = ratios[i].map(r => r[1]);
-        const lowerSign = t => biasSign(point(t), range[1], high)[0];
         const upperSign = t => biasSign(point(t), range[0], low)[1];
-        if (upperSign(thresholdMax) < 0) return null;
+        const lowerSign = t => biasSign(point(t), range[1], high)[0];
+        if (approximateBiasSign(thresholdMax, range[0], low) < 0
+            && upperSign(thresholdMax) < 0) return null;
 
-        let lo = 0, hi = thresholdMax;
-        for (let step = 0; step < 12; ++step) {
-            const m = midpoint([lo, hi]);
-            if (upperSign(m) < 0) lo = m;
-            else hi = m;
-        }
-        const min = lo;
-        hi = thresholdMax;
-        for (let step = 0; step < 12; ++step) {
-            const m = midpoint([lo, hi]);
-            if (lowerSign(m) > 0) hi = m;
-            else lo = m;
-        }
-        thresholds.push([min, hi]);
+        const min = proposeThreshold(range[0], low)-0.00001;
+        const max = proposeThreshold(range[1], high)+0.00001;
+        thresholds.push([
+            min > 0 && upperSign(min) < 0 ? min : 0,
+            max < thresholdMax && lowerSign(max) > 0 ? max : thresholdMax,
+        ]);
     }
     return thresholds;
 }
@@ -145,6 +167,33 @@ function risk(a, t, weights) {
     return total;
 }
 
+function leakageRatio(g, b) {
+    const lo = div(point(b[0]), point(g[1]))[0];
+    const hi = g[0] > b[1] ? div(point(b[1]), point(g[0]))[1] : 1;
+    return unit([lo, hi]);
+}
+
+function leakageEntryGradient(g, r) {
+    const factor = r => div(mul(square(sub(one, point(r))), add(two, point(r))), three);
+    return mul(g, [factor(r[1])[0], factor(r[0])[1]]);
+}
+
+function capSlope({cap, sine}, a, t, w, p) {
+    const dpdc = sub(sub(zero, div(mul(cap, sqrt(sub(one, square(w)))), sine)), w);
+    let slope = zero;
+    for (const [i, j] of edges.slice(1)) {
+        const norm = sqrt(mul(a[i], a[j]));
+        const g = positive(mul(p, norm));
+        let edge = zero;
+        for (const k of [i, j]) {
+            const b = positive(mul(a[k], t[k]));
+            if (g[1] > b[0]) edge = add(edge, leakageEntryGradient(g, leakageRatio(g, b)));
+        }
+        slope = add(slope, mul(mul(edge, norm), dpdc));
+    }
+    return slope;
+}
+
 function gradient(a, t, w, p, dp) {
     const b = a.map((ai, i) => positive(mul(ai, t[i])));
     const u = t.map(ti => sub(one, ti));
@@ -160,17 +209,13 @@ function gradient(a, t, w, p, dp) {
         let total = zero;
         for (const k of [i, j]) {
             if (g[1] <= b[k][0]) continue;
-            const lo = div(point(b[k][0]), point(g[1]))[0];
-            const hi = g[0] > 0 ? div(point(b[k][1]), point(g[0]))[1] : 1;
-            const r = unit([lo, hi]);
+            const r = leakageRatio(g, b[k]);
             const active = sub(one, r);
             const minusBias = mul(positive(sub(g, b[k])), active);
             dt[k] = sub(dt[k], minusBias);
             da[k] = sub(da[k], mul(t[k], minusBias));
 
-            const slope = r => div(mul(square(sub(one, point(r))), add(two, point(r))), three);
-            const factor = [slope(r[1])[0], slope(r[0])[1]];
-            total = add(total, mul(g, factor));
+            total = add(total, leakageEntryGradient(g, r));
         }
         for (const k of [i, j]) {
             da[k] = add(da[k], mul(total, div(g, mul(two, a[k]))));
@@ -181,7 +226,8 @@ function gradient(a, t, w, p, dp) {
 }
 
 const excludesZero = x => x[0] > 0 || x[1] < 0;
-function excludesMinimum(a, t, w, p, dp) {
+function excludesMinimum(angular, lossCeiling, reference, a, t, w, p, dp) {
+    const {saturated} = angular;
     if (risk(a, t, [w, p, p])[0] > lossCeiling) return true;
     const [da, dt, dw] = gradient(a, t, w, p, dp);
     if (da.some(excludesZero) || dt.some(excludesZero)) return true;
@@ -192,37 +238,60 @@ function excludesMinimum(a, t, w, p, dp) {
     const ac = a.map(x => point(midpoint(x)));
     const tc = t.map(x => point(midpoint(x)));
     const wc = point(midpoint(w));
-    const [pc] = geometry(wc);
-    let lowerBound = risk(ac, tc, [wc, pc, pc]);
+    let lowerBound;
+    if (reference) {
+        // Compare with a fixed feasible trial at the same cap before
+        // applying the spatial mean-value bound. In the cap direction
+        // only the difference of the two cap derivatives is needed.
+        const [pc] = geometry(reference.angular, wc);
+        const center = sub(risk(ac, tc, [wc, pc, pc]), reference.value);
+        const [pOverCap] = geometry(angular, wc);
+        const derivative = sub(capSlope(angular, ac, tc, wc, pOverCap), reference.slope);
+        lowerBound = add(center, mul(derivative, reference.capOffset));
+    } else {
+        const [pc] = geometry(angular, wc);
+        lowerBound = risk(ac, tc, [wc, pc, pc]);
+    }
     for (let i = 0; i < 4; ++i) {
         lowerBound = add(lowerBound, mul(da[i], sub(a[i], ac[i])));
         lowerBound = add(lowerBound, mul(mul(dt[i], a[i]), sub(t[i], tc[i])));
     }
     lowerBound = add(lowerBound, mul(dw, sub(w, wc)));
-    return lowerBound[0] > lossCeiling;
+    return lowerBound[0] > (reference ? 0 : lossCeiling);
 }
 
-function verify() {
+function localize({angular, lossCeiling, target, angleRange, trial, limit = 2_000_000}) {
+    // The proof of the length and threshold bounds uses a loss below 0.058.
+    assert(lossCeiling < within(0, 0.058)[1]);
     const a = around(0.58, 3.4);
-    const outerA = within(1.338, 1.342);
-    const innerA = within(1.283, 1.287);
-    const outerT = within(0.203, 0.206);
-    const innerT = within(0.158, 0.161);
-    const target = [outerA, innerA, innerA, outerA, outerT, innerT, innerT, outerT];
+    const {cap, saturated, sine} = angular;
+    let reference;
+    if (trial) {
+        const center = point(midpoint(cap));
+        const centerGeometry = angularBounds(center);
+        const [pCenter] = geometry(centerGeometry, trial.w);
+        const [pOverCap] = geometry(angular, trial.w);
+        reference = {
+            angular: centerGeometry,
+            value: risk(trial.a, trial.t, [trial.w, pCenter, pCenter]),
+            slope: capSlope(angular, trial.a, trial.t, trial.w, pOverCap),
+            capOffset: sub(cap, center),
+        };
+    }
     const stack = [[a, a, a, a, [saturated[0], sine[1]]]];
     let visited = 0;
     while (stack.length) {
-        assert(++visited < 2_000_000, "localization did not close");
+        assert(++visited < limit, "localization did not close");
         const box = stack.pop();
         const a = box.slice(0, 4);
         const w = box[4];
-        const [p, dp] = geometry(w);
+        const [p, dp] = geometry(angular, w);
         const t = profileThresholds(a, [w, p, p]);
         if (t === null) continue;
-        if (w[1] <= within(0, 0.3615)[1] && [...a, ...t].every(
+        if (w[0] >= angleRange[0] && w[1] <= angleRange[1] && [...a, ...t].every(
             (x, i) => x[0] >= target[i][0] && x[1] <= target[i][1],
         )) continue;
-        if (excludesMinimum(a, t, w, p, dp)) continue;
+        if (excludesMinimum(angular, lossCeiling, reference, a, t, w, p, dp)) continue;
 
         const widths = box.map(([lo, hi], i) => (hi - lo) * (i === 4 ? 3 : 1));
         const split = widths.indexOf(Math.max(...widths));
@@ -234,7 +303,27 @@ function verify() {
         right[split] = [m, hi];
         stack.push(left, right);
     }
+    return visited;
+}
+
+function verifySwitchLocalization() {
+    const angular = angularBounds(around(0.79828142, 0.79828144));
+    const outerA = within(1.338, 1.342);
+    const innerA = within(1.283, 1.287);
+    const outerT = within(0.203, 0.206);
+    const innerT = within(0.158, 0.161);
+    const visited = localize({
+        angular,
+        lossCeiling: decimal(0.05704616)[1],
+        target: [outerA, innerA, innerA, outerA, outerT, innerT, innerT, outerT],
+        angleRange: within(0, 0.3615),
+    });
     console.log(`four-line global localization: ${visited} boxes checked`);
 }
 
-verify();
+if (require.main === module) verifySwitchLocalization();
+
+module.exports = {
+    angularBounds, geometry, localize, risk,
+    point, decimal, around, within, add, sub, mul, div, square, sqrt,
+};

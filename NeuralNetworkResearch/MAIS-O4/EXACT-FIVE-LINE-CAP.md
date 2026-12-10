@@ -6,7 +6,7 @@ P_{5,2,1-q}(h)=\kappa_5 q+O(q^2),
 \qquad
 \kappa_5=0.07912813537\ldots .
 $$
-The formula identifying $\kappa_5$ uses the unique root of a quartic in $(0,d)$. Left of $h$, at most four nonzero columns are feasible, so the left limit is at least $q/3-q^2/4$. The exact left-hand value is a separate problem.
+The formula identifying $\kappa_5$ uses the unique root of a quartic in $(0,d)$. Left of $h$, at most four nonzero columns are feasible, so the left limit is at least $q/3-q^2/4$. The [interior four-column branch](FOUR-LINE-ENDPOINT.md) gives the exact left-hand value at high sparsity and certifies the leading jump coefficient.
 
 This is scoped to the constrained frontier in [MAIS-O4](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O4.md). The [MAIS-O40 submission in issue #33](https://github.com/Math-for-AI-Safety/MAIS/issues/33) states a stronger unconstrained pentagon classification at high sparsity. It uses a global angular comparison of pair energies. The argument below starts with equality in the projective packing bound, uses a row-wise supporting inequality at that cap, and proves local stability to enlarging the cap. It gives an independent derivation of this part of the constrained value and does not assume the unconstrained classification.
 
