@@ -23,8 +23,8 @@
 
 | 原题 | 本稿对应结果 | 仍待解决 |
 | --- | --- | --- |
-| O48 第 1 问 | 所有瓶颈宽度和 \(0<S<1\) 的阈值都为零 | 确切右极限，以及 \(k=1,\ S\le3/7\) 时是否跳跃 |
-| O48 第 2 问 | 非严格、同损失、函数不同的局部极小，编码器和解码器满秩 | 要求所有输出门均在正概率事件上开启时的情形 |
+| O48 第 1 问 | Lean 验证所有 \(1\le k<m\) 和 \(0<S<1\) 的阈值都为零，正文证明给定范围内严格跳跃 | 确切右极限，以及 \(k=1,\ S\le3/7\) 时是否跳跃 |
+| O48 第 2 问 | Lean 验证隐藏单元关闭的字面见证。正文另给出非严格、同损失、函数不同的局部极小，编码器和解码器均满秩 | 要求所有输出门均在正概率事件上开启时的情形 |
 | O49 精确成本 | 对所有允许参数否定原猜想，证明 \(m=2n\) 的高稀疏精确式 | 一般参数下的全局最优值和高稀疏定理的显式阈值 |
 | O49 恢复比较 | 一维恢复充要条件及指定参数范围内的严格比较 | 高维的精确前沿和逐点比较 |
 
@@ -45,11 +45,15 @@ python verify_static.py
 python MAIS-O49/verify_pair.py
 ~~~
 
-Lean 入口见 [Formal/README.md](../../Formal/README.md)。其中的 MAISClipping.lean 验证了二维混合积分、裁剪与尺度改进，以及 O48 锚点和 O49 绑定反号块的显式损失见证。全文的条件方差下界、网络拼装、右极限、局部极小、高稀疏全局优化和字典恢复论证请按正文复核。
+Lean 构建入口见 [Formal/README.md](../../Formal/README.md)。
+
+- [O48 第 1 问](../../Formal/ALIGNMENT-FRONTIER.md)在原题乘积测度下验证完全对齐的下界与取等、任意正预算的显式改进，以及阈值为零。混合行的二维计算见[倾斜投影模块](../../Formal/TILTED-PAIR.md)。
+- [O48 第 2 问](../../Formal/ALIGNMENT.md)验证 \((m,k,S)=(2,1,1/2)\) 时两个局部极小。两者预测均为常数 \((1/4,1/4)\)，损失均为 \(5/24\)，隐藏单元在整个输入正方形上保持关闭。正文证明更强的满秩、函数不同的局部极小，也给出右极限跳跃的证明。
+- [二维裁剪与堆叠见证](../../Formal/README.md)还验证二维混合积分、尺度改进、O48 锚点和 O49 反号块损失。O49 的一般网络拼装、分块、高稀疏精确解和字典恢复论证见正文。
 
 - O48 详细笔记见[阈值推导](../../MAIS-O48/PROOF.md)和[右极限](../../MAIS-O48/FRONTIER-JUMP.md)。
 - O49 详细笔记见[反例与分块](../../MAIS-O49/PROOF.md)、[一维恢复](../../MAIS-O49/RECOVERY-COMPARISON.md)和[平衡反号对](../../MAIS-O49/BALANCED-PAIR.md)。
 - 原题见 [MAIS O48](https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/open-problems/MAIS-O48.md) 与 [MAIS O49](https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/open-problems/MAIS-O49.md)。
 - 先行裁剪投影见 [ChengXinbu，MAIS #37，第 2.2 节](https://github.com/Math-for-AI-Safety/MAIS/issues/37)。零偏置的二维损失见 [McGrath 附评](https://transformer-circuits.pub/2022/toy_model/index.html#comment-deepmind)。其他架构的相关理论见 [Jermyn 等](https://arxiv.org/abs/2211.09169)与 [Mencattini 等](https://arxiv.org/abs/2605.14694v2)。
 
-稿件由 OpenAI Codex 模型协助推导、核查并撰写。署名及人类复核仍待确认，各项延伸结论的优先权仍待查证。
+OpenAI Codex 模型参与推导、复核、形式化和撰写。本研究草稿为拟登记人徐敏睿（Minrui Xu）准备。个人作者身份、实际贡献及人类数学复核仍待确认，各项延伸结论的优先权仍待查证。

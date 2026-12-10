@@ -13,5 +13,5 @@ python verify.py
 tectonic -X compile group-decay.tex
 ```
 
-The script uses exact arithmetic and Python's standard library. Its output is a finite arithmetic check. Section-by-section proof dependencies and the research disclosure are in [SCOPE.md](SCOPE.md).
+The script uses exact arithmetic and Python's standard library. Its output is a finite arithmetic check. [SCOPE.md](SCOPE.md) lists the proof dependencies, Lean coverage of the normalized cross-entropy objective, and the research disclosure.
 

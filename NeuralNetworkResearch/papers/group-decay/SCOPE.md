@@ -2,7 +2,7 @@
 
 | Manuscript result | Source argument | Reproducer coverage |
 | --- | --- | --- |
-| Theorem 1, variational threshold, minimizers and global collapse | [Threshold derivation](../../MAIS-O52/EXACT-DECAY-THRESHOLD.md), sections 1 and 2 | General argument by convexity, scaling and Clarke radial identity |
+| Theorem 1, variational threshold, minimizers and global collapse | [Threshold derivation](../../MAIS-O52/EXACT-DECAY-THRESHOLD.md), sections 1 and 2 | Lean verifies the static threshold and minimizer statements. The Clarke collapse argument is classical. |
 | Theorem 1, universal bound and all equality cases | [Extremizer proof](../../MAIS-O52/EXTREMIZERS.md) | Enumerates all balanced product rectangles in $S_3$ and checks all four sign-witness phases in $S_3$ and $S_5$ |
 | Proposition 3, odd cyclic lower bound | [Cyclic calculation](../../MAIS-O52/EXACT-DECAY-THRESHOLD.md), section 4 | Replays triangular counts and the squared constant for every odd order from 3 through 101 |
 | Theorem 2, critical $t^{-1/2}$ rate and a trajectory with $\|\theta(t)\|\sim g\sqrt{2/t}$ | [Critical-rate proof](../../MAIS-O52/EXTREMIZERS.md) | Replays both gradients at rational softmax mean signs and checks the squared norm prefactor $(2\sqrt g)^2g/2=2g^2$ |
@@ -17,7 +17,13 @@ The compiled module `MAIS.Decay` checks the following conclusions about the fini
 - `sign_character_values` checks the correlation and squared norm of the sign witness. `index_two_ratio_isGreatest` certifies that the universal bound is attained and is the exact maximal ratio at every positive finite width when the group has an index-two subgroup.
 - `half_sets_cosets` recovers the common index-two subgroup from the half-size product sets. The manuscript derives the half-size equality hypotheses and classifies the neural extremizers.
 
-General compact attainment, the cross-entropy threshold for minimizers, all Clarke flow and rate conclusions, and the spectral events use the manuscript proofs. [Formal scope](../../Formal/DECAY.md) · [Lean source](../../Formal/MAISDecay.lean) · [Successful build and axiom reports](../../Formal/verification-decay.txt)
+The compiled [MAISDecayObjective module](../../Formal/MAISDecayObjective.lean) uses the normalized full-table mean cross-entropy and Euclidean squared weight decay from the manuscript.
+
+- `decayThreshold_isGreatest` shows that the maximum single-neuron correlation-to-squared-norm ratio is attained.
+- `decayObjective_exact_threshold` identifies the exact criterion at every positive finite width. The origin minimizes the objective precisely at or above this threshold. `decayObjective_exact_threshold_unique` verifies strict uniqueness there for positive decay. `decayThreshold_eq_universal_of_index_two` identifies the threshold on groups with an index-two subgroup.
+- `isCompact_decayObjective_sublevel`, `exists_decayObjective_minimizer`, and `decayObjective_subcritical_minimizer` verify compact sublevels and attainment for positive decay, with a nonzero solution below the threshold.
+
+The deduction of half-size sets from equality in the analytic estimates, full classification of the neural extremizers, reduced variational formula, odd cyclic bounds, Clarke flow, critical rate, and spectral events use the manuscript proofs. [Correlation scope](../../Formal/DECAY.md) · [Correlation axiom report](../../Formal/verification-decay.txt) · [Objective scope](../../Formal/DECAY-OBJECTIVE.md) · [Objective axiom report](../../Formal/verification-objective.txt)
 
 ## Relationship to MAIS questions
 
@@ -35,5 +41,5 @@ Bach's variation-norm framework supplies the general dual viewpoint for positive
 
 ## Authorship and evidence
 
-OpenAI Codex prepared the manuscript and finite reproducer from AI-assisted Open Math Lab research notes. Separate AI readings are recorded in the [A5 audit](../../A5-AUDIT.md) and [AI referee report](../../AUDIT-REFEREE.md). The byline names a project research draft. Individual human authorship, human mathematical verification, external peer review and priority remain unestablished. The finite checks concern the identities in the table. The paper-level claims are classical mathematical arguments.
+OpenAI Codex model agents contributed to the derivations, finite replay, Lean formalization, and writing from AI-assisted Open Math Lab research notes. Separate AI readings are recorded in the [A5 audit](../../A5-AUDIT.md) and [AI referee report](../../AUDIT-REFEREE.md). This draft was prepared for Minrui Xu, the intended deposit creator. Individual human authorship, contribution, and mathematical review remain to be confirmed. External peer review and priority remain unestablished.
 
