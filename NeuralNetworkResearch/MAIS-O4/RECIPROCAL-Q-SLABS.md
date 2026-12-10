@@ -2,7 +2,7 @@
 
 For every
 $$
-q=1-S\ \in\ [6/25,29/100]\ \cup\ [49/100,27/50]\ \cup\ [37/50,19/25]\
+q=1-S\ \in\ [6/25,29/100]\ \cup\ [49/100,31/50]\ \cup\ [37/50,19/25]\
 \cup\ [77147/100000,77151/100000]\ \cup\ [89999/100000,90001/100000],
 $$
 the three-feature frontier at the first planar cap is exactly the optimized [symmetric equilateral value](EQUILATERAL-ALL-SPARSITIES.md):
@@ -33,6 +33,8 @@ On a convex local box in $(u,v,B)$ the driver verifies the hinge inequalities an
 
 The upper-chamber check and the optional `--polynomial-local` check in the lower chamber clear the denominators first, multiplying $M$ by the positive factor $(uv)^2(1+4u^2)(1+4v^2)$. The resulting polynomial and its gradient still vanish at the reference. Its Hessian coefficients are combined with interval bounds on $A$ and $\kappa$ before evaluating the polynomial on a box. This preserves cancellations across the two moment terms.
 
+The optional rational `--local-bias-slope` uses the directions $(1,-1,0)$, $(1,1,r)$ and $(0,0,1)$ for input slope $r$ in the cleared Hessian. This invertible change of basis makes a narrow bias direction easier to enclose.
+
 The `--cross-hinge` mode encloses the moving bias on both sides of $1/2$. In the local ratio box it uses a separate polynomial for each sign pair of $B-u$ and $B-v$. The correction terms join with continuous second derivatives because their positive-part powers have exponent at least three. Each interval box certifies every chamber it can intersect. This covers the crossing within the stated activation interval.
 
 For the exterior row cover, the partner variables have atoms at zero or one after reflection, as in the fixed-activation proof. The script excludes vanishing and affine scores separately. It then bisects the ratio and offset box. At each box midpoint in $(u,v,B)$ it first evaluates $M$ at the center activation and subtracts an upper bound on the possible change over $I$. The derivative used for this step is
@@ -54,6 +56,8 @@ For tied weights, $u_{ij}u_{ji}=1/4$ and $p(u_{ij})+p(u_{ji})=0$. The row inequa
 | $[13/50,29/100]$ | 133 |
 | $[49/100,51/100]$ | 11 |
 | $[51/100,27/50]$ | 32 |
+| $[27/50,3/5]$ | 93 |
+| $[3/5,31/50]$ | 62 |
 | $[37/50,19/25]$ | 98 |
 | $[77147/100000,77151/100000]$ | 1 |
 | $[89999/100000,90001/100000]$ | 1 |
@@ -67,6 +71,8 @@ python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.24 
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.26 0.29 --jobs 2
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.49 0.51 --jobs 5
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.51 0.54 --polynomial-local --jobs 3
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.54 0.60 --polynomial-local --width 1/1536 --jobs 4
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.60 0.62 --local-bias-slope 1 --width 1/1536 --jobs 2
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.74 0.76 --polynomial-local --width 1/2048 --jobs 4
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.77147 0.77151 --cross-hinge
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.89999 0.90001 --upper-hinge

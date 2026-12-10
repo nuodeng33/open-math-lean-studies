@@ -143,7 +143,7 @@ def moment_derivatives(H,C,reference):
             for key,model in models.items()}
 
 
-def cleared_hessian(H,C,reference,row_efficiency):
+def cleared_hessian(H,C,reference,row_efficiency,bias_slope):
     h,c = sp.cancel(U*V*H),sp.cancel(U*V*C)
     if row_efficiency:
         denominator=1+U*U+V*V
@@ -155,6 +155,8 @@ def cleared_hessian(H,C,reference,row_efficiency):
         denominator=ud*vd
         potential_numerator=(ud-2)*vd+(vd-2)*ud
         directions=sp.eye(3)
+    if bias_slope is not None:
+        directions=sp.Matrix([[1,1,0],[-1,1,0],[0,sp.Rational(bias_slope),1]])
     # Multiply T H - C² by (UV)² and the potential denominator.
     forms=(denominator*U*V*h,potential_numerator*U*V*h,denominator*c*c)
     matrices=[directions.T*sp.hessian(form,ROW)*directions for form in forms]
@@ -326,12 +328,13 @@ def main():
     chambers.add_argument("--cross-hinge",action="store_true")
     parser.add_argument("--polynomial-local",action="store_true")
     parser.add_argument("--row-efficiency",action="store_true")
+    parser.add_argument("--local-bias-slope",type=Q)
     args=parser.parse_args()
     if not 0<args.lo<args.hi<1 or args.width<=0 or args.jobs<1:
         parser.error("require 0<lo<hi<1, positive width, and at least one worker")
     upper,cross=args.upper_hinge,args.cross_hinge
     row_efficiency=args.row_efficiency
-    polynomials=upper or cross or args.polynomial_local or row_efficiency
+    polynomials=upper or cross or args.polynomial_local or row_efficiency or args.local_bias_slope is not None
     limits=(Q(1,2),Q(1)) if upper else (Q(0),Q(1,2))
     if cross:
         limits=(Q(0),Q(1))
@@ -347,9 +350,10 @@ def main():
     if cross:
         translated={(int(a),int(b),*key):value
                     for a,b in product((False,True),repeat=2)
-                    for key,value in cleared_hessian(*row_moments(a,b),reference,row_efficiency).items()}
+                    for key,value in cleared_hessian(
+                        *row_moments(a,b),reference,row_efficiency,args.local_bias_slope).items()}
     elif polynomials:
-        translated=cleared_hessian(*symmetric_moments[upper],reference,row_efficiency)
+        translated=cleared_hessian(*symmetric_moments[upper],reference,row_efficiency,args.local_bias_slope)
     else:
         translated=moment_derivatives(*symmetric_moments[upper],reference)
     n=ceil((args.hi-args.lo)/args.width)

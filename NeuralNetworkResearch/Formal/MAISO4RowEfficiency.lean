@@ -153,10 +153,106 @@ theorem quartet_gain_lt (G : Matrix (Fin 4) (Fin 4) ℝ) (hrank : G.rank ≤ 2)
   dsimp [δ] at hsum
   linarith
 
+/-- The first packing lower bound from the normalized Gram matrix. -/
+theorem first_cap_lower {n : ℕ} (hn : 0 < n) (G : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)
+    (hrank : G.rank ≤ n) (c : ℝ) (hc : 0 ≤ c) (hdiag : ∀ i, G i i = 1)
+    (hoff : ∀ i j, i ≠ j → |G i j| ≤ c) : (1 : ℝ) / n ≤ c := by
+  have hnR : (0 : ℝ) < n := by exact_mod_cast hn
+  have hD : 0 < 1 + (n : ℝ) * c ^ 2 := by positivity
+  have hp (i : Fin (n + 1)) : 1 / (1 + (n : ℝ) * c ^ 2) ≤ rowEfficiency G i := by
+    have hsum : rowNormSq G i = (∑ j ∈ Finset.univ.erase i, G i j ^ 2) + 1 := by
+      unfold rowNormSq
+      rw [← Finset.sum_erase_add Finset.univ (fun j => G i j ^ 2) (Finset.mem_univ i), hdiag]
+      simp
+    have hpos : 0 < rowNormSq G i := by
+      rw [hsum]
+      linarith [Finset.sum_nonneg (s := Finset.univ.erase i) (fun j _ => sq_nonneg (G i j))]
+    have hbound : rowNormSq G i ≤ 1 + (n : ℝ) * c ^ 2 := by
+      rw [hsum]
+      calc
+        _ ≤ (∑ _j ∈ Finset.univ.erase i, c ^ 2) + 1 := by
+          apply add_le_add_right
+          apply Finset.sum_le_sum
+          intro j hj
+          have hij : i ≠ j := fun h => (Finset.mem_erase.mp hj).1 h.symm
+          simpa [sq_abs] using pow_le_pow_left₀ (abs_nonneg (G i j)) (hoff i j hij) 2
+        _ = _ := by
+          rw [Finset.sum_const, Finset.card_erase_of_mem (Finset.mem_univ i)]
+          simp [nsmul_eq_mul, add_comm]
+    unfold rowEfficiency
+    rw [hdiag, one_pow]
+    exact one_div_le_one_div_of_le hpos hbound
+  have htotal : ((n : ℝ) + 1) / (1 + (n : ℝ) * c ^ 2) ≤ (n : ℝ) := calc
+    _ = ∑ _i : Fin (n + 1), 1 / (1 + (n : ℝ) * c ^ 2) := by
+      simp [nsmul_eq_mul]
+      ring
+    _ ≤ ∑ i, rowEfficiency G i := Finset.sum_le_sum fun i _ => hp i
+    _ ≤ (G.rank : ℝ) := sum_rowEfficiency_le_rank G
+    _ ≤ (n : ℝ) := by exact_mod_cast hrank
+  have hs : (1 : ℝ) ^ 2 ≤ ((n : ℝ) * c) ^ 2 := by
+    nlinarith [(div_le_iff₀ hD).mp htotal]
+  have hnC : (1 : ℝ) ≤ (n : ℝ) * c := by
+    simpa using abs_le_of_sq_le_sq hs (mul_nonneg hnR.le hc)
+  exact (div_le_iff₀ hnR).mpr (by simpa [mul_comm] using hnC)
+
+def columnNormSq {n m : ℕ} (W : Matrix (Fin n) (Fin m) ℝ) (i : Fin m) : ℝ :=
+  ∑ r, W r i ^ 2
+
+/-- A cap on the normalized inner products of `n+1` nonzero columns in dimension `n`. -/
+theorem first_cap_lower_for_columns {n : ℕ} (hn : 0 < n)
+    (W : Matrix (Fin n) (Fin (n + 1)) ℝ) (hne : ∀ i, 0 < columnNormSq W i)
+    (c : ℝ) (hc : 0 ≤ c)
+    (hcap : ∀ i j, i ≠ j → |∑ r, W r i * W r j| ≤
+      c * Real.sqrt (columnNormSq W i) * Real.sqrt (columnNormSq W j)) :
+    (1 : ℝ) / n ≤ c := by
+  let length := fun i => Real.sqrt (columnNormSq W i)
+  let U : Matrix (Fin n) (Fin (n + 1)) ℝ := fun r i => W r i / length i
+  have hlength (i : Fin (n + 1)) : 0 < length i := Real.sqrt_pos.2 (hne i)
+  have hG (i j : Fin (n + 1)) : (U.transpose * U) i j =
+      (∑ r, W r i * W r j) / (length i * length j) := by
+    change (∑ r, (W r i / length i) * (W r j / length j)) = _
+    simp_rw [div_mul_div_comm, div_eq_mul_inv, ← Finset.sum_mul]
+  have hdiag (i : Fin (n + 1)) : (U.transpose * U) i i = 1 := by
+    have hlengthSq : length i ^ 2 = columnNormSq W i := Real.sq_sqrt (hne i).le
+    simp only [hG, ← pow_two, hlengthSq]
+    exact div_self (hne i).ne'
+  have hrank : (U.transpose * U).rank ≤ n :=
+    (Matrix.rank_mul_le_right _ _).trans (by simpa using U.rank_le_card_height)
+  apply first_cap_lower hn (U.transpose * U) hrank c hc hdiag
+  intro i j hij
+  have hden : 0 < length i * length j := mul_pos (hlength i) (hlength j)
+  rw [hG, abs_div, abs_of_pos hden, div_le_iff₀ hden]
+  simpa [length, mul_assoc] using hcap i j hij
+
+/-- A cap below the first threshold permits at most `n` represented features. -/
+theorem active_columns_le_below_first_cap {n m : ℕ} (hn : 0 < n)
+    (W : Matrix (Fin n) (Fin m) ℝ) {c : ℝ} (hc : 0 ≤ c) (hsmall : c < (1 : ℝ) / n)
+    (hcap : ∀ i j, i ≠ j → |∑ r, W r i * W r j| ≤
+      c * Real.sqrt (columnNormSq W i) * Real.sqrt (columnNormSq W j)) :
+    (Finset.univ.filter (fun i => 0 < columnNormSq W i)).card ≤ n := by
+  classical
+  by_contra h
+  let active := Finset.univ.filter (fun i => 0 < columnNormSq W i)
+  have hcard : Fintype.card (Fin (n + 1)) ≤ active.card := by
+    simp only [Fintype.card_fin]
+    change ¬ active.card ≤ n at h
+    omega
+  obtain ⟨f,hf⟩ := Function.Embedding.exists_of_card_le_finset hcard
+  let U : Matrix (Fin n) (Fin (n + 1)) ℝ := fun r i => W r (f i)
+  have hpos (i : Fin (n + 1)) : 0 < columnNormSq U i :=
+    (Finset.mem_filter.mp (hf ⟨i, rfl⟩)).2
+  have hcapU (i j : Fin (n + 1)) (hij : i ≠ j) :
+      |∑ r, U r i * U r j| ≤ c * Real.sqrt (columnNormSq U i) * Real.sqrt (columnNormSq U j) :=
+    hcap (f i) (f j) (fun h => hij (f.injective h))
+  exact (not_le_of_gt hsmall) (first_cap_lower_for_columns hn U hpos c hc hcapU)
+
 end
 
 #print axioms sum_rowEfficiency_le_trace
 #print axioms sum_rowEfficiency_le_rank
 #print axioms quartet_gain_lt
+#print axioms first_cap_lower
+#print axioms first_cap_lower_for_columns
+#print axioms active_columns_le_below_first_cap
 
 end MAIS.O4RowEfficiency

@@ -20,13 +20,19 @@ The current development project keeps imports at the level of proof modules. Lak
 | Lean theorem | Verified claim |
 | --- | --- |
 | [`MAIS.O4FirstCap.simplex_clipping_gain`](MAISO4FirstCap.lean) | For the stated affine simplex predictions and the shared sparse-uniform product law, the exact clipping-box probability gives a strictly positive total clipping gain for every $n\ge2$ and $0\le S<1$. |
+| [`MAIS.O4FirstCap.affine_simplex_loss`](MAISO4FirstCap.lean) | The affine simplex predictions have loss exactly one coordinate variance under the finite product law. |
+| [`MAIS.O4FirstCap.clipped_simplex_loss_lt_variance`](MAISO4FirstCap.lean) | Rectification of the affine simplex predictions gives total loss strictly below one coordinate variance. |
+| [`MAIS.O4SimplexEncoder.exists_simplex_encoder`](MAISO4SimplexEncoder.lean) | Projecting the coordinate basis to the zero-sum hyperplane gives the simplex Gram matrix in width $n$. |
 | [`MAIS.O4RowEfficiency.sum_rowEfficiency_le_trace`](MAISO4RowEfficiency.lean) | For real matrices with $P^\top=P$, $P^2=P$ and $GP=G$, the sum of the squared diagonal entries of $G$ divided by their row squared norms is at most $\operatorname{tr}P$. Zero rows have efficiency zero. |
 | [`MAIS.O4RowEfficiency.sum_rowEfficiency_le_rank`](MAISO4RowEfficiency.lean) | The sum of row efficiencies of any finite real square matrix is at most its rank. The proof projects onto the row space and applies the trace bound. |
 | [`MAIS.O4RowEfficiency.quartet_gain_lt`](MAISO4RowEfficiency.lean) | For rank at most two, the ordinary row tangents and one strict strengthened tangent imply the total four-row gain bound used at the second packing cap. |
+| [`MAIS.O4RowEfficiency.first_cap_lower`](MAISO4RowEfficiency.lean) | An $(n+1)$-by-$(n+1)$ normalized Gram matrix of rank at most $n$ has cap at least $1/n$. |
+| [`MAIS.O4FirstCap.frontier_eq_below_first_cap`](MAISO4FirstCap.lean) | For $m\ge n>0$ and $0\le c<1/n$, the exact tied frontier is $(m-n)v$ under the sparse-uniform product law. |
+| [`MAIS.O4FirstCap.frontier_lt_at_first_cap`](MAISO4FirstCap.lean) | For $m>n\ge2$ and $0\le S<1$, the tied frontier at $1/n$ is strictly below $(m-n)v$. |
 
-Both modules passed a targeted Lake build and direct Lean checks with `--trust=0`. The theorem axiom reports list `propext`, `Classical.choice` and `Quot.sound`.
+The modules passed targeted Lake builds and direct Lean checks with `--trust=0`. The theorem axiom reports list `propext`, `Classical.choice` and `Quot.sound`.
 
-The first-cap theorem still needs the tied simplex encoder construction, its affine baseline expectation, the packing lower bound and the comparison with the constrained infimum. The optimizer comparisons using row gain and the interval certificates are recorded in the [O4 audit](../A4-AUDIT.md).
+The first-cap result connects the tied encoder and clipping calculation to the actual constrained infimum, including the effect of adding zero columns. The optimizer comparisons above the first cap and their interval certificates are recorded in the [O4 audit](../A4-AUDIT.md).
 
 ## O6 quadratic probes and slices
 
