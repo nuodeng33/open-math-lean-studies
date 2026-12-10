@@ -6,12 +6,18 @@ const assert=require("node:assert/strict");
 const {point,around,add,sub,mul,div,square}=require("./verify_four_line_global_localization.cjs");
 const fixture=JSON.parse(require("node:fs").readFileSync(process.argv[2],"utf8"));
 const zero=point(0),one=point(1),two=point(2),q=around(...fixture.activation);
-const gain=around(...fixture.gain),tangent=around(...fixture.tangent);
-const S=sub(one,q),mean=div(q,two),mean2=square(mean),variance=sub(div(q,point(3)),mean2);
-const ordinaryConstant=sub(gain,div(mul(two,tangent),point(3)));
-assert(tangent[0]>variance[1]&&ordinaryConstant[0]>mean2[1]);
+const qc=around(...fixture.midpoint);
+const tangent=around(...fixture.tangent),ordinaryConstant=around(...fixture.constant);
+const midpointTangent=around(...fixture.midpointTangent),midpointConstant=around(...fixture.midpointConstant);
+const tangentDerivative=around(...fixture.tangentDerivative),constantDerivative=around(...fixture.constantDerivative);
+const S=sub(one,q),mean=div(q,two),mean2=square(mean);
+const midpointMean2=square(div(qc,two));
+assert(tangent[0]>0&&ordinaryConstant[0]>0);
 const scale=(x,c)=>mul(x,point(c));
 const maxAbs=x=>Math.max(Math.abs(x[0]),Math.abs(x[1]));
+const qRadius=maxAbs(sub(q,qc));
+const minimumOffRatio=11863283/16777216;
+assert(square(point(minimumOffRatio))[1]<.5);
 const positive=x=>[Math.max(0,x[0]),Math.max(0,x[1])];
 const count=Array.from({length:8},(_,m)=>(m&1)+((m>>1)&1)+((m>>2)&1));
 const vertices=Array.from({length:8},(_,f)=>Array.from({length:8},(_,m)=>m).filter(m=>(m&f)===m));
@@ -21,9 +27,16 @@ const power=(x,n)=>{
     return y;
 };
 const weight=Array.from({length:4},(_,n)=>mul(power(q,n),power(S,3-n)));
+const midpointWeight=Array.from({length:4},(_,n)=>mul(power(qc,n),power(sub(one,qc),3-n)));
+const weightDerivative=Array.from({length:4},(_,n)=>{
+    const active=n?scale(mul(power(q,n-1),power(S,3-n)),n):zero;
+    const inactive=n<3?scale(mul(power(q,n),power(S,2-n)),3-n):zero;
+    return sub(active,inactive);
+});
 
 function moments(a,b,B,strongAtom,weakAtom){
     let H=zero,C=zero;
+    let midpointH=zero,midpointC=zero,Hq=zero,Cq=zero;
     const Hd=[zero,zero,zero],Cd=[zero,zero,zero];
     for(let f=0;f<8;f++){
         const hasX=(f&4)!==0,hasY=(f&1)!==0,hasZ=(f&2)!==0;
@@ -50,11 +63,17 @@ function moments(a,b,B,strongAtom,weakAtom){
             }
         }
         const w=div(weight[d],denom);
-        H=add(H,mul(w,sum));
+        const supportH=positive(div(sum,denom));
+        H=add(H,mul(weight[d],supportH));
+        midpointH=add(midpointH,mul(midpointWeight[d],supportH));
+        Hq=add(Hq,mul(weightDerivative[d],supportH));
         for(let i=0;i<3;i++)Hd[i]=add(Hd[i],mul(w,sub(first[i],mul(inv[i],sum))));
         if(hasX){
             const mixed=sub(first[0],mul(sum,invA)), wHalf=scale(w,.5);
-            C=add(C,mul(wHalf,mixed));
+            const supportC=positive(div(mixed,scale(denom,2)));
+            C=add(C,mul(weight[d],supportC));
+            midpointC=add(midpointC,mul(midpointWeight[d],supportC));
+            Cq=add(Cq,mul(weightDerivative[d],supportC));
             for(let i=0;i<3;i++){
                 let deriv=sub(ownSecond[i],mul(invA,first[i]));
                 if(i===0)deriv=add(deriv,mul(sum,square(invA)));
@@ -62,7 +81,7 @@ function moments(a,b,B,strongAtom,weakAtom){
             }
         }
     }
-    return [positive(H),positive(C),Hd,Cd];
+    return [positive(H),positive(C),Hd,Cd,positive(midpointH),positive(midpointC),Hq,Cq];
 }
 
 function denominator(a,b){return add(one,add(square(a),square(b)));}
@@ -81,7 +100,7 @@ function efficiencyHessian(a,b){
 
 function reject(box,strongAtom,weakAtom,stronger){
     const [a,b,B]=box;
-    if(stronger&&b[1]<scale(a,.70703125)[0])return true;
+    if(stronger&&b[1]<scale(a,minimumOffRatio)[0])return true;
     if(add(a,B)[1]<=0||B[0]>=add(one,b)[1])return true;
     // If only part of the box clips, check an extension of the affine set too.
     const constant=stronger?mean2:ordinaryConstant;
@@ -98,12 +117,17 @@ function reject(box,strongAtom,weakAtom,stronger){
     const center=box.map(span=>point((span[0]+span[1])*.5));
     const radius=box.map((span,i)=>point(maxAbs(sub(span,center[i]))));
     const [ca,cb]=center;
-    const [H,C,Hd,Cd]=moments(...center,strongAtom,weakAtom);
-    const mid=add(constant,mul(tangent,efficiency(ca,cb)));
+    const [H,C,Hd,Cd,midpointH,midpointC,Hq,Cq]=moments(...center,strongAtom,weakAtom);
+    const p=efficiency(ca,cb);
+    const mid=add(constant,mul(tangent,p));
+    const mid0=add(stronger?midpointMean2:midpointConstant,mul(midpointTangent,p));
+    const midq=add(stronger?mean:constantDerivative,mul(tangentDerivative,p));
+    const activationDerivative=sub(add(mul(midq,H),mul(mid,Hq)),scale(mul(C,Cq),2));
     const derivative=efficiencyGradient(ca,cb).map(x=>mul(tangent,x));
     const gradient=derivative.map((x,i)=>sub(add(mul(x,H),mul(mid,Hd[i])),scale(mul(C,Cd[i]),2)));
     const linear=slopes=>slopes.reduce((total,x,i)=>add(total,scale(radius[i],maxAbs(x))),zero);
-    const margin=sub(sub(mul(mid,H),square(C)),linear(gradient));
+    const centerMargin=sub(mul(mid0,midpointH),square(midpointC));
+    const margin=sub(sub(centerMargin,scale(point(qRadius),maxAbs(activationDerivative))),linear(gradient));
     if(margin[0]<=0)return false;
 
     const [aa,bb,ab]=efficiencyHessian(a,b);
@@ -124,7 +148,7 @@ const cases=[
 ];
 for(const {stronger,maxA} of cases){
     for(const [pY,pZ] of [[0,0],[0,1],[1,0],[1,1]]){
-        const pending=[[[around(1/500,1/500)[0],maxA],[0,1],[-maxA,2]]];
+        const pending=[[[around(1/500,1/500)[0],maxA],[0,1],[0,2]]];
         let checked=0;
         while(pending.length){
             const box=pending.pop();

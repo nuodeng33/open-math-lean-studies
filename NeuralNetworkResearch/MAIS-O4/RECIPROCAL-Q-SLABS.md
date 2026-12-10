@@ -2,7 +2,7 @@
 
 For every
 $$
-q=1-S\ \in\ [19/100,90001/100000],
+q=1-S\ \in\ [89/500,19/20],
 $$
 the three-feature frontier at the first planar cap is exactly the optimized [symmetric equilateral value](EQUILATERAL-ALL-SPARSITIES.md):
 $$
@@ -38,6 +38,13 @@ With `--upper-hinge --tilted-local` the slope also changes the convex local doma
 
 The `--cross-hinge` mode encloses the moving bias on both sides of $1/2$. In the local ratio box it uses a separate polynomial for each sign pair of $B-u$ and $B-v$. The correction terms join with continuous second derivatives because their positive-part powers have exponent at least three. Each interval box certifies every chamber it can intersect. This covers the crossing within the stated activation interval.
 
+At low activation the `--extend-own-hinge` mode enlarges the local box while keeping $0<B<\min(u,v)$. Put $D=B-uY-vZ$. When the own input is active, the existing polynomial moment expressions conditional on $D$ are
+$$
+H_1^{\mathrm{pol}}(D)=\frac{(1+D)^3-(D_+)^3}{3},\qquad
+C_1^{\mathrm{pol}}(D)=\frac13+\frac D2-\frac{D^3-(D_+)^3}{6}.
+$$
+They are exact for $D\ge-1$. At $D=-1-s$ with $s>0$, the prediction is zero for every own input in $[0,1]$, while these expressions are $-s^3/3$ and $s^2/2+s^3/6$, respectively. The moments on the inactive own-input support still use the exact lower-chamber formula. Averaging gives $H^{\mathrm{pol}}\le H$ and $C^{\mathrm{pol}}\ge C\ge0$ even across $1+B=u+v$. Both checkers bound $T$ by a strictly positive interval over the local box. Therefore $T H-C^2\ge T H^{\mathrm{pol}}-(C^{\mathrm{pol}})^2$. The cleared polynomial agrees with the true difference near the moving reference, where it and its gradient vanish. Its positive definite Hessian proves the local inequality throughout the box, including where the own input lies entirely below its hinge.
+
 For the exterior row cover, the partner variables have atoms at zero or one after reflection, as in the fixed-activation proof. The script excludes vanishing and affine scores separately. It then bisects the ratio and offset box. At each box midpoint in $(u,v,B)$ it first evaluates $M$ at the center activation and subtracts an upper bound on the possible change over $I$. The derivative used for this step is
 $$
 M_q=\bigl[A'+\kappa'(p(u)+p(v))\bigr]H
@@ -55,6 +62,7 @@ The optional `--nonnegative-offset` starts the exterior comparison at $B=0$. The
 
 | Activation interval | Accepted rational subintervals |
 | --- | ---: |
+| $[89/500,19/100]$ | 50 |
 | $[19/100,1/5]$ | 164 |
 | $[1/5,6/25]$ | 460 |
 | $[6/25,13/50]$ | 88 |
@@ -75,6 +83,8 @@ The optional `--nonnegative-offset` starts the exterior comparison at $B=0$. The
 | $[18169823/20500000,89999/100000]$ | 28 |
 | $[88999/100000,89001/100000]$ | 1 |
 | $[89999/100000,90001/100000]$ | 1 |
+| $[90001/100000,93/100]$ | 97 |
+| $[93/100,19/20]$ | 164 |
 
 The adaptive driver splits an activation subinterval if a comparison cannot be certified with its current enclosures. A cover is accepted only after every subinterval passes, including its endpoints. Floating-point midpoint proposals are enclosed by the directed interval arithmetic before use.
 
@@ -85,6 +95,7 @@ For the cover starting at $4/5$, the `--prefix-end` option preserves the origina
 Run the following from the repository root with SymPy and Node.js available. The optional worker count controls parallel subinterval checks.
 
 ```text
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.178 0.19 --extend-own-hinge --nonnegative-offset --width 1/4096 --jobs 1
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.19 0.20 --polynomial-local --width 1/4096 --jobs 4
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.20 0.24 --polynomial-local --width 1/1536 --jobs 3
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.24 0.26 --jobs 4
@@ -105,4 +116,6 @@ python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.80 
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 18169823/20500000 0.89999 --upper-hinge --nonnegative-offset --local-bias-slope 9/5 --tilted-local --width 1/2048 --jobs 4
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.88999 0.89001 --upper-hinge --nonnegative-offset --local-bias-slope 9/5 --tilted-local
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.89999 0.90001 --upper-hinge
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.90001 0.93 --upper-hinge --nonnegative-offset --local-bias-slope 37/20 --tilted-local --width 1/2048 --jobs 4
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.93 0.95 --upper-hinge --nonnegative-offset --local-bias-slope 19/10 --width 1/2048 --jobs 3
 ```

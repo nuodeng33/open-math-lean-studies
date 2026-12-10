@@ -36,6 +36,26 @@ theorem nonpositive_offset_gain_derivative_nonneg {m₁ m₂ m₃ : ℝ}
     0 ≤ 4 * m₁ * m₃ - 3 * m₂ ^ 2 - m₂ * m₃ := by
   nlinarith only [hcs, mul_nonneg hsecond (sub_nonneg.mpr hordered)]
 
+/-- Beyond the upper endpoint of the uniform own input, the polynomial
+continuations bound the true zero square and cross moments from opposite sides. -/
+theorem inactive_own_input_moment_extensions {d : ℝ} (hd : d ≤ -1) :
+    (1 + d) ^ 3 / 3 ≤ 0 ∧ 0 ≤ 1 / 3 + d / 2 - d ^ 3 / 6 := by
+  constructor
+  · have hprod : (1 + d) ^ 2 * (1 + d) ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos (sq_nonneg _) (by linarith)
+    nlinarith only [hprod]
+  · have hprod : 0 ≤ (1 + d) ^ 2 * (2 - d) :=
+      mul_nonneg (sq_nonneg _) (by linarith)
+    nlinarith only [hprod]
+
+/-- The two moment bounds transfer a polynomial lower bound to the true row gain margin. -/
+theorem gain_margin_ge_of_moment_bounds {T Hpoly H C Cpoly : ℝ}
+    (hT : 0 ≤ T) (hH : Hpoly ≤ H) (hC : 0 ≤ C) (hCpoly : C ≤ Cpoly) :
+    T * Hpoly - Cpoly ^ 2 ≤ T * H - C ^ 2 := by
+  have hsq : 0 ≤ (Cpoly - C) * (Cpoly + C) :=
+    mul_nonneg (sub_nonneg.mpr hCpoly) (by linarith)
+  nlinarith only [hsq, mul_le_mul_of_nonneg_left hH hT]
+
 noncomputable section
 
 variable {ι : Type*} [Fintype ι]
@@ -329,6 +349,8 @@ end
 #print axioms sum_rowEfficiency_le_trace
 #print axioms endpoint_pair_mixture_lower
 #print axioms nonpositive_offset_gain_derivative_nonneg
+#print axioms inactive_own_input_moment_extensions
+#print axioms gain_margin_ge_of_moment_bounds
 #print axioms sum_rowEfficiency_le_rank
 #print axioms quartet_gain_lt
 #print axioms first_cap_lower

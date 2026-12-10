@@ -202,9 +202,15 @@ def center_beta(qc,stationary,limits):
 def nodeset(x):return [float(x.lo),float(x.hi)]
 
 
-def local_boxes(beta,upper_hinge,cross_hinge,polynomial_local,bias_tilt):
-    """Choose a convex box lying in the selected hinge chamber."""
+def local_boxes(beta,upper_hinge,cross_hinge,polynomial_local,bias_tilt,extend_own_hinge=False):
+    """Choose a convex box on which the selected local polynomial applies."""
     half=Q(1,2)
+    if extend_own_hinge:
+        margin=half-beta.hi
+        radius=min(Q(3,250),margin/4)
+        padding=min(3*beta.lo/4,margin/4)
+        ratio=(half-radius,half+radius)
+        return [(ratio,ratio,(beta.lo-padding,beta.hi+padding))]
     if bias_tilt:
         ratio=(half-Q(9,500),half+Q(9,500))
         width=Q(3,250)
@@ -243,10 +249,9 @@ def local_boxes(beta,upper_hinge,cross_hinge,polynomial_local,bias_tilt):
     ]
 
 
-def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hinge,polynomial_local,row_efficiency,nonnegative_offset,bias_tilt):
-    qc=(qlo+qhi)/2
-    rad=(qhi-qlo)/2
-    qi=Interval(qlo,qhi)
+def moving_reference(qi,stationary,models,limits):
+    qc=(qi.lo+qi.hi)/2
+    rad=(qi.hi-qi.lo)/2
     betac=center_beta(qc,stationary,limits)
     bc=(betac.lo+betac.hi)/2
     shifted={side:{name:recenter_ratio(model,(bc,qc)) for name,model in branch.items()}
@@ -254,13 +259,15 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
     rootpolys={side:recenter(poly,(bc,qc)) for side,poly in stationary.items()}
     def root_test(b0):
         return Evaluation((Interval.point(b0-bc),qi-qc)).poly(model_at_bias(rootpolys,b0))
-    bw=rad
-    while True:
-        blo,bhi=betac.lo-bw,betac.hi+bw
-        if not limits[0]<blo<bhi<limits[1]:raise Uncertified("activation slab crosses hinge")
-        if root_test(blo).lo>0>root_test(bhi).hi:break
-        bw*=2
-    bi=Interval(blo,bhi)
+    bi=betac
+    if rad:
+        bw=rad
+        while True:
+            blo,bhi=betac.lo-bw,betac.hi+bw
+            if not limits[0]<blo<bhi<limits[1]:raise Uncertified("activation slab crosses hinge")
+            if root_test(blo).lo>0>root_test(bhi).hi:break
+            bw*=2
+        bi=Interval(blo,bhi)
     def evaluate_bias(bias,activation,keys):
         values={name:[] for name in keys}
         for side,branch in shifted.items():
@@ -280,7 +287,14 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
     A_der=quantities["Aq"]
     K_der=quantities["Kq"]+quantities["Kb"]*beta_derivative
     center=evaluate_bias(betac,Interval.point(qc),("A","K"))
-    Ac,Kc=center["A"],center["K"]
+    return bi,center["A"],center["K"],A_der,K_der
+
+
+def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hinge,
+                polynomial_local,row_efficiency,nonnegative_offset,bias_tilt,extend_own_hinge=False):
+    qc=(qlo+qhi)/2
+    qi=Interval(qlo,qhi)
+    bi,Ac,Kc,A_der,K_der=moving_reference(qi,stationary,models,limits)
     A=Ac+A_der*(qi-qc)
     tangent=Kc+K_der*(qi-qc)
     if row_efficiency:
@@ -299,7 +313,7 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
     min_ratio=Q(0) if row_efficiency else 1/(4*max_ratio)
 
     translated,reference=local_data
-    fixture=local_boxes(bi,upper_hinge,cross_hinge,polynomial_local,bias_tilt)
+    fixture=local_boxes(bi,upper_hinge,cross_hinge,polynomial_local,bias_tilt,extend_own_hinge)
     for (ul,uh),(vl,vh),(bl,bh) in fixture:
         assert ul<Q(1,2)<uh and vl<Q(1,2)<vh
         assert bl<bi.lo<=bi.hi<bh
@@ -312,13 +326,21 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
             shifts=[(bias_tilt-1)*(u+v) for u,v in product(u_delta,v_delta)]
             assert bl+min(shifts)>0 and bh+max(shifts)<1
             continue
-        assert 1-uh-vh+bl>0
+        if not extend_own_hinge:
+            assert 1-uh-vh+bl>0
         if cross_hinge:
             assert 0<bl and bh<ul+vl
         elif upper_hinge:
             assert max(uh,vh)<bl and bh<ul+vl
         else:
             assert 0<bl and bh<min(ul,vl)
+        if extend_own_hinge:
+            def potential(t):
+                return (4*t*t-1)/(4*t*t+1)
+            # The reciprocal potential is increasing at these positive ratios.
+            potential_sum=Interval(potential(ul)+potential(vl),potential(uh)+potential(vh))
+            if (A+tangent*potential_sum).lo<=0:
+                raise Uncertified("own-hinge extension requires a positive row tangent")
     node_fixture={
         "activationRange":nodeset(qi),"target":nodeset(A),"tangent":nodeset(tangent),
         "targetCenter":nodeset(Ac),"tangentCenter":nodeset(Kc),
@@ -329,6 +351,7 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
         "localReference":list(map(float,reference)),
         "polynomialLocal":polynomial_local,
         "crossHinge":cross_hinge,
+        "extendOwnHinge":extend_own_hinge,
         "rowEfficiency":row_efficiency,
         "nonnegativeOffset":nonnegative_offset,
         "localBiasTilt":float(bias_tilt),
@@ -360,6 +383,8 @@ def main():
     chambers=parser.add_mutually_exclusive_group()
     chambers.add_argument("--upper-hinge",action="store_true")
     chambers.add_argument("--cross-hinge",action="store_true")
+    chambers.add_argument("--extend-own-hinge",action="store_true",
+                          help="use the lower-hinge polynomial bound beyond the own-input endpoint")
     parser.add_argument("--polynomial-local",action="store_true")
     parser.add_argument("--row-efficiency",action="store_true")
     parser.add_argument("--nonnegative-offset",action="store_true")
@@ -373,7 +398,10 @@ def main():
         parser.error("--tilted-local requires --upper-hinge and a positive --local-bias-slope")
     bias_tilt=args.local_bias_slope/2 if args.tilted_local else Q(0)
     row_efficiency=args.row_efficiency
-    polynomials=upper or cross or args.polynomial_local or row_efficiency or args.local_bias_slope is not None
+    if args.extend_own_hinge and row_efficiency:
+        parser.error("--extend-own-hinge uses the reciprocal potential")
+    polynomials=(upper or cross or args.polynomial_local or args.extend_own_hinge or
+                 row_efficiency or args.local_bias_slope is not None)
     limits=(Q(1,2),Q(1)) if upper else (Q(0),Q(1,2))
     if cross:
         limits=(Q(0),Q(1))
@@ -414,7 +442,7 @@ def main():
             lo,hi=pending.pop()
             try:
                 verify_slab(lo,hi,stationary,models,limits,local_data,upper,cross,polynomials,
-                            row_efficiency,args.nonnegative_offset,bias_tilt)
+                            row_efficiency,args.nonnegative_offset,bias_tilt,args.extend_own_hinge)
             except Uncertified as error:
                 if hi-lo<=Q(1,2**20):raise
                 midpoint=(lo+hi)/2

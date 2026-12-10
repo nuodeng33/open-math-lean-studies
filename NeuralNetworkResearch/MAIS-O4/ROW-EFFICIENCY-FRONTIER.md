@@ -8,7 +8,7 @@ v & 0\le c<1/2,\\
 q-3A(q) & 1/2\le c\le1.
 \end{cases}
 $$
-Every optimizer on the upper cap interval is the common-length, common-bias equilateral model with negative off-diagonal Gram entries, up to permutation and an orthogonal transformation. Consequently $c^*(3,2,1-q)=1/2$. For five features on the same activation interval, the value is $3v$ below $1/2$ and $2v+q-3A(q)$ for $1/2\le c<1/\sqrt2$, by planar line packing.
+Every optimizer on the upper cap interval is the common-length, common-bias equilateral model with negative off-diagonal Gram entries, up to permutation and an orthogonal transformation. Consequently $c^*(3,2,1-q)=1/2$. For five features on the same activation interval, the value is $3v$ below $1/2$ and $2v+q-3A(q)$ for $1/2\le c<1/\sqrt2$, by planar line packing. The [four-row comparison](SECOND-CAP-ROW-REDUCTION.md) extends the second value across $1/\sqrt2$.
 
 ## Summing the row inequalities
 

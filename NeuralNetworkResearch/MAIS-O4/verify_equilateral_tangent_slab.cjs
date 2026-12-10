@@ -203,6 +203,15 @@ function verifyClearedLocal(){
       data[key]=[...coefficients.values()];
    }
    const stack=fixture.localBoxes.map(box=>box.map(interval=>around(...interval)));
+   if(fixture.extendOwnHinge){
+      // Outside the own-input endpoint the lower polynomial underestimates H
+      // and overestimates C, so a positive tangent preserves the lower bound.
+      assert(!fixture.crossHinge && !rowEfficiency && !biasTilt);
+      for(const [u,v,b] of stack){
+         assert(b[0]>0 && b[1]<Math.min(u[0],v[0]),"partner moments must stay in the lower chamber");
+         assert(add(A,mul(K,potential(u,v)))[0]>0,"own-hinge extension requires a positive row tangent");
+      }
+   }
    let count=0;
    while(stack.length){
       const box=stack.pop();
