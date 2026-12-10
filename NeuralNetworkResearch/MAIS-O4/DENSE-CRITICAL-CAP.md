@@ -8,6 +8,8 @@ In that dense interval every unconstrained optimizer has no collinear pair. Toge
 
 For the three-feature first packing cap itself, the [dense first-cap theorem](DENSE-FIRST-CAP.md) gives the exact global equilateral value on a positive-sparsity rectangle. The collinear exclusion below also extends to every pair $(m,n)=(n+1,n)$ with $n\ge2$.
 
+The [dense tied-profile reduction](DENSE-TIED-PROFILE.md) proves the unique optimal bias at fixed Gram, bounds the clipping depth of every competitive row, and gives the exact equilateral optimum at the fixed symmetric null direction.
+
 ## A stronger bound near zero sparsity
 
 For sufficiently small positive $S$, every unconstrained three-feature optimizer has coherence less than $0.771$, so $c^*(3,2,S)<0.771$. At $S=0$ the certificate bounds the coherence of every model with loss at most the dense equilateral loss. The [dense row comparison](DENSE-SECOND-CAP.md) applies with excess gain threshold $3A-11/12>243740/10^9$, where $A>0.305636802386$ is the certified equilateral row gain. It excludes zero columns, whose loss would be at least $1/12$, and bounds the remaining efficiency triples $p_i=g_{ii}^2/(G^2)_{ii}$ in boxes with total deficiency $D=2-\sum_i p_i<0.000407$. Since the sum of efficiencies is at most the rank, each surviving model has rank two.
