@@ -26,9 +26,9 @@ def front(axis,k):
     return expand(rd(k,3).subs(sub[axis],simultaneous=True)).coeff(e,2)
 sa=solve([front('A','18'),front('A','L6')],(tt,rr))
 assert sa=={tt:5*l+5,rr:l/2-1}
-assert factor(resultant(front('A','15').subs(sa),front('A','17'),l))==45*(5*D-2*U)*(8*D-3*U)
+assert expand(resultant(front('A','15').subs(sa),front('A','17'),l)-45*(5*D-2*U)*(8*D-3*U))==0
 assert simplify(front('A','15').subs(sa).subs(D,2*U/5)-3*U*(l+1))==0
 sk=solve([front('K','17'),front('K','L5')],(tt,rr))
-assert factor(front('K','15').subs(sk))==-4*(3*L**2+50*L*P-30*P**2)
+assert expand(front('K','15').subs(sk)+4*(3*L**2+50*L*P-30*P**2))==0
 assert discriminant(3*L**2+50*L-30,L)==2860
 print('PASS exact secondary fronts and obstruction')
