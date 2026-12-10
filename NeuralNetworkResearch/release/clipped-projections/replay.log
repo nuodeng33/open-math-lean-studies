@@ -1,0 +1,38 @@
+ZIP CRC, manifest, paths, links, and exact allowlist verified.
+$ python verify_static.py
+PASS: O49 mixture integrals and all-S perturbation coefficient
+PASS: O51 local coefficients and exact S=1/2 threshold
+PASS: O48 projection and positive clipping gain
+$ python MAIS-O49/verify_pair.py
+PASS: independent mixture integrals, degree-seven coefficients, root brackets, clipping gain
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+$ lean -o MAISClipping.olean MAISClipping.lean
+'MAIS.clipped_pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.scaled_pair_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.o49_block_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.anchored_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.anchored_row_alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.anchored_alignment_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.o48_near_alignment_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -o MAISTiltedPair.olean MAISTiltedPair.lean
+'MAIS.tilted_affine_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.tilted_first_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.tilted_pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.tilted_row_alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.tilted_pair_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -o MAISAlignment.olean MAISAlignment.lean
+'MAIS.Alignment.constant_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Alignment.o48_part2_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Alignment.o48_part2' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -o MAISAlignmentFrontier.olean MAISAlignmentFrontier.lean
+'MAIS.AlignmentFrontier.admissible_iff_monosemanticity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.AlignmentFrontier.aligned_loss_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.AlignmentFrontier.tilted_trial_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.AlignmentFrontier.frontier_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.AlignmentFrontier.frontier_eq_index_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.AlignmentFrontier.frontier_tilt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.AlignmentFrontier.frontier_tilt_exact_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.AlignmentFrontier.frontier_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.AlignmentFrontier.o48_part1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.AlignmentFrontier.impurityThreshold_zero_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ tectonic -X compile clipped-projections.tex (built an independent PDF from the extracted source)

@@ -1,0 +1,39 @@
+Verified 2026-12-10 17:15:14 +08:00
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+mathlib git revision f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+MAISDecayObjective.lean SHA-256 8ABB39F3543A21D066C94FAC93D35A42A400C70E9DE14F1CD04278716BDF7820
+MAISDecay.lean SHA-256 746352042D8B73972A1B9C127C61E53239CA8BF59ACE4FC4AC1602832879DC0A
+
+Working directory NeuralNetworkResearch/Formal
+LEAN_PATH points to the local build directory and cached pinned mathlib/Lake dependencies
+Command: lean -o .lake/build/lib/lean/MAISDecayObjective.olean MAISDecayObjective.lean
+
+'MAIS.Decay.crossEntropy_eq_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.log_card_sub_correlation_le_networkCrossEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.log_card_sub_correlation_lt_networkCrossEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.networkLogits_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.networkSqNorm_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.decayObjective_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.decayObjective_zero_lt_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.hasDerivAt_logitScaleObjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.decayObjective_improves_at_small_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.decayObjective_zero_minimum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.decayObjective_zero_minimum_iff_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.decayObjective_zero_lt_of_universal_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.decayObjective_index_two_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.crossEntropy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.isCompact_decayObjective_sublevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.exists_decayObjective_minimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.exists_nonzero_decayObjective_minimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.networkCorrelation_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.exists_greatest_networkRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.decayThreshold_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.decayObjective_exact_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.decayObjective_exact_threshold_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.decayObjective_subcritical_minimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.decayThreshold_le_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.decayThreshold_eq_universal_of_index_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.decayThreshold_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean exit code 0
+Emitted MAISDecayObjective.olean (1221104 bytes)

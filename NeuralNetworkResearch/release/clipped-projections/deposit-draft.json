@@ -1,0 +1,59 @@
+{
+  "status": "local deposit draft for author verification",
+  "reserved_doi": {
+    "identifier": "10.5281/zenodo.25040600",
+    "status": "reserved for draft only"
+  },
+  "resource_type": "publication-preprint",
+  "title": "Clipped projections in bottleneck ReLU reconstruction",
+  "language": "eng",
+  "version": "1.0-rc1",
+  "intended_creators": [
+    {
+      "name": "Minrui Xu",
+      "orcid": "https://orcid.org/0009-0004-9123-7093"
+    }
+  ],
+  "keywords": [
+    "ReLU autoencoders",
+    "superposition",
+    "neuron-feature alignment",
+    "column sparsity",
+    "dictionary recovery",
+    "MAIS-O48",
+    "MAIS-O49"
+  ],
+  "abstract": "For independent sparse-uniform features, any positive relaxation of perfect encoder-row alignment improves untied ReLU reconstruction. The frontier jumps at perfect alignment when the bottleneck width is at least two, and also with one hidden neuron at sparsity above 3/7. We construct distinct equal-loss local minima of full encoder and decoder rank. In the tied model with column sparsity one, both proposed calibration losses are strictly suboptimal for every allowed parameter triple. We solve the balanced opposite pair, prove its global optimality in stacks at sufficiently high sparsity when the feature count is twice the bottleneck width, and compare recovery-constrained frontiers in one dimension.",
+  "license": {
+    "id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "status": "proposed deposit license"
+  },
+  "related_records": [
+    "https://github.com/nuodeng33/open-math-lean-studies/tree/c4f0c020f4929f4126fd69e16c2dbf97fcec6b5c/NeuralNetworkResearch",
+    "https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/agendas/A4/MAIS-A4.tex",
+    "https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/open-problems/MAIS-O48.md",
+    "https://github.com/Math-for-AI-Safety/MAIS/issues/58",
+    "https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/open-problems/MAIS-O49.md",
+    "https://github.com/Math-for-AI-Safety/MAIS/issues/60"
+  ],
+  "research_commit": "c4f0c020f4929f4126fd69e16c2dbf97fcec6b5c",
+  "ai_and_human_contribution_disclosure": "OpenAI Codex model agents assisted with derivation, proof and source checks, exact arithmetic, Lean formalization, drafting, and revision. The intended deposit creator's mathematical contribution and authorship remain to be confirmed. Human verification, external peer review, and priority remain unestablished.",
+  "attachments": {
+    "clipped-projections.pdf": {
+      "sha256": "596c83241de29e81f176e21c301b8468704b941c2e551d14846b397d96a45e7f",
+      "md5": "4d33d6cbeb845b6cd3d74e66b67b2a03",
+      "bytes": 116436
+    },
+    "clipped-projections.tex": {
+      "sha256": "96770b1463dc37721fd433e68a1c2b7ccac60fe52ba2baddd7682e4c73c35015",
+      "md5": "9b27c2d59cb7a8814479ee04166a4dcb",
+      "bytes": 30337
+    },
+    "clipped-projections-reproduction.zip": {
+      "sha256": "a9080f37087805657e05827b4375d0da7eeb3aff5adf7670a6d1ed1b2abd4a2b",
+      "md5": "2b232af9a45bd7aafd626216791725e8",
+      "bytes": 305348
+    }
+  }
+}

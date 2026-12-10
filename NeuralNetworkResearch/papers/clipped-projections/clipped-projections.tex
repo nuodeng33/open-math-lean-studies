@@ -1,0 +1,290 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.06in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Clipped projections in bottleneck ReLU reconstruction},
+pdfauthor={Research draft prepared for Minrui Xu},pdfsubject={AI-assisted candidate manuscript}}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\clip}[1]{[#1]_+}
+
+\title{\bfseries Clipped projections in bottleneck ReLU reconstruction}
+\author{Research draft prepared for Minrui Xu}
+\date{10 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study squared reconstruction error for independent features that are zero with probability \(S\) and otherwise uniform on \([0,1]\). For an untied two-layer ReLU autoencoder with \(1\le k<m\), every positive relaxation of perfect row alignment improves the optimal loss, for every \(0<S<1\). The loss frontier has a strict right jump at perfect alignment if \(k\ge2\), and also if \(k=1\) and \(S>3/7\). We exhibit equal-loss local minima of full encoder and decoder rank with alignment \(1\) and \(1/2\). In a tied model with at most one nonzero entry per encoder column, we show that both calibration losses in MAIS Problem~5.9 are strictly suboptimal for every allowed dimension and sparsity. We also give a one-axis dictionary-recovery comparison and, when \(m=2n\), an exact solution for all sufficiently large \(S\). The proofs rely on clipping affine projections, recovering differences from nearly aligned rows, and localizing high-sparsity optima to opposite-sign pairs.
+\end{abstract}
+
+\section{Setting and relation to prior work}
+
+Throughout, \(q=1-S\) and every feature has law \(S\delta_0+q\,\mathrm{Unif}[0,1]\), independently. We assume \(0<S<1\). Its mean and variance are
+\[
+  \mu=q/2,\qquad v=q/3-q^2/4=q(1+3S)/12.
+\]
+The notation \(\clip{z}=\max(z,0)\) applies coordinatewise to vectors. We use unnormalized expected squared Euclidean error.
+
+The two models below are from the pinned MAIS agenda \cite{a4,o48,o49}. The first constrains how pure each \emph{row} is in an untied encoder with a hidden ReLU. The second constrains each \emph{column} of a tied encoder and has a linear bottleneck. The untied right-limit construction uses the freedom to choose the decoder independently of the encoder.
+
+Clipping a centered affine projection is already present in ChengXinbu's public contribution on MAIS-O47 \cite{cheng}. That contribution gives an explicit tied rank-one Gram projector at \(S=0\) and integrates the clipping gain on a triangle. We credit that prior construction. Here we use gains on an atom or on singleton events at \(0<S<1\), with consequences for the alignment frontier and the column-sparse calibration formula. Elhage et al.\ introduced the underlying tied toy model and discussed candidate phases \cite{elhage}. McGrath's appended analysis treats the one-axis, two-feature loss surface with biases omitted \cite{mcgrath}. Our rescaling computation uses that same zero-bias slice, and our exact high-sparsity regime allows arbitrary biases. Jermyn, Schiefer, and Hubinger study the selection of monosemantic and polysemantic local minima in an architecture with projected inputs and linear unbiased outputs \cite{jermyn}. The rate--distortion theory of Mencattini, Montagna, and Locatello instead concerns sparse autoencoders with a linear decoder \cite{mencattini}.
+
+\begin{lemma}[Clipping an affine projection]\label{lem:clip}
+Let \(R=(X,Y)^\mathsf T\) have independent feature coordinates and \(\Pi\) be a rank-one orthogonal projector on \(\R^2\). The affine predictor \(Z=\mu\one+\Pi(R-\mu\one)\) has loss \(v\). Applying the output ReLU decreases loss by
+\[
+  \E\sum_{i=1}^2 \mathbf 1_{\{Z_i<0\}}(Z_i^2-2R_iZ_i).
+\]
+\end{lemma}
+\begin{proof}
+The affine residual is \((I-\Pi)(R-\mu\one)\). Its second moment is
+\(v\,\tr((I-\Pi)^2)=v\). At a negative prediction \(z\) and a nonnegative target \(x\), clipping changes the squared error from \((x-z)^2\) to \(x^2\). The difference is \(z^2-2xz\ge0\).
+\end{proof}
+
+\section{The untied alignment frontier}
+
+Consider \(g_\theta(x)=\clip{V\clip{Wx+\beta}+c}\), where \(W\in\R^{k\times m}\), \(V\in\R^{m\times k}\), and \(1\le k<m\). For a nonzero row \(w\) its alignment is \(\max_i w_i^2/\|w\|_2^2\). Write \(M(\theta)\) for the minimum over nonzero rows, with value \(1\) if all rows vanish. Let \(P'(\delta)\) be the infimum of the loss subject to \(M(\theta)\ge1-\delta\), and let \(\delta^*\) be the infimum of budgets at which \(P'(\delta)<P'(0)\).
+
+\begin{theorem}[Zero impurity threshold]\label{thm:threshold}
+For all \(1\le k<m\) and \(0<S<1\), \(P'(0)=(m-k)v\) and \(\delta^*=0\).
+More precisely, for \(0<e<1\) and \(\delta_e=e^2/(1+e^2)\),
+\[
+ P'(\delta_e)\le (m-k)v-\frac{S^2\mu^2e^2(1-e)^2}{(1+e^2)^2}.
+\]
+\end{theorem}
+\begin{proof}
+Fully aligned rows read at most \(k\) distinct coordinates. Each unseen coordinate is independent of the hidden representation and costs at least \(v\) by the conditional mean characterization of squared error. Reading \(k\) coordinates exactly and predicting the remaining means attains \((m-k)v\).
+
+For a selected pair \(R=(X,Y)^\mathsf T\), let \(a=(1,e)^\mathsf T\) and use the hidden row \(a^\mathsf T\) with zero bias. The hidden output equals \(a^\mathsf T R\) since \(R\ge0\). Define \(\Pi=aa^\mathsf T/(a^\mathsf T a)\). The decoder column \(a/(1+e^2)\) and bias \(\mu\one-\Pi(\mu\one)\) realize the preactivation in Lemma~\ref{lem:clip}. At \(X=Y=0\), the first preactivation is \(-\mu e(1-e)/(1+e^2)\). The event has probability \(S^2\), so the square of this negative value, weighted by \(S^2\), is a lower bound on the improvement. The other \(k-1\) rows read distinct remaining coordinates exactly, and the \(m-k-1\) unused features receive their means. The mixed row has alignment \(1/(1+e^2)\), and every pure row has alignment \(1\). Given any positive budget, take \(e\) sufficiently small that \(\delta_e\) fits it.
+\end{proof}
+
+\begin{theorem}[Right limit at perfect alignment]\label{thm:jump}
+If \(2\le k<m\) and \(r=\min(k-1,m-k)\), then
+\[
+ P'(0+)\le (m-k)v-rqS^4/6 < P'(0).
+\]
+For \(k=1\) and \(m\ge2\),
+\[
+ P'(0+)\le (m-2)v+\min\{v,q^2/3\},
+\]
+which implies a strict jump for \(S>3/7\).
+\end{theorem}
+\begin{proof}
+As the feasible sets grow with \(\delta\), \(P'\) is nonincreasing and its right limit exists. For \(k\ge2\), choose an anchor coordinate \(X\), \(r\) disjoint pairs \((Y_j,Z_j)\), and \(k-1-r\) additional pure coordinates. The count is \(k+r\le m\). One hidden row reads \(X\). For each pair, use a row with preactivation
+\[
+ H_j=X+e(Y_j-Z_j)+e,\qquad 0<e<1 .
+\]
+This is nonnegative throughout the input cube and its row alignment is \(1/(1+2e^2)\). The decoder computes \(D_j=(H_j-X-e)/e\) and outputs
+\(\clip{\mu+D_j/2}\) and \(\clip{\mu-D_j/2}\). These preactivations are the projection through \((\mu,\mu)\) onto direction \((1,-1)\). When \(Y_j=0\) and \(Z_j>q=2\mu\), clipping the first prediction saves \((Z_j-q)^2/4\). Its expected gain on this event is
+\[
+  Sq\int_q^1(z-q)^2/4\,dz=qS^4/12.
+\]
+Exchanging \(Y_j,Z_j\) gives the same contribution for the second output. The pure coordinates and the anchor are exact, and \(m-k-r\) untouched features receive their means. The bound is independent of \(e\), which can be made arbitrarily small at each positive budget. These decoders have weights of order \(e^{-1}\).
+
+For \(k=1\), use \(H=X-eY+e\) with \(0<e<1\). It is nonnegative on the cube and has alignment \(1/(1+e^2)\). Set the two outputs to
+\[
+ \clip{H-e}=\clip{X-eY},
+ \qquad \clip{1-H/e}=\clip{Y-X/e}.
+\]
+The first converges uniformly to \(X\). The second equals \(Y\) at \(X=0\) and tends to zero for \(X>0\). Bounded convergence gives pair loss \(q\,\E Y^2=q^2/3\) in the limit. Predict the remaining means and compare with the fully aligned baseline. The condition \(q^2/3<v\) is equivalent to \(S>3/7\).
+\end{proof}
+
+\begin{proposition}[Equal-loss local minima]\label{prop:min}
+For \(m=3,k=2\) and every \(0<S<1\) there are two unconstrained local minima of loss \(q/3\) with alignments \(1\) and \(1/2\). Both linear weight matrices have rank two at both minima, and their reconstruction maps are distinct.
+\end{proposition}
+\begin{proof}
+The following table specifies the hidden preactivations and decoder preactivations. In both cases \(h\) is the componentwise ReLU of the hidden preactivation.
+\[
+\begin{array}{c|c|c}
+ & Wx+\beta & Vh+c\\ \hline
+ A & (1+x_1,\;1+x_2) & (h_1-1,\;h_2-1,\;-1)\\
+ B & (1+x_2+x_3,\;1+x_3) & (-1,\;h_1-h_2,\;h_2-1)
+\end{array}
+\]
+The hidden gates are strictly active, and the resulting maps are \((x_1,x_2,0)\) and \((0,x_2,x_3)\). Each has loss \(\E X^2=q/3\). Their expected squared distance is \(2q/3\), and direct inspection gives the ranks and alignments. At either point the preactivation \(-1\) remains negative on the entire input cube in a parameter neighborhood by compactness and continuity. The inactive output therefore costs \(q/3\) throughout that neighborhood. All remaining squared errors are nonnegative, proving local minimality. Varying the negative bias slightly leaves the loss unchanged, so these minima are non-strict.
+\end{proof}
+
+\section{Tied reconstruction with column sparsity}
+
+Let \(W\in\R^{n\times m}\), and let \(f_{W,b}(x)=\clip{W^\mathsf T W x+b}\). The quantity \(Q_{m,n,S}\) is the infimum of the reconstruction loss under the requirement that each column of \(W\) has at most one nonzero entry. The two calibration losses from Problem~5.9 are
+\[
+  L_{\mathrm{orth}}=(m-n)v,\qquad
+  L_{\mathrm{anti}}=nq^2/3+(m-2n)v .
+\]
+The first comes from storing \(n\) separate coordinates and predicting means elsewhere. The second comes from placing \(n\) unit antipodal pairs on disjoint axes and predicting the remaining means.
+
+\begin{theorem}[Both calibration strategies are strictly suboptimal]\label{thm:refute}
+For every \(m\ge2n\ge2\) and \(0<S<1\),
+\[
+ Q_{m,n,S}\ \le\
+ (m-2n)v+n\min\left\{v-\frac{qS^4}{6},
+               \frac{q^2}{3}-\frac{q^3}{24(1+3S)}\right\}
+ < \min\{L_{\mathrm{orth}},L_{\mathrm{anti}}\}.
+\]
+\end{theorem}
+\begin{proof}
+For one axis and a pair, \(W=(1/\sqrt2,-1/\sqrt2)\) and \(b=(\mu,\mu)\) realize the clipped projection from the first part of Theorem~\ref{thm:jump}. Here \(W^\mathsf TW\) is exactly that projector. The two singleton contributions give loss at most \(v-qS^4/6\).
+
+Independently, take \(W=(\sqrt t,-\sqrt t)\) and zero biases. The outputs are \(t\clip{X-Y}\) and \(t\clip{Y-X}\). Expanding the squared loss gives
+\[
+ L(t)=2q/3-2Ct+Dt^2,\quad
+ C=\E[X\clip{X-Y}+Y\clip{Y-X}],\quad D=\E(X-Y)^2.
+\]
+Independence gives \(D=2v\). For \(C\), the singleton events contribute \(2Sq/3\) and the event with both coordinates sampled uniformly contributes
+\[
+  2q^2\int_0^1\int_0^x x(x-y)\,dy\,dx=q^2/4.
+\]
+Thus \(L(1)=q^2/3\), and \(t_*=C/D=(3+5S)/(2(1+3S))\) satisfies \(t_*-1=q/(2(1+3S))\). Completing the square saves \(D(t_*-1)^2=q^3/(24(1+3S))>0\).
+
+Either pair can be stacked on \(n\) disjoint axes, with zero columns and bias \(\mu\) for all other coordinates. The Gram matrix has no cross-axis interactions. The first stack beats \(L_{\mathrm{orth}}\) and the second beats \(L_{\mathrm{anti}}\), each strictly. Taking the smaller bound proves the claim.
+\end{proof}
+
+\begin{proposition}[Exact reduction to one axis]\label{prop:block}
+Let \(F_j(S)\) be the infimum for \(j\) features and one axis, allowing zero columns, and set \(F_0(S)=0\). Then
+\[
+ Q_{m,n,S}=\min_{\substack{r_1+\cdots+r_n=m\\r_i\in\mathbb N_0}}
+                 \sum_{i=1}^n F_{r_i}(S).
+\]
+\end{proposition}
+\begin{proof}
+Each nonzero column belongs to exactly one axis. Assign the zero columns arbitrarily among the axes. The Gram matrix is block diagonal in this partition and the loss is a sum of block losses. Conversely, for each size vector, concatenate arbitrarily good approximations to each block infimum. There are finitely many size vectors.
+\end{proof}
+
+\section{An exact regime near \(S=1\)}
+
+We first solve the opposite pair with balanced magnitudes and independent biases, then show that all optimal blocks have this form when \(m=2n\) and \(S\) is sufficiently large.
+
+\begin{lemma}[Balanced opposite pair]\label{lem:balanced}
+Define the polynomials
+\begin{align*}
+ C(a)&=Sq/3+q^2/8+(Sq/2+q^2/3)a
+       +q^2(a^2/4-a^3/6+a^4/24),\\
+ H(a)&=v+2(Sq/2+q^2/6)a+(S^2+Sq+q^2/2)a^2
+       +qa^3/3-q^2a^4/12,\\
+ K(a)&=2C'(a)H(a)-C(a)H'(a).
+\end{align*}
+There is precisely one root \(a_*\) of \(K\) in \((0,1)\). The minimum over \(W=(\sqrt t,-\sqrt t)\), \(t\ge0\), and independent biases is
+\[
+ B_2(S)=2q/3-2C(a_*)^2/H(a_*),
+\]
+with \(t=C(a_*)/H(a_*)\) and \(b_1=b_2=t a_*\).
+\end{lemma}
+\begin{proof}
+For \(t>0\), the first prediction is \(t\clip{D+a}\), where \(D=X-Y\) and \(a=b_1/t\). After exchanging \(X,Y\), the second risk is the same function of \(t,b_2/t\). Thus the best single-output risk gives a lower bound on each term and is attained jointly if both offsets take its optimum. For each offset with \(H(a)=\E\clip{D+a}^2>0\), put \(C(a)=\E[X\clip{D+a}]\). The optimizing scale is \(C(a)/H(a)\), and minimizing risk is equivalent to maximizing \(C(a)^2/H(a)\). The distribution of \(D\) has an atom \(S^2\) at zero and density \(\rho(u)=q(1-q|u|)\) for \(0<|u|<1\). On the same open intervals, the measure \(\E[X\mathbf 1_{\{D\in du\}}]\) has density \(u\rho(u)+q^2(1-u)^2/2\) at \(u>0\) and \(q^2(1-u)^2/2\) at \(-u\) for \(u>0\). Indeed the uniform-square density integrates \(X\) from \(u\) to \(1\) at \(D=u\), and from \(0\) to \(1-u\) at \(D=-u\). The positive singleton contributes \(Squ\). Integrating these densities over \(D>-a\) and adding \(S^2a^2\) to \(H\) for \(a\ge0\) gives the stated formulas on \([0,1]\).
+
+For \(a\ge1\), the ratio is \((v+\mu a)^2/(2v+a^2)\), strictly decreasing since the derivative has the sign of \(q-a\). Its limit is \(\mu^2\), the gain from the best constant prediction at \(t=0\). For \(-1<a<0\), write \(z=u+a>0\) on \(u>-a\), set \(d\nu=\rho(u)\,du\), and put
+\[
+ m(u)=u+\frac{q^2(1-u)^2}{2\rho(u)}.
+\]
+The fraction is decreasing on \(0<u<1\) by differentiation. Hence \(m(u)/z=1+(m(u)-u-a)/z\) is strictly decreasing. Under probability proportional to \(z\,d\nu\), the covariance of \(z\) and \(m(u)/z\) is strictly negative, by the independent-copy formula for covariance. Expanding the inequality gives
+\[
+ \left(\int z^2\,d\nu\right)\left(\int m\,d\nu\right)
+ >
+ \left(\int mz\,d\nu\right)\left(\int z\,d\nu\right).
+\]
+Since \(C'=\int m\,d\nu\) and \(H'=2\int z\,d\nu\), this makes the ratio strictly increasing on \((-1,0)\). For \(a\le-1\) the prediction vanishes.
+
+On \([0,1]\) the derivative of the ratio has the sign of \(K\), and \(K(0)=q^3(4S+1)/72>0\) while \(K(1)=-Sq(3S+1)/6<0\). For uniqueness, the ascending coefficients of \((1+x)^7K(x/(1+x))/q\), with positive factors suppressed, are as follows.
+\begin{center}
+\begin{tabular}{clc}
+\toprule
+Degree & Sign polynomial & Root interval on \((0,1)\)\\
+\midrule
+0 & \((1-S)^2(4S+1)\) & \\
+1 & \(23S^3-100S^2+17S+12\) & \((47,48)/100\)\\
+2 & \(12S^3-77S^2+8S+9\) & \((41,42)/100\)\\
+3 & \(18S^3-165S^2+7S+20\) & \((37,38)/100\)\\
+4 & \(12S^3-189S^2-6S+23\) & \((33,34)/100\)\\
+5 & \(3S^3-122S^2-13S+12\) & \((26,27)/100\)\\
+6 & \(1-7S\) & \(1/7\)\\
+7 & \(-S\) & \\
+\bottomrule
+\end{tabular}
+\end{center}
+The entries follow by polynomial expansion. Each cubic is strictly concave on \([0,1]\), positive at zero and negative at one, so it has exactly one zero there. Substitution at the rational endpoints gives the listed brackets. The ordered roots imply exactly one sign change in the coefficient list for each \(S\), ignoring zero coefficients. Descartes' rule gives at most one positive \(x\), corresponding bijectively to \(a\in(0,1)\). The endpoint signs give existence and show that \(a_*\) is the unique maximizer. This also gives the unique scale and each bias within the given sign convention.
+\end{proof}
+
+\begin{theorem}[Balanced pairs are globally optimal at high sparsity]\label{thm:high}
+For each \(n\ge1\), there exists \(S_n<1\) such that for \(S_n<S<1\),
+\[
+ Q_{2n,n,S}=nF_2(S)=nB_2(S).
+\]
+Every minimizer is a stack of the pairs in Lemma~\ref{lem:balanced}, up to permutations of feature and hidden coordinates and changes of hidden row signs. Moreover \(Q_{2n,n,S}/q^2\to n/3\) as \(S\uparrow1\).
+\end{theorem}
+\begin{proof}
+\emph{Localization.}
+Set \(m=2n\). Unit antipodes show there is a nonempty sublevel \(L\le nq^2/3\). Along any sequence \(q\downarrow0\) in this sublevel, condition on the singleton event for feature \(i\), with probability \(qS^{m-1}\). Each output's integrated singleton error is at most \(nq/(3S^{m-1})\). In particular, writing \(A_i=\|W_i\|^2\), the nondecreasing function \(\clip{A_i x+b_i}\) converges to \(x\) in \(L^2[0,1]\). At any interior point \(x\), its point value is bounded by its left and right interval averages. The averages converge by Cauchy--Schwarz, so shrinking the two intervals yields pointwise convergence. At \(x=1/4\) and \(3/4\) the predictions are eventually positive, and subtraction of the two affine values gives \(A_i\to1\) and then \(b_i\to0\). If two columns occupy the same sign on the same axis infinitely often, pass to a subsequence fixing that pair \(i,j\). On the singleton for \(i\), output \(j\) then tends uniformly to \(x\), although its target is zero. This contradicts its singleton error bound. For sufficiently small \(q\) every column is nonzero and each axis has at most one column per sign. Counting forces exactly one of each sign on each axis.
+
+The argument holds for every sequence in the sublevels. Therefore the entire sublevel, for small enough \(q\), lies in any prescribed neighborhood of unit squared magnitudes and zero biases, with the pair structure just proved. It is bounded and closed. Indeed the column-sparsity condition is a finite union of closed support conditions and the loss is continuous by uniform continuity on compact parameter and input sets. A global minimizer exists by compactness of the nonempty sublevel. The objective now decouples across pairs.
+
+\emph{Strict convexity near a unit opposite pair.}
+Parameterize an opposite-sign pair by \((A,G,b_1,b_2)\) with squared magnitudes \(A,G>0\) and cross term \(-\sqrt{AG}\). Take a fixed small convex box around \((1,1,0,0)\), symmetric under the exchange of coordinates, with compact closure in \(A,G>0\). The atom loss \(S^2(\clip{b_1}^2+\clip{b_2}^2)\) is convex. On the two singleton events the losses for the active targets reduce to \(qS\) times the sum of two own-coordinate terms \(U(A,b)=\int_0^1(x-\clip{Ax+b})^2\,dx\). Near \((1,0)\), \(U\) is uniformly strongly convex. The affine risk has Hessian \(2\left(\begin{smallmatrix}1/3&1/2\\1/2&1\end{smallmatrix}\right)\), which is positive definite. The only correction arises for \(b<0\) from integrating \(2x(Ax+b)-(Ax+b)^2\) over \([0,-b/A]\), for a box small enough that \(-b/A<1\). Substituting \(x=(-b/A)u\) gives a smooth function of \(A\) times \((-b)^3\), whose Hessian tends uniformly to zero as \(b\uparrow0\) and extends continuously across zero. Thus the sum of the two own-coordinate terms has Hessian bounded below by \(\eta I\) for some \(\eta>0\). The other singleton outputs have squared error \(\clip{b-\sqrt{AG}\,x}^2\). This is convex in the parameters at each \(x\ge0\) by concavity of the geometric mean and monotone convex composition.
+
+The uniform-square portion is \(q^2 T\). For its first output set \(z=Ax-\sqrt{AG}y+b_1\). The risk is \(\int_{[0,1]^2}x^2\,dx\,dy\) plus the integral of \(z^2-2xz\) over \(x\in[\ell(y),1]\), \(y\in[0,1]\), with \(\ell(y)=\min\{1,\max\{0,(\sqrt{AG}y-b_1)/A\}\}\). Differentiating under the expectation is justified by bounded difference quotients on the compact box and the null line \(z=0\). The resulting gradient integrates \(2(z-x)\nabla z\) on the same region. Both the integrand and its parameter derivatives are uniformly bounded, and \(\ell\) is uniformly Lipschitz in the parameters. Comparing two gradients, the overlap of their intervals contributes at most a fixed multiple of the parameter distance by the mean-value estimate. The difference of the intervals is bounded by the cutoff displacement and gives the same Lipschitz bound. The other output follows by exchange. Hence \(\nabla T\) is Lipschitz, with some finite constant \(M\) independent of \(q\). Integrating the gradient estimate along a segment shows \(T+(M/2)\|\cdot\|^2\) is convex on the box. The total pair loss is therefore strictly convex there when \(qS\eta-q^2M>0\).
+
+\emph{Symmetry and the limit.}
+For small enough \(q\), localization puts all minimizing pairs in this box. Exchange of the two coordinates preserves the pair loss and the box. If a minimizing pair differed from its reflection, the midpoint in the \((A,G,b_1,b_2)\) parametrization would be an admissible opposite pair of strictly smaller loss. Thus \(A=G\) and \(b_1=b_2\), and Lemma~\ref{lem:balanced} gives the optimum. The same argument for \(n=1\) gives \(F_2=B_2\) near one. Stacking these pairs proves the equality. For the asymptotic lower bound, use the \(n\) mutually disjoint events in which exactly the two features in one designated pair are sampled continuously. Each has probability \(q^2 S^{2n-2}\). Its pair error tends to the unit-antipodal uniform-square error \(2\E\min(X,Y)^2=1/3\), using localization and uniform convergence of the predictors on the square. The unit-antipodal upper bound gives the matching upper limit.
+\end{proof}
+
+\section{A one-axis recovery comparison}
+
+For this section take \(n=1\). In the agenda's recovery predicate \cite{a4}, the dictionary is a scalar list \((d_1,\ldots,d_d)\) with \(|d_i|\le1\). The code for \(h=Wx\) minimizes \((h-\sum_i d_i z_i)^2+\alpha\sum_i z_i\) over \(z_i\ge0\), with \(\alpha>0\). A recovering dictionary admits an injective assignment from all nonzero feature columns to nonzero atoms whose signed normalized inner products are at least \(1-\varepsilon\). We use \(0\le\varepsilon<1\), extending the agenda's definition to the endpoint zero. Recovery requires this for every dictionary minimizing the expected coding objective. In one dimension, matching means equal sign. Write \(Q^{\rm rec}(1)\) and \(P^{\rm rec}(c)\) for the tied infima subject to recovery and, respectively, column sparsity one and mutual coherence at most \(c\). We take the coherence of fewer than two nonzero columns to be zero.
+
+\begin{proposition}[Scalar recovery]\label{prop:recover}
+Let \(w_i\) be the scalar columns. Put \(w^+=\sum_i\clip{w_i}\) and \(w^-=\sum_i\clip{-w_i}\). Recovery holds exactly when each occurring sign appears in at most one column, the number of occurring signs is at most \(d\), and each occurring sign has corresponding \(w^+\) or \(w^-\) strictly above \(\alpha/2\). In particular, if \(d\ge2\), \(m\ge2\), and \(0<\alpha\le\sqrt2\), then for \(0\le c<1\),
+\[
+ Q^{\rm rec}(1)<P^{\rm rec}(c)=(m-1)v .
+\]
+\end{proposition}
+\begin{proof}
+For sign \(s\), let \(M_s\) be the largest available atom magnitude of that sign, with \(M_s=0\) if it is absent. For \(h\) of sign \(s\), any same-sign representation with magnitude \(u\ge0\) requires coefficient sum at least \(u/M_s\), attained by using a largest matching atom alone. An opposite-sign representation cannot improve on zero. Minimizing the resulting scalar quadratic, the gain over zero is \(\clip{|h|-\alpha/(2M_s)}^2\) if \(M_s>0\), and zero otherwise. The one-sided essential suprema of \(|h|\) are \(w^+\) and \(w^-\) for their respective occurring signs. This follows by varying \(x\) over the uniform-cube component, which has positive weight \(q^m\). When a sign's supremum exceeds \(\alpha/2\), its best expected gain strictly requires \(M_s=1\) if there is room for the detecting signs. When its supremum is at most \(\alpha/2\), its atoms can all be omitted with no loss in the objective. If \(d\) is too small, injectivity fails directly. If a sign occurs twice, a minimizing dictionary can omit all but a largest atom of that sign, so injectivity again fails. Minimizing dictionaries exist by continuity of the optimized scalar gains on the compact dictionary cube, including \(M_s=0\). These facts establish the criterion, including the vacuous case \(W=0\).
+
+In one dimension any two nonzero columns have coherence one. At \(c<1\) at most one can be stored, so at least \(m-1\) independent coordinates cost \(v\) each. One unit column and the remaining columns zero attain the bound and are recovered since \(\alpha<2\). For \(Q^{\rm rec}(1)\), the clipped pair in Theorem~\ref{thm:refute} fits the criterion if \(\alpha<\sqrt2\) and improves strictly over \((m-1)v\). At \(\alpha=\sqrt2\), increase the two magnitudes by an arbitrarily small positive amount. Continuity preserves strict improvement and both signs now exceed the threshold. The remaining features have zero columns and mean outputs.
+\end{proof}
+At \(c=1\) the feasible sets agree in one dimension. When \(d=1\), injectivity and the scalar criterion imply that at most one column is stored, so the two frontiers agree for all \(c\in[0,1]\) in this dimension.
+
+\section{Problem map and verification status}
+
+\begin{center}
+\begin{tabular}{@{}p{0.20\linewidth}p{0.26\linewidth}p{0.46\linewidth}@{}}
+\toprule
+Agenda problem & Result & Coverage\\
+\midrule
+O48 (1) & Theorem~\ref{thm:threshold} & Exact threshold for every \(1\le k<m\), \(0<S<1\), verified in Lean.\\
+O48 frontier & Theorem~\ref{thm:jump} & Strict right jumps for the stated regimes, proved in the manuscript.\\
+O48 (2) & Proposition~\ref{prop:min} & Full-rank witnesses in the manuscript and literal inactive-hidden witnesses in Lean.\\
+O49 infimum & Theorem~\ref{thm:refute},\newline Proposition~\ref{prop:block} & All-parameter refutation of the proposed formula and an exact block reduction.\\
+O49 exact regime & Theorem~\ref{thm:high} & Exact value for \(m=2n\) and all sufficiently large \(S\), with qualitative threshold.\\
+O49 recovery & Proposition~\ref{prop:recover} & Exact scalar criterion and a scalar frontier comparison.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The exact untied right limits and the existence of a jump for \(k=1\) with \(S\le3/7\) remain open in this analysis. The full-rank local minima use one inactive output each, leaving the requirement of positive-mass activation for every output as a separate question. The tied results leave the general infimum, effective high-sparsity cutoffs, and higher-dimensional recovery comparison open.
+
+\paragraph{Reproducibility.}
+The manuscript builds from this single \LaTeX{} source with Tectonic. The repository's SymPy scripts replay the projection, scaling, moment polynomials, and root certificate. The Lean module \texttt{MAISAlignmentFrontier} (with \texttt{MAISTiltedPair}) verifies O48(1) for the population loss under the original product law, including the aligned lower bound and attaining network, the construction at any positive budget, and the zero threshold. It also checks the agenda's empty-set convention at zero width. The module \texttt{MAISAlignment} verifies O48(2) with two literal witnesses at \((m,k,S)=(2,1,1/2)\). Their encoder rows are \((1,0)\) and \((1,1)\), and both hidden biases are \(-3\). The predictor is constantly \((1/4,1/4)\) at each witness and the common loss is \(5/24\). In both neighborhoods the hidden unit stays inactive on the whole square. The right-discontinuity theorem and stronger full-rank local minima use the manuscript proofs. The module \texttt{MAISClipping} checks the two-feature clipping and scaling estimates and the explicit anchor and tied block-loss witnesses. The manuscript supplies the remaining O49 arguments. See the accompanying reading guide and \texttt{Formal/README.md} for build instructions and theorem names.
+
+\paragraph{Contributions and disclosure.}
+The originating problem statements are credited to their cited sources. OpenAI Codex model agents contributed to the derivations, source checks, symbolic replay, Lean formalization, and writing. The draft was prepared for Minrui Xu, the intended deposit creator. Individual human authorship, contribution, and mathematical review remain to be confirmed. Priority for the extensions remains unestablished.
+
+\begin{thebibliography}{9}
+\bibitem{a4} Math for AI Safety. \emph{MAIS-A4}, pinned revision \texttt{8f6a4a6}. \href{https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/agendas/A4/MAIS-A4.tex}{Agenda source}.
+\bibitem{o48} Math for AI Safety. \emph{Loss frontier for neuron-feature alignment under a bottleneck}, MAIS-O48. \href{https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/open-problems/MAIS-O48.md}{Pinned problem statement}.
+\bibitem{o49} Math for AI Safety. \emph{Exact cost of weight sparsity in the ReLU toy model}, MAIS-O49. \href{https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/open-problems/MAIS-O49.md}{Pinned problem statement}.
+\bibitem{cheng} ChengXinbu. \emph{MAIS-O47, part (2): an elementary candidate solution via strong regularization}, \S\,2.2. \href{https://github.com/Math-for-AI-Safety/MAIS/issues/37}{MAIS issue \#37}.
+\bibitem{elhage} N.~Elhage, T.~Hume, C.~Olsson, et al. \emph{Toy Models of Superposition}. Transformer Circuits Thread, 2022. \href{https://transformer-circuits.pub/2022/toy_model/index.html}{Article}.
+\bibitem{mcgrath} T.~McGrath. \emph{Replication \& Further Results}. Appended to \cite{elhage}, 2022. \href{https://transformer-circuits.pub/2022/toy_model/index.html#comment-deepmind}{Online discussion}.
+\bibitem{jermyn} A.~S. Jermyn, N.~Schiefer, and E.~Hubinger. \emph{Engineering Monosemanticity in Toy Models}. 2022. \href{https://arxiv.org/abs/2211.09169}{arXiv:2211.09169}.
+\bibitem{mencattini} T.~Mencattini, F.~Montagna, and F.~Locatello. \emph{The Rate-Distortion-Polysemanticity Tradeoff in SAEs}. 2026. \href{https://arxiv.org/abs/2605.14694v2}{arXiv:2605.14694v2}.
+\end{thebibliography}
+
+\end{document}

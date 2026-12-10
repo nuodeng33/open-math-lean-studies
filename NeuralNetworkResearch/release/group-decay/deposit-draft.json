@@ -1,0 +1,59 @@
+{
+  "status": "local deposit draft for author verification",
+  "reserved_doi": {
+    "identifier": "10.5281/zenodo.25040669",
+    "status": "reserved for draft only"
+  },
+  "resource_type": "publication-preprint",
+  "title": "Sharp weight decay for ReLU networks on finite multiplication tables",
+  "language": "eng",
+  "version": "1.0-rc1",
+  "intended_creators": [
+    {
+      "name": "Minrui Xu",
+      "orcid": "https://orcid.org/0009-0004-9123-7093"
+    }
+  ],
+  "keywords": [
+    "ReLU networks",
+    "finite group multiplication",
+    "weight decay",
+    "Clarke gradient flow",
+    "spectral selection",
+    "MAIS-O52",
+    "MAIS-O57"
+  ],
+  "abstract": "We give an exact, width-independent weight-decay threshold for collapse to zero in one-hidden-layer ReLU networks trained by Clarke gradient flow on finite group multiplication tables. The threshold is at most 1/(4 sqrt(2) |G|), with equality exactly for groups with an index-two subgroup. We classify the maximizers, bound the threshold on odd cyclic groups, and obtain a sharp critical norm decay of order t^(-1/2) on sign-character groups. When the index-two subgroup is unique, two open initialization sets have different normalized output spectra at finite times while both predictors converge to uniform.",
+  "license": {
+    "id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "status": "proposed deposit license"
+  },
+  "related_records": [
+    "https://github.com/nuodeng33/open-math-lean-studies/tree/c4f0c020f4929f4126fd69e16c2dbf97fcec6b5c/NeuralNetworkResearch",
+    "https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/agendas/A5/MAIS-A5.tex",
+    "https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/open-problems/MAIS-O52.md",
+    "https://github.com/Math-for-AI-Safety/MAIS/issues/59",
+    "https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/open-problems/MAIS-O57.md",
+    "https://github.com/Math-for-AI-Safety/MAIS/issues/67"
+  ],
+  "research_commit": "c4f0c020f4929f4126fd69e16c2dbf97fcec6b5c",
+  "ai_and_human_contribution_disclosure": "OpenAI Codex model agents assisted with derivation, proof and source checks, exact arithmetic, Lean formalization, drafting, and revision. The intended deposit creator's mathematical contribution and authorship remain to be confirmed. Human verification, external peer review, and priority remain unestablished.",
+  "attachments": {
+    "group-decay.pdf": {
+      "sha256": "b7473531c15d8d1559e169f1bfcf607ec470b2a055666bec9725fafb172e1f0a",
+      "md5": "ec36201a5cb7409f53d2db74638ec78d",
+      "bytes": 97026
+    },
+    "group-decay.tex": {
+      "sha256": "3e7b4014b96b3ca8539cf0a46ed9a3d32693bc5aabd56c34a02d7b156ff3c576",
+      "md5": "8f05390f038e0b1f9473a3dc99e6f456",
+      "bytes": 22168
+    },
+    "group-decay-reproduction.zip": {
+      "sha256": "f1e87043e63451ce923b75b9daa988444f7f99fc93835e9bb2e8830876cbcb34",
+      "md5": "1f1c9c91d977ef67232e66c31a034c73",
+      "bytes": 267391
+    }
+  }
+}

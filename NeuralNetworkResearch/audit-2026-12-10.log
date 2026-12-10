@@ -1,0 +1,25 @@
+3.12.14 1.14.0
+$ python verify_agenda_extensions.py
+PASS exact rational constants: O4 jump 47/1536 O57 objective gap 1/32 O5 quadratic objective gap 1/8
+exit 0
+$ python verify_stage3.py
+PASS earlier static identities (O48/O49/O51)
+PASS earlier O4/O5/O57 gap constants
+PASS O45 recovery/transfer constants
+PASS A5 sharp sign threshold and cyclic lower bound
+PASS O4 general simplex gap: (64*n**3 - 31*n**2 - 16*n + 3)/(768*n**4)
+exit 0
+$ python verify_stage4.py
+PASS O44 exact tail threshold: 3997/15625
+PASS O45 positive gap: (40000*n**5 - 700*n**3 - 403*n**2 + 3)/(12000000*n**7)
+PASS O45 positive gap: (40000*n**5 - 400*n**4 - 400*n**3 - 403*n**2 + 3)/(12000000*n**7)
+PASS O45 uniform orthogonal dictionary recovery inequality
+PASS O49 selected previous exact integral checks
+PASS O92 rational barrier coefficients
+All exact arithmetic checks passed. Analytic, KL and compactness arguments require independent audit.
+exit 0
+$ python verify_static.py
+PASS: O49 mixture integrals and all-S perturbation coefficient
+PASS: O51 local coefficients and exact S=1/2 threshold
+PASS: O48 projection and positive clipping gain
+exit 0
