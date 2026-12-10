@@ -1,5 +1,7 @@
 # O45 — recovery at high sparsity and a literal transfer construction
 
+Subsequent results give an [interior-sparsity transfer witness with arbitrarily overcomplete dictionaries](OVERCOMPLETE-TRANSFER.md) and an [antipodal failure region with active codes](ANTIPODAL-ACTIVE-FAILURE.md). The [earlier O46 submission](https://github.com/Math-for-AI-Safety/MAIS/issues/20) already gives one explicit high-sparsity positive instance using the solo-cap gap in §1.
+
 Source: [MAIS-O45](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O45.md), Problem 5.5 of A4. AI-assisted candidate partial theorem, 2026-12-10. Part (2) below uses the literal dictionary-size quantifier d>=1 of A4; it does not prove a transfer theorem for an overcomplete dictionary.
 
 ## 1. Antipodal warm-up: an explicit uniform high-sparsity recovery region
@@ -44,4 +46,4 @@ For the unregularized problem the pair W=(1,-1), biases zero, achieves q^2/3=1/4
 
 For a regularized minimizer, scalar activation is h=s X with s=+1 or -1. The single dictionary atom D belongs to [-1,1]. The matching unit atom s yields improvement (X-1/2)_+^2, strictly positive in expectation. A wrong-sign or zero atom cannot improve; a matching-sign atom of magnitude c<1 has effective l1 penalty 1/c on the represented amplitude, hence strictly smaller expected improvement than c=1 (a positive-measure interval X>1/2). Thus every dictionary optimum is exactly s, recovering the one nonzero feature direction. For every unregularized minimizer there are two nonzero features and d=1, so no injective map to the dictionary exists; REC=0 (the dictionary optimum exists by compactness as above).
 
-This answers the **literal** existence question (part 2) affirmatively. The mechanism uses a dictionary with capacity for one, not both, feature directions. It is weaker scientifically than transfer with d>=m or with an overcomplete interpreter. Those stronger versions and the full classification in part (1) remain open. Do not report the whole O45 as resolved. Exact constants and recovery inequality checked locally in verify_stage3.py; analytic proofs require independent audit.
+This gives a witness for the existence question (part 2) using an interpreter that can store one atom. The [overcomplete transfer proof](OVERCOMPLETE-TRANSFER.md) gives another witness with room for both source features. The full classification in part (1) remains open. Exact constants for the witness in this section and the recovery inequality were checked locally in verify_stage3.py.

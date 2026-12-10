@@ -1,5 +1,7 @@
 # O4 — semialgebraic performance frontiers and a strict coherence jump
 
+The [subsequent audit and proof](ATTAINMENT-AND-PLANAR-JUMPS.md) establish attainment, right continuity, and three explicit jumps for five planar features. They also spell out the identically-zero slicing case in §1 below.
+
 Source: [MAIS-O4, Problem 5.1](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O4.md), [MAIS-A4](https://github.com/Math-for-AI-Safety/MAIS/tree/main/agendas/A4). AI-assisted candidate partial theorem, 2026-12-10. No external acceptance, priority claim, or Lean verification.
 
 Write q=1-S and v=q(1+3S)/12, as in the original problem. For the tied ReLU toy model, let P(c) be the infimum of the expected reconstruction loss subject to the coherence cap c.

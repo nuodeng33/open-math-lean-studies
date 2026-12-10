@@ -10,4 +10,4 @@ For the regularized W, rotate to its n stored unit directions e_i (orthogonal tr
 $$E\|h\|^2 1_{\rm multi}=nq(1-S^{n-1})/3.$$
 Since S^(n-1)>=1-(n-1)q>=99/100 and n(1-S^(n-1))<=n(n-1)q<=1/100, we have S^(n-1) Delta>n(1-S^(n-1)). Therefore D0 strictly beats every nonrecovering D, including any with unused columns. The dictionary minimum exists by compactness and the uniformly bounded nonnegative code domain (as in PROOF.md). Every optimum recovers. This proves literal O45(2) in every n>=2.
 
-The mechanism is still a dictionary-capacity constraint; the original O45(1) classification and transfer for d>=m or genuinely overcomplete dictionaries remain open. No end-to-end Lean or external acceptance.
+The mechanism in this construction is a dictionary-capacity constraint. A [scalar hidden-state witness](OVERCOMPLETE-TRANSFER.md) separately establishes transfer with d>=m, including d>m. The original O45(1) classification and transfer simultaneously requiring n>=2 and d>=m remain open here. No end-to-end Lean or external acceptance.
