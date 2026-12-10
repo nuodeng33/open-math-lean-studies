@@ -192,6 +192,44 @@ def criticalCuts (guards : Finset Constraint) : Finset ℝ := by
   let pairs := (allLines guards ×ˢ allLines guards).filter (fun q => q.1.1 ≠ q.2.1)
   exact vertical ∪ pairs.image (fun q => -(q.2.2-q.1.2)/(q.2.1-q.1.1))
 
+private theorem card_allLines_le (guards : Finset Constraint) :
+    (allLines guards).card ≤ guards.card + 2 := by
+  classical
+  let candidates := insert ((0, 0) : Line) (insert (0, 1) (guards.image Constraint.bound))
+  have hsub : allLines guards ⊆ candidates := by
+    intro L hL
+    simp only [allLines, lowerLines, upperLines, Finset.mem_union, Finset.mem_insert,
+      Finset.mem_image, Finset.mem_filter] at hL
+    rcases hL with (rfl | ⟨g, hg, rfl⟩) | (rfl | ⟨g, hg, rfl⟩)
+    · simp [candidates]
+    · exact Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ hg.1))
+    · simp [candidates]
+    · exact Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ hg.1))
+  have hc : candidates.card ≤ (guards.image Constraint.bound).card + 2 := by
+    unfold candidates
+    calc
+      _ ≤ (insert ((0, 1) : Line) (guards.image Constraint.bound)).card + 1 :=
+        Finset.card_insert_le _ _
+      _ ≤ _ := Nat.add_le_add_right (Finset.card_insert_le _ _) 1
+  exact (Finset.card_le_card hsub).trans
+    (hc.trans (Nat.add_le_add_right Finset.card_image_le 2))
+
+/-- A finite upper bound on candidate abscissae before discarding exterior
+points. There is at most one vertical cut per guard and at most one
+intersection per ordered pair of boundary lines, including the two edges
+of the unit square. -/
+theorem card_criticalCuts_le (guards : Finset Constraint) :
+    (criticalCuts guards).card ≤ guards.card + (guards.card + 2) ^ 2 := by
+  classical
+  unfold criticalCuts
+  refine (Finset.card_union_le _ _).trans (Nat.add_le_add ?_ ?_)
+  · exact Finset.card_image_le.trans (Finset.card_filter_le _ _)
+  · have hp := (Finset.card_filter_le (allLines guards ×ˢ allLines guards)
+      (fun q : Line × Line => q.1.1 ≠ q.2.1))
+    refine Finset.card_image_le.trans (hp.trans ?_)
+    rw [Finset.card_product, pow_two]
+    exact Nat.mul_le_mul (card_allLines_le guards) (card_allLines_le guards)
+
 private theorem comparison_constant {guards : Finset Constraint} {l r x m : ℝ}
     (hx : x ∈ Ioo l r) (hm : m ∈ Ioo l r)
     (hcuts : ∀ t ∈ criticalCuts guards, t ∉ Ioo l r)
@@ -576,6 +614,7 @@ theorem maskedSquareIntegral_eq {ι : Type*} [Fintype ι] [DecidableEq ι] (guar
 end
 
 #print axioms MAIS.O45ClippedArea.integral_polynomial_slice_eq
+#print axioms MAIS.O45ClippedArea.card_criticalCuts_le
 #print axioms MAIS.O45ClippedArea.squareIntegral_eq
 #print axioms MAIS.O45ClippedArea.maskedSquareIntegral_eq
 

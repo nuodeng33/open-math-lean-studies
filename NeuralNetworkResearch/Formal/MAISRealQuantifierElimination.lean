@@ -224,6 +224,81 @@ def rename {ι κ : Type u} (substitute : ι → κ) : Formula ι → Formula κ
       cases i <;> rfl
     rw [h]
 
+/-- Conjoin one formula per element of a finite type. -/
+def allFinite {ι : Type u} {α : Type*} [Fintype α] (f : α → Formula ι) : Formula ι :=
+  (Finset.univ : Finset α).toList.foldr (fun a acc => .and (f a) acc) (.constant true)
+
+@[simp] theorem holds_allFinite {ι : Type u} {α : Type*} [Fintype α]
+    (f : α → Formula ι) (x : ι → ℝ) : (allFinite f).Holds x ↔ ∀ a, (f a).Holds x := by
+  have h (l : List α) :
+      (l.foldr (fun a acc => Formula.and (f a) acc) (Formula.constant true)).Holds x ↔
+        ∀ a ∈ l, (f a).Holds x := by
+    induction l with
+    | nil => simp [Holds]
+    | cons a l ih => simp [Holds, ih]
+  simp [allFinite, h]
+
+/-- Disjoin one formula per element of a finite type. -/
+def anyFinite {ι : Type u} {α : Type*} [Fintype α] (f : α → Formula ι) : Formula ι :=
+  .not (allFinite fun a => .not (f a))
+
+@[simp] theorem holds_anyFinite {ι : Type u} {α : Type*} [Fintype α]
+    (f : α → Formula ι) (x : ι → ℝ) : (anyFinite f).Holds x ↔ ∃ a, (f a).Holds x := by
+  classical
+  simp only [anyFinite, Holds, holds_allFinite, not_forall, not_not]
+
+/-- Reindex a leading real variable so it can be bound by `Formula.exists_`. -/
+private def leadingVariable {ι : Type u} {n : ℕ} : Fin (n + 1) ⊕ ι → Option (Fin n ⊕ ι) :=
+  Sum.elim (Fin.cases none (some ∘ Sum.inl)) (some ∘ Sum.inr)
+
+/-- Quantify a finite vector of reals, retaining the other coordinates. -/
+def existsFin {ι : Type u} : {n : ℕ} → Formula (Fin n ⊕ ι) → Formula ι
+  | 0, f => f.rename (Sum.elim Fin.elim0 id)
+  | _ + 1, f => existsFin (.exists_ (f.rename leadingVariable))
+
+@[simp] theorem holds_existsFin {ι : Type u} {n : ℕ}
+    (f : Formula (Fin n ⊕ ι)) (x : ι → ℝ) :
+    (existsFin f).Holds x ↔ ∃ v : Fin n → ℝ, f.Holds (Sum.elim v x) := by
+  induction n with
+  | zero =>
+    rw [existsFin, holds_rename]
+    have h (v : Fin 0 → ℝ) : Sum.elim v x = x ∘ Sum.elim Fin.elim0 id := by
+      funext i
+      rcases i with i | i
+      · exact Fin.elim0 i
+      · rfl
+    exact ⟨fun hf => ⟨Fin.elim0, by simpa only [h] using hf⟩,
+      fun ⟨v, hv⟩ => by simpa only [h] using hv⟩
+  | succ n ih =>
+    simp only [existsFin, ih, Holds, holds_rename]
+    have h (a : ℝ) (v : Fin n → ℝ) :
+        ((fun j => j.elim a (Sum.elim v x)) ∘ leadingVariable) =
+          Sum.elim (Fin.cons a v) x := by
+      funext i
+      rcases i with i | i
+      · exact Fin.cases rfl (fun _ => rfl) i
+      · rfl
+    simp_rw [h]
+    exact ⟨fun ⟨v, a, ha⟩ => ⟨Fin.cons a v, ha⟩,
+      fun ⟨v, hv⟩ => ⟨Fin.tail v, v 0, by rwa [Fin.cons_self_tail]⟩⟩
+
+/-- Expand a finite sign computation into an equivalent formula. -/
+def ofSignTree {ι : Type u} : SignTree ι Bool → Formula ι
+  | .leaf b => .constant b
+  | .test p next => anyFinite fun s : SignType => .and (.atom p s) (ofSignTree (next s))
+
+@[simp] theorem holds_ofSignTree {ι : Type u} (t : SignTree ι Bool) (x : ι → ℝ) :
+    (ofSignTree t).Holds x ↔ t.run x = true := by
+  induction t with
+  | leaf b => rfl
+  | test p next ih =>
+    simp only [ofSignTree, holds_anyFinite, Holds, ih, SignTree.run_test]
+    constructor
+    · rintro ⟨_, rfl, h⟩
+      exact h
+    · intro h
+      exact ⟨_, rfl, h⟩
+
 /-- Compile a real formula into a quantifier-free tree of polynomial signs. -/
 def eliminate {ι : Type u} : Formula ι → SignTree ι Bool
   | .constant b => .leaf b

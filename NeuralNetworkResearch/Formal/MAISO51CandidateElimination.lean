@@ -53,27 +53,6 @@ private theorem environment_line (p : Parameters → ℝ) (x : MixedChart) (i : 
   fin_cases i <;> rcases j with _ | (_ | (_ | j)) <;>
     simp [environment, axis, chartIndex, smul_eq_mul]
 
-private def allOf {ι α : Type*} [Fintype α] (f : α → Formula ι) : Formula ι :=
-  (Finset.univ : Finset α).toList.foldr (fun a acc => .and (f a) acc) (.constant true)
-
-@[simp] private theorem holds_allOf {ι α : Type*} [Fintype α]
-    (f : α → Formula ι) (x : ι → ℝ) : (allOf f).Holds x ↔ ∀ a, (f a).Holds x := by
-  have h (l : List α) :
-      (l.foldr (fun a acc => Formula.and (f a) acc) (Formula.constant true)).Holds x ↔
-        ∀ a ∈ l, (f a).Holds x := by
-    induction l with
-    | nil => simp [Formula.Holds]
-    | cons a l ih => simp [Formula.Holds, ih]
-  simp [allOf, h]
-
-private def anyOf {ι α : Type*} [Fintype α] (f : α → Formula ι) : Formula ι :=
-  .not (allOf fun a => .not (f a))
-
-@[simp] private theorem holds_anyOf {ι α : Type*} [Fintype α]
-    (f : α → Formula ι) (x : ι → ℝ) : (anyOf f).Holds x ↔ ∃ a, (f a).Holds x := by
-  classical
-  simp only [anyOf, Formula.Holds, holds_allOf, not_forall, not_not]
-
 private def positive {ι : Type*} (p : MvPolynomial ι ℚ) : Formula ι := .atom p 1
 private def nonnegative {ι : Type*} (p : MvPolynomial ι ℚ) : Formula ι := .not (.atom p (-1))
 private def equalsZero {ι : Type*} (p : MvPolynomial ι ℚ) : Formula ι := .atom p 0
@@ -131,7 +110,7 @@ private def chamberQ (c : Chamber) : ChartPolynomial :=
 
 private def ratioFormula (N D : ChartPolynomial) : Formula ChartVariables :=
   .and (positive D) (.and (equalsZero (N - parameter 4 * D))
-    (allOf fun i => equalsZero (pderiv (chartIndex i) N - parameter 4 * pderiv (chartIndex i) D)))
+    (Formula.allFinite fun i => equalsZero (pderiv (chartIndex i) N - parameter 4 * pderiv (chartIndex i) D)))
 
 private theorem holds_ratioFormula (N D : ChartPolynomial) (p : Parameters → ℝ) (x : MixedChart) :
     (ratioFormula N D).Holds (environment p x) ↔
@@ -141,7 +120,7 @@ private theorem holds_ratioFormula (N D : ChartPolynomial) (p : Parameters → �
   simp [ratioFormula, Formula.Holds, parameter, environment, sub_eq_zero]
 
 private def feasibleChart (c : Chamber) : Formula ChartVariables :=
-  .and (allOf fun i => nonnegative (o51ClippingGuard c.1 c.2.1 c.2.2 chart i))
+  .and (Formula.allFinite fun i => nonnegative (o51ClippingGuard c.1 c.2.1 c.2.2 chart i))
     (.and (positive chart.1) (positive (chamberP c)))
 
 private theorem holds_feasibleChart (c : Chamber) {p : Parameters → ℝ} {x : MixedChart}
@@ -150,7 +129,7 @@ private theorem holds_feasibleChart (c : Chamber) {p : Parameters → ℝ} {x : 
       (∀ i, 0 ≤ o51ClippingGuard c.1 c.2.1 c.2.2 x i) ∧ 0 < x.1 ∧ 0 < mixedCross (p 0) (p 1) x := by
   have ht_eval : aeval (environment p x) chart.1 = x.1 := by
     simp [chart, chartIndex, environment]
-  simp only [feasibleChart, Formula.Holds, holds_allOf, holds_nonnegative, holds_positive,
+  simp only [feasibleChart, Formula.Holds, Formula.holds_allFinite, holds_nonnegative, holds_positive,
     eval_guard, eval_chamberP, ht_eval]
   refine and_congr_right (fun hg => and_congr_right (fun ht => ?_))
   rw [(paperChamberPQ_eq (p 0) (p 1) hg).1, (paperPQ_eq hS hS' (p 1) x ht).1]
@@ -188,11 +167,11 @@ private theorem holds_cutoffBody (c : Chamber) {p : Parameters → ℝ} {x : Mix
 /-- The baseline value and guarded mixed stationary gain values. -/
 def gainCandidateFormula : Formula Parameters :=
   orElse (equalsZero (X 4 - X 3))
-    (.and (nonnegative (X 4 - X 3)) (anyOf fun c : Chamber => withChart (gainBody c)))
+    (.and (nonnegative (X 4 - X 3)) (Formula.anyFinite fun c : Chamber => withChart (gainBody c)))
 
 /-- The guarded positive values in the cutoff candidate set. -/
 def cutoffCandidateFormula : Formula Parameters :=
-  .and (positive (X 4)) (anyOf fun c : Chamber => withChart (cutoffBody c))
+  .and (positive (X 4)) (Formula.anyFinite fun c : Chamber => withChart (cutoffBody c))
 
 theorem gainCandidateFormula_correct {S I penalty K z : ℝ} (hS : 0 ≤ S) (hS' : S ≤ 1) :
     gainCandidateFormula.Holds (parameterValues S I penalty K z) ↔ z ∈ paperGainCandidates S I penalty K := by
@@ -201,7 +180,7 @@ theorem gainCandidateFormula_correct {S I penalty K z : ℝ} (hS : 0 ≤ S) (hS'
   have hs' : p 0 ≤ 1 := hS'
   change gainCandidateFormula.Holds p ↔ _
   rw [gainCandidateFormula, holds_orElse]
-  simp only [Formula.Holds, holds_equalsZero, holds_nonnegative, holds_anyOf, holds_withChart,
+  simp only [Formula.Holds, holds_equalsZero, holds_nonnegative, Formula.holds_anyFinite, holds_withChart,
     holds_gainBody _ hs hs', map_sub, aeval_X, sub_nonneg, sub_eq_zero]
   change (z = K ∨ K ≤ z ∧ _) ↔ _
   rw [paperGainCandidates, Set.mem_insert_iff]
@@ -220,7 +199,7 @@ theorem cutoffCandidateFormula_correct {S I z : ℝ} (hS : 0 ≤ S) (hS' : S ≤
   have hs : 0 ≤ p 0 := hS
   have hs' : p 0 ≤ 1 := hS'
   change cutoffCandidateFormula.Holds p ↔ _
-  simp only [cutoffCandidateFormula, Formula.Holds, holds_positive, aeval_X, holds_anyOf,
+  simp only [cutoffCandidateFormula, Formula.Holds, holds_positive, aeval_X, Formula.holds_anyFinite,
     holds_withChart, holds_cutoffBody _ hs hs']
   change (0 < z ∧ _) ↔ _
   unfold cutoffCandidates
