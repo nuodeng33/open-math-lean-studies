@@ -8,7 +8,7 @@ For every integer 1 <= k < m and every 0<S<1, the threshold delta*(m,k,S) is zer
 
 $$P'_{m,k,S}(\delta_e)\le (m-k)v-\frac{S^2\mu^2 e^2(1-e)^2}{(1+e^2)^2}.$$
 
-Proof. Use one hidden row a=(1,e) on X=x_1,Y=x_2, with zero bias. Its ReLU output h=X+eY is already nonnegative. Let P=aa^T/(a^Ta), and r=(X,Y)^T. Choose the two corresponding output rows and biases so their preactivations are the affine orthogonal projection
+Proof. Set a=(1,e)^T and use the hidden row a^T on X=x_1,Y=x_2, with zero bias. Its ReLU output h=X+eY is already nonnegative. Let P=aa^T/(a^Ta), and r=(X,Y)^T. Choose the two corresponding output rows and biases so their preactivations are the affine orthogonal projection
 $$\widehat r=\mu\mathbf1+P(r-\mu\mathbf1).$$
 Specifically the output column is a/(1+e^2) and the bias is mu*1-P(mu*1). Cov(r)=v I_2, so E||r-hat r||^2=v tr(I-P)=v. Applying output ReLU cannot increase squared error coordinatewise because r>=0. On X=Y=0 the first affine output equals -mu e(1-e)/(1+e^2), strictly negative, and clipping saves its square. That event has mass S^2. Thus the displayed upper bound for the pair holds. Store k-1 further independent coordinates exactly with separate pure rows and zero biases; set every remaining output to mu. There are m-k-1 such remaining coordinates. The weakest row alignment is 1/(1+e^2), so the construction is admissible. For any delta>0 choose e with delta_e<=delta. This proves strict improvement over the fully aligned baseline, hence delta*=0.
 
@@ -23,3 +23,5 @@ A stronger variant avoids inactive hidden gates. Take m=3,k=2, any S in (0,1). S
 ## Audit scope
 
 The rank-one projector identity and gain were checked by exact symbolic arithmetic in verify_static.py. The general proof is classical; no Lean or external acceptance claimed.
+
+See [the discontinuity theorem and full-rank local-minimum witnesses](FRONTIER-JUMP.md) for the stronger right-limit estimates, second derivation, literature scope and remaining questions.

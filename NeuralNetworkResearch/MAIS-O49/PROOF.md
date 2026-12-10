@@ -40,8 +40,10 @@ Moreover, let F_r be the infimum of the tied ReLU reconstruction loss for r inde
 $$Q_{m,n,S}=\min_{r_1+\cdots+r_n=m,\ r_j\in\mathbb N_0}\sum_{j=1}^n F_{r_j}(S).$$
 Every nonzero column belongs to a unique axis, so W^T W is block diagonal after permutation; zero columns can be assigned to any axis. The loss decomposes across axes and is at least the corresponding sum of F's. Conversely pick approximations to the infima on each block and concatenate them; there are finitely many integer partitions. This is a reduction, not a solution of F_r. It suggests that proving rank-one bounds, rather than classifying all m-by-n sparse matrices, is the correct next step.
 
-The recovery-constrained frontiers are still open.
+The general recovery-constrained frontiers remain open. A [one-dimensional recovery classification and strict frontier comparison](RECOVERY-COMPARISON.md) are established for the parameter settings stated there.
 
 ## Audit scope
 
 Exact mixture integrals, scale, rational witness and perturbative coefficient were recomputed in verify_static.py. The dominated-convergence and block decomposition arguments are classical, not end-to-end Lean. Novelty and external acceptance are not yet established.
+
+See [the clipped opposite projection and one-dimensional recovery comparison](RECOVERY-COMPARISON.md) for the elementary nonasymptotic refutation, and [the optimized balanced pair and global high-sparsity candidate theorem](BALANCED-PAIR.md) for later progress on the infimum.
