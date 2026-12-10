@@ -1,9 +1,12 @@
 name = "MAISFormal"
 version = "0.1.0"
-defaultTargets = ["MAISClipping"]
+defaultTargets = ["MAISClipping", "MAISDecay"]
 
 [[lean_lib]]
 name = "MAISClipping"
+
+[[lean_lib]]
+name = "MAISDecay"
 
 [[require]]
 name = "mathlib"

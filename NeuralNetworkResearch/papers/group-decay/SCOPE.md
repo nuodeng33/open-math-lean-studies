@@ -8,6 +8,17 @@
 | Theorem 2, critical $t^{-1/2}$ rate and a trajectory with $\|\theta(t)\|\sim g\sqrt{2/t}$ | [Critical-rate proof](../../MAIS-O52/EXTREMIZERS.md) | Replays both gradients at rational softmax mean signs and checks the squared norm prefactor $(2\sqrt g)^2g/2=2g^2$ |
 | Theorem 4, sign-only and empty key sets | [Scaled-loss argument](../../MAIS-O57/CRITICAL-SIGN-SELECTION.md) | General proof by the stratifiable chain rule, a monotone quotient, and compactness |
 
+## Lean verification of parts of Theorem 1
+
+The compiled module `MAIS.Decay` checks the following conclusions about the finite ReLU multiplication table:
+
+- `network_correlation_eq_centered_logits` identifies the sum of neuron correlations with the centered correlation of the actual network logits. `network_bound_iff` establishes width independence of the admissible correlation bounds.
+- `correlation_le_universal` and `network_correlation_le_universal` establish the universal bound for one neuron and for arbitrary finite width.
+- `sign_character_values` checks the correlation and squared norm of the sign witness. `index_two_ratio_isGreatest` certifies that the universal bound is attained and is the exact maximal ratio at every positive finite width when the group has an index-two subgroup.
+- `half_sets_cosets` recovers the common index-two subgroup from the half-size product sets. The manuscript derives the half-size equality hypotheses and classifies the neural extremizers.
+
+General compact attainment, the cross-entropy threshold for minimizers, all Clarke flow and rate conclusions, and the spectral events use the manuscript proofs. [Formal scope](../../Formal/DECAY.md) · [Lean source](../../Formal/MAISDecay.lean) · [Successful build and axiom reports](../../Formal/verification-decay.txt)
+
 ## Relationship to MAIS questions
 
 - **O52.** The collapse threshold is independent of width and has order $1/p$ on odd cyclic groups. The limiting normalized count $N_\delta$ in the time-then-prime limit remains open. The strict bound for odd orders gives no uniform positive gap in the scaled threshold. [Pinned O52](https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/open-problems/MAIS-O52.md)

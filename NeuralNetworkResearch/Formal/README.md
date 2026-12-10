@@ -31,3 +31,5 @@ lake build
 [verification.txt](verification.txt) records the local compilation against an
 existing build of the same pinned mathlib revision. The replay emits an
 `.olean` and prints the dependencies of the headline results.
+
+The [A5 formalization](DECAY.md) is a separate module in the same Lake project.
