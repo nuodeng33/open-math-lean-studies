@@ -36,3 +36,5 @@ $4+m>T$。迟参数二次和未列目标误差至少 8。
 复现：当前目录运行 bash mf790-Lunit-h25-second-freeze-late/replay.sh "$PWD"；
 保存的日志应给 30 个确切混合零。
 不包含 $e=6/5$、更浅几何及全局 B/ d(6)。
+
+**核验状态更新：** 低 9 不是原零式；本节的覆盖范围由 [§807 原反馈纠错](807-original-feedback-equation-scope-correction.md) supersede。原代数计算仍可复现；仅保留 §807 重新确认的推论。

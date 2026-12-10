@@ -49,3 +49,5 @@ $m>2$，§786 所列几个四阶余式没有非零迟入项可以直接排除候
 
 复现：从本目录运行 bash mf787-Lunit-h25-late-schur/replay.sh "$PWD"；
 六行行列式及六个余式的 Schur 列与日志逐项比较。
+
+**核验状态更新：** 低 9 不是原零式；本节的覆盖范围由 [§807 原反馈纠错](807-original-feedback-equation-scope-correction.md) supersede。原代数计算仍可复现；仅保留 §807 重新确认的推论。

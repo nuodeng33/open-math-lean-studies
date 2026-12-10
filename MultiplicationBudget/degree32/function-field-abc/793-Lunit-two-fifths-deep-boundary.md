@@ -33,3 +33,5 @@ $d=\min(v(S),v(\delta))<4$，则 $l+d<T$，相应高式首项独存矛盾。
 
 复现：当前目录运行 bash mf793-Lunit-h25-border-mixed-geometry/replay.sh "$PWD"；
 核对 C79 的两个混合行。未处理 $m<2+e$ 或全局 B / d(6)。
+
+**核验状态更新：** 低 9 不是原零式；本节的覆盖范围由 [§807 原反馈纠错](807-original-feedback-equation-scope-correction.md) supersede。原代数计算仍可复现；仅保留 §807 重新确认的推论。

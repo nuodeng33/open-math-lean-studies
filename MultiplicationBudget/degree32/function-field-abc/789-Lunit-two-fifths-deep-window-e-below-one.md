@@ -44,3 +44,5 @@ $z_{25}$ 的系数为 $1/3$，不可能为零。故不存在这种深区的奇�
 
 复现：当前目录运行 bash mf789-Lunit-h25-first-freeze-late/replay.sh "$PWD"；
 验证精确的六组混合响应。$e\ge1$、更浅几何及全局奇偶性仍开放。
+
+**核验状态更新：** 低 9 不是原零式；本节的覆盖范围由 [§807 原反馈纠错](807-original-feedback-equation-scope-correction.md) supersede。原代数计算仍可复现；仅保留 §807 重新确认的推论。

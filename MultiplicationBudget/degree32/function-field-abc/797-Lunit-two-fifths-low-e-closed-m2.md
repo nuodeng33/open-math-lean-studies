@@ -34,3 +34,5 @@ $C_{11}$ 仍只读到 $bF_9$。
 复现：当前目录运行 bash mf797-Lunit-h25-boundary-m2-geometry/replay.sh "$PWD"
 及 bash mf798-Lunit-h25-arbitrary-early-late/replay.sh "$PWD"。
 其他速率及全局 B / $d(6)$ 未结。
+
+**核验状态更新：** 低 9 不是原零式；本节的覆盖范围由 [§807 原反馈纠错](807-original-feedback-equation-scope-correction.md) supersede。原代数计算仍可复现；仅保留 §807 重新确认的推论。

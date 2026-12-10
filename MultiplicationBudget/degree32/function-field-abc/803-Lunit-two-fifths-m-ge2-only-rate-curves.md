@@ -88,3 +88,5 @@ $e\ge3/2$ 时，原上界 $m\le2+e/3\le3e-2$ 已不留严格较高侧。
 
 复现：从本目录分别运行 mf802 和 mf803 下的 replay.sh "$PWD"，
 与两个完整原式日志精确比较。全局 B 与 $d(6)$ 未解。
+
+**核验状态更新：** 低 9 不是原零式；本节的覆盖范围由 [§807 原反馈纠错](807-original-feedback-equation-scope-correction.md) supersede。原代数计算仍可复现；仅保留 §807 重新确认的推论。

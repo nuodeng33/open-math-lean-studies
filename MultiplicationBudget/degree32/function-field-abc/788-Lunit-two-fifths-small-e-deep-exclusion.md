@@ -46,3 +46,5 @@ $F_7=\eta^4z_{25}$、$\lambda=x^2$。
 复现：从当前目录运行 bash mf788-Lunit-h25-late-on-lambda/replay.sh "$PWD"；
 校验真晚敏感度日志。$e\ge2/3$（其中偏轴/迟冻可能同早），
 $m\le2+e$，以及全局 B 与 d(6) 不由本节解决。
+
+**核验状态更新：** 低 9 不是原零式；本节的覆盖范围由 [§807 原反馈纠错](807-original-feedback-equation-scope-correction.md) supersede。原代数计算仍可复现；仅保留 §807 重新确认的推论。

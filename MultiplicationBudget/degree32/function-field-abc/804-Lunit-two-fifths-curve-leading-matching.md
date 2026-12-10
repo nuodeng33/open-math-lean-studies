@@ -39,3 +39,5 @@ $\lambda S\sim-U(3(P-q)^2+q^2)$ 此时给
 $\lambda S\sim-3UP^2$。再用同节 $qS\sim-3F_9/2$ 即得结论。
 低侧曲线未使用这条比例，因为其 $q$ 一般更晚。
 全局 B / $d(6)$ 仍开放。
+
+**核验状态更新：** 低 9 不是原零式；本节的覆盖范围由 [§807 原反馈纠错](807-original-feedback-equation-scope-correction.md) supersede。原代数计算仍可复现；仅保留 §807 重新确认的推论。

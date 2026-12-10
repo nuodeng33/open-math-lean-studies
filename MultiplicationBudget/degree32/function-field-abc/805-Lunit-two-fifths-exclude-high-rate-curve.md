@@ -55,3 +55,5 @@ $\eta^6/x$ 尺度上只留下其他冻结坐标。
 在 $e=3/2$ 与高曲线交会；更浅 $m<2$ 也仍开放。
 复现此次新增系数：当前目录运行
 bash mf804-Lunit-h25-equal-Pq-curve/replay.sh "$PWD"。
+
+**核验状态更新：** 低 9 不是原零式；本节的覆盖范围由 [§807 原反馈纠错](807-original-feedback-equation-scope-correction.md) supersede。原代数计算仍可复现；仅保留 §807 重新确认的推论。

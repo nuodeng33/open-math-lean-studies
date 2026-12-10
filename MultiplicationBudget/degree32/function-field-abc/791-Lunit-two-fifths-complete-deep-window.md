@@ -53,3 +53,5 @@ $l+d+f$；居中至少 $\lambda^2(F,G)^2$，其二次冻层严格零，
 复现：从当前证明目录运行 bash mf791-Lunit-h25-exact-centered-late/replay.sh "$PWD"。
 与 mf791-exact-centered-late.log 逐项比较。同一原图中的
 $m=2+e$ 会出现真几何同阶项，须另作证明。
+
+**核验状态更新：** 低 9 不是原零式；本节的覆盖范围由 [§807 原反馈纠错](807-original-feedback-equation-scope-correction.md) supersede。原代数计算仍可复现；仅保留 §807 重新确认的推论。

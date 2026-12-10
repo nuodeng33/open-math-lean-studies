@@ -78,3 +78,5 @@ $\lambda(F,G,Z)^2$ 再乘一个几何量；离开中心的差
 复现：运行 bash mf794-Lunit-h25-true-centered-geometry-quadratic/replay.sh "$PWD"；
 另以 verify-combination.py 验算 §782/§793/§794 的组合符号。
 全局 B / d(6) 未解决。
+
+**核验状态更新：** 低 9 不是原零式；本节的覆盖范围由 [§807 原反馈纠错](807-original-feedback-equation-scope-correction.md) supersede。原代数计算仍可复现；仅保留 §807 重新确认的推论。
