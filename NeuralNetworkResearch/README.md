@@ -2,6 +2,10 @@
 
 Independent research module in the existing Open Mathematics with Lean 4 repository. Started 2026-12-10. This branch preserves the existing MF-25, Taylor32, collocation and ReLU expressivity work; it does not supersede any of those projects.
 
+## Published preprints
+
+Minrui Xu published both neural-network preprints on 10 December 2026. For the exact reviewed files cite [A4 v1](https://doi.org/10.5281/zenodo.25040600) or [A5 v1](https://doi.org/10.5281/zenodo.25040669). The [A4 series](https://doi.org/10.5281/zenodo.25040599) and [A5 series](https://doi.org/10.5281/zenodo.25040668) track all versions. [Paper index and citations](papers/README.md) · [public-file verification](release/zenodo-publications.json).
+
 ## Current audited work
 
 Start with the [A4 ledger](A4-AUDIT.md), [A5 ledger](A5-AUDIT.md), [independent referee report](AUDIT-REFEREE.md), and [paper and publication decisions](PUBLICATION-DECISIONS.md). The two English research manuscripts and Chinese guides are filed by mathematical contribution: [clipped projections](papers/clipped-projections/clipped-projections.pdf) · [A4 guide](papers/clipped-projections/READING-GUIDE-zh.md) · [finite-group decay](papers/group-decay/group-decay.pdf) · [A5 guide](papers/group-decay/READING-GUIDE.zh-CN.md). The [Lean package](Formal/README.md) states the formal coverage. Public MAIS threads are listed in the corresponding ledgers.

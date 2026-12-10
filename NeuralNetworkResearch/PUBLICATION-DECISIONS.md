@@ -1,5 +1,7 @@
 # Publication and contribution decisions
 
+**Current publication state.** The depositor manually published both v1 preprints on 10 December 2026: [A4 v1](https://doi.org/10.5281/zenodo.25040600) and [A5 v1](https://doi.org/10.5281/zenodo.25040669). All six public attachments were downloaded and matched to the pinned release. The earlier deposit assessments below are dated pre-publication decisions. See [version history and verification](release/STATUS.md) and the [paper index](papers/README.md).
+
 Decisions on 10 December 2026 use research base e113c70 and [the independent mathematical report](AUDIT-REFEREE.md). The prior [stage-4 organization](PUBLICATION-PLAN.md) is a historical proposal. The [A4](A4-AUDIT.md) and [A5](A5-AUDIT.md) ledgers track the mathematical claims separately.
 
 | Decision | Mathematical reason and scope | Publication disposition |
@@ -27,6 +29,6 @@ Strengthen the existing group-decay manuscript with the new positive-probability
 
 The new [finite-parameter O51 theorem](MAIS-O51/GLOBAL-STRUCTURE.md) uses the one-row bias integral, interval reflection, and variational tilts to exclude whole classes of global optima and to certify first-order regimes. It extends the paired-storage theory, but an evaluated general critical surface is still missing. Keep the complete proof in its existing O51 thread while assessing how much of the corrected phase diagram can be computed; reserve a decision on whether the final result should extend the A4 paper or warrant a separate phase-diagram paper. Neither decision is tied to a paper quota.
 
-### Separate decisions on deposit eligibility
+### Pre-publication decisions on deposit eligibility
 
 The depositor authorizes publication of each eligible work immediately. Editorial engagement, journal review and the breadth of the remaining research program are independent. The records establish targeted human project direction and extensive AI mathematical work. Which additional human research underlies each new manuscript, if any, remains unverified on the current evidence. Sources and dispositions are recorded individually in the [release register](release/STATUS.md). The public MF-25 and Taylor32 bylines and disclosures provide presentation precedent. No new approval process is introduced.
