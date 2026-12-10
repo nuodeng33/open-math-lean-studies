@@ -1,0 +1,41 @@
+Verified 2026-12-10 20:49:35 +08:00
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+
+All cached dependency revisions matched lake-manifest.json.
+mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+The pinned Mathlib.Probability.Distributions.Gaussian.Real target was retrieved with the official mathlib cache tool.
+
+MAISSelectionGaussianSupport.lean SHA-256 E092EEBE37B174E93222DA225D15887C3097951C9C41F079BA70AB57974E3126
+MAISSelectionLaw.lean SHA-256 3EA5379821F3CC79FC0F798FFF3C0BD8F347885D931635516BAAA068E0A1DA97
+
+Working directory E:/mais-neural-research/NeuralNetworkResearch/Formal
+LEAN_PATH contains this project and the pinned dependencies in E:/open-math-lab/MatrixFormal/.lake/packages.
+Command: E:/open-math-lab/MatrixFormal/.tools/lean-4.24.0-windows/bin/lean.exe -o .lake/build/lib/lean/MAISSelectionGaussianSupport.olean MAISSelectionGaussianSupport.lean
+
+'MAIS.SelectionGaussianSupport.product_box_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionGaussianSupport.product_ball_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionGaussianSupport.product_isOpenPosMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionGaussianSupport.product_negativeOrthant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionGaussianSupport.iidGaussian_isProbabilityMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MAIS.SelectionGaussianSupport.gaussianReal_isOpenPosMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionGaussianSupport.iidGaussian_isOpenPosMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionGaussianSupport.iidGaussian_open_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionGaussianSupport.iidGaussian_ball_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionGaussianSupport.iidGaussian_negativeOrthant_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MAIS.SelectionGaussianSupport.limit_law_bounds_of_empty_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MAIS.SelectionGaussianSupport.exists_countable_exception_nonDirac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MAIS.SelectionGaussianSupport.iidGaussian_limit_law_bounds_of_orthant_ball' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+Lean exit code 0
+Emitted MAISSelectionGaussianSupport.olean (236240 bytes)
+Import smoke check: verified open unit ball and negative orthant positivity for two independent standard normal coordinates, and instantiated the non-Dirac implication for a real-time key-set family with one spectral index. Lean exit code 0.

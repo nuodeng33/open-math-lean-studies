@@ -1,0 +1,22 @@
+Verified 2026-12-10 20:51:04 +08:00
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+The cached mathlib revision f897ebcf72cd16f89ab4577d0c826cd14afaafc7 and all dependency revisions matched lake-manifest.json.
+
+Working directory E:/mais-neural-research/NeuralNetworkResearch/Formal
+LEAN_PATH contains .lake/build/lib/lean and the package build directories under E:/open-math-lab/MatrixFormal/.lake/packages.
+Command: E:/open-math-lab/MatrixFormal/.tools/lean-4.24.0-windows/bin/lean.exe -o .lake/build/lib/lean/MAISSelectionFaceProjection.olean MAISSelectionFaceProjection.lean
+MAISSelectionFaceProjection.lean SHA-256 2ADC6EB83DDE650A1BABCDA5AFA13DDE53718FC6E9918F8DED7A031B6AA01498
+
+'MAIS.SelectionFaceProjection.orthogonal_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionFaceProjection.projection_residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionFaceProjection.normalizedProjection_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionFaceProjection.normalizedProjection_close_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionFaceProjection.tangent_orthogonal_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionFaceProjection.tangent_projection_shift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionFaceProjection.projected_gradient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean exit code 0.
+Emitted MAISSelectionFaceProjection.olean (590104 bytes).
+Import smoke check: instantiated the orthogonal gap for the real identity at eigenvalue parameter 0 and tangent cancellation at eigenvalue 1. Lean exit code 0.
+
+The module proves the positive finite-dimensional gap on the orthogonal complement, the exact tangent projection cancellation, and the quantitative gradient transfer. The gradient bound assumes the face angular equation, the Lipschitz gradient comparison, the small projection residual, and the quadratic error bound for the trajectory under consideration.

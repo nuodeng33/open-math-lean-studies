@@ -1,3 +1,11 @@
+import MAISSelectionAnalyticEndpoint
+import MAISSelectionAngularLength
+import MAISSelectionEnergy
+import MAISSelectionFaceProjection
+import MAISSelectionFaceTaylor
+import MAISSelectionGaussianSupport
+import MAISSelectionRadialFlow
+import MAISSelectionTaylorRemainder
 import MAISSelectionCutoff
 import MAISSelectionFace
 import MAISSelectionFiniteDescent
@@ -5,6 +13,7 @@ import MAISSelectionLaw
 import MAISSelectionNonzeroLimit
 import MAISSelectionRelativeFlow
 import MAISSelectionSlowTime
+import MAISSelectionSlowDissipation
 import MAISSelectionVariance
 
 /-! Run using `lake env lean --trust=0 O5KernelCheckpoint.lean` after `lake build`.
@@ -20,3 +29,12 @@ This audits the listed components rather than the full trajectory theorem. -/
 #print axioms MAIS.SelectionRelativeFlow.ae_eventually_flat_of_piecewise_linear_flow
 #print axioms MAIS.SelectionSlowTime.slowClock_of_integral_radius
 #print axioms MAIS.SelectionVariance.lossQuotient_deriv_nonneg
+#print axioms MAIS.SelectionAngularLength.angular_limit
+#print axioms MAIS.SelectionAnalyticEndpoint.cubic_tensor_endpoint
+#print axioms MAIS.SelectionEnergy.integral_energy_of_integral_velocity
+#print axioms MAIS.SelectionFaceProjection.projected_gradient_bound
+#print axioms MAIS.SelectionFaceTaylor.exists_centered_face_remainder
+#print axioms MAIS.SelectionGaussianSupport.iidGaussian_limit_law_bounds_of_orthant_ball
+#print axioms MAIS.SelectionRadialFlow.hasDerivAt_normSq_normalized
+#print axioms MAIS.SelectionTaylorRemainder.exists_relative_remainder_bound
+#print axioms MAIS.SelectionSlowDissipation.correctedQuotient_deriv_le

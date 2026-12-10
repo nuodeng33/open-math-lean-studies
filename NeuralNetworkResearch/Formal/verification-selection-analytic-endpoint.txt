@@ -1,0 +1,28 @@
+Verified 2026-12-10 20:53:10 +08:00
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+
+All cached dependency revisions matched lake-manifest.json.
+mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+The analytic finite-order factorization is imported from Mathlib.Analysis.Analytic.IsolatedZeros.
+
+MAISSelectionAnalyticEndpoint.lean SHA-256 CDDD76CA6F1AD4D1BA0F778C5A69471F27AD11F4DB3D39E85F19143AF2897351
+
+Working directory E:/mais-neural-research/NeuralNetworkResearch/Formal
+LEAN_PATH contains the pinned dependencies in E:/open-math-lab/MatrixFormal/.lake/packages.
+Command: E:/open-math-lab/MatrixFormal/.tools/lean-4.24.0-windows/bin/lean.exe -o .lake/build/lib/lean/MAISSelectionAnalyticEndpoint.olean MAISSelectionAnalyticEndpoint.lean
+
+'MAIS.SelectionAnalyticEndpoint.norm_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionAnalyticEndpoint.normalized_smul_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionAnalyticEndpoint.continuousAt_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionAnalyticEndpoint.eventually_zero_or_tendsto_normalized_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MAIS.SelectionAnalyticEndpoint.tendsto_decayClock_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionAnalyticEndpoint.eventually_zero_or_tendsto_normalized_atTop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MAIS.SelectionAnalyticEndpoint.cubic_tensor_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean exit code 0
+Emitted MAISSelectionAnalyticEndpoint.olean (295264 bytes)
+Import smoke check: instantiated the right-hand dichotomy for (s^2 (1+s), s^3) and the physical-time cubic-map result for z(s) = 1+s, V(x) = x^3, and decay 1. Lean exit code 0.

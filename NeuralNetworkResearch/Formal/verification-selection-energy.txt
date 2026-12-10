@@ -1,0 +1,23 @@
+Verified 2026-12-10 20:50:02 +08:00
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Cached dependency revisions match lake-manifest.json.
+Pinned Mathlib revision f897ebcf72cd16f89ab4577d0c826cd14afaafc7.
+
+Working directory E:/mais-neural-research/NeuralNetworkResearch/Formal
+LEAN_PATH contains .lake/build/lib/lean and the dependency build directories under E:/open-math-lab/MatrixFormal/.lake/packages.
+Command: E:/open-math-lab/MatrixFormal/.tools/lean-4.24.0-windows/bin/lean.exe --trust=0 -o .lake/build/lib/lean/MAISSelectionEnergy.olean MAISSelectionEnergy.lean
+MAISSelectionEnergy.lean SHA-256 D4700B5171D77B2227AB5773F1BB00DA3660FD39B4857CF3ACF69B861B415219
+
+'MAIS.SelectionEnergy.euclideanCovector_apply_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionEnergy.ae_tangent_of_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionEnergy.ae_hasDerivAt_objective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionEnergy.ae_hasDerivAt_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionEnergy.ae_hasDerivAt_energy_on_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionEnergy.lipschitzOnWith_objective_closedBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionEnergy.integral_energy_on_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionEnergy.integral_energy_of_integral_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean exit code 0.
+Emitted MAISSelectionEnergy.olean (1057936 bytes).
+
+The almost-everywhere chain rule uses a continuous path and its almost-everywhere derivative on the time domain. The interval identity for the integral velocity formulation uses the Bochner integral equation for parameter increments and the Euclidean Clarke inclusion. The Lipschitz bound on each compact time interval is proved from these hypotheses.
