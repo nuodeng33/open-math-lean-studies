@@ -1,3 +1,49 @@
+O45 Hermite trace and signature certificate replay, 2026-12-11 (Asia/Shanghai)
+Verified proof and O45 manuscript source: f253402703847c4f999cca7222ec38e478e6dff9
+Verified Formal subtree: da6fa6d471f43f0496f439995657f4d42b2c1b59
+Previous integration replay: 96adbdb19471b7a90015c23eaa4cb7ce87c76294
+
+Full Lake build: exit 0, 3483 jobs, 463 named results.
+All 450 prior reports have identical sorted axiom sets.
+MAISRealSignature.lean with --trust=0: exit 0, five named reports.
+MAISHermiteQuery.lean with --trust=0: exit 0, eight named reports.
+All 13 new reports match the full build and use only
+Classical.choice, Quot.sound, and propext.
+The toolchain and package lockfile are unchanged. The extra mathlib
+import closure built from the existing pins.
+The previously recorded two linter warnings also appear.
+
+Project-local imports
+MAISRealSignature: mathlib only
+MAISHermiteQuery: MAISRealSignature, MAISPolynomialSigns
+Both new modules are grouped under the MAISHermiteQuery Lake target.
+
+The proof checks inertia invariance, both kinds of irreducible factor,
+the quotient trace formula, monic Euclidean square-free reduction,
+and matrix entries by remainders. The univariate result checks supplied
+invertible congruence certificates. Automatic pivot generation and the
+uniform parameter-dependent elimination still use the manuscript proof.
+
+MAIS-O45.pdf: 10 pages, SHA256 071baecc61f02d432533ecd6e73f6b7f666b6f22c38da6eeeb11f2a70438556f
+Compiled from the corresponding LaTeX with Tectonic and rendered page 10.
+All five existing O45 and O51 exact arithmetic checkers reran with exit 0
+and the counts in the earlier replay reproduced.
+
+New named axiom reports
+MAIS.HermiteQuery.exists_satisfying_iff_hermite: Classical.choice, Quot.sound, propext
+MAIS.HermiteQuery.exists_satisfying_iff_hermite_congruences: Classical.choice, Quot.sound, propext
+MAIS.HermiteQuery.hasSignature_hermite: Classical.choice, Quot.sound, propext
+MAIS.HermiteQuery.hasSignature_of_hermite_congruence: Classical.choice, Quot.sound, propext
+MAIS.HermiteQuery.hermite_entry_eq_sum_remainder: Classical.choice, Quot.sound, propext
+MAIS.HermiteQuery.testPolynomial_eq_euclidean: Classical.choice, Quot.sound, propext
+MAIS.HermiteQuery.testPolynomial_roots: Classical.choice, Quot.sound, propext
+MAIS.HermiteQuery.testPolynomial_squarefree: Classical.choice, Quot.sound, propext
+MAIS.RealSignature.HasSignature.unique: Classical.choice, Quot.sound, propext
+MAIS.RealSignature.diagonalSignature_eq_of_isometry: Classical.choice, Quot.sound, propext
+MAIS.RealSignature.hasSignature_weightedTrace_complex: Classical.choice, Quot.sound, propext
+MAIS.RealSignature.hasSignature_weightedTrace_prod: Classical.choice, Quot.sound, propext
+MAIS.RealSignature.hasSignature_weightedTrace_real: Classical.choice, Quot.sound, propext
+
 O45 univariate sign feasibility replay, 2026-12-11 (Asia/Shanghai)
 Verified proof and O45 manuscript source: a5a9f315ce994f90386f31886adca15705525d81
 Verified Formal subtree: 1e833cbf5998be4c2476e2afaf8dfc533abab420
