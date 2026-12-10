@@ -62,3 +62,27 @@ For a segmented replay, the same command accepts `--activation-range LO HI` with
 | $[7/8,15/16]$ | 606 |
 | $[15/16,31/32]$ | 512 |
 | $[31/32,1]$ | 399 |
+
+## Local stability when additional columns are allowed
+
+For $m>3$, pad the optimized planar equilateral encoder with zero columns and give those rows their mean bias. There is a unique activation $\bar q\in(0.91829148,0.91829149)$ separating a strict unconstrained local minimum modulo rotations for $0<q<\bar q$ from a point with a decreasing quadratic direction for $\bar q<q<1$. In the unstable range that direction is feasible at every cap $c\ge\sqrt3/2$. These conclusions concern the padded equilateral model at fixed sparsity.
+
+Write $a=C/H$ for the common optimal squared length, with moments evaluated at the symmetric normalized bias $\beta_*(q)$. Use $\mu=q/2$ and $v=q/3-q^2/4$. A new column $z_j$ contributes $G_{ij}=W_i\cdot z_j$ to each active row. Absorb $\mu G_{ij}$ into the bias coordinates so the added inputs are centered. Their linear contribution averages to zero. In an active row, their second-order contribution is
+$$
+\frac{v}{2}\ell_{bb}\sum_{j>3}(W_i\cdot z_j)^2,
+\qquad \ell_{bb}=H_{\beta\beta}-2C_{\beta\beta}/a .
+$$
+Here $\ell_{bb}$ is the original row loss curvature in the raw bias $b=a\beta$ at fixed $a$ and fixed ratios. The conditional moment formulas are twice continuously differentiable around the reference, including the bias hinge at $\beta=1/2$. Independence of the new inputs gives the variance in this expansion. Centering removes mixed second-order terms between the active parameters and new columns.
+
+The new rows are uniformly unclipped in a neighborhood of the padded model since their base prediction is the positive constant $\mu$. Write $\eta_j$ for their centered mean prediction error. Their squared losses are $v(1-G_{jj})^2+v\sum_{i\ne j}G_{ij}^2+\eta_j^2$. The terms from interactions between new columns are fourth order in their lengths. Since $\sum_{i=1}^3W_iW_i^\top=(3a/2)\operatorname{Id}$ at the base, the quadratic contribution of each new column and centered bias is
+$$
+v\,B(q)\|z_j\|^2+\eta_j^2,\qquad
+B(q)=\frac32\bigl[a(1+H_{\beta\beta}/2)-C_{\beta\beta}\bigr]-2 .
+$$
+With the active Hessian proved above, positivity of $B$ gives the strict local minimum modulo rotations. A negative $B$ gives a decreasing direction by activating one new column. Choosing its line midway between consecutive equilateral projective lines makes its maximum normalized correlation $\cos(\pi/6)=\sqrt3/2$.
+
+For the stability transition, the [exact profile checker](verify_equilateral_profile.py) eliminates $\beta$ between $2C_\beta H-CH_\beta=0$ and
+$$
+3C(1+H_{\beta\beta}/2)-3HC_{\beta\beta}-4H=0.
+$$
+The second polynomial equals $2HB$. In the lower bias chamber, the only interior resultant roots lie in $(0.57361870,0.57361873)$ and $(0.89859673,0.89859675)$. The second is outside that chamber's activation range. On the first bracket the stationary bias lies in $(0.2568,0.2570)$ and the second polynomial is strictly positive there, by rational Bernstein bounds. Hence $B$ has no zero in the lower chamber and its sign is positive. In the upper bias chamber the only interior resultant roots lie in $(0.72012310,0.72012313)$ and $(0.91829148,0.91829149)$. The first is outside that chamber's activation range. At $q=4/5$ and $q=19/20$ the respective signs are positive and negative, by the same root and curvature bounds. Continuity of the moment derivatives across the bias crossing and of the stationary profile gives exactly one sign transition, in the stated bracket.

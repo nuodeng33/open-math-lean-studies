@@ -142,7 +142,45 @@ def check_efficiency_obstructions():
     assert all(a < 0 for a in transform(affine_gap,b,x,lo,hi).all_coeffs())
 
 
+def check_padding_stability():
+    from verify_four_line_cap import bernstein_lower_bound
+
+    b,q,dummy = sp.symbols("b q dummy")
+    chambers = (sp.Rational(1,4),sp.Rational(3,4))
+    expected_roots = (
+        (("0.57361870","0.57361873"),("0.89859673","0.89859675")),
+        (("0.72012310","0.72012313"),("0.91829148","0.91829149")),
+    )
+    tests = (
+        (("0.57361870","0.57361873","0.2568","0.2570",1),),
+        (("0.8","0.8","0.5322","0.5323",1),
+         ("0.95","0.95","0.6915","0.6917",-1)),
+    )
+    for midpoint,expected,rectangles in zip(chambers,expected_roots,tests,strict=True):
+        H,C = chamber_moments(b,q,midpoint)
+        stationary = sp.expand(2*C.diff(b)*H-C*H.diff(b))
+        curvature = sp.expand(3*C*(1+H.diff(b,2)/2)-3*H*C.diff(b,2)-4*H)
+        stationary_int = sp.Poly(stationary,b,q).clear_denoms()[1].as_expr()
+        curvature_int = sp.Poly(curvature,b,q).clear_denoms()[1].as_expr()
+        resultant = sp.resultant(stationary_int,curvature_int,b)
+        intervals = []
+        for factor,_ in sp.factor_list(resultant,q)[1]:
+            intervals.extend(interval for interval,_ in sp.Poly(factor,q).intervals(
+                eps=sp.Rational(1,10**10),inf=0,sup=1) if interval not in ((0,0),(1,1)))
+        assert len(intervals) == len(expected)
+        for (lo,hi),(a,z) in zip(sorted(intervals),expected,strict=True):
+            assert sp.Rational(a) < lo <= hi < sp.Rational(z)
+        for qlo,qhi,blo,bhi,sign in rectangles:
+            active = tuple(map(sp.Rational,(qlo,qhi)))
+            bias = tuple(map(sp.Rational,(blo,bhi)))
+            for point,direction in zip(bias,(1,-1),strict=True):
+                polynomial = direction*stationary.subs(b,point)
+                assert bernstein_lower_bound(polynomial,(q,dummy),(active,(0,1))) > 0
+            assert bernstein_lower_bound(sign*curvature,(q,b),(active,bias)) > 0
+
+
 if __name__ == "__main__":
     check_profile()
     check_efficiency_obstructions()
-    print("equilateral profile and row-efficiency obstructions passed")
+    check_padding_stability()
+    print("equilateral profile, row-efficiency obstructions and padding stability passed")
