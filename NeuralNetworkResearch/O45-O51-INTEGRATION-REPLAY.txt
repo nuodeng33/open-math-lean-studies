@@ -1,3 +1,52 @@
+Symbolic real quantifier elimination replay, 2026-12-11 (Asia/Shanghai)
+Verified proof, manuscript and replay source: 94257bc35a7b4ea2818c609c7a390ea7b580fdf0
+Verified Formal subtree: 330e72c52cc118523c3182a11d71d6325dd84262
+Previous integration replay: 3d67d1925d4cc8211ad6a7c44e03de91346fbba0
+
+Full Lake build: exit 0, 3490 jobs, 478 named results.
+All 468 prior reports have identical sorted axiom sets.
+MAISPolynomialBranches.lean with --trust=0: exit 0, 1 named reports.
+MAISParametricPolynomials.lean with --trust=0: exit 0, 4 named reports.
+MAISParametricSignature.lean with --trust=0: exit 0, 2 named reports.
+MAISParametricElimination.lean with --trust=0: exit 0, 1 named reports.
+MAISRealQuantifierElimination.lean with --trust=0: exit 0, 2 named reports.
+The ten new reports use only Classical.choice, Quot.sound, and propext.
+The two earlier linter warnings still appear. The lockfile is unchanged.
+
+Project-local imports
+MAISPolynomialBranches: mathlib only
+MAISParametricPolynomials: MAISPolynomialBranches
+MAISParametricSignature: MAISPolynomialBranches, MAISSymmetricElimination
+MAISParametricElimination: MAISParametricPolynomials, MAISParametricSignature, MAISHermiteQuery
+MAISRealQuantifierElimination: MAISParametricElimination
+The five new modules share one new Lake target.
+
+The compiler removes successive real quantifiers from rational-coefficient
+polynomial formulas and produces a finite polynomial-sign tree in the
+remaining parameters. Lean checks symbolic division and GCD with
+degree drops, sign-only Hermite pivoting, and composition of projections.
+The --trust=0 replay checks the image of squaring and an alternating
+universal/existential formula. The six existing Python scripts passed.
+Mathlib's polynomial representations are noncomputable. This replay
+checks the symbolic theorem and its interfaces, without timing native
+symbolic tree generation. O45-specific input assembly follows the paper.
+The O51-specific encoding and candidate selection still need a Lean link.
+
+MAIS-O45.pdf: 10 pages, SHA256 5c7096885f2d9694e263022075326317b4fc24580843287a327100fa73ade538
+Compiled from the corresponding LaTeX with Tectonic and rendered page 10.
+
+New named axiom reports
+MAIS.ParametricElimination.compileExists_correct: Classical.choice, Quot.sound, propext
+MAIS.ParametricPolynomials.divMod_correct: Classical.choice, Quot.sound, propext
+MAIS.ParametricPolynomials.gcd_correct: Classical.choice, Quot.sound, propext
+MAIS.ParametricPolynomials.leading_correct: Classical.choice, Quot.sound, propext
+MAIS.ParametricPolynomials.makeMonic_correct: Classical.choice, Quot.sound, propext
+MAIS.ParametricSignature.hasSignature_compileSignature: Classical.choice, Quot.sound, propext
+MAIS.ParametricSignature.run_compileSignature: Classical.choice, Quot.sound, propext
+MAIS.PolynomialBranches.Expr.run_signTree: Classical.choice, Quot.sound, propext
+MAIS.RealQuantifierElimination.Formula.eliminate_correct: Classical.choice, Quot.sound, propext
+MAIS.RealQuantifierElimination.project_correct: Classical.choice, Quot.sound, propext
+
 O45 automatic symmetric elimination and rational replay, 2026-12-11 (Asia/Shanghai)
 Verified proof, manuscript and replay source: bf40854a0c925230cd19d154bf7c73f21cb099eb
 Verified Formal subtree: f9df8c1d4b041ed1db4a3e7124ecf4a32979505a
