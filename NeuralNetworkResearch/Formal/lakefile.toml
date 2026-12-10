@@ -1,0 +1,11 @@
+name = "MAISFormal"
+version = "0.1.0"
+defaultTargets = ["MAISClipping"]
+
+[[lean_lib]]
+name = "MAISClipping"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"

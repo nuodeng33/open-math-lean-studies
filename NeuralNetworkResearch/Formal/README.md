@@ -1,0 +1,33 @@
+# Lean verification of the O48 and O49 clipping witnesses
+
+[MAISClipping.lean](MAISClipping.lean) defines the two-feature expectation by
+integrating against the four components of the independent sparse-uniform
+input law. The components are the atom at `(0,0)`, the two singleton axes,
+and the uniform square. The proof evaluates the required real integrals.
+
+| Lean theorem | Verified claim |
+| --- | --- |
+| `MAIS.mean_prediction_loss` | The error of predicting one sparse-uniform coordinate by its mean equals its variance. |
+| `MAIS.clipped_pair_bound` | The clipped opposite projection improves the affine loss by at least `(1-s)·s^4/6`. |
+| `MAIS.scaled_pair_expectation`, `MAIS.scaled_pair_optimal_value` | The zero-bias opposite pair has the stated quadratic loss at each nonnegative scale and the stated value at the chosen scale. |
+| `MAIS.o48_near_alignment_witness` | Given `2 ≤ k < m` and positive alignment tolerance, an explicit shared-anchor decoder produces the clipped pair predictions. The loss expression for `r = min(k-1,m-k)` pairs is at least `r·(1-s)·s^4/6` below the aligned baseline. |
+| `MAIS.o49_block_witness` | With `n > 0` tied opposite pairs and any number of mean-predicted coordinates, actual pair weights and equal biases make the block loss strictly less than both proposed costs. |
+
+The manuscript supplies the independent block assembly for the full network,
+the O48 aligned-optimum and right-limit arguments, and the O48 one-neuron
+case. The Lean theorems use explicit block loss expressions. The O49
+rank-one partition, recovery classification, and high-sparsity optimizer
+results remain outside this formalization.
+
+## Replay
+
+With the pinned Lean toolchain on PATH, run these commands in this directory.
+
+```sh
+lake exe cache get
+lake build
+```
+
+[verification.txt](verification.txt) records the local compilation against an
+existing build of the same pinned mathlib revision. The replay emits an
+`.olean` and prints the dependencies of the headline results.
