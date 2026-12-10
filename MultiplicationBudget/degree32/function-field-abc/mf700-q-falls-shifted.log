@@ -1,0 +1,18 @@
+17 2*F4*U - F7 -3*DD*F4 - F**2*LL*U + F*G*LL - F*LL*U + F11*F4*WW + F12*U*WW - 2*F4*F8*U*WW + F7*F8*WW - G*LL + 3*KK11 + 3*LL*U - 3*PP*U
+18 2*F*F4 - 3*F4 - F6 3*A - F**3*LL + 3*F**2*LL + F*F12*WW - 2*F*F4*F8*WW - 3*F*LL - 3*F*PP + F10*F4*WW - F12*WW + F4*F8*WW + F6*F8*WW + KK*U**2 + LL + 6*PP
+15 F*F7 + F4*G - 2*F4*U + F6*U - 2*F7 - F9 -2*DD*F*F4 + 6*DD*F4 - 2*DD*F6 - F**2*G*LL + F**2*LL*U + 2*F*F12*U*WW/3 - 4*F*F4*F8*U*WW/3 - F*F7*F8*WW + 2*F*G*LL - F*LL*U - 4*F*PP*U + F10*F7*WW - F11*F4*WW + F11*F6*WW + 2*F12*G*WW/3 - 2*F12*U*WW - F4*F8*G*WW/3 + 4*F4*F8*U*WW - F6*F8*U*WW + 2*F7*F8*WW - G*LL - G*PP + 3*KK11 + 9*PP*U + 3*VV
+23 -4*F*F4*U/3 + 2*F4*G/3 + 2*F4*U + 2*F7 - F9 2*A*U + 2*DD*F*F4 - 10*DD*F4 + 2*DD*F6 + 4*F**2*LL*U - 2*F*G*LL + 2*F*KK11 - 14*F*LL*U + 4*F*PP*U - 32*F*SS*U/3 + G*LL - 2*G*SS/3 - 6*KK11 + 16*LL*U - 12*PP*U + 30*SS*U + 2*VV
+19 F*F11 - 4*F*F8*U/3 + F10*U - F11 + 2*F8*G/3 -2*A*F4*U + 2*A*F7 - DD*F10 + 2*DD*F8 - 4*F**2*F4*LL*U/3 + 4*F**2*F6*LL*U/3 + 2*F*F4*G*LL/3 - 2*F*F4*KK11 + 2*F*F4*LL*U + 4*F*F4*PP*U/3 - 2*F*F6*G*LL/3 - 2*F*F6*LL*U - F*F7*LL - 2*F*F7*PP - 2*F4*G*PP/3 - 4*F4*LL*U + 4*F4*PP*U + 2*F4*VV + 2*F6*KK11 + 3*F6*LL*U - 2*F6*PP*U + F7*LL + 4*F7*PP
+P=q=0 raw low7/feedback [-2*B*(5*DD*F*RR + 2*DD*II - 12*DD*RR - F*JJ - 2*F*RR*U - II*U + 2*JJ + 5*RR*U), 2*B*(3*DD*RR*Z + F*RR + II - JJ*Z - RR*U*Z - 3*RR)]
+Jacobian 4*B**2*(2*DD*Z - F - U*Z + 2)
+5 -RR**3*(8*DD - 3*U)
+6 RR**3*(3*F - 8)
+3 RR**3*(6*DD*F - 24*DD - 2*F*U + G + 6*U)/3
+11 0
+9 0
+exact zero-source family at h=3U/8 with q,t inverse small
+actual q descending pivot -360*B**2*U
+q small homogeneous degree 1 [-2*PP, PP*U/4, 3*RR, RR*U/8, -PP*U/4, 0]
+q small homogeneous degree 2 [(67*F*PP*U - 7*F*SS*U - 8*G*PP + 8*G*SS - 960*PP*delta + 960*SS*delta)/(60*U), -(7*F*PP*U - 7*F*SS*U - 8*G*PP + 8*G*SS - 640*PP*delta + 960*SS*delta)/160, -F*RR - 12*PP**2, 3*RR*delta, -(19*F*PP*U + 21*F*SS*U - 56*G*PP - 24*G*SS + 480*PP*delta - 2880*SS*delta)/240, -(PP - SS)*(7*F*U - 8*G - 960*delta)/(20*U)]
+q small homogeneous degree 3 [-(PP - SS)*(189*F**2*U**2 - 132*F*G*U - 27520*F*U*delta - 96*G**2 - 17920*G*delta - 768000*delta**2)/(1200*U**2), (PP - SS)*(707*F**2*U**2 - 1676*F*G*U - 111840*F*U*delta + 992*G**2 + 111360*G*delta - 921600*delta**2)/(9600*U), -3*PP*(19*F*PP*U - 49*F*SS*U - 56*G*PP + 56*G*SS - 6720*PP*delta + 6720*SS*delta)/(20*U), -PP*(42*F*PP*U - 49*F*SS*U - 48*G*PP + 56*G*SS - 4608*PP*delta + 6720*SS*delta)/96, (63*F**2*PP*U**2 - 63*F**2*SS*U**2 - 324*F*G*PP*U + 324*F*G*SS*U - 17440*F*PP*U*delta - 1760*F*SS*U*delta + 288*G**2*PP - 288*G**2*SS + 47360*G*PP*delta - 47360*G*SS*delta + 1536000*PP*delta**2 - 1536000*SS*delta**2)/(4800*U), -(PP - SS)*(231*F**2*U**2 - 348*F*G*U - 30080*F*U*delta + 96*G**2 + 17920*G*delta + 768000*delta**2)/(400*U**2)]
+Q_FALLS_3OVER8_NONCANCEL_EXCLUDED
