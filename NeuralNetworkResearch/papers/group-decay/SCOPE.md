@@ -50,4 +50,4 @@ Bach's variation-norm framework supplies the general dual viewpoint for positive
 
 ## AI assistance and evidence
 
-Minrui Xu chose the research objectives, specified the scope of verification, and asked for distinct selected circuits that solve the task. OpenAI Codex agents developed the constructions and proofs, drafted the manuscript, and implemented the Lean formalization and exact checks. Separate Codex agents independently checked the arguments. Human proof review has not been recorded. [Author ORCID](https://orcid.org/0009-0004-9123-7093) · [A5 audit](../../A5-AUDIT.md) · [AI referee report](../../AUDIT-REFEREE.md) · [O57 proof audit](../../MAIS-O57/TASK-SELECTION-REVIEW.md)
+OpenAI Codex agents developed and checked the mathematical arguments, drafted the manuscript, and wrote and ran the verification code. The named author is responsible for the manuscript. [Author ORCID](https://orcid.org/0009-0004-9123-7093) · [A5 audit](../../A5-AUDIT.md) · [AI referee report](../../AUDIT-REFEREE.md) · [O57 proof audit](../../MAIS-O57/TASK-SELECTION-REVIEW.md)
