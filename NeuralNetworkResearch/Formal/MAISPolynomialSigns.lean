@@ -25,7 +25,7 @@ def signs {ι : Type*} (p : ι → ℝ[X]) (x : ℝ) : ι → SignType :=
 
 /-- The signs of the leading monomials as the variable tends to positive or
 negative infinity. At the negative end, odd degrees reverse the sign. -/
-def endSigns {ι : Type*} (p : ι → ℝ[X]) (right : Bool) : ι → SignType :=
+def endSigns {K ι : Type*} [Field K] [LinearOrder K] (p : ι → K[X]) (right : Bool) : ι → SignType :=
   fun i => SignType.sign ((p i).leadingCoeff * (if right then 1 else -1) ^ (p i).natDegree)
 
 private theorem eventually_sign_atTop (p : ℝ[X]) :
@@ -64,10 +64,10 @@ theorem eventually_endSigns_left {ι : Type*} [Finite ι] (p : ι → ℝ[X]) :
   exact funext hx
 
 /-- Constants, including zero polynomials, do not cut the real line. -/
-def cuttingPolynomial {ι : Type*} [Fintype ι] (p : ι → ℝ[X]) : ℝ[X] :=
+def cuttingPolynomial {K ι : Type*} [Field K] [Fintype ι] (p : ι → K[X]) : K[X] :=
   ∏ i ∈ Finset.univ.filter (fun i => (p i).natDegree ≠ 0), p i
 
-theorem cuttingPolynomial_ne_zero {ι : Type*} [Fintype ι] (p : ι → ℝ[X]) :
+theorem cuttingPolynomial_ne_zero {K ι : Type*} [Field K] [Fintype ι] (p : ι → K[X]) :
     cuttingPolynomial p ≠ 0 := by
   apply Finset.prod_ne_zero_iff.mpr
   intro i hi hz

@@ -14,7 +14,7 @@ Read [the paper](MAIS-O45/MAIS-O45.pdf) or its [Markdown source](MAIS-O45/SOLUTI
 - In [MAISO45Integrals](Formal/MAISO45Integrals.lean), `optimalDictionary_eq_sum_sectorKernel` connects the cyclic cover to the original unit-ball problem at every optimizer. The individual population kernels split into the origin, axes and area. The origin contributes zero. The module also verifies the polynomial primitive on each axial interval between cuts.
 - [MAISO45ClippedArea](Formal/MAISO45ClippedArea.lean) proves `squareIntegral_eq` and `maskedSquareIntegral_eq`. Finite affine guards, with strict and weak boundaries, determine vertical strips on which polynomial primitives evaluate the integral. [MAISO45AreaKernel](Formal/MAISO45AreaKernel.lean) applies this formula to all four quadrant densities and four half-axis masses. Its `optimalDictionary_eq_sum_evaluatedKernels` checks the equality for every optimizer, with the sector selector assigning boundary points once. [MAISO45Kernel](Formal/MAISO45Kernel.lean) separately checks the reference-triangle monomial integral. The width-independent bound for the polygon construction is established in the manuscript.
 - [MAISPolynomialSigns](Formal/MAISPolynomialSigns.lean) proves `exists_satisfying_iff_queries`, the univariate feasibility test using leading signs and finitely many Tarski queries. The proof handles constants, zero polynomials and repeated roots, and verifies the exact sign-count inversion.
-- [MAISRealSignature](Formal/MAISRealSignature.lean) proves invariance of the diagonal signature and the contributions of the real and complex trace factors. [MAISHermiteQuery](Formal/MAISHermiteQuery.lean) proves the Euclidean formula for removing repeated factors, `hasSignature_hermite`, and the remainder formula for the matrix entries. Its `exists_satisfying_iff_hermite_congruences` checks the univariate answer from supplied invertible congruence certificates. The pivot algorithm and uniform generation of parameter-dependent branches are described in Section 3.
+- [MAISRealSignature](Formal/MAISRealSignature.lean) proves invariance of the diagonal signature and the contributions of the real and complex trace factors. [MAISHermiteQuery](Formal/MAISHermiteQuery.lean) proves the Euclidean formula for removing repeated factors, `hasSignature_hermite`, and the remainder formula for the matrix entries. [MAISSymmetricElimination](Formal/MAISSymmetricElimination.lean) proves that automatic pivot selection and Schur complements compute the signature, including singular forms and zero diagonals. The theorem `rationalFeasible_correct` connects the rational-coefficient rule to feasibility over the reals. Lean can execute the matrix routine on rational matrices. Mathlib's univariate polynomial representation in this proof is noncomputable, and the SymPy replay runs the full arithmetic procedure separately. Section 3 gives the uniform construction of parameter-dependent branches.
 
 From the repository root:
 
@@ -22,9 +22,10 @@ From the repository root:
 python -B NeuralNetworkResearch/verify_adjacent_kernel.py
 python -B NeuralNetworkResearch/MAIS-O45/check_transfer.py
 python -B NeuralNetworkResearch/MAIS-O45/check_planar_recovery.py
+python -B NeuralNetworkResearch/MAIS-O45/verify_hermite.py
 ```
 
-Expect 248 exact pointwise comparisons, 14 exact population comparisons and passing transfer and planar checks. The first two commands need only Python's standard library. The planar script uses SymPy.
+Expect 248 exact pointwise comparisons, 14 exact population comparisons, passing transfer and planar checks, and seven rational-coefficient Hermite cases. The Hermite replay also checks that the balanced O51 stationary polynomial has exactly one root in the stated interval. The first two commands need only Python's standard library. The last two use SymPy.
 
 ## O51
 
@@ -60,7 +61,9 @@ lake env lean --trust=0 MAISO45ClippedArea.lean
 lake env lean --trust=0 MAISO45AreaKernel.lean
 lake env lean --trust=0 MAISPolynomialSigns.lean
 lake env lean --trust=0 MAISRealSignature.lean
+lake env lean --trust=0 MAISSymmetricElimination.lean
 lake env lean --trust=0 MAISHermiteQuery.lean
+lake env lean --trust=0 ../MAIS-O45/verify_hermite.lean
 lake env lean --trust=0 MAISO51PureLocal.lean
 lake env lean --trust=0 MAISO51Threshold.lean
 lake env lean --trust=0 MAISStationaryValues.lean

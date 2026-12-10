@@ -1,5 +1,6 @@
 import MAISRealSignature
 import MAISPolynomialSigns
+import MAISSymmetricElimination
 import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.RingTheory.Polynomial.Radical
 import Mathlib.Algebra.Squarefree.Basic
@@ -16,7 +17,7 @@ formula for the original quotient.
 -/
 
 open Polynomial SignType QuadraticMap UniqueFactorizationMonoid
-open MAIS.RealSignature MAIS.PolynomialSigns
+open MAIS.RealSignature MAIS.PolynomialSigns MAIS.SymmetricElimination
 open scoped Polynomial
 
 namespace MAIS.HermiteQuery
@@ -212,39 +213,28 @@ theorem hermite_entry_eq_sum_remainder {p : ℝ[X]} (hp : p.Monic) (g : ℝ[X])
 
 /-- The polynomial-remainder matrix is computable from the coefficients
 once the monic test polynomial is supplied. -/
-def hermiteMatrix (p g : ℝ[X]) : Matrix (Fin p.natDegree) (Fin p.natDegree) ℝ :=
+def hermiteMatrix {K : Type*} [Field K] (p g : K[X]) : Matrix (Fin p.natDegree) (Fin p.natDegree) K :=
   fun i j => ∑ k : Fin p.natDegree, ((g * X ^ (i.val + j.val + k.val)) %ₘ p).coeff k.val
 
 theorem hasSignature_of_matrix_congruence {ι : Type*} [Fintype ι] [DecidableEq ι]
     (H T : Matrix ι ι ℝ) (w : ι → ℝ) (ht : IsUnit T.det)
     (hc : T.transpose * H * T = Matrix.diagonal w) :
     HasSignature H.toBilin'.toQuadraticMap (diagonalSignature w) := by
-  let e := T.toLinearEquiv (Pi.basisFun ℝ ι) ht
-  have he (x : ι → ℝ) : e x = T.toLin' x := by
-    change Matrix.toLin (Pi.basisFun ℝ ι) (Pi.basisFun ℝ ι) T x = _
-    rw [Matrix.toLin_eq_toLin']
-  have hi : (weightedSumSquares ℝ w).IsometryEquiv H.toBilin'.toQuadraticMap :=
-    { e with
-      map_app' := fun x => by
-        change H.toBilin'.toQuadraticMap (e x) = weightedSumSquares ℝ w x
-        have hh := LinearMap.congr_fun (LinearMap.congr_fun (Matrix.toBilin'_comp H T T) x) x
-        change H.toBilin' (T.toLin' x) (T.toLin' x) =
-          (T.transpose * H * T).toBilin' x x at hh
-        rw [hc] at hh
-        rw [he, LinearMap.BilinMap.toQuadraticMap_apply, hh, Matrix.toBilin'_apply',
-          weightedSumSquares_apply]
-        simp only [dotProduct, Matrix.mulVec_diagonal, smul_eq_mul]
-        apply Finset.sum_congr rfl
-        intro i _
-        ring }
-  exact hasSignature_of_isometry hi.symm (hasSignature_weightedSumSquares _)
+  have he := congruenceIsometry H T ht
+  rw [hc] at he
+  apply hasSignature_of_isometry he.symm
+  have hdiag : (Matrix.diagonal w).toBilin'.toQuadraticMap = weightedSumSquares ℝ w := by
+    ext1 x
+    rw [LinearMap.BilinMap.toQuadraticMap_apply, Matrix.toBilin'_apply', weightedSumSquares_apply]
+    simp only [dotProduct, Matrix.mulVec_diagonal, smul_eq_mul]
+    exact Finset.sum_congr rfl fun _ _ => by ring
+  rw [hdiag]
+  exact hasSignature_weightedSumSquares _
 
-/-- A congruence certificate for the remainder matrix certifies the
-signature of the quotient trace form. -/
-theorem hasSignature_of_hermite_congruence {p : ℝ[X]} (hp : p.Monic) (g : ℝ[X])
-    (T : Matrix (Fin p.natDegree) (Fin p.natDegree) ℝ) (w : Fin p.natDegree → ℝ)
-    (ht : IsUnit T.det) (hc : T.transpose * hermiteMatrix p g * T = Matrix.diagonal w) :
-    HasSignature (weightedTrace (AdjoinRoot.mk p g)) (diagonalSignature w) := by
+/-- Coordinates of the quotient trace in its power basis. -/
+def hermiteMatrix_isometry {p : ℝ[X]} (hp : p.Monic) (g : ℝ[X]) :
+    (weightedTrace (AdjoinRoot.mk p g)).IsometryEquiv
+      (hermiteMatrix p g).toBilin'.toQuadraticMap := by
   let b := (AdjoinRoot.powerBasis' hp).basis
   let B := (Algebra.traceForm ℝ (AdjoinRoot p)).comp
     (LinearMap.mulLeft ℝ (AdjoinRoot.mk p g)) LinearMap.id
@@ -252,21 +242,29 @@ theorem hasSignature_of_hermite_congruence {p : ℝ[X]} (hp : p.Monic) (g : ℝ[
     ext i j
     rw [BilinForm.toMatrix_apply]
     exact hermite_entry_eq_sum_remainder hp g i j
-  apply hasSignature_of_isometry _ (hasSignature_of_matrix_congruence _ T w ht hc)
   refine { b.equivFun with map_app' := ?_ }
   intro x
   change (hermiteMatrix p g).toBilin' (b.equivFun x) (b.equivFun x) = B x x
   rw [← hB, Matrix.toBilin'_apply']
   simpa using BilinForm.dotProduct_toMatrix_mulVec b B (b.equivFun x) (b.equivFun x)
 
+/-- A congruence certificate for the remainder matrix certifies the
+signature of the quotient trace form. -/
+theorem hasSignature_of_hermite_congruence {p : ℝ[X]} (hp : p.Monic) (g : ℝ[X])
+    (T : Matrix (Fin p.natDegree) (Fin p.natDegree) ℝ) (w : Fin p.natDegree → ℝ)
+    (ht : IsUnit T.det) (hc : T.transpose * hermiteMatrix p g * T = Matrix.diagonal w) :
+    HasSignature (weightedTrace (AdjoinRoot.mk p g)) (diagonalSignature w) :=
+  hasSignature_of_isometry (hermiteMatrix_isometry hp g)
+    (hasSignature_of_matrix_congruence _ T w ht hc)
+
 /-- The two root tests use the product of the cutting polynomial and its
 derivative, except when the derivative is identically zero. -/
-def rawTestPolynomial {ι : Type*} [Fintype ι] (p : ι → ℝ[X]) : ℝ[X] := by
-  classical
+def rawTestPolynomial {K ι : Type*} [Field K] [DecidableEq K] [Fintype ι] (p : ι → K[X]) : K[X] := by
   let P := cuttingPolynomial p
   exact if P.derivative = 0 then P else P * P.derivative
 
-private theorem rawTestPolynomial_ne_zero {ι : Type*} [Fintype ι] (p : ι → ℝ[X]) :
+private theorem rawTestPolynomial_ne_zero {K ι : Type*} [Field K] [DecidableEq K] [Fintype ι]
+    (p : ι → K[X]) :
     rawTestPolynomial p ≠ 0 := by
   unfold rawTestPolynomial
   dsimp only
@@ -424,6 +422,122 @@ theorem exists_satisfying_iff_hermite_congruences {ι : Type*} [Fintype ι] [Dec
     (fun powers => hasSignature_of_hermite_congruence (testPolynomial_monic p) _ _
       (w powers) (ht powers) (hc powers))
 
+/-- The query evaluation using Euclidean GCD, remainder coefficients and
+symmetric elimination. Its input is a list of specialized real polynomials. -/
+def hermiteQueryValue {K ι : Type*} [Field K] [LinearOrder K] [Fintype ι]
+    (p : ι → K[X]) (g : K[X]) : ℤ :=
+  let P := rawTestPolynomial p
+  let Q := normalize (P / EuclideanDomain.gcd P P.derivative)
+  matrixSignature (hermiteMatrix Q g)
+
+private theorem rawTestPolynomial_map {K L ι : Type*} [Field K] [Field L]
+    [DecidableEq K] [DecidableEq L] [Fintype ι] (f : K →+* L) (p : ι → K[X]) :
+    rawTestPolynomial (fun i => (p i).map f) = (rawTestPolynomial p).map f := by
+  have hp : cuttingPolynomial (fun i => (p i).map f) = (cuttingPolynomial p).map f := by
+    simp only [cuttingPolynomial, Polynomial.natDegree_map]
+    exact (map_prod (Polynomial.mapRingHom f) _ _).symm
+  simp only [rawTestPolynomial, hp, derivative_map]
+  by_cases hd : (cuttingPolynomial p).derivative = 0
+  · simp [hd]
+  · simp [hd]
+
+private theorem hermiteMatrix_map {K L : Type*} [Field K] [Field L] (f : K →+* L)
+    {p : K[X]} (hp : p.Monic) (g : K[X]) :
+    hermiteMatrix (p.map f) (g.map f) =
+      ((hermiteMatrix p g).map f).submatrix (finCongr (Polynomial.natDegree_map f))
+        (finCongr (Polynomial.natDegree_map f)) := by
+  ext i j
+  simp only [hermiteMatrix, Matrix.submatrix_apply, Matrix.map_apply, map_sum, finCongr_apply_coe]
+  rw [← Equiv.sum_comp (finCongr (Polynomial.natDegree_map (p := p) f))]
+  apply Finset.sum_congr rfl
+  intro k _
+  rw [← Polynomial.coeff_map, map_modByMonic f hp, Polynomial.map_mul, Polynomial.map_pow, map_X]
+  rfl
+
+private theorem signature_submatrix_finCongr {K : Type*} [Field K] [LinearOrder K]
+    {m n : ℕ} (h : m = n) (A : Matrix (Fin n) (Fin n) K) :
+    matrixSignature (A.submatrix (finCongr h) (finCongr h)) = matrixSignature A := by
+  subst m
+  rfl
+
+/-- Extending the coefficient field preserves all Hermite query results. -/
+theorem hermiteQueryValue_map {K L ι : Type*} [Field K] [Field L]
+    [LinearOrder K] [LinearOrder L] [Fintype ι] (f : K →+* L) (hf : StrictMono f)
+    (p : ι → K[X]) (g : K[X]) :
+    hermiteQueryValue (fun i => (p i).map f) (g.map f) = hermiteQueryValue p g := by
+  let P := rawTestPolynomial p
+  let Q := normalize (P / EuclideanDomain.gcd P P.derivative)
+  have hd : P / EuclideanDomain.gcd P P.derivative ≠ 0 := by
+    intro h
+    have hP : P ≠ 0 := rawTestPolynomial_ne_zero p
+    have hdvd := EuclideanDomain.gcd_dvd_left P P.derivative
+    have hneq : EuclideanDomain.gcd P P.derivative ≠ 0 :=
+      fun hg => hP (zero_dvd_iff.mp (hg ▸ hdvd))
+    exact hP (by simpa only [h, mul_zero] using (EuclideanDomain.mul_div_cancel' hneq hdvd).symm)
+  have hQ : Q.Monic := monic_normalize hd
+  unfold hermiteQueryValue
+  dsimp only
+  rw [rawTestPolynomial_map f p, derivative_map, gcd_map, ← Polynomial.map_div, ← map_normalize]
+  change matrixSignature (hermiteMatrix (Q.map f) (g.map f)) = matrixSignature (hermiteMatrix Q g)
+  rw [hermiteMatrix_map f hQ, signature_submatrix_finCongr, matrixSignature_map f hf]
+
+private theorem endSigns_map {K L ι : Type*} [Field K] [Field L]
+    [LinearOrder K] [LinearOrder L] (f : K →+* L) (hf : StrictMono f)
+    (p : ι → K[X]) (right : Bool) : endSigns (fun i => (p i).map f) right = endSigns p right := by
+  funext i
+  cases right <;> simp only [endSigns, Bool.false_eq_true, if_false, if_true,
+    Polynomial.natDegree_map, Polynomial.leadingCoeff_map, ← map_one f, ← map_neg f,
+    ← map_pow f, ← map_mul f, hf.sign_comp]
+
+theorem hasSignature_hermiteQueryValue {ι : Type*} [Fintype ι] (p : ι → ℝ[X]) (g : ℝ[X]) :
+    HasSignature (weightedTrace (AdjoinRoot.mk (testPolynomial p) g)) (hermiteQueryValue p g) := by
+  have he : hermiteQueryValue p g = matrixSignature (hermiteMatrix (testPolynomial p) g) := by
+    unfold hermiteQueryValue
+    rw [testPolynomial_eq_euclidean]
+  rw [he]
+  apply hasSignature_of_isometry (hermiteMatrix_isometry (testPolynomial_monic p) g)
+  apply hasSignature_matrixSignature
+  apply Matrix.IsSymm.ext
+  intro i j
+  simp only [hermiteMatrix, add_comm j.val i.val]
+
+/-- A complete univariate evaluation on specialized coefficients. The
+remaining parameter symbols, if any, have already been given values. -/
+theorem exists_satisfying_iff_hermiteQueryValue {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (p : ι → ℝ[X]) (accepts : (ι → SignType) → Prop) :
+    (∃ x, accepts (signs p x)) ↔
+      accepts (endSigns p false) ∨ accepts (endSigns p true) ∨
+        ∃ target, accepts target ∧
+          0 < ∑ powers : ι → Fin 3, (∏ i, indicatorCoeff (target i) (powers i)) *
+            (hermiteQueryValue p (∏ i, p i ^ (powers i).val) : ℚ) :=
+  exists_satisfying_iff_hermite p accepts _ (fun _ => hasSignature_hermiteQueryValue p _)
+
+/-- The Boolean decision rule for rational coefficients. Its polynomial
+operations use mathlib's noncomputable representation. -/
+def rationalFeasible {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (p : ι → ℚ[X]) (accepts : (ι → SignType) → Bool) : Bool :=
+  decide (accepts (endSigns p false) ∨ accepts (endSigns p true) ∨
+    ∃ target, accepts target ∧
+      0 < ∑ powers : ι → Fin 3, (∏ i, indicatorCoeff (target i) (powers i)) *
+        (hermiteQueryValue p (∏ i, p i ^ (powers i).val) : ℚ))
+
+/-- The rational computation decides existence of a real, possibly
+irrational, argument satisfying the sign tests. -/
+theorem rationalFeasible_correct {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (p : ι → ℚ[X]) (accepts : (ι → SignType) → Bool) :
+    rationalFeasible p accepts = true ↔
+      ∃ x : ℝ, accepts (signs (fun i => (p i).map (Rat.castHom ℝ)) x) := by
+  have hf : StrictMono (Rat.castHom ℝ) := Rat.cast_strictMono
+  unfold rationalFeasible
+  rw [decide_eq_true_eq, exists_satisfying_iff_hermiteQueryValue (fun i => (p i).map (Rat.castHom ℝ))
+    (fun s => accepts s = true)]
+  have hquery (powers : ι → Fin 3) :
+      (∏ i, ((p i).map (Rat.castHom ℝ)) ^ (powers i).val) =
+        (∏ i, p i ^ (powers i).val).map (Rat.castHom ℝ) := by
+    simp only [← Polynomial.map_pow]
+    exact (map_prod (Polynomial.mapRingHom (Rat.castHom ℝ)) _ _).symm
+  simp only [endSigns_map _ hf, hquery, hermiteQueryValue_map _ hf]
+
 end
 
 #print axioms MAIS.HermiteQuery.hasSignature_hermite
@@ -434,5 +548,8 @@ end
 #print axioms MAIS.HermiteQuery.testPolynomial_eq_euclidean
 #print axioms MAIS.HermiteQuery.exists_satisfying_iff_hermite
 #print axioms MAIS.HermiteQuery.exists_satisfying_iff_hermite_congruences
+#print axioms MAIS.HermiteQuery.hasSignature_hermiteQueryValue
+#print axioms MAIS.HermiteQuery.exists_satisfying_iff_hermiteQueryValue
+#print axioms MAIS.HermiteQuery.rationalFeasible_correct
 
 end MAIS.HermiteQuery

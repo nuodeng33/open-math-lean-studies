@@ -14,6 +14,8 @@ Exact rational lower bound on its value: 877847232032051101991925867/34400000000
 
 The stationary witness is not certified as the full global threshold. Its algebraic root was isolated and all ambient derivative conditions were checked. Analytic completeness of the finite-root construction is the subject of FINITE-ROOT-PHASE-DIAGRAM.md, not a consequence of those tests.
 
+The independent [Hermite replay](../MAIS-O45/verify_hermite.py) verifies existence of a root in ((49/1000,1/20)) and excludes derivative roots in ((0,1)) by exact rational arithmetic. Rolle's theorem yields uniqueness in the isolating interval. Run `python -B NeuralNetworkResearch/MAIS-O45/verify_hermite.py` from the repository root.
+
 Prototype queries using libz3:
 - `python critical_value_selector.py phase 1 9/10 1/20`: exact pure phase, gain 43/1200, loss 37/1200, by variance rigidity.
 - `python critical_value_selector.py threshold 1 9/10 --balanced-only --timeout-ms 3000`: unknown, unresolved chamber (0,2,2), no strict improvements returned. This solver result is not evidence of absence; the separate univariate exact check gives a feasible positive stationary value.
