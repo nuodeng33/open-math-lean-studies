@@ -1,5 +1,7 @@
 # O5 — existence of the limiting selection law for quadratic activation
 
+> The later audit extends the quadratic conclusion to [all-subset support at every fixed positive decay](QUADRATIC-SUPPORT.md) and gives [an exact nonabelian law at one explicit finite cutoff](FINITE-CUTOFF-LAW.md). The proof below records the earlier discovery and its scope.
+
 Source: [MAIS-O5, Problem 5.1](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O5.md), canonical definitions in [MAIS-A5, Section 4](https://github.com/Math-for-AI-Safety/MAIS/blob/main/agendas/A5/MAIS-A5.tex). AI-assisted candidate theorem, 2026-12-10. The original problem includes both quadratic and ReLU activation, fixed lambda,tau>0 and the generic threshold convention. We solve part (a) in the quadratic case, not its entire ReLU case or part (c).
 
 ## 1. Convergence of the parameters

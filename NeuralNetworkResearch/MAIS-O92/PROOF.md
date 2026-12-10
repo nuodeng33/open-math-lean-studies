@@ -1,5 +1,7 @@
 # O92 — active, finite, mixed, non-learning endpoints
 
+> The [softplus audit](SOFTPLUS-SADDLES.md) shows that the finite uniform mixed endpoints of this ReLU construction cannot attract positive Gaussian mass for softplus. Almost-sure alignment for softplus remains open.
+
 Source: [MAIS-O92](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O92.md), successor of O60. AI-assisted candidate partial theorem, 2026-12-10. We use the single-ReLU, zero-decay, mean full-table cross-entropy of O60/O92, odd prime p>=5. This phenomenon belongs to the original broad definition of "memorizes" (nonpure normalized limit), but its function does not memorize even one entry. It is not a fourth disjoint category under the literal problem.
 
 ## Theorem

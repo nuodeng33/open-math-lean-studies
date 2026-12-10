@@ -1,5 +1,7 @@
 # A5 — projective convergence at supercritical ReLU decay
 
+> A subsequent [critical-decay result](../MAIS-O57/CRITICAL-SIGN-SELECTION.md) supplies the missing O57 case on S5. General projective convergence at equality and normalized ReLU logits at singular limiting directions remain open.
+
 AI-assisted candidate theorem, 2026-12-10. Uses the sharp threshold Lambda(G) in [O52/EXACT-DECAY-THRESHOLD.md](../MAIS-O52/EXACT-DECAY-THRESHOLD.md), the canonical A5 ensemble and its literal normalized spectral observable. This result addresses the zero-parameter singularity in O5 for a nontrivial class of paths and strengthens O57. It does not settle all ReLU spectral limits or O52's large-p relative spectral count.
 
 ## 1. Angular dynamics for any finite width

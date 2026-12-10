@@ -1,5 +1,7 @@
 # O57 — random representation selection in the printed ensemble
 
+> The [subcritical extension](../MAIS-O52/EXACT-DECAY-THRESHOLD.md) and [critical and supercritical sign-only event](CRITICAL-SIGN-SELECTION.md) together cover all positive decays on S5. The latter two regimes identify both sets explicitly.
+
 Source: [MAIS-O57, Problem 5.7](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O57.md), canonical [MAIS-A5](https://github.com/Math-for-AI-Safety/MAIS/blob/main/agendas/A5/MAIS-A5.tex). AI-assisted candidate solution, 2026-12-10. The literal statement permits empty key sets; the proof uses this fact and does not prove variability among two successful nonempty learned circuits.
 
 ## Theorem

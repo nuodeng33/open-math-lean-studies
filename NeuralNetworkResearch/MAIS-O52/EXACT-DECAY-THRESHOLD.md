@@ -1,5 +1,7 @@
 # A5 — sharp width-independent ReLU weight-decay threshold
 
+> The subsequent [extremizer and critical-rate proof](EXTREMIZERS.md) characterizes all equality cases, gives strictness for groups without an index-two subgroup, and proves a sharp critical power on sign-character groups.
+
 AI-assisted candidate theorem, 2026-12-10. Strengthens O52 and connects O5/O55/O57. Same mean full-table cross-entropy and ordinary Euclidean penalty as [MAIS-A5](https://github.com/Math-for-AI-Safety/MAIS/tree/main/agendas/A5). Let G be a nontrivial finite group, g=|G|, width m>=1, lambda>0. All flow claims use the Clarke convention of A5.
 
 ## 1. Exact variational threshold, independent of width

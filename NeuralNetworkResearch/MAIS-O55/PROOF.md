@@ -1,5 +1,7 @@
 # O55 — active mixed neurons in a contracting chamber
 
+> For the quadratic case of part (b), the [subsequent general support theorem](../MAIS-O5/QUADRATIC-SUPPORT.md) gives existence at generic thresholds, strictly positive mass for all four subsets, and both inclusion probabilities strictly between zero and one.
+
 Source: [MAIS-O55, Problem 5.5](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O55.md). AI-assisted candidate counterexample, 2026-12-10. The setting is the ReLU case, full-table mean cross-entropy on S_3, lambda||theta||^2 with lambda>0, finite width m>=100, i.i.d. Gaussian initialization of any scale tau>0. The proof works at any positive finite width.
 
 ## Part (a): refutation under the printed active/pure definitions
