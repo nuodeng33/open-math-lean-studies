@@ -21,7 +21,8 @@ private abbrev ChartPolynomial := MvPolynomial (Fin 3) ℝ
 private def coordinates (x : MixedChart) (i : Fin 3) : ℝ :=
   if i = 0 then x.1 else if i = 1 then x.2.1 else x.2.2
 
-private def axis (i : Fin 3) : MixedChart :=
+/-- The (i)-th coordinate vector of a mixed chart. -/
+def axis (i : Fin 3) : MixedChart :=
   (if i = 0 then 1 else 0, if i = 1 then 1 else 0, if i = 2 then 1 else 0)
 
 private def evalChart (P : ChartPolynomial) (x : MixedChart) : ℝ :=
@@ -33,13 +34,14 @@ private theorem coordinates_line (x : MixedChart) (i : Fin 3) (t : ℝ) :
   funext j
   fin_cases i <;> fin_cases j <;> simp [coordinates, axis, smul_eq_mul]
 
-private theorem affine_aeval_hasDerivAt (v : Fin 3 → ℝ) (i : Fin 3) (P : ChartPolynomial) :
+private theorem affine_aeval_hasDerivAt {R ι : Type*} [CommRing R] [Algebra R ℝ]
+    [DecidableEq ι] (v : ι → ℝ) (i : ι) (P : MvPolynomial ι R) :
     HasDerivAt (fun t : ℝ => aeval (fun j => v j + t*(if j = i then 1 else 0)) P)
       (aeval v (pderiv i P)) 0 := by
   induction P using MvPolynomial.induction_on with
   | C r =>
-    simpa only [aeval_C, Algebra.algebraMap_self, RingHom.id_apply, pderiv_C, map_zero] using
-      (hasDerivAt_const (0 : ℝ) r)
+    simpa only [aeval_C, pderiv_C, map_zero] using
+      (hasDerivAt_const (0 : ℝ) (algebraMap R ℝ r))
   | add P Q hP hQ => simpa only [map_add] using hP.add hQ
   | mul_X P j hP =>
     have hj : HasDerivAt (fun t : ℝ => v j+t*(if j = i then 1 else 0))
@@ -50,37 +52,80 @@ private theorem affine_aeval_hasDerivAt (v : Fin 3 → ℝ) (i : Fin 3) (P : Cha
       exact map_mul _ _ _ |>.trans (congrArg (_ * ·) (aeval_X _ j))
     · by_cases hji : j = i <;> simp [pderiv_X, hji, add_comm, mul_comm]
 
-private theorem evalChart_differentiable (P : ChartPolynomial) :
-    Differentiable ℝ (evalChart P) := by
+private theorem polynomial_differentiable {R ι : Type*} [CommRing R] [Algebra R ℝ]
+    (v : MixedChart → ι → ℝ) (hv : ∀ j, Differentiable ℝ (fun x => v x j))
+    (P : MvPolynomial ι R) : Differentiable ℝ (fun x => aeval (v x) P) := by
   induction P using MvPolynomial.induction_on with
   | C r =>
-    have h : evalChart (C r) = fun _ => r := funext fun _ => by simp [evalChart]
+    have h : (fun x => aeval (v x) (C r)) = fun _ => algebraMap R ℝ r := funext fun _ => by simp
     rw [h]
     exact differentiable_const _
   | add P Q hP hQ =>
-    have h : evalChart (P+Q) = evalChart P + evalChart Q := funext fun _ => map_add _ _ _
+    have h : (fun x => aeval (v x) (P+Q)) =
+        (fun x => aeval (v x) P) + (fun x => aeval (v x) Q) := funext fun _ => map_add _ _ _
     rw [h]
     exact hP.add hQ
   | mul_X P j hP =>
-    have hj : Differentiable ℝ (fun x : MixedChart => coordinates x j) := by
-      fin_cases j <;> simp [coordinates]
-    have h : evalChart (P * X j) = evalChart P * fun x => coordinates x j := by
+    have h : (fun x => aeval (v x) (P * X j)) = (fun x => aeval (v x) P) * fun x => v x j := by
       funext x
-      simp [evalChart]
+      simp
     rw [h]
-    exact hP.mul hj
+    exact hP.mul (hv j)
 
-private theorem evalChart_fderiv_axis (P : ChartPolynomial) (x : MixedChart) (i : Fin 3) :
-    fderiv ℝ (evalChart P) x (axis i) = aeval (coordinates x) (pderiv i P) := by
+private theorem polynomial_fderiv_axis {R ι : Type*} [CommRing R] [Algebra R ℝ] [DecidableEq ι]
+    (v : MixedChart → ι → ℝ) (hv : ∀ j, Differentiable ℝ (fun x => v x j))
+    (indices : Fin 3 → ι)
+    (hvLine : ∀ x i t, v (x + t • axis i) = fun j => v x j + t * (if j = indices i then 1 else 0))
+    (P : MvPolynomial ι R) (x : MixedChart) (i : Fin 3) :
+    fderiv ℝ (fun y => aeval (v y) P) x (axis i) = aeval (v x) (pderiv (indices i) P) := by
   have hline : HasDerivAt (fun t : ℝ => x+t • axis i) (axis i) 0 := by
     simpa only [zero_add, one_smul] using
       (hasDerivAt_const (0 : ℝ) x).add ((hasDerivAt_id (0 : ℝ)).smul_const (axis i))
-  have h := (evalChart_differentiable P x).hasFDerivAt.comp_hasDerivAt_of_eq 0 hline
+  have h := (polynomial_differentiable v hv P x).hasFDerivAt.comp_hasDerivAt_of_eq 0 hline
     (by simp)
-  have h' : HasDerivAt (fun t : ℝ => evalChart P (x+t • axis i))
-      (aeval (coordinates x) (pderiv i P)) 0 := by
-    simpa only [evalChart, coordinates_line] using affine_aeval_hasDerivAt (coordinates x) i P
+  have h' : HasDerivAt (fun t : ℝ => aeval (v (x+t • axis i)) P)
+      (aeval (v x) (pderiv (indices i) P)) 0 := by
+    simp_rw [hvLine]
+    exact affine_aeval_hasDerivAt (v x) (indices i) P
   exact h.unique h'
+
+private theorem evalChart_fderiv_axis (P : ChartPolynomial) (x : MixedChart) (i : Fin 3) :
+    fderiv ℝ (evalChart P) x (axis i) = aeval (coordinates x) (pderiv i P) :=
+  polynomial_fderiv_axis coordinates (fun j => by fin_cases j <;> simp [coordinates])
+    id coordinates_line P x i
+
+/-- The ambient stationary-ratio condition equals the three polynomial
+partial equations. The coordinate evaluation may also contain fixed
+parameters, provided the three chart coordinates vary along the axes. -/
+theorem stationaryRatio_iff_partialEvaluation {R ι : Type*} [CommRing R] [Algebra R ℝ]
+    [DecidableEq ι] (v : MixedChart → ι → ℝ)
+    (hv : ∀ j, Differentiable ℝ (fun x => v x j)) (indices : Fin 3 → ι)
+    (hvLine : ∀ x i t, v (x + t • axis i) = fun j => v x j + t * (if j = indices i then 1 else 0))
+    (N D : MvPolynomial ι R) (x : MixedChart) (z : ℝ) :
+    StationaryRatio (fun y => aeval (v y) N) (fun y => aeval (v y) D) x z ↔
+      0 < aeval (v x) D ∧ aeval (v x) N = z * aeval (v x) D ∧
+      ∀ i, aeval (v x) (pderiv (indices i) N) =
+        z * aeval (v x) (pderiv (indices i) D) := by
+  simp only [StationaryRatio]
+  refine and_congr_right (fun _ => and_congr_right (fun _ => ?_))
+  have hn i := polynomial_fderiv_axis v hv indices hvLine N x i
+  have hd i := polynomial_fderiv_axis v hv indices hvLine D x i
+  constructor
+  · intro h i
+    simpa only [hn i, hd i, ContinuousLinearMap.smul_apply, smul_eq_mul] using
+      congrArg (fun L : MixedChart →L[ℝ] ℝ => L (axis i)) h
+  · intro h
+    have he (i : Fin 3) :
+        fderiv ℝ (fun y => aeval (v y) N) x (axis i) =
+          (z • fderiv ℝ (fun y => aeval (v y) D) x) (axis i) := by
+      simpa only [hn i, hd i, ContinuousLinearMap.smul_apply, smul_eq_mul] using h i
+    apply ContinuousLinearMap.ext
+    intro u
+    have hu : u = u.1 • axis 0 + u.2.1 • axis 1 + u.2.2 • axis 2 := by
+      rcases u with ⟨a,b,c⟩
+      simp [axis, smul_eq_mul]
+    rw [hu]
+    simp only [map_add, map_smul, he]
 
 private theorem finite_stationaryRatios (N D : ChartPolynomial) :
     {z | ∃ x, StationaryRatio (evalChart N) (evalChart D) x z}.Finite := by
@@ -217,5 +262,6 @@ end
 #print axioms MAIS.O51FiniteValues.cutoffCandidates_finite
 #print axioms MAIS.O51FiniteValues.cutoff_value_isolating_interval
 #print axioms MAIS.O51FiniteValues.gain_value_isolating_interval
+#print axioms MAIS.O51FiniteValues.stationaryRatio_iff_partialEvaluation
 
 end MAIS.O51FiniteValues

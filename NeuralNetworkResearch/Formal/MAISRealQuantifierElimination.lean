@@ -1,4 +1,5 @@
 import MAISParametricElimination
+import Mathlib.Algebra.MvPolynomial.Rename
 import Mathlib.Algebra.MvPolynomial.Equiv
 
 /-!
@@ -9,7 +10,8 @@ The resulting tree of polynomial signs can be used as the input to the
 next elimination. Universal quantification follows by negation.
 -/
 
-open SignType
+open SignType Filter Set
+open scoped Topology Polynomial
 open MAIS.PolynomialBranches MAIS.ParametricPolynomials MAIS.ParametricElimination MAIS.PolynomialSigns
 open scoped Polynomial
 
@@ -114,6 +116,69 @@ theorem project_correct {ι : Type*} (t : SignTree (Option ι) Bool) (x : ι →
   rw [hs, runWithSigns_agrees t _ (fun i => Option.elim i y x)
     (fun p hp => indexedSigns_agrees (tests t) s p hp)]
 
+/-- Once the parameters are fixed, the sign tests determine a finite
+list of real algebraic root tests in the last variable. Zero tests have
+an empty root list and keep their constant truth value. -/
+def testRoots {ι : Type*} (t : SignTree (Option ι) Bool) (x : ι → ℝ) : Finset ℝ := by
+  classical
+  exact (tests t).toFinset.biUnion fun p => (specialize x (splitPolynomial p)).roots.toFinset
+
+private theorem polynomial_sign_eventually_eq (p : ℝ[X]) {z : ℝ}
+    (hz : z ∉ p.roots.toFinset) : ∀ᶠ y in 𝓝 z, sign (p.eval y) = sign (p.eval z) := by
+  by_cases hp : p = 0
+  · subst p
+    exact Eventually.of_forall fun _ => by simp
+  have hzn : p.eval z ≠ 0 := fun he =>
+    hz (Multiset.mem_toFinset.mpr ((Polynomial.mem_roots hp).mpr he))
+  rcases hzn.lt_or_gt with hn | hpos
+  · have he : ∀ᶠ y in 𝓝 z, p.eval y < 0 := p.continuous.continuousAt.eventually (gt_mem_nhds hn)
+    filter_upwards [he] with y hy using (sign_neg hy).trans (sign_neg hn).symm
+  · have he : ∀ᶠ y in 𝓝 z, 0 < p.eval y := p.continuous.continuousAt.eventually (lt_mem_nhds hpos)
+    filter_upwards [he] with y hy using (sign_pos hy).trans (sign_pos hpos).symm
+
+private theorem run_eventually_eq_of_not_mem_testRoots {ι : Type*} (t : SignTree (Option ι) Bool)
+    (x : ι → ℝ) {z : ℝ} (hz : z ∉ testRoots t x) :
+    ∀ᶠ y in 𝓝 z, t.run (fun i => Option.elim i y x) = t.run (fun i => Option.elim i z x) := by
+  classical
+  let values (y : ℝ) (p : MvPolynomial (Option ι) ℚ) :=
+    sign (MvPolynomial.aeval (fun i => Option.elim i y x) p)
+  have hs : ∀ᶠ y in 𝓝 z, ∀ p ∈ (tests t).toFinset, values y p = values z p := by
+    apply (eventually_all_finset _).mpr
+    intro p hp
+    have hn : z ∉ (specialize x (splitPolynomial p)).roots.toFinset :=
+      fun hr => hz (Finset.mem_biUnion.mpr ⟨p,hp,hr⟩)
+    simp only [values, ← eval_splitPolynomial]
+    exact polynomial_sign_eventually_eq _ hn
+  filter_upwards [hs] with y hy
+  have he := runWithSigns_agrees t (values z) (fun i => Option.elim i y x)
+    (fun p hp => (hy p (List.mem_toFinset.mpr hp)).symm)
+  rw [← he]
+  exact runWithSigns_agrees t (values z) (fun i => Option.elim i z x) (fun _ _ => rfl)
+
+/-- An accepted point in a finite solution set is a root of at least one
+specialized sign-test polynomial. This gives a finite extraction rule
+without any assumption about isolated points in the quantified variables. -/
+theorem mem_testRoots_of_finite {ι : Type*} (t : SignTree (Option ι) Bool) (x : ι → ℝ)
+    (hf : {y : ℝ | t.run (fun i => Option.elim i y x) = true}.Finite)
+    {z : ℝ} (hz : t.run (fun i => Option.elim i z x) = true) :
+    z ∈ testRoots t x := by
+  by_contra hn
+  have he := run_eventually_eq_of_not_mem_testRoots t x hn
+  have hnbr : {y : ℝ | t.run (fun i => Option.elim i y x) = true} ∈ 𝓝 z :=
+    he.mono fun y hy => hy.trans hz
+  exact (infinite_of_mem_nhds z hnbr) hf
+
+/-- Extract the finite accepted values by filtering the specialized real
+roots through the original sign tree. -/
+def finiteValues {ι : Type*} (t : SignTree (Option ι) Bool) (x : ι → ℝ) : Finset ℝ :=
+  (testRoots t x).filter fun y => t.run (fun i => Option.elim i y x) = true
+
+theorem mem_finiteValues_iff {ι : Type*} (t : SignTree (Option ι) Bool) (x : ι → ℝ)
+    (hf : {y : ℝ | t.run (fun i => Option.elim i y x) = true}.Finite) (z : ℝ) :
+    z ∈ finiteValues t x ↔ t.run (fun i => Option.elim i z x) = true := by
+  rw [finiteValues, Finset.mem_filter]
+  exact ⟨And.right, fun hz => ⟨mem_testRoots_of_finite t x hf hz, hz⟩⟩
+
 /-- Formulas of ordered rings with rational coefficients. The parameters
 are indexed by `ι`; a bound variable extends this type with `none`. -/
 inductive Formula : Type u → Type (u + 1)
@@ -133,6 +198,31 @@ def Holds {ι : Type u} : Formula ι → (ι → ℝ) → Prop
   | .exists_ f, x => ∃ y : ℝ, f.Holds (fun i => Option.elim i y x)
 
 def forall_ {ι : Type u} (body : Formula (Option ι)) : Formula ι := .not (.exists_ (.not body))
+
+/-- Substitute free variable names, preserving every bound coordinate. -/
+def rename {ι κ : Type u} (substitute : ι → κ) : Formula ι → Formula κ
+  | .constant b => .constant b
+  | .atom p s => .atom (MvPolynomial.rename substitute p) s
+  | .not f => .not (f.rename substitute)
+  | .and f g => .and (f.rename substitute) (g.rename substitute)
+  | .exists_ f => .exists_ (f.rename (Option.map substitute))
+
+@[simp] theorem holds_rename {ι κ : Type u} (f : Formula ι) (substitute : ι → κ) (x : κ → ℝ) :
+    (f.rename substitute).Holds x ↔ f.Holds (x ∘ substitute) := by
+  induction f generalizing κ with
+  | constant => rfl
+  | atom p s => simp only [rename, Holds, MvPolynomial.aeval_rename]
+  | not f ih => simp only [rename, Holds, ih]
+  | and f g ihf ihg => simp only [rename, Holds, ihf, ihg]
+  | exists_ f ih =>
+    simp only [rename, Holds, ih]
+    apply exists_congr
+    intro y
+    have h : (fun i => Option.elim i y x) ∘ Option.map substitute =
+        fun i => Option.elim i y (x ∘ substitute) := by
+      funext i
+      cases i <;> rfl
+    rw [h]
 
 /-- Compile a real formula into a quantifier-free tree of polynomial signs. -/
 def eliminate {ι : Type u} : Formula ι → SignTree ι Bool
@@ -161,5 +251,6 @@ end
 
 #print axioms MAIS.RealQuantifierElimination.project_correct
 #print axioms MAIS.RealQuantifierElimination.Formula.eliminate_correct
+#print axioms MAIS.RealQuantifierElimination.mem_finiteValues_iff
 
 end MAIS.RealQuantifierElimination

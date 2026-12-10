@@ -319,20 +319,21 @@ section O51Clipping
 
 /-- Corner offsets without the bias, in decreasing order. The first ordering
 applies on the side where the sum of the own and cross coefficients is positive. -/
-def cornerOffset (firstOrder : Bool) (a g : ℝ) (i : Fin 4) : ℝ :=
+def cornerOffset {R : Type*} [Ring R] (firstOrder : Bool) (a g : R) (i : Fin 4) : R :=
   match i.val with
   | 0 => a
   | 1 => if firstOrder then a + g else 0
   | 2 => if firstOrder then 0 else a + g
   | _ => g
 
-def nextCornerGuard (firstOrder : Bool) (a g b : ℝ) (j : Fin 4) : ℝ :=
+def nextCornerGuard {R : Type*} [Ring R] (firstOrder : Bool) (a g b : R) (j : Fin 4) : R :=
   if hj : j.val + 1 < 4 then -(b + cornerOffset firstOrder a g ⟨j.val + 1, hj⟩) else 1
 
 /-- The eight affine guards, with coordinates in the order (t, h, k).
 The flag distinguishes the sides t ≤ 1 and t ≥ 1. The two indices
 are zero-based indices for the last active corner of each row. -/
-def o51ClippingGuard (large : Bool) (j l : Fin 4) (x : ℝ × ℝ × ℝ) (i : Fin 8) : ℝ :=
+def o51ClippingGuard {R : Type*} [Ring R] (large : Bool) (j l : Fin 4)
+    (x : R × R × R) (i : Fin 8) : R :=
   let t := x.1
   let h := x.2.1
   let k := x.2.2
@@ -345,6 +346,21 @@ def o51ClippingGuard (large : Bool) (j l : Fin 4) (x : ℝ × ℝ × ℝ) (i : F
   | 5 => nextCornerGuard (!large) 1 (-t) h j
   | 6 => k + cornerOffset large t (-1) l
   | _ => nextCornerGuard large t (-1) k l
+
+/-- Substitution commutes with the guard polynomials used by the physical
+clipping test. -/
+theorem map_o51ClippingGuard {R T : Type*} [Ring R] [Ring T] (f : R →+* T)
+    (large : Bool) (j l : Fin 4) (x : R × R × R) (i : Fin 8) :
+    f (o51ClippingGuard large j l x i) =
+      o51ClippingGuard large j l (f x.1, f x.2.1, f x.2.2) i := by
+  have ho (order : Bool) (a g : R) (m : Fin 4) :
+      f (cornerOffset order a g m) = cornerOffset order (f a) (f g) m := by
+    cases order <;> fin_cases m <;> simp [cornerOffset]
+  have hn (order : Bool) (a g b : R) (m : Fin 4) :
+      f (nextCornerGuard order a g b m) = nextCornerGuard order (f a) (f g) (f b) m := by
+    unfold nextCornerGuard
+    split_ifs <;> simp [ho]
+  fin_cases i <;> cases large <;> simp [o51ClippingGuard, ho, hn]
 
 /-- Both corner orders are weakly decreasing under their corresponding
 clipping-side guard, including when their two middle corners coincide. -/
@@ -448,7 +464,7 @@ private def strictWitness (large : Bool) (j l : Fin 4) : ℝ × ℝ × ℝ :=
 /-- Every sign-consistent clipping chamber has a strict witness. The two
 ratio values are 1/2 and 2. The biases lie in the appropriate open knot intervals. -/
 theorem o51_clippingChamber_strict_witness (large : Bool) (j l : Fin 4) :
-    ∃ w, ∀ i, 0 < o51ClippingGuard large j l w i := by
+    ∃ w : ℝ × ℝ × ℝ, ∀ i, 0 < o51ClippingGuard large j l w i := by
   refine ⟨strictWitness large j l, fun i => ?_⟩
   cases large <;> fin_cases j <;> fin_cases l <;> fin_cases i <;>
     norm_num [o51ClippingGuard, strictWitness, strictWitnessBias, cornerOffset, nextCornerGuard]
@@ -478,7 +494,7 @@ theorem o51_clippingChamber_mem_closure {large : Bool} {j l : Fin 4} {x : ℝ ×
   exact clippingChamber_mem_closure hx hw (fun a _ i => o51_clippingGuard_affine large j l i x w a)
 
 theorem o51_clippingChamber_isOpen (large : Bool) (j l : Fin 4) :
-    IsOpen {y | ∀ i, 0 < o51ClippingGuard large j l y i} := by
+    IsOpen {y : ℝ × ℝ × ℝ | ∀ i, 0 < o51ClippingGuard large j l y i} := by
   apply clippingChamber_isOpen
   intro i
   fin_cases i
@@ -667,14 +683,14 @@ theorem paperChamber_branch_agreement {S I K penalty : ℝ}
     (large : Bool) (j l : Fin 4) :
     let P := paperChamberP S I large j l
     let Q := paperChamberQ S I large j l
-    let V := {x | ∀ i, 0 < o51ClippingGuard large j l x i}
+    let V := {x : MixedChart | ∀ i, 0 < o51ClippingGuard large j l x i}
     EqOn (fun x => (P x) ^ 2)
       (fun x => mixedGain S I penalty x * (24 * x.1 * (Q x + 48 * penalty * x.1 ^ 3))) V ∧
     EqOn (fun x => (P x) ^ 2 - 24 * K * x.1 * Q x)
       (fun x => rayCutoff K (mixedCross S I x) (mixedPrediction S I x) (mixedInterference x) *
         (1152 * K * x.1 ^ 4)) V := by
   dsimp only
-  let V := {x | ∀ i, 0 < o51ClippingGuard large j l x i}
+  let V := {x : MixedChart | ∀ i, 0 < o51ClippingGuard large j l x i}
   have ht (x : MixedChart) (hx : x ∈ V) : 0 < x.1 := hx 0
   have hPQ (x : MixedChart) (hx : x ∈ V) :
       paperChamberP S I large j l x = 24 * x.1 * mixedCross S I x ∧
