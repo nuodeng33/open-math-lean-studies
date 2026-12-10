@@ -765,6 +765,169 @@ theorem threshold_eq_endpoint_or_mixed_tie
       (hlocal lower ((le_max_right _ _).trans_lt hlo))
     exact Or.inr ⟨x, hx⟩
 
+/-- Compactness controls the interference of every near-threshold
+configuration with objective at most the pure baseline. -/
+theorem near_threshold_interference_lt
+    {X : Type*} [TopologicalSpace X] {loss interference : X → ℝ} {Q : Set X}
+    (hQ : IsCompact Q) (hL : Continuous loss) (hR : Continuous interference)
+    {threshold B maximum : ℝ}
+    (hBaseline : ∀ x, B ≤ penalized loss interference threshold x)
+    (hMaximum : ∀ x ∈ Q, penalized loss interference threshold x = B → interference x ≤ maximum)
+    {ε : ℝ} (he : 0 < ε) :
+    ∃ δ > 0, ∀ p ∈ Ioo (threshold - δ) threshold, ∀ x ∈ Q,
+      penalized loss interference p x ≤ B → interference x < maximum + ε := by
+  let offending := Q ∩ {x | maximum + ε ≤ interference x}
+  have hoc : IsCompact offending :=
+    hQ.inter_right (isClosed_le continuous_const hR)
+  by_cases hne : offending.Nonempty
+  · have hE : Continuous (penalized loss interference threshold) :=
+      hL.add (continuous_const.mul hR)
+    obtain ⟨y, hy, hmin⟩ := hoc.exists_isMinOn hne hE.continuousOn
+    have hgap : B < penalized loss interference threshold y := by
+      refine lt_of_le_of_ne (hBaseline y) ?_
+      intro heq
+      have h := hMaximum y hy.1 heq.symm
+      have hyR : maximum + ε ≤ interference y := hy.2
+      linarith
+    obtain ⟨z, _, hmax⟩ := hQ.exists_isMaxOn ⟨y, hy.1⟩ hR.continuousOn
+    let R := max 1 (interference z)
+    have hRp : 0 < R := zero_lt_one.trans_le (le_max_left _ _)
+    let δ := (penalized loss interference threshold y - B) / R
+    have hδ : 0 < δ := div_pos (sub_pos.mpr hgap) hRp
+    refine ⟨δ, hδ, ?_⟩
+    intro p hp x hx hxE
+    by_contra! hbad
+    have hEy := hmin (show x ∈ offending from ⟨hx, hbad⟩)
+    have hRbound : interference x ≤ R := (hmax hx).trans (le_max_right _ _)
+    have hStep : (threshold - p) * interference x ≤ (threshold - p) * R :=
+      mul_le_mul_of_nonneg_left hRbound (sub_nonneg.mpr hp.2.le)
+    have hStrict : (threshold - p) * R < penalized loss interference threshold y - B := by
+      have hdist : threshold - p < δ := by linarith [hp.1]
+      exact (lt_div_iff₀ hRp).mp hdist
+    have hdiff : penalized loss interference threshold x -
+        penalized loss interference p x = (threshold - p) * interference x := by
+      unfold penalized
+      ring
+    change penalized loss interference threshold y ≤ penalized loss interference threshold x at hEy
+    linarith
+  · refine ⟨1, zero_lt_one, ?_⟩
+    intro _ _ x hx _
+    by_contra! hbad
+    exact hne ⟨x, hx, hbad⟩
+
+/-- Comparison with a maximizing threshold optimizer squeezes the left
+secant between its interference and that of the near-threshold optimizer. -/
+theorem threshold_secant_bounds
+    {X : Type*} {loss interference : X → ℝ} {threshold p B : ℝ}
+    {x y : X} (hp : p < threshold)
+    (hy : penalized loss interference threshold y = B)
+    (hx : B ≤ penalized loss interference threshold x)
+    (hmin : penalized loss interference p x ≤ penalized loss interference p y) :
+    interference y ≤ (B - penalized loss interference p x) / (threshold - p) ∧
+      (B - penalized loss interference p x) / (threshold - p) ≤ interference x := by
+  have hpos := sub_pos.mpr hp
+  constructor
+  · apply (le_div_iff₀ hpos).2
+    unfold penalized at *
+    nlinarith only [hy, hmin]
+  · apply (div_le_iff₀ hpos).2
+    unfold penalized at *
+    nlinarith only [hx]
+
+/-- The secant formulation of the first-order transition identity in
+Section 5.3. The upper bound applies to any left optimizer in the compact
+sublevel, including when the threshold optimizer is pure. -/
+theorem threshold_left_secants_approximate_max_interference
+    {X : Type*} [TopologicalSpace X] {loss interference : X → ℝ} {Q : Set X}
+    (hQ : IsCompact Q) (hL : Continuous loss) (hR : Continuous interference)
+    {threshold B : ℝ} {y : X}
+    (hy : penalized loss interference threshold y = B)
+    (hyR : 0 ≤ interference y)
+    (hBaseline : ∀ x, B ≤ penalized loss interference threshold x)
+    (hMaximum : ∀ x ∈ Q, penalized loss interference threshold x = B →
+      interference x ≤ interference y)
+    {ε : ℝ} (he : 0 < ε) :
+    ∃ δ > 0, ∀ p ∈ Ioo (threshold - δ) threshold, ∀ x ∈ Q,
+      penalized loss interference p x ≤ penalized loss interference p y →
+      interference y ≤ (B - penalized loss interference p x) / (threshold - p) ∧
+        (B - penalized loss interference p x) / (threshold - p) < interference y + ε := by
+  obtain ⟨δ, hδ, hh⟩ := near_threshold_interference_lt hQ hL hR hBaseline hMaximum he
+  refine ⟨δ, hδ, ?_⟩
+  intro p hp x hx hmin
+  have hyB : penalized loss interference p y ≤ B := by
+    have h := mul_nonneg (sub_nonneg.mpr hp.2.le) hyR
+    unfold penalized at hy ⊢
+    nlinarith only [h, hy]
+  obtain ⟨hlo, hhi⟩ := threshold_secant_bounds hp.2 hy (hBaseline x) hmin
+  exact ⟨hlo, hhi.trans_lt (hh p hp x hx (hmin.trans hyB))⟩
+
+/-- Positive penalties at which a configuration beats the pure baseline,
+together with zero to make the set nonempty even when pure always wins. -/
+def beatingPenalties {X : Type*} (loss interference : X → ℝ) (B : ℝ) : Set ℝ :=
+  insert 0 {p | 0 < p ∧ ∃ x, penalized loss interference p x < B}
+
+/-- The positive domain below the cutoff is exactly the strict improvement
+region. Every individual strict improvement persists to a larger penalty. -/
+theorem beats_pure_iff_lt_sup {X : Type*} {loss interference : X → ℝ} {B p : ℝ}
+    (hR : ∀ x, 0 ≤ interference x)
+    (hbound : BddAbove (beatingPenalties loss interference B))
+    (hp : 0 < p) :
+    (∃ x, penalized loss interference p x < B) ↔
+      p < sSup (beatingPenalties loss interference B) := by
+  constructor
+  · rintro ⟨x, hx⟩
+    let gap := B - penalized loss interference p x
+    have hgap : 0 < gap := sub_pos.mpr hx
+    have hden : 0 < interference x + 1 := by linarith [hR x]
+    let δ := gap / (interference x + 1)
+    have hδ : 0 < δ := div_pos hgap hden
+    have hgap' : δ * (interference x + 1) = gap :=
+      (div_mul_cancel₀ _ hden.ne')
+    have hstep : penalized loss interference (p + δ) x < B := by
+      have he : penalized loss interference (p + δ) x =
+          penalized loss interference p x + δ * interference x := by
+        unfold penalized
+        ring
+      rw [he]
+      dsimp only [gap] at hgap'
+      nlinarith only [hgap', hδ]
+    have hi : p + δ ∈ beatingPenalties loss interference B :=
+      Set.mem_insert_of_mem _ ⟨add_pos hp hδ, x, hstep⟩
+    exact (lt_add_of_pos_right p hδ).trans_le (le_csSup hbound hi)
+  · intro hp'
+    have hn : (beatingPenalties loss interference B).Nonempty := ⟨0, Set.mem_insert _ _⟩
+    have hExists : ∃ q ∈ beatingPenalties loss interference B, p < q := by
+      by_contra! hnone
+      exact hp'.not_ge (csSup_le hn hnone)
+    obtain ⟨q, hq, hpq⟩ := hExists
+    rcases Set.mem_insert_iff.mp hq with he | ⟨_, x, hx⟩
+    · exact False.elim (hp.not_gt (he ▸ hpq))
+    · refine ⟨x, lt_of_le_of_lt ?_ hx⟩
+      unfold penalized
+      gcongr
+      exact hR x
+
+/-- A positive-interference network tied with pure at a positive penalty at
+or above the cutoff necessarily ties at the cutoff itself. -/
+theorem positive_interference_tie_le_sup {X : Type*} {loss interference : X → ℝ}
+    {B p : ℝ} {x : X} (hR : ∀ x, 0 ≤ interference x)
+    (hbound : BddAbove (beatingPenalties loss interference B))
+    (hp : 0 < p) (hxR : 0 < interference x)
+    (hTie : penalized loss interference p x = B) :
+    p ≤ sSup (beatingPenalties loss interference B) := by
+  by_contra! h
+  have hc : 0 ≤ sSup (beatingPenalties loss interference B) :=
+    le_csSup hbound (Set.mem_insert _ _)
+  let q := (p + sSup (beatingPenalties loss interference B)) / 2
+  have hq : 0 < q := by dsimp [q]; linarith
+  have hqp : q < p := by dsimp [q]; linarith
+  have hl : penalized loss interference q x < B := by
+    have hgap := mul_pos (sub_pos.mpr hqp) hxR
+    unfold penalized at hTie ⊢
+    nlinarith only [hgap, hTie]
+  exact (not_lt_of_ge (show sSup (beatingPenalties loss interference B) ≤ q by
+    dsimp [q]; linarith)) ((beats_pure_iff_lt_sup hR hbound hq).1 ⟨x, hl⟩)
+
 end Threshold
 
 end
@@ -781,3 +944,6 @@ end MAIS.O51Candidates
 #print axioms MAIS.O51Candidates.profiled_ray_global_stationary
 #print axioms MAIS.O51Candidates.cutoff_ray_global_tie_stationary
 #print axioms MAIS.O51Candidates.threshold_eq_endpoint_or_mixed_tie
+#print axioms MAIS.O51Candidates.threshold_left_secants_approximate_max_interference
+#print axioms MAIS.O51Candidates.beats_pure_iff_lt_sup
+#print axioms MAIS.O51Candidates.positive_interference_tie_le_sup

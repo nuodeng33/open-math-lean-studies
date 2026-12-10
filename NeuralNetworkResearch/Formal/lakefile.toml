@@ -1,6 +1,6 @@
 name = "MAISFormal"
 version = "0.1.0"
-defaultTargets = ["MAISClipping", "MAISDecay", "MAISCoherence", "MAISAlignment", "MAISTiltedPair", "MAISAlignmentFrontier", "MAISDecayObjective", "MAISCosetSelection", "MAISPhaseSymmetry", "MAISExtraStorage", "MAISPlanarCoding", "MAISO45", "MAISO51Global", "MAISO45Kernel", "MAISO45Transfer", "MAISO51Moments", "MAISO51Candidates", "MAISO51Sign", "MAISO51Phase",  "MAISSingleNeuronSpectrum", "MAISSelectionSupport", "MAISSelectionEndpoint", "MAISO51LocalBoundary", "MAISSelectionCutoff", "MAISSelectionFace", "MAISSelectionFiniteDescent", "MAISSelectionLaw", "MAISSelectionNonzeroLimit", "MAISSelectionRadial", "MAISSelectionRelativeFlow", "MAISSelectionSlowTime", "MAISSelectionVariance", "MAISSelectionAngularLength", "MAISSelectionEnergy", "MAISSelectionFaceProjection", "MAISSelectionGaussianSupport", "MAISSelectionRadialFlow", "MAISSelectionTaylorRemainder", "MAISSelectionAnalyticEndpoint", "MAISSelectionFaceTaylor", "MAISSelectionSlowDissipation", "MAISSelectionAngularVelocity", "MAISSelectionBaselineCollapse", "MAISSelectionCriticalLimit", "MAISSelectionExponentialEnvelope", "MAISSelectionFaceOperator", "MAISSelectionFaceRayleigh", "MAISSelectionNormalizedFlow", "MAISSelectionRatioTrap", "MAISSelectionScaleGap", "MAISSelectionUniformFace"]
+defaultTargets = ["MAISClipping", "MAISDecay", "MAISCoherence", "MAISAlignment", "MAISTiltedPair", "MAISAlignmentFrontier", "MAISDecayObjective", "MAISCosetSelection", "MAISPhaseSymmetry", "MAISExtraStorage", "MAISPlanarCoding", "MAISO45", "MAISO51Global", "MAISO45Kernel", "MAISO45Transfer", "MAISO51Moments", "MAISO51Candidates", "MAISO51Sign", "MAISO51Phase",  "MAISSingleNeuronSpectrum", "MAISSelectionSupport", "MAISSelectionEndpoint", "MAISO51LocalBoundary", "MAISSelectionCutoff", "MAISSelectionFace", "MAISSelectionFiniteDescent", "MAISSelectionLaw", "MAISSelectionNonzeroLimit", "MAISSelectionRadial", "MAISSelectionRelativeFlow", "MAISSelectionSlowTime", "MAISSelectionVariance", "MAISSelectionAngularLength", "MAISSelectionEnergy", "MAISSelectionFaceProjection", "MAISSelectionGaussianSupport", "MAISSelectionRadialFlow", "MAISSelectionTaylorRemainder", "MAISSelectionAnalyticEndpoint", "MAISSelectionFaceTaylor", "MAISSelectionSlowDissipation", "MAISSelectionAngularVelocity", "MAISSelectionBaselineCollapse", "MAISSelectionCriticalLimit", "MAISSelectionExponentialEnvelope", "MAISSelectionFaceOperator", "MAISSelectionFaceRayleigh", "MAISSelectionNormalizedFlow", "MAISSelectionRatioTrap", "MAISSelectionScaleGap", "MAISSelectionUniformFace", "MAISO51Attainment", "MAISO51Threshold", "MAISO45Integrals", "MAISO45OptimalDictionaries", "MAISO45CyclicCover"]
 
 [[lean_lib]]
 name = "MAISClipping"
@@ -154,6 +154,21 @@ name = "MAISO51Sign"
 
 [[lean_lib]]
 name = "MAISO51Phase"
+
+[[lean_lib]]
+name = "MAISO51Attainment"
+
+[[lean_lib]]
+name = "MAISO51Threshold"
+
+[[lean_lib]]
+name = "MAISO45Integrals"
+
+[[lean_lib]]
+name = "MAISO45OptimalDictionaries"
+
+[[lean_lib]]
+name = "MAISO45CyclicCover"
 
 [[require]]
 name = "mathlib"

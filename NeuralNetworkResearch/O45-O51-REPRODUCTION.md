@@ -1,12 +1,17 @@
 # Reproducing the O45 and O51 preprints
 
+The fixed MAIS submissions are at [19f0533](https://github.com/nuodeng33/open-math-lean-studies/tree/19f05330e6cc64c0976f92f09a120d40a0387752/NeuralNetworkResearch), with discussions on [O45 issue 62](https://github.com/Math-for-AI-Safety/MAIS/issues/62#issuecomment-7594020159) and [O51 issue 65](https://github.com/Math-for-AI-Safety/MAIS/issues/65#issuecomment-7594021318). The development proof audit incorporated into this branch is [7c49b39](https://github.com/nuodeng33/open-math-lean-studies/commit/7c49b3974af0a01b127b6d7cde67c307a8201808). The scope below refers to the development files.
+
 The manuscripts give exact constructive descriptions of the full parameter sets. They use, respectively, a polynomial sign decision procedure and finite algebraic-root comparisons. The scripts replay the listed certificates and identities. They do not enumerate the connected cells of the complete parameter spaces.
 
 ## O45
 
 Read [the paper](MAIS-O45/MAIS-O45.pdf) or its [Markdown source](MAIS-O45/SOLUTION.md). Section 1 derives the cyclic adjacent-kernel recurrence and the Hall test at the *attained* optimal gain. Section 3 gives a real quantifier elimination algorithm including repeated or vanishing polynomial factors. Section 2 verifies both quantifiers of transfer and proves that both training optima are attained.
 
-`MAISO45.lean` checks the pair coding values and `adjacentSector_exact` for short, major and antipodal sectors. It identifies the population gain with the integral of two-ray gains given a covering by adjacent sectors, checks `not_recovers_iff_hall` and `population_optimal_recovery_iff`, and proves `largePenalty_nonrecovering_optimum`. The scalar section verifies one-atom optimality and padded non-recovery under the weak-column conditions. The polygon integrals, unrestricted maximizing dictionary reduction, quantifier elimination and the remaining training and transfer steps are given in the manuscript.
+- [MAISO45](Formal/MAISO45.lean) checks the two-ray finite coding problems, the adjacent-sector theorem, Hall's obstruction, the optimizer recovery test at the attained value, and the large-penalty failure regime.
+- [MAISO45Transfer](Formal/MAISO45Transfer.lean) proves `overcomplete_transfer_witness` for the physical probability law and all recovery quantifiers in Part 2. It proves both training minima exist. Every penalized optimum has optimal interpreting dictionaries, all of which recover, and each unpenalized optimizer admits an optimal nonrecovering dictionary of width three.
+- [MAISO45OptimalDictionaries](Formal/MAISO45OptimalDictionaries.lean) proves attainment and that every optimizer has distinct unit atoms for \(0<S<1\) and \(0<\tau<\sqrt 2\). [MAISO45CyclicCover](Formal/MAISO45CyclicCover.lean) constructs the adjacent-sector cover for every distinct unit dictionary of width at least two.
+- In [MAISO45Integrals](Formal/MAISO45Integrals.lean), `optimalDictionary_eq_sum_sectorKernel` connects those constructions to the original unit-ball problem at every optimizer. The individual population kernels split into the origin, axes and area. On an axial interval between cuts, the KKT branch is fixed and its integral is a polynomial primitive. [MAISO45Kernel](Formal/MAISO45Kernel.lean) checks the reference-triangle monomial integral. General two-dimensional polygon clipping, triangulation and real quantifier elimination are proved in the manuscript.
 
 From the repository root:
 
@@ -22,7 +27,11 @@ Expect 248 exact pointwise comparisons, 14 exact population comparisons and pass
 
 Read [the paper](MAIS-O51/MAIS-O51.pdf) or its [Markdown source](MAIS-O51/SOLUTION.md). Sections 3–4 build every clipping polynomial from the corner formula and compare attainable stationary values. Section 5 proves why a threshold limit must produce either an admissible stationary root or a zero-weight endpoint, and gives the coexistence and jump tests.
 
-`MAISO51Global.lean` checks the original sparse-uniform objective's opposite-sign chart and scale expansion, the best pure objective, the profiled gain, the mixed-ray cutoff and its unique tie scale. The candidate maximum and tie comparison theorem takes feasibility and completeness as hypotheses. `MAISPhaseSymmetry.lean` independently verifies exclusion of balanced opposite weights at unequal importance. `MAISO51LocalBoundary.lean` verifies the local quadratic coefficients and their minimum. The sign-selection argument, clipping-chamber moment calculation, proof of stationary-value finiteness, and global threshold limit are in the manuscript.
+- [MAISO51Sign](Formal/MAISO51Sign.lean) proves that every mixed optimizer of the original physical loss has opposite signs. [MAISPhaseSymmetry](Formal/MAISPhaseSymmetry.lean) excludes equal magnitudes at unequal importance, and [MAISO51LocalBoundary](Formal/MAISO51LocalBoundary.lean) checks the directional coefficients.
+- [MAISO51Moments](Formal/MAISO51Moments.lean) proves the physical clipped moments, the normalized P/Q identities, and smoothness across clipping levels. [MAISO51Candidates](Formal/MAISO51Candidates.lean) checks the closed clipping guards and branch agreement, the ambient stationary equations, and the compactness-based threshold and secant arguments under their displayed hypotheses.
+- [MAISO51Phase](Formal/MAISO51Phase.lean) locates every mixed optimizer in a guarded stationary system and proves both implications between the cutoff equations and mixed ties. [MAISO51Attainment](Formal/MAISO51Attainment.lean) proves the clipped conditional variance bound, continuity, a uniform compact bound near the pure baseline, and attainment for all nonnegative penalties when \(I>0\) and \(0\le S<1\).
+- In [MAISO51Threshold](Formal/MAISO51Threshold.lean), `phase_value_attained` combines attainment with the greatest-candidate equality for positive penalties in the interior sparsity range. Lean proves \(\Lambda\le B\), the pure/mixed statements on the open sides of the cutoff, `threshold_root_iff_mixed_tie`, and the physical left-secant bound with the maximum interference of threshold minimizers.
+- `threshold_isGreatest` uses the local endpoint lower bound and local strict minimality at pure ties above the endpoint as hypotheses. The paper proves these from the uniform expansion. It also gives the strict ceiling \(\Lambda<B\) and the finiteness and isolation of stationary values.
 
 From the repository root, with SymPy available:
 
@@ -40,10 +49,11 @@ The Lean project pins Lean 4.24.0 and the mathlib revision in its manifest. With
 ```sh
 cd NeuralNetworkResearch/Formal
 lake exe cache get
-lake build MAISO45 MAISO51Global
+lake build
+lake env lean --trust=0 O5KernelCheckpoint.lean
 ```
 
-The target files print the axioms of the main checked lemmas. The expected list uses only `propext`, `Classical.choice`, and `Quot.sound`. The manuscripts identify the parts established by classical proofs.
+The [integrated replay](O45-O51-INTEGRATION-REPLAY.txt) records the verified source and named axiom sets. The target files print the axioms of the main checked lemmas. The expected list uses only `propext`, `Classical.choice`, and `Quot.sound`. The manuscripts identify the parts established by classical proofs.
 
 Build each PDF directly from its corresponding LaTeX source with Tectonic:
 

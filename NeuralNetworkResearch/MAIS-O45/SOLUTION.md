@@ -161,7 +161,7 @@ On $0<\tau<\sqrt2$, the gain set $A_d$ has a largest element, by attainment and 
 
 ## 2. An overcomplete transfer example
 
-ChengXinbu's MAIS-O47 contribution [3](#references) supplies the variance method behind the strong-penalty comparison, a boundary instance of the projection trial, and the scalar slope formula used below. The compact attainment argument [4](#references) uses the same row-specific averaging when deleting a column. Sneiderman and GPT-5.6 Sol [5](#references) give a prior antipodal recovery example based on singleton events.
+ChengXinbu's MAIS-O47 contribution [3](#references) supplies the variance method behind the strong-penalty comparison and a boundary instance of the projection trial. A general compactification by column deletion appears in the O4 research note [4](#references). Sneiderman and GPT-5.6 Sol [5](#references) give a prior antipodal recovery example based on singleton events.
 
 **Theorem 2 (Transfer).** The parameters
 
@@ -205,18 +205,9 @@ $$
 
 Rectification can only decrease the squared error against a nonnegative target. On the all-zero event, which has probability $S^2>0$, the second affine prediction is $-3\mu/25$, and rectification strictly decreases its squared error. This candidate therefore has $L<\sigma^2$. Any zero column would impose error at least $\sigma^2$ on its row, so every unpenalized optimum has two nonzero columns once we show attainment.
 
-For $a\ge1$ define
+The strict trial lets us restrict to the sublevel $L<\sigma^2$. To bound its weights, condition on the other input and write $a=w_i^2$ and $z$ for the offset of row $i$. Suppose $a\ge8$. If $13a/20+z\le0$, the row predicts zero on $[0,13/20]$ and its uniform error is at least $(13/20)^3/3$. If $13a/20+z>0$, then for $x\ge9/10$ the prediction is at least $a/4\ge2$. The error against $x\le1$ is at least one on this interval of length $1/10$. In both cases multiplying the lower bound by the uniform probability $q=99/100$ gives more than $\sigma^2$. Thus each squared weight in the sublevel is below eight.
 
-$$
-\psi(a)=\inf_z\int_0^1\bigl(x-(a x+z)_+\bigr)^2\,dx
-=\frac{(a-1)^2}{3(a+1)^2}.
-$$
-
-For $z\ge0$ the minimum within that range occurs at $z=0$, since $a x\ge x$ on $[0,1]$. For $z\le-a$ the error is $1/3$. For $z=-a t$ and $t\in[0,1]$, the integral splits at $t$. Its derivative in $t$ is $a(1-t)[(a+1)t-(a-1)]$. The minimum is at $t=(a-1)/(a+1)$, and substitution yields the formula.
-
-For a row with $w_i^2\ge8$, condition on the other input and use its own uniform component to lower-bound the row error by $q\psi(w_i^2)\ge q\psi(8)>\sigma^2$. Delete $w_i$ and set $b_i=\mu$. In the other row, continuity of its old conditional error as a function of $X_i=t\in[0,1]$ gives a value $t_0$ minimizing that error. After the deletion, add $w_i w_j t_0$ (using the old weights) to the other bias $b_j$. The other row now has exactly that conditional error because $X_j$ is independent of $X_i$. This operation strictly decreases $L$. Repeat for any remaining column of squared norm greater than or equal to eight.
-
-When both squared norms are at most eight, every entry of the Gram matrix has absolute value at most eight, and every preactivation without the bias lies in $[-16,16]$. Raising a bias below $-16$ to $-16$ preserves the zero output. Lowering a bias above $17$ to $17$ preserves predictions at least one and decreases their squared error against targets at most one. Thus every feasible point is weakly improved by one with $w_i^2\le8$ and $-16\le b_i\le17$. The continuous objective attains its minimum on this nonempty compact domain, which proves unpenalized attainment.
+With these weight bounds, each weight belongs to $[-3,3]$, so each preactivation without the bias lies in $[-18,18]$. Raising a bias below $-18$ to $-18$ preserves the zero prediction. Lowering one above $19$ to $19$ leaves the prediction at least one and weakly decreases its squared error. Hence each point of the sublevel can be improved within the compact box $|w_i|\le3$, $-18\le b_i\le19$. The clipped strict trial also lies in that box. By continuity the box minimum is attained and lies below $\sigma^2$, so it is also an unrestricted minimum.
 
 ### 2.3. A mixed optimum has a column below the coding threshold
 
@@ -282,7 +273,7 @@ All signature steps can branch by choosing the first available nonzero pivot in 
 
 ## Reproducibility
 
-[Lean source](../Formal/MAISO45.lean) checks the two-ray coding value, the adjacent-sector theorem for all sector sizes, its integrated pointwise reduction, Hall's criterion for a failing dictionary, the exact all-optima test at an attained maximum, and the large-penalty failure regime. It also proves that the padded one-atom scalar dictionary is optimal and fails injective recovery under the aligned and weak-column assumptions in the transfer proof. The polygon evaluation, cyclic recurrence and elimination procedure in Part 1 and the argument that the trained optima satisfy the transfer conditions in Part 2 are proved in the paper. The [reproduction guide](../O45-O51-REPRODUCTION.md) specifies the build and exact arithmetic checks.
+[Lean source](../Formal/MAISO45.lean) verifies adjacent-sector coding, Hall's criterion and the large-penalty failure regime. For the subcritical penalty, Lean proves [attainment and distinct unit atoms](../Formal/MAISO45OptimalDictionaries.lean), [the cyclic cover](../Formal/MAISO45CyclicCover.lean), and [the measurable sector sum for every optimum](../Formal/MAISO45Integrals.lean). It also checks the axial pieces and the [reference-triangle monomial formula](../Formal/MAISO45Kernel.lean). The [transfer theorem](../Formal/MAISO45Transfer.lean) verifies Part 2 for the original training objective and width-three interpreting dictionaries, including attainment and both recovery quantifiers. The general polygon evaluation and real elimination proofs are in Sections 1 and 3. The [reproduction guide](../O45-O51-REPRODUCTION.md) gives the commands and exact declarations.
 
 #### AI assistance
 

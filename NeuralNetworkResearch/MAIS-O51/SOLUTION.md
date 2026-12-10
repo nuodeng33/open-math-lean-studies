@@ -171,7 +171,7 @@ $$
  \qquad N_\lambda=P^2,\qquad D_\lambda=24t(Q+48\lambda t^3). \tag{6}
 $$
 
-The moments $T$ and $U$ are continuously differentiable for $a>0,g<0$. The square of the positive part has a continuous derivative. For $U$ the switching set has zero measure on the own-uniform component for each fixed nuisance input, and the own-zero term is multiplied by $X=0$. Dominated convergence applies locally to each derivative. Thus the formulas on adjacent chambers agree to first order on their common boundaries. In detail, each listed chamber with common guards is in the closure of its interior, and the polynomial and moment derivatives agree there by continuity. This permits ambient stationarity in all three variables even at $t=1$ or a zero level.
+The two formulas in (4) are continuously differentiable on $a>0,g<0$. They use positive-part powers of degree at least two. At a zero level both the value and the first derivative vanish, whichever polynomial branch is used. The denominators are nonzero on the chart, so replacing a clipped power with its sign-consistent polynomial preserves both the value and the ambient derivative, including at $t=1$. In particular, the stationarity equations apply at the clipping boundaries.
 
 ## 4. The phase sets and their evaluation
 
@@ -381,7 +381,7 @@ The two bounds give a certified slice of the phase diagram. At $I=1$ and $2/3\le
 
 The accompanying [geometry checker](verify_global_structure.py) checks the rational witnesses using exact arithmetic and compares the corner moments to polygon quadrature. The [stationary-value checker](verify_stationary_selector.py) verifies the chamber identities, the local threshold calculation and the high-sparsity trial polynomial. The algebraic predicates and completeness proofs above specify the full real-parameter partition. The computations check particular identities and witnesses, and the connected cells of a parameter-space decomposition have not been enumerated.
 
-[Lean source](../Formal/MAISO51Global.lean) checks the physical objective's scale reduction, the pure-storage baseline and the gain and critical-penalty comparisons. Companion modules check the unequal-importance balance obstruction and the two local quadratic coefficients. The moment-to-chamber construction, sign selection and stationary-root completeness are proved in the paper. The [reproduction guide](../O45-O51-REPRODUCTION.md) specifies the build and exact arithmetic checks.
+The [Lean sign theorem](../Formal/MAISO51Sign.lean) applies to actual mixed global minimizers. Lean verifies the [clipped moments](../Formal/MAISO51Moments.lean), [clipping boundaries and stationarity](../Formal/MAISO51Candidates.lean), and [attainment for the physical objective](../Formal/MAISO51Attainment.lean). The [threshold module](../Formal/MAISO51Threshold.lean) checks the greatest candidate gain, the weak ceiling $\Lambda\le B$, classification on either side of the cutoff, the mixed coexistence root test, and convergence of the left secants. Its maximum formula uses the stated local claims at pure points. The paper proves those claims from the uniform expansion and supplies the strict ceiling and the algebraic finiteness and isolation argument. The [reproduction guide](../O45-O51-REPRODUCTION.md) gives the commands and exact declarations.
 
 #### AI assistance
 
