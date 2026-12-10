@@ -1,6 +1,6 @@
 # Both-sided couplings with two full harmonic ranks
 
-Consider an order-five, width-nine exact fit with four single-frequency units in each orbit and one constant unit. Let \(E_A,E_B\) be the two mixed target planes, let \(U_A,U_B\) be the two output spans, and suppose both output spans have dimension three. This note gives a sufficient condition for \(\operatorname{rank}J\ge103\), and hence \(\lambda\ge103/2\), when the harmonic rows have rank four on both orbits.
+Consider an order-five, width-nine exact fit with four single-frequency units in each orbit and one constant unit. Let \(E_A,E_B\) be the two mixed target planes and \(U_A,U_B\) the two output spans. When both output spans have dimension three and both harmonic blocks have rank four, the fit satisfies \(\lambda\ge103/2\). The argument uses Jacobian rank when at least 103 directions are present and a normal Hessian at the remaining rank-102 points.
 
 ## Intersection and quotient support
 
@@ -88,3 +88,822 @@ If the principal radial function were in that graph as well, it would give \(ME_
 For any auxiliary left vector outside the two principal axes, \(E_i\) projects nontrivially to \(\mathbb R^2/\mathbb R E_0\), so the induced scalar of \(M\) on that quotient is \(r_i^2>0\). Such a vector exists because, if both auxiliaries used principal axes, all four mixed matrices would be diagonal and their span would have dimension at most two. Landing of the principal radial therefore forces \(\det M<0\). The sign of \(\det M\) is also the sign of the product of the two opposite-orbit auxiliary ratios. Indeed, their auxiliary mean graph in its own rotated coordinates has those ratios as eigenvalues. In the inherited coordinates, separate rotations and any simultaneous conjugation of the two doubled codes preserve the determinant sign of the graph map. This excludes landing when the opposite auxiliary ratios have the same sign. If both auxiliary vectors are outside the principal axes, the induced scalar must be both \(r_1^2\) and \(r_2^2\), excluding landing when their magnitudes differ.
 
 The argument leaves open whether all four planes can coincide with both opposite radial projections zero in an exact fit satisfying the stated assumptions. The same count still gives rank at least 102 there. Fits with rank-three harmonic rows, a zero auxiliary offset, coinciding auxiliary readout lines across orbits, or parallel auxiliary left vectors or equal auxiliary ratios require separate bounds.
+
+## Stronger rank counts and the shared-line reduction
+
+Still suppose both harmonic row matrices have rank four.
+We prove \(\lambda\ge103/2\) whenever the four auxiliary
+readouts determine at least three distinct lines in \(I\).
+This includes all zero auxiliary-offset cases. The only
+full harmonic rank configuration left here has exactly
+two shared readout lines, with all offsets nonzero.
+
+### Shape and offset restrictions
+
+Use the common rotations and the principal forms
+\(P=x_1+\sigma y_1,\ Q=x_2-\sigma y_2\) in one orbit.
+For a bilateral auxiliary unit normalize its left vector
+to have length one, denote its signed ratio by \(r_i\),
+and let \(E_i\) be the unit doubled code of its left
+direction. Write \(E_0\) for the first principal-axis
+doubled code. The two pure doubled functions in the
+auxiliary readout basis of \(I\) then have side codes
+\[
+ \Psi_i=(E_i-(r_i/\sigma)E_0,\
+              r_i^2E_i-r_i\sigma E_0).
+\]
+This follows from the mixed trace relation for the
+principal readout difference. A one-sided auxiliary
+instead contributes its doubled code solely on that
+side, with zero mixed-trace correction. For a nonzero
+bilateral coefficient, the norm ratio of the right
+to left codes of \(\Psi_i\) is \(|r_i\sigma|\).
+Indeed for the unit complex code \(E_i\) with \(E_0=1\),
+the right code is \(-r_i\sigma E_i\) times the conjugate
+of the left code.
+
+The two doubled coefficients are dependent precisely
+when the auxiliary forms are themselves a reflected
+orthogonal pair. To verify this, first neither
+coefficient can vanish: for a bilateral row that
+would force \(E_i=\pm E_0\), with the matching principal
+ratio, contrary to full harmonic rank. Two principal-axis
+directions cannot be the only auxiliary axes since the
+mixed rank is three. With just one principal-axis
+bilateral direction, its nonzero coefficient is along
+\(E_0\) on each side and the other is not, so the
+coefficients are independent. If one row is one-sided,
+the other must be bilateral and nonprincipal to give
+mixed rank three, and its doubled code on the other
+side is nonzero. Thus dependence requires two off-axis
+bilateral rows.
+
+For these rows compare their left and right components
+perpendicular to \(E_0\). Proportionality entails
+\(r_1^2=r_2^2\). If this square differs from \(\sigma^2\),
+comparing the residual
+\[
+ \Psi_i^{R}-r_i^2\Psi_i^{L}
+ =-\frac{r_i(\sigma^2-r_i^2)}{\sigma}E_0
+\]
+gives proportionality factor \(1\) for equal ratios or
+\(-1\) for opposite ratios. The first would make the
+harmonic rows proportional. The second gives
+\(E_2=-E_1,\ r_2=-r_1\), the reflected pair.
+If \(r_i^2=\sigma^2\), the left codes
+\(E_i-(r_i/\sigma)E_0\) are chords of the unit circle
+from one of the two anchors \(\pm E_0\). Proportional
+nonzero chords from the same anchor have the same
+endpoint. Chords from opposite anchors with parallel
+directions have opposite endpoints. These alternatives
+give the same two conclusions, respectively. Conversely,
+the reflected pair plainly gives opposite coefficients.
+
+Each orbit has at least one nonzero auxiliary offset.
+Otherwise the opposite orbit's doubles vanish, forcing
+its output dimension down to two by the clean four-unit
+lemma. If an orbit has exactly one nonzero auxiliary
+offset, the opposite doubled output has rank one and
+its two auxiliary forms constitute a reflected pair
+by the preceding result. The line of the active
+readout in the first orbit is the difference of the
+two opposite readout vectors, up to a nonzero multiple.
+In particular it is neither of the two opposite readout
+lines.
+
+When both orbits have both offsets nonzero, all auxiliary
+rows are bilateral and their two left directions are
+independent in each orbit. To prove bilaterality,
+suppose an \(A\) slot is left-only. The other auxiliary
+slot must be bilateral and nonprincipal to give mixed
+rank three. The opposite auxiliary mean plane \(W_B\)
+is the span of the two \(\Psi_A\) coefficients by
+exactness and the nonzero offsets. Its right projection
+has rank one. If both \(B\) auxiliary units were
+bilateral, their side vectors would be parallel and
+their ratios distinct by full harmonic rank. Then
+their doubled left and right projections would both
+have rank two: their common code \(E\) is nonprincipal,
+the left codes are \(E-(r_i/\sigma)E_0\) with distinct
+\(r_i\), and the right codes give the same independence.
+This contradicts the right projection rank one of
+\(W_A\), which is the span of these opposite doubled
+coefficients. Thus \(B\) also has a one-sided slot.
+It cannot be right-only. If it were, the left
+projection rank of \(W_A\) would be one, so its
+left-only row and bilateral row would share a
+nonprincipal left axis \(E\). Their left doubled
+coefficients \(E,E-(r/\sigma)E_0\) would then be
+independent, contradicting the left projection rank
+one of \(W_B\). Hence the \(B\) one-sided row is
+left-only. The right doubled \(A\) output is solely
+on its bilateral auxiliary readout and is nonzero,
+and must cancel the \(B\) right fundamental on its
+bilateral readout. These lines are
+\(E_A\cap I\) and \(E_B\cap I\), since in each orbit
+that slot is the only source of a nonprincipal
+symmetric mixed coordinate. They cannot coincide.
+Exchanging sides excludes right-only rows as well.
+
+Suppose then that the two bilateral \(A\) left vectors
+are parallel. Their right vectors are parallel too,
+and their ratios are distinct. Their common
+axis is nonprincipal, so as above the double
+coefficients \(\Psi_A\) have rank two on each side.
+Thus the two \(B\) auxiliary left directions are
+independent, and the corresponding doubled left and
+right codes of \(B\) must be collinear on each side
+because they span \(W_A\). Neither doubled left
+direction can be parallel to \(E_0\) of \(B\);
+otherwise both auxiliary axes of \(B\) would be
+principal. The right doubled component perpendicular
+to \(E_0\) is \(r_i^2\) times the left one. For
+left-collinear and right-collinear pairs this fact
+and the norm ratio \(|r_i\sigma|\) force equal
+magnitudes of the two \(B\) ratios. If their squared
+value is \(\sigma^2\), the right codes equal that
+square times the left codes, making the doubled
+coefficients dependent. Otherwise the displayed
+residual along \(E_0\) shows that the left and right
+collinearity factors are equal, since the shared
+left code has nonzero transverse component.
+Again the doubled coefficients are dependent.
+This contradicts their spanning the two-dimensional
+\(W_A\). Thus the left directions in both orbits
+are independent, and so are the right directions.
+
+If exactly one orbit has one zero offset, its opposite
+orbit is a reflected pair with both offsets nonzero.
+The opposite mean plane is then the graph of a
+nonzero scaled reflection. Consequently the orbit
+with the zero offset cannot have a one-sided row,
+since a one-sided doubled coefficient cannot lie
+in this graph. If its left vectors were parallel,
+their common code would be off the principal axes.
+The scaled-reflection norm ratio would force the
+ratios to have equal magnitudes, hence opposite signs
+by full harmonic rank. The opposite graph map
+would then send \(E\) to \(r^2 E\) and \(E_0\) to
+\(\sigma^2E_0\) by the sum and difference of the
+doubled coefficients, contradicting its negative
+determinant. Nor can the two ratios be equal to
+one another, say \(r\). Their distinct left codes
+would then give a nonzero eigenvector of the
+opposite graph map with eigenvalue \(r^2\), by
+subtracting the two doubled equations. A scaled
+reflection with that eigenvalue has magnitude
+\(r^2\), which by the norm ratio gives
+\(|r|=|\sigma|\). Both auxiliary rows would then
+share a single two-dimensional harmonic graph
+with one principal row, precluding harmonic rank
+four. Thus both orbits are bilateral, with independent
+side vectors and distinct auxiliary ratios in the
+exactly-one-zero case as well. If each orbit has
+one zero offset, both are reflected pairs and
+these shape conclusions are immediate.
+
+### Projected and supported rank counts
+
+Let \(c\) be the number of shared auxiliary readout
+lines between the two orbits. Each off-diagonal
+intersection has dimension exactly \(c\). In the
+two independent auxiliary side bases, its coefficient
+at a pair of basis indices must belong to both
+corresponding readout lines. This coefficient is free
+only when the lines coincide. Thus the off-diagonal
+rank is \(32-2c\).
+
+Each principal quotient channel has at least five
+same-orbit ranks beyond the squares, counting its
+principal mixed-skew rank. The pair input directions
+and available constant have dimension nine. The
+intersection of the scalar square span with the
+same-orbit sector (affine, doubled and diagonal
+mixed directions of the orbit) has dimension six:
+the opposite diagonal mixed projection has rank
+three. On the principal pair's common zero plane
+the two auxiliary linear restrictions are
+independent by full harmonic rank. The squares'
+restrictions are independent modulo radial
+quadratics and constants. If both offsets are
+nonzero this follows by comparing their linear
+parts. If exactly one is zero, the other linear
+part still forces its coefficient to vanish,
+and the zero-offset square is nonradial. Hence
+at most four square directions can already lie
+in the nine-dimensional own-pair space, proving
+the five new ranks.
+
+Continue in the full cross-null kernel by projecting
+output modulo \(I\). The square copies supply 45
+ranks, the principal quotient contributions add
+ten, and the constant channel adds six as in the
+earlier count. The two \(I\) mixed-skew coordinates
+for each orbit give four more ranks in total.
+They can be made using own-input variations of
+the auxiliary slots, whose readouts form a basis
+of \(I\). This counts the projected principal
+skew only once, within the five directions per
+channel. The supported offsets add three ranks
+if at least three distinct lines are preserved
+by the endomorphism in the earlier offset
+calculation. With all offsets nonzero this
+requires \(c\le1\). With exactly one zero offset
+it still holds, because the active line on its
+side is distinct from both opposite lines.
+If each orbit has one zero offset, the two
+pure square directions modulo constants are
+the two active mean forms, one per orbit.
+The inactive offset variations then supply
+exactly two independent directions modulo the
+squares.
+
+### Dimensions of the auxiliary harmonic images
+
+For an off-axis bilateral auxiliary, write its
+left vector as \(n_i\), its doubled code as \(E_i\),
+and its ratio as \(r_i\). Modulo scaling a
+zero-skew harmonic variation can be written as
+\(\delta x=\theta' Jn_i,\
+\delta y=r_i\theta' Jn_i+r' n_i\).
+Let \(M\) be the opposite mean-plane graph map
+in the inherited doubled coordinates. The
+opposite quotient image of this variation is
+\[
+ r'\frac{(r_i^2\operatorname{Id}+M)E_i}{r_i}
+       +2\theta'(r_i^2\operatorname{Id}-M)J E_i .
+ \tag{*}
+\]
+For the derivation, the opposite quotient before
+mixed cancellation is
+\(2r_i r'E_i+2\theta'(r_i^2\operatorname{Id}-M)J E_i\).
+Cancel its offdiagonal symmetric mixed term
+with the auxiliary \(i\) square and the remaining
+diagonal term with the principal squares. An
+auxiliary coefficient \(k_i\) contributes to the
+opposite quotient \(k_i(r_i/\sigma)K_0\), where
+\(K_0=(\sigma^2\operatorname{Id}-M)E_0\) by
+\(M\Psi_i^L=\Psi_i^R\).
+The principal square coefficient difference
+is \((r'-k_i r_i)/\sigma\) by mixed trace.
+Their sum is \(r'K_0/\sigma\), as claimed
+after substituting
+\((r_i^2\operatorname{Id}-M)E_i=(r_i/\sigma)K_0\).
+If the two auxiliary ratios are equal, the
+same formula applies on a principal axis
+by using the other auxiliary square for
+offdiagonal mixed cancellation. Its ratio is
+then the same in the trace and quotient
+calculation.
+
+For distinct ratios and a nonzero offset,
+\(H_i\) has dimension two and is a graph
+over its own quotient, as above. With both
+nonzero offsets, an equal-ratio orbit also
+has two-dimensional \(H_i\). In that case
+the opposite map \(M\) has eigenvalue
+\(r^2\) on the nonzero vector \(E_1-E_2\),
+by subtracting the doubled relations with
+equal ratio \(r\). It cannot be the scalar
+map \(r^2\operatorname{Id}\), because the
+doubled equation would then give \(|r|=|\sigma|\)
+and the homogeneous rows would have rank
+at most three. Thus the angular part of
+\((*)\) is nonzero, since \(J E_i\) is not
+parallel to \(E_1-E_2\) for two distinct
+unit codes. Its own quotient is zero
+while the \(r'\) direction has nonzero
+own quotient. Both orbits cannot have
+equal ratios: the opposite graph in its
+own frame would be scalar, a scaled
+rotation in the inherited frames, and
+its real positive eigenvalue \(r^2\)
+would make it \(r^2\operatorname{Id}\).
+The same rank contradiction would follow.
+
+Whenever an orbit with distinct ratios
+has its radial direction landing in the
+opposite mean-plane graph, its two
+\(H_i\) differ. Indeed, landing forces
+\(ME_0=-\sigma^2E_0\). An auxiliary
+on a principal axis \(E_i=\epsilon E_0\)
+would satisfy
+\(\epsilon(r_i^2+\sigma^2)=2r_i\sigma\),
+making it proportional to the principal
+row, which is impossible. Both auxiliaries
+are off-axis, so their transverse
+coordinates give the same eigenvalue
+\(r_1^2=r_2^2\) of the quotient map modulo
+\(E_0\). Their ratios are opposite.
+The angular term of \((*)\) lies on \(E_0\),
+while its ratio-change term has transverse
+coordinate \(2r_i\sin(2\theta_i)\ne0\)
+in the principal axes. In its own quotient
+the ratio change points along \(n_i\)
+and the angle change along the other
+eigenvector \(n_j\), since the ratios
+are distinct. The \(i\)-th graph sends
+\(n_i\) outside the opposite \(E_0\)
+line, and the \(j\)-th graph sends
+\(n_i\) onto that line. Therefore the
+two graphs cannot agree.
+
+### Completing the lower bounds with at least three lines
+
+If both orbits have nonzero offsets and
+\(c=0\), the rank before the auxiliary
+harmonic images is
+\(45+32+10+6+4+3=100\).
+An orbit with distinct ratios gives
+four images beyond this count, since
+its two graph planes are along
+independent readout directions.
+
+If \(c=1\), the count is \(98\). An
+orbit \(B\) with distinct ratios gives
+four images. If its two graph planes
+differ, the other orbit's nonshared
+auxiliary line adds at least one rank:
+that line has nonzero components in
+both \(B\) readout axes, and its
+two-dimensional \(H_i\) can intersect
+the first four images only over the
+intersection of the two \(B\) planes,
+of dimension at most one. If the
+\(B\) graph planes agree, its radial
+direction does not land by the
+previous calculation. The two
+principal radial variations can
+be combined into an \(I\)-supported
+direction, since their quotient
+readouts agree, and their actual
+readout difference is nonzero by
+the mixed trace relation. The
+input factor has nonzero opposite
+quotient and zero \(B\) quotient,
+so it lies outside the common
+graph. This adds the required rank.
+
+With exactly one zero offset the
+same counts apply: the opposite
+reflected pair provides the four
+graph images with nonzero offsets.
+If a line is shared, the active
+line of the orbit with the zero
+offset is not shared, and its own
+\(H_i\) is a two-dimensional graph
+by the proven shape restrictions.
+The unequal-planes or principal
+radial argument for \(c=1\) gives
+the additional rank. With no line
+shared the four images suffice.
+
+If each orbit has one zero offset
+and \(c=0\), the initial count is
+\(99\), and the two active graph
+planes give four independent ranks
+on the two distinct active lines.
+If \(c=1\), the shared line is
+the inactive one in each orbit.
+The initial count is \(97\).
+For the inactive slot the own
+quotient component vanishes, but
+the opposite image in \((*)\) is
+two-dimensional. Indeed the
+opposite graph map is a scaled
+reflection with eigenvalues
+\(\pm s\), where \(s=|r_i\sigma|\)
+by the norm ratio and the
+reflected-pair structure.
+In its orthonormal eigenbasis
+write \(E_i=(u,v)\). The determinant
+of the ratio-change and angular
+images, in oriented coordinates,
+is
+\[
+ \frac{2}{r_i}\big((r_i^2+s)^2u^2+
+                       (r_i^2-s)^2v^2\big).
+\]
+It could vanish only if \(r_i^2=s\)
+and \(u=0\). Then \(|r_i|=|\sigma|\)
+and the doubled vector satisfies
+\(\Psi_i^R=r_i^2\Psi_i^L\), so
+\(E_i-(r_i/\sigma)E_0\) is on the
+positive eigenline. If \(E_i\)
+is on the negative eigenline,
+the unit vector \(E_0\) must be
+\(\pm E_i\). This is excluded since
+both axes of a reflected pair
+must be outside the principal
+axes when mixed rank is three.
+
+The four active images are on
+two distinct lines. The two
+inactive images supply the
+whole four-dimensional quotient
+on the one shared inactive line.
+Its intersection with the active
+images has dimension at most
+two, since a factor on the shared
+line must belong to both active
+graph planes. At least two ranks
+thus remain, for a total of
+\(97+4+2=103\).
+
+This proves the stated bound in
+all cases with at least three
+readout lines. To summarize the
+remaining full harmonic rank
+case, the two auxiliary output
+bases use exactly the same two
+lines. All four offsets are
+nonzero, all rows are bilateral,
+and the side directions in
+each orbit are independent.
+The two mixed-null scalar
+couplings separate by shared
+line, so the opposite auxiliary
+ratio on each line has magnitude
+\(|r_i\sigma|\). In particular
+the absolute principal ratios
+of the two orbits multiply to
+one. The count before the
+auxiliary harmonic images is
+\(45+28+10+6+4+2=95\).
+When both matched plane sums
+have dimension four, this
+already gives rank 103.
+The remaining plane-sum cases are treated below.
+
+## Two shared auxiliary readout lines
+
+Suppose both harmonic blocks have rank four and the
+auxiliary readouts in the two orbits use the same two
+lines. The preceding reductions give two bilateral
+auxiliaries in each orbit, independent side vectors,
+and four nonzero auxiliary offsets. In this section
+we show \(\lambda\ge103/2\) also in this configuration.
+
+### Scalar coupling and orthogonal auxiliary axes
+
+Normalize the principal ratios in the two orbits to
+\(\sigma,\tau>0\), by choices of right axes. Index the
+auxiliaries by their shared lines. Write \(V_i\) for
+the \(A\) readout and \(W_i=c_i V_i\) for the matching
+\(B\) readout, with \(c_i\ne0\). Use \(r_i,s_i\) for
+their signed ratios, \(d_{A,i},d_{B,i}\) for their
+offsets, and \(a_i=e^{\mathrm i\theta_i}\),
+\(b_i=e^{\mathrm i\psi_i}\) for their unit left codes
+in principal coordinates. Take orbit \(A\) to have
+frequency one and \(B\) frequency two, exchanging the
+orbit labels via simultaneous multiplication of the
+grid indices if needed. The alias from \(A\) doubles
+to \(B\) fundamentals keeps the complex codes, and
+the reverse alias conjugates them.
+
+The matched scalar fundamental cancellation equates
+the two opposite-side codes up to a common nonzero
+real factor and the fixed coordinate phases. In \(A\)
+write
+\[
+ L_i=a_i^2-r_i/\sigma,\qquad
+ R_i=r_i^2 a_i^2-r_i\sigma
+      =-r_i\sigma\,a_i^2\overline{L_i},
+\]
+and in \(B\) similarly put
+\(M_i=b_i^2-s_i/\tau\).
+The left and right codes of the actual \(A\) doubled
+function have the common factor \(1/2\) in these
+formulas. Hence \(|s_i|=|r_i\sigma|\) and
+\(|r_i|=|s_i\tau|\), giving \(\sigma\tau=1\).
+
+Write \(\delta_i=\arg(L_i/a_i)\) and
+\(\delta'_i=\arg(M_i/b_i)\), both modulo \(\pi\).
+The quotient of the right and left code equations
+for \(A\) has its phase, up to a fixed phase for the
+two coordinate frames, given by \(-2\delta_i\),
+and its sign by \(-r_i\sigma/s_i\).
+Thus \(\delta_2-\delta_1\) is zero or \(\pi/2\)
+modulo \(\pi\) according as the signs of
+\(s_i/(r_i\sigma)\) agree or differ. The reverse
+equation conjugates this phase and uses the
+reciprocal signs, giving the same alternatives for
+\(\delta'_2-\delta'_1\). From the left code equations
+there are fixed phases \(\ell,m\) with
+\[
+ \psi_i=\theta_i+\delta_i+\ell,\qquad
+ \theta_i=-\psi_i-\delta'_i+m\pmod\pi.
+\]
+Therefore \(2(\theta_2-\theta_1)=0\bmod\pi\).
+Independence of the left vectors forces their
+axes to be orthogonal. If the signs differed,
+the first left phase equation would then give
+parallel \(B\) axes, impossible. Consequently
+the signs agree:
+\[
+ s_i=\epsilon\sigma r_i,\qquad \epsilon\in\{1,-1\},
+\]
+and the \(B\) axes are also orthogonal. Neither
+orbit's auxiliary axes can be principal, since
+that would reduce its mixed span to dimension two.
+
+Put \(\alpha_i=r_i/\sigma\), \(\beta_i=s_i/\tau
+=\epsilon\sigma^3\alpha_i\), and \(C_i=\cos2\theta_i\).
+Collinearity of \(L_1/a_1\) and \(L_2/a_2\),
+in the orthogonal auxiliary axes, gives
+\[
+ (\alpha_1\alpha_2-1)=(\alpha_2-\alpha_1) C_1.
+ \tag{1}
+\]
+Indeed the two planar vectors, writing
+\(c=\cos\theta_1,\ s=\sin\theta_1\), have coordinates
+\(((1-\alpha_1)c,(1+\alpha_1)s)\) and
+\((-(1-\alpha_2)s,(1+\alpha_2)c)\); their determinant
+vanishes precisely in (1). If \(\alpha_1=\alpha_2\),
+(1) forces their common value to have magnitude one,
+which violates full harmonic rank. Thus the ratios
+are distinct. Since \(|C_1|<1\), the identity
+\[
+ (\alpha_1\alpha_2-1)^2-(\alpha_2-\alpha_1)^2
+   =(\alpha_1^2-1)(\alpha_2^2-1)
+\]
+also proves that one absolute ratio is below one
+and the other above one. The same holds for
+\(\beta_1,\beta_2\) by the reverse equation.
+For \(j\ne i\), (1) gives
+\[
+ \frac{1-\alpha_i C_i}{|L_i|^2}
+       =\frac{\alpha_j}{\alpha_i+\alpha_j}.
+ \tag{2}
+\]
+In particular the denominator does not vanish.
+
+### The paired harmonic planes and a radial direction
+
+We first count the images modulo the two auxiliary
+mean planes, as in the preceding rank arguments.
+Fix a shared line \(i\), and use its unit auxiliary
+direction and the positive quarter-turn of that
+direction for the two axes in each auxiliary plane.
+The other auxiliary axis is the latter up to sign,
+which does not affect the mean graph eigenvalue.
+The own quotient of a ratio variation \(d r\) and
+an angular variation \(d\theta\) has coordinates
+\(2d_{A,i}(d r,(r_i-r_j)d\theta)\).
+
+After mixed cancellation the opposite quotient is
+the derivative of the doubled pair \(\Psi_i\)
+in that quotient. This follows by the same trace
+calculation as in \((*)\) above; the derivative
+of the ratio-dependent subtraction from the
+principal doubled term is precisely the
+subtracted trace term. Write
+\[
+ K_i=-2c_i d_{B,i},\qquad K'_i=-2d_{A,i}/c_i .
+\]
+The image of \(\Psi_i\) itself in physical \(B\)
+coefficients is \(K_i\) times the normalized \(B\)
+auxiliary form, by exactness. In the \(B\) own
+quotient, the same-axis component of its derivative
+is
+\[
+ K_i s_i\operatorname{Re}
+       \left(\frac{dR_i}{R_i}-\frac{dL_i}{L_i}\right)
+  = K_i(s_i/r_i)\,d r ,
+\]
+using \(|R_i/L_i|=|r_i\sigma|\).
+The other-axis component is
+\[
+ K_i\left(s_i\operatorname{Im}\frac{dR_i}{R_i}
+       -s_j\operatorname{Im}\frac{dL_i}{L_i}\right).
+\]
+For angle alone,
+\(\operatorname{Im}(dR_i/R_i)=2d\theta-
+\operatorname{Im}(dL_i/L_i)\) and
+\(\operatorname{Im}(dL_i/L_i)
+=2(1-\alpha_i C_i)d\theta/|L_i|^2\).
+Since \(s_i/s_j=\alpha_i/\alpha_j\), (2)
+makes the other-axis angular coefficient
+\(2K_i(s_i-s_j)\). Thus the graph map from the
+\(A\) quotient to the \(B\) quotient is triangular,
+with diagonal entries
+\[
+ \frac{K_i s_i}{2d_{A,i}r_i},\qquad
+ \frac{K_i(s_i-s_j)}{d_{A,i}(r_i-r_j)} .
+\]
+The reverse graph has the reciprocal formulas
+with \(K'_i\), and a minus sign on its angular
+entry due to conjugation. Their composition has
+diagonal entries 1 and \(-4\). Accordingly the
+two graph planes on this line intersect in
+dimension one and their sum has dimension three.
+The diagonal entry 1 also shows that the
+common annihilating test on the line can be
+chosen to use only the two same-axis components.
+Write it as
+\[
+ N_i(q_A,q_B)=q_{B,i}-\lambda_i q_{A,i},\qquad
+ \lambda_i=\frac{K_i s_i}{2d_{A,i}r_i}.
+\]
+
+The two line sums add six supported ranks
+beyond the previous 95. The \(A\) principal
+radial direction adds another. Its scalar pure
+function has doubled codes proportional to
+\((E_0,-\sigma^2 E_0)\). Relative to the two
+scalar code components of \(\Psi_i\), its
+same-axis component in the \(B\) quotient
+is \(K_i s_i\) times
+\[
+ \operatorname{Re}\left(-\frac{\sigma^2}{R_i}
+                                 -\frac1{L_i}\right)
+ =\frac1{\alpha_i}.
+\]
+The equality follows using \(R_i=-r_i\sigma
+a_i^2\overline{L_i}\) and then taking the
+real numerator over \(|L_i|^2\).
+The principal readout difference is
+\(-\sum_i\alpha_i V_i\). Hence this radial
+direction, made supported on \(I\) by
+combining the two opposite radial variations,
+has normal coordinates \((-K_i s_i)_i\)
+up to common scale, both nonzero. Thus
+\(\operatorname{rank}J\ge102\).
+
+### The cross-null scalars and a simple-root normal term
+
+There is a pure cross-null variation on
+each shared line. Perturb the \(A\) auxiliary
+on the right by the \(B\) right form of
+that line, and perturb the \(B\) auxiliary
+on the left by minus the \(A\) left form
+divided by \(c_i\). After the derivative
+factor of two is absorbed, the image is
+the scalar pure function
+\[
+ (p_i+d_{A,i})q_{i,R}-(q_i+d_{B,i})p_{i,L}
+\]
+on \(V_i\), where \(p_i,q_i\) are the
+normalized auxiliary harmonic forms.
+The mixed off-diagonal term cancels.
+
+Here is the same-axis calculation of its
+test \(N_i\). Let \(P_L,P_R,Q_L,Q_R\)
+be the physical complex harmonic codes of
+the two auxiliaries; they include their
+unit left phases and signed right ratios.
+Its \(A\) pure coefficients are
+\(-Q_L\overline{P_L}/2-d_{B,i}P_L\)
+and \(Q_R\overline{P_R}/2\). Its \(B\)
+pure coefficients are
+\(-\overline{P_LQ_L}/2\)
+and \(\overline{P_RQ_R}/2+d_{A,i}Q_R\).
+Those formulas follow from the difference
+and sum frequencies of products of real
+harmonics at frequencies one and two.
+For the first pair take the difference
+of the real parts of the coefficients
+divided by \(P_R,P_L\), and multiply
+by \(r_i\), to obtain the same-axis
+quotient. Use the analogous operation
+for \(B\). In the \(A\)-to-\(B\) scalar
+fundamental equations, for example,
+\[
+ 2c_i d_{B,i}Q_L
+   =-\tfrac12 e^{2\mathrm i\alpha_L} L_i,\qquad
+ 2c_i d_{B,i}Q_R
+   =-\tfrac12 e^{2\mathrm i\alpha_R} R_i
+\]
+when \(\alpha_L,\alpha_R\) are the
+\(A\) principal phases. The reverse
+equations conjugate the \(B\) doubles
+and use \(d_{A,i}/c_i\). Substitution
+gives same-axis quotients
+\[
+ \begin{aligned}
+ q_{A,i}&=r_i\left(d_{B,i}-\frac{X_i}{8d_{B,i}c_i}\right),
+ &X_i&=1+r_i^2-(r_i/\sigma+r_i\sigma)\cos2\theta_i,\\
+ q_{B,i}&=s_i\left(d_{A,i}-\frac{c_iY_i}{8d_{A,i}}\right),
+ &Y_i&=1+s_i^2-(s_i/\tau+s_i\tau)\cos2\psi_i .
+ \end{aligned}
+\]
+The exact amplitude identities are
+\(16d_{B,i}^2c_i^2=|L_i|^2\) and
+\(16d_{A,i}^2/c_i^2=|M_i|^2\).
+Set
+\[
+ K=\frac{|M_i|^2}{|L_i|^2}>0,\qquad
+ u_i=\frac{\alpha_j+\sigma^2\alpha_i}{\alpha_i+\alpha_j},
+ \qquad
+ v_i=\frac{\alpha_j+\sigma^{-2}\alpha_i}{\alpha_i+\alpha_j}.
+\]
+By (2) and its \(B\) counterpart these are
+\(u_i=X_i/|L_i|^2\), \(v_i=Y_i/|M_i|^2\).
+It follows that the test is
+\[
+ N_i(q_A,q_B)
+ =\frac{s_i|L_i|^2}{16c_i d_{A,i}}\,P_i(c_i),
+ \qquad P_i(c)=Kc^3-2Kv_i c^2-2u_i c+1 .
+ \tag{3}
+\]
+Thus if either \(P_i(c_i)\ne0\) it adds
+rank 103, since the radial direction has
+nonzero coordinates on both lines.
+
+At least one of the two cubics has only
+simple roots. To prove this, one may
+exchange the two input sides simultaneously,
+renormalizing the left vectors, so that
+\(\sigma\ge1\). This is an invertible
+parameter change preserving exactness and
+rank. Put \(z_0=\sigma^2\). If the
+\(\alpha_i\) have the same sign, choose
+the index with \(x_i=\alpha_i/
+(\alpha_i+\alpha_j)\le1/2\).
+Then \(u_i=1+(z_0-1)x_i\ge1\) and
+\(v_i=1+(z_0^{-1}-1)x_i>1/2\), giving
+\(u_i v_i>1/4\).
+
+If the signs are opposite, let
+\(a=|\alpha_i|<1<b=|\alpha_j|\) and
+use the smaller line. The corresponding
+\(\beta_i,\beta_j\) also straddle one
+in magnitude and the order is the
+same. Thus \(\sigma^3 a<1\), or
+\(z_0\le a^{-2/3}\). In this case
+\(v_i=(b-a/z_0)/(b-a)>0\) and
+\[
+ u_i v_i
+ =1-\left(\frac{\sqrt{ab}(\sqrt{z_0}-1/\sqrt{z_0})}
+                   {b-a}\right)^2 .
+\]
+The bracket is at most
+\(a^{1/6}(1-a^{2/3})/(1-a)\), using
+\(z_0\le a^{-2/3}\) and the decreasing
+function \(\sqrt b/(b-a)\) for \(b\ge1\).
+This last bound is at most \(2/3\):
+with \(y=a^{1/6}\) the inequality is
+\(3y(1+y^2)\le2(1+y^2+y^4)\),
+whose difference is
+\((y-1)^2(2y^2+y+2)\).
+Thus \(u_iv_i\ge5/9\).
+In both sign cases \(v_i>0\) and
+\(P_i(2v_i)=1-4u_iv_i<0\).
+Since \(P_i(0)=1\) and \(K>0\),
+this cubic has two distinct positive
+roots and one negative root, all simple.
+
+It remains to obtain the bound if both
+tests in (3) vanish and the rank is 102.
+The ratios \(c_1,c_2\) are distinct:
+the nonprincipal trace-free mixed output
+vectors of the two orbits are independent
+in \(I\), and in the orthogonal auxiliary
+axes they are proportional to
+\(r_1V_1-r_2V_2\) and
+\(s_1c_1V_1-s_2c_2V_2\). With the shapes
+fixed, varying \(c_1,c_2\) locally gives
+an analytic exact family. Solve the
+two displayed linear relations for
+\(V_1,V_2\) keeping the mixed output
+vectors fixed, and solve the remaining
+principal diagonal equations for the
+principal readouts. Adjust \(d_{B,i}\)
+to preserve \(c_i d_{B,i}\) and
+\(d_{A,i}\) to preserve \(d_{A,i}/c_i\);
+the pure cancellations are then
+unchanged. The constant unit supplies
+the compensation for the change in DC.
+
+Choose the line whose cubic has a
+simple root and vary its \(c_i\).
+Continue the counted 102 parameter
+representatives smoothly along this
+family. On the supported pure sector,
+the linear combination
+\[
+ N_1/(K_1s_1)-N_2/(K_2s_2)
+\]
+kills the radial direction and all
+earlier supported ranks. Extend it
+smoothly off that sector to kill the
+remaining counted directions, using
+their independent filtrations. Continue
+the cross-null variation of the chosen
+line as well. Its base image lies in
+the counted span, so subtract the
+same fixed coefficients of those
+continued representatives to make it
+right-null at the base. Its tested
+image has nonzero derivative by
+(3), since the root is simple.
+The derivative of the moving test
+does not contribute when the base
+image is zero. The exact-deformation
+normal Hessian argument then gives
+\(\lambda\ge103/2\).
+
+Together with the preceding section,
+this proves \(\lambda\ge103/2\) for
+all both-sided \((4,4,1)\) fits with
+two full harmonic ranks.
