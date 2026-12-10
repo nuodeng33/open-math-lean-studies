@@ -1,0 +1,18 @@
+ROW A 15 -3*(-4*DD*tt - 20*DD + 2*U*l + U*tt + 10*U)
+ROW A 17 -3*l*(5*DD - 2*U)
+ROW A 18 -3*(5*l - tt + 5)
+ROW A L5 -3*B*l*(5*DD - 2*U)
+ROW A L6 3*B*(l - 2*rr - 2)
+SOL A {rr: l/2 - 1, tt: 5*l + 5} REST [3*(20*DD*l + 40*DD - 7*U*l - 15*U), -3*l*(5*DD - 2*U), 0, -3*B*l*(5*DD - 2*U), 0]
+RESULTANT 45*(5*DD - 2*U)*(8*DD - 3*U)
+ROW K 15 -4*(8*LL**2 - 40*LL*PP - 15*PP**2 - 3*tt)
+ROW K 17 -5*LL**2 + 90*LL*PP - 15*PP**2 + 3*tt
+ROW K 18 0
+ROW K L5 2*B*(2*LL**2 + 9*LL*PP - 3*PP**2 - 3*rr)
+ROW K L6 0
+SOL K {rr: 2*LL**2/3 + 3*LL*PP - PP**2, tt: 5*LL**2/3 - 30*LL*PP + 5*PP**2} REST [-4*(3*LL**2 + 50*LL*PP - 30*PP**2), 0, 0, 0, 0]
+K CASE P1 [-4*(3*LL**2 + 50*LL - 30), 0, 0, 0, 0]
+K CASE P0 [-12, 0, 0, 0, 0]
+CORRECTED L3 A 3*B*(28*DD*l - 6*DD*rr + 34*DD - 10*U*l + 2*U*rr - 13*U)
+CORRECTED L3 remaining 0
+CORRECTED L3 K -2*B*(73*LL*PP - 51*PP**2 + 9*rr)
