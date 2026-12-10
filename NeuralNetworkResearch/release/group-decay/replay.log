@@ -1,0 +1,18 @@
+ZIP CRC, manifest, paths, links, and exact allowlist verified.
+$ python papers/group-decay/verify.py
+PASS: S3 balanced product rectangles are exactly the sign coset pairs
+PASS: sign witness gives the sharp squared threshold at group order 6
+PASS: sign witness gives the sharp squared threshold at group order 120
+PASS: odd cyclic pair counts and squared lower bounds for 3 <= p <= 101
+PASS: critical sign-ray gradient identities at rational samples
+PASS: critical sign-ray squared norm prefactor is 2g^2
+$ lean -o MAISDecay.olean MAISDecay.lean
+'MAIS.Decay.half_sets_cosets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.sign_character_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.index_two_sign_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.correlation_le_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.network_bound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.network_correlation_eq_centered_logits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.network_correlation_le_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.network_index_two_sign_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.index_two_ratio_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]

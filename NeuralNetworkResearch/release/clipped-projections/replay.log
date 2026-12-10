@@ -1,0 +1,15 @@
+ZIP CRC, manifest, paths, links, and exact allowlist verified.
+$ python verify_static.py
+PASS: O49 mixture integrals and all-S perturbation coefficient
+PASS: O51 local coefficients and exact S=1/2 threshold
+PASS: O48 projection and positive clipping gain
+$ python MAIS-O49/verify_pair.py
+PASS: independent mixture integrals, degree-seven coefficients, root brackets, clipping gain
+$ lean -o MAISClipping.olean MAISClipping.lean
+'MAIS.clipped_pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.scaled_pair_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.o49_block_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.anchored_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.anchored_row_alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.anchored_alignment_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.o48_near_alignment_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
