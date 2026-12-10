@@ -1,10 +1,11 @@
-import MAISAlignmentFrontier
+import MAISClipping
+import MAISSparseUniform
 
 /-!
 # MAIS O49: three stored columns on one hidden axis
 
 The network is tied with a linear hidden axis and rectified outputs. All risks
-are integrated against the sparse-uniform product law from the O48 companion.
+are integrated against the shared sparse-uniform product law.
 -/
 
 open MeasureTheory Set
@@ -12,85 +13,10 @@ open scoped BigOperators Interval
 
 namespace MAIS.ExtraStorage
 
-open AlignmentFrontier (coordinateLaw inputLaw)
+open SparseUniform (coordinateLaw inputLaw coordinateLaw_probability coordinateLaw_ae_unit
+  integral_coordinateLaw input_integrable marginal_integral integral_split_coord coordinate_integrable)
 
 noncomputable section
-
-private theorem coordinateLaw_probability {s : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 1) :
-    IsProbabilityMeasure (coordinateLaw s) := by
-  constructor
-  simp only [coordinateLaw, Measure.add_apply, Measure.smul_apply,
-    smul_eq_mul, Measure.dirac_apply_of_mem (Set.mem_univ _), mul_one,
-    Measure.restrict_apply_univ, Real.volume_Icc, sub_zero, ENNReal.ofReal_one]
-  rw [← ENNReal.ofReal_add hs (sub_nonneg.mpr hs')]
-  norm_num
-
-private theorem coordinateLaw_ae_unit (s : ℝ) :
-    ∀ᵐ x ∂coordinateLaw s, x ∈ Icc 0 1 := by
-  rw [ae_iff]
-  change coordinateLaw s (Icc (0 : ℝ) 1)ᶜ = 0
-  simp only [coordinateLaw, Measure.add_apply, Measure.smul_apply, smul_eq_mul,
-    Measure.dirac_apply' _ measurableSet_Icc.compl,
-    Set.indicator_of_notMem (by simp : (0 : ℝ) ∉ (Icc (0 : ℝ) 1)ᶜ),
-    mul_zero, Measure.restrict_apply measurableSet_Icc.compl, Set.compl_inter_self, measure_empty,
-    add_zero]
-
-private theorem inputLaw_ae_unit (m : ℕ) {s : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 1) :
-    ∀ᵐ x ∂inputLaw m s, x ∈ Icc (0 : Fin m → ℝ) 1 := by
-  letI := coordinateLaw_probability hs hs'
-  change ∀ᵐ x ∂inputLaw m s, (∀ i, 0 ≤ x i) ∧ ∀ i, x i ≤ 1
-  have h (i : Fin m) : ∀ᵐ x ∂inputLaw m s, x i ∈ Icc (0 : ℝ) 1 :=
-    Measure.tendsto_eval_ae_ae (μ := fun _ => coordinateLaw s) (coordinateLaw_ae_unit s)
-  filter_upwards [ae_all_iff.mpr h] with x hx
-  exact ⟨fun i => (hx i).1, fun i => (hx i).2⟩
-
-private theorem continuous_integrable_on_support {α : Type*} [TopologicalSpace α] [T2Space α]
-    [MeasurableSpace α] [OpensMeasurableSpace α] {μ : Measure α} [IsFiniteMeasure μ]
-    {K : Set α} (hK : IsCompact K) (hae : ∀ᵐ x ∂μ, x ∈ K)
-    {f : α → ℝ} (hf : Continuous f) : Integrable f μ := by
-  have h := hf.continuousOn.integrableOn_compact (μ := μ) hK
-  rwa [IntegrableOn, Measure.restrict_eq_self_of_ae_mem hae] at h
-
-private theorem input_integrable {m : ℕ} {s : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 1)
-    {f : (Fin m → ℝ) → ℝ} (hf : Continuous f) : Integrable f (inputLaw m s) := by
-  letI := coordinateLaw_probability hs hs'
-  letI : IsProbabilityMeasure (inputLaw m s) := by unfold inputLaw; infer_instance
-  exact continuous_integrable_on_support isCompact_Icc (inputLaw_ae_unit m hs hs') hf
-
-private theorem integral_coordinateLaw {s : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 1)
-    {f : ℝ → ℝ} (hf : Continuous f) :
-    (∫ x, f x ∂coordinateLaw s) = s * f 0 + (1 - s) * (∫ x in 0..1, f x) := by
-  have h0 : Integrable f (Measure.dirac 0) := integrable_dirac (by finiteness)
-  have hU : Integrable f (volume.restrict (Icc 0 1)) :=
-    hf.continuousOn.integrableOn_compact isCompact_Icc
-  rw [coordinateLaw, integral_add_measure (h0.smul_measure ENNReal.ofReal_ne_top)
-    (hU.smul_measure ENNReal.ofReal_ne_top), integral_smul_measure, integral_smul_measure,
-    integral_dirac, intervalIntegral.integral_of_le zero_le_one, integral_Icc_eq_integral_Ioc,
-    ENNReal.toReal_ofReal hs, ENNReal.toReal_ofReal (sub_nonneg.mpr hs')]
-  rfl
-
-private theorem marginal_integral {m : ℕ} {s : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 1)
-    (i : Fin m) {f : ℝ → ℝ} (hf : Continuous f) :
-    (∫ x, f (x i) ∂inputLaw m s) = ∫ x, f x ∂coordinateLaw s := by
-  letI := coordinateLaw_probability hs hs'
-  have hp := measurePreserving_eval (fun _ : Fin m => coordinateLaw s) i
-  rw [← hp.map_eq]
-  exact (integral_map hp.measurable.aemeasurable hf.aestronglyMeasurable).symm
-
-/-- Split the finite product into one coordinate and the remaining coordinates. -/
-private theorem integral_split_coord {n : ℕ} {s : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 1)
-    (i : Fin (n + 1)) {f : (Fin (n + 1) → ℝ) → ℝ} (hf : Continuous f) :
-    (∫ x, f x ∂inputLaw (n + 1) s) =
-      ∫ y, ∫ t, f (Fin.insertNth i t y) ∂coordinateLaw s ∂inputLaw n s := by
-  letI := coordinateLaw_probability hs hs'
-  letI : IsProbabilityMeasure (inputLaw n s) := by unfold inputLaw; infer_instance
-  let eqv := (MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) => ℝ) i).symm
-  have hp : MeasurePreserving eqv ((coordinateLaw s).prod (inputLaw n s))
-      (inputLaw (n + 1) s) :=
-    (measurePreserving_piFinSuccAbove (fun _ => coordinateLaw s) i).symm _
-  have hint : Integrable (fun z => f (eqv z)) ((coordinateLaw s).prod (inputLaw n s)) :=
-    (hp.integrable_comp_emb eqv.measurableEmbedding).2 (input_integrable hs hs' hf)
-  exact (hp.integral_comp' f).symm.trans (integral_prod_symm _ hint)
 
 private theorem integral_pair_mixture {s : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 1)
     {f : ℝ → ℝ → ℝ} (hf : Continuous (Function.uncurry f)) :
@@ -209,13 +135,12 @@ private theorem continuous_pair_slice {f : ℝ → ℝ → ℝ} (hf : Continuous
     (z : ℝ) : Continuous (f z) :=
   hf.comp (continuous_const.prodMk continuous_id)
 
-private theorem integral_coord_linear {s : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 1)
+private theorem integral_coord_linear {s : ℝ} (_hs : 0 ≤ s) (_hs' : s ≤ 1)
     {f g : ℝ → ℝ} (hf : Continuous f) (hg : Continuous g) (a b : ℝ) :
     (∫ x, a * f x + b * g x ∂coordinateLaw s) =
       a * (∫ x, f x ∂coordinateLaw s) + b * (∫ x, g x ∂coordinateLaw s) := by
-  letI := coordinateLaw_probability hs hs'
-  have fi := continuous_integrable_on_support isCompact_Icc (coordinateLaw_ae_unit s) hf
-  have gi := continuous_integrable_on_support isCompact_Icc (coordinateLaw_ae_unit s) hg
+  have fi := coordinate_integrable s hf
+  have gi := coordinate_integrable s hg
   rw [integral_add (fi.const_mul _) (gi.const_mul _), integral_const_mul, integral_const_mul]
 
 private theorem integral_triple_mixture {s : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 1)

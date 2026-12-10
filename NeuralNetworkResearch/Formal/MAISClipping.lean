@@ -1,3 +1,4 @@
+import MAISReLU
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Tactic
 
@@ -14,8 +15,6 @@ open scoped Interval
 namespace MAIS
 
 noncomputable section
-
-def relu (x : ℝ) : ℝ := max 0 x
 
 def variance (s : ℝ) : ℝ := (1 - s) * (1 + 3 * s) / 12
 

@@ -1,4 +1,5 @@
-import MAISAlignmentFrontier
+import MAISReLU
+import MAISSparseUniform
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
@@ -16,45 +17,27 @@ namespace MAIS.PhaseSymmetry
 
 noncomputable section
 
-open AlignmentFrontier (coordinateLaw)
+open SparseUniform (coordinateLaw coordinateLaw_ae_unit)
 
 /-- Independent sparse-uniform inputs for the two coordinates. -/
 def featureLaw (S : ℝ) : Measure (ℝ × ℝ) :=
   (coordinateLaw S).prod (coordinateLaw S)
 
-private instance coordinateLawFinite (S : ℝ) : IsFiniteMeasure (coordinateLaw S) := by
-  unfold coordinateLaw
-  letI : IsFiniteMeasure (volume.restrict (Icc (0 : ℝ) 1)) :=
-    isFiniteMeasure_restrict.mpr (by rw [Real.volume_Icc]; exact ENNReal.ofReal_ne_top)
-  letI : IsFiniteMeasure (ENNReal.ofReal S • Measure.dirac (0 : ℝ)) :=
-    Measure.smul_finite _ ENNReal.ofReal_ne_top
-  letI : IsFiniteMeasure (ENNReal.ofReal (1 - S) • volume.restrict (Icc (0 : ℝ) 1)) :=
-    Measure.smul_finite _ ENNReal.ofReal_ne_top
-  infer_instance
+private instance coordinateLawFinite (S : ℝ) : IsFiniteMeasure (coordinateLaw S) :=
+  SparseUniform.coordinateLaw_finite S
 
 /-- The input law is a probability measure at every physical sparsity. -/
 theorem featureLaw_probability {S : ℝ} (hS : 0 ≤ S) (hS' : S ≤ 1) :
     IsProbabilityMeasure (featureLaw S) := by
-  letI : IsProbabilityMeasure (coordinateLaw S) := by
-    constructor
-    simp only [coordinateLaw, Measure.add_apply, Measure.smul_apply, smul_eq_mul,
-      Measure.dirac_apply_of_mem (Set.mem_univ _), mul_one, Measure.restrict_apply_univ,
-      Real.volume_Icc, sub_zero, ENNReal.ofReal_one]
-    rw [← ENNReal.ofReal_add hS (sub_nonneg.mpr hS')]
-    norm_num
+  letI := SparseUniform.coordinateLaw_probability hS hS'
   unfold featureLaw
   infer_instance
-
-private theorem coordinate_ae_unit (S : ℝ) : ∀ᵐ x ∂coordinateLaw S, x ∈ Icc 0 1 := by
-  rw [coordinateLaw, ae_add_measure_iff]
-  exact ⟨Measure.ae_smul_measure (by simp) _,
-    Measure.ae_smul_measure (ae_restrict_mem measurableSet_Icc) _⟩
 
 private theorem feature_ae_unit (S : ℝ) :
     ∀ᵐ p ∂featureLaw S, p ∈ Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1 := by
   apply (Measure.ae_prod_mem_iff_ae_ae_mem (measurableSet_Icc.prod measurableSet_Icc)).2
-  filter_upwards [coordinate_ae_unit S] with x hx
-  filter_upwards [coordinate_ae_unit S] with y hy
+  filter_upwards [coordinateLaw_ae_unit S] with x hx
+  filter_upwards [coordinateLaw_ae_unit S] with y hy
   exact ⟨hx, hy⟩
 
 private theorem continuous_integrable {S : ℝ} {f : ℝ × ℝ → ℝ} (hf : Continuous f) :

@@ -1,4 +1,20 @@
-# Lean verification of the O48 and O49 clipping witnesses
+# Neural-network Lean project
+
+[发行与依赖审计](../audit/README.md) · [公开论文索引](https://github.com/nuodeng33/open-math-lean-studies/blob/main/NeuralNetworkResearch/papers/README.md)
+
+The current development project keeps imports at the level of proof modules. Lake groups the roots by use.
+
+| Lake target | Content |
+| --- | --- |
+| `MAISModels` | Real ReLU and the sparse-uniform coordinate and product laws |
+| `MAISA4` | Clipping, coherence, reconstruction, sparse coding and regularized phases |
+| `MAISA5` | Finite multiplication-table objectives and combinatorial selection |
+| `MAISO5` | Radial, limiting-law and face/velocity results |
+| `MAISO92` | Single-neuron spectrum obstruction |
+
+`lake build` builds the five groups. Use `lake build +MAISPhaseSymmetry` to build just that Lean module and its imports. Run the independent O5 checkpoint after building its dependencies with `lake env lean --trust=0 O5KernelCheckpoint.lean`. For the direct import table with Python 3.11 or newer, run `python audit_imports.py`; pass `--ref` to inspect a fixed Git revision.
+
+## O48 and O49 clipping witnesses
 
 [MAISClipping.lean](MAISClipping.lean) defines the two-feature expectation by
 integrating against the four components of the independent sparse-uniform
@@ -13,9 +29,7 @@ and the uniform square. The proof evaluates the required real integrals.
 | `MAIS.o48_near_alignment_witness` | Given `2 ≤ k < m` and positive alignment tolerance, an explicit shared-anchor decoder produces the clipped pair predictions. The loss expression for `r = min(k-1,m-k)` pairs is at least `r·(1-s)·s^4/6` below the aligned baseline. |
 | `MAIS.o49_block_witness` | With `n > 0` tied opposite pairs and any number of mean-predicted coordinates, actual pair weights and equal biases make the block loss strictly less than both proposed costs. |
 
-The manuscript supplies the independent block assembly for the full network,
-the O48 aligned-optimum and right-limit arguments, and the O48 one-neuron
-case. The Lean theorems use explicit block loss expressions. The O49
+The clipping module supplies block calculations. The aligned-optimum and right-limit arguments, and the literal one-neuron local-minimum examples, are checked in the separate O48 modules listed below. The Lean theorems use explicit block loss expressions. The O49
 rank-one partition, recovery classification, and high-sparsity optimizer
 results remain outside this formalization.
 

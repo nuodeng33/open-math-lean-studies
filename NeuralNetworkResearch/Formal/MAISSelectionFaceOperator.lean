@@ -1,6 +1,5 @@
 import MAISSelectionEnergy
 import MAISSelectionFaceTaylor
-import MAISSelectionRadialFlow
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.Symmetric
@@ -238,7 +237,7 @@ omit [Group G] in
 omit [Group G] in
 theorem parameterTables_metric (x y : ParameterSpace I G) :
     euclideanCovector (parameterTables x) (parameterTables y) = inner ℝ x y := by
-  rw [SelectionRadialFlow.dot_coordinates, PiLp.inner_apply]
+  rw [SelectionEnergy.euclideanCovector_apply_coordinates, PiLp.inner_apply]
   simp only [Fintype.sum_prod_type, Fin.sum_univ_three]
   apply Finset.sum_congr rfl
   intro i _
@@ -248,16 +247,16 @@ theorem parameterTables_metric (x y : ParameterSpace I G) :
       (∑ a, inner ℝ (x (i, 2, a)) (y (i, 2, a)))
   simp [mul_comm]
 
-/-- The face through a point is defined by its tied gate equations. -/
-def tiedPlane (p : Params I G) : Submodule ℝ (ParameterSpace I G) where
-  carrier := {x | Tangent p (parameterTables x)}
+/-- The subspace cut out by a selected family of homogeneous gate equations. -/
+def gateEquationPlane (selected : I → G → G → Prop) : Submodule ℝ (ParameterSpace I G) where
+  carrier := {x | ∀ i a c, selected i a c → gate (parameterTables x) i a c = 0}
   zero_mem' := by
-    change Tangent p (parameterTables 0)
+    change ∀ i a c, selected i a c → gate (parameterTables 0) i a c = 0
     rw [map_zero]
-    simp [Tangent, gate]
+    simp [gate]
   add_mem' := by
     intro x y hx hy
-    change Tangent p (parameterTables (x + y))
+    change ∀ i a c, selected i a c → gate (parameterTables (x + y)) i a c = 0
     rw [map_add]
     intro i a c h
     have h₁ := hx i a c h
@@ -266,18 +265,24 @@ def tiedPlane (p : Params I G) : Submodule ℝ (ParameterSpace I G) where
     linarith only [h₁, h₂]
   smul_mem' := by
     intro t x hx
-    change Tangent p (parameterTables (t • x))
+    change ∀ i a c, selected i a c → gate (parameterTables (t • x)) i a c = 0
     rw [map_smul]
     intro i a c h
     have h₁ := hx i a c h
     simp only [gate, Prod.smul_fst, Prod.smul_snd, Pi.smul_apply, smul_eq_mul] at h₁ ⊢
     rw [← mul_add, h₁, mul_zero]
 
+/-- The face through a point is defined by its tied gate equations. -/
+def tiedPlane (p : Params I G) : Submodule ℝ (ParameterSpace I G) :=
+  gateEquationPlane (fun i a c => gate p i a c = 0)
+
 def tiedInclusion (p : Params I G) : tiedPlane p →L[ℝ] Params I G :=
   parameterTables.comp (tiedPlane p).subtypeL
 
 def tiedCoordinates (p v : Params I G) (hv : Tangent p v) : tiedPlane p :=
-  ⟨packParameters v, by simpa [tiedPlane] using hv⟩
+  ⟨packParameters v, by
+    change Tangent p (parameterTables (packParameters v))
+    simpa using hv⟩
 
 omit [Group G] in
 @[simp] theorem tiedInclusion_apply (p v : Params I G) (hv : Tangent p v) :
