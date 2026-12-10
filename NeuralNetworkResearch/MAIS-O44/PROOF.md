@@ -1,5 +1,7 @@
 # O44 — existence for every positive penalty and an exact orthogonal-storage tail
 
+**Current result:** [O44(1) strict all-minimizers separation](STRICT-SEPARATION.md) now supplies the explicit comparison that the earlier sections below leave open. See [independent review](STRICT-REVIEW.md) and [Lean scope](../Formal/COHERENCE.md). The five-feature map remains open.
+
 The [endpoint analysis and prior-work audit](REGULARIZATION-ENDPOINTS.md) give the stronger previously submitted tail $\lambda>v$, the limit as $\lambda\downarrow0$, and an explicit bracket for the onset of exact pure storage.
 
 AI-assisted candidate proofs, 2026-12-10. Source: [MAIS-O44](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O44.md), [A4](https://github.com/Math-for-AI-Safety/MAIS/tree/main/agendas/A4). The loss is the tied ReLU reconstruction loss, the penalty is R=sum_{i!=j}<W_i,W_j>^2 (ordered pairs), m>n>=1, S in (0,1), q=1-S, mu=q/2 and v=q(1+3S)/12. Write E_lambda=L+lambda R and B=(m-n)v. These results give genuine portions of O44 and O50, not the full O44 intermediate-regime problem.

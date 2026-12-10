@@ -1,5 +1,7 @@
 # O48 — exact zero impurity threshold
 
+**Current verification:** both printed clauses now have end-to-end Lean proofs. See [the finite-product frontier](../Formal/ALIGNMENT-FRONTIER.md), [the local minima](../Formal/ALIGNMENT.md), and the [upstream review thread](https://github.com/Math-for-AI-Safety/MAIS/issues/58#issuecomment-7580996298). The historical verification paragraph below describes the earlier draft.
+
 Source: [MAIS-O48, Problem 5.8](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O48.md) (source blob 3c22df96677cc6c0fd77437bddd1402ed575a396). AI-assisted candidate proof, 2026-12-10. Let q=1-S, mu=q/2, v=q(1+3S)/12. All inputs are independent and distributed as S delta_0 + q Unif[0,1].
 
 ## Part 1: full answer
