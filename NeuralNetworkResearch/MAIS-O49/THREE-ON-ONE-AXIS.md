@@ -27,6 +27,24 @@ Q_{m,n,S}
 $$
 in the stated range. Every zero column forces a constant prediction for that coordinate and costs at least $v$. A network with at most $2n$ nonzero columns thus cannot reach the optimum. Column sparsity one and the pigeonhole principle give the axis count. Existence follows from the [column-deletion compactness proof](../MAIS-O4/ATTAINMENT-AND-PLANAR-JUMPS.md): deleting a column preserves column sparsity and the union of one-wire support patterns is closed. When $n=1,m=3$ the rational choice $q=1/10000$ is in this range.
 
-The quantitative saving is already of order $q$ whereas the exactly antipodal pair's collision loss is of order $q^2$. It arises from a nonuniform pair of positive weights and a small negative bias on the larger-weight output. Relative to the best network using at most $2n$ columns the demonstrated gap is at least $q\gamma-[49/4+(n-1)/3]q^2$. Lower bounds on the actual loss or its leading constant for general $m>2n$ are separate problems.
+The quantitative saving is already of order $q$ whereas the exactly antipodal pair's collision loss is of order $q^2$. It arises from a nonuniform pair of positive weights and a small negative bias on the larger-weight output. Relative to the best network using at most $2n$ columns the demonstrated gap is at least $q\gamma-[49/4+(n-1)/3]q^2$.
+
+## Exact support pattern at the first additional feature
+
+Let $m=2n+1$, and impose the slightly smaller explicit range
+$$
+0<q<\frac{\gamma}{12+(n-1)/3+2n/3}.
+$$
+Then **every** global optimizer stores one positive and one negative column on each of $n-1$ axes, and on the remaining axis it stores three columns of both signs. In particular the high-sparsity loss reduces exactly to one scalar three-feature problem plus $n-1$ scalar two-feature problems.
+
+Indeed all columns are nonzero by the preceding result. Partition the columns by their axis and sign, giving at most $2n$ classes. In each occupied class choose an index of largest weight magnitude. For each other index $i$ in that class and its chosen representative $j$, compare two singleton events. At singleton $i$ of strength $x$, row $i$ predicts $h(x)=(w_i^2x+b_i)_+$, where $w_i$ is its signed scalar weight on that axis. At singleton $j$ of the same strength it predicts at least $h(x)$ because $w_iw_j\ge w_i^2$. Its target on the latter event is zero. Thus the sum of the row risks on these two events, conditional on their respective supports, is at least
+$$
+\int_0^1[(x-h(x))^2+h(x)^2]dx\ge \int_0^1 x^2/2\,dx=1/6 .
+$$
+The two costs assigned to each nonrepresentative belong to that row only, so row summation counts no event-row term twice. If any sign class were missing, there would be at least two nonrepresentatives, hence $L\ge q(1-q)^{2n}/3\ge q/3-(2n/3)q^2$. The triple trial above has cost at most $q(1/3-\gamma)+[12+(n-1)/3]q^2$, strictly smaller by the hypothesized range. All $2n$ sign classes must consequently be occupied. There are $2n+1$ columns, so exactly one class is doubled, as claimed.
+
+Let $F_r(S)$ denote the unrestricted one-axis $r$-feature minimum from the [block reduction](PROOF.md). Block additivity and attainment now give the equality
+$$Q_{2n+1,n,S}=F_3(S)+(n-1)F_2(S).$$
+For sufficiently small $q$ the [biased-pair calculation](BALANCED-PAIR.md) evaluates $F_2(S)$ explicitly and characterizes all such pair blocks. The optimal value and weight magnitudes of the three-feature block have not been determined here. No complete classification for arbitrary $m>2n+1$ is claimed.
 
 This is a classical AI-generated candidate argument. The finite arithmetic and the signs of the singleton terms can be checked with [the exact sparse triple calculation](verify_extra_storage.py).
