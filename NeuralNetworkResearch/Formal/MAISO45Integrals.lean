@@ -260,13 +260,15 @@ theorem inSector_smul_iff {t : ℝ} (ht : 0 < t) (u v h : Plane) :
 
 /-- A measurable selector for a finite closed-sector cover. Its first-index
 rule is constant along each positive ray, including sector boundary rays. -/
-theorem exists_sector_selector_ray {ι : Type*} [Fintype ι] [LinearOrder ι]
+theorem exists_sector_selector_ray_first {ι : Type*} [Fintype ι] [LinearOrder ι]
     (D : ι → Plane) (next : ι → ι)
     (cover : ∀ h, ∃ i, inSector (D i) (D (next i)) h) :
     ∃ locate : Plane → ι,
       (∀ h, inSector (D (locate h)) (D (next (locate h))) h) ∧
       (∀ i, MeasurableSet {h | locate h = i}) ∧
-      (∀ (t : ℝ), 0 < t → ∀ h : Plane, locate (t • h) = locate h) := by
+      (∀ (t : ℝ), 0 < t → ∀ h : Plane, locate (t • h) = locate h) ∧
+      (∀ h i, locate h = i ↔ inSector (D i) (D (next i)) h ∧
+        ∀ j < i, ¬inSector (D j) (D (next j)) h) := by
   classical
   let V (i : ι) : Set Plane := {h | inSector (D i) (D (next i)) h}
   let choices (h : Plane) := Finset.univ.filter (fun i => h ∈ V i)
@@ -274,7 +276,20 @@ theorem exists_sector_selector_ray {ι : Type*} [Fintype ι] [LinearOrder ι]
     obtain ⟨i, hi⟩ := cover h
     exact ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ i, hi⟩⟩
   let locate (h : Plane) := (choices h).min' (hchoices h)
-  refine ⟨locate, ?_, ?_, ?_⟩
+  have hfirst (h : Plane) (i : ι) : locate h = i ↔ h ∈ V i ∧ ∀ j < i, h ∉ V j := by
+    constructor
+    · intro he
+      have hi : i ∈ choices h := he ▸ Finset.min'_mem (choices h) (hchoices h)
+      refine ⟨(Finset.mem_filter.mp hi).2, fun j hj hj' => ?_⟩
+      have hmem : j ∈ choices h := Finset.mem_filter.mpr ⟨Finset.mem_univ j, hj'⟩
+      have hle : locate h ≤ j := Finset.min'_le _ _ hmem
+      exact hj.not_ge (he ▸ hle)
+    · rintro ⟨hi, hn⟩
+      have hmem : i ∈ choices h := Finset.mem_filter.mpr ⟨Finset.mem_univ i, hi⟩
+      apply le_antisymm (Finset.min'_le _ _ hmem)
+      by_contra! hlt
+      exact hn (locate h) hlt (Finset.mem_filter.mp (Finset.min'_mem _ (hchoices h))).2
+  refine ⟨locate, ?_, ?_, ?_, hfirst⟩
   · intro h
     exact (Finset.mem_filter.mp (Finset.min'_mem (choices h) (hchoices h))).2
   · intro i
@@ -287,27 +302,15 @@ theorem exists_sector_selector_ray {ι : Type*} [Fintype ι] [LinearOrder ι]
       · exact MeasurableSet.univ
     have heq : {h | locate h = i} = V i ∩ ⋂ j, W j := by
       ext h
-      simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter]
+      simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter, hfirst]
+      refine and_congr_right fun _ => ?_
       constructor
-      · intro he
-        have hi : i ∈ choices h := he ▸ Finset.min'_mem (choices h) (hchoices h)
-        refine ⟨(Finset.mem_filter.mp hi).2, fun j => ?_⟩
+      · intro hn j
         by_cases hj : j < i
-        · rw [show W j = (V j)ᶜ from if_pos hj]
-          intro hj'
-          have hmem : j ∈ choices h := Finset.mem_filter.mpr ⟨Finset.mem_univ j, hj'⟩
-          have hle : locate h ≤ j := Finset.min'_le _ _ hmem
-          rw [he] at hle
-          exact hj.not_ge hle
-        · rw [show W j = univ from if_neg hj]
-          exact Set.mem_univ _
-      · rintro ⟨hi, hn⟩
-        have hmem : i ∈ choices h := Finset.mem_filter.mpr ⟨Finset.mem_univ i, hi⟩
-        apply le_antisymm (Finset.min'_le _ _ hmem)
-        by_contra! hlt
-        have hh := hn (locate h)
-        rw [show W (locate h) = (V (locate h))ᶜ from if_pos hlt] at hh
-        exact hh (Finset.mem_filter.mp (Finset.min'_mem (choices h) (hchoices h))).2
+        · simpa [W, hj] using hn j hj
+        · simp [W, hj]
+      · intro hn j hj
+        simpa [W, hj] using hn j
     rw [heq]
     exact (hV i).inter (MeasurableSet.iInter hW)
   · intro t ht h
@@ -322,6 +325,17 @@ theorem exists_sector_selector_ray {ι : Type*} [Fintype ι] [LinearOrder ι]
     · apply Finset.min'_le
       rw [← he]
       exact Finset.min'_mem _ (hchoices (t • h))
+
+
+theorem exists_sector_selector_ray {ι : Type*} [Fintype ι] [LinearOrder ι]
+    (D : ι → Plane) (next : ι → ι)
+    (cover : ∀ h, ∃ i, inSector (D i) (D (next i)) h) :
+    ∃ locate : Plane → ι,
+      (∀ h, inSector (D (locate h)) (D (next (locate h))) h) ∧
+      (∀ i, MeasurableSet {h | locate h = i}) ∧
+      (∀ (t : ℝ), 0 < t → ∀ h : Plane, locate (t • h) = locate h) := by
+  obtain ⟨locate, hcover, hmeas, hray, _⟩ := exists_sector_selector_ray_first D next cover
+  exact ⟨locate, hcover, hmeas, hray⟩
 
 theorem exists_sector_selector {ι : Type*} [Fintype ι] [LinearOrder ι]
     (D : ι → Plane) (next : ι → ι)
@@ -517,7 +531,7 @@ def pairBranchQuadratic (ρ p r τ : ℝ) (j : Fin 4) : ℝ × ℝ × ℝ :=
           2 * τ * (ρ - 1) * (p + r) / d,
           (p ^ 2 - 2 * ρ * p * r + r ^ 2) / d)
 
-private theorem pairGain_both_eq (ρ P R : ℝ) :
+theorem pairGain_both_eq (ρ P R : ℝ) :
     pairGain ρ P R ((P - ρ * R) / (1 - ρ ^ 2)) ((R - ρ * P) / (1 - ρ ^ 2)) =
       (P ^ 2 - 2 * ρ * P * R + R ^ 2) / (1 - ρ ^ 2) := by
   by_cases h : 1 - ρ ^ 2 = 0
@@ -605,7 +619,7 @@ theorem integrate_axial_sector_branch {ι : Type*} [DecidableEq ι]
     exact Eventually.of_forall fun t ht => by
       simp [sectorIntegrand, hstable t (htpos ht), hi]
 
-private theorem affine_guard_agrees_between_cuts (a b : ℝ) {l r x y : ℝ}
+theorem affine_guard_agrees_between_cuts (a b : ℝ) {l r x y : ℝ}
     (hx : x ∈ Ioo l r) (hy : y ∈ Ioo l r)
     (hcut : a ≠ 0 → -b / a ∉ Ioo l r) :
     (a * x + b ≤ 0 ↔ a * y + b ≤ 0) ∧ (0 ≤ a * x + b ↔ 0 ≤ a * y + b) := by
@@ -660,6 +674,7 @@ end
 #print axioms MAIS.O45Integrals.populationGain_eq_sum_sectorKernel_measurable
 #print axioms MAIS.O45Integrals.exists_sector_selector
 #print axioms MAIS.O45Integrals.exists_sector_selector_ray
+#print axioms MAIS.O45Integrals.exists_sector_selector_ray_first
 #print axioms MAIS.O45Integrals.populationGain_eq_sum_sectorKernel_of_cover
 #print axioms MAIS.O45Integrals.optimalDictionary_eq_sum_sectorKernel
 #print axioms MAIS.O45Integrals.differenceExpectation_product_decomposes
