@@ -217,9 +217,38 @@ def check_third_planar_jump_trial():
     assert bernstein_lower_bound(margin,(q,dummy),intervals) > 0
 
 
+def check_pentagon_two_edge_bound():
+    from sympy import cancel, symbols
+    from verify_five_line_cap import leakage, numerator
+    from verify_four_line_cap import bernstein_lower_bound
+
+    def two_leakage_cost_lower(u):
+        if u >= 1:
+            return Q(1,3)-Q(1,3)/(1+2*u*u)
+        thresholds = [u*Q(i,512) for i in range(513)]
+        gain = max(numerator(lo)/(12*(1+leakage(u,hi)))
+                   for lo,hi in zip(thresholds,thresholds[1:]))
+        return Q(1,3)-gain
+
+    knots = (Q(4,5),Q(17,20),Q(9,10),Q(1),Q(23,20),Q(13,10),Q(3,2),Q(2))
+    assert (8*Q(13,20)-3)**2 < 5
+    for lo,hi in zip(knots,knots[1:]):
+        assert two_leakage_cost_lower(lo)+two_leakage_cost_lower(Q(13,20)/hi) > Q(7,25)
+    assert two_leakage_cost_lower(Q(2)) > Q(7,25)
+
+    q,dummy = symbols("q dummy")
+    sparsity = 1-q
+    loss,error = pentagon_trial_loss(q,Q(5,4),-Q(6,25))
+    floor = Q(7,25)*q*sparsity**4-Q(3,8)*q*q*sparsity**3
+    margin = cancel((floor-loss-error)/q)
+    intervals = ((Q(0),Q(3,50)),(Q(0),Q(1)))
+    assert bernstein_lower_bound(margin,(q,dummy),intervals) > 0
+
+
 if __name__ == "__main__":
     check_exact_losses()
     check_second_planar_jump_trial()
     check_second_rational_square()
     check_third_planar_jump_trial()
+    check_pentagon_two_edge_bound()
     print("exact support losses and second- and third-cap jump trials passed")
