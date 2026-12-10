@@ -87,10 +87,10 @@ const T0=rowEfficiency?sub(A,div(mul(two,K),point(3))):add(A,scale(K,2));
 if(!fixture.nonnegativeOffset){
    assert(T0[0]>div(mul(sub(one,point(.8125**3)),q),point(3))[1]);
 }
-function reject(box,pA,pB){
+function reject(box,pA,pB,shift){
    const [UI,VI,BI]=box;
    if(BI[0]>=add(UI,VI)[1])return true; // affine checked separately
-   const T=add(A,mul(K,potential(UI,VI)));
+   const T=add(add(A,mul(K,potential(UI,VI))),shift);
    if(rowEfficiency && T[0]>div(q,point(3))[1])return true;
    if(BI[1]<0 && T[0]>div(mul(sub(one,mul(square(point(BI[1])),point(-BI[1]))),q),point(3))[1])return true;
    const center=box.map(z=>point((z[0]+z[1])*.5));
@@ -98,8 +98,8 @@ function reject(box,pA,pB){
    const [U,V,B]=center;
    const [H,C,h,c,H0,C0,HQ,CQ]=moments(U,V,B,pA,pB);
    const P=potential(U,V);
-   const Tmid=add(A,mul(K,P));
-   const Tcenter=add(Ac,mul(Kc,P)), Tq=add(Ad,mul(Kd,P));
+   const Tmid=add(add(A,mul(K,P)),shift);
+   const Tcenter=add(add(Ac,mul(Kc,P)),shift), Tq=add(Ad,mul(Kd,P));
    // Preserve the cancellation at the center activation before bounding
    // the change in TH-C^2 using its activation derivative.
    const t=[mul(K,potentialDerivative(U,V)),mul(K,potentialDerivative(V,U)),zero];
@@ -137,9 +137,19 @@ function affineQuadraticPositive(){
    return h2[0]>0 && sub(h0,div(square(h1),scale(h2,4)))[0]>0;
 }
 
-function verifyAffine(){
+function verifyAffine(ratios,shift){
    if(rowEfficiency){
-      assert(T0[0]>square(mean)[1] && K[0]>variance[1],"affine efficiency bound");
+      const centerMeanSquare=square(div(qc,two)),third=div(one,point(3));
+      const twoThirds=scale(third,2);
+      const activationShift=sub(q,qc);
+      const centerGap=sub(sub(Ac,mul(twoThirds,Kc)),centerMeanSquare);
+      const gapDerivative=sub(sub(Ad,mul(twoThirds,Kd)),mean);
+      const interceptGap=add(add(centerGap,mul(gapDerivative,activationShift)),shift);
+      const centerSlopeGap=sub(Kc,sub(mul(qc,third),centerMeanSquare));
+      const slopeGapDerivative=add(sub(Kd,third),mean);
+      const slopeGap=add(centerSlopeGap,mul(slopeGapDerivative,activationShift));
+      const p=div(one,efficiencyDen(...ratios));
+      assert(add(interceptGap,mul(slopeGap,p))[0]>0,"affine efficiency bound");
       console.log("affine efficiency bound certified");
       return;
    }
@@ -308,28 +318,48 @@ if(fixture.scaledLocal){
 }else{
     verifyLocal();
 }
-verifyAffine();
-for(const [pA,pB] of [[0,0],[0,1],[1,1]]){
- // Below zero the profiled gain is nondecreasing, for every reflected pattern.
- const biasLower=fixture.nonnegativeOffset?0:-.8125;
- const biasRange=around(biasLower,add(range[0],range[1])[1]);
- if(fixture.nonnegativeOffset)biasRange[0]=0;
- let stack=[[...range,biasRange]]; let count=0;
- while(stack.length){
-    const box=stack.pop(); count++;
-    if(pA===pB && box[0][0]>box[1][1])continue;
-    if(pA===0&&pB===0&&inLocalBox(box))continue;
-    // At a fixed centered intercept, the analytic sign comparison
-    // bounds the mixed row by the all-negative row when Bneg >= u+v-1.
-    if(pA||pB){
-       const [U,V,B]=box, plus=add(pA?U:zero,pB?V:zero);
-       const bneg=sub(B,mul(sub(one,q),plus)), floor=sub(add(U,V),one);
-       if(bneg[0]>=floor[1])continue;
-       const centeredBound=(flipped,other)=>sub(add(bneg,point(.5)),add(mul(mean,flipped),other));
-       if((!pA||centeredBound(U,V)[0]>=0)&&(!pB||centeredBound(V,U)[0]>=0))continue;
-    }
-    if(reject(box,pA,pB))continue;
-    split(stack,box,[1,1,2]);
- }
- console.log(`middle first cap, partner atoms ${pA},${pB}: ${count} boxes`);
+function exteriorComparisons(){
+   const ordinary={ratios:range,shift:zero,local:true};
+   if(!fixture.efficiencyBalance)return [ordinary];
+   const [cut,slack]=fixture.efficiencyBalance;
+   const cutoff=around(cut,cut), eps=around(slack,slack);
+   const high=ratioSpan[1];
+   if(high<=cutoff[0])return [ordinary];
+   const normal=[0,Math.min(high,cutoff[1])];
+   const large=[cutoff[0],high];
+   const small=[0,div(one,cutoff)[1]];
+   return [
+     {ratios:[normal,normal],shift:zero,local:true},
+     {ratios:[large,ratioSpan],shift:eps},
+     {ratios:[ratioSpan,large],shift:eps},
+     {ratios:[small,normal],shift:scale(eps,-1)},
+     {ratios:[normal,small],shift:scale(eps,-1)},
+     {ratios:[small,small],shift:scale(eps,-2)},
+   ];
+}
+for(const {ratios,shift,local} of exteriorComparisons()){
+   verifyAffine(ratios,shift);
+   for(const [pA,pB] of [[0,0],[0,1],[1,1]]){
+      // Below zero the profiled gain is nondecreasing for every reflected pattern.
+      const biasLower=fixture.nonnegativeOffset?0:-.8125;
+      const biasRange=around(biasLower,add(ratios[0],ratios[1])[1]);
+      if(fixture.nonnegativeOffset)biasRange[0]=0;
+      const stack=[[...ratios,biasRange]];
+      let count=0;
+      while(stack.length){
+         const box=stack.pop(); count++;
+         if(pA===pB && box[0][0]>box[1][1])continue;
+         if(local&&pA===0&&pB===0&&inLocalBox(box))continue;
+         if(pA||pB){
+            const [U,V,B]=box, plus=add(pA?U:zero,pB?V:zero);
+            const bneg=sub(B,mul(sub(one,q),plus)), floor=sub(add(U,V),one);
+            if(bneg[0]>=floor[1])continue;
+            const centeredBound=(flipped,other)=>sub(add(bneg,point(.5)),add(mul(mean,flipped),other));
+            if((!pA||centeredBound(U,V)[0]>=0)&&(!pB||centeredBound(V,U)[0]>=0))continue;
+         }
+         if(reject(box,pA,pB,shift))continue;
+         split(stack,box,[1,1,2]);
+      }
+      console.log(`middle first cap, partner atoms ${pA},${pB}: ${count} boxes`);
+   }
 }

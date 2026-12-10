@@ -1,6 +1,6 @@
 # The three-feature frontier at every cap on intermediate activation intervals
 
-Let $q=1-S$, $v=q/3-q^2/4$, and let $A(q)$ be the row gain of the [optimized symmetric equilateral model](EQUILATERAL-ALL-SPARSITIES.md). For every $q\in[0.72999,0.75]$, the exact three-feature frontier is
+Let $q=1-S$, $v=q/3-q^2/4$, and let $A(q)$ be the row gain of the [optimized symmetric equilateral model](EQUILATERAL-ALL-SPARSITIES.md). For every $q\in[0.71999,0.76]$, the exact three-feature frontier is
 $$
 P_{3,2,1-q}(c)=
 \begin{cases}
@@ -8,7 +8,7 @@ v & 0\le c<1/2,\\
 q-3A(q) & 1/2\le c\le1.
 \end{cases}
 $$
-Every optimizer on the upper cap interval is the common-length, common-bias equilateral model with negative off-diagonal Gram entries, up to permutation and an orthogonal transformation. Consequently $c^*(3,2,1-q)=1/2$. For five features on the same activation interval, the value is $3v$ below $1/2$ and $2v+q-3A(q)$ for $1/2\le c<1/\sqrt2$, by planar line packing. The [four-row comparison](SECOND-CAP-ROW-REDUCTION.md) extends the second value across $1/\sqrt2$.
+Every optimizer on the upper cap interval is the common-length, common-bias equilateral model with negative off-diagonal Gram entries, up to permutation and an orthogonal transformation. Consequently $c^*(3,2,1-q)=1/2$. For five features on the same activation interval, the value is $3v$ below $1/2$ and $2v+q-3A(q)$ for $1/2\le c<1/\sqrt2$, by planar line packing. On its certified activation subinterval the [four-row comparison](SECOND-CAP-ROW-REDUCTION.md) extends the second value across $1/\sqrt2$.
 
 ## Summing the row inequalities
 
@@ -22,7 +22,7 @@ For a row score with normalized own coefficient one, write $H$ for its square mo
 $$
 K(q)=-\frac94 F_u(1/2,1/2,\beta_*(q))>0.
 $$
-The interval certificate proves for every row of a model that can tie or beat the equilateral trial
+On $q\in[0.71999,0.754]$, the interval certificate proves for every row of a model that can tie or beat the equilateral trial
 $$
 F\le A(q)+K(q)\left(\frac{1}{1+u^2+v^2}-\frac23\right).
 $$
@@ -40,10 +40,13 @@ The remaining intervals replay with `--row-efficiency --nonnegative-offset --wid
 
 | Activation interval | Accepted rational subintervals |
 | --- | ---: |
+| $[0.71999,0.72001]$ | 1 |
+| $[0.72001,0.72999]$ | 104 |
 | $[0.72999,0.73001]$ | 1 |
 | $[0.73001,0.73499]$ | 41 |
 | $[0.74001,0.74301]$ | 25 |
 | $[0.74301,0.75]$ | 58 |
+| $[0.75,0.754]$ | 58 |
 
 | Activation interval | Local Hessian boxes | Atom pattern $(0,0)$ | Atom pattern $(0,1)$ | Atom pattern $(1,1)$ |
 | --- | ---: | ---: | ---: | ---: |
@@ -59,3 +62,22 @@ $$
 Symmetry makes the first gain derivative vanish. The [exact profile checker](verify_equilateral_profile.py) brackets the stationary bias with rational endpoints and verifies $2C C_{tt}H-C^2H_{tt}>0$ on the bracket at $t=0$. Since the first derivatives of $H$ and $C$ vanish there, this is the sign of the second derivative of $C^2/H$. Thus a rowwise majorant depending only on efficiency and sharp at the equilateral row fails at this activation.
 
 At $q=19/25$, the checker verifies $A-2K/3<\mu^2$, where $\mu=q/2$. The tangent approaches $A-2K/3$ as efficiency tends to zero. The row gain has supremum at least $\mu^2$ at every positive efficiency by taking a bias tending to infinity. Hence the tangent fails over arbitrarily large ratios at this activation.
+
+## A compensating gain bound for tied rows
+
+For the remaining interval $[0.754,0.76]$, set $R=18/5$ and $\epsilon=1/10000$. Continue to write $T=A+K(p-2/3)$. The row comparison uses the following bounds.
+
+- If both off magnitudes are at most $R$, then $F\le T$, with the same equilateral equality case.
+- If an off magnitude exceeds $R$, then $F<T+\epsilon$.
+- If both are at most $R$ and one is at most $1/R$, then $F\le T-\epsilon$. If both are at most $1/R$, then $F\le T-2\epsilon$.
+
+The largest column by squared length cannot have a ratio exceeding $R$, since its ratios are at most one. If there is just one row with a large ratio, its partner in that ratio sees the reciprocal ratio at most $1/R$ by $u_{ij}u_{ji}=\rho_{ij}^2\le1$. If there are two such rows, the middle column must see the largest column with a ratio greater than $R$. The largest squared length is then more than $R^2$ times both other squared lengths. Both ratios on the largest row are at most $1/R$. In each case the row with the small ratios absorbs the slack. The sum over the three rows is strictly below $\sum_i T_i$ whenever one of the large ratios occurs. This proves the same gain bound and equality characterization as above.
+
+The `--balance-efficiency R EPS` option uses outward interval covers of these ratio domains. In each domain it changes the exterior row target by the constant shift. It checks the affine gain using the efficiency range there and the centered activation enclosure of $A-2K/3-\mu^2+(K-v)p$ plus the shift. The local Hessian still certifies the unshifted equilateral comparison.
+
+```text
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.754 0.75999 --row-efficiency --balance-efficiency 18/5 1/10000 --nonnegative-offset --width 1/8192 --jobs 4
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.75999 0.76 --row-efficiency --balance-efficiency 18/5 1/10000 --nonnegative-offset
+```
+
+The two runs accepted 100 and one rational slabs, respectively.

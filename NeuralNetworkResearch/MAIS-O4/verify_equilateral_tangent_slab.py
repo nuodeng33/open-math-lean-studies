@@ -212,8 +212,13 @@ def local_boxes(beta,upper_hinge,cross_hinge,polynomial_local,bias_tilt,extend_o
         ratio=(half-radius,half+radius)
         return [(ratio,ratio,(Q(0),beta.hi+padding))]
     if bias_tilt:
-        ratio=(half-Q(9,500),half+Q(9,500))
-        width=Q(3,250)
+        if upper_hinge:
+            radius,width=Q(9,500),Q(3,250)
+        else:
+            margin=half-beta.hi
+            radius=min(Q(3,250),3*margin/5)
+            width=min(Q(1,200),margin/5)
+        ratio=(half-radius,half+radius)
         return [(ratio,ratio,(beta.lo-width,beta.hi+width))]
     if cross_hinge:
         radius=Q(".0175")
@@ -291,7 +296,8 @@ def moving_reference(qi,stationary,models,limits):
 
 
 def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hinge,
-                polynomial_local,row_efficiency,nonnegative_offset,bias_tilt,extend_own_hinge=False):
+                polynomial_local,row_efficiency,nonnegative_offset,bias_tilt,extend_own_hinge=False,
+                efficiency_balance=None):
     qc=(qlo+qhi)/2
     qi=Interval(qlo,qhi)
     bi,Ac,Kc,A_der,K_der=moving_reference(qi,stationary,models,limits)
@@ -345,8 +351,13 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
             # Check the affine hinge differences in tilted coordinates.
             u_delta=(ul-Q(1,2),uh-Q(1,2))
             v_delta=(vl-Q(1,2),vh-Q(1,2))
-            assert bl-Q(1,2)+min((bias_tilt-1)*u for u in u_delta)+bias_tilt*v_delta[0]>0
-            assert bl-Q(1,2)+min((bias_tilt-1)*v for v in v_delta)+bias_tilt*u_delta[0]>0
+            u_hinge=[(bias_tilt-1)*u+bias_tilt*v for u,v in product(u_delta,v_delta)]
+            v_hinge=[bias_tilt*u+(bias_tilt-1)*v for u,v in product(u_delta,v_delta)]
+            if upper_hinge:
+                assert bl-Q(1,2)+min(u_hinge)>0 and bl-Q(1,2)+min(v_hinge)>0
+            else:
+                assert bh-Q(1,2)+max(u_hinge)<0 and bh-Q(1,2)+max(v_hinge)<0
+                assert bl+bias_tilt*(u_delta[0]+v_delta[0])>0
             shifts=[(bias_tilt-1)*(u+v) for u,v in product(u_delta,v_delta)]
             assert bl+min(shifts)>0 and bh+max(shifts)<1
             continue
@@ -380,6 +391,7 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
         "crossHinge":cross_hinge,
         "extendOwnHinge":extend_own_hinge,
         "rowEfficiency":row_efficiency,
+        "efficiencyBalance":list(map(float,efficiency_balance)) if efficiency_balance else None,
         "nonnegativeOffset":nonnegative_offset,
         "localBiasTilt":float(bias_tilt),
         "localModel":{":".join(map(str,key)):[[[*powers,float(c)] for powers,c in poly] for poly in model]
@@ -414,6 +426,8 @@ def main():
                           help="use the lower-hinge polynomial bound beyond the own-input endpoint")
     parser.add_argument("--polynomial-local",action="store_true")
     parser.add_argument("--row-efficiency",action="store_true")
+    parser.add_argument("--balance-efficiency",nargs=2,type=Q,metavar=("RATIO","SLACK"),
+                        help="compensate the slack of large-ratio rows using a distinct small-ratio row")
     parser.add_argument("--nonnegative-offset",action="store_true")
     parser.add_argument("--local-bias-slope",type=Q)
     parser.add_argument("--tilted-local",action="store_true")
@@ -425,10 +439,14 @@ def main():
     if not 0<args.lo<args.hi<=1 or args.width<=0 or args.jobs<1:
         parser.error("require 0<lo<hi<=1, positive width, and at least one worker")
     upper,cross=args.upper_hinge,args.cross_hinge
-    if args.tilted_local and (not upper or not args.local_bias_slope or args.local_bias_slope<=0):
-        parser.error("--tilted-local requires --upper-hinge and a positive --local-bias-slope")
+    if args.tilted_local and (cross or args.extend_own_hinge or not args.local_bias_slope or args.local_bias_slope<=0):
+        parser.error("--tilted-local requires a single hinge chamber and a positive --local-bias-slope")
     bias_tilt=args.local_bias_slope/2 if args.tilted_local else Q(0)
     row_efficiency=args.row_efficiency
+    if args.balance_efficiency:
+        cutoff,slack=args.balance_efficiency
+        if not row_efficiency or cutoff<=1 or slack<=0:
+            parser.error("--balance-efficiency requires --row-efficiency, RATIO > 1 and SLACK > 0")
     if args.extend_own_hinge and row_efficiency:
         parser.error("--extend-own-hinge uses the reciprocal potential")
     if args.scaled_local and not args.extend_own_hinge:
@@ -496,7 +514,8 @@ def main():
             lo,hi=pending.pop()
             try:
                 verify_slab(lo,hi,stationary,models,limits,local_data,upper,cross,polynomials,
-                            row_efficiency,args.nonnegative_offset,bias_tilt,args.extend_own_hinge)
+                            row_efficiency,args.nonnegative_offset,bias_tilt,args.extend_own_hinge,
+                            args.balance_efficiency)
             except Uncertified as error:
                 if hi-lo<=Q(1,2**20):raise
                 midpoint=(lo+hi)/2

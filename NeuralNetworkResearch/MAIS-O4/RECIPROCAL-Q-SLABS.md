@@ -45,7 +45,7 @@ The upper-chamber check and the optional `--polynomial-local` check in the lower
 
 The optional rational `--local-bias-slope` uses the directions $(1,-1,0)$, $(1,1,r)$ and $(0,0,1)$ for input slope $r$ in the cleared Hessian. This invertible change of basis makes a narrow bias direction easier to enclose.
 
-With `--upper-hinge --tilted-local` the slope also changes the convex local domain. The box uses coordinates $(u,v,B-r(u+v-1)/2)$. The transformed Hessian uses the congruence above and substitutes the tilted bias into its centered coefficients. Affine interval bounds check the hinge inequalities on the entire tilted box. The exterior checker omits a box only if its transformed interval bounds lie inside the certified local domain.
+With `--tilted-local` the slope also changes the convex local domain. The box uses coordinates $(u,v,B-r(u+v-1)/2)$. The transformed Hessian uses the congruence above and substitutes the tilted bias into its centered coefficients. Affine interval bounds keep the entire tilted box in its selected lower or upper hinge chamber. The exterior checker omits a box only if its transformed interval bounds lie inside the certified local domain.
 
 The `--cross-hinge` mode encloses the moving bias on both sides of $1/2$. In the local ratio box it uses a separate polynomial for each sign pair of $B-u$ and $B-v$. The correction terms join with continuous second derivatives because their positive-part powers have exponent at least three. Each interval box certifies every chamber it can intersect. This covers the crossing within the stated activation interval.
 
