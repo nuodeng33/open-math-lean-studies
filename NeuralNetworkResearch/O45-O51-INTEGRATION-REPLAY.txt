@@ -1,3 +1,57 @@
+O51 candidate elimination and physical threshold replay, 2026-12-11 (Asia/Shanghai)
+Verified proof, manuscript and replay source: e583bed0ba64ce8649feb6f57b752317b656b72c
+Verified Formal subtree: 3af36934a226170533bf9d92b481cb598895a466
+Previous replay: a1c8a4f34ff11b78b7ddd152eb9509860ae917f0
+
+Full Lake build: exit 0, 3491 jobs, 492 named results.
+All 478 prior reports have identical sorted axiom sets.
+MAISO51Candidates.lean with --trust=0: exit 0, 14 named reports.
+MAISO51FiniteValues.lean with --trust=0: exit 0, 5 named reports.
+MAISRealQuantifierElimination.lean with --trust=0: exit 0, 3 named reports.
+MAISO51CandidateElimination.lean with --trust=0: exit 0, 12 named reports.
+The 14 new reports use only Classical.choice, Quot.sound, and propext.
+The two earlier linter warnings still appear. The lockfile is unchanged.
+
+Direct project-local imports of MAISO51CandidateElimination:
+MAISO51FiniteValues, MAISRealQuantifierElimination.
+The new source shares the existing MAISO51FiniteValues Lake target.
+No previously registered target was removed.
+
+The O51 gain and cutoff systems reuse the existing chamber guards, the
+paper's P/Q polynomials, and the ambient stationary equations. Lean proves
+exact membership of the two root-filtered sets. The greatest gain
+characterizes all physical minimizers at positive penalties. The
+admissible root of the local quadratic and the cutoff list give the
+physical threshold for every 0 < S < 1 and I > 0. Membership at a
+positive cutoff detects a physical mixed tie.
+The check establishes the sign-test rule over the reals with Mathlib's
+classical polynomial root sets. It does not run a full native parameter
+decomposition or implement the Gröbner/CAD recipe in Section 4.1.
+
+All six Python exact-arithmetic scripts and the existing Lean
+quantifier-elimination fixture with --trust=0 passed. These scripts
+replay identities and specific witnesses. The O45 problem-specific
+fixed-width formula construction still follows the manuscript.
+MAIS-O51.pdf: 12 pages, SHA256 8e646035489674473767ad7418036a1b0ef81a571a5ebd4b99475400970cd92f
+Compiled from the corresponding LaTeX with Tectonic. Pages 11 and 12
+were rendered and inspected for the updated reproducibility text.
+
+New named axiom reports
+MAIS.O51CandidateElimination.cutoffCandidateFormula_correct: Classical.choice, Quot.sound, propext
+MAIS.O51CandidateElimination.cutoffCandidate_eliminate_correct: Classical.choice, Quot.sound, propext
+MAIS.O51CandidateElimination.gainCandidateFormula_correct: Classical.choice, Quot.sound, propext
+MAIS.O51CandidateElimination.gainCandidate_eliminate_correct: Classical.choice, Quot.sound, propext
+MAIS.O51CandidateElimination.mem_cutoffValues_iff: Classical.choice, Quot.sound, propext
+MAIS.O51CandidateElimination.mem_gainValues_iff: Classical.choice, Quot.sound, propext
+MAIS.O51CandidateElimination.selectedCutoff_eq_threshold: Classical.choice, Quot.sound, propext
+MAIS.O51CandidateElimination.selectedGain_eq_iff_global: Classical.choice, Quot.sound, propext
+MAIS.O51CandidateElimination.selectedGain_isGreatest: Classical.choice, Quot.sound, propext
+MAIS.O51CandidateElimination.selectedGain_realized: Classical.choice, Quot.sound, propext
+MAIS.O51CandidateElimination.thresholdFromRoots_eq: Classical.choice, Quot.sound, propext
+MAIS.O51CandidateElimination.thresholdFromRoots_mem_cutoffValues_iff: Classical.choice, Quot.sound, propext
+MAIS.O51FiniteValues.stationaryRatio_iff_partialEvaluation: Classical.choice, Quot.sound, propext
+MAIS.RealQuantifierElimination.mem_finiteValues_iff: Classical.choice, Quot.sound, propext
+
 Symbolic real quantifier elimination replay, 2026-12-11 (Asia/Shanghai)
 Verified proof, manuscript and replay source: 94257bc35a7b4ea2818c609c7a390ea7b580fdf0
 Verified Formal subtree: 330e72c52cc118523c3182a11d71d6325dd84262
