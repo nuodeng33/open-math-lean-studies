@@ -1,8 +1,9 @@
 MAIS O45/O51 integration replay, 2026-12-11 (Asia/Shanghai)
 Verified pre-integration audit source: 7c49b3974af0a01b127b6d7cde67c307a8201808
-Verified follow-up proof and manuscript source: b32a43d4c62730ce302f421b7c3ff877f401ca47
+Verified follow-up proof and manuscript source: 3c6385e4b73b052a1fa4ef4943d6f676f4d434ae
+Earlier strict-ceiling replay: 008d3dac829b797a8f380e3e7ad23872bc858a2d
 Earlier integrated replay: 426ad3e4bb47b936a46d57d7712d04e19eb68439
-Verified Formal subtree: 7b53f72ae65dce17ec09901338bb8f9e7fbb8f90
+Verified Formal subtree: bb0b2c28b941923621b9911cef09aa78a25aaa20
 MAIS submission snapshot: 19f05330e6cc64c0976f92f09a120d40a0387752
 Main research engineering audit: 7a949d28f15686909e94452217afe7d70e71f2eb
 Main research integration evidence: 47da76f1a7eb10ded8ebd3fed85fc8d053354dd2
@@ -10,10 +11,13 @@ Lean 4.24.0. The original lockfile supplies the nine revisions below.
 
 Builds and comparison
 Audit snapshot full Lake build: exit 0, 3357 jobs, 373 named results.
-Follow-up full Lake build: exit 0, 3367 jobs, 420 named results.
+Follow-up full Lake build: exit 0, 3369 jobs, 428 named results.
 All 373 original declarations have identical named axiom sets.
-All 47 additional declarations use the same three standard axioms.
-All 417 previously checked follow-up results are still identical.
+All 55 additional declarations use the same three standard axioms.
+All 420 previously checked follow-up results are still identical.
+Eight new named reports verify the physical local endpoint and the cutoff formula.
+The proof uses the unique admissible stationary root and discharges both
+local hypotheses of the generic cutoff theorem.
 The three additional O51 ceiling reports are:
   MAIS.O51Attainment.rowRisk_gt_clipped_variance
   MAIS.O51Threshold.baseline_lt_energy_of_mixed_at_ceiling
@@ -21,7 +25,8 @@ The three additional O51 ceiling reports are:
 The two pre-existing linter findings in MAISSelectionFace.lean and
 MAISSelectionScaleGap.lean also appear in the follow-up build.
 MAISO45Integrals.lean with --trust=0: exit 0, 13 named reports.
-MAISO51Threshold.lean with --trust=0: exit 0, 9 named reports.
+MAISO51PureLocal.lean with --trust=0: exit 0, 6 named reports.
+MAISO51Threshold.lean with --trust=0: exit 0, 11 named reports.
 O5KernelCheckpoint.lean with --trust=0: exit 0, 30 named reports.
 The O5 checkpoint axiom sets match the main research integration replay.
 
@@ -30,7 +35,8 @@ MAISO45CyclicCover: MAISO45
 MAISO45Integrals: MAISO45Kernel, MAISO45CyclicCover, MAISO45OptimalDictionaries
 MAISO45OptimalDictionaries: MAISO45
 MAISO51Attainment: MAISO51Global
-MAISO51Threshold: MAISO51Phase, MAISO51Attainment
+MAISO51PureLocal: MAISO51Sign, MAISO51Attainment
+MAISO51Threshold: MAISO51Phase, MAISO51Attainment, MAISO51PureLocal
 
 Lean package revisions checked against lake-manifest.json
 plausible: dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805
@@ -45,7 +51,7 @@ mathlib: f897ebcf72cd16f89ab4577d0c826cd14afaafc7
 
 Manuscripts built from the committed LaTeX with Tectonic
 MAIS-O45.pdf: 10 pages, SHA256 98bfebd3efa1493f649684660424507f834983c7199fa9d2030b6b6273c8de47
-MAIS-O51.pdf: 12 pages, SHA256 e1a8071d511a2a9bc8fc95a6ea3075f8e491613790183190a19fcb389f8cf9b9
+MAIS-O51.pdf: 12 pages, SHA256 7cc0b7d59a67376ac0a346e599532f3b8237b8f59b6bfc4064abcbffda501c86
 
 Exact arithmetic checkers, all exit 0
 NeuralNetworkResearch/verify_adjacent_kernel.py
@@ -111,11 +117,19 @@ MAIS.O51Phase.mixed_global_has_profiled_chart
 MAIS.O51Phase.mixed_global_has_profiled_polynomial_candidate
 MAIS.O51Phase.mixed_global_pure_tie_has_cutoff_candidate
 MAIS.O51Phase.paperGainCandidates_isGreatest_of_global
+MAIS.O51PureLocal.exists_weightedEnergy_lt_of_lt_endpoint
+MAIS.O51PureLocal.first_axis_eq_of_tie
+MAIS.O51PureLocal.first_axis_locally_gt
+MAIS.O51PureLocal.minimumBranch_le_retainedQuadratic
+MAIS.O51PureLocal.rowRisk_eq_retainedQuadratic_sub_clipping
+MAIS.O51PureLocal.rowRisk_retainedQuadratic_bounds
 MAIS.O51Threshold.baseline_lt_energy_of_mixed_at_ceiling
 MAIS.O51Threshold.global_mixed_below_threshold
 MAIS.O51Threshold.global_pure_above_threshold
 MAIS.O51Threshold.phase_value_attained
+MAIS.O51Threshold.threshold_formula
 MAIS.O51Threshold.threshold_isGreatest
+MAIS.O51Threshold.threshold_isGreatest_with_localEndpoint
 MAIS.O51Threshold.threshold_le_baseline
 MAIS.O51Threshold.threshold_left_secants
 MAIS.O51Threshold.threshold_lt_baseline
@@ -309,13 +323,21 @@ MAIS.O51Phase.mixed_global_has_profiled_chart: Classical.choice, Quot.sound, pro
 MAIS.O51Phase.mixed_global_has_profiled_polynomial_candidate: Classical.choice, Quot.sound, propext
 MAIS.O51Phase.mixed_global_pure_tie_has_cutoff_candidate: Classical.choice, Quot.sound, propext
 MAIS.O51Phase.paperGainCandidates_isGreatest_of_global: Classical.choice, Quot.sound, propext
+MAIS.O51PureLocal.exists_weightedEnergy_lt_of_lt_endpoint: Classical.choice, Quot.sound, propext
+MAIS.O51PureLocal.first_axis_eq_of_tie: Classical.choice, Quot.sound, propext
+MAIS.O51PureLocal.first_axis_locally_gt: Classical.choice, Quot.sound, propext
+MAIS.O51PureLocal.minimumBranch_le_retainedQuadratic: Classical.choice, Quot.sound, propext
+MAIS.O51PureLocal.rowRisk_eq_retainedQuadratic_sub_clipping: Classical.choice, Quot.sound, propext
+MAIS.O51PureLocal.rowRisk_retainedQuadratic_bounds: Classical.choice, Quot.sound, propext
 MAIS.O51Sign.mixed_global_negative_cross: Classical.choice, Quot.sound, propext
 MAIS.O51Sign.rowRisk_compare_at_positive_min: Classical.choice, Quot.sound, propext
 MAIS.O51Threshold.baseline_lt_energy_of_mixed_at_ceiling: Classical.choice, Quot.sound, propext
 MAIS.O51Threshold.global_mixed_below_threshold: Classical.choice, Quot.sound, propext
 MAIS.O51Threshold.global_pure_above_threshold: Classical.choice, Quot.sound, propext
 MAIS.O51Threshold.phase_value_attained: Classical.choice, Quot.sound, propext
+MAIS.O51Threshold.threshold_formula: Classical.choice, Quot.sound, propext
 MAIS.O51Threshold.threshold_isGreatest: Classical.choice, Quot.sound, propext
+MAIS.O51Threshold.threshold_isGreatest_with_localEndpoint: Classical.choice, Quot.sound, propext
 MAIS.O51Threshold.threshold_le_baseline: Classical.choice, Quot.sound, propext
 MAIS.O51Threshold.threshold_left_secants: Classical.choice, Quot.sound, propext
 MAIS.O51Threshold.threshold_lt_baseline: Classical.choice, Quot.sound, propext
@@ -558,12 +580,22 @@ MAIS.O45Integrals.sectorIntegrand_nested_integrable: Classical.choice, Quot.soun
 MAIS.O45Integrals.sectorKernel_eq_axial_add_area: Classical.choice, Quot.sound, propext
 MAIS.O45Integrals.twoRayGain_eq_pairBranchQuadratic: Classical.choice, Quot.sound, propext
 
+Standalone O51 local risk verification with --trust=0
+MAIS.O51PureLocal.exists_weightedEnergy_lt_of_lt_endpoint: Classical.choice, Quot.sound, propext
+MAIS.O51PureLocal.first_axis_eq_of_tie: Classical.choice, Quot.sound, propext
+MAIS.O51PureLocal.first_axis_locally_gt: Classical.choice, Quot.sound, propext
+MAIS.O51PureLocal.minimumBranch_le_retainedQuadratic: Classical.choice, Quot.sound, propext
+MAIS.O51PureLocal.rowRisk_eq_retainedQuadratic_sub_clipping: Classical.choice, Quot.sound, propext
+MAIS.O51PureLocal.rowRisk_retainedQuadratic_bounds: Classical.choice, Quot.sound, propext
+
 Standalone O51 threshold verification with --trust=0
 MAIS.O51Threshold.baseline_lt_energy_of_mixed_at_ceiling: Classical.choice, Quot.sound, propext
 MAIS.O51Threshold.global_mixed_below_threshold: Classical.choice, Quot.sound, propext
 MAIS.O51Threshold.global_pure_above_threshold: Classical.choice, Quot.sound, propext
 MAIS.O51Threshold.phase_value_attained: Classical.choice, Quot.sound, propext
+MAIS.O51Threshold.threshold_formula: Classical.choice, Quot.sound, propext
 MAIS.O51Threshold.threshold_isGreatest: Classical.choice, Quot.sound, propext
+MAIS.O51Threshold.threshold_isGreatest_with_localEndpoint: Classical.choice, Quot.sound, propext
 MAIS.O51Threshold.threshold_le_baseline: Classical.choice, Quot.sound, propext
 MAIS.O51Threshold.threshold_left_secants: Classical.choice, Quot.sound, propext
 MAIS.O51Threshold.threshold_lt_baseline: Classical.choice, Quot.sound, propext
