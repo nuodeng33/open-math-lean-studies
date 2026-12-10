@@ -1,6 +1,6 @@
-# The interior four-column branch at the five-line threshold
+# The interior four-column branch from detachment to the five-line threshold
 
-Set $h=\cos(\pi/5)$, $q=1-S$ and $v=q/3-q^2/4$. For every sufficiently small positive $q$, the four-feature constrained loss on $0.808\le c\le h$ is given by the unique interior four-column branch described below, up to column relabeling and orthogonal transformations. The five-feature loss on $0.808\le c<h$ adds $v$ for the dropped column. In particular its left limit at $h$ is determined exactly. At $h$ itself the [regular pentagon branch](EXACT-FIVE-LINE-CAP.md) takes over.
+Set $h=\cos(\pi/5)$, $q=1-S$ and $v=q/3-q^2/4$. For every sufficiently small positive $q$, the four-feature constrained loss from the [detachment cap](LOCAL-FOUR-LINE-SWITCH.md) $c_{\mathrm{loc}}(q)$ up to $h$ is given by one globally minimizing four-column branch, unique up to column relabeling and orthogonal transformations. Its angle is interior for $c>c_{\mathrm{loc}}(q)$. The five-feature loss on this interval below $h$ adds $v$ for the dropped column. In particular its left limit at $h$ is determined exactly. At $h$ itself the [regular pentagon branch](EXACT-FIVE-LINE-CAP.md) takes over.
 
 ## 1. Global localization and curvature
 
@@ -45,6 +45,21 @@ P_{5,2,1-q}(h^-)-P_{5,2,1-q}(h)
 $$
 The coefficient in brackets belongs to $(0.3078393,0.3078395)$.
 
+## 3. Uniform connection to the detachment cap
+
+The full interval check first localizes the singleton optima jointly for $0.796\le c\le h$ with a common feasible trial of loss below $0.058$. Each smaller cap slab then starts from those proved bounds. The interval loss comparison can subtract a feasible trial at the same cap before applying the mean-value bound. Along the cap direction it encloses the difference of the two cap derivatives. Starting witnesses and localization bands chosen from numerical solves only propose endpoints for these checks.
+
+The verifier covers $[0.799,h]$ by eleven overlapping or endpoint-sharing cap slabs. Every slab has a strict angular separation and positive definite Hessian on its localization box, as in §1. The compactness and curvature argument of §2 gives unique global interior optimizers on each slab at small positive $q$. Taking the minimum of the finitely many positive limits on $q$ makes the result uniform. The optima agree on overlaps by uniqueness.
+
+On the remaining strip $[0.798,0.799]$, interval localization and curvature give the same uniqueness, allowing the angular endpoint. Write $y=(a,b)$, $W(c)=3c-4c^3$ and let $F$ denote the singleton objective in $(y,w,c)$. At a saturated stationary point with $w=W(c)$ the boundary angular derivative after optimizing $y$ is $\Gamma(c)=F_w(y(c),W(c),c)$. At a zero of $\Gamma$, its derivative is
+$$
+\Gamma'(c)=F_{wc}+W'F_{ww}
+  -F_{wy}F_{yy}^{-1}(F_{yc}+W'F_{yw}).
+$$
+The verifier checks that this derivative is strictly negative on the candidate strip boxes for reflected lengths and biases. Reflection is justified by the unrestricted global localization and curvature, which precede this check. The profiled derivative of $F_w$ in the free angular direction is a positive Hessian Schur complement. The two signs persist at small positive $q$ for the scaled exact objective. Indeed all relevant cross coefficients stay nonzero there, and for supports with at least two active coordinates the truncated-power formula yields continuous second derivatives. Their scaled probability weights are $O(q)$.
+
+To change between the angular endpoint and the interior, the unique optimizer must pass through a zero of the boundary angular derivative. This follows from continuity of the constrained optimizer and the interior stationary equation. By the two checked strict signs and the implicit function theorem, every such zero changes the angular constraint from active to inactive as $c$ increases. Thus a branch cannot return from the interior to the endpoint on the strip. The certified transition of the [local switch proof](LOCAL-FOUR-LINE-SWITCH.md) lies inside the strip for small $q$, so it is the only switch there. The interior branch joins the slab at $0.799$ and extends continuously to $h$. The same argument identifies the saturated branch on the strip below the switch.
+
 ## Reproduction
 
-From the repository root, run `node NeuralNetworkResearch/MAIS-O4/verify_four_line_frontier.cjs` and `python -B NeuralNetworkResearch/MAIS-O4/verify_four_line_endpoint.py`. The pentagon coefficient uses the threshold bracket checked by `verify_five_line_cap.py`.
+From the repository root, run `node NeuralNetworkResearch/MAIS-O4/verify_four_line_frontier.cjs` and `python -B NeuralNetworkResearch/MAIS-O4/verify_four_line_endpoint.py`. Pass `--endpoint` to the Node verifier to replay only the five-line endpoint slab. The pentagon coefficient uses the threshold bracket checked by `verify_five_line_cap.py`.
