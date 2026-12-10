@@ -1,0 +1,35 @@
+Verified 2026-12-10 20:08:50 +08:00
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+
+Cached dependency revisions matched lake-manifest.json.
+plausible dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805
+LeanSearchClient 99657ad92e23804e279f77ea6dbdeebaa1317b98
+importGraph d768126816be17600904726ca7976b185786e6b9
+proofwidgets 556caed0eadb7901e068131d1be208dd907d07a2
+aesop 725ac8cd67acd70a7beaf47c3725e23484c1ef50
+Qq dea6a3361fa36d5a13f87333dc506ada582e025c
+batteries 8da40b72fece29b7d3fe3d768bac4c8910ce9bee
+Cli 91c18fa62838ad0ab7384c03c9684d99d306e1da
+mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+
+MAISSelectionSupport.lean SHA-256 D0CC88C2E4018A4BA0381312ECC3F9FA0D8E405D82C7E827B4E5515FAC1003FC
+
+Working directory E:/mais-neural-research/NeuralNetworkResearch/Formal
+LEAN_PATH contains this project and the existing .lake/build/lib/lean directories in E:/open-math-lab/MatrixFormal/.lake/packages.
+Command: E:/open-math-lab/MatrixFormal/.tools/lean-4.24.0-windows/bin/lean.exe -o .lake/build/lib/lean/MAISSelectionSupport.olean MAISSelectionSupport.lean
+
+'MAIS.SelectionSupport.exists_weight_gt_of_weighted_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionSupport.pairing_le_classWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionSupport.correctLabelAverage_eq_character_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionSupport.exists_classWeight_gt_of_correctLabelAverage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MAIS.SelectionSupport.relu_spike_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionSupport.relu_spike_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionSupport.relu_spike_correlation_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionSupport.relu_spike_parameterSqNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionSupport.normalized_loss_derivative_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean exit code 0
+Emitted MAISSelectionSupport.olean (432960 bytes)
+Import smoke check: using the emitted olean, verified correlation = 5/108 and strict positivity for Equiv.Perm (Fin 3). Lean exit code 0.
