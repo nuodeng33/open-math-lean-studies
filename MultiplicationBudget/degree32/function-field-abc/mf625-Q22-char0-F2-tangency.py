@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Exact characteristic-zero fraction-free normal vanishing for F2."""
+from pathlib import Path
+from sympy import *
+from sympy.polys.rings import ring
+from sympy.polys.domains import QQ
+p=Path(__file__).resolve().parent
+src=p/'mf579-simultaneous-quad-branch-membership.py'
+s=src.read_text()
+# The original high and corrected low inputs, early frozen symbols retained.
+__file__=str(src)
+exec(compile(s[:s.index('\nCO=')],str(src),'exec'))
+# U=F2, keep 1st H23 jet and exact F2 offset coefficients.
+f0={Z:0,T:0,Bb:1}
+drop={I:0,J:0,q:0,Rr:0,W:0}
+def angf(P,k):
+ return expand(homogeneous(P,k).subs(f0).subs(drop))
+hel=angf(Gs[23],1)
+dV=hel.coeff(V)
+assert dV==2
+vv=-hel.subs(V,0)/dV
+def ujet(P):
+ P=expand(P.subs(V,vv).subs(X,1))
+ return expand(P.subs(U,0)+P.diff(U).subs(U,0)*U)
+epsA=-angf(Ls[9],2).subs(V,vv)/2
+# linear low7 after raw coordinate shift: 2[(0-2)*I'+(U-2)*J']
+iA=(angf(Ls[7],2).subs(V,vv)+2*(U-2)*epsA)/4
+Anew=[]
+for n in (17,18,15):
+ f=angf(Gs[n],3)+W*homogeneous(Gs[n],2).coeff(W,1).subs(f0).subs(drop)
+ Anew.append(ujet(f))
+Bnew=[]
+for n in (5,6,3):
+ t=expand(homogeneous(Ls[n],2).subs(f0).subs({I:I+(3-U)*Rr,J:J+3*Rr},simultaneous=True))
+ tc=sum(c*prod(w**j for w,j in zip((Rr,I,J),ex)) for ex,c in Poly(t,Rr,I,J).terms() if sum(ex)==1)
+ Bnew.append(ujet(angf(Ls[n],3)+tc.subs({I:iA,J:epsA},simultaneous=True)))
+qn=ujet(angf(Gs[19],2))
+assert expand(qn.subs(U,0)-Q)==0
+for a,b in zip(Anew+Bnew,H+O):assert expand(a.subs(U,0)-b)==0
+
+P,S,R=Pp,S0,Rr
+F=[Q]+H+O
+G=[expand(f.diff(U).subs(U,0)) for f in [qn]+Anew+Bnew]
+xs=(P,S,L,K,W,R)
+wait_pt=dict(zip(xs,(0,3,4,0,0,3)))
+jp=Matrix([[f.diff(x).subs(wait_pt) for x in (K,W,R,S,L)] for f in (F[0],F[1],F[4],F[2],F[3])]).det()
+assert jp==3263169024 and jp%7==3
+print("guarded five-row chart determinant at verified mod7 witness",jp%7,flush=True)
+domain=QQ
+V,*vs=ring((L,P,S),domain,order='lex')
+T=V.to_field()
+def cmod(c):return QQ.from_sympy(c)
+def from_small(f):return V.from_dict({(e[2],e[0],e[1]):cmod(c) for e,c in Poly(f,*xs[:3]).terms()})
+q=Poly(sympify((p/'mf607-simultaneous-Q22.txt').read_text()),P,S).clear_denoms()[1].primitive()[1].as_expr()
+hd=F[0].coeff(K); hn=-F[0].subs(K,0)
+m0=F[1].coeff(W)*F[2].subs(W,0)-F[2].coeff(W)*F[1].subs(W,0)
+m0=together(m0.subs(K,hn/hd)).as_numer_denom()[0]
+basis=[from_small(m0).monic(),from_small(q).monic()]
+print('leading monomials', [f.LM for f in basis],flush=True)
+assert [f.LM for f in basis]==[(6,0,0),(0,22,0)]
+def red(f):
+ if f and (f.degree(0)>=6 or f.degree(1)>=22):return f.rem(basis)
+ return f
+def mul(*a):
+ q=V.one
+ for t in a:q=red(q*t)
+ return q
+def powp(a,n):
+ q=V.one
+ for _ in range(n):q=mul(q,a)
+ return q
+def subst(F,n0=None):
+ ff=Poly(F,*xs)
+ ml=tuple(ff.degree(x) if not ff.is_zero else 0 for x in xs[3:]) if n0 is None else n0
+ v=[]
+ for (n,d),m in zip(vals,ml):
+  v.append([mul(powp(n,j),powp(d,m-j)) for j in range(m+1)])
+ su=V.zero
+ for e,c in ff.terms():
+  if c:su+=mul(V.one.mul_monom((e[2],e[0],e[1]))*cmod(c), *(w[j] for w,j in zip(v,e[3:])))
+ return red(su),mul(*(powp(d,k) for (n,d),k in zip(vals,ml)))
+def rat(f):
+ n,d=subst(f)
+ return T.new(n,d)
+vals=[(V.zero,V.one)]*3
+k=rat(hn)/rat(hd); vals[0]=k.numer,k.denom
+w=-rat(F[1].subs(W,0))/rat(F[1].coeff(W)); vals[1]=w.numer,w.denom
+r=-rat(F[4].subs(R,0))/rat(F[4].coeff(R)); vals[2]=r.numer,r.denom
+print('substitution sizes',[(len(n),len(d)) for n,d in vals],flush=True)
+raw=[[f.diff(x) for x in (K,W,R,S,L)]+[g] for f,g in zip(F,G)]
+M=[]
+for row in raw:
+ ml=tuple(max([0]+[Poly(v,*xs).degree(x) for v in row if v]) for x in xs[3:])
+ M.append([subst(f,ml)[0] for f in row])
+print('cleared jacobian row supports',[[len(x) for x in line] for line in M],flush=True)
+a,c,e=M[0][0],M[1][1],M[4][2]
+assert all([a,c,e])
+A=[]
+for j in (2,3,5,6):
+ T=[]
+ for col in (3,4,5):
+  sj=mul(a,c,e,M[j][col])-mul(c,e,M[j][0],M[0][col])
+  sj-=mul(e,M[j][1],mul(a,M[1][col])-mul(M[1][0],M[0][col]))
+  sj-=mul(c,M[j][2],mul(a,M[4][col])-mul(M[4][0],M[0][col]))
+  T.append(red(sj))
+ A.append(T)
+ print('three-column reduced normal row',j,[len(x) for x in T],flush=True)
+det=red(mul(A[0][0],A[1][1])-mul(A[0][1],A[1][0]))
+g=[]
+for j in (2,3):
+ col=mul(det,A[j][2])-mul(A[j][0],mul(A[0][2],A[1][1])-mul(A[1][2],A[0][1]))+mul(A[j][1],mul(A[0][2],A[1][0])-mul(A[1][2],A[0][0]))
+ g.append(red(col))
+ print('normal generator',j,len(g[-1]),[g[-1].degree(k) for k in range(3)],flush=True)
+
+assert g==[V.zero,V.zero]
+print("MF25_Q22_CHAR0_F2_TANGENCY_625_OK",flush=True)
