@@ -31,7 +31,8 @@ Read [the paper](MAIS-O51/MAIS-O51.pdf) or its [Markdown source](MAIS-O51/SOLUTI
 - [MAISO51Moments](Formal/MAISO51Moments.lean) proves the physical clipped moments, the normalized P/Q identities, and smoothness across clipping levels. [MAISO51Candidates](Formal/MAISO51Candidates.lean) checks the closed clipping guards and branch agreement, the ambient stationary equations, and the compactness-based threshold and secant arguments under their displayed hypotheses.
 - [MAISO51Phase](Formal/MAISO51Phase.lean) locates every mixed optimizer in a guarded stationary system and proves both implications between the cutoff equations and mixed ties. [MAISO51Attainment](Formal/MAISO51Attainment.lean) proves the clipped conditional variance bound, continuity, a uniform compact bound near the pure baseline, and attainment for all nonnegative penalties when \(I>0\) and \(0\le S<1\).
 - In [MAISO51Threshold](Formal/MAISO51Threshold.lean), `phase_value_attained` combines attainment with the greatest-candidate equality for positive penalties in the interior sparsity range. Lean proves the strict ceiling \(\Lambda<B\) using the active dropped row near a pure tie, the pure/mixed statements on the open sides of the cutoff, `threshold_root_iff_mixed_tie`, and the physical left-secant bound with the maximum interference of threshold minimizers.
-- `threshold_isGreatest` uses the local endpoint lower bound and local strict minimality at pure ties above the endpoint as hypotheses. The paper proves these from the uniform expansion. It also proves the finiteness and isolation of stationary values.
+- [MAISO51PureLocal](Formal/MAISO51PureLocal.lean) gives the exact physical retained-row loss near a pure axis and a uniform bound on its cubic clipping correction. It proves strict local minimality above the endpoint and constructs a negative-cross physical perturbation below it.
+- `threshold_isGreatest_with_localEndpoint` proves (15) for the unique admissible root of (12). It discharges the local hypotheses of the generic `threshold_isGreatest` theorem. The finiteness and isolation of the stationary value lists are established in Section 4.1 of the paper.
 
 From the repository root, with SymPy available:
 
@@ -51,6 +52,7 @@ cd NeuralNetworkResearch/Formal
 lake exe cache get
 lake build
 lake env lean --trust=0 MAISO45Integrals.lean
+lake env lean --trust=0 MAISO51PureLocal.lean
 lake env lean --trust=0 MAISO51Threshold.lean
 lake env lean --trust=0 O5KernelCheckpoint.lean
 ```

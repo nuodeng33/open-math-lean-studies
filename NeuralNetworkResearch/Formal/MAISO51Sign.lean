@@ -185,7 +185,7 @@ theorem nuisance_comparison_of_shape {F G : ℝ → ℝ} {S c b p m : ℝ}
 
 open MAIS.AlignmentFrontier (coordinateLaw)
 
-private theorem coordinate_support (S : ℝ) :
+theorem coordinate_support (S : ℝ) :
     ∀ᵐ x ∂coordinateLaw S, x ∈ Icc (0 : ℝ) 1 := by
   rw [coordinateLaw, ae_add_measure_iff]
   exact ⟨Measure.ae_smul_measure (by simp) _,
@@ -198,7 +198,7 @@ private theorem law_support (S : ℝ) :
   filter_upwards [coordinate_support S] with y hy
   exact ⟨hx, hy⟩
 
-private theorem coordinate_probability {S : ℝ} (hS : 0 ≤ S) (hS' : S ≤ 1) :
+theorem coordinate_probability {S : ℝ} (hS : 0 ≤ S) (hS' : S ≤ 1) :
     IsProbabilityMeasure (coordinateLaw S) := by
   constructor
   simp only [coordinateLaw, Measure.add_apply, Measure.smul_apply, smul_eq_mul,
@@ -207,7 +207,7 @@ private theorem coordinate_probability {S : ℝ} (hS : 0 ≤ S) (hS' : S ≤ 1) 
   rw [← ENNReal.ofReal_add hS (sub_nonneg.mpr hS')]
   norm_num
 
-private theorem continuous_coordinate {S : ℝ}
+theorem continuous_coordinate {S : ℝ}
     {f : ℝ → ℝ} (hf : Continuous f) : Integrable f (coordinateLaw S) := by
   have hi := hf.continuousOn.integrableOn_compact (μ := coordinateLaw S)
     (isCompact_Icc : IsCompact (Icc (0 : ℝ) 1))
@@ -221,7 +221,7 @@ private theorem continuous_feature {S : ℝ} (hS : 0 ≤ S) (hS' : S ≤ 1)
       (isCompact_Icc : IsCompact (Icc (0 : ℝ) 1)))
   rwa [IntegrableOn, Measure.restrict_eq_self_of_ae_mem (law_support S)] at hi
 
-private theorem integral_coordinate {S : ℝ} (hS : 0 ≤ S) (hS' : S ≤ 1)
+theorem integral_coordinate {S : ℝ} (hS : 0 ≤ S) (hS' : S ≤ 1)
     {f : ℝ → ℝ} (hf : Continuous f) :
     (∫ x, f x ∂coordinateLaw S) = S * f 0 + (1-S) * (∫ x in 0..1, f x) := by
   have h0 : Integrable f (Measure.dirac 0) := integrable_dirac (by finiteness)
@@ -237,7 +237,7 @@ private theorem integral_coordinate {S : ℝ} (hS : 0 ≤ S) (hS' : S ≤ 1)
 def targetRisk (S a z : ℝ) : ℝ :=
   ∫ x, (relu (a*x+z)-x)^2 ∂coordinateLaw S
 
-private theorem rowRisk_condition {S : ℝ} (hS : 0 ≤ S) (hS' : S ≤ 1)
+theorem rowRisk_condition {S : ℝ} (hS : 0 ≤ S) (hS' : S ≤ 1)
     (a c b : ℝ) :
     rowRisk S a c b = ∫ y, targetRisk S a (c*y+b) ∂coordinateLaw S := by
   letI := coordinate_probability hS hS'
@@ -276,12 +276,12 @@ theorem rowRisk_interval_forms {S c : ℝ} (hS : 0 ≤ S) (hS' : S ≤ 1) (hc : 
     simp only [mul_zero, zero_add]
     ring
 
-private def featureMean (S : ℝ) : ℝ := (1-S)/2
+private abbrev featureMean := MAIS.O51LocalBoundary.mean
 
-private theorem coordinate_affine_square {S : ℝ} (hS : 0 ≤ S) (hS' : S ≤ 1)
+theorem coordinate_affine_square {S : ℝ} (hS : 0 ≤ S) (hS' : S ≤ 1)
     (u b : ℝ) :
     (∫ x, (u*x+b)^2 ∂coordinateLaw S) =
-      variance S * u^2 + (b + u * featureMean S)^2 := by
+      variance S * u^2 + (b + u * MAIS.O51LocalBoundary.mean S)^2 := by
   rw [integral_coordinate hS hS' (by fun_prop)]
   have he : (fun x : ℝ => (u*x+b)^2) = fun x => (u^2*x^2 + 2*u*b*x) + b^2 := by
     funext x
@@ -292,7 +292,7 @@ private theorem coordinate_affine_square {S : ℝ} (hS : 0 ≤ S) (hS' : S ≤ 1
     intervalIntegral.integral_add (hc _ (by fun_prop)) (hc _ (by fun_prop)),
     intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul,
     integral_pow, integral_id, intervalIntegral.integral_const]
-  unfold variance featureMean
+  unfold variance MAIS.O51LocalBoundary.mean
   simp only [smul_eq_mul]
   ring
 
@@ -326,7 +326,7 @@ exactly its affine risk. -/
 theorem rowRisk_of_nonnegative_preactivation {S a c b : ℝ} (hS : 0 ≤ S) (hS' : S ≤ 1)
     (ha : 0 ≤ a) (hb : -min 0 c ≤ b) :
     rowRisk S a c b =
-      variance S * ((a-1)^2 + c^2) + (b + (a-1+c) * featureMean S)^2 := by
+      variance S * ((a-1)^2 + c^2) + (b + (a-1+c) * MAIS.O51LocalBoundary.mean S)^2 := by
   rw [← affine_joint_square hS hS' (a-1) c b]
   change (∫ p : ℝ × ℝ, (relu (a*p.1+c*p.2+b)-p.1)^2 ∂featureLaw S) = _
   apply integral_congr_ae

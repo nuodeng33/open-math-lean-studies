@@ -1,5 +1,6 @@
 import MAISO51Phase
 import MAISO51Attainment
+import MAISO51PureLocal
 
 /-! # The O51 global phase value and threshold maximum -/
 
@@ -7,6 +8,7 @@ open Set Filter
 open scoped Topology
 open MAIS.PhaseSymmetry MAIS.O51Global MAIS.O51Moments MAIS.O51Candidates
 open MAIS.O51Phase MAIS.O51Attainment
+open MAIS.O51PureLocal MAIS.O51LocalBoundary
 
 namespace MAIS.O51Threshold
 
@@ -521,6 +523,121 @@ theorem threshold_isGreatest {S I endpoint : ℝ}
     · exact hEndpoint
     · exact cutoff_value_le_threshold hS hS' hI h
 
+/-- Equation (13) at the unique admissible negative-branch root. -/
+def localEndpoint (S I z : ℝ) : ℝ :=
+  (baseline S I - max 1 I * negativeBranch S z)/2
+
+private def swapRows (x : Network) : Network := (x.2.1,x.1,x.2.2.2,x.2.2.1)
+
+private theorem swapRows_involutive : Function.Involutive swapRows := by
+  rintro ⟨w₁,w₂,b₁,b₂⟩
+  rfl
+
+private theorem energy_eq_weighted (S I p : ℝ) (x : Network) :
+    energy S I p x = weightedEnergy S 1 I p x := by
+  simp only [energy, objective, weightedEnergy, one_mul]
+
+private theorem energy_eq_swapped_weighted (S I p : ℝ) (x : Network) :
+    energy S I p x = weightedEnergy S I 1 p (swapRows x) := by
+  simp only [energy, objective, weightedEnergy, swapRows, one_mul]
+  rw [mul_comm x.2.1 x.1]
+  ring
+
+/-- The local endpoint is a lower bound on the global transition, using an
+explicit negative-cross perturbation of the more important pure axis. -/
+theorem localEndpoint_le_threshold {S I z : ℝ} (hS : 0 < S)
+    (hS' : S < 1) (hI : 0 < I) :
+    localEndpoint S I z ≤ threshold S I := by
+  by_contra! h
+  let p := (localEndpoint S I z + threshold S I)/2
+  have hp₁ : threshold S I < p := by unfold p; linarith only [h]
+  have hp₂ : p < localEndpoint S I z := by unfold p; linarith only [h]
+  have hb := beatingPenalties_bddAbove hS hS' hI
+  have hp : 0 < p := (show 0 ≤ threshold S I from le_csSup hb (Set.mem_insert _ _)).trans_lt hp₁
+  apply hp₁.not_gt
+  apply (beats_baseline_iff hS hS' hI hp).1
+  rcases le_total I 1 with hI' | hI'
+  · have hsmall : p < (I*variance S-1*negativeBranch S z)/2 := by
+      simpa only [localEndpoint, baseline, min_eq_right hI', max_eq_left hI'] using hp₂
+    obtain ⟨x, hx⟩ := exists_weightedEnergy_lt_of_lt_endpoint hS.le hS' zero_lt_one hsmall
+    exact ⟨x, by simpa only [energy_eq_weighted, baseline, min_eq_right hI'] using hx⟩
+  · have hsmall : p < (1*variance S-I*negativeBranch S z)/2 := by
+      simpa only [localEndpoint, baseline, min_eq_left hI', max_eq_right hI'] using hp₂
+    obtain ⟨x, hx⟩ := exists_weightedEnergy_lt_of_lt_endpoint hS.le hS' hI hsmall
+    refine ⟨swapRows x, ?_⟩
+    simpa only [energy_eq_swapped_weighted, swapRows_involutive x, baseline, min_eq_left hI'] using hx
+
+set_option maxHeartbeats 1100000 in
+/-- Every pure tie is locally strict above the directional endpoint. The
+equality in the pure risk bound selects the retained feature, including the
+equal-importance case. -/
+theorem pure_tie_locally_gt {S I z p t : ℝ}
+    (hS : 0 < S) (hS' : S < 1) (hI : 0 < I)
+    (hz : z ∈ Ioo 0 (mean S)) (hroot : stationary S z = 0)
+    (hp : localEndpoint S I z < p) (x : Network) (hx : Pure x)
+    (hTie : energy S I t x = baseline S I) :
+    ∀ᶠ y in 𝓝 x, y ≠ x → baseline S I < energy S I p y := by
+  have hv : 0 < variance S := by
+    unfold variance
+    exact div_pos (mul_pos (sub_pos.mpr hS') (by linarith)) (by norm_num)
+  rcases hx with hw₁ | hw₂
+  · have hw : (swapRows x).2.1 = 0 := hw₁
+    have hweighted : weightedEnergy S I 1 t (swapRows x) = baseline S I :=
+      (energy_eq_swapped_weighted S I t x).symm.trans hTie
+    have hbound := first_axis_baseline_le (penalty := t) hS.le hS'.le hI.le zero_le_one hw
+    rw [hweighted] at hbound
+    have hI' : 1 ≤ I := by
+      by_contra! hsmall
+      rw [baseline, min_eq_right hsmall.le] at hbound
+      exact (mul_lt_mul_of_pos_right hsmall hv).not_ge hbound
+    rw [baseline, min_eq_left hI'] at hweighted
+    have hpen : (1*variance S-I*negativeBranch S z)/2 < p := by
+      simpa only [localEndpoint, baseline, min_eq_left hI', max_eq_right hI'] using hp
+    obtain ⟨ha, hb₁, hb₂⟩ := first_axis_eq_of_tie hS.le hS' hI zero_lt_one hw hweighted
+    have hloc := first_axis_locally_gt hS hS' hz hroot hI zero_lt_one hpen ha hw hb₁ hb₂
+    have hcont : Continuous swapRows := by unfold swapRows; fun_prop
+    filter_upwards [(hcont.continuousAt (x := x)).eventually hloc] with y hy
+    intro hne
+    rw [energy_eq_swapped_weighted, baseline, min_eq_left hI']
+    exact hy (fun h => hne (swapRows_involutive.injective h))
+  · have hweighted : weightedEnergy S 1 I t x = baseline S I :=
+      (energy_eq_weighted S I t x).symm.trans hTie
+    have hbound := first_axis_baseline_le (penalty := t) hS.le hS'.le zero_le_one hI.le hw₂
+    rw [hweighted] at hbound
+    have hI' : I ≤ 1 := by
+      by_contra! hlarge
+      rw [baseline, min_eq_left hlarge.le] at hbound
+      exact (mul_lt_mul_of_pos_right hlarge hv).not_ge hbound
+    rw [baseline, min_eq_right hI'] at hweighted
+    have hpen : (I*variance S-1*negativeBranch S z)/2 < p := by
+      simpa only [localEndpoint, baseline, min_eq_right hI', max_eq_left hI'] using hp
+    obtain ⟨ha, hb₁, hb₂⟩ := first_axis_eq_of_tie hS.le hS' zero_lt_one hI hw₂ hweighted
+    have hloc := first_axis_locally_gt hS hS' hz hroot zero_lt_one hI hpen ha hw₂ hb₁ hb₂
+    simpa only [baseline, min_eq_right hI', energy_eq_weighted] using hloc
+
+/-- The global cutoff is the greatest of zero, the explicit pure endpoint,
+and the guarded stationary cutoff values. The only root hypothesis
+selects the unique quadratic root in the interval specified by the paper. -/
+theorem threshold_isGreatest_with_localEndpoint {S I z : ℝ}
+    (hS : 0 < S) (hS' : S < 1) (hI : 0 < I)
+    (hz : z ∈ Ioo 0 (mean S)) (hroot : stationary S z = 0) :
+    IsGreatest (insert 0 (insert (localEndpoint S I z) (cutoffCandidates S I))) (threshold S I) := by
+  apply threshold_isGreatest hS hS' hI (localEndpoint_le_threshold hS hS' hI)
+  intro p hp x hx hTie
+  exact pure_tie_locally_gt hS hS' hI hz hroot hp x hx hTie
+
+/-- The explicit endpoint root exists uniquely and gives the maximum formula
+for every physical pair of parameters in the paper's interior regime. -/
+theorem threshold_formula {S I : ℝ} (hS : 0 < S) (hS' : S < 1) (hI : 0 < I) :
+    ∃! z, z ∈ Ioo 0 (mean S) ∧ stationary S z = 0 ∧
+      IsGreatest (insert 0 (insert (localEndpoint S I z) (cutoffCandidates S I))) (threshold S I) := by
+  obtain ⟨z, hz, hr⟩ := stationary_exists S hS hS'
+  refine ⟨z, ⟨hz, hr, threshold_isGreatest_with_localEndpoint hS hS' hI hz hr⟩, ?_⟩
+  rintro y ⟨hy, hs, _⟩
+  by_contra hne
+  exact (negativeBranch_strict_min hS hS' hz hr hne).not_ge
+    (negativeBranch_strict_min hS hS' hy hs (fun h => hne h.symm)).le
+
 end
 
 #print axioms MAIS.O51Threshold.phase_value_attained
@@ -532,5 +649,7 @@ end
 #print axioms MAIS.O51Threshold.threshold_left_secants
 #print axioms MAIS.O51Threshold.threshold_root_iff_mixed_tie
 #print axioms MAIS.O51Threshold.threshold_isGreatest
+#print axioms MAIS.O51Threshold.threshold_isGreatest_with_localEndpoint
+#print axioms MAIS.O51Threshold.threshold_formula
 
 end MAIS.O51Threshold

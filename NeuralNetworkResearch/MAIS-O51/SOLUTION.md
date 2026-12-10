@@ -253,6 +253,8 @@ $$
 \end{aligned} \tag{11}
 $$
 
+The formal proof uses an exact bound for the same clipping step. Conditional on $Y$, write $a=w_1^2$ and $u=w_1w_2Y+b_1$. For $a>0$ and $u\ge-a$, clipping on the uniform target interval changes the affine squared-error integral by $-(a+1)(-u)_+^3/(3a^2)$. The own-zero atom contributes its exact positive-part square. This identity gives a uniform bound on the correction as the nuisance offset goes to zero.
+
 When $\tau>0$, put $\beta=-\tau x$. Minimizing (11) over $\alpha,\gamma$ reduces the first-row term divided by $J\tau^2$ to
 $$
  H_+(x)=qv+\frac q4(x-\mu)^2+S\mathbb E[(Y-x)_+^2].
@@ -383,7 +385,7 @@ The two bounds give a certified slice of the phase diagram. At $I=1$ and $2/3\le
 
 The accompanying [geometry checker](verify_global_structure.py) checks the rational witnesses using exact arithmetic and compares the corner moments to polygon quadrature. The [stationary-value checker](verify_stationary_selector.py) verifies the chamber identities, the local threshold calculation and the high-sparsity trial polynomial. The algebraic predicates and completeness proofs above specify the full real-parameter partition. The computations check particular identities and witnesses, and the connected cells of a parameter-space decomposition have not been enumerated.
 
-The [Lean sign theorem](../Formal/MAISO51Sign.lean) applies to actual mixed global minimizers. Lean verifies the [clipped moments](../Formal/MAISO51Moments.lean), [clipping boundaries and stationarity](../Formal/MAISO51Candidates.lean), and [attainment for the physical objective](../Formal/MAISO51Attainment.lean). The [threshold module](../Formal/MAISO51Threshold.lean) checks the greatest candidate gain, the strict ceiling $\Lambda<B$, classification on either side of the cutoff, the mixed coexistence root test, and convergence of the left secants. Its maximum formula uses the stated local claims at pure points. The paper proves those claims from the uniform expansion and supplies the algebraic finiteness and isolation argument. The [reproduction guide](../O45-O51-REPRODUCTION.md) gives the commands and exact declarations.
+The [Lean sign theorem](../Formal/MAISO51Sign.lean) applies to actual mixed global minimizers. Lean verifies the [clipped moments](../Formal/MAISO51Moments.lean), [clipping boundaries and stationarity](../Formal/MAISO51Candidates.lean), and [attainment for the physical objective](../Formal/MAISO51Attainment.lean). The [local risk module](../Formal/MAISO51PureLocal.lean) bounds the cubic clipping correction uniformly, proves strict local minimality above the pure endpoint, and constructs an improving perturbation below it. The [threshold module](../Formal/MAISO51Threshold.lean) proves the global maximum formula (15) at the unique admissible root of (12), the strict ceiling $\Lambda<B$, the mixed coexistence root test, and convergence of the left secants. The finiteness and root isolation of the stationary values follow from the algebraic argument in Section 4.1. The [reproduction guide](../O45-O51-REPRODUCTION.md) gives the commands and exact declarations.
 
 #### AI assistance
 
