@@ -110,9 +110,54 @@ def check_near_one_moments():
         assert sp.cancel(joint - b**(degree+2)/(h1*h2*(degree+1)*(degree+2))) == 0
 
 
+def check_simplex_angle_curvature():
+    theta = sp.symbols("theta")
+    h = -sp.cos(theta)
+    contribution = (2*h**2-h**3)/3
+    assert sp.diff(contribution, theta, 2).subs(theta, 2*sp.pi/3) == sp.Rational(1, 24)
+
+
+def check_finite_q_switch_displacement():
+    t = sp.symbols("t")
+    w = 1 - 2*t**2
+    h = lambda d: (2*d**2-d**3)/3
+    length_derivative = lambda d: -d/2 + 2*d**2/3 - d**3/4
+
+    def triple_row(x, y, upper_triangle=False):
+        result = (x*x+y*y)/3 + x*y/2 - (x**3+y**3)/6 - (x*x*y+x*y*y)/3
+        if upper_triangle:
+            tail = x+y-1
+            result += tail**4/(12*x*y) + tail**5/(30*x*y)
+        return result
+
+    half = sp.Rational(1, 2)
+    equilateral_cubic = (
+        3*triple_row(half, half)-3*h(half)-sp.Rational(9, 4)*(2*length_derivative(half))**2
+    )
+    assert equilateral_cubic == sp.Rational(7, 1024)
+    leading = h(w)+2*h(t)
+    high_cubic = (
+        2*triple_row(w, t, True) + triple_row(t, t) - leading
+        - sp.Rational(3, 4)*(2*(length_derivative(w)+length_derivative(t))**2
+                             + (2*length_derivative(t))**2)
+    )
+    slope = sp.cancel((equilateral_cubic - high_cubic) / (sp.diff(leading, t)/sp.diff(w, t)))
+    lo, hi = sp.Rational(4416017, 10**7), sp.Rational(4416018, 10**7)
+    threshold = sp.Poly(16*t**4+16*t**3+4*t**2-4*t-1, t)
+    assert threshold.eval(lo) < 0 < threshold.eval(hi)
+    assert threshold.count_roots(lo, hi) == 1
+    for positive in (slope + sp.Rational(146, 1000), -sp.Rational(145, 1000) - slope):
+        numerator, denominator = sp.fraction(sp.cancel(positive))
+        assert sp.Poly(numerator, t).count_roots(lo, hi) == 0
+        assert sp.Poly(denominator, t).count_roots(lo, hi) == 0
+        assert positive.subs(t, (lo+hi)/2) > 0
+
+
 if __name__ == "__main__":
     check_first_cap()
     check_limiting_switch()
     check_fixed_q_endpoint()
     check_near_one_moments()
-    print("O4: first-cap moments, limiting switch, fixed-sparsity endpoint coefficients, and near-one moments checked exactly.")
+    check_simplex_angle_curvature()
+    check_finite_q_switch_displacement()
+    print("O4: cap and endpoint moments, simplex curvature, and finite-q switch displacement checked exactly.")
