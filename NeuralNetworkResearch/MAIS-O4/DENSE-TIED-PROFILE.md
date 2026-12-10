@@ -260,3 +260,26 @@ Then $a_{\max}\le(0.69+0.07)/(1-0.07)$ and every $a_i\ge0.64-0.07(a_{\max}+1)>1/
 For $z=(1,1,1)/\sqrt3$, the equilateral Gram attains the benchmark and has this null direction. It is stationary under all fixed-null variations: permutation symmetry makes the three edge-weight derivatives equal, and the optimized common scale makes their sum zero. Each bias derivative vanishes by Section 1. The equilateral Gram lies in the same strict convexity region, by the bounds above applied to this stationary point, or directly from its certified parameters. It follows that it is the unique global minimizer at this fixed null direction. The comparison over different null directions remains open. [Equilateral parameters and stationarity](DENSE-FIRST-CAP.md)
 
 The [near-balanced comparison](DENSE-NEAR-BALANCED.md) rules out every other null direction in the band $0.31\le z_i^2\le0.36$.
+
+## 8. Bias and spectrum localization
+
+At a competitive Gram with optimized biases, write $a$ for the own coefficient and $x^2=(u^2+v^2)/2$. The efficiency bounds imply $1/4<x<1.27$. The zero-intercept comparison in Section 5 on this interval gives a gain deficit larger than $\epsilon$. Since the row gain is nondecreasing for negative intercepts, every competitive row has $\beta>0$.
+
+For $M=(u+v)/2$, the square moment of the partner tail is
+$$
+J_2=\mathbb E[(M-\beta-uY-vZ)_+^2]
+    =\frac{(M-\beta)_+^4-(|u-v|/2-\beta)_+^4}{12uv}.
+$$
+The secant argument applies here with $f(y)=(\sqrt y/2-\beta)_+^4$. Its derivative is convex, since on the positive branch $f'''(y)=3\beta(y-4\beta^2)/(16y^{5/2})\ge0$, and its second derivative joins the zero branch continuously. At fixed $x$ the largest secant slope occurs for $u=v=x$, so $J_2\le(x-\beta)_+^4/(12x^2)$. The bias equation and the shallow clipping bound give $|e|/(a+1)=J_2/2$.
+
+The extended equalized quotient from Section 5 bounds the candidate's gain above, so it must reach at least $F_{\rm aff}-\epsilon$. For $\beta\ge x$ the bias ratio is zero. On $0\le\beta\le x$, put $t=(x-\beta)/x$, so the extended negative-square moment is $x^3t^5/60$. The [localization verifier](verify_dense_bias_localization.cjs) covers $(x,t)\in[1/4,1.27]\times[0,1]$ by checking on each box either $x^2t^4/24<1/400$ or that the extended quotient is strictly below $F_{\rm aff}-\epsilon$. It follows that $|e_i|/(a_i+1)<1/400$ in every competitive row at its optimized bias.
+
+At an unconstrained optimum put $H=G-P\succeq0$ and $a_{\max}=\max_i a_i$. The spectral equation and $\|Pe_i^{\mathrm{std}}\|_1\le(1+\sqrt3)/2<1.37$ give
+$$
+0\le a_i-s_i\le 6(1.37)^2\max_j|e_j|<6(1.37)^2(a_{\max}+1)/400.
+$$
+Using $s_i<0.882$ first bounds $a_{\max}<0.937$. In turn $0\le a_i-s_i<0.055$ and $\|H\|_F\le18\max_j|e_j|<0.0872$. The rank-two positive semidefinite perturbation gives $\tau<1.062$ and $\rho<0.042$. The verifier checks these rational deductions as well as the 405-box bias cover.
+
+```text
+node NeuralNetworkResearch/MAIS-O4/verify_dense_bias_localization.cjs
+```
