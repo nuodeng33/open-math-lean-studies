@@ -1,3 +1,32 @@
+O45 univariate sign feasibility replay, 2026-12-11 (Asia/Shanghai)
+Verified proof and O45 manuscript source: a5a9f315ce994f90386f31886adca15705525d81
+Verified Formal subtree: 1e833cbf5998be4c2476e2afaf8dfc533abab420
+Previous integration replay: 6675770c09dcf6288f052aacc16fa868be2806a2
+
+Full Lake build: exit 0, 3464 jobs, 450 named results.
+All 444 prior reports have identical sorted axiom sets.
+MAISPolynomialSigns.lean with --trust=0: exit 0, six named reports.
+All six new reports match the full build and use the standard axioms.
+MAISPolynomialSigns imports only mathlib. The lockfile is unchanged.
+The previously recorded two linter warnings also appear.
+
+The proof covers constant and identically zero tests, repeated roots,
+Rolle representatives of bounded gaps, and the two signs at infinity.
+The exact sign-count inversion yields a feasibility test in terms of
+Tarski queries. The trace-signature computation of these queries and
+symbolic elimination of the remaining parameters are manuscript proofs.
+
+MAIS-O45.pdf: 10 pages, SHA256 ec2c881da6c3874f0488e58ebd4631fff9bc243bb780e2e53ab1eff81c4cd1c5
+Compiled from the corresponding LaTeX with Tectonic and rendered page 10.
+
+New named axiom reports
+MAIS.PolynomialSigns.count_signs_eq: Classical.choice, Quot.sound, propext
+MAIS.PolynomialSigns.eventually_endSigns_left: Classical.choice, Quot.sound, propext
+MAIS.PolynomialSigns.eventually_endSigns_right: Classical.choice, Quot.sound, propext
+MAIS.PolynomialSigns.exists_satisfying_iff: Classical.choice, Quot.sound, propext
+MAIS.PolynomialSigns.exists_satisfying_iff_queries: Classical.choice, Quot.sound, propext
+MAIS.PolynomialSigns.tarskiQuery_prod_powers_eq: Classical.choice, Quot.sound, propext
+
 O45 exact population-integral replay, 2026-12-11 (Asia/Shanghai)
 Verified proof and O45 manuscript source: acbb250be6c5a78280f8bc7116c0b167a39cc0ca
 Verified Formal subtree: 94d0762f55a589abfc3edf64d6673e6aa724376a
