@@ -160,4 +160,19 @@ Use the four columns $(43/50,0)$, $(0,103/100)$, $(-73/100,-73/100)$ and $(61/10
 $$
 (1+q)\bigl(v-L'_4(q)\bigr)+\frac{93}{2000}q^2(8-11q+5q^2)
 $$
-is positive on $[9/50,269/1000]$. The sparse-pair estimation bound therefore puts this trial strictly below the left limit on that whole interval. Its overlap with $(0,\gamma]$ proves a strict second packing jump, and $c^*\ge1/\sqrt2$, for every $m\ge4$ and every $0<q\le269/1000$.
+is positive on $[9/50,269/1000]$. The sparse-pair estimation bound therefore puts this trial strictly below the left limit on that whole interval. Its overlap with $(0,\gamma]$ proves a strict second packing jump, and $c^*\ge1/\sqrt2$, for every $m\ge4$ and every $0<q\le269/1000$. Every optimizer at $c_4$ then uses all four allowed lines, so its projective gaps are all $\pi/4$.
+
+## An explicit third packing jump through $q=4/25$
+
+For every $m\ge5$ and $0<q\le4/25$, there is a strict jump at the five-line cap $h=\cos(\pi/5)$. To compare with the four-column left limit, consider four nonzero planar columns satisfying the cap $h$. For a pair with absolute normalized correlation $\rho$, its row ratios $r,s$ satisfy $rs=\rho^2\le h^2<2/3$. Then $g(r)+g(s)\ge\rho^2/12$. When both ratios are at most one, this follows from $24g(t)\ge t^2$ and $r^2+s^2\ge2rs$. Otherwise take $r\ge1$, put $z=1/r$ and $k=\rho^2$. Then $24[g(r)+g(kz)]\ge2-z+k^2z^2$. This decreases on $[0,1]$ for $k\le2/3$, and its endpoint minimum is $1+k^2\ge2k$. The normalized Gram trace bound gives $\sum_{i<j}\rho_{ij}^2\ge2$ for four columns of rank at most two. The sum of the pair estimation bounds is at least $1/6$.
+
+Write $S=1-q$. Use the sparse-pair bound with $p=3q/(1+2q)$ and weight $w=S^2(1+2q)^2/9$ per pair. Its two-active weight is $q^2S^2$. The singleton weight $qS^3/3$ fits the three pairs incident to each row, and the empty weight per incident pair is $S^4/9$. On supports of size $k\ge3$, reveal the active inputs outside each pair to apply the two-uniform estimation bound. Each row is counted $k-1$ times. Each pair has two three-active supersets and one four-active superset, giving it weights $q^3S$ and $q^4/3$ after division. Consequently
+$$
+P_{4,2,S}(h)\ge B_4(q)
+=\frac{q^2 S^2(1+3S/(1+2q))+q^3S+q^4/3}{6}.
+$$
+If there is a dropped column, its loss also implies this bound since $B_4(q)\le q^2<v$ for $q\le4/25$.
+
+Use the oriented regular pentagon with common squared length $9/8$ and bias $-33/200$. Let $L_5(q)$ be its loss. The [exact support verifier](exact_support_loss.py) uses the rational bracket $2236067/10^6<\sqrt5<2236068/10^6$ and substitutes its upper endpoint in the Gram matrix for the loss calculation. Each off-diagonal entry changes by at most $\varepsilon=10^{-6}$ and the diagonal stays fixed. Both predictions are in $[0,3]$ on the input cube. The absolute row loss change is at most six times the prediction change, which is bounded by $\varepsilon$ times the sum of the four partner inputs. Summing and taking expectations bounds the total loss difference by $60\varepsilon q$.
+
+The rationalized loss is a polynomial in $q$ of degree at most five with zero constant term. The verifier checks a strictly positive Bernstein lower bound on $(1+2q)(v+B_4(q)-L_5(q))/q$ over $[0,4/25]$ after allowing the loss error $60\varepsilon q$. Below $h$, packing and monotonicity give the bound $(m-4)v+P_{4,2,S}(h)$. At $h$ the pentagon and $m-5$ dropped features give $(m-5)v+L_5(q)$, strictly below that bound. Every optimizer at $h$ thus uses five lines with all projective gaps equal to $\pi/5$.

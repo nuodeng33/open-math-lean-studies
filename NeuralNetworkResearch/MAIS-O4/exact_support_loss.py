@@ -174,8 +174,39 @@ def check_second_rational_square():
     assert bernstein_lower_bound(difference,(q,dummy),intervals) > 0
 
 
+def check_third_planar_jump_trial():
+    from sympy import cancel, expand, symbols
+    from verify_four_line_cap import bernstein_lower_bound
+
+    epsilon = Q(1,10**6)
+    root_hi = 2236068*epsilon
+    assert (root_hi-epsilon)**2 < 5 < root_hi**2
+    assert (1+root_hi)**2/16 < Q(2,3)
+    norm_sq,bias = Q(9,8),-Q(33,200)
+    inner,outer = norm_sq*(root_hi-1)/4,-norm_sq*(1+root_hi)/4
+    assert norm_sq/4 < 1 and norm_sq+2*inner < 3
+    row = (norm_sq,inner,outer,outer,inner)
+    losses = [Q(0)]*6
+    for support in product((0,1),repeat=5):
+        entries = tuple(value for value,on in zip(row,support) if on)
+        square,cross = conditional_output(entries,bias,0 if support[0] else None)
+        losses[sum(support)] += 5*(Q(support[0],3)+square-cross)
+
+    q,dummy = symbols("q dummy")
+    sparsity = 1-q
+    loss = expand(sum(value*q**k*sparsity**(5-k) for k,value in enumerate(losses)))
+    assert loss.subs(q,0) == 0
+    variance = q/3-q*q/4
+    scaled_four_floor = q*q*(sparsity**2*(1+2*q+3*sparsity)
+                            +(q*sparsity+q*q/3)*(1+2*q))/6
+    margin = cancel(((1+2*q)*(variance-loss-60*epsilon*q)+scaled_four_floor)/q)
+    intervals = ((Q(0),Q(4,25)),(Q(0),Q(1)))
+    assert bernstein_lower_bound(margin,(q,dummy),intervals) > 0
+
+
 if __name__ == "__main__":
     check_exact_losses()
     check_second_planar_jump_trial()
     check_second_rational_square()
-    print("exact support losses and both second-cap jump trials passed")
+    check_third_planar_jump_trial()
+    print("exact support losses and second- and third-cap jump trials passed")
