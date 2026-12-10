@@ -1,0 +1,34 @@
+C3 weight5 exact 6*h*a - 2*h*A - 2*a*U - 2*u + F
+t degrees: [(23, 0), (19, 1), (18, 1), (17, 1), (15, 1)]
+low support sizes [(6, 18), (9, 34), (5, 18), (11, 48), (7, 61), (3, 68), ('prefix', 6)] high [(23, 16), (19, 28), (18, 16), (17, 16), (15, 66)]
+245: the bounded early-even original low rows force r U=8 J0 and the universal odd baseline, including both rank losses.
+259: p-unit d9 lift, even rank locus, and cubic mixed-pivot square class checked.
+260: pure i gives the original intrinsic quadratic 3r^2+6r-7.
+260: q pole, h pinned, remaining low rank is three whenever l is nonzero.
+260: t pole, two high pins, remaining low rank is two whenever a is nonzero.
+260: tied pole, three high pins, original low rows uniquely recover J0.
+261: H18 plus three high residuals forbid any nonzero odd difference at q=0.
+261: low rows recover J0 on both non-pure-i charts, including a=0.
+262: corrected high determinant and intrinsic quadratic exceptions verified.
+262: both resonant q values have rigid profile even at t=0.
+262: the remaining t=0 kernel directions are ruled out after saturation by q.
+385 exact original high baseline coefficients at the strict low-e weights
+385 exact original low prefix and baseline sources via independent monic quotient
+405 exact critical high source adds mixed and frozen parts
+405 exact leading untilted R9 baseline vanishes
+405 critical sources and defects share legitimate homogeneous scaling
+492 critical strict q cube forces a=0 from E18, then Delta=0 from H23
+492 source 23 q 1 -80*HH0*a + critical_delta
+492 source 19 q 1 -124*HH0*a - 6*HH0*l - 6*KH0*a + 9*U*a**3/2 + 2*VH0 + 2*critical_delta
+492 source 17 q 1 6*HH0*r - 72*HH0 - 2*JH0 + 36*KH0 + 51*U*a**2/4 - 3*U*a*l/4
+492 source 17 q 3 -64*HH0
+492 source 17 t 6*HH0 + 3*KH0 - 3*U*a**2/8
+492 source 15 q 1 -48*HH0*a*r - 92*HH0*a + 8*HH0*i - 102*HH0*l + 8*JH0*a - 102*KH0*a + 24*KH0*l - 45*U*a**3/2 + 15*U*a**2*l + 2*VH0 + 10*critical_delta
+492 source 15 q 3 192*HH0*a + 4*critical_delta
+492 source 15 t -18*HH0*a + 3*HH0*l + 3*KH0*a + U*a**3/4 + 3*VH0 + 3*critical_delta/2
+492 V from H19 q 3*KH0 - 9*U/4 + 3*critical_delta*l/80 - 9*critical_delta/40
+492 K tied U/8 - critical_delta/40 + 4*critical_delta/(15*tie_theta)
+492 tied H15 after E18 64*(-25*U + 3*critical_delta*l + 6*critical_delta)/(15*(l + 2))
+493 strict t dominance with geometric q pole forces 5U=0
+493 MF25_CRITICAL_UNEQUAL_GEOMETRIC_Q_POLES_EVEN
+493 tied pole remains, imposes 3 Delta (l+2)=25 U; not a contradiction
