@@ -181,6 +181,34 @@ theorem sum_rowEfficiency_le_rank (G : Matrix ι ι ℝ) :
     _ = (Module.finrank ℝ U : ℝ) := hProj.trace
     _ = (G.rank : ℝ) := congrArg (fun k : ℕ => (k : ℝ)) hrank.symm
 
+/-- Row-dependent budgets with nonpositive total preserve the strict gain bound. -/
+theorem sum_gain_lt_of_row_budgets (G : Matrix ι ι ℝ) {r : ℕ} (hrank : G.rank ≤ r)
+    (F budget : ι → ℝ) (base K : ℝ) (hK : 0 ≤ K)
+    (hbudget : (∑ i, budget i) ≤ 0)
+    (hrow : ∀ i, F i ≤ base + K * rowEfficiency G i + budget i)
+    (hstrict : ∃ i, F i < base + K * rowEfficiency G i + budget i) :
+    (∑ i, F i) < (Fintype.card ι : ℝ) * base + K * (r : ℝ) := by
+  have hp : (∑ i, rowEfficiency G i) ≤ (r : ℝ) :=
+    (sum_rowEfficiency_le_rank G).trans (by exact_mod_cast hrank)
+  calc
+    (∑ i, F i) < ∑ i, (base + K * rowEfficiency G i + budget i) := by
+      obtain ⟨i, hi⟩ := hstrict
+      exact Finset.sum_lt_sum (fun j _ => hrow j) ⟨i, Finset.mem_univ i, hi⟩
+    _ = (Fintype.card ι : ℝ) * base + K * (∑ i, rowEfficiency G i) + ∑ i, budget i := by
+      simp [Finset.sum_add_distrib, ← Finset.mul_sum, nsmul_eq_mul]
+    _ ≤ (Fintype.card ι : ℝ) * base + K * (r : ℝ) := by
+      linarith [mul_le_mul_of_nonneg_left hp hK]
+
+/-- The exact efficiency deficit for two opposite lines in the four-line frame. -/
+theorem opposite_pair_efficiency_gap {a c y : ℝ} (ha : 0 < a) (hc : 0 < c) (hy : 0 < y) :
+    2 * (a + c) / (a + c + y) - (a / (a + y / 2) + c / (c + y / 2)) =
+      y * (a - c) ^ 2 / (2 * (a + y / 2) * (c + y / 2) * (a + c + y)) := by
+  have hsum : a + c + y ≠ 0 := by positivity
+  have ha' : a + y / 2 ≠ 0 := by positivity
+  have hc' : c + y / 2 ≠ 0 := by positivity
+  field_simp [hsum, ha', hc']
+  ring
+
 /-- One strengthened row bound suffices for the four-feature comparison. -/
 theorem quartet_gain_lt (G : Matrix (Fin 4) (Fin 4) ℝ) (hrank : G.rank ≤ 2)
     (F : Fin 4 → ℝ) (A K M : ℝ) (hK : 0 ≤ K) (i₀ : Fin 4)
@@ -403,6 +431,8 @@ end
 #print axioms reciprocal_midpoint_le_average
 #print axioms weighted_scale_completion
 #print axioms sum_rowEfficiency_le_rank
+#print axioms sum_gain_lt_of_row_budgets
+#print axioms opposite_pair_efficiency_gap
 #print axioms quartet_gain_lt
 #print axioms quartet_gain_lt_with_pair_slack
 #print axioms first_cap_lower

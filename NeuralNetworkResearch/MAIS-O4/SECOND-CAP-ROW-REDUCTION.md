@@ -1,20 +1,40 @@
 # Continuity at the second planar packing cap at intermediate sparsity
 
-Write $q=1-S$ and $v_0=q/3-q^2/4$. There is a common open interval of caps containing $1/\sqrt2$ on which, for every $q\in[0.72999,0.75]$, the exact five-feature frontier is $q-3A(q)+2v_0$, the loss of the optimized equilateral model plus two dropped features. In particular there is no downward jump at the second packing cap throughout this activation interval.
+Write $q=1-S$ and $v_0=q/3-q^2/4$. There is a common open interval of caps containing $1/\sqrt2$ on which, for every $q\in[0.72,0.76]$, the exact five-feature frontier is $q-3A(q)+2v_0$, the loss of the optimized equilateral model plus two dropped features. In particular there is no downward jump at the second packing cap throughout this activation interval.
 
 At $c_4=1/\sqrt2$, a model with four nonzero planar columns has equally spaced projective lines. Each row sees two adjacent columns and is orthogonal to the opposite column. The [three-feature all-cap theorem](ROW-EFFICIENCY-FRONTIER.md) and the row comparisons cover the same closed activation interval. Compactness extends the four-column exclusion to a common interval of caps around $c_4$.
 
-Use the notation of that theorem and write $T(u,v)=A+K(p-2/3)$, where $p=(1+u^2+v^2)^{-1}$ is the row efficiency, and $K>v_0=q/3-q^2/4$. Here $u,v$ are normalized ratios and $v_0$ is the input variance. The certificate also gives $A-2K/3>\mu^2$, where $\mu=q/2$.
+Use the notation of that theorem and write $T(u,v)=A+K(p-2/3)$, where $p=(1+u^2+v^2)^{-1}$ is the row efficiency, and $K>v_0=q/3-q^2/4$. Here $u,v$ are normalized ratios and $v_0$ is the input variance. On $[0.72999,0.754]$ the certificate also gives $A-2K/3>\mu^2$, where $\mu=q/2$.
 
-The certificate establishes $F\le T$ on every four-feature row. For $q\ge0.73499$, it also gives $F<\mu^2+Kp$ on a row of minimum squared length. On the lower activation interval, it gives $F<\mu^2+Kp+\epsilon$ on that row, with $\epsilon=1/10000$, and $F\le T-\epsilon$ on any row with at least one normalized off magnitude at least $1/\sqrt2$. Remove the minimum-length vertex from the four-line cycle and choose an edge of the remaining path. Its shorter column sees a ratio of at least $1/\sqrt2$ toward its longer neighbor. That row is distinct from the minimum-length vertex and supplies the slack. Either way, summing gives
+On $[0.72999,0.754]$ the certificate establishes $F\le T$ on every four-feature row. For $q\ge0.73499$, it also gives $F<\mu^2+Kp$ on a row of minimum squared length. On the lower activation interval, it gives $F<\mu^2+Kp+\epsilon$ on that row, with $\epsilon=1/10000$, and $F\le T-\epsilon$ on any row with at least one normalized off magnitude at least $1/\sqrt2$. Remove the minimum-length vertex from the four-line cycle and choose an edge of the remaining path. Its shorter column sees a ratio of at least $1/\sqrt2$ toward its longer neighbor. That row is distinct from the minimum-length vertex and supplies the slack. Either way, summing gives
 $$
 \sum_{i=1}^4 F_i<3A+\mu^2+K\left(\sum_i p_i-2\right)\le3A+\mu^2 .
 $$
 The last inequality is the [rank bound on summed row efficiencies](../Formal/MAISO4RowEfficiency.lean), where the paired-slack summation is also checked. Thus the four nonzero columns cost strictly more than $q-3A+v_0$, the loss of the equilateral model plus one dropped feature. The five-feature value at $c_4$ equals its left limit, $q-3A+2v_0$. For the minimum-length row the two off magnitudes satisfy $u,v\ge1/\sqrt2$, since the ratios equal $1/\sqrt2$ times the neighboring norms divided by the smallest norm. Consequently the strengthened comparison only needs that ratio domain.
 
+## Paying the slack with the efficiency deficit
+
+For $q\in[0.72,0.72999]$ the shortest row allows slack $\epsilon=7/20000$. Write $a,b,c,d$ for the squared lengths in cyclic order, with $a$ shortest. At the cap, the opposite rows with lengths $a,c$ have total efficiency $a/(a+(b+d)/2)+c/(c+(b+d)/2)$. Their deficit from $2(a+c)/(a+b+c+d)$ is
+$$
+\frac{(b+d)(a-c)^2}{2(a+(b+d)/2)(c+(b+d)/2)(a+b+c+d)} .
+$$
+The two opposite-pair deficits sum to $D=2-\sum_i p_i$. The identity is [checked in Lean](../Formal/MAISO4RowEfficiency.lean).
+
+For the row with squared length $c$, let its ratios be $u\ge v$, so its neighbors have lengths squared $2u^2c,2v^2c$. Put $x=a/c$, $\kappa=u^2+v^2$, and $m=\min(1,2v^2)$. Then $0<x\le m$. Bounding the first deficit at $x=m$ and the second using $x=0$ in its numerator and $x=m$ in its denominator gives
+$$
+D\ge \underline D=
+\frac{\kappa(1-m)^2}{(m+\kappa)(1+\kappa)(1+m+2\kappa)}
++\frac{2(u^2-v^2)^2}{(2u^2+(1+m)/2)(2v^2+(1+m)/2)(1+m+2\kappa)} .
+$$
+The verifier checks $F\le T-\epsilon+K\underline D$ on the opposite row and uses the ordinary tangent directly when $K\underline D\ge\epsilon$. Adding all four bounds gives the strict total gain comparison, since the additional correction $K\underline D$ is at most $KD$. On each rescaled ratio box the verifier inserts an outward lower bound on $K\underline D$ as a constant credit. When $u\le1/3$, use $m\le\kappa\le2/9$ to bound the first term below by $(1-2/9)^2/[2(1+2/9)(1+2/3)]$. The large-ratio estimate below handles $u\ge500$.
+
+## Compensating the large ratios on the upper interval
+
+For $q\in[0.754,0.76]$ the shortest row satisfies $F<\mu^2+Kp$. Apply the [compensating row comparison](ROW-EFFICIENCY-FRONTIER.md#a-compensating-gain-bound-for-tied-rows) to the other three, with $R=18/5$ and slack $1/10000$. A ratio exceeding $R$ cannot point to the shortest row. One large-ratio row has a partner that sees a ratio at most $1/R$. If there are two large-ratio rows, the middle-length column among these three must point to the largest. The middle squared length is less than $1/R^2$ times that of the largest. Both partners of the largest meet this bound, including the excluded shortest column if adjacent. Thus the other three gains sum to at most their ordinary tangent sum. Adding the strict shortest-row bound again gives $\sum_i F_i<3A+\mu^2$. The [Lean summation lemma](../Formal/MAISO4RowEfficiency.lean) handles these row-dependent corrections.
+
 ## Analytic control for large ratios
 
-Both comparisons hold automatically when $\max(u,v)\ge500$, for the stated activation interval. In fact the next bound holds for every $q\in[18/25,19/25]$. Rescale the score by its largest off magnitude, reflect positive partners into variables with atoms at one, and call the resulting prediction
+For every $q\in[18/25,19/25]$, the large-ratio comparisons follow from the next estimate when $\max(u,v)\ge500$. Rescale the score by its largest off magnitude, reflect positive partners into variables with atoms at one, and call the resulting prediction
 $$
 R=(aX-Y-bZ+B)_+,
 \qquad 0<a\le1/500,\quad 0\le b\le1.
@@ -44,7 +64,7 @@ $$
 $$
 Hence $\mu^2\sigma^2>2\mu m\delta+\delta^2$, which is exactly $(\mu m+\delta)^2<\mu^2(m^2+\sigma^2)$. This proves $F<\mu^2$ throughout the clipping region. The zero-output case has gain zero.
 
-These estimates reduce the comparisons to a compact row domain. Large ratios satisfy $F\le\mu^2+v_0p$, which lies strictly below both desired tangents since $p>0$ and $K>v_0$. The paired-slack replay also verifies $A-2K/3-\mu^2>\epsilon$, so the same estimate gives $F<T-\epsilon$.
+The paired-slack replays verify $A-2K/3-\mu^2>\epsilon$, so $F\le\mu^2+v_0p<T-\epsilon$ for large ratios. The compensated replay verifies $A-2K/3+\epsilon>\mu^2$, giving $F<T+\epsilon$ for its large-ratio rows. The strict minimum-length bound follows from $p>0$ and $K>v_0$.
 
 ## Compact comparisons and continuation
 
@@ -61,7 +81,10 @@ At a fixed cap the frontier is continuous in $S$ by the same compact-domain argu
 Run these checks from the repository root together with the [three-feature all-cap replay](ROW-EFFICIENCY-FRONTIER.md).
 
 ```text
+python -B NeuralNetworkResearch/MAIS-O4/verify_second_cap_row_reduction.py --interval 0.72 0.72999 --slabs 20 --pair-slack 7/20000 --opposite-slack --jobs 3
 python -B NeuralNetworkResearch/MAIS-O4/verify_second_cap_row_reduction.py --interval 0.72999 0.73499 --slabs 10 --pair-slack 1/10000 --jobs 3
 python -B NeuralNetworkResearch/MAIS-O4/verify_second_cap_row_reduction.py --interval 0.73499 0.74001 --slabs 10 --jobs 3
 python -B NeuralNetworkResearch/MAIS-O4/verify_second_cap_row_reduction.py --interval 0.74001 0.75 --slabs 20 --jobs 3
+python -B NeuralNetworkResearch/MAIS-O4/verify_second_cap_row_reduction.py --interval 0.75 0.754 --slabs 8 --jobs 3
+python -B NeuralNetworkResearch/MAIS-O4/verify_second_cap_row_reduction.py --interval 0.754 0.76 --slabs 12 --balance-slack 1/10000 --jobs 3
 ```

@@ -13,6 +13,7 @@ const tangentDerivative=around(...fixture.tangentDerivative),constantDerivative=
 const S=sub(one,q),mean=div(q,two),mean2=square(mean);
 const midpointMean2=square(div(qc,two));
 const pairSlack=fixture.pairSlack?around(...fixture.pairSlack):zero;
+const balanceSlack=around(...fixture.balanceSlack);
 assert(tangent[0]>0&&ordinaryConstant[0]>0);
 const scale=(x,c)=>mul(x,point(c));
 const maxAbs=x=>Math.max(Math.abs(x[0]),Math.abs(x[1]));
@@ -99,12 +100,30 @@ function efficiencyHessian(a,b){
     return [aa,bb,ab];
 }
 
+// The first opposite pair contains the minimum length and this row. Normalize
+// by this row's squared length, and bound the minimum using both neighbors.
+function oppositeDeficit(a,b){
+    const a2=square(a), b2=square(b), twiceB2=scale(b2,2);
+    const m=[Math.min(a2[0],twiceB2[0]),Math.min(a2[1],twiceB2[1])];
+    const w=add(one,b2), total=add(add(a2,m),scale(w,2));
+    const first=div(mul(w,square(positive(sub(a2,twiceB2)))),
+        mul(mul(add(m,w),add(a2,w)),total));
+    const halfPair=scale(add(a2,m),.5);
+    const second=div(scale(mul(a2,square(sub(one,b2))),2),
+        mul(mul(add(two,halfPair),add(twiceB2,halfPair)),total));
+    return Math.max(0,add(first,second)[0]);
+}
+
 function reject(box,strongAtom,weakAtom,comparison){
     const [a,b,B]=box;
-    if(comparison.minimumLength&&b[1]<scale(a,minimumOffRatio)[0])return true;
+    if(comparison.minimumRatio&&b[1]<mul(a,comparison.minimumRatio)[0])return true;
     if(add(a,B)[1]<=0||B[0]>=add(one,b)[1])return true;
     // If only part of the box clips, check an extension of the affine set too.
-    const {constant, referenceConstant, activationSlope}=comparison;
+    const {activationSlope}=comparison;
+    const credit=comparison.opposite?mul(tangent,point(oppositeDeficit(a,b)))[0]:0;
+    if(comparison.opposite&&credit>=pairSlack[1])return true;
+    const constant=add(comparison.constant,point(credit));
+    const referenceConstant=add(comparison.referenceConstant,point(credit));
     const T=add(constant,mul(tangent,efficiency(a,b)));
     const support=[0,Math.min(1,positive(add(a,B))[1])];
     const atom=strongAtom&&(support[1]<1)?zero:S;
@@ -148,14 +167,18 @@ function reject(box,strongAtom,weakAtom,comparison){
 }
 
 const cases=[
-    {name:"large ratios",maxA:around(1/10,1/10)[1],constant:ordinaryConstant,
-        referenceConstant:midpointConstant,activationSlope:constantDerivative},
-    {name:"minimum length",minimumLength:true,maxA:around(10/7,10/7)[1],constant:add(mean2,pairSlack),
+    {name:"large ratios",maxA:around(1/10,1/10)[1],constant:add(ordinaryConstant,balanceSlack),
+        referenceConstant:add(midpointConstant,balanceSlack),activationSlope:constantDerivative},
+    {name:"minimum length",minimumRatio:point(minimumOffRatio),maxA:around(10/7,10/7)[1],constant:add(mean2,pairSlack),
         referenceConstant:add(midpointMean2,pairSlack),activationSlope:mean},
 ];
-if(fixture.pairSlack)cases.push({name:"adjacent pair slack",maxA:around(10/7,10/7)[1],
-    constant:sub(ordinaryConstant,pairSlack),referenceConstant:sub(midpointConstant,pairSlack),
-    activationSlope:constantDerivative});
+if(fixture.pairSlack){
+    const slackDomain=fixture.oppositeSlack
+        ? {name:"opposite row with efficiency deficit",opposite:true,maxA:3}
+        : {name:"adjacent pair slack",maxA:around(10/7,10/7)[1]};
+    cases.push({...slackDomain,constant:sub(ordinaryConstant,pairSlack),
+        referenceConstant:sub(midpointConstant,pairSlack),activationSlope:constantDerivative});
+}
 for(const comparison of cases){
     const {name,maxA}=comparison;
     assert(comparison.constant[0]>0);
