@@ -38,3 +38,5 @@ The [O44(1) quantitative formalization](COHERENCE.md) verifies the planar
 frame estimates and pair integral in a third module.
 
 [O48 part (2)](ALIGNMENT.md) has an end-to-end Lean theorem for the literal non-strict local minima at width one. The stronger full-rank classical examples use a different network.
+
+[O48 part (1)](ALIGNMENT-FRONTIER.md) proves the exact baseline and zero positive-width impurity threshold on the full sparse-uniform product law, using the [two-coordinate tilted projector](TILTED-PAIR.md).
