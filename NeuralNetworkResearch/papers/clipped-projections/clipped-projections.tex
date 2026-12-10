@@ -4,7 +4,7 @@
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \hypersetup{pdftitle={Clipped projections in bottleneck ReLU reconstruction},
-pdfauthor={Research draft prepared for Minrui Xu},pdfsubject={AI-assisted candidate manuscript}}
+pdfauthor={Minrui Xu},pdfsubject={Research draft with AI assistance}}
 \allowdisplaybreaks[2]
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -16,8 +16,8 @@ pdfauthor={Research draft prepared for Minrui Xu},pdfsubject={AI-assisted candid
 \newcommand{\clip}[1]{[#1]_+}
 
 \title{\bfseries Clipped projections in bottleneck ReLU reconstruction}
-\author{Research draft prepared for Minrui Xu}
-\date{10 December 2026}
+\author{Minrui Xu\\{\small\href{https://orcid.org/0009-0004-9123-7093}{ORCID 0009-0004-9123-7093}}}
+\date{Research draft, 10 December 2026}
 
 \begin{document}
 \maketitle
@@ -273,8 +273,8 @@ The exact untied right limits and the existence of a jump for \(k=1\) with \(S\l
 \paragraph{Reproducibility.}
 The manuscript builds from this single \LaTeX{} source with Tectonic. The repository's SymPy scripts replay the projection, scaling, moment polynomials, and root certificate. The Lean module \texttt{MAISAlignmentFrontier} (with \texttt{MAISTiltedPair}) verifies O48(1) for the population loss under the original product law, including the aligned lower bound and attaining network, the construction at any positive budget, and the zero threshold. It also checks the agenda's empty-set convention at zero width. The module \texttt{MAISAlignment} verifies O48(2) with two literal witnesses at \((m,k,S)=(2,1,1/2)\). Their encoder rows are \((1,0)\) and \((1,1)\), and both hidden biases are \(-3\). The predictor is constantly \((1/4,1/4)\) at each witness and the common loss is \(5/24\). In both neighborhoods the hidden unit stays inactive on the whole square. The right-discontinuity theorem and stronger full-rank local minima use the manuscript proofs. The module \texttt{MAISClipping} checks the two-feature clipping and scaling estimates and the explicit anchor and tied block-loss witnesses. The manuscript supplies the remaining O49 arguments. See the accompanying reading guide and \texttt{Formal/README.md} for build instructions and theorem names.
 
-\paragraph{Contributions and disclosure.}
-The originating problem statements are credited to their cited sources. OpenAI Codex model agents contributed to the derivations, source checks, symbolic replay, Lean formalization, and writing. The draft was prepared for Minrui Xu, the intended deposit creator. Individual human authorship, contribution, and mathematical review remain to be confirmed. Priority for the extensions remains unestablished.
+\paragraph{AI assistance.}
+Minrui Xu chose the research objectives and specified the scope of the comparisons and verification. OpenAI Codex agents developed the mathematical constructions and proofs, drafted the text, and implemented the Lean formalization and exact checks. Separate Codex agents independently checked the arguments. The named author is responsible for the manuscript. Human proof review has not been recorded. The cited sources credit the original problems and prior constructions.
 
 \begin{thebibliography}{9}
 \bibitem{a4} Math for AI Safety. \emph{MAIS-A4}, pinned revision \texttt{8f6a4a6}. \href{https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/agendas/A4/MAIS-A4.tex}{Agenda source}.

@@ -56,4 +56,4 @@ Lean 构建入口见 [Formal/README.md](../../Formal/README.md)。
 - 原题见 [MAIS O48](https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/open-problems/MAIS-O48.md) 与 [MAIS O49](https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/open-problems/MAIS-O49.md)。
 - 先行裁剪投影见 [ChengXinbu，MAIS #37，第 2.2 节](https://github.com/Math-for-AI-Safety/MAIS/issues/37)。零偏置的二维损失见 [McGrath 附评](https://transformer-circuits.pub/2022/toy_model/index.html#comment-deepmind)。其他架构的相关理论见 [Jermyn 等](https://arxiv.org/abs/2211.09169)与 [Mencattini 等](https://arxiv.org/abs/2605.14694v2)。
 
-OpenAI Codex 模型参与推导、复核、形式化和撰写。本研究草稿为拟登记人徐敏睿（Minrui Xu）准备。个人作者身份、实际贡献及人类数学复核仍待确认，各项延伸结论的优先权仍待查证。
+徐敏睿（Minrui Xu）选定研究目标并明确比较与验证范围。OpenAI Codex 智能体提出数学构造、推导证明、撰写稿件，并实现 Lean 形式化与精确校验。另有 Codex 智能体独立复核论证。目前尚无人工审查证明的记录。[作者 ORCID](https://orcid.org/0009-0004-9123-7093)

@@ -48,6 +48,6 @@ Bach's variation-norm framework supplies the general dual viewpoint for positive
 - [He et al., version 3 (2026)](https://arxiv.org/abs/2606.02993v3)
 - [Davis et al., stratifiable chain rule](https://arxiv.org/abs/1804.07795)
 
-## Authorship and evidence
+## AI assistance and evidence
 
-OpenAI Codex model agents contributed to the derivations, finite replay, Lean formalization, and writing from AI-assisted Open Math Lab research notes. Separate AI readings are recorded in the [A5 audit](../../A5-AUDIT.md) and [AI referee report](../../AUDIT-REFEREE.md). This draft was prepared for Minrui Xu, the intended deposit creator. Individual human authorship, contribution, and mathematical review remain to be confirmed. External peer review and priority remain unestablished.
+Minrui Xu chose the research objectives, specified the scope of verification, and asked for distinct selected circuits that solve the task. OpenAI Codex agents developed the constructions and proofs, drafted the manuscript, and implemented the Lean formalization and exact checks. Separate Codex agents independently checked the arguments. Human proof review has not been recorded. [Author ORCID](https://orcid.org/0009-0004-9123-7093) · [A5 audit](../../A5-AUDIT.md) · [AI referee report](../../AUDIT-REFEREE.md) · [O57 proof audit](../../MAIS-O57/TASK-SELECTION-REVIEW.md)
