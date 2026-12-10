@@ -16,22 +16,26 @@ open MAIS.RealSignature
 
 namespace MAIS.SymmetricElimination
 
-private def indices (n : ℕ) : List (Fin n × Fin n) :=
+/-- The ordered entry search used when every diagonal entry vanishes. -/
+def indices (n : ℕ) : List (Fin n × Fin n) :=
   (List.finRange n).flatMap fun i => (List.finRange n).map (i, ·)
 
 private theorem mem_indices {n : ℕ} (i j : Fin n) : (i, j) ∈ indices n := by
   apply List.mem_flatMap.mpr
   exact ⟨i, List.mem_finRange _, List.mem_map.mpr ⟨j, List.mem_finRange _, rfl⟩⟩
 
-private def movePivot {K : Type*} {n : ℕ} (A : Matrix (Fin (n + 1)) (Fin (n + 1)) K)
+/-- Move the chosen pivot index to the head of both dimensions. -/
+def movePivot {K : Type*} {n : ℕ} (A : Matrix (Fin (n + 1)) (Fin (n + 1)) K)
     (i : Fin (n + 1)) : Matrix (Fin (n + 1)) (Fin (n + 1)) K :=
   A.submatrix (Equiv.swap 0 i) (Equiv.swap 0 i)
 
-private def addCoordinate {K : Type*} [CommRing K] {n : ℕ} (A : Matrix (Fin n) (Fin n) K)
+/-- Add basis vector `j` to basis vector `i` in a quadratic form. -/
+def addCoordinate {K : Type*} [CommRing K] {n : ℕ} (A : Matrix (Fin n) (Fin n) K)
     (i j : Fin n) : Matrix (Fin n) (Fin n) K :=
   (transvection j i 1).transpose * A * transvection j i 1
 
-private def pivotMatrix {K : Type*} [CommRing K] [DecidableEq K] {n : ℕ}
+/-- Select the next pivot by a fixed search order and move it to the head. -/
+def pivotMatrix {K : Type*} [CommRing K] [DecidableEq K] {n : ℕ}
     (A : Matrix (Fin (n + 1)) (Fin (n + 1)) K) :
     Option (Matrix (Fin (n + 1)) (Fin (n + 1)) K) :=
   match (List.finRange (n + 1)).find? (fun i => decide (A i i ≠ 0)) with
@@ -40,7 +44,7 @@ private def pivotMatrix {K : Type*} [CommRing K] [DecidableEq K] {n : ℕ}
       fun (i, j) => movePivot (addCoordinate A i j) i
 
 /-- The remaining matrix after eliminating a nonzero first diagonal entry. -/
-def schurComplement {K : Type*} [Field K] {n : ℕ}
+def schurComplement {K : Type*} [Sub K] [Mul K] [Div K] {n : ℕ}
     (A : Matrix (Fin (n + 1)) (Fin (n + 1)) K) : Matrix (Fin n) (Fin n) K :=
   fun i j => A i.succ j.succ - A i.succ 0 * A 0 j.succ / A 0 0
 
@@ -160,6 +164,24 @@ private theorem transpose_transvection_reversed {K ι : Type*} [CommRing K] [Dec
     (i j : ι) (a : K) :
     (transvection i j a).transpose = transvection j i a := by
   simp [transvection, transpose_single]
+
+theorem addCoordinate_apply {K : Type*} [CommRing K] {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) K) (i j k l : Fin n) :
+    addCoordinate A i j k l = A k l + (if k = i then A j l else 0) +
+      (if l = i then A k j else 0) + (if k = i ∧ l = i then A j j else 0) := by
+  unfold addCoordinate
+  rw [transpose_transvection_reversed]
+  by_cases hk : k = i <;> by_cases hl : l = i
+  · subst k
+    subst l
+    simp only [mul_transvection_apply_same, transvection_mul_apply_same, one_mul,
+      if_true, and_self]
+    abel
+  · subst k
+    simp [mul_transvection_apply_of_ne _ _ _ _ hl, hl]
+  · subst l
+    simp [transvection_mul_apply_of_ne _ _ _ _ hk, hk]
+  · simp [mul_transvection_apply_of_ne _ _ _ _ hl, transvection_mul_apply_of_ne _ _ _ _ hk, hk, hl]
 
 private theorem movePivot_symm {n : ℕ} {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     (hA : A.IsSymm) (i : Fin (n + 1)) : (movePivot A i).IsSymm :=

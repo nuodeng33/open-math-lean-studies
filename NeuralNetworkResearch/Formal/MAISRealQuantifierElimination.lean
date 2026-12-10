@@ -1,0 +1,165 @@
+import MAISParametricElimination
+import Mathlib.Algebra.MvPolynomial.Equiv
+
+/-!
+# Real quantifier elimination
+
+Each existential step eliminates the distinguished `none` coordinate.
+The resulting tree of polynomial signs can be used as the input to the
+next elimination. Universal quantification follows by negation.
+-/
+
+open SignType
+open MAIS.PolynomialBranches MAIS.ParametricPolynomials MAIS.ParametricElimination MAIS.PolynomialSigns
+open scoped Polynomial
+
+namespace MAIS.RealQuantifierElimination
+
+noncomputable section
+
+private def tests {ι : Type*} : SignTree ι Bool → List (MvPolynomial ι ℚ)
+  | .leaf _ => []
+  | .test p next => p :: (tests (next (-1)) ++ tests (next 0) ++ tests (next 1))
+
+private theorem mem_tests_branch {ι : Type*} (p : MvPolynomial ι ℚ) (next : SignType → SignTree ι Bool)
+    (s : SignType) {q : MvPolynomial ι ℚ}
+    (h : q ∈ tests (next s)) : q ∈ tests (.test p next) := by
+  simp only [tests, List.mem_cons, List.mem_append]
+  cases s with
+  | neg => exact Or.inr (Or.inl (Or.inl h))
+  | zero => exact Or.inr (Or.inl (Or.inr h))
+  | pos => exact Or.inr (Or.inr h)
+
+private def runWithSigns {ι : Type*} (s : MvPolynomial ι ℚ → SignType) : SignTree ι Bool → Bool
+  | .leaf b => b
+  | .test p next => runWithSigns s (next (s p))
+
+private theorem runWithSigns_agrees {ι : Type*} (t : SignTree ι Bool)
+    (s : MvPolynomial ι ℚ → SignType) (x : ι → ℝ)
+    (hs : ∀ p ∈ tests t, s p = sign (MvPolynomial.aeval x p)) :
+    runWithSigns s t = t.run x := by
+  induction t with
+  | leaf => rfl
+  | test p next ih =>
+    have hp : s p = sign (MvPolynomial.aeval x p) := hs p (by simp [tests])
+    rw [runWithSigns, SignTree.run_test, hp]
+    exact ih _ (fun q hq => hs q (mem_tests_branch p next _ hq))
+
+private def indexedSigns {ι : Type*} (l : List (MvPolynomial ι ℚ))
+    (s : Fin l.length → SignType) (p : MvPolynomial ι ℚ) : SignType := by
+  classical
+  exact if h : p ∈ l then s ⟨l.idxOf p, List.idxOf_lt_length_iff.mpr h⟩ else 0
+
+private theorem indexedSigns_agrees {ι : Type*} (l : List (MvPolynomial ι ℚ))
+    (s : MvPolynomial ι ℚ → SignType) (p : MvPolynomial ι ℚ) (h : p ∈ l) :
+    indexedSigns l (fun i => s (l.get i)) p = s p := by
+  classical
+  simp only [indexedSigns, dif_pos h, List.idxOf_get]
+
+private def splitPolynomial {ι : Type*} (p : MvPolynomial (Option ι) ℚ) : Coefficients ι :=
+  let q := MvPolynomial.optionEquivLeft ℚ ι p
+  List.ofFn fun i : Fin (q.natDegree + 1) => Expr.polynomial (q.coeff i.val)
+
+private theorem specialize_splitPolynomial {ι : Type*} (x : ι → ℝ)
+    (p : MvPolynomial (Option ι) ℚ) :
+    specialize x (splitPolynomial p) =
+      (MvPolynomial.optionEquivLeft ℚ ι p).map (MvPolynomial.aeval x).toRingHom := by
+  let q := MvPolynomial.optionEquivLeft ℚ ι p
+  ext k
+  rw [coeff_specialize, Polynomial.coeff_map]
+  change Expr.eval x ((List.ofFn (fun i : Fin (q.natDegree + 1) =>
+    Expr.polynomial (q.coeff i.val)))[k]?.getD 0) = _
+  rw [List.getElem?_ofFn]
+  split_ifs with hk
+  · rfl
+  · have hz : q.coeff k = 0 := Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)
+    change Expr.eval x 0 = MvPolynomial.aeval x (q.coeff k)
+    rw [hz, map_zero, Expr.eval_zero]
+
+private theorem eval_splitPolynomial {ι : Type*} (x : ι → ℝ) (t : ℝ)
+    (p : MvPolynomial (Option ι) ℚ) :
+    (specialize x (splitPolynomial p)).eval t =
+      MvPolynomial.aeval (fun i => Option.elim i t x) p := by
+  rw [specialize_splitPolynomial]
+  let f : MvPolynomial (Option ι) ℚ →+* ℝ := (Polynomial.evalRingHom t).comp
+    ((Polynomial.mapRingHom (MvPolynomial.aeval x : MvPolynomial ι ℚ →ₐ[ℚ] ℝ).toRingHom).comp
+      (MvPolynomial.optionEquivLeft ℚ ι).toRingEquiv.toRingHom)
+  let g : MvPolynomial (Option ι) ℚ →+* ℝ :=
+    (MvPolynomial.aeval (fun i => Option.elim i t x)).toRingHom
+  change f p = g p
+  have hs : f = g := by
+    apply MvPolynomial.ringHom_ext
+    · intro r
+      simp [f, g, MvPolynomial.optionEquivLeft_C]
+    · intro i
+      cases i <;> simp [f, g, MvPolynomial.optionEquivLeft_X_none, MvPolynomial.optionEquivLeft_X_some]
+  rw [hs]
+
+/-- Project the accepted set along one real coordinate. -/
+def project {ι : Type*} (t : SignTree (Option ι) Bool) : SignTree ι Bool :=
+  compileExists (fun i : Fin (tests t).length => splitPolynomial ((tests t).get i))
+    (fun s => runWithSigns (indexedSigns (tests t) s) t)
+
+theorem project_correct {ι : Type*} (t : SignTree (Option ι) Bool) (x : ι → ℝ) :
+    (project t).run x = true ↔ ∃ y : ℝ, t.run (fun i => Option.elim i y x) = true := by
+  unfold project
+  rw [compileExists_correct]
+  apply exists_congr
+  intro y
+  let s := fun p : MvPolynomial (Option ι) ℚ => sign (MvPolynomial.aeval (fun i => Option.elim i y x) p)
+  have hs : signs (fun i : Fin (tests t).length => specialize x (splitPolynomial ((tests t).get i))) y =
+      fun i => s ((tests t).get i) := by
+    funext i
+    exact congrArg sign (eval_splitPolynomial x y ((tests t).get i))
+  rw [hs, runWithSigns_agrees t _ (fun i => Option.elim i y x)
+    (fun p hp => indexedSigns_agrees (tests t) s p hp)]
+
+/-- Formulas of ordered rings with rational coefficients. The parameters
+are indexed by `ι`; a bound variable extends this type with `none`. -/
+inductive Formula : Type u → Type (u + 1)
+  | constant {ι : Type u} (b : Bool) : Formula ι
+  | atom {ι : Type u} (p : MvPolynomial ι ℚ) (s : SignType) : Formula ι
+  | not {ι : Type u} (body : Formula ι) : Formula ι
+  | and {ι : Type u} (left right : Formula ι) : Formula ι
+  | exists_ {ι : Type u} (body : Formula (Option ι)) : Formula ι
+
+namespace Formula
+
+def Holds {ι : Type u} : Formula ι → (ι → ℝ) → Prop
+  | .constant b, _ => b = true
+  | .atom p s, x => sign (MvPolynomial.aeval x p) = s
+  | .not f, x => ¬f.Holds x
+  | .and p q, x => p.Holds x ∧ q.Holds x
+  | .exists_ f, x => ∃ y : ℝ, f.Holds (fun i => Option.elim i y x)
+
+def forall_ {ι : Type u} (body : Formula (Option ι)) : Formula ι := .not (.exists_ (.not body))
+
+/-- Compile a real formula into a quantifier-free tree of polynomial signs. -/
+def eliminate {ι : Type u} : Formula ι → SignTree ι Bool
+  | .constant b => .leaf b
+  | .atom p s => .test p fun actual => .leaf (actual == s)
+  | .not f => f.eliminate.bind fun v => .leaf (!v)
+  | .and f g => f.eliminate.bind fun v => g.eliminate.bind fun w => .leaf (v && w)
+  | .exists_ f => project f.eliminate
+
+/-- A finite polynomial-sign tree is equivalent to the original formula
+at every real assignment of the free parameters. -/
+theorem eliminate_correct {ι : Type u} (f : Formula ι) (x : ι → ℝ) :
+    f.eliminate.run x = true ↔ f.Holds x := by
+  induction f with
+  | constant => rfl
+  | atom p s => simp [eliminate, Holds]
+  | not f ih => simp [eliminate, Holds, ← ih]
+  | and f g ihf ihg => simp [eliminate, Holds, ihf, ihg]
+  | exists_ f ih =>
+    rw [eliminate, project_correct]
+    exact exists_congr fun y => ih _
+
+end Formula
+
+end
+
+#print axioms MAIS.RealQuantifierElimination.project_correct
+#print axioms MAIS.RealQuantifierElimination.Formula.eliminate_correct
+
+end MAIS.RealQuantifierElimination
