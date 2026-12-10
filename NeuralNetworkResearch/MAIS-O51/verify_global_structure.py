@@ -4,24 +4,25 @@ from fractions import Fraction as F
 from itertools import product
 
 
-def moments(a, g, z, q):
-    """Squared output and target-output moment from truncated corner powers."""
+def moment_numerators(a, g, z, q, power):
+    """Return 12*a*g*T and 24*a*a*g*U from a corner-power function."""
     s = 1 - q
-
-    def power(x, n):
-        return max(x, 0) ** n
-
     own = power(z + a, 3) - power(z, 3)
     cross = power(z + g, 3) - power(z, 3)
     square = (power(z + a + g, 4) - power(z + a, 4)
               - power(z + g, 4) + power(z, 4))
-    second = (s * s * power(z, 2) + s * q * (own / a + cross / g) / 3
-              + q * q * square / (12 * a * g))
-    own_derivative = (3 * a * power(z + a, 2) - own) / (3 * a * a)
+    second = (12 * a * g * s * s * power(z, 2)
+              + 4 * s * q * (g * own + a * cross) + q * q * square)
     top_edge = power(z + a + g, 3) - power(z + a, 3)
-    square_derivative = (4 * a * top_edge - square) / (12 * a * a * g)
-    first = (s * q * own_derivative + q * q * square_derivative) / 2
+    first = (4 * s * q * g * (3 * a * power(z + a, 2) - own)
+             + q * q * (4 * a * top_edge - square))
     return second, first
+
+
+def moments(a, g, z, q):
+    """Squared output and target-output moment from truncated corner powers."""
+    second, first = moment_numerators(a, g, z, q, lambda x, n: max(x, 0) ** n)
+    return second / (12 * a * g), first / (24 * a * a * g)
 
 
 def polygon_moments(a, g, z, q):

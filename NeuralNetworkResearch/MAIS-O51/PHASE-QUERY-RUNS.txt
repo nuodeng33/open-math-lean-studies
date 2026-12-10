@@ -1,0 +1,157 @@
+Python 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]
+Z3 4.15.4
+Package z3-solver==4.15.4.0
+
+$ python -B verify_global_structure.py
+150 chamber moment comparisons, 5 sparse gaps, both finite witnesses and the dense clipping gain passed.
+Elapsed 0.073s
+
+$ python -B verify_phase_query.py
+328 exact face checks, rational strict and equality witnesses, variance UNSAT, and analytic cutoff boundaries passed.
+Elapsed 1.332s
+
+$ python -B query_phase.py classify 2/3 9/10 1/100 --force-solver
+{
+  "importance": "2/3",
+  "sparsity": "9/10",
+  "pure_energy": "37/1800",
+  "penalty": "1/100",
+  "method": "qfnra-nlsat",
+  "solver_version": "4.15.4",
+  "strict": "sat",
+  "strict_checks": {
+    "sat": 1,
+    "unsat": 0,
+    "unknown": 0,
+    "unchecked": 31
+  },
+  "phase": "mixed-beats-pure",
+  "witness": {
+    "t": "1/2",
+    "h": "0",
+    "k": "0",
+    "scale": "2145/2179",
+    "energy": "94871/5020416",
+    "gap_below_pure": "23129/13945600"
+  }
+}
+Elapsed 0.147s
+
+$ python -B query_phase.py classify 2/3 9/10 1011/50000
+{
+  "importance": "2/3",
+  "sparsity": "9/10",
+  "pure_energy": "37/1800",
+  "penalty": "1011/50000",
+  "method": "qfnra-nlsat variance relaxation",
+  "solver_version": "4.15.4",
+  "variance_check": "unsat",
+  "phase": "pure-only"
+}
+Elapsed 0.118s
+
+$ python -B query_phase.py classify 2/3 9/10 809/50000 --witness 7/20,1/250,27/200
+{
+  "importance": "2/3",
+  "sparsity": "9/10",
+  "pure_energy": "37/1800",
+  "penalty": "809/50000",
+  "phase": "mixed-beats-pure",
+  "method": "rational trial",
+  "witness": {
+    "t": "7/20",
+    "h": "1/250",
+    "k": "27/200",
+    "scale": "46148767005984/48290609596907",
+    "energy": "1221322241807512262215031/59420086027444160156250000",
+    "gap_below_pure": "10070849500731715691/6602231780827128906250000"
+  }
+}
+Elapsed 0.060s
+
+$ python -B query_phase.py bounds 2/3 9/10 --witness 7/20,1/250,27/200
+{
+  "importance": "2/3",
+  "sparsity": "9/10",
+  "pure_energy": "37/1800",
+  "threshold_lower": "23910806591688231715691/1477177734375000000000000",
+  "threshold_upper": "583/28800",
+  "lower_endpoint_trial": {
+    "t": "7/20",
+    "h": "1/250",
+    "k": "27/200",
+    "scale": "459375000000/480716322979",
+    "energy": "37/1800",
+    "gap_below_pure": "0"
+  }
+}
+Elapsed 0.058s
+
+$ python -B query_phase.py classify 1/2 1/2 17/384
+{
+  "importance": "1/2",
+  "sparsity": "1/2",
+  "pure_energy": "5/96",
+  "penalty": "17/384",
+  "phase": "pure-only",
+  "method": "variance/nuisance bound",
+  "pure_upper": "17/384"
+}
+Elapsed 0.048s
+
+$ python -B query_phase.py classify 1 1/2 5/48
+{
+  "importance": "1",
+  "sparsity": "1/2",
+  "pure_energy": "5/48",
+  "penalty": "5/48",
+  "phase": "pure-only",
+  "method": "variance/nuisance bound",
+  "pure_upper": "5/48"
+}
+Elapsed 0.048s
+
+$ python -B query_phase.py classify 1/100 1/2 1/100000
+{
+  "importance": "1/100",
+  "sparsity": "1/2",
+  "pure_energy": "1/960",
+  "penalty": "1/100000",
+  "phase": "pure-only",
+  "method": "variance/nuisance bound",
+  "pure_upper": "0"
+}
+Elapsed 0.049s
+
+$ python -B query_phase.py classify 2/3 9/10 19/1000 --timeout-ms 2000 --face-ms 200
+{
+  "importance": "2/3",
+  "sparsity": "9/10",
+  "pure_energy": "37/1800",
+  "penalty": "19/1000",
+  "method": "qfnra-nlsat",
+  "solver_version": "4.15.4",
+  "variance_check": "sat",
+  "strict": "unknown",
+  "strict_checks": {
+    "sat": 0,
+    "unsat": 0,
+    "unknown": 10,
+    "unchecked": 22,
+    "reasons": [
+      "timeout",
+      "total time budget expired"
+    ]
+  },
+  "phase": "unknown"
+}
+Elapsed 2.107s
+
+$ python -B query_phase.py classify 2/3 9/10 1/100 --smt2 strict
+Parsed SMT-LIB, pinned rational witness, SAT
+
+$ python -B query_phase.py classify 2/3 9/10 1/100 --smt2 tie
+Parsed SMT-LIB for the equality query
+
+$ python -B query_phase.py classify 2/3 9/10 1011/50000 --smt2 variance
+Parsed SMT-LIB, UNSAT on replay

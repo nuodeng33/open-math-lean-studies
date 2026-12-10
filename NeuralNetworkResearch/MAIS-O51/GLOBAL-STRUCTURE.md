@@ -4,6 +4,8 @@ Let \(q=1-S\), \(0<S<1\), \(I,\lambda>0\). Each coordinate has law \(S\delta_0+q
 
 **Results.** Every mixed global minimizer has opposite signs. When \(I\ne1\), every mixed global minimizer has unequal magnitudes for every \(0<S<1,\lambda>0\). Mixed storage wins at the finite point \((I,S,\lambda)=(1/4,99/100,1/2400)\). At \((1,1/10000,1/32768)\) every optimizer also stores both features with unequal magnitudes despite their equal importances, so exchanging labels gives distinct optimal geometries. Thus the literal three-geometry partition in [O51](https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/open-problems/MAIS-O51.md) omits a phase. Section 2 proves first-order mixed-to-pure transitions on explicit sparse and dense parameter ranges. Sections 3–4 give a finite polynomial-root criterion for the corrected geometry, optimal loss, pure threshold and ties. This is an algorithmic description of the surface. Its determinant lists can be large, and a simplified formula for the controlling root across the \((I,S)\) plane is still missing.
 
+For fixed rational parameters, the [exact phase query tool](PHASE-QUERY.md) implements the polynomial sign tests with Z3 and adds variance bounds and independently checked rational trials. Its [recorded queries](PHASE-QUERY-RUNS.txt) include exact mixed and pure decisions and a proved threshold bracket.
+
 ## 1. Sign theorem
 
 Fix an own Gram entry \(a>0\) and a nuisance magnitude \(c>0\). Integrating out the target coordinate gives
