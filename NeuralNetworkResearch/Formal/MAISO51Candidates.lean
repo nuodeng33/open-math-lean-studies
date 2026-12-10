@@ -506,7 +506,7 @@ private def cornerRank (firstOrder : Bool) (i : Fin 4) : Fin 4 :=
   | 2 => 3
   | _ => if firstOrder then 1 else 2
 
-private def cornerLevel (a g b : ℝ) (i : Fin 4) : ℝ :=
+private def cornerLevel {R : Type*} [CommRing R] (a g b : R) (i : Fin 4) : R :=
   match i.val with
   | 0 => b
   | 1 => a + b
@@ -517,7 +517,8 @@ private theorem cornerLevel_eq_from_rank (firstOrder : Bool) (a g b : ℝ) (i : 
     cornerLevel a g b i = b + cornerOffset firstOrder a g (cornerRank firstOrder i) := by
   cases firstOrder <;> fin_cases i <;> simp [cornerRank, cornerLevel, cornerOffset] <;> ring
 
-private def maskedPower (firstOrder : Bool) (j : Fin 4) (a g b : ℝ) (n : ℕ) (i : Fin 4) : ℝ :=
+private def maskedPower {R : Type*} [CommRing R]
+    (firstOrder : Bool) (j : Fin 4) (a g b : R) (n : ℕ) (i : Fin 4) : R :=
   if cornerRank firstOrder i ≤ j then (cornerLevel a g b i) ^ n else 0
 
 private theorem maskedPower_eq {firstOrder : Bool} {a g b : ℝ} {j : Fin 4}
@@ -536,15 +537,15 @@ private theorem maskedPower_eq {firstOrder : Bool} {a g b : ℝ} {j : Fin 4}
       exact hn' _ (lt_of_not_ge hi)
     simp [maskedPower, hi, relu, max_eq_left hlevel, zero_pow hn.ne']
 
-private def maskedPredictionNumerator (S : ℝ) (firstOrder : Bool) (j : Fin 4)
-    (a g b : ℝ) : ℝ :=
+private def maskedPredictionNumerator {R : Type*} [CommRing R]
+    (S : R) (firstOrder : Bool) (j : Fin 4) (a g b : R) : R :=
   let p := maskedPower firstOrder j a g b
   12 * a * g * S ^ 2 * p 2 0 +
     4 * S * (1 - S) * (g * (p 3 1 - p 3 0) + a * (p 3 2 - p 3 0)) +
     (1 - S) ^ 2 * (p 4 3 - p 4 1 - p 4 2 + p 4 0)
 
-private def maskedPredictionNumeratorDerivative (S : ℝ) (firstOrder : Bool) (j : Fin 4)
-    (a g b : ℝ) : ℝ :=
+private def maskedPredictionNumeratorDerivative {R : Type*} [CommRing R]
+    (S : R) (firstOrder : Bool) (j : Fin 4) (a g b : R) : R :=
   let p := maskedPower firstOrder j a g b
   12 * g * S ^ 2 * p 2 0 +
     4 * S * (1 - S) * (3 * g * p 2 1 + (p 3 2 - p 3 0)) +
@@ -564,16 +565,43 @@ private theorem maskedRowNumerators_eq (S : ℝ) {firstOrder : Bool} {a g b : �
     cornerLevel, predictionNumerator, predictionNumeratorDerivative]
 
 /-- The polynomial P of the chamber, with fixed corner masks. -/
-def paperChamberP (S I : ℝ) (large : Bool) (j l : Fin 4) (x : MixedChart) : ℝ :=
+def paperChamberP {R : Type*} [CommRing R] (S I : R) (large : Bool)
+    (j l : Fin 4) (x : R × R × R) : R :=
   -(maskedPredictionNumeratorDerivative S (!large) j 1 (-x.1) x.2.1 -
     maskedPredictionNumerator S (!large) j 1 (-x.1) x.2.1 +
     I * (x.1 * maskedPredictionNumeratorDerivative S large l x.1 (-1) x.2.2 -
       maskedPredictionNumerator S large l x.1 (-1) x.2.2))
 
 /-- The polynomial Q of the chamber, with fixed corner masks. -/
-def paperChamberQ (S I : ℝ) (large : Bool) (j l : Fin 4) (x : MixedChart) : ℝ :=
+def paperChamberQ {R : Type*} [CommRing R] (S I : R) (large : Bool)
+    (j l : Fin 4) (x : R × R × R) : R :=
   -2 * (maskedPredictionNumerator S (!large) j 1 (-x.1) x.2.1 +
     I * x.1 ^ 2 * maskedPredictionNumerator S large l x.1 (-1) x.2.2)
+
+private theorem map_maskedPower {R T : Type*} [CommRing R] [CommRing T] (f : R →+* T)
+    (large : Bool) (j : Fin 4) (a g b : R) (n : ℕ) (i : Fin 4) :
+    f (maskedPower large j a g b n i) =
+      maskedPower large j (f a) (f g) (f b) n i := by
+  by_cases hi : cornerRank large i ≤ j
+  · simp only [maskedPower, if_pos hi, map_pow]
+    fin_cases i <;> simp [cornerLevel]
+  · simp [maskedPower, hi]
+
+/-- The fixed corner masks give the identical P formula under evaluation
+of a polynomial ring or any other ring homomorphism. -/
+theorem map_paperChamberP {R T : Type*} [CommRing R] [CommRing T] (f : R →+* T)
+    (S I : R) (large : Bool) (j l : Fin 4) (x : R × R × R) :
+    f (paperChamberP S I large j l x) =
+      paperChamberP (f S) (f I) large j l (f x.1, f x.2.1, f x.2.2) := by
+  simp [paperChamberP, maskedPredictionNumeratorDerivative, maskedPredictionNumerator,
+    map_maskedPower, map_ofNat]
+
+/-- The Q formula is preserved by the same coefficient and coordinate map. -/
+theorem map_paperChamberQ {R T : Type*} [CommRing R] [CommRing T] (f : R →+* T)
+    (S I : R) (large : Bool) (j l : Fin 4) (x : R × R × R) :
+    f (paperChamberQ S I large j l x) =
+      paperChamberQ (f S) (f I) large j l (f x.1, f x.2.1, f x.2.2) := by
+  simp [paperChamberQ, maskedPredictionNumerator, map_maskedPower, map_ofNat]
 
 /-- The polynomial P and Q of each chamber agree with the unified moment
 formulas on the entire weakly guarded chamber. -/

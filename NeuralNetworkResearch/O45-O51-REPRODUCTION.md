@@ -32,7 +32,8 @@ Read [the paper](MAIS-O51/MAIS-O51.pdf) or its [Markdown source](MAIS-O51/SOLUTI
 - [MAISO51Phase](Formal/MAISO51Phase.lean) locates every mixed optimizer in a guarded stationary system and proves both implications between the cutoff equations and mixed ties. [MAISO51Attainment](Formal/MAISO51Attainment.lean) proves the clipped conditional variance bound, continuity, a uniform compact bound near the pure baseline, and attainment for all nonnegative penalties when \(I>0\) and \(0\le S<1\).
 - In [MAISO51Threshold](Formal/MAISO51Threshold.lean), `phase_value_attained` combines attainment with the greatest-candidate equality for positive penalties in the interior sparsity range. Lean proves the strict ceiling \(\Lambda<B\) using the active dropped row near a pure tie, the pure/mixed statements on the open sides of the cutoff, `threshold_root_iff_mixed_tie`, and the physical left-secant bound with the maximum interference of threshold minimizers.
 - [MAISO51PureLocal](Formal/MAISO51PureLocal.lean) gives the exact physical retained-row loss near a pure axis and a uniform bound on its cubic clipping correction. It proves strict local minimality above the endpoint and constructs a negative-cross physical perturbation below it.
-- `threshold_isGreatest_with_localEndpoint` proves (15) for the unique admissible root of (12). It discharges the local hypotheses of the generic `threshold_isGreatest` theorem. The finiteness and isolation of the stationary value lists are established in Section 4.1 of the paper.
+- `threshold_isGreatest_with_localEndpoint` proves (15) for the unique admissible root of (12). It discharges the local hypotheses of the generic `threshold_isGreatest` theorem.
+- [MAISStationaryValues](Formal/MAISStationaryValues.lean) proves that the value elimination ideal contains a nonzero polynomial. [MAISO51FiniteValues](Formal/MAISO51FiniteValues.lean) connects that proof to the O51 chamber formulas and checks finiteness of both guarded lists and existence of rational isolating intervals. The executable Gröbner basis and cylindrical algebraic decomposition evaluation procedure is described in the paper, with particular inputs exercised in the solver replay.
 
 From the repository root, with SymPy available:
 
@@ -54,6 +55,8 @@ lake build
 lake env lean --trust=0 MAISO45Integrals.lean
 lake env lean --trust=0 MAISO51PureLocal.lean
 lake env lean --trust=0 MAISO51Threshold.lean
+lake env lean --trust=0 MAISStationaryValues.lean
+lake env lean --trust=0 MAISO51FiniteValues.lean
 lake env lean --trust=0 O5KernelCheckpoint.lean
 ```
 
