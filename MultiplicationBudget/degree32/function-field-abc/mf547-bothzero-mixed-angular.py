@@ -132,5 +132,10 @@ same(degree_j(Gs[15],2).subs(fixed).subs(kl),-20*W*(6*Pp+S0-5*X))
 same(degree_j(Ls[3],2).subs(fixed).subs(kl),40*Bb*Rr*(6*Pp+S0-5*X))
 same(degree_j(Gs[19],2).subs(fixed).subs(kl).subs(Pp,(5*X-S0)/6),
     -2*(5*S0**2+220*S0*X+143*X**2)/3)
+same(degree_j(Gs[17],2).subs({q:0,V:vr0}),3*W*(K+2*Pp-3*X))
+same(degree_j(Gs[18],2).subs({q:0,V:vr0}),3*W*(L+2*Pp+S0+X/3))
+same(degree_j(Gs[15],2).subs({q:0,V:vr0}).subs(kl),-20*W*(6*Pp+S0-5*X))
+same(degree_j(Gs[19],2).subs({q:0,V:vr0}).subs(kl).subs(Pp,(5*X-S0)/6),
+    -2*(5*S0**2+220*S0*X+143*X**2)/3)
 assert factorint(220**2-4*5*143)=={2:2,3:2,5:1,11:1,23:1}
-print('MF25_BOTHZERO_MIXED_ANGULAR_547_OK',flush=True)
+print('MF25_BOTHZERO_W_NO_FEEDBACK_548_OK',flush=True)
