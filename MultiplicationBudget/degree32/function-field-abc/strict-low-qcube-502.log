@@ -1,0 +1,28 @@
+501 curve 12*b**2*r + 12*b**2 - 24*b*r**2 - 8*b*r + 9*r**4 + 6*r**2 - 4*r + 1
+501 minor resultants 10 28 joint 28
+501 minor resultants 9 26 joint 24
+501 minor resultants 9 24 joint 24
+501 minor resultants 9 24 joint 24
+501 strict qcube r projection factors (1/14348907, [(Poly(3*r**2 - 2*r + 1, r, domain='QQ'), 1), (Poly(3*r**2 + 6*r - 7, r, domain='QQ'), 4), (Poly(59049*r**14 + 1806462*r**13 + 298161*r**12 - 1762236*r**11 + 3154545*r**10 - 4662846*r**9 + 920673*r**8 + 4318776*r**7 - 1618029*r**6 - 669726*r**5 - 697893*r**4 + 251332*r**3 + 540115*r**2 - 314850*r + 51091, r, domain='QQ'), 1)])
+502 MF25_STRICT_LOW_GEOMETRIC_Q_DOMINANT_CLOSED
+C3 weight5 exact 6*h*a - 2*h*A - 2*a*U - 2*u + F
+t degrees: [(23, 0), (19, 1), (18, 1), (17, 1), (15, 1)]
+low support sizes [(6, 18), (9, 34), (5, 18), (11, 48), (7, 61), (3, 68), ('prefix', 6)] high [(23, 16), (19, 28), (18, 16), (17, 16), (15, 66)]
+245: the bounded early-even original low rows force r U=8 J0 and the universal odd baseline, including both rank losses.
+259: p-unit d9 lift, even rank locus, and cubic mixed-pivot square class checked.
+260: pure i gives the original intrinsic quadratic 3r^2+6r-7.
+260: q pole, h pinned, remaining low rank is three whenever l is nonzero.
+260: t pole, two high pins, remaining low rank is two whenever a is nonzero.
+260: tied pole, three high pins, original low rows uniquely recover J0.
+261: H18 plus three high residuals forbid any nonzero odd difference at q=0.
+261: low rows recover J0 on both non-pure-i charts, including a=0.
+262: corrected high determinant and intrinsic quadratic exceptions verified.
+262: both resonant q values have rigid profile even at t=0.
+262: the remaining t=0 kernel directions are ruled out after saturation by q.
+385 exact original high baseline coefficients at the strict low-e weights
+385 exact original low prefix and baseline sources via independent monic quotient
+405 exact critical high source adds mixed and frozen parts
+405 exact leading untilted R9 baseline vanishes
+405 critical sources and defects share legitimate homogeneous scaling
+500 low e strict q cube reduced equations [-4*b*i - 6*b*r + 6*b - 3*i*r**2 + 6*i*r - i + 9*r**2 - 8*r + 1, 2*b*i - 6*b - 6*i*r + 4*i - 3*r**2 + 12*r - 5, -4*JH0*b - 3*JH0*r**2 + 6*JH0*r - JH0 - 6*KH0*b*r + 6*KH0*b + 9*KH0*r**2 - 8*KH0*r + KH0 + 3*b/8 + i**2/4 + 3*i*r/4 - 3*i/4 - 9*r/8 + 1/2, -4*JH0*b - 4*JH0*i*r + 6*JH0*i + 6*JH0*r - 4*JH0 - 4*KH0*b*i + 6*KH0*b + 6*KH0*i*r - 4*KH0*i + i**2/4 - 3*i/8, -4*JH0*i - 6*JH0*r + 6*JH0 - 6*KH0*b - 6*KH0*i*r + 6*KH0*i + 18*KH0*r - 8*KH0 + 3*i/8 - 3/8, 2*JH0*i - 6*JH0 - 6*KH0*i - 6*KH0*r + 12*KH0 + 1/8]
+502 strict-low geometric q-dominant system from actual critical mixed coefficients
