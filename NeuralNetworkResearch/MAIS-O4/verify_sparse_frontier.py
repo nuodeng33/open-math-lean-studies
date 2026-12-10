@@ -61,7 +61,58 @@ def check_limiting_switch():
     )
 
 
+def check_fixed_q_endpoint():
+    q, a, b, k, y = sp.symbols("q a b k y")
+    S = 1 - q
+    z = b - k*y
+    affine_risk = (a-1)**2/3 + (a-1)*z + z**2
+    square_risk = (
+        sp.integrate(affine_risk, (y, 0, 1))
+        + sp.integrate((a+1)*z**3/(3*a**2), (y, b/k, 1))
+    )
+    # Analytic chamber 0 < b < k and b-k > -a, with k=-g.
+    row = S**2*b**2 + S*q*b**3/(3*k) + S*q*affine_risk.subs(y, 0) + q**2*square_risk
+    a1, a2, b2, b3 = sp.symbols("a1 a2 b2 b3")
+    length = 1 + a1*q + a2*q**2
+    bias = b2*q**2 + b3*q**3
+    balanced = {a: length, k: length, b: bias}
+    assert sp.limit(sp.diff(row, b, 2).subs(balanced), q, 0) == 2
+    assert sp.limit(sp.diff(row, b, 3).subs(balanced)/q, q, 0) == 2
+    assert sp.limit(-sp.diff(row, k).subs(balanced)/q**2, q, 0) == -sp.Rational(1, 6)
+    centered_third_moment = q/4 - 3*(q/2)*(q/3) + 2*(q/2)**3
+    assert sp.factor(centered_third_moment) == q*(q-1)**2/4
+
+    xi = sp.symbols("xi")
+    C = S*q/3 + q**2/8 + (S*q/2+q**2/3)*xi + q**2*(xi**2/4-xi**3/6+xi**4/24)
+    H = q/3-q**2/4 + 2*(S*q/2+q**2/6)*xi + (S**2+S*q+q**2/2)*xi**2 + q*xi**3/3-q**2*xi**4/12
+    K = 2*sp.diff(C, xi)*H - C*sp.diff(H, xi)
+    assert sp.limit(K/q, q, 0) == -2*xi/3
+    assert sp.factor(K.subs(xi, 0)) == -q**3*(4*q-5)/72
+
+    variance_cubic = 2 * sp.Rational(1, 3) * sp.Rational(3, 4) * sp.Rational(1, 2) / 2
+    third_cubic = 2 * sp.Rational(1, 4) * (-sp.Rational(1, 4)) / 6
+    clipping_cubic = 2*sp.Rational(2, 3)*sp.integrate((-y/2)**3, (y, 0, 1))
+    assert variance_cubic == sp.Rational(1, 8)
+    assert third_cubic == -sp.Rational(1, 48)
+    assert clipping_cubic == -sp.Rational(1, 24)
+    total = variance_cubic + third_cubic + clipping_cubic
+    assert total == sp.Rational(1, 16)
+    assert 2*sp.sqrt(2)*total == sp.sqrt(2)/8
+
+
+def check_near_one_moments():
+    b, h1, h2, x, y = sp.symbols("b h1 h2 x y")
+    for degree in (2, 3):
+        solo = sp.integrate((b-h1*x)**degree, (x, 0, b/h1))
+        joint = sp.integrate(sp.integrate((b-h1*x-h2*y)**degree,
+                                          (y, 0, (b-h1*x)/h2)), (x, 0, b/h1))
+        assert sp.cancel(solo - b**(degree+1)/(h1*(degree+1))) == 0
+        assert sp.cancel(joint - b**(degree+2)/(h1*h2*(degree+1)*(degree+2))) == 0
+
+
 if __name__ == "__main__":
     check_first_cap()
     check_limiting_switch()
-    print("O4: first-cap moments, stationary coefficients, and limiting switch verified exactly.")
+    check_fixed_q_endpoint()
+    check_near_one_moments()
+    print("O4: first-cap moments, limiting switch, fixed-sparsity endpoint coefficients, and near-one moments checked exactly.")
