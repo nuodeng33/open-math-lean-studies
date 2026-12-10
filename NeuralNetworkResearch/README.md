@@ -1,8 +1,15 @@
 # Neural network mathematics
 
+Minrui Xu · [ORCID](https://orcid.org/0009-0004-9123-7093) · [Paper index and citations](papers/README.md) · [Main research overview](../README.md)
+
+Public preprints, submitted candidate solutions, and ongoing proof work are distinguished below. Formal checks are reported at the level of the declarations actually verified; MAIS editorial review is pending.
+
 - [A4 · Clipped projections in bottleneck ReLU reconstruction](#a4--clipped-projections-in-bottleneck-relu-reconstruction)
 - [A5 · Group multiplication, weight decay, and representation selection](#a5--group-multiplication-weight-decay-and-representation-selection)
 - [O5 · Limiting representation-selection law](#o5--limiting-representation-selection-law)
+- [O45 · Antipodal dictionary recovery](#o45--antipodal-dictionary-recovery-and-interference-penalty-transfer)
+- [O51 · Regularized phase diagram](#o51--the-regularized-phase-diagram-of-the-two-feature-relu-model)
+- [O4 · Ongoing frontier research](#o4--interferenceperformance-frontier-ongoing)
 
 
 ## A4 · Clipped projections in bottleneck ReLU reconstruction
@@ -45,3 +52,21 @@ python MAIS-O49/verify_pair.py
 - [Zenodo v1](https://doi.org/10.5281/zenodo.25053990) · [All versions](https://doi.org/10.5281/zenodo.25053989) · [MAIS O5 discussion](https://github.com/Math-for-AI-Safety/MAIS/issues/41#issuecomment-7588666011).
 - [PDF](release/o5-selection-law/o5-selection-law.pdf), [LaTeX source](release/o5-selection-law/o5-selection-law.tex), [reproduction ZIP](release/o5-selection-law/o5-selection-law-reproduction.zip), [SHA-256](release/o5-selection-law/SHA256SUMS), and [中文导读](release/o5-selection-law/READING-GUIDE.zh-CN.md).
 - The classical proof gives existence for both activations at generic thresholds, non-determinism for nontrivial groups at sufficiently small thresholds, and an exact nonabelian finite-cutoff example. The [pinned research snapshot](https://github.com/nuodeng33/open-math-lean-studies/tree/3a4ce09acae2f98884dff7d4fa407751348d39b0/NeuralNetworkResearch/MAIS-O5) includes the independent AI audit and links to the component Lean checks.
+
+## O45 · Antipodal dictionary recovery and interference-penalty transfer
+
+- [Pinned manuscript PDF](https://github.com/nuodeng33/open-math-lean-studies/blob/19f05330e6cc64c0976f92f09a120d40a0387752/NeuralNetworkResearch/MAIS-O45/MAIS-O45.pdf) · [LaTeX](https://github.com/nuodeng33/open-math-lean-studies/blob/19f05330e6cc64c0976f92f09a120d40a0387752/NeuralNetworkResearch/MAIS-O45/MAIS-O45.tex) · [MAIS #62 submission](https://github.com/Math-for-AI-Safety/MAIS/issues/62#issuecomment-7594020159).
+- The candidate solution constructs a full-domain recovery test for each finite dictionary width via adjacent-sector integrals and Hall matching, and gives an explicit overcomplete transfer witness.
+- [Lean source](https://github.com/nuodeng33/open-math-lean-studies/blob/19f05330e6cc64c0976f92f09a120d40a0387752/NeuralNetworkResearch/Formal/MAISO45.lean) · [Reproduction and verification scope](https://github.com/nuodeng33/open-math-lean-studies/blob/19f05330e6cc64c0976f92f09a120d40a0387752/NeuralNetworkResearch/O45-O51-REPRODUCTION.md). Population integration, real elimination and the remaining training arguments are classical; the full connected-cell enumeration is not a completed computational run.
+
+## O51 · The regularized phase diagram of the two-feature ReLU model
+
+- [Pinned manuscript PDF](https://github.com/nuodeng33/open-math-lean-studies/blob/19f05330e6cc64c0976f92f09a120d40a0387752/NeuralNetworkResearch/MAIS-O51/MAIS-O51.pdf) · [LaTeX](https://github.com/nuodeng33/open-math-lean-studies/blob/19f05330e6cc64c0976f92f09a120d40a0387752/NeuralNetworkResearch/MAIS-O51/MAIS-O51.tex) · [MAIS #65 submission](https://github.com/Math-for-AI-Safety/MAIS/issues/65#issuecomment-7594021318) · [Certified phase slice](https://github.com/nuodeng33/open-math-lean-studies/blob/19f05330e6cc64c0976f92f09a120d40a0387752/NeuralNetworkResearch/MAIS-O51/certified-phase-slice.pdf).
+- The candidate solution specifies phase membership, task losses, coexistence and the critical penalty by finite algebraic-root comparisons. Unequal-magnitude mixed storage is possible, including at equal importance.
+- [Lean source](https://github.com/nuodeng33/open-math-lean-studies/blob/19f05330e6cc64c0976f92f09a120d40a0387752/NeuralNetworkResearch/Formal/MAISO51Global.lean) · [Reproduction and verification scope](https://github.com/nuodeng33/open-math-lean-studies/blob/19f05330e6cc64c0976f92f09a120d40a0387752/NeuralNetworkResearch/O45-O51-REPRODUCTION.md). Scale reduction and conditional comparison are checked in Lean; global sign selection, stationary-value completeness and the threshold limit remain classical. No full connected-cell enumeration is claimed.
+
+## O4 · Interference–performance frontier (ongoing)
+
+[Public thread #63](https://github.com/Math-for-AI-Safety/MAIS/issues/63) · [A4 research ledger](https://github.com/nuodeng33/open-math-lean-studies/blob/research/mais-neural-network-math/NeuralNetworkResearch/A4-AUDIT.md).
+
+Exact high-sparsity three- and five-feature planar frontiers and the fixed-sparsity endpoint-analyticity counterexample are documented in the research branch. The general finite-sparsity frontiers and critical cap remain open.
