@@ -2,7 +2,7 @@
 
 Let \(q=1-S\), \(0<S<1\), \(I,\lambda>0\). Each coordinate has law \(S\delta_0+q\,\mathrm{Unif}[0,1]\), independently. Write \(\mu=q/2\), \(v=q/3-\mu^2\), \(B=\min(1,I)v\), and \(C=(1+I)q/3\). The best pure energy is \(B\). Its networks store a feature of largest importance with weight of magnitude one and bias zero. The other weight is zero and its bias is \(\mu\). At \(I=1\) either axis works. This is the freely biased, tied model in [A4, Example 6.1](https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/agendas/A4/MAIS-A4.tex#L505).
 
-**Results.** Every mixed global minimizer has opposite signs. Every global minimizer has unequal magnitudes at each of the finite points \((I,S,\lambda)=(1/4,99/100,1/2400)\) and \((1,1/10000,1/32768)\). In the second case the model has exactly equal importances, so exchanging labels gives distinct optimal geometries. Thus the literal three-geometry partition in [O51](https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/open-problems/MAIS-O51.md) omits a phase. Section 2 proves first-order mixed-to-pure transitions on explicit sparse and dense parameter ranges. Sections 3–4 give a finite polynomial-root criterion for the corrected geometry, optimal loss, pure threshold and ties. This is an algorithmic description of the surface. Its determinant lists can be large, and a simplified formula for the controlling root across the \((I,S)\) plane is still missing.
+**Results.** Every mixed global minimizer has opposite signs. When \(I\ne1\), every mixed global minimizer has unequal magnitudes for every \(0<S<1,\lambda>0\). Mixed storage wins at the finite point \((I,S,\lambda)=(1/4,99/100,1/2400)\). At \((1,1/10000,1/32768)\) every optimizer also stores both features with unequal magnitudes despite their equal importances, so exchanging labels gives distinct optimal geometries. Thus the literal three-geometry partition in [O51](https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/open-problems/MAIS-O51.md) omits a phase. Section 2 proves first-order mixed-to-pure transitions on explicit sparse and dense parameter ranges. Sections 3–4 give a finite polynomial-root criterion for the corrected geometry, optimal loss, pure threshold and ties. This is an algorithmic description of the surface. Its determinant lists can be large, and a simplified formula for the controlling root across the \((I,S)\) plane is still missing.
 
 ## 1. Sign theorem
 
@@ -36,6 +36,20 @@ Put \(\Delta=F(b+c)-F(b)\). Stationarity gives \(S F'(b)+q\Delta/c=0\).
 * If \(\Delta>0\), then \(-a<b<m\). Let \(r>m\) be the point satisfying \(F(r)=F(b)\). It lies before \(b+c\). The trapezoid inequality for the convex function \(F'\) yields \(0=\int_b^r F'\le(r-b)[F'(b)+F'(r)]/2\). If \(b<0\) this is strict, since \(F'\) is strictly convex on a subinterval. For \(z\ge0\) the function \(F'(r+z)+F'(b-z)\) is nondecreasing: its derivative, wherever defined, is \(F''(r+z)-F''(b-z)\ge0\). Until \(b-z=-a\) use the monotonicity of \(F''\) on \((-a,\infty)\); beyond that point use \(F''(b-z)=0\) and \(r>m\). Hence \(F(r+z)\ge F(b-z)\), strictly for \(z>0\) if \(b<0\). The new interval \([r-c,r]\) and the old one \([b,b+c]\) contain \([b,r]\) in common. The outside pieces have the same length \(b+c-r\) and compare by the just-proved inequality. The atoms have equal cost. This proves the claim with \(d=r\).
 
 Now flip one weight, preserving both own slopes, \(|w_1w_2|\) and the penalty. Choose the improved bias separately in each row. If any bias of a putative positive-cross optimum is negative, the objective strictly decreases. If both biases are nonnegative, the predictor is affine on the entire square, with linear part \(G=w^\top w\) of rank one. For any intercept the sum of the two unweighted row errors is at least \(v\|\mathrm{Id}-G\|_F^2\ge v\), since \(G\) annihilates a unit vector. The weighted loss is at least \(B\), and the positive penalty strictly exceeds the energy of a best pure network. This excludes every same-sign mixed optimum.
+
+### Balanced mixed storage requires equal importance
+
+Suppose a global minimizer has squared magnitudes \(w_1^2=w_2^2=s>0\). By the sign theorem its cross entry is \(-s\). At fixed weights the two row losses are the same function of their own bias, by exchange of the two identically distributed features. Each bias minimizes that function separately. Replacing both by any one minimizing bias \(b\) preserves global optimality. Write \(H=(sX-sY+b)_+\), \(A=\{sX-sY+b>0\}\), \(e=H-X\).
+
+Vary the squared weights as \(s e^u,s e^{-u}\), keeping the biases fixed. The cross entry and the penalty are constant. The objective derivative at \(u=0\) is \(2s(1-I)\mathbb E[eX\mathbf1_A]\), which must vanish. The only atom possibly on the switching line is the origin, where \(X=0\), and the uniform components give that line zero mass. Bounded convergence therefore justifies the derivative.
+
+If \(I\ne1\), this forces \(\mathbb E[eX\mathbf1_A]=0\). Now multiply both weights by \(\sqrt{\rho}\) and both biases by \(\rho>0\). Each output scales by \(\rho\) and the penalty by \(\rho^2\). Since \(H=0\) off \(A\),
+\[
+\left.\frac{dE}{d\rho}\right|_{\rho=1}
+=2(1+I)\mathbb E[e H]+4\lambda s^2
+=2(1+I)\mathbb E[e^2\mathbf1_A]+4\lambda s^2>0 .
+\]
+Decreasing \(\rho\) strictly improves the objective, a contradiction. Thus for \(I\ne1\) the literal \(w_2=-w_1\ne0\) phase is absent at every positive penalty. The threshold for disappearance of all mixed storage can nevertheless be strictly positive there, as the sparse result below shows.
 
 ### An explicit region with zero critical penalty
 
@@ -129,6 +143,16 @@ For a gain level \(z>0\), relative to the zero predictor of cost \(C\), define
  G_z=P^2-24zt\,\big(Q+48\lambda t^3\big).
 \]
 On this face the best mixed energy is below \(C-z\) at a given \((t,h,k)\) exactly when \(G_z>0\); equality means \(G_z=0\). At equality \(P>0\) because \(z,\lambda,t>0\) and \(M\ge0\). The frontiers are therefore obtained from degree-eight polynomials with linear face inequalities. In particular these formulae distinguish \(t=1\) from \(t\ne1\).
+
+**Degree-seven test for the literal balanced branch.** At \(t=1\) and fixed \(s\), both row bias problems minimize the same function \(s^2T(1,-1,h)-2sU(1,-1,h)\), up to the positive importance multiplier. An optimal balanced representative can therefore use \(k=h\). With \(T=T(1,-1,h)\), \(U=U(1,-1,h)\), its best gain is the largest value of
+\[
+ \frac{(1+I)^2U^2}{(1+I)T+2\lambda}
+\]
+among the corners \(h=-1,0,1\), the real roots in their respective intervals of
+\[
+ 2U'[(1+I)T+2\lambda]-(1+I)U T'=0,
+\]
+and the two limits at infinity. This polynomial has degree at most seven on each interval. When it vanishes identically the gain is constant there and one sample suffices. The left limit is zero and the right limit is \((1+I)\mu^2<K\), so neither can win against pure storage. This inexpensive test computes the best attainable balanced value whenever that class competes globally. The tilt comparison with all other geometries still uses §4.
 
 ## 4. A root selector for the threshold and all ties
 
