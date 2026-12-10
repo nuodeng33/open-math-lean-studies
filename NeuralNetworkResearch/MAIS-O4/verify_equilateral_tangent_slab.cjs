@@ -137,6 +137,54 @@ function positiveDefinite3(mat){
    return d2[0]>0;
 }
 
+function polynomialEvaluator(box,origin){
+   const powers=[...box,q].map((axis,i)=>[one,sub(axis,origin[i])]);
+   const power=(i,k)=>{
+      const list=powers[i];
+      if(!list[k])list[k]=k%2===0?square(power(i,k/2)):mul(power(i,k-1),list[1]);
+      return list[k];
+   };
+   return poly=>{
+      let total=zero;
+      for(const [exponents,c] of poly){
+         let term=c;
+         for(let i=0;i<4;i++)if(exponents[i])term=mul(term,power(i,exponents[i]));
+         total=add(total,term);
+      }
+      return total;
+   };
+}
+
+function verifyClearedLocal(){
+   const origin=fixture.localReference.map(x=>around(x,x));
+   const factors=[A,K,point(-1)];
+   const data={};
+   for(const [key,forms] of Object.entries(fixture.localModel)){
+      const coefficients=new Map();
+      for(let j=0;j<3;j++)for(const [e0,e1,e2,e3,c] of forms[j]){
+         const powers=[e0,e1,e2,e3];
+         const k=powers.join(",");
+         if(!coefficients.has(k))coefficients.set(k,[powers,zero]);
+         const pair=coefficients.get(k);
+         pair[1]=add(pair[1],mul(factors[j],around(c,c)));
+      }
+      data[key]=[...coefficients.values()];
+   }
+   const stack=fixture.localBoxes.map(box=>box.map(interval=>around(...interval)));
+   let count=0;
+   while(stack.length){
+      const box=stack.pop();
+      assert(++count<20000,"local cleared Hessian budget");
+      const evaluate=polynomialEvaluator(box,origin);
+      const matrix=Array.from({length:3},()=>Array(3));
+      for(let i=0;i<3;i++)for(let j=i;j<3;j++){
+         matrix[i][j]=matrix[j][i]=evaluate(data[[i,j].join(":")]);
+      }
+      if(!positiveDefinite3(matrix))split(stack,box,[1,1,1]);
+   }
+   console.log(String(count)+" local cleared Hessian boxes");
+}
+
 function verifyLocal(){
    const origin=fixture.localReference.map(x=>around(x,x));
    const data=Object.fromEntries(Object.entries(fixture.localModel).map(
@@ -147,21 +195,7 @@ function verifyLocal(){
    while(stack.length){
       const box=stack.pop();count++;
       assert(count<20000,"local q slab Hessian budget");
-      const powers=[...box,q].map((axis,i)=>[one,sub(axis,origin[i])]);
-      const power=(i,k)=>{
-          const list=powers[i];
-          if(!list[k])list[k] = (k%2===0)?square(power(i,k/2)):mul(power(i,k-1),list[1]);
-          return list[k];
-      };
-      const evaluate=poly=>{
-          let total=zero;
-          for(const [exponents,c] of poly) {
-             let t=c;
-             for(let i=0;i<4;i++)if(exponents[i])t=mul(t,power(i,exponents[i]));
-             total=add(total,t);
-          }
-          return total;
-      };
+      const evaluate=polynomialEvaluator(box,origin);
       const value=(tag,d,i,j)=>{
           const [n,dn]=data[[tag,d,i,j].join(":")];
           return signedDiv(evaluate(n),evaluate(dn));
@@ -184,7 +218,11 @@ function verifyLocal(){
    console.log(String(count)+" local Hessian boxes");
 }
 
-verifyLocal();
+if(fixture.polynomialLocal){
+    verifyClearedLocal();
+}else{
+    verifyLocal();
+}
 verifyAffine();
 for(const [pA,pB] of [[0,0],[0,1],[1,1]]){
  let stack=[[...range,around(-.8125,add(range[0],range[1])[1])]]; let count=0;

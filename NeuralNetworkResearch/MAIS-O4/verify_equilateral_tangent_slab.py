@@ -1,8 +1,8 @@
 """Verify first-cap equilateral optimality on a rational activation interval.
 
-Run with Python and SymPy plus Node.js. The lower symmetric-offset chamber
-is supported here. For example, use endpoints 0.49 0.51 and optionally
---jobs 4. A slab is only accepted after every local and exterior check.
+Run with Python and SymPy plus Node.js. For example, use endpoints
+0.49 0.51 or 0.89999 0.90001 --upper-hinge. A slab is only accepted
+after every local and exterior check.
 """
 
 import argparse
@@ -30,14 +30,21 @@ PAIR=(B,q)
 ZERO=Interval.point(Q(0))
 
 
-def row_moments():
+def row_moments(upper_hinge):
     def raw(m):
         moment=[1]+[q/sp.Integer(i+1) for i in range(1,m+1)]
         return sum(comb(m,j)*comb(j,k)*B**(m-j)*(-U)**k*(-V)**(j-k)*moment[k]*moment[j-k]
                    for j in range(m+1) for k in range(j+1))
     def positive(m):
-        return ((1-q)**2*B**m + (1-q)*q*B**(m+1)*(1/U+1/V)/(m+1)
-                + q*q*B**(m+2)/((m+1)*(m+2)*U*V))
+        single_u = B**(m+1)
+        single_v = single_u
+        double = B**(m+2)
+        if upper_hinge:
+            single_u -= (B-U)**(m+1)
+            single_v -= (B-V)**(m+1)
+            double -= (B-U)**(m+2)+(B-V)**(m+2)
+        return ((1-q)**2*B**m +(1-q)*q*(single_u/U+single_v/V)/(m+1)
+                + q*q*double/((m+1)*(m+2)*U*V))
     J=raw(3)-positive(3)
     H=(1-q)*positive(2)+q*(sp.Rational(1,3)+raw(1)+raw(2)+J/3)
     C=q*(sp.Rational(1,3)+raw(1)/2-J/6)
@@ -107,38 +114,48 @@ def product_of(xs):
     return z
 
 
-H,C=row_moments()
-G=C*C/H
-mid={U:sp.Rational(1,2),V:sp.Rational(1,2)}
-H0,C0=H.subs(mid),C.subs(mid)
-G0=G.subs(mid)
-K=(G.diff(U)/2).subs(mid)
-stationary=sp.expand(2*C0.diff(B)*H0-C0*H0.diff(B))
-SP=to_poly(stationary,PAIR)
-center_models={
-    name:rational(expr,PAIR)
-    for name,expr in {
-        "A":G0,"K":K,"Aq":G0.diff(q),"Kq":K.diff(q),"Kb":K.diff(B),
-        "sq":stationary.diff(q),"sb":stationary.diff(B),
-    }.items()
-}
-row_models={
-    (tag,order,i,j):rational(sp.diff(expr,*derivatives) if derivatives else expr,SHAPE)
-    for tag,expr in [("H",H),("C",C)]
-    for order,i,j,derivatives in (
-        [(0,0,0,())]+[(1,i,0,(x,)) for i,x in enumerate(ROW)]
-        +[(2,i,j,(x,y)) for i,x in enumerate(ROW) for j,y in enumerate(ROW[i:],i)]
-    )
-}
+def center_models(H,C):
+    gain = C*C/H
+    mid = {U:sp.Rational(1,2),V:sp.Rational(1,2)}
+    H0,C0 = H.subs(mid),C.subs(mid)
+    A = gain.subs(mid)
+    K = (gain.diff(U)/2).subs(mid)
+    stationary = sp.expand(2*C0.diff(B)*H0-C0*H0.diff(B))
+    models = {"A":A,"K":K,"Aq":A.diff(q),"Kq":K.diff(q),"Kb":K.diff(B),
+              "sq":stationary.diff(q),"sb":stationary.diff(B)}
+    return to_poly(stationary,PAIR),{name:rational(expr,PAIR) for name,expr in models.items()}
 
 
-def center_beta(qc):
-    lo,hi=Q(0),Q(1,2)
-    if not (exact_polynomial(SP,(lo,qc))>0>exact_polynomial(SP,(hi,qc))):
-        raise Uncertified("equalized root outside lower hinge chamber")
+def moment_derivatives(H,C,reference):
+    models={
+        (tag,order,i,j):rational(sp.diff(expr,*derivatives) if derivatives else expr,SHAPE)
+        for tag,expr in [("H",H),("C",C)]
+        for order,i,j,derivatives in (
+            [(0,0,0,())]+[(1,i,0,(x,)) for i,x in enumerate(ROW)]
+            +[(2,i,j,(x,y)) for i,x in enumerate(ROW) for j,y in enumerate(ROW[i:],i)]
+        )
+    }
+    return {key:[sorted(poly.items()) for poly in recenter_ratio(model,reference)]
+            for key,model in models.items()}
+
+
+def cleared_hessian(H,C,reference):
+    ud,vd = 1+4*U*U,1+4*V*V
+    h,c = sp.cancel(U*V*H),sp.cancel(U*V*C)
+    # Multiply T H - C² by (UV)² (1+4U²)(1+4V²).
+    forms = (ud*vd*U*V*h,((ud-2)*vd+(vd-2)*ud)*U*V*h,ud*vd*c*c)
+    return {(i,j):[sorted(recenter(to_poly(sp.diff(f,x,y),SHAPE),reference).items())
+                   for f in forms]
+            for i,x in enumerate(ROW) for j,y in enumerate(ROW[i:],i)}
+
+
+def center_beta(qc,stationary,limits):
+    lo,hi=limits
+    if not (exact_polynomial(stationary,(lo,qc))>0>exact_polynomial(stationary,(hi,qc))):
+        raise Uncertified("equalized root outside selected hinge chamber")
     for _ in range(82):
         m=(lo+hi)/2
-        if exact_polynomial(SP,(m,qc))>0:lo=m
+        if exact_polynomial(stationary,(m,qc))>0:lo=m
         else:hi=m
     return Interval(lo,hi)
 
@@ -146,8 +163,18 @@ def center_beta(qc):
 def nodeset(x):return [float(x.lo),float(x.hi)]
 
 
-def local_boxes(beta):
-    """Choose a convex box lying in the lower fully-active hinge chamber."""
+def local_boxes(beta,upper_hinge,polynomial_local):
+    """Choose a convex box lying in the selected hinge chamber."""
+    half=Q(1,2)
+    if polynomial_local:
+        margin=min(beta.lo-half,1-beta.hi) if upper_hinge else min(beta.lo,half-beta.hi)
+        cap=Q(".018") if upper_hinge else Q(".023")
+        radius=min(cap,margin/5)
+        if radius<=0:
+            raise Uncertified("local box crosses a hinge boundary")
+        ratio=(half-radius,half+radius)
+        return [(ratio,ratio,(beta.lo-radius,beta.hi+radius))]
+
     templates=(
         ((".45",".55"),(".45",".55"),(".12",".21")),
         ((".47",".505"),(".47",".505"),(".012",".027")),
@@ -158,7 +185,6 @@ def local_boxes(beta):
         if box[2][0]<beta.lo<beta.hi<box[2][1]:
             return [box]
 
-    half=Q(1,2)
     left=min(Q(".07"),(half-beta.hi)/2)
     right=min(Q(".07"),beta.lo/3)
     down=min(Q(".05"),(beta.lo-2*right)/2)
@@ -170,19 +196,19 @@ def local_boxes(beta):
     ]
 
 
-def verify_slab(qlo,qhi,local_data):
+def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,polynomial_local):
     qc=(qlo+qhi)/2
     rad=(qhi-qlo)/2
     qi=Interval(qlo,qhi)
-    betac=center_beta(qc)
+    betac=center_beta(qc,stationary,limits)
     bc=(betac.lo+betac.hi)/2
-    shifted={name:recenter_ratio(model,(bc,qc)) for name,model in center_models.items()}
-    rootpoly=recenter(SP,(bc,qc))
+    shifted={name:recenter_ratio(model,(bc,qc)) for name,model in models.items()}
+    rootpoly=recenter(stationary,(bc,qc))
     def root_test(b0):return Evaluation((Interval.point(b0-bc),qi-qc)).poly(rootpoly)
     bw=rad
     while True:
         blo,bhi=betac.lo-bw,betac.hi+bw
-        if not 0<blo<bhi<Q(1,2):raise Uncertified("activation slab crosses hinge")
+        if not limits[0]<blo<bhi<limits[1]:raise Uncertified("activation slab crosses hinge")
         if root_test(blo).lo>0>root_test(bhi).hi:break
         bw*=2
     bi=Interval(blo,bhi)
@@ -210,10 +236,14 @@ def verify_slab(qlo,qhi,local_data):
     min_ratio=1/(4*max_ratio)
 
     translated,reference=local_data
-    fixture=local_boxes(bi)
+    fixture=local_boxes(bi,upper_hinge,polynomial_local)
     for (ul,uh),(vl,vh),(bl,bh) in fixture:
         assert ul<Q(1,2)<uh and vl<Q(1,2)<vh
-        assert 0<bl<bi.lo<=bi.hi<bh<min(ul,vl) and 1-uh-vh+bl>0
+        assert bl<bi.lo<=bi.hi<bh and 1-uh-vh+bl>0
+        if upper_hinge:
+            assert max(uh,vh)<bl and bh<ul+vl
+        else:
+            assert 0<bl and bh<min(ul,vl)
     node_fixture={
         "activationRange":nodeset(qi),"target":nodeset(A),"tangent":nodeset(tangent),
         "targetCenter":nodeset(Ac),"tangentCenter":nodeset(Kc),
@@ -222,6 +252,7 @@ def verify_slab(qlo,qhi,local_data):
         "ratios":[float(min_ratio),float(max_ratio)],
         "localBoxes":[[list(map(float,span)) for span in box] for box in fixture],
         "localReference":list(map(float,reference)),
+        "polynomialLocal":polynomial_local,
         "localModel":{":".join(map(str,key)):[[[*powers,float(c)] for powers,c in poly] for poly in model]
                       for key,model in translated.items()},
     }
@@ -232,7 +263,8 @@ def verify_slab(qlo,qhi,local_data):
         run=subprocess.run(["node",str(path),str(data_path)],capture_output=True,text=True)
     if run.returncode:
         detail=next(
-            (line for line in run.stderr.splitlines() if line.startswith(("Error:","AssertionError"))),
+            (line for line in run.stderr.splitlines() if line.startswith(
+                ("Error:","AssertionError","TypeError","RangeError","ReferenceError"))),
             "global row cover failed",
         )
         raise Uncertified(detail)
@@ -245,14 +277,22 @@ def main():
     parser.add_argument("hi",type=Q)
     parser.add_argument("--width",type=Q,default=Q(1,512))
     parser.add_argument("--jobs",type=int,default=1)
+    parser.add_argument("--upper-hinge",action="store_true")
+    parser.add_argument("--polynomial-local",action="store_true")
     args=parser.parse_args()
     if not 0<args.lo<args.hi<1 or args.width<=0 or args.jobs<1:
         parser.error("require 0<lo<hi<1, positive width, and at least one worker")
+    upper=args.upper_hinge
+    polynomials=upper or args.polynomial_local
+    limits=(Q(1,2),Q(1)) if upper else (Q(0),Q(1,2))
+    H,C=row_moments(upper)
+    stationary,models=center_models(H,C)
     qref=(args.lo+args.hi)/2
-    betac=center_beta(qref)
+    betac=center_beta(qref,stationary,limits)
     bmid=(betac.lo+betac.hi)/2
     reference=(Q(1,2),Q(1,2),bmid,qref)
-    translated={key:[sorted(poly.items()) for poly in recenter_ratio(model,reference)] for key,model in row_models.items()}
+    local_models=cleared_hessian if polynomials else moment_derivatives
+    translated=local_models(H,C,reference)
     n=ceil((args.hi-args.lo)/args.width)
     step=(args.hi-args.lo)/n
     original=[(args.lo+i*step,args.lo+(i+1)*step) for i in range(n)]
@@ -266,7 +306,7 @@ def main():
         while pending:
             lo,hi=pending.pop()
             try:
-                verify_slab(lo,hi,local_data)
+                verify_slab(lo,hi,stationary,models,limits,local_data,upper,polynomials)
             except Uncertified as error:
                 if hi-lo<=Q(1,2**20):raise
                 midpoint=(lo+hi)/2
