@@ -1,3 +1,43 @@
+O45 exact population-integral replay, 2026-12-11 (Asia/Shanghai)
+Verified proof and O45 manuscript source: acbb250be6c5a78280f8bc7116c0b167a39cc0ca
+Verified Formal subtree: 94d0762f55a589abfc3edf64d6673e6aa724376a
+Previous verified proof and manuscript source: 213129b9672d726050fb178d35068e2a1d3b04f4
+Previous integration replay: e2f2cdb472425b2d0bb32f9f9374cc7fa859c75f
+
+Full Lake build: exit 0, 3460 jobs, 444 named results.
+All 436 prior declarations have identical sorted axiom sets.
+The eight new reports use only Classical.choice, Quot.sound, and propext.
+The two pre-existing linter warnings listed below still appear.
+The toolchain and package lockfile are unchanged.
+MAISO45Integrals.lean with --trust=0: exit 0, 14 named reports.
+MAISO45ClippedArea.lean with --trust=0: exit 0, 3 named reports.
+MAISO45AreaKernel.lean with --trust=0: exit 0, 4 named reports.
+All 21 standalone reports match their axiom sets in the full build.
+
+Project-local imports
+MAISO45ClippedArea: MAISO45Integrals
+MAISO45AreaKernel: MAISO45ClippedArea
+
+The proof uses vertical slicing with exact affine guards to evaluate the
+four half-axis masses and four quadrant densities. The final equality
+holds for every subcritical optimizer and includes all boundary ties.
+The polygon routine's width-independent bound and the real quantifier
+elimination procedure are established in the manuscript.
+
+MAIS-O45.pdf: 10 pages, SHA256 0b09bbadc0af5af366c9df7ac7b2177e42df73b20a31d8ff62b59faa85dcb271
+Compiled from the corresponding LaTeX with Tectonic and rendered page 10.
+O45 arithmetic checkers reran successfully with the same counts below.
+
+New named axiom reports
+MAIS.O45AreaKernel.areaContribution_eq_quadrantIntegrals: Classical.choice, Quot.sound, propext
+MAIS.O45AreaKernel.axialContribution_eq_axisIntegrals: Classical.choice, Quot.sound, propext
+MAIS.O45AreaKernel.optimalDictionary_eq_sum_evaluatedKernels: Classical.choice, Quot.sound, propext
+MAIS.O45AreaKernel.populationGain_eq_sum_evaluatedKernels: Classical.choice, Quot.sound, propext
+MAIS.O45ClippedArea.integral_polynomial_slice_eq: Classical.choice, Quot.sound, propext
+MAIS.O45ClippedArea.maskedSquareIntegral_eq: Classical.choice, Quot.sound, propext
+MAIS.O45ClippedArea.squareIntegral_eq: Classical.choice, Quot.sound, propext
+MAIS.O45Integrals.exists_sector_selector_ray_first: Classical.choice, Quot.sound, propext
+
 MAIS O45/O51 integration replay, 2026-12-11 (Asia/Shanghai)
 Verified pre-integration audit source: 7c49b3974af0a01b127b6d7cde67c307a8201808
 Verified follow-up proof and manuscript source: 213129b9672d726050fb178d35068e2a1d3b04f4
