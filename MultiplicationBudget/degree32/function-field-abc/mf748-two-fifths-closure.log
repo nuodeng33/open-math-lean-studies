@@ -1,0 +1,41 @@
+17 2*F4*U - F7 -3*DD*F4 - F**2*LL*U + F*G*LL - F*LL*U + F11*F4*WW + F12*U*WW - 2*F4*F8*U*WW + F7*F8*WW - G*LL + 3*KK11 + 3*LL*U - 3*PP*U
+18 2*F*F4 - 3*F4 - F6 3*A - F**3*LL + 3*F**2*LL + F*F12*WW - 2*F*F4*F8*WW - 3*F*LL - 3*F*PP + F10*F4*WW - F12*WW + F4*F8*WW + F6*F8*WW + KK*U**2 + LL + 6*PP
+15 F*F7 + F4*G - 2*F4*U + F6*U - 2*F7 - F9 -2*DD*F*F4 + 6*DD*F4 - 2*DD*F6 - F**2*G*LL + F**2*LL*U + 2*F*F12*U*WW/3 - 4*F*F4*F8*U*WW/3 - F*F7*F8*WW + 2*F*G*LL - F*LL*U - 4*F*PP*U + F10*F7*WW - F11*F4*WW + F11*F6*WW + 2*F12*G*WW/3 - 2*F12*U*WW - F4*F8*G*WW/3 + 4*F4*F8*U*WW - F6*F8*U*WW + 2*F7*F8*WW - G*LL - G*PP + 3*KK11 + 9*PP*U + 3*VV
+23 -4*F*F4*U/3 + 2*F4*G/3 + 2*F4*U + 2*F7 - F9 2*A*U + 2*DD*F*F4 - 10*DD*F4 + 2*DD*F6 + 4*F**2*LL*U - 2*F*G*LL + 2*F*KK11 - 14*F*LL*U + 4*F*PP*U - 32*F*SS*U/3 + G*LL - 2*G*SS/3 - 6*KK11 + 16*LL*U - 12*PP*U + 30*SS*U + 2*VV
+19 F*F11 - 4*F*F8*U/3 + F10*U - F11 + 2*F8*G/3 -2*A*F4*U + 2*A*F7 - DD*F10 + 2*DD*F8 - 4*F**2*F4*LL*U/3 + 4*F**2*F6*LL*U/3 + 2*F*F4*G*LL/3 - 2*F*F4*KK11 + 2*F*F4*LL*U + 4*F*F4*PP*U/3 - 2*F*F6*G*LL/3 - 2*F*F6*LL*U - F*F7*LL - 2*F*F7*PP - 2*F4*G*PP/3 - 4*F4*LL*U + 4*F4*PP*U + 2*F4*VV + 2*F6*KK11 + 3*F6*LL*U - 2*F6*PP*U + F7*LL + 4*F7*PP
+double-zero a-unit base and rows [(17, 0), (18, 0), (23, -2*(3*A*DD - A*U + 3*KK11 - VV)), (15, 0), (19, -6*A*KK11), (7, -6*A*B*KK11), (10, 0), (11, -2*B*(3*A*DD - A*U + 3*KK11 - VV))]
+DOUBLE_ZERO_AUNIT_FULL_DET 5184*A**5*B**3*U
+DOUBLE_ZERO_AUNIT_T_LAMBDA_LINEAR Matrix([[3*A, 6*A**2*F - 15*A**2], [12*A*DD - 3*A*U, -6*A**2*DD*F - 60*A**2*DD + 4*A**2*F*U + A**2*G + 18*A**2*U]])
+MF722_EXACT_AXIS_FIRST (-2*DD + U, (8*DD - 3*U)*(F - 3), 0, 3*A, 0, 0, 0, 0)
+MF722_EXACT_AXIS_Q2 h17 -45*A*(5*DD - 2*U)*(8*DD - 3*U)/(30*DD*F - 10*F*U - G - 3*U)
+MF722_EXACT_AXIS_Q2 mix 0
+MF722_EXACT_AXIS_Q2 l5 -45*A*B*(5*DD - 2*U)*(8*DD - 3*U)/(30*DD*F - 10*F*U - G - 3*U)
+MF722_EXACT_AXIS_Q2 l9 0
+MF722_EXACT_AXIS_Q3 h17 -5*(59400*DD**3*F**2 - 171000*DD**3*F + 86400*DD**3 - 62910*DD**2*F**2*U - 4140*DD**2*F*G + 177105*DD**2*F*U + 8760*DD**2*G - 79560*DD**2*U + 22170*DD*F**2*U**2 + 3006*DD*F*G*U - 60732*DD*F*U**2 + 60*DD*G**2 - 6489*DD*G*U + 23085*DD*U**2 - 2600*F**2*U**3 - 544*F*G*U**2 + 6888*F*U**3 - 23*G**2*U + 1200*G*U**2 - 2025*U**3)/(30*DD*F - 10*F*U - G - 3*U)**2
+MF722_EXACT_AXIS_Q3 mix 0
+MF722_EXACT_AXIS_Q3 l5 -5*B*(59400*DD**3*F**2 - 171000*DD**3*F + 86400*DD**3 - 62910*DD**2*F**2*U - 4140*DD**2*F*G + 177105*DD**2*F*U + 8760*DD**2*G - 79560*DD**2*U + 22170*DD*F**2*U**2 + 3006*DD*F*G*U - 60732*DD*F*U**2 + 60*DD*G**2 - 6489*DD*G*U + 23085*DD*U**2 - 2600*F**2*U**3 - 544*F*G*U**2 + 6888*F*U**3 - 23*G**2*U + 1200*G*U**2 - 2025*U**3)/(30*DD*F - 10*F*U - G - 3*U)**2
+MF722_EXACT_AXIS_Q3 l9 0
+MF723_EXACT_FREEZE_COMBINATION_IN_P4
+MF748_EXACT_EARLY_C5_THROUGH_P3
+double-zero a-unit base and rows [(17, 0), (18, 0), (23, -2*(3*A*DD - A*U + 3*KK11 - VV)), (15, 0), (19, -6*A*KK11), (7, -6*A*B*KK11), (10, 0), (11, -2*B*(3*A*DD - A*U + 3*KK11 - VV))]
+DOUBLE_ZERO_AUNIT_FULL_DET 5184*A**5*B**3*U
+DOUBLE_ZERO_AUNIT_T_LAMBDA_LINEAR Matrix([[3*A, 6*A**2*F - 15*A**2], [12*A*DD - 3*A*U, -6*A**2*DD*F - 60*A**2*DD + 4*A**2*F*U + A**2*G + 18*A**2*U]])
+MF747_C5_P0_TO_P4_FREEZE_JETS 99*A*U*ep**5/20 + ep**5*fr*(129*A*F*U/40 - 3*A*G/2 + 9*A*U**2*Z/200) + ep**5*fr**2*(11275*A*F**2*U**2 - 10600*A*F*G*U - 90*A*F*U**3*Z + 3100*A*G**2 + 360*A*G*U**2*Z + 1080000*A*Shift*U + 27*A*U**4*Z**2)/(6000*U) + ep**5*fr**3*(173125*A*F**3*U**3 - 255000*A*F**2*G*U**2 - 17925*A*F**2*U**4*Z + 157500*A*F*G**2*U + 31200*A*F*G*U**3*Z + 4680000*A*F*Shift*U**2 + 135*A*F*U**5*Z**2 - 32000*A*G**3 - 6900*A*G**2*U**2*Z + 9000000*A*G*Shift*U + 1080*A*G*U**4*Z**2 - 243000*A*Shift*U**3*Z + 81*A*U**6*Z**3)/(180000*U**2)
+MF747_H17_P0_TO_P4_FREEZE_JETS 15*A*Shift*ep**2*fr**2 - 505*Shift*ep**3*fr**2 - 5*U*ep**3 + ep**3*fr**3*(-440*F*Shift*U + 145*G*Shift)/(3*U) + ep**2*fr**3*(10*A*F*Shift*U - 5*A*G*Shift)/U + 113*U*ep**4/(2*A) + ep**4*fr*(-26*F*U + 23*G)/A + ep**4*fr**2*(-81*A**3*Shift*U + 5*B*F**2*U**2 + 10*B*F*G*U - 10*B*G**2 + 12780*B*Shift*U)/(3*A*B*U) + ep**4*fr**3*(-2916*A**3*F*Shift*U**2 + 1944*A**3*G*Shift*U + 116*B*F**3*U**3 + 6*B*F**2*G*U**2 - 156*B*F*G**2*U + 8325*B*F*Shift*U**2 + 62*B*G**3 + 47475*B*G*Shift*U)/(54*A*B*U**2) + ep**5*fr*(108*A**3*F*U - 81*A**3*G + 735*B*F*U - 1357*B*G)/(6*A**2*B) + ep**5*(81*A**3*U - 281*B*U)/(6*A**2*B) + ep**5*fr**2*(972*A**3*F**2*U**2 - 1296*A**3*F*G*U + 405*A**3*G**2 + 119799*A**3*Shift*U - 4576*B*F**2*U**2 + 1873*B*F*G*U + 194*B*G**2 + 652392*B*Shift*U)/(54*A**2*B*U) + ep**5*fr**3*(2592*A**3*F**3*U**3 - 4860*A**3*F**2*G*U**2 + 2916*A**3*F*G**2*U + 545535*A**3*F*Shift*U**2 - 567*A**3*G**3 - 311526*A**3*G*Shift*U - 7732*B*F**3*U**3 + 6468*B*F**2*G*U**2 - 1128*B*F*G**2*U + 481617*B*F*Shift*U**2 + 791*B*G**3 - 2900241*B*G*Shift*U)/(162*A**2*B*U**2)
+MF747_WEIGHTED_EARLY_C4_THROUGH_FREEZE3_ZERO
+MF748_WEIGHTED_EARLY_THROUGH_ORDER_SEVEN_AND_HALF
+MF724_LATE_AXIS_FIRST [-2*DD + U, (8*DD - 3*U)*(F - 3), 0, 3*A, 0, 0, 0, 0]
+MF730_ADJOINT_LATE_RESPONSE [0, 0, 0, 0, 0, 0, 0, 0]
+MF730_PURE_LATE F4 0
+MF730_PURE_LATE F6 0
+MF730_PURE_LATE F7 0
+MF730_PURE_LATE F9 0
+MF730_PURE_LATE KK 0
+MF730_MIXED_LATE F4 0
+MF730_MIXED_LATE F6 0
+MF730_MIXED_LATE F7 0
+MF730_MIXED_LATE F9 0
+MF730_MIXED_LATE KK 0
+MF748_ALL_PURE_AND_FIRST_LATE_ZERO
+MF743_C5_SECOND_P_WITH_LATE B*F9*ep**2*lt*(40*F*U*fr - 5*G*fr + 6*U**2*Z*fr + 75*U)/(30*U)
+MF748_QUINTIC_AND_LATE_COMBINATION_NONZERO
