@@ -419,6 +419,8 @@ def main():
     parser.add_argument("--tilted-local",action="store_true")
     parser.add_argument("--scaled-local",action="store_true",
                         help="certify a common local Hessian in scaled offset coordinates")
+    parser.add_argument("--scaled-radius",type=Q,default=Q(1,20),
+                        help="ratio radius around 1/2 in the scaled Hessian box")
     args=parser.parse_args()
     if not 0<args.lo<args.hi<=1 or args.width<=0 or args.jobs<1:
         parser.error("require 0<lo<hi<=1, positive width, and at least one worker")
@@ -431,6 +433,8 @@ def main():
         parser.error("--extend-own-hinge uses the reciprocal potential")
     if args.scaled_local and not args.extend_own_hinge:
         parser.error("--scaled-local requires --extend-own-hinge")
+    if args.scaled_local and not 0<args.scaled_radius<Q(1,2):
+        parser.error("--scaled-radius must lie in (0,1/2)")
     polynomials=(upper or cross or args.polynomial_local or args.extend_own_hinge or
                  row_efficiency or args.local_bias_slope is not None)
     limits=(Q(1,2),Q(1)) if upper else (Q(0),Q(1,2))
@@ -453,7 +457,7 @@ def main():
         unit_trial=(q-6*C+3*H).subs({U:sp.Rational(1,2),V:sp.Rational(1,2),B:0})
         assert sp.cancel(unit_trial-q*q*(3+q)/8)==0
         _,_,h1,c1=scaled_row_moments(H,C)
-        ratio=Interval(Q(9,20),Q(11,20))
+        ratio=Interval(Q(1,2)-args.scaled_radius,Q(1,2)+args.scaled_radius)
         offset=Interval(Q(0),Q(1,10))
         refined=args.lo>=Q(1,20)
         slope=Interval(Q(-23,200),Q(-19,200)) if refined else Interval(Q(-1,8),Q(-1,12))

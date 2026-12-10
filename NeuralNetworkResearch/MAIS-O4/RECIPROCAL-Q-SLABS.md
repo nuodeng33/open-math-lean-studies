@@ -1,8 +1,8 @@
-# Reciprocal row certificates on activation intervals
+# Exact first planar packing cap at every sparsity
 
 For every
 $$
-q=1-S\ \in\ [1/50,1/20]\cup[71/500,1),
+q=1-S\ \in\ (0,1),
 $$
 the three-feature frontier at the first planar cap is exactly the optimized [symmetric equilateral value](EQUILATERAL-ALL-SPARSITIES.md):
 $$
@@ -10,9 +10,18 @@ P_{3,2,1-q}(1/2)=q-3A(q).
 $$
 Every optimizer at this cap has the all-negative equilateral Gram geometry and equal column lengths and biases, up to relabeling and orthogonal transformations.
 
-An independent [scaled sparse-end certificate](SPARSE-RECIPROCAL-FIRST-CAP.md) gives the same value and optimizer for $0<q\le1/50$ at the first cap.
+The activation-slab cover runs from $1/50$ to $1$. The [scaled sparse-end certificate](SPARSE-RECIPROCAL-FIRST-CAP.md) gives the same value and optimizer for $0<q\le1/50$ at the first cap.
 
-There is a common $\delta>0$ such that the same three-feature conclusion holds for $1/2\le c\le1/2+\delta$ throughout this activation interval. The [dense plateau theorem](DENSE-FIRST-CAP.md) supplies the conclusion near $q=1$. On the remaining compact interval the [full angular Hessian](EQUILATERAL-LOCAL-STABILITY.md) is positive definite after removing rotations. If no common $\delta$ existed there, some sequence of nonequilateral global optimizers would have caps tending to $1/2$ and activations tending to a point of that interval. The [uniform compact search bound](ATTAINMENT-AND-PLANAR-JUMPS.md#1-a-common-compact-search-domain) gives a convergent subsequence of optimizers. Its limit must be the unique equilateral optimizer at the limit activation, contradicting strict local minimality in a neighborhood of the limit. By taking $\delta<1/\sqrt2-1/2$, the corresponding five-feature value is $2v+q-3A(q)$, where $v=q/3-q^2/4$ is the variance and projective packing limits the number of represented features to three.
+There is a common $\delta>0$ such that the same three-feature conclusion holds for $1/2\le c\le1/2+\delta$ at every interior activation. The [high-sparsity frontiers](UNIFORM-THREE-FEATURE-FRONTIER.md) supply the conclusion near $q=0$ and the [dense plateau theorem](DENSE-FIRST-CAP.md) supplies it near $q=1$. On the remaining compact interval the [full angular Hessian](EQUILATERAL-LOCAL-STABILITY.md) is positive definite after removing rotations. If no common $\delta$ existed there, some sequence of nonequilateral global optimizers would have caps tending to $1/2$ and activations tending to a point of that interval. The [uniform compact search bound](ATTAINMENT-AND-PLANAR-JUMPS.md#1-a-common-compact-search-domain) gives a convergent subsequence of optimizers. Its limit must be the unique equilateral optimizer at the limit activation, contradicting strict local minimality in a neighborhood of the limit.
+
+Choose $\delta<1/\sqrt2-1/2$. Projective packing and the [constrained infimum below the first cap](SIMPLEX-JUMPS.md#the-first-packing-jump-at-every-sparsity) give, for every planar $m\ge3$ and $v=q/3-q^2/4$,
+$$
+P_{m,2,1-q}(c)=
+\begin{cases}
+(m-2)v, &0\le c<1/2,\\
+(m-3)v+q-3A(q), &1/2\le c\le1/2+\delta.
+\end{cases}
+$$
 
 The proof extends the [reciprocal row method at fixed activation probabilities](MIDDLE-FIRST-CAP.md) to activation intervals with the optimal symmetric offset in either hinge chamber. The comparison makes no symmetry assumption on the optimizer.
 
@@ -71,6 +80,8 @@ For a ratio $u\ge R\ge1$, condition on the other partner and on the own input an
 | Activation interval | Accepted rational subintervals |
 | --- | ---: |
 | $[1/50,1/20]$ | 243 |
+| $[1/20,71/500]$ | 377 |
+| $[1/10,71/500]$ | 173 |
 | $[71/500,89/500]$ | 295 |
 | $[89/500,19/100]$ | 50 |
 | $[19/100,1/5]$ | 164 |
@@ -109,6 +120,8 @@ Run the following from the repository root with SymPy and Node.js available. The
 
 ```text
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.02 0.05 --extend-own-hinge --scaled-local --nonnegative-offset --width 1/4096 --jobs 4
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.05 0.142 --extend-own-hinge --scaled-local --nonnegative-offset --width 1/4096 --jobs 3
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.10 0.142 --extend-own-hinge --scaled-local --scaled-radius 1/50 --nonnegative-offset --width 1/4096 --jobs 3
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.142 0.178 --extend-own-hinge --nonnegative-offset --width 1/8192 --jobs 4
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.178 0.19 --extend-own-hinge --nonnegative-offset --width 1/4096 --jobs 1
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.19 0.20 --polynomial-local --width 1/4096 --jobs 4
