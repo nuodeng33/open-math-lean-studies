@@ -32,3 +32,7 @@ The new [finite-parameter O51 theorem](MAIS-O51/GLOBAL-STRUCTURE.md) uses the on
 ### Pre-publication decisions on deposit eligibility
 
 The depositor authorizes publication of each eligible work immediately. Editorial engagement, journal review and the breadth of the remaining research program are independent. The records establish targeted human project direction and extensive AI mathematical work. Which additional human research underlies each new manuscript, if any, remains unverified on the current evidence. Sources and dispositions are recorded individually in the [release register](release/STATUS.md). The public MF-25 and Taylor32 bylines and disclosures provide presentation precedent. No new approval process is introduced.
+
+### O51 local critical surface
+
+Keep the [local critical surface classification](MAIS-O51/LOCAL-BOUNDARY.md) with the existing O51 phase analysis. Bias profiling and the expansion of the same paired reconstruction risk connect the result to the finite-parameter transition. Its local classification and new first-order region do not evaluate the entire global phase surface. Record the proof and exact replay on the research branch for independent review before updating the existing O51 thread. No new manuscript is opened for this result.

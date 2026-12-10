@@ -28,7 +28,7 @@ $$Sq z_*^2+(q/2+2S^2)z_*-q^2/4=0.$$
 Write H_-(S)=H_-(z_*). Define
 $$\lambda_{\rm loc}(I,S)=\tfrac12[Iv-\min(H_+(S),H_-(S))].$$
 
-For lambda below this number there is a direction with Q<0, hence the pure point is not a local minimum. For lambda strictly above it, Q is strictly positive on all nonzero directions: for t!=0 use the optimized coefficients, while t=0 gives the positive quadratic norm on the remaining variables (q>0, I>0). Continuity and compactness of the unit sphere give a positive minimum of Q there. The uniform expansion proves strict local minimality. At equality the higher-order terms are not settled. The other pure storage point is obtained by swapping feature labels and scaling the objective by I, giving threshold I lambda_loc(1/I,S).
+For lambda below this number there is a direction with Q<0, hence the pure point is not a local minimum. For lambda strictly above it, Q is strictly positive on all nonzero directions: for t!=0 use the optimized coefficients, while t=0 gives the positive quadratic norm on the remaining variables (q>0, I>0). Continuity and compactness of the unit sphere give a positive minimum of Q there. The uniform expansion proves strict local minimality. The [critical-surface extension](LOCAL-BOUNDARY.md) treats equality by profiling the terms of orders three through five. The other pure storage point is obtained by swapping feature labels and scaling the objective by I, giving threshold I lambda_loc(1/I,S).
 
 At I=1,S=1/2 the minimizing branch is negative and
 $$\lambda_{\rm loc}=(80\sqrt{10}-235)/768\simeq 0.0234143396.$$
