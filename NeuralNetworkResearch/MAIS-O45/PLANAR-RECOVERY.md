@@ -1,6 +1,6 @@
 # Exact finite-width slices and the large-width boundary for four signed axes
 
-Consider part (1) of [MAIS-O45](https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/open-problems/MAIS-O45.md), with its nonnegative encoder, unit-ball atoms and injective recovery requirement. Write \(\tau=\alpha/2,\ \beta=\arccos(1-\varepsilon),\ q=1-S\). Angles in this note are in radians. All claims hold for every \(0<S<1\).
+Consider part (1) of [MAIS-O45](https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/open-problems/MAIS-O45.md), with its nonnegative encoder, unit-ball atoms and injective recovery requirement. The parameter domain is \(d\ge4,\ \alpha>0,\ 0<\varepsilon<1/2\). Write \(\tau=\alpha/2,\ \beta=\arccos(1-\varepsilon),\ q=1-S\). Angles in this note are in radians. All claims hold for every \(0<S<1\).
 
 | Parameters | Conclusion |
 |---|---|
@@ -64,7 +64,7 @@ When \(\beta\ge\pi/4\), assign each signed axis to the quadrant immediately coun
 
 For \(4\le d\le6\) at most two quadrants have more than one atom. Permute whole quadrant configurations so that two singleton quadrants are adjacent. They each contain only the diagonal. The signed axis between them has no qualifying atom when \(\beta<\pi/4\). This exhibits a failing optimum and completes the finite-width classification stated above.
 
-## 4. Seven atoms are necessary and sufficient to improve the \(45^\circ\) tolerance
+## 4. The seven-atom switch for \(1\le\tau<\sqrt2\)
 
 In an optimal quadrant with at least two atoms the extreme angles **strictly** straddle the diagonal. It suffices to rule out a rightmost diagonal \(t\). Near the corner \((1,1)\) only \(t\) is used, since on the diagonal the residual is \(\tau t\), strictly inside every other support constraint. Choose an interior point \(h_1\) where a different atom \(u\) is used, and a point \(h_0\) in that corner neighborhood larger than \(h_1\) in both coordinates. Throughout their segment \(u\cdot h\ge u\cdot h_1>\tau\), so the zero code never optimizes. The unique optimal code varies continuously (compactness and uniqueness from §3). Therefore at some point \(t\) and another direction are both used: otherwise the connected segment would be covered by the two disjoint closed sets where the coefficient of \(t\) vanishes or where all the other coefficients vanish. Hence both coefficients are positive on an open patch. There \(y\cdot t^\perp<0\) by the two support equations, and \(h\cdot t^\perp<y\cdot t^\perp\) by the other atom's strictly negative \(t^\perp\) component. The derivative comparison in §3 is strict on this patch. The singleton diagonal has derivative zero, so counterclockwise rotation strictly improves the expected gain. The leftmost case follows by reflection. The same argument applies to any optimum of the isolated quadrant with two allowed atoms: it strictly improves on the one-atom optimum by adding an input-aligned atom as in §1, so both atoms are indispensable.
 
@@ -120,7 +120,11 @@ The probability off the axes is \((1-S^2)^2\le4q^2\). Consequently every global 
 \[
 \boxed{\quad 16[1-\cos(\pi/N)]<C,\qquad N=4\lfloor d/4\rfloor .\quad}
 \]
-All choices in this check depend only on \((\tau,\varepsilon,d)\); the positive factor \(q^2\) cancels. This proves the width-asymptotic assertion, including at \(\tau=1\).
+In particular the trisection choice above gives the sufficient integer width
+\[
+d_0=4\left(1+\left\lfloor\frac{\pi}{\sqrt{2C}}\right\rfloor\right).
+\]
+For \(d\ge d_0\), one has \(N\ge d_0>\sqrt8\,\pi/\sqrt C\), and \(16[1-\cos(\pi/N)]\le8\pi^2/N^2<C\). All choices depend only on \((\tau,\varepsilon)\); the positive factor \(q^2\) cancels. This proves the width-asymptotic assertion, including at \(\tau=1\).
 
 For a numerical-width consequence with exact margins, set \(\alpha=2,\ \varepsilon=1/4\). For **every** \(S\in(0,1)\), widths \(4,5,6\) fail, whereas every \(d\ge65536\) recovers. Indeed, the caps with \(\cos\beta=3/4\) are themselves disjoint. When the missing axis is \(e_1\), use the rectangle
 \[

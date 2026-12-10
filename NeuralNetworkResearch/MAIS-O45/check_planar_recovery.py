@@ -22,8 +22,9 @@ def code(h, rays, tau):
     """Enumerate zero, one and two supporting rays, accepting by primal and dual KKT."""
     candidates = [({}, h)]
     for i, u in enumerate(rays):
-        a = dot(u, h) - tau
-        if a > 0:
+        excess = dot(u, h) - tau
+        if excess > 0:
+            a = excess / dot(u, u)
             candidates.append(({i: a}, (h[0] - a * u[0], h[1] - a * u[1])))
     for i, j in combinations(range(len(rays)), 2):
         u, v = rays[i], rays[j]
@@ -42,6 +43,49 @@ def code(h, rays, tau):
             assert gain == dot(h, h) - dot(y, y) - 2 * tau * sum(coeffs.values())
             return gain, coeffs, y
     raise AssertionError("No KKT-optimal code found")
+
+
+def dual_gain(h, rays, tau):
+    """Squared distance to {y : u.y <= tau} by polygon faces and vertices."""
+    points = [h]
+    for u in rays:
+        if dot(u, u):
+            s = (dot(u, h) - tau) / dot(u, u)
+            points.append((h[0] - s * u[0], h[1] - s * u[1]))
+    for u, v in combinations(rays, 2):
+        area = det(u, v)
+        if area:
+            points.append((tau * (v[1] - u[1]) / area, tau * (u[0] - v[0]) / area))
+    return min((h[0] - x)**2 + (h[1] - y)**2 for x, y in points
+               if all(dot(u, (x, y)) <= tau for u in rays))
+
+
+def check_mixed_dictionary():
+    quadrant = (unit(F(1, 3)), unit(F(1, 2)))
+    rays = tuple((sx*x, sy*y) for sx, sy in product((-1, 1), repeat=2) for x, y in quadrant)
+    mixed = rays + (rays[0], (F(3, 4), F(0)), (F(0), F(0)))
+    grid = (F(-1), -F(4, 5), F(0), F(4, 5), F(1))
+    for tau, h in product((F(1), F(5, 4)), product(grid, repeat=2)):
+        gain, coeffs, _ = code(h, mixed, tau)
+        assert gain == dual_gain(h, mixed, tau)
+        assert all(h[0]*mixed[i][0] > 0 and h[1]*mixed[i][1] > 0 for i in coeffs)
+        assert gain == dual_gain((abs(h[0]), abs(h[1])), quadrant, tau)
+    # A nonunit optimum for the fixed *one-column code problem* strictly loses to normalization.
+    short = ((F(3, 4), F(0)),)
+    axis = (F(1), F(0))
+    assert code(axis, short, F(1, 4))[0] == dual_gain(axis, short, F(1, 4)) == F(4, 9)
+    assert dual_gain(axis, (axis,), F(1, 4)) == F(9, 16)
+    # Exact active-set transition: a residual on the second facet, with its coefficient zero.
+    assert code((F(5, 4), -F(1, 5)), (axis, (F(12, 13), -F(5, 13))), F(1))[1] == {0: F(1, 4)}
+    # In the frame with the quadrant diagonal along the first coordinate, this input
+    # is strictly interior to the square since (h[0] + abs(h[1]))^2 < 2.
+    h = F(297, 260), -F(31, 130)
+    left = (F(12, 13), -F(5, 13))
+    assert h[0] > abs(h[1]) and (h[0] + abs(h[1]))**2 < 2
+    _, coeffs, y = code(h, (left, axis), F(1))
+    assert coeffs == {0: F(1, 10), 1: F(1, 20)} and y == (F(1), -F(1, 5))
+    assert 2*(coeffs[1]*y[1] - (h[0] - 1)*h[1]) == F(809, 16900)
+    print("50 exact mixed-dictionary dual projections plus normalization and rotation fixtures passed")
 
 
 def check_quadrant_calculus():
@@ -101,7 +145,30 @@ def check_width_margin():
     print("Exact rational oracle deficit certifies the 65536-width example")
 
 
+def check_sparse_training_limit():
+    # tan((A+B)/2) = (x+y)/(1-xy), so tan(C/2) = (1-xy)/(x+y).
+    half_tangents = (F(0), F(1, 4), F(1, 3), F(1, 2), F(2, 3), F(3, 4), F(1))
+    count = 0
+    for x, y in product(half_tangents, repeat=2):
+        if x + y == 0:
+            continue
+        z = (1 - x*y) / (x+y)
+        if not 0 <= z <= 1:
+            continue
+        a, b, c = cosines = tuple(unit(t)[0] for t in (x, y, z))
+        assert sum(k*k for k in cosines) + 2*a*b*c == 1
+        assert min(1-a-2*b*c, 1-b-2*c*a, 1-c-2*a*b) >= 0
+        excess = sum(2*k*k - k**3 for k in cosines) - 1
+        assert excess >= 2*a*b*c*(a+b+c-1) >= 0
+        assert (excess == 0) == (sorted(cosines) == [0, 0, 1])
+        count += 1
+    assert count > 0
+    print(f"{count} rational triangle cases passed the sparse-limit equality test")
+
+
 if __name__ == "__main__":
     check_singleton_integral()
     check_quadrant_calculus()
+    check_mixed_dictionary()
     check_width_margin()
+    check_sparse_training_limit()
