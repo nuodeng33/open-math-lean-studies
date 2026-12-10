@@ -1293,9 +1293,11 @@ at mixed rank three by the paired obstruction and treated at
 mixed rank four by the three-offset rank bound.
 
 With a line intersection and a zero projected \(B\) column,
-the mixed-rank-four case is proved above. At mixed rank three
-the slot landings and nonlandings with a zero weight difference
-or vanishing \(\mathcal M(D)\) remain open. For plane intersection,
+the mixed-rank-four case is proved above. At mixed rank three,
+the [\(f\parallel h\) slot landings](#a-rank-three-slot-landing-in-the-five-unit-line-branch)
+also satisfy the strict bound. The other slot landings and
+nonlandings with a zero weight difference or vanishing
+\(\mathcal M(D)\) remain open. For plane intersection,
 the split-pair proof covers five nonzero projected columns, and
 the [slot landing](#a-zero-projected-readout-on-a-clean-slot-in-the-five-unit-plane-branch)
 and [nonlanding](#a-nonlanding-zero-projected-readout-in-the-five-unit-plane-branch)
@@ -2316,3 +2318,228 @@ Combining the counts proves \(\operatorname{rank}J\ge103\)
 and \(\lambda\ge103/2\). The slot-landing result and this
 nonlanding result together cover the plane intersection
 with one zero projected \(B\) readout.
+
+## A rank-three slot landing in the five-unit line branch
+
+Consider the \((3,5,1)\) line branch with one zero projected
+\(B\) readout, effective \(B\) mixed rank three, and extra
+homogeneous form proportional to a clean slot. Write the
+normalized extra form as \(z+b\), with readout \(\kappa e\),
+where \(e\) is the third \(A\) readout and \(\kappa b\ne0\).
+Let \(f\) be the homogeneous clean \(B\) mixed-null doubled
+function. This section proves \(\lambda\ge103/2\) under the
+additional condition that \(f\) is proportional to the third
+\(A\) harmonic form \(h\).
+
+### Projected ranks and the first supported directions
+
+Write the \(A\) forms as \(P,Q,h+d\), the homogeneous principal
+pair having signed ratios \(r,-r\), and the third form
+\(h=h_L+h_R=n\cdot x+t n\cdot y\) with \(n=(c,s)\) and
+\(csrt\ne0\). Use the notation \(z,w,m,n_0\) for the clean
+\(B\) forms, with pair ratios \(\sigma,-\sigma,\rho,-\rho\)
+after the common right rotation. The four effective
+\(B\) readouts after merging the homogeneous \(z\) contributions
+are
+\[
+ S+i e,\quad S-i e,\quad T+j e,\quad T-j e,
+ \qquad j=-(\sigma/\rho)i .
+\]
+The unmerged \(z\) readout is therefore \(S+(i-\kappa)e\),
+and the receiving pair's actual weight difference along \(e\)
+is \(2i-\kappa\). Put \(q=\sigma/\rho\).
+The polynomial \(f=z^2-w^2-q(m^2-n_0^2)\) in the homogeneous
+forms is pure and has zero constant. Write \(f=\mu h\),
+where \(\mu\ne0\). The \(A\) fundamental equation reads
+\(2dh+if=0\).
+
+The off-diagonal rank is \(30\) as in the zero projected
+column calculation. In the full cross-null kernel, the
+projected \(S,T\), and constant channels contribute
+\(13,14,15\) ranks. In \(S\) there are nine directions
+from the clean pair and the constant, one from the other
+pair's square, and three \(A\) mixed ranks. In \(T\) the
+clean pair gives nine, the functions \(z,z^2\) supply two
+more from their linear and nonradial restrictions to the
+pair zero plane, and the \(A\) mixed ranks give three.
+The constant channel has nine additive and six diagonal
+mixed ranks. The scalar square span contains \(1,z,z^2\)
+from the constant unit, the clean \(z\) square and
+\((z+b)^2\). This also recovers the pure \(A\)-fundamental
+function \(f\) by the effective \(B\) mixed-null combination.
+The projected \(A\) quotient therefore has 14 ranks.
+In addition to the earlier 13 (nine own directions, one
+from the third square, and three \(B\) mixed ranks), it
+has the pure \(f=\mu h\) direction outside the principal
+mean plane. If a term in the third square were used to
+produce this purely linear function, its nonradial
+quadratic restriction to the principal zero plane
+could not be canceled. Thus the total projected cross-null
+count is \(56\).
+
+On \(I\), the output squares give nine ranks, the third
+unit's own affine variations give three more, and the
+principal syzygy gives \(PQ\) as a thirteenth direction.
+Call this supported subspace \(\mathcal A\).
+These counts use the \(h=0\) quadratic restriction
+calculation from the split-pair proof. Here the scalar
+square intersection with the \(A\) sector is
+\(\operatorname{span}\{1,z,P^2,Q^2,(h+d)^2,h\}\).
+The pure \(A\)-fundamental intersection of \(\mathcal A\)
+is exactly \(\mathbb R h\), by the same restriction
+calculation. All \(\mathcal A\) directions have zero \(B\)
+mixed skew. We next exhibit three further supported
+cross-null ranks in all cases.
+
+### Three additional supported ranks
+
+If \(d=0\), the earlier thirteen directions contain the
+whole homogeneous \(A\) quadratic and constant sector.
+The extra input variations \((z+b)g\), with \(g\) homogeneous
+in the \(B\) harmonics, may then be counted after removing
+\(bg\), which is an \(A\)-doubled function. The resulting
+\(z g\) gives three new directions modulo
+\(1,z^2,w^2,m^2,n_0^2\). On \(z=0\) the restrictions of
+\(w^2,m^2,n_0^2\) and both radial forms are independent,
+as in the earlier rank-four slot-landing calculation.
+This restriction argument uses the independent reflected
+pair maps, and still applies at mixed rank three.
+The only pure \(A\) fundamental in the earlier supported
+space is \(h=\mu^{-1}f\), which is already in the five
+homogeneous \(B\) square and constant directions.
+Thus the three additional directions remain independent
+modulo \(\mathcal A\).
+
+If \(d\ne0\), then \(i\) and \(j\) are nonzero.
+The extra input variation in direction \(w\) gives a
+nonzero \(B\) mixed-skew coordinate. Define \(G_z,G_m\)
+as the pure radial functions of the two \(B\) pairs.
+For example \(G_z=z(z_L-z_R)\) modulo constants,
+and \(G_m=m(m_L-m_R)\) modulo constants.
+The nonreceiving radial variation gives \(G_m\) on \(I\)
+since \(j\ne0\). It lies outside \(\mathbb R h\):
+its left code is the second-pair doubled axis, which
+is not parallel to the left code of \(f\).
+The two radial functions satisfy
+\[
+ 2(G_z-qG_m)=f_L-f_R=\mu(h_L-h_R).
+\]
+This follows by writing each radial function as one half
+of the difference between the left and right pure
+doubled contributions of its pair difference. In
+particular \(G_z,G_m,h\) are independent, since \(G_m\)
+has left code independent of that of \(h_L\).
+If \(2i-\kappa\ne0\), the receiving clean radial variation
+gives \(G_z\) on \(I\), so the two radial directions and
+the extra skew direction complete the count.
+
+It remains to obtain the third rank when \(2i=\kappa\).
+An \(A\) principal radial variation gives the scalar
+function \(G_A=x_1^2-r^2y_1^2\) on \(I\), up to constants.
+The two principal radial functions are opposite modulo
+constants and their readout difference is
+\(-(t/r)e\ne0\). If \(G_A\) is independent of
+\(\mathcal A+\mathbb R G_m\), it provides the required
+rank in addition to \(G_m\) and the skew direction.
+
+Otherwise count modulo \(\mathcal A+\mathbb R G_m\).
+Let \(D_L,D_R\) be the actual pure left and right doubled
+terms of \(A\) on \(e\), and set \(\Delta=D_L-D_R\).
+Modulo constants,
+\[
+ \Delta=(h_L^2-h_R^2)
+ -\frac{t}{2r}\big((x_1^2-r^2y_1^2)-(x_2^2-r^2y_2^2)\big).
+\]
+The bracket is \(2G_A\) modulo constants. The
+third \(A\) variation
+\((h+d)(h_L-h_R)\) therefore provides a lift of
+\(\Delta\) with linear remainder \(d(h_L-h_R)\),
+using \(G_A\) to account for the bracket. With
+\(\widetilde z=z_L-z_R\), the \(A\) doubled cancellation
+gives \(b\widetilde z=-\Delta/(2\kappa)\) on the grid.
+The extra input derivative
+\((z+b)\widetilde z\) then gives, after removing the
+lift of \(b\widetilde z\),
+\[
+ G_z+\frac{d}{2\kappa}(h_L-h_R).
+\]
+Since \(2dh+i\mu h=0\) and \(2i=\kappa\), its residue
+modulo \(\mathbb R h+\mathbb R G_m\) is
+\((3\mu/8)(h_L-h_R)\), which is nonzero. All these
+directions have zero \(B\) mixed skew, so this third
+rank is independent of the earlier skew direction.
+
+In every case the supported count is at least sixteen,
+and the overall rank is at least \(30+56+16=102\).
+
+### A normal direction at rank 102
+
+Introduce a split-offset parameter \(a\) with
+\(b(a)=b+a\), holding the offset difference \(a-b(a)\)
+fixed. The two repeated readouts are taken to have
+\(S\)-coefficients
+\[
+ c_1=-b(a)/(a-b(a)),\qquad c_2=a/(a-b(a)).
+\]
+Their coefficients \(i_1,i_2\) on \(e\) are determined by
+\(i_1+i_2=i,\ ai_1+b(a)i_2=\kappa b\). At \(a=0\)
+this gives the original readouts and offsets. The quadratic
+and fundamental outputs remain fixed, and the constant unit
+compensates the change in the constant. This is an analytic
+exact curve.
+
+In the two repeated slots take input changes
+\(c_2 h_L,-c_1 h_L\), with all input derivatives rescaled
+by the common derivative factor of the square. Their
+projected \(S\) output is \(c_1c_2(a-b(a))h_L\).
+The \(I\) off-diagonal part is a fixed multiple of
+\(z_R h_L\), since \(c_2i_1-c_1i_2=\kappa b/(a-b(a))\).
+Cancel it by an opposite-side input variation of the
+third \(A\) unit. The resulting image is full cross-null
+along the curve and its base image is supported on \(I\).
+
+Let \(L_B=\{z=w=0\}\) in formal \(B\) coordinates.
+Use the linear test of the \(S\) channel obtained by
+taking the trace-free homogeneous restriction to \(L_B\)
+modulo the line of \(F=f|_{L_B}\). This first discards
+affine \(B\) terms. The separate restrictions of
+\(f_L,f_R\) are independent: in the receiving coordinates
+their codes are \(1-q u_0\) and \(1-q^{-1}\overline u_0\),
+whose ratio is \(-q^{-1}\overline u_0\), nonreal.
+Since \(f=\mu h\), the test therefore detects \(h_L\).
+All 56 previously counted cross-null quotient directions
+are killed by the test, because the \(S\) directions
+from the other pair restrict only along \(F\).
+The test is zero on the counted \(I\)-supported space.
+Extend it off the full cross-null subspace to annihilate
+the 30 chosen independent cross directions by linear
+algebra. At rank 102 this defines a normal test for the
+full Jacobian.
+
+At the base point the image of the cross-null variation
+above can be removed by a combination of the sixteen
+counted \(I\)-supported directions, since together the
+counts equal 102. Continue their parameter representatives
+smoothly along the exact curve. These correcting directions
+stay cross-null and have zero derivative under the
+\(S\) test. The output-square copies take values in \(I\),
+and the \(A\) input variations cannot have an \(S\)
+component. Nonreceiving pair variations also have zero
+\(S\) component. In the receiving pair, the only
+possible \(S\)-quadratic terms of the continued input
+representatives are multiples of \(z\) or \(w\), since
+the split changes only the offsets and readouts.
+Thus they restrict to zero on \(L_B\) throughout the
+curve. This applies in particular to the extra-slot
+skew and radial variations and to the original receiving
+radial variations. Any constant removed in these
+representatives is irrelevant to the test. The correction
+therefore leaves the tested first derivative unchanged.
+It is nonzero because \(c_1c_2(a-b(a))\) has nonzero
+derivative at zero and the test detects \(h_L\).
+
+The corrected variation is right-null at the base point.
+The exact-deformation normal Hessian argument gives
+\(\lambda\ge103/2\) when the rank is 102. Higher rank
+gives the bound directly. The rank-three slot landing
+with \(f\) not proportional to \(h\) is outside this proof.

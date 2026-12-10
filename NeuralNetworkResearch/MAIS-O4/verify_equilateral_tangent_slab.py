@@ -82,6 +82,18 @@ def recenter_ratio(pair, center):
     return tuple(recenter(poly,center) for poly in pair)
 
 
+def tilt_centered_poly(poly, slope):
+    """Replace the centered bias by w + slope*(u + v)."""
+    result={}
+    for (u,v,b,q), coefficient in poly.items():
+        for i in range(b+1):
+            for j in range(b-i+1):
+                key=(u+i,v+j,b-i-j,q)
+                term=coefficient*comb(b,i)*comb(b-i,j)*slope**(i+j)
+                result[key]=result.get(key,Q(0))+term
+    return {key:coefficient for key,coefficient in result.items() if coefficient}
+
+
 class Evaluation:
     def __init__(self, intervals):
         self.intervals = intervals
@@ -143,7 +155,7 @@ def moment_derivatives(H,C,reference):
             for key,model in models.items()}
 
 
-def cleared_hessian(H,C,reference,row_efficiency,bias_slope):
+def cleared_hessian(H,C,reference,row_efficiency,bias_slope,bias_tilt=Q(0)):
     h,c = sp.cancel(U*V*H),sp.cancel(U*V*C)
     if row_efficiency:
         denominator=1+U*U+V*V
@@ -160,7 +172,12 @@ def cleared_hessian(H,C,reference,row_efficiency,bias_slope):
     # Multiply T H - C² by (UV)² and the potential denominator.
     forms=(denominator*U*V*h,potential_numerator*U*V*h,denominator*c*c)
     matrices=[directions.T*sp.hessian(form,ROW)*directions for form in forms]
-    return {(i,j):[sorted(recenter(to_poly(mat[i,j],SHAPE),reference).items())
+    def local_terms(expr):
+        terms=recenter(to_poly(expr,SHAPE),reference)
+        if bias_tilt:
+            terms=tilt_centered_poly(terms,bias_tilt)
+        return sorted(terms.items())
+    return {(i,j):[local_terms(mat[i,j])
                    for mat in matrices]
             for i in range(3) for j in range(i,3)}
 
@@ -185,9 +202,13 @@ def center_beta(qc,stationary,limits):
 def nodeset(x):return [float(x.lo),float(x.hi)]
 
 
-def local_boxes(beta,upper_hinge,cross_hinge,polynomial_local):
+def local_boxes(beta,upper_hinge,cross_hinge,polynomial_local,bias_tilt):
     """Choose a convex box lying in the selected hinge chamber."""
     half=Q(1,2)
+    if bias_tilt:
+        ratio=(half-Q(9,500),half+Q(9,500))
+        width=Q(3,250)
+        return [(ratio,ratio,(beta.lo-width,beta.hi+width))]
     if cross_hinge:
         radius=Q(".0175")
         ratio=(half-radius,half+radius)
@@ -222,7 +243,7 @@ def local_boxes(beta,upper_hinge,cross_hinge,polynomial_local):
     ]
 
 
-def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hinge,polynomial_local,row_efficiency,nonnegative_offset):
+def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hinge,polynomial_local,row_efficiency,nonnegative_offset,bias_tilt):
     qc=(qlo+qhi)/2
     rad=(qhi-qlo)/2
     qi=Interval(qlo,qhi)
@@ -278,10 +299,20 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
     min_ratio=Q(0) if row_efficiency else 1/(4*max_ratio)
 
     translated,reference=local_data
-    fixture=local_boxes(bi,upper_hinge,cross_hinge,polynomial_local)
+    fixture=local_boxes(bi,upper_hinge,cross_hinge,polynomial_local,bias_tilt)
     for (ul,uh),(vl,vh),(bl,bh) in fixture:
         assert ul<Q(1,2)<uh and vl<Q(1,2)<vh
-        assert bl<bi.lo<=bi.hi<bh and 1-uh-vh+bl>0
+        assert bl<bi.lo<=bi.hi<bh
+        if bias_tilt:
+            # Check the affine hinge differences in tilted coordinates.
+            u_delta=(ul-Q(1,2),uh-Q(1,2))
+            v_delta=(vl-Q(1,2),vh-Q(1,2))
+            assert bl-Q(1,2)+min((bias_tilt-1)*u for u in u_delta)+bias_tilt*v_delta[0]>0
+            assert bl-Q(1,2)+min((bias_tilt-1)*v for v in v_delta)+bias_tilt*u_delta[0]>0
+            shifts=[(bias_tilt-1)*(u+v) for u,v in product(u_delta,v_delta)]
+            assert bl+min(shifts)>0 and bh+max(shifts)<1
+            continue
+        assert 1-uh-vh+bl>0
         if cross_hinge:
             assert 0<bl and bh<ul+vl
         elif upper_hinge:
@@ -300,6 +331,7 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
         "crossHinge":cross_hinge,
         "rowEfficiency":row_efficiency,
         "nonnegativeOffset":nonnegative_offset,
+        "localBiasTilt":float(bias_tilt),
         "localModel":{":".join(map(str,key)):[[[*powers,float(c)] for powers,c in poly] for poly in model]
                       for key,model in translated.items()},
     }
@@ -324,6 +356,7 @@ def main():
     parser.add_argument("hi",type=Q)
     parser.add_argument("--width",type=Q,default=Q(1,512))
     parser.add_argument("--jobs",type=int,default=1)
+    parser.add_argument("--prefix-end",type=Q)
     chambers=parser.add_mutually_exclusive_group()
     chambers.add_argument("--upper-hinge",action="store_true")
     chambers.add_argument("--cross-hinge",action="store_true")
@@ -331,10 +364,14 @@ def main():
     parser.add_argument("--row-efficiency",action="store_true")
     parser.add_argument("--nonnegative-offset",action="store_true")
     parser.add_argument("--local-bias-slope",type=Q)
+    parser.add_argument("--tilted-local",action="store_true")
     args=parser.parse_args()
     if not 0<args.lo<args.hi<1 or args.width<=0 or args.jobs<1:
         parser.error("require 0<lo<hi<1, positive width, and at least one worker")
     upper,cross=args.upper_hinge,args.cross_hinge
+    if args.tilted_local and (not upper or not args.local_bias_slope or args.local_bias_slope<=0):
+        parser.error("--tilted-local requires --upper-hinge and a positive --local-bias-slope")
+    bias_tilt=args.local_bias_slope/2 if args.tilted_local else Q(0)
     row_efficiency=args.row_efficiency
     polynomials=upper or cross or args.polynomial_local or row_efficiency or args.local_bias_slope is not None
     limits=(Q(1,2),Q(1)) if upper else (Q(0),Q(1,2))
@@ -355,13 +392,18 @@ def main():
                     for key,value in cleared_hessian(
                         *row_moments(a,b),reference,row_efficiency,args.local_bias_slope).items()}
     elif polynomials:
-        translated=cleared_hessian(*symmetric_moments[upper],reference,row_efficiency,args.local_bias_slope)
+        translated=cleared_hessian(*symmetric_moments[upper],reference,row_efficiency,
+                                  args.local_bias_slope,bias_tilt)
     else:
         translated=moment_derivatives(*symmetric_moments[upper],reference)
     n=ceil((args.hi-args.lo)/args.width)
     step=(args.hi-args.lo)/n
-    original=[(args.lo+i*step,args.lo+(i+1)*step) for i in range(n)]
-    assert original[0][0]==args.lo and original[-1][1]==args.hi
+    end=args.prefix_end if args.prefix_end is not None else args.hi
+    prefix=(end-args.lo)/step
+    if prefix.denominator!=1 or not 0<prefix<=n:
+        parser.error("--prefix-end must be an interior or final endpoint of the original slab grid")
+    original=[(args.lo+i*step,args.lo+(i+1)*step) for i in range(int(prefix))]
+    assert original[0][0]==args.lo and original[-1][1]==end
     assert all(a[1]==b[0] for a,b in zip(original,original[1:]))
     local_data=(translated,reference)
 
@@ -372,7 +414,7 @@ def main():
             lo,hi=pending.pop()
             try:
                 verify_slab(lo,hi,stationary,models,limits,local_data,upper,cross,polynomials,
-                            row_efficiency,args.nonnegative_offset)
+                            row_efficiency,args.nonnegative_offset,bias_tilt)
             except Uncertified as error:
                 if hi-lo<=Q(1,2**20):raise
                 midpoint=(lo+hi)/2
@@ -384,7 +426,7 @@ def main():
 
     with ThreadPoolExecutor(max_workers=args.jobs) as workers:
         count=sum(workers.map(certify,original))
-    print("complete slab cover",args.lo,args.hi,"slabs",count,flush=True)
+    print("complete slab cover",args.lo,end,"slabs",count,flush=True)
 
 
 if __name__=="__main__":

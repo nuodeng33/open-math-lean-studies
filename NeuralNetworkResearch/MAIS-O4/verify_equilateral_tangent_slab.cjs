@@ -151,6 +151,13 @@ const ratioSpan=around(...fixture.ratios);
 if(rowEfficiency)ratioSpan[0]=0;
 const range=[ratioSpan,ratioSpan];
 const locals=(fixture.localBoxes||[fixture.localBox]).map(box=>box.map(span=>within(...span)));
+const biasTilt=fixture.localBiasTilt?around(fixture.localBiasTilt,fixture.localBiasTilt):null;
+
+function inLocalBox(box){
+   const [u,v,b]=box;
+   const coordinates=biasTilt?[u,v,sub(b,mul(biasTilt,sub(add(u,v),one)))]:box;
+   return locals.some(local=>coordinates.every((x,i)=>x[0]>=local[i][0]&&x[1]<=local[i][1]));
+}
 
 function positiveDefinite3(mat){
    const d0=mat[0][0];
@@ -271,7 +278,7 @@ for(const [pA,pB] of [[0,0],[0,1],[1,1]]){
  while(stack.length){
     const box=stack.pop(); count++;
     if(pA===pB && box[0][0]>box[1][1])continue;
-    if(pA===0&&pB===0&&locals.some(local=>box.every((x,i)=>x[0]>=local[i][0]&&x[1]<=local[i][1])))continue;
+    if(pA===0&&pB===0&&inLocalBox(box))continue;
     // At a fixed centered intercept, the analytic sign comparison
     // bounds the mixed row by the all-negative row when Bneg >= u+v-1.
     if(pA||pB){

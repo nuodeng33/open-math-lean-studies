@@ -2,7 +2,7 @@
 
 For every
 $$
-q=1-S\ \in\ [19/100,4/5]\ \cup\ [89999/100000,90001/100000],
+q=1-S\ \in\ [19/100,90001/100000],
 $$
 the three-feature frontier at the first planar cap is exactly the optimized [symmetric equilateral value](EQUILATERAL-ALL-SPARSITIES.md):
 $$
@@ -33,6 +33,8 @@ On a convex local box in $(u,v,B)$ the driver verifies the hinge inequalities an
 The upper-chamber check and the optional `--polynomial-local` check in the lower chamber clear the denominators first, multiplying $M$ by the positive factor $(uv)^2(1+4u^2)(1+4v^2)$. The resulting polynomial and its gradient still vanish at the reference. Its Hessian coefficients are combined with interval bounds on $A$ and $\kappa$ before evaluating the polynomial on a box. This preserves cancellations across the two moment terms.
 
 The optional rational `--local-bias-slope` uses the directions $(1,-1,0)$, $(1,1,r)$ and $(0,0,1)$ for input slope $r$ in the cleared Hessian. This invertible change of basis makes a narrow bias direction easier to enclose.
+
+With `--upper-hinge --tilted-local` the slope also changes the convex local domain. The box uses coordinates $(u,v,B-r(u+v-1)/2)$. The transformed Hessian uses the congruence above and substitutes the tilted bias into its centered coefficients. Affine interval bounds check the hinge inequalities on the entire tilted box. The exterior checker omits a box only if its transformed interval bounds lie inside the certified local domain.
 
 The `--cross-hinge` mode encloses the moving bias on both sides of $1/2$. In the local ratio box it uses a separate polynomial for each sign pair of $B-u$ and $B-v$. The correction terms join with continuous second derivatives because their positive-part powers have exponent at least three. Each interval box certifies every chamber it can intersect. This covers the crossing within the stated activation interval.
 
@@ -69,11 +71,16 @@ The optional `--nonnegative-offset` starts the exterior comparison at $B=0$. The
 | $[19/25,77147/100000]$ | 24 |
 | $[77147/100000,77151/100000]$ | 1 |
 | $[77151/100000,4/5]$ | 59 |
+| $[4/5,18169823/20500000]$ | 279 |
+| $[18169823/20500000,89999/100000]$ | 28 |
+| $[88999/100000,89001/100000]$ | 1 |
 | $[89999/100000,90001/100000]$ | 1 |
 
 The adaptive driver splits an activation subinterval if a comparison cannot be certified with its current enclosures. A cover is accepted only after every subinterval passes, including its endpoints. Floating-point midpoint proposals are enclosed by the directed interval arithmetic before use.
 
 The $[89999/100000,90001/100000]$ cover also replays as one slab with `--upper-hinge --nonnegative-offset --local-bias-slope 9/5`.
+
+For the cover starting at $4/5$, the `--prefix-end` option preserves the original activation grid and polynomial center and replays the certified initial slabs. Its endpoint must lie on that grid. The tilted-box mode verifies the continuation to $0.89999$ and the overlapping cover centered at $0.89$.
 
 Run the following from the repository root with SymPy and Node.js available. The optional worker count controls parallel subinterval checks.
 
@@ -94,5 +101,8 @@ python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.74 
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.76 0.77147 --cross-hinge --local-bias-slope 4/3 --width 1/2048 --jobs 3
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.77147 0.77151 --cross-hinge
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.77151 0.80 --cross-hinge --local-bias-slope 4/3 --width 1/2048 --jobs 3
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.80 0.89999 --prefix-end 18169823/20500000 --upper-hinge --local-bias-slope 4/3 --width 1/2048 --jobs 4
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 18169823/20500000 0.89999 --upper-hinge --nonnegative-offset --local-bias-slope 9/5 --tilted-local --width 1/2048 --jobs 4
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.88999 0.89001 --upper-hinge --nonnegative-offset --local-bias-slope 9/5 --tilted-local
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.89999 0.90001 --upper-hinge
 ```
