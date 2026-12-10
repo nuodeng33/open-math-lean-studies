@@ -6,6 +6,7 @@ PASS: sign witness gives the sharp squared threshold at group order 120
 PASS: odd cyclic pair counts and squared lower bounds for 3 <= p <= 101
 PASS: critical sign-ray gradient identities at rational samples
 PASS: critical sign-ray squared norm prefactor is 2g^2
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
 $ lean -o MAISDecay.olean MAISDecay.lean
 'MAIS.Decay.half_sets_cosets' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MAIS.Decay.sign_character_values' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -16,3 +17,31 @@ $ lean -o MAISDecay.olean MAISDecay.lean
 'MAIS.Decay.network_correlation_le_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MAIS.Decay.network_index_two_sign_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MAIS.Decay.index_two_ratio_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -o MAISDecayObjective.olean MAISDecayObjective.lean
+'MAIS.Decay.crossEntropy_eq_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.log_card_sub_correlation_le_networkCrossEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.log_card_sub_correlation_lt_networkCrossEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.networkLogits_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.networkSqNorm_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.decayObjective_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.decayObjective_zero_lt_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.hasDerivAt_logitScaleObjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.decayObjective_improves_at_small_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.decayObjective_zero_minimum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.decayObjective_zero_minimum_iff_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.decayObjective_zero_lt_of_universal_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.decayObjective_index_two_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.crossEntropy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.isCompact_decayObjective_sublevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.exists_decayObjective_minimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.exists_nonzero_decayObjective_minimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.networkCorrelation_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.exists_greatest_networkRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.decayThreshold_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.decayObjective_exact_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.decayObjective_exact_threshold_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.decayObjective_subcritical_minimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.decayThreshold_le_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.decayThreshold_eq_universal_of_index_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Decay.decayThreshold_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ tectonic -X compile group-decay.tex (built an independent PDF from the extracted source)

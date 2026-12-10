@@ -13,10 +13,10 @@
 \newcommand{\one}{\mathbf 1}
 \DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
 \title{Sharp weight decay for ReLU networks\\on finite multiplication tables}
-\author{Open Math Lab research draft}
+\author{Research draft prepared for Minrui Xu}
 \date{10 December 2026}
 \hypersetup{pdftitle={Sharp weight decay for ReLU networks on finite multiplication tables},
-pdfauthor={Open Math Lab research draft},pdfsubject={AI-assisted candidate manuscript}}
+pdfauthor={Research draft prepared for Minrui Xu},pdfsubject={AI-assisted candidate manuscript}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -192,7 +192,9 @@ For the empty set choose the open chamber where every preactivation is strictly 
 The symmetric groups \(S_3\) and \(S_5\) each have a unique index-two subgroup, since transpositions are conjugate and generate \(S_n\), so any nontrivial sign character sends all transpositions to \(-1\). Their critical decays are \(1/(24\sqrt{2})\) and \(1/(480\sqrt{2})\), respectively. In particular at width \(128\) for \(S_5\), Theorem~\ref{thm:selection} gives strictly positive lower limits for the probabilities of the empty and sign-only key sets at critical decay, and also for all larger decay values. For fixed positive decay, Proposition~\ref{prop:cyclic} and Theorem~\ref{thm:threshold} give collapse on odd cyclic groups of sufficiently large order. Determining the relative spectral count \(N_\delta\) in the time-then-prime limit of O52 remains open here. The two events in Theorem~\ref{thm:selection} concern normalized spectra in shrinking logits. Both events have limiting cross-entropy \(\log g\).
 
 \section*{Research and verification status}
-OpenAI Codex generated this draft from the Open Math Lab A5 research notes and separate AI proof readings. This is a candidate for human mathematical review. The byline names the project draft and makes no claim of individual human authorship, endorsement, peer review, or verified priority. The companion reproducer checks selected finite identities. The proofs above supply the general arguments.
+The Lean module \texttt{MAISDecay} verifies the network correlation identity, width independence of its admissible bounds, the universal bound, and its attainment on groups with an index-two subgroup. The module \texttt{MAISDecayObjective} verifies the threshold for the normalized mean cross-entropy with Euclidean weight decay. The threshold is the attained maximum of the single-neuron correlation-to-squared-norm ratio. At positive finite width the origin is globally minimizing exactly at or above this threshold. For positive decay the minimum is attained, it is unique at the origin at or above the threshold, and it is attained at nonzero weights below the threshold. The manuscript supplies the full equality classification, the reduced variational formula and cyclic bounds, the Clarke dynamics and critical rate, and the spectral events. The companion Python script checks selected finite identities.
+
+OpenAI Codex model agents contributed to the derivations, source checks, finite replay, Lean formalization, and writing based on the Open Math Lab A5 research notes. This draft was prepared for Minrui Xu, the intended deposit creator. Individual human authorship, contribution, and mathematical review remain to be confirmed. Priority remains unestablished.
 
 \begin{thebibliography}{9}
 \bibitem{mais}

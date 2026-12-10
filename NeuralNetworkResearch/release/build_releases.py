@@ -15,7 +15,7 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 RELEASE = Path(__file__).resolve().parent
 REPO = RELEASE.parent.parent
-COMMIT = "2a96b10547879cfae7c9df901e88c57015e78b8f"
+COMMIT = "c4f0c020f4929f4126fd69e16c2dbf97fcec6b5c"
 UPSTREAM = "8f6a4a6fbbdb636935e6b60e216233e4cf0101c7"
 REPOSITORY = "https://github.com/nuodeng33/open-math-lean-studies"
 TREE = f"{REPOSITORY}/tree/{COMMIT}/NeuralNetworkResearch"
@@ -24,6 +24,10 @@ MAIS = f"https://github.com/Math-for-AI-Safety/MAIS/blob/{UPSTREAM}"
 LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/"
 TIMESTAMP = (2026, 12, 10, 8, 34, 30)
 VERIFIED_LEAN = {
+    "MAISAlignment": (
+        "654a358b70977aba276aacda493bc249686a46a8e659246d0d5f36d503522bf7",
+        "c41e548c2af9bb55dd294af5ed3d665da2dc34eb6c88074972c0aa4119f0d1fc",
+    ),
     "MAISClipping": (
         "9a62086c5a78b646df33e5048bf63a3f006c04d69952fe49a56e687b49947e40",
         "4814f4f8055ea5ddb6661607db823352b32e61577f2e57f021e9cb45ed0f9d59",
@@ -31,6 +35,14 @@ VERIFIED_LEAN = {
     "MAISDecay": (
         "746352042d8b73972a1b9c127c61e53239ca8bf59ace4fc4ac1602832879dc0a",
         "8cb247c1a06282a761716924ad7f01a8061e843cc51135d78011b3125bbc829f",
+    ),
+    "MAISDecayObjective": (
+        "8abb39f3543a21d066c94fac93d35a42a400c70e9de14f1cd04278716bdf7820",
+        "df738f7c5862e27ad9c65ab619f69dbfcc569924a746623fd1bdb4c5ddf76eef",
+    ),
+    "MAISTiltedPair": (
+        "ea4f150d723e4ef4ff010d5e9350b28b388834a5de2a8243a89da4039c94283d",
+        "9e8e2fdbee15034ad4292e1df4c0dccab217e8504cb131f749a32a57a7509db2",
     ),
 }
 LINK = re.compile(r"(?<=\]\()([^\s)]+)(?=\))")
@@ -63,7 +75,12 @@ PAPERS = {
         "agenda": "A4", "questions": {"O48": 58, "O49": 60},
         "reserved_doi": "10.5281/zenodo.25040600",
         "guide": "READING-GUIDE-zh.md",
-        "formal_note": "README.md", "module": "MAISClipping", "formal_log": "verification.txt",
+        "formal": [
+            ("MAISClipping", "README.md", "verification.txt"),
+            ("MAISTiltedPair", "TILTED-PAIR.md", "verification-tilted-pair.txt"),
+            ("MAISAlignment", "ALIGNMENT.md", "verification-alignment.txt"),
+            ("MAISAlignmentFrontier", "ALIGNMENT-FRONTIER.md", "verification-alignment-frontier.txt"),
+        ],
         "proofs": ["MAIS-O48/PROOF.md", "MAIS-O48/FRONTIER-JUMP.md", "MAIS-O49/PROOF.md",
                    "MAIS-O49/RECOVERY-COMPARISON.md", "MAIS-O49/BALANCED-PAIR.md"],
         "files": ["verify_static.log"],
@@ -88,7 +105,10 @@ PAPERS = {
         "agenda": "A5", "questions": {"O52": 59, "O57": 67},
         "reserved_doi": "10.5281/zenodo.25040669",
         "guide": "READING-GUIDE.zh-CN.md",
-        "formal_note": "DECAY.md", "module": "MAISDecay", "formal_log": "verification-decay.txt",
+        "formal": [
+            ("MAISDecay", "DECAY.md", "verification-decay.txt"),
+            ("MAISDecayObjective", "DECAY-OBJECTIVE.md", "verification-objective.txt"),
+        ],
         "proofs": ["MAIS-O52/PROOF.md", "MAIS-O52/EXACT-DECAY-THRESHOLD.md",
                    "MAIS-O52/EXTREMIZERS.md", "MAIS-O57/PROOF.md", "MAIS-O57/CRITICAL-SIGN-SELECTION.md"],
         "files": ["A5-AUDIT.md", "papers/group-decay/README.md", "papers/group-decay/SCOPE.md"],
@@ -106,8 +126,12 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def sums(files):
-    return "".join(f"{digest(data)}  {name}\n" for name, data in sorted(files.items())).encode()
+def md5(data):
+    return hashlib.md5(data, usedforsecurity=False).hexdigest()
+
+
+def sums(files, checksum=digest):
+    return "".join(f"{checksum(data)}  {name}\n" for name, data in sorted(files.items())).encode()
 
 
 def as_json(data):
@@ -128,6 +152,10 @@ def package_readme(slug, paper):
     proofs = "\n".join(f"- [{name}]({name})" for name in paper["proofs"])
     checks = "\n".join(f"python {name}" for name in paper["checks"])
     sympy = "Install sympy==1.14.0 for this paper's arithmetic replay.\n\n" if paper["requires_sympy"] else ""
+    formal_links = "\n".join(
+        f"- [{module}](Formal/{module}.lean) · [Scope](Formal/{note}) · [Axiom report](Formal/{report})"
+        for module, note, report in paper["formal"]
+    )
     return f"""# {paper['title']}
 
 [Manuscript PDF]({base}/{slug}.pdf) · [LaTeX source]({base}/{slug}.tex) · [中文阅读指南]({base}/{paper['guide']})
@@ -144,9 +172,11 @@ arithmetic checks from the same directory.
 {checks}
 ~~~
 
-The scripts replay exact identities. For the formal theorem statements and
-their verified scope, see the [Lean notes](Formal/{paper['formal_note']}) and
-[compiler and axiom report](Formal/{paper['formal_log']}).
+The scripts replay exact identities. The Lean modules appear below in
+dependency order, with notes on the statements and compiler results.
+
+{formal_links}
+
 From Formal/, using the included toolchain and manifest, run:
 
 ~~~sh
@@ -201,11 +231,12 @@ def link_markdown(source, data, archived, tracked):
 
 def archive_payload(slug, paper, tracked):
     base = f"papers/{slug}"
-    module = paper["module"]
+    modules = [module for module, _, _ in paper["formal"]]
     paths = set(COMMON + paper["proofs"] + paper["files"] + paper["checks"] + [
         f"{base}/{slug}.pdf", f"{base}/{slug}.tex", f"{base}/{paper['guide']}",
-        f"Formal/{module}.lean", f"Formal/{paper['formal_note']}", f"Formal/{paper['formal_log']}",
     ])
+    for module, note, report in paper["formal"]:
+        paths.update((f"Formal/{module}.lean", f"Formal/{note}", f"Formal/{report}"))
     sources = {name: git("cat-file", "blob", f"{COMMIT}:NeuralNetworkResearch/{name}")
                for name in sorted(paths)}
     archived = dict(sources)
@@ -218,26 +249,30 @@ def archive_payload(slug, paper, tracked):
                 changes[name] = "Relative links outside the archive point to committed GitHub files."
 
     name = "Formal/lakefile.toml"
-    omitted = next(other["module"] for other in PAPERS.values() if other is not paper)
     toml = archived[name].decode()
-    toml = re.sub(r"^defaultTargets = .+$", f'defaultTargets = ["{module}"]', toml, flags=re.M)
-    toml = re.sub(rf'\[\[lean_lib\]\]\r?\nname = "{omitted}"\r?\n\r?\n', "", toml)
-    if omitted in toml or module not in toml:
+    library_pattern = r'\[\[lean_lib\]\]\r?\nname = "([^"]+)"\r?\n\r?\n'
+    if not set(modules).issubset(re.findall(library_pattern, toml)):
         raise ValueError("Formal archive target mismatch")
+    libraries = "\n".join(f'[[lean_lib]]\nname = "{module}"\n' for module in modules)
+    toml = re.sub(r"^defaultTargets = .+$", f"defaultTargets = {json.dumps(modules)}", toml, flags=re.M)
+    toml = re.sub(library_pattern, "", toml).replace("[[require]]", f"{libraries}\n[[require]]")
     archived[name] = toml.encode()
-    changes[name] = "Retained this paper's library target and kept all dependency pins."
+    changes[name] = "Retained this paper's library targets in replay order and kept all dependency pins."
 
-    formal_name = f"Formal/{module}.lean"
-    report = archived[f"Formal/{paper['formal_log']}"].decode()
-    reported = re.search(r"SHA-256 ([a-f0-9]{64})", report, re.I)[1].lower()
-    formal = archived[formal_name]
-    if digest(formal) != reported:
-        if (reported, digest(formal)) != VERIFIED_LEAN[module]:
-            raise ValueError("Unrecorded difference between the Lean source and compiler report")
-        changes[formal_name] = (
-            "Committed blob unchanged. The historical report hashes a mixed-line-ending "
-            "working copy compared equal to this blob after LF normalization."
-        )
+    for module, _, log_name in paper["formal"]:
+        formal_name = f"Formal/{module}.lean"
+        report = archived[f"Formal/{log_name}"].decode()
+        reported = re.search(rf"{module}\.lean SHA-256[: ]+([a-f0-9]{{64}})", report, re.I)[1].lower()
+        formal = archived[formal_name]
+        if "depends on axioms:" not in report:
+            raise ValueError(f"Missing axiom report for {module}")
+        if digest(formal) != reported:
+            if (reported, digest(formal)) != VERIFIED_LEAN.get(module):
+                raise ValueError(f"Unrecorded difference between {module} and compiler report")
+            changes[formal_name] = (
+                "Committed blob unchanged. The historical report hashes a mixed-line-ending "
+                "working copy compared equal to this blob after LF normalization."
+            )
 
     archived["README.md"] = package_readme(slug, paper)
     archived["LICENSE.md"] = (
@@ -248,6 +283,7 @@ def archive_payload(slug, paper, tracked):
     ).encode()
     archived["PROVENANCE.json"] = as_json({
         "git_commit": COMMIT, "git_tree": TREE, "upstream_mais_commit": UPSTREAM,
+        "lean_dependency_order": modules,
         "files": {name: {"git_blob_sha256": digest(sources[name]), "archive_sha256": digest(archived[name]),
                          **({"note": changes[name]} if name in changes else {})}
                   for name in sorted(sources)},
@@ -285,10 +321,10 @@ def validate_extraction(root, expected):
         raise ValueError("Invalid archive manifest")
 
 
-def replay(zip_path, files, paper, lean, lean_path):
-    with TemporaryDirectory(prefix="extract-", dir=RELEASE) as temp:
+def replay(zip_data, files, slug, paper, lean, lean_path, tectonic):
+    with TemporaryDirectory(prefix="mais-release-") as temp:
         root = Path(temp)
-        with ZipFile(zip_path) as archive:
+        with ZipFile(BytesIO(zip_data)) as archive:
             for name in archive.namelist():
                 path = PurePosixPath(name)
                 if path.is_absolute() or ".." in path.parts or "\\" in name or ":" in name:
@@ -302,20 +338,47 @@ def replay(zip_path, files, paper, lean, lean_path):
             output = subprocess.check_output([sys.executable, str(root / script)], cwd=root, text=True)
             log.extend([f"$ python {script}", output.rstrip()])
         if lean:
-            module = paper["module"]
-            command = [lean, "-o", f"{module}.olean", f"{module}.lean"]
-            output = subprocess.check_output(
-                command, cwd=root / "Formal", env=dict(os.environ, LEAN_PATH=lean_path), text=True,
-            )
-            if "depends on axioms:" not in output:
-                raise ValueError("The Lean build did not emit the expected axiom report")
-            log.extend([f"$ lean -o {module}.olean {module}.lean", output.rstrip()])
+            formal_dir = root / "Formal"
+            env = dict(os.environ, LEAN_PATH=os.pathsep.join((str(formal_dir), lean_path)))
+            log.append(subprocess.check_output([lean, "--version"], text=True).strip())
+            for module, _, report in paper["formal"]:
+                command = [lean, "-o", f"{module}.olean", f"{module}.lean"]
+                output = subprocess.check_output(command, cwd=formal_dir, env=env, text=True)
+                expected = {
+                    line.strip() for line in (formal_dir / report).read_text(encoding="utf-8").splitlines()
+                    if "depends on axioms:" in line or "does not depend on any axioms" in line
+                }
+                actual = {
+                    line.strip() for line in output.splitlines()
+                    if "depends on axioms:" in line or "does not depend on any axioms" in line
+                }
+                if not expected or actual != expected or "sorryAx" in output:
+                    raise ValueError(f"Unexpected Lean axiom report for {module}")
+                log.extend([f"$ lean -o {module}.olean {module}.lean", output.rstrip()])
         else:
-            log.append("Previous Lean check recorded in the packaged compiler log.")
+            log.append("Previous Lean checks are recorded in the packaged compiler logs.")
+        if tectonic:
+            paper_dir = root / "papers" / slug
+            pdf_name = f"{slug}.pdf"
+            old_pdf = (paper_dir / pdf_name).read_bytes()
+            rebuilt = paper_dir / "rebuilt"
+            rebuilt.mkdir()
+            subprocess.run(
+                [tectonic, "-X", "compile", f"{slug}.tex", "--outdir", str(rebuilt), "--keep-logs"],
+                cwd=paper_dir, check=True,
+            )
+            latex_log = (rebuilt / f"{slug}.log").read_text(encoding="utf-8")
+            if "Overfull" in latex_log or "undefined references" in latex_log:
+                raise ValueError(f"TeX layout or reference error in {slug}")
+            if not (rebuilt / pdf_name).read_bytes().startswith(b"%PDF-"):
+                raise ValueError(f"Tectonic did not produce a PDF for {slug}")
+            if old_pdf != (paper_dir / pdf_name).read_bytes():
+                raise ValueError(f"Archived PDF unexpectedly mutated for {slug}")
+            log.append(f"$ tectonic -X compile {slug}.tex (built an independent PDF from the extracted source)")
         return ("\n".join(log) + "\n").encode()
 
 
-def build(slug, tracked, lean, lean_path):
+def build(slug, tracked, lean, lean_path, tectonic):
     paper = PAPERS[slug]
     files = archive_payload(slug, paper, tracked)
     base = f"papers/{slug}"
@@ -326,6 +389,7 @@ def build(slug, tracked, lean, lean_path):
     attachments[zip_name] = zip_bytes(files)
     if attachments[zip_name] != zip_bytes(archive_payload(slug, paper, tracked)):
         raise ValueError("Nonreproducible ZIP")
+    replay_log = replay(attachments[zip_name], files, slug, paper, lean, lean_path, tectonic)
     for name, data in attachments.items():
         destination = out / name
         if not destination.is_file() or destination.read_bytes() != data:
@@ -341,15 +405,17 @@ def build(slug, tracked, lean, lean_path):
         "related_records": related_records(paper),
         "research_commit": COMMIT,
         "ai_and_human_contribution_disclosure": DISCLOSURE,
-        "attachments": {name: {"sha256": digest(data), "bytes": len(data)}
+        "attachments": {name: {"sha256": digest(data), "md5": md5(data), "bytes": len(data)}
                         for name, data in attachments.items()},
     }
     (out / "deposit-draft.json").write_bytes(as_json(metadata))
     (out / "SHA256SUMS").write_bytes(sums(attachments))
-    (out / "replay.log").write_bytes(replay(out / zip_name, files, paper, lean, lean_path))
-    for name, data in attachments.items():
-        if (out / name).read_bytes() != data:
-            raise ValueError(f"Staging mismatch for {name}")
+    (out / "MD5SUMS").write_bytes(sums(attachments, md5))
+    (out / "replay.log").write_bytes(replay_log)
+    actual_files = {name: (out / name).read_bytes() for name in attachments}
+    if ((out / "SHA256SUMS").read_bytes() != sums(actual_files)
+            or (out / "MD5SUMS").read_bytes() != sums(actual_files, md5)):
+        raise ValueError(f"Attachment manifest mismatch for {slug}")
     print(f"{slug}: {len(files)} ZIP entries; SHA-256 {digest(attachments[zip_name])}", flush=True)
 
 
@@ -357,11 +423,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lean", help="Optional executable for replay against pinned local mathlib")
     parser.add_argument("--lean-path", help="LEAN_PATH containing pinned mathlib and dependencies")
+    parser.add_argument("--tectonic", help="Optional Tectonic executable for replay of the extracted TeX")
+    parser.add_argument("--paper", choices=PAPERS, help="Build only one paper")
     args = parser.parse_args()
     if bool(args.lean) != bool(args.lean_path):
         parser.error("--lean and --lean-path must be supplied together")
     prefix = "NeuralNetworkResearch/"
     tracked = {name[len(prefix):] for name in git("ls-tree", "-r", "--name-only", COMMIT, "--", prefix)
                .decode().splitlines() if name.startswith(prefix)}
-    for slug in PAPERS:
-        build(slug, tracked, args.lean, args.lean_path)
+    for slug in ([args.paper] if args.paper else PAPERS):
+        build(slug, tracked, args.lean, args.lean_path, args.tectonic)
