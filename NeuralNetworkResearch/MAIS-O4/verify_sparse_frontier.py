@@ -110,6 +110,37 @@ def check_near_one_moments():
         assert sp.cancel(joint - b**(degree+2)/(h1*h2*(degree+1)*(degree+2))) == 0
 
 
+def check_uniform_endpoint_signs():
+    y = sp.symbols("y")
+    strong_derivative = -4*sp.integrate(y**2*(1-y), (y, 0, 1))
+    weak_curvature = 4*sp.integrate(y**2, (y, 0, 1))
+    angular = weak_curvature*sp.eye(2) + strong_derivative*sp.ones(2)
+    assert angular - sp.Rational(2,3)*sp.eye(2) == sp.Matrix([[1,-1],[-1,1]])/3
+
+    # Uniform centered-tail lower bound for one or two sparse partners.
+    q_max, window = sp.Rational(1,100), sp.Rational(9,10)
+    for partners in (1, 2):
+        mean_max = partners*q_max/2
+        weight = partners*(1-q_max)**(partners-1)
+        one_active = weight*(1-window-mean_max)**3/3
+        small_shift = weight*(1-2*mean_max)**3/3 - mean_max**2/q_max
+        assert min(one_active, small_shift) > sp.Rational(1,5000)
+
+    one_active_bias = sp.integrate(y-window, (y, window, 1))
+    assert 4*one_active_bias - window/2 == -sp.Rational(43,100)
+
+
+def check_single_edge_reflection():
+    q, s = sp.symbols("q s")
+    S, r = 1-q, q/2-s
+    inner = S**2*(q*S/3+q*r-r**2)
+    direct = q*((S+r)**3-r**3)/3-S*r**2
+    assert sp.expand(inner-direct) == 0
+    assert sp.expand(sp.diff(inner,s)+2*S**2*s) == 0
+    outer = q*(1-q/2-s)**3/3
+    assert sp.expand((inner-outer).subs(s,q/2)) == 0
+
+
 def check_simplex_angle_curvature():
     theta = sp.symbols("theta")
     h = -sp.cos(theta)
@@ -158,6 +189,8 @@ if __name__ == "__main__":
     check_limiting_switch()
     check_fixed_q_endpoint()
     check_near_one_moments()
+    check_uniform_endpoint_signs()
+    check_single_edge_reflection()
     check_simplex_angle_curvature()
     check_finite_q_switch_displacement()
-    print("O4: cap and endpoint moments, simplex curvature, and finite-q switch displacement checked exactly.")
+    print("O4: cap and endpoint moments, uniform endpoint signs, and shape switch checked exactly.")
