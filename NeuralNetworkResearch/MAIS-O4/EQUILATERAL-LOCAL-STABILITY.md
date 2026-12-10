@@ -86,3 +86,28 @@ $$
 3C(1+H_{\beta\beta}/2)-3HC_{\beta\beta}-4H=0.
 $$
 The second polynomial equals $2HB$. In the lower bias chamber, the only interior resultant roots lie in $(0.57361870,0.57361873)$ and $(0.89859673,0.89859675)$. The second is outside that chamber's activation range. On the first bracket the stationary bias lies in $(0.2568,0.2570)$ and the second polynomial is strictly positive there, by rational Bernstein bounds. Hence $B$ has no zero in the lower chamber and its sign is positive. In the upper bias chamber the only interior resultant roots lie in $(0.72012310,0.72012313)$ and $(0.91829148,0.91829149)$. The first is outside that chamber's activation range. At $q=4/5$ and $q=19/20$ the respective signs are positive and negative, by the same root and curvature bounds. Continuity of the moment derivatives across the bias crossing and of the stationary profile gives exactly one sign transition, in the stated bracket.
+
+At the transition itself the padded model is still unstable when $c>\sqrt3/2$. Keep the original three columns and their centered intercepts fixed and take one new column $z=\tau v_*$ with a fixed unit direction $v_*$. The new row's loss has no cubic term. The sum of the active rows' cubic terms is
+$$
+\frac{\tau^3}{6}\,\frac{q(1-q)^2}{4}\,\ell_{bbb}
+   \sum_{i=1}^3 (W_i\cdot v_*)^3,\qquad
+\ell_{bbb}=H_{\beta\beta\beta}/a-2C_{\beta\beta\beta}/a^2.
+$$
+Here $q(1-q)^2/4$ is the third centered moment of an input. At $\bar q$ the stationary bias is bracketed in $(0.66010,0.66011)$ in the upper chamber. The profile checker proves $C H_{\beta\beta\beta}-2H C_{\beta\beta\beta}>0$ on that bracket, so $\ell_{bbb}>0$. For three equally spaced oriented columns, the cubic sum is $(3a^{3/2}/4)\cos(3\theta)$, where $\theta$ is the angle measured from the first column. At any $c>\sqrt3/2$ one can perturb a midpoint direction to get a nonzero cubic sum while staying feasible. Reversing the direction if needed makes the cubic negative. The second variation is zero at $\bar q$, so this decreases the loss. At $c=\sqrt3/2$ the midpoint directions give zero cubic coefficient. For any fixed $c>\sqrt3/2$, the lower-loss perturbation at $\bar q$ also beats the padded model throughout some interval immediately below $\bar q$ by continuity, where the padded model remains a strict local minimum.
+
+### The quartic test at the threshold cap
+
+At $q=\bar q$ and $c=\sqrt3/2$, the padded model is a strict constrained local minimum modulo rotations for any $m>3$. To prove this, fix the rotation of the first old column and write $\delta$ for the eight active parameter changes. Each feasible new line lies in one of the three old projective gaps. Its distance from the corresponding unperturbed midpoint is $O(\|\delta\|)$ because it has to be at least $\pi/6$ from both neighboring old lines. For sufficiently small $\delta$ there is at most one new line in each gap. Write $\eta_j$ for the squared length of its new column at midpoint $j$, set to zero if the gap is unoccupied. The cubic terms are $O(\|\delta\|\sum_j\eta_j^{3/2})=o(\|\delta\|^2+\|\eta\|^2)$, since the cubic coefficient vanishes at every midpoint.
+
+Profile the new row biases by their centered means. Write $H_{\rm old}$ for the eight-variable active Hessian and $g_j$ for the derivative, in those variables, of the coefficient of $\eta_j$ in the loss. With the midpoint angle fixed to $\theta_*$, this coefficient at nearby active parameters is
+$$
+v\left[\sum_{i=1}^3\cos^2(\theta_i-\theta_*)\bigl(a_i(1+H_{i,\beta\beta}/2)-C_{i,\beta\beta}\bigr)-2\right].
+$$
+Its angle derivative with respect to $\theta_*$ vanishes at the base by isotropy, so replacing the perturbed new line by the unperturbed midpoint gives the same mixed term $\delta^\top g_j\eta_j$. Let $A_4=H_{\beta\beta\beta\beta}-2C_{\beta\beta\beta\beta}/a$ and let $\mu_4$ be the fourth centered moment. At the midpoints the pure coefficients of $\eta_j^2$ and $\eta_i\eta_j$ for $i\ne j$ are respectively
+$$
+K_{\rm self}=v+\frac3{64}\mu_4 A_4,\qquad
+K_{\rm cross}=\frac v2+\frac9{64}v^2 A_4 .
+$$
+The first terms are from the active slope on each new row and the new-row pair interference at normalized correlation $1/2$. The second terms follow from the fourth moments of centered independent nuisances: the sum over old rows of the fourth powers of the directional inner products is $9a^2/8$, and of the squared products for two distinct midpoints is $9a^2/16$. The raw bias fourth derivative is $A_4/a^2$.
+
+The exact checker forms the symmetric matrix on $(\delta,\eta)$ with upper block $H_{\rm old}$, columns $g_j$ in the mixed block, and lower block with diagonal $2K_{\rm self}$ and off-diagonal $K_{\rm cross}$. Rational interval LDL decomposition proves it positive definite over the isolating box for $(\bar q,\beta_*)$. This quadratic form controls the second and fourth orders uniformly over the three possible midpoint directions. The remaining loss terms are $o(\|\delta\|^2+\|\eta\|^2)$, and deviations of the new row biases from their profiled means add nonnegative squares. This proves the strict constrained local minimum.

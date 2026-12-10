@@ -176,3 +176,29 @@ If there is a dropped column, its loss also implies this bound since $B_4(q)\le 
 Use the oriented regular pentagon with common squared length $9/8$ and bias $-33/200$. Let $L_5(q)$ be its loss. The [exact support verifier](exact_support_loss.py) uses the rational bracket $2236067/10^6<\sqrt5<2236068/10^6$ and substitutes its upper endpoint in the Gram matrix for the loss calculation. Each off-diagonal entry changes by at most $\varepsilon=10^{-6}$ and the diagonal stays fixed. Both predictions are in $[0,3]$ on the input cube. The absolute row loss change is at most six times the prediction change, which is bounded by $\varepsilon$ times the sum of the four partner inputs. Summing and taking expectations bounds the total loss difference by $60\varepsilon q$.
 
 The rationalized loss is a polynomial in $q$ of degree at most five with zero constant term. The verifier checks a strictly positive Bernstein lower bound on $(1+2q)(v+B_4(q)-L_5(q))/q$ over $[0,4/25]$ after allowing the loss error $60\varepsilon q$. Below $h$, packing and monotonicity give the bound $(m-4)v+P_{4,2,S}(h)$. At $h$ the pentagon and $m-5$ dropped features give $(m-5)v+L_5(q)$, strictly below that bound. Every optimizer at $h$ thus uses five lines with all projective gaps equal to $\pi/5$.
+
+## A dimension-independent lower bound from the sparse pairs
+
+Suppose a tied model has $r\ge2$ nonzero columns with absolute normalized correlations $\rho_{ij}$. On the active rows its loss is bounded below by
+$$
+\left[\frac{q(1-S^{r-1})}{r-1}+\frac{3q^2 S^{r-1}}{1+(r-2)q}\right]
+\sum_{i<j}\bigl[g(u_{ij})+g(u_{ji})\bigr],
+\qquad u_{ij}u_{ji}=\rho_{ij}^2,
+$$
+where $u_{ij}$ is the absolute cross coefficient divided by the own squared length. The dropped rows add at least $(m-r)v$.
+
+Apply the sparse-pair lower bound with activation $p=(r-1)q/[1+(r-2)q]$ and weight $q^2S^{r-2}/p^2$ per pair. This allocates $q^2S^{r-2}$ to its two-active support and $qS^{r-1}/(r-1)$ to either singleton. At most $r-1$ allocations use the same singleton in a row and the paired empty weights likewise fit the empty support. On a support of size $k\ge3$, reveal the remaining inputs in each pair, then divide the sum of its pairwise conditional bounds by $k-1$. Each row appears $k-1$ times. The contribution per pair from the two-uniform conditional variance over all support sizes is
+$$
+q^2\sum_{j=0}^{r-2}\binom{r-2}{j}\frac{q^j S^{r-2-j}}{j+1}
+=q^2\int_0^1(S+qt)^{r-2}\,dt
+=\frac{q(1-S^{r-1})}{r-1}.
+$$
+The between-support variance in the sparse-pair allocation adds $3q^2S^{r-1}/[1+(r-2)q]$, giving the displayed bound.
+
+For arbitrary $0\le\rho\le1$ and $us=\rho^2$, the sharp ratio bound for the function $g$ is
+$$
+g(u)+g(s)\ge\frac{25}{324}\rho^2.
+$$
+If both ratios are at most one, the bound $g(u)+g(s)\ge\rho^2/12$ follows as above. Otherwise write $z=1/u\in(0,1]$ and $k=\rho^2>0$. The ratio of $24[g(u)+g(s)]$ to $k$ is $(2-z)/k+2kz^2-k^2z^3$. It is decreasing in $k$ on $(0,1]$: multiplying its derivative by $k^2$ gives $-(2-z)+2(kz)^2(1-kz)<0$. At $k=1$ it has minimum $50/27$ at $z=1/3$, proving the bound. The case $\rho=0$ follows from nonnegativity. At any cap at most $\sqrt{2/3}$, the stronger $\rho^2/12$ bound from the third-cap argument applies to every pair.
+
+Combining either pair bound with $\sum_{i<j}\rho_{ij}^2\ge\max(0,r(r-n)/(2n))$ gives a lower bound in terms of $(q,r,n)$. It applies independently of the rank-two packing geometry.

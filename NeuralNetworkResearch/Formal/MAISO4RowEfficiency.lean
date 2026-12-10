@@ -172,6 +172,14 @@ theorem quartet_gain_lt (G : Matrix (Fin 4) (Fin 4) ℝ) (hrank : G.rank ≤ 2)
   dsimp [δ] at hsum
   linarith
 
+private theorem normalized_rowNormSq_eq {n : ℕ}
+    (G : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)
+    (hdiag : ∀ i, G i i = 1) (i : Fin (n + 1)) :
+    rowNormSq G i = (∑ j ∈ Finset.univ.erase i, G i j ^ 2) + 1 := by
+  unfold rowNormSq
+  rw [← Finset.sum_erase_add Finset.univ (fun j => G i j ^ 2) (Finset.mem_univ i), hdiag]
+  simp
+
 /-- The first packing lower bound from the normalized Gram matrix. -/
 theorem first_cap_lower {n : ℕ} (hn : 0 < n) (G : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)
     (hrank : G.rank ≤ n) (c : ℝ) (hc : 0 ≤ c) (hdiag : ∀ i, G i i = 1)
@@ -179,10 +187,7 @@ theorem first_cap_lower {n : ℕ} (hn : 0 < n) (G : Matrix (Fin (n + 1)) (Fin (n
   have hnR : (0 : ℝ) < n := by exact_mod_cast hn
   have hD : 0 < 1 + (n : ℝ) * c ^ 2 := by positivity
   have hp (i : Fin (n + 1)) : 1 / (1 + (n : ℝ) * c ^ 2) ≤ rowEfficiency G i := by
-    have hsum : rowNormSq G i = (∑ j ∈ Finset.univ.erase i, G i j ^ 2) + 1 := by
-      unfold rowNormSq
-      rw [← Finset.sum_erase_add Finset.univ (fun j => G i j ^ 2) (Finset.mem_univ i), hdiag]
-      simp
+    have hsum := normalized_rowNormSq_eq G hdiag i
     have hpos : 0 < rowNormSq G i := by
       rw [hsum]
       linarith [Finset.sum_nonneg (s := Finset.univ.erase i) (fun j _ => sq_nonneg (G i j))]
@@ -213,6 +218,60 @@ theorem first_cap_lower {n : ℕ} (hn : 0 < n) (G : Matrix (Fin (n + 1)) (Fin (n
   have hnC : (1 : ℝ) ≤ (n : ℝ) * c := by
     simpa using abs_le_of_sq_le_sq hs (mul_nonneg hnR.le hc)
   exact (div_le_iff₀ hnR).mpr (by simpa [mul_comm] using hnC)
+
+/-- Every absolute off-diagonal saturates the first cap. -/
+theorem first_cap_forces_offdiag {n : ℕ} (hn : 0 < n)
+    (G : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) (hrank : G.rank ≤ n)
+    (hdiag : ∀ i, G i i = 1) (hoff : ∀ i j, i ≠ j → |G i j| ≤ (1 : ℝ) / n) :
+    ∀ i j, i ≠ j → |G i j| = (1 : ℝ) / n := by
+  have hnR : (0 : ℝ) < n := by exact_mod_cast hn
+  let c := (1 : ℝ) / n
+  have hc : 0 < c := one_div_pos.mpr hnR
+  have hnorm (i : Fin (n + 1)) : 0 < rowNormSq G i := by
+    rw [normalized_rowNormSq_eq G hdiag i]
+    exact add_pos_of_nonneg_of_pos (Finset.sum_nonneg fun _ _ => sq_nonneg _) zero_lt_one
+  have hsq (i j : Fin (n + 1)) (hj : j ∈ Finset.univ.erase i) : G i j ^ 2 ≤ c ^ 2 := by
+    have hij : i ≠ j := fun heq => (Finset.mem_erase.mp hj).1 heq.symm
+    have habs : |G i j| ≤ c := hoff i j hij
+    simpa only [sq_abs] using pow_le_pow_left₀ (abs_nonneg _) habs 2
+  have hsums (i : Fin (n + 1)) :
+      (∑ _j ∈ Finset.univ.erase i, c ^ 2) = (n : ℝ) * c ^ 2 := by
+    rw [Finset.sum_const, Finset.card_erase_of_mem (Finset.mem_univ i)]
+    simp [nsmul_eq_mul]
+  have hbase (i : Fin (n + 1)) : 1 / (1 + (n : ℝ) * c ^ 2) ≤ rowEfficiency G i := by
+    unfold rowEfficiency
+    rw [hdiag, one_pow]
+    apply one_div_le_one_div_of_le (hnorm i)
+    rw [normalized_rowNormSq_eq G hdiag i, add_comm]
+    exact add_le_add_left ((Finset.sum_le_sum (hsq i)).trans_eq (hsums i)) 1
+  intro i j hij
+  apply le_antisymm (hoff i j hij)
+  by_contra hnot
+  have hlt : |G i j| < c := lt_of_not_ge hnot
+  have hj : j ∈ Finset.univ.erase i := Finset.mem_erase.mpr ⟨hij.symm,Finset.mem_univ j⟩
+  have hstrictSq : G i j ^ 2 < c ^ 2 := by
+    nlinarith [sq_abs (G i j),
+      mul_pos (sub_pos.mpr hlt) (add_pos_of_pos_of_nonneg hc (abs_nonneg (G i j)))]
+  have hstrictRow : rowNormSq G i < 1 + (n : ℝ) * c ^ 2 := by
+    rw [normalized_rowNormSq_eq G hdiag i, add_comm]
+    exact add_lt_add_left ((Finset.sum_lt_sum (hsq i) ⟨j,hj,hstrictSq⟩).trans_eq (hsums i)) 1
+  have hstrict : 1 / (1 + (n : ℝ) * c ^ 2) < rowEfficiency G i := by
+    unfold rowEfficiency
+    rw [hdiag, one_pow]
+    exact one_div_lt_one_div_of_lt (hnorm i) hstrictRow
+  have hden : 0 < 1 + (n : ℝ) * c ^ 2 := by positivity
+  have htotal : (∑ _i : Fin (n + 1), 1 / (1 + (n : ℝ) * c ^ 2)) = (n : ℝ) := calc
+    _ = ((n : ℝ) + 1) / (1 + (n : ℝ) * c ^ 2) := by
+      simp [nsmul_eq_mul]
+      ring
+    _ = _ := by
+      apply (div_eq_iff hden.ne').2
+      dsimp [c]
+      field_simp [hnR.ne']
+  have hsum := Finset.sum_lt_sum (fun i _ => hbase i) ⟨i,Finset.mem_univ i,hstrict⟩
+  rw [htotal] at hsum
+  have hR : (G.rank : ℝ) ≤ n := by exact_mod_cast hrank
+  linarith [sum_rowEfficiency_le_rank G]
 
 def columnNormSq {n m : ℕ} (W : Matrix (Fin n) (Fin m) ℝ) (i : Fin m) : ℝ :=
   ∑ r, W r i ^ 2
@@ -273,6 +332,7 @@ end
 #print axioms sum_rowEfficiency_le_rank
 #print axioms quartet_gain_lt
 #print axioms first_cap_lower
+#print axioms first_cap_forces_offdiag
 #print axioms first_cap_lower_for_columns
 #print axioms active_columns_le_below_first_cap
 

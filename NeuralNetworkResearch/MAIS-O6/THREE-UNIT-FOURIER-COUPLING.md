@@ -12,12 +12,13 @@ The combined left and right doubled pure output of the three-unit orbit
 has rank exactly one in both occupancies. If \(I\) is a line, the
 case \((3,5,1)\) has \(U_\ell=E_\ell\oplus I\), while the case
 \((3,6,0)\) has \(\dim U_\ell=4\). For \((3,6,0)\), at most four of the
-six preactivation offsets in orbit \(\ell\) are nonzero. The
-two-dimensional intersection \(I=E_k\) can still be compatible with
-these statements, because the triple's fundamental output lies in
-\(I\) as well. The split-pair subcase of the five-unit line branch has
-\(\lambda\ge103/2\), as proved below. The other three-unit branches
-are outside this lower bound.
+six preactivation offsets in orbit \(\ell\) are nonzero. The arguments
+below give \(\lambda\ge103/2\) throughout \((3,6,0)\), including
+the two-dimensional intersection \(I=E_k\). The same bound holds
+for every plane-intersection \((3,5,1)\) fit and every line-intersection
+fit with five nonzero projected \(B\) readouts. The
+[remaining line-intersection cases](#remaining-351-branches)
+have a zero projected readout and mixed rank three.
 
 ## The three-unit orbit
 
@@ -696,6 +697,186 @@ image \((a+b-a(0)-b(0))e h_L\). Since \(eh_L\) is outside
 the Jacobian image at rank 102, the normal quadratic argument
 applies in this last case.
 
+## Rank bound for a split pair of mixed rank four
+
+Consider \((3,5,1)\) with \(I\) a line and a projected split pair
+of \(B\) with offsets \(a,b\), both nonzero and \(a\ne b\).
+Use the earlier notation \(z+a,z+b,w,m,n\). Suppose the four
+effective \(B\) harmonic shapes \(z,w,m,n\) have mixed rank four.
+Their mixed matrices are independent, so the full effective
+readouts have zero \(I\) component: the only possible such
+components would be coefficients of a mixed-null relation.
+Consequently the \(B\) doubled terms vanish before projection.
+The \(A\) fundamental is zero by exact cancellation, and all
+three \(A\) offsets vanish because its harmonic rows are
+independent and each readout is nonzero.
+
+The two split readouts are independent. Their sum projects to
+the receiving readout \(S\), while their offset-weighted sum
+is nonzero on \(I\) because it cancels the \(A\) doubled output.
+Thus the full \(B\) side spans have dimension five and their
+projections along \(I\) have dimension four, as in the
+mixed-rank-three split proof. The off-diagonal rank is 30.
+
+In the off-diagonal kernel, first project along \(I\). The
+\(A\) quotient contributes 14 ranks from its ten same-orbit
+ranks and the four \(B\) mixed ranks. The nonreceiving \(B\)
+channel contributes 14 from its nine pair ranks, the scalar
+copies of \(z,z^2\), and three \(A\) mixed ranks. The constant
+channel contributes 16 from its nine additive ranks and the
+three and four mixed ranks of \(A\) and \(B\).
+
+In the receiving channel the split readout scalars are nonzero
+and \(a\ne b\). The two split input variations therefore give
+\(zH+K\) for arbitrary affine \(B\) forms \(H,K\), by
+independently prescribing the sum and offset-weighted sum of
+the two variations. Together with the \(w\) input variations
+this gives the 11-dimensional evaluated same-orbit span of
+affine functions and homogeneous quadratics vanishing on
+\(z=w=0\). The square of a nonreceiving form adds a nonradial
+restriction on that plane. Its linear restriction is nonzero
+because the four effective harmonic forms are independent.
+The three \(A\) mixed ranks give a total of at least 15 in the
+receiving channel.
+
+On \(I\) itself, the square copies give nine ranks. Their
+intersection with the scalar \(A\) sector is
+\(\operatorname{span}\{1,z,P^2,Q^2,h^2\}\). Indeed the split
+square difference gives \(z\) modulo constants, and there is no
+mixed-null combination of the four effective homogeneous \(B\)
+squares. The six-restriction calculation in the line split
+proof gives four more ranks from the third \(A\) input
+variations. Its kernel has dimension one since the square span
+contains no pure \(A\) fundamental. The same calculation gives
+the independent \(PQ\) direction from the principal pair.
+This adds 14 supported ranks. Summing the successive counts
+gives \(\operatorname{rank}J\ge30+14+14+16+15+14=103\), hence
+\(\lambda\ge103/2\).
+
+## Three offsets with mixed rank four in the five-unit line branch
+
+Consider \((3,5,1)\) with \(I\) a line, all five projected \(B\)
+readouts nonzero, and three nonzero \(B\) offsets. Assume the
+\(B\) mixed rank is four. In this case \(\operatorname{rank}J\ge103\).
+
+### The two projected channels
+
+The three offset-bearing harmonic rows have rank two: their
+projected fundamental relation gives dependence, and the full
+harmonic rank is four with only two remaining rows. Their
+projected readouts are on one line \(S\). Write their forms as
+\(p_i+a_i\), \(i=1,2,3\), and their full readouts as
+\(V_i=c_i S+k_i e\), where \(e\) spans \(I\) and all \(c_i,a_i\)
+are nonzero. Write the remaining two homogeneous forms as
+\(m,n\). In harmonic coordinates adapted to the offset-row
+plane and these two remaining forms, the scalar clean
+quadratic determinant is a nonzero constant times
+\[
+f(S)^2 f(\bar V_m)f(\bar V_n).
+\]
+The constant is nonzero because a generic scalar clean
+quadratic has rank four. The determinant is the square of
+\(\alpha(f)\beta(f)-u(f)^2-v(f)^2\). Unique factorization
+therefore makes the two remaining weight forms proportional.
+Their readouts lie on a common line \(T\) distinct from \(S\),
+since the projected mixed target spans both dimensions.
+
+The \(T\) channel is a clean pair. In each channel the harmonic
+rows have rank two and both left and right projections have
+rank two, by invertibility of its scalar mixed slice. Thus
+the right coefficients are a linear function \(Mx_i\) of the
+left coefficients in that channel. Its weighted left radial
+block is a nonzero scalar identity, and the mixed slice is
+that scalar times \(M^\top\). Therefore \(M\) is a nonzero
+scaled reflection. The two maps are nonproportional because
+the two mixed slices are independent. Their difference is a
+nonzero trace-free symmetric matrix and is invertible, so the
+two harmonic mean planes are complementary.
+
+### Off-diagonal and projected ranks
+
+In the \(S\) group, the relation with coefficients \(c_i a_i\)
+among the \(x_i\) is nonzero in all three positions. Since
+these vectors span a plane, their three projective directions
+are distinct. The vector \((k_i)_i\) is not proportional to
+\((c_i)_i\). If it were, mixed cancellation on \(I\) would
+combine the mixed target matrix of \(S\) with the individual
+mixed matrices of \(m,n\). The latter span contains the target
+matrix of \(T\), but cannot contain both target matrices,
+since it contains rank-one matrices. Thus both coefficients
+at \(m,n\) and the proportionality coefficient at \(S\) would
+be zero, contrary to \(\dim U_B=3\).
+
+Any dependence among the three \(V_i\otimes x_i\) projects to
+the unique relation with coefficients proportional to \(a_i\)
+among the \(c_i x_i\). Its component on \(I\) would then force
+\((k_i a_i)_i\) to be proportional to \((c_i a_i)_i\).
+All \(a_i\ne0\), so this would make \(k\) proportional to \(c\).
+The three tensors are therefore independent. The same proof
+applies on the right, because the right coefficients are an
+invertible linear image of the left coefficients within the
+\(S\) group. In either side span the \(T\) pair adds two
+independent quotient tensors. The full \(B\) side spans thus
+have dimension five and their projections have dimension
+four. The off-diagonal rank is 30.
+
+To count the scalar \(S\) directions in the off-diagonal
+kernel, let \(W\subset\mathbb R^3\) be the harmonic column space
+of the three offset rows, with their diagonal form
+\(\operatorname{diag}(c_i)\). Its restriction to \(W\) has
+rank two. The nonzero offset vector \(a\) lies in the
+one-dimensional, nondegenerate orthogonal complement of \(W\)
+by the projected fundamental equation. Hence
+\(\sum_i c_i a_i^2\ne0\). The three affine forms \(p_i+a_i\)
+span the constants and the \(S\) mean plane: a homogeneous
+relation must be proportional to \((c_i a_i)_i\), and its
+constant term is nonzero for that relation.
+
+The \(S\) input variations give all affine forms and the
+quadratics vanishing on the common linear zero plane of the
+\(S\) harmonic forms. This is the same evaluated span of
+dimension 11 as in the mixed-rank-four split proof. A \(T\)
+square adds a nonradial restriction on that plane, since the
+mean planes are complementary. Three more ranks are detected
+by the \(A\) mixed block, giving 15 in \(S\).
+
+The \(T\) pair and the available constant give nine ranks.
+Restricting the \(S\) squares to the \(T\) zero plane gives
+linear parts \(2a_i p_i\) restricted to that plane. They span
+two dimensions by complementarity and the nonzero offsets.
+The \(T\) pair variations vanish on that plane, and the radial
+identities and available constant have zero linear parts
+there. This yields two additional ranks, followed by three
+from the \(A\) mixed block, giving 14 in \(T\). The \(A\)
+quotient contributes \(10+4=14\) and the constant channel
+contributes \(9+3+4=16\).
+
+### Supported ranks on \(I\)
+
+The square copies give nine ranks on \(I\). The five \(B\)
+squares have mixed rank four, so the scalar mixed kernel
+is the single combination specified by their \(I\) weights.
+Its nonconstant pure part on the grid is proportional to
+\(z+\mu h\), with \(z\) the nonzero \(B\) fundamental function
+that cancels the \(A\) doubled output and \(\mu\) a scalar.
+The \(h\) term comes from cancellation with the \(A\)
+fundamental. Thus the \(A\)-sector intersection of the square
+span is generated by
+\(1,z+\mu h,P^2,Q^2,(h+d_A)^2\). It contains no pure
+\(A\) fundamental: the three \(A\) squares have independent
+\(A\) mixed parts, and the remaining generator has nonzero
+\(A\) doubled part.
+
+The six-restriction calculation for the \(A\) triple applies
+with this homogeneous doubled term \(z\), just as in the
+rank-four case with a zero projected column. The third input
+variations add four ranks, because a kernel multiplier can
+only be a multiple of \(h+d_A\) plus a constant, and the
+constant would require \(h\) in the square span. The principal
+pair contributes the independent \(PQ\) direction. Thus the
+supported rank is 14, and the total is at least
+\(30+15+14+14+16+14=103\). This gives \(\lambda\ge103/2\).
+
 ## Rank bound when the split pair meets the whole triple output plane
 
 Consider the other intersection in the $(3,5,1)$ occupancy, namely $I=E_A$, with all five $B$ readouts projecting nontrivially along $I$. The mixed rank of $B$ is three since $\dim U_B=4$. The offset analysis above gives exactly two offset-bearing $B$ units with proportional harmonic rows. Write them as $z+a,z+b$, with distinct nonzero $a,b$. Merging them in the quotient leaves clean pairs $z,w$ and $m,n_0$. In this branch $\operatorname{rank}J\ge103$.
@@ -1100,6 +1281,218 @@ drops from 56 to 55 at a rank-three landing. A bound for all
 points on those strata still requires further supported or
 normal directions.
 
+### Remaining \((3,5,1)\) branches
+
+With a line intersection and all five projected \(B\) readouts
+nonzero, the clean fundamental equations place the offset-bearing
+readouts on one line. They force two or three nonzero offsets:
+one cannot cancel, and four or more would leave at most one term
+in a scalar channel annihilating that line. Two offsets give
+the split-pair branches proved above. Three offsets are excluded
+at mixed rank three by the paired obstruction and treated at
+mixed rank four by the three-offset rank bound.
+
+With a line intersection and a zero projected \(B\) column,
+the mixed-rank-four case is proved above. At mixed rank three
+the slot landings and nonlandings with a zero weight difference
+or vanishing \(\mathcal M(D)\) remain open. For plane intersection,
+the split-pair proof covers five nonzero projected columns, and
+the [slot landing](#a-zero-projected-readout-on-a-clean-slot-in-the-five-unit-plane-branch)
+and [nonlanding](#a-nonlanding-zero-projected-readout-in-the-five-unit-plane-branch)
+proofs cover a zero projected column.
+
+## Excluding a rank-two constant channel in the six-unit orbit
+
+In the \((3,6,0)\) occupancy, quotient the \(B\) output along \(E_A\).
+The projected output span has dimension three and contains the
+two-dimensional mixed target plane \(E_B\). Let \(f_0\) annihilate
+\(E_B\) in that quotient. Its two scalar radial quadratic terms
+either both vanish or both are nonzero.
+
+Suppose that only the left radial term is nonzero, exchanging the
+two input sides if necessary. On the support of
+\(\nu_j=f_0(\bar V_j)\), of size \(m\), let \(D=\operatorname{diag}(\nu)\).
+Let \(X,Y\) be the supported left and right harmonic row matrices,
+and let \(d\) be the supported offsets. The clean scalar equations are
+\[
+X^\top DX=\alpha\operatorname{Id}_2,\quad \alpha\ne0,\qquad
+Y^\top DY=0,\qquad X^\top DY=0,\qquad
+X^\top Dd=Y^\top Dd=0 .
+\]
+Thus \(\operatorname{im}X\) is a definite two-plane, and
+\(\operatorname{im}Y\) is totally isotropic in its nondegenerate
+orthogonal complement. In particular \(m\ge2\) and
+\(\operatorname{rank}Y\le\lfloor(m-2)/2\rfloor\).
+
+We use two observations about the clean projected equations.
+
+First, three harmonic forms cannot realize the full mixed target
+with their right doubled output zero. Their three mixed rank-one
+matrices would have to be independent, since the two-dimensional
+mixed target has no nonzero rank-one matrix. The annihilator of their
+three-dimensional mixed span is a nonzero combination of the
+identity and the quarter-turn, and is therefore invertible. A shared
+right direction would then imply a shared left direction and
+proportional mixed matrices, contradicting independence. The three
+right projective directions are thus distinct. Their three
+trace-free doubled codes span two dimensions, since collinear
+doubled codes come from at most two orthogonal projective directions.
+The two doubled-code rows cannot both lie in the one-dimensional
+kernel of the three-column output map realizing \(E_B\).
+
+Second, the full \(B\) offset column cannot be a right harmonic
+column combination. If \(d_j=y_j^\top b\) for all six rows, then
+\(b\ne0\), since some \(B\) offset is needed to cancel the nonzero
+doubled output of \(A\). The left fundamental output of \(B\) in the
+quotient would be twice the contraction of the mixed target with
+\(b\) on the right. This contraction has rank two for every nonzero
+\(b\), whereas the clean quotient has zero fundamental output.
+
+These observations exclude every possible support size.
+
+- For \(m=3\), the supported right vectors vanish. The remaining
+  three units must give the full mixed target and zero right
+  doubled output, which the first observation excludes.
+- For \(m=5\), the supported right vectors span at most a line.
+  Contracting the mixed target on the right by a nonzero vector
+  perpendicular to that span would leave at most one term, which
+  cannot give rank two.
+- For \(m=6\), the supported right span has rank two because the
+  mixed target uses the full right plane. Its column space is a
+  maximal totally isotropic plane in the four-dimensional
+  complement of \(\operatorname{im}X\). The clean fundamental
+  equations therefore give \(d\in\operatorname{im}Y\), contrary to
+  the second observation.
+- For \(m=4\), the supported right vectors span a line \(R\) in the
+  right harmonic plane. If they all vanished, the remaining two
+  rank-one mixed matrices could not span the full target plane.
+  Contracting the mixed target in \(R^\perp\) forces both omitted
+  right vectors to have nonzero \(R^\perp\) component and the two
+  omitted projected readouts to be independent. The supported
+  right doubled codes lie on the code line \(Q(R)\). Project the
+  right doubled equation perpendicular to \(Q(R)\). By independence
+  of the omitted readouts, each omitted doubled code lies on
+  \(Q(R)\). Its right vector therefore lies in \(R\) or \(R^\perp\).
+  The perpendicular contraction forces \(R^\perp\) for both.
+  Applying the same contraction to the right fundamental equation
+  now gives zero offsets in both omitted rows. On the support,
+  the column space of \(Y\) is a maximal totally isotropic line in
+  the nondegenerate two-dimensional complement of
+  \(\operatorname{im}X\). Hence the supported \(d\) belongs to that
+  line. Because the omitted right vectors are perpendicular to
+  \(R\) and their offsets are zero, the full offset column is a
+  right harmonic column combination. This contradicts the second
+  observation.
+- For \(m=2\), the supported right vectors and offsets are zero by
+  the displayed equations. The remaining four projected readouts
+  lie in \(E_B\), with the full mixed target and zero right doubled
+  and fundamental output. Each of the four projected readouts is
+  nonzero, since otherwise the first observation applies. The
+  four harmonic rows have rank at least three. Otherwise their
+  left coefficients have the form \(x_j=M y_j\) for one map \(M\),
+  because the right projection has rank two. The right-clean
+  scalar quadratic blocks would then make every mixed slice a
+  scalar multiple of \(M\). Rank four would force all four offsets
+  to vanish by the fundamental equation and the nonzero readouts.
+  At rank three the kernel of the transposed harmonic matrix is
+  one-dimensional. The fundamental equation forces all
+  offset-bearing projected readouts onto a line in \(E_B\).
+  There are at least two such offsets, since a single nonzero
+  offset on a nonzero harmonic row cannot cancel. There are at
+  most two, since a nonzero functional on \(E_B\) killing their
+  readout line must retain at least two other rows to realize
+  a rank-two mixed slice. The two offset-bearing harmonic rows
+  are proportional by their projected fundamental equation.
+  Merging them in the homogeneous quadratic terms leaves at
+  most three effective units with full mixed target and zero
+  right doubled output, again excluded by the first observation.
+
+## Excluding a rank-four constant channel in the six-unit orbit
+
+Continue with the same \((3,6,0)\) quotient, and suppose both scalar
+radial terms of \(f_0\) are nonzero. For a general functional \(f\)
+on the three-dimensional projected output, write the radial
+coefficients as \(\alpha(f),\beta(f)\), and the trace-free mixed
+matrix as \(\left(\begin{smallmatrix}u&v\\v&-u\end{smallmatrix}\right)\).
+The scalar quadratic determinant is \(Q(f)^2\), where
+\[
+Q=\alpha\beta-u^2-v^2=s^2-t^2-u^2-v^2,\qquad
+s=(\alpha+\beta)/2,\quad t=(\alpha-\beta)/2.
+\]
+The map \(f\mapsto(s,t,u,v)\) is injective, since the common kernel
+of \(u,v\) is the line of \(f_0\), on which the radial coefficients
+are nonzero. Therefore \(Q\) cannot vanish identically on a
+two-dimensional subspace of the projected output dual. Such a
+subspace contains a nonzero \(f\) with \(s(f)=0\), at which
+\(Q(f)<0\).
+
+We also use [the clean five-unit constant-channel
+restriction](FOUR-FIVE-OUTPUT-STRUCTURE.md#clean-five-unit-blocks).
+At most five harmonic rows with the full mixed plane, clean
+doubled terms, three-dimensional projected output span, and a
+nonzero radial term on the mixed annihilator require a constant
+unit. The restriction concerns homogeneous quadratic terms, so it
+also applies after merging proportional harmonic rows for those
+terms. Merging retains a nonzero homogeneous form whenever the
+merged readout is nonzero.
+
+Every projected readout is nonzero: a zero projected column could
+be discarded, giving just such a block with at most five
+nonconstant units. Write \(H\) for the support of \(f_0(\bar V_j)\).
+The \(f_0\) scalar quadratic form has rank four, so
+\(|H|\ge4\). If \(|H|=4\), the four supported harmonic rows are
+independent, and the \(f_0\) fundamental equation gives zero
+offsets on \(H\). The other two offsets must both be nonzero, since
+the \(B\) fundamental in the full output is nonzero and one term
+with nonzero projected readout cannot cancel in the quotient.
+The projected fundamental equation then makes their two harmonic
+rows proportional. Merging them gives a block of at most five
+nonconstant units, contrary to the same restriction. Therefore
+\(|H|\) is five or six.
+
+Let \(D\) be the support of the \(B\) offsets, and let \(B_D\) be the
+span of their projected readouts. At least two offset-bearing rows
+belong to \(H\). With only one, the \(f_0\) fundamental equation
+could not vanish. With none, at most one offset could be nonzero,
+and its nonzero projected readout would prevent cancellation. The
+earlier offset bound gives \(|D|\le4\).
+
+- If \(|D|=2\), the \(f_0\) fundamental equation makes the two
+  supported harmonic rows proportional. Their merger again leaves
+  at most five nonconstant units.
+- Suppose \(|D|=3\) and all its rows are in \(H\). The \(f_0\)
+  fundamental equation forces \(\operatorname{rank}Z_D\le2\).
+  Rank one allows a merger into a block of at most four harmonic
+  rows. At rank two, the projected fundamental equations give
+  \(\dim B_D=1\). Its line is outside \(E_B=\ker f_0\), so
+  projection along that line preserves the two-dimensional mixed
+  plane and drops all three offset-bearing units. The surviving
+  three cannot form a clean doubled block with that mixed plane.
+- Suppose \(|D|=3\) with just two rows in \(H\). Those two harmonic
+  rows are proportional by the \(f_0\) equation. If the third row
+  were independent of them, the projected fundamental equation
+  would force its projected readout to vanish. Hence all three
+  rows are proportional, and merging them leaves at most four.
+
+It follows that \(|D|=4\). Since the full harmonic rank is four
+and only two rows are outside \(D\), \(\operatorname{rank}Z_D\ge2\).
+The projected fundamental equations give
+\(\dim B_D+\operatorname{rank}Z_D\le4\). If \(\dim B_D=1\), its
+line is outside \(E_B\) because \(D\) meets \(H\). Projecting it
+away would retain the full mixed plane on just two rows, which is
+impossible. Thus \(\dim B_D=2\) and \(\operatorname{rank}Z_D=2\).
+
+Finally fix either zero-offset unit \(j\). Its projected readout
+is nonzero, so \(f(\bar V_j)=0\) defines a two-dimensional subspace
+of the projected output dual. Throughout that subspace the
+surviving harmonic rows lie in the rank-two offset span plus the
+single other zero-offset row. The scalar quadratic form has rank
+at most three, and \(Q(f)=0\) throughout the subspace. This
+contradicts the property of \(Q\) proved above.
+
+Together with the rank-two exclusion, this forces both constant
+radial terms to vanish in every \((3,6,0)\) exact fit.
+
 ## A six-unit branch with a constant generated by three offsets
 
 Consider the \((3,6,0)\) occupancy with \(I\) a line, and call the
@@ -1316,3 +1709,610 @@ counted directions span the Jacobian image, and their supported
 cross-null part has zero \(B\) mixed skew. The derivative is
 therefore outside the image. The earlier normal quadratic argument
 gives \(\lambda\ge103/2\).
+
+## The six-unit branch with a plane intersection
+
+Suppose now that \(I=E_A\) in the \((3,6,0)\) occupancy. Both
+constant radial terms vanish by the two exclusions above. The
+support argument for the offset-only constant works in the plane
+quotient as well, since the projected output still has dimension
+three. It gives three common homogeneous forms \(z+a_i\) with
+distinct offsets and the projected clean pairs \(z,w\) and \(m,n\).
+The other three offsets are zero by the projected fundamental
+equation and independence of the four effective harmonic forms.
+
+Let \(R_j=\sum_i a_i^jV_i\) for \(j=0,1,2\), using the three
+repeated \(B\) readouts. The projected \(R_0\) is the receiving
+line readout \(S\), the projected \(R_1\) is zero, and the projected
+\(R_2=C\) has nonzero constant-channel component. As full output
+vectors, \(R_1=\eta e\) with \(\eta\ne0\) and \(e\) on the \(A\)
+doubled-output line. Here exactness uses the nonzero doubled
+output of \(A\). The Vandermonde matrix gives the same span for
+\(R_0,R_1,R_2\) and for the three repeated readouts. This span has
+dimension three and its projection along \(I\) has dimension two,
+namely \(\operatorname{span}\{S,C\}\).
+
+The full \(B\) output span is five-dimensional because it already
+contains \(E_A\) and the exact target spans all five output
+directions. Thus \(B\)'s mixed rank is three by the dimension
+bound. Its four effective homogeneous readouts consist of \(R_0\)
+and those at \(w,m,n\), with scalar constant-channel weight zero.
+Choose their \(E_A\) components along the complement \(E_B\) in the
+zero-constant subspace of the \(B\) quotient lift. The mixed target
+has zero \(E_A\) component, so the four \(E_A\) coefficients are
+multiples of the one mixed-null coefficient vector, with a common
+vector \(v\in E_A\). The full span \(U_B\) is contained in
+\(E_B+\operatorname{span}\{v,e,R_2\}\), so \(e,v\) are independent.
+The mixed-null coefficient vector has opposite nonzero entries
+within each effective pair. Its scalar doubled function \(f\) is
+nonzero by their independent left doubled axes, as in the line
+case. Hence the \(A\) fundamental lies on the line of \(v\) and
+is nonzero.
+
+The \(A\) harmonic rows are independent and every two of their
+readouts are independent. Thus an \(A\) fundamental with output
+rank one means exactly one offset is nonzero. The third \(A\)
+readout is on \(e\), so the offset-bearing row is one of the
+principal pair. Label its form \(P+d\), the other \(Q\), and the
+third \(h\). In this notation \(d\ne0\) and \(f\) is proportional
+to \(P\) on the grid, by the fundamental cancellation.
+
+### Off-diagonal and projected ranks
+
+On either input side the \(B\) simple-tensor span has dimension
+six and its projection along \(I\) has dimension five, by the
+same \(3+1+2\) and \(2+1+2\) counts as above. Its projection kernel
+is the line on \(e\) with the corresponding side vector of \(z\):
+the repeated first moment gives this tensor and the difference
+of dimensions is one. The \(A\) side span has dimension three.
+Its intersection with tensors whose output lies on \(e\) is the
+third unit's side tensor, since modulo \(e\) the principal readouts
+are on the same nonzero line and their side coordinates are
+independent. In each off-diagonal block the two orbits therefore
+give dimensions six and twelve with intersection one. The total
+off-diagonal rank is 34.
+
+In its kernel, project along \(I=E_A\). The scalar \(B\) channels
+\(S,T,C\) give respectively \(13,14,15\) ranks by the same
+constructions as in the line case. In particular, summing all
+three repeated input variations gives the clean \(z\) variation
+in \(S\), the scalar copies of \(z,z^2\) remain available in \(T\),
+and the independent weighted sums in the constant channel
+remain available in \(C\). The \(A\) squares still give three
+independent \(A\) diagonal mixed directions in each of these
+channels, since their harmonic parts are unchanged by the single
+offset. Thus the projected count in the cross-null kernel is 42.
+
+### Supported ranks in the intersection plane
+
+The square tables give 18 ranks in \(I\). In each scalar channel
+there, their intersection with the scalar \(A\) sector is
+\[
+D_A=\operatorname{span}\{1,z,P,P^2,Q^2,h^2\}.
+\]
+Indeed the repeated squares give \(1,z,z^2\) and the effective
+\(B\) mixed-null relation gives \(f\), proportional to \(P\).
+The three \(A\) squares then give \(P^2,Q^2,h^2\); the offset in
+\((P+d)^2\) is removed with \(1,P\). Independence of the other
+effective \(B\) mixed combinations shows that these exhaust the
+intersection.
+
+The plane split-pair rank calculation for \((3,5,1)\) applies to
+this \(D_A\) and to the same triple shapes \(P+d,Q,h\). For
+completeness, in the first two \(A\) readouts as basis, the triple
+input variations have the two scalar components
+\((P+d)L_1+\gamma hL_3\) and \(QL_2+\nu hL_3\), with affine
+\(L_j\) and \(\gamma\nu\ne0\). If both components lie in \(D_A\),
+their linear parts force the constant terms of \(L_2,L_3\) to
+vanish and the homogeneous part of \(L_1\) to be proportional to
+\(P\). The restriction on \(h=0\) used in that calculation forces
+\(L_3\) to be proportional to \(h\). Finally the restriction on
+\(Q=0\) bounds the remaining choice of homogeneous \(L_2\) by
+dimension two: at least four independent restrictions survive
+among \(P^2,Q^2,h^2,z\) and the two radial forms, in both cases
+\(r+t=0\) and \(r+t\ne0\). The kernel is thus at most
+\(2+1+2=5\)-dimensional on the 15 triple input variations.
+They add at least ten ranks supported in \(I\) modulo the squares.
+
+The successive counts give
+\(\operatorname{rank}J\ge34+42+18+10=104\), hence
+\(\lambda\ge52\) in this plane-intersection branch.
+
+## A zero projected readout on a clean slot in the five-unit plane branch
+
+Consider the \((3,5,1)\) occupancy with \(I=E_A\), and with a
+zero projected readout in \(B\) modulo \(I\). Suppose its
+homogeneous form is proportional to a clean slot. Then
+\(\lambda\ge103/2\).
+
+### Shape and the first 102 ranks
+
+The four other units are two clean pairs modulo \(I\).
+In normalized reflected coordinates call them \(z,w\) and
+\(m,n\), with projected readouts \(S,T\) and right-to-left
+ratios \(\sigma,-\sigma\) and \(\rho,-\rho\).
+Normalize the extra form to \(z+b\) by moving its scale
+into its readout. Its offset is nonzero, because only this
+extra unit can provide the fundamental that cancels the
+nonzero doubled output of \(A\). Its readout is \(\kappa e\),
+where \(e\) is the third \(A\) readout on the doubled line
+and \(\kappa\ne0\).
+
+Here \(U_B=E_A+E_B\) has dimension four, and the constant
+unit's readout is independent of this subspace by exactness.
+The mixed rank of \(B\) is three. Merging the extra slot
+in the homogeneous part leaves four mixed matrices with the
+same rank. Their \(I\) output coefficients are multiples
+of the same mixed-null vector. The coefficients are
+opposite, and nonzero, inside both pairs, since the pair sums
+have independent trace-free directions and the trace equation
+relates the pair differences. Write \(v\) for a readout
+direction of this mixed-null part in \(I\). The directions
+\(v,e\) are independent, since otherwise all five \(B\) readouts
+would lie in \(E_B+\mathbb R e\). The doubled output of \(B\)
+is along \(v\), with a nonzero scalar function \(f\). In the
+common right-rotated coordinates its doubled codes are
+\(1-(\sigma/\rho)u_0\) and
+\(\sigma^2(1-(\rho/\sigma)u_0)\), where \(u_0\) is the second
+pair's first-axis code relative to the receiving axes.
+Here \(|u_0|=1\) and \(\operatorname{Im}u_0\ne0\), since the
+left doubled directions of the effective pairs are independent.
+
+The three \(A\) harmonic rows are independent and every two
+\(A\) readouts are independent. Since its fundamental output
+has rank one on \(\mathbb R v\), exactly one \(A\) offset is
+nonzero. As \(e,v\) are independent, that offset is on a
+principal slot. Denote the forms by
+\(P+d,\ Q,\ h\), with \(d\ne0\), and normalize \(v\) to be
+the readout of \(P+d\). Use
+\[
+ P=x_1+r y_1,\qquad Q=x_2-r y_2,\qquad
+ h=c(x_1+t y_1)+s(x_2+t y_2),\qquad c^2+s^2=1,\quad csrt\ne0.
+\]
+The mixed trace equation gives \(V_Q=v+(t/r)e\).
+Exactness gives \(f\) proportional to \(P\).
+The four nonextra \(B\) readouts can therefore be written
+\[
+ S+\xi v-\kappa e,\quad S-\xi v,\quad
+ T+\xi'v,\quad T-\xi'v ,
+ \qquad \xi\xi'\ne0.
+\]
+
+The off-diagonal projection has rank \(30\). The \(A\) simple
+tensor span on either side has dimension three and its
+intersection with output on \(\mathbb R e\) is the third side
+tensor. The corresponding \(B\) span has dimension five
+and projected dimension four, with kernel
+\(\mathbb R e\otimes\mathbb R z_{\rm side}\).
+The two orbit contributions to each off-diagonal block thus
+have dimensions six and ten, with a one-dimensional intersection.
+
+In the full cross-null kernel, project the output modulo
+\(I\). The \(S\) channel gives 13 ranks from the nine own-pair
+directions including a constant, a nonreceiving square with
+nonradial restriction, and three \(A\) mixed directions.
+The \(T\) channel gives 14 ranks. Its clean pair gives nine,
+the square span supplies \(z,z^2\) with independent linear
+and nonradial quadratic restrictions on the pair zero plane,
+and the \(A\) mixed block gives three. Indeed \(1,z,z^2\)
+belong to the square span by the extra square, the original
+\(z\) square, and the constant unit, and \(z\) is outside
+the nonreceiving mean plane. The constant output channel
+gives 15 ranks from nine additive functions and six diagonal
+mixed ranks of the two orbits. These constructions are all
+cross-null. Their projected total is 42.
+
+The square span gives 18 directions supported on \(I\), with
+scalar intersection in the \(A\) sector equal to
+\[
+ D_A=\operatorname{span}\{1,z,P,P^2,Q^2,h^2\}.
+\]
+This uses \(1,z,z^2\) and the effective \(B\) mixed-null
+function \(f\) proportional to \(P\). The earlier plane
+triple calculation for the same \(D_A\) and \(P+d,Q,h\)
+gives at least ten further directions from the within-orbit
+\(A\) input variations. These 28 supported directions have
+zero \(B\) mixed-skew projection. A clean nonreceiving
+rotation produces a nonzero \(B\) mixed-skew direction on
+\(v\), and the extra input derivative in direction \(w\)
+gives the independent \(B\) mixed-skew direction from
+\(\kappa e(z+b)w\). Their independence follows from
+\(e,v\) independent and the nonzero skew parts of \(mn,zw\).
+The count so far is \(30+42+18+10+2=102\).
+
+### Radial directions and the case \(t=-r\)
+
+The usual radial variations on the clean pairs, with the
+constant removed, give pure \(A\) fundamentals
+\((2\xi v-\kappa e)G_z\) and \(2\xi'v G_m\).
+The pure codes of \(G_z\) in the receiving \(B\) axes are
+\(1,-\sigma^2\); those of \(G_m\) are \(u_0,-\rho^2 u_0\).
+Divide, separately on each side, by the corresponding codes
+of \(f\). With \(q_0=\sigma/\rho\) the two complex ratios are
+\[
+ \begin{array}{c|cc}
+ &\text{left}&\text{right}\\ \hline
+ G_z&L=(1-q_0 u_0)^{-1}&
+ R=-(1-q_0^{-1}u_0)^{-1}=\overline L-1\\[2mm]
+ G_m&u_0/(1-q_0u_0)=(L-1)/q_0&
+ -q_0^{-2}u_0/(1-q_0^{-1}u_0)=\overline L/q_0 .
+ \end{array}
+\]
+On the \(A\) side, the scalar input function with these
+ratios has harmonic codes proportional to the left ratio
+and \(r\) times the right ratio, because \(f\) is proportional
+to \(P\). If the frequency alias conjugates the ratios, it
+conjugates both together. This does not alter the graph
+membership tests below.
+
+First let \(t\ne-r\). The principal mean plane in \(A\) is
+the graph of \(\operatorname{diag}(r,-r)\). The difference
+between the right vector of \(G_z\) and this map applied
+to its left vector is proportional to \((-r,0)\), by
+\(R=\overline L-1\). The corresponding vector for \(h\) is
+\(((t-r)c,(t+r)s)\). The two are independent, so
+\(G_z\notin\operatorname{span}\{P,Q,h\}\).
+Upon projection of the supported output to \(I/\mathbb R v\),
+the pure \(A\)-fundamental part of the square span and \(A\)
+own input variations is confined to \(\operatorname{span}
+\{P,Q,h\}\). Indeed, only \(P\) has a nonzero offset and
+the readout of that unit vanishes in this projection.
+The earlier two supported directions with independent
+\(B\) skew cannot contribute to a pure direction. Therefore
+\((2\xi v-\kappa e)G_z\) adds rank 103.
+
+Now let \(t=-r\), so \(V_Q=v-e\). In this paragraph set
+\(p=P,\ \ell=x_1-r y_1,\ q_1=Q,\ k=x_2+r y_2\); thus
+\(h=c\ell+s q_1\). The scalar homogeneous square comparison
+space, including the two radial forms, is
+\[
+ \mathcal R=\operatorname{span}\{p^2,q_1^2,h^2,Z,\,
+ p^2+\ell^2+q_1^2+k^2,\,p\ell+q_1k\},
+ \qquad
+ Z=\tfrac{c^2}{2}(p^2+\ell^2-q_1^2-k^2)+cs(pk+\ell q_1).
+\]
+Indeed the pure double of \(A\) is along \(e\), from the
+pure quadratic part of \(h^2-Q^2\) after removing mixed
+terms. Its homogeneous representative is \(Z\), proportional
+to \(z\) up to constants on the grid. The remaining two
+displayed forms are the sum and difference of the left
+radial form and \(r^2\) times the right radial form, up to
+nonzero factors.
+
+Consider a pure \(A\)-fundamental supported direction \(vF+eG\)
+from the counted \(A\) inputs and square copies. With affine
+multipliers \(L_1,L_2,L_3\), the \(A\) input components are
+\[
+ (P+d)L_1+Q L_2,\qquad -Q L_2+h L_3
+\]
+in the basis \(v,e\). Write \(\ell_j\) for their homogeneous
+parts. The second homogeneous component has to lie in
+\(\mathcal R\) and in the degree-two ideal of \(q_1,h\).
+The intersection is
+\[
+ \operatorname{span}\{q_1^2,h^2,p\ell+q_1k\}.
+\]
+In fact setting \(q_1=h=0\) also sets \(\ell=0\), and the
+\(pk,\ k^2,\ p^2\) coefficients successively exclude \(Z\),
+the sum radial form, and \(p^2\), while the other three
+generators vanish on that plane. Consequently for scalars
+\(A_0,B_0,C_0,D_0\) one can write
+\[
+ \begin{aligned}
+ -q_1\ell_2+h\ell_3&=A_0q_1^2+B_0h^2+C_0(p\ell+q_1k),\\
+ \ell_2&=-A_0q_1-C_0 k+C_0(s/c)p+D_0h.
+ \end{aligned}
+\]
+The second line follows by writing
+\(p\ell+q_1k=(p/c)h+q_1(k-(s/c)p)\) and using
+the sole linear-multiplier syzygy between \(h\) and \(q_1\).
+
+The first homogeneous component \(p\ell_1+q_1\ell_2\) also
+lies in \(\mathcal R\). Its \(q_1k\) coefficient is
+\(-C_0\) and must equal its \(p\ell\) coefficient by the
+displayed generators of \(\mathcal R\). Its \(pq_1\)
+coefficient must vanish. These two comparisons force
+\(\ell_1\in\operatorname{span}\{p,k,h\}\). Taking the sum
+of the two scalar components cancels the \(Q\)-input term
+and leaves the linear terms along \(d\ell_1,p,h\); the
+only linear term from \(D_A\) is along \(p\).
+Thus every earlier pure supported direction \(vF+eG\)
+satisfies \(N(F+G)=0\), where \(N\ne0\) annihilates
+\(\operatorname{span}\{p,k,h\}\).
+
+The plane spanned by \(p,k\) is the graph of the scalar
+map \(r\operatorname{Id}\) from left to right. For \(G_z\)
+and \(G_m\) the two differences from that graph are,
+respectively, proportional to the complex numbers
+\(-1-2\mathrm i\operatorname{Im}L\) and
+\((1-2\mathrm i\operatorname{Im}L)/q_0\). They are linearly
+independent over the reals because
+\(\operatorname{Im}L\ne0\). Adding \(h\) to the graph gives
+only one more line of such differences. Hence at least one
+of \(N(G_z),N(G_m)\) is nonzero. If \(N(G_m)\ne0\), the
+nonreceiving radial direction adds rank 103. Otherwise
+the receiving radial direction does so unless
+\(2\xi-\kappa=0\).
+
+If \(2\xi-\kappa=0\) and the rank is exactly 102, vary
+\(\kappa\) along an analytic curve with \(\kappa'(0)\ne0\).
+Keep \(\kappa b\) fixed, and change the original \(z\) readout
+by the opposite change along \(e\). The two \(z\) slots then
+retain their homogeneous and fundamental outputs:
+\[
+ (S+\xi v-\kappa e)z^2+\kappa e(z+b)^2
+ =(S+\xi v)z^2+2\kappa b\,ez+\kappa b^2e.
+\]
+The constant unit compensates the last term's change.
+This is an analytic exact deformation. The \(A\) input
+images are fixed along it, and the square span is fixed
+because it still contains the same \(1,z,z^2\). At the base
+point the receiving radial is a pure direction in the
+rank-102 image, so it can be represented by the earlier
+\(A\) inputs and square copies, since their two additional
+skew directions are independent. Continue a representative
+of this fixed function smoothly and subtract it from the
+receiving radial variation. The corrected variation is
+right-null at the base, and the derivative of its image
+is \(-\kappa'(0)eG_z\), detected by \(N(F+G)\). This
+produces the nonzero mixed normal Hessian of the earlier
+exact-deformation argument and gives \(\lambda\ge103/2\).
+
+The nonlanding zero-projection configuration is treated next.
+
+## A nonlanding zero projected readout in the five-unit plane branch
+
+Continue with the \((3,5,1)\) occupancy, \(I=E_A\), and one
+zero projected readout in \(B\). Suppose its homogeneous form
+\(p\) is not proportional to any slot in the four-unit clean
+quotient of \(B\). Then \(\operatorname{rank}J\ge103\).
+
+### Mixed and pure structure
+
+The zero projected slot is \(p+b\) with readout \(\kappa e\),
+where \(e\) is the third \(A\) readout, \(b\kappa\ne0\), and
+\(p\) is proportional to the \(A\) doubled function. The same
+nonzero left and right doubled codes of the effective \(A\)
+triple as in the five-unit line proof make \(p\) bilateral.
+The other four \(B\) slots form two clean homogeneous pairs
+in the quotient. As in the slot-landing case \(U_B=E_A+E_B\),
+the full \(B\) mixed rank is three, and its constant unit's
+readout supplies the independent output direction. The
+mixed tensor of \(p\) lies in the span of the other four
+because the \(B\) mixed output on \(e\) must vanish.
+Consequently those four matrices also have mixed rank three.
+
+Use the common right rotation making all \(B\) mixed matrices
+symmetric. Normalize the clean pair ratios to \(\sigma,-\sigma\)
+and \(\rho,-\rho\), and the extra left length to one, with
+signed ratio \(\tau\ne0\). The pair axes' normalized doubled
+codes \(Q_0,Q_\vartheta\) are independent by mixed rank three.
+Membership of \(p\) in either pair mean plane would make its
+left direction an eigenvector of that pair's reflection,
+since its right vector is collinear with its left vector.
+It would therefore be proportional to one of its slots.
+The nonlanding assumption puts \(p\) outside both mean planes.
+
+Write the \(B\) doubled output as \(v f+e g\) for a suitable
+\(v\) independent of \(e\) in \(I\). The \(v\)-component is
+a nonzero mixed-null combination of the four clean slots.
+Indeed the extra readout lies on \(e\), and if the clean
+readout components transverse to \(e\) were zero, the
+full \(B\) output span would have dimension at most three.
+In particular \(f\) has codes proportional to
+\((1,-\sigma/\rho;\sigma^2,-\sigma\rho)\) on the left and
+right doubled axes. The two vectors \(f,g\) are independent.
+To see this, put \(Q_p=A_*Q_0+B_*Q_\vartheta\), and let
+\(D_1,D_2\) be the differences of the respective two clean
+pair \(e\)-weights. In units suppressing the common factor
+\(1/2\), the \(e\)-doubled code is
+\[
+ (D_1+\kappa A_*,D_2+\kappa B_*;\
+   \sigma^2 D_1+\kappa\tau^2 A_*,
+   \rho^2 D_2+\kappa\tau^2 B_*).
+\]
+If this were along \(f\), the comparison of left and right
+coefficients and the mixed trace equation
+\(\sigma D_1+\rho D_2+\kappa\tau=0\) would give
+\[
+ (\tau^2-\sigma^2)A_*=(\tau^2-\rho^2)B_*=0,\qquad
+ \tau=\sigma A_*+\rho B_* .
+\]
+If both coefficients are nonzero, all three ratios have
+the same magnitude. The last equation then forces a signed
+sum \(A_*\pm B_*\) to have modulus one, contrary to
+\(1=A_*^2+B_*^2+2A_*B_*\cos(2\vartheta)\) with
+\(|\cos(2\vartheta)|<1\). If one coefficient is zero, the
+other is \(1\) or \(-1\) and the second equation makes \(p\)
+proportional to the corresponding clean slot. This too
+contradicts nonlanding.
+
+Use \(P+d_P,Q+d_Q,h+d_h\) for \(A\), with
+\(P=x_1+r y_1,\ Q=x_2-r y_2\) and
+\(h=c(x_1+t y_1)+s(x_2+t y_2)\), in the earlier normalization.
+Use output basis \(v_A=V_P,e=V_h\). The mixed trace gives
+\(V_Q=v_A+(t/r)e\). Since \(f\) is the nonzero \(B\) doubled
+function in the quotient along \(e\), exactness makes it
+proportional to \(d_P P+d_Q Q\). At least one of the
+principal offsets is nonzero. If exactly one is nonzero,
+\(d_h\ne0\) because the \(A\) fundamental output has rank
+two, as follows from the independence of \(f,g\).
+
+### The first 93 ranks
+
+The \(B\) simple tensor span on each side has dimension five
+and projected dimension four. The projection kernel is
+\(\mathbb R e\otimes\mathbb R p_{\rm side}\). The \(A\)
+span has dimension three and its intersection with output
+on \(\mathbb R e\) is the third side tensor. Each
+off-diagonal mixed block therefore has rank \(6+10-1=15\),
+for a total of 30.
+
+In the cross-null kernel, project output modulo \(I\).
+Each clean \(B\) channel has nine own-pair directions with
+the constant, one from the other pair's square, and
+one from the extra square. The latter has a nonzero
+linear restriction \(2bp\) on the pair zero plane since
+\(p\) lies outside its mean plane, whereas the other
+added square has nonradial quadratic restriction.
+Three \(A\) diagonal mixed directions give 14 in each
+\(B\) channel. The constant-unit channel adds 15, using
+the nine additive functions and the two diagonal mixed
+projections of combined rank six. Thus the projected
+cross-null count is 43.
+
+The square span gives 18 supported ranks on \(I\).
+There are two more \(I\)-supported directions whose \(B\)
+mixed-skew projections are independent. An own-orbit
+input perturbation of the extra bilateral slot gives a
+nonzero skew projection on \(e\). In a clean pair,
+a rotation input syzygy gives the product of its two
+forms with output on the difference of their full
+readouts. Their projected readouts coincide. Modulo \(e\)
+their difference is nonzero, because the transverse
+mixed-null \(B\) weights have opposite nonzero coefficients
+in both pairs. Thus this second skew projection is
+independent of the extra unit's. The resulting count is
+\(30+43+18+2=93\); the \(A\) input changes counted next
+have zero \(B\) mixed-skew projection.
+
+### Ten supported ranks from the triple
+
+Let \(D_A\) be the intersection of the scalar square span
+with the \(A\) sector (constant, \(A\) fundamentals, \(A\)
+doubles and \(A\) diagonal mixed). The two-dimensional
+kernel of the \(B\) mixed projection of its five squares
+supplies \(f\) and a function whose homogeneous part in
+the \(A\) coordinates is proportional to \(p\), with
+linear part in the \(A\) fundamentals. In fact the first
+is the clean mixed-null combination, and the second
+comes from canceling the extra \(p\) mixed matrix using
+the \(e\)-weighted clean readouts. On the grid it has
+nonzero \(B\)-fundamental term \(2\kappa b p\), and an
+\(A\)-fundamental part equal to the \(e\)-component of
+the \(B\) doubles in those readout coordinates. Including
+the constant and the three \(A\) squares gives \(D_A\).
+Its purely linear part modulo constants is the single line
+\(\mathbb R f\): the three \(A\) mixed terms are independent,
+and the second \(B\) mixed-null combination has nonzero
+\(A\)-doubled term \(2\kappa b p\).
+
+When testing homogeneous \(A\) quadratics, let
+\[
+ \mathcal R=\operatorname{span}\{P^2,Q^2,h^2,z,U,V\},
+ \qquad U=\|x\|^2,\quad V=\|y\|^2 ,
+\]
+where \(z\) represents the homogeneous \(A\)-doubled
+function proportional to \(p\). This is the homogeneous
+part of \(D_A\) together with the radial forms for
+evaluation. Its restriction to \(h=0\) has rank five
+and does not contain \(PQ\), by the six-form calculation
+in the split-pair line proof. Indeed the effective
+\(A\) triple has the same mixed trace relation and
+doubled output used there. In particular \(\mathcal R\)
+has dimension six and the kernel of restriction to
+\(h=0\) is the line of \(h^2\).
+
+Let \(L_1,L_2,L_3\) be the three affine variations of
+the triple, with homogeneous parts \(\ell_1,\ell_2,\ell_3\).
+In the output basis \((v_A,e)\) their quadratic
+components are
+\[
+ P\ell_1+Q\ell_2,\qquad (t/r)Q\ell_2+h\ell_3 .
+\]
+The restriction of \(\mathcal R\) to \(P=Q=0\) has
+rank two. The radial forms are proportional there and
+\(h\) restricts nontrivially. The \(z\) restriction is
+a nonzero multiple of the restriction of \(h^2\) modulo
+a radial term. For this last assertion let
+\[
+ F_0=\operatorname{diag}(1,-1),\qquad
+ Q_n=\begin{pmatrix}C&S\\S&-C\end{pmatrix},
+ \quad C=c^2-s^2,\quad S=2cs\ne0 .
+\]
+The homogeneous \(A\) doubled function is given, up to
+scales and radial terms, by
+\[
+ h^2-\frac{t}{2r}(P^2-Q^2)-t\,x^\top Q_n y.
+\]
+On \(P=Q=0\) one has \(x=-rF_0y\) and
+\(x^\top Q_n y=-r C\|y\|^2\). This proves the assertion.
+It also identifies a basis for the kernel of restriction
+of \(\mathcal R\) to this plane:
+\[
+ P^2,\quad Q^2,\quad P y_1-Q y_2,\quad
+ P(C y_1+S y_2)+Q(S y_1-C y_2).
+\]
+The third expression follows from \(U-r^2V\) after
+removing \(P^2,Q^2\). The fourth comes from
+\(x^\top Q_n y+r C V\) after substituting
+\(x=(P,Q)-r F_0 y\). These four forms are independent
+since \(S\ne0\), and the kernel dimension is four.
+
+Consequently \(P\ell_1+Q\ell_2\in\mathcal R\) holds exactly
+for multipliers of the form
+\[
+ \begin{aligned}
+ \ell_1&=A_0P+\tau_0 Q+c_0y_1+d_0(Cy_1+Sy_2),\\
+ \ell_2&=B_0Q-\tau_0 P-c_0y_2+d_0(Sy_1-Cy_2).
+ \end{aligned}
+\]
+The free \(\tau_0\) is the syzygy between the two
+independent linear forms. These choices give an arbitrary
+\(\ell_2\), with one further independent coefficient
+\(A_0\). For the second equation, restricting to \(h=0\)
+imposes exactly one independent scalar condition on
+\(\ell_2\). The target restriction of \(\mathcal R\)
+has codimension one and \(PQ\) is outside it, so the
+condition is nontrivial (take \(\ell_2=P\)). It does not
+constrain the free coefficient \(B_0\) because \(Q^2\)
+belongs to \(\mathcal R\). The condition is also sufficient
+for finding \(\ell_3\): after choosing a lift in
+\(\mathcal R\) of the restricted form, the difference
+is divisible by \(h\). Its solutions differ only by a
+multiple of \(h\), from the one-dimensional restriction
+kernel of \(\mathcal R\). Thus the homogeneous kernel
+has dimension five on the twelve homogeneous inputs,
+giving seven independent quadratic directions modulo
+the squares.
+
+If both \(d_P,d_Q\) are nonzero, the three offset variations
+add three linear directions modulo the square span.
+The scalar \(f\) has both \(P,Q\) components, the readouts
+\(V_P,V_Q\) are independent, and \(h\) is independent
+of \(P,Q\). Accordingly a combination of the three
+offset images can belong to \(I\otimes\mathbb R f\)
+only with all three coefficients zero. This gives
+ten supported ranks in this case.
+
+Otherwise assume \(d_P\ne0,d_Q=0\), exchanging principal
+slots if needed. Here \(f\) is proportional to \(P\) and
+\(d_h\ne0\). In basis \((v_A,e)\) the \(e\)-fundamental
+of \(A\) is solely \(2d_h h\), so the linear parts of
+all terms of \(D_A\) are contained in \(\operatorname{span}\{P,h\}\).
+The \(Q\) and \(h\) offset variations add two linear
+directions modulo \(I\otimes\mathbb R f\).
+There is a third rank from the homogeneous kernel.
+In the displayed multiplier formulas the second equation
+on \(h=0\) imposes one condition on \((\tau_0,c_0,d_0)\)
+and leaves \(A_0,B_0\) free. The map from
+\((\tau_0,c_0,d_0)\) to \(\ell_1\) modulo \(P\) is injective
+because \(S\ne0\). Thus the feasible \(\ell_1\) span has
+dimension three. It does not contain \(Q\): setting
+\(\ell_1=Q\) would give \(\ell_2=B_0Q-P\), which violates
+the condition \(PQ\notin\mathcal R|_{h=0}\).
+We can therefore choose a homogeneous kernel element with
+\(\ell_1\notin\operatorname{span}\{P,Q,h\}\).
+Subtract representatives in \(D_A\) and radial identities
+to cancel both quadratic components of its image. In
+the \(v_A\)-component the linear part \(d_P\ell_1\)
+cannot be canceled by this subtraction or by offset
+directions, whose linear parts are confined to
+\(\operatorname{span}\{P,Q,h\}\). It gives the third
+independent linear direction and again ten supported ranks
+from the triple.
+
+Combining the counts proves \(\operatorname{rank}J\ge103\)
+and \(\lambda\ge103/2\). The slot-landing result and this
+nonlanding result together cover the plane intersection
+with one zero projected \(B\) readout.

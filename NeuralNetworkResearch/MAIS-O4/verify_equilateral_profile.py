@@ -142,6 +142,79 @@ def check_efficiency_obstructions():
     assert all(a < 0 for a in transform(affine_gap,b,x,lo,hi).all_coeffs())
 
 
+def check_padding_quartic(active, bias):
+    from verify_equilateral_tangent_slab import B, U, V, q, row_moments
+    from verify_four_line_local_switch import Interval, interval_evaluator, ldlt
+
+    def interval(bounds):
+        return Interval(*(Q(int(x.p),int(x.q)) for x in bounds))
+
+    q_box = interval(active)
+    scope = {q:q_box,B:interval(bias),U:Interval.point(Q(1,2)),
+             V:Interval.point(Q(1,2))}
+    H, C = row_moments(True,True)
+    evaluate_moments = interval_evaluator(scope)
+    length = evaluate_moments(C)/evaluate_moments(H)
+    inverse_length = length**(-1)
+    a = sp.Symbol("a")
+    evaluate = interval_evaluator(scope|{a:length})
+    row = q/3-2*a*C+a*a*H
+    variables = (a,B,U,V)
+    row_grad = [evaluate(row.diff(w)) for w in variables]
+    row_hessian = [[evaluate(row.diff(w,t)) for t in variables] for w in variables]
+    bias_term = a*(1+H.diff(B,2)/2)-C.diff(B,2)
+    bias_grad = [evaluate(bias_term.diff(w)) for w in variables]
+    variance = q_box/3-q_box**2/4
+    mu = q_box/2
+    fourth_moment = q_box/5-mu*q_box+2*q_box*mu**2-3*mu**4
+    fourth_scaled = evaluate(H.diff(B,4)-2*C.diff(B,4)/a)
+    quartic = variance+Q(3,64)*fourth_moment*fourth_scaled
+    quartic_cross = variance/2+Q(9,64)*variance**2*fourth_scaled
+
+    # Three squared lengths, three normalized biases, then two angles
+    # scaled by 2/sqrt(3), with the first angle fixed.
+    size = 8
+    unit = [[int(i==j) for j in range(size)] for i in range(size)]
+    angle = [[0]*size,unit[6],unit[7]]
+    matrix = [[Interval.point(0) for _ in range(size+3)] for _ in range(size+3)]
+    weights = tuple(tuple(Q(value,4) for value in row) for row in ((3,0,3),(0,3,3),(3,3,0)))
+    angle_derivatives = ((1,0,-1),(0,-1,1),(-1,1,0))
+    for i in range(3):
+        jacobian = [unit[i],unit[i+3]]
+        for j in range(3):
+            if i == j:
+                continue
+            sign = 1 if (j-i)%3 == 1 else -1
+            delta_angle = [angle[j][k]-angle[i][k] for k in range(size)]
+            delta_length = [unit[j][k]-unit[i][k] for k in range(size)]
+            jacobian.append([d*inverse_length/4+sign*t for d,t in zip(delta_length,delta_angle)])
+            scale = row_grad[len(jacobian)-1]
+            for k in range(size):
+                for l in range(size):
+                    length_terms = (3*unit[i][k]*unit[i][l]-unit[i][k]*unit[j][l]
+                                    -unit[j][k]*unit[i][l]-unit[j][k]*unit[j][l])
+                    mixed_terms = delta_angle[k]*delta_length[l]+delta_length[k]*delta_angle[l]
+                    ratio_second = (length_terms*inverse_length**2/8
+                                    +sign*mixed_terms*inverse_length/2
+                                    -Q(2,3)*delta_angle[k]*delta_angle[l])
+                    matrix[k][l] += scale*ratio_second
+        for k in range(size):
+            for l in range(size):
+                matrix[k][l] += sum(jacobian[j][k]*row_hessian[j][h]*jacobian[h][l]
+                                    for j in range(4) for h in range(4))
+            derivative = variance*sum(bias_grad[j]*jacobian[j][k] for j in range(4))
+            for j in range(3):
+                matrix[k][size+j] += weights[j][i]*derivative
+    for j in range(3):
+        for k in range(1,3):
+            matrix[5+k][size+j] += variance*angle_derivatives[j][k]*evaluate(bias_term)
+        for k in range(size):
+            matrix[size+j][k] = matrix[k][size+j]
+        for k in range(3):
+            matrix[size+j][size+k] = 2*quartic if j==k else quartic_cross
+    ldlt(matrix)
+
+
 def check_padding_stability():
     from verify_four_line_cap import bernstein_lower_bound
 
@@ -177,6 +250,15 @@ def check_padding_stability():
                 polynomial = direction*stationary.subs(b,point)
                 assert bernstein_lower_bound(polynomial,(q,dummy),(active,(0,1))) > 0
             assert bernstein_lower_bound(sign*curvature,(q,b),(active,bias)) > 0
+        if midpoint > sp.Rational(1,2):
+            active = tuple(map(sp.Rational,("0.91829148","0.91829149")))
+            bias = tuple(map(sp.Rational,("0.66010210","0.66010213")))
+            for point,direction in zip(bias,(1,-1),strict=True):
+                polynomial = direction*stationary.subs(b,point)
+                assert bernstein_lower_bound(polynomial,(q,dummy),(active,(0,1))) > 0
+            cubic = C*H.diff(b,3)-2*H*C.diff(b,3)
+            assert bernstein_lower_bound(cubic,(q,b),(active,bias)) > 0
+            check_padding_quartic(active,bias)
 
 
 if __name__ == "__main__":

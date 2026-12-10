@@ -29,6 +29,7 @@ The current development project keeps imports at the level of proof modules. Lak
 | [`MAIS.O4RowEfficiency.endpoint_pair_mixture_lower`](MAISO4RowEfficiency.lean) | In the sparse-pair estimation bound, normalized endpoint weights $a,b\ge k\ge0$ give a between-component variance factor of at least $k/2$. |
 | [`MAIS.O4RowEfficiency.nonpositive_offset_gain_derivative_nonneg`](MAISO4RowEfficiency.lean) | The moment inequalities of the profiled row imply a nonnegative gain derivative at nonpositive offsets. |
 | [`MAIS.O4RowEfficiency.first_cap_lower`](MAISO4RowEfficiency.lean) | An $(n+1)$-by-$(n+1)$ normalized Gram matrix of rank at most $n$ has cap at least $1/n$. |
+| [`MAIS.O4RowEfficiency.first_cap_forces_offdiag`](MAISO4RowEfficiency.lean) | At that cap, every absolute off-diagonal entry of the normalized Gram matrix is exactly $1/n$. |
 | [`MAIS.O4FirstCap.frontier_eq_below_first_cap`](MAISO4FirstCap.lean) | For $m\ge n>0$ and $0\le c<1/n$, the exact tied frontier is $(m-n)v$ under the sparse-uniform product law. |
 | [`MAIS.O4FirstCap.frontier_lt_at_first_cap`](MAISO4FirstCap.lean) | For $m>n\ge2$ and $0\le S<1$, the tied frontier at $1/n$ is strictly below $(m-n)v$. |
 | [`MAIS.O4FirstCap.first_cap_le_of_eq_unrestricted`](MAISO4FirstCap.lean) | Any coherence cap attaining the unrestricted value is at least $1/n$ under those hypotheses. |
