@@ -17,3 +17,15 @@ The original statements and quantifiers were read at [upstream 8f6a4a6](https://
 ### Reproduction
 
 From this module use Python 3.12 with SymPy 1.14.0. Run all four top-level `verify*.py` files, then `python MAIS-O45/check_transfer.py` and `python MAIS-O49/verify_pair.py`. These checks test exact identities and inequalities. Conditional compactness, convergence of minimizers and the Clarke-flow claims are proved in the referenced texts. The independently initialized referee and the Lean kernel are separate checks; neither is a statement of human review.
+
+
+## Further results on sparse storage and training dynamics
+
+| Original target | New statement and evidence | Outstanding question |
+| --- | --- | --- |
+| O45(1) | In the four-signed-axis problem, for any interior sparsity and 2≤α<2√2, widths 4, 5 and 6 recover exactly at angular tolerances ≥45°. Width seven first permits strictly better tolerance. The eventual-width boundary holds uniformly in sparsity, with an explicit sufficient width and strict/weak endpoints as specified. [Planar proof](MAIS-O45/PLANAR-RECOVERY.md) · [independent review](MAIS-O45/PLANAR-REVIEW.md) | Remaining finite widths/tolerances and smaller positive penalties. |
+| O45(2) | At m=d=3, n=2, λ=1 and α=5/2, the regularized representation retains two independent features. All regularized optima recover while every unregularized optimum stores three features and fails recovery, for a common tolerance strictly below 45° and all sufficiently high sparsities. [Proof](MAIS-O45/HIGH-DIMENSIONAL-TRANSFER.md) · [upstream contribution](https://github.com/Math-for-AI-Safety/MAIS/issues/62#issuecomment-7583631339) | No numerical lower sparsity endpoint for this rank-two example; d equals the source feature count. |
+| O49 | At m=2n+1 and sufficiently high sparsity, exactly one hidden axis stores three features in every global optimum and every remaining axis stores an opposite pair. For any m>2n at least one axis stores three or more. A biased triple beats every ≤2n-column network by a certified order-q gap. [Proof](MAIS-O49/THREE-ON-ONE-AXIS.md) · [independent review](MAIS-O49/EXTRA-STORAGE-REVIEW.md) | The three-feature block's exact cost and arbitrary-m unrestricted cost. |
+| O50(1–2) | At rank one, the feature of greatest initial magnitude wins for every sufficiently large penalty depending on the fixed tie-free initialization; every complete Clarke selection converges to that signed unit vector. For two iid Gaussian weights the strong-penalty probability vector tends to (1/2,1/2,0,0). [Proof](MAIS-O50/TIED-FLOW.md) · [independent review](MAIS-O50/TIED-REVIEW.md) · [upstream contribution](https://github.com/Math-for-AI-Safety/MAIS/issues/61#issuecomment-7583632882) | General finite-penalty probabilities and monotonicity. |
+
+These are separately citable problem notes on the research branch. The reviewed paper snapshots retain their own stated scope.
