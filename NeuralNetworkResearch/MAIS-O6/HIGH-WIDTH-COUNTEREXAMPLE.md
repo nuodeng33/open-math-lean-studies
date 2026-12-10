@@ -97,7 +97,7 @@ $$
 $$
 Thus $X=0$ and the 25 functions form a basis. Differentiating an output column in an output-coordinate direction produces that coordinate times its hidden output, giving a surjective output derivative.
 
-The [Lean readout module](../Formal/MAISO6SquareProbes.lean) checks an alternative explicit construction with two probe signs per input pair. The difference of the two square tables is $4\eta^2\mathbf1_{(a,b)=(a_0,b_0)}$. Using 50 probes and $\eta=1/20$ keeps the added squared norm at $104\eta^2=13/50$ and gives the same surjectivity.
+The [Lean readout module](../Formal/MAISO6SquareProbes.lean) checks the surjectivity of these 25 positive probes over arbitrary finite input index types. It also checks the two-sign construction, whose difference tables are $4\eta^2\mathbf1_{(a,b)=(a_0,b_0)}$. Using 50 probes and $\eta=1/20$ keeps the added squared norm at $104\eta^2=13/50$ and gives the same surjectivity.
 
 The submersion theorem gives coordinates on a neighborhood of this exact fit in which the first $M$ coordinates are $F(w)-T$. The coordinate Jacobian is bounded above and below on smaller neighborhoods. In every sufficiently small parameter ball about the point, a product box in these coordinates yields sublevel volume $\Omega(\varepsilon^{M/2})$ by restricting those first coordinates to a ball of radius $p\sqrt{2\varepsilon}$ and holding the other coordinates in a fixed open box. Combined with the previous bound, the volume exponent is $M/2=125/2$. This exact fit therefore attains the minimum inside the prescribed norm ball and violates the proposed structure.
 

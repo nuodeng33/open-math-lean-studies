@@ -25,6 +25,8 @@ The current development project keeps imports at the level of proof modules. Lak
 | [`MAIS.O4SimplexEncoder.exists_simplex_encoder`](MAISO4SimplexEncoder.lean) | Projecting the coordinate basis to the zero-sum hyperplane gives the simplex Gram matrix in width $n$. |
 | [`MAIS.O4RowEfficiency.sum_rowEfficiency_le_trace`](MAISO4RowEfficiency.lean) | For real matrices with $P^\top=P$, $P^2=P$ and $GP=G$, the sum of the squared diagonal entries of $G$ divided by their row squared norms is at most $\operatorname{tr}P$. Zero rows have efficiency zero. |
 | [`MAIS.O4RowEfficiency.sum_rowEfficiency_le_rank`](MAISO4RowEfficiency.lean) | The sum of row efficiencies of any finite real square matrix is at most its rank. The proof projects onto the row space and applies the trace bound. |
+| [`MAIS.O4RowEfficiency.sum_gain_lt_of_row_budgets`](MAISO4RowEfficiency.lean) | Row-dependent corrections with nonpositive total preserve the strict rank-based gain bound. |
+| [`MAIS.O4RowEfficiency.opposite_pair_efficiency_gap`](MAISO4RowEfficiency.lean) | The exact efficiency deficit for the opposite pair of lines at the four-line cap. |
 | [`MAIS.O4RowEfficiency.quartet_gain_lt`](MAISO4RowEfficiency.lean) | For rank at most two, the ordinary row tangents and one strict strengthened tangent imply the total four-row gain bound used at the second packing cap. |
 | [`MAIS.O4RowEfficiency.quartet_gain_lt_with_pair_slack`](MAISO4RowEfficiency.lean) | The strict four-row bound also holds when a distinct row absorbs the slack in the strengthened tangent. |
 | [`MAIS.O4RowEfficiency.endpoint_pair_mixture_lower`](MAISO4RowEfficiency.lean) | In the sparse-pair estimation bound, normalized endpoint weights $a,b\ge k\ge0$ give a between-component variance factor of at least $k/2$. |
@@ -49,6 +51,7 @@ The first-cap result connects the tied encoder and clipping calculation to the a
 | --- | --- |
 | [`MAIS.O6SquareProbes.readout_surjective`](MAISO6SquareProbes.lean) | The two signed square probes for each pair of input indices give an explicit right inverse to the output readout map. |
 | [`MAIS.O6SquareProbes.exists_zero_column_preserving_readout`](MAISO6SquareProbes.lean) | A nontrivial relation between hidden tables lets one remove an output column without changing the readout, as used in the width-nine occupancy analysis. |
+| [`MAIS.O6SquareProbes.positiveReadout_surjective`](MAISO6SquareProbes.lean) | A single positive square probe per input pair spans all output tables via its output weights, as used at the high-width mixed minimizer. |
 | [`MAIS.O6QuadraticSlices.diagonalCoefficient`](MAISO6QuadraticSlices.lean) | One diagonal restriction of a two-variable quadratic has leading coefficient at least twice the absolute mixed coefficient in the convention $2dxy$. |
 | [`MAIS.O6QuadraticSlices.squareWindow_volume_le`](MAISO6QuadraticSlices.lean) | The real set $\{x:|x^2-h|\le\delta\}$ has Lebesgue volume at most $2\sqrt{2\delta}$ for every $\delta\ge0$. |
 | [`MAIS.O6QuadraticSlices.quadraticWindow_volume_le`](MAISO6QuadraticSlices.lean) | For $a\ne0$, the real set $\{x:|ax^2+bx+c|\le\delta\}$ has volume at most $2\sqrt{2\delta/|a|}$ by completing the square and translation invariance. |
