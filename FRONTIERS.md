@@ -14,3 +14,7 @@ This proof record covers the eight original questions. All eight full statements
 | Periodic flow around a cylinder | [Return-map criteria](MatrixFormal/MatrixFormal/Frontier/PeriodicFlow.lean): a fixed-time evolution map cannot be strictly contractive near a point on a connected nonconstant family of periodic phases. A genuinely transverse contracting return map with a positive return time and a proven departure from the starting state would give a nonstationary periodic orbit. The [published numerical code](https://github.com/cachja/bifurcations-traction/tree/v1.1/eigenvalue_solver) computes eigenpairs of a discretized problem. | Establish a return or bifurcation certificate for the specified Navier–Stokes velocity field, geometry and boundary conditions with rigorous continuum error bounds. |
 
 The two prize-bearing full targets have no claim from this project. The research record includes computation and AI-assisted arguments; a successful build establishes the listed Lean statements, not historical priority or peer review.
+
+## Neural network mathematics (new independent track)
+
+See [MAIS research ledger](NeuralNetworkResearch/README.md) for problem statements, candidate proofs, reproducibility receipts and open obligations. This is additional to the original eight targets. No original target is superseded, and no pending MAIS candidate is counted as an accepted or Lean-verified resolution.
