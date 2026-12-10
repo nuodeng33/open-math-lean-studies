@@ -8,6 +8,24 @@ In that dense interval every unconstrained optimizer has no collinear pair. Toge
 
 For the three-feature first packing cap itself, the [dense first-cap theorem](DENSE-FIRST-CAP.md) gives the exact global equilateral value on a positive-sparsity rectangle. The collinear exclusion below also extends to every pair $(m,n)=(n+1,n)$ with $n\ge2$.
 
+## A stronger bound near zero sparsity
+
+For sufficiently small positive $S$, every unconstrained three-feature optimizer has coherence less than $0.771$, so $c^*(3,2,S)<0.771$. At $S=0$ the certificate bounds the coherence of every model with loss at most the dense equilateral loss. The [dense row comparison](DENSE-SECOND-CAP.md) applies with excess gain threshold $3A-11/12>243740/10^9$, where $A>0.305636802386$ is the certified equilateral row gain. It excludes zero columns, whose loss would be at least $1/12$, and bounds the remaining efficiency triples $p_i=g_{ii}^2/(G^2)_{ii}$ in boxes with total deficiency $D=2-\sum_i p_i<0.000407$. Since the sum of efficiencies is at most the rank, each surviving model has rank two.
+
+Normalize $G$ to trace two and write its positive eigenvalues as $1\pm h$ with corresponding unit eigenvectors $v_1,v_2$. For a unit null vector $z$, put $w_i=z_i^2$ and $s_i=1-w_i$. The row deficiency satisfies
+$$
+s_i-p_i=\frac{4h^2v_{1i}^2v_{2i}^2}{(1+h)^2v_{1i}^2+(1-h)^2v_{2i}^2},
+\qquad
+D\ge \frac{4h^2}{(1+h)^2}\sum_i v_{1i}^2v_{2i}^2.
+$$
+In each efficiency box, $p_i\le s_i\le p_i+D$. If $\theta_i$ is the angle of $(v_{1i},v_{2i})$, set $U=\sum_i s_i^2$ and $V=\prod_i w_i$. Orthogonality of the projection gives $\cos^2(\theta_i-\theta_j)=w_iw_j/(s_i s_j)$. It follows that $|\sum_i s_i^2 e^{4\mathrm i\theta_i}|^2=U^2-48V$ and thus
+$$
+\sum_i v_{1i}^2v_{2i}^2\ge \frac{6V}{U+\sqrt{U^2-48V}}.
+$$
+The projector $I-zz^\top$ differs from $G$ in operator norm by $h$, with the difference supported on the same plane. Consequently the pairwise coherence is at most $(\sqrt{w_iw_j/(s_i s_j)}+h)/(1-h)$. Run `node NeuralNetworkResearch/MAIS-O4/verify_dense_second_cap.cjs --coherence` to check this bound on the surviving boxes by outward interval arithmetic.
+
+The common compact search domain is uniform for $q$ near one. Along any sequence of positive sparsities tending to zero, a convergent subsequence of optimizer Grams limits to a dense optimizer. Every dense optimizer has nonzero columns, so coherence is continuous there. The strict dense bound therefore also holds for all optimizers at sufficiently small positive sparsity.
+
 ## 1. Exact reduction at coherence one, at every sparsity
 
 Let $F_2(S)$ be the unrestricted tied one-axis two-feature infimum from [O49](../MAIS-O49/PROOF.md#3-general-mn-and-a-precise-rank-one-reduction). Consider a three-feature model with a nonzero collinear pair. Conditional on the third input, its two paired rows have the same lengths and mutual Gram entry, and the conditioned input adds a constant shift to each bias. Their conditional sum of row losses is therefore at least $F_2(S)$ by the product input law. The other row's loss is nonnegative. Conversely, the one-axis infimum is attained by [compactness](ATTAINMENT-AND-PLANAR-JUMPS.md#1-a-common-compact-search-domain), with two nonzero columns because [the strict one-axis comparison](../MAIS-O49/PROOF.md#2-improve-the-orthogonal-candidate-even-at-arbitrarily-low-positive-sparsity) gives $F_2(S)<v$. Put this optimizer on one hidden axis and a unit singleton with zero bias on the other. Its coherence is one and its loss is exactly $F_2(S)$.

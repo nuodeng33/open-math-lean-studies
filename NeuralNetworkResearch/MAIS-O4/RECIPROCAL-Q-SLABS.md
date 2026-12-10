@@ -1,0 +1,58 @@
+# Reciprocal row certificates on activation intervals
+
+For every
+$$
+q=1-S\ \in\ [6/25,29/100]\ \cup\ [49/100,51/100],
+$$
+the three-feature frontier at the first planar cap is exactly the optimized [symmetric equilateral value](EQUILATERAL-ALL-SPARSITIES.md):
+$$
+P_{3,2,1-q}(1/2)=q-3A(q).
+$$
+Every optimizer at this cap has the all-negative equilateral Gram geometry and equal column lengths and biases, up to relabeling and orthogonal transformations.
+
+There is a common $\delta>0$ such that the same three-feature conclusion holds throughout the certified activation intervals and $1/2\le c\le1/2+\delta$. The [full angular Hessian](EQUILATERAL-LOCAL-STABILITY.md) is positive definite after removing rotations for every interior activation. Its strictness gives a neighborhood of each symmetric stationary point on which that point is the unique local minimum. If no common $\delta$ existed, there would be a sequence of nonequilateral global optimizers with caps tending to $1/2$ and activations in the certified compact set. The [uniform compact search bound](ATTAINMENT-AND-PLANAR-JUMPS.md#1-a-common-compact-search-domain) gives a convergent subsequence with activation in this set. Its limit must be the unique equilateral optimizer at that activation, contradicting uniform strict local minimality in a neighborhood of the limit. By taking $\delta<1/\sqrt2-1/2$, the corresponding five-feature value is $2v+q-3A(q)$, where $v=q/3-q^2/4$ is the variance and projective packing limits the number of represented features to three.
+
+The proof extends the [reciprocal row method at fixed activation probabilities](MIDDLE-FIRST-CAP.md) to subintervals on which the optimal symmetric offset is in the lower hinge chamber. No geometric symmetry of an optimizer is assumed in the comparison.
+
+## Moving reference and ratio bounds
+
+For the score $X-uY-vZ+B$, let $H$ and $C$ be the same squared and target cross moments as in the fixed-activation proof. In the all-negative chamber $0<B<\min(u,v)$ and $1+B>u+v$, they are rational functions of $(q,u,v,B)$. At $u=v=1/2$ let $\beta_*(q)$ be the unique symmetric optimum. For each rational subinterval $I$ of activation probabilities, the driver isolates $\beta_*$ at its midpoint and brackets the moving root on all of $I$. It tests the signs of $2C_BH-CH_B$ at the bias endpoints by exact polynomial interval evaluation.
+
+Write $G=C^2/H$, $A(q)=G(q,1/2,1/2,\beta_*(q))$, and $\kappa(q)=G_u(q,1/2,1/2,\beta_*(q))/2$. Implicit differentiation of the bias equation gives bounds for $\beta_*'$ and hence for $A'=G_q$ and $\kappa'=(G_{uq}+G_{uB}\beta_*')/2$. Each needed rational derivative is enclosed after shifting its numerator and denominator to the center activation and bias. These derivative bounds give correlated enclosures for the tangent coefficients and the trial loss $q-3A(q)$ on $I$. Comparing this loss with the sharp [conditional own-row bound](MIDDLE-FIRST-CAP.md#the-first-cap-and-compact-ratios) proves compact ratio bounds for all competitors that can attain the trial, uniformly in $q\in I$.
+
+## Local and exterior covers
+
+Use the rational potential $p(u)=(4u^2-1)/(4u^2+1)$ and set
+$$
+T(q,u,v)=A(q)+\kappa(q)[p(u)+p(v)],\qquad M=T H-C^2.
+$$
+On a convex local box in $(u,v,B)$ the driver verifies the hinge inequalities and containment of the moving equilateral reference. The Node checker then verifies positive definiteness of the three-variable Hessian of $M$ on an interval cover of this box at every activation in $I$. It evaluates the exact moment derivative polynomials in shifted coordinates. At $(1/2,1/2,\beta_*(q))$ both $M$ and its three-variable gradient vanish for every $q$, so the local certificate gives strict positivity elsewhere in the box.
+
+For the exterior row cover, the partner variables have atoms at zero or one after reflection, as in the fixed-activation proof. The script excludes vanishing and affine scores separately. It then bisects the ratio and offset box. At each box midpoint in $(u,v,B)$ it first evaluates $M$ at the center activation and subtracts an upper bound on the possible change over $I$. The derivative used for this step is
+$$
+M_q=\bigl[A'+\kappa'(p(u)+p(v))\bigr]H
+     +T H_q-2 C C_q .
+$$
+The conditional moment derivatives $H_q,C_q$ only differentiate the support probabilities. Centering this step at a common activation preserves cancellation between the changing row moments and the changing tangent. The remaining variation in $(u,v,B)$ is bounded by the midpoint gradient and the global Taylor remainder from the fixed-activation proof.
+
+A row with a positive partner coefficient can also be bounded by the all-negative row when the [centered sign comparison](SIGN-COMPARISON.md) applies. In reflected-atom coordinates the all-negative raw offset is $B_0=B-S(p_Au+p_Bv)$, where $p_A,p_B\in\{0,1\}$ are the atom locations. If $B_0\ge u+v-1$, the all-negative row gain is at least as large. A mixed row cannot give equality at the equilateral reference, because there $u+v-1<\beta_*(q)<u+v$ makes the sign replacement strict. The remaining mixed and positive cases are checked directly. These comparisons prove $M\ge0$, with the same equality case as for a fixed activation.
+
+For tied weights, $u_{ij}u_{ji}=1/4$ and $p(u_{ij})+p(u_{ji})=0$. The row inequalities therefore sum to the equilateral loss bound, attained by the symmetric model.
+
+## Verified covers
+
+| Activation interval | Accepted rational subintervals |
+| --- | ---: |
+| $[6/25,13/50]$ | 88 |
+| $[13/50,29/100]$ | 133 |
+| $[49/100,51/100]$ | 11 |
+
+The adaptive driver splits an activation subinterval if a comparison cannot be certified with its current enclosures. A cover is accepted only after every subinterval passes, including its endpoints. Floating-point midpoint proposals are enclosed by the directed interval arithmetic before use.
+
+Run the following from the repository root with SymPy and Node.js available. The optional worker count controls parallel subinterval checks.
+
+```text
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.24 0.26 --jobs 4
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.26 0.29 --jobs 2
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.49 0.51 --jobs 5
+```

@@ -6,7 +6,9 @@ const {point,add,sub,mul,div,square} = require("./verify_four_line_global_locali
 const zero=point(0), one=point(1), two=point(2), quarter=point(.25), half=point(.5);
 const scale=(x,c)=>mul(x,point(c)), rational=(n,d)=>div(point(n),point(d));
 const maxabs=x=>Math.max(Math.abs(x[0]),Math.abs(x[1]));
-const v=rational(1,12), third=rational(1,3), cutoff=rational(272,1000000);
+const checkCoherence=process.argv.includes("--coherence");
+const v=rational(1,12), third=rational(1,3);
+const cutoff=checkCoherence?rational(243740,1e9):rational(272,1000000);
 const allowance=rational(6,1000000), pad=rational(4,1000000)[1], weak=allowance[1];
 const pos=x=>x.map(e=>Math.max(0,e)), cube=x=>mul(square(x),x), pow5=x=>mul(square(square(x)),x);
 
@@ -197,10 +199,27 @@ function minImbalance(i,t,j,D){
 }
 function sumBound(a){return add(add(point(a[0]),point(a[1])),point(a[2]));}
 
+function coherenceBound(ids, deficiency){
+    const s=ids.map(i=>[P0[i][0],add(point(P0[i][1]),point(deficiency))[1]]);
+    const w=s.map(x=>sub(one,x));
+    const sumSquares=s.reduce((total,x)=>add(total,square(x)),zero);
+    const product=w.reduce((total,x)=>mul(total,x),one);
+    const denominator=add(sumSquares,sqpos(sub(square(sumSquares),scale(product,48))));
+    const overlap=div(scale(product,6),denominator);
+    const distortion=sqpos(div(point(deficiency),scale(overlap,4)));
+    const h=div(distortion,sub(one,distortion));
+    const caps=[[0,1],[0,2],[1,2]].map(([i,j])=>{
+        const cosine=sqpos(div(mul(w[i],w[j]),mul(s[i],s[j])));
+        return div(add(cosine,h),sub(one,h))[1];
+    });
+    return Math.max(...caps);
+}
+
 function checkThreeFeatureFloor(){
     const eq=Array.from({length:bins},(_,i)=>rowProfile(i,0));
     const maximum=Math.max(...eq), Dmax=scale(sub(scale(point(maximum),3),cutoff),12)[1];
     let seen=0, investigated=0;
+    let surviving=0, maxCoherence=0, maxDeficiency=0;
     for(let i=0;i<bins;i++)for(let j=i;j<bins;j++){
         // p_i in bin i is at least i/bins and at most (i+1)/bins.
         // Allow extra indices before the actual interval sum test.
@@ -226,8 +245,19 @@ function checkThreeFeatureFloor(){
                 upper=sumBound(e);
                 if(upper[1]<needed[0])break;
             }
-            assert(upper[1]<needed[0], JSON.stringify({ids,upper,needed}));
+            if(upper[1]<needed[0])continue;
+            assert(checkCoherence,JSON.stringify({ids,upper,needed}));
+            const deficiency=Math.min(scale(sub(point(upper[1]),cutoff),12)[1],sub(two,point(P[0]))[1]);
+            assert(deficiency<rational(407,1e6)[0]);
+            assert(P0[k][1]<rational(881,1000)[0]);
+            surviving++;
+            maxDeficiency=Math.max(maxDeficiency,deficiency);
+            maxCoherence=Math.max(maxCoherence,coherenceBound(ids,deficiency));
         }
+    }
+    if(checkCoherence){
+        assert(surviving>0 && maxCoherence<rational(771,1000)[0]);
+        return {seen,investigated,surviving,rowBoxes,profiles:cache.size,maxDeficiency,maxCoherence};
     }
     return {seen,investigated,rowBoxes,profiles:cache.size};
 }
@@ -322,5 +352,9 @@ function checkFourFeatureTrial(){
 
 const weakBoxes=checkWeakTarget();
 const three=checkThreeFeatureFloor();
-const trial=checkFourFeatureTrial();
-console.log("dense second cap:", {weakBoxes,three,trial});
+if(checkCoherence){
+    console.log("dense three-feature coherence:", {weakBoxes,three});
+}else{
+    const trial=checkFourFeatureTrial();
+    console.log("dense second cap:", {weakBoxes,three,trial});
+}

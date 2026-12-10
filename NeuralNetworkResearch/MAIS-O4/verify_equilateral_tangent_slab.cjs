@@ -1,0 +1,206 @@
+"use strict";
+
+// Local Hessians and global row enclosures for one certified q slab.
+// The Python driver supplies the moving-root and tangent bounds.
+const assert=require("node:assert/strict");
+const {point,around,within,add,sub,mul,div,square}=require("./verify_four_line_global_localization.cjs");
+const zero=point(0), one=point(1), two=point(2), four=point(4);
+const fixture=JSON.parse(require("node:fs").readFileSync(process.argv[2],"utf8"));
+const q=around(...fixture.activationRange);
+const A=around(...fixture.target), K=around(...fixture.tangent);
+const mean=div(q,point(2)),variance=sub(div(q,point(3)),square(mean));
+const means=[mean,sub(one,mean)];
+function pow(x,n){let z=one;for(let i=0;i<n;i++)z=mul(z,x);return z;}
+const weights=Array.from({length:4},(_,d)=>mul(pow(q,d),pow(sub(one,q),3-d)));
+const qc=around(...fixture.activationCenterBracket);
+const qrad=point(Math.max(...sub(q,qc).map(Math.abs)));
+const Ac=around(...fixture.targetCenter),Kc=around(...fixture.tangentCenter);
+const Ad=around(...fixture.targetDerivative),Kd=around(...fixture.tangentDerivative);
+const w0=Array.from({length:4},(_,d)=>mul(pow(qc,d),pow(sub(one,qc),3-d)));
+const qminus=sub(one,q);
+const wd=Array.from({length:4},(_,d)=>{
+   const l=d?mul(point(d),mul(pow(q,d-1),pow(qminus,3-d))):zero;
+   const r=d<3?mul(point(3-d),mul(pow(q,d),pow(qminus,2-d))):zero;
+   return sub(l,r);
+});
+const scale=(x,c)=>mul(x,point(c));
+const maxabs=x=>Math.max(Math.abs(x[0]),Math.abs(x[1]));
+const ps=u=>{const a=scale(square(u),4);return div(sub(a,one),add(a,one));};
+const ps1=u=>div(scale(u,16),square(add(one,scale(square(u),4))));
+const ps2=u=>{const w=square(u), x=add(one,scale(w,4));return div(scale(sub(one,scale(w,12)),16),mul(square(x),x));};
+const CUBE=Array.from({length:8},(_,f)=>Array.from({length:8},(_,m)=>m).filter(m=>(m&f)==m));
+const counts=Array.from({length:8},(_,f)=>(f&1)+((f>>1)&1)+((f>>2)&1));
+// Each partner has its atom at zero (p=0) or one (p=1), with both
+// continuous components uniform. Return H,C and their midpoint derivatives.
+function moments(U,V,B,pA,pB) {
+   let H=zero,C=zero,h=[zero,zero,zero],c=[zero,zero,zero],H0=zero,C0=zero,HQ=zero,CQ=zero;
+   for(let f=0;f<8;f++){
+     const target=(f&4)!==0, hasU=(f&1)!==0,hasV=(f&2)!==0;
+     const d=counts[f], n=d+2;
+     const denominator=scale(mul(hasU?U:one,hasV?V:one),[1,3,12,60][d]);
+     const du=hasU?div(one,U):zero,dv=hasV?div(one,V):zero;
+     const inv=[du,dv,zero];
+     let N=zero,NX=zero, NG=[zero,zero,zero],NXG=[zero,zero,zero];
+     for(const m of CUBE[f]){
+       const au=hasU?(m&1):pA, av=hasV?((m>>1)&1):pB, ax=(m>>2)&1;
+       const sign=(((d-counts[m])+(hasU?1:0)+(hasV?1:0))&1)?-1:1;
+       let z=add(sub(sub(B,au?U:zero),av?V:zero),ax?one:zero);
+       if(z[1]<=0)continue;
+       z=[Math.max(0,z[0]),z[1]];
+       let znm2=d===0?one:d===1?z:d===2?square(z):mul(square(z),z);
+       let n1=scale(mul(znm2,z),n*sign);
+       let ne=scale(mul(znm2,square(z)),sign);
+       const n2=(ax?scale(znm2,n*(n-1)*sign):zero);
+       N=add(N,ne);
+       if(ax)NX=add(NX,n1);
+       if(au){NG[0]=sub(NG[0],n1);if(ax)NXG[0]=sub(NXG[0],n2);}
+       if(av){NG[1]=sub(NG[1],n1);if(ax)NXG[1]=sub(NXG[1],n2);}
+       NG[2]=add(NG[2],n1);if(ax)NXG[2]=add(NXG[2],n2);
+     }
+     const Hs=div(N,denominator);
+     H=add(H,mul(weights[d],Hs));
+     H0=add(H0,mul(w0[d],Hs));
+     HQ=add(HQ,mul(wd[d],Hs));
+     for(let j=0;j<3;j++)h[j]=add(h[j],mul(weights[d],div(sub(NG[j],mul(N,inv[j])),denominator)));
+     if(target){
+       const cc=sub(NX,N),Cs=div(cc,scale(denominator,2));
+       C=add(C,mul(weights[d],Cs));
+       C0=add(C0,mul(w0[d],Cs));
+       CQ=add(CQ,mul(wd[d],Cs));
+       for(let j=0;j<3;j++)c[j]=add(c[j],mul(weights[d],div(sub(sub(NXG[j],NG[j]),mul(cc,inv[j])),scale(denominator,2))));
+     }
+   }
+   H[0]=Math.max(0,H[0]);C[0]=Math.max(0,C[0]);
+   return [H,C,h,c,H0,C0,HQ,CQ];
+}
+const T0=add(A,scale(K,2));
+assert(T0[0]>div(mul(sub(one,point(.8125**3)),q),point(3))[1]);
+function reject(box,pA,pB){
+   const [UI,VI,BI]=box;
+   if(BI[0]>=add(UI,VI)[1])return true; // affine checked separately
+   const T=add(A,mul(K,add(ps(UI),ps(VI))));
+   if(BI[1]<0 && T[0]>div(mul(sub(one,mul(square(point(BI[1])),point(-BI[1]))),q),point(3))[1])return true;
+   const center=box.map(z=>point((z[0]+z[1])*.5));
+   const radii=box.map((z,i)=>point(sub(z,center[i]).reduce((a,b)=>Math.max(a,Math.abs(b)),0)));
+   const [U,V,B]=center;
+   const [H,C,h,c,H0,C0,HQ,CQ]=moments(U,V,B,pA,pB);
+   const P=add(ps(U),ps(V));
+   const Tmid=add(A,mul(K,P));
+   const Tcenter=add(Ac,mul(Kc,P)), Tq=add(Ad,mul(Kd,P));
+   // Preserve the cancellation at the center activation before bounding
+   // the change in TH-C^2 using its activation derivative.'"
+   const t=[mul(K,ps1(U)),mul(K,ps1(V)),zero];
+   const mid0=sub(mul(Tcenter,H0),square(C0));
+   const mder=sub(add(mul(Tq,H),mul(Tmid,HQ)),scale(mul(C,CQ),2));
+   const initial=sub(mid0,scale(qrad,maxabs(mder)));
+   const grad=t.map((g,i)=>sub(add(mul(g,H),mul(Tmid,h[i])),scale(mul(C,c[i]),2)));
+   const D=vec=>vec.reduce((x,v,i)=>add(x,scale(radii[i],maxabs(v))),zero);
+   const lower1=sub(initial,D(grad));
+   if(lower1[0]<=0)return false;
+   const dr=add(add(radii[2],mul(radii[0],means[pA])),mul(radii[1],means[pB]));
+   const e2=add(square(dr),mul(variance,add(square(radii[0]),square(radii[1]))));
+   const C2=mul(e2,mean);
+   // H is convex. C has the global Taylor remainder bounded by C2.
+   const E2=scale(mul(point(maxabs(K)),add(scale(square(radii[0]),maxabs(ps2(UI))),scale(square(radii[1]),maxabs(ps2(VI))))),.5);
+   const penalty=add(add(mul(E2,H),mul(add(D(t),E2),D(h))),add(scale(mul(C,C2),2),square(add(D(c),C2))));
+   return lower1[0]>penalty[1];
+}
+function verifyAffine(){
+   let stk=[[...range]];let n=0;
+   while(stk.length){
+      const [U,V]=stk.pop();n++;
+      const T=add(A,mul(K,add(ps(U),ps(V))));
+      const tmp=add(square(mean),div(variance,add(add(one,square(U)),square(V))));
+      if(T[0]>tmp[1])continue;
+      split(stk,[U,V],[1,1]);
+   }
+   console.log(`middle first cap, affine gain: ${n} boxes`);
+}
+function split(stack,box,weights) {
+   const widths=box.map((x,i)=>(x[1]-x[0])*weights[i]);
+   const d=widths.indexOf(Math.max(...widths));
+   const m=(box[d][0]+box[d][1])/2;
+   if(widths[d]<2**-25)throw Error(JSON.stringify(box));
+   const l=box.slice(),r=box.slice();l[d]=[box[d][0],m];r[d]=[m,box[d][1]];
+   stack.push(l,r);
+}
+const range=[around(...fixture.ratios),around(...fixture.ratios)];
+const locals=(fixture.localBoxes||[fixture.localBox]).map(box=>box.map(span=>within(...span)));
+
+function positiveDefinite3(mat){
+   const d0=mat[0][0];
+   if(d0[0]<=0)return false;
+   const d1=sub(mat[1][1],div(square(mat[0][1]),d0));
+   if(d1[0]<=0)return false;
+   const l=sub(mat[1][2],div(mul(mat[0][1],mat[0][2]),d0));
+   const d2=sub(sub(mat[2][2],div(square(mat[0][2]),d0)),div(square(l),d1));
+   return d2[0]>0;
+}
+
+function verifyLocal(){
+   const origin=fixture.localReference.map(x=>around(x,x));
+   const data=Object.fromEntries(Object.entries(fixture.localModel).map(
+      ([key,ratio])=>[key,ratio.map(poly=>poly.map(([i,j,k,l,c])=>[[i,j,k,l],around(c,c)]))]
+   ));
+   const signedDiv=(n,d)=>d[0]>0?div(n,d):div(scale(n,-1),scale(d,-1));
+   const stack=fixture.localBoxes.map(box=>box.map(interval=>around(...interval)));let count=0;
+   while(stack.length){
+      const box=stack.pop();count++;
+      assert(count<20000,"local q slab Hessian budget");
+      const powers=[...box,q].map((axis,i)=>[one,sub(axis,origin[i])]);
+      const power=(i,k)=>{
+          const list=powers[i];
+          if(!list[k])list[k] = (k%2===0)?square(power(i,k/2)):mul(power(i,k-1),list[1]);
+          return list[k];
+      };
+      const evaluate=poly=>{
+          let total=zero;
+          for(const [exponents,c] of poly) {
+             let t=c;
+             for(let i=0;i<4;i++)if(exponents[i])t=mul(t,power(i,exponents[i]));
+             total=add(total,t);
+          }
+          return total;
+      };
+      const value=(tag,d,i,j)=>{
+          const [n,dn]=data[[tag,d,i,j].join(":")];
+          return signedDiv(evaluate(n),evaluate(dn));
+      };
+      const [u,v]=box;
+      const T=add(A,mul(K,add(ps(u),ps(v))));
+      const TD=[mul(K,ps1(u)),mul(K,ps1(v)),zero];
+      const TDD=[mul(K,ps2(u)),mul(K,ps2(v)),zero];
+      const H=value("H",0,0,0),C=value("C",0,0,0);
+      const Hd=[0,1,2].map(i=>value("H",1,i,0)),Cd=[0,1,2].map(i=>value("C",1,i,0));
+      const mat=Array.from({length:3},()=>Array(3));
+      for(let i=0;i<3;i++)for(let j=i;j<3;j++){
+         const d2=(i===j?mul(TDD[i],H):zero);
+         const cross=add(mul(TD[i],Hd[j]),mul(TD[j],Hd[i]));
+         const gain=scale(add(mul(Cd[i],Cd[j]),mul(C,value("C",2,i,j))),2);
+         mat[i][j]=mat[j][i]=sub(add(add(d2,cross),mul(T,value("H",2,i,j))),gain);
+      }
+      if(!positiveDefinite3(mat))split(stack,box,[1,1,1]);
+   }
+   console.log(String(count)+" local Hessian boxes");
+}
+
+verifyLocal();
+verifyAffine();
+for(const [pA,pB] of [[0,0],[0,1],[1,1]]){
+ let stack=[[...range,around(-.8125,add(range[0],range[1])[1])]]; let count=0;
+ while(stack.length){
+    const box=stack.pop(); count++;
+    if(pA===pB && box[0][0]>box[1][1])continue;
+    if(pA===0&&pB===0&&locals.some(local=>box.every((x,i)=>x[0]>=local[i][0]&&x[1]<=local[i][1])))continue;
+    // At a fixed centered intercept, the analytic sign comparison
+    // bounds the mixed row by the all-negative row when Bneg >= u+v-1.
+    if(pA||pB){
+       const [U,V,B]=box, plus=add(pA?U:zero,pB?V:zero);
+       const bneg=sub(B,mul(sub(one,q),plus)), floor=sub(add(U,V),one);
+       if(bneg[0]>=floor[1])continue;
+    }
+    if(reject(box,pA,pB))continue;
+    split(stack,box,[1,1,2]);
+ }
+ console.log(`middle first cap, partner atoms ${pA},${pB}: ${count} boxes`);
+}

@@ -46,6 +46,8 @@ $$
 $$
 The first term is the loss on singleton supports. The second uses $\mathbb E[\max(X,Y)|X-Y|]=1/4$ and $\mathbb E[(X-Y)^2]=1/6$ for two independent uniforms. Its minimizing $t$ is $(8-5q)/(8-6q)$, with risk $q^2/3-q^3/[24(4-3q)]$.
 
+For $n=1$ this also gives the exact critical cap. Every $c<1$ permits at most one nonzero column, so $P_{m,1,S}(c)=(m-1)v$. At $c=1$ a single opposite pair and $m-2$ dropped features attain at most $(m-1)v-qS^4/6$. The saving is positive for every $0<S<1$, hence $c^*(m,1,S)=1$ for every $m>1$.
+
 Define the guaranteed saving per pair by
 $$
 \gamma(S)=\max\left\{\frac{q S^4}{6},\quad
