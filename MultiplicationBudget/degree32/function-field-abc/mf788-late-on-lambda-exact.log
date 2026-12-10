@@ -1,0 +1,8 @@
+MF788_DET -72*(2*B - 3*LL)*(3*B - 2*LL)*(4*B - LL)
+MF788_SENS_RECOVERY_COMPLETE
+MF788_SENS H17 [(F4, 0), (F6, 4*LL*U/5), (F7, 0), (F9, -LL), (KK, -6*LL*U**3/25)]
+MF788_SENS H15 [(F4, 0), (F6, 0), (F7, 0), (F9, 0), (KK, 0)]
+MF788_SENS C5 [(F4, 0), (F6, -2*LL**2*U/15), (F7, 0), (F9, -LL*(6*B - LL)/6), (KK, LL**2*U**3/25)]
+MF788_SENS C11 [(F4, 0), (F6, 2*LL*U/15), (F7, 0), (F9, (6*B - 7*LL)/6), (KK, -LL*U**3/25)]
+MF788_SENS C9 [(F4, 0), (F6, 0), (F7, 0), (F9, 0), (KK, 0)]
+MF788_SENS C79 [(F4, -4*LL*U/15), (F6, 0), (F7, LL/3), (F9, 0), (KK, 0)]
