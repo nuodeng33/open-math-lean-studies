@@ -1,0 +1,220 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=1.13in,vmargin=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\CE}{\ell}
+\newcommand{\E}{\mathbb E}
+\newcommand{\relu}{\operatorname{ReLU}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\title{Sharp weight decay for ReLU networks\\on finite multiplication tables}
+\author{Open Math Lab research draft}
+\date{10 December 2026}
+\hypersetup{pdftitle={Sharp weight decay for ReLU networks on finite multiplication tables},
+pdfauthor={Open Math Lab research draft},pdfsubject={AI-assisted candidate manuscript}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We identify the exact weight-decay threshold for collapse to zero in a one-hidden-layer ReLU network trained by Clarke gradient flow on the full multiplication table of a finite group. The threshold is a single-neuron variational quantity, independent of width. For a group of order \(g\), it is at most \(1/(4\sqrt{2}\,g)\), with equality exactly when the group has an index-two subgroup. We classify all maximizers of the universal bound and give order-sharp estimates on odd cyclic groups. At critical decay, every trajectory has parameter norm \(O(t^{-1/2})\), with a matching trajectory on every group with a sign quotient. When the index-two subgroup is unique, two open initialization sets give distinct normalized output spectra at all finite times, even though both predictors converge to the uniform distribution.
+\end{abstract}
+
+\section{Setup and results}
+Let \(G\) be a finite group of order \(g>1\) and identity \(e\). For fixed width \(m\ge 1\), write
+\[
+ F_\theta(a,b,c)=\sum_{i=1}^m \relu(u_i(a)+v_i(b))\,w_i(c),\qquad
+ \norm{\theta}^2=\sum_{i=1}^m(\norm{u_i}^2+\norm{v_i}^2+\norm{w_i}^2),
+\]
+where each factor lies in \(\mathbb R^G\), the vector norms use counting measure, and \(\relu(z)=\max(0,z)\). There are no bias parameters. A superscript \({}^\circ\) means subtraction of the mean over the output coordinate for a logit tensor and subtraction of the mean over \(G\) for a vector. Define
+\[
+ \CE(F)=\E_{a,b}\left[\log\sum_{c} e^{F(a,b,c)}-F(a,b,ab)\right],
+ \quad C(\theta)=\E_{a,b} F_\theta^\circ(a,b,ab),\quad
+ E_\lambda(\theta)=\CE(F_\theta)+\lambda\norm{\theta}^2 .
+\]
+Here and below the expectation is uniform, and \(a,b\) are independent. This is the full-table, mean cross-entropy model of MAIS Agenda A5 \cite{mais}. Throughout, \(\lambda>0\). A Clarke trajectory is locally absolutely continuous and satisfies \(\dot\theta\in-\partial^C E_\lambda(\theta)\) almost everywhere. The conclusions apply to each complete trajectory. Statements about random parameters therefore apply to every measurable selection of such trajectories.
+
+For a single neuron let
+\[
+ \Lambda(G)=\max_{\norm{(u,v,w)}=1} C(u,v,w),\qquad
+ q_{u,v}(c)=g^{-2}\sum_{a b=c}\relu(u(a)+v(b)).
+\]
+A \emph{sign character} is a surjective homomorphism \(\chi:G\to\{1,-1\}\).
+
+\begin{theorem}[Threshold and equality cases]\label{thm:threshold}
+For every finite width the same positive constant \(\Lambda(G)\) governs the transition:
+\begin{equation}\label{eq:formula}
+ \Lambda(G)=\frac12\max_{(u,v)\ne(0,0)}
+ \frac{\norm{q_{u,v}^\circ}}{\sqrt{\norm{u}^2+\norm{v}^2}}
+ \ \le\ \frac1{4\sqrt2\,g}.
+\end{equation}
+If \(\lambda\ge\Lambda(G)\), zero uniquely minimizes \(E_\lambda\), and all complete Clarke trajectories converge to zero. If \(\lambda>\Lambda(G)\), their norms are bounded by \(\norm{\theta(0)} e^{-2(\lambda-\Lambda(G))t}\). If \(0<\lambda<\Lambda(G)\), the origin fails to be a local minimum and the global minimum is attained at nonzero parameters.
+
+Equality in the universal bound holds exactly for groups with a sign character, or equivalently an index-two subgroup. In that case, every nonzero neuron in a maximizing parameter vector is
+\begin{equation}\label{eq:extremizer}
+ (u,v,w)=(h\epsilon\chi,\ h\eta\chi,\ \sqrt{2}h\epsilon\eta\chi)
+ \quad (h>0,\ \epsilon,\eta\in\{-1,1\}).
+\end{equation}
+The choice of character can vary across neurons.
+\end{theorem}
+
+\begin{theorem}[Critical rate]\label{thm:rate}
+At critical decay \(\lambda=\Lambda(G)\), every complete trajectory satisfies
+\(\norm{\theta(t)}=O((1+t)^{-1/2})\).
+If \(G\) has a sign character, for every fixed width there is a critical trajectory with
+\(\norm{\theta(t)}\sim\sqrt{2/t}\).
+\end{theorem}
+
+The single-neuron formula uses the same dual-correlation principle as convex variation-norm formulations of positively homogeneous networks \cite{bach}. The finite-group calculation below identifies exactly when the universal bound is reached, and describes the critical Clarke dynamics for the exact regularized loss. Margin maximization \cite{morwani} and projected Fourier dynamics under a small-logit surrogate \cite{he} study nearby group-composition models with different training objectives.
+
+\section{Variational threshold and global collapse}
+\paragraph{Reducing to one neuron.}
+The correlation is continuous and positively homogeneous of degree two, so its maximum on the unit sphere exists. For one neuron \(C=\langle w,q_{u,v}^\circ\rangle\), with the counting inner product. Choosing \(u(e)=v(e)=1\), with all other coordinates equal to \(-1\), and \(w=\one_{\{e\}}-1/g\), gives positive correlation. The full correlation and squared norm both add across neurons, so \(C(\theta)\le\Lambda(G)\norm{\theta}^2\) at every width and a single nonzero neuron attains equality. For fixed \(u,v\) with combined norm \(A>0\), choose \(w\) in the direction \(q_{u,v}^\circ\) and maximize \(\norm{w}/(A^2+\norm{w}^2)\). Its maximum is \(1/(2A)\) at \(\norm{w}=A\). This gives the formula in \eqref{eq:formula}.
+
+\paragraph{Minimizers.}
+Jensen's inequality applied at each pair to \(F_\theta^\circ\) gives
+\[
+ E_\lambda(\theta)\ge\log g-C(\theta)+\lambda\norm{\theta}^2
+ \ge \log g+(\lambda-\Lambda(G))\norm{\theta}^2.
+\]
+The first inequality is strict whenever \(F_\theta^\circ\ne0\). When \(F_\theta^\circ=0\), any nonzero parameter vector has energy exceeding \(\log g\) by its penalty. For a unit maximizing vector \(x\), positive homogeneity gives \(F_{r x}=r^2 F_x\) for \(r\ge0\), so Taylor expansion yields
+\[
+ E_\lambda(r x)=\log g+(\lambda-\Lambda(G))r^2+O(r^4).
+\]
+For subcritical decay this supplies nearby points of lower energy. Since cross-entropy is nonnegative, the penalty makes the energy coercive and the minimum is attained.
+
+\paragraph{Radial flow.}
+Every \(p\in\partial^C E_\lambda(\theta)\) satisfies
+\begin{equation}\label{eq:radial}
+ \langle p,\theta\rangle=2\big(D\CE(F_\theta)[F_\theta]+\lambda\norm{\theta}^2\big).
+\end{equation}
+Indeed, differentiation along the positive radial ray gives the identity at differentiability points of \(E_\lambda\). Its right-hand side is continuous, so taking limits of gradients and convex combinations proves the identity on the full Clarke hull. Convexity gives \(D\CE(F_\theta)[F_\theta]\ge\CE(F_\theta)-\log g\). Thus, along any trajectory, almost everywhere,
+\[
+ \frac{d}{dt}\norm{\theta}^2\le -4(\lambda-\Lambda(G))\norm{\theta}^2 .
+\]
+Integration gives the supercritical bound. At criticality the common radial pairing is strictly positive away from zero by the strict energy gap established above. If the nonincreasing norm had a positive limit, the trajectory would remain in a compact annulus where the continuous radial pairing has a positive minimum. Its squared norm would then decrease at a rate bounded away from zero, a contradiction. Global collapse cannot hold below the threshold, since any nonzero global minimizer is Clarke stationary.
+
+\section{The group-order bound and its extremizers}
+By \(\relu(z)=(z+|z|)/2\) and the bijectivity of multiplication by a fixed group element, the additive term in one neuron's correlation vanishes. With \(\bar v=g^{-1}\sum_b v(b)\), subtract \(|u(a)+\bar v|\) from the absolute-value term in each row. The reverse triangle inequality followed by Cauchy--Schwarz yields
+\[
+ |C|\le \frac1{2g^2}\sum_{a,b}|v(b)-\bar v|\,|w^\circ(ab)|
+       \le \frac{\norm{v^\circ}\norm{w^\circ}}{2g}.
+\]
+Repeating over columns gives the same bound with \(u^\circ\). Using
+\(2\min(\norm{u^\circ}^2,\norm{v^\circ}^2)\le\norm{u}^2+\norm{v}^2\)
+and the arithmetic--geometric mean inequality proves the upper bound in \eqref{eq:formula}.
+
+Suppose a nonzero triple attains positive equality. Equality in these steps forces zero means, equal nonzero input norms, and \(\norm{w}=\sqrt{2}\norm{u}\). Each row must saturate Cauchy--Schwarz, since each row deficit is nonnegative and their sum is zero. In every row,
+\[
+ |w(ab)|=\frac{\norm{w}}{\norm{v}}|v(b)|\qquad(a,b\in G).
+\]
+For fixed \(b\), varying \(a\) shows that \(|w|\) is constant and nonzero. It follows that \(|v|\) is constant, and the column argument gives constant \(|u|\). Thus \(u,v\) take values \(\pm h\) and \(w\) takes values \(\pm\sqrt{2}h\). Their positive sets \(A,B,D\) have cardinality \(g/2\).
+
+The gate is \(2h\one_{A\times B}\). Equality holds only when \(AB\subseteq D\), since every summand on \(A\times B\) must attain its positive maximum. Therefore \(aB=D\) for each \(a\in A\). For \(a_0\in A\), the left stabilizer \(H=\{s\in G:sB=B\}\) contains \(a_0^{-1}A\), so \(|H|\ge g/2\). It is proper since \(B\) is nonempty and proper. Hence \(H\) has index two, \(A=a_0H\), and for any \(b_0\in B\) the orbit \(Hb_0\) equals \(B\) by cardinality. The subgroup is normal, so \(A,B,D=AB\) are all cosets with the sign labels in \eqref{eq:extremizer}. Conversely, the triple in \eqref{eq:extremizer} yields \(C=\sqrt{2}h^2/2\) and has squared norm \(4gh^2\), giving equality. Compact attainment gives strictness on all other groups. At larger width the total deficit is the sum of the nonnegative neuron deficits. This completes Theorem~\ref{thm:threshold}.
+
+\begin{proposition}[Odd cyclic groups]\label{prop:cyclic}
+For every odd \(p\ge3\),
+\[
+ \frac{\sqrt{(p^2-1)(p^2+3)}}{4\sqrt6\,p^3}
+ \le \Lambda(C_p)<\frac{1}{4\sqrt2\,p}.
+\]
+In particular, \(\Lambda(C_p)\) is of order \(1/p\).
+\end{proposition}
+\begin{proof}
+Set \(k=(p-1)/2\), \(A=\{0,\ldots,k-1\}\subset C_p\), and \(u=v=2\one_A-1\). Then \(q^\circ(c)=2(n_c-k^2/p)/p^2\), where \(n_c\) counts pairs in \(A^2\) summing to \(c\). The counts are triangular with no wraparound. Their squared sum is \(2\sum_{j=1}^{k-1} j^2+k^2=(2k^3+k)/3\), and their sum is \(k^2\). Consequently
+\[
+ \sum_c(n_c-k^2/p)^2=\frac{2k^3+k}{3}-\frac{k^4}{p}
+                    =\frac{(p^2-1)(p^2+3)}{48p}.
+\]
+The variational formula applies with \(\norm{u}^2+\norm{v}^2=2p\). Odd order excludes an index-two subgroup.
+\end{proof}
+
+\section{Rate at the critical threshold}
+\begin{proof}[Proof of Theorem~\ref{thm:rate}]
+Let \(r=\norm{\theta}>0\), \(x=\theta/r\), \(s=r^2\), \(V_x=F_x^\circ\), and \(L_x(s)=\CE(s V_x)\). The loss is invariant under per-input shifts, so \eqref{eq:radial} gives, at criticality,
+\[
+ \frac{r'}{r}=-2\big(\Lambda(G)-C(x)+L_x'(s)-L_x'(0)\big),
+ \qquad
+ L_x''(s)=\E_{a,b}\Var_{\operatorname{softmax}(s V_x(a,b,\cdot))}
+                               (V_x(a,b,\cdot)).
+\]
+Also \(L_x'(0)=-C(x)\). On the compact set of unit maximizers \(M\) of \(C\), the centered tensor is nonzero since \(C(x)=\Lambda(G)>0\), hence \(L_x''(0)>0\). Continuity and compactness give a neighborhood \(U\) of \(M\) and \(c,s_0>0\) such that \(L_x''(s)\ge c\) on \(U\) for \(0\le s\le s_0\). Outside \(U\) the deficit \(\Lambda(G)-C(x)\) has a positive minimum when that complement is nonempty, and \(L_x'(s)-L_x'(0)\ge0\). Decreasing \(c\) if needed gives \(r'\le-2c r^3\) whenever \(0<r^2\le s_0\). Global collapse guarantees eventual entry into this region. Integrating \((r^{-2})'\ge4c\) gives the asserted power. A trajectory reaching zero stays there by radial monotonicity.
+
+For sharpness, take one nonzero neuron \(u=v=h\chi\) and \(w=\sqrt{2}h\chi\), \(h>0\). Put \(T=\tanh(2\sqrt{2}h^2)\). The active pairs have both signs positive and expected output sign \(T\) under softmax. Opposite-sign pairs have zero gates, uniform softmax and correct-product sign \(-1\). Choose the common slope \(\alpha=(1-T)/2\) on these tied gates. Such a Clarke choice is realized by combining the two limiting gradients obtained from shifting every input weight up or down by a common arbitrarily small number. Inactive extra neurons contribute zero to each limiting first derivative at their zero weights because their logits are quadratic in scale.
+
+For a fixed input sign \(a\) in \(\{-1,1\}\), the two opposite-factor sign groups have equal cardinality. The average of slope times expected-minus-correct sign is \(((T-1)+\alpha)/2\) for \(a=1\) and \(\alpha/2\) for \(a=-1\). This gives the input subgradient vectors below. The active pairs have frequency \(1/4\) and gate \(2h\), with correct labels uniform over the positive coset, giving the output subgradient:
+\[
+ p_u=p_v=-\frac{\sqrt2 h(1-T)}{4g}\chi,\qquad
+ p_w=-\frac{h(1-T)}{2g}\chi.
+\]
+Adding \(2\Lambda(G)\theta\) keeps the selected velocity tangent to the ray, and \(h'=-2\Lambda(G)h\tanh(2\sqrt2 h^2)\). This scalar flow stays positive at finite times and decreases to zero. Its inverse square satisfies \((h^{-2})'\to 2/g\), since \(\tanh z/z\to1\) and \(\Lambda(G)=1/(4\sqrt{2}g)\). Thus \(\norm{\theta}=2\sqrt g\,h\sim\sqrt{2/t}\).
+\end{proof}
+
+\section{Sign-only and empty key sets}
+For \(\rho\in\Irr(G)\) nontrivial, write \(\chi_\rho\) for its character and
+\(\psi_\rho(a,b,c)=\chi_\rho(abc^{-1})\). With the complex probability-normalized \(L^2(G^3)\) inner product, these functions are orthonormal. Let \(\| \cdot \|_2\) denote this tensor norm and set
+\[
+ \beta_\rho(\theta)=\frac{\langle F_\theta^\circ,\psi_\rho\rangle}{\norm{F_\theta^\circ}_2},
+ \qquad b_{[\rho]}^2=\sum_{\rho'\in[\rho]}|\beta_{\rho'}|^2,\qquad
+ K_\varepsilon=\{[\rho]:b_{[\rho]}\ge\varepsilon\}.
+\]
+The class \([\rho]\) is taken under complex conjugation and all weights are defined to be zero when \(F_\theta^\circ=0\). These are the agenda observables, since passing to the probability-normalized inner product leaves the correlation ratios unchanged.
+
+\begin{theorem}[Two positive-mass events at and above critical decay]\label{thm:selection}
+Suppose \(G\) has exactly one index-two subgroup, with character \(\chi\). Fix \(m\ge1\), \(\lambda\ge\Lambda(G)\) and \(0<\varepsilon<\sqrt{2}\Lambda(G)\). There are two disjoint nonempty open sets of initial parameters on which every complete Clarke trajectory has, respectively, \(K_\varepsilon=\{[\chi]\}\) and \(K_\varepsilon=\varnothing\) at every finite time. Both sets have positive measure under any initialization with full support, including \(N(0,\tau^2 I)\) for every \(\tau>0\). The predictors converge to the uniform distribution on both sets.
+\end{theorem}
+
+\begin{proof}
+For \(s>0\), define
+\[
+ J(x,s)=\frac{L_x(s)-\log g}{s},\qquad J(x,0)=-C(x)
+\]
+using the notation of the critical-rate proof. Taylor expansion on the compact unit sphere gives continuity at \(s=0\), and convexity gives \(J_s\ge0\) and \(J\ge-C(x)\). Along a nonzero trajectory, \(r'\le0\) by the radial estimate and \(\lambda\ge\Lambda(G)\). Finite-time arrival at zero from nonzero initial parameters is impossible: on any bounded ball every neighboring chamber gradient is \(O(r)\) as \(r\to0\), by the degree-two form of the chamber logits and smoothness of cross-entropy. The same bound holds on the Clarke hull. It gives \(r'\ge -K r\) on the bounded trajectory for some \(K<\infty\), yielding \(r(t)\ge r(0)e^{-Kt}\) up to any putative first hitting time.
+
+The energy has locally subanalytic graph, since there are finitely many semialgebraic activation chambers and the cross-entropy is analytic on the logits. The stratifiable chain rule for the Clarke subdifferential \cite{davis} gives \(E_\lambda'=-\norm{\dot\theta}^2=-r'^2-s\norm{\dot x}^2\) almost everywhere. Write \(E_\lambda=\log g+s(\lambda+J)\). The radial identity yields \(r'=-2r(\lambda+J+sJ_s)\). Differentiating the energy expression along the trajectory and substituting this radial identity gives
+\begin{equation}\label{eq:quotient}
+ \frac{d}{dt}J(x(t),s(t))=-\norm{\dot x(t)}^2+J_s(x(t),s(t))s'(t)\le0 .
+\end{equation}
+Here the derivative on the left is of the scalar composition along the path, which is locally absolutely continuous. This argument uses the chain rule for the energy, including on ReLU kink faces.
+
+On the set \(M\) of unit maximizing directions, \eqref{eq:extremizer} and uniqueness force each \(w_i\) to be a multiple of \(\chi\). Thus \(V_x(a,b,c)\) is a multiple of \(\chi(c)\) for each pair. For fixed \(a,b\), changing variables \(d=abc^{-1}\) sends \(\chi(c)\) to \(\chi(ab)\chi(d)\). Character orthogonality yields zero correlations outside \([\chi]\), and
+\(\langle V_x,\psi_\chi\rangle=C(x)=\Lambda(G)\) by substituting \(c=ab\) in the output factor. Pointwise, \(|V_x|\le1/\sqrt2\): the triangle inequality bounds it by \(\sum_i \sqrt{2}\norm{(u_i,v_i)}\norm{w_i}\le\norm{x}^2/\sqrt2\).
+Hence \(b_{[\chi]}\ge\sqrt{2}\Lambda(G)\) on \(M\). The centered tensor is nonzero there. Continuity supplies an open neighborhood \(U\) of \(M\) on the unit sphere where the sign weight still exceeds \(\varepsilon\) and every other weight lies strictly below it.
+
+The complement of \(U\), if nonempty, has \(C\le\Lambda(G)-\delta\) for some \(\delta>0\). The strict inequality \(J(x,r^2)<-\Lambda(G)+\delta\) holds on a nonempty open set of initial parameters, by continuity near any maximizing direction at small positive radius. From every such point, \(-C(x(t))\le J(x(t),s(t))\le J(x(0),s(0))\) by \eqref{eq:quotient}. The trajectory's direction therefore stays in \(U\). If \(U\) already covers the sphere the same pattern holds from every nonzero initial parameter.
+
+For the empty set choose the open chamber where every preactivation is strictly negative. The logits remain zero along \(\theta(t)=e^{-2\lambda t}\theta(0)\), which retains the strict inequalities at finite times. Within this chamber the vector field is the smooth decay field. Every trajectory from this chamber has this formula by uniqueness up to exit and the strict finite-time margins exclude an exit. The two open sets of initial conditions are disjoint by their initial key sets. Positive mass follows from the initialization assumption, and uniform prediction follows from Theorem~\ref{thm:threshold}.
+\end{proof}
+
+The symmetric groups \(S_3\) and \(S_5\) each have a unique index-two subgroup, since transpositions are conjugate and generate \(S_n\), so any nontrivial sign character sends all transpositions to \(-1\). Their critical decays are \(1/(24\sqrt{2})\) and \(1/(480\sqrt{2})\), respectively. In particular at width \(128\) for \(S_5\), Theorem~\ref{thm:selection} gives strictly positive lower limits for the probabilities of the empty and sign-only key sets at critical decay, and also for all larger decay values. For fixed positive decay, Proposition~\ref{prop:cyclic} and Theorem~\ref{thm:threshold} give collapse on odd cyclic groups of sufficiently large order. Determining the relative spectral count \(N_\delta\) in the time-then-prime limit of O52 remains open here. The two events in Theorem~\ref{thm:selection} concern normalized spectra in shrinking logits. Both events have limiting cross-entropy \(\log g\).
+
+\section*{Research and verification status}
+OpenAI Codex generated this draft from the Open Math Lab A5 research notes and separate AI proof readings. This is a candidate for human mathematical review. The byline names the project draft and makes no claim of individual human authorship, endorsement, peer review, or verified priority. The companion reproducer checks selected finite identities. The proofs above supply the general arguments.
+
+\begin{thebibliography}{9}
+\bibitem{mais}
+Math for AI Safety, \emph{Which irreducible representations does training select?}
+MAIS Agenda A5, repository snapshot \texttt{8f6a4a6}.
+\href{https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/agendas/A5/MAIS-A5.tex}{Pinned agenda source}.
+\bibitem{bach}
+F.~Bach, Breaking the curse of dimensionality with convex neural networks,
+\emph{J. Mach. Learn. Res.} 18(19), 1--53 (2017).
+\href{https://jmlr.org/papers/v18/14-546.html}{Journal article}.
+\bibitem{morwani}
+D.~Morwani, B.~L. Edelman, C.-A.~Oncescu, R.~Zhao, and S.~Kakade,
+Feature emergence via margin maximization: case studies in algebraic tasks,
+\emph{ICLR} (2024). \href{https://arxiv.org/abs/2311.07568}{arXiv:2311.07568}.
+\bibitem{he}
+J.~He, L.~Wang, F.~Zhang, S.~Chen, and Z.~Yang,
+Neural networks provably learn spectral representations for group composition
+(2026). \href{https://arxiv.org/abs/2606.02993v3}{arXiv:2606.02993v3}.
+\bibitem{davis}
+D.~Davis, D.~Drusvyatskiy, S.~Kakade, and J.~D. Lee,
+Stochastic subgradient method converges on tame functions,
+\emph{Found. Comput. Math.} 20, 119--154 (2020).
+\href{https://arxiv.org/abs/1804.07795}{arXiv:1804.07795}.
+\end{thebibliography}
+\end{document}
