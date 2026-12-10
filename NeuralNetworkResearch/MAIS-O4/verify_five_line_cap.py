@@ -16,8 +16,8 @@ def numerator(t):
     return 4 - 3*t*t - t**3
 
 
-def leakage(u, t):
-    return 2*(u-t)**3 / (u*(1-t)**3)
+def leakage(u, t, multiplicity=2):
+    return multiplicity*(u-t)**3 / (u*(1-t)**3)
 
 
 @cache
@@ -32,6 +32,42 @@ def upper_bound(u):
     return numerator(lo)/(12*(1+leakage(u, hi)))
 
 
+def profile_bounds(u_bounds, t_bounds, multiplicity):
+    """Outward gain and slope bounds when the optimal threshold lies in the box."""
+    u_lo, u_hi = u_bounds
+    t_lo, t_hi = t_bounds
+    assert 0 < t_lo <= t_hi < u_lo <= u_hi < 1
+    num_lo, num_hi = numerator(t_hi), numerator(t_lo)
+    leak_lo = 1 + leakage(u_lo, t_hi, multiplicity)
+    leak_hi = 1 + leakage(u_hi, t_lo, multiplicity)
+    gain = num_lo/(12*leak_hi), num_hi/(12*leak_lo)
+    slope_mag_lo = (
+        num_lo*multiplicity*(u_lo-t_hi)**2*(2*u_lo+t_lo)
+        / (12*leak_hi**2*u_hi**2*(1-t_lo)**3)
+    )
+    slope_mag_hi = (
+        num_hi*multiplicity*(u_hi-t_lo)**2*(2*u_hi+t_hi)
+        / (12*leak_lo**2*u_lo**2*(1-t_hi)**3)
+    )
+    return gain, (-slope_mag_hi, -slope_mag_lo)
+
+
+def check_tangent_exterior(cap, d_lo, i_lo, slopes):
+    slope_lo, slope_hi = slopes
+
+    def cover(lo, hi, depth):
+        slope = slope_lo if hi > d_lo else slope_hi
+        if cap(lo) < i_lo + slope*(hi-d_lo):
+            return
+        assert depth < 10
+        mid = (lo+hi)/2
+        cover(lo, mid, depth+1)
+        cover(mid, hi, depth+1)
+
+    cover(Q(1,8), Q(1,4), 0)
+    cover(Q(2,5), Q(19,25), 0)
+
+
 def check_support_and_tangent():
     d_lo, d_hi = Q(30901699, 10**8), Q(30901700, 10**8)
     t_lo, t_hi = Q(2060600, 10**7), Q(2060601, 10**7)
@@ -42,35 +78,12 @@ def check_support_and_tangent():
     assert sp.sign(sp.expand(derivative_sign(d, t_lo))) == 1
     assert sp.sign(sp.expand(derivative_sign(d, t_hi))) == -1
 
-    i_lo = numerator(t_hi)/(12*(1+leakage(d_hi, t_lo)))
+    (i_lo, _), (m_lo, m_hi) = profile_bounds((d_lo,d_hi), (t_lo,t_hi), 2)
     assert 5*(Q(1,3)-i_lo) < Q(2,25)
     assert Q(1,3)-single_leak_upper(Q(4,5)) > Q(2,25)
-
-    # Positive magnitude of dF/du at the optimal threshold.
-    def slope_abs(u, t, u_gap, t_margin, slope_inner):
-        den = 12*(1+leakage(u,t))**2
-        multiplier = 2*u_gap**2*slope_inner/(u**2*t_margin**3)
-        return multiplier/den
-
-    mag_lo = numerator(t_hi)*slope_abs(
-        d_hi,t_lo,d_lo-t_hi,1-t_lo,2*d_lo+t_lo
-    )
-    mag_hi = numerator(t_lo)*slope_abs(
-        d_lo,t_hi,d_hi-t_lo,1-t_hi,2*d_hi+t_hi
-    )
     slope_lo, slope_hi = -Q(11447,100000), -Q(11445,100000)
-    assert slope_lo < -mag_hi < -mag_lo < slope_hi
-
-    def cover(lo, hi, depth):
-        slope = slope_lo if hi > d_lo else slope_hi
-        if upper_bound(lo) < i_lo + slope*(hi-d_lo):
-            return 1
-        assert depth < 10
-        mid = (lo+hi)/2
-        return cover(lo,mid,depth+1)+cover(mid,hi,depth+1)
-
-    leaves = cover(Q(1,8),Q(1,4),0) + cover(Q(2,5),Q(19,25),0)
-    assert leaves > 0
+    assert slope_lo < m_lo < m_hi < slope_hi
+    check_tangent_exterior(upper_bound, d_lo, i_lo, (slope_lo,slope_hi))
 
     # None of the five-input pentagon vertices meet the limiting threshold.
     h_lo, h_hi = Q(80901699,10**8), Q(80901700,10**8)
