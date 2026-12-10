@@ -90,6 +90,17 @@ def check_ray_gradients():
     print("PASS: critical sign-ray gradient identities at rational samples")
 
 
+def check_ray_norm_prefactor():
+    """Convert the asymptotic for h to the asymptotic for the parameter norm."""
+    for g in (2, 6, 120):
+        # At h=1, the two input norms each contribute g and the output 2g.
+        norm_squared_per_h_squared = g + g + 2 * g
+        # The inverse-square derivative tends to 2/g.
+        t_times_h_squared_limit = 1 / Fraction(2, g)
+        assert norm_squared_per_h_squared * t_times_h_squared_limit == 2 * g**2
+    print("PASS: critical sign-ray squared norm prefactor is 2g^2")
+
+
 if __name__ == "__main__":
     check_s3_rectangles()
     for degree in (3, 5):
@@ -97,4 +108,5 @@ if __name__ == "__main__":
         check_sign_witness(len(group), group, compose, sign)
     check_odd_cycle_counts()
     check_ray_gradients()
+    check_ray_norm_prefactor()
 

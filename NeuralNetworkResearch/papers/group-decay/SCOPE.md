@@ -5,7 +5,7 @@
 | Theorem 1, variational threshold, minimizers and global collapse | [Threshold derivation](../../MAIS-O52/EXACT-DECAY-THRESHOLD.md), sections 1 and 2 | General argument by convexity, scaling and Clarke radial identity |
 | Theorem 1, universal bound and all equality cases | [Extremizer proof](../../MAIS-O52/EXTREMIZERS.md) | Enumerates all balanced product rectangles in $S_3$ and checks all four sign-witness phases in $S_3$ and $S_5$ |
 | Proposition 3, odd cyclic lower bound | [Cyclic calculation](../../MAIS-O52/EXACT-DECAY-THRESHOLD.md), section 4 | Replays triangular counts and the squared constant for every odd order from 3 through 101 |
-| Theorem 2, critical $t^{-1/2}$ rate and a sharp trajectory | [Critical-rate proof](../../MAIS-O52/EXTREMIZERS.md) | Replays both input and output gradients at rational choices of the softmax mean sign |
+| Theorem 2, critical $t^{-1/2}$ rate and a trajectory with $\|\theta(t)\|\sim g\sqrt{2/t}$ | [Critical-rate proof](../../MAIS-O52/EXTREMIZERS.md) | Replays both gradients at rational softmax mean signs and checks the squared norm prefactor $(2\sqrt g)^2g/2=2g^2$ |
 | Theorem 4, sign-only and empty key sets | [Scaled-loss argument](../../MAIS-O57/CRITICAL-SIGN-SELECTION.md) | General proof by the stratifiable chain rule, a monotone quotient, and compactness |
 
 ## Relationship to MAIS questions

@@ -65,7 +65,7 @@ The choice of character can vary across neurons.
 At critical decay \(\lambda=\Lambda(G)\), every complete trajectory satisfies
 \(\norm{\theta(t)}=O((1+t)^{-1/2})\).
 If \(G\) has a sign character, for every fixed width there is a critical trajectory with
-\(\norm{\theta(t)}\sim\sqrt{2/t}\).
+\(\norm{\theta(t)}\sim g\sqrt{2/t}\).
 \end{theorem}
 
 The single-neuron formula uses the same dual-correlation principle as convex variation-norm formulations of positively homogeneous networks \cite{bach}. The finite-group calculation below identifies exactly when the universal bound is reached, and describes the critical Clarke dynamics for the exact regularized loss. Margin maximization \cite{morwani} and projected Fourier dynamics under a small-logit surrogate \cite{he} study nearby group-composition models with different training objectives.
@@ -150,7 +150,7 @@ For a fixed input sign \(a\) in \(\{-1,1\}\), the two opposite-factor sign group
  p_u=p_v=-\frac{\sqrt2 h(1-T)}{4g}\chi,\qquad
  p_w=-\frac{h(1-T)}{2g}\chi.
 \]
-Adding \(2\Lambda(G)\theta\) keeps the selected velocity tangent to the ray, and \(h'=-2\Lambda(G)h\tanh(2\sqrt2 h^2)\). This scalar flow stays positive at finite times and decreases to zero. Its inverse square satisfies \((h^{-2})'\to 2/g\), since \(\tanh z/z\to1\) and \(\Lambda(G)=1/(4\sqrt{2}g)\). Thus \(\norm{\theta}=2\sqrt g\,h\sim\sqrt{2/t}\).
+Adding \(2\Lambda(G)\theta\) keeps the selected velocity tangent to the ray, and \(h'=-2\Lambda(G)h\tanh(2\sqrt2 h^2)\). This scalar flow stays positive at finite times and decreases to zero. Its inverse square satisfies \((h^{-2})'\to 2/g\), since \(\tanh z/z\to1\) and \(\Lambda(G)=1/(4\sqrt{2}g)\). Consequently \(h(t)\sim\sqrt{g/(2t)}\), and the parameter norm satisfies \(\norm{\theta(t)}=2\sqrt g\,h(t)\sim g\sqrt{2/t}\).
 \end{proof}
 
 \section{Sign-only and empty key sets}
