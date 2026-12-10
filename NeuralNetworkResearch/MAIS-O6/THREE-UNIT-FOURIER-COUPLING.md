@@ -13,12 +13,11 @@ has rank exactly one in both occupancies. If \(I\) is a line, the
 case \((3,5,1)\) has \(U_\ell=E_\ell\oplus I\), while the case
 \((3,6,0)\) has \(\dim U_\ell=4\). For \((3,6,0)\), at most four of the
 six preactivation offsets in orbit \(\ell\) are nonzero. The arguments
-below give \(\lambda\ge103/2\) throughout \((3,6,0)\), including
-the two-dimensional intersection \(I=E_k\). The same bound holds
-for every plane-intersection \((3,5,1)\) fit and every line-intersection
-fit with five nonzero projected \(B\) readouts. The
-[remaining line-intersection cases](#remaining-351-branches)
-have a zero projected readout and mixed rank three.
+below give \(\lambda\ge103/2\) throughout both \((3,6,0)\) and
+\((3,5,1)\), with \(\lambda\ge52\) for the \((3,6,0)\) plane
+intersection. The \((3,5,1)\) line intersection includes
+[exact rank-101 slot landings](#exact-interior-rank-101-witnesses),
+whose lower bound uses two quadratic normal terms.
 
 ## The three-unit orbit
 
@@ -1274,14 +1273,149 @@ the mixed trace relation. Since \(D\) is proportional to \(h\)
 and the two radial directions are independent modulo \(f\),
 they then add two ranks.
 
-This argument leaves the rank-three nonlanding strata with a
-zero weight difference or \(\mathcal M(D)=0\), and the rank-three
-slot landings. In particular the projected cross-null count
-drops from 56 to 55 at a rank-three landing. A bound for all
-points on those strata still requires further supported or
-normal directions.
+### Closing the rank-three nonlanding branch
 
-### Remaining \((3,5,1)\) branches
+Retain the notation of the preceding calculation. In particular
+\(d\ne0\) and \(h,f\) are independent throughout this branch.
+The first 101 ranks consist of 30 off-diagonal ranks, 56
+cross-null ranks after projection along \(I\), and 15
+cross-null ranks supported on \(I\). The intersection of the
+subspace counted so far with the pure \(A\) fundamentals on
+\(I\) is exactly \(e\operatorname{span}\{h,f\}\). The extra
+direction used in the 15 supported ranks has a detected \(B\)
+mixed-skew coefficient. It cannot enlarge that pure
+intersection. Both weight differences cannot vanish,
+because the mixed trace equation would then give
+\(\kappa\tau=0\), whereas the extra unit is bilateral and
+\(\kappa\ne0\).
+
+Suppose first that \(D_1\ne0\). In the axes of the first clean
+pair, write
+\[
+F_0=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+F_\vartheta=\begin{pmatrix}C&S\\S&-C\end{pmatrix},\qquad
+C=\cos(2\vartheta),\quad S=\sin(2\vartheta)\ne0.
+\]
+Thus \((z,w)=X+\sigma F_0Y\). The vector of the other pair's
+two forms is an orthogonal change of coordinates of
+\(X+\rho F_\vartheta Y\). Put
+\(\Delta=\sigma^2+\rho^2-2\sigma\rho C>0\). The identity
+\[
+m^2+n^2-\Delta\|Y\|^2
+=z\bigl[z+2((\rho F_\vartheta-\sigma F_0)Y)_1\bigr]
+ +w\bigl[w+2((\rho F_\vartheta-\sigma F_0)Y)_2\bigr]
+\]
+follows by expanding the squared norm, since
+\((\rho F_\vartheta-\sigma F_0)^\top
+(\rho F_\vartheta-\sigma F_0)=\Delta\operatorname{Id}_2\).
+Use the two expressions in brackets as input variations in
+the first pair. Their sum with the common projected readout
+can be removed using the square and constant readout
+directions. Subtracting the average \(I\)-readout contribution
+the same way leaves, up to a nonzero factor \(D_1/2\),
+the following expression supported on \(I\):
+\[
+K_1=Q_0(X)+(2\sigma\rho Q_\vartheta-\sigma^2Q_0)(Y)
+       +2\rho X^\top F_0F_\vartheta Y.
+\]
+Here \(Q_0,Q_\vartheta\) denote the quadratic forms of
+\(F_0,F_\vartheta\). Subtract \((\rho C/\sigma)(z^2-w^2)\)
+using the square copies on \(I\), and add
+\((2\rho S/\sigma)zw\) using the supported pair rotation.
+These changes cancel the scalar and skew parts of the mixed
+matrix. The resulting pure doubled code, in the same
+convention as \(D\), is
+\[
+K_1'=(1-2\rho C/\sigma,\ \rho/\sigma;\
+              -\sigma^2,\ \sigma\rho),\qquad
+\mathcal M(K_1')=\Delta/\sigma\ne0.
+\]
+
+If both weight differences are nonzero, the two radial
+directions \(G_1,G_2\) are available. The three vectors
+\(f,G_1,G_2\) are independent and span \(\ker\mathcal M\) in
+the four-dimensional pure space. Adding \(K_1'\) spans that
+space, and therefore gives at least two ranks after
+quotienting by \(h,f\). The Jacobian has rank at least 103.
+
+For a single nonzero weight difference, exchange the two
+pairs if necessary to take \(D_1\ne0,\ D_2=0\). Write
+\(q=\rho/\sigma\), \(u=\tau/\sigma\) in this calculation.
+Normalize the right code coordinates by \(\sigma^2\). Then
+\[
+f=(1,-1/q;1,-q),\quad G_1=(1,0;-1,0),\quad
+K_1'=(1-2qC,q;-1,q)
+\]
+up to separate nonzero scalar factors. These three vectors
+are independent by the nonzero \(\mathcal M\)-value of
+\(K_1'\) and the independence of \(f,G_1\).
+Since \(D_1=-\kappa u\), the image of \(D/\kappa\) modulo
+\(G_1\), in the coordinates \((l_1+r_1,l_2,r_2)\), is
+\[
+\bigl((1+u^2)A_*-2u,\ B_*,\ u^2 B_*\bigr).
+\]
+A nonzero annihilating row for \(f,G_1,K_1'\) in those
+three coordinates is
+\((1-q^2,\ 2q(1-qC),\ 2(C-q))\).
+Let \(P_\phi=\cos(2\phi)\), \(U_\phi=\sin(2\phi)\).
+Using \(A_*=P_\phi-CU_\phi/S\) and \(B_*=U_\phi/S\), this row
+evaluated on \(D/\kappa\) gives
+\[
+\begin{aligned}
+F(q)&=(1-q^2)X_*+Y_*\bigl[2q-(1+q^2)C\bigr],\\
+X_*&=(1+u^2)P_\phi-2u,\qquad
+Y_*=(1-u^2)U_\phi/S .
+\end{aligned}
+\]
+If \(F(q)\ne0\), the two available directions \(G_1,K_1'\)
+add two ranks modulo \(h,f\). At a zero of \(F\), they
+still add at least one rank, since \(f,G_1,K_1'\) are
+independent and \(h\) is independent of \(f\). Thus the
+Jacobian rank is at least 102 at every such point.
+
+Every zero of \(F\) is simple. Its discriminant as a
+polynomial in \(q\) is \(4(X_*^2+S^2Y_*^2)\). If both
+\(X_*,Y_*\) were zero, then \(|u|=1\) or \(U_\phi=0\).
+The equation \(X_*=0\) in either case forces
+\(U_\phi=0\) and \(u=P_\phi=\pm1\), which puts \(p\) on
+one of the first pair's slots. Nonlanding excludes this.
+The discriminant also handles a linear \(F\), whose
+remaining slope is then nonzero.
+
+It remains to handle rank exactly 102 at a zero of \(F\).
+Vary \(\rho\) locally with the second pair's axes fixed,
+and scale its common full readout by \(\rho(0)/\rho\).
+Its two full readouts coincide because \(D_2=0\). Their
+equal weights cancel both doubled terms, and the rescaling
+preserves the pair's full mixed tensor, including its
+\(I\) component. Only a constant term changes, which the
+constant unit can absorb. Thus this gives an analytic
+exact curve, with \(D,h,G_1\) fixed and \(q\) varying
+with nonzero derivative. The square combination \(f\)
+and the corrected \(K_1'\) depend smoothly on \(q\).
+
+At the base point choose \(X_0\) to be one of the two
+available images \(G_1,K_1'\) that is independent modulo
+\(h,f\), and denote the other by \(Y_0\). The full
+rank-102 image intersects the pure \(A\)-fundamental
+functions on \(I\) exactly in \(e\operatorname{span}
+\{h,f,X_0\}\), by the successive rank counts. Continue
+their pure supported representatives as \(X(q),Y(q)\).
+The determinant of \(h,f(q),X(q),Y(q)\) is \(F(q)\)
+times a nonvanishing smooth factor, since the displayed
+annihilating row is nonzero and represents the same
+three-vector annihilator. Subtract from the representative
+of \(Y(q)\) the fixed linear combination of the smooth
+representatives of \(h,f(q),X(q)\) that cancels its image
+at the base point. Wedging the corrected image with
+\(h,f(q),X(q)\) is unaffected by that subtraction. Because
+the base image is zero and \(F\) has a simple zero, its
+derivative lies outside the base pure intersection and
+therefore outside the full image. The normal quadratic
+argument gives \(\lambda\ge103/2\). This completes the
+nonlanding case.
+
+### Coverage of the \((3,5,1)\) occupancy
 
 With a line intersection and all five projected \(B\) readouts
 nonzero, the clean fundamental equations place the offset-bearing
@@ -1293,11 +1427,11 @@ at mixed rank three by the paired obstruction and treated at
 mixed rank four by the three-offset rank bound.
 
 With a line intersection and a zero projected \(B\) column,
-the mixed-rank-four case is proved above. At mixed rank three,
-the [\(f\parallel h\) slot landings](#a-rank-three-slot-landing-in-the-five-unit-line-branch)
-also satisfy the strict bound. The other slot landings and
-nonlandings with a zero weight difference or vanishing
-\(\mathcal M(D)\) remain open. For plane intersection,
+the mixed-rank-four and all mixed-rank-three nonlanding cases
+are proved above. At mixed rank three, the
+[\(f\parallel h\) slot landings](#a-rank-three-slot-landing-in-the-five-unit-line-branch)
+also satisfy the strict bound. The other slot landings remain
+open. For plane intersection,
 the split-pair proof covers five nonzero projected columns, and
 the [slot landing](#a-zero-projected-readout-on-a-clean-slot-in-the-five-unit-plane-branch)
 and [nonlanding](#a-nonlanding-zero-projected-readout-in-the-five-unit-plane-branch)
@@ -2542,4 +2676,804 @@ The corrected variation is right-null at the base point.
 The exact-deformation normal Hessian argument gives
 \(\lambda\ge103/2\) when the rank is 102. Higher rank
 gives the bound directly. The rank-three slot landing
-with \(f\) not proportional to \(h\) is outside this proof.
+with \(f\) not proportional to \(h\) is treated next.
+
+## The rank-three slot landing with \(f\) not proportional to \(h\)
+
+Continue the slot landing in the preceding section, with
+\(f\notin\mathbb R h\). The same lower bound
+\(\lambda\ge103/2\) holds. In this case rank 101 can occur at
+an interior exact fit, so a uniform first-order proof with
+rank at least 102 cannot suffice.
+
+### The first-order count and the remaining case
+
+The exact equation \(2dh+if=0\) forces \(d=i=j=0\).
+Use the principal \(A\) readouts \(R+a_0e,R-a_0e\),
+where \(a_0=-t/(2r)\ne0\), and let
+\(\mathcal W_A=\operatorname{span}\{P,Q\}\). The clean
+\(B\) readouts are \(S-\kappa e,S,T,T\), and the extra
+\(z+b\) readout is \(\kappa e\). These are actual readouts,
+so all \(I\)-coefficients cancel in their homogeneous
+\(B\) quadratic terms. Denote by \(\mathcal Q_A\) the
+nine-dimensional space of evaluated homogeneous \(A\)
+quadratic functions and constants.
+
+Let \(L_B=\{z=w=0\}\) be the receiving pair zero plane
+and let \(F\ne0\) be the trace-free homogeneous
+restriction of \(f\) to \(L_B\). Define the hyperplane
+\(\mathcal K\) in the four-dimensional \(A\)-fundamental
+space by
+\[
+ \mathcal K
+ =\{g:\operatorname{tf}(g|_{L_B})\in\mathbb R F\}.
+\]
+Here \(g\) is represented as a doubled \(B\) function via
+the order-five alias. The radial identities do not change
+its trace-free restriction. Define also
+\[
+ P_*=\big[z_Lh_L-z_Rh_R\big]_{\text{\(A\) fundamental}},
+ \qquad X_*=P_*+b h_L .
+\]
+
+The off-diagonal projection has rank 30. There are 32
+opposite-orbit input directions, so its kernel on those
+directions is two-dimensional. After cancellation of
+their mixed terms these kernel variations are supported
+on \(I\) and have \(A\)-fundamental parts proportional
+to \(X_*\) and \(bh-X_*\), respectively. For example use
+\(h_L\) on the left input of the extra unit and
+\(-\kappa z_R\) on the right input of the third \(A\)
+unit. Their image is
+\(\kappa e(z_Lh_L-z_Rh_R+b h_L)\), which is pure on
+the grid.
+
+The projected counts in the full cross-null kernel are
+\[
+ \begin{array}{c|rrrr}
+ \text{channel}&R&S&T&\text{constant}\\ \hline
+ \text{rank}&13+\mathbf 1_{\{f\notin\mathcal W_A\}}&13&14&15 .
+ \end{array}
+\]
+To verify equality, in \(R\) the \(B\) diagonal mixed
+block gives three, and the own homogeneous quadratic
+and constant sector has rank eight: the pair contributes
+seven and the third square supplies the only additional
+nonradial restriction to \(P=Q=0\). Indeed \(z\) restricts
+as a multiple of \(h^2\) modulo the radial form, since
+\(A\)'s mixed target restricts radially there. The linear
+part is \(\operatorname{span}\{P,Q,f\}\). In \(S\) and \(T\)
+the \(A\) diagonal mixed block gives three. Their own
+homogeneous quadratic and constant sectors each have
+rank eight, with one nonradial restriction from the
+other pair. Their linear spaces are \(\operatorname{span}
+\{z,w\}\) and \(\operatorname{span}\{m,n_0,z\}\),
+respectively. Finally the constant channel has all
+nine additive functions and six diagonal mixed
+directions. The two opposite-orbit cross-null
+variations have zero projected output, so they do not
+increase any of these counts.
+
+The sixteen-dimensional supported subspace on \(I\)
+available before accounting for \(h,X_*\) is
+\[
+ \mathcal E=\mathcal Q_A+
+ \big(\operatorname{span}\{1,z^2,w^2,m^2,n_0^2\}
+                 +z\,\operatorname{Hom}_1(B)\big).
+\]
+Here \(\operatorname{Hom}_1(B)\) denotes homogeneous
+linear forms in the four \(B\) harmonic coordinates.
+Indeed, the restrictions of \(P^2,Q^2,z\) and the
+radial forms on \(h=0\), together with the \(PQ\)
+variation and the third unit's homogeneous input
+variations, give the whole \(\mathcal Q_A\) on \(I\).
+The extra slot provides \(z\,\operatorname{Hom}_1(B)\)
+after removing its \(b\,\operatorname{Hom}_1(B)\)
+terms in \(\mathcal Q_A\). The homogeneous \(B\) summand
+has dimension eight: the restriction calculation on
+\(z=0\) adds three over the four squares and constant.
+Its mixed projection has rank four since the extra
+\(zw\) direction supplies the skew. Its pure
+\(A\)-fundamental part is therefore exactly \(\mathcal K\),
+of dimension three. Indeed every such pure member
+restricts along \(F\), since \(z\) and \(w\) vanish
+on \(L_B\) and the other-pair squares supply a single
+trace-free restriction. The two summands of \(\mathcal E\)
+share only the constant.
+
+The supported \(I\) image also contains \(h\) from the
+third offset and \(X_*\) from the opposite-orbit
+variation after removing its \(A\) quadratic part.
+If \(f=\alpha P+\beta Q\) belongs to \(\mathcal W_A\),
+it additionally contains
+\(f^\sharp=\alpha P-\beta Q\).
+This follows by subtracting the \(B\) square copy of
+\(R f\) from the two principal \(A\) offset variations
+with \(R\) coefficients \(f\). Their difference is
+\(a_0e f^\sharp\).
+
+These exhaust the supported image modulo \(\mathcal E\).
+The \(I\)-valued square directions are in \(\mathcal E\).
+For the own-orbit \(B\) inputs, the \(I\) component has form
+\(-\kappa z g_z+\kappa(z+b)g_{\rm extra}\), which also lies
+in \(\mathcal E\). The own-orbit \(A\) homogeneous pieces
+lie in \(\mathcal Q_A\), while their linear \(I\) term is
+\(a_0(P L_{P,0}-Q L_{Q,0})+h L_{h,0}\), with the
+constant parts \(L_{j,0}\) of the affine inputs.
+Zero \(R\) output forces
+\(P L_{P,0}+Q L_{Q,0}\in\mathbb R f\).
+Thus the additional linear span is contained in
+\(\operatorname{span}\{h,f^\sharp\}\) if \(f\in\mathcal W_A\),
+and in \(\mathbb R h\) otherwise.
+This proves in particular that rank 101 is equivalent to
+\[
+ f\in\mathcal W_A,\qquad h,X_*,f^\sharp\in\mathcal K.
+ \tag{*}
+\]
+
+In \((*)\), \(f\) is proportional to one principal form.
+Indeed in the compatible \(A\) complex axes the two codes
+of \(f\) are \(\xi,r\bar\xi\), where
+\(\xi=\alpha+\mathrm i\beta\). The codes of \(f^\sharp\)
+are \(\bar\xi,r\xi\). Under the alias and the reflection
+of the \(B\) zero plane, the ratios between the
+restrictions become the common multiplier
+\(\xi/\bar\xi\) on both sides. Thus the restriction
+of \(f^\sharp\) is \((\xi/\bar\xi)F\). As \(F\ne0\),
+membership in \(\mathcal K\) forces \(\alpha\beta=0\).
+Exchange the principal labels if necessary so that
+\(f\) is proportional to \(P\).
+
+### Rank 102 cases
+
+We describe the two scalar normal tests used below.
+The \(R\)-test is any linear test on the \(R\)-channel
+\(A\) fundamentals modulo \(\mathcal W_A\) and
+\(\mathbb R f\), extended to eliminate the \(R\)
+off-diagonal range by the principal opposite-orbit
+directions. In particular it ignores the other
+output channels. When \(f\in\mathcal W_A\) it can
+detect the derivative of \(f\) under a change of
+the nonreceiving ratio \(\rho\). Indeed
+\(\|f_R\|/\|f_L\|=|\sigma\rho|\) for the clean
+mixed-null doubled codes, and this changes with
+\(\rho\), whereas \(\mathcal W_A\) is the graph
+of a scaled orthogonal map with fixed magnitude
+ratio. Thus \(\dot f\) is outside \(\mathcal W_A\).
+The \(I\)-test on the supported cross-null sector
+is the quotient by \(\mathcal E\) when the supported
+image equals \(\mathcal E\). On the pure \(A\) part
+it reads the trace-free restriction to \(L_B\)
+modulo \(F\). As needed it extends linearly to
+annihilate the other counted Jacobian directions.
+
+All shape variations below are exact deformations.
+One may vary the nonreceiving signed ratio \(\rho\)
+or angle \(\psi\), keeping \(z,w\) and the \(A\)
+shapes fixed. The two independent mixed slices of
+the clean quadruple continue to span the target
+plane, so their readout basis \(S,T\) is adjusted
+smoothly. The two \(e\)-terms on \(z^2\) still
+cancel and the constant unit removes the constant
+change. One may also vary \(b\) while keeping
+\(\kappa b\) fixed and the merged homogeneous
+readout unchanged. This requires only a change of
+the constant term. Finally, one may rotate all
+left \(A\) harmonics by a scalar phase parameter
+\(\delta\), and all left \(B\) harmonics by \(2\delta\).
+The alias then rotates the \(A\) doubled left term
+and \(z_L\) together. Independent left rotations
+preserve the symmetric trace-free mixed planes.
+Their exact readouts are recomputed in the fixed
+target planes, with the extra readout along the
+new third \(A\) column \(e\), and the constant
+unit again compensates DC.
+
+If \(h\) or \(X_*\) lies outside \(\mathcal K\),
+the supported count is already 17. Rank 102
+then requires \(f\in\mathcal W_A\). The \(R\)
+copy of \(f\) is matched in the quotient by
+principal offsets. Subtract their variations
+and correct the remaining \(I\) component
+using the 17 supported directions obtained
+without the \(f^\sharp\) comparison. Under
+exact variation of \(\rho\) these \(I\)
+representatives can be continued with zero
+\(R\) projection: they use \(I\) square copies,
+\(A\) own supported inputs, \(B\) extra inputs
+and opposite-input cancellation on \(I\).
+Consequently the corrected right-null
+direction has \(R\)-normal derivative detected
+by \(\dot f\) modulo \(\mathcal W_A\).
+
+Now suppose \(h,X_*\in\mathcal K\). If \(h_L\)
+lies outside \(\mathcal K\) and the supported
+image is \(\mathcal E\), the exact \(b\) variation
+gives an \(I\)-normal derivative. Use the first
+opposite-input variation above, divide by
+\(\kappa\), remove its homogeneous \(A\) terms,
+and subtract a smooth representative of the
+fixed base function \(X_*\) in \(\mathcal E\).
+Along this curve the \(A\) shapes are fixed and
+\(\mathcal E\) remains available, because the
+\(b\,\operatorname{Hom}_1(B)\) term in the extra
+input changes can always be removed in
+\(\mathcal Q_A\). The corrected derivative is
+\(h_L\), outside \(\mathcal K\).
+In rank 102 with \(h_L\notin\mathcal K\) where
+\(f^\sharp\) increased the supported image to
+17, use instead the split activation from the
+preceding section and its \(S\) restriction test.
+The base \(X_*\) correction uses only the
+sixteen directions in \(\mathcal E\). Along
+that curve they have zero derivative under the
+\(S\) test for the same reason: any projected
+receiving quadratic is divisible by \(z\) or
+\(w\), and all correcting directions stay
+cross-null. The only coefficient detected is
+the derivative of \(c_1c_2(a-b(a))h_L\).
+
+Suppose \(h_L\in\mathcal K\), so also \(h_R\in
+\mathcal K\). The third offset variation
+gives \(eh\); subtract a representative of
+\(eh\) from the homogeneous \(B\) space giving
+\(\mathcal K\), removing the extra-input affine
+\(B\) terms in the homogeneous \(A\) space.
+This gives a right-null direction \(U_h\).
+If the trace-free restriction of \(h\) to
+\(L_B\) is nonzero, vary the nonreceiving shape
+so the line \(F\) rotates, with \(L_B\) and
+\(h\) fixed. This is possible: up to a common
+nonzero real factor the code of \(F\) is
+\[
+ 2-(q+q^{-1})\cos\omega+\mathrm i(q^{-1}-q)\sin\omega,
+ \qquad \omega=2\psi .
+\]
+Its determinant with its angle derivative is
+\((q^{-1}-q)(2\cos\omega-q-q^{-1})\), nonzero
+if \(q\ne\pm1\) since \(\sin\omega\ne0\).
+If \(q=\pm1\) the ratio derivative rotates
+the line instead. If \(h\)'s restriction is
+zero, use the exact left phase variation
+described above. In the moving receiving
+coordinates its left restriction picks up
+the factor \(\exp(-5\mathrm i\delta)\), by
+left phase \(\delta\) on \(A\), phase \(2\delta\)
+on \(B\), and the conjugate doubling alias.
+Its right restriction is unchanged. Their
+base sum is zero, but the left restriction
+is nonzero and on \(F\), so the derivative
+of their sum exits \(F\).
+
+To apply either test, continue the \(B\)
+representative of \(h\) smoothly in the
+varying \(\mathcal K\). This is possible
+because the homogeneous \(B\) function
+space above has constant dimension eight
+and its \(B\) mixed projection has constant
+rank four. The homogeneous \(A\) corrections
+also have constant rank nine. Projected
+along \(I\), the pure \(h\) representative
+and its correction take values in zero
+throughout the curve. Since they agree at
+the base, their difference derivative lies
+on the base \(I\) even when \(e\) varies.
+In the phase case their restrictions agree
+at zero at the base, so the derivative
+of the changing restriction coordinates
+cancels between them. The resulting
+derivative is outside the earlier
+supported image whenever that image is
+\(\mathcal E\). At rank 102 with extra
+\(f^\sharp\) the supported image is
+the entire 17-dimensional diagonal and
+pure sector on \(I\), so a pure \(I\)
+test cannot be used. The two-parameter
+split activation gives a scalar
+higher-order argument here.
+
+Take the exact two-parameter family
+with split offset \(a\) and a nonreceiving
+shape parameter \(s\) rotating \(F\).
+The receiving shapes and \(h_L\) are
+fixed, and the rank-102 basis at the
+base can be continued along this
+family. Its 30 cross variations still
+have independent off-diagonal
+projections. Continue the quotient
+representatives using the same scalar
+constructions. In particular the
+receiving \(S\) directions still have
+trace-free restriction only along
+\(F(s)\). Continue the supported
+representatives in \(\mathcal E\)
+as before, and continue the last
+\(f^\sharp\) representative using
+the \(A\) offsets and a \(B\) square
+copy into \(R\). This last one may
+acquire \(R\) along the curve but
+has no \(S\) component. Thus the
+analytic linear test \(L_S(a,s)\)
+of the receiving trace-free
+restriction modulo \(F(s)\), extended
+to kill the independent cross
+directions, annihilates all 102
+continued representatives. Smooth
+projections in this argument are
+analytic, using inverses of matrices
+of fixed rank.
+
+Take the opposite-input split
+variation as in the preceding
+section, with its cross cancellation
+and subtraction of an \(\mathcal E\)
+representative of its base image.
+It is right-null at \((a,s)=(0,0)\).
+The exact family's two tangents
+vary only own-orbit parameters,
+while this right-null direction
+has an opposite-orbit input part,
+so the three directions are
+independent. Parameterize a
+three-dimensional analytic slice
+\(\Theta(a,s,u)\) with \(u=0\)
+the exact family and with the
+102 chosen regular residuals
+zero identically. This is obtained
+by adding the chosen right-null
+representative times \(u\), and
+adjusting in the 102 continued
+directions by the analytic implicit
+function theorem. They are a regular
+complement at the base and stay so
+near it. Their Jacobian images
+are annihilated by \(L_S(a,s)\).
+Therefore the scalar residual
+\[
+ G(a,s,u)=L_S(a,s)F_{\rm res}(\Theta(a,s,u))
+\]
+vanishes on \(u=0\) and satisfies
+\[
+ \partial_u G(a,s,0)
+     =c_1 c_2(a-b(a))\,L_S(a,s)h_L .
+\]
+The correcting terms, including
+those used for the regular
+equations, give no extra term
+in this identity. The coefficient
+\(c_1 c_2(a-b(a))\) has a simple
+zero in \(a\). The second factor
+can be taken to depend only on
+\(s\) when applied to the pure
+\(S\) function \(h_L\). It has
+a simple zero in \(s\), because
+\(h_L\) has nonzero restriction
+along the base line \(F\) and
+\(F(s)\) rotates. Thus
+\(G=uH(a,s,u)\), with \(H|_{u=0}\)
+a plane node (a product \(as\)
+times a unit). Its complex
+singularity exponent is one.
+By inversion of adjunction for
+the smooth hypersurface \(u=0\),
+\(c(G)\ge1\).
+[Demailly and Kollár, Theorem 2.5](https://www.numdam.org/article/ASENS_2001_4_34_4_525_0.pdf#page=10)
+The potential here is \(\log|H|\),
+whose exponential is locally
+Lipschitz and whose restriction
+is not identically minus infinity.
+The restriction and comparison
+arguments below transfer this
+bound to the entire normal space.
+Adding the 102 regular exponents
+gives \(\lambda\ge103/2\).
+
+### Two quadratic normal terms at rank 101
+
+At rank 101 condition \((*)\) holds and the
+supported image is precisely \(\mathcal E\).
+Let \(U_f\) be the right-null variation
+formed by the square copy of \(f\) into
+\(V_P\) and the compensating \(P\) offset
+variation. Here \(f\) is proportional to
+\(P\) by \((*)\). Its mixed Hessian entry
+under the \(R\)-test in the exact tangent
+\(T_\rho\) is nonzero, by the norm-ratio
+argument above.
+
+If \(h_L\notin\mathcal K\), take the second
+exact tangent \(T_b\) from the \(b\)-shift
+and the second right-null direction
+\(U_X\) from the opposite-input variation
+after subtracting its base \(I\)-image.
+Their mixed entry under the \(I\)-test is
+nonzero as above. The test on
+\((T_b,U_f)\) vanishes because the
+homogeneous clean \(B\) shape is fixed
+along the \(b\)-shift. The \(R\)-normal
+entries on \((T_b,U_f)\) and both
+\((T_\rho,U_X),(T_b,U_X)\) are also zero.
+For the latter two, use representatives
+with image throughout on \(I\).
+Furthermore \(R D^2F[U_X,U_X]\) tested
+in the pure linear \(A\) quotient is zero.
+The correction of the base image in
+\(\mathcal E\) uses only square copies into
+\(I\), \(B\) extra own inputs, and
+homogeneous \(A\) inputs (including any
+\(PQ\) syzygy). Thus there is no \(R\)
+readout change in \(U_X\). The only
+inputs with nonzero original \(R\) readouts
+are the two principal \(A\) inputs, whose
+increments within \(U_X\) are homogeneous
+own-orbit directions. Their square terms
+give no pure \(A\)-fundamental or
+off-diagonal component in \(R\).
+
+If \(h_L\in\mathcal K\), there is a
+more rigid relation among the shapes.
+Normalize the first principal form to be
+\(P\), with \(f=\mu P\), and use its
+left/right frames for the \(A\) harmonic
+codes. Let \(\theta\) be the angle of the
+third left row, so its left and right
+codes in these frames are
+\(e^{\mathrm i\theta}\) and
+\(t e^{\mathrm i\theta}\). Write
+\(u_0=e^{2\mathrm i\psi}\) for the second
+\(B\) pair's first-axis code. In the
+receiving zero plane the two
+separate restrictions \(H_L,H_R\) of
+\(h_L,h_R\) have the ratio
+\[
+ H_R/H_L=-(t/r)q^{-1}e^{2\mathrm i(\theta-\psi)} .
+\]
+Indeed the restrictions of the two \(f\)
+sides have ratio \(-q^{-1}\overline u_0\),
+and dividing \(h\)'s physical codes by
+\(f\)'s multiplies the left restriction
+by \(e^{-\mathrm i\theta}/\mu\) and the
+right by \((t/r)e^{\mathrm i\theta}/\mu\).
+Since both restrictions are on \(F\),
+\(\epsilon=e^{2\mathrm i(\theta-\psi)}=\pm1\).
+Write \(k=q\epsilon\). Now \(H_L\) is
+proportional to \(e^{-\mathrm i\theta}
+-k e^{\mathrm i\theta}\), and
+\(F=2-(k+k^{-1})\cos2\theta+
+\mathrm i(k^{-1}-k)\sin2\theta\).
+Their real determinant, ignoring the
+nonzero common scale, is
+\[
+ (1+k)\sin\theta\big(k+k^{-1}-2\cos2\theta\big).
+\]
+The last two factors are nonzero because
+\(cs\ne0\) and \(|k+k^{-1}|\ge2\).
+Thus \(k=-1\) and \(H_R/H_L=t/r\).
+
+The condition \(X_*\in\mathcal K\) now
+forces \(P_*\in\mathcal K\). In the
+\(A\) principal frames, the \(z\) left
+and right codes are proportional to
+\(e^{2\mathrm i\theta}-t/r\) and
+\(t^2e^{2\mathrm i\theta}-rt\), respectively,
+with the same real factor. This follows
+from the actual \(A\)-doubled output.
+Under same-side multiplication,
+the \(A\)-fundamental codes of \(P_*\)
+are \(\tfrac12 z_L\overline{h_L}\) and
+\(-\tfrac12 z_R\overline{h_R}\).
+Relative to \(H_L,H_R\), the imaginary
+parts of the restricted multipliers
+are proportional, with the same nonzero
+factor, to \((t/r)\sin2\theta\) and
+\(rt\sin2\theta\), respectively. The
+left multiplier is conjugated in the
+\(B\)-double representation and the
+right one is not, due to the reflection
+in \(L_B\). Consequently \(P_*\in
+\mathcal K\) forces
+\((t/r)+(t/r)rt=0\), or \(rt=-1\).
+Since \(|q|=1\) and
+\(\sigma=|rt|\) by the ratio of the
+\(A\)-doubled sides, one has
+\(|\rho|=\sigma=1\). The ratio
+\(|f_R/f_L|=|\sigma\rho|=|r|\) then
+gives \(|r|=|t|=1,\ t=-r\).
+In particular \(H_L+H_R=0\).
+
+Use the second exact tangent \(T_\alpha\)
+from left phase rotation, and the second
+right-null direction \(U_h\) constructed
+above. The \(I\)-test detects their mixed
+Hessian entry because the moving
+restriction of \(h\) has derivative
+\(-5\mathrm i H_L\), outside \(F\).
+The \(I\)-entry on \((T_\rho,U_h)\)
+is zero since \(h\)'s restriction is
+zero and \(L_B\) is fixed on the
+nonreceiving ratio curve. The \(R\)-test
+kills both entries with \(U_h\): its
+continued image stays along the moving
+\(e\) and is zero at the base. Its
+quadratic self-entry under \(R\) is
+zero by the same argument as for
+\(U_X\). The construction has only
+\(I\) readout variations, own homogeneous
+\(A\) inputs to correct the \(A\)
+quadratics, and the third \(A\) offset,
+which has no \(R\) readout.
+
+### From the two quadratics to the learning coefficient
+
+In either rank-101 case use the two
+exact tangents and the two right-null
+variations just described. They are
+independent by the nonzero transverse
+mixed entries. Both normal quadratic
+forms vanish on the exact tangent
+plane. The \(R\)-quadratic mixed block
+has only the nonzero \(T_\rho,U_f\)
+entry after changing the other exact
+tangent by a multiple of \(T_\rho\).
+Its second right-null self-entry is
+zero, so the \(R\) quadratic is the
+first right-null coordinate times a
+linear form with nonzero coefficient
+on \(T_\rho\). The \(I\) quadratic
+has a nonzero coefficient on the
+second tangent times the second
+right-null coordinate.
+
+For clarity, in the \(T_b\) case,
+absorbing terms divisible by the
+appropriate right-null coordinates
+into the two tangent coordinates,
+and subtracting a multiple of the
+first quadratic from the second,
+reduces the two quadrics to
+\[
+ t_1 u_1,\qquad t_2 u_2+\delta_0 u_1^2 .
+\]
+In the \(T_\alpha\) case the mixed
+blocks instead give, after absorbing
+terms divisible by \(u_1\) into the
+first tangent coordinate,
+\[
+ t_1u_1,\qquad
+ t_2(u_2+\gamma u_1)+\beta_0 t_1u_1+Q(u_1,u_2).
+\]
+The zero \(I(T_\rho,U_h)\) entry
+ensures there is no \(t_1u_2\)
+term. Replace \(u_2+\gamma u_1\)
+by the second right-null coordinate,
+subtract \(\beta_0\) times the first
+quadratic and absorb the terms of
+\(Q\) divisible by that second
+coordinate into \(t_2\). This gives
+the same displayed pair. In both
+cases the allowed coordinate changes
+are invertible on the four-dimensional
+slice.
+
+We give the threshold argument with
+its normalizations. For an analytic
+ideal with generator vector \(g\),
+write \(c(g)\) for the complex exponent
+defined by integrability of
+\(\|g\|^{-2c}\) near the base point.
+Use Demailly–Kollár's restriction
+inequality (Proposition 2.2),
+addition for independent variable
+groups (Proposition 2.7), and
+lower semicontinuity for the
+complex singularity exponent
+(Main Theorem 0.2).
+[Demailly and Kollár's original paper](https://www.numdam.org/article/ASENS_2001_4_34_4_525_0.pdf)
+
+First, the complex exponent of
+\((t_1u_1,t_2u_2+\delta_0u_1^2)\)
+is at least two. Rescaling
+\(u_1\mapsto s u_1,\ t_1\mapsto t_1/s\)
+for \(s\ne0\) gives an equivalent
+germ with coefficient \(s^2\delta_0\).
+The limit is \((t_1u_1,t_2u_2)\),
+of exponent two by addition and the
+exponent one of each two-variable
+product. Lower semicontinuity
+bounds the original exponent below
+by that of the limit. Likewise, for
+the two analytic normal residuals
+\(G\) restricted to the four-dimensional
+slice, \(s^{-2}G(s\,\cdot)\) converges
+to their quadratic pair on a fixed
+small complex neighborhood. The
+log norms converge locally in
+\(L^1\): they are locally uniformly
+bounded above, converge off the
+proper zero set of the limiting
+tuple and have a nonzero limiting
+tuple, so the compactness theorem for
+plurisubharmonic functions gives the
+same limit for every \(L^1_{\rm loc}\)
+subsequence. This makes the
+semicontinuity application to a
+nonhomogeneous germ explicit.
+Nonzero \(s\) preserves its local
+exponent. Thus \(c(G)\ge2\) on the
+slice, and restriction gives the
+same lower bound on the entire
+normal space.
+
+Take the 101 independent residual
+components as analytic local
+coordinates \(z_{\rm reg}\), using
+the complexified implicit function
+theorem. In these coordinates the
+ideal generated by those components
+and the two normal residuals is
+\[
+ (z_{\rm reg},G(0,y)).
+\]
+Indeed subtracting the restrictions
+at \(z_{\rm reg}=0\) changes the
+normal residuals only by elements
+of the ideal \((z_{\rm reg})\).
+Addition gives complex exponent at
+least \(101+2=103\), and the full
+residual ideal can only increase it.
+
+For the real comparison, principalize
+the original real polynomial residual
+ideal over \(\mathbb R\). Use a smooth
+real algebraic blow-up sequence with
+simple normal crossings after base
+change to \(\mathbb C\).
+[Włodarczyk's principalization theorem 1.0.1](https://www.math.purdue.edu/~wlodarcz/singularities/Resolution.pdf)
+In a complex log-resolution chart
+the generator norm of the pulled-back
+ideal is comparable to
+\(\prod_j |w_j|^{N_j}\), and the
+complex Jacobian has order \(a_j\)
+on the same divisor, allowing \(N_j=0\)
+for a Jacobian component.
+At a real point, the divisors fixed
+by conjugation can be given real
+local coordinates. For a conjugate pair
+use conjugate coordinates; on the
+real locus the pair is \(u+\mathrm iv\),
+\(u-\mathrm iv\), with equal
+multiplicities \(N_j\) and Jacobian
+orders \(a_j\). Such coordinates follow
+by choosing local defining functions
+and taking their conjugates, symmetrizing
+a fixed divisor's defining function
+when required. The remaining
+coordinates can be completed with
+conjugation-invariant coordinates.
+The real integral of the squared
+loss to exponent \(-\lambda\)
+has a fixed-divisor condition
+\(2\lambda N_j<a_j+1\).
+For a conjugate pair the integrand
+factor on the real two-plane is
+\(|u+\mathrm iv|^{2a_j-4\lambda N_j}\);
+polar integration gives the same
+condition. These inequalities hold
+for every \(2\lambda<c\), since complex
+integrability uses \(cN_j<a_j+1\).
+Properness gives a finite cover of
+the real preimage of a sufficiently
+small compact neighborhood, so the
+real learning coefficient is at
+least \(c/2\). Here this is \(103/2\).
+This comparison uses real
+principalization of the residual
+ideal and avoids treating real
+dimension as complex dimension.
+
+### Exact interior rank-101 witnesses
+
+The rank-101 conditions occur inside
+the radius ball. Use frequency \(1\)
+for \(A\) and \(2\) for \(B\), with
+unit harmonic code \(e^{\mathrm i\gamma}\)
+meaning the lookup
+\(a\mapsto\Re(e^{\mathrm i\gamma}\zeta^{ka})\).
+Take both principal \(A\) axis phases
+equal to \(\alpha\) and both \(B\)
+receiving axis phases equal to
+\(\phi\). In the following two
+examples \(r=\sigma=\rho=1\),
+\(\theta=\pi/4\), all three \(A\)
+offsets vanish, and the only nonzero
+\(B\) offset is \(b\) at the extra
+slot with readout \(\kappa e\):
+\[
+ \begin{array}{c|rrrrrr}
+ &t&\alpha&\phi&\psi&b&\kappa\\\hline
+ 1&-1&-3\pi/20&-\pi/20&3\pi/4&1&-1/(2\sqrt2)\\
+ 2& 1&-\pi/4&\pi/4&\pi/4&-1/\sqrt2&1/2
+ \end{array}
+\]
+The clean \(A\) principal forms and
+\(B\) pairs have the reflected
+left/right ratios specified above.
+The extra homogeneous form is \(z\).
+For each mixed target block use
+orthogonal output vectors \(C_k,D_k\)
+of squared norms \(1/10\), the
+coefficients of the diagonal and
+off-diagonal trace-free matrices
+after removing the square factor two.
+This normalization follows from
+Fourier orthogonality of the
+one-hot target. The \(A\) readouts
+are \(C_A-t e/2,C_A+t e/2,e\), with
+\(e=2D_A/t\). The \(B\) clean pair
+readouts modulo \(I\) are \(S=C_B\)
+and \(T=\operatorname{sgn}(\sin
+2\psi)D_B\), with full readouts
+\(S-\kappa e,S,T,T,\kappa e\)
+in the order \(z,w,m,n_0,z+b\).
+
+The mixed tensors reproduce the
+two target blocks by construction.
+In both rows the \(A\) doubled
+side amplitudes on \(e\) are
+\(1/\sqrt2\), with the phases of
+the respective \(z\) sides.
+Since \(2\kappa b=-1/\sqrt2\),
+the extra slot cancels their
+doubled terms. The \(B\) pure
+doubles on \(I\) cancel between
+the repeated slots, and the
+clean pairs cancel them in the
+projected channel. Use a constant
+unit of score one with readout
+\[
+ \tfrac15\mathbf 1-2C_A-2S-2T-(1+\kappa b^2)e.
+\]
+The DC coefficient of the
+one-hot target is \(\mathbf 1/5\),
+so this is an exact fit.
+
+In both rows \(f=\sqrt2P\) and
+\(F\) is real in the receiving
+coordinates. In row 1 the separate
+\(h\) restrictions are opposite
+and real, and \(P_*=P/2\).
+In row 2 they are \(-\mathrm i\)
+and \(\mathrm i\); \(P_*=Q/2\)
+has restriction \(-\mathrm i/\sqrt2\).
+In row 2 the specified offset
+therefore gives \(X_*\) with zero
+trace-free restriction. This verifies
+\((*)\) in both rows and hence
+rank exactly 101.
+
+Split each total DC offset evenly
+between the two input tables.
+The squared norm has input part
+\(40+5b^2/2+5/2\). Its output parts
+are \(4/5\) in \(A\),
+\(2/5+4\kappa^2/5\) in \(B\),
+and \(7/5+2(1+\kappa b^2)^2/5\)
+for the constant unit. This is
+less than 49 in both rows, whereas
+\(R_5>7\) by the reference norm
+bound in the
+[width-nine certificate](WIDTH-NINE-UPPER-BOUND.md#the-exact-point).
+The witnesses are consequently strictly interior.
+
+The [independent exact replay](verify_rank_101_slot_landings.py)
+constructs the two parameter points from their phase tables in
+\(\mathbb Q(\zeta_{40})\). It checks all 125 grid equations at each
+point and computes the exact rank of the \(125\times135\)
+Jacobian in the invertible Fourier basis using
+`DomainMatrix`. The squared norms are
+\(963/20-\sqrt2/5\) and \(1887/40\), respectively.
+Run the replay from the repository root with SymPy installed.
+
+```sh
+python NeuralNetworkResearch/MAIS-O6/verify_rank_101_slot_landings.py
+```
