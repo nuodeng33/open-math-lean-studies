@@ -12,7 +12,8 @@ Read [the paper](MAIS-O45/MAIS-O45.pdf) or its [Markdown source](MAIS-O45/SOLUTI
 - [MAISO45Transfer](Formal/MAISO45Transfer.lean) proves `overcomplete_transfer_witness` for the physical probability law and all recovery quantifiers in Part 2. It proves both training minima exist. Every penalized optimum has optimal interpreting dictionaries, all of which recover, and each unpenalized optimizer admits an optimal nonrecovering dictionary of width three.
 - [MAISO45OptimalDictionaries](Formal/MAISO45OptimalDictionaries.lean) proves attainment and that every optimizer has distinct unit atoms for \(0<S<1\) and \(0<\tau<\sqrt 2\). [MAISO45CyclicCover](Formal/MAISO45CyclicCover.lean) constructs the adjacent-sector cover for every distinct unit dictionary of width at least two.
 - In [MAISO45Integrals](Formal/MAISO45Integrals.lean), `optimalDictionary_eq_sum_sectorKernel` connects the cyclic cover to the original unit-ball problem at every optimizer. The individual population kernels split into the origin, axes and area. The origin contributes zero. The module also verifies the polynomial primitive on each axial interval between cuts.
-- [MAISO45ClippedArea](Formal/MAISO45ClippedArea.lean) proves `squareIntegral_eq` and `maskedSquareIntegral_eq`. Finite affine guards, with strict and weak boundaries, determine vertical strips on which polynomial primitives evaluate the integral. [MAISO45AreaKernel](Formal/MAISO45AreaKernel.lean) applies this formula to all four quadrant densities and four half-axis masses. Its `optimalDictionary_eq_sum_evaluatedKernels` checks the equality for every optimizer, with the sector selector assigning boundary points once. [MAISO45Kernel](Formal/MAISO45Kernel.lean) separately checks the reference-triangle monomial integral. The width-independent bound for the polygon construction and the real quantifier elimination argument are established in the manuscript.
+- [MAISO45ClippedArea](Formal/MAISO45ClippedArea.lean) proves `squareIntegral_eq` and `maskedSquareIntegral_eq`. Finite affine guards, with strict and weak boundaries, determine vertical strips on which polynomial primitives evaluate the integral. [MAISO45AreaKernel](Formal/MAISO45AreaKernel.lean) applies this formula to all four quadrant densities and four half-axis masses. Its `optimalDictionary_eq_sum_evaluatedKernels` checks the equality for every optimizer, with the sector selector assigning boundary points once. [MAISO45Kernel](Formal/MAISO45Kernel.lean) separately checks the reference-triangle monomial integral. The width-independent bound for the polygon construction is established in the manuscript.
+- [MAISPolynomialSigns](Formal/MAISPolynomialSigns.lean) proves `exists_satisfying_iff_queries`, the univariate feasibility test using leading signs and finitely many Tarski queries. The proof handles constants, zero polynomials and repeated roots, and verifies the exact sign-count inversion. Section 3 proves the signature computation of the queries and the symbolic elimination with remaining parameters.
 
 From the repository root:
 
@@ -56,6 +57,7 @@ lake build
 lake env lean --trust=0 MAISO45Integrals.lean
 lake env lean --trust=0 MAISO45ClippedArea.lean
 lake env lean --trust=0 MAISO45AreaKernel.lean
+lake env lean --trust=0 MAISPolynomialSigns.lean
 lake env lean --trust=0 MAISO51PureLocal.lean
 lake env lean --trust=0 MAISO51Threshold.lean
 lake env lean --trust=0 MAISStationaryValues.lean
