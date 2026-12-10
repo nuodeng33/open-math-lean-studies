@@ -1,6 +1,6 @@
 # O52. The limiting count is a mixture of dominant neurons' Fourier power spectra
 
-For the Gaussian ReLU ensemble in [MAIS-O52](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O52.md), the following reduction holds uniformly over measurable choices of Clarke trajectories. For each sufficiently large prime there is an event determined by initialization, of probability tending to one as \(p\to\infty\), on which the finite-prime limiting count is determined by a nonnegative mixture. The components are the output power spectra of the neurons attaining the largest individual projective rate. Their weights are the *limiting relative squared neuron norms*. No relative phase cancellation or neglect of equal-rate neurons enters this formula. The Gaussian law of the resulting mixture remains unknown.
+For the Gaussian ReLU ensemble in [MAIS-O52](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O52.md), there is an initialization event of probability tending to one on which every Clarke trajectory has a limiting distribution of target spectral mass. It is proportional to the square of a nonnegative mixture. Its components are the output power spectra of the neurons attaining the largest individual projective rate, weighted by their *limiting relative squared neuron norms*. This gives an exact reduction of the \(p\)-normalized question for every fixed \(0<\delta<1\). The distribution of that mixture under Gaussian initialization remains unknown.
 
 ## 1. Individual rates and the amplitudes of ties
 
@@ -64,7 +64,9 @@ Then the asymptotic O52 relative masses, normalized to sum to one over the frequ
      =2s|\widehat W_i(z)|^2 .
 \]
 
-Thus the normalized relative mass uses the *square of the mixture* of power spectra. The total limiting target mass is positive since \(\sum_z q(z)=1\). For any given sequence of measurable selections, finitely many random prefix thresholds per prime have at most countably many atoms across all primes. Off that exceptional set, bounded convergence applies on the event \(s>0\) at each fixed prime.
+Centering the logits preserves the nonzero character coefficients. Each conjugate pair contributes twice the squared modulus of the displayed coefficient, divided by the common squared norm of the centered logits when computing the original \(b_z^2\). Both factors cancel upon dividing by \(\sum_y b_y^2\). The resulting relative mass uses the *square of the mixture* of power spectra, and \(\sum_z q(z)=1\) ensures positive limiting target mass in the rescaled logits.
+
+Let \(k=T_\delta(q)\). The sorted prefix sums of the normalized pair masses are continuous in the vector of masses. The limiting prefix of length \(k-1\) lies strictly below \(1-\delta\). If the prefix of length \(k\) equals \(1-\delta\), then \(k<n\) and the prefix of length \(k+1\) lies strictly above it, since positive mass remains. Thus the count eventually equals \(k\) away from equality and eventually belongs to \(\{k,k+1\}\) at equality. For any given sequence of measurable selections, the random prefix thresholds at each prime have at most countably many atoms across all primes. Off that exceptional set, bounded convergence applies on the event \(s>0\) at each fixed prime.
 
 ## 3. Positive dominant rates with high probability in the prescribed ensemble
 
@@ -107,13 +109,20 @@ Put \(L_c=p^{-1}\sum_a k_0(X_a,Y_{c-a})\) and \(R_c=L_c-p^{-1}\sum_dL_d\). Subtr
 
 Conditional on \(X,Y\), the unnormalized correlation is \(\tau_0^2 p^{-2}\sum_c R_c Z_c\), a centered Gaussian. The preceding event therefore gives a uniform positive probability that this exceeds \(c_1/p^2\) for some \(c_1>0\). The squared neuron norm exceeds \(6\tau_0^2\) with probability \(o(1)\) by chi-square concentration. It follows that \(\Pr(C(x_i(0))\ge c_2/p^2)\ge\rho_0>0\) for all large \(p\). Independence of the *initializations* and a binomial lower-tail bound give at least \(\rho_0 m/2\) such neurons except with probability \(e^{-\Omega(m)}\). Intersect with the uniform softmax event and apply the integrated angular estimate to obtain the claim. No independence of the terminal directions is used.
 
-In particular, define \(Q_p=q\) on \(s>0\) and give it any fixed probability-vector value otherwise. For almost every \(\delta\), the quantity in O52 equals
+In particular, define \(Q_p=q\) on \(s>0\) and give it any fixed probability-vector value otherwise. For every fixed \(0<\delta<1\) and every sequence of measurable trajectory selections, the quantity in O52 equals
 
 \[
  \limsup_{p\to\infty} p^{-1}\mathbb E\,T_\delta(Q_p).
 \]
 
-Indeed, on \(s>0\) the fixed-prime expectation restricted to that event converges. The entire ambiguity on its complement costs at most \(n\,\Pr(s\le0)=O_A(p^{1-A})\). In particular even the *unnormalized* \(\limsup_t\mathbb E N_\delta\) differs from \(\mathbb E T_\delta(Q_p)\) by less than every fixed inverse power asymptotically. This argument preserves the order of limits.
+Indeed, at each fixed \(p\), the preceding prefix argument and boundedness give
+\[
+ -n\Pr(s\le0)\ \le\
+ \liminf_{t\to\infty}\mathbb E N_\delta-\mathbb E T_\delta(Q_p)
+ \ \le\ \limsup_{t\to\infty}\mathbb E N_\delta-\mathbb E T_\delta(Q_p)
+ \ \le\ 1+n\Pr(s\le0).
+\]
+The unit term may be dropped except at the countably many possible atoms for the chosen sequence of selections. The complement costs at most \(n\Pr(s\le0)=O_A(p^{1-A})\). Division by \(p\) gives the stated reduction even on a threshold boundary. Away from atoms the *unnormalized* error is smaller than every fixed inverse power asymptotically. This takes the time limits at fixed prime first.
 
 ## 4. What individual spectral concentration can establish
 
