@@ -111,8 +111,24 @@ def check_empirical_pair():
     print("PASS empirical pair: exact predicted probabilities, tie counts, double averages and mixed slopes")
 
 
+def check_s3_corollary():
+    group = list(permutations(range(3)))
+    point = [p for p in group if p[0] == 0]
+    parity = [p for p in group if even(p)]
+    delta = [group[0]]
+    for subgroup, expected in [(parity, (1, 0)), (point, (0, 1)), (delta, (1, 2))]:
+        d = len(group) // len(subgroup)
+        assert d**2 <= 100 and Fraction(d**4, 100**2) < d - 1
+        sign = sum(1 if even(p) else -1 for p in subgroup)
+        standard = sum(sum(i == value for i, value in enumerate(p)) - 1 for p in subgroup)
+        assert (Fraction(sign, len(subgroup)), Fraction(standard, len(subgroup))) == expected
+    assert [Fraction(d**2, len(group) - 1) for d in (1, 2)] == [Fraction(1, 5), Fraction(4, 5)]
+    print("PASS S3: positive boosts for all three subgroups, four selection outcomes, exact purity fractions")
+
+
 if __name__ == "__main__":
     check_characters()
     print("PASS character table orthogonality and subgroup fixed-space dimensions")
     check_perfect_pair()
     check_empirical_pair()
+    check_s3_corollary()
