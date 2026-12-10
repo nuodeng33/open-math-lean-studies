@@ -1,0 +1,35 @@
+Verified 2026-12-10 20:10:55 +08:00
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+
+Cached dependency revisions matched lake-manifest.json.
+plausible dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805
+LeanSearchClient 99657ad92e23804e279f77ea6dbdeebaa1317b98
+importGraph d768126816be17600904726ca7976b185786e6b9
+proofwidgets 556caed0eadb7901e068131d1be208dd907d07a2
+aesop 725ac8cd67acd70a7beaf47c3725e23484c1ef50
+Qq dea6a3361fa36d5a13f87333dc506ada582e025c
+batteries 8da40b72fece29b7d3fe3d768bac4c8910ce9bee
+Cli 91c18fa62838ad0ab7384c03c9684d99d306e1da
+mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+
+MAISO51LocalBoundary.lean SHA-256 AC9E9BB505EEC0BD3A462B5510ABCE0F986E5A5E9C5E51228E2B3E899E4259E9
+
+Working directory E:/mais-neural-research/NeuralNetworkResearch/Formal
+LEAN_PATH contains .lake/build/lib/lean and the package build directories under E:/open-math-lab/MatrixFormal/.lake/packages.
+Command: E:/open-math-lab/MatrixFormal/.tools/lean-4.24.0-windows/bin/lean.exe -o .lake/build/lib/lean/MAISO51LocalBoundary.olean MAISO51LocalBoundary.lean
+
+'MAIS.O51LocalBoundary.slope_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O51LocalBoundary.branch_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O51LocalBoundary.local_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O51LocalBoundary.cubic_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O51LocalBoundary.clipping_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O51LocalBoundary.negativeBranch_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O51LocalBoundary.positiveBranch_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O51LocalBoundary.third_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.O51LocalBoundary.projectedQuartic_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean exit code 0.
+Emitted MAISO51LocalBoundary.olean (4361992 bytes).
+Import smoke check: instantiated branch_minima at sparsity 1/10 and extracted the isolated root from projectedQuartic_root. Lean exit code 0.
+
+The scope covers the quadratic branch comparison for all interior sparsities, the exact ReLU correction and hinge moments, the rational jet and cubic threshold identity, and isolation of the degree-13 polynomial printed by verify_local_boundary.py. The elimination relating the polynomial to C4, the C4/C5 sign certificates and the analytic local stability argument are supplied separately in the boundary note and Python checker.

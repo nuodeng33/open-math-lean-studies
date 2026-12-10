@@ -36,3 +36,7 @@ The depositor authorizes publication of each eligible work immediately. Editoria
 ### O51 local critical surface
 
 Keep the [local critical surface classification](MAIS-O51/LOCAL-BOUNDARY.md) with the existing O51 phase analysis. Bias profiling and the expansion of the same paired reconstruction risk connect the result to the finite-parameter transition. Its local classification and new first-order region do not evaluate the entire global phase surface. Record the proof and exact replay on the research branch for independent review before updating the existing O51 thread. No new manuscript is opened for this result.
+
+### O5 ReLU limiting law
+
+The endpoint proof uses a descending finite sequence of gate-face rates for exponential collapse and a separate slow-time angular argument at resonance. These are substantial extensions of the finite-group weight-decay analysis. Keep the proof, independent audit and Lean scope together in an O5 contribution. The fixed v1 PDFs and reproduction archives remain the verified publication snapshots. The new result is a candidate for a substantive revision of the A5 series after manuscript assembly and scope verification, rather than a separate paper for each endpoint regime.

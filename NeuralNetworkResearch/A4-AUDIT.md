@@ -29,3 +29,5 @@ From this module use Python 3.12 with SymPy 1.14.0. Run all four top-level `veri
 | O50(1–2) | At rank one, the feature of greatest initial magnitude wins for every sufficiently large penalty depending on the fixed tie-free initialization; every complete Clarke selection converges to that signed unit vector. For two iid Gaussian weights the strong-penalty probability vector tends to (1/2,1/2,0,0). [Proof](MAIS-O50/TIED-FLOW.md) · [independent review](MAIS-O50/TIED-REVIEW.md) · [upstream contribution](https://github.com/Math-for-AI-Safety/MAIS/issues/61#issuecomment-7583632882) | General finite-penalty probabilities and monotonicity. |
 
 These are separately citable problem notes on the research branch. The reviewed paper snapshots retain their own stated scope.
+
+The [O51 local boundary Lean module](Formal/MAISO51LocalBoundary.lean) now verifies the sign comparison, expectation and cubic jet, and the root isolation used in the candidate boundary proof. The full local classification stays a classical theorem with an exact Python sign certificate. [Compiler and axiom evidence](Formal/verification-o51-local-boundary.txt).

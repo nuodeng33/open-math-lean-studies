@@ -3,6 +3,8 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Order.Filter.Finite
 
 /-!
 # Finite face spectral estimate for MAIS O5
@@ -12,7 +14,8 @@ vector of squared coordinates of a unit point. The result supplies the
 square-root gradient estimate used near a possible limiting eigenvalue.
 -/
 
-open scoped BigOperators
+open Filter
+open scoped BigOperators Topology
 
 namespace MAIS.SelectionEndpoint
 
@@ -62,6 +65,24 @@ theorem halfGap_mul_abs_le_variance (s : Finset ι) (w a : ι → ℝ) (q c h : 
   rw [← pow_two, sq_abs] at hp
   linarith
 
+/-- Coordinatewise convergence stabilizes a finite key set away from equality. -/
+theorem eventually_keySet_eq {T : Type*} [Finite ι] {l : Filter T}
+    (weight : T → ι → ℝ) (limit : ι → ℝ) (ε : ℝ)
+    (ht : ∀ i, Tendsto (fun t => weight t i) l (𝓝 (limit i)))
+    (hne : ∀ i, limit i ≠ ε) :
+    ∀ᶠ t in l, {i | ε ≤ weight t i} = {i | ε ≤ limit i} := by
+  have hi : ∀ i ∈ (Set.univ : Set ι), ∀ᶠ t in l, ε ≤ weight t i ↔ ε ≤ limit i := by
+    intro i _
+    rcases lt_or_gt_of_ne (hne i) with hlt | hgt
+    · filter_upwards [(ht i).eventually_lt_const hlt] with t ht'
+      simp [not_le_of_gt ht', not_le_of_gt hlt]
+    · filter_upwards [(ht i).eventually_const_lt hgt] with t ht'
+      simp [ht'.le, hgt.le]
+  filter_upwards [(Filter.eventually_all_finite Set.finite_univ).2 hi] with t ht'
+  ext i
+  exact ht' i (Set.mem_univ i)
+
 #print axioms halfGap_mul_abs_le_variance
+#print axioms eventually_keySet_eq
 
 end MAIS.SelectionEndpoint
