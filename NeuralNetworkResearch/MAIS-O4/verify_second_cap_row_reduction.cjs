@@ -1,0 +1,143 @@
+"use strict";
+
+// Normalize the larger absolute off coefficient to one. The own coefficient
+// and the remaining off coefficient then stay bounded even for large ratios.
+const assert=require("node:assert/strict");
+const {point,around,add,sub,mul,div,square}=require("./verify_four_line_global_localization.cjs");
+const fixture=JSON.parse(require("node:fs").readFileSync(process.argv[2],"utf8"));
+const zero=point(0),one=point(1),two=point(2),q=around(...fixture.activation);
+const gain=around(...fixture.gain),tangent=around(...fixture.tangent);
+const S=sub(one,q),mean=div(q,two),mean2=square(mean),variance=sub(div(q,point(3)),mean2);
+const ordinaryConstant=sub(gain,div(mul(two,tangent),point(3)));
+assert(tangent[0]>variance[1]&&ordinaryConstant[0]>mean2[1]);
+const scale=(x,c)=>mul(x,point(c));
+const maxAbs=x=>Math.max(Math.abs(x[0]),Math.abs(x[1]));
+const positive=x=>[Math.max(0,x[0]),Math.max(0,x[1])];
+const count=Array.from({length:8},(_,m)=>(m&1)+((m>>1)&1)+((m>>2)&1));
+const vertices=Array.from({length:8},(_,f)=>Array.from({length:8},(_,m)=>m).filter(m=>(m&f)===m));
+const power=(x,n)=>{
+    let y=one;
+    for(let i=0;i<n;i++)y=mul(y,x);
+    return y;
+};
+const weight=Array.from({length:4},(_,n)=>mul(power(q,n),power(S,3-n)));
+
+function moments(a,b,B,strongAtom,weakAtom){
+    let H=zero,C=zero;
+    const Hd=[zero,zero,zero],Cd=[zero,zero,zero];
+    for(let f=0;f<8;f++){
+        const hasX=(f&4)!==0,hasY=(f&1)!==0,hasZ=(f&2)!==0;
+        const d=count[f],degree=d+2;
+        const denom=scale(mul(hasX?a:one,hasZ?b:one),[1,3,12,60][d]);
+        const invA=hasX?div(one,a):zero;
+        const invB=hasZ?div(one,b):zero;
+        const inv=[invA,invB,zero];
+        let sum=zero;
+        const first=[zero,zero,zero],ownSecond=[zero,zero,zero];
+        for(const m of vertices[f]){
+            const x=(m>>2)&1,y=hasY?(m&1):strongAtom,z=hasZ?((m>>1)&1):weakAtom;
+            const sign=(d-count[m]+Number(hasY)+Number(hasZ))%2?-1:1;
+            const vertex=positive(sub(sub(add(B,x?a:zero),y?one:zero),z?b:zero));
+            if(vertex[1]===0)continue;
+            const f0=scale(power(vertex,degree-2),sign);
+            const f1=scale(mul(f0,vertex),degree);
+            const f2=scale(f0,degree*(degree-1));
+            const derivatives=[x,-z,1];
+            sum=add(sum,mul(f0,square(vertex)));
+            for(let i=0;i<3;i++)if(derivatives[i]){
+                first[i]=add(first[i],scale(f1,derivatives[i]));
+                if(x)ownSecond[i]=add(ownSecond[i],scale(f2,derivatives[i]));
+            }
+        }
+        const w=div(weight[d],denom);
+        H=add(H,mul(w,sum));
+        for(let i=0;i<3;i++)Hd[i]=add(Hd[i],mul(w,sub(first[i],mul(inv[i],sum))));
+        if(hasX){
+            const mixed=sub(first[0],mul(sum,invA)), wHalf=scale(w,.5);
+            C=add(C,mul(wHalf,mixed));
+            for(let i=0;i<3;i++){
+                let deriv=sub(ownSecond[i],mul(invA,first[i]));
+                if(i===0)deriv=add(deriv,mul(sum,square(invA)));
+                Cd[i]=add(Cd[i],mul(wHalf,sub(deriv,mul(inv[i],mixed))));
+            }
+        }
+    }
+    return [positive(H),positive(C),Hd,Cd];
+}
+
+function denominator(a,b){return add(one,add(square(a),square(b)));}
+function efficiency(a,b){return div(square(a),denominator(a,b));}
+function efficiencyGradient(a,b){
+    const denom=square(denominator(a,b)),a2=square(a),b2=square(b);
+    return [div(scale(mul(a,add(one,b2)),2),denom),div(scale(mul(b,a2),-2),denom),zero];
+}
+function efficiencyHessian(a,b){
+    const d=denominator(a,b),d2=square(d),d3=mul(d2,d),a2=square(a),b2=square(b);
+    const aa=sub(div(scale(add(one,b2),2),d2),div(scale(mul(a2,add(one,b2)),8),d3));
+    const bb=add(div(scale(a2,-2),d2),div(scale(mul(a2,b2),8),d3));
+    const ab=div(scale(mul(mul(a,b),sub(a2,add(one,b2))),4),d3);
+    return [aa,bb,ab];
+}
+
+function reject(box,strongAtom,weakAtom,stronger){
+    const [a,b,B]=box;
+    if(stronger&&b[1]<scale(a,.70703125)[0])return true;
+    if(add(a,B)[1]<=0||B[0]>=add(one,b)[1])return true;
+    // If only part of the box clips, check an extension of the affine set too.
+    const constant=stronger?mean2:ordinaryConstant;
+    const T=add(constant,mul(tangent,efficiency(a,b)));
+    const support=[0,Math.min(1,positive(add(a,B))[1])];
+    const atom=strongAtom&&(support[1]<1)?zero:S;
+    if(T[0]>mul(div(q,point(3)),add(atom,mul(q,support)))[1])return true;
+    if(strongAtom||weakAtom){
+        const shift=mul(S,add(strongAtom?one:zero,weakAtom?b:zero));
+        const floor=sub(add(one,b),a);
+        if(sub(B,shift)[0]>=floor[1])return true;
+    }
+
+    const center=box.map(span=>point((span[0]+span[1])*.5));
+    const radius=box.map((span,i)=>point(maxAbs(sub(span,center[i]))));
+    const [ca,cb]=center;
+    const [H,C,Hd,Cd]=moments(...center,strongAtom,weakAtom);
+    const mid=add(constant,mul(tangent,efficiency(ca,cb)));
+    const derivative=efficiencyGradient(ca,cb).map(x=>mul(tangent,x));
+    const gradient=derivative.map((x,i)=>sub(add(mul(x,H),mul(mid,Hd[i])),scale(mul(C,Cd[i]),2)));
+    const linear=slopes=>slopes.reduce((total,x,i)=>add(total,scale(radius[i],maxAbs(x))),zero);
+    const margin=sub(sub(mul(mid,H),square(C)),linear(gradient));
+    if(margin[0]<=0)return false;
+
+    const [aa,bb,ab]=efficiencyHessian(a,b);
+    const rawRemainder=add(add(scale(square(radius[0]),maxAbs(aa)),scale(square(radius[1]),maxAbs(bb))),
+        scale(mul(radius[0],radius[1]),2*maxAbs(ab)));
+    const remainderT=scale(mul(tangent,rawRemainder),.5);
+    // Integrate the possible hinge crossing over the active own input.
+    const totalRadius=add(add(radius[0],radius[1]),radius[2]);
+    const remainderC=div(scale(mul(q,square(totalRadius)),2),ca);
+    const penalty=add(add(mul(remainderT,H),mul(add(linear(derivative),remainderT),linear(Hd))),
+        add(scale(mul(C,remainderC),2),square(add(linear(Cd),remainderC))));
+    return margin[0]>penalty[1];
+}
+
+const cases=[
+    {stronger:false,maxA:around(1/10,1/10)[1]},
+    {stronger:true,maxA:around(10/7,10/7)[1]},
+];
+for(const {stronger,maxA} of cases){
+    for(const [pY,pZ] of [[0,0],[0,1],[1,0],[1,1]]){
+        const pending=[[[around(1/500,1/500)[0],maxA],[0,1],[-maxA,2]]];
+        let checked=0;
+        while(pending.length){
+            const box=pending.pop();
+            checked++;
+            if(reject(box,pY,pZ,stronger))continue;
+            const widths=box.map(([l,h])=>h-l);
+            const axis=widths.indexOf(Math.max(...widths));
+            assert(widths[axis]>2**-20&&checked<12000000,JSON.stringify({stronger,pY,pZ,box}));
+            const [lo,hi]=box[axis],mid=(lo+hi)*.5;
+            const lower=box.slice(),upper=box.slice();
+            lower[axis]=[lo,mid];upper[axis]=[mid,hi];
+            pending.push(upper,lower);
+        }
+        console.log(`${stronger?"minimum length":"large ratios"}, atoms ${pY},${pZ}: ${checked} boxes`);
+    }
+}

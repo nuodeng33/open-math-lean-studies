@@ -2,6 +2,8 @@ import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.LinearAlgebra.Trace
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
 # Row efficiencies for O4
@@ -117,9 +119,44 @@ theorem sum_rowEfficiency_le_rank (G : Matrix ι ι ℝ) :
     _ = (Module.finrank ℝ U : ℝ) := hProj.trace
     _ = (G.rank : ℝ) := congrArg (fun k : ℕ => (k : ℝ)) hrank.symm
 
+/-- One strengthened row bound suffices for the four-feature comparison. -/
+theorem quartet_gain_lt (G : Matrix (Fin 4) (Fin 4) ℝ) (hrank : G.rank ≤ 2)
+    (F : Fin 4 → ℝ) (A K M : ℝ) (hK : 0 ≤ K) (i₀ : Fin 4)
+    (hrow : ∀ i, F i ≤ A + K * (rowEfficiency G i - 2 / 3))
+    (hstrong : F i₀ < M + K * rowEfficiency G i₀) :
+    (∑ i, F i) < 3 * A + M := by
+  let δ := A - 2 * K / 3 - M
+  have hsum : (∑ i, (F i + if i = i₀ then δ else 0)) <
+      ∑ i, (A + K * (rowEfficiency G i - 2 / 3)) := by
+    apply Finset.sum_lt_sum
+    · intro i _
+      by_cases hi : i = i₀
+      · subst i
+        simp only [if_true]
+        dsimp [δ]
+        linarith
+      · simpa [hi] using hrow i
+    · refine ⟨i₀, Finset.mem_univ _, ?_⟩
+      simp only [if_true]
+      dsimp [δ]
+      linarith
+  have hright : (∑ i, (A + K * (rowEfficiency G i - 2 / 3))) =
+      4 * A + K * ((∑ i, rowEfficiency G i) - 8 / 3) := by
+    simp [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_sub_distrib]
+    ring_nf
+    simp
+  rw [Finset.sum_add_distrib, hright] at hsum
+  simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true] at hsum
+  have hp : (∑ i, rowEfficiency G i) ≤ 2 :=
+    (sum_rowEfficiency_le_rank G).trans (by exact_mod_cast hrank)
+  have hk := mul_le_mul_of_nonneg_left hp hK
+  dsimp [δ] at hsum
+  linarith
+
 end
 
 #print axioms sum_rowEfficiency_le_trace
 #print axioms sum_rowEfficiency_le_rank
+#print axioms quartet_gain_lt
 
 end MAIS.O4RowEfficiency

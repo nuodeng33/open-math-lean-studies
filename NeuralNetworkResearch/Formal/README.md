@@ -22,6 +22,7 @@ The current development project keeps imports at the level of proof modules. Lak
 | [`MAIS.O4FirstCap.simplex_clipping_gain`](MAISO4FirstCap.lean) | For the stated affine simplex predictions and the shared sparse-uniform product law, the exact clipping-box probability gives a strictly positive total clipping gain for every $n\ge2$ and $0\le S<1$. |
 | [`MAIS.O4RowEfficiency.sum_rowEfficiency_le_trace`](MAISO4RowEfficiency.lean) | For real matrices with $P^\top=P$, $P^2=P$ and $GP=G$, the sum of the squared diagonal entries of $G$ divided by their row squared norms is at most $\operatorname{tr}P$. Zero rows have efficiency zero. |
 | [`MAIS.O4RowEfficiency.sum_rowEfficiency_le_rank`](MAISO4RowEfficiency.lean) | The sum of row efficiencies of any finite real square matrix is at most its rank. The proof projects onto the row space and applies the trace bound. |
+| [`MAIS.O4RowEfficiency.quartet_gain_lt`](MAISO4RowEfficiency.lean) | For rank at most two, the ordinary row tangents and one strict strengthened tangent imply the total four-row gain bound used at the second packing cap. |
 
 Both modules passed a targeted Lake build and direct Lean checks with `--trust=0`. The theorem axiom reports list `propext`, `Classical.choice` and `Quot.sound`.
 

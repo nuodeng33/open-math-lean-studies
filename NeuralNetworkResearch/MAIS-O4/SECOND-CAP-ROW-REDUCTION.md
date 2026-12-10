@@ -1,0 +1,59 @@
+# Continuity at the second planar packing cap at intermediate sparsity
+
+Write $q=1-S$ and $v_0=q/3-q^2/4$. There is a neighborhood of $q=147/200$ and an interval of caps containing $1/\sqrt2$ in its interior on which the exact five-feature frontier is $q-3A(q)+2v_0$, the loss of the optimized equilateral model plus two dropped features. In particular there is no downward jump at the second packing cap on that sparsity neighborhood.
+
+At $c_4=1/\sqrt2$, a model with four nonzero planar columns has equally spaced projective lines. Each row sees two adjacent columns and is orthogonal to the opposite column. The [three-feature all-cap theorem](ROW-EFFICIENCY-FRONTIER.md) applies on $q\in[0.73499,0.73501]$. The row comparisons certify the four-column exclusion at $q=147/200$, and compactness extends the strict result to a neighborhood.
+
+Use the notation of that theorem and write $T(u,v)=A+K(p-2/3)$, where $p=(1+u^2+v^2)^{-1}$ is the row efficiency, and $K>v_0=q/3-q^2/4$. Here $u,v$ are normalized ratios and $v_0$ is the input variance. The certificate also gives $A-2K/3>\mu^2$, where $\mu=q/2$.
+
+The certificate establishes $F\le T$ on every four-feature row and $F<\mu^2+Kp$ on a row of minimum squared length. Summing gives
+$$
+\sum_{i=1}^4 F_i<3A+\mu^2+K\left(\sum_i p_i-2\right)\le3A+\mu^2 .
+$$
+The last inequality is the [rank bound on summed row efficiencies](../Formal/MAISO4RowEfficiency.lean). Thus the four nonzero columns cost strictly more than $q-3A+v_0$, the loss of the equilateral model plus one dropped feature. The five-feature value at $c_4$ equals its left limit, $q-3A+2v_0$. For the minimum-length row the two off magnitudes satisfy $u,v\ge1/\sqrt2$, since the ratios equal $1/\sqrt2$ times the neighboring norms divided by the smallest norm. Consequently the strengthened comparison only needs that ratio domain.
+
+## Analytic control for large ratios
+
+Both comparisons hold automatically when $\max(u,v)\ge500$, for the stated activation interval. In fact the next bound holds for every $q\in[18/25,19/25]$. Rescale the score by its largest off magnitude, reflect positive partners into variables with atoms at one, and call the resulting prediction
+$$
+R=(aX-Y-bZ+B)_+,
+\qquad 0<a\le1/500,\quad 0\le b\le1.
+$$
+Here $X$ has the ordinary sparse-uniform law and $Y,Z$ are independent reflected or unreflected partners. The gain $F=(\mathbb E[XR])^2/\mathbb E[R^2]$ is unchanged by this score rescaling. The row efficiency is $p=a^2/(a^2+1+b^2)$. If $B\ge1+b$ the score is affine, so independent affine regression gives $F\le\mu^2+v_0p$.
+
+Otherwise, if $B\le7/20$, a positive output requires $Y<a+7/20$. By Cauchy–Schwarz, dropping all further restrictions on $X$ and $Z$ gives
+$$
+F\le \mathbb E[X^2\mathbf1_{\{R>0\}}]
+\le \frac q3\left(1-q+q(7/20+1/500)\right)<\mu^2.
+$$
+The worst atom for this event is at zero, and the final inequality uses $q(7/4-7/20-1/500)>1$.
+
+For $7/20\le B\le1+b$, put $m=\mathbb ER$, $\sigma^2=\operatorname{Var}(R)$ and $\delta=\operatorname{Cov}(X,R)$. The map $x\mapsto\mathbb E[R\mid X=x]$ is nondecreasing and $a$-Lipschitz. The formula for covariance using two independent copies of $X$ thus gives $0\le\delta\le a v_0\le1/4500$. Also $m\le B+a$.
+
+Condition on the event that the continuous component was chosen for both partners, and then on $X,Z$. For a unit uniform $Y$, the variance of $(t-Y)_+$ is $V(t)=t^3/3-t^4/4$ on $0\le t\le1$, equal to zero below zero and to $1/12$ above one. This nondecreasing function and $aX+B-bZ\ge B-Z$ give
+$$
+\sigma^2\ge q^2\int_0^1 V(B-z)\,dz\ge q^2 B L,
+\qquad L=\frac{(7/20)^3}{12}-\frac{(7/20)^4}{20}.
+$$
+For $B\le1$, the integral divided by $B$ is $B^3/12-B^4/20$, increasing on the indicated range. For $1\le B\le2$ the integral is at least $1/30$ and $1/60>L$.
+
+The rational constants satisfy
+$$
+ (9/25)^2(18/25)^2 L > 2(19/50)\left(1+\frac{1/500}{7/20}\right)\frac1{4500}
+       +\frac{(1/4500)^2}{7/20} .
+$$
+Hence $\mu^2\sigma^2>2\mu m\delta+\delta^2$, which is exactly $(\mu m+\delta)^2<\mu^2(m^2+\sigma^2)$. This proves $F<\mu^2$ throughout the clipping region. The zero-output case has gain zero.
+
+These estimates reduce both comparisons to a compact row domain. Large ratios satisfy $F\le\mu^2+v_0p$, which lies strictly below both desired tangents since $p>0$ and $K>v_0$.
+
+## Compact comparisons and continuation
+
+The [existing all-cap comparison](ROW-EFFICIENCY-FRONTIER.md) certifies the ordinary tangent on the entire square of ratios up to the bound chosen in its replay. That bound is at least 10. The replay's trial loss upper bound is strictly above $1/10$ at $q=147/200$. The conditional own-row inequalities therefore make the replay select an upper squared length greater than $9/2$ and a lower one less than $1/20$. Their ratio exceeds 90. The ratio bound is taken in successive powers of $5/4$ and exceeds $\sqrt{90}$, so it is greater than 10. The [companion verifier](verify_second_cap_row_reduction.py) checks these rational comparisons.
+
+In normalized coordinates $(a,b,B)$, with the larger off magnitude set to one, the ordinary comparison still needs $1/500\le a\le1/10$ and $0\le b\le1$. The strengthened comparison uses $1/500\le a\le10/7$ and $181a/256\le b\le1$, which contains the full minimum-length domain. For both we can restrict $-a\le B\le2$, since the remaining predictions vanish or are affine. The checker covers both domains and all four reflected-atom patterns with outward intervals. It uses the conditional support formulas for $H=\mathbb E[R^2]$, $C=\mathbb E[XR]$ and their first derivatives at each box midpoint. Convexity bounds $H$ below by its tangent. For a maximal score increment $d$ across the box, the positive-part linearization error in $C$ occurs only within distance $d$ of the old hinge. Conditional on the partner inputs, this restricts the active own input to length at most $2d/a$ at the midpoint, so the remainder in $C$ is at most $2qd^2/a$. Adding the Hessian enclosure for the row-efficiency tangent gives a strict lower bound for $TH-C^2$ wherever the simpler analytic tests do not apply.
+
+The compact search domain is uniform on a neighborhood of $q=147/200$. If four-column optimizers occurred at caps decreasing to $c_4$ and activations tending to $147/200$, compactness of their parameters and of their four normalized lines would give a limiting optimizer whose nonzero directions are a subset of the equally spaced four-line frame. A limit with four nonzero columns contradicts the strict row comparison. A limit with three would have to be equilateral by the three-feature all-cap theorem, which no three-line subset of the equally spaced four-line frame can be. A limit with two or fewer loses strictly by the first packing jump. For $c$ sufficiently near $c_4$ the cap is still below $\cos(\pi/5)$, so these exhaust the possibilities. This gives the equilateral-plus-one-drop value for four features. By the packing reduction the same neighborhood gives the exact value $q-3A(q)+(m-3)v_0$ for every planar $m\ge4$.
+
+At a fixed cap the frontier is continuous in $S$ by the same compact-domain argument. The cap $c_4$ is a continuity point of the three-feature frontier by the [planar jump classification](PLANAR-CONTINUITY-AND-SWITCH.md). Thus the jump size at $c_4$, for any $m\ge4$, equals the continuous nonnegative function $P_{3,2,S}(c_4)+v_0-P_{4,2,S}(c_4)$. It is semialgebraic over the real algebraic numbers by the [support integration argument](PROOF.md). It is positive at both the [dense end](DENSE-SECOND-CAP.md) and the [sparse end](ATTAINMENT-AND-PLANAR-JUMPS.md). Its zero set has a nondegenerate interval component containing $S=53/200$. The two endpoints of that component are distinct interior algebraic sparsities, and the jump size is positive on short exterior intervals adjoining it.
+
+Run `python -B NeuralNetworkResearch/MAIS-O4/verify_second_cap_row_reduction.py` together with the all-cap replay in [ROW-EFFICIENCY-FRONTIER.md](ROW-EFFICIENCY-FRONTIER.md). The compact domains were verified in 337,942 boxes for the ordinary comparison and 708,314 for the strengthened comparison.
