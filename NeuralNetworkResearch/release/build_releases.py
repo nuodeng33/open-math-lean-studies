@@ -15,11 +15,8 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 RELEASE = Path(__file__).resolve().parent
 REPO = RELEASE.parent.parent
-COMMIT = "c4f0c020f4929f4126fd69e16c2dbf97fcec6b5c"
 UPSTREAM = "8f6a4a6fbbdb636935e6b60e216233e4cf0101c7"
 REPOSITORY = "https://github.com/nuodeng33/open-math-lean-studies"
-TREE = f"{REPOSITORY}/tree/{COMMIT}/NeuralNetworkResearch"
-BLOBS = f"{REPOSITORY}/blob/{COMMIT}/NeuralNetworkResearch"
 MAIS = f"https://github.com/Math-for-AI-Safety/MAIS/blob/{UPSTREAM}"
 LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/"
 TIMESTAMP = (2026, 12, 10, 8, 34, 30)
@@ -31,6 +28,10 @@ VERIFIED_LEAN = {
     "MAISClipping": (
         "9a62086c5a78b646df33e5048bf63a3f006c04d69952fe49a56e687b49947e40",
         "4814f4f8055ea5ddb6661607db823352b32e61577f2e57f021e9cb45ed0f9d59",
+    ),
+    "MAISCosetSelection": (
+        "e6d35ee66622fb9ab0e5ec2d38ed782c13e561c47a085a6887515bb18b20e1d9",
+        "c24e6bbff8b40f90cd8ff68c2d7420df39caa1b316fea537d832d9ef757e75c4",
     ),
     "MAISDecay": (
         "746352042d8b73972a1b9c127c61e53239ca8bf59ace4fc4ac1602832879dc0a",
@@ -57,6 +58,7 @@ COMMON = [
 ]
 PAPERS = {
     "clipped-projections": {
+        "commit": "c4f0c020f4929f4126fd69e16c2dbf97fcec6b5c",
         "title": "Clipped projections in bottleneck ReLU reconstruction",
         "keywords": ["ReLU autoencoders", "superposition", "neuron-feature alignment",
                      "column sparsity", "dictionary recovery", "MAIS-O48", "MAIS-O49"],
@@ -88,19 +90,33 @@ PAPERS = {
         "requires_sympy": True,
     },
     "group-decay": {
-        "title": "Sharp weight decay for ReLU networks on finite multiplication tables",
+        "commit": "d799d2a156361938931e62f880c85d903c8e5ec2",
+        "title": "Weight decay and selection of accurate ReLU circuits on finite multiplication tables",
         "keywords": ["ReLU networks", "finite group multiplication", "weight decay",
-                     "Clarke gradient flow", "spectral selection", "MAIS-O52", "MAIS-O57"],
+                     "Clarke gradient flow", "spectral selection", "coset circuits",
+                     "mechanistic interpretability", "MAIS-O52", "MAIS-O57"],
         "abstract": (
             "We give an exact, width-independent weight-decay threshold for collapse to "
             "zero in one-hidden-layer ReLU networks trained by Clarke gradient flow on "
-            "finite group multiplication tables. The threshold is at most "
+            "finite group multiplication tables with mean cross-entropy and Euclidean "
+            "squared weight decay. The threshold is at most "
             "1/(4 sqrt(2) |G|), with equality exactly for groups with an index-two "
             "subgroup. We classify the maximizers, bound the threshold on odd cyclic "
-            "groups, and obtain a sharp critical norm decay of order t^(-1/2) on "
-            "sign-character groups. When the index-two subgroup is unique, two open "
-            "initialization sets have different normalized output spectra at finite "
-            "times while both predictors converge to uniform."
+            "groups, and prove a critical norm rate of order t^(-1/2), with matching "
+            "trajectories on sign-character groups. At and above critical decay, "
+            "groups with a unique index-two subgroup admit sign-only and empty "
+            "normalized spectra on open sets even as both predictors become uniform. "
+            "On S5 at the common subcritical "
+            "decay 5265/(84938 sqrt(2) 120), two explicit width-128 local minima use all their "
+            "hidden units and predict every product with a positive logit margin. "
+            "Each predictor attracts a full-dimensional open set under every complete "
+            "Clarke trajectory, giving positive mass under every positive Gaussian "
+            "initialization scale. The key sets threshold the normalized centered "
+            "output-logit correlations with irreducible-character tensors. The two "
+            "sets are standard-only and standard-plus-sign for thresholds in (0, 1/20]. "
+            "Two other circuits at a second common decay "
+            "realize the empirical candidate key sets and improve on uniform "
+            "cross-entropy, with ties for the highest score."
         ),
         "agenda": "A5", "questions": {"O52": 59, "O57": 67},
         "reserved_doi": "10.5281/zenodo.25040669",
@@ -108,11 +124,26 @@ PAPERS = {
         "formal": [
             ("MAISDecay", "DECAY.md", "verification-decay.txt"),
             ("MAISDecayObjective", "DECAY-OBJECTIVE.md", "verification-objective.txt"),
+            ("MAISCosetSelection", "COSET-SELECTION.md", "verification-coset-selection.txt"),
         ],
         "proofs": ["MAIS-O52/PROOF.md", "MAIS-O52/EXACT-DECAY-THRESHOLD.md",
-                   "MAIS-O52/EXTREMIZERS.md", "MAIS-O57/PROOF.md", "MAIS-O57/CRITICAL-SIGN-SELECTION.md"],
+                   "MAIS-O52/EXTREMIZERS.md", "MAIS-O57/PROOF.md", "MAIS-O57/CRITICAL-SIGN-SELECTION.md",
+                   "MAIS-O57/TASK-IMPROVING-SELECTION.md", "MAIS-O57/TASK-SELECTION-REVIEW.md",
+                   "MAIS-O57/LIVE-REPLICATION.md"],
         "files": ["A5-AUDIT.md", "papers/group-decay/README.md", "papers/group-decay/SCOPE.md"],
-        "checks": ["papers/group-decay/verify.py"],
+        "checks": ["papers/group-decay/verify.py", "papers/group-decay/verify_task_improving_selection.py",
+                   "MAIS-O57/verify_task_improving_selection.py"],
+        "verification_scope": (
+            "The two paper verifiers replay exact finite-group counts, subgroup "
+            "multiplicities, and rational inequalities. The note-side standalone "
+            "checker additionally covers the earlier dormant-slot comparison. "
+            "The Lean modules verify the correlation bounds and exact objective "
+            "threshold, and the ReLU formulas, common-decay classification margins, "
+            "width-128 positive gates, and count and balance identities for the two "
+            "perfect classifiers. "
+            "The full-space local minima, trajectory trapping, positive-mass basins, "
+            "and key-set conclusions are proved by the manuscript's classical arguments."
+        ),
         "requires_sympy": False,
     },
 }
@@ -138,9 +169,13 @@ def as_json(data):
     return (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode()
 
 
+def source_url(paper, kind):
+    return f"{REPOSITORY}/{kind}/{paper['commit']}/NeuralNetworkResearch"
+
+
 def related_records(paper):
     agenda = paper["agenda"]
-    links = [TREE, f"{MAIS}/agendas/{agenda}/MAIS-{agenda}.tex"]
+    links = [source_url(paper, "tree"), f"{MAIS}/agendas/{agenda}/MAIS-{agenda}.tex"]
     for problem, issue in paper["questions"].items():
         links.extend([f"{MAIS}/open-problems/MAIS-{problem}.md",
                       f"https://github.com/Math-for-AI-Safety/MAIS/issues/{issue}"])
@@ -156,6 +191,8 @@ def package_readme(slug, paper):
         f"- [{module}](Formal/{module}.lean) · [Scope](Formal/{note}) · [Axiom report](Formal/{report})"
         for module, note, report in paper["formal"]
     )
+    scope = paper.get("verification_scope")
+    scope = f"{scope}\n\n" if scope else ""
     return f"""# {paper['title']}
 
 [Manuscript PDF]({base}/{slug}.pdf) · [LaTeX source]({base}/{slug}.tex) · [中文阅读指南]({base}/{paper['guide']})
@@ -177,7 +214,7 @@ dependency order, with notes on the statements and compiler results.
 
 {formal_links}
 
-From Formal/, using the included toolchain and manifest, run:
+{scope}From Formal/, using the included toolchain and manifest, run:
 
 ~~~sh
 lake exe cache get
@@ -197,7 +234,7 @@ arguments in the context of the larger research program.
 
 ## Provenance
 
-[Pinned Git tree]({TREE}) · [Path and source hashes](PROVENANCE.json) · [License draft](LICENSE.md)
+[Pinned Git tree]({source_url(paper, "tree")}) · [Path and source hashes](PROVENANCE.json) · [License draft](LICENSE.md)
 
 The archive has a paper-specific Lake target. Cross-document links to
 repository files outside this archive are mapped to the pinned Git tree.
@@ -215,7 +252,7 @@ def relative_target(source, url):
     return name, f"#{anchor}" if anchor else ""
 
 
-def link_markdown(source, data, archived, tracked):
+def link_markdown(source, data, archived, tracked, paper):
     def replace(match):
         url = match[1]
         target = relative_target(source, url)
@@ -223,7 +260,7 @@ def link_markdown(source, data, archived, tracked):
             return url
         name, fragment = target
         if name in tracked:
-            return f"{BLOBS}/{name}{fragment}"
+            return f"{source_url(paper, 'blob')}/{name}{fragment}"
         raise ValueError(f"Unknown link in {source}: {url}")
 
     return LINK.sub(replace, data.decode()).encode()
@@ -237,13 +274,13 @@ def archive_payload(slug, paper, tracked):
     ])
     for module, note, report in paper["formal"]:
         paths.update((f"Formal/{module}.lean", f"Formal/{note}", f"Formal/{report}"))
-    sources = {name: git("cat-file", "blob", f"{COMMIT}:NeuralNetworkResearch/{name}")
+    sources = {name: git("cat-file", "blob", f"{paper['commit']}:NeuralNetworkResearch/{name}")
                for name in sorted(paths)}
     archived = dict(sources)
     changes = {}
     for name in sorted(paths):
         if name.endswith(".md"):
-            edited = link_markdown(name, sources[name], archived, tracked)
+            edited = link_markdown(name, sources[name], archived, tracked, paper)
             if edited != sources[name]:
                 archived[name] = edited
                 changes[name] = "Relative links outside the archive point to committed GitHub files."
@@ -282,7 +319,7 @@ def archive_payload(slug, paper, tracked):
         "Existing third-party license terms continue to apply to named references and dependencies.\n"
     ).encode()
     archived["PROVENANCE.json"] = as_json({
-        "git_commit": COMMIT, "git_tree": TREE, "upstream_mais_commit": UPSTREAM,
+        "git_commit": paper["commit"], "git_tree": source_url(paper, "tree"), "upstream_mais_commit": UPSTREAM,
         "lean_dependency_order": modules,
         "files": {name: {"git_blob_sha256": digest(sources[name]), "archive_sha256": digest(archived[name]),
                          **({"note": changes[name]} if name in changes else {})}
@@ -403,7 +440,7 @@ def build(slug, tracked, lean, lean_path, tectonic):
         "keywords": paper["keywords"], "abstract": paper["abstract"],
         "license": {"id": "CC-BY-4.0", "url": LICENSE_URL, "status": "proposed deposit license"},
         "related_records": related_records(paper),
-        "research_commit": COMMIT,
+        "research_commit": paper["commit"],
         "ai_and_human_contribution_disclosure": DISCLOSURE,
         "attachments": {name: {"sha256": digest(data), "md5": md5(data), "bytes": len(data)}
                         for name, data in attachments.items()},
@@ -429,7 +466,8 @@ if __name__ == "__main__":
     if bool(args.lean) != bool(args.lean_path):
         parser.error("--lean and --lean-path must be supplied together")
     prefix = "NeuralNetworkResearch/"
-    tracked = {name[len(prefix):] for name in git("ls-tree", "-r", "--name-only", COMMIT, "--", prefix)
-               .decode().splitlines() if name.startswith(prefix)}
     for slug in ([args.paper] if args.paper else PAPERS):
+        commit = PAPERS[slug]["commit"]
+        tracked = {name[len(prefix):] for name in git("ls-tree", "-r", "--name-only", commit, "--", prefix)
+                   .decode().splitlines() if name.startswith(prefix)}
         build(slug, tracked, args.lean, args.lean_path, args.tectonic)

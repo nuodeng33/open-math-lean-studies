@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[letterpaper,hmargin=1.13in,vmargin=1.02in]{geometry}
+\usepackage[letterpaper,hmargin=1.13in,vmargin=0.94in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
@@ -12,15 +12,16 @@
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\one}{\mathbf 1}
 \DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
-\title{Sharp weight decay for ReLU networks\\on finite multiplication tables}
+\title{Weight decay and selection of accurate ReLU circuits\\on finite multiplication tables}
 \author{Research draft prepared for Minrui Xu}
 \date{10 December 2026}
-\hypersetup{pdftitle={Sharp weight decay for ReLU networks on finite multiplication tables},
+\hypersetup{pdftitle={Weight decay and selection of accurate ReLU circuits on finite multiplication tables},
 pdfauthor={Research draft prepared for Minrui Xu},pdfsubject={AI-assisted candidate manuscript}}
 \begin{document}
 \maketitle
 \begin{abstract}
 We identify the exact weight-decay threshold for collapse to zero in a one-hidden-layer ReLU network trained by Clarke gradient flow on the full multiplication table of a finite group. The threshold is a single-neuron variational quantity, independent of width. For a group of order \(g\), it is at most \(1/(4\sqrt{2}\,g)\), with equality exactly when the group has an index-two subgroup. We classify all maximizers of the universal bound and give order-sharp estimates on odd cyclic groups. At critical decay, every trajectory has parameter norm \(O(t^{-1/2})\), with a matching trajectory on every group with a sign quotient. When the index-two subgroup is unique, two open initialization sets give distinct normalized output spectra at all finite times, even though both predictors converge to the uniform distribution.
+Below the threshold on \(S_5\), explicit width-128 circuits at the same decay attract open sets of initial conditions under every complete Clarke trajectory. Both predict all products with positive margin, with standard-only and sign-plus-standard key sets, respectively. All neurons are live at the attracting local minima. At a second common decay we realize the two empirically suggested key sets with improved cross-entropy and tied top scores.
 \end{abstract}
 
 \section{Setup and results}
@@ -68,7 +69,7 @@ If \(G\) has a sign character, for every fixed width there is a critical traject
 \(\norm{\theta(t)}\sim g\sqrt{2/t}\).
 \end{theorem}
 
-The single-neuron formula uses the same dual-correlation principle as convex variation-norm formulations of positively homogeneous networks \cite{bach}. The finite-group calculation below identifies exactly when the universal bound is reached, and describes the critical Clarke dynamics for the exact regularized loss. Margin maximization \cite{morwani} and projected Fourier dynamics under a small-logit surrogate \cite{he} study nearby group-composition models with different training objectives.
+The single-neuron formula uses the same dual-correlation principle as convex variation-norm formulations of positively homogeneous networks \cite{bach}. Sections~2--4 prove the threshold, characterize its extremizers, and analyze critical dynamics. Section~5 proves selection in shrinking logits. Section~\ref{sec:subcritical} gives the attraction proof and exact subcritical classifiers. Margin maximization \cite{morwani} and projected Fourier dynamics under a small-logit surrogate \cite{he} study nearby group-composition models with different training objectives.
 
 \section{Variational threshold and global collapse}
 \paragraph{Reducing to one neuron.}
@@ -191,8 +192,438 @@ For the empty set choose the open chamber where every preactivation is strictly 
 
 The symmetric groups \(S_3\) and \(S_5\) each have a unique index-two subgroup, since transpositions are conjugate and generate \(S_n\), so any nontrivial sign character sends all transpositions to \(-1\). Their critical decays are \(1/(24\sqrt{2})\) and \(1/(480\sqrt{2})\), respectively. In particular at width \(128\) for \(S_5\), Theorem~\ref{thm:selection} gives strictly positive lower limits for the probabilities of the empty and sign-only key sets at critical decay, and also for all larger decay values. For fixed positive decay, Proposition~\ref{prop:cyclic} and Theorem~\ref{thm:threshold} give collapse on odd cyclic groups of sufficiently large order. Determining the relative spectral count \(N_\delta\) in the time-then-prime limit of O52 remains open here. The two events in Theorem~\ref{thm:selection} concern normalized spectra in shrinking logits. Both events have limiting cross-entropy \(\log g\).
 
+
+\section{Subcritical attraction to accurate multiplication circuits}
+\label{sec:subcritical}
+
+Write \(\kappa=\sqrt2\,g\lambda\), so \(\lambda=\kappa/(120\sqrt2)\) on \(S_5\). For this group the critical value of
+\(\kappa\) is \(1/4\). The following result concerns limits with nonzero
+scores at two strictly subcritical values.
+
+\begin{theorem}[Selection on \(S_5\) at width \(128\)]\label{thm:coset}
+Let \(G=S_5\), \(m=128\), and initialize every parameter independently
+with \(N(0,\tau^2)\) for any \(\tau>0\). Fix \(0<\varepsilon\le1/20\).
+For each row below there is a nonempty open set of initial parameters.
+Every complete Clarke trajectory from the set converges in parameters
+to a local minimum with every neuron live on its designated rectangle,
+and all limiting parameters from that set give the same predictor.
+Here \(\mathrm{std}\) is the four-dimensional standard representation.
+\[
+\begin{array}{ccl}
+\kappa & K_\varepsilon\text{ eventually} & \text{Limiting top scores on each input}\\
+\hline
+5265/84938 & \{\mathrm{std}\} & \text{correct, margin }>2\log(9/5)\\
+5265/84938 & \{\mathrm{sgn},\mathrm{std}\} & \text{correct, margin }\ge\log 2\\
+1/100 & \{\mathrm{sgn},\mathrm{std}\} & \text{12-way tie including the correct label}\\
+1/100 & \{\mathrm{sgn},\mathrm{std},S^{(3,2)}\} & \text{6-way tie including the correct label}
+\end{array}
+\]
+The last two limiting correct-label probabilities are \(147/2000\)
+and \(343/3000\), respectively. For every measurable selection of complete
+trajectories each row's key-set event has strictly positive lower limiting
+probability. For either of the first two rows, the event may also require
+simultaneous unique correct classification on all \(120^2\) inputs.
+\end{theorem}
+
+Stander, Yu, Fan, and Biderman \cite{stander} reverse-engineered
+subgroup and coset circuits in trained \(S_5\) and \(S_6\) networks.
+We use coset detectors to construct exact local minima of the stated
+regularized objective and prove predictor attraction for all Clarke
+trajectories from open sets. In particular, the two nonempty spectra
+in the first pair can occur at the same decay while both predictors
+solve the entire multiplication table.
+
+\subsection{Coset families and their balance equations}
+For each proper subgroup \(H\) in a chosen list, put \(d=[G:H]\),
+\(q=1/d\), and \(L=\sqrt{2/(q(1-q))}\). Use \(d^2\) detectors indexed
+by left cosets \(A=xH\) and right cosets \(B=Hy\), and let \(D=xHy\).
+A detector with boost \(k>0\) has parameters
+\begin{equation}\label{eq:detector}
+ u=h(2\one_A-1),\qquad v=h(2\one_B-1),\qquad
+ w=hL(\one_D-q),\qquad h^2=k/(2L).
+\end{equation}
+Its active gate equals \(2h\) on \(A\times B\). Its preactivation
+is zero on pairs with exactly one coordinate in its coset, called
+mixed pairs, and negative on the remaining pairs.
+Every input activates one cell per family. With boost \(k_H>0\)
+in each cell of family \(H\), the centered scores and error law in
+the output coordinate \(s=a^{-1}cb^{-1}\) are
+\begin{equation}\label{eq:error-law}
+ f(s)=\sum_H k_H(\one_H(s)-1/[G:H]),\qquad
+ \pi(s)=\frac{\exp(f(s))}{\sum_{r\in G}\exp(f(r))}.
+\end{equation}
+The correct output corresponds to \(s=e\). We also allow several
+copies of each cell, with positive boosts summing to its \(k_H\).
+Such a split preserves \eqref{eq:error-law}.
+
+Write \(P_H=\pi(H)\). We use the following sufficient conditions
+for each family and for their combination.
+\begin{enumerate}
+\item If \(s\sim\pi\), the law of \(UsV\), for independent uniform
+\(U,V\in H\) independent of \(s\), is uniform separately on \(H\)
+and on its complement.
+\item \(1-P_H=\kappa d\sqrt{d-1}\).
+\item Every incorrect left or right coset \(J\ne H\) satisfies
+\(\pi(J)>q(1-P_H)\).
+\item The centered indicators of the original subgroups are linearly
+independent.
+\end{enumerate}
+
+\subsection{Local minima and attraction with every detector live}
+Fix any positive split and denote its parameter vector by \(\theta_*\).
+Let \(T\) be the linear space on which all mixed preactivations vanish.
+In a ball about \(\theta_*\), the strictly positive and negative
+preactivations preserve their signs. On \(T\), each detector's
+input vectors take constant values \(x_1\) on \(A\) and \(x_2\) on
+\(B\), and values \(-x_2\) on \(A^c\) and \(-x_1\) on \(B^c\),
+respectively. This follows from the mixed equations on
+\(A\times B^c\) and \(A^c\times B\). Put \(t=x_1+x_2>0\),
+\(\Delta=x_1-x_2\), \(z=tw\), and
+\(r=\sqrt{g/2}\,t-\norm{z}/t\).
+Near the split, each \(z\ne0\), and \((z,r,\Delta)\) are smooth
+coordinates because \(\partial r/\partial t>0\) for fixed \(z\).
+Completing the square gives
+\begin{align}
+ E_\lambda|_T&=J(z)+\lambda\sum_{j,\nu}
+   (r_{j,\nu}^2+g\Delta_{j,\nu}^2/2),\label{eq:face-energy}\\
+ J(z)&=\CE(F(z))+\lambda\sqrt{2g}\sum_{j,\nu}\norm{z_{j,\nu}} .
+ \nonumber
+\end{align}
+Here \(j\) indexes original cells, \(\nu\) their copies, and \(F(z)\)
+sums the effective vectors of the copies active at each input.
+Indeed the penalty before multiplying by \(\lambda\) for one
+copy is \(g(t^2+\Delta^2)/2+\norm{z}^2/t^2\); the lift with
+\(r=\Delta=0\) uniquely minimizes it for fixed \(z\ne0\).
+The parameters in \eqref{eq:detector} attain that lift.
+
+On the active rectangle the true labels are uniform on \(D\).
+For \(a=xU,b=Vy\) the predicted labels are \(xUsVy\). The first
+condition and the rectangle frequency \(q^2\) therefore give the
+data gradient for each copy's effective vector:
+\[
+ \nabla_{z_{j,\nu}}\CE=-\frac{q(1-P_H)}{g(1-q)}(\one_D-q).
+\]
+Since \(\norm{\one_D-q}=\sqrt{gq(1-q)}\), the second condition
+gives \(\nabla J(z_*)=0\). The function \(J\) is convex on the
+space of arbitrary effective vectors. Equality at the midpoint
+of any two minimizers requires equality in every norm term
+and in every input's log-sum-exp term. Thus any other minimizer has
+\(z_{j,\nu}=a_{j,\nu}(\one_{D_j}-q_j)\) with \(a_{j,\nu}\ge0\),
+and produces the same logits up to per-input scalar shifts.
+All those vectors are centered, so the shifts vanish.
+At each input the original cell directions transform to the
+centered subgroup indicators in the \(s\) coordinate.
+Their independence gives \(\sum_\nu a_{j,\nu}=k_H\) for every
+cell \(j\) of \(H\), since every cell is used. Conversely
+every such split preserves the logits and the total norm penalty.
+Locally \(E_\lambda|_T\) is minimized precisely on the balanced
+lifts of positive splits.
+
+\paragraph{Control normal to the mixed-gate face.}
+Index the mixed gates by \(i\) and let \(\ell_i\) be their linear
+preactivation forms. The derivative of the data loss for an
+individual gate, before table averaging, is
+\(\mathbb E_{\rm softmax}w-w(ab)\). On the active rectangle it
+equals \(-hL(1-P_H)\); on a mixed pair it equals \(hL\pi(J_i)>0\).
+In the latter case \(ab\notin D\) and \(J_i=a^{-1}Db^{-1}\) is
+an incorrect left or right coset. Introduce the numbers
+\(\alpha_i=q(1-P_H)/\pi(J_i)\in(0,1)\). An input coordinate in
+its active block sees opposite inputs with frequencies \(q\)
+active and \(1-q\) mixed. Its averaged data derivative with these
+mixed slopes is \(-hLq^2(1-P_H)/g\). Outside the block it sees
+only the fraction \(q\) of mixed inputs with nonzero assigned
+slope, giving \(+hLq^2(1-P_H)/g\). These cancel decay because
+\(Lq^2(1-P_H)=2g\lambda\). The output derivatives vanish by
+\eqref{eq:face-energy}, since the output directions are tangent to \(T\).
+
+For a branch with mixed choices \(\sigma_i\in\{0,1\}\), its
+gradient at \(\theta_*\) is consequently
+\(\sum_i D_i(\sigma_i-\alpha_i)\nabla\ell_i\), where
+\(D_i=g^{-2}hL\pi(J_i)>0\) includes table averaging.
+This identity uses the \(\alpha_i\) only to subtract the input
+residual. The proof uses the actual incident branches to bound the
+Clarke hull, including when gate signs are dependent.
+Let \(n=\theta-\operatorname{proj}_T\theta\). A branch incident
+to \(\theta\) agrees with the sign of each nonzero \(\ell_i(\theta)\),
+and \(\nabla\ell_i\cdot n=\ell_i(\theta)\). The finite collection
+of branch gradients varies continuously, so for any
+\(p\in\partial^C E_\lambda(\theta)\),
+\begin{equation}\label{eq:normal}
+ \langle p,n\rangle
+ \ \ge\ c\sum_i|\ell_i(\theta)|-o(1)\norm{n}
+ \ \ge\ (c'-o(1))\norm{n}.
+\end{equation}
+The constants are positive. The first uses
+\(\min_i D_i\min(\alpha_i,1-\alpha_i)>0\) and the second uses
+injectivity of the form map on \(T^\perp\). The errors are uniform
+as \(\theta\to\theta_*\). Integrate along the segment from the
+orthogonal projection to \(\theta\), using the chain rule on
+that segment, to obtain
+\(E_\lambda(\theta)\ge E_\lambda(\operatorname{proj}_T\theta)
+ +(c'/2)\norm{n}\) in a sufficiently small ball. Off \(T\), every
+Clarke subgradient has norm at least \(c'/2\).
+
+\paragraph{Curvature inside the face.}
+Let \(K\) in the smooth coordinates of \eqref{eq:face-energy}
+consist of variations \(\delta r=\delta\Delta=0\),
+\(\delta z_{j,\nu}=b_{j,\nu}(\one_{D_j}-q_j)\) with
+\(\sum_\nu b_{j,\nu}=0\) for each original cell. The Hessian on
+\(T\) is positive semidefinite with kernel exactly \(K\).
+The squared terms give strict curvature in \(r,\Delta\), and
+the norm Hessian is the sum of the squared components orthogonal
+to the respective \(z_{j,\nu}\), weighted by
+\(\lambda\sqrt{2g}/\norm{z_{j,\nu}}\).
+The cross-entropy Hessian is the mean of the softmax variance
+of the sum of active output perturbations. When the norm
+curvature vanishes, these perturbations are centered.
+The softmax has full support, so zero variance forces their sum
+to vanish at each input. Independence then gives the defining
+zero sums in \(K\). Conversely such variations preserve the
+face energy locally.
+
+The face minimum manifold is locally an open subset of the
+affine space through the split with direction \(K\).
+The Hessian bounds on \(K^\perp\) persist in a small
+coordinate ball. Integrating along the displacement \(v\) from
+a point's projection to that affine space gives
+\(\langle\nabla (E_\lambda|_T),v\rangle\ge c_1\norm{v}^2\)
+and \(0\le E_\lambda-E_*\le c_2\norm{v}^2\), with \(E_*=E_\lambda(\theta_*)\).
+The coordinate change and its inverse have bounded derivatives
+on a smaller ball. Hence the Euclidean tangential gradient has
+norm at least \(a_1\sqrt{E_\lambda-E_*}\). On \(T\) all incident
+branches, and thus all Clarke subgradients, have this same
+tangential projection. Together with \eqref{eq:normal}, and
+shrinking to \(E_\lambda-E_*\le1\), this gives the local estimate
+\begin{equation}\label{eq:sqrt}
+ \norm{p}\ge a\sqrt{E_\lambda(\theta)-E_*}
+ \qquad (p\in\partial^C E_\lambda(\theta))
+\end{equation}
+for some \(a>0\).
+
+\paragraph{Trapping and convergence.}
+Along any locally absolutely continuous path each linear
+preactivation has derivative zero almost everywhere on its zero set.
+Thus incident smooth branches give the same derivative pairing
+along the path almost everywhere. The chain rule gives
+\(E_\lambda'=-\norm{\dot\theta}^2\) on every Clarke trajectory.
+On a closed ball \(B_R(\theta_*)\) inside the above neighborhood,
+write \(e(t)=E_\lambda(\theta(t))-E_*\). While \(e>0\),
+\[
+ -(\sqrt e)'=\frac{\norm{\dot\theta}^2}{2\sqrt e}
+       \ \ge\ (a/2)\norm{\dot\theta}.
+\]
+If the energy reaches \(E_*\), it stays there and the trajectory
+is stationary inside the ball. A sufficiently small open ball
+of starts lies within \(R/2\) and has \(2\sqrt{e(0)}/a<R/2\).
+The length estimate rules out a first exit. It also gives finite
+length, and \(e'\le-a^2e\) gives convergence to energy \(E_*\).
+The limit is a positive balanced split and gives the common
+predictor \eqref{eq:error-law}. The ball keeps every designated
+active gate positive. This proves the attraction claim for any
+total width at least the original detector count, by choosing
+appropriate copy counts.
+
+\subsection{Reading the spectrum}
+Let \(\sigma_f\) be the standard deviation under uniform \(s\)
+of the score \(f\) in \eqref{eq:error-law}. Since
+\(abc^{-1}=as^{-1}a^{-1}\), character orthogonality and the
+projection \(|H|^{-1}\sum_{s\in H}\rho(s)\) onto \(V_\rho^H\)
+give, for each nontrivial \(\rho\),
+\begin{equation}\label{eq:spectrum}
+ \beta_\rho=\frac{\sum_H k_H q_H\dim V_\rho^H}{\sigma_f},
+ \qquad q_H=|H|/g .
+\end{equation}
+These dimensions are the multiplicities in the permutation
+representations on \(G/H\), since an equivariant map out of
+the permutation module is determined by an \(H\)-fixed image
+of its identity coset. A point stabilizer in \(S_5\) gives
+the trivial and standard modules: the point action has two orbits on ordered pairs, so the complement of the constants is irreducible. The subgroup \(A_5\) gives the trivial
+and sign modules. The unordered-pair action contains the point
+module via \(v\mapsto(v_i+v_j)_{\{i,j\}}\), which is injective.
+Its commutant has dimension three, by the three possible
+intersection sizes for ordered pairs of two-subsets. Over
+\(\mathbb C\), the squared multiplicities thus sum to three,
+leaving one additional irreducible of dimension five.
+It is \(S^{(3,2)}\): in the \((3,2)\) tabloid module identified
+by the bottom-row pair, the column-antisymmetrized tabloid
+for a tableau with columns \((a,b),(c,d)\) of height two
+is the nonzero alternating combination of pairs
+\(\{b,d\},\{a,d\},\{b,c\},\{a,c\}\). It is orthogonal to
+the incidence image, and its translates span the Specht module
+in that irreducible complement. All the constituents used in
+\eqref{eq:spectrum} are real.
+
+\subsection{Two perfect classifiers at the same decay}
+Let \(H_i\) stabilize point \(i\) and let \(R_j\) count fixed
+points among the first \(j\) symbols. Use \(\kappa=5265/84938\).
+For the first circuit take all five \(H_i\) with a common boost
+\(t>0\), so the law is proportional to \(\exp(tR_5)\).
+There are \(125\) original detectors. Symmetry gives
+\(P_{H_i}=\mathbb E_t R_5/5\), strictly increasing from
+\(1/5\) to \(1\) by the positive variance derivative.
+The required value is \(16144/42469\), strictly between
+\(37503/104303\) at \(e^t=9/5\) and \(65/163\) at \(e^t=2\).
+For example the fixed-point generating polynomial is
+\(\sum_{j=0}^5 \binom{5}{j}(z-1)^j(5-j)!\), obtained by expanding
+each fixed-point factor as \(1+(z-1)\one_{\{s(i)=i\}}\).
+The mass is \(z\) times its logarithmic derivative divided by five.
+Each \(H_i\) has two double cosets by transitivity on the other
+four points, so its double average has the required law.
+Conjugation by \(H_i\) permutes the incorrect left cosets
+transitively and also the incorrect right cosets, giving each
+such mass \((1-P_{H_i})/4>(1-P_{H_i})/5\).
+In a centered-indicator dependence, comparing the identity
+with transpositions forces the sum of every pair of coefficients
+to vanish, so every coefficient is zero. Every nonidentity
+moves at least two points. The margin is at least
+\(2t>2\log(9/5)\), and \(R_5-1=\chi_{\mathrm{std}}\), giving
+standard weight one.
+
+For the second circuit take \(H_1,\ldots,H_4,A_5\), with
+point boost \(t=\log 2\) and parity boost \(b=\log(568/81)\).
+There are \(104\) original detectors. The following counts
+sum \(2^{R_4}\) separately over even and odd permutations.
+\[
+\begin{array}{lrr}
+ &\text{even}&\text{odd}\\
+ \hline
+ \text{All}&131&130\\
+ 1\mapsto1&50&48\\
+ 1\mapsto2&19&19\\
+ 1\mapsto5&24&25\\
+ 5\mapsto5&35&30
+\end{array}
+\]
+To obtain these entries, expand \(2^{R_4(s)}=\sum_{I\subseteq
+\{1,2,3,4\}}\one_{\{s|_I=\mathrm{id}\}}\). Add the row's
+forced image, omitting incompatible constraints. For \(n\ge2\)
+unassigned symbols there are \(n!/2\) completions of each parity
+by swapping two free images. For \(n\le1\) the unique completion
+contributes its actual parity. Multiplying by \(568\) and \(81\)
+gives total \(84938\), marked-point moved mass \(52650/84938\),
+odd mass \(10530/84938\), and least incorrect point-coset mass
+\(12331/84938>2\kappa\). Marked-point symmetry and inversion
+cover every left and right coset. The parity subgroup has one
+incorrect coset, and each family has two double cosets.
+In a dependence, compare the identity with all three-cycles
+and assign coefficient zero to the unmarked point. The sums
+on all triples vanish, making all five point coefficients
+equal and hence zero. Then the parity coefficient vanishes.
+Every nonidentity moves at least one marked point and cannot
+gain a parity boost over the identity, giving margin at least
+\(\log 2\). For \eqref{eq:spectrum}, the two positive numerators
+are \(4t/5\) and \(b/2\). Uniform \(R_4\) has variance \(19/25\)
+by the single-point probability \(1/5\) and joint probability
+\(1/20\). Each point coset is parity balanced, giving
+\(\sigma_f^2=19t^2/25+b^2/4\). Since \(t<b<3t\),
+\(\sigma_f<2t\), so both weights exceed \(1/20\).
+
+\subsection{The empirically suggested spectra at a second decay}
+The seed variation reported by Chughtai, Chan, and Nanda
+\cite{chughtai} motivates the two candidate supports in O57
+\cite{o57}: sign and standard, with or without one
+five-dimensional irreducible. We realize these two supports
+at the same decay with the top-score ties stated in the theorem.
+At \(\kappa=1/100\) take the parity family together with one
+point stabilizer or one unordered-pair stabilizer \(H\).
+The widths before copying are \(29\) and \(104\).
+Both stabilizers contain odd permutations, so all their cosets
+are parity balanced. The membership tilts in \(H\) and \(A_5\)
+therefore factor under uniform \(s\). For index \(d\) the target
+mass \(P=1-\kappa d\sqrt{d-1}\) requires
+\(k=\log(P(1-q)/(q(1-P)))\). For \(d=2,5,10\) the masses
+are \(49/50,9/10,7/10\), and the exponentiated boosts are \(49,36,21\).
+Each incorrect \(H\)-coset has mass \((1-P_H)/(d-1)\).
+Multiplying by independent uniforms in \(H\) averages away
+the parity tilt and preserves membership in \(H\), giving the
+required double average even for the pair stabilizer.
+The parity subgroup has two double cosets, and the two centered
+membership indicators are orthogonal. This verifies the
+four conditions. The true-label probabilities
+\(g^{-1}(2P_{A_5})(P_H/q)\) are the fractions in the theorem.
+The top scores occur exactly on \(A_5\cap H\), of size \(g/(2d)\),
+so the tie-uniform top-1 accuracies are \(1/12\) and \(1/6\).
+The limiting mean cross-entropies improve over the uniform
+baseline by \(\log(441/50)\) and \(\log(343/25)\), respectively.
+With \(b=\log 49\) and \(t=\log 36\) or \(\log 21\), we have
+\(t<b<2t\). Thus \(\sigma_f^2=b^2/4+q(1-q)t^2<4t^2\).
+The nonzero numerators \(b/2\) and \(qt\) for the stated
+constituents each give a weight strictly greater than \(1/20\).
+
+\subsection{Probability, task improvement, and unused slots}
+Split original cells to obtain width \(128\) in all four
+constructions. For instance, every surplus slot can copy one
+cell, splitting that cell's boost equally among its copies.
+The attracting neighborhoods have positive Gaussian measure
+for every \(\tau>0\). Continuity at the nonzero limiting scores
+and the strict gaps around \(\varepsilon\) give eventual equality
+of the key sets. A strict correct margin persists on the entire
+finite table for all sufficiently large times in the first two
+examples. Fatou's lemma along any time sequence tending to
+infinity bounds the lower limiting event probability by the
+mass of the corresponding open neighborhood. The basins also
+contain open sets with strictly larger initial cross-entropy
+than limiting cross-entropy. Scale a balanced split by a common
+factor slightly less than one inside the neighborhood.
+This scales the logits by the square of that factor.
+At every input the correct label is at the top and some other
+label has strictly lower score, so the scaling reduces its
+softmax probability. Continuity gives the open set.
+This completes Theorem~\ref{thm:coset}.
+
+One can also pad the original circuits with spare slots started
+with strictly negative preactivations. They follow pure decay
+and converge to zero without affecting the live dynamics.
+The padded endpoints are Clarke stationary because the first
+derivatives in the zero slots vanish and the live point locally
+minimizes its own objective. They are saddles in the full-width space.
+In an empty slot a detector for \(H\times H\) with small boost
+\(k>0\) changes the objective by
+\[
+ k\bigl[\kappa\sqrt{q(1-q)}-q^2(1-\pi(H))\bigr]+O(k^2).
+\]
+The first term inside the brackets is its balanced penalty
+per unit boost. The second comes from the active rectangle
+and the expected-minus-correct indicator for \(H\).
+This gives descent when \(1-\pi(H)>\kappa d\sqrt{d-1}\).
+For the all-five endpoint take \(H=A_5\). At \(z=e^t<2\)
+the signed fixed-point polynomial is \((z-1)^4(z+4)<6\)
+by the determinant of the matrix with diagonal \(z\) and
+off-diagonal entries one. The unsigned sum is at least \(120\),
+so the odd mass exceeds \(19/40>2\kappa\).
+For the four-point-plus-parity endpoint the fifth point
+stabilizer has mass \(22310/84938<1-10\kappa\).
+For the last two endpoints take a different point stabilizer
+or the stabilizer of a point outside the unordered pair,
+respectively. The masses are \(5850/24000\) and \(2600/9000\),
+both below \(9/10\). Indeed the chosen stabilizer contains
+24 permutations and intersects the original stabilizer in
+6 or 4 permutations, respectively. Each set and intersection
+is parity balanced, so its weight is \(25(24+35\cdot6)\)
+or \(25(24+20\cdot4)\) in the integer weights above.
+Perturbing a live input difference \(\Delta\) at fixed \(z,r\)
+strictly increases the objective by \eqref{eq:face-energy},
+giving the other saddle direction.
+
+The examples establish positive lower limiting probabilities,
+with no values for those probabilities or complete limiting law.
+The relative spectral count in O52 still requires analysis
+in the time-then-prime limit.
+
 \section*{Research and verification status}
-The Lean module \texttt{MAISDecay} verifies the network correlation identity, width independence of its admissible bounds, the universal bound, and its attainment on groups with an index-two subgroup. The module \texttt{MAISDecayObjective} verifies the threshold for the normalized mean cross-entropy with Euclidean weight decay. The threshold is the attained maximum of the single-neuron correlation-to-squared-norm ratio. At positive finite width the origin is globally minimizing exactly at or above this threshold. For positive decay the minimum is attained, it is unique at the origin at or above the threshold, and it is attained at nonzero weights below the threshold. The manuscript supplies the full equality classification, the reduced variational formula and cyclic bounds, the Clarke dynamics and critical rate, and the spectral events. The companion Python script checks selected finite identities.
+The Lean module \texttt{MAISDecay} verifies the correlation identity,
+width independence, and the universal bound with its index-two attainment.
+
+\texttt{MAISDecayObjective} verifies the attained variational threshold
+for the full mean cross-entropy with Euclidean decay, including the unique
+zero minimizer at or above it and nonzero minimizers below it.
+
+\texttt{MAISCosetSelection} verifies balance identities and certifies
+both all-input margins at the specified common-decay boosts for
+all-live width-128 realizations by output splitting.
+The manuscript proves the extremizer classification, cyclic estimates,
+Clarke dynamics, balanced attraction, and spectral and probability
+conclusions. The companion Python scripts replay selected finite identities.
 
 OpenAI Codex model agents contributed to the derivations, source checks, finite replay, Lean formalization, and writing based on the Open Math Lab A5 research notes. This draft was prepared for Minrui Xu, the intended deposit creator. Individual human authorship, contribution, and mathematical review remain to be confirmed. Priority remains unestablished.
 
@@ -218,5 +649,21 @@ D.~Davis, D.~Drusvyatskiy, S.~Kakade, and J.~D. Lee,
 Stochastic subgradient method converges on tame functions,
 \emph{Found. Comput. Math.} 20, 119--154 (2020).
 \href{https://arxiv.org/abs/1804.07795}{arXiv:1804.07795}.
+\bibitem{stander}
+D.~Stander, Q.~Yu, H.~Fan, and S.~Biderman,
+Grokking group multiplication with cosets,
+\emph{Proc. 41st International Conference on Machine Learning},
+PMLR 235, 46441--46467 (2024).
+\href{https://proceedings.mlr.press/v235/stander24a.html}{Proceedings article}.
+\bibitem{chughtai}
+B.~Chughtai, L.~Chan, and N.~Nanda,
+A toy model of universality: reverse engineering how networks learn group operations,
+\emph{Proc. 40th International Conference on Machine Learning},
+PMLR 202, 6243--6267 (2023).
+\href{https://proceedings.mlr.press/v202/chughtai23a.html}{Proceedings article}.
+\bibitem{o57}
+Math for AI Safety, \emph{Does gradient flow on \(S_5\) select randomly
+among representation sets?} MAIS-O57, repository snapshot \texttt{8f6a4a6}.
+\href{https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/open-problems/MAIS-O57.md}{Pinned problem statement}.
 \end{thebibliography}
 \end{document}
