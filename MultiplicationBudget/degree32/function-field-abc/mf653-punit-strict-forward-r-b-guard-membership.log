@@ -1,0 +1,17 @@
+d9 push works on support p
+d9 push works on support r
+d9 push works on support b
+v 3*a*k + 40*a*q - 18*a + 3*l H19 2*(-6*a*k + 40*a*q**2 - 120*a*q + 48*a - 3*k*l - 6*l) H17 t coeff 3*k + 6
+H17 at k=-2 -2*(32*q**3 - 80*q**2 - 3*q*r + 72*q - 20) H19 at k=-2 40*a*(2*q**2 - 6*q + 3)
+l0 2*a*(-3*k + 20*q**2 - 60*q + 24)/(3*(k + 2)) t0 (20*k*q**2 - 36*k*q + 15*k + 64*q**3 - 120*q**2 - 6*q*r + 72*q - 10)/(3*(k + 2))
+q=0 H17 3*k*t - 15*k + 6*t + 10
+H15 residual 8*a*(60*k**3*q**2 - 108*k**3*q + 45*k**3 + 492*k**2*q**3 - 1110*k**2*q**2 - 18*k**2*q*r + 774*k**2*q - 150*k**2 + 1760*k*q**4 - 5232*k*q**3 - 90*k*q**2*r + 5520*k*q**2 + 18*k*q*r - 2328*k*q + 360*k + 2560*q**5 - 10560*q**4 - 240*q**3*r + 16368*q**3 + 540*q**2*r - 12520*q**2 - 252*q*r + 4824*q - 720)/(3*(k + 2)**2)
+r guard branch q-eliminant derived from two exact rows
+b guard branch k-eliminant derived
+b pivot high15 q-eliminant 8*(60*k**4*q**2 - 108*k**4*q + 45*k**4 + 492*k**3*q**3 - 1110*k**3*q**2 + 756*k**3*q - 150*k**3 + 1760*k**2*q**4 - 5232*k**2*q**3 + 5430*k**2*q**2 - 2322*k**2*q + 360*k**2 + 2560*k*q**5 - 10560*k*q**4 + 16128*k*q**3 - 12040*k*q**2 + 4584*k*q - 720*k - 160*q**3 + 360*q**2 - 168*q)
+r guard loss q label 1 exact low residual gcd unit
+r guard loss q label 1/2 exact low residual gcd unit
+r guard q quadratic forces k=-2 already excluded
+b guard label None augmented low minors gcd unit
+b guard label 9*k**3 + 18*k**2 + 6*k + 4 augmented low minors gcd unit
+MF25_P_UNIT_STRICT_FORWARD_R_B_GUARDS_EMPTY_653_OK
