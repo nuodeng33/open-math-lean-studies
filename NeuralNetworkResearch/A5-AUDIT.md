@@ -2,6 +2,8 @@
 
 This separate Codex re-derivation started from the A5 files at research commit e113c70. The original problem statements and [canonical agenda TeX](https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/agendas/A5/MAIS-A5.tex) were compared at 8f6a4a6, also verified as the live upstream main head. These are AI-generated candidate mathematical arguments. The finite checks below establish individual identities. No human verification, external acceptance or priority has been established by this audit.
 
+**Later O5 publication.** The [O5 v1 preprint](https://doi.org/10.5281/zenodo.25053990) treats both activations and supersedes the initial open ReLU entry below. It was submitted in the [existing O5 thread](https://github.com/Math-for-AI-Safety/MAIS/issues/41#issuecomment-7588666011).
+
 ## Results against the original questions
 
 | Original problem | Result at this audit | What remains |

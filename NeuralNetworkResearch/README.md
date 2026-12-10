@@ -4,7 +4,7 @@ Independent research module in the existing Open Mathematics with Lean 4 reposit
 
 ## Published preprints
 
-Minrui Xu published both neural-network preprints on 10 December 2026. For the exact reviewed files cite [A4 v1](https://doi.org/10.5281/zenodo.25040600) or [A5 v1](https://doi.org/10.5281/zenodo.25040669). The [A4 series](https://doi.org/10.5281/zenodo.25040599) and [A5 series](https://doi.org/10.5281/zenodo.25040668) track all versions. [Paper index and citations](papers/README.md) · [public-file verification](release/zenodo-publications.json).
+Minrui Xu published three neural-network preprints on 10 December 2026. For the exact reviewed files cite [A4 v1](https://doi.org/10.5281/zenodo.25040600), [A5 circuit preprint v1](https://doi.org/10.5281/zenodo.25040669), or [O5 selection law v1](https://doi.org/10.5281/zenodo.25053990). The [A4 series](https://doi.org/10.5281/zenodo.25040599), [A5 series](https://doi.org/10.5281/zenodo.25040668), and [O5 series](https://doi.org/10.5281/zenodo.25053989) track all versions. [Paper index and citations](papers/README.md) · [public-file verification](release/zenodo-publications.json).
 
 ## Current audited work
 
