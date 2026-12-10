@@ -1,3 +1,70 @@
+O45 complete gain graph and recovery certificate replay, 2026-12-11 (Asia/Shanghai)
+Verified proof, manuscript and replay source: 235916e1d2400384cecd54540b55f5a3660e33f9
+Verified Formal subtree: 04c46b309d12786587a10a4993f8bb372342e4fd
+Previous replay: 0cb07a0c0f3d5610b3333f254c6ff3fcb9dc2d23
+
+Full Lake build: exit 0, 3496 jobs, 509 named results.
+All 498 prior reports have identical sorted axiom sets.
+MAISO45ClippedArea.lean with --trust=0: exit 0, 6 named reports.
+MAISO45SymbolicCuts.lean with --trust=0: exit 0, 1 named reports.
+MAISO45StripArithmetic.lean with --trust=0: exit 0, 2 named reports.
+MAISO45ClipBranch.lean with --trust=0: exit 0, 2 named reports.
+MAISO45AreaKernel.lean with --trust=0: exit 0, 5 named reports.
+MAISO45GainGraph.lean with --trust=0: exit 0, 3 named reports.
+MAISO51CandidateElimination.lean with --trust=0: exit 0, 12 named reports.
+The 11 new reports use only Classical.choice, Quot.sound, and propext.
+The existing two linter warnings still appear. The lockfile is unchanged.
+
+Local dependencies added by the certificate
+MAISO45SymbolicCuts: MAISPolynomialBranches
+MAISO45StripArithmetic: MAISO45ClippedArea, MAISPolynomialBranches
+MAISO45ClipBranch: MAISO45ClippedArea, MAISO45StripArithmetic, MAISO45SymbolicCuts
+MAISO45AreaKernel now directly imports MAISO45ClipBranch, which imports MAISO45ClippedArea.
+MAISO45GainGraph: MAISO45AreaKernel, MAISO45RecoveryDecision
+The four new modules are roots of existing targets. Prior import paths remain valid.
+
+The symbolic slicer generates a refinement of the true critical cuts,
+sorts and deduplicates the interior abscissae, chooses the active affine
+bounds in each strip, and computes each polynomial primitive. Lean
+checks the Boolean clipping masks, all four quadrant contributions,
+all four axial contributions, and the cyclic cover. The theorem
+antipodalRecovery_decide connects the resulting polynomial-sign test to
+recovery by every original population optimizer for every width d >= 4
+in the manuscript's parameter range. The previously checked transfer
+theorem remains part of the O45 proof. O51's exact gain, cutoff and
+coexistence theorems also passed the replay.
+
+The O45 verified route uses direct fixed-width quantification and vertical
+slicing. The manuscript's triangle-based construction and bounded-state
+recurrence retain the classical derivations. The O51 verified route uses
+the polynomial-sign compiler and classical real root sets. These checks
+do not benchmark the full width-dependent sign trees or enumerate the
+connected cells of a parameter-space decomposition.
+
+All six Python exact-arithmetic scripts and the existing Lean
+quantifier-elimination fixture with --trust=0 passed.
+MAIS-O45.pdf: 10 pages, SHA256 a635d388efaf9c8342ad708891a2b9901cb10b21a3d5525213512a5e31b5f95f
+Compiled from the corresponding LaTeX with Tectonic. Page 10 was
+rendered and inspected for the updated reproducibility text.
+The O51 PDF recorded in the previous replay is unchanged.
+
+The existing MAIS O45 and O51 submission comments were read on GitHub.
+Both still reference their fixed submission snapshot 19f0533. Their
+identifiers and the submission guide are in O45-O51-REPRODUCTION.md.
+
+New named axiom reports
+MAIS.O45AreaKernel.evaluatedKernelTree_correct: Classical.choice, Quot.sound, propext
+MAIS.O45ClipBranch.maskedSquareTree_correct: Classical.choice, Quot.sound, propext
+MAIS.O45ClipBranch.squareTree_correct: Classical.choice, Quot.sound, propext
+MAIS.O45ClippedArea.criticalCuts_mem_candidateAbscissae: Classical.choice, Quot.sound, propext
+MAIS.O45ClippedArea.stripIntegral_eq_of_extrema: Classical.choice, Quot.sound, propext
+MAIS.O45GainGraph.antipodalRecovery_decide: Classical.choice, Quot.sound, propext
+MAIS.O45GainGraph.dictionaryGainGraph_correct: Classical.choice, Quot.sound, propext
+MAIS.O45GainGraph.holds_assembleGainGraph: Classical.choice, Quot.sound, propext
+MAIS.O45StripArithmetic.eval_integrateTerms: Classical.choice, Quot.sound, propext
+MAIS.O45StripArithmetic.eval_stripMonomial: Classical.choice, Quot.sound, propext
+MAIS.O45SymbolicCuts.sortInterior_correct: Classical.choice, Quot.sound, propext
+
 O45 fixed-width recovery decision replay, 2026-12-11 (Asia/Shanghai)
 Verified proof, manuscript and replay source: 99e59b69563f0ffb3ad12f28e2d7b3b9961db0ba
 Verified Formal subtree: 9f2ab26ee25faea655a78d55b5229d8708140a7a
