@@ -1,0 +1,15 @@
+17 7*F4*U/8 - F7 -3*DD*F4 - F**2*LL*U + F*G*LL + 5*F*LL*U/4 - G*LL + 3*KK11 - 3*LL*U/8 - 3*PP*U/4
+18 2*F*F4 - 3*F4 - F6 3*A - F**3*LL + 3*F**2*LL - 3*F*LL - 3*F*PP + 24*F*SS + 19*KK*U**2/64 + LL + 6*PP - 64*SS
+15 -3*F*F4*U/4 + F*F7 + F4*G + F4*U/4 + F6*U/4 - 2*F7 - F9 3*A*U/2 - 2*DD*F*F4 + 6*DD*F4 - 2*DD*F6 + 3*F**3*LL*U/8 - F**2*G*LL - F**2*LL*U/8 + 2*F*G*LL - F*LL*U - 5*F*PP*U/8 + 43*F*SS*U/3 - G*LL - G*PP - 8*G*SS/3 - 15*KK*U**3/256 + 3*KK11 + 3*LL*U/4 + 9*PP*U/4 - 32*SS*U + 3*VV
+23 7*F*U/12 - 2*G/3 30*DD*F - 80*DD - 7*F*F4*U*WW/12 + 2*F4*G*WW/3 - 7*F4*U*WW/4 + 3*F6*U*WW/4 + 2*F7*WW - F9*WW
+19 0 -5*F**3*LL*U/6 + 2*F**2*G*LL/3 + 13*F**2*LL*U/3 + F*F11*WW - 4*F*F8*U*WW/3 - 8*F*G*LL/3 + 2*F*KK11 - 35*F*LL*U/4 + 2*F*PP*U/3 + 5*F10*U*WW/8 - F11*WW + 2*F8*G*WW/3 + 3*F8*U*WW/4 + 4*G*LL - 4*G*PP/3 + KK*U**3/128 - 6*KK11 + 9*LL*U/2 + 3*PP*U/2 + 2*VV
+exact unforced fast t 2x2 pivot 6*B
+unforced L11 and L5 identically vanish after full fast t Hensel
+fast t actual feedback-based Hensel Jacobian -57600*B**2*U
+fast t homogeneous degree 1 [-2*(3*PP - 32*SS)/3, PP*U/4, 3*RR, RR*U/8, 0, (7*F*U - 8*G)/960, 0]
+fast t exact normalized L11 homogeneous layer 1 0
+fast t homogeneous degree 2 [(225*F*PP*U - 1912*F*SS*U + 128*G*SS)/(225*U), -(15*PP - 352*SS)*(7*F*U - 8*G)/7200, -F*RR - 12*PP**2 + 64*PP*SS, RR*(7*F*U - 8*G)/320, -(15*PP + 128*SS)*(7*F*U - 8*G)/480, F*(7*F*U - 8*G)/2560, 16*SS*(7*F*U - 8*G)/(75*U)]
+fast t exact normalized L11 homogeneous layer 2 -16*B*SS*(7*F*U - 8*G)/15
+fast t homogeneous degree 3 [2*SS*(1379*F**2*U**2 - 1352*F*G*U - 256*G**2 - 90000*PP*U**2*WW + 240000*SS*U**2*WW)/(3375*U**2), -(7*F*U - 8*G)*(75*F*PP*U + 3808*F*SS*U - 5632*G*SS)/(96000*U), (675*B*F*PP**2*U + 1104*B*F*PP*SS*U - 28672*B*F*SS**2*U - 5376*B*G*PP*SS + 32768*B*G*SS**2 + 4800*RR**2*SS*U)/(150*B*U), (7*F*U - 8*G)*(135*F*RR - 1440*PP**2 + 84480*PP*SS - 278528*SS**2)/115200, -(7*F*U - 8*G)*(15*F*PP*U + 544*F*SS*U - 1024*G*SS)/(57600*U), (45*F**2 - 4096*SS*WW)*(7*F*U - 8*G)/307200, 2*SS*(7*F*U - 8*G)*(163*F*U - 32*G)/(1125*U**2)]
+fast t exact normalized L11 homogeneous layer 3 0
+FAST_T_SCOPED_FROZEN_CONE_CERTIFIED
