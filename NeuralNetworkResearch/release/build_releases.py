@@ -47,18 +47,19 @@ VERIFIED_LEAN = {
     ),
 }
 LINK = re.compile(r"(?<=\]\()([^\s)]+)(?=\))")
-DISCLOSURE = (
-    "OpenAI Codex model agents assisted with derivation, proof and source checks, exact "
-    "arithmetic, Lean formalization, drafting, and revision. The intended deposit "
-    "creator's mathematical contribution and authorship remain to be confirmed. "
-    "Human verification, external peer review, and priority remain unestablished."
+AUTHOR = "Minrui Xu"
+ORCID = "https://orcid.org/0009-0004-9123-7093"
+AI_ASSISTANCE = (
+    "OpenAI Codex agents developed and checked the mathematical arguments, drafted "
+    "the manuscript, and wrote and ran the verification code. "
+    "The named author is responsible for the manuscript."
 )
 COMMON = [
     "AUDIT-REFEREE.md", "Formal/lake-manifest.json", "Formal/lakefile.toml", "Formal/lean-toolchain",
 ]
 PAPERS = {
     "clipped-projections": {
-        "commit": "c4f0c020f4929f4126fd69e16c2dbf97fcec6b5c",
+        "commit": "39e63183002f2785f005470cc74b92be34d5e07b",
         "title": "Clipped projections in bottleneck ReLU reconstruction",
         "keywords": ["ReLU autoencoders", "superposition", "neuron-feature alignment",
                      "column sparsity", "dictionary recovery", "MAIS-O48", "MAIS-O49"],
@@ -90,7 +91,7 @@ PAPERS = {
         "requires_sympy": True,
     },
     "group-decay": {
-        "commit": "d799d2a156361938931e62f880c85d903c8e5ec2",
+        "commit": "39e63183002f2785f005470cc74b92be34d5e07b",
         "title": "Weight decay and selection of accurate ReLU circuits on finite multiplication tables",
         "keywords": ["ReLU networks", "finite group multiplication", "weight decay",
                      "Clarke gradient flow", "spectral selection", "coset circuits",
@@ -195,6 +196,8 @@ def package_readme(slug, paper):
     scope = f"{scope}\n\n" if scope else ""
     return f"""# {paper['title']}
 
+{AUTHOR} · [ORCID 0009-0004-9123-7093]({ORCID}) · Research draft, 10 December 2026
+
 [Manuscript PDF]({base}/{slug}.pdf) · [LaTeX source]({base}/{slug}.tex) · [中文阅读指南]({base}/{paper['guide']})
 
 {paper['abstract']}
@@ -240,7 +243,9 @@ The archive has a paper-specific Lake target. Cross-document links to
 repository files outside this archive are mapped to the pinned Git tree.
 The provenance manifest lists these adaptations and the generated files.
 
-{DISCLOSURE}
+## AI assistance
+
+{AI_ASSISTANCE}
 """.encode()
 
 
@@ -432,16 +437,16 @@ def build(slug, tracked, lean, lean_path, tectonic):
         if not destination.is_file() or destination.read_bytes() != data:
             destination.write_bytes(data)
     metadata = {
-        "status": "local deposit draft for author verification",
+        "status": "local research draft",
         "reserved_doi": {"identifier": paper["reserved_doi"], "status": "reserved for draft only"},
         "resource_type": "publication-preprint",
         "title": paper["title"], "language": "eng", "version": "1.0-rc1",
-        "intended_creators": [{"name": "Minrui Xu", "orcid": "https://orcid.org/0009-0004-9123-7093"}],
+        "intended_creators": [{"name": AUTHOR, "orcid": ORCID}],
         "keywords": paper["keywords"], "abstract": paper["abstract"],
         "license": {"id": "CC-BY-4.0", "url": LICENSE_URL, "status": "proposed deposit license"},
         "related_records": related_records(paper),
         "research_commit": paper["commit"],
-        "ai_and_human_contribution_disclosure": DISCLOSURE,
+        "ai_and_human_contribution_disclosure": AI_ASSISTANCE,
         "attachments": {name: {"sha256": digest(data), "md5": md5(data), "bytes": len(data)}
                         for name, data in attachments.items()},
     }
