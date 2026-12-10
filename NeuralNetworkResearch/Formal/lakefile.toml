@@ -1,6 +1,6 @@
 name = "MAISFormal"
 version = "0.1.0"
-defaultTargets = ["MAISClipping", "MAISDecay", "MAISCoherence", "MAISAlignment", "MAISTiltedPair", "MAISAlignmentFrontier", "MAISDecayObjective"]
+defaultTargets = ["MAISClipping", "MAISDecay", "MAISCoherence", "MAISAlignment", "MAISTiltedPair", "MAISAlignmentFrontier", "MAISDecayObjective", "MAISCosetSelection"]
 
 [[lean_lib]]
 name = "MAISClipping"
@@ -22,6 +22,9 @@ name = "MAISAlignmentFrontier"
 
 [[lean_lib]]
 name = "MAISDecayObjective"
+
+[[lean_lib]]
+name = "MAISCosetSelection"
 
 [[require]]
 name = "mathlib"

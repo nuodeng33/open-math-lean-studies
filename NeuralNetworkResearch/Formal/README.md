@@ -42,3 +42,5 @@ frame estimates and pair integral in a third module.
 [O48 part (1)](ALIGNMENT-FRONTIER.md) proves the exact baseline and zero positive-width impurity threshold on the full sparse-uniform product law, using the [two-coordinate tilted projector](TILTED-PAIR.md).
 
 [The finite-group cross-entropy objective](DECAY-OBJECTIVE.md) checks the static threshold, unique zero optimum at and above criticality, and attained nonzero minima at positive subcritical decay.
+
+[The accurate coset circuits](COSET-SELECTION.md) verify exact ReLU scores and margins on all S5 multiplication inputs at the common decay, with all 128 gates used. The selection and attraction proofs are given in the manuscript.
