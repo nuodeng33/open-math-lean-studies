@@ -1,0 +1,36 @@
+C3 weight5 exact 6*h*a - 2*h*A - 2*a*U - 2*u + F
+t degrees: [(23, 0), (19, 1), (18, 1), (17, 1), (15, 1)]
+low support sizes [(6, 18), (9, 34), (5, 18), (11, 48), (7, 61), (3, 68), ('prefix', 6)] high [(23, 16), (19, 28), (18, 16), (17, 16), (15, 66)]
+245: the bounded early-even original low rows force r U=8 J0 and the universal odd baseline, including both rank losses.
+259: p-unit d9 lift, even rank locus, and cubic mixed-pivot square class checked.
+260: pure i gives the original intrinsic quadratic 3r^2+6r-7.
+260: q pole, h pinned, remaining low rank is three whenever l is nonzero.
+260: t pole, two high pins, remaining low rank is two whenever a is nonzero.
+260: tied pole, three high pins, original low rows uniquely recover J0.
+261: H18 plus three high residuals forbid any nonzero odd difference at q=0.
+261: low rows recover J0 on both non-pure-i charts, including a=0.
+262: corrected high determinant and intrinsic quadratic exceptions verified.
+262: both resonant q values have rigid profile even at t=0.
+262: the remaining t=0 kernel directions are ruled out after saturation by q.
+385 exact original high baseline coefficients at the strict low-e weights
+385 exact original low prefix and baseline sources via independent monic quotient
+405 exact critical high source adds mixed and frozen parts
+405 exact leading untilted R9 baseline vanishes
+405 critical sources and defects share legitimate homogeneous scaling
+505 R5, R9 earliest odd -6*b*k*r + h*r**3 -6*b*h*r - 3*k*r**2
+505 last strict q mixed low R11 -6*k*l*r
+505 MF25_PZERO_R_UNIT_BOTH_EARLY_UNEQUAL_POLES_CLOSED
+506 strict 2sigma<e: exact leading H18 and H17 exclude tied/t-dominant
+506 collision 2sigma=e: exact 40h^3 contradiction for q-pole tie
+506 strict 2sigma>e: tied q poles force a=l=0, and strict q ridge H19 slope 2v
+506 MF25_BOTH_EARLY_GEOMETRIC_POLE_COEFFICIENTS_VERIFIED
+507 R6 pure odd square 6*b*h**2*r - 3*b*k**2 + 9*h*k*r**2 W=0 33*b*k**2
+508 high leading [-64*q**3 + 40*q**2 - 72*q - 6*t, -64*a*q**3 - 72*a*q - 2*i*q - 20*l*q**2 + 3*l*t + 60*q**2 - 12*q + 3*t - 12, -80*a*q + 12*a - 6*l + 2*v + 4, 12*a*q - 6*l*q + 12*l + 2*q*v - 36*q + 12, 192*a*q**3 - 160*a*q**2 + 576*a*q - 6*a*t + 8*i*q + 80*l*q**2 - 48*l*q + 3*l*t - 240*q**2 + 240*q + 3*t*v - 2*t - 48]
+508 low leading [-1728*a - 432*i - 864*l - 1584, 2448*a + 72*i - 72*l - 24*v + 248, 864*a - 96*i + 1152*l - 432*v - 864, -19008*a + 336*i + 864*l - 576*v - 720]
+508 exact bounded equality basis [1]
+509 strict mixed bounded high [-384*b*q**3 + 36*b*q - 20*q**2 + 3*t, -64*a*q**3 + 6*a*q - 2*i*q - 20*l*q**2 + 3*l*t, -480*a*b*q - 6*a - 36*b*l + 2*v, -6*a*q - 36*b*l*q - 6*l + 2*q*v, 1152*a*b*q**3 - 288*a*b*q + 80*a*q**2 + 3*a*t + 48*b*i*q + 480*b*l*q**2 + 18*b*l*t + 24*l*q + 3*t*v]
+509 strict mixed low [a - 6*b*l - 3*i, 102*a*b - 36*b**2*l - 36*b*i + 2*b*v - 6*l, 144*a*b**2 + 9*a - 24*b**2*i + 48*b*l - 6*i - 3*v, 66*a*b + 36*b**2*l + 14*b*i - 4*b*v]
+510 saturating a basis len 1 details [1]
+510 saturating l basis len 1 details [1]
+510 saturating i basis len 1 details [1]
+511 MF25_DOUBLE_EARLY_PZERO_RUNIT_ALL_RATES_CLOSED
