@@ -64,7 +64,11 @@ By [attainment](ATTAINMENT-AND-PLANAR-JUMPS.md#1-a-common-compact-search-domain)
 
 ## 4. Extension to every width with one excess feature
 
-Fix $n\ge2$ and $m=n+1$. In a model with a nonzero collinear pair, condition on all other inputs and on both pair inputs being sampled continuously. The other inputs change only the two bias offsets for the pair. Thus the two-input lower bound in §2 applies without change, and the total loss is at least $q^2(1/12-1/10000)$.
+Fix $n\ge2$ and $m=n+1$. For every $0<S<1$, the minimum restricted to models of coherence one is $F_2(S)$. The same conditioning argument as in §1 lower-bounds the two paired rows by $F_2(S)$, since the $m-2$ other features only shift their biases. Embedding a one-axis minimizer with $n-1$ orthogonal singleton columns attains the bound.
+
+Moreover, every equality case in this restricted minimum has exactly that orthogonal decomposition. Each row outside the pair must have zero risk, since the two paired rows already cost at least $F_2(S)$. Its own singleton support, which has positive probability, forces squared length one and zero bias. On a support with that row and any one other feature active, exact reconstruction then forces the corresponding Gram entry to vanish. All $n-1$ other columns are consequently unit and mutually orthogonal, and the two paired columns lie in their one-dimensional orthogonal complement and attain $F_2(S)$ there.
+
+In a model with a nonzero collinear pair, condition on all other inputs and on both pair inputs being sampled continuously. The other inputs change only the two bias offsets for the pair. Thus the two-input lower bound in §2 applies without change, and the total loss is at least $q^2(1/12-1/10000)$.
 
 Conversely put the three-feature affine equilateral witness from §3 on two hidden axes and place each of the other $n-2$ features on a separate orthogonal axis with unit slope and zero bias. Those singleton rows reconstruct exactly. The total witness risk is precisely $L_\triangle(q)$, which is below both the collinear bound and $v$ for $0<S\le1/3000$. Every optimizer therefore has all $n+1$ columns nonzero and no pair collinear. Attainment and Welch give
 $$
