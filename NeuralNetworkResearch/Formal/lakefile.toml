@@ -193,10 +193,11 @@ roots = ["MAISO51FiniteValues", "MAISO51CandidateElimination"]
 
 [[lean_lib]]
 name = "MAISO45ClippedArea"
+roots = ["MAISO45ClippedArea", "MAISO45StripArithmetic", "MAISO45SymbolicCuts", "MAISO45ClipBranch"]
 
 [[lean_lib]]
 name = "MAISO45AreaKernel"
-roots = ["MAISO45AreaKernel", "MAISO45RecoveryDecision"]
+roots = ["MAISO45AreaKernel", "MAISO45RecoveryDecision", "MAISO45GainGraph"]
 
 [[require]]
 name = "mathlib"

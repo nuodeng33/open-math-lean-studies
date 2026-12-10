@@ -1,4 +1,4 @@
-import MAISO45ClippedArea
+import MAISO45ClipBranch
 
 /-!
 # O45: finite clipped integration for the sector kernels
@@ -373,6 +373,229 @@ theorem optimalDictionary_eq_sum_evaluatedKernels
     MAIS.O45CyclicCover.finite_unit_dictionary_cyclic_cover D hunit hinj hd
   exact ⟨next, populationGain_eq_sum_evaluatedKernels hτ D hunit next hdist hadj hcover⟩
 
+
+section Symbolic
+
+open MAIS.PolynomialBranches MAIS.O45StripArithmetic MAIS.O45ClipBranch
+
+abbrev SymbolicPlane (κ : Type*) := Expr κ × Expr κ
+
+def specializePlane {κ : Type*} (env : κ → ℝ) (p : SymbolicPlane κ) : Plane :=
+  (p.1.eval env, p.2.eval env)
+
+private def symbolicDot {κ : Type*} (u v : SymbolicPlane κ) : Expr κ := u.1*v.1 + u.2*v.2
+private def symbolicCross {κ : Type*} (u v : SymbolicPlane κ) : Expr κ := u.1*v.2 - u.2*v.1
+
+@[simp] private theorem eval_symbolicDot {κ : Type*} (env : κ → ℝ) (u v : SymbolicPlane κ) :
+    (symbolicDot u v).eval env = dot (specializePlane env u) (specializePlane env v) := by
+  simp [symbolicDot, specializePlane, dot]
+
+@[simp] private theorem eval_symbolicCross {κ : Type*} (env : κ → ℝ) (u v : SymbolicPlane κ) :
+    (symbolicCross u v).eval env = cross (specializePlane env u) (specializePlane env v) := by
+  simp [symbolicCross, specializePlane, cross]
+
+private def symbolicSectorGuard {κ ι : Type*} (D : ι → SymbolicPlane κ) (next : ι → ι)
+    (σ η : Expr κ) (j : ι) (side : Bool) : Guard κ :=
+  if side then ⟨-(D j).2*σ,(D j).1*η,0,false⟩
+  else ⟨(D (next j)).2*σ,-(D (next j)).1*η,0,false⟩
+
+private theorem real_symbolicSectorGuard {κ ι : Type*} (env : κ → ℝ) (D : ι → SymbolicPlane κ)
+    (next : ι → ι) (σ η : Expr κ) (i : ι) (side : Bool) :
+    (symbolicSectorGuard D next σ η i side).real env =
+      signedSectorGuard (specializePlane env ∘ D) next (σ.eval env) (η.eval env) i side := by
+  cases side <;> simp [symbolicSectorGuard, Guard.real, signedSectorGuard, specializePlane]
+
+private def symbolicMargin {κ : Type*} (u : SymbolicPlane κ) (τ σ η : Expr κ) : Guard κ :=
+  ⟨u.1*σ,u.2*η,-τ,false⟩
+
+private def symbolicDifference {κ : Type*} (ρ : Expr κ) (g k : Guard κ) : Guard κ :=
+  ⟨ρ*g.a-k.a,ρ*g.b-k.b,ρ*g.c-k.c,false⟩
+
+private def symbolicOpposite {κ : Type*} (g : Guard κ) : Guard κ := ⟨-g.a,-g.b,-g.c,false⟩
+
+private def symbolicPairGuard {κ : Type*} (τ σ η : Expr κ) (u v : SymbolicPlane κ) (j : Fin 6) : Guard κ :=
+  let P := symbolicMargin u τ σ η
+  let R := symbolicMargin v τ σ η
+  let ρ := symbolicDot u v
+  match j.val with
+  | 0 => symbolicOpposite P
+  | 1 => symbolicOpposite R
+  | 2 => P
+  | 3 => symbolicDifference ρ P R
+  | 4 => R
+  | _ => symbolicDifference ρ R P
+
+private theorem real_symbolicPairGuard {κ : Type*} (env : κ → ℝ) (τ σ η : Expr κ)
+    (u v : SymbolicPlane κ) (j : Fin 6) :
+    (symbolicPairGuard τ σ η u v j).real env =
+      pairGuard (τ.eval env) (σ.eval env) (η.eval env) (specializePlane env u) (specializePlane env v) j := by
+  fin_cases j <;> simp [symbolicPairGuard, symbolicMargin, symbolicDifference, symbolicOpposite,
+    Guard.real, pairGuard, marginGuard, differenceGuard, oppositeMargin, specializePlane]
+
+private def symbolicQuadrantGuards {κ ι : Type*} (D : ι → SymbolicPlane κ) (next : ι → ι)
+    (σ η τ : Expr κ) (i : ι) : (ι × Bool) ⊕ Fin 6 → Guard κ :=
+  Sum.elim (fun q => symbolicSectorGuard D next σ η q.1 q.2)
+    (symbolicPairGuard τ σ η (D i) (D (next i)))
+
+private theorem real_symbolicQuadrantGuards {κ ι : Type*} (env : κ → ℝ) (D : ι → SymbolicPlane κ)
+    (next : ι → ι) (σ η τ : Expr κ) (i : ι) :
+    (fun j => (symbolicQuadrantGuards D next σ η τ i j).real env) =
+      quadrantGuards (specializePlane env ∘ D) next (σ.eval env) (η.eval env) (τ.eval env) i := by
+  funext j
+  cases j <;> simp [symbolicQuadrantGuards, quadrantGuards, real_symbolicSectorGuard, real_symbolicPairGuard]
+
+private def marginTerms {κ : Type*} (u : SymbolicPlane κ) (τ σ η : Expr κ) : List (Term κ) :=
+  Terms.sub (Terms.mul (Terms.constant (u.1*σ)) Terms.first ++
+    Terms.mul (Terms.constant (u.2*η)) Terms.second) (Terms.constant τ)
+
+@[simp] private theorem polynomial_marginTerms {κ : Type*} (env : κ → ℝ)
+    (u : SymbolicPlane κ) (τ σ η : Expr κ) :
+    polynomial (marginTerms u τ σ η) env =
+      marginPolynomial (specializePlane env u) (τ.eval env) (σ.eval env) (η.eval env) := by
+  simp [marginTerms, marginPolynomial, specializePlane, constant, first, second]
+
+private def gainTerms {κ : Type*} (ρ : Expr κ) (P R : List (Term κ)) (j : Fin 4) : List (Term κ) :=
+  match j.val with
+  | 0 => []
+  | 1 => Terms.square P
+  | 2 => Terms.square R
+  | _ => Terms.mul (Terms.constant (1 / (1 - ρ*ρ)))
+    (Terms.sub (Terms.square P) (Terms.mul (Terms.mul (Terms.constant ((1+1)*ρ)) P) R) ++ Terms.square R)
+
+private theorem polynomial_gainTerms {κ : Type*} (env : κ → ℝ) (ρ : Expr κ)
+    (P R : List (Term κ)) (j : Fin 4) :
+    polynomial (gainTerms ρ P R j) env = gainPolynomial (ρ.eval env) (polynomial P env) (polynomial R env) j := by
+  fin_cases j
+  · simp [gainTerms, gainPolynomial, polynomial]
+  all_goals simp [gainTerms, gainPolynomial, constant, pow_two, one_add_one_eq_two]
+
+private def densityTerms {κ : Type*} (s : Expr κ) : List (Term κ) :=
+  let q := 1-s
+  let one := Terms.constant 1
+  Terms.mul (Terms.mul (Terms.constant q) (Terms.sub one (Terms.mul (Terms.constant q) Terms.first)))
+    (Terms.mul (Terms.constant q) (Terms.sub one (Terms.mul (Terms.constant q) Terms.second)))
+
+@[simp] private theorem polynomial_densityTerms {κ : Type*} (env : κ → ℝ) (s : Expr κ) :
+    polynomial (densityTerms s) env = densityPolynomial (s.eval env) := by
+  simp [densityTerms, densityPolynomial, constant, first, second]
+
+private def axisTerms {κ : Type*} (s : Expr κ) (horizontal : Bool) : List (Term κ) :=
+  let q := 1-s
+  Terms.mul (Terms.constant (s*s)) (Terms.mul (Terms.constant q) (Terms.sub (Terms.constant 1)
+    (Terms.mul (Terms.constant q) (if horizontal then Terms.first else Terms.second))))
+
+@[simp] private theorem polynomial_axisTerms {κ : Type*} (env : κ → ℝ) (s : Expr κ) (horizontal : Bool) :
+    polynomial (axisTerms s horizontal) env = axisWeight (s.eval env) horizontal := by
+  cases horizontal <;> simp [axisTerms, axisWeight, constant, first, second, pow_two]
+
+private def shortSectors {κ ι : Type*} [Fintype ι] (D : ι → SymbolicPlane κ) (next : ι → ι) :
+    SignTree κ (ι → Bool) :=
+  SignTree.sequenceFinite fun i => (symbolicCross (D i) (D (next i))).signTree.bind
+    fun s => .leaf (decide (s ≠ -1))
+
+private theorem run_shortSectors {κ ι : Type*} [Fintype ι] (env : κ → ℝ)
+    (D : ι → SymbolicPlane κ) (next : ι → ι) (i : ι) :
+    ((shortSectors D next).run env) i = true ↔
+      0 ≤ cross (specializePlane env (D i)) (specializePlane env (D (next i))) := by
+  simp [shortSectors, sign_eq_neg_one_iff]
+
+private def inMaskSector {ι : Type*} (short : ι → Bool) (mask : (ι × Bool) ⊕ Fin 6 → Bool) (i : ι) : Prop :=
+  if short i then mask (.inl (i,true)) = true ∧ mask (.inl (i,false)) = true
+  else mask (.inl (i,true)) = true ∨ mask (.inl (i,false)) = true
+
+private def weightedTerms {κ ι : Type*} [LinearOrder ι] (weight : List (Term κ)) (τ σ η : Expr κ)
+    (D : ι → SymbolicPlane κ) (next : ι → ι) (short : ι → Bool) (i : ι)
+    (mask : (ι × Bool) ⊕ Fin 6 → Bool) : List (Term κ) := by
+  classical
+  exact if inMaskSector short mask i ∧ ∀ j < i, ¬inMaskSector short mask j then
+    Terms.mul weight (gainTerms (symbolicDot (D i) (D (next i))) (marginTerms (D i) τ σ η)
+      (marginTerms (D (next i)) τ σ η) (branchOfMask (fun j => mask (.inr j)))) else []
+
+private theorem polynomial_weightedTerms {κ ι : Type*} [Fintype ι] [LinearOrder ι] (env : κ → ℝ)
+    (weight : List (Term κ)) (τ σ η : Expr κ) (D : ι → SymbolicPlane κ) (next : ι → ι) (i : ι)
+    (mask : (ι × Bool) ⊕ Fin 6 → Bool) :
+    polynomial (weightedTerms weight τ σ η D next ((shortSectors D next).run env) i mask) env =
+      weightedPolynomials (polynomial weight env) (τ.eval env) (σ.eval env) (η.eval env)
+        (specializePlane env ∘ D) next i mask := by
+  classical
+  have h (j) : inMaskSector ((shortSectors D next).run env) mask j ↔
+      hasSector (specializePlane env ∘ D) next mask j := by
+    simp only [inMaskSector, hasSector, Function.comp_apply, run_shortSectors]
+  simp only [weightedTerms, weightedPolynomials, h]
+  split_ifs
+  · rw [Terms.polynomial_mul, polynomial_gainTerms]
+    simp
+  · rfl
+
+private def weightedTree {κ ι : Type*} [Fintype ι] [LinearOrder ι]
+    (weight : List (Term κ)) (τ σ η : Expr κ)
+    (D : ι → SymbolicPlane κ) (next : ι → ι) (i : ι) : SignTree κ (Expr κ) :=
+  (shortSectors D next).bind fun short =>
+    maskedSquareTree (symbolicQuadrantGuards D next σ η τ i)
+      (weightedTerms weight τ σ η D next short i)
+
+private theorem weightedTree_correct {κ ι : Type*} [Fintype ι] [LinearOrder ι]
+    (env : κ → ℝ) (weight : List (Term κ)) (τ σ η : Expr κ)
+    (D : ι → SymbolicPlane κ) (next : ι → ι) (i : ι) :
+    ((weightedTree weight τ σ η D next i).run env).eval env =
+      maskedSquareIntegral
+        (quadrantGuards (specializePlane env ∘ D) next (σ.eval env) (η.eval env) (τ.eval env) i)
+        (weightedPolynomials (polynomial weight env) (τ.eval env) (σ.eval env) (η.eval env)
+          (specializePlane env ∘ D) next i) := by
+  simp only [weightedTree, SignTree.run_bind, maskedSquareTree_correct, real_symbolicQuadrantGuards]
+  congr 1
+  funext mask
+  exact polynomial_weightedTerms env weight τ σ η D next i mask
+
+private def quadrantTree {κ ι : Type*} [Fintype ι] [LinearOrder ι]
+    (s τ σ η : Expr κ) (D : ι → SymbolicPlane κ) (next : ι → ι) (i : ι) : SignTree κ (Expr κ) :=
+  weightedTree (densityTerms s) τ σ η D next i
+
+private theorem quadrantTree_correct {κ ι : Type*} [Fintype ι] [LinearOrder ι]
+    (env : κ → ℝ) (s τ σ η : Expr κ) (D : ι → SymbolicPlane κ) (next : ι → ι) (i : ι) :
+    ((quadrantTree s τ σ η D next i).run env).eval env =
+      quadrantIntegral (s.eval env) (τ.eval env) (σ.eval env) (η.eval env) (specializePlane env ∘ D) next i := by
+  simp [quadrantTree, quadrantIntegral, weightedTree_correct]
+
+private def axisTree {κ ι : Type*} [Fintype ι] [LinearOrder ι]
+    (s τ direction : Expr κ) (horizontal : Bool) (D : ι → SymbolicPlane κ) (next : ι → ι) (i : ι) :
+    SignTree κ (Expr κ) :=
+  let σ := if horizontal then direction else 0
+  let η := if horizontal then 0 else direction
+  weightedTree (axisTerms s horizontal) τ σ η D next i
+
+private theorem axisTree_correct {κ ι : Type*} [Fintype ι] [LinearOrder ι]
+    (env : κ → ℝ) (s τ direction : Expr κ) (horizontal : Bool) (D : ι → SymbolicPlane κ)
+    (next : ι → ι) (i : ι) :
+    ((axisTree s τ direction horizontal D next i).run env).eval env =
+      axisIntegral (s.eval env) (τ.eval env) (direction.eval env) horizontal (specializePlane env ∘ D) next i := by
+  cases horizontal <;> simp [axisTree, axisIntegral, weightedTree_correct]
+
+private def addTrees {κ : Type*} (a b : SignTree κ (Expr κ)) : SignTree κ (Expr κ) :=
+  a.bind fun x => b.bind fun y => .leaf (x+y)
+
+@[simp] private theorem eval_addTrees {κ : Type*} (env : κ → ℝ) (a b : SignTree κ (Expr κ)) :
+    ((addTrees a b).run env).eval env = (a.run env).eval env + (b.run env).eval env := by
+  simp [addTrees]
+
+/-- Rational arithmetic and polynomial sign tests for the four axial and
+four area contributions of one sector. -/
+def evaluatedKernelTree {κ ι : Type*} [Fintype ι] [LinearOrder ι]
+    (s τ : Expr κ) (D : ι → SymbolicPlane κ) (next : ι → ι) (i : ι) : SignTree κ (Expr κ) :=
+  let axis direction horizontal := axisTree s τ direction horizontal D next i
+  let area σ η := quadrantTree s τ σ η D next i
+  addTrees (addTrees (addTrees (axis 1 true) (axis (-1) true)) (addTrees (axis 1 false) (axis (-1) false)))
+    (addTrees (addTrees (area 1 1) (area 1 (-1))) (addTrees (area (-1) 1) (area (-1) (-1))))
+
+theorem evaluatedKernelTree_correct {κ ι : Type*} [Fintype ι] [LinearOrder ι]
+    (env : κ → ℝ) (s τ : Expr κ) (D : ι → SymbolicPlane κ) (next : ι → ι) (i : ι) :
+    ((evaluatedKernelTree s τ D next i).run env).eval env =
+      evaluatedKernel (s.eval env) (τ.eval env) (specializePlane env ∘ D) next i := by
+  simp [evaluatedKernelTree, evaluatedKernel, axisTree_correct, quadrantTree_correct]
+
+
+end Symbolic
+
 end
 
 #print axioms MAIS.O45AreaKernel.areaContribution_eq_quadrantIntegrals
@@ -381,3 +604,5 @@ end
 #print axioms MAIS.O45AreaKernel.optimalDictionary_eq_sum_evaluatedKernels
 
 end MAIS.O45AreaKernel
+
+#print axioms MAIS.O45AreaKernel.evaluatedKernelTree_correct

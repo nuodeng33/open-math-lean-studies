@@ -131,17 +131,17 @@ private theorem integrable_slices (guards : Finset Constraint) (p : PlanePolynom
   simp only [intervalIntegral.integral_of_le zero_le_one]
   exact hi.integral_prod_left
 
-private abbrev Line := ℝ × ℝ
+abbrev Line := ℝ × ℝ
 
-private def lineValue (L : Line) (x : ℝ) : ℝ := L.1*x+L.2
+def lineValue (L : Line) (x : ℝ) : ℝ := L.1*x+L.2
 
-private def linePolynomial (L : Line) : Polynomial ℝ :=
+def linePolynomial (L : Line) : Polynomial ℝ :=
   Polynomial.C L.1 * Polynomial.X + Polynomial.C L.2
 
 private theorem eval_linePolynomial (L : Line) (x : ℝ) :
     (linePolynomial L).eval x = lineValue L x := by simp [linePolynomial, lineValue]
 
-private def Constraint.bound (g : Constraint) : Line := (-g.a/g.b,-g.c/g.b)
+def Constraint.bound (g : Constraint) : Line := (-g.a/g.b,-g.c/g.b)
 
 private theorem Constraint.factor (g : Constraint) (hb : g.b ≠ 0) (x y : ℝ) :
     g.a*x+g.b*y+g.c = g.b*(y-lineValue g.bound x) := by
@@ -150,11 +150,11 @@ private theorem Constraint.factor (g : Constraint) (hb : g.b ≠ 0) (x y : ℝ) 
   field_simp
   ring
 
-private def lowerLines (guards : Finset Constraint) : Finset Line := by
+def lowerLines (guards : Finset Constraint) : Finset Line := by
   classical
   exact insert (0,0) ((guards.filter (fun g => 0 < g.b)).image Constraint.bound)
 
-private def upperLines (guards : Finset Constraint) : Finset Line := by
+def upperLines (guards : Finset Constraint) : Finset Line := by
   classical
   exact insert (0,1) ((guards.filter (fun g => g.b < 0)).image Constraint.bound)
 
@@ -191,6 +191,41 @@ def criticalCuts (guards : Finset Constraint) : Finset ℝ := by
   let vertical := (guards.filter (fun g => g.b = 0 ∧ g.a ≠ 0)).image (fun g => -g.c/g.a)
   let pairs := (allLines guards ×ˢ allLines guards).filter (fun q => q.1.1 ≠ q.2.1)
   exact vertical ∪ pairs.image (fun q => -(q.2.2-q.1.2)/(q.2.1-q.1.1))
+
+/-- Enumerate possible abscissae using just arithmetic. The list can
+contain extra cuts, and includes zero from total division by zero. The
+vertical-slice proof permits any interior refinement of the true cuts. -/
+def candidateAbscissae {R : Type*} [Zero R] [One R] [Neg R] [Sub R] [Div R]
+    (coefficients : List (R × R × R)) : List R :=
+  let lines : List (R × R) := (0,0) :: (0,1) ::
+    coefficients.map (fun g => (-g.1 / g.2.1, -g.2.2 / g.2.1))
+  coefficients.map (fun g => -g.2.2 / g.1) ++
+    lines.flatMap (fun F => lines.map (fun G => -(G.2 - F.2) / (G.1 - F.1)))
+
+theorem criticalCuts_mem_candidateAbscissae (guards : Finset Constraint)
+    (coefficients : List (ℝ × ℝ × ℝ))
+    (hc : ∀ g ∈ guards, (g.a,g.b,g.c) ∈ coefficients) {t : ℝ}
+    (ht : t ∈ criticalCuts guards) : t ∈ candidateAbscissae coefficients := by
+  classical
+  let lines : List Line := (0,0) :: (0,1) ::
+    coefficients.map (fun g => (-g.1 / g.2.1, -g.2.2 / g.2.1))
+  have hl (L : Line) (hL : L ∈ allLines guards) : L ∈ lines := by
+    simp only [allLines, lowerLines, upperLines, Finset.mem_union, Finset.mem_insert,
+      Finset.mem_image, Finset.mem_filter] at hL
+    rcases hL with (rfl | ⟨g,hg,rfl⟩) | (rfl | ⟨g,hg,rfl⟩)
+    · exact List.mem_cons_self
+    · exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_map.mpr ⟨_, hc g hg.1, rfl⟩))
+    · exact List.mem_cons_of_mem _ List.mem_cons_self
+    · exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_map.mpr ⟨_, hc g hg.1, rfl⟩))
+  unfold criticalCuts at ht
+  rcases Finset.mem_union.mp ht with h | h
+  · obtain ⟨g, hg, rfl⟩ := Finset.mem_image.mp h
+    apply List.mem_append_left
+    exact List.mem_map.mpr ⟨_, hc g (Finset.mem_filter.mp hg).1, rfl⟩
+  · obtain ⟨⟨F,G⟩, hg, rfl⟩ := Finset.mem_image.mp h
+    have hh := Finset.mem_product.mp (Finset.mem_filter.mp hg).1
+    apply List.mem_append_right
+    exact List.mem_flatMap.mpr ⟨F, hl F hh.1, List.mem_map.mpr ⟨G, hl G hh.2, rfl⟩⟩
 
 private theorem card_allLines_le (guards : Finset Constraint) :
     (allLines guards).card ≤ guards.card + 2 := by
@@ -249,7 +284,7 @@ private theorem comparison_constant {guards : Finset Constraint} {l r x m : ℝ}
     ring
   rwa [he x, he m, sub_nonneg, sub_nonneg] at hh
 
-private def verticalOK (guards : Finset Constraint) (x : ℝ) : Prop :=
+def verticalOK (guards : Finset Constraint) (x : ℝ) : Prop :=
   ∀ g ∈ guards, g.b = 0 → g.accepts (g.a*x+g.c)
 
 private theorem verticalOK_constant {guards : Finset Constraint} {l r x m : ℝ}
@@ -413,15 +448,60 @@ private theorem inner_eq_slice {guards : Finset Constraint} (p : PlanePolynomial
     rw [integral_congr_ae hEq]
     simp
 
-/-- One strip of the clipping calculation. The midpoint fixes the active
-lower and upper lines and the vertical guards throughout the open strip. -/
-def stripIntegral (guards : Finset Constraint) (p : PlanePolynomial) (l r : ℝ) : ℝ := by
+/-- Evaluate a strip with the supplied lower and upper lines. Validity is
+tested at the midpoint, where the choices of line are made. -/
+def stripFromExtrema (guards : Finset Constraint) (p : PlanePolynomial) (l r : ℝ) (L U : Line) : ℝ := by
   classical
   let m := (l+r)/2
-  let L := lowerAt guards m
-  let U := upperAt guards m
   exact if verticalOK guards m ∧ lineValue L m ≤ lineValue U m then
     polynomialIntegral (slicePolynomial p (linePolynomial L) (linePolynomial U)) l r else 0
+
+/-- One strip of the clipping calculation. The midpoint fixes the active
+lower and upper lines and the vertical guards throughout the open strip. -/
+def stripIntegral (guards : Finset Constraint) (p : PlanePolynomial) (l r : ℝ) : ℝ :=
+  let m := (l+r)/2
+  stripFromExtrema guards p l r (lowerAt guards m) (upperAt guards m)
+
+private theorem lines_eq_of_midpoint_agreement {guards : Finset Constraint} {l r m : ℝ}
+    (hm : m ∈ Ioo l r) (hcuts : ∀ t ∈ criticalCuts guards, t ∉ Ioo l r)
+    {F G : Line} (hF : F ∈ allLines guards) (hG : G ∈ allLines guards)
+    (he : lineValue F m = lineValue G m) : F = G := by
+  let x := (l+m)/2
+  have hx : x ∈ Ioo l r := ⟨by dsimp [x]; linarith [hm.1], by dsimp [x]; linarith [hm.1, hm.2]⟩
+  have hxm : x < m := by dsimp [x]; linarith [hm.1]
+  have hex := le_antisymm ((comparison_constant hx hm hcuts hF hG).mpr he.le)
+    ((comparison_constant hx hm hcuts hG hF).mpr he.ge)
+  have hmul : (F.1-G.1)*(m-x) = 0 := by
+    dsimp only [lineValue] at he hex
+    linear_combination he - hex
+  have hfirst : F.1 = G.1 :=
+    sub_eq_zero.mp ((mul_eq_zero.mp hmul).resolve_right (sub_ne_zero.mpr hxm.ne'))
+  apply Prod.ext hfirst
+  dsimp only [lineValue] at he
+  rw [hfirst] at he
+  exact add_left_cancel he
+
+/-- A strip can be evaluated using any active lower and upper line at
+the midpoint. Ties there give the same affine line throughout the strip. -/
+theorem stripIntegral_eq_of_extrema (guards : Finset Constraint) (p : PlanePolynomial)
+    {l r : ℝ} (hlr : l < r) (hcuts : ∀ t ∈ criticalCuts guards, t ∉ Ioo l r)
+    {L U : Line} (hL : L ∈ lowerLines guards) (hU : U ∈ upperLines guards)
+    (hmax : ∀ F ∈ lowerLines guards, lineValue F ((l+r)/2) ≤ lineValue L ((l+r)/2))
+    (hmin : ∀ F ∈ upperLines guards, lineValue U ((l+r)/2) ≤ lineValue F ((l+r)/2)) :
+    stripIntegral guards p l r = stripFromExtrema guards p l r L U := by
+  classical
+  let m := (l+r)/2
+  have hm : m ∈ Ioo l r := ⟨by dsimp [m]; linarith, by dsimp [m]; linarith⟩
+  obtain ⟨hlo, hlo'⟩ := lowerAt_spec guards m
+  obtain ⟨hup, hup'⟩ := upperAt_spec guards m
+  have hl : lowerAt guards m = L :=
+    lines_eq_of_midpoint_agreement hm hcuts (Finset.mem_union_left _ hlo)
+      (Finset.mem_union_left _ hL) (le_antisymm (hmax _ hlo) (hlo' _ hL))
+  have hu : upperAt guards m = U :=
+    lines_eq_of_midpoint_agreement hm hcuts (Finset.mem_union_right _ hup)
+      (Finset.mem_union_right _ hU) (le_antisymm (hup' _ hU) (hmin _ hup))
+  change stripFromExtrema guards p l r (lowerAt guards m) (upperAt guards m) = _
+  rw [hl, hu]
 
 /-- No x-cut lies in the open strip. Its clipped integral is computed by
 two successive polynomial antiderivatives, with no continuity assumption
@@ -458,7 +538,7 @@ theorem stripIntegral_eq (guards : Finset Constraint) (p : PlanePolynomial)
     if ok then polynomialIntegral (slicePolynomial p (linePolynomial L) (linePolynomial U)) l r else 0
   by_cases h : ok <;> simp [f, h, integral_polynomial_eq]
 
-private def sumStrips (guards : Finset Constraint) (p : PlanePolynomial) (l r : ℝ) :
+def sumStrips (guards : Finset Constraint) (p : PlanePolynomial) (l r : ℝ) :
     List ℝ → ℝ
   | [] => stripIntegral guards p l r
   | a :: more => stripIntegral guards p l a + sumStrips guards p a r more
@@ -471,7 +551,7 @@ private theorem integrable_slices_subinterval (guards : Finset Constraint) (p : 
   have h := (intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one).mp (integrable_slices guards p)
   exact h.mono_set (Ioc_subset_Ioc ha hb)
 
-private theorem sumStrips_eq (guards : Finset Constraint) (p : PlanePolynomial) {l r : ℝ}
+theorem sumStrips_eq (guards : Finset Constraint) (p : PlanePolynomial) {l r : ℝ}
     (hl : 0 ≤ l) (hr : r ≤ 1) (hlr : l < r) (xs : List ℝ)
     (hs : xs.Pairwise (· < ·))
     (hin : ∀ x ∈ xs, x ∈ Ioo l r)
@@ -539,7 +619,7 @@ def guardMask {ι : Type*} (guards : ι → Constraint) (x y : ℝ) : ι → Boo
   classical
   exact fun i => decide ((guards i).holds x y)
 
-private def orientedGuards {ι : Type*} [Fintype ι] (guards : ι → Constraint)
+def orientedGuards {ι : Type*} [Fintype ι] (guards : ι → Constraint)
     (mask : ι → Bool) : Finset Constraint := by
   classical
   exact Finset.univ.image (fun i => if mask i then guards i else (guards i).complement)
@@ -615,6 +695,8 @@ end
 
 #print axioms MAIS.O45ClippedArea.integral_polynomial_slice_eq
 #print axioms MAIS.O45ClippedArea.card_criticalCuts_le
+#print axioms MAIS.O45ClippedArea.criticalCuts_mem_candidateAbscissae
+#print axioms MAIS.O45ClippedArea.stripIntegral_eq_of_extrema
 #print axioms MAIS.O45ClippedArea.squareIntegral_eq
 #print axioms MAIS.O45ClippedArea.maskedSquareIntegral_eq
 
