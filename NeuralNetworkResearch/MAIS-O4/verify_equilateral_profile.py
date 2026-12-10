@@ -9,9 +9,10 @@ import sympy as sp
 from exact_support_loss import conditional_output
 
 
-def chamber_moments(b, q, midpoint):
+def chamber_moments(b, q, midpoint, *, off=None, anchor=None):
     """H=E[(D+b)_+^2] and C=E[X(D+b)_+] on one bias chamber."""
-    entries = (sp.Integer(1), -sp.Rational(1,2), -sp.Rational(1,2))
+    entries = (sp.Integer(1), *(off or (-sp.Rational(1,2), -sp.Rational(1,2))))
+    vertex_point = {b:midpoint, **(anchor or {})}
     H = C = sp.Integer(0)
     for support in product((0,1), repeat=3):
         coeffs = tuple(g for g, present in zip(entries,support) if present)
@@ -21,7 +22,7 @@ def chamber_moments(b, q, midpoint):
         square = own_derivative = sp.Integer(0)
         for mask in product((0,1), repeat=size):
             vertex = b+sum(g*z for g,z in zip(coeffs,mask))
-            if vertex.subs(b,midpoint) > 0:
+            if vertex.subs(vertex_point) > 0:
                 sign = (-1)**(size-sum(mask))
                 square += sign*vertex**degree
                 if support[0] and mask[0]:

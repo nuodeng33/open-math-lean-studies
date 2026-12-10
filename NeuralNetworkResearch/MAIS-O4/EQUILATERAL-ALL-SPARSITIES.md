@@ -14,7 +14,7 @@ There is a unique maximizing offset $\beta_*(S)\in(0,1)$ for $C_q^2/H_q$. It equ
 $$
 11S^5-1363S^4-882S^3-12294S^2-1929S+1097=0.
 $$
-For $S>S_*$ the offset is below $1/2$, and for $S<S_*$ it is above $1/2$. The minimizing bias in the original parametrization is $a\beta_*(S)$. This evaluates the optimum within the symmetric equilateral family for all sparsities and gives a feasible upper bound on $P_{3,2,S}(c)$ for every $c\ge1/2$. The [high-sparsity theorem](EXACT-FIRST-CAP.md), [dense plateau](DENSE-FIRST-CAP.md), and [half-sparsity plateau](MIDDLE-FIRST-CAP.md) identify this family with the global cap optimizer in their respective regimes. The [centered sign comparison](SIGN-COMPARISON.md) favors the all-negative orbit in a neighborhood of the symmetric triangle at every sparsity.
+For $S>S_*$ the offset is below $1/2$, and for $S<S_*$ it is above $1/2$. The minimizing bias in the original parametrization is $a\beta_*(S)$. This evaluates the optimum within the symmetric equilateral family for all sparsities and gives a feasible upper bound on $P_{3,2,S}(c)$ for every $c\ge1/2$. The [high-sparsity theorem](EXACT-FIRST-CAP.md), [dense plateau](DENSE-FIRST-CAP.md), and [intermediate sparsity plateaus](MIDDLE-FIRST-CAP.md) identify this family with the global cap optimizer in their respective regimes. The [full local Hessian check](EQUILATERAL-LOCAL-STABILITY.md) proves strict local minimality at every sparsity, and the [centered sign comparison](SIGN-COMPARISON.md) favors the all-negative orbit in a neighborhood of the symmetric triangle.
 
 ## Profile and exterior offsets
 
