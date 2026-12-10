@@ -50,6 +50,8 @@ The first term is the loss on singleton supports. The second uses $\mathbb E[\ma
 
 For $n=1$ this also gives the exact critical cap. Every $c<1$ permits at most one nonzero column, so $P_{m,1,S}(c)=(m-1)v$. At $c=1$ a single opposite pair and $m-2$ dropped features attain at most $(m-1)v-qS^4/6$. The saving is positive for every $0<S<1$, hence $c^*(m,1,S)=1$ for every $m>1$.
 
+The [width-one theorem in Lean](../Formal/MAISO4FirstCap.lean) uses the same centered pair and a clipping event with $X_0=0$ and $X_1\ge1-S/2$. It proves that a cap in $[0,1]$ attains the unrestricted frontier exactly at $1$.
+
 Define the guaranteed saving per pair by
 $$
 \gamma(S)=\max\left\{\frac{q S^4}{6},\quad

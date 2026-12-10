@@ -15,7 +15,9 @@ case \((3,5,1)\) has \(U_\ell=E_\ell\oplus I\), while the case
 six preactivation offsets in orbit \(\ell\) are nonzero. The
 two-dimensional intersection \(I=E_k\) can still be compatible with
 these statements, because the triple's fundamental output lies in
-\(I\) as well. The local-learning-coefficient comparison remains open.
+\(I\) as well. The split-pair subcase of the five-unit line branch has
+\(\lambda\ge103/2\), as proved below. The other three-unit branches
+are outside this lower bound.
 
 ## The three-unit orbit
 
@@ -364,6 +366,332 @@ and the 15 in the constant neuron's channel, the quotient Jacobian
 has rank at least 82.
 
 The quotient rank does not count the directions supported in \(I\).
-A uniform lower bound past \(205/4\) still requires controlling
-the remaining Jacobian contributions, or a substitute transverse
-sublevel bound.
+The following proof counts those directions and treats the points of rank 102.
+
+## Learning-coefficient bound for the split-pair line branch
+
+Consider the \((3,5,1)\) line case with five-unit mixed span of
+dimension three and nonzero projected columns in the split-pair
+configuration above. In this branch \(\lambda\ge103/2>205/4\).
+The zero-projection-column configuration and the other three-unit
+branches are outside this bound.
+
+### Coordinates and exactness
+
+Call the three-unit orbit \(A\) and the five-unit orbit \(B\).
+In the Jacobian calculations, scale each actual input perturbation
+by \(1/2\) to absorb the derivative factor of the square.
+On each orbit use the common right rotation making the mixed
+rank-one matrices symmetric. This preserves the symmetric
+trace-free target plane. Let \(e\) be the third \(A\) readout,
+so \(I=\mathbb R e\). Normalize the homogeneous pair and third
+forms to
+\[
+ P=x_1+r y_1,\qquad Q=x_2-r y_2,\qquad
+ h+d,\qquad h=h_L+h_R,\quad h_L=n\cdot x,\quad h_R=t n\cdot y ,
+\]
+where \(n=(c,s)\) is a unit vector, \(cs\ne0\), and \(rt\ne0\).
+The pair readouts coincide modulo \(I\). Relative to their average,
+their \(e\)-coefficients are \(-t/(2r)\) and \(t/(2r)\), by the
+mixed trace equation.
+
+Write the \(B\) forms as \(z+a,z+b,w,m,n_0\), with \(a,b\) nonzero
+and distinct. Normalize the two receiving forms by their left lengths,
+so in their left and right reflected coordinates
+\(z=X_1+\sigma Y_1,\ w=X_2-\sigma Y_2\). The nonreceiving pair
+is normalized in the same way, with left axes at angle \(\vartheta\)
+to the receiving axes and right-to-left signed ratios \(\rho,-\rho\).
+Both \(\sigma\) and \(\rho\) are nonzero. Write \(Q_0,Q_\vartheta\)
+for the trace-free quadratic codes of the two first axes. They are
+independent because the \(B\) mixed span has dimension three.
+
+Use target-plane vectors \(S,T\) for the two projected pair directions.
+The full \(B\) readouts can be written
+\[
+ c_1S+i_1e,\quad c_2S+i_2e,\quad S-i e,\quad
+ T+j e,\quad T-j e,\qquad
+ c_1+c_2=1,\quad ac_1+bc_2=0,\quad i=i_1+i_2 .
+\]
+For the \(e\)-coefficients, the mixed trace-free equations force opposite
+weights inside each pair after merging the split slot, because the
+two pair directions are independent. The mixed trace equation is
+\(\sigma i+\rho j=0\). Put \(\eta=ai_1+bi_2\). The nonzero doubled
+pure output of \(A\) forces \(\eta\ne0\) by fundamental cancellation
+in \(B\). In particular the duplicate readouts are independent in
+\(S+I\), since their offset-weighted sum is \(\eta e\) and their
+sum projects to \(S\).
+
+Let \(f=f_L+f_R\) be the \(A\)-fundamental function from the
+homogeneous \(B\) mixed-null combination with \(i=1,\ j=-\sigma/\rho\).
+Its left and right codes are \(Q_0-(\sigma/\rho)Q_\vartheta\) and
+\(\sigma^2 Q_0-\sigma\rho Q_\vartheta\). Their constant terms vanish
+by equal lengths and opposite weights within each pair. Exactness
+gives \(2dh+if=0\). In particular \(d=i=j=0\) if \(f\) is not
+proportional to \(h\).
+
+### Off-diagonal rank and the projected cross-null rank
+
+On either input side of \(A\), the span of output-column and harmonic
+simple tensors has dimension three. Its intersection with \(I\)
+tensored with the input plane is the single line from the third
+unit. On either side of \(B\), the projected simple tensors span
+four dimensions, since the two vectors in each projected pair
+are independent. The only relation is between the split slots,
+whose full readouts give a nonzero \(I\)-tensor with the fixed
+\(z\) side direction. The unprojected span on each side therefore
+has dimension five. For each off-diagonal mixed block the two
+groups give dimensions six and ten after tensoring with the other
+input plane. Their intersection is the one-dimensional tensor on
+\(I\) with the two fixed side directions just identified. The total
+off-diagonal projection thus has rank \(30\).
+
+Count the remaining directions in the parameter kernel of that
+projection. The preceding scalar-channel calculations give 13 in
+\(E_A/I\), 14 in the nonreceiving \(B\) channel, and 15 in the
+constant channel. The first two counts omit the eight off-diagonal
+directions from each calculation. For the last count the constant
+unit gives nine additive functions and output derivatives give six
+ranks detected in the two diagonal mixed blocks. All the directions
+used here have zero full off-diagonal projection.
+
+For the receiving channel put \(L_B=\{z=w=0\}\) in the formal \(B\)
+harmonic coordinates. Its within-orbit input variations supply all
+affine functions and the quadratics vanishing on \(L_B\). In the
+13-dimensional same-orbit sector the remaining quotient consists
+of two trace-free quadratic restrictions. The radial identities
+restrict to the same radial line on \(L_B\). Output derivatives
+already give \(F=f|_{L_B}\) in the quotient. In the receiving axes,
+the right code restricts to its conjugate divided by \(\sigma^2\),
+because the zero plane is the graph of a scaled reflection.
+The separate left and right restrictions of \(f\) have codes
+\[
+ 1-(\sigma/\rho)e^{2\mathrm i\vartheta},\qquad
+ 1-(\rho/\sigma)e^{-2\mathrm i\vartheta}.
+\]
+The second divided by the first is
+\(-(\rho/\sigma)e^{-2\mathrm i\vartheta}\), which is nonreal.
+Thus the two restrictions are independent and \(F\ne0\).
+
+Take the opposite-input split-slot difference on the left in
+direction \(h_L\), or on the right in direction \(h_R\).
+The full off-diagonal residue is on \(I\), with the opposite side
+fixed by \(z\). An opposite-side input change of the third \(A\)
+unit cancels it, without altering the projected receiving channel.
+This supplies the projections \(h_L,h_R\) in the full cross-null
+kernel. With \(F\), they give both trace-free restrictions unless
+all three restrictions lie on the line \(F\). Such a loss of one
+rank cannot occur when \(f\) is proportional to \(h\), by the
+independence of the separate restrictions of \(f\). Adding three
+output directions detected by the \(A\) diagonal mixed block gives
+16 receiving-channel ranks without loss and 15 with loss.
+Consequently the full cross-null kernel has at least 58 projected
+ranks modulo \(I\) without loss and 57 otherwise.
+
+### Directions supported on \(I\) in the cross-null kernel
+
+Let \(D\) be the scalar span of the nine squares, of dimension nine
+by square independence. Output derivatives give its copy on \(I\).
+The intersection of \(D\) with the scalar \(A\) sector (the constant,
+\(A\) fundamentals, \(A\) doubles and \(A\) diagonal mixed products)
+is
+\[
+ D_A=\operatorname{span}\{1,z,f,P^2,Q^2,(h+d)^2\}.
+\]
+Indeed, the difference of the split squares and the available
+constant recover \(z\), and either split square then recovers \(z^2\).
+The four homogeneous \(B\) squares have mixed rank three and their
+mixed-null combination is \(f\). There are no additional directions
+with zero \(B\) mixed projection.
+
+The third \(A\) input derivatives give \(h+d\) times arbitrary
+affine forms in the \(A\) coordinates. The first \(A\) pair gives
+\(PQ\) on \(I\) by the input variations \(Q,-P\), whose quotient
+cancels and whose \(e\)-coefficients differ. To count these directions
+modulo \(D_A\), restrict quadratic parts to \(h=0\). In coordinates
+\(X=x_\perp,\ Y=y_\perp,\ y=y_\parallel\) on this hyperplane,
+\(x_\parallel=-t y\). The two radial forms restrict to
+\(U=X^2+t^2y^2,\ V=Y^2+y^2\). The homogeneous representative of
+\(z\) restricts, modulo \(P^2,Q^2,U,V\), to a nonzero multiple of
+\(M=-t y^2-XY\). Indeed, the \(e\)-weighted homogeneous quadratic
+of \(A\) is \(-t(P^2-Q^2)/(2r)+h^2\), with mixed part
+\(t(x_\parallel y_\parallel-XY)\). Removing the mixed part leaves
+the doubled terms canceled by the nonzero multiple \(2\eta z\),
+up to the radial terms.
+
+The six restricted forms \(P^2,Q^2,M,U,V,PQ\) are independent.
+Set \(u=X+rY,\ v=X-rY,\ A_0=(r-t)c,\ B_0=-(r+t)s\), so that
+\(P=A_0y-su,\ Q=B_0y+cv\) on \(h=0\). The linear test with
+values
+\[
+ \mathcal L(y^2)=1,\quad\mathcal L(X^2)=-t^2,\quad
+ \mathcal L(Y^2)=-1,\quad\mathcal L(XY)=-t,\quad
+ \mathcal L(yX)=\mathcal L(yY)=0
+\]
+kills \(M,U,V\), which are independent. If \(A_0B_0\ne0\),
+\(P^2,Q^2\) have independent \(yu,yv\) coefficients. Subtracting
+\(B_0P^2/(2A_0)+A_0Q^2/(2B_0)\) from \(PQ\) removes them and
+leaves test value \((A_0^2+B_0^2)^2/(2A_0B_0)\ne0\).
+If \(A_0=0\), the \(yv\) coefficient of \(Q^2\) and the \(yu\)
+coefficient of \(PQ\) are nonzero, and \(\mathcal L(P^2)=-B_0^2\).
+If \(B_0=0\), use the \(yu\) coefficient of \(P^2\), the \(yv\)
+coefficient of \(PQ\), and \(\mathcal L(Q^2)=-A_0^2\).
+The two scalars cannot both vanish.
+
+In the formal degree-two \(A\) polynomials the kernel of evaluation
+is generated by the two radial squared-length identities minus
+their constants. Independence of the six restrictions thus forces
+any homogeneous product \(h\) times a linear form that lies in
+the quadratic part of \(D_A\) to be a multiple of \(h^2\).
+It follows that the affine inputs whose product with \(h+d\)
+lies in \(D_A\) are generated by \(h+d\), and also by \(1\)
+if \(f\) is proportional to \(h\). The third unit adds three
+ranks if \(f\) is proportional to \(h\) and four otherwise.
+The same restriction calculation gives one additional rank
+for \(PQ\). In this span together with \(D_A\), the pure \(A\)
+fundamental functions are precisely \(\operatorname{span}\{h,f\}\).
+Indeed, cancellation of the quadratic parts first eliminates
+\(PQ\) and all square terms other than the \(h^2\) term, leaving
+linear residues along \(h,f\). Both are available, since the
+third unit gives \(h+d\) and the constant is available.
+
+At least one split slot has different \(I\)-to-\(S\) readout
+ratio from the partner \(w\), because the duplicate readouts are
+independent. Scale the variations \(w,-(z+a)\) in that slot and
+partner by their projected readouts, or use \(b\) in place of \(a\).
+They cancel in the receiving quotient and yield an \(I\) multiple
+of \((z+a)w\) or \((z+b)w\). Its nonzero \(B\) mixed-skew
+coordinate is independent of the earlier directions. The resulting
+supported count is 14 if \(f\) is proportional to \(h\) and
+15 otherwise. Its intersection with pure \(A\) fundamentals
+remains exactly \(\operatorname{span}\{h,f\}\).
+
+The rank counts are successive. Choose 30 directions independent
+in the off-diagonal projection, then 58 or 57 cross-null
+directions independent modulo \(I\), then 14 or 15 cross-null
+directions supported on \(I\). This proves rank at least \(102\).
+When \(f\) is not proportional to \(h\) and there is no projected
+loss, the rank is at least \(103\). At rank \(102\), the counted
+directions span the full Jacobian image. In particular a pure
+\(A\)-fundamental function along \(I\) belongs to that image
+exactly when its scalar function lies in \(\operatorname{span}\{h,f\}\).
+
+### The normal quadratic argument at rank 102
+
+Let \(F_{\rm res}\) be the residual vector on the grid and
+\(J=DF_{\rm res}\). Suppose an analytic exact curve through a
+rank-\(102\) point has tangent \(v\), and a smooth family of
+parameter variations along the curve has \(J\)-image
+\(\gamma(s)G_s\), with \(\gamma(0)=0,\ \gamma'(0)\ne0\), and
+\(G_0\) outside the image at the point. Its value \(u\) at the
+point is right-null. Choose a linear residual test \(L\) annihilating
+the image with \(L(G_0)\ne0\). Differentiation gives
+\(L D^2F_{\rm res}[v,u]\ne0\), since the derivative of the
+variation contributes a term killed by \(LJ=0\). Along the exact
+curve, \(v\) is right-null and \(L D^2F_{\rm res}[v,v]=0\).
+The Hessian restriction on these two directions is indefinite
+and nondegenerate.
+
+Use 102 independent residual components as local coordinates.
+In the remaining coordinates, the Morse lemma with parameters
+makes the scalar residual test an indefinite two-variable
+quadratic plus a function of the other coordinates. A strip
+of width \(O(\sqrt{\varepsilon})\) for the quadratic has area
+\(O(\sqrt{\varepsilon}\log(1/\varepsilon))\) on a bounded
+neighborhood, uniformly in its additive shift. This follows in
+product coordinates by integrating the interval lengths in one
+variable. The 102 regular residual coordinates contribute
+\(O(\varepsilon^{51})\), so \(\lambda\ge103/2\). At rank at
+least 103, the regular coordinates alone give this bound.
+
+### Closing the case \(f\) proportional to \(h\)
+
+In the nonreceiving pair's reflected axes write
+\(m=X'_1+\rho Y'_1,\ n_0=X'_2-\rho Y'_2\).
+Use the input variations \(X'_1-\rho Y'_1,\ X'_2+\rho Y'_2\).
+Their projected \(T\) component is the constant \(1-\rho^2\)
+on the grid, removed by an output derivative of the constant
+unit. The residual direction is \(j e\,G\), where
+\[
+ G=(X'_1)^2-(X'_2)^2-\rho^2\big((Y'_1)^2-(Y'_2)^2\big).
+\]
+This is pure \(A\)-fundamental, and its left code \(Q_\vartheta\)
+is independent of the left code \(Q_0-(\sigma/\rho)Q_\vartheta\)
+of \(f\). It lies outside \(\operatorname{span}\{h,f\}\).
+If \(j\ne0\) it supplies rank 103.
+
+If \(j=0\), vary \(i\) and \(j=-(\sigma/\rho)i\) along the
+mixed-null weights, holding the harmonic parts and offsets \(a,b\)
+fixed. Choose \(i_1,i_2\) to keep \(i_1+i_2=i\) and
+\(ai_1+bi_2=\eta\). Choose the third \(A\) offset by \(2dh=-if\),
+and compensate the constant term with the constant unit.
+This is an analytic exact family, because the mixed, doubled
+and fundamental coefficients satisfy the same cancellation
+equations at every point. The previous variation has Jacobian
+image \(j eG\) along the curve with \(j'\ne0\). At rank 102
+the normal quadratic argument applies.
+
+### Closing the projected-loss case with \(f\) not proportional to \(h\)
+
+Now \(d=i=j=0\). The restrictions of \(h_L,h_R\) are nonzero
+and along \(F\) in the trace-free quotient by the loss assumption.
+Neither restriction of \(f_L,f_R\) is along \(F\), because they
+are independent and sum to \(F\). In particular
+\(h_L\notin\operatorname{span}\{h,f\}\). Comparing right
+components in \(h_L=\alpha h+\beta f\) would otherwise
+force \(\alpha=\beta=0\).
+
+The split \(I\)-to-\(S\) ratios are \(M_0a,M_0b\), where
+\(M_0=-\eta/(ab)\ne0\). Write \(g_1,g_2\) for input variations
+scaled by their projected readouts, and put
+\(H=g_1+g_2,\ K=ag_1+bg_2\). Their projected \(S\) output is
+\(zH+K\), and their \(I\) component is
+\[
+ M_0(z+a+b)K+\eta H.
+\]
+Take \(H=0,\ K=h_L\) and cancel the off-diagonal mixed
+projection by the third \(A\) input variation \(-M_0 z_R\),
+where \(z=z_L+z_R\) is split by input side. The projected
+receiving component is now \(h_L\), and the actual \(I\) component
+is \(M_0(z_Lh_L-z_Rh_R+(a+b)h_L)\).
+
+Cancel the receiving projection by subtracting a multiple of
+\(f\) and using an available constant and within-orbit \(B\)
+input variations. More precisely, after subtracting the \(f\)
+term the homogeneous restriction to \(L_B\) is radial.
+Subtract a radial squared-length form, constant on the grid,
+so the restriction vanishes. The resulting form is
+\(zH+wK'\) for homogeneous linear \(B\) forms \(H,K'\).
+Realize \(zH\) by taking \(K=0\) in the duplicate variations,
+and realize \(wK'\) through the partner, whose \(I\)-coefficient
+is zero. The only \(I\) leakage from the correction is a
+homogeneous \(B\) fundamental from \(\eta H\). This belongs
+to the homogeneous \(A\) quadratic sector after evaluation.
+
+At \(d=0\) the counted \(I\) directions contain that entire
+quadratic sector including the constant. Indeed
+\(1,z,P^2,Q^2,h^2\), the three further homogeneous products
+of \(h\) with \(A\) harmonics, and \(PQ\) have rank nine by
+the restriction calculation, and the evaluated sector has
+dimension nine. We can therefore remove every term in this
+sector and divide by \(M_0\), leaving a variation with image
+\[
+ e\big(P_*+(a+b)h_L\big),\qquad
+ P_*=\text{the pure \(A\)-fundamental part of }z_Lh_L-z_Rh_R .
+\]
+If the residue lies outside \(\operatorname{span}\{h,f\}\),
+it gives rank 103.
+
+Otherwise vary \(a+b\) keeping \(a-b,\eta\) and all harmonics
+fixed. Keep \(c_1=-b/(a-b),\ c_2=a/(a-b)\) and
+\(i_1=-i_2=\eta/(a-b)\). The split group's quadratic and
+fundamental coefficients remain fixed, and the constant unit
+compensates the change in DC. Along this analytic exact family
+the square span and the counted supported quadratic sector
+are fixed. The corrections can be taken smoothly by continuing
+independent columns representing these fixed spaces. Subtract
+a smooth representative of the fixed base residue in
+\(e\operatorname{span}\{h,f\}\), available from the third offset
+derivative and the square span. The resulting variation has
+image \((a+b-a(0)-b(0))e h_L\). Since \(eh_L\) is outside
+the Jacobian image at rank 102, the normal quadratic argument
+applies in this last case.

@@ -30,6 +30,7 @@ The current development project keeps imports at the level of proof modules. Lak
 | [`MAIS.O4FirstCap.frontier_eq_below_first_cap`](MAISO4FirstCap.lean) | For $m\ge n>0$ and $0\le c<1/n$, the exact tied frontier is $(m-n)v$ under the sparse-uniform product law. |
 | [`MAIS.O4FirstCap.frontier_lt_at_first_cap`](MAISO4FirstCap.lean) | For $m>n\ge2$ and $0\le S<1$, the tied frontier at $1/n$ is strictly below $(m-n)v$. |
 | [`MAIS.O4FirstCap.first_cap_le_of_eq_unrestricted`](MAISO4FirstCap.lean) | Any coherence cap attaining the unrestricted value is at least $1/n$ under those hypotheses. |
+| [`MAIS.O4FirstCap.frontier_eq_unrestricted_width_one_iff`](MAISO4FirstCap.lean) | At width one with $m>1$ and $0<S<1$, a cap in $[0,1]$ attains the unrestricted value exactly at $c=1$. |
 
 The modules passed targeted Lake builds and direct Lean checks with `--trust=0`. The theorem axiom reports list `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -44,6 +45,8 @@ The first-cap result connects the tied encoder and clipping calculation to the a
 | [`MAIS.O6QuadraticSlices.diagonalCoefficient`](MAISO6QuadraticSlices.lean) | One diagonal restriction of a two-variable quadratic has leading coefficient at least twice the absolute mixed coefficient in the convention $2dxy$. |
 | [`MAIS.O6QuadraticSlices.squareWindow_volume_le`](MAISO6QuadraticSlices.lean) | The real set $\{x:|x^2-h|\le\delta\}$ has Lebesgue volume at most $2\sqrt{2\delta}$ for every $\delta\ge0$. |
 | [`MAIS.O6QuadraticSlices.quadraticWindow_volume_le`](MAISO6QuadraticSlices.lean) | For $a\ne0$, the real set $\{x:|ax^2+bx+c|\le\delta\}$ has volume at most $2\sqrt{2\delta/|a|}$ by completing the square and translation invariance. |
+| [`MAIS.O6QuadraticSlices.outerProduct_cross_support`](MAISO6QuadraticSlices.lean) | The cross block of a symmetric outer product with diagonal left and right blocks has at most one nonzero entry. |
+| [`MAIS.O6QuadraticSlices.compression_cross_support`](MAISO6QuadraticSlices.lean) | The linearized block constraints at a singleton phase force the cross block to vanish away from the singleton. |
 
 `lake build MAISO6` and direct `lean --trust=0` checks of both modules passed. The axiom reports list `propext`, `Classical.choice` and `Quot.sound`. The remaining formalization steps for the [high-width proof](../MAIS-O6/HIGH-WIDTH-COUNTEREXAMPLE.md) are product-cube integration and the Gaussian characteristic-function estimate, the regular parameter construction in the existing O6 statement, and the deductions for the local volume exponent. The [upstream O6 problem statement](https://github.com/cslib-community/cslib-frontier/pull/8874) supplies the network and LLC definitions and the theorem for using a certified separation.
 

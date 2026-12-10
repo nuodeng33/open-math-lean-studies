@@ -78,3 +78,47 @@ $$
 both constructions cost strictly less than $v$ on their complete stored block. This proves $P(c_r)<(m-r+1)v\le P(c_r^-)$. The calculation does not assume optimality of either frame within its cap.
 
 **Relation to the previously submitted pentagon theorem.** [Issue 33](https://github.com/Math-for-AI-Safety/MAIS/issues/33) gives an AI-generated candidate classification of all unconstrained minimizers at $(5,2)$ as regular pentagons for sufficiently small, unspecified $q>0$. Combined with §1, that classification implies $c^*=\cos(\pi/5)$ in its high-sparsity interval. An [independent angular supporting bound](GLOBAL-PENTAGON-PLATEAU.md) now proves this implication and evaluates the whole plateau, with a nonexplicit sufficiently high sparsity interval. The three jump witnesses above have an explicit range and do not rely on that issue. The complete two requested frontiers, the endpoint-analytic extension, and $c^*$ for general parameters remain open here.
+
+### A larger explicit activation range for the second jump
+
+Let $\alpha$ be the smaller root of
+$$
+N(q)=942960674826681262q^2-3224161382709591795q+446609864783949300.
+$$
+For every $m\ge4$ and $0<q\le\alpha$, the frontier has a strict downward jump at $c_4=1/\sqrt2$, and $c^*\ge c_4$. In particular this holds for $0<q\le7/50$, since $\alpha\in(7/50,3/20)$ and $\alpha\simeq0.1446381662$.
+
+Use the four columns $(6/5,0)$, $(0,1)$, $(-7/10,-7/10)$, and $(17/20,-17/20)$ with respective biases $-1/2,0,0,-1/2$. Their lines are equally spaced modulo $\pi$. Write $L_4(q)$ for the loss of the four stored rows. Each row is orthogonal to one of the other columns, so its loss depends on three input coordinates and is a polynomial of degree at most three in $q$. Exact support integration gives
+$$
+v-L_4(q)=\frac{qN(q)}{2956176350568000000}.
+$$
+The [exact support verifier](exact_support_loss.py) checks the identity at the four rational activations $0,1/3,2/3,1$. It also checks $N(7/50)>0>N(3/20)$ and $N'(3/20)<0$. Since $N''>0$, $N$ decreases throughout $[0,3/20]$ and is positive before $\alpha$, with $N(\alpha)=0$.
+
+Padding the trial with $m-4$ dropped columns gives $P_{m,2,1-q}(c_4)\le (m-4)v+L_4(q)\le(m-3)v$. Below $c_4$, planar packing and monotonicity give $P_{m,2,1-q}(c)\ge(m-3)v+P_{3,2,1-q}(c_4)$. The last term is positive for every $0<q<1$. Indeed, an attained zero-loss fit would force all three squared lengths to be one and all biases to be zero by the singleton supports. The singleton leakage then forces every off-diagonal Gram entry to be nonpositive, and the pair supports force each such entry to be zero. Three unit columns with those entries cannot lie in the plane. This gives a strict gap even at $q=\alpha$.
+
+### A conditional estimation bound and a wider jump interval
+
+The same four-column trial proves a strict second jump for $0<q\le\beta$, where $\beta\simeq0.1562769474$ is the smaller root of
+$$
+224N(q)+9Dq(2-q),\qquad D=2956176350568000000.
+$$
+The extra interval comes from a lower bound on the three-column loss at $c_4$.
+
+For independent uniforms $X,Y$ on $[0,1]$, the minimum squared error in predicting $X$ from $X+rY$ is its mean conditional variance
+$$
+g(r)=
+\begin{cases}
+r^2(2-r)/24,&0\le r\le1,\\
+(2-1/r)/24,&r\ge1.
+\end{cases}
+$$
+Indeed, given $X+rY=t$, the conditional law of $X$ is uniform on $[\max(0,t-r),\min(1,t)]$. Its interval length $\ell(t)$ gives variance $\ell(t)^2/12$ and density $\ell(t)/r$ for $t$. The two ramps and the constant middle interval give the displayed integral for $r>0$, and $r=0$ reveals $X$.
+
+Consider any three nonzero columns feasible at $c_4$. For each pair with normalized absolute correlation $\rho$, condition on both inputs being active and reveal the third input. In either paired row the third input shifts the bias by a constant. Reflecting an interfering uniform input handles a negative Gram entry. The two normalized interference magnitudes $r,s$ satisfy $rs=\rho^2\le1/2$. Thus the two conditional errors sum to at least $g(r)+g(s)\ge2g(\rho)$, even allowing arbitrary predictions from each row's scalar score.
+
+To see the last inequality assume $r\ge s$ and $\rho>0$, so $s=\rho^2/r$. For $r\le1$ the derivative of $24[g(r)+g(s)]$ in $\log r$ equals $\psi(r)-\psi(s)$ with $\psi(z)=z^2(4-3z)$. The function increases to $8/9$ and then decreases to $1$ at $z=1$. Since $s\le1/\sqrt2$ and $\psi(1/\sqrt2)<1$, the derivative is nonnegative. For $r\ge1$ the derivative is $1/r-\psi(s)\ge0$ because $rs\le1/2$, $s\le1/2$ and $rs^2(4-3s)\le1$. The case $\rho=0$ follows from nonnegativity.
+
+The squared normalized correlations over the three pairs sum to at least $3/4$ by the rank-two trace bound on the normalized Gram matrix. Using $2g(\rho)=\rho^2(2-\rho)/12$ and $c_4<5/7$, the sum of pair lower bounds is strictly greater than $9/112$. Supports with exactly two active coordinates realize all three pair bounds with weight $q^2(1-q)$ per pair. On the support with all three active, conditioning on the remaining feature gives the same pair bounds, and each row is counted twice. That support contributes at least half the sum of the pair bounds, with weight $q^3$. If a column is zero, its loss alone is at least $v\ge q/12>(9/112)q^2(1-q/2)$. It follows, using attainment, that
+$$
+P_{3,2,1-q}(c_4)>\frac{9}{112}\,q^2(1-q/2).
+$$
+The sum of this lower bound and $v-L_4(q)$ has the sign of $224N(q)+9Dq(2-q)$. The polynomial is decreasing on $[0,157/1000]$ and its signs at $156/1000$ and $157/1000$ are positive and negative, respectively. These are rational comparisons. Therefore the trial beats the left limit for $0<q\le\beta$, including the root by strictness of the three-column bound.

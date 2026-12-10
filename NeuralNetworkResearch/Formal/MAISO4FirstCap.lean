@@ -261,8 +261,10 @@ theorem simplex_clipping_gain {n : ℕ} (hn : 2 ≤ n) {S : ℝ} (hS : 0 ≤ S) 
 
 end
 
-theorem clipped_simplex_loss_lt_variance {n : ℕ} (hn : 2 ≤ n) {S : ℝ}
-    (hS : 0 ≤ S) (hS' : S < 1) :
+private theorem clipped_simplex_loss_lt_variance_of_gain {n : ℕ} {S : ℝ}
+    (hS : 0 ≤ S) (hS' : S ≤ 1)
+    (hgain : 0 < ∑ i : Fin (n + 1),
+      ∫ x, clippingSaving (x i) (simplexPrediction S i x) ∂inputLaw (n + 1) S) :
     (∑ i : Fin (n + 1), ∫ x, (x i - relu (simplexPrediction S i x)) ^ 2
       ∂inputLaw (n + 1) S) < variance S := by
   have h (i : Fin (n + 1)) :
@@ -270,16 +272,101 @@ theorem clipped_simplex_loss_lt_variance {n : ℕ} (hn : 2 ≤ n) {S : ℝ}
         (∫ x, (x i - simplexPrediction S i x) ^ 2 ∂inputLaw (n + 1) S) -
         (∫ x, (x i - relu (simplexPrediction S i x)) ^ 2 ∂inputLaw (n + 1) S) := by
     unfold clippingSaving
-    apply integral_sub <;> apply input_integrable hS hS'.le <;>
+    apply integral_sub <;> apply input_integrable hS hS' <;>
       simp only [simplexPrediction, relu] <;> fun_prop
+  simp_rw [h, Finset.sum_sub_distrib, affine_simplex_loss hS hS'] at hgain
+  linarith
+
+theorem clipped_simplex_loss_lt_variance {n : ℕ} (hn : 2 ≤ n) {S : ℝ}
+    (hS : 0 ≤ S) (hS' : S < 1) :
+    (∑ i : Fin (n + 1), ∫ x, (x i - relu (simplexPrediction S i x)) ^ 2
+      ∂inputLaw (n + 1) S) < variance S := by
   have gain := simplex_clipping_gain hn hS hS'
   dsimp at gain
-  simp_rw [h, Finset.sum_sub_distrib, affine_simplex_loss hS hS'.le] at gain
-  linarith [gain.1, gain.2]
+  exact clipped_simplex_loss_lt_variance_of_gain hS hS'.le (lt_of_lt_of_le gain.1 gain.2)
 
-/-- A width-`n` tied encoder stores `n+1` features below the one-drop loss. -/
-theorem exists_capped_simplex_trial {n : ℕ} (hn : 2 ≤ n) {S : ℝ}
-    (hS : 0 ≤ S) (hS' : S < 1) :
+/-- With positive sparsity, the width-one simplex also has a strict clipping gain. -/
+theorem clipped_simplex_loss_lt_variance_width_one {S : ℝ} (hS : 0 < S) (hS' : S < 1) :
+    (∑ i : Fin 2, ∫ x, (x i - relu (simplexPrediction (n := 1) S i x)) ^ 2
+      ∂inputLaw 2 S) < variance S := by
+  apply clipped_simplex_loss_lt_variance_of_gain hS.le hS'.le
+  let B : Set (Fin 2 → ℝ) :=
+    Set.pi univ fun j => if j = 0 then {0} else Icc (1 - S / 2) 1
+  have hB : MeasurableSet B := by
+    apply MeasurableSet.pi Set.countable_univ
+    intro j _
+    split_ifs
+    · exact measurableSet_singleton _
+    · exact measurableSet_Icc
+  have hzero : coordinateLaw S ({0} : Set ℝ) = ENNReal.ofReal S := by
+    have hsub : ({0} : Set ℝ) ⊆ Icc 0 1 := singleton_subset_iff.mpr (by norm_num)
+    rw [coordinateLaw, Measure.add_apply, Measure.smul_apply, Measure.smul_apply,
+      Measure.dirac_apply_of_mem (by simp : (0 : ℝ) ∈ ({0} : Set ℝ)),
+      Measure.restrict_apply (measurableSet_singleton (0 : ℝ)), Set.inter_eq_left.mpr hsub]
+    simp
+  have hhigh : coordinateLaw S (Icc (1 - S / 2) 1) =
+      ENNReal.ofReal ((1 - S) * (S / 2)) := by
+    have hnot : (0 : ℝ) ∉ Icc (1 - S / 2) 1 := fun hh => by linarith [hh.1]
+    have hsub : Icc (1 - S / 2) 1 ⊆ Icc 0 1 := Icc_subset_Icc (by linarith) le_rfl
+    rw [coordinateLaw, Measure.add_apply, Measure.smul_apply, Measure.smul_apply,
+      Measure.dirac_apply' _ measurableSet_Icc, Set.indicator_of_notMem hnot,
+      Measure.restrict_apply measurableSet_Icc, Set.inter_eq_left.mpr hsub, Real.volume_Icc]
+    simp only [smul_eq_mul, mul_zero, zero_add]
+    rw [← ENNReal.ofReal_mul (sub_nonneg.mpr hS'.le)]
+    congr 1
+    ring
+  let mass := S * ((1 - S) * (S / 2))
+  have hmass_pos : 0 < mass := mul_pos hS (mul_pos (sub_pos.mpr hS') (by positivity))
+  have hmass : inputLaw 2 S B = ENNReal.ofReal mass := by
+    letI := coordinateLaw_finite S
+    unfold B
+    rw [inputLaw, Measure.pi_pi, Fin.prod_univ_two]
+    simp [hzero, hhigh, mass, ENNReal.ofReal_mul hS.le]
+  have hp (x : Fin 2 → ℝ) (hx : x ∈ B) :
+      simplexPrediction (n := 1) S 0 x ≤ -(S / 4) := by
+    have hsides := Set.mem_univ_pi.mp hx
+    have hx0 : x 0 = 0 := by simpa [B] using hsides 0
+    have hx1 : x 1 ∈ Icc (1 - S / 2) 1 := by simpa [B] using hsides 1
+    have hsum : (∑ j ∈ Finset.univ.erase (0 : Fin 2), x j) = x 1 := by
+      have h := Finset.sum_erase_add Finset.univ x (Finset.mem_univ (0 : Fin 2))
+      rw [Fin.sum_univ_two] at h
+      linarith
+    unfold simplexPrediction
+    rw [hsum, hx0]
+    norm_num
+    linarith [hx1.1]
+  letI := inputLaw_probability 2 hS.le hS'.le
+  have hrow : mass * (S / 4) ^ 2 ≤
+      ∫ x, clippingSaving (x 0) (simplexPrediction (n := 1) S 0 x) ∂inputLaw 2 S := by
+    have hg : Continuous (fun x : Fin 2 → ℝ =>
+        clippingSaving (x 0) (simplexPrediction (n := 1) S 0 x)) := by
+      unfold clippingSaving simplexPrediction relu
+      fun_prop
+    calc
+      _ = ∫ x, B.indicator (fun _ => (S / 4) ^ 2) x ∂inputLaw 2 S := by
+        rw [integral_indicator_const _ hB, measureReal_def, hmass,
+          ENNReal.toReal_ofReal hmass_pos.le, smul_eq_mul]
+      _ ≤ _ := by
+        apply integral_mono_ae ((integrable_const _).indicator hB)
+          (input_integrable hS.le hS'.le hg)
+        filter_upwards [inputLaw_ae_unit 2 hS.le hS'.le] with x hx
+        by_cases h : x ∈ B
+        · rw [Set.indicator_of_mem h]
+          exact clippingSaving_ge_sq_of_le_neg (hx.1 0) (by positivity) (hp x h)
+        · rw [Set.indicator_of_notMem h]
+          exact clippingSaving_nonneg (hx.1 0)
+  have hother : 0 ≤
+      ∫ x, clippingSaving (x 1) (simplexPrediction (n := 1) S 1 x) ∂inputLaw 2 S := by
+    apply integral_nonneg_of_ae
+    filter_upwards [inputLaw_ae_unit 2 hS.le hS'.le] with x hx
+    exact clippingSaving_nonneg (hx.1 1)
+  rw [Fin.sum_univ_two]
+  exact add_pos_of_pos_of_nonneg
+    (lt_of_lt_of_le (mul_pos hmass_pos (sq_pos_of_pos (by positivity))) hrow) hother
+
+private theorem exists_capped_simplex_trial_of_loss {n : ℕ} (hn : 0 < n) {S : ℝ}
+    (hl : (∑ i : Fin (n + 1), ∫ x,
+      (x i - relu (simplexPrediction S i x)) ^ 2 ∂inputLaw (n + 1) S) < variance S) :
     ∃ W : Matrix (Fin n) (Fin (n + 1)) ℝ,
       (∀ i j, i ≠ j → |(W.transpose * W) i j| ≤
         (1 / (n : ℝ)) * Real.sqrt ((W.transpose * W) i i) * Real.sqrt ((W.transpose * W) j j)) ∧
@@ -288,7 +375,7 @@ theorem exists_capped_simplex_trial {n : ℕ} (hn : 2 ≤ n) {S : ℝ}
         ∂inputLaw (n + 1) S) < variance S := by
   classical
   obtain ⟨W,hW⟩ := O4SimplexEncoder.exists_simplex_encoder n
-  have hnR : (0 : ℝ) < n := by exact_mod_cast (show 0 < n by omega)
+  have hnR : (0 : ℝ) < n := by exact_mod_cast hn
   have hD : 0 < (n : ℝ) + 1 := by positivity
   have hdiag : 0 ≤ 1 - 1 / ((n : ℝ) + 1) :=
     sub_nonneg.mpr ((div_le_iff₀ hD).mpr (by linarith))
@@ -309,7 +396,18 @@ theorem exists_capped_simplex_trial {n : ℕ} (hn : 2 ≤ n) {S : ℝ}
       rw [Finset.sum_sub_distrib, hid, ← Finset.mul_sum, ← hx, simplexPrediction]
       field_simp
       ring
-    simpa only [hpred] using clipped_simplex_loss_lt_variance hn hS hS'
+    simpa only [hpred] using hl
+
+/-- A width-`n` tied encoder stores `n+1` features below the one-drop loss. -/
+theorem exists_capped_simplex_trial {n : ℕ} (hn : 2 ≤ n) {S : ℝ}
+    (hS : 0 ≤ S) (hS' : S < 1) :
+    ∃ W : Matrix (Fin n) (Fin (n + 1)) ℝ,
+      (∀ i j, i ≠ j → |(W.transpose * W) i j| ≤
+        (1 / (n : ℝ)) * Real.sqrt ((W.transpose * W) i i) * Real.sqrt ((W.transpose * W) j j)) ∧
+      (∑ i : Fin (n + 1), ∫ x,
+        (x i - relu ((1 - S) / 2 + ∑ j, (W.transpose * W) i j * x j)) ^ 2
+        ∂inputLaw (n + 1) S) < variance S :=
+  exists_capped_simplex_trial_of_loss (by omega) (clipped_simplex_loss_lt_variance hn hS hS')
 
 theorem below_cap_loss_lower {n m : ℕ} (hn : 0 < n) {S c : ℝ}
     (hS : 0 ≤ S) (hS' : S ≤ 1) (hc : 0 ≤ c) (hsmall : c < (1 : ℝ) / n)
@@ -421,26 +519,34 @@ theorem pad_zero_column {n m : ℕ} {S c : ℝ} (hS : 0 ≤ S) (hS' : S ≤ 1) (
     simp_rw [hfirst, hrest]
     ring
 
-theorem exists_general_capped_simplex_trial {n m : ℕ} (hn : 2 ≤ n) (hm : n < m)
-    {S : ℝ} (hS : 0 ≤ S) (hS' : S < 1) :
+private theorem exists_general_capped_simplex_trial_of_base {n m : ℕ} (hm : n < m)
+    {S : ℝ} (hS : 0 ≤ S) (hS' : S ≤ 1)
+    (hbase : ∃ W : Matrix (Fin n) (Fin (n + 1)) ℝ, ∃ b : Fin (n + 1) → ℝ,
+      gramCap W (1 / (n : ℝ)) ∧ tiedRisk S W b < variance S) :
     ∃ W : Matrix (Fin n) (Fin m) ℝ, ∃ b : Fin m → ℝ,
       gramCap W (1 / (n : ℝ)) ∧ tiedRisk S W b < ((m - n : ℕ) : ℝ) * variance S := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le (show n + 1 ≤ m by omega)
   clear hm
   induction k with
   | zero =>
-      obtain ⟨W,hcap,hl⟩ := exists_capped_simplex_trial hn hS hS'
-      refine ⟨W, (fun _ => (1 - S) / 2), hcap, ?_⟩
-      simpa [tiedRisk] using hl
+      simpa using hbase
   | succ k ih =>
       obtain ⟨W,b,hcap,hl⟩ := ih
-      obtain ⟨U,a,hcapU,hU⟩ := pad_zero_column hS hS'.le (by positivity) W b hcap
+      obtain ⟨U,a,hcapU,hU⟩ := pad_zero_column hS hS' (by positivity) W b hcap
       refine ⟨U,a,hcapU,?_⟩
       have hcount : ((n + 1 + (k + 1) - n : ℕ) : ℝ) =
           ((n + 1 + k - n : ℕ) : ℝ) + 1 := by
         exact_mod_cast (show n + 1 + (k + 1) - n = (n + 1 + k - n) + 1 by omega)
       rw [hU, hcount]
       linarith
+
+theorem exists_general_capped_simplex_trial {n m : ℕ} (hn : 2 ≤ n) (hm : n < m)
+    {S : ℝ} (hS : 0 ≤ S) (hS' : S < 1) :
+    ∃ W : Matrix (Fin n) (Fin m) ℝ, ∃ b : Fin m → ℝ,
+      gramCap W (1 / (n : ℝ)) ∧ tiedRisk S W b < ((m - n : ℕ) : ℝ) * variance S := by
+  apply exists_general_capped_simplex_trial_of_base hm hS hS'.le
+  obtain ⟨W,hcap,hl⟩ := exists_capped_simplex_trial hn hS hS'
+  exact ⟨W, (fun _ => (1 - S) / 2), hcap, hl⟩
 
 theorem exists_orthogonal_baseline {n m : ℕ} (hm : n ≤ m) {S c : ℝ}
     (hS : 0 ≤ S) (hS' : S ≤ 1) (hc : 0 ≤ c) :
@@ -505,6 +611,20 @@ theorem frontier_lt_at_first_cap {m n : ℕ} (hn : 2 ≤ n) (hm : n < m)
   obtain ⟨W,b,hcap,hl⟩ := exists_general_capped_simplex_trial hn hm hS hS'
   exact lt_of_le_of_lt (csInf_le (attainableRisk_bddBelow m n S _) ⟨W,b,hcap,rfl⟩) hl
 
+/-- At the cap `1`, width one strictly improves on the loss of dropping all but one feature. -/
+theorem frontier_lt_at_first_cap_width_one {m : ℕ} (hm : 1 < m)
+    {S : ℝ} (hS : 0 < S) (hS' : S < 1) :
+    frontier m 1 S 1 < ((m - 1 : ℕ) : ℝ) * variance S := by
+  have hbase : ∃ W : Matrix (Fin 1) (Fin 2) ℝ, ∃ b : Fin 2 → ℝ,
+      gramCap W (1 / ((1 : ℕ) : ℝ)) ∧ tiedRisk S W b < variance S := by
+    obtain ⟨W,hcap,hl⟩ := exists_capped_simplex_trial_of_loss (n := 1) (by decide)
+      (clipped_simplex_loss_lt_variance_width_one hS hS')
+    exact ⟨W, (fun _ => (1 - S) / 2), hcap, hl⟩
+  obtain ⟨W,b,hcap,hl⟩ := exists_general_capped_simplex_trial_of_base hm hS.le hS'.le hbase
+  have hmem : tiedRisk S W b ∈ attainableRisk m 1 S 1 :=
+    ⟨W,b,by simpa using hcap,rfl⟩
+  exact lt_of_le_of_lt (csInf_le (attainableRisk_bddBelow m 1 S 1) hmem) hl
+
 theorem frontier_antitone {m n : ℕ} (hm : n ≤ m) {S c d : ℝ}
     (hS : 0 ≤ S) (hS' : S ≤ 1) (hc : 0 ≤ c) (hcd : c ≤ d) :
     frontier m n S d ≤ frontier m n S c := by
@@ -531,9 +651,25 @@ theorem first_cap_le_of_eq_unrestricted {m n : ℕ} (hn : 2 ≤ n) (hm : n < m)
   have hgap := lt_of_le_of_lt hmono (frontier_lt_at_first_cap hn hm hS hS')
   exact (ne_of_lt hgap) (heq.symm.trans hplateau)
 
+/-- With width one and at least two features, the unrestricted optimum is reached only at `1`. -/
+theorem frontier_eq_unrestricted_width_one_iff {m : ℕ} (hm : 1 < m) {S c : ℝ}
+    (hS : 0 < S) (hS' : S < 1) (hc : 0 ≤ c) (hc' : c ≤ 1) :
+    frontier m 1 S c = frontier m 1 S 1 ↔ c = 1 := by
+  constructor
+  · intro heq
+    apply le_antisymm hc'
+    by_contra! hlt
+    have hplateau := frontier_eq_below_first_cap (n := 1) (by decide) hm.le hS.le hS'.le hc
+      (by simpa using hlt)
+    exact (ne_of_lt (frontier_lt_at_first_cap_width_one hm hS hS'))
+      (heq.symm.trans hplateau)
+  · rintro rfl
+    rfl
+
 #print axioms simplex_clipping_gain
 #print axioms affine_simplex_loss
 #print axioms clipped_simplex_loss_lt_variance
+#print axioms clipped_simplex_loss_lt_variance_width_one
 #print axioms exists_capped_simplex_trial
 #print axioms below_cap_loss_lower
 #print axioms pad_zero_column
@@ -541,6 +677,8 @@ theorem first_cap_le_of_eq_unrestricted {m n : ℕ} (hn : 2 ≤ n) (hm : n < m)
 #print axioms exists_orthogonal_baseline
 #print axioms frontier_eq_below_first_cap
 #print axioms frontier_lt_at_first_cap
+#print axioms frontier_lt_at_first_cap_width_one
 #print axioms first_cap_le_of_eq_unrestricted
+#print axioms frontier_eq_unrestricted_width_one_iff
 
 end MAIS.O4FirstCap

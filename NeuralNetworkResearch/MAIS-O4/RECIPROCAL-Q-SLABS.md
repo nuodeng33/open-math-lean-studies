@@ -2,8 +2,8 @@
 
 For every
 $$
-q=1-S\ \in\ [6/25,29/100]\ \cup\ [49/100,19/25]\
-\cup\ [77147/100000,77151/100000]\ \cup\ [89999/100000,90001/100000],
+q=1-S\ \in\ [6/25,7/20]\ \cup\ [49/100,77151/100000]\
+\cup\ [89999/100000,90001/100000],
 $$
 the three-feature frontier at the first planar cap is exactly the optimized [symmetric equilateral value](EQUILATERAL-ALL-SPARSITIES.md):
 $$
@@ -54,6 +54,7 @@ For tied weights, $u_{ij}u_{ji}=1/4$ and $p(u_{ij})+p(u_{ji})=0$. The row inequa
 | --- | ---: |
 | $[6/25,13/50]$ | 88 |
 | $[13/50,29/100]$ | 133 |
+| $[29/100,7/20]$ | 157 |
 | $[49/100,51/100]$ | 11 |
 | $[51/100,27/50]$ | 32 |
 | $[27/50,3/5]$ | 93 |
@@ -61,6 +62,7 @@ For tied weights, $u_{ij}u_{ji}=1/4$ and $p(u_{ij})+p(u_{ji})=0$. The row inequa
 | $[3/5,17/25]$ | 199 |
 | $[17/25,37/50]$ | 128 |
 | $[37/50,19/25]$ | 98 |
+| $[19/25,77147/100000]$ | 24 |
 | $[77147/100000,77151/100000]$ | 1 |
 | $[89999/100000,90001/100000]$ | 1 |
 
@@ -71,6 +73,7 @@ Run the following from the repository root with SymPy and Node.js available. The
 ```text
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.24 0.26 --jobs 4
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.26 0.29 --jobs 2
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.29 0.35 --polynomial-local --width 1/1536 --jobs 4
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.49 0.51 --jobs 5
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.51 0.54 --polynomial-local --jobs 3
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.54 0.60 --polynomial-local --width 1/1536 --jobs 4
@@ -78,6 +81,7 @@ python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.60 
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.60 0.68 --polynomial-local --width 1/1536 --jobs 4
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.68 0.74 --local-bias-slope 4/3 --width 1/1536 --jobs 3
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.74 0.76 --polynomial-local --width 1/2048 --jobs 4
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.76 0.77147 --cross-hinge --local-bias-slope 4/3 --width 1/2048 --jobs 3
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.77147 0.77151 --cross-hinge
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.89999 0.90001 --upper-hinge
 ```

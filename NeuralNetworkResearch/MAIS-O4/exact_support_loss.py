@@ -109,6 +109,39 @@ def check_exact_losses():
             assert affine_simplex_loss(2, 3, q) == v-S*q*q*d0**4/36-q**3*d0**5/144
 
 
+def check_second_planar_jump_trial():
+    columns = ((Q(6, 5), 0), (0, 1), (-Q(7, 10), -Q(7, 10)), (Q(17, 20), -Q(17, 20)))
+    gram = tuple(tuple(x*u+y*v for u, v in columns) for x, y in columns)
+    biases = (-Q(1, 2), 0, 0, -Q(1, 2))
+    quadratic = 942960674826681262
+    linear = -3224161382709591795
+    constant = 446609864783949300
+    denominator = 2956176350568000000
+
+    def numerator(q):
+        return quadratic*q*q+linear*q+constant
+
+    assert all(row.count(0) == 1 for row in gram)
+    assert all(2*gram[i][j]**2 == gram[i][i]*gram[j][j]
+               for i in range(4) for j in range(i) if gram[i][j])
+    for q in (Q(0), Q(1, 3), Q(2, 3), Q(1)):
+        variance = q/3-q*q/4
+        gap = variance-model_loss(gram, biases, q)
+        assert gap == q*numerator(q)/denominator
+    assert numerator(Q(7, 50)) > 0 > numerator(Q(3, 20))
+    assert 2*quadratic*Q(3, 20)+linear < 0
+
+    def strengthened_numerator(q):
+        return 224*numerator(q)+9*denominator*q*(2-q)
+
+    assert Q(1, 2) < Q(5, 7)**2
+    cutoff_hi = Q(157, 1000)
+    assert strengthened_numerator(Q(156, 1000)) > 0 > strengthened_numerator(cutoff_hi)
+    assert 224*quadratic-9*denominator > 0
+    assert 224*(2*quadratic*cutoff_hi+linear)+18*denominator*(1-cutoff_hi) < 0
+
+
 if __name__ == "__main__":
     check_exact_losses()
-    print("exact support losses: pure storage, zero-bias pairs, and affine simplexes passed")
+    check_second_planar_jump_trial()
+    print("exact support losses: pure storage, zero-bias pairs, affine simplexes, and second planar jump trial passed")

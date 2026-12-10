@@ -28,6 +28,48 @@ theorem diagonalRestriction (a b d e f g s t σ : ℝ) (hσ : σ ^ 2 = 1) :
         (2 * b * s * σ + 2 * d * s + e + f * σ) * t + (b * s ^ 2 + f * s + g) := by
   linear_combination (b * t ^ 2) * hσ
 
+/-- A symmetric outer product with diagonal left and right blocks has at
+most one nonzero entry in the cross block. -/
+theorem outerProduct_cross_support {I J : Type*} (r : ℝ) (x : I → ℝ) (y : J → ℝ)
+    (a : I) (b : J) (hentry : r * x a * y b ≠ 0)
+    (hleft : ∀ i j, i ≠ j → r * x i * x j = 0)
+    (hright : ∀ i j, i ≠ j → r * y i * y j = 0) :
+    ∀ i j, i ≠ a ∨ j ≠ b → r * x i * y j = 0 := by
+  have hr : r ≠ 0 := by
+    intro h
+    simp [h] at hentry
+  have hx : x a ≠ 0 := by
+    intro h
+    simp [h] at hentry
+  have hy : y b ≠ 0 := by
+    intro h
+    simp [h] at hentry
+  intro i j hij
+  rcases hij with hi | hj
+  · have hzero := (mul_eq_zero.mp (hleft a i (Ne.symm hi))).resolve_left (mul_ne_zero hr hx)
+    simp [hzero]
+  · have hzero := (mul_eq_zero.mp (hright b j (Ne.symm hj))).resolve_left (mul_ne_zero hr hy)
+    simp [hzero]
+
+/-- In the linear compression test at a singleton phase, the off-diagonal
+block constraints force the cross block to vanish away from the singleton. -/
+theorem compression_cross_support {I J : Type*} (l x : I → ℝ) (r y : J → ℝ)
+    (a : I) (b : J) (ha : l a ≠ 0) (hb : r b ≠ 0)
+    (hl : ∀ i, i ≠ a → l i = 0) (hr : ∀ j, j ≠ b → r j = 0)
+    (hleft : ∀ i j, i ≠ j → l i * x j + x i * l j = 0)
+    (hright : ∀ i j, i ≠ j → r i * y j + y i * r j = 0) :
+    ∀ i j, i ≠ a ∨ j ≠ b → l i * y j + x i * r j = 0 := by
+  intro i j hij
+  rcases hij with hi | hj
+  · have hx := hleft a i (Ne.symm hi)
+    simp only [hl i hi, mul_zero, add_zero] at hx
+    have hzero := (mul_eq_zero.mp hx).resolve_left ha
+    simp [hl i hi, hzero]
+  · have hy := hright b j (Ne.symm hj)
+    simp only [hr j hj, mul_zero, add_zero] at hy
+    have hzero := (mul_eq_zero.mp hy).resolve_left hb
+    simp [hr j hj, hzero]
+
 theorem squareWindow_volume_le (h δ : ℝ) (hδ : 0 ≤ δ) :
     volume {x : ℝ | |x ^ 2 - h| ≤ δ} ≤ ENNReal.ofReal (2 * Real.sqrt (2 * δ)) := by
   by_cases hh : h ≤ δ
@@ -101,5 +143,7 @@ theorem quadraticWindow_volume_le {a b c δ : ℝ} (ha : a ≠ 0) (hδ : 0 ≤ �
 
 #print axioms squareWindow_volume_le
 #print axioms quadraticWindow_volume_le
+#print axioms outerProduct_cross_support
+#print axioms compression_cross_support
 
 end MAIS.O6QuadraticSlices
