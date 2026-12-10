@@ -40,3 +40,7 @@ Keep the [local critical surface classification](MAIS-O51/LOCAL-BOUNDARY.md) wit
 ### O5 ReLU limiting law
 
 The endpoint proof uses a descending finite sequence of gate-face rates for exponential collapse and a separate slow-time angular argument at resonance. The limiting-law question for both activations, the support results, and the exact nonabelian cutoff form one independent O5 manuscript. Its mathematical core differs from the A5 v1 threshold and concrete circuit constructions. Keep the full classical proof, independent AI audit and conditional Lean certificates together. End-to-end Lean is not a release condition. The two existing v1 records remain the verified publication snapshots. The author retains the O5 publication action.
+
+### O4 planar coherence frontier
+
+Develop one O4 manuscript around the exact constrained loss and its singularities. The three-feature shape switch, the fixed-sparsity fractional endpoint term, and the exact four-line branch share the support expansion and constrained planar Gram optimization. The positive-pair symmetry proof extends the frontier beyond the first support threshold and belongs with those results. Keep the new [four-line calculation](MAIS-O4/EXACT-FOUR-LINE-CAP.md) with the existing O4 contribution. The next proof obligation is continuation to the five-line threshold and a comparison with the five-column branch. The present calculation warrants an update in the original issue and contributes to one manuscript.
