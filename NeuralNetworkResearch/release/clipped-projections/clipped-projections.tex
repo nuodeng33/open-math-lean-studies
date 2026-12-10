@@ -3,7 +3,8 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
-\hypersetup{pdftitle={Clipped projections in bottleneck ReLU reconstruction},pdfauthor={}}
+\hypersetup{pdftitle={Clipped projections in bottleneck ReLU reconstruction},
+pdfauthor={Research draft prepared for Minrui Xu},pdfsubject={AI-assisted candidate manuscript}}
 \allowdisplaybreaks[2]
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -15,7 +16,7 @@
 \newcommand{\clip}[1]{[#1]_+}
 
 \title{\bfseries Clipped projections in bottleneck ReLU reconstruction}
-\author{Research manuscript for author verification}
+\author{Research draft prepared for Minrui Xu}
 \date{10 December 2026}
 
 \begin{document}
@@ -257,9 +258,9 @@ At \(c=1\) the feasible sets agree in one dimension. When \(d=1\), injectivity a
 \toprule
 Agenda problem & Result & Coverage\\
 \midrule
-O48 (1) & Theorem~\ref{thm:threshold} & Exact threshold for every \(1\le k<m\), \(0<S<1\).\\
-O48 frontier & Theorem~\ref{thm:jump} & Strict right jumps for the stated regimes.\\
-O48 (2) & Proposition~\ref{prop:min} & Equal-loss witnesses under the stated local-minimum condition.\\
+O48 (1) & Theorem~\ref{thm:threshold} & Exact threshold for every \(1\le k<m\), \(0<S<1\), verified in Lean.\\
+O48 frontier & Theorem~\ref{thm:jump} & Strict right jumps for the stated regimes, proved in the manuscript.\\
+O48 (2) & Proposition~\ref{prop:min} & Full-rank witnesses in the manuscript and literal inactive-hidden witnesses in Lean.\\
 O49 infimum & Theorem~\ref{thm:refute},\newline Proposition~\ref{prop:block} & All-parameter refutation of the proposed formula and an exact block reduction.\\
 O49 exact regime & Theorem~\ref{thm:high} & Exact value for \(m=2n\) and all sufficiently large \(S\), with qualitative threshold.\\
 O49 recovery & Proposition~\ref{prop:recover} & Exact scalar criterion and a scalar frontier comparison.\\
@@ -267,13 +268,13 @@ O49 recovery & Proposition~\ref{prop:recover} & Exact scalar criterion and a sca
 \end{tabular}
 \end{center}
 
-The exact untied right limits and the existence of a jump for \(k=1\) with \(S\le3/7\) remain open in this analysis. The local minima use one inactive output each, leaving the requirement of positive-mass activation for every output as a separate question. The tied results leave the general infimum, effective high-sparsity cutoffs, and higher-dimensional recovery comparison open.
+The exact untied right limits and the existence of a jump for \(k=1\) with \(S\le3/7\) remain open in this analysis. The full-rank local minima use one inactive output each, leaving the requirement of positive-mass activation for every output as a separate question. The tied results leave the general infimum, effective high-sparsity cutoffs, and higher-dimensional recovery comparison open.
 
 \paragraph{Reproducibility.}
-The manuscript builds from this single \LaTeX{} source with Tectonic. The repository's \texttt{verify\_static.py} and \texttt{MAIS-O49/verify\_pair.py} replay exact arithmetic for the projection, scaling, moment polynomials, and root certificate using SymPy. The companion \texttt{Formal/MAISClipping.lean} verifies the clipping and rescaling estimates for a two-feature mixture and the explicit anchor and tied block-loss witnesses. The conditional-variance lower bound, network assembly, and the right-limit, local-minimum, high-sparsity, and dictionary arguments are supplied in the manuscript. Build instructions and theorem names are in the accompanying reading guide and \texttt{Formal/README.md}.
+The manuscript builds from this single \LaTeX{} source with Tectonic. The repository's SymPy scripts replay the projection, scaling, moment polynomials, and root certificate. The Lean module \texttt{MAISAlignmentFrontier} (with \texttt{MAISTiltedPair}) verifies O48(1) for the population loss under the original product law, including the aligned lower bound and attaining network, the construction at any positive budget, and the zero threshold. It also checks the agenda's empty-set convention at zero width. The module \texttt{MAISAlignment} verifies O48(2) with two literal witnesses at \((m,k,S)=(2,1,1/2)\). Their encoder rows are \((1,0)\) and \((1,1)\), and both hidden biases are \(-3\). The predictor is constantly \((1/4,1/4)\) at each witness and the common loss is \(5/24\). In both neighborhoods the hidden unit stays inactive on the whole square. The right-discontinuity theorem and stronger full-rank local minima use the manuscript proofs. The module \texttt{MAISClipping} checks the two-feature clipping and scaling estimates and the explicit anchor and tied block-loss witnesses. The manuscript supplies the remaining O49 arguments. See the accompanying reading guide and \texttt{Formal/README.md} for build instructions and theorem names.
 
 \paragraph{Contributions and disclosure.}
-The originating problem statements are credited to their cited sources. OpenAI Codex model agents assisted with derivation, proof and source checks, symbolic replay, manuscript drafting, and revision. This version is an author-verification candidate with authorship and human verification still to be confirmed. The cited work establishes precedent and contextual differences. Priority for the extensions has not been established.
+The originating problem statements are credited to their cited sources. OpenAI Codex model agents contributed to the derivations, source checks, symbolic replay, Lean formalization, and writing. The draft was prepared for Minrui Xu, the intended deposit creator. Individual human authorship, contribution, and mathematical review remain to be confirmed. Priority for the extensions remains unestablished.
 
 \begin{thebibliography}{9}
 \bibitem{a4} Math for AI Safety. \emph{MAIS-A4}, pinned revision \texttt{8f6a4a6}. \href{https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/agendas/A4/MAIS-A4.tex}{Agenda source}.
