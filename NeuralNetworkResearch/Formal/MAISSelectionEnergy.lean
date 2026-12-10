@@ -41,6 +41,41 @@ def euclideanCovector (v : Params I G) : Params I G →L[ℝ] ℝ :=
     ∑ a, v.2.2 i a • outputWeight i a)
 
 omit [Group G] in
+theorem euclideanCovector_apply_coordinates (v p : Params I G) : euclideanCovector v p =
+    ∑ i, ((∑ a, v.1 i a * p.1 i a) + (∑ a, v.2.1 i a * p.2.1 i a) +
+          ∑ a, v.2.2 i a * p.2.2 i a) := by
+  unfold euclideanCovector
+  simp only [ContinuousLinearMap.sum_apply, ContinuousLinearMap.add_apply,
+    ContinuousLinearMap.smul_apply, smul_eq_mul]
+  rfl
+
+omit [Group G] in
+theorem hasDerivAt_euclidean_normSq {x : ℝ → Params I G} {v : Params I G} {t : ℝ}
+    (h : HasDerivAt x v t) :
+    HasDerivAt (fun s => normSq (x s)) (2 * euclideanCovector v (x t)) t := by
+  have h1 (i : I) (a : G) : HasDerivAt (fun s => ((x s).1 i a)^2)
+      (2 * (v.1 i a * (x t).1 i a)) t := by
+    let p : Params I G →L[ℝ] ℝ := firstWeight i a
+    simpa [p, firstWeight, coordinate, Function.comp_def, mul_comm, mul_left_comm, mul_assoc] using
+      (p.hasFDerivAt.comp_hasDerivAt t h).pow 2
+  have h2 (i : I) (a : G) : HasDerivAt (fun s => ((x s).2.1 i a)^2)
+      (2 * (v.2.1 i a * (x t).2.1 i a)) t := by
+    let p : Params I G →L[ℝ] ℝ := secondWeight i a
+    simpa [p, secondWeight, coordinate, Function.comp_def, mul_comm, mul_left_comm, mul_assoc] using
+      (p.hasFDerivAt.comp_hasDerivAt t h).pow 2
+  have h3 (i : I) (a : G) : HasDerivAt (fun s => ((x s).2.2 i a)^2)
+      (2 * (v.2.2 i a * (x t).2.2 i a)) t := by
+    let p : Params I G →L[ℝ] ℝ := outputWeight i a
+    simpa [p, outputWeight, coordinate, Function.comp_def, mul_comm, mul_left_comm, mul_assoc] using
+      (p.hasFDerivAt.comp_hasDerivAt t h).pow 2
+  have hi (i : I) := ((HasDerivAt.fun_sum (u := Finset.univ) (fun a _ => h1 i a)).add
+      (HasDerivAt.fun_sum (u := Finset.univ) (fun a _ => h2 i a))).add
+      (HasDerivAt.fun_sum (u := Finset.univ) (fun a _ => h3 i a))
+  have hAll := HasDerivAt.fun_sum (u := Finset.univ) (fun i _ => hi i)
+  simpa only [normSq, networkSqNorm, parameterSqNorm, sqNorm, euclideanCovector_apply_coordinates,
+    Finset.mul_sum, mul_add, Pi.add_apply] using hAll
+
+omit [Group G] in
 @[simp] theorem euclideanCovector_apply_self (v : Params I G) :
     euclideanCovector v v = normSq v := by
   simp [euclideanCovector, normSq, networkSqNorm, parameterSqNorm, sqNorm, firstWeight,

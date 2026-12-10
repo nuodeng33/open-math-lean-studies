@@ -27,29 +27,8 @@ theorem maskTangent_iff (p v : Params I G) : MaskTangent (tiedMask p) v ↔ Tang
   simp [MaskTangent, tiedMask, Tangent]
 
 /-- The ambient Euclidean plane specified by the tied mask alone. -/
-def maskPlane (m : GateMask I G) : Submodule ℝ (ParameterSpace I G) where
-  carrier := {x | MaskTangent m (parameterTables x)}
-  zero_mem' := by
-    change MaskTangent m (parameterTables 0)
-    rw [map_zero]
-    simp [MaskTangent, gate]
-  add_mem' := by
-    intro x y hx hy
-    change MaskTangent m (parameterTables (x + y))
-    rw [map_add]
-    intro i a b hb
-    have h₁ := hx i a b hb
-    have h₂ := hy i a b hb
-    simp only [gate, Prod.fst_add, Prod.snd_add, Pi.add_apply] at h₁ h₂ ⊢
-    linarith only [h₁, h₂]
-  smul_mem' := by
-    intro s x hx
-    change MaskTangent m (parameterTables (s • x))
-    rw [map_smul]
-    intro i a b hb
-    have h₁ := hx i a b hb
-    simp only [gate, Prod.smul_fst, Prod.smul_snd, Pi.smul_apply, smul_eq_mul] at h₁ ⊢
-    rw [← mul_add, h₁, mul_zero]
+def maskPlane (m : GateMask I G) : Submodule ℝ (ParameterSpace I G) :=
+  gateEquationPlane (fun i a c => m i a c = true)
 
 omit [Group G] in
 theorem maskPlane_eq_tiedPlane (p : Params I G) : maskPlane (tiedMask p) = tiedPlane p := by
@@ -60,7 +39,9 @@ def maskInclusion (m : GateMask I G) : maskPlane m →L[ℝ] Params I G :=
   parameterTables.comp (maskPlane m).subtypeL
 
 def maskCoordinates (m : GateMask I G) (v : Params I G) (hv : MaskTangent m v) : maskPlane m :=
-  ⟨packParameters v, by simpa [maskPlane] using hv⟩
+  ⟨packParameters v, by
+    change MaskTangent m (parameterTables (packParameters v))
+    simpa using hv⟩
 
 omit [Group G] in
 @[simp] theorem maskInclusion_coordinates (m : GateMask I G) (v : Params I G) (hv : MaskTangent m v) :

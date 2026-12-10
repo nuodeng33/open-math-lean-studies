@@ -12,46 +12,16 @@ noncomputable section
 variable {I G : Type*} [Fintype I] [Fintype G] [Group G]
 
 omit [Group G] in
-private def coord (i : I) (a : G) : (I → G → ℝ) →L[ℝ] ℝ :=
-  (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : G => ℝ) a).comp
-    (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : I => G → ℝ) i)
-
-omit [Group G] in
 theorem dot_coordinates (v p : Params I G) : euclideanCovector v p =
     ∑ i, ((∑ a, v.1 i a * p.1 i a) + (∑ a, v.2.1 i a * p.2.1 i a) +
-          ∑ a, v.2.2 i a * p.2.2 i a) := by
-  unfold euclideanCovector
-  simp only [ContinuousLinearMap.sum_apply, ContinuousLinearMap.add_apply,
-    ContinuousLinearMap.smul_apply, smul_eq_mul]
-  rfl
+          ∑ a, v.2.2 i a * p.2.2 i a) :=
+  SelectionEnergy.euclideanCovector_apply_coordinates v p
 
 omit [Group G] in
 theorem hasDerivAt_normSq {x : ℝ → Params I G} {v : Params I G} {t : ℝ}
     (h : HasDerivAt x v t) :
-    HasDerivAt (fun s => normSq (x s)) (2 * euclideanCovector v (x t)) t := by
-  have h1 (i : I) (a : G) : HasDerivAt (fun s => ((x s).1 i a)^2)
-      (2 * (v.1 i a * (x t).1 i a)) t := by
-    let p : Params I G →L[ℝ] ℝ := (coord i a).comp (ContinuousLinearMap.fst ℝ _ _)
-    simpa [p, coord, Function.comp_def, mul_comm, mul_left_comm, mul_assoc] using
-      (p.hasFDerivAt.comp_hasDerivAt t h).pow 2
-  have h2 (i : I) (a : G) : HasDerivAt (fun s => ((x s).2.1 i a)^2)
-      (2 * (v.2.1 i a * (x t).2.1 i a)) t := by
-    let p : Params I G →L[ℝ] ℝ := (coord i a).comp
-      ((ContinuousLinearMap.fst ℝ _ _).comp (ContinuousLinearMap.snd ℝ _ _))
-    simpa [p, coord, Function.comp_def, mul_comm, mul_left_comm, mul_assoc] using
-      (p.hasFDerivAt.comp_hasDerivAt t h).pow 2
-  have h3 (i : I) (a : G) : HasDerivAt (fun s => ((x s).2.2 i a)^2)
-      (2 * (v.2.2 i a * (x t).2.2 i a)) t := by
-    let p : Params I G →L[ℝ] ℝ := (coord i a).comp
-      ((ContinuousLinearMap.snd ℝ _ _).comp (ContinuousLinearMap.snd ℝ _ _))
-    simpa [p, coord, Function.comp_def, mul_comm, mul_left_comm, mul_assoc] using
-      (p.hasFDerivAt.comp_hasDerivAt t h).pow 2
-  have hi (i : I) := ((HasDerivAt.fun_sum (u := Finset.univ) (fun a _ => h1 i a)).add
-      (HasDerivAt.fun_sum (u := Finset.univ) (fun a _ => h2 i a))).add
-      (HasDerivAt.fun_sum (u := Finset.univ) (fun a _ => h3 i a))
-  have hAll := HasDerivAt.fun_sum (u := Finset.univ) (fun i _ => hi i)
-  simpa only [normSq, networkSqNorm, parameterSqNorm, sqNorm, dot_coordinates,
-    Finset.mul_sum, mul_add, Pi.add_apply] using hAll
+    HasDerivAt (fun s => normSq (x s)) (2 * euclideanCovector v (x t)) t :=
+  SelectionEnergy.hasDerivAt_euclidean_normSq h
 
 theorem hasDerivAt_normSq_of_clarke (rate : ℝ) {x : ℝ → Params I G}
     {v : Params I G} {t : ℝ} (h : HasDerivAt x v t)

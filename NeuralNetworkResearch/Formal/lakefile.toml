@@ -1,135 +1,74 @@
 name = "MAISFormal"
 version = "0.1.0"
-defaultTargets = ["MAISClipping", "MAISDecay", "MAISCoherence", "MAISAlignment", "MAISTiltedPair", "MAISAlignmentFrontier", "MAISDecayObjective", "MAISCosetSelection", "MAISPhaseSymmetry", "MAISExtraStorage", "MAISPlanarCoding", "MAISSingleNeuronSpectrum", "MAISSelectionSupport", "MAISSelectionEndpoint", "MAISO51LocalBoundary", "MAISSelectionCutoff", "MAISSelectionFace", "MAISSelectionFiniteDescent", "MAISSelectionLaw", "MAISSelectionNonzeroLimit", "MAISSelectionRadial", "MAISSelectionRelativeFlow", "MAISSelectionSlowTime", "MAISSelectionVariance", "MAISSelectionAngularLength", "MAISSelectionEnergy", "MAISSelectionFaceProjection", "MAISSelectionGaussianSupport", "MAISSelectionRadialFlow", "MAISSelectionTaylorRemainder", "MAISSelectionAnalyticEndpoint", "MAISSelectionFaceTaylor", "MAISSelectionSlowDissipation", "MAISSelectionAngularVelocity", "MAISSelectionBaselineCollapse", "MAISSelectionCriticalLimit", "MAISSelectionExponentialEnvelope", "MAISSelectionFaceOperator", "MAISSelectionFaceRayleigh", "MAISSelectionNormalizedFlow", "MAISSelectionRatioTrap", "MAISSelectionScaleGap", "MAISSelectionUniformFace"]
+defaultTargets = ["MAISModels", "MAISA4", "MAISA5", "MAISO5", "MAISO92"]
 
 [[lean_lib]]
-name = "MAISClipping"
+name = "MAISModels"
+roots = [
+  "MAISReLU",
+  "MAISSparseUniform",
+]
 
 [[lean_lib]]
-name = "MAISDecay"
+name = "MAISA4"
+roots = [
+  "MAISClipping",
+  "MAISCoherence",
+  "MAISAlignment",
+  "MAISTiltedPair",
+  "MAISAlignmentFrontier",
+  "MAISPhaseSymmetry",
+  "MAISExtraStorage",
+  "MAISPlanarCoding",
+  "MAISO51LocalBoundary",
+]
 
 [[lean_lib]]
-name = "MAISCoherence"
+name = "MAISA5"
+roots = [
+  "MAISDecay",
+  "MAISDecayObjective",
+  "MAISCosetSelection",
+]
 
 [[lean_lib]]
-name = "MAISAlignment"
+name = "MAISO5"
+roots = [
+  "MAISSelectionSupport",
+  "MAISSelectionEndpoint",
+  "MAISSelectionCutoff",
+  "MAISSelectionFace",
+  "MAISSelectionFiniteDescent",
+  "MAISSelectionLaw",
+  "MAISSelectionNonzeroLimit",
+  "MAISSelectionRadial",
+  "MAISSelectionRelativeFlow",
+  "MAISSelectionSlowTime",
+  "MAISSelectionVariance",
+  "MAISSelectionAngularLength",
+  "MAISSelectionEnergy",
+  "MAISSelectionFaceProjection",
+  "MAISSelectionGaussianSupport",
+  "MAISSelectionRadialFlow",
+  "MAISSelectionTaylorRemainder",
+  "MAISSelectionAnalyticEndpoint",
+  "MAISSelectionFaceTaylor",
+  "MAISSelectionSlowDissipation",
+  "MAISSelectionAngularVelocity",
+  "MAISSelectionBaselineCollapse",
+  "MAISSelectionCriticalLimit",
+  "MAISSelectionExponentialEnvelope",
+  "MAISSelectionFaceOperator",
+  "MAISSelectionFaceRayleigh",
+  "MAISSelectionNormalizedFlow",
+  "MAISSelectionRatioTrap",
+  "MAISSelectionScaleGap",
+  "MAISSelectionUniformFace",
+]
 
 [[lean_lib]]
-name = "MAISTiltedPair"
-
-[[lean_lib]]
-name = "MAISAlignmentFrontier"
-
-[[lean_lib]]
-name = "MAISDecayObjective"
-
-[[lean_lib]]
-name = "MAISCosetSelection"
-
-[[lean_lib]]
-name = "MAISPhaseSymmetry"
-
-[[lean_lib]]
-name = "MAISExtraStorage"
-
-[[lean_lib]]
-name = "MAISPlanarCoding"
-
-[[lean_lib]]
-name = "MAISSingleNeuronSpectrum"
-
-[[lean_lib]]
-name = "MAISSelectionSupport"
-
-[[lean_lib]]
-name = "MAISSelectionEndpoint"
-
-[[lean_lib]]
-name = "MAISO51LocalBoundary"
-
-[[lean_lib]]
-name = "MAISSelectionCutoff"
-
-[[lean_lib]]
-name = "MAISSelectionFace"
-
-[[lean_lib]]
-name = "MAISSelectionFiniteDescent"
-
-[[lean_lib]]
-name = "MAISSelectionLaw"
-
-[[lean_lib]]
-name = "MAISSelectionNonzeroLimit"
-
-[[lean_lib]]
-name = "MAISSelectionRadial"
-
-[[lean_lib]]
-name = "MAISSelectionRelativeFlow"
-
-[[lean_lib]]
-name = "MAISSelectionSlowTime"
-
-[[lean_lib]]
-name = "MAISSelectionVariance"
-
-[[lean_lib]]
-name = "MAISSelectionAngularLength"
-
-[[lean_lib]]
-name = "MAISSelectionEnergy"
-
-[[lean_lib]]
-name = "MAISSelectionFaceProjection"
-
-[[lean_lib]]
-name = "MAISSelectionGaussianSupport"
-
-[[lean_lib]]
-name = "MAISSelectionRadialFlow"
-
-[[lean_lib]]
-name = "MAISSelectionTaylorRemainder"
-
-[[lean_lib]]
-name = "MAISSelectionAnalyticEndpoint"
-
-[[lean_lib]]
-name = "MAISSelectionFaceTaylor"
-
-[[lean_lib]]
-name = "MAISSelectionSlowDissipation"
-
-[[lean_lib]]
-name = "MAISSelectionAngularVelocity"
-
-[[lean_lib]]
-name = "MAISSelectionBaselineCollapse"
-
-[[lean_lib]]
-name = "MAISSelectionCriticalLimit"
-
-[[lean_lib]]
-name = "MAISSelectionExponentialEnvelope"
-
-[[lean_lib]]
-name = "MAISSelectionFaceOperator"
-
-[[lean_lib]]
-name = "MAISSelectionFaceRayleigh"
-
-[[lean_lib]]
-name = "MAISSelectionNormalizedFlow"
-
-[[lean_lib]]
-name = "MAISSelectionRatioTrap"
-
-[[lean_lib]]
-name = "MAISSelectionScaleGap"
-
-[[lean_lib]]
-name = "MAISSelectionUniformFace"
+name = "MAISO92"
+roots = ["MAISSingleNeuronSpectrum"]
 
 [[require]]
 name = "mathlib"
