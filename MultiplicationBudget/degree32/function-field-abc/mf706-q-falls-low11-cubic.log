@@ -1,0 +1,16 @@
+17 2*F4*U - F7 -3*DD*F4 - F**2*LL*U + F*G*LL - F*LL*U + F11*F4*WW + F12*U*WW - 2*F4*F8*U*WW + F7*F8*WW - G*LL + 3*KK11 + 3*LL*U - 3*PP*U
+18 2*F*F4 - 3*F4 - F6 3*A - F**3*LL + 3*F**2*LL + F*F12*WW - 2*F*F4*F8*WW - 3*F*LL - 3*F*PP + F10*F4*WW - F12*WW + F4*F8*WW + F6*F8*WW + KK*U**2 + LL + 6*PP
+15 F*F7 + F4*G - 2*F4*U + F6*U - 2*F7 - F9 -2*DD*F*F4 + 6*DD*F4 - 2*DD*F6 - F**2*G*LL + F**2*LL*U + 2*F*F12*U*WW/3 - 4*F*F4*F8*U*WW/3 - F*F7*F8*WW + 2*F*G*LL - F*LL*U - 4*F*PP*U + F10*F7*WW - F11*F4*WW + F11*F6*WW + 2*F12*G*WW/3 - 2*F12*U*WW - F4*F8*G*WW/3 + 4*F4*F8*U*WW - F6*F8*U*WW + 2*F7*F8*WW - G*LL - G*PP + 3*KK11 + 9*PP*U + 3*VV
+23 -4*F*F4*U/3 + 2*F4*G/3 + 2*F4*U + 2*F7 - F9 2*A*U + 2*DD*F*F4 - 10*DD*F4 + 2*DD*F6 + 4*F**2*LL*U - 2*F*G*LL + 2*F*KK11 - 14*F*LL*U + 4*F*PP*U - 32*F*SS*U/3 + G*LL - 2*G*SS/3 - 6*KK11 + 16*LL*U - 12*PP*U + 30*SS*U + 2*VV
+19 F*F11 - 4*F*F8*U/3 + F10*U - F11 + 2*F8*G/3 -2*A*F4*U + 2*A*F7 - DD*F10 + 2*DD*F8 - 4*F**2*F4*LL*U/3 + 4*F**2*F6*LL*U/3 + 2*F*F4*G*LL/3 - 2*F*F4*KK11 + 2*F*F4*LL*U + 4*F*F4*PP*U/3 - 2*F*F6*G*LL/3 - 2*F*F6*LL*U - F*F7*LL - 2*F*F7*PP - 2*F4*G*PP/3 - 4*F4*LL*U + 4*F4*PP*U + 2*F4*VV + 2*F6*KK11 + 3*F6*LL*U - 2*F6*PP*U + F7*LL + 4*F7*PP
+P=q=0 raw low7/feedback [-2*B*(5*DD*F*RR + 2*DD*II - 12*DD*RR - F*JJ - 2*F*RR*U - II*U + 2*JJ + 5*RR*U), 2*B*(3*DD*RR*Z + F*RR + II - JJ*Z - RR*U*Z - 3*RR)]
+Jacobian 4*B**2*(2*DD*Z - F - U*Z + 2)
+11 base 0 gradient [('A', -2*B*(F*U + G - 5*U)/(5*(3*F - 8))), ('KK11', 2*B*(F - 3)), ('VV', 2*B), ('LL', B*(84*F**3*U - 96*F**2*G - 264*F**2*U + 321*F*G + 76*F*U - 164*G + 60*U)/(15*(3*F - 8))), ('II', 0), ('JJ', 0), ('PP', -4*B*(F - 3)*(F*U + G - 5*U)/(5*(3*F - 8))), ('SS', 0)]
+7 base 0 gradient [('A', -3*RR**2*(F*U + G - 5*U)/(5*(3*F - 8))), ('KK11', 3*RR**2*(F - 3)), ('VV', -3*RR**2), ('LL', -RR**2*(74*F**4*U - 91*F**3*G - 378*F**3*U + 462*F**2*G + 600*F**2*U - 720*F*G - 314*F*U + 346*G + 30*U)/(15*(3*F - 8))), ('II', 2*B*(13*F*U - 2*G - 30*U)/(15*(3*F - 8))), ('JJ', 2*B*(F - 2)), ('PP', -2*RR**2*(7*F**2*U - 8*F*G - 24*F*U + 21*G + 15*U)/(5*(3*F - 8))), ('SS', 0)]
+10 base 0 gradient [('A', -3*RR**2), ('KK11', 3*RR**2*Z), ('VV', 0), ('LL', RR**2*(15*F**4 - 15*F**3*U*Z - 85*F**3 + 15*F**2*G*Z + 57*F**2*U*Z + 165*F**2 - 53*F*G*Z - 53*F*U*Z - 135*F + 37*G*Z + 15*U*Z + 40)/(5*(3*F - 8))), ('II', 2*B), ('JJ', -2*B*Z), ('PP', RR**2*(45*F**2 - 13*F*U*Z - 210*F + 2*G*Z + 30*U*Z + 240)/(5*(3*F - 8))), ('SS', 0)]
+LOW11_FIRST_FULL_GEOMETRIC_JET [pdir*(F - 2), pdir*(13*F*U - 2*G - 30*U)/(15*(3*F - 8)), -pdir*(4*F**2*U - 11*F*G + 30*G - 30*U)/(15*(3*F - 8)), 0, 0, 0, pdir, qdir]
+LOW11_SECOND_HIGH_W_SOURCES [0, 0, 0, 0, 0, 0]
+LOW11_SECOND_W_FULL_JET [0, 0, 0, 0, 0, 0, 0, 0]
+LOW11_SHIFTED_CUBIC_W_EXACT 0
+MF706_LOW11_CENTERED_THROUGH_GEOMETRY_CUBIC_ALL_W
+MF707_DIFF_EXACT_UNFORCED_AND_ABSOLUTE_GEOMETRY_BASE
