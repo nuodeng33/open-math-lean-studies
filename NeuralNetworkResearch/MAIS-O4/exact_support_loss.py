@@ -174,15 +174,12 @@ def check_second_rational_square():
     assert bernstein_lower_bound(difference,(q,dummy),intervals) > 0
 
 
-def check_third_planar_jump_trial():
-    from sympy import cancel, expand, symbols
-    from verify_four_line_cap import bernstein_lower_bound
-
+def pentagon_trial_loss(q, norm_sq, bias):
+    from sympy import expand
     epsilon = Q(1,10**6)
     root_hi = 2236068*epsilon
     assert (root_hi-epsilon)**2 < 5 < root_hi**2
     assert (1+root_hi)**2/16 < Q(2,3)
-    norm_sq,bias = Q(9,8),-Q(33,200)
     inner,outer = norm_sq*(root_hi-1)/4,-norm_sq*(1+root_hi)/4
     assert norm_sq/4 < 1 and norm_sq+2*inner < 3
     row = (norm_sq,inner,outer,outer,inner)
@@ -192,15 +189,31 @@ def check_third_planar_jump_trial():
         square,cross = conditional_output(entries,bias,0 if support[0] else None)
         losses[sum(support)] += 5*(Q(support[0],3)+square-cross)
 
-    q,dummy = symbols("q dummy")
     sparsity = 1-q
     loss = expand(sum(value*q**k*sparsity**(5-k) for k,value in enumerate(losses)))
     assert loss.subs(q,0) == 0
+    return loss,60*epsilon*q
+
+
+def check_third_planar_jump_trial():
+    from sympy import cancel, symbols
+    from verify_four_line_cap import bernstein_lower_bound, upper_bound
+
+    q,dummy = symbols("q dummy")
+    sparsity = 1-q
+    loss,error = pentagon_trial_loss(q,Q(9,8),-Q(33,200))
     variance = q/3-q*q/4
     scaled_four_floor = q*q*(sparsity**2*(1+2*q+3*sparsity)
                             +(q*sparsity+q*q/3)*(1+2*q))/6
-    margin = cancel(((1+2*q)*(variance-loss-60*epsilon*q)+scaled_four_floor)/q)
+    margin = cancel(((1+2*q)*(variance-loss-error)+scaled_four_floor)/q)
     intervals = ((Q(0),Q(4,25)),(Q(0),Q(1)))
+    assert bernstein_lower_bound(margin,(q,dummy),intervals) > 0
+
+    loss,error = pentagon_trial_loss(q,Q(7,5),-Q(29,100))
+    assert Q(1,3)-upper_bound(Q(4,5)) > Q(3,25)
+    positive_edge_floor = Q(3,25)*q*sparsity**4-q*q*sparsity**3/4
+    margin = cancel((positive_edge_floor-loss-error)/q)
+    intervals = ((Q(0),Q(1,100)),(Q(0),Q(1)))
     assert bernstein_lower_bound(margin,(q,dummy),intervals) > 0
 
 

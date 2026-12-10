@@ -28,6 +28,16 @@ As $q\downarrow0$ with $c\to h$ from above, the pentagon remains feasible. The [
 
 Each adjacent projective pair has normalized inner product $+h$ or $-h$. If one had $+h$, at least one of its two rows would have positive ratio $u\ge h>4/5$. Even after deleting every other leakage in that row, its own plus one-leakage cost is bounded below by $1/3-I_1(4/5)>2/25$, where $I_1$ is the single-leakage improvement from the [four-line proof](EXACT-FOUR-LINE-CAP.md#2-the-acute-pair). The strict rational comparison is in the sign verifier. Hence all adjacent projective correlations are negative. The cyclic constraints on the orientations then determine them up to a common sign: equally spaced projective representatives have positive cosine on their ordinary successive gaps and negative cosine on the wrap pair. Alternating signs makes all five adjacent projective correlations negative, including the wrap pair. The two remaining neighbors of each column consequently have correlation $d$. These positive pairs form the cycle of the regular oriented pentagon.
 
+### An explicit range for the oriented frame at the cap
+
+For $0<q\le1/100$, every optimizer at $h$ has the regular oriented pentagon directions. The [third-jump estimate](ATTAINMENT-AND-PLANAR-JUMPS.md#an-explicit-third-packing-jump-through-q425) already forces five nonzero columns and equally spaced projective lines in this range. To exclude a positive adjacent pair, choose its row with normalized positive ratio $u\ge h>4/5$. With a nonpositive bias, its own singleton and this partner singleton have combined conditional loss at least $1/3-I_1(4/5)>3/25$. The [exact verifier](exact_support_loss.py) checks the stricter rational bound using the four-line single-leakage comparison.
+
+For the actual bias let $\delta$ be its positive part. Lowering the positive bias to zero can increase the own singleton loss by at most $\delta$, since the prediction changes by at most $\delta$ and the active target has mean $1/2$. It can only decrease the partner leakage. Hence these two supports and the empty input together cost at least
+$$
+qS^4(3/25-\delta)+S^5\delta^2\ge (3/25)qS^4-q^2S^3/4.
+$$
+The same verifier checks that an oriented regular pentagon with common squared length $7/5$ and bias $-29/100$ costs strictly less than this bound for $0<q\le1/100$. It uses the rational Gram approximation and loss error estimate from the third-jump proof. This excludes every positive adjacent pair, leaving the oriented frame above.
+
 ## 2. A global length and bias comparison at the cap
 
 Every limiting squared length is in $[1/2,3]$. For $a_i\le1/2$ the nonpositive-bias own singleton costs at least $(1-a_i)^2/3\ge 1/12$ because the prediction is at most $a_i x$. For $a_i\ge3$ the conditional own-row lower bound is at least $(a_i-1)^2/[3(a_i+1)^2]\ge1/12$. Both contradict the bound $2/25$. The own thresholds are less than one, since a threshold of at least one gives own risk $1/3$. Each positive ratio $u_{ij}=d\sqrt{a_j/a_i}$ therefore lies in $[1/8,19/25]$, using the exact bounds $d^2>6(1/8)^2$ and $6d^2<(19/25)^2$.

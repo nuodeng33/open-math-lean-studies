@@ -222,7 +222,7 @@ def local_boxes(beta,upper_hinge,cross_hinge,polynomial_local):
     ]
 
 
-def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hinge,polynomial_local,row_efficiency):
+def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hinge,polynomial_local,row_efficiency,nonnegative_offset):
     qc=(qlo+qhi)/2
     rad=(qhi-qlo)/2
     qi=Interval(qlo,qhi)
@@ -299,6 +299,7 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
         "polynomialLocal":polynomial_local,
         "crossHinge":cross_hinge,
         "rowEfficiency":row_efficiency,
+        "nonnegativeOffset":nonnegative_offset,
         "localModel":{":".join(map(str,key)):[[[*powers,float(c)] for powers,c in poly] for poly in model]
                       for key,model in translated.items()},
     }
@@ -328,6 +329,7 @@ def main():
     chambers.add_argument("--cross-hinge",action="store_true")
     parser.add_argument("--polynomial-local",action="store_true")
     parser.add_argument("--row-efficiency",action="store_true")
+    parser.add_argument("--nonnegative-offset",action="store_true")
     parser.add_argument("--local-bias-slope",type=Q)
     args=parser.parse_args()
     if not 0<args.lo<args.hi<1 or args.width<=0 or args.jobs<1:
@@ -369,7 +371,8 @@ def main():
         while pending:
             lo,hi=pending.pop()
             try:
-                verify_slab(lo,hi,stationary,models,limits,local_data,upper,cross,polynomials,row_efficiency)
+                verify_slab(lo,hi,stationary,models,limits,local_data,upper,cross,polynomials,
+                            row_efficiency,args.nonnegative_offset)
             except Uncertified as error:
                 if hi-lo<=Q(1,2**20):raise
                 midpoint=(lo+hi)/2

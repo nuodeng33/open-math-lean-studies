@@ -30,6 +30,12 @@ theorem endpoint_pair_mixture_lower {a b k : ℝ} (hk : 0 ≤ k)
   apply (le_div_iff₀ hden).mpr
   nlinarith only [hprod, hsum]
 
+/-- Moment inequality in the gain derivative for a nonpositive row offset. -/
+theorem nonpositive_offset_gain_derivative_nonneg {m₁ m₂ m₃ : ℝ}
+    (hsecond : 0 ≤ m₂) (hordered : m₃ ≤ m₂) (hcs : m₂ ^ 2 ≤ m₁ * m₃) :
+    0 ≤ 4 * m₁ * m₃ - 3 * m₂ ^ 2 - m₂ * m₃ := by
+  nlinarith only [hcs, mul_nonneg hsecond (sub_nonneg.mpr hordered)]
+
 noncomputable section
 
 variable {ι : Type*} [Fintype ι]
@@ -263,6 +269,7 @@ end
 
 #print axioms sum_rowEfficiency_le_trace
 #print axioms endpoint_pair_mixture_lower
+#print axioms nonpositive_offset_gain_derivative_nonneg
 #print axioms sum_rowEfficiency_le_rank
 #print axioms quartet_gain_lt
 #print axioms first_cap_lower

@@ -61,6 +61,8 @@ $$
 $$
 If $A\ge-a/2$, then $|t-A|\le|-a-A|$ for every $t\in[-a,0]$. The integral is at least $aD_w(-a-A)$ and dominates the sole negative term. If $A-w(1-\mu)\ge-a$, that negative term instead vanishes by the support bound. The stated intersection condition then gives a strictly positive integral.
 
+The first sufficient condition extends down to $A\ge-a+a/[2(a+1)]$. In the additional range $A<-a/2$, put $d=A+a$. The subinterval $[A-d,A+d]$ is contained in $[-a,0]$, and $D_w(t-A)\ge D_w(d)$ throughout it. Hence the positive integral term is at least $2dq(a+1)D_w(d)/a^2$, which dominates $qD_w(d)/a$ when $d\ge a/[2(a+1)]$.
+
 ## Consequence for simplex sign choices
 
 Consider a row score normalized by its own slope,
@@ -74,3 +76,21 @@ Suppose $B\ge U-1$. Each positive coefficient can then be replaced by its negati
 At the first planar packing cap, every three-column normalized frame is a simplex up to signs. Switching from the mixed sign orbit to the all-negative orbit preserves all absolute correlations and all column lengths. Changing each raw row bias to preserve its centered value is allowed independently. Whenever the condition $B\ge u+v-1$ holds on every affected row, this switching weakly decreases the tied risk. At the equal-length symmetric triangle, $u=v=1/2$ and the optimized all-negative raw bias has $0<B=\beta_*(S)<1$ by the [all-sparsity equilateral profile](EQUILATERAL-ALL-SPARSITIES.md). Thus a mixed sign model with the same lengths and mean-centered intercepts has strictly higher loss, and the comparison remains strict in a neighborhood of these parameters for each interior sparsity.
 
 The row comparison holds for any number of partner inputs. Its use in a tied model requires the new Gram signs to be feasible. For the simplex sign orbits this feasibility follows by flipping column signs.
+
+## A nonnegative offset for the profiled row
+
+Reflect every positively signed partner and write the normalized score as $X-Y+B$, where $Y\ge0$ is independent of the own input. The gain after optimizing the nonnegative amplitude is $F=C^2/H$, with $H=\mathbb E[(X-Y+B)_+^2]$ and $C=\mathbb E[X(X-Y+B)_+]$. For every such $Y$, $F$ is nondecreasing for $B\le0$. Therefore a profiled comparison only needs nonnegative offsets, even for rows with more than two partners.
+
+For $B\le0$ put $t=(1+B-Y)_+$ and $m_j=\mathbb E[t^j]$. Since $0\le t\le1$, integrating the uniform own input and its zero atom gives
+$$
+H=\frac{q}{3}m_3,\qquad
+C=\frac{q}{6}(3m_2-m_3),\qquad
+H_B=qm_2,\qquad
+C_B=q(m_1-m_2/2).
+$$
+At points where $H>0$, the derivative of the gain has the sign of
+$$
+2C_BH-CH_B=\frac{q^2}{6}
+\left(4m_1m_3-3m_2^2-m_2m_3\right).
+$$
+Cauchy–Schwarz for $t^{1/2}$ and $t^{3/2}$ gives $m_1m_3\ge m_2^2$, and $m_3\le m_2$. These inequalities make the displayed derivative nonnegative. The set on which $H>0$ is an interval above the zero-score region, where the gain is zero by definition. Moreover the derivative is strictly positive whenever $\Pr(0<t<1)>0$.

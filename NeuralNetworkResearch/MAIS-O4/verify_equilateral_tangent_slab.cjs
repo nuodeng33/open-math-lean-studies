@@ -84,7 +84,9 @@ function moments(U,V,B,pA,pB) {
    return [H,C,h,c,H0,C0,HQ,CQ];
 }
 const T0=rowEfficiency?sub(A,div(mul(two,K),point(3))):add(A,scale(K,2));
-assert(T0[0]>div(mul(sub(one,point(.8125**3)),q),point(3))[1]);
+if(!fixture.nonnegativeOffset){
+   assert(T0[0]>div(mul(sub(one,point(.8125**3)),q),point(3))[1]);
+}
 function reject(box,pA,pB){
    const [UI,VI,BI]=box;
    if(BI[0]>=add(UI,VI)[1])return true; // affine checked separately
@@ -263,7 +265,9 @@ if(fixture.polynomialLocal){
 }
 verifyAffine();
 for(const [pA,pB] of [[0,0],[0,1],[1,1]]){
- let stack=[[...range,around(-.8125,add(range[0],range[1])[1])]]; let count=0;
+ // Below zero the profiled gain is nondecreasing, for every reflected pattern.
+ const biasLower=fixture.nonnegativeOffset?0:-.8125;
+ let stack=[[...range,around(biasLower,add(range[0],range[1])[1])]]; let count=0;
  while(stack.length){
     const box=stack.pop(); count++;
     if(pA===pB && box[0][0]>box[1][1])continue;

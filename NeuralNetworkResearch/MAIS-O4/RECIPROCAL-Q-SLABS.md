@@ -47,6 +47,8 @@ A row with a positive partner coefficient can also be bounded by the all-negativ
 
 For tied weights, $u_{ij}u_{ji}=1/4$ and $p(u_{ij})+p(u_{ji})=0$. The row inequalities therefore sum to the equilateral loss bound, attained by the symmetric model.
 
+The optional `--nonnegative-offset` starts the exterior comparison at $B=0$. The [profiled gain monotonicity](SIGN-COMPARISON.md#a-nonnegative-offset-for-the-profiled-row) extends the bound to negative offsets for every reflected-atom pattern.
+
 ## Verified covers
 
 | Activation interval | Accepted rational subintervals |
@@ -70,6 +72,8 @@ For tied weights, $u_{ij}u_{ji}=1/4$ and $p(u_{ij})+p(u_{ji})=0$. The row inequa
 | $[89999/100000,90001/100000]$ | 1 |
 
 The adaptive driver splits an activation subinterval if a comparison cannot be certified with its current enclosures. A cover is accepted only after every subinterval passes, including its endpoints. Floating-point midpoint proposals are enclosed by the directed interval arithmetic before use.
+
+The $[89999/100000,90001/100000]$ cover also replays as one slab with `--upper-hinge --nonnegative-offset --local-bias-slope 9/5`.
 
 Run the following from the repository root with SymPy and Node.js available. The optional worker count controls parallel subinterval checks.
 
