@@ -26,6 +26,8 @@ The projector $I-zz^\top$ differs from $G$ in operator norm by $h$, with the dif
 
 The common compact search domain is uniform for $q$ near one. Along any sequence of positive sparsities tending to zero, a convergent subsequence of optimizer Grams limits to a dense optimizer. Every dense optimizer has nonzero columns, so coherence is continuous there. The strict dense bound therefore also holds for all optimizers at sufficiently small positive sparsity.
 
+The [exact mean-matched projector comparison](DENSE-CENTERED-PROJECTOR.md) excludes every dense rank-two orthogonal projector with mean preactivation $1/2$ by a strict loss gap from the optimized equilateral trial.
+
 ## 1. Exact reduction at coherence one, at every sparsity
 
 Let $F_2(S)$ be the unrestricted tied one-axis two-feature infimum from [O49](../MAIS-O49/PROOF.md#3-general-mn-and-a-precise-rank-one-reduction). Consider a three-feature model with a nonzero collinear pair. Conditional on the third input, its two paired rows have the same lengths and mutual Gram entry, and the conditioned input adds a constant shift to each bias. Their conditional sum of row losses is therefore at least $F_2(S)$ by the product input law. The other row's loss is nonnegative. Conversely, the one-axis infimum is attained by [compactness](ATTAINMENT-AND-PLANAR-JUMPS.md#1-a-common-compact-search-domain), with two nonzero columns because [the strict one-axis comparison](../MAIS-O49/PROOF.md#2-improve-the-orthogonal-candidate-even-at-arbitrarily-low-positive-sparsity) gives $F_2(S)<v$. Put this optimizer on one hidden axis and a unit singleton with zero bias on the other. Its coherence is one and its loss is exactly $F_2(S)$.

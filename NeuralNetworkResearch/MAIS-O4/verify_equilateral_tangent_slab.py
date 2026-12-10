@@ -1,8 +1,9 @@
 """Verify first-cap equilateral optimality on a rational activation interval.
 
-Run with Python and SymPy plus Node.js. For example, use endpoints
-0.49 0.51 or 0.89999 0.90001 --upper-hinge. A slab is only accepted
-after every local and exterior check.
+Run with Python and SymPy plus Node.js. Example ranges are 0.49 0.51,
+0.89999 0.90001 --upper-hinge, 0.77147 0.77151 --cross-hinge,
+and 0.73499 0.73501 --row-efficiency.
+A slab is only accepted after every local and exterior check.
 """
 
 import argparse
@@ -30,7 +31,7 @@ PAIR=(B,q)
 ZERO=Interval.point(Q(0))
 
 
-def row_moments(upper_hinge):
+def row_moments(hinge_u,hinge_v):
     def raw(m):
         moment=[1]+[q/sp.Integer(i+1) for i in range(1,m+1)]
         return sum(comb(m,j)*comb(j,k)*B**(m-j)*(-U)**k*(-V)**(j-k)*moment[k]*moment[j-k]
@@ -39,10 +40,12 @@ def row_moments(upper_hinge):
         single_u = B**(m+1)
         single_v = single_u
         double = B**(m+2)
-        if upper_hinge:
+        if hinge_u:
             single_u -= (B-U)**(m+1)
+            double -= (B-U)**(m+2)
+        if hinge_v:
             single_v -= (B-V)**(m+1)
-            double -= (B-U)**(m+2)+(B-V)**(m+2)
+            double -= (B-V)**(m+2)
         return ((1-q)**2*B**m +(1-q)*q*(single_u/U+single_v/V)/(m+1)
                 + q*q*double/((m+1)*(m+2)*U*V))
     J=raw(3)-positive(3)
@@ -114,12 +117,13 @@ def product_of(xs):
     return z
 
 
-def center_models(H,C):
+def center_models(H,C,row_efficiency):
     gain = C*C/H
     mid = {U:sp.Rational(1,2),V:sp.Rational(1,2)}
     H0,C0 = H.subs(mid),C.subs(mid)
     A = gain.subs(mid)
-    K = (gain.diff(U)/2).subs(mid)
+    factor = -sp.Rational(9,4) if row_efficiency else sp.Rational(1,2)
+    K = (factor*gain.diff(U)).subs(mid)
     stationary = sp.expand(2*C0.diff(B)*H0-C0*H0.diff(B))
     models = {"A":A,"K":K,"Aq":A.diff(q),"Kq":K.diff(q),"Kb":K.diff(B),
               "sq":stationary.diff(q),"sb":stationary.diff(B)}
@@ -139,23 +143,39 @@ def moment_derivatives(H,C,reference):
             for key,model in models.items()}
 
 
-def cleared_hessian(H,C,reference):
-    ud,vd = 1+4*U*U,1+4*V*V
+def cleared_hessian(H,C,reference,row_efficiency):
     h,c = sp.cancel(U*V*H),sp.cancel(U*V*C)
-    # Multiply T H - C² by (UV)² (1+4U²)(1+4V²).
-    forms = (ud*vd*U*V*h,((ud-2)*vd+(vd-2)*ud)*U*V*h,ud*vd*c*c)
-    return {(i,j):[sorted(recenter(to_poly(sp.diff(f,x,y),SHAPE),reference).items())
-                   for f in forms]
-            for i,x in enumerate(ROW) for j,y in enumerate(ROW[i:],i)}
+    if row_efficiency:
+        denominator=1+U*U+V*V
+        potential_numerator=1-sp.Rational(2,3)*denominator
+        # Separate imbalance from the joint off-magnitude and bias direction.
+        directions=sp.Matrix([[1,1,0],[-1,1,0],[0,sp.Rational(4,3),1]])
+    else:
+        ud,vd=1+4*U*U,1+4*V*V
+        denominator=ud*vd
+        potential_numerator=(ud-2)*vd+(vd-2)*ud
+        directions=sp.eye(3)
+    # Multiply T H - C² by (UV)² and the potential denominator.
+    forms=(denominator*U*V*h,potential_numerator*U*V*h,denominator*c*c)
+    matrices=[directions.T*sp.hessian(form,ROW)*directions for form in forms]
+    return {(i,j):[sorted(recenter(to_poly(mat[i,j],SHAPE),reference).items())
+                   for mat in matrices]
+            for i in range(3) for j in range(i,3)}
+
+
+def model_at_bias(models,bias):
+    return next(iter(models.values())) if len(models)==1 else models[bias>Q(1,2)]
 
 
 def center_beta(qc,stationary,limits):
     lo,hi=limits
-    if not (exact_polynomial(stationary,(lo,qc))>0>exact_polynomial(stationary,(hi,qc))):
+    def value(bias):
+        return exact_polynomial(model_at_bias(stationary,bias),(bias,qc))
+    if not value(lo)>0>value(hi):
         raise Uncertified("equalized root outside selected hinge chamber")
     for _ in range(82):
         m=(lo+hi)/2
-        if exact_polynomial(stationary,(m,qc))>0:lo=m
+        if value(m)>0:lo=m
         else:hi=m
     return Interval(lo,hi)
 
@@ -163,9 +183,13 @@ def center_beta(qc,stationary,limits):
 def nodeset(x):return [float(x.lo),float(x.hi)]
 
 
-def local_boxes(beta,upper_hinge,polynomial_local):
+def local_boxes(beta,upper_hinge,cross_hinge,polynomial_local):
     """Choose a convex box lying in the selected hinge chamber."""
     half=Q(1,2)
+    if cross_hinge:
+        radius=Q(".0175")
+        ratio=(half-radius,half+radius)
+        return [(ratio,ratio,(beta.lo-radius,beta.hi+radius))]
     if polynomial_local:
         margin=min(beta.lo-half,1-beta.hi) if upper_hinge else min(beta.lo,half-beta.hi)
         cap=Q(".018") if upper_hinge else Q(".023")
@@ -196,15 +220,17 @@ def local_boxes(beta,upper_hinge,polynomial_local):
     ]
 
 
-def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,polynomial_local):
+def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hinge,polynomial_local,row_efficiency):
     qc=(qlo+qhi)/2
     rad=(qhi-qlo)/2
     qi=Interval(qlo,qhi)
     betac=center_beta(qc,stationary,limits)
     bc=(betac.lo+betac.hi)/2
-    shifted={name:recenter_ratio(model,(bc,qc)) for name,model in models.items()}
-    rootpoly=recenter(stationary,(bc,qc))
-    def root_test(b0):return Evaluation((Interval.point(b0-bc),qi-qc)).poly(rootpoly)
+    shifted={side:{name:recenter_ratio(model,(bc,qc)) for name,model in branch.items()}
+             for side,branch in models.items()}
+    rootpolys={side:recenter(poly,(bc,qc)) for side,poly in stationary.items()}
+    def root_test(b0):
+        return Evaluation((Interval.point(b0-bc),qi-qc)).poly(model_at_bias(rootpolys,b0))
     bw=rad
     while True:
         blo,bhi=betac.lo-bw,betac.hi+bw
@@ -212,19 +238,32 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,polynomi
         if root_test(blo).lo>0>root_test(bhi).hi:break
         bw*=2
     bi=Interval(blo,bhi)
-    ev=Evaluation((bi-bc,qi-qc))
-    evc=Evaluation((betac-bc,ZERO))
-    quantities={name:ev.ratio(model) for name,model in shifted.items()}
+    def evaluate_bias(bias,activation,keys):
+        values={name:[] for name in keys}
+        for side,branch in shifted.items():
+            lo,hi=(Q(1,2),Q(1)) if side else (Q(0),Q(1,2))
+            lo,hi=max(lo,bias.lo),min(hi,bias.hi)
+            if lo<=hi:
+                ev=Evaluation((Interval(lo,hi)-bc,activation-qc))
+                for name in keys:
+                    values[name].append(ev.ratio(branch[name]))
+        return {name:Interval(min(iv.lo for iv in intervals),max(iv.hi for iv in intervals))
+                for name,intervals in values.items()}
+    quantities=evaluate_bias(bi,qi,next(iter(shifted.values())))
     try:
         beta_derivative=-quantities["sq"]/quantities["sb"]
     except AssertionError as error:
         raise Uncertified("root curvature unresolved") from error
     A_der=quantities["Aq"]
     K_der=quantities["Kq"]+quantities["Kb"]*beta_derivative
-    Ac,Kc=(evc.ratio(shifted[name]) for name in ("A","K"))
+    center=evaluate_bias(betac,Interval.point(qc),("A","K"))
+    Ac,Kc=center["A"],center["K"]
     A=Ac+A_der*(qi-qc)
     tangent=Kc+K_der*(qi-qc)
-    if tangent.hi>=0:raise Uncertified("tangent sign")
+    if row_efficiency:
+        if tangent.lo<=0:raise Uncertified("row-efficiency tangent sign")
+    elif tangent.hi>=0:
+        raise Uncertified("reciprocal tangent sign")
     Ubound=(qc-3*Ac+(1-3*A_der)*(qi-qc)).hi
     var=Interval.point(qc/3-qc*qc/4)+(Q(1,3)-qi/2)*(qi-qc)
     if Ubound>=var.lo:raise Uncertified("compact length lower bound")
@@ -232,15 +271,18 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,polynomi
     while (1-amin)**2*var.lo<=Ubound:amin*=Q(4,5)
     while qlo/3*((amax-1)/(amax+1))**2<=Ubound:amax*=Q(5,4)
     max_ratio=Q(1)
-    while 4*max_ratio**2<=amax/amin:max_ratio*=Q(5,4)
-    min_ratio=1/(4*max_ratio)
+    inverse_cap_squared=1 if row_efficiency else 4
+    while inverse_cap_squared*max_ratio**2<=amax/amin:max_ratio*=Q(5,4)
+    min_ratio=Q(0) if row_efficiency else 1/(4*max_ratio)
 
     translated,reference=local_data
-    fixture=local_boxes(bi,upper_hinge,polynomial_local)
+    fixture=local_boxes(bi,upper_hinge,cross_hinge,polynomial_local)
     for (ul,uh),(vl,vh),(bl,bh) in fixture:
         assert ul<Q(1,2)<uh and vl<Q(1,2)<vh
         assert bl<bi.lo<=bi.hi<bh and 1-uh-vh+bl>0
-        if upper_hinge:
+        if cross_hinge:
+            assert 0<bl and bh<ul+vl
+        elif upper_hinge:
             assert max(uh,vh)<bl and bh<ul+vl
         else:
             assert 0<bl and bh<min(ul,vl)
@@ -253,6 +295,8 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,polynomi
         "localBoxes":[[list(map(float,span)) for span in box] for box in fixture],
         "localReference":list(map(float,reference)),
         "polynomialLocal":polynomial_local,
+        "crossHinge":cross_hinge,
+        "rowEfficiency":row_efficiency,
         "localModel":{":".join(map(str,key)):[[[*powers,float(c)] for powers,c in poly] for poly in model]
                       for key,model in translated.items()},
     }
@@ -277,22 +321,37 @@ def main():
     parser.add_argument("hi",type=Q)
     parser.add_argument("--width",type=Q,default=Q(1,512))
     parser.add_argument("--jobs",type=int,default=1)
-    parser.add_argument("--upper-hinge",action="store_true")
+    chambers=parser.add_mutually_exclusive_group()
+    chambers.add_argument("--upper-hinge",action="store_true")
+    chambers.add_argument("--cross-hinge",action="store_true")
     parser.add_argument("--polynomial-local",action="store_true")
+    parser.add_argument("--row-efficiency",action="store_true")
     args=parser.parse_args()
     if not 0<args.lo<args.hi<1 or args.width<=0 or args.jobs<1:
         parser.error("require 0<lo<hi<1, positive width, and at least one worker")
-    upper=args.upper_hinge
-    polynomials=upper or args.polynomial_local
+    upper,cross=args.upper_hinge,args.cross_hinge
+    row_efficiency=args.row_efficiency
+    polynomials=upper or cross or args.polynomial_local or row_efficiency
     limits=(Q(1,2),Q(1)) if upper else (Q(0),Q(1,2))
-    H,C=row_moments(upper)
-    stationary,models=center_models(H,C)
+    if cross:
+        limits=(Q(0),Q(1))
+    sides=(False,True) if cross else (upper,)
+    symmetric_moments={side:row_moments(side,side) for side in sides}
+    stationary,models={},{}
+    for side,(H,C) in symmetric_moments.items():
+        stationary[side],models[side]=center_models(H,C,row_efficiency)
     qref=(args.lo+args.hi)/2
     betac=center_beta(qref,stationary,limits)
     bmid=(betac.lo+betac.hi)/2
     reference=(Q(1,2),Q(1,2),bmid,qref)
-    local_models=cleared_hessian if polynomials else moment_derivatives
-    translated=local_models(H,C,reference)
+    if cross:
+        translated={(int(a),int(b),*key):value
+                    for a,b in product((False,True),repeat=2)
+                    for key,value in cleared_hessian(*row_moments(a,b),reference,row_efficiency).items()}
+    elif polynomials:
+        translated=cleared_hessian(*symmetric_moments[upper],reference,row_efficiency)
+    else:
+        translated=moment_derivatives(*symmetric_moments[upper],reference)
     n=ceil((args.hi-args.lo)/args.width)
     step=(args.hi-args.lo)/n
     original=[(args.lo+i*step,args.lo+(i+1)*step) for i in range(n)]
@@ -306,7 +365,7 @@ def main():
         while pending:
             lo,hi=pending.pop()
             try:
-                verify_slab(lo,hi,stationary,models,limits,local_data,upper,polynomials)
+                verify_slab(lo,hi,stationary,models,limits,local_data,upper,cross,polynomials,row_efficiency)
             except Uncertified as error:
                 if hi-lo<=Q(1,2**20):raise
                 midpoint=(lo+hi)/2

@@ -28,6 +28,16 @@ const maxabs=x=>Math.max(Math.abs(x[0]),Math.abs(x[1]));
 const ps=u=>{const a=scale(square(u),4);return div(sub(a,one),add(a,one));};
 const ps1=u=>div(scale(u,16),square(add(one,scale(square(u),4))));
 const ps2=u=>{const w=square(u), x=add(one,scale(w,4));return div(scale(sub(one,scale(w,12)),16),mul(square(x),x));};
+const rowEfficiency=fixture.rowEfficiency===true;
+const efficiencyDen=(u,v)=>add(one,add(square(u),square(v)));
+const potential=rowEfficiency
+    ?(u,v)=>sub(div(one,efficiencyDen(u,v)),div(two,point(3)))
+    :(u,v)=>add(ps(u),ps(v));
+const potentialDerivative=rowEfficiency
+    ?(u,v)=>div(scale(u,-2),square(efficiencyDen(u,v)))
+    :u=>ps1(u);
+const efficiencyHessianOwn=(u,v)=>div(sub(scale(square(u),8),scale(efficiencyDen(u,v),2)),pow(efficiencyDen(u,v),3));
+const efficiencyHessianCross=(u,v)=>div(scale(mul(u,v),8),pow(efficiencyDen(u,v),3));
 const CUBE=Array.from({length:8},(_,f)=>Array.from({length:8},(_,m)=>m).filter(m=>(m&f)==m));
 const counts=Array.from({length:8},(_,f)=>(f&1)+((f>>1)&1)+((f>>2)&1));
 // Each partner has its atom at zero (p=0) or one (p=1), with both
@@ -73,23 +83,24 @@ function moments(U,V,B,pA,pB) {
    H[0]=Math.max(0,H[0]);C[0]=Math.max(0,C[0]);
    return [H,C,h,c,H0,C0,HQ,CQ];
 }
-const T0=add(A,scale(K,2));
+const T0=rowEfficiency?sub(A,div(mul(two,K),point(3))):add(A,scale(K,2));
 assert(T0[0]>div(mul(sub(one,point(.8125**3)),q),point(3))[1]);
 function reject(box,pA,pB){
    const [UI,VI,BI]=box;
    if(BI[0]>=add(UI,VI)[1])return true; // affine checked separately
-   const T=add(A,mul(K,add(ps(UI),ps(VI))));
+   const T=add(A,mul(K,potential(UI,VI)));
+   if(rowEfficiency && T[0]>div(q,point(3))[1])return true;
    if(BI[1]<0 && T[0]>div(mul(sub(one,mul(square(point(BI[1])),point(-BI[1]))),q),point(3))[1])return true;
    const center=box.map(z=>point((z[0]+z[1])*.5));
    const radii=box.map((z,i)=>point(sub(z,center[i]).reduce((a,b)=>Math.max(a,Math.abs(b)),0)));
    const [U,V,B]=center;
    const [H,C,h,c,H0,C0,HQ,CQ]=moments(U,V,B,pA,pB);
-   const P=add(ps(U),ps(V));
+   const P=potential(U,V);
    const Tmid=add(A,mul(K,P));
    const Tcenter=add(Ac,mul(Kc,P)), Tq=add(Ad,mul(Kd,P));
    // Preserve the cancellation at the center activation before bounding
-   // the change in TH-C^2 using its activation derivative.'"
-   const t=[mul(K,ps1(U)),mul(K,ps1(V)),zero];
+   // the change in TH-C^2 using its activation derivative.
+   const t=[mul(K,potentialDerivative(U,V)),mul(K,potentialDerivative(V,U)),zero];
    const mid0=sub(mul(Tcenter,H0),square(C0));
    const mder=sub(add(mul(Tq,H),mul(Tmid,HQ)),scale(mul(C,CQ),2));
    const initial=sub(mid0,scale(qrad,maxabs(mder)));
@@ -101,11 +112,21 @@ function reject(box,pA,pB){
    const e2=add(square(dr),mul(variance,add(square(radii[0]),square(radii[1]))));
    const C2=mul(e2,mean);
    // H is convex. C has the global Taylor remainder bounded by C2.
-   const E2=scale(mul(point(maxabs(K)),add(scale(square(radii[0]),maxabs(ps2(UI))),scale(square(radii[1]),maxabs(ps2(VI))))),.5);
+   const hessianRemainder = rowEfficiency
+       ? add(add(scale(square(radii[0]),maxabs(efficiencyHessianOwn(UI,VI))),
+                 scale(square(radii[1]),maxabs(efficiencyHessianOwn(VI,UI)))),
+             scale(mul(radii[0],radii[1]),2*maxabs(efficiencyHessianCross(UI,VI))))
+       : add(scale(square(radii[0]),maxabs(ps2(UI))),scale(square(radii[1]),maxabs(ps2(VI))));
+   const E2=scale(mul(point(maxabs(K)),hessianRemainder),.5);
    const penalty=add(add(mul(E2,H),mul(add(D(t),E2),D(h))),add(scale(mul(C,C2),2),square(add(D(c),C2))));
    return lower1[0]>penalty[1];
 }
 function verifyAffine(){
+   if(rowEfficiency){
+      assert(T0[0]>square(mean)[1] && K[0]>variance[1],"affine efficiency bound");
+      console.log("affine efficiency bound certified");
+      return;
+   }
    let stk=[[...range]];let n=0;
    while(stk.length){
       const [U,V]=stk.pop();n++;
@@ -124,7 +145,9 @@ function split(stack,box,weights) {
    const l=box.slice(),r=box.slice();l[d]=[box[d][0],m];r[d]=[m,box[d][1]];
    stack.push(l,r);
 }
-const range=[around(...fixture.ratios),around(...fixture.ratios)];
+const ratioSpan=around(...fixture.ratios);
+if(rowEfficiency)ratioSpan[0]=0;
+const range=[ratioSpan,ratioSpan];
 const locals=(fixture.localBoxes||[fixture.localBox]).map(box=>box.map(span=>within(...span)));
 
 function positiveDefinite3(mat){
@@ -176,11 +199,26 @@ function verifyClearedLocal(){
       const box=stack.pop();
       assert(++count<20000,"local cleared Hessian budget");
       const evaluate=polynomialEvaluator(box,origin);
-      const matrix=Array.from({length:3},()=>Array(3));
-      for(let i=0;i<3;i++)for(let j=i;j<3;j++){
-         matrix[i][j]=matrix[j][i]=evaluate(data[[i,j].join(":")]);
+      const [u,v,b]=box;
+      const prefixes=[];
+      if(fixture.crossHinge){
+         // In overlapping boxes, certify every possible hinge sign.
+         for(const a of [0,1])for(const d of [0,1]){
+            if(a?b[1]<u[0]:b[0]>u[1])continue;
+            if(d?b[1]<v[0]:b[0]>v[1])continue;
+            prefixes.push(`${a}:${d}:`);
+         }
+      }else{
+         prefixes.push("");
       }
-      if(!positiveDefinite3(matrix))split(stack,box,[1,1,1]);
+      const certified=prefixes.every(prefix=>{
+         const matrix=Array.from({length:3},()=>Array(3));
+         for(let i=0;i<3;i++)for(let j=i;j<3;j++){
+            matrix[i][j]=matrix[j][i]=evaluate(data[`${prefix}${i}:${j}`]);
+         }
+         return positiveDefinite3(matrix);
+      });
+      if(!certified)split(stack,box,[1,1,1]);
    }
    console.log(String(count)+" local cleared Hessian boxes");
 }

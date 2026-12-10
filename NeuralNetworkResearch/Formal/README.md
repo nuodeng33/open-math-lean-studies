@@ -14,6 +14,18 @@ The current development project keeps imports at the level of proof modules. Lak
 
 `lake build` builds the five groups. Use `lake build +MAISPhaseSymmetry` to build just that Lean module and its imports. Run the independent O5 checkpoint after building its dependencies with `lake env lean --trust=0 O5KernelCheckpoint.lean`. For the direct import table with Python 3.11 or newer, run `python audit_imports.py`; pass `--ref` to inspect a fixed Git revision.
 
+## O4 packing and row efficiency
+
+| Lean theorem | Verified claim |
+| --- | --- |
+| [`MAIS.O4FirstCap.simplex_clipping_gain`](MAISO4FirstCap.lean) | For the stated affine simplex predictions and the shared sparse-uniform product law, the exact clipping-box probability gives a strictly positive total clipping gain for every $n\ge2$ and $0\le S<1$. |
+| [`MAIS.O4RowEfficiency.sum_rowEfficiency_le_trace`](MAISO4RowEfficiency.lean) | For real matrices with $P^\top=P$, $P^2=P$ and $GP=G$, the sum of the squared diagonal entries of $G$ divided by their row squared norms is at most $\operatorname{tr}P$. Zero rows have efficiency zero. |
+| [`MAIS.O4RowEfficiency.sum_rowEfficiency_le_rank`](MAISO4RowEfficiency.lean) | The sum of row efficiencies of any finite real square matrix is at most its rank. The proof projects onto the row space and applies the trace bound. |
+
+Both modules passed a targeted Lake build and direct Lean checks with `--trust=0`. The theorem axiom reports list `propext`, `Classical.choice` and `Quot.sound`.
+
+The first-cap theorem still needs the tied simplex encoder construction, its affine baseline expectation, the packing lower bound and the comparison with the constrained infimum. The optimizer comparisons using row gain and the interval certificates are recorded in the [O4 audit](../A4-AUDIT.md).
+
 ## O48 and O49 clipping witnesses
 
 [MAISClipping.lean](MAISClipping.lean) defines the two-feature expectation by
