@@ -1,0 +1,42 @@
+Verified 2026-12-10 19:02:01 +08:00
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+
+All dependency cache revisions match NeuralNetworkResearch/Formal/lake-manifest.json.
+plausible dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805
+LeanSearchClient 99657ad92e23804e279f77ea6dbdeebaa1317b98
+importGraph d768126816be17600904726ca7976b185786e6b9
+proofwidgets 556caed0eadb7901e068131d1be208dd907d07a2
+aesop 725ac8cd67acd70a7beaf47c3725e23484c1ef50
+Qq dea6a3361fa36d5a13f87333dc506ada582e025c
+batteries 8da40b72fece29b7d3fe3d768bac4c8910ce9bee
+Cli 91c18fa62838ad0ab7384c03c9684d99d306e1da
+mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+
+MAISExtraStorage.lean SHA-256 090B7A7B1B6DF319BCE591C588AACCB811F307CA94E6D7DE8B5810D38F84C60F
+MAISAlignmentFrontier.lean SHA-256 3345FA194595088D5F9F104717BA9665C73BDB7E7325317992D19442A8759F56
+.lake/build/lib/lean/MAISAlignmentFrontier.olean SHA-256 3D08458B9AFA053CB2495FD8FF599BFF89B373C362B4E35AB335F05243B931EE
+
+Working directory: E:/mais-neural-research/NeuralNetworkResearch/Formal
+Lean binary: E:/open-math-lab/MatrixFormal/.tools/lean-4.24.0-windows/bin/lean.exe
+LEAN_PATH: project .lake/build/lib/lean and the package build dirs under E:/open-math-lab/MatrixFormal/.lake/packages
+Command: lean -o .lake/build/lib/lean/MAISExtraStorage.olean MAISExtraStorage.lean
+Source check found no sorry, admit, native_decide or axiom declarations.
+
+'MAIS.ExtraStorage.trial_risk_mixture_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.ExtraStorage.trial_risk_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.ExtraStorage.tiedRisk_one_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.ExtraStorage.constant_rows_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.ExtraStorage.dropped_column_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.ExtraStorage.dropped_column_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.ExtraStorage.all_three_of_risk_le_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.ExtraStorage.all_three_at_one_in_ten_thousand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.ExtraStorage.trial_stores_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.ExtraStorage.tied_zero_columns_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.ExtraStorage.support_count_of_risk_lt_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.ExtraStorage.all_columns_of_risk_lt_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.ExtraStorage.one_axis_infimum_lt_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.ExtraStorage.dropped_column_gap_at_one_in_ten_thousand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.ExtraStorage.axis_with_three_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean exit code 0
+Emitted .lake/build/lib/lean/MAISExtraStorage.olean (2043048 bytes)

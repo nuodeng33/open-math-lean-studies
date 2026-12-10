@@ -1,6 +1,6 @@
 name = "MAISFormal"
 version = "0.1.0"
-defaultTargets = ["MAISClipping", "MAISDecay", "MAISCoherence", "MAISAlignment", "MAISTiltedPair", "MAISAlignmentFrontier", "MAISDecayObjective", "MAISCosetSelection", "MAISPhaseSymmetry"]
+defaultTargets = ["MAISClipping", "MAISDecay", "MAISCoherence", "MAISAlignment", "MAISTiltedPair", "MAISAlignmentFrontier", "MAISDecayObjective", "MAISCosetSelection", "MAISPhaseSymmetry", "MAISExtraStorage", "MAISPlanarCoding", "MAISSingleNeuronSpectrum"]
 
 [[lean_lib]]
 name = "MAISClipping"
@@ -28,6 +28,15 @@ name = "MAISCosetSelection"
 
 [[lean_lib]]
 name = "MAISPhaseSymmetry"
+
+[[lean_lib]]
+name = "MAISExtraStorage"
+
+[[lean_lib]]
+name = "MAISPlanarCoding"
+
+[[lean_lib]]
+name = "MAISSingleNeuronSpectrum"
 
 [[require]]
 name = "mathlib"

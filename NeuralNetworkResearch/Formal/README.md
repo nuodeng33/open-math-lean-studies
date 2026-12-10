@@ -46,3 +46,5 @@ frame estimates and pair integral in a third module.
 [The accurate coset circuits](COSET-SELECTION.md) verify exact ReLU scores and margins on all S5 multiplication inputs at the common decay, with all 128 gates used. The selection and attraction proofs are given in the manuscript.
 
 [O51 balanced-pair exclusion](PHASE-SYMMETRY.md) treats unequal importance, positive penalty and arbitrary biases in the physical two-feature loss.
+
+[The O49 three-feature certificate](EXTRA-STORAGE.md) integrates all eight supports and certifies that dropping a column loses at the explicit three-feature parameters. [The O45 singleton ray calculation](PLANAR-CODING.md) evaluates its population gain and characterizes diagonal equality; the multiray dictionary conclusions have classical proofs. [The O92 spectral obstruction](O92-SPECTRUM.md) verifies the finite addition table, limiting extremum constraints and the exclusion of a single Fourier class under the named trajectory hypotheses.
