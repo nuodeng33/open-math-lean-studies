@@ -1,0 +1,117 @@
+"""Verify the all-sparsity scalar profile of the symmetric equilateral trial."""
+
+from fractions import Fraction as Q
+from itertools import product
+from math import factorial, prod
+
+import sympy as sp
+
+from exact_support_loss import conditional_output
+
+
+def chamber_moments(b, q, midpoint):
+    """H=E[(D+b)_+^2] and C=E[X(D+b)_+] on one bias chamber."""
+    entries = (sp.Integer(1), -sp.Rational(1,2), -sp.Rational(1,2))
+    H = C = sp.Integer(0)
+    for support in product((0,1), repeat=3):
+        coeffs = tuple(g for g, present in zip(entries,support) if present)
+        size = len(coeffs)
+        degree = 2+size
+        denom = sp.Rational(factorial(degree),2)*prod(coeffs)
+        square = own_derivative = sp.Integer(0)
+        for mask in product((0,1), repeat=size):
+            vertex = b+sum(g*z for g,z in zip(coeffs,mask))
+            if vertex.subs(b,midpoint) > 0:
+                sign = (-1)**(size-sum(mask))
+                square += sign*vertex**degree
+                if support[0] and mask[0]:
+                    own_derivative += sign*degree*vertex**(degree-1)
+        weight = q**size*(1-q)**(3-size)
+        H += weight*square/denom
+        if support[0]:
+            C += weight*(own_derivative-square)/(2*denom)
+    return sp.expand(H), sp.expand(C)
+
+
+def transform(poly, variable, x, lo, hi):
+    degree = sp.Poly(poly,variable).degree()
+    return sp.Poly(sp.cancel((1+x)**degree*poly.subs(variable,(lo+hi*x)/(1+x))),x)
+
+
+def verify_sign(poly, s, x, sign):
+    coefficients = transform(poly,s,x,0,1).all_coeffs()
+    assert any(sign*c > 0 for c in coefficients)
+    assert all(sign*c >= 0 for c in coefficients)
+
+
+def verify_ordered_sign_changes(polys, bounds, s, x):
+    previous = sp.Integer(1)
+    for poly, (lo,hi) in zip(polys,bounds,strict=True):
+        lo, hi = sp.Rational(lo,100), sp.Rational(hi,100)
+        signs = [
+            sp.sign(c) for c in reversed(transform(poly,s,x,0,1).all_coeffs())
+            if c != 0
+        ]
+        assert signs[0] == 1 and signs[-1] == -1
+        assert signs.count(1)+signs.count(-1) == len(signs)
+        assert all(a >= b for a,b in zip(signs,signs[1:]))
+        assert lo < hi < previous and poly.subs(s,lo) > 0 > poly.subs(s,hi)
+        previous = lo
+
+
+def exact_moments(b, q):
+    H = C = Q(0)
+    coeffs = (Q(1),-Q(1,2),-Q(1,2))
+    for support in product((0,1),repeat=3):
+        active = tuple(g for g, present in zip(coeffs,support) if present)
+        weight = q**len(active)*(1-q)**(3-len(active))
+        square, twice_cross = conditional_output(active,b,0 if support[0] else None)
+        H += weight*square
+        C += weight*twice_cross/2
+    return H,C
+
+
+def check_profile():
+    b,q,s,x = sp.symbols("b q s x")
+    middle = sp.Rational(1,2)
+    low = chamber_moments(b,q,sp.Rational(1,4))
+    high = chamber_moments(b,q,sp.Rational(3,4))
+    for lhs,rhs in zip(low,high):
+        for order in (0,1):
+            assert sp.expand((sp.diff(lhs-rhs,b,order)).subs(b,middle)) == 0
+    for (H,C), b0 in zip((low,high),(Q(1,4),Q(3,4)),strict=True):
+        for q0 in (Q(1,5),Q(1,2),Q(9,10)):
+            expected = exact_moments(b0,q0)
+            assert tuple(f.subs({b:b0,q:q0}) for f in (H,C)) == expected
+
+    L,R = (sp.expand(2*C.diff(b)*H-C*H.diff(b)) for H,C in (low,high))
+    for derivative in (L,R):
+        assert sp.Poly(derivative,q).nth(0) == 0
+    Lq, Rq = (sp.cancel(f/q).subs(q,1-s) for f in (L,R))
+    lpoly = transform(Lq,b,x,0,middle)
+    rpoly = transform(Rq,b,x,middle,1)
+    assert lpoly.degree() == rpoly.degree() == 9
+
+    verify_sign(lpoly.nth(0),s,x,1)
+    verify_ordered_sign_changes(
+        [lpoly.nth(j) for j in range(1,10)],
+        [(64,65),(56,57),(51,52),(46,47),(42,43),(38,39),(33,34),(28,29),(22,23)],
+        s,x,
+    )
+    verify_ordered_sign_changes(
+        [rpoly.nth(j) for j in range(5)],
+        [(22,23),(18,19),(13,14),(8,9),(2,3)],
+        s,x,
+    )
+    for j in range(5,10):
+        verify_sign(rpoly.nth(j),s,x,-1)
+    crossing = 11*s**5-1363*s**4-882*s**3-12294*s*s-1929*s+1097
+    assert sp.expand(rpoly.nth(0)-crossing/46080) == 0
+    assert sp.expand(lpoly.nth(9)-rpoly.nth(0)) == 0
+    assert crossing.subs(s,sp.Rational("0.22851219")) > 0
+    assert crossing.subs(s,sp.Rational("0.22851221")) < 0
+
+
+if __name__ == "__main__":
+    check_profile()
+    print("equilateral symmetric profile: exact moments, ordered roots and bias chamber crossing passed")

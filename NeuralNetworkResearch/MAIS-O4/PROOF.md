@@ -1,6 +1,6 @@
 # O4 — semialgebraic performance frontiers and a strict coherence jump
 
-The [subsequent audit and proof](ATTAINMENT-AND-PLANAR-JUMPS.md) establish attainment, right continuity, and three explicit jumps for five planar features. They also spell out the identically-zero slicing case in §1 below.
+The [subsequent audit and proof](ATTAINMENT-AND-PLANAR-JUMPS.md) establish attainment, right continuity, and three explicit jumps for five planar features. They also spell out the identically-zero slicing case in §1 below. The [affine simplex comparison](SIMPLEX-JUMPS.md) establishes the first packing jump at every sparsity and bounds the general critical cap.
 
 Source: [MAIS-O4, Problem 5.1](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O4.md), [MAIS-A4](https://github.com/Math-for-AI-Safety/MAIS/tree/main/agendas/A4). AI-assisted candidate partial theorem, 2026-12-10. No external acceptance, priority claim, or Lean verification.
 
