@@ -1,3 +1,48 @@
+O45 fixed-width recovery decision replay, 2026-12-11 (Asia/Shanghai)
+Verified proof, manuscript and replay source: 99e59b69563f0ffb3ad12f28e2d7b3b9961db0ba
+Verified Formal subtree: 9f2ab26ee25faea655a78d55b5229d8708140a7a
+Previous replay: 7085e71808206995ce1932e2538c4860f0beaa57
+
+Full Lake build: exit 0, 3492 jobs, 498 named results.
+All 492 prior reports have identical sorted axiom sets.
+MAISO45ClippedArea.lean with --trust=0: exit 0, 4 named reports.
+MAISO45AreaKernel.lean with --trust=0: exit 0, 4 named reports.
+MAISO45RecoveryDecision.lean with --trust=0: exit 0, 5 named reports.
+MAISRealQuantifierElimination.lean with --trust=0: exit 0, 3 named reports.
+MAISO51CandidateElimination.lean with --trust=0: exit 0, 12 named reports.
+The 6 new reports use only Classical.choice, Quot.sound, and propext.
+The existing two linter warnings still appear. The lockfile is unchanged.
+
+Direct project-local imports of MAISO45RecoveryDecision:
+MAISO45OptimalDictionaries, MAISRealQuantifierElimination.
+The new source shares the existing MAISO45AreaKernel Lake target.
+The O51 candidate module reuses the same finite Boolean formula operations.
+No previously registered target was removed.
+
+Given an exact population gain graph, the O45 decision seed quantifies
+both rows of a width-d dictionary, enforces distinct unit atoms, and
+checks the failure of injective matching at the attained optimal gain.
+Lean proves that matching failure is equivalent to the Hall obstruction.
+The large-penalty rejection is verified against the original objective.
+Lean also bounds the number of candidate cuts of the vertical slicer
+with n affine guards by n+(n+2)^2. The remaining formalization is
+the finite real-arithmetic generation of the complete gain graph from
+the physical dictionary parameters.
+
+All six Python exact-arithmetic scripts and the existing Lean
+quantifier-elimination fixture with --trust=0 passed.
+MAIS-O45.pdf: 10 pages, SHA256 b119d8980edfe52e6aac00c0ce41a0341f52369f1bbe4693a5237bbd16f67657
+Compiled from the corresponding LaTeX with Tectonic. Page 10 was
+rendered and inspected for the updated reproducibility text.
+
+New named axiom reports
+MAIS.O45ClippedArea.card_criticalCuts_le: Classical.choice, Quot.sound, propext
+MAIS.O45RecoveryDecision.dictionaryRecoveryFormula_correct: Classical.choice, Quot.sound, propext
+MAIS.O45RecoveryDecision.dictionaryRecovery_eliminate_correct: Classical.choice, Quot.sound, propext
+MAIS.O45RecoveryDecision.holds_gainGraph: Classical.choice, Quot.sound, propext
+MAIS.O45RecoveryDecision.recovery_eliminate_correct: Classical.choice, Quot.sound, propext
+MAIS.O45RecoveryDecision.recovery_iff_greatest_and_no_obstruction: Classical.choice, Quot.sound, propext
+
 O51 candidate elimination and physical threshold replay, 2026-12-11 (Asia/Shanghai)
 Verified proof, manuscript and replay source: e583bed0ba64ce8649feb6f57b752317b656b72c
 Verified Formal subtree: 3af36934a226170533bf9d92b481cb598895a466
