@@ -1,6 +1,7 @@
-"""Verify the two row bounds for the second packing cap at q=147/200."""
+"""Verify the two second-cap row bounds at either certified activation anchor."""
 
 from fractions import Fraction as Q
+import argparse
 import json
 from pathlib import Path
 import subprocess
@@ -10,8 +11,7 @@ from verify_equilateral_tangent_slab import center_beta, center_models, Evaluati
 from verify_four_line_local_switch import Interval
 
 
-def verify_second_cap():
-    q = Q(147,200)
+def verify_second_cap(q):
     L = Q(7,20)**3/12-Q(7,20)**4/20
     assert Q(18,25)*(Q(7,4)-Q(7,20)-Q(1,500))>1
     assert Q(1,60)>L
@@ -38,4 +38,6 @@ def verify_second_cap():
 
 
 if __name__ == "__main__":
-    verify_second_cap()
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--activation",type=Q,default=Q(147,200),choices=(Q(147,200),Q(37,50)))
+    verify_second_cap(parser.parse_args().activation)
