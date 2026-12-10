@@ -12,6 +12,13 @@ MF-25 asks which degrees admit approximation of every real target by **outputs o
 | What changes when the closure includes all output degrees? | The full-output real Zariski closure contains every polynomial through degree 32, and its Euclidean closure contains every polynomial through degree 31. These bounds refute the value 30 for the real clause of the published closure conjecture. [Lean proof](MatrixFormal/MatrixCertificates/Degree31AmbientClosure.lean) · [Archived preprint](https://doi.org/10.5281/zenodo.24690891) |
 | What is known for an individual degree-32 example? | The degree-32 Taylor polynomial of the exponential has exact real cost six. [Lean theorem](MatrixFormal/MatrixCertificates/Taylor32Cost.lean) · [Independent preprint](https://doi.org/10.5281/zenodo.24690907) · [Reproduction package](MultiplicationBudget/degree32/taylor_exp/Taylor32-reproduction.zip) |
 
+## Neural network mathematics
+
+Two preprints by Minrui Xu are available on Zenodo. The [paper index](NeuralNetworkResearch/papers/README.md) links the reproduction packages, verification scope, and all versions.
+
+- **A4.** [Clipped projections in bottleneck ReLU reconstruction, v1](https://doi.org/10.5281/zenodo.25040600).
+- **A5.** [Weight decay and selection of accurate ReLU circuits on finite multiplication tables, v1](https://doi.org/10.5281/zenodo.25040669).
+
 ## Other results
 
 - **Four-stage collocation.** A positive diagonal exists for every geometric grid with nodes $(q^3,q^2,q,1)$ and $1/3\le q\le 1/2$, making the fourth power of the iteration matrix zero. [Lean theorem](MatrixFormal/MatrixCertificates/Result.lean) · [Paper draft](MatrixResearch/manuscript.pdf)
