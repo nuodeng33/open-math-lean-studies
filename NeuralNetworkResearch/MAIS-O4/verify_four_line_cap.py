@@ -55,21 +55,32 @@ def check_outer_ratios():
 
 
 def bernstein_positive(expression, variables, intervals):
-    mapped = sp.symbols("x y")
-    changes = {
-        var: lo + (hi - lo)*new
-        for var, new, (lo, hi) in zip(variables, mapped, intervals)
-    }
-    power = sp.Poly(expression.subs(changes, simultaneous=True), *mapped)
-    a, b = power.degree_list()
-    terms = power.terms()
-    for i in range(a + 1):
-        for j in range(b + 1):
-            coefficient = sum(
-                c*sp.Rational(comb(i, k), comb(a, k))*sp.Rational(comb(j, l), comb(b, l))
-                for (k, l), c in terms if k <= i and l <= j
-            )
-            assert coefficient > 0
+    def rational(value):
+        numerator, denominator = sp.Rational(value).as_numer_denom()
+        return Q(int(numerator), int(denominator))
+
+    def basis(degree, interval):
+        lo, hi = map(rational, interval)
+        width = hi - lo
+        # Bernstein coefficient i of the power (lo + width*x)^k.
+        return [
+            [
+                sum(comb(k,j)*lo**(k-j)*width**j*Q(comb(i,j), comb(degree,j))
+                    for j in range(min(i,k) + 1))
+                for k in range(degree + 1)
+            ]
+            for i in range(degree + 1)
+        ]
+
+    power = sp.Poly(expression, *variables)
+    a, b = map(int, power.degree_list())
+    x_basis, y_basis = basis(a, intervals[0]), basis(b, intervals[1])
+    coefficients = {index: rational(value) for index, value in power.terms()}
+    for x_row in x_basis:
+        partial = [sum(x_row[k]*coefficients.get((k,l), 0) for k in range(a + 1))
+                   for l in range(b + 1)]
+        for y_row in y_basis:
+            assert sum(x*y for x, y in zip(partial, y_row)) > 0
 
 
 def check_central_ratios():
@@ -94,7 +105,8 @@ def check_central_ratios():
     xt = sp.expand(u*(nu.diff(t)*den - 2*nu*den.diff(t)))
     tt = sp.expand(nt.diff(t)*den - 2*nt*den.diff(t))
     bernstein_positive(-xx, (u, t), box)
-    bernstein_positive(xx*tt - xt**2, (u, t), box)
+    det = sp.Poly(xx, u, t)*sp.Poly(tt, u, t) - sp.Poly(xt, u, t)**2
+    bernstein_positive(det, (u, t), box)
 
 
 def check_vertex_chambers():
