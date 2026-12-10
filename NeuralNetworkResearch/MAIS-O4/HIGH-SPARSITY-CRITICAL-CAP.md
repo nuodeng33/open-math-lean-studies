@@ -8,7 +8,7 @@ $$
 c^*(m,n,1-q)=1.
 $$
 
-For $m=n+1$, the conclusion holds for the explicit sufficient range $0<q\le 10^{-29}m^{-14}$.
+For $m>2n$, the [general high-sparsity bounds](GENERAL-HIGH-SPARSITY-CRITICAL-BOUNDS.md) give a uniform singleton expansion and a critical-cap limit for fixed excess over $2n$. For $m=n+1$, the conclusion holds for the explicit sufficient range $0<q\le 10^{-29}m^{-14}$.
 
 ## 1. Localization at unit antipodal blocks
 
