@@ -44,3 +44,5 @@ frame estimates and pair integral in a third module.
 [The finite-group cross-entropy objective](DECAY-OBJECTIVE.md) checks the static threshold, unique zero optimum at and above criticality, and attained nonzero minima at positive subcritical decay.
 
 [The accurate coset circuits](COSET-SELECTION.md) verify exact ReLU scores and margins on all S5 multiplication inputs at the common decay, with all 128 gates used. The selection and attraction proofs are given in the manuscript.
+
+[O51 balanced-pair exclusion](PHASE-SYMMETRY.md) treats unequal importance, positive penalty and arbitrary biases in the physical two-feature loss.

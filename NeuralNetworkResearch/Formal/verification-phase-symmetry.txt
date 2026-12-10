@@ -1,0 +1,36 @@
+Verified 2026-12-10 18:15:08 +08:00
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+
+All cached package revisions matched lake-manifest.json.
+plausible dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805
+LeanSearchClient 99657ad92e23804e279f77ea6dbdeebaa1317b98
+importGraph d768126816be17600904726ca7976b185786e6b9
+proofwidgets 556caed0eadb7901e068131d1be208dd907d07a2
+aesop 725ac8cd67acd70a7beaf47c3725e23484c1ef50
+Qq dea6a3361fa36d5a13f87333dc506ada582e025c
+batteries 8da40b72fece29b7d3fe3d768bac4c8910ce9bee
+Cli 91c18fa62838ad0ab7384c03c9684d99d306e1da
+mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+
+MAISPhaseSymmetry.lean SHA-256 33F956ADC353B638A3F6EF050114BA1A8ACF98453814420F7A4D4AD6C2FE7948
+MAISAlignmentFrontier.lean SHA-256 3345FA194595088D5F9F104717BA9665C73BDB7E7325317992D19442A8759F56
+MAISTiltedPair.lean SHA-256 EA4F150D723E4EF4FF010D5E9350B28B388834A5DE2A8243A89DA4039C94283D
+MAISClipping.lean SHA-256 9A62086C5A78B646DF33E5048BF63A3F006C04D69952FE49A56E687B49947E40
+PHASE-SYMMETRY.md SHA-256 0FBAE8A9D072734D498FB84C89C9BA769E16B19EACAE287C36124144B34D8EAD
+
+Working directory NeuralNetworkResearch/Formal
+Toolchain E:/open-math-lab/MatrixFormal/.tools/lean-4.24.0-windows/bin
+Existing local Lake package override .lake/coherence-packages.json
+
+Command: lake --packages=.lake/coherence-packages.json build MAISAlignmentFrontier +Mathlib.Analysis.Calculus.ParametricIntegral
+Build completed successfully (3120 jobs).
+
+Command: lake --packages=.lake/coherence-packages.json env lean -o .lake/build/lib/lean/MAISPhaseSymmetry.olean MAISPhaseSymmetry.lean
+'MAIS.PhaseSymmetry.featureLaw_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.PhaseSymmetry.rowRisk_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.PhaseSymmetry.objective_eq_joint_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.PhaseSymmetry.shared_bias_minimizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.PhaseSymmetry.nonzero_balanced_opposite_not_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean exit code 0
+Emitted MAISPhaseSymmetry.olean (963536 bytes)
