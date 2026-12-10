@@ -1,3 +1,42 @@
+O45 automatic symmetric elimination and rational replay, 2026-12-11 (Asia/Shanghai)
+Verified proof, manuscript and replay source: bf40854a0c925230cd19d154bf7c73f21cb099eb
+Verified Formal subtree: f9df8c1d4b041ed1db4a3e7124ecf4a32979505a
+Previous integration replay: 24da124d75f515922b456ec32b0d823a77040472
+
+Full Lake build: exit 0, 3484 jobs, 468 named results.
+All 463 prior reports have identical sorted axiom sets.
+MAISSymmetricElimination.lean with --trust=0: exit 0, two named reports.
+MAISHermiteQuery.lean with --trust=0: exit 0, 11 named reports.
+MAISPolynomialSigns.lean with --trust=0: exit 0, six named reports.
+The five new reports use only Classical.choice, Quot.sound, and propext.
+The previously recorded two linter warnings also appear.
+The toolchain and package lockfile are unchanged.
+
+Project-local imports
+MAISSymmetricElimination: MAISRealSignature
+MAISHermiteQuery: MAISRealSignature, MAISPolynomialSigns, MAISSymmetricElimination
+MAISSymmetricElimination is also in the existing MAISHermiteQuery Lake target.
+
+Automatic pivot selection and Schur complement recursion compute the
+quadratic signature, and an ordered field embedding preserves the result.
+The Lean theorem covers all specialized coefficients and has a rational
+formulation that decides feasibility over the reals. Mathlib's polynomial
+representation is noncomputable. The Lean matrix test runs four exact
+rational cases with --trust=0. The independent Python/SymPy polynomial
+replay runs seven sign tests and verifies the O51 balanced root interval
+(49/1000, 1/20). All five earlier exact arithmetic scripts reran with exit 0.
+Uniform parameter-dependent elimination still uses the manuscript proof.
+
+MAIS-O45.pdf: 10 pages, SHA256 67925c267342c7f36aca5345bf178aba2929cc0a2afd1e9549e7e61dc53501d2
+Compiled from the corresponding LaTeX with Tectonic and rendered page 10.
+
+New named axiom reports
+MAIS.HermiteQuery.exists_satisfying_iff_hermiteQueryValue: Classical.choice, Quot.sound, propext
+MAIS.HermiteQuery.hasSignature_hermiteQueryValue: Classical.choice, Quot.sound, propext
+MAIS.HermiteQuery.rationalFeasible_correct: Classical.choice, Quot.sound, propext
+MAIS.SymmetricElimination.hasSignature_matrixSignature: Classical.choice, Quot.sound, propext
+MAIS.SymmetricElimination.matrixSignature_map: Classical.choice, Quot.sound, propext
+
 O45 Hermite trace and signature certificate replay, 2026-12-11 (Asia/Shanghai)
 Verified proof and O45 manuscript source: f253402703847c4f999cca7222ec38e478e6dff9
 Verified Formal subtree: da6fa6d471f43f0496f439995657f4d42b2c1b59
