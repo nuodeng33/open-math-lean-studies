@@ -2,7 +2,11 @@
 
 Independent research module in the existing Open Mathematics with Lean 4 repository. Started 2026-12-10. This branch preserves the existing MF-25, Taylor32, collocation and ReLU expressivity work; it does not supersede any of those projects.
 
-## Research ledger
+## Current audited work
+
+Start with the [A4 ledger](A4-AUDIT.md), [A5 ledger](A5-AUDIT.md), [independent referee report](AUDIT-REFEREE.md), and [paper and publication decisions](PUBLICATION-DECISIONS.md). The two English research manuscripts and Chinese guides are filed by mathematical contribution: [clipped projections](papers/clipped-projections/clipped-projections.pdf) · [A4 guide](papers/clipped-projections/READING-GUIDE-zh.md) · [finite-group decay](papers/group-decay/group-decay.pdf) · [A5 guide](papers/group-decay/READING-GUIDE.zh-CN.md). The [Lean package](Formal/README.md) states the formal coverage. Public MAIS threads are listed in the corresponding ledgers.
+
+## Historical ledger at e113c70
 
 The entries below are **AI-assisted candidate mathematical results**, with explicit arguments and reproducible algebra checks where supplied. They are not claims of acceptance by MAIS, priority, peer review or end-to-end Lean verification.
 
@@ -27,7 +31,7 @@ Other queued problem: O62 (exact network width; existing recorded progress by ot
 
 MF-25 asks about limited arithmetic resources; O49 and O62 ask about limited neural computational resources. O48 and O51 study the geometry of optimal representations; O52, O55 and O92 study training dynamics. These are related mathematical questions, not implications of one another.
 
-## Reproduction and integrity
+## Stage 4 reproduction and integrity (historical)
 
 Run from this directory: `python verify_static.py` (SymPy required). The initial exact algebra identities were rechecked locally in the stage 3 replay. This is a check of explicitly stated identities and integrals, **not** an independent verification of every analytic argument. The A4/A5 extension rational constants can be checked with `python verify_agenda_extensions.py`. Run `python verify_stage3.py` for the actually executed stage 3 arithmetic replay, including earlier identities and the new recovery, simplex, and decay bounds. See [stage 3 log](verify_stage3.log), [stage 4 exact arithmetic log](verify_stage4.log), [stage 4 handoff](HANDOFF-STAGE4.md), and [publication plan](PUBLICATION-PLAN.md). The other arguments are classical proofs to be audited; Lean is not yet built for this module. No candidate is to be counted as externally accepted. Preserve the statements, provenance and counterexamples when improving them.
 

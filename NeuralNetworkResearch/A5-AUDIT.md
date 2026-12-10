@@ -35,3 +35,7 @@ This separate Codex re-derivation started from the A5 files at research commit e
 ## Exact checks
 
 From the module directory run **python MAIS-O5/verify_a5_audit.py**. The standard-library checks passed on 10 December 2026. They enumerate the $S_3$ balanced product rectangles and nonempty quadratic target subsets, test a genuinely complex conjugate pair on $C_3$, replay the sign-ray gradients at rational softmax means, and check the explicit cutoff inequality. The ODE, compactness and measure-zero conclusions rely on the proof texts. [Check script](MAIS-O5/verify_a5_audit.py).
+
+## Public contribution threads
+
+The O5 contribution was added to the [existing discussion #41](https://github.com/Math-for-AI-Safety/MAIS/issues/41#issuecomment-7579911851). Other issue-specific contributions are [O52 #59](https://github.com/Math-for-AI-Safety/MAIS/issues/59), [O55 #66](https://github.com/Math-for-AI-Safety/MAIS/issues/66), [O57 #67](https://github.com/Math-for-AI-Safety/MAIS/issues/67), and [O92 #68](https://github.com/Math-for-AI-Safety/MAIS/issues/68). A contribution thread records a submitted argument. Editorial credit and authorship remain for the maintainers to assess.

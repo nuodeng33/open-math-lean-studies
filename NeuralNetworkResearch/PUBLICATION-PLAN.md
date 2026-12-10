@@ -1,6 +1,6 @@
-# MAIS contribution and publication plan (draft; no external submissions)
+# Stage 4 publication proposal (historical)
 
-As of 2026-12-10. This is a proposed organization, not a promise of acceptance or of publication.
+The current organization, submissions, and reasons for each decision are in [PUBLICATION-DECISIONS.md](PUBLICATION-DECISIONS.md). This proposal records the state at research revision e113c70. This is a proposed organization, not a promise of acceptance or of publication.
 
 Source instructions: [CONTRIBUTING](https://github.com/Math-for-AI-Safety/MAIS/blob/main/CONTRIBUTING.md), [solutions](https://github.com/Math-for-AI-Safety/MAIS/blob/main/contributing/solutions.md), [discussion/progress](https://github.com/Math-for-AI-Safety/MAIS/blob/main/contributing/discussion.md). One issue per problem; announce intended work early; post the relevant solution or partial result to the same issue; distinguish completed statements from partial progress. Disclose AI assistance and the human author's actual verification. The automated adversarial review is not journal peer review. Credit and any invitation to coauthor an agenda or paper depend on the current authors' assessment of substantial contribution.
 
