@@ -2,6 +2,7 @@
 
 - [A4 · Clipped projections in bottleneck ReLU reconstruction](#a4--clipped-projections-in-bottleneck-relu-reconstruction)
 - [A5 · Group multiplication, weight decay, and representation selection](#a5--group-multiplication-weight-decay-and-representation-selection)
+- [O5 · Limiting representation-selection law](#o5--limiting-representation-selection-law)
 
 
 ## A4 · Clipped projections in bottleneck ReLU reconstruction
@@ -38,3 +39,9 @@ python MAIS-O49/verify_pair.py
 - **Verification.** Lean checks the width-128 networks, exact scores and all-input classification margins, the common-decay balance, and the static decay threshold and minimizer results. The manuscript and the accompanying proof establish attraction for complete Clarke trajectories, the spectral key sets, and the positive probability bounds. [Attraction proof](https://github.com/nuodeng33/open-math-lean-studies/blob/5d3d3c823bbab8ecb3da880c4875babfde8ba416/NeuralNetworkResearch/MAIS-O57/LIVE-REPLICATION.md).
 - **O52.** The width-independent collapse threshold is identified by a finite variational formula. The requested normalized relative count on growing prime cyclic groups remains open. [Pinned O52 statement](https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/open-problems/MAIS-O52.md).
 - **Publication.** Cite the [Zenodo v1 preprint](https://doi.org/10.5281/zenodo.25040669). [All versions](https://doi.org/10.5281/zenodo.25040668). MAIS review remains pending.
+
+## O5 · Limiting representation-selection law
+
+- [Zenodo v1](https://doi.org/10.5281/zenodo.25053990) · [All versions](https://doi.org/10.5281/zenodo.25053989) · [MAIS O5 discussion](https://github.com/Math-for-AI-Safety/MAIS/issues/41#issuecomment-7588666011).
+- [PDF](release/o5-selection-law/o5-selection-law.pdf), [LaTeX source](release/o5-selection-law/o5-selection-law.tex), [reproduction ZIP](release/o5-selection-law/o5-selection-law-reproduction.zip), [SHA-256](release/o5-selection-law/SHA256SUMS), and [中文导读](release/o5-selection-law/READING-GUIDE.zh-CN.md).
+- The classical proof gives existence for both activations at generic thresholds, non-determinism for nontrivial groups at sufficiently small thresholds, and an exact nonabelian finite-cutoff example. The [pinned research snapshot](https://github.com/nuodeng33/open-math-lean-studies/tree/3a4ce09acae2f98884dff7d4fa407751348d39b0/NeuralNetworkResearch/MAIS-O5) includes the independent AI audit and links to the component Lean checks.

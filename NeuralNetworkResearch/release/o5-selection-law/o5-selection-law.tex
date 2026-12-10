@@ -1,0 +1,272 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\CE}{\ell}
+\newcommand{\E}{\mathbb E}
+\newcommand{\relu}{\operatorname{ReLU}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\title{Normalized logits and representation selection on finite multiplication tables}
+\author{Minrui Xu\\{\small\href{https://orcid.org/0009-0004-9123-7093}{ORCID 0009-0004-9123-7093}}}
+\date{10 December 2026}
+\hypersetup{hidelinks,pdfauthor={Minrui Xu},pdftitle={Normalized logits and representation selection on finite multiplication tables}}
+\begin{document}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\maketitle
+\begin{abstract}
+Positive weight decay may drive every parameter to zero without making the relative spectral weights vanish. On a finite multiplication table, a ReLU gradient trajectory in the Clarke sense nevertheless has either eventually zero centered logits or a limiting normalized centered-logit tensor. For exponential collapse we extract descending rates from the finite spectra of the gate-face quadratic forms, even when successive logit contributions cancel. At the resonant rate an angular estimate in slow time handles the polynomial norm decay. These results give the representation-selection law at all but countably many thresholds for each measurable trajectory selection. For nontrivial groups the law is non-deterministic at sufficiently small generic thresholds. We also give an exact nonabelian example at a specified finite cutoff.
+\end{abstract}
+
+\paragraph{Prior work and scope.}
+MAIS-O5~\cite{MAIS} asks for the limiting selection law, its non-determinism, and a computed nonabelian example. The related decay analysis~\cite{Decay} studies a variational collapse threshold and accurate circuits on $S_5$. Here the observable is the relative spectral weight of the centered logits, including when the entire logit tensor tends to zero. The existential example is at a specified threshold and does not compute the law in a regime with competing detectable classes.
+
+\section{The observable}
+Let $G$ be a finite group, $m\ge1$, and let the logits be
+\[
+ f_\theta(a,b,c)=\sum_{i=1}^{m}\sigma(u_i(a)+v_i(b))w_i(c).
+\]
+The full-table loss is mean cross-entropy for $c=ab$, plus $\lambda\|\theta\|^2$ with $\lambda>0$. The initial coordinates are independent $N(0,\tau^2)$ with $\tau>0$. Let $V(\theta)$ be the logits centered over $c$. The logit inner product is the uniform one on $G^3$; parameter norms are Euclidean. For a nontrivial irreducible representation $\rho$, let $\psi_\rho(a,b,c)=\chi_\rho(abc^{-1})$. The spectral weight $b_{[\rho]}$ is the norm of the projection of $V/\|V\|$ onto the span of the two conjugate character tensors (one tensor if they coincide), or zero if $V=0$. The key set keeps all classes with $b_{[\rho]}\ge\varepsilon$. The statement about thresholds is per fixed measurable assignment of one complete Clarke trajectory to each initialization.
+
+\section{Existence for ReLU}
+\subsection{Face equations and the radial quotient}
+
+Write $g=|G|$, $V(\theta)=F^\circ(\theta)$ for the per-input centered logits, $\ell(V)$ for mean cross-entropy, and $C(\theta)=g^{-2}\sum_{a,b}V(\theta)(a,b,ab)$. Use Euclidean parameter norms. The conclusion for the trivial group is immediate, so take $g>1$. The gates cut parameter space into finitely many relatively open polyhedral cones, including their lower-dimensional faces. On a face of linear span $L$, $V$ agrees with a quadratic polynomial $V_L$ on $L$ and $C(x)=\langle x,A_Lx\rangle$ for a symmetric $A_L:L\to L$. Adjacent formulas agree on their common face and, as polynomials, on its linear span.
+
+At almost every time spent in a face, the velocity is tangent to $L$. This follows by differentiating each zero gate preactivation on its time-level set. The projections onto $L$ of all adjacent chamber gradients of the objective coincide with its gradient restricted to $L$. Thus the actual velocity equals the negative restricted gradient, including for a trajectory sliding on a gate tie. In particular
+
+\[
+ \dot\theta=M_L\theta+e(t),\qquad M_L=2(A_L-\lambda I),\qquad
+ \|e(t)\|\le K\|\theta\|\,\|V(\theta)\| .                                    \tag{1}
+\]
+
+Indeed $D V_L(\theta)=O(\|\theta\|)$, the derivative of $\ell$ at zero gives the term $-C$, and $D\ell(V)-D\ell(0)=O(\|V\|)$ on a bounded ball. The same common tangential derivative gives the chain rule $E'=-\|\dot\theta\|^2$ for $E=\ell(V)+\lambda\|\theta\|^2$. The objective is coercive because cross-entropy is nonnegative. Its bounded trajectory has a compact cluster set at a single limiting energy. Definability (the objective uses polynomial, max, exp and log) gives the Clarke Kurdyka--\L{}ojasiewicz inequality uniformly near that set. For a desingularizing function $\varphi$ and positive energy gap $E-E_\infty$, the energy identity and $\varphi'(E-E_\infty)\operatorname{dist}(0,\partial_C E)\ge1$ give $-(\varphi(E-E_\infty))'\ge\|\dot\theta\|$. Hence the path has finite length. If the gap reaches zero at finite time the energy identity makes the path constant thereafter. See Bolte, Daniilidis, Lewis and Shiota~\cite{BDLS}. To see that the endpoint is critical, take times on the full-measure set of the flow equation with speeds tending to zero, using the integrated energy identity, and pass to the limit in the closed Clarke graph. If this endpoint is nonzero its centered logits are nonzero, by the strictly positive radial derivative of the penalty at any nonzero parameter with zero centered logits. The origin is stationary and (1) prevents any trajectory from arriving there in finite time from a nonzero parameter, or departing there from zero, by Gronwall's inequality.
+
+On a nonconstant trajectory approaching zero put $r=\|\theta\|$, $s=r^2$, $x=\theta/r$, $q=C(x)$, and
+
+\[
+ J(x,s)=\frac{\ell(sV(x))-\log g}{s},\qquad \delta=\lambda+J.
+\]
+
+On each face sphere, with uniform remainders also for the first angular derivative,
+
+\[
+ J=-q+sB(x)+O(s^2),\quad J_s=B(x)+O(s),\quad
+ B(x)=\frac1{2g^2}\sum_{a,b}\operatorname{Var}_{c\sim\mathrm{Unif}(G)} V(x)(a,b,c).            \tag{2}
+\]
+
+Here $B$ restricts to a quartic polynomial $B_L$ on $L$. Convexity of $\ell$ gives $J_s\ge0$. The energy decreases to $\log g$, so $\delta=(E-\log g)/s\ge0$ on this entire trajectory, for all positive $\lambda$. The radial identity and the angular equation on the current face sphere are
+
+\[
+ s'=-4s(\delta+sJ_s)\le0,\qquad x'=-\nabla_{\mathbb S(L)}J,
+ \qquad \delta'=-\|x'\|^2+J_s s'\le-\|x'\|^2 .                               \tag{3}
+\]
+
+The last identity follows by the chain rule on faces, or by differentiating $E=\log g+s\delta$ as in the \href{https://github.com/nuodeng33/open-math-lean-studies/blob/e60203377f9fb84a30773043da66560a39fc0e89/NeuralNetworkResearch/MAIS-O57/CRITICAL-SIGN-SELECTION.md}{critical-decay argument}. Consequently $q$ tends to a number $c\le\lambda$. When $c<\lambda$, (3) gives exponential decay of $r$. Section~\ref{sec:exponential} covers every exponentially decaying trajectory. Section~\ref{sec:borderline} treats $c=\lambda$, where exponential decay is unavailable.
+
+\subsection{Two facts about finitely many quadratic faces}\label{sec:faces}
+
+\textbf{Angular limit with a relative error.} Let $U(t)$, on a time tail, satisfy $U'=D_LU+e$ on the visited faces of a finite conic polyhedral fan. On each face $D_L$ is a symmetric operator on its span $L$. Suppose the quadratic expressions $\langle u,D_Lu\rangle/2$ are the restrictions of one continuous piecewise quadratic function on the fan and $\|e\|\le K e^{-bt}\|U\|$ for some $b>0$. The equation need only hold almost everywhere. If $U$ is nonzero on the tail, there are a real $\nu$, a nonzero vector $W$, and $\gamma>0$ such that
+
+\[
+ e^{-\nu t}U(t)=W+O(e^{-\gamma t}).                                                \tag{4}
+\]
+
+Here and below a zero solution on a tail is handled separately. The same relative error and bounded $D_L$ preclude finite-time arrival at or departure from zero while the estimate holds.
+
+For a proof write $X=U/\|U\|$, $f(X)=\langle X,D_L X\rangle/2$ and $d=2f(X)$. Then $X'=(D_L-dI)X+O(e^{-bt})$ on a face, and $f'=\langle (D_L-dI)X,X'\rangle$. Set $z=e^{-bt}$ and $H=-f+Az^2$. Young's inequality gives $-H'\ge a(\|X'\|^2+z^2)$ for sufficiently large $A$ and some $a>0$. Therefore $f\to f_*$, and a small-speed subsequence on one face shows $d_*=2f_*$ is among the finitely many face eigenvalues. In a face eigenbasis, with $h>0$ the minimum distance from $d_*$ to any *different* eigenvalue, one has
+
+\[
+ |d-d_*|\le h^{-1}\|(D_L-d_*I)X\|^2
+ = h^{-1}\big(\|(D_L-dI)X\|^2+(d-d_*)^2\big).
+\]
+
+If there is no different eigenvalue the left side vanishes identically. Absorbing the squared gap on the tail yields $\sqrt{H-H_\infty}\le K'(\|X'\|+z)$. Hence $H-H_\infty$ decays exponentially, and the inequality for the derivative of the square root bounds the remaining angular length exponentially:
+\[-(\sqrt{H-H_\infty})'\ge a'(\|X'\|+z).\] Finally $(\log\|U\|)'=d+O(e^{-bt})$ and $d-d_*$ decays exponentially. Integration gives (4) with $\nu=d_*$. This is the face estimate underlying the \href{https://github.com/nuodeng33/open-math-lean-studies/blob/e60203377f9fb84a30773043da66560a39fc0e89/NeuralNetworkResearch/MAIS-O52/FREQUENCY-COUNT.md}{single-neuron rate theorem}, used here also for auxiliary vectors.
+
+\textbf{Eigenvector on every remaining face.} Under the hypotheses of (4), after a time $T$ one has $W\in L$ and $D_LW=\nu W$ at almost every time in every visited face. To prove this put $Z=e^{-\nu t}U$, $v=Z-W$. The conic fan is unchanged by this positive rescaling. Every face met at arbitrarily large times has $W$ in its closure, since $Z\to W$ and there are finitely many faces. In particular $W$ belongs to its linear span. Near $W$, let $p(v)$ be the directional derivative at $W$ of the continuous piecewise quadratic function with face formulas $\langle z,(D_L-\nu I)z\rangle/2$. It is a continuous piecewise linear function. Indeed the sign of each strict defining inequality at $W$ is fixed locally, the ties at $W$ are resolved by $v$, and on each resulting face the ordinary linear and quadratic parts of the expansion agree with the adjacent expressions along their shared directions. On the visited face $p(v)=\langle b_L,v\rangle$ with $b_L=(D_L-\nu I)W\in L$. At almost every time there,
+
+\[
+ (p(v))'=\|b_L\|^2+O\big(\|b_L\|(\|v\|+e^{-bt})\big).
+\]
+
+The finite family of nonzero $b_L$ has a positive minimum norm. On a late tail $p(v)$ is therefore nondecreasing, with derivative bounded below by a positive constant during visits to faces with $b_L\ne0$. Its limit is $p(0)=0$, so the total time in those faces is finite. A face with $b_L=0$ must be reached at a finite time, since the time interval is infinite. At that visit $p(v)=\langle 0,v\rangle=0$. Monotonicity and the limit force $p(v)=0$ thereafter, hence $b_L=0$ almost everywhere thereafter. This permits isolated switching times and does not assume eventual residence in a single face.
+
+\subsection{Exponential collapse and cancellation to higher order}\label{sec:exponential}
+
+Suppose $\|\theta(t)\|\le K e^{-bt}$ for some $b>0$. The following induction shows that either $V(\theta(t))$ vanishes identically on a tail, or it has the asymptotic form $e^{\mu t}(V_0+o(1))$ with $V_0\ne0$. Crucially the error in (1) is bounded by $K e^{-bt}\|V(\theta(t))\|$, even after cancellations between neurons.
+
+Maintain a partial parameter expansion
+
+\[
+ P(t)=\sum_{j=1}^k e^{\nu_j t}v_j,\qquad y=\theta-P,\qquad
+ 0>\nu_1>\cdots>\nu_k,\qquad y=o(e^{\nu_k t}).                                   \tag{5}
+\]
+
+Each $v_j$ is nonzero and $M_L v_j=\nu_jv_j$ on almost every occupied tail face (in particular $v_j\in L$ there). Start with the empty sum $P=0$ and $y=\theta$. Equation (1) gives $y'=M_Ly+e$ almost everywhere on that tail.
+
+For clarity, the fixed fan in the $y$ variable can be constructed directly. For a linear gate form $d$, if some $d(v_j)$ is nonzero, the sign of its first nonzero coefficient determines the sign of both $d(P)$ and $d(\theta)$ on a tail by (5). In the quadratic correlation replace this ReLU by its indicated linear or zero formula. Retain the ReLUs for the other gates, for which $d(\theta)=d(y)$. This gives a continuous piecewise quadratic function on the conic fan of the retained gates, with the same quadratic expression as the original on every actually visited pattern (add the quadratic penalty with the sign for ascent). Specifically the potential is the extended $C-\lambda\|y\|^2$, evaluated in $y$ with the resolved gates replaced as described. The span $L$ is defined by the tied retained gates; none of the resolved gates is tied in the actual trajectory. On this $L$ its face derivative is $M_Ly$. Agreement on common boundaries follows either from the ReLU construction or from the shared polynomial restrictions. This justifies the use of Section~\ref{sec:faces} even though $y$ can have either sign on a previously resolved gate.
+
+$V(P(t))$ is either identically zero on a tail or a finite sum of real exponential terms with leading coefficient $V_0\ne0$ and exponent $\mu$. This follows from the fixed signs on $P$, the remaining exact ties, and the degree-two logit formula. In the latter case append $h=e^{\mu t}$ to the residual, writing $U=(y,h)$; in the identically zero case take $U=y$. The extended matrix, if needed, is $D_L=M_L\oplus[\mu]$ and the extended potential adds $\mu h^2/2$. Since the logit map is Lipschitz on a bounded neighborhood of $P,\theta$,
+
+\[
+ \|e\|\le K e^{-bt}\big(\|y\|+\|V(P)\|\big)\le K' e^{-bt}\|U\| .
+\]
+
+If the unaugmented residual vanishes at a tail time, the relative estimate and Gronwall make it zero thereafter, so $V(\theta)=V(P)=0$ there. In all other cases apply (4), writing the limit coefficient as $W=(w,b_0)$ in the augmented case and $W=w$ otherwise.
+
+\begin{itemize}
+\item If $w=0$, the scalar coordinate is present and $b_0\ne0$. Its exact exponential forces $\nu=\mu$ and $b_0=1$. Then $y=o(e^{\mu t})$, hence $V(\theta)=e^{\mu t}(V_0+o(1))$ by the Lipschitz bound.
+\item If $w\ne0$, append $e^{\nu t}w$ to $P$. The previous residual estimate gives $\nu<\nu_k$ when $k>0$, and for the empty sum the exponential decay of $\theta$ gives $\nu<0$. Formula (4) gives the new little-oh estimate. The second fact in Section~\ref{sec:faces} proves $M_L w=\nu w$ on almost every occupied late face, also when the auxiliary scalar is present. Thus (5) is preserved.
+
+\end{itemize}
+Every added exponent is an eigenvalue of one of the \textbf{original} face matrices $M_L$, since $w\ne0$ and at least one actual face is occupied on a positive-measure set on the tail. Those matrices have a finite union of spectra. Strict descent therefore forces a terminal case after finitely many additions. This proves the claim, including cases in which the centered logits of several consecutive parameter approximations cancel exactly.
+
+\subsection{The borderline angular level}\label{sec:borderline}
+
+Here $\lambda>0$, so $B(x)$ on the compact sphere has a positive lower bound whenever $q=C(x)$ is close to $\lambda$. Indeed $B=0$ implies $V=0$ by (2) and centering, hence $q=0$. Thus $0<c_0\le J_s\le C_0$ on a tail. The spectral-gap estimate of Section~\ref{sec:faces}, applied to $A_L$ at the fixed value $\lambda$, gives on that tail
+
+\[
+ |q-\lambda|\le K\|(A_L-qI)x\|^2\le K'(\|x'\|+s)^2.                              \tag{6}
+\]
+
+The eigenbasis proof works even on faces lacking eigenvalue $\lambda$, using the smallest distance of $\lambda$ to the finitely many different eigenvalues. The second inequality follows from (2) and (3).
+
+First $0\le\delta\le K s$ eventually. Indeed, if $\delta\ge K s$ for a sufficiently large fixed $K$, (2) gives $\lambda-q\ge\delta/2$; then (6) gives $\|x'\|^2\ge c_1\delta$ on a late tail (there $s^2=o(\delta)$ in this region). Thus $\delta'\le-c_1\delta$ there, whereas $s'/s=-4(\delta+sJ_s)\to0$. Wherever $\delta/s\ge K$ its derivative is eventually at most $-(c_1/2)\delta/s$. Absolute continuity gives eventual entry into, and permanence in, $\delta/s\le K$.
+
+Set $Q=\delta/s$ and introduce slow time $d\tau=s\,dt$. Equation (3) now gives
+
+\[
+ -s'/s^2=4(Q+J_s)\in[c_2,C_2].
+\]
+
+Integrating $(1/s)'$ shows $s$ is bounded above and below by positive multiples of $1/t$, hence $\tau\to\infty$. In slow time $-s_\tau/s\in[c_2,C_2]$. Write $D=\|x_\tau\|=\|x'\|/s$. Exact differentiation of $Q$ gives
+
+\[
+ Q_\tau=-D^2+(s'/s^2)(J_s-Q),\qquad
+ |J_s-Q|\le |q-\lambda|/s+O(s)\le K s(1+D^2),                                  \tag{7}
+\]
+
+by (2) and (6). Choosing a sufficiently large constant $A$, first letting $s$ be small enough to absorb the $sD^2$ error, gives
+
+\[
+ H=Q+As,\qquad -H_\tau\ge a(D^2+s),\qquad H\downarrow H_\infty.                 \tag{8}
+\]
+
+We show the complementary gradient bound $(H-H_\infty)^\alpha\le K(D+\sqrt{s})$ on a tail, for some $1/2\le\alpha<1$. It suffices to consider $D\le1$ because $H$ is bounded. At almost every such time (2), (3) and (6) imply $|q-\lambda|=O(s^2)$ and $\|(A_L-\lambda I)x\|=O(s)$. By the finite spectral gap, $K_L=\ker(A_L-\lambda I)$ is nonzero on this face and $y=P_{K_L}x/\|P_{K_L}x\|$ satisfies $\|x-y\|=O(s)$. The quartic $B_L$ extended polynomially on $L$ is defined at $y$ even if this projection leaves the original face. From (2) we get
+
+\[
+ |H-B_L(y)|=O(s),\qquad \|\nabla_{\mathbb S(K_L)} B_L(y)\|\le K(D+s).           \tag{9}
+\]
+
+For the second bound, tangent vectors in $K_L\cap y^\perp$ are orthogonal to $x$ as well. Project the face angular equation $x'=2(A_L-qI)x-s\nabla_{\mathbb S(L)}B_L(x)+O(s^2)$ onto this subspace. Its projection kills the whole first term, since $P_{K_L}(A_L-qI)x=(\lambda-q)P_{K_L}x$. Division by $s$, followed by the Lipschitz bound for $\nabla B_L$ from $x$ to $y$, proves (9).
+
+Apply the analytic \L{}ojasiewicz gradient inequality on the compact sphere $\mathbb S(K_L)$ to the polynomial $B_L$ at level $H_\infty$. At regular points the inequality holds by a positive gradient lower bound. A finite cover of each level set, then the finite number of faces, gives one exponent $1/2\le\alpha<1$ and constants with $|B_L(y)-H_\infty|^\alpha\le K\|\nabla_{\mathbb S(K_L)} B_L(y)\|$ near that level. Levels absent from a face can be discarded for $D\le1$ on a sufficiently late tail by (9). This also covers a zero-dimensional sphere or a locally constant restriction. Now (9) and $s^\alpha\le\sqrt{s}$ give the claimed gradient bound. Together with (8) it yields
+
+\[
+ -\frac{d}{d\tau}(H-H_\infty)^{1-\alpha}\ge a'(D+\sqrt{s}) .                     \tag{10}
+\]
+
+The gap stays positive at every finite tail time by (8). The angular path therefore has finite length and tends to $x_*$. Its correlation is $C(x_*)=\lambda>0$, so $V(x_*)\ne0$. By homogeneity the unit centered logits tend to $V(x_*)/\|V(x_*)\|$.
+
+\subsection{Measurable selections and thresholds}
+
+At a nonzero endpoint continuity applies. At an exponentially decaying zero endpoint Section~\ref{sec:exponential} gives the first nonzero tensor or eventual exact zero. At a borderline zero endpoint Section~\ref{sec:borderline} supplies a nonzero tensor after cancellation of the common radial factor. The agenda assigns all weights zero to exact zero logits. Thus every weight has a limit on every trajectory. For each fixed measurable selection, the limiting weights are measurable, as seen by taking integer-time limits. Their laws have at most countably many atoms in total across the finitely many representation classes. At any other positive threshold the key set stabilizes almost surely. Bounded convergence for the indicators of its possible values gives convergence of its law. The exceptional set may depend on the measurable selection. No calculation of the limiting atom probabilities is needed for part (a).
+\section{Non-determinism for ReLU}
+Let $g=|G|>1$, let $F^\circ$ denote the logits after centering over the answers, and define the centered correct-label mean by
+\[C(\theta)=\mathbb E_{a,b}F^\circ_\theta(a,b,ab).\]
+It is continuous and positively homogeneous of degree two. Let $\Lambda=\max_{\|x\|=1}C(x)$. In one neuron take $u=v=2\mathbf 1_{\{e\}}-1$ and $w=\mathbf 1_{\{e\}}$, with all other parameters zero. The preactivation is positive only at $(e,e)$, where the uncentered logit is $2\mathbf 1_{\{e\}}$. Thus this network has $C=2(g-1)/g^3$ and squared norm $2g+1$. Its unit direction has
+\[
+\kappa=\frac{2(g-1)}{g^3(2g+1)}>0,
+\qquad \Lambda\ge\kappa.
+\]
+The character identity for $g\mathbf 1_{\{c=ab\}}$ and the unit norms of the character tensors give, with $D=\sum_{\rho\ne\mathbf 1}\dim\rho$ (count all irreducibles before pairing conjugates),
+\[
+ C(\theta)\le D\,\|F^\circ_\theta\|_2\,\max_{[\rho]} b_{[\rho]}(\theta).
+\]
+Indeed, the inner product with any one unit character tensor is bounded in modulus by the norm of the orthogonal projection onto its conjugacy-class span. The trivial coefficient is zero by centering. The bound $\|F^\circ_\theta\|_2\le\|\theta\|^2$ follows from $(u_i(a)+v_i(b))_+|w_i(c)|\le (u_i(a)^2+v_i(b)^2+w_i(c)^2)/\sqrt2$ and the fact that centering is an orthogonal projection.
+
+The empty-set event includes the initialization orthant on which every input parameter is negative. Every trajectory there uniformly shrinks under decay, all gates stay strictly off at all finite times, and all spectral weights vanish. This orthant has Gaussian probability $p_0=2^{-2gm}$, with no restrictions on the readouts.
+
+Write $\theta=r x$, $s=r^2$, and let
+\[
+ J(x,s)=\frac{\ell(s F^\circ_x)-\log g}{s}, \qquad J(x,0)=-C(x).
+\]
+Its continuous extension follows uniformly on the sphere from smoothness of $\ell$. As in the \href{https://github.com/nuodeng33/open-math-lean-studies/blob/e60203377f9fb84a30773043da66560a39fc0e89/NeuralNetworkResearch/MAIS-O57/CRITICAL-SIGN-SELECTION.md}{critical sign argument}, convexity gives $J_s\ge0$ and $J\ge-C(x)$. The radial equality $s'=-4s(\lambda+J+sJ_s)$ holds for every Clarke choice at almost every time, by homogeneity along the positive ray. A nonzero starting norm stays nonzero at finite time by the local bound on all subgradients by a constant times $r$. Combining this equality with $E'=-\|\theta'\|^2$ gives
+\[
+ J'=-\|x'\|^2+J_s s'.
+\]
+Choose $a=\min(\lambda,\kappa/2)>0$. On the entire region $J\ge-a$, the radial factor is nonnegative, so $s'\le0$ and $J'\le0$. Therefore $(J+a)_+$ is nonincreasing, by the absolutely continuous positive-part chain rule. In particular any trajectory starting with $J<-a$ satisfies $J\le-a$ throughout. This barrier works for all positive decays, including when the norm is not globally monotone. The centered correlation of the unit direction then satisfies $C(x)\ge a$, so $\max b_{[\rho]}\ge a/D$ at every time.
+
+\textbf{Explicit positive Gaussian mass.} The logit of a unit parameter vector lies in $[-1,1]$, so the second derivative of $\ell(s F^\circ_x)$, a mean of softmax variances, is at most $1$ (centering does not change the variance). This gives $J\le-C(x)+s/2$. On the unit parameter sphere $C$ is $8$-Lipschitz: split each logit difference into input and output differences, use ReLU's Lipschitz bound and Cauchy--Schwarz, then account for at most a factor two from centering. More explicitly the uncentered sup-norm difference is at most $\sqrt{2}(\|x\|+\|y\|)\|x-y\|$. For the above unit spike $x_0$, let $r_0^2=\kappa/4$ and $\delta=\kappa/128<1/2$. In the ball $\|\theta-r_0 x_0\|<r_0\delta$, normalization changes the direction from $x_0$ by at most $2\delta$. Thus $C(x)>7\kappa/8$, $s\le9\kappa/16$, and $J<-\kappa/2\le-a$. In dimension $n=3gm$ this ball contains the open cube of coordinate half-width $r_0\delta/\sqrt n$ about its center. The Gaussian density on it is at least its minimum for $\|\theta\|\le r_0(1+\delta)$. Consequently the nonempty-set event has probability at least
+\[
+ p_1=\left(\frac{2r_0\delta}{\sqrt n}\right)^n(2\pi\tau^2)^{-n/2}
+     \exp\!\left(-\frac{r_0^2(1+\delta)^2}{2\tau^2}\right)>0.
+\]
+
+For every $0<\varepsilon<a/D$ and $t\ge0$, the selection law obeys $p_0\le\mu_t(\varnothing)\le 1-p_1$. The state space is finite, so every subsequential limiting law satisfies the same inequalities and is non-deterministic. By the existence theorem, the limiting law is non-deterministic for every nontrivial group at sufficiently small non-exceptional thresholds. For the trivial group the key set is always empty. No conclusion is made about two successful predictors, or about the values of the probabilities of individual nonempty sets.
+
+\section{Existence and support for quadratic activation}
+For quadratic activation the centered logit map $V$ is cubic and the objective is analytic and coercive. The analytic gradient inequality yields a finite-length trajectory converging to a critical point. The radial penalty derivative excludes a nonzero endpoint with zero centered logits, as before.
+
+When $\theta(t)\to0$, write its smooth equation as $\dot\theta=-2\lambda\theta-R(\theta)$, where $R=\nabla(\ell\circ V)$ is analytic and of Taylor order at least two. A nonzero trajectory has $r'= -2\lambda r+O(r^2)$ for $r=\|\theta\|$. It first decays at rate at least $\lambda$ on a tail. Integrating $(\log r+2\lambda t)'=O(r)$ then proves that $r e^{2\lambda t}$ has a positive finite limit. With $s=e^{-2\lambda t}$ and $z(s)=\theta(t)/s$, the bounded vector $z$ has a limit because its time derivative is $O(s)$. Its equation is
+\[
+ \frac{dz}{ds}=\frac{R(sz)}{2\lambda s^2}.
+\]
+The right-hand side extends analytically across $s=0$. The integral equation for the limiting initial value and analytic ODE uniqueness show that $z(s)$ extends analytically. The tensor $V(\theta(t))=s^3 V(z(s))$ is then either eventually zero or has a first nonzero Taylor coefficient. Dividing by its norm gives a limiting direction. The same finite-threshold argument gives the selection law away from its atoms.
+
+\paragraph{Support at small thresholds.}
+For small initial norm $r_0$, the inequality $r'\le-2\lambda r+Kr^2$ gives $r(t)\le2r_0 e^{-2\lambda t}$ by integrating the reciprocal of the rescaled norm. Integrating the equation for $e^{2\lambda t}\theta(t)$ then gives a limit $Z$ satisfying $\|Z-\theta(0)\|\le 2Kr_0^2/\lambda$. Let $e_*$ be a reference unit direction with nonzero centered logits. For initial vectors in a ball of radius $\eta r$ around $r e_*$, the difference between $Z/r$ and $e_*$ is at most $\eta+O(r)$. First choosing $\eta$ small and then $r$ small preserves any prescribed strict threshold pattern at $e_*$. This ball has positive Gaussian mass, including when other neurons vanish at the reference point.
+
+Let $S$ be a nonempty set of nontrivial conjugate classes, $U=\bigcup_{j\in S}j$, and $D=|U|$. In one neuron set $u=v=\mathbf1_{\{e\}}$ and $w=\sum_{\rho\in U}\chi_\rho$, with the remaining neurons zero. The readout is real and centered, and its squared norm in the uniform inner product is $D$. Writing $I_a=\mathbf1_{\{a=e\}}$, the centered tensor is $(I_a+I_b+2I_a I_b)w(c)$ and has squared norm $D(2g+14)/g^2$. The two additive terms pair to zero with every nontrivial character tensor. The cross term pairs to $2/g^2$ for each $\rho\in U$ and to zero otherwise. Thus
+\[
+ b_j=\frac{2\sqrt{|j|}}{g\sqrt{2g+14}\sqrt D}\quad(j\in S),\qquad b_j=0\quad(j\notin S).
+\]
+For the empty set use a constant nonzero input $u$, $v=0$, and a nonconstant centered readout. Its centered logits depend only on $c$, so all nontrivial target correlations vanish. If $k=|\operatorname{Irr}(G)|-1$, every threshold strictly between zero and $2/(g\sqrt{2g+14}\sqrt{k})$ has strict witnesses for all subsets. Outside the countable exceptional set of thresholds from the existence proof, the limiting law therefore charges every subset. The trivial-group law has only the empty set.
+
+\section{One exact finite-cutoff law}
+
+For $G=\mathrm{SL}_2(\mathbb F_{512})$, width $m=1$, $\lambda=\tau=1$ and $\varepsilon=1/200$, either of the two A5 activations gives
+
+\[
+\mu_t(\{\varnothing\})=\mu_\infty(\{\varnothing\})=1 .
+\]
+
+All remaining masses are exactly zero. The cutoff is the $0.005$ example discussed with the \href{https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/agendas/A5/MAIS-A5.tex}{agenda's spectral observable}. This answers the reading of O5(c) requesting \textbf{one explicit tuple including the threshold}. It does not compute a law on a fixed group for almost every threshold on an entire interval adjoining zero. These quantifiers matter. Indeed, the quadratic law on this same group has \href{https://github.com/nuodeng33/open-math-lean-studies/blob/e60203377f9fb84a30773043da66560a39fc0e89/NeuralNetworkResearch/MAIS-O5/QUADRATIC-SUPPORT.md}{full support} at all sufficiently small generic thresholds.
+
+\subsection{A rank bound from character orthogonality}
+
+Use the uniform inner products on $G^2$ and $G$. Regard centered logits $V$ as a matrix with row index $(a,b)$ and column index $c$. It is a sum of at most $m$ outer products of gate tables and centered output vectors. In the same matrix space the normalized target $\psi_\rho(a,b,c)=\chi_\rho(abc^{-1})$ has exactly $d^2$ equal singular values $1/d$ for an irrep of degree $d$. Indeed
+
+\[
+\psi_\rho(a,b,c)=\sum_{i,j}\rho(ab)_{ij}\overline{\rho(c)_{ij}} .
+\]
+
+On each side the functions $\sqrt d\,\rho(\cdot)_{ij}$ are orthonormal by Schur orthogonality, since $ab$ is uniform. A unit Frobenius-norm matrix of rank at most $m$ has nuclear norm at most $\sqrt m$; pairing it with $\psi_\rho$ has magnitude at most $\sqrt m/d$ by singular-value duality. For $V=0$ the zero-weight convention suffices. Grouping the at most two conjugate irreps gives
+
+\[
+b_{[\rho]}\le \frac{\sqrt{|[\rho]|m}}d .
+\]
+
+\subsection{Degree bound for the example}
+
+For a power of two $q$, write $U=\{I+tE_{12}:t\in\mathbb F_q\}$. The normal closure of $U$ in $\mathrm{SL}_2(\mathbb F_q)$ contains the lower unipotents by conjugation. Together upper and lower elementary matrices generate the group by Gaussian elimination (the diagonal matrix $\operatorname{diag}(a,a^{-1})$ is the product of $\left(\begin{smallmatrix}0&a\\-a^{-1}&0\end{smallmatrix}\right)$ with $\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$, each a product of three elementary matrices). A nontrivial complex irrep must therefore contain a nontrivial character on restriction to $U$. Conjugation by $\operatorname{diag}(a,a^{-1})$ acts by $t\mapsto a^2 t$ and permutes the occurring weights. Squaring is bijective on $\mathbb F_q^\times$. Multiplication acts transitively on the $q-1$ nontrivial additive characters: a nonidentity scalar fixes none, since $t\mapsto (a-1)t$ is onto. Thus the degree is at least $q-1$.
+
+For $q=512$ the ceiling $\sqrt2/511$ is strictly less than $1/200$. This forces the empty key set at every parameter before any ODE is solved. Increasing $q$ gives examples at arbitrarily small \emph{prescribed} positive cutoffs by changing the group. This calculation concerns what a width-limited predictor can display to the specified detector. The probabilities for a regime with competing detectable classes are still unknown.
+
+\section*{Verification}
+The accompanying archive contains the classical proofs, the independent AI proof review, a Chinese reading guide, and source and replay instructions for Lean 4.24.0. The checked components include the finite spectral estimates, squared-speed dissipation for integral Clarke trajectories, radial and face equations, several asymptotic estimates under stated hypotheses, and probability convergence given limiting weights. The full parameter convergence and zero-endpoint theorem are classical proofs. There is no end-to-end Lean certificate of the selection law. The finite reproducibility check uses exact arithmetic.
+
+\paragraph{AI assistance.}
+OpenAI Codex assisted with mathematical exploration, drafting, and development
+of the verification code. The named author is responsible for the manuscript.
+
+\begin{thebibliography}{10}
+\bibitem{MAIS} MAIS, \href{https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/open-problems/MAIS-O5.md}{\emph{Representation theory of learned circuits}}, Open Problem O5 and Agenda A5, Problem 5.1.
+\bibitem{BDLS} J\'er\^ome Bolte, Aris Daniilidis, Adrian Lewis, and Masahiro Shiota, \href{https://doi.org/10.1137/060670080}{\emph{Clarke subgradients of stratifiable functions}}. SIAM Journal on Optimization 18(2), 556--572 (2007).
+\bibitem{Decay} Minrui Xu, \href{https://doi.org/10.5281/zenodo.25040669}{\emph{Weight decay and selection of accurate ReLU circuits on finite multiplication tables}}. Zenodo, version 1 (2026).
+\end{thebibliography}
+
+\end{document}

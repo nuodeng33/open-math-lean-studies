@@ -1,6 +1,6 @@
 {
   "verified_on": "2026-12-10",
-  "verification": "Checked both original v1 records after the in-place disclosure correction and downloaded the four corrected manuscript files. The version and concept DOIs are unchanged. The current Zenodo sizes and MD5s for all six attachments match verified downloads and pinned Git release bytes. The reproduction ZIP checksums match their initial publication values.",
+  "verification": "Checked both original v1 records after the in-place disclosure correction and downloaded the four corrected manuscript files. The version and concept DOIs are unchanged. The current Zenodo sizes and MD5s for all six attachments match verified downloads and pinned Git release bytes. The reproduction ZIP checksums match their initial publication values. The independent O5 v1 has three matching public downloads and its own series DOI.",
   "records": [
     {
       "title": "Clipped projections in bottleneck ReLU reconstruction",
@@ -97,6 +97,55 @@
         }
       ],
       "record_updated_utc_at_check": "2026-12-10T11:49:55.807960+00:00"
+    },
+    {
+      "title": "Normalized logits and representation selection on finite multiplication tables",
+      "author": "Xu, Minrui",
+      "orcid": "0009-0004-9123-7093",
+      "version": "v1",
+      "resource_type": "Preprint",
+      "publication_date": "2026-12-10",
+      "license": "CC BY 4.0",
+      "version_doi": "10.5281/zenodo.25053990",
+      "all_versions_doi": "10.5281/zenodo.25053989",
+      "public_record": "https://zenodo.org/records/25053990",
+      "doi_url": "https://doi.org/10.5281/zenodo.25053990",
+      "concept_doi_url": "https://doi.org/10.5281/zenodo.25053989",
+      "datacite_state": "findable",
+      "registered_utc": "2026-12-10T14:02:27.000Z",
+      "versions_listed_at_check": [
+        {
+          "record": 25053990,
+          "version": "v1"
+        }
+      ],
+      "research_source": "https://github.com/nuodeng33/open-math-lean-studies/tree/3a4ce09acae2f98884dff7d4fa407751348d39b0/NeuralNetworkResearch/MAIS-O5",
+      "research_source_commit": "3a4ce09acae2f98884dff7d4fa407751348d39b0",
+      "repository_copy": "NeuralNetworkResearch/release/o5-selection-law",
+      "mais_comment": "https://github.com/Math-for-AI-Safety/MAIS/issues/41#issuecomment-7588666011",
+      "files": [
+        {
+          "filename": "o5-selection-law-reproduction.zip",
+          "bytes": 299537,
+          "sha256": "204ce12a0217a31fef3ad78339919f2256eaa375193647a2cbfbd348f832a5f6",
+          "md5": "8993254fb5951ee132e1fb0ca7641489",
+          "url": "https://zenodo.org/records/25053990/files/o5-selection-law-reproduction.zip?download=1"
+        },
+        {
+          "filename": "o5-selection-law.pdf",
+          "bytes": 116431,
+          "sha256": "41ef5c48c4faf2d31d69f11f1d630161b99f4ee140da821f4587af9bb7ec2b0b",
+          "md5": "89797ae3edd15d980e70e4381a035188",
+          "url": "https://zenodo.org/records/25053990/files/o5-selection-law.pdf?download=1"
+        },
+        {
+          "filename": "o5-selection-law.tex",
+          "bytes": 32845,
+          "sha256": "41e2c80a6640c6ad7b696e643e36ceec1bccf430ec0cce7ba348890fad7325bc",
+          "md5": "555847c8f1774dcf1235508f3f947813",
+          "url": "https://zenodo.org/records/25053990/files/o5-selection-law.tex?download=1"
+        }
+      ]
     }
   ],
   "initial_v1_verification": "https://github.com/nuodeng33/open-math-lean-studies/blob/e1f38dfd285fe6b5319db84383d3c20f8384ad5a/NeuralNetworkResearch/release/zenodo-publications.json"
