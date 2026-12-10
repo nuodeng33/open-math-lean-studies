@@ -1,0 +1,24 @@
+Verified 2026-12-10 20:32:50 +08:00
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+The cached mathlib revision f897ebcf72cd16f89ab4577d0c826cd14afaafc7 and all dependency revisions matched lake-manifest.json.
+
+Working directory E:/mais-neural-research/NeuralNetworkResearch/Formal
+LEAN_PATH contains .lake/build/lib/lean and the package build directories under E:/open-math-lab/MatrixFormal/.lake/packages.
+Command: E:/open-math-lab/MatrixFormal/.tools/lean-4.24.0-windows/bin/lean.exe -o .lake/build/lib/lean/MAISSelectionNonzeroLimit.olean MAISSelectionNonzeroLimit.lean
+MAISSelectionNonzeroLimit.lean SHA-256 BFB8CFC798DFC86D3E70E2F112671FDB7BB3AAEF883D637460A7E58D64F83661
+
+'MAIS.SelectionNonzeroLimit.continuous_centeredLogits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionNonzeroLimit.continuous_logitNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionNonzeroLimit.logitNorm_normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionNonzeroLimit.centeredLogits_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionNonzeroLimit.eventually_logitNorm_pos_of_nonzero_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionNonzeroLimit.tendsto_normalized_of_nonzero_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionNonzeroLimit.tendsto_normalized_distance_of_nonzero_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionNonzeroLimit.tendsto_spectralWeight_of_nonzero_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionNonzeroLimit.eventually_keySet_of_nonzero_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean exit code 0.
+Emitted MAISSelectionNonzeroLimit.olean (329592 bytes).
+Import smoke check: evaluated the norm of the constant 2 table on a singleton and instantiated the uniform L²-distance theorem for a parameter sequence at rate 1. Lean exit code 0.
+
+The convergence and stabilization theorems take a convergent parameter path and a nonzero Clarke-critical limit at positive decay as hypotheses. The threshold must avoid limiting class weights for key-set stabilization.

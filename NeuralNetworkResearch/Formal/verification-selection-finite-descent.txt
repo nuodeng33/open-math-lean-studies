@@ -1,0 +1,22 @@
+Verified 2026-12-10 20:38:21 +08:00
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+The cached mathlib revision f897ebcf72cd16f89ab4577d0c826cd14afaafc7 and all dependency revisions matched lake-manifest.json.
+
+Working directory E:/mais-neural-research/NeuralNetworkResearch/Formal
+LEAN_PATH contains .lake/build/lib/lean and the package build directories under E:/open-math-lab/MatrixFormal/.lake/packages.
+Command: E:/open-math-lab/MatrixFormal/.tools/lean-4.24.0-windows/bin/lean.exe -o .lake/build/lib/lean/MAISSelectionFiniteDescent.olean MAISSelectionFiniteDescent.lean
+MAISSelectionFiniteDescent.lean SHA-256 C9DDC3521B0668F02E6D94664691DE258039FDB25E309F48A2819DDEBFDEDB47
+
+'MAIS.SelectionFiniteDescent.rate_lt_of_rescaled_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionFiniteDescent.PartialExpansion.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionFiniteDescent.reaches_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionFiniteDescent.scalar_rate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionFiniteDescent.tendsto_rescaled_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionFiniteDescent.auxiliary_scalar_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionFiniteDescent.endpoint_of_certified_extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean exit code 0.
+Emitted MAISSelectionFiniteDescent.olean (500456 bytes).
+Import smoke check: applied auxiliary_scalar_terminal to the scalar path exp(-t), with zero parameter residual and identity output. Lean exit code 0.
+
+The endpoint theorem takes a finite spectrum and analytic certificates of a stopping case or the next nonzero residual mode at each expansion. The analytic proof supplying this family for the ReLU flow is separate.

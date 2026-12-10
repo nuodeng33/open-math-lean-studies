@@ -1,0 +1,18 @@
+Lean 4.24.0, pinned Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7.
+Working directory: NeuralNetworkResearch/Formal
+Command: lean -o .lake/build/lib/lean/MAISSelectionFace.olean MAISSelectionFace.lean
+Source SHA-256: C87754F827466D7D4B8BE0660834FB6392629F41AC3D329A9B3E43ADDD64AD13
+Lean exit code 0.
+
+MAISSelectionFace.lean:92:37: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  simp only [h̵,̵ ̵Bool.false_eq_true, if_false, if_true, zero_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'MAIS.SelectionFace.smooth_frozenObjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionFace.clarke_apply_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionFace.eventually_closedAt_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionFace.hasDerivAt_objective_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionFace.fderiv_agrees_on_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]

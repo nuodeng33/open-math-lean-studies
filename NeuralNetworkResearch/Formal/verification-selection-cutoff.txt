@@ -1,0 +1,21 @@
+Verified 2026-12-10 20:23:57 +08:00
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+The cached mathlib revision f897ebcf72cd16f89ab4577d0c826cd14afaafc7 and all dependency revisions matched lake-manifest.json.
+
+Working directory E:/mais-neural-research/NeuralNetworkResearch/Formal
+LEAN_PATH contains .lake/build/lib/lean and the package build directories under E:/open-math-lab/MatrixFormal/.lake/packages.
+Command: E:/open-math-lab/MatrixFormal/.tools/lean-4.24.0-windows/bin/lean.exe -o .lake/build/lib/lean/MAISSelectionCutoff.olean MAISSelectionCutoff.lean
+MAISSelectionCutoff.lean SHA-256 A27C2ED7BA4183B454DBFFCD69469D4D3F4C71CF168E25B344DD8C7F76E3D1B9
+
+'MAIS.SelectionCutoff.rankOnePairing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionCutoff.degree_ge_of_transitive_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionCutoff.classWeight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionCutoff.sqrt_two_div_511_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionCutoff.empty_keySet_of_pairing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionCutoff.widthOne_empty_keySet' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean exit code 0.
+Emitted MAISSelectionCutoff.olean (217240 bytes).
+Import smoke check: instantiated a single nonzero pairing at degree 511 and verified its key set is empty at 1/200. Lean exit code 0.
+
+The cutoff theorems assume the two orthonormal matrix-coefficient families, the degree bound and conjugation classes of size at most two. The group-specific construction for SL_2(F_512), identification of the logits pairing with that representation data, and measure-level statement are given in FINITE-CUTOFF-LAW.md.

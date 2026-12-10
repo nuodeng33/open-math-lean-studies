@@ -1,0 +1,27 @@
+Verified 2026-12-10 20:40:34 +08:00
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+
+All cached dependency revisions matched lake-manifest.json.
+mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+
+MAISSelectionSlowTime.lean SHA-256 B341387615091DC197E8124AC69186ECF7D3506E3E48DC3E92239E9CED6BB7BA
+MAISSelectionRelativeFlow.lean SHA-256 C6608BD82F78E081D28E3D5F71539873390177C07679316A7386CCBB39F6C8D5
+
+Working directory E:/mais-neural-research/NeuralNetworkResearch/Formal
+LEAN_PATH contains this project and the pinned dependencies in E:/open-math-lab/MatrixFormal/.lake/packages.
+Command: E:/open-math-lab/MatrixFormal/.tools/lean-4.24.0-windows/bin/lean.exe -o .lake/build/lib/lean/MAISSelectionSlowTime.olean MAISSelectionSlowTime.lean
+
+'MAIS.SelectionSlowTime.integral_eq_sub_of_lipschitzOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionSlowTime.integral_rate_eq_reciprocal_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionSlowTime.reciprocal_affine_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionSlowTime.lipschitzOnWith_of_integral_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionSlowTime.hasDerivAt_slowClock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionSlowTime.slowClock_log_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionSlowTime.slowClock_tendsto_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionSlowTime.slowClock_strictMonoOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionSlowTime.exponential_bounds_in_slowClock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionSlowTime.slowClock_of_integral_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean exit code 0
+Emitted MAISSelectionSlowTime.olean (654416 bytes)
+Import smoke check: applied slowClock_of_integral_radius to s(t) = 1/(1+t), A(t) = 1, t >= 0, and verified divergence of the slow clock. Lean exit code 0.

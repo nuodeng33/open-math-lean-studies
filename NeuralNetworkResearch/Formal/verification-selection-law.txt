@@ -1,0 +1,22 @@
+Verified 2026-12-10 20:29:21 +08:00
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+
+All cached dependency revisions matched lake-manifest.json.
+mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+
+MAISSelectionLaw.lean SHA-256 3EA5379821F3CC79FC0F798FFF3C0BD8F347885D931635516BAAA068E0A1DA97
+MAISSelectionEndpoint.lean SHA-256 AE5F56608EE3C9554F266808084016DC437C3BA86096412793EEEB4B049A4D75
+
+Working directory E:/mais-neural-research/NeuralNetworkResearch/Formal
+LEAN_PATH contains this project and the pinned dependencies in E:/open-math-lab/MatrixFormal/.lake/packages.
+Command: E:/open-math-lab/MatrixFormal/.tools/lean-4.24.0-windows/bin/lean.exe -o .lake/build/lib/lean/MAISSelectionLaw.olean MAISSelectionLaw.lean
+
+'MAIS.SelectionLaw.measurable_keySet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionLaw.countable_exceptionalThresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionLaw.measurable_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionLaw.tendsto_law_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.SelectionLaw.exists_countable_threshold_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean exit code 0
+Emitted MAISSelectionLaw.olean (158952 bytes)
+Import smoke check: instantiated the theorem on real time atTop and three spectral indices. Lean exit code 0.

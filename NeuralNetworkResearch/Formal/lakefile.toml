@@ -1,6 +1,6 @@
 name = "MAISFormal"
 version = "0.1.0"
-defaultTargets = ["MAISClipping", "MAISDecay", "MAISCoherence", "MAISAlignment", "MAISTiltedPair", "MAISAlignmentFrontier", "MAISDecayObjective", "MAISCosetSelection", "MAISPhaseSymmetry", "MAISExtraStorage", "MAISPlanarCoding", "MAISSingleNeuronSpectrum", "MAISSelectionSupport", "MAISSelectionEndpoint", "MAISO51LocalBoundary"]
+defaultTargets = ["MAISClipping", "MAISDecay", "MAISCoherence", "MAISAlignment", "MAISTiltedPair", "MAISAlignmentFrontier", "MAISDecayObjective", "MAISCosetSelection", "MAISPhaseSymmetry", "MAISExtraStorage", "MAISPlanarCoding", "MAISSingleNeuronSpectrum", "MAISSelectionSupport", "MAISSelectionEndpoint", "MAISO51LocalBoundary", "MAISSelectionCutoff", "MAISSelectionFace", "MAISSelectionFiniteDescent", "MAISSelectionLaw", "MAISSelectionNonzeroLimit", "MAISSelectionRadial", "MAISSelectionRelativeFlow", "MAISSelectionSlowTime", "MAISSelectionVariance"]
 
 [[lean_lib]]
 name = "MAISClipping"
@@ -46,6 +46,33 @@ name = "MAISSelectionEndpoint"
 
 [[lean_lib]]
 name = "MAISO51LocalBoundary"
+
+[[lean_lib]]
+name = "MAISSelectionCutoff"
+
+[[lean_lib]]
+name = "MAISSelectionFace"
+
+[[lean_lib]]
+name = "MAISSelectionFiniteDescent"
+
+[[lean_lib]]
+name = "MAISSelectionLaw"
+
+[[lean_lib]]
+name = "MAISSelectionNonzeroLimit"
+
+[[lean_lib]]
+name = "MAISSelectionRadial"
+
+[[lean_lib]]
+name = "MAISSelectionRelativeFlow"
+
+[[lean_lib]]
+name = "MAISSelectionSlowTime"
+
+[[lean_lib]]
+name = "MAISSelectionVariance"
 
 [[require]]
 name = "mathlib"
