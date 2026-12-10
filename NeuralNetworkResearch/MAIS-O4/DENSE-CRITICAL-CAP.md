@@ -4,7 +4,7 @@ For $m=3,n=2$ and every $0<S<1$, all unconstrained optimizers store all three co
 $$
 \frac12\le c^*(3,2,S)<1.
 $$
-In that dense interval every unconstrained optimizer has no collinear pair. Together with the [high-sparsity critical-cap theorem](HIGH-SPARSITY-CRITICAL-CAP.md), which gives $c^*(3,2,S)=1$ for $S$ sufficiently close to one, this shows that the critical cap depends on sparsity. The exact value in the dense regime is still open here.
+In that dense interval every unconstrained optimizer has no collinear pair. The subsequent [dense global comparison](DENSE-OUTSIDE-BALANCED.md#5-the-unconstrained-optimum-at-small-positive-sparsity) gives $c^*(3,2,S)=1/2$ for sufficiently small positive $S$. The [high-sparsity critical-cap theorem](HIGH-SPARSITY-CRITICAL-CAP.md) gives $c^*(3,2,S)=1$ for $S$ sufficiently close to one.
 
 For the three-feature first packing cap itself, the [dense first-cap theorem](DENSE-FIRST-CAP.md) gives the exact global equilateral value on a positive-sparsity rectangle. The collinear exclusion below also extends to every pair $(m,n)=(n+1,n)$ with $n\ge2$.
 
