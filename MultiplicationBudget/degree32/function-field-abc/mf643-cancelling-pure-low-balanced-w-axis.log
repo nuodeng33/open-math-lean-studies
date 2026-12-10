@@ -1,0 +1,25 @@
+H 17 exact frozen baseline and linear certified
+H 18 exact frozen baseline and linear certified
+H 15 exact frozen baseline and linear certified
+H 23 exact frozen baseline and linear certified
+H 19 exact frozen baseline and linear certified
+R 5 exact frozen baseline and linear certified
+R 6 exact frozen baseline and linear certified
+R 11 exact frozen baseline and linear certified
+R 7 exact frozen baseline and linear certified
+R 3 exact frozen baseline and linear certified
+R 9 exact frozen baseline and linear certified
+R 10 exact frozen baseline and linear certified
+early q2 A0**2/40
+early v2 A0**2 + 3*KK + 3*LL - 18*PP + 22*XX
+cancel pure low leader row 0 (A0**4 - 120*A0**2*PP + 100*A0**2*XX - 120*KK*LL - 240*KK*PP - 40*KK*XX - 240*LL*PP + 360*LL*XX + 1920*PP**2 - 3360*PP*XX - 120*XX**2)/20
+cancel pure low leader row 1 (A0**3 + 60*KK*WW + 120*PP*WW - 180*WW*XX)/20
+cancel pure low leader row 2 -(A0**3 - 60*LL*WW - 120*PP*WW - 20*WW*XX)/20
+cancel pure low leader row 3 WW*(3*A0**2 + 12*KK + 12*LL - 72*PP + 68*XX)
+cancel pure low leader row 4 4*A0*PP + 3*A0*RR**2 + 6*A0*XX - 6*KK*RR - 12*PP*RR - 8*RR**3 + 18*RR*XX
+cancel pure low leader row 5 -4*A0*PP - 3*A0*RR**2 - 2*A0*XX - 6*LL*RR - 12*PP*RR - 8*RR**3 - 2*RR*XX
+cancel pure low leader row 6 -2*(2*A0*KK - 2*A0*LL + 9*KK*RR + 9*LL*RR - 84*PP*RR + 4*RR**3 + 76*RR*XX)
+W=0 radial exact norm: 13 X^2+1
+W=1, A0 nonzero: exact resultant polynomials have gcd one
+pure W weighted normal and radial sum certified
+MF25_CANCELLING_PURE_LOW_BALANCED_AND_W_AXIS_643_OK
