@@ -505,6 +505,32 @@ theorem frontier_lt_at_first_cap {m n : ℕ} (hn : 2 ≤ n) (hm : n < m)
   obtain ⟨W,b,hcap,hl⟩ := exists_general_capped_simplex_trial hn hm hS hS'
   exact lt_of_le_of_lt (csInf_le (attainableRisk_bddBelow m n S _) ⟨W,b,hcap,rfl⟩) hl
 
+theorem frontier_antitone {m n : ℕ} (hm : n ≤ m) {S c d : ℝ}
+    (hS : 0 ≤ S) (hS' : S ≤ 1) (hc : 0 ≤ c) (hcd : c ≤ d) :
+    frontier m n S d ≤ frontier m n S c := by
+  obtain ⟨W,b,hcap,_⟩ := exists_orthogonal_baseline hm hS hS' hc
+  refine csInf_le_csInf (attainableRisk_bddBelow m n S d) ⟨_,W,b,hcap,rfl⟩ ?_
+  rintro _ ⟨U,a,hU,rfl⟩
+  refine ⟨U,a,?_,rfl⟩
+  intro i j hij
+  exact (hU i j hij).trans (mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_right hcd (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
+
+/-- Coincidence with the unrestricted optimum requires at least the first cap. -/
+theorem first_cap_le_of_eq_unrestricted {m n : ℕ} (hn : 2 ≤ n) (hm : n < m)
+    {S c : ℝ} (hS : 0 ≤ S) (hS' : S < 1) (hc : 0 ≤ c)
+    (heq : frontier m n S c = frontier m n S 1) : (1 : ℝ) / n ≤ c := by
+  by_contra h
+  have hnR : (0 : ℝ) < n := by exact_mod_cast (show 0 < n by omega)
+  have hcap : (1 : ℝ) / n ≤ 1 := (div_le_iff₀ hnR).mpr (by
+    have : (1 : ℝ) ≤ n := by exact_mod_cast (show 1 ≤ n by omega)
+    simpa using this)
+  have hplateau := frontier_eq_below_first_cap (show 0 < n by omega) hm.le hS hS'.le hc
+    (lt_of_not_ge h)
+  have hmono := frontier_antitone hm.le hS hS'.le (by positivity) hcap
+  have hgap := lt_of_le_of_lt hmono (frontier_lt_at_first_cap hn hm hS hS')
+  exact (ne_of_lt hgap) (heq.symm.trans hplateau)
+
 #print axioms simplex_clipping_gain
 #print axioms affine_simplex_loss
 #print axioms clipped_simplex_loss_lt_variance
@@ -515,5 +541,6 @@ theorem frontier_lt_at_first_cap {m n : ℕ} (hn : 2 ≤ n) (hm : n < m)
 #print axioms exists_orthogonal_baseline
 #print axioms frontier_eq_below_first_cap
 #print axioms frontier_lt_at_first_cap
+#print axioms first_cap_le_of_eq_unrestricted
 
 end MAIS.O4FirstCap

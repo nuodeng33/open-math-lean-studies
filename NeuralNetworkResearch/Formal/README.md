@@ -29,6 +29,7 @@ The current development project keeps imports at the level of proof modules. Lak
 | [`MAIS.O4RowEfficiency.first_cap_lower`](MAISO4RowEfficiency.lean) | An $(n+1)$-by-$(n+1)$ normalized Gram matrix of rank at most $n$ has cap at least $1/n$. |
 | [`MAIS.O4FirstCap.frontier_eq_below_first_cap`](MAISO4FirstCap.lean) | For $m\ge n>0$ and $0\le c<1/n$, the exact tied frontier is $(m-n)v$ under the sparse-uniform product law. |
 | [`MAIS.O4FirstCap.frontier_lt_at_first_cap`](MAISO4FirstCap.lean) | For $m>n\ge2$ and $0\le S<1$, the tied frontier at $1/n$ is strictly below $(m-n)v$. |
+| [`MAIS.O4FirstCap.first_cap_le_of_eq_unrestricted`](MAISO4FirstCap.lean) | Any coherence cap attaining the unrestricted value is at least $1/n$ under those hypotheses. |
 
 The modules passed targeted Lake builds and direct Lean checks with `--trust=0`. The theorem axiom reports list `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -42,8 +43,9 @@ The first-cap result connects the tied encoder and clipping calculation to the a
 | [`MAIS.O6SquareProbes.exists_zero_column_preserving_readout`](MAISO6SquareProbes.lean) | A nontrivial relation between hidden tables lets one remove an output column without changing the readout, as used in the width-nine occupancy analysis. |
 | [`MAIS.O6QuadraticSlices.diagonalCoefficient`](MAISO6QuadraticSlices.lean) | One diagonal restriction of a two-variable quadratic has leading coefficient at least twice the absolute mixed coefficient in the convention $2dxy$. |
 | [`MAIS.O6QuadraticSlices.squareWindow_volume_le`](MAISO6QuadraticSlices.lean) | The real set $\{x:|x^2-h|\le\delta\}$ has Lebesgue volume at most $2\sqrt{2\delta}$ for every $\delta\ge0$. |
+| [`MAIS.O6QuadraticSlices.quadraticWindow_volume_le`](MAISO6QuadraticSlices.lean) | For $a\ne0$, the real set $\{x:|ax^2+bx+c|\le\delta\}$ has volume at most $2\sqrt{2\delta/|a|}$ by completing the square and translation invariance. |
 
-`lake build MAISO6` and direct `lean --trust=0` checks of both modules passed. The axiom reports for the two main statements list `propext`, `Classical.choice` and `Quot.sound`. The remaining formalization steps for the [high-width proof](../MAIS-O6/HIGH-WIDTH-COUNTEREXAMPLE.md) are the translated quadratic bound, product-cube integration and Gaussian characteristic-function estimate, the regular parameter construction in the existing O6 statement, and the deductions for the local volume exponent. The [upstream O6 problem statement](https://github.com/cslib-community/cslib-frontier/pull/8874) supplies the network and LLC definitions and the theorem for using a certified separation.
+`lake build MAISO6` and direct `lean --trust=0` checks of both modules passed. The axiom reports list `propext`, `Classical.choice` and `Quot.sound`. The remaining formalization steps for the [high-width proof](../MAIS-O6/HIGH-WIDTH-COUNTEREXAMPLE.md) are product-cube integration and the Gaussian characteristic-function estimate, the regular parameter construction in the existing O6 statement, and the deductions for the local volume exponent. The [upstream O6 problem statement](https://github.com/cslib-community/cslib-frontier/pull/8874) supplies the network and LLC definitions and the theorem for using a certified separation.
 
 ## O48 and O49 clipping witnesses
 

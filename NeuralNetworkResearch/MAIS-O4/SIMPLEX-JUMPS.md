@@ -61,6 +61,12 @@ c^*(m,n,S)\ \ge\ \sqrt{\frac{k_*-n}{n(k_*-1)}}.
 $$
 For $n=2$ the projective packing bound improves the right-hand side to $\cos(\pi/k_*)$. Also, even without making the zero-bias scale optimal, if $q<4/(4d+3)$ then $d q^2/3<v$. The unit opposite-pair trial then forces every optimum to store at least $n+d$ features. These are lower bounds on the critical cap. Its exact value outside the regimes identified in the [O4 audit](../A4-AUDIT.md) remains open.
 
+## Dependence of the critical cap on sparsity
+
+For fixed $m,n$, the critical cap $c^*(m,n,S)$ is lower semicontinuous and semialgebraic on $0<S<1$. On every compact interior sparsity interval, $P_{m,n,S}(c)$ is Lipschitz in $S$ with one constant valid for all caps. Indeed the [compact search domain](ATTAINMENT-AND-PLANAR-JUMPS.md#1-a-common-compact-search-domain) can be chosen uniformly there. On that domain the loss is a finite sum of conditional support losses multiplied by the polynomials $S^{m-|I|}(1-S)^{|I|}$. The conditional losses are uniformly bounded. Thus the bound on the derivative in $S$ is uniform before minimizing and is inherited by the minima at every fixed cap.
+
+If $S_j\to S$ and $c^*(m,n,S_j)\to c$ along a subsequence attaining the lower limit, choose an unconstrained optimizer feasible at the critical cap for each $j$. Compactness gives a convergent parameter subsequence. Its limit is an unconstrained optimizer at $S$ by the preceding continuity. The squared Gram feasibility inequalities are closed jointly in the parameter and cap, so the limit is feasible at $c$ even if some columns vanish. Therefore $c^*(m,n,S)\le c$. Semialgebraicity follows from the [exact support integration](PROOF.md) and the characterization of the cap as the smallest $c$ satisfying $P_{m,n,S}(c)=P_{m,n,S}(1)$. All jump locations and endpoints of intervals of constant critical cap in the interior are consequently real algebraic numbers.
+
 ## A second jump bound for high sparsity
 
 At c=1/n choose n+1 unit regular-simplex columns in R^n, with pairwise dot products -1/n, zero stored biases, and drop the other m-n-1 features at their mean. For any stored coordinate the reconstruction is ReLU(X_i-(1/n) sum_{j!=i} X_j), so the squared error is at most 1_{X_i>0}(sum_{j!=i} X_j)^2/n^2. Independence and the first two moments give

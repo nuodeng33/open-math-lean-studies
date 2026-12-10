@@ -82,6 +82,24 @@ theorem squareWindow_volume_le (h δ : ℝ) (hδ : 0 ≤ δ) :
           ← ENNReal.ofReal_add (sub_nonneg.mpr horder) (sub_nonneg.mpr horder), ← two_mul]
       _ ≤ _ := ENNReal.ofReal_le_ofReal (by linarith)
 
+theorem quadraticWindow_volume_le {a b c δ : ℝ} (ha : a ≠ 0) (hδ : 0 ≤ δ) :
+    volume {t : ℝ | |a * t ^ 2 + b * t + c| ≤ δ} ≤
+      ENNReal.ofReal (2 * Real.sqrt (2 * (δ / |a|))) := by
+  let u := b / (2 * a)
+  let h := u ^ 2 - c / a
+  have hpoly (t : ℝ) : a * t ^ 2 + b * t + c = a * ((t + u) ^ 2 - h) := by
+    dsimp [h, u]
+    field_simp
+    ring
+  have hset : {t : ℝ | |a * t ^ 2 + b * t + c| ≤ δ} =
+      (fun t : ℝ => t + u) ⁻¹' {x : ℝ | |x ^ 2 - h| ≤ δ / |a|} := by
+    ext t
+    change |a * t ^ 2 + b * t + c| ≤ δ ↔ |(t + u) ^ 2 - h| ≤ δ / |a|
+    rw [hpoly, abs_mul, le_div_iff₀ (abs_pos.mpr ha), mul_comm]
+  rw [hset, measure_preimage_add_right]
+  exact squareWindow_volume_le h _ (div_nonneg hδ (abs_nonneg a))
+
 #print axioms squareWindow_volume_le
+#print axioms quadraticWindow_volume_le
 
 end MAIS.O6QuadraticSlices

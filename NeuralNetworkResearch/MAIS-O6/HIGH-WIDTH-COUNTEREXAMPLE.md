@@ -17,7 +17,7 @@ At $Q=0$ use the value one. This is the absolute-value bound on the integral of 
 
 Fix all table coordinates except $x=u_{a_0}$ and $y=v_{b_0}$. The quadratic part in these coordinates is $A x^2+B y^2+2Dxy$, where $D=\xi_{c,a_0,b_0}$. Along the directions $(1,1)$ and $(1,-1)$ the quadratic coefficients are $A+B+2D$ and $A+B-2D$. At least one has absolute value at least $2|D|$. Slice the two-coordinate box along that direction by using $(x,y)=(t,s\pm t)$. The change of variables has absolute determinant one, and the $s$ projection has length at most $4\rho$.
 
-For any real quadratic with leading coefficient $d\ne0$, the set on the real line where its magnitude is at most $L$ has length at most $2\sqrt{2L/|d|}$. Complete the square to reduce it to $|(t-t_0)^2-h|\le L/|d|$. If $h\le L/|d|$ the interval lies within radius $\sqrt{2L/|d|}$ of $t_0$. If $h>L/|d|$, the length on each side is a difference of square roots, at most $\sqrt{2L/|d|}$. Integrating this length bound over $s$, dividing by the original box area and averaging over the held-fixed coordinates proves
+For any real quadratic with leading coefficient $d\ne0$, the set on the real line where its magnitude is at most $L$ has length at most $2\sqrt{2L/|d|}$. Complete the square to reduce it to $|(t-t_0)^2-h|\le L/|d|$. If $h\le L/|d|$ the interval lies within radius $\sqrt{2L/|d|}$ of $t_0$. If $h>L/|d|$, the length on each side is a difference of square roots, at most $\sqrt{2L/|d|}$. The [full one-dimensional estimate](../Formal/MAISO6QuadraticSlices.lean) is verified in Lean. Integrating it over $s$, dividing by the original box area and averaging over the held-fixed coordinates proves
 $$
 \Pr(|Q|\le L)\le C_{p,\rho}\sqrt{L/\|\xi\|}\qquad(L>0,\ \xi\ne0).
 $$
