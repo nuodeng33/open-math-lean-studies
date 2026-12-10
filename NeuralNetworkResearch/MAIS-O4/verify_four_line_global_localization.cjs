@@ -293,9 +293,12 @@ function excludesMinimum(angular, lossCeiling, reference, a, t, w, p, dp, monoto
     return lowerBound[0] > (reference ? 0 : lossCeiling);
 }
 
-function localize({angular, lossCeiling, target, angleRange, trial, initial, limit = 2_000_000}) {
+function localize({
+    angular, lossCeiling, target, angleRange, trial, initial,
+    requireSaturated = false, reflectLengths = false, accept, limit = 2_000_000,
+}) {
     assert(lossCeiling < within(0, 0.19)[1]);
-    const monotone = lossCeiling < within(0, 0.058)[1];
+    const monotone = lossCeiling < within(0, 0.058)[1] && angular.cap[0] > decimal(0.69)[1];
     const thresholdMax = decimal(monotone ? 0.46 : 0.78)[1];
     const a = monotone ? around(0.58, 3.4) : around(0.24, 7.2);
     const {cap, saturated, sine} = angular;
@@ -324,22 +327,25 @@ function localize({angular, lossCeiling, target, angleRange, trial, initial, lim
     const startingAngle = initial
         ? [Math.max(saturated[0], initial.w[0]), Math.min(sine[1], initial.w[1])]
         : [saturated[0], sine[1]];
-    const stack = [[...startingLengths, startingAngle]];
+    const stack = [reflectLengths ? [startingLengths[0],startingLengths[1],startingAngle]
+        : [...startingLengths,startingAngle]];
     let visited = 0;
     while (stack.length) {
         assert(++visited < limit, "localization did not close");
         const box = stack.pop();
-        const a = box.slice(0, 4);
-        const w = box[4];
+        const a = reflectLengths ? [box[0],box[1],box[1],box[0]] : box.slice(0,4);
+        const w = box[box.length-1];
         const [p, dp] = geometry(angular, w);
         const t = profileThresholds(a, [w, p, p], {thresholdMax, monotone});
         if (t === null) continue;
-        if (w[0] >= angleRange[0] && w[1] <= angleRange[1] && [...a, ...t].every(
+        const contained = w[0] >= angleRange[0] && w[1] <= angleRange[1] && [...a, ...t].every(
             (x, i) => x[0] >= target[i][0] && x[1] <= target[i][1],
-        )) continue;
+        );
+        if (contained && (!requireSaturated || gradient(a,t,w,p,dp)[2][0] > 0)
+            && (!accept || accept(a,t,w))) continue;
         if (excludesMinimum(angular, lossCeiling, reference, a, t, w, p, dp, monotone)) continue;
 
-        const widths = box.map(([lo, hi], i) => (hi - lo) * (i === 4 ? 3 : 1));
+        const widths = box.map(([lo, hi], i) => (hi - lo) * (i === box.length-1 ? 3 : 1));
         const split = widths.indexOf(Math.max(...widths));
         const [lo, hi] = box[split];
         const m = midpoint(box[split]);

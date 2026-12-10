@@ -16,17 +16,18 @@ const twoThirds = div(two, three);
 const cube = x => mul(square(x), x);
 const mirror = (outer, inner) => [outer, inner, inner, outer];
 
-function hessian(cap, a, b, w, withCap = false) {
+function hessian(cap, a, b, w, {withCap = false, fixedAngle = false} = {}) {
     const angular = angularBounds(cap);
     const [p, dp] = geometry(angular, w);
     const radial = sqrt(sub(one, square(w)));
     const ddp = div(sub(zero, angular.sine), cube(radial));
     const pc = sub(sub(zero, div(mul(cap, radial), angular.sine)), w);
     const pwc = sub(div(mul(cap, w), mul(angular.sine, radial)), one);
-    const size = withCap ? 10 : 9;
+    const size = withCap ? 10 : fixedAngle ? 8 : 9;
     const h = Array.from({length: size}, () => Array(size).fill(zero));
     for (let i = 0; i < 4; ++i) {
         const t = div(b[i], a[i]);
+        if (b[i][0] < 0 || t[1] >= 1) return null;
         h[i][i] = mul(twoThirds, sub(one, mul(cube(t), add(one, div(three, a[i])))));
         h[4+i][i] = h[i][4+i] = sub(mul(square(t), add(one, div(two, a[i]))), one);
         h[4+i][4+i] = mul(two, sub(sub(one, t), div(t, a[i])));
@@ -35,7 +36,7 @@ function hessian(cap, a, b, w, withCap = false) {
         const norm = sqrt(mul(a[i], a[j]));
         const g = mul(rho, norm).map(x => Math.max(0,x));
         const gw = mul(drho, norm);
-        const nodes = withCap ? [i,j,8,9] : [i,j,8];
+        const nodes = withCap ? [i,j,8,9] : fixedAngle ? [i,j] : [i,j,8];
         const dg = [div(g, mul(two, a[i])), div(g, mul(two, a[j])), gw];
         const ii = div(sub(zero, g), mul(four, square(a[i])));
         const jj = div(sub(zero, g), mul(four, square(a[j])));
@@ -56,7 +57,7 @@ function hessian(cap, a, b, w, withCap = false) {
             ddg.push([ic,jc,wc,zero]);
         }
         for (const k of [i,j]) {
-            if (g[0] <= b[k][1]) return null;
+            if (!fixedAngle && g[0] <= b[k][1]) return null;
             if (g[1] <= b[k][0]) continue;
             const r = [
                 Math.max(0, div(point(b[k][0]), point(g[1]))[0]),
@@ -178,7 +179,7 @@ function verifyRightCoarse() {
 
 function negativeProfileSlope(cap, a, b) {
     const angular = angularBounds(cap);
-    const h = hessian(cap, a, b, angular.saturated, true);
+    const h = hessian(cap, a, b, angular.saturated, {withCap:true});
     if (h === null) return false;
     const dwdc = sub(three, mul(point(12), square(cap)));
     const order = [4,5,6,7,0,1,2,3,8];
@@ -302,4 +303,4 @@ if (require.main === module) {
     else verifyInteriorCover();
 }
 
-module.exports = {verifyRightCoarse, verifyInterior};
+module.exports = {hessian, mirror, verifyRightCoarse, verifyInterior};
