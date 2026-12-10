@@ -1,4 +1,4 @@
-"""Build and verify two paper deposits from allowlisted Git blobs."""
+"""Build the corrected public v1 manuscripts alongside their frozen reproduction archives."""
 
 import argparse
 import hashlib
@@ -20,6 +20,7 @@ REPOSITORY = "https://github.com/nuodeng33/open-math-lean-studies"
 MAIS = f"https://github.com/Math-for-AI-Safety/MAIS/blob/{UPSTREAM}"
 LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/"
 TIMESTAMP = (2026, 12, 10, 8, 34, 30)
+MANUSCRIPT_CORRECTION_COMMIT = "b9f7edb1eeab9541269d82ce183c3506db9019f9"
 VERIFIED_LEAN = {
     "MAISAlignment": (
         "654a358b70977aba276aacda493bc249686a46a8e659246d0d5f36d503522bf7",
@@ -427,10 +428,16 @@ def build(slug, tracked, lean, lean_path, tectonic):
     out = RELEASE / slug
     out.mkdir(exist_ok=True)
     zip_name = f"{slug}-reproduction.zip"
-    attachments = {f"{slug}.{ext}": files[f"{base}/{slug}.{ext}"] for ext in ("pdf", "tex")}
+    attachments = {
+        name: git("cat-file", "blob", f"{MANUSCRIPT_CORRECTION_COMMIT}:NeuralNetworkResearch/{base}/{name}")
+        for name in (f"{slug}.pdf", f"{slug}.tex")
+    }
     attachments[zip_name] = zip_bytes(files)
     if attachments[zip_name] != zip_bytes(archive_payload(slug, paper, tracked)):
         raise ValueError("Nonreproducible ZIP")
+    archive_path = out / zip_name
+    if archive_path.exists() and archive_path.read_bytes() != attachments[zip_name]:
+        raise ValueError(f"Existing frozen archive differs from the original v1 payload: {archive_path}")
     replay_log = replay(attachments[zip_name], files, slug, paper, lean, lean_path, tectonic)
     for name, data in attachments.items():
         destination = out / name
@@ -446,6 +453,10 @@ def build(slug, tracked, lean, lean_path, tectonic):
         "license": {"id": "CC-BY-4.0", "url": LICENSE_URL, "status": "proposed deposit license"},
         "related_records": related_records(paper),
         "research_commit": paper["commit"],
+        "standalone_manuscript": {
+            "source_commit": MANUSCRIPT_CORRECTION_COMMIT,
+            "note": "Standalone PDF and TeX carry the wording correction. The reproduction ZIP retains the original public v1 snapshot.",
+        },
         "ai_and_human_contribution_disclosure": AI_ASSISTANCE,
         "attachments": {name: {"sha256": digest(data), "md5": md5(data), "bytes": len(data)}
                         for name, data in attachments.items()},
@@ -453,7 +464,9 @@ def build(slug, tracked, lean, lean_path, tectonic):
     (out / "deposit-draft.json").write_bytes(as_json(metadata))
     (out / "SHA256SUMS").write_bytes(sums(attachments))
     (out / "MD5SUMS").write_bytes(sums(attachments, md5))
-    (out / "replay.log").write_bytes(replay_log)
+    replay_path = out / "replay.log"
+    if not replay_path.exists():
+        replay_path.write_bytes(replay_log)
     actual_files = {name: (out / name).read_bytes() for name in attachments}
     if ((out / "SHA256SUMS").read_bytes() != sums(actual_files)
             or (out / "MD5SUMS").read_bytes() != sums(actual_files, md5)):
@@ -465,7 +478,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lean", help="Optional executable for replay against pinned local mathlib")
     parser.add_argument("--lean-path", help="LEAN_PATH containing pinned mathlib and dependencies")
-    parser.add_argument("--tectonic", help="Optional Tectonic executable for replay of the extracted TeX")
+    parser.add_argument("--tectonic", help="Optional Tectonic executable for replay of the archived TeX")
     parser.add_argument("--paper", choices=PAPERS, help="Build only one paper")
     args = parser.parse_args()
     if bool(args.lean) != bool(args.lean_path):

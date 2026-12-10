@@ -21,3 +21,6 @@ All six attachments were downloaded afresh. Each file matched the public Zenodo 
 - The published PDFs, TeX, ZIPs, bylines and AI disclosures were preserved during citation synchronization. Later updates of these works should cite their own version DOI and the same all-versions DOI. [Paper index and citations](../papers/README.md).
 
 Zenodo publication records public availability. MAIS verification, inclusion and coauthorship are tracked in the respective problem threads.
+
+
+**Standalone manuscript correction in progress.** The correction restores the MF-25 v2/Taylor32 disclosure verbatim in the PDF and TeX of each v1 paper. The existing reproduction ZIPs are frozen and still contain the original publication snapshots. Their MD5s are e2d376878851e0a331cab2469982455a (A4) and a5ef2e94c62941744c8aaa10fbc0ea71 (A5). The reported original public download receipt above describes the first v1 files; confirmation of the corrected public PDF/TeX bytes is recorded only after a new public download. No new version or DOI is needed for the primary-manuscript correction. [Corrected manuscript source](https://github.com/nuodeng33/open-math-lean-studies/tree/b9f7edb1eeab9541269d82ce183c3506db9019f9/NeuralNetworkResearch/papers).
