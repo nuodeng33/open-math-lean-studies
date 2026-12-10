@@ -33,6 +33,7 @@ The first-cap theorem still needs the tied simplex encoder construction, its aff
 | Lean theorem | Verified claim |
 | --- | --- |
 | [`MAIS.O6SquareProbes.readout_surjective`](MAISO6SquareProbes.lean) | The two signed square probes for each pair of input indices give an explicit right inverse to the output readout map. |
+| [`MAIS.O6SquareProbes.exists_zero_column_preserving_readout`](MAISO6SquareProbes.lean) | A nontrivial relation between hidden tables lets one remove an output column without changing the readout, as used in the width-nine occupancy analysis. |
 | [`MAIS.O6QuadraticSlices.diagonalCoefficient`](MAISO6QuadraticSlices.lean) | One diagonal restriction of a two-variable quadratic has leading coefficient at least twice the absolute mixed coefficient in the convention $2dxy$. |
 | [`MAIS.O6QuadraticSlices.squareWindow_volume_le`](MAISO6QuadraticSlices.lean) | The real set $\{x:|x^2-h|\le\delta\}$ has Lebesgue volume at most $2\sqrt{2\delta}$ for every $\delta\ge0$. |
 

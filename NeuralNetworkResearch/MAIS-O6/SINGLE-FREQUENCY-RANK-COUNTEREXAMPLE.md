@@ -1,6 +1,6 @@
 # Two low-rank single-frequency exact fits at width nine
 
-For the [MAIS O6 model](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O6.md) at $p=5$ and $H=9$, there are single-frequency exact fits with all nine units active and Jacobian ranks $102$ and $101$. The rank-$102$ fit has the same norm as the canonical Fourier fit, and the rank-$101$ fit has smaller norm. Thus the rank lower bound stated as condition C2 in [MAIS issue #21](https://github.com/Math-for-AI-Safety/MAIS/issues/21), including the proposed weaker bound $103$, fails even inside the prescribed ball. The local learning coefficient at the rank-$102$ example is at least $51.5$. These examples disprove the rank condition at width nine. It leaves the stratum-wide learning-coefficient lower bound at this width open.
+For the [MAIS O6 model](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O6.md) at $p=5$ and $H=9$, there are single-frequency exact fits with all nine units active and Jacobian ranks $102$ and $101$. The rank-$102$ fit has the same norm as the canonical Fourier fit, and the rank-$101$ fit has smaller norm. Thus the rank lower bound stated as condition C2 in [MAIS issue #21](https://github.com/Math-for-AI-Safety/MAIS/issues/21), including the proposed weaker bound $103$, fails even inside the prescribed ball. The local learning coefficient at both examples is at least $51.5$. These examples disprove the rank condition at width nine. It leaves the stratum-wide learning-coefficient lower bound at this width open.
 
 ## Construction within the prescribed ball
 
@@ -64,5 +64,24 @@ and has determinant $31$ modulo $101$. The lifts therefore certify a nonzero min
 Use the implicit function theorem to take $102$ independent residual components as local coordinates $z$. The other coordinates at fixed $z=0$ have tangent space $\ker J$. The scalar residual $\eta\cdot F$ has zero differential at the center, so its Hessian transverse to $z$ in the new coordinates is the restriction just checked. Choose two coordinates for a nondegenerate two-dimensional restriction. By the Morse lemma with parameters, after a smooth local change in those two coordinates the scalar residual is the sum of a nondegenerate two-variable quadratic form and a function of the other coordinates. A strip of width $O(\sqrt\varepsilon)$ in the value of this quadratic has area $O(\sqrt\varepsilon\log(1/\varepsilon))$ in a fixed bounded set, uniformly in the additive shift. For a definite quadratic this follows from annulus area. For an indefinite quadratic take coordinates with quadratic part $uv$, condition on $u$, and bound the interval length in $v$ by $O(\min(1,\sqrt\varepsilon/|u|))$.
 
 The loss sublevel also bounds each of the first $102$ residual coordinates in an interval of size $O(\sqrt\varepsilon)$. Smooth local coordinate changes have bounded Jacobian on a smaller neighborhood. Multiplying both bounds thus gives volume $O(\varepsilon^{51.5}\log(1/\varepsilon))$, and hence $\lambda\ge51.5$ at this example.
+
+## A four-dimensional kernel calculation at the rank-101 fit
+
+The checker lifts four modular null vectors to the kernel of the exact Jacobian over $\mathbb Q(i)$, and lifts two vectors to its left kernel. On the span of the four right-null vectors, the two normal quadratic terms are
+$$
+\left(-\frac{16}{5}+\frac{8i}{5}\right)x_1x_2,qquad
+\left(\frac{16}{15}+\frac{8i}{15}\right)x_3x_4 .
+$$
+All other terms of these two restricted quadratics vanish exactly. These calculations concern the complexification, with no claim that the displayed four vectors are real.
+
+Choose holomorphic linear coordinates $(z,x,y)$ centered at this fit, where $z$ runs along a complement of $\ker J$ of dimension $101$, $x$ spans the four certified kernel directions, and $y$ spans the rest of the kernel. For $t\ne0$, the map
+$$
+F_t(z,x,y)=t^{-2} F(t^2 z,t x,t^2 y)
+$$
+has the same local complex singularity exponent as the original complexified residual. As $t\to0$ it tends holomorphically to $Jz+Q(x)$. In this limit the ideal contains $101$ independent linear-in-$z$ residual coordinates with pure quadratic shifts in $x$, and also contains $x_1x_2$ and $x_3x_4$ by the two checked left-null projections. A triangular coordinate change removes the $x$ shifts in the $101$ coordinates. The resulting subideal has complex exponent $103$. One way to see the needed lower bound is to integrate the product of three factors, with exponents arbitrarily close to $101,1,1$ respectively, for the linear coordinates and the two disjoint products. The weighted arithmetic-geometric mean inequality dominates the negative power of their sum by that integrable product.
+
+The [Demailly–Kollár semicontinuity theorem](https://www.numdam.org/item/?id=ASENS_2001_4_34_4_525_0) applied to the log norm of $F_t$ gives complex singularity exponent at least $103$ for the unscaled residual. In this application the log norms converge locally in $L^1$. Indeed they are bounded above locally and are bounded below by the log modulus of any component converging to a nonzero holomorphic component. Those scalar log moduli converge locally in $L^1$.
+
+The real learning coefficient is at least half the complex singularity exponent of the residual ideal. For example, principalize the real ideal and complexify the principalization. A divisor with residual ideal order $b$ and Jacobian order $a$ supplies the complex threshold ratio $(a+1)/b$. On the real locus, the squared loss vanishes to order $2b$, so this divisor can impose the ratio $(a+1)/(2b)$ if it meets that locus. Thus the complex lower bound gives $\lambda\ge 103/2$ at the rank-$101$ fit as asserted.
 
 Run `python -B NeuralNetworkResearch/MAIS-O6/verify_single_frequency_rank_counterexample.py` from the repository root.

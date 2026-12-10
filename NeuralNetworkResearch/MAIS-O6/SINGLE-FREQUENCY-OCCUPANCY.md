@@ -1,6 +1,8 @@
 # Nine active neurons are required for single-frequency exact fits at order five
 
-For $p=5$, every exact fit built from single-frequency active neurons has at least nine active neurons. At width nine, this excludes all inactive-unit cases in the [original O6 definition](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O6.md). This does not give a Jacobian rank lower bound on the remaining active fits. In particular an all-active fit of rank $102$ is described in the [rotation example](SINGLE-FREQUENCY-RANK-COUNTEREXAMPLE.md).
+For $p=5$, every exact fit built from single-frequency active neurons has at least nine active neurons. At width nine, this excludes all inactive-unit cases in the [original O6 definition](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O6.md). The individual hidden square tables are then linearly independent. This determines the rank of the output-column derivative block, while the total rank also depends on the input-table derivatives.
+
+Indeed, denote the nine hidden square tables by $h_j$. If $\sum_j t_j h_j=0$ with $t_i\ne0$, replace each output column by $V_j-V_i t_j/t_i$. The resulting model has the same output and $V_i=0$. Its active units remain single-frequency, contradicting the active-count result proved below. The [change of output columns](../Formal/MAISO6SquareProbes.lean) is verified in Lean. Consequently the output-column derivatives alone span a 45-dimensional subspace. With $L$ the nine-dimensional space of additive input tables, the remaining Jacobian rank comes from the images of $V_j\otimes (u'_j+u''_j)L$ after quotienting by the output-column derivative subspace.
 
 ## Frequency blocks
 

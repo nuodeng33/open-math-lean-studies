@@ -71,6 +71,20 @@ theorem readout_surjective {η : ℝ} (hη : η ≠ 0) :
 
 end
 
+theorem exists_zero_column_preserving_readout {I X Y : Type*} [Fintype I]
+    (hidden : I → X → ℝ) (V : I → Y → ℝ) (t : I → ℝ) (i : I) (hti : t i ≠ 0)
+    (hrel : ∀ x, ∑ j, t j * hidden j x = 0) :
+    ∃ W : I → Y → ℝ, (∀ y, W i y = 0) ∧
+      ∀ x y, (∑ j, W j y * hidden j x) = ∑ j, V j y * hidden j x := by
+  refine ⟨fun j y => V j y - (V i y / t i) * t j, ?_, ?_⟩
+  · intro y
+    change V i y - (V i y / t i) * t i = 0
+    rw [div_mul_cancel₀ _ hti, sub_self]
+  · intro x y
+    simp only [sub_mul, mul_assoc, Finset.sum_sub_distrib]
+    rw [← Finset.mul_sum, hrel x, mul_zero, sub_zero]
+
 #print axioms readout_surjective
+#print axioms exists_zero_column_preserving_readout
 
 end MAIS.O6SquareProbes

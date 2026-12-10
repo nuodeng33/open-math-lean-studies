@@ -177,18 +177,58 @@ def unpack_derivative(direction):
         yield unit_grid(block[5:15:2],block[6:15:2]), block[:5]
 
 
-def hessian_direction(units, first, second):
+def hessian_direction(units, first, second, modulus=None):
     result = [0]*ORDER**3
     for (u,v),(a,w),(b,x) in zip(
         units,unpack_derivative(first),unpack_derivative(second),strict=True,
     ):
-        ab = grid_product(a,b,PRIME)
-        ua = grid_product(u,a,PRIME)
-        ub = grid_product(u,b,PRIME)
+        ab = grid_product(a,b,modulus)
+        ua = grid_product(u,a,modulus)
+        ub = grid_product(u,b,modulus)
         for k in range(ORDER):
             for j in range(ORDER**2):
                 result[ORDER**2*k+j] += 2*(v[k]*ab[j]+x[k]*ua[j]+w[k]*ub[j])
-    return [coefficient%PRIME for coefficient in result]
+    if modulus is None:
+        return list(map(sp.expand,result))
+    return [coefficient%modulus for coefficient in result]
+
+
+def lift_null_vectors(matrix, indices):
+    domain = matrix.to_DM().convert_to(sp.QQ_I).to_dense()
+    mod = [[reduce_scalar(value) for value in row] for row in matrix.tolist()]
+    reduced_null = nullspace_mod(mod)
+    # In this basis each free index is the last nonzero entry of its vector.
+    free = [max(j for j,value in enumerate(v) if value) for v in reduced_null]
+    basis = domain.nullspace().transpose().to_dense()
+    all_indices = list(range(basis.shape[1]))
+    assert len(free)==len(all_indices)
+    at_free = basis.extract(free,all_indices)
+    lifted = basis*at_free.inv().extract(all_indices,indices)
+    assert (domain*lifted).is_zero_matrix
+    vectors = lifted.transpose().to_Matrix().tolist()
+    assert [list(map(reduce_scalar,v)) for v in vectors]==[reduced_null[i] for i in indices]
+    return vectors
+
+
+def verify_rank_101():
+    units = rank_101_units()
+    jacobian = sp.Matrix(exact_jacobian(units))
+    rank = jacobian.to_DM().convert_to(sp.QQ_I).rank()
+    assert rank == 101
+    right = lift_null_vectors(jacobian,[3,32,16,33])
+    left = lift_null_vectors(jacobian.T,[7,5])
+    assert jacobian.cols==135 and jacobian.rows==125
+    expected = {
+        (0,1):(-sp.Rational(16,5)+sp.Rational(8,5)*sp.I,0),
+        (2,3):(0,sp.Rational(16,15)+sp.Rational(8,15)*sp.I),
+    }
+    for i,a in enumerate(right):
+        for j,b in enumerate(right[i:],i):
+            h = hessian_direction(units,a,b)
+            entries = tuple(sp.expand(sum(x*y for x,y in zip(v,h,strict=True))) for v in left)
+            assert entries == expected.get((i,j),(0,0))
+    print(f"changed output directions: exact Jacobian rank {rank}")
+    print("two disjoint quadratic products on a four-dimensional complex kernel slice")
 
 
 def verify():
@@ -211,16 +251,14 @@ def verify():
     x,y,dual = right[3],right[31],left[7]
 
     def hessian_entry(a,b):
-        direction = hessian_direction(units_mod,a,b)
+        direction = hessian_direction(units_mod,a,b,PRIME)
         return sum(x*y for x,y in zip(dual,direction,strict=True))%PRIME
 
     a,b,d = hessian_entry(x,x),hessian_entry(x,y),hessian_entry(y,y)
     assert (a,b,d)==(0,75,0)
     assert (a*d-b*b)%PRIME==31
     print("rank-2 normal Hessian: principal determinant 31 modulo 101")
-    rank_101 = sp.Matrix(exact_jacobian(rank_101_units())).to_DM().convert_to(sp.QQ_I).rank()
-    assert rank_101 == 101
-    print(f"changed output directions: exact Jacobian rank {rank_101}")
+    verify_rank_101()
 
 
 
