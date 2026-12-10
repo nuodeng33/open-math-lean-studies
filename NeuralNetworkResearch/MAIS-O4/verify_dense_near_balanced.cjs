@@ -4,7 +4,7 @@
 // See DENSE-NEAR-BALANCED.md for the analytic reduction.
 const assert = require("node:assert/strict");
 const {
-    point, add, sub: subtract, mul: multiply, div: positiveDivide, square,
+    point, add, sub: subtract, mul: multiply, div: positiveDivide, square, sqrt,
 } = require("./verify_four_line_global_localization.cjs");
 
 const zero = point(0);
@@ -125,8 +125,8 @@ function stationaryNumerator(x, q) {
 }
 
 function bracketStationary(x) {
-    let low = rational(-14, 1000)[0];
-    let high = rational(-9, 1000)[1];
+    let low = rational(-18, 1000)[0];
+    let high = rational(-7, 1000)[1];
     assert(stationaryNumerator(x, point(low))[0] > 0);
     assert(stationaryNumerator(x, point(high))[1] < 0);
     const minWidth = rational(1, 100000000)[0];
@@ -172,68 +172,105 @@ function strictlyGreater(left, right) {
 }
 
 function verifyComparisonConstants() {
-    const pmin = rational(639593, 1000000);
-    const pmax = rational(69, 100);
-    const smin = rational(64, 100);
-    const smax = pmax;
+    const pmin = rational(599593, 1000000);
+    const pmax = rational(8, 10);
+    const wmax = rational(4, 10);
+    const wmin = subtract(one, times(wmax, 2));
+    const smin = subtract(one, wmax);
     const Dmax = rational(407, 1000000);
-    const xmin = rational(473, 1000);
-    const xmax = rational(531, 1000);
-    const betaMin = rational(5, 100);
-    const deltaMax = rational(81, 10000);
-    const radiusMin = rational(47, 100);
-    const c = rational(16, 100000);
-    const C = rational(21, 100000);
+    const xmin = rational(353, 1000);
+    const xmax = rational(579, 1000);
+    const betaMin = rational(62, 1000);
+    const weightedFloor = rational(85, 1000000);
+    const C = rational(241, 1000000);
+    const cubicLeft = rational(42, 1000);
+    const cubicRight = rational(38, 1000);
 
     strictlyGreater(reciprocal(add(one, times(square(xmin), 2))), pmax);
     strictlyGreater(pmin, reciprocal(add(one, times(square(xmax), 2))));
-    strictlyGreater(rational(31, 100), square(rational(556, 1000)));
-    strictlyGreater(multiply(square(rational(45, 1000)), multiply(smin, pmin)), times(Dmax, 2));
-    const idealImbalance = multiply(divide(rational(6, 10), smin), rational(44, 1000));
-    strictlyGreater(rational(9, 100), add(idealImbalance, rational(45, 1000)));
+    strictlyGreater(times(square(xmin), 1, 2), betaMin);
+    const xSplit = rational(45, 100);
+    const ratioEndpoint = x => divide(times(power(subtract(one, times(x, 1, 2)), 5), 4), x);
+    const smallXRatio = rational(43, 10);
+    const largeXRatio = rational(5, 2);
+    strictlyGreater(smallXRatio, reciprocal(xmin));
+    strictlyGreater(smallXRatio, ratioEndpoint(xmin));
+    strictlyGreater(largeXRatio, reciprocal(xSplit));
+    strictlyGreater(largeXRatio, ratioEndpoint(xSplit));
+    const gainCorrectionBound = rational(74, 100);
+    strictlyGreater(gainCorrectionBound,
+        add(add(rational(7, 12), times(pmax, 1, 12)), add(times(square(xmax), 1, 4), times(power(xmax, 3), 1, 240))));
+    const pAtSplit = reciprocal(add(one, times(square(xSplit), 2)));
+    strictlyGreater(times(pAtSplit, 5), multiply(smallXRatio, gainCorrectionBound));
+    strictlyGreater(times(pmin, 5), multiply(largeXRatio, gainCorrectionBound));
 
-    strictlyGreater(subtract(one, divide(betaMin, square(xmin))), rational(776, 1000));
-    strictlyGreater(times(multiply(multiply(pmin, square(rational(776, 1000))), xmin), 5), rational(9, 10));
-    strictlyGreater(rational(67, 100),
-        add(add(rational(7, 12), times(pmax, 1, 12)), add(times(betaMin, 1, 2), times(power(xmax, 3), 1, 240))));
-
-    const maxBeta = square(xmax);
+    const minMean = add(rational(1, 2), betaMin);
     const H0PlusC0 = add(
-        add(square(add(rational(1, 2), maxBeta)), times(add(one, times(square(xmax), 2)), 1, 12)),
-        add(rational(1, 3), times(maxBeta, 1, 2)),
+        add(square(minMean), times(add(one, times(square(xmax), 2)), 1, 12)),
+        add(rational(1, 3), times(betaMin, 1, 2)),
     );
     const maxMsecond = divide(power(subtract(xmax, betaMin), 3), times(square(xmax), 3));
-    strictlyGreater(rational(122, 100), H0PlusC0);
-    strictlyGreater(rational(1, 12), times(maxMsecond, 122, 200));
+    strictlyGreater(rational(3), add(reciprocal(minMean), reciprocal(add(minMean, rational(1, 2)))));
+    strictlyGreater(one, subtract(xmax, betaMin));
+    strictlyGreater(rational(83, 100), H0PlusC0);
+    strictlyGreater(rational(1, 12), times(maxMsecond, 83, 200));
 
-    strictlyGreater(subtract(square(xmin), times(deltaMax, 1, 4)), square(radiusMin));
-    strictlyGreater(betaMin, divide(deltaMax, times(radiusMin, 4)));
-    const minXMinusXSquared = rational(249, 1000);
-    strictlyGreater(subtract(xmin, square(xmin)), minXMinusXSquared);
-    strictlyGreater(subtract(xmax, square(xmax)), minXMinusXSquared);
-    const minTail = rational(246, 1000);
-    strictlyGreater(subtract(minXMinusXSquared, divide(deltaMax, times(add(radiusMin, xmin), 4))), minTail);
-    const curvatureFactor = subtract(
-        add(divide(two, power(xmax, 3)), divide(rational(8), square(xmax))),
-        divide(times(deltaMax, 3), multiply(radiusMin, power(xmin, 4))),
-    );
-    strictlyGreater(curvatureFactor, rational(406, 10));
-    strictlyGreater(add(pmin, square(pmin)), rational(1048, 1000));
-    const minMomentDerivative = times(multiply(power(minTail, 4), rational(406, 10)), 1, 960);
-    strictlyGreater(times(minMomentDerivative, 1048, 1000), c);
-
-    const p0 = rational(2, 3);
-    strictlyGreater(C, times(multiply(rational(46, 1000), subtract(p0, pmin)), 1, 6));
-    const maxEfficiencyDifference = subtract(p0, smin);
-    strictlyGreater(maxEfficiencyDifference, subtract(smax, p0));
-    strictlyGreater(rational(54, 1000), add(times(maxEfficiencyDifference, 2), Dmax));
-    const geometricFactor = divide(rational(31, 100), times(power(smax, 3), 2));
-    strictlyGreater(times(multiply(c, geometricFactor), 294, 100), C);
+    const w0 = rational(1, 3);
+    const positiveDeviation = subtract(wmax, w0);
+    const negativeDeviation = subtract(w0, wmin);
+    const deviationWithDefect = rational(134, 1000);
+    strictlyGreater(deviationWithDefect, add(positiveDeviation, Dmax));
+    strictlyGreater(deviationWithDefect, negativeDeviation);
+    const migrationCost = rational(4, 10000);
+    strictlyGreater(migrationCost, times(multiply(cubicLeft, square(deviationWithDefect)), 1, 2));
+    strictlyGreater(C, times(multiply(subtract(cubicLeft, times(cubicRight, 1, 4)), positiveDeviation), 1, 9));
+    strictlyGreater(C, times(multiply(subtract(cubicLeft, cubicRight), negativeDeviation), 1, 9));
+    strictlyGreater(times(weightedFloor, 288, 100), C);
+    const minimumWeight = divide(wmin, times(power(subtract(one, wmin), 3), 2));
+    const maximumImbalanceCoefficient = divide(weightedFloor, minimumWeight);
     strictlyGreater(rational(1, 12),
-        add(times(C, 54, 1000), divide(times(c, 98), multiply(smin, pmin))));
+        add(migrationCost, divide(times(maximumImbalanceCoefficient, 48), multiply(smin, pmin))));
 }
 
-const leftMinimum = rational(-46, 1000)[1];
+function verifyImbalance() {
+    const maximumWeight = rational(4, 10);
+    const maximumRoot = sqrt(maximumWeight);
+    const Dmax = rational(407, 1000000);
+    const weightedFloor = rational(85, 1000000);
+    let cells = 0;
+    let lowerBound = 1;
+    for (let i = 1000; i < 2000; i++) {
+        const w = enclosure(rational(i, 5000), rational(i + 1, 5000));
+        const s = subtract(one, w);
+        const p = enclosure(subtract(s, Dmax), s);
+        const xSquared = times(subtract(reciprocal(p), one), 1, 2);
+        const idealBound = multiply(divide(sqrt(w), s), subtract(maximumRoot, sqrt(subtract(s, maximumWeight))));
+        // Rescale the small square-root argument to keep the outward squaring
+        // check in the interval helper well separated from roundoff.
+        const ratioError = times(sqrt(divide(times(Dmax, 20000), multiply(s, p))), 1, 100);
+        const imbalanceBound = add(idealBound, ratioError);
+        strictlyGreater(xSquared, imbalanceBound);
+        const deltaUpper = square(imbalanceBound)[1];
+        const weight = divide(w, times(power(s, 3), 2));
+        for (let j = 0; rational(j, 4000)[0] < deltaUpper; j++) {
+            const delta = [rational(j, 4000)[0], Math.min(rational(j + 1, 4000)[1], deltaUpper)];
+            const U = subtract(times(xSquared, 2), delta);
+            const R = sqrt(subtract(xSquared, times(delta, 1, 4)));
+            const T = subtract(R, xSquared);
+            strictlyGreater(T, zero);
+            const factor = subtract(add(times(xSquared, 2), times(multiply(R, xSquared), 8)), times(delta, 3));
+            const derivative = divide(multiply(power(T, 4), factor), times(multiply(R, square(U)), 240));
+            const penalty = multiply(weight, multiply(add(p, square(p)), derivative));
+            strictlyGreater(penalty, weightedFloor);
+            lowerBound = Math.min(lowerBound, penalty[0]);
+            cells++;
+        }
+    }
+    return {cells, lowerBound};
+}
+
+const leftMinimum = rational(-42, 1000)[1];
+const rightMaximum = rational(-38, 1000)[0];
 const origin = point(0.5);
 const originQ = bracketStationary(origin);
 const [originFirst, originSecond] = profileDerivatives(origin, originQ);
@@ -246,7 +283,7 @@ let rightUpper = -1;
 
 function checkCell(x, leftOfOrigin, depth = 0) {
     const [, , third] = profileDerivatives(x, bracketStationary(x));
-    if (leftOfOrigin ? third[0] >= leftMinimum : third[1] <= 0) {
+    if (leftOfOrigin ? third[0] >= leftMinimum : third[1] <= rightMaximum) {
         cells++;
         if (leftOfOrigin && third[0] < leftLower) leftLower = third[0];
         if (!leftOfOrigin && third[1] > rightUpper) rightUpper = third[1];
@@ -259,8 +296,9 @@ function checkCell(x, leftOfOrigin, depth = 0) {
 }
 
 verifyComparisonConstants();
-for (let i = 4730; i < 5310; i++) {
+for (let i = 3530; i < 5790; i++) {
     checkCell(enclosure(rational(i, 10000), rational(i + 1, 10000)), i >= 5000);
 }
 
-console.log(JSON.stringify({cells, originQ, originFirst, originSecond, leftLower, rightUpper}));
+const imbalance = verifyImbalance();
+console.log(JSON.stringify({cells, originQ, originFirst, originSecond, leftLower, rightUpper, imbalance}));
