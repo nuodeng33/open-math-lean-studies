@@ -2,7 +2,7 @@
 
 For every
 $$
-q=1-S\ \in\ [89/500,19/20],
+q=1-S\ \in\ [1/50,1/20]\cup[71/500,1),
 $$
 the three-feature frontier at the first planar cap is exactly the optimized [symmetric equilateral value](EQUILATERAL-ALL-SPARSITIES.md):
 $$
@@ -10,7 +10,9 @@ P_{3,2,1-q}(1/2)=q-3A(q).
 $$
 Every optimizer at this cap has the all-negative equilateral Gram geometry and equal column lengths and biases, up to relabeling and orthogonal transformations.
 
-There is a common $\delta>0$ such that the same three-feature conclusion holds throughout the certified activation intervals and $1/2\le c\le1/2+\delta$. The [full angular Hessian](EQUILATERAL-LOCAL-STABILITY.md) is positive definite after removing rotations for every interior activation. Its strictness gives a neighborhood of each symmetric stationary point on which that point is the unique local minimum. If no common $\delta$ existed, there would be a sequence of nonequilateral global optimizers with caps tending to $1/2$ and activations in the certified compact set. The [uniform compact search bound](ATTAINMENT-AND-PLANAR-JUMPS.md#1-a-common-compact-search-domain) gives a convergent subsequence with activation in this set. Its limit must be the unique equilateral optimizer at that activation, contradicting uniform strict local minimality in a neighborhood of the limit. By taking $\delta<1/\sqrt2-1/2$, the corresponding five-feature value is $2v+q-3A(q)$, where $v=q/3-q^2/4$ is the variance and projective packing limits the number of represented features to three.
+An independent [scaled sparse-end certificate](SPARSE-RECIPROCAL-FIRST-CAP.md) gives the same value and optimizer for $0<q\le1/50$ at the first cap.
+
+There is a common $\delta>0$ such that the same three-feature conclusion holds for $1/2\le c\le1/2+\delta$ throughout this activation interval. The [dense plateau theorem](DENSE-FIRST-CAP.md) supplies the conclusion near $q=1$. On the remaining compact interval the [full angular Hessian](EQUILATERAL-LOCAL-STABILITY.md) is positive definite after removing rotations. If no common $\delta$ existed there, some sequence of nonequilateral global optimizers would have caps tending to $1/2$ and activations tending to a point of that interval. The [uniform compact search bound](ATTAINMENT-AND-PLANAR-JUMPS.md#1-a-common-compact-search-domain) gives a convergent subsequence of optimizers. Its limit must be the unique equilateral optimizer at the limit activation, contradicting strict local minimality in a neighborhood of the limit. By taking $\delta<1/\sqrt2-1/2$, the corresponding five-feature value is $2v+q-3A(q)$, where $v=q/3-q^2/4$ is the variance and projective packing limits the number of represented features to three.
 
 The proof extends the [reciprocal row method at fixed activation probabilities](MIDDLE-FIRST-CAP.md) to activation intervals with the optimal symmetric offset in either hinge chamber. The comparison makes no symmetry assumption on the optimizer.
 
@@ -38,7 +40,7 @@ With `--upper-hinge --tilted-local` the slope also changes the convex local doma
 
 The `--cross-hinge` mode encloses the moving bias on both sides of $1/2$. In the local ratio box it uses a separate polynomial for each sign pair of $B-u$ and $B-v$. The correction terms join with continuous second derivatives because their positive-part powers have exponent at least three. Each interval box certifies every chamber it can intersect. This covers the crossing within the stated activation interval.
 
-At low activation the `--extend-own-hinge` mode enlarges the local box while keeping $0<B<\min(u,v)$. Put $D=B-uY-vZ$. When the own input is active, the existing polynomial moment expressions conditional on $D$ are
+At low activation the `--extend-own-hinge` mode enlarges the local box while keeping $0\le B<\min(u,v)$. Put $D=B-uY-vZ$. When the own input is active, the existing polynomial moment expressions conditional on $D$ are
 $$
 H_1^{\mathrm{pol}}(D)=\frac{(1+D)^3-(D_+)^3}{3},\qquad
 C_1^{\mathrm{pol}}(D)=\frac13+\frac D2-\frac{D^3-(D_+)^3}{6}.
@@ -58,10 +60,18 @@ For tied weights, $u_{ij}u_{ji}=1/4$ and $p(u_{ij})+p(u_{ji})=0$. The row inequa
 
 The optional `--nonnegative-offset` starts the exterior comparison at $B=0$. The [profiled gain monotonicity](SIGN-COMPARISON.md#a-nonnegative-offset-for-the-profiled-row) extends the bound to negative offsets for every reflected-atom pattern.
 
+The `--scaled-local` option with `--extend-own-hinge` verifies a common local Hessian using the [scaled expression](SPARSE-RECIPROCAL-FIRST-CAP.md#positive-curvature-after-scaling) obtained by setting $B=qz$ and dividing the polynomial row difference by $q^3$. It certifies curvature on $u,v\in[9/20,11/20]$, $z\in[0,1/10]$. For each subinterval the driver bounds $\kappa/q^2$ and checks containment of the moving bias and positivity of the tangent. The unit equilateral trial bounds $(q/3-A)/q^2$ throughout the activation range. The exterior checker omits boxes contained in this local domain.
+
+For an affine row set $w=u^2+v^2$ and $\mu=q/2$. The [reciprocal inequality](../Formal/MAISO4RowEfficiency.lean) gives $p(u)+p(v)\le 2(2w-1)/(2w+1)$. Since $\kappa<0$, subtracting the affine gain $\mu^2+v/(1+w)$ from the resulting lower bound on $T$ and multiplying by $(1+w)(1+2w)$ yields a quadratic in $w-1/2$. Its constant, linear and quadratic coefficients are $3A-\mu^2-2q/3$, $5A+6\kappa-3\mu^2-2q/3$ and $2A+4\kappa-2\mu^2$. The checker encloses each coefficient about the center activation using its derivative and checks the positive quadratic minimum. The existing interval cover of the affine ratio domain applies when the quadratic enclosure is inconclusive.
+
+For a ratio $u\ge R\ge1$, condition on the other partner and on the own input and the stronger partner both being sampled uniformly. The [dense two-input estimate](DENSE-CRITICAL-CAP.md#2-a-lower-bound-for-a-collinear-pair) for the target with the smaller coefficient gives conditional risk at least $R^2/[12(1+R^2)]$, uniformly in the scale and offset. The conditioning event has probability $q^2$. Hence $F\le q/3-q^2 R^2/[12(1+R^2)]$. When this is strictly below $A+2\kappa$ throughout a slab, the interval search only needs ratios up to $R$. The lower ratio limit still comes from the original tied-length bounds.
+
 ## Verified covers
 
 | Activation interval | Accepted rational subintervals |
 | --- | ---: |
+| $[1/50,1/20]$ | 243 |
+| $[71/500,89/500]$ | 295 |
 | $[89/500,19/100]$ | 50 |
 | $[19/100,1/5]$ | 164 |
 | $[1/5,6/25]$ | 460 |
@@ -85,6 +95,9 @@ The optional `--nonnegative-offset` starts the exterior comparison at $B=0$. The
 | $[89999/100000,90001/100000]$ | 1 |
 | $[90001/100000,93/100]$ | 97 |
 | $[93/100,19/20]$ | 164 |
+| $[19/20,49/50]$ | 156 |
+| $[49/50,1999/2000]$ | 160 |
+| $[1999/2000,1]$ | 5 |
 
 The adaptive driver splits an activation subinterval if a comparison cannot be certified with its current enclosures. A cover is accepted only after every subinterval passes, including its endpoints. Floating-point midpoint proposals are enclosed by the directed interval arithmetic before use.
 
@@ -95,6 +108,8 @@ For the cover starting at $4/5$, the `--prefix-end` option preserves the origina
 Run the following from the repository root with SymPy and Node.js available. The optional worker count controls parallel subinterval checks.
 
 ```text
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.02 0.05 --extend-own-hinge --scaled-local --nonnegative-offset --width 1/4096 --jobs 4
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.142 0.178 --extend-own-hinge --nonnegative-offset --width 1/8192 --jobs 4
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.178 0.19 --extend-own-hinge --nonnegative-offset --width 1/4096 --jobs 1
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.19 0.20 --polynomial-local --width 1/4096 --jobs 4
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.20 0.24 --polynomial-local --width 1/1536 --jobs 3
@@ -118,4 +133,7 @@ python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.889
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.89999 0.90001 --upper-hinge
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.90001 0.93 --upper-hinge --nonnegative-offset --local-bias-slope 37/20 --tilted-local --width 1/2048 --jobs 4
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.93 0.95 --upper-hinge --nonnegative-offset --local-bias-slope 19/10 --width 1/2048 --jobs 3
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.95 0.98 --upper-hinge --nonnegative-offset --local-bias-slope 2 --tilted-local --width 1/4096 --jobs 3
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.98 0.9995 --upper-hinge --nonnegative-offset --local-bias-slope 2 --tilted-local --width 1/8192 --jobs 3
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.9995 1 --upper-hinge --nonnegative-offset --local-bias-slope 2 --tilted-local --width 1/8192 --jobs 2
 ```

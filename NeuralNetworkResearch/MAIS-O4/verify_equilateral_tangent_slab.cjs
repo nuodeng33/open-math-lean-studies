@@ -123,10 +123,30 @@ function reject(box,pA,pB){
    const penalty=add(add(mul(E2,H),mul(add(D(t),E2),D(h))),add(scale(mul(C,C2),2),square(add(D(c),C2))));
    return lower1[0]>penalty[1];
 }
+function affineQuadraticPositive(){
+   const centerMeanSq=square(div(qc,two));
+   const qDelta=sub(q,qc);
+   const twoCenterOverThree=div(scale(qc,2),point(3));
+   const twoThirds=div(two,point(3));
+   const h0=add(sub(sub(scale(Ac,3),centerMeanSq),twoCenterOverThree),
+      mul(sub(sub(scale(Ad,3),mean),twoThirds),qDelta));
+   const h1=add(sub(sub(add(scale(Ac,5),scale(Kc,6)),scale(centerMeanSq,3)),twoCenterOverThree),
+      mul(sub(sub(add(scale(Ad,5),scale(Kd,6)),scale(mean,3)),twoThirds),qDelta));
+   const h2=add(sub(add(scale(Ac,2),scale(Kc,4)),scale(centerMeanSq,2)),
+      mul(sub(add(scale(Ad,2),scale(Kd,4)),q),qDelta));
+   return h2[0]>0 && sub(h0,div(square(h1),scale(h2,4)))[0]>0;
+}
+
 function verifyAffine(){
    if(rowEfficiency){
       assert(T0[0]>square(mean)[1] && K[0]>variance[1],"affine efficiency bound");
       console.log("affine efficiency bound certified");
+      return;
+   }
+   // Equal off magnitudes maximize the sum of the reciprocal potentials
+   // at fixed u²+v². Since K is negative they give the smallest tangent.
+   if(affineQuadraticPositive()){
+      console.log("reciprocal affine quadratic certified");
       return;
    }
    let stk=[[...range]];let n=0;
@@ -150,7 +170,12 @@ function split(stack,box,weights) {
 const ratioSpan=around(...fixture.ratios);
 if(rowEfficiency)ratioSpan[0]=0;
 const range=[ratioSpan,ratioSpan];
-const locals=(fixture.localBoxes||[fixture.localBox]).map(box=>box.map(span=>within(...span)));
+function localBoxBounds(box,round){
+   const bounds=box.map(span=>round(...span));
+   if(fixture.extendOwnHinge && box[2][0]===0)bounds[2][0]=0;
+   return bounds;
+}
+const locals=fixture.localBoxes.map(box=>localBoxBounds(box,within));
 const biasTilt=fixture.localBiasTilt?around(fixture.localBiasTilt,fixture.localBiasTilt):null;
 
 function inLocalBox(box){
@@ -202,13 +227,13 @@ function verifyClearedLocal(){
       }
       data[key]=[...coefficients.values()];
    }
-   const stack=fixture.localBoxes.map(box=>box.map(interval=>around(...interval)));
+   const stack=fixture.localBoxes.map(box=>localBoxBounds(box,around));
    if(fixture.extendOwnHinge){
       // Outside the own-input endpoint the lower polynomial underestimates H
       // and overestimates C, so a positive tangent preserves the lower bound.
       assert(!fixture.crossHinge && !rowEfficiency && !biasTilt);
       for(const [u,v,b] of stack){
-         assert(b[0]>0 && b[1]<Math.min(u[0],v[0]),"partner moments must stay in the lower chamber");
+         assert(b[0]>=0 && b[1]<Math.min(u[0],v[0]),"partner moments must stay in the lower chamber");
          assert(add(A,mul(K,potential(u,v)))[0]>0,"own-hinge extension requires a positive row tangent");
       }
    }
@@ -274,7 +299,11 @@ function verifyLocal(){
    console.log(String(count)+" local Hessian boxes");
 }
 
-if(fixture.polynomialLocal){
+if(fixture.scaledLocal){
+    // The Python driver proves a common scaled Hessian and bounds the moving reference.
+    assert(fixture.extendOwnHinge && !rowEfficiency && !biasTilt);
+    console.log("scaled local Hessian certified");
+}else if(fixture.polynomialLocal){
     verifyClearedLocal();
 }else{
     verifyLocal();
@@ -283,7 +312,9 @@ verifyAffine();
 for(const [pA,pB] of [[0,0],[0,1],[1,1]]){
  // Below zero the profiled gain is nondecreasing, for every reflected pattern.
  const biasLower=fixture.nonnegativeOffset?0:-.8125;
- let stack=[[...range,around(biasLower,add(range[0],range[1])[1])]]; let count=0;
+ const biasRange=around(biasLower,add(range[0],range[1])[1]);
+ if(fixture.nonnegativeOffset)biasRange[0]=0;
+ let stack=[[...range,biasRange]]; let count=0;
  while(stack.length){
     const box=stack.pop(); count++;
     if(pA===pB && box[0][0]>box[1][1])continue;

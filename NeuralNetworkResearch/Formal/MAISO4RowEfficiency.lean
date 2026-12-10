@@ -56,6 +56,13 @@ theorem gain_margin_ge_of_moment_bounds {T Hpoly H C Cpoly : ℝ}
     mul_nonneg (sub_nonneg.mpr hCpoly) (by linarith)
   nlinarith only [hsq, mul_le_mul_of_nonneg_left hH hT]
 
+/-- The reciprocal pair potential is maximized by equal denominators at fixed sum. -/
+theorem reciprocal_midpoint_le_average {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
+    4 / (a + b) ≤ 1 / a + 1 / b := by
+  rw [div_add_div _ _ ha.ne' hb.ne']
+  apply (div_le_div_iff₀ (add_pos ha hb) (mul_pos ha hb)).mpr
+  nlinarith only [sq_nonneg (a - b)]
+
 noncomputable section
 
 variable {ι : Type*} [Fintype ι]
@@ -351,6 +358,7 @@ end
 #print axioms nonpositive_offset_gain_derivative_nonneg
 #print axioms inactive_own_input_moment_extensions
 #print axioms gain_margin_ge_of_moment_bounds
+#print axioms reciprocal_midpoint_le_average
 #print axioms sum_rowEfficiency_le_rank
 #print axioms quartet_gain_lt
 #print axioms first_cap_lower

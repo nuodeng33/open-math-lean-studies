@@ -210,7 +210,7 @@ def local_boxes(beta,upper_hinge,cross_hinge,polynomial_local,bias_tilt,extend_o
         radius=min(Q(3,250),margin/4)
         padding=min(3*beta.lo/4,margin/4)
         ratio=(half-radius,half+radius)
-        return [(ratio,ratio,(beta.lo-padding,beta.hi+padding))]
+        return [(ratio,ratio,(Q(0),beta.hi+padding))]
     if bias_tilt:
         ratio=(half-Q(9,500),half+Q(9,500))
         width=Q(3,250)
@@ -261,7 +261,7 @@ def moving_reference(qi,stationary,models,limits):
         return Evaluation((Interval.point(b0-bc),qi-qc)).poly(model_at_bias(rootpolys,b0))
     bi=betac
     if rad:
-        bw=rad
+        bw=rad*min(Q(1),4*qc)
         while True:
             blo,bhi=betac.lo-bw,betac.hi+bw
             if not limits[0]<blo<bhi<limits[1]:raise Uncertified("activation slab crosses hinge")
@@ -311,9 +311,33 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
     inverse_cap_squared=1 if row_efficiency else 4
     while inverse_cap_squared*max_ratio**2<=amax/amin:max_ratio*=Q(5,4)
     min_ratio=Q(0) if row_efficiency else 1/(4*max_ratio)
+    if not row_efficiency:
+        # On the event that the own input and the stronger partner are both
+        # uniform, the smaller-coefficient dense row bound excludes large ratios.
+        for cutoff in (Q(2),Q(9,4),Q(5,2),Q(3)):
+            if cutoff>=max_ratio:
+                break
+            dense_loss=cutoff**2/(12*(1+cutoff**2))
+            margin=Ac+2*Kc-qc/3+dense_loss*qc**2
+            derivative=A_der+2*K_der-Q(1,3)+2*dense_loss*qi
+            if (margin+derivative*(qi-qc)).lo>0:
+                max_ratio=cutoff
+                break
 
-    translated,reference=local_data
-    fixture=local_boxes(bi,upper_hinge,cross_hinge,polynomial_local,bias_tilt,extend_own_hinge)
+    translated,reference,scaled_local=local_data
+    if scaled_local:
+        ratio,offset,slope,deficit=scaled_local
+        scaled_slope=tangent/qi**2
+        if scaled_slope.lo<slope.lo or scaled_slope.hi>slope.hi or bi.hi>=qi.lo*offset.hi:
+            raise Uncertified("moving reference outside the scaled Hessian bounds")
+        if deficit.lo:
+            scaled_loss=(qc/3-Ac+(Q(1,3)-A_der)*(qi-qc))/qi**2
+            if scaled_loss.lo<deficit.lo:
+                raise Uncertified("reference loss outside the scaled Hessian bounds")
+        bounds=(ratio.lo,ratio.hi)
+        fixture=[(bounds,bounds,(Q(0),qi.lo*offset.hi))]
+    else:
+        fixture=local_boxes(bi,upper_hinge,cross_hinge,polynomial_local,bias_tilt,extend_own_hinge)
     for (ul,uh),(vl,vh),(bl,bh) in fixture:
         assert ul<Q(1,2)<uh and vl<Q(1,2)<vh
         assert bl<bi.lo<=bi.hi<bh
@@ -332,6 +356,8 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
             assert 0<bl and bh<ul+vl
         elif upper_hinge:
             assert max(uh,vh)<bl and bh<ul+vl
+        elif extend_own_hinge:
+            assert 0<=bl and bh<min(ul,vl)
         else:
             assert 0<bl and bh<min(ul,vl)
         if extend_own_hinge:
@@ -350,6 +376,7 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
         "localBoxes":[[list(map(float,span)) for span in box] for box in fixture],
         "localReference":list(map(float,reference)),
         "polynomialLocal":polynomial_local,
+        "scaledLocal":bool(scaled_local),
         "crossHinge":cross_hinge,
         "extendOwnHinge":extend_own_hinge,
         "rowEfficiency":row_efficiency,
@@ -390,9 +417,11 @@ def main():
     parser.add_argument("--nonnegative-offset",action="store_true")
     parser.add_argument("--local-bias-slope",type=Q)
     parser.add_argument("--tilted-local",action="store_true")
+    parser.add_argument("--scaled-local",action="store_true",
+                        help="certify a common local Hessian in scaled offset coordinates")
     args=parser.parse_args()
-    if not 0<args.lo<args.hi<1 or args.width<=0 or args.jobs<1:
-        parser.error("require 0<lo<hi<1, positive width, and at least one worker")
+    if not 0<args.lo<args.hi<=1 or args.width<=0 or args.jobs<1:
+        parser.error("require 0<lo<hi<=1, positive width, and at least one worker")
     upper,cross=args.upper_hinge,args.cross_hinge
     if args.tilted_local and (not upper or not args.local_bias_slope or args.local_bias_slope<=0):
         parser.error("--tilted-local requires --upper-hinge and a positive --local-bias-slope")
@@ -400,6 +429,8 @@ def main():
     row_efficiency=args.row_efficiency
     if args.extend_own_hinge and row_efficiency:
         parser.error("--extend-own-hinge uses the reciprocal potential")
+    if args.scaled_local and not args.extend_own_hinge:
+        parser.error("--scaled-local requires --extend-own-hinge")
     polynomials=(upper or cross or args.polynomial_local or args.extend_own_hinge or
                  row_efficiency or args.local_bias_slope is not None)
     limits=(Q(1,2),Q(1)) if upper else (Q(0),Q(1,2))
@@ -414,7 +445,26 @@ def main():
     betac=center_beta(qref,stationary,limits)
     bmid=(betac.lo+betac.hi)/2
     reference=(Q(1,2),Q(1,2),bmid,qref)
-    if cross:
+    scaled_local=None
+    if args.scaled_local:
+        from verify_scaled_equilateral_hessian import check_hessian, scaled_row_moments
+
+        H,C=symmetric_moments[False]
+        unit_trial=(q-6*C+3*H).subs({U:sp.Rational(1,2),V:sp.Rational(1,2),B:0})
+        assert sp.cancel(unit_trial-q*q*(3+q)/8)==0
+        _,_,h1,c1=scaled_row_moments(H,C)
+        ratio=Interval(Q(9,20),Q(11,20))
+        offset=Interval(Q(0),Q(1,10))
+        refined=args.lo>=Q(1,20)
+        slope=Interval(Q(-23,200),Q(-19,200)) if refined else Interval(Q(-1,8),Q(-1,12))
+        deficit=Interval(Q(1,10) if refined else Q(0),(3+args.hi)/24)
+        assert args.hi*offset.hi<ratio.lo
+        checked=check_hessian(h1,c1,Interval(args.lo,args.hi),ratio,offset,deficit,slope,
+                              bisect_activation=refined)
+        print("scaled reciprocal Hessian boxes",checked,flush=True)
+        scaled_local=(ratio,offset,slope,deficit)
+        translated={}
+    elif cross:
         translated={(int(a),int(b),*key):value
                     for a,b in product((False,True),repeat=2)
                     for key,value in cleared_hessian(
@@ -433,7 +483,7 @@ def main():
     original=[(args.lo+i*step,args.lo+(i+1)*step) for i in range(int(prefix))]
     assert original[0][0]==args.lo and original[-1][1]==end
     assert all(a[1]==b[0] for a,b in zip(original,original[1:]))
-    local_data=(translated,reference)
+    local_data=(translated,reference,scaled_local)
 
     def certify(original_slab):
         pending=[original_slab]
