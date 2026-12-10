@@ -1,6 +1,6 @@
 {
   "verified_on": "2026-12-10",
-  "verification": "Retrieved from the public Zenodo API and DOI resolvers without account credentials. Both version and concept DOIs were findable in DataCite and had reciprocal IsVersionOf / HasVersion links. All six downloaded attachments matched their Zenodo MD5, local SHA-256 and Git release blobs byte for byte.",
+  "verification": "Checked both original v1 records after the in-place disclosure correction and downloaded the four corrected manuscript files. The version and concept DOIs are unchanged. The current Zenodo sizes and MD5s for all six attachments match verified downloads and pinned Git release bytes. The reproduction ZIP checksums match their initial publication values.",
   "records": [
     {
       "title": "Clipped projections in bottleneck ReLU reconstruction",
@@ -24,7 +24,7 @@
         }
       ],
       "research_source": "https://github.com/nuodeng33/open-math-lean-studies/tree/39e63183002f2785f005470cc74b92be34d5e07b/NeuralNetworkResearch",
-      "release_git_commit": "88c59959713679c6d1cbd32056220ac79f087645",
+      "release_git_commit": "5ae7ec82207dc7e68d086d2a504a06905e61258a",
       "files": [
         {
           "filename": "clipped-projections-reproduction.zip",
@@ -35,19 +35,20 @@
         },
         {
           "filename": "clipped-projections.pdf",
-          "bytes": 116279,
-          "md5": "c18432502d38c1ffbf511b5a4fd94172",
-          "sha256": "015bb7d529a105d69ff52fd1e16343006cb43eb1944345f58342540d2642f4a7",
+          "bytes": 116234,
+          "md5": "9623a87052c6a133ad0fe24349498bc1",
+          "sha256": "5823676f151f4c3c8f2ad1a29b1dd3fc0b3c4a4229ffc99bb725e81f504467b4",
           "url": "https://zenodo.org/records/25040600/files/clipped-projections.pdf?download=1"
         },
         {
           "filename": "clipped-projections.tex",
-          "bytes": 30146,
-          "md5": "cf09a7590bea2def09e679882dfa9e0c",
-          "sha256": "732cf71a4699af235af248f9970fca87ef8930dae123df504277662f2f4bb8a0",
+          "bytes": 30116,
+          "md5": "21177c6248d43ba4dd6510989ea4da5b",
+          "sha256": "40642adb5494205a4d69448ab19ef2d3c00413f1c5e83ed841054ca564614960",
           "url": "https://zenodo.org/records/25040600/files/clipped-projections.tex?download=1"
         }
-      ]
+      ],
+      "record_updated_utc_at_check": "2026-12-10T11:38:39.504831+00:00"
     },
     {
       "title": "Weight decay and selection of accurate ReLU circuits on finite multiplication tables",
@@ -71,7 +72,7 @@
         }
       ],
       "research_source": "https://github.com/nuodeng33/open-math-lean-studies/tree/39e63183002f2785f005470cc74b92be34d5e07b/NeuralNetworkResearch",
-      "release_git_commit": "88c59959713679c6d1cbd32056220ac79f087645",
+      "release_git_commit": "5ae7ec82207dc7e68d086d2a504a06905e61258a",
       "files": [
         {
           "filename": "group-decay-reproduction.zip",
@@ -82,19 +83,21 @@
         },
         {
           "filename": "group-decay.pdf",
-          "bytes": 137877,
-          "md5": "aab7efdc70b1589a64d237a056c77bdb",
-          "sha256": "4da8e32633071fd853907354e50b1fbe6520de8ef4addc9572fe321a1a0ac84f",
+          "bytes": 137846,
+          "md5": "6ad344d97c40033313630d53093ada6b",
+          "sha256": "0c83609305b943d94a79f0e04dfb748b1b291aca84329a0c235c7d678e9b6de8",
           "url": "https://zenodo.org/records/25040669/files/group-decay.pdf?download=1"
         },
         {
           "filename": "group-decay.tex",
-          "bytes": 44923,
-          "md5": "9deb02341888f8b26cfcd501836dd0a4",
-          "sha256": "9e23028b359ffee49a4f2c0227b8041ab7dfab18324de4d79f11f47fe94d595d",
+          "bytes": 44893,
+          "md5": "f481b04790199ec9f268e0a8c6019c66",
+          "sha256": "832347b6858c757483327de6fe18aacd5f6600527d428cccb05a2080292768e9",
           "url": "https://zenodo.org/records/25040669/files/group-decay.tex?download=1"
         }
-      ]
+      ],
+      "record_updated_utc_at_check": "2026-12-10T11:49:55.807960+00:00"
     }
-  ]
+  ],
+  "initial_v1_verification": "https://github.com/nuodeng33/open-math-lean-studies/blob/e1f38dfd285fe6b5319db84383d3c20f8384ad5a/NeuralNetworkResearch/release/zenodo-publications.json"
 }
