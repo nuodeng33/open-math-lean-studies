@@ -13,7 +13,8 @@ Read [the paper](MAIS-O45/MAIS-O45.pdf) or its [Markdown source](MAIS-O45/SOLUTI
 - [MAISO45OptimalDictionaries](Formal/MAISO45OptimalDictionaries.lean) proves attainment and that every optimizer has distinct unit atoms for \(0<S<1\) and \(0<\tau<\sqrt 2\). [MAISO45CyclicCover](Formal/MAISO45CyclicCover.lean) constructs the adjacent-sector cover for every distinct unit dictionary of width at least two.
 - In [MAISO45Integrals](Formal/MAISO45Integrals.lean), `optimalDictionary_eq_sum_sectorKernel` connects the cyclic cover to the original unit-ball problem at every optimizer. The individual population kernels split into the origin, axes and area. The origin contributes zero. The module also verifies the polynomial primitive on each axial interval between cuts.
 - [MAISO45ClippedArea](Formal/MAISO45ClippedArea.lean) proves `squareIntegral_eq` and `maskedSquareIntegral_eq`. Finite affine guards, with strict and weak boundaries, determine vertical strips on which polynomial primitives evaluate the integral. [MAISO45AreaKernel](Formal/MAISO45AreaKernel.lean) applies this formula to all four quadrant densities and four half-axis masses. Its `optimalDictionary_eq_sum_evaluatedKernels` checks the equality for every optimizer, with the sector selector assigning boundary points once. [MAISO45Kernel](Formal/MAISO45Kernel.lean) separately checks the reference-triangle monomial integral. The width-independent bound for the polygon construction is established in the manuscript.
-- [MAISPolynomialSigns](Formal/MAISPolynomialSigns.lean) proves `exists_satisfying_iff_queries`, the univariate feasibility test using leading signs and finitely many Tarski queries. The proof handles constants, zero polynomials and repeated roots, and verifies the exact sign-count inversion. Section 3 proves the signature computation of the queries and the symbolic elimination with remaining parameters.
+- [MAISPolynomialSigns](Formal/MAISPolynomialSigns.lean) proves `exists_satisfying_iff_queries`, the univariate feasibility test using leading signs and finitely many Tarski queries. The proof handles constants, zero polynomials and repeated roots, and verifies the exact sign-count inversion.
+- [MAISRealSignature](Formal/MAISRealSignature.lean) proves invariance of the diagonal signature and the contributions of the real and complex trace factors. [MAISHermiteQuery](Formal/MAISHermiteQuery.lean) proves the Euclidean formula for removing repeated factors, `hasSignature_hermite`, and the remainder formula for the matrix entries. Its `exists_satisfying_iff_hermite_congruences` checks the univariate answer from supplied invertible congruence certificates. The pivot algorithm and uniform generation of parameter-dependent branches are described in Section 3.
 
 From the repository root:
 
@@ -58,6 +59,8 @@ lake env lean --trust=0 MAISO45Integrals.lean
 lake env lean --trust=0 MAISO45ClippedArea.lean
 lake env lean --trust=0 MAISO45AreaKernel.lean
 lake env lean --trust=0 MAISPolynomialSigns.lean
+lake env lean --trust=0 MAISRealSignature.lean
+lake env lean --trust=0 MAISHermiteQuery.lean
 lake env lean --trust=0 MAISO51PureLocal.lean
 lake env lean --trust=0 MAISO51Threshold.lean
 lake env lean --trust=0 MAISStationaryValues.lean
