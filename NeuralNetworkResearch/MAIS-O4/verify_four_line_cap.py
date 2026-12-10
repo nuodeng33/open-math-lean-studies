@@ -54,7 +54,7 @@ def check_outer_ratios():
     assert cover(Q(1, 4), Q(2, 3), 0) == 12
 
 
-def bernstein_positive(expression, variables, intervals):
+def bernstein_lower_bound(expression, variables, intervals):
     def rational(value):
         numerator, denominator = sp.Rational(value).as_numer_denom()
         return Q(int(numerator), int(denominator))
@@ -76,11 +76,17 @@ def bernstein_positive(expression, variables, intervals):
     a, b = map(int, power.degree_list())
     x_basis, y_basis = basis(a, intervals[0]), basis(b, intervals[1])
     coefficients = {index: rational(value) for index, value in power.terms()}
+    bounds = []
     for x_row in x_basis:
         partial = [sum(x_row[k]*coefficients.get((k,l), 0) for k in range(a + 1))
                    for l in range(b + 1)]
         for y_row in y_basis:
-            assert sum(x*y for x, y in zip(partial, y_row)) > 0
+            bounds.append(sum(x*y for x, y in zip(partial, y_row)))
+    return min(bounds)
+
+
+def bernstein_positive(expression, variables, intervals):
+    assert bernstein_lower_bound(expression, variables, intervals) > 0
 
 
 def check_central_ratios():

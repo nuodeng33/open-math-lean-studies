@@ -1,0 +1,63 @@
+# The three-feature critical cap is below one at low sparsity
+
+For $m=3,n=2$ and every $0<S<1$, all unconstrained optimizers store all three columns, and $c^*(3,2,S)\ge1/2$. The exact constrained minimum over models with coherence equal to one is the tied one-axis two-feature infimum. For $0<S\le1/3000$, the minimum-coherence optimal reconstruction satisfies the sharper inequality
+$$
+\frac12\le c^*(3,2,S)<1.
+$$
+In that dense interval every unconstrained optimizer has no collinear pair. Together with the [high-sparsity critical-cap theorem](HIGH-SPARSITY-CRITICAL-CAP.md), which gives $c^*(3,2,S)=1$ for $S$ sufficiently close to one, this shows that the critical cap depends on sparsity. The exact value in the dense regime is still open here.
+
+## 1. Exact reduction at coherence one, at every sparsity
+
+Let $F_2(S)$ be the unrestricted tied one-axis two-feature infimum from [O49](../MAIS-O49/PROOF.md#3-general-mn-and-a-precise-rank-one-reduction). Consider a three-feature model with a nonzero collinear pair. Conditional on the third input, its two paired rows have the same lengths and mutual Gram entry, and the conditioned input adds a constant shift to each bias. Their conditional sum of row losses is therefore at least $F_2(S)$ by the product input law. The other row's loss is nonnegative. Conversely, the one-axis infimum is attained by [compactness](ATTAINMENT-AND-PLANAR-JUMPS.md#1-a-common-compact-search-domain), with two nonzero columns because [the strict one-axis comparison](../MAIS-O49/PROOF.md#2-improve-the-orthogonal-candidate-even-at-arbitrarily-low-positive-sparsity) gives $F_2(S)<v$. Put this optimizer on one hidden axis and a unit singleton with zero bias on the other. Its coherence is one and its loss is exactly $F_2(S)$.
+
+As a consequence $P_{3,2,S}(1)\le F_2(S)<v$ for all interior sparsities. Any fit with at least one zero column costs at least $v$, so every unconstrained optimizer stores all three. The line-packing bound then forces $c^*(3,2,S)\ge1/2$. To prove $c^*<1$ it suffices to beat $F_2(S)$: the exact coherence-one reduction then excludes every collinear pair. The following comparison does so in a dense interval without assuming a particular rank-one optimizer.
+
+## 2. A lower bound for a collinear pair
+
+Write $q=1-S$ and consider any two nonzero columns sharing a line. Condition on the remaining feature and on both features of the pair being active, an event of probability $q^2$. The pair inputs $X,Y$ are independent uniform variables on $[0,1]$. The remaining feature contributes only a constant shift in each row. Exchange the columns if necessary so the ratio of their norms is $r\in(0,1]$. For a negative cross entry, reflect the other uniform input separately in each row and absorb the shift into its bias. This preserves the target variable and its joint law with the reflected partner, and gives a positive cross entry. Consequently the two row losses can be expressed using a common score law $T=X+rY$ and targets $X$ and $Y$, respectively, with predictions of the form $s(T-t)_+$. We relax the tying between the two scales and optimize over each $s\ge0$ and $t\in\mathbb R$ independently.
+
+For each row write $H=\mathbb E(T-t)_+^2$ and $C_U=\mathbb E[U(T-t)_+]$ for target $U=X,Y$. Minimizing over $s$ gives the row loss $1/3-C_U^2/H$ if $H>0$, and $1/3$ otherwise. We show the following upper bounds on the gains, uniform in $r,t$:
+$$
+\frac{C_X^2}{H}\le\frac14+\frac{1}{12(1+r^2)}+\frac1{10000},
+\qquad
+\frac{C_Y^2}{H}\le\frac14+\frac{r^2}{12(1+r^2)}.
+$$
+For $t\le0$ the predictor is affine in $T$ everywhere. Ordinary least squares with independent intercept and slope gives gain at most $\mathbb E[U]^2+\operatorname{Cov}(U,T)^2/\operatorname{Var}(T)$, yielding both bounds. For $t\ge1+r$ the predictor vanishes.
+
+In the remaining range, iterating the uniform integral gives
+$$
+H=\frac{(1+r-t)_+^4-(1-t)_+^4-(r-t)_+^4+(-t)_+^4}{12r}.
+$$
+Differentiating the same square moment with respect to the coefficient on the target, then dividing by two, gives
+$$
+C_X=\frac{(1+r-t)_+^3-(1-t)_+^3}{6r}-\frac H2,\qquad
+C_Y=\frac{(1+r-t)_+^3-(r-t)_+^3}{6r}-\frac H{2r}.
+$$
+For the first formula one differentiates before setting the coefficient on $X$ to one. These derivatives exist because the square of the positive part is continuously differentiable. Let $G_U$ be the stated gain bound. The [exact verifier](verify_dense_critical_cap.py) checks that $144(1+r^2)(G_U H-C_U^2)$ is nonnegative in the three threshold chambers using
+$$
+t=rw,\qquad t=r+(1-r)w,\qquad t=1+rw,\qquad 0\le w\le1.
+$$
+In the third chamber it divides out the nonnegative factor $r^3(1-w)^4$. After each substitution the expression is a polynomial in $(r,w)$. Rational Bernstein coefficients are nonnegative on the unit square for five of the six polynomials and on 14 dyadic rectangles covering that square for the remaining polynomial. The comparison remains valid at $r=1$ where the middle chamber collapses. The end with $H=0$ is already handled.
+
+The sum of the two conditional row errors is therefore at least $1/12-1/10000$, without any restriction on the conditional biases or on the singleton's geometry. It follows that the full loss of any three-feature model with a nonzero collinear pair is at least
+$$
+q^2\left(\frac1{12}-\frac1{10000}\right).
+$$
+
+## 3. An explicit equilateral improvement
+
+Take the planar equilateral Gram matrix with diagonal $2/3$ and off-diagonal $-1/3$, and give each row bias $q/2$. Before clipping, the residual on each row is the average of the three centered input coordinates, so the total affine loss is $v=q/3-q^2/4$. For $q\ge2/3$, a row's intercept can only be negative when both other features are active. Conditional on that support, reflecting the two uniform coordinates gives intercept $(u+w-d_0)/3$, where $d_0=2-3q/2\in[1/2,1]$. When the own input is inactive, clipping saves the squared negative intercept. When it is active, the integrated correction to the affine risk is $(a+1)\min(z,0)^3/(3a^2)$ with $a=2/3$ and intercept $z$. There is no correction from the lower-end chamber because $z>-a$.
+
+Integrating $(d_0-u-w)_+^j$ over the unit square gives $d_0^{j+2}/[(j+1)(j+2)]$ for $j=2,3$. Thus the equilateral witness has exact loss
+$$
+L_\triangle(q)=v-Sq^2\frac{d_0^4}{36}-q^3\frac{d_0^5}{144}.
+$$
+Since $v=q^2/12+qS/3$, the gap to the collinear lower bound divided by $q^2$ is at least
+$$
+\frac{q}{4608}-\frac1{10000}-\frac{S}{3q}.
+$$
+The last quantity is positive for $q\ge2999/3000$ by the rational check in the verifier. The same witness has loss below $v$, so it also beats any configuration with a zero column.
+
+By [attainment](ATTAINMENT-AND-PLANAR-JUMPS.md#1-a-common-compact-search-domain), an unconstrained optimum exists. All such optima therefore have three positive lengths and coherence strictly less than one. This proves the claimed strict dense-regime separation in O4(3).
+
+Run `python -B NeuralNetworkResearch/MAIS-O4/verify_dense_critical_cap.py` from the repository root. It checks the two gain bounds and the rational comparison. A separate Sol review checked the conditioning, gain moments and equilateral comparison, and reran the certificate. The conditional reduction and its consequences use the classical proof above.
