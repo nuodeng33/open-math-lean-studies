@@ -1,6 +1,6 @@
 # The three-feature frontier at every cap on intermediate activation intervals
 
-Let $q=1-S$, $v=q/3-q^2/4$, and let $A(q)$ be the row gain of the [optimized symmetric equilateral model](EQUILATERAL-ALL-SPARSITIES.md). For every $q\in[0.73499,0.74001]$, the exact three-feature frontier is
+Let $q=1-S$, $v=q/3-q^2/4$, and let $A(q)$ be the row gain of the [optimized symmetric equilateral model](EQUILATERAL-ALL-SPARSITIES.md). For every $q\in[0.72999,0.75]$, the exact three-feature frontier is
 $$
 P_{3,2,1-q}(c)=
 \begin{cases}
@@ -35,6 +35,15 @@ The [shared interval verifier](RECIPROCAL-Q-SLABS.md) uses a different potential
 The exterior test bounds the full two-variable Taylor remainder of $T$, including the mixed derivative. For scores that are everywhere affine, the gain is at most $(q/2)^2+v/(1+u^2+v^2)$ by affine regression. The verifier checks $A-2K/3>(q/2)^2$ and $K>v$, which imply strict dominance throughout the affine region. It checks the remaining all-negative and reflected-atom rows by interval subdivision and the [centered sign comparison](SIGN-COMPARISON.md).
 
 Run `python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py LO HI --row-efficiency` for each of the two endpoint intervals. Each replay certifies one activation slab. The interval between their centers $[0.735,0.74]$ replays with `--row-efficiency --width 1/4096 --jobs 5`, accepting 42 rational slabs.
+
+The remaining intervals replay with `--row-efficiency --nonnegative-offset --width 1/8192 --jobs 3`.
+
+| Activation interval | Accepted rational subintervals |
+| --- | ---: |
+| $[0.72999,0.73001]$ | 1 |
+| $[0.73001,0.73499]$ | 41 |
+| $[0.74001,0.74301]$ | 25 |
+| $[0.74301,0.75]$ | 58 |
 
 | Activation interval | Local Hessian boxes | Atom pattern $(0,0)$ | Atom pattern $(0,1)$ | Atom pattern $(1,1)$ |
 | --- | ---: | ---: | ---: | ---: |

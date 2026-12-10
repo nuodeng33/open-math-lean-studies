@@ -63,6 +63,22 @@ theorem reciprocal_midpoint_le_average {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
   apply (div_le_div_iff₀ (add_pos ha hb) (mul_pos ha hb)).mpr
   nlinarith only [sq_nonneg (a - b)]
 
+/-- Comparing independent row scales with one tied scale adds a weighted variance. -/
+theorem weighted_scale_completion {ι : Type*} [Fintype ι] (w r : ι → ℝ) (t μ : ℝ)
+    (hmean : (∑ i, w i * (r i - μ)) = 0) :
+    (∑ i, w i * (t - r i) ^ 2) =
+      (∑ i, w i) * (t - μ) ^ 2 + ∑ i, w i * (r i - μ) ^ 2 := by
+  calc
+    (∑ i, w i * (t - r i) ^ 2) =
+        ∑ i, (w i * (t - μ) ^ 2 - 2 * (t - μ) * (w i * (r i - μ))
+          + w i * (r i - μ) ^ 2) := by
+      apply Finset.sum_congr rfl
+      intro i _
+      ring
+    _ = _ := by
+      rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.sum_mul,
+        ← Finset.mul_sum, hmean, mul_zero, sub_zero]
+
 noncomputable section
 
 variable {ι : Type*} [Fintype ι]
@@ -198,6 +214,32 @@ theorem quartet_gain_lt (G : Matrix (Fin 4) (Fin 4) ℝ) (hrank : G.rank ≤ 2)
   have hk := mul_le_mul_of_nonneg_left hp hK
   dsimp [δ] at hsum
   linarith
+
+/-- A second row can absorb the slack in the strengthened first row bound. -/
+theorem quartet_gain_lt_with_pair_slack (G : Matrix (Fin 4) (Fin 4) ℝ)
+    (hrank : G.rank ≤ 2) (F : Fin 4 → ℝ) (A K M ε : ℝ) (hK : 0 ≤ K)
+    (hgap : M ≤ A - 2 * K / 3) {i j : Fin 4} (hij : i ≠ j)
+    (hrow : ∀ k, F k ≤ A + K * (rowEfficiency G k - 2 / 3))
+    (hstrong : F i < M + K * rowEfficiency G i + ε)
+    (hslack : F j ≤ A + K * (rowEfficiency G j - 2 / 3) - ε) :
+    (∑ k, F k) < 3 * A + M := by
+  let adjusted k := F k - (if k = i then ε else 0) + (if k = j then ε else 0)
+  have hadjusted : adjusted i < M + K * rowEfficiency G i := by
+    simp [adjusted, hij]
+    linarith
+  have hrows : ∀ k, adjusted k ≤ A + K * (rowEfficiency G k - 2 / 3) := by
+    intro k
+    by_cases hi : k = i
+    · subst k
+      linarith
+    · by_cases hj : k = j
+      · subst k
+        simp [adjusted, hij.symm]
+        linarith
+      · simpa [adjusted, hi, hj] using hrow k
+  have hsum : (∑ k, adjusted k) = ∑ k, F k := by
+    simp [adjusted, Finset.sum_add_distrib, Finset.sum_sub_distrib]
+  simpa only [hsum] using quartet_gain_lt G hrank adjusted A K M hK i hrows hadjusted
 
 private theorem normalized_rowNormSq_eq {n : ℕ}
     (G : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)
@@ -359,8 +401,10 @@ end
 #print axioms inactive_own_input_moment_extensions
 #print axioms gain_margin_ge_of_moment_bounds
 #print axioms reciprocal_midpoint_le_average
+#print axioms weighted_scale_completion
 #print axioms sum_rowEfficiency_le_rank
 #print axioms quartet_gain_lt
+#print axioms quartet_gain_lt_with_pair_slack
 #print axioms first_cap_lower
 #print axioms first_cap_forces_offdiag
 #print axioms first_cap_lower_for_columns

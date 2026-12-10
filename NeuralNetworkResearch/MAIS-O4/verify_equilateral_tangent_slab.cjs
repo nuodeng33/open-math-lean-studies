@@ -325,6 +325,8 @@ for(const [pA,pB] of [[0,0],[0,1],[1,1]]){
        const [U,V,B]=box, plus=add(pA?U:zero,pB?V:zero);
        const bneg=sub(B,mul(sub(one,q),plus)), floor=sub(add(U,V),one);
        if(bneg[0]>=floor[1])continue;
+       const centeredBound=(flipped,other)=>sub(add(bneg,point(.5)),add(mul(mean,flipped),other));
+       if((!pA||centeredBound(U,V)[0]>=0)&&(!pB||centeredBound(V,U)[0]>=0))continue;
     }
     if(reject(box,pA,pB))continue;
     split(stack,box,[1,1,2]);

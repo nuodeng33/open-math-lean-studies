@@ -65,6 +65,8 @@ The conditional moment derivatives $H_q,C_q$ only differentiate the support prob
 
 A row with a positive partner coefficient can also be bounded by the all-negative row when the [centered sign comparison](SIGN-COMPARISON.md) applies. In reflected-atom coordinates the all-negative raw offset is $B_0=B-S(p_Au+p_Bv)$, where $p_A,p_B\in\{0,1\}$ are the atom locations. If $B_0\ge u+v-1$, the all-negative row gain is at least as large. A mixed row cannot give equality at the equilateral reference, because there $u+v-1<\beta_*(q)<u+v$ makes the sign replacement strict. The remaining mixed and positive cases are checked directly. These comparisons prove $M\ge0$, with the same equality case as for a fixed activation.
 
+For a partner with positive coefficient of magnitude $u$, the centered conditional intercept divided by the own amplitude is at least $B_0-\mu u-v$ at each value of the other partner, with $\mu=q/2$. Thus $B_0-\mu u-v\ge-1/2$ suffices for that sign change by the same comparison. The checker can use this test for each positive partner in turn.
+
 For tied weights, $u_{ij}u_{ji}=1/4$ and $p(u_{ij})+p(u_{ji})=0$. The row inequalities therefore sum to the equilateral loss bound, attained by the symmetric model.
 
 The optional `--nonnegative-offset` starts the exterior comparison at $B=0$. The [profiled gain monotonicity](SIGN-COMPARISON.md#a-nonnegative-offset-for-the-profiled-row) extends the bound to negative offsets for every reflected-atom pattern.

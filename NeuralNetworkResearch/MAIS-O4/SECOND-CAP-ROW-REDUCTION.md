@@ -1,16 +1,16 @@
 # Continuity at the second planar packing cap at intermediate sparsity
 
-Write $q=1-S$ and $v_0=q/3-q^2/4$. There is a common open interval of caps containing $1/\sqrt2$ on which, for every $q\in[0.73499,0.74001]$, the exact five-feature frontier is $q-3A(q)+2v_0$, the loss of the optimized equilateral model plus two dropped features. In particular there is no downward jump at the second packing cap throughout this activation interval.
+Write $q=1-S$ and $v_0=q/3-q^2/4$. There is a common open interval of caps containing $1/\sqrt2$ on which, for every $q\in[0.72999,0.75]$, the exact five-feature frontier is $q-3A(q)+2v_0$, the loss of the optimized equilateral model plus two dropped features. In particular there is no downward jump at the second packing cap throughout this activation interval.
 
 At $c_4=1/\sqrt2$, a model with four nonzero planar columns has equally spaced projective lines. Each row sees two adjacent columns and is orthogonal to the opposite column. The [three-feature all-cap theorem](ROW-EFFICIENCY-FRONTIER.md) and the row comparisons cover the same closed activation interval. Compactness extends the four-column exclusion to a common interval of caps around $c_4$.
 
 Use the notation of that theorem and write $T(u,v)=A+K(p-2/3)$, where $p=(1+u^2+v^2)^{-1}$ is the row efficiency, and $K>v_0=q/3-q^2/4$. Here $u,v$ are normalized ratios and $v_0$ is the input variance. The certificate also gives $A-2K/3>\mu^2$, where $\mu=q/2$.
 
-The certificate establishes $F\le T$ on every four-feature row and $F<\mu^2+Kp$ on a row of minimum squared length. Summing gives
+The certificate establishes $F\le T$ on every four-feature row. For $q\ge0.73499$, it also gives $F<\mu^2+Kp$ on a row of minimum squared length. On the lower activation interval, it gives $F<\mu^2+Kp+\epsilon$ on that row, with $\epsilon=1/10000$, and $F\le T-\epsilon$ on any row with at least one normalized off magnitude at least $1/\sqrt2$. Remove the minimum-length vertex from the four-line cycle and choose an edge of the remaining path. Its shorter column sees a ratio of at least $1/\sqrt2$ toward its longer neighbor. That row is distinct from the minimum-length vertex and supplies the slack. Either way, summing gives
 $$
 \sum_{i=1}^4 F_i<3A+\mu^2+K\left(\sum_i p_i-2\right)\le3A+\mu^2 .
 $$
-The last inequality is the [rank bound on summed row efficiencies](../Formal/MAISO4RowEfficiency.lean). Thus the four nonzero columns cost strictly more than $q-3A+v_0$, the loss of the equilateral model plus one dropped feature. The five-feature value at $c_4$ equals its left limit, $q-3A+2v_0$. For the minimum-length row the two off magnitudes satisfy $u,v\ge1/\sqrt2$, since the ratios equal $1/\sqrt2$ times the neighboring norms divided by the smallest norm. Consequently the strengthened comparison only needs that ratio domain.
+The last inequality is the [rank bound on summed row efficiencies](../Formal/MAISO4RowEfficiency.lean), where the paired-slack summation is also checked. Thus the four nonzero columns cost strictly more than $q-3A+v_0$, the loss of the equilateral model plus one dropped feature. The five-feature value at $c_4$ equals its left limit, $q-3A+2v_0$. For the minimum-length row the two off magnitudes satisfy $u,v\ge1/\sqrt2$, since the ratios equal $1/\sqrt2$ times the neighboring norms divided by the smallest norm. Consequently the strengthened comparison only needs that ratio domain.
 
 ## Analytic control for large ratios
 
@@ -44,13 +44,13 @@ $$
 $$
 Hence $\mu^2\sigma^2>2\mu m\delta+\delta^2$, which is exactly $(\mu m+\delta)^2<\mu^2(m^2+\sigma^2)$. This proves $F<\mu^2$ throughout the clipping region. The zero-output case has gain zero.
 
-These estimates reduce both comparisons to a compact row domain. Large ratios satisfy $F\le\mu^2+v_0p$, which lies strictly below both desired tangents since $p>0$ and $K>v_0$.
+These estimates reduce the comparisons to a compact row domain. Large ratios satisfy $F\le\mu^2+v_0p$, which lies strictly below both desired tangents since $p>0$ and $K>v_0$. The paired-slack replay also verifies $A-2K/3-\mu^2>\epsilon$, so the same estimate gives $F<T-\epsilon$.
 
 ## Compact comparisons and continuation
 
-The [existing all-cap comparison](ROW-EFFICIENCY-FRONTIER.md) certifies the ordinary tangent on the entire square of ratios up to the bound chosen in its replay. The trial loss is strictly above $1/10$ throughout the activation interval. The conditional own-row inequalities therefore make the replay select an upper squared length greater than $9/2$ and a lower one less than $1/20$. Their ratio exceeds 90. The ratio bound is taken in successive powers of $5/4$ and exceeds $\sqrt{90}$, so it is greater than 10. The [companion verifier](verify_second_cap_row_reduction.py) checks these rational comparisons on each activation slab.
+The [existing all-cap comparison](ROW-EFFICIENCY-FRONTIER.md) certifies the ordinary tangent on the entire square of ratios up to the bound chosen in its replay. The [companion verifier](verify_second_cap_row_reduction.py) checks that the conditional own-row bounds at squared lengths $1/20$ and $9/2$ are both strictly below the equilateral trial loss on each slab. The all-cap replay must then select a lower squared length less than $1/20$ and an upper one greater than $9/2$. Their ratio exceeds 90. The ratio bound is taken in successive powers of $5/4$ and exceeds $\sqrt{90}$, so it is greater than 10.
 
-In normalized coordinates $(a,b,B)$, with the larger off magnitude set to one, the ordinary comparison still needs $1/500\le a\le1/10$ and $0\le b\le1$. The strengthened comparison uses $1/500\le a\le10/7$ and $ra\le b\le1$, with the checked dyadic lower bound $r=11863283/16777216<1/\sqrt2$. Both domains use $0\le B\le2$. The [profiled gain monotonicity](SIGN-COMPARISON.md#a-nonnegative-offset-for-the-profiled-row) covers negative offsets and scores above the box are affine.
+In normalized coordinates $(a,b,B)$, with the larger off magnitude set to one, the ordinary comparison still needs $1/500\le a\le1/10$ and $0\le b\le1$. The strengthened comparison uses $1/500\le a\le10/7$ and $ra\le b\le1$, with the checked dyadic lower bound $r=11863283/16777216<1/\sqrt2$. The adjacent-row slack uses the same upper bound on $a$ and the full interval $0\le b\le1$. All domains use $0\le B\le2$. The [profiled gain monotonicity](SIGN-COMPARISON.md#a-nonnegative-offset-for-the-profiled-row) covers negative offsets and scores above the box are affine.
 
 The checker covers both domains and all four reflected-atom patterns with outward intervals. It evaluates the conditional support formulas for $H=\mathbb E[R^2]$ and $C=\mathbb E[XR]$ at each row midpoint. It bounds the change away from the center activation by differentiating $TH-C^2$, using the moving reference for $A,K$ and differentiating the support weights for $H,C$. Convexity bounds $H$ below by its tangent in the row coordinates. For a maximal score increment $d$ across the box, the positive-part linearization error in $C$ occurs only within distance $d$ of the old hinge. Conditional on the partner inputs, this restricts the active own input to length at most $2d/a$ at the midpoint, so the remainder in $C$ is at most $2qd^2/a$. Adding the Hessian enclosure for the row-efficiency tangent gives a strict lower bound for $TH-C^2$ wherever the simpler analytic tests do not apply.
 
@@ -58,4 +58,10 @@ The compact search domain is uniform on the closed activation interval. If four-
 
 At a fixed cap the frontier is continuous in $S$ by the same compact-domain argument. The cap $c_4$ is a continuity point of the three-feature frontier by the [planar jump classification](PLANAR-CONTINUITY-AND-SWITCH.md). Thus the jump size at $c_4$, for any $m\ge4$, equals the continuous nonnegative function $P_{3,2,S}(c_4)+v_0-P_{4,2,S}(c_4)$. It is semialgebraic over the real algebraic numbers by the [support integration argument](PROOF.md). It is positive at both the [dense end](DENSE-SECOND-CAP.md) and the [sparse end](ATTAINMENT-AND-PLANAR-JUMPS.md). Its zero set has a nondegenerate interval component containing $S=53/200$. The two endpoints of that component are distinct interior algebraic sparsities, and the jump size is positive on short exterior intervals adjoining it.
 
-Run `python -B NeuralNetworkResearch/MAIS-O4/verify_second_cap_row_reduction.py --interval 0.73499 0.74001 --slabs 10 --jobs 3` together with the all-cap replay in [ROW-EFFICIENCY-FRONTIER.md](ROW-EFFICIENCY-FRONTIER.md). The ten rational slabs cover the full closed interval.
+Run these checks from the repository root together with the [three-feature all-cap replay](ROW-EFFICIENCY-FRONTIER.md).
+
+```text
+python -B NeuralNetworkResearch/MAIS-O4/verify_second_cap_row_reduction.py --interval 0.72999 0.73499 --slabs 10 --pair-slack 1/10000 --jobs 3
+python -B NeuralNetworkResearch/MAIS-O4/verify_second_cap_row_reduction.py --interval 0.73499 0.74001 --slabs 10 --jobs 3
+python -B NeuralNetworkResearch/MAIS-O4/verify_second_cap_row_reduction.py --interval 0.74001 0.75 --slabs 20 --jobs 3
+```

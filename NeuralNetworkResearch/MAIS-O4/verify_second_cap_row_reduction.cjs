@@ -12,6 +12,7 @@ const midpointTangent=around(...fixture.midpointTangent),midpointConstant=around
 const tangentDerivative=around(...fixture.tangentDerivative),constantDerivative=around(...fixture.constantDerivative);
 const S=sub(one,q),mean=div(q,two),mean2=square(mean);
 const midpointMean2=square(div(qc,two));
+const pairSlack=fixture.pairSlack?around(...fixture.pairSlack):zero;
 assert(tangent[0]>0&&ordinaryConstant[0]>0);
 const scale=(x,c)=>mul(x,point(c));
 const maxAbs=x=>Math.max(Math.abs(x[0]),Math.abs(x[1]));
@@ -98,12 +99,12 @@ function efficiencyHessian(a,b){
     return [aa,bb,ab];
 }
 
-function reject(box,strongAtom,weakAtom,stronger){
+function reject(box,strongAtom,weakAtom,comparison){
     const [a,b,B]=box;
-    if(stronger&&b[1]<scale(a,minimumOffRatio)[0])return true;
+    if(comparison.minimumLength&&b[1]<scale(a,minimumOffRatio)[0])return true;
     if(add(a,B)[1]<=0||B[0]>=add(one,b)[1])return true;
     // If only part of the box clips, check an extension of the affine set too.
-    const constant=stronger?mean2:ordinaryConstant;
+    const {constant, referenceConstant, activationSlope}=comparison;
     const T=add(constant,mul(tangent,efficiency(a,b)));
     const support=[0,Math.min(1,positive(add(a,B))[1])];
     const atom=strongAtom&&(support[1]<1)?zero:S;
@@ -111,7 +112,11 @@ function reject(box,strongAtom,weakAtom,stronger){
     if(strongAtom||weakAtom){
         const shift=mul(S,add(strongAtom?one:zero,weakAtom?b:zero));
         const floor=sub(add(one,b),a);
-        if(sub(B,shift)[0]>=floor[1])return true;
+        const bneg=sub(B,shift);
+        if(bneg[0]>=floor[1])return true;
+        const halfOwn=add(bneg,scale(a,.5));
+        if((!strongAtom||halfOwn[0]>=add(mean,b)[1])
+            &&(!weakAtom||halfOwn[0]>=add(mul(mean,b),one)[1]))return true;
     }
 
     const center=box.map(span=>point((span[0]+span[1])*.5));
@@ -120,8 +125,8 @@ function reject(box,strongAtom,weakAtom,stronger){
     const [H,C,Hd,Cd,midpointH,midpointC,Hq,Cq]=moments(...center,strongAtom,weakAtom);
     const p=efficiency(ca,cb);
     const mid=add(constant,mul(tangent,p));
-    const mid0=add(stronger?midpointMean2:midpointConstant,mul(midpointTangent,p));
-    const midq=add(stronger?mean:constantDerivative,mul(tangentDerivative,p));
+    const mid0=add(referenceConstant,mul(midpointTangent,p));
+    const midq=add(activationSlope,mul(tangentDerivative,p));
     const activationDerivative=sub(add(mul(midq,H),mul(mid,Hq)),scale(mul(C,Cq),2));
     const derivative=efficiencyGradient(ca,cb).map(x=>mul(tangent,x));
     const gradient=derivative.map((x,i)=>sub(add(mul(x,H),mul(mid,Hd[i])),scale(mul(C,Cd[i]),2)));
@@ -143,25 +148,32 @@ function reject(box,strongAtom,weakAtom,stronger){
 }
 
 const cases=[
-    {stronger:false,maxA:around(1/10,1/10)[1]},
-    {stronger:true,maxA:around(10/7,10/7)[1]},
+    {name:"large ratios",maxA:around(1/10,1/10)[1],constant:ordinaryConstant,
+        referenceConstant:midpointConstant,activationSlope:constantDerivative},
+    {name:"minimum length",minimumLength:true,maxA:around(10/7,10/7)[1],constant:add(mean2,pairSlack),
+        referenceConstant:add(midpointMean2,pairSlack),activationSlope:mean},
 ];
-for(const {stronger,maxA} of cases){
+if(fixture.pairSlack)cases.push({name:"adjacent pair slack",maxA:around(10/7,10/7)[1],
+    constant:sub(ordinaryConstant,pairSlack),referenceConstant:sub(midpointConstant,pairSlack),
+    activationSlope:constantDerivative});
+for(const comparison of cases){
+    const {name,maxA}=comparison;
+    assert(comparison.constant[0]>0);
     for(const [pY,pZ] of [[0,0],[0,1],[1,0],[1,1]]){
         const pending=[[[around(1/500,1/500)[0],maxA],[0,1],[0,2]]];
         let checked=0;
         while(pending.length){
             const box=pending.pop();
             checked++;
-            if(reject(box,pY,pZ,stronger))continue;
+            if(reject(box,pY,pZ,comparison))continue;
             const widths=box.map(([l,h])=>h-l);
             const axis=widths.indexOf(Math.max(...widths));
-            assert(widths[axis]>2**-20&&checked<12000000,JSON.stringify({stronger,pY,pZ,box}));
+            assert(widths[axis]>2**-20&&checked<12000000,JSON.stringify({name,pY,pZ,box}));
             const [lo,hi]=box[axis],mid=(lo+hi)*.5;
             const lower=box.slice(),upper=box.slice();
             lower[axis]=[lo,mid];upper[axis]=[mid,hi];
             pending.push(upper,lower);
         }
-        console.log(`${stronger?"minimum length":"large ratios"}, atoms ${pY},${pZ}: ${checked} boxes`);
+        console.log(`${name}, atoms ${pY},${pZ}: ${checked} boxes`);
     }
 }
