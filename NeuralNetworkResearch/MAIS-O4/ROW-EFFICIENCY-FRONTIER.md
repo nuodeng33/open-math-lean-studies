@@ -40,3 +40,13 @@ Run `python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 
 | --- | ---: | ---: | ---: | ---: |
 | $[0.73499,0.73501]$ | 3 | 214,577 | 1,186,229 | 9,819,585 |
 | $[0.73999,0.74001]$ | 1 | 219,991 | 1,184,079 | 9,430,851 |
+
+## Limits of an efficiency-only comparison
+
+At $q=7/10$, there are all-negative rows arbitrarily close to the equilateral row whose efficiency is still $2/3$ and whose gain exceeds $A(q)$. Hold the normalized bias at $\beta_*(q)$ and use
+$$
+u=1/2+t,\qquad v=\sqrt{1/2-u^2}=1/2-t-2t^2+O(t^3).
+$$
+Symmetry makes the first gain derivative vanish. The [exact profile checker](verify_equilateral_profile.py) brackets the stationary bias with rational endpoints and verifies $2C C_{tt}H-C^2H_{tt}>0$ on the bracket at $t=0$. Since the first derivatives of $H$ and $C$ vanish there, this is the sign of the second derivative of $C^2/H$. Thus a rowwise majorant depending only on efficiency and sharp at the equilateral row fails at this activation.
+
+At $q=19/25$, the checker verifies $A-2K/3<\mu^2$, where $\mu=q/2$. The tangent approaches $A-2K/3$ as efficiency tends to zero. The row gain has supremum at least $\mu^2$ at every positive efficiency by taking a bias tending to infinity. Hence the tangent fails over arbitrarily large ratios at this activation.

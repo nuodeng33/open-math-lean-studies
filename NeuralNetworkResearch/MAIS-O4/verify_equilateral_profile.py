@@ -113,6 +113,36 @@ def check_profile():
     assert crossing.subs(s,sp.Rational("0.22851221")) < 0
 
 
+def check_efficiency_obstructions():
+    b, t, x = sp.symbols("b t x")
+    half = sp.Rational(1, 2)
+    midpoint = sp.Rational(1, 4)
+
+    def check_root_bracket(H, C, lo, hi):
+        derivative = 2*C.diff(b)*H-C*H.diff(b)
+        assert derivative.subs(b,lo) > 0 > derivative.subs(b,hi)
+
+    # This path agrees to second order with u^2+v^2=1/2.
+    H, C = chamber_moments(b, sp.Rational(7, 10), midpoint,
+                           off=(-(half+t), -(half-t-2*t*t)), anchor={t:0})
+    h, c = H.subs(t,0), C.subs(t,0)
+    assert H.diff(t).subs(t,0) == C.diff(t).subs(t,0) == 0
+    lo, hi = sp.Rational(447449221,1073741824), sp.Rational(1789796885,4294967296)
+    check_root_bracket(h,c,lo,hi)
+    curvature = 2*c*C.diff(t,2).subs(t,0)*h-c*c*H.diff(t,2).subs(t,0)
+    assert all(a > 0 for a in transform(curvature,b,x,lo,hi).all_coeffs())
+
+    activation = sp.Rational(19, 25)
+    H, C = chamber_moments(b, activation, midpoint, off=(-(half+t), -half), anchor={t:0})
+    h, c = H.subs(t,0), C.subs(t,0)
+    lo, hi = sp.Rational(2091459509,4294967296), sp.Rational(1045729755,2147483648)
+    check_root_bracket(h,c,lo,hi)
+    slope_num = 2*c*C.diff(t).subs(t,0)*h-c*c*H.diff(t).subs(t,0)
+    affine_gap = c*c*h+sp.Rational(3,2)*slope_num-activation**2*h*h/4
+    assert all(a < 0 for a in transform(affine_gap,b,x,lo,hi).all_coeffs())
+
+
 if __name__ == "__main__":
     check_profile()
-    print("equilateral symmetric profile: exact moments, ordered roots and bias chamber crossing passed")
+    check_efficiency_obstructions()
+    print("equilateral profile and row-efficiency obstructions passed")

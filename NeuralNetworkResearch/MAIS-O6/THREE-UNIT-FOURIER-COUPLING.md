@@ -695,3 +695,407 @@ derivative and the square span. The resulting variation has
 image \((a+b-a(0)-b(0))e h_L\). Since \(eh_L\) is outside
 the Jacobian image at rank 102, the normal quadratic argument
 applies in this last case.
+
+## Rank bound when the split pair meets the whole triple output plane
+
+Consider the other intersection in the $(3,5,1)$ occupancy, namely $I=E_A$, with all five $B$ readouts projecting nontrivially along $I$. The mixed rank of $B$ is three since $\dim U_B=4$. The offset analysis above gives exactly two offset-bearing $B$ units with proportional harmonic rows. Write them as $z+a,z+b$, with distinct nonzero $a,b$. Merging them in the quotient leaves clean pairs $z,w$ and $m,n_0$. In this branch $\operatorname{rank}J\ge103$.
+
+The four effective $B$ harmonic shapes have mixed rank three. Therefore the $I$ components of their effective readouts are the coefficients of the unique mixed-null relation times one vector $v\in I$. The coefficients are opposite and nonzero within each pair. The scalar relation has a nonzero doubled term since the two left pair directions $Q_0,Q_\vartheta$ are independent. Let $u\in I$ be the offset-weighted sum of the actual split readouts. Each split readout's $I$ component belongs to $\operatorname{span}\{v,u\}$, as follows by solving for the two components using their sum and offset-weighted sum with $a\ne b$. The other $I$ components are multiples of $v$. Dependence of $v,u$ would give $\dim U_B\le3$, a contradiction.
+
+The fundamental and doubled outputs of $B$ have lines $\mathbb Ru$ and $\mathbb Rv$, respectively. They cancel the doubled and fundamental outputs of $A$. Its third readout spans the doubled line and thus lies in $\mathbb Ru$. The three harmonic rows of the triple are independent and any two readouts are independent, as shown above. Consequently the triple's fundamental output on $\mathbb Rv$ forces exactly one offset-bearing $A$ unit. It cannot be the third. Swap the two principal slots if needed and write the triple forms as
+$$
+P+d,\qquad Q,\qquad h,\qquad
+P=x_1+r y_1,\quad Q=x_2-r y_2,\quad h=c x_1+s x_2+t(c y_1+s y_2),
+$$
+with $d,r,t,c,s\ne0$ and $c^2+s^2=1$. The $B$ mixed-null doubled term $f$ is proportional to $P$, and the $B$ harmonic $z$ is proportional to the triple's doubled output on $\mathbb Ru$.
+
+### Off-diagonal and quotient ranks
+
+On either input side the triple's simple-tensor span has dimension three, as in the line proof. The projected $B$ span has dimension four. Its unique split relation lifts to a nonzero simple tensor on $\mathbb Ru$ with the corresponding factor of $z$, so the full $B$ span has dimension five. The intersection of the triple's side span with $\mathbb Ru$ tensored with the input plane is precisely the line from its third unit. Indeed, modulo $\mathbb Ru$ the first two readouts are nonzero on the same line and their harmonic vectors are independent. On either off-diagonal mixed block, the two orbits give dimensions six and ten with a one-dimensional intersection. Thus the full off-diagonal projection has rank 30.
+
+In its kernel, project the output along $I$. The constant channel gives 15 ranks and the nonreceiving channel gives 14 by the split-pair counts above. Both use changes inside the respective orbits and output derivatives. In the receiving channel, the within-orbit changes give all affine polynomials and the quadratics vanishing on the common linear zero plane of $z,w$. Their evaluated span has dimension 11 in the 13-dimensional same-orbit sector. The mixed-null square combination $f$ gives a nonzero trace-free restriction on that plane by the two-code calculation above. Three further directions are detected in the diagonal mixed block of $A$. The receiving channel therefore gives at least 15 ranks in the full off-diagonal kernel. In total the quotient along $I$ gives at least $15+14+15=44$ ranks in that kernel.
+
+### Directions supported on the intersection plane
+
+The nine square tables give 18 ranks supported in $I$. In each scalar channel there, their intersection with the $A$ sector is
+$$
+D_A=\operatorname{span}\{1,z,P,P^2,Q^2,h^2\}.
+$$
+The split difference and the constant recover $z$, and the effective $B$ mixed-null relation gives $f$, which is proportional to $P$. The three $A$ squares then recover $P^2,Q^2,h^2$.
+
+Use the first two $A$ readouts as a basis of $I$ and write the third as $(\gamma,\nu)$, with $\gamma,\nu\ne0$. The within-orbit input variations of the triple have components
+$$
+(P+d)L_1+\gamma h L_3,\qquad Q L_2+\nu h L_3,
+$$
+where $L_j$ are arbitrary affine forms in the $A$ harmonics. Suppose both components lie in $D_A$. Their linear parts force the constant terms of $L_2,L_3$ to vanish because $P,Q,h$ are independent and the only linear direction in $D_A$ is $P$. They also force the linear part of $L_1$ to be proportional to $P$. In the first component, the remaining condition on the quadratic part is that $h L_3$ is in $D_A$ modulo constants and the two radial identities. Restricting to $h=0$, the independence of $P^2,Q^2,z$ and the two radial forms in the line branch forces $L_3$ to be proportional to $h$. That independence uses the homogeneous triple and the doubled line, which have the same formulas here.
+
+In the second component it remains to bound the dimension of linear forms $L$ with $QL$ in the span of $P^2,Q^2,h^2,z$ and the radial forms $\|x\|^2,\|y\|^2$. This span has dimension at most six. At least four independent restrictions survive on $Q=0$. Put $x_2=r y_2$ there. Then $P^2$, $x_1^2+r^2y_2^2$ and $y_1^2+y_2^2$ are independent. If $r+t\ne0$, the square $h^2$ has a nonzero $x_1y_2$ coefficient, giving the fourth restriction. If $r+t=0$, then $h^2=c^2(x_1-r y_1)^2$. The two squares $P^2,h^2$ span $x_1^2+r^2y_1^2$ and $x_1y_1$. The linear combinations of the two restricted radial forms with zero $y_2^2$ coefficient are multiples of $x_1^2-r^2y_1^2$. Thus the four restrictions are independent in this case as well. Multiplication by $Q$ is injective on linear forms, so at most two independent $L$ satisfy the quadratic condition.
+
+The kernel modulo $D_A$ of the 15 triple variations has dimension at most five. The affine form $L_1$ has at most two degrees of freedom, $L_3$ has at most one, and $L_2$ has at most two. Thus these variations add at least ten ranks supported in $I$. Finally, a split-slot and partner input syzygy from the line proof gives a nonzero $I$ readout times $(z+a)w$ or $(z+b)w$. At least one split slot differs from the partner in its $I$ component per unit of projected readout, since the split offset-weighted sum in $I$ is nonzero and the projected offset-weighted sum is zero. This derivative has a nonzero skew coordinate in the $B$ mixed block. The nine squares and the within-orbit $A$ variations all have zero projection there. Summing gives $30+44+18+10+1=103$, so $\lambda\ge103/2$ in this plane split branch.
+
+## Zero projected column in the five-unit line branch
+
+Consider the \((3,5,1)\) case with \(I\) a line and with one of the
+five \(B\) readouts projecting to zero modulo \(I\). The four
+remaining units form two clean homogeneous pairs after projection.
+The entire subcase with \(B\) mixed rank four has
+\(\lambda\ge 103/2\). Some rank-three conditions are given below.
+
+### Form of the fifth neuron and projected ranks
+
+Use the \(A\) coordinates \(P,Q,h+d\) and \(I\)-basis \(e\) from
+the split-pair line proof. Write the extra \(B\) form and readout
+as \(p+b\) and \(\kappa e\), with \(p=p_L+p_R\) homogeneous and
+\(\kappa\ne0\). Its fundamental \(2\kappa b p\) cancels the doubled
+terms of \(A\). These are nonzero on each side. Indeed, in the
+\(A\) axes adapted to \(P,Q\), write the third left axis at angle
+\(\theta\), with \(\sin(2\theta)\ne0\). The left doubled code is
+proportional to \(e^{2\mathrm i\theta}-t/r\), and the right code
+is proportional to \(t^2 e^{2\mathrm i\theta}-rt\), with \(rt\ne0\).
+Neither vanishes. Thus \(b\ne0\) and \(p_L,p_R\ne0\). In particular
+the extra unit, like the four clean units, uses both input sides.
+
+The mixed tensor of \(p\) lies in the span of the other four
+mixed tensors, by the \(I\)-mixed cancellation and
+\(\kappa\ne0\). Thus the full mixed rank \(r_B\) is the mixed rank
+of the clean four. Call \(p\) a landing if its homogeneous form
+belongs to one of the two clean pair mean planes. These planes
+have zero intersection, since the difference between the two
+nonproportional scaled reflections is invertible.
+
+On each side the simple tensor span of \(B\) has dimension five.
+Its projection has dimension four, two for each clean pair, and
+the extra unit supplies the sole independent tensor on \(I\) with
+its \(p\) side direction. The triple \(A\) has simple tensor rank
+three on each side, with the corresponding single \(I\)-factor
+from \(h\). The calculation of the off-diagonal blocks in the
+split-pair line proof therefore applies and gives rank \(30\).
+
+Within the kernel of this off-diagonal projection, project the
+output modulo \(I\). The scalar channel of the \(A\) pair gives
+\(10+r_B\) ranks from its own sector, the third square and the
+\(B\) diagonal block. The constant channel gives \(12+r_B\) from
+the nine additive directions and the two mixed blocks. In each
+clean \(B\) channel, the homogeneous pair gives nine own-sector
+directions, a square from the other pair gives one, and \(A\)'s
+diagonal mixed block gives three. If \(p\) lies outside this
+pair's mean plane, its restriction to the pair zero plane is
+nonzero. Then the linear term \(2bp\) in the restriction of its
+square survives, adding a rank independently of the preceding
+homogeneous square and radial directions. There is at most one
+landing. Consequently the projected count in the full cross-null
+kernel is at least
+\[
+ 55+\mathbf 1_{\{\text{no landing}\}}+2(r_B-3).
+\]
+
+### Supported directions when \(r_B=4\)
+
+Let \(D\) denote the nine-dimensional square span. Its intersection
+with the scalar \(A\) sector is generated by the constant, the
+three \(A\) squares, and one combination of the \(B\) squares
+killing the \(B\) mixed block. In fact the \(B\) mixed rank is four,
+and the \(I\)-weighted exact combination of the five \(B\) squares
+belongs to that one-dimensional kernel. Its nonconstant pure
+terms on the grid are \(2\kappa b p-2dh\). Dividing and removing
+the constant thus gives a generator \(p+\mu h\) for a scalar
+\(\mu\).
+
+The homogeneous degree-two representative of \(p\) on the \(A\)
+orbit is a nonzero multiple of the doubled output of \(A\).
+On \(h=0\), it is therefore equivalent modulo the two radial
+forms and \(P^2,Q^2\) to a nonzero multiple of
+\(M=-t y_\parallel^2-x_\perp y_\perp\), just as for the form
+\(z\) in the split-pair proof. In particular its six-restriction
+calculation applies here without change to the homogeneous parts.
+The product \((h+d)\) with arbitrary affine \(A\) forms adds four
+directions modulo \(D\). Indeed, restriction to \(h=0\) forces
+any affine multiplier in its kernel to be a multiple of \(h+d\)
+plus a constant. The constant multiplier can only belong to the
+kernel if \(h\) lies in \(D\), which is impossible. The \(A\) mixed
+rank is three on its three squares, and its remaining generator
+\(p+\mu h\) has nonzero \(A\)-doubled part and no mixed part.
+The \(A\)-pair rotation also gives the independent direction
+\(PQ\) on \(I\). The pure \(A\) fundamental intersection of
+these \(9+4+1=14\) directions is exactly \(\operatorname{span}\{h\}\).
+This follows by canceling all their quadratic parts in the same
+restriction calculation, leaving only a linear multiple of \(h\).
+
+For a clean \(B\) pair with distinct \(I\)-coefficients, its two
+radial input variations give an extra candidate supported on \(I\).
+In its normalized reflected coordinates with ratio \(s_i\ne0\),
+write its pair as \(X_1+s_iY_1,X_2-s_iY_2\) and take input
+variations \(X_1-s_iY_1,X_2+s_iY_2\). The projected component and
+the average \(I\)-component are constants on the grid, and can
+be removed by output derivatives of the constant unit. The
+residue is a nonzero multiple of the pure \(A\)-fundamental
+\(G_i\) with left and right trace-free codes
+\[
+ G_i=(Q_i^L,\ -s_i^2 Q_i^R),
+\]
+where \(Q_i^L,Q_i^R\) are the normalized first-axis codes on
+each side of the pair.
+
+**No landing.** At least one clean pair has distinct \(I\)-coefficients.
+To see this, decompose a \(2\times2\) mixed matrix into the
+symmetric trace-free plane and its orthogonal complement
+\(\operatorname{span}\{\mathrm{Id},J\}\), where \(J\) is the
+quarter-turn. Each pair sum is in the target plane, each pair
+difference is a nonzero direction in its complement, and a nonzero
+rank-one matrix has nonzero complementary part. The two pair
+difference directions are independent since the four mixed
+matrices have rank four. Thus the rank-one mixed contribution of
+\(p\) forces at least one nonzero difference of \(I\)-weights in
+the clean pairs.
+
+If both differences are nonzero, the two \(G_i\) are independent.
+Proportionality would imply that the normalized first-axis codes
+on each side were equal up to the same sign and that the ratios
+had the same magnitude. The two pairs would then use the same
+two matched projective axes on the two sides, even if the axes
+were exchanged simultaneously. Their mixed span would have
+dimension at most two. Thus at least one \(G_i\) lies outside
+\(\operatorname{span}\{h\}\).
+
+If exactly one difference is nonzero, use coordinates in which
+its pair has ratio \(\sigma\) and its complementary mixed direction
+is the identity. In these coordinates the complementary direction
+of \(p_L p_R^\top\) is also the identity, so \(p_R=\tau p_L\).
+Normalize \(p_L\) to unit length, absorbing its scale in the
+output and offset of the extra unit. Let \(D_1\) be the difference
+of the two \(I\)-weights in this pair. The mixed trace equation
+is \(\sigma D_1+\kappa\tau=0\). If \(G_1\) were proportional
+to \(h\), then the full \(B\) doubled output would be along
+\(G_1\), since it cancels \(2dh\) and may include zero as a
+special case. Its left code in units with the common factor
+\(1/2\) suppressed is \(D_1 Q_0+\kappa Q_p\). Hence the normalized
+code \(Q_p=AQ_0\) has \(A=\pm1\). The right code is
+\(\sigma^2D_1Q_0+\kappa\tau^2 A Q_0\). The relation between
+the two codes demanded by \(G_1\) gives
+\[
+ 2\sigma^2D_1+\kappa A(\tau^2+\sigma^2)=0,\qquad
+ A(\tau^2+\sigma^2)-2\sigma\tau=0.
+\]
+Thus \(\tau=A\sigma\), and \(p\) is proportional to the
+corresponding clean slot, a landing. Therefore in the no-landing
+case at least one available radial direction adds to the 14
+supported ranks. Together with the off-diagonal and projected
+cross-null counts, this gives \(30+58+15=103\).
+
+**Landing at a slot.** Normalize \(p=z\), one member of its
+receiving pair \(z,w\). The four clean mixed matrices are
+independent, so the \(I\)-mixed cancellation forces the \(I\)
+weights to cancel the \(p^2\) term exactly. Thus \(d=0\). The
+14 supported directions already contain the full nine-dimensional
+\(A\) homogeneous quadratic and constant sector, by the preceding
+restriction calculation with \(d=0\).
+
+The extra unit's own input variations \((z+b)g\) in \(I\),
+with \(g\) homogeneous in the \(B\) coordinates, can therefore
+be counted after removing \(bg\), which is an \(A\)-doubled
+function. Modulo the constant and the four clean homogeneous
+\(B\) squares, the space of the resulting \(zg\) contributes
+three directions. For this count restrict to \(z=0\).
+The five restricted forms \(w^2,m^2,n_0^2,\|X\|^2,\|Y\|^2\)
+are independent. Indeed, further restriction to \(w=0\) forces
+the coefficients of \(m^2,n_0^2\) in any relation to agree:
+their linear forms restrict to orthogonal gradients of equal
+nonzero norm, while both radial forms restrict along one radial
+line. In the axes for \(z=X_1+\sigma Y_1\) and
+\(w=X_2-\sigma Y_2\), write the other pair's reflected map as
+\(\rho F_\omega\), where
+\[
+ F_\omega=\begin{pmatrix}
+ \cos\omega&\sin\omega\\ \sin\omega&-\cos\omega
+ \end{pmatrix},\qquad \sin\omega\ne0.
+\]
+The sum of its squares is \(\|X\|^2+\rho^2\|Y\|^2+
+2\rho X^\top F_\omega Y\). On \(z=0\) the mixed term contains
+\(2\rho\sin\omega\,Y_1w\), which cannot be supplied by \(w^2\)
+and the radial forms. Both coefficients of the other pair
+therefore vanish. The remaining three forms are independent.
+
+The displayed restriction calculation leaves just \(z^2\) in
+the intersection of \(z\) times all homogeneous linear forms
+with the four-square span, modulo constants and the radial
+identities. It gives the stated three directions. The additional
+previous pure \(A\) fundamental direction \(h\) can absorb at
+most one. Thus the slot landing has rank at least
+\(30+57+14+2=103\).
+
+**Landing in a mean plane away from both slots.** Use receiving
+axes so \(z=X_1+\sigma Y_1,w=X_2-\sigma Y_2\), with \(\sigma>0\).
+Normalize the left vector of \(p\) to unit length, of angle
+\(\phi\), so its right vector is \(\sigma\) times the reflection
+at angle \(-\phi\). The first clean slot of the other pair has
+left and right angles \(\theta,\psi\) and amplitude ratio
+\(\rho>0\). Its reflected map has angle parameter
+\(\omega=\theta+\psi\), with \(\sin\omega\ne0\) by independence
+of the target slices. The complementary mixed direction of
+this pair has phase \(\delta=\theta-\psi\), with \(\sin\delta\ne0\)
+by mixed rank four. In complex coordinates these phases follow
+from the conformal and anticonformal parts of a mixed simple
+tensor: for left and right complex coefficients \(x,y\),
+the phases are those of \(x\bar y\) and \(xy\), respectively.
+
+Write \(e^{2\mathrm i\phi}=a_*+b_* e^{\mathrm i\delta}\) with real
+\(a_*,b_*\). The non-axis assumption gives \(b_*\ne0\). Mixed
+cancellation forces the two differences of clean \(I\)-weights to
+be \(-\kappa a_*\) and \(-\kappa(\sigma/\rho)b_*\). In particular
+the second is nonzero. Put \(q=\sigma/\rho>0\).
+The two \(B\) doubled codes, in the convention suppressing the
+common factor \(1/2\), are
+\[
+ \kappa b_* e^{\mathrm i\delta}(1-q e^{\mathrm i\omega}),
+ \qquad
+ \kappa b_*\sigma^2 e^{-\mathrm i\delta}
+            (1-q^{-1}e^{\mathrm i\omega}).
+\]
+For example, the left code before the first weight cancels its
+\(a_*\)-term is
+\(-\kappa a_*-\kappa q b_*e^{2\mathrm i\theta}
+ +\kappa e^{2\mathrm i\phi}\). The right formula follows from
+the conjugate code of \(p\) and the right angle \(\psi\).
+This doubled vector is nonzero and proportional to \(h\).
+
+If both weight differences are nonzero, the two radial vectors
+\(G_1,G_2\) add two new supported directions. To verify their
+independence modulo \(h\), suppose the doubled vector were a
+linear combination of \(G_1,G_2\). Divide by \(\kappa b_*\),
+conjugate the left code and add it to the right code divided
+by \(\sigma^2\). This eliminates the \(G_1\) coefficient.
+After dividing by the common phase \(e^{-\mathrm i\delta}\)
+the resulting equation has the form
+\[
+ 2-q e^{-\mathrm i\omega}-q^{-1}e^{\mathrm i\omega}
+ =v(e^{-\mathrm i\omega}-q^{-2}e^{\mathrm i\omega}),
+ \qquad v\in\mathbb R .
+\]
+Comparing imaginary parts gives \(v=-q(q^2-1)/(q^2+1)\).
+The real parts then give \(2=4q\cos\omega/(1+q^2)\), impossible
+because \(q>0\) and \(\sin\omega\ne0\). Therefore \(h,G_1,G_2\)
+are independent. This gives rank at least \(30+57+14+2=103\).
+
+It remains to consider equal full \(I\)-weights in the landing
+pair. Its two readouts then coincide at a vector \(C=S+ke\).
+The other pair supplies \(G_2\), independent of \(h\) by the
+same doubled-code calculation, so the rank is at least 102.
+If it is exactly 102, we construct a normal Hessian.
+
+Write \(p=u^\top(z,w)\). Add \(\beta C\) to the extra readout.
+Replace the two preactivations of the receiving pair by affine
+forms in \(z,w\) whose squares sum to
+\[
+ z^2+w^2-\beta(p+b)^2+\text{constant}.
+\]
+For small \(\beta\) the quadratic matrix \(\mathrm{Id}-\beta uu^\top\)
+is positive definite and analytic square root and completion
+of the square give these forms, reducing to \(z,w\) at
+\(\beta=0\). Since the pair has a common full readout, this exactly
+cancels the added extra term up to a constant. The constant unit
+removes that change. This gives an analytic exact family.
+
+Choose a homogeneous \(B\) harmonic \(g\) outside the receiving
+mean plane. The extra unit input derivative \((p+b)g\) initially
+lies in the cross-null output supported on \(I\). At rank 102
+the 15 counted supporting directions span this part of the
+image. They use only output derivatives into \(I\), \(A\) input
+derivatives, and the other pair's radial direction. Correct
+the extra input variation by a linear combination of these
+parameter directions to make it right-null at the base point.
+Continue the correcting representatives along the exact curve.
+Their receiving \(S\) projection remains zero, since the
+other pair and \(A\) stay fixed and the output copies into
+\(I\) can be held there. The derivative of the Jacobian image
+in the \(S\) channel is therefore \((p+b)g\).
+
+For this comparison choose the receiving scalar functional \(S\)
+to vanish on the full readout of the constant neuron. This is
+possible because that readout has a nonzero constant component.
+The derivative is outside the Jacobian image at the base
+point. Its \(S\) component has zero off-diagonal and
+\(A\) mixed projections. In that sector the only \(S\)-channel
+\(B\) fundamentals in the base image are from the receiving
+mean plane. The homogeneous receiving input derivatives
+contribute that plane through their offsets. Their opposite
+input perturbations have independent off-diagonal projections
+and cannot contribute when those projections vanish. Output
+derivatives from the three \(A\) squares have independent
+\(A\) mixed projections, and the remaining square derivatives
+have only the \(B\) fundamental \(p\) from the extra square.
+Thus the \(B\) fundamental \(bg\) of \((p+b)g\) cannot occur.
+A left-null test detects the derivative; differentiating along
+the exact curve gives the same nonzero mixed normal Hessian
+as in the split-pair proof. Together with rank 102 it yields
+\(\lambda\ge103/2\).
+
+### Remaining rank-three cases
+
+At \(r_B=3\), the clean and extra mixed matrices can all be
+made symmetric by one common right rotation. In these axes
+the clean pairs have signed ratios \(\sigma,-\sigma\) and
+\(\rho,-\rho\) along their axes. The normalized extra form
+has left direction \(\phi\) and signed right ratio \(\tau\).
+A mean-plane landing is then necessarily a slot landing,
+since membership in a pair mean plane makes its left
+direction an eigenvector of that pair's reflection.
+
+Write \(Q_\phi=A_*Q_0+B_*Q_\vartheta\) for its unit doubled code,
+and let \(D_1,D_2\) be the two differences of clean \(I\)-weights.
+The mixed trace equation is
+\(\sigma D_1+\rho D_2+\kappa\tau=0\).
+The doubled coefficients on the basis \(Q_0,Q_\vartheta\)
+on both sides, suppressing the same factor \(1/2\), are
+\[
+ D=(D_1+\kappa A_*,D_2+\kappa B_*;\
+       \sigma^2D_1+\kappa\tau^2 A_*,\
+       \rho^2D_2+\kappa\tau^2 B_*).
+\]
+The clean mixed-null doubled function \(f\) has codes proportional
+to \((1,-\sigma/\rho;\sigma^2,-\sigma\rho)\).
+If \(D\) belongs to this line, comparing right coefficients to
+the corresponding left coefficients gives
+\[
+ (\tau^2-\sigma^2)A_*=(\tau^2-\rho^2)B_*=0,\qquad
+ \tau=\sigma A_*+\rho B_*.
+\]
+The last identity uses the mixed trace and cancellation of the
+\(f\) coefficients in it. If \(A_*B_*\ne0\), all three ratios
+have the same magnitude, so \(A_*\pm B_*=\pm1\), with signs
+set by the ratios. But the unit-code identity
+\(1=A_*^2+B_*^2+2A_*B_*\cos(2\vartheta)\) precludes this,
+since the pair codes are independent. If exactly one
+coefficient is nonzero, its value is \(1\) or \(-1\) and
+the ratio identity puts the extra form in the corresponding
+slot. Thus away from a landing, \(d\ne0\) and \(f\) is not
+proportional to \(h\).
+
+In this rank-three nonlanding case the \(A\) intersection of
+the square span has the same generators as for rank four,
+with the additional \(f\). The quadric restriction calculation
+therefore again gives four independent third-input directions
+and one \(PQ\) direction, and the pure \(A\)-fundamental
+intersection is now \(\operatorname{span}\{h,f\}\).
+An extra-unit input change gives an independent skew coordinate
+in the \(B\) mixed block. This supplies \(30+56+15=101\)
+before the pair radial directions. In particular the same rank
+method proves rank 103 if both \(D_1,D_2\ne0\) and
+\[
+ \mathcal M(D)
+ =\kappa\left[A_*\left(\sigma+\frac{\tau^2}{\sigma}\right)
+            +B_*\left(\rho+\frac{\tau^2}{\rho}\right)-2\tau\right]\ne0.
+\]
+Here \(\mathcal M\) is the linear functional on a doubled-code
+vector \((l_1,l_2;r_1,r_2)\) given by
+\(\sigma(l_1+r_1/\sigma^2)+\rho(l_2+r_2/\rho^2)\).
+It annihilates \(f,G_1,G_2\). The displayed evaluation uses
+the mixed trace relation. Since \(D\) is proportional to \(h\)
+and the two radial directions are independent modulo \(f\),
+they then add two ranks.
+
+This argument leaves the rank-three nonlanding strata with a
+zero weight difference or \(\mathcal M(D)=0\), and the rank-three
+slot landings. In particular the projected cross-null count
+drops from 56 to 55 at a rank-three landing. A bound for all
+points on those strata still requires further supported or
+normal directions.
