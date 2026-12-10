@@ -10,6 +10,8 @@ Minrui Xu published three neural-network preprints on 10 December 2026. For the 
 
 Start with the [A4 ledger](A4-AUDIT.md), [A5 ledger](A5-AUDIT.md), [independent referee report](AUDIT-REFEREE.md), and [paper and publication decisions](PUBLICATION-DECISIONS.md). The two English research manuscripts and Chinese guides are filed by mathematical contribution: [clipped projections](papers/clipped-projections/clipped-projections.pdf) · [A4 guide](papers/clipped-projections/READING-GUIDE-zh.md) · [finite-group decay](papers/group-decay/group-decay.pdf) · [A5 guide](papers/group-decay/READING-GUIDE.zh-CN.md). The [Lean package](Formal/README.md) states the formal coverage. Public MAIS threads are listed in the corresponding ledgers.
 
+The [O6 research record](MAIS-O6/README.md) contains a high-width refutation of the stated conjecture, a strict width-nine volume bound, and the remaining single-frequency comparison at width nine.
+
 ## Historical ledger at e113c70
 
 The entries below are **AI-assisted candidate mathematical results**, with explicit arguments and reproducible algebra checks where supplied. They are not claims of acceptance by MAIS, priority, peer review or end-to-end Lean verification.

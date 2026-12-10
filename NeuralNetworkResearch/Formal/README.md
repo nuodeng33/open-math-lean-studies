@@ -10,9 +10,10 @@ The current development project keeps imports at the level of proof modules. Lak
 | `MAISA4` | Clipping, coherence, reconstruction, sparse coding and regularized phases |
 | `MAISA5` | Finite multiplication-table objectives and combinatorial selection |
 | `MAISO5` | Radial, limiting-law and face/velocity results |
+| `MAISO6` | Square-probe readouts and real quadratic sublevel length |
 | `MAISO92` | Single-neuron spectrum obstruction |
 
-`lake build` builds the five groups. Use `lake build +MAISPhaseSymmetry` to build just that Lean module and its imports. Run the independent O5 checkpoint after building its dependencies with `lake env lean --trust=0 O5KernelCheckpoint.lean`. For the direct import table with Python 3.11 or newer, run `python audit_imports.py`; pass `--ref` to inspect a fixed Git revision.
+`lake build` builds the six groups. Use `lake build +MAISPhaseSymmetry` to build just that Lean module and its imports. Run the independent O5 checkpoint after building its dependencies with `lake env lean --trust=0 O5KernelCheckpoint.lean`. For the direct import table with Python 3.11 or newer, run `python audit_imports.py`; pass `--ref` to inspect a fixed Git revision.
 
 ## O4 packing and row efficiency
 
@@ -25,6 +26,16 @@ The current development project keeps imports at the level of proof modules. Lak
 Both modules passed a targeted Lake build and direct Lean checks with `--trust=0`. The theorem axiom reports list `propext`, `Classical.choice` and `Quot.sound`.
 
 The first-cap theorem still needs the tied simplex encoder construction, its affine baseline expectation, the packing lower bound and the comparison with the constrained infimum. The optimizer comparisons using row gain and the interval certificates are recorded in the [O4 audit](../A4-AUDIT.md).
+
+## O6 quadratic probes and slices
+
+| Lean theorem | Verified claim |
+| --- | --- |
+| [`MAIS.O6SquareProbes.readout_surjective`](MAISO6SquareProbes.lean) | The two signed square probes for each pair of input indices give an explicit right inverse to the output readout map. |
+| [`MAIS.O6QuadraticSlices.diagonalCoefficient`](MAISO6QuadraticSlices.lean) | One diagonal restriction of a two-variable quadratic has leading coefficient at least twice the absolute mixed coefficient in the convention $2dxy$. |
+| [`MAIS.O6QuadraticSlices.squareWindow_volume_le`](MAISO6QuadraticSlices.lean) | The real set $\{x:|x^2-h|\le\delta\}$ has Lebesgue volume at most $2\sqrt{2\delta}$ for every $\delta\ge0$. |
+
+`lake build MAISO6` and direct `lean --trust=0` checks of both modules passed. The axiom reports for the two main statements list `propext`, `Classical.choice` and `Quot.sound`. The remaining formalization steps for the [high-width proof](../MAIS-O6/HIGH-WIDTH-COUNTEREXAMPLE.md) are the translated quadratic bound, product-cube integration and Gaussian characteristic-function estimate, the regular parameter construction in the existing O6 statement, and the deductions for the local volume exponent. The [upstream O6 problem statement](https://github.com/cslib-community/cslib-frontier/pull/8874) supplies the network and LLC definitions and the theorem for using a certified separation.
 
 ## O48 and O49 clipping witnesses
 
