@@ -420,12 +420,13 @@ private theorem law_variance {S : ℝ} (hS : 0 ≤ S) (hS' : S ≤ 1) :
       exact Eventually.of_forall fun p => sub_sq_comm p.1 μ
     _ = _ := h
 
-/-- The residual row variance retains the square of the clipped complement of its
-own slope, regardless of the cross coefficient or the bias. -/
-theorem rowRisk_ge_clipped_variance {S a : ℝ} (hS : 0 ≤ S) (hS' : S ≤ 1)
-    (ha : 0 ≤ a) (c b : ℝ) : variance S * (max 0 (1-a))^2 ≤ rowRisk S a c b := by
-  by_cases ha' : a ≤ 1
-  · rw [max_eq_right (sub_nonneg.mpr ha')]
+private def residualGap (S a c b : ℝ) (p : ℝ × ℝ) : ℝ :=
+  p.1 - relu (a * p.1 + c * p.2 + b) - (1-a)*(p.1-(1-S)/2)
+
+private theorem rowRisk_ge_variance_add_gap {S a : ℝ}
+    (hS : 0 ≤ S) (hS' : S ≤ 1) (ha : 0 ≤ a) (ha' : a ≤ 1) (c b : ℝ) :
+    variance S * (1-a)^2 + (∫ p, residualGap S a c b p ^ 2 ∂featureLaw S) ≤
+      rowRisk S a c b := by
     let μ := (1-S)/2
     let l := 1-a
     let v : ℝ × ℝ → ℝ := fun p => (p.1-μ)^2
@@ -434,14 +435,17 @@ theorem rowRisk_ge_clipped_variance {S a : ℝ} (hS : 0 ≤ S) (hS' : S ≤ 1)
     have hv := integrable_law hS hS' (f := v) (by unfold v; fun_prop)
     have hf := integrable_law hS hS' (f := f) (by unfold f relu; fun_prop)
     have he := integrable_law hS hS' (f := e) (by unfold e relu; fun_prop)
+    have hg := integrable_law hS hS' (f := fun p => residualGap S a c b p ^ 2)
+      (by unfold residualGap relu; fun_prop)
     letI := coordinate_probability hS hS'
     have hf0 : (∫ p, f p ∂featureLaw S) = 0 := by
       unfold featureLaw
       dsimp only [f]
       rw [integral_prod_mul (fun x : ℝ => x-μ) (fun y : ℝ => μ-relu (a*μ+c*y+b)),
         coordinate_centered hS hS', zero_mul]
-    have hlo : (∫ p, l^2*v p+(2*l)*f p ∂featureLaw S) ≤ ∫ p, e p ∂featureLaw S := by
-      apply integral_mono ((hv.const_mul _).add (hf.const_mul _)) he
+    have hlo : (∫ p, (l^2*v p+(2*l)*f p) + residualGap S a c b p ^ 2 ∂featureLaw S) ≤
+        ∫ p, e p ∂featureLaw S := by
+      apply integral_mono (((hv.const_mul _).add (hf.const_mul _)).add hg) he
       intro p
       have h := centered_relu_covariance p.1 μ a (c*p.2+b) ha
       simp only [← add_assoc] at h
@@ -449,17 +453,95 @@ theorem rowRisk_ge_clipped_variance {S a : ℝ} (hS : 0 ≤ S) (hS' : S ≤ 1)
         dsimp only [l,f]
         nlinarith only [h]
       have hm := mul_le_mul_of_nonneg_left h' (show 0 ≤ 2*l by dsimp [l]; linarith)
-      change l^2*v p+(2*l)*f p ≤ e p
-      unfold v e
-      nlinarith only [hm, sq_nonneg (p.1-relu (a*p.1+c*p.2+b)-l*(p.1-μ))]
-    rw [integral_add (hv.const_mul _) (hf.const_mul _), integral_const_mul,
+      change (l^2*v p+(2*l)*f p) + residualGap S a c b p ^ 2 ≤ e p
+      unfold v e residualGap
+      dsimp only [μ, l] at hm ⊢
+      nlinarith only [hm]
+    have hsplit := integral_add ((hv.const_mul (l^2)).add (hf.const_mul (2*l))) hg
+    simp only [Pi.add_apply] at hsplit
+    rw [hsplit,
+      integral_add (hv.const_mul _) (hf.const_mul _), integral_const_mul,
       integral_const_mul, hf0, mul_zero, add_zero, law_variance hS hS'] at hlo
-    change l^2 * variance S ≤ rowRisk S a c b at hlo
-    simpa only [mul_comm] using hlo
+    rw [mul_comm (variance S)]
+    exact hlo
+
+/-- The residual row variance retains the square of the clipped complement of its
+own slope, regardless of the cross coefficient or the bias. -/
+theorem rowRisk_ge_clipped_variance {S a : ℝ} (hS : 0 ≤ S) (hS' : S ≤ 1)
+    (ha : 0 ≤ a) (c b : ℝ) : variance S * (max 0 (1-a))^2 ≤ rowRisk S a c b := by
+  by_cases ha' : a ≤ 1
+  · rw [max_eq_right (sub_nonneg.mpr ha')]
+    exact (le_add_of_nonneg_right (integral_nonneg (fun _ => sq_nonneg _))).trans
+      (rowRisk_ge_variance_add_gap hS hS' ha ha' c b)
   · simpa only [max_eq_left (by linarith : 1-a ≤ 0), zero_pow (by decide : 2 ≠ 0),
       mul_zero] using rowRisk_nonneg S a c b
 
+/-- A genuinely mixed row with slope below one has a strict variance gap.
+On the own-zero atom, its residual is unequal to the comparison residual
+on an open interval of the nuisance coordinate. -/
+theorem rowRisk_gt_clipped_variance {S a c : ℝ} (hS : 0 < S) (hS' : S < 1)
+    (ha : 0 ≤ a) (ha' : a < 1) (hc : c ≠ 0) (b : ℝ) :
+    variance S * (1-a)^2 < rowRisk S a c b := by
+  let g : ℝ × ℝ → ℝ := fun p => residualGap S a c b p ^ 2
+  have hg : Continuous g := by unfold g residualGap relu; fun_prop
+  have hg_int := integrable_law hS.le hS'.le hg
+  have htarget : 0 < (1-a)*((1-S)/2) :=
+    mul_pos (sub_pos.mpr ha') (by linarith)
+  have hdiff : ∃ y ∈ Ioo (0 : ℝ) 1, g (0,y) ≠ 0 := by
+    by_contra! h
+    have he (y : ℝ) (hy : y ∈ Ioo (0 : ℝ) 1) :
+        relu (c*y+b) = (1-a)*((1-S)/2) := by
+      have hzero := (pow_eq_zero_iff (by decide : 2 ≠ 0)).1 (h y hy)
+      simp only [residualGap, mul_zero, zero_add, zero_sub] at hzero
+      linarith
+    have hlinear (y : ℝ) (hy : y ∈ Ioo (0 : ℝ) 1) : c*y+b = (1-a)*((1-S)/2) := by
+      have hrelu := he y hy
+      have hpos : 0 < c*y+b := by
+        by_contra! hnon
+        rw [relu, max_eq_left hnon] at hrelu
+        linarith
+      simpa only [relu, max_eq_right hpos.le] using hrelu
+    apply hc
+    linarith only [hlinear (1/3) (by constructor <;> norm_num),
+      hlinear (2/3) (by constructor <;> norm_num)]
+  obtain ⟨y, hy, hgy⟩ := hdiff
+  let U : Set ℝ := {z | g (0,z) ≠ 0} ∩ Ioo 0 1
+  have hU : IsOpen U :=
+    ((isClosed_eq (hg.comp (continuous_const.prodMk continuous_id)) continuous_const).isOpen_compl).inter
+      isOpen_Ioo
+  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hU y ⟨hgy, hy⟩
+  let J := Ioo (y-ε) (y+ε)
+  have hJU : J ⊆ U := by
+    simpa [J, Real.ball_eq_Ioo] using hball
+  have hpos₀ : 0 < coordinateLaw S ({0} : Set ℝ) := by
+    unfold coordinateLaw
+    simp only [Measure.add_apply, Measure.smul_apply, smul_eq_mul,
+      Measure.dirac_apply_of_mem (by simp : (0 : ℝ) ∈ ({0} : Set ℝ)), mul_one]
+    exact (ENNReal.ofReal_pos.mpr hS).trans_le le_self_add
+  have hposJ : 0 < coordinateLaw S J := by
+    have hsub : J ⊆ Icc (0 : ℝ) 1 := fun z hz => Ioo_subset_Icc_self (hJU hz).2
+    have hJmeas : MeasurableSet J := measurableSet_Ioo
+    unfold coordinateLaw
+    simp only [Measure.add_apply, Measure.smul_apply, smul_eq_mul,
+      Measure.restrict_apply hJmeas, inter_eq_left.mpr hsub]
+    rw [show volume J = ENNReal.ofReal (y+ε-(y-ε)) from Real.volume_Ioo]
+    exact (ENNReal.mul_pos (ENNReal.ofReal_pos.mpr (sub_pos.mpr hS')).ne'
+      (ENNReal.ofReal_pos.mpr (by linarith : 0 < y+ε-(y-ε))).ne').trans_le le_add_self
+  have hprod : 0 < featureLaw S (({0} : Set ℝ) ×ˢ J) := by
+    rw [featureLaw, Measure.prod_prod]
+    exact ENNReal.mul_pos hpos₀.ne' hposJ.ne'
+  have hsub : ({0} : Set ℝ) ×ˢ J ⊆ Function.support g := by
+    rintro ⟨x,z⟩ ⟨hx,hz⟩
+    have hzero : x = 0 := hx
+    subst x
+    exact (hJU hz).1
+  have hgap : 0 < ∫ p, g p ∂featureLaw S :=
+    (integral_pos_iff_support_of_nonneg (fun _ => sq_nonneg _) hg_int).2
+      (hprod.trans_le (measure_mono hsub))
+  exact (lt_add_of_pos_right _ hgap).trans_le (rowRisk_ge_variance_add_gap hS.le hS'.le ha ha'.le c b)
+
 #print axioms rowRisk_ge_clipped_variance
+#print axioms rowRisk_gt_clipped_variance
 
 end
 end MAIS.O51Attainment

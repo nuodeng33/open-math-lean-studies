@@ -54,11 +54,19 @@ private theorem variance_nonnegative {S : ℝ} (hS : 0 < S) (hS' : S < 1) :
   unfold variance
   exact div_nonneg (mul_nonneg (sub_nonneg.mpr hS'.le) (by linarith)) (by norm_num)
 
-/-- The clipped conditional variance bound gives the physical ceiling in (2). -/
-theorem baseline_le_energy_of_baseline_le_penalty {S I p : ℝ}
+private theorem clipped_complement (t : ℝ) : max 0 (1 - t) = 1 - min t 1 := by
+  by_cases ht : t ≤ 1
+  · rw [min_eq_left ht, max_eq_right (sub_nonneg.mpr ht)]
+  · have ht' := (lt_of_not_ge ht).le
+    rw [min_eq_right ht', max_eq_left (sub_nonpos.mpr ht'), sub_self]
+
+/-- The clipped conditional variance bound gives the ceiling in (2), with
+strict separation for every mixed network at or above the ceiling. -/
+private theorem energy_comparison_of_baseline_le_penalty {S I p : ℝ}
     (hS : 0 < S) (hS' : S < 1) (hI : 0 < I)
     (hp : baseline S I ≤ p) (x : Network) :
-    baseline S I ≤ energy S I p x := by
+    baseline S I ≤ energy S I p x ∧
+      (¬Pure x → baseline S I < energy S I p x) := by
   let a := x.1 ^ 2
   let d := x.2.1 ^ 2
   let A := min a 1
@@ -69,38 +77,158 @@ theorem baseline_le_energy_of_baseline_le_penalty {S I p : ℝ}
   have hAD : A * D ≤ a * d :=
     mul_le_mul (min_le_left _ _) (min_le_left _ _) hD ha
   have hv := variance_nonnegative hS hS'
-  have hB : 0 ≤ baseline S I := mul_nonneg (le_min zero_le_one hI.le) hv
+  have hv' : 0 < variance S := by
+    unfold variance
+    exact div_pos (mul_pos (sub_pos.mpr hS') (by linarith)) (by norm_num)
+  have hB : 0 < baseline S I := mul_pos (lt_min zero_lt_one hI) hv'
   have hB₁ : baseline S I ≤ variance S := by
     simpa [baseline] using mul_le_mul_of_nonneg_right (min_le_left (1 : ℝ) I) hv
   have hB₂ : baseline S I ≤ I * variance S :=
     mul_le_mul_of_nonneg_right (min_le_right _ _) hv
-  have hclip (t : ℝ) : max 0 (1 - t) = 1 - min t 1 := by
-    by_cases ht : t ≤ 1
-    · rw [min_eq_left ht, max_eq_right (sub_nonneg.mpr ht)]
-    · have ht' := (lt_of_not_ge ht).le
-      rw [min_eq_right ht', max_eq_left (sub_nonpos.mpr ht'), sub_self]
   have h₁ := rowRisk_ge_clipped_variance hS.le hS'.le ha (x.1 * x.2.1) x.2.2.1
   have h₂ := rowRisk_ge_clipped_variance hS.le hS'.le hd (x.1 * x.2.1) x.2.2.2
-  rw [hclip] at h₁ h₂
+  rw [clipped_complement] at h₁ h₂
   have hprod : networkInterference x = 2 * a * d := by
     unfold networkInterference a d
     ring
   have hpen : baseline S I * (2 * a * d) ≤ p * (2 * a * d) :=
     mul_le_mul_of_nonneg_right hp (mul_nonneg (mul_nonneg (by norm_num) ha) hd)
   have hcross : baseline S I * (2 * (A * D)) ≤ baseline S I * (2 * a * d) :=
-    mul_le_mul_of_nonneg_left (by linarith [hAD]) hB
+    mul_le_mul_of_nonneg_left (by linarith [hAD]) hB.le
   have hgeometry : 1 ≤ (1 - A) ^ 2 + (1 - D) ^ 2 + 2 * (A * D) := by
     nlinarith [sq_nonneg (A + D - 1)]
-  have hgain := mul_le_mul_of_nonneg_left hgeometry hB
+  have hgain := mul_le_mul_of_nonneg_left hgeometry hB.le
   have hr₁ := (mul_le_mul_of_nonneg_right hB₁ (sq_nonneg (1 - A))).trans h₁
   have hr₂ := (mul_le_mul_of_nonneg_right hB₂ (sq_nonneg (1 - D))).trans
     (by simpa [mul_assoc] using mul_le_mul_of_nonneg_left h₂ hI.le)
   rw [← penalized_eq_energy, show penalized (energy S I 0) networkInterference p x =
       energy S I 0 x + p * networkInterference x from rfl, hprod]
   simp only [energy, objective, zero_mul, mul_zero, add_zero]
-  change baseline S I ≤ rowRisk S a (x.1 * x.2.1) x.2.2.1 +
-    I * rowRisk S d (x.1 * x.2.1) x.2.2.2 + p * (2 * a * d)
-  nlinarith only [hgain, hr₁, hr₂, hcross, hpen]
+  constructor
+  · nlinarith only [hgain, hr₁, hr₂, hcross, hpen]
+  · intro hm
+    have hw₁ : x.1 ≠ 0 := fun hz => hm (Or.inl hz)
+    have hw₂ : x.2.1 ≠ 0 := fun hz => hm (Or.inr hz)
+    by_cases ha' : a < 1
+    · have hx' := rowRisk_gt_clipped_variance hS hS' ha ha'
+        (mul_ne_zero hw₁ hw₂) x.2.2.1
+      have hfirst : baseline S I * (1 - A) ^ 2 <
+          rowRisk S a (x.1 * x.2.1) x.2.2.1 :=
+        (mul_le_mul_of_nonneg_right hB₁ (sq_nonneg (1 - A))).trans_lt
+          (by simpa [A, min_eq_left ha'.le] using hx')
+      nlinarith only [hgain, hfirst, hr₂, hcross, hpen]
+    · have hA : A = 1 := min_eq_right (le_of_not_gt ha')
+      have hD' : 0 < D := lt_min (sq_pos_of_ne_zero hw₂) zero_lt_one
+      have hg : 1 < (1 - A) ^ 2 + (1 - D) ^ 2 + 2 * (A * D) := by
+        rw [hA]
+        nlinarith only [sq_pos_of_pos hD']
+      have hsg := mul_lt_mul_of_pos_left hg hB
+      nlinarith only [hsg, hr₁, hr₂, hcross, hpen]
+
+theorem baseline_le_energy_of_baseline_le_penalty {S I p : ℝ}
+    (hS : 0 < S) (hS' : S < 1) (hI : 0 < I)
+    (hp : baseline S I ≤ p) (x : Network) :
+    baseline S I ≤ energy S I p x :=
+  (energy_comparison_of_baseline_le_penalty hS hS' hI hp x).1
+
+theorem baseline_lt_energy_of_mixed_at_ceiling {S I p : ℝ}
+    (hS : 0 < S) (hS' : S < 1) (hI : 0 < I)
+    (hp : baseline S I ≤ p) (x : Network) (hx : ¬Pure x) :
+    baseline S I < energy S I p x :=
+  (energy_comparison_of_baseline_le_penalty hS hS' hI hp x).2 hx
+
+private theorem active_row_lower {S a c b : ℝ} (hS : 0 < S) (hS' : S < 1)
+    (ha : 0 ≤ a) (hb : -min 0 c ≤ b) :
+    variance S * (max 0 (1-a))^2 + variance S * c^2 ≤ rowRisk S a c b := by
+  rw [MAIS.O51Sign.rowRisk_of_nonnegative_preactivation hS.le hS'.le ha hb]
+  have hv := variance_nonnegative hS hS'
+  have hcl : (max 0 (1-a))^2 ≤ (a-1)^2 := by
+    rcases le_total 1 a with h | h
+    · rw [max_eq_left (sub_nonpos.mpr h)]
+      nlinarith only [sq_nonneg (a-1)]
+    · rw [max_eq_right (sub_nonneg.mpr h)]
+      ring_nf
+      rfl
+  have hmul := mul_le_mul_of_nonneg_left hcl hv
+  nlinarith only [hmul, sq_nonneg (b + (a - 1 + c) * ((1-S)/2))]
+
+/-- When one row stays affine on the feature square, its cross variance
+already supplies half the penalty needed in the global ceiling estimate. -/
+private theorem energy_ge_baseline_of_active_row {S I : ℝ} (hS : 0 < S)
+    (hS' : S < 1) (hI : 0 < I) (x : Network)
+    (hx : -min 0 (x.1*x.2.1) ≤ x.2.2.1 ∨ -min 0 (x.1*x.2.1) ≤ x.2.2.2) :
+    baseline S I ≤ energy S I (baseline S I / 2) x := by
+  let a := x.1^2
+  let d := x.2.1^2
+  let c := x.1*x.2.1
+  let A := min a 1
+  let D := min d 1
+  let B := baseline S I
+  let v := variance S
+  have ha : 0 ≤ a := sq_nonneg _
+  have hd : 0 ≤ d := sq_nonneg _
+  have hAD : A*D ≤ a*d := mul_le_mul (min_le_left _ _) (min_le_left _ _) (le_min hd zero_le_one) ha
+  have hc : c^2 = a*d := by unfold c a d; ring
+  have hv : 0 ≤ v := variance_nonnegative hS hS'
+  have hB : 0 ≤ B := mul_nonneg (le_min zero_le_one hI.le) hv
+  have hBV : B ≤ v := by
+    simpa only [B, baseline, one_mul] using mul_le_mul_of_nonneg_right (min_le_left (1 : ℝ) I) hv
+  have hBI : B ≤ I*v := mul_le_mul_of_nonneg_right (min_le_right _ _) hv
+  have h1 := rowRisk_ge_clipped_variance hS.le hS'.le ha c x.2.2.1
+  have h2 := mul_le_mul_of_nonneg_left
+    (rowRisk_ge_clipped_variance hS.le hS'.le hd c x.2.2.2) hI.le
+  rw [clipped_complement] at h1 h2
+  have h1' := mul_le_mul_of_nonneg_right hBV (sq_nonneg (1-A))
+  have h2' := mul_le_mul_of_nonneg_right hBI (sq_nonneg (1-D))
+  have hgeometry : 1 ≤ (1-A)^2 + (1-D)^2 + 2*c^2 := by
+    rw [hc]
+    nlinarith only [hAD, sq_nonneg (A+D-1)]
+  have hgain := mul_le_mul_of_nonneg_left hgeometry hB
+  rw [← penalized_eq_energy]
+  change B ≤ energy S I 0 x + (B/2) * networkInterference x
+  simp only [energy, objective, networkInterference, zero_mul, mul_zero, add_zero]
+  change B ≤ rowRisk S a c x.2.2.1 + I*rowRisk S d c x.2.2.2 + (B/2)*(2*c^2)
+  rcases hx with hx | hx
+  · have hactive := active_row_lower hS hS' ha hx
+    rw [clipped_complement] at hactive
+    have hm := mul_le_mul_of_nonneg_right hBV (sq_nonneg c)
+    nlinarith only [hgain, hactive, h2, h1', h2', hm]
+  · have hactive := mul_le_mul_of_nonneg_left (active_row_lower hS hS' hd hx) hI.le
+    rw [clipped_complement] at hactive
+    have hm := mul_le_mul_of_nonneg_right hBI (sq_nonneg c)
+    nlinarith only [hgain, hactive, h1, h1', h2', hm]
+
+private theorem pure_tie_active_row {S I p : ℝ} (hS : 0 < S)
+    (hS' : S < 1) (hI : 0 < I) (x : Network) (hx : Pure x)
+    (he : energy S I p x = baseline S I) :
+    -min 0 (x.1*x.2.1) < x.2.2.1 ∨ -min 0 (x.1*x.2.1) < x.2.2.2 := by
+  rcases x with ⟨w₁,w₂,b₁,b₂⟩
+  change w₁ = 0 ∨ w₂ = 0 at hx
+  have hv := variance_nonnegative hS hS'
+  have hBV : baseline S I ≤ variance S := by
+    simpa only [baseline, one_mul] using mul_le_mul_of_nonneg_right (min_le_left (1 : ℝ) I) hv
+  have hBI : baseline S I ≤ I*variance S := mul_le_mul_of_nonneg_right (min_le_right _ _) hv
+  have hmean : 0 < (1-S)/2 := by linarith
+  rcases hx with rfl | rfl
+  · simp only [energy, objective, zero_pow (by decide : 2 ≠ 0), zero_mul, mul_zero, add_zero,
+      dropped_row_risk hS.le hS'.le] at he
+    have hrow : 0 ≤ rowRisk S (w₂^2) 0 b₂ :=
+      MeasureTheory.integral_nonneg (fun _ => sq_nonneg _)
+    have hnonneg := mul_nonneg hI.le hrow
+    have hb : 0 < b₁ := by
+      by_contra! hn
+      rw [relu, max_eq_left hn] at he
+      nlinarith only [he, hnonneg, hBV, sq_pos_of_pos hmean]
+    exact Or.inl (by simpa using hb)
+  · simp only [energy, objective, zero_pow (by decide : 2 ≠ 0), mul_zero, add_zero,
+      dropped_row_risk hS.le hS'.le] at he
+    have hnonneg : 0 ≤ rowRisk S (w₁^2) 0 b₁ :=
+      MeasureTheory.integral_nonneg (fun _ => sq_nonneg _)
+    have hb : 0 < b₂ := by
+      by_contra! hn
+      rw [relu, max_eq_left hn] at he
+      nlinarith only [he, hnonneg, hBI, mul_pos hI (sq_pos_of_pos hmean)]
+    exact Or.inr (by simpa using hb)
 
 private theorem baseline_upperBounds_beatingPenalties {S I : ℝ}
     (hS : 0 < S) (hS' : S < 1) (hI : 0 < I) :
@@ -133,6 +261,55 @@ theorem baseline_le_energy_of_threshold_le {S I p : ℝ} (hS : 0 < S) (hS' : S <
     baseline S I ≤ energy S I p x := by
   by_contra! hx
   exact hlimit.not_gt ((beats_baseline_iff hS hS' hI hp).1 ⟨x, hx⟩)
+
+set_option maxHeartbeats 900000 in
+/-- The global cutoff is strictly below the variance ceiling. A pure limit
+at the ceiling would stay in an affine-row neighborhood where half the
+ceiling already blocks strict improvement. -/
+theorem threshold_lt_baseline {S I : ℝ} (hS : 0 < S) (hS' : S < 1)
+    (hI : 0 < I) : threshold S I < baseline S I := by
+  refine lt_of_le_of_ne (threshold_le_baseline hS hS' hI) ?_
+  intro he
+  let B := baseline S I
+  have hB : 0 < B := by
+    unfold B baseline variance
+    exact mul_pos (lt_min zero_lt_one hI)
+      (div_pos (mul_pos (sub_pos.mpr hS') (by linarith)) (by norm_num))
+  obtain ⟨ε, hε, Q, hQ, hBox⟩ := uniform_near_pure_box hS.le hS' hI
+  have hnear (p : ℝ) (hp : p ∈ Ioo (B/2) B) :
+      ∃ x ∈ Q, penalized (energy S I 0) networkInterference p x < B := by
+    have hpos : 0 < p := (half_pos hB).trans hp.1
+    have hp' : p < threshold S I := he.symm ▸ hp.2
+    obtain ⟨x, hx⟩ := (beats_baseline_iff hS hS' hI hpos).2 hp'
+    have hmem : x ∈ Q := hBox p hpos.le (show energy S I p x ≤ B+ε by linarith)
+    exact ⟨x, hmem, by rwa [penalized_eq_energy]⟩
+  have hbase (x : Network) :
+      B ≤ penalized (energy S I 0) networkInterference B x := by
+    rw [penalized_eq_energy]
+    exact baseline_le_energy_of_baseline_le_penalty hS hS' hI le_rfl x
+  have hlocal (x : Network) (hx : Pure x)
+      (htie : penalized (energy S I 0) networkInterference B x = B) :
+      ∀ᶠ y in 𝓝 x, B ≤ penalized (energy S I 0) networkInterference (B/2) y := by
+    rw [penalized_eq_energy] at htie
+    let g : Network → ℝ := fun y => -min 0 (y.1*y.2.1)
+    have hC : Continuous g := continuous_const.min
+      (show Continuous (fun y : Network => y.1*y.2.1) by fun_prop) |>.neg
+    have h₁ : IsOpen {y : Network | g y < y.2.2.1} :=
+      isOpen_lt hC (by fun_prop)
+    have h₂ : IsOpen {y : Network | g y < y.2.2.2} :=
+      isOpen_lt hC (by fun_prop)
+    rcases pure_tie_active_row hS hS' hI x hx htie with ha | ha
+    · filter_upwards [h₁.mem_nhds ha] with y hy
+      rw [penalized_eq_energy]
+      exact energy_ge_baseline_of_active_row hS hS' hI y (Or.inl hy.le)
+    · filter_upwards [h₂.mem_nhds ha] with y hy
+      rw [penalized_eq_energy]
+      exact energy_ge_baseline_of_active_row hS hS' hI y (Or.inr hy.le)
+  obtain ⟨x, _, hx, htie⟩ := exists_mixed_threshold_tie_of_locally_ge hQ.isSeqCompact
+    (continuous_energy_fixed hS.le hS'.le I 0) continuous_networkInterference
+    interference_nonneg (half_lt_self hB) hbase hnear hlocal
+  rw [penalized_eq_energy] at htie
+  exact (baseline_lt_energy_of_mixed_at_ceiling hS hS' hI le_rfl x hx).ne htie.symm
 
 /-- Every global optimizer below the positive cutoff is mixed. -/
 theorem global_mixed_below_threshold {S I p : ℝ} (hS : 0 < S) (hS' : S < 1)
@@ -348,6 +525,8 @@ end
 
 #print axioms MAIS.O51Threshold.phase_value_attained
 #print axioms MAIS.O51Threshold.threshold_le_baseline
+#print axioms MAIS.O51Threshold.baseline_lt_energy_of_mixed_at_ceiling
+#print axioms MAIS.O51Threshold.threshold_lt_baseline
 #print axioms MAIS.O51Threshold.global_mixed_below_threshold
 #print axioms MAIS.O51Threshold.global_pure_above_threshold
 #print axioms MAIS.O51Threshold.threshold_left_secants

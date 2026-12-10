@@ -321,19 +321,33 @@ private theorem affine_joint_square {S : ℝ} (hS : 0 ≤ S) (hS' : S ≤ 1)
   simp only [hmass, one_smul]
   ring
 
-/-- A row with nonnegative coefficients and bias has exactly its affine risk. -/
-theorem rowRisk_nonnegative_affine {S a c b : ℝ} (hS : 0 ≤ S) (hS' : S ≤ 1)
-    (ha : 0 ≤ a) (hc : 0 ≤ c) (hb : 0 ≤ b) :
+/-- A row whose preactivation stays nonnegative on the feature square has
+exactly its affine risk. -/
+theorem rowRisk_of_nonnegative_preactivation {S a c b : ℝ} (hS : 0 ≤ S) (hS' : S ≤ 1)
+    (ha : 0 ≤ a) (hb : -min 0 c ≤ b) :
     rowRisk S a c b =
       variance S * ((a-1)^2 + c^2) + (b + (a-1+c) * featureMean S)^2 := by
   rw [← affine_joint_square hS hS' (a-1) c b]
   change (∫ p : ℝ × ℝ, (relu (a*p.1+c*p.2+b)-p.1)^2 ∂featureLaw S) = _
   apply integral_congr_ae
   filter_upwards [law_support S] with p hp
+  have hcy : min 0 c ≤ c * p.2 := by
+    by_cases hc : 0 ≤ c
+    · rw [min_eq_left hc]
+      exact mul_nonneg hc hp.2.1
+    · rw [min_eq_right (le_of_not_ge hc)]
+      simpa only [mul_one] using mul_le_mul_of_nonpos_left hp.2.2 (le_of_not_ge hc)
   have hh : 0 ≤ a*p.1+c*p.2+b := by
-    exact add_nonneg (add_nonneg (mul_nonneg ha hp.1.1) (mul_nonneg hc hp.2.1)) hb
+    linarith only [mul_nonneg ha hp.1.1, hcy, hb]
   rw [relu, max_eq_right hh]
   ring
+
+/-- A row with nonnegative coefficients and bias has exactly its affine risk. -/
+theorem rowRisk_nonnegative_affine {S a c b : ℝ} (hS : 0 ≤ S) (hS' : S ≤ 1)
+    (ha : 0 ≤ a) (hc : 0 ≤ c) (hb : 0 ≤ b) :
+    rowRisk S a c b =
+      variance S * ((a-1)^2 + c^2) + (b + (a-1+c) * featureMean S)^2 := by
+  exact rowRisk_of_nonnegative_preactivation hS hS' ha (by simpa [min_eq_left hc] using hb)
 
 
 open MAIS.O51Moments

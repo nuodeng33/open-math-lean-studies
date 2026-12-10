@@ -689,19 +689,18 @@ theorem exists_threshold_tie_of_compact_sublevel
   have hextra := le_of_tendsto' he (fun n => (hbeats (u n)).le)
   exact ⟨x, hxQ, le_antisymm hextra (hpureAtLimit x), u, hu, hconv⟩
 
-/-- The paper excludes pure limits by taking one smaller penalty with a strict
-local minimum. Nonnegative interference transports its fixed neighborhood to
-the sequence of larger penalties. -/
-theorem exists_mixed_threshold_tie_of_local_exclusion
+/-- A fixed neighborhood with no strict improvement at a smaller penalty
+excludes a pure limit. Nonnegative interference transports the neighborhood's
+bound to the sequence of larger penalties. -/
+theorem exists_mixed_threshold_tie_of_locally_ge
     {loss interference : X → ℝ} {lower limit B : ℝ} {Q : Set X}
     {pure : X → Prop}
     (hQ : IsSeqCompact Q) (hL : Continuous loss) (hR : Continuous interference)
     (hnonneg : ∀ x, 0 ≤ interference x) (hlower : lower < limit)
     (hpureAtLimit : ∀ x, B ≤ penalized loss interference limit x)
-    (hpureBound : ∀ p x, pure x → B ≤ penalized loss interference p x)
     (hnear : ∀ p ∈ Ioo lower limit, ∃ x ∈ Q, penalized loss interference p x < B)
     (hlocal : ∀ x, pure x → penalized loss interference limit x = B →
-      ∀ᶠ y in 𝓝 x, y ≠ x → B < penalized loss interference lower y) :
+      ∀ᶠ y in 𝓝 x, B ≤ penalized loss interference lower y) :
     ∃ x ∈ Q, ¬ pure x ∧ penalized loss interference limit x = B := by
   let p : ℕ → ℝ := fun n => limit - (limit - lower) * (1 / 2 : ℝ) ^ (n + 1)
   have hp : ∀ n, p n ∈ Ioo lower limit := by
@@ -727,18 +726,33 @@ theorem exists_mixed_threshold_tie_of_local_exclusion
   refine ⟨x, hxQ, ?_, hxtie⟩
   intro hxpure
   obtain ⟨n, hn⟩ := (hconv.eventually (hlocal x hxpure hxtie)).exists
-  have hneq : θ (u n) ≠ x := by
-    intro heq
-    have hb := hpureBound (p (u n)) x hxpure
-    exact hb.not_gt (heq ▸ hθbeats (u n))
-  have hlt : B < penalized loss interference lower (θ (u n)) := hn hneq
   have hpen : lower ≤ p (u n) := (hp (u n)).1.le
   have hle : penalized loss interference lower (θ (u n)) ≤
       penalized loss interference (p (u n)) (θ (u n)) := by
     unfold penalized
     gcongr
     exact hnonneg _
-  exact (hθbeats (u n)).not_ge (hlt.le.trans hle)
+  exact (hθbeats (u n)).not_ge (hn.trans hle)
+
+/-- A strict local minimum at a smaller penalty also excludes a pure limit. -/
+theorem exists_mixed_threshold_tie_of_local_exclusion
+    {loss interference : X → ℝ} {lower limit B : ℝ} {Q : Set X}
+    {pure : X → Prop}
+    (hQ : IsSeqCompact Q) (hL : Continuous loss) (hR : Continuous interference)
+    (hnonneg : ∀ x, 0 ≤ interference x) (hlower : lower < limit)
+    (hpureAtLimit : ∀ x, B ≤ penalized loss interference limit x)
+    (hpureBound : ∀ p x, pure x → B ≤ penalized loss interference p x)
+    (hnear : ∀ p ∈ Ioo lower limit, ∃ x ∈ Q, penalized loss interference p x < B)
+    (hlocal : ∀ x, pure x → penalized loss interference limit x = B →
+      ∀ᶠ y in 𝓝 x, y ≠ x → B < penalized loss interference lower y) :
+    ∃ x ∈ Q, ¬ pure x ∧ penalized loss interference limit x = B := by
+  apply exists_mixed_threshold_tie_of_locally_ge hQ hL hR hnonneg hlower hpureAtLimit hnear
+  intro x hx htie
+  filter_upwards [hlocal x hx htie] with y hy
+  by_cases hxy : y = x
+  · subst y
+    exact hpureBound lower x hx
+  · exact (hy hxy).le
 
 /-- If a positive threshold exceeds the pure local endpoint, a mixed tie is
 forced. Only a compact interval of positive penalties needs uniform sublevels. -/
