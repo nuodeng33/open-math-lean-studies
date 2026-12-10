@@ -1,0 +1,30 @@
+Verified 2026-12-10 16:56:44 +08:00
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+mathlib git revision f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+MAISCoherence.lean SHA-256 9367A92B7E5A649E5F9A5386F99D51362547462727C9DE531D5219F0798487E9
+
+Working directory NeuralNetworkResearch/Formal
+Command: lake --old --packages=.lake/coherence-packages.json build
+The local Lake override mapped the nine dependencies to cached directories.
+All nine Git revisions were checked against the unchanged lake-manifest.json.
+
+ℹ [3116/3121] Replayed MAISClipping
+ℹ [3118/3121] Replayed MAISDecay
+ℹ [3120/3121] Built MAISCoherence (32s)
+info: MAISCoherence.lean:436:0: 'MAIS.Coherence.frame_energy_sos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAISCoherence.lean:437:0: 'MAIS.Coherence.unit_directions_ordered_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAISCoherence.lean:438:0: 'MAIS.Coherence.regularized_frame_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAISCoherence.lean:439:0: 'MAIS.Coherence.pair_cost_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAISCoherence.lean:440:0: 'MAIS.Coherence.pair_cost_relu_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAISCoherence.lean:441:0: 'MAIS.Coherence.antipodal_pair_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAISCoherence.lean:442:0: 'MAIS.Coherence.equilateral_trial_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAISCoherence.lean:443:0: 'MAIS.Coherence.equilateral_trial_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAISCoherence.lean:444:0: 'MAIS.Coherence.clip_normSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAISCoherence.lean:445:0: 'MAIS.Coherence.regularized_sublevel_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAISCoherence.lean:446:0: 'MAIS.Coherence.pair_cost_of_capped_directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAISCoherence.lean:447:0: 'MAIS.Coherence.unregularized_numeric_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAISCoherence.lean:448:0: 'MAIS.Coherence.unregularized_sublevel_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3121 jobs).
+
+Lake exit code 0
+Emitted MAISCoherence.olean (4339480 bytes)
