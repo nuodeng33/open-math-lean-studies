@@ -33,3 +33,8 @@ existing build of the same pinned mathlib revision. The replay emits an
 `.olean` and prints the dependencies of the headline results.
 
 The [A5 formalization](DECAY.md) is a separate module in the same Lake project.
+
+The [O44(1) quantitative formalization](COHERENCE.md) verifies the planar
+frame estimates and pair integral in a third module.
+
+[O48 part (2)](ALIGNMENT.md) has an end-to-end Lean theorem for the literal non-strict local minima at width one. The stronger full-rank classical examples use a different network.

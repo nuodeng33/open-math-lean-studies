@@ -1,0 +1,15 @@
+Verified 2026-12-10 16:57:00 +08:00
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+mathlib git revision f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+MAISAlignment.lean SHA-256 654A358B70977ABA276AACDA493BC249686A46A8E659246D0D5F36D503522BF7
+MAISClipping.lean SHA-256 9A62086C5A78B646DF33E5048BF63A3F006C04D69952FE49A56E687B49947E40
+
+Working directory NeuralNetworkResearch/Formal
+LEAN_PATH points to the local build directory, the pinned mathlib cache, and its Lake dependencies
+Command: lean -o .lake/build/lib/lean/MAISAlignment.olean MAISAlignment.lean
+
+'MAIS.Alignment.constant_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Alignment.o48_part2_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAIS.Alignment.o48_part2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit code 0
+Emitted MAISAlignment.olean (537072 bytes)

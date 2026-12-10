@@ -1,12 +1,18 @@
 name = "MAISFormal"
 version = "0.1.0"
-defaultTargets = ["MAISClipping", "MAISDecay"]
+defaultTargets = ["MAISClipping", "MAISDecay", "MAISCoherence", "MAISAlignment"]
 
 [[lean_lib]]
 name = "MAISClipping"
 
 [[lean_lib]]
 name = "MAISDecay"
+
+[[lean_lib]]
+name = "MAISCoherence"
+
+[[lean_lib]]
+name = "MAISAlignment"
 
 [[require]]
 name = "mathlib"
