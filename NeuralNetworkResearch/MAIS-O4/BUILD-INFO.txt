@@ -1,0 +1,20 @@
+MAIS-O4 local author review
+Baseline: a66fc58f0a774f5cc12f9c29e8ca29f12d62b683
+Environment:
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lake version 5.0.0-src+797c613 (Lean version 4.24.0)
+v24.22.3
+3.12.14 SymPy 1.14.0
+Tectonic 0.17.0+20260731
+
+Kernel checks with --trust=0:
+MAISO4Continuation-trust0.log: exit 0, 1 named audit reports
+MAISO4DenseTransfer-trust0.log: exit 0, 1 named audit reports
+MAISO4FirstCap-trust0.log: exit 0, 14 named audit reports
+MAISO4RowEfficiency-trust0.log: exit 0, 28 named audit reports
+MAISO4SimplexEncoder-trust0.log: exit 0, 1 named audit reports
+MAISSparseUniform-trust0.log: exit 0, 0 named audit reports
+Total named reports: 45
+Allowed dependencies: propext, Classical.choice, Quot.sound.
+
+PDF rebuilt and all pages visually checked. No submission in this review.

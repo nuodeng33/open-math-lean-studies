@@ -1,0 +1,255 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.06in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\Relu}{ReLU}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\hypersetup{pdftitle={Coherence caps for tied ReLU reconstruction},pdfauthor={Minrui Xu}}
+\title{\bfseries Coherence caps for tied ReLU reconstruction}
+\author{Minrui Xu\\{\small\href{https://orcid.org/0009-0004-9123-7093}{ORCID 0009-0004-9123-7093}}}
+\date{Research draft for author review, 11 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the minimum tied ReLU reconstruction loss at a given coherence
+cap. We give the exact baseline below the first packing cap and a strict
+drop at the cap. In one-excess dimension the unconstrained minimizer has a
+single dependent block and exact orthogonal singletons. A finite
+stationary-value and feasibility rule specifies the smallest cap attaining
+the unrestricted minimum at algebraic sparsities. At fixed sufficiently
+high sparsity the three-feature frontier has a nonzero
+\((1-c)^{3/2}\) term at \(c=1\), which rules out the analytic extension
+required by MAIS-O4(2). Explicit phase evaluations are given in
+specified regimes in the accompanying proofs.
+\end{abstract}
+
+\section{The capped problem}
+
+Let \(W\) have \(m\) columns in \(\R^n\), with \(m>n\ge2\), and let
+\(X_i\) be independent with law \(S\delta_0+q\,\mathrm{Unif}[0,1]\),
+where \(q=1-S\), \(0<S<1\).
+Write \(G=W^\top W\), \(Y=\Relu(GX+b)\), and
+\(v=q/3-q^2/4\). The loss is \(L=\E\|Y-X\|^2\).
+The cap \(\mu(W)\le c\) bounds the absolute inner products of normalized
+nonzero columns by \(c\). Zero columns impose no pairwise constraint.
+The value \(P(c)\) is the infimum of \(L\) over this cap, and \(c^*\)
+is the smallest cap attaining the value \(P(1)\). This is the original
+tied model of MAIS-O4 \cite{problem,agenda,elhage}. The compact
+attainment argument in the supplement uses
+\(G_{ij}^2\le c^2G_{ii}G_{jj}\), so limits with vanishing columns
+remain feasible \cite{attainment,issue63}.
+
+\begin{theorem}[First packing cap]
+For \(0\le c<1/n\), \(P(c)=(m-n)v\).
+At \(c=1/n\), \(P(c)<(m-n)v\).
+In particular \(c^*\ge 1/n\).
+\end{theorem}
+
+\begin{proof}
+The Welch bound \cite{welch} prohibits \(n+1\) nonzero columns below
+\(1/n\). A zero column gives a constant prediction in its own row, so
+the row costs at least \(v\). Orthogonal unit columns with zero bias
+reconstruct \(n\) features exactly, and a mean prediction attains
+\(v\) in each other row. For the strict bound at the cap take the
+rank-\(n\) simplex projector \(I-\mathbf1\mathbf1^\top/(n+1)\) on
+\(n+1\) coordinates and center its affine residual with the bias.
+It has coherence \(1/n\) and affine loss \(v\) on the block.
+Clipping strictly improves this loss because there is positive
+probability that one input is zero and the others have sum above their
+mean. Fill the remaining rows with mean predictions.
+\end{proof}
+
+For three planar columns the first packing cap is \(1/2\). The proof
+companion gives an explicit global equilateral plateau on
+\(0.6025\le q\le0.967\), and separate dense and high-sparsity regimes
+\cite{index}. For five planar columns there are successive packing caps
+at \(1/2\), \(1/\sqrt 2\), and \(\cos(\pi/5)\).
+The prior candidate pentagon work in Issue \#33 addresses sufficiently
+small activation \cite{issue33}. The cited planar proof companion gives
+a stationary-value rule for both planar frontiers at algebraic inputs.
+The full phase boundaries still require evaluation.
+
+\section{Rank and the dependent block}
+
+\begin{proposition}
+Every global optimum at any cap has rank \(n\).
+A column is outside the span of the other columns exactly when its row
+reconstructs its feature without error. Such a column has unit norm,
+zero bias and is orthogonal to the other columns.
+\end{proposition}
+
+\begin{proof}
+Upon deleting a set of columns, condition each retained row on the
+deleted inputs. For each row choose a conditional input slice whose
+risk is at most its original mean risk, and include the fixed
+interference in that row's bias. The retained Gram block stays the same.
+In particular \(L_i\le v\) at an optimum, since one can delete column
+\(i\) and predict the mean in its row.
+If an independent direction is available after deleting an imperfect row,
+restore that feature exactly with a fresh orthogonal unit column. This
+strictly improves the fit and preserves the cap. An exact row, by
+continuity and the full-support uniform component, is exact throughout
+the cube. On its interior the preactivation agrees with \(X_i\), giving
+\(G_{ii}=1\), \(G_{ij}=0\) for \(j\ne i\), and \(b_i=0\).
+All rows cannot be exact since \(m>n\). A rank deficit therefore allows
+the strict improvement, proving full rank. The same replacement applies
+to any column outside the span of the others.
+\end{proof}
+
+At an unrestricted optimum put \(Z=GX+b\) and define
+\[
+ R_{ij}=\E[(Z_i-X_i)\mathbf1_{\{Z_i>0\}}X_j],
+ \qquad L_{\rm act}=\sum_i\E[(Z_i-X_i)^2\mathbf1_{\{Z_i>0\}}].
+\]
+Differentiation in the bias gives
+\(\E[(Z_i-X_i)\mathbf1_{\{Z_i>0\}}]=0\), and differentiation in \(W\)
+gives \(W(R+R^\top)=0\). For positive own slopes the own-uniform
+component has zero tie mass. The own-zero component uses a squared
+hinge, which is differentiable at zero. A zero column at an optimum has
+positive bias \(q/2\) and is locally active. Contracting stationarity
+with \(G\) gives \(\operatorname{tr}R=-L_{\rm act}\).
+The trace is strictly negative, since an optimum has no dead row, and
+zero active residual would imply that all affine rows are exact on open
+subsets of the cube and hence have the exact coefficients.
+
+For \(m=n+1\), write \(z\) for a unit null vector of \(W\). The symmetric
+matrix \(R+R^\top\) has image in \(\R z\), so its trace fixes it to
+\(-2L_{\rm act}zz^\top\). When \(G_{ij}=0\), independence and bias
+stationarity give \(R_{ij}=R_{ji}=0\). Thus pairs of distinct indices in
+\(\operatorname{supp}z\) have nonzero inner product. The complement
+consists of exact orthogonal singletons by the preceding proposition.
+The support forms a minimal linear dependence, since every nonzero
+dependence vector is proportional to \(z\). The nonzero-correlation
+conclusion here uses unconstrained stationarity.
+
+\section{A dense-side comparison}
+
+For \(m=4,n=3,S=0\), the centered simplex trial with
+\(G=I-\mathbf1\mathbf1^\top/4\) and \(b_i=1/2\) has loss
+\(1073/12960\). Integrating the clipping correction in the own
+coordinate gives \((a+1)(-Z_0)_+^3/(3a^2)\) for \(a=3/4\)
+and intercept \(Z_0=1/2-\sum_{j\ne i}X_j/4\).
+The reflected three-uniform integral gives
+\(\E(-Z_0)_+^3=1/7680\).
+The pointwise clipped loss is at most one since the unclipped residual
+in each row is the sample mean minus \(1/2\) and \(X_i\ge0\).
+
+The independent dense row-efficiency lower bound for the unrestricted
+three-feature problem is \(B_4=1/12-272/10^6\) \cite{dense}.
+The all-active component gives a lower bound \((1-S)^3 B_4\) for
+the sparse three-feature loss. The trial has loss at most
+\(1073/12960+4S\), using the probability of at least one inactive
+coordinate. Consequently the trial wins by at least
+\[
+ B_4-\frac{1073}{12960}-(4+3B_4)S
+ \ \ge\ \frac{103253}{40500000000}>0
+ \qquad (0\le S\le 1/16000).
+\]
+Padding the trial with exact orthogonal singletons excludes
+unrestricted circuits of at most three features for \(n\ge3,m=n+1\)
+in this regime. The comparison leaves the geometry and coherence of
+the minimizing four-feature block undetermined.
+
+\section{Selecting the critical cap}
+
+Full rank allows a finite chart cover. Relabel the \(r\) nonzero columns,
+choose \(n\) independent columns, and write the active Gram as
+\(\sigma Q^\top A Q\), where \(Q=[I_n\ B]\), \(A\) is positive definite
+with \(A_{11}=1\), and \(\sigma>0\).
+Write the active biases as \(\sigma\beta_i\).
+For \(H=Q^\top A Q\), let \(F_i=(H_iX+\beta_i)_+\),
+\(T=\sum_i\E F_i^2\), and \(M=\sum_i\E[X_iF_i]\).
+The scale-minimized loss is \((m-r)v+rq/3-M^2/T\) at
+\(\sigma=M/T\) when \(M,T>0\). These inequalities hold at every
+competitive optimum in the active chart by the row loss bound and
+positive-scale stationarity.
+
+For each support and coefficient sign pattern, integrate over the
+active uniform coordinates by repeated antiderivatives of the
+truncated square. Each vertex level contributes a constant multiple
+of \((\beta_i+\sum_{j\in K}H_{ij})_+^{\,|J|+2}\) divided by the
+product of the nonzero coefficients in the integrated coordinates
+\(J\), with the usual alternating signs and factorial.
+Differentiate the square moment in the positive own coefficient
+before tying it to obtain twice the mixed moment. This yields finitely
+many rational loss pieces \(N/D\) with nonzero-denominator,
+positive-definiteness, and vertex guards. At a tie the needed
+derivatives agree. For a zero nuisance coefficient the omitted
+derivative equals the corresponding bias derivative times the mean,
+which vanishes at an optimum. Thus each actual optimum occurs
+among the guarded stationary systems \cite{critical}.
+
+At a fixed algebraic \(S\), use the equations
+\(N-zD=0\), \(\partial_i N-z\partial_iD=0\), \(wD-1=0\).
+On each irreducible component in characteristic zero the differentials
+give \(D\,dz=0\), so \(z\) is constant on the component over the
+algebraic closure of the coefficient field. There are finitely many
+components, including when stationary tuples form a continuum.
+Univariate elimination and real feasibility with the original guards
+give the least feasible loss. At that loss, project the union of
+stationary systems with
+\(H_{ij}^2\le hH_{ii}H_{jj}\), \(0\le h\le1\), onto \(h\).
+Attainment and the cap inequalities make the resulting set
+\([c^{*2},1]\). This describes a terminating exact computation at
+algebraic input. The general elimination and phase enumeration have
+not been run.
+
+\section{The analytic-extension obstruction}
+
+For the three-feature planar frontier at fixed sufficiently small
+\(q>0\), the unconstrained optimum is the balanced antipodal pair
+with an exact orthogonal singleton. The endpoint proof
+\cite{endpoint} puts \(\delta=\arccos c\) and localizes every
+near-endpoint minimizer to bounded scaled perturbations as
+\(\delta\downarrow0\). The two allowed opening halfspaces satisfy
+\(|z_1+z_2|\ge1\) in the scaled variables. The unique quadratic
+minimizer takes the negative opening, and the cubic corrections
+from the pair variance, the third centered moment, and the singleton
+clipping contribute \(1/8,-1/48,-1/24\) after division by \(q^2\)
+and then passage to \(q\downarrow0\).
+The argument uses a uniform expansion on bounded scaled sets and
+convergence to the unique quadratic minimizer at each fixed \(q\).
+It gives
+\[
+ P(c)=P(1)+k_q(1-c)+d_q(1-c)^{3/2}+o((1-c)^{3/2}),
+ \quad
+ k_q/q\to1/3,\quad d_q/q^2\to\sqrt2/8 .
+\]
+The nonzero \(3/2\)-power term prevents analytic extension across
+\(1\), so no finite partition as in O4(2) can exist for these
+parameters. The order of the two limits is part of the statement.
+
+\section*{Reproducibility}
+Lean checks the first-cap baseline and strict improvement, the simplex
+encoder, specified row-efficiency and corank-one stress identities,
+and the all-active transfer from the two stated dense loss inputs.
+Exact scripts check selected stationary gradients, rational margins,
+and planar chart cases. The dense global premise, general stationary
+selector, and fixed-sparsity endpoint expansion use classical proofs.
+
+\section*{AI assistance}
+OpenAI models assisted with exploratory derivations, drafting, checking arguments, and writing the Lean code. The accompanying reproduction notes specify the formal coverage and the exact-arithmetic checks.
+
+\begin{thebibliography}{9}
+\bibitem{problem} Math for AI Safety, \href{https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/open-problems/MAIS-O4.md}{MAIS-O4}, Training for interpretability.
+\bibitem{agenda} Math for AI Safety, \href{https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/agendas/A4/MAIS-A4.tex}{MAIS-A4}, Problem 5.1.
+\bibitem{elhage} N. Elhage et al., \emph{Toy models of superposition}, 2022. \href{https://arxiv.org/abs/2209.10652}{arXiv:2209.10652}.
+\bibitem{welch} L. R. Welch, Lower bounds on the maximum cross correlation of signals, \emph{IEEE Trans. Inf. Theory} 20 (1974), 397--399.
+\bibitem{issue33} 26david26, \href{https://github.com/Math-for-AI-Safety/MAIS/issues/33}{Candidate regular-pentagon result for MAIS-O40}, 2026.
+\bibitem{issue63} M. Xu, \href{https://github.com/Math-for-AI-Safety/MAIS/issues/63}{Compactness and packing-jump progress on MAIS-O4}, 2026.
+\bibitem{index} M. Xu, \href{https://github.com/nuodeng33/open-math-lean-studies/blob/a66fc58f0a774f5cc12f9c29e8ca29f12d62b683/NeuralNetworkResearch/MAIS-O4/README.md}{Planar frontier index and verification entry points}, 2026.
+\bibitem{attainment} M. Xu, \href{https://github.com/nuodeng33/open-math-lean-studies/blob/a66fc58f0a774f5cc12f9c29e8ca29f12d62b683/NeuralNetworkResearch/MAIS-O4/ATTAINMENT-AND-PLANAR-JUMPS.md}{Attainment and planar jumps}, 2026.
+\bibitem{dense} M. Xu, \href{https://github.com/nuodeng33/open-math-lean-studies/blob/a66fc58f0a774f5cc12f9c29e8ca29f12d62b683/NeuralNetworkResearch/MAIS-O4/DENSE-SECOND-CAP.md}{Dense second cap and the uniform three-feature lower bound}, 2026.
+\bibitem{critical} M. Xu, \href{https://github.com/nuodeng33/open-math-lean-studies/blob/a66fc58f0a774f5cc12f9c29e8ca29f12d62b683/NeuralNetworkResearch/MAIS-O4/STATIONARY-CRITICAL-CAP.md}{Rank reduction and stationary-root selection}, 2026.
+\bibitem{endpoint} M. Xu, \href{https://github.com/nuodeng33/open-math-lean-studies/blob/a66fc58f0a774f5cc12f9c29e8ca29f12d62b683/NeuralNetworkResearch/MAIS-O4/FIXED-SPARSITY-NONANALYTIC-ENDPOINT.md}{A nonanalytic frontier at fixed high sparsity}, 2026.
+\end{thebibliography}
+\end{document}
