@@ -10,8 +10,7 @@ The [finite stationary-value selector](PLANAR-STATIONARY-FRONTIER.md) gives an e
 | --- | --- |
 | All sparsities at the first cap | [Exact equilateral minimum at \(c=1/2\)](RECIPROCAL-Q-SLABS.md). Below it at most two columns are stored and the loss is \((m-2)v\). |
 | Sufficiently high sparsity, all caps | [Three-feature frontier](UNIFORM-THREE-FEATURE-FRONTIER.md) and [five-feature frontier](HIGH-SPARSITY-FIVE-FEATURE-FRONTIER.md). The five-feature proof joins the saturated four-line branch to the interior branch and then reaches the pentagon cap and its plateau. |
-| \(0.69999\le q\le0.94\), all three-feature caps | [Global equilateral plateau](ROW-EFFICIENCY-FRONTIER.md) above the first packing cap. The weighted comparison also [certifies lower activation intervals](THREE-FEATURE-ANISOTROPY-COMPENSATION.md). |
-| \(0.62499\le q\le0.67624\), all three-feature caps | [Continuous equilateral plateau with moving reference](THREE-FEATURE-ANISOTROPY-COMPENSATION.md#continuous-extension-through-activation-067624) and \(c^*=1/2\). |
+| \(0.62499\le q\le0.94\), all three-feature caps | [Global equilateral plateau](ROW-EFFICIENCY-FRONTIER.md) above the first packing cap, with \(c^*=1/2\). The [moving anisotropy comparison](THREE-FEATURE-ANISOTROPY-COMPENSATION.md) covers the lower end. |
 | \(0.72\le q\le0.785\) at the four-line cap | [Exact five-feature plateau](SECOND-CAP-ROW-REDUCTION.md) across \(1/\sqrt2\). |
 | \(0\le S\le10^{-8}\) at the five-line cap | [Left continuity and four-feature reduction](DENSE-PENTAGON-FOURIER-LOCALIZATION.md), with \(P_5=P_4+v\) at the cap and on a short right interval. |
 | Dense limit, \(m\ge5\) | [Critical coherence strictly above the five-line cap](DENSE-FIVE-CRITICAL-CAP.md), with a strict loss decrease when adding a fifth column at every dense four-feature optimizer of cap \(\cos(\pi/5)\). |

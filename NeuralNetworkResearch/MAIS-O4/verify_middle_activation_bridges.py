@@ -37,6 +37,7 @@ class Bridge(NamedTuple):
     penalty: Q
     tilt: Q
     bias_proxy: tuple
+    stationary_chamber: tuple = (Q(33,100),Q(2,5))
 
     def weight(self, activation):
         return self.compensation+self.slope*(activation-self.activation[0])
@@ -46,6 +47,12 @@ class Bridge(NamedTuple):
 
 
 BRIDGES = {
+    "efficiency-upper": Bridge(
+        (Q(".67624"),Q(".69999")), False, Q(4907,1250000), Q(-3,50), Q(5,8), Q(5,4),
+        (Q(387805360857,10**12), Q(14614266259,500000000000), Q(-243674729,750000000000),
+         Q(-104463,31250000000), Q(88013,46875000000)),
+        (Q(37,100),Q(11,25)),
+    ),
     "weighted": Bridge(
         (Q(".635"),Q(".64999")), True, Q(3,400), Q(-2,15), Q(3,5), Q(11,10),
         (Q(336117115857,10**12), Q(19101500791,10**12), Q(-30099749,300000000000),
@@ -86,7 +93,7 @@ def verify_reference(bridge, H, C):
 
     # First select the unique lower-chamber stationary point and enclose it
     # in the proxy tube. This also makes A(proxy) a lower gain bound.
-    lower,upper = QQ(33,100),QQ(2,5)
+    lower,upper = map(QQ.convert,bridge.stationary_chamber)
     assert _bernstein_positive(evaluate(root,lower*y),x,y)
     assert _bernstein_positive(evaluate(-root,upper+(QQ(1,2)-upper)*y),x,y)
     assert _bernstein_positive(evaluate(-root.diff(B),lower+(upper-lower)*y),x,y)

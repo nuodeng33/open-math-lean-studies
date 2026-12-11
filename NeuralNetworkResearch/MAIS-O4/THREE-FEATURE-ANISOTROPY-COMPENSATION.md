@@ -233,3 +233,9 @@ Two further bands use the same moving-root method. On \([.635,.64999]\), use the
 python -B NeuralNetworkResearch/MAIS-O4/verify_middle_activation_bridges.py weighted --jobs 2
 python -B NeuralNetworkResearch/MAIS-O4/verify_middle_activation_bridges.py efficiency --jobs 2
 ~~~
+
+The upper band \([.67624,.69999]\) uses the same ordinary imbalance coefficient \(B(q)=11/2000-3(q-.65)/50\), \(\kappa=5/8\), and \(b=\beta_*+5y/4+t\). Its quartic proxy and checks certify the local shape and the full exterior in 24 adjacent rational slabs. This joins the middle interval to the [higher-activation plateau](ROW-EFFICIENCY-FRONTIER.md).
+
+~~~text
+python -B NeuralNetworkResearch/MAIS-O4/verify_middle_activation_bridges.py efficiency-upper --jobs 2
+~~~
