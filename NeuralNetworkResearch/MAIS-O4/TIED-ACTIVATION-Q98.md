@@ -109,3 +109,18 @@ The verified common-bias root has \(a-2/3\) in \([0.009540,0.009990]\) and \(e\)
 ~~~text
 python -B NeuralNetworkResearch/MAIS-O4/verify_tied_three_feature_anchor.py --activation 0.99
 ~~~
+
+## An explicit interval around \(q=0.99\)
+
+The same global optimum and all-cap frontier hold for \(q\in[0.989999,0.990001]\). The row bounds and the equilateral bias root now use an activation interval. The competitive deficit remains below \(1/1600\), and the normalized off-row error remains below \(0.34\).
+
+In the exterior cover, fix the projected center Gram and centered biases while varying the activation. Write \(J_n=q^2U_n+q(1-q)O_n+(1-q)^2 A_n\) for the clipped moment at threshold \(B(q)\), where the three terms correspond to zero, one or two partner atoms. The centered bias parametrization makes \(B(q)\) affine. Differentiating the three weights and the common threshold gives
+\[
+\partial_qJ_n=2qU_n+(1-2q)O_n-2(1-q)A_n+nB'(q)J_{n-1}.
+\]
+
+Apply the mean value bound to the difference between the extended center loss and the feasible trial at the same \(q\). Its constant term uses the exact rational trial at \(q=99/100\). The derivative uses the same trial polynomial differentiated over the activation interval. The quadratic correction for the center displacement still bounds the gap between the stationary candidate and the center. The local Hessian and the exact symmetric root are certified uniformly on this interval. [Interval replay](verify_tied_three_feature_anchor.py)
+
+~~~text
+python -B NeuralNetworkResearch/MAIS-O4/verify_tied_three_feature_anchor.py --activation 0.99 --radius 1/1000000
+~~~

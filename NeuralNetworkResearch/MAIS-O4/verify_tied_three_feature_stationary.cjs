@@ -115,13 +115,26 @@ function tailDifference(B, u, v, degree) {
         tailPower(sub(BminusU, v), degree)));
 }
 
-function moment(B,u,v,n){
+function momentParts(B,u,v,n){
     const bu=sub(B,u), bv=sub(B,v), buv=sub(bu,v);
     const uniform=div(tailDifference(B,u,v,n+2),scale(mul(u,v),(n+1)*(n+2)));
     const oneAtom=scale(add(div(positive(sub(tailPower(bu,n+1),tailPower(buv,n+1))),v),
         div(positive(sub(tailPower(bv,n+1),tailPower(buv,n+1))),u)),1,n+1);
-    return positive(add(add(mul(square(activation),uniform),mul(mul(activation,sparsity),oneAtom)),
-        mul(square(sparsity),tailPower(buv,n))));
+    return [uniform,oneAtom,tailPower(buv,n)];
+}
+
+function moment(B,u,v,n,qRange=activation){
+    const [uniform,oneAtom,twoAtoms]=momentParts(B,u,v,n);
+    const S=sub(one,qRange);
+    return positive(add(add(mul(square(qRange),uniform),mul(mul(qRange,S),oneAtom)),
+        mul(square(S),twoAtoms)));
+}
+
+function momentDerivative(B,u,v,n,Bq){
+    const [uniform,oneAtom,twoAtoms]=momentParts(B,u,v,n);
+    const weight=add(sub(scale(mul(activation,uniform),2),scale(mul(sparsity,twoAtoms),2)),
+        mul(sub(one,scale(activation,2)),oneAtom));
+    return add(weight,scale(mul(Bq,moment(B,u,v,n-1)),n));
 }
 
 function moment1(B, u, v) { return moment(B,u,v,1); }
@@ -151,9 +164,15 @@ function weightedPartner(B,u,v,m){
     return positive(add(mul(activation,zUniform),mul(sparsity,kernelUniform(bv,u,m))));
 }
 
-function clippingSaving(a,B,u,v){
-    return add(scale(mul(mul(activation,mul(a,add(a,one))),moment3(B,u,v)),1,3),
-        mul(mul(sparsity,square(a)),moment2(B,u,v)));
+function clippingSaving(a,B,u,v,qRange=activation){
+    return add(scale(mul(mul(qRange,mul(a,add(a,one))),moment(B,u,v,3,qRange)),1,3),
+        mul(mul(sub(one,qRange),square(a)),moment(B,u,v,2,qRange)));
+}
+
+function clippingSavingDerivative(a,B,u,v,Bq){
+    const term3=add(moment3(B,u,v),mul(activation,momentDerivative(B,u,v,3,Bq)));
+    const term2=sub(mul(sparsity,momentDerivative(B,u,v,2,Bq)),moment2(B,u,v));
+    return add(scale(mul(mul(a,add(a,one)),term3),1,3),mul(square(a),term2));
 }
 
 function increasingCorner(B, u, v, evaluator) {
@@ -286,7 +305,7 @@ function symmetricSquare(entries) {
     return sum(positions.map(([i, j], slot) => scale(square(entries[slot]), i === j ? 1 : 2)));
 }
 
-function centerLossBound(state, geometry) {
+function centerLossDifference(state, geometry) {
     const wc = [midpoint(geometry.w[0]), zero, midpoint(geometry.w[2])];
     wc[1] = sub(sub(one, wc[0]), wc[2]);
     if (wc.some(w => w[0] <= 0)) return null;
@@ -303,24 +322,43 @@ function centerLossBound(state, geometry) {
     const gram = projection.map((entry, slot) => add(entry, projectedH[slot]));
     if (gram.slice(0, 3).some(a => a[0] <= 0) || gram.slice(3).some(g => g[1] >= 0)) return null;
     const e = state.slice(6).map(midpoint);
-    const savings = [0, 1, 2].map(i => {
+    const rows = [0, 1, 2].map(i => {
         const a = gram[i];
-        const otherCoefficients = index[i].filter((slot, j) => j !== i).map(slot => neg(gram[slot]));
-        const [g, h] = otherCoefficients;
-        const B = add(mu,div(sub(mul(reflectedMean,add(g,h)),add(mu,e[i])),a));
-        // Extending the own-coordinate integral gives an upper saving bound
-        // even if the center bias is outside the shallow clipping chamber.
-        return clippingSaving(a,B,div(g,a),div(h,a));
+        const [g, h] = index[i].filter((slot, j) => j !== i).map(slot => neg(gram[slot]));
+        const u=div(g,a), v=div(h,a);
+        const offSum=add(u,v);
+        const Bq=scale(sub(sub(one,offSum),div(one,a)),1,2);
+        const B0=sub(offSum,div(e[i],a));
+        const B=qRange=>add(B0,mul(qRange,Bq));
+        return {a,u,v,B,Bq};
     });
-    const affine = add(mul(symmetricSquare(projectedH),variance),sum(e.map(square)));
-    const centerLoss = sub(affine, sum(savings));
+    const gramPenalty=symmetricSquare(projectedH);
+    const biasPenalty=sum(e.map(square));
+    // The extended own-coordinate integral upper-bounds the clipping saving.
+    // The same extension is used throughout the activation interval.
+    const loss=(qRange,qVariance)=>sub(add(mul(gramPenalty,qVariance),biasPenalty),
+        sum(rows.map(({a,u,v,B})=>clippingSaving(a,B(qRange),u,v,qRange))));
     const difference = positions.map(([i, j], slot) => {
         const candidateProjection = i === j ? geometry.s[i] : neg(geometry.zz[slot]);
         return sub(add(candidateProjection, state[slot]), gram[slot]);
     });
     const biasDifference = sum(e.map((entry, i) => square(sub(state[6 + i], entry))));
     const correction = add(mul(symmetricSquare(difference),variance),biasDifference);
-    return sub(centerLoss, correction);
+    const independent = sub(sub(loss(activation,variance),correction),benchmark);
+    if (!fixture.benchmarkDerivative) return independent;
+
+    // Hold the Gram and centered biases fixed while comparing the center and
+    // the feasible trial at the same activation.
+    const qCenter=around(...fixture.activationCenter);
+    const trialAtCenter=around(...fixture.benchmarkCenter);
+    const trialDerivative=around(...fixture.benchmarkDerivative);
+    const varianceAtCenter=sub(scale(qCenter,1,3),square(scale(qCenter,1,2)));
+    const varianceDerivative=sub(asRational(1,3),mu);
+    const savingDerivative=sum(rows.map(({a,u,v,B,Bq})=>clippingSavingDerivative(a,B(activation),u,v,Bq)));
+    const gapAtCenter=sub(loss(qCenter,varianceAtCenter),trialAtCenter);
+    const gapDerivative=sub(sub(mul(gramPenalty,varianceDerivative),savingDerivative),trialDerivative);
+    const centered=sub(add(gapAtCenter,mul(sub(activation,qCenter),gapDerivative)),correction);
+    return [Math.max(independent[0],centered[0]),Math.min(independent[1],centered[1])];
 }
 
 function checkNullCell(first, third, maxSteps = 16) {
@@ -335,9 +373,8 @@ function checkNullCell(first, third, maxSteps = 16) {
         if (result.reason) return {...result, steps: step};
         const currentWidth = Math.max(...state.map(width));
         if (step === maxSteps || currentWidth >= 0.99 * previousWidth) {
-            const centered = centerLossBound(state, geometry);
-            if (centered && centered[0] > benchmark[1]) return {reason: "center loss bound", loss: centered, steps: step};
-            if (centered) result.loss[0] = Math.max(result.loss[0], centered[0]);
+            const gap = centerLossDifference(state, geometry);
+            if (gap && gap[0] > 0) return {reason: "center loss bound", gap, steps: step};
             return {...result, steps: step, initialWidth, finalWidth: currentWidth};
         }
         previousWidth = currentWidth;

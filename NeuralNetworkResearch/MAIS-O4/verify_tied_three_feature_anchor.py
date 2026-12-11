@@ -8,6 +8,8 @@ from pathlib import Path
 from subprocess import run
 from tempfile import TemporaryDirectory
 
+from sympy import Poly
+
 from verify_equilateral_tangent_slab import B, U, V, center_models, moving_reference, q, row_moments, verify_tied_ratio_cap
 from verify_four_line_local_switch import Interval, interval_evaluator
 
@@ -46,6 +48,10 @@ BOUNDS_Q99 = {
     "maxEfficiencyDefect": Q(612, 1000000), "minEfficiency": Q(199, 1000),
     "maxNullSquare": Q(802, 1000), "relativeOffError": Q(33, 100),
 }
+BOUNDS_Q99_SLAB = {
+    **BOUNDS_Q99,
+    "maxEfficiencyDefect": Q(625, 1000000), "relativeOffError": Q(34, 100),
+}
 NEAR_Q99 = {
     **NEAR,
     "hDiagonal": (9540, 9990, 1000000),
@@ -53,19 +59,26 @@ NEAR_Q99 = {
 }
 
 
-def trial_excess(activation, variance):
-    """Gain over the rank-two affine loss for a feasible rational equilateral trial."""
+def trial_parameters(activation):
     sparsity = 1 - activation
     own = Q(6751247, 10000000) + sparsity * (Q(12506, 100000) + Q(555, 1000) * sparsity)
     raw_bias = Q(73867536, 100000000) - sparsity * (Q(910679, 1000000) + Q(612139, 1000000) * sparsity)
+    return own, raw_bias
+
+
+def trial_excess(activation, variance):
+    """Gain over the rank-two affine loss for a feasible rational equilateral trial."""
+    sparsity = 1 - activation
+    own, raw_bias = trial_parameters(activation)
     threshold = 1 - raw_bias
-    assert own > 0 and 0 < threshold < Q(1, 2)
     centered = own * raw_bias - activation / 2
     saving = activation**3 * own * (own + 1) * threshold**5 / 15
     saving += sparsity * activation**2 * own**2 * threshold**4 / 3
-    excess = 3 * (saving - centered**2) - 2 * variance * (3 * own / 2 - 1)**2
-    assert 0 < excess < variance
-    return excess
+    return 3 * (saving - centered**2) - 2 * variance * (3 * own / 2 - 1)**2
+
+
+def variance_at(activation):
+    return activation / 3 - activation**2 / 4
 
 
 def compact_rows(premiums, activation, variance, benchmark, bounds):
@@ -79,10 +92,10 @@ def compact_rows(premiums, activation, variance, benchmark, bounds):
     retained = 0
     for indices in combinations_with_replacement(range(len(rows)), 3):
         lo, hi, cap = zip(*(rows[index] for index in indices))
-        budget = sum(cap) - benchmark
+        budget = sum(cap) - benchmark.lo
         if budget < 0 or sum(lo) > 2:
             continue
-        sum_floor = max(sum(lo), 2 - budget / variance)
+        sum_floor = max(sum(lo), 2 - budget / variance.lo)
         if sum(hi) < sum_floor:
             continue
         p_min = min(p_min, *(max(l, sum_floor - sum(hi) + h) for l, h in zip(lo, hi)))
@@ -103,19 +116,19 @@ def compact_rows(premiums, activation, variance, benchmark, bounds):
     mean, sparsity = activation / 2, 1 - activation
     off_sum_cap = Q(29, 10) if p_min < Q(21, 100) else Q(27, 10)
     assert off_sum_cap**2 > 2 * (1 / p_min - 1)
-    threshold_cap = sparsity * off_sum_cap
+    threshold_cap = sparsity.hi * off_sum_cap
     assert threshold_cap < bounds["maxThreshold"]
-    assert mean * threshold_cap**2 + sparsity * threshold_cap < bounds["maxBiasRatio"]
+    assert mean.hi * threshold_cap**2 + sparsity.hi * threshold_cap < bounds["maxBiasRatio"]
 
     # Apply the stationary equation to the clipped bias bound.
     projector_row_l1 = Q(137, 100)
     assert (2 * projector_row_l1 - 1)**2 > 3
-    diagonal_multiplier = (1 - mean) * projector_row_l1**2 * bounds["maxBiasRatio"] / variance
+    diagonal_multiplier = (1 - mean.lo) * projector_row_l1**2 * bounds["maxBiasRatio"] / variance.lo
     assert 0 < diagonal_multiplier < 1
     assert (1 - bounds["minNullSquare"] + diagonal_multiplier) / (1 - diagonal_multiplier) < bounds["maxOwn"]
     bias_cap = bounds["maxBiasRatio"] * (bounds["maxOwn"] + 1)
     assert diagonal_multiplier * (bounds["maxOwn"] + 1) < bounds["maxHDiagonal"]
-    norm_cap = 3 * (1 - mean) * bias_cap / variance
+    norm_cap = 3 * (1 - mean.lo) * bias_cap / variance.lo
     sqrt_two_cap = Q(99, 70)
     assert sqrt_two_cap**2 > 2
     assert norm_cap < bounds["maxHNorm"] and norm_cap * sqrt_two_cap < bounds["maxHTrace"]
@@ -144,14 +157,17 @@ def verify_row_bounds(activation, variance, ratio_cap, rows, chamber, scratch):
     mean = activation / 2
     affine_gain = mean**2 + Q(2, 3) * variance
     variance_derivative = Q(1, 3) - mean
+    center = (activation.lo + activation.hi) / 2
+    center_variance = variance_at(center)
+    center_gain = center**2 / 4 + Q(2, 3) * center_variance
     fixture = {
-        "activationRange": span(activation), "activationCenterBracket": span(activation),
-        "target": span(affine_gain), "targetCenter": span(affine_gain),
+        "activationRange": span(activation), "activationCenterBracket": span(center),
+        "target": span(affine_gain), "targetCenter": span(center_gain),
         "targetDerivative": span(mean + Q(2, 3) * variance_derivative),
-        "tangent": span(variance), "tangentCenter": span(variance), "tangentDerivative": span(variance_derivative),
+        "tangent": span(variance), "tangentCenter": span(center_variance), "tangentDerivative": span(variance_derivative),
         "rowEfficiency": True, "nonnegativeOffset": True, "activationPolynomial": True,
         "ratios": [0, float(ratio_cap)], "localBoxes": [], "localModel": {},
-        "localReference": [0.5, 0.5, 0.72, float(activation)],
+        "localReference": [0.5, 0.5, 0.72, float(center)],
         "tiedAnchorRows": {"bins": rows, "chamber": chamber},
     }
     label = "chamber" if chamber else "premium"
@@ -169,9 +185,8 @@ def verify_equilateral_stationary_point(activation, near):
     H, C = row_moments(True, True)
     stationary, model = center_models(H, C, True)
     point = Interval.point
-    activation_interval = point(activation)
-    bias, _, _, _, _ = moving_reference(activation_interval, {True: stationary}, {True: model}, (Q(1, 2), Q(1)))
-    evaluate = interval_evaluator({U: point(Q(1, 2)), V: point(Q(1, 2)), B: bias, q: activation_interval})
+    bias, _, _, _, _ = moving_reference(activation, {True: stationary}, {True: model}, (Q(1, 2), Q(1)))
+    evaluate = interval_evaluator({U: point(Q(1, 2)), V: point(Q(1, 2)), B: bias, q: activation})
     own = evaluate(C) / evaluate(H)
     for name, value in [("hDiagonal", own - Q(2, 3)), ("bias", own * bias - activation / 2)]:
         lo, hi, denominator = near[name]
@@ -180,20 +195,29 @@ def verify_equilateral_stationary_point(activation, near):
     print("equilateral stationary point inside the near-balanced rectangle", flush=True)
 
 
-def main(activation=ACTIVATION, premiums=PREMIUMS, bounds=BOUNDS, near=NEAR):
-    variance = activation / 3 - (activation / 2)**2
-    benchmark = trial_excess(activation, variance)
+def main(center=ACTIVATION, premiums=PREMIUMS, bounds=BOUNDS, near=NEAR, radius=Q(0)):
+    activation = Interval(center-radius, center+radius)
+    assert Q(2, 3) <= activation.lo <= activation.hi < 1
+    variance = Interval(variance_at(activation.hi), variance_at(activation.lo))
+    own, raw_bias = trial_parameters(activation)
+    threshold = 1 - raw_bias
+    assert own.lo > 0 and 0 < threshold.lo <= threshold.hi < Q(1, 2)
+    shifted = q + center
+    excess = Poly(trial_excess(shifted, variance_at(shifted)), q).as_expr()
+    evaluate = interval_evaluator({q: Interval(-radius, radius)})
+    benchmark = evaluate(excess)
+    assert 0 < benchmark.lo <= benchmark.hi < variance.lo
     ratio_cap = Q(24)
-    verify_tied_ratio_cap(activation, variance, variance - benchmark, ratio_cap)
+    verify_tied_ratio_cap(activation.lo, variance.lo, (variance - benchmark).hi, ratio_cap)
 
     def rational_pair(value):
         return [value.numerator, value.denominator]
 
     chamber = {"threshold": rational_pair(bounds["maxThreshold"]), "biasRatio": rational_pair(bounds["maxBiasRatio"])}
+    rows = compact_rows(premiums, activation, variance, benchmark, bounds)
     with TemporaryDirectory(prefix="mais-tied-anchor-") as temporary:
         scratch = Path(temporary)
         verify_row_bounds(activation, variance, ratio_cap, premiums, None, scratch)
-        rows = compact_rows(premiums, activation, variance, benchmark, bounds)
         verify_row_bounds(activation, variance, ratio_cap, rows, chamber, scratch)
         verify_equilateral_stationary_point(activation, near)
         stationary_fixture = {
@@ -201,15 +225,25 @@ def main(activation=ACTIVATION, premiums=PREMIUMS, bounds=BOUNDS, near=NEAR):
             "bounds": {name: rational_pair(value) for name, value in bounds.items()},
             "near": near, "outerCellBudget": 80000, "localCellBudget": 80000,
         }
+        if radius:
+            stationary_fixture.update(
+                activationCenter=span(center),
+                benchmarkCenter=span(-Q(excess.subs(q, 0))),
+                benchmarkDerivative=span(-evaluate(excess.diff(q))),
+            )
         print(run_node("verify_tied_three_feature_stationary.cjs", stationary_fixture, scratch, "stationary").strip())
-    print(f"global tied equilateral optimum certified at q={activation}")
+    print(f"global tied equilateral optimum certified for q in [{activation.lo}, {activation.hi}]")
 
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--activation", choices=("0.98", "0.99"), default="0.98")
+    parser.add_argument("--radius", type=Q, default=Q(0))
     args = parser.parse_args()
+    if args.radius < 0:
+        parser.error("radius must be nonnegative")
     if args.activation == "0.99":
-        main(Q(99, 100), PREMIUMS_Q99, BOUNDS_Q99, NEAR_Q99)
+        bounds = BOUNDS_Q99_SLAB if args.radius else BOUNDS_Q99
+        main(Q(99, 100), PREMIUMS_Q99, bounds, NEAR_Q99, args.radius)
     else:
-        main()
+        main(radius=args.radius)
