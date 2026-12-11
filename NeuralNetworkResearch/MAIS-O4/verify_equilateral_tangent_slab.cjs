@@ -874,7 +874,7 @@ function fourLineDeficitCredit(u,v){
 
 function excludesWeakProjectedPartner(U,V,p,cutoff,deficit){
    // Apply the more expensive geometric bound only on narrow relevant boxes.
-   if(cutoff[1]<.15||cutoff[0]>.58||p[0]<.69||p[1]>.94||
+   if(cutoff[1]<.15||cutoff[0]>.66||p[0]<.62||p[1]>.94||
       Math.max(U[1]-U[0],V[1]-V[0])>1/512)return false;
    const d=point(deficit[1]);
    const pp=point(p[1]), complement=sub(one,pp);

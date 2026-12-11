@@ -1,6 +1,6 @@
-# Geometric donor replay through activation 0.966
+# Geometric donor replay through activation 0.967
 
-The exact three-feature plateau extends from the earlier cutoff at \(q=0.91\) through \(q=0.966\), using 184 additional accepted slabs with no gaps. In this interval the common-length all-negative equilateral model is globally optimal once the cap reaches \(1/2\). The page also records narrower production replays on \([0.93999,0.94]\) and \([0.94999,0.95]\). [Earlier replay](ROW-EFFICIENCY-Q90-Q91.md) · [Row-efficiency comparison](ROW-EFFICIENCY-FRONTIER.md)
+The exact three-feature plateau extends from the earlier cutoff at \(q=0.91\) through \(q=0.967\), using 192 additional accepted slabs with no gaps. In this interval the common-length all-negative equilateral model is globally optimal once the cap reaches \(1/2\). The page also records narrower production replays on \([0.93999,0.94]\) and \([0.94999,0.95]\). [Earlier replay](ROW-EFFICIENCY-Q90-Q91.md) · [Row-efficiency comparison](ROW-EFFICIENCY-FRONTIER.md)
 
 ## Projected donor geometry
 
@@ -356,6 +356,14 @@ Under an upper bound \(D\le d\), the weak partner's efficiency deficit is at mos
 The right side increases with \(p,u,v\) at fixed \(r\) by its equivalent squared form. Using their upper endpoints gives a concave enclosure in \(r\). If its derivative is nonnegative at the upper endpoint, its value there bounds the full interval. Otherwise \(d+(A+B\sqrt{r_{\max}})^2\) is an upper bound. A strict bound below \(1-m\) excludes a partner with efficiency at most \(m\). The verifier uses this test on narrow boxes in the tilted donor regions.
 
 In deficit bin \(j\), starting at zero, the earlier comparison multiplies the donor share by \(\epsilon(N-j)/N\). If the rotation test excludes a weak partner at the midpoint deficit, the attained deficit has already paid another \(\epsilon/(2N)\). Multiplying that row's demand by \(1-1/[2(N-j)]\) is valid. The remaining budget used for each donor still bounds the actual unpaid allowance, and the sum of the two certified shares pays that allowance. A row paying the full allowance retains the original bound.
+
+## [0.966,0.967]
+
+The final configuration bisects the three highest weak-row tiers at \(0.5975\), \(0.55875\), and \(0.52375\). The tighter allowance for each upper half reduces the demand on donors near the equilateral efficiency. The replay checks the 19 tiers and their matching projected donor comparisons on eight rational slabs of width \(1/8000\). [Replay configuration](verify_high_activation_geometric_bridges.py)
+
+```text
+python -B NeuralNetworkResearch/MAIS-O4/verify_high_activation_geometric_bridges.py --piece split-tail
+```
 
 ## Production anchors
 
