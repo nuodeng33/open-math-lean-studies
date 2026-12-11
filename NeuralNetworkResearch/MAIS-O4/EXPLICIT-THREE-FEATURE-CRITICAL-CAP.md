@@ -1,6 +1,6 @@
 # Explicit unit critical cap for three planar features
 
-[Section 3](#3-extension-through-activation-0001) strengthens the certified range to \(0<q\le1/1000\).
+[Section 5](#5-extension-through-activation-0002) proves the result through \(0<q\le1/500\), including the exact unrestricted loss and a quantitative gap at every smaller cap.
 
 Let \(q=1-S\), \(0<q\le 1/10000\). In the tied ReLU problem with three features and two hidden dimensions, every unconstrained optimizer is an antipodal pair and one orthogonal unit singleton. Consequently
 \[
@@ -232,3 +232,64 @@ It is bounded below by \(-4I/a\), also valid in the entirely active and inactive
 This bound gives weak convexity across the chamber boundaries as well. Along each line segment the first derivative is continuous, with the chamber estimates on the smooth pieces. If a segment lies in a boundary, the same bound follows from the limits from an adjacent chamber. Integration over \(y\in[0,1]\) preserves the bound.
 
 The total loss on the box is now strictly convex because \(qS/20-20q^2>0\). The exchange of the two rows preserves the box and the loss, so the unique pair optimum in squared lengths and biases has equal lengths and equal biases. This proves the evaluation above. The same rational verifier checks the estimates.
+
+## 5. Extension through activation 0.002
+
+For \(0<q\le1/500\) every unrestricted minimizer still consists of a balanced antipodal pair and an exact orthogonal singleton. Its loss is the scalar formula in Section 4. At every cap \(0\le c\le1\),
+\[
+P_{3,2,1-q}(c)-P_{3,2,1-q}(1)
+\ge\min\{(53/1000)q^2(1-c),\ q^3/96\}.
+\]
+All decimal constants below are rational. The verifier from Section 3 checks the bounds for this larger interval as well.
+
+### Exact singleton localization
+
+For the own-input error \(U_i\), suppress the index and write \(a\) for the squared length. The exact minimum over its bias is
+\[
+\min_b U=\begin{cases}(1-a)^2/12,&0\le a\le1,\\(a-1)^2/[3(a+1)^2],&a\ge1.\end{cases}
+\]
+For \(a\le1\) the optimal nonnegative bias is \((1-a)/2\); a negative bias underpredicts by at least \((1-a)x\). For \(a>1\), a negative bias \(-ar\) gives an active interval \((r,1)\). The own-loss derivative in \(r\) has sign \((a+1)r-(a-1)\) for \(r<1\). Substitution of \(r=(a-1)/(a+1)\) gives the stated minimum. Also \(|b|\le2\max(1,a)\sqrt U\). For nonnegative \(b\) this follows by minimizing the affine quadratic over \(a\). For negative \(b=-ar\), \(r<1\), minimize the active integral \(\int_0^{1-r}(r-(a-1)y)^2dy\) over the slope. Adding the inactive integral gives \(U\ge r^2(3+r)/12\). The sublevel \(L\le q^2/3\) excludes \(b\le-a\) for \(a>0\) and excludes \(a=0\).
+
+For \(d=\sqrt D\) the length and bias bounds start with \(d<.026\). At each stage let \(a_-,a_+\) bound the squared lengths and let \(U_i\ge\gamma Q_i\). The preceding profile and the explicit cubic in the singleton loss give the length box and \(\gamma\). From (1), \(\|P\|_F^2\le pD\) with \(p\ge3(1+8a_+^2)/a_-^2\). The determinant inequality gives \((1-\rho)_+\le\kappa D\), with \(\kappa\ge p/(1+\sqrt{1-pd^2})\). The one-sided comparison (3) now has total discrepancy at most \(Md\), using
+\[
+M\ \ge\ \sqrt{2/\gamma}+2\sqrt{a_+/(a_-\gamma)}
+             +a_+\kappa\sqrt{2/3}\,d .
+\]
+In the last term, \(d\) can be replaced by its current upper bound. The concavity estimate in Section 3 gives \(d^2\le(29/25)Mqd+(17/50)q^2\), since the exact constant on \(q^2\) is \(2/[3S^2(1+\sqrt S)]\). The three applications use the following bounds.
+
+| \(d\) upper bound | \(a_-\) | \(a_+\) | \(\lvert b_i\rvert\) upper bound | \(\gamma\) | \(p\) | \(\kappa\) | \(M\) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| .026 | .909 | 1.095 | .057 | .824 | 39 | 20 | 4.45 |
+| .0105 | .963 | 1.038 | .022 | .937 | 32 | 17 | 3.79 |
+| .009 | .968 | 1.032 | .019 | .945 | 31 | 16 | 3.72 |
+
+Equation (4) gives \(F-1<.030\) in the last box. The fixed-largest-entry comparison in Section 3 gives \(t>.963\). For the other two nonnegative entries \(x,y\) of \(\tilde H\), the first estimate is \(x^2+y^2\le F-t^2(2-t)<.262^2\). The determinant of \(I-\tilde H\) gives \(1=t^2+x^2+y^2+2txy\). Therefore, whenever \(x,y\le m\),
+\[
+F-1\ge A(x^2+y^2)-2Bxy,\quad
+A=1-m+\frac{t^2}{1+t},\quad B=t\left(1-\frac{t^2}{1+t}\right).
+\]
+With \(B\le.53\) and \(t>.963\), completing the square bounds either coordinate squared by \(.030/(A-B^2/A)\). Starting with \(m=.262\) gives \(x,y<.176\); the next application gives \(x,y<.168\). For the actual Gram, \(\rho\le1+\sqrt{2p/3}\,d\) by the trace-zero spectral bound on \(P\), and (1) also bounds the positive entries. The resulting bounds are \(g_{12}<-.93\) and \(|g_{13}|,|g_{23}|<.182\).
+
+### Restoration with the exact conditional derivative
+
+For the change of the strong entry, use the actual derivative of \(\int_0^1\phi_a(z-ky)\,dy\) with respect to the entry \(-k\), where \(.93\le k\le1.032\), \(.968\le a\le1.032\), and \(|z|<.0192\). Set \(C=(a+1)/a^2\). Integrating the derivative on the continued middle chamber gives
+\[
+D_0=(a-1)/2+z-2k/3+C(z^2/2-2zk/3+k^2/4).
+\]
+The true derivative equals \(D_0\) with the two tail corrections subtracted. For the positive intercept tail, the correction is at most \(C(z_+)^4/(12k^2)\), from integrating \(Cy(z-ky)^2\). For the tail below \(-a\), put \(J=(k-a-z)_+\). Its correction is at most \(J^2/(ak)+CJ^3/(3k)\), by integrating \(y(2\xi/a+C\xi^2)\) with \(\xi=ky-a-z>0\) and \(y\le1\). To bound \(D_0\) from below, use \(a=.968\) in its first term and \(C=1.90\) in the nonnegative quadratic term. The resulting polynomial increases in \(k\) and decreases in \(z\) on the box, so its minimum is at \((k,z)=(.93,.0192)\). Using \(C<2.101\) in the tail bounds gives a derivative greater than \(-.237\).
+
+Let \(U=g_{13}^2+g_{23}^2\). As in Section 2, the unit pair directions have opposite signs on the perpendicular to the singleton axis. Their squared projections onto that axis are bounded by \(r=(.182/.968)^2\). In the estimate of Section 2, the square-root difference term costs at most an extra factor \(1+r/[4(1-r)]\). The conversion from squared unit projections back to squared Gram entries costs at most \(\sqrt{1.032/.968}/.968\), since the ratio for each term is \(\sqrt{a_j/a_i}/a_3\) with \(\{i,j\}=\{1,2\}\). The product is less than \(27/25\), hence \(g_{12}+\sqrt{a_1a_2}\le(27/25)U\). Restoring the pair costs at most \(2(.237)(27/25)q^2 U\).
+
+For the weak-edge removal in Section 3 use \(|z|\le.0194\), \(|g|\le.182\), \(\mathbb E|X-\mu|^3/v<.752\) and \(C<2.101\). The global lower curvature remains \(-3\) for the active own-input loss. The total saving divided by \(U\) is at least
+\[
+2qv\,[S(1-2.101(.0194+.182(.752)/3))-3q/2] .
+\]
+After subtracting the restoration cost, the net saving exceeds \((.053)(27/25)q^2 U/.968\). For a capped model, \(g_{12}+\sqrt{a_1a_2}\ge.968(1-c)\), which proves the first term of the stated gap on the sublevel. Outside the sublevel, the zero-bias trial from Section 3 gives the second term. In the unrestricted problem every optimum must have \(U=0\).
+
+### Balance on the larger interval
+
+For an isolated pair on the same loss sublevel, \(qS D+q^2T\le q^2/3\). The initial singleton bounds above apply. A positive Gram entry by collinearity would have magnitude at least \(.909\), so the spurious output on the upper half of the transverse singleton support would exceed \(.909/2-.057\), contradicting the budget. For the antipodal pair the one-sided discrepancy estimate reduces to
+\[
+1/\sqrt3\le \sqrt T+M_2 d,\qquad M_2=\frac{1+2\sqrt{a_+/a_-}}{\sqrt\gamma}.
+\]
+Here the own-coefficient discrepancy uses one directed comparison per row, and the shared Gram entry has magnitude \(\sqrt{a_1a_2}\). The budget and the tangent bound for the square root give \(d\le2M_2q/(\sqrt3 S)\). The initial box gives \(M_2<3.60\) and \(d<.0084\). The singleton estimates then give \(a_i\in[.970,1.030]\), \(|b_i|<.0174\), \(\gamma=.951\), and \(M_2<3.16\). This puts all minimizers in the convexity box of Section 4. Since \(S/20-20q>0\) throughout the larger interval, that proof gives balance and the exact scalar loss.

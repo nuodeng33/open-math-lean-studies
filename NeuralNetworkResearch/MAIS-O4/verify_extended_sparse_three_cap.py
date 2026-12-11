@@ -1,4 +1,4 @@
-"""Exact bounds in the q <= 1/1000 orthogonal-block comparison."""
+"""Exact bounds in the explicit sparse orthogonal-block comparisons."""
 
 from fractions import Fraction as Q
 
@@ -93,3 +93,88 @@ assert 2*(pair_upper+bias_bound) < Q(21, 10)
 assert 4/pair_lower*(1+2*(1+Q(27, 50)))+2*Q(21, 10)*Q(3, 5) < 20
 assert S/20 > 20*q
 print("Exact rational constants for the q <= 1/1000 comparison: PASS")
+
+
+def squared_length_box(d, lower, upper):
+    """Verify the length box from the exact profiled singleton risk."""
+    assert (1-lower)**2 >= 12*d*d
+    assert (upper-1)**2 >= 3*(upper+1)**2*d*d
+
+
+q = Q(1, 500)
+S = 1-q
+assert 4/(3*S**3) < Q(29, 25)**2
+assert 2/(3*S*S*(1+S)) < Q(17, 50)
+assert q/(3*S*S) < Q('.026')**2
+
+# Bootstrap the same one-sided comparison with the profiled singleton bounds.
+for d, a, A, b, gamma, p, kappa, m1, m2, M, next_d in (
+    ('.026', '.909', '1.095', '.057', '.824', '39', '20', '1.56', '2.42', '4.45', '.0105'),
+    ('.0105', '.963', '1.038', '.022', '.937', '32', '17', '1.462', '2.146', '3.79', '.009'),
+    ('.009', '.968', '1.032', '.019', '.945', '31', '16', '1.456', '2.125', '3.72', None),
+):
+    d, a, A, b, gamma, p, kappa, m1, m2, M = map(Q, (d, a, A, b, gamma, p, kappa, m1, m2, M))
+    squared_length_box(d, a, A)
+    assert 2*A*d < b
+    assert 1-4*(a+1)*b/(3*a*a) > gamma
+    assert 3*(1+8*A*A)/(a*a) < p
+    assert 0 < p/kappa-1 < 1 and 1-p*d*d > (p/kappa-1)**2
+    assert m1*m1 > 2/gamma and m2*m2 > 4*A/(a*gamma)
+    assert Q(49, 60)**2 > Q(2, 3)
+    assert m1+m2+A*kappa*Q(49, 60)*d < M
+    if next_d is not None:
+        d_scale = Q(next_d)/q
+        assert d_scale*d_scale > Q(29, 25)*M*d_scale+Q(17, 50)
+
+eps, t = Q('.030'), Q('.963')
+assert (1+M*M*q/S)/S-1 < eps
+u_sq = (1-t)/2
+assert u_sq < Q('.137')**2
+assert 2*u_sq-2*u_sq*Q('.137')-4*u_sq**2+8*u_sq**3 > eps
+assert eps+1-t+(1-t)**2 < Q('.262')**2
+assert 1-t*t/(1+t) < Q('.53')
+for old, new in (('.262', '.176'), ('.176', '.168')):
+    lower_quadratic = 1-Q(old)+t*t/(1+t)
+    assert (lower_quadratic-Q('.53')**2/lower_quadratic)*Q(new)**2 > eps
+g, k = Q('.182'), Q('.93')
+assert Q(2, 3)*p*d*d < Q('.041')**2
+assert Q('.168')*(1+Q('.041'))*A < g
+assert p*a*a*d*d < g*g
+assert t*(1-kappa*d*d)*a > k
+
+# Conditional derivative of the two-active pair, including both clipping tails.
+z, hi, lo = Q('.0192'), Q('2.101'), Q('1.90')
+assert b+q*g/2 < z
+assert (a+1)/a**2 < hi and (A+1)/A**2 > lo
+assert lo*(k/2-2*z/3) > Q(2, 3)
+assert 1+lo*(z-2*k/3) < 0
+tail = A-a+z
+poly = (a-1)/2+z-2*k/3+lo*(z*z/2-2*z*k/3+k*k/4)
+derivative = poly-hi*z**4/(12*k*k)-tail**2/(a*k)-hi*tail**3/(3*k)
+assert derivative > -Q('.237')
+
+r = (g/a)**2
+restoration = Q(27, 25)
+assert ((1+r/(4*(1-r)))/a)**2*(A/a) < restoration**2
+assert b+q*g < Q('.0194')
+ratio = Q('.752')
+v_over_q = Q(1, 3)-q/4
+assert (Q(1, 4)+q*q/8)/v_over_q < ratio
+jensen = 2*v_over_q*(S*(1-hi*(Q('.0194')+ratio*g/3))-3*q/2)
+assert (jensen-2*Q('.237')*restoration)*a/restoration > Q('.053')
+
+# Refine the isolated pair directly and reuse the smaller-box convexity proof.
+assert Q(1, 2)*(Q('.909')/2-Q('.057'))**2 > q/(3*S)
+assert Q('2.20')**2 > 4*Q('1.095')/Q('.909')
+assert (1+Q('2.20'))**2 < Q('3.60')**2*Q('.824')
+assert Q(29, 25)*Q('3.60')*q < Q('.0084')
+squared_length_box(Q('.0084'), Q('.970'), Q('1.030'))
+assert 2*Q('1.030')*Q('.0084') < Q('.0174')
+assert 1-4*Q('1.970')*Q('.0174')/(3*Q('.970')**2) > Q('.951')
+assert Q('2.061')**2 > 4*Q('1.030')/Q('.970')
+assert (1+Q('2.061'))**2 < Q('3.16')**2*Q('.951')
+pair_d = Q(29, 25)*Q('3.16')*q
+squared_length_box(pair_d, pair_lower, pair_upper)
+assert 2*pair_upper*pair_d < bias_bound
+assert S/20 > 20*q
+print("Exact rational constants for the q <= 1/500 comparison: PASS")
