@@ -3,7 +3,7 @@
 // Local Hessians and global row enclosures for one certified q slab.
 // The Python driver supplies the moving-root and tangent bounds.
 const assert=require("node:assert/strict");
-const {point,around,within,add,sub,mul,div,square}=require("./verify_four_line_global_localization.cjs");
+const {point,around,within,add,sub,mul,div,square,sqrt}=require("./verify_four_line_global_localization.cjs");
 const zero=point(0), one=point(1), two=point(2), four=point(4);
 const fixture=JSON.parse(require("node:fs").readFileSync(process.argv[2],"utf8"));
 const activationPolynomial=fixture.activationPolynomial===true;
@@ -313,11 +313,22 @@ function localBoxBounds(box,round){
 }
 const locals=fixture.localBoxes.map(box=>localBoxBounds(box,within));
 const biasTilt=fixture.localBiasTilt?around(fixture.localBiasTilt,fixture.localBiasTilt):null;
+const integratedLocal=fixture.integratedLocal;
+const integratedBox=integratedLocal?.box.map(span=>within(...span));
+const integratedBeta=integratedLocal&&around(...integratedLocal.betaBracket);
+
+function encloses(box,coordinates){
+   return coordinates.every((x,i)=>x[0]>=box[i][0]&&x[1]<=box[i][1]);
+}
 
 function inLocalBox(box){
    const [u,v,b]=box;
+   if(integratedLocal){
+      const x=scale(sub(u,v),.5), y=scale(sub(add(u,v),one),.5);
+      return encloses(integratedBox,[x,y,sub(sub(b,integratedBeta),y)]);
+   }
    const coordinates=biasTilt?[u,v,sub(b,mul(biasTilt,sub(add(u,v),one)))]:box;
-   return locals.some(local=>coordinates.every((x,i)=>x[0]>=local[i][0]&&x[1]<=local[i][1]));
+   return locals.some(local=>encloses(local,coordinates));
 }
 
 function positiveDefinite3(mat){
@@ -469,7 +480,11 @@ function verifyLocal(){
    console.log(String(count)+" local Hessian boxes");
 }
 
-if(fixture.scaledLocal){
+if(integratedLocal){
+    // The Python driver verifies the weighted integrated Hessian before supplying the box.
+    assert(rowEfficiency && fixture.weightedAnisotropy && locals.length===0);
+    console.log("weighted integrated local box");
+}else if(fixture.scaledLocal){
     // The Python driver proves a common scaled Hessian and bounds the moving reference.
     assert(fixture.extendOwnHinge && !rowEfficiency && !biasTilt);
     console.log("scaled local Hessian certified");
@@ -536,6 +551,11 @@ function exteriorComparisons(){
       for(const [floor,slack] of fixture.efficiencyPairDonors??[]){
          comparisons.push({ratios:range,shift:scale(around(slack,slack),-1),efficiencyRange:around(floor,1)});
       }
+      for(const [cap,slack] of fixture.fourLineEfficiencyDonors??[]){
+         const first=sqrt(div(around(cap,cap),two))[1];
+         comparisons.push({ratios:[[0,first],[0,sqrt(point(.5))[1]]],shift:scale(around(slack,slack),-1),
+            fourLineCredit:true});
+      }
       return comparisons;
    }
    if(fixture.efficiencyTiers)return tieredExteriorComparisons(fixture.efficiencyTiers);
@@ -557,9 +577,16 @@ function exteriorComparisons(){
      {ratios:[small,small],shift:scale(eps,-2)},
    ];
 }
-for(const {ratios,shift,local,efficiencyRange,maxSquared} of exteriorComparisons()){
+function fourLineDeficitCredit(u,v){
+   const a=scale(square(u),2),x=scale(square(v),2);
+   const deficit=div(square(sub(a,x)),mul(mul(add(a,one),add(x,one)),add(add(a,x),two)));
+   return point(mul(K,deficit)[0]);
+}
+
+for(const {ratios,shift,local,efficiencyRange,maxSquared,fourLineCredit} of exteriorComparisons()){
    verifyAffine(ratios,shift,efficiencyRange,maxSquared);
-   for(const [pA,pB] of [[0,0],[0,1],[1,1]]){
+   const atomPatterns=fourLineCredit?[[0,0],[0,1],[1,0],[1,1]]:[[0,0],[0,1],[1,1]];
+   for(const [pA,pB] of atomPatterns){
       // Below zero the profiled gain is nondecreasing for every reflected pattern.
       const biasLower=fixture.nonnegativeOffset?0:-.8125;
       const biasRange=around(biasLower,add(ratios[0],ratios[1])[1]);
@@ -569,7 +596,7 @@ for(const {ratios,shift,local,efficiencyRange,maxSquared} of exteriorComparisons
       while(stack.length){
          const box=stack.pop(); count++;
          if(maxSquared && add(square(box[0]),square(box[1]))[0]>maxSquared[1])continue;
-         if(pA===pB && box[0][0]>box[1][1])continue;
+         if(!fourLineCredit&&pA===pB&&box[0][0]>box[1][1])continue;
          if(local&&pA===0&&pB===0&&inLocalBox(box))continue;
          if(pA||pB){
             const [U,V,B]=box, plus=add(pA?U:zero,pB?V:zero);
@@ -578,7 +605,8 @@ for(const {ratios,shift,local,efficiencyRange,maxSquared} of exteriorComparisons
             const centeredBound=(flipped,other)=>sub(add(bneg,point(.5)),add(mul(mean,flipped),other));
             if((!pA||centeredBound(U,V)[0]>=0)&&(!pB||centeredBound(V,U)[0]>=0))continue;
          }
-         if(reject(box,pA,pB,shift,efficiencyRange))continue;
+         const creditedShift=fourLineCredit?add(shift,fourLineDeficitCredit(box[0],box[1])):shift;
+         if(reject(box,pA,pB,creditedShift,efficiencyRange))continue;
          split(stack,box,[1,1,2]);
       }
       console.log(`middle first cap, partner atoms ${pA},${pB}: ${count} boxes`);

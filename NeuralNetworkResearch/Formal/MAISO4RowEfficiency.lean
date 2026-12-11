@@ -285,6 +285,29 @@ theorem opposite_pair_efficiency_gap {a c y : ℝ} (ha : 0 < a) (hc : 0 < c) (hy
   field_simp [hsum, ha', hc']
   ring
 
+/-- Lower bound the opposite-pair deficit by equalizing the other two lengths
+at one when their mean is in `[1/2, 1]` and the opposite lengths sum to at most two. -/
+theorem opposite_pair_deficit_ge_at_unit_mean {a x s : ℝ}
+    (ha : 0 ≤ a) (hx : 0 ≤ x) (has : a + x ≤ 2) (hs : 1 / 2 ≤ s) (hs' : s ≤ 1) :
+    (a - x) ^ 2 / ((a + 1) * (x + 1) * (a + x + 2)) ≤
+      s * (a - x) ^ 2 / ((a + s) * (x + s) * (a + x + 2 * s)) := by
+  have hs₀ : 0 < s := by linarith
+  have hsum : 0 ≤ a + x := add_nonneg ha hx
+  have hax : a * x ≤ 1 := by
+    nlinarith only [sq_nonneg (a - x),
+      mul_nonneg (sub_nonneg.mpr has) (show 0 ≤ 2 + a + x by positivity)]
+  have hcoef : 0 ≤ 3 * s - a * x := by linarith
+  have hbracket : 0 ≤ (3 * s - a * x) * (a + x) + 2 * s * (1 + s) := by positivity
+  have hprod := mul_nonneg (sub_nonneg.mpr hs') hbracket
+  apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr
+  have hdiff :
+      s * (a + 1) * (x + 1) * (a + x + 2) - (a + s) * (x + s) * (a + x + 2 * s) =
+        (1 - s) * ((3 * s - a * x) * (a + x) + 2 * s * (1 + s)) := by ring
+  have hnonneg : 0 ≤
+      s * (a + 1) * (x + 1) * (a + x + 2) - (a + s) * (x + s) * (a + x + 2 * s) := by
+    rwa [hdiff]
+  nlinarith only [mul_nonneg (sq_nonneg (a - x)) hnonneg]
+
 /-- A low-efficiency row and a small total deficit force a high-efficiency partner. -/
 theorem donor_efficiency_of_small_deficit {p₀ p₁ p₂ w₀ w₁ w₂ cap deficit : ℝ}
     (hweight : w₀ + w₁ + w₂ = 1)
@@ -530,6 +553,7 @@ end
 #print axioms sum_rowEfficiency_le_rank
 #print axioms sum_gain_lt_of_row_budgets
 #print axioms opposite_pair_efficiency_gap
+#print axioms opposite_pair_deficit_ge_at_unit_mean
 #print axioms donor_efficiency_of_small_deficit
 #print axioms anisotropy_deficit_charge
 #print axioms quartet_gain_lt

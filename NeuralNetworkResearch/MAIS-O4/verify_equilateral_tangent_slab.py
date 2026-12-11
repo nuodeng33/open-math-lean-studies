@@ -400,13 +400,30 @@ def efficiency_pair_donors(tiers,tangent_floor):
     return donors
 
 
+def four_line_efficiency_limits(tiers,tangent_floor):
+    largest=tiers[0][0]
+    slack=max(allowance for _,allowance in tiers)
+    if (tangent_floor*(Q(1,2)-2*largest)<=2*slack or
+            tangent_floor*(Q(3,2)-3*largest)<=3*slack):
+        raise Uncertified("insufficient four-line deficit for multiple low-efficiency rows")
+    limits=[]
+    for cutoff,allowance in tiers:
+        cap=cutoff/(1-cutoff)
+        deficit=(1-cap)**2/(2*(cap+1)*(cap+3))
+        if tangent_floor*deficit<=allowance:
+            raise Uncertified("four-line donor with opposite length above the longer neighbor")
+        limits.append([float(cap),float(allowance)])
+    return limits
+
+
 def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hinge,
                 polynomial_local,row_efficiency,nonnegative_offset,bias_tilt,extend_own_hinge=False,
                 efficiency_balance=None,efficiency_tiers=None,tied_ratio_cap=None,paired_tier_donors=False,
                 rank_deficit_donors=False,four_line_donor=False,efficiency_deficit_tiers=None,
                 rank_deficit_donor_disks=False,tilted_box=None,anisotropy=Q(0),anisotropy_penalty=Q(1),
                 activation_polynomial=False,anisotropy_slope=Q(0),anisotropy_origin=Q(0),
-                weighted_anisotropy=False,split_donor_spreads=None):
+                weighted_anisotropy=False,split_donor_spreads=None,four_line_efficiency_donors=False,
+                integrated_local=None):
     qc=(qlo+qhi)/2
     qi=Interval(qlo,qhi)
     bi,Ac,Kc,A_der,K_der=moving_reference(qi,stationary,models,limits)
@@ -449,7 +466,9 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
                 break
 
     translated,reference,scaled_local=local_data
-    if scaled_local:
+    if integrated_local is not None:
+        fixture=[]
+    elif scaled_local:
         ratio,offset,slope,deficit=scaled_local
         scaled_slope=tangent/qi**2
         if scaled_slope.lo<slope.lo or scaled_slope.hi>slope.hi or bi.hi>=qi.lo*offset.hi:
@@ -525,6 +544,8 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
             if efficiency_deficit_tiers else None,
         "efficiencyPairDonors":efficiency_pair_donors(efficiency_deficit_tiers,tangent.lo)
             if efficiency_deficit_tiers else None,
+        "fourLineEfficiencyDonors":four_line_efficiency_limits(efficiency_deficit_tiers,tangent.lo)
+            if four_line_efficiency_donors else None,
         "rankDeficitDonorDisks":rank_deficit_donor_disks,
         "activationPolynomial":activation_polynomial,
         "efficiencySplitDonors":[
@@ -533,6 +554,8 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
             for (cutoff,slack),spread in zip(efficiency_deficit_tiers,split_donor_spreads)
         ] if split_donor_spreads else None,
         "nonnegativeOffset":nonnegative_offset,
+        "integratedLocal":({"box":integrated_local,"betaBracket":nodeset(bi)}
+                           if integrated_local is not None else None),
         "localBiasTilt":float(bias_tilt),
         "localModel":{":".join(map(str,key)):[[[*powers,float(c)] for powers,c in poly] for poly in model]
                       for key,model in translated.items()},
@@ -574,6 +597,8 @@ def main():
                         help="penalize joint changes in both ratios in the aggregate correction")
     parser.add_argument("--weighted-anisotropy",action="store_true",
                         help="weight the imbalance by the square of the relative efficiency")
+    parser.add_argument("--integrated-weighted-local",action="store_true",
+                        help="certify the fixed weighted q=0.625 anchor with an integrated Hessian")
     parser.add_argument("--balance-efficiency",nargs=2,type=Q,metavar=("RATIO","SLACK"),
                         help="compensate the slack of large-ratio rows using a distinct small-ratio row")
     parser.add_argument("--efficiency-tier",action="append",nargs=2,type=Q,metavar=("RATIO","SLACK"),
@@ -590,6 +615,8 @@ def main():
                         help="use the three-row donor efficiency disk instead of its containing square")
     parser.add_argument("--efficiency-split-donor",action="append",type=Q,metavar="SPREAD",
                         help="use two half-slack donors or one full-slack donor for the corresponding efficiency tier")
+    parser.add_argument("--four-line-efficiency-donors",action="store_true",
+                        help="check the longer neighbor's deficit-adjusted bound at the four-line cap")
     parser.add_argument("--activation-polynomial",action="store_true",
                         help="preserve centered activation cancellations in the exterior and local Hessian")
     parser.add_argument("--nonnegative-offset",action="store_true")
@@ -655,6 +682,8 @@ def main():
             len(args.efficiency_split_donor)!=len(args.efficiency_deficit_tier) or
             min(args.efficiency_split_donor)<0):
         parser.error("use one nonnegative split-donor spread per efficiency-deficit tier")
+    if args.four_line_efficiency_donors and not args.efficiency_deficit_tier:
+        parser.error("--four-line-efficiency-donors requires --efficiency-deficit-tier")
     if args.rank_deficit_donor_disks and (not args.rank_deficit_donors or args.four_line_donor):
         parser.error("--rank-deficit-donor-disks requires three-row rank-deficit donors")
     if args.extend_own_hinge and row_efficiency:
@@ -670,6 +699,19 @@ def main():
         limits=(Q(0),Q(1))
     sides=(False,True) if cross else (upper,)
     symmetric_moments={side:row_moments(side,side) for side in sides}
+    integrated_local=None
+    if args.integrated_weighted_local:
+        from verify_weighted_integrated_local import (
+            ACTIVATION, COMPENSATION, MEAN_PENALTY, verify_weighted_integrated_local,
+        )
+
+        if not (args.weighted_anisotropy and anisotropy==COMPENSATION
+                and anisotropy_penalty==MEAN_PENALTY and anisotropy_slope==0
+                and ACTIVATION[0]<=args.lo<args.hi<=ACTIVATION[1]
+                and not (upper or cross)):
+            parser.error("--integrated-weighted-local requires the fixed q=0.625 weighted anchor")
+        integrated_local=verify_weighted_integrated_local(*symmetric_moments[False],SHAPE)
+        print("weighted integrated Hessian certified",flush=True)
     stationary,models={},{}
     for side,(H,C) in symmetric_moments.items():
         stationary[side],models[side]=center_models(H,C,row_efficiency)
@@ -678,7 +720,9 @@ def main():
     bmid=(betac.lo+betac.hi)/2
     reference=(Q(1,2),Q(1,2),bmid,qref)
     scaled_local=None
-    if args.scaled_local:
+    if integrated_local is not None:
+        translated={}
+    elif args.scaled_local:
         from verify_scaled_equilateral_hessian import check_hessian, scaled_row_moments
 
         H,C=symmetric_moments[False]
@@ -730,7 +774,9 @@ def main():
                             args.balance_efficiency,args.efficiency_tier,args.tied_ratio_cap,args.paired_tier_donors,
                             args.rank_deficit_donors,args.four_line_donor,args.efficiency_deficit_tier,
                             args.rank_deficit_donor_disks,args.tilted_local_box,anisotropy,anisotropy_penalty,
-                            args.activation_polynomial,anisotropy_slope,args.lo,args.weighted_anisotropy,args.efficiency_split_donor)
+                            args.activation_polynomial,anisotropy_slope,args.lo,args.weighted_anisotropy,
+                            args.efficiency_split_donor,args.four_line_efficiency_donors,
+                            integrated_local=integrated_local)
             except Uncertified as error:
                 if hi-lo<=Q(1,2**20):raise
                 midpoint=(lo+hi)/2

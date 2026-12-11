@@ -16,11 +16,12 @@ def verify_second_cap(activation,stationary,models,pair_slack,opposite_slack,bal
     L = Q(7,20)**3/12-Q(7,20)**4/20
     assert Q(18,25)*(Q(7,4)-Q(7,20)-Q(1,500))>1
     assert Q(1,60)>L
-    assert Q(9,25)**2*Q(18,25)**2*L > (
-        2*Q(77,200)*(1+Q(1,500)/Q(7,20))/4500+Q(1,4500)**2/Q(7,20)
+    # Divide the clipping comparison by q times the offset before bounding q.
+    assert Q(18,25)**3*L/4 > (
+        (1+Q(1,500)/Q(7,20))/4500+Q(1,4500)**2/(Q(18,25)*Q(7,20))
     )
     _,gain,tangent,gain_derivative,tangent_derivative = moving_reference(
-        activation,{False:stationary},{False:models},(Q(0),Q(1,2))
+        activation,stationary,models,(Q(0),Q(1) if True in models else Q(1,2))
     )
     midpoint = (activation.lo+activation.hi)/2
     distance = activation-midpoint
@@ -77,8 +78,8 @@ if __name__ == "__main__":
                         help="use the opposite row or the four-line efficiency deficit")
     args = parser.parse_args()
     lo,hi = args.interval or (args.activation,args.activation)
-    if not Q(18,25)<=lo<=hi<=Q(77,100):
-        parser.error("the analytic large-ratio bounds require 18/25 <= LO <= HI <= 77/100")
+    if not Q(18,25)<=lo<=hi<=1:
+        parser.error("the analytic large-ratio bounds require 18/25 <= LO <= HI <= 1")
     if not 1<args.covered_ratio<500:
         parser.error("--covered-ratio must lie between 1 and 500")
     if args.slabs<1 or args.jobs<1 or (lo==hi and args.slabs!=1):
@@ -89,7 +90,10 @@ if __name__ == "__main__":
         parser.error("--opposite-slack requires a positive --pair-slack")
     width=(hi-lo)/args.slabs
     intervals=[Interval(lo+i*width,lo+(i+1)*width) for i in range(args.slabs)]
-    stationary,models = center_models(*row_moments(False,False),True)
+    chambers = (False,True) if hi>Q(77,100) else (False,)
+    profiles = {upper:center_models(*row_moments(upper,upper),True) for upper in chambers}
+    stationary = {upper:profile[0] for upper,profile in profiles.items()}
+    models = {upper:profile[1] for upper,profile in profiles.items()}
     with ThreadPoolExecutor(max_workers=args.jobs) as workers:
         for _ in workers.map(lambda slab:verify_second_cap(
                 slab,stationary,models,args.pair_slack,args.opposite_slack,args.balance_slack,

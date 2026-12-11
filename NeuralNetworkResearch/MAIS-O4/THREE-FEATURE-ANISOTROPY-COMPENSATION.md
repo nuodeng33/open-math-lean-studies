@@ -192,3 +192,19 @@ On \([0.63499,0.635]\) the weighted bound certifies the full equilateral plateau
 ~~~text
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.63499 0.635 --row-efficiency --nonnegative-offset --weighted-anisotropy --anisotropy-compensation 3/400 --anisotropy-penalty 3/5 --local-bias-slope 6/5 --tilted-local --tilted-local-box 1/250 1/2000 --activation-polynomial
 ~~~
+
+### Integrated local certificate at \(q=0.625\)
+
+On \([0.62499,0.62501]\), the same weighted comparison gives the full equilateral plateau with \(B=33/4000\) and \(\kappa=29/50\). The local certificate clears the score denominators and the squared reference moment. In coordinates \(u=1/2+x+y,\ v=1/2-x+y,\ b=\beta_*(q)+y+t\), the margin polynomial has zero value and linear part at the stationary root. The checker verifies the latter by exact polynomial division by the root equation. For each homogeneous shape term \(P_d\) of degree \(d\ge2\), Euler's identity gives
+\[
+P_d(\xi)=\frac{\xi^\top\nabla^2P_d(\xi)\xi}{d(d-1)}.
+\]
+A single interval LDLᵀ check of the resulting summed quadratic matrix covers
+\[
+ |x|\le3/250,\qquad -3/200\le y\le1/50,\qquad |t|\le1/500.
+\]
+The exterior replay skips only boxes enclosed by this certified local region after enclosing the moving bias root. It accepts the entire activation interval in one exact slab.
+
+~~~text
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.62499 0.62501 --row-efficiency --nonnegative-offset --weighted-anisotropy --anisotropy-compensation 33/4000 --anisotropy-penalty 29/50 --integrated-weighted-local --activation-polynomial --tied-ratio-cap 7 --width 1/50000
+~~~

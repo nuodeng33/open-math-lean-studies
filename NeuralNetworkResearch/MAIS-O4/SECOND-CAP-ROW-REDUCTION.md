@@ -53,9 +53,54 @@ python -B NeuralNetworkResearch/MAIS-O4/verify_second_cap_row_reduction.py --int
 
 The first two accept 140 and two slabs, and the last accepts twenty.
 
+## Deficit-adjusted donor at activation 0.78
+
+The two replays below give the same strict four-column exclusion for
+\(q\in[0.77999,0.78]\). Use the strict shortest-row comparison
+\(F<\mu^2+Kp\). On the other three rows use the ordinary tangent when
+\(p\ge E=3/20\), with allowance \(\epsilon=9/20000\) below that cutoff.
+If two or three rows draw slack, the shortest efficiency is at most
+\(1/2\) and \(D\) is at least \(1/2-2E\) or \(3/2-3E\), respectively.
+Its gain charge \(KD\) covers all of the slack in those cases.
+
+If exactly one of the other rows draws slack, normalize its larger adjacent
+column length squared to one. Write \(a,x,y\) for the slack row's squared
+length, its opposite length, and the other adjacent length, in those units.
+Then \(0<y\le1\) and \(a\le A_E=E/(1-E)\), since
+\(p=a/(a+(1+y)/2)\). For \(x\le1\), the opposite-pair deficit gives
+\[
+D\ge D_1(a,x)=\frac{(a-x)^2}{(a+1)(x+1)(a+x+2)}.
+\]
+Indeed, with \(s=(1+y)/2\), the exact opposite deficit is
+\(s(a-x)^2/[(a+s)(x+s)(a+x+2s)]\). The difference between the
+cross-multiplied denominators factors as
+\((1-s)[(3s-ax)(a+x)+2s(1+s)]\), which is nonnegative because
+\(s\ge1/2\) and \(ax\le(a+x)^2/4\le1\). This inequality is [checked in Lean](../Formal/MAISO4RowEfficiency.lean).
+
+For \(x\ge1\) the exact opposite deficit at fixed \(a,s\) is increasing
+in \(x\), by factoring its \(x\)-dependence into the two increasing ratios
+\((x-a)/(x+s)\) and \((x-a)/(a+x+2s)\). Its value at \(x=1\) is
+at least \((1-A_E)^2/[2(A_E+1)(A_E+3)]\), which suffices to pay the
+whole allowance. Otherwise the larger adjacent row is a donor distinct
+from the shortest row. Its off ratios are \(u=\sqrt{a/2}\) and
+\(v=\sqrt{x/2}\). On their containing rectangle the verifier checks
+\(F\le T-\epsilon+KD_1(2u^2,2v^2)\) by charging the outward lower bound
+on \(KD_1\) within each box. Both orders of the mixed reflected-atom
+patterns are checked. Adding the four row comparisons proves the strict
+gain bound because \(D_1\le D\).
+
+```text
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.77999 0.78 --cross-hinge --row-efficiency --nonnegative-offset --tied-ratio-cap 8 --efficiency-deficit-tier 3/20 9/20000 --four-line-efficiency-donors
+python -B NeuralNetworkResearch/MAIS-O4/verify_second_cap_row_reduction.py --interval 0.77999 0.78 --covered-ratio 8 --balance-slack 9/20000
+```
+
+Each replay accepts one exact activation slab. The same compact continuation
+below therefore gives an exact plateau in a common cap interval across
+\(1/\sqrt2\) on this slab.
+
 ## Analytic control for large ratios
 
-For every $q\in[18/25,77/100]$, the large-ratio comparisons follow from the next estimate when $\max(u,v)\ge500$. Rescale the score by its largest off magnitude, reflect positive partners into variables with atoms at one, and call the resulting prediction
+For every $q\in[18/25,1]$, the large-ratio comparisons follow from the next estimate when $\max(u,v)\ge500$. Rescale the score by its largest off magnitude, reflect positive partners into variables with atoms at one, and call the resulting prediction
 $$
 R=(aX-Y-bZ+B)_+,
 \qquad 0<a\le1/500,\quad 0\le b\le1.
@@ -78,10 +123,10 @@ $$
 $$
 For $B\le1$, the integral divided by $B$ is $B^3/12-B^4/20$, increasing on the indicated range. For $1\le B\le2$ the integral is at least $1/30$ and $1/60>L$.
 
-The rational constants satisfy
+Divide the desired variance inequality by $qB$ and use $q\ge18/25$, $a\le1/500$ and $\delta\le1/4500$. The rational constants satisfy
 $$
- (9/25)^2(18/25)^2 L > 2(77/200)\left(1+\frac{1/500}{7/20}\right)\frac1{4500}
-       +\frac{(1/4500)^2}{7/20} .
+ \frac{(18/25)^3L}{4} > \left(1+\frac{1/500}{7/20}\right)\frac1{4500}
+       +\frac{(1/4500)^2}{(18/25)(7/20)} .
 $$
 Hence $\mu^2\sigma^2>2\mu m\delta+\delta^2$, which is exactly $(\mu m+\delta)^2<\mu^2(m^2+\sigma^2)$. This proves $F<\mu^2$ throughout the clipping region. The zero-output case has gain zero.
 

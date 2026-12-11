@@ -28,6 +28,7 @@ The current development project keeps imports at the level of proof modules. Lak
 | [`MAIS.O4RowEfficiency.sum_outer_rowEfficiency`](MAISO4RowEfficiency.lean) | The row efficiencies of every nonzero one-axis Gram sum to one, with each equal to its share of the squared column lengths. |
 | [`MAIS.O4RowEfficiency.sum_gain_lt_of_row_budgets`](MAISO4RowEfficiency.lean) | Row-dependent corrections with nonpositive total preserve the strict rank-based gain bound. |
 | [`MAIS.O4RowEfficiency.opposite_pair_efficiency_gap`](MAISO4RowEfficiency.lean) | The exact efficiency deficit for the opposite pair of lines at the four-line cap. |
+| [`MAIS.O4RowEfficiency.opposite_pair_deficit_ge_at_unit_mean`](MAISO4RowEfficiency.lean) | Equalizing the adjacent squared lengths to one gives a lower bound for the four-line opposite-pair deficit under the stated length bounds. |
 | [`MAIS.O4RowEfficiency.donor_efficiency_of_small_deficit`](MAISO4RowEfficiency.lean) | In a three-row rank-two comparison, a low-efficiency row and small total deficit force a high-efficiency partner. |
 | [`MAIS.O4RowEfficiency.anisotropy_deficit_charge`](MAISO4RowEfficiency.lean) | Completing the square bounds the weighted anisotropy by a multiple of the projection deficit. |
 | [`MAIS.O4RowEfficiency.projector_weighted_imbalance_le`](MAISO4RowEfficiency.lean) | For a planar three-row projector, weighting imbalance by relative row efficiency gives the squared factor one third. |
