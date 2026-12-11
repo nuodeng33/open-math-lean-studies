@@ -1,0 +1,13 @@
+Execution receipt, 2026-12-11.
+The function replay() in verify_linear_slices.js was executed directly in a JavaScript runtime before its source was serialized and committed.
+Remote script blob: 7ad49e316a7aff895e32e0a7c84ac7c184815240
+500 finite raw grammars, 25,000 exact slice comparisons.
+500 exact bit-block/context spelling comparisons.
+Maximum observed slice charge / raw grammar charge: 1.1428571428571428
+Maximum observed transformed context charge / (raw grammar charge + 1): 21.8125
+Huge test word length: 231584178474632390847141970017375815706539969331281128078915168015826259279872
+Huge slice length: 231584178474632389240202393262844674275719518643091375247528555493911240376320
+Huge slice charge: 4788; raw grammar charge: 7228.
+For the huge periodic word the entire slice's periodic phase and length were checked without expanding the word.
+All checks completed without an assertion failure.
+Scope: finite string and arithmetic checks, in an abstract context syntax. This is not a replay of a PA proof checker, partial-satisfaction theorem, metamathematical lower bound, or uniform bounded-inner proof compiler. No end-to-end Lean verification or independent review.
