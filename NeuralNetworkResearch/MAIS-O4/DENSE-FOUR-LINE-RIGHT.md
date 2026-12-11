@@ -149,6 +149,8 @@ Any sufficiently small fixed $\eta>0$ gives a strict improvement over the four-l
 
 Choose a fixed $c_0>r$ in the dense right-hand plateau with $c_0<\cos(\pi/8)$. At $S=0$ the five-column trial beats $P_{5,2,0}(c_0)$. Continuity of the constrained value in $S$ and of the trial loss preserves the comparison for sufficiently small positive $S$. Right continuity in the cap then gives $c^*(5,2,S)>c_0$ on that interval. [Compactness and continuity](ATTAINMENT-AND-PLANAR-JUMPS.md)
 
+The same $c_0$ and sparsity interval apply to $c^*(m,2,S)$ for every $m\ge5$. At $c_0$ the line-packing bound permits at most four stored columns. At $\cos(\pi/8)$ the five-column trial is feasible and any additional columns can be dropped. The two losses each acquire the same extra $(m-5)v(S)$, preserving the strict comparison.
+
 ## 6. Replay
 
 ~~~text
