@@ -1,6 +1,6 @@
 # The five-feature critical cap exceeds the regular pentagon cap near the dense limit
 
-Let \(h=\cos(\pi/5)\). For the planar tied ReLU problem, there exists an \(\varepsilon>0\) such that \(c^*(m,2,S)>h\) for all \(m\ge5\) and \(0\le S<\varepsilon\). At \(S=0\), every four-feature optimizer at cap \(h\) admits a strict loss decrease by adding a fifth column to its mean-bias padding. The geometric and variational reductions are analytic. The moment-ratio monotonicities use exact polynomial sign checks, and the final two-coordinate exclusion uses outward interval arithmetic.
+Let \(h=\cos(\pi/5)\). For the planar tied ReLU problem, \(c^*(m,2,S)>h\) for every \(m\ge5\) and \(0\le S\le10^{-25}\). At \(S=0\), every four-feature optimizer at cap \(h\) admits a strict loss decrease by adding a fifth column to its mean-bias padding. The geometric and variational reductions are analytic. The moment-ratio monotonicities use exact polynomial sign checks, and the final two-coordinate exclusion uses outward interval arithmetic.
 
 The inherited premises are the [dense no-five theorem at \(h\)](DENSE-PENTAGON-FOURIER-LOCALIZATION.md), the [strict square trial and all-cap bound on three stored columns](DENSE-FOUR-LINE-CAP.md), and the [universal dense row and bias envelopes](DENSE-PENTAGON-CAP.md). The latter apply to three partner inputs by appending one zero coefficient.
 
@@ -229,3 +229,39 @@ For five features, let \(D_h(S)=P_{5,2,S}(h)-P_{5,2,S}(1)\). This function is co
 \sigma_h=\min\{S\in[0,1]:D_h(S)=0\}
 \]
 is an interior algebraic number. It is the right endpoint of the initial interval on which \(c^*(5,2,S)>h\), and \(c^*(5,2,\sigma_h)\le h\) by attainment at \(h\). The same initial interval gives the strict lower bound for every \(m\ge5\) by the padding comparison.
+
+### Explicit positive-sparsity interval
+
+The quantitative replay uses \(\eta=10^{-10}\). Fix a dense optimizer \(W\) of \(P_{4,2,0}(h)\) and give the fifth row its mean bias at zero length. Let \(F=\sum_{i=1}^4 w_iw_i^\top\), \(v=1/12\), and put \(t^2=\eta/12\). On adding \(z=t\xi\), \(\|\xi\|=1\), keep the old centered biases fixed and the new score mean equal to \(1/2\). The initial common-scale bound gives \(\operatorname{tr}F<2.278\) before assuming padding stability. Thus the new row is uniformly affine for \(t\le.002\), with loss change \(v[-2t^2+z^\top Fz+t^4]\).
+
+If \(\lambda_{\min}(F)<1-\eta\), choose its unit eigenvector for \(\xi\). The Jensen bound of Section 1 and the new-row formula give a total change at most \(-\eta t^2/6+v t^4\le-\eta^2/144\).
+
+Now let \(F\succeq(1-\eta)I\). From the trace estimate with \(\rho\le(\tau-1+\eta)/\tau\) we get \(\rho<.123\) and \(\tau<1.084\), hence \(\lambda_{\max}(F)<1.17\). In particular the shallow clipping formulas apply. Write \(M_{\mathrm{pad}}=F+\sum_iH_iw_iw_i^\top\), so the quadratic loss change at padding is \(v z^\top(M_{\mathrm{pad}}-2I)z\).
+
+To rule out \(M_{\mathrm{pad}}\succeq 2(1-\eta)I\), multiply \(F-(1-\eta)I\succeq\tfrac12\sum_i(1-H_i)w_iw_i^\top\) by \(F\), take traces, and use scale stationarity. With \(R_i\) the left side of the boxed moment condition in Section 2 and \(\omega_i=a_i(1-H_i)=(a_i+1)j_1\), this gives
+\[
+\sum_i\omega_i(T_i/12-R_i)\le2v\eta\,\operatorname{tr}F.
+\]
+For each row, \(j_3\le j_1\) because the own-input clipping threshold is below one. Thus \(C_i=a_i(a_i+1)j_3/3\le1.17\,\omega_i/3\). The square trial gives \(\sum_iC_i>\Gamma\) and hence \(\sum_i\omega_i>3\Gamma/1.17\). Since \(2v\cdot2.278\cdot1.17/(3\Gamma)<600\), some clipped row must satisfy \(R_i\ge T_i/12-600\eta\).
+
+The quantitative replay handles this relaxed condition and \(T\ge1-\eta\). It proves \(a_i\le.96\) for every competitive old row, and excludes the necessary moment condition under the approximate padding stability bounds. It follows that \(\lambda_{\min}(M_{\mathrm{pad}})<2(1-\eta)\). Use the corresponding unit eigenvector for \(\xi\).
+
+For the perturbation, the shallow own-input formula continues to hold. The ratio \(\sum_{j\ne i}|G_{ij}|/(a_i+1)\) is at most \(\sqrt{3a_i(1.17-a_i)}/(a_i+1)\), whose maximum is \(\sqrt3\cdot1.17/(2\sqrt{2.17})<.70\). The intercept has a margin above \(-a_i\) of at least \((.15-.0027)(a_i+1)>t\sqrt{a_i}/2\). If all old off magnitudes in row \(i\) are below \(.009\), its minimum score before perturbation is at least \(.02-.0027(1.96)-3(.009)/2>.001\). Since \(t\le.002\), this row stays affine.
+
+Otherwise choose a partner with old off magnitude \(k\ge.009\). Conditioning on the remaining partners gives a density bound \(1/k\) for the intercept \(B\). The function \(J(s)=\mathbb E[(-B-s)_+^3]\) has third derivative \(-6\Pr(B+s<0)\), which is \(6/k\)-Lipschitz. Its Taylor remainder beyond third order is at most \(|s|^4/(4k)\). For the new centered uniform input the first and third moments vanish and the fourth moment is \(1/80\). Multiplying by the shallow clipping coefficient \((a_i+1)/(3a_i^2)\) bounds each old-row remainder in magnitude by
+\[
+\frac{a_i+1}{3a_i^2}\frac{|w_i\cdot z|^4}{4k\cdot80}
+\le\frac{a_i+1}{960k}t^4 .
+\]
+The four old-row remainders and the new-row term \(v t^4\) are at most \(t^4\), since \(4(1.96)/(960\cdot.009)+1/12<1\). Hence the improved dense trial satisfies
+\[
+L_0(W,z)-P_{5,2,0}(h)\le-\eta t^2/6+t^4=-\eta^2/144 .
+\]
+
+The trial has pointwise loss below \(50\) on \([0,1]^5\). Its frame trace is less than \(2.279\), so Cauchy–Schwarz bounds the absolute Gram row sums by \(\sqrt5\cdot2.279\). The centered score means are at most \(1/2\), and each prediction is below \(3.1\), giving loss below \(5(3.1)^2<50\). The all-active component bounds the capped sparse value below by \((1-S)^5P_{5,2,0}(h)\) and gives the trial a sparse loss upper bound \((1-S)^5 L_0(W,z)+50[1-(1-S)^5]\). For \(0\le S\le\eta^2/72000\), the dense improvement contributes strictly more than half its value. The extra sparse-support contribution is at most \(250S\le\eta^2/288\). Thus \(c^*(m,2,S)>h\) for every \(m\ge5\) and \(0\le S\le10^{-25}\). [Lean all-active comparison](../Formal/MAISSparseUniform.lean)
+
+The quantitative command verifies 217 extra cells for \(T<1\), followed by 4,156 response boxes and 45,896 efficiency pieces. It leaves zero open boxes.
+
+~~~text
+node NeuralNetworkResearch/MAIS-O4/verify_dense_five_critical_cap.cjs --quantitative
+~~~

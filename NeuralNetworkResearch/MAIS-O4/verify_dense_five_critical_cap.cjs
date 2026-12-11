@@ -6,15 +6,26 @@ const {point, add, sub, mul, div, square, sqrt} = require("./verify_four_line_gl
 const {centeredMoment, safeSqrt} = require("./verify_dense_pentagon_cap.cjs");
 const {gainUpper: rowBound, certifyRowCaps, certifyResponseBounds} = require("./verify_dense_five_critical_cap_rows.cjs");
 
-const {caps, cells: rowCapCells} = certifyRowCaps();
-const prerequisites = certifyResponseBounds(caps);
-console.log(JSON.stringify({rowBins: caps.length, rowCapCells, ...prerequisites}));
-
-const bins=caps.length, q=(n,d)=>div(point(n),point(d));
+const q=(n,d)=>div(point(n),point(d));
 const sc=(x,n,d=1)=>mul(x,d===1?point(n):q(n,d));
 const one=point(1), two=point(2), half=point(.5), G=q(272,1000000);
+const quantitative = process.argv.includes("--quantitative");
+const eta = quantitative ? q(1, 10000000000) : point(0);
+const responseFloor = quantitative ? sub(one, eta) : one;
+const curvatureSlack = quantitative ? q(600, 10000000000) : point(0);
+const {caps, cells: rowCapCells, stripCells} = certifyRowCaps(responseFloor[0]);
+const prerequisites = certifyResponseBounds(caps, responseFloor[0]);
+console.log(JSON.stringify({
+    rowBins: caps.length,
+    rowCapCells,
+    ...(quantitative ? {eta, responseFloor, curvatureSlack, stripCells} : {}),
+    ...prerequisites,
+}));
+const bins = caps.length;
 // certifyResponseBounds gives tr(F) < 2.107 under padding stability.
-const tmax=q(1107,1000), trace=q(2107,1000), detmax=square(q(2107,2000));
+const tmax=quantitative?q(1107000001,1000000000):q(1107,1000);
+const trace=q(2107,1000), detmax=square(q(2107,2000));
+const curvatureTarget=T=>quantitative?sub(sc(T,1,12),point(curvatureSlack[1])):sc(T,1,12);
 // The prerequisite also verifies a < 0.96 and the resulting lower bound on beta.
 const maxA=q(96,100), minA=q(21,100), minBeta=q(1,100), eBound=q(27,10000);
 const pos=x=>[Math.max(0,x[0]),Math.max(0,x[1])];
@@ -95,7 +106,7 @@ function curvatureUpper(p,T,a,R,x,bias){
         add(safeSqrt(sc(sub(one,point(r[1])),1,2)),sc(safeSqrt(point(r[1])),1,2));
     const beta=Math.max(minBeta[0],sub(div(point(bias),a),half)[0]);
     const dHi=Math.min(supportUpper(p,T,bias,shape),add(u,sub(sc(c,1,2),point(beta)))[1]);
-    if(dHi<=0)return -sc(T,1,12)[0];
+    if(dHi<=0)return -curvatureTarget(T)[0];
     const hi=point(dHi), xhi=Math.min(1,pos(sub(one,div(point(c[0]),hi)))[1]);
     const qhi=pos(sub(sc(c,1,2),point(beta)))[1];
     const yhi=qhi===0?0:Math.min(q(1,3)[1],div(point(qhi),add(point(u[0]),point(qhi)))[1]);
@@ -116,7 +127,7 @@ function curvatureUpper(p,T,a,R,x,bias){
     const aa=point(a[1]);
     const weight=div(mul(aa,add(sc(aa,2),one)),sc(add(aa,one),3));
     const numerator=add(sc(mul(hi,rat5),1,5),sc(mul(weight,mul(square(hi),rat6)),1,5));
-    return sub(numerator,sc(T,1,12))[1];
+    return sub(numerator,curvatureTarget(T))[1];
 }
 function angularExcludes(geom,Rhi,x2,x3){
     const x1=sub(point(Rhi),add(point(x2),point(x3)));
@@ -169,12 +180,12 @@ function constrainedRatios(p,T,a,R,x2Hi,x3Lo,x3Hi,bias,meanUpper=half){
     const aa=point(a[1]), weight=div(mul(aa,add(sc(aa,2),one)),sc(add(aa,one),3));
     if(j1[0]<=0){
         const r31=square(point(threshold));
-        const score=sub(add(mul(meanUpper,point(threshold)),mul(weight,r31)),sc(T,1,12))[1];
+        const score=sub(add(mul(meanUpper,point(threshold)),mul(weight,r31)),curvatureTarget(T))[1];
         return {score, r32:threshold, r31:r31[1]};
     }
     const j2=centeredMoment(point(center[1]),coefficients,2);
     const j3=centeredMoment(point(center[1]),coefficients,3);
-    const score=sub(div(add(mul(meanUpper,j2),mul(weight,j3)),j1),sc(T,1,12))[1];
+    const score=sub(div(add(mul(meanUpper,j2),mul(weight,j3)),j1),curvatureTarget(T))[1];
     return {score, r31:div(j3,j1)[1], r32:j2[0]>0?div(j3,j2)[1]:threshold};
 }
 function deficitLower(p,T,a,R,x2Hi,x3Lo,x3Hi,x2Lo){
@@ -220,7 +231,7 @@ function test(box,capacity,depth){
     if(a[0]>a[1])return pass("length");
     const need=sub(G,q(others(capacity,0,0),1000000000))[0],crude=rowBound(p,T);
     if(crude<need)return pass("row budget",need-crude);
-    const R=pos(mul(T,sub(one,p))), geom={V:safeSqrt(pos(mul(sub(T,one),sub(tmax,T)))),U:sub(trace,T)};
+    const R=pos(mul(T,sub(one,p))), geom={V:safeSqrt(pos(mul(sub(T,responseFloor),sub(tmax,T)))),U:sub(trace,T)};
     if(R[1]<=0)return pass("geometry");
     const upper=coefficientLimit(geom,R[1],0,sc(R,1,3)[1]);
     const equal=safeSqrt(sc(variance(p),1,3));
@@ -256,7 +267,7 @@ function test(box,capacity,depth){
             return denominator[0]>0?Math.max(0,div(sc(clipCost,3),denominator)[0]):0;
         }
         const eLo=fromRatio(localRatio.r32), padLo=fromRatio(localRatio.r31);
-        const responseSlack=sub(sub(T,one),point(padLo));
+        const responseSlack=sub(sub(T,responseFloor),point(padLo));
         if(responseSlack[1]<0){
             counts["padding slope"]=(counts["padding slope"]??0)+1;
             return true;
@@ -305,11 +316,12 @@ for(let i=lo;i<hi;i++){
     const need=sub(G,q(others(capacity,0,0),1000000000))[0];
     let top=0;
     for(let j=442;j>=400;j--){
-        const T=[q(j,400)[0],Math.min(tmax[1],q(j+1,400)[1])];
+        const lower=j===400?Math.min(q(j,400)[0],responseFloor[0]):q(j,400)[0];
+        const T=[lower,Math.min(tmax[1],q(j+1,400)[1])];
         if(rowBound(p,T)>=need){top=T[1];break;}
     }
     if(top<=1){pass("initial budget");continue;}
-    queue.push({box:[p,[1,top]],capacity,depth:0});
+    queue.push({box:[p,[responseFloor[0],top]],capacity,depth:0});
 }
 let checked=0,maxDepth=0;
 while(checked<limit&&checked<queue.length){

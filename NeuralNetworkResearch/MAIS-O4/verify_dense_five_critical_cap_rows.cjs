@@ -40,7 +40,7 @@ function efficiencyBin(i) {
     return [Math.max(0, ratio(i, binCount)[0]), Math.min(1, ratio(i + 1, binCount)[1])];
 }
 
-function certifyRowCaps() {
+function certifyRowCaps(responseLower = 1) {
     const caps = [];
     let cells = 0;
     for (let i = 0; i < binCount; i++) {
@@ -76,7 +76,29 @@ function certifyRowCaps() {
             stack.push(left, right);
         }
     }
-    return {caps, cells};
+    let stripCells = 0;
+    if (responseLower < 1) {
+        // Certify the same caps on the extra response strip. The inherited
+        // universal bounds already cover bins whose cap uses that fallback.
+        for (let i = 0; i < binCount; i++) {
+            const p = efficiencyBin(i);
+            if (mul(p, [responseLower, responseUpper])[1] <= weakLength[0]) continue;
+            const fallback = Math.min(180000, Math.ceil(scale(p, 230000)[1]));
+            if (caps[i] === fallback) continue;
+
+            const target = ratio(caps[i], units)[0];
+            const stack = [p];
+            while (stack.length) {
+                const range = stack.pop();
+                stripCells++;
+                if (gainUpper(range, [responseLower, 1]) < target) continue;
+                assert(range[1] - range[0] > 2 ** -24, JSON.stringify({i, range, target}));
+                const midpoint = (range[0] + range[1]) / 2;
+                stack.push([range[0], midpoint], [midpoint, range[1]]);
+            }
+        }
+    }
+    return {caps, cells, stripCells};
 }
 
 function addRow(table, options) {
@@ -89,7 +111,7 @@ function addRow(table, options) {
     });
 }
 
-function certifyResponseBounds(caps) {
+function certifyResponseBounds(caps, responseLower = 1) {
     assert.equal(caps.length, binCount);
     let budget = Array(2 * binCount + 1).fill(0);
     for (let row = 0; row < 3; row++) budget = addRow(budget, caps);
@@ -103,7 +125,8 @@ function certifyResponseBounds(caps) {
         const p = efficiencyBin(i);
         const need = sub(benchmark, ratio(budget[2 * binCount - i], units))[0];
         for (let j = 400; j < 468; j++) {
-            const T = [ratio(j, 400)[0], ratio(j + 1, 400)[1]];
+            const lower = ratio(j, 400)[0];
+            const T = [j === 400 ? Math.min(responseLower, lower) : lower, ratio(j + 1, 400)[1]];
             const gain = gainUpper(p, T);
             if (i >= 35) {
                 interceptCells++;
