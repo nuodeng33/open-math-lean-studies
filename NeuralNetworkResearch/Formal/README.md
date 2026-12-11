@@ -27,6 +27,7 @@ The current development project keeps imports at the level of proof modules. Lak
 | [`MAIS.O4RowEfficiency.sum_rowEfficiency_le_rank`](MAISO4RowEfficiency.lean) | The sum of row efficiencies of any finite real square matrix is at most its rank. The proof projects onto the row space and applies the trace bound. |
 | [`MAIS.O4RowEfficiency.sum_gain_lt_of_row_budgets`](MAISO4RowEfficiency.lean) | Row-dependent corrections with nonpositive total preserve the strict rank-based gain bound. |
 | [`MAIS.O4RowEfficiency.opposite_pair_efficiency_gap`](MAISO4RowEfficiency.lean) | The exact efficiency deficit for the opposite pair of lines at the four-line cap. |
+| [`MAIS.O4RowEfficiency.donor_efficiency_of_small_deficit`](MAISO4RowEfficiency.lean) | In a three-row rank-two comparison, a low-efficiency row and small total deficit force a high-efficiency partner. |
 | [`MAIS.O4RowEfficiency.quartet_gain_lt`](MAISO4RowEfficiency.lean) | For rank at most two, the ordinary row tangents and one strict strengthened tangent imply the total four-row gain bound used at the second packing cap. |
 | [`MAIS.O4RowEfficiency.quartet_gain_lt_with_pair_slack`](MAISO4RowEfficiency.lean) | The strict four-row bound also holds when a distinct row absorbs the slack in the strengthened tangent. |
 | [`MAIS.O4RowEfficiency.endpoint_pair_mixture_lower`](MAISO4RowEfficiency.lean) | In the sparse-pair estimation bound, normalized endpoint weights $a,b\ge k\ge0$ give a between-component variance factor of at least $k/2$. |

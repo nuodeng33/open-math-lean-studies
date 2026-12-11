@@ -10,7 +10,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from fractions import Fraction as Q
 from itertools import product
-from math import comb, ceil
+from math import comb, ceil, isqrt
 import json
 from pathlib import Path
 import subprocess
@@ -202,7 +202,8 @@ def center_beta(qc,stationary,limits):
 def nodeset(x):return [float(x.lo),float(x.hi)]
 
 
-def local_boxes(beta,upper_hinge,cross_hinge,polynomial_local,bias_tilt,extend_own_hinge=False):
+def local_boxes(beta,upper_hinge,cross_hinge,polynomial_local,bias_tilt,extend_own_hinge=False,
+                row_efficiency=False):
     """Choose a convex box on which the selected local polynomial applies."""
     half=Q(1,2)
     if extend_own_hinge:
@@ -221,7 +222,7 @@ def local_boxes(beta,upper_hinge,cross_hinge,polynomial_local,bias_tilt,extend_o
         ratio=(half-radius,half+radius)
         return [(ratio,ratio,(beta.lo-width,beta.hi+width))]
     if cross_hinge:
-        radius=Q(".0175")
+        radius=Q(".006") if row_efficiency else Q(".0175")
         ratio=(half-radius,half+radius)
         return [(ratio,ratio,(beta.lo-radius,beta.hi+radius))]
     if polynomial_local:
@@ -314,9 +315,39 @@ def verify_tied_ratio_cap(qlo,variance_floor,loss_ceiling,ratio):
         pending.extend(((lo,midpoint),(midpoint,hi)))
 
 
+def rank_deficit_donor_caps(tiers,tangent_floor,four_line_donor):
+    """Bound both ratios of a donor whenever the rank deficit is too small to pay."""
+    efficiency_caps=[1/(1+ratio**2) for ratio,_ in tiers]
+    max_slack=max(slack for _,slack in tiers)
+    if tangent_floor*(1-2*efficiency_caps[0])<=2*max_slack:
+        raise Uncertified("rank deficit may not pay for two large rows")
+    donor_caps=[]
+    for efficiency_cap,(_,slack) in zip(efficiency_caps,tiers):
+        deficit_limit=slack/tangent_floor
+        donor_floor=1-efficiency_cap/2-3*deficit_limit/2
+        if donor_floor<=0:
+            raise Uncertified("positive donor efficiency floor")
+        ratio_squared=(1-donor_floor)/donor_floor
+        if four_line_donor:
+            cutoff=tiers[0][0]
+            short_limit=1/(2*cutoff**2)
+            opposite_limit=Q(1,5)
+            quartet_deficit=(opposite_limit-short_limit)**2/(
+                (1+2*short_limit)*(1+opposite_limit)*(2+opposite_limit+short_limit))
+            if (short_limit>=opposite_limit or tangent_floor*quartet_deficit<=slack
+                    or tangent_floor*(Q(1,2)-2*efficiency_cap)<=2*slack):
+                raise Uncertified("four-line rank-deficit budget")
+            ratio_squared=max(ratio_squared,opposite_limit/2)
+        squared_cap=ceil(1024**2*ratio_squared)
+        root=isqrt(squared_cap)
+        donor_caps.append(Q(root+(root**2<squared_cap),1024))
+    return donor_caps
+
+
 def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hinge,
                 polynomial_local,row_efficiency,nonnegative_offset,bias_tilt,extend_own_hinge=False,
-                efficiency_balance=None,efficiency_tiers=None,tied_ratio_cap=None,paired_tier_donors=False):
+                efficiency_balance=None,efficiency_tiers=None,tied_ratio_cap=None,paired_tier_donors=False,
+                rank_deficit_donors=False,four_line_donor=False):
     qc=(qlo+qhi)/2
     qi=Interval(qlo,qhi)
     bi,Ac,Kc,A_der,K_der=moving_reference(qi,stationary,models,limits)
@@ -365,7 +396,8 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
         bounds=(ratio.lo,ratio.hi)
         fixture=[(bounds,bounds,(Q(0),qi.lo*offset.hi))]
     else:
-        fixture=local_boxes(bi,upper_hinge,cross_hinge,polynomial_local,bias_tilt,extend_own_hinge)
+        fixture=local_boxes(bi,upper_hinge,cross_hinge,polynomial_local,bias_tilt,extend_own_hinge,
+                            row_efficiency)
     for (ul,uh),(vl,vh),(bl,bh) in fixture:
         assert ul<Q(1,2)<uh and vl<Q(1,2)<vh
         assert bl<bi.lo<=bi.hi<bh
@@ -416,6 +448,8 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
         "efficiencyBalance":list(map(float,efficiency_balance)) if efficiency_balance else None,
         "efficiencyTiers":[list(map(float,tier)) for tier in efficiency_tiers] if efficiency_tiers else None,
         "pairedTierDonors":paired_tier_donors,
+        "rankDeficitDonors":list(map(float,rank_deficit_donor_caps(efficiency_tiers,tangent.lo,four_line_donor)))
+            if rank_deficit_donors else None,
         "nonnegativeOffset":nonnegative_offset,
         "localBiasTilt":float(bias_tilt),
         "localModel":{":".join(map(str,key)):[[[*powers,float(c)] for powers,c in poly] for poly in model]
@@ -456,6 +490,10 @@ def main():
                         help="use a tighter tied donor rectangle for each increasing large-ratio threshold")
     parser.add_argument("--tied-ratio-cap",type=Q,help="certify an upper ratio from two tied own-row losses")
     parser.add_argument("--paired-tier-donors",action="store_true",help="use the two actual ratio tiers for the largest donor")
+    parser.add_argument("--rank-deficit-donors",action="store_true",
+                        help="charge large rows against the rank deficit and a high-efficiency donor")
+    parser.add_argument("--four-line-donor",action="store_true",
+                        help="also check the four-line cap donor on a single ratio tier")
     parser.add_argument("--nonnegative-offset",action="store_true")
     parser.add_argument("--local-bias-slope",type=Q)
     parser.add_argument("--tilted-local",action="store_true")
@@ -485,6 +523,10 @@ def main():
         parser.error("--tied-ratio-cap requires --row-efficiency and a ratio above one")
     if args.paired_tier_donors and not args.efficiency_tier:
         parser.error("--paired-tier-donors requires --efficiency-tier")
+    if args.rank_deficit_donors and (not args.efficiency_tier or args.paired_tier_donors):
+        parser.error("--rank-deficit-donors requires --efficiency-tier and excludes --paired-tier-donors")
+    if args.four_line_donor and (not args.rank_deficit_donors or len(args.efficiency_tier)!=1):
+        parser.error("--four-line-donor requires --rank-deficit-donors and a single --efficiency-tier")
     if args.extend_own_hinge and row_efficiency:
         parser.error("--extend-own-hinge uses the reciprocal potential")
     if args.scaled_local and not args.extend_own_hinge:
@@ -553,7 +595,8 @@ def main():
             try:
                 verify_slab(lo,hi,stationary,models,limits,local_data,upper,cross,polynomials,
                             row_efficiency,args.nonnegative_offset,bias_tilt,args.extend_own_hinge,
-                            args.balance_efficiency,args.efficiency_tier,args.tied_ratio_cap,args.paired_tier_donors)
+                            args.balance_efficiency,args.efficiency_tier,args.tied_ratio_cap,args.paired_tier_donors,
+                            args.rank_deficit_donors,args.four_line_donor)
             except Uncertified as error:
                 if hi-lo<=Q(1,2**20):raise
                 midpoint=(lo+hi)/2

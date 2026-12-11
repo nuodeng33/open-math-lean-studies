@@ -1,6 +1,6 @@
 # The three-feature frontier at every cap on intermediate activation intervals
 
-Let $q=1-S$, $v=q/3-q^2/4$, and let $A(q)$ be the row gain of the [optimized symmetric equilateral model](EQUILATERAL-ALL-SPARSITIES.md). For every $q\in[0.71999,0.766]$, the exact three-feature frontier is
+Let $q=1-S$, $v=q/3-q^2/4$, and let $A(q)$ be the row gain of the [optimized symmetric equilateral model](EQUILATERAL-ALL-SPARSITIES.md). For every $q\in[0.71999,0.77]$, the exact three-feature frontier is
 $$
 P_{3,2,1-q}(c)=
 \begin{cases}
@@ -105,3 +105,16 @@ For each row below run `python -B NeuralNetworkResearch/MAIS-O4/verify_equilater
 | $[0.76399,0.764]$ | Same three tiers | | 1 |
 | $[0.764,0.76599]$ | $(13/5,47/1000000)$, $(3,9/100000)$, $(18/5,31/250000)$, $(43/10,171/1000000)$ | `--tied-ratio-cap 7 --paired-tier-donors --width 1/28000 --jobs 3` | 65 |
 | $[0.76599,0.766]$ | Same four tiers | `--tied-ratio-cap 7 --paired-tier-donors` | 1 |
+
+## Deficit compensation through $q=0.77$
+
+Put $D=2-\sum_j p_j$. If two rows have efficiency at most $p_R=(1+R^2)^{-1}$, the third has efficiency at most one, so $D\ge1-2p_R$. The verifier checks that $KD$ pays both allowances in that case. If exactly one row draws slack, the deficit pays its allowance $\epsilon$ whenever $D\ge\epsilon/K$. Otherwise the Gram has rank two, since rank at most one would give $D\ge1$.
+
+In rank two let $\Pi=I-zz^\top$ be the range projector. The three nonnegative deficits $\Pi_{jj}-p_j$ sum to $D$. If row $i$ has a ratio above $R$, then $p_i\le p_R$ and $z_i^2\ge1-p_R-D$. One of the other two rows has $z_j^2\le(p_R+D)/2$, so $p_j\ge1-p_R/2-3D/2$. This is the [Lean donor bound](../Formal/MAISO4RowEfficiency.lean). Both of that donor's ratios are at most $\sqrt{1/p_j-1}$. The checker uses the slab lower bound on $K$ to enclose the donor ratios and certifies the needed deficit on the resulting square.
+
+```text
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.766 0.76999 --row-efficiency --nonnegative-offset --tied-ratio-cap 7 --rank-deficit-donors --efficiency-tier 11/5 3/10000 --local-bias-slope 71/50 --tilted-local --width 1/18000 --jobs 3
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.76999 0.77 --row-efficiency --nonnegative-offset --tied-ratio-cap 7 --rank-deficit-donors --efficiency-tier 11/5 3/10000
+```
+
+The two replays accept 101 and two slabs, respectively.

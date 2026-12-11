@@ -329,11 +329,18 @@ function tieredExteriorComparisons(tiers){
       const next=i+1<tiers.length ? Math.min(high,around(tiers[i+1][0],tiers[i+1][0])[1]) : high;
       if(next<cutoff[0]) continue;
       const wide=[0,next], large=[cutoff[0],next];
+      comparisons.push({ratios:[large,wide],shift:epsilon},{ratios:[wide,large],shift:epsilon});
+      if(fixture.rankDeficitDonors){
+         const cap=fixture.rankDeficitDonors[i];
+         const donor=[0,around(cap,cap)[1]];
+         comparisons.push({ratios:[donor,donor],shift:scale(epsilon,-1)});
+         continue;
+      }
       // The tied length ordering permits a distinct donor with the other ratio at most two.
       const small=[0,div(one,cutoff)[1]], donor=[0,2];
-      comparisons.push({ratios:[large,wide],shift:epsilon},{ratios:[wide,large],shift:epsilon},
-          {ratios:[small,donor],shift:scale(epsilon,-1)},{ratios:[donor,small],shift:scale(epsilon,-1)});
+      comparisons.push({ratios:[small,donor],shift:scale(epsilon,-1)},{ratios:[donor,small],shift:scale(epsilon,-1)});
    }
+   if(fixture.rankDeficitDonors)return comparisons;
    if(fixture.pairedTierDonors){
       const donors=tiers.map(([ratio,slack])=>({
          limits:[0,div(one,around(ratio,ratio))[1]], slack:around(slack,slack)

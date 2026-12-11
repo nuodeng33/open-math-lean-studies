@@ -209,6 +209,18 @@ theorem opposite_pair_efficiency_gap {a c y : ℝ} (ha : 0 < a) (hc : 0 < c) (hy
   field_simp [hsum, ha', hc']
   ring
 
+/-- A low-efficiency row and a small total deficit force a high-efficiency partner. -/
+theorem donor_efficiency_of_small_deficit {p₀ p₁ p₂ w₀ w₁ w₂ cap deficit : ℝ}
+    (hweight : w₀ + w₁ + w₂ = 1)
+    (h₀ : p₀ ≤ 1 - w₀) (h₁ : p₁ ≤ 1 - w₁) (h₂ : p₂ ≤ 1 - w₂)
+    (hcap : p₀ ≤ cap) (hdeficit : 2 - (p₀ + p₁ + p₂) ≤ deficit) :
+    1 - cap / 2 - 3 * deficit / 2 ≤ p₁ ∨ 1 - cap / 2 - 3 * deficit / 2 ≤ p₂ := by
+  rcases le_total w₁ w₂ with h | h
+  · left
+    linarith
+  · right
+    linarith
+
 /-- One strengthened row bound suffices for the four-feature comparison. -/
 theorem quartet_gain_lt (G : Matrix (Fin 4) (Fin 4) ℝ) (hrank : G.rank ≤ 2)
     (F : Fin 4 → ℝ) (A K M : ℝ) (hK : 0 ≤ K) (i₀ : Fin 4)
@@ -433,6 +445,7 @@ end
 #print axioms sum_rowEfficiency_le_rank
 #print axioms sum_gain_lt_of_row_budgets
 #print axioms opposite_pair_efficiency_gap
+#print axioms donor_efficiency_of_small_deficit
 #print axioms quartet_gain_lt
 #print axioms quartet_gain_lt_with_pair_slack
 #print axioms first_cap_lower
