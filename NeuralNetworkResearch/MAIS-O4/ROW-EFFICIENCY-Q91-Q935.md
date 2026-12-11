@@ -1,6 +1,6 @@
-# Geometric donor replay through activation 0.94
+# Geometric donor replay through activation 0.95
 
-The exact three-feature plateau extends from the earlier cutoff at \(q=0.91\) through \(q=0.94\), using 65 additional accepted slabs with no gaps. In this interval the common-length all-negative equilateral model is globally optimal once the cap reaches \(1/2\). The page also records narrower production replays on \([0.93999,0.94]\) and \([0.94999,0.95]\). [Earlier replay](ROW-EFFICIENCY-Q90-Q91.md) · [Row-efficiency comparison](ROW-EFFICIENCY-FRONTIER.md)
+The exact three-feature plateau extends from the earlier cutoff at \(q=0.91\) through \(q=0.95\), using 105 additional accepted slabs with no gaps. In this interval the common-length all-negative equilateral model is globally optimal once the cap reaches \(1/2\). The page also records narrower production replays on \([0.93999,0.94]\) and \([0.94999,0.95]\). [Earlier replay](ROW-EFFICIENCY-Q90-Q91.md) · [Row-efficiency comparison](ROW-EFFICIENCY-FRONTIER.md)
 
 ## Projected donor geometry
 
@@ -198,6 +198,53 @@ The production replay accepted ten slabs.
 .2925 .000299 .096 .062 .032
 .2325 .000425 .100 .068 .032
 .135 .000697 .100 .070 .034
+```
+
+## [0.94,0.945]
+
+The production replay accepted twenty slabs.
+
+```text
+.94 .945 --width 1/4000 --local-bias-slope 48/25 --tilted-local-box .0065 .003 --tied-ratio-cap 23 --adaptive-donor-contrast
+```
+
+```text
+.58 .000005 .036 .024 .020
+.56 .000012 .078 .030 .022
+.53 .000025 .074 .040 .024
+.495 .000045 .070 .048 .026
+.46 .000070 .084 .056 .028
+.4275 .000099 .086 .054 .028
+.3975 .000130 .098 .056 .028
+.3675 .000166 .094 .062 .028
+.3375 .000208 .096 .062 .032
+.3025 .000263 .100 .066 .032
+.255 .000352 .100 .066 .030
+.1825 .000520 .100 .068 .034
+.0425 .000790 .100 .074 .038
+```
+
+## [0.945,0.95]
+
+The production replay accepted twenty slabs.
+
+```text
+.945 .95 --width 1/4000 --local-bias-slope 193/100 --tilted-local-box .0048 .0022 --tied-ratio-cap 24 --adaptive-donor-contrast
+```
+
+```text
+.5875 .000007 .062 .052 .020
+.5475 .000020 .066 .036 .026
+.505 .000040 .100 .048 .030
+.4675 .000064 .092 .060 .028
+.435 .000091 .100 .064 .028
+.4025 .000121 .096 .056 .030
+.3725 .000155 .094 .066 .030
+.3425 .000193 .098 .064 .030
+.31 .000240 .100 .064 .032
+.2675 .000312 .100 .068 .034
+.205 .000440 .100 .068 .034
+.095 .000744 .100 .074 .036
 ```
 
 ## Production anchors
