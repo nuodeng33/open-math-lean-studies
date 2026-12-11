@@ -137,10 +137,22 @@ It also checks that the free optimum has strictly positive slack in rows $1,3,4$
 
 Every displayed active set consists of independent gap rows. Its equality-constrained stationary equations have an invertible bordered Hessian, because the profiled Hessian is positive definite. Thus each solution continues analytically in $(S,\eta)$. At every switch the departing multiplier has strictly negative derivative and the new slack strictly positive derivative in the adjoining branch. The adjacent stationary systems agree at the zero-multiplier point. The implicit function theorem therefore gives analytic switch functions $\eta_i(S)$ with the limits above and the same active-set sequence. Away from the switches the strict multiplier and slack signs persist by compactness on bounded $\eta$ intervals. At $\eta=0$ the gap simplex is a point, and the first branch is exactly the vertex with slack $4\eta$ in gap 3. After the third switch, the unconstrained local optimum remains feasible for all larger $\varepsilon$ in the localization range. This proves the stated exact branch characterization and $\varepsilon_i(S)=S^2\eta_i(S)$.
 
-## 5. Replay
+## 5. A strict lower bound on the dense five-feature critical cap
+
+Append a fifth column $\sqrt\eta\,u$ to the dense alternating four-line optimizer, with $u$ a unit vector at angle $\pi/8$ and $\eta>0$ small. Its maximum correlation with the existing lines is $\cos(\pi/8)$. Hold the original centered biases fixed and give the new row mean preactivation $1/2$. The weak rows and the new row remain affine for sufficiently small $\eta$.
+
+The planar covariance changes from $(a+b)I$ to $(a+b)I+\eta uu^\top$. The derivative of the affine loss at zero is $(a+b-1)/6$. In either strong row the new centered input displaces its threshold by a mean-zero uniform term of variance $\eta(W_i\cdot u)^2/12$. The clipping chamber persists, so the first derivative of the saving is $S_{ee}(W_i\cdot u)^2/24$, with $S_{ee}=20S_0/d^2$. The strong columns are orthogonal with squared length $a$, so their summed squared projections onto $u$ equal $a$. The verifier bounds the loss derivative by
+$$
+\frac{a+b-1}{6}-\frac{5aS_0}{6d^2}\in(-0.00070347,-0.00070345).
+$$
+Any sufficiently small fixed $\eta>0$ gives a strict improvement over the four-line configuration with a dropped fifth feature.
+
+Choose a fixed $c_0>r$ in the dense right-hand plateau with $c_0<\cos(\pi/8)$. At $S=0$ the five-column trial beats $P_{5,2,0}(c_0)$. Continuity of the constrained value in $S$ and of the trial loss preserves the comparison for sufficiently small positive $S$. Right continuity in the cap then gives $c^*(5,2,S)>c_0$ on that interval. [Compactness and continuity](ATTAINMENT-AND-PLANAR-JUMPS.md)
+
+## 6. Replay
 
 ~~~text
 node NeuralNetworkResearch/MAIS-O4/verify_dense_four_line_right.cjs
 ~~~
 
-The verifier uses the length and bias enclosures from the dense four-line cap certificate. It checks the Schur complements, the profiled linear coefficients, and the leading switch intervals by outward interval arithmetic.
+The verifier uses the length and bias enclosures from the dense four-line cap certificate. It checks the Schur complements, profiled linear coefficients, leading switch intervals, and fifth-column derivative by outward interval arithmetic.

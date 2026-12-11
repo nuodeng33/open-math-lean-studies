@@ -121,7 +121,10 @@ for (const [value, low, high] of [[eta1, 713, 714], [eta2, 5824, 5826], [eta3, 1
     assert(value[0] > q(low, 1000)[1] && value[1] < q(high, 1000)[0]);
 }
 for (const i of [0, 2, 3]) assert(add(gaps[i], eta3)[0] > 0);
+const fifthColumnDerivative = sub(scale(sub(add(a, b), one), 1, 6),
+    scale(div(mul(a, S), square(d)), 5, 6));
+assert(fifthColumnDerivative[1] < q(-69, 100000)[0]);
 console.log(JSON.stringify({
     strong, weak, interBasis, linearStrong, linearWeak, linearInterBasis,
-    free, gaps, breakpoints: [eta1, eta2, eta3],
+    free, gaps, breakpoints: [eta1, eta2, eta3], fifthColumnDerivative,
 }));
