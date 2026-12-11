@@ -254,6 +254,30 @@ theorem pair_integrable (s : ℝ) {f : ℝ × ℝ → ℝ} (hf : Continuous f) :
   exact continuous_integrable_on_support (isCompact_Icc.prod isCompact_Icc) h hf
 
 
+/-- With a common nonnegative threshold, clipping the total of nonnegative
+inputs retains at least the sum of their individual clipped contributions. -/
+theorem sum_clipped_le_clipped_sum {ι : Type*} (s : Finset ι) (x : ι → ℝ)
+    {t : ℝ} (ht : 0 ≤ t) (hx : ∀ i ∈ s, 0 ≤ x i) :
+    ∑ i ∈ s, max 0 (x i - t) ≤ max 0 ((∑ i ∈ s, x i) - t) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert i s hi ih =>
+    rw [Finset.sum_insert hi, Finset.sum_insert hi]
+    have hxi := hx i (Finset.mem_insert_self i s)
+    have hxs : ∀ j ∈ s, 0 ≤ x j := fun j hj => hx j (Finset.mem_insert_of_mem hj)
+    have hsum0 : 0 ≤ ∑ j ∈ s, x j := Finset.sum_nonneg hxs
+    refine (add_le_add_left (ih hxs) _).trans ?_
+    by_cases hleft : x i ≤ t
+    · rw [max_eq_left (sub_nonpos.mpr hleft), zero_add]
+      exact max_le_max le_rfl (by linarith)
+    by_cases hright : (∑ j ∈ s, x j) ≤ t
+    · rw [max_eq_left (sub_nonpos.mpr hright), add_zero]
+      exact max_le_max le_rfl (by linarith)
+    rw [max_eq_right (by linarith : 0 ≤ x i - t),
+      max_eq_right (by linarith : 0 ≤ (∑ j ∈ s, x j) - t)]
+    exact le_trans (by linarith) (le_max_right _ _)
+
 end
 
 end MAIS.SparseUniform

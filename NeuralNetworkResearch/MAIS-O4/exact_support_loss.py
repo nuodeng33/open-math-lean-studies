@@ -256,10 +256,26 @@ def check_pentagon_two_edge_bound():
     assert bernstein_lower_bound(margin,(q,dummy),intervals) > 0
 
 
+def check_pentagon_orientation_trials():
+    from sympy import cancel, symbols
+    from verify_four_line_cap import bernstein_lower_bound
+
+    q, dummy = symbols("q dummy")
+    trials = (
+        (Q(0), Q(41, 500), Q(1, 3), Q(5, 4), -Q(6, 25)),
+        (Q(41, 500), Q(87, 1000), Q(349, 1000), Q(123, 100), -Q(1097, 5000)),
+    )
+    for lo, hi, floor, norm_sq, bias in trials:
+        loss, error = pentagon_trial_loss(q, norm_sq, bias)
+        margin = cancel((floor * q * (1-q)**4 - loss - error) / q)
+        assert bernstein_lower_bound(margin, (q, dummy), ((lo, hi), (Q(0), Q(1)))) > 0
+
+
 if __name__ == "__main__":
     check_exact_losses()
     check_second_planar_jump_trial()
     check_second_rational_square()
     check_third_planar_jump_trial()
     check_pentagon_two_edge_bound()
-    print("exact support losses and second- and third-cap jump trials passed")
+    check_pentagon_orientation_trials()
+    print("exact support losses, packing jumps and pentagon orientation trials passed")

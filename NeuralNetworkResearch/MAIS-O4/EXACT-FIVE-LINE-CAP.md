@@ -44,6 +44,8 @@ The ratios on the two ends of an edge have product $h^2>13/20$ and maximum at le
 
 Allowing positive biases subtracts at most $\sum_i d_i\delta_i/2$, where $\delta_i=(b_i)_+$. Completing squares with the empty-input penalties and using $\sum_i(d_i/2)^2\le3/2$ bounds the full loss from such an orientation below by $(7/25)qS^4-(3/8)q^2S^3$. The verifier checks that the oriented regular pentagon with squared length $5/4$ and bias $-6/25$ beats that bound on the whole interval, including the rational approximation error.
 
+Keeping every positive edge and the supports on which positive partners occur together extends the orientation result to $0<q\le87/1000$. The comparison uses three nonregular sign graphs, all norm orderings, and two rational bounds on the loss of a nonregular orientation. [Finite-activation orientation comparison](PENTAGON-ORIENTATION.md)
+
 ## 2. A global length and bias comparison at the cap
 
 Every limiting squared length is in $[1/2,3]$. For $a_i\le1/2$ the nonpositive-bias own singleton costs at least $(1-a_i)^2/3\ge 1/12$ because the prediction is at most $a_i x$. For $a_i\ge3$ the conditional own-row lower bound is at least $(a_i-1)^2/[3(a_i+1)^2]\ge1/12$. Both contradict the bound $2/25$. The own thresholds are less than one, since a threshold of at least one gives own risk $1/3$. Each positive ratio $u_{ij}=d\sqrt{a_j/a_i}$ therefore lies in $[1/8,19/25]$, using the exact bounds $d^2>6(1/8)^2$ and $6d^2<(19/25)^2$.
