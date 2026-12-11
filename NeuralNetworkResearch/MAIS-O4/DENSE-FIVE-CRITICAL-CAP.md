@@ -221,3 +221,11 @@ The Python script uses SymPy for exact polynomial identities and nonnegative coe
 The certificate contradicts the boxed condition on a clipped row under padding stability. Thus every dense optimizer of \(P_{4,2,0}(h)\) can strictly improve when padded with a small fifth column in a suitable direction. Since the dense capped five-feature value at \(h\) is \(P_{4,2,0}(h)+1/12\), the resulting five-column witness beats \(P_{5,2,0}(h)\) with the cap removed. Keeping a fixed such witness, continuity of its loss and of the capped value on a common compact parameter domain preserves the strict gap for all sufficiently small positive \(S\). Compact attainment then implies \(c^*(5,2,S)>h\). [Dense no-five theorem](DENSE-PENTAGON-FOURIER-LOCALIZATION.md#4-consequences-of-the-full-dense-exclusion) · [Compactness and continuity](ATTAINMENT-AND-PLANAR-JUMPS.md)
 
 For every \(m\ge5\), projective packing permits at most five nonzero columns at \(h\). Therefore \(P_{m,2,S}(h)=P_{5,2,S}(h)+(m-5)v(S)\), where \(v(S)=(1-S)/3-(1-S)^2/4\). The improving five-column witness pads with the same \(m-5\) mean-bias rows, so the strict inequality and the interval of sparsities transfer to every \(m\ge5\).
+
+### First sparsity with equality to the unrestricted loss at the pentagon cap
+
+For five features, let \(D_h(S)=P_{5,2,S}(h)-P_{5,2,S}(1)\). This function is continuous on \([0,1]\) by compact attainment on a common parameter domain. It is semialgebraic over the real algebraic numbers by the [planar frontier construction](PLANAR-STATIONARY-FRONTIER.md). The dense proof gives \(D_h(0)>0\). The [high-sparsity pentagon plateau](GLOBAL-PENTAGON-PLATEAU.md) gives \(D_h(S)=0\) for sufficiently large \(S<1\). Thus
+\[
+\sigma_h=\min\{S\in[0,1]:D_h(S)=0\}
+\]
+is an interior algebraic number. It is the right endpoint of the initial interval on which \(c^*(5,2,S)>h\), and \(c^*(5,2,\sigma_h)\le h\) by attainment at \(h\). The same initial interval gives the strict lower bound for every \(m\ge5\) by the padding comparison.
