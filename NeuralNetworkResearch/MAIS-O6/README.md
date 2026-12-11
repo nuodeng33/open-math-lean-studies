@@ -2,14 +2,14 @@
 
 The [high-width proof](HIGH-WIDTH-COUNTEREXAMPLE.md) refutes the original conjecture at $p=5$, $H\ge125$. A two-direction quadratic sublevel estimate and an angular integral give the local coefficient lower bound at every exact fit. A full-rank exact fit in the prescribed norm ball has two active mixed-frequency cancelling units and attains the bound $125/2$.
 
-The [width-nine proof](WIDTH-NINE-COUNTEREXAMPLE.md) gives a strict separation at the first non-vacuous width. Every minimizer in the specified ball has an active mixed-frequency neuron because $205/4<103/2$.
+The [width-nine comparison](WIDTH-NINE-COUNTEREXAMPLE.md) gives the mixed upper bound $205/4$ and identifies the remaining parallel-axis cases in the single-frequency lower bound.
 
 | Requirement at $p=5,H=9$ | Status |
 | --- | --- |
 | Mixed-frequency exact fit in the required ball with $\lambda\le51.25$ | The [width-nine upper bound](WIDTH-NINE-UPPER-BOUND.md) uses the published width-eight exact model, a 22-dimensional local exact-fit manifold, and a product sublevel-volume estimate after padding. |
-| Uniform lower bound on the learning coefficient for exact fits with only single-frequency active units | All four types from the [occupancy theorem](SINGLE-FREQUENCY-OCCUPANCY.md) satisfy $\lambda\ge51.5$. The [exact low-rank fits](SINGLE-FREQUENCY-RANK-COUNTEREXAMPLE.md) have ranks 102 and 101 inside the prescribed ball, with $\lambda\ge51.5$ at both. |
+| Uniform lower bound on the learning coefficient for exact fits with only single-frequency active units | Three of the four types from the [occupancy theorem](SINGLE-FREQUENCY-OCCUPANCY.md) satisfy $\lambda\ge51.5$. The remaining $4+4+1$ cases are tracked below. The [exact low-rank fits](SINGLE-FREQUENCY-RANK-COUNTEREXAMPLE.md) have ranks 102 and 101, with $\lambda\ge51.5$ at both. |
 
-The [complete $4+4+1$ coverage](FOUR-FOUR-ONE-COVERAGE.md) includes both-sided coupling, in addition to the uncoupled and one-sided cases. It uses the scalar quotient supports and the harmonic ranks, including the singular principal-landing and shared-line branches.
+The [$4+4+1$ case ledger](FOUR-FOUR-ONE-COVERAGE.md) records both-sided, uncoupled and one-sided cases. Parallel auxiliary axes in the active split or principal-landing case reduce the off-diagonal Jacobian rank by two and require additional analysis.
 
 For rank-three harmonic blocks, the [two support-three case](DOUBLE-COUPLED-RANK-THREE-BOUNDS.md#two-quotient-supports-of-size-three) has rank at least 103. A [support-three split opposite repeated auxiliary harmonics](DOUBLE-COUPLED-RANK-THREE-BOUNDS.md#a-quotient-split-opposite-repeated-auxiliary-harmonics) also satisfies $\lambda\ge51.5$. The [support-four analysis](DOUBLE-COUPLED-SUPPORT-FOUR.md) gives $\lambda\ge51.5$ throughout that branch, including aligned matched phases. The [repeated auxiliary pair opposite a reflected pair](DOUBLE-COUPLED-REPEAT-REFLECTION.md) has rank at least 103.
 
