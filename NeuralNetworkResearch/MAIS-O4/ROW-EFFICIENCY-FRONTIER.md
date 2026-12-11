@@ -1,6 +1,6 @@
 # The three-feature frontier at every cap on intermediate activation intervals
 
-Let $q=1-S$, $v=q/3-q^2/4$, and let $A(q)$ be the row gain of the [optimized symmetric equilateral model](EQUILATERAL-ALL-SPARSITIES.md). For every $q\in[0.62499,0.955]$, the exact three-feature frontier is
+Let $q=1-S$, $v=q/3-q^2/4$, and let $A(q)$ be the row gain of the [optimized symmetric equilateral model](EQUILATERAL-ALL-SPARSITIES.md). For every $q\in[0.62499,0.96]$, the exact three-feature frontier is
 $$
 P_{3,2,1-q}(c)=
 \begin{cases}
@@ -200,11 +200,11 @@ The narrow local box uses slope \(8/5\) and dimensions \(3/250,3/500\). The wide
 
 The first prefix ends at \(1174993/1350000>0.87\), so the two prefixes overlap and the runs cover the whole interval.
 
-The [moving anisotropy comparison](THREE-FEATURE-ANISOTROPY-COMPENSATION.md#continuous-extension-through-activation-067624) covers \([0.62499,0.69999]\). The replays [from activation 0.88 to 0.90](ROW-EFFICIENCY-Q88-Q90.md), [from 0.90 to 0.91](ROW-EFFICIENCY-Q90-Q91.md), and [from 0.91 to 0.955](ROW-EFFICIENCY-Q91-Q935.md) complete the comparison through \(q=0.955\).
+The [moving anisotropy comparison](THREE-FEATURE-ANISOTROPY-COMPENSATION.md#continuous-extension-through-activation-067624) covers \([0.62499,0.69999]\). The replays [from activation 0.88 to 0.90](ROW-EFFICIENCY-Q88-Q90.md), [from 0.90 to 0.91](ROW-EFFICIENCY-Q90-Q91.md), and [from 0.91 to 0.96](ROW-EFFICIENCY-Q91-Q935.md) complete the comparison through \(q=0.96\).
 
 ### A critical-cap bound for additional features
 
-Let \(\bar q\in(0.91829148,0.91829149)\) be the [padded equilateral stability threshold](EQUILATERAL-LOCAL-STABILITY.md#local-stability-when-additional-columns-are-allowed). For every \(m\ge4\) and \(\bar q\le q\le0.955\),
+Let \(\bar q\in(0.91829148,0.91829149)\) be the [padded equilateral stability threshold](EQUILATERAL-LOCAL-STABILITY.md#local-stability-when-additional-columns-are-allowed). For every \(m\ge4\) and \(\bar q\le q\le0.96\),
 \[
 c^*(m,2,1-q)\ge1/\sqrt2.
 \]

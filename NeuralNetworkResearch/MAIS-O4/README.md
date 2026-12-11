@@ -10,7 +10,7 @@ The [finite stationary-value selector](PLANAR-STATIONARY-FRONTIER.md) gives an e
 | --- | --- |
 | All sparsities at the first cap | [Exact equilateral minimum at \(c=1/2\)](RECIPROCAL-Q-SLABS.md). Below it at most two columns are stored and the loss is \((m-2)v\). |
 | Sufficiently high sparsity, all caps | [Three-feature frontier](UNIFORM-THREE-FEATURE-FRONTIER.md) and [five-feature frontier](HIGH-SPARSITY-FIVE-FEATURE-FRONTIER.md). The five-feature proof joins the saturated four-line branch to the interior branch and then reaches the pentagon cap and its plateau. |
-| \(0.62499\le q\le0.955\), all three-feature caps | [Global equilateral plateau](ROW-EFFICIENCY-FRONTIER.md) above the first packing cap, with \(c^*=1/2\). The [moving anisotropy comparison](THREE-FEATURE-ANISOTROPY-COMPENSATION.md) covers the lower end. |
+| \(0.62499\le q\le0.96\), all three-feature caps | [Global equilateral plateau](ROW-EFFICIENCY-FRONTIER.md) above the first packing cap, with \(c^*=1/2\). The [moving anisotropy comparison](THREE-FEATURE-ANISOTROPY-COMPENSATION.md) covers the lower end. |
 | \(0.72\le q\le0.785\) at the four-line cap | [Exact five-feature plateau](SECOND-CAP-ROW-REDUCTION.md) across \(1/\sqrt2\). |
 | \(0\le S\le10^{-8}\) at the five-line cap | [Left continuity and four-feature reduction](DENSE-PENTAGON-FOURIER-LOCALIZATION.md), with \(P_5=P_4+v\) for \(\cos(\pi/5)\le c\le\cos(\pi/5)+10^{-11}\). |
 | \(0\le S\le10^{-25}\), \(m\ge5\) | [Explicit critical-cap lower bound](DENSE-FIVE-CRITICAL-CAP.md), giving \(c^*>\cos(\pi/5)+10^{-11}\). |
@@ -46,4 +46,4 @@ node NeuralNetworkResearch/MAIS-O4/verify_dense_five_critical_cap.cjs
 node NeuralNetworkResearch/MAIS-O4/verify_dense_five_critical_cap.cjs --quantitative
 ~~~
 
-The theorem pages give the full replay for each activation cover, including the higher-activation tier tables for [0.88 to 0.90](ROW-EFFICIENCY-Q88-Q90.md), [0.90 to 0.91](ROW-EFFICIENCY-Q90-Q91.md), and [0.91 to 0.955](ROW-EFFICIENCY-Q91-Q935.md). The [Lean index](../Formal/README.md#o4-packing-and-row-efficiency) identifies the verified rank, stress, sparse-input transfer, and row-deficit lemmas.
+The theorem pages give the full replay for each activation cover, including the higher-activation tier tables for [0.88 to 0.90](ROW-EFFICIENCY-Q88-Q90.md), [0.90 to 0.91](ROW-EFFICIENCY-Q90-Q91.md), and [0.91 to 0.96](ROW-EFFICIENCY-Q91-Q935.md). The [Lean index](../Formal/README.md#o4-packing-and-row-efficiency) identifies the verified rank, stress, sparse-input transfer, and row-deficit lemmas.
