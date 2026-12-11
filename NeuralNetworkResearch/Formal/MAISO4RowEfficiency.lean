@@ -346,6 +346,16 @@ theorem three_edge_negative_radius_sq_le {a b p : ℝ} (hp : 0 ≤ p) (hp' : p <
   rw [hfactor] at hneg
   exact (not_lt_of_ge (mul_nonneg hp (sq_nonneg (a - b)))) hneg
 
+/-- A nonzero first component satisfying a two-block quadratic bound forces
+the product of the diagonal coefficients below the squared cross coefficient. -/
+theorem two_block_quadratic_budget {a b x y c : ℝ} (hb : 0 ≤ b) (hx : 0 < x)
+    (h : a * x ^ 2 + b * y ^ 2 ≤ 2 * c * x * y) : a * b ≤ c ^ 2 := by
+  have hscaled := mul_le_mul_of_nonneg_left h hb
+  have hproduct : 0 ≤ (c ^ 2 - a * b) * x ^ 2 := by
+    nlinarith only [hscaled, sq_nonneg (c * x - b * y)]
+  by_contra! hlt
+  exact (not_lt_of_ge hproduct) (mul_neg_of_neg_of_pos (sub_neg.mpr hlt) (sq_pos_of_pos hx))
+
 /-- The exact efficiency deficit for two opposite lines in the four-line frame. -/
 theorem opposite_pair_efficiency_gap {a c y : ℝ} (ha : 0 < a) (hc : 0 < c) (hy : 0 < y) :
     2 * (a + c) / (a + c + y) - (a / (a + y / 2) + c / (c + y / 2)) =
@@ -626,6 +636,7 @@ end
 #print axioms sum_gain_lt_of_row_budgets
 #print axioms three_edge_determinant_budget
 #print axioms three_edge_negative_radius_sq_le
+#print axioms two_block_quadratic_budget
 #print axioms opposite_pair_efficiency_gap
 #print axioms opposite_pair_deficit_ge_at_unit_mean
 #print axioms donor_efficiency_of_small_deficit

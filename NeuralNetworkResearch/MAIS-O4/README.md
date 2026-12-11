@@ -10,7 +10,7 @@ The [finite stationary-value selector](PLANAR-STATIONARY-FRONTIER.md) gives an e
 | --- | --- |
 | All sparsities at the first cap | [Exact equilateral minimum at \(c=1/2\)](RECIPROCAL-Q-SLABS.md). Below it at most two columns are stored and the loss is \((m-2)v\). |
 | Sufficiently high sparsity, all caps | [Three-feature frontier](UNIFORM-THREE-FEATURE-FRONTIER.md) and [five-feature frontier](HIGH-SPARSITY-FIVE-FEATURE-FRONTIER.md). The five-feature proof joins the saturated four-line branch to the interior branch and then reaches the pentagon cap and its plateau. |
-| \(0.69999\le q\le0.91\), all three-feature caps | [Global equilateral plateau](ROW-EFFICIENCY-FRONTIER.md) above the first packing cap. The weighted comparison also [certifies lower activation intervals](THREE-FEATURE-ANISOTROPY-COMPENSATION.md). |
+| \(0.69999\le q\le0.935\), all three-feature caps | [Global equilateral plateau](ROW-EFFICIENCY-FRONTIER.md) above the first packing cap. The weighted comparison also [certifies lower activation intervals](THREE-FEATURE-ANISOTROPY-COMPENSATION.md). |
 | \(0.62499\le q\le0.635\), all three-feature caps | [Continuous weighted equilateral plateau](THREE-FEATURE-ANISOTROPY-COMPENSATION.md#continuous-extension-through-activation-0635) and \(c^*=1/2\). |
 | \(0.72\le q\le0.785\) at the four-line cap | [Exact five-feature plateau](SECOND-CAP-ROW-REDUCTION.md) across \(1/\sqrt2\). |
 | \(0\le S\le10^{-8}\) at the five-line cap | [Left continuity and four-feature reduction](DENSE-PENTAGON-FOURIER-LOCALIZATION.md), with \(P_5=P_4+v\) at the cap and on a short right interval. |
@@ -24,6 +24,8 @@ The [full-rank and stationary-root proof](STATIONARY-CRITICAL-CAP.md) gives an e
 
 For sufficiently high sparsity, the [orthogonal block theorem](HIGH-SPARSITY-CRITICAL-CAP.md) gives \(c^*=1\) for each fixed \(n<m\le2n\). For three planar features, the [explicit sparse comparison](EXPLICIT-THREE-FEATURE-CRITICAL-CAP.md#6-extension-through-activation-0005) gives this conclusion through \(q=1/200\), with the balanced-pair loss at \(c=1\) and a strict gap below that cap. The exact planar equilateral regimes give \(c^*(3,2,S)=1/2\). The general selectors determine values by finite root and feasibility computations. Explicit phase evaluations outside the regimes above remain part of the research.
 
+For every one-excess architecture \(m=n+1\ge3\), the [explicit block comparison](EXPLICIT-ONE-EXCESS-CRITICAL-CAP.md#extension-to-the-larger-activation-interval) gives the exact balanced-pair loss and \(c^*=1\) for \(q\le1/(2000m^2)\).
+
 ## Verification entry points
 
 Run these from the repository root with Python and SymPy, or Node.js for the interval cover.
@@ -33,7 +35,8 @@ python -B NeuralNetworkResearch/MAIS-O4/verify_stationary_gram.py
 python -B NeuralNetworkResearch/MAIS-O4/verify_dense_circuit.py
 python -B NeuralNetworkResearch/MAIS-O4/verify_planar_stationary_frontier.py
 python -B NeuralNetworkResearch/MAIS-O4/verify_extended_sparse_three_cap.py
+python -B NeuralNetworkResearch/MAIS-O4/verify_one_excess_sparse_cap.py
 node NeuralNetworkResearch/MAIS-O4/verify_dense_pentagon_fourier.cjs
 ~~~
 
-The theorem pages give the full replay for each activation cover, including the higher-activation tier tables for [0.88 to 0.90](ROW-EFFICIENCY-Q88-Q90.md) and [0.90 to 0.91](ROW-EFFICIENCY-Q90-Q91.md). The [Lean index](../Formal/README.md#o4-packing-and-row-efficiency) identifies the verified rank, stress, sparse-input transfer, and row-deficit lemmas.
+The theorem pages give the full replay for each activation cover, including the higher-activation tier tables for [0.88 to 0.90](ROW-EFFICIENCY-Q88-Q90.md), [0.90 to 0.91](ROW-EFFICIENCY-Q90-Q91.md), and [0.91 to 0.935](ROW-EFFICIENCY-Q91-Q935.md). The [Lean index](../Formal/README.md#o4-packing-and-row-efficiency) identifies the verified rank, stress, sparse-input transfer, and row-deficit lemmas.

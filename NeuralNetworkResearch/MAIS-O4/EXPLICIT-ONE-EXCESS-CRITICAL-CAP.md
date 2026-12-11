@@ -1,5 +1,7 @@
 # An explicit sparse unit cap with one excess feature
 
+The [extended comparison](#extension-to-the-larger-activation-interval) proves the same result through \(q=1/(2000m^2)\) with an explicit loss gap at every smaller cap.
+
 Let \(m=n+1\ge3\), \(q=1-S\), and use the tied ReLU model with independent sparse-uniform coordinates. For
 \[
 0<q\le\frac{1}{20000m^2},
@@ -8,7 +10,7 @@ every unconstrained optimizer has one antipodal pair and \(m-2\) singleton colum
 \[
 c^*(m,m-1,1-q)=1,\qquad P_{m,m-1,1-q}(1)=F_2(1-q),
 \]
-where \(F_2\) is the unrestricted one-axis two-feature value. This improves the explicit \(10^{-29}m^{-14}\) range in the [general sparse block proof](HIGH-SPARSITY-CRITICAL-CAP.md). For \(m=3\) the [three-feature calculation](EXPLICIT-THREE-FEATURE-CRITICAL-CAP.md) gives the stronger \(q\le1/10000\).
+where \(F_2\) is the unrestricted one-axis two-feature value. This improves the explicit \(10^{-29}m^{-14}\) range in the [general sparse block proof](HIGH-SPARSITY-CRITICAL-CAP.md). For \(m=3\) the [three-feature calculation](EXPLICIT-THREE-FEATURE-CRITICAL-CAP.md) gives the stronger \(q\le1/200\).
 
 ## Joint singleton and pair localization
 
@@ -52,7 +54,7 @@ Z\le\sqrt T+\sqrt{(m-1)\sum_i Q_i}
     +\frac{\|(g_{ij}+\tilde h_{ij})_{i\ne j}\|_2}{\sqrt3}.
 \tag{3}
 \]
-The coefficient of \(\sqrt{mD}\) in the middle term is at most \(11/10\). For the entry discrepancy, positive edges contribute at most \((37/10)\sqrt{mD}\). On negative edges, the scaling error in undoing the column normalization has norm at most \((37/10)\sqrt{mD}\). Indeed \(|\sqrt{a_i a_j}-1|\le(51/100)(|a_i-1|+|a_j-1|)\), and the squared sum of the parenthesized expressions over directed pairs is at most \(4(m-1)\sum_i(a_i-1)^2\). The additional \(\rho\) discrepancy has norm at most \((19/5)\sqrt{mD}\sqrt{2F}\). Thus (3) gives
+The coefficient of \(\sqrt{mD}\) in the middle term is at most \(11/10\). For the entry discrepancy, positive edges contribute at most \((37/10)\sqrt{mD}\). On negative edges, the scaling error in undoing the column normalization has norm at most \((37/10)\sqrt{mD}\). Indeed \(|\sqrt{a_i a_j}-1|\le(51/100)(|a_i-1|+|a_j-1|)\), and the squared sum of the parenthesized expressions over directed pairs is at most \(4(m-1)\sum_i(a_i-1)^2\). The additional \(\rho\) discrepancy has norm at most \((127/125)(19/5)\sqrt{mD}\sqrt{2F}\). Thus (3) gives
 \[
 Z\le\sqrt T+(11/2)\sqrt{mD}(1+Z).
 \]
@@ -116,3 +118,49 @@ Their components on the one-dimensional perpendicular space have opposite signs,
 The inequality uses the triangle inequality and rationalization. Applying (2) and the lower bound on \(\lambda_{\min}(B)\) shows that the entry increase is at most \((119/100)U\). Its possible loss increase is at most \((2499/5000)q^2 U\), strictly below \((79/50)qv U\) over the stated \(q\) range.
 
 An optimizer must therefore have \(U=0\). The rank bound and \(g_{12}<0\) then force exact antipodality. The isolated singletons attain zero risk at unit squared length and zero bias, so those are their minimizing parameters. The remaining rows achieve precisely the [one-axis problem](../MAIS-O49/PROOF.md#3-general-mn-and-a-precise-rank-one-reduction). Since all unconstrained optima have coherence one, [compact attainment under each cap](ATTAINMENT-AND-PLANAR-JUMPS.md#1-a-common-compact-search-domain) rules out equality with the unconstrained loss for any \(c<1\).
+
+## Extension to the larger activation interval
+
+The same orthogonal-block characterization holds for every \(m=n+1\ge3\) and \(0<q\le1/(2000m^2)\). The antipodal pair is balanced by the [isolated two-feature comparison](EXPLICIT-THREE-FEATURE-CRITICAL-CAP.md#6-extension-through-activation-0005). Thus the unrestricted loss is the [balanced-pair scalar formula](../MAIS-O49/BALANCED-PAIR.md#1-exact-optimization-of-the-balanced-pair). In this range every smaller cap has a quantitative gap,
+\[
+P_{m,m-1,1-q}(c)-P_{m,m-1,1-q}(1)
+\ge\min\{(69/1000)q^2(1-c),q^3/96\},\qquad 0\le c\le1.
+\]
+
+### A quadratic bound on the negative spectral shortage
+
+For the Gram decomposition \(I-H+P\) above, assume \(0<\rho=\lambda_{\max}(H)\le1\) and \(F<2\), with \(F\) computed from \(\tilde H=H/\rho\). Let a nonzero kernel vector have positive and negative parts with norms \(u,v\). If one part vanishes, its Rayleigh quotient in \(I-H+P\) implies \(\rho=1\). Otherwise, denote the two induced negative submatrix spectral radii by \(\rho_+,\rho_-\). The kernel equation and the entrywise nonnegativity of both \(H,P\) give
+\[
+(1-\rho_+)u^2+(1-\rho_-)v^2\le 2\|P\|_{\rm op}uv .
+\]
+Each induced submatrix contributes at least \((\rho_\pm/\rho)^2\) to \(F\). To see this, normalize it by its own spectral radius and apply \(F\ge1\), using the Perron Cauchy–Schwarz proof above. On scaling back by \(s=\rho_\pm/\rho\le1\), \(f(sh)\ge s^2 f(h)\) for \(f(h)=h^2(2-h)\). A zero induced radius contributes zero. Therefore \(\min(\rho_+,\rho_-)\le\rho\sqrt{F/2}\). The quadratic inequality forces
+\[
+(1-\rho)(1-\rho\sqrt{F/2})\le\|P\|_{\rm op}^2 .
+\]
+This follows by comparing the square of the right side of the inequality with \(4(1-\rho_+)(1-\rho_-)u^2v^2\). The two-block quadratic inequality is [checked in Lean](../Formal/MAISO4RowEfficiency.lean). In particular \(F<1.28\) implies \((1-\rho)_+\le 5\|P\|_{\rm op}^2\), which also holds when \(\rho>1\).
+
+### Sharper localization
+
+On the same loss sublevel \(L\le q^2/3\), the [exact singleton profile](EXPLICIT-THREE-FEATURE-CRITICAL-CAP.md#exact-singleton-localization) gives \(.984\le a_i\le1.016\), \(|b_i|<.0088\), using \(q\le1/18000\) and \(mq\le1/6000\). These bounds again give \(U_i\ge.97Q_i\), \(\|G_+\|_F\le3.7\sqrt{mD}\), and \(\|P\|_F\le3.8\sqrt{mD}\). With \(\sqrt{mD}<.00746\), the initial comparison (3) gives \(Z<.65\). For its raw error bound \(5.5\sqrt{mD}(1+Z)\), the term involving \(|\rho-1|\) includes the scale \(a_{\max}\le1.016\) when undoing column normalization. The bound \(Z<.65\) gives \(F<1.28\), so the quadratic shortage estimate applies.
+
+Now use the one-sided doubleton comparison of the three-feature proof. For a negative edge, the perturbation needed to bound the ideal residual above by the actual one is at most \(\tilde h_{ij}(1-\rho\sqrt{a_i a_j})_+y\) in addition to the own slope and bias errors. For a nonnegative edge the ideal residual is zero. Consequently,
+\[
+Z\le\sqrt T+\left(1.1+\frac{3.7}{\sqrt3}
++1.016\cdot5\cdot(3.8)^2\sqrt2\,Z\sqrt{mD}\right)\sqrt{mD}
+<\sqrt T+3.75\sqrt{mD}.
+\]
+The budget (1) and Cauchy–Schwarz give \(F-1\le15.1mq\). The largest-edge argument after (4) gives \(1-t\le15.1m^2q/(1-15.1m^2q)\). The weak normalized squared sum in (5) is then below \(.0113\), with \(\rho\le1+\|P\|_F\). Thus \(|g_{ij}|<.11\) on all weak edges. The quadratic shortage gives \(g_{12}<-.97\).
+
+### Strict restoration and the capped gap
+
+Remove the weak edges as above. For each single directed removal, condition on every other as-yet-unreplaced interfering input, including the designated strong partner if present. They are all inactive with probability at least \(1-mq\). Including the replaced means and the current mean in the centered intercept gives \(|z|<.0089\). The [third-moment comparison](EXPLICIT-THREE-FEATURE-CRITICAL-CAP.md#averaged-curvature-and-restoration-of-antipodality) bounds \(\mathbb E|X-\mu|^3/v<.751\). On the all-inactive partner event the Jensen saving is at least \([1-2.1(.0089+.11\cdot.751/3)]qv g_{ij}^2\). The complement has possible cost at most \((3/2)qv g_{ij}^2\) by the global curvature lower bound. Thus the sum saves at least \(1.84qvU\).
+
+The strong-entry derivative remains above \(-.21\) on the pair-replacement segment by the perturbation estimate above with \(|z_i|<.0089\). The normalized singleton Gram has minimum eigenvalue above \(.84\), and the squared projections of the strong pair are below \(.014\). Converting their squared projections back into squared Gram entries costs at most \(\sqrt{1.016/.984}/(.984\cdot.84)\). Including the square-root difference term gives \(g_{12}+\sqrt{a_1a_2}\le1.25U\). The two-row loss cost is at most \(2(.21)(1.25)q^2 U\). This is strictly smaller than the savings for \(U>0\).
+
+On the sublevel, a cap \(c\) gives \(g_{12}+\sqrt{a_1a_2}\ge.984(1-c)\). Inserting this into the net restoration saving proves the term \((69/1000)q^2(1-c)\). Outside the sublevel, scaling the zero-bias antipodal pair lowers \(q^2/3\) by at least \(q^3/96\), as in the three-feature comparison. This trial has \(m-2\) exact orthogonal singletons, so its loss bound applies in every dimension here.
+
+Replay the rational comparisons from the repository root.
+
+~~~text
+python -B NeuralNetworkResearch/MAIS-O4/verify_one_excess_sparse_cap.py
+~~~
