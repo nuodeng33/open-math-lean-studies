@@ -1,0 +1,20 @@
+Local execution receipt, 2026-12-11
+Command: python verify_tilted_probe.py
+Exit status: 0
+Git blob SHA: 77a8e7262ca86c866a73fb913271307b12cf83e9
+Remote blob identical to executed source.
+
+Exact tilted comparison inequalities (L=4..64): 45811
+L= 4 step upper= 1/373248
+L= 5 step upper= 1/681472
+L= 8 step upper= 1/2515456
+L= 16 step upper= 1/18399744
+Exact locked-unit updates: 1920 negative-depth checks: 982
+Probe strip / outside-strip checks: 279 361
+Exact live-cone anchor checks: 400
+Scale-free live-cone mass (display): 0.01097029629233576
+L=4,m=2 exact subevent mass (display): 0.005610646228892999
+L=4,m=2 additional positive limiting mass (display): 0.00029667369379695057
+ALL EXACT CHECKS PASS
+
+Scope: exact rational finite checks, including controlled residuals; no claim that those sequences are actual infinite Logistic GD trajectories. The actual positive-measure infinite-switching and probe-barrier results are established by the classical proofs in the companion note. Gaussian formula decimals are display evaluations. No end-to-end Lean, independent referee review or full unconditional O8 probability limit.
