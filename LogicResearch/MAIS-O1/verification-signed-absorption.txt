@@ -1,0 +1,14 @@
+Execution receipt, 2026-12-11.
+The replay() function in verify_signed_absorption.js was executed directly in a JavaScript runtime before serialization and commit. The fetched script blob is 4d547739583bc0d2b700973574c7b39adcdf82fa. No additional remote-source execution is claimed.
+
+Exact signed reachability criterion: 1,800 spines / 37,598 valuation checks.
+Independent summaries, affine parity schedules: 1,408 spines / 29,668 valuation checks.
+Covered complementary cutoff cases among the latter: 1,212.
+Tautologies among all 1,800 spines: 570.
+Four giant-spine summary checks, length 3*2^180 = 4597486622597666575075041081450927550856217366550806528.
+Subset sum marker-core construction: 250 instances, 4,910 target overlap checks, 39,280 parity affine-correction checks.
+Biclique/induced three-edge rectangle criterion: all 512 binary 3x3 relations.
+XOR-rectangle factorization criterion: all 512 binary 3x3 flip tables.
+All assertions passed.
+
+Scope: finite Boolean, combinatorial, and exact integer checks. The script uses direct expansion for small instances and summary recurrence for the giant example. It does not check generated PA proof files, arithmetized syntax lemmas, actual charged proof-length constants, Lean or human referee verification. The universal results are classical arguments in SIGNED-ABSORPTION-AND-SYNCHRONIZATION.md. No universal linear O1 upper bound is claimed.
