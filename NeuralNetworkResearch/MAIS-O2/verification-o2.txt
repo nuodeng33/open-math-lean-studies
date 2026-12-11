@@ -1,0 +1,15 @@
+Execution receipt, 2026-12-11
+Command: python verify_o2_minimax.py
+Exit status: 0
+Git blob SHA: 5f33660c19728b368c8d13c76a6c388969d56389
+Remote blob confirmed identical to executed source after whitespace normalization and replay.
+
+Exact independent common-regret primal/dual checks: 60
+Exact graph randomization center LP checks: 35
+Scalar diameter-versus-risk counterexample: 455 rational mixtures checked
+Exact midpoint-anchor modulus checks: 36
+Regret repair/coupling constant checks: 343
+Noisy tree-search progress checks: all nodes at depths 1..5
+ALL EXACT CHECKS PASS
+
+Scope: finite arithmetic and structural tests. Universal proofs are classical; no end-to-end Lean, general CAD run or independent referee review.
