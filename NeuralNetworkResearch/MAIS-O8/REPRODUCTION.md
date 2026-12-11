@@ -1,4 +1,4 @@
-# O8 review draft and reproduction
+# O8 preprint v1 reproduction
 
 Fixed research input [a2bca20](https://github.com/nuodeng33/open-math-lean-studies/tree/a2bca20203a93a83f30b536eb70f1a681b87fa33/NeuralNetworkResearch/MAIS-O8). The local review sources are the files in this worktree or accompanying archive. The archive preserves the repository layout.
 
@@ -31,4 +31,4 @@ python -B verify_pure_mask.py
 tectonic MAIS-O8.tex
 ```
 
-The paper uses the established author and ORCID line, a References section, and an AI-assistance disclosure. The unposted progress text is in `MAIS-PROGRESS-DRAFT.md`.
+The paper uses the established author and ORCID line, a References section, and an AI-assistance disclosure.
