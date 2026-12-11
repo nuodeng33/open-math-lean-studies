@@ -1,4 +1,4 @@
-"""Generate exact tied row gain polynomials at q=21/40 and check their cover."""
+"""Bound one-axis loss at rational activations and interpolate by support weight."""
 
 import json
 from fractions import Fraction as Q
@@ -10,17 +10,19 @@ import sympy as sp
 
 from exact_support_loss import conditional_output
 from verify_equilateral_tangent_slab import SHAPE, row_moments
+from verify_four_line_cap import bernstein_lower_bound
 
 
-ACTIVATION = Q(21, 40)
-GAIN_CEILING = Q(5349, 20000)
+ANCHORS = tuple((Q(q), Q(loss)) for q, loss in (
+    ('.525', '.08255'), ('.535', '.08472'), ('.555', '.08909'), ('.580', '.09405'), ('.615', '.10022'),
+))
 RATIO, BIAS, SCALE = sp.symbols("r t s")
 MIDPOINT = {RATIO: sp.Rational(1, 2), BIAS: sp.Rational(1, 2)}
 
 
-def row_gain(own, off, bias, amplitude, positive):
+def row_gain(q, own, off, bias, amplitude, positive):
     """Gain in one bias chamber, with the reflected partner atom at one if positive."""
-    q, sparsity = ACTIVATION, 1-ACTIVATION
+    sparsity = 1-q
 
     def pp(value, degree):
         return value**degree if value.subs(MIDPOINT) > 0 else 0
@@ -72,43 +74,76 @@ def bernstein_table(gain):
     return [power, coefficients]
 
 
-def tables():
+def tables(q):
     for positive in (False, True):
         sign = []
         for strong in (True, False):
             own, off = (sp.Integer(1), RATIO) if strong else (RATIO, sp.Integer(1))
             amplitude = SCALE if strong else SCALE*RATIO
             edges = (-own, off-own, 0, off) if strong else (-own, 0, off-own, off)
-            sign.append([bernstein_table(row_gain(own, off, l+(u-l)*BIAS, amplitude, positive))
+            sign.append([bernstein_table(row_gain(q, own, off, l+(u-l)*BIAS, amplitude, positive))
                          for l, u in zip(edges, edges[1:])])
         yield sign
 
 
-def verify_constants():
-    q = ACTIVATION
+def trial_profile():
     u, v, beta, activation = SHAPE
-    shape = {u: Q(1, 2), v: Q(1, 2), beta: 5*q/4-Q(11, 24), activation: q}
-    h, c = (Q(moment.subs(shape)) for moment in row_moments(False, False))
-    triangle_loss = q-3*c*c/h
-    pair_floor = 2*q/3-GAIN_CEILING
+    shape = {u: Q(1, 2), v: Q(1, 2), beta: 5*activation/4-Q(11, 24)}
+    h, c = (sp.cancel(moment.subs(shape)) for moment in row_moments(False, False))
+    return activation, sp.cancel(activation-3*c*c/h)
+
+
+def verify_outer_bounds(q, pair_floor, ratio_floor):
     variance = q/3-q*q/4
     assert q/3*Q(5, 7)**2 > pair_floor
     assert 2*variance*Q(3, 4)**2 > pair_floor
-    assert variance*Q(47, 50)**2 > pair_floor
+    assert variance*(1-6*ratio_floor**2)**2 > pair_floor
 
+
+def verify_interpolation():
+    activation, trial = trial_profile()
+    q, pair_floor = ANCHORS[0]
+    triangle_loss = Q(trial.subs(activation, q))
     # Support weights at nearby activations change by at most these factors.
     radius = Q(1, 20000)
     ratio_error = radius/min(q, 1-q)
     gap = (1-ratio_error)**2*pair_floor-(1+ratio_error)**3*triangle_loss
     new_lower = q-radius
     assert new_lower/3*Q(5, 7)**2 > (1+ratio_error)**3*triangle_loss
+
+    numerator, denominator = sp.fraction(sp.cancel(trial.diff(activation, 2)))
+    slope_numerator, slope_denominator = sp.fraction(sp.cancel(activation/3*Q(5, 7)**2-trial))
+    derivative_sign = sp.sign(denominator.subs(activation, q))
+    slope_sign = sp.sign(slope_denominator.subs(activation, q))
+    for (left, floor_left), (right, floor_right) in zip(ANCHORS, ANCHORS[1:]):
+        span = ((left, right), (Q(0), Q(1)))
+        bounds = (derivative_sign*(denominator-numerator), derivative_sign*(denominator+numerator),
+                  slope_sign*slope_numerator, slope_sign*slope_denominator)
+        for expression in bounds:
+            assert bernstein_lower_bound(expression, (activation, BIAS), span) > 0
+        width = right-left
+        component = min(left, 1-right)
+        ratio_loss = (width/(2*component))**2
+        assert max(floor_left, floor_right) <= Q(1, 8)
+        endpoint_margin = min(floor_left-Q(trial.subs(activation, left)),
+                              floor_right-Q(trial.subs(activation, right)))
+        gap = min(gap, endpoint_margin-width**2/8-ratio_loss/8)
+
     coherence_gap = Q(1, 100000)
     assert 2*6**2 < 9**2 and 6*coherence_gap+81*coherence_gap**2 < gap
-    print(f"Exact loss gap on the activation interval > {float(gap):.9g}", flush=True)
+    assert gap > Q(8, 100000)
+    print(f"Exact interpolated loss gap > {float(gap):.9g}", flush=True)
 
 
 if __name__ == "__main__":
-    verify_constants()
-    data = {"rows": list(tables()), "threshold": [GAIN_CEILING.numerator, GAIN_CEILING.denominator]}
+    verify_interpolation()
     script = Path(__file__).with_suffix(".cjs")
-    subprocess.run(["node", str(script)], input=json.dumps(data), text=True, check=True)
+    def pair(value):
+        return [value.numerator, value.denominator]
+
+    for q, pair_floor in ANCHORS:
+        ratio_floor = Q(1, 10) if q == ANCHORS[0][0] else Q(1, 20)
+        verify_outer_bounds(q, pair_floor, ratio_floor)
+        data = {"rows": list(tables(q)), "activation": pair(q), "ratioFloor": pair(ratio_floor),
+                "threshold": pair(2*q/3-pair_floor)}
+        subprocess.run(["node", str(script)], input=json.dumps(data), text=True, check=True)

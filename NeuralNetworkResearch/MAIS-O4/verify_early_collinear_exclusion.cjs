@@ -3,12 +3,12 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const {point, add, sub, mul, div, square} = require("./verify_four_line_global_localization.cjs");
-const {rows, threshold} = JSON.parse(fs.readFileSync(0, "utf8"));
+const {rows, activation, ratioFloor, threshold} = JSON.parse(fs.readFileSync(0, "utf8"));
 const rational = (n, d) => {
     assert(Number.isSafeInteger(n) && Number.isSafeInteger(d) && d > 0);
     return div(point(n), point(d));
 };
-const q = rational(21, 40);
+const q = rational(...activation);
 const qThird = div(q, point(3));
 const variance = sub(qThird, div(square(q), point(4)));
 const gainCeiling = rational(...threshold)[0];
@@ -72,7 +72,7 @@ function verifyBox(ratio, scale, sign) {
 }
 
 function verifyCover(sign) {
-    const pending = [[[rational(1, 10)[0], 1], [0.25, 6], 0]];
+    const pending = [[[rational(...ratioFloor)[0], 1], [0.25, 6], 0]];
     let accepted = 0;
     while (pending.length) {
         const [r, s, depth] = pending.pop();
@@ -92,4 +92,4 @@ function verifyCover(sign) {
     return accepted;
 }
 
-console.log(JSON.stringify({negativeLeaves: verifyCover(0), positiveLeaves: verifyCover(1)}));
+console.log(JSON.stringify({activation, negativeLeaves: verifyCover(0), positiveLeaves: verifyCover(1)}));
