@@ -104,7 +104,7 @@ function biasTables(biasSteps) {
   return {loLeakage, loMean, numUpper};
 }
 
-function verify(qLo, qHi, floorNum, floorDen, biasSteps) {
+function rowGainUpper(qLo, qHi, biasSteps) {
   const qDen = 1000n;
   const {loLeakage, loMean, numUpper} = biasTables(biasSteps);
   const gainCache = new Map();
@@ -163,6 +163,11 @@ function verify(qLo, qHi, floorNum, floorDen, biasSteps) {
     return gain;
   }
 
+  return gainUpper;
+}
+
+function verify(qLo, qHi, floorNum, floorDen, biasSteps) {
+  const gainUpper = rowGainUpper(qLo, qHi, biasSteps);
   let cells = 0;
   let maxDepth = 0;
   const goal = Number(BigInt(gainScale) * (5n * floorDen - 3n * floorNum) / (3n * floorDen));
@@ -189,5 +194,9 @@ function verify(qLo, qHi, floorNum, floorDen, biasSteps) {
   console.log(`q in [${qLo}/1000, ${qHi}/1000]: ${cells} boxes across 180 rank-ordered graphs, depth ${maxDepth}`);
 }
 
-verify(0n, 82n, 1n, 3n, 64);
-verify(82n, 87n, 349n, 1000n, 160);
+if (require.main === module) {
+  verify(0n, 82n, 1n, 3n, 64);
+  verify(82n, 87n, 349n, 1000n, 160);
+}
+
+module.exports = {rowGainUpper, ratioScale, ratioCeiling, gainScale};

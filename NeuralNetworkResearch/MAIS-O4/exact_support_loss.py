@@ -1,6 +1,7 @@
 """Exact conditional cube moments for rational tied ReLU models."""
 
 from fractions import Fraction as Q
+from functools import cache
 from itertools import product
 from math import comb, factorial, prod
 
@@ -174,8 +175,20 @@ def check_second_rational_square():
     assert bernstein_lower_bound(difference,(q,dummy),intervals) > 0
 
 
-def pentagon_trial_loss(q, norm_sq, bias):
+def cyclic_trial_loss(q, row, bias):
+    """Loss when every row is a cyclic relabeling of the first row."""
     from sympy import expand
+
+    width = len(row)
+    losses = [Q(0)] * (width + 1)
+    for support in product((0, 1), repeat=width):
+        entries = tuple(value for value, on in zip(row, support) if on)
+        square, cross = conditional_output(entries, bias, 0 if support[0] else None)
+        losses[sum(support)] += width * (Q(support[0], 3) + square - cross)
+    return expand(sum(value * q**k * (1-q)**(width-k) for k, value in enumerate(losses)))
+
+
+def pentagon_trial_loss(q, norm_sq, bias):
     epsilon = Q(1,10**6)
     root_hi = 2236068*epsilon
     assert (root_hi-epsilon)**2 < 5 < root_hi**2
@@ -183,14 +196,7 @@ def pentagon_trial_loss(q, norm_sq, bias):
     inner,outer = norm_sq*(root_hi-1)/4,-norm_sq*(1+root_hi)/4
     assert norm_sq/4 < 1 and norm_sq+2*inner < 3
     row = (norm_sq,inner,outer,outer,inner)
-    losses = [Q(0)]*6
-    for support in product((0,1),repeat=5):
-        entries = tuple(value for value,on in zip(row,support) if on)
-        square,cross = conditional_output(entries,bias,0 if support[0] else None)
-        losses[sum(support)] += 5*(Q(support[0],3)+square-cross)
-
-    sparsity = 1-q
-    loss = expand(sum(value*q**k*sparsity**(5-k) for k,value in enumerate(losses)))
+    loss = cyclic_trial_loss(q, row, bias)
     assert loss.subs(q,0) == 0
     return loss,60*epsilon*q
 
@@ -228,18 +234,21 @@ def check_third_planar_jump_trial():
     assert bernstein_lower_bound(margin,(q,dummy),intervals) > 0
 
 
+@cache
+def two_leakage_cost_lower(u):
+    from verify_five_line_cap import leakage, numerator
+
+    if u >= 1:
+        return Q(1,3)-Q(1,3)/(1+2*u*u)
+    thresholds = [u*Q(i,512) for i in range(513)]
+    gain = max(numerator(lo)/(12*(1+leakage(u,hi)))
+               for lo,hi in zip(thresholds,thresholds[1:]))
+    return Q(1,3)-gain
+
+
 def check_pentagon_two_edge_bound():
     from sympy import cancel, symbols
-    from verify_five_line_cap import leakage, numerator
     from verify_four_line_cap import bernstein_lower_bound
-
-    def two_leakage_cost_lower(u):
-        if u >= 1:
-            return Q(1,3)-Q(1,3)/(1+2*u*u)
-        thresholds = [u*Q(i,512) for i in range(513)]
-        gain = max(numerator(lo)/(12*(1+leakage(u,hi)))
-                   for lo,hi in zip(thresholds,thresholds[1:]))
-        return Q(1,3)-gain
 
     knots = (Q(4,5),Q(17,20),Q(9,10),Q(1),Q(23,20),Q(13,10),Q(3,2),Q(2))
     assert (8*Q(13,20)-3)**2 < 5
@@ -271,6 +280,58 @@ def check_pentagon_orientation_trials():
         assert bernstein_lower_bound(margin, (q, dummy), ((lo, hi), (Q(0), Q(1)))) > 0
 
 
+def check_six_line_cap_exclusion():
+    from sympy import cancel, symbols
+    from verify_five_line_cap import profile_bounds
+    from verify_four_line_cap import bernstein_lower_bound
+
+    q, dummy = symbols("q dummy")
+    S = 1-q
+    variance = q/3-q**2/4
+    own = Q(43, 25)
+    row = tuple(own * x for x in (1, Q(1, 2), -Q(1, 2), -1, -Q(1, 2), Q(1, 2)))
+    loss = cyclic_trial_loss(q, row, -own * Q(7, 20))
+    # These are the pentagon root brackets checked by verify_five_line_cap.
+    (lo_gain, hi_gain), _ = profile_bounds(
+        (Q(30901699, 10**8), Q(30901700, 10**8)),
+        (Q(2060600, 10**7), Q(2060601, 10**7)), 2,
+    )
+    assert 0 < lo_gain <= hi_gain
+    pentagon_floor = Q(79, 1000)
+    assert 5*(Q(1, 3)-hi_gain) > pentagon_floor
+    five_columns = variance + pentagon_floor*q*S**4 - Q(5, 4)*q**2*S**3
+    # The last column uses the path lower bounds in verify_six_line_path.cjs.
+    regimes = (
+        (Q(867, 1000), Q(1, 500), Q(43, 50), Q(493, 1000), Q(153, 1000), Q(1, 50), Q(4178, 10000)),
+        (Q(7, 8), Q(19, 1000), Q(814, 1000), Q(432, 1000), Q(14, 100), Q(9, 1000), Q(3475, 10000)),
+    )
+    for cap, delta, high, low, edge_floor, endpoint, path_floor in regimes:
+        # Enclose cos(pi/6), then apply the quadratic and cubic trigonometric bounds.
+        cos_lo = Q(43301, 50000)
+        assert cos_lo**2 < Q(3, 4) < cap**2
+        assert cos_lo*(1-delta**2/2) + (delta-delta**3/6)/2 > cap
+        assert cos_lo*(1-(5*delta)**2/2) - 5*delta/2 > high
+        assert (1-(4*delta)**2/2)/2 - cap*4*delta > low
+        assert delta < Q(3, 42)
+
+        end = Q(3)
+        assert two_leakage_cost_lower(end)/2 > edge_floor
+        pending = [(high, end)]
+        while pending:
+            lo, hi = pending.pop()
+            if (two_leakage_cost_lower(lo) + two_leakage_cost_lower(high**2/hi))/2 >= edge_floor:
+                continue
+            assert hi-lo > Q(1, 10000)
+            mid = (lo+hi)/2
+            pending.extend(((lo, mid), (mid, hi)))
+
+        three_high_edges = 3*edge_floor*q*S**5 - Q(9, 8)*q**2*S**4
+        path = path_floor*q*S**5
+        intervals = ((Q(0), endpoint), (Q(0), Q(1)))
+        for comparison in (three_high_edges, path, five_columns, 2*variance):
+            assert bernstein_lower_bound(cancel((comparison-loss)/q), (q, dummy), intervals) > 0
+
+
 if __name__ == "__main__":
     check_exact_losses()
     check_second_planar_jump_trial()
@@ -278,4 +339,5 @@ if __name__ == "__main__":
     check_third_planar_jump_trial()
     check_pentagon_two_edge_bound()
     check_pentagon_orientation_trials()
-    print("exact support losses, packing jumps and pentagon orientation trials passed")
+    check_six_line_cap_exclusion()
+    print("exact support losses, packing jumps, pentagon orientations and six-line exclusion passed")
