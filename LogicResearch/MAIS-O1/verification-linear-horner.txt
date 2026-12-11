@@ -1,0 +1,15 @@
+Execution receipt, 2026-12-11.
+The replay() function in verify_linear_horner.js was actually executed in a JavaScript runtime before serializing and committing its source.
+Remote script blob: af7cb7ef27de5f2ada348ff392fac7c2adcb7b5c
+
+400 finite raw grammars
+5,600 output-field comparisons
+23,261 affine-rule comparisons with direct Horner evaluation
+455 specified positive equality comparisons
+Maximum observed normalized rule ratio: 1.701079552657375 (finite test statistic, not a proven constant).
+Huge independent word descriptions of length 2535301200456458802993406410752 = 2^101, joint binary grammar 306 rules.
+The huge words' equality was checked by exact periodic phase and length; 200 additional modular comparisons passed.
+1,000 abstract step-function plateau checks passed.
+
+All assertions passed.
+Scope: finite string and arithmetic recurrences and toy step functions. Small cases use explicit strings; the large periodic case is not expanded. No actual PA proof file, complete proofhood checker, formalized Löb conversion, shortest-proof search, Lean theorem, or independent referee validation. This is not a proof of the universal asymptotic theorems; see the mathematical arguments in LINEAR-CODE-CERTIFICATES-AND-STAIRCASES.md.
