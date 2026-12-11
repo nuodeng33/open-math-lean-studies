@@ -2,14 +2,14 @@
 
 The [high-width proof](HIGH-WIDTH-COUNTEREXAMPLE.md) refutes the original conjecture at $p=5$, $H\ge125$. A two-direction quadratic sublevel estimate and an angular integral give the local coefficient lower bound at every exact fit. A full-rank exact fit in the prescribed norm ball has two active mixed-frequency cancelling units and attains the bound $125/2$.
 
-The first non-vacuous width remains a separate problem.
+The [width-nine proof](WIDTH-NINE-COUNTEREXAMPLE.md) gives a strict separation at the first non-vacuous width. Every minimizer in the specified ball has an active mixed-frequency neuron because $205/4<103/2$.
 
 | Requirement at $p=5,H=9$ | Status |
 | --- | --- |
 | Mixed-frequency exact fit in the required ball with $\lambda\le51.25$ | The [width-nine upper bound](WIDTH-NINE-UPPER-BOUND.md) uses the published width-eight exact model, a 22-dimensional local exact-fit manifold, and a product sublevel-volume estimate after padding. |
-| Uniform lower bound on the learning coefficient for exact fits with only single-frequency active units | Open in parts of $4+4+1$. The [occupancy theorem](SINGLE-FREQUENCY-OCCUPANCY.md) gives four types up to exchange. The other three satisfy $\lambda\ge51.5$. The [exact low-rank fits](SINGLE-FREQUENCY-RANK-COUNTEREXAMPLE.md) have ranks 102 and 101 inside the prescribed ball, with $\lambda\ge51.5$ at both. |
+| Uniform lower bound on the learning coefficient for exact fits with only single-frequency active units | All four types from the [occupancy theorem](SINGLE-FREQUENCY-OCCUPANCY.md) satisfy $\lambda\ge51.5$. The [exact low-rank fits](SINGLE-FREQUENCY-RANK-COUNTEREXAMPLE.md) have ranks 102 and 101 inside the prescribed ball, with $\lambda\ge51.5$ at both. |
 
-Within $4+4+1$, the [uncoupled case](UNCOUPLED-FOURIER-LEARNING-COEFFICIENT.md) has $\lambda\ge51.5$ and the [one-sided case](ONE-SIDED-FOURIER-COUPLING.md) has $\lambda\ge52$. For both-sided coupling, $\lambda\ge51.5$ holds for repeated harmonic pairs with [balanced amplitudes](BALANCED-REPEATED-PAIR-COUPLING.md) or [unequal reciprocal amplitudes](UNEQUAL-REPEATED-PAIR-COUPLING.md). The [full harmonic rank analysis](DOUBLE-COUPLED-FULL-HARMONIC-RANK.md) proves rank at least 103 for two rank-four harmonic blocks. It also gives the rank-three restriction forced by two shared auxiliary readout lines.
+The [complete $4+4+1$ coverage](FOUR-FOUR-ONE-COVERAGE.md) includes both-sided coupling, in addition to the uncoupled and one-sided cases. It uses the scalar quotient supports and the harmonic ranks, including the singular principal-landing and shared-line branches.
 
 For rank-three harmonic blocks, the [two support-three case](DOUBLE-COUPLED-RANK-THREE-BOUNDS.md#two-quotient-supports-of-size-three) has rank at least 103. A [support-three split opposite repeated auxiliary harmonics](DOUBLE-COUPLED-RANK-THREE-BOUNDS.md#a-quotient-split-opposite-repeated-auxiliary-harmonics) also satisfies $\lambda\ge51.5$. The [support-four analysis](DOUBLE-COUPLED-SUPPORT-FOUR.md) gives $\lambda\ge51.5$ throughout that branch, including aligned matched phases. The [repeated auxiliary pair opposite a reflected pair](DOUBLE-COUPLED-REPEAT-REFLECTION.md) has rank at least 103.
 
