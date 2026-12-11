@@ -97,54 +97,77 @@ theorem input_integrable {m : ℕ} {s : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 1)
   letI : IsProbabilityMeasure (inputLaw m s) := by unfold inputLaw; infer_instance
   exact continuous_integrable_on_support isCompact_Icc (inputLaw_ae_unit m hs hs') hf
 
-/-- The all-uniform component remains in the input law with mass `(1 - s)^m`. -/
-theorem all_active_inputLaw_le (m : ℕ) {s : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 1) :
-    (ENNReal.ofReal (1 - s)) ^ m • inputLaw m 0 ≤ inputLaw m s := by
-  let q := ENNReal.ofReal (1 - s)
-  have hcoord : q • coordinateLaw 0 ≤ coordinateLaw s := by
-    have hdense : coordinateLaw 0 = volume.restrict (Icc (0 : ℝ) 1) := by simp [coordinateLaw]
-    rw [hdense, coordinateLaw]
-    refine Measure.le_iff'.mpr fun t => ?_
-    rw [Measure.add_apply]
-    exact le_add_left le_rfl
-  change q ^ m • inputLaw m 0 ≤ inputLaw m s
+private theorem smul_inputLaw_le (m : ℕ) {s t : ℝ} {q : ENNReal}
+    (hs : 0 ≤ s) (hs' : s ≤ 1) (ht : 0 ≤ t) (ht' : t ≤ 1)
+    (hcoord : q • coordinateLaw t ≤ coordinateLaw s) :
+    q ^ m • inputLaw m t ≤ inputLaw m s := by
   letI := coordinateLaw_probability hs hs'
-  letI := coordinateLaw_probability (s := 0) le_rfl zero_le_one
+  letI := coordinateLaw_probability ht ht'
   induction m with
   | zero =>
-    have hdense : inputLaw 0 0 = inputLaw 0 s := by
+    have hempty : inputLaw 0 t = inputLaw 0 s := by
       unfold inputLaw
       congr 1
       funext i
       exact Fin.elim0 i
-    simp [hdense]
+    simp [hempty]
   | succ m ih =>
-    letI : IsProbabilityMeasure (inputLaw m 0) := inputLaw_probability m le_rfl zero_le_one
+    letI : IsProbabilityMeasure (inputLaw m t) := inputLaw_probability m ht ht'
     letI : IsProbabilityMeasure (inputLaw m s) := inputLaw_probability m hs hs'
-    letI : IsFiniteMeasure (q ^ m • inputLaw m 0) :=
-      Measure.smul_finite _ (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
     let e := (MeasurableEquiv.piFinSuccAbove (fun _ : Fin (m + 1) => ℝ) 0).symm
-    have h0 : MeasurePreserving e ((coordinateLaw 0).prod (inputLaw m 0)) (inputLaw (m+1) 0) :=
-      (measurePreserving_piFinSuccAbove (fun _ => coordinateLaw 0) 0).symm _
+    have hT : MeasurePreserving e ((coordinateLaw t).prod (inputLaw m t)) (inputLaw (m+1) t) :=
+      (measurePreserving_piFinSuccAbove (fun _ => coordinateLaw t) 0).symm _
     have hS : MeasurePreserving e ((coordinateLaw s).prod (inputLaw m s)) (inputLaw (m+1) s) :=
       (measurePreserving_piFinSuccAbove (fun _ => coordinateLaw s) 0).symm _
-    have hprod : (q • coordinateLaw 0).prod (q ^ m • inputLaw m 0) ≤
+    have hprod : (q • coordinateLaw t).prod (q ^ m • inputLaw m t) ≤
         (coordinateLaw s).prod (inputLaw m s) := by
       refine Measure.le_iff.mpr fun t ht => ?_
       simp only [Measure.prod_apply ht]
       exact lintegral_mono_fn' hcoord fun _ => Measure.le_iff'.mp ih _
-    have hright : (coordinateLaw 0).prod (q ^ m • inputLaw m 0) =
-        q ^ m • (coordinateLaw 0).prod (inputLaw m 0) := by
+    have hright : (coordinateLaw t).prod (q ^ m • inputLaw m t) =
+        q ^ m • (coordinateLaw t).prod (inputLaw m t) := by
       calc
-        _ = Measure.map Prod.swap ((q ^ m • inputLaw m 0).prod (coordinateLaw 0)) :=
+        _ = Measure.map Prod.swap ((q ^ m • inputLaw m t).prod (coordinateLaw t)) :=
           Measure.prod_swap.symm
         _ = _ := by rw [Measure.prod_smul_left, Measure.map_smul, Measure.prod_swap]
     calc
-      q ^ (m+1) • inputLaw (m+1) 0 =
-          Measure.map e ((q • coordinateLaw 0).prod (q ^ m • inputLaw m 0)) := by
-        rw [Measure.prod_smul_left, hright, smul_smul, Measure.map_smul, h0.map_eq, pow_succ']
+      q ^ (m+1) • inputLaw (m+1) t =
+          Measure.map e ((q • coordinateLaw t).prod (q ^ m • inputLaw m t)) := by
+        rw [Measure.prod_smul_left, hright, smul_smul, Measure.map_smul, hT.map_eq, pow_succ']
       _ ≤ Measure.map e ((coordinateLaw s).prod (inputLaw m s)) := Measure.map_mono hprod e.measurable
       _ = inputLaw (m+1) s := hS.map_eq
+
+/-- A lower bound on both one-coordinate mixture weights transfers to every
+nonnegative continuous payoff on the product input law. -/
+theorem integral_ge_of_component_weights {m : ℕ} {s t c : ℝ}
+    (hs : 0 ≤ s) (hs' : s ≤ 1) (ht : 0 ≤ t) (ht' : t ≤ 1)
+    (hc : 0 ≤ c) (hzero : c * t ≤ s) (huniform : c * (1 - t) ≤ 1 - s)
+    {f : (Fin m → ℝ) → ℝ} (hf : Continuous f) (hn : ∀ x, 0 ≤ f x) :
+    c ^ m * (∫ x, f x ∂inputLaw m t) ≤ ∫ x, f x ∂inputLaw m s := by
+  have hzero' : ENNReal.ofReal c * ENNReal.ofReal t ≤ ENNReal.ofReal s := by
+    rw [← ENNReal.ofReal_mul hc]
+    exact ENNReal.ofReal_le_ofReal hzero
+  have huniform' : ENNReal.ofReal c * ENNReal.ofReal (1 - t) ≤ ENNReal.ofReal (1 - s) := by
+    rw [← ENNReal.ofReal_mul hc]
+    exact ENNReal.ofReal_le_ofReal huniform
+  have hcoord : ENNReal.ofReal c • coordinateLaw t ≤ coordinateLaw s := by
+    refine Measure.le_iff'.mpr fun A => ?_
+    simp only [coordinateLaw, Measure.smul_apply, Measure.add_apply, smul_eq_mul]
+    rw [mul_add, ← mul_assoc, ← mul_assoc]
+    exact add_le_add (mul_le_mul_right' hzero' _) (mul_le_mul_right' huniform' _)
+  have h := integral_mono_measure (smul_inputLaw_le m hs hs' ht ht' hcoord)
+    (Filter.Eventually.of_forall hn) (input_integrable hs hs' hf)
+  rwa [integral_smul_measure, ENNReal.toReal_pow, ENNReal.toReal_ofReal hc, smul_eq_mul] at h
+
+/-- The all-uniform component remains in the input law with mass `(1 - s)^m`. -/
+theorem all_active_inputLaw_le (m : ℕ) {s : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 1) :
+    (ENNReal.ofReal (1 - s)) ^ m • inputLaw m 0 ≤ inputLaw m s := by
+  refine smul_inputLaw_le m hs hs' le_rfl zero_le_one ?_
+  have hdense : coordinateLaw 0 = volume.restrict (Icc (0 : ℝ) 1) := by simp [coordinateLaw]
+  rw [hdense, coordinateLaw]
+  refine Measure.le_iff'.mpr fun A => ?_
+  rw [Measure.add_apply]
+  exact le_add_left le_rfl
 
 /-- Dense comparisons transfer by keeping only the all-active input component. -/
 theorem all_active_integral_le {m : ℕ} {s : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 1)

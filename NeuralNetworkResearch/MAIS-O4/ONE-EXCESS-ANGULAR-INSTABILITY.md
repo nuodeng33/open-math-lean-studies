@@ -48,3 +48,29 @@ python -B NeuralNetworkResearch/MAIS-O4/verify_one_excess_angular_instability.py
 ~~~
 
 The replay checks the bias bracket, local Hessian, 258 exterior Bernstein boxes, and 10 boxes outside the equal-ratio local neighborhood. It also checks the strict upper bound on the angular coefficient. The matrix efficiency identity is formalized separately; the proof using moments and the angular comparison is classical.
+
+## A quantitative exclusion near activation \(21/40\)
+
+For every \(n\ge2\) and \(|q-21/40|\le 1/20000\), every unrestricted optimizer with \(n+1\) features has coherence strictly less than \(1-1/100000\). The balanced antipodal model remains a strict local minimum in this interval. [Local stability](THREE-FEATURE-SPARSE-FIRST-CAP-SEPARATION.md#a-separated-first-departure-from-the-balanced-pair)
+
+At \(q_0=21/40\) use the equilateral trial with normalized bias \(5q_0/4-11/24\) and its optimal common amplitude. Its loss is below \(0.082416937\). We bound the loss of the entire two-feature one-axis sector below by
+\[
+F_2(1-q_0)\ \ge\ 2q_0/3-5349/20000\ =\ 0.08255.
+\]
+Write the squared lengths as \(\sigma,\sigma r^2\) with \(0\le r\le1\). If \(\sigma\ge6\), the own-active loss of the bigger row is at least \((q_0/3)((\sigma-1)/(\sigma+1))^2>0.08255\), by the optimal one-uniform-input loss at fixed slope. For any physical own slope \(a\le1\), the row risk is at least \(v(1-a)^2\). Indeed, conditional on the other input, the residual \(x-(ax+b)_+\) increases by at least \((1-a)(x-y)\) from \(y\) to \(x\ge y\). The independent-copy variance formula applied to this residual gives the lower bound. Applying it to both rows excludes \(\sigma\le1/4\); applying it to the smaller row excludes \(r\le1/10\) when \(\sigma\le6\).
+
+On the remaining rectangle the strong and weak normalized scores have \((\mathrm{own},\mathrm{off})=(1,r)\) and \((r,1)\), with amplitudes \(\sigma\) and \(\sigma r\). A positive cross entry is represented by reflecting the normalized partner, which moves its atom from zero to one and shifts the normalized bias. For a normalized row \(uX-wY+b\) the clipped affine score is dead for \(b\le-u\) and affine for \(b\ge w\). In the affine chamber its gain is bounded above by the gain after optimizing the affine intercept without a constraint. The intermediate chambers have endpoints \(-u,0,w-u,w\) in sorted order. Successive one-variable positive-part integration expresses each actual row gain \(2sC-s^2H\), at its tied amplitude \(s\), as a polynomial in the scaled bias coordinate on that chamber with rational coefficients in \((r,\sigma)\). The generator independently checks rational samples against the support integral formula.
+
+The interval verifier covers the full \((r,\sigma)\) rectangle for both signs and evaluates Bernstein upper bounds on every bias chamber. Each accepted rectangle gives a sum of the two row gain bounds below \(5349/20000\). The replay checks 103,673 negative-entry leaves and 3,655 positive-entry leaves, with the same common amplitude retained in both gains.
+
+~~~text
+python -B NeuralNetworkResearch/MAIS-O4/verify_early_collinear_exclusion.py
+~~~
+
+Write \(u_0=|q-q_0|/\min(q_0,1-q_0)\). At activation \(q\) the weight of each two-coordinate support is at least \((1-u_0)^2\) times its weight at \(q_0\), while each three-coordinate support weight is at most \((1+u_0)^3\) times its old weight. Consequently the same fixed equilateral trial beats \(F_2(1-q)\) by more than \(8.96\cdot 10^{-5}\) on the stated interval. Pad it with exact singletons for larger widths. [Lean product-law transfer](../Formal/MAISSparseUniform.lean)
+
+Every column of an unrestricted optimizer has squared length below \(6\) by the own-active row bound. For any pair correlation \(\rho\), condition on the other inputs and replace its entry by the signed collinear entry while keeping both squared lengths and shifted biases. As in the [uniform middle-plateau bound](DENSE-CRITICAL-CAP.md#uniform-explicit-subunit-cap-on-the-middle-plateau), the new two-row prediction differs by norm at most \(9(1-\rho)\) in the product \(L^2\) space. With optimizer loss \(L\le1/9\), this gives
+\[
+F_2(1-q)\le L+6(1-\rho)+81(1-\rho)^2 .
+\]
+For \(1-\rho\le1/100000\) the last two terms sum to less than the certified loss gap, giving the strict coherence bound.

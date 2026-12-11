@@ -104,6 +104,8 @@ Run `python -B NeuralNetworkResearch/MAIS-O4/verify_dense_critical_cap.py` from 
 
 At \(q=14/25\), the [exact collinear minimum and angular perturbation](ONE-EXCESS-ANGULAR-INSTABILITY.md) give \(c^*(n+1,n,11/25)<1\) for every \(n\ge2\). The strict inequality persists for \(q\) in an open neighborhood of \(14/25\), since the unrestricted value and the collinear value \(F_2(1-q)\) are continuous by the common compact parameter domain.
 
+The [tied-amplitude exclusion near \(21/40\)](ONE-EXCESS-ANGULAR-INSTABILITY.md#a-quantitative-exclusion-near-activation-2140) gives \(c^*(n+1,n,1-q)<1-1/100000\) for \(|q-21/40|\le1/20000\) and every \(n\ge2\).
+
 The three-feature comparison gives a further transfer to arbitrary \(n\). In every regime where all three-feature unrestricted optima are equilateral, their loss is strictly below \(F_2\), since the collinear pair and singleton attain \(F_2\) in two dimensions. Embedding the equilateral model with \(n-2\) additional orthogonal singletons retains this strict bound in width \(n\). Consequently \(c^*(n+1,n,S)<1\) on all of those activation intervals, including the [certified continuous interval](ROW-EFFICIENCY-FRONTIER.md) and the [weighted-anisotropy intervals](THREE-FEATURE-ANISOTROPY-COMPENSATION.md). This comparison excludes collinearity without identifying the optimal cap in higher dimensions.
 
 ### Uniform explicit subunit cap on the middle plateau
