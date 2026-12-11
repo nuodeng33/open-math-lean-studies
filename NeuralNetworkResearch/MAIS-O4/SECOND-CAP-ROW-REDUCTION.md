@@ -1,6 +1,6 @@
 # Continuity at the second planar packing cap at intermediate sparsity
 
-Write $q=1-S$ and $v_0=q/3-q^2/4$. There is a common open interval of caps containing $1/\sqrt2$ on which, for every $q\in[0.72,0.76]$, the exact five-feature frontier is $q-3A(q)+2v_0$, the loss of the optimized equilateral model plus two dropped features. In particular there is no downward jump at the second packing cap throughout this activation interval.
+Write $q=1-S$ and $v_0=q/3-q^2/4$. There is a common open interval of caps containing $1/\sqrt2$ on which, for every $q\in[0.72,0.77]$, the exact five-feature frontier is $q-3A(q)+2v_0$, the loss of the optimized equilateral model plus two dropped features. In particular there is no downward jump at the second packing cap throughout this activation interval.
 
 At $c_4=1/\sqrt2$, a model with four nonzero planar columns has equally spaced projective lines. Each row sees two adjacent columns and is orthogonal to the opposite column. The [three-feature all-cap theorem](ROW-EFFICIENCY-FRONTIER.md) and the row comparisons cover the same closed activation interval. Compactness extends the four-column exclusion to a common interval of caps around $c_4$.
 
@@ -32,9 +32,30 @@ The verifier checks $F\le T-\epsilon+K\underline D$ on the opposite row and uses
 
 For $q\in[0.754,0.76]$ the shortest row satisfies $F<\mu^2+Kp$. Apply the [compensating row comparison](ROW-EFFICIENCY-FRONTIER.md#a-compensating-gain-bound-for-tied-rows) to the other three, with $R=18/5$ and slack $1/10000$. A ratio exceeding $R$ cannot point to the shortest row. One large-ratio row has a partner that sees a ratio at most $1/R$. If there are two large-ratio rows, the middle-length column among these three must point to the largest. The middle squared length is less than $1/R^2$ times that of the largest. Both partners of the largest meet this bound, including the excluded shortest column if adjacent. Thus the other three gains sum to at most their ordinary tangent sum. Adding the strict shortest-row bound again gives $\sum_i F_i<3A+\mu^2$. The [Lean summation lemma](../Formal/MAISO4RowEfficiency.lean) handles these row-dependent corrections.
 
+## Four-line deficit compensation on $[0.76,0.77]$
+
+Keep the strict shortest-row comparison $F<\mu^2+Kp$. Among the other three rows call a ratio large above $R=11/5$. The ordinary tangent holds up to $R$ and the allowance for larger ratios is $\epsilon=3/10000$. A shortest row has both ratios at least $1/\sqrt2$, so its efficiency is at most $1/2$. If two other rows have a large ratio, their efficiencies are at most $p_R=(1+R^2)^{-1}$ and $D\ge1/2-2p_R$. The checker verifies $KD>2\epsilon$ in that case.
+
+Suppose only one row among the three has a large ratio. Normalize its squared length $a$ and the opposite squared length $x$ by the larger of its neighbors' squared lengths. The two normalized neighbor lengths sum to $y\in[1,2]$ and $a\le A_R=1/(2R^2)$ because the larger normalized interference ratio exceeds $R$ at correlation $1/\sqrt2$. If $x\ge C=1/5$, the opposite-pair deficit satisfies
+$$
+D\ge\frac{y(x-a)^2}{(2a+y)(x+y/2)(a+x+y)}
+\ge \frac{(C-A_R)^2}{(1+2A_R)(C+1)(C+A_R+2)}.
+$$
+The last bound uses the monotonicity of $(x-A_R)/(x+1)$ and $(x-A_R)/(x+A_R+2)$ for $x\ge C>A_R$. Its product with $K$ exceeds $\epsilon$ on the certified slab. Therefore either $KD\ge\epsilon$ or both ratios on the longer neighbor are at most $\sqrt{C/2}$. This neighbor is distinct from the excluded shortest row because it is longer than the row drawing slack. Its gain deficit is at least $\epsilon$ by the `--four-line-donor` comparison. Summing proves the same strict four-row gain bound.
+
+The three-feature verifier checks the ordinary, shifted, and donor comparisons through ratio seven. The second-cap verifier extends the large-ratio comparison from seven through 500 and checks the strict shortest-row bound. The paired proof uses the following replays.
+
+```text
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.76 0.76999 --cross-hinge --row-efficiency --nonnegative-offset --tied-ratio-cap 7 --rank-deficit-donors --four-line-donor --efficiency-tier 11/5 3/10000 --width 1/14000 --jobs 3
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.76999 0.77 --row-efficiency --nonnegative-offset --tied-ratio-cap 7 --rank-deficit-donors --four-line-donor --efficiency-tier 11/5 3/10000
+python -B NeuralNetworkResearch/MAIS-O4/verify_second_cap_row_reduction.py --interval 0.76 0.77 --slabs 20 --covered-ratio 7 --balance-slack 3/10000 --jobs 2
+```
+
+The first two accept 140 and two slabs, and the last accepts twenty.
+
 ## Analytic control for large ratios
 
-For every $q\in[18/25,19/25]$, the large-ratio comparisons follow from the next estimate when $\max(u,v)\ge500$. Rescale the score by its largest off magnitude, reflect positive partners into variables with atoms at one, and call the resulting prediction
+For every $q\in[18/25,77/100]$, the large-ratio comparisons follow from the next estimate when $\max(u,v)\ge500$. Rescale the score by its largest off magnitude, reflect positive partners into variables with atoms at one, and call the resulting prediction
 $$
 R=(aX-Y-bZ+B)_+,
 \qquad 0<a\le1/500,\quad 0\le b\le1.
@@ -59,7 +80,7 @@ For $B\le1$, the integral divided by $B$ is $B^3/12-B^4/20$, increasing on the i
 
 The rational constants satisfy
 $$
- (9/25)^2(18/25)^2 L > 2(19/50)\left(1+\frac{1/500}{7/20}\right)\frac1{4500}
+ (9/25)^2(18/25)^2 L > 2(77/200)\left(1+\frac{1/500}{7/20}\right)\frac1{4500}
        +\frac{(1/4500)^2}{7/20} .
 $$
 Hence $\mu^2\sigma^2>2\mu m\delta+\delta^2$, which is exactly $(\mu m+\delta)^2<\mu^2(m^2+\sigma^2)$. This proves $F<\mu^2$ throughout the clipping region. The zero-output case has gain zero.

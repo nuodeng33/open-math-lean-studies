@@ -167,7 +167,7 @@ function reject(box,strongAtom,weakAtom,comparison){
 }
 
 const cases=[
-    {name:"large ratios",maxA:around(1/10,1/10)[1],constant:add(ordinaryConstant,balanceSlack),
+    {name:"large ratios",maxA:around(...fixture.largeRatioMaxOwn)[1],constant:add(ordinaryConstant,balanceSlack),
         referenceConstant:add(midpointConstant,balanceSlack),activationSlope:constantDerivative},
     {name:"minimum length",minimumRatio:point(minimumOffRatio),maxA:around(10/7,10/7)[1],constant:add(mean2,pairSlack),
         referenceConstant:add(midpointMean2,pairSlack),activationSlope:mean},
