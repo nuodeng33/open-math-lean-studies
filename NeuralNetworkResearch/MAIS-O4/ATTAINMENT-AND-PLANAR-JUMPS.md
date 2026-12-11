@@ -217,3 +217,14 @@ $$
 If both ratios are at most one, the bound $g(u)+g(s)\ge\rho^2/12$ follows as above. Otherwise write $z=1/u\in(0,1]$ and $k=\rho^2>0$. The ratio of $24[g(u)+g(s)]$ to $k$ is $(2-z)/k+2kz^2-k^2z^3$. It is decreasing in $k$ on $(0,1]$: multiplying its derivative by $k^2$ gives $-(2-z)+2(kz)^2(1-kz)<0$. At $k=1$ it has minimum $50/27$ at $z=1/3$, proving the bound. The case $\rho=0$ follows from nonnegativity. At any cap at most $\sqrt{2/3}$, the stronger $\rho^2/12$ bound from the third-cap argument applies to every pair.
 
 Combining either pair bound with $\sum_{i<j}\rho_{ij}^2\ge\max(0,r(r-n)/(2n))$ gives a lower bound in terms of $(q,r,n)$. It applies independently of the rank-two packing geometry.
+
+### Unrestricted support of at least five columns
+
+For every \(m\ge5\) and \(0<q\le79/500=0.158\), every unrestricted planar optimum stores at least five columns. Hence \(c^*(m,2,1-q)\ge\cos(\pi/5)\) throughout this interval.
+
+For four stored columns of rank at most two, the arbitrary-cap pair bound gives \(\sum_{i<j}[g(u_{ij})+g(u_{ji})]\ge25/162\). With four inputs, the support weights thus give an unrestricted loss at least
+\[
+B_4^{\rm unc}(q)=\frac{25}{162}
+\left[q^2S^2(1+3S/(1+2q))+q^3S+q^4/3\right].
+\]
+The same lower bound holds when a column is dropped, using \(B_4^{\rm unc}(q)<B_4(q)<v\) from the five-line comparison. The rationally bounded pentagon trial from that comparison satisfies \(L_5(q)<v+B_4^{\rm unc}(q)\) by the additional Bernstein check in [exact_support_loss.py](exact_support_loss.py). Padding with mean predictions shows that any unrestricted fit with at most four nonzero columns loses to this trial. Projective packing then gives the coherence lower bound.

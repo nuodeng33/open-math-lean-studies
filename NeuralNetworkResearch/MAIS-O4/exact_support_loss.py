@@ -213,6 +213,13 @@ def check_third_planar_jump_trial():
     zero_column_margin = cancel(((1+2*q)*variance-pair_factor*scaled_four_floor)/q)
     assert bernstein_lower_bound(zero_column_margin,(q,dummy),intervals) > 0
 
+    # The unrestricted four-column pair bound is enough to force at least five
+    # stored columns in every unrestricted optimum for this smaller q-range.
+    uncapped_factor = Q(25,27)
+    uncapped_range = ((Q(0),Q(79,500)),(Q(0),Q(1)))
+    uncapped_margin = cancel(((1+2*q)*(variance-loss-error)+uncapped_factor*scaled_four_floor)/q)
+    assert bernstein_lower_bound(uncapped_margin,(q,dummy),uncapped_range) > 0
+
     loss,error = pentagon_trial_loss(q,Q(7,5),-Q(29,100))
     assert Q(1,3)-upper_bound(Q(4,5)) > Q(3,25)
     positive_edge_floor = Q(3,25)*q*sparsity**4-q*q*sparsity**3/4
