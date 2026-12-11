@@ -12,8 +12,7 @@ from sympy.polys.domains import QQ
 from sympy.polys.rings import ring
 
 from verify_balanced_row_efficiency import (
-    BALANCE_LOW_TOP, BALANCE_RAMP_TOP, BALANCE_RAMP_WIDTH, BALANCE_START, BALANCE_WIDTH,
-    verify_balanced_efficiency,
+    BALANCE_RAMP_WIDTH, BALANCE_WIDTH, verify_balanced_efficiency,
 )
 from verify_cutoff_weighted_projector import (
     CUTOFF_BONUS, CUTOFF_SCALE, verify_cutoff_weighted_projector,
@@ -53,6 +52,9 @@ class Bridge(NamedTuple):
     perfect_bonus_cutoff: Q | None = None
     balance_amount: Q = Q(0)
     balance_slope: Q = Q(0)
+    balance_width: Q = BALANCE_WIDTH
+    balance_ramp_width: Q = BALANCE_RAMP_WIDTH
+    outer_interval: tuple | None = None
 
     def weight(self, activation):
         return self.compensation+self.slope*(activation-self.activation[0])
@@ -61,7 +63,22 @@ class Bridge(NamedTuple):
         return sum(a*unit_activation**i for i,a in enumerate(self.bias_proxy))
 
 
+COMBINED_ORIGIN_FLOOR = Q(1,100000)
+COMBINED_BRIDGE = Bridge(
+    (Q(".605"),Q(".61")), True, Q(203,20000), Q(-53,500), Q(33,50), Q(1),
+    (Q(148776313547,500000000000), Q(3235163427,500000000000),
+     Q(-184329,40000000000), Q(-469233,1000000000000)),
+    stationary_chamber=(Q(29,100),Q(7,20)), partitioned_projector=True,
+    perfect_bonus=MAX_PERFECT_BONUS, balance_amount=Q(4,3125), balance_slope=Q(-9,200),
+    balance_width=Q(1,20),
+)
+
+
 BRIDGES = {
+    "combined-lower": COMBINED_BRIDGE._replace(
+        balance_ramp_width=Q(1,8), outer_interval=(Q(".605"),Q(".608")),
+    ),
+    "combined-upper": COMBINED_BRIDGE._replace(outer_interval=(Q(".608"),Q(".61"))),
     "balanced": Bridge(
         (Q(".61"),Q(".615")), True, Q(193,20000), Q(-121,1000), Q(5,8), Q(1),
         (Q(30401787649,100000000000), Q(12919415223,2000000000000),
@@ -126,9 +143,9 @@ class ExteriorProof(NamedTuple):
             amplitude=[self.bridge.balance_amount+self.bridge.balance_slope*(p-origin)
                        for p in (qlo,qhi)]
             fixture["balancedEfficiency"] = {
-                "width": float(BALANCE_WIDTH),
-                "rampTop": float(BALANCE_RAMP_TOP),
-                "rampWidth": float(BALANCE_RAMP_WIDTH),
+                "width": float(self.bridge.balance_width),
+                "rampTop": float((1+self.bridge.balance_ramp_width)/2),
+                "rampWidth": float(self.bridge.balance_ramp_width),
                 "amplitude": [float(min(amplitude)),float(max(amplitude))],
             }
         return fixture
@@ -195,25 +212,45 @@ def verify_reference(bridge, H, C):
     assert bridge.weight(qhi)>0
     amplitude = QQ.zero
     if bridge.balance_amount:
-        assert bridge.partitioned_projector and bonus==0 and cutoff is None
+        assert bridge.partitioned_projector and cutoff is None
         assert bridge.balance_amount>0
         assert bridge.balance_amount+bridge.balance_slope*(qhi-qlo)>0
-        verify_balanced_efficiency()
+        verify_balanced_efficiency(bridge.balance_width,bridge.balance_ramp_width)
         print("balanced efficiency budget certified",flush=True)
         amplitude=bridge.balance_amount+bridge.balance_slope*(activation-QQ.convert(qlo))
+    combined = bool(bridge.balance_amount and bonus)
+    origin_floor = QQ.convert(COMBINED_ORIGIN_FLOOR) if combined else QQ.zero
     margins = (
-        a_num+k_num/3-(activation/3+(kappa-bonus/81)*weight-amplitude)*den,
+        a_num+k_num/3-(activation/3+(kappa-bonus/81)*weight-amplitude+origin_floor)*den,
         a_num-2*k_num/3-(activation**2/4+kappa*weight/4+2*amplitude)*den,
-        k_num-variance*den,
         k_num-charge*den,
     )
-    if bridge.balance_amount:
+    if combined:
+        # With both credits, keep the affine bounds valid when K-nu
+        # changes sign. On w<=1/6 the charges vanish and each credit
+        # has a quadratic lower bound relative to its origin value.
+        w0=QQ(1,6)
+        sigma=k_num-variance*den
+        intercept=a_num-2*k_num/3-activation**2*den/4
+        near_loss=kappa*weight*den+24*bonus*weight*den/81+2*amplitude*den/QQ.convert(bridge.balance_width)
+        middle_cost=kappa*weight*den*(1-w0)**2
+        far_cost=(kappa*weight/4+2*amplitude)*den
+        margins+=(
+            2*kappa*weight*den-w0*near_loss,
+            2*kappa*weight*den-w0*(near_loss+sigma),
+            intercept+QQ(4,5)*sigma-middle_cost,
+            intercept+sigma-middle_cost,
+            intercept+sigma-far_cost,
+        )
+    else:
+        margins+=(k_num-variance*den,)
+    if bridge.balance_amount and not combined:
         # The charges vanish for p>=4/5. The positive credit uses
         # the same small-radius estimate as the compact bonus.
         w0=QQ(1,10)
         sigma=k_num-variance*den
         intercept=a_num-2*k_num/3-activation**2*den/4
-        loss=2*amplitude*den/QQ.convert(BALANCE_WIDTH)
+        loss=2*amplitude*den/QQ.convert(bridge.balance_width)
         margins+=(
             2*kappa*weight*den-w0*(kappa*weight*den+sigma+loss),
             intercept+QQ(4,5)*sigma-kappa*weight*den*(1-w0)**2,
@@ -229,13 +266,15 @@ def verify_reference(bridge, H, C):
             2*kappa*weight*den-w0*(kappa*weight*den+sigma+loss),
             intercept+QQ(4,5)*sigma-kappa*weight*den*(1-w0)**2,
         )
-    elif bonus:
+    elif bonus and not combined:
         # For w=sqrt(u^2+v^2)<=1/2, the affine margin is bounded below
         # by its origin margin plus 2*kappa*B*w minus a quadratic term.
         # This inequality pays for the quadratic term on that interval.
         margins+=((3*kappa-8*bonus/27)*weight*den-(k_num-variance*den),)
     for margin in margins:
         assert _bernstein_positive(margin,x,y)
+    if combined:
+        print("combined origin margin exceeds",COMBINED_ORIGIN_FLOOR,flush=True)
     qcenter = (qlo+qhi)/2
     R,w = ring("w",QQ)
     activation = QQ.convert(qcenter)+w
@@ -266,7 +305,7 @@ def shape_interval_coefficients(grouped, activation, proxy_shift):
     return coefficients
 
 
-def verify_local_shape(coefficients):
+def verify_local_shape(coefficients, shape_box=SHAPE_BOX):
     # Euler's identity writes each degree-d term as
     # x^T Hess(P_d)(x) x / (d(d-1)).
     pairs = tuple((i,j) for i in range(3) for j in range(i,3))
@@ -281,7 +320,7 @@ def verify_local_shape(coefficients):
             matrix_terms[i,j][powers] = coefficient*Q(scale,degree*(degree-1))
 
     max_degree = [max(e[i] for e in coefficients) for i in range(3)]
-    pending = [(tuple(Interval(*span) for span in SHAPE_BOX),0)]
+    pending = [(tuple(Interval(*span) for span in shape_box),0)]
     while pending:
         box,depth = pending.pop()
         powers = [[span**j for j in range(degree+1)] for span,degree in zip(box,max_degree)]
@@ -310,6 +349,20 @@ def verify_local_shape(coefficients):
                        for a,b in ((lo,mid),(mid,hi)))
     return True
 
+def verify_even_local_shape(coefficients):
+    # Exchange of the partner ratios makes the margin even in x.
+    # For z=x^2 in [0,R^2], the angular term a*z dominates a*z^2/R^2.
+    assert all(i%2==0 for i,j,k in coefficients)
+    angular=coefficients[2,0,0]
+    if angular.lo>0:
+        radius2=SHAPE_BOX[0][1]**2
+        transformed={(i//2,j,k):a for (i,j,k),a in coefficients.items() if (i,j,k)!=(2,0,0)}
+        transformed[2,0,0]=transformed.get((2,0,0),Interval.point(0))+angular/radius2
+        if verify_local_shape(transformed,((Q(0),radius2),)+SHAPE_BOX[1:]):
+            return True
+    return verify_local_shape(coefficients)
+
+
 def verify_local(bridge, H, C):
     U,V,B,q = SHAPE
     R,x,y,t,w,z = ring("x,y,t,w,z",QQ)
@@ -327,7 +380,8 @@ def verify_local(bridge, H, C):
     if bridge.balance_amount:
         p_lo=1/(1+2*(Q(1,2)+max_x+max_y)**2)
         p_hi=1/(1+2*(Q(1,2)-max_x-max_y)**2)
-        assert p_lo>=max(BALANCE_RAMP_TOP,BALANCE_LOW_TOP) and p_hi<=BALANCE_START
+        ramp_top=(1+bridge.balance_ramp_width)/2
+        assert p_lo>=max(ramp_top,3*bridge.balance_width) and p_hi<=1-bridge.balance_width
     assert bias.lo>CLAMP_BIAS+max(bridge.tilt,2-bridge.tilt)*max_y
     assert bias.hi+CLAMP_BIAS+max_x+abs(bridge.tilt-1)*max_y<Q(1,2)
 
@@ -364,12 +418,13 @@ def verify_local(bridge, H, C):
     assert linear[0,0,1] == t_linear
     assert linear[0,1,0] == QQ.convert(bridge.tilt)*t_linear
 
+    check_shape=verify_even_local_shape if bridge.balance_amount and bridge.perfect_bonus else verify_local_shape
     pending = [(qlo,qhi,0)]
     accepted = []
     while pending:
         a,b,depth = pending.pop()
         active_interval = Interval(a-qcenter,b-qcenter)
-        if verify_local_shape(shape_interval_coefficients(grouped,active_interval,proxy)):
+        if check_shape(shape_interval_coefficients(grouped,active_interval,proxy)):
             accepted.append((a,b))
         else:
             assert depth<7,"local moving-bridge activation interval unresolved"
@@ -402,9 +457,11 @@ def verify_exterior(bridge, proof, H, C, jobs, max_width):
     beta = center_beta(qcenter,stationary,BIAS_LIMITS)
     reference = (Q(1,2),Q(1,2),(beta.lo+beta.hi)/2,qcenter)
     local_box = [[float(a),float(b)] for a,b in proof.reference.shape_box]
-    n = ceil((qhi-qlo)/max_width)
-    step = (qhi-qlo)/n
-    slabs = [(qlo+i*step,qlo+(i+1)*step) for i in range(n)]
+    start,end = bridge.outer_interval or bridge.activation
+    assert qlo<=start<end<=qhi
+    n = ceil((end-start)/max_width)
+    step = (end-start)/n
+    slabs = [(start+i*step,start+(i+1)*step) for i in range(n)]
 
     def certify(slab):
         pending = [slab]
@@ -431,9 +488,9 @@ def verify_exterior(bridge, proof, H, C, jobs, max_width):
 
     with ThreadPoolExecutor(max_workers=jobs) as work:
         accepted = [span for batch in work.map(certify,slabs) for span in batch]
-    assert accepted[0][0]==qlo and accepted[-1][1]==qhi
+    assert accepted[0][0]==start and accepted[-1][1]==end
     assert all(a[1]==b[0] for a,b in zip(accepted,accepted[1:]))
-    print("complete slab cover",qlo,qhi,"slabs",len(accepted),flush=True)
+    print("complete slab cover",start,end,"slabs",len(accepted),flush=True)
 
 
 def main():

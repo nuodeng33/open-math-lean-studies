@@ -10,7 +10,7 @@ BALANCE_RAMP_WIDTH = Q(1,10)
 BALANCE_LOW_TOP = 3*BALANCE_WIDTH
 
 
-def verify_balanced_efficiency():
+def verify_balanced_efficiency(width=BALANCE_WIDTH, ramp_width=BALANCE_RAMP_WIDTH):
     """Check the constants in the three-row budget argument.
 
     Let V=((p-BALANCE_START)_+/BALANCE_WIDTH)^2. The first charge
@@ -25,9 +25,11 @@ def verify_balanced_efficiency():
     2*BALANCE_WIDTH and both charges saturate. Three positives are
     excluded by sum(p)<=2.
     """
-    assert 0<BALANCE_WIDTH<=BALANCE_RAMP_WIDTH
-    assert 2*BALANCE_RAMP_TOP-BALANCE_RAMP_WIDTH==1
-    assert 3*BALANCE_START>2
-    assert 2*BALANCE_WIDTH<=BALANCE_RAMP_TOP-BALANCE_RAMP_WIDTH
-    assert BALANCE_LOW_TOP-2*BALANCE_WIDTH==BALANCE_WIDTH
-    assert max(BALANCE_RAMP_TOP,BALANCE_LOW_TOP)<Q(4,5)
+    start=1-width
+    ramp_top=(1+ramp_width)/2
+    low_top=3*width
+    assert 0<width<=ramp_width
+    assert 3*start>2
+    assert 2*width<=ramp_top-ramp_width
+    assert low_top-2*width==width
+    assert max(ramp_top,low_top)<Q(4,5)

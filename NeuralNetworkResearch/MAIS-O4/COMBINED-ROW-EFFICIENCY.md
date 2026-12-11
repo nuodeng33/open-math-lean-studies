@@ -1,0 +1,93 @@
+# Combined row-efficiency correction
+
+For the three-feature problem, write \(q=1-S\). The combined certificate
+joins the equilateral plateau at \(q=.61\) to the band \([.605,.61]\).
+It uses the [partitioned weighted estimate](THREE-FEATURE-ANISOTROPY-COMPENSATION.md)
+and the balanced row-efficiency argument.
+
+The correction to the row efficiency tangent is
+\[
+ B(q)\left(e^2-\kappa m^2+\frac{\tau}{81}(3p-2)_+^8\right)
+ +\epsilon(q)\left(V(p)-H_1(p)-H_2(p)\right),
+\]
+where
+\[
+\begin{aligned}
+ \kappa&=33/50, & \tau&=5/2,\\
+ B(q)&=.01015-.106(q-.605), & \epsilon(q)&=.00128-.045(q-.605),\\
+ V(p)&=(20p-19)_+^2, &
+ H_1(p)&=\operatorname{clip}\bigl(1/2+L(1/2-p),0,1\bigr),\\
+ H_2(p)&=\min\{1,(3-20p)_+^2\}.
+\end{aligned}
+\]
+Use \(L=8\) on \([.605,.608]\) and \(L=10\) on \([.608,.61]\).
+
+If \(p_{\rm high}=1-\delta>.95\) is the only row with a positive credit,
+the other two efficiencies sum to at most \(1+\delta\). The complementary
+identity \(H_1(p)+H_1(1-p)=1\) and the Lipschitz bound \(L\) show that their
+first charges sum to at least \(1-L\delta\). This dominates
+\(V(p_{\rm high})=(1-20\delta)^2\), since \(0\le\delta<1/20\) and \(L\le20\).
+With two high rows the remaining efficiency is at most \(1/10\).
+Both charges then equal one. Three high rows are impossible because
+\(\sum_i p_i\le2\). Thus the balanced correction sums to at most zero.
+The existing partitioned estimate pays for the eighth-power correction
+without using this balanced budget.
+
+The certified affine comparison retains the following origin reserve
+throughout the full band:
+\[
+ A(q)+K(q)/3-q/3
+     -(\kappa-\tau/81)B(q)+\epsilon(q)>\frac{1}{100000}.
+\]
+Since the local box is in the zero region of the balanced correction,
+the local certificate uses the weighted margin alone. This margin is
+even in the antisymmetric ratio coordinate \(x\). With \(z=x^2\) and
+\(|x|\le R\), its nonnegative linear term \(a z\) dominates
+\(a z^2/R^2\). The transformed polynomial has no constant or linear
+shape terms and admits an integrated matrix check in \((z,y,t)\).
+The local and bias-clamp proofs cover \([.605,.61]\) in one exact
+activation slab.
+
+The lower and upper production replays cover 13 and 8 exact exterior slabs, respectively. Run them from the repository root.
+
+~~~text
+python -B NeuralNetworkResearch/MAIS-O4/verify_middle_activation_bridges.py combined-lower --width 1/4000 --jobs 2
+python -B NeuralNetworkResearch/MAIS-O4/verify_middle_activation_bridges.py combined-upper --width 1/4000 --jobs 2
+~~~
+
+## Scalar certificate obstruction at q=.600
+
+The diagnostic below checks a limitation of this proof, using exact
+rational inequalities. It applies to the full scalar row comparison
+with the same weighted shape and rank-deficit multiplier, a balanced
+correction that is flat to second order at \(p=2/3\), and either
+of the available positive bonuses with coefficient at most three.
+
+The antisymmetric derivative at the stationary equilateral row gives
+a necessary lower bound \(B_{\min}\) on \(B\). Indeed along
+\((u,v)=(1/2+x,1/2-x)\), the efficiency is below \(2/3\), so the positive
+bonus vanishes. The far-projector deficit bound then gives a necessary
+lower bound \(\kappa_{\min}\) on \(\kappa\).
+
+The diagnostic fixes two rational trial rows of complementary efficiencies
+\(p,1-p<2/3\) and includes the perfect row \(p=1\). One obtains the second
+ratio pair by scaling the first by \(p/(1-p)\) and applying a rational
+rotation. The first two rows receive no positive bonus. The perfect
+row can receive at most \(B/27\), and the balanced correction over the
+three rows is nonpositive. Writing \(f_1,f_2\) for the tested trial gains,
+the necessary comparison is
+\[
+ 3A-q/3-f_1-f_2
+ \ \ge\
+ B_{\min}\left(
+ \kappa_{\min}(1+m_1^2+m_2^2)-e_1^2-e_2^2-1/27
+ \right).
+\]
+The available gain difference is below \(0.007191\), while the required
+difference exceeds \(0.007506\). The diagnostic uses two exact fixed
+biases and certifies a strict reserve exceeding \(1/5000\).
+The obstruction concerns the specified scalar certificate at this activation.
+
+~~~text
+python -B NeuralNetworkResearch/MAIS-O4/verify_combined_row_obstruction.py
+~~~

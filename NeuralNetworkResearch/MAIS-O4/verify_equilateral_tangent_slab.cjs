@@ -235,7 +235,7 @@ function reject(box,pA,pB,shift,efficiencyRange,donorSlope=zero){
    }
    const balanced=fixture.weightedBridge?.balancedEfficiency;
    if(balanced){
-      assert(rowEfficiency && fixture.weightedAnisotropy && !perfectBonus && donorSlope===zero && !efficiencyRange);
+      assert(rowEfficiency && fixture.weightedAnisotropy && bonusCutoff===undefined && donorSlope===zero && !efficiencyRange);
       const p=div(one,efficiencyDen(UI,VI));
       const rho=around(balanced.width,balanced.width);
       const rampTop=around(balanced.rampTop,balanced.rampTop);
