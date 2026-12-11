@@ -392,6 +392,62 @@ theorem dense_frame_max_of_scale {x y : ℝ} (hy : 99 / 100 ≤ y) (hxy : y ≤ 
   by_contra! hx
   nlinarith only [hy, hx, henergy, sq_nonneg (x - 117 / 100), sq_nonneg (y - 99 / 100)]
 
+private def efficiencyCredit (p : ℝ) : ℝ := (max 0 (50 * p - 49)) ^ 2
+private def efficiencyRamp (p : ℝ) : ℝ := min 1 (max 0 (11 / 2 - 10 * p))
+private def efficiencyLowCharge (p : ℝ) : ℝ := min 1 ((max 0 (3 - 50 * p)) ^ 2)
+
+private theorem efficiencyRamp_sum_ge {y z d : ℝ} (hd : 0 ≤ d) (hyz : y + z ≤ 1 + d) :
+    1 - 10 * d ≤ efficiencyRamp y + efficiencyRamp z := by
+  unfold efficiencyRamp
+  by_cases hY : 1 ≤ max 0 (11 / 2 - 10 * y)
+  · rw [min_eq_left hY]
+    linarith [le_min (show (0 : ℝ) ≤ 1 by norm_num) (le_max_left 0 (11 / 2 - 10 * z))]
+  by_cases hZ : 1 ≤ max 0 (11 / 2 - 10 * z)
+  · rw [min_eq_left hZ]
+    linarith [le_min (show (0 : ℝ) ≤ 1 by norm_num) (le_max_left 0 (11 / 2 - 10 * y))]
+  rw [min_eq_right (le_of_not_ge hY), min_eq_right (le_of_not_ge hZ)]
+  linarith [le_max_right 0 (11 / 2 - 10 * y), le_max_right 0 (11 / 2 - 10 * z)]
+
+/-- Three ordered efficiencies obey the signed correction budget on the
+three-feature plateau. -/
+theorem balanced_efficiency_correction_le {x y z : ℝ}
+    (hx : x ≤ 1) (hy : y ≤ x) (hz : z ≤ y) (hsum : x + y + z ≤ 2) :
+    efficiencyCredit x + efficiencyCredit y + efficiencyCredit z ≤
+      efficiencyRamp x + efficiencyRamp y + efficiencyRamp z +
+        efficiencyLowCharge x + efficiencyLowCharge y + efficiencyLowCharge z := by
+  have credit_zero (p : ℝ) (hp : p ≤ 49 / 50) : efficiencyCredit p = 0 := by
+    simp [efficiencyCredit, max_eq_left (show 50 * p - 49 ≤ 0 by linarith)]
+  have credit_one (p : ℝ) (hp : p ≤ 1) : efficiencyCredit p ≤ 1 := by
+    unfold efficiencyCredit
+    have h : max 0 (50 * p - 49) ≤ 1 := max_le (by norm_num) (by linarith)
+    nlinarith [mul_nonneg (le_max_left 0 (50 * p - 49)) (sub_nonneg.mpr h)]
+  have ramp_nonneg (p : ℝ) : 0 ≤ efficiencyRamp p :=
+    le_min (by norm_num) (le_max_left _ _)
+  have low_nonneg (p : ℝ) : 0 ≤ efficiencyLowCharge p :=
+    le_min (by norm_num) (sq_nonneg _)
+  by_cases hxs : x ≤ 49 / 50
+  · rw [credit_zero x hxs, credit_zero y (hy.trans hxs), credit_zero z (hz.trans (hy.trans hxs))]
+    linarith [ramp_nonneg x, ramp_nonneg y, ramp_nonneg z, low_nonneg x, low_nonneg y, low_nonneg z]
+  by_cases hys : y ≤ 49 / 50
+  · have hδ : 0 ≤ 1 - x := sub_nonneg.mpr hx
+    have hcredit : efficiencyCredit x ≤ 1 - 10 * (1 - x) := by
+      unfold efficiencyCredit
+      rw [max_eq_right (show 0 ≤ 50 * x - 49 by linarith [lt_of_not_ge hxs])]
+      nlinarith only [mul_nonneg hδ (show 0 ≤ 90 - 2500 * (1 - x) by linarith [lt_of_not_ge hxs])]
+    have hramp := efficiencyRamp_sum_ge hδ (show y + z ≤ 1 + (1 - x) by linarith)
+    rw [credit_zero y hys, credit_zero z (hz.trans hys)]
+    linarith [ramp_nonneg x, low_nonneg x, low_nonneg y, low_nonneg z]
+  · have hzsmall : z ≤ 1 / 25 := by linarith [lt_of_not_ge hxs, lt_of_not_ge hys]
+    have hramp : efficiencyRamp z = 1 := by
+      exact min_eq_left (le_trans (by linarith : 1 ≤ 11 / 2 - 10 * z) (le_max_right _ _))
+    have hlow : efficiencyLowCharge z = 1 := by
+      apply min_eq_left
+      have hmax : 1 ≤ max 0 (3 - 50 * z) := le_trans (by linarith) (le_max_right _ _)
+      nlinarith [sq_nonneg (max 0 (3 - 50 * z) - 1)]
+    rw [credit_zero z (by linarith), hramp, hlow]
+    linarith [credit_one x hx, credit_one y (hy.trans hx), ramp_nonneg x, ramp_nonneg y,
+      low_nonneg x, low_nonneg y]
+
 /-- The sum of the ordinary imbalance squares of the two rows of a collinear pair. -/
 theorem collinear_pair_imbalance_le {t : ℝ} (ht : 0 ≤ t) :
     2 * t / (1 + t) ^ 2 ≤ 1 / 2 := by

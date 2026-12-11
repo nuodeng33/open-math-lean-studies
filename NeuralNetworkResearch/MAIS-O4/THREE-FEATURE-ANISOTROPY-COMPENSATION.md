@@ -312,3 +312,5 @@ python -B NeuralNetworkResearch/MAIS-O4/verify_middle_activation_bridges.py bala
 ~~~
 
 The production replay closes five local activation slabs and twenty consecutive exterior slabs. The three partner-atom patterns use 8,545,958, 723,720 and 1,089,936 exterior boxes. The legacy replay on \([.62499,.624991]\) also passes.
+
+Lean verifies the three-efficiency budget for the complete signed correction. [Lean budget](../Formal/MAISO4RowEfficiency.lean)
