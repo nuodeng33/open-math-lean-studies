@@ -10,7 +10,7 @@ The [finite stationary-value selector](PLANAR-STATIONARY-FRONTIER.md) gives an e
 | --- | --- |
 | All sparsities at the first cap | [Exact equilateral minimum at \(c=1/2\)](RECIPROCAL-Q-SLABS.md). Below it at most two columns are stored and the loss is \((m-2)v\). |
 | Sufficiently high sparsity, all caps | [Three-feature frontier](UNIFORM-THREE-FEATURE-FRONTIER.md) and [five-feature frontier](HIGH-SPARSITY-FIVE-FEATURE-FRONTIER.md). The five-feature proof joins the saturated four-line branch to the interior branch and then reaches the pentagon cap and its plateau. |
-| \(0.605\le q\le0.966\), all three-feature caps | [Global equilateral plateau](ROW-EFFICIENCY-FRONTIER.md) above the first packing cap, with \(c^*=1/2\). The [combined correction](COMBINED-ROW-EFFICIENCY.md) covers the lower end. |
+| \(0.6025\le q\le0.966\), all three-feature caps | [Global equilateral plateau](ROW-EFFICIENCY-FRONTIER.md) above the first packing cap, with \(c^*=1/2\). The [combined correction](COMBINED-ROW-EFFICIENCY.md) covers the lower end. |
 | \(q=0.98\) and \(0.989999\le q\le0.990001\), all three-feature caps | [Tied global equilateral optima](TIED-ACTIVATION-Q98.md), including a qualitative continuation around \(q=0.98\). |
 | \(0.72\le q\le0.785\) at the four-line cap | [Exact five-feature plateau](SECOND-CAP-ROW-REDUCTION.md) across \(1/\sqrt2\). |
 | \(0<q\le0.173\) at the five-line cap | [Strict third packing jump](ATTAINMENT-AND-PLANAR-JUMPS.md#an-explicit-third-packing-jump-through-q0173), with all five projective lines equally spaced at the cap. |

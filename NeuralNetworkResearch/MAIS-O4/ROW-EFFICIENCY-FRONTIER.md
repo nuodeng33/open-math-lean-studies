@@ -1,6 +1,6 @@
 # The three-feature frontier at every cap on intermediate activation intervals
 
-Let $q=1-S$, $v=q/3-q^2/4$, and let $A(q)$ be the row gain of the [optimized symmetric equilateral model](EQUILATERAL-ALL-SPARSITIES.md). For every $q\in[0.605,0.966]$, the exact three-feature frontier is
+Let $q=1-S$, $v=q/3-q^2/4$, and let $A(q)$ be the row gain of the [optimized symmetric equilateral model](EQUILATERAL-ALL-SPARSITIES.md). For every $q\in[0.6025,0.966]$, the exact three-feature frontier is
 $$
 P_{3,2,1-q}(c)=
 \begin{cases}
@@ -200,7 +200,7 @@ The narrow local box uses slope \(8/5\) and dimensions \(3/250,3/500\). The wide
 
 The first prefix ends at \(1174993/1350000>0.87\), so the two prefixes overlap and the runs cover the whole interval.
 
-The [combined weighted and balanced correction](COMBINED-ROW-EFFICIENCY.md) covers \([0.605,0.61]\). The [moving anisotropy comparison](THREE-FEATURE-ANISOTROPY-COMPENSATION.md#balanced-row-correction-through-activation-061) covers \([0.61,0.69999]\). The replays [from activation 0.88 to 0.90](ROW-EFFICIENCY-Q88-Q90.md), [from 0.90 to 0.91](ROW-EFFICIENCY-Q90-Q91.md), and [from 0.91 to 0.966](ROW-EFFICIENCY-Q91-Q935.md) complete the comparison through \(q=0.966\).
+The [combined weighted and balanced correction](COMBINED-ROW-EFFICIENCY.md) covers \([0.6025,0.61]\). The [moving anisotropy comparison](THREE-FEATURE-ANISOTROPY-COMPENSATION.md#balanced-row-correction-through-activation-061) covers \([0.61,0.69999]\). The replays [from activation 0.88 to 0.90](ROW-EFFICIENCY-Q88-Q90.md), [from 0.90 to 0.91](ROW-EFFICIENCY-Q90-Q91.md), and [from 0.91 to 0.966](ROW-EFFICIENCY-Q91-Q935.md) complete the comparison through \(q=0.966\).
 
 ### A critical-cap bound for additional features
 
