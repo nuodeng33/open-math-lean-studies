@@ -11,15 +11,17 @@ The [referee audit](REFEREE-AUDIT.md) maps the proof dependencies, tests, and op
 ## Lean
 
 Run from `NeuralNetworkResearch/Formal` using the pinned toolchain.
+On the review branch, default `lake build` includes `MAISO1`. The standalone archive builds its complete included Lean project with the same commands.
 
 ```sh
 lake exe cache get
-lake env lean --trust=0 ../../LogicResearch/MAIS-O1/MAISO1Staircases.lean
+lake build
+lake env lean --trust=0 MAISO1Staircases.lean
 ```
 
 ## Exact check and paper
 
-Run from `LogicResearch/MAIS-O1` with the required interpreters. The O4 stationary and comparison scripts use Python 3.12 and SymPy 1.14.0. Node and Python versions are recorded with the build evidence.
+Run from `LogicResearch/MAIS-O1` with the required interpreters. Node and Python versions are recorded with the build evidence.
 
 ```sh
 node verify_sparse_event_routing.js

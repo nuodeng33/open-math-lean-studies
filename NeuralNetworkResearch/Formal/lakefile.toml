@@ -1,6 +1,6 @@
 name = "MAISFormal"
 version = "0.1.0"
-defaultTargets = ["MAISModels", "MAISA4", "MAISA5", "MAISO5", "MAISO6", "MAISO92"]
+defaultTargets = ["MAISModels", "MAISO1", "MAISA4", "MAISA5", "MAISO5", "MAISO6", "MAISO92"]
 
 [[lean_lib]]
 name = "MAISModels"
@@ -8,6 +8,10 @@ roots = [
   "MAISReLU",
   "MAISSparseUniform",
 ]
+
+[[lean_lib]]
+name = "MAISO1"
+roots = ["MAISO1Staircases"]
 
 [[lean_lib]]
 name = "MAISA4"
