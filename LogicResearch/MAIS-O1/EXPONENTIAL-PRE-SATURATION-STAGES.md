@@ -4,7 +4,7 @@ Independent AI-assisted continuation, 2026-12-11. Parent research head: ae1c5181
 
 ## Scope
 
-This note returns to the exact JOINT overhead function of O1, rather than adding another compressed-syntax certification subproblem. It establishes an unconditional matching exponential order for the number of strict increases of F(k,n) as k varies, and proves that exponentially many increases separated by large flat intervals can occur beyond ANY computable starting-budget curve, far below saturation. Under the earlier candidate linear finite-reflection bound, the same construction yields exponentially many alternating linear-order values and arbitrarily sublinear values of F(k,n), with a fixed uniform constant for the linear-order values.
+This note returns to the exact JOINT overhead function of O1, rather than adding another compressed-syntax certification subproblem. It establishes an unconditional matching exponential order for the number of strict increases of F(k,n) as k varies, and proves that exponentially many increases separated by large flat intervals can occur beyond ANY computable starting-budget curve, far below saturation. Under the earlier candidate linear finite-reflection bound, the same construction yields exponentially many alternating at-least-linear values and arbitrarily sublinear values of F(k,n), with a fixed uniform lower-bound constant for the peaks. No matching linear upper bound at those peaks is asserted.
 
 The unconditional results use only the original finite-alphabet proof measure, an effective standard PA checker with numeralwise verification of concrete finite proof tests, consistency, the ordinary diagonal lemma, and Löb's theorem. They do not use aligned formula encoding, the polynomial compressed noticing candidate, the sparse routing lemmas, or the candidate linear finite-reflection estimate. The latter estimate is explicitly isolated as an additional hypothesis in Section 6. This is a result about the ORIGINAL shortest proof lengths, not about proofs in an altered calculus.
 
@@ -152,6 +152,6 @@ The original value problem remains open in our ledger. In the earlier natural re
 - candidate polynomial k-only upper bound;
 - candidate linear lower bound for n >= C log log k, conditional on the linear finite-reflection proof ledger;
 - unconditional exponential order for the number of strict rises, including exponentially many wide flat intervals separated by strict rises after any computable cutoff and far below saturation;
-- conditional exponential order for the number of normalized linear-order/deep-dip alternations.
+- conditional exponential order for the number of normalized at-least-linear/deep-dip alternations.
 
 The current direct target is still a genuinely general upper bound for F(k,n), ideally O(k), followed by a joint characterization which can account for these stages. The new staircase theorem explains why a result such as Theta(min(k,M(n))) or just a single matching polynomial exponent would not discharge all of O1. We have deliberately not added more special-case synchronization modules or numerical tests in this continuation. Only this independent O1 branch was changed. No public issue submission, Lean proof or independent human review.
