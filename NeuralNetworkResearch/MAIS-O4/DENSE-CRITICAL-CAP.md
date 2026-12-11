@@ -99,3 +99,9 @@ $$
 Together with the [high-sparsity critical-cap theorem](HIGH-SPARSITY-CRITICAL-CAP.md), this proves sparsity dependence for every $m=n+1$.
 
 Run `python -B NeuralNetworkResearch/MAIS-O4/verify_dense_critical_cap.py` from the repository root. It checks the two gain bounds and the rational comparison. A separate Sol review checked the conditioning, gain moments and equilateral comparison, and reran the certificate. The conditional reduction and its consequences use the classical proof above.
+
+## Subunit caps at intermediate sparsity
+
+At \(q=14/25\), the [exact collinear minimum and angular perturbation](ONE-EXCESS-ANGULAR-INSTABILITY.md) give \(c^*(n+1,n,11/25)<1\) for every \(n\ge2\). The strict inequality persists for \(q\) in an open neighborhood of \(14/25\), since the unrestricted value and the collinear value \(F_2(1-q)\) are continuous by the common compact parameter domain.
+
+The three-feature comparison gives a further transfer to arbitrary \(n\). In every regime where all three-feature unrestricted optima are equilateral, their loss is strictly below \(F_2\), since the collinear pair and singleton attain \(F_2\) in two dimensions. Embedding the equilateral model with \(n-2\) additional orthogonal singletons retains this strict bound in width \(n\). Consequently \(c^*(n+1,n,S)<1\) on all of those activation intervals, including the [certified continuous interval](ROW-EFFICIENCY-FRONTIER.md) and the [weighted-anisotropy intervals](THREE-FEATURE-ANISOTROPY-COMPENSATION.md). This comparison excludes collinearity without identifying the optimal cap in higher dimensions.

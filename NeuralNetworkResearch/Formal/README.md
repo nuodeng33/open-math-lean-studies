@@ -25,6 +25,7 @@ The current development project keeps imports at the level of proof modules. Lak
 | [`MAIS.O4SimplexEncoder.exists_simplex_encoder`](MAISO4SimplexEncoder.lean) | Projecting the coordinate basis to the zero-sum hyperplane gives the simplex Gram matrix in width $n$. |
 | [`MAIS.O4RowEfficiency.sum_rowEfficiency_le_trace`](MAISO4RowEfficiency.lean) | For real matrices with $P^\top=P$, $P^2=P$ and $GP=G$, the sum of the squared diagonal entries of $G$ divided by their row squared norms is at most $\operatorname{tr}P$. Zero rows have efficiency zero. |
 | [`MAIS.O4RowEfficiency.sum_rowEfficiency_le_rank`](MAISO4RowEfficiency.lean) | The sum of row efficiencies of any finite real square matrix is at most its rank. The proof projects onto the row space and applies the trace bound. |
+| [`MAIS.O4RowEfficiency.sum_outer_rowEfficiency`](MAISO4RowEfficiency.lean) | The row efficiencies of every nonzero one-axis Gram sum to one, with each equal to its share of the squared column lengths. |
 | [`MAIS.O4RowEfficiency.sum_gain_lt_of_row_budgets`](MAISO4RowEfficiency.lean) | Row-dependent corrections with nonpositive total preserve the strict rank-based gain bound. |
 | [`MAIS.O4RowEfficiency.opposite_pair_efficiency_gap`](MAISO4RowEfficiency.lean) | The exact efficiency deficit for the opposite pair of lines at the four-line cap. |
 | [`MAIS.O4RowEfficiency.donor_efficiency_of_small_deficit`](MAISO4RowEfficiency.lean) | In a three-row rank-two comparison, a low-efficiency row and small total deficit force a high-efficiency partner. |

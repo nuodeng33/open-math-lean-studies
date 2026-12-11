@@ -91,6 +91,22 @@ Lean's division convention assigns a zero row efficiency zero. -/
 def rowEfficiency (G : Matrix ι ι ℝ) (i : ι) : ℝ :=
   G i i ^ 2 / rowNormSq G i
 
+/-- For a one-axis Gram matrix, each row efficiency is its share of the
+total squared column length. The formula includes zero columns. -/
+theorem outer_rowEfficiency (x : ι → ℝ) (i : ι) :
+    rowEfficiency (fun j k => x j * x k) i = x i ^ 2 / ∑ j, x j ^ 2 := by
+  unfold rowEfficiency rowNormSq
+  simp only [mul_pow, ← Finset.mul_sum]
+  by_cases h : x i = 0
+  · simp [h]
+  · exact mul_div_mul_left _ _ (pow_ne_zero _ h)
+
+/-- The gain tangents for a nonzero one-axis Gram use a total efficiency
+of one, including after unequal rescaling of the columns. -/
+theorem sum_outer_rowEfficiency (x : ι → ℝ) (h : (∑ j, x j ^ 2) ≠ 0) :
+    (∑ i, rowEfficiency (fun j k => x j * x k) i) = 1 := by
+  simp only [outer_rowEfficiency, ← Finset.sum_div, div_self h]
+
 private theorem rowNormSq_nonneg (G : Matrix ι ι ℝ) (i : ι) : 0 ≤ rowNormSq G i :=
   Finset.sum_nonneg fun j _ => sq_nonneg (G i j)
 
@@ -443,6 +459,7 @@ theorem active_columns_le_below_first_cap {n m : ℕ} (hn : 0 < n)
 end
 
 #print axioms sum_rowEfficiency_le_trace
+#print axioms sum_outer_rowEfficiency
 #print axioms endpoint_pair_mixture_lower
 #print axioms nonpositive_offset_gain_derivative_nonneg
 #print axioms inactive_own_input_moment_extensions

@@ -1,6 +1,6 @@
 # The three-feature frontier at every cap on intermediate activation intervals
 
-Let $q=1-S$, $v=q/3-q^2/4$, and let $A(q)$ be the row gain of the [optimized symmetric equilateral model](EQUILATERAL-ALL-SPARSITIES.md). For every $q\in[0.71999,0.85]$, the exact three-feature frontier is
+Let $q=1-S$, $v=q/3-q^2/4$, and let $A(q)$ be the row gain of the [optimized symmetric equilateral model](EQUILATERAL-ALL-SPARSITIES.md). For every $q\in[0.71999,0.86]$, the exact three-feature frontier is
 $$
 P_{3,2,1-q}(c)=
 \begin{cases}
@@ -164,3 +164,14 @@ Run the verifier with the common options below.
 | $[0.82075,0.83537]$ | Use endpoints 0.82075 0.84999 and append --prefix-end 0.83537 --width 3/8000 --jobs 4 | 39 |
 | $[0.835,0.84999]$ | --width 3/8000 --jobs 6 | 40 |
 | $[0.84999,0.85]$ | Common options | 1 |
+
+## Continuous extension from \(q=0.85\) to \(q=0.86\)
+
+Use the same upper-chamber local box and six efficiency thresholds.
+
+~~~text
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.85 0.85999 --row-efficiency --nonnegative-offset --upper-hinge --local-bias-slope 8/5 --tilted-local --tilted-local-box 3/250 3/500 --activation-polynomial --tied-ratio-cap 10 --efficiency-deficit-tier 2/5 135/1000000 --efficiency-deficit-tier 63/200 267/1000000 --efficiency-deficit-tier 1/4 403/1000000 --efficiency-deficit-tier 19/100 557/1000000 --efficiency-deficit-tier 1/8 758/1000000 --efficiency-deficit-tier 7/200 86/100000 --width 3/8000 --jobs 4
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.85999 0.86 --row-efficiency --nonnegative-offset --upper-hinge --local-bias-slope 8/5 --tilted-local --tilted-local-box 3/250 3/500 --tied-ratio-cap 10 --efficiency-deficit-tier 2/5 135/1000000 --efficiency-deficit-tier 63/200 267/1000000 --efficiency-deficit-tier 1/4 403/1000000 --efficiency-deficit-tier 19/100 557/1000000 --efficiency-deficit-tier 1/8 758/1000000 --efficiency-deficit-tier 7/200 86/100000
+~~~
+
+The replays accept 28 slabs and one slab, respectively.
