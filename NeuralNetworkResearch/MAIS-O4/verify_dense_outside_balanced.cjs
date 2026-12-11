@@ -123,21 +123,22 @@ function increasingCorner(B, u, v, evaluator) {
 }
 
 function biasSign(B, a, u, v) {
-    const j2 = moment2(B, u, v);
-    return add(sub(one, mul(a, sub(add(add(one, u), v), scale(B, 2)))), mul(add(a, one), j2));
+    const affine = sub(one, mul(a, sub(add(add(one, u), v), scale(B, 2))));
+    const j2 = increasingCorner(B, u, v, moment2);
+    return sub(affine, mul(add(a, one), j2));
 }
 
 function restrictBias(B, a, u, v) {
     for (let step = 0; step < 10; step++) {
         const left = point(B[0] + width(B) / 3);
         const right = point(B[1] - width(B) / 3);
-        const lower = beta => biasSign(beta, point(a[1]), point(u[1]), point(v[1]))[0];
-        const upper = beta => biasSign(beta, point(a[0]), point(u[0]), point(v[0]))[1];
-        if (lower(left) > 0) B = [B[0], left[0]];
-        else if (upper(right) < 0) B = [right[1], B[1]];
+        const [leftLo, leftHi] = biasSign(left, a, u, v);
+        const [rightLo, rightHi] = biasSign(right, a, u, v);
+        if (leftLo > 0) B = [B[0], left[0]];
+        else if (rightHi < 0) B = [right[1], B[1]];
         else {
-            const lo = upper(left) < 0 ? left[1] : B[0];
-            const hi = lower(right) > 0 ? right[0] : B[1];
+            const lo = leftHi < 0 ? left[1] : B[0];
+            const hi = rightLo > 0 ? right[0] : B[1];
             if (lo === B[0] && hi === B[1]) break;
             B = [lo, hi];
         }
@@ -305,6 +306,9 @@ function checkInitialConstants() {
     assert(asRational(17, 100)[0] > square(clipLimit)[1]);
     assert(outerStart[0] < squaredNullCeiling[1]);
     assert(scale(add(one, ownLimit), 3, 400)[1] < asRational(1, 6)[0]);
+    // u=v=1/2 and a=767/1153 have the exact stationary threshold 1/4.
+    const [lo, hi] = restrictBias([15 / 64, 17 / 64], asRational(767, 1153), half, half);
+    assert(lo <= 1 / 4 && hi >= 1 / 4 && hi - lo < 1 / 1024);
 }
 
 function probe() {

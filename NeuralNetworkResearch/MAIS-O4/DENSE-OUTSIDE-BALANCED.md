@@ -33,11 +33,11 @@ For a row, let $u,v>0$ be the reflected normalized off coefficients, $B$ its nor
 $$
 W_\ell=B_+^\ell-(B-u)_+^\ell-(B-v)_+^\ell+(B-u-v)_+^\ell .
 $$
-Then $J_2=W_4/(12uv)$, $J_3=W_5/(20uv)$, $e=-(a+1)J_2/2$, and the clipping saving is $S=a(a+1)J_3/3$. The own integral is exact since $B<0.4<1$. On the bias range under consideration the sign of
+Then $J_2=W_4/(12uv)$, $J_3=W_5/(20uv)$, and the clipping saving is $S=a(a+1)J_3/3$. The own integral is exact since $B<0.4<1$. The centered residual satisfies $e=a(1+u+v)/2-aB-1/2$. Differentiating $e^2-S$ in $B$ gives $a\Theta(B)$, where
 $$
-\Theta(B)=2aB-a(1+u+v)+1+(a+1)J_2
+\Theta(B)=2aB-a(1+u+v)+1-(a+1)J_2.
 $$
-determines which side of the unique minimizing threshold a test threshold is on. In particular a positive sign means the test threshold is above the minimizer. At fixed $B\le0.4$, $\Theta$ decreases with $u$ and $v$, since $J_2$ is pointwise nonincreasing in each. It also decreases with $a$, since $2B-1-u-v+J_2\le0.8-1+0.16<0$. This gives interval bias-root contraction from coordinated corner signs.
+At the root, $e=-(a+1)J_2/2$. The unique bias optimum and the derivative sign on either side justify interval contraction. A positive sign means the test threshold is above the minimizer. The verifier encloses the affine term and the moment term separately, using the pointwise monotonicity of $J_2$ in each partner magnitude to bound that moment by two corner evaluations. The sign contraction also checks the explicit threshold $B=1/4$ at $u=v=1/2$ and $a=767/1153$, where $J_2=1/768$.
 
 Let $T$ be the derivative of the three savings with respect to the signed Gram entries in their own rows, at fixed centered biases. Integration over the own variable gives
 $$
@@ -79,7 +79,7 @@ The verifier bisects boxes in the sorted null rectangle when their stationary im
 node NeuralNetworkResearch/MAIS-O4/verify_dense_outside_balanced.cjs --cover 24000
 ~~~
 
-The full replay checks 9,325 cells, makes 4,662 subdivisions and leaves no open cells. Of the excluded leaves, 789 use the direct loss bound, 3,453 use the PSD-center loss bound, 250 use Gram stationarity, 162 use the Gram constraints, and nine are outside the sorted null simplex.
+The full replay checks 9,643 cells, makes 4,821 subdivisions and leaves no open cells. Of the excluded leaves, 35 use the direct loss bound, 4,637 use the PSD-center loss bound, 75 use Gram stationarity, 60 use the Gram constraints, and 15 are outside the sorted null simplex.
 
 The separate probe mode checks four representative point cells, including one close to the known suboptimal isosceles branch.
 
