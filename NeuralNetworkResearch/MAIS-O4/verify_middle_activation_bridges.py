@@ -55,6 +55,7 @@ class Bridge(NamedTuple):
     balance_width: Q = BALANCE_WIDTH
     balance_ramp_width: Q = BALANCE_RAMP_WIDTH
     outer_interval: tuple | None = None
+    competitive_efficiency_cap: Q | None = None
 
     def weight(self, activation):
         return self.compensation+self.slope*(activation-self.activation[0])
@@ -75,6 +76,14 @@ COMBINED_BRIDGE = Bridge(
 
 
 BRIDGES = {
+    "capped-combined": Bridge(
+        (Q(".6025"),Q(".605")), True, Q(13,1250), Q(-1,10), Q(17,25), Q(1),
+        (Q(1883624830173,6400000000000), Q(20718564169,6400000000000),
+         Q(-30752541,32000000000000), Q(-2152161,32000000000000)),
+        stationary_chamber=(Q(".27"),Q(".35")), partitioned_projector=True,
+        perfect_bonus=MAX_PERFECT_BONUS, balance_amount=Q(39,50000), balance_slope=Q(-1,25),
+        balance_width=Q(1,20), balance_ramp_width=Q(1,8), competitive_efficiency_cap=Q(".987"),
+    ),
     "combined-lower": COMBINED_BRIDGE._replace(
         balance_ramp_width=Q(1,8), outer_interval=(Q(".605"),Q(".608")),
     ),
@@ -142,6 +151,14 @@ class ExteriorProof(NamedTuple):
             origin=self.bridge.activation[0]
             amplitude=[self.bridge.balance_amount+self.bridge.balance_slope*(p-origin)
                        for p in (qlo,qhi)]
+            if self.bridge.competitive_efficiency_cap is not None:
+                fixture["cappedBalance"] = {
+                    "cap": float(self.bridge.competitive_efficiency_cap),
+                    "width": float(self.bridge.balance_width),
+                    "rampSlope": float(1/self.bridge.balance_ramp_width),
+                    "amplitude": [float(min(amplitude)),float(max(amplitude))],
+                }
+                return fixture
             fixture["balancedEfficiency"] = {
                 "width": float(self.bridge.balance_width),
                 "rampTop": float((1+self.bridge.balance_ramp_width)/2),
@@ -215,7 +232,21 @@ def verify_reference(bridge, H, C):
         assert bridge.partitioned_projector and cutoff is None
         assert bridge.balance_amount>0
         assert bridge.balance_amount+bridge.balance_slope*(qhi-qlo)>0
-        verify_balanced_efficiency(bridge.balance_width,bridge.balance_ramp_width)
+        cap=bridge.competitive_efficiency_cap
+        if cap is None:
+            verify_balanced_efficiency(bridge.balance_width,bridge.balance_ramp_width)
+        else:
+            from verify_early_collinear_exclusion import verify_competitive_efficiency_guard
+
+            assert bridge==BRIDGES["capped-combined"] and cap==Q(".987")
+            rho=bridge.balance_width
+            slope=1/bridge.balance_ramp_width
+            ramp_bottom=1-cap/2-Q(1,2)/slope
+            ramp_top=1-cap/2+Q(1,2)/slope
+            assert 3*(1-rho)>2 and 0<cap-1+rho<1/slope and 2*rho<ramp_bottom
+            # The correlated Taylor path lies in u,v in [.4,.6].
+            assert max(ramp_top,3*rho)<Q(25,43) and Q(25,33)<1-rho
+            verify_competitive_efficiency_guard()
         print("balanced efficiency budget certified",flush=True)
         amplitude=bridge.balance_amount+bridge.balance_slope*(activation-QQ.convert(qlo))
     combined = bool(bridge.balance_amount and bonus)
@@ -271,9 +302,12 @@ def verify_reference(bridge, H, C):
         # by its origin margin plus 2*kappa*B*w minus a quadratic term.
         # This inequality pays for the quadratic term on that interval.
         margins+=((3*kappa-8*bonus/27)*weight*den-(k_num-variance*den),)
+    if bridge.competitive_efficiency_cap is not None:
+        # Verify the affine margin directly on the restricted domain in Node.
+        margins=(k_num-charge*den,)
     for margin in margins:
         assert _bernstein_positive(margin,x,y)
-    if combined:
+    if combined and bridge.competitive_efficiency_cap is None:
         print("combined origin margin exceeds",COMBINED_ORIGIN_FLOOR,flush=True)
     qcenter = (qlo+qhi)/2
     R,w = ring("w",QQ)
@@ -381,6 +415,8 @@ def verify_local(bridge, H, C):
         p_lo=1/(1+2*(Q(1,2)+max_x+max_y)**2)
         p_hi=1/(1+2*(Q(1,2)-max_x-max_y)**2)
         ramp_top=(1+bridge.balance_ramp_width)/2
+        if bridge.competitive_efficiency_cap is not None:
+            ramp_top+=(1-bridge.competitive_efficiency_cap)/2
         assert p_lo>=max(ramp_top,3*bridge.balance_width) and p_hi<=1-bridge.balance_width
     assert bias.lo>CLAMP_BIAS+max(bridge.tilt,2-bridge.tilt)*max_y
     assert bias.hi+CLAMP_BIAS+max_x+abs(bridge.tilt-1)*max_y<Q(1,2)
@@ -504,7 +540,10 @@ def main():
     bridge=BRIDGES[options.bridge]
     H,C=row_moments(False,False)
     proof=verify_reference(bridge,H,C)
-    print("moving bias root, affine bound and aggregate charge certified",flush=True)
+    if bridge.competitive_efficiency_cap is None:
+        print("moving bias root, affine bound and aggregate charge certified",flush=True)
+    else:
+        print("moving bias root and aggregate charge certified",flush=True)
     verify_local(bridge,H,C)
     print("moving bias clamp certified",flush=True)
     verify_exterior(bridge,proof,H,C,options.jobs,options.width)

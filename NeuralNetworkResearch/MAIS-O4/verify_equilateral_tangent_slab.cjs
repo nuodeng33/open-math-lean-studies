@@ -224,8 +224,33 @@ function restrictEfficiency(ratios,efficiencyRange){
    return [Math.max(efficiency[0],efficiencyRange[0]),Math.min(efficiency[1],efficiencyRange[1])];
 }
 
+const cappedBalance=fixture.weightedBridge?.cappedBalance;
+const efficiencyCap=cappedBalance&&around(cappedBalance.cap,cappedBalance.cap);
+const capWidth=cappedBalance&&around(cappedBalance.width,cappedBalance.width);
+const cappedAmplitude=cappedBalance&&around(...cappedBalance.amplitude);
+const positivePart=x=>x.map(v=>Math.max(0,v));
+
+function cappedBalanceTerms(u,v){
+   const p=div(one,efficiencyDen(u,v));
+   if(p[0]>efficiencyCap[1])return null;
+   p[1]=Math.min(p[1],efficiencyCap[1]);
+   const start=sub(one,capWidth);
+   const peakRadius=sub(efficiencyCap,start);
+   const rampCenter=sub(one,scale(efficiencyCap,.5));
+   const ramp=add(point(.5),scale(sub(rampCenter,p),cappedBalance.rampSlope));
+   const debt1=ramp.map(x=>Math.min(1,Math.max(0,x)));
+   const debt2=square(div(positivePart(sub(scale(capWidth,3),p)),capWidth)).map(x=>Math.min(1,x));
+   const credit=square(div(positivePart(sub(p,start)),peakRadius));
+   return {p, correction:mul(cappedAmplitude,sub(credit,add(debt1,debt2)))};
+}
+
 function reject(box,pA,pB,shift,efficiencyRange,donorSlope=zero){
    const [UI,VI,BI]=box;
+   if(cappedBalance){
+      const terms=cappedBalanceTerms(UI,VI);
+      if(!terms)return true;
+      shift=add(shift,point(terms.correction[0]));
+   }
    const perfectBonus=fixture.weightedBridge?.perfectBonus;
    const bonusCutoff=fixture.weightedBridge?.perfectBonusCutoff;
    if(perfectBonus>0){
@@ -368,6 +393,33 @@ function affineQuadraticPositive(){
 }
 
 function verifyAffine(ratios,shift,efficiencyRange,maxSquared,donorSlope=zero){
+   if(cappedBalance){
+      assert(referenceCurve && fixture.integratedLocal && rowEfficiency && fixture.weightedAnisotropy);
+      assert(shift[0]===0 && shift[1]===0 && !efficiencyRange && !maxSquared && donorSlope===zero);
+      assert(cappedBalance.cap===.987 && cappedBalance.width===.05 && cappedBalance.rampSlope===8);
+      assert(fixture.activationRange[0]>=.6025 && fixture.activationRange[1]<=.605);
+      assert(fixture.weightedBridge.perfectBonus===2.5 && !fixture.weightedBridge.balancedEfficiency);
+      const dq=sub(q,qc);
+      const varianceC=sub(div(qc,point(3)),square(scale(qc,.5)));
+      const intercept=add(sub(sub(Ac,scale(div(Kc,point(3)),2)),square(scale(qc,.5))),
+           mul(sub(sub(Ad,scale(div(Kd,point(3)),2)),mean),dq));
+      const slope=add(sub(Kc,varianceC),mul(add(sub(Kd,div(one,point(3))),mean),dq));
+      const bonusFactor=mul(div(point(2.5),point(81)),anisotropy);
+      const pending=[ratios];
+      let count=0;
+      while(pending.length){
+         const box=pending.pop();
+         count++;
+         const terms=cappedBalanceTerms(...box);
+         if(!terms)continue;
+         const bonus=mul(bonusFactor,pow(positivePart(sub(scale(terms.p,3),two)),8));
+         const margin=add(add(intercept,mul(slope,terms.p)),
+            add(add(anisotropyCorrection(...box),bonus),terms.correction));
+         if(margin[0]<=0)split(pending,box,[1,1]);
+      }
+      console.log("capped weighted affine: "+count+" boxes");
+      return;
+   }
    if(referenceCurve){
       // The Python bridge proof certifies the unshifted affine bound.
       assert(fixture.integratedLocal && rowEfficiency && fixture.weightedAnisotropy===bridgeWeighted);

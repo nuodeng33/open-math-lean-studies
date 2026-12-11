@@ -106,3 +106,59 @@ The certified chord bound between \(q=.580,.615\) and the rational equilateral w
 .00312 < \frac{2aD+a^2D^2}{9}-L_i .
 \]
 For \(a\le1\) the right side is at most \((2D+D^2)/9\). For \(1\le a\le6\), use \(L_i\ge(.595/3)((a-1)/(a+1))^2\). The six Bernstein slabs in the replay prove that this upper bound is below \(.00312\) everywhere. [Exact comparison](verify_early_collinear_exclusion.py)
+
+## Cap-centered balance on q in [.6025,.605]
+
+The Gram restriction gives a continuous extension of the equilateral
+plateau to \(q=.6025\). On this band set
+\[
+\begin{aligned}
+ P&=.987, & a&=1-\rho, & \rho&=.05, & d&=P-a,\\
+ \kappa&=.68, & \tau&=5/2, &
+ B(q)&=.0104-.1(q-.6025), &
+ \epsilon(q)&=.00078-.04(q-.6025).
+\end{aligned}
+\]
+In the combined correction use
+\[
+\begin{aligned}
+ V_P(p)&=\bigl((p-a)_+/d\bigr)^2,\\
+ H_{1,P}(p)&=\operatorname{clip}\bigl(1/2+8(1-P/2-p),0,1\bigr),\\
+ H_2(p)&=\min\{1,((3\rho-p)_+/\rho)^2\}.
+\end{aligned}
+\]
+For \(0\le p_i\le P\) with \(\sum_i p_i\le2\), the sum of
+\(V_P-H_{1,P}-H_2\) is nonpositive. If the only positive credit is at
+\(p_h=P-\delta>a\), the other efficiencies sum to at most
+\(2-P+\delta\). The identity \(H_{1,P}(t)+H_{1,P}(2-P-t)=1\)
+and the Lipschitz bound \(8\) make their first charges sum to at
+least \(1-8\delta\). This covers the credit since
+\[
+ V_P(p_h)=(1-\delta/d)^2\le1-\delta/d\le1-8\delta.
+\]
+If two credits are positive, each is at most one and the other
+efficiency is at most \(2\rho\), where both charges equal one.
+Three positive credits violate \(\sum_i p_i\le2\).
+
+The exact root and tangent checks retain the same partitioned deficit
+charge. The balance term vanishes on the integrated local box and on
+the ratio domain \(u,v\in[.4,.6]\) used for the correlated Taylor
+bound. This follows from \(p\in[25/43,25/33]\) on the latter domain.
+The affine and nonlinear comparisons enclose the cap-restricted
+ratio boxes directly. The Gram restriction applies because any model
+competitive with the optimized equilateral model also competes with
+the trial used in the collinear comparison. Summing the three row
+comparisons bounds its gain by \(3A(q)\). The equilateral model
+attains that gain at coherence \(1/2\), which is the three-line
+packing minimum in two dimensions.
+
+The five slabs have width 0.0005. In increasing order of activation
+the all-inhibitory comparisons process 2,493,669, 2,044,569,
+1,746,729, 1,523,705, and 1,343,425 boxes. Each slab also checks
+both reflected atom patterns and the affine domain.
+
+Run the certificate from the repository root.
+
+~~~text
+python -B NeuralNetworkResearch/MAIS-O4/verify_middle_activation_bridges.py capped-combined --width 1/2000 --jobs 5
+~~~
