@@ -1,6 +1,6 @@
 # The three-feature frontier at every cap on intermediate activation intervals
 
-Let $q=1-S$, $v=q/3-q^2/4$, and let $A(q)$ be the row gain of the [optimized symmetric equilateral model](EQUILATERAL-ALL-SPARSITIES.md). For every $q\in[0.62499,0.94]$, the exact three-feature frontier is
+Let $q=1-S$, $v=q/3-q^2/4$, and let $A(q)$ be the row gain of the [optimized symmetric equilateral model](EQUILATERAL-ALL-SPARSITIES.md). For every $q\in[0.62499,0.95]$, the exact three-feature frontier is
 $$
 P_{3,2,1-q}(c)=
 \begin{cases}
@@ -200,12 +200,12 @@ The narrow local box uses slope \(8/5\) and dimensions \(3/250,3/500\). The wide
 
 The first prefix ends at \(1174993/1350000>0.87\), so the two prefixes overlap and the runs cover the whole interval.
 
-The [moving anisotropy comparison](THREE-FEATURE-ANISOTROPY-COMPENSATION.md#continuous-extension-through-activation-067624) covers \([0.62499,0.69999]\). The replays [from activation 0.88 to 0.90](ROW-EFFICIENCY-Q88-Q90.md), [from 0.90 to 0.91](ROW-EFFICIENCY-Q90-Q91.md), and [from 0.91 to 0.94](ROW-EFFICIENCY-Q91-Q935.md) complete the comparison through \(q=0.94\). The final replay page also gives an activation anchor on \([0.94999,0.95]\).
+The [moving anisotropy comparison](THREE-FEATURE-ANISOTROPY-COMPENSATION.md#continuous-extension-through-activation-067624) covers \([0.62499,0.69999]\). The replays [from activation 0.88 to 0.90](ROW-EFFICIENCY-Q88-Q90.md), [from 0.90 to 0.91](ROW-EFFICIENCY-Q90-Q91.md), and [from 0.91 to 0.95](ROW-EFFICIENCY-Q91-Q935.md) complete the comparison through \(q=0.95\).
 
 ### A critical-cap bound for additional features
 
-Let \(\bar q\in(0.91829148,0.91829149)\) be the [padded equilateral stability threshold](EQUILATERAL-LOCAL-STABILITY.md#local-stability-when-additional-columns-are-allowed). For every \(m\ge4\) and \(\bar q\le q\le0.94\),
+Let \(\bar q\in(0.91829148,0.91829149)\) be the [padded equilateral stability threshold](EQUILATERAL-LOCAL-STABILITY.md#local-stability-when-additional-columns-are-allowed). For every \(m\ge4\) and \(\bar q\le q\le0.95\),
 \[
 c^*(m,2,1-q)\ge1/\sqrt2.
 \]
-Indeed, for \(1/2\le c<1/\sqrt2\) at most three planar columns are nonzero. The three-feature plateau therefore gives \(P_{m,2,1-q}(c)=q-3A(q)+(m-3)v\). Smaller caps have a strictly greater loss by the first packing jump. At \(c=1\), adding one column along a direction of negative second variation gives a strictly smaller loss for \(q>\bar q\). At \(q=\bar q\) the cubic perturbation gives the same strict decrease. The argument also applies on the independent interval \([0.94999,0.95]\) with the exact three-feature anchor.
+Indeed, for \(1/2\le c<1/\sqrt2\) at most three planar columns are nonzero. The three-feature plateau therefore gives \(P_{m,2,1-q}(c)=q-3A(q)+(m-3)v\). Smaller caps have a strictly greater loss by the first packing jump. At \(c=1\), adding one column along a direction of negative second variation gives a strictly smaller loss for \(q>\bar q\). At \(q=\bar q\) the cubic perturbation gives the same strict decrease.
