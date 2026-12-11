@@ -16,7 +16,7 @@ The [finite stationary-value selector](PLANAR-STATIONARY-FRONTIER.md) gives an e
 | \(0\le S\le10^{-25}\), \(m\ge5\) | [Explicit critical-cap lower bound](DENSE-FIVE-CRITICAL-CAP.md), giving \(c^*>\cos(\pi/5)+10^{-11}\). |
 | Dense four-line cap | [Exact dense optimizer](DENSE-FOUR-LINE-CAP.md) and [analytic right-hand switches](DENSE-FOUR-LINE-RIGHT.md). |
 
-The [planar jump classification](PLANAR-CONTINUITY-AND-SWITCH.md) restricts jumps to packing caps. The [fixed-sparsity endpoint expansion](FIXED-SPARSITY-NONANALYTIC-ENDPOINT.md) disproves part (2) via a nonzero \((1-c)^{3/2}\) term as \(c\) tends to one.
+The [planar jump classification](PLANAR-CONTINUITY-AND-SWITCH.md) restricts jumps to packing caps and proves coexistence of two distinct optimizers at the end of every strict equilateral plateau. The [balanced-pair crossing](THREE-FEATURE-SPARSE-FIRST-CAP-SEPARATION.md) verifies that a strict plateau end occurs whenever \(q<q_{\rm pair}\), with \(q_{\rm pair}\in(.5218,.5219)\). The [fixed-sparsity endpoint expansion](FIXED-SPARSITY-NONANALYTIC-ENDPOINT.md) disproves part (2) via a nonzero \((1-c)^{3/2}\) term as \(c\) tends to one.
 
 ## Critical coherence
 
@@ -39,6 +39,7 @@ python -B NeuralNetworkResearch/MAIS-O4/verify_planar_stationary_frontier.py
 python -B NeuralNetworkResearch/MAIS-O4/verify_extended_sparse_three_cap.py
 python -B NeuralNetworkResearch/MAIS-O4/verify_one_excess_sparse_cap.py
 python -B NeuralNetworkResearch/MAIS-O4/verify_one_excess_subunit_cap.py
+python -B NeuralNetworkResearch/MAIS-O4/verify_first_cap_pair_crossing.py
 node NeuralNetworkResearch/MAIS-O4/verify_dense_pentagon_fourier.cjs
 python -B NeuralNetworkResearch/MAIS-O4/verify_dense_five_critical_cap_ratios.py
 node NeuralNetworkResearch/MAIS-O4/verify_dense_five_critical_cap.cjs

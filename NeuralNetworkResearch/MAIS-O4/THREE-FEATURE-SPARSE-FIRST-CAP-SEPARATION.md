@@ -6,6 +6,8 @@ c^*(3,2,1-q)>\frac12 \qquad\left(0<q\le\frac{13}{25}\right).
 \]
 At these activations an isolated antipodal pair and an orthogonal unit singleton beat the exact equilateral value, using the explicit scales and biases below. This comparison gives a lower bound on the critical cap even where the global optimizer's coherence is unknown.
 
+The [optimized balanced-pair comparison](#exact-crossing-of-the-balanced-pair-trial) below extends the strict separation to all \(0<q<q_{\rm pair}\), where \(q_{\rm pair}\in(.5218,.5219)\) is an isolated algebraic root.
+
 Let \(H,C\) be the [equilateral row moments](EQUILATERAL-ALL-SPARSITIES.md) on the lower offset chamber \(0\le b\le1/2\). At the first cap, the [all-sparsity theorem](RECIPROCAL-Q-SLABS.md) gives
 \[
 P_{3,2,1-q}(1/2)=q-\frac{3C(b_*)^2}{H(b_*)},
@@ -53,3 +55,17 @@ B_{ij}=\sum_{k\le i,\ \ell\le j}
 All entries are rational. Accept an array when all coefficients are positive. Otherwise bisect at \(1/2\) with de Casteljau averages, along the activation axis at even depth and the \(z\) axis at odd depth. This produces the table starting from depth zero. All the \(R\) coefficient arrays are positive before subdivision.
 
 By \(R>0\), the equilateral gain derivative is negative at \(b=q^2\). The unique-root and endpoint signs of the equilateral profile imply \(b_*<q^2\). By \(Q>0\) at \(z=b_*/q^2\), the antipodal trial has \(L_P<P_{3,2,1-q}(1/2)\). Since the unconstrained optimum is at most \(L_P\), the first-cap loss is strictly greater than the unconstrained value. [Joint compact attainment](ATTAINMENT-AND-PLANAR-JUMPS.md#1-a-common-compact-search-domain) makes the set of caps attaining the unconstrained value closed, so its minimum is strictly greater than \(1/2\).
+
+## Exact crossing of the balanced-pair trial
+
+Write \(B_2(q)\) for the [optimized balanced-pair risk](../MAIS-O49/BALANCED-PAIR.md#1-exact-optimization-of-the-balanced-pair) and \(E(q)=P_{3,2,1-q}(1/2)\) for the optimal equilateral risk. On \([.52,.525]\), \(B_2-E\) is strictly increasing with derivative greater than \(1/20\). Its unique zero \(q_{\rm pair}\) in this interval lies in \((.5218,.5219)\). Both gains have rational support moments and a unique simple stationary bias on the applicable chamber. Thus the restricted graphs are semialgebraic over the rationals, so \(q_{\rm pair}\) is algebraic.
+
+For each profile the exact checker sandwiches the stationary bias inside a narrow tube about a rational affine function of \(q\). It uses the signs of \(2C_bH-CH_b\) at the tube endpoints and its strictly negative bias derivative on the tube. At the stationary bias, the derivative of the profiled loss for \(k\) rows is
+\[
+k\left(\frac13-\frac{2CC_qH-C^2H_q}{H^2}\right).
+\]
+The checker encloses the difference of the two derivatives on 16 rational activation slabs. Bisection of the stationary biases at the two rational endpoints verifies the signs of \(B_2-E\). The optimized balanced pair plus an exact singleton is feasible for the unrestricted three-feature problem. Therefore \(q<q_{\rm pair}\) in the comparison interval implies \(P_{3,2,1-q}(1)<E(q)\) and \(c^*(3,2,1-q)>1/2\). The earlier explicit trial covers \(0<q\le.52\). The crossing gives the sign of the balanced-pair comparison in \([.52,.525]\); the global critical cap above the crossing also depends on other three-feature configurations.
+
+~~~text
+python -B NeuralNetworkResearch/MAIS-O4/verify_first_cap_pair_crossing.py
+~~~

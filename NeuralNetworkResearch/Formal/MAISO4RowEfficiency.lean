@@ -202,6 +202,24 @@ theorem projector_weighted_imbalance_le {x y z : ℝ}
   norm_num at h ⊢
   linarith only [h]
 
+set_option maxHeartbeats 3000000 in
+/-- The sorted near-region projector inequality with an eighth-power correction. -/
+theorem weighted_projector_near_bonus {a b c : ℝ}
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
+    let x := a + (3 / 2) * (b + c)
+    let y := x + b
+    let z := y + c
+    let h := x ^ 2 + y ^ 2 + z ^ 2
+    let M := (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2
+    let E := (x * (h - x ^ 2) * (y - z)) ^ 2 +
+      (y * (h - y ^ 2) * (z - x)) ^ 2 + (z * (h - z ^ 2) * (x - y)) ^ 2
+    9 * h ^ 4 * E + (10 / 81) * ((h - 3 * x ^ 2) ^ 8 + (z ^ 2 - y ^ 2) ^ 8) ≤
+      (4 / 3) * h ^ 7 * M := by
+  dsimp
+  apply sub_nonneg.mp
+  ring_nf
+  positivity
+
 private theorem rowNormSq_nonneg (G : Matrix ι ι ℝ) (i : ι) : 0 ≤ rowNormSq G i :=
   Finset.sum_nonneg fun j _ => sq_nonneg (G i j)
 
@@ -638,6 +656,7 @@ end
 #print axioms sum_outer_rowEfficiency
 #print axioms corank_one_stress
 #print axioms projector_weighted_imbalance_le
+#print axioms weighted_projector_near_bonus
 #print axioms endpoint_pair_mixture_lower
 #print axioms nonpositive_offset_gain_derivative_nonneg
 #print axioms inactive_own_input_moment_extensions

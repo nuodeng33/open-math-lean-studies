@@ -29,3 +29,17 @@ $$
 At $c_q$ a minimizer at cap $\alpha$ supplies the low-coherence optimum. Every optimum to the right of $c_q$ has coherence at least $\beta$, since otherwise its loss would be at least $L_{\mathrm{lo}}$. Take a sequence of caps approaching $c_q$ from above and choose their optimizers in the common compact domain. Compactness, continuity and closedness of the cap constraints give a limiting optimum at $c_q$. It has three nonzero columns by the uniform classification for this fixed $q$, so its coherence is at least $\beta$. In particular $c_q>l$, as high-coherence optimizers were excluded at $l$.
 
 For fixed $c^-<c_0<c^+$ in $I$, the same limiting classification gives only low-coherence optima at $c^-$ and only high-coherence optima at $c^+$ once $q$ is small. Thus $c^-\le c_q<c^+$ and $c_q\to c_0$. A continuous optimizer selection on $I$ would give a continuous coherence function from a value at most $\alpha$ to one at least $\beta$, although the intermediate coherences are unavailable.
+
+## 3. Coexistence at the end of any strict equilateral plateau
+
+Fix an interior activation \(q\) for which \(P_{3,q}(1)<P_{3,q}(1/2)\). This includes every \(0<q<q_{\rm pair}\) by the [balanced-pair comparison](THREE-FEATURE-SPARSE-FIRST-CAP-SEPARATION.md). Let \(E=P_{3,q}(1/2)\) and put
+\[
+c_{\rm eq}(q)=\max\{c\in[1/2,1]:P_{3,q}(c)=E\}.
+\]
+Then \(1/2<c_{\rm eq}<c^*(3,2,1-q)\), and at cap \(c_{\rm eq}\) there are global optimizers of coherences exactly \(1/2\) and \(c_{\rm eq}\). The separation is bounded below by the common plateau width in the [all-activation first-cap theorem](RECIPROCAL-Q-SLABS.md).
+
+Indeed continuity and monotonicity make the set in the maximum a closed interval. The all-activation plateau makes it nondegenerate, and attainment of the strictly smaller unrestricted value at \(c^*\) gives the strict upper bound on \(c_{\rm eq}\). The equilateral fit attains \(E\) throughout the plateau. Take global optimizers at a sequence of caps decreasing to \(c_{\rm eq}\) from above, using the common compact domain. A subsequence converges to an optimizer at \(c_{\rm eq}\). It has three nonzero columns because \(E<v\) by the first packing jump. If its coherence were smaller than \(c_{\rm eq}\), continuity of coherence at this nonzero configuration would put the approximating optimizers inside the plateau. Their losses are strictly below \(E\), a contradiction.
+
+There is no continuous optimizer selection from \(c=1/2\) to a cap strictly beyond \(c_{\rm eq}\). At \(c=1/2\) the optimizer lies in the equilateral orbit under rotations, reflections and relabeling. The [full equilateral Hessian](EQUILATERAL-LOCAL-STABILITY.md) makes that orbit a strict local minimum in the quotient by the common rotation. Throughout the plateau its loss is the optimal value, so membership in the orbit is both open and closed along a continuous optimizer selection on \([1/2,c_{\rm eq}]\). Such a selection must stay in the orbit and cannot continue to the lower-loss region.
+
+The graph of \(c_{\rm eq}(q)\) on its defining activation set is semialgebraic by the [planar frontier rule](PLANAR-STATIONARY-FRONTIER.md). In particular \(c_{\rm eq}(q)\) is a real algebraic number at every algebraic activation in that set.

@@ -41,6 +41,7 @@ The current development project keeps imports at the level of proof modules. Lak
 | [`MAIS.O4RowEfficiency.donor_efficiency_of_small_deficit`](MAISO4RowEfficiency.lean) | In a three-row rank-two comparison, a low-efficiency row and small total deficit force a high-efficiency partner. |
 | [`MAIS.O4RowEfficiency.anisotropy_deficit_charge`](MAISO4RowEfficiency.lean) | Completing the square bounds the weighted anisotropy by a multiple of the projection deficit. |
 | [`MAIS.O4RowEfficiency.projector_weighted_imbalance_le`](MAISO4RowEfficiency.lean) | For a planar three-row projector, weighting imbalance by relative row efficiency gives the squared factor one third. |
+| [`MAIS.O4RowEfficiency.weighted_projector_near_bonus`](MAISO4RowEfficiency.lean) | The degree-sixteen near-region projector inequality with an eighth-power row correction. |
 | [`MAIS.O4RowEfficiency.quartet_gain_lt`](MAISO4RowEfficiency.lean) | For rank at most two, the ordinary row tangents and one strict strengthened tangent imply the total four-row gain bound used at the second packing cap. |
 | [`MAIS.O4RowEfficiency.quartet_gain_lt_with_pair_slack`](MAISO4RowEfficiency.lean) | The strict four-row bound also holds when a distinct row absorbs the slack in the strengthened tangent. |
 | [`MAIS.O4RowEfficiency.endpoint_pair_mixture_lower`](MAISO4RowEfficiency.lean) | In the sparse-pair estimation bound, normalized endpoint weights $a,b\ge k\ge0$ give a between-component variance factor of at least $k/2$. |
