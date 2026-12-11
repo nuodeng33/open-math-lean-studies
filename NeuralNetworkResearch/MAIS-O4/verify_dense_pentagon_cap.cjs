@@ -1,6 +1,6 @@
 "use strict";
 
-// Independent dense row gain envelopes for up to four partner uniforms.
+// Independent dense row gain envelopes for four or five partner uniforms.
 const assert = require("node:assert/strict");
 const {point, add, sub, mul, div, square, sqrt} = require("./verify_four_line_global_localization.cjs");
 const zero = point(0), one = point(1), half = point(0.5);
@@ -47,6 +47,16 @@ function meanEqualTail(offset, ownScale) {
     )), 1, 360);
 }
 
+const fiveEqualStep = div(point(2), sqrt(point(5)));
+const fiveSupportRadius = scale(fiveEqualStep, 5, 2);
+
+function meanFiveEqualTail(offset, ownScale) {
+    const all = averagePower(sub(fiveSupportRadius, offset), ownScale, 7);
+    const single = scale(averagePower(sub(scale(fiveEqualStep, 3, 2), offset), ownScale, 7), 5);
+    const pair = scale(averagePower(sub(scale(fiveEqualStep, 1, 2), offset), ownScale, 7), 10);
+    return div(scale(positive(add(sub(all, single), pair)), 1, 2520), power(fiveEqualStep, 5));
+}
+
 function meanSinglePositiveTail(segmentWidth) {
     return scale(positive(sub(
         averagePower(add(one, segmentWidth), segmentWidth, 3),
@@ -54,7 +64,7 @@ function meanSinglePositiveTail(segmentWidth) {
     )), 1, 6);
 }
 
-function boundGain(t, offset, negative) {
+function boundGain(t, offset, negative, equalTail = meanEqualTail) {
     const b = negative ? scale(mul(t, offset), -1) : offset;
     const ownVariance = scale(square(t), 1, 12);
     const p = div(ownVariance, add(ownVariance, q(1, 3)));
@@ -66,9 +76,9 @@ function boundGain(t, offset, negative) {
         const positiveWidth = mul(t, offset);
         const negativeWidth = mul(t, sub(one, offset));
         M = add(mul(offset, meanSinglePositiveTail(positiveWidth)),
-            mul(sub(one, offset), meanEqualTail(zero, negativeWidth)));
+            mul(sub(one, offset), equalTail(zero, negativeWidth)));
     } else {
-        M = meanEqualTail(offset, t);
+        M = equalTail(offset, t);
     }
     const singleLowerMoment = scale(power(positive(sub(one, add(b, t))), 3), 1, 6);
     const cross = positive(div(sub(M, singleLowerMoment), scale(t, 2)));
@@ -79,17 +89,24 @@ function boundGain(t, offset, negative) {
     return div(numerator, denominator)[1];
 }
 
-function verifyUniversalRowEnvelope() {
-    const cap = q(18, 100000);
-    const proportionalCap = q(23, 100000);
+function verifyUniversalRowEnvelope(fiveNuisances = false) {
+    const cap = fiveNuisances ? q(185, 1000000) : q(18, 100000);
+    const proportionalCap = fiveNuisances ? q(28, 100000) : q(23, 100000);
+    const equalTail = fiveNuisances ? meanFiveEqualTail : meanEqualTail;
+    const supportUpper = fiveNuisances ? fiveSupportRadius[1] : 2;
+    if (fiveNuisances) {
+        // Outside the compact t-range use covariance and the target second moment.
+        assert(add(scale(add(fiveSupportRadius, q(1, 20)), 1, 120), q(1, 14400))[1] < q(1, 48)[0]);
+        assert(q(1, 3 * 2504)[1] < cap[0]);
+    }
     let visited = 0;
     let maximum = 0;
     for (const negative of [true, false]) {
-        const initial = [[q(1, 10)[0], 50], [0, negative ? 0.5 : 2]];
+        const initial = [[q(1, 10)[0], 50], [0, negative ? 0.5 : supportUpper]];
         const stack = [initial];
         while (stack.length) {
             const box = stack.pop();
-            const upper = boundGain(box[0], box[1], negative);
+            const upper = boundGain(box[0], box[1], negative, equalTail);
             visited++;
             const ownVariance = scale(square(point(box[0][0])), 1, 12);
             const pLower = div(ownVariance, add(ownVariance, q(1, 3)));
@@ -803,7 +820,9 @@ function previewRelaxation(maximumCells, mode = "full") {
 
 if (require.main === module) {
     verifyCompactConstants();
-    if (process.argv[2] === "--preview") {
+    if (process.argv[2] === "--five-nuisance-envelope") {
+        console.log(JSON.stringify(verifyUniversalRowEnvelope(true)));
+    } else if (process.argv[2] === "--preview") {
         console.log(JSON.stringify(previewPentagon(Number(process.argv[3] ?? 500))));
     } else if (process.argv[2] === "--relaxation") {
         console.log(JSON.stringify({negative: verifyNegativeEnvelope(), table: verifyProfileTable(),

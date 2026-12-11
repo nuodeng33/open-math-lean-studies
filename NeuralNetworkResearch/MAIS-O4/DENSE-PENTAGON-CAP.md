@@ -27,6 +27,25 @@ If $\beta\le-1/2$, the active own interval is at most that at $\beta=-1/2$. Writ
 
 For $t\le0.1$ and nonnegative score mean, every nonaffine score has scaled intercept $b\le2$. Its positive part has mean at most $2.35$, variance at least $1/12$ by the odd component under centered reflection, and covariance with $X$ at most $t/12$ by integration by parts. Hence its gain is below $1/4-188/10^6$. For $t\ge50$ the simple bound $F\le1/3$ suffices for the proportional gain cap; the final entry of the refined efficiency table follows directly from the tail formula. To see the latter, $x\le0.02$, the equalized negative-square moment at zero is $124x^3/2520$, and the nuisance variance is at most $0.02^2/3$. For $\beta\ge0$ the moment only decreases. If $c=-\beta\in[0,1/2]$, then $M_2\le c^3/3+c\,\operatorname{Var}(N)+124x^3/2520$. For $c\ge0.02$ this gives an affine deficit larger than the clipping correction. For $c\le0.02$ it bounds the excess gain by less than $75/10^6$.
 
+### A five-nuisance envelope for one-excess circuits
+
+A dense row with at most five independent uniform nuisances has gain excess \(\Delta<185/10^6\) above \(1/4+p/12\). For the proof use the same scaling \(t=2/\sqrt{\sum u_j^2}\), so the normalized nuisance variance is \(1/3\). The equally spread coefficients are now \(g=2/\sqrt5\), with support radius \(R=5g/2\). At a nonpositive nuisance shift \(-b\), the integrated squared tail of this equalized sum is
+\[
+\frac{\displaystyle\sum_{j=0}^{2}(-1)^j\binom{5}{j}
+\int_0^1((5/2-j)g-b-ty)_+^7\,dy}{2520g^5}\qquad(b\ge0).
+\]
+The concentrated square-moment bound on positive shifts and the lower bound on the endpoint term are unchanged. Substituting this equalized integral in the row gain calculation gives an outward interval certificate for \(1/10\le t\le50\) with \(0\le b\le R\) or \(-1/2\le\beta\le0\). If \(b\ge R\), the row is affine.
+
+For \(\beta\le-1/2\), the activation-probability comparison above again gives \(F\le1/6+1/(12U)\) for \(U=\max_j u_j\ge1\) and \(F\le7/24-U^2/24\) for \(U\le1\). The first is at most \(1/4\). In the second use \(U^2\ge(1-p)/(5p)\) and \(10p^2-6p+1>0\) to get \(F\le1/4+p/12\).
+
+For \(t<1/10\), consider \(\beta\ge-1/2\), so the centered score has nonnegative mean. Its positive part has variance at least \(1/12\), since its odd component under simultaneous centered reflection has magnitude at least half the absolute centered score deviation. It has mean \(m\le R+1/20\), by monotonicity up to \(b=R\), and covariance with the target at most \(t/12\) by integration by parts on the own uniform. Consequently \((m/2+t/12)^2\le(m^2+1/12)/4\) by the checked inequality \((R+1/20)/120+1/14400<1/48\), so \(F\le1/4\). For \(t>50\), use \(F\le1/3\) and \((1-p)/12=1/[3(t^2+4)]<185/10^6\).
+
+~~~text
+node NeuralNetworkResearch/MAIS-O4/verify_dense_pentagon_cap.cjs --five-nuisance-envelope
+~~~
+
+The replay certifies all 29,354 interval cells of the gain comparison and checks the small- and large-\(t\) constants.
+
 ## 2. Compact pentagonal spectrum and bias domains
 
 Let $\tau=\sum a_i/2$ be the common scale and $l_i=a_i/\tau$, so $\sum_i l_i=2$. The two normalized frame eigenvalues are $1\pm\rho$. If $t_i=\cos 2(\theta_i-\phi)$ for a principal angle $\phi$, then $p_i=l_i/(1+\rho t_i)$. With $D=2-\sum p_i$, the proportional row upper bound and the four-line trial give

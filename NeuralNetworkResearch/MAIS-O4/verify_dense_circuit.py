@@ -63,7 +63,7 @@ assert margin>0
 print('certified finite-sparsity comparison margin at S=1/40000:',margin)
 
 
-def verify_larger_simplex(size, expected_gain, margin_floor):
+def verify_larger_simplex(size, envelope_budget, sparsity_limit, expected_gain, margin_floor):
     """Compare a regular dense frame against all circuits one column smaller."""
     tau, bias_error = R(127, 125), -R(1, 500)
     own, off = tau*(size-1)/size, tau/size
@@ -76,12 +76,17 @@ def verify_larger_simplex(size, expected_gain, margin_floor):
     gain = size*(own+1)*cube_moment/(3*own**2) - (size-1)*(tau-1)**2/12 - size*bias_error**2
     assert gain == expected_gain
     ceiling = size*(R(1, 2)-bias_error)**2
-    smaller_floor = R(1, 12)-R(23, 100000)*(size-2)
+    smaller_floor = R(1, 12)-envelope_budget
     trial_loss = R(1, 12)-gain
-    margin = smaller_floor-trial_loss-((size-1)*smaller_floor+size*ceiling)/80000
+    margin = smaller_floor-trial_loss-((size-1)*smaller_floor+size*ceiling)*sparsity_limit
     assert margin > margin_floor
-    print(f"{size}-column gain {gain}; uniform separation at S=1/80000 > {margin_floor}")
+    print(f"{size}-column gain {gain}; uniform separation at S={sparsity_limit} > {margin_floor}")
 
 
-verify_larger_simplex(5, R(26922279786597304851893, 30935331825419059200000000), R(973, 10000000))
-verify_larger_simplex(6, R(672078824105059336705951, 644566640456192428800000000), R(413, 100000000))
+verify_larger_simplex(5, 3*R(23, 100000), R(1, 80000),
+                     R(26922279786597304851893, 30935331825419059200000000), R(973, 10000000))
+verify_larger_simplex(6, 4*R(23, 100000), R(1, 80000),
+                     R(672078824105059336705951, 644566640456192428800000000), R(413, 100000000))
+verify_larger_simplex(7, 6*R(185, 1000000), R(1, 300000),
+                     R(2453083903396328866534506888811, 2112379981942782207110676480000000),
+                     R(399, 100000000))

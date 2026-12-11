@@ -81,7 +81,7 @@ F_3(S)-L_4(S) >= 227/1620000 - (4+3*(311/3750)) S
 >=137309/4050000000 >0
 through S=1/40000. Pad the four-column trial with n-3 exact orthogonal singletons. If an unrestricted one-excess optimizer had circuit size k<=3, its block loss would be at least F_3(S) by padding smaller blocks, contradiction. This proves the stated uniform claim, which does not identify the full tetrahedral optimum or claim c*=1/3.
 
-### Five- and six-feature circuit lower bounds
+### Larger circuit lower bounds
 
 For \(0\le S\le1/80000\), every unrestricted optimizer with \(m=n+1\), \(n\ge4\), has circuit size at least five. For \(n\ge5\) the size is at least six. In particular the circuit has full support at \((m,n)=(5,4)\) and \((6,5)\).
 
@@ -100,6 +100,8 @@ F_{k-1}(S)\ge[1-(k-1)S]B_k,\qquad
 L_k(S)\le L_k(0)+kSM_k .
 \]
 At \(S=1/80000\) the separation margins exceed \(0.0000973\) and \(0.00000413\), respectively. Padding the trial with exact orthogonal singletons beats all circuits with fewer than \(k\) columns. [Exact circuit replay](verify_dense_circuit.py) · [Lean all-active bounds](../Formal/MAISSparseUniform.lean)
+
+For \(k=7\), the smaller block has at most five nuisances per row. The [five-nuisance envelope](DENSE-PENTAGON-CAP.md#a-five-nuisance-envelope-for-one-excess-circuits) bounds the dense gain excess by \(185/10^6\) per row, so \(F_6(0)\ge1/12-6(185/10^6)\). The same trial and all-active transfer give \(F_6(S)-L_7(S)>399/10^8\) for \(0\le S\le1/300000\). Thus every unrestricted one-excess optimizer with \(n\ge6\) has a circuit of at least seven columns in that interval, including full circuit support at \((m,n)=(7,6)\).
 
 ## 5. Explicit finite stationary-root method for the general critical cap
 
