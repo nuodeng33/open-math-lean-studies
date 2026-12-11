@@ -178,3 +178,88 @@ squared_length_box(pair_d, pair_lower, pair_upper)
 assert 2*pair_upper*pair_d < bias_bound
 assert S/20 > 20*q
 print("Exact rational constants for the q <= 1/500 comparison: PASS")
+
+q = Q(1, 200)
+S = 1-q
+assert q/(3*S*S) < Q('.0411')**2
+assert Q(2, 3)-Q(1, 2)*Q(15, 26) < Q('.38')
+assert 3*Q(15, 26)**2 < 1 and Q(128, 729) < Q(9, 50)
+
+# First-variation comparison with a quadratic gate remainder.
+for row in (
+    ('.0411','.857','1.154','.0949','.680','48','24.6','2.45','3.431','2.815','2.310','110','1.692','.0201'),
+    ('.0201','.930','1.073','.0432','.871','36','18.1','2.13','3.031','2.302','1.867','73','1.495','.0131'),
+    ('.0131','.954','1.047','.0275','.921','33','16.6','2.04','2.948','2.184','1.744','65','1.454','.012'),
+    ('.012','.958','1.043','.0251','.928','32','16.1','2','2.937','2.167','1.704','63','1.448',None),
+):
+    d,a,A,b,gamma,p,kappa,rho,m1,m2,m3,N,L = map(Q,row[:-1])
+    squared_length_box(d,a,A)
+    assert 2*A*d < b and 1-4*(a+1)*b/(3*a*a) > gamma
+    assert 3*(1+8*A*A)/(a*a) < p and p*d*d < 1
+    assert 0 < p/kappa-1 < 1 and 1-p*d*d > (p/kappa-1)**2
+    assert rho*rho >= p/8 and rho >= kappa*d
+    assert m1*m1 > 8/gamma and m2*m2 > 4*A/(a*gamma)
+    assert m3*m3 > Q(2, 3)*(A*rho)**2
+    assert N > Q('1.62')/(a*gamma)+Q('.76')*A*kappa+(m1+m2+m3)**2/a
+    assert L*L > Q(35, 18)/gamma
+    if row[-1] is not None:
+        scale = Q(row[-1])/q
+        assert (S-q*N)*scale**2 > L*scale+1/(3*S)
+
+eps, t = Q('.0167'), Q('.98')
+assert q/S+3*q*L*L/(4*(S-q*N)) < eps
+assert 2*Q('.1')**2-2*Q('.1')**3-4*Q('.1')**4+8*Q('.1')**6 > eps
+assert eps+1-t+(1-t)**2 < Q('.193')**2
+assert 1-t*t/(1+t) < Q('.53')
+for old,new in (('.193','.125'),('.125','.121')):
+    low = 1-Q(old)+t*t/(1+t)
+    assert (low-Q('.53')**2/low)*Q(new)**2 > eps
+g,k = Q('.133'),Q('.936')
+assert Q('.121')*(1+rho*d)*A < g and p*a*a*d*d < g*g
+assert t*(1-kappa*d*d)*a > k
+z,hi,lo = Q('.0255'),Q('2.134'),Q('1.877')
+assert b+q*g/2 < z and b+q*g < Q('.0258')
+assert (a+1)/a**2 < hi and (A+1)/A**2 > lo
+assert lo*(k/2-2*z/3) > Q(2, 3) and 1+lo*(z-2*k/3) < 0
+tail = (A-a)/2+z
+poly = (a-1)/2+z-2*k/3+lo*(z*z/2-2*z*k/3+k*k/4)
+assert poly-hi*z**4/(12*k*k)-tail**2/(a*k)-hi*tail**3/(3*k) > -Q('.244')
+r = (g/a)**2
+restoration = Q('1.095')
+assert ((1+r/(4*(1-r)))/a)**2*(A/a) < restoration**2
+v_over_q = Q(1, 3)-q/4
+assert (Q(1, 4)+q*q/8)/v_over_q < Q('.754')
+jensen = 2*v_over_q*(S*(1-hi*(Q('.0258')+Q('.754')*g/3))-3*q/2)
+assert (jensen-2*Q('.244')*restoration)*a/restoration > Q('.032')
+
+# Profile and Hessian bounds for the isolated pair on the larger interval.
+assert 4/(3*S*S) < Q('1.161')**2
+assert Q(1, 2)*(Q('.857')/2-Q('.0949'))**2 > q/(3*S)
+assert Q('2.322')**2 > 4*Q('1.154')/Q('.857')
+assert (1+Q('2.322'))**2 < Q('4.04')**2*Q('.680')
+assert Q('1.161')*Q('4.04')*q < Q('.0236')
+squared_length_box(Q('.0236'),Q('.918'),Q('1.086'))
+assert 2*Q('1.086')*Q('.0236') < Q('.0513')
+assert 1-4*Q('1.918')*Q('.0513')/(3*Q('.918')**2) > Q('.842')
+assert Q('2.176')**2 > 4*Q('1.086')/Q('.918')
+assert (1+Q('2.176'))**2 < Q('3.48')**2*Q('.842')
+assert Q('1.161')*Q('3.48')*q < Q('.0203')
+pair_lower,pair_upper,pair_bias = Q('.929'),Q('1.074'),Q('.044')
+squared_length_box(Q('.0203'),pair_lower,pair_upper)
+assert 2*pair_upper*Q('.0203') < pair_bias
+assert (pair_lower+1)/(3*pair_lower**2) < Q('.75')
+assert (pair_lower+2)/(3*pair_lower**3) < Q('1.22')
+assert (2*pair_lower+6)/(3*pair_lower**4) < Q('3.6')
+da = Q(2, 3)-Q('3.6')*pair_bias**3-Q(1, 16)
+db = 2-6*Q('.75')*pair_bias-Q(1, 16)
+cross = 1+3*Q('1.22')*pair_bias**2
+assert da > 0 and da*db > cross**2
+
+gradient_bound = pair_upper/(2*pair_lower)
+curvature_bound = pair_upper/(2*pair_lower**2)
+ell,beta = pair_upper/pair_lower,pair_bias/pair_lower
+assert beta < 1 < beta+ell
+gate_moment = (1-beta**2)/(2*ell)+(1-beta**4)/(4*ell)+2*(1-(1-beta)/ell)
+assert 2*gate_moment/pair_lower*(1+2*(1+gradient_bound))+curvature_bound/(1+pair_lower) < 10
+assert S/16 > 10*q
+print("Exact rational constants for the q <= 1/200 comparison: PASS")

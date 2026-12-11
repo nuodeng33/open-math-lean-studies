@@ -333,6 +333,19 @@ theorem three_edge_determinant_budget {a b c : ℝ}
       max_eq_left ha, max_eq_left hb, max_eq_left hc]
     nlinarith only [hdet, mul_nonneg (mul_nonneg ha hb) hc, sq_nonneg a, sq_nonneg b, sq_nonneg c]
 
+/-- When two edges are negative, their squared spectral radius is at most
+one plus the remaining positive correlation. -/
+theorem three_edge_negative_radius_sq_le {a b p : ℝ} (hp : 0 ≤ p) (hp' : p < 1)
+    (hdet : 1 = a ^ 2 + b ^ 2 + p ^ 2 - 2 * a * b * p) :
+    a ^ 2 + b ^ 2 ≤ 1 + p := by
+  have hfactor : (1 - p) * (1 + p - (a ^ 2 + b ^ 2)) = p * (a - b) ^ 2 := by
+    nlinarith only [hdet]
+  by_contra! hlt
+  have hneg : (1 - p) * (1 + p - (a ^ 2 + b ^ 2)) < 0 :=
+    mul_neg_of_pos_of_neg (sub_pos.mpr hp') (sub_neg.mpr hlt)
+  rw [hfactor] at hneg
+  exact (not_lt_of_ge (mul_nonneg hp (sq_nonneg (a - b)))) hneg
+
 /-- The exact efficiency deficit for two opposite lines in the four-line frame. -/
 theorem opposite_pair_efficiency_gap {a c y : ℝ} (ha : 0 < a) (hc : 0 < c) (hy : 0 < y) :
     2 * (a + c) / (a + c + y) - (a / (a + y / 2) + c / (c + y / 2)) =
@@ -612,6 +625,7 @@ end
 #print axioms sum_rowEfficiency_le_rank
 #print axioms sum_gain_lt_of_row_budgets
 #print axioms three_edge_determinant_budget
+#print axioms three_edge_negative_radius_sq_le
 #print axioms opposite_pair_efficiency_gap
 #print axioms opposite_pair_deficit_ge_at_unit_mean
 #print axioms donor_efficiency_of_small_deficit

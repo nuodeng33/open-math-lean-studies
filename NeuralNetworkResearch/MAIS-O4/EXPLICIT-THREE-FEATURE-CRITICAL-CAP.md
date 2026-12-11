@@ -1,6 +1,6 @@
 # Explicit unit critical cap for three planar features
 
-[Section 5](#5-extension-through-activation-0002) proves the result through \(0<q\le1/500\), including the exact unrestricted loss and a quantitative gap at every smaller cap.
+[Section 6](#6-extension-through-activation-0005) proves the result through \(0<q\le1/200\), including the exact unrestricted loss and a quantitative gap at every smaller cap.
 
 Let \(q=1-S\), \(0<q\le 1/10000\). In the tied ReLU problem with three features and two hidden dimensions, every unconstrained optimizer is an antipodal pair and one orthogonal unit singleton. Consequently
 \[
@@ -295,3 +295,64 @@ For an isolated pair on the same loss sublevel, \(qS D+q^2T\le q^2/3\). The init
 1/\sqrt3\le \sqrt T+M_2 d,\qquad M_2=\frac{1+2\sqrt{a_+/a_-}}{\sqrt\gamma}.
 \]
 Here the own-coefficient discrepancy uses one directed comparison per row, and the shared Gram entry has magnitude \(\sqrt{a_1a_2}\). The budget and the tangent bound for the square root give \(d\le2M_2q/(\sqrt3 S)\). The initial box gives \(M_2<3.60\) and \(d<.0084\). The singleton estimates then give \(a_i\in[.970,1.030]\), \(|b_i|<.0174\), \(\gamma=.951\), and \(M_2<3.16\). This puts all minimizers in the convexity box of Section 4. Since \(S/20-20q>0\) throughout the larger interval, that proof gives balance and the exact scalar loss.
+
+## 6. Extension through activation 0.005
+
+For \(0<q\le1/200\), every unrestricted minimizer still consists of an orthogonal unit singleton and a balanced antipodal pair, with the loss in Section 4. For \(0\le c\le1\),
+\[
+P_{3,2,1-q}(c)-P_{3,2,1-q}(1)
+\ge \min\{(32/1000)q^2(1-c),q^3/96\}.
+\]
+The extension uses the exact first variation of the doubleton risk. Its own-slope and tied-entry terms partly cancel.
+
+### Doubleton comparison with the exact linear term
+
+Use the notation and sublevel \(L\le q^2/3\) from Sections 1 and 5. Write \(s_i=a_i-1\), \(d=\sqrt D\), and \(h_{ij}=\tilde h_{ij}\). Let \(d_0\) bound \(d\), let \(a_-,a_+\) bound the squared lengths, and let \(U_i\ge\gamma Q_i\), \(\|P\|_F^2\le pD\), and \((1-\rho)_+\le\kappa D\), as before. When two negative edges and one positive edge occur, let \(e\) be the positive normalized entry. The determinant gives \(\rho^2=1-e^2+2eH_{12}H_{13}\le1-e^2+e\rho^2\) after relabeling. Since \(e<1\), \(\rho^2\le1+e\) and \((\rho-1)_+\le e/2\). A single negative edge gives \(\rho\le1\), and with no positive edge \(\rho=1\). Hence \(|\rho-1|\le R d\), where \(R=\max\{\sqrt{p/8},\kappa d_0\}\).
+
+The determinant bound on \(\rho^2\) is [checked in Lean](../Formal/MAISO4RowEfficiency.lean). For a directed negative edge \(h=h_{ij}>0\), start at slope one, bias zero and entry \(-h\). Differentiating the conditional active loss over \(x>hy\) gives its derivatives in the slope, bias and Gram entry,
+\[
+-h/2+h^3/4,\qquad -h+2h^2/3,\qquad -2h/3+h^2/2 .
+\]
+Interpolate linearly to \(a_i,b_i,g_{ij}\) and write \(\eta_{ij}=g_{ij}+h\). Since \(\sqrt{a_i a_j}=1+(s_i+s_j)/2-E_{ij}\), where \(0\le E_{ij}\le(s_i-s_j)^2/(8a_-)\), the sum of the first variations is bounded below by
+\[
+\sum_i(\ell_i s_i+m_i b_i)-[1.62/(a_-\gamma)+.76a_+\kappa]D,
+\quad
+m_i=\sum_{j\ne i}(-h_{ij}+2h_{ij}^2/3),\quad
+\ell_i-m_i/2=\sum_{j\ne i}h_{ij}^2(1/3-h_{ij}/4).
+\]
+In fact the first error term bounds \(2\sum_{i<j}f(h_{ij})E_{ij}\), with \(f(h)=h^2(2/3-h/2)\le9/50\), using \(\sum_{i<j}(s_i-s_j)^2\le36D/\gamma\). The second bounds the adverse part of the change in \(\rho\). It uses \(\sum_{i<j}f(h_{ij})<.38\), by setting \(x=\sum_{i<j}h_{ij}^2\le1\), applying \(\sum h_{ij}^3\ge x^{3/2}/\sqrt3\), and maximizing \(2x/3-x^{3/2}/(2\sqrt3)\) on \([0,1]\).
+
+Cauchy–Schwarz gives \(|m_i|\le3/4\) and \(\sum_i|m_i|\le2\), using \(\sum_{i<j}h_{ij}\le3/2\). Also \(h(1/3-h/4)\le1/9\) and \(\|\tilde H\mathbf1\|^2\le3\). The squared dual norm of the linear term relative to \(\sum_i Q_i\) is therefore
+\[
+\sum_i[12(\ell_i-m_i/2)^2+m_i^2]\le35/18 .
+\]
+
+For the Taylor remainder use the conditional Hessian from Section 4. At an interior moving threshold \(r\in[0,1]\), its negative term contributes \((s_i r+b_i+\eta_{ij}y)^2/a_-\) to the bound after integration of the Taylor weight. The other chambers have nonnegative second derivative along the interpolation, and first derivatives match at the clipping boundaries. Since \(|s_i r+b_i|^2\le4Q_i\), the norm of the own perturbations over the directed rows and \(y\in[0,1]\) is at most \(\sqrt{8/\gamma}\,d\). The Gram perturbations satisfy
+\[
+\|\eta\|_F\le
+[\sqrt{a_+/a_-}\sqrt{12/\gamma}+\sqrt2\,a_+ R]d
+\]
+by the geometric-mean comparison weighted by \(h_{ij}\) and \(\|\tilde H\|_F\le\sqrt2\). Under integration, the factor \(y\) contributes \(1/\sqrt3\). Summing the linear and quadratic bounds gives
+\[
+T\ge F/3-L_1d-Nd^2,\qquad
+L_1\ge\sqrt{35/(18\gamma)},\qquad
+N\ge\frac{1.62}{a_-\gamma}+.76 a_+\kappa+
+\frac{(\sqrt{8/\gamma}+2\sqrt{a_+/(a_-\gamma)}+\sqrt{2/3}\,a_+R)^2}{a_-}.
+\]
+The comparison only counts the negative edges, so all remaining directed losses can be discarded. Combining with \(qS^2D+q^2ST\le q^2/3\) and \(F\ge1\) gives
+\[
+(S-qN)d^2\le qL_1d+q^2/(3S),\qquad
+F-1\le q/S+\frac{3qL_1^2}{4(S-qN)} .
+\]
+The rational verifier checks the successive bounds \(d<.0411,\ .0201,\ .0131,\ .012\). The final box has \(a_i\in[.958,1.043]\), \(|b_i|<.0251\), \(L_1=1.448\), and \(N=63\), giving \(F-1<.0167\).
+
+
+### Orthogonal restoration and the exact balanced loss
+
+The fixed-largest-entry comparison gives \(t>.98\). Completing the square as in Section 5 bounds the weak normalized negative edges by \(.121\), starting at \(.193\) and using \(.125\) as an intermediate bound. The original entries satisfy \(g_{12}<-.936\) and \(|g_{13}|,|g_{23}|<.133\). The conditional derivative from Section 5 is greater than \(-.244\) for \(.936\le k\le1.043\) and \(|z|<.0255\). In the lower clipping tail use \(k\le\sqrt{a_i a_j}\le(a_i+a_j)/2\), giving \(J\le(1.043-.958)/2+.0255\). The projection estimate gives \(g_{12}+\sqrt{a_1a_2}\le1.095 U\), where \(U=g_{13}^2+g_{23}^2\).
+
+The averaged curvature calculation uses \(C<2.134\), \(|z|<.0258\) including the removed means, and \(\mathbb E|X-\mu|^3/v<.754\). After subtracting the restoration cost \(2(.244)(1.095)q^2 U\), its net saving exceeds \((32/1000)(1.095)q^2U/.958\). The cap comparison from Section 5 now gives the asserted global gap and forces \(U=0\) at every unrestricted optimum.
+
+For an isolated minimizing pair, apply the \(M_2\) bound with the initial \(d<.0411\) box. The positive collinear case violates the singleton budget as before. Two applications give \(d<.0236\) and \(d<.0203\). Every minimizing pair therefore lies in \(a_i\in[.929,1.074]\), \(|b_i|<.044\). In this box the own singleton Hessian is at least \(I/16\). The principal-minor check uses \(|c(a)|<.75\), \(|c'(a)|<1.22\), and \(|c''(a)|<3.6\) for the coefficient \(c(a)\) in Section 4.
+
+In the joint-uniform loss use the active threshold \(r\) in the Hessian formula of Section 4. In that chamber, \(r(y)\le\bar r(y)=\min\{1,(1.074y+.044)/.929\}\). Integrating the negative term gives the factor \(2\int_0^1(\bar r+\bar r^3)dy/.929\), times the uniform bound \(1+2(1+\|\nabla k\|^2)\) for the sum of the two squared directional norms. For the other term in the chain rule, the raw bias derivative satisfies \(\partial_z\phi_a(z)\ge-1/(a+1)\) by minimizing its middle-chamber quadratic and checking the outer chambers. Since \(k\) is the concave geometric mean, the intercept Hessian is \(-y\nabla^2k\succeq0\). After integrating \(y\), the two rows contribute at worst \(-\|\nabla^2 k\|/(1+.929)\) through this term. The exact integral and the two negative bounds give a joint-uniform Hessian bounded below by \(-10I\). The other contributions are convex, so \(qS/16-10q^2>0\) gives strict convexity. Exchange symmetry forces balance and gives the scalar value in Section 4.
