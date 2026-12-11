@@ -27,6 +27,8 @@ For sufficiently high sparsity, the [orthogonal block theorem](HIGH-SPARSITY-CRI
 
 For every one-excess architecture \(m=n+1\ge3\), the [explicit block comparison](EXPLICIT-ONE-EXCESS-CRITICAL-CAP.md#extension-to-the-larger-activation-interval) gives the exact balanced-pair loss and \(c^*=1\) for \(q\le1/(2000m^2)\).
 
+The [separated balanced-pair departure](THREE-FEATURE-SPARSE-FIRST-CAP-SEPARATION.md#extension-to-arbitrary-width-with-one-excess-feature) gives an algebraic activation with distinct unrestricted co-optimizers for every one-excess width. The departure activations are nonincreasing with width.
+
 For \(m=n+1\ge3\) and \(q\in[0.615,0.69999]\), the [uniform collinearity separation](DENSE-CRITICAL-CAP.md#uniform-explicit-subunit-cap-on-the-middle-plateau) gives \(c^*<1-1/25000\).
 
 ## Verification entry points

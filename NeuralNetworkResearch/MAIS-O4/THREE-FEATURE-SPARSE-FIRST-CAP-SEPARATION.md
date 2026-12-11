@@ -78,7 +78,7 @@ python -B NeuralNetworkResearch/MAIS-O4/verify_first_cap_pair_crossing.py
 
 ## A separated first departure from the balanced pair
 
-For \(q\in[1/200,.53]\), the optimized balanced antipodal pair plus an exact orthogonal singleton is a strict local minimum of the unrestricted three-feature loss, modulo ambient orthogonal transformations. In particular it remains locally minimizing for \(q\in(q_{\rm pair},.53]\), where its loss exceeds the equilateral value.
+For \(0<q\le.53\), the optimized balanced antipodal pair plus an exact orthogonal singleton is a strict local minimum of the unrestricted three-feature loss, modulo ambient orthogonal transformations. In particular it remains locally minimizing for \(q\in(q_{\rm pair},.53]\), where its loss exceeds the equilateral value.
 
 First keep the pair collinear. Let its normalized row moments \(C(r,b),H(r,b)\) use the score \(X-rY+b\) and write the columns as \(\sqrt{\sigma}u,-r\sqrt{\sigma}u\) for a unit vector \(u\). Optimize the common scale with the two normalized biases \(b_1,b_2\) fixed. The precise tied profile is
 \[
@@ -97,7 +97,7 @@ L_{rr}&=4a(C_r-C_{rr})+a^2(2H_{rr}+4H-6H_r),&
 L_{rz}&=-4a(C_{rb}-C_b)+2a^2(H_{rb}-2H_b).
 \end{aligned}
 \]
-The certificate brackets the unique balanced root by exact opposite signs of the bias equation throughout each of 185 activation slabs. It then checks \(L_{yy}>0\), \(L_{rr}>0\) and \(L_{rr}L_{zz}-L_{rz}^2>0\), giving a strict quadratic bound in the pair lengths and biases.
+The certificate brackets the unique balanced root by exact opposite signs of the bias equation throughout each of 166 activation slabs. It verifies the bounds down to the sparse endpoint after substituting \(b=q^2\beta\) and dividing out the explicit factors of \(q\). It checks \(L_{yy}>0\), \(L_{rr}>0\) and \(L_{rr}L_{zz}-L_{rz}^2>0\), giving a strict quadratic bound in the pair lengths and biases.
 
 For independent angular perturbations, fix the singleton line and denote the two pair tilts toward the same singleton direction by \(\theta_1,\theta_2\), allowing either sign. The pair's negative Gram entry is \(-\sqrt{a_1a_2}\cos(\theta_1+\theta_2)\); its new singleton entries are \(-h_i=-\sqrt{a_i a_3}\sin\theta_i\). Center the added nuisance in each pair row by the shift \(h_iq/2\) in its bias. Relative to the collinear pair at the same lengths and the same biases before this shift, the change of the pair loss is
 \[
@@ -112,7 +112,7 @@ q\left[\frac{(a_3-1)^2}{12}
 \left(b_3+\frac{a_3-1}{2}-\frac q2(h_1+h_2)\right)^2
 +v(h_1^2+h_2^2)\right].
 \]
-Clipping changes this contribution by at most a term cubic in the size of the perturbation, since the own-active input only clips in a correspondingly short interval near zero. Its own-inactive loss is nonnegative. Now \(h_i=\sqrt a\,\theta_i+o(|\theta_i|)\) and \((\theta_1+\theta_2)^2\le2(\theta_1^2+\theta_2^2)\). The checker verifies \(v(q+R_{zz}/2)-2\max(0,R_k)>1/10000\) using the exact derivatives of the [pair-row moment formula](ONE-EXCESS-ANGULAR-INSTABILITY.md#decreasing-the-loss-by-opening-the-antipodal-pair). The length, bias, and angular estimates give local quadratic growth after fixing the singleton line. All neighborhood and growth bounds can be chosen uniformly on a sufficiently small activation interval around each reference \(q\).
+Clipping changes this contribution by at most a term cubic in the size of the perturbation, since the own-active input only clips in a correspondingly short interval near zero. Its own-inactive loss is nonnegative. Now \(h_i=\sqrt a\,\theta_i+o(|\theta_i|)\) and \((\theta_1+\theta_2)^2\le2(\theta_1^2+\theta_2^2)\). The checker verifies \(v(q+R_{zz}/2)-2\max(0,R_k)>q/10000\) using the exact derivatives of the [pair-row moment formula](ONE-EXCESS-ANGULAR-INSTABILITY.md#decreasing-the-loss-by-opening-the-antipodal-pair). The length, bias, and angular estimates give local quadratic growth after fixing the singleton line. All neighborhood and growth bounds can be chosen uniformly on a sufficiently small activation interval around each reference \(q>0\).
 
 Let \(q_{\rm exit}\) be the infimum of activations at which the unrestricted value is strictly below the optimized balanced-pair loss. The [sparse global comparison](EXPLICIT-THREE-FEATURE-CRITICAL-CAP.md#6-extension-through-activation-0005) proves that every optimizer is balanced through \(q=1/200\). By compactness, if strict improvements existed at activations decreasing to \(1/200\), their minimizers would converge along a subsequence to one of those balanced configurations. Uniform local quadratic growth precludes this. The equilateral comparison gives a strict improvement above \(q_{\rm pair}\), so
 \[
@@ -121,3 +121,22 @@ Let \(q_{\rm exit}\) be the infimum of activations at which the unrestricted val
 The two loss profiles are continuous and semialgebraic over the rationals, hence the first departure point \(q_{\rm exit}\) is algebraic and the two profiles agree there. [Compact attainment](ATTAINMENT-AND-PLANAR-JUMPS.md#1-a-common-compact-search-domain) · [Semialgebraic frontier](PLANAR-STATIONARY-FRONTIER.md#4-uniform-selector-for-real-sc)
 
 Take strict improvements at activations decreasing to \(q_{\rm exit}\) and pass to a convergent subsequence of minimizers. Its limit is a global minimizer at \(q_{\rm exit}\). Uniform local quadratic growth again rules out convergence to any balanced configuration, so a distinct optimizer coexists there. If \(q_{\rm exit}=q_{\rm pair}\), the equilateral configuration is a co-optimizer. If \(q_{\rm exit}<q_{\rm pair}\), the equilateral loss is strictly higher, so the other optimizer has a different shape from both trial families. The compactness implication from local growth and strict improvements to separated coexistence is verified in Lean. [Lean continuation lemma](../Formal/MAISO4Continuation.lean)
+
+### Extension to arbitrary width with one excess feature
+
+Add \(n-1\) exact, mutually orthogonal singletons to the balanced antipodal pair in width \(n\ge2\). The strict local comparison holds for this whole model at \(0<q\le.53\). Let \(E\) be the span of the perturbed singletons, of dimension \(n-1\) near the reference, and choose a unit normal \(u\). Write the two perturbed pair directions as
+\[
+\sqrt{1-\|s_1\|^2}\,u+s_1,\qquad
+-\sqrt{1-\|s_2\|^2}\,u+s_2,\qquad s_1,s_2\in E .
+\]
+Their inner product is \(-1+\|s_1+s_2\|^2/2+O((\|s_1\|+\|s_2\|)^4)\). For the \(i\)-th pair column the sum of squared entries against the singletons is \(a\|s_i\|^2+o(\|s_i\|^2)\), since the singleton frame converges to identity on \(E\). The independent centered singleton inputs therefore add the quadratic nuisance cost \(avR_{zz}(\|s_1\|^2+\|s_2\|^2)/2\) to the pair loss. The loss reduction from changing the strong entry is at most \(2a\max(0,R_k)(\|s_1\|^2+\|s_2\|^2)\) to second order.
+
+Each singleton's own-active affine error contributes \(qv\) times its sum of squared off entries, plus squared errors for its own slope and centered bias. Lower-end clipping alters this by only a cubic remainder, and its own-inactive loss is nonnegative. The pair-to-singleton entries add the angular term \(aqv(\|s_1\|^2+\|s_2\|^2)\). Singleton-to-singleton entries contribute a separate positive quadratic. The checked bound \(v(q+R_{zz}/2)-2\max(0,R_k)>q/10000\) thus controls all pair tilts at once.
+
+For a fixed nearby singleton Gram, place its vectors in a fixed copy of \(\mathbb R^{n-1}\) by an orthogonal transformation, using the positive definite square root of that Gram. Its diagonal and off-diagonal entries, the singleton biases, the pair lengths and biases, and \(s_1,s_2\) account for all variations modulo ambient orthogonal transformations. The positive quadratic bounds on these variables give uniform local growth near each fixed \(q>0\).
+
+Let \(q_{\rm exit}^{(n)}\) be the first departure of \(P_{n+1,n,1-q}(1)\) below the balanced-pair loss. The [one-excess sparse theorem](EXPLICIT-ONE-EXCESS-CRITICAL-CAP.md#extension-to-the-larger-activation-interval) and the padded equilateral trial give
+\[
+\frac1{2000(n+1)^2}<q_{\rm exit}^{(n)}\le q_{\rm pair}.
+\]
+The strict lower inequality and separated coexistence at this first departure follow from the same compactness argument. Exact support moment polynomials make the departure point algebraic. The sequence \(q_{\rm exit}^{(n)}\) is nonincreasing in \(n\), since adding an exact singleton preserves any strict improvement over the balanced pair.

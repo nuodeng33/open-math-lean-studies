@@ -86,17 +86,19 @@ def verify_higher_activations(q, b, shape, lower_triangle):
 def verify_pair_local_stability(q, b):
     """Check tied pair shape, bias and angular stability on a closed range."""
     r, ratio = sp.symbols("r ratio")
-    lo, hi = Q(1, 200), Q('.53')
+    lo, hi = Q(0), Q('.53')
     H, C = pair_row_moments(sp.Integer(1), r, b, False, True, q)
     H0, C0 = (sp.cancel(expr.subs(r, 1)) for expr in (H, C))
     assert (H0, C0) == balanced_pair_moments(q, b)
     stationary = sp.cancel((2*C0.diff(b)*H0-C0*H0.diff(b)).subs(b, q*q*ratio)/q**3)
     probe = sp.lambdify((q, ratio), stationary, modules="math")
     derivatives = ((0, 0), (1, 0), (0, 1), (2, 0), (1, 1), (0, 2))
-    expressions = [stationary]+[
-        moment.diff(r, nr).diff(b, nb).subs(r, 1).subs(b, q*q*ratio)
-        for moment in (H, C) for nr, nb in derivatives
-    ]
+    expressions = [stationary]
+    for moment in (H, C):
+        for nr, nb in derivatives:
+            value = moment.diff(r, nr).diff(b, nb).subs(r, 1).subs(b, q*q*ratio)
+            # Keep the sparse-limit factors before enclosing any interval.
+            expressions.append(sp.cancel(value/q) if nb < 2 else value)
     centers = [Q(i, 20) for i in range(12)]
     centered = [[sp.Poly(expr.subs(q, q+center), q, ratio).as_expr()
                  for expr in expressions] for center in centers]
@@ -121,7 +123,7 @@ def verify_pair_local_stability(q, b):
         radius = Q(1, 50000)+4*(right-left)
         roots = Interval(guess-radius, guess+radius)
         beta = activation**2*roots
-        sign_check = 0 < beta.lo and beta.hi < 1 and all(
+        sign_check = 0 < roots.lo and beta.hi < 1 and all(
             (sign*interval_evaluator({q: local, ratio: Interval.point(guess+sign*radius)})(polys[0])).hi < 0
             for sign in (-1, 1)
         )
@@ -130,16 +132,17 @@ def verify_pair_local_stability(q, b):
             h, hr, hb, hrr, hrb, hbb, c, cr, cb, crr, crb, cbb = map(evaluate, polys[1:])
             assert h.lo > 0 and c.lo > 0
             a = c/h
-            # Symmetric bias direction and the ratio/antisymmetric-bias block.
+            # Symmetric bias direction and the ratio/antisymmetric-bias block,
+            # with rr and rz divided by q.
             zz = 2*a**2*hbb-4*a*cbb
-            yy = zz-4*(cb-a*hb)**2/h
+            yy = zz-4*activation*(cb-a*hb)**2/h
             rr = 4*a*(cr-crr)+a**2*(2*hrr+4*h-6*hr)
             rz = -4*a*(crb-cb)+2*a**2*(hrb-2*hb)
-            v = activation/3-activation**2/4
+            v_over_q = Q(1, 3)-activation/4
             half_curvature = hbb/2-cbb/a
             off_derivative = a*hr-2*cr
-            angular = (v*(activation+half_curvature)).lo-2*max(0, off_derivative.hi)
-            if yy.lo > 0 and rr.lo > 0 and (rr*zz-rz**2).lo > 0 and angular > Q(1, 10000):
+            angular_over_q = (v_over_q*(activation+half_curvature)).lo-2*max(0, off_derivative.hi)
+            if yy.lo > 0 and rr.lo > 0 and (rr*zz-activation*rz**2).lo > 0 and angular_over_q > Q(1, 10000):
                 accepted += 1
                 continue
         assert depth < 17, (left, right)
