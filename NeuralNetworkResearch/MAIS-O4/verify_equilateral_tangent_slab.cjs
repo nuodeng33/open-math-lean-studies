@@ -318,7 +318,39 @@ if(fixture.scaledLocal){
 }else{
     verifyLocal();
 }
+function tieredExteriorComparisons(tiers){
+   const high=ratioSpan[1];
+   const ordinary={ratios:range,shift:zero,local:true};
+   const normal=[0,Math.min(high,around(tiers[0][0],tiers[0][0])[1])];
+   const comparisons=[{ratios:[normal,normal],shift:zero,local:true}];
+   if(high<=around(tiers[0][0],tiers[0][0])[0])return [ordinary];
+   for(const [i,[ratio,slack]] of tiers.entries()){
+      const cutoff=around(ratio,ratio), epsilon=around(slack,slack);
+      const next=i+1<tiers.length ? Math.min(high,around(tiers[i+1][0],tiers[i+1][0])[1]) : high;
+      if(next<cutoff[0]) continue;
+      const wide=[0,next], large=[cutoff[0],next];
+      // The tied length ordering permits a distinct donor with the other ratio at most two.
+      const small=[0,div(one,cutoff)[1]], donor=[0,2];
+      comparisons.push({ratios:[large,wide],shift:epsilon},{ratios:[wide,large],shift:epsilon},
+          {ratios:[small,donor],shift:scale(epsilon,-1)},{ratios:[donor,small],shift:scale(epsilon,-1)});
+   }
+   if(fixture.pairedTierDonors){
+      const donors=tiers.map(([ratio,slack])=>({
+         limits:[0,div(one,around(ratio,ratio))[1]], slack:around(slack,slack)
+      }));
+      // When two rows draw slack, the largest sees both reciprocal cutoffs.
+      for(const a of donors)for(const b of donors){
+         comparisons.push({ratios:[a.limits,b.limits],shift:scale(add(a.slack,b.slack),-1)});
+      }
+   }else{
+      const smallest=[0,div(one,around(tiers[0][0],tiers[0][0]))[1]];
+      const maximum=Math.max(...tiers.map(([,slack])=>slack));
+      comparisons.push({ratios:[smallest,smallest],shift:scale(around(maximum,maximum),-2)});
+   }
+   return comparisons;
+}
 function exteriorComparisons(){
+   if(fixture.efficiencyTiers)return tieredExteriorComparisons(fixture.efficiencyTiers);
    const ordinary={ratios:range,shift:zero,local:true};
    if(!fixture.efficiencyBalance)return [ordinary];
    const [cut,slack]=fixture.efficiencyBalance;

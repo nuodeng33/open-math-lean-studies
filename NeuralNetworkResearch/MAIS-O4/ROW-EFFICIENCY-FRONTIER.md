@@ -1,6 +1,6 @@
 # The three-feature frontier at every cap on intermediate activation intervals
 
-Let $q=1-S$, $v=q/3-q^2/4$, and let $A(q)$ be the row gain of the [optimized symmetric equilateral model](EQUILATERAL-ALL-SPARSITIES.md). For every $q\in[0.71999,0.76]$, the exact three-feature frontier is
+Let $q=1-S$, $v=q/3-q^2/4$, and let $A(q)$ be the row gain of the [optimized symmetric equilateral model](EQUILATERAL-ALL-SPARSITIES.md). For every $q\in[0.71999,0.766]$, the exact three-feature frontier is
 $$
 P_{3,2,1-q}(c)=
 \begin{cases}
@@ -81,3 +81,27 @@ python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.759
 ```
 
 The two runs accepted 100 and one rational slabs, respectively.
+
+## Ratio tiers through $q=0.766$
+
+For $R_1<\dots<R_n$ use the ordinary tangent on $\max(u,v)\le R_1$. A row with maximum ratio in $(R_i,R_{i+1}]$ can exceed its tangent by at most $\epsilon_i$, where the last tier extends through the certified ratio bound. The verifier gives a deficit of at least $\epsilon_i$ on a row with one ratio at most $1/R_i$ and the other at most two.
+
+If a single row draws slack and points to the largest length, that recipient has its other ratio at most one. If it points to the middle length, that row either sees the largest with ratio at most two or the largest sees the middle with ratio at most $1/2$. In the latter case the largest sees the shortest with ratio at most $1/R_i$ by the squared length ordering. If two rows draw slack, the middle-length row necessarily points to the largest. If the shortest points to the middle, the two squared-length bounds multiply. Thus the largest has both reciprocal bounds, one from each tier. The `--paired-tier-donors` option checks each such rectangle with shift $-(\epsilon_i+\epsilon_j)$. The default checks the larger rectangle using $R_1$ on both axes and the largest slack twice. Summation gives the same strict bound as before whenever slack is used.
+
+The `--tied-ratio-cap R` option strengthens the exterior ratio bound. A ratio greater than $R$ toward a column of squared length $x$ implies the shorter squared length is below $x/R^2$. For $1\le x\le R^2$ the two conditional own-row losses sum to at least
+$$
+v(1-x/R^2)^2+\frac q3\left(\frac{x-1}{x+1}\right)^2.
+$$
+Use the first row alone for $x\le1$ and the second alone for $x\ge R^2$. The verifier proves all three lower bounds exceed the equilateral trial by rational interval subdivision. This excludes a ratio above $R$ from every competitive tied model.
+
+For each row below run `python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py LO HI --row-efficiency --nonnegative-offset`, appending `--efficiency-tier R EPS` for each listed pair and the additional flags indicated.
+
+| Activation interval | Tiers $(R,\epsilon)$ | Additional flags | Accepted slabs |
+| --- | --- | --- | ---: |
+| $[0.76,0.761]$ | $(69/20,3/25000)$ | `--width 1/5000 --jobs 2` | 20 |
+| $[0.761,0.76199]$ | $(16/5,3/50000)$, $(17/4,27/200000)$ | `--width 1/20000 --jobs 3` | 20 |
+| $[0.76199,0.762]$ | Same two tiers | | 1 |
+| $[0.762,0.76399]$ | $(57/20,23/500000)$, $(33/10,93/1000000)$, $(43/10,33/200000)$ | `--width 1/24000 --jobs 4` | 48 |
+| $[0.76399,0.764]$ | Same three tiers | | 1 |
+| $[0.764,0.76599]$ | $(13/5,47/1000000)$, $(3,9/100000)$, $(18/5,31/250000)$, $(43/10,171/1000000)$ | `--tied-ratio-cap 7 --paired-tier-donors --width 1/28000 --jobs 3` | 65 |
+| $[0.76599,0.766]$ | Same four tiers | `--tied-ratio-cap 7 --paired-tier-donors` | 1 |

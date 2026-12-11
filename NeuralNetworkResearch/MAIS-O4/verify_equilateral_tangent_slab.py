@@ -295,9 +295,28 @@ def moving_reference(qi,stationary,models,limits):
     return bi,center["A"],center["K"],A_der,K_der
 
 
+def verify_tied_ratio_cap(qlo,variance_floor,loss_ceiling,ratio):
+    """Use the two conditional own-row losses when a_j >= ratio虏 a_i."""
+    ratio_squared=ratio**2
+    active_floor=qlo/3
+    if min(active_floor*((ratio_squared-1)/(ratio_squared+1))**2,
+           variance_floor*(1-1/ratio_squared)**2)<=loss_ceiling:
+        raise Uncertified("tied length exteriors do not exclude the ratio cap")
+    pending=[(Q(1),ratio_squared)]
+    while pending:
+        lo,hi=pending.pop()
+        lower=variance_floor*(1-hi/ratio_squared)**2+active_floor*((lo-1)/(lo+1))**2
+        if lower>loss_ceiling:
+            continue
+        if hi-lo<Q(1,2**16):
+            raise Uncertified("tied length quartic does not exclude the ratio cap")
+        midpoint=(lo+hi)/2
+        pending.extend(((lo,midpoint),(midpoint,hi)))
+
+
 def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hinge,
                 polynomial_local,row_efficiency,nonnegative_offset,bias_tilt,extend_own_hinge=False,
-                efficiency_balance=None):
+                efficiency_balance=None,efficiency_tiers=None,tied_ratio_cap=None,paired_tier_donors=False):
     qc=(qlo+qhi)/2
     qi=Interval(qlo,qhi)
     bi,Ac,Kc,A_der,K_der=moving_reference(qi,stationary,models,limits)
@@ -316,6 +335,9 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
     max_ratio=Q(1)
     inverse_cap_squared=1 if row_efficiency else 4
     while inverse_cap_squared*max_ratio**2<=amax/amin:max_ratio*=Q(5,4)
+    if tied_ratio_cap is not None and tied_ratio_cap<max_ratio:
+        verify_tied_ratio_cap(qlo,var.lo,Ubound,tied_ratio_cap)
+        max_ratio=tied_ratio_cap
     min_ratio=Q(0) if row_efficiency else 1/(4*max_ratio)
     if not row_efficiency:
         # On the event that the own input and the stronger partner are both
@@ -392,6 +414,8 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
         "extendOwnHinge":extend_own_hinge,
         "rowEfficiency":row_efficiency,
         "efficiencyBalance":list(map(float,efficiency_balance)) if efficiency_balance else None,
+        "efficiencyTiers":[list(map(float,tier)) for tier in efficiency_tiers] if efficiency_tiers else None,
+        "pairedTierDonors":paired_tier_donors,
         "nonnegativeOffset":nonnegative_offset,
         "localBiasTilt":float(bias_tilt),
         "localModel":{":".join(map(str,key)):[[[*powers,float(c)] for powers,c in poly] for poly in model]
@@ -428,6 +452,10 @@ def main():
     parser.add_argument("--row-efficiency",action="store_true")
     parser.add_argument("--balance-efficiency",nargs=2,type=Q,metavar=("RATIO","SLACK"),
                         help="compensate the slack of large-ratio rows using a distinct small-ratio row")
+    parser.add_argument("--efficiency-tier",action="append",nargs=2,type=Q,metavar=("RATIO","SLACK"),
+                        help="use a tighter tied donor rectangle for each increasing large-ratio threshold")
+    parser.add_argument("--tied-ratio-cap",type=Q,help="certify an upper ratio from two tied own-row losses")
+    parser.add_argument("--paired-tier-donors",action="store_true",help="use the two actual ratio tiers for the largest donor")
     parser.add_argument("--nonnegative-offset",action="store_true")
     parser.add_argument("--local-bias-slope",type=Q)
     parser.add_argument("--tilted-local",action="store_true")
@@ -447,6 +475,16 @@ def main():
         cutoff,slack=args.balance_efficiency
         if not row_efficiency or cutoff<=1 or slack<=0:
             parser.error("--balance-efficiency requires --row-efficiency, RATIO > 1 and SLACK > 0")
+    if args.efficiency_tier:
+        if not row_efficiency or args.balance_efficiency:
+            parser.error("--efficiency-tier requires --row-efficiency and excludes --balance-efficiency")
+        cutoffs,slacks=zip(*args.efficiency_tier)
+        if cutoffs[0]<=1 or any(a>=b for a,b in zip(cutoffs,cutoffs[1:])) or min(slacks)<=0:
+            parser.error("tier ratios must strictly increase from above one and slacks must be positive")
+    if args.tied_ratio_cap is not None and (args.tied_ratio_cap<=1 or not row_efficiency):
+        parser.error("--tied-ratio-cap requires --row-efficiency and a ratio above one")
+    if args.paired_tier_donors and not args.efficiency_tier:
+        parser.error("--paired-tier-donors requires --efficiency-tier")
     if args.extend_own_hinge and row_efficiency:
         parser.error("--extend-own-hinge uses the reciprocal potential")
     if args.scaled_local and not args.extend_own_hinge:
@@ -515,7 +553,7 @@ def main():
             try:
                 verify_slab(lo,hi,stationary,models,limits,local_data,upper,cross,polynomials,
                             row_efficiency,args.nonnegative_offset,bias_tilt,args.extend_own_hinge,
-                            args.balance_efficiency)
+                            args.balance_efficiency,args.efficiency_tier,args.tied_ratio_cap,args.paired_tier_donors)
             except Uncertified as error:
                 if hi-lo<=Q(1,2**20):raise
                 midpoint=(lo+hi)/2
