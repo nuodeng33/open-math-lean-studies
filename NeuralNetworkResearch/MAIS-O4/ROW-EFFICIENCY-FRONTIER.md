@@ -1,6 +1,6 @@
 # The three-feature frontier at every cap on intermediate activation intervals
 
-Let $q=1-S$, $v=q/3-q^2/4$, and let $A(q)$ be the row gain of the [optimized symmetric equilateral model](EQUILATERAL-ALL-SPARSITIES.md). For every $q\in[0.71999,0.88]$, the exact three-feature frontier is
+Let $q=1-S$, $v=q/3-q^2/4$, and let $A(q)$ be the row gain of the [optimized symmetric equilateral model](EQUILATERAL-ALL-SPARSITIES.md). For every $q\in[0.69999,0.88]$, the exact three-feature frontier is
 $$
 P_{3,2,1-q}(c)=
 \begin{cases}
@@ -8,7 +8,7 @@ v & 0\le c<1/2,\\
 q-3A(q) & 1/2\le c\le1.
 \end{cases}
 $$
-Every optimizer on the upper cap interval is the common-length, common-bias equilateral model with negative off-diagonal Gram entries, up to permutation and an orthogonal transformation. Consequently $c^*(3,2,1-q)=1/2$. For five features on the same activation interval, the value is $3v$ below $1/2$ and $2v+q-3A(q)$ for $1/2\le c<1/\sqrt2$, by planar line packing. On its certified activation subinterval the [four-row comparison](SECOND-CAP-ROW-REDUCTION.md) extends the second value across $1/\sqrt2$.
+Every optimizer on the upper cap interval is the common-length, common-bias equilateral model with negative off-diagonal Gram entries, up to permutation and an orthogonal transformation. Consequently $c^*(3,2,1-q)=1/2$. For five features on the same activation interval, the value is $3v$ below $1/2$ and $2v+q-3A(q)$ for $1/2\le c<1/\sqrt2$, by planar line packing. On its certified activation subinterval the [four-row comparison](SECOND-CAP-ROW-REDUCTION.md) extends the second value across $1/\sqrt2$. The part from $q=0.69999$ to $q=0.71999$ uses the [anisotropy comparison](THREE-FEATURE-ANISOTROPY-COMPENSATION.md#certified-interval-at-activation-seven-tenths).
 
 ## Summing the row inequalities
 

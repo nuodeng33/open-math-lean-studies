@@ -114,6 +114,13 @@ The general correction \(B p^2[(u-v)^2-\kappa(u+v-1)^2]\), with \(B=1/400\), \(\
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.70201 0.70401 --row-efficiency --nonnegative-offset --anisotropy-compensation 1/400 --anisotropy-penalty 11/20 --local-bias-slope 63/50 --tilted-local --tilted-local-box 7/500 3/1000 --activation-polynomial --width 1/500
 ```
 
+The same correction gives thirty exact adjacent slabs from \(0.70401\) through \(575193/800000=0.71899125\). The last edge through \(0.71999\) is certified in two slabs, split at \(230237/320000\), using the additional tied ratio bound seven. This joins the previously certified [row-efficiency frontier](ROW-EFFICIENCY-FRONTIER.md) at its exact left endpoint, with no gap.
+
+```text
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.70401 0.71999 --prefix-end 575193/800000 --row-efficiency --nonnegative-offset --anisotropy-compensation 1/400 --anisotropy-penalty 11/20 --local-bias-slope 63/50 --tilted-local --tilted-local-box 7/500 3/1000 --activation-polynomial --width 1/1000 --jobs 4
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 575193/800000 0.71999 --row-efficiency --nonnegative-offset --anisotropy-compensation 1/400 --anisotropy-penalty 11/20 --local-bias-slope 63/50 --tilted-local --tilted-local-box 7/500 3/1000 --activation-polynomial --tied-ratio-cap 7 --width 1/2000 --jobs 2
+```
+
 ## Certified interval at activation thirteen twentieths
 
 For \(\kappa=3/4\), replace the correction in (3) by \(B(d^2-\kappa m^2)\). This keeps the same first derivatives at the equilateral row. Summing the certified row inequalities now bounds the total gain by
@@ -128,7 +135,7 @@ On \([0.64999,0.65]\), the verifier uses \(B=11/2000\). It centers the bias box 
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.64999 0.65 --row-efficiency --nonnegative-offset --anisotropy-compensation 11/2000 --anisotropy-penalty 3/4 --local-bias-slope 6/5 --tilted-local --tilted-local-box 1/250 1/2000
 ~~~
 
-Each of the two commands accepts one rational slab. The interval between the two certified regions is a separate proof obligation.
+This command accepts one rational slab. The interval from this region to the higher verified intervals remains a proof obligation.
 
 ## Activation-dependent coefficients
 
