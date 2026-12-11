@@ -1,0 +1,17 @@
+Execution receipt, 2026-12-11.
+The replay() function in verify_sparse_event_routing.js was executed directly in a JavaScript runtime before serializing and committing its source. The fetched script blob is 7a4afec1c1725577415056fdf0f6729a785080dc.
+
+1,500 arbitrary NOT/implication spines.
+4,500 exact projection comparisons.
+59,882 token-level first-occurrence checks.
+77,090 Boolean evaluation comparisons, including 24,000 with correlated side truth tables.
+1,500 routing boundary/path bound comparisons.
+Maximum observed extra rule ratio: 1.3 (finite statistic only).
+Giant spine length: 7662477704329444291791735135751545918093695610918010884.
+Deferred slot length: 3064991081731777716716694054300618367237478244367204353.
+First deferred label ranks: 0 and 2^180 = 1532495540865888858358347027150309183618739122183602176.
+Input grammar: 556 rules. Added rules: 558. Partial routing nodes: 182.
+Exact extracted trace: (L,0,1), (R,0,0), (L,1,0), (R,1,1). Total parity 1.
+All assertions passed. The giant case used only compressed grammar summaries and BigInt counts, without expanding the spine.
+
+Scope: finite structural and Boolean tests. Small cases use explicit expansions for comparison. No generated PA proof file, actual charged proof-length verification, complete arithmetic proof compiler, Lean, or independent referee validation. The first-mark and routing bounds are proved combinatorially in the companion note; the arithmetic certificate inherits the natural-code proof-template assumptions from earlier notes. No universal linear O1 upper bound is claimed.
