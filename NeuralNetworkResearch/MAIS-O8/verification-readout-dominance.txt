@@ -1,0 +1,15 @@
+Local execution receipt, 2026-12-11
+Command: python verify_readout_dominance.py
+Exit status: 0
+Git blob SHA: 94ea3ec2c983d19b9bdf90663feedc49e1b4d812
+Remote blob identical to executed source.
+
+Exact controlled update / imbalance checks: 7680
+Small-t checks: 7680 large-t bound checks: 16
+Exact cone cross-section containment checks: 89426
+L= 4 readout-dominance mass= 0.17667746578257806 classified mass= 0.1499373343572927 positive-cone mass= 0.02268259140183182 positive-limit contribution= 0.007163267748107091 upper limsup bound= 0.9296553183164105
+L= 8 readout-dominance mass= 0.17667746578257806 classified mass= 0.12908806590707578 positive-cone mass= 0.023001768784286298 positive-limit contribution= 0.0033115512920063213 upper limsup bound= 0.9433849101363845
+L= 16 readout-dominance mass= 0.17667746578257806 classified mass= 0.11911432964000425 positive-cone mass= 0.023145549925622073 positive-limit contribution= 0.0015731395513127848 upper limsup bound= 0.9497050029746956
+ALL EXACT CHECKS PASS
+
+Scope: controlled exact rational finite updates using physical gate masks, not a simulation of all actual Logistic GD trajectories. Large-t bounds checked by algebraic inequalities, not large-t trajectories. Cone containment verified exactly. Gaussian formula decimals are floating-point evaluations for display. General conditional conclusions proved analytically. No Lean, independent referee review or unrestricted positive-diversity limit.
