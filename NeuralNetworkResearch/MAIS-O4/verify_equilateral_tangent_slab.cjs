@@ -30,6 +30,13 @@ const ps=u=>{const a=scale(square(u),4);return div(sub(a,one),add(a,one));};
 const ps1=u=>div(scale(u,16),square(add(one,scale(square(u),4))));
 const ps2=u=>{const w=square(u), x=add(one,scale(w,4));return div(scale(sub(one,scale(w,12)),16),mul(square(x),x));};
 const rowEfficiency=fixture.rowEfficiency===true;
+const tiedAnchorRows=fixture.tiedAnchorRows;
+const tiedChamber=tiedAnchorRows?.chamber;
+if(tiedAnchorRows){
+   assert(rowEfficiency&&fixture.nonnegativeOffset&&fixture.localBoxes.length===0&&!fixture.weightedBridge);
+   assert(tiedAnchorRows.bins.length>0&&tiedAnchorRows.bins.every(([lo,hi,slack])=>
+      Number.isSafeInteger(lo)&&Number.isSafeInteger(hi)&&Number.isSafeInteger(slack)&&0<=lo&&lo<hi&&hi<=100));
+}
 const efficiencyDen=(u,v)=>add(one,add(square(u),square(v)));
 const potential=rowEfficiency
     ?(u,v)=>sub(div(one,efficiencyDen(u,v)),div(two,point(3)))
@@ -748,6 +755,13 @@ function mergedEfficiencyDeficitComparisons(){
    return comparisons;
 }
 function exteriorComparisons(){
+   if(tiedAnchorRows)return tiedAnchorRows.bins.map(([lo,hi,slack])=>{
+      const efficiencyRange=[div(point(lo),point(100))[0],div(point(hi),point(100))[1]];
+      const pFloor=point(efficiencyRange[0]);
+      const radius=pFloor[0]<=0?ratioSpan[1]:Math.min(ratioSpan[1],
+         nonnegativeRoot(div(sub(one,pFloor),pFloor))[1]);
+      return {ratios:[[0,radius],[0,radius]],efficiencyRange,shift:div(point(slack),point(1000000))};
+   });
    if(fixture.mergeEfficiencyDonors)return mergedEfficiencyDeficitComparisons();
    if(fixture.efficiencyDeficitDomains){
       const tiers=fixture.efficiencyDeficitDomains;
@@ -870,6 +884,29 @@ function upperChamberEqualizes(box){
    }
    return true;
 }
+function stationaryRowChamber([U,V,B],pA,pB){
+   const offSum=add(U,V), sparsity=sub(one,q), flipped=add(pA?U:zero,pB?V:zero);
+   const raw=sub(B,mul(sparsity,flipped));
+   const alpha=sub(raw,mul(mean,offSum));
+   const threshold=sub(offSum,raw);
+   if(alpha[0]<=0||threshold[1]>=div(point(tiedChamber.threshold[0]),point(tiedChamber.threshold[1]))[0])return false;
+   if(threshold[1]<=0)return true;
+   const t=point(threshold[1]);
+   // Partner reflection makes their atoms sit at one. Use the monotone
+   // corner and drop a tiny coefficient to avoid cancellation in its quotient.
+   const u=U[0]>.00001?point(U[0]):zero, v=V[0]>.00001?point(V[0]):zero;
+   const tail=(x,n)=>pow(x.map(y=>Math.max(0,y)),n);
+   const uniform=(x,c,n)=>c[0]===0?tail(x,n):div(sub(tail(x,n+1),tail(sub(x,c),n+1)),scale(c,n+1));
+   const moment=n=>{
+      const tu=sub(t,u), tv=sub(t,v), tuv=sub(tu,v);
+      const both=u[0]===0?uniform(t,v,n):v[0]===0?uniform(t,u,n):
+         div(add(sub(sub(tail(t,n+2),tail(tu,n+2)),tail(tv,n+2)),tail(tuv,n+2)),scale(mul(u,v),(n+1)*(n+2)));
+      const oneAtom=add(uniform(tu,v,n),uniform(tv,u,n));
+      return add(add(mul(square(q),both),mul(mul(q,sparsity),oneAtom)),mul(square(sparsity),tail(tuv,n)));
+   };
+   const biasRatio=add(scale(mul(q,moment(2)),.5),mul(sparsity,moment(1)));
+   return biasRatio[1]<div(point(tiedChamber.biasRatio[0]),point(tiedChamber.biasRatio[1]))[0];
+}
 function verifyEqualOff(ratios,bias,shift,efficiencyRange,local){
    const radius=[0,Math.min(ratios[0][1],ratios[1][1])];
    const stack=[[radius,bias]];
@@ -884,19 +921,20 @@ function verifyEqualOff(ratios,bias,shift,efficiencyRange,local){
    console.log(`equal-off comparison: ${count} boxes`);
 }
 for(const {ratios,shift,local,efficiencyRange,maxSquared,fourLineCredit,biasCap,minimumDifference,donorSlope} of plainComparisons){
-   verifyAffine(ratios,shift,efficiencyRange,maxSquared,donorSlope);
+   if(!tiedChamber)verifyAffine(ratios,shift,efficiencyRange,maxSquared,donorSlope);
    const atomPatterns=fourLineCredit?[[0,0],[0,1],[1,0],[1,1]]:[[0,0],[0,1],[1,1]];
    for(const [pA,pB] of atomPatterns){
       // Below zero the profiled gain is nondecreasing for every reflected pattern.
       const biasLower=fixture.nonnegativeOffset?0:-.8125;
       const biasRange=around(biasLower,Math.min(biasCap??Infinity,add(ratios[0],ratios[1])[1]));
       if(fixture.nonnegativeOffset)biasRange[0]=0;
-      const equalOff=fixture.asymmetricDonors&&pA===0&&pB===0&&!minimumDifference&&!fourLineCredit&&!maxSquared;
+      const equalOff=!tiedChamber&&(fixture.asymmetricDonors||tiedAnchorRows)&&pA===0&&pB===0&&!minimumDifference&&!fourLineCredit&&!maxSquared;
       if(equalOff)verifyEqualOff(ratios,biasRange,shift,efficiencyRange,local);
       const stack=[[...ratios,biasRange]];
       let count=0;
       while(stack.length){
          const box=stack.pop(); count++;
+         if(tiedChamber&&stationaryRowChamber(box,pA,pB))continue;
          if(minimumDifference>0&&maxabs(sub(box[0],box[1]))<minimumDifference)continue;
          if(maxSquared && add(square(box[0]),square(box[1]))[0]>maxSquared[1])continue;
          if(!fourLineCredit&&pA===pB&&box[0][0]>box[1][1])continue;

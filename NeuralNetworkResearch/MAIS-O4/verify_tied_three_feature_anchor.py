@@ -1,0 +1,193 @@
+"""Replay the tied three-feature global equilateral comparison at q=49/50."""
+
+import json
+from fractions import Fraction as Q
+from itertools import combinations_with_replacement
+from pathlib import Path
+from subprocess import run
+from tempfile import TemporaryDirectory
+
+from verify_equilateral_tangent_slab import B, U, V, center_models, moving_reference, q, row_moments, verify_tied_ratio_cap
+from verify_four_line_local_switch import Interval, interval_evaluator
+
+
+ACTIVATION = Q(49, 50)
+# Each row gives efficiency endpoints in hundredths and an upper premium in millionths.
+PREMIUMS = (
+    (0, 15, 3), (15, 22, 3), (22, 30, 3), (30, 34, 3), (34, 36, 3), (36, 38, 3),
+    (38, 40, 4), (40, 42, 5), (42, 44, 7), (44, 46, 11), (46, 48, 16), (48, 50, 22),
+    (50, 52, 30), (52, 54, 39), (54, 56, 50), (56, 58, 62), (58, 60, 75), (60, 62, 89),
+    (62, 64, 104), (64, 66, 119), (66, 68, 134), (68, 70, 149), (70, 72, 162), (72, 74, 175),
+    (74, 76, 185), (76, 78, 193), (78, 80, 197), (80, 82, 199), (82, 84, 199), (84, 86, 197),
+    (86, 88, 190), (88, 89, 179), (89, 90, 171), (90, 92, 162), (92, 94, 139), (94, 96, 111),
+    (96, 98, 78), (98, 100, 40),
+)
+BOUNDS = {
+    "maxHNorm": Q(143, 1000), "maxHTrace": Q(203, 1000), "maxHDiagonal": Q(9, 100),
+    "maxOwn": Q(1011, 1000), "maxThreshold": Q(42, 100), "maxBiasRatio": Q(4, 1000),
+    "maxEfficiencyDefect": Q(456, 1000000), "minEfficiency": Q(219, 1000),
+    "minNullSquare": Q(79, 1000), "maxNullSquare": Q(781, 1000), "relativeOffError": Q(28, 100),
+    "nearNullCeiling": Q(3335, 10000),
+}
+NEAR = {
+    "hDiagonal": (11020, 11340, 1000000),
+    "bias": (-1821, -1785, 1000000),
+    "ratio": (1000000, 1000752, 1000000),
+}
+
+
+def trial_excess(activation, variance):
+    """Gain over the rank-two affine loss for a feasible rational equilateral trial."""
+    sparsity = 1 - activation
+    own = Q(6751247, 10000000) + sparsity * (Q(12506, 100000) + Q(555, 1000) * sparsity)
+    raw_bias = Q(73867536, 100000000) - sparsity * (Q(910679, 1000000) + Q(612139, 1000000) * sparsity)
+    threshold = 1 - raw_bias
+    assert own > 0 and 0 < threshold < Q(1, 2)
+    centered = own * raw_bias - activation / 2
+    saving = activation**3 * own * (own + 1) * threshold**5 / 15
+    saving += sparsity * activation**2 * own**2 * threshold**4 / 3
+    excess = 3 * (saving - centered**2) - 2 * variance * (3 * own / 2 - 1)**2
+    assert 0 < excess < variance
+    return excess
+
+
+def compact_rows(premiums, activation, variance, benchmark, bounds):
+    """Aggregate the row envelopes and derive the individual chamber targets."""
+    assert premiums[0][0] == 0 and premiums[-1][1] == 100
+    assert all(lo < hi and cap > 0 for lo, hi, cap in premiums)
+    assert all(left[1] == right[0] for left, right in zip(premiums, premiums[1:]))
+    rows = [(Q(lo, 100), Q(hi, 100), Q(cap, 1000000)) for lo, hi, cap in premiums]
+    p_min, p_max, deficit = Q(1), Q(0), Q(0)
+    chamber_premiums = {}
+    retained = 0
+    for indices in combinations_with_replacement(range(len(rows)), 3):
+        lo, hi, cap = zip(*(rows[index] for index in indices))
+        budget = sum(cap) - benchmark
+        if budget < 0 or sum(lo) > 2:
+            continue
+        sum_floor = max(sum(lo), 2 - budget / variance)
+        if sum(hi) < sum_floor:
+            continue
+        p_min = min(p_min, *(max(l, sum_floor - sum(hi) + h) for l, h in zip(lo, hi)))
+        p_max = max(p_max, *(min(h, 2 - sum(lo) + l) for l, h in zip(lo, hi)))
+        deficit = max(deficit, 2 - sum_floor)
+        retained += 1
+        for index, credit in zip(indices, cap):
+            premium = (credit - budget) * 1000000
+            rounded = premium.numerator // premium.denominator
+            chamber_premiums[index] = min(chamber_premiums.get(index, rounded), rounded)
+
+    assert retained > 0 and deficit < bounds["maxEfficiencyDefect"] < 1
+    assert p_min > bounds["minEfficiency"] and 1 - p_min < bounds["maxNullSquare"]
+    assert 1 - p_max - deficit > bounds["minNullSquare"]
+    assert deficit * (1 + deficit / p_min) < (bounds["relativeOffError"] * bounds["minNullSquare"])**2
+
+    # The affine score region already satisfies the chamber in the hypothetical negative orientation.
+    mean, sparsity = activation / 2, 1 - activation
+    off_sum_cap = Q(27, 10)
+    assert off_sum_cap**2 > 2 * (1 / p_min - 1)
+    threshold_cap = sparsity * off_sum_cap
+    assert threshold_cap < bounds["maxThreshold"]
+    assert mean * threshold_cap**2 + sparsity * threshold_cap < bounds["maxBiasRatio"]
+
+    # Apply the stationary equation to the clipped bias bound.
+    projector_row_l1 = Q(137, 100)
+    assert (2 * projector_row_l1 - 1)**2 > 3
+    diagonal_multiplier = (1 - mean) * projector_row_l1**2 * bounds["maxBiasRatio"] / variance
+    assert 0 < diagonal_multiplier < 1
+    assert (1 - bounds["minNullSquare"] + diagonal_multiplier) / (1 - diagonal_multiplier) < bounds["maxOwn"]
+    bias_cap = bounds["maxBiasRatio"] * (bounds["maxOwn"] + 1)
+    assert diagonal_multiplier * (bounds["maxOwn"] + 1) < bounds["maxHDiagonal"]
+    norm_cap = 3 * (1 - mean) * bias_cap / variance
+    sqrt_two_cap = Q(99, 70)
+    assert sqrt_two_cap**2 > 2
+    assert norm_cap < bounds["maxHNorm"] and norm_cap * sqrt_two_cap < bounds["maxHTrace"]
+    print(f"competitive efficiency triples {retained}, deficit < {bounds['maxEfficiencyDefect']}", flush=True)
+
+    return [(lo, hi, chamber_premiums[index]) for index, (lo, hi, _) in enumerate(premiums)
+            if index in chamber_premiums]
+
+
+def span(value):
+    interval = value if isinstance(value, Interval) else Interval.point(value)
+    return [float(interval.lo), float(interval.hi)]
+
+
+def run_node(script, fixture, scratch, label):
+    path = scratch / f"{label}.json"
+    path.write_text(json.dumps(fixture), encoding="utf-8")
+    script_path = Path(__file__).with_name(script)
+    result = run(["node", str(script_path), str(path)], capture_output=True, text=True, check=False)
+    if result.returncode:
+        raise RuntimeError(f"{label} failed\n{result.stdout}{result.stderr}")
+    return result.stdout
+
+
+def verify_row_bounds(activation, variance, ratio_cap, rows, chamber, scratch):
+    mean = activation / 2
+    affine_gain = mean**2 + Q(2, 3) * variance
+    variance_derivative = Q(1, 3) - mean
+    fixture = {
+        "activationRange": span(activation), "activationCenterBracket": span(activation),
+        "target": span(affine_gain), "targetCenter": span(affine_gain),
+        "targetDerivative": span(mean + Q(2, 3) * variance_derivative),
+        "tangent": span(variance), "tangentCenter": span(variance), "tangentDerivative": span(variance_derivative),
+        "rowEfficiency": True, "nonnegativeOffset": True, "activationPolynomial": True,
+        "ratios": [0, float(ratio_cap)], "localBoxes": [], "localModel": {},
+        "localReference": [0.5, 0.5, 0.72, float(activation)],
+        "tiedAnchorRows": {"bins": rows, "chamber": chamber},
+    }
+    label = "chamber" if chamber else "premium"
+    output = run_node("verify_equilateral_tangent_slab.cjs", fixture, scratch, label)
+    counts = []
+    for pattern in ("0,0", "0,1", "1,1"):
+        prefix = f"middle first cap, partner atoms {pattern}: "
+        boxes = [int(line[len(prefix):].split()[0]) for line in output.splitlines() if line.startswith(prefix)]
+        assert len(boxes) == len(rows)
+        counts.append(sum(boxes))
+    print(f"{label} row bins {len(rows)}, boxes by partner atoms {counts}", flush=True)
+
+
+def verify_equilateral_stationary_point(activation, near):
+    H, C = row_moments(True, True)
+    stationary, model = center_models(H, C, True)
+    point = Interval.point
+    activation_interval = point(activation)
+    bias, _, _, _, _ = moving_reference(activation_interval, {True: stationary}, {True: model}, (Q(1, 2), Q(1)))
+    evaluate = interval_evaluator({U: point(Q(1, 2)), V: point(Q(1, 2)), B: bias, q: activation_interval})
+    own = evaluate(C) / evaluate(H)
+    for name, value in [("hDiagonal", own - Q(2, 3)), ("bias", own * bias - activation / 2)]:
+        lo, hi, denominator = near[name]
+        assert Q(lo, denominator) < value.lo <= value.hi < Q(hi, denominator)
+    assert 0 < 1 - bias.hi <= 1 - bias.lo < 1
+    print("equilateral stationary point inside the near-balanced rectangle", flush=True)
+
+
+def main():
+    activation = ACTIVATION
+    variance = activation / 3 - (activation / 2)**2
+    benchmark = trial_excess(activation, variance)
+    ratio_cap = Q(24)
+    verify_tied_ratio_cap(activation, variance, variance - benchmark, ratio_cap)
+
+    def rational_pair(value):
+        return [value.numerator, value.denominator]
+
+    chamber = {"threshold": rational_pair(BOUNDS["maxThreshold"]), "biasRatio": rational_pair(BOUNDS["maxBiasRatio"])}
+    with TemporaryDirectory(prefix="mais-tied-anchor-") as temporary:
+        scratch = Path(temporary)
+        verify_row_bounds(activation, variance, ratio_cap, PREMIUMS, None, scratch)
+        rows = compact_rows(PREMIUMS, activation, variance, benchmark, BOUNDS)
+        verify_row_bounds(activation, variance, ratio_cap, rows, chamber, scratch)
+        verify_equilateral_stationary_point(activation, NEAR)
+        stationary_fixture = {
+            "activationRange": span(activation), "trialLossAboveVariance": span(-benchmark),
+            "bounds": {name: rational_pair(value) for name, value in BOUNDS.items()},
+            "near": NEAR, "outerCellBudget": 80000, "localCellBudget": 80000,
+        }
+        print(run_node("verify_tied_three_feature_stationary.cjs", stationary_fixture, scratch, "stationary").strip())
+    print(f"global tied equilateral optimum certified at q={activation}")
+
+
+if __name__ == "__main__":
+    main()
