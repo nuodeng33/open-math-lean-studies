@@ -1,6 +1,6 @@
-# O6 width-nine upper bound and conditional separation
+# A strict O6 separation at order five and width nine
 
-At $p=5,H=9$, an exact mixed-frequency fit in the prescribed norm ball has local learning coefficient at most $205/4$. A lower bound of $103/2$ for all single-frequency exact fits would give strict separation. Three occupancy types satisfy this bound. The remaining obligation is parallel auxiliary axes in the active, doubly coupled $4+4+1$ branch. [Original statement](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O6.md) · [High-width counterexample](HIGH-WIDTH-COUNTEREXAMPLE.md)
+At $p=5,H=9$, an exact mixed-frequency fit in the prescribed norm ball has local learning coefficient at most $205/4$. Every exact fit with only single-frequency active neurons has local learning coefficient at least $103/2$. The minimum in the ball is attained. Since $205/4<103/2$, every minimizer has an active mixed-frequency neuron, disproving the conjecture at its first non-vacuous width. [Original statement](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O6.md) · [Independent high-width counterexample](HIGH-WIDTH-COUNTEREXAMPLE.md)
 
 ## The mixed upper bound
 
@@ -15,7 +15,7 @@ The [occupancy theorem](SINGLE-FREQUENCY-OCCUPANCY.md) proves that all nine unit
 | $(3,6,0)$ | [Three and six units](THREE-UNIT-FOURIER-COUPLING.md#excluding-a-rank-two-constant-channel-in-the-six-unit-orbit) |
 | $(3,5,1)$ | [Three and five units](THREE-UNIT-FOURIER-COUPLING.md#coverage-of-the-351-occupancy) |
 | $(4,5,0)$ | [Four and five units](FOUR-FIVE-OUTPUT-STRUCTURE.md) |
-| $(4,4,1)$ | [Coverage and the parallel-axis obligation](FOUR-FOUR-ONE-COVERAGE.md) |
+| $(4,4,1)$ | [Four, four and one units](FOUR-FOUR-ONE-COVERAGE.md), including parallel and nonaxial shared cases |
 
 In the regular branches the rank contributes at least $103/2$ to the volume exponent. Singular branches use mixed normal derivatives or pairs of normal residuals after solving the regular equations. The [exact rank-101 and rank-102 witnesses](SINGLE-FREQUENCY-RANK-COUNTEREXAMPLE.md) show why a uniform Jacobian-rank argument would fail.
 

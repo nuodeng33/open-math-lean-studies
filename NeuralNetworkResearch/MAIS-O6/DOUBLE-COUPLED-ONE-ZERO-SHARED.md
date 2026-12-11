@@ -6,8 +6,10 @@ of size two. Write \(I=L_A\oplus L_B\), where
 \(L_k=I\cap E_k\) is the native line of orbit \(k\).
 The two auxiliary readouts in an orbit are nonzero and
 independent in \(I\). Here the two sets of auxiliary
-readout lines coincide, and exactly one auxiliary offset
-vanishes among the two orbits. Then \(\lambda\ge103/2\).
+readout lines coincide with the two native lines \(L_A,L_B\),
+and exactly one auxiliary offset vanishes among the two orbits.
+Then \(\lambda\ge103/2\). The [shared principal-landing proof](DOUBLE-COUPLED-SHARED-LANDING.md)
+covers the general line placement.
 
 For the two-shared-line count, both orbits must have an
 active auxiliary offset. Otherwise the two matched

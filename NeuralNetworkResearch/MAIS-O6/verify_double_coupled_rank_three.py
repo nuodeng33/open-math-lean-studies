@@ -16,6 +16,37 @@ def rank(matrix):
     return sp.Matrix(matrix).applyfunc(sp.expand).to_DM().convert_to(sp.QQ_I).rank()
 
 
+def verify_axis_reductions():
+    left, right = sp.eye(2).columnspace()
+    native_a, shared_other, scalar_a, scalar_b = sp.eye(4).columnspace()
+    a_sides = ((native_a,left),(shared_other,right),(scalar_a,left),(scalar_a,right))
+    for opposite_side, expected_rank in ((left,14),(right,15)):
+        b_sides = ((native_a,left),(native_a+shared_other,opposite_side),
+                   (scalar_b,left),(scalar_b,right))
+        columns = [sp.kronecker_product(v,a,b) for v,a in a_sides for b in (left,right)]
+        columns += [sp.kronecker_product(v,a,b) for v,b in b_sides for a in (left,right)]
+        assert rank(sp.Matrix.hstack(*columns)) == expected_rank
+
+    # In the shared case the exact shape curve is transverse to alpha=1.
+    beta,gamma,y,z = sp.symbols("beta gamma y z", real=True)
+    collinear = ((1+beta)*(1-gamma)*sp.sin(y)*sp.cos(z)
+                 -(1-beta)*(1+gamma)*sp.cos(y)*sp.sin(z))
+    orthogonal = ((1-beta)*(1-gamma)*sp.cos(y)*sp.cos(z)
+                  +(1+beta)*(1+gamma)*sp.sin(y)*sp.sin(z))
+    for sign in (-1,1):
+        dc = (sp.diff(collinear,beta)+sp.diff(collinear,gamma)).subs({beta:sign,gamma:sign})
+        do = (sp.diff(orthogonal,beta)-sp.diff(orthogonal,gamma)).subs({beta:sign,gamma:-sign})
+        assert sp.trigsimp(dc**2-4*sp.sin(y-z)**2) == 0
+        assert sp.trigsimp(do**2-4*sp.cos(y-z)**2) == 0
+
+    # Shared readout lines do not force the active auxiliary axis to be principal.
+    axis_p = (1+sp.I*sp.sqrt(3))/2
+    axis_q = (-1+sp.I*sp.sqrt(3))/2
+    ratio = sp.simplify((axis_p-1)/(axis_q-1))
+    assert sp.simplify(ratio-(sp.Rational(1,2)-sp.I*sp.sqrt(3)/6)) == 0
+    print("Exact axis checks: off-diagonal ranks 28/30 and both shared shape derivatives")
+
+
 def parameters():
     c1,s1 = frequency(1)
     c2,s2 = frequency(2)
@@ -82,3 +113,4 @@ def verify():
 
 if __name__=="__main__":
     verify()
+    verify_axis_reductions()
