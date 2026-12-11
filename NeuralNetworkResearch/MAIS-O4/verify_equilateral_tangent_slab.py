@@ -292,7 +292,7 @@ def local_boxes(beta,upper_hinge,cross_hinge,polynomial_local,bias_tilt,extend_o
     ]
 
 
-def moving_reference(qi,stationary,models,limits):
+def moving_reference(qi,stationary,models,limits,reference_subdivisions=1):
     qc=(qi.lo+qi.hi)/2
     rad=(qi.hi-qi.lo)/2
     betac=center_beta(qc,stationary,limits)
@@ -329,6 +329,20 @@ def moving_reference(qi,stationary,models,limits):
         raise Uncertified("root curvature unresolved") from error
     A_der=quantities["Aq"]
     K_der=quantities["Kq"]+quantities["Kb"]*beta_derivative
+    if reference_subdivisions>1:
+        A_parts=[]
+        K_parts=[]
+        step=(qi.hi-qi.lo)/reference_subdivisions
+        for i in range(reference_subdivisions):
+            activation=Interval(qi.lo+step*i,qi.lo+step*(i+1))
+            bias=betac+beta_derivative*(activation-qc)
+            bias=Interval(max(bias.lo,bi.lo),min(bias.hi,bi.hi))
+            part=evaluate_bias(bias,activation,("Aq","Kq","Kb","sq","sb"))
+            slope=-part["sq"]/part["sb"]
+            A_parts.append(part["Aq"])
+            K_parts.append(part["Kq"]+part["Kb"]*slope)
+        A_der=Interval(min(part.lo for part in A_parts),max(part.hi for part in A_parts))
+        K_der=Interval(min(part.lo for part in K_parts),max(part.hi for part in K_parts))
     center=evaluate_bias(betac,Interval.point(qc),("A","K"))
     return bi,center["A"],center["K"],A_der,K_der
 
@@ -416,6 +430,60 @@ def four_line_efficiency_limits(tiers,tangent_floor):
     return limits
 
 
+def asymmetric_donor_domains(tiers,spreads,tangent_floor,bins,adaptive=False):
+    denominator=2**22
+
+    def root(value,upper=False):
+        scaled=max(Q(0),value)*denominator**2
+        integer=isqrt(scaled.numerator//scaled.denominator)
+        if upper and integer**2<scaled:
+            integer+=1
+        return Q(integer,denominator)
+
+    full=[]
+    half=[]
+    for (cutoff,slack),spread in zip(tiers,spreads):
+        tilted=isinstance(spread,list)
+        for index in range(bins):
+            width=spread[index] if tilted else spread
+            deficit=slack*Q(index+1,bins)/tangent_floor
+            remaining=slack*Q(bins-index,bins)
+            center=1-(cutoff+deficit)/2
+            floor,ceiling=center-width,center+width
+            if ceiling<=1:
+                full.append([float(ceiling),float(remaining)])
+            if tilted:
+                lower_end=max(floor,tiers[0][0],1-cutoff-deficit)
+                upper_end=min(Q(1),ceiling)
+                resolution=160
+            else:
+                if floor<=0 or ceiling>1:
+                    raise Uncertified("asymmetric donor probability range")
+                lower_end,upper_end=floor,ceiling
+                resolution=100
+            if lower_end>=upper_end:
+                continue
+            if adaptive:
+                slope=remaining/(2*width) if tilted else None
+                intercept=float(slope*floor) if tilted else None
+                half.append([float(lower_end),float(upper_end),float(remaining/2),0,
+                             float(slope) if tilted else None,intercept,float(cutoff),float(deficit)])
+                continue
+            pieces=max(1,ceil((upper_end-lower_end)*resolution))
+            for part in range(pieces):
+                lower=lower_end+(upper_end-lower_end)*Q(part,pieces)
+                upper=lower_end+(upper_end-lower_end)*Q(part+1,pieces)
+                contrast=max(Q(0),root(1-cutoff-deficit)-root(upper+cutoff+deficit-1,True))
+                minimum=max(Q(0),root(1-upper-deficit)*contrast/(upper+deficit)-root(2*deficit,True)/lower)
+                if tilted:
+                    slope=remaining/(2*width)
+                    half.append([float(lower),float(upper),float(slope*(upper-floor)),float(minimum),
+                                 float(slope),float(slope*floor)])
+                else:
+                    half.append([float(lower),float(upper),float(remaining/2),float(minimum)])
+    return {"full":full,"half":half}
+
+
 def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hinge,
                 polynomial_local,row_efficiency,nonnegative_offset,bias_tilt,extend_own_hinge=False,
                 efficiency_balance=None,efficiency_tiers=None,tied_ratio_cap=None,paired_tier_donors=False,
@@ -423,10 +491,11 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
                 rank_deficit_donor_disks=False,tilted_box=None,anisotropy=Q(0),anisotropy_penalty=Q(1),
                 activation_polynomial=False,anisotropy_slope=Q(0),anisotropy_origin=Q(0),
                 weighted_anisotropy=False,split_donor_spreads=None,four_line_efficiency_donors=False,
-                integrated_local=None,merge_efficiency_donors=False,weighted_bridge=None):
+                integrated_local=None,merge_efficiency_donors=False,weighted_bridge=None,
+                asymmetric_donor_bins=0,reference_subdivisions=1,adaptive_donor_contrast=False):
     qc=(qlo+qhi)/2
     qi=Interval(qlo,qhi)
-    bi,Ac,Kc,A_der,K_der=moving_reference(qi,stationary,models,limits)
+    bi,Ac,Kc,A_der,K_der=moving_reference(qi,stationary,models,limits,reference_subdivisions)
     A=Ac+A_der*(qi-qc)
     tangent=Kc+K_der*(qi-qc)
     anisotropy_range=anisotropy+anisotropy_slope*(qi-anisotropy_origin)
@@ -548,8 +617,11 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
             if four_line_efficiency_donors else None,
         "rankDeficitDonorDisks":rank_deficit_donor_disks,
         "activationPolynomial":activation_polynomial,
+        "asymmetricDonors":asymmetric_donor_domains(efficiency_deficit_tiers,split_donor_spreads,
+                                                     tangent.lo,asymmetric_donor_bins,adaptive_donor_contrast)
+            if asymmetric_donor_bins else None,
         "mergeEfficiencyDonors":merge_efficiency_donors,
-        "efficiencySplitDonors":[
+        "efficiencySplitDonors":None if asymmetric_donor_bins else [
             [float(1-cutoff/2-slack/(2*tangent.lo)-spread),
              float(1-cutoff/2-slack/(2*tangent.lo)+spread)]
             for (cutoff,slack),spread in zip(efficiency_deficit_tiers,split_donor_spreads)
@@ -621,6 +693,14 @@ def main():
                         help="check the longer neighbor's deficit-adjusted bound at the four-line cap")
     parser.add_argument("--merge-efficiency-donors",action="store_true",
                         help="merge nested donor requirements and bound each efficiency domain radially")
+    parser.add_argument("--reference-subdivisions",type=int,default=1,
+                        help="subdivide the stationary activation-derivative enclosure")
+    parser.add_argument("--adaptive-donor-contrast",action="store_true",
+                        help="bound the donor contrast on each adaptive row box")
+    parser.add_argument("--asymmetric-donor-widths",type=Q,nargs="+",action="append",default=[],
+                        help="one positive tilted donor width per deficit bin, repeated per tier")
+    parser.add_argument("--asymmetric-donor-bins",type=int,default=0,
+                        help="split rank deficit into bins and use near-projector asymmetric donors")
     parser.add_argument("--activation-polynomial",action="store_true",
                         help="preserve centered activation cancellations in the exterior and local Hessian")
     parser.add_argument("--nonnegative-offset",action="store_true")
@@ -686,6 +766,19 @@ def main():
             len(args.efficiency_split_donor)!=len(args.efficiency_deficit_tier) or
             min(args.efficiency_split_donor)<0):
         parser.error("use one nonnegative split-donor spread per efficiency-deficit tier")
+    if args.reference_subdivisions<1:
+        parser.error("the reference subdivision count must be positive")
+    if args.adaptive_donor_contrast and not args.asymmetric_donor_bins:
+        parser.error("adaptive donor contrast requires asymmetric donor bins")
+    if args.asymmetric_donor_bins and (args.asymmetric_donor_bins<0 or not args.merge_efficiency_donors
+                                       or not (args.asymmetric_donor_widths or args.efficiency_split_donor)):
+        parser.error("asymmetric donor bins require merged donors and donor widths")
+    if args.asymmetric_donor_widths and args.efficiency_split_donor:
+        parser.error("use either tilted asymmetric donor widths or fixed split-donor widths")
+    if args.asymmetric_donor_widths and (not args.efficiency_deficit_tier or not args.asymmetric_donor_bins
+            or len(args.asymmetric_donor_widths)!=len(args.efficiency_deficit_tier)
+            or any(len(tile)!=args.asymmetric_donor_bins or min(tile)<=0 for tile in args.asymmetric_donor_widths)):
+        parser.error("provide one positive asymmetric donor width per deficit tier and bin")
     if args.merge_efficiency_donors and (not args.efficiency_deficit_tier or args.four_line_efficiency_donors):
         parser.error("--merge-efficiency-donors requires three-row efficiency-deficit tiers")
     if args.four_line_efficiency_donors and not args.efficiency_deficit_tier:
@@ -795,9 +888,11 @@ def main():
                             args.rank_deficit_donors,args.four_line_donor,args.efficiency_deficit_tier,
                             args.rank_deficit_donor_disks,args.tilted_local_box,anisotropy,anisotropy_penalty,
                             args.activation_polynomial,anisotropy_slope,args.lo,args.weighted_anisotropy,
-                            args.efficiency_split_donor,args.four_line_efficiency_donors,
+                            args.asymmetric_donor_widths or args.efficiency_split_donor,args.four_line_efficiency_donors,
                             integrated_local=integrated_local,merge_efficiency_donors=args.merge_efficiency_donors,
-                            weighted_bridge=weighted_bridge)
+                            weighted_bridge=weighted_bridge,asymmetric_donor_bins=args.asymmetric_donor_bins,
+                            reference_subdivisions=args.reference_subdivisions,
+                            adaptive_donor_contrast=args.adaptive_donor_contrast)
             except Uncertified as error:
                 if hi-lo<=Q(1,2**20):raise
                 midpoint=(lo+hi)/2

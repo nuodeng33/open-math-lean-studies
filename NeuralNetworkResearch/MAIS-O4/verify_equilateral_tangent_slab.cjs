@@ -216,8 +216,11 @@ function restrictEfficiency(ratios,efficiencyRange){
    return [Math.max(efficiency[0],efficiencyRange[0]),Math.min(efficiency[1],efficiencyRange[1])];
 }
 
-function reject(box,pA,pB,shift,efficiencyRange){
+function reject(box,pA,pB,shift,efficiencyRange,donorSlope=zero){
    const [UI,VI,BI]=box;
+   const rowSlope=donorSlope===zero?K:sub(K,donorSlope);
+   const centerRowSlope=donorSlope===zero?Kc:sub(Kc,donorSlope);
+   if(donorSlope!==zero)shift=sub(shift,div(scale(donorSlope,2),point(3)));
    if(efficiencyRange){
       const p=restrictEfficiency([UI,VI],efficiencyRange);
       if(p[0]>p[1])return true;
@@ -227,7 +230,7 @@ function reject(box,pA,pB,shift,efficiencyRange){
        UI[0]>=.4&&UI[1]<=.6&&VI[0]>=.4&&VI[1]<=.6;
    if(anisotropy&&!useAnisotropyTaylor)shift=add(shift,point(correction[0]));
    if(BI[0]>=add(UI,VI)[1])return true; // affine checked separately
-   const T=add(add(add(A,mul(K,potential(UI,VI))),shift),useAnisotropyTaylor?correction:zero);
+   const T=add(add(add(A,mul(rowSlope,potential(UI,VI))),shift),useAnisotropyTaylor?correction:zero);
    if(rowEfficiency && T[0]>div(q,point(3))[1])return true;
    if(BI[1]<0 && T[0]>div(mul(sub(one,mul(square(point(BI[1])),point(-BI[1]))),q),point(3))[1])return true;
    const center=box.map(z=>point((z[0]+z[1])*.5));
@@ -236,11 +239,11 @@ function reject(box,pA,pB,shift,efficiencyRange){
    const centeredGradient=referenceCurve&&useAnisotropyTaylor&&radii.every(x=>x[1]<.012);
    const [H,C,h,c,H0,C0,HQ,CQ,Hgroup,Cgroup,hc,cc,hq,cq]=moments(U,V,B,pA,pB,centeredGradient);
    const P=potential(U,V);
-   let Tmid=add(add(A,mul(K,P)),shift);
-   let Tcenter=add(add(Ac,mul(Kc,P)),shift), Tq=add(Ad,mul(Kd,P));
+   let Tmid=add(add(A,mul(rowSlope,P)),shift);
+   let Tcenter=add(add(Ac,mul(centerRowSlope,P)),shift), Tq=add(Ad,mul(Kd,P));
    // Preserve the cancellation at the center activation before bounding
    // the change in TH-C^2 using its activation derivative.
-   const t=[mul(K,potentialDerivative(U,V)),mul(K,potentialDerivative(V,U)),zero];
+   const t=[mul(rowSlope,potentialDerivative(U,V)),mul(rowSlope,potentialDerivative(V,U)),zero];
    const shapeCenter=useAnisotropyTaylor?anisotropyTaylor(U,V):null;
    if(shapeCenter){
       const shape=shapeCenter;
@@ -293,7 +296,7 @@ function reject(box,pA,pB,shift,efficiencyRange){
                  scale(square(radii[1]),maxabs(efficiencyHessianOwn(VI,UI)))),
              scale(mul(radii[0],radii[1]),2*maxabs(efficiencyHessianCross(UI,VI))))
        : add(scale(square(radii[0]),maxabs(ps2(UI))),scale(square(radii[1]),maxabs(ps2(VI))));
-   let E2=scale(mul(point(maxabs(K)),hessianRemainder),.5);
+   let E2=scale(mul(point(maxabs(rowSlope)),hessianRemainder),.5);
    if(useAnisotropyTaylor){
       const [own,cross,other]=anisotropyTaylor(UI,VI).hess;
       const diag=add(scale(square(radii[0]),maxabs(own)),scale(square(radii[1]),maxabs(other)));
@@ -323,11 +326,11 @@ function affineQuadraticPositive(){
    return h2[0]>0 && sub(h0,div(square(h1),scale(h2,4)))[0]>0;
 }
 
-function verifyAffine(ratios,shift,efficiencyRange,maxSquared){
+function verifyAffine(ratios,shift,efficiencyRange,maxSquared,donorSlope=zero){
    if(referenceCurve){
       // The Python bridge proof certifies the unshifted affine bound.
       assert(fixture.integratedLocal && fixture.weightedAnisotropy && rowEfficiency);
-      assert(shift[0]===0 && shift[1]===0 && !efficiencyRange && !maxSquared);
+      assert(shift[0]===0 && shift[1]===0 && !efficiencyRange && !maxSquared && donorSlope===zero);
       console.log("weighted bridge affine comparison certified");
       return;
    }
@@ -338,7 +341,8 @@ function verifyAffine(ratios,shift,efficiencyRange,maxSquared){
       const centerGap=sub(sub(Ac,mul(twoThirds,Kc)),centerMeanSquare);
       const gapDerivative=sub(sub(Ad,mul(twoThirds,Kd)),mean);
       const interceptGap=add(add(centerGap,mul(gapDerivative,activationShift)),shift);
-      const centerSlopeGap=sub(Kc,sub(mul(qc,third),centerMeanSquare));
+      const centerRowSlope=donorSlope===zero?Kc:sub(Kc,donorSlope);
+      const centerSlopeGap=sub(centerRowSlope,sub(mul(qc,third),centerMeanSquare));
       const slopeGapDerivative=add(sub(Kd,third),mean);
       const slopeGap=add(centerSlopeGap,mul(slopeGapDerivative,activationShift));
       const p=restrictEfficiency(ratios,efficiencyRange);
@@ -615,6 +619,26 @@ function tieredExteriorComparisons(tiers){
    }
    return comparisons;
 }
+function nonnegativeRoot(x){
+   // Pad the squared input, where absolute interval roundoff stays bounded
+   // even when the root is near zero, and verify by squaring the endpoints.
+   const padding=2**-44;
+   const candidateLo=Math.sqrt(Math.max(0,x[0]-padding));
+   const candidateHi=Math.sqrt(Math.max(0,x[1])+padding);
+   const [lo,hi]=around(candidateLo,candidateHi);
+   assert(lo<=0||square(point(lo))[1]<=x[0]);
+   assert(square(point(hi))[0]>=Math.max(0,x[1]));
+   return [Math.max(0,lo),hi];
+}
+function donorContrast(p,geometry){
+   const {cutoff,deficit,badRoot,errorRoot}=geometry;
+   const high=point(p[1]);
+   const donorRoot=nonnegativeRoot(sub(sub(one,high),deficit));
+   const otherRoot=nonnegativeRoot(sub(add(add(high,cutoff),deficit),one));
+   const contrast=sub(badRoot,otherRoot).map(x=>Math.max(0,x));
+   const ideal=div(mul(donorRoot,contrast),add(high,deficit));
+   return Math.max(0,sub(ideal,div(errorRoot,point(p[0])))[0]);
+}
 function mergedEfficiencyDeficitComparisons(){
    const tiers=fixture.efficiencyDeficitDomains;
    // An efficiency floor bounds the sum of squared ratios and their sum.
@@ -622,8 +646,9 @@ function mergedEfficiencyDeficitComparisons(){
       if(efficiencyRange[0]<=0)return {ratios:range,shift,local,efficiencyRange};
       const pFloor=point(efficiencyRange[0]);
       const squaredRadius=div(sub(one,pFloor),pFloor);
-      const bounded=[0,Math.min(ratioSpan[1],sqrt(squaredRadius)[1])];
-      return {ratios:[bounded,bounded],shift,local,efficiencyRange,biasCap:sqrt(scale(squaredRadius,2))[1]};
+      const upperRoot=x=>x[1]<=1/64?1/8:sqrt(x)[1];
+      const bounded=[0,Math.min(ratioSpan[1],upperRoot(squaredRadius))];
+      return {ratios:[bounded,bounded],shift,local,efficiencyRange,biasCap:upperRoot(scale(squaredRadius,2))};
    };
    const comparisons=[domain(around(tiers[0][0],1),zero,true)];
    const donors=[];
@@ -635,6 +660,7 @@ function mergedEfficiencyDeficitComparisons(){
       const next=i+1<tiers.length?tiers[i+1][0]:0;
       const epsilon=around(slack,slack);
       comparisons.push(domain(around(next,cutoff),epsilon));
+      if(fixture.asymmetricDonors)continue;
       if(fixture.efficiencySplitDonors){
          const [halfFloor,fullFloor]=fixture.efficiencySplitDonors[i];
          reserve(halfFloor,scale(epsilon,.5));
@@ -642,12 +668,28 @@ function mergedEfficiencyDeficitComparisons(){
       }else reserve(donorFloor,epsilon);
    }
    for(const [floor,slack] of fixture.efficiencyPairDonors??[])reserve(floor,around(slack,slack));
+   if(fixture.asymmetricDonors){
+      for(const [floor,slack] of fixture.asymmetricDonors.full)reserve(floor,around(slack,slack));
+      for(const [lower,upper,slack,difference,slope,intercept,m,d] of fixture.asymmetricDonors.half){
+         const tilted=slope!=null;
+         const shift=tilted?around(intercept,intercept):scale(around(slack,slack),-1);
+         let shapeGeometry;
+         if(m!==undefined){
+            const cutoff=around(m,m), deficit=around(d,d);
+            shapeGeometry={cutoff,deficit,badRoot:nonnegativeRoot(sub(sub(one,cutoff),deficit)),
+                errorRoot:nonnegativeRoot(scale(deficit,2))};
+         }
+         comparisons.push({...domain(around(lower,upper),shift),shapeGeometry,
+             minimumDifference:around(difference,difference)[0],
+             donorSlope:tilted?around(slope,slope):zero,geometryDonor:true});
+      }
+   }
    donors.sort((a,b)=>a[0]-b[0]);
    let strongest=0;
    for(const [i,[floor,slack]] of donors.entries()){
       strongest=Math.max(strongest,slack);
       const next=i+1<donors.length?donors[i+1][0]:1;
-      if(next>floor)comparisons.push(domain([floor,next],point(-strongest)));
+      if(next>floor)comparisons.push({...domain([floor,next],point(-strongest)),geometryDonor:true});
    }
    return comparisons;
 }
@@ -703,21 +745,109 @@ function fourLineDeficitCredit(u,v){
    return point(mul(K,deficit)[0]);
 }
 
-for(const {ratios,shift,local,efficiencyRange,maxSquared,fourLineCredit,biasCap} of exteriorComparisons()){
-   verifyAffine(ratios,shift,efficiencyRange,maxSquared);
+const allComparisons=exteriorComparisons();
+const geometricDonors=fixture.asymmetricDonors?allComparisons.filter(region=>region.geometryDonor):[];
+const plainComparisons=fixture.asymmetricDonors?allComparisons.filter(region=>!region.geometryDonor):allComparisons;
+
+// Cover the union of donor regions once per sign pattern. On each box,
+// overcharge each active credit at its local efficiency upper endpoint.
+function checkGeometryDonors(regions){
+   if(!regions.length)return;
+   for(const {ratios,shift,efficiencyRange,donorSlope} of regions)verifyAffine(ratios,shift,efficiencyRange,undefined,donorSlope);
+   const ratios=[0,Math.max(...regions.map(x=>x.ratios[0][1]))];
+   const biasLower=fixture.nonnegativeOffset?0:-.8125;
+   const bias=[biasLower,Math.max(...regions.map(x=>x.biasCap??2*ratios[1]))];
+   for(const [pA,pB] of [[0,0],[0,1],[1,1]]){
+      const work=[[[ratios,ratios,bias],regions]];
+      let count=0;
+      while(work.length){
+         const [box,inherited]=work.pop(); count++;
+         const [U,V,B]=box;
+         if(pA===pB&&U[0]>V[1])continue;
+         if(pA||pB){
+            const plus=add(pA?U:zero,pB?V:zero);
+            const bneg=sub(B,mul(sub(one,q),plus)), floor=sub(add(U,V),one);
+            if(bneg[0]>=floor[1])continue;
+            const centeredBound=(flipped,other)=>sub(add(bneg,point(.5)),add(mul(mean,flipped),other));
+            if((!pA||centeredBound(U,V)[0]>=0)&&(!pB||centeredBound(V,U)[0]>=0))continue;
+         }
+         const boxEfficiency=restrictEfficiency([U,V]);
+         const difference=maxabs(sub(U,V));
+         const relevant=[];
+         let pmin=Infinity,pmax=-Infinity,targetShift=Infinity;
+         for(const donor of inherited){
+            const {efficiencyRange,biasCap,minimumDifference,donorSlope,shift,shapeGeometry}=donor;
+            if((minimumDifference??0)>difference||B[0]>(biasCap??Infinity))continue;
+            const candidate=[Math.max(boxEfficiency[0],efficiencyRange[0]),Math.min(boxEfficiency[1],efficiencyRange[1])];
+            if(candidate[0]>candidate[1])continue;
+            if(shapeGeometry&&donorContrast(candidate,shapeGeometry)>difference)continue;
+            pmin=Math.min(pmin,candidate[0]);
+            pmax=Math.max(pmax,candidate[1]);
+            targetShift=Math.min(targetShift,donorSlope?sub(shift,mul(donorSlope,candidate))[0]:shift[0]);
+            relevant.push(donor);
+         }
+         if(!relevant.length||reject(box,pA,pB,point(targetShift),[pmin,pmax]))continue;
+         const children=[];
+         split(children,box,[1,1,2]);
+         for(const child of children)work.push([child,relevant]);
+      }
+      console.log(`asymmetric donor union, partner atoms ${pA},${pB}: ${count} boxes`);
+   }
+}
+// In the all-negative upper chamber, the only two clipping monomials
+// are positive-part powers of (1-mean)(u+v)-centeredBias divided by uv.
+// For a fixed squared radius both increase when the off coefficients are
+// equalized, under the derivative signs checked here.
+function upperChamberEqualizes(box){
+   const [u,v,b]=box;
+   if(Math.min(u[0],v[0])<=0||b[0]<Math.max(u[1],v[1]))return false;
+   const sum=add(u,v), squaredRadius=add(square(u),square(v));
+   const alpha=sub(b,mul(mean,sum)), slope=sub(one,mean);
+   if(alpha[0]<0)return false;
+   const equalSumSquaredUpper=scale(squaredRadius,2)[1];
+   if(equalSumSquaredUpper>1/64){
+      const equalSumUpper=sqrt(point(equalSumSquaredUpper))[1];
+      const tail=sub(mul(slope,point(equalSumUpper)),alpha);
+      if(tail[1]>1)return false;
+   }
+   for(const degree of [4,5]){
+      const shape=sub(scale(square(sum),degree-2),scale(squaredRadius,degree));
+      if(add(mul(slope,shape),scale(mul(sum,alpha),2))[0]<0)return false;
+   }
+   return true;
+}
+function verifyEqualOff(ratios,bias,shift,efficiencyRange,local){
+   const radius=[0,Math.min(ratios[0][1],ratios[1][1])];
+   const stack=[[radius,bias]];
+   let count=0;
+   while(stack.length){
+      const [r,b]=stack.pop(); count++;
+      const same=[r,r,b];
+      if(local&&inLocalBox(same))continue;
+      if(reject(same,0,0,shift,efficiencyRange))continue;
+      split(stack,[r,b],[1,2]);
+   }
+   console.log(`equal-off comparison: ${count} boxes`);
+}
+for(const {ratios,shift,local,efficiencyRange,maxSquared,fourLineCredit,biasCap,minimumDifference,donorSlope} of plainComparisons){
+   verifyAffine(ratios,shift,efficiencyRange,maxSquared,donorSlope);
    const atomPatterns=fourLineCredit?[[0,0],[0,1],[1,0],[1,1]]:[[0,0],[0,1],[1,1]];
    for(const [pA,pB] of atomPatterns){
       // Below zero the profiled gain is nondecreasing for every reflected pattern.
       const biasLower=fixture.nonnegativeOffset?0:-.8125;
       const biasRange=around(biasLower,Math.min(biasCap??Infinity,add(ratios[0],ratios[1])[1]));
       if(fixture.nonnegativeOffset)biasRange[0]=0;
+      const equalOff=fixture.asymmetricDonors&&pA===0&&pB===0&&!minimumDifference&&!fourLineCredit&&!maxSquared;
+      if(equalOff)verifyEqualOff(ratios,biasRange,shift,efficiencyRange,local);
       const stack=[[...ratios,biasRange]];
       let count=0;
       while(stack.length){
          const box=stack.pop(); count++;
+         if(minimumDifference>0&&maxabs(sub(box[0],box[1]))<minimumDifference)continue;
          if(maxSquared && add(square(box[0]),square(box[1]))[0]>maxSquared[1])continue;
          if(!fourLineCredit&&pA===pB&&box[0][0]>box[1][1])continue;
          if(local&&pA===0&&pB===0&&inLocalBox(box))continue;
+         if(equalOff&&upperChamberEqualizes(box))continue;
          if(pA||pB){
             const [U,V,B]=box, plus=add(pA?U:zero,pB?V:zero);
             const bneg=sub(B,mul(sub(one,q),plus)), floor=sub(add(U,V),one);
@@ -726,9 +856,11 @@ for(const {ratios,shift,local,efficiencyRange,maxSquared,fourLineCredit,biasCap}
             if((!pA||centeredBound(U,V)[0]>=0)&&(!pB||centeredBound(V,U)[0]>=0))continue;
          }
          const creditedShift=fourLineCredit?add(shift,fourLineDeficitCredit(box[0],box[1])):shift;
-         if(reject(box,pA,pB,creditedShift,efficiencyRange))continue;
+         if(reject(box,pA,pB,creditedShift,efficiencyRange,donorSlope))continue;
          split(stack,box,[1,1,2]);
       }
       console.log(`middle first cap, partner atoms ${pA},${pB}: ${count} boxes`);
    }
 }
+
+checkGeometryDonors(geometricDonors);

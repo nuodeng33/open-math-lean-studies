@@ -1,0 +1,235 @@
+# Geometric donor replay through activation 0.935
+
+The exact three-feature plateau extends from the earlier cutoff at \(q=0.91\) through \(q=0.935\), using 55 additional accepted slabs with no gaps. In this interval the common-length all-negative equilateral model is globally optimal once the cap reaches \(1/2\). Two further verified anchors are \([0.93999,0.94]\) and \([0.94999,0.95]\). [Earlier replay](ROW-EFFICIENCY-Q90-Q91.md) · [Row-efficiency comparison](ROW-EFFICIENCY-FRONTIER.md)
+
+## Projected donor geometry
+
+Write \(p_i=G_{ii}^2/\|Ge_i\|^2\), \(D=2-\sum_i p_i\), and use a rank-two projector \(P=I-zz^\top\) whose range contains the Gram range. Set \(s_i=P_{ii}\) and \(w_i=z_i^2\). The vectors \(r_i=Ge_i/G_{ii}\) and \(r_i^*=Pe_i/s_i\) have own coordinate one, and their difference is orthogonal to \(Pe_i\). Consequently
+\[
+\|r_i-r_i^*\|^2=\frac{s_i-p_i}{s_i p_i},\qquad \sum_i(s_i-p_i)=D.
+\]
+
+Suppose a single bad row has \(p_b\le m\) and allowance \(\epsilon\). Let \(K_->0\) be the certified lower bound on the tangent slope. If \(D\ge\epsilon/K_-\), the rank deficit pays the allowance. Otherwise divide this deficit range into \(N\) bins. In bin \(j\), put \(d=(j+1)\epsilon/(N K_-)\) and \(r=\epsilon(1-j/N)\). The rank deficit has paid at least \(j\epsilon/N\), and the two good efficiencies sum to at least \(2-m-d\).
+
+For a donor of efficiency in \([l,u]\), we have \(w_i\ge1-u-d\), \(w_b\ge1-m-d\), and \(w_k\le u+m+d-1\) for the third feature. The ideal off magnitudes are \(\sqrt{w_iw_b}/s_i\) and \(\sqrt{w_iw_k}/s_i\). Passing from the ideal row to the actual row can shrink their absolute difference by at most \(\sqrt{2d}/l\). Thus a valid lower bound on the actual off-magnitude difference is
+\[
+\left[\frac{\sqrt{(1-u-d)_+}}{u+d}
+\left(\sqrt{(1-m-d)_+}-\sqrt{(u+m+d-1)_+}\right)_+
+-\frac{\sqrt{2d}}{l}\right]_+.
+\]
+
+Put \(h=1-(m+d)/2\). With fixed width \(\eta\), a good row of efficiency at least \(h+\eta\) pays all of \(r\). Otherwise both good efficiencies lie in \([h-\eta,h+\eta]\) and each pays \(r/2\) using the off-magnitude restriction. With the tilted option, each good row instead pays
+\[
+\min\left(r,\max\left(0,\frac r2+\frac{r}{2\eta}(p-h)\right)\right).
+\]
+The affine demands sum to at least \(r\). A row reaching the upper truncation pays \(r\) alone, and the lower truncation increases the sum when neither row reaches the upper one. The verifier certifies the tilted target with its exact affine slope in \(p\), using an outward upper credit bound on each current shared row box. The adaptive option evaluates the off-magnitude difference directly on that box's current efficiency intersection. The existing two- and three-bad-row comparisons still apply.
+
+## Reference and equal-off reductions
+
+The reference bias solves the checked stationary equation \(F(\beta,q)=0\). For an activation subinterval \(J\), the original derivative enclosure \(I\) of \(-F_q/F_\beta\) gives the smaller bias bracket \(\beta(q_c)+I(J-q_c)\) by the mean value theorem. Taking the hull of the target and tangent derivatives evaluated on these subintervals tightens the reference derivative while keeping a single exterior cover for the original slab.
+
+For an all-negative row with off magnitudes \(u,v>0\), let \(a=u^2+v^2\), \(s=u+v\), \(\mu=q/2\), and \(\alpha=B-\mu s\). On \(B\ge\max(u,v)\) and \(B+1\ge s\), integrating the own input gives
+\[
+C=C_{\rm aff}+q^3 T_5/120,\qquad
+H=H_{\rm aff}-q^3 T_5/60-(1-q)q^2 T_4/12,
+\quad T_k=\frac{((1-\mu)s-\alpha)_+^k}{uv}.
+\]
+Here the affine terms depend on \(a,\alpha,q\). At fixed \(a,\alpha\), the sign of the derivative of \(T_k\) where its numerator is positive is the sign of
+\[
+(1-\mu)((k-2)s^2-ka)+2s\alpha.
+\]
+The verifier requires \(\alpha\ge0\), nonnegative signs for \(k=4,5\), and the upper chamber inequality \((1-\mu)\sqrt{2a}-\alpha\le1\) at the equal-off endpoint. Along the path to that endpoint, \(s\) and \(B\) increase, \(\max(u,v)\) decreases, and both derivative expressions stay nonnegative. The gain therefore increases towards the equal-off row, with strict increase away from it when the endpoint has positive clipping correction. The verifier uses a two-dimensional cover of the equal-off profile to omit eligible boxes in the ordinary row comparison. The conditional donor covers keep their own magnitude-difference requirements.
+
+## Exact replay
+
+Run `python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py` from the repository root with the listed arguments. Decimals are exact rationals.
+
+## Common flags for the continuous strips
+
+```text
+--row-efficiency --upper-hinge --tilted-local --activation-polynomial --nonnegative-offset --merge-efficiency-donors --asymmetric-donor-bins 3 --reference-subdivisions 32 --jobs 2
+```
+
+A fixed donor row `m e w` becomes `--efficiency-deficit-tier m e --efficiency-split-donor w`. A tilted donor row `m e w0 w1 w2` becomes `--efficiency-deficit-tier m e --asymmetric-donor-widths w0 w1 w2`.
+
+## [0.91,0.915]
+
+The production replay accepted ten slabs.
+
+```text
+.91 .915 --width 1/2000 --local-bias-slope 37/20 --tilted-local-box .012 .006 --tied-ratio-cap 18
+```
+
+The first eight fixed donor rows are common to the first three strips.
+
+```text
+.55 .000016 .030
+.495 .000043 .038
+.45 .000074 .040
+.415 .000104 .034
+.3875 .000138 .038
+.36 .000165 .036
+.34 .000197 .038
+.3175 .000226 .038
+```
+
+Finish the lower strip with these rows.
+
+```text
+.2975 .000260 .042
+.2775 .000304 .038
+.25 .000355 .036
+.2175 .000430 .038
+.1725 .000538 .036
+.105 .000715 .032
+```
+
+## [0.915,0.919]
+
+The production replay accepted eleven slabs. The prefix option retains the original activation center and grid.
+
+```text
+.915 .92 --prefix-end .919 --width 1/2000 --local-bias-slope 37/20 --tilted-local-box .012 .006 --tied-ratio-cap 18
+```
+
+Append these rows after the eight common fixed donor rows.
+
+```text
+.2975 .000259 .042
+.2775 .000301 .038
+.25 .000351 .036
+.2175 .000421 .038
+.1725 .000523 .036
+.105 .000675 .032
+```
+
+## [0.919,0.92]
+
+The production replay accepted four slabs.
+
+```text
+.919 .92 --width 1/4000 --local-bias-slope 187/100 --tilted-local-box .0105 .005 --tied-ratio-cap 18 --adaptive-donor-contrast
+```
+
+Append these rows after the eight common fixed donor rows.
+
+```text
+.2975 .000256 .042
+.2775 .000297 .038
+.25 .000345 .036
+.2175 .000411 .038
+.1725 .000511 .036
+.105 .000663 .032
+```
+
+## [0.92,0.925]
+
+The production replay accepted ten slabs with the following tilted rows.
+
+```text
+.92 .925 --width 1/2000 --local-bias-slope 15/8 --tilted-local-box .010 .005 --tied-ratio-cap 19
+```
+
+```text
+.5425 .000027 .060 .042 .020
+.475 .000079 .070 .052 .024
+.4125 .000150 .080 .058 .028
+.35 .000245 .096 .058 .028
+.285 .000377 .100 .066 .032
+.195 .000620 .100 .066 .034
+.05 .000820 .100 .074 .038
+```
+
+## [0.925,0.93]
+
+The production replay accepted ten slabs.
+
+```text
+.925 .93 --width 1/2000 --local-bias-slope 189/100 --tilted-local-box .0095 .0045 --tied-ratio-cap 20
+```
+
+```text
+.5525 .000020 .058 .032 .020
+.495 .000056 .070 .058 .024
+.44 .000108 .084 .060 .026
+.3875 .000173 .094 .058 .028
+.335 .000256 .098 .060 .030
+.275 .000376 .100 .064 .030
+.1875 .000608 .100 .070 .034
+.05 .000780 .100 .074 .038
+```
+
+## [0.93,0.935]
+
+The production replay accepted ten slabs.
+
+```text
+.93 .935 --width 1/2000 --local-bias-slope 19/10 --tilted-local-box .0085 .004 --tied-ratio-cap 21
+```
+
+```text
+.5625 .000013 .036 .034 .020
+.515 .000039 .074 .052 .024
+.465 .000077 .074 .056 .026
+.4175 .000125 .080 .054 .028
+.3725 .000183 .096 .056 .030
+.325 .000258 .092 .062 .030
+.27 .000365 .100 .066 .032
+.19 .000566 .100 .066 .034
+.05 .000755 .100 .074 .038
+```
+
+## Independent production anchors
+
+The following fixed activation intervals each accepted one exact slab. For both anchors use `--row-efficiency --upper-hinge --tilted-local --activation-polynomial --nonnegative-offset --merge-efficiency-donors --asymmetric-donor-bins 3`. Pass the rows as tilted donor rows.
+
+### [0.93999,0.94]
+
+The local Hessian check used 503 boxes.
+
+```text
+.93999 .94 --local-bias-slope 37/20 --tilted-local-box .008 .004 --tied-ratio-cap 22
+```
+
+```text
+.57 .000009 .052 .024 .020
+.535 .000024 .048 .048 .024
+.495 .000049 .070 .048 .026
+.4525 .000082 .078 .048 .028
+.4125 .000123 .098 .056 .028
+.375 .000168 .096 .058 .030
+.335 .000226 .100 .064 .030
+.2875 .000309 .100 .066 .032
+.2175 .000462 .100 .068 .032
+.0925 .000845 .100 .072 .036
+```
+
+### [0.94999,0.95]
+
+The local Hessian check used 115 boxes.
+
+```text
+.94999 .95 --local-bias-slope 37/20 --tilted-local-box .0045 .002 --tied-ratio-cap 24 --adaptive-donor-contrast
+```
+
+```text
+.5875 .000007 .062 .052 .020
+.545 .000021 .100 .052 .024
+.5025 .000042 .096 .048 .028
+.465 .000067 .100 .060 .030
+.43 .000095 .094 .060 .030
+.3975 .000127 .094 .060 .030
+.365 .000165 .100 .064 .032
+.33 .000210 .100 .062 .032
+.2875 .000277 .100 .062 .032
+.2275 .000390 .100 .068 .032
+.1225 .000658 .100 .072 .034
+```
+
+## Preserved verifier modes
+
+The production q=.90 old split-donor replay accepted [0.89999,0.90] in one slab and 203 cleared local Hessian boxes. The production weighted bridge regression accepted the first original slab [0.62501,0.626008], retaining the reference center and grid of the original bridge.
+
+```text
+.62501 .63499 --prefix-end .626008 --row-efficiency --nonnegative-offset --weighted-anisotropy --anisotropy-compensation 32997/4000000 --anisotropy-slope=-3/40 --anisotropy-penalty 29/50 --integrated-weighted-local --activation-polynomial --tied-ratio-cap 7 --width 1/1000
+```
