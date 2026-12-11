@@ -10,7 +10,7 @@ The [finite stationary-value selector](PLANAR-STATIONARY-FRONTIER.md) gives an e
 | --- | --- |
 | All sparsities at the first cap | [Exact equilateral minimum at \(c=1/2\)](RECIPROCAL-Q-SLABS.md). Below it at most two columns are stored and the loss is \((m-2)v\). |
 | Sufficiently high sparsity, all caps | [Three-feature frontier](UNIFORM-THREE-FEATURE-FRONTIER.md) and [five-feature frontier](HIGH-SPARSITY-FIVE-FEATURE-FRONTIER.md). The five-feature proof joins the saturated four-line branch to the interior branch and then reaches the pentagon cap and its plateau. |
-| \(0.616\le q\le0.96\), all three-feature caps | [Global equilateral plateau](ROW-EFFICIENCY-FRONTIER.md) above the first packing cap, with \(c^*=1/2\). The [moving anisotropy comparison](THREE-FEATURE-ANISOTROPY-COMPENSATION.md) covers the lower end. |
+| \(0.615\le q\le0.96\), all three-feature caps | [Global equilateral plateau](ROW-EFFICIENCY-FRONTIER.md) above the first packing cap, with \(c^*=1/2\). The [moving anisotropy comparison](THREE-FEATURE-ANISOTROPY-COMPENSATION.md) covers the lower end. |
 | \(0.72\le q\le0.785\) at the four-line cap | [Exact five-feature plateau](SECOND-CAP-ROW-REDUCTION.md) across \(1/\sqrt2\). |
 | \(0\le S\le10^{-8}\) at the five-line cap | [Left continuity and four-feature reduction](DENSE-PENTAGON-FOURIER-LOCALIZATION.md), with \(P_5=P_4+v\) for \(\cos(\pi/5)\le c\le\cos(\pi/5)+10^{-11}\). |
 | \(0\le S\le10^{-25}\), \(m\ge5\) | [Explicit critical-cap lower bound](DENSE-FIVE-CRITICAL-CAP.md), giving \(c^*>\cos(\pi/5)+10^{-11}\). |
@@ -27,7 +27,7 @@ For sufficiently high sparsity, the [orthogonal block theorem](HIGH-SPARSITY-CRI
 
 For every one-excess architecture \(m=n+1\ge3\), the [explicit block comparison](EXPLICIT-ONE-EXCESS-CRITICAL-CAP.md#extension-to-the-larger-activation-interval) gives the exact balanced-pair loss and \(c^*=1\) for \(q\le1/(2000m^2)\).
 
-For \(m=n+1\ge3\) and \(q\in[0.616,0.69999]\), the [uniform collinearity separation](DENSE-CRITICAL-CAP.md#uniform-explicit-subunit-cap-on-the-middle-plateau) gives \(c^*<1-1/25000\).
+For \(m=n+1\ge3\) and \(q\in[0.615,0.69999]\), the [uniform collinearity separation](DENSE-CRITICAL-CAP.md#uniform-explicit-subunit-cap-on-the-middle-plateau) gives \(c^*<1-1/25000\).
 
 ## Verification entry points
 

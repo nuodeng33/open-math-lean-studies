@@ -267,7 +267,7 @@ For the affine comparison write \(J=A-2K/3-\mu^2\), \(\sigma=K-v\), and \(G_0=J+
 G_0+2\kappa B w-\big[\kappa B+\sigma+(8\tau/27)B\big]w^2\ge G_0.
 \]
 
-### Certified continuation down to activation 0.616
+### Certified continuation down to activation 0.615
 
 On \([.616,.619]\), use \(\kappa=73/125\), \(B(q)=.00898-.12(q-.616)\), and \(\tau=5/2\). On \([.619,.62499]\), use \(\kappa=57/100\), \(B(q)=.00862-.06(q-.619)\), and \(\tau=0\). Both weighted checks use the partitioned projector estimate. The local certificates use the same integrated expansion around the moving bias as above and may discard the nonnegative bonus. The exterior check retains an outward lower bound of the bonus on each row box. Its affine comparison uses the explicit margin above.
 
@@ -277,3 +277,20 @@ Each production replay accepts seven exact activation slabs. The closed endpoint
 python -B NeuralNetworkResearch/MAIS-O4/verify_middle_activation_bridges.py sparse-bonus --jobs 2
 python -B NeuralNetworkResearch/MAIS-O4/verify_middle_activation_bridges.py sparse-weighted --jobs 2
 ~~~
+
+On \([.615,.616]\), keep the same weighted projector charges with \(\kappa=47/80\) and \(B(q)=.009045-.065(q-.615)\). Replace the eighth-power bonus by \(B(q)\tau[1-400(1-p)]_+^2/81\), where \(\tau=3\). It is zero near the equilateral row and increases the target at \(p=1\). Since it is nondecreasing, it incurs no new perturbation error when \(p_i\le s_i\).
+
+For the sorted projector coordinates \(x\le y\le z\) above, the desired projector inequality is equivalent, after multiplication by \(4h^4\), to
+\[
+4\gamma h^3M-9W-\frac{4\tau}{81}h^2
+\big[(h-400x^2)_+^2+(h-400y^2)_+^2\big]\ge0.
+\]
+The largest coordinate has no bonus. All bonuses vanish when \(x/(z-x)\ge2/25\), since \(h\le x^2+2z^2\le400x^2\) there. The case \(x=y=z\) also has zero bonus. Thus the existing near and far constants apply on these regions. On the remaining far region normalize \(z-x=1\) and substitute \(x=2u/25,\ y=x+v,\ z=x+1\). The exact checker covers \(u,v\in[0,1]\) with 38 Bernstein rectangles, using each known nonpositive hinge to omit its square. [Projector checker](verify_cutoff_weighted_projector.py)
+
+For the affine comparison on \(0\le w\le3/80\), use \([1-400(1-p)]_+^2\ge1-800(1-p)\). The margin is at least \(G_0+2\kappa Bw-(\kappa B+\sigma+800\tau B/81)w^2\), which the replay bounds below by \(G_0>0\). On \(3/80\le w\le1/2\) with \(u+v<1\), use \(p\ge4/5\) and \(p^2(1-u-v)^2\le(1-3/80)^2\). The other affine ranges use the existing \(1/4\) mean-square bound. The local check may omit the nonnegative bonus, and the exterior check uses a guaranteed lower bound on each parameter box.
+
+~~~text
+python -B NeuralNetworkResearch/MAIS-O4/verify_middle_activation_bridges.py sparse-cutoff --jobs 2
+~~~
+
+The production replay covers the three closed activation slabs with endpoints \(123/200,\ 2461/4000,\ 1231/2000,\ 77/125\). A replay of the previous positive-bonus mode also covers \([.616,.6161]\).

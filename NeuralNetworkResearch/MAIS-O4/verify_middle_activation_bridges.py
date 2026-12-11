@@ -11,6 +11,9 @@ import sympy as sp
 from sympy.polys.domains import QQ
 from sympy.polys.rings import ring
 
+from verify_cutoff_weighted_projector import (
+    CUTOFF_BONUS, CUTOFF_SCALE, verify_cutoff_weighted_projector,
+)
 from verify_equilateral_tangent_slab import (
     SHAPE, Uncertified, center_beta, center_models, row_moments, verify_slab,
 )
@@ -43,6 +46,7 @@ class Bridge(NamedTuple):
     stationary_chamber: tuple = (Q(33,100),Q(2,5))
     partitioned_projector: bool = False
     perfect_bonus: Q = Q(0)
+    perfect_bonus_cutoff: Q | None = None
 
     def weight(self, activation):
         return self.compensation+self.slope*(activation-self.activation[0])
@@ -52,6 +56,13 @@ class Bridge(NamedTuple):
 
 
 BRIDGES = {
+    "sparse-cutoff": Bridge(
+        (Q(".615"),Q(".616")), True, Q(1809,200000), Q(-13,200), Q(47,80), Q(1),
+        (Q(310471143463,1000000000000), Q(1289282339,1000000000000),
+         Q(-147959,500000000000)),
+        stationary_chamber=(Q(29,100),Q(7,20)), partitioned_projector=True,
+        perfect_bonus=CUTOFF_BONUS, perfect_bonus_cutoff=CUTOFF_SCALE,
+    ),
     "sparse-bonus": Bridge(
         (Q(".616"),Q(".619")), True, Q(449,50000), Q(-3,25), Q(73,125), Q(1),
         (Q(77940032471,250000000000), Q(1546426813,400000000000),
@@ -91,11 +102,13 @@ class ExteriorProof(NamedTuple):
     weighted_deficit_multiplier: Q | None = None
 
     def fixture(self, qlo, qhi):
-        return {**self.reference.fixture(qlo,qhi),
-                "weightedAnisotropy": self.bridge.weighted,
-                "biasTilt": float(self.bridge.tilt),
-                "perfectBonus": float(self.bridge.perfect_bonus)}
-
+        fixture = {**self.reference.fixture(qlo,qhi),
+                   "weightedAnisotropy": self.bridge.weighted,
+                   "biasTilt": float(self.bridge.tilt),
+                   "perfectBonus": float(self.bridge.perfect_bonus)}
+        if self.bridge.perfect_bonus_cutoff is not None:
+            fixture["perfectBonusCutoff"] = float(self.bridge.perfect_bonus_cutoff)
+        return fixture
 
 def verify_reference(bridge, H, C):
     U,V,B,q = SHAPE
@@ -136,15 +149,22 @@ def verify_reference(bridge, H, C):
     weight = bridge.weight(activation)
     variance = activation/3-activation**2/4
     bonus = QQ.convert(bridge.perfect_bonus)
+    cutoff = bridge.perfect_bonus_cutoff
     weighted_multiplier = None
     if bridge.partitioned_projector:
-        assert bridge.weighted and 0<=bridge.perfect_bonus<=MAX_PERFECT_BONUS
-        verify_partitioned_weighted_projector()
+        assert bridge.weighted
+        if cutoff is None:
+            assert 0<=bridge.perfect_bonus<=MAX_PERFECT_BONUS
+            verify_partitioned_weighted_projector()
+        else:
+            assert cutoff==CUTOFF_SCALE and bridge.perfect_bonus==CUTOFF_BONUS
+            rectangles = verify_cutoff_weighted_projector()
+            print("cutoff projector certified in",rectangles,"rectangles",flush=True)
         weighted_multiplier = partitioned_weighted_multiplier(bridge.penalty)
         charge = QQ.convert(weighted_multiplier)*weight
         print("partitioned weighted projector certified",flush=True)
     else:
-        assert bonus==0
+        assert bonus==0 and cutoff is None
         projector = QQ(1,3) if bridge.weighted else QQ(1,2)
         perturbation = QQ(101,18) if bridge.weighted else QQ(7,2)
         charge = perturbation*kappa*weight/(kappa-projector)
@@ -156,7 +176,18 @@ def verify_reference(bridge, H, C):
         k_num-variance*den,
         k_num-charge*den,
     )
-    if bonus:
+    if cutoff is not None:
+        # The small-radius lower bound uses the cutoff bonus. On
+        # [3/80, 1/2] use p>=4/5 and the decreased mean penalty.
+        w0 = QQ(3,80)
+        sigma = k_num-variance*den
+        intercept = a_num-2*k_num/3-activation**2*den/4
+        loss = 2*QQ.convert(cutoff)*bonus*weight*den/81
+        margins+=(
+            2*kappa*weight*den-w0*(kappa*weight*den+sigma+loss),
+            intercept+QQ(4,5)*sigma-kappa*weight*den*(1-w0)**2,
+        )
+    elif bonus:
         # For w=sqrt(u^2+v^2)<=1/2, the affine margin is bounded below
         # by its origin margin plus 2*kappa*B*w minus a quadratic term.
         # This inequality pays for the quadratic term on that interval.
