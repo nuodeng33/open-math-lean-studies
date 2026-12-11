@@ -1,6 +1,6 @@
 # Dense five-feature support onset and a competing acute-pair four-column family
 
-Write \(h=\cos(\pi/5)\), \(r_4=1/\sqrt2\), and \(v=1/12\). Every dense unrestricted five-feature optimum stores all five features. The same conclusion holds for sufficiently small positive sparsity. At \(S=0\), the first strict improvement over the optimally padded four-column solution begins at an algebraic cap in \([h+10^{-11},999/1000)\). Its first-onset alternatives are a finite-length coexistence or a neutral insertion direction at a four-column optimum.
+Write \(h=\cos(\pi/5)\), \(r_4=1/\sqrt2\), and \(v=1/12\). For \(0\le S\le10^{-11}\), every unrestricted five-feature optimum stores all five features, and the first strict improvement over the optimally padded four-column solution begins in \([h+10^{-11},999/1000)\). The onset cap is algebraic for algebraic \(S\). At \(S=0\), its alternatives are a finite-length coexistence or a neutral insertion direction at a four-column optimum.
 
 ## 1. The unrestricted five-feature problem stores all five columns
 
@@ -122,18 +122,18 @@ When removing \(z_j\) from a strict-gap solution, shift each old bias to preserv
 
 In particular, if all four-column optimizers at \(c_{\rm on}\) have either empty insertion arcs or strictly positive insertion quadratic cost, then the smallest squared column length of the five-column optima is uniformly bounded away from zero just to the right of the transition. The alternatives are finite-length coexistence or a zero minimum of \(u^\top(B-2I)u\) on an insertion arc.
 
-## 4. A strict five-column gain at cap \(999/1000\)
+## 4. A uniform five-column gain at caps \(999/1000\) and \(1\)
 
-Fix \(c=999/1000\) and \(\alpha=\arccos c\). If a dense four-column optimum at this cap remains optimal after padding, every legal insertion direction \(u\) satisfies \(u^\top F u\ge1\). The Jensen padding argument gives an upper bound \(v[2(u^\top Fu-1)t^2+t^4]\) for the loss change when adding \(tu\). The four arcs of illegal directions on the projective circle have total length at most \(8\alpha<\pi\). The minimum eigenline of \(F\) is within distance \(4\alpha\) of a legal line, since each component of the illegal union has length at most \(8\alpha\).
+Fix a dense four-column optimum at \(c=999/1000\) or \(c=1\). Write \(\alpha=\arccos(999/1000)\). At the first cap, the four arcs of illegal directions on the projective circle have total length at most \(8\alpha<\pi\). The minimum eigenline of \(F\) is within distance \(4\alpha\) of a legal line, since each component of the illegal union has length at most \(8\alpha\). At the second cap every direction is legal.
 
-With \(s=\sin^2(4\alpha)\), this gives
+Suppose \(\lambda_{\min}\le0.99\). The common-scale bound gives \(\tau=\operatorname{tr}F/2<1.139\), and \(s=\sin^2(4\alpha)<4/125\). A legal insertion direction \(u\) therefore has
 \[
-1\le\lambda_{\min}+2(\tau-\lambda_{\min})s,\qquad
-\lambda_{\min}\ge1-\frac{2(\tau-1)s}{1-2s}>0.99.
+u^\top F u\le\lambda_{\min}+2(\tau-\lambda_{\min})s
+< 0.99+2(1.139-0.99)(4/125)<1-1/2500.
 \]
-The last bound uses \(\tau=\operatorname{tr}F/2<1.139\) from the common-scale argument and the identity \(\cos(4\alpha)=2(2c^2-1)^2-1\), which gives \(s<4/125\).
+Choose the new column \(tu\) with \(t=1/50\), keeping the centered biases of the old rows and setting the new row's score mean to \(1/2\). The new row is affine everywhere on the input cube. Indeed its absolute Gram row sum is at most \(t^2+2t\sqrt{\lambda_{\max}}<1\) by \(\lambda_{\max}\le2\tau\). The Jensen padding bound gives a loss decrease of at least \(v/2500^2=1/75000000\).
 
-The upper eigenvalue still satisfies \(\lambda_{\max}<1.17\). Retain the anisotropy term in the common-scale argument, writing \(\rho=(\tau-\lambda_{\min})/\tau<0.131\). With \(x=\lambda_{\max}\) and \(y=\lambda_{\min}\), the bound is
+In the other case \(\lambda_{\min}>0.99\), the upper eigenvalue satisfies \(\lambda_{\max}<1.17\). Retain the anisotropy term in the common-scale argument, writing \(\rho=(\tau-\lambda_{\min})/\tau<0.131\). With \(x=\lambda_{\max}\) and \(y=\lambda_{\min}\), the bound is
 \[
 \frac{x^2+y^2}{x+y}-1
 =\tau(1+\rho^2)-1
@@ -160,7 +160,16 @@ a\cos(2\theta)=\frac b3[1+2\cos(2\alpha)].
 \]
 This balances the diagonal entries of the frame, so it is \(\tau I\). The adjacent weak lines attain \(c\), and the remaining pair correlations are at most \(c\). The weak rows are affine because their absolute row sums are at most \(\sqrt{5(2b/3)\tau}<1\). Give them score mean \(1/2\) and the strong rows score mean \(1/2-21/10000\). The strong row clips shallowly. The same centered cubic moment formula as in Section 1 yields a trial gain over \(1/4\) greater than \(3397/10^7\).
 
-The sorted efficiency composition check from Section 1 uses the expanded response interval and the nonpositive gain bound for \(p\le0.22\). For every composition whose ordinary cap sum reaches the trial threshold, the weakest partner lies in this nonpositive-gain range. The replay checks the conditional gain caps for the other three rows over their full continuous boxes. All four-row gains sum to less than \(3397/10^7\), so the padded four-column optimum would have greater loss than the five-column trial. This proves \(A(999/1000)>0\). The same strict gain persists for sufficiently small positive \(S\) by continuity at this fixed cap, replacing \(v\) by \(v(S)\).
+The sorted efficiency composition check uses the expanded response interval and the nonpositive gain bound for \(p\le0.22\). For every composition whose ordinary cap sum reaches the trial threshold, the weakest partner lies in this nonpositive-gain range. The replay checks the conditional gain caps for the other three rows over their full continuous boxes. All four-row gains sum to less than \(3397/10^7\). The trial gain exceeds this threshold by more than \(1/75000000\), which gives the same uniform loss decrease as in the small-eigenvalue case at both caps.
+
+Both dense witnesses have total pointwise loss below \(40\) on the unit cube. For the insertion witness, the old four-column frame has trace below \(2.278\), so the old absolute Gram row sums are at most \(2(2.278)\). The centered old biases have magnitude at most \(1/2+0.0027(1+2.278)<0.509\), and adding the new column shifts any row score by at most \(t\sqrt{2.278}/2<0.016\). Each old row therefore costs less than \(8\), and the affine fifth row costs at most one. For the fixed tight trial, the common frame eigenvalue \(507/500\) and the displayed centered biases give a smaller pointwise bound.
+
+Fix the appropriate dense witness for each cap. The all-active component bounds the four-column optimum below by \(q^4P_{4,2,0}(c)\), while the witness loss increases by at most \(5(40)S\). For \(S\le10^{-11}\), the dropped variance \(v(S)\) is at least \(v\), and \(4P_{4,2,0}(c)\le2/3\) by the square trial. It follows that
+\[
+P_{4,2,S}(c)+v(S)-P_{5,2,S}(c)
+\ge\frac1{75000000}-(200+2/3)S>10^{-8}.
+\]
+This forces five nonzero columns in every optimizer at both caps. The [right-hand pentagon reduction](DENSE-PENTAGON-FOURIER-LOCALIZATION.md) gives equality with the padded four-column optimum through \(h+10^{-11}\), so the first positive component is in the stated onset interval. In particular every \(m\ge5\) has \(c^*(m,2,S)>h+10^{-11}\) on \(0\le S\le10^{-11}\). Packing limits the support to five at \(h+10^{-11}\), and the improving five-column witness pads to the larger width. [Lean all-active bounds](../Formal/MAISSparseUniform.lean)
 
 ~~~text
 node NeuralNetworkResearch/MAIS-O4/verify_dense_five_support_onset.cjs --finite-cap

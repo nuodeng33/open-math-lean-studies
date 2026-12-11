@@ -48,6 +48,8 @@ function verifyFiniteCapTrial() {
     const cos4Alpha = sub(scale(square(cos2Alpha), 2), one);
     const sin4AlphaSquare = sub(one, square(cos4Alpha));
     assert(cos2Alpha[0] > 0 && cos4Alpha[0] > 0);
+    const angularBound = ratio(4, 125);
+    assert(sin4AlphaSquare[1] < angularBound[0]);
     const minimumEigenvalueDeficit = div(
         scale(sin4AlphaSquare, 278, 1000), sub(one, scale(sin4AlphaSquare, 2)),
     );
@@ -55,6 +57,12 @@ function verifyFiniteCapTrial() {
 
     // Keep the anisotropy term of the scale-stationarity inequality.
     const tauMax = ratio(1139, 1000), rhoMax = ratio(131, 1000);
+    const insertionDeficit = ratio(1, 2500);
+    const worstLegalResponse = add(minimumT, scale(mul(sub(tauMax, minimumT), angularBound), 2));
+    assert(worstLegalResponse[1] < sub(one, insertionDeficit)[0]);
+    const paddingGap = scale(square(insertionDeficit), 1, 12);
+    const transferPenalty = mul(add(ratio(2, 3), point(200)), ratio(1, 10 ** 11));
+    assert(sub(paddingGap, transferPenalty)[0] > ratio(1, 10 ** 8)[1]);
     assert(div(sub(tauMax, minimumT), tauMax)[1] < rhoMax[0]);
     const normF = ratio(2853, 1000), normLengths = ratio(1505, 1000);
     assert(square(normF)[0] > scale(add(one, square(rhoMax)), 8)[1]);
@@ -96,7 +104,7 @@ function verifyFiniteCapTrial() {
     const saving = div(mul(add(a, one), centeredMoment(center, off, 3)), scale(square(a), 3));
     const affinePenalty = add(scale(square(sub(tau, one)), 1, 6), scale(square(e), 2));
     const gain = sub(scale(saving, 2), affinePenalty);
-    assert(gain[0] > ratio(trialGainThreshold, units)[1]);
+    assert(sub(gain, ratio(trialGainThreshold, units))[0] > paddingGap[1]);
     return gain;
 }
 
