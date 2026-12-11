@@ -1,0 +1,261 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.06in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\Relu}{ReLU}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\hypersetup{pdftitle={Finite decisions in the coin-line ReLU model},pdfauthor={Minrui Xu}}
+\title{\bfseries Finite decisions in the coin-line ReLU model}
+\author{Minrui Xu\\{\small\href{https://orcid.org/0009-0004-9123-7093}{ORCID 0009-0004-9123-7093}}}
+\date{Research draft for author review, 11 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For the finite-width coin-line model of MAIS-O8 at zero training
+diversity, the trajectory almost surely either recruits a positive live
+neuron or becomes train-dead at a finite time. Recruitment drives the
+proxy logit to positive infinity. The dichotomy gives certified
+computation of the limiting selection probability to arbitrary accuracy
+for effectively specified parameters. An explicit step-size range
+reduces the verdict to the initial state and one update. For positive
+diversity a Gram inequality gives an explicit finite-freezing basin and
+a probability error bound on that basin. The unrestricted
+positive-diversity selection limit remains open.
+\end{abstract}
+
+\section{Training and the probe}
+
+Take the absolute encoding \(x_i=(1,p_i,c_i)\) with
+\(0\le p_i\le L\), \(1\le c_i\le L\), \(p_i\ne c_i\), and
+\(y_i=\operatorname{sign}(c_i-p_i)\), where \(L\ge4\).
+The conditioned cloning law in MAIS-A8 \cite{agenda,problem} has
+weights
+\(\omega_i=(1-\varepsilon)\mathbf1_{\{c_i=L\}}/L+\varepsilon/L^2\).
+At \(\varepsilon=0\) use only the positive-weight examples.
+Let \(x_*=(1,\lceil L/2\rceil,0)\) and
+\(f(x)=\sum_{j=1}^m a_j(u_j\cdot x)_+\) at finite width \(m\ge1\).
+All \(4m\) coordinates start independently as \(N(0,\sigma^2)\).
+For logistic cloning, put
+\(\beta_i=\omega_i/(1+\exp(y_i f(x_i)))\). The simultaneous update for
+one neuron is
+\[
+ a'=a+\eta\sum_i\beta_i y_i (u\cdot x_i)_+,\qquad
+ u'=u+\eta a\sum_{i:u\cdot x_i>0}\beta_i y_i x_i .
+\]
+Here \(\eta>0\) is fixed and the derivative at a zero gate is zero.
+The selection event is \(f_k(x_*)>0\), including the strict inequality
+when every probe gate is off. The coin-line model isolates a
+mechanism of the earlier goal-misgeneralization example \cite{langosco}.
+
+\section{Finite-time laws}
+
+At any fixed training mask, extend the update analytically to the
+whole parameter space by replacing each gate by its designated
+linear function or zero. The action logits are now polynomial.
+Along \(a_j=t,\ u_j=t(0,-1,1)\) the extended signed margin of each
+example with a selected gate grows at least as \(t^2\). An example
+with no selected gate has an identically zero logit in this extension.
+The Hessian of the extended logistic loss tends to zero along this
+ray since the logistic derivatives decay exponentially. Thus the
+Jacobian determinant of the chamber update is an analytic function
+that is nonzero somewhere.
+
+The zero set of the determinant is null. Off it the local inverse
+function theorem preserves absolute continuity of an input law under
+the update. Gate hyperplanes and the finite collection of singular
+sets are null, so induction gives absolute continuity at every finite
+time. With probability one, all examined finite-time coefficients and
+gates are nonzero. The probe logit is nonzero whenever its gate mask
+is nonempty, because on that chamber it is a nonzero polynomial.
+There can be an atom at zero from an empty probe mask.
+
+\section{Zero diversity}
+
+When \(\varepsilon=0\), all training labels are \(+1\).
+Every train--train and train--probe inner product is positive.
+Each readout is nondecreasing. A negative-readout neuron has
+nonincreasing gates until its readout changes sign, and a
+nonnegative-readout neuron has nondecreasing gates. This makes each
+neuron's signed contribution nondecreasing, including a step crossing
+zero readout. We use the monotonicity and recruitment mechanism
+identified in the AI-assisted MAIS-O82 and O83 contributions by
+David Holmes and collaborators \cite{o82,o83}.
+
+\begin{theorem}
+At zero diversity, for every \(L,m,\eta,\sigma\) in the stated ranges,
+almost every trajectory either has a positive live neuron at a
+finite time or has all training gates off at a finite time.
+The alternatives are disjoint. In the first case \(f_k(x_*)\to+\infty\);
+in the second case the parameters freeze.
+\end{theorem}
+
+\begin{proof}
+A positive live neuron remains positive and live. Suppose that the
+total sum of the finite set of residual weights over time were finite
+after the first recruitment. Then each recruited neuron's hidden
+vector and readout would be bounded: the sum of the joint norm
+increments is at most a constant times the residual weight times
+the joint norm, so a product of \(1+C\sum_i\beta_i\) bounds it.
+Never-recruited neurons contribute nonpositively at training inputs.
+All training logits would then have an upper bound, forcing a positive
+lower bound on each \(\beta_i\), contradiction. The residual sum
+therefore diverges. The recruited neuron's probe preactivation grows
+without bound because its readout stays bounded below by a positive
+constant and every train--probe inner product is at least one.
+Its probe contribution diverges and each other contribution is
+nondecreasing.
+
+Off the finite-time ties, a trajectory with no recruitment has only
+negative train-live readouts. Their nonempty masks can only shrink.
+If a nonempty mask persists, eventually all masks are fixed.
+Training logits are nonpositive, giving \(\beta_i\ge1/(2L)\).
+For a persistently live neuron, the increasing negative readout
+forces every remaining positive training preactivation to be
+summable and tend to zero. Any one such gate's decrements force
+the readout magnitude to be summable. The hidden vector converges
+by summability of its increments and the readout tends to zero.
+
+In the smooth extension for that fixed mask, the limit is a fixed point.
+The Hessian blocks arise from the mixed readout and hidden derivatives.
+For each live unit the update Jacobian has block
+\[
+ \begin{pmatrix} 1&\eta g^\top\\ \eta g&I_3\end{pmatrix},
+ \qquad g=(2L)^{-1}\sum_{i\ \mathrm{active}}x_i\ne0 .
+\]
+It has eigenvalue \(1+\eta\|g\|>1\) and is symmetric.
+For completeness, take the top absolute-eigenvalue subspace \(U\).
+On a sufficiently small convex ball, the derivative is close to the
+fixed-point derivative. Differences satisfying
+\(\|d_{U^\perp}\|\le\|d_U\|\) stay in that cone and their \(U\)-component
+expands strictly in norm. Hence the set of points trapped forever
+in the ball meets each affine fiber parallel to \(U\) at most once.
+Fubini gives measure zero. Use a countable ball cover of the limits
+and a countable union over the times at which a trajectory stays
+in a ball and follows its eventual mask. Absolute continuity at
+each such time excludes these limits almost surely.
+\end{proof}
+
+Success is certified at a positive probe or on recruitment. Failure
+is certified when all training gates are strictly negative and the probe
+logit is negative or all probe gates are strictly negative. The proof
+shows these strict tests terminate almost surely. Standardize the
+Gaussian, partition expanding boxes into successively finer dyadic
+cells, and propagate outward intervals for a finite prefix, leaving
+uncertain cells unclassified. At almost every initial state the finite
+strict certificate holds throughout a neighborhood. The certified
+success and failure masses therefore approach a total of one as the
+boxes, precision and horizon increase. This computes \(\bar q_0\) to
+arbitrary tolerance at effectively specified parameters. The available
+run provides selected exact certificates and a coarse finite-width
+example, with the full arbitrary-tolerance claim supplied by the
+classical convergence argument \cite{zero}.
+
+\begin{proposition}[One-update region]
+If \(\eta\ge 2L/\sqrt{1+L^2}\), let \(A_k\) be the event that
+some neuron is positive and live at time \(k\). Then
+\[
+ \bar q_0=\Prb\{A_0\text{ or }A_1\text{ or }f_1(x_*)>0\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Outside \(A_0\) all initial training logits are nonpositive.
+A negative neuron with magnitude \(A\) that retains a negative
+readout and a positive gate \(z_i\) must satisfy
+\(\eta\beta_i z_i<A\) and
+\(\eta\beta_i A\|x_i\|^2<z_i\).
+The same index was initially live because all its gates decrease.
+These strict inequalities imply
+\((\eta\beta_i)^2\|x_i\|^2<1\), contradicting the step
+threshold and \(\beta_i\ge1/(2L)\).
+The zero-readout boundary is null at the first update.
+Hence in the absence of both recruitment events all units freeze.
+\end{proof}
+
+\section{Positive diversity and a finite-freezing basin}
+
+Put \(B=2L+1\) and assume \(0<\eta B<1\).
+For an initially live neuron suppose its original activation set
+\(J\) has a common label \(y\), and its initial readout has sign \(-y\).
+Write \(z_i=u\cdot x_i\), \(A=-ya\) and
+\[
+ A_c^2=\max_{i,j\in J}\frac{z_i(0)z_j(0)}{x_i\cdot x_j},
+ \qquad r_i=z_i(0)/A_c,\qquad \Delta=A(0)-A_c.
+\]
+Assume \(\Delta>0\). Then \(r_i r_j\le x_i\cdot x_j\),
+\(0<r_i\le\|x_i\|<B\), and initially
+\(z_i(0)=r_i(A(0)-\Delta)\).
+For the current active subset \(K\subset J\), the update is
+\[
+ A'=A-\eta\sum_{j\in K}\beta_jz_j,\qquad
+ z'_i=z_i-\eta A\sum_{j\in K}\beta_j(x_i\cdot x_j).
+\]
+The bound \(z_i\le r_i(A-\Delta)\) propagates because
+\(r_i z_j\le A(x_i\cdot x_j)\). The residual weights sum to at
+most one, yielding \(A'\ge(1-\eta B)A>0\).
+Every training and probe gate is nonincreasing, so no gate outside
+\(J\) enters. At every live time \(A>\Delta\). If some gate survives
+forever, summing its decrements shows that the total active residual
+mass is finite. The hidden increments are absolutely summable, and
+the readout is nonincreasing and bounded away from zero. A uniform
+positive lower bound on active residuals forces finite death.
+
+Let \(\mathcal F\) be the event that each unit is initially train-dead
+or satisfies the preceding pure-label conditions with wrong readout.
+On \(\mathcal F\), each contribution to each signed training logit
+is nonpositive, so \(\beta_i\ge\omega_i/2\) throughout.
+Each still-live gate then loses at least
+\(\eta\Delta\,\omega_i\|x_i\|^2/2\) per step.
+All gates of a unit are off by step \(K\) when
+\(\Delta\ge 2\|u(0)\|/(\eta\omega_{\min}K)\).
+Conditional on the direction of \(u(0)\), the ratio
+\(|a(0)|/\|u(0)\|\) with its prescribed sign has density
+\(2/(\pi(1+r^2)^2)\) on \(r\ge0\), from spherical coordinates in
+\(\R^4\). The chance of a remaining live unit is bounded by the
+density maximum times the possible interval for that ratio.
+Thus for integer \(K\ge1\),
+\[
+ \Prb(\mathcal F\cap\{K_{\rm freeze}>K\})
+ \le\min\{1,\,4m/(\pi\eta\omega_{\min}K)\}.
+\]
+This controls the contribution to the probe-positive probability
+from \(\mathcal F\). Exact spherical-cell checks in the supplement
+give lower bounds for classified initialization mass in selected
+lengths, including \(0.194796\) for one width-two union at \(L=4\).
+The union includes several basins and that number measures their
+combined mass \cite{pure}. For generic diversity in four specified
+lengths the supplement also gives a conditional eventual-single-live
+classification. The positive-diversity probability over the full
+Gaussian law remains undetermined.
+
+\section*{Reproducibility}
+The Lean module \texttt{MAISO8PureMask} checks the pure-mask step
+inequality, readout lower bound, gate monotonicity, finite-drop
+criterion, and the large-step exclusion of a negative live survivor.
+The link from the original logistic updates to these formulas, the
+almost-sure dichotomy, Gaussian integration and full probability
+bounds use classical arguments. The rational replays check
+selected dynamical identities and rigorous bounds on selected cells.
+
+\section*{AI assistance}
+OpenAI models assisted with exploratory derivations, drafting, checking arguments, and writing the Lean code. The accompanying reproduction notes specify the formal coverage and the exact-arithmetic checks.
+
+\begin{thebibliography}{9}
+\bibitem{problem} Math for AI Safety, \href{https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/open-problems/MAIS-O8.md}{MAIS-O8}, A predictive theory of out-of-distribution generalization.
+\bibitem{agenda} Math for AI Safety, \href{https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/agendas/A8/MAIS-A8.tex}{MAIS-A8}, Problems 5.1 and 5.6.
+\bibitem{langosco} L. Langosco, J. Koch, L. Sharkey, J. Pfau, and D. Krueger, Goal misgeneralization in deep reinforcement learning, \emph{ICML}, 2022.
+\bibitem{o82} D. Holmes (26david26), AI-assisted contribution on zero-diversity monotonicity and the width limit, \href{https://github.com/Math-for-AI-Safety/MAIS/issues/26}{MAIS-O82, Issue \#26}, 2026.
+\bibitem{o83} D. Holmes (26david26), AI-assisted contribution on the zero-diversity finite-width comparison, \href{https://github.com/Math-for-AI-Safety/MAIS/issues/25}{MAIS-O83, Issue \#25}, 2026.
+\bibitem{zero} M. Xu, \href{https://github.com/nuodeng33/open-math-lean-studies/blob/a2bca20203a93a83f30b536eb70f1a681b87fa33/NeuralNetworkResearch/MAIS-O8/ZERO-DIVERSITY-FINITE-DECISION.md}{Zero-diversity finite decision and mixed-label obstructions}, 2026.
+\bibitem{pure} M. Xu, \href{https://github.com/nuodeng33/open-math-lean-studies/blob/a2bca20203a93a83f30b536eb70f1a681b87fa33/NeuralNetworkResearch/MAIS-O8/PURE-MASK-GRAM-AND-FINITE-FREEZING.md}{Pure-mask Gram and finite-freezing proofs}, 2026.
+\end{thebibliography}
+\end{document}
