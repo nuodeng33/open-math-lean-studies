@@ -1,0 +1,14 @@
+Local execution receipt, 2026-12-11
+Command: python verify_o8_positive_geometry.py
+Exit status: 0
+Git blob SHA: e612c656b36efdca1bdce4dd2be1e2633aae3133
+Remote blob identical to executed source, after matching a blank line and rerunning.
+
+L=4: exact classification frontier [(0,1)]; gamma=1/4; gamma/L^2=1/64; slopes=(0,1); vertices=5.
+L=8: exact classification frontier [(0,8)]; gamma=17/8; gamma/L^2=17/512; slopes=(0,5); vertices=42.
+L=16: exact classification frontier [(0,46),(1,44),(2,42)]; gamma=219/16; gamma/L^2=219/4096; slopes=(0,9); vertices=576.
+Exact sign implications: 121.
+Width-three witnesses, freeze and loss-increase constants: L=4..64 PASS.
+ALL EXACT CHECKS PASS.
+
+Scope: exact rational finite enumeration and checks; general theorem proofs are classical. No general trajectory-convergence inference, full CAD run, Lean verification or independent human review. The positive-diversity limit remains open.
