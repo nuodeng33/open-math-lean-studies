@@ -19,6 +19,7 @@ The current development project keeps imports at the level of proof modules. Lak
 
 | Lean theorem | Verified claim |
 | --- | --- |
+| [`MAIS.O4Continuation.exists_separated_cooptimum`](MAISO4Continuation.lean) | Strict improvements along an approaching sequence on a compact set have a limiting co-optimum outside the locally stable neighborhood. |
 | [`MAIS.O4FirstCap.simplex_clipping_gain`](MAISO4FirstCap.lean) | For the stated affine simplex predictions and the shared sparse-uniform product law, the exact clipping-box probability gives a strictly positive total clipping gain for every $n\ge2$ and $0\le S<1$. |
 | [`MAIS.O4FirstCap.affine_simplex_loss`](MAISO4FirstCap.lean) | The affine simplex predictions have loss exactly one coordinate variance under the finite product law. |
 | [`MAIS.O4FirstCap.clipped_simplex_loss_lt_variance`](MAISO4FirstCap.lean) | Rectification of the affine simplex predictions gives total loss strictly below one coordinate variance. |

@@ -75,3 +75,49 @@ Positive Bernstein coefficients verify it on 16 covering rectangles in \((q,b)\)
 ~~~text
 python -B NeuralNetworkResearch/MAIS-O4/verify_first_cap_pair_crossing.py
 ~~~
+
+## A separated first departure from the balanced pair
+
+For \(q\in[1/200,.53]\), the optimized balanced antipodal pair plus an exact orthogonal singleton is a strict local minimum of the unrestricted three-feature loss, modulo ambient orthogonal transformations. In particular it remains locally minimizing for \(q\in(q_{\rm pair},.53]\), where its loss exceeds the equilateral value.
+
+First keep the pair collinear. Let its normalized row moments \(C(r,b),H(r,b)\) use the score \(X-rY+b\) and write the columns as \(\sqrt{\sigma}u,-r\sqrt{\sigma}u\) for a unit vector \(u\). Optimize the common scale with the two normalized biases \(b_1,b_2\) fixed. The precise tied profile is
+\[
+2q/3-U^2/V,\qquad
+U=C(r,b_1)+r^2 C(1/r,b_2),\qquad
+V=H(r,b_1)+r^4 H(1/r,b_2).
+\]
+The excess at another scale is \(V(\sigma-U/V)^2\). The row moment chambers are open at the reference \(r=1,\ b_1=b_2=b_*(q)\), where \(0<b_*<1\). The profiled gradient at that point vanishes by interchange symmetry and bias stationarity.
+
+Set \(b_1=b_*+y+z,\ b_2=b_*+y-z\). At the reference, the Hessian entries joining \(y\) to \(r\) or \(z\) vanish by symmetry. With \(a=C/H\) and derivatives evaluated at \((1,b_*)\), the remaining entries are
+\[
+\begin{aligned}
+L_{zz}&=2a^2H_{bb}-4aC_{bb},&
+L_{yy}&=L_{zz}-4(C_b-aH_b)^2/H,\\
+L_{rr}&=4a(C_r-C_{rr})+a^2(2H_{rr}+4H-6H_r),&
+L_{rz}&=-4a(C_{rb}-C_b)+2a^2(H_{rb}-2H_b).
+\end{aligned}
+\]
+The certificate brackets the unique balanced root by exact opposite signs of the bias equation throughout each of 185 activation slabs. It then checks \(L_{yy}>0\), \(L_{rr}>0\) and \(L_{rr}L_{zz}-L_{rz}^2>0\), giving a strict quadratic bound in the pair lengths and biases.
+
+For independent angular perturbations, fix the singleton line and denote the two pair tilts toward the same singleton direction by \(\theta_1,\theta_2\), allowing either sign. The pair's negative Gram entry is \(-\sqrt{a_1a_2}\cos(\theta_1+\theta_2)\); its new singleton entries are \(-h_i=-\sqrt{a_i a_3}\sin\theta_i\). Center the added nuisance in each pair row by the shift \(h_iq/2\) in its bias. Relative to the collinear pair at the same lengths and the same biases before this shift, the change of the pair loss is
+\[
+a\left(\frac{vR_{zz}}2(\theta_1^2+\theta_2^2)
+        -R_k(\theta_1+\theta_2)^2\right)+o(\|\theta\|^2).
+\]
+Here \(a\) is the common squared length at the reference and \(R(a,k,z)\) is one pair row's risk with magnitude \(k\) of the negative off entry and raw bias \(z\). Its derivatives are evaluated at \(k=a,\ z=ab_*\). The expansion holds uniformly as the pair lengths, singleton length and biases approach the reference. The row stays in the same integration chambers under small changes of the partner offset and the magnitude \(k\).
+
+For the singleton, its own-active loss through second order is
+\[
+q\left[\frac{(a_3-1)^2}{12}
+\left(b_3+\frac{a_3-1}{2}-\frac q2(h_1+h_2)\right)^2
++v(h_1^2+h_2^2)\right].
+\]
+Clipping changes this contribution by at most a term cubic in the size of the perturbation, since the own-active input only clips in a correspondingly short interval near zero. Its own-inactive loss is nonnegative. Now \(h_i=\sqrt a\,\theta_i+o(|\theta_i|)\) and \((\theta_1+\theta_2)^2\le2(\theta_1^2+\theta_2^2)\). The checker verifies \(v(q+R_{zz}/2)-2\max(0,R_k)>1/10000\) using the exact derivatives of the [pair-row moment formula](ONE-EXCESS-ANGULAR-INSTABILITY.md#decreasing-the-loss-by-opening-the-antipodal-pair). The length, bias, and angular estimates give local quadratic growth after fixing the singleton line. All neighborhood and growth bounds can be chosen uniformly on a sufficiently small activation interval around each reference \(q\).
+
+Let \(q_{\rm exit}\) be the infimum of activations at which the unrestricted value is strictly below the optimized balanced-pair loss. The [sparse global comparison](EXPLICIT-THREE-FEATURE-CRITICAL-CAP.md#6-extension-through-activation-0005) proves that every optimizer is balanced through \(q=1/200\). By compactness, if strict improvements existed at activations decreasing to \(1/200\), their minimizers would converge along a subsequence to one of those balanced configurations. Uniform local quadratic growth precludes this. The equilateral comparison gives a strict improvement above \(q_{\rm pair}\), so
+\[
+1/200<q_{\rm exit}\le q_{\rm pair}.
+\]
+The two loss profiles are continuous and semialgebraic over the rationals, hence the first departure point \(q_{\rm exit}\) is algebraic and the two profiles agree there. [Compact attainment](ATTAINMENT-AND-PLANAR-JUMPS.md#1-a-common-compact-search-domain) · [Semialgebraic frontier](PLANAR-STATIONARY-FRONTIER.md#4-uniform-selector-for-real-sc)
+
+Take strict improvements at activations decreasing to \(q_{\rm exit}\) and pass to a convergent subsequence of minimizers. Its limit is a global minimizer at \(q_{\rm exit}\). Uniform local quadratic growth again rules out convergence to any balanced configuration, so a distinct optimizer coexists there. If \(q_{\rm exit}=q_{\rm pair}\), the equilateral configuration is a co-optimizer. If \(q_{\rm exit}<q_{\rm pair}\), the equilateral loss is strictly higher, so the other optimizer has a different shape from both trial families. The compactness implication from local growth and strict improvements to separated coexistence is verified in Lean. [Lean continuation lemma](../Formal/MAISO4Continuation.lean)

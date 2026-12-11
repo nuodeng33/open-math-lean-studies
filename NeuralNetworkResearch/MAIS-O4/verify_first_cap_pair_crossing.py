@@ -7,6 +7,7 @@ import sympy as sp
 from verify_equilateral_tangent_slab import SHAPE, row_moments
 from verify_four_line_cap import bernstein_lower_bound
 from verify_four_line_local_switch import Interval, interval_evaluator
+from verify_one_excess_angular_instability import moments as pair_row_moments
 
 
 def balanced_pair_moments(q, b):
@@ -82,6 +83,70 @@ def verify_higher_activations(q, b, shape, lower_triangle):
     return accepted
 
 
+def verify_pair_local_stability(q, b):
+    """Check tied pair shape, bias and angular stability on a closed range."""
+    r, ratio = sp.symbols("r ratio")
+    lo, hi = Q(1, 200), Q('.53')
+    H, C = pair_row_moments(sp.Integer(1), r, b, False, True, q)
+    H0, C0 = (sp.cancel(expr.subs(r, 1)) for expr in (H, C))
+    assert (H0, C0) == balanced_pair_moments(q, b)
+    stationary = sp.cancel((2*C0.diff(b)*H0-C0*H0.diff(b)).subs(b, q*q*ratio)/q**3)
+    probe = sp.lambdify((q, ratio), stationary, modules="math")
+    derivatives = ((0, 0), (1, 0), (0, 1), (2, 0), (1, 1), (0, 2))
+    expressions = [stationary]+[
+        moment.diff(r, nr).diff(b, nb).subs(r, 1).subs(b, q*q*ratio)
+        for moment in (H, C) for nr, nb in derivatives
+    ]
+    centers = [Q(i, 20) for i in range(12)]
+    centered = [[sp.Poly(expr.subs(q, q+center), q, ratio).as_expr()
+                 for expr in expressions] for center in centers]
+
+    pending = [(lo, hi, 0)]
+    accepted = 0
+    while pending:
+        left, right, depth = pending.pop()
+        midpoint = (left+right)/2
+        center_index = round(20*midpoint)
+        center, polys = centers[center_index], centered[center_index]
+        local = Interval(left-center, right-center)
+        activation = Interval(left, right)
+        lower, upper = .09, .56
+        for _ in range(28):
+            guess = (lower+upper)/2
+            if probe(float(midpoint), guess) > 0:
+                lower = guess
+            else:
+                upper = guess
+        guess = Q(round(10**8*(lower+upper)/2), 10**8)
+        radius = Q(1, 50000)+4*(right-left)
+        roots = Interval(guess-radius, guess+radius)
+        beta = activation**2*roots
+        sign_check = 0 < beta.lo and beta.hi < 1 and all(
+            (sign*interval_evaluator({q: local, ratio: Interval.point(guess+sign*radius)})(polys[0])).hi < 0
+            for sign in (-1, 1)
+        )
+        if sign_check and right-left < Q(1, 200):
+            evaluate = interval_evaluator({q: local, ratio: roots})
+            h, hr, hb, hrr, hrb, hbb, c, cr, cb, crr, crb, cbb = map(evaluate, polys[1:])
+            assert h.lo > 0 and c.lo > 0
+            a = c/h
+            # Symmetric bias direction and the ratio/antisymmetric-bias block.
+            zz = 2*a**2*hbb-4*a*cbb
+            yy = zz-4*(cb-a*hb)**2/h
+            rr = 4*a*(cr-crr)+a**2*(2*hrr+4*h-6*hr)
+            rz = -4*a*(crb-cb)+2*a**2*(hrb-2*hb)
+            v = activation/3-activation**2/4
+            half_curvature = hbb/2-cbb/a
+            off_derivative = a*hr-2*cr
+            angular = (v*(activation+half_curvature)).lo-2*max(0, off_derivative.hi)
+            if yy.lo > 0 and rr.lo > 0 and (rr*zz-rz**2).lo > 0 and angular > Q(1, 10000):
+                accepted += 1
+                continue
+        assert depth < 17, (left, right)
+        pending.extend(((midpoint, right, depth+1), (left, midpoint, depth+1)))
+    print(f"Strict tied-pair and angular stability in {accepted} exact slabs: PASS")
+
+
 def main():
     u, w, b, q = SHAPE
     span = Q('.52'), Q('.525')
@@ -118,6 +183,7 @@ def main():
     print(f"Strict derivative sign in {n} slabs and pair crossing in (.5218,.5219): PASS")
     leaves = verify_higher_activations(q, b, triangle_shape, triangle)
     print(f"Strict equilateral improvement over every balanced pair in {leaves} upper-range boxes: PASS")
+    verify_pair_local_stability(q, b)
 
 
 if __name__ == "__main__":

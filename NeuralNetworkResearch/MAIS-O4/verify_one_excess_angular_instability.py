@@ -19,9 +19,9 @@ r, b, w = sp.symbols("r b w")
 gain, slope, shift = sp.symbols("gain slope shift")
 
 
-def moments(own, off, bias, reflected, upper_active):
+def moments(own, off, bias, reflected, upper_active, activation=ACTIVATION):
     """Return square and mixed moments for 0 <= bias <= off."""
-    q, S = ACTIVATION, SPARSITY
+    q, S = activation, 1-activation
 
     def conditional(z, upper):
         return (
