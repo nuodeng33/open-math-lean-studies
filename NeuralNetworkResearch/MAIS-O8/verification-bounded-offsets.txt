@@ -1,0 +1,18 @@
+Local execution receipt, 2026-12-11
+Command: python verify_o8_bounded_offsets.py
+Exit status: 0
+Git blob SHA: ed8744961c7458fa446b2072bf864da7a245cde5
+Remote blob identical to executed source.
+
+L=4 multiple-tie ray enumeration: 134 rays; 5 supporting; 19 exceptional epsilon values
+L=4 single-tie candidate intervals: 15 degenerate intervals: 0 fixed-epsilon replays: 58
+Persistent recurrent-candidate ray for 0<epsilon<28/55: (33,-3,-11), negative readout
+L= 4 new eta upper= 1/5832 improvement factor= 18
+L= 5 new eta upper= 1/10648 improvement factor= 22
+L= 8 new eta upper= 1/39304 improvement factor= 34
+L= 16 new eta upper= 1/287496 improvement factor= 66
+Exact cone and absorption checks: 1200 radial identities: 600 relative perturbation checks: 1200
+Diagonal geometry and L=4 sharp witness: PASS
+ALL EXACT CHECKS PASS
+
+Scope: finite exact algebraic checks and endpoint enumeration. Universal dynamics and convergence theorems are classical proofs, not consequences of finite tests. The unconditional positive-diversity limit is still open. No Lean or independent referee review.
