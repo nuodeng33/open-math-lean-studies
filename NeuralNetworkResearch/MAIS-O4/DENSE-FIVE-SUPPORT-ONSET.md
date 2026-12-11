@@ -1,6 +1,6 @@
 # Dense five-feature support onset and a competing acute-pair four-column family
 
-Write \(h=\cos(\pi/5)\), \(r_4=1/\sqrt2\), and \(v=1/12\). Every dense unrestricted five-feature optimum stores all five features. The same conclusion holds for sufficiently small positive sparsity. At \(S=0\), there is an algebraic cap strictly between \(h\) and \(1\) at which the first strict improvement over the optimally padded four-column solution begins. Its first-onset alternatives are a finite-length coexistence or a neutral insertion direction at a four-column optimum.
+Write \(h=\cos(\pi/5)\), \(r_4=1/\sqrt2\), and \(v=1/12\). Every dense unrestricted five-feature optimum stores all five features. The same conclusion holds for sufficiently small positive sparsity. At \(S=0\), the first strict improvement over the optimally padded four-column solution begins at an algebraic cap in \([h+10^{-11},999/1000)\). Its first-onset alternatives are a finite-length coexistence or a neutral insertion direction at a four-column optimum.
 
 ## 1. The unrestricted five-feature problem stores all five columns
 
@@ -103,7 +103,7 @@ Here \(2a\cos^2\theta=a+bc\) is the sum of the strong squared projections. The o
 
 ## 3. The exact support-onset alternative
 
-Set \(A(c)=P_{4,2,0}(c)+v-P_{5,2,0}(c)\ge0\). The no-five theorem gives \(A=0\) through \(h+10^{-11}\), and Section 1 gives \(A(1)>0\). The exact gap-face stationary selection and compact planar attained value make \(A\) continuous and semialgebraic on \((h,1]\). The first positive component has a left endpoint \(c_{\rm on}\in[h+10^{-11},1)\) with \(A(c_{\rm on})=0\). The endpoint is algebraic because the dense parameters and the defining cap and stationary equations are algebraic. [Dense no-five theorem](DENSE-PENTAGON-FOURIER-LOCALIZATION.md) · [Planar stationary selector](PLANAR-STATIONARY-FRONTIER.md) · [Planar cap continuity](PLANAR-CONTINUITY-AND-SWITCH.md)
+Set \(A(c)=P_{4,2,0}(c)+v-P_{5,2,0}(c)\ge0\). The no-five theorem gives \(A=0\) through \(h+10^{-11}\), and Section 4 gives \(A(999/1000)>0\). The exact gap-face stationary selection and compact planar attained value make \(A\) continuous and semialgebraic on \((h,1]\). The first positive component has a left endpoint \(c_{\rm on}\in[h+10^{-11},999/1000)\) with \(A(c_{\rm on})=0\). The endpoint is algebraic because the dense parameters and the defining cap and stationary equations are algebraic. [Dense no-five theorem](DENSE-PENTAGON-FOURIER-LOCALIZATION.md) · [Planar stationary selector](PLANAR-STATIONARY-FRONTIER.md) · [Planar cap continuity](PLANAR-CONTINUITY-AND-SWITCH.md)
 
 For a four-column optimum \(W\) at cap \(c\), put \(\alpha=\arccos c\) and order its projective directions cyclically. In the gap \((\theta_j,\theta_{j+1})\), the allowed directions of one new column are
 \[
@@ -121,3 +121,49 @@ To prove this, take \(c_j\downarrow c_{\rm on}\) in the first strict-gap compone
 When removing \(z_j\) from a strict-gap solution, shift each old bias to preserve its centered score mean. Those four retained rows have loss at least \(P_{4,2,0}(c_j)\). The new row's bias tends to \(1/2\) by compactness and uniqueness of the best constant prediction. The row is therefore uniformly affine for large \(j\), and its optimal bias gives that mean exactly. For the old rows, the own-integrated loss is piecewise \(C^2\) in the intercept with bounded second derivatives as long as the own slope is bounded away from zero. At the limit \(c_{\rm on}<1\) the old columns have distinct projective directions, so every old row has a nonzero nuisance coefficient. Conditioning on that partner provides a continuous intercept distribution and a neighborhood where the averaged bias second derivatives are continuous, including at the clipping knots. The centered padding expansion is consequently uniform along this sequence. Dividing the negative difference between the five-feature optimum and the loss of its own retained rows plus \(v\) by \(t_j^2\) gives \(v(u^\top B u-2)\le0\). At \(c_{\rm on}\), \(A=0\) precludes a strictly negative quadratic in any legal direction of any four-column optimizer. Thus equality holds.
 
 In particular, if all four-column optimizers at \(c_{\rm on}\) have either empty insertion arcs or strictly positive insertion quadratic cost, then the smallest squared column length of the five-column optima is uniformly bounded away from zero just to the right of the transition. The alternatives are finite-length coexistence or a zero minimum of \(u^\top(B-2I)u\) on an insertion arc.
+
+## 4. A strict five-column gain at cap \(999/1000\)
+
+Fix \(c=999/1000\) and \(\alpha=\arccos c\). If a dense four-column optimum at this cap remains optimal after padding, every legal insertion direction \(u\) satisfies \(u^\top F u\ge1\). The Jensen padding argument gives an upper bound \(v[2(u^\top Fu-1)t^2+t^4]\) for the loss change when adding \(tu\). The four arcs of illegal directions on the projective circle have total length at most \(8\alpha<\pi\). The minimum eigenline of \(F\) is within distance \(4\alpha\) of a legal line, since each component of the illegal union has length at most \(8\alpha\).
+
+With \(s=\sin^2(4\alpha)\), this gives
+\[
+1\le\lambda_{\min}+2(\tau-\lambda_{\min})s,\qquad
+\lambda_{\min}\ge1-\frac{2(\tau-1)s}{1-2s}>0.99.
+\]
+The last bound uses \(\tau=\operatorname{tr}F/2<1.139\) from the common-scale argument and the identity \(\cos(4\alpha)=2(2c^2-1)^2-1\), which gives \(s<4/125\).
+
+The upper eigenvalue still satisfies \(\lambda_{\max}<1.17\). Retain the anisotropy term in the common-scale argument, writing \(\rho=(\tau-\lambda_{\min})/\tau<0.131\). With \(x=\lambda_{\max}\) and \(y=\lambda_{\min}\), the bound is
+\[
+\frac{x^2+y^2}{x+y}-1
+=\tau(1+\rho^2)-1
+\le0.0081\sqrt{8(1+\rho^2)}\,[\tau\sqrt{2(1+\rho)}+2]
+<0.086 .
+\]
+Here \(0.99<y\le x<2(1.139)-0.99\). The quotient increases with \(x\) for \(x\ge y\), and increases with \(y\) throughout these bounds since \(y^2+2xy-x^2>0\). If \(x\ge1.17\), its value minus one is at least \(0.0875\), a contradiction. Thus the same shallow-clip and affine-row bounds apply. Replaying the inherited row caps on the extra \(T\in[0.99,1]\) strip and including that strip in the intercept and trace budget gives
+\[
+\operatorname{tr}F<2.107,\qquad T<1.117,\qquad a<0.96,\qquad \beta>1/100.
+\]
+[Scale and row bounds](DENSE-FIVE-CRITICAL-CAP.md#1-padding-stability-and-the-compact-domain)
+
+The scalar steps bounding the two eigenvalues are kernel-checked in [MAISO4RowEfficiency.lean](../Formal/MAISO4RowEfficiency.lean#L379). The projective-arc argument and the interval cover above use the classical proof and replay.
+
+At this refined response bound, a row with \(p\le0.22\) has actual gain \(\Delta\le0\). In fact the raw clipping offset is bounded above by
+\[
+D_{\max}(a)=\frac{a+\sqrt{3a(1.117-a)}-1}{2}+0.0027(a+1).
+\]
+This is concave and increasing up to \(a=0.22\), where it is negative and has derivative less than \(6/5\). When \(a>0.22\), the tangent bound and \(a=pT\) give \((D_{\max})_+\le(6/5)(a-0.22)\le(6/5)p(T-1)\). The shallow clipping saving is at most \((17/2)(6/5)^3p^3(T-1)^3\), since \((a+1)/(3a^2)\le17/2\) in this range. Using \(p\le0.22\) and \(T-1<0.117\), this is bounded by the affine penalty \(p(T-1)^2/12\).
+
+For the new five-column trial take \(\tau=507/500\), \(a=797\tau/1000\), and \(b=\tau-a\). Put the two strong columns of squared length \(a\) at angles \(\pm\theta\), and the three weak columns of squared length \(2b/3\) at angles \(\pi/2-\alpha,\pi/2,\pi/2+\alpha\). Impose
+\[
+a\cos(2\theta)=\frac b3[1+2\cos(2\alpha)].
+\]
+This balances the diagonal entries of the frame, so it is \(\tau I\). The adjacent weak lines attain \(c\), and the remaining pair correlations are at most \(c\). The weak rows are affine because their absolute row sums are at most \(\sqrt{5(2b/3)\tau}<1\). Give them score mean \(1/2\) and the strong rows score mean \(1/2-21/10000\). The strong row clips shallowly. The same centered cubic moment formula as in Section 1 yields a trial gain over \(1/4\) greater than \(3397/10^7\).
+
+The sorted efficiency composition check from Section 1 uses the expanded response interval and the nonpositive gain bound for \(p\le0.22\). For every composition whose ordinary cap sum reaches the trial threshold, the weakest partner lies in this nonpositive-gain range. The replay checks the conditional gain caps for the other three rows over their full continuous boxes. All four-row gains sum to less than \(3397/10^7\), so the padded four-column optimum would have greater loss than the five-column trial. This proves \(A(999/1000)>0\). The same strict gain persists for sufficiently small positive \(S\) by continuity at this fixed cap, replacing \(v\) by \(v(S)\).
+
+~~~text
+node NeuralNetworkResearch/MAIS-O4/verify_dense_five_support_onset.cjs --finite-cap
+~~~
+
+The replay encloses the five-column gain in \([0.0003397469091215344,0.0003397469092584473]\). The ordinary caps require 217 additional cells for \(T<1\). The trace budget gives \(\operatorname{tr}F\le2.1062161450002272\), and the largest coarse-rejected cap sum is \(339699/10^9\). The 16,567 residual compositions have cap sum at most \(338933/10^9\) after checking 827 conditional caps in 395,821 interval cells.

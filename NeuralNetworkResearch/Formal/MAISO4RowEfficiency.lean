@@ -374,6 +374,24 @@ theorem two_block_quadratic_budget {a b x y c : ℝ} (hb : 0 ≤ b) (hx : 0 < x)
   by_contra! hlt
   exact (not_lt_of_ge hproduct) (mul_neg_of_neg_of_pos (sub_neg.mpr hlt) (sq_pos_of_pos hx))
 
+/-- At the finite dense cap, a legal direction near the minimum eigenline
+forces the lower eigenvalue above the row-response floor. -/
+theorem dense_frame_min_of_rayleigh {y τ s : ℝ} (hy : y ≤ τ)
+    (hτ : τ ≤ 1139 / 1000) (hs : s ≤ 4 / 125)
+    (hresponse : 1 ≤ y + 2 * (τ - y) * s) : 99 / 100 < y := by
+  have hscaled := mul_le_mul_of_nonneg_left hs (show 0 ≤ 2 * (τ - y) by linarith)
+  nlinarith only [hτ, hresponse, hscaled]
+
+/-- Retaining both eigenvalues in the scale bound also controls the upper
+eigenvalue when the lower eigenvalue is slightly below one. -/
+theorem dense_frame_max_of_scale {x y : ℝ} (hy : 99 / 100 ≤ y) (hxy : y ≤ x)
+    (hscale : (x ^ 2 + y ^ 2) / (x + y) - 1 ≤ 43 / 500) : x < 117 / 100 := by
+  have hsum : 0 < x + y := by linarith
+  have henergy : x ^ 2 + y ^ 2 ≤ (1 + 43 / 500) * (x + y) :=
+    (div_le_iff₀ hsum).mp (by linarith only [hscale])
+  by_contra! hx
+  nlinarith only [hy, hx, henergy, sq_nonneg (x - 117 / 100), sq_nonneg (y - 99 / 100)]
+
 /-- The sum of the ordinary imbalance squares of the two rows of a collinear pair. -/
 theorem collinear_pair_imbalance_le {t : ℝ} (ht : 0 ≤ t) :
     2 * t / (1 + t) ^ 2 ≤ 1 / 2 := by
