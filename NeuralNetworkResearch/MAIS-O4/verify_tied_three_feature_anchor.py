@@ -1,5 +1,6 @@
-"""Replay the tied three-feature global equilateral comparison at q=49/50."""
+"""Replay tied three-feature global equilateral comparisons at rational anchors."""
 
+from argparse import ArgumentParser
 import json
 from fractions import Fraction as Q
 from itertools import combinations_with_replacement
@@ -33,6 +34,22 @@ NEAR = {
     "hDiagonal": (11020, 11340, 1000000),
     "bias": (-1821, -1785, 1000000),
     "ratio": (1000000, 1000752, 1000000),
+}
+PREMIUMS_Q99 = tuple((lo, hi, gain) for (lo, hi, _), gain in zip(PREMIUMS, (
+    5, 5, 5, 6, 6, 6, 6, 7, 9, 11, 15, 19, 26, 33, 42, 52, 63, 75, 88,
+    101, 114, 127, 139, 150, 159, 166, 171, 172, 172, 170, 164, 154, 147, 139,
+    119, 95, 65, 33,
+), strict=True))
+BOUNDS_Q99 = {
+    **BOUNDS,
+    "maxHNorm": Q(146, 1000), "maxHTrace": Q(207, 1000),
+    "maxEfficiencyDefect": Q(612, 1000000), "minEfficiency": Q(199, 1000),
+    "maxNullSquare": Q(802, 1000), "relativeOffError": Q(33, 100),
+}
+NEAR_Q99 = {
+    **NEAR,
+    "hDiagonal": (9540, 9990, 1000000),
+    "bias": (-1565, -1512, 1000000),
 }
 
 
@@ -84,7 +101,7 @@ def compact_rows(premiums, activation, variance, benchmark, bounds):
 
     # The affine score region already satisfies the chamber in the hypothetical negative orientation.
     mean, sparsity = activation / 2, 1 - activation
-    off_sum_cap = Q(27, 10)
+    off_sum_cap = Q(29, 10) if p_min < Q(21, 100) else Q(27, 10)
     assert off_sum_cap**2 > 2 * (1 / p_min - 1)
     threshold_cap = sparsity * off_sum_cap
     assert threshold_cap < bounds["maxThreshold"]
@@ -163,8 +180,7 @@ def verify_equilateral_stationary_point(activation, near):
     print("equilateral stationary point inside the near-balanced rectangle", flush=True)
 
 
-def main():
-    activation = ACTIVATION
+def main(activation=ACTIVATION, premiums=PREMIUMS, bounds=BOUNDS, near=NEAR):
     variance = activation / 3 - (activation / 2)**2
     benchmark = trial_excess(activation, variance)
     ratio_cap = Q(24)
@@ -173,21 +189,27 @@ def main():
     def rational_pair(value):
         return [value.numerator, value.denominator]
 
-    chamber = {"threshold": rational_pair(BOUNDS["maxThreshold"]), "biasRatio": rational_pair(BOUNDS["maxBiasRatio"])}
+    chamber = {"threshold": rational_pair(bounds["maxThreshold"]), "biasRatio": rational_pair(bounds["maxBiasRatio"])}
     with TemporaryDirectory(prefix="mais-tied-anchor-") as temporary:
         scratch = Path(temporary)
-        verify_row_bounds(activation, variance, ratio_cap, PREMIUMS, None, scratch)
-        rows = compact_rows(PREMIUMS, activation, variance, benchmark, BOUNDS)
+        verify_row_bounds(activation, variance, ratio_cap, premiums, None, scratch)
+        rows = compact_rows(premiums, activation, variance, benchmark, bounds)
         verify_row_bounds(activation, variance, ratio_cap, rows, chamber, scratch)
-        verify_equilateral_stationary_point(activation, NEAR)
+        verify_equilateral_stationary_point(activation, near)
         stationary_fixture = {
             "activationRange": span(activation), "trialLossAboveVariance": span(-benchmark),
-            "bounds": {name: rational_pair(value) for name, value in BOUNDS.items()},
-            "near": NEAR, "outerCellBudget": 80000, "localCellBudget": 80000,
+            "bounds": {name: rational_pair(value) for name, value in bounds.items()},
+            "near": near, "outerCellBudget": 80000, "localCellBudget": 80000,
         }
         print(run_node("verify_tied_three_feature_stationary.cjs", stationary_fixture, scratch, "stationary").strip())
     print(f"global tied equilateral optimum certified at q={activation}")
 
 
 if __name__ == "__main__":
-    main()
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--activation", choices=("0.98", "0.99"), default="0.98")
+    args = parser.parse_args()
+    if args.activation == "0.99":
+        main(Q(99, 100), PREMIUMS_Q99, BOUNDS_Q99, NEAR_Q99)
+    else:
+        main()

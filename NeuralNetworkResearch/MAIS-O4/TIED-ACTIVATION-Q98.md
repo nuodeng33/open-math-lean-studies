@@ -99,3 +99,13 @@ python -B NeuralNetworkResearch/MAIS-O4/verify_tied_three_feature_anchor.py
 The driver checks the rational trial and ratio cap, the 38 premium and 33 chamber bins, the 297 competitive efficiency triples, and the exact equilateral root. The final replay covers 24,343 exterior null cells with zero open and verifies the local Hessian on 255 cells.
 
 The stationary moment and local Hessian modules accept an activation enclosure. For a quantitative activation interval, the driver must also provide uniform row envelopes, a uniform feasible benchmark comparison, and a verified interval for the equilateral root inside the local rectangle. [Replay driver](verify_tied_three_feature_anchor.py)
+
+## A second tied anchor at \(q=0.99\)
+
+The same stationary and local comparisons establish the global equilateral optimum at \(q=99/100\), together with a qualitative open activation neighborhood. The sharper row caps give 352 competitive efficiency triples, with deficit \(D<0.000612\) and relative normalized off-row error below \(0.33\). The stationary frame bounds use \(\|H\|_{\rm op}<0.146\) and \({\rm tr}\,H<0.207\).
+
+The verified common-bias root has \(a-2/3\) in \([0.009540,0.009990]\) and \(e\) in \([-0.001565,-0.001512]\). The exterior cover closes 28,049 null-direction cells with no open cells. The local Hessian check closes 5,675 cells.
+
+~~~text
+python -B NeuralNetworkResearch/MAIS-O4/verify_tied_three_feature_anchor.py --activation 0.99
+~~~
