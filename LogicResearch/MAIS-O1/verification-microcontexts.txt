@@ -1,0 +1,14 @@
+Execution receipt, 2026-12-11.
+The replay() function in verify_microcontexts.js was executed directly in a JavaScript runtime before serialization and commit.
+Fetched remote script blob: 30eb5616553862ec0c841ec40b54cb95c71b5999
+
+600 finite weighted Boolean trees
+3,000 partitions and exact reconstructions
+20,468 total pieces, including 6,114 one-hole contexts
+48,000 recomposition vs direct recursive evaluation comparisons
+3,000 context-composition comparisons
+Maximum observed pieces / (weight / threshold + 1): 1.9672131147540983 (finite statistic, not a theorem constant).
+Exact unary-map composition for a negation context repeated 2^180 times, without expansion.
+
+All assertions passed.
+Scope: finite Boolean tree decomposition and semantic composition tests, not typed PA syntax, substitution, generated arithmetic proof files, charged proof-length verification, Lean, or independent referee review. The arithmetic theorems are classical candidates with explicit hypotheses. No universal linear O1 upper bound is claimed.
