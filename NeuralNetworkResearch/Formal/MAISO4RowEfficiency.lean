@@ -448,6 +448,24 @@ theorem balanced_efficiency_correction_le {x y z : ℝ}
     linarith [credit_one x hx, credit_one y (hy.trans hx), ramp_nonneg x, ramp_nonneg y,
       low_nonneg x, low_nonneg y]
 
+/-- The pair-risk derivative is increasing between the smaller and larger
+normalized coefficients when both are at most one and their product is at most two thirds. -/
+theorem pair_risk_derivative_le {r s : ℝ} (hs : 0 ≤ s) (hsr : s ≤ r)
+    (hr : r ≤ 1) (hprod : r * s ≤ 2 / 3) :
+    s ^ 2 * (4 - 3 * s) ≤ r ^ 2 * (4 - 3 * r) := by
+  have hsum : r + s ≤ 1 + r * s := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hr) (show 0 ≤ 1 - s by linarith)]
+  have hrs : 0 ≤ r * s := mul_nonneg (hs.trans hsr) hs
+  have hfactor : 0 ≤ 4 * (r + s) - 3 * (r + s) ^ 2 + 3 * (r * s) := by
+    by_cases h : r + s ≤ 4 / 3
+    · nlinarith only [hrs, mul_nonneg (show 0 ≤ r + s by linarith) (show 0 ≤ 4 - 3 * (r + s) by linarith)]
+    · have hcompare := mul_nonneg (sub_nonneg.mpr hsum)
+        (show 0 ≤ 3 * (r + s + 1 + r * s) - 4 by linarith [lt_of_not_ge h])
+      have hbudget := mul_nonneg hrs (show 0 ≤ 2 - 3 * (r * s) by linarith)
+      nlinarith only [hcompare, hbudget, hprod]
+  have h := mul_nonneg (sub_nonneg.mpr hsr) hfactor
+  nlinarith only [h]
+
 /-- The sum of the ordinary imbalance squares of the two rows of a collinear pair. -/
 theorem collinear_pair_imbalance_le {t : ℝ} (ht : 0 ≤ t) :
     2 * t / (1 + t) ^ 2 ≤ 1 / 2 := by

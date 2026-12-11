@@ -162,20 +162,35 @@ $$
 $$
 is positive on $[9/50,269/1000]$. The sparse-pair estimation bound therefore puts this trial strictly below the left limit on that whole interval. Its overlap with $(0,\gamma]$ proves a strict second packing jump, and $c^*\ge1/\sqrt2$, for every $m\ge4$ and every $0<q\le269/1000$. Every optimizer at $c_4$ then uses all four allowed lines, so its projective gaps are all $\pi/4$.
 
-## An explicit third packing jump through $q=4/25$
+## An explicit third packing jump through \(q=0.173\)
 
-For every $m\ge5$ and $0<q\le4/25$, there is a strict jump at the five-line cap $h=\cos(\pi/5)$. To compare with the four-column left limit, consider four nonzero planar columns satisfying the cap $h$. For a pair with absolute normalized correlation $\rho$, its row ratios $r,s$ satisfy $rs=\rho^2\le h^2<2/3$. Then $g(r)+g(s)\ge\rho^2/12$. When both ratios are at most one, this follows from $24g(t)\ge t^2$ and $r^2+s^2\ge2rs$. Otherwise take $r\ge1$, put $z=1/r$ and $k=\rho^2$. Then $24[g(r)+g(kz)]\ge2-z+k^2z^2$. This decreases on $[0,1]$ for $k\le2/3$, and its endpoint minimum is $1+k^2\ge2k$. The normalized Gram trace bound gives $\sum_{i<j}\rho_{ij}^2\ge2$ for four columns of rank at most two. The sum of the pair estimation bounds is at least $1/6$.
+For every \(m\ge5\) and \(0<q\le0.173\), there is a strict jump at the five-line cap \(h=\cos(\pi/5)\). Consider a pair in any four-line fit satisfying this cap. Its normalized ratios \(r,s\) satisfy \(rs=k=\rho^2\le h^2<2/3\), where \(\rho\) is the absolute correlation. At fixed \(k>0\), the sum \(g(r)+g(s)\) is minimized at \(r=s=\rho\). Indeed, for \(s=k/r\le r\le1\), the derivative in \(\log r\) of \(24(g(r)+g(s))\) is
+\[
+(r-s)\bigl[4(r+s)-3(r+s)^2+3k\bigr].
+\]
+With \(t=r+s\), the bracket is nonnegative for \(t\le4/3\). For \(t>4/3\), use \(t\le1+k\) from \((1-r)(1-s)\ge0\). The bracket decreases up to \(t=1+k\), where it equals \(1+k-3k^2\ge1-k>0\). For \(r\ge1\), multiplying the derivative by \(r\) gives \(1-ks(4-3s)\ge1-4k/3>0\). The case \(k=0\) has the same lower bound by nonnegativity. Thus \(g(r)+g(s)\ge\rho^2(2-\rho)/12\). [Lean derivative comparison](../Formal/MAISO4RowEfficiency.lean)
+
+At this cap the four cyclic projective gaps \(\delta_i\) are in \([\pi/5,2\pi/5]\). In half-angle tangent coordinates \(t_i=\tan(\delta_i/2)\), the fourth tangent is
+\[
+t_4=\frac{1-t_1t_2-t_1t_3-t_2t_3}{t_1+t_2+t_3-t_1t_2t_3}.
+\]
+The interval replay over the first three tangent coordinates bounds the six correlations using the four adjacent gaps and the two sums \(\delta_1+\delta_2,\delta_2+\delta_3\). Monotonicity of \(x^2(2-x)\) for \(0\le x\le1\) bounds the pair sum. The replay checks 15,401 cells and gives \(\sum_{i<j}\rho_{ij}^2(2-\rho_{ij})>63/25\). Hence the sum of the pair estimation bounds is greater than \(21/100\). [Four-line geometry replay](verify_four_line_pair_floor.cjs)
 
 Write $S=1-q$. Use the sparse-pair bound with $p=3q/(1+2q)$ and weight $w=S^2(1+2q)^2/9$ per pair. Its two-active weight is $q^2S^2$. The singleton weight $qS^3/3$ fits the three pairs incident to each row, and the empty weight per incident pair is $S^4/9$. On supports of size $k\ge3$, reveal the active inputs outside each pair to apply the two-uniform estimation bound. Each row is counted $k-1$ times. Each pair has two three-active supersets and one four-active superset, giving it weights $q^3S$ and $q^4/3$ after division. Consequently
 $$
 P_{4,2,S}(h)\ge B_4(q)
-=\frac{q^2 S^2(1+3S/(1+2q))+q^3S+q^4/3}{6}.
+=\frac{21}{100}\left[q^2 S^2(1+3S/(1+2q))+q^3S+q^4/3\right].
 $$
-If there is a dropped column, its loss also implies this bound since $B_4(q)\le q^2<v$ for $q\le4/25$.
+If there is a dropped column, its loss also implies this bound. The verifier checks \(B_4(q)<v\) for \(0<q\le0.173\).
 
 Use the oriented regular pentagon with common squared length $9/8$ and bias $-33/200$. Let $L_5(q)$ be its loss. The [exact support verifier](exact_support_loss.py) uses the rational bracket $2236067/10^6<\sqrt5<2236068/10^6$ and substitutes its upper endpoint in the Gram matrix for the loss calculation. Each off-diagonal entry changes by at most $\varepsilon=10^{-6}$ and the diagonal stays fixed. Both predictions are in $[0,3]$ on the input cube. The absolute row loss change is at most six times the prediction change, which is bounded by $\varepsilon$ times the sum of the four partner inputs. Summing and taking expectations bounds the total loss difference by $60\varepsilon q$.
 
-The rationalized loss is a polynomial in $q$ of degree at most five with zero constant term. The verifier checks a strictly positive Bernstein lower bound on $(1+2q)(v+B_4(q)-L_5(q))/q$ over $[0,4/25]$ after allowing the loss error $60\varepsilon q$. Below $h$, packing and monotonicity give the bound $(m-4)v+P_{4,2,S}(h)$. At $h$ the pentagon and $m-5$ dropped features give $(m-5)v+L_5(q)$, strictly below that bound. Every optimizer at $h$ thus uses five lines with all projective gaps equal to $\pi/5$.
+The rationalized loss is a polynomial in \(q\) of degree at most five with zero constant term. The verifier checks a positive Bernstein lower bound on \((1+2q)(v+B_4(q)-L_5(q))/q\) over \([0,0.173]\) after allowing the loss error \(60\varepsilon q\). Below \(h\), packing and monotonicity give the bound \((m-4)v+P_{4,2,S}(h)\). At \(h\) the pentagon and \(m-5\) dropped features give \((m-5)v+L_5(q)\), strictly below that bound. Every optimizer at \(h\) thus uses five lines with all projective gaps equal to \(\pi/5\).
+
+~~~text
+node NeuralNetworkResearch/MAIS-O4/verify_four_line_pair_floor.cjs
+python -B NeuralNetworkResearch/MAIS-O4/exact_support_loss.py
+~~~
 
 ## A dimension-independent lower bound from the sparse pairs
 

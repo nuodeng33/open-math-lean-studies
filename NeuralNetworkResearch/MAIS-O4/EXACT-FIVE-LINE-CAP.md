@@ -30,7 +30,7 @@ Each adjacent projective pair has normalized inner product $+h$ or $-h$. If one 
 
 ### An explicit range for the oriented frame at the cap
 
-For $0<q\le1/100$, every optimizer at $h$ has the regular oriented pentagon directions. The [third-jump estimate](ATTAINMENT-AND-PLANAR-JUMPS.md#an-explicit-third-packing-jump-through-q425) already forces five nonzero columns and equally spaced projective lines in this range. To exclude a positive adjacent pair, choose its row with normalized positive ratio $u\ge h>4/5$. With a nonpositive bias, its own singleton and this partner singleton have combined conditional loss at least $1/3-I_1(4/5)>3/25$. The [exact verifier](exact_support_loss.py) checks the stricter rational bound using the four-line single-leakage comparison.
+For $0<q\le1/100$, every optimizer at $h$ has the regular oriented pentagon directions. The [third-jump estimate](ATTAINMENT-AND-PLANAR-JUMPS.md#an-explicit-third-packing-jump-through-q0173) already forces five nonzero columns and equally spaced projective lines in this range. To exclude a positive adjacent pair, choose its row with normalized positive ratio $u\ge h>4/5$. With a nonpositive bias, its own singleton and this partner singleton have combined conditional loss at least $1/3-I_1(4/5)>3/25$. The [exact verifier](exact_support_loss.py) checks the stricter rational bound using the four-line single-leakage comparison.
 
 For the actual bias let $\delta$ be its positive part. Lowering the positive bias to zero can increase the own singleton loss by at most $\delta$, since the prediction changes by at most $\delta$ and the active target has mean $1/2$. It can only decrease the partner leakage. Hence these two supports and the empty input together cost at least
 $$

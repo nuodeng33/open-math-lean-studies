@@ -205,9 +205,13 @@ def check_third_planar_jump_trial():
     variance = q/3-q*q/4
     scaled_four_floor = q*q*(sparsity**2*(1+2*q+3*sparsity)
                             +(q*sparsity+q*q/3)*(1+2*q))/6
-    margin = cancel(((1+2*q)*(variance-loss-error)+scaled_four_floor)/q)
-    intervals = ((Q(0),Q(4,25)),(Q(0),Q(1)))
+    # The four-line geometric replay raises the sum of pair errors from 1/6 to 21/100.
+    pair_factor = Q(63,50)
+    margin = cancel(((1+2*q)*(variance-loss-error)+pair_factor*scaled_four_floor)/q)
+    intervals = ((Q(0),Q(173,1000)),(Q(0),Q(1)))
     assert bernstein_lower_bound(margin,(q,dummy),intervals) > 0
+    zero_column_margin = cancel(((1+2*q)*variance-pair_factor*scaled_four_floor)/q)
+    assert bernstein_lower_bound(zero_column_margin,(q,dummy),intervals) > 0
 
     loss,error = pentagon_trial_loss(q,Q(7,5),-Q(29,100))
     assert Q(1,3)-upper_bound(Q(4,5)) > Q(3,25)

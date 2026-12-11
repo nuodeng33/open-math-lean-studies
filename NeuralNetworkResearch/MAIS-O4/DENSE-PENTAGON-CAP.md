@@ -1,6 +1,6 @@
 # Dense competitive localization at the five-line cap
 
-Let $h=\cos(\pi/5)$. At $S=0$ a model with five nonzero columns at cap $h$ has five equal projective gaps. The exact square-cap four-column trial with one dropped feature has loss below $1/4-272/10^6$ and is feasible strictly below $h$. This note localizes all competitive five-column fits and excludes all their tight and near-tight geometries. The remaining anisotropic region is recorded at the end. [Square-cap trial](DENSE-SECOND-CAP.md#four-feature-trial) · [Five-line packing](ATTAINMENT-AND-PLANAR-JUMPS.md#an-explicit-third-packing-jump-through-q425)
+Let $h=\cos(\pi/5)$. At $S=0$ a model with five nonzero columns at cap $h$ has five equal projective gaps. The exact square-cap four-column trial with one dropped feature has loss below $1/4-272/10^6$ and is feasible strictly below $h$. This note localizes all competitive five-column fits and excludes all their tight and near-tight geometries. The remaining anisotropic region is recorded at the end. [Square-cap trial](DENSE-SECOND-CAP.md#four-feature-trial) · [Five-line packing](ATTAINMENT-AND-PLANAR-JUMPS.md#an-explicit-third-packing-jump-through-q0173)
 
 ## 1. Four-nuisance row envelopes
 
