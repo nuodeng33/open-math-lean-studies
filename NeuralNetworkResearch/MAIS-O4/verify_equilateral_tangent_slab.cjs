@@ -87,8 +87,18 @@ const T0=rowEfficiency?sub(A,div(mul(two,K),point(3))):add(A,scale(K,2));
 if(!fixture.nonnegativeOffset){
    assert(T0[0]>div(mul(sub(one,point(.8125**3)),q),point(3))[1]);
 }
-function reject(box,pA,pB,shift){
+function restrictEfficiency(ratios,efficiencyRange){
+   const efficiency=div(one,efficiencyDen(...ratios));
+   if(!efficiencyRange)return efficiency;
+   return [Math.max(efficiency[0],efficiencyRange[0]),Math.min(efficiency[1],efficiencyRange[1])];
+}
+
+function reject(box,pA,pB,shift,efficiencyRange){
    const [UI,VI,BI]=box;
+   if(efficiencyRange){
+      const p=restrictEfficiency([UI,VI],efficiencyRange);
+      if(p[0]>p[1])return true;
+   }
    if(BI[0]>=add(UI,VI)[1])return true; // affine checked separately
    const T=add(add(A,mul(K,potential(UI,VI))),shift);
    if(rowEfficiency && T[0]>div(q,point(3))[1])return true;
@@ -137,7 +147,7 @@ function affineQuadraticPositive(){
    return h2[0]>0 && sub(h0,div(square(h1),scale(h2,4)))[0]>0;
 }
 
-function verifyAffine(ratios,shift){
+function verifyAffine(ratios,shift,efficiencyRange,maxSquared){
    if(rowEfficiency){
       const centerMeanSquare=square(div(qc,two)),third=div(one,point(3));
       const twoThirds=scale(third,2);
@@ -148,7 +158,9 @@ function verifyAffine(ratios,shift){
       const centerSlopeGap=sub(Kc,sub(mul(qc,third),centerMeanSquare));
       const slopeGapDerivative=add(sub(Kd,third),mean);
       const slopeGap=add(centerSlopeGap,mul(slopeGapDerivative,activationShift));
-      const p=div(one,efficiencyDen(...ratios));
+      const p=restrictEfficiency(ratios,efficiencyRange);
+      if(maxSquared)p[0]=Math.max(p[0],div(one,add(one,maxSquared))[0]);
+      if(p[0]>p[1])return;
       assert(add(interceptGap,mul(slopeGap,p))[0]>0,"affine efficiency bound");
       console.log("affine efficiency bound certified");
       return;
@@ -256,9 +268,12 @@ function verifyClearedLocal(){
       const prefixes=[];
       if(fixture.crossHinge){
          // In overlapping boxes, certify every possible hinge sign.
+         const hinge=(x,y)=>biasTilt ? add(sub(b,point(.5)),add(
+               mul(sub(biasTilt,one),sub(x,point(.5))),mul(biasTilt,sub(y,point(.5))))) : sub(b,x);
+         const hu=hinge(u,v), hv=hinge(v,u);
          for(const a of [0,1])for(const d of [0,1]){
-            if(a?b[1]<u[0]:b[0]>u[1])continue;
-            if(d?b[1]<v[0]:b[0]>v[1])continue;
+            if(a?hu[1]<0:hu[0]>0)continue;
+            if(d?hv[1]<0:hv[0]>0)continue;
             prefixes.push(`${a}:${d}:`);
          }
       }else{
@@ -333,7 +348,8 @@ function tieredExteriorComparisons(tiers){
       if(fixture.rankDeficitDonors){
          const cap=fixture.rankDeficitDonors[i];
          const donor=[0,around(cap,cap)[1]];
-         comparisons.push({ratios:[donor,donor],shift:scale(epsilon,-1)});
+         const maxSquared=fixture.rankDeficitDonorDisks?square(around(cap,cap)):null;
+         comparisons.push({ratios:[donor,donor],shift:scale(epsilon,-1),maxSquared});
          continue;
       }
       // The tied length ordering permits a distinct donor with the other ratio at most two.
@@ -357,6 +373,20 @@ function tieredExteriorComparisons(tiers){
    return comparisons;
 }
 function exteriorComparisons(){
+   if(fixture.efficiencyDeficitDomains){
+      const tiers=fixture.efficiencyDeficitDomains;
+      const comparisons=[{ratios:range,shift:zero,local:true,efficiencyRange:around(tiers[0][0],1)}];
+      for(const [i,[cutoff,slack,donorFloor]] of tiers.entries()){
+         const next=i+1<tiers.length?tiers[i+1][0]:0;
+         const epsilon=around(slack,slack);
+         comparisons.push({ratios:range,shift:epsilon,efficiencyRange:around(next,cutoff)},
+             {ratios:range,shift:scale(epsilon,-1),efficiencyRange:around(donorFloor,1)});
+      }
+      for(const [floor,slack] of fixture.efficiencyPairDonors??[]){
+         comparisons.push({ratios:range,shift:scale(around(slack,slack),-1),efficiencyRange:around(floor,1)});
+      }
+      return comparisons;
+   }
    if(fixture.efficiencyTiers)return tieredExteriorComparisons(fixture.efficiencyTiers);
    const ordinary={ratios:range,shift:zero,local:true};
    if(!fixture.efficiencyBalance)return [ordinary];
@@ -376,8 +406,8 @@ function exteriorComparisons(){
      {ratios:[small,small],shift:scale(eps,-2)},
    ];
 }
-for(const {ratios,shift,local} of exteriorComparisons()){
-   verifyAffine(ratios,shift);
+for(const {ratios,shift,local,efficiencyRange,maxSquared} of exteriorComparisons()){
+   verifyAffine(ratios,shift,efficiencyRange,maxSquared);
    for(const [pA,pB] of [[0,0],[0,1],[1,1]]){
       // Below zero the profiled gain is nondecreasing for every reflected pattern.
       const biasLower=fixture.nonnegativeOffset?0:-.8125;
@@ -387,6 +417,7 @@ for(const {ratios,shift,local} of exteriorComparisons()){
       let count=0;
       while(stack.length){
          const box=stack.pop(); count++;
+         if(maxSquared && add(square(box[0]),square(box[1]))[0]>maxSquared[1])continue;
          if(pA===pB && box[0][0]>box[1][1])continue;
          if(local&&pA===0&&pB===0&&inLocalBox(box))continue;
          if(pA||pB){
@@ -396,7 +427,7 @@ for(const {ratios,shift,local} of exteriorComparisons()){
             const centeredBound=(flipped,other)=>sub(add(bneg,point(.5)),add(mul(mean,flipped),other));
             if((!pA||centeredBound(U,V)[0]>=0)&&(!pB||centeredBound(V,U)[0]>=0))continue;
          }
-         if(reject(box,pA,pB,shift))continue;
+         if(reject(box,pA,pB,shift,efficiencyRange))continue;
          split(stack,box,[1,1,2]);
       }
       console.log(`middle first cap, partner atoms ${pA},${pB}: ${count} boxes`);

@@ -1,6 +1,6 @@
 # The three-feature frontier at every cap on intermediate activation intervals
 
-Let $q=1-S$, $v=q/3-q^2/4$, and let $A(q)$ be the row gain of the [optimized symmetric equilateral model](EQUILATERAL-ALL-SPARSITIES.md). For every $q\in[0.71999,0.77]$, the exact three-feature frontier is
+Let $q=1-S$, $v=q/3-q^2/4$, and let $A(q)$ be the row gain of the [optimized symmetric equilateral model](EQUILATERAL-ALL-SPARSITIES.md). For every $q\in[0.71999,0.78]$, the exact three-feature frontier is
 $$
 P_{3,2,1-q}(c)=
 \begin{cases}
@@ -118,3 +118,18 @@ python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.769
 ```
 
 The two replays accept 101 and two slabs, respectively.
+
+## Efficiency thresholds across the bias hinge
+
+The `--efficiency-deficit-tier E EPS` mode assigns slack when the efficiency $p$ is below a declared threshold $E$. This differs from thresholding the largest ratio because $p=(1+u^2+v^2)^{-1}$ depends on the sum of their squares. The exterior certificate checks the annulus with the appropriate shift and uses the exact efficiency range in the affine test. Its single-row donor bound is the preceding rank-deficit estimate with $E$ in place of $p_R$.
+
+If two rows have cutoffs $E_i,E_j$ and allowances $\epsilon_i,\epsilon_j$, either $KD$ pays both or the third satisfies $p\ge2-E_i-E_j-(\epsilon_i+\epsilon_j)/K$. For a possible third row the verifier checks that it can pay their combined allowance on this efficiency range. With three slack rows the deficit satisfies $D\ge2-3E_1$, for $E_1$ the largest cutoff, and the verifier checks that $KD$ covers all three. These deductions apply even when a ratio threshold would understate the true efficiency of the candidate donor.
+
+The following replays cover the bias hinge in the exact frontier. The cross-hinge local comparison checks a separate polynomial for each relevant sign choice of $B-u$ and $B-v$.
+
+```text
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.77 0.77999 --cross-hinge --row-efficiency --nonnegative-offset --tied-ratio-cap 8 --efficiency-deficit-tier 3/20 9/20000 --width 1/12000 --jobs 3
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.77999 0.78 --cross-hinge --row-efficiency --nonnegative-offset --tied-ratio-cap 8 --efficiency-deficit-tier 3/20 9/20000
+```
+
+The two replays accept 120 slabs and one slab, respectively.

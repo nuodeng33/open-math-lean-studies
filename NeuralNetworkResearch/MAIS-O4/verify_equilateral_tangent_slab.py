@@ -203,7 +203,7 @@ def nodeset(x):return [float(x.lo),float(x.hi)]
 
 
 def local_boxes(beta,upper_hinge,cross_hinge,polynomial_local,bias_tilt,extend_own_hinge=False,
-                row_efficiency=False):
+                row_efficiency=False,tilted_box=None):
     """Choose a convex box on which the selected local polynomial applies."""
     half=Q(1,2)
     if extend_own_hinge:
@@ -213,8 +213,12 @@ def local_boxes(beta,upper_hinge,cross_hinge,polynomial_local,bias_tilt,extend_o
         ratio=(half-radius,half+radius)
         return [(ratio,ratio,(Q(0),beta.hi+padding))]
     if bias_tilt:
-        if upper_hinge:
-            radius,width=Q(9,500),Q(3,250)
+        if tilted_box:
+            radius,width=tilted_box
+        elif cross_hinge:
+            radius,width=Q(3,250),Q(3,500)
+        elif upper_hinge:
+            radius,width=(Q(1,125),Q(1,250)) if row_efficiency else (Q(9,500),Q(3,250))
         else:
             margin=half-beta.hi
             radius=min(Q(3,250),3*margin/5)
@@ -344,10 +348,30 @@ def rank_deficit_donor_caps(tiers,tangent_floor,four_line_donor):
     return donor_caps
 
 
+def efficiency_deficit_domains(tiers,tangent_floor):
+    max_slack=max(slack for _,slack in tiers)
+    if tangent_floor*(2-3*tiers[0][0])<=3*max_slack:
+        raise Uncertified("rank deficit may not pay for three low-efficiency rows")
+    return [[float(cutoff),float(slack),float(1-cutoff/2-3*slack/(2*tangent_floor))]
+            for cutoff,slack in tiers]
+
+
+def efficiency_pair_donors(tiers,tangent_floor):
+    donors=[]
+    for i,(cutoff,slack) in enumerate(tiers):
+        for other_cutoff,other_slack in tiers[i:]:
+            budget=slack+other_slack
+            floor=2-cutoff-other_cutoff-budget/tangent_floor
+            if floor<1:
+                donors.append([float(floor),float(budget)])
+    return donors
+
+
 def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hinge,
                 polynomial_local,row_efficiency,nonnegative_offset,bias_tilt,extend_own_hinge=False,
                 efficiency_balance=None,efficiency_tiers=None,tied_ratio_cap=None,paired_tier_donors=False,
-                rank_deficit_donors=False,four_line_donor=False):
+                rank_deficit_donors=False,four_line_donor=False,efficiency_deficit_tiers=None,
+                rank_deficit_donor_disks=False,tilted_box=None):
     qc=(qlo+qhi)/2
     qi=Interval(qlo,qhi)
     bi,Ac,Kc,A_der,K_der=moving_reference(qi,stationary,models,limits)
@@ -397,7 +421,7 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
         fixture=[(bounds,bounds,(Q(0),qi.lo*offset.hi))]
     else:
         fixture=local_boxes(bi,upper_hinge,cross_hinge,polynomial_local,bias_tilt,extend_own_hinge,
-                            row_efficiency)
+                            row_efficiency,tilted_box)
     for (ul,uh),(vl,vh),(bl,bh) in fixture:
         assert ul<Q(1,2)<uh and vl<Q(1,2)<vh
         assert bl<bi.lo<=bi.hi<bh
@@ -409,9 +433,9 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
             v_hinge=[bias_tilt*u+(bias_tilt-1)*v for u,v in product(u_delta,v_delta)]
             if upper_hinge:
                 assert bl-Q(1,2)+min(u_hinge)>0 and bl-Q(1,2)+min(v_hinge)>0
-            else:
+            elif not cross_hinge:
                 assert bh-Q(1,2)+max(u_hinge)<0 and bh-Q(1,2)+max(v_hinge)<0
-                assert bl+bias_tilt*(u_delta[0]+v_delta[0])>0
+            assert bl+bias_tilt*(u_delta[0]+v_delta[0])>0
             shifts=[(bias_tilt-1)*(u+v) for u,v in product(u_delta,v_delta)]
             assert bl+min(shifts)>0 and bh+max(shifts)<1
             continue
@@ -450,6 +474,11 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
         "pairedTierDonors":paired_tier_donors,
         "rankDeficitDonors":list(map(float,rank_deficit_donor_caps(efficiency_tiers,tangent.lo,four_line_donor)))
             if rank_deficit_donors else None,
+        "efficiencyDeficitDomains":efficiency_deficit_domains(efficiency_deficit_tiers,tangent.lo)
+            if efficiency_deficit_tiers else None,
+        "efficiencyPairDonors":efficiency_pair_donors(efficiency_deficit_tiers,tangent.lo)
+            if efficiency_deficit_tiers else None,
+        "rankDeficitDonorDisks":rank_deficit_donor_disks,
         "nonnegativeOffset":nonnegative_offset,
         "localBiasTilt":float(bias_tilt),
         "localModel":{":".join(map(str,key)):[[[*powers,float(c)] for powers,c in poly] for poly in model]
@@ -494,9 +523,15 @@ def main():
                         help="charge large rows against the rank deficit and a high-efficiency donor")
     parser.add_argument("--four-line-donor",action="store_true",
                         help="also check the four-line cap donor on a single ratio tier")
+    parser.add_argument("--efficiency-deficit-tier",action="append",nargs=2,type=Q,
+                        metavar=("EFFICIENCY","SLACK"),help="allocate slack below decreasing efficiency thresholds")
+    parser.add_argument("--rank-deficit-donor-disks",action="store_true",
+                        help="use the three-row donor efficiency disk instead of its containing square")
     parser.add_argument("--nonnegative-offset",action="store_true")
     parser.add_argument("--local-bias-slope",type=Q)
     parser.add_argument("--tilted-local",action="store_true")
+    parser.add_argument("--tilted-local-box",nargs=2,type=Q,metavar=("RATIO_RADIUS","BIAS_HALF_WIDTH"),
+                        help="set the local box dimensions in the tilted coordinates")
     parser.add_argument("--scaled-local",action="store_true",
                         help="certify a common local Hessian in scaled offset coordinates")
     parser.add_argument("--scaled-radius",type=Q,default=Q(1,20),
@@ -505,8 +540,10 @@ def main():
     if not 0<args.lo<args.hi<=1 or args.width<=0 or args.jobs<1:
         parser.error("require 0<lo<hi<=1, positive width, and at least one worker")
     upper,cross=args.upper_hinge,args.cross_hinge
-    if args.tilted_local and (cross or args.extend_own_hinge or not args.local_bias_slope or args.local_bias_slope<=0):
-        parser.error("--tilted-local requires a single hinge chamber and a positive --local-bias-slope")
+    if args.tilted_local and (args.extend_own_hinge or not args.local_bias_slope or args.local_bias_slope<=0):
+        parser.error("--tilted-local requires a positive --local-bias-slope and excludes --extend-own-hinge")
+    if args.tilted_local_box and (not args.tilted_local or min(args.tilted_local_box)<=0):
+        parser.error("--tilted-local-box requires --tilted-local and positive dimensions")
     bias_tilt=args.local_bias_slope/2 if args.tilted_local else Q(0)
     row_efficiency=args.row_efficiency
     if args.balance_efficiency:
@@ -527,6 +564,15 @@ def main():
         parser.error("--rank-deficit-donors requires --efficiency-tier and excludes --paired-tier-donors")
     if args.four_line_donor and (not args.rank_deficit_donors or len(args.efficiency_tier)!=1):
         parser.error("--four-line-donor requires --rank-deficit-donors and a single --efficiency-tier")
+    if args.efficiency_deficit_tier:
+        if not row_efficiency or args.efficiency_tier or args.balance_efficiency:
+            parser.error("--efficiency-deficit-tier requires --row-efficiency and excludes ratio tiers")
+        cutoffs,slacks=zip(*args.efficiency_deficit_tier)
+        if not 0<cutoffs[-1]<=cutoffs[0]<Q(2,3) or min(slacks)<=0 or any(
+                a<=b for a,b in zip(cutoffs,cutoffs[1:])):
+            parser.error("efficiency thresholds must strictly decrease below 2/3 and slacks must be positive")
+    if args.rank_deficit_donor_disks and (not args.rank_deficit_donors or args.four_line_donor):
+        parser.error("--rank-deficit-donor-disks requires three-row rank-deficit donors")
     if args.extend_own_hinge and row_efficiency:
         parser.error("--extend-own-hinge uses the reciprocal potential")
     if args.scaled_local and not args.extend_own_hinge:
@@ -570,7 +616,7 @@ def main():
         translated={(int(a),int(b),*key):value
                     for a,b in product((False,True),repeat=2)
                     for key,value in cleared_hessian(
-                        *row_moments(a,b),reference,row_efficiency,args.local_bias_slope).items()}
+                        *row_moments(a,b),reference,row_efficiency,args.local_bias_slope,bias_tilt).items()}
     elif polynomials:
         translated=cleared_hessian(*symmetric_moments[upper],reference,row_efficiency,
                                   args.local_bias_slope,bias_tilt)
@@ -596,7 +642,8 @@ def main():
                 verify_slab(lo,hi,stationary,models,limits,local_data,upper,cross,polynomials,
                             row_efficiency,args.nonnegative_offset,bias_tilt,args.extend_own_hinge,
                             args.balance_efficiency,args.efficiency_tier,args.tied_ratio_cap,args.paired_tier_donors,
-                            args.rank_deficit_donors,args.four_line_donor)
+                            args.rank_deficit_donors,args.four_line_donor,args.efficiency_deficit_tier,
+                            args.rank_deficit_donor_disks,args.tilted_local_box)
             except Uncertified as error:
                 if hi-lo<=Q(1,2**20):raise
                 midpoint=(lo+hi)/2
