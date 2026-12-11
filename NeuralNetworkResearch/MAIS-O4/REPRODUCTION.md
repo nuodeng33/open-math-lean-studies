@@ -1,4 +1,4 @@
-# O4 review draft and reproduction
+# O4 preprint v1 reproduction
 
 Fixed research input [a66fc58](https://github.com/nuodeng33/open-math-lean-studies/tree/a66fc58f0a774f5cc12f9c29e8ca29f12d62b683/NeuralNetworkResearch/MAIS-O4). The local review sources are the files in this worktree or accompanying archive. The archive preserves the repository layout.
 
@@ -36,4 +36,4 @@ node verify_dense_second_cap.cjs
 tectonic MAIS-O4.tex
 ```
 
-The paper uses the established author and ORCID line, a References section, and an AI-assistance disclosure. The unposted progress text is in `MAIS-PROGRESS-DRAFT.md`.
+The paper uses the established author and ORCID line, a References section, and an AI-assistance disclosure.
