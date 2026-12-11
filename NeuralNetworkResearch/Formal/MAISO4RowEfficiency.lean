@@ -3,6 +3,7 @@ import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
@@ -106,6 +107,65 @@ of one, including after unequal rescaling of the columns. -/
 theorem sum_outer_rowEfficiency (x : ι → ℝ) (h : (∑ j, x j ^ 2) ≠ 0) :
     (∑ i, rowEfficiency (fun j k => x j * x k) i) = 1 := by
   simp only [outer_rowEfficiency, ← Finset.sum_div, div_self h]
+
+private def weightedProjectorGap (x y z : ℝ) : ℝ :=
+  4 * (x ^ 2 + y ^ 2 + z ^ 2) ^ 3 * ((y - z) ^ 2 + (z - x) ^ 2 + (x - y) ^ 2) -
+    27 * (x ^ 2 * (y ^ 2 + z ^ 2) ^ 2 * (y - z) ^ 2 +
+      y ^ 2 * (z ^ 2 + x ^ 2) ^ 2 * (z - x) ^ 2 + z ^ 2 * (x ^ 2 + y ^ 2) ^ 2 * (x - y) ^ 2)
+
+private theorem weightedProjectorGap_ordered {x y z : ℝ}
+    (hx : 0 ≤ x) (hxy : x ≤ y) (hyz : y ≤ z) : 0 ≤ weightedProjectorGap x y z := by
+  let b := y - x
+  let c := z - y
+  have hb : 0 ≤ b := sub_nonneg.mpr hxy
+  have hc : 0 ≤ c := sub_nonneg.mpr hyz
+  have hpoly : weightedProjectorGap x y z =
+      72 * x ^ 4 * (b ^ 2 + b * c + c ^ 2) ^ 2 +
+      4 * x ^ 3 * (2 * b + c) * (b ^ 2 + b * c + c ^ 2) * (19 * b ^ 2 + 19 * b * c + 34 * c ^ 2) +
+      3 * x ^ 2 * (46 * b ^ 6 + 138 * b ^ 5 * c + 301 * b ^ 4 * c ^ 2 +
+        372 * b ^ 3 * c ^ 3 + 345 * b ^ 2 * c ^ 4 + 182 * b * c ^ 5 + 38 * c ^ 6) +
+      6 * x * (2 * b + c) * (5 * b ^ 6 + 15 * b ^ 5 * c + 34 * b ^ 4 * c ^ 2 +
+        43 * b ^ 3 * c ^ 3 + 50 * b ^ 2 * c ^ 4 + 31 * b * c ^ 5 + 8 * c ^ 6) +
+      10 * b ^ 8 + 40 * b ^ 7 * c + 112 * b ^ 6 * c ^ 2 + 196 * b ^ 5 * c ^ 3 +
+        283 * b ^ 4 * c ^ 4 + 286 * b ^ 3 * c ^ 5 + 173 * b ^ 2 * c ^ 6 + 56 * b * c ^ 7 + 8 * c ^ 8 := by
+    dsimp [weightedProjectorGap, b, c]
+    ring
+  rw [hpoly]
+  positivity
+
+/-- At a normalized nonnegative projector null vector, weighting the
+off-diagonal imbalance by the relative row efficiency gives the factor one third. -/
+theorem projector_weighted_imbalance_le {x y z : ℝ}
+    (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z) (hn : x ^ 2 + y ^ 2 + z ^ 2 = 1) :
+    (3 / 2) ^ 2 * (x ^ 2 * (y ^ 2 + z ^ 2) ^ 2 * (y - z) ^ 2 +
+      y ^ 2 * (z ^ 2 + x ^ 2) ^ 2 * (z - x) ^ 2 + z ^ 2 * (x ^ 2 + y ^ 2) ^ 2 * (x - y) ^ 2) ≤
+        ((y - z) ^ 2 + (z - x) ^ 2 + (x - y) ^ 2) / 3 := by
+  have h : 0 ≤ weightedProjectorGap x y z := by
+    rcases le_total x y with hxy | hyx
+    · rcases le_total y z with hyz | hzy
+      · exact weightedProjectorGap_ordered hx hxy hyz
+      · rcases le_total x z with hxz | hzx
+        · convert weightedProjectorGap_ordered hx hxz hzy using 1
+          unfold weightedProjectorGap
+          ring
+        · convert weightedProjectorGap_ordered hz hzx hxy using 1
+          unfold weightedProjectorGap
+          ring
+    · rcases le_total x z with hxz | hzx
+      · convert weightedProjectorGap_ordered hy hyx hxz using 1
+        unfold weightedProjectorGap
+        ring
+      · rcases le_total y z with hyz | hzy
+        · convert weightedProjectorGap_ordered hy hyz hzx using 1
+          unfold weightedProjectorGap
+          ring
+        · convert weightedProjectorGap_ordered hz hzy hyx using 1
+          unfold weightedProjectorGap
+          ring
+  unfold weightedProjectorGap at h
+  rw [hn] at h
+  norm_num at h ⊢
+  linarith only [h]
 
 private theorem rowNormSq_nonneg (G : Matrix ι ι ℝ) (i : ι) : 0 ≤ rowNormSq G i :=
   Finset.sum_nonneg fun j _ => sq_nonneg (G i j)
@@ -460,6 +520,7 @@ end
 
 #print axioms sum_rowEfficiency_le_trace
 #print axioms sum_outer_rowEfficiency
+#print axioms projector_weighted_imbalance_le
 #print axioms endpoint_pair_mixture_lower
 #print axioms nonpositive_offset_gain_derivative_nonneg
 #print axioms inactive_own_input_moment_extensions

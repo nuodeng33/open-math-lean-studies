@@ -1,6 +1,6 @@
 # The three-feature frontier at every cap on intermediate activation intervals
 
-Let $q=1-S$, $v=q/3-q^2/4$, and let $A(q)$ be the row gain of the [optimized symmetric equilateral model](EQUILATERAL-ALL-SPARSITIES.md). For every $q\in[0.71999,0.86]$, the exact three-feature frontier is
+Let $q=1-S$, $v=q/3-q^2/4$, and let $A(q)$ be the row gain of the [optimized symmetric equilateral model](EQUILATERAL-ALL-SPARSITIES.md). For every $q\in[0.71999,0.88]$, the exact three-feature frontier is
 $$
 P_{3,2,1-q}(c)=
 \begin{cases}
@@ -175,3 +175,27 @@ python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.859
 ~~~
 
 The replays accept 28 slabs and one slab, respectively.
+
+## Sharing the single-donor budget through \(q=0.88\)
+
+For one row drawing slack with efficiency cutoff \(E\) and allowance \(\epsilon\), either \(KD\) pays the allowance or the other two efficiencies sum to at least \(T=2-E-\epsilon/K_{\rm lo}\). For a chosen spread \(s\ge0\), either both efficiencies are at least \(T/2-s\), or one is at least \(T/2+s\). The verifier checks that each of two donors saves \(\epsilon/2\) in the first case and the larger donor saves \(\epsilon\) in the second case. The comparisons for two or three slack rows are unchanged.
+
+Run the verifier with the common options below. Append the listed fifth-tier allowance \(\epsilon_5\) and use one spread flag per tier in the same order.
+
+~~~text
+--row-efficiency --nonnegative-offset --upper-hinge --tilted-local --activation-polynomial --tied-ratio-cap 13
+--efficiency-deficit-tier 91/200 8/100000 --efficiency-deficit-tier 149/400 193/1000000 --efficiency-deficit-tier 61/200 322/1000000 --efficiency-deficit-tier 6/25 492/1000000 --efficiency-deficit-tier 31/200 EPS5
+--efficiency-split-donor 13/1000 --efficiency-split-donor 1/50 --efficiency-split-donor 11/500 --efficiency-split-donor 7/250 --efficiency-split-donor 4/125
+~~~
+
+The narrow local box uses slope \(8/5\) and dimensions \(3/250,3/500\). The wider box uses slope \(9/5\) and dimensions \(1/50,9/1000\). Pass these as the bias slope and the two tilted box arguments.
+
+| Starting and ending arguments | Local box | \(\epsilon_5\) | Additional options | Accepted slabs |
+| --- | --- | --- | --- | ---: |
+| 0.86 0.87999 | Narrow | \(33/40000\) | --prefix-end 1174993/1350000 --width 3/8000 --jobs 4 | 28 |
+| 0.87 0.87999 | Narrow | \(33/40000\) | --prefix-end 0.87296 --width 3/8000 --jobs 4 | 8 |
+| 0.87296 0.875 | Wider | \(33/40000\) | --width 3/8000 --jobs 3 | 6 |
+| 0.875 0.87999 | Wider | \(8/10000\) | --width 3/8000 --jobs 4 | 14 |
+| 0.87999 0.88 | Narrow | \(8/10000\) | Defaults | 1 |
+
+The first prefix ends at \(1174993/1350000>0.87\), so the two prefixes overlap and the runs cover the whole interval.

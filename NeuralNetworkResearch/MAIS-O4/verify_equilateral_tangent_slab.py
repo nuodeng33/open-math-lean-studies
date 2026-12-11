@@ -65,17 +65,20 @@ def rational(expr,variables):
 
 
 def recenter(poly, center):
-    result={}
-    for exponents,c in poly.items():
-        pieces=[]
-        for e,m in zip(exponents,center):
-            pieces.append([comb(e,k)*m**(e-k) for k in range(e+1)])
-        for powers in product(*(range(e+1) for e in exponents)):
-            value=c
-            for items,k in zip(pieces,powers):
-                value*=items[k]
-            result[powers]=result.get(powers,Q(0))+value
-    return {powers:value for powers,value in result.items() if value}
+    for axis, midpoint in enumerate(center):
+        if not midpoint or not poly:
+            continue
+        degree=max(powers[axis] for powers in poly)
+        powers_of_midpoint=[midpoint**k for k in range(degree+1)]
+        basis=[tuple(comb(e,k)*powers_of_midpoint[e-k] for k in range(e+1))
+               for e in range(degree+1)]
+        result={}
+        for powers,coefficient in poly.items():
+            for power,weight in enumerate(basis[powers[axis]]):
+                key=powers[:axis]+(power,)+powers[axis+1:]
+                result[key]=result.get(key,Q(0))+weight*coefficient
+        poly={powers:coefficient for powers,coefficient in result.items() if coefficient}
+    return poly
 
 
 def recenter_ratio(pair, center):
@@ -155,8 +158,19 @@ def moment_derivatives(H,C,reference):
             for key,model in models.items()}
 
 
+def directional_derivative(poly, direction):
+    result={}
+    for powers,coefficient in poly.items():
+        for axis,weight in enumerate(direction):
+            power=powers[axis]
+            if power and weight:
+                key=powers[:axis]+(power-1,)+powers[axis+1:]
+                result[key]=result.get(key,Q(0))+coefficient*weight*power
+    return {powers:coefficient for powers,coefficient in result.items() if coefficient}
+
+
 def cleared_hessian(H,C,reference,row_efficiency,bias_slope,bias_tilt=Q(0),anisotropy=Q(0),
-                    anisotropy_penalty=Q(1)):
+                    anisotropy_penalty=Q(1),weighted_anisotropy=False):
     h,c = sp.cancel(U*V*H),sp.cancel(U*V*C)
     if row_efficiency:
         denominator=1+U*U+V*V
@@ -171,19 +185,34 @@ def cleared_hessian(H,C,reference,row_efficiency,bias_slope,bias_tilt=Q(0),aniso
     if bias_slope is not None:
         directions=sp.Matrix([[1,1,0],[-1,1,0],[0,sp.Rational(bias_slope),1]])
     # Clear the potential denominator, squaring it for the anisotropy correction.
-    extra=denominator if anisotropy else 1
-    anisotropy_term=(2*U-1)*(2*V-1)-sp.Rational(1-anisotropy_penalty)*(U+V-1)**2
-    third=extra*denominator*c*c+sp.Rational(anisotropy)*U*V*h*anisotropy_term
+    if weighted_anisotropy:
+        extra=denominator**3
+        anisotropy_term=sp.Rational(anisotropy_penalty)*denominator**2*(U+V-1)**2-sp.Rational(9,4)*(U-V)**2
+    else:
+        extra=denominator if anisotropy else 1
+        anisotropy_term=(2*U-1)*(2*V-1)-sp.Rational(1-anisotropy_penalty)*(U+V-1)**2
+    third=extra*denominator*c*c+sp.sympify(anisotropy)*U*V*h*anisotropy_term
     forms=(extra*denominator*U*V*h,extra*potential_numerator*U*V*h,third)
-    matrices=[directions.T*sp.hessian(form,ROW)*directions for form in forms]
-    def local_terms(expr):
-        terms=recenter(to_poly(expr,SHAPE),reference)
-        if bias_tilt:
-            terms=tilt_centered_poly(terms,bias_tilt)
-        return sorted(terms.items())
-    return {(i,j):[local_terms(mat[i,j])
-                   for mat in matrices]
+    polynomials=[recenter(to_poly(form,SHAPE),reference) for form in forms]
+    if bias_tilt:
+        polynomials=[tilt_centered_poly(poly,bias_tilt) for poly in polynomials]
+        for j in range(3):
+            directions[2,j]-=sp.Rational(bias_tilt)*(directions[0,j]+directions[1,j])
+    vectors=[tuple(Q(c) for c in directions.col(j)) for j in range(3)]
+    return {(i,j):[sorted(directional_derivative(directional_derivative(poly,vectors[i]),vectors[j]).items())
+                    for poly in polynomials]
             for i in range(3) for j in range(i,3)}
+
+
+def check_weighted_projector_bound():
+    # By symmetry sort the absolute coordinates and use their consecutive gaps.
+    a,b,c=sp.symbols("a b c")
+    x,y,z=a,a+b,a+b+c
+    h=x*x+y*y+z*z
+    cyclic=((x,y,z),(y,z,x),(z,x,y))
+    spread=sum((v-w)**2 for _,v,w in cyclic)
+    imbalance=sum(u*u*(v*v+w*w)**2*(v-w)**2 for u,v,w in cyclic)
+    assert all(t>=0 for t in sp.Poly(4*h**3*spread-27*imbalance,a,b,c).coeffs())
 
 
 def model_at_bias(models,bias):
@@ -375,15 +404,20 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
                 polynomial_local,row_efficiency,nonnegative_offset,bias_tilt,extend_own_hinge=False,
                 efficiency_balance=None,efficiency_tiers=None,tied_ratio_cap=None,paired_tier_donors=False,
                 rank_deficit_donors=False,four_line_donor=False,efficiency_deficit_tiers=None,
-                rank_deficit_donor_disks=False,tilted_box=None,anisotropy=Q(0),anisotropy_penalty=Q(1),activation_polynomial=False):
+                rank_deficit_donor_disks=False,tilted_box=None,anisotropy=Q(0),anisotropy_penalty=Q(1),
+                activation_polynomial=False,anisotropy_slope=Q(0),anisotropy_origin=Q(0),
+                weighted_anisotropy=False,split_donor_spreads=None):
     qc=(qlo+qhi)/2
     qi=Interval(qlo,qhi)
     bi,Ac,Kc,A_der,K_der=moving_reference(qi,stationary,models,limits)
     A=Ac+A_der*(qi-qc)
     tangent=Kc+K_der*(qi-qc)
+    anisotropy_range=anisotropy+anisotropy_slope*(qi-anisotropy_origin)
     if row_efficiency:
         if tangent.lo<=0:raise Uncertified("row-efficiency tangent sign")
-        deficit_charge=7*anisotropy_penalty*anisotropy/(2*anisotropy_penalty-1)
+        projector_factor=Q(1,3) if weighted_anisotropy else Q(1,2)
+        perturbation_factor=Q(101,18) if weighted_anisotropy else Q(7,2)
+        deficit_charge=perturbation_factor*anisotropy_penalty*anisotropy_range.hi/(anisotropy_penalty-projector_factor)
         if deficit_charge>=tangent.lo:
             raise Uncertified("anisotropy allowance exceeds the rank-deficit slope")
     elif tangent.hi>=0:
@@ -477,7 +511,11 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
         "extendOwnHinge":extend_own_hinge,
         "rowEfficiency":row_efficiency,
         "anisotropy":float(anisotropy),
+        "anisotropyRange":nodeset(anisotropy_range) if anisotropy_slope else None,
+        "anisotropyCenter":float(anisotropy+anisotropy_slope*(qc-anisotropy_origin)),
+        "anisotropySlope":float(anisotropy_slope),
         "anisotropyPenalty":float(anisotropy_penalty),
+        "weightedAnisotropy":weighted_anisotropy,
         "efficiencyBalance":list(map(float,efficiency_balance)) if efficiency_balance else None,
         "efficiencyTiers":[list(map(float,tier)) for tier in efficiency_tiers] if efficiency_tiers else None,
         "pairedTierDonors":paired_tier_donors,
@@ -489,6 +527,11 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
             if efficiency_deficit_tiers else None,
         "rankDeficitDonorDisks":rank_deficit_donor_disks,
         "activationPolynomial":activation_polynomial,
+        "efficiencySplitDonors":[
+            [float(1-cutoff/2-slack/(2*tangent.lo)-spread),
+             float(1-cutoff/2-slack/(2*tangent.lo)+spread)]
+            for (cutoff,slack),spread in zip(efficiency_deficit_tiers,split_donor_spreads)
+        ] if split_donor_spreads else None,
         "nonnegativeOffset":nonnegative_offset,
         "localBiasTilt":float(bias_tilt),
         "localModel":{":".join(map(str,key)):[[[*powers,float(c)] for powers,c in poly] for poly in model]
@@ -524,9 +567,13 @@ def main():
     parser.add_argument("--polynomial-local",action="store_true")
     parser.add_argument("--row-efficiency",action="store_true")
     parser.add_argument("--anisotropy-compensation",type=Q,default=Q(0),
-                        help="use an aggregate correction for unequal off ratios")
+                        help="use an aggregate correction for unequal off ratios at LO")
+    parser.add_argument("--anisotropy-slope",type=Q,default=Q(0),
+                        help="change the aggregate correction linearly with activation")
     parser.add_argument("--anisotropy-penalty",type=Q,default=Q(1),
                         help="penalize joint changes in both ratios in the aggregate correction")
+    parser.add_argument("--weighted-anisotropy",action="store_true",
+                        help="weight the imbalance by the square of the relative efficiency")
     parser.add_argument("--balance-efficiency",nargs=2,type=Q,metavar=("RATIO","SLACK"),
                         help="compensate the slack of large-ratio rows using a distinct small-ratio row")
     parser.add_argument("--efficiency-tier",action="append",nargs=2,type=Q,metavar=("RATIO","SLACK"),
@@ -541,6 +588,8 @@ def main():
                         metavar=("EFFICIENCY","SLACK"),help="allocate slack below decreasing efficiency thresholds")
     parser.add_argument("--rank-deficit-donor-disks",action="store_true",
                         help="use the three-row donor efficiency disk instead of its containing square")
+    parser.add_argument("--efficiency-split-donor",action="append",type=Q,metavar="SPREAD",
+                        help="use two half-slack donors or one full-slack donor for the corresponding efficiency tier")
     parser.add_argument("--activation-polynomial",action="store_true",
                         help="preserve centered activation cancellations in the exterior and local Hessian")
     parser.add_argument("--nonnegative-offset",action="store_true")
@@ -563,12 +612,20 @@ def main():
     bias_tilt=args.local_bias_slope/2 if args.tilted_local else Q(0)
     row_efficiency=args.row_efficiency
     anisotropy=args.anisotropy_compensation
+    anisotropy_slope=args.anisotropy_slope
     anisotropy_penalty=args.anisotropy_penalty
-    if anisotropy<0 or (anisotropy and (not row_efficiency or args.balance_efficiency
+    anisotropy_end=anisotropy+anisotropy_slope*(args.hi-args.lo)
+    use_anisotropy=bool(anisotropy or anisotropy_slope)
+    if min(anisotropy,anisotropy_end)<0 or (use_anisotropy and (not row_efficiency or args.balance_efficiency
             or args.efficiency_tier or args.efficiency_deficit_tier)):
-        parser.error("anisotropy compensation requires row efficiency without another slack rule")
-    if not Q(1,2)<anisotropy_penalty<=1 or (anisotropy_penalty!=1 and not anisotropy):
-        parser.error("--anisotropy-penalty requires anisotropy compensation and a value in (1/2, 1]")
+        parser.error("anisotropy compensation must be nonnegative and requires row efficiency without another slack rule")
+    minimum_penalty=Q(1,3) if args.weighted_anisotropy else Q(1,2)
+    if not minimum_penalty<anisotropy_penalty<=1 or ((args.weighted_anisotropy or anisotropy_penalty!=1)
+                                                   and not use_anisotropy):
+        parser.error(f"the selected anisotropy correction requires a penalty in ({minimum_penalty}, 1]")
+    if args.weighted_anisotropy:
+        check_weighted_projector_bound()
+    anisotropy_model=sp.Rational(anisotropy)+sp.Rational(anisotropy_slope)*(q-sp.Rational(args.lo))
     if args.balance_efficiency:
         cutoff,slack=args.balance_efficiency
         if not row_efficiency or cutoff<=1 or slack<=0:
@@ -594,6 +651,10 @@ def main():
         if not 0<cutoffs[-1]<=cutoffs[0]<Q(2,3) or min(slacks)<=0 or any(
                 a<=b for a,b in zip(cutoffs,cutoffs[1:])):
             parser.error("efficiency thresholds must strictly decrease below 2/3 and slacks must be positive")
+    if args.efficiency_split_donor and (not args.efficiency_deficit_tier or
+            len(args.efficiency_split_donor)!=len(args.efficiency_deficit_tier) or
+            min(args.efficiency_split_donor)<0):
+        parser.error("use one nonnegative split-donor spread per efficiency-deficit tier")
     if args.rank_deficit_donor_disks and (not args.rank_deficit_donors or args.four_line_donor):
         parser.error("--rank-deficit-donor-disks requires three-row rank-deficit donors")
     if args.extend_own_hinge and row_efficiency:
@@ -640,10 +701,11 @@ def main():
                     for a,b in product((False,True),repeat=2)
                     for key,value in cleared_hessian(
                         *row_moments(a,b),reference,row_efficiency,args.local_bias_slope,bias_tilt,
-                        anisotropy,anisotropy_penalty).items()}
+                        anisotropy_model,anisotropy_penalty,args.weighted_anisotropy).items()}
     elif polynomials:
         translated=cleared_hessian(*symmetric_moments[upper],reference,row_efficiency,
-                                  args.local_bias_slope,bias_tilt,anisotropy,anisotropy_penalty)
+                                  args.local_bias_slope,bias_tilt,anisotropy_model,anisotropy_penalty,
+                                  args.weighted_anisotropy)
     else:
         translated=moment_derivatives(*symmetric_moments[upper],reference)
     n=ceil((args.hi-args.lo)/args.width)
@@ -667,7 +729,8 @@ def main():
                             row_efficiency,args.nonnegative_offset,bias_tilt,args.extend_own_hinge,
                             args.balance_efficiency,args.efficiency_tier,args.tied_ratio_cap,args.paired_tier_donors,
                             args.rank_deficit_donors,args.four_line_donor,args.efficiency_deficit_tier,
-                            args.rank_deficit_donor_disks,args.tilted_local_box,anisotropy,anisotropy_penalty,args.activation_polynomial)
+                            args.rank_deficit_donor_disks,args.tilted_local_box,anisotropy,anisotropy_penalty,
+                            args.activation_polynomial,anisotropy_slope,args.lo,args.weighted_anisotropy,args.efficiency_split_donor)
             except Uncertified as error:
                 if hi-lo<=Q(1,2**20):raise
                 midpoint=(lo+hi)/2

@@ -113,9 +113,46 @@ function moments(U,V,B,pA,pB) {
    return [H,C,h,c,H0,C0,HQ,CQ,Hgroup,Cgroup];
 }
 const T0=rowEfficiency?sub(A,div(mul(two,K),point(3))):add(A,scale(K,2));
-const anisotropy=fixture.anisotropy?around(fixture.anisotropy,fixture.anisotropy):null;
+const anisotropy=fixture.anisotropyRange?around(...fixture.anisotropyRange)
+   :fixture.anisotropy?around(fixture.anisotropy,fixture.anisotropy):null;
 const anisotropyPenalty=fixture.anisotropyPenalty??1;
+const anisotropyCenter=fixture.anisotropyCenter===undefined?anisotropy
+   :around(fixture.anisotropyCenter,fixture.anisotropyCenter);
+const anisotropySlope=fixture.anisotropySlope?around(fixture.anisotropySlope,fixture.anisotropySlope):zero;
+function efficiencyScaledQuadratic(u,v,p,N,n1,n2,n11,n12,degree){
+   const f=pow(p,degree),fNext=mul(f,p),fSecond=mul(fNext,p);
+   const linearScale=-2*degree,quadraticScale=4*degree*(degree+1);
+   const f1=scale(mul(u,fNext),linearScale),f2=scale(mul(v,fNext),linearScale);
+   const own=x=>add(scale(fNext,linearScale),scale(mul(square(x),fSecond),quadraticScale));
+   return {value:mul(N,f),
+      grad:[add(mul(n1,f),mul(N,f1)),add(mul(n2,f),mul(N,f2)),zero],
+      hess:[add(add(mul(n11,f),scale(mul(n1,f1),2)),mul(N,own(u))),
+            add(add(mul(n12,f),add(mul(n1,f2),mul(n2,f1))),
+                scale(mul(N,mul(mul(u,v),fSecond)),quadraticScale)),
+            add(add(mul(n11,f),scale(mul(n2,f2),2)),mul(N,own(v)))]};
+}
+function anisotropyTaylor(u,v){
+   const k=around(anisotropyPenalty,anisotropyPenalty);
+   const m=sub(add(u,v),one),d=sub(u,v),p=div(one,efficiencyDen(u,v));
+   const n1=scale(sub(d,mul(k,m)),2),n2=scale(sub(scale(d,-1),mul(k,m)),2);
+   if(!fixture.weightedAnisotropy){
+      return efficiencyScaledQuadratic(u,v,p,sub(square(d),mul(k,square(m))),n1,n2,
+         scale(sub(one,k),2),scale(add(one,k),-2),2);
+   }
+   const imbalance=efficiencyScaledQuadratic(u,v,p,square(d),scale(d,2),scale(d,-2),two,point(-2),4);
+   const center=efficiencyScaledQuadratic(u,v,p,square(m),scale(m,2),scale(m,2),two,two,2);
+   const combined=(x,y)=>sub(scale(x,9/4),mul(k,y));
+   return {value:combined(imbalance.value,center.value),
+      grad:imbalance.grad.map((x,i)=>combined(x,center.grad[i])),
+      hess:imbalance.hess.map((x,i)=>combined(x,center.hess[i]))};
+}
 function anisotropyCorrection(u,v){
+   if(fixture.weightedAnisotropy){
+      const p2=div(one,square(efficiencyDen(u,v)));
+      const imbalance=scale(mul(p2,square(sub(u,v))),9/4);
+      const k=around(anisotropyPenalty,anisotropyPenalty);
+      return mul(mul(anisotropy,p2),sub(imbalance,mul(k,square(sub(add(u,v),one)))));
+   }
    const product=mul(sub(scale(u,2),one),sub(scale(v,2),one));
    const centerWeight=sub(one,around(anisotropyPenalty,anisotropyPenalty));
    const factor=sub(product,mul(centerWeight,square(sub(add(u,v),one))));
@@ -136,12 +173,12 @@ function reject(box,pA,pB,shift,efficiencyRange){
       const p=restrictEfficiency([UI,VI],efficiencyRange);
       if(p[0]>p[1])return true;
    }
-   if(anisotropy){
-      const correction=anisotropyCorrection(UI,VI);
-      shift=add(shift,point(correction[0]));
-   }
+   const correction=anisotropy?anisotropyCorrection(UI,VI):zero;
+   const useAnisotropyTaylor=anisotropy&&pA===0&&pB===0&&
+       UI[0]>=.4&&UI[1]<=.6&&VI[0]>=.4&&VI[1]<=.6;
+   if(anisotropy&&!useAnisotropyTaylor)shift=add(shift,point(correction[0]));
    if(BI[0]>=add(UI,VI)[1])return true; // affine checked separately
-   const T=add(add(A,mul(K,potential(UI,VI))),shift);
+   const T=add(add(add(A,mul(K,potential(UI,VI))),shift),useAnisotropyTaylor?correction:zero);
    if(rowEfficiency && T[0]>div(q,point(3))[1])return true;
    if(BI[1]<0 && T[0]>div(mul(sub(one,mul(square(point(BI[1])),point(-BI[1]))),q),point(3))[1])return true;
    const center=box.map(z=>point((z[0]+z[1])*.5));
@@ -149,11 +186,18 @@ function reject(box,pA,pB,shift,efficiencyRange){
    const [U,V,B]=center;
    const [H,C,h,c,H0,C0,HQ,CQ,Hgroup,Cgroup]=moments(U,V,B,pA,pB);
    const P=potential(U,V);
-   const Tmid=add(add(A,mul(K,P)),shift);
-   const Tcenter=add(add(Ac,mul(Kc,P)),shift), Tq=add(Ad,mul(Kd,P));
+   let Tmid=add(add(A,mul(K,P)),shift);
+   let Tcenter=add(add(Ac,mul(Kc,P)),shift), Tq=add(Ad,mul(Kd,P));
    // Preserve the cancellation at the center activation before bounding
    // the change in TH-C^2 using its activation derivative.
    const t=[mul(K,potentialDerivative(U,V)),mul(K,potentialDerivative(V,U)),zero];
+   if(useAnisotropyTaylor){
+      const shape=anisotropyTaylor(U,V);
+      Tmid=add(Tmid,mul(anisotropy,shape.value));
+      Tcenter=add(Tcenter,mul(anisotropyCenter,shape.value));
+      Tq=add(Tq,mul(anisotropySlope,shape.value));
+      for(let j=0;j<2;j++)t[j]=add(t[j],mul(anisotropy,shape.grad[j]));
+   }
    const mid0=sub(mul(Tcenter,H0),square(C0));
    const mder=sub(add(mul(Tq,H),mul(Tmid,HQ)),scale(mul(C,CQ),2));
    const initial=sub(mid0,scale(qrad,maxabs(mder)));
@@ -177,7 +221,13 @@ function reject(box,pA,pB,shift,efficiencyRange){
                  scale(square(radii[1]),maxabs(efficiencyHessianOwn(VI,UI)))),
              scale(mul(radii[0],radii[1]),2*maxabs(efficiencyHessianCross(UI,VI))))
        : add(scale(square(radii[0]),maxabs(ps2(UI))),scale(square(radii[1]),maxabs(ps2(VI))));
-   const E2=scale(mul(point(maxabs(K)),hessianRemainder),.5);
+   let E2=scale(mul(point(maxabs(K)),hessianRemainder),.5);
+   if(useAnisotropyTaylor){
+      const [own,cross,other]=anisotropyTaylor(UI,VI).hess;
+      const diag=add(scale(square(radii[0]),maxabs(own)),scale(square(radii[1]),maxabs(other)));
+      const mixed=scale(mul(radii[0],radii[1]),2*maxabs(cross));
+      E2=add(E2,scale(mul(point(maxabs(anisotropy)),add(diag,mixed)),.5));
+   }
    const penalty=add(add(mul(E2,H),mul(add(D(t),E2),D(h))),add(scale(mul(C,C2),2),square(add(D(c),C2))));
    if(lower1[0]>penalty[1])return true;
    return !usedPolynomial&&smallBox(radii)&&
@@ -474,8 +524,14 @@ function exteriorComparisons(){
       for(const [i,[cutoff,slack,donorFloor]] of tiers.entries()){
          const next=i+1<tiers.length?tiers[i+1][0]:0;
          const epsilon=around(slack,slack);
-         comparisons.push({ratios:range,shift:epsilon,efficiencyRange:around(next,cutoff)},
-             {ratios:range,shift:scale(epsilon,-1),efficiencyRange:around(donorFloor,1)});
+         comparisons.push({ratios:range,shift:epsilon,efficiencyRange:around(next,cutoff)});
+         if(fixture.efficiencySplitDonors){
+            const [halfFloor,fullFloor]=fixture.efficiencySplitDonors[i];
+            comparisons.push({ratios:range,shift:scale(epsilon,-.5),efficiencyRange:around(halfFloor,1)},
+                 {ratios:range,shift:scale(epsilon,-1),efficiencyRange:around(fullFloor,1)});
+         }else{
+            comparisons.push({ratios:range,shift:scale(epsilon,-1),efficiencyRange:around(donorFloor,1)});
+         }
       }
       for(const [floor,slack] of fixture.efficiencyPairDonors??[]){
          comparisons.push({ratios:range,shift:scale(around(slack,slack),-1),efficiencyRange:around(floor,1)});

@@ -101,6 +101,19 @@ The local Hessian and nonlinear exterior row comparison (3) are certified on \([
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.69999 0.70001 --row-efficiency --nonnegative-offset --anisotropy-compensation 1/1024 --local-bias-slope 63/50 --tilted-local --tilted-local-box 1/250 1/2000
 ```
 
+The adjacent intervals \([0.70001,0.70101]\) and \([0.70101,0.70201]\) are each certified in eight adaptive rational slabs with the larger correction \(B=1/512\) and the tighter affine bound. Together these establish the plateau for \(q\in[0.69999,0.70201]\).
+
+```text
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.70001 0.70101 --row-efficiency --nonnegative-offset --anisotropy-compensation 1/512 --local-bias-slope 63/50 --tilted-local --tilted-local-box 3/200 1/1000 --width 1/1000
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.70101 0.70201 --row-efficiency --nonnegative-offset --anisotropy-compensation 1/512 --local-bias-slope 63/50 --tilted-local --tilted-local-box 1/100 3/1000 --width 1/1000
+```
+
+The general correction \(B p^2[(u-v)^2-\kappa(u+v-1)^2]\), with \(B=1/400\), \(\kappa=11/20\), gives the adjoining \([0.70201,0.70401]\) in four exact slabs. Its allowance in (1) is \(77/800\), below the tangent slope on the certified range. The resulting contiguous interval is \([0.69999,0.70401]\).
+
+```text
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.70201 0.70401 --row-efficiency --nonnegative-offset --anisotropy-compensation 1/400 --anisotropy-penalty 11/20 --local-bias-slope 63/50 --tilted-local --tilted-local-box 7/500 3/1000 --activation-polynomial --width 1/500
+```
+
 ## Certified interval at activation thirteen twentieths
 
 For \(\kappa=3/4\), replace the correction in (3) by \(B(d^2-\kappa m^2)\). This keeps the same first derivatives at the equilateral row. Summing the certified row inequalities now bounds the total gain by
@@ -116,3 +129,59 @@ python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.649
 ~~~
 
 Each of the two commands accepts one rational slab. The interval between the two certified regions is a separate proof obligation.
+
+## Activation-dependent coefficients
+
+The argument is pointwise in \(q\), so \(B\) can vary affinely with activation. The local polynomial uses the exact affine formula, and the outer comparisons retain intervals for \(B(q)\). In the all-negative row near equilateral, the exterior Taylor bound can also differentiate the correction in \(q,u,v\), with the linear coefficient \(B'(q)\) included in the activation derivative.
+
+The following command establishes the entire frontier on \([0.67499,0.67624]\) in eight accepted rational slabs.
+
+~~~text
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.67499 0.67624 --row-efficiency --nonnegative-offset --anisotropy-compensation 13/4000 --anisotropy-slope=-9/100 --anisotropy-penalty 3/4 --local-bias-slope 61/50 --tilted-local --tilted-local-box 3/250 1/500 --activation-polynomial --width 1/1600 --jobs 2
+~~~
+
+## Weighting the imbalance by row efficiency
+
+Define \(e_i=(3/2)p_i d_i\) and \(e_i^*=(3/2)s_i d_i^*\), with \(s_i=1-x_i^2\) as above. For a unit projector normal with nonnegative coordinates \(x_i\),
+\[
+\|e^*\|^2\le \tfrac13\|m^*\|^2.
+\tag{4}
+\]
+Here \(\|m^*\|^2=3-X^2=\sum_{\rm cyc}(x_j-x_k)^2\). To prove (4), write \(h=\sum_i x_i^2\) and clear the homogeneous polynomial inequality to
+\[
+4h^3\sum_{\rm cyc}(x_j-x_k)^2-
+27\sum_{\rm cyc}x_i^2(x_j^2+x_k^2)^2(x_j-x_k)^2\ge0.
+\]
+It is symmetric. Substitute the sorted coordinates \(a,a+b,a+b+c\) with \(a,b,c\ge0\). All 35 power coefficients are nonnegative. The verifier checks this expansion, and [Lean](../Formal/MAISO4RowEfficiency.lean) checks the normalized inequality using the same sorted coordinates. The factor \(1/3\) is sharp in the limit near \(x_1=x_2=x_3=1/\sqrt3\). Indeed, on \(\sum \dot x_i=0\), the leading quadratic terms of \(\|e^*\|^2\) and \(\|m^*\|^2\) are \(\|\dot x\|^2\) and \(3\|\dot x\|^2\), respectively.
+
+For the defect bound, set \(\alpha=1/\sqrt3\). With the notation of (2), the perturbation of \(e_i\) is \((3/2)[p_i(w_{i,1}-w_{i,2})-\delta_i d_i^*]\), and the perturbation of \(m_i\) is \(w_{i,1}+w_{i,2}+\delta_i\). Apply Cauchy–Schwarz to these two perturbations tested against unit vectors \(\xi,\eta\), using
+\[
+\sum_i (w_{i,1}-w_{i,2})^2+(w_{i,1}+w_{i,2})^2+2\delta_i^2\le2\mathcal D.
+\]
+The squared dual coefficient for row \(i\) is
+\[
+\tfrac94p_i^2\xi_i^2+\alpha^2\eta_i^2
++\tfrac12(-\tfrac32 d_i^*\xi_i+\alpha\eta_i)^2 .
+\]
+It is at most \((9/4)\xi_i^2+(5/9)\eta_i^2\). Indeed \(p_i\le s_i\) and \((d_i^*)^2\le s_i(1-s_i)\). The diagonal coefficient of \(\xi_i^2\) is at most \(9(s_i^2+s_i)/8\), and the cross term is bounded by
+\[
+\tfrac{3\alpha}{2}|d_i^*\xi_i\eta_i|
+\le \tfrac98(1-s_i)(2+s_i)\xi_i^2+\tfrac1{18}\eta_i^2 .
+\]
+The latter is Young's inequality, since \((3/4)s_i(1-s_i)\le(1-s_i)(2+s_i)/4\). Summing the dual bound proves
+\[
+\|e-e^*\|+\alpha\|m-m^*\|\le\sqrt{\tfrac{101}{18}\mathcal D}.
+\]
+Combining this estimate with (4) and completing the square yields, for \(\kappa>1/3\),
+\[
+\sum_i(e_i^2-\kappa m_i^2)\le
+\frac{101\kappa}{18(\kappa-1/3)}\mathcal D .
+\tag{5}
+\]
+The corresponding row correction is \(B[(9/4)p^4(u-v)^2-\kappa p^2(u+v-1)^2]\). Its negative part is bounded by \(B\min(1,2p)\) for \(\kappa\le1\), since \(|u+v-1|\le1+u^2+v^2\) and \((u+v-1)^2\le2(1+u^2+v^2)\). Thus the same affine precheck applies. The local test clears the fourth power of the efficiency denominator. If the row comparison passes and the deficit charge in (5) times \(B\) is below \(K\), the unrestricted optimum is equilateral.
+
+On \([0.63499,0.635]\) the weighted bound certifies the full equilateral plateau with \(B=3/400\) and \(\kappa=3/5\), accepting one exact slab.
+
+~~~text
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.63499 0.635 --row-efficiency --nonnegative-offset --weighted-anisotropy --anisotropy-compensation 3/400 --anisotropy-penalty 3/5 --local-bias-slope 6/5 --tilted-local --tilted-local-box 1/250 1/2000 --activation-polynomial
+~~~
