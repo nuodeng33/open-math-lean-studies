@@ -67,6 +67,7 @@ function activationPolynomialLower(Tcenter,Tq,Hgroup,Cgroup){
    return result;
 }
 const referenceCurve=fixture.weightedBridge?.coefficients.map(poly=>poly.map(c=>around(...c)));
+const bridgeWeighted=fixture.weightedBridge?.weightedAnisotropy ?? true;
 const referenceCurveRadius=referenceCurve&&around(fixture.weightedBridge.activationRadius,fixture.weightedBridge.activationRadius);
 const qRadiusPowers=referenceCurve&&Array.from({length:4},(_,i)=>pow(referenceCurveRadius,i));
 function convolution(a,b){
@@ -329,9 +330,9 @@ function affineQuadraticPositive(){
 function verifyAffine(ratios,shift,efficiencyRange,maxSquared,donorSlope=zero){
    if(referenceCurve){
       // The Python bridge proof certifies the unshifted affine bound.
-      assert(fixture.integratedLocal && fixture.weightedAnisotropy && rowEfficiency);
+      assert(fixture.integratedLocal && rowEfficiency && fixture.weightedAnisotropy===bridgeWeighted);
       assert(shift[0]===0 && shift[1]===0 && !efficiencyRange && !maxSquared && donorSlope===zero);
-      console.log("weighted bridge affine comparison certified");
+      console.log(bridgeWeighted?"weighted bridge affine comparison certified":"moving bridge affine comparison certified");
       return;
    }
    if(rowEfficiency){
@@ -403,6 +404,8 @@ const biasTilt=fixture.localBiasTilt?around(fixture.localBiasTilt,fixture.localB
 const integratedLocal=fixture.integratedLocal;
 const integratedBox=integratedLocal?.box.map(span=>within(...span));
 const integratedBeta=integratedLocal&&around(...integratedLocal.betaBracket);
+const integratedBiasTilt=fixture.weightedBridge?.biasTilt;
+const integratedTilt=integratedBiasTilt===undefined?null:around(integratedBiasTilt,integratedBiasTilt);
 
 function encloses(box,coordinates){
    return coordinates.every((x,i)=>x[0]>=box[i][0]&&x[1]<=box[i][1]);
@@ -412,7 +415,7 @@ function inLocalBox(box){
    const [u,v,b]=box;
    if(integratedLocal){
       const x=scale(sub(u,v),.5), y=scale(sub(add(u,v),one),.5);
-      return encloses(integratedBox,[x,y,sub(sub(b,integratedBeta),y)]);
+      return encloses(integratedBox,[x,y,sub(sub(b,integratedBeta),integratedTilt?mul(integratedTilt,y):y)]);
    }
    const coordinates=biasTilt?[u,v,sub(b,mul(biasTilt,sub(add(u,v),one)))]:box;
    return locals.some(local=>encloses(local,coordinates));
@@ -568,9 +571,9 @@ function verifyLocal(){
 }
 
 if(integratedLocal){
-    // The Python driver verifies the weighted integrated Hessian before supplying the box.
-    assert(rowEfficiency && fixture.weightedAnisotropy && locals.length===0);
-    console.log("weighted integrated local box");
+    // The Python driver verifies the integrated row margin before supplying the box.
+    assert(rowEfficiency && fixture.weightedAnisotropy===bridgeWeighted && locals.length===0);
+    console.log(bridgeWeighted?"weighted integrated local box":"integrated local box");
 }else if(fixture.scaledLocal){
     // The Python driver proves a common scaled Hessian and bounds the moving reference.
     assert(fixture.extendOwnHinge && !rowEfficiency && !biasTilt);

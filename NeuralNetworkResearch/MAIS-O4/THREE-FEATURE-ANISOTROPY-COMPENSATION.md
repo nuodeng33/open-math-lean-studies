@@ -135,7 +135,7 @@ On \([0.64999,0.65]\), the verifier uses \(B=11/2000\). It centers the bias box 
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.64999 0.65 --row-efficiency --nonnegative-offset --anisotropy-compensation 11/2000 --anisotropy-penalty 3/4 --local-bias-slope 6/5 --tilted-local --tilted-local-box 1/250 1/2000
 ~~~
 
-This command accepts one rational slab. The interval from this region to the higher verified intervals remains a proof obligation.
+This command accepts one rational slab. It joins the two moving-reference bands below.
 
 ## Activation-dependent coefficients
 
@@ -223,4 +223,13 @@ The exterior check bounds \(A\) from below by its value at \(\widehat\beta\), an
 
 ~~~text
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py .62501 .63499 --row-efficiency --nonnegative-offset --weighted-anisotropy --anisotropy-compensation 32997/4000000 --anisotropy-slope=-3/40 --anisotropy-penalty 29/50 --integrated-weighted-local --activation-polynomial --tied-ratio-cap 7 --width 1/1000 --jobs 2
+~~~
+
+### Continuous extension through activation 0.67624
+
+Two further bands use the same moving-root method. On \([.635,.64999]\), use the weighted imbalance with \(B(q)=3/400-2(q-.635)/15\), \(\kappa=3/5\), and the bias coordinate \(b=\beta_*+11y/10+t\). On \([.65,.67499]\), use the ordinary imbalance from (3), with \(B(q)=11/2000-3(q-.65)/50\), \(\kappa=5/8\) and \(b=\beta_*+6y/5+t\). The rational quartic bias proxies in the replay enclose the stationary root within \(10^{-6}\). The checker verifies the affine and aggregate inequalities, the local margin and the bias clamp. The two exterior comparisons accept 15 and 25 exact slabs, respectively, with all adjacent endpoints checked. This joins the certified slabs at \(.635,.65,.67499\) to give the equilateral plateau on \([.62499,.67624]\).
+
+~~~text
+python -B NeuralNetworkResearch/MAIS-O4/verify_middle_activation_bridges.py weighted --jobs 2
+python -B NeuralNetworkResearch/MAIS-O4/verify_middle_activation_bridges.py efficiency --jobs 2
 ~~~
