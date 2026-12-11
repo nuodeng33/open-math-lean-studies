@@ -1,5 +1,7 @@
 # Explicit unit critical cap for three planar features
 
+[Section 3](#3-extension-through-activation-0001) strengthens the certified range to \(0<q\le1/1000\).
+
 Let \(q=1-S\), \(0<q\le 1/10000\). In the tied ReLU problem with three features and two hidden dimensions, every unconstrained optimizer is an antipodal pair and one orthogonal unit singleton. Consequently
 \[
 c^*(3,2,1-q)=1,\qquad P_{3,2,1-q}(1)=F_2(1-q),
@@ -118,3 +120,115 @@ To bound the entry change, project the two unit pair directions onto the singlet
 This uses \((p_1+p_2)^2\le2(r_1+r_2)\) and rationalizing the square-root difference. As \(r_i=g_{i3}^2/(a_i a_3)\), the entry change is at most \((103/100)U\). The pair cost is thus at most \((1957/5000)q^2 U\), strictly below \((119/100)qv U\) for \(U>0\) and \(q\le1/10000\).
 
 Every optimizer has \(U=0\), and the planar rank bound and \(g_{12}<0\) force exact antipodality. The isolated singleton in an optimizer must have squared length one and bias zero because it can reconstruct exactly. The remaining two rows have the isolated one-axis optimum, giving the stated value. Every unconstrained optimizer has coherence one, so attainment under each cap excludes equality to its loss at any \(c<1\).
+
+## 3. Extension through activation 0.001
+
+The same exact conclusion holds for \(0<q\le1/1000\). Two estimates enlarge the range. In the doubleton comparison only a shortfall in the magnitude of a negative entry matters. In the interference removal, the curvature loss is averaged against the centered input through a third-moment bound.
+
+Retain the definitions of \(D,T,Q_i,H,P,\rho\) from Section 1, and put \(d=\sqrt D\). The initial singleton bounds give \(d\le19/1000\), \(39/50\le a_i\le61/50\), and \(|b_i|\le106/1000\). To obtain the length and bias bounds, use the same two sample intervals with \(\delta\le53/1000\). On this box \((a_i+1)/(3a_i^2)<1\), so \(U_i\ge(9/16)Q_i\). Consequently
+\[
+\|(a_i-1)_i\|_2\le\tfrac{14}3 d,\qquad |b_i|\le\tfrac83\sqrt{U_i},\qquad
+\|P\|_F^2\le76D.
+\]
+The last inequality uses (1) and the minimum squared length \(39/50\).
+
+### One-sided doubleton localization
+
+If \(P=0\), the planar rank condition gives \(\rho=1\). Otherwise \(H\) has at most two edges. Its Perron eigenvalue squared is the sum of the squared negative normalized entries. The unit-diagonal Gram determinant equation with normalized off entries \(g_1,g_2,g_3\) is \(1=\sum g_i^2-2g_1g_2g_3\). With one negative entry, the product term can add at most the sum of the squared positive entries, since the negative magnitude is at most one and \(2xy\le x^2+y^2\). With two negative entries the product term is nonpositive. With no negative entry the same equation would require the sum of the squared positive entries to be at least one, contrary to \(\|P\|_F^2\le76D\). Thus in all cases
+\[
+ 1-\rho^2\le\|P\|_F^2,\qquad \rho>49/50,\qquad
+ (1-\rho)_+\le39D.
+\]
+
+For a negative entry the absolute ideal residual at normalized interference \(h=\tilde h_{ij}\) is \(\min(x,hy)\). Comparing first to the same ideal row with interference \(|g_{ij}|\) gives an error at most \((h-|g_{ij}|)_+y\). Comparing that intermediate row to the actual row gives the additional pointwise error \(|(a_i-1)x+b_i|\). For a nonnegative entry the ideal residual is zero. Therefore (3) holds with its final norm replaced by
+\[
+\big\|\tilde h_{ij}(1-\rho\sqrt{a_i a_j})_+\big\|_2 .
+\]
+Here the norm runs over directed pairs. If \(C\) bounds both derivatives of the geometric mean on the squared-length box and \(A_{\max}\) is its upper endpoint, this norm is at most
+\[
+2C\|(a_i-1)_i\|_2+\sqrt2\,A_{\max}(1-\rho)_+ .
+\]
+Indeed, the positive shortfall is bounded by \(C(|a_i-1|+|a_j-1|)+A_{\max}(1-\rho)_+\). Each row of \(\tilde H\) has squared norm at most one and its total squared norm is at most two.
+
+Using \(C=2/3\), the two discrepancy terms are at most \((13/2)d\). The singleton-doubleton budget still gives (4). Since \(F\ge1\), concavity of the square root in its first bound gives
+\[
+d^2\le\frac{2q}{\sqrt3 S^{3/2}}
+  \left(Md+\frac{1/\sqrt S-1}{\sqrt3}\right)
+ \le \tfrac65 Mqd+\tfrac7{10}q^2 .
+\]
+Here \(1/\sqrt S\le1+q\), and the other two constants use \(q\le1/1000\). With \(M=13/2\) the inequality implies \(d<8q\).
+
+This estimate improves the box to \(24/25\le a_i\le26/25\) and \(|b_i|\le22/1000\). Recomputing the same bounds gives \(U_i\ge(93/100)Q_i\), \(\|(a_i-1)_i\|_2\le(18/5)d\), and \(|b_i|\le(52/25)\sqrt{U_i}\). Now (1) gives \(\|P\|_F^2\le(63/2)D\), so \(\rho>99/100\) and \((1-\rho)_+\le16D\). With \(C=21/40\), the new discrepancy constant is \(M=19/5\). The same quadratic inequality for \(d\) implies \(d<(19/4)q\). It follows that
+\[
+a_i\in[491/500,509/500],\qquad |b_i|<1/100,\qquad F-1<31/2000 .
+\]
+
+Let \(\tilde h_{12}=t\) be a largest entry. For fixed \(t\), the exact pair-energy comparison for the unit-diagonal rank-two negative Gram \(I-\tilde H\) minimizes \(F\) at two equal other entries. Its minimum for \(1/2\le t\le49/50\) is the smaller of the equilateral value \(9/8\) and the value \(1.017608\) at \(t=49/50\). Both exceed \(1+31/2000\). Hence \(t>49/50\), and
+\[
+\tilde h_{13}^2+\tilde h_{23}^2
+\le F-t^2(2-t)
+<31/2000+1/50+1/2500<(19/100)^2.
+\]
+Using \(\rho\le1+\|P\|_{\mathrm{op}}\le1+6d\) for the weak negative entries and (1) for the positive ones proves
+\[
+g_{12}<-24/25,\qquad |g_{13}|,|g_{23}|<1/5 .
+\]
+[Exact pair-energy comparison](THREE-FEATURE-HIGH-SPARSITY.md#2-exact-optimization-of-the-pair-coefficient)
+
+### Averaged curvature and restoration of antipodality
+
+Keep the squared lengths and remove the two weak edges as in Section 2. For a core row with no other active interfering input, when a weak input \(X\) is replaced by its mean the random intercept is \(z+g(X-\mu)\), with \(|z|\le51/5000\) and \(|g|<1/5\). The same bound on \(z\) includes the mean shift from a weak input already removed. These intercepts lie above \(-a\), so their own-active risk is the affine squared error minus \((a+1)(-z)_+^3/(3a^2)\). For \(r(z)=(-z)_+^3\), the second derivative \(6(-z)_+\) is \(6\)-Lipschitz. Taylor's formula with integrated remainder gives
+\[
+\mathbb E[r(z+g(X-\mu))]-r(z)
+\le 3(-z)_+g^2v+|g|^3\mathbb E|X-\mu|^3.
+\]
+The centered third absolute moment is at most \(q/4+q^3/8\): the uniform component contributes \(q((1-\mu)^4+\mu^4)/4\), and the atom contributes \(S\mu^3\). Thus \(\mathbb E|X-\mu|^3/v<19/25\). Since \((a+1)/a^2<103/50\), the conditional own-active Jensen saving is at least \((87/100)vg^2\).
+
+On a support where another interfering input is active, the global lower curvature \(-3\) of the own-active risk bounds the possible Jensen increase by \((3/2)vg^2\). The own-inactive part is convex on every support. Since the other input is inactive with probability \(S\), each directed removal saves at least \((43/50)qvg^2\), using \(q\le1/1000\). Thus the total saving is at least \((43/25)qvU\) for \(U=g_{13}^2+g_{23}^2\).
+
+For the antipodal restoration use the conditional derivative bound of Section 2 with \(a\in[491/500,509/500]\), \(24/25\le k\le509/500\) and \(|z_i|\le101/10000\). Its perturbation estimate gives a derivative above \(-11/50\) on each active pair row. As in Section 2 the squared projections onto the singleton axis are at most \(1/24\). The squared-length bounds and the square-root difference estimate give \(g_{12}+\sqrt{a_1a_2}\le(11/10)U\). The pair risk can therefore increase by at most \((121/250)q^2U\), whereas \((43/25)qvU>(121/250)q^2U\) if \(U>0\). Every optimizer has \(U=0\), and the rank and negative strong entry force antipodality. The singleton is exact and the optimal value is \(F_2(1-q)\). Since every optimum has coherence one, \(c^*(3,2,1-q)=1\).
+
+The same comparison gives an explicit gap for all \(0\le c\le1\),
+\[
+P_{3,2,1-q}(c)-P_{3,2,1-q}(1)
+\ge \min\{(79/1000)q^2(1-c),\ q^3/96\}.
+\]
+For a feasible model with loss at most \(q^2/3\), the cap gives \(g_{12}+\sqrt{a_1a_2}\ge(491/500)(1-c)\). Together with the above restoration bound, this gives \(U\ge (491/500)(1-c)/(11/10)\). Multiply by the net saving \((43/25)qv-(121/250)q^2\). For a model with loss above \(q^2/3\), use a scaled antipodal pair with zero bias. The unit pair has loss \(q^2/3\). If \(X,Y\) are independent inputs, put \(C_0=\mathbb E[X(X-Y)_+]\) and \(H_0=\mathbb E[(X-Y)_+^2]=v\). Then \(C_0-H_0=\mathbb E[Y(X-Y)_+]=q^2/24\), by integrating the two-active event. Optimizing the common squared length improves the unit pair loss by \(2(C_0-H_0)^2/H_0\ge q^3/96\).
+
+The normalized determinant inequality used in the localization is [verified in Lean](../Formal/MAISO4RowEfficiency.lean).
+
+The rational bounds in this section can be checked with:
+
+~~~text
+python -B NeuralNetworkResearch/MAIS-O4/verify_extended_sparse_three_cap.py
+~~~
+
+## 4. Exact unrestricted loss on the extended interval
+
+For \(0<q\le1/1000\) the optimal one-axis pair in the preceding result is balanced. Thus the exact value of \(P_{3,2,1-q}(1)\) is the [scalar balanced-pair formula](../MAIS-O49/BALANCED-PAIR.md#1-exact-optimization-of-the-balanced-pair)
+\[
+\frac{2q}{3}-\frac{2C(\beta_*)^2}{H(\beta_*)},
+\qquad 2C'(\beta_*)H(\beta_*)-C(\beta_*)H'(\beta_*)=0,\qquad 0<\beta_*<1 .
+\]
+Here \(C,H\) are the pair moments given there, and the equation has a unique root in the stated interval.
+
+For the balance proof, consider the isolated two-feature problem. The same initial singleton estimates apply to \(qS D+q^2 T\le q^2/3\). Both squared lengths are at least \(39/50\). If the Gram entry were positive it would be at least \(39/50\) by collinearity. Then on the upper half of the transverse singleton support the spurious output would be at least \((39/50)/2-106/1000\), whose squared integral exceeds the singleton budget. Hence the pair entry is \(-k=-\sqrt{a_1a_2}\).
+
+Compare the active pair to unit antipodes using the one-sided estimate of Section 3. In the two directed rows the coefficient discrepancy contributes at most \(\sqrt{2/3}(1-k)_+\), and the own-coefficient and bias discrepancy is at most \((\sum_i Q_i)^{1/2}\). The initial box therefore gives \(1/\sqrt3\le\sqrt T+5d\). Combining this with \(qS D+q^2T\le q^2/3\) and concavity of the square root yields \(d<6q\). In particular every minimizing pair has
+\[
+a_i\in[97/100,103/100],\qquad |b_i|\le16/1000.
+\]
+
+On this convex box the two own singleton terms have Hessian at least \(I/20\) before multiplication by \(qS\). Indeed the affine quadratic has Hessian at least \(I/8\) as seen from its principal minors. The correction \(c(a)\min(b,0)^3\), with \(c(a)=(a+1)/(3a^2)\), has Hessian norm below \(7/100\) from the bounds \(c\le7/10,\ |c'|\le11/10,\ c''\le3\). The squared positive part on the origin and the other singleton contributions are convex. For the latter, \(-\sqrt{a_1a_2}\,y+b_i\) is convex for every \(y\ge0\), and squared positive part is convex and nondecreasing.
+
+The joint-uniform contribution has Hessian bounded below by \(-20I\) on the same box. To see this, regard the conditional own risk \(\phi_a(z)\) as a function of \((a,z)\). In a chamber with active threshold \(r=-z/a\in(0,1)\), its Hessian is
+\[
+ 2\int_r^1 (x,1)^\top(x,1)\,dx-\frac{2r}{a}(r,1)^\top(r,1) .
+\]
+It is bounded below by \(-4I/a\), also valid in the entirely active and inactive chambers. The first derivative agrees at the chamber boundaries. For \(z_i=b_i-ky\), \(\|\nabla k\|^2<27/50\) and \(\|\nabla^2 k\|<3/5\), by differentiating the geometric mean. Also \(|\partial_z\phi_a(z_i)|<21/10\), since the positive output is at most \(1.046\) and the target lies in \([0,1]\). Along any unit direction in the four pair parameters, the sum of \(a_i'^2+z_i'^2\) over the two rows is at most \(1+2(1+27/50)\). Applying the chain rule to the two rows therefore bounds their joint second derivative below by
+\[
+-\frac4{97/100}\bigl(1+2(1+27/50)\bigr)-2(21/10)(3/5)>-20 .
+\]
+This bound gives weak convexity across the chamber boundaries as well. Along each line segment the first derivative is continuous, with the chamber estimates on the smooth pieces. If a segment lies in a boundary, the same bound follows from the limits from an adjacent chamber. Integration over \(y\in[0,1]\) preserves the bound.
+
+The total loss on the box is now strictly convex because \(qS/20-20q^2>0\). The exchange of the two rows preserves the box and the loss, so the unique pair optimum in squared lengths and biases has equal lengths and equal biases. This proves the evaluation above. The same rational verifier checks the estimates.

@@ -1,0 +1,95 @@
+"""Exact bounds in the q <= 1/1000 orthogonal-block comparison."""
+
+from fractions import Fraction as Q
+
+q = Q(1, 1000)
+S = 1-q
+initial_lower, initial_upper = Q(39, 50), Q(61, 50)
+assert 8*q/(3*S**2) < Q(53, 1000)**2
+assert q/(3*S**2) < Q(19, 1000)**2
+assert (initial_lower+1)/(3*initial_lower**2) < 1
+assert 1-4*Q(106, 1000) > Q(9, 16)
+assert 12/Q(9, 16) < Q(14, 3)**2
+assert 3*(1+2*Q(8, 3)**2)/initial_lower**2 < 76
+assert 1-76*Q(19, 1000)**2 > Q(49, 50)**2
+assert 76/(1+Q(49, 50)) < 39
+assert initial_upper/(4*initial_lower) < Q(2, 3)**2
+assert Q(7, 12)**2 > Q(1, 3) and Q(10, 7)**2 > 2
+
+# Lipschitz discrepancy and the linear-in-q singleton localization.
+M1 = (Q(19, 10) + Q(4, 3)*Q(14, 3)*Q(7, 12)
+      + initial_upper*39*Q(10, 7)*Q(7, 12)*Q(19, 1000))
+assert Q(19, 10)**2 > Q(32, 9) and M1 < Q(13, 2)
+assert 4/(3*S**3) < Q(6, 5)**2
+assert 1-q-q*q > 0  # S(1+q)^2 >= 1 throughout the interval.
+assert 8**2 > Q(6, 5)*Q(13, 2)*8+Q(7, 10)
+assert Q(14, 3)*8*q < Q(1, 25) and Q(8, 3)*8*q < Q(22, 1000)
+
+lower, upper = Q(24, 25), Q(26, 25)
+assert 1-4*Q(22, 1000)*(lower+1)/(3*lower**2) > Q(93, 100)
+assert 12/Q(93, 100) < Q(18, 5)**2
+assert 4/Q(93, 100) < Q(52, 25)**2
+positive_norm_sq = 3*(1+2*Q(52, 25)**2)
+assert positive_norm_sq < 29
+assert positive_norm_sq/lower**2 < Q(63, 2)
+assert 1-Q(63, 2)*(8*q)**2 > Q(99, 100)**2
+assert Q(63, 2)/(1+Q(99, 100)) < 16
+assert upper/(4*lower) < Q(21, 40)**2
+M2 = (Q(147, 100) + Q(21, 20)*Q(18, 5)*Q(7, 12)
+      + upper*16*Q(10, 7)*Q(7, 12)*8*q)
+assert Q(147, 100)**2 > 2/Q(93, 100) and M2 < Q(19, 5)
+d_scale = Q(19, 4)
+assert d_scale**2 > Q(6, 5)*Q(19, 5)*d_scale+Q(7, 10)
+assert Q(18, 5)*d_scale*q < Q(9, 500)
+assert Q(52, 25)*d_scale*q < Q(1, 100)
+epsilon = Q(31, 2000)
+assert (1+Q(19, 5)**2*q/S)/S-1 < epsilon
+
+# Exact pair-energy comparison and weak-edge bounds.
+t = Q(1, 10)  # Equal weak entries at strong magnitude 49/50.
+assert 1-2*t*t == Q(49, 50)
+assert min(Q(9, 8),1+2*t*t-2*t**3-4*t**4+8*t**6)>1+epsilon
+assert epsilon+Q(1, 50)+Q(1, 50)**2 < Q(19, 100)**2
+a_min, a_max = Q(491, 500), Q(509, 500)
+assert Q(19, 100)*(1+6*d_scale*q)*a_max < Q(1, 5)
+assert 6*d_scale*q < Q(1, 5)  # Positive weak entries from their singleton budget.
+assert Q(49, 50)*(1-16*(d_scale*q)**2)*a_min > Q(24, 25)
+
+# Integrated curvature, pair-entry derivative, and restoring the pair.
+curvature = (a_min+1)/a_min**2
+v_over_q = Q(1, 3)-q/4
+assert curvature < Q(103, 50) and 2/a_min < 3
+assert (Q(1, 4)+q*q/8)/v_over_q < Q(19, 25)
+assert 1-curvature*(Q(51, 5000)+Q(19, 25)/15) > Q(87, 100)
+assert S*Q(87, 100)-q*Q(3, 2) > Q(43, 50)
+assert Q(1, 100)+q*Q(1, 5) == Q(51, 5000)
+b_pair = Q(1, 100)+q*Q(1, 5)/2
+derivative = (Q(112, 625)+Q(9, 1000)+b_pair
+              + 2*a_max/a_min*(Q(9, 500)*a_max/4+b_pair/3))
+assert derivative < Q(11, 50)
+assert (Q(1, 5)/a_min)**2 < Q(1, 24)
+assert (1+Q(1, 92))*a_max/a_min**2 < Q(11, 10)
+assert 2*Q(43, 50)*v_over_q > 2*Q(11, 50)*Q(11, 10)
+assert (Q(43, 25)*v_over_q-Q(121, 250))*a_min/Q(11, 10) > Q(79, 1000)
+assert 2*Q(1, 24)**2/Q(1, 3) == Q(1, 96)
+
+# Explicit strict convexity of the minimizing antipodal pair.
+assert Q(1, 2)*(initial_lower/2-Q(106, 1000))**2 > q/(3*S)
+assert Q(4, 3)+Q(56, 9)*Q(7, 12) < 5
+assert 10*Q(7, 12)/S < 6
+assert Q(14, 3)*6*q < Q(3, 100)
+assert Q(8, 3)*6*q <= Q(16, 1000)
+pair_lower, pair_upper, bias_bound = Q(97, 100), Q(103, 100), Q(2, 125)
+assert (Q(2, 3)-Q(1, 8))*(2-Q(1, 8)) > 1
+assert (pair_lower+1)/(3*pair_lower**2) < Q(7, 10)
+assert (pair_lower+2)/(3*pair_lower**3) < Q(11, 10)
+assert (2*pair_lower+6)/(3*pair_lower**4) < 3
+mixed = 3*Q(11, 10)*bias_bound**2
+assert max(3*bias_bound**3+mixed,6*Q(7, 10)*bias_bound+mixed)<Q(7, 100)
+assert Q(1, 8)-Q(7, 100) > Q(1, 20)
+assert pair_upper/(2*pair_lower) < Q(27, 50)
+assert pair_upper/(2*pair_lower**2) < Q(3, 5)
+assert 2*(pair_upper+bias_bound) < Q(21, 10)
+assert 4/pair_lower*(1+2*(1+Q(27, 50)))+2*Q(21, 10)*Q(3, 5) < 20
+assert S/20 > 20*q
+print("Exact rational constants for the q <= 1/1000 comparison: PASS")

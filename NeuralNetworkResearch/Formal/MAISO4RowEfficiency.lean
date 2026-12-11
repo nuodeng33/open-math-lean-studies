@@ -310,6 +310,29 @@ theorem sum_gain_lt_of_row_budgets (G : Matrix ι ι ℝ) {r : ℕ} (hrank : G.r
     _ ≤ (Fintype.card ι : ℝ) * base + K * (r : ℝ) := by
       linarith [mul_le_mul_of_nonneg_left hp hK]
 
+/-- The unit-diagonal three-column determinant with a nonnegative edge
+bounds the negative squared mass up to twice the positive squared mass. -/
+theorem three_edge_determinant_budget {a b c : ℝ}
+    (ha₀ : -1 ≤ a) (hb₀ : -1 ≤ b) (hc : 0 ≤ c)
+    (hdet : 1 = a ^ 2 + b ^ 2 + c ^ 2 - 2 * a * b * c) :
+    1 ≤ (min a 0) ^ 2 + (min b 0) ^ 2 + (min c 0) ^ 2 +
+      2 * ((max a 0) ^ 2 + (max b 0) ^ 2 + (max c 0) ^ 2) := by
+  rcases le_total a 0 with ha | ha <;> rcases le_total b 0 with hb | hb
+  · rw [min_eq_left ha, min_eq_left hb, min_eq_right hc,
+      max_eq_right ha, max_eq_right hb, max_eq_left hc]
+    nlinarith only [hdet, mul_nonneg (mul_nonneg_of_nonpos_of_nonpos ha hb) hc, sq_nonneg c]
+  · rw [min_eq_left ha, min_eq_right hb, min_eq_right hc,
+      max_eq_right ha, max_eq_left hb, max_eq_left hc]
+    have h : 0 ≤ (1+a)*(b*c) := mul_nonneg (by linarith) (mul_nonneg hb hc)
+    nlinarith only [hdet, h, sq_nonneg (b-c)]
+  · rw [min_eq_right ha, min_eq_left hb, min_eq_right hc,
+      max_eq_left ha, max_eq_right hb, max_eq_left hc]
+    have h : 0 ≤ (1+b)*(a*c) := mul_nonneg (by linarith) (mul_nonneg ha hc)
+    nlinarith only [hdet, h, sq_nonneg (a-c)]
+  · rw [min_eq_right ha, min_eq_right hb, min_eq_right hc,
+      max_eq_left ha, max_eq_left hb, max_eq_left hc]
+    nlinarith only [hdet, mul_nonneg (mul_nonneg ha hb) hc, sq_nonneg a, sq_nonneg b, sq_nonneg c]
+
 /-- The exact efficiency deficit for two opposite lines in the four-line frame. -/
 theorem opposite_pair_efficiency_gap {a c y : ℝ} (ha : 0 < a) (hc : 0 < c) (hy : 0 < y) :
     2 * (a + c) / (a + c + y) - (a / (a + y / 2) + c / (c + y / 2)) =
@@ -588,6 +611,7 @@ end
 #print axioms weighted_scale_completion
 #print axioms sum_rowEfficiency_le_rank
 #print axioms sum_gain_lt_of_row_budgets
+#print axioms three_edge_determinant_budget
 #print axioms opposite_pair_efficiency_gap
 #print axioms opposite_pair_deficit_ge_at_unit_mean
 #print axioms donor_efficiency_of_small_deficit
