@@ -1,6 +1,6 @@
-# Geometric donor replay through activation 0.935
+# Geometric donor replay through activation 0.94
 
-The exact three-feature plateau extends from the earlier cutoff at \(q=0.91\) through \(q=0.935\), using 55 additional accepted slabs with no gaps. In this interval the common-length all-negative equilateral model is globally optimal once the cap reaches \(1/2\). Two further verified anchors are \([0.93999,0.94]\) and \([0.94999,0.95]\). [Earlier replay](ROW-EFFICIENCY-Q90-Q91.md) · [Row-efficiency comparison](ROW-EFFICIENCY-FRONTIER.md)
+The exact three-feature plateau extends from the earlier cutoff at \(q=0.91\) through \(q=0.94\), using 65 additional accepted slabs with no gaps. In this interval the common-length all-negative equilateral model is globally optimal once the cap reaches \(1/2\). The page also records narrower production replays on \([0.93999,0.94]\) and \([0.94999,0.95]\). [Earlier replay](ROW-EFFICIENCY-Q90-Q91.md) · [Row-efficiency comparison](ROW-EFFICIENCY-FRONTIER.md)
 
 ## Projected donor geometry
 
@@ -179,7 +179,28 @@ The production replay accepted ten slabs.
 .05 .000755 .100 .074 .038
 ```
 
-## Independent production anchors
+## [0.935,0.94]
+
+The production replay accepted ten slabs.
+
+```text
+.935 .94 --width 1/2000 --local-bias-slope 191/100 --tilted-local-box .0078 .0038 --tied-ratio-cap 22 --adaptive-donor-contrast
+```
+
+```text
+.5725 .000008 .046 .024 .020
+.54 .000022 .062 .034 .024
+.4975 .000047 .070 .058 .028
+.455 .000080 .080 .048 .028
+.415 .000120 .100 .056 .030
+.3775 .000165 .098 .060 .030
+.3375 .000223 .096 .058 .030
+.2925 .000299 .096 .062 .032
+.2325 .000425 .100 .068 .032
+.135 .000697 .100 .070 .034
+```
+
+## Production anchors
 
 The following fixed activation intervals each accepted one exact slab. For both anchors use `--row-efficiency --upper-hinge --tilted-local --activation-polynomial --nonnegative-offset --merge-efficiency-donors --asymmetric-donor-bins 3`. Pass the rows as tilted donor rows.
 
