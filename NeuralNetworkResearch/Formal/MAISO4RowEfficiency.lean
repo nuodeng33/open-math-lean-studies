@@ -356,6 +356,18 @@ theorem two_block_quadratic_budget {a b x y c : ℝ} (hb : 0 ≤ b) (hx : 0 < x)
   by_contra! hlt
   exact (not_lt_of_ge hproduct) (mul_neg_of_neg_of_pos (sub_neg.mpr hlt) (sq_pos_of_pos hx))
 
+/-- The sum of the ordinary imbalance squares of the two rows of a collinear pair. -/
+theorem collinear_pair_imbalance_le {t : ℝ} (ht : 0 ≤ t) :
+    2 * t / (1 + t) ^ 2 ≤ 1 / 2 := by
+  rw [div_le_iff₀ (by positivity : 0 < (1 + t) ^ 2)]
+  nlinarith only [sq_nonneg (1 - t)]
+
+/-- The efficiency-weighted imbalance bound for a collinear pair. -/
+theorem collinear_pair_weighted_imbalance_le {t : ℝ} (ht : 0 ≤ t) :
+    (9 / 4) * t * (1 + t ^ 2) / (1 + t) ^ 4 ≤ 9 / 32 := by
+  rw [div_le_iff₀ (by positivity : 0 < (1 + t) ^ 4)]
+  nlinarith only [sq_nonneg ((1 - t) ^ 2)]
+
 /-- The exact efficiency deficit for two opposite lines in the four-line frame. -/
 theorem opposite_pair_efficiency_gap {a c y : ℝ} (ha : 0 < a) (hc : 0 < c) (hy : 0 < y) :
     2 * (a + c) / (a + c + y) - (a / (a + y / 2) + c / (c + y / 2)) =
@@ -637,6 +649,8 @@ end
 #print axioms three_edge_determinant_budget
 #print axioms three_edge_negative_radius_sq_le
 #print axioms two_block_quadratic_budget
+#print axioms collinear_pair_imbalance_le
+#print axioms collinear_pair_weighted_imbalance_le
 #print axioms opposite_pair_efficiency_gap
 #print axioms opposite_pair_deficit_ge_at_unit_mean
 #print axioms donor_efficiency_of_small_deficit

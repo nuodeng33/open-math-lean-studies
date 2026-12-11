@@ -105,3 +105,28 @@ Run `python -B NeuralNetworkResearch/MAIS-O4/verify_dense_critical_cap.py` from 
 At \(q=14/25\), the [exact collinear minimum and angular perturbation](ONE-EXCESS-ANGULAR-INSTABILITY.md) give \(c^*(n+1,n,11/25)<1\) for every \(n\ge2\). The strict inequality persists for \(q\) in an open neighborhood of \(14/25\), since the unrestricted value and the collinear value \(F_2(1-q)\) are continuous by the common compact parameter domain.
 
 The three-feature comparison gives a further transfer to arbitrary \(n\). In every regime where all three-feature unrestricted optima are equilateral, their loss is strictly below \(F_2\), since the collinear pair and singleton attain \(F_2\) in two dimensions. Embedding the equilateral model with \(n-2\) additional orthogonal singletons retains this strict bound in width \(n\). Consequently \(c^*(n+1,n,S)<1\) on all of those activation intervals, including the [certified continuous interval](ROW-EFFICIENCY-FRONTIER.md) and the [weighted-anisotropy intervals](THREE-FEATURE-ANISOTROPY-COMPENSATION.md). This comparison excludes collinearity without identifying the optimal cap in higher dimensions.
+
+### Uniform explicit subunit cap on the middle plateau
+
+For every \(n\ge2\) and \(0.62499\le q\le0.69999\),
+\[
+c^*(n+1,n,1-q)<1-\frac1{25000}.
+\]
+In fact every unrestricted optimizer in these dimensions obeys this strict upper bound on its coherence. The proof quantifies the collinear-sector separation using the already certified row comparisons on the [middle three-feature plateau](THREE-FEATURE-ANISOTROPY-COMPENSATION.md).
+
+Write \(P_\triangle=q-3A(q)\) for the equilateral loss, \(F_2\) for the optimal isolated one-axis pair loss, and \(\delta=3/10000\). We first prove \(F_2>P_\triangle+\delta\). An optimal one-axis pair stores both features, since its loss is strictly below the dropped-coordinate variance at these positive sparsities. Add an exact orthogonal singleton. Suppose its loss is at most \(P_\triangle+\delta\). The [ratio certificate](verify_one_excess_subunit_cap.py) evaluates the feasible equilateral bias \(5q/4-11/24\) with profiled common amplitude. It uses the resulting trial upper bound plus \(\delta\) in the [tied two-row own-loss test](ROW-EFFICIENCY-FRONTIER.md), proving that the absolute normalized off ratios in the padded pair are at most \(7\) throughout this activation interval.
+
+The middle [row certificates](THREE-FEATURE-ANISOTROPY-COMPENSATION.md#continuous-extension-through-activation-067624) cover these ratios. A replay with a fixed tied ratio uses \(7\). The others use their default bound, which is at least \(7\) here. Indeed an exact Bernstein check gives \(P_\triangle>(17/20)v\) on the relevant lower bias chamber. In the default length tests the lower squared-length bound must then be below \(.079\), and the upper bound above \((1+.635)/(1-.635)\). The quotient exceeds \(49\), giving the required ratio bound.
+
+Let \(t>0\) be the squared ratio of the two pair column norms. The row efficiencies in the pair sum to one and the singleton efficiency is one, so the three efficiency tangent terms sum to zero. In the ordinary anisotropy correction the pair's total squared imbalance is \(2t/(1+t)^2\le1/2\). In the weighted correction it is \((9/4)t(1+t^2)/(1+t)^4\le9/32\). These inequalities follow by squaring \(1-t\), and to the fourth power in the weighted case. The mean penalty on the singleton alone contributes \(-B\kappa\). The weighted bands have \(B\ge11/2000\), \(\kappa\ge29/50\); the ordinary bands have \(B\ge1/400\), \(\kappa\ge5/8\). Thus the sum of the three row gain upper bounds is strictly below \(3A(q)-\delta\) in either case, contradicting the assumed loss of the pair-plus-singleton model. [Lean imbalance bounds](../Formal/MAISO4RowEfficiency.lean)
+
+For general \(n\), pad the equilateral fit with \(n-2\) exact singleton rows to get an unrestricted \((n+1,n)\) trial of loss \(P_\triangle\). Let \(L\) be the loss of any unrestricted optimizer. Then \(L\le P_\triangle<F_2<v\), and every squared column length is below \(7\), since the exact conditional own-input penalty at slope \(7\) exceeds \(v/q\). For any two nonzero columns \(i,j\), put \(\rho=|G_{ij}|/\sqrt{a_i a_j}\). Condition their output rows on the other inputs and replace the common pair entry by the signed collinear value \(\pm\sqrt{a_i a_j}\), keeping their squared lengths and shifted biases. At every fixed conditioning input this is a feasible one-axis two-feature model. Each of its predictions differs from the former prediction by at most \(7(1-\rho)\). Integrating over all inputs and using the triangle inequality yields
+\[
+\sqrt{F_2}\le\sqrt L+10(1-\rho),\qquad
+F_2\le L+(20/3)(1-\rho)+100(1-\rho)^2 ,
+\]
+where \(\sqrt L\le1/3\) follows from \(v\le1/9\). If \(1-\rho\le1/25000\), the two error terms sum to less than \(\delta\), contradicting \(F_2>P_\triangle+\delta\).
+
+~~~text
+python -B NeuralNetworkResearch/MAIS-O4/verify_one_excess_subunit_cap.py
+~~~
