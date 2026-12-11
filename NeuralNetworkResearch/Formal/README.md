@@ -39,6 +39,8 @@ The current development project keeps imports at the level of proof modules. Lak
 | [`MAIS.SparseUniform.all_active_integral_le`](MAISSparseUniform.lean) | The expected nonnegative payoff under the sparse product law is at least the dense payoff weighted by the probability that all coordinates are active. |
 | [`MAIS.SparseUniform.integral_le_all_active_add_bound`](MAISSparseUniform.lean) | A payoff bound on the unit cube bounds the complementary contribution by the probability of at least one inactive coordinate times that bound. |
 | [`MAIS.SparseUniform.integral_ge_of_component_weights`](MAISSparseUniform.lean) | The common lower comparison factor for both coordinate mixture weights transfers to its $m$-th power on the product law. |
+| [`MAIS.SparseUniform.two_coordinate_chord_le`](MAISSparseUniform.lean) | Conditional losses when both coordinates are active or both are inactive control the chord error of a two-coordinate risk polynomial. |
+| [`MAIS.O4RowEfficiency.pair_risk_derivative_le`](MAISO4RowEfficiency.lean) | The derivative comparison behind the four-line pair-loss floor holds for ordered normalized coefficients with product at most \(2/3\). |
 | [`MAIS.O4RowEfficiency.sum_gain_lt_of_row_budgets`](MAISO4RowEfficiency.lean) | Row-dependent corrections with nonpositive total preserve the strict rank-based gain bound. |
 | [`MAIS.O4RowEfficiency.opposite_pair_efficiency_gap`](MAISO4RowEfficiency.lean) | The exact efficiency deficit for the opposite pair of lines at the four-line cap. |
 | [`MAIS.O4RowEfficiency.opposite_pair_deficit_ge_at_unit_mean`](MAISO4RowEfficiency.lean) | Equalizing the adjacent squared lengths to one gives a lower bound for the four-line opposite-pair deficit under the stated length bounds. |

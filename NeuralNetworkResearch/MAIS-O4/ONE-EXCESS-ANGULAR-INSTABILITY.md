@@ -65,11 +65,11 @@ The interval verifier covers the full \((r,\sigma)\) rectangle for both signs an
 
 | Activation | Lower bound on \(F_2(1-q)\) | Negative-entry leaves | Positive-entry leaves |
 | --- | --- | --- | --- |
-| \(0.525\) | \(0.08255\) | 103,673 | 3,655 |
-| \(0.535\) | \(0.08472\) | 44,611 | 5,895 |
-| \(0.555\) | \(0.08909\) | 41,909 | 6,648 |
-| \(0.580\) | \(0.09405\) | 44,465 | 7,913 |
-| \(0.615\) | \(0.10022\) | 64,424 | 10,632 |
+| \(0.525\) | \(0.08255\) | 89,966 | 841 |
+| \(0.535\) | \(0.08472\) | 15,814 | 941 |
+| \(0.555\) | \(0.08909\) | 12,102 | 1,278 |
+| \(0.580\) | \(0.09405\) | 13,740 | 1,974 |
+| \(0.615\) | \(0.10022\) | 32,866 | 3,964 |
 
 ~~~text
 python -B NeuralNetworkResearch/MAIS-O4/verify_early_collinear_exclusion.py

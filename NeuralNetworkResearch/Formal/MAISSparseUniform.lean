@@ -159,6 +159,19 @@ theorem integral_ge_of_component_weights {m : ℕ} {s t c : ℝ}
     (Filter.Eventually.of_forall hn) (input_integrable hs hs' hf)
   rwa [integral_smul_measure, ENNReal.toReal_pow, ENNReal.toReal_ofReal hc, smul_eq_mul] at h
 
+/-- An upper bound on the sum of the two equal-activity conditional losses
+controls the interpolation error for the two-coordinate risk polynomial. -/
+theorem two_coordinate_chord_le (loss₀ loss₁ loss₂ M l r t : ℝ)
+    (hMiddle : 0 ≤ loss₁) (hOuter : loss₀ + loss₂ ≤ M)
+    (ht : 0 ≤ t) (ht' : t ≤ 1) :
+    let f := fun q : ℝ => (1 - q) ^ 2 * loss₀ + q * (1 - q) * loss₁ + q ^ 2 * loss₂
+    (1 - t) * f l + t * f r ≤ f ((1 - t) * l + t * r) + t * (1 - t) * (r - l) ^ 2 * M := by
+  dsimp
+  have hweight : 0 ≤ t * (1 - t) * (r - l) ^ 2 :=
+    mul_nonneg (mul_nonneg ht (sub_nonneg.mpr ht')) (sq_nonneg _)
+  have h := mul_le_mul_of_nonneg_left (show loss₀ + loss₂ - loss₁ ≤ M by linarith) hweight
+  nlinarith only [h]
+
 /-- The all-uniform component remains in the input law with mass `(1 - s)^m`. -/
 theorem all_active_inputLaw_le (m : ℕ) {s : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 1) :
     (ENNReal.ofReal (1 - s)) ^ m • inputLaw m 0 ≤ inputLaw m s := by

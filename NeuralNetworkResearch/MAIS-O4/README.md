@@ -10,8 +10,9 @@ The [finite stationary-value selector](PLANAR-STATIONARY-FRONTIER.md) gives an e
 | --- | --- |
 | All sparsities at the first cap | [Exact equilateral minimum at \(c=1/2\)](RECIPROCAL-Q-SLABS.md). Below it at most two columns are stored and the loss is \((m-2)v\). |
 | Sufficiently high sparsity, all caps | [Three-feature frontier](UNIFORM-THREE-FEATURE-FRONTIER.md) and [five-feature frontier](HIGH-SPARSITY-FIVE-FEATURE-FRONTIER.md). The five-feature proof joins the saturated four-line branch to the interior branch and then reaches the pentagon cap and its plateau. |
-| \(0.61\le q\le0.965\), all three-feature caps | [Global equilateral plateau](ROW-EFFICIENCY-FRONTIER.md) above the first packing cap, with \(c^*=1/2\). The [moving anisotropy comparison](THREE-FEATURE-ANISOTROPY-COMPENSATION.md) covers the lower end. |
+| \(0.605\le q\le0.965\), all three-feature caps | [Global equilateral plateau](ROW-EFFICIENCY-FRONTIER.md) above the first packing cap, with \(c^*=1/2\). The [combined correction](COMBINED-ROW-EFFICIENCY.md) covers the lower end. |
 | \(0.72\le q\le0.785\) at the four-line cap | [Exact five-feature plateau](SECOND-CAP-ROW-REDUCTION.md) across \(1/\sqrt2\). |
+| \(0<q\le0.173\) at the five-line cap | [Strict third packing jump](ATTAINMENT-AND-PLANAR-JUMPS.md#an-explicit-third-packing-jump-through-q0173), with all five projective lines equally spaced at the cap. |
 | \(0\le S\le10^{-8}\) at the five-line cap | [Left continuity and four-feature reduction](DENSE-PENTAGON-FOURIER-LOCALIZATION.md), with \(P_5=P_4+v\) for \(\cos(\pi/5)\le c\le\cos(\pi/5)+10^{-11}\). |
 | \(0\le S\le10^{-25}\), \(m\ge5\) | [Explicit critical-cap lower bound](DENSE-FIVE-CRITICAL-CAP.md), giving \(c^*>\cos(\pi/5)+10^{-11}\). |
 | Dense five-feature support onset | [All five features are necessary at the unrestricted optimum](DENSE-FIVE-SUPPORT-ONSET.md). The first strict five-column advantage begins at an algebraic cap in \([\cos(\pi/5)+10^{-11},0.999)\). |
@@ -31,7 +32,7 @@ The [separated balanced-pair departure](THREE-FEATURE-SPARSE-FIRST-CAP-SEPARATIO
 
 The [local stability threshold](ONE-EXCESS-ANGULAR-INSTABILITY.md#exact-loss-of-local-stability-of-the-antipodal-branch) of the padded antipodal pair lies in \((0.5511,0.5512)\) in every one-excess width. A cubic descent at the threshold resolves the degenerate angular quadratic.
 
-For \(m=n+1\ge3\) and \(q\in[0.61,0.69999]\), the [uniform collinearity separation](DENSE-CRITICAL-CAP.md#uniform-explicit-subunit-cap-on-the-middle-plateau) gives \(c^*<1-1/25000\).
+For \(m=n+1\ge3\) and \(q\in[0.605,0.69999]\), the [uniform collinearity separation](DENSE-CRITICAL-CAP.md#uniform-explicit-subunit-cap-on-the-middle-plateau) gives \(c^*<1-1/25000\). Together with the [dense continuation](DENSE-CRITICAL-CAP.md#dense-continuation-of-the-subunit-bound) and the tied-amplitude comparison, this gives \(c^*<1-1/125000\) throughout \(q\in[0.52495,1]\).
 
 ## Verification entry points
 
@@ -46,6 +47,7 @@ python -B NeuralNetworkResearch/MAIS-O4/verify_one_excess_sparse_cap.py
 python -B NeuralNetworkResearch/MAIS-O4/verify_one_excess_subunit_cap.py
 python -B NeuralNetworkResearch/MAIS-O4/verify_first_cap_pair_crossing.py
 python -B NeuralNetworkResearch/MAIS-O4/verify_early_collinear_exclusion.py
+python -B NeuralNetworkResearch/MAIS-O4/verify_dense_collinear_bridge.py
 python -B NeuralNetworkResearch/MAIS-O4/verify_balanced_pair_angular_threshold.py
 node NeuralNetworkResearch/MAIS-O4/verify_dense_pentagon_fourier.cjs
 node NeuralNetworkResearch/MAIS-O4/verify_dense_pentagon_cap.cjs --five-nuisance-envelope

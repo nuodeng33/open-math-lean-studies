@@ -20,8 +20,8 @@ RATIO, BIAS, SCALE = sp.symbols("r t s")
 MIDPOINT = {RATIO: sp.Rational(1, 2), BIAS: sp.Rational(1, 2)}
 
 
-def row_gain(q, own, off, bias, amplitude, positive):
-    """Gain in one bias chamber, with the reflected partner atom at one if positive."""
+def conditional_row_moments(q, own, off, bias, positive):
+    """Moments in one bias chamber, with the reflected partner atom at one if positive."""
     sparsity = 1-q
 
     def pp(value, degree):
@@ -41,7 +41,11 @@ def row_gain(q, own, off, bias, amplitude, positive):
 
     atom = own_moments(bias-off if positive else bias)
     high, low = primitive(bias), primitive(bias-off)
-    h, c = (sp.cancel(sparsity*a+q*(b-c)/off) for a, b, c in zip(atom, high, low))
+    return tuple(sp.cancel(sparsity*a+q*(b-c)/off) for a, b, c in zip(atom, high, low))
+
+
+def row_gain(q, own, off, bias, amplitude, positive):
+    h, c = conditional_row_moments(q, own, off, bias, positive)
     gain = sp.cancel(2*amplitude*c-amplitude**2*h)
 
     # Check the chamber formula against independent support integrals.
@@ -50,6 +54,7 @@ def row_gain(q, own, off, bias, amplitude, positive):
         gain_at = Q(gain.subs(point))
         a, d, offset, level = map(lambda value: Q(value.subs(point)), (own, off, bias, amplitude))
         actual = 0
+        sparsity = 1-q
         for i in (0, 1):
             for j in (0, 1):
                 weights = ((level*a,) if i else ())+((level*d if positive else -level*d,) if j else ())
@@ -59,7 +64,7 @@ def row_gain(q, own, off, bias, amplitude, positive):
     return gain
 
 
-def bernstein_table(gain):
+def bernstein_table(gain, ratio_center=sp.Rational(1, 2)):
     numerator, denominator = sp.fraction(gain)
     (((power,), divisor),) = sp.Poly(denominator, RATIO).terms()
     assert divisor > 0
@@ -68,8 +73,8 @@ def bernstein_table(gain):
     for index in range(p.degree()+1):
         coefficient = sum(p.nth(j)*sp.Rational(comb(index, j), comb(p.degree(), j))
                           for j in range(index+1))
-        shifted = coefficient.subs({RATIO: RATIO+sp.Rational(1, 2), SCALE: SCALE+1})
-        coefficients.append([[i, j, int(c.p), int(c.q*divisor)]
+        shifted = coefficient.subs({RATIO: RATIO+ratio_center, SCALE: SCALE+1})
+        coefficients.append([[i, j, str(c.p), str(c.q*divisor)]
                              for (i, j), c in sp.Poly(shifted, RATIO, SCALE).terms()])
     return [power, coefficients]
 
@@ -135,15 +140,24 @@ def verify_interpolation():
     print(f"Exact interpolated loss gap > {float(gap):.9g}", flush=True)
 
 
-if __name__ == "__main__":
-    verify_interpolation()
+def run_cover(q, pair_floor, ratio_floor, source):
     script = Path(__file__).with_suffix(".cjs")
+
     def pair(value):
         return [value.numerator, value.denominator]
 
+    verify_outer_bounds(q, pair_floor, ratio_floor)
+    data = {**source, "activation": pair(q), "ratioFloor": pair(ratio_floor),
+            "threshold": pair(2*q/3-pair_floor)}
+    subprocess.run(["node", str(script)], input=json.dumps(data), text=True, check=True)
+
+
+def verify_anchor(q, pair_floor, ratio_floor):
+    run_cover(q, pair_floor, ratio_floor, {"rows": list(tables(q))})
+
+
+if __name__ == "__main__":
+    verify_interpolation()
     for q, pair_floor in ANCHORS:
         ratio_floor = Q(1, 10) if q == ANCHORS[0][0] else Q(1, 20)
-        verify_outer_bounds(q, pair_floor, ratio_floor)
-        data = {"rows": list(tables(q)), "activation": pair(q), "ratioFloor": pair(ratio_floor),
-                "threshold": pair(2*q/3-pair_floor)}
-        subprocess.run(["node", str(script)], input=json.dumps(data), text=True, check=True)
+        verify_anchor(q, pair_floor, ratio_floor)

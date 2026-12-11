@@ -104,13 +104,13 @@ Run `python -B NeuralNetworkResearch/MAIS-O4/verify_dense_critical_cap.py` from 
 
 At \(q=14/25\), the [exact collinear minimum and angular perturbation](ONE-EXCESS-ANGULAR-INSTABILITY.md) give \(c^*(n+1,n,11/25)<1\) for every \(n\ge2\). The strict inequality persists for \(q\) in an open neighborhood of \(14/25\), since the unrestricted value and the collinear value \(F_2(1-q)\) are continuous by the common compact parameter domain.
 
-The [tied-amplitude exclusion](ONE-EXCESS-ANGULAR-INSTABILITY.md#quantitative-exclusion-from-activation-052495-through-0615) gives \(c^*(n+1,n,1-q)<1-1/100000\) for \(q\in[0.52495,0.615]\) and every \(n\ge2\). It overlaps the stronger \(q\in[0.61,0.69999]\) bound below.
+The [tied-amplitude exclusion](ONE-EXCESS-ANGULAR-INSTABILITY.md#quantitative-exclusion-from-activation-052495-through-0615) gives \(c^*(n+1,n,1-q)<1-1/100000\) for \(q\in[0.52495,0.615]\) and every \(n\ge2\). It overlaps the stronger \(q\in[0.605,0.69999]\) bound below.
 
 The three-feature comparison gives a further transfer to arbitrary \(n\). In every regime where all three-feature unrestricted optima are equilateral, their loss is strictly below \(F_2\), since the collinear pair and singleton attain \(F_2\) in two dimensions. Embedding the equilateral model with \(n-2\) additional orthogonal singletons retains this strict bound in width \(n\). Consequently \(c^*(n+1,n,S)<1\) on all of those activation intervals, including the [certified continuous interval](ROW-EFFICIENCY-FRONTIER.md) and the [weighted-anisotropy intervals](THREE-FEATURE-ANISOTROPY-COMPENSATION.md). This comparison excludes collinearity without identifying the optimal cap in higher dimensions.
 
 ### Uniform explicit subunit cap on the middle plateau
 
-For every \(n\ge2\) and \(0.61\le q\le0.69999\),
+For every \(n\ge2\) and \(0.605\le q\le0.69999\),
 \[
 c^*(n+1,n,1-q)<1-\frac1{25000}.
 \]
@@ -120,7 +120,7 @@ Write \(P_\triangle=q-3A(q)\) for the equilateral loss, \(F_2\) for the optimal 
 
 The middle [row certificates](THREE-FEATURE-ANISOTROPY-COMPENSATION.md#continuous-extension-through-activation-067624) cover these ratios. A replay with a fixed tied ratio uses \(7\). The others use their default bound, which is at least \(7\) here. Indeed an exact Bernstein check gives \(P_\triangle>(17/20)v\) on the relevant lower bias chamber. In the default length tests the lower squared-length bound must then be below \(.079\), and the upper bound above \((1+.635)/(1-.635)\). The quotient exceeds \(49\), giving the required ratio bound.
 
-Let \(t>0\) be the squared ratio of the two pair column norms. The two pair efficiencies sum to one and the singleton efficiency is one, so the three efficiency tangent terms sum to zero. In the ordinary anisotropy correction the pair's total squared imbalance is \(2t/(1+t)^2\le1/2\). In the weighted correction it is \((9/4)t(1+t^2)/(1+t)^4\le9/32\). These follow from \((1-t)^2\ge0\) and \((1-t)^4\ge0\). The singleton mean penalty contributes \(-B\kappa\). The positive corrections contribute at most \(6B/81\) across the three rows, since each contributes at most \(3B/81\) and the singleton and at most one pair row have efficiency above \(2/3\). The balanced correction on the lowest activation band has nonpositive sum and obeys the same budget. The weighted bands have \(B\ge11/2000\) and \(\kappa\ge57/100\). The ordinary bands have \(B\ge1/400\), \(\kappa\ge5/8\) and zero bonus. In either case the sum of the three row gain upper bounds is strictly below \(3A(q)-\delta\), contradicting the assumed loss of the pair-plus-singleton model. [Lean imbalance bounds](../Formal/MAISO4RowEfficiency.lean)
+Let \(t>0\) be the squared ratio of the two pair column norms. The two pair efficiencies sum to one and the singleton efficiency is one, so the three efficiency tangent terms sum to zero. In the ordinary anisotropy correction the pair's total squared imbalance is \(2t/(1+t)^2\le1/2\). In the weighted correction it is \((9/4)t(1+t^2)/(1+t)^4\le9/32\). These follow from \((1-t)^2\ge0\) and \((1-t)^4\ge0\). The singleton mean penalty contributes \(-B\kappa\). The positive corrections contribute at most \(6B/81\) across the three rows, since each contributes at most \(3B/81\) and the singleton and at most one pair row have efficiency above \(2/3\). The balanced corrections sum to a nonpositive quantity, including when used with the positive bonus on the lowest activation band. The weighted bands have \(B\ge11/2000\) and \(\kappa\ge57/100\). The ordinary bands have \(B\ge1/400\), \(\kappa\ge5/8\) and zero bonus. In either case the sum of the three row gain upper bounds is strictly below \(3A(q)-\delta\), contradicting the assumed loss of the pair-plus-singleton model. [Lean imbalance bounds](../Formal/MAISO4RowEfficiency.lean)
 
 For general \(n\), pad the equilateral fit with \(n-2\) exact singleton rows to get an unrestricted \((n+1,n)\) trial of loss \(P_\triangle\). Let \(L\) be the loss of any unrestricted optimizer. Then \(L\le P_\triangle<F_2<v\), and every squared column length is below \(7\), since the exact conditional own-input penalty at slope \(7\) exceeds \(v/q\). For any two nonzero columns \(i,j\), put \(\rho=|G_{ij}|/\sqrt{a_i a_j}\). Condition their output rows on the other inputs and replace the common pair entry by the signed collinear value \(\pm\sqrt{a_i a_j}\), keeping their squared lengths and shifted biases. At every fixed conditioning input this is a feasible one-axis two-feature model. Each of its predictions differs from the former prediction by at most \(7(1-\rho)\). Integrating over all inputs and using the triangle inequality yields
 \[
@@ -131,4 +131,39 @@ where \(\sqrt L\le1/3\) follows from \(v\le1/9\). If \(1-\rho\le1/25000\), the t
 
 ~~~text
 python -B NeuralNetworkResearch/MAIS-O4/verify_one_excess_subunit_cap.py
+~~~
+
+## Dense continuation of the subunit bound
+
+For every \(n\ge2\) and \(q\in[0.6999,1]\), every unrestricted \((n+1,n)\) optimum has coherence below \(1-1/125000\). Combining the three overlapping activation bands gives this bound throughout \(q\in[0.52495,1]\).
+
+The replay verifies lower bounds \(F_j\) for the optimized one-axis pair loss \(F_2(1-q_j)\) at the following rational activations. For each interior anchor, the conditional own-risk tests first bound the common scale and exclude a neighborhood of zero length ratio. On the remaining length ratios, relax the two output amplitudes independently. The [nonnegative offset comparison](SIGN-COMPARISON.md#a-nonnegative-offset-for-the-profiled-row) restricts each reflected row's normalized offset to be nonnegative. The affine branch is bounded by the usual affine regression gain. On the finitely many nonaffine chambers, the replay verifies \(C^2-T H<0\) for each proposed row-gain cap \(T\) using outward Bernstein bounds. It accepts a ratio interval only if both checks pass with caps summing below \(2q_j/3-F_j\). At \(q_j=1\) use the earlier dense two-row gain bound.
+
+| \(q_j\) | \(F_j\) | Equilateral normalized bias |
+| --- | --- | --- |
+| \(0.6999\) | \(0.1042\) | \(0.41654\) |
+| \(0.740\) | \(0.1053\) | \(0.465\) |
+| \(0.770\) | \(0.1046\) | \(0.500\) |
+| \(0.800\) | \(0.1042\) | \(0.532\) |
+| \(0.840\) | \(0.1024\) | \(0.577\) |
+| \(0.870\) | \(0.09995\) | \(0.609\) |
+| \(0.900\) | \(0.09703\) | \(0.641\) |
+| \(0.925\) | \(0.09407\) | \(0.667\) |
+| \(0.945\) | \(0.09149\) | \(0.687\) |
+| \(0.961\) | \(0.08925\) | \(0.703\) |
+| \(0.976\) | \(0.08702\) | \(0.717\) |
+| \(0.990\) | \(0.084865\) | \(0.729\) |
+| \(1\) | \(1/12-1/10000\) | \(0.7387\) |
+
+For interpolation, write the loss of a fixed pair as \(S^2 L_{00}+qS(L_{01}+L_{10})+q^2 L_{11}\) in conditional support losses. An optimal pair at any \(q\ge0.6999\) has squared lengths at most six by the conditional own-input bound and \(F_2(1-q)\le v\le1/9\). Bias stationarity gives \(\mathbb E Z_+\le q/2\) on each row, hence \(b\le(q/2)(1-a-g)\) for own slope \(a\) and signed cross entry \(g\). For the larger row this bounds the positive bias by \(1/2\), since its slope exceeds the absolute cross entry. For the smaller row, \(|g|-a\le6r(1-r)\le3/2\), so its positive bias is at most \(5/4\). These bounds also hold for zero rows at the optimizing mean bias. Thus \(L_{00}\le29/16\) and \(L_{11}\le v/q^2\), giving \(L_{00}+L_{11}\le41/20\).
+
+For adjacent anchors \(l,r\), let \(B(q)\) interpolate their lower bounds. Applying the quadratic chord identity to a pair optimal at \(q\) gives
+\[
+F_2(1-q)\ge B(q)-\frac{41}{20}(q-l)(r-q) .
+\]
+Interpolate the listed normalized biases linearly on each interval and optimize the common equilateral amplitude there. The exact row formulas in each chamber give \(|E''|\le3/2\) for the trial loss by Bernstein positivity. Subtracting the two chord errors from the node gaps gives \(F_2(1-q)-E(q)>5.18\cdot10^{-5}\) throughout the dense continuation. The [coherence replacement bound](ONE-EXCESS-ANGULAR-INSTABILITY.md#quantitative-exclusion-from-activation-052495-through-0615) converts this into the stated strict cap bound. [Lean chord inequality](../Formal/MAISSparseUniform.lean)
+
+~~~text
+python -B NeuralNetworkResearch/MAIS-O4/verify_dense_collinear_bridge.py
+python -B NeuralNetworkResearch/MAIS-O4/verify_dense_critical_cap.py
 ~~~
