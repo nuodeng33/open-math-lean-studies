@@ -2,7 +2,7 @@
 
 Consider an order-five, width-nine single-frequency exact fit with four units in each orbit and one constant unit. Use the [intersection and quotient structure](DOUBLE-COUPLED-FULL-HARMONIC-RANK.md#intersection-and-quotient-support) for both-sided output coupling. Thus \(U_A=E_A\oplus L_B\), \(U_B=E_B\oplus L_A\), and \(I=L_A\oplus L_B\), where \(L_k\subset E_k\) is a line. Suppose the scalar quotient of orbit \(A\) along \(I\) has support four.
 
-The other orbit cannot have a full-support scalar quotient, nor can it reduce to three harmonic shapes by merging a repeated harmonic pair. In particular scalar quotient support three in the other orbit is excluded. When the other orbit has harmonic rank four and bilateral auxiliary rows, the nonreal matched-phase case below gives \(\operatorname{rank}J\ge103\) and \(\lambda\ge103/2\). The aligned-phase mixed rank 28 and the other rank-three support-two configurations remain open here.
+The other orbit must have scalar quotient support two and two bilateral auxiliary rows. Its harmonic rank is then three. The nonreal and aligned matched-phase cases below together give \(\lambda\ge103/2\) for every fit with a full-support scalar quotient in \(A\).
 
 ## The defect and the fundamental ranks
 
@@ -62,16 +62,23 @@ If \(B\) also has support four, apply (2) in both orbits. The \(1\)-to-\(2\) ali
 
 If \(B\) has a repeated harmonic pair, merging it leaves three effective shapes whose mixed rank-one matrices are independent. Their effective full readouts lie in \(E_B\). The full \(B\) doubled output therefore lies in \(E_B\cap I=L_B\), forcing the \(A\) fundamental to have combined rank at most one. This is contrary to the fundamental rank assertion. In particular this excludes \(B\) support three, which requires a repeated harmonic pair by the [support restrictions](DOUBLE-COUPLED-FULL-HARMONIC-RANK.md#intersection-and-quotient-support).
 
-Suppose now \(B\) has full harmonic rank. Its two auxiliaries have independent readouts in \(I\) and nonzero offsets, the latter because its fundamental has combined rank two. Restrict to the case that both auxiliaries are bilateral. Write their normalized left codes as \(a_i=e^{\mathrm i\theta_i}\), signed ratios \(s_i\), and offsets \(b_i\ne0\). If \(\tau>0\) is the principal ratio, their doubled code contributions after the principal trace subtraction are
+The remaining opposite quotient has support two. Its principal pair is clean and homogeneous. The two unsupported auxiliary readouts are independent in \(I\), because a relation on the two would contradict the mixed trace relation, whose coefficients on both principal rows are nonzero. Both auxiliary offsets are nonzero, since the \(B\) fundamental has combined rank two. Restrict to the case that both auxiliaries are bilateral. Write their normalized left codes as \(a_i=e^{\mathrm i\theta_i}\), signed ratios \(s_i\), and offsets \(b_i\ne0\). If \(\tau>0\) is the principal ratio, their doubled code contributions after the principal trace subtraction are
 \[
 L_i=a_i^2-s_i/\tau,\qquad
 R_i=s_i^2a_i^2-s_i\tau=-s_i\tau a_i^2\overline{L_i}.
 \]
-Equation (2) and the aliases make \(B\)'s doubled coefficient on each side a common complex scalar times its conjugated fundamental coefficient. Independence of the auxiliary readouts gives \(a_iL_i/b_i\) constant across the two lines, and likewise \(a_iR_i/(s_i b_i)\). Hence \(R_i/(s_iL_i)\) is constant. The numbers \(L_i/a_i\) are real-collinear, so \(a_1^2/a_2^2\) is real. The two axes are parallel or orthogonal. Parallel nonprincipal axes would force the two ratios to agree by collinearity of \(a_i-(s_i/\tau)\overline{a_i}\), contradicting harmonic rank four. Parallel principal axes give mixed rank at most two. Therefore the axes are orthogonal and nonprincipal. The absolute ratios straddle \(\tau\): writing \(\beta_i=s_i/\tau\), their relation is
+Equation (2) and the aliases make \(B\)'s doubled coefficient on each side a common complex scalar times its conjugated fundamental coefficient. Independence of the auxiliary readouts gives \(a_iL_i/b_i\) constant across the two lines, and likewise \(a_iR_i/(s_i b_i)\). Hence \(R_i/(s_iL_i)\) is constant. The numbers \(L_i/a_i\) are real-collinear, so \(a_1^2/a_2^2\) is real. The two axes are parallel or orthogonal. Parallel nonprincipal axes would force the two ratios to agree by collinearity of \(a_i-(s_i/\tau)\overline{a_i}\), which gives an excluded repeated harmonic pair. Parallel principal axes give mixed rank at most two. Therefore the axes are orthogonal and nonprincipal. The absolute ratios straddle \(\tau\): writing \(\beta_i=s_i/\tau\), their relation is
 \[
 \beta_1\beta_2-1=(\beta_2-\beta_1)\cos(2\theta_1),
 \]
 as in the [orthogonal auxiliary calculation](DOUBLE-COUPLED-FULL-HARMONIC-RANK.md#scalar-coupling-and-orthogonal-auxiliary-axes). In particular the signed ratios are distinct. Taking ratios of the magnitudes of the two side multipliers in (2) gives \(\sigma\tau=1\).
+
+In the principal \(B\) coordinates, the auxiliary mean plane is the graph of \(M=R_{\theta_1}\operatorname{diag}(s_1,s_2)R_{\theta_1}^\top\), and the principal mean plane is the graph of \(\tau F\). The ratio relation gives
+\[
+\det(M-\tau F)
+=\tau^2\bigl[\beta_1\beta_2-1+(\beta_1-\beta_2)\cos(2\theta_1)\bigr]=0 .
+\]
+The difference is nonzero because the auxiliary axes are nonprincipal and the ratios are distinct. The two mean planes thus intersect in a line, and their span has dimension three. This excludes a bilateral rank-four opposite block. The proof below uses this rank-three geometry, retaining the independent side vectors and distinct signed ratios of the auxiliaries.
 
 On these two auxiliary readout lines the two \(A\) fundamental-side coefficients are nonzero. In the aligned \(A\) frames they satisfy \(H_{R,i}=\omega s_i H_{L,i}\) for the same nonzero complex \(\omega\), by (2) and the \(B\) auxiliary shapes. Each side has orthogonal directions across the two lines. We call the matched phase nonreal when \(\omega\notin\mathbb R\).
 
@@ -85,7 +92,7 @@ The \(B\) kernel on either side has one simple tensor on each auxiliary readout 
 
 The square copies give 45 ranks. In the scalar \(A\) quotient, the affine forms span \(P,Q,W_0\), where \(P,Q\) are the two principal linear forms of \(X+\sigma FY\) and \(W_0=1+u\cdot Y\). This follows from harmonic rank three in (1). The common affine zero set is a line. The products of these forms with affine forms span the 12-dimensional formal degree-at-most-two ideal of that line. Adding the available constant gives dimension 13 before evaluation. The radial identities restrict to \(\sigma^2\|Y\|^2-1\) and \(\|Y\|^2-1\) on the line; exactly one independent combination is constant there. Thus the evaluated rank is 12, and at most six belong to the scalar square span with zero opposite mixed projection. This gives at least six additional ranks in the \(A\) quotient.
 
-The \(B\) principal quotient contributes five beyond the squares: the pair and available constant have rank nine, while the two auxiliary square restrictions to the pair zero plane are independent modulo constants and radials, by full harmonic rank and the nonzero offsets. Of the six scalar square directions with zero \(A\) mixed projection, at most four can therefore be in the pair space. The constant channel contributes six additive ranks beyond its three pure square directions.
+The \(B\) principal quotient contributes five beyond the squares. The pair and available constant have rank nine. On its zero plane the two auxiliary forms restrict to \(\lambda_i \ell\), with \(\lambda_i\ne0\) and \(\ell\) a common nonzero linear form. Indeed their restricted codes are \(s_i a_i-\tau\overline{a_i}=-\tau\overline{L_i/a_i}\). Since \(a_iL_i/b_i\) is constant and \(a_2^2=-a_1^2\), one has \(b_1/\lambda_1=-b_2/\lambda_2\ne0\). The two squares \((\lambda_i\ell+b_i)^2\) therefore have independent classes modulo constants and radials: their sum and difference after dividing by \(\lambda_i^2\) separate a nonradial quadratic and a nonzero linear restriction. Of the six scalar square directions with zero \(A\) mixed projection, at most four can lie in the pair space. The constant channel contributes six additive ranks beyond its three pure square directions.
 
 The two supported mixed-skew directions of \(A\) can be made by taking input changes \(\delta p_i=d_i g_R\) with arbitrary pure right harmonic \(g_R\). Their quotient vanishes because \(\sum_i\nu_i d_i(p_i+d_i)=0\), and the mixed-skew map spans \(I\) by the rank of \(H_L\). The two \(B\) supported mixed skews are produced using its auxiliary readouts. These four directions are independent of the square and quotient counts.
 
@@ -135,10 +142,252 @@ readout line adds a rank beyond the four graph
 directions. This gives rank at least 103 also in the
 one-sided \(A\) case at nonreal phase.
 
-The result leaves the aligned matched-phase cases, where the
-off-diagonal projection can have rank 28, as well as the cases
-with a one-sided auxiliary in \(B\) or a rank-three support-two
-opposite block that has no repeated harmonic pair. A one-sided
-\(B\) auxiliary can occur only if the \(A\) block has a one-sided
-row on the corresponding side and all four offsets nonzero,
-by the individual fundamental-side rank restriction above.
+## The aligned matched-phase case
+
+Continue to assume bilateral auxiliary rows in \(B\), with the
+rank-three mean-plane geometry just proved. All four \(A\)
+offsets are nonzero. Indeed, with
+one zero offset the three active rows all have the same signed
+ratio \(\pm\sigma\) by the support calculation above. This
+makes \(H_R=\pm\sigma H_L\), forcing the magnitudes of the two
+matched \(B\) ratios to agree. They straddle \(\tau\) in
+magnitude, a contradiction.
+
+At real matched phase, write \(H_{R,i}=k_i H_{L,i}\) in
+aligned \(A\) coordinates on the two \(B\) auxiliary readout
+lines. The two \(k_i=\omega s_i\) are real and distinct. The
+two-dimensional \(A\) side projection kernels are spanned by
+\(H_L,H_R\) and hence contain one simple tensor on each matched
+output line. If a side has just one kernel direction, it is a
+rank-two fundamental tensor. Thus the full off-diagonal rank
+is 28: there are two intersections in each block when \(A\)
+is bilateral in all slots, and two in the block with the full
+side span and zero in the other block when \(A\) has one
+one-sided row. The square, quotient, skew, offset, and
+auxiliary graph counts above are unchanged and give rank
+at least 100.
+
+### Two supported ranks beyond the auxiliary graphs
+
+The supported \(W_0^2\) calculation applies since all offsets
+are nonzero, adding at least one rank in the other-axis
+coordinates modulo the \(B\) auxiliary graphs. A \(B\)
+principal radial variation gives another. Sum the radial
+variations of its two principal slots and remove their
+constant part using square copies. This gives the nonzero
+principal readout difference on \(I\) times the scalar
+doubled pair \((E_0,-\tau^2E_0)\), with \(E_0\) the unit
+first-axis doubled code. The ratio of its two codes to
+those of the \(i\)-th auxiliary shows that its same-axis
+\(A\) quotient is nonzero, using
+\[
+\operatorname{Re}(-\tau^2/R_i-1/L_i)=1/\beta_i,
+\qquad \beta_i=s_i/\tau .
+\]
+The identity follows directly from
+\(R_i=-s_i\tau a_i^2\overline{L_i}\).
+The principal readout difference is
+\(-\sum_i\beta_i V_{B,i}\) by mixed trace, so this
+direction has a nonzero same-axis component on each line.
+It has zero own \(B\) quotient. The \(W_0^2\) residual
+after the graph subtraction has zero same-axis component
+on each line, so the two directions are independent.
+The rank is at least 102.
+
+### A cross-null quotient slope
+
+Exchange the input sides if needed so that all four \(A\)
+left vectors are nonzero. The ratios \(r_j\) of the \(A\)
+rows are then finite, with \(r_j=0\) allowed. Use
+\(f_A\) for the scalar \(A\) quotient functional extended
+to annihilate \(U_B\) and the constant unit readout.
+Its weights on the \(A\) slots are \(\nu_j\).
+For matched output line \(i\) let \(i'\) be the
+other line and set
+\[
+t_j=\frac{d_j(r_j-k_{i'})}{k_i-k_{i'}},\qquad
+D_*=\sum_j t_jd_j V_{A,j}.
+\]
+The \(A\) left harmonic aggregate with coefficients
+\(t_j\) is the \(i\)-th left fundamental tensor alone.
+This follows by taking the difference of the two
+aggregates \(H_R-k_{i'}H_L\) in the aligned frames.
+Vary the \(A\) right inputs by \(t_j\) times the matched
+\(B\) auxiliary right harmonic \(Q_{R,i}\), and use the
+opposite left input change at that \(B\) auxiliary to
+cancel the cross-block tensor on its readout line.
+This full variation has zero mixed part. By the
+defect relation (1), its scalar \(f_A\) projection,
+up to the common derivative factor, is
+\[
+f_A(D_*)\,(1+u\cdot Y)Q_{R,i}.
+\tag{3}
+\]
+Indeed the right harmonic aggregate of the \(A\)
+change is \(\sigma F\) times the isolated left
+aggregate plus \(uD_*\). The matched-line part
+and the \(B\) correction are annihilated by \(f_A\);
+the offset aggregate is \(D_*\).
+
+The coefficient \(f_A(D_*)\) is nonzero. Write
+\(w_j=\nu_jd_j^2\). The quotient conditions give
+\(\sum_j w_j=0\) and \(\sum_j w_jx_j/d_j=0\), and
+\[
+f_A(D_*)=\frac{\sum_j w_jr_j}{k_i-k_{i'}}.
+\]
+For nonaxial \(u\), the ratios are distinct and none
+equals \(\pm\sigma\). With \(P(r)=\prod_j(r-r_j)\),
+the two coordinate moment equations and the
+zeroth moment give
+\[
+w_j\ \propto\ \frac{r_j^2-\sigma^2}{P'(r_j)}.
+\]
+To verify this, substitute \(x_{j,1}/d_j=u_1/(r_j-\sigma)\)
+and \(x_{j,2}/d_j=u_2/(r_j+\sigma)\). The indicated
+weights annihilate the three moments by polynomial
+interpolation of degree at most two. The three
+moment rows are independent by clearing their
+quadratic denominator at the four distinct nodes.
+The \(r\)-weighted sum is the nonzero degree-three
+interpolation coefficient. This permits a ratio zero
+on a left-only row.
+
+For axial \(u\), choose the axis order with the
+nonprincipal ratio \(-\sigma\). There are at least
+two nonprincipal rows. All rows with \(r_j=-\sigma\)
+have \(x_{j,1}/d_j=-u_1/(2\sigma)\), and the other
+rows are principal with \(x_{j,1}/d_j=u_1/(r_j-\sigma)\).
+There cannot be just one other row, since the two
+moments would force its nonzero weight to vanish;
+there cannot be zero, since that would give harmonic
+rank two. Thus exactly two ratios differ from
+\(-\sigma\), and they are distinct by square independence.
+The moments give
+\(\sum_{r_j\ne-\sigma}w_j(r_j+\sigma)/(r_j-\sigma)=0\).
+It cannot also be the case that
+\(\sum_{r_j\ne-\sigma}w_j(r_j+\sigma)=0\), since the two
+denominators are different and both numerators are
+nonzero. The last sum is \(\sum_jw_jr_j\).
+
+Use the affine zero line \(X=-\sigma FY,\ 1+u\cdot Y=0\)
+to test the \(A\) scalar quotient. On output vectors with
+no off-diagonal terms and no scalar \(f_A\) \(B\) mixed
+terms, take the slope of the remaining affine-quadratic
+polynomial along this line. The squared-length identities
+have zero slope. The \(A\) quotient input directions vanish
+on the line. Every square-copy combination with zero
+scalar \(B\) mixed part also has zero slope. For the
+\(A\) copies this is immediate. For the \(B\) mixed-null
+combination, it follows from exactness: its nonconstant
+pure terms are the negative of the \(A\) pure terms
+on the corresponding output coordinate. The full \(A\)
+polynomial vanishes on the line, and its trace-free
+mixed matrix restricts to a radial function there,
+because the product of \(F\) with a symmetric trace-free
+matrix is scalar plus skew. Thus the pure part has
+zero slope as well.
+
+Compute the slope of (3) in the raw right \(A\) complex
+coordinate, with \(u\) now its physical harmonic code.
+Write \(Q\) for the physical code of \(Q_{R,i}\) and
+\(w=Q/u^2\). The scalar product \((1+u\cdot Y)Q_{R,i}\)
+has \(A\) right fundamental code \(\overline u Q/2\)
+and \(B\) right fundamental code \(Q+\overline{uQ}/2\).
+On the formal right line \(v=(-1+\mathrm i t)/u\),
+their slope is
+\[
+\left(2-\frac{|u|^2}{2}\right)\operatorname{Im}w
+    +\operatorname{Im}\!\left(
+          \frac{\overline u^3}{u^2}\overline w\right).
+\tag{3a}
+\]
+The two \(B\) auxiliary right codes span the plane, so
+some cross-null variation has nonzero slope unless this
+functional vanishes identically. This requires
+\(\overline u^3/u^2=\varepsilon |u|\) with
+\(\varepsilon=\pm1\), and \(|u|=\sqrt5-\varepsilon\).
+Outside these exceptions the slope gives rank 103.
+
+### The exceptional slope and its normal derivative
+
+Multiply the \(A\) offsets by a real factor \(\lambda\)
+near one, keeping its shapes and readouts fixed. Multiply
+all \(B\) readout components on \(I\) by \(\lambda\),
+keeping its projected readouts and shapes fixed, and
+divide its auxiliary offsets by \(\lambda\). The mixed
+targets and the \(B\) fundamental stay fixed, and the
+\(B\) doubles and the \(A\) fundamental both scale by
+\(\lambda\). The constant unit absorbs the constant
+change. This gives an exact analytic family with defect
+\(u/\lambda\), with the same aligned phase and the same
+nonzero offsets. The constant readout change lies in
+\(I\): the \(A\) offset-square vector lies in \(I\) by
+the clean quotient equations, and the changes in \(B\)
+affect only its \(I\) component. Thus \(f_A\) can be
+held fixed.
+
+If the base rank is 102, choose the counted 102
+parameter representatives independently and continue
+them smoothly along the exact curve. The off-diagonal
+directions stay independent and the other counted
+directions stay cross-null. At the exceptional magnitude,
+choose a cross-null direction above with
+\(\operatorname{Im}(w)\ne0\). Along the curve the coefficient
+of \(\operatorname{Im}(w)\) in (3a) is
+\(2-s^2/2-\varepsilon s\), with \(s=|u|/\lambda\), so its
+zero has nonzero derivative.
+
+At the base point subtract a fixed linear combination of
+the counted representatives to make this parameter
+variation right-null. The off-diagonal representatives
+have zero coefficients in the subtraction. The
+projected \(B\) and constant representatives and all
+supported \(I\) directions give zero \(f_A\) component
+throughout the curve. In the square-copy part of the
+subtraction the scalar \(B\) mixed component is zero
+at the base and remains zero, since those square mixed
+matrices depend only on the fixed harmonic shapes.
+The remaining \(A\) own-input and square terms have
+zero slope on the moving affine zero line. Thus the
+corrected image has base value zero and nonzero tested
+derivative. At rank 102 this derivative is outside the
+Jacobian image, since the same slope vanishes on its
+intersection with the residual subspace on which the
+slope is defined. The exact-curve normal Hessian
+argument yields \(\lambda\ge103/2\).
+
+## Excluding a one-sided opposite auxiliary
+
+If \(B\) had a one-sided auxiliary, exchange the two input
+sides if necessary to make it left-only. Write \(V_1\) for
+its readout and \(V_2\) for the other auxiliary readout.
+These readouts form a basis of \(I\), and the other auxiliary
+is bilateral since the principal pair alone gives at most
+two mixed ranks. The principal offsets vanish. Thus the
+right \(B\) fundamental is on \(V_2\). By the right code
+identity (2) and exactness, the \(A\) tensor \(H_R\) is on
+the same line.
+
+Take the scalar output coordinate of \(V_1\) on \(I\).
+In this coordinate \(H_R=0\), so (1) gives
+\(\sigma F H_L+uD_0=0\). The scalar \(H_L\) in this
+coordinate is proportional to \(F u=(u_1,-u_2)\).
+On the other hand the off-diagonal entry of the full
+symmetric \(A\) mixed matrix is the output vector
+\[
+\frac{u_2H_{L,1}+u_1H_{L,2}}{2}.
+\]
+This follows by substituting the skew equation into
+\(\sigma S_X F+H_L u^\top\). It has zero \(V_1\)
+coordinate, by the displayed direction of \(H_L\).
+It is nonzero because the \(A\) mixed target is the
+full trace-free symmetric plane, and lies in
+\(E_A\cap I=L_A\). Hence \(V_2\) spans \(L_A\).
+
+In the principal \(B\) axes, the principal pair is
+diagonal and the left-only auxiliary contributes no
+mixed term. The only possible off-diagonal contribution
+is therefore on \(V_2\), and it is nonzero because the
+\(B\) mixed rank is three. It belongs to
+\(E_B\cap I=L_B\), which forces \(V_2\) to span \(L_B\).
+The two target lines are distinct, a contradiction.

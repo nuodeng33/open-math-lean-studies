@@ -1,6 +1,6 @@
 # Both-sided couplings with two full harmonic ranks
 
-Consider an order-five, width-nine exact fit with four single-frequency units in each orbit and one constant unit. Let \(E_A,E_B\) be the two mixed target planes and \(U_A,U_B\) the two output spans. When both output spans have dimension three and both harmonic blocks have rank four, the fit satisfies \(\lambda\ge103/2\). The argument uses Jacobian rank when at least 103 directions are present and a normal Hessian at the remaining rank-102 points.
+Consider an order-five, width-nine exact fit with four single-frequency units in each orbit and one constant unit. Let \(E_A,E_B\) be the two mixed target planes and \(U_A,U_B\) the two output spans. When both output spans have dimension three and both harmonic blocks have rank four, the Jacobian has rank at least 103 and \(\lambda\ge103/2\). At least three distinct auxiliary readout lines occur, since the two-line alternative forces rank-three harmonic blocks.
 
 ## Intersection and quotient support
 
@@ -537,12 +537,12 @@ The remaining plane-sum cases are treated below.
 
 ## Two shared auxiliary readout lines
 
-Suppose both harmonic blocks have rank four and the
-auxiliary readouts in the two orbits use the same two
-lines. The preceding reductions give two bilateral
-auxiliaries in each orbit, independent side vectors,
-and four nonzero auxiliary offsets. In this section
-we show \(\lambda\ge103/2\) also in this configuration.
+Suppose the auxiliary readouts in the two orbits use the
+same two lines, with two bilateral auxiliaries per orbit,
+independent side vectors, and four nonzero auxiliary offsets.
+The preceding reductions give these properties in the proposed
+full-rank two-line case. We derive its harmonic rank and record
+the paired quotient calculation for these shapes.
 
 ### Scalar coupling and orthogonal auxiliary axes
 
@@ -638,10 +638,26 @@ For \(j\ne i\), (1) gives
 \]
 In particular the denominator does not vanish.
 
+Let \(M=R_{\theta_1}\operatorname{diag}(r_1,r_2)R_{\theta_1}^\top\)
+be the auxiliary mean map, where \(R_{\theta_1}\) is the planar rotation.
+Its difference from the principal map satisfies
+\[
+ \det(M-\sigma\operatorname{diag}(1,-1))
+ =\sigma^2\big[\alpha_1\alpha_2-1+(\alpha_1-\alpha_2)C_1\big]=0.
+\]
+The two plane graphs therefore meet in a line. They are distinct because
+the auxiliary ratios are distinct and their axes are nonprincipal. The same
+conclusion holds in \(B\), so the two-line case is incompatible with two
+full harmonic ranks. This and the preceding count complete the full-rank theorem.
+
 ### The paired harmonic planes and a radial direction
 
-We first count the images modulo the two auxiliary
-mean planes, as in the preceding rank arguments.
+For the remaining calculations on the rank-three two-line shape, assume
+that the two auxiliary squares restricted to the principal zero plane are
+independent modulo constants and the restricted radial forms in each orbit.
+This is the condition that supplies both projected increments in the
+earlier nine-plus-two pair comparison. We first count the images modulo
+the two auxiliary mean planes.
 Fix a shared line \(i\), and use its unit auxiliary
 direction and the positive quarter-turn of that
 direction for the two axes in each auxiliary plane.
@@ -903,7 +919,5 @@ image is zero. The exact-deformation
 normal Hessian argument then gives
 \(\lambda\ge103/2\).
 
-Together with the preceding section,
-this proves \(\lambda\ge103/2\) for
-all both-sided \((4,4,1)\) fits with
-two full harmonic ranks.
+This proves the bound in the two-line case under the stated independence
+of both auxiliary-square restrictions.

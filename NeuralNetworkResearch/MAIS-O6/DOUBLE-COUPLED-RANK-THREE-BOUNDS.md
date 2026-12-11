@@ -404,3 +404,1006 @@ tests kill the previously counted pure
 directions. This proves
 \(\operatorname{rank}J\ge103\) and
 \(\lambda\ge103/2\) for the double split.
+
+## A quotient split opposite repeated auxiliary harmonics
+
+Suppose \(A\) has quotient support three and \(B\) has quotient
+support two with proportional auxiliary harmonic rows. Then
+\(\lambda\ge103/2\), including when one repeated offset is zero.
+
+Use \(P+a,P+b,Q,h\) for \(A\) and \(m+d_1,m+d_2\) for the two
+repeated \(B\) forms. The fourth \(A\) offset is zero because
+\(B\)'s doubled output lies on its native line. Let \(e_A\) be
+the readout of \(h\) and \(e_B\) the sum of the two \(B\) repeat
+readouts. Their offset moments are respectively \(\eta_A e_B\)
+and \(\eta_B e_A\), with \(\eta_A\eta_B\ne0\). For the \(B\) repeat
+readouts \(b_1,b_2\) this gives
+\(b_1+b_2=e_B\), \(d_1b_1+d_2b_2=\eta_B e_A\);
+\(d_1\ne d_2\) by square independence. The \(B\) principal
+pair is homogeneous.
+
+The full off-diagonal rank is 28, with a two-dimensional
+intersection in each block: the \(A\) side kernel consists
+of \(e_B\otimes P_{\rm side}\) and \(e_A\otimes h_{\rm side}\),
+and the \(B\) kernel is \(I\otimes\mathbb R m_{\rm side}\).
+The projected \(A,B,\) constant channels in the cross-null
+kernel give \(15,14,15\) ranks. For \(A\) use the 11-dimensional
+split-pair sector, a nonradial fourth square, and three \(B\)
+mixed ranks. In \(B\) the principal pair and constant give
+nine, the repeated squares add independent linear and
+nonradial quadratic restrictions, and there are three \(A\)
+mixed ranks. The constant channel gives nine additive and
+six mixed ranks. The squares add 18 supported ranks and
+the two skew coordinates per orbit add four more. The
+count is \(28+44+18+4=94\).
+
+The pure square span is \(1,P,m\), obtained from the two
+duplicate differences and the constant. It has dimension
+three by the two mixed ranks of three, so there are no
+other directions. Homogeneous principal and nonprincipal
+squares can be recovered after subtracting offsets.
+The \(A\) fourth input variations contribute three
+zero-skew ranks on \(e_A\) as above, namely the own \(h\)
+direction and an opposite fundamental tangent plane
+\(\mathcal T_A\) modulo \(m\). Use the preceding phase
+and side-ratio test \(N_A\) modulo this tangent plane.
+
+### Repeated inputs and comparison
+
+Write \(u=(\delta t,\delta\theta)\) for the two homogeneous
+zero-skew variations of the \(B\) auxiliary shape, modulo
+scale. Denote the corrected opposite \(A\) fundamental
+variation modulo \(P\) by \(T u\), and its own homogeneous
+linear input variation modulo \(m\) by \(L u\).
+Both maps are injective: for the former use the doubled
+side-ratio and phase-sum derivatives, and for the latter
+a nontrivial ratio or angle change cannot be scaling.
+Let \(u_1,u_2\) be the two repeated input parameters.
+Define \(v=(-d_2u_1+d_1u_2)/(d_1-d_2)\), \(w=u_1-u_2\).
+Their supported pure components, after symmetric mixed
+cancellation with homogeneous squares, are
+\[
+ \begin{array}{c|cc}
+ &A\text{ fundamentals}&B\text{ fundamentals}\\\hline
+ e_B&Tv&-2d_1d_2 Lw/(d_1-d_2)\\
+ e_A&\eta_B Tw/(d_1-d_2)&
+ 2\eta_B Lv+2\eta_B(d_1+d_2)Lw/(d_1-d_2).
+ \end{array}
+ \tag{4}
+\]
+This follows from the two readout moment equations. The
+\(B\) principal radial also gives a new pure \(A\) direction
+on \(e_B\), because its principal difference is proportional
+to the merged auxiliary readout. In normalized relative
+codes this radial gives \(1/L_0,\ \alpha_B^{-1}+1/\overline
+{L_0}\), where \(L_0=e^{2\mathrm i\theta_B}-\alpha_B\) and
+\(\alpha_B=t_B/\sigma_B\). The earlier tangent test
+evaluates it to \(-2S_B/D_B\ne0\), where
+\(S_B=\sin2\theta_B,\ D_B=|L_0|^2\).
+Indeed the phase sum is zero, the left phase is
+\(-S_B/D_B\), and the side-ratio defect is \(1/\alpha_B\).
+Thus the radial is independent of the \(B\) auxiliary
+tangents.
+
+Let \(J_A\) be the corrected split-partner combination of
+the double-split proof. Its input shifts before mixed
+corrections are equal \(Q\) in both duplicates and \(-P\)
+at the partner, from the explicit \(\gamma_i,c_i\).
+Its pure \(A\) component is \(\eta_AQ\) on \(e_B\), with
+no own linear \(e_A\) term since \(a\gamma_2-b\gamma_1=0\).
+Its pure \(B\) component on \(e_A\) has \(N_A\) value
+\(-2\eta_B\) by the \(PQ\) leakage calculation, using
+\(m\) rather than a principal opposite shape for
+the normal test's reference. This substitution is
+valid because \(A\) doubles now cancel \(\eta_B m\).
+
+The \(e_B\) \(A\)-fundamental term of \(J_A\) uniquely
+determines \(v=v_*=(\sigma_B D_B/(4S_B),0)\) and a radial
+coefficient. Indeed the relative phase sum of \(Q\) is
+zero, so the angle variation must vanish. Its side-ratio
+defect is zero. The ratio change contributes
+\((\delta t/t_B,S_B\delta t/(\sigma_BD_B))\) in
+(side-ratio defect, left phase); the radial contributes
+\((1/\alpha_B,-S_B/D_B)\). After canceling the side-ratio
+defect, the phase left must be \(1/2\), since
+\(P=-\Psi_B/(4\eta_A)\) under the reverse conjugate
+alias and the target is \(\eta_A Q\). This gives \(v_*\).
+Thus the predicted \(e_A\) \(B\)-normal component from
+the \(v_*\) inputs is
+\[
+ N_A(2\eta_B L v_*)=
+ -\eta_B\frac{\alpha_A S_A D_B}{2\alpha_B S_B D_A},
+ \qquad
+ \alpha_A=t_A/\sigma_A,\quad S_A=\sin2\theta_A,\quad
+ D_A=|e^{2\mathrm i\theta_A}-\alpha_A|^2 .
+\]
+The target is \(-2\eta_B\). Denote their difference
+by \(E\); the equality condition is
+\(\alpha_A S_A D_B/(\alpha_B S_B D_A)=4\).
+
+This comparison has an exact shape direction with nonzero
+derivative at equality. The magnitude relations are
+\(|t_B|=|t_A\sigma_A|\) and \(\sigma_B=1/|t_A|\).
+Thus \(|\alpha_A|,|\alpha_B|\) may vary independently, as
+may the two angles. On each input side the exact phase
+matching is obtained from two linear equations in the
+principal frame phases with linear parts
+\(2\phi_A-\phi_B\) and \(\phi_A+2\phi_B\), since the
+reverse alias conjugates. This matrix has determinant
+five. Adjust the mixed readouts by their effective
+three-shape equations, split the readouts with the
+required moments and fixed offsets, and compensate DC.
+The mixed basis, offset differences and directions
+remain nondegenerate locally. The derivatives of
+\(\alpha_A S_A/D_A\) in \(\alpha_A,\theta_A\) are
+\[
+ S_A(1-\alpha_A^2)/D_A^2,\qquad
+ 2\alpha_A\big((1+\alpha_A^2)\cos2\theta_A-2\alpha_A\big)/D_A^2 .
+\]
+They cannot both vanish at a nonprincipal angle.
+
+### Both B offsets nonzero
+
+The three \(A\) fourth-unit directions, the four \(B\)
+shape directions and the radial give \(94+3+4+1=102\).
+Indeed in an overlap with the \(A\) directions, zero
+\(e_B\) \(B\)-fundamental and zero \(e_B\) opposite
+tangent force \(w=0,\ v=0\) by (4). The radial is
+independent as above. To match \(J_A\), the condition
+of zero \(e_B\) \(B\)-fundamental forces \(w=0\), and
+the \(e_B\) \(A\)-fundamental fixes \(v=v_*\) and
+the radial. Thus unequal comparison adds rank 103.
+At equality the base match can be continued using
+\(v_*,w=0\), the radial and the \(A\) tangent in
+\(B\) fundamentals. The derivative of the corrected
+image along the exact shape curve has nonzero
+\(e_A\) normal component by the comparison derivative.
+This is outside the base image by the same \(v,w\)
+argument. The right-null variation and exact tangent
+give the mixed normal Hessian, proving \(\lambda\ge103/2\).
+
+### One B offset zero
+
+Let \(d_2=0\). The 94 ranks, the three \(A\) directions,
+the two inactive \(B\) shape directions and the
+radial give rank at least 100. Beyond these directions
+the active \(w\) is tested by the two entries
+\[
+ (T_B^{\rm red}w,\ N_A Lw),\qquad
+ T_B^{\rm red}w=Tw\bmod\operatorname{span}\{P,h\}.
+ \tag{5}
+\]
+The first entry has rank at least one. At \(d_2=0\)
+all counted pure directions have zero \(e_B\)
+\(B\)-fundamental projection modulo \(m\).
+An exact additional family varies \(d_2\), keeping
+\(d_1\), the merged readout and its offset moment
+fixed, by solving the two readout moment equations.
+DC is compensated by the constant unit. This can
+be combined with the above shape family.
+
+If \(T_B^{\rm red}\) has rank two, the proof for
+two nonzero offsets applies: matching the \(e_A\)
+\(A\) component forces \(w=0\), independently of
+the vanishing first-order \(e_B\) \(B\) term.
+Suppose then it has rank one, with kernel line
+\(\mathbb R w_h\).
+
+If \(N_A Lw_h\ne0\), the active pair adds two ranks.
+At unequal comparison, matching \(J_A\) at rank 102
+requires a nonzero \(w\) on this kernel line. The
+corrected right-null variation then has \(d_2\)
+derivative detected by the previously missing
+\(e_B\) \(B\)-fundamental test in (4).
+At comparison equality the same \(w\) vanishes
+at the base. Use a two-parameter exact family with
+\(t_0=d_2\) and a shape parameter \(s_0\) varying
+\(E\) with nonzero derivative. Choose one scalar
+component of \(T_B^{\rm red}\) nonzero at the
+base and an analytic vector \(w_h(s_0)\) in its
+one-dimensional kernel. The \(N_A L\) value of
+this vector stays nonzero. Match the \(e_B\)
+\(A\) component by \(v_*\) and the radial, and
+remove the \(e_A\) \(B\) tangent component.
+The remaining comparison normal can be
+eliminated using \(w_h(s_0)E(s_0)\) times
+a nonzero analytic factor. By (4) the
+resulting \(e_B\) \(B\)-fundamental value
+in a test detecting \(Lw_h\) is \(t_0E(s_0)\)
+times a unit. The moving test annihilating the
+two continued active directions is equivalently
+the \(e_B\) \(B\) test corrected by a linear
+combination of the chosen \(e_A\) \(A\) coordinate
+and the \(N_A\) coordinate. It ignores the other
+\(e_A\) \(A\) coordinate. Continue the other
+100 basis directions by the mixed, quotient,
+square, skew and tangent filtrations above,
+so this test also annihilates them. Thus the
+parameter corrections in the regular equations
+do not affect the tested value.
+
+Take the analytic slice \((t_0,s_0,u)\)
+with \(u=0\) the exact family, taking
+\(u\) along the corrected \(J_A\) variation
+at the base and solving the 102 regular
+residual equations. This direction is
+independent. Choose the exact shape
+direction with \(\alpha_B\) fixed
+and vary \(\theta_A\) or \(\alpha_A\).
+The exact \(d_2\) direction also
+fixes \(\alpha_B\). In the
+corrected base \(J_A\) variation,
+the two repeated \(B\) inputs
+have a common nonzero ratio
+change \(\delta t_B\) as in (2),
+and the principal radial
+adjustment changes \(\log|\sigma_B|\)
+by \(-\delta t_B/t_B\). Indeed
+the normalized principal radial
+with parameter \(R\) changes the
+left and right scales by \(R/2\)
+and \(-R/2\), and its supported
+coefficient is \(-R\alpha_B\).
+Canceling the relative amplitude
+defect in the \(e_B\) \(A\)
+matching gives \(R=\delta t_B/t_B\).
+Thus the corrected variation
+changes \(\log|\alpha_B|\)
+by magnitude \(2|\delta t_B/t_B|\),
+and cannot be a combination of
+the exact tangents. The moving test of the
+analytic residual on this slice gives
+\(G=uH\), with \(H|_{u=0}=t_0E(s_0)\)
+times a unit by the derivative
+calculation. This restriction is a
+plane node. Inversion of adjunction,
+then restriction and regular-coordinate
+addition as in the
+[rank-101 threshold argument](THREE-UNIT-FOURIER-COUPLING.md#from-the-two-quadratics-to-the-learning-coefficient),
+give \(\lambda\ge103/2\).
+
+Now suppose \(N_A Lw_h=0\); (5) adds
+one rank. Use \(U\) for the right-null
+variation from active \(u_1=w_h,u_2=0\)
+after base correction using the earlier
+\(A\) directions. Under the exact
+\(d_2\) change its \(e_B\)
+\(B\)-fundamental derivative is
+nonzero by (4). If (3) fails,
+\(J_A\) adds a 102nd rank since the
+remaining \(w_h\) cannot correct
+the comparison. The same \(d_2\)
+derivative is outside the
+rank-102 image and suffices.
+
+If (3) holds, take also the
+right-null variation \(U'\)
+from \(J_A\) corrected using
+\(u_1=u_2=v_*\), the radial and
+the appropriate \(A\) directions.
+At rank 101 use the two normal
+tests \(e_B\) \(B\)-fundamentals
+modulo \(m\), with a functional
+detecting \(L w_h\), and the
+\(N_A\) comparison on \(e_A\).
+The exact \(d_2\) tangent has
+nonzero entry with \(U\) in
+the first test and zero entry
+with \(U'\) by the equality of
+the two inputs. The shape
+tangent keeps \(d_2=0\) so
+both its entries vanish in
+the first test, whereas its
+entry with \(U'\) in the
+second test is nonzero by
+the shape comparison. If
+rank is 102 already, a
+nonzero combination of
+these two tests still
+annihilates the image and
+detects at least one mixed
+entry, proving the bound.
+
+At rank 101 the first test has
+zero quadratic self-entry
+on \(U'\). Indeed the duplicate
+inputs change by the same \(Q\),
+and the partner by \(-P\).
+Their projected squared
+changes are a multiple of
+\(P^2+Q^2\) and the total
+\(e_B\) readout coefficient
+is zero. The principal
+\(B\) radial changes have
+projected squared sum
+\(2(\|x\|^2+\sigma_B^2\|y\|^2)
+ -(P_B^2+Q_B^2)\), also in
+the square span after radial
+evaluation. Remove these
+projected components by
+square copies in the projected
+channels. Any \(A\) skew is
+on \(e_A\) and can use its
+fourth row for correction.
+In \(B\) both skew corrections
+can use the auxiliary rows,
+which have no \(e_B\) linear
+part at \(d_2=0\). For \(B\)
+symmetric corrections use
+the homogeneous principal
+and zero-offset \(m^2\)
+squares, so their quadratic
+cross terms do not contribute
+\(e_B\) \(B\)-fundamentals.
+The \(A\) copy into \(e_B\)
+that adjusts the pure \(P\)
+term uses the duplicate
+difference, whose cross
+with equal \(Q\) inputs
+is \(A\)-linear. These facts
+keep the stated self-entry
+zero under extension of the
+test off the pure sector.
+
+The two exact tangents and
+\(U,U'\) are independent by
+their mixed normal entries.
+The first leading normal
+quadratic has its sole
+mixed entry on the
+\(d_2,U\) pair and zero
+self-entry on \(U'\); the
+second has nonzero mixed
+entry on the shape,\(U'\)
+pair. The exact two-parameter
+family gives zero
+tangent-plane entries.
+As in the linked
+four-dimensional threshold
+argument, linear changes
+reduce the ideal of the
+quadratic pair to
+\((t_1u_1,t_2u_2+\delta u_1^2)\).
+Its complex threshold is at
+least two by degeneration
+to \(\delta=0\). Restriction
+and addition of the 101
+regular coordinates yield
+\(\lambda\ge103/2\).
+
+## Two shared readout lines with nonzero offsets
+
+Suppose both quotient supports have size two, all auxiliary
+rows are bilateral and all four auxiliary offsets are nonzero.
+Assume that the two orbits use exactly the same two auxiliary
+readout lines. Then \(\lambda\ge103/2\) also when one principal
+quotient loses a rank.
+
+### The two possible projected counts
+
+Use the [shared-line phase and shape calculations](DOUBLE-COUPLED-FULL-HARMONIC-RANK.md#scalar-coupling-and-orthogonal-auxiliary-axes).
+Use normalized principal ratios \(\sigma,\tau>0\) and
+auxiliary signed ratios \(r_i,s_i\), with \(\sigma\tau=1\).
+The two auxiliary axes in each orbit are orthogonal
+and nonprincipal. Write \(V_i\) for the \(A\) auxiliary
+readouts and \(c_iV_i\) for the \(B\) readouts. The matching
+ratios obey \(s_i=\epsilon\sigma r_i\) with a common sign
+\(\epsilon\). The shared-line equations in the cited
+section force harmonic rank three in both orbits.
+In particular, on each principal pair zero plane
+the restrictions of its two auxiliary harmonic forms
+are parallel and nonzero.
+
+To track the affine shifts, use local principal axes and
+left unit codes \(a_i,b_i\) of the matched auxiliaries.
+Choose signs so that \(a_2=\mathrm i a_1\) and
+\(b_2=\mathrm i b_1\). With \(\alpha_i=r_i/\sigma\) and
+\(\beta_i=s_i/\tau\), write
+\(L_i=a_i^2-\alpha_i\) and \(M_i=b_i^2-\beta_i\).
+The quantities \(L_i/a_i\) have a common real line
+by the phase calculation in the cited section.
+After removing its common unit phase denote their
+nonzero real coefficients by \(\ell_i\).
+Use \(m_i\) for the analogous real coefficients
+of \(M_i/b_i\).
+
+On the \(A\) principal zero plane, evaluation at
+\(x=-\sigma\operatorname{diag}(1,-1)y\) restricts
+the auxiliary homogeneous form to the linear
+coefficient \(r_i a_i-\sigma\overline{a_i}
+=-\sigma\overline{L_i/a_i}\).
+Thus its restriction is \(\ell_i\) times a
+common nonzero linear form on the plane, with
+a common scale absorbed in the latter. The
+\(B\) restrictions are similarly \(m_i\) times
+a common linear form. Denote the actual
+auxiliary offsets by \(d_{A,i},d_{B,i}\).
+The exact scalar fundamental cancellation on
+each matched line gives
+\[
+ (d_{A,1},d_{A,2})\ \propto\
+ (c_1m_1,-c_2m_2),\qquad
+ (d_{B,1},d_{B,2})\ \propto\
+ (\ell_1/c_1,\ell_2/c_2).
+ \tag{6}
+\]
+For the second proportionality the \(A\)-to-\(B\)
+alias preserves complex codes and \(a_i/b_i\)
+is common. For the first the reverse alias
+conjugates and \(\overline{b_i}/a_i\) changes
+sign across the two quarter-turned axes.
+
+In a principal quotient the own pair input
+directions and the available constant have
+rank nine. The intersection of the scalar
+square span with the same-orbit sector has
+dimension six. In the restriction to the
+principal zero plane, modulo radial terms
+and constants, the image of this square
+intersection is spanned by the two shifted
+auxiliary squares. The extra mixed-null
+square direction from the opposite orbit
+does not enlarge it: its sum with the own
+weighted square combination is the associated
+mixed target slice and a constant by exactness.
+The mixed slice restricts radially because
+it is trace-free symmetric and the pair zero
+plane is the graph of a scaled reflection.
+Consequently the principal input increment
+beyond squares is five if the two restrictions
+are independent and four if they are dependent.
+
+For \(A\), with \(g\) the common auxiliary
+linear restriction, the two classes are
+those of \((\ell_i g+d_{A,i})^2\).
+They are dependent exactly when their
+linear-to-quadratic ratios agree,
+\(d_{A,1}/\ell_1=d_{A,2}/\ell_2\).
+The \(B\) criterion is the corresponding
+one with \(m_i\). By (6) these two rank
+drops are respectively
+\[
+ c_1m_1/\ell_1=-c_2m_2/\ell_2,\qquad
+ c_1m_1/\ell_1=c_2m_2/\ell_2.
+ \tag{7}
+\]
+They cannot both hold. Each drop varies to
+first order in both readout ratios, with
+nonzero coefficients.
+
+### Mixed rank and the rank-102 case
+
+The other rank contributions from the
+[shared-line count](DOUBLE-COUPLED-FULL-HARMONIC-RANK.md#the-paired-harmonic-planes-and-a-radial-direction)
+need no modification. The off-diagonal
+projection is 28, the square copies give
+45, the constant channel adds six, the
+\(I\)-supported skew directions add
+four, and the \(I\)-offset directions
+add two. The two principal projected
+increments sum to ten or nine according
+as zero or one drop in (7) occurs. The
+two paired harmonic plane sums add
+three ranks each on \(I\), and the
+supported radial adds one. Thus the
+baseline rank is 102 or 101. The
+[shared-line cross variations](DOUBLE-COUPLED-FULL-HARMONIC-RANK.md#the-cross-null-scalars-and-a-simple-root-normal-term)
+supply one further rank if either of
+their cubic tests \(P_i(c_i)\) is
+nonzero. If there is no projected drop,
+the prior simple-root normal argument
+applies when both tests vanish.
+
+
+Suppose one projected drop occurs. For precision choose the
+following continued baseline representatives. In the bad quotient
+take a square-copy column \(S_{\rm pr}\) of
+\(\ell_2^2(p_1+d_{A,1})^2-\ell_1^2(p_2+d_{A,2})^2\), or the
+analogous \(B\) combination. Its quadratic restriction to the
+principal zero plane vanishes. Its linear restriction is a
+nonzero multiple of the corresponding drop expression in (7).
+At the base it can thus be represented by principal pair inputs
+and a constant: subtract the radial identities and the constant
+on the plane to obtain a quadratic in the pair ideal. Denote
+this input representative by \(P_{\rm pr}\) and use
+\(U_{\rm pr}=S_{\rm pr}-P_{\rm pr}\), with base image on \(I\).
+
+In the counted baseline replace the independent projected
+square-copy column \(S_{\rm pr}\) by \(P_{\rm pr}\).
+It has the same base projection, preserving the rank.
+Continue the principal representative and keep one independent
+auxiliary square restriction. Continue the opposite mixed-null
+square combined with the own weighted square to give the mixed
+target and a constant, which restricts radially throughout.
+Use the independent opposite mixed projection to eliminate its
+three directions. Thus the moving projected test of the
+principal-zero-plane restriction modulo the retained square
+line, the radials and constants kills these continued
+representatives. It detects the tested image of \(U_{\rm pr}\)
+as a unit times the bad linear expression in (7). The other
+continued counted directions are killed by specifying the
+test in the bad quotient and extending it off cross-null
+to kill the chosen cross columns. This basis exchange is
+needed: if every square generator were kept separately
+the moving test could detect one of them away from the drop.
+
+Vary \(c_1,c_2\) in the exact two-parameter family of the
+[shared-line calculation](DOUBLE-COUPLED-FULL-HARMONIC-RANK.md#the-cross-null-scalars-and-a-simple-root-normal-term).
+The harmonic shapes stay fixed. The two auxiliary readout
+directions are solved from the fixed nonprincipal mixed
+output vectors. The offsets keep the products \(c_i d_{B,i}\)
+and the quotients \(d_{A,i}/c_i\) fixed, and the constant
+unit compensates DC. The rank drop expression has nonzero
+derivatives in both \(c_i\). If at least one cubic test is
+nonzero and the rank is exactly 102, the base image of
+\(U_{\rm pr}\) is in the counted \(I\)-supported space,
+including the nonzero cross difference. Remove it using
+representatives continued on \(I\). The projected normal
+test has nonzero derivative transverse to (7), yielding
+the rank-two normal Hessian along the exact family.
+
+### Two normal residuals when both cubics vanish
+
+When both cubic tests vanish, choose a line whose root is
+simple, as proved in the cited calculation, and let
+\(U_{\rm cr}\) be its cross-null direction. Its image
+is pure and supported on \(I\) throughout the exact
+\(c\) family. The moving pure test from the same-axis
+quotients, annihilating the radial direction, detects
+its image by the cubic times a unit. As with the projected
+test, extend this test to annihilate the 101 representatives
+using the independent filtrations. The pure supported
+directions in that baseline are unchanged by the
+projected-column exchange above.
+
+Choose the 101 regular residual coordinates dual to
+the baseline, respecting the successive filtrations.
+Use an analytic slice with the exact \(c\)-plane as its
+\(u_1=u_2=0\) submanifold and with \(u_1,u_2\)
+the changes along \(U_{\rm pr},U_{\rm cr}\), corrected
+by the implicit function theorem so the 101 coordinates
+vanish along the slice. At the base both candidate
+images are on \(I\), so their first correcting
+parameter vectors can be chosen among the supported
+representatives. These changes do not remove the
+quotient readout variations of \(U_{\rm pr}\) or
+the opposite-input component of \(U_{\rm cr}\).
+The two vectors are consequently independent modulo
+the exact tangents and the slice is smooth. This
+construction does not require either base image to
+lie in the counted 101 directions.
+
+Let \(G_1,G_2\) be the two residual tests on this slice.
+Both vanish on the exact plane and
+\[
+ \begin{aligned}
+ \partial_{u_1}G_1(c,0)&=\text{unit}\cdot
+                         \text{bad expression in (7)},\\
+ \partial_{u_2}G_1(c,0)&=0,\\
+ \partial_{u_2}G_2(c,0)&=\text{unit}\cdot P_i(c_i).
+ \end{aligned}
+\]
+The implicit corrections contribute zero to these
+identities since both moving tests annihilate the
+continued regular representatives. The two
+nonzero derivative linear forms in \(c\) are
+independent, because (7) has two nonzero
+coefficients and the simple root uses only \(c_i\).
+
+If \(\partial_{u_1}G_2\ne0\) at the base, solve
+\(G_2=0\) for \(u_1\). On this smooth hypersurface
+the other residual is \(G_1=u_2H\), with
+\[
+ H(c,0)=-\frac{\partial_{u_1}G_1(c,0)
+                    \partial_{u_2}G_2(c,0)}
+                   {\partial_{u_1}G_2(c,0)}.
+\]
+This is a node in the two exact parameters by their
+independent derivatives. Inversion of adjunction
+gives complex threshold at least one for \(G_1\)
+on the hypersurface. Including its regular
+coordinate \(G_2\) gives threshold at least two.
+[Demailly and Kollár, Theorem 2.5](https://www.numdam.org/article/ASENS_2001_4_34_4_525_0.pdf#page=10)
+
+If \(\partial_{u_1}G_2=0\) at the base, both
+residuals have zero linear term on the slice.
+Choose the tangent coordinates \(t_1,t_2\) from
+the independent first derivatives above. Their
+mixed quadratic pair is
+\[
+ t_1u_1,\qquad t_2u_2+(\gamma t_1+\delta t_2)u_1.
+\]
+Subtract \(\gamma\) times the first generator and
+replace \(u_2+\delta u_1\) by the second coordinate.
+There are no tangent-square terms since the
+\(c\)-plane is exact. The substitution
+\(u\mapsto\varepsilon u,\ t\mapsto t/\varepsilon\)
+preserves the mixed terms and eliminates the
+pure \(u\)-quadratic terms in the limit.
+The limit ideal \((t_1u_1,t_2u_2)\) has complex
+threshold two. Lower semicontinuity along this
+weighted degeneration and the ordinary
+quadratic tangent degeneration yields at least
+two on the slice.
+
+In either case smooth restriction, addition of
+the 101 regular coordinates, and real-resolution
+comparison give \(\lambda\ge103/2\).
+[Threshold comparison and references](THREE-UNIT-FOURIER-COUPLING.md#from-the-two-quadratics-to-the-learning-coefficient)
+This completes the bilateral two-shared-line case
+with all four auxiliary offsets nonzero.
+Zero-offset shared-line configurations are
+outside this argument.
+
+## Two shared readout lines with a zero offset in each orbit
+
+Suppose both quotient supports have size two and their auxiliary
+readouts use the same two distinct lines. Assume that each orbit
+has exactly one zero auxiliary offset. Then \(\lambda\ge103/2\).
+
+### Forced shapes and an exact family
+
+Use the principal forms \(P=x_1+\sigma y_1\),
+\(Q=x_2-\sigma y_2\) in \(A\), and their counterparts
+with ratio \(\tau>0\) in \(B\). The two input sides use
+the common rotations of the mixed-skew calculation.
+On a shared line, the opposite zero offset forces the
+corresponding doubled coefficient \(\Psi\) to vanish.
+A one-sided auxiliary has nonzero doubled coefficient.
+For a bilateral one, the formula
+\(\Psi=(E-r/\sigma,r^2E-r\sigma)\) shows that vanishing
+requires a principal duplicate. Call it \(P\), changing
+the principal slot labels and normalizing the right
+axes if necessary. The other auxiliary must be
+bilateral and nonprincipal to give mixed rank three.
+Its readout is on the native line \(L_A=E_A\cap I\),
+because it alone supplies the off-principal symmetric
+mixed coefficient. The native lines \(L_A,L_B\) are
+distinct. Hence the two zero offsets occur on different
+matched lines.
+
+Write the two orbits as
+\[
+ A:\ (P_A,Q_A,P_A+d_A,h_A),\qquad
+ B:\ (P_B,Q_B,P_B+d_B,h_B).
+\]
+Use the \(h\) readouts \(e_A,e_B\) as a basis of \(I\).
+The duplicate readouts lie on \(e_B,e_A\), respectively.
+Let \(b_A,b_B\ne0\) be their offset-weighted scalar
+readouts on those axes. Normalize the left vectors
+of the auxiliaries to length one. Write \(t,r\) for
+the signed ratios of \(h_A,h_B\), \(x,y\) for their
+respective angles, and set
+\[
+ \alpha=t/\sigma,\quad \beta=r/\tau,\quad
+ E_A'=e^{2\mathrm ix},\quad E_B'=e^{2\mathrm iy}.
+\]
+The notation \(E_k'\) denotes a scalar code, distinct
+from the target output plane \(E_k\). Both codes are
+nonreal. Use \(L=E_A'-\alpha,\ R=t^2E_A'-t\sigma\)
+for the \(A\) double, and \(M=E_B'-\beta,\ N=r^2E_B'-r\tau\)
+for \(B\). In inherited side coordinates, the actual
+doubles have the common factor \(1/2\); they cancel
+\(2b_B P_B\) on \(e_A\) and \(2b_A P_A\) on \(e_B\).
+The \(A\)-to-\(B\) alias preserves codes and the reverse
+alias conjugates them. Their side-norm ratios give
+\(\tau=|t|\sigma\), \(\sigma=|r|\tau\).
+
+There is a local real analytic exact family with independent
+coordinates \(\alpha,\beta,x,y\). With the signs of \(t,r\)
+fixed, write \(T=|t|\). Then \(\tau=T\sigma\),
+\(|r|=1/T\), and the logarithms of \(|\alpha|,|\beta|\)
+have coefficients \((-1,1),(-1,-2)\) in
+\((\log\sigma,\log T)\). Their determinant is three.
+On either input side the two phase equations, after
+the known code arguments are moved to the right, have
+linear parts \(2\phi_A-\phi_B\) and \(\phi_A+2\phi_B\).
+Their determinant is five. The nonzero signs and
+phase branches can be fixed at the given fit. The
+left and right equations specify consistent magnitudes
+by the side-norm identities. The resulting principal
+frames preserve the trace-free symmetric mixed target
+plane, which is invariant under separate side
+rotations. In each orbit solve the mixed target
+coefficients with the effective merged \(P\) readout,
+the \(Q\) readout and the \(h\) readout. The mixed
+basis remains invertible since the \(h\) axis is
+nonprincipal and its ratio is nonzero. Set each
+duplicate readout on the opposite \(h\) line, keep
+its nonzero scalar on that line fixed, and adjust
+its offset to obtain the required \(b_A\) or \(b_B\).
+Subtract that duplicate readout from the merged
+\(P\) readout. The constant neuron's readout
+compensates the change in DC. This constructs the
+family with both \(h\) offsets identically zero.
+
+### The first 101 directions
+
+The two cross-block intersections have dimension two
+each. On each fixed input side the auxiliary projection
+kernel has the two simple tensors on the shared lines,
+with the principal duplicate and the nonprincipal
+harmonic as independent side factors. A coefficient
+belongs to the cross-block intersection precisely when
+both readout lines agree. Thus the off-diagonal
+projection supplies 28 ranks.
+
+In the cross-null kernel project the output modulo \(I\).
+In an \(A\) principal quotient the \(P_A,Q_A\) pair
+input variations and an available constant have
+dimension nine. The quadratics in the pair ideal have
+dimension \(4+4-1=7\) before the radial evaluation
+identities. Exactly one radial combination restricts
+to zero on the pair's common zero plane. Adding two
+linear forms and a constant leaves dimension nine.
+The \(h_A\) square adds one, because its restriction
+to that plane is the square of a nonzero linear form
+and is nonradial. The opposite symmetric mixed block
+adds three ranks. The \(B\) principal quotient gives
+another thirteen. The constant channel has nine
+additive and six diagonal mixed ranks. This gives
+41 projected ranks.
+
+In \(I\), the nine square tables give 18 ranks.
+Their scalar pure part is the span of \(1,P_A,P_B\):
+differences of the principal duplicate squares give
+the two linear forms modulo constants, and the two
+diagonal symmetric mixed blocks have total rank six.
+The two auxiliary readouts in each orbit are
+independent. Their harmonic perturbations supply
+two \(I\)-supported skew directions per orbit
+beyond the squares. The count so far is
+\(28+41+18+4=91\).
+
+Vary the ratio and angle of \(h_A\), keeping zero
+skew, and cancel the diagonal symmetric mixed
+components using the homogeneous squares
+\(P_A^2,Q_A^2,h_A^2\). The only pure terms
+modulo the squares are on \(e_A\), in \(B\)
+fundamentals, and are the derivatives of
+\((L,R)/2\) modulo its own line. The trace
+correction differentiates the subtractions
+\(-\alpha,-t\sigma\); any additional square
+correction contributes a multiple of \((L,R)\).
+The derivative of the log side-norm ratio is
+\(dt/t\), and the derivative of the sum of the
+relative phases in inherited coordinates is \(2\,dx\),
+using \(R=-t\sigma E_A'\overline L\).
+Thus the two directions are independent modulo
+\(P_B\). The \(B\) variation likewise gives two
+opposite fundamental directions on \(e_B\).
+
+The two remaining opposite fundamental ranks are
+obtained jointly from the principal radial changes.
+For the \(A\) change, vary the \(P\) and duplicate
+harmonics by \(x_1-\sigma y_1\), and \(Q\) by
+\(x_2+\sigma y_2\). The mixed projection of each
+variation is zero. The difference between the
+merged \(P_A\) readout and the \(Q_A\) readout
+is \(-\alpha e_A\) by the mixed trace equation.
+Hence the pure response, modulo constants, is
+\[
+ -\alpha e_A\otimes D_A
+       +2b_A e_B\otimes \overline P_A,
+\]
+where \(D_A\) has doubled codes \((1,-\sigma^2)\)
+and \(\overline P_A=x_1-\sigma y_1\) denotes the
+principal form with reversed right sign. The \(B\)
+formula uses \(-\beta e_B\otimes D_B+
+2b_Be_A\otimes\overline P_B\).
+
+For clarity, test the opposite \(B\) fundamentals
+on \(e_A\) using \((L,R)\) as the relative code
+reference. For a relative variation with log
+side-ratio component \(a\) and phase components
+\(\ell,\rho\), use the linear test
+\[
+ \ell-\frac{1-\alpha C}{D}(\ell+\rho)
+           -\frac{\alpha S}{D}a,\qquad
+ C=\cos 2x,\ S=\sin 2x,\ D=|L|^2 .
+\]
+It kills the two \(h_A\) derivatives and the
+reference line. Indeed the ratio derivative has
+\((a,\ell,\rho)=(dt/t,S\,dt/(\sigma D),
+-S\,dt/(\sigma D))\); the angle derivative
+has \(\ell=2(1-\alpha C)dx/D\) and
+\(\ell+\rho=2\,dx\).
+For the radial code \((1,-\sigma^2)\) the relative
+codes are \((1/L,\alpha^{-1}+1/\overline L)\),
+giving test value \(-2S/D\). For the relative
+sign-reversed code \((1,-1)\) the value is
+\(2\alpha S/D\). In this reference \(P_B\)
+has scalar multiplier \(-1/(4b_B)\).
+Equivalently, in the reference normalized to
+\(P_B\), the \(A\) radial response therefore
+tests to \(-8b_B\alpha S/D\), and the
+\(B\) leakage tests to \(4b_B\alpha S/D\).
+The reverse test in the \(A\) fundamentals gives
+the same half-magnitude ratio of leakage to main
+term, using conjugated inherited coordinates.
+Their two main values are nonzero. These two
+tests on the radial changes form an invertible
+matrix, since the product of the leakage entries
+has one quarter the magnitude of the main
+product. The earlier variations and the radials
+now fill the entire opposite fundamental space
+modulo the square line in each channel, adding
+six ranks to 91.
+
+It remains to include the ratio and angle of each
+principal duplicate. For the \(B\) duplicate, cancel
+its symmetric mixed change with the three homogeneous
+\(B\) squares. In the inherited \(B\) doubled codes the
+variation is that of \(\Psi_B\) at its principal
+slot, modulo the line \((M,N)\):
+\[
+ \delta L'=-\delta r'/\tau+2\mathrm i\,\delta y',
+ \qquad
+ \delta R'=\tau\,\delta r'+2\mathrm i\tau^2\,\delta y'.
+\]
+These span the real plane \(\delta R'=-\tau^2\overline{\delta L'}\).
+Any \(B\) fundamental leakage on \(e_A\) is removed
+by the full opposite fundamental space just counted.
+The remaining own \(A\) component on \(e_A\) has
+rank two modulo \(P_A\). In the inherited coordinates
+before the reverse alias, \(P_A\) has codes proportional
+to \((M,N)\), and
+\[
+ N+\tau^2\overline M=\tau^2(1-\beta E_B')\overline M
+ \ne0 .
+\]
+Thus its line does not meet the plane nontrivially.
+Likewise the \(A\) duplicate gives two own \(B\)
+directions on \(e_B\), modulo \(P_B\). The total
+rank of this continued family of representatives is
+\(91+6+4=101\). None of these representatives
+uses a variation of either \(h\) offset.
+
+### The last two directions and the joint degeneracy
+
+The remaining \(h_A\) offset supplies \(h_A\)
+in \(A\) fundamentals on \(e_A\), and likewise for
+\(B\). In the first channel, the codimension-one
+test is the imaginary part of the ratio of the
+defect \(Z_R+\tau^2\overline Z_L\) to its value
+on \(P_A\), using the inherited codes above.
+The \(h_A\) codes relative to \(P_A\) have left
+and right factors \(e^{\mathrm ix}\) and
+\(\alpha e^{\mathrm ix}\) in physical coordinates.
+These factors are conjugated before the reverse alias.
+Consequently the tested complex ratio is
+\[
+ \frac{e^{\mathrm ix}-\alpha\beta E_B'e^{-\mathrm ix}}
+      {1-\beta E_B'} .
+\]
+In the second channel it is
+\((e^{-\mathrm iy}-\alpha\beta E_A'e^{\mathrm iy})/
+(1-\alpha E_A')\), because the forward alias
+preserves the relative codes. Multiplication
+by the conjugate denominators gives the real
+failure equations
+\[
+ \begin{aligned}
+ g_A&=(1-\alpha\beta^2)\sin x+
+                  \beta(\alpha-1)\sin(x-2y),\\
+ g_B&=(\alpha^2\beta-1)\sin y+
+                  \alpha(1-\beta)\sin(y+2x).
+ \end{aligned}
+\]
+The tests vanish on the 101 continued representatives.
+To extend them to the full residual space first
+use the independent mixed cancellations, then
+extend off the supported sector by annihilating
+the projected and cross representatives. The
+opposite offset test is zero identically, since
+its variation is pure on the other readout line.
+
+Each equation is regular on its own zero set
+in the exact family. For \(g_A/\sin x\), the
+\(x\) derivative is
+\(\beta(\alpha-1)\sin(2y)/\sin^2x\).
+If it is zero, then \(\alpha=1\), the equation
+forces \(\beta=\pm1\), and the \(\beta\) derivative
+is \(-2\beta\). For \(g_B/\sin y\) the argument
+uses the \(y\) derivative if \(\beta\ne1\), or the
+\(\alpha\) derivative \(2\alpha\) otherwise.
+
+The two tests are jointly regular on their common
+zero set. To check this, put \(X=\cot x\), \(Y=\cot y\),
+\(k=\alpha\beta\), \(s=\alpha+\beta\). Both \(X,Y\)
+are finite and nonzero since the axes are nonprincipal.
+After division by \(\sin x,\sin y\) and multiplication
+by \(1+Y^2,1+X^2\), respectively, the equations become
+\[
+ \begin{aligned}
+ A&=(1-\beta)(1+k)Y^2-2\beta(\alpha-1)XY+(1+\beta)(1-k)=0,\\
+ B&=(\alpha-1)(1+k)X^2+2\alpha(1-\beta)XY+(\alpha+1)(k-1)=0.
+ \end{aligned}
+\]
+For \(k\ne\pm1\), at least one constant term is
+nonzero. Its equation solves for \(Y^2\) with \(v=X/Y\)
+fixed. Eliminating \(Y^2\) from the other gives,
+up to a nonzero factor,
+\[
+ (1+\beta)(\alpha-1)(1+k)v^2
+      +2s(1-k)v+(1+\alpha)(1-\beta)(1+k)=0 .
+\]
+One quarter of its discriminant is
+\(\Delta=(1+k)^4-4ks^2\). If the \(v\)-derivative
+vanishes at a root, then \(\Delta=0\).
+Negative \(k\) gives \(\Delta>0\) here.
+For positive \(k\), \(\Delta=0\) and \(k\ne1\)
+imply \(|s|>2\sqrt k\), so \(\alpha\ne\beta\).
+The variables \(k,s\) are then independent local
+coordinates, and \(\partial_s\Delta=-8ks\ne0\).
+The leading quadratic coefficient is nonzero in
+this case: if it and the \(v\)-derivative both
+vanished, the linear coefficient and \(s\) would
+vanish. Completing the square now gives a nonzero
+parameter derivative of the eliminated equation.
+
+At \(k=1\), if \(\alpha\ne1\) the equations
+give \(Y=X\) and \(X=-Y\), which is impossible.
+At \(\alpha=\beta=1\) the \((\alpha,\beta)\)
+Jacobian determinant of \((g_A/\sin x,g_B/\sin y)\)
+is \(4[1+\cos(x-y)\cos(x+y)]>0\). Equality
+would force a principal angle. At \(k=-1\)
+and \(\alpha\ne\pm1\), the two equations
+give \(XY=-1\) and \(XY=1\). At
+\((\alpha,\beta)=(1,-1)\), only the second retains
+an angular term, with \(XY=1\), and
+\(\partial_\beta A=2(Y^2+1)\ne0\); at
+\((-1,1)\), only the first retains an angular
+term, with \(XY=-1\), and
+\(\partial_\alpha B=-2(X^2+1)\ne0\).
+This proves the joint regularity.
+
+If neither offset test vanishes, the rank is at
+least 103. If just one vanishes, include the
+nonvanishing offset in the regular representatives,
+giving 102. The failed offset image belongs to the
+regular span at the base. Indeed its pure
+components are exhausted by the two squares and
+the counted same-line harmonic images. Subtract its
+base representative to make it right-null.
+Along the exact family the corresponding moving
+test annihilates the continued representatives
+and detects the failed offset by a unit times
+its failure function. A transverse exact tangent
+therefore gives a nonzero mixed normal Hessian
+entry. Its exact-tangent diagonal entry is zero,
+so the scalar normal Hessian has rank at least
+two. This gives \(\lambda\ge103/2\).
+
+If both tests vanish, both failed offset images
+belong to the 101 span at the base, so the same
+subtractions give two right-null directions. If
+the actual rank is 102, some nonzero combination
+of the two tests annihilates the full image.
+Joint regularity, and the diagonal test responses
+along the exact family, give a nonzero mixed
+normal Hessian entry for this combination.
+If the actual rank is 101, use the 101 regular
+residual coordinates and an implicit slice. Its
+exact plane uses the two failure functions as
+local coordinates \(t_1,t_2\); the other two
+coordinates \(u_1,u_2\) are the two failed offset
+changes with the implicit corrections. These
+directions are independent: both \(h\) offsets are
+identically zero on the exact family and constant
+under all 101 corrections. On the slice the two
+normal tests have mixed quadratic terms
+\(t_1u_1,t_2u_2\), up to units. There are
+no tangent-square terms. The weighted scaling
+\(u\mapsto\varepsilon u,\ t\mapsto t/\varepsilon\)
+of the quadratic initial ideal eliminates any
+pure \(u\)-quadratics. The resulting product
+ideal \((t_1u_1,t_2u_2)\) has complex threshold two.
+The same semicontinuity, smooth restriction and
+real-resolution steps as above give
+\(\lambda\ge(101+2)/2=103/2\).
+
+This section assumes one zero auxiliary offset
+in each orbit. The shared-line branch having
+exactly one zero among all four offsets is
+outside its scope.
