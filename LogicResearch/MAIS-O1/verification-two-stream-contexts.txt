@@ -1,0 +1,13 @@
+Execution receipt, 2026-12-11.
+The replay() function in verify_two_stream_contexts.js was executed directly in a JavaScript runtime before serialization and commit.
+Fetched remote script blob: 6350799a03c05186815c3705a280c53cb55177f9
+
+5,460 distinct length-q windows checked, for p=2^r, r=1,...,6 and q=p+1.
+3 explicit small caterpillar trees reconstructed from independent prefix/suffix streams; spine words decoded to their exact convolutions.
+96 Boolean evaluations: all 32 valuations of five atoms in each of the 3 small trees.
+6,000 separable unary-map comparisons (4,940 with a first absorbing pair, 1,060 without).
+Exact separate-stream grammar length checks at r=8,16,32,64,128,256.
+At r=256: 1,283 binary/terminal rules in the illustrative two-stream grammar; each stream has length 2^256(2^256+1).
+All assertions passed.
+
+Scope: finite combinatorial/Boolean checks, not arithmetic proof production, smallest-grammar search, formal verification of the grammar lower bound, charged proof-length verification, Lean, or external referee review. The universal grammar lower bound is proved by the distinct-factor argument in the companion note, not inferred from tests. The arithmetic certificate theorem inherits the prior Horner-code proof-template assumptions. No global O1 linear bound is claimed.
