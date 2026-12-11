@@ -1,6 +1,6 @@
 # Continuity at the second planar packing cap at intermediate sparsity
 
-Write $q=1-S$ and $v_0=q/3-q^2/4$. There is a common open interval of caps containing $1/\sqrt2$ on which, for every $q\in[0.72,0.78]$, the exact five-feature frontier is $q-3A(q)+2v_0$, the loss of the optimized equilateral model plus two dropped features. In particular there is no downward jump at the second packing cap throughout this activation interval.
+Write $q=1-S$ and $v_0=q/3-q^2/4$. There is a common open interval of caps containing $1/\sqrt2$ on which, for every $q\in[0.72,0.785]$, the exact five-feature frontier is $q-3A(q)+2v_0$, the loss of the optimized equilateral model plus two dropped features. In particular there is no downward jump at the second packing cap throughout this activation interval.
 
 At $c_4=1/\sqrt2$, a model with four nonzero planar columns has equally spaced projective lines. Each row sees two adjacent columns and is orthogonal to the opposite column. The [three-feature all-cap theorem](ROW-EFFICIENCY-FRONTIER.md) and the row comparisons cover the same closed activation interval. Compactness extends the four-column exclusion to a common interval of caps around $c_4$.
 
@@ -98,14 +98,16 @@ python -B NeuralNetworkResearch/MAIS-O4/verify_second_cap_row_reduction.py --int
 
 The four replays accept 120, 40, one, and one exact activation slabs, respectively. The compact continuation below gives an exact plateau in a common cap interval across \(1/\sqrt2\) for this whole activation range.
 
-The two-tier choice \((E,\epsilon)=(17/100,3/10000),(13/100,11/20000)\) also gives the plateau on \([0.78499,0.785]\). The multi-row deficit argument uses the largest cutoff and allowance. Each single-row comparison uses its own cutoff and allowance.
+The two-tier choice \((E,\epsilon)=(17/100,3/10000),(13/100,11/20000)\) extends the plateau through \([0.78,0.785]\). The two row checks use independent subdivisions and each covers the entire interval. The multi-row deficit argument uses the largest cutoff and allowance. Each single-row comparison uses its own cutoff and allowance.
 
 ~~~text
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.78 0.78499 --upper-hinge --row-efficiency --nonnegative-offset --tied-ratio-cap 8 --efficiency-deficit-tier 17/100 3/10000 --efficiency-deficit-tier 13/100 11/20000 --four-line-efficiency-donors --activation-polynomial --width 1/12000 --jobs 2
+python -B NeuralNetworkResearch/MAIS-O4/verify_second_cap_row_reduction.py --interval 0.78 0.78499 --covered-ratio 8 --balance-slack 11/20000 --slabs 20 --jobs 2
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.78499 0.785 --upper-hinge --row-efficiency --nonnegative-offset --tied-ratio-cap 8 --efficiency-deficit-tier 17/100 3/10000 --efficiency-deficit-tier 13/100 11/20000 --four-line-efficiency-donors
 python -B NeuralNetworkResearch/MAIS-O4/verify_second_cap_row_reduction.py --interval 0.78499 0.785 --covered-ratio 8 --balance-slack 11/20000
 ~~~
 
-Both replays accept one exact slab.
+The four replays accept 60, 20, one, and one exact activation slabs, respectively.
 
 ## Analytic control for large ratios
 

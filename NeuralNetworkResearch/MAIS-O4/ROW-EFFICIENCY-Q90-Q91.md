@@ -10,6 +10,8 @@ Run the [tangent slab verifier](verify_equilateral_tangent_slab.py) with endpoin
 
 Append `--efficiency-deficit-tier CUTOFF SLACK --efficiency-split-donor SPREAD` for each line of the corresponding table. The decimals are exact rationals.
 
+## First tier table for activation 0.90 to 0.905
+
 | Cutoff | Slack | Spread |
 | --- | --- | --- |
 | .52 | .000020 | .006 |
