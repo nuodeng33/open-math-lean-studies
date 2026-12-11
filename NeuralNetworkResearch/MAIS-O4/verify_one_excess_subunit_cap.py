@@ -43,7 +43,7 @@ def main():
     u, v, b, q = SHAPE
     shape = {u: sp.Rational(1, 2), v: sp.Rational(1, 2)}
     H, C = (sp.cancel(moment.subs(shape)) for moment in row_moments(False, False))
-    lower, upper = Q('.615'), Q('.69999')
+    lower, upper = Q('.61'), Q('.69999')
     gap, coherence_gap = Q(3, 10000), Q(1, 25000)
 
     # Where a row replay uses its default ratio bound, it covers at least 7.

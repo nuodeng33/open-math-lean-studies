@@ -294,3 +294,21 @@ python -B NeuralNetworkResearch/MAIS-O4/verify_middle_activation_bridges.py spar
 ~~~
 
 The production replay covers the three closed activation slabs with endpoints \(123/200,\ 2461/4000,\ 1231/2000,\ 77/125\). A replay of the previous positive-bonus mode also covers \([.616,.6161]\).
+
+### Balanced row correction through activation 0.61
+
+On \([.61,.615]\) use \(\kappa=5/8\), \(B(q)=.00965-.121(q-.61)\) and \(\epsilon(q)=.001-.06(q-.61)\). Add \(\epsilon(q)(V(p)-H_1(p)-H_2(p))\) to the weighted row target, where
+\[
+V(p)=(50p-49)_+^2,\qquad
+H_1(p)=\min(1,\max(0,5.5-10p)),\qquad
+H_2(p)=\min(1,(3-50p)_+^2).
+\]
+The added term is zero in a neighborhood of \(p=2/3\). It has nonpositive sum whenever three efficiencies satisfy \(p_1+p_2+p_3\le2\). With no row above \(49/50\) this follows from \(H_1,H_2\ge0\). If two rows are above \(49/50\), the remaining row lies below \(1/25\) and its two charges are both one. If exactly one high row has \(p=1-\delta\), the other two sum to at most \(1+\delta\). Since \(H_1(p)+H_1(1-p)=1\) and \(H_1\) is decreasing and \(10\)-Lipschitz, these two rows give a total charge at least \(1-10\delta\). This bounds \((1-50\delta)^2\) from above for \(0\le\delta\le1/50\). Thus the correction keeps the existing aggregate projector bound.
+
+The affine comparison retains the whole positive correction at \(p=1\) and bounds its decline near \(u=v=0\) by \(100\epsilon(q)(1-p)\). Both charges vanish on this affine subrange \(p\ge4/5\). Farther from the origin the replay pays the two charges using the loss margin. The local shape check lies entirely in the region where the correction vanishes. The exterior check uses interval lower bounds for the complete signed correction. The replay includes the exact signs and bounds at the moving bias, the affine conditions and the correction's rational thresholds.
+
+~~~text
+python -B NeuralNetworkResearch/MAIS-O4/verify_middle_activation_bridges.py balanced --width 1/4000 --jobs 2
+~~~
+
+The production replay closes five local activation slabs and twenty consecutive exterior slabs. The three partner-atom patterns use 8,545,958, 723,720 and 1,089,936 exterior boxes. The legacy replay on \([.62499,.624991]\) also passes.

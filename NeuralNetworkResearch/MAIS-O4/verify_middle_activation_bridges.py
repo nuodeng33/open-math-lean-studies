@@ -11,6 +11,10 @@ import sympy as sp
 from sympy.polys.domains import QQ
 from sympy.polys.rings import ring
 
+from verify_balanced_row_efficiency import (
+    BALANCE_LOW_TOP, BALANCE_RAMP_TOP, BALANCE_RAMP_WIDTH, BALANCE_START, BALANCE_WIDTH,
+    verify_balanced_efficiency,
+)
 from verify_cutoff_weighted_projector import (
     CUTOFF_BONUS, CUTOFF_SCALE, verify_cutoff_weighted_projector,
 )
@@ -47,6 +51,8 @@ class Bridge(NamedTuple):
     partitioned_projector: bool = False
     perfect_bonus: Q = Q(0)
     perfect_bonus_cutoff: Q | None = None
+    balance_amount: Q = Q(0)
+    balance_slope: Q = Q(0)
 
     def weight(self, activation):
         return self.compensation+self.slope*(activation-self.activation[0])
@@ -56,6 +62,13 @@ class Bridge(NamedTuple):
 
 
 BRIDGES = {
+    "balanced": Bridge(
+        (Q(".61"),Q(".615")), True, Q(193,20000), Q(-121,1000), Q(5,8), Q(1),
+        (Q(30401787649,100000000000), Q(12919415223,2000000000000),
+         Q(-2406231,400000000000), Q(-425061,1000000000000)),
+        stationary_chamber=(Q(29,100),Q(7,20)), partitioned_projector=True,
+        balance_amount=Q(1,1000), balance_slope=Q(-3,50),
+    ),
     "sparse-cutoff": Bridge(
         (Q(".615"),Q(".616")), True, Q(1809,200000), Q(-13,200), Q(47,80), Q(1),
         (Q(310471143463,1000000000000), Q(1289282339,1000000000000),
@@ -108,6 +121,16 @@ class ExteriorProof(NamedTuple):
                    "perfectBonus": float(self.bridge.perfect_bonus)}
         if self.bridge.perfect_bonus_cutoff is not None:
             fixture["perfectBonusCutoff"] = float(self.bridge.perfect_bonus_cutoff)
+        if self.bridge.balance_amount:
+            origin=self.bridge.activation[0]
+            amplitude=[self.bridge.balance_amount+self.bridge.balance_slope*(p-origin)
+                       for p in (qlo,qhi)]
+            fixture["balancedEfficiency"] = {
+                "width": float(BALANCE_WIDTH),
+                "rampTop": float(BALANCE_RAMP_TOP),
+                "rampWidth": float(BALANCE_RAMP_WIDTH),
+                "amplitude": [float(min(amplitude)),float(max(amplitude))],
+            }
         return fixture
 
 def verify_reference(bridge, H, C):
@@ -170,13 +193,32 @@ def verify_reference(bridge, H, C):
         charge = perturbation*kappa*weight/(kappa-projector)
 
     assert bridge.weight(qhi)>0
+    amplitude = QQ.zero
+    if bridge.balance_amount:
+        assert bridge.partitioned_projector and bonus==0 and cutoff is None
+        assert bridge.balance_amount>0
+        assert bridge.balance_amount+bridge.balance_slope*(qhi-qlo)>0
+        verify_balanced_efficiency()
+        print("balanced efficiency budget certified",flush=True)
+        amplitude=bridge.balance_amount+bridge.balance_slope*(activation-QQ.convert(qlo))
     margins = (
-        a_num+k_num/3-(activation/3+(kappa-bonus/81)*weight)*den,
-        a_num-2*k_num/3-(activation**2/4+kappa*weight/4)*den,
+        a_num+k_num/3-(activation/3+(kappa-bonus/81)*weight-amplitude)*den,
+        a_num-2*k_num/3-(activation**2/4+kappa*weight/4+2*amplitude)*den,
         k_num-variance*den,
         k_num-charge*den,
     )
-    if cutoff is not None:
+    if bridge.balance_amount:
+        # The charges vanish for p>=4/5. The positive credit uses
+        # the same small-radius estimate as the compact bonus.
+        w0=QQ(1,10)
+        sigma=k_num-variance*den
+        intercept=a_num-2*k_num/3-activation**2*den/4
+        loss=2*amplitude*den/QQ.convert(BALANCE_WIDTH)
+        margins+=(
+            2*kappa*weight*den-w0*(kappa*weight*den+sigma+loss),
+            intercept+QQ(4,5)*sigma-kappa*weight*den*(1-w0)**2,
+        )
+    elif cutoff is not None:
         # The small-radius lower bound uses the cutoff bonus. On
         # [3/80, 1/2] use p>=4/5 and the decreased mean penalty.
         w0 = QQ(3,80)
@@ -282,6 +324,10 @@ def verify_local(bridge, H, C):
     bias = bridge.bias(Interval(Q(0),Q(1)))+Interval(-BRIDGE_BIAS_ERROR,BRIDGE_BIAS_ERROR)
     max_x,max_y,_ = (max(map(abs,span)) for span in SHAPE_BOX)
     assert max_x+max_y<Q(1,2)
+    if bridge.balance_amount:
+        p_lo=1/(1+2*(Q(1,2)+max_x+max_y)**2)
+        p_hi=1/(1+2*(Q(1,2)-max_x-max_y)**2)
+        assert p_lo>=max(BALANCE_RAMP_TOP,BALANCE_LOW_TOP) and p_hi<=BALANCE_START
     assert bias.lo>CLAMP_BIAS+max(bridge.tilt,2-bridge.tilt)*max_y
     assert bias.hi+CLAMP_BIAS+max_x+abs(bridge.tilt-1)*max_y<Q(1,2)
 

@@ -233,6 +233,25 @@ function reject(box,pA,pB,shift,efficiencyRange,donorSlope=zero){
       const bonus=mul(mul(factor,anisotropy),bonusCutoff===undefined?pow(offset,8):square(offset));
       shift=add(shift,point(Math.max(0,bonus[0])));
    }
+   const balanced=fixture.weightedBridge?.balancedEfficiency;
+   if(balanced){
+      assert(rowEfficiency && fixture.weightedAnisotropy && !perfectBonus && donorSlope===zero && !efficiencyRange);
+      const p=div(one,efficiencyDen(UI,VI));
+      const rho=around(balanced.width,balanced.width);
+      const rampTop=around(balanced.rampTop,balanced.rampTop);
+      const rampWidth=around(balanced.rampWidth,balanced.rampWidth);
+      const p0=sub(one,rho), low=scale(rho,3);
+      if(p[0]<Math.max(rampTop[1],low[1]) || p[1]>p0[0]){
+         // A boxwise constant lower enclosure preserves the Taylor remainder.
+         const positivePart=z=>z.map(x=>Math.max(0,x));
+         const capped=z=>z.map(x=>Math.min(1,x));
+         const credit=square(div(positivePart(sub(p,p0)),rho));
+         const debt1=capped(positivePart(div(sub(rampTop,p),rampWidth)));
+         const debt2=capped(square(div(positivePart(sub(low,p)),rho)));
+         const correction=mul(around(...balanced.amplitude),sub(credit,add(debt1,debt2)));
+         shift=add(shift,point(correction[0]));
+      }
+   }
    const rowSlope=donorSlope===zero?K:sub(K,donorSlope);
    const centerRowSlope=donorSlope===zero?Kc:sub(Kc,donorSlope);
    if(donorSlope!==zero)shift=sub(shift,div(scale(donorSlope,2),point(3)));
