@@ -12,7 +12,7 @@ def dot(x,y):return sum(a*b for a,b in zip(x,y))
 def norm2(x):return dot(x,x)
 def add(x,y):return tuple(a+b for a,b in zip(x,y))
 def mul(a,x):return tuple(a*b for b in x)
-def data(L):return [((1,p,c),1 if c>p else -1) for p in range(L+1) for c in range(1,L+1) if p!=c]
+def data(L):return [((1,p,c),1 if c>p else -1) for c in range(1,L+1) for p in range(L+1) if p!=c]
 
 def exact_updates():
     rng=Random(20261211);count=0;outside_E=0
