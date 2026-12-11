@@ -99,20 +99,29 @@ in the second case the parameters freeze.
 \end{theorem}
 
 \begin{proof}
-A positive live neuron remains positive and live. Suppose that the
-total sum of the finite set of residual weights over time were finite
-after the first recruitment. Then each recruited neuron's hidden
-vector and readout would be bounded: the sum of the joint norm
-increments is at most a constant times the residual weight times
-the joint norm, so a product of \(1+C\sum_i\beta_i\) bounds it.
-Never-recruited neurons contribute nonpositively at training inputs.
-All training logits would then have an upper bound, forcing a positive
-lower bound on each \(\beta_i\), contradiction. The residual sum
-therefore diverges. The recruited neuron's probe preactivation grows
-without bound because its readout stays bounded below by a positive
-constant and every train--probe inner product is at least one.
-Its probe contribution diverges and each other contribution is
-nondecreasing.
+Suppose recruitment occurs but the probe logit is bounded above.
+Each neuron's probe contribution is nondecreasing, so each is bounded
+above. After recruitment at \(k_j\), unit \(j\) has
+\(a_j(k)\ge a_j(k_j)>0\) and nondecreasing gates. Its bounded probe
+contribution therefore bounds its probe preactivation from above.
+For \(K_j(k)=\{i:u_j(k)\cdot x_i>0\}\), telescope the probe update
+using \(x_i\cdot x_*\ge1\) to obtain
+\[
+ \sum_{k\ge k_j}\eta\,a_j(k)\sum_{i\in K_j(k)}\beta_i(k)<\infty .
+\]
+The training inputs are bounded, so this sum bounds the total
+variation of \(u_j\) and hence all its gates. The readout lower
+bound also gives \(\sum_{k\ge k_j}\sum_{i\in K_j(k)}\beta_i(k)<\infty\).
+The readout update with bounded gates now bounds \(a_j\).
+
+Thus every recruited unit has bounded parameters. Never-recruited
+units contribute nonpositively on the training support. All training
+logits have a common upper bound, and every training residual weight
+has a positive lower bound. An example active at recruitment stays
+active with its gate bounded below by its value at recruitment.
+The readout of that unit therefore increases by a fixed positive
+amount per step, contradicting boundedness. By monotonicity,
+\(f_k(x_*)\to+\infty\).
 
 Off the finite-time ties, a trajectory with no recruitment has only
 negative train-live readouts. Their nonempty masks can only shrink.

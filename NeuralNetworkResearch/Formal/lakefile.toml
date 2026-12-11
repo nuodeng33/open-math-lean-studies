@@ -1,6 +1,6 @@
 name = "MAISFormal"
 version = "0.1.0"
-defaultTargets = ["MAISModels", "MAISA4", "MAISA5", "MAISO5", "MAISO6", "MAISO92"]
+defaultTargets = ["MAISModels", "MAISA4", "MAISA5", "MAISO5", "MAISO6", "MAISO8", "MAISO92"]
 
 [[lean_lib]]
 name = "MAISModels"
@@ -72,6 +72,10 @@ roots = [
 [[lean_lib]]
 name = "MAISO6"
 roots = ["MAISO6SquareProbes", "MAISO6QuadraticSlices", "MAISO6FourierShapes"]
+
+[[lean_lib]]
+name = "MAISO8"
+roots = ["MAISO8PureMask"]
 
 [[lean_lib]]
 name = "MAISO92"

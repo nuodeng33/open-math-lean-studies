@@ -11,9 +11,10 @@ The current development project keeps imports at the level of proof modules. Lak
 | `MAISA5` | Finite multiplication-table objectives and combinatorial selection |
 | `MAISO5` | Radial, limiting-law and face/velocity results |
 | `MAISO6` | Square-probe readouts and real quadratic sublevel length |
+| `MAISO8` | [Pure-mask and large-step ReLU update inequalities](MAISO8PureMask.lean) |
 | `MAISO92` | Single-neuron spectrum obstruction |
 
-`lake build` builds the six groups. Use `lake build +MAISPhaseSymmetry` to build just that Lean module and its imports. Run the independent O5 checkpoint after building its dependencies with `lake env lean --trust=0 O5KernelCheckpoint.lean`. For the direct import table with Python 3.11 or newer, run `python audit_imports.py`; pass `--ref` to inspect a fixed Git revision.
+`lake build` builds the groups listed above. Use `lake build +MAISPhaseSymmetry` to build just that Lean module and its imports. Run the independent O5 checkpoint after building its dependencies with `lake env lean --trust=0 O5KernelCheckpoint.lean`. For the direct import table with Python 3.11 or newer, run `python audit_imports.py`; pass `--ref` to inspect a fixed Git revision.
 
 ## O4 packing and row efficiency
 
