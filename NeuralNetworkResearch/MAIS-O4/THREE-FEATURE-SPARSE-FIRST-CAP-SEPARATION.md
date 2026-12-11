@@ -64,7 +64,13 @@ For each profile the exact checker sandwiches the stationary bias inside a narro
 \[
 k\left(\frac13-\frac{2CC_qH-C^2H_q}{H^2}\right).
 \]
-The checker encloses the difference of the two derivatives on 16 rational activation slabs. Bisection of the stationary biases at the two rational endpoints verifies the signs of \(B_2-E\). The optimized balanced pair plus an exact singleton is feasible for the unrestricted three-feature problem. Therefore \(q<q_{\rm pair}\) in the comparison interval implies \(P_{3,2,1-q}(1)<E(q)\) and \(c^*(3,2,1-q)>1/2\). The earlier explicit trial covers \(0<q\le.52\). The crossing gives the sign of the balanced-pair comparison in \([.52,.525]\); the global critical cap above the crossing also depends on other three-feature configurations.
+The checker encloses the difference of the two derivatives on 16 rational activation slabs. Bisection of the stationary biases at the two rational endpoints verifies the signs of \(B_2-E\). The optimized balanced pair plus an exact singleton is feasible for the unrestricted three-feature problem. Therefore \(q<q_{\rm pair}\) in the comparison interval implies \(P_{3,2,1-q}(1)<E(q)\) and \(c^*(3,2,1-q)>1/2\). The earlier explicit trial covers \(0<q\le.52\).
+
+This is the only crossing of these two profiles on \(0<q<1\). For \(q\ge.525\), use the piecewise rational equilateral trial bias in the checker and profile its amplitude. If \(H_E,C_E\) are its moments and \(H_B,C_B\) those of a balanced antipodal pair, the exact polynomial comparison is
+\[
+\left(3C_E^2-\frac q3 H_E\right)H_B-2C_B^2H_E>0.
+\]
+Positive Bernstein coefficients verify it on 16 covering rectangles in \((q,b)\), where \(0\le b\le1\) is the normalized antipodal bias. The balanced-pair theorem reduces the optimum to this bias interval. Hence the equilateral trial beats the entire balanced antipodal family above \(q_{\rm pair}\). This compares the two stated profiles; evaluating the global critical cap above the crossing also requires the other three-feature configurations.
 
 ~~~text
 python -B NeuralNetworkResearch/MAIS-O4/verify_first_cap_pair_crossing.py

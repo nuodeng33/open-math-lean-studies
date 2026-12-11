@@ -42,6 +42,46 @@ def profiled_loss_at(H, C, stationary, count, q, b, activation):
     return count*activation/3-count*c*c/h
 
 
+def verify_higher_activations(q, b, shape, lower_triangle):
+    """Bound every balanced pair by a piecewise rational equilateral trial."""
+    upper_triangle = tuple(sp.cancel(moment.subs(shape)) for moment in row_moments(True, True))
+    H_pair, C_pair = balanced_pair_moments(q, b)
+    schedules = (
+        ('.525', '.7', 5*q/4-Q(11, 24), lower_triangle),
+        ('.7', '.77', ('.4167', '.4983'), lower_triangle),
+        ('.77', '.775', Q(1, 2), lower_triangle),
+        ('.775', '.85', ('.504', '.588'), upper_triangle),
+        ('.85', '.92', ('.588', '.662'), upper_triangle),
+        ('.92', '.97', ('.662', '.7108'), upper_triangle),
+        ('.97', '1', ('.7108', '.7387'), upper_triangle),
+    )
+    accepted = 0
+    for start, end, trial, (H, C) in schedules:
+        lo, hi = Q(start), Q(end)
+        if isinstance(trial, tuple):
+            left, right = map(Q, trial)
+            trial = left+(right-left)*(q-lo)/(hi-lo)
+        trial = sp.sympify(trial)
+        lower_chamber = (H, C) == lower_triangle
+        limit_lo, limit_hi = (Q(0), Q(1, 2)) if lower_chamber else (Q(1, 2), Q(1))
+        assert limit_lo <= trial.subs(q, lo) <= trial.subs(q, hi) <= limit_hi
+        H_trial, C_trial = (sp.expand(moment.subs(b, trial)) for moment in (H, C))
+        margin = sp.Poly((3*C_trial**2-q*H_trial/3)*H_pair-2*C_pair**2*H_trial, q, b)
+        pending = [(((lo, hi), (Q(0), Q(1))), 0)]
+        while pending:
+            box, depth = pending.pop()
+            if bernstein_lower_bound(margin, (q, b), box) > 0:
+                accepted += 1
+                continue
+            assert depth < 16, box
+            axis = 0 if 5*(box[0][1]-box[0][0]) > box[1][1]-box[1][0] else 1
+            left, right = box[axis]
+            mid = (left+right)/2
+            pending.extend(((box[:axis]+(piece,)+box[axis+1:], depth+1)
+                            for piece in ((left, mid), (mid, right))))
+    return accepted
+
+
 def main():
     u, w, b, q = SHAPE
     span = Q('.52'), Q('.525')
@@ -76,6 +116,8 @@ def main():
         pair, triangle_value = (profiled_loss_at(*args, q, b, activation) for args in exact_profiles)
         assert (sign*(pair-triangle_value)).lo > 0
     print(f"Strict derivative sign in {n} slabs and pair crossing in (.5218,.5219): PASS")
+    leaves = verify_higher_activations(q, b, triangle_shape, triangle)
+    print(f"Strict equilateral improvement over every balanced pair in {leaves} upper-range boxes: PASS")
 
 
 if __name__ == "__main__":
