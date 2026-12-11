@@ -80,6 +80,42 @@ private theorem integral_quadratic (a b A B C : ℝ) :
   simp only [smul_eq_mul]
   ring
 
+/-- Own-coordinate error on the uniform component when the preactivation
+crosses zero at `r` and interference is absent. -/
+theorem ownUniformLoss_of_threshold {a r : ℝ} (ha : 0 ≤ a) (hr : 0 ≤ r) (hr' : r ≤ 1) :
+    (∫ x in 0..1, (x - relu (a * (x - r))) ^ 2) =
+      (a - 1) ^ 2 / 3 - a * (a - 1) * r + a ^ 2 * r ^ 2 - a * (a + 1) * r ^ 3 / 3 := by
+  let f := fun x : ℝ => (x - relu (a * (x - r))) ^ 2
+  have hf : Continuous f := by dsimp [f, relu]; fun_prop
+  change (∫ x in (0 : ℝ)..1, f x) = _
+  have hlo : (∫ x in (0 : ℝ)..r, f x) = r ^ 3 / 3 := by
+    calc
+      _ = ∫ x in (0 : ℝ)..r, x ^ 2 := integral_congr_of_le hr (fun x hx => by
+        simp [f, relu, max_eq_left (mul_nonpos_of_nonneg_of_nonpos ha (sub_nonpos.mpr hx.2))])
+      _ = _ := by rw [integral_pow]; ring
+  have hhi : (∫ x in r..(1 : ℝ), f x) =
+      (a - 1) ^ 2 * ((1 - r ^ 3) / 3) + (-2 * a * (a - 1) * r) * ((1 - r ^ 2) / 2) +
+        (a * r) ^ 2 * (1 - r) := by
+    calc
+      _ = ∫ x in r..(1 : ℝ), (a - 1) ^ 2 * x ^ 2 + (-2 * a * (a - 1) * r) * x +
+          (a * r) ^ 2 := integral_congr_of_le hr' (fun x hx => by
+        dsimp only [f]
+        rw [relu, max_eq_right (mul_nonneg ha (sub_nonneg.mpr hx.1))]
+        ring)
+      _ = _ := by rw [integral_quadratic]; ring
+  rw [← intervalIntegral.integral_add_adjacent_intervals
+    (hf.intervalIntegrable (μ := volume) 0 r) (hf.intervalIntegrable (μ := volume) r 1), hlo, hhi]
+  ring
+
+/-- Factorized excess own-input loss above the optimal threshold `(a-1)/(a+1)`. -/
+theorem ownUniformLoss_threshold_gap {a r : ℝ} (ha : 1 ≤ a) (hr : 0 ≤ r) (hr' : r ≤ 1) :
+    (∫ x in 0..1, (x - relu (a * (x - r))) ^ 2) - (a - 1) ^ 2 / (3 * (a + 1) ^ 2) =
+      (a / 3) * (a + 2 - (a + 1) * r) * (r - (a - 1) / (a + 1)) ^ 2 := by
+  rw [ownUniformLoss_of_threshold (by linarith) hr hr']
+  have hd : a + 1 ≠ 0 := by linarith
+  field_simp
+  ring
+
 /-- Expected error of predicting a sparse-uniform coordinate by its mean. -/
 theorem mean_prediction_loss (s : ℝ) :
     s * ((1 - s) / 2) ^ 2 + (1 - s) * (∫ x in 0..1, (x - (1 - s) / 2) ^ 2) =

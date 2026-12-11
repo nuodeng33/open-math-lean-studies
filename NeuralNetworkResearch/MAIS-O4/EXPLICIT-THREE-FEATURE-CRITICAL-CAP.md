@@ -250,6 +250,8 @@ For the own-input error \(U_i\), suppress the index and write \(a\) for the squa
 \]
 For \(a\le1\) the optimal nonnegative bias is \((1-a)/2\); a negative bias underpredicts by at least \((1-a)x\). For \(a>1\), a negative bias \(-ar\) gives an active interval \((r,1)\). The own-loss derivative in \(r\) has sign \((a+1)r-(a-1)\) for \(r<1\). Substitution of \(r=(a-1)/(a+1)\) gives the stated minimum. Also \(|b|\le2\max(1,a)\sqrt U\). For nonnegative \(b\) this follows by minimizing the affine quadratic over \(a\). For negative \(b=-ar\), \(r<1\), minimize the active integral \(\int_0^{1-r}(r-(a-1)y)^2dy\) over the slope. Adding the inactive integral gives \(U\ge r^2(3+r)/12\). The sublevel \(L\le q^2/3\) excludes \(b\le-a\) for \(a>0\) and excludes \(a=0\).
 
+The integral formula for \(r\in[0,1]\) and the factorization of the own-loss gap from \(r_*=(a-1)/(a+1)\) are [checked in Lean](../Formal/MAISClipping.lean).
+
 For \(d=\sqrt D\) the length and bias bounds start with \(d<.026\). At each stage let \(a_-,a_+\) bound the squared lengths and let \(U_i\ge\gamma Q_i\). The preceding profile and the explicit cubic in the singleton loss give the length box and \(\gamma\). From (1), \(\|P\|_F^2\le pD\) with \(p\ge3(1+8a_+^2)/a_-^2\). The determinant inequality gives \((1-\rho)_+\le\kappa D\), with \(\kappa\ge p/(1+\sqrt{1-pd^2})\). The one-sided comparison (3) now has total discrepancy at most \(Md\), using
 \[
 M\ \ge\ \sqrt{2/\gamma}+2\sqrt{a_+/(a_-\gamma)}
