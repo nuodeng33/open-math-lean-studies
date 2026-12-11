@@ -221,6 +221,13 @@ theorem donor_efficiency_of_small_deficit {p₀ p₁ p₂ w₀ w₁ w₂ cap def
   · right
     linarith
 
+/-- Completing the square in a joint magnitude correction gives its deficit charge. -/
+theorem anisotropy_deficit_charge {a x b κ : ℝ} (hκ : a ^ 2 < κ) :
+    (a * x + b) ^ 2 - κ * x ^ 2 ≤ κ * b ^ 2 / (κ - a ^ 2) := by
+  have hpositive : 0 < κ - a ^ 2 := sub_pos.mpr hκ
+  apply (le_div_iff₀ hpositive).mpr
+  nlinarith only [sq_nonneg ((κ - a ^ 2) * x - a * b)]
+
 /-- One strengthened row bound suffices for the four-feature comparison. -/
 theorem quartet_gain_lt (G : Matrix (Fin 4) (Fin 4) ℝ) (hrank : G.rank ≤ 2)
     (F : Fin 4 → ℝ) (A K M : ℝ) (hK : 0 ≤ K) (i₀ : Fin 4)
@@ -446,6 +453,7 @@ end
 #print axioms sum_gain_lt_of_row_budgets
 #print axioms opposite_pair_efficiency_gap
 #print axioms donor_efficiency_of_small_deficit
+#print axioms anisotropy_deficit_charge
 #print axioms quartet_gain_lt
 #print axioms quartet_gain_lt_with_pair_slack
 #print axioms first_cap_lower

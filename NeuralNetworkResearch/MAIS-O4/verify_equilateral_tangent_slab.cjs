@@ -6,6 +6,7 @@ const assert=require("node:assert/strict");
 const {point,around,within,add,sub,mul,div,square}=require("./verify_four_line_global_localization.cjs");
 const zero=point(0), one=point(1), two=point(2), four=point(4);
 const fixture=JSON.parse(require("node:fs").readFileSync(process.argv[2],"utf8"));
+const activationPolynomial=fixture.activationPolynomial===true;
 const q=around(...fixture.activationRange);
 const A=around(...fixture.target), K=around(...fixture.tangent);
 const mean=div(q,point(2)),variance=sub(div(q,point(3)),square(mean));
@@ -40,10 +41,36 @@ const efficiencyHessianOwn=(u,v)=>div(sub(scale(square(u),8),scale(efficiencyDen
 const efficiencyHessianCross=(u,v)=>div(scale(mul(u,v),8),pow(efficiencyDen(u,v),3));
 const CUBE=Array.from({length:8},(_,f)=>Array.from({length:8},(_,m)=>m).filter(m=>(m&f)==m));
 const counts=Array.from({length:8},(_,f)=>(f&1)+((f>>1)&1)+((f>>2)&1));
+const choose=[[1],[1,1],[1,2,1],[1,3,3,1]];
+// Exact coefficients of q^d(1-q)^(3-d), centered at qc.
+const weightCoefficient=activationPolynomial?Array.from({length:4},(_,n)=>Array.from({length:4},(_,d)=>{
+   let result=zero;
+   for(let i=0;i<=d;i++){
+      const j=n-i;
+      if(j<0||j>3-d)continue;
+      result=add(result,scale(mul(pow(qc,d-i),pow(sub(one,qc),3-d-j)),
+         choose[d][i]*choose[3-d][j]*(j%2?-1:1)));
+   }
+   return result;
+})):null;
+function activationPolynomialLower(Tcenter,Tq,Hgroup,Cgroup){
+   const coefficients=group=>weightCoefficient.map(row=>row.reduce((sum,c,i)=>add(sum,mul(c,group[i])),zero));
+   const H=coefficients(Hgroup),C=coefficients(Cgroup);
+   let result=sub(mul(Tcenter,H[0]),square(C[0]));
+   let rad=one;
+   for(let k=1;k<=6;k++){
+      rad=mul(rad,qrad);
+      let coefficient=add(k<4?mul(Tcenter,H[k]):zero,k<=4?mul(Tq,H[k-1]):zero);
+      for(let j=Math.max(0,k-3);j<=Math.min(k,3);j++)coefficient=sub(coefficient,mul(C[j],C[k-j]));
+      result=sub(result,mul(rad,point(maxabs(coefficient))));
+   }
+   return result;
+}
 // Each partner has its atom at zero (p=0) or one (p=1), with both
 // continuous components uniform. Return H,C and their midpoint derivatives.
 function moments(U,V,B,pA,pB) {
    let H=zero,C=zero,h=[zero,zero,zero],c=[zero,zero,zero],H0=zero,C0=zero,HQ=zero,CQ=zero;
+   const Hgroup=[zero,zero,zero,zero],Cgroup=[zero,zero,zero,zero];
    for(let f=0;f<8;f++){
      const target=(f&4)!==0, hasU=(f&1)!==0,hasV=(f&2)!==0;
      const d=counts[f], n=d+2;
@@ -68,12 +95,14 @@ function moments(U,V,B,pA,pB) {
        NG[2]=add(NG[2],n1);if(ax)NXG[2]=add(NXG[2],n2);
      }
      const Hs=div(N,denominator);
+     if(activationPolynomial)Hgroup[d]=add(Hgroup[d],Hs);
      H=add(H,mul(weights[d],Hs));
      H0=add(H0,mul(w0[d],Hs));
      HQ=add(HQ,mul(wd[d],Hs));
      for(let j=0;j<3;j++)h[j]=add(h[j],mul(weights[d],div(sub(NG[j],mul(N,inv[j])),denominator)));
      if(target){
        const cc=sub(NX,N),Cs=div(cc,scale(denominator,2));
+       if(activationPolynomial)Cgroup[d]=add(Cgroup[d],Cs);
        C=add(C,mul(weights[d],Cs));
        C0=add(C0,mul(w0[d],Cs));
        CQ=add(CQ,mul(wd[d],Cs));
@@ -81,11 +110,19 @@ function moments(U,V,B,pA,pB) {
      }
    }
    H[0]=Math.max(0,H[0]);C[0]=Math.max(0,C[0]);
-   return [H,C,h,c,H0,C0,HQ,CQ];
+   return [H,C,h,c,H0,C0,HQ,CQ,Hgroup,Cgroup];
 }
 const T0=rowEfficiency?sub(A,div(mul(two,K),point(3))):add(A,scale(K,2));
+const anisotropy=fixture.anisotropy?around(fixture.anisotropy,fixture.anisotropy):null;
+const anisotropyPenalty=fixture.anisotropyPenalty??1;
+function anisotropyCorrection(u,v){
+   const product=mul(sub(scale(u,2),one),sub(scale(v,2),one));
+   const centerWeight=sub(one,around(anisotropyPenalty,anisotropyPenalty));
+   const factor=sub(product,mul(centerWeight,square(sub(add(u,v),one))));
+   return div(mul(scale(anisotropy,-1),factor),square(efficiencyDen(u,v)));
+}
 if(!fixture.nonnegativeOffset){
-   assert(T0[0]>div(mul(sub(one,point(.8125**3)),q),point(3))[1]);
+   assert(sub(T0,anisotropy??zero)[0]>div(mul(sub(one,point(.8125**3)),q),point(3))[1]);
 }
 function restrictEfficiency(ratios,efficiencyRange){
    const efficiency=div(one,efficiencyDen(...ratios));
@@ -99,6 +136,10 @@ function reject(box,pA,pB,shift,efficiencyRange){
       const p=restrictEfficiency([UI,VI],efficiencyRange);
       if(p[0]>p[1])return true;
    }
+   if(anisotropy){
+      const correction=anisotropyCorrection(UI,VI);
+      shift=add(shift,point(correction[0]));
+   }
    if(BI[0]>=add(UI,VI)[1])return true; // affine checked separately
    const T=add(add(A,mul(K,potential(UI,VI))),shift);
    if(rowEfficiency && T[0]>div(q,point(3))[1])return true;
@@ -106,7 +147,7 @@ function reject(box,pA,pB,shift,efficiencyRange){
    const center=box.map(z=>point((z[0]+z[1])*.5));
    const radii=box.map((z,i)=>point(sub(z,center[i]).reduce((a,b)=>Math.max(a,Math.abs(b)),0)));
    const [U,V,B]=center;
-   const [H,C,h,c,H0,C0,HQ,CQ]=moments(U,V,B,pA,pB);
+   const [H,C,h,c,H0,C0,HQ,CQ,Hgroup,Cgroup]=moments(U,V,B,pA,pB);
    const P=potential(U,V);
    const Tmid=add(add(A,mul(K,P)),shift);
    const Tcenter=add(add(Ac,mul(Kc,P)),shift), Tq=add(Ad,mul(Kd,P));
@@ -118,8 +159,15 @@ function reject(box,pA,pB,shift,efficiencyRange){
    const initial=sub(mid0,scale(qrad,maxabs(mder)));
    const grad=t.map((g,i)=>sub(add(mul(g,H),mul(Tmid,h[i])),scale(mul(C,c[i]),2)));
    const D=vec=>vec.reduce((x,v,i)=>add(x,scale(radii[i],maxabs(v))),zero);
-   const lower1=sub(initial,D(grad));
-   if(lower1[0]<=0)return false;
+   const gradientCost=D(grad);
+   let lower1=sub(initial,gradientCost), usedPolynomial=false;
+   const smallBox=r=>activationPolynomial&&r.every(x=>x[1]<.012);
+   if(lower1[0]<=0){
+      if(!smallBox(radii))return false;
+      lower1=sub(activationPolynomialLower(Tcenter,Tq,Hgroup,Cgroup),gradientCost);
+      usedPolynomial=true;
+      if(lower1[0]<=0)return false;
+   }
    const dr=add(add(radii[2],mul(radii[0],means[pA])),mul(radii[1],means[pB]));
    const e2=add(square(dr),mul(variance,add(square(radii[0]),square(radii[1]))));
    const C2=mul(e2,mean);
@@ -131,7 +179,9 @@ function reject(box,pA,pB,shift,efficiencyRange){
        : add(scale(square(radii[0]),maxabs(ps2(UI))),scale(square(radii[1]),maxabs(ps2(VI))));
    const E2=scale(mul(point(maxabs(K)),hessianRemainder),.5);
    const penalty=add(add(mul(E2,H),mul(add(D(t),E2),D(h))),add(scale(mul(C,C2),2),square(add(D(c),C2))));
-   return lower1[0]>penalty[1];
+   if(lower1[0]>penalty[1])return true;
+   return !usedPolynomial&&smallBox(radii)&&
+       sub(activationPolynomialLower(Tcenter,Tq,Hgroup,Cgroup),gradientCost)[0]>penalty[1];
 }
 function affineQuadraticPositive(){
    const centerMeanSq=square(div(qc,two));
@@ -161,7 +211,21 @@ function verifyAffine(ratios,shift,efficiencyRange,maxSquared){
       const p=restrictEfficiency(ratios,efficiencyRange);
       if(maxSquared)p[0]=Math.max(p[0],div(one,add(one,maxSquared))[0]);
       if(p[0]>p[1])return;
-      assert(add(interceptGap,mul(slopeGap,p))[0]>0,"affine efficiency bound");
+      if(anisotropy){
+         // The anisotropic factor is bounded by both 1 and 2p.
+         const low=[p[0],Math.min(p[1],.5)],high=[Math.max(p[0],.5),p[1]];
+         const goodLow=p[0]>.5 || add(interceptGap,mul(sub(slopeGap,scale(anisotropy,2)),low))[0]>0;
+         const goodHigh=p[1]<.5 || add(sub(interceptGap,anisotropy),mul(slopeGap,high))[0]>0;
+         if(!goodLow||!goodHigh){
+            const pending=[ratios];
+            while(pending.length){
+               const box=pending.pop();
+               const ownEfficiency=restrictEfficiency(box,efficiencyRange);
+               const margin=add(add(interceptGap,mul(slopeGap,ownEfficiency)),anisotropyCorrection(...box));
+               if(margin[0]<=0)split(pending,box,[1,1]);
+            }
+         }
+      }else assert(add(interceptGap,mul(slopeGap,p))[0]>0,"affine efficiency bound");
       console.log("affine efficiency bound certified");
       return;
    }
@@ -235,17 +299,48 @@ function polynomialEvaluator(box,origin){
 }
 
 function verifyClearedLocal(){
-   const origin=fixture.localReference.map(x=>around(x,x));
-   const factors=[A,K,point(-1)];
+   const origin0=fixture.localReference.map(x=>around(x,x));
+   const localBias=fixture.localBoxes[0][2];
+   const origin=activationPolynomial?
+      [origin0[0],origin0[1],point((localBias[0]+localBias[1])/2),qc]:origin0;
+   const binomial=(n,k)=>{
+      let answer=1;
+      for(let j=1;j<=k;j++)answer=answer*(n-j+1)/j;
+      return answer;
+   };
+   const shiftTable=delta=>{
+      const table=[];
+      return exponent=>{
+         if(!table[exponent])table[exponent]=Array.from({length:exponent+1},(_,i)=>
+            scale(pow(delta,exponent-i),binomial(exponent,i)));
+         return table[exponent];
+      };
+   };
+   const shiftBias=shiftTable(sub(origin[2],origin0[2]));
+   const shiftQ=shiftTable(sub(origin[3],origin0[3]));
+   const constants=activationPolynomial?[Ac,Kc,point(-1)]:[A,K,point(-1)];
+   const slopes=[Ad,Kd];
    const data={};
    for(const [key,forms] of Object.entries(fixture.localModel)){
       const coefficients=new Map();
-      for(let j=0;j<3;j++)for(const [e0,e1,e2,e3,c] of forms[j]){
-         const powers=[e0,e1,e2,e3];
+      const accumulate=(powers,value)=>{
          const k=powers.join(",");
          if(!coefficients.has(k))coefficients.set(k,[powers,zero]);
          const pair=coefficients.get(k);
-         pair[1]=add(pair[1],mul(factors[j],around(c,c)));
+         pair[1]=add(pair[1],value);
+      };
+      for(let j=0;j<3;j++)for(const [e0,e1,e2,e3,c] of forms[j]){
+         const coefficient=around(c,c), pure=mul(constants[j],coefficient);
+         if(!activationPolynomial){
+            accumulate([e0,e1,e2,e3],pure);
+            continue;
+         }
+         const slope=j<2?mul(slopes[j],coefficient):zero;
+         for(const [m,cb] of shiftBias(e2).entries())for(const [n,cq] of shiftQ(e3).entries()){
+            const weight=mul(cb,cq);
+            accumulate([e0,e1,m,n],mul(pure,weight));
+            if(j<2)accumulate([e0,e1,m,n+1],mul(slope,weight));
+         }
       }
       data[key]=[...coefficients.values()];
    }

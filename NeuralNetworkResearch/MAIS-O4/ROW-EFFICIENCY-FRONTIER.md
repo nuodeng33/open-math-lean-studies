@@ -1,6 +1,6 @@
 # The three-feature frontier at every cap on intermediate activation intervals
 
-Let $q=1-S$, $v=q/3-q^2/4$, and let $A(q)$ be the row gain of the [optimized symmetric equilateral model](EQUILATERAL-ALL-SPARSITIES.md). For every $q\in[0.71999,0.78]$, the exact three-feature frontier is
+Let $q=1-S$, $v=q/3-q^2/4$, and let $A(q)$ be the row gain of the [optimized symmetric equilateral model](EQUILATERAL-ALL-SPARSITIES.md). For every $q\in[0.71999,0.85]$, the exact three-feature frontier is
 $$
 P_{3,2,1-q}(c)=
 \begin{cases}
@@ -133,3 +133,34 @@ python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.779
 ```
 
 The two replays accept 120 slabs and one slab, respectively.
+
+## Continuous extension through $q=0.82$
+
+The larger-activation slabs use more than one efficiency tier. A tilted local box keeps the positive-definiteness test aligned with the bias variation. At and above $q=0.8$, the reference is in the upper bias chamber and every tilted local box lies in that chamber. The exterior bounds still cover all bias chambers.
+
+~~~text
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.78 0.79999 --cross-hinge --row-efficiency --nonnegative-offset --local-bias-slope 4/3 --tilted-local --tied-ratio-cap 8 --efficiency-deficit-tier 23/100 3/10000 --efficiency-deficit-tier 13/100 13/20000 --width 1/6000 --jobs 2
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.79999 0.8 --upper-hinge --row-efficiency --nonnegative-offset --tied-ratio-cap 8 --efficiency-deficit-tier 23/100 3/10000 --efficiency-deficit-tier 13/100 13/20000
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.8 0.801 --upper-hinge --row-efficiency --nonnegative-offset --local-bias-slope 4/3 --tilted-local --tilted-local-box 1/125 1/250 --tied-ratio-cap 9 --efficiency-deficit-tier 2500/8741 27/100000 --efficiency-deficit-tier 100/541 3/4000 --width 1/8000 --jobs 2
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.801 0.81999 --upper-hinge --row-efficiency --nonnegative-offset --local-bias-slope 4/3 --tilted-local --tilted-local-box 1/125 1/250 --tied-ratio-cap 9 --efficiency-deficit-tier 2500/8741 27/100000 --efficiency-deficit-tier 100/541 3/4000 --width 1/8000 --jobs 3
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.81999 0.82 --upper-hinge --row-efficiency --nonnegative-offset --local-bias-slope 4/3 --tilted-local --tilted-local-box 9/500 3/250 --tied-ratio-cap 9 --efficiency-deficit-tier 2500/8741 27/100000 --efficiency-deficit-tier 100/541 3/4000
+~~~
+
+The five runs accept 120, 1, 8, 152 and 1 slabs.
+
+## Continuous extension from $q=0.82$ to $q=0.85$
+
+The exterior check reexpresses each moment in the centered activation variable $q-q_{\rm mid}$. Each moment has degree at most three in this variable, because the probability of a given active set is a product of three factors $q$ or $1-q$. The interval polynomial retains cancellation when accumulating the center and derivative estimates for $TH-C^2$.
+
+Run the verifier with the common options below.
+
+~~~text
+--row-efficiency --nonnegative-offset --upper-hinge --local-bias-slope 8/5 --tilted-local --tilted-local-box 3/250 3/500 --activation-polynomial --tied-ratio-cap 10 --efficiency-deficit-tier 3/8 33/200000 --efficiency-deficit-tier 29/100 69/200000 --efficiency-deficit-tier 43/200 107/200000 --efficiency-deficit-tier 27/200 9/12500 --efficiency-deficit-tier 11/200 17/20000
+~~~
+
+| Activation interval | Additional options | Accepted slabs |
+| --- | --- | ---: |
+| $[0.82,0.82075]$ | --width 3/8000 --jobs 2 | 2 |
+| $[0.82075,0.83537]$ | Use endpoints 0.82075 0.84999 and append --prefix-end 0.83537 --width 3/8000 --jobs 4 | 39 |
+| $[0.835,0.84999]$ | --width 3/8000 --jobs 6 | 40 |
+| $[0.84999,0.85]$ | Common options | 1 |
