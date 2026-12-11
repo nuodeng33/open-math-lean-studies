@@ -6,6 +6,8 @@ a=0.8331568794\ldots,\qquad b=0.1800497879\ldots .
 $$
 At fixed centered biases, all choices of column signs have the same dense loss. The exact value is specified by the unique algebraic root in Section 3 and lies in $(0.16639391579,0.16639391611)$. For sufficiently small positive $S$, the optimum continues analytically in the sign orbit with one positive adjacent pair. In the five-feature problem exactly four columns are stored and the fifth contributes $v(S)$. [Four-line packing geometry](EXACT-FOUR-LINE-CAP.md#1-limiting-optimization-over-four-lines)
 
+The [right-hand comparison](DENSE-FOUR-LINE-RIGHT.md) gives a constant frontier immediately above this cap at $S=0$ and three analytic switches before the plateau for sufficiently small positive $S$.
+
 ## 1. Fixed geometry and scale localization
 
 A model with at most three stored columns has dense loss above $1/6-272/10^6$, since one dropped output costs $1/12$ and the dense three-feature lower bound is above $1/12-272/10^6$. The explicit four-column trial is strictly below $1/6-272/10^6$. Hence a dense optimizer stores all four columns. The cap then forces equal projective gaps of $\pi/4$. The opposite pairs are orthogonal and every adjacent off magnitude is $\sqrt{a_i a_j/2}$ for squared lengths $a_i,a_j$. At $S=0$ each partner uniform can be reflected at fixed centered bias to absorb its sign. [Dense trial and three-feature lower bound](DENSE-SECOND-CAP.md)
