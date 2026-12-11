@@ -1,4 +1,4 @@
-# O1 review draft and reproduction
+# O1 preprint v1 reproduction
 
 Fixed research input [e19b0e2](https://github.com/nuodeng33/open-math-lean-studies/tree/e19b0e24ecdddc822d9c1a18f369cee0b9bf2673/LogicResearch/MAIS-O1). The local review sources are the files in this worktree or accompanying archive. The archive preserves the repository layout.
 
@@ -32,4 +32,4 @@ python -B verify_paid_names.py
 tectonic MAIS-O1.tex
 ```
 
-The paper uses the established author and ORCID line, a References section, and an AI-assistance disclosure. The unposted progress text is in `MAIS-PROGRESS-DRAFT.md`.
+The paper uses the established author and ORCID line, a References section, and an AI-assistance disclosure.
