@@ -375,7 +375,25 @@ function verifyAffine(ratios,shift,efficiencyRange,maxSquared,donorSlope=zero){
                if(margin[0]<=0)split(pending,box,[1,1]);
             }
          }
-      }else assert(add(interceptGap,mul(slopeGap,p))[0]>0,"affine efficiency bound");
+      }else {
+         const margin=add(interceptGap,mul(slopeGap,p));
+         if(margin[0]<=0 && fixture.asymmetricDonors){
+            // For fixed activation the affine gap is linear in efficiency.
+            // Keep the centered activation variation in one expression.
+            const centerMean=div(qc,two);
+            const centerVariance=sub(mul(qc,third),centerMeanSquare);
+            for(const endpoint of p){
+               const efficiency=point(endpoint),relative=sub(efficiency,twoThirds);
+               const center=add(sub(add(sub(Ac,centerMeanSquare),mul(Kc,relative)),
+                  mul(add(centerVariance,donorSlope),efficiency)),shift);
+               const derivative=sub(add(Ad,mul(Kd,relative)),add(centerMean,
+                  mul(sub(third,centerMean),efficiency)));
+               const remainder=scale(mul(sub(one,efficiency),square(activationShift)),.25);
+               assert(sub(add(center,mul(derivative,activationShift)),remainder)[0]>0,
+                      "geometric donor affine endpoint bound");
+            }
+         }else assert(margin[0]>0,"affine efficiency bound");
+      }
       console.log("affine efficiency bound certified");
       return;
    }

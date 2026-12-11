@@ -28,6 +28,12 @@ The affine demands sum to at least \(r\). A row reaching the upper truncation pa
 
 The reference bias solves the checked stationary equation \(F(\beta,q)=0\). For an activation subinterval \(J\), the original derivative enclosure \(I\) of \(-F_q/F_\beta\) gives the smaller bias bracket \(\beta(q_c)+I(J-q_c)\) by the mean value theorem. Taking the hull of the target and tangent derivatives evaluated on these subintervals tightens the reference derivative while keeping a single exterior cover for the original slab.
 
+The affine row comparison has an endpoint fallback in the geometric donor mode. At fixed activation its gap is affine in efficiency, including an affine donor credit. At either endpoint \(p\), write \(\delta=q-q_c\) and \(\mu_c=q_c/2\). The variation of the gap from the center activation is enclosed by
+\[
+\delta\left[A'+K'(p-2/3)-\mu_c-(1/3-\mu_c)p\right]-\frac{1-p}{4}\delta^2,
+\]
+using the certified reference derivative intervals. Keeping this expression together preserves the cancellation between the affine intercept and efficiency slope. A positive lower bound at both endpoints certifies the whole efficiency interval. The original check still handles every domain it certifies directly.
+
 For an all-negative row with off magnitudes \(u,v>0\), let \(a=u^2+v^2\), \(s=u+v\), \(\mu=q/2\), and \(\alpha=B-\mu s\). On \(B\ge\max(u,v)\) and \(B+1\ge s\), integrating the own input gives
 \[
 C=C_{\rm aff}+q^3 T_5/120,\qquad
