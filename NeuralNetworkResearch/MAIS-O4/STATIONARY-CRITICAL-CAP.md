@@ -60,26 +60,19 @@ In particular the positive kernel term may be discarded. This yields a quadratic
 
 ## 4. A new explicit dense-side exclusion: every one-excess circuit needs at least four features
 
-For 0<S<=1/40000 and every n>=3, m=n+1, every unrestricted optimizer has k>=4 in the preceding corollary. In particular at (m,n)=(4,3) it has full circuit support, and every pair of its columns has nonzero inner product. This result uses the earlier dense three-feature global theorem [DENSE-OUTSIDE-BALANCED.md](DENSE-OUTSIDE-BALANCED.md) as a premise; the new strict numerical comparison below is exact and independently replayable.
+For \(0\le S\le1/16000\) and every \(n\ge3\), \(m=n+1\), every unrestricted optimizer has circuit size \(k\ge4\). In particular at \((m,n)=(4,3)\) it has full circuit support, and every pair of its columns has nonzero inner product. The original branch used a dense global optimizer comparison. The following stronger separation uses the independent dense three-feature loss lower bound.
 
 At S=0 let G_4=I_4-11^T/4 and b_i=1/2. This is the rank-three centered orthogonal projector, with normalized off-diagonal correlation -1/3. The affine loss is 1/12. Conditional on the other three inputs, a=3/4 and intercept Z_0=1/2-(X_j+X_k+X_l)/4 are the own-coordinate slope and intercept. Here Z_0>-a. The integrated clipping gain for a negative intercept is (a+1)(-Z_0)^3/(3a^2) (split the uniform own input at -Z_0/a). Reflect the three other uniforms. The third moment of the negative intercept is
 E[(-Z_0)_+^3] = 3!/(6! 4^3)=1/7680.
 Summing the four rows yields
 L_4(0) = 1/12-7/12960 = 1073/12960.
 
-For the dense symmetric triangle the earlier theorem reduces the unrestricted loss to the optimum of q-3 C(beta)^2/H(beta) at q=1, where H=E[(X-(Y+Z)/2+beta)_+^2] and C=E[X(X-(Y+Z)/2+beta)_+]. The formulas on [0,1/2] and [1/2,1] respectively are
-H=-beta^5/15+beta^3/3+beta^2/2+7beta/24+1/16,
-C=beta^5/30-beta^3/6+beta^2/4+17beta/48+11/96;
-H=beta^5/15-beta^4/3+2beta^3/3+beta^2/3+beta/3+7/120,
-C=-beta^5/30+beta^4/6-beta^3/3+beta^2/3+beta/3+7/60.
-The [exact verifier](verify_dense_circuit.py) obtains these from cube truncated powers and verifies strict positivity of B H-C^2, with B=(1-311/3750)/3, on three rational Bernstein intervals covering [0,1].
-
-For completeness the outside offsets cannot increase the maximum beyond that interval. For beta<=-1 the score is dead. For -1<beta<=0 the active score d=X-(Y+Z)/2 is positive. Its conditional target mean m(d)=d+E[V|V<=1-d], V=(Y+Z)/2, has m(d)/(d+beta) strictly decreasing in d because the conditional mean term is nonincreasing and positive. With probability proportional to (d+beta) times the active score measure, its covariance with d+beta is strictly negative. Expanding the covariance gives H C'-C H'/2>0, hence the gain increases up to beta=0. For beta>=1 the score is affine throughout the cube, H=(3/2)v+beta^2 and C=v+u beta at S=0. The derivative of C^2/H has the sign of (3/2)u-beta<0. This proves F_3(0)>=311/3750. Sign-equivalent dense triangle orientations have the same value as established in the earlier theorem.
-
-Therefore the four-column trial beats F_3(0) by at least 227/1620000. The positive-S transfer can avoid any continuity estimate. Keep G_4 and b=1/2 fixed. Its pointwise loss on the entire cube is <=1: before clipping every row residual is the common sample mean minus 1/2, and clipping only decreases error. Retaining the all-active support gives F_3(S)>=q^3 F_3(0). The four-column trial satisfies L_4(S)<=L_4(0)+4S by the [Lean-checked all-active transfer bounds](../Formal/MAISSparseUniform.lean). Hence
-F_3(S)-L_4(S) >= 227/1620000 - (4+3*(311/3750)) S
->=137309/4050000000 >0
-through S=1/40000. Pad the four-column trial with n-3 exact orthogonal singletons. If an unrestricted one-excess optimizer had circuit size k<=3, its block loss would be at least F_3(S) by padding smaller blocks, contradiction. This proves the stated uniform claim, which does not identify the full tetrahedral optimum or claim c*=1/3.
+The independent dense row-efficiency comparison gives \(F_3(0)\ge B_4:=1/12-272/10^6\) over all three-column Grams and biases. The four-column trial above has pointwise loss at most one on the unit cube. Before clipping each row residual is the common sample mean minus \(1/2\), and clipping only decreases squared error. Thus the all-active component gives
+\[
+F_3(S)-L_4(S)\ge B_4-L_4(0)-(4+3B_4)S>0
+\qquad (0\le S\le 1/16000).
+\]
+Pad the four-column trial with \(n-3\) exact orthogonal singletons. A circuit of size at most three would have block loss at least \(F_3(S)\) by padding the smaller blocks, a contradiction. [Dense three-feature lower bound](DENSE-SECOND-CAP.md#three-feature-bound-at-every-cap-when-s0) · [Lean all-active bounds](../Formal/MAISSparseUniform.lean) · [Exact arithmetic](verify_dense_circuit.py)
 
 ### Larger circuit lower bounds
 

@@ -52,15 +52,15 @@ H,C=moments(R(3,4));assert (B*H-C*C).subs(b,1)>0
 H,C=moments(R(1,4));assert (B*H-C*C).subs(b,0)>0
 print('Bernstein leaves:',cells)
 print('4-simplex loss:',L4,'~',float(L4))
-print('3-feature lower bound:',L3lower,'~',float(L3lower))
-print('strict gap:',L3lower-L4,'~',float(L3lower-L4))
+print('auxiliary equilateral lower bound:',L3lower,'~',float(L3lower))
 print('PASS')
-# Uniform finite-S strict gap: q^3 F3(0) >= (1-3S) L3lower,
-# the 4-simplex trial has total pointwise loss <=1 on the cube.
-S0=R(1,40000)
-margin=L3lower-L4-(4+3*L3lower)*S0
+# The independent row-efficiency bound applies to all three-column fits.
+# The 4-simplex trial has total pointwise loss <=1 on the cube.
+dense_floor=R(1,12)-R(272,10**6)
+S0=R(1,16000)
+margin=dense_floor-L4-(4+3*dense_floor)*S0
 assert margin>0
-print('certified finite-sparsity comparison margin at S=1/40000:',margin)
+print('certified finite-sparsity comparison margin at S=1/16000:',margin)
 
 
 def verify_larger_simplex(size, envelope_budget, sparsity_limit, expected_gain, margin_floor):
