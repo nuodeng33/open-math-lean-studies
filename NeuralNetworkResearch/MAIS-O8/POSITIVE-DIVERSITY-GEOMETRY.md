@@ -115,7 +115,7 @@ using nonnegative coordinates and the constant input coordinate one. After one u
 Let D,D0 also denote their Gaussian probabilities as in the earlier note (D0 is train-dead AND probe-dead). On the union B or D, the train-dead readouts remain independent centered Gaussians conditional on their hidden weights and categories; the B units have zero final contributions. Their conditional sum is either a nondegenerate centered Gaussian or identically zero. Consequently, for EVERY k>=1, and for every epsilon in [0,1],
   ((D+b)^m-(D0+b)^m)/2 <= q_epsilon(k)
      <= 1-((D+b)^m+(D0+b)^m)/2.                              (5)
-This strictly improves the earlier all-initially-dead bounds when b>0 and D>D0. For m>=2 there is positive probability of a permanently positive probe after a genuine nonzero training update, by choosing at least one B unit and at least one train-dead/probe-active D unit with positive sum. The event still fails to interpolate the training data; it is not evidence of successful-training misgeneralization. The bound can be extremely small for small eta.
+This strictly improves both earlier all-initially-dead bounds for m>=2 when b>0 and D>D0. At m=1 only the upper bound improves strictly; the lower bound is unchanged. For m>=2 there is positive probability of a permanently positive probe after a genuine nonzero training update, by choosing at least one B unit and at least one train-dead/probe-active D unit with positive sum. The event still fails to interpolate the training data; it is not evidence of successful-training misgeneralization. The bound can be extremely small for small eta.
 
 ## 5. Why a uniform small-step descent assumption cannot close the mixed-label problem
 
