@@ -91,3 +91,18 @@ The obstruction concerns the specified scalar certificate at this activation.
 ~~~text
 python -B NeuralNetworkResearch/MAIS-O4/verify_combined_row_obstruction.py
 ~~~
+
+## A Gram restriction at the scalar obstruction
+
+For \(q\in[.595,.605]\), every three-column tied Gram with loss at most the equilateral trial in the collinear comparison has \(p_i<.987\) on each stored row. This geometric constraint excludes the \(p=1\) row from the obstruction's competitive triples.
+
+Fix a stored row of squared length \(a\) and efficiency \(p\). Project both other columns onto the line perpendicular to this row. Let \(s\in\mathbb R^2\) be the pair's projections onto the row's unit direction, so \(\|s\|^2=a(1-p)/p\). Conditional on the input of the selected row, projection subtracts \(ss^\top\) from the retained Gram. Shift each retained bias to preserve the conditional score mean. The score change in the two retained rows is exactly \(s\,s^\top(X-\mu\mathbf1)\). Its \(L^2\) norm is \(\sqrt v\,\|s\|^2\), and the ReLU change is no larger. The projected pair is one-axis, so if \(L\) is the original loss and \(L_i\) the selected row loss, then
+\[
+\sqrt{F_2(1-q)}\le\sqrt{L-L_i}+\sqrt v\,a(1-p)/p.
+\]
+
+The certified chord bound between \(q=.580,.615\) and the rational equilateral witness give \(F_2(1-q)-E(q)>.00312\) on \([.595,.605]\), where \(E(q)\le v\) is the witness loss. A candidate with \(L\le E(q)\) has \(a<6\) by the conditional own-active loss bound. If \(p\ge.987\), put \(D=(1-.987)/.987\). The squared inequality would require
+\[
+.00312 < \frac{2aD+a^2D^2}{9}-L_i .
+\]
+For \(a\le1\) the right side is at most \((2D+D^2)/9\). For \(1\le a\le6\), use \(L_i\ge(.595/3)((a-1)/(a+1))^2\). The six Bernstein slabs in the replay prove that this upper bound is below \(.00312\) everywhere. [Exact comparison](verify_early_collinear_exclusion.py)

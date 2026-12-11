@@ -140,6 +140,43 @@ def verify_interpolation():
     print(f"Exact interpolated loss gap > {float(gap):.9g}", flush=True)
 
 
+def verify_competitive_efficiency_guard():
+    """Exclude near-perfect projected rows in the three-feature transition range."""
+    activation, trial = trial_profile()
+    left, right = Q('.595'), Q('.605')
+    q0, lower0 = ANCHORS[-2]
+    q1, lower1 = ANCHORS[-1]
+    chord = lower0+(lower1-lower0)*(activation-q0)/(q1-q0)
+    weight_error = ((q1-q0)/(2*min(q0, 1-q1)))**2
+    loss_margin = Q('.00312')
+    variance = activation/3-activation**2/4
+    for comparison in ((1-weight_error)*chord-trial-loss_margin,
+                       variance-trial, left*Q(5, 7)**2/3-trial):
+        numerator, denominator = sp.fraction(sp.cancel(comparison))
+        sign = sp.sign(denominator.subs(activation, left))
+        span = ((left, right), (Q(0), Q(1)))
+        assert bernstein_lower_bound(sign*numerator, (activation, BIAS), span) > 0
+        assert bernstein_lower_bound(sign*denominator, (activation, BIAS), span) > 0
+
+    ceiling = Q('.987')
+    deficit_ratio = (1-ceiling)/ceiling
+    assert Q(2, 9)*deficit_ratio+deficit_ratio**2/9 < loss_margin
+    a = SCALE
+    bound = (loss_margin-Q(2, 9)*a*deficit_ratio-(a*deficit_ratio)**2/9)*(a+1)**2
+    bound += left*(a-1)**2/3
+    pending = [(Q(1), Q(6))]
+    accepted = 0
+    while pending:
+        lo, hi = pending.pop()
+        if bernstein_lower_bound(bound, (a, BIAS), ((lo, hi), (Q(0), Q(1)))) > 0:
+            accepted += 1
+            continue
+        assert hi-lo > Q(1, 100000)
+        mid = (lo+hi)/2
+        pending.extend(((lo, mid), (mid, hi)))
+    print(f"Competitive Gram efficiency below {ceiling} on [.595,.605]; {accepted} slope slabs", flush=True)
+
+
 def run_cover(q, pair_floor, ratio_floor, source):
     script = Path(__file__).with_suffix(".cjs")
 
@@ -158,6 +195,7 @@ def verify_anchor(q, pair_floor, ratio_floor):
 
 if __name__ == "__main__":
     verify_interpolation()
+    verify_competitive_efficiency_guard()
     for q, pair_floor in ANCHORS:
         ratio_floor = Q(1, 10) if q == ANCHORS[0][0] else Q(1, 20)
         verify_anchor(q, pair_floor, ratio_floor)
