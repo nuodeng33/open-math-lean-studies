@@ -532,7 +532,44 @@ function tieredExteriorComparisons(tiers){
    }
    return comparisons;
 }
+function mergedEfficiencyDeficitComparisons(){
+   const tiers=fixture.efficiencyDeficitDomains;
+   // An efficiency floor bounds the sum of squared ratios and their sum.
+   const domain=(efficiencyRange,shift,local=false)=>{
+      if(efficiencyRange[0]<=0)return {ratios:range,shift,local,efficiencyRange};
+      const pFloor=point(efficiencyRange[0]);
+      const squaredRadius=div(sub(one,pFloor),pFloor);
+      const bounded=[0,Math.min(ratioSpan[1],sqrt(squaredRadius)[1])];
+      return {ratios:[bounded,bounded],shift,local,efficiencyRange,biasCap:sqrt(scale(squaredRadius,2))[1]};
+   };
+   const comparisons=[domain(around(tiers[0][0],1),zero,true)];
+   const donors=[];
+   const reserve=(floor,slack)=>{
+      const lower=around(floor,floor)[0];
+      if(lower<=1)donors.push([lower,slack[1]]);
+   };
+   for(const [i,[cutoff,slack,donorFloor]] of tiers.entries()){
+      const next=i+1<tiers.length?tiers[i+1][0]:0;
+      const epsilon=around(slack,slack);
+      comparisons.push(domain(around(next,cutoff),epsilon));
+      if(fixture.efficiencySplitDonors){
+         const [halfFloor,fullFloor]=fixture.efficiencySplitDonors[i];
+         reserve(halfFloor,scale(epsilon,.5));
+         reserve(fullFloor,epsilon);
+      }else reserve(donorFloor,epsilon);
+   }
+   for(const [floor,slack] of fixture.efficiencyPairDonors??[])reserve(floor,around(slack,slack));
+   donors.sort((a,b)=>a[0]-b[0]);
+   let strongest=0;
+   for(const [i,[floor,slack]] of donors.entries()){
+      strongest=Math.max(strongest,slack);
+      const next=i+1<donors.length?donors[i+1][0]:1;
+      if(next>floor)comparisons.push(domain([floor,next],point(-strongest)));
+   }
+   return comparisons;
+}
 function exteriorComparisons(){
+   if(fixture.mergeEfficiencyDonors)return mergedEfficiencyDeficitComparisons();
    if(fixture.efficiencyDeficitDomains){
       const tiers=fixture.efficiencyDeficitDomains;
       const comparisons=[{ratios:range,shift:zero,local:true,efficiencyRange:around(tiers[0][0],1)}];
@@ -583,13 +620,13 @@ function fourLineDeficitCredit(u,v){
    return point(mul(K,deficit)[0]);
 }
 
-for(const {ratios,shift,local,efficiencyRange,maxSquared,fourLineCredit} of exteriorComparisons()){
+for(const {ratios,shift,local,efficiencyRange,maxSquared,fourLineCredit,biasCap} of exteriorComparisons()){
    verifyAffine(ratios,shift,efficiencyRange,maxSquared);
    const atomPatterns=fourLineCredit?[[0,0],[0,1],[1,0],[1,1]]:[[0,0],[0,1],[1,1]];
    for(const [pA,pB] of atomPatterns){
       // Below zero the profiled gain is nondecreasing for every reflected pattern.
       const biasLower=fixture.nonnegativeOffset?0:-.8125;
-      const biasRange=around(biasLower,add(ratios[0],ratios[1])[1]);
+      const biasRange=around(biasLower,Math.min(biasCap??Infinity,add(ratios[0],ratios[1])[1]));
       if(fixture.nonnegativeOffset)biasRange[0]=0;
       const stack=[[...ratios,biasRange]];
       let count=0;

@@ -423,7 +423,7 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
                 rank_deficit_donor_disks=False,tilted_box=None,anisotropy=Q(0),anisotropy_penalty=Q(1),
                 activation_polynomial=False,anisotropy_slope=Q(0),anisotropy_origin=Q(0),
                 weighted_anisotropy=False,split_donor_spreads=None,four_line_efficiency_donors=False,
-                integrated_local=None):
+                integrated_local=None,merge_efficiency_donors=False):
     qc=(qlo+qhi)/2
     qi=Interval(qlo,qhi)
     bi,Ac,Kc,A_der,K_der=moving_reference(qi,stationary,models,limits)
@@ -548,6 +548,7 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
             if four_line_efficiency_donors else None,
         "rankDeficitDonorDisks":rank_deficit_donor_disks,
         "activationPolynomial":activation_polynomial,
+        "mergeEfficiencyDonors":merge_efficiency_donors,
         "efficiencySplitDonors":[
             [float(1-cutoff/2-slack/(2*tangent.lo)-spread),
              float(1-cutoff/2-slack/(2*tangent.lo)+spread)]
@@ -617,6 +618,8 @@ def main():
                         help="use two half-slack donors or one full-slack donor for the corresponding efficiency tier")
     parser.add_argument("--four-line-efficiency-donors",action="store_true",
                         help="check the longer neighbor's deficit-adjusted bound at the four-line cap")
+    parser.add_argument("--merge-efficiency-donors",action="store_true",
+                        help="merge nested donor requirements and bound each efficiency domain radially")
     parser.add_argument("--activation-polynomial",action="store_true",
                         help="preserve centered activation cancellations in the exterior and local Hessian")
     parser.add_argument("--nonnegative-offset",action="store_true")
@@ -682,6 +685,8 @@ def main():
             len(args.efficiency_split_donor)!=len(args.efficiency_deficit_tier) or
             min(args.efficiency_split_donor)<0):
         parser.error("use one nonnegative split-donor spread per efficiency-deficit tier")
+    if args.merge_efficiency_donors and (not args.efficiency_deficit_tier or args.four_line_efficiency_donors):
+        parser.error("--merge-efficiency-donors requires three-row efficiency-deficit tiers")
     if args.four_line_efficiency_donors and not args.efficiency_deficit_tier:
         parser.error("--four-line-efficiency-donors requires --efficiency-deficit-tier")
     if args.rank_deficit_donor_disks and (not args.rank_deficit_donors or args.four_line_donor):
@@ -776,7 +781,7 @@ def main():
                             args.rank_deficit_donor_disks,args.tilted_local_box,anisotropy,anisotropy_penalty,
                             args.activation_polynomial,anisotropy_slope,args.lo,args.weighted_anisotropy,
                             args.efficiency_split_donor,args.four_line_efficiency_donors,
-                            integrated_local=integrated_local)
+                            integrated_local=integrated_local,merge_efficiency_donors=args.merge_efficiency_donors)
             except Uncertified as error:
                 if hi-lo<=Q(1,2**20):raise
                 midpoint=(lo+hi)/2

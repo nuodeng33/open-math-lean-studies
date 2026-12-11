@@ -1,6 +1,6 @@
 # The three-feature frontier at every cap on intermediate activation intervals
 
-Let $q=1-S$, $v=q/3-q^2/4$, and let $A(q)$ be the row gain of the [optimized symmetric equilateral model](EQUILATERAL-ALL-SPARSITIES.md). For every $q\in[0.69999,0.88]$, the exact three-feature frontier is
+Let $q=1-S$, $v=q/3-q^2/4$, and let $A(q)$ be the row gain of the [optimized symmetric equilateral model](EQUILATERAL-ALL-SPARSITIES.md). For every $q\in[0.69999,0.90]$, the exact three-feature frontier is
 $$
 P_{3,2,1-q}(c)=
 \begin{cases}
@@ -199,3 +199,5 @@ The narrow local box uses slope \(8/5\) and dimensions \(3/250,3/500\). The wide
 | 0.87999 0.88 | Narrow | \(8/10000\) | Defaults | 1 |
 
 The first prefix ends at \(1174993/1350000>0.87\), so the two prefixes overlap and the runs cover the whole interval.
+
+The [replays from activation 0.88 to 0.90](ROW-EFFICIENCY-Q88-Q90.md) extend this comparison through \(q=0.90\).
