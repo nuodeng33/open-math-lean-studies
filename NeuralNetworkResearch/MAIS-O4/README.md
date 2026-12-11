@@ -11,6 +11,7 @@ The [finite stationary-value selector](PLANAR-STATIONARY-FRONTIER.md) gives an e
 | All sparsities at the first cap | [Exact equilateral minimum at \(c=1/2\)](RECIPROCAL-Q-SLABS.md). Below it at most two columns are stored and the loss is \((m-2)v\). |
 | Sufficiently high sparsity, all caps | [Three-feature frontier](UNIFORM-THREE-FEATURE-FRONTIER.md) and [five-feature frontier](HIGH-SPARSITY-FIVE-FEATURE-FRONTIER.md). The five-feature proof joins the saturated four-line branch to the interior branch and then reaches the pentagon cap and its plateau. |
 | \(0.605\le q\le0.965\), all three-feature caps | [Global equilateral plateau](ROW-EFFICIENCY-FRONTIER.md) above the first packing cap, with \(c^*=1/2\). The [combined correction](COMBINED-ROW-EFFICIENCY.md) covers the lower end. |
+| \(q=0.98\), all three-feature caps | [Tied global equilateral optimum](TIED-ACTIVATION-Q98.md), with a qualitative continuation around the verified activation. |
 | \(0.72\le q\le0.785\) at the four-line cap | [Exact five-feature plateau](SECOND-CAP-ROW-REDUCTION.md) across \(1/\sqrt2\). |
 | \(0<q\le0.173\) at the five-line cap | [Strict third packing jump](ATTAINMENT-AND-PLANAR-JUMPS.md#an-explicit-third-packing-jump-through-q0173), with all five projective lines equally spaced at the cap. |
 | \(0<q\le0.158\), \(m\ge5\) | [At least five columns in every unrestricted optimum](ATTAINMENT-AND-PLANAR-JUMPS.md#unrestricted-support-of-at-least-five-columns), giving \(c^*\ge\cos(\pi/5)\). |
@@ -50,6 +51,7 @@ python -B NeuralNetworkResearch/MAIS-O4/verify_first_cap_pair_crossing.py
 python -B NeuralNetworkResearch/MAIS-O4/verify_early_collinear_exclusion.py
 python -B NeuralNetworkResearch/MAIS-O4/verify_dense_collinear_bridge.py
 python -B NeuralNetworkResearch/MAIS-O4/verify_balanced_pair_angular_threshold.py
+python -B NeuralNetworkResearch/MAIS-O4/verify_tied_three_feature_anchor.py
 node NeuralNetworkResearch/MAIS-O4/verify_dense_pentagon_fourier.cjs
 node NeuralNetworkResearch/MAIS-O4/verify_dense_pentagon_cap.cjs --five-nuisance-envelope
 python -B NeuralNetworkResearch/MAIS-O4/verify_dense_five_critical_cap_ratios.py

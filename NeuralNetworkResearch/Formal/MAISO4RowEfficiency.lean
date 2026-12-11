@@ -466,6 +466,52 @@ theorem pair_risk_derivative_le {r s : ℝ} (hs : 0 ≤ s) (hsr : s ≤ r)
   have h := mul_nonneg (sub_nonneg.mpr hsr) hfactor
   nlinarith only [h]
 
+/-- A positive eigenvector of a symmetric matrix with nonpositive off-diagonal
+entries has the lowest Rayleigh quotient. -/
+theorem rayleigh_ge_of_positive_eigenvector (A : Matrix ι ι ℝ) (z x : ι → ℝ)
+    (eigenvalue : ℝ) (hz : ∀ i, 0 < z i) (hA : ∀ i j, A i j = A j i)
+    (hoff : ∀ i j, i ≠ j → A i j ≤ 0)
+    (hvec : ∀ i, ∑ j, A i j * z j = eigenvalue * z i) :
+    eigenvalue * (∑ i, x i ^ 2) ≤ ∑ i, ∑ j, A i j * x i * x j := by
+  let y := fun i => x i / z i
+  have hy (i : ι) : z i * y i = x i := by
+    dsimp [y]
+    field_simp [(hz i).ne']
+  have hpair (i j : ι) :
+      A i j * z i * z j * (y i ^ 2 + y j ^ 2) ≤ 2 * (A i j * x i * x j) := by
+    rw [← hy i, ← hy j]
+    by_cases hij : i = j
+    · subst j
+      ring_nf
+      exact le_rfl
+    · have hcoef : 0 ≤ -A i j * z i * z j :=
+        mul_nonneg (mul_nonneg (neg_nonneg.mpr (hoff i j hij)) (hz i).le) (hz j).le
+      nlinarith only [mul_nonneg hcoef (sq_nonneg (y i - y j))]
+  have hleft : (∑ i, ∑ j, A i j * z i * z j * y i ^ 2) = eigenvalue * (∑ i, x i ^ 2) := by
+    simp only [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    calc
+      _ = z i * y i ^ 2 * (∑ j, A i j * z j) := by
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro j _
+        ring
+      _ = eigenvalue * x i ^ 2 := by rw [hvec i, ← hy i]; ring
+  have hright : (∑ i, ∑ j, A i j * z i * z j * y j ^ 2) = eigenvalue * (∑ i, x i ^ 2) := by
+    rw [Finset.sum_comm]
+    refine Eq.trans ?_ hleft
+    apply Finset.sum_congr rfl
+    intro i _
+    apply Finset.sum_congr rfl
+    intro j _
+    rw [hA j i]
+    ring
+  have htotal := Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) =>
+    Finset.sum_le_sum fun j (_ : j ∈ Finset.univ) => hpair i j
+  simp only [mul_add, Finset.sum_add_distrib, ← Finset.mul_sum, hleft, hright] at htotal
+  linarith
+
 /-- The sum of the ordinary imbalance squares of the two rows of a collinear pair. -/
 theorem collinear_pair_imbalance_le {t : ℝ} (ht : 0 ≤ t) :
     2 * t / (1 + t) ^ 2 ≤ 1 / 2 := by
