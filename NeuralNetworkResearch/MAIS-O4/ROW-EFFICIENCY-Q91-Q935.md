@@ -1,6 +1,6 @@
-# Geometric donor replay through activation 0.965
+# Geometric donor replay through activation 0.966
 
-The exact three-feature plateau extends from the earlier cutoff at \(q=0.91\) through \(q=0.965\), using 172 additional accepted slabs with no gaps. In this interval the common-length all-negative equilateral model is globally optimal once the cap reaches \(1/2\). The page also records narrower production replays on \([0.93999,0.94]\) and \([0.94999,0.95]\). [Earlier replay](ROW-EFFICIENCY-Q90-Q91.md) · [Row-efficiency comparison](ROW-EFFICIENCY-FRONTIER.md)
+The exact three-feature plateau extends from the earlier cutoff at \(q=0.91\) through \(q=0.966\), using 184 additional accepted slabs with no gaps. In this interval the common-length all-negative equilateral model is globally optimal once the cap reaches \(1/2\). The page also records narrower production replays on \([0.93999,0.94]\) and \([0.94999,0.95]\). [Earlier replay](ROW-EFFICIENCY-Q90-Q91.md) · [Row-efficiency comparison](ROW-EFFICIENCY-FRONTIER.md)
 
 ## Projected donor geometry
 
@@ -326,6 +326,36 @@ Use `--piece` to replay one of the following parts.
 | `join` | \([0.9649375,0.965]\) | 1 |
 
 The first part uses the affine endpoint comparison. The production verifier uses that same calculation when the original affine bound does not certify a geometric donor region. The last two parts use the updated weak-row budgets and a narrower bias box. Their accepted subintervals meet exactly at \(15439/16000\).
+
+## [0.965,0.966]
+
+The last four configurations of the same replay entry extend the activation interval. The initial two preserve their reference intervals and accepted subdivisions. The rotation bound is enabled for the two final parts. [Replay configurations](verify_high_activation_geometric_bridges.py)
+
+| Part | Verified interval | Accepted slabs |
+| --- | --- | ---: |
+| `first-tail` | \([0.965,0.965125]\) | 1 |
+| `tail-prefix` | \([0.965125,0.965828125]\) | 7 |
+| `rotation-head` | \([0.965828125,0.9659140625]\) | 1 |
+| `rotation-tail` | \([0.9659140625,0.966]\) | 3 |
+
+### Projected row rotation
+
+Let a donor have efficiency \(p\), projector diagonal \(s\), and sorted normalized off magnitudes \(u\le v\). Put \(r=(s-p)/(1-p)\). The signed normalized Gram row and its ideal projector row have own coordinate one. Their off pairs \(x,y\) satisfy \(\|x\|^2=(1-p)/p\), \(\|y\|^2=(1-s)/s\), and \(x\cdot y=\|y\|^2\). Thus \(y=kx\pm\sqrt{k(1-k)}Jx\) with \(k=p(1-s)/(s(1-p))\) and \(J\) a right-angle rotation. Since \(|y_j|=\sqrt{(1-s)w_j}/s\), if \(r\le p/(1+p)\) both partner null squares satisfy
+
+\[
+\sqrt{w_j}\le A\sqrt{1-r}+B\sqrt r,\qquad
+A=\frac{pv}{\sqrt{1-p}},\quad B=u\sqrt{\frac{p}{1-p}}.
+\]
+
+Under an upper bound \(D\le d\), the weak partner's efficiency deficit is at most \(d-(s-p)\). Consequently
+
+\[
+1-p_b\le d+A^2+[B^2-A^2-(1-p)]r+2AB\sqrt{r(1-r)},\qquad 0\le r\le d/(1-p).
+\]
+
+The right side increases with \(p,u,v\) at fixed \(r\) by its equivalent squared form. Using their upper endpoints gives a concave enclosure in \(r\). If its derivative is nonnegative at the upper endpoint, its value there bounds the full interval. Otherwise \(d+(A+B\sqrt{r_{\max}})^2\) is an upper bound. A strict bound below \(1-m\) excludes a partner with efficiency at most \(m\). The verifier uses this test on narrow boxes in the tilted donor regions.
+
+In deficit bin \(j\), starting at zero, the earlier comparison multiplies the donor share by \(\epsilon(N-j)/N\). If the rotation test excludes a weak partner at the midpoint deficit, the attained deficit has already paid another \(\epsilon/(2N)\). Multiplying that row's demand by \(1-1/[2(N-j)]\) is valid. The remaining budget used for each donor still bounds the actual unpaid allowance, and the sum of the two certified shares pays that allowance. A row paying the full allowance retains the original bound.
 
 ## Production anchors
 

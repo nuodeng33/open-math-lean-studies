@@ -430,7 +430,7 @@ def four_line_efficiency_limits(tiers,tangent_floor):
     return limits
 
 
-def asymmetric_donor_domains(tiers,spreads,tangent_floor,bins,adaptive=False):
+def asymmetric_donor_domains(tiers,spreads,tangent_floor,bins,adaptive=False,projected_rotation=False):
     denominator=2**22
 
     def root(value,upper=False):
@@ -466,8 +466,12 @@ def asymmetric_donor_domains(tiers,spreads,tangent_floor,bins,adaptive=False):
             if adaptive:
                 slope=remaining/(2*width) if tilted else None
                 intercept=float(slope*floor) if tilted else None
-                half.append([float(lower_end),float(upper_end),float(remaining/2),0,
-                             float(slope) if tilted else None,intercept,float(cutoff),float(deficit)])
+                domain=[float(lower_end),float(upper_end),float(remaining/2),0,
+                        float(slope) if tilted else None,intercept,float(cutoff),float(deficit)]
+                if projected_rotation:
+                    assert tilted
+                    domain.extend([float(slack/(bins*tangent_floor)),bins-index])
+                half.append(domain)
                 continue
             pieces=max(1,ceil((upper_end-lower_end)*resolution))
             for part in range(pieces):
@@ -493,7 +497,7 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
                 weighted_anisotropy=False,split_donor_spreads=None,four_line_efficiency_donors=False,
                 integrated_local=None,merge_efficiency_donors=False,weighted_bridge=None,
                 asymmetric_donor_bins=0,reference_subdivisions=1,adaptive_donor_contrast=False,
-                weighted_deficit_multiplier=None):
+                weighted_deficit_multiplier=None,projected_donor_rotation=False):
     qc=(qlo+qhi)/2
     qi=Interval(qlo,qhi)
     bi,Ac,Kc,A_der,K_der=moving_reference(qi,stationary,models,limits,reference_subdivisions)
@@ -623,7 +627,8 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
         "rankDeficitDonorDisks":rank_deficit_donor_disks,
         "activationPolynomial":activation_polynomial,
         "asymmetricDonors":asymmetric_donor_domains(efficiency_deficit_tiers,split_donor_spreads,
-                                                     tangent.lo,asymmetric_donor_bins,adaptive_donor_contrast)
+                                                     tangent.lo,asymmetric_donor_bins,adaptive_donor_contrast,
+                                                     projected_donor_rotation)
             if asymmetric_donor_bins else None,
         "mergeEfficiencyDonors":merge_efficiency_donors,
         "efficiencySplitDonors":None if asymmetric_donor_bins else [
@@ -718,6 +723,8 @@ def main():
                         help="subdivide the stationary activation-derivative enclosure")
     parser.add_argument("--adaptive-donor-contrast",action="store_true",
                         help="bound the donor contrast on each adaptive row box")
+    parser.add_argument("--projected-donor-rotation",action="store_true",
+                        help="use the exact near-projector row rotation to tighten tilted donor credits")
     parser.add_argument("--asymmetric-donor-widths",type=Q,nargs="+",action="append",default=[],
                         help="one positive tilted donor width per deficit bin, repeated per tier")
     parser.add_argument("--asymmetric-donor-bins",type=int,default=0,
@@ -791,6 +798,8 @@ def main():
         parser.error("the reference subdivision count must be positive")
     if args.adaptive_donor_contrast and not args.asymmetric_donor_bins:
         parser.error("adaptive donor contrast requires asymmetric donor bins")
+    if args.projected_donor_rotation and (not args.adaptive_donor_contrast or not args.asymmetric_donor_widths):
+        parser.error("projected donor rotation requires adaptive donor contrast and tilted donor widths")
     if args.asymmetric_donor_bins and (args.asymmetric_donor_bins<0 or not args.merge_efficiency_donors
                                        or not (args.asymmetric_donor_widths or args.efficiency_split_donor)):
         parser.error("asymmetric donor bins require merged donors and donor widths")
@@ -911,7 +920,8 @@ def main():
                             integrated_local=integrated_local,merge_efficiency_donors=args.merge_efficiency_donors,
                             weighted_bridge=weighted_bridge,asymmetric_donor_bins=args.asymmetric_donor_bins,
                             reference_subdivisions=args.reference_subdivisions,
-                            adaptive_donor_contrast=args.adaptive_donor_contrast)
+                            adaptive_donor_contrast=args.adaptive_donor_contrast,
+                            projected_donor_rotation=args.projected_donor_rotation)
             except Uncertified as error:
                 if hi-lo<=Q(1,2**20):raise
                 midpoint=(lo+hi)/2

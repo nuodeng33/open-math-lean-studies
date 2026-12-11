@@ -1,4 +1,4 @@
-"""Exact replays for the three geometric donor pieces from activation .96 to .965."""
+"""Exact geometric donor replays from activation .96 to .966."""
 
 import argparse
 from pathlib import Path
@@ -87,6 +87,21 @@ REPLAYS = {
         """,
     ),
 }
+
+TAIL_TILT = "--local-bias-slope 981/500 --tilted-local-box .0044 .0010 --tied-ratio-cap 28"
+TAIL_REPLAYS = {
+    "first-tail": ".965 .966 --width 1/8000 --prefix-end .965125",
+    "tail-prefix": (
+        ".965125 .966 --width 1/8000 --slab-break .9658125 --slab-break .965828125 --prefix-end .965828125"
+    ),
+    "rotation-head": ".965828125 .966 --width 1/8192 --prefix-end .9659140625 --projected-donor-rotation",
+    "rotation-tail": (
+        ".9659140625 .966 --width 1/8192 --slab-break .965935546875 --slab-break .96595703125 "
+        "--projected-donor-rotation"
+    ),
+}
+REPLAYS.update({piece: ((flags + " " + TAIL_TILT).split(), REPLAYS["join"][1])
+               for piece, flags in TAIL_REPLAYS.items()})
 
 
 def main():

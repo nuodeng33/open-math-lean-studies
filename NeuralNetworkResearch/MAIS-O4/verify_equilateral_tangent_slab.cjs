@@ -731,7 +731,7 @@ function mergedEfficiencyDeficitComparisons(){
    for(const [floor,slack] of fixture.efficiencyPairDonors??[])reserve(floor,around(slack,slack));
    if(fixture.asymmetricDonors){
       for(const [floor,slack] of fixture.asymmetricDonors.full)reserve(floor,around(slack,slack));
-      for(const [lower,upper,slack,difference,slope,intercept,m,d] of fixture.asymmetricDonors.half){
+      for(const [lower,upper,slack,difference,slope,intercept,m,d,step,remaining] of fixture.asymmetricDonors.half){
          const tilted=slope!=null;
          const shift=tilted?around(intercept,intercept):scale(around(slack,slack),-1);
          let shapeGeometry;
@@ -739,6 +739,13 @@ function mergedEfficiencyDeficitComparisons(){
             const cutoff=around(m,m), deficit=around(d,d);
             shapeGeometry={cutoff,deficit,badRoot:nonnegativeRoot(sub(sub(one,cutoff),deficit)),
                 errorRoot:nonnegativeRoot(scale(deficit,2))};
+            if(step!==undefined){
+               assert(tilted&&step>0&&Number.isSafeInteger(remaining)&&remaining>=1);
+               shapeGeometry.rotation={
+                  midDeficit:sub(deficit,scale(around(step,step),.5)),
+                  midScale:sub(one,div(one,point(2*remaining))),
+               };
+            }
          }
          comparisons.push({...domain(around(lower,upper),shift),shapeGeometry,
              minimumDifference:around(difference,difference)[0],
@@ -813,6 +820,31 @@ function fourLineDeficitCredit(u,v){
    return point(mul(K,deficit)[0]);
 }
 
+function excludesWeakProjectedPartner(U,V,p,cutoff,deficit){
+   // Apply the more expensive geometric bound only on narrow relevant boxes.
+   if(cutoff[1]<.15||cutoff[0]>.58||p[0]<.69||p[1]>.94||
+      Math.max(U[1]-U[0],V[1]-V[0])>1/512)return false;
+   const d=point(deficit[1]);
+   const pp=point(p[1]), complement=sub(one,pp);
+   const r=point(div(d,complement)[1]);
+   const angularCutoff=div(point(p[0]),add(one,point(p[0])));
+   if(r[0]<=0||r[1]>=Math.min(.5,angularCutoff[0]))return false;
+   const small=point(Math.min(U[1],V[1])), large=point(Math.max(U[1],V[1]));
+   const root=nonnegativeRoot(complement);
+   const A=div(mul(pp,large),root);
+   const B=mul(small,nonnegativeRoot(div(pp,complement)));
+   const c=sub(sub(square(B),square(A)),complement);
+   const ab=mul(A,B), angle=nonnegativeRoot(mul(r,sub(one,r)));
+   if(angle[0]<=0)return false;
+   const derivative=add(c,div(mul(ab,sub(one,scale(r,2))),angle));
+   // The concave upper envelope reaches its maximum at r if its derivative
+   // there is nonnegative. Otherwise discard the negative residual charge.
+   const bound=derivative[0]>=0 ?
+      add(d,add(add(square(A),mul(c,r)),scale(mul(ab,angle),2))) :
+      add(d,square(add(A,mul(B,nonnegativeRoot(r)))));
+   return bound[1]<sub(one,cutoff)[0];
+}
+
 const allComparisons=exteriorComparisons();
 const geometricDonors=fixture.asymmetricDonors?allComparisons.filter(region=>region.geometryDonor):[];
 const plainComparisons=fixture.asymmetricDonors?allComparisons.filter(region=>!region.geometryDonor):allComparisons;
@@ -849,9 +881,16 @@ function checkGeometryDonors(regions){
             const candidate=[Math.max(boxEfficiency[0],efficiencyRange[0]),Math.min(boxEfficiency[1],efficiencyRange[1])];
             if(candidate[0]>candidate[1])continue;
             if(shapeGeometry&&donorContrast(candidate,shapeGeometry)>difference)continue;
+            let rowShift=donorSlope?sub(shift,mul(donorSlope,candidate))[0]:shift[0];
+            if(shapeGeometry?.rotation){
+               const {cutoff,deficit,rotation}=shapeGeometry;
+               if(excludesWeakProjectedPartner(U,V,candidate,cutoff,deficit))continue;
+               if(excludesWeakProjectedPartner(U,V,candidate,cutoff,rotation.midDeficit))
+                  rowShift=mul(point(rowShift),rotation.midScale)[0];
+            }
             pmin=Math.min(pmin,candidate[0]);
             pmax=Math.max(pmax,candidate[1]);
-            targetShift=Math.min(targetShift,donorSlope?sub(shift,mul(donorSlope,candidate))[0]:shift[0]);
+            targetShift=Math.min(targetShift,rowShift);
             relevant.push(donor);
          }
          if(!relevant.length||reject(box,pA,pB,point(targetShift),[pmin,pmax]))continue;
