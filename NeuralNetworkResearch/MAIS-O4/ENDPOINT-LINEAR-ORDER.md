@@ -36,3 +36,17 @@ $$
 \sqrt{G_{ii}G_{jj}}+G_{ij}\ \ge\ (1-c)\sqrt{G_{ii}G_{jj}}
 $$
 for each of the $d\ge1$ pairs. Hence the interblock sum is bounded below by a positive multiple of $1-c$. The competitor's loss is at least $P(1)$, proving the lower bound.
+
+## Linear endpoint bound at arbitrary sparsity
+
+For every \(n\ge2\), finite \(m\), and fixed \(0\le S<1\), there is a finite constant \(C\) such that
+\[
+0\le P_{m,n,S}(c)-P_{m,n,S}(1)\le C(1-c)
+\]
+for \(c\) sufficiently close to one. In particular the frontier has a finite left derivative at one. At \(S=1\) it is identically zero.
+
+Take an unrestricted minimizer and group its nonzero columns by coincident projective lines. For each group choose a unit representative \(u\) and a unit perpendicular \(v\). Give its columns distinct integer offsets \(j=0,\dots,r-1\), with \(r\) the group size. Replace their unit representatives by \(\cos(jt)u+\sin(jt)v\), retaining their norms and orientation signs. Keep the zero columns and all biases fixed. Within the group every pair has coherence at most \(\cos t\) for positive \(t\) sufficiently small. Between groups the limiting pairwise coherence is strictly below one, so those pairs also satisfy the cap \(\cos t\) for small enough \(t\). This is a smooth unconstrained path through the original optimum, including for negative \(t\).
+
+For a nonzero row with squared length \(a\), its conditional risk as a function of the intercept \(z\) is \(S(z_+)^2+q\phi_a(z)\), with \(\phi_a\) the uniform own-input risk from the [orthogonal-block calculation](EXPLICIT-THREE-FEATURE-CRITICAL-CAP.md#2-strict-improvement-to-orthogonal-blocks). The derivative is Lipschitz because the piecewise second derivatives are bounded and the first derivatives match at both clipping boundaries. The deformation preserves \(a\). Its intercept change is \(t\sum_{j\ne i}\dot G_{ij}(0)X_j+O(t^2)\) uniformly on the input cube. The conditional Taylor bound therefore gives a linear term plus an \(O(t^2)\) remainder after summing rows and integrating. Zero rows are unchanged. The sum of the linear terms is the derivative of the total loss along the unconstrained path at the optimum, so it vanishes. The resulting feasible loss is at most \(P_{m,n,S}(1)+O(t^2)\); setting \(c=\cos t\) proves the bound.
+
+By [semialgebraicity](PROOF.md#1-general-semialgebraicity), the bounded difference quotient \([P_{m,n,S}(c)-P_{m,n,S}(1)]/(1-c)\) has a finite limit as \(c\uparrow1\). Its negative is the left derivative. The high-sparsity lower bound above shows that this derivative is strictly negative in the stated orthogonal-block regime.

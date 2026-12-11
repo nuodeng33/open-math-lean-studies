@@ -14,9 +14,10 @@ The [finite stationary-value selector](PLANAR-STATIONARY-FRONTIER.md) gives an e
 | \(0.72\le q\le0.785\) at the four-line cap | [Exact five-feature plateau](SECOND-CAP-ROW-REDUCTION.md) across \(1/\sqrt2\). |
 | \(0\le S\le10^{-8}\) at the five-line cap | [Left continuity and four-feature reduction](DENSE-PENTAGON-FOURIER-LOCALIZATION.md), with \(P_5=P_4+v\) for \(\cos(\pi/5)\le c\le\cos(\pi/5)+10^{-11}\). |
 | \(0\le S\le10^{-25}\), \(m\ge5\) | [Explicit critical-cap lower bound](DENSE-FIVE-CRITICAL-CAP.md), giving \(c^*>\cos(\pi/5)+10^{-11}\). |
+| Dense five-feature support onset | [All five features are necessary at the unrestricted optimum](DENSE-FIVE-SUPPORT-ONSET.md). The first onset of a strict five-column advantage is an interior algebraic cap. |
 | Dense four-line cap | [Exact dense optimizer](DENSE-FOUR-LINE-CAP.md) and [analytic right-hand switches](DENSE-FOUR-LINE-RIGHT.md). |
 
-The [planar jump classification](PLANAR-CONTINUITY-AND-SWITCH.md) restricts jumps to packing caps and proves coexistence of two distinct optimizers at the end of every strict equilateral plateau. The [balanced-pair crossing](THREE-FEATURE-SPARSE-FIRST-CAP-SEPARATION.md) verifies that a strict plateau end occurs whenever \(q<q_{\rm pair}\), with \(q_{\rm pair}\in(.5218,.5219)\). The [fixed-sparsity endpoint expansion](FIXED-SPARSITY-NONANALYTIC-ENDPOINT.md) disproves part (2) via a nonzero \((1-c)^{3/2}\) term as \(c\) tends to one.
+The [planar jump classification](PLANAR-CONTINUITY-AND-SWITCH.md) restricts jumps to packing caps and proves coexistence of two distinct optimizers at the end of every strict equilateral plateau. The [balanced-pair crossing](THREE-FEATURE-SPARSE-FIRST-CAP-SEPARATION.md) verifies that a strict plateau end occurs whenever \(q<q_{\rm pair}\), with \(q_{\rm pair}\in(.5218,.5219)\). The [fixed-sparsity endpoint expansion](FIXED-SPARSITY-NONANALYTIC-ENDPOINT.md) disproves part (2) via a nonzero \((1-c)^{3/2}\) term as \(c\) tends to one. The [general endpoint estimate](ENDPOINT-LINEAR-ORDER.md#linear-endpoint-bound-at-arbitrary-sparsity) gives a finite left derivative at one for every sparsity and width at least two.
 
 ## Critical coherence
 
@@ -44,6 +45,8 @@ node NeuralNetworkResearch/MAIS-O4/verify_dense_pentagon_fourier.cjs
 python -B NeuralNetworkResearch/MAIS-O4/verify_dense_five_critical_cap_ratios.py
 node NeuralNetworkResearch/MAIS-O4/verify_dense_five_critical_cap.cjs
 node NeuralNetworkResearch/MAIS-O4/verify_dense_five_critical_cap.cjs --quantitative
+node NeuralNetworkResearch/MAIS-O4/verify_dense_five_support_onset.cjs
+node NeuralNetworkResearch/MAIS-O4/verify_dense_acute_pair_obstruction.cjs
 ~~~
 
 The theorem pages give the full replay for each activation cover, including the higher-activation tier tables for [0.88 to 0.90](ROW-EFFICIENCY-Q88-Q90.md), [0.90 to 0.91](ROW-EFFICIENCY-Q90-Q91.md), and [0.91 to 0.96](ROW-EFFICIENCY-Q91-Q935.md). The [Lean index](../Formal/README.md#o4-packing-and-row-efficiency) identifies the verified rank, stress, sparse-input transfer, and row-deficit lemmas.
