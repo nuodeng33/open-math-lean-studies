@@ -825,4 +825,7 @@ if (require.main === module) {
         console.log(JSON.stringify({gain: verifyUniversalRowEnvelope(), bias: verifyBiasEnvelope()}));
     }
 }
-module.exports = {verifyUniversalRowEnvelope, boundGain, checkPentagonCell, relaxedShapeCell};
+module.exports = {
+    verifyUniversalRowEnvelope, boundGain, checkPentagonCell, relaxedShapeCell,
+    paddedEqualization, centeredMoment, centeredExcessBound, nominalProfile, safeSqrt,
+};
