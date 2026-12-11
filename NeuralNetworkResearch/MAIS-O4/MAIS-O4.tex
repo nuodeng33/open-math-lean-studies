@@ -63,9 +63,10 @@ reconstruct \(n\) features exactly, and a mean prediction attains
 rank-\(n\) simplex projector \(I-\mathbf1\mathbf1^\top/(n+1)\) on
 \(n+1\) coordinates and center its affine residual with the bias.
 It has coherence \(1/n\) and affine loss \(v\) on the block.
-Clipping strictly improves this loss because there is positive
-probability that one input is zero and the others have sum above their
-mean. Fill the remaining rows with mean predictions.
+Clipping strictly improves this loss. On the event that one input is
+zero, its preactivation is negative whenever the other inputs have
+sum greater than \((n+1)q/2\). This event has positive probability
+because \((n+1)q/2<n\). Fill the remaining rows with mean predictions.
 \end{proof}
 
 For three planar columns the first packing cap is \(1/2\). The proof
