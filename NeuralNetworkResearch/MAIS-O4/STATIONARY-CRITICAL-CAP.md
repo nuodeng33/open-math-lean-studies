@@ -81,6 +81,26 @@ F_3(S)-L_4(S) >= 227/1620000 - (4+3*(311/3750)) S
 >=137309/4050000000 >0
 through S=1/40000. Pad the four-column trial with n-3 exact orthogonal singletons. If an unrestricted one-excess optimizer had circuit size k<=3, its block loss would be at least F_3(S) by padding smaller blocks, contradiction. This proves the stated uniform claim, which does not identify the full tetrahedral optimum or claim c*=1/3.
 
+### Five- and six-feature circuit lower bounds
+
+For \(0\le S\le1/80000\), every unrestricted optimizer with \(m=n+1\), \(n\ge4\), has circuit size at least five. For \(n\ge5\) the size is at least six. In particular the circuit has full support at \((m,n)=(5,4)\) and \((6,5)\).
+
+For \(k=5,6\), compare the optimal \((k-1,k-2)\) block with a regular \(k\)-column trial. Every dense row of the smaller block has at most four nuisance variables. Its gain is at most \(1/4+(1/12+23/100000)p_i\); a zero row has \(p_i=0\) and gain at most \(1/4\). The sum of efficiencies is at most \(k-2\) by the rank inequality. Thus \(F_{k-1}(0)\ge B_k:=1/12-(23/100000)(k-2)\). [Dense row envelope](DENSE-PENTAGON-CAP.md#1-four-nuisance-row-envelopes) · [Lean rank inequality](../Formal/MAISO4RowEfficiency.lean#L272)
+
+Take \(G=\tau(I_k-\mathbf 1\mathbf 1^\top/k)\), \(\tau=127/125\), with raw bias \(1/2+e\) on each row and \(e=-1/500\). Write \(a=\tau(k-1)/k\), \(g=\tau/k\) and \(d=a-1/2-e\). The negative partner offset is distributed as \(d-g\sum_{j=1}^{k-1}U_j\) for independent unit uniforms. Its maximum \(d\) is below \(a\), so the own-coordinate clipping formula applies on the whole cube. With \(J_3\) the cubic moment of its positive part,
+\[
+L_k(0)=\frac1{12}+\frac{k-1}{12}(\tau-1)^2+ke^2-\frac{k(a+1)}{3a^2}J_3,\qquad
+J_3=\frac{6}{(k+2)!\,g^{k-1}}\sum_{j=0}^{k-1}(-1)^j\binom{k-1}{j}(d-jg)_+^{k+2}.
+\]
+The sum comes from successive uniform integrations. Exact rational evaluation gives \(B_5-L_5(0)>0.0001802\) and \(B_6-L_6(0)>0.0001226\).
+
+The pre-clipping residual in each trial row decreases in each input because \(a<1\) and the off coefficients are negative. Since \(G\mathbf1=0\), its endpoint values are \(1/2+e\) and \(-1/2+e\). Clipping reduces squared error for nonnegative targets, so the trial loss is bounded pointwise by \(M_k=k(1/2-e)^2\). Applying the all-active component and its complement gives
+\[
+F_{k-1}(S)\ge[1-(k-1)S]B_k,\qquad
+L_k(S)\le L_k(0)+kSM_k .
+\]
+At \(S=1/80000\) the separation margins exceed \(0.0000973\) and \(0.00000413\), respectively. Padding the trial with exact orthogonal singletons beats all circuits with fewer than \(k\) columns. [Exact circuit replay](verify_dense_circuit.py) · [Lean all-active bounds](../Formal/MAISSparseUniform.lean)
+
 ## 5. Explicit finite stationary-root method for the general critical cap
 
 This section gives a root-defined answer for arbitrary fixed integers m>n>=2 and algebraic 0<S<1. It is more constructive than simply stating semialgebraicity, although it still uses exact real-algebraic feasibility for the secondary comparison. No arbitrary-dimensional CAD or Gröbner run is claimed.
