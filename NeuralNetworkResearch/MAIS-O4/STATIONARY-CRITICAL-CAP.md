@@ -71,7 +71,7 @@ For the dense symmetric triangle the earlier theorem reduces the unrestricted lo
 H=-beta^5/15+beta^3/3+beta^2/2+7beta/24+1/16,
 C=beta^5/30-beta^3/6+beta^2/4+17beta/48+11/96;
 H=beta^5/15-beta^4/3+2beta^3/3+beta^2/3+beta/3+7/120,
-C=-beta^5/30+beta^4/6-beta^3/3+2beta^2/3+beta/3+7/60.
+C=-beta^5/30+beta^4/6-beta^3/3+beta^2/3+beta/3+7/60.
 The [exact verifier](verify_dense_circuit.py) obtains these from cube truncated powers and verifies strict positivity of B H-C^2, with B=(1-311/3750)/3, on three rational Bernstein intervals covering [0,1].
 
 For completeness the outside offsets cannot increase the maximum beyond that interval. For beta<=-1 the score is dead. For -1<beta<=0 the active score d=X-(Y+Z)/2 is positive. Its conditional target mean m(d)=d+E[V|V<=1-d], V=(Y+Z)/2, has m(d)/(d+beta) strictly decreasing in d because the conditional mean term is nonincreasing and positive. With probability proportional to (d+beta) times the active score measure, its covariance with d+beta is strictly negative. Expanding the covariance gives H C'-C H'/2>0, hence the gain increases up to beta=0. For beta>=1 the score is affine throughout the cube, H=(3/2)v+beta^2 and C=v+u beta at S=0. The derivative of C^2/H has the sign of (3/2)u-beta<0. This proves F_3(0)>=311/3750. Sign-equivalent dense triangle orientations have the same value as established in the earlier theorem.
