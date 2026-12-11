@@ -1,12 +1,12 @@
 # Continuity at the second planar packing cap at intermediate sparsity
 
-Write $q=1-S$ and $v_0=q/3-q^2/4$. There is a common open interval of caps containing $1/\sqrt2$ on which, for every $q\in[0.72,0.77]$, the exact five-feature frontier is $q-3A(q)+2v_0$, the loss of the optimized equilateral model plus two dropped features. In particular there is no downward jump at the second packing cap throughout this activation interval.
+Write $q=1-S$ and $v_0=q/3-q^2/4$. There is a common open interval of caps containing $1/\sqrt2$ on which, for every $q\in[0.72,0.78]$, the exact five-feature frontier is $q-3A(q)+2v_0$, the loss of the optimized equilateral model plus two dropped features. In particular there is no downward jump at the second packing cap throughout this activation interval.
 
 At $c_4=1/\sqrt2$, a model with four nonzero planar columns has equally spaced projective lines. Each row sees two adjacent columns and is orthogonal to the opposite column. The [three-feature all-cap theorem](ROW-EFFICIENCY-FRONTIER.md) and the row comparisons cover the same closed activation interval. Compactness extends the four-column exclusion to a common interval of caps around $c_4$.
 
 Use the notation of that theorem and write $T(u,v)=A+K(p-2/3)$, where $p=(1+u^2+v^2)^{-1}$ is the row efficiency, and $K>v_0=q/3-q^2/4$. Here $u,v$ are normalized ratios and $v_0$ is the input variance. On $[0.72999,0.754]$ the certificate also gives $A-2K/3>\mu^2$, where $\mu=q/2$.
 
-On $[0.72999,0.754]$ the certificate establishes $F\le T$ on every four-feature row. For $q\ge0.73499$, it also gives $F<\mu^2+Kp$ on a row of minimum squared length. On the lower activation interval, it gives $F<\mu^2+Kp+\epsilon$ on that row, with $\epsilon=1/10000$, and $F\le T-\epsilon$ on any row with at least one normalized off magnitude at least $1/\sqrt2$. Remove the minimum-length vertex from the four-line cycle and choose an edge of the remaining path. Its shorter column sees a ratio of at least $1/\sqrt2$ toward its longer neighbor. That row is distinct from the minimum-length vertex and supplies the slack. Either way, summing gives
+On $[0.72999,0.754]$ the certificate establishes $F\le T$ on every four-feature row. For $q\in[0.73499,0.754]$, it also gives $F<\mu^2+Kp$ on a row of minimum squared length. On the lower activation interval, it gives $F<\mu^2+Kp+\epsilon$ on that row, with $\epsilon=1/10000$, and $F\le T-\epsilon$ on any row with at least one normalized off magnitude at least $1/\sqrt2$. Remove the minimum-length vertex from the four-line cycle and choose an edge of the remaining path. Its shorter column sees a ratio of at least $1/\sqrt2$ toward its longer neighbor. That row is distinct from the minimum-length vertex and supplies the slack. Either way, summing gives
 $$
 \sum_{i=1}^4 F_i<3A+\mu^2+K\left(\sum_i p_i-2\right)\le3A+\mu^2 .
 $$
@@ -55,8 +55,8 @@ The first two accept 140 and two slabs, and the last accepts twenty.
 
 ## Deficit-adjusted donor at activation 0.78
 
-The two replays below give the same strict four-column exclusion for
-\(q\in[0.77999,0.78]\). Use the strict shortest-row comparison
+The replays below give the same strict four-column exclusion for
+\(q\in[0.77,0.78]\). Use the strict shortest-row comparison
 \(F<\mu^2+Kp\). On the other three rows use the ordinary tangent when
 \(p\ge E=3/20\), with allowance \(\epsilon=9/20000\) below that cutoff.
 If two or three rows draw slack, the shortest efficiency is at most
@@ -90,13 +90,22 @@ patterns are checked. Adding the four row comparisons proves the strict
 gain bound because \(D_1\le D\).
 
 ```text
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.77 0.77999 --cross-hinge --row-efficiency --nonnegative-offset --tied-ratio-cap 8 --efficiency-deficit-tier 3/20 9/20000 --four-line-efficiency-donors --width 1/12000 --jobs 2
+python -B NeuralNetworkResearch/MAIS-O4/verify_second_cap_row_reduction.py --interval 0.77 0.77999 --covered-ratio 8 --balance-slack 9/20000 --slabs 40 --jobs 2
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.77999 0.78 --cross-hinge --row-efficiency --nonnegative-offset --tied-ratio-cap 8 --efficiency-deficit-tier 3/20 9/20000 --four-line-efficiency-donors
 python -B NeuralNetworkResearch/MAIS-O4/verify_second_cap_row_reduction.py --interval 0.77999 0.78 --covered-ratio 8 --balance-slack 9/20000
 ```
 
-Each replay accepts one exact activation slab. The same compact continuation
-below therefore gives an exact plateau in a common cap interval across
-\(1/\sqrt2\) on this slab.
+The four replays accept 120, 40, one, and one exact activation slabs, respectively. The compact continuation below gives an exact plateau in a common cap interval across \(1/\sqrt2\) for this whole activation range.
+
+The two-tier choice \((E,\epsilon)=(17/100,3/10000),(13/100,11/20000)\) also gives the plateau on \([0.78499,0.785]\). The multi-row deficit argument uses the largest cutoff and allowance. Each single-row comparison uses its own cutoff and allowance.
+
+~~~text
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.78499 0.785 --upper-hinge --row-efficiency --nonnegative-offset --tied-ratio-cap 8 --efficiency-deficit-tier 17/100 3/10000 --efficiency-deficit-tier 13/100 11/20000 --four-line-efficiency-donors
+python -B NeuralNetworkResearch/MAIS-O4/verify_second_cap_row_reduction.py --interval 0.78499 0.785 --covered-ratio 8 --balance-slack 11/20000
+~~~
+
+Both replays accept one exact slab.
 
 ## Analytic control for large ratios
 
