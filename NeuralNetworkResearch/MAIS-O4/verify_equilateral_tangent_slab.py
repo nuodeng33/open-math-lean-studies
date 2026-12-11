@@ -423,7 +423,7 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
                 rank_deficit_donor_disks=False,tilted_box=None,anisotropy=Q(0),anisotropy_penalty=Q(1),
                 activation_polynomial=False,anisotropy_slope=Q(0),anisotropy_origin=Q(0),
                 weighted_anisotropy=False,split_donor_spreads=None,four_line_efficiency_donors=False,
-                integrated_local=None,merge_efficiency_donors=False):
+                integrated_local=None,merge_efficiency_donors=False,weighted_bridge=None):
     qc=(qlo+qhi)/2
     qi=Interval(qlo,qhi)
     bi,Ac,Kc,A_der,K_der=moving_reference(qi,stationary,models,limits)
@@ -555,6 +555,7 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
             for (cutoff,slack),spread in zip(efficiency_deficit_tiers,split_donor_spreads)
         ] if split_donor_spreads else None,
         "nonnegativeOffset":nonnegative_offset,
+        "weightedBridge":weighted_bridge.fixture(qlo,qhi) if weighted_bridge else None,
         "integratedLocal":({"box":integrated_local,"betaBracket":nodeset(bi)}
                            if integrated_local is not None else None),
         "localBiasTilt":float(bias_tilt),
@@ -599,7 +600,7 @@ def main():
     parser.add_argument("--weighted-anisotropy",action="store_true",
                         help="weight the imbalance by the square of the relative efficiency")
     parser.add_argument("--integrated-weighted-local",action="store_true",
-                        help="certify the fixed weighted q=0.625 anchor with an integrated Hessian")
+                        help="certify the fixed weighted anchor or bridge with an integrated Hessian")
     parser.add_argument("--balance-efficiency",nargs=2,type=Q,metavar=("RATIO","SLACK"),
                         help="compensate the slack of large-ratio rows using a distinct small-ratio row")
     parser.add_argument("--efficiency-tier",action="append",nargs=2,type=Q,metavar=("RATIO","SLACK"),
@@ -704,19 +705,33 @@ def main():
         limits=(Q(0),Q(1))
     sides=(False,True) if cross else (upper,)
     symmetric_moments={side:row_moments(side,side) for side in sides}
-    integrated_local=None
+    integrated_local=weighted_bridge=None
     if args.integrated_weighted_local:
         from verify_weighted_integrated_local import (
-            ACTIVATION, COMPENSATION, MEAN_PENALTY, verify_weighted_integrated_local,
+            ACTIVATION, BRIDGE_ACTIVATION, BRIDGE_SLOPE, COMPENSATION, MEAN_PENALTY,
+            bridge_weight, verify_weighted_bridge, verify_weighted_integrated_local,
         )
 
-        if not (args.weighted_anisotropy and anisotropy==COMPENSATION
-                and anisotropy_penalty==MEAN_PENALTY and anisotropy_slope==0
-                and ACTIVATION[0]<=args.lo<args.hi<=ACTIVATION[1]
-                and not (upper or cross)):
-            parser.error("--integrated-weighted-local requires the fixed q=0.625 weighted anchor")
-        integrated_local=verify_weighted_integrated_local(*symmetric_moments[False],SHAPE)
-        print("weighted integrated Hessian certified",flush=True)
+        allowed=(args.weighted_anisotropy and anisotropy_penalty==MEAN_PENALTY
+                 and not (upper or cross or args.extend_own_hinge))
+        anchor=(allowed and anisotropy==COMPENSATION and anisotropy_slope==0
+                and ACTIVATION[0]<=args.lo<args.hi<=ACTIVATION[1])
+        bridge=(allowed and anisotropy==bridge_weight(args.lo)
+                and anisotropy_slope==BRIDGE_SLOPE
+                and BRIDGE_ACTIVATION[0]<=args.lo<args.hi<=BRIDGE_ACTIVATION[1]
+                and args.activation_polynomial
+                and not (args.balance_efficiency or args.efficiency_tier
+                         or args.efficiency_deficit_tier))
+        if anchor:
+            integrated_local=verify_weighted_integrated_local(*symmetric_moments[False],SHAPE)
+            print("weighted integrated Hessian certified",flush=True)
+        elif bridge:
+            weighted_bridge=verify_weighted_bridge(*symmetric_moments[False],SHAPE)
+            integrated_local=[[float(a),float(b)] for a,b in weighted_bridge.shape_box]
+            print("weighted bridge root, affine bound, local Hessian and bias clamp certified",flush=True)
+        else:
+            parser.error("--integrated-weighted-local requires the fixed weighted anchor or bridge schedule")
+
     stationary,models={},{}
     for side,(H,C) in symmetric_moments.items():
         stationary[side],models[side]=center_models(H,C,row_efficiency)
@@ -781,7 +796,8 @@ def main():
                             args.rank_deficit_donor_disks,args.tilted_local_box,anisotropy,anisotropy_penalty,
                             args.activation_polynomial,anisotropy_slope,args.lo,args.weighted_anisotropy,
                             args.efficiency_split_donor,args.four_line_efficiency_donors,
-                            integrated_local=integrated_local,merge_efficiency_donors=args.merge_efficiency_donors)
+                            integrated_local=integrated_local,merge_efficiency_donors=args.merge_efficiency_donors,
+                            weighted_bridge=weighted_bridge)
             except Uncertified as error:
                 if hi-lo<=Q(1,2**20):raise
                 midpoint=(lo+hi)/2

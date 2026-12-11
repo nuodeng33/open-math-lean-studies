@@ -66,11 +66,46 @@ function activationPolynomialLower(Tcenter,Tq,Hgroup,Cgroup){
    }
    return result;
 }
+const referenceCurve=fixture.weightedBridge?.coefficients.map(poly=>poly.map(c=>around(...c)));
+const referenceCurveRadius=referenceCurve&&around(fixture.weightedBridge.activationRadius,fixture.weightedBridge.activationRadius);
+const qRadiusPowers=referenceCurve&&Array.from({length:4},(_,i)=>pow(referenceCurveRadius,i));
+function convolution(a,b){
+   const prod=Array(a.length+b.length-1).fill(zero);
+   for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)
+      prod[i+j]=add(prod[i+j],mul(a[i],b[j]));
+   return prod;
+}
+const unitRange=poly=>poly.slice(1).reduce((range,c,i)=>add(range,
+   i%2 ? [Math.min(0,c[0]),Math.max(0,c[1])] : [-maxabs(c),maxabs(c)]),poly[0]);
+function correlatedActivationLower(P,shape,Hgroup,Cgroup){
+   const [den, anum, knum]=referenceCurve;
+   const coefficients=group=>weightCoefficient.map((row,i)=>mul(qRadiusPowers[i],
+      row.reduce((sum,c,j)=>add(sum,mul(c,group[j])),zero)));
+   const H=coefficients(Hgroup),C=coefficients(Cgroup);
+   const B0=mul(anisotropyCenter,shape), B1=mul(mul(anisotropySlope,referenceCurveRadius),shape);
+   const Kerror=mul(around(fixture.weightedBridge.biasError,fixture.weightedBridge.biasError),point(maxabs(P)));
+   const coeff=Array.from({length:Math.max(anum.length,knum.length,den.length+1)},(_,i)=>
+      add(add(anum[i]??zero,mul(P,knum[i]??zero)),
+         add(mul(sub(B0,Kerror),den[i]??zero),mul(B1,den[i-1]??zero))));
+   const lhs=convolution(coeff,H),rhs=convolution(den,convolution(C,C));
+   const numerator=Array.from({length:Math.max(lhs.length,rhs.length)},(_,i)=>
+      sub(lhs[i]??zero,rhs[i]??zero));
+   let enclosure=unitRange(numerator);
+   if(numerator[2][0]>0){
+      const quadraticLower=sub(numerator[0],div(square(numerator[1]),scale(numerator[2],4)));
+      const tail=unitRange([zero,zero,zero,...numerator.slice(3)]);
+      enclosure=[Math.max(enclosure[0],add(quadraticLower,tail)[0]),enclosure[1]];
+   }
+   return div(enclosure,unitRange(den));
+}
+
 // Each partner has its atom at zero (p=0) or one (p=1), with both
 // continuous components uniform. Return H,C and their midpoint derivatives.
-function moments(U,V,B,pA,pB) {
+function moments(U,V,B,pA,pB,centeredGradient=false) {
    let H=zero,C=zero,h=[zero,zero,zero],c=[zero,zero,zero],H0=zero,C0=zero,HQ=zero,CQ=zero;
    const Hgroup=[zero,zero,zero,zero],Cgroup=[zero,zero,zero,zero];
+   const hc=[zero,zero,zero], ccenter=[zero,zero,zero];
+   const hq=[zero,zero,zero], cq=[zero,zero,zero];
    for(let f=0;f<8;f++){
      const target=(f&4)!==0, hasU=(f&1)!==0,hasV=(f&2)!==0;
      const d=counts[f], n=d+2;
@@ -99,18 +134,32 @@ function moments(U,V,B,pA,pB) {
      H=add(H,mul(weights[d],Hs));
      H0=add(H0,mul(w0[d],Hs));
      HQ=add(HQ,mul(wd[d],Hs));
-     for(let j=0;j<3;j++)h[j]=add(h[j],mul(weights[d],div(sub(NG[j],mul(N,inv[j])),denominator)));
+     for(let j=0;j<3;j++){
+       const part=div(sub(NG[j],mul(N,inv[j])),denominator);
+       h[j]=add(h[j],mul(weights[d],part));
+       if(centeredGradient){
+          hc[j]=add(hc[j],mul(w0[d],part));
+          hq[j]=add(hq[j],mul(wd[d],part));
+       }
+     }
      if(target){
        const cc=sub(NX,N),Cs=div(cc,scale(denominator,2));
        if(activationPolynomial)Cgroup[d]=add(Cgroup[d],Cs);
        C=add(C,mul(weights[d],Cs));
        C0=add(C0,mul(w0[d],Cs));
        CQ=add(CQ,mul(wd[d],Cs));
-       for(let j=0;j<3;j++)c[j]=add(c[j],mul(weights[d],div(sub(sub(NXG[j],NG[j]),mul(cc,inv[j])),scale(denominator,2))));
+       for(let j=0;j<3;j++){
+         const part=div(sub(sub(NXG[j],NG[j]),mul(cc,inv[j])),scale(denominator,2));
+         c[j]=add(c[j],mul(weights[d],part));
+         if(centeredGradient){
+            ccenter[j]=add(ccenter[j],mul(w0[d],part));
+            cq[j]=add(cq[j],mul(wd[d],part));
+         }
+       }
      }
    }
    H[0]=Math.max(0,H[0]);C[0]=Math.max(0,C[0]);
-   return [H,C,h,c,H0,C0,HQ,CQ,Hgroup,Cgroup];
+   return [H,C,h,c,H0,C0,HQ,CQ,Hgroup,Cgroup,hc,ccenter,hq,cq];
 }
 const T0=rowEfficiency?sub(A,div(mul(two,K),point(3))):add(A,scale(K,2));
 const anisotropy=fixture.anisotropyRange?around(...fixture.anisotropyRange)
@@ -184,15 +233,17 @@ function reject(box,pA,pB,shift,efficiencyRange){
    const center=box.map(z=>point((z[0]+z[1])*.5));
    const radii=box.map((z,i)=>point(sub(z,center[i]).reduce((a,b)=>Math.max(a,Math.abs(b)),0)));
    const [U,V,B]=center;
-   const [H,C,h,c,H0,C0,HQ,CQ,Hgroup,Cgroup]=moments(U,V,B,pA,pB);
+   const centeredGradient=referenceCurve&&useAnisotropyTaylor&&radii.every(x=>x[1]<.012);
+   const [H,C,h,c,H0,C0,HQ,CQ,Hgroup,Cgroup,hc,cc,hq,cq]=moments(U,V,B,pA,pB,centeredGradient);
    const P=potential(U,V);
    let Tmid=add(add(A,mul(K,P)),shift);
    let Tcenter=add(add(Ac,mul(Kc,P)),shift), Tq=add(Ad,mul(Kd,P));
    // Preserve the cancellation at the center activation before bounding
    // the change in TH-C^2 using its activation derivative.
    const t=[mul(K,potentialDerivative(U,V)),mul(K,potentialDerivative(V,U)),zero];
-   if(useAnisotropyTaylor){
-      const shape=anisotropyTaylor(U,V);
+   const shapeCenter=useAnisotropyTaylor?anisotropyTaylor(U,V):null;
+   if(shapeCenter){
+      const shape=shapeCenter;
       Tmid=add(Tmid,mul(anisotropy,shape.value));
       Tcenter=add(Tcenter,mul(anisotropyCenter,shape.value));
       Tq=add(Tq,mul(anisotropySlope,shape.value));
@@ -202,15 +253,36 @@ function reject(box,pA,pB,shift,efficiencyRange){
    const mder=sub(add(mul(Tq,H),mul(Tmid,HQ)),scale(mul(C,CQ),2));
    const initial=sub(mid0,scale(qrad,maxabs(mder)));
    const grad=t.map((g,i)=>sub(add(mul(g,H),mul(Tmid,h[i])),scale(mul(C,c[i]),2)));
+   if(centeredGradient){
+      const derivatives=[potentialDerivative(U,V),potentialDerivative(V,U),zero];
+      const shapeGradient=shapeCenter.grad;
+      const dt0=derivatives.map((d,i)=>add(mul(Kc,d),mul(anisotropyCenter,shapeGradient[i])));
+      const dtq=derivatives.map((d,i)=>add(mul(Kd,d),mul(anisotropySlope,shapeGradient[i])));
+      for(let j=0;j<3;j++){
+         const g0=sub(add(mul(dt0[j],H0),mul(Tcenter,hc[j])),scale(mul(C0,cc[j]),2));
+         const gq=sub(add(add(mul(dtq[j],H),mul(t[j],HQ)),add(mul(Tq,h[j]),mul(Tmid,hq[j]))),
+            scale(add(mul(CQ,c[j]),mul(C,cq[j])),2));
+         const improved=add(g0,mul(gq,sub(q,qc)));
+         grad[j]=[Math.max(grad[j][0],improved[0]),Math.min(grad[j][1],improved[1])];
+         assert(grad[j][0]<=grad[j][1]);
+      }
+   }
    const D=vec=>vec.reduce((x,v,i)=>add(x,scale(radii[i],maxabs(v))),zero);
    const gradientCost=D(grad);
+   if(referenceCurve&&mid0[1]<=gradientCost[0])return false;
    let lower1=sub(initial,gradientCost), usedPolynomial=false;
    const smallBox=r=>activationPolynomial&&r.every(x=>x[1]<.012);
+   let usedCorrelated=false;
    if(lower1[0]<=0){
       if(!smallBox(radii))return false;
       lower1=sub(activationPolynomialLower(Tcenter,Tq,Hgroup,Cgroup),gradientCost);
       usedPolynomial=true;
-      if(lower1[0]<=0)return false;
+      if(lower1[0]<=0){
+         if(!referenceCurve||!useAnisotropyTaylor)return false;
+         lower1=sub(correlatedActivationLower(P,shapeCenter.value,Hgroup,Cgroup),gradientCost);
+         usedCorrelated=true;
+         if(lower1[0]<=0)return false;
+      }
    }
    const dr=add(add(radii[2],mul(radii[0],means[pA])),mul(radii[1],means[pB]));
    const e2=add(square(dr),mul(variance,add(square(radii[0]),square(radii[1]))));
@@ -230,8 +302,12 @@ function reject(box,pA,pB,shift,efficiencyRange){
    }
    const penalty=add(add(mul(E2,H),mul(add(D(t),E2),D(h))),add(scale(mul(C,C2),2),square(add(D(c),C2))));
    if(lower1[0]>penalty[1])return true;
-   return !usedPolynomial&&smallBox(radii)&&
-       sub(activationPolynomialLower(Tcenter,Tq,Hgroup,Cgroup),gradientCost)[0]>penalty[1];
+   if(!smallBox(radii))return false;
+   if(!usedPolynomial&&
+       sub(activationPolynomialLower(Tcenter,Tq,Hgroup,Cgroup),gradientCost)[0]>penalty[1])return true;
+   if(!usedCorrelated&&referenceCurve&&useAnisotropyTaylor)
+       return sub(correlatedActivationLower(P,shapeCenter.value,Hgroup,Cgroup),gradientCost)[0]>penalty[1];
+   return false;
 }
 function affineQuadraticPositive(){
    const centerMeanSq=square(div(qc,two));
@@ -248,6 +324,13 @@ function affineQuadraticPositive(){
 }
 
 function verifyAffine(ratios,shift,efficiencyRange,maxSquared){
+   if(referenceCurve){
+      // The Python bridge proof certifies the unshifted affine bound.
+      assert(fixture.integratedLocal && fixture.weightedAnisotropy && rowEfficiency);
+      assert(shift[0]===0 && shift[1]===0 && !efficiencyRange && !maxSquared);
+      console.log("weighted bridge affine comparison certified");
+      return;
+   }
    if(rowEfficiency){
       const centerMeanSquare=square(div(qc,two)),third=div(one,point(3));
       const twoThirds=scale(third,2);

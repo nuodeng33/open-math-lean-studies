@@ -208,3 +208,19 @@ The exterior replay skips only boxes enclosed by this certified local region aft
 ~~~text
 python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py 0.62499 0.62501 --row-efficiency --nonnegative-offset --weighted-anisotropy --anisotropy-compensation 33/4000 --anisotropy-penalty 29/50 --integrated-weighted-local --activation-polynomial --tied-ratio-cap 7 --width 1/50000
 ~~~
+
+### Continuous extension through activation 0.635
+
+On \([0.62501,0.63499]\) keep \(\kappa=29/50\) and let \(B(q)=33/4000-(3/40)(q-5/8)\). Its endpoints join the integrated anchor at \(0.625\) and the weighted slab ending at \(0.635\), so the exact equilateral plateau holds on \([0.62499,0.635]\).
+
+Let \(w=q-5/8\). The stationary bias is within \(10^{-6}\) of
+\[
+\widehat\beta(w)=1616659/5000000+(25651/20000)w-(2/5)w^2 .
+\]
+Rational Bernstein coefficients certify the root tube, uniqueness in the lower chamber, \(|\partial_b K|<1\), and the affine and aggregate comparisons. The integrated Hessian covers \(|x|\le9/500\), \(-3/200\le y\le1/50\), \(|t|\le3/1000\) in the same coordinates as above. On this shape box the polynomial determining the sign of the row-gain derivative in the bias is decreasing out to \(|t|\le1/25\). Its signs at the core bias edges extend the local row inequality by monotonicity through the larger bias interval.
+
+The exterior check bounds \(A\) from below by its value at \(\widehat\beta\), and the value of \(K\) there differs from the stationary value by at most \(10^{-6}\). The correlated activation check bounds the high-degree tail by the sum of the absolute coefficients in the rescaled activation coordinate for each slab. The outward-interval replay accepts ten slabs and checks all three reflected-atom cases up to symmetry.
+
+~~~text
+python -B NeuralNetworkResearch/MAIS-O4/verify_equilateral_tangent_slab.py .62501 .63499 --row-efficiency --nonnegative-offset --weighted-anisotropy --anisotropy-compensation 32997/4000000 --anisotropy-slope=-3/40 --anisotropy-penalty 29/50 --integrated-weighted-local --activation-polynomial --tied-ratio-cap 7 --width 1/1000 --jobs 2
+~~~
