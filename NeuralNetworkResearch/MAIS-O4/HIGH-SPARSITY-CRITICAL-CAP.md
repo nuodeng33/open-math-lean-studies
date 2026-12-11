@@ -8,7 +8,7 @@ $$
 c^*(m,n,1-q)=1.
 $$
 
-For $m>2n$, the [general high-sparsity bounds](GENERAL-HIGH-SPARSITY-CRITICAL-BOUNDS.md) give a uniform singleton expansion and a critical-cap limit for fixed excess over $2n$. For $m=n+1$, the conclusion holds for the explicit sufficient range $0<q\le 10^{-29}m^{-14}$. In the planar three-feature case the [joint singleton and doubleton comparison](EXPLICIT-THREE-FEATURE-CRITICAL-CAP.md) enlarges this to $0<q\le10^{-4}$.
+For $m>2n$, the [general high-sparsity bounds](GENERAL-HIGH-SPARSITY-CRITICAL-BOUNDS.md) give a uniform singleton expansion and a critical-cap limit for fixed excess over $2n$. For $m=n+1$, the [explicit one-excess comparison](EXPLICIT-ONE-EXCESS-CRITICAL-CAP.md) gives the sufficient range $0<q\le1/(20000m^2)$. The [planar three-feature calculation](EXPLICIT-THREE-FEATURE-CRITICAL-CAP.md) gives $0<q\le10^{-4}$ when $m=3$.
 
 ## 1. Localization at unit antipodal blocks
 
