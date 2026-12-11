@@ -654,6 +654,20 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
     print("certified",qlo,qhi,run.stdout.strip().replace("\n"," | "),flush=True)
 
 
+def activation_slabs(lo,hi,width,breaks=(),end=None):
+    """Subdivide the initial grid while retaining its original reference interval."""
+    if any(not lo<point<hi for point in breaks):
+        raise ValueError("each --slab-break must be inside the activation interval")
+    n=ceil((hi-lo)/width)
+    step=(hi-lo)/n
+    end=hi if end is None else end
+    prefix=(end-lo)/step
+    if not lo<end<=hi or (prefix.denominator!=1 and end not in breaks):
+        raise ValueError("--prefix-end must be an interior or final grid endpoint")
+    grid=sorted({lo+i*step for i in range(int(prefix)+1)}.union(point for point in breaks if point<=end))
+    return list(zip(grid,grid[1:]))
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("lo",type=Q)
@@ -661,6 +675,8 @@ def main():
     parser.add_argument("--width",type=Q,default=Q(1,512))
     parser.add_argument("--jobs",type=int,default=1)
     parser.add_argument("--prefix-end",type=Q)
+    parser.add_argument("--slab-break",type=Q,action="append",default=[],
+                        help="add a breakpoint to the initial activation grid")
     chambers=parser.add_mutually_exclusive_group()
     chambers.add_argument("--upper-hinge",action="store_true")
     chambers.add_argument("--cross-hinge",action="store_true")
@@ -870,13 +886,11 @@ def main():
                                   args.weighted_anisotropy)
     else:
         translated=moment_derivatives(*symmetric_moments[upper],reference)
-    n=ceil((args.hi-args.lo)/args.width)
-    step=(args.hi-args.lo)/n
     end=args.prefix_end if args.prefix_end is not None else args.hi
-    prefix=(end-args.lo)/step
-    if prefix.denominator!=1 or not 0<prefix<=n:
-        parser.error("--prefix-end must be an interior or final endpoint of the original slab grid")
-    original=[(args.lo+i*step,args.lo+(i+1)*step) for i in range(int(prefix))]
+    try:
+        original=activation_slabs(args.lo,args.hi,args.width,args.slab_break,end)
+    except ValueError as error:
+        parser.error(str(error))
     assert original[0][0]==args.lo and original[-1][1]==end
     assert all(a[1]==b[0] for a,b in zip(original,original[1:]))
     local_data=(translated,reference,scaled_local)

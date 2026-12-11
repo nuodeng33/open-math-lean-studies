@@ -1,6 +1,6 @@
-# Geometric donor replay through activation 0.96
+# Geometric donor replay through activation 0.965
 
-The exact three-feature plateau extends from the earlier cutoff at \(q=0.91\) through \(q=0.96\), using 149 additional accepted slabs with no gaps. In this interval the common-length all-negative equilateral model is globally optimal once the cap reaches \(1/2\). The page also records narrower production replays on \([0.93999,0.94]\) and \([0.94999,0.95]\). [Earlier replay](ROW-EFFICIENCY-Q90-Q91.md) · [Row-efficiency comparison](ROW-EFFICIENCY-FRONTIER.md)
+The exact three-feature plateau extends from the earlier cutoff at \(q=0.91\) through \(q=0.965\), using 172 additional accepted slabs with no gaps. In this interval the common-length all-negative equilateral model is globally optimal once the cap reaches \(1/2\). The page also records narrower production replays on \([0.93999,0.94]\) and \([0.94999,0.95]\). [Earlier replay](ROW-EFFICIENCY-Q90-Q91.md) · [Row-efficiency comparison](ROW-EFFICIENCY-FRONTIER.md)
 
 ## Projected donor geometry
 
@@ -309,6 +309,24 @@ The production replay accepted 24 exact slabs after automatic refinement of the 
 .07 .000726 .100 .074 .036
 ```
 
+## [0.96,0.965]
+
+The replay entry keeps the original reference interval of each proof and adds breakpoints for its accepted subdivisions. It checks the complete sequence below. The explicit breakpoints make the accepted prefix replays independent of rejected trial intervals. [Replay configurations](verify_high_activation_geometric_bridges.py)
+
+```text
+python -B NeuralNetworkResearch/MAIS-O4/verify_high_activation_geometric_bridges.py
+```
+
+Use `--piece` to replay one of the following parts.
+
+| Part | Verified interval | Accepted slabs |
+| --- | --- | ---: |
+| `prefix` | \([0.96,0.96475]\) | 20 |
+| `tightened` | \([0.96475,0.9649375]\) | 2 |
+| `join` | \([0.9649375,0.965]\) | 1 |
+
+The first part uses the affine endpoint comparison. The production verifier uses that same calculation when the original affine bound does not certify a geometric donor region. The last two parts use the updated weak-row budgets and a narrower bias box. Their accepted subintervals meet exactly at \(15439/16000\).
+
 ## Production anchors
 
 The following fixed activation intervals each accepted one exact slab. For both anchors use `--row-efficiency --upper-hinge --tilted-local --activation-polynomial --nonnegative-offset --merge-efficiency-donors --asymmetric-donor-bins 3`. Pass the rows as tilted donor rows.
@@ -354,6 +372,22 @@ The local Hessian check used 115 boxes.
 .2875 .000277 .100 .062 .032
 .2275 .000390 .100 .068 .032
 .1225 .000658 .100 .072 .034
+```
+
+## Near-dense obstruction to independent amplitudes
+
+At \(q=99999/100000\), independent amplitude profiling gives a strictly greater gain than the all-negative symmetric equilateral reference used in the comparison. Use \(t=821/500\), \(h=-39/20000\), and
+\[
+G=\begin{pmatrix}a&-g&-g\\-g&b&-j\\-g&-j&b\end{pmatrix},\quad
+ a=\frac{2(1+h)}{t^2+2},\quad
+ g=\frac{t(1+h)}{t^2+2},\quad
+ b=\frac{t^2(1+h)}{2(t^2+2)}+\frac{1-h}{2},\quad
+ j=\frac{1-h}{2}-\frac{t^2(1+h)}{2(t^2+2)}.
+\]
+The null vector is \((t,1,1)\), the two positive eigenvalues are \(1-h\) and \(1+h\), and the maximum absolute correlation is below \(5/8\). Use the centered biases \(1683062946268579/2500000000000000\) in row one and \(123168850248883/1000000000000000\) in rows two and three. The checker evaluates the moments exactly on the normalized row shapes of this Gram and proves that the summed independent-amplitude gains exceed three times the equilateral reference gain by more than \(43/2000000000\). This comparison relaxes the amplitude tying across Gram rows. [Exact obstruction verifier](verify_near_dense_relaxation_obstruction.py)
+
+```text
+python -B NeuralNetworkResearch/MAIS-O4/verify_near_dense_relaxation_obstruction.py
 ```
 
 ## Preserved verifier modes
