@@ -1,0 +1,17 @@
+Local execution receipt (2026-12-11, this continuation).
+Command: python verify_o3_global_criteria.py
+Exit status: 0
+Git blob SHA: c9602d9d4c43c1d05ddfefac58ebf201cacceb11
+Remote blob confirmed identical.
+Independent exact KKT / dual projection / radial equivalence checks: 2025
+Rare-ray family: 2 2 m= 5 mu^2= 1/2 r= 1/2 minimum rate= 1/8
+Rare-ray family: 3 2 m= 7 mu^2= 1/2 r= 1/3 minimum rate= 1/12
+Rare-ray family: 2 3 m= 7 mu^2= 1/3 r= 1/2 minimum rate= 1/16
+Rare-ray family: 5 4 m= 21 mu^2= 1/4 r= 1/5 minimum rate= 1/60
+Rare-ray family: 8 2 m= 17 mu^2= 1/2 r= 1/8 minimum rate= 1/32
+Rare-ray family: 10 5 m= 51 mu^2= 1/5 r= 1/10 minimum rate= 1/160
+Noise/penalty obstruction: all rational constants PASS
+Radial occupancy probability / inclusion-exclusion: PASS
+ALL EXACT CHECKS PASS
+
+Scope: arithmetic and finite-case checks only. Full activity/criteria/impossibility theorems are classical proofs. No general CAD execution, independent human review, or Lean verification.
