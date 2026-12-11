@@ -1,0 +1,16 @@
+Execution receipt (2026-12-11).
+Command: python verify_paid_names.py
+Exit status: 0
+Local git blob SHA: 0d8c47bab91d7da42e694ded272a74195ec02d6f
+Remote GitHub blob fetched and matched after local whitespace alignment and rerun.
+
+400 exact finite expansion / path-signature checks: PASS
+depth= 8 written= 290 expanded bit length= 12
+depth= 16 written= 620 expanded bit length= 20
+depth= 32 written= 1366 expanded bit length= 36
+depth= 64 written= 3040 expanded bit length= 68
+depth= 128 written= 6762 expanded bit length= 132
+depth= 256 written= 14964 expanded bit length= 260
+Paid-name doubling family: PASS
+
+Scope: finite combinatorial model of acyclic literal-string abbreviations, with an explicit gamma-coded identifier convention. These checks are not a replay of the complete Enderton proof checker, and do not verify the arithmetized tautology certificate, saturation theorem, or two-diagonal conservative-system construction. The latter are classical arguments in the companion note. No Lean or human referee verification.
