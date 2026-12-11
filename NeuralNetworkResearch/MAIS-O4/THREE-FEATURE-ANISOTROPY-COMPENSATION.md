@@ -239,3 +239,41 @@ The upper band \([.67624,.69999]\) uses the same ordinary imbalance coefficient 
 ~~~text
 python -B NeuralNetworkResearch/MAIS-O4/verify_middle_activation_bridges.py efficiency-upper --jobs 2
 ~~~
+
+### A partitioned projector bound with a positive row correction
+
+For the weighted imbalance \(e_i=(3/2)p_i d_i\), put \(\phi(p)=(3p-2)_+^8/81\). For \(\kappa>1/3\) and \(0\le\tau\le5/2\), the improved aggregate bound is
+\[
+\sum_i\bigl(e_i^2-\kappa m_i^2+\tau\phi(p_i)\bigr)\le
+\kappa \max\left\{\frac{259/50}{\kappa-1/3},\frac{167/30}{\kappa-8/25}\right\}\mathcal D .
+\]
+The gain comparison uses this expression times \(B(q)\) as its correction. At the equilateral row the bonus vanishes through second order. At the perfect row it raises the target by \(\tau B(q)/81\).
+
+To verify the aggregate bound, order the null-vector coordinates. Before normalization write them as \(x\le y\le z\) with \(x\ge0\), and let
+\[
+h=x^2+y^2+z^2,\quad M=(x-y)^2+(y-z)^2+(z-x)^2,\quad
+W=\sum_{\rm cyc}[x(h-x^2)(y-z)]^2.
+\]
+The two regions are \(x\ge3(z-x)/2\) and \(x<3(z-x)/2\). Use \(\gamma=1/3\) on the first region and \(\gamma=8/25\) on the second. The needed projector inequality is \(\sum_i((e_i^*)^2+\tau\phi(s_i))\le\gamma\|m^*\|^2\). After multiplication by \(4h^8\), a sufficient polynomial bound is
+\[
+4\gamma h^7M-9h^4W-\frac{4\tau}{81}\big[(h-3x^2)^8+(z^2-y^2)^8\big]\ge0 .
+\]
+The largest coordinate has no bonus, and the middle one uses \((h-3y^2)_+\le z^2-y^2\). It suffices to test \(\tau=5/2\). The first region substitutes \(x=a+3(b+c)/2,\ y=x+b,\ z=y+c\) with \(a,b,c\ge0\). Its expanded coefficients are nonnegative, which is also checked by [the Lean near-region theorem](../Formal/MAISO4RowEfficiency.lean). In the second region normalize \(z-x=1\), and substitute \(x=3u/2,\ y=x+v,\ z=x+1\) with \(u,v\in[0,1]\). The [exact projector checker](verify_partitioned_weighted_projector.py) checks the positive Bernstein coefficients of this polynomial.
+
+For the perturbation of the two weighted quantities, use the dual-vector estimate leading to (5) with \(\alpha^2=\gamma\). The two diagonal coefficients are bounded by \(9(s_i^2+s_i)/8\) and \(3\gamma/2\), and the squared off-diagonal coefficient by \((9\gamma/16)s_i(1-s_i)\). In the first region normalization gives \(s_i\le50/59\), so the quadratic is at most \((39/20)\xi_i^2+(16/25)\nu_i^2\). The determinant of the difference is bounded below by \(.273-.345s_i+.03s_i^2>0\). In the second region the quadratic is at most \((9/4)\xi_i^2+(5\gamma/3)\nu_i^2\), with determinant of the difference at least \((3\gamma/8)(1-s_i)^2\). The resulting norm errors are bounded by \(\sqrt{C\mathcal D}\) with \(C=259/50\) and \(167/30\), respectively. The bonus introduces no new projector error because \(p_i\le s_i\) and \(\phi\) is nondecreasing. Apply the triangle inequality to the augmented imbalance vector, then complete the square as in (5). This gives the claimed maximum of the two charges.
+
+For the affine comparison write \(J=A-2K/3-\mu^2\), \(\sigma=K-v\), and \(G_0=J+\sigma-B(\kappa-\tau/81)\). Sufficient conditions are \(\sigma\ge0\), \(J>\kappa B/4\), \(G_0>0\), and \((3\kappa-8\tau/27)B\ge\sigma\). For \(u+v\ge1\), use \(p^2(u+v-1)^2\le1/4\). For \(u+v<1\), put \(w=\sqrt{u^2+v^2}\). The same upper bound on the squared mean holds if \(w\ge1/2\). For \(w\le1/2\), use \(1-p\le w^2\) and \((3p-2)_+^8\ge1-24(1-p)\). The affine margin is then at least
+\[
+G_0+2\kappa B w-\big[\kappa B+\sigma+(8\tau/27)B\big]w^2\ge G_0.
+\]
+
+### Certified continuation down to activation 0.616
+
+On \([.616,.619]\), use \(\kappa=73/125\), \(B(q)=.00898-.12(q-.616)\), and \(\tau=5/2\). On \([.619,.62499]\), use \(\kappa=57/100\), \(B(q)=.00862-.06(q-.619)\), and \(\tau=0\). Both weighted checks use the partitioned projector estimate. The local certificates use the same integrated expansion around the moving bias as above and may discard the nonnegative bonus. The exterior check retains an outward lower bound of the bonus on each row box. Its affine comparison uses the explicit margin above.
+
+Each production replay accepts seven exact activation slabs. The closed endpoints join the existing comparison starting at \(.62499\).
+
+~~~text
+python -B NeuralNetworkResearch/MAIS-O4/verify_middle_activation_bridges.py sparse-bonus --jobs 2
+python -B NeuralNetworkResearch/MAIS-O4/verify_middle_activation_bridges.py sparse-weighted --jobs 2
+~~~

@@ -1,4 +1,4 @@
-"""Exact moving-reference certificates for two middle O4 activation bands."""
+"""Exact moving-reference certificates for several O4 activation bands."""
 
 import argparse
 from collections import defaultdict
@@ -15,6 +15,9 @@ from verify_equilateral_tangent_slab import (
     SHAPE, Uncertified, center_beta, center_models, row_moments, verify_slab,
 )
 from verify_four_line_local_switch import Interval, ldlt
+from verify_partitioned_weighted_projector import (
+    MAX_PERFECT_BONUS, partitioned_weighted_multiplier, verify_partitioned_weighted_projector,
+)
 from verify_weighted_integrated_local import (
     BRIDGE_BIAS_ERROR, CLAMP_BIAS, WeightedBridgeProof, _bernstein_positive, _fraction,
     _shape_coefficients, _shape_value, _substitute_polynomial, _target_numerators,
@@ -38,6 +41,8 @@ class Bridge(NamedTuple):
     tilt: Q
     bias_proxy: tuple
     stationary_chamber: tuple = (Q(33,100),Q(2,5))
+    partitioned_projector: bool = False
+    perfect_bonus: Q = Q(0)
 
     def weight(self, activation):
         return self.compensation+self.slope*(activation-self.activation[0])
@@ -47,6 +52,20 @@ class Bridge(NamedTuple):
 
 
 BRIDGES = {
+    "sparse-bonus": Bridge(
+        (Q(".616"),Q(".619")), True, Q(449,50000), Q(-3,25), Q(73,125), Q(1),
+        (Q(77940032471,250000000000), Q(1546426813,400000000000),
+         Q(-5415651,2000000000000), Q(-82629,1000000000000)),
+        stationary_chamber=(Q(29,100),Q(7,20)),
+        partitioned_projector=True, perfect_bonus=MAX_PERFECT_BONUS,
+    ),
+    "sparse-weighted": Bridge(
+        (Q(".619"),Q(".62499")), True, Q(431,50000), Q(-3,50), Q(57,100), Q(1),
+        (Q(157811703231,500000000000), Q(2890477351,375000000000),
+         Q(-2944273,250000000000), Q(-7451,11718750000), Q(321,15625000000)),
+        stationary_chamber=(Q(29,100),Q(7,20)),
+        partitioned_projector=True,
+    ),
     "efficiency-upper": Bridge(
         (Q(".67624"),Q(".69999")), False, Q(4907,1250000), Q(-3,50), Q(5,8), Q(5,4),
         (Q(387805360857,10**12), Q(14614266259,500000000000), Q(-243674729,750000000000),
@@ -69,11 +88,13 @@ BRIDGES = {
 class ExteriorProof(NamedTuple):
     reference: WeightedBridgeProof
     bridge: Bridge
+    weighted_deficit_multiplier: Q | None = None
 
     def fixture(self, qlo, qhi):
         return {**self.reference.fixture(qlo,qhi),
                 "weightedAnisotropy": self.bridge.weighted,
-                "biasTilt": float(self.bridge.tilt)}
+                "biasTilt": float(self.bridge.tilt),
+                "perfectBonus": float(self.bridge.perfect_bonus)}
 
 
 def verify_reference(bridge, H, C):
@@ -114,18 +135,34 @@ def verify_reference(bridge, H, C):
     kappa = QQ.convert(bridge.penalty)
     weight = bridge.weight(activation)
     variance = activation/3-activation**2/4
-    projector = QQ(1,3) if bridge.weighted else QQ(1,2)
-    perturbation = QQ(101,18) if bridge.weighted else QQ(7,2)
-    charge = perturbation*kappa*weight/(kappa-projector)
+    bonus = QQ.convert(bridge.perfect_bonus)
+    weighted_multiplier = None
+    if bridge.partitioned_projector:
+        assert bridge.weighted and 0<=bridge.perfect_bonus<=MAX_PERFECT_BONUS
+        verify_partitioned_weighted_projector()
+        weighted_multiplier = partitioned_weighted_multiplier(bridge.penalty)
+        charge = QQ.convert(weighted_multiplier)*weight
+        print("partitioned weighted projector certified",flush=True)
+    else:
+        assert bonus==0
+        projector = QQ(1,3) if bridge.weighted else QQ(1,2)
+        perturbation = QQ(101,18) if bridge.weighted else QQ(7,2)
+        charge = perturbation*kappa*weight/(kappa-projector)
+
     assert bridge.weight(qhi)>0
-    for margin in (
-        a_num+k_num/3-(activation/3+kappa*weight)*den,
+    margins = (
+        a_num+k_num/3-(activation/3+(kappa-bonus/81)*weight)*den,
         a_num-2*k_num/3-(activation**2/4+kappa*weight/4)*den,
         k_num-variance*den,
         k_num-charge*den,
-    ):
+    )
+    if bonus:
+        # For w=sqrt(u^2+v^2)<=1/2, the affine margin is bounded below
+        # by its origin margin plus 2*kappa*B*w minus a quadratic term.
+        # This inequality pays for the quadratic term on that interval.
+        margins+=((3*kappa-8*bonus/27)*weight*den-(k_num-variance*den),)
+    for margin in margins:
         assert _bernstein_positive(margin,x,y)
-
     qcenter = (qlo+qhi)/2
     R,w = ring("w",QQ)
     activation = QQ.convert(qcenter)+w
@@ -135,7 +172,7 @@ def verify_reference(bridge, H, C):
     a_num,k_num = _target_numerators(h0,c0,hu0,cu0)
     terms = tuple(tuple((k,_fraction(a)) for (k,),a in e.items()) for e in (h0**2,a_num,k_num))
     shape = SHAPE_BOX[:2]+((-CLAMP_BIAS,CLAMP_BIAS),)
-    return ExteriorProof(WeightedBridgeProof(shape,qcenter,terms),bridge)
+    return ExteriorProof(WeightedBridgeProof(shape,qcenter,terms),bridge,weighted_multiplier)
 
 
 def shape_interval_coefficients(grouped, activation, proxy_shift):
@@ -305,7 +342,7 @@ def verify_exterior(bridge, proof, H, C, jobs, max_width):
                             anisotropy_penalty=bridge.penalty,activation_polynomial=True,
                             anisotropy_slope=bridge.slope,anisotropy_origin=qlo,
                             weighted_anisotropy=bridge.weighted,integrated_local=local_box,
-                            weighted_bridge=proof)
+                            weighted_bridge=proof, weighted_deficit_multiplier=proof.weighted_deficit_multiplier)
             except Uncertified:
                 if hi-lo<=Q(1,2**20):
                     raise

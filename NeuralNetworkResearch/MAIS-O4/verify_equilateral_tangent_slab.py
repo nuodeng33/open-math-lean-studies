@@ -492,7 +492,8 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
                 activation_polynomial=False,anisotropy_slope=Q(0),anisotropy_origin=Q(0),
                 weighted_anisotropy=False,split_donor_spreads=None,four_line_efficiency_donors=False,
                 integrated_local=None,merge_efficiency_donors=False,weighted_bridge=None,
-                asymmetric_donor_bins=0,reference_subdivisions=1,adaptive_donor_contrast=False):
+                asymmetric_donor_bins=0,reference_subdivisions=1,adaptive_donor_contrast=False,
+                weighted_deficit_multiplier=None):
     qc=(qlo+qhi)/2
     qi=Interval(qlo,qhi)
     bi,Ac,Kc,A_der,K_der=moving_reference(qi,stationary,models,limits,reference_subdivisions)
@@ -501,9 +502,13 @@ def verify_slab(qlo,qhi,stationary,models,limits,local_data,upper_hinge,cross_hi
     anisotropy_range=anisotropy+anisotropy_slope*(qi-anisotropy_origin)
     if row_efficiency:
         if tangent.lo<=0:raise Uncertified("row-efficiency tangent sign")
-        projector_factor=Q(1,3) if weighted_anisotropy else Q(1,2)
-        perturbation_factor=Q(101,18) if weighted_anisotropy else Q(7,2)
-        deficit_charge=perturbation_factor*anisotropy_penalty*anisotropy_range.hi/(anisotropy_penalty-projector_factor)
+        if weighted_deficit_multiplier is not None:
+            assert weighted_anisotropy and weighted_bridge is not None and weighted_deficit_multiplier>0
+            deficit_charge=weighted_deficit_multiplier*anisotropy_range.hi
+        else:
+            projector_factor=Q(1,3) if weighted_anisotropy else Q(1,2)
+            perturbation_factor=Q(101,18) if weighted_anisotropy else Q(7,2)
+            deficit_charge=perturbation_factor*anisotropy_penalty*anisotropy_range.hi/(anisotropy_penalty-projector_factor)
         if deficit_charge>=tangent.lo:
             raise Uncertified("anisotropy allowance exceeds the rank-deficit slope")
     elif tangent.hi>=0:

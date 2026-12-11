@@ -219,6 +219,18 @@ function restrictEfficiency(ratios,efficiencyRange){
 
 function reject(box,pA,pB,shift,efficiencyRange,donorSlope=zero){
    const [UI,VI,BI]=box;
+   const perfectBonus=fixture.weightedBridge?.perfectBonus;
+   if(perfectBonus>0){
+      assert(rowEfficiency && fixture.weightedAnisotropy && anisotropy && donorSlope===zero && !efficiencyRange);
+      assert(perfectBonus<=2.5);
+      // Use a constant lower bound on the nonnegative bonus over the box.
+      // The existing spatial and activation remainders are then unchanged.
+      const efficiency=div(one,efficiencyDen(UI,VI));
+      const offset=sub(scale(efficiency,3),two).map(x=>Math.max(0,x));
+      const factor=div(around(perfectBonus,perfectBonus),point(81));
+      const bonus=mul(mul(factor,anisotropy),pow(offset,8));
+      shift=add(shift,point(Math.max(0,bonus[0])));
+   }
    const rowSlope=donorSlope===zero?K:sub(K,donorSlope);
    const centerRowSlope=donorSlope===zero?Kc:sub(Kc,donorSlope);
    if(donorSlope!==zero)shift=sub(shift,div(scale(donorSlope,2),point(3)));

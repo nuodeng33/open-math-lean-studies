@@ -43,18 +43,21 @@ def main():
     u, v, b, q = SHAPE
     shape = {u: sp.Rational(1, 2), v: sp.Rational(1, 2)}
     H, C = (sp.cancel(moment.subs(shape)) for moment in row_moments(False, False))
-    lower, upper = Q('.62499'), Q('.69999')
+    lower, upper = Q('.616'), Q('.69999')
     gap, coherence_gap = Q(3, 10000), Q(1, 25000)
 
     # Where a row replay uses its default ratio bound, it covers at least 7.
     margin = sp.Poly((q-Q(17, 20)*variance(q))*H-3*C*C, q, b)
-    assert bernstein_lower_bound(margin, (q, b), ((lower, upper), (Q(0), Q(1, 2)))) > 0
+    for slab in ((lower, Q('.62499')), (Q('.62499'), upper)):
+        for index in range(4):
+            bias_span = (Q(index, 8), Q(index+1, 8))
+            assert bernstein_lower_bound(margin, (q, b), (slab, bias_span)) > 0
     assert (1-Q('.079'))**2 < Q(17, 20)
     assert Q('.635')**2 < Q(17, 20)*(1-3*upper/4)
     assert (1+Q('.635'))/(1-Q('.635'))/Q('.079') > 49
 
     accepted = verify_ratio_domain(H, C, q, b, lower, upper, gap)
-    assert Q(11, 2000)*(Q(29, 50)-Q(9, 32)) > gap
+    assert Q(11, 2000)*(Q(57, 100)-Q(9, 32)-Q(5, 81)) > gap
     assert Q(1, 400)*(Q(5, 8)-Q(1, 2)) > gap
     assert Q(1, 3)-lower/4 < Q(1, 3)*Q(6, 8)**2
     assert 2*7**2 < 10**2
