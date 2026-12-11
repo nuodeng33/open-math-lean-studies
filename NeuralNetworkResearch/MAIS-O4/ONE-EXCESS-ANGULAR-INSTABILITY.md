@@ -88,3 +88,33 @@ Every column of an unrestricted optimizer has squared length below \(6\) by the 
 F_2(1-q)\le L+6(1-\rho)+81(1-\rho)^2 .
 \]
 For \(1-\rho\le1/100000\) the last two terms sum to less than the certified loss gap, giving the strict coherence bound.
+
+## Exact loss of local stability of the antipodal branch
+
+For every one-excess width there is an algebraic \(q_{\rm loc}\in(0.5511,0.5512)\). The balanced antipodal pair padded by orthogonal unit singletons is a strict local minimum modulo rotations for \(0<q<q_{\rm loc}\). It admits a decreasing perturbation at \(q_{\rm loc}\) and throughout \(q_{\rm loc}<q\le14/25\). Its [first global departure](THREE-FEATURE-SPARSE-FIRST-CAP-SEPARATION.md#extension-to-arbitrary-width-with-one-excess-feature) is earlier, at or below \(q_{\rm pair}<0.5219\).
+
+Keep the notation for the one-row pair derivatives \(R_{zz},R_k\). To find the smallest angular cost, fix the first-order negative Gram magnitudes \(h_1,h_2\) between the pair and one singleton, allowing signed values. Holding their sum fixed fixes the cost of the strong entry, \(-R_k(h_1+h_2)^2\). The two old rows and the own-active part of the singleton contribute \(v(q+R_{zz}/2)(h_1^2+h_2^2)\), with positive prefactor on \([.53,.56]\). After optimizing the first-order change in singleton slope, its remaining loss contribution as a function of bias \(b\) is
+\[
+\frac{q}{4}\bigl(b-\mu(h_1+h_2)\bigr)^2+
+S\,\mathbb E[(b-h_1X_1-h_2X_2)_+^2],
+\qquad \mu=q/2.
+\]
+This is convex and symmetric in the two magnitudes. Thus averaging them at fixed sum decreases the cost, with a strict quadratic penalty for their difference from the positive prefactor. At a fixed absolute sum, centering the bias and applying the [squared-tail comparison](SIGN-COMPARISON.md#a-squared-tail-comparison) to each partner shows that the two suppressive entries are optimal. In larger width, condition on the other singleton inputs and use convexity to drop their centered fluctuations in the inactive loss. Their mutual squared entries add nonnegative variance to the own-active loss. This gives independent angular quadratic lower bounds for each singleton, and perturbing a single one attains the resulting bound.
+
+Take \(h_1=h_2=h>0\) and \(b=hd\). The minimizing \(d\) lies in \((0,q)\), since the scalar strictly convex cost has derivative negative at zero and positive at \(q\). In that interval the minimum of the angular quadratic is \(2h^2 J(q)\), where
+\[
+J(q)=v(q+R_{zz}/2)-2R_k+\frac q8(d-q)^2+
+\frac S2\left(S^2d^2+\frac{2Sq}{3}d^3+\frac{q^2}{12}d^4\right).
+\]
+The verifier brackets the stationary pair bias and the scalar minimizer \(d\), and checks \(J'(q)<-3/10\) on 256 exact slabs. The derivative uses the pair bias equation and the stationarity in \(d\). It also checks the positive tied collinear Hessian on those slabs. Opposite signs at \(0.5511,0.5512\) give the stated unique algebraic root there. Positive quadratic growth below \(q=0.53\) was verified separately, so the result joins that range.
+
+At the root the symmetric quadratic vanishes. Keep the pair lengths fixed at their optimal value \(a\), take the singleton slope \(1+\alpha h\) with \(\alpha=3(q-d)/2\), and choose its raw bias \(hd\). Give each pair row the mean-preserving bias shift \(\mu h\). The exact new magnitude of the strong entry is \(a-2h^2/(1+\alpha h)\). The coefficient of \(h^3\) in the total loss change is
+\[
+4\alpha R_k-\frac{R_{zzz}}3\,\mathbb E[(X-\mu)^3]
+-\frac{2q}{3}\,\mathbb E[(X_1+X_2-d)_+^3].
+\]
+The first two terms come from the strong-entry change and the centered nuisance Taylor expansion. The last term is the shallow lower-end clipping correction in the singleton's own-active integral. Its own-inactive loss is homogeneous of degree two along this direction. The replay bounds the cubic coefficient strictly below \(-1/200\) throughout the root bracket. Thus the perturbation already decreases the loss at \(q=q_{\rm loc}\).
+
+~~~text
+python -B NeuralNetworkResearch/MAIS-O4/verify_balanced_pair_angular_threshold.py
+~~~

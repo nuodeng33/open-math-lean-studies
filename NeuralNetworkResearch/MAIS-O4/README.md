@@ -29,6 +29,8 @@ For every one-excess architecture \(m=n+1\ge3\), the [explicit block comparison]
 
 The [separated balanced-pair departure](THREE-FEATURE-SPARSE-FIRST-CAP-SEPARATION.md#extension-to-arbitrary-width-with-one-excess-feature) gives an algebraic activation with distinct unrestricted co-optimizers for every one-excess width. The departure activations are nonincreasing with width. The [tied-amplitude collinearity exclusion](ONE-EXCESS-ANGULAR-INSTABILITY.md#quantitative-exclusion-from-activation-052495-through-0615) gives \(c^*<1-1/100000\) on \(q\in[0.52495,0.615]\) in all these dimensions.
 
+The [local stability threshold](ONE-EXCESS-ANGULAR-INSTABILITY.md#exact-loss-of-local-stability-of-the-antipodal-branch) of the padded antipodal pair lies in \((0.5511,0.5512)\) in every one-excess width. A cubic descent at the threshold resolves the degenerate angular quadratic.
+
 For \(m=n+1\ge3\) and \(q\in[0.61,0.69999]\), the [uniform collinearity separation](DENSE-CRITICAL-CAP.md#uniform-explicit-subunit-cap-on-the-middle-plateau) gives \(c^*<1-1/25000\).
 
 ## Verification entry points
@@ -44,6 +46,7 @@ python -B NeuralNetworkResearch/MAIS-O4/verify_one_excess_sparse_cap.py
 python -B NeuralNetworkResearch/MAIS-O4/verify_one_excess_subunit_cap.py
 python -B NeuralNetworkResearch/MAIS-O4/verify_first_cap_pair_crossing.py
 python -B NeuralNetworkResearch/MAIS-O4/verify_early_collinear_exclusion.py
+python -B NeuralNetworkResearch/MAIS-O4/verify_balanced_pair_angular_threshold.py
 node NeuralNetworkResearch/MAIS-O4/verify_dense_pentagon_fourier.cjs
 node NeuralNetworkResearch/MAIS-O4/verify_dense_pentagon_cap.cjs --five-nuisance-envelope
 python -B NeuralNetworkResearch/MAIS-O4/verify_dense_five_critical_cap_ratios.py
