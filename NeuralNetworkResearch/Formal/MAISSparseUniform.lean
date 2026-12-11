@@ -97,6 +97,85 @@ theorem input_integrable {m : ℕ} {s : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 1)
   letI : IsProbabilityMeasure (inputLaw m s) := by unfold inputLaw; infer_instance
   exact continuous_integrable_on_support isCompact_Icc (inputLaw_ae_unit m hs hs') hf
 
+/-- The all-uniform component remains in the input law with mass `(1 - s)^m`. -/
+theorem all_active_inputLaw_le (m : ℕ) {s : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 1) :
+    (ENNReal.ofReal (1 - s)) ^ m • inputLaw m 0 ≤ inputLaw m s := by
+  let q := ENNReal.ofReal (1 - s)
+  have hcoord : q • coordinateLaw 0 ≤ coordinateLaw s := by
+    have hdense : coordinateLaw 0 = volume.restrict (Icc (0 : ℝ) 1) := by simp [coordinateLaw]
+    rw [hdense, coordinateLaw]
+    refine Measure.le_iff'.mpr fun t => ?_
+    rw [Measure.add_apply]
+    exact le_add_left le_rfl
+  change q ^ m • inputLaw m 0 ≤ inputLaw m s
+  letI := coordinateLaw_probability hs hs'
+  letI := coordinateLaw_probability (s := 0) le_rfl zero_le_one
+  induction m with
+  | zero =>
+    have hdense : inputLaw 0 0 = inputLaw 0 s := by
+      unfold inputLaw
+      congr 1
+      funext i
+      exact Fin.elim0 i
+    simp [hdense]
+  | succ m ih =>
+    letI : IsProbabilityMeasure (inputLaw m 0) := inputLaw_probability m le_rfl zero_le_one
+    letI : IsProbabilityMeasure (inputLaw m s) := inputLaw_probability m hs hs'
+    letI : IsFiniteMeasure (q ^ m • inputLaw m 0) :=
+      Measure.smul_finite _ (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
+    let e := (MeasurableEquiv.piFinSuccAbove (fun _ : Fin (m + 1) => ℝ) 0).symm
+    have h0 : MeasurePreserving e ((coordinateLaw 0).prod (inputLaw m 0)) (inputLaw (m+1) 0) :=
+      (measurePreserving_piFinSuccAbove (fun _ => coordinateLaw 0) 0).symm _
+    have hS : MeasurePreserving e ((coordinateLaw s).prod (inputLaw m s)) (inputLaw (m+1) s) :=
+      (measurePreserving_piFinSuccAbove (fun _ => coordinateLaw s) 0).symm _
+    have hprod : (q • coordinateLaw 0).prod (q ^ m • inputLaw m 0) ≤
+        (coordinateLaw s).prod (inputLaw m s) := by
+      refine Measure.le_iff.mpr fun t ht => ?_
+      simp only [Measure.prod_apply ht]
+      exact lintegral_mono_fn' hcoord fun _ => Measure.le_iff'.mp ih _
+    have hright : (coordinateLaw 0).prod (q ^ m • inputLaw m 0) =
+        q ^ m • (coordinateLaw 0).prod (inputLaw m 0) := by
+      calc
+        _ = Measure.map Prod.swap ((q ^ m • inputLaw m 0).prod (coordinateLaw 0)) :=
+          Measure.prod_swap.symm
+        _ = _ := by rw [Measure.prod_smul_left, Measure.map_smul, Measure.prod_swap]
+    calc
+      q ^ (m+1) • inputLaw (m+1) 0 =
+          Measure.map e ((q • coordinateLaw 0).prod (q ^ m • inputLaw m 0)) := by
+        rw [Measure.prod_smul_left, hright, smul_smul, Measure.map_smul, h0.map_eq, pow_succ']
+      _ ≤ Measure.map e ((coordinateLaw s).prod (inputLaw m s)) := Measure.map_mono hprod e.measurable
+      _ = inputLaw (m+1) s := hS.map_eq
+
+/-- Dense comparisons transfer by keeping only the all-active input component. -/
+theorem all_active_integral_le {m : ℕ} {s : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 1)
+    {f : (Fin m → ℝ) → ℝ} (hf : Continuous f) (hn : ∀ x, 0 ≤ f x) :
+    (1 - s) ^ m * (∫ x, f x ∂inputLaw m 0) ≤ ∫ x, f x ∂inputLaw m s := by
+  have h := integral_mono_measure (all_active_inputLaw_le m hs hs')
+    (Filter.Eventually.of_forall hn) (input_integrable hs hs' hf)
+  rw [integral_smul_measure, ENNReal.toReal_pow, ENNReal.toReal_ofReal (sub_nonneg.mpr hs'),
+    smul_eq_mul] at h
+  exact h
+
+/-- A uniform bound on the input cube controls the loss on the other supports. -/
+theorem integral_le_all_active_add_bound {m : ℕ} {s C : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 1)
+    {f : (Fin m → ℝ) → ℝ} (hf : Continuous f)
+    (hC : ∀ x ∈ Icc (0 : Fin m → ℝ) 1, f x ≤ C) :
+    (∫ x, f x ∂inputLaw m s) ≤
+      (1 - s) ^ m * (∫ x, f x ∂inputLaw m 0) + (1 - (1 - s) ^ m) * C := by
+  let g := fun x => max (C - f x) 0
+  have hg : Continuous g := (continuous_const.sub hf).max continuous_const
+  have hg_nonneg (x) : 0 ≤ g x := le_max_right _ _
+  have complement {t : ℝ} (ht : 0 ≤ t) (ht' : t ≤ 1) :
+      (∫ x, g x ∂inputLaw m t) = C - ∫ x, f x ∂inputLaw m t := by
+    letI : IsProbabilityMeasure (inputLaw m t) := inputLaw_probability m ht ht'
+    have heq : g =ᵐ[inputLaw m t] fun x => C - f x :=
+      (inputLaw_ae_unit m ht ht').mono fun x hx => max_eq_left (sub_nonneg.mpr (hC x hx))
+    rw [integral_congr_ae heq, integral_sub (integrable_const C) (input_integrable ht ht' hf)]
+    simp
+  have h := all_active_integral_le hs hs' hg hg_nonneg
+  rw [complement le_rfl zero_le_one, complement hs hs'] at h
+  nlinarith only [h]
+
 theorem marginal_integral {m : ℕ} {s : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 1)
     (i : Fin m) {f : ℝ → ℝ} (hf : Continuous f) :
     (∫ x, f (x i) ∂inputLaw m s) = ∫ x, f x ∂coordinateLaw s := by

@@ -108,6 +108,41 @@ theorem sum_outer_rowEfficiency (x : ι → ℝ) (h : (∑ j, x j ^ 2) ≠ 0) :
     (∑ i, rowEfficiency (fun j k => x j * x k) i) = 1 := by
   simp only [outer_rowEfficiency, ← Finset.sum_div, div_self h]
 
+/-- A symmetric stress annihilated by a map with one-dimensional kernel
+is its trace times the outer product of the unit kernel vector. -/
+theorem corank_one_stress {κ : Type*} [Fintype κ]
+    (W : Matrix κ ι ℝ) (M : Matrix ι ι ℝ) (z : ι → ℝ)
+    (hsym : M.transpose = M) (hzero : W * M = 0)
+    (hker : ∀ x : ι → ℝ, W.mulVec x = 0 → ∃ a : ℝ, ∀ i, x i = a * z i)
+    (hunit : (∑ i, z i ^ 2) = 1) :
+    ∀ i j, M i j = M.trace * z i * z j := by
+  classical
+  have hcol (j : ι) : W.mulVec (fun i => M i j) = 0 := by
+    funext i
+    simpa only [Matrix.mulVec, dotProduct, Matrix.mul_apply, Pi.zero_apply, Matrix.zero_apply]
+      using congrArg (fun N : Matrix κ ι ℝ => N i j) hzero
+  choose a ha using fun j => hker (fun i => M i j) (hcol j)
+  have hnonzero : ∃ k, z k ≠ 0 := by
+    by_contra! h
+    simp [h] at hunit
+  obtain ⟨k, hk⟩ := hnonzero
+  have ha_eq (j : ι) : a j = (a k / z k) * z j := by
+    have hij : M k j = M j k := congrArg (fun N : Matrix ι ι ℝ => N j k) hsym
+    rw [div_mul_eq_mul_div]
+    exact (eq_div_iff hk).mpr (by simpa only [ha] using hij)
+  have htrace : M.trace = a k / z k := calc
+    M.trace = ∑ i, (a k / z k) * z i ^ 2 := by
+      unfold Matrix.trace
+      apply Finset.sum_congr rfl
+      intro i _
+      change M i i = _
+      rw [ha i i, ha_eq i]
+      ring
+    _ = a k / z k := by rw [← Finset.mul_sum, hunit, mul_one]
+  intro i j
+  rw [ha j i, ha_eq j, htrace]
+  ring
+
 private def weightedProjectorGap (x y z : ℝ) : ℝ :=
   4 * (x ^ 2 + y ^ 2 + z ^ 2) ^ 3 * ((y - z) ^ 2 + (z - x) ^ 2 + (x - y) ^ 2) -
     27 * (x ^ 2 * (y ^ 2 + z ^ 2) ^ 2 * (y - z) ^ 2 +
@@ -543,6 +578,7 @@ end
 
 #print axioms sum_rowEfficiency_le_trace
 #print axioms sum_outer_rowEfficiency
+#print axioms corank_one_stress
 #print axioms projector_weighted_imbalance_le
 #print axioms endpoint_pair_mixture_lower
 #print axioms nonpositive_offset_gain_derivative_nonneg

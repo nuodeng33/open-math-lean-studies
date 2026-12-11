@@ -37,7 +37,7 @@ Taking the Frobenius product of R+R^T with G and using stationarity gives sum_ij
 
 For m=n+1, let z be a unit vector spanning ker W=ker G. Symmetry, W(R+R^T)=0 and its trace give the exact identity
 R+R^T = -2 L_act z z^T.
-In particular R_ii=-L_act z_i^2. Combining this with Theorem 1 and the zero-entry identity proves:
+In particular R_ii=-L_act z_i^2. The [corank-one factorization](../Formal/MAISO4RowEfficiency.lean) is checked in Lean. Combining this with Theorem 1 and the zero-entry identity proves:
 
 **Corollary (one-excess geometry).** At every unconstrained global optimizer for m=n+1, the indices outside supp(z) are exact orthogonal singleton columns. Within supp(z), all distinct columns have nonzero Gram inner product. This block is a single minimal linear dependence of k=|supp(z)| columns in dimension k-1. At interior sparsities every column is nonzero: the earlier [simplex comparison](SIMPLEX-JUMPS.md) strictly beats v for m=n+1, whereas a zero column alone costs v. Thus 2<=k<=n+1. A collinear pair is possible only for k=2. A useful bound, obtained by taking the inner product of Wz=0 with column i, is
 mu(W) >= max_{i in supp(z)} |z_i| ||W_i|| / sum_{j!=i} |z_j| ||W_j||.
@@ -76,7 +76,7 @@ The [exact verifier](verify_dense_circuit.py) obtains these from cube truncated 
 
 For completeness the outside offsets cannot increase the maximum beyond that interval. For beta<=-1 the score is dead. For -1<beta<=0 the active score d=X-(Y+Z)/2 is positive. Its conditional target mean m(d)=d+E[V|V<=1-d], V=(Y+Z)/2, has m(d)/(d+beta) strictly decreasing in d because the conditional mean term is nonincreasing and positive. With probability proportional to (d+beta) times the active score measure, its covariance with d+beta is strictly negative. Expanding the covariance gives H C'-C H'/2>0, hence the gain increases up to beta=0. For beta>=1 the score is affine throughout the cube, H=(3/2)v+beta^2 and C=v+u beta at S=0. The derivative of C^2/H has the sign of (3/2)u-beta<0. This proves F_3(0)>=311/3750. Sign-equivalent dense triangle orientations have the same value as established in the earlier theorem.
 
-Therefore the four-column trial beats F_3(0) by at least 227/1620000. The positive-S transfer can avoid any continuity estimate. Keep G_4 and b=1/2 fixed. Its pointwise loss on the entire cube is <=1: before clipping every row residual is the common sample mean minus 1/2, and clipping only decreases error. Retaining the all-active support gives F_3(S)>=q^3 F_3(0). The four-column trial satisfies L_4(S)<=L_4(0)+4S. Hence
+Therefore the four-column trial beats F_3(0) by at least 227/1620000. The positive-S transfer can avoid any continuity estimate. Keep G_4 and b=1/2 fixed. Its pointwise loss on the entire cube is <=1: before clipping every row residual is the common sample mean minus 1/2, and clipping only decreases error. Retaining the all-active support gives F_3(S)>=q^3 F_3(0). The four-column trial satisfies L_4(S)<=L_4(0)+4S by the [Lean-checked all-active transfer bounds](../Formal/MAISSparseUniform.lean). Hence
 F_3(S)-L_4(S) >= 227/1620000 - (4+3*(311/3750)) S
 >=137309/4050000000 >0
 through S=1/40000. Pad the four-column trial with n-3 exact orthogonal singletons. If an unrestricted one-excess optimizer had circuit size k<=3, its block loss would be at least F_3(S) by padding smaller blocks, contradiction. This proves the stated uniform claim, which does not identify the full tetrahedral optimum or claim c*=1/3.

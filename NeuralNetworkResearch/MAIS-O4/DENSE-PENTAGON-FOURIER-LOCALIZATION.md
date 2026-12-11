@@ -127,7 +127,7 @@ Each of its first four outputs is at most \(6/5\) on \([0,1]^5\). Their maximum 
 \[
 q^5(T-6\cdot 10^{-7})+8(1-q^5),
 \]
-whereas every five-nonzero fit in the cap interval costs at least \(q^5(T-10^{-7})\). Here \(8(1-q^5)\le40S\le4\cdot10^{-7}<q^5(5\cdot10^{-7})\). [Four-column square trial](DENSE-SECOND-CAP.md#four-feature-trial)
+whereas every five-nonzero fit in the cap interval costs at least \(q^5(T-10^{-7})\). Here \(8(1-q^5)\le40S\le4\cdot10^{-7}<q^5(5\cdot10^{-7})\). [Four-column square trial](DENSE-SECOND-CAP.md#four-feature-trial) · [Lean-checked all-active transfer bounds](../Formal/MAISSparseUniform.lean)
 
 Let \(P_k(S,c)\) be the optimal capped loss in the planar problem with \(k\) features. For \(S\in[0,10^{-8}]\) and \(c\) in a sufficiently short closed interval to the right of \(h\), the strict comparison forces
 \[
