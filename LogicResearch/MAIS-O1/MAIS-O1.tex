@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.06in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\Relu}{ReLU}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\hypersetup{pdftitle={Growth stages in the quantitative bounded L\"ob overhead},pdfauthor={Minrui Xu}}
+\title{\bfseries Growth stages in the quantitative bounded L\"ob overhead}
+\author{Minrui Xu\\{\small\href{https://orcid.org/0009-0004-9123-7093}{ORCID 0009-0004-9123-7093}}}
+\date{Research draft for author review, 11 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For the fixed binary Peano arithmetic calculus in MAIS-O1, let \(F(k,n)\)
+be the largest shortest proof length of a sentence of length at most \(n\)
+whose unbounded reflection instance has a proof of length at most \(k\).
+The number of strict increases of \(F(\cdot,n)\) is \(2^{\Theta(n)}\).
+Exponentially many rises separated by long flat intervals fit above any
+prescribed computable budget cutoff and below saturation. A separate
+finite-reflection hypothesis yields alternating normalized values bounded
+below by a fixed positive constant and values tending to zero.
+\end{abstract}
+
+\section{Proof lengths and budget rows}
+
+We use the charged Enderton proof-file grammar, binary numerals, and
+arithmetized unbounded provability of MAIS-A1 \cite{agenda,problem}.
+Write \(\ell(P)\) for the least written length of a proof of \(P\), and
+\(R(P)=\Box P\to P\). Assume consistency and the standard
+numeralwise verification of concrete proof tests for this grammar.
+Set
+\[
+ F(k,n)=\max_{\substack{|P|\le n\\ \ell(R(P))\le k}}\ell(P),\qquad
+ U(k)=\max_{\ell(R(P))\le k}\ell(P),\qquad
+ M(n)=\max_{\substack{|P|\le n\\ S\vdash P}}\ell(P).
+\]
+All maxima over empty sets are zero. For a fixed \(k\), enumerate the
+finitely many raw files of length at most \(k\) and check their expanded
+conclusions. An expanded conclusion of the literal form \(R(P)\) can be
+recognized by parsing it and checking its formula-code numeral.
+L\"ob's theorem guarantees that a proof search for each retained \(P\)
+terminates. This computes \(U\) and \(F\) without an oracle for theoremhood.
+Ordinary weakening makes \(M(n)\) the eventual value of the \(n\)-th row.
+It need not give an effective saturation bound.
+
+If the finite alphabet has size \(a\ge 2\), put \(A(n)=\sum_{i=0}^n a^i\).
+Each strict increase in the row uses a new activation budget \(\ell(R(P))\)
+from among the at most \(A(n)\) sentence strings. Consequently the number
+\(J(n)\) of strict increases is at most \(A(n)\).
+
+\section{A short sentence with a large forbidden budget}
+
+Fix one deterministic universal machine with binary codes. Let
+\(\operatorname{Run}(e,x,y,r)\) be the graph of its computation, including
+the actual running time \(r\). It has PA-provable determinacy and verifies
+each concrete terminating trace. The parameterized diagonal lemma gives
+one formula \(H(e,x)\) saying that its computation halts with some
+\(y,r\), and its literal numeral instance has no proof of length at most
+\(t=2^{r+y+x+e+2}\). Syntactic substitution and exponentiation are
+represented by graphs in arithmetic.
+
+For a standard terminating pair, denote the sentence by \(Q\).
+The verified computation, its unique output and time, and the computed
+substitution give a proof of \(Q\leftrightarrow\neg\Box_t Q\).
+If \(Q\) had a proof of length at most \(t\), the corresponding positive
+finite test would be provable and contradict consistency. Conversely,
+every candidate of length at most \(t\) fails. Verification of the
+finite negative test now proves \(Q\). Thus
+\[
+ \ell(Q)>t,\qquad
+ |Q|\le C\bigl(1+\log_2(e+2)+\log_2(x+2)\bigr).
+\]
+This argument is external and uses numeralwise verification separately
+for each terminating pair. In particular there is no efficiency
+assumption on the exhaustive negative test. Taking a fixed program for
+any total computable \(d\) and input \(x=n\) shows \(M(n)>d(n)\)
+eventually. Finite self-reference and the finite-consistency background
+are classical \cite{pudlak}. Here the graph is used to select many
+distinct activations within a single row.
+
+\section{Flat intervals and successive strict rises}
+
+Fix a total computable integer function \(g(n)\ge2\).
+Starting at a budget \(a_0\), generate \(A(n)+1\) successive intervals
+with endpoints \(z_0=a_0\) and
+\(z_{i+1}=g(n)(z_i+U(z_i)+1)\).
+One has equal endpoint values, since each nonflat interval would require
+a distinct rise. The first such interval \([c,b]\) is computable. It has
+\(b\ge g(n)c\) and \(F(b,n)=F(c,n)\le b/g(n)\).
+
+\begin{theorem}
+There is a constant \(\gamma>0\) such that for every such \(g\), for all
+sufficiently large \(n\), the row \(F(\cdot,n)\) contains
+\(N(n)=2^{\lfloor\gamma n\rfloor}\) stages \(a_j\le c_j<b_j<a_{j+1}\)
+(with the last inequality for \(j+1<N(n)\)). They start at \(a_0\ge g(n)\).
+Each \([c_j,b_j]\) is flat, has \(b_j\ge g(n)c_j\), and ends with
+\(F(b_j,n)\le b_j/g(n)\). Between successive stages there is a strict rise.
+All selected budgets and row values are less than \(M(n)/g(n)\).
+In particular \(J(n)=2^{\Theta(n)}\).
+\end{theorem}
+
+\begin{proof}
+Use Cantor pairing \(x_j=\langle n,j\rangle\).
+By the recursion theorem choose a program \(e\) with its own actual
+code in its description. At \(j=0\) it outputs \(g(n)\).
+At \(j>0\), it simulates \(e\) on \(x_{j-1}\) to obtain its actual output
+and time. It forms the previous literal instance \(Q_{j-1}\), uses
+increasing-length proof search to obtain \(\rho_{j-1}=\ell(R(Q_{j-1}))\),
+and computes the first flat interval starting at
+\(a_{j-1}=\max(t_{j-1},\rho_{j-1})\). It outputs
+\(b_{j-1}+U(b_{j-1})+g(n)+1\).
+The computation halts by external induction on \(j\). The previous
+terminating trace gives a theorem \(Q_{j-1}\), so the previous reflection
+search terminates. The current witness is never an input to that search.
+
+For each \(j\), define \(a_j=\max(t_j,\rho_j)\), and take
+\([c_j,b_j]\) from the flat-interval rule starting there. For \(j>0\),
+\(t_j>b_{j-1}+U(b_{j-1})\). Thus \(a_j>b_{j-1}\), and whenever
+\(|Q_j|\le n\) we have
+\[
+ F(a_j,n)\ge\ell(Q_j)>t_j>U(b_{j-1})\ge F(b_{j-1},n).
+\]
+The length of \(Q_j\) is \(O(\log(e+2)+\log(n+2)+\log(j+2))\) with a
+fixed implicit constant. Choosing \(\gamma\) small and holding \(e\)
+fixed gives \(|Q_j|\le n\) for every \(j<N(n)\) for large \(n\).
+The last budget \(B_g(n)=b_{N(n)-1}\) is a total computable function,
+even for small \(n\). Apply domination of \(M\) to the computable
+function \(g(n)(B_g(n)+U(B_g(n))+1)\).
+This proves the stated pre-saturation inequalities. The strict-rising
+intervals give \(N(n)-1\) distinct increases, and the alphabet count
+gives the matching exponential upper order.
+\end{proof}
+
+\section{Conditional normalized bounds}
+
+For this section, assume the finite-reflection bound
+\[
+ \ell(\Box_t Q\to Q)\le A\bigl(t+(|Q|+1)^d\bigr)
+\]
+for all closed \(Q\) and all sufficiently large \(t\), with a uniform
+threshold and constants. Also use the polynomial-in-\(\log(t+2)\)
+ground computation cost for the fixed trace and substitution templates.
+The charged arithmetic proof templates for finite reflection require
+separate review \cite{notes}. These are additional inputs only here.
+
+Combine finite reflection with \(Q\leftrightarrow\neg\Box_t Q\) to derive
+\(Q\), then append propositional weakening to derive \(R(Q)\).
+Keeping the reflection proof as the initial block keeps its index lengths.
+The shifted references and renamed macros of the short appended block
+cost polynomially in \(\log(t+2)\). Hence \(a_j\le C_0t_j\) for a
+system constant \(C_0\) at sufficiently large thresholds. In the stages
+above, \(F(a_j,n)/a_j\ge 1/C_0\) and \(F(b_j,n)/b_j\le 1/g(n)\).
+These are lower bounds at the high points. The quantitative value of
+\(F(k,n)\) up to joint constant factors remains open.
+
+\section*{Reproducibility}
+The Lean module \texttt{MAISO1Staircases} checks the finite maximum,
+monotonicity, charging of every strict increase to a new entry, the rise
+count, and the flat-interval pigeonhole argument. The arithmetized
+self-reference, totality and witness-length argument, and conditional
+proof-cost estimate are classical. The structural JavaScript and Python
+replays concern auxiliary syntax certificates and do not measure actual
+PA derivations.
+
+\section*{AI assistance}
+OpenAI models assisted with exploratory derivations, drafting, checking arguments, and writing the Lean code. The accompanying reproduction notes specify the formal coverage and the exact-arithmetic checks.
+
+\begin{thebibliography}{9}
+\bibitem{problem} Math for AI Safety, \emph{Quantitative bounded L\"ob}, \href{https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/open-problems/MAIS-O1.md}{MAIS-O1}.
+\bibitem{agenda} Math for AI Safety, \emph{Quantitative bounded L\"ob and L\"obian cooperation}, \href{https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/agendas/A1/MAIS-A1.tex}{MAIS-A1}, Problem 3.4.
+\bibitem{critch} A. Critch, A parametric, resource-bounded generalization of L\"ob's theorem, and a robust cooperation criterion for open-source game theory, \emph{J. Symbolic Logic} 84 (2019), 1368--1381.
+\bibitem{pudlak} P. Pudl\'ak, Incompleteness in the finite domain, \emph{Bull. Symbolic Logic} 23 (2017), 405--441.
+\bibitem{notes} M. Xu, \href{https://github.com/nuodeng33/open-math-lean-studies/tree/e19b0e24ecdddc822d9c1a18f369cee0b9bf2673/LogicResearch/MAIS-O1}{Fixed O1 research notes}, 2026.
+\end{thebibliography}
+\end{document}

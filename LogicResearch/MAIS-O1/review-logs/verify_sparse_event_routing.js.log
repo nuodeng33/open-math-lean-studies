@@ -1,0 +1,46 @@
+{
+  "cases": 1500,
+  "valuations": 77090,
+  "projections": 4500,
+  "markChecks": 59882,
+  "correlated": 24000,
+  "intervalTests": 1500,
+  "maximumObservedExtraRuleRatio": 1.3,
+  "giant": {
+    "length": "7662477704329444291791735135751545918093695610918010884",
+    "slotLength": "3064991081731777716716694054300618367237478244367204353",
+    "firstDeferredRanks": [
+      "0",
+      "1532495540865888858358347027150309183618739122183602176"
+    ],
+    "inputRules": 556,
+    "additionalRules": 558,
+    "partialRouteNodes": 182,
+    "trace": {
+      "events": [
+        {
+          "k": "L",
+          "a": 0,
+          "p": 1
+        },
+        {
+          "k": "R",
+          "a": 0,
+          "p": 0
+        },
+        {
+          "k": "L",
+          "a": 1,
+          "p": 0
+        },
+        {
+          "k": "R",
+          "a": 1,
+          "p": 1
+        }
+      ],
+      "par": 1
+    }
+  },
+  "scope": "Finite structural and Boolean tests; giant case uses BigInt summaries, no expansion; not a PA proof generator or proof-length verification."
+}
