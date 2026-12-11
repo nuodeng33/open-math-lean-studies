@@ -1,0 +1,14 @@
+Execution receipt, 2026-12-11.
+Executed the replay() function directly in a JavaScript runtime before serializing its source and committing verify_compressed_recognition.js.
+Remote script blob: 9e4ad4fda5fa24c554c2a74650a61072354aaba4
+
+Bracket summary / unmatched-position selection / crossing tests: 26226
+Marked-collapse comparisons: 5854
+Prefix-stack effect comparisons: 17150
+Boolean spine value comparisons: 10000
+Huge crossing test length: 6129982163463555433433388108601236734474956488734408706
+Marked start: 1532495540865888858358347027150309183618739122183602176
+Marked end: 4597486622597666575075041081450927550856217366550806530
+
+All assertions passed. The giant case used BigInt length summaries and did not expand the word.
+Scope: finite structural recurrences and arithmetic checks. Small cases use explicit arrays for equality and expansion. This is not a polynomial-time SLP equality implementation, complete Enderton checker, arithmetized proof compiler, Lean proof, or independent mathematical review.
