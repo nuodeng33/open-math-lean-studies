@@ -1,0 +1,13 @@
+Execution receipt, 2026-12-11.
+Local script: verify_compressed_circuit.py
+Command: python verify_compressed_circuit.py
+Exit status: 0
+Git blob SHA: 08ba24184147a7e358424d706c8c2063ed44da41
+Fetched remote blob and confirmed exact hash match.
+Marked-subtree fragment checks: 7040 across 350 random trees
+Symbolic collapse / circuit evaluations: 5600 ; crossing gates: 2643
+Huge uniform caterpillar summary: depth 2^100 and 2^100+1 checked symbolically
+Modular concatenation certificates: 250 exact checks
+LCM separation inequality: 200 exact checks
+ALL CHECKS PASS
+Scope: finite combinatorial and arithmetic checks. The huge caterpillar is checked from its closed-form summary, not through a full huge-input checker. No full first-order checker, generated PA proof, Lean replay or independent review. The universal proof and implementation assumptions are in POLYNOMIAL-COMPRESSED-CERTIFICATES.md.
