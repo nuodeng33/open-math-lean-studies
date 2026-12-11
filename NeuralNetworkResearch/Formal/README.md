@@ -58,8 +58,11 @@ The first-cap result connects the tied encoder and clipping calculation to the a
 | [`MAIS.O6QuadraticSlices.outerProduct_cross_support`](MAISO6QuadraticSlices.lean) | The cross block of a symmetric outer product with diagonal left and right blocks has at most one nonzero entry. |
 | [`MAIS.O6QuadraticSlices.compression_cross_support`](MAISO6QuadraticSlices.lean) | The linearized block constraints at a singleton phase force the cross block to vanish away from the singleton. |
 | [`MAIS.O6QuadraticSlices.productWindow_slice_volume`](MAISO6QuadraticSlices.lean) | For $x\ne0$, the slice $\{y:|xy+c|\le\delta\}$ has length $2\delta/|x|$ when $\delta\ge0$. |
+| [`MAIS.O6FourierShapes.doubled_right_eq`](MAISO6FourierShapes.lean) | The reflected identity for the trace-corrected doubled codes. |
+| [`MAIS.O6FourierShapes.mean_plane_defect_det`](MAISO6FourierShapes.lean) | The determinant of the difference between the orthogonal auxiliary and principal mean maps. |
+| [`MAIS.O6FourierShapes.doubled_phase_increments_eq_zero`](MAISO6FourierShapes.lean) | The two transverse doubled phase tests determine ratio and angle increments. |
 
-`lake build MAISO6` and direct `lean --trust=0` checks of both modules passed. The axiom reports list `propext`, `Classical.choice` and `Quot.sound`. The remaining formalization steps for the [high-width proof](../MAIS-O6/HIGH-WIDTH-COUNTEREXAMPLE.md) are product-cube integration and the Gaussian characteristic-function estimate, the regular parameter construction in the existing O6 statement, and the deductions for the local volume exponent. The [upstream O6 problem statement](https://github.com/cslib-community/cslib-frontier/pull/8874) supplies the network and LLC definitions and the theorem for using a certified separation.
+The probe and slice modules passed `lake build MAISO6`. All three modules passed direct `lean --trust=0` checks. The axiom reports list `propext`, `Classical.choice` and `Quot.sound`. The remaining formalization steps for the [high-width proof](../MAIS-O6/HIGH-WIDTH-COUNTEREXAMPLE.md) are product-cube integration and the Gaussian characteristic-function estimate, the regular parameter construction in the existing O6 statement, and the deductions for the local volume exponent. The [upstream O6 problem statement](https://github.com/cslib-community/cslib-frontier/pull/8874) supplies the network and LLC definitions and the theorem for using a certified separation.
 
 ## O48 and O49 clipping witnesses
 
