@@ -1,5 +1,7 @@
 # A dense-regime jump at the second planar packing cap
 
+The [exact four-line comparison](DENSE-FOUR-LINE-CAP.md) determines the dense global minimizer at this cap and its continuation to sufficiently small positive sparsity.
+
 Put \(r=1/\sqrt2\). For \(0<S\le10^{-6}\), the planar
 frontier with \(m\ge4\) features has a strict downward jump at \(c=r\).
 In particular this applies to the five-feature frontier. The proof compares
