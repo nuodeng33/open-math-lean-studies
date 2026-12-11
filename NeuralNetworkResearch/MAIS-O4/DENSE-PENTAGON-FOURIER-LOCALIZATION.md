@@ -135,6 +135,8 @@ P_5(S,c)=P_4(S,c)+q/3-q^2/4 .
 \]
 Indeed, a zero column removes the corresponding input from the other rows and permits its own row to use the constant prediction \(q/2\). At the cap \(h\) there is no jump from the left. For any optimal fit with \(k\le4\) nonzero columns, interpolate its projective gaps toward equal gaps \(\pi/k>\pi/5\), keeping its lengths and choosing the signs continuously. The resulting fits have caps strictly below \(h\) and converge in loss to the optimum at \(h\). For \(k\le1\) the fit already works at every cap.
 
+The [padding-stability comparison](DENSE-FIVE-CRITICAL-CAP.md) uses this exclusion to prove \(c^*(m,2,S)>\cos(\pi/5)\) for every \(m\ge5\) and sufficiently small \(S\).
+
 ## 5. An algebraic endpoint of the dense no-jump interval
 
 Below \(h\), planar packing permits at most four nonzero columns. Thus the left limit of \(P_5(S,c)\) at \(h\) is \(P_4(S,h)+v(S)\), by the same projective-gap interpolation for four or fewer nonzero columns. The third-cap jump is therefore

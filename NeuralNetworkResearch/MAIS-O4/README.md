@@ -14,6 +14,7 @@ The [finite stationary-value selector](PLANAR-STATIONARY-FRONTIER.md) gives an e
 | \(0.62499\le q\le0.67624\), all three-feature caps | [Continuous equilateral plateau with moving reference](THREE-FEATURE-ANISOTROPY-COMPENSATION.md#continuous-extension-through-activation-067624) and \(c^*=1/2\). |
 | \(0.72\le q\le0.785\) at the four-line cap | [Exact five-feature plateau](SECOND-CAP-ROW-REDUCTION.md) across \(1/\sqrt2\). |
 | \(0\le S\le10^{-8}\) at the five-line cap | [Left continuity and four-feature reduction](DENSE-PENTAGON-FOURIER-LOCALIZATION.md), with \(P_5=P_4+v\) at the cap and on a short right interval. |
+| Dense limit, \(m\ge5\) | [Critical coherence strictly above the five-line cap](DENSE-FIVE-CRITICAL-CAP.md), with a strict loss decrease when adding a fifth column at every dense four-feature optimizer of cap \(\cos(\pi/5)\). |
 | Dense four-line cap | [Exact dense optimizer](DENSE-FOUR-LINE-CAP.md) and [analytic right-hand switches](DENSE-FOUR-LINE-RIGHT.md). |
 
 The [planar jump classification](PLANAR-CONTINUITY-AND-SWITCH.md) restricts jumps to packing caps. The [fixed-sparsity endpoint expansion](FIXED-SPARSITY-NONANALYTIC-ENDPOINT.md) disproves part (2) via a nonzero \((1-c)^{3/2}\) term as \(c\) tends to one.
@@ -37,6 +38,8 @@ python -B NeuralNetworkResearch/MAIS-O4/verify_planar_stationary_frontier.py
 python -B NeuralNetworkResearch/MAIS-O4/verify_extended_sparse_three_cap.py
 python -B NeuralNetworkResearch/MAIS-O4/verify_one_excess_sparse_cap.py
 node NeuralNetworkResearch/MAIS-O4/verify_dense_pentagon_fourier.cjs
+python -B NeuralNetworkResearch/MAIS-O4/verify_dense_five_critical_cap_ratios.py
+node NeuralNetworkResearch/MAIS-O4/verify_dense_five_critical_cap.cjs
 ~~~
 
 The theorem pages give the full replay for each activation cover, including the higher-activation tier tables for [0.88 to 0.90](ROW-EFFICIENCY-Q88-Q90.md), [0.90 to 0.91](ROW-EFFICIENCY-Q90-Q91.md), and [0.91 to 0.94](ROW-EFFICIENCY-Q91-Q935.md). The [Lean index](../Formal/README.md#o4-packing-and-row-efficiency) identifies the verified rank, stress, sparse-input transfer, and row-deficit lemmas.
