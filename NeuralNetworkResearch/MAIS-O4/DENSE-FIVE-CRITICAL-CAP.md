@@ -1,6 +1,6 @@
 # The five-feature critical cap exceeds the regular pentagon cap near the dense limit
 
-Let \(h=\cos(\pi/5)\). For the planar tied ReLU problem, \(c^*(m,2,S)>h\) for every \(m\ge5\) and \(0\le S\le10^{-25}\). At \(S=0\), every four-feature optimizer at cap \(h\) admits a strict loss decrease by adding a fifth column to its mean-bias padding. The geometric and variational reductions are analytic. The moment-ratio monotonicities use exact polynomial sign checks, and the final two-coordinate exclusion uses outward interval arithmetic.
+Let \(h=\cos(\pi/5)\). For the planar tied ReLU problem, \(c^*(m,2,S)>h+10^{-11}\) for every \(m\ge5\) and \(0\le S\le10^{-25}\). At \(S=0\), every four-feature optimizer at caps in \([h,h+10^{-11}]\) admits a strict loss decrease by adding a fifth column to its mean-bias padding. The geometric and variational reductions are analytic. The moment-ratio monotonicities use exact polynomial sign checks, and the final two-coordinate exclusion uses outward interval arithmetic.
 
 The inherited premises are the [dense no-five theorem at \(h\)](DENSE-PENTAGON-FOURIER-LOCALIZATION.md), the [strict square trial and all-cap bound on three stored columns](DENSE-FOUR-LINE-CAP.md), and the [universal dense row and bias envelopes](DENSE-PENTAGON-CAP.md). The latter apply to three partner inputs by appending one zero coefficient.
 
@@ -232,7 +232,9 @@ is an interior algebraic number. It is the right endpoint of the initial interva
 
 ### Explicit positive-sparsity interval
 
-The quantitative replay uses \(\eta=10^{-10}\). Fix a dense optimizer \(W\) of \(P_{4,2,0}(h)\) and give the fifth row its mean bias at zero length. Let \(F=\sum_{i=1}^4 w_iw_i^\top\), \(v=1/12\), and put \(t^2=\eta/12\). On adding \(z=t\xi\), \(\|\xi\|=1\), keep the old centered biases fixed and the new score mean equal to \(1/2\). The initial common-scale bound gives \(\operatorname{tr}F<2.278\) before assuming padding stability. Thus the new row is uniformly affine for \(t\le.002\), with loss change \(v[-2t^2+z^\top Fz+t^4]\).
+The quantitative replay uses \(\eta=10^{-10}\) and \(h_+=h+10^{-11}\). Fix a cap \(c\in[h,h_+]\) and a dense optimizer \(W\) of \(P_{4,2,0}(c)\). The square trial is feasible at every such cap, so the same gain budget and stationarity conditions apply. In the angular comparisons of Section 3, replace \(\pi/5\) by \(\arccos h_+\). Each pair of same-side neighbors still has one angle at least \(\arccos h_+\) and the other at least \(2\arccos h_+\), and three neighbors cannot lie on a single side. The [right-cap no-five bound](DENSE-PENTAGON-FOURIER-LOCALIZATION.md#rounding-the-cap-to-the-regular-pentagon-cap) gives \(P_{5,2,0}(c)=P_{4,2,0}(c)+v\) throughout this range.
+
+Give the fifth row its mean bias at zero length. Let \(F=\sum_{i=1}^4 w_iw_i^\top\), \(v=1/12\), and put \(t^2=\eta/12\). On adding \(z=t\xi\), \(\|\xi\|=1\), keep the old centered biases fixed and the new score mean equal to \(1/2\). The initial common-scale bound gives \(\operatorname{tr}F<2.278\) before assuming padding stability. Thus the new row is uniformly affine for \(t\le.002\), with loss change \(v[-2t^2+z^\top Fz+t^4]\).
 
 If \(\lambda_{\min}(F)<1-\eta\), choose its unit eigenvector for \(\xi\). The Jensen bound of Section 1 and the new-row formula give a total change at most \(-\eta t^2/6+v t^4\le-\eta^2/144\).
 
@@ -255,10 +257,10 @@ Otherwise choose a partner with old off magnitude \(k\ge.009\). Conditioning on 
 \]
 The four old-row remainders and the new-row term \(v t^4\) are at most \(t^4\), since \(4(1.96)/(960\cdot.009)+1/12<1\). Hence the improved dense trial satisfies
 \[
-L_0(W,z)-P_{5,2,0}(h)\le-\eta t^2/6+t^4=-\eta^2/144 .
+L_0(W,z)-P_{5,2,0}(c)\le-\eta t^2/6+t^4=-\eta^2/144 .
 \]
 
-The trial has pointwise loss below \(50\) on \([0,1]^5\). Its frame trace is less than \(2.279\), so Cauchy–Schwarz bounds the absolute Gram row sums by \(\sqrt5\cdot2.279\). The centered score means are at most \(1/2\), and each prediction is below \(3.1\), giving loss below \(5(3.1)^2<50\). The all-active component bounds the capped sparse value below by \((1-S)^5P_{5,2,0}(h)\) and gives the trial a sparse loss upper bound \((1-S)^5 L_0(W,z)+50[1-(1-S)^5]\). For \(0\le S\le\eta^2/72000\), the dense improvement contributes strictly more than half its value. The extra sparse-support contribution is at most \(250S\le\eta^2/288\). Thus \(c^*(m,2,S)>h\) for every \(m\ge5\) and \(0\le S\le10^{-25}\). [Lean all-active comparison](../Formal/MAISSparseUniform.lean)
+The trial has pointwise loss below \(50\) on \([0,1]^5\). Its frame trace is less than \(2.279\), so Cauchy–Schwarz bounds the absolute Gram row sums by \(\sqrt5\cdot2.279\). The centered score means are at most \(1/2\), and each prediction is below \(3.1\), giving loss below \(5(3.1)^2<50\). The all-active component bounds the capped sparse value below by \((1-S)^5P_{5,2,0}(c)\) and gives the trial a sparse loss upper bound \((1-S)^5 L_0(W,z)+50[1-(1-S)^5]\). For \(0\le S\le\eta^2/72000\), the dense improvement contributes strictly more than half its value. The extra sparse-support contribution is at most \(250S\le\eta^2/288\). Thus \(c^*(5,2,S)>h_+\) for \(0\le S\le10^{-25}\). Since \(h_+<\cos(\pi/6)\), the same packing and padding argument gives the bound for every \(m\ge5\). [Lean all-active comparison](../Formal/MAISSparseUniform.lean)
 
 The quantitative command verifies 217 extra cells for \(T<1\), followed by 4,156 response boxes and 45,896 efficiency pieces. It leaves zero open boxes.
 

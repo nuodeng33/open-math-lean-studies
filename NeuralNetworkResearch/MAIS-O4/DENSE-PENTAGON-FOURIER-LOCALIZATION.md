@@ -116,7 +116,13 @@ Together with the prior inner and outer certificates, these five abutting slabs 
 
 Put \(h=\cos(\pi/5)\) and \(T=1/4-272/10^6\). The verified cover gives \(L_0\ge T\) for all five-nonzero fits at \(h\). The use of optimizing bias and common scale in the earlier compact reduction is justified even for a fixed all-five shape. The conditional own-row bound is larger than \(1/4\) when a squared column length is at least \(15\). Hence every fit with \(L_0<T\) has all squared lengths below \(15\), every Gram entry has magnitude at most \(15\), and its biases can be clamped to \([-75,77]\) without increasing its risk. An excessively negative bias always gives zero. A bias above \(77\) would give loss at least one on its row. Minimizing over the common scale of the fixed shape and the biases on this compact set attains a loss below \(T\). The scale is positive because the zero-scale loss is at least \(5/12\), and the strict length bound makes the minimum an interior scale optimum. The earlier compact reduction therefore applies to a minimizing configuration of the same shape. [Conditional own-row bound](ATTAINMENT-AND-PLANAR-JUMPS.md#1-a-common-compact-search-domain)
 
-The same bound yields a right interval of caps with \(L_0\ge T-10^{-7}\) for all five-nonzero fits. Otherwise one could take a sequence of five-nonzero fits with \(c\downarrow h\) and \(L_0<T-10^{-7}\). Their ordered projective gaps are at least \(\arccos c\) and sum to \(\pi\), so all five gaps converge to \(\pi/5\). Compactness of their lengths and clamped biases gives a limit on the regular projective lines. If some columns vanish in the limit, replace each vanished column by an arbitrarily small positive multiple of its regular line. The dense lower bound at \(h\) applies to these fits and transfers to their limit by continuity. This contradicts \(L_0\le T-10^{-7}\).
+### Rounding the cap to the regular pentagon cap
+
+For a fit on five features with \(a_i\le16\), loss at most \(1/4\), and cap \(c=h+d\le.82\), its projective gaps can be moved to cap \(h\), increasing the loss by at most \(3000d+9000000d^2\) under any input law on \([0,1]^5\). Order the projective angles of the \(k\ge2\) nonzero columns in an interval of length \(\pi\). Their gaps sum to \(\pi\) and are at least \(\arccos c\). To raise every gap to at least \(\arccos h\), transfer angle from the gaps with excess. The total transfer is at most \(k(\arccos h-\arccos c)\le10d\), by the mean value theorem on this cap range. Keeping one angle fixed, reconstruct the columns with their original orientation signs and lengths. Each angle moves by at most the total transfer. For \(k\le1\) the fit is already feasible at \(h\).
+
+The diagonal of the Gram stays fixed and each off entry moves by at most \(16\cdot20d=320d\). ReLU is 1-Lipschitz, so the prediction change in Euclidean norm is bounded pointwise by \(\sqrt5\cdot4\cdot320d<3000d\) for \(d>0\). The triangle inequality for the loss norm, which starts at at most \(1/2\), yields the asserted loss bound.
+
+This gives an explicit right interval \(h\le c\le h+10^{-11}\) with \(L_0\ge T-10^{-7}\) for all five-nonzero fits. Any fit violating that bound has \(a_i<15\) by the dense own-input bound above. Rounding to \(h\) keeps all five columns nonzero and increases its loss by less than \(10^{-7}\), contradicting the verified lower bound at \(h\).
 
 This comparison also persists on the explicit sparsity interval \(0\le S\le10^{-8}\). Keep the fixed square trial and set the fifth bias to \(1/2\). Its dense loss, including the fifth feature, is smaller than \(T-6\cdot10^{-7}\). In the square trial formula the required rational comparison is
 \[
@@ -129,13 +135,13 @@ q^5(T-6\cdot 10^{-7})+8(1-q^5),
 \]
 whereas every five-nonzero fit in the cap interval costs at least \(q^5(T-10^{-7})\). Here \(8(1-q^5)\le40S\le4\cdot10^{-7}<q^5(5\cdot10^{-7})\). [Four-column square trial](DENSE-SECOND-CAP.md#four-feature-trial) · [Lean-checked all-active transfer bounds](../Formal/MAISSparseUniform.lean)
 
-Let \(P_k(S,c)\) be the optimal capped loss in the planar problem with \(k\) features. For \(S\in[0,10^{-8}]\) and \(c\) in a sufficiently short closed interval to the right of \(h\), the strict comparison forces
+Let \(P_k(S,c)\) be the optimal capped loss in the planar problem with \(k\) features. For \(S\in[0,10^{-8}]\) and \(c\in[h,h+10^{-11}]\), the strict comparison forces
 \[
 P_5(S,c)=P_4(S,c)+q/3-q^2/4 .
 \]
 Indeed, a zero column removes the corresponding input from the other rows and permits its own row to use the constant prediction \(q/2\). At the cap \(h\) there is no jump from the left. For any optimal fit with \(k\le4\) nonzero columns, interpolate its projective gaps toward equal gaps \(\pi/k>\pi/5\), keeping its lengths and choosing the signs continuously. The resulting fits have caps strictly below \(h\) and converge in loss to the optimum at \(h\). For \(k\le1\) the fit already works at every cap.
 
-The [padding-stability comparison](DENSE-FIVE-CRITICAL-CAP.md) uses this exclusion to prove \(c^*(m,2,S)>\cos(\pi/5)\) for every \(m\ge5\) and sufficiently small \(S\).
+The [padding-stability comparison](DENSE-FIVE-CRITICAL-CAP.md) uses this exclusion to prove \(c^*(m,2,S)>\cos(\pi/5)+10^{-11}\) for every \(m\ge5\) and \(0\le S\le10^{-25}\).
 
 ## 5. An algebraic endpoint of the dense no-jump interval
 
