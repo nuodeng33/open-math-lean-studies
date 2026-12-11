@@ -1,0 +1,28 @@
+Local execution receipt, 2026-12-11
+Command: python verify_pure_mask.py
+Exit status: 0
+Git blob SHA: bc90b4e424af5c0d60d65fc4eb9a195a0eba8086
+Remote blob identical to executed local source.
+
+Exact pure-mask updates: 4800 initial states outside old readout-dominance region: 240
+Exact singleton phase identities: 4096
+L= 4 probe-tied rays= 24 supporting= 2 persistent= 0 exceptional eps= 5
+  L=4 exact exceptional values: 4/11, 16/25, 48/67, 24/29, 13/14
+L= 5 probe-tied rays= 36 supporting= 2 persistent= 0 exceptional eps= 9
+L= 8 probe-tied rays= 84 supporting= 2 persistent= 0 exceptional eps= 23
+L= 16 probe-tied rays= 322 supporting= 2 persistent= 0 exceptional eps= 93
+  certified W full mass lower 0.06969258232508224 D-or-W width-two freezing mass lower 0.10589328623959195
+L= 4 cube N= 64 ratio J= 128 certified disjoint W mass >= 0.04871403498969329 old cone extra >= 0.005428880161446159 union extra >= 0.05413973272883155 accepted sign-cells 6747 14041 20724
+  exact dyadic union mass lower numerator / 2^48: 15238980008969
+  certified baseline lower (display) 0.3872174251725931 new one-unit lower 0.44135715790142466 width-two lower 0.1947961408308231
+  certified W full mass lower 0.07032785116692608 D-or-W width-two freezing mass lower 0.08533717205693364
+L= 8 cube N= 64 ratio J= 128 certified disjoint W mass >= 0.04909398061119674 old cone extra >= 0.005662305010332602 union extra >= 0.05475310319922144 accepted sign-cells 6559 14653 21148
+  exact dyadic union mass lower numerator / 2^48: 15411628447837
+  certified baseline lower (display) 0.35928827688511605 new one-unit lower 0.4140413800843375 width-two lower 0.17143026442214285
+  certified W full mass lower 0.07097700537308071 D-or-W width-two freezing mass lower 0.07594280818204337
+L= 16 cube N= 64 ratio J= 128 certified disjoint W mass >= 0.04950968703985836 old cone extra >= 0.005762653340177337 union extra >= 0.0552691579577278 accepted sign-cells 6445 14947 21328
+  exact dyadic union mass lower numerator / 2^48: 15556884948969
+  certified baseline lower (display) 0.3451294389645778 new one-unit lower 0.4003985969223056 width-two lower 0.16031903641735099
+ALL EXACT CHECKS PASS
+
+Scope: exact rational controlled updates, phase identities, exceptional ray enumeration and certified directional mass lower bounds; floating-point conversions are only for display. Analytic theorems in the companion note are not inferred from finite tests. The finite-freezing final-verdict probability algorithm has not been executed to high precision. General sign reversal and full positive-diversity probability convergence remain open. No Lean or independent referee review.
