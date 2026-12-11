@@ -246,19 +246,65 @@ function intervalCap(caps, p) {
     return point(Math.min(q(cap, units)[1], scale(p, 23, 100000)[1]));
 }
 
-function checkPositiveStationaryCap(p, ratios, cap) {
+function centeredPhi(beta, shift, fullMoment, second, H, C) {
+    return sub(scale(shift, -1, 12),
+        scale(add(mul(add(beta, point(1.5)), fullMoment), mul(add(H, C), second)), 1, 2));
+}
+
+function bracketMonotoneProfile(p, ratios, x2) {
+    // For p >= 11/20 the positive-intercept stationary equation is
+    // strictly decreasing, as proved in DENSE-PENTAGON-FOURIER-LOCALIZATION.md.
+    let lower = 0, upper = x2[1];
+    let nextForLower = upper, nextForUpper = lower;
+    const values = new Map();
+    function at(b) {
+        if (values.has(b)) return values.get(b);
+        const beta = point(b);
+        const fullMoment = scale(centeredMoment(scale(beta, -1), ratios, 3), 1, 3);
+        const second = centeredMoment(scale(beta, -1), ratios, 2);
+        const C = add(add(q(1, 3), scale(beta, 1, 2)), scale(fullMoment, 1, 2));
+        const H = sub(add(square(add(beta, point(0.5))), div(one, scale(p, 12))), fullMoment);
+        const phi = centeredPhi(beta, sub(beta, x2), fullMoment, second, H, C);
+        values.set(b, phi);
+        return phi;
+    }
+    for (let i = 0; i < 8; i++) {
+        const forLower = (lower + nextForLower) / 2;
+        const forUpper = (upper + nextForUpper) / 2;
+        if (at(forLower)[0] > 0) lower = forLower;
+        else nextForLower = forLower;
+        if (at(forUpper)[1] < 0) upper = forUpper;
+        else nextForUpper = forUpper;
+    }
+    return [lower, upper];
+}
+
+function checkPositiveStationaryCap(p, ratios, cap, centeredStationarity) {
+    assert(cap >= 0);
     const x2 = scale(sub(div(one, p), one), 1, 2);
     const center = scale(sum(ratios), 1, 2);
     const envelopeRatios = paddedEqualization(p, ratios);
     const squareBounds = ratios.map(square);
     const centerSquares = squareBounds.map(z => point((z[0] + z[1]) / 2));
     const G = add(point(0.25), scale(p, 1, 12));
-    const stack = [[-x2[1], sub(center, x2)[1]]];
+    const profileRange = centeredStationarity && p[0] >= q(11, 20)[1] ? bracketMonotoneProfile(p, ratios, x2) : [0, Infinity];
+    const shiftRange = [-x2[1], sub(center, x2)[1]];
+    if (centeredStationarity) {
+        shiftRange[1] = Math.min(shiftRange[1], 0);
+        if (Number.isFinite(profileRange[1])) {
+            const bracket = intersect(shiftRange, sub(profileRange, x2));
+            if (!nonempty(bracket)) return true;
+            shiftRange[0] = bracket[0];
+            shiftRange[1] = bracket[1];
+        }
+    }
+    const stack = [shiftRange];
     for (let evaluated = 0; stack.length; evaluated++) {
         if (evaluated >= 512) return false;
         const shift = stack.pop();
         if (!nonempty(shift)) continue;
-        const beta = positive(add(x2, shift));
+        const beta = intersect(positive(add(x2, shift)), profileRange);
+        if (!nonempty(beta)) continue;
         const M = scale(centeredMoment(scale(beta, -1), envelopeRatios, 3), 1, 3);
         const C0 = add(q(1, 3), scale(beta, 1, 2));
         const H0 = add(square(add(beta, point(0.5))), div(one, scale(p, 12)));
@@ -272,8 +318,10 @@ function checkPositiveStationaryCap(p, ratios, cap) {
             const second = centeredMoment(scale(beta, -1), ratios, 2);
             const C = add(C0, scale(fullMoment, 1, 2));
             const H = sub(H0, fullMoment);
-            const phi = sub(mul(scale(sub(one, second), 1, 2), H),
-                mul(C, add(add(beta, point(0.5)), scale(second, 1, 2))));
+            const phi = centeredStationarity
+                ? centeredPhi(beta, shift, fullMoment, second, H, C)
+                : sub(mul(scale(sub(one, second), 1, 2), H),
+                    mul(C, add(add(beta, point(0.5)), scale(second, 1, 2))));
             if (phi[0] > 0 || phi[1] < 0) continue;
         }
         if (width <= 0.01 && centeredExcessBound(squareBounds, centerSquares, shift) < cap) continue;
@@ -284,7 +332,7 @@ function checkPositiveStationaryCap(p, ratios, cap) {
     return true;
 }
 
-function checkActualOffCaps(caps, shape, target) {
+function checkActualOffCaps(caps, shape, target, centeredStationarity = false) {
     const rows = [];
     for (let i = 0; i < 5; i++) {
         const bound = intervalCap(caps, shape.p[i])[1];
@@ -312,7 +360,7 @@ function checkActualOffCaps(caps, shape, target) {
     const assigned = proposal(low);
     assert(sum(assigned.map(point))[1] < target);
     return rows.every((row, i) =>
-        !row.active || assigned[i] >= row.bound || checkPositiveStationaryCap(row.p, row.ratios, assigned[i]));
+        !row.active || assigned[i] >= row.bound || checkPositiveStationaryCap(row.p, row.ratios, assigned[i], centeredStationarity));
 }
 
 function certifyHighAnisotropy(caps, lowRho, highRho, profiles = false, reciprocal = false) {
@@ -392,4 +440,4 @@ function verifyOuterBounds() {
 }
 
 if (require.main === module) console.log(JSON.stringify(verifyOuterBounds()));
-module.exports = {verifyOuterBounds, certifyRowCaps};
+module.exports = {verifyOuterBounds, certifyRowCaps, intervalCap, checkActualOffCaps};
