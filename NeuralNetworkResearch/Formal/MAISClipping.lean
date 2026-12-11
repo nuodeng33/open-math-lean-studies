@@ -1,4 +1,5 @@
 import MAISReLU
+import Mathlib.Analysis.Convex.Integral
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Tactic
 
@@ -31,6 +32,60 @@ def clippedLoss (q x y : ℝ) : ℝ :=
 
 def scaledLoss (t x y : ℝ) : ℝ :=
   (x - relu (t * (x - y))) ^ 2 + (y - relu (t * (y - x))) ^ 2
+
+/-- The gain from clipping an affine score to zero. -/
+theorem clipping_gain_identity (x z : ℝ) :
+    (x - z) ^ 2 - (x - relu z) ^ 2 = relu (-z) ^ 2 + 2 * x * relu (-z) := by
+  rcases le_total z 0 with hz | hz
+  · rw [relu, max_eq_left hz, relu, max_eq_right (neg_nonneg.mpr hz)]
+    ring
+  · rw [relu, max_eq_right hz, relu, max_eq_left (neg_nonpos.mpr hz)]
+    ring
+
+/-- The clipping gain is convex in the score for a nonnegative target. -/
+theorem clipping_gain_convex {x : ℝ} (hx : 0 ≤ x) :
+    ConvexOn ℝ univ (fun z : ℝ => relu (-z) ^ 2 + 2 * x * relu (-z)) := by
+  refine ⟨convex_univ, ?_⟩
+  intro z _ w _ a b ha hb hab
+  let u := relu (-z)
+  let v := relu (-w)
+  let r := relu (-(a * z + b * w))
+  change r ^ 2 + 2 * x * r ≤ a * (u ^ 2 + 2 * x * u) + b * (v ^ 2 + 2 * x * v)
+  have hu : 0 ≤ u := le_max_left _ _
+  have hv : 0 ≤ v := le_max_left _ _
+  have hr : 0 ≤ r := le_max_left _ _
+  have hzu : -z ≤ u := le_max_right _ _
+  have hwv : -w ≤ v := le_max_right _ _
+  have hrs : r ≤ a * u + b * v := by
+    apply max_le (add_nonneg (mul_nonneg ha hu) (mul_nonneg hb hv))
+    linarith only [mul_le_mul_of_nonneg_left hzu ha, mul_le_mul_of_nonneg_left hwv hb]
+  have hg : a * u ^ 2 + b * v ^ 2 - (a * u + b * v) ^ 2 = a * b * (u - v) ^ 2 := by
+    linear_combination -(a * u ^ 2 + b * v ^ 2) * hab
+  calc
+    _ ≤ (a * u + b * v) ^ 2 + 2 * x * (a * u + b * v) :=
+      add_le_add (pow_le_pow_left₀ hr hrs _) (mul_le_mul_of_nonneg_left hrs (by positivity))
+    _ ≤ _ := by nlinarith only [hg, mul_nonneg (mul_nonneg ha hb) (sq_nonneg (u - v))]
+
+/-- A mean-preserving random score raises clipped risk by at most its affine-risk increase. -/
+theorem integral_clipped_loss_le_of_affine_control {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} [IsProbabilityMeasure μ] {score : Ω → ℝ} {x z V : ℝ}
+    (hx : 0 ≤ x) (hscore : Integrable score μ) (hmean : (∫ y, score y ∂μ) = z)
+    (haff : Integrable (fun y => (x - score y) ^ 2) μ)
+    (hgain : Integrable (fun y => relu (-score y) ^ 2 + 2 * x * relu (-score y)) μ)
+    (hbound : (∫ y, (x - score y) ^ 2 ∂μ) ≤ (x - z) ^ 2 + V) :
+    (∫ y, (x - relu (score y)) ^ 2 ∂μ) ≤ (x - relu z) ^ 2 + V := by
+  have hcontinuous : Continuous (fun s : ℝ => relu (-s) ^ 2 + 2 * x * relu (-s)) := by
+    unfold relu
+    fun_prop
+  have hJensen := (clipping_gain_convex hx).map_integral_le hcontinuous.continuousOn
+    isClosed_univ (by simp) hscore hgain
+  rw [hmean] at hJensen
+  have heq (y : Ω) : (x - relu (score y)) ^ 2 =
+      (x - score y) ^ 2 - (relu (-score y) ^ 2 + 2 * x * relu (-score y)) := by
+    linarith only [clipping_gain_identity x (score y)]
+  simp_rw [heq]
+  rw [integral_sub haff hgain]
+  linarith only [hJensen, hbound, clipping_gain_identity x z]
 
 private theorem relu_sq_error_le {x p : ℝ} (hx : 0 ≤ x) :
     (x - relu p) ^ 2 ≤ (x - p) ^ 2 := by
@@ -496,6 +551,7 @@ theorem o48_near_alignment_witness (s δ : ℝ) (hs : 0 < s) (hs' : s < 1)
     exact_mod_cast (Nat.add_sub_of_le hr_le)
   simpa only [hcount] using o48_block_bound s hs.le hs'.le r (m - k - r)
 
+#print axioms integral_clipped_loss_le_of_affine_control
 #print axioms clipped_pair_bound
 #print axioms scaled_pair_expectation
 #print axioms o49_block_witness
