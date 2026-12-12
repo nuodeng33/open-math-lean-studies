@@ -173,6 +173,13 @@ No new publication is claimed. The main question remains open.
   training gate is at most a prescribed multiple of the joint
   readout magnitude. The step bound depends on that multiple.
   Unbounded growth dominated by large activations remains open.
+* [A necessary wrong activation](MACROSCOPIC-WRONG-GATE.md)
+  for two infinitely reversing survivors needs no readout
+  cap. On the tail at large norm, every row carrying a
+  prescribed positive fraction of the joint norm in its
+  hidden vector must see both labels and have a wrong
+  gate larger than a fixed multiple of its own readout
+  magnitude. The step can depend on the prescribed fraction.
 * [First passage on the active residual clock](RESIDUAL-CLOCK-FIRST-PASSAGE.md)
   bounds the whole historical squared norm and the sum of
   squared steps for two reversing units by a charge restricted
