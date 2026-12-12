@@ -11,6 +11,12 @@ notes and do not establish that full joint asymptotic.
   additions in $O((m+q+1)\log((m+2)/\delta))$ rules.
   This is useful when several tables must fit in a
   prescribed interval of an ordinary grammar.
+* [All ordinary suffix orientations](ORDINARY-SUFFIX-PARITY.md)
+  give both decision bits with arbitrary flips and arbitrary
+  unequal children in $O(m^{13/7}\log^3(m+2))$ literal units.
+  This removes the previous restriction on dense forks and
+  logarithmic edge span. It leaves unrestricted internal
+  prefix clipping and the joint bound for $F$ open.
 * [One free operation and a progression of codes](PROGRESSION-EDIT.md)
   gives a direct linear conversion from a single editable
   digit multiplication, or a linked set of digit-one
