@@ -50,6 +50,13 @@ No new publication is claimed. The main question remains open.
   At both 2% and 20% diversity only positive-probe first deaths
   contribute. At other diversities a bounded switching event may
   also contribute within the listed intervals.
+* [Almost-sure finite decision at positive diversity](POSITIVE-DIVERSITY-FINITE-DECISION.md)
+  gives a two-sided computation under a small-step promise at width
+  one. It covers all real $0<\varepsilon<28/55$ at length four,
+  $0<\varepsilon<110/239$ at length five and $0<\varepsilon<16/37$
+  at length six, including [the negative-probe endpoint at $6/19$](L6-SIX-NINETEENTHS.md).
+  The [interval implementation](o8_positive_decision.py) uses exact
+  rational inputs. The cost of fine grids is high.
 * [Two returns at the switching boundary](WEAK-RETURNS-AND-CURVATURE.md)
   remove the arithmetic test for mixed double ties. For every
   fixed $\delta>0$ the bounded positive switching term at lengths
@@ -176,6 +183,8 @@ python -B verify_o8_stopping.py
 python -B verify_o8_switch_returns.py
 python -B verify_o8_odd_returns.py
 python -B verify_o8_quiet_stretches.py
+python -B verify_o8_positive_decision.py
+python -B o8_positive_decision.py --replay
 python -B verify_o8_mixed_fans.py
 python -B verify_o8_length_six_pairs.py
 python -B verify_o8_multi_live.py
