@@ -6,6 +6,13 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Literal formula outputs](LITERAL-PAIR-FORMULAS.md)
+  bypass a joint Boolean circuit under the Enderton
+  assumptions. Two ordinary grammar descriptions of
+  equal-length words suffice, even when the paired
+  word is much larger. The proof charge is linear in
+  their joint rule count in addition to the one-row
+  test, measured in units. Arbitrary clipping remains.
 * [Reduction to two color probes](COLOR-PAIR-REDUCTION.md)
   replaces general activation masks by one selected
   color per side per job. A power saving of $\delta$
