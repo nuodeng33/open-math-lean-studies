@@ -50,6 +50,14 @@ No new publication is claimed. The main question remains open.
   At both 2% and 20% diversity only positive-probe first deaths
   contribute. At other diversities a bounded switching event may
   also contribute within the listed intervals.
+* **[A polynomial step condition with only a readout cap](POLYNOMIAL-READOUT.md).**
+  At width two, every positive diversity and every length,
+  $\eta H^{66}\le c$ gives convergence on a tail where the
+  readout norm is at most $H$. No hidden scale, curvature,
+  initial mask, subsequent signs or switch counts need to
+  be prescribed. The bound controls motion on finite capped
+  segments even if the readout later escapes. A bounded
+  endpoint does not alone determine the strict probe verdict.
 * [Two large hidden rows](LARGE-PAIR-BUDGET.md) admit a
   weighted gradient budget, even at arbitrarily small weight
   on the readout derivative. The mixed-start budget is now of
