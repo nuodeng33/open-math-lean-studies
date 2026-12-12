@@ -225,6 +225,7 @@ ALGEBRA_SCRIPTS = (
     "reflection_ratio.py",
     "reflection_first_split.py",
     "reflection_second_split.py",
+    "reflection_fifth_matrix.py",
     "quarter_jet.py",
     "quarter_inverse.py",
     "quarter_slots.py",
