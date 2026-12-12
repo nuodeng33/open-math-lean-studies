@@ -333,6 +333,12 @@ No new publication is claimed. The main question remains open.
   improves this to $h_2\ge K\eta$ at the same fixed-cap
   scope. A remaining positive-measure case must also have
   $A_1/A_2\le K'\eta$ on a set of positive lower density.
+* [Growing activation scales](MIXED-GROWING-SCALES.md)
+  exclude mixed pairs for $K\eta\le\|Q\|\le\delta\sqrt\eta$.
+  In particular the entire growing initial cap at width
+  two is now covered by the preceding reduction to a small
+  second height for the convergent mixed case. Its possible
+  positive probability remains unresolved.
 * The remaining tasks include unrestricted interacting survivors,
   other lengths, larger steps and effective
   evaluation at positive diversity. The new results are classical
