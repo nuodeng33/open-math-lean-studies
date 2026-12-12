@@ -214,6 +214,25 @@ def pencil(lb,lc,Y,typ):
     print("C type",typ,"homogeneous necessary-resultant gcd",g)
 
 
+def extra_sheets(bt):
+    from tail_signs import output
+    # At the common target q8=0 and S=1. Use exactly opposite low readouts.
+    b=bt[:]
+    assert b[17]==b[21]==b[22]==b[23]==b[24]==b[30]==0 and b[25]==1
+    assert b[18] and b[27:30]==[-b[i]%101 for i in (18,19,20)]
+    b[27:30]=[-b[i] for i in (18,19,20)]
+    other=b[:]
+    for i in (18,19,20):
+        other[i]=-b[i]
+        other[i+9]=b[i]
+    ct=b[:21]+[0,0,0,0,b[26],1,0,0,0,0]
+    assert b_output(other)==b_output(b)==output(ct,-1)
+    assert int(fastmat(other,b_output).det())==46
+    assert int(fastmat(ct,lambda u:output(u,-1)).det())==25
+    assert int(fastmat(other[:21]+ct[21:],lambda u:output(u,-1)).det())==25
+    print("Additional regular real B and ordered C solutions: 46, 25, 25.")
+
+
 def common():
     h=Q(2)
     k,j,minor=cross(tt,h)
@@ -226,6 +245,7 @@ def common():
     bt[26]=45
     cc[25]=(cc[25]+45)%101
     assert (39*45**2+100*45+52)%101==0 and (78*45+100)%101
+    extra_sheets(bt)
     Y=b_output(bt)
     assert all((a-b)%101==0 for a,b in zip(Y,boundary(cc,1)))
     mb=fastmat(bt,b_output)
