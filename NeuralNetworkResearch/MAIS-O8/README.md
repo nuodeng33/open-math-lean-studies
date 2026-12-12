@@ -61,6 +61,15 @@ No new publication is claimed. The main question remains open.
   no assumption on later radii or signs. The original Gaussian
   law has oscillation tending to zero as the step tends to zero.
   A fixed-step conclusion on its full support is still open.
+* **Stretched exponential bound on the Gaussian law.**
+  The [polynomial-cap estimate](POLYNOMIAL-CAP-DRIFT.md)
+  controls cumulative motion at any fixed finite width under
+  a readout and rectified activation cap $H$ for $\eta\le c H^{-38}$.
+  It permits arbitrary negative depths. For width two in the
+  three ranges above, the probability of failure to stabilize,
+  the oscillation and the upper-limit gap to the positive
+  stopping sum are all $O(\exp(-c'\eta^{-1/19}))$ with fixed
+  Gaussian scale. This still permits positive error at fixed step.
 * **A power bound on the original Gaussian law.** At width two
   in the same three ranges, the [growing-ball argument](GROWING-GAUSSIAN-BALLS.md)
   bounds the probability of failure to stabilize, the oscillation
@@ -357,6 +366,7 @@ python -B verify_o8_zero_overlap.py
 python -B verify_o8_uniform_pair.py
 python -B verify_o8_initial_cap.py
 python -B verify_o8_growing_balls.py
+python -B verify_o8_polynomial_cap.py
 python -B verify_tilted_probe.py
 ~~~
 
