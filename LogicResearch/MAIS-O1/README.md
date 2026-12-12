@@ -13,6 +13,12 @@ notes and do not establish that full joint asymptotic.
   with a successful near-shortest file the joint answer
   is comparable to its reflection spectrum cutoff.
   Substitutions forming the quotation can obstruct the test.
+* [Repeated copies with unrelated inserts](REPEATED-INSERT-PARITY.md)
+  cover ordinary suffix jobs when each longer second word
+  is built from two equal copies with short inserts.
+  With bounded insert lengths the cost is
+  $O(m^{9/5}\log^3(m+2))$ literal units even for dense
+  winning candidates and quadratic edge span.
 * [A length threshold on the second grammar alone](FRONTIER-PARITY.md)
   gives all ordinary suffix answers with arbitrary flips at
   $O(m^{9/5}L^3+m^{4/3}H^{1/3})$ literal units, where
