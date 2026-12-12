@@ -1,0 +1,81 @@
+# MAIS-O1 — quantitative Löb overhead
+
+The [problem](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O1.md)
+asks for the joint growth of $F(k,n)$ up to constant factors in the
+charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.25085227)
+is the earlier staircase result. The later results below are research
+notes and do not establish that full joint asymptotic.
+
+* [Adjacent jumps and exact levels](ADJACENT-JUMPS-AND-EXACT-LEVELS.md)
+  removes the finite-reflection assumption from the oscillation
+  conclusion. It gives exponentially many single-budget jumps and
+  exact floor-level solutions, simultaneous intersections and common
+  rows with two-coordinate jumps. It does not resolve the separate
+  cost of finite reflection.
+* [The near-quadratic argument](NEAR-QUADRATIC-CONVERSION.md) gives
+  the new substitution, branching and first-event proof costs under
+  its explicit natural implementation assumptions. The separate
+  [multiplier reuse argument](QUADRATIC-MULTIPLIER-REUSE.md)
+  replaces §7.2 to remove the remaining extra exponent for nonaligned
+  positional codes. The resulting **candidate** upper bound is
+  $O((k+2)^2)$ uniformly in $n$. The PA templates and actual checker
+  alignment remain proof-audit obligations. Independent AI checks of
+  the symbolic argument and finite replays are not an end-to-end PA
+  proof generator or Lean verification.
+
+## What the last available reflection length tells us
+
+Let $\rho(P)=\ell(\Box P\to P)$ and define the reflection spectrum
+cutoff
+\[
+ R(k,n)=\max\big(\{0\}\cup\{\rho(P): |P|\le n,\ \rho(P)\le k\}\big).
+\]
+This is computable by a bounded scan of raw files through $k$ only.
+Record the first budget for each distinct literal reflection conclusion
+and take the largest recorded budget. There is no search for a proof
+of $P$ in this definition. In particular the cutoff may be far smaller
+than $k$. The eligible sentences are unchanged on replacing $k$ by $R$.
+
+**Lower comparison.** Uniformly for sufficiently large $k,n$ one has
+$F(k,n)\ge cR(k,n)$ for a fixed $c>0$, without the candidate
+upper bound. If $R>0$, choose a sentence at that reflection length.
+By the [weakening calculation](ADJACENT-JUMPS-AND-EXACT-LEVELS.md),
+either its direct proof length is at least $R$ or it is at least
+$R-C(n+1+\lceil\log_2(R+2)\rceil)$. Thus for $R$ large and
+$n\le R/(4C)$, $F\ge R/2$. For $n>R/(4C)$ use
+[the counting lower bound](COMPRESSION-AND-CONSERVATIVE-SPEEDUP.md)
+$F(k,n)\ge c_0\min(k,n)$ and $R\le k$. Indeed exponentially many
+distinct short implication tautologies with binary data have
+reflection proofs linear in their data length and cannot all have
+shorter-than-a-fixed-fraction direct proofs over the finite alphabet.
+This also absorbs bounded positive $R$ and the case $R=0$ is immediate.
+
+Thus under the quadratic candidate,
+\[
+ cR(k,n)\le F(k,n)\le C'(R(k,n)+2)^2.
+\]
+In particular $\log(2+F)=\Theta(\log(2+R))$ then holds jointly.
+A universal linear unbounded-reflection conversion would give the
+stronger $F=\Theta(R)$ at the original inputs, with no rescaling of
+either budget and no smoothness assumption between jumps. Conversely
+a uniform upper bound $F\le C(R+1)$ in the joint large-input region
+would imply a linear conversion: apply it to any sentence with
+$k=\rho(P)$ and $n$ at least both its length and the sentence cutoff.
+Finitely many bounded reflection budgets are absorbed into the
+constant by Löb's theorem. This is a reduction, not a proof of
+linear conversion or a claim that no other asymptotic is possible.
+
+## Reproduction and publication status
+
+Run `python -B verify_near_quadratic.py` and
+`python -B verify_multiplier_reuse.py` from this directory.
+The checks cover finite join, binder and stream recurrences,
+finite product circuits, literal specialization and modular examples.
+Their limits are stated in the corresponding notes. No numerical
+experiment can certify the diagonal or asymptotic claims.
+
+The shared function and proof-length measure link the spectrum
+and conversion arguments directly. Keep both on the O1 research
+line, with the hypotheses and verification scope separated. The
+published version and original issue are unchanged while work on
+the full question continues.
