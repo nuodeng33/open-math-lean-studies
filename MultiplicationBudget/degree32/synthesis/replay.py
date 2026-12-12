@@ -151,6 +151,7 @@ ALGEBRA_SCRIPTS = (
     "even_axis_trigonal_finite_guard.py",
     "even_axis_trigonal_double_guard.py",
     "even_axis_zero_tenth.py",
+    "a_quartic_exceptional.py",
     "fixed_c_product_degree.py",
     "tilted_ninth.py",
     "balanced_elliptic_high.py",
