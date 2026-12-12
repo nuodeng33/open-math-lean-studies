@@ -231,6 +231,7 @@ ALGEBRA_SCRIPTS = (
     "reflection_sixth.py",
     "reflection_tenth.py",
     "reflection_tenth_31.py",
+    "reflection_balanced_31.py",
     "quarter_jet.py",
     "quarter_inverse.py",
     "quarter_slots.py",
