@@ -70,6 +70,10 @@ No new publication is claimed. The main question remains open.
   Its limiting probability gap on the full Gaussian law is
   at most $C\exp(-c\eta^{-1/19})$. The three length ranges
   do not have identical termination guarantees.
+  The [eight-coordinate calculation](WIDTH-TWO-INTERVALS.md)
+  uses rational intervals, with separate initial estimates for
+  the conditional and unrestricted probabilities. Its
+  small-step and termination promises remain explicit.
 * **Stretched exponential bound on the Gaussian law.**
   The [polynomial-cap estimate](POLYNOMIAL-CAP-DRIFT.md)
   controls cumulative motion at any fixed finite width under
@@ -365,6 +369,7 @@ python -B verify_o8_odd_returns.py
 python -B verify_o8_quiet_stretches.py
 python -B verify_o8_extreme_residuals.py
 python -B verify_o8_escape_decision.py
+python -B o8_pair_decision.py --replay
 python -B verify_o8_smaller_groups.py
 python -B verify_o8_forced_budget.py
 python -B verify_o8_two_reversers.py
