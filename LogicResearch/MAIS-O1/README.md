@@ -148,9 +148,16 @@ is $O((d+1)(k+2)^2/(\log(k+4))^{3/2})$. This improves the
 previous candidate for bounded $d$ and does not give an
 unrestricted improvement when $d$ grows too fast.
 
+[Competing events](COMPETING-FREE-EVENTS.md) remove the
+name restriction for **whole-subtree freeness**, sentencehood
+and ordinary absence tests. For substitutions whose replacement
+omits the variable being replaced, only a dynamic additive
+count remains beyond the name-independent checks. Substitution
+by a term such as $Sx$ for $x$ needs separate treatment.
+
 ## Reproduction and publication status
 
-Run `python -B verify_blocked_binders.py`, `python -B verify_interval_rank_routing.py`,
+Run `python -B verify_free_events.py`, `python -B verify_blocked_binders.py`, `python -B verify_interval_rank_routing.py`,
 `python -B verify_rank_map_decisions.py`, `python -B verify_periodic_stack.py`,
 `python -B verify_implicit_instantiation.py`,
 `python -B verify_axiom_noticing.py`,
