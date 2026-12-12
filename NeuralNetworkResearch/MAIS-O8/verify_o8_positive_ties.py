@@ -38,6 +38,10 @@ def test_ray(L, u, eps):
     power = certificate(L, eps)
     eta = Q(1, 1 << power)
     assert 4*eta*B < delta/4 and 16*(eta*B)**2*n2(full) < b_sq
+    # Additional uniform-step check on the length-four data.
+    if L == 4:
+        cap = Q(1, 512*B**3)
+        assert 4*cap*B < delta/4 and 16*(cap*B)**2*n2(full) < b_sq
     print(eps, "ray", u, "masks", len(masks), "slope loss", delta, "exponent", power)
     return len(X)*len(masks)
 

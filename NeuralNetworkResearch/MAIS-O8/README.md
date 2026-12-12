@@ -29,6 +29,9 @@ No new publication is claimed. The main question remains open.
   four, [the combined proof](LENGTH-FOUR-SELECTION.md) covers
   **every** $0<\varepsilon\le1$ for sufficiently small fixed step
   depending on the diversity and any positive Gaussian scale.
+  The [uniform step certificate](LENGTH-FOUR-UNIFORM-STEP.md)
+  works on every closed positive-diversity interval. The sufficient
+  bounds are extremely conservative.
   The answer is the sum of the positive-probe first-death
   probabilities. No limit in the step parameter is taken. The
   formula has no proved effective upper tail bound here. The proof
@@ -114,6 +117,7 @@ python -B verify_o8_period_two.py
 python -B verify_o8_near_critical.py
 python -B verify_o8_positive_ties.py
 python -B verify_o8_length_four.py
+python -B verify_o8_uniform_step.py
 python -B verify_o8_multi_live.py
 python -B verify_tilted_probe.py
 ~~~

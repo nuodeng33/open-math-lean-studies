@@ -158,8 +158,9 @@ the tail start or the case division. The small-step estimates in
 §5.1 of the persistent-ray analysis choose a cutoff depending on
 $\alpha$, then a step bound for this fixed cutoff. Taking the minimum
 of the finitely many sufficient bounds therefore gives the asserted
-quantifier order. This does not give a common bound as diversity
-varies. Dominated convergence proves (1).
+quantifier order. A [separate step calculation](LENGTH-FOUR-UNIFORM-STEP.md)
+gives a common sufficient bound on any closed range bounded away
+from zero. Dominated convergence proves (1).
 
 ## Reproduction and scope
 
