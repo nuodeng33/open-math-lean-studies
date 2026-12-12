@@ -281,6 +281,11 @@ No new publication is claimed. The main question remains open.
   including $q_-=0$. Thus the strict verdict for convergent
   pairs at $q_+\le1-\delta$ no longer needs an overlap condition
   in those three low-diversity ranges.
+* [Two simultaneous denominator-three gates](DOUBLE-ODD-RETURN.md)
+  have a null basin at length five in the stated low-diversity
+  range for convergent pairs with $q_+\le2-\delta$, at
+  sufficiently small steps. The proof gives a strict improvement
+  to the per-row odd word count even at different reset times.
 * The remaining tasks include unrestricted interacting survivors,
   other lengths, larger steps and effective
   evaluation at positive diversity. The new results are classical
@@ -390,6 +395,7 @@ python -B verify_o8_disjoint_scales.py
 python -B verify_o8_vanishing_rows.py
 python -B verify_o8_hidden_slice.py
 python -B verify_o8_coupled_returns.py
+python -B verify_o8_double_odd.py
 python -B verify_o8_zero_overlap.py
 python -B verify_o8_uniform_pair.py
 python -B verify_o8_initial_cap.py
