@@ -26,18 +26,19 @@ No new publication is claimed. The main question remains open.
   [the face enumeration](BOUNDED-OFFSETS-AND-DIAGONAL.md) and
   [the tilted barrier](TILTED-PROBE-BARRIER-AND-LIVE-SWITCHING.md).
 * **Ordinary positive-diversity limit for one neuron.** At length
-  four, for $0<\varepsilon<28/55$ except the nine values in
-  [the near-critical proof](LENGTH-FOUR-NEAR-CRITICAL.md), the
-  [middle-curvature exclusion](PERIOD-TWO-EXCLUSION.md) and
-  near-critical proof together exclude infinite reversals almost
-  surely. The answer is the sum of the positive-probe first-death
-  probabilities at fixed sufficiently small step, any Gaussian
-  scale. No limit in the step parameter is taken. The formula has
-  no proved effective upper tail bound here. The longer
-  [alternative argument](SINGLE-TIE-AND-PERSISTENT-RAY.md) is not
-  needed for this result.
+  four, [the combined proof](LENGTH-FOUR-SELECTION.md) covers
+  **every** $0<\varepsilon\le1$ for sufficiently small fixed step
+  depending on the diversity and any positive Gaussian scale.
+  The answer is the sum of the positive-probe first-death
+  probabilities. No limit in the step parameter is taken. The
+  formula has no proved effective upper tail bound here. The proof
+  includes the [positive multiple ties](POSITIVE-MULTIPLE-TIES.md),
+  [mixed triple tie](MIXED-FOUR-ELEVENTHS.md), and
+  [neutral opposite slopes](NEUTRAL-OPPOSITE-SLOPES.md).
+  It leaves open whether all readout reversals cease at diversities
+  where a reversing limit could have strictly negative probe gate.
 * The remaining tasks include more than one interacting live unit,
-  other lengths, the omitted diversities and steps, and effective
+  other lengths, larger steps and effective
   evaluation at positive diversity. The new results are classical
   and have no end-to-end Lean certificate. Independent AI proof
   checks covered the all-length probe lemma, alternation, two-step
@@ -66,10 +67,12 @@ Let $D_f$ denote eventual complete training death, with $F_{\rm final}$
 the frozen probe on that event. On $\{\tau<\infty\}\setminus D_f$
 let $Z$ denote the frozen probe offset from all other units,
 and $U_-$ the case of a negatively signed unbounded survivor on a
-tail. The latter forces the total probe to minus infinity. A
-positively signed unbounded survivor eventually contributes zero
+tail. The latter forces the total probe to minus infinity. An unbounded
+survivor has eventual fixed sign by the reversal endpoint theorem.
+A positively signed unbounded survivor eventually contributes zero
 by the tilted barrier. A bounded survivor contributes a quantity
-tending to zero, and at zero offset the single-neuron verdict
+tending to zero (by the endpoint theorem for infinitely many reversals,
+or signed separator summability otherwise), and at zero offset the single-neuron verdict
 excludes a positive indicator on a tail. Thus, writing $f_k$ for
 the total probe,
 \[
@@ -104,6 +107,8 @@ python -B verify_o8_probe_ties.py
 python -B verify_o8_alternation.py
 python -B verify_o8_period_two.py
 python -B verify_o8_near_critical.py
+python -B verify_o8_positive_ties.py
+python -B verify_o8_length_four.py
 python -B verify_tilted_probe.py
 ~~~
 
