@@ -165,6 +165,7 @@ ALGEBRA_SCRIPTS = (
     "a_linear_large.py",
     "a_linear_small.py",
     "a_quadratic_large.py",
+    "a_quadratic_axis.py",
     "ac_transverse_signs.py",
     "fixed_c_product_degree.py",
     "tilted_ninth.py",
