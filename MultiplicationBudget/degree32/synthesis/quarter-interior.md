@@ -1,5 +1,7 @@
 # 等权双方向扰动只需计两个端点
 
+本文涉及 \(N\) 的等式中，\(I_{\rm first}\) 指第一次反射的全部无穷远质量，见[双除法勘误](reflection-free-rows.md)。
+
 沿用[总交数和交换](quarter-bundle.md)以及[单线归约](quarter-self.md)。本文严格计算 \(kt\ne0\) 的内部。令两个主槽的剩余坐标为
 \[
      [s_1:m_1]=[x:l],\qquad [s_2:m_2]=[y:j],
@@ -10,7 +12,7 @@
 令 \(J_k,J_t\) 分别为 \([k:t]=[1:0],[0:1]\) 上的实际质量，仍限两标量同为零或同为非零。则
 \[
            d_{00}\equiv J_k+J_t,\qquad
-           N\equiv I_4+I_5+I_{\rm sec}+J_k+J_t\pmod2 .
+           N\equiv I_{\rm first}+I_{\rm sec}+J_k+J_t\pmod2 .
 \]
 这两个端点的提升仍需另算。这里 \(q\) 是底齐次元，\(\delta\) 是扰动量，不能把 \(q\) 当作独立输入。
 

@@ -2,17 +2,12 @@
 
 ## 当前定案条件
 
-**现只须判断两项之和。** [二次扭曲与极阶证明](quarter-twist.md)给出双方向映射的泛型复次数 \(d_{00}\) 为偶数。[原反射四次发散的两种奇方向](reflection-split.md)给出总质量 \(I_4\) 为偶数。[八阶矩阵](reflection-fifth-matrix.md)进一步证明 \(I_5=I_6\)。[平衡单项式源为空](reflection-balanced-31.md)后，第一次反射只剩末十二次因子的八次槽独自主导。记这一区的实际质量为 \(I_{8,\mathrm{solo}}\)。对题给有序 B 映射，现有
+**勘误。** [第一次反射的双除法漏掉两个自由系数](reflection-free-rows.md)，原 33 参数有正则反例。撤回此前对第一次反射的低位、四至十次分区和平衡单项式源的排除结论。保留[修正后的三次整性](reflection-fourth.md)及[完整十一行程序](reflection_free_rows.py)。现用 \(I_{\rm first}\) 表示第一次反射的全部无穷远质量，[有限中心定理](reflection-rank.md)和[双方向偶次数](quarter-twist.md)给出
 \[
- \boxed{\quad N\equiv I_{8,\mathrm{solo}}+I_{\rm sec},\qquad
- H_{\rm old}\equiv1+I_{8,\mathrm{solo}}+I_{\rm sec}\pmod2 .\quad}
+  N\equiv I_{\rm first}+I_{\rm sec},\qquad
+  H_{\rm old}\equiv1+I_{\rm first}+I_{\rm sec}\pmod2 .
 \]
-\(N\ge9890\) 是有序泛型次数的下界，\(H_{\rm old}\) 为原十次铅笔的八次高位发散总质量。**两项合计的奇偶和 \(d(6)\in\{30,32\}\) 仍未判定。** 若 \(I_{8,\mathrm{solo}}+I_{\rm sec}\) 奇，则一般实目标由共轭配对得到真实有序电路，从而 \(d(6)=32\)。若二者之和偶，仍须另外研究实像。
-
-|量|所属映射和已完成部分|尚需计算的区域|
-|---|---|---|
-|\(I_6\)|[第一次反射](current-parity.md#反射铅笔的独立结算)的有限固定中心贡献 \(d_0\)。已排除[低槽](reflection-small-tail.md)和[四次单独发散](reflection-split.md)的奇贡献。|只余 \(I_{8,\mathrm{solo}}\)。依次用[两轴及缺位](reflection-monomial.md)、[六次余式主导排除](reflection-sixth.md)、[十次主导区的 31 进证明](reflection-tenth-31.md)和[平衡双头排除](reflection-balanced-31.md)。|
-|\(I_{\rm sec}\)|[第二次反射](quarter-jet.md)在 \(G_0\) 上按 \(X^2\) 的奇偶分组。[全部有限固定中心](quarter-rank.md)恰贡献 \(d_{00}\equiv0\)。|这次反射中 \(G_0\) 的无穷远质量。等价地可直接判 \(d_0\) 的奇偶。|
+\(H_{\rm old}\) 为原十次铅笔的八次高位发散总质量。**原有序映射次数的奇偶与 \(d(6)\in\{30,32\}\) 仍未判定。** 若 \(N\) 奇则 \(d(6)=32\)。若 \(N\) 偶仍需另行研究实像。
 
 这两次反射使用不同的赋值。比较的是各自的总次数，不把具体分支逐个对应。独立的[一步加权极限](eighth-degree.md)给出 \(N=9+I_w,\ H_{\rm old}\equiv I_w\)。有限九点可以[同时为实](eighth-nine-real.md)，但仍缺 \(I_w\) 的奇偶。
 

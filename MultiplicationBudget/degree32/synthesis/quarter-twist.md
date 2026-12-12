@@ -1,13 +1,15 @@
 # 双方向映射的真实泛型次数为偶数
 
+本文涉及 \(N\) 的等式中，\(I_{\rm first}\) 指第一次反射的全部无穷远质量，见[双除法勘误](reflection-free-rows.md)。
+
 **定理。** [两次反射后的有序系数映射](quarter-jet.md) \(\mathcal H\) 的真实泛型复次数 \(d_{00}\) 是偶数。这个证明只用最高几个槽、方向交换和奇次域扩张。它不需要计算两端点、比值曲线或各个无穷远的交长。
 
 因此[原次数的现行结算](current-parity.md)变为
 \[
  \boxed{\displaystyle
  d_0\equiv I_{\rm sec},\quad
- N\equiv I_4+I_5+I_{\rm sec},\quad
- H_{\rm old}\equiv 1+I_4+I_5+I_{\rm sec}\pmod2 .}
+ N\equiv I_{\rm first}+I_{\rm sec},\quad
+ H_{\rm old}\equiv 1+I_{\rm first}+I_{\rm sec}\pmod2 .}
 \]
 \(I_{\rm sec}\) 属于从 \(G_0\) 到 \(\mathcal H\) 的那次反射。此处未证明它为偶，也没有推出原 \(N\) 的奇偶。结合以往结算，第三反射的全部奇异质量 \(I_{\rm sing}\) 以及[等权扰动](quarter-bundle.md)的 \(J_{\rm eq}\) 均为偶。
 

@@ -22,13 +22,13 @@
 \]
 这是因为最后一个表达式次数至多 11。因而 \(V-2t\) 的 6、5、3 槽仍是 \(A,B,\chi\)，用首一前缀关系知 \(\deg L\le6\)，第二商的常数变化不影响 \(M_*\)。把 \(D_*\) 除以 \(V-2t\) 的余式是 \(L+3tM_*+n\)，故它的 6、5、3 槽为 \(F,G,J+u\)。这些关系也可先用 \(\deg L\le7\) 推出 \(V-2t\)，再由前缀得到 \(L_7=0\)，没有循环依赖。
 
-现在用[双除法的四个高行](reflection-finite-d.md)，其中 \(\alpha\) 是另一个十二次因子减 \(D_*\) 的八次项。真实恒等式为
+现在用[补齐两个自由系数的四个高行](reflection-free-rows.md)，其中 \(\alpha\) 是另一个十二次因子减 \(D_*\) 的八次项。真实恒等式为
 \[
 \begin{split}
  P_{11}-2u&=\alpha h,\\
- P_{10}-2s&=-\alpha F,\\
- P_9-2(r+Au)&=\alpha(Ah-G),\\
- P_7-2(Cu+Bs+Ar)&=\alpha(Ch-J-u-(A-k)G-(B-l)F).
+ P_{10}-2s&=-\alpha F+e_2,\\
+ P_9-2(r+Au)&=\alpha(Ah-G)+e_1,\\
+ P_7-2(Cu+Bs+Ar)&=\alpha(Ch-J-u-(A-k)G-(B-l)F)+Be_2+Ae_1.
 \end{split}
 \]
 取第七行减去十一、十、九三行的 \(C-A^2,B,A\) 倍，得到
@@ -39,10 +39,6 @@
 \[
         (u-P_{11}/2)(u+J-kG-lF)+h N/2=0.
 \]
-这是整系数首一式，故 \(u\) 整。全程不除 \(h\) 或 \(\alpha\)。并且 \(2s=P_{10}+\alpha F,\ 2r=P_9-AP_{11}+\alpha G\)，所以凡 \(\alpha\) 整时另两个相对低位也整。
+这是整系数首一式，故 \(u\) 整。全程不除 \(h\) 或 \(\alpha\)。右边新增的两列在上述组合中精确消失。原一、二次位移仍然自由，不能从 \(\alpha\) 整推出它们整。
 
-**反射铅笔的结论。** 结合[低三槽几何排除](reflection-small-tail.md)和[仅常数发散时的奇偶定理](reflection-finite-d.md)，无穷远总贡献模二可只看以下互斥两区。
-1. \(D_*\) 的五次及以上槽有极点。
-2. 这些槽全整而四次槽有极点。三次槽已自动整。
-
-[系数及消元的精确脚本](reflection_fourth.py)从无约束的商余量核验四行左端及其线性组合。[Lean 引理](ReflectionFourth.lean)验证平移商恒等式及高行消元，整性结论使用上述经典论证。
+[完整推导和反例](reflection-free-rows.md) · [补齐自由系数的 Lean 消元](ReflectionFreeRows.lean)
