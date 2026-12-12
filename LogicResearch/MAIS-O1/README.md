@@ -6,6 +6,14 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* **[Separate groups for fork and offset](TWO-GROUP-FORKS.md).**
+  The unrestricted joint literal charge is now
+  $O(m^{13/7}\log^5(m+2))$ units. With the spectral one-row
+  bound and the stated aligned PA implementation hypotheses,
+  $F(k,n)=O((k+2)^{13/7}\log^{29/7}(k+4))$ uniformly in $n$.
+  A larger group finds the winner with a shared digit marker.
+  A smaller one carries the offsets. The joint lower bound
+  remains separated, and the PA templates are uncompiled.
 * [Charging the two boundary leaves](BOUNDARY-LEAF-CHARGE.md)
   reduces the signed sampled-table construction to
   $O(m^{5/3}\log^3(m+2))$ nodes. Internal copies use ordinary
