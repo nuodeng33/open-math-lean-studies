@@ -4,7 +4,9 @@ Let \(q=1-S\) and \(v=q/3-q^2/4\). The planar packing caps for three, four and f
 
 ## All-parameter scalar answers
 
-The [finite root formula](FINITE-ROOT-FORMULA.md) determines the loss at arbitrary caps and the first cap attaining the unrestricted loss by explicit polynomial coefficient signs and ordered univariate roots. It covers the two requested planar dimensions and general \(m>n\ge2\). The [fixed-sparsity obstruction](FIXED-SPARSITY-NONANALYTIC-ENDPOINT.md) disproves the closed-piece extension in part (2). The [first packing jump](SIMPLEX-JUMPS.md) shows discontinuity in every admissible dimension and sparsity. This is a candidate solution in the exact root sense. The coefficient table is large. Concrete regimes with more explicit formulas are recorded below.
+The [finite root formula](FINITE-ROOT-FORMULA.md) determines the loss at arbitrary caps and the first cap attaining the unrestricted loss by explicit polynomial coefficient signs and ordered univariate roots. It covers the two requested planar dimensions and general \(m>n\ge2\). The [fixed-sparsity obstruction](FIXED-SPARSITY-NONANALYTIC-ENDPOINT.md) disproves the closed-piece extension in part (2). The [first packing jump](SIMPLEX-JUMPS.md) shows discontinuity in every admissible dimension and sparsity. See the [independent proof checks and computation scope](ROOT-FORMULA-REVIEW.md). This is a candidate solution in the exact root sense. The coefficient table is large. Concrete regimes with more explicit formulas are recorded below.
+
+Two other formulas give the same quantities by convergent series. The [planar expansion](UNIFORM-PLANAR-SERIES.md) has a uniform quadratic resolution bound through the packing jumps. The [critical-cap expansion](CRITICAL-CAP-SERIES.md) gives increasing finite lower bounds in all dimensions. The [optimizer and phase-cell construction](OPTIMIZER-AND-PHASE-CELLS.md) recovers an actual minimizing encoder, support and saturation labels, also at ties.
 
 ## Planar frontiers
 
@@ -49,6 +51,7 @@ Run these from the repository root with Python and SymPy, or Node.js for the int
 
 ~~~text
 python -B NeuralNetworkResearch/MAIS-O4/verify_finite_root_formula.py
+python -B NeuralNetworkResearch/MAIS-O4/verify_uniform_planar_series.py
 python -B NeuralNetworkResearch/MAIS-O4/verify_stationary_gram.py
 python -B NeuralNetworkResearch/MAIS-O4/verify_dense_circuit.py
 python -B NeuralNetworkResearch/MAIS-O4/verify_planar_stationary_frontier.py

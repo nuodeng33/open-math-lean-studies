@@ -17,6 +17,8 @@ The current development project keeps imports at the level of proof modules. Lak
 
 ## O4 packing and row efficiency
 
+[Threshold transfer](MAISO4Threshold.lean) proves the joint strict-slack criterion on compact domains with continuous Gram coefficients and loss, plus the right-continuous profile and equality tests. Run `lake build +MAISO4Threshold` and `lake env lean --trust=0 MAISO4Threshold.lean`. The [axiom log](../MAIS-O4/review-logs/MAISO4Threshold-trust0.log) covers seven declarations. The full [root formula](../MAIS-O4/FINITE-ROOT-FORMULA.md) uses a classical proof of the signed perturbation and trace calculation.
+
 | Lean theorem | Verified claim |
 | --- | --- |
 | [`MAIS.O4Continuation.exists_separated_cooptimum`](MAISO4Continuation.lean) | Strict improvements along an approaching sequence on a compact set have a limiting co-optimum outside the locally stable neighborhood. |
