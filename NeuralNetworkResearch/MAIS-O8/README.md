@@ -50,6 +50,13 @@ No new publication is claimed. The main question remains open.
   At both 2% and 20% diversity only positive-probe first deaths
   contribute. At other diversities a bounded switching event may
   also contribute within the listed intervals.
+* [A test on two training inputs](TWO-INPUT-OVERLAP.md)
+  gives a polynomial step condition $\eta H^{18}\le c$ for
+  width-two convergence with readout cap $H$. It suffices
+  to exclude a simultaneous large wrong activation and
+  a large weighted contribution on a shared light input of
+  the same smaller row. A separate condition covers arbitrary
+  finite widths without any bound on negative margins.
 * [Lagged loss comparisons](LAGGED-DEEP-GAIN.md) bound squared
   residual mass on deep gates at any fixed finite width, with
   arbitrary hidden heights and changing masks. The error is
