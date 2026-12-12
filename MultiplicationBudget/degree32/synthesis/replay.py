@@ -227,6 +227,7 @@ ALGEBRA_SCRIPTS = (
     "quarter_inverse.py",
     "quarter_slots.py",
     "quarter_rank.py",
+    "quarter_bundle.py",
     "eighth_degree.py",
     "eighth_weights.py",
     "eighth_normal.py",
