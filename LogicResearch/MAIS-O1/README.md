@@ -11,6 +11,11 @@ notes and do not establish that full joint asymptotic.
   additions in $O((m+q+1)\log((m+2)/\delta))$ rules.
   This is useful when several tables must fit in a
   prescribed interval of an ordinary grammar.
+* [Arbitrary intervals on ordinary masters](ORDINARY-INTERVAL-WINNERS.md)
+  allow independently shifted starts and ends supplied by
+  a joint signed addition graph. All orders and flips cost
+  $O(m^{63/32}\log^3(m+2))$ literal proof units. This
+  handles external clipping on both masters at once.
 * [All ordinary suffix orientations](ORDINARY-SUFFIX-PARITY.md)
   give both decision bits with arbitrary flips and arbitrary
   unequal children in $O(m^{13/7}\log^3(m+2))$ literal units.
