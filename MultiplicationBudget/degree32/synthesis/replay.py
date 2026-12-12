@@ -185,6 +185,8 @@ ALGEBRA_SCRIPTS = (
     "a_critical_hankel.py",
     "a_polar_cubic.py",
     "a_balanced_zero_index.py",
+    "a_polar_axis.py",
+    "a_polar_dominant.py",
     "c_finite_projection.py",
     "c_constant_projection.py",
     "c_horizontal_null.py",
