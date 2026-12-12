@@ -173,6 +173,12 @@ No new publication is claimed. The main question remains open.
   training gate is at most a prescribed multiple of the joint
   readout magnitude. The step bound depends on that multiple.
   Unbounded growth dominated by large activations remains open.
+* [One-sided changes near the gate threshold](CLIPPED-GATE-DRAWDOWNS.md)
+  replace the weak row's linear residual weight by its square
+  on selected cancellation blocks. Besides the readout drawdowns,
+  the estimate charges only adverse changes of clipped weak
+  preactivations. It permits large unmeasured excursions far from
+  zero. The accumulated cost over many blocks remains open.
 * [Grouped displacement](GROUPED-DISPLACEMENT.md) and
   [one-sided squared-readout changes](GROUPED-DRAWDOWN.md)
   allow a long cancellation interval to be paid by
