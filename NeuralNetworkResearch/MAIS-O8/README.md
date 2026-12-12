@@ -50,6 +50,13 @@ No new publication is claimed. The main question remains open.
   At both 2% and 20% diversity only positive-probe first deaths
   contribute. At other diversities a bounded switching event may
   also contribute within the listed intervals.
+* [Two large hidden rows](LARGE-PAIR-BUDGET.md) admit a
+  weighted gradient budget, even at arbitrarily small weight
+  on the readout derivative. The mixed-start budget is now of
+  order $A_0^2/H^6$. A correct-only start needs no such bound.
+  With [one smaller row and one high activation](LABEL-DISPARITY.md),
+  a finite height gap and a truncated readout potential bound
+  the residual sum without any assumption on the initial signs.
 * [Mixed switches through changes of row and sign](SWITCH-RADIAL-TRANSFERS.md)
   allow either readout to become the larger one and remove the
   cumulative linear residual budget of the preceding result.
