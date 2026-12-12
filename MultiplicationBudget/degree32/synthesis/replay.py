@@ -177,6 +177,7 @@ ALGEBRA_SCRIPTS = (
     "a_orientation.py",
     "a_real_finite_flag.py",
     "a_real_physical.py",
+    "a_horizontal_index.py",
     "c_finite_projection.py",
     "c_constant_projection.py",
     "c_horizontal_null.py",
