@@ -222,7 +222,7 @@ ALGEBRA_SCRIPTS = (
     "reflection_free_second.py",
     "reflection_free_fifth.py",
     "reflection_free_fifth_pole.py",
-    "reflection_free_sixth.py", "reflection_free_sixth_layers.py", "reflection_sixth_packet.py",
+    "reflection_free_sixth.py", "reflection_free_sixth_layers.py", "reflection_sixth_packet.py", "reflection_sixth_wide.py", "reflection_sixth_wide.py",
     "reflection_rank.py",
     "reflection_chern.py",
     "reflection_constant.py",
