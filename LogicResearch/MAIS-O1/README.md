@@ -120,9 +120,18 @@ assuming the checker accepts the instantiated formula without
 a separate paid field for the witness. The note records how
 the cost changes if the checker requires that field.
 
+[Typed stack actions](PERIODIC-STACK-FORMATION.md) give two
+sufficient compressed-size tests for joint formula formation.
+One uses signed lengths of periodic segments and the other
+a shared word grammar for all input and output stacks. With
+the listed binding certificates these give linear charges in
+their description size for the empty-prefix noticing test.
+The worst-case description size and general axiomhood remain open.
+
 ## Reproduction and publication status
 
-Run `python -B verify_implicit_instantiation.py`,
+Run `python -B verify_periodic_stack.py`,
+`python -B verify_implicit_instantiation.py`,
 `python -B verify_axiom_noticing.py`,
 `python -B verify_valuation_families.py`,
 `python -B verify_outer_support.py`, `python -B verify_axiom_support.py`,
