@@ -179,6 +179,7 @@ ALGEBRA_SCRIPTS = (
     "a_real_physical.py",
     "a_horizontal_index.py",
     "a_cubic_ends.py",
+    "a_positive_ends.py",
     "c_finite_projection.py",
     "c_constant_projection.py",
     "c_horizontal_null.py",
