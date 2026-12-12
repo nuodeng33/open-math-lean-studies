@@ -219,6 +219,7 @@ ALGEBRA_SCRIPTS = (
     "reflection_finite_d.py",
     "reflection_small_tail.py",
     "reflection_fourth.py",
+    "reflection_window.py",
     "dominant_octic_head.py",
 )
 
