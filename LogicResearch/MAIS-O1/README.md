@@ -6,6 +6,13 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Comparing two clipped masters by first exits](CLIPPED-EXIT-ORDER.md)
+  handles both internal truncations and either direction of
+  parity on aligned suffixes. Under the nonnegative
+  layer-length condition it removes the ordinary-master
+  restriction, with $O(m^{19/10}\log^5(m+2))$ literal
+  units in the square-root and relative-slack case.
+  General signed lengths remain a separate problem.
 * [Composing clipped paths on arithmetic progressions](STRIDED-PATHS.md)
   removes the job path assumption for one clipped master
   under a nonnegative length-graph condition. Suffix
