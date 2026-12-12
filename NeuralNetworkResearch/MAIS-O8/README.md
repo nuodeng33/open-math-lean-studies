@@ -173,6 +173,12 @@ No new publication is claimed. The main question remains open.
   training gate is at most a prescribed multiple of the joint
   readout magnitude. The step bound depends on that multiple.
   Unbounded growth dominated by large activations remains open.
+* [Affine constraints for fixed masks](FIXED-MASK-CONES.md)
+  remove the height ratio assumption for a geometric
+  class of pairs. At length four, exact arithmetic excludes
+  10,461 of the 17,689 ordered mixed-mask pairs from the
+  nonconvergent two-reversal case under the stated step
+  hypotheses. This count is not a probability.
 * [Reciprocal activation heights](RECIPROCAL-HEIGHTS.md)
   force a large partner gate on almost all of the squared
   residual movement if two fixed-mask reversing rows fail
