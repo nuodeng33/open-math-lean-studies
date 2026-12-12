@@ -21,6 +21,9 @@ sub={
 zero={k:0,C:0,E:0,I:0,M:0,v0:0,Z1:-Rational(2,3),P[5]:0,P[6]:Rational(1,3),
       P[8]:0,bb:1,ll:-Rational(3,2),a0:Rational(3,4),da:0,db:0,dc:0,dd:0}
 zero.update({P[ii]:0 for ii in (0,1,2,4)})
+a=symbols('a')
+zero.update({C:-2*a,M:3*a,E:3*a**2,I:3*a**2,v0:3*a,
+             P[5]:2*a**2,P[4]:a**4,P[2]:a,P[8]:-4*a**3,P[1]:-14*a**3/3,P[0]:-a**5})
 small=dict.fromkeys(coords,0)
 
 
@@ -76,6 +79,37 @@ def residues():
     return projected
 
 
+def tied_heads():
+    """The two surviving even slots in the normalized high truncation."""
+    a,b=symbols("a b")
+    T0=X**12+a*X**8+b*X**6+X**5/3
+    q8,r0=Poly(X**32,X).div(Poly(T0*T0,X))
+    p0=r0.div(Poly(T0,X))[0]
+    assert not p0.nth(11)
+    fixed=expand(T0+p0.nth(10)*X**2/2+p0.nth(9)*X/2)
+    assert fixed==T0+3*a*b*X**2+a*X
+    PP,RR=Poly(expand(X**32-q8.as_expr()*fixed**2),X).div(Poly(fixed,X))
+    W,L=Poly(fixed,X).div(q8)
+    assert not PP.nth(10) and not PP.nth(9) and not PP.nth(11)
+    assert PP.nth(7)==2*b and PP.nth(6)==6*a**2*b+Rational(1,3)
+    cut={k:0,l:0,M:W.nth(0),A:0,B:0,C:q8.nth(4),H:0,D:q8.nth(2),
+         Z:q8.nth(1),E:q8.nth(0),F:L.nth(6),G:L.nth(5),I:L.nth(4),
+         J:L.nth(3),u:L.nth(2),v:L.nth(1),w:L.nth(0),r:alpha/2,s:alpha*L.nth(6)/2}
+    for ii in range(12):
+        if P[ii]:
+            cut[P[ii]]=PP.nth(ii)
+    assert cut[F]==3*b and cut[G]==1
+    assert expand((X6-F*X5).subs(cut,simultaneous=True))==Rational(1,3)
+    eq10=expand((h10-F*(h9-A*h11)).subs(cut,simultaneous=True))
+    assert expand(eq10-alpha**2/4+t/3-9*b**3*alpha)==0
+    assert RR.nth(11).subs(b,0)==-Rational(1,27)
+    cut0={x0:expand(val.subs(b,0)) if hasattr(val,'subs') else val for x0,val in cut.items()}
+    for slot in [C,M,I,E,v,*[P[ii] for ii in (0,1,2,4,5,6,8)]]:
+        key=v0 if slot==v else slot
+        assert expand(cut0[slot]-zero[key])==0
+    print("Tied sixth and eighth slots: the same two projections, matrix and R11.")
+
+
 def initial():
     cut={k:0,l:0,M:0,A:0,B:0,C:0,H:0,D:0,Z:-Rational(2,3),E:0,
          F:0,G:1,I:0,J:0,u:0,v:0,w:0,r:alpha/2,s:0}
@@ -85,6 +119,35 @@ def initial():
     assert expand((T*T*V+T*p).subs(cut,simultaneous=True))==X**32+X**11/27
     assert expand((h10-F*(h9-A*h11)).subs(cut,simultaneous=True))==alpha**2/4-t/3
     print("Residual double division and initial sixth and tenth rows verified.")
+
+
+def pole():
+    b,a=symbols('b a')
+    d6,d5,d3,d2,d1=symbols("d6 d5 d3 d2 d1")
+    T1=X**12-b*X**9/2+a*X**8+d6*X**6+d5*X**5+d3*X**3+d2*X**2+d1*X
+    Q,R=Poly(X**32,X).div(Poly(T1*T1,X))
+    PP=R.div(Poly(T1,X))[0]
+    M0,L1=Poly(T1,X).div(Q)
+    sub0={}
+    for poly,var in zip((L1.nth(6),L1.nth(5)-1,PP.nth(11),PP.nth(10),PP.nth(9)),
+                        (d6,d5,d3,d2,d1)):
+        val=expand(poly.subs(sub0))
+        assert val.diff(var).is_number and val.diff(var)
+        sub0[var]=expand(var-val/val.diff(var))
+    assert list(sub0.values())==[-b**2/4,a*b+Rational(1,3),5*b**3/8,
+                                 -15*a*b**2/4-b/2,6*a**2*b+a]
+    cut={k:0,l:-3*b/2,M:M0.nth(0),A:0,B:b,C:Q.nth(4),D:Q.nth(2),
+         H:0,Z:Q.nth(1),E:Q.nth(0),F:0,G:1,I:L1.nth(4),J:L1.nth(3),
+         u:L1.nth(2),v:L1.nth(1),w:L1.nth(0),s:0,r:alpha/2}
+    for ii in range(12):
+        if P[ii]:
+            cut[P[ii]]=PP.nth(ii)
+    def eval0(poly):
+        return expand(poly.subs(cut,simultaneous=True).subs(sub0))
+    assert eval0(alpha*J+P[7])==expand(5*b**3*(2*a+alpha)/2)
+    proj=eval0(X6-F*X5)
+    assert proj.subs({a:-1/(4*b),alpha:1/(2*b)})==Rational(1,48)
+    print("At a fourth-slot pole with bounded alpha, the obstructing projection equals 1/48.")
 
 
 def matrix():
@@ -100,4 +163,6 @@ def matrix():
 
 if __name__=="__main__":
     initial()
+    tied_heads()
+    pole()
     matrix()
