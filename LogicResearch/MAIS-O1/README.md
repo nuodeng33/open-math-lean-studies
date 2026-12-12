@@ -6,6 +6,12 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Priority decisions by prefix unions](PREFIX-UNION-DECISIONS.md)
+  bound both joint circuits by $O(m\sqrt{m+Q}\log(m+2))$
+  gates, where $Q$ counts the prefix queries covering
+  equal-output runs. This extends the aligned power
+  saving to some dense families with linearly many names.
+  A sufficient bound on $Q$ in general is open.
 * [First differences by length bands](FIRST-DIFFERENCE-BANDS.md)
   handle **all** compressed name comparisons at
   $O(m^{79/40}\log^2(m+2))$ units. In the aligned
