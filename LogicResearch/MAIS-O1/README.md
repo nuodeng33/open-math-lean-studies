@@ -6,6 +6,13 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Indexed parity certificates](INDEXED-PARITY-CERTIFICATES.md)
+  replace sparse routing by joint letter tests on binary words
+  whose queried positions are given by an addition grammar for
+  the gaps. Linear proofs of the tests are equivalent to linear
+  arithmetic tautology checks for single supplied typed spines.
+  The sharp examples below have such short proofs by simultaneous
+  long division. The general letter test remains unresolved.
 * [Sharp simultaneous cut costs](TIGHT-JOINT-CUT-OBSTRUCTION.md)
   show that explicitly supplying either side of every cut can
   require $\Theta(m^2/\log(m+2))$ joint binary grammar rules for
@@ -195,7 +202,8 @@ including the edge from a relation to each maximal term.
 
 ## Reproduction and publication status
 
-Run `python -B verify_joint_cut_obstruction.py`,
+Run `python -B verify_indexed_parity.py`,
+`python -B verify_joint_cut_obstruction.py`,
 `python -B verify_small_residues.py`, `python -B verify_uniform_syntax.py`, `python -B verify_dynamic_interval_hit.py`,
 `python -B verify_subtree_length_propagation.py`,
 `python -B verify_dynamic_additive_counts.py`, `python -B verify_free_events.py`, `python -B verify_blocked_binders.py`, `python -B verify_interval_rank_routing.py`,
