@@ -2,15 +2,12 @@
 
 Consider the original logistic problem with fixed $0<\varepsilon\le1$,
 $\sigma>0$, width one, and a sufficiently small **fixed** positive
-step depending on length and diversity. The following reduction
-isolates eight parameter/ray pairs for separate treatment. It does
-not assume that any exceptional trajectory has positive probability.
+step depending on length and diversity. The reduction isolates
+eight parameter/ray pairs, treated below by three additional proofs.
 
-**Theorem.** The ordinary strict positive-probe probability has a
-limit at length five outside
-$\{1/3,15/31,100/119\}$ and at length six outside
-$\{9/20,6/11,6/7,72/83,9/10\}$. At these covered parameters the
-indicator is almost surely eventually constant. The limit is
+**Theorem.** At lengths five and six for every such diversity, the
+strict positive-probe indicator is almost surely eventually constant.
+The ordinary probability limit is
 \[
  \sum_{t\ge0}\Pr(\text{first training death at }t,\ f_t(X)>0)
        +\Pr(\mathcal B),
@@ -26,7 +23,7 @@ to one of
 At length six the corresponding necessary intervals are
 \[
  [216/227,27/28],\quad [75/137,75/116],\quad
- [50/111,15/28],\quad [24/25,1],\quad [666/755,9/10).
+ [50/111,15/28],\quad [24/25,1],\quad [666/755,9/10].
 \]
 In particular at either length and $\varepsilon=1/50$ or $1/5$
 the result is exactly the first-death sum. No effective truncation
@@ -146,7 +143,15 @@ The remaining $(\varepsilon,u_*)$ up to positive scaling are
 | 6 | $72/83$ | $(-5,2,1)$ |
 | 6 | $9/10$ | $(21,-1,-3)$ |
 
-Thus at the covered parameters infinite reversals give a zero
+All six rows on the rays $(-3,1,0),(-2,1,0),(-5,2,1)$
+are excluded by the [mixed fan argument](L56-MIXED-FANS.md).
+For the last direction an [independent argument](L56-OBLIQUE-TRIPLE.md)
+uses a concave projection. At length six the two other directions
+are handled by the [signed gates at $6/7$](L6-SIX-SEVENTHS.md)
+and the [monotone functional at $9/10$](L6-NINE-TENTHS.md).
+Each exclusion is a null-set assertion at its indicated endpoint.
+
+Thus at every parameter considered here infinite reversals give a zero
 indicator on a tail almost surely. Dominated convergence gives the
 stated ordinary probability limit. The step is chosen before the
 initialization, taking a minimum over finitely many data-dependent
@@ -168,11 +173,17 @@ In the positive-only isolated cases the label-matched finite
 potential precludes infinite switching. In the covered mixed
 doubles both limiting gate projections are strictly positive on
 every mask. Both gates therefore eventually move strictly upward,
-also impossible for recurrence. For one limiting tie the finite
+also impossible for recurrence. This also handles the six mixed fans
+by their projection tables. On the $6/7$ ray, the two signed gates
+of the corresponding proof have strictly positive projections on
+every mask, giving the same conclusion. On the $9/10$ ray the
+second actual gate has projections of opposite signs on masks 00
+and 01. We keep this endpoint among possible contributions.
+For one limiting tie the finite
 potential requires a negative label, and both slope inequalities
 in the affine enumeration are necessary. Taking the union of the
-remaining positive-readout intervals gives exactly the stated
-necessary ranges. No positive measure of this event has been assumed.
+remaining positive-readout intervals and adjoining $9/10$ at
+length six gives the stated necessary ranges. No positive measure of this event has been assumed.
 
 ## 5. Reproduction
 
@@ -182,6 +193,8 @@ Run with Python 3 and SymPy, assertions enabled:
 python -B verify_o8_lengths_56.py
 python -B verify_o8_switch_entropy.py
 python -B verify_o8_persistent_classification.py
+python -B verify_o8_mixed_fans.py
+python -B verify_o8_length_six_pairs.py
 ~~~
 
 These verify finite enumeration, signs, algebraic tests and the

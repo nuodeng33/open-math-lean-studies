@@ -40,6 +40,16 @@ No new publication is claimed. The main question remains open.
   [neutral opposite slopes](NEUTRAL-OPPOSITE-SLOPES.md).
   It leaves open whether all readout reversals cease at diversities
   where a reversing limit could have strictly negative probe gate.
+* **Lengths five and six, width one.** The [selection proof](L56-SELECTION-REDUCTION.md)
+  covers every positive diversity and Gaussian scale at sufficiently
+  small fixed steps depending on the data. It uses the
+  [persistent classification](PERSISTENT-CLASSIFICATION.md),
+  [weak word count](SCALAR-SWITCH-ENTROPY.md), and the eight
+  remaining cases in [mixed fans](L56-MIXED-FANS.md),
+  [six sevenths](L6-SIX-SEVENTHS.md) and [nine tenths](L6-NINE-TENTHS.md).
+  At both 2% and 20% diversity only positive-probe first deaths
+  contribute. At other diversities a bounded switching event may
+  also contribute within the listed intervals.
 * [Geometric convergence with interacting units](MULTI-LIVE-BOUNDED-CONVERGENCE.md)
   holds inside a prescribed terminal radius at a step sufficiently
   small for that radius, with simultaneous gate and readout sign
@@ -55,7 +65,7 @@ No new publication is claimed. The main question remains open.
 
 ## Extension to a random time at any finite width
 
-Fix the length-four positive-diversity hypotheses just stated.
+Fix the preceding positive-diversity hypotheses for length four, five or six.
 Let $\tau$ be the first iterate with at most one train-live unit,
 or infinity if none. Training death of a unit is absorbing. Then
 the probe decision has an almost-sure limit on $\{\tau<\infty\}$,
@@ -80,19 +90,24 @@ survivor has eventual fixed sign by the reversal endpoint theorem.
 A positively signed unbounded survivor eventually contributes zero
 by the tilted barrier. A bounded survivor contributes a quantity
 tending to zero (by the endpoint theorem for infinitely many reversals,
-or signed separator summability otherwise), and at zero offset the single-neuron verdict
-excludes a positive indicator on a tail. Thus, writing $f_k$ for
+or signed separator summability otherwise). At zero offset apply the
+single-neuron verdict. Write $\mathcal B_\tau$ for the bounded
+switching event in the length-five and length-six theorem applied to
+the survivor at reset, and take it empty at length four. Thus, writing $f_k$ for
 the total probe,
 \[
+ \begin{aligned}
  \lim_k\Pr(\tau<\infty,\ f_k>0)
- =\Pr(D_f,\ F_{\rm final}>0)
- +\Pr(\tau<\infty,\ D_f^c,\ U_-^c,\ Z>0).
+ &=\Pr(D_f,\ F_{\rm final}>0)\\
+ &\quad+\Pr(\tau<\infty,\ D_f^c,\ U_-^c,\ Z>0)\\
+ &\quad+\Pr(\tau<\infty,\ D_f^c,\ \mathcal B_\tau,\ Z=0).
+ \end{aligned}
 \]
 No independence of the offset and the survivor after a reset is
 used. This formula isolates the remaining problem on paths retaining
 at least two live units forever.
 
-For example at width two the initial part $\{\tau=0\}$ alone has
+For example at length four and width two the initial part $\{\tau=0\}$ alone has
 mass $2D-D^2=0.44604713866\ldots$, where $D=0.25571990397\ldots$
 is the [spherical training-death probability](TILTED-PROBE-BARRIER-AND-LIVE-SWITCHING.md).
 This is the mass covered, not the probability of a positive verdict.
@@ -118,6 +133,11 @@ python -B verify_o8_near_critical.py
 python -B verify_o8_positive_ties.py
 python -B verify_o8_length_four.py
 python -B verify_o8_uniform_step.py
+python -B verify_o8_lengths_56.py
+python -B verify_o8_persistent_classification.py
+python -B verify_o8_switch_entropy.py
+python -B verify_o8_mixed_fans.py
+python -B verify_o8_length_six_pairs.py
 python -B verify_o8_multi_live.py
 python -B verify_tilted_probe.py
 ~~~
@@ -125,6 +145,7 @@ python -B verify_tilted_probe.py
 ## Publication decision
 
 The reversal, gate and probe results use the same model and feed a
-single probability law. Keep them with the O8 work. The length-four
-result has a strict scope boundary and does not close the full question.
+single probability law. Keep them with the O8 work. The proofs at lengths
+four through six depend on the one-survivor reduction and small steps.
+The full question remains open.
 Retain the existing preprint and discussion unchanged during research.
