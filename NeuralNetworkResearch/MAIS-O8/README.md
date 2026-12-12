@@ -92,6 +92,11 @@ No new publication is claimed. The main question remains open.
   signs. The bounded units can interact with no prior sign
   assumptions. The remaining trajectory classes are entirely
   bounded networks and networks with unbounded reversing units.
+* [Smaller reversing groups](SMALLER-REVERSING-GROUPS.md)
+  are also covered when the other units have squared norm of
+  smaller order than the sign-stable unbounded group. For a single
+  locked sign a subsequence condition on the historical maximum
+  already rules out an unbounded reversing unit.
 * [Geometric convergence with interacting units](MULTI-LIVE-BOUNDED-CONVERGENCE.md)
   holds inside a prescribed terminal radius at a step sufficiently
   small for that radius, with simultaneous gate and readout sign
@@ -183,6 +188,7 @@ python -B verify_o8_stopping.py
 python -B verify_o8_switch_returns.py
 python -B verify_o8_odd_returns.py
 python -B verify_o8_quiet_stretches.py
+python -B verify_o8_smaller_groups.py
 python -B verify_o8_positive_decision.py
 python -B o8_positive_decision.py --replay
 python -B verify_o8_mixed_fans.py
