@@ -2,14 +2,25 @@
 
 ## 当前定案条件
 
-**勘误。** [第一次反射的双除法漏掉两个自由系数](reflection-free-rows.md)，原 33 参数有正则反例。撤回此前对第一次反射的低位、四至十次分区和平衡单项式源的排除结论。保留[修正后的三次整性](reflection-fourth.md)及[完整十一行程序](reflection_free_rows.py)。在完整方程上，[常数任意的末因子有限性](reflection-free-finite.md)和[低位移排除](reflection-free-tail.md)已重新证明。[四次窗口](reflection-free-wide.md)中的[第一方向](reflection-free-first.md)和[第二方向](reflection-free-second.md)也用独立位移重新排偶。[五次区](reflection-free-fifth.md)也已用独立位移排偶。第一次反射中只须保留 \(D_*\) 六次及以上有极点的区域，记其质量为 \(I_6\)。[完整六次余式区](reflection-free-sixth.md)已经判偶，包括[四次槽同步发散](reflection-sixth-wide.md)及[精确质量 12 的中心](reflection-sixth-packet.md)。用 \(I_8\) 记八次及以上至少一槽有极点的质量。[九次主导而十次较小](reflection-free-ninth.md)的区域已排空。[十次主导、九次较小且五次余式为单位](reflection-free-tenth-g.md)的区域也已判偶。第一次反射中只须检查三种最高物理尺度，分别为八次槽独自达到、十次与九次同时达到、十次达到且九次与五次余式严格次之。当十次主导、九次及五次余式均较小时，[低槽与八次常数的极点已排偶](reflection-tenth-signs.md)，只须检查三个偶方程和八行四列的奇方向矩阵。十次、平衡首部的旧排除仍撤回。现用 \(I_{\rm first}\) 表示第一次反射的全部无穷远质量，[有限中心定理](reflection-rank.md)和[双方向偶次数](quarter-twist.md)给出
-\[
-  I_{\rm first}\equiv I_6\equiv I_8,\quad N\equiv I_8+I_{\rm sec},\qquad
-  H_{\rm old}\equiv1+I_8+I_{\rm sec}\pmod2 .
-\]
-\(H_{\rm old}\) 为原十次铅笔的八次高位发散总质量。**原有序映射次数的奇偶与 \(d(6)\in\{30,32\}\) 仍未判定。** 若 \(N\) 奇则 \(d(6)=32\)。若 \(N\) 偶仍需另行研究实像。
+**原 33 参数有序映射的次数奇偶和 \(d(6)\) 仍未判定。** [双除法勘误](reflection-free-rows.md)给出了漏掉两个自由系数的正则反例。旧的第一次反射分区排除结论均已撤回。下面只列用[保留独立位移的十一行](reflection_free_rows.py)重新证明的结果。
 
-这两次反射使用不同的赋值。比较的是各自的总次数，不把具体分支逐个对应。独立的[一步加权极限](eighth-degree.md)给出 \(N=9+I_w,\ H_{\rm old}\equiv I_w\)。有限九点可以[同时为实](eighth-nine-real.md)，但仍缺 \(I_w\) 的奇偶。
+\(I_{\rm first}\) 和 \(I_{\rm sec}\) 分别为第一、第二次反射的无穷远质量。\(I_j\) 仅计第一次反射中末十二次因子至少有一个次数不低于 \(j\) 的系数发散的位。\(H_{\rm old}\) 另指原十次铅笔上的八次高位发散总质量。结合[有限中心定理](reflection-rank.md)与[双方向偶次数](quarter-twist.md)，当前得到
+\[
+ I_{\rm first}\equiv I_6\equiv I_8,\quad N\equiv I_8+I_{\rm sec},\quad
+ H_{\rm old}\equiv1+I_8+I_{\rm sec}\pmod2 .
+\]
+若 \(N\) 奇则 \(d(6)=32\)。若 \(N\) 偶仍需另行研究实像。不同反射及原十次铅笔使用不同赋值，只比较各自的总次数。
+
+| 第一次反射的区域 | 已核验的结论 |
+|---|---|
+| 五次及以上有限 | [三次整性](reflection-fourth.md)、[末因子有限性](reflection-free-finite.md)、[低位移](reflection-free-tail.md)及[四次窗口](reflection-free-wide.md)的[第一](reflection-free-first.md)、[第二](reflection-free-second.md)方向合并排偶 |
+| 九、十次低于最高尺度，五次或六次达到 | [五次区](reflection-free-fifth.md)和[六次区](reflection-free-sixth.md)均排偶，包括[四次同时发散](reflection-sixth-wide.md)与[质量恰为 12 的中心](reflection-sixth-packet.md) |
+| 九次达到，十次较小 | [九次轴](reflection-free-ninth.md)没有几何分支 |
+| 十次达到，九次较小，归一五次余式是单位 | [排偶](reflection-free-tenth-g.md) |
+| 十次达到，九次与归一五次余式均较小 | [只剩有限矩阵](reflection-tenth-signs.md)，[四参数检验](reflection-tenth-projection.md)每组至多有三个候选，尚缺全局排偶或计数 |
+| 十次与九次同时达到，或八次独自达到 | 总贡献未定，旧平衡首部证明不可用于完整图 |
+
+独立的[一步加权极限](eighth-degree.md)给出 \(N=9+I_w,\ H_{\rm old}\equiv I_w\)。有限九点可以[同时为实](eighth-nine-real.md)，但仍缺 \(I_w\) 的奇偶。
 
 ## 为什么第三次反射不再需要计数
 
