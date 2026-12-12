@@ -6,8 +6,16 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Small residues and sampled ranks](SMALL-RESIDUES-AND-SAMPLED-RANKS.md)
+  supply the sharper aligned candidate. For $K=k+2$,
+  $\lambda=\log_2(K+2)$, $\ell_0(x)=x$ and
+  $\ell_{j+1}(x)=\log_2(\ell_j(x)+2)$ the estimate is
+  $O(K^2\ell_2(\lambda)^2\ell_3(\lambda)^2/\lambda^2)$
+  uniformly in $n$. It uses the same PA assumptions. The
+  sharper factors come from exact small-residue sums and
+  promised ranks in the Boolean circuit.
 * [Uniform compressed syntax](UNIFORM-COMPRESSED-SYNTAX.md)
-  gives the current conditional upper bound for aligned
+  gives the preceding conditional upper bound for aligned
   fixed-width character coding, with no name restriction.
   For $K=k+2$ and $\lambda=\log_2(K+2)$ the bound is
   $O(K^2\log(\lambda+2)/\lambda^2)$ uniformly in $n$.
@@ -180,7 +188,7 @@ including the edge from a relation to each maximal term.
 
 ## Reproduction and publication status
 
-Run `python -B verify_uniform_syntax.py`, `python -B verify_dynamic_interval_hit.py`,
+Run `python -B verify_small_residues.py`, `python -B verify_uniform_syntax.py`, `python -B verify_dynamic_interval_hit.py`,
 `python -B verify_subtree_length_propagation.py`,
 `python -B verify_dynamic_additive_counts.py`, `python -B verify_free_events.py`, `python -B verify_blocked_binders.py`, `python -B verify_interval_rank_routing.py`,
 `python -B verify_rank_map_decisions.py`, `python -B verify_periodic_stack.py`,
