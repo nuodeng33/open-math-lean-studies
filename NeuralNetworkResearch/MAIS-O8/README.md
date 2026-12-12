@@ -61,6 +61,15 @@ No new publication is claimed. The main question remains open.
   no assumption on later radii or signs. The original Gaussian
   law has oscillation tending to zero as the step tends to zero.
   A fixed-step conclusion on its full support is still open.
+* **Finite decisions at width two.**
+  The [extra escape tests](FINITE-ESCAPE-DECISION.md)
+  terminate almost surely on the unbounded class with at
+  least one unbounded row of eventual sign. In the stated
+  low-diversity ranges at lengths four and six the combined
+  rule gives two-sided computation on the growing initial cap.
+  Its limiting probability gap on the full Gaussian law is
+  at most $C\exp(-c\eta^{-1/19})$. The three length ranges
+  do not have identical termination guarantees.
 * **Stretched exponential bound on the Gaussian law.**
   The [polynomial-cap estimate](POLYNOMIAL-CAP-DRIFT.md)
   controls cumulative motion at any fixed finite width under
@@ -355,6 +364,7 @@ python -B verify_o8_switch_returns.py
 python -B verify_o8_odd_returns.py
 python -B verify_o8_quiet_stretches.py
 python -B verify_o8_extreme_residuals.py
+python -B verify_o8_escape_decision.py
 python -B verify_o8_smaller_groups.py
 python -B verify_o8_forced_budget.py
 python -B verify_o8_two_reversers.py
