@@ -232,6 +232,7 @@ ALGEBRA_SCRIPTS = (
     "eighth_normal.py",
     "eighth_nine_real.py",
     "eighth_sextic.py",
+    "eighth_decic.py",
     "dominant_octic_head.py",
 )
 
