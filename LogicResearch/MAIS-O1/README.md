@@ -6,6 +6,11 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Sampled boundary paths](SAMPLED-BOUNDARY-PATHS.md)
+  compute all whole-stream branches in $O(m^{3/2}\log(m+2))$
+  Boolean gates. One arbitrary input interval with jointly
+  additive cuts now has a total verifier and conditional PA
+  proof costing $O(m^{79/40}\log^2(m+2))$ units.
 * [Polynomial-size blocks for syntax](POLYNOMIAL-PATH-GUARDS.md)
   use sign-preserving local replacements and exact long sums
   to verify clipping, bracket summaries and contributing marks
@@ -226,7 +231,8 @@ including the edge from a relation to each maximal term.
 
 ## Reproduction and publication status
 
-Run `python -B verify_polynomial_path_guards.py`,
+Run `python -B verify_sampled_paths.py`,
+`python -B verify_polynomial_path_guards.py`,
 `python -B verify_subquadratic_paths.py`,
 `python -B verify_equality_carries.py`,
 `python -B verify_path_letters.py`,
