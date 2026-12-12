@@ -74,6 +74,10 @@ No new publication is claimed. The main question remains open.
   uses rational intervals, with separate initial estimates for
   the conditional and unrestricted probabilities. Its
   small-step and termination promises remain explicit.
+* [Adaptive intervals](ADAPTIVE-CAP-DRIFT.md) give
+  $\eta H^3\le c$ at width two without a fixed-mask
+  assumption. The resulting Gaussian error in the same
+  three selection ranges is $O(\exp(-c'\eta^{-2/3}))$.
 * [Quartic readout potential](QUARTIC-READOUT-DRIFT.md)
   at width two gives $\eta H^4\le c$ with arbitrary masks
   and deaths, and Gaussian error $O(\exp(-c'\eta^{-1/2}))$
