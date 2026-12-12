@@ -174,6 +174,7 @@ ALGEBRA_SCRIPTS = (
     "ac_flag_signs.py",
     "b_beta_orientation.py",
     "b_beta_directions.py",
+    "b_beta_critical.py",
     "fixed_c_product_degree.py",
     "tilted_ninth.py",
     "balanced_elliptic_high.py",

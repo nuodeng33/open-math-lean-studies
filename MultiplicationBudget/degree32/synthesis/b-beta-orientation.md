@@ -229,4 +229,4 @@
 
 * [b_beta_orientation.py](b_beta_orientation.py) 核对两个实际有理回代、横截行列式、法向恢复、有极点常数图的三个主元及 A、C 测试。[b_beta_directions.py](b_beta_directions.py) 检查无界分支排除。模 101 与模 71 只用于非零、非平方与不可约见证；所有维数和分类在特征零使用。
 * [BBetaOrientation.lean](BBetaOrientation.lean) 核验两个坐标行列式和符号反转。[BConormalLast.lean](BConormalLast.lean) 核验最后的消元。[BBetaTransfer.lean](BBetaTransfer.lean) 核验给定局部阶公式下的奇偶传递及实计数下界。其余步骤为经典证明和可复核计算。
-* 本页没有给出普通 \(d_B\) 的局部阶，也没有证明 \(b_J\) 为正处有解。三个独立平方类并不自动给出任意三个实符号组合。
+* [普通 B 判别式的局部阶](b-beta-critical.md)已另行证明为偶数。尚未证明 \(b_J\) 为正处有解。三个独立平方类并不自动给出任意三个实符号组合。

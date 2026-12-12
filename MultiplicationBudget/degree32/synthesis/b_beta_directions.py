@@ -8,11 +8,11 @@ from b_beta_orientation import SAMPLE,jac
 Ysample,m,det=jac(SAMPLE)
 
 
-def quad(p):
+def quad(p,m):
     a2,b2,c2=[sum(i*j for i,j in zip(m,mul(aa,bb)))%101 for aa,bb in [(p[0],p[0]),(p[0],p[1]),(p[1],p[1])]]
     return (b2*b2-a2*c2)%101
 
-def limit(j):
+def limit(j,m=m):
     rows=[[m[i+k] for k in (1,2,3,4,5,6,8)] for i in (0,1,2,4)]
     rows.append([(m[3]*m[i+j]-m[j]*m[i+3])%101 for i in (1,2,3,4,5,6,8)])
     r,piv=reduced(rows,7)
@@ -21,7 +21,7 @@ def limit(j):
     for f in sorted(set(range(7))-set(piv)):
         dd=[int(f==i) if i not in piv else -r[piv.index(i)][f]%101 for i in range(7)]
         basis.append([0]+dd[:6]+[0]+dd[-1:])
-    v0=quad(basis)
+    v0=quad(basis,m)
     return v0,pow(v0,50,101)
 
 
