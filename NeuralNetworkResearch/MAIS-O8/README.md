@@ -178,6 +178,12 @@ No new publication is claimed. The main question remains open.
   distance of switched gates from the activation plane.
   Opposite terminal signs can cancel in the signed
   version. No estimate here bounds that cost on all paths.
+* [Power lower bounds on residual peaks](POWER-PULSES.md)
+  give $\eta |a_j|^2 R_j\ge c\eta^{-1/6}$ on most squared
+  movement in the nonnested fixed-mask case, with exponent
+  $2/3$ under the stated contact hypothesis. Divergence
+  would require at least $c\eta^{-4/3}$ row sign runs
+  per late doubling of squared movement.
 * [Hinge and movement conditions together](HINGE-MASKS.md)
   exclude another 3,824 ordered mixed-mask pairs at length
   four for two infinitely reversing survivors on a fixed
