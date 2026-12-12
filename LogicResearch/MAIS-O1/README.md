@@ -6,6 +6,12 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Polynomial-size blocks for syntax](POLYNOMIAL-PATH-GUARDS.md)
+  use sign-preserving local replacements and exact long sums
+  to verify clipping, bracket summaries and contributing marks
+  for a constant number of queries. The cost is
+  $O(m^{79/40}\log(m+2))$ units on jointly additive fields.
+  The same inventory handles implicit substitution anchors.
 * [Subquadratic additive path counts](SUBQUADRATIC-PATH-COUNTS.md)
   give an $O(m^{39/20})$-unit total verifier with a unique
   answer for a bilinear path sum on two arbitrary input masks.
@@ -220,7 +226,8 @@ including the edge from a relation to each maximal term.
 
 ## Reproduction and publication status
 
-Run `python -B verify_subquadratic_paths.py`,
+Run `python -B verify_polynomial_path_guards.py`,
+`python -B verify_subquadratic_paths.py`,
 `python -B verify_equality_carries.py`,
 `python -B verify_path_letters.py`,
 `python -B verify_indexed_parity.py`,
