@@ -6,6 +6,11 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Links between multiplication signs](OPERATION-LINKS.md)
+  permit a direct linear proof even for some substitutions
+  that create the whole numeral. Two separately editable
+  digit operations within a fixed leading range suffice
+  under the stated link and compression tests.
 * [Direct quotation editing](QUOTATION-EDIT.md) gives a
   linear conversion test on the actual proof file. A graph
   on bounded local indices records which occurrences of
