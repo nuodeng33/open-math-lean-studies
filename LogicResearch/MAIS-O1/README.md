@@ -6,6 +6,13 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [A length threshold on the second grammar alone](FRONTIER-PARITY.md)
+  gives all ordinary suffix answers with arbitrary flips at
+  $O(m^{9/5}L^3+m^{4/3}H^{1/3})$ literal units, where
+  $L=\lceil\log_2(m+2)\rceil$ and $H$ is $m$ plus the
+  sum of logarithmic edge spans only for longer second
+  roots. No occurrence ranks are required. A quadratic
+  span sum remains possible.
 * [Cross-stream parity by reversed anchors](REVERSED-ANCHOR-PARITY.md)
   handles $Q$ candidate right siblings in an additional
   $O(m\sqrt{Q+1}+Q)$ literal units without any occurrence
