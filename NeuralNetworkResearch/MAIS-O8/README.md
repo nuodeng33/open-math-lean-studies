@@ -173,6 +173,12 @@ No new publication is claimed. The main question remains open.
   training gate is at most a prescribed multiple of the joint
   readout magnitude. The step bound depends on that multiple.
   Unbounded growth dominated by large activations remains open.
+* [Quadratic block cost](QUADRATIC-BLOCK-COST.md) removes
+  gate motion from selected intervals entirely. It uses
+  only squared readout drawdowns and residuals weighted
+  by squared readouts. Outside the intervals the height
+  cutoff is relative to the smaller readout, so more
+  steps can be charged there.
 * [One-sided changes near the gate threshold](CLIPPED-GATE-DRAWDOWNS.md)
   replace the weak row's linear residual weight by its square
   on selected cancellation blocks. Besides the readout drawdowns,
