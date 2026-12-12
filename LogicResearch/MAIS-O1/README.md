@@ -6,6 +6,13 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Composing clipped paths on arithmetic progressions](STRIDED-PATHS.md)
+  removes the job path assumption for one clipped master
+  under a nonnegative length-graph condition. Suffix
+  comparisons and flips cost $O(m^{19/10}\log^4(m+2))$
+  literal units at square-root layer size in the
+  stated relative-slack case. The construction also
+  returns individual letters and sums on clipped paths.
 * [Ordinary paths with the same marked turns](SHADOW-PATHS.md)
   allow auxiliary nodes, alternative lengths and repeated
   representatives for clipped joins. Against ordinary
