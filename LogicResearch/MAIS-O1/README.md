@@ -6,6 +6,13 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [First differences by length bands](FIRST-DIFFERENCE-BANDS.md)
+  handle **all** compressed name comparisons at
+  $O(m^{79/40}\log^2(m+2))$ units. In the aligned
+  conversion under the PA hypotheses, just the joint
+  free-bit and Boolean-value circuits still have separate
+  charges. This replaces the earlier name restriction,
+  including for exponentially long names.
 * [Conversion from three Boolean circuits](CIRCUIT-INTERFACE-CONVERSION.md)
   reduces the aligned conversion to name differences, free
   bits and joint Boolean evaluation with an additional
