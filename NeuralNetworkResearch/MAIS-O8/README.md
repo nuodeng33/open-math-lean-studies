@@ -336,6 +336,12 @@ No new publication is claimed. The main question remains open.
   readouts, for a sufficiently small fixed step depending on
   that bound. There is no assumption on trajectory size, masks
   or readout signs. The step can be chosen for all finite widths.
+* [Persistence of active residuals](RESIDUAL-PERSISTENCE.md)
+  bounds the summed lag correlations of each row's
+  readout-weighted residual using squared hidden movement
+  and exposure at recently deactivated correct gates.
+  For a nonconvergent reversing pair, persistence on long
+  windows requires a large cost at these inactive gates.
 * [Dyadic loss drift](DYADIC-LOSS-DRIFT.md) gives an explicit
   bound $O_L(\log\log(1/\eta)/\log(1/\eta))$ on that upper
   residual average for nonsquare-summable trajectories, uniformly
