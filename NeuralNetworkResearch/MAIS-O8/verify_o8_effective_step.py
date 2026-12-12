@@ -13,6 +13,9 @@ def up_power(q):
 
 
 def certificate(L, epsilon):
+    epsilon = Q(epsilon)
+    if not isinstance(L, int) or L < 4 or not 0 < epsilon <= 1:
+        raise ValueError("require an integer length L >= 4 and 0 < epsilon <= 1")
     B, N = 2*L+1, L*L
     weight = epsilon/N
     ell, r_lo = weight/2, weight/4  # e < 3

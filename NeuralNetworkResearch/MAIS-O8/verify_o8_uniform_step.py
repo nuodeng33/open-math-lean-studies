@@ -5,7 +5,9 @@ from verify_o8_length_four import multiple
 
 
 def sufficient(d):
-    assert 0 < d <= 1
+    d = Q(d)
+    if not 0 < d <= 1:
+        raise ValueError("require a lower endpoint 0 < d <= 1")
     B = 9
     p = certificate(4, d)
     cap = Q(1, 512*B**3)
@@ -31,6 +33,8 @@ def check():
     assert (Q("0.99")-Q("0.01")*Q("1.28")-err)/Q("1.28") > Q(1, 2)
     assert 966*cap**2*Q(521, 2*32**2) < 112
     assert sufficient(Q(1, 50)) == Q(1, 2**32768)
+    assert sufficient(1) == sufficient(Q(1))
+    assert certificate(4, 1) == certificate(4, Q(1))
     multiple()
     print("[1/50,1] sufficient step 2^(-32768). All comparisons passed.")
 
