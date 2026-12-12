@@ -173,6 +173,15 @@ No new publication is claimed. The main question remains open.
   training gate is at most a prescribed multiple of the joint
   readout magnitude. The step bound depends on that multiple.
   Unbounded growth dominated by large activations remains open.
+* [Exclusive heights and two gradient tests](EXCLUSIVE-HEIGHT-TEST.md)
+  restrict the high cost to a weak-exclusive mistake
+  of height at least a fixed fraction of the joint
+  readout, with sufficiently small readout gradients
+  at both the current and the next state. The
+  [one-step example](ONE-STEP-BALANCE.md) realizes
+  exact instantaneous readout balance at every length
+  and positive diversity, then loses it after one
+  simultaneous step. Other persistent balances remain open.
 * [Actual negative work near a readout axis](HINGE-COST-AT-THE-AXIS.md)
   combines the two wrong-height condition with the
   signed clock. The cost now uses the actual hinge
