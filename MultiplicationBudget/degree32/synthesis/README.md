@@ -4,7 +4,11 @@
 
 **[有序 B 图奇偶定理与核查入口](b-parity.md)**　两次反射的无穷远总质量各为偶数。原始 33 参数次数 \(N\) 为偶数，原 \(Y_{10}\) 铅笔的八次高位发散总贡献为奇数。这是计算机辅助的经典证明，只有部分环节已用 Lean 核验。**\(d(6)\) 仍未判定。** [双除法勘误](reflection-free-rows.md)给出了漏掉两个自由系数的正则反例。旧的第一次反射分区排除结论均已撤回。下面只列用[保留独立位移的十一行](reflection_free_rows.py)重新证明的结果。
 
-**A 类实提升。** [另一张四次换号边界](a-quartic-exceptional.md)在 \(R_{15}\ne0\) 的一般点贡献一次，有实横截分支。[去掉均值有限假设](a-finite-flag.md)后，规范前缀整的全部位对该目标除子的推前合计为奇数。若第五门四次因子整，[半差平方有极点](a-shift-high.md)和[趋零](a-shift-zero.md)两侧的奇贡献都已穷尽，合计为一。[四次因子的两项同尺度发散](a-joint-amplitude.md)已由整数理想证书和十阶展开排偶。[一次项主导区已全部排偶](a-linear-complete.md)，使用[共同上界](a-uniform-axis.md)、[四次位移排除](a-linear-quartic.md)和[单项式直线](a-linear-head.md)。该墙只剩二次项严格主导的一侧，由[另一位移上界](a-quadratic-axis.md)、[大半差排除](a-quadratic-large.md)与[四次位移定理](a-quadratic-quartic.md)，物理半差平方只能趋零。[剩余直线定理](a-quadratic-line.md)与[直线上非退化点的排除](a-quadratic-regular.md)将待查中心压到一个点。C 类有[三个已知的奇阶目标因子](c-signed-divisors.md)。[三组 A、C 实横截交](ac-transverse-signs.md)证明指定分支的两种实提升符号可以独立变化。
+**[A 类完整范数的一个奇阶目标因子](a-quadratic-endpoint.md)**　已证明 A 图的带符号判别式在 \(\Sigma\) 上为奇阶。横跨这张实边界时，A 类一般有序实解数除以二后的奇偶性翻转。正号侧可能仍有四个或更多实解。证明采用经典赋值论和有理多项式计算，部分引理已通过 Lean。
+
+[另一张四次换号边界](a-quartic-exceptional.md)在 \(R_{15}\ne0\) 的一般点贡献一次，有实横截分支。[去掉均值有限假设](a-finite-flag.md)后，规范前缀整的全部位对该目标除子的推前合计为奇数。若第五门四次因子整，[半差平方有极点](a-shift-high.md)和[趋零](a-shift-zero.md)两侧的奇贡献都已穷尽，合计为一。[四次因子的两项同尺度发散](a-joint-amplitude.md)已由整数理想证书和十阶展开排偶。[一次项主导区已全部排偶](a-linear-complete.md)，使用[共同上界](a-uniform-axis.md)、[四次位移排除](a-linear-quartic.md)和[单项式直线](a-linear-head.md)。在二次项严格主导的一侧，由[另一位移上界](a-quadratic-axis.md)、[大半差排除](a-quadratic-large.md)与[四次位移定理](a-quadratic-quartic.md)，物理半差平方只能趋零。[剩余直线定理](a-quadratic-line.md)与[直线上非退化点的排除](a-quadratic-regular.md)将待查中心压到一个点。[末点排除与完整范数定理](a-quadratic-endpoint.md)完成四种情形的拼合。
+
+C 类有[三个已知的奇阶目标因子](c-signed-divisors.md)。[三组 A、C 实横截交](ac-transverse-signs.md)证明指定分支的两种实提升符号可以独立变化。
 
 \(I_{\rm first}\) 和 \(I_{\rm sec}\) 分别为第一、第二次反射的无穷远质量。\(I_j\) 仅计第一次反射中末十二次因子至少有一个次数不低于 \(j\) 的系数发散的位。\(H_{\rm old}\) 另指原十次铅笔上的八次高位发散总质量。结合[有限中心定理](reflection-rank.md)与[双方向偶次数](quarter-twist.md)，当前得到
 \[
