@@ -165,6 +165,12 @@ No new publication is claimed. The main question remains open.
   squared steps for two reversing units by a charge restricted
   to times when the smaller readout alone covers almost all
   active residual. Finite total charge implies convergence.
+* [Cancellation at an active wrong gate](CANCELED-WRONG-GATES.md)
+  narrows the obstruction at bounded readouts without a gate cap.
+  The remaining charge requires that a much smaller opposite
+  readout correct a wrong gate of the larger one and cover an
+  exclusive input with small margin. Pointwise readout gradients
+  can vanish on such states. Persistence is unresolved.
 * [Averaged loss drift without a cap](AVERAGED-LOSS-WITHOUT-A-CAP.md)
   forces convergence to a balanced endpoint or an arbitrarily
   small upper bound on mean active residual weighted by squared
@@ -374,6 +380,7 @@ python -B verify_o8_uniform_pair.py
 python -B verify_o8_initial_cap.py
 python -B verify_o8_growing_balls.py
 python -B verify_o8_polynomial_cap.py
+python -B verify_o8_canceled_wrong.py
 python -B verify_tilted_probe.py
 ~~~
 
