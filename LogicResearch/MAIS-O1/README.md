@@ -31,6 +31,14 @@ notes and do not establish that full joint asymptotic.
   size bound. The earlier quadratic candidate does not require that
   additional preprint input.
 
+* [The axiom-support certificate](AXIOM-SUPPORT-CONVERSION.md)
+  gives a separate candidate linear conversion criterion in the
+  aligned implementation. The sum of the expanded lengths of the
+  distinct axiom instances can be minimized over all supports by
+  a bounded test. This yields matching joint bounds on the restricted
+  spectrum in §7. It does not show that every compressed reflection
+  proof has a sufficiently small support.
+
 ## What the last available reflection length tells us
 
 Let $\rho(P)=\ell(\Box P\to P)$ and define the reflection spectrum
@@ -75,7 +83,8 @@ linear conversion or a claim that no other asymptotic is possible.
 
 ## Reproduction and publication status
 
-Run `python -B verify_near_quadratic.py`,
+Run `python -B verify_axiom_support.py`,
+`python -B verify_near_quadratic.py`,
 `python -B verify_multiplier_reuse.py`, and
 `python -B verify_o1_selectors.py` from this directory.
 The checks cover finite join, binder and stream recurrences,
