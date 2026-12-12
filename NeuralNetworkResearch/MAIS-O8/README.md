@@ -55,6 +55,13 @@ No new publication is claimed. The main question remains open.
   fixed $\delta>0$ the bounded positive switching term at lengths
   five and six is restricted to $Q<\delta$ at sufficiently small
   steps depending on $\delta$. This leaves the low-curvature case.
+* [Permanent activity tests](FINITE-ACTIVITY-TESTS.md) give
+  two-sided finite-horizon bounds at any width and length for
+  $0<\eta\le1/(512(2L+1)^3)$. Tested units stay live even with
+  other units interacting. Once each unit is dead or tested the
+  final probe verdict is determined. The limiting gap is precisely
+  the mass on which the test never stops. At width one in the
+  reversal regime this is the mass of bounded never-dead paths.
 * [Geometric convergence with interacting units](MULTI-LIVE-BOUNDED-CONVERGENCE.md)
   holds inside a prescribed terminal radius at a step sufficiently
   small for that radius, with simultaneous gate and readout sign
@@ -142,6 +149,7 @@ python -B verify_o8_lengths_56.py
 python -B verify_o8_persistent_classification.py
 python -B verify_o8_switch_entropy.py
 python -B verify_o8_weak_returns.py
+python -B verify_o8_stopping.py
 python -B verify_o8_mixed_fans.py
 python -B verify_o8_length_six_pairs.py
 python -B verify_o8_multi_live.py
