@@ -6,6 +6,13 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Exact sampled tables with arbitrary signed cuts](SIGNED-STRIDED-LOOKUP.md)
+  remove the nonnegative length assumption for path sums
+  and sampled letters. Coarse coordinates stop at a narrow
+  interval, where a balanced exact search suffices. The
+  common dictionary and stride use $O(m^{11/6}\log^3(m+2))$
+  additional grammar and addition nodes even at unknown
+  query positions.
 * [Signed lengths via graph cuts and residues](CUT-RESIDUES.md)
   allow exponentially severe cancellation. If cutting
   $r$ arithmetic nodes leaves expansion counts at most
