@@ -6,6 +6,12 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Reduction to two color probes](COLOR-PAIR-REDUCTION.md)
+  replaces general activation masks by one selected
+  color per side per job. A power saving of $\delta$
+  for these probes, $0<\delta\le1/2$, would give a
+  saving of $\delta/4$ up to logarithms for the full
+  circuit. The marker encoding preserves joint cuts.
 * [First winners in short windows](WINDOW-SUFFIX-PAIRS.md)
   give $O(m(1+\log_2 D)^2\log^3(m+2))$ gates for all
   output bits when the aligned lengths are at most $D$,
