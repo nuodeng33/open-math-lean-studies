@@ -50,6 +50,11 @@ No new publication is claimed. The main question remains open.
   At both 2% and 20% diversity only positive-probe first deaths
   contribute. At other diversities a bounded switching event may
   also contribute within the listed intervals.
+* [Contraction lengths in any fixed dimension](FINITE-WIDTH-CONTRACTIONS.md)
+  give a drift bound under $\eta H^4\le c$ at any finite
+  width with arbitrary switches, also for singular
+  readout curvature. This gives convergence on a capped
+  tail but does not decide every limiting probe tie.
 * **Width two with $\eta H^2$ small.** The
   [quadratic cap theorem](QUADRATIC-CAP-DRIFT.md)
   controls finite drift for arbitrary gate switches and
