@@ -173,6 +173,14 @@ No new publication is claimed. The main question remains open.
   training gate is at most a prescribed multiple of the joint
   readout magnitude. The step bound depends on that multiple.
   Unbounded growth dominated by large activations remains open.
+* [Repeated high excursions](REPEATED-HIGH-EXCURSIONS.md)
+  remove the separate positive radial cost. For two
+  infinitely reversing survivors the remaining high
+  cost requires **all three** of low coverage, a
+  negative margin and both activation maxima exceeding
+  $K A$. Here $K$ is any prescribed constant, for a
+  sufficiently small step depending on it. Summability
+  of this remaining term is open.
 * [A clock for exclusive inputs](EXCLUSIVE-INPUT-CLOCK.md)
   removes **all nonnegative-margin states** from the
   high residual cost for two infinitely reversing rows.
