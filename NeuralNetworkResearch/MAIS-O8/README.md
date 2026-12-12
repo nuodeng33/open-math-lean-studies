@@ -50,6 +50,17 @@ No new publication is claimed. The main question remains open.
   At both 2% and 20% diversity only positive-probe first deaths
   contribute. At other diversities a bounded switching event may
   also contribute within the listed intervals.
+* **Width two from an initial cap.** For every fixed cap on
+  the initial readout norm and rectified training gates, the
+  [ordinary limit on this event](INITIAL-CAP-WIDTH-TWO.md)
+  holds at sufficiently small fixed steps depending on the cap,
+  for $0<\varepsilon<28/55$ at length four,
+  $0<\varepsilon<110/239$ at length five and
+  $0<\varepsilon<16/37$ at length six. The answer is the
+  sum of positive finite stopping probabilities. There is
+  no assumption on later radii or signs. The original Gaussian
+  law has oscillation tending to zero as the step tends to zero.
+  A fixed-step conclusion on its full support is still open.
 * [Almost-sure finite decision at positive diversity](POSITIVE-DIVERSITY-FINITE-DECISION.md)
   gives a two-sided computation under a small-step promise at width
   one. It covers all real $0<\varepsilon<28/55$ at length four,
@@ -92,6 +103,11 @@ No new publication is claimed. The main question remains open.
   signs. The bounded units can interact with no prior sign
   assumptions. The remaining trajectory classes are entirely
   bounded networks and networks with unbounded reversing units.
+* [The leftmost positive residual](LEFTMOST-POSITIVE-RESIDUAL.md)
+  has divergent time sum whenever the unbounded units form
+  a nonempty group of eventual positive sign. At any finite
+  width this makes the limiting strict verdict on that class
+  exactly positivity of the frozen offset, up to a null set.
 * [Smaller reversing groups](SMALLER-REVERSING-GROUPS.md)
   are also covered when the other units have squared norm of
   smaller order than the sign-stable unbounded group. For a single
@@ -259,6 +275,7 @@ python -B verify_o8_hidden_slice.py
 python -B verify_o8_coupled_returns.py
 python -B verify_o8_zero_overlap.py
 python -B verify_o8_uniform_pair.py
+python -B verify_o8_initial_cap.py
 python -B verify_tilted_probe.py
 ~~~
 
