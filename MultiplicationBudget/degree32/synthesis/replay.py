@@ -194,6 +194,7 @@ ALGEBRA_SCRIPTS = (
     "a_joint_211.py",
     "a_joint_ends.py",
     "a_quadratic_113.py",
+    "a_polar_25.py",
     "c_finite_projection.py",
     "c_constant_projection.py",
     "c_horizontal_null.py",
