@@ -2,10 +2,10 @@
 
 ## 当前定案条件
 
-**勘误。** [第一次反射的双除法漏掉两个自由系数](reflection-free-rows.md)，原 33 参数有正则反例。撤回此前对第一次反射的低位、四至十次分区和平衡单项式源的排除结论。保留[修正后的三次整性](reflection-fourth.md)及[完整十一行程序](reflection_free_rows.py)。在完整方程上，[常数任意的末因子有限性](reflection-free-finite.md)和[低位移排除](reflection-free-tail.md)已重新证明。因此第一次反射中只须保留 \(D_*\) 四次及以上有极点的区域。现用 \(I_{\rm first}\) 表示第一次反射的全部无穷远质量，[有限中心定理](reflection-rank.md)和[双方向偶次数](quarter-twist.md)给出
+**勘误。** [第一次反射的双除法漏掉两个自由系数](reflection-free-rows.md)，原 33 参数有正则反例。撤回此前对第一次反射的低位、四至十次分区和平衡单项式源的排除结论。保留[修正后的三次整性](reflection-fourth.md)及[完整十一行程序](reflection_free_rows.py)。在完整方程上，[常数任意的末因子有限性](reflection-free-finite.md)和[低位移排除](reflection-free-tail.md)已重新证明。[四次窗口](reflection-free-wide.md)中的[第一方向](reflection-free-first.md)和[第二方向](reflection-free-second.md)也用独立位移重新排偶。第一次反射中只须保留 \(D_*\) 五次及以上有极点的区域，记其质量为 \(I_5\)。现用 \(I_{\rm first}\) 表示第一次反射的全部无穷远质量，[有限中心定理](reflection-rank.md)和[双方向偶次数](quarter-twist.md)给出
 \[
-  N\equiv I_{\rm first}+I_{\rm sec},\qquad
-  H_{\rm old}\equiv1+I_{\rm first}+I_{\rm sec}\pmod2 .
+  I_{\rm first}\equiv I_5,\quad N\equiv I_5+I_{\rm sec},\qquad
+  H_{\rm old}\equiv1+I_5+I_{\rm sec}\pmod2 .
 \]
 \(H_{\rm old}\) 为原十次铅笔的八次高位发散总质量。**原有序映射次数的奇偶与 \(d(6)\in\{30,32\}\) 仍未判定。** 若 \(N\) 奇则 \(d(6)=32\)。若 \(N\) 偶仍需另行研究实像。
 
