@@ -2,6 +2,10 @@
 
 Let \(q=1-S\) and \(v=q/3-q^2/4\). The planar packing caps for three, four and five nonzero columns are \(1/2\), \(1/\sqrt2\) and \(\cos(\pi/5)\). The [original problem](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O4.md) asks for the capped loss, its analytic regularity, and the smallest cap attaining the unrestricted loss.
 
+## All-parameter scalar answers
+
+The [finite root formula](FINITE-ROOT-FORMULA.md) determines the loss at arbitrary caps and the first cap attaining the unrestricted loss by explicit polynomial coefficient signs and ordered univariate roots. It covers the two requested planar dimensions and general \(m>n\ge2\). The [fixed-sparsity obstruction](FIXED-SPARSITY-NONANALYTIC-ENDPOINT.md) disproves the closed-piece extension in part (2). The [first packing jump](SIMPLEX-JUMPS.md) shows discontinuity in every admissible dimension and sparsity. This is a candidate solution in the exact root sense. The coefficient table is large. Concrete regimes with more explicit formulas are recorded below.
+
 ## Planar frontiers
 
 The [finite stationary-value selector](PLANAR-STATIONARY-FRONTIER.md) gives an exact root rule for \(P_{3,2,S}(c)\) and \(P_{5,2,S}(c)\) at algebraic inputs, and a uniform semialgebraic graph construction at arbitrary real inputs. Ordered projective gaps give the coherence constraints. Fixing the saturated gaps eliminates one free gap rationally and makes each cap face a regular parameter domain.
@@ -12,6 +16,7 @@ The [finite stationary-value selector](PLANAR-STATIONARY-FRONTIER.md) gives an e
 | Sufficiently high sparsity, all caps | [Three-feature frontier](UNIFORM-THREE-FEATURE-FRONTIER.md) and [five-feature frontier](HIGH-SPARSITY-FIVE-FEATURE-FRONTIER.md). The five-feature proof joins the saturated four-line branch to the interior branch and then reaches the pentagon cap and its plateau. |
 | \(0.600\le q\le0.967\), all three-feature caps | [Global equilateral plateau](ROW-EFFICIENCY-FRONTIER.md) above the first packing cap, with \(c^*=1/2\). The [combined correction](COMBINED-ROW-EFFICIENCY.md) covers the lower end. |
 | \(0.979\le q\le0.980\) and \(0.989999\le q\le0.990001\), all three-feature caps | [Projected three-row comparison](TIED-PROJECTOR-SLAB-Q979.md) and [tied global equilateral optima](TIED-ACTIVATION-Q98.md), with \(c^*=1/2\). |
+| \(0.967\le q\le1\), near the rank-two equilateral projector | [Scalar comparison](TIED-SCALAR-NEAR.md) for every orientation and bias when \(\max w_i\le0.35\) and \(D\le0.003\). The exterior needs a separate bound. |
 | \(0.72\le q\le0.785\) at the four-line cap | [Exact five-feature plateau](SECOND-CAP-ROW-REDUCTION.md) across \(1/\sqrt2\). |
 | \(0<q\le0.173\) at the five-line cap | [Strict third packing jump](ATTAINMENT-AND-PLANAR-JUMPS.md#an-explicit-third-packing-jump-through-q0173), with all five projective lines equally spaced at the cap. |
 | \(0<q\le0.087\) at the five-line cap | [Regular pentagon directions in every optimum](PENTAGON-ORIENTATION.md). The line lengths and biases are further classified in the sufficiently high-sparsity regime. |
@@ -28,7 +33,7 @@ The [planar jump classification](PLANAR-CONTINUITY-AND-SWITCH.md) restricts jump
 
 The [full-rank and stationary-root proof](STATIONARY-CRITICAL-CAP.md) gives an exact constructive rule for \(c^*(m,n,S)\). In the one-excess case, a single dependent block and exact orthogonal singletons suffice. The corank-one stress identity requires every internal correlation of the unrestricted dependent block to be nonzero. The dense four-column trial forces at least four features in the block when \(n\ge3\) and \(0\le S\le1/16000\). The [larger simplex comparisons](STATIONARY-CRITICAL-CAP.md#larger-circuit-lower-bounds) force at least five for \(n\ge4\) and at least six for \(n\ge5\) throughout \(0\le S\le1/80000\), and at least seven for \(n\ge6\) throughout \(0\le S\le1/300000\).
 
-For sufficiently high sparsity, the [orthogonal block theorem](HIGH-SPARSITY-CRITICAL-CAP.md) gives \(c^*=1\) for each fixed \(n<m\le2n\). For three planar features, the [explicit sparse comparison](EXPLICIT-THREE-FEATURE-CRITICAL-CAP.md#6-extension-through-activation-0005) gives this conclusion through \(q=1/200\), with the balanced-pair loss at \(c=1\) and a strict gap below that cap. The exact planar equilateral regimes give \(c^*(3,2,S)=1/2\). The general selectors determine values by finite root and feasibility computations. Explicit phase evaluations outside the regimes above remain part of the research.
+For sufficiently high sparsity, the [orthogonal block theorem](HIGH-SPARSITY-CRITICAL-CAP.md) gives \(c^*=1\) for each fixed \(n<m\le2n\). For three planar features, the [explicit sparse comparison](EXPLICIT-THREE-FEATURE-CRITICAL-CAP.md#6-extension-through-activation-0005) gives this conclusion through \(q=1/200\), with the balanced-pair loss at \(c=1\) and a strict gap below that cap. The exact planar equilateral regimes give \(c^*(3,2,S)=1/2\). The new sign table replaces the residual multivariate feasibility computations of the stationary selectors. Explicit phase evaluations outside the regimes above remain part of the research.
 
 For every one-excess architecture \(m=n+1\ge3\), the [explicit block comparison](EXPLICIT-ONE-EXCESS-CRITICAL-CAP.md#extension-to-the-larger-activation-interval) gives the exact balanced-pair loss and \(c^*=1\) for \(q\le1/(2000m^2)\).
 
@@ -43,6 +48,7 @@ For \(m=n+1\ge3\) and \(q\in[0.605,0.69999]\), the [uniform collinearity separat
 Run these from the repository root with Python and SymPy, or Node.js for the interval cover.
 
 ~~~text
+python -B NeuralNetworkResearch/MAIS-O4/verify_finite_root_formula.py
 python -B NeuralNetworkResearch/MAIS-O4/verify_stationary_gram.py
 python -B NeuralNetworkResearch/MAIS-O4/verify_dense_circuit.py
 python -B NeuralNetworkResearch/MAIS-O4/verify_planar_stationary_frontier.py
@@ -57,6 +63,7 @@ python -B NeuralNetworkResearch/MAIS-O4/verify_middle_activation_bridges.py capp
 python -B NeuralNetworkResearch/MAIS-O4/verify_tied_three_feature_anchor.py --activation 0.979-0.98
 python -B NeuralNetworkResearch/MAIS-O4/verify_tied_three_feature_anchor.py
 python -B NeuralNetworkResearch/MAIS-O4/verify_tied_three_feature_anchor.py --activation 0.99
+node NeuralNetworkResearch/MAIS-O4/verify_tied_three_feature_scalar.cjs
 node NeuralNetworkResearch/MAIS-O4/verify_dense_pentagon_fourier.cjs
 node NeuralNetworkResearch/MAIS-O4/verify_dense_pentagon_cap.cjs --five-nuisance-envelope
 python -B NeuralNetworkResearch/MAIS-O4/verify_dense_five_critical_cap_ratios.py
