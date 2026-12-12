@@ -178,6 +178,14 @@ No new publication is claimed. The main question remains open.
   distance of switched gates from the activation plane.
   Opposite terminal signs can cancel in the signed
   version. No estimate here bounds that cost on all paths.
+* [Size at entry into fixed masks](FIXED-MASK-ENTRY.md)
+  forces $1+\|a\|^2+Z^2\ge c\eta^{-3}\log(1/\eta)$
+  at every state of a nonconverging fixed-mask tail with
+  both surviving readouts reversing infinitely often.
+  For nonnested masks the lower bound is $c\eta^{-19/6}$.
+  The corresponding Gaussian estimate allows arbitrary
+  mask changes during an initial $O(\eta^{-2})$ steps.
+  It gives no such bound for arbitrarily late stabilization.
 * [Power lower bounds on residual peaks](POWER-PULSES.md)
   give $\eta |a_j|^2 R_j\ge c\eta^{-1/6}$ on most squared
   movement in the nonnested fixed-mask case, with exponent
