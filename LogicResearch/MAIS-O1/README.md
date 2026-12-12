@@ -140,9 +140,17 @@ $O(m^2\sqrt{\log(m+2)})$ symbols including its correctness tests.
 The global cost also includes parsing, substitution and the
 remaining arithmetic checks.
 
+[Blocked binder certificates](BLOCKED-BINDER-CERTIFICATES.md)
+extend this saving to the whole **aligned** conversion for
+reflection proofs with few queried names. With $d$ the number
+of variable-name classes specified there, the conditional price
+is $O((d+1)(k+2)^2/(\log(k+4))^{3/2})$. This improves the
+previous candidate for bounded $d$ and does not give an
+unrestricted improvement when $d$ grows too fast.
+
 ## Reproduction and publication status
 
-Run `python -B verify_interval_rank_routing.py`,
+Run `python -B verify_blocked_binders.py`, `python -B verify_interval_rank_routing.py`,
 `python -B verify_rank_map_decisions.py`, `python -B verify_periodic_stack.py`,
 `python -B verify_implicit_instantiation.py`,
 `python -B verify_axiom_noticing.py`,
