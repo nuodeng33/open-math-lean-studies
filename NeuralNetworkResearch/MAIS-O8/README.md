@@ -37,7 +37,12 @@ No new publication is claimed. The main question remains open.
   [neutral opposite slopes](NEUTRAL-OPPOSITE-SLOPES.md).
   It leaves open whether all readout reversals cease at diversities
   where a reversing limit could have strictly negative probe gate.
-* The remaining tasks include more than one interacting live unit,
+* [Geometric convergence with interacting units](MULTI-LIVE-BOUNDED-CONVERGENCE.md)
+  holds inside a prescribed terminal radius at a step sufficiently
+  small for that radius, with simultaneous gate and readout sign
+  changes allowed. It gives a strict loss test for death or exit.
+  A zero limiting probe logit still needs a separate sign analysis.
+* The remaining tasks include unrestricted interacting survivors,
   other lengths, larger steps and effective
   evaluation at positive diversity. The new results are classical
   and have no end-to-end Lean certificate. Independent AI proof
@@ -109,6 +114,7 @@ python -B verify_o8_period_two.py
 python -B verify_o8_near_critical.py
 python -B verify_o8_positive_ties.py
 python -B verify_o8_length_four.py
+python -B verify_o8_multi_live.py
 python -B verify_tilted_probe.py
 ~~~
 
