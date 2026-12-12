@@ -114,6 +114,11 @@ No new publication is claimed. The main question remains open.
   the active residual sum. This result holds at any finite width
   with a sufficiently small fixed step depending only on the data
   and width.
+* [Two infinitely reversing readouts](TWO-REVERSERS-LARGE-READOUTS.md)
+  cannot keep reaching new large readout records when the largest
+  training gate is at most a prescribed multiple of the joint
+  readout magnitude. The step bound depends on that multiple.
+  Unbounded growth dominated by large activations remains open.
 * [Geometric convergence with interacting units](MULTI-LIVE-BOUNDED-CONVERGENCE.md)
   holds inside a prescribed terminal radius at a step sufficiently
   small for that radius, with simultaneous gate and readout sign
@@ -235,6 +240,7 @@ python -B verify_o8_odd_returns.py
 python -B verify_o8_quiet_stretches.py
 python -B verify_o8_smaller_groups.py
 python -B verify_o8_forced_budget.py
+python -B verify_o8_two_reversers.py
 python -B verify_o8_positive_decision.py
 python -B o8_positive_decision.py --replay
 python -B verify_o8_mixed_fans.py
