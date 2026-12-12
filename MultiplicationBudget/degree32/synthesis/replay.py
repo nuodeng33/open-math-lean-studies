@@ -232,6 +232,7 @@ ALGEBRA_SCRIPTS = (
     "quarter_interior.py",
     "quarter_k.py",
     "quarter_k_deep.py",
+    "quarter_twist.py",
     "eighth_degree.py",
     "eighth_weights.py",
     "eighth_normal.py",
