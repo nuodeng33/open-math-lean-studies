@@ -147,7 +147,7 @@ $\omega_i |a_{j,t}|$ would lose this feature.
 ## 3. From velocities to persistence
 
 For $I_j=\|u_j\|^2-a_j^2$ the
-[imbalance identity](AVERAGED-LOSS-WITHOUT-A-CAP.md#5-from-square-sums-to-actual-convergence)
+[imbalance identity](AVERAGED-LOSS-WITHOUT-A-CAP.md#4-summing-with-an-unrestricted-starting-state)
 gives $I_j(t)\ge\min(0,I_j(0))$. Summing that identity
 and using $\|\Delta u_j/\eta\|\le B f_j$ gives
 $Q\le C_{\rm init}+B^2D_2$, $V\le C_{\rm init}+2B^2D_2$.
@@ -200,7 +200,7 @@ there. Hence the parameters are bounded. Each survivor is
 active on some training input at every step, so bounded
 logits give a uniform positive lower bound on each $R_j$.
 Thus $\sum_t\|a_t\|^2<\infty$ and the
-[finite endpoint argument](AVERAGED-LOSS-WITHOUT-A-CAP.md#4-summing-with-an-unrestricted-starting-state)
+[finite endpoint argument](AVERAGED-LOSS-WITHOUT-A-CAP.md#5-from-square-sums-to-actual-convergence)
 applies.
 
 On the divergent alternative (2) gives
@@ -221,8 +221,33 @@ steps. This gives no unconditional bound on the dropped
 gates or those concentrations. It also does not settle
 the sign of a limiting zero probe logit.
 
+### A smaller closure term
+
+In (1) and (2) one may replace $\sqrt{D_2 Z_2}$ by
+$\sqrt{D_2^- Z_2}$, where
+\[
+ f^-_j=|a_j|\sum_{U_{ji}>0,\ y_i a_j<0}\beta_i,\qquad
+ D_2^-=\sum_{j,t}(f^-_{j,t})^2 .
+\]
+Indeed separate (3) into changes from inactive to
+active and from active to inactive. For the former
+keep the proof using $P f_j$ at the start and $P f_j$
+at the later end. For the latter the first switch
+from the initial active state requires a downward
+change of at least $U_{ji,s}$. Every inner product
+$x_i\cdot x_l$ in this grid is positive. Thus only
+a force of label opposite to the **current** readout
+can decrease that preactivation. The upper bound on
+its distance to zero uses $P f_j^-$ in place of $P f_j$,
+irrespective of sign changes before the first switch.
+Use $P z_j$ at the later end and apply (5) as before.
+This proves the refinement. A [two-input example](CORRECT-GATE-CLOSURE.md)
+explains why local absorption of closure errors is delicate.
+
 ## 5. Checks
 
+Independent AI review checked the lag and window estimates
+and supplied the refined closure term.
 Run `python -B verify_o8_residual_persistence.py`. The replay
 checked 729 exact maximal and lag cases, 1,392 first changes,
 and 750 padded sign windows. It checked (3) in floating point

@@ -173,6 +173,11 @@ No new publication is claimed. The main question remains open.
   training gate is at most a prescribed multiple of the joint
   readout magnitude. The step bound depends on that multiple.
   Unbounded growth dominated by large activations remains open.
+* [Persistent blocks](PERSISTENT-BLOCKS.md) remove the weak
+  running cost on sufficiently long cancellation blocks.
+  This trades it for a discounted charge at correct gates
+  that recently closed and have large residual relative to
+  their row. The charge can arise outside the blocks.
 * [Quadratic block cost](QUADRATIC-BLOCK-COST.md) removes
   gate motion from selected intervals entirely. It uses
   only squared readout drawdowns and residuals weighted
@@ -336,6 +341,11 @@ No new publication is claimed. The main question remains open.
   readouts, for a sufficiently small fixed step depending on
   that bound. There is no assumption on trajectory size, masks
   or readout signs. The step can be chosen for all finite widths.
+* [A correct gate closing](CORRECT-GATE-CLOSURE.md)
+  can increase loss by a fixed amount even as the
+  squared speeds on both consecutive states tend to zero.
+  This excludes one local estimate, leaving cumulative
+  control and the probability question open.
 * [Persistence of active residuals](RESIDUAL-PERSISTENCE.md)
   bounds the summed lag correlations of each row's
   readout-weighted residual using squared hidden movement
