@@ -173,6 +173,12 @@ No new publication is claimed. The main question remains open.
   training gate is at most a prescribed multiple of the joint
   readout magnitude. The step bound depends on that multiple.
   Unbounded growth dominated by large activations remains open.
+* [Two wrong activation maxima](TWO-WRONG-HEIGHTS.md)
+  remove the remaining cost when both wrong maxima
+  are at most $T A$, with any fixed $T$ chosen before
+  the step bound. The proof counts successive large
+  excursions and controls sign changes in the intervening
+  low portions using weighted readout increments.
 * [Height-weighted exclusive mistakes](HEIGHT-WEIGHTED-CLOCK.md)
   reduce the high cost of a small negative activation
   in proportion to its height. The argument uses
