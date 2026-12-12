@@ -236,6 +236,7 @@ ALGEBRA_SCRIPTS = (
     "eighth_infinity.py",
     "eighth_block.py",
     "eighth_cubic.py",
+    "eighth_axial.py",
     "dominant_octic_head.py",
 )
 

@@ -24,7 +24,7 @@
 |---|---|---|
 |[第一次反射](current-parity.md#反射铅笔的独立结算)|[仿射降秩](reflection-rank.md)不支配目标。\(7854\le d_0\le228032\)。[五维加权切片](reflection-chern.md)次数 1,312,155，固定偶目标后不可直接沿用此次数。|\(I_4,I_5\) 分别来自有额外条件的四次极点和五次及以上极点。|
 |[第二次反射](quarter-jet.md)|[全部有限固定中心](quarter-rank.md)恰贡献 \(d_{00}\)，整张纤维可用三个外坐标重建。中间投影次数恰为 6。|计算这一层的无穷远总和 \(I_{\rm sec}\)。|
-|[第三次反射](eighth-degree.md)|[有限二次、三次形状](eighth-normal.md)及[六次闭点](eighth-sextic.md)和[十次子域障碍](eighth-decic.md)共同证明三次式有界的无穷远为偶。[满秩首形](eighth-infinity.md)恰贡献 \(4+11=15\)。|[四个十阶子式](eighth-block.md)给出 \(I_{\rm sing}\) 的必要条件，仍需计算实际提升及交长。|
+|[第三次反射](eighth-degree.md)|[有限二次、三次形状](eighth-normal.md)及[六次闭点](eighth-sextic.md)和[十次子域障碍](eighth-decic.md)共同证明三次式有界的无穷远为偶。[满秩首形](eighth-infinity.md)恰贡献 \(4+11=15\)。|[四个十阶子式](eighth-block.md)给出 \(I_{\rm sing}\) 的必要条件，[三阶余式压缩](eighth-cubic.md)已排除前两行降秩的全部非轴奇贡献。[轴上次阶排除](eighth-axial.md)又去掉整条不提升曲线。仍需处理两条坐标线上及前两行满秩的奇异中心。|
 
 [现行结算与验证层级](current-parity.md) · [原十次铅笔的 158 个实角点](even-axis-more-real.md) · [278 对非实角点](even-axis-complex-angles.md)
 
