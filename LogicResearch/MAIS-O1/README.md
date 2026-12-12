@@ -6,6 +6,13 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Comparing ordinary winners](ORDINARY-WINNER-COMPARISON.md)
+  gives all hit orders, including ties, on arbitrary
+  ordinary suffix pairs in $O(m^{9/5}\log^3(m+2))$
+  literal proof units. This includes both output bits
+  for jobs without flips, and with flips when the first
+  side is at least as long. Cross-stream parity in
+  the opposite direction remains separate.
 * [Addresses of sparse rule occurrences](ORDINAL-ORIGINS.md)
   handle arbitrary flips on two ordinary masters of
   linear total logarithmic edge span with jointly additive
