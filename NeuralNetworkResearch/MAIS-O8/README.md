@@ -108,6 +108,14 @@ No new publication is claimed. The main question remains open.
   small steps depending on those bounds. The [hidden slice
   estimate](HIDDEN-SLICE-VOLUME.md) controls the cost of a fixed
   mask word even with a singular limiting activation Gram matrix.
+* [Two bounded survivors with overlap](TWO-BOUNDED-OVERLAP.md)
+  have a definite strict verdict under the radius and overlap
+  bounds and the three low-diversity ranges above. This event
+  has measure zero at lengths four and six. At length five
+  the unresolved simultaneous switching patterns still give
+  an eventual verdict. The proof combines [coupled rational
+  returns](COUPLED-RATIONAL-RETURNS.md) with the
+  [symmetric switching case](COUPLED-SYMMETRIC-RETURN.md).
 * The remaining tasks include unrestricted interacting survivors,
   other lengths, larger steps and effective
   evaluation at positive diversity. The new results are classical
@@ -201,6 +209,7 @@ python -B verify_o8_mixed_fans.py
 python -B verify_o8_length_six_pairs.py
 python -B verify_o8_multi_live.py
 python -B verify_o8_hidden_slice.py
+python -B verify_o8_coupled_returns.py
 python -B verify_tilted_probe.py
 ~~~
 
