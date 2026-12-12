@@ -174,6 +174,7 @@ ALGEBRA_SCRIPTS = (
     "a_norm_sextics.py",
     "a_vertical_degree.py",
     "a_ray_index.py",
+    "a_orientation.py",
     "c_finite_projection.py",
     "c_constant_projection.py",
     "c_horizontal_null.py",
