@@ -215,6 +215,8 @@ ALGEBRA_SCRIPTS = (
     "balanced_pade_signed_angle.py",
     "balanced_pade_tail_axes.py",
     "reflection_free_rows.py",
+    "reflection_free_finite.py",
+    "reflection_free_tail.py",
     "reflection_rank.py",
     "reflection_chern.py",
     "reflection_constant.py",

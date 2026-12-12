@@ -2,7 +2,7 @@
 
 ## 当前定案条件
 
-**勘误。** [第一次反射的双除法漏掉两个自由系数](reflection-free-rows.md)，原 33 参数有正则反例。撤回此前对第一次反射的低位、四至十次分区和平衡单项式源的排除结论。保留[修正后的三次整性](reflection-fourth.md)及[完整十一行程序](reflection_free_rows.py)。现用 \(I_{\rm first}\) 表示第一次反射的全部无穷远质量，[有限中心定理](reflection-rank.md)和[双方向偶次数](quarter-twist.md)给出
+**勘误。** [第一次反射的双除法漏掉两个自由系数](reflection-free-rows.md)，原 33 参数有正则反例。撤回此前对第一次反射的低位、四至十次分区和平衡单项式源的排除结论。保留[修正后的三次整性](reflection-fourth.md)及[完整十一行程序](reflection_free_rows.py)。在完整方程上，[常数任意的末因子有限性](reflection-free-finite.md)和[低位移排除](reflection-free-tail.md)已重新证明。因此第一次反射中只须保留 \(D_*\) 四次及以上有极点的区域。现用 \(I_{\rm first}\) 表示第一次反射的全部无穷远质量，[有限中心定理](reflection-rank.md)和[双方向偶次数](quarter-twist.md)给出
 \[
   N\equiv I_{\rm first}+I_{\rm sec},\qquad
   H_{\rm old}\equiv1+I_{\rm first}+I_{\rm sec}\pmod2 .
