@@ -192,6 +192,7 @@ ALGEBRA_SCRIPTS = (
     "a_critical_degree.py",
     "a_joint_149.py",
     "a_joint_211.py",
+    "a_joint_ends.py",
     "c_finite_projection.py",
     "c_constant_projection.py",
     "c_horizontal_null.py",
