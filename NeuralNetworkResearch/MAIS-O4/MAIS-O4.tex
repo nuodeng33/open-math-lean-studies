@@ -1,0 +1,436 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.06in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\Relu}{ReLU}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\hypersetup{pdftitle={Coherence caps for tied ReLU reconstruction},pdfauthor={Minrui Xu}}
+\title{\bfseries Coherence caps for tied ReLU reconstruction}
+\author{Minrui Xu\\{\small\href{https://orcid.org/0009-0004-9123-7093}{ORCID 0009-0004-9123-7093}}}
+\date{Preprint, version 2, 12 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For the tied ReLU model, we determine the minimum loss at every
+coherence cap and the first cap attaining the unrestricted loss by
+finite sign tests and ordered univariate roots. This includes both
+planar cases in MAIS-O4 and gives an effective procedure at algebraic
+inputs. A signed perturbation retains minimizers with dropped columns.
+The first packing cap gives a strict jump. At fixed sufficiently high
+sparsity the three-feature planar frontier has a nonzero
+\((1-c)^{3/2}\) term at \(c=1\), excluding the requested analytic
+extension. The general root tables grow rapidly with dimension.
+\end{abstract}
+
+\section{The capped problem}
+
+Let \(W\) have \(m\) columns in \(\R^n\), with \(m>n\ge2\), and let
+\(X_i\) be independent with law \(S\delta_0+q\,\mathrm{Unif}[0,1]\),
+where \(q=1-S\), \(0<S<1\).
+Write \(G=W^\top W\), \(Y=\Relu(GX+b)\), and
+\(v=q/3-q^2/4\). The loss is \(L=\E\|Y-X\|^2\).
+The cap \(\mu(W)\le c\) bounds the absolute inner products of normalized
+nonzero columns by \(c\). Zero columns impose no pairwise constraint.
+The value \(P(c)\) is the infimum of \(L\) over this cap, and \(c^*\)
+is the smallest cap attaining the value \(P(1)\). This is the original
+tied model of MAIS-O4 \cite{problem,agenda,elhage}. The compact
+attainment argument in the supplement uses
+\(G_{ij}^2\le c^2G_{ii}G_{jj}\), so limits with vanishing columns
+remain feasible \cite{attainment,issue63}.
+
+\begin{theorem}[First packing cap]
+For \(0\le c<1/n\), \(P(c)=(m-n)v\).
+At \(c=1/n\), \(P(c)<(m-n)v\).
+In particular \(c^*\ge 1/n\).
+\end{theorem}
+
+\begin{proof}
+The Welch bound \cite{welch} prohibits \(n+1\) nonzero columns below
+\(1/n\). A zero column gives a constant prediction in its own row, so
+the row costs at least \(v\). Orthogonal unit columns with zero bias
+reconstruct \(n\) features exactly, and a mean prediction attains
+\(v\) in each other row. For the strict bound at the cap take the
+rank-\(n\) simplex projector \(I-\mathbf1\mathbf1^\top/(n+1)\) on
+\(n+1\) coordinates and center its affine residual with the bias.
+It has coherence \(1/n\) and affine loss \(v\) on the block.
+Clipping strictly improves this loss. On the event that one input is
+zero, its preactivation is negative whenever the other inputs have
+sum greater than \((n+1)q/2\). This event has positive probability
+because \((n+1)q/2<n\). Fill the remaining rows with mean predictions.
+\end{proof}
+
+For three planar columns the first packing cap is \(1/2\). The proof
+companion gives an explicit global equilateral plateau on
+\(0.600\le q\le0.967\) and \(0.979\le q\le0.980\), and separate dense and high-sparsity regimes
+\cite{index}. For five planar columns there are successive packing caps
+at \(1/2\), \(1/\sqrt 2\), and \(\cos(\pi/5)\).
+The prior candidate pentagon work in Issue \#33 addresses sufficiently
+small activation \cite{issue33}. The cited planar proof companion gives
+a stationary-value rule for both planar frontiers at algebraic inputs.
+The full phase boundaries still require evaluation.
+
+\section{Rank and the dependent block}
+
+\begin{proposition}
+Every global optimum at any cap has rank \(n\).
+A column is outside the span of the other columns exactly when its row
+reconstructs its feature without error. Such a column has unit norm,
+zero bias and is orthogonal to the other columns.
+\end{proposition}
+
+\begin{proof}
+Upon deleting a set of columns, condition each retained row on the
+deleted inputs. For each row choose a conditional input slice whose
+risk is at most its original mean risk, and include the fixed
+interference in that row's bias. The retained Gram block stays the same.
+In particular \(L_i\le v\) at an optimum, since one can delete column
+\(i\) and predict the mean in its row.
+If an independent direction is available after deleting an imperfect row,
+restore that feature exactly with a fresh orthogonal unit column. This
+strictly improves the fit and preserves the cap. An exact row, by
+continuity and the full-support uniform component, is exact throughout
+the cube. On its interior the preactivation agrees with \(X_i\), giving
+\(G_{ii}=1\), \(G_{ij}=0\) for \(j\ne i\), and \(b_i=0\).
+All rows cannot be exact since \(m>n\). A rank deficit therefore allows
+the strict improvement, proving full rank. The same replacement applies
+to any column outside the span of the others.
+\end{proof}
+
+At an unrestricted optimum put \(Z=GX+b\) and define
+\[
+ R_{ij}=\E[(Z_i-X_i)\mathbf1_{\{Z_i>0\}}X_j],
+ \qquad L_{\rm act}=\sum_i\E[(Z_i-X_i)^2\mathbf1_{\{Z_i>0\}}].
+\]
+Differentiation in the bias gives
+\(\E[(Z_i-X_i)\mathbf1_{\{Z_i>0\}}]=0\), and differentiation in \(W\)
+gives \(W(R+R^\top)=0\). For positive own slopes the own-uniform
+component has zero tie mass. The own-zero component uses a squared
+hinge, which is differentiable at zero. A zero column at an optimum has
+positive bias \(q/2\) and is locally active. Contracting stationarity
+with \(G\) gives \(\operatorname{tr}R=-L_{\rm act}\).
+The trace is strictly negative, since an optimum has no dead row, and
+zero active residual would imply that all affine rows are exact on open
+subsets of the cube and hence have the exact coefficients.
+
+For \(m=n+1\), write \(z\) for a unit null vector of \(W\). The symmetric
+matrix \(R+R^\top\) has image in \(\R z\), so its trace fixes it to
+\(-2L_{\rm act}zz^\top\). When \(G_{ij}=0\), independence and bias
+stationarity give \(R_{ij}=R_{ji}=0\). Thus pairs of distinct indices in
+\(\operatorname{supp}z\) have nonzero inner product. The complement
+consists of exact orthogonal singletons by the preceding proposition.
+The support forms a minimal linear dependence, since every nonzero
+dependence vector is proportional to \(z\). The nonzero-correlation
+conclusion here uses unconstrained stationarity.
+
+\section{A dense-side comparison}
+
+For \(m=4,n=3,S=0\), the centered simplex trial with
+\(G=I-\mathbf1\mathbf1^\top/4\) and \(b_i=1/2\) has loss
+\(1073/12960\). Integrating the clipping correction in the own
+coordinate gives \((a+1)(-Z_0)_+^3/(3a^2)\) for \(a=3/4\)
+and intercept \(Z_0=1/2-\sum_{j\ne i}X_j/4\).
+The reflected three-uniform integral gives
+\(\E(-Z_0)_+^3=1/7680\).
+The pointwise clipped loss is at most one since the unclipped residual
+in each row is the sample mean minus \(1/2\) and \(X_i\ge0\).
+
+The independent dense row-efficiency lower bound for the unrestricted
+three-feature problem is \(B_4=1/12-272/10^6\) \cite{dense}.
+The all-active component gives a lower bound \((1-S)^3 B_4\) for
+the sparse three-feature loss. The trial has loss at most
+\(1073/12960+4S\), using the probability of at least one inactive
+coordinate. Consequently the trial wins by at least
+\[
+ B_4-\frac{1073}{12960}-(4+3B_4)S
+ \ \ge\ \frac{103253}{40500000000}>0
+ \qquad (0\le S\le 1/16000).
+\]
+Padding the trial with exact orthogonal singletons excludes
+unrestricted circuits of at most three features for \(n\ge3,m=n+1\)
+in this regime. The comparison leaves the geometry and coherence of
+the minimizing four-feature block undetermined.
+
+\section{Selecting the critical cap}
+
+Full rank allows a finite chart cover. Relabel the \(r\) nonzero columns,
+choose \(n\) independent columns, and write the active Gram as
+\(\sigma Q^\top A Q\), where \(Q=[I_n\ B]\), \(A\) is positive definite
+with \(A_{11}=1\), and \(\sigma>0\).
+Write the active biases as \(\sigma\beta_i\).
+For \(H=Q^\top A Q\), let \(F_i=(H_iX+\beta_i)_+\),
+\(T=\sum_i\E F_i^2\), and \(M=\sum_i\E[X_iF_i]\).
+The scale-minimized loss is \((m-r)v+rq/3-M^2/T\) at
+\(\sigma=M/T\) when \(M,T>0\). These inequalities hold at every
+competitive optimum in the active chart by the row loss bound and
+positive-scale stationarity.
+
+For each support and coefficient sign pattern, integrate over the
+active uniform coordinates by repeated antiderivatives of the
+truncated square. Each vertex level contributes a constant multiple
+of \((\beta_i+\sum_{j\in K}H_{ij})_+^{\,|J|+2}\) divided by the
+product of the nonzero coefficients in the integrated coordinates
+\(J\), with the usual alternating signs and factorial.
+Differentiate the square moment in the positive own coefficient
+before tying it to obtain twice the mixed moment. This yields finitely
+many rational loss pieces \(N/D\) with nonzero-denominator,
+positive-definiteness, and vertex guards. At a tie the needed
+derivatives agree. For a zero nuisance coefficient the omitted
+derivative equals the corresponding bias derivative times the mean,
+which vanishes at an optimum. Thus each actual optimum occurs
+among the guarded stationary systems \cite{critical}.
+
+At a fixed algebraic \(S\), use the equations
+\(N-zD=0\), \(\partial_i N-z\partial_iD=0\), \(wD-1=0\).
+On each irreducible component in characteristic zero the differentials
+give \(D\,dz=0\), so \(z\) is constant on the component over the
+algebraic closure of the coefficient field. There are finitely many
+components, including when stationary tuples form a continuum.
+Univariate elimination and real feasibility with the original guards
+give the least feasible loss. At that loss, project the union of
+stationary systems with
+\(H_{ij}^2\le hH_{ii}H_{jj}\), \(0\le h\le1\), onto \(h\).
+Attainment and the cap inequalities make the resulting set
+\([c^{*2},1]\). This describes a terminating exact computation at
+algebraic input. The general elimination and phase enumeration have
+not been run.
+
+\section{Two scalar thresholds by ordered real roots}
+
+The stationary description above motivates a more direct computation.
+We give the full sign test here so that no multivariate feasibility
+query remains in the formula. The construction uses polynomial
+perturbation and Hermite trace forms \cite{gv,prs}. The supplement
+\cite{roots} gives smaller sign lists and bounds on algebraic degrees.
+
+\begin{theorem}\label{roots-thm}
+For each fixed \(m>n\ge2\), the construction below yields a finite
+list \(\mathcal A\subset\mathbb Q[q,h,y]\) and a Boolean function
+\(B(q,h,y)\) of its signs. For \(z=y\) or \(h\), specialize the other
+arguments and let \(\mathcal R_z[l,u]\) consist of the endpoints and
+the distinct real roots in that interval of all nonzero specializations.
+Then, in increasing order,
+\begin{align*}
+ P(c)&=\min\{y\in\mathcal R_y[0,(m-n)v]:B(q,c^2,y)=1\},\\
+ L_*&=P(1),\\
+ c^*&=\sqrt{\min\{h\in\mathcal R_h[0,1]:B(q,h,L_*)=1\}}.
+\end{align*}
+In particular these rules apply to both \((3,2)\) and \((5,2)\).
+For algebraic inputs they are effective. For arbitrary real inputs
+the operations include exact signs in the ordered input field and
+ordered roots over its real algebraic extensions.
+\end{theorem}
+
+\subsection{Compactness and a strict witness}
+
+Rotate the first \(n\) columns to upper triangular form by QR, completing
+the orthogonal basis at zero pivots. Let \(x\) collect the remaining
+free entries and biases, so \(d=\dim x=nm-n(n-1)/2+m\). Set
+\[
+ f_{ij}=hG_{ii}G_{jj}-G_{ij}^2,\quad
+ D=\prod_{i\le j}G_{ij}\prod_iG_{ii},\quad t=m(m+3).
+\]
+Thus \(h\) is the squared cap. The homogeneous polynomial \(D\) has
+degree \(t\) and is nonzero when only the first row of \(W\) is filled
+with ones and all other entries vanish.
+
+Put \(K=16/(3q)\). The scalar conditional loss of a row of squared
+length \(a\ge1\) is at least \(q(a-1)^2/[3(a+1)^2]\): integrate
+\((s-(as+b)_+)^2\) on the own-uniform component, minimizing at
+\(b=-a(a-1)/(a+1)\) by splitting at the hinge \cite{scalar}.
+For \(a\ge K\) this exceeds \(v\). Such a column can be dropped,
+using a mean prediction and the conditional shifts of Section 2.
+Once the squared lengths are bounded by \(K\), clipping each bias to
+\([-mK,1+mK]\) cannot increase loss. This gives compact attainment
+under the closed constraints \(f_{ij}\ge0\). In particular an optimizer
+lies in \(R\ge1\), where
+\[
+ R=1+16m/3+m(1+16m/3)^2-q^2\|x\|^2 .
+\]
+
+Write \(a_0=t+7\), \(b_0=2t+3\). For \(\delta>0\) and
+\(\sigma\in\{-1,1\}\), maximize on \(R\ge0,\ \sigma D\ge0\) the function
+\[
+ H=\delta\sigma DR(y+\delta-L)
+   -\sum_{i<j}\min(0,f_{ij}+\delta)^2
+   -\delta^{b_0}\sum_{\ell=1}^d x_\ell^{a_0+1}.
+\]
+We claim \(P(\sqrt h)\le y\) iff a positive maximum exists for some
+sign for all sufficiently small positive \(\delta\).
+Indeed perturb a compact optimizer by \(\delta^2 v_0\), where
+\(D(v_0)\ne0\). The loss and residual changes are \(O(\delta^2)\)
+by local Lipschitz continuity. The penalty squares vanish and the
+margin is at least \(\delta/2\). Along this line \(D\) has leading
+coefficient \(D(v_0)\) in the line parameter, so its vanishing order
+is at most \(t\). Choosing the sign, the first term is bounded below
+by a positive multiple of \(\delta^{2t+2}\), which dominates the
+last term. This also covers dropped columns.
+
+Conversely, along any vanishing sequence of positive witnesses,
+\(L<y+\delta\) and each residual is at least
+\(-\delta-O(\sqrt\delta)\) by boundedness on the ball.
+A cluster point is feasible with loss at most \(y\).
+Since \(a_0+1\) is even, \(H\le0\) on either boundary.
+A positive maximum is therefore interior.
+
+\subsection{From the population integral to a finite algebra}
+
+Treat \(g_j=G_{ij}\) as independent within row \(i\) before tying.
+For \(D\ne0\), repeated integration over the uniform coordinates gives
+the second moment of the output,
+\[
+ T_i=\sum_{J\subseteq[m]}
+ \frac{2q^{|J|}(1-q)^{m-|J|}}{(|J|+2)!\prod_{j\in J}g_j}
+ \sum_{K'\subseteq J}(-1)^{|J|-|K'|}
+ \Bigl(b_i+\sum_{j\in K'}g_j\Bigr)_+^{|J|+2}.
+\]
+The empty support contributes the atom at the origin.
+Differentiation of the squared hinge gives
+\(L=mq/3+\sum_i(T_i-\partial_{g_i}T_i)\).
+The extra denominator from differentiation divides the second copy
+of the own diagonal in \(D\). After tying, \(DL\) has degree at most
+\(t+4\) in \(x\) on each vertex-sign branch. Vertex powers affected
+by differentiation have original exponent at least three. Thus first
+derivatives agree at vertex ties, as they do for the squared penalties.
+
+Enumerate all vertex and penalty signs with weak guards, and both
+choices of \(\sigma\). Retain also the strict guards \(R,\sigma D,H>0\).
+Let \(A\) be the polynomial obtained from the first two terms of \(H\)
+on a branch. Its degree is at most \(t+6\). The stationarity equations
+at an interior positive maximum are
+\[
+ x_\ell^{a_0}=\frac{\partial_\ell A}{(a_0+1)\delta^{b_0}}
+ \qquad(1\le\ell\le d).
+\]
+Every guarded real solution is a witness. In reducing monomials by
+these equations each substitution lowers degree by at least two.
+Two distinct reducible powers are coprime, so substituting for both
+marked factors in either order gives the same product. Induction on
+degree gives a unique linear normal form \(\mathrm{NF}\) annihilating
+all multiples of the equations. The \(N=a_0^d\) monomials with
+exponents below \(a_0\) form a basis, even at exceptional parameters.
+
+\subsection{Counting and specializing}
+
+For a polynomial \(U\), use the symmetric trace matrix
+\[
+ H_U[\alpha,\beta]=\sum_{\gamma}
+ [x^\gamma]\mathrm{NF}(Ux^{\alpha+\beta+\gamma}),
+\]
+where all indices run over the basis. Its signature equals the sum
+of \(\operatorname{sgn}U\) over distinct real solutions. Indeed,
+over \(\mathbb C\) the commuting multipliers split into simultaneous
+generalized eigenspaces. Their eigenvalue tuples solve the equations,
+and evaluation at any root gives a common left eigenvector. Each
+block contributes evaluation times its positive dimension to the trace.
+Interpolation on distinct roots, with conjugation averaging, gives
+independent real coordinates and conjugate pairs. Each real coordinate
+contributes the indicated sign. A conjugate pair gives a form
+proportional to \(\operatorname{Re}(U(x)z^2)\) of signature zero.
+The kernel of evaluation lies in the radical of this form, so repeated roots
+cause no multiplicity error.
+
+Orient each guard \(g_i\) positively. For its sign \(s\), use
+\((s^2+s)/2\) for strict positivity and \((2+s-s^2)/2\) for weak
+positivity. Expand their product as \(\sum_e b_e s^e\).
+The number of admissible distinct real solutions on this branch is
+\(\sum_e b_e\operatorname{sig}H_{\prod_i g_i^{e_i}}\).
+Overlap at ties is harmless because we test positivity of the total.
+
+Clear Laurent denominators in each matrix by a positive power of
+\(\delta\). For its characteristic polynomial \(p\), the signature
+is the sign variation of \(p\) minus that of \(p(-\lambda)\), skipping
+zero coefficients. Descartes' rule is exact here because all roots
+are real. After removing zero roots, the two variations sum to at most
+the degree and must account for every root with multiplicity.
+Collect the coefficients in ascending powers of \(\delta\) of all
+characteristic coefficients into \(\mathcal A\). After specialization
+use the first nonzero coefficient for each sign, or zero if all vanish.
+The finite table then gives the simultaneous small-positive signs.
+Define \(B\) by positivity of the summed counts.
+
+We have proved \(B(q,h,y)=1\) exactly when \(P(\sqrt h)\le y\).
+The truth set in \(y\) contains its lower endpoint. At \(y=L_*\)
+the same holds in \(h\) by compactness and nested feasibility.
+The signs are constant between successive roots. Identically zero
+specializations retain zero signs throughout. This proves both
+formulas in Theorem~\ref{roots-thm}, including a singleton at \(h=1\).
+
+\paragraph{Scale and examples.}
+The general matrix orders are \(25^8\) and \(47^{14}\).
+These tables have not been materialized. At \(q=1/4,c=1/2\) the
+three-feature face classification in \cite{index} permits a smaller
+degree-nine pencil. The signed trace replay isolates the loss in
+\((1985/86218,3947/171437)\).
+An optimizer can also be recovered one coordinate at a time by adding
+paired residuals for previously fixed coordinates and an upper bound
+for the next. Use \(1+R\) in the prefactor and include \(R\ge0\) among
+the slackened constraints, keeping boundary witnesses interior to
+the enlarged ball. Successive compact minima select one tuple.
+The supplementary proofs give the resulting phase-cell construction,
+a planar grid series with uniform quadratic resolution error and
+increasing lower approximations for the critical cap \cite{extras}.
+
+\section{The analytic-extension obstruction}
+
+For the three-feature planar frontier at fixed sufficiently small
+\(q>0\), the unconstrained optimum is the balanced antipodal pair
+with an exact orthogonal singleton. The endpoint proof
+\cite{endpoint} puts \(\delta=\arccos c\) and localizes every
+near-endpoint minimizer to bounded scaled perturbations as
+\(\delta\downarrow0\). The two allowed opening halfspaces satisfy
+\(|z_1+z_2|\ge1\) in the scaled variables. The unique quadratic
+minimizer takes the negative opening, and the cubic corrections
+from the pair variance, the third centered moment, and the singleton
+clipping contribute \(1/8,-1/48,-1/24\) after division by \(q^2\)
+and then passage to \(q\downarrow0\).
+The argument uses a uniform expansion on bounded scaled sets and
+convergence to the unique quadratic minimizer at each fixed \(q\).
+It gives
+\[
+ P(c)=P(1)+k_q(1-c)+d_q(1-c)^{3/2}+o((1-c)^{3/2}),
+ \quad
+ k_q/q\to1/3,\quad d_q/q^2\to\sqrt2/8 .
+\]
+The nonzero \(3/2\)-power term prevents analytic extension across
+\(1\), so no finite partition as in O4(2) can exist for these
+parameters. The order of the two limits is part of the statement.
+
+\section*{Reproducibility}
+Lean checks the first-cap baseline and strict improvement, the simplex
+encoder, specified row-efficiency and corank-one stress identities,
+the compact continuous residual criterion and its Gram specialization under explicit hypotheses, and the all-active transfer from the two stated dense loss inputs.
+Exact scripts check selected stationary gradients, rational margins,
+and planar chart cases. The polynomial perturbation, quotient reduction, trace count, root selection, dense global premise, general stationary
+selector, and fixed-sparsity endpoint expansion use classical proofs.
+
+\section*{AI assistance}
+OpenAI models assisted with exploratory derivations, drafting, checking arguments, and writing the Lean code. The accompanying reproduction notes specify the formal coverage and the exact-arithmetic checks.
+
+\begin{thebibliography}{9}
+\bibitem{problem} Math for AI Safety, \href{https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/open-problems/MAIS-O4.md}{MAIS-O4}, Training for interpretability.
+\bibitem{agenda} Math for AI Safety, \href{https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/agendas/A4/MAIS-A4.tex}{MAIS-A4}, Problem 5.1.
+\bibitem{elhage} N. Elhage et al., \emph{Toy models of superposition}, 2022. \href{https://arxiv.org/abs/2209.10652}{arXiv:2209.10652}.
+\bibitem{welch} L. R. Welch, Lower bounds on the maximum cross correlation of signals, \emph{IEEE Trans. Inf. Theory} 20 (1974), 397--399.
+\bibitem{issue33} 26david26, \href{https://github.com/Math-for-AI-Safety/MAIS/issues/33}{Candidate regular-pentagon result for MAIS-O40}, 2026.
+\bibitem{issue63} M. Xu, \href{https://github.com/Math-for-AI-Safety/MAIS/issues/63}{Compactness and packing-jump progress on MAIS-O4}, 2026.
+\bibitem{index} M. Xu, \href{https://github.com/nuodeng33/open-math-lean-studies/blob/a66944f0edbf405a16515122d64da64b7fe125c1/NeuralNetworkResearch/MAIS-O4/README.md}{Planar frontier index and verification entry points}, 2026.
+\bibitem{attainment} M. Xu, \href{https://github.com/nuodeng33/open-math-lean-studies/blob/a66944f0edbf405a16515122d64da64b7fe125c1/NeuralNetworkResearch/MAIS-O4/ATTAINMENT-AND-PLANAR-JUMPS.md}{Attainment and planar jumps}, 2026.
+\bibitem{dense} M. Xu, \href{https://github.com/nuodeng33/open-math-lean-studies/blob/a66944f0edbf405a16515122d64da64b7fe125c1/NeuralNetworkResearch/MAIS-O4/DENSE-SECOND-CAP.md}{Dense second cap and the uniform three-feature lower bound}, 2026.
+\bibitem{critical} M. Xu, \href{https://github.com/nuodeng33/open-math-lean-studies/blob/a66944f0edbf405a16515122d64da64b7fe125c1/NeuralNetworkResearch/MAIS-O4/STATIONARY-CRITICAL-CAP.md}{Rank reduction and stationary-root selection}, 2026.
+\bibitem{endpoint} M. Xu, \href{https://github.com/nuodeng33/open-math-lean-studies/blob/a66944f0edbf405a16515122d64da64b7fe125c1/NeuralNetworkResearch/MAIS-O4/FIXED-SPARSITY-NONANALYTIC-ENDPOINT.md}{A nonanalytic frontier at fixed high sparsity}, 2026.
+\bibitem{scalar} Math for AI Safety, \href{https://github.com/Math-for-AI-Safety/MAIS/issues/37}{Issue \#37}, Section 2.3, conditional scalar loss.
+\bibitem{gv} D. Grigoriev and N. Vorobjov, \href{https://www.sciencedirect.com/science/article/pii/S0747717188800051}{Solving systems of polynomial inequalities in subexponential time}, 1988.
+\bibitem{prs} P. Pedersen, M.-F. Roy and A. Szpirglas, \href{https://link.springer.com/book/10.1007/978-1-4612-2752-6}{Counting real zeros in the multivariate case}, pp. 203--224.
+\bibitem{roots} M. Xu, \href{https://github.com/nuodeng33/open-math-lean-studies/blob/a66944f0edbf405a16515122d64da64b7fe125c1/NeuralNetworkResearch/MAIS-O4/FINITE-ROOT-FORMULA.md}{Finite root formulas and degree bounds}, 2026.
+\bibitem{extras} M. Xu, \href{https://github.com/nuodeng33/open-math-lean-studies/tree/a66944f0edbf405a16515122d64da64b7fe125c1/NeuralNetworkResearch/MAIS-O4}{Optimizer recovery, phase cells and convergent series}, 2026.
+\end{thebibliography}
+\end{document}
