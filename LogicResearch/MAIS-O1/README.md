@@ -6,6 +6,14 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Unequal splits and arbitrary shifts](NEAR-DYADIC-SHIFT-OBSTRUCTION.md)
+  give $O(m^{9/5}\log^3(m+2))$ gates for bounded-ratio
+  masters when the first side splits within polynomial
+  additive error or the flip schedule has short period.
+  At unpriced shifts only logarithmically many larger
+  discrepancies can already force
+  $\Omega(m^2/\log^2(m+2))$ gates. The obstruction
+  does not apply to the joint addition model.
 * [Selected groups on ordinary grammar paths](ORDINARY-PATH-GROUPS.md)
   use $O(m^{5/3}\log^3(m+2))$ literal proof units for
   one dynamic path group per request. This gives
