@@ -19,7 +19,7 @@
  N\equiv d_0\equiv I_{\rm sec},\quad
  H_{\rm old}\equiv 1+I_{\rm sec}\pmod 2 .
 \]
-[第二次反射的高位与仿射底](reflection-second-high.md)进一步给出 \(I_{\rm sec}\equiv I_{\rm low}\)。这里只须计原 \(D_{*,10},D_{*,8},F\) 全整且 \(\alpha,t,u,c,s\) 中有极点的位。若 \(N\) 偶，仍需独立判定实像。以下为独立铅笔的计算。
+[第二次反射的高位与仿射底](reflection-second-high.md)进一步给出 \(I_{\rm sec}\equiv I_{\rm low}\)。这里只须计原 \(D_{*,10},D_{*,8},F\) 全整且 \(\alpha,t,u,c,s\) 中有极点的位。[二次位移上界](reflection-second-shift.md)又允许限制到 \(|s|\le\max(1,|t|)\)。若 \(N\) 偶，仍需独立判定实像。以下为独立铅笔的计算。
 
 研究对象为题给 33 参数有序 B 图。令 \(k\) 为冻结除中心化首一输出 \(Y_{10}\) 外全部一般目标标签的有理函数域。正规曲线在 \(Y_{10}=\infty\) 上的每个点 \(v\) 贡献 \(e_vf_v\)，其中 \(e_v=-v(Y_{10})\)，\(f_v=[\kappa(v):k]\)。原来的有限可分函数域次数满足 \(N=\sum_v e_v f_v\)。下面的表中，正整数只在所指真分支上相加。
 

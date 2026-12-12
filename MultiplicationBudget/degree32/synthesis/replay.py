@@ -241,6 +241,7 @@ ALGEBRA_SCRIPTS = (
     "reflection_octic_deep.py",
     "reflection_octic_middle.py",
     "reflection_second_high.py",
+    "reflection_second_shift.py",
     "reflection_rank.py",
     "reflection_chern.py",
     "reflection_constant.py",
