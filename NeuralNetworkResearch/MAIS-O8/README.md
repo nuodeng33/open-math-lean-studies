@@ -50,6 +50,14 @@ No new publication is claimed. The main question remains open.
   At both 2% and 20% diversity only positive-probe first deaths
   contribute. At other diversities a bounded switching event may
   also contribute within the listed intervals.
+* **[One survivor at any positive step](ONE-ROW-RECORDS.md).**
+  Its historical maximum training height is at most a constant
+  times one plus the initial maximum and the historical maximum
+  readout magnitude. At $\eta>4\sqrt2/\omega_*$ every survivor
+  almost surely has unbounded readout. At still larger steps
+  survival requires infinite readout weight on steps with an
+  active correct input of bounded margin. These statements
+  leave the probability and verdict of survival open.
 * **[Readout-only convergence under $\eta H^{20}\le c$](TWENTIETH-POWER-READOUT.md).**
   For two training rows, positive diversity and arbitrary
   switches, a readout cap $H$ alone gives an imbalance
