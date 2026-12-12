@@ -6,6 +6,11 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* **[Padded blocks on sparse contributor lists](SPARSE-FORK-BLOCKS.md).**
+  The simultaneous signed suffix evaluator now costs
+  $O(m^{11/6}\log^5(m+2))$ units. Sparse gaps are handled
+  separately at two scales. Whole padding blocks are reused
+  across lists in different orders.
 * **[Separate groups for fork and offset](TWO-GROUP-FORKS.md).**
   The unrestricted joint literal charge is now
   $O(m^{13/7}\log^5(m+2))$ units. With the spectral one-row
