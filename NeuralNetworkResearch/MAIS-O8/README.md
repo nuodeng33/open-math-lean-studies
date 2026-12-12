@@ -178,6 +178,12 @@ No new publication is claimed. The main question remains open.
   distance of switched gates from the activation plane.
   Opposite terminal signs can cancel in the signed
   version. No estimate here bounds that cost on all paths.
+* [Uniform excursions around concentrated residuals](CLOCK-EXCURSIONS.md)
+  force $\eta R_j |a_j|^2\ge c\log(1/(\eta p))$ on
+  most of the squared movement for a divergent fixed-mask
+  pair. Parameter variations and the tested readout
+  derivative stay within $O(\eta f)$ throughout a
+  residual-time neighborhood on both sides.
 * [Full activation ordering](FULL-HEIGHT-AT-REVERSAL.md)
   removes the wrong-label span condition for nonnested
   fixed masks. On a putative divergent path it forces
