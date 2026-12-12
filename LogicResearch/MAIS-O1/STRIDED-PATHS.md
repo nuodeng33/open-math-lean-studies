@@ -287,9 +287,13 @@ grammar can be used for reads
                        W[A+K T]
 \]
 with one positive static stride $K$ common to that
-batch and an offset $A$ per request. The words $W$
-are ordinary, their actual addresses in range on the
-required branches, $0\le A<|W|$ there. For an ordinary
+batch and an offset $A$ per request. Charge a joint
+ordinary grammar for the $W$, a signed graph for the
+offsets and a **nonnegative** addition graph for $K$,
+each once up to constant factors. In particular this
+last graph supplies $K-1$ below. The actual addresses
+are in range on the required branches, $0\le A<|W|$
+there. For an ordinary
 source use the very same proof, with full cuts. Its
 exit lengths are ordinary node lengths. We give the
 minor modifications for this extension.
@@ -388,3 +392,6 @@ partial exit constructions and 163 empty right children.
 Run `verify_right_turn_tables.py` separately for
 the inner subset-sum and fork identities. These tests
 do not generate PA files or certify asymptotic costs.
+Separate AI review checked the constructions here and
+in the [two-clipped comparison](CLIPPED-EXIT-ORDER.md),
+including the use of the common nonnegative stride.
