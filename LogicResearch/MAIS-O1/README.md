@@ -6,6 +6,13 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Sparse events and repeated words](SPARSE-EVENT-DIFFERENCES.md)
+  give $O(m^{7/4}\log^3(m+2))$ gates for bounded label
+  recency and $O(m^2)$ retained events, even with
+  exponentially long gaps. With constant flips the
+  dictionary alternative also handles arbitrary repeats
+  of $O(m^{1/2-\eta})$ words for fixed $\eta>0$.
+  Neither restriction is known for all suffix pairs.
 * [Independent suffix pairs](INDEPENDENT-SUFFIX-PAIRS.md)
   give one sufficient circuit problem for both remaining
   charges. Jobs use only root pairs and independent label
