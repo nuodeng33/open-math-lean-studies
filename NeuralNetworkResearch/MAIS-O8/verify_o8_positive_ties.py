@@ -11,7 +11,7 @@ def minus(x, y):
     return tuple(a-b for a, b in zip(x, y))
 
 
-def test_ray(L, u, eps):
+def test_ray(L, u, eps, *, common_step_power=None):
     D = data(L)
     ties = [(x, y) for x, y in D if dot(x, u) == 0]
     assert len(ties) >= 2 and all(y == 1 for x, y in ties)
@@ -35,7 +35,7 @@ def test_ray(L, u, eps):
     b_sq = min(n2(minus(h, g)) for h, g in combinations(masks, 2) if h != g)
     assert min(delta, b_sq) > 0
     B = 2*L+1
-    power = certificate(L, eps)
+    power = certificate(L, eps) if common_step_power is None else common_step_power
     eta = Q(1, 1 << power)
     assert 4*eta*B < delta/4 and 16*(eta*B)**2*n2(full) < b_sq
     # Additional uniform-step check on the length-four data.
