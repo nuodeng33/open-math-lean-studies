@@ -6,6 +6,13 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Independent digit selection by shifted reads](SHIFTED-LITERAL-DIGITS.md)
+  costs $O(m^{3/2})$ literal proof units for jointly
+  additive rows, **including a different input index
+  per row**. The construction reuses the same input
+  selectors at every scale and reads five values of
+  one Thue–Morse table. This deals with the binary
+  column family in the literal output model.
 * [Literal formula outputs](LITERAL-PAIR-FORMULAS.md)
   bypass a joint Boolean circuit under the Enderton
   assumptions. Two ordinary grammar descriptions of
