@@ -62,6 +62,13 @@ No new publication is claimed. The main question remains open.
   final probe verdict is determined. The limiting gap is precisely
   the mass on which the test never stops. At width one in the
   reversal regime this is the mass of bounded never-dead paths.
+* [Eventual readout signs at any width](EVENTUAL-SIGNS-AT-ANY-WIDTH.md)
+  imply convergence of the total probe logit in the extended
+  reals. An unbounded negative unit forces the limit to minus
+  infinity. Otherwise only bounded survivors with vanishing readout
+  can disturb the monotone part of the probe. On this event a
+  frozen probe with active gate rules out cancellation to zero
+  almost surely.
 * [Geometric convergence with interacting units](MULTI-LIVE-BOUNDED-CONVERGENCE.md)
   holds inside a prescribed terminal radius at a step sufficiently
   small for that radius, with simultaneous gate and readout sign
