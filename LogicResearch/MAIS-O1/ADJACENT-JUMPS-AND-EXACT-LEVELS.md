@@ -233,6 +233,58 @@ by minimality and monotonicity. Thus (1) applies at $(q,r)$ and
 segment as above, then pigeonhole over at most $n$ possible $r$,
 absorbing that factor into a smaller exponent. This proves (4).
 
+## One common row for all the conclusions
+
+There is a stronger simultaneous version of Theorem 3. In the same
+range of sentence lengths one row has exponentially many disjoint
+intervals, each starting with a jump as in (4), ending with a plateau
+meeting all the chosen comparison functions, and with the preceding
+row small throughout. Both budgets and values can be kept below
+$M(r)/g(n)$, using the saturation value of the **selected row**.
+
+Use the enlarged $g,H$ from the comparison argument, together with
+the advised start of Theorem 3. This start saturates every row of
+length at most $m$, since both $M$ and the weakening bound are
+nondecreasing. Scan the union of ordinary jump budgets of all rows
+through length $n$, counting a simultaneous jump only once. There
+are still at most $A(n)$ such budgets. Each distinct budget is the
+reflection length of a different sentence. Apply the retention rule
+to this union. The proof of Theorem 1 still works: the count and the
+advice give a budget after the last jump of every row, hence an
+upper bound on $M(n)$. Thus there are exponentially many retained
+union budgets $q_i$.
+
+In $[q_i,q_{i+1}-1]$ take the least row $r$ with any jump at all
+in that interval. Denote its first and last jumps there by $a,b$.
+Let $p$ be the ordinary union predecessor of $q_i$ (or the start),
+and $p'$ the ordinary union predecessor of $q_{i+1}$. Then $r>m$,
+$p'\ge b$, and
+\[
+ \max\{F(a-1,r),F(k,r-1)\}
+ \le U(p)<\frac{\sqrt {q_i}}{g(n)(n+2)}
+ \qquad(q_i\le k<q_{i+1}).
+\]
+Indeed the lower row never changes in the interval, and row $r$
+has not changed between $p$ and $a-1$. Equation (1) proves (4) at
+$a$. On $[b,q_{i+1}-1]$ the selected row takes the constant value
+$w=F(b,r)$ with $b-C(n+1+b_{\rm len}(b))\le w\le U(p')$,
+where $b_{\rm len}(x)=\lceil\log_2(x+2)\rceil$ denotes the bit
+charge to avoid confusion with the last jump. Thus every comparison
+function starts below $w$ at $b$ and ends above it by (2) and the
+enlarged choice of $H$ at $p'$. For every $\alpha$ in a fixed
+compact subinterval of $(0,1)$, all integers in
+$[w/\alpha,(w+1)/\alpha)$ also lie on this same plateau for large
+$n$, by the lower bound on $w$ and (2).
+
+Pigeonhole these intervals by $r$. Keep the most frequent row and
+discard its final two selected intervals. For each remaining interval
+there is a later jump of this same row at a budget at least $q_{i+2}$.
+By (1) the row's saturation value is therefore at least $q_{i+2}/2$
+for large $n$. The ordinary union predecessor of $q_{i+2}$ is at
+least $q_{i+1}$, so (2) bounds both $q_{i+1}$ and $U(q_{i+1})$
+by less than $M(r)/g(n)$. Trimming these two intervals costs only a
+constant, leaving exponentially many.
+
 The new bounds are unconditional under the stated PA conventions.
 They do not give an upper bound of order $k$ at every activation
 or a constant-factor estimate for arbitrary joint inputs. They use
