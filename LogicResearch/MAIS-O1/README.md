@@ -101,9 +101,22 @@ needs at most $m+1$ simultaneous countervaluations and linear
 order can be necessary. The unresolved issue is how large $J$
 can be relative to $R$ in the worst case.
 
+## A restricted test equivalent to linear conversion
+
+In [the aligned implementation](AXIOM-NOTICING-CRITERION.md),
+a uniform linear conversion is equivalent to short proofs of
+unbounded provability just for two kinds of short-grammar inputs.
+These are universal closures of conjunctions of ordinary axiom
+instances, and closed tautologies of the form $P\to P$ with no
+extra prefix. The equivalence retains the original proof calculus
+and requires the stated syntax and PA template hypotheses. It
+does not establish the linear cost of these tests or extend the
+quotation construction to unrelated numeral radices.
+
 ## Reproduction and publication status
 
-Run `python -B verify_valuation_families.py`,
+Run `python -B verify_axiom_noticing.py`,
+`python -B verify_valuation_families.py`,
 `python -B verify_outer_support.py`, `python -B verify_axiom_support.py`,
 `python -B verify_near_quadratic.py`,
 `python -B verify_multiplier_reuse.py`, and
