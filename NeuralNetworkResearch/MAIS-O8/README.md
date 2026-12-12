@@ -184,6 +184,11 @@ No new publication is claimed. The main question remains open.
   readout correct a wrong gate of the larger one and cover an
   exclusive input with small margin. Pointwise readout gradients
   can vanish on such states. Persistence is unresolved.
+* [Cancellation and gate switching](CANCELLATION-AND-SWITCHES.md)
+  cannot occur together under the specified thresholds.
+  With bounded readouts, a nonconvergent pair must alternate
+  between these two types infinitely often. This places no
+  bound on gate heights.
 * [Averaged loss drift without a cap](AVERAGED-LOSS-WITHOUT-A-CAP.md)
   forces convergence to a balanced endpoint or an arbitrarily
   small upper bound on mean active residual weighted by squared
@@ -409,6 +414,7 @@ python -B verify_o8_initial_cap.py
 python -B verify_o8_growing_balls.py
 python -B verify_o8_polynomial_cap.py
 python -B verify_o8_canceled_wrong.py
+python -B verify_o8_cancellation_switches.py
 python -B verify_tilted_probe.py
 ~~~
 
