@@ -1,6 +1,6 @@
 # 同一十次极点上的现行结算
 
-**当前结论。** 因[第一次反射的双除法勘误](reflection-free-rows.md)，对第一次反射保留全部无穷远质量 \(I_{\rm first}\)。[双方向二次扭曲](quarter-twist.md)证明 \(d_{00}\) 偶，故
+**当前结论。** [完整八次归约](reflection-octic-middle.md)已将第一次反射的无穷远总质量判偶，还缺第二次。下文按依赖顺序列出推导。 因[第一次反射的双除法勘误](reflection-free-rows.md)，对第一次反射保留全部无穷远质量 \(I_{\rm first}\)。[双方向二次扭曲](quarter-twist.md)证明 \(d_{00}\) 偶，故
 \[
  d_0\equiv I_{\rm sec},\qquad N\equiv I_{\rm first}+I_{\rm sec},\qquad
  H_{\rm old}\equiv1+I_{\rm first}+I_{\rm sec}\pmod2 .
@@ -13,7 +13,13 @@
  N\equiv I_{\rm oct}+I_{\rm sec},\qquad
  H_{\rm old}\equiv1+I_{\rm oct}+I_{\rm sec}\pmod2.
 \]
-两项均未结算。[共同三阶矩阵](reflection-octic-pencil.md)进一步给出[两种强迫列](reflection-octic-scales.md)和[处处满秩证明](reflection-octic-rank.md)。再由[常数极点上的四对抵消](reflection-octic-constant-pole.md)和[半差极点上的整除](reflection-octic-alpha-pole.md)，第一次八次独占区现在只须保留 \(t=D_{*,4}^{\rm raw}/(D_{*,8}^{\rm raw})^2\) 有极点的位。第二次反射也可删去原八次槽有极点、归一后 \(a,f\to0\) 且 \(t\) 整的区域。两处都不要求 \(s,r,u,c,\alpha\) 有界。若 \(t\) 有极点，由[两个常数尺度](reflection-octic-quartic.md)和[深常数区域](reflection-octic-deep.md)的证明，只须考虑 \(|t|<|c|<|t|^2\)。以下为独立铅笔的计算。
+[共同三阶矩阵](reflection-octic-pencil.md)进一步给出[两种强迫列](reflection-octic-scales.md)和[处处满秩证明](reflection-octic-rank.md)。再由[常数极点上的四对抵消](reflection-octic-constant-pole.md)和[半差极点上的整除](reflection-octic-alpha-pole.md)，第一次八次独占区现在只须保留 \(t=D_{*,4}^{\rm raw}/(D_{*,8}^{\rm raw})^2\) 有极点的位。第二次反射也可删去原八次槽有极点、归一后 \(a,f\to0\) 且 \(t\) 整的区域。两处都不要求 \(s,r,u,c,\alpha\) 有界。若 \(t\) 有极点，[小与单位](reflection-octic-quartic.md)、[大常数](reflection-octic-deep.md)和[中间尺度](reflection-octic-middle.md)已经穷尽全部区域。因此
+\[
+ I_{\rm oct}\equiv I_{\rm first}\equiv 0,\quad
+ N\equiv d_0\equiv I_{\rm sec},\quad
+ H_{\rm old}\equiv 1+I_{\rm sec}\pmod 2 .
+\]
+目前只差第二次反射的奇偶才能结算 \(N\)。若 \(N\) 偶，仍需独立判定实像。以下为独立铅笔的计算。
 
 研究对象为题给 33 参数有序 B 图。令 \(k\) 为冻结除中心化首一输出 \(Y_{10}\) 外全部一般目标标签的有理函数域。正规曲线在 \(Y_{10}=\infty\) 上的每个点 \(v\) 贡献 \(e_vf_v\)，其中 \(e_v=-v(Y_{10})\)，\(f_v=[\kappa(v):k]\)。原来的有限可分函数域次数满足 \(N=\sum_v e_v f_v\)。下面的表中，正整数只在所指真分支上相加。
 
