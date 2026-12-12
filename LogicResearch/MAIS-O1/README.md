@@ -6,6 +6,12 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Subquadratic additive path counts](SUBQUADRATIC-PATH-COUNTS.md)
+  give an $O(m^{39/20})$-unit total verifier with a unique
+  answer for a bilinear path sum on two arbitrary input masks.
+  This supplies a fixed power saving for **general** joint
+  letter tests including arbitrary addition-grammar addresses.
+  It does not yet price the entire proof conversion.
 * [Carries bounded at equality](EQUALITY-ONLY-CARRIES.md)
   give linear-unit joint letter tests for sparse signed expansions
   of left lengths and gaps in two families of nonbinary places,
@@ -214,7 +220,8 @@ including the edge from a relation to each maximal term.
 
 ## Reproduction and publication status
 
-Run `python -B verify_equality_carries.py`,
+Run `python -B verify_subquadratic_paths.py`,
+`python -B verify_equality_carries.py`,
 `python -B verify_path_letters.py`,
 `python -B verify_indexed_parity.py`,
 `python -B verify_joint_cut_obstruction.py`,
