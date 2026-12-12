@@ -22,6 +22,14 @@ notes and do not establish that full joint asymptotic.
   alignment remain proof-audit obligations. Independent AI checks of
   the symbolic argument and finite replays are not an end-to-end PA
   proof generator or Lean verification.
+* [Shared exact-value selectors](SUBQUADRATIC-SELECTOR-CERTIFICATES.md)
+  sharpen the syntax charge to $O(k^2/\log k)$ under the same
+  assumptions. This suffices in the aligned case. For general
+  positional codes, the further **conditional** candidate
+  $O_\eta(k^2/(\log k)^{1/2-\eta})$, uniformly in $n$ for every
+  fixed $0<\eta<1/2$, uses a recent external Boolean multiplication
+  size bound. The earlier quadratic candidate does not require that
+  additional preprint input.
 
 ## What the last available reflection length tells us
 
@@ -67,8 +75,9 @@ linear conversion or a claim that no other asymptotic is possible.
 
 ## Reproduction and publication status
 
-Run `python -B verify_near_quadratic.py` and
-`python -B verify_multiplier_reuse.py` from this directory.
+Run `python -B verify_near_quadratic.py`,
+`python -B verify_multiplier_reuse.py`, and
+`python -B verify_o1_selectors.py` from this directory.
 The checks cover finite join, binder and stream recurrences,
 finite product circuits, literal specialization and modular examples.
 Their limits are stated in the corresponding notes. No numerical
