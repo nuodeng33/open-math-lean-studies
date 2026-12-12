@@ -198,6 +198,7 @@ ALGEBRA_SCRIPTS = (
     "a_strict_axes.py",
     "a_strict_quartic.py",
     "a_strict_hankel.py",
+    "a_strict_off_line.py",
     "c_finite_projection.py",
     "c_constant_projection.py",
     "c_horizontal_null.py",
