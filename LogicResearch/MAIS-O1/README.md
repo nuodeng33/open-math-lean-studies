@@ -6,6 +6,12 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Static interval unions](STATIC-INTERVAL-UNIONS.md)
+  give $O(m^{5/3}\log(m+2))$ gates for $O(m)$ arbitrary
+  interval hit flags. A fixed power saving for the
+  aligned conversion follows whenever the total corrected
+  run count has a power saving, without any condition on
+  the starting paths. General first winners remain open.
 * [Sparse events and repeated words](SPARSE-EVENT-DIFFERENCES.md)
   give $O(m^{7/4}\log^3(m+2))$ gates for bounded label
   recency and $O(m^2)$ retained events, even with
