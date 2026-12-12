@@ -155,9 +155,17 @@ omits the variable being replaced, only a dynamic additive
 count remains beyond the name-independent checks. Substitution
 by a term such as $Sx$ for $x$ needs separate treatment.
 
+[Dynamic additive counts](DYNAMIC-ADDITIVE-COUNTS.md) solve
+the arbitrary-name **count** query used by substitution. The
+circuit and the conditional PA-unit charge are both
+$O(m^2\log\log(m+4)/\log(m+2))$. Exact integer pivoting
+bounds the joint precision of a low-rank approximation.
+A small power-of-two residue of the actual recurrence restores
+the exact integer result.
+
 ## Reproduction and publication status
 
-Run `python -B verify_free_events.py`, `python -B verify_blocked_binders.py`, `python -B verify_interval_rank_routing.py`,
+Run `python -B verify_dynamic_additive_counts.py`, `python -B verify_free_events.py`, `python -B verify_blocked_binders.py`, `python -B verify_interval_rank_routing.py`,
 `python -B verify_rank_map_decisions.py`, `python -B verify_periodic_stack.py`,
 `python -B verify_implicit_instantiation.py`,
 `python -B verify_axiom_noticing.py`,
