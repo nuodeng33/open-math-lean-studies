@@ -214,6 +214,7 @@ ALGEBRA_SCRIPTS = (
     "balanced_pade_angle_index.py",
     "balanced_pade_signed_angle.py",
     "balanced_pade_tail_axes.py",
+    "reflection_rank.py",
     "dominant_octic_head.py",
 )
 
