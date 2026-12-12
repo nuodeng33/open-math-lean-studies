@@ -200,6 +200,12 @@ No new publication is claimed. The main question remains open.
   activates both labels. Only the squared amplitudes at
   switches from correct-only activity followed by cancellation
   still need summability for the bounded-readout argument.
+* [Correct-only activity at large hidden norm](CORRECT-ONLY-LARGE-ROW.md)
+  forces the readout to keep its sign on a bounded-readout
+  segment. Thus the remaining switches for two survivors
+  require a bounded hidden row, a much larger same-sign
+  partner covering its active inputs and an active wrong
+  input on that partner.
 * [Averaged loss drift without a cap](AVERAGED-LOSS-WITHOUT-A-CAP.md)
   forces convergence to a balanced endpoint or an arbitrarily
   small upper bound on mean active residual weighted by squared
