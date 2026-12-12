@@ -172,6 +172,7 @@ ALGEBRA_SCRIPTS = (
     "a_quadratic_endpoint.py",
     "a_high_norm.py",
     "a_norm_sextics.py",
+    "a_vertical_degree.py",
     "ac_transverse_signs.py",
     "ac_flag_signs.py",
     "b_beta_orientation.py",

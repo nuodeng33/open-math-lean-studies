@@ -20,7 +20,7 @@ def terms(vv):
     return [(key,ctx.from_dict(dic)) for key,dic in out.items()]
 
 
-def endpoint():
+def endpoint(with_k=False):
     eq=[terms(vv) for vv in G1]
     slot=[[zero]*(degree+1) for _ in range(4)]
 
@@ -66,7 +66,7 @@ def endpoint():
     for pp in (P,Q,D,U,V):
         assert not any(pp.degrees()[j]>0 for j in (1,2,4,5,0))
     print("Jacobian at the endpoint, orders 10,11,12,13 and S6,S5,S4,S3 pivots checked.")
-    return [P,D,U,V]
+    return [P,Q,D,U,V] if with_k else [P,D,U,V]
 
 
 def check():
