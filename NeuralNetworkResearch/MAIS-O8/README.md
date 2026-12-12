@@ -173,6 +173,12 @@ No new publication is claimed. The main question remains open.
   training gate is at most a prescribed multiple of the joint
   readout magnitude. The step bound depends on that multiple.
   Unbounded growth dominated by large activations remains open.
+* [Actual negative work near a readout axis](HINGE-COST-AT-THE-AXIS.md)
+  combines the two wrong-height condition with the
+  signed clock. The cost now uses the actual hinge
+  $\sum_i\omega_i[-m_i]_+$ at the remaining high
+  states. This preserves the weak readout factor even
+  when it tends to zero. Summability remains open.
 * [Two wrong activation maxima](TWO-WRONG-HEIGHTS.md)
   remove the remaining cost when both wrong maxima
   are at most $T A$, with any fixed $T$ chosen before
