@@ -243,6 +243,7 @@ ALGEBRA_SCRIPTS = (
     "reflection_second_high.py",
     "reflection_second_shift.py",
     "reflection_second_finite.py",
+    "reflection_second_constant.py",
     "reflection_rank.py",
     "reflection_chern.py",
     "reflection_constant.py",

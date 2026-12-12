@@ -33,7 +33,7 @@
  N\equiv d_0\equiv I_{\rm sec},\quad
  H_{\rm old}\equiv 1+I_{\rm sec}\pmod 2 .
 \]
-[第二次反射的高位与仿射底](reflection-second-high.md)进一步给出 \(I_{\rm sec}\equiv I_{\rm low}\)。这里只须计原 \(D_{*,10},D_{*,8},F\) 全整且 \(\alpha,t,u,c,s\) 中有极点的位。[二次位移上界](reflection-second-shift.md)又允许限制到 \(|s|\le\max(1,|t|)\)。[有限四次和常数位移](reflection-second-finite.md)已排偶，故 \(t,c\) 至少一个有极点。若 \(N\) 偶，仍需独立判定实像。两份新证明的 31 进计算需分别运行 [十次首部](reflection_tenth_complete.py)和[平衡首部](reflection_balanced_complete.py)的 `--msolve` 选项。八次区需要运行 [10007 进秩检验](reflection_octic_rank.py)的同名选项。默认检查只重建输入并验证恒等式和散列。
+[第二次反射的高位与仿射底](reflection-second-high.md)进一步给出 \(I_{\rm sec}\equiv I_{\rm low}\)。这里只须计原 \(D_{*,10},D_{*,8},F\) 全整且 \(\alpha,t,u,c,s\) 中有极点的位。[二次位移上界](reflection-second-shift.md)又允许限制到 \(|s|\le\max(1,|t|)\)。[有限四次和常数位移](reflection-second-finite.md)已排偶，[单独的常数极点](reflection-second-constant.md)也已排除。故只须计 \(t\) 有极点且 \(|s|\le|t|\) 的区域。若 \(N\) 偶，仍需独立判定实像。两份新证明的 31 进计算需分别运行 [十次首部](reflection_tenth_complete.py)和[平衡首部](reflection_balanced_complete.py)的 `--msolve` 选项。八次区需要运行 [10007 进秩检验](reflection_octic_rank.py)的同名选项。默认检查只重建输入并验证恒等式和散列。
 
 独立的[一步加权极限](eighth-degree.md)给出 \(N=9+I_w,\ H_{\rm old}\equiv I_w\)。有限九点可以[同时为实](eighth-nine-real.md)，但仍缺 \(I_w\) 的奇偶。
 
