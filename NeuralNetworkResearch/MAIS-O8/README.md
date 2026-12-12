@@ -173,6 +173,13 @@ No new publication is claimed. The main question remains open.
   training gate is at most a prescribed multiple of the joint
   readout magnitude. The step bound depends on that multiple.
   Unbounded growth dominated by large activations remains open.
+* [High excursions with one bounded activation maximum](DOMINANT-ACTIVATION.md)
+  prove convergence for two infinitely reversing survivors
+  if, at all sufficiently late high states, some row of
+  largest readout magnitude has $Z_j\le K A$ for fixed $K$
+  at sufficiently small step. Its partner is unrestricted.
+  Outside coverage the estimate charges both positive
+  radial increments and the low-coverage residual term.
 * [A necessary wrong activation](MACROSCOPIC-WRONG-GATE.md)
   for two infinitely reversing survivors needs no readout
   cap. On the tail at large norm, every row carrying a
