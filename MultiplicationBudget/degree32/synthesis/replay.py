@@ -223,6 +223,10 @@ ALGEBRA_SCRIPTS = (
     "reflection_window.py",
     "reflection_deep.py",
     "reflection_ratio.py",
+    "quarter_jet.py",
+    "quarter_inverse.py",
+    "quarter_slots.py",
+    "quarter_rank.py",
     "dominant_octic_head.py",
 )
 
