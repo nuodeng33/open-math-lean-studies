@@ -178,6 +178,12 @@ No new publication is claimed. The main question remains open.
   distance of switched gates from the activation plane.
   Opposite terminal signs can cancel in the signed
   version. No estimate here bounds that cost on all paths.
+* [Full activation ordering](FULL-HEIGHT-AT-REVERSAL.md)
+  removes the wrong-label span condition for nonnested
+  fixed masks. On a putative divergent path it forces
+  almost complete cancellation of total squared readout
+  and hidden steps while their simultaneous movement
+  has small weight. Some nested masks are covered too.
 * [Small readout derivatives and simultaneous contacts](FIXED-MASK-CONTACTS.md)
   show that the readout derivative is small compared
   with the same row's hidden speed on most of its
