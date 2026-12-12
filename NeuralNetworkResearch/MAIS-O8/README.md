@@ -50,6 +50,14 @@ No new publication is claimed. The main question remains open.
   At both 2% and 20% diversity only positive-probe first deaths
   contribute. At other diversities a bounded switching event may
   also contribute within the listed intervals.
+* **[Unbounded parameters with square-summable hidden updates](DIRECTIONAL-MOVEMENT.md#3-a-verdict-on-the-unbounded-part).**
+  At any finite width, positive diversity and **any** fixed
+  positive step, these two conditions imply unbounded units
+  of both signs and probe logit tending to minus infinity.
+  The accompanying sufficient movement test at small steps uses
+  actual gate displacements and allows unbounded readouts.
+  This leaves trajectories with divergent squared hidden motion
+  and bounded endpoint ties to analyze.
 * [A test on two training inputs](TWO-INPUT-OVERLAP.md)
   gives a polynomial step condition $\eta H^{18}\le c$ for
   width-two convergence with readout cap $H$. It suffices
