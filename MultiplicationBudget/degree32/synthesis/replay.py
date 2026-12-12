@@ -229,6 +229,7 @@ ALGEBRA_SCRIPTS = (
     "quarter_rank.py",
     "eighth_degree.py",
     "eighth_weights.py",
+    "eighth_normal.py",
     "dominant_octic_head.py",
 )
 
