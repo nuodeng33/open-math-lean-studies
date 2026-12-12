@@ -50,6 +50,15 @@ No new publication is claimed. The main question remains open.
   At both 2% and 20% diversity only positive-probe first deaths
   contribute. At other diversities a bounded switching event may
   also contribute within the listed intervals.
+* **Width two with $\eta H^2$ small.** The
+  [quadratic cap theorem](QUADRATIC-CAP-DRIFT.md)
+  controls finite drift for arbitrary gate switches and
+  every positive diversity, requiring only a bound $H$
+  on readout norm and positive training heights. In
+  the three selection ranges below the initial cap now
+  grows as $\eta^{-1/2}$ and the Gaussian probability
+  gap is $O(\exp(-c'/\eta))$ at fixed scale. This
+  leaves the full-support fixed-step limit open.
 * **Width two from an initial cap.** For every fixed cap on
   the initial readout norm and rectified training gates, the
   [ordinary limit on this event](INITIAL-CAP-WIDTH-TWO.md)
