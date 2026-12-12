@@ -297,6 +297,12 @@ No new publication is claimed. The main question remains open.
   independent offsets of the two dyadic words. In the small
   curvature regime this leaves the mixed pair of fractions
   $1/2$ and $2/3$ in the length-five convergence analysis.
+* A [mixed weak return](MIXED-WEAK-RETURN.md) has two
+  independent linearized choices every 48 steps even on a
+  single contracting direction. The [logistic correction](MIXED-LOGISTIC-CORRECTION.md)
+  shows that the true dynamics at these endpoints eventually
+  force one choice on this class of words. The class has
+  zero basin. General mixed itineraries remain open.
 * The remaining tasks include unrestricted interacting survivors,
   other lengths, larger steps and effective
   evaluation at positive diversity. The new results are classical
@@ -408,6 +414,7 @@ python -B verify_o8_hidden_slice.py
 python -B verify_o8_coupled_returns.py
 python -B verify_o8_double_odd.py
 python -B verify_o8_two_symmetric.py
+python -B verify_o8_mixed_logistic.py
 python -B verify_o8_zero_overlap.py
 python -B verify_o8_uniform_pair.py
 python -B verify_o8_initial_cap.py
