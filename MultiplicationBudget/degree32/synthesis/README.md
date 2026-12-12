@@ -18,9 +18,16 @@
 | 九次达到，十次较小 | [九次轴](reflection-free-ninth.md)没有几何分支 |
 | 十次达到，九次较小，归一五次余式是单位 | [排偶](reflection-free-tenth-g.md) |
 | 十次达到，九次与归一五次余式均较小 | [低槽极点排偶](reflection-tenth-signs.md)，[有限矩阵用平方零理想与方向换元判偶](reflection-tenth-complete.md)。另有[四参数检验](reflection-tenth-projection.md) |
-| 十次与九次同时达到，或八次独自达到 | 总贡献未定，旧平衡首部证明不可用于完整图 |
+| 十次与九次同时达到 | [奇次数域上的单项式源不存在](reflection-balanced-complete.md)，该区排偶 |
+| 八次独自达到 | 仍需计算总贡献 |
 
-因此 \(I_8\) 的奇偶只须检查八次槽独自达到最高物理尺度及九十次并列的区域。此处保留第二反射 \(I_{\rm sec}\)，没有把它计入 \(I_8\)。
+以 \(I_{\rm oct}\) 表示第一次反射中八次槽独自达到最高物理尺度的区域质量。此处的最高尺度比较五次到十次槽的绝对值开对应物理缺次根，必须大于 1。现在
+\[
+ I_8\equiv I_{\rm oct},\qquad
+ N\equiv I_{\rm oct}+I_{\rm sec},\qquad
+ H_{\rm old}\equiv1+I_{\rm oct}+I_{\rm sec}\pmod2 .
+\]
+这里两项仍未决定。两份新证明的 31 进计算需分别运行 [十次首部](reflection_tenth_complete.py)和[平衡首部](reflection_balanced_complete.py)的 `--msolve` 选项。默认检查只重建输入。
 
 独立的[一步加权极限](eighth-degree.md)给出 \(N=9+I_w,\ H_{\rm old}\equiv I_w\)。有限九点可以[同时为实](eighth-nine-real.md)，但仍缺 \(I_w\) 的奇偶。
 
