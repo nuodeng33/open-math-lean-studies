@@ -216,6 +216,7 @@ ALGEBRA_SCRIPTS = (
     "balanced_pade_tail_axes.py",
     "reflection_rank.py",
     "reflection_constant.py",
+    "reflection_finite_d.py",
     "dominant_octic_head.py",
 )
 
