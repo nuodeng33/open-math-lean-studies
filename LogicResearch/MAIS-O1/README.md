@@ -113,9 +113,17 @@ and requires the stated syntax and PA template hypotheses. It
 does not establish the linear cost of these tests or extend the
 quotation construction to unrelated numeral radices.
 
+[Implicit witnesses in instantiation](IMPLICIT-INSTANTIATION-WITNESSES.md)
+give linear joint charges for true additive comparisons, prefix
+or suffix tests with a shared remainder, and Dyck-depth extrema,
+assuming the checker accepts the instantiated formula without
+a separate paid field for the witness. The note records how
+the cost changes if the checker requires that field.
+
 ## Reproduction and publication status
 
-Run `python -B verify_axiom_noticing.py`,
+Run `python -B verify_implicit_instantiation.py`,
+`python -B verify_axiom_noticing.py`,
 `python -B verify_valuation_families.py`,
 `python -B verify_outer_support.py`, `python -B verify_axiom_support.py`,
 `python -B verify_near_quadratic.py`,
