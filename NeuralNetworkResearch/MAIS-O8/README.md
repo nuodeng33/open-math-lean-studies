@@ -50,6 +50,13 @@ No new publication is claimed. The main question remains open.
   At both 2% and 20% diversity only positive-probe first deaths
   contribute. At other diversities a bounded switching event may
   also contribute within the listed intervals.
+* [Mixed switches through changes of row and sign](SWITCH-RADIAL-TRANSFERS.md)
+  allow either readout to become the larger one and remove the
+  cumulative linear residual budget of the preceding result.
+  For a readout cap $H$ and deep cutoff of order $H^{-2}$,
+  the remaining scaled gradient and deep residual budget is
+  a small multiple of $A_0^2/H^{14}$. A mixed switch suffices
+  for the initial geometry. Pure switches need a separate proof.
 * [Radial control starting at a mixed switch](MIXED-SWITCH-RADIAL.md)
   bounds the loss of squared readout norm and both linear
   residual sums with polynomial dependence on the segment
