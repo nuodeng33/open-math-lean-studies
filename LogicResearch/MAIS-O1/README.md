@@ -6,6 +6,12 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Subset sums of right turns](RIGHT-TURN-TABLES.md)
+  handle ordinary first prefixes against arbitrary internally
+  clipped second intervals. With $P$ the joint signed
+  addition cost of the specified binary path masks, the
+  price is $O((m^{19/10}+P)\log^4(m+2))$ literal units.
+  A general power saving on $P$ remains open.
 * [Modular first-hit markers](MODULAR-HIT-MARKERS.md)
   remove the list charge for arbitrarily many second-side
   prefixes with arbitrary internal cuts against ordinary
