@@ -55,6 +55,10 @@ No new publication is claimed. The main question remains open.
   fixed $\delta>0$ the bounded positive switching term at lengths
   five and six is restricted to $Q<\delta$ at sufficiently small
   steps depending on $\delta$. This leaves the low-curvature case.
+* At low curvature the [rational rotation argument](RATIONAL-SWITCH-RETURN.md)
+  excludes a recurrent single gate at reduced slope $p/r$ with
+  $|2p-r|>1$. The [dyadic argument](SYMMETRIC-SWITCH-RETURN.md)
+  covers the symmetric slope $1/2$.
 * [Permanent activity tests](FINITE-ACTIVITY-TESTS.md) give
   two-sided finite-horizon bounds at any width and length for
   $0<\eta\le1/(512(2L+1)^3)$. Tested units stay live even with
@@ -157,6 +161,7 @@ python -B verify_o8_persistent_classification.py
 python -B verify_o8_switch_entropy.py
 python -B verify_o8_weak_returns.py
 python -B verify_o8_stopping.py
+python -B verify_o8_switch_returns.py
 python -B verify_o8_mixed_fans.py
 python -B verify_o8_length_six_pairs.py
 python -B verify_o8_multi_live.py
