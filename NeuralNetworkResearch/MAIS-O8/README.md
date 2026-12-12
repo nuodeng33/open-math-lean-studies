@@ -178,6 +178,12 @@ No new publication is claimed. The main question remains open.
   distance of switched gates from the activation plane.
   Opposite terminal signs can cancel in the signed
   version. No estimate here bounds that cost on all paths.
+* [Hinge and movement conditions together](HINGE-MASKS.md)
+  exclude another 3,824 ordered mixed-mask pairs at length
+  four for two infinitely reversing survivors on a fixed
+  tail. Of 17,689 pairs, 3,278 pass both necessary tests.
+  The negative-work estimate also forces long windows with
+  substantial opposing pressure on the smaller readout.
 * [Uniform excursions around concentrated residuals](CLOCK-EXCURSIONS.md)
   force $\eta R_j |a_j|^2\ge c\log(1/(\eta p))$ on
   most of the squared movement for a divergent fixed-mask
