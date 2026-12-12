@@ -180,6 +180,8 @@ ALGEBRA_SCRIPTS = (
     "a_horizontal_index.py",
     "a_cubic_ends.py",
     "a_positive_ends.py",
+    "a_critical_potential.py",
+    "a_critical_infinity.py",
     "c_finite_projection.py",
     "c_constant_projection.py",
     "c_horizontal_null.py",
