@@ -6,6 +6,17 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [First winners in short windows](WINDOW-SUFFIX-PAIRS.md)
+  give $O(m(1+\log_2 D)^2\log^3(m+2))$ gates for all
+  output bits when the aligned lengths are at most $D$,
+  even inside exponentially longer words. Arbitrary
+  flips and many windows per job are allowed, with the
+  more general bound in that note.
+* [Binary columns in suffix jobs](BINARY-COLUMN-SUFFIXES.md)
+  show a counting obstruction for unpriced cuts. With
+  joint addition graphs, a common selected digit can
+  instead be recovered in $O(m^{3/2})$ gates. Both
+  syntax functions realize the binary construction.
 * [Static interval unions](STATIC-INTERVAL-UNIONS.md)
   give $O(m^{5/3}\log(m+2))$ gates for $O(m)$ arbitrary
   interval hit flags. A fixed power saving for the
