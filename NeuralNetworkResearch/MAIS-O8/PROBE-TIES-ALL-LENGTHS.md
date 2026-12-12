@@ -16,8 +16,8 @@ $2L^2g/\varepsilon-G_M\to0$ independently of mask changes.
 **Theorem 1.** At any finite width and any fixed step, suppose the
 training logits tend to zero and a train-live neuron has eventually
 strictly positive readout and converges to $(0,u_*)$. If its training
-mask changes infinitely often and $u_*\cdot X=0$, the probe is
-eventually strictly positive.
+mask changes infinitely often and $u_*\cdot X=0$, this neuron's
+probe preactivation is eventually strictly positive.
 
 ## 1. The geometry of a possible recurrent tie
 
@@ -149,7 +149,8 @@ They are computed by the finite sums above in
 
 ## 3. Consequence for one neuron
 
-Let $m=1$, $0<\eta\le 1/(512(2L+1)^3)$, and let $E$ be the event of
+Use an absolutely continuous initialization. Let $m=1$,
+$0<\eta\le 1/(512(2L+1)^3)$, and let $E$ be the event of
 eventually fixed strict readout sign. At every $L\ge4$,
 \[
  \lim_k\Pr(E,\ f_k(X)>0)
