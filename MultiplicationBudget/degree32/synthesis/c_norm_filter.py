@@ -51,6 +51,10 @@ def interpolate(points):
 def test(j,point):
     ell=normal(j,point)
     y=[red(v) for v in (third_wall(point) if j==4 else boundary(point,j))]
+    return conormal_test(ell,y)
+
+
+def conormal_test(ell,y):
     act=lambda x:sum(a*b for a,b in zip(ell,x))%P
     rows=[[ell[k+i] for k in range(1,7)]+[-ell[8+i]] for i in (0,1,2,4)]
     rr,pv=reduced(rows,6)

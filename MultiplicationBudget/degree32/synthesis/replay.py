@@ -172,6 +172,8 @@ ALGEBRA_SCRIPTS = (
     "a_quadratic_endpoint.py",
     "ac_transverse_signs.py",
     "ac_flag_signs.py",
+    "b_beta_orientation.py",
+    "b_beta_directions.py",
     "fixed_c_product_degree.py",
     "tilted_ninth.py",
     "balanced_elliptic_high.py",
