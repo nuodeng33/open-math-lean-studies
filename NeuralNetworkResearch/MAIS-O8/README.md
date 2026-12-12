@@ -178,6 +178,11 @@ No new publication is claimed. The main question remains open.
   distance of switched gates from the activation plane.
   Opposite terminal signs can cancel in the signed
   version. No estimate here bounds that cost on all paths.
+* [Small readout derivatives and simultaneous contacts](FIXED-MASK-CONTACTS.md)
+  show that the readout derivative is small compared
+  with the same row's hidden speed on most of its
+  squared movement. At length four the additional tests
+  exclude 126 further ordered pairs, leaving 7,102.
 * [Affine constraints for fixed masks](FIXED-MASK-CONES.md)
   remove the height ratio assumption for a geometric
   class of pairs. At length four, exact arithmetic excludes
