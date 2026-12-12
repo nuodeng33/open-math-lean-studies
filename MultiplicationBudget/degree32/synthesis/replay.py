@@ -244,6 +244,7 @@ ALGEBRA_SCRIPTS = (
     "reflection_second_shift.py",
     "reflection_second_finite.py",
     "reflection_second_constant.py",
+    "reflection_second_terminal.py",
     "reflection_rank.py",
     "reflection_chern.py",
     "reflection_constant.py",
@@ -287,11 +288,34 @@ ALGEBRA_SCRIPTS = (
 )
 
 
+REFLECTION_SCRIPTS = (
+    "inputs/six/verify.py", "inputs/five-d/verify.py", "inputs/five-c/verify.py",
+    "five_bridge.py", "reflection_rank.py", "reflection_fourth.py",
+    "quarter_jet.py", "quarter_rank.py", "quarter_bundle.py", "quarter_twist.py",
+    *ALGEBRA_SCRIPTS[ALGEBRA_SCRIPTS.index("reflection_free_rows.py"):
+                     ALGEBRA_SCRIPTS.index("reflection_second_terminal.py") + 1],
+)
+MSOLVE_CHECKS = {
+    "reflection_free_ninth.py", "reflection_free_tenth_g.py",
+    "reflection_tenth_complete.py", "reflection_balanced_complete.py",
+    "reflection_octic_rank.py",
+}
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--with-algebra",action="store_true",
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument("--reflection",action="store_true",
+                      help="check both corrected pencils, without the withdrawn restricted charts")
+    parser.add_argument("--msolve",metavar="EXE",
+                        help="with --reflection, also run five external basis checks in both modes")
+    mode.add_argument("--with-algebra",action="store_true",
                         help="also use python-flint, SymPy, NumPy and SciPy for the boundary certificates")
     args=parser.parse_args()
+    if args.msolve and not args.reflection:
+        parser.error("--msolve requires --reflection")
+    if not __debug__:
+        parser.error("Assertions are mandatory. Disable Python optimization.")
     inputs = ROOT / "inputs"
     for row in (inputs / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
         digest, name = row.split("  ", 1)
@@ -299,9 +323,16 @@ def main():
             raise ValueError(f"Input hash mismatch for {name}")
     print("All source hashes match.", flush=True)
     scripts=SCRIPTS+ALGEBRA_SCRIPTS if args.with_algebra else SCRIPTS
+    if args.reflection:
+        scripts=REFLECTION_SCRIPTS
+        assert MSOLVE_CHECKS.issubset(scripts)
+        if not args.msolve:
+            print("External bases will NOT be recomputed. Checking their inputs and hashes.",flush=True)
     for name in scripts:
         print(name, flush=True)
         options = ["--rational"] if name == "even_axis_trigonal_pair.py" else []
+        if args.msolve and name in MSOLVE_CHECKS:
+            options.extend(["--msolve",args.msolve])
         subprocess.run([sys.executable, "-B", str(ROOT / name), *options], cwd=ROOT, check=True)
     print(f"Passed all {len(scripts)} exact checks.")
 
