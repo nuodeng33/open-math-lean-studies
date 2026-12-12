@@ -182,6 +182,7 @@ ALGEBRA_SCRIPTS = (
     "a_positive_ends.py",
     "a_critical_potential.py",
     "a_critical_infinity.py",
+    "a_critical_hankel.py",
     "c_finite_projection.py",
     "c_constant_projection.py",
     "c_horizontal_null.py",
