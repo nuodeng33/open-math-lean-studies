@@ -100,7 +100,8 @@ class PathTest:
             return (x << (self.w+self.L+10)) >> s
 
         unit = 1 << (self.w+self.L+10)
-        test = q*rounded(d)+(unit//4 if 2*inside < self.size[stop] else -unit//4)
+        coordinate = q*rounded(d) if stretched else rounded(q)
+        test = coordinate+(unit//4 if 2*inside < self.size[stop] else -unit//4)
         node = i
         out = []
         for j in reversed(self.rows[G]):
@@ -169,6 +170,24 @@ class PathTest:
             self.stats["one-sided answers"] += 1
 
 
+def regression():
+    stats = Counter()
+    # All joins double. Level 72 has d=1 but a grid spacing larger than one.
+    class Doubling(Random):
+        def randrange(self, start, stop=None, step=1):
+            if stop is not None:
+                return stop-1
+            return super().randrange(start)
+    g = PathTest(84, 36, Doubling(3), True, stats)
+    root = len(g.nodes)-1
+    x = g.size[root]
+    assert g.level[root] == 72 and g.d[root] == 1
+    assert 1 << (g.w+g.L+10) < 1 << g.level[root]
+    for p in (0, x//2, 5*x//8, x-1):
+        g.traces(root, p)
+    return 4
+
+
 def main():
     stats = Counter()
     rng = Random(881036)
@@ -182,7 +201,7 @@ def main():
             if p+2 <= n:
                 g.compare(root, p, rng.randrange(p+2,n+1), paths)
     assert min(stats.values()) > 0
-    print(dict(stats))
+    print(dict(stats), "coarse-grid regression", regression())
 
 
 if __name__ == "__main__":

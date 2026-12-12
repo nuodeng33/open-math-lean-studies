@@ -206,11 +206,16 @@ Use a local grid of spacing
 \[
                    \delta=2^{s-(w+L+10)}
 \]
-and store $d_i$ and all left lengths in that group
-rounded down to this grid. Store integer grid units,
-requiring $O(B+L)$ bits including sign and headroom.
-The product with $q$ has additional error at most
-$2^w\delta$. The shift $S/4$ is represented exactly.
+and store all left lengths in that group rounded down
+to this grid. Store integer grid units, requiring
+$O(B+L)$ bits including sign and headroom. In the
+stretched case store $d_i$ rounded down too. Here
+$q\le2^w$, so the product with $q$ has additional
+error at most $2^w\delta$. In the unscaled case form
+$q d_i=q$ exactly in $O(B)$ bits and round **this
+coordinate** down to the grid, at error below $\delta$.
+Rounding the unit itself would incorrectly give zero
+when $\delta>1$. The shift $S/4$ is represented exactly.
 During descent the accumulated error on any split
 from rounding left lengths is at most $m\delta$.
 These errors together are strictly below $S/4$.
@@ -221,7 +226,8 @@ in [joint sorting and reverse routing](INTERVAL-RANK-ROUTING.md#3-retrieving-loc
 Each record has $O(B(B+L))$ bits, including child IDs,
 local indices and lengths. Select the entry's rounded
 $d_i$ inside this record and use schoolbook integer
-multiplication. Start with this approximate shifted
+multiplication in the stretched case. In the other
+case shift the exact $q$ into grid units. Start with this approximate shifted
 coordinate relative to the entry. In descending group
 order skip any node other than the current one.
 At each visited join **above** $U$, compare the local
@@ -350,6 +356,10 @@ tests local positions by accessing the transformed
 grammars directly. It checked 3,353 unscaled and
 5,946 stretched group requests, 25,836 visits, 36,266
 forward and 36,252 backward digit probes, and 3,584
-one-sided answers against literal scans. The replay
+one-sided answers against literal scans. A separate
+four-position regression on a doubling grammar with
+$B=36$ and $s=72$ failed with the previous unit-rounding
+rule and passes after the coordinate correction. The
+asymptotic costs are unchanged. The replay
 tests index and decision semantics, not the total proof
 cost or an emitted PA certificate.
