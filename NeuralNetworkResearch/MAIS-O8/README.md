@@ -61,6 +61,16 @@ No new publication is claimed. The main question remains open.
   no assumption on later radii or signs. The original Gaussian
   law has oscillation tending to zero as the step tends to zero.
   A fixed-step conclusion on its full support is still open.
+* **A power bound on the original Gaussian law.** At width two
+  in the same three ranges, the [growing-ball argument](GROWING-GAUSSIAN-BALLS.md)
+  bounds the probability of failure to stabilize, the oscillation
+  of the strict-verdict probabilities and their upper-limit gap
+  to the positive stopping sum by $O(\eta^p)$ for every
+  $0<p<1/(9(2L+1)\sigma^2)$ as the step tends to zero.
+  Almost-sure stabilization holds on the ball of initial
+  squared norm at most $\gamma\log(1/\eta)$ for any fixed
+  $0<\gamma<2/(9(2L+1))$ and sufficiently small fixed step.
+  The full-support error bound at a given step is positive.
 * [Almost-sure finite decision at positive diversity](POSITIVE-DIVERSITY-FINITE-DECISION.md)
   gives a two-sided computation under a small-step promise at width
   one. It covers all real $0<\varepsilon<28/55$ at length four,
@@ -338,6 +348,7 @@ python -B verify_o8_coupled_returns.py
 python -B verify_o8_zero_overlap.py
 python -B verify_o8_uniform_pair.py
 python -B verify_o8_initial_cap.py
+python -B verify_o8_growing_balls.py
 python -B verify_tilted_probe.py
 ~~~
 
