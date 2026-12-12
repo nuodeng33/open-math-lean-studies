@@ -39,6 +39,14 @@ notes and do not establish that full joint asymptotic.
   spectrum in §7. It does not show that every compressed reflection
   proof has a sufficiently small support.
 
+* [Outer-atom projection](OUTER-ATOM-SUPPORT.md) removes the
+  expanded cost of **all propositional axioms** from that support
+  bound at arbitrary quantifier depth. It uses the expanded target
+  and a minimum set of nonpropositional axioms. A second direct
+  test on the raw proof gives linear conversion for any numeral
+  radix whenever its collected premises propositionally force
+  the target. Neither test is known to cover every witness.
+
 ## What the last available reflection length tells us
 
 Let $\rho(P)=\ell(\Box P\to P)$ and define the reflection spectrum
@@ -83,7 +91,7 @@ linear conversion or a claim that no other asymptotic is possible.
 
 ## Reproduction and publication status
 
-Run `python -B verify_axiom_support.py`,
+Run `python -B verify_outer_support.py`, `python -B verify_axiom_support.py`,
 `python -B verify_near_quadratic.py`,
 `python -B verify_multiplier_reuse.py`, and
 `python -B verify_o1_selectors.py` from this directory.
