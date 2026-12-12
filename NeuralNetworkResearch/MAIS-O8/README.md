@@ -316,6 +316,12 @@ No new publication is claimed. The main question remains open.
   $a\eta/\log(1/\eta)$ for sufficiently small fixed step.
   The proof compares different symmetric words on a
   two-dimensional slice. More frequent contacts remain open.
+* [Rank tests for mixed contacts](MIXED-CONTACT-RANK.md)
+  force a finite derivative product preserving a nonzero
+  subspace of the first normal's kernel. The necessary
+  determinant is a nonzero polynomial for 120 specified
+  word descriptions. This does not exclude an endpoint
+  on a zero set, or settle arbitrary products.
 * The remaining tasks include unrestricted interacting survivors,
   other lengths, larger steps and effective
   evaluation at positive diversity. The new results are classical
