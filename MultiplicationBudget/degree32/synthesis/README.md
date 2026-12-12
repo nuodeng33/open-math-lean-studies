@@ -17,8 +17,10 @@
 | 九、十次低于最高尺度，五次或六次达到 | [五次区](reflection-free-fifth.md)和[六次区](reflection-free-sixth.md)均排偶，包括[四次同时发散](reflection-sixth-wide.md)与[质量恰为 12 的中心](reflection-sixth-packet.md) |
 | 九次达到，十次较小 | [九次轴](reflection-free-ninth.md)没有几何分支 |
 | 十次达到，九次较小，归一五次余式是单位 | [排偶](reflection-free-tenth-g.md) |
-| 十次达到，九次与归一五次余式均较小 | [只剩有限矩阵](reflection-tenth-signs.md)，[四参数检验](reflection-tenth-projection.md)每组至多有三个候选，尚缺全局排偶或计数 |
+| 十次达到，九次与归一五次余式均较小 | [低槽极点排偶](reflection-tenth-signs.md)，[有限矩阵用平方零理想与方向换元判偶](reflection-tenth-complete.md)。另有[四参数检验](reflection-tenth-projection.md) |
 | 十次与九次同时达到，或八次独自达到 | 总贡献未定，旧平衡首部证明不可用于完整图 |
+
+因此 \(I_8\) 的奇偶只须检查八次槽独自达到最高物理尺度及九十次并列的区域。此处保留第二反射 \(I_{\rm sec}\)，没有把它计入 \(I_8\)。
 
 独立的[一步加权极限](eighth-degree.md)给出 \(N=9+I_w,\ H_{\rm old}\equiv I_w\)。有限九点可以[同时为实](eighth-nine-real.md)，但仍缺 \(I_w\) 的奇偶。
 
