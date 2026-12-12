@@ -154,6 +154,8 @@ ALGEBRA_SCRIPTS = (
     "a_quartic_exceptional.py",
     "a_finite_flag.py",
     "a_shift_high.py",
+    "a_shift_zero.py",
+    "a_shift_native.py",
     "ac_transverse_signs.py",
     "fixed_c_product_degree.py",
     "tilted_ninth.py",
