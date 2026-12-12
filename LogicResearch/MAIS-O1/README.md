@@ -6,6 +6,14 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [First positions by deleting labels](FIRST-POSITION-SWEEP.md)
+  give a joint $O(m\log(m+2))$ signed addition graph for
+  all first occurrences in one arbitrarily clipped interval.
+  For $r$ distinct second-side root and start pairs against
+  ordinary first-side intervals, all decisions with flips
+  cost $O((m^{9/5}+mr)\log^3(m+2))$ literal units, or
+  $O((m^{3/2}+mr)\log^3(m+2))$ with first-side prefixes.
+  The $mr$ term can still be quadratic.
 * [End reserves for nested clips](END-RESERVES.md)
   compile any number of clips near an end into
   $O(m\log(mR+2))$ ordinary rules when each end

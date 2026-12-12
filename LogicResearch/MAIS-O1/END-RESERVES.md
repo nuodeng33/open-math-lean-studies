@@ -16,7 +16,7 @@ word between these ends. In particular a prefix cut
 at $L$ costs $\min(L,\ell_j-L)$ in this parameter.
 
 **Theorem.** If all pieces have $\kappa\le R$ for
-$R\ge1$, there is a joint ordinary binary concatenation
+$R\ge1$ (round $R$ down to an integer), there is a joint ordinary binary concatenation
 grammar spelling every output with
 \[
                        O(m\log(mR+2))                         \tag{1}
@@ -217,6 +217,8 @@ or unrestricted cross-stream parity.
 
 ## 5. Verification
 
+Independent AI review checked the joins, reserve containment,
+variable charges and application to paired jobs.
 The [finite replay](verify_end_reserves.py) implements
 the split, persistent joins, both rebalancing rotations,
 the variable reserves of (2) and the middle reuse rule.
