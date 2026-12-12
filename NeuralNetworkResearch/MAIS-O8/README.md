@@ -74,6 +74,11 @@ No new publication is claimed. The main question remains open.
   uses rational intervals, with separate initial estimates for
   the conditional and unrestricted probabilities. Its
   small-step and termination promises remain explicit.
+* [Residual scales along the hidden path](RESIDUAL-SCALE-DRIFT.md)
+  give a sufficient step condition $\eta H^6\le c$ at
+  arbitrary finite width and with changing masks. For
+  the three width-two selection ranges this improves the
+  Gaussian error to $O(\exp(-c'\eta^{-1/3}))$.
 * [Drift under arbitrary activation changes](SHARPER-CAP-DRIFT.md)
   improves the sufficient cap condition to $\eta H^{10}\le c$.
   The gain estimate has an endpoint penalty independent of
