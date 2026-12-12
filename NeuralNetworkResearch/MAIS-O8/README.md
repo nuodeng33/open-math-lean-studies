@@ -206,6 +206,17 @@ No new publication is claimed. The main question remains open.
   require a bounded hidden row, a much larger same-sign
   partner covering its active inputs and an active wrong
   input on that partner.
+* **[Convergence under a readout bound alone](BOUNDED-READOUT-CONVERGENCE.md).**
+  At any length $L\ge4$ and positive diversity, exactly
+  two survivors converge to a balanced zero-readout
+  endpoint almost surely on an eventual joint readout
+  cap $H$, at sufficiently small fixed step depending on
+  $H$ and the data. No hidden gate cap or summability
+  of switch charges is required. The deterministic finite
+  interval estimate also removes all low-readout charges
+  from the first-passage bound for two reversing units.
+  This does not decide arbitrary probe ties or give
+  convergence for unbounded readouts.
 * [Averaged loss drift without a cap](AVERAGED-LOSS-WITHOUT-A-CAP.md)
   forces convergence to a balanced endpoint or an arbitrarily
   small upper bound on mean active residual weighted by squared
