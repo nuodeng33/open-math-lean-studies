@@ -50,6 +50,12 @@ No new publication is claimed. The main question remains open.
   At both 2% and 20% diversity only positive-probe first deaths
   contribute. At other diversities a bounded switching event may
   also contribute within the listed intervals.
+* [Radial control starting at a mixed switch](MIXED-SWITCH-RADIAL.md)
+  bounds the loss of squared readout norm and both linear
+  residual sums with polynomial dependence on the segment
+  parameters. It assumes opposite fixed signs, one amplitude
+  ratio bound, the specified initial separation and two
+  movement budgets. There is no hidden-height restriction.
 * **[Unbounded parameters with square-summable hidden updates](DIRECTIONAL-MOVEMENT.md#3-a-verdict-on-the-unbounded-part).**
   At any finite width, positive diversity and **any** fixed
   positive step, these two conditions imply unbounded units
