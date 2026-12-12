@@ -6,6 +6,12 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [End reserves for nested clips](END-RESERVES.md)
+  compile any number of clips near an end into
+  $O(m\log(mR+2))$ ordinary rules when each end
+  parameter is at most $R$. Both sides may be cut at
+  every join. This covers internal and final clips
+  together for all flips under the endpoint condition.
 * [Comparing ordinary winners](ORDINARY-WINNER-COMPARISON.md)
   gives all hit orders, including ties, on arbitrary
   ordinary suffix pairs in $O(m^{9/5}\log^3(m+2))$
