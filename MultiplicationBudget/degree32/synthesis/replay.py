@@ -230,6 +230,7 @@ ALGEBRA_SCRIPTS = (
     "eighth_degree.py",
     "eighth_weights.py",
     "eighth_normal.py",
+    "eighth_nine_real.py",
     "dominant_octic_head.py",
 )
 
