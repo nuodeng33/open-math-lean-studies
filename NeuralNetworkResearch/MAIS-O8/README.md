@@ -141,6 +141,11 @@ No new publication is claimed. The main question remains open.
   readouts, for a sufficiently small fixed step depending on
   that bound. There is no assumption on trajectory size, masks
   or readout signs. The step can be chosen for all finite widths.
+* [Dyadic loss drift](DYADIC-LOSS-DRIFT.md) gives an explicit
+  bound $O_L(\log\log(1/\eta)/\log(1/\eta))$ on that upper
+  residual average for nonsquare-summable trajectories, uniformly
+  in initial state and finite width. The proof sums exact
+  two-time comparisons, charging each gate from its first change.
 * [Geometric convergence with interacting units](MULTI-LIVE-BOUNDED-CONVERGENCE.md)
   holds inside a prescribed terminal radius at a step sufficiently
   small for that radius, with simultaneous gate and readout sign
@@ -276,6 +281,7 @@ python -B o8_positive_decision.py --replay
 python -B verify_o8_mixed_fans.py
 python -B verify_o8_length_six_pairs.py
 python -B verify_o8_multi_live.py
+python -B verify_o8_dyadic_loss.py
 python -B verify_o8_vanishing_rows.py
 python -B verify_o8_hidden_slice.py
 python -B verify_o8_coupled_returns.py
