@@ -135,6 +135,11 @@ No new publication is claimed. The main question remains open.
   training gate is at most a prescribed multiple of the joint
   readout magnitude. The step bound depends on that multiple.
   Unbounded growth dominated by large activations remains open.
+* [First passage on the active residual clock](RESIDUAL-CLOCK-FIRST-PASSAGE.md)
+  bounds the whole historical squared norm and the sum of
+  squared steps for two reversing units by a charge restricted
+  to times when the smaller readout alone covers almost all
+  active residual. Finite total charge implies convergence.
 * [Averaged loss drift without a cap](AVERAGED-LOSS-WITHOUT-A-CAP.md)
   forces convergence to a balanced endpoint or an arbitrarily
   small upper bound on mean active residual weighted by squared
@@ -187,6 +192,13 @@ No new publication is claimed. The main question remains open.
   length five they give verdict one exactly when the frozen
   contribution is positive, up to a null set. Thus at width two
   they contribute no positive verdict.
+* [Curvature of convergent pairs](CONVERGENT-PAIR-CURVATURE.md)
+  gives a radius-free almost-sure upper bound on the larger
+  eigenvalue of the step-scaled activation Gram matrix at any
+  positive diversity. At the three low-diversity ranges above,
+  pairs with positive overlap and spectrum separated from zero,
+  two and the trace resonance have a null basin under the
+  specified small-step conditions.
 * The remaining tasks include unrestricted interacting survivors,
   other lengths, larger steps and effective
   evaluation at positive diversity. The new results are classical
@@ -282,6 +294,8 @@ python -B verify_o8_mixed_fans.py
 python -B verify_o8_length_six_pairs.py
 python -B verify_o8_multi_live.py
 python -B verify_o8_dyadic_loss.py
+python -B verify_o8_residual_clock.py
+python -B verify_o8_pair_curvature.py
 python -B verify_o8_vanishing_rows.py
 python -B verify_o8_hidden_slice.py
 python -B verify_o8_coupled_returns.py
