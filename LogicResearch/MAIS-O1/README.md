@@ -6,6 +6,13 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Selected groups on ordinary grammar paths](ORDINARY-PATH-GROUPS.md)
+  use $O(m^{5/3}\log^3(m+2))$ literal proof units for
+  one dynamic path group per request. This gives
+  $O(m^{9/5}\log^3(m+2))$ units for one-sided interval
+  winners with arbitrary length ratios and jointly
+  additive positions. General merging and internal
+  prefix cuts still need separate arguments.
 * [Arbitrary intervals of dyadic words](DYADIC-INTERVAL-PAIRS.md)
   give ordinary circuits of $O(m^{3/2}\log(m+2))$
   gates with arbitrary shifts, lengths and flips.
