@@ -6,6 +6,13 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Signed lengths via graph cuts and residues](CUT-RESIDUES.md)
+  allow exponentially severe cancellation. If cutting
+  $r$ arithmetic nodes leaves expansion counts at most
+  $2^d$, all nonnegative outputs cost $O(m(r+d+\sqrt m))$
+  additions. A fixed power saving on $r+d$ suffices for
+  the two-clipped suffix comparison, including the extra
+  layer-boundary differences.
 * [Comparing two clipped masters by first exits](CLIPPED-EXIT-ORDER.md)
   handles both internal truncations and either direction of
   parity on aligned suffixes. Under the nonnegative
