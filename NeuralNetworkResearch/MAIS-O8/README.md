@@ -345,6 +345,11 @@ No new publication is claimed. The main question remains open.
   two is now covered by the preceding reduction to a small
   second height for the convergent mixed case. Its possible
   positive probability remains unresolved.
+* [Projected estimates for mixed pairs](MIXED-SPECTRAL-ESTIMATES.md)
+  extend this to $K\eta\le\theta\le\delta$ when
+  $\theta^3\le\delta(\eta+\sigma)$ or $h_2\ge h_1$,
+  with $\sigma,\theta$ the smaller and larger eigenvalues
+  of $Q$. The remaining sector there has $h_2/h_1=O(\theta)$.
 * The remaining tasks include unrestricted interacting survivors,
   other lengths, larger steps and effective
   evaluation at positive diversity. The new results are classical
