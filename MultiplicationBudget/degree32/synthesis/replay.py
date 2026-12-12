@@ -191,6 +191,7 @@ ALGEBRA_SCRIPTS = (
     "a_reciprocal_g.py",
     "a_critical_degree.py",
     "a_joint_149.py",
+    "a_joint_211.py",
     "c_finite_projection.py",
     "c_constant_projection.py",
     "c_horizontal_null.py",
