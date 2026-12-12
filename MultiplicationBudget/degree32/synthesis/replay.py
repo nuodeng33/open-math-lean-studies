@@ -235,6 +235,7 @@ ALGEBRA_SCRIPTS = (
     "reflection_octic_pencil.py",
     "reflection_octic_scales.py",
     "reflection_octic_rank.py",
+    "reflection_octic_constant_pole.py",
     "reflection_rank.py",
     "reflection_chern.py",
     "reflection_constant.py",
