@@ -6,6 +6,12 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Ordinary paths with the same marked turns](SHADOW-PATHS.md)
+  allow auxiliary nodes, alternative lengths and repeated
+  representatives for clipped joins. Against ordinary
+  first prefixes the price is $O((m^{35/18}+P)\log^4(m+2))$
+  literal units, with $P$ the cost of the auxiliary starting
+  positions. A small such representation in general is open.
 * [Subset sums of right turns](RIGHT-TURN-TABLES.md)
   handle ordinary first prefixes against arbitrary internally
   clipped second intervals. With $P$ the joint signed
