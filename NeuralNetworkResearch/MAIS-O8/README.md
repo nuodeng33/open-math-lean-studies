@@ -173,6 +173,15 @@ No new publication is claimed. The main question remains open.
   training gate is at most a prescribed multiple of the joint
   readout magnitude. The step bound depends on that multiple.
   Unbounded growth dominated by large activations remains open.
+* [Expansion and Gaussian probability of long balance](BALANCE-EXPANSION.md)
+  give a tangent expansion test near a weak-readout
+  axis. On the explicit family below, actual differences
+  expand as well. The logarithmic probability is
+  asymptotically $-3rn$ at the long horizon with seven
+  starting coordinates fixed. For the specified full
+  Gaussian neighborhood its leading cost instead comes
+  from the second hidden vector. Neither calculation
+  controls arbitrary returns from other initial states.
 * [Long intervals of near balance](LONG-BALANCE-INTERVALS.md)
   pass all the remaining local tests for exponentially
   many true steps at any fixed positive step size.
