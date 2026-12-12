@@ -13,7 +13,7 @@
  N\equiv I_{\rm oct}+I_{\rm sec},\qquad
  H_{\rm old}\equiv1+I_{\rm oct}+I_{\rm sec}\pmod2.
 \]
-两项均未结算。[共同三阶矩阵](reflection-octic-pencil.md)已将两次反射中满足指定严格阶界的八次区域同时排空。以下为独立铅笔的计算。
+两项均未结算。[共同三阶矩阵](reflection-octic-pencil.md)进一步给出[两种强迫列](reflection-octic-scales.md)和[处处满秩证明](reflection-octic-rank.md)。第一次八次独占区现在只须保留归一后的 \(x=\alpha,t,c\) 至少一项有极点的位。第二次反射也可删去原八次槽有极点、归一后 \(a,f\to0\) 且 \(x,t,c\) 全整的区域。两处都不要求 \(s,r,u\) 有界。以下为独立铅笔的计算。
 
 研究对象为题给 33 参数有序 B 图。令 \(k\) 为冻结除中心化首一输出 \(Y_{10}\) 外全部一般目标标签的有理函数域。正规曲线在 \(Y_{10}=\infty\) 上的每个点 \(v\) 贡献 \(e_vf_v\)，其中 \(e_v=-v(Y_{10})\)，\(f_v=[\kappa(v):k]\)。原来的有限可分函数域次数满足 \(N=\sum_v e_v f_v\)。下面的表中，正整数只在所指真分支上相加。
 
