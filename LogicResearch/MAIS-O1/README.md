@@ -6,6 +6,12 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Dynamic access to compressed words with additive shifts](DYNAMIC-SHIFTED-TABLES.md)
+  permits both row and column to be chosen independently
+  at every request, with arbitrary collisions. Cost is
+  $O(m^{3/2}\log^3(m+2))$ literal proof units. This
+  includes querying arbitrary bits of arbitrary jointly
+  additive integers.
 * [Independent digit selection by shifted reads](SHIFTED-LITERAL-DIGITS.md)
   costs $O(m^{3/2})$ literal proof units for jointly
   additive rows, **including a different input index
