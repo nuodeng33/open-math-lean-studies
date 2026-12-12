@@ -6,6 +6,11 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Cross-stream parity by reversed anchors](REVERSED-ANCHOR-PARITY.md)
+  handles $Q$ candidate right siblings in an additional
+  $O(m\sqrt{Q+1}+Q)$ literal units without any occurrence
+  rank, edge span or height condition. The retained sibling
+  count can still be quadratic over all jobs.
 * [First positions by deleting labels](FIRST-POSITION-SWEEP.md)
   give a joint $O(m\log(m+2))$ signed addition graph for
   all first occurrences in one arbitrarily clipped interval.
