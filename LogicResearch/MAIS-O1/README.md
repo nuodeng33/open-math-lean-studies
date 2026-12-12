@@ -6,6 +6,14 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Transferring the reflection budget across quotation schemes](QUOTATION-TRANSFER.md)
+  needs only the PA implication from auxiliary to target
+  provability on a certified pair of codes. For functional
+  finite-state binary quotation, even with nondeterministic
+  guesses, the extra charge is linear in the premise length.
+  Thus the aligned upper bound below also transfers to
+  these numberings, with the same $n$. This does not cover
+  direct non-power-of-two positional formula codes.
 * [Exact sampled tables with arbitrary signed cuts](SIGNED-STRIDED-LOOKUP.md)
   remove the nonnegative length assumption for path sums
   and sampled letters. Coarse coordinates stop at a narrow
