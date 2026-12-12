@@ -223,6 +223,13 @@ No new publication is claimed. The main question remains open.
   pairs with $q_+\le2-\delta$ and $|q_++q_--2|\ge\delta$
   for any fixed $0<\delta<1/4$, at sufficiently small steps
   depending on the cutoffs and data.
+* [Disjoint limiting supports](DISJOINT-PAIR-SCALES.md)
+  give a null event whenever the two survivors converge,
+  $Q_{12}=0$ and $q_+\le 1-\delta$ for fixed $0<\delta<1/4$.
+  This covers arbitrary separation of the two eigenvalues,
+  including $q_-=0$. Thus the strict verdict for convergent
+  pairs at $q_+\le1-\delta$ no longer needs an overlap condition
+  in those three low-diversity ranges.
 * The remaining tasks include unrestricted interacting survivors,
   other lengths, larger steps and effective
   evaluation at positive diversity. The new results are classical
@@ -324,6 +331,7 @@ python -B verify_o8_comparable_scales.py
 python -B verify_o8_separated_scales.py
 python -B verify_o8_near_singular.py
 python -B verify_o8_finite_fast_curvature.py
+python -B verify_o8_disjoint_scales.py
 python -B verify_o8_vanishing_rows.py
 python -B verify_o8_hidden_slice.py
 python -B verify_o8_coupled_returns.py
