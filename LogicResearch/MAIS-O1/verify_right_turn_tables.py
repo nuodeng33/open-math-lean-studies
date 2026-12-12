@@ -37,10 +37,10 @@ def recover(rs, right, top, group, B, boundary):
     return result
 
 
-def make_table(rs, B, g, U, lifts):
+def make_table(rs, B, g, U, lifts, *, word_size=None):
     # Each internal record is (size, offset0, node0, offset1, node1).
     S = sum(lifts)
-    F = len(U)*(1+S)
+    F = (len(U) if word_size is None else word_size)*(1+S)
     J = F+S
     leaf = (F,)
     depth = B.bit_length()-1

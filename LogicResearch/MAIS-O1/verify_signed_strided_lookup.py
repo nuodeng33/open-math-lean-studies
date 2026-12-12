@@ -130,21 +130,22 @@ def compile_stage(rows, current, M, C, H):
     return Word(origin+stride, starts), stride, addr
 
 
-def build(rs, lengths, weights, B, h):
+def build(rs, lengths, weights, B, h, bottom_size=None, nterm=1):
     m = len(rs)
     a = (8*B+7).bit_length()
     L = (m+1).bit_length()
     assert h > a
     C, M = 1 << (16*(m+h+L)), 1 << (4*(m+h+L))
-    H = sum(weights)+101
+    H = sum(weights)+101 if bottom_size is None else bottom_size
+    assert H > 0 and max(weights) <= H
     layers = defaultdict(dict)
     depth = B.bit_length()+3
 
     def group(i):
-        return (i-1)//B
+        return (i-nterm)//B
 
     def state(i, s):
-        return (i, s) if i else DONE
+        return (i, s) if i >= nterm else DONE
 
     def exact(i, s, g, rlo, rhi, diag):
         # Half-open input region.
@@ -153,7 +154,7 @@ def build(rs, lengths, weights, B, h):
             return DONE
         intervals = []
         d = w = 0
-        while i and group(i) == g:
+        while i >= nterm and group(i) == g:
             l, c, r = rs[i]
             threshold = d+c
             if threshold <= rlo:
@@ -195,7 +196,7 @@ def build(rs, lengths, weights, B, h):
     for s in range(top+1):
         D, U = 1 << (s*h), 1 << ((s+1)*h)
         q = D >> a if s else 1
-        for start in range(1, m, B):
+        for start in range(nterm, m, B):
             ids = range(start, min(m, start+B))
             g = group(start)
             diag = s+g
@@ -204,7 +205,7 @@ def build(rs, lengths, weights, B, h):
                 for i in ids:
                     j = i
                     d = w = 0
-                    while j and group(j) == g:
+                    while j >= nterm and group(j) == g:
                         l, c, r = rs[j]
                         if c >= U:
                             j = l

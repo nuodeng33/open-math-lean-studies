@@ -13,6 +13,14 @@ notes and do not establish that full joint asymptotic.
   common dictionary and stride use $O(m^{7/4}\log^3(m+2))$
   additional grammar and addition nodes even at unknown
   query positions.
+* **[Power saving for unrestricted signed suffix jobs](SIGNED-SUFFIX-BOUND.md).**
+  With all internal cuts and arbitrary flips, the literal
+  evaluator costs $O(m^{19/10}L^5)$ units. Under the aligned
+  quotation and PA implementation assumptions, this gives
+  $F(k,n)=O((k+2)^{79/40}\log^{41/40}(k+4))$ uniformly in
+  $n$, with no additional condition on the witness.
+  The full PA templates have not been compiled and the
+  joint lower comparison still has a different exponent.
 * [Signed lengths via graph cuts and residues](CUT-RESIDUES.md)
   allow exponentially severe cancellation. If cutting
   $r$ arithmetic nodes leaves expansion counts at most
