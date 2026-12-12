@@ -119,6 +119,15 @@ No new publication is claimed. The main question remains open.
   small for that radius, with simultaneous gate and readout sign
   changes allowed. It gives a strict loss test for death or exit.
   A zero limiting probe logit still needs a separate sign analysis.
+* [Vanishing activation rows](VANISHING-ACTIVATION-ROWS.md)
+  replace the radius bound for geometric convergence by an
+  upper bound on **rectified training gates alone**, for steps
+  sufficiently small for that bound. A live unit whose entire
+  limiting activation row is zero eventually keeps both its
+  readout sign and mask. At any finite width the event that
+  any units survive but all their training activations vanish
+  is null at sufficiently small steps depending only on the
+  width, length and positive diversity.
 * [Angular limits](BOUNDED-ANGULAR-MODES.md) force eventual
   readout signs for two bounded survivors in a prescribed ball
   with limiting training overlap bounded below, at sufficiently
@@ -226,6 +235,7 @@ python -B o8_positive_decision.py --replay
 python -B verify_o8_mixed_fans.py
 python -B verify_o8_length_six_pairs.py
 python -B verify_o8_multi_live.py
+python -B verify_o8_vanishing_rows.py
 python -B verify_o8_hidden_slice.py
 python -B verify_o8_coupled_returns.py
 python -B verify_tilted_probe.py
