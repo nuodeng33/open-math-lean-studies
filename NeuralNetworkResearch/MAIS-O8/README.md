@@ -173,6 +173,15 @@ No new publication is claimed. The main question remains open.
   training gate is at most a prescribed multiple of the joint
   readout magnitude. The step bound depends on that multiple.
   Unbounded growth dominated by large activations remains open.
+* [Long intervals of near balance](LONG-BALANCE-INTERVALS.md)
+  pass all the remaining local tests for exponentially
+  many true steps at any fixed positive step size.
+  Accumulated hinge work divided by the initial squared
+  readout can diverge across this family even though
+  normalized squared motion tends to zero. Each finite
+  example persists on an open set, with no uniform
+  probability bound. It does not establish infinite
+  reversals or failure of the probe limit.
 * [Exclusive heights and two gradient tests](EXCLUSIVE-HEIGHT-TEST.md)
   restrict the high cost to a weak-exclusive mistake
   of height at least a fixed fraction of the joint
