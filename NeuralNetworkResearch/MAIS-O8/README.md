@@ -303,6 +303,11 @@ No new publication is claimed. The main question remains open.
   shows that the true dynamics at these endpoints eventually
   force one choice on this class of words. The class has
   zero basin. General mixed itineraries remain open.
+* [Complementary mixed blocks](COMPLEMENTARY-MIXED-BLOCKS.md)
+  have a null basin for any fixed block length under the
+  specified spectral conditions. This includes a neighborhood
+  of the preceding tuned 48-step example. A common step
+  for arbitrary block lengths is not established.
 * The remaining tasks include unrestricted interacting survivors,
   other lengths, larger steps and effective
   evaluation at positive diversity. The new results are classical
@@ -415,6 +420,7 @@ python -B verify_o8_coupled_returns.py
 python -B verify_o8_double_odd.py
 python -B verify_o8_two_symmetric.py
 python -B verify_o8_mixed_logistic.py
+python -B verify_o8_complementary_blocks.py
 python -B verify_o8_zero_overlap.py
 python -B verify_o8_uniform_pair.py
 python -B verify_o8_initial_cap.py
