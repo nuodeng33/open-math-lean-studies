@@ -176,6 +176,7 @@ ALGEBRA_SCRIPTS = (
     "c_finite_projection.py",
     "c_constant_projection.py",
     "c_horizontal_null.py",
+    "c_horizontal_complete.py",
     "ac_transverse_signs.py",
     "ac_flag_signs.py",
     "b_beta_orientation.py",
