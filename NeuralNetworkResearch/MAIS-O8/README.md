@@ -195,6 +195,11 @@ No new publication is claimed. The main question remains open.
   For bounded readouts, summability of squared readout
   norms at the remaining switches suffices for convergence.
   There is no lower cutoff on the readout norm.
+* [Intervals from mixed switches](MIXED-SWITCH-INTERVALS.md)
+  eliminate all switch charges when the switching row
+  activates both labels. Only the squared amplitudes at
+  switches from correct-only activity followed by cancellation
+  still need summability for the bounded-readout argument.
 * [Averaged loss drift without a cap](AVERAGED-LOSS-WITHOUT-A-CAP.md)
   forces convergence to a balanced endpoint or an arbitrarily
   small upper bound on mean active residual weighted by squared
