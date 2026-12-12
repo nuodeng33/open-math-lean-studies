@@ -173,6 +173,14 @@ No new publication is claimed. The main question remains open.
   training gate is at most a prescribed multiple of the joint
   readout magnitude. The step bound depends on that multiple.
   Unbounded growth dominated by large activations remains open.
+* [Either row and two disjoint high costs](EITHER-ROW-AND-RADIAL-COST.md)
+  removes the readout ordering from the next condition.
+  It suffices at high states that $\min_j Z_j\le K A$,
+  or that a row with $|a_j|\ge bA$ has a wrong gate
+  at least a fixed fraction of the largest activation.
+  These alternatives can alternate. The first-passage
+  estimate confines the positive radial cost to a finite
+  range of the smaller gate maximum relative to $A$.
 * [High excursions with one bounded activation maximum](DOMINANT-ACTIVATION.md)
   prove convergence for two infinitely reversing survivors
   if, at all sufficiently late high states, some row of
