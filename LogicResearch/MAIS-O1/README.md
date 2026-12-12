@@ -6,6 +6,11 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Nonnegative padding](SLACK-ADDITIONS.md) realizes
+  differences with relative slack $\delta$ by actual
+  additions in $O((m+q+1)\log((m+2)/\delta))$ rules.
+  This is useful when several tables must fit in a
+  prescribed interval of an ordinary grammar.
 * [Links between multiplication signs](OPERATION-LINKS.md)
   permit a direct linear proof even for some substitutions
   that create the whole numeral. Two separately editable
