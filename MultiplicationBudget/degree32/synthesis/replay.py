@@ -184,6 +184,7 @@ ALGEBRA_SCRIPTS = (
     "a_critical_infinity.py",
     "a_critical_hankel.py",
     "a_polar_cubic.py",
+    "a_balanced_zero_index.py",
     "c_finite_projection.py",
     "c_constant_projection.py",
     "c_horizontal_null.py",
