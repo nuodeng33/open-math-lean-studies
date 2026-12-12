@@ -152,6 +152,14 @@ No new publication is claimed. The main question remains open.
   small step for the same low-diversity intervals. This covers
   one limiting row vanishing while the other still has
   strictly positive activations.
+* [Uniform two-survivor verdict](UNIFORM-TWO-BOUNDED-ROWS.md)
+  combines these results **without an overlap assumption**. Under
+  a prescribed activation cap and sufficiently small fixed step
+  for that cap in the three low-diversity intervals, exactly two
+  survivors have probability zero at lengths four and six. At
+  length five they give verdict one exactly when the frozen
+  contribution is positive, up to a null set. Thus at width two
+  they contribute no positive verdict.
 * The remaining tasks include unrestricted interacting survivors,
   other lengths, larger steps and effective
   evaluation at positive diversity. The new results are classical
@@ -250,6 +258,7 @@ python -B verify_o8_vanishing_rows.py
 python -B verify_o8_hidden_slice.py
 python -B verify_o8_coupled_returns.py
 python -B verify_o8_zero_overlap.py
+python -B verify_o8_uniform_pair.py
 python -B verify_tilted_probe.py
 ~~~
 
