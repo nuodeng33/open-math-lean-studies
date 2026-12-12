@@ -50,6 +50,13 @@ No new publication is claimed. The main question remains open.
   At both 2% and 20% diversity only positive-probe first deaths
   contribute. At other diversities a bounded switching event may
   also contribute within the listed intervals.
+* **[Readout-only convergence under $\eta H^{20}\le c$](TWENTIETH-POWER-READOUT.md).**
+  For two training rows, positive diversity and arbitrary
+  switches, a readout cap $H$ alone gives an imbalance
+  allowance $C\eta H^8$ under this improved condition.
+  This uses a [cubic bound on the time lag](CUBIC-LAG.md)
+  valid at any fixed finite width. There is still no uniform
+  step for the union of all readout caps.
 * **[A polynomial step condition with only a readout cap](POLYNOMIAL-READOUT.md).**
   At width two, every positive diversity and every length,
   $\eta H^{66}\le c$ gives convergence on a tail where the
