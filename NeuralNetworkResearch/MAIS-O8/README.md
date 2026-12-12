@@ -189,6 +189,12 @@ No new publication is claimed. The main question remains open.
   With bounded readouts, a nonconvergent pair must alternate
   between these two types infinitely often. This places no
   bound on gate heights.
+* [Returns to the same row](SAME-ROW-RETURNS.md) remove
+  from the alternation bound those switches with a substantial
+  wrong gate followed by cancellation on the same row.
+  For bounded readouts, summability of squared readout
+  norms at the remaining switches suffices for convergence.
+  There is no lower cutoff on the readout norm.
 * [Averaged loss drift without a cap](AVERAGED-LOSS-WITHOUT-A-CAP.md)
   forces convergence to a balanced endpoint or an arbitrarily
   small upper bound on mean active residual weighted by squared
