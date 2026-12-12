@@ -173,6 +173,12 @@ No new publication is claimed. The main question remains open.
   training gate is at most a prescribed multiple of the joint
   readout magnitude. The step bound depends on that multiple.
   Unbounded growth dominated by large activations remains open.
+* [Height-weighted exclusive mistakes](HEIGHT-WEIGHTED-CLOCK.md)
+  reduce the high cost of a small negative activation
+  in proportion to its height. The argument uses
+  small-hinge anchors and signed contributions from
+  exclusive inputs, even on intervals with no exact
+  zero of the hinge.
 * [High cancellation and collinearity](HIGH-CANCELLATION.md)
   use a [relative-offset bound](RELATIVE-OFFSET-ESTIMATE.md)
   to exclude shallow dominant wrong gates from the
