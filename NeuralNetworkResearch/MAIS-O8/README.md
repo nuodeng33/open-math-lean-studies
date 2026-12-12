@@ -322,6 +322,13 @@ No new publication is claimed. The main question remains open.
   determinant is a nonzero polynomial for 120 specified
   word descriptions. This does not exclude an endpoint
   on a zero set, or settle arbitrary products.
+* [A linear trajectory with the prescribed masks](MIXED-LINEAR-TRAJECTORY.md)
+  excludes the mixed case without a periodicity assumption
+  for bounded unscaled Gram and $h_2\ge K\sqrt\eta$, at
+  sufficiently small fixed step. Here $h_2$ multiplies
+  $(118,-9,-25)$ and $h_1$ can be arbitrarily small.
+  The proof uses a density lemma for finite matrix products
+  and a strictly signed quadratic logistic correction.
 * The remaining tasks include unrestricted interacting survivors,
   other lengths, larger steps and effective
   evaluation at positive diversity. The new results are classical
