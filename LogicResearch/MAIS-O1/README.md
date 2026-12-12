@@ -6,6 +6,15 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Uniform compressed syntax](UNIFORM-COMPRESSED-SYNTAX.md)
+  gives the current conditional upper bound for aligned
+  fixed-width character coding, with no name restriction.
+  For $K=k+2$ and $\lambda=\log_2(K+2)$ the bound is
+  $O(K^2\log(\lambda+2)/\lambda^2)$ uniformly in $n$.
+  It uses logarithmic groups of weighted sums certified by
+  singleton digits and additivity. For nonaligned codes only
+  the syntax cost is replaced. The PA template assumptions
+  and missing joint lower estimate still matter.
 * [Adjacent jumps and exact levels](ADJACENT-JUMPS-AND-EXACT-LEVELS.md)
   removes the finite-reflection assumption from the oscillation
   conclusion. It gives exponentially many single-budget jumps and
@@ -171,7 +180,7 @@ including the edge from a relation to each maximal term.
 
 ## Reproduction and publication status
 
-Run `python -B verify_dynamic_interval_hit.py`,
+Run `python -B verify_uniform_syntax.py`, `python -B verify_dynamic_interval_hit.py`,
 `python -B verify_subtree_length_propagation.py`,
 `python -B verify_dynamic_additive_counts.py`, `python -B verify_free_events.py`, `python -B verify_blocked_binders.py`, `python -B verify_interval_rank_routing.py`,
 `python -B verify_rank_map_decisions.py`, `python -B verify_periodic_stack.py`,

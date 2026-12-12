@@ -72,22 +72,22 @@ of the last marked turn in descending scan order. The index
 of that turn is selected by a local priority circuit.
 
 Within one group $G$, put $P_G=\sum_{k\text{ in earlier groups}}r_kL_k$
-and $b_i=L_i+\sum_{k\in G,k>i}r_kL_k$. The boundary is
-$P_G+b_i$. For each left turn use the proposed previous end
+and $d_i=L_i+\sum_{k\in G,k>i}r_kL_k$. The boundary is
+$P_G+d_i$. For each left turn use the proposed previous end
 $E_i$, either the incoming end of $G$ if there was no earlier
-local mark, or $P_G+b_j$ for the nearest earlier local mark
+local mark, or $P_G+d_j$ for the nearest earlier local mark
 $j$. Require the tests
 \[
    \begin{array}{ll}
-   P_G+b_i<E_i &\text{at marked turns},\\
-   P_G+b_i\ge E_i &\text{at unmarked left turns}.
+   P_G+d_i<E_i &\text{at marked turns},\\
+   P_G+d_i\ge E_i &\text{at unmarked left turns}.
    \end{array}                                                \tag{2}
 \]
 It suffices to test **four** selected turns per group. Split
 these two kinds according as $E_i$ is incoming or local.
-In each incoming class select a maximum $b_i$ for the strict
+In each incoming class select a maximum $d_i$ for the strict
 tests or a minimum for the weak tests. In each local class
-select a maximum or minimum respectively of $b_i-b_j$.
+select a maximum or minimum respectively of $d_i-d_j$.
 These choices depend only on the local turn and mark bits
 and fixed lengths. The unknown $P_G$ and incoming end cancel
 from the choice. Empty classes impose no comparison.
@@ -98,7 +98,15 @@ gates. Use actual eligibility flags and find the preceding
 local mark by ordinary local Boolean gates. A selector can
 be interpreted with an implication guard, testing a comparison
 only when its chosen index is eligible in the given class.
-Use a power-of-two group size and zero padding. This way PA
+Use a power-of-two group size and zero padding. For the
+previous-mark and outgoing last-mark indices, keep a flag
+and a local index starting with absence and zero. At each
+local slot replace both by presence and this index on a mark,
+otherwise preserve them. Observe this state before the slot
+for its predecessor, and after the last slot for the outgoing
+end. PA verifies these projections by the fixed conditional
+bit laws and induction through the same scan, at
+$O(m\operatorname{polylog}m)$ units. This way PA
 only needs that every *genuine* set of marks passes the tests,
 regardless of the minimizing choices. Externally, the actual
 tables always choose an eligible worst case in each nonempty
@@ -107,7 +115,7 @@ Induction through the groups then identifies the marks
 uniquely. This distinction between the two implications is
 used again below.
 
-All queried $b_i,b_j$ are sums of selected static lengths
+All queried $d_i,d_j$ are sums of selected static lengths
 within each group, with the chosen $L_i$ or $L_j$ included.
 Compute the masks by local gates. Obtain all $P_G$, the
 outgoing boundary at the last mark and the four comparisons
@@ -277,7 +285,8 @@ segment to read the bottom forests and label. The arity and
 earlier dependencies supply the required bit inputs. These
 paths exist since a crossing pair gives $j>0$. Thus **one
 arbitrary subtree and one arbitrary name** can be queried
-together within (1), even when neither was designated.
+together within (1), even when neither was designated. This
+is the local freeness query in [the substitution argument](SUBTREE-LENGTH-PROPAGATION.md).
 
 ## 6. Replay
 
