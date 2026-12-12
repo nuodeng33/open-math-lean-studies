@@ -8,7 +8,7 @@
 
 [另一张四次换号边界](a-quartic-exceptional.md)在 \(R_{15}\ne0\) 的一般点贡献一次，有实横截分支。[去掉均值有限假设](a-finite-flag.md)后，规范前缀整的全部位对该目标除子的推前合计为奇数。若第五门四次因子整，[半差平方有极点](a-shift-high.md)和[趋零](a-shift-zero.md)两侧的奇贡献都已穷尽，合计为一。[四次因子的两项同尺度发散](a-joint-amplitude.md)已由整数理想证书和十阶展开排偶。[一次项主导区已全部排偶](a-linear-complete.md)，使用[共同上界](a-uniform-axis.md)、[四次位移排除](a-linear-quartic.md)和[单项式直线](a-linear-head.md)。在二次项严格主导的一侧，由[另一位移上界](a-quadratic-axis.md)、[大半差排除](a-quadratic-large.md)与[四次位移定理](a-quadratic-quartic.md)，物理半差平方只能趋零。[剩余直线定理](a-quadratic-line.md)与[直线上非退化点的排除](a-quadratic-regular.md)将待查中心压到一个点。[末点排除与完整范数定理](a-quadratic-endpoint.md)完成四种情形的拼合。
 
-C 类有[三个已知的奇阶目标因子](c-signed-divisors.md)。[三组 A、C 实横截交](ac-transverse-signs.md)上，进一步得到[两张完整判别式的四种符号](ac-flag-signs.md)。两类的有序实原像数模四可独立取 0 或 2，同时为 0 模四仍不能判定实解数为零。
+C 类有[三个已知的奇阶目标因子](c-signed-divisors.md)。现在已证明[八次因子有限时的全分类](c-finite-projection.md)，任意仿射目标除子上的奇阶位仅可能是原来三张图的横参数位，不要求恢复主元非零。[三组 A、C 实横截交](ac-transverse-signs.md)上，进一步得到[两张完整判别式的四种符号](ac-flag-signs.md)。两类的有序实原像数模四可独立取 0 或 2，同时为 0 模四仍不能判定实解数为零。
 
 **[B 类雅可比加权迹型](b-beta-orientation.md)**　把八次常数移入线性读出后可用末十二次因子的平方方向。由此证明一张实边界上 \(b_J\) 为奇阶、\(d_A,d_C\) 均为偶阶。三个平方类在复函数域上独立，且 B 的有向实解总数模四会变化。\(b_J\) 使用 Jacobian 加权，同一位置的[普通 B 判别式为偶阶](b-beta-critical.md)。因此 \(b_J\) 不在三张普通判别式生成的几何平方类子群中。
 

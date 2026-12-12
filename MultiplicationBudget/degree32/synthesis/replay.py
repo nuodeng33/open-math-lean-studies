@@ -31,6 +31,7 @@ SCRIPTS = (
     "a_quartic_wall.py",
     "c_wall_duals.py",
     "c_norm_filter.py",
+    "c_finite_projection.py",
     "repeated_root_pencil.py",
     "two_support.py",
     "sparse_directions.py",
