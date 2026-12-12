@@ -127,10 +127,11 @@ For each record let $a$ be its absolute start inside
 the original second root, using just the retained part
 on a clipped boundary block. The complete records'
 $a$ are now available at the first cost of (3).
-The first partial record starts at $p_Y$, and a last
-partial record ending at $q_Y$ starts at $q_Y$ minus
-its actual supplied length. A single partial record
-uses $p_Y$.
+A partial record touching the left endpoint starts
+at $p_Y$, including one that contains the entire
+interval. A partial touching only the right endpoint
+starts at $q_Y$ minus its supplied length, even if
+all preceding blocks are complete.
 
 For clarity, all these partial records can indeed be
 supplied jointly as **ordinary grammar roots** at
