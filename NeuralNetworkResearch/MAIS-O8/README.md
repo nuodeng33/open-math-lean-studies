@@ -199,6 +199,11 @@ No new publication is claimed. The main question remains open.
   pairs with positive overlap and spectrum separated from zero,
   two and the trace resonance have a null basin under the
   specified small-step conditions.
+* [Comparable curvature scales](COMPARABLE-PAIR-SCALES.md)
+  extend the convergent-pair verdict to arbitrarily small
+  positive eigenvalues with a fixed lower ratio, under the
+  separation conditions from two and trace two. The disjoint
+  case below curvature one with a fixed gap has a null basin.
 * The remaining tasks include unrestricted interacting survivors,
   other lengths, larger steps and effective
   evaluation at positive diversity. The new results are classical
@@ -296,6 +301,7 @@ python -B verify_o8_multi_live.py
 python -B verify_o8_dyadic_loss.py
 python -B verify_o8_residual_clock.py
 python -B verify_o8_pair_curvature.py
+python -B verify_o8_comparable_scales.py
 python -B verify_o8_vanishing_rows.py
 python -B verify_o8_hidden_slice.py
 python -B verify_o8_coupled_returns.py
