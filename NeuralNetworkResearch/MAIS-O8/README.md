@@ -308,6 +308,14 @@ No new publication is claimed. The main question remains open.
   specified spectral conditions. This includes a neighborhood
   of the preceding tuned 48-step example. A common step
   for arbitrary block lengths is not established.
+* [Quadratic approaches for mixed pairs](MIXED-QUADRATIC-APPROACH.md)
+  give a necessary condition without any periodicity
+  restriction under a fixed bound on the unscaled Gram
+  matrix. Almost surely such a mixed pair must reach
+  $|Z_1|\le M\eta\|A\|^2$ with lower frequency at least
+  $a\eta/\log(1/\eta)$ for sufficiently small fixed step.
+  The proof compares different symmetric words on a
+  two-dimensional slice. More frequent contacts remain open.
 * The remaining tasks include unrestricted interacting survivors,
   other lengths, larger steps and effective
   evaluation at positive diversity. The new results are classical
