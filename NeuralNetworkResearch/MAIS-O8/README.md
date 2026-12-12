@@ -127,6 +127,12 @@ No new publication is claimed. The main question remains open.
   a nonempty group of eventual positive sign. At any finite
   width this makes the limiting strict verdict on that class
   exactly positivity of the frozen offset, up to a null set.
+* [The two extreme positive residuals](TWO-EXTREME-RESIDUALS.md)
+  both have cumulative order $\log\log n$ when all unbounded
+  units have eventually positive readout and there is at least
+  one. Every other positive example has summable residual.
+  The largest escaping readout has order $\sqrt{\log n}$.
+  This uses the actual discrete step and allows bounded companions.
 * [Smaller reversing groups](SMALLER-REVERSING-GROUPS.md)
   are also covered when the other units have squared norm of
   smaller order than the sign-stable unbounded group. For a single
@@ -342,6 +348,7 @@ python -B verify_o8_stopping.py
 python -B verify_o8_switch_returns.py
 python -B verify_o8_odd_returns.py
 python -B verify_o8_quiet_stretches.py
+python -B verify_o8_extreme_residuals.py
 python -B verify_o8_smaller_groups.py
 python -B verify_o8_forced_budget.py
 python -B verify_o8_two_reversers.py
