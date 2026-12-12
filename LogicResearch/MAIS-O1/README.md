@@ -11,6 +11,12 @@ notes and do not establish that full joint asymptotic.
   additions in $O((m+q+1)\log((m+2)/\delta))$ rules.
   This is useful when several tables must fit in a
   prescribed interval of an ordinary grammar.
+* [One free operation and a progression of codes](PROGRESSION-EDIT.md)
+  gives a direct linear conversion from a single editable
+  digit multiplication, or a linked set of digit-one
+  successors, under the stated proof-file tests. It uses
+  open proof lines and an arithmetic progression of theorem
+  codes, without computing a specific large witness.
 * [Links between multiplication signs](OPERATION-LINKS.md)
   permit a direct linear proof even for some substitutions
   that create the whole numeral. Two separately editable
