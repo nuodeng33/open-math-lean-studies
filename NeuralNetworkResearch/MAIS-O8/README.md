@@ -173,6 +173,14 @@ No new publication is claimed. The main question remains open.
   training gate is at most a prescribed multiple of the joint
   readout magnitude. The step bound depends on that multiple.
   Unbounded growth dominated by large activations remains open.
+* [Radial drawdown](RADIAL-BLOCK-COST.md) needs only
+  the largest drop in the joint squared readout norm on
+  each selected block, with the previous quadratic running
+  term. Transfers between readouts need no separate charge.
+  [Residual time on fixed masks](FIXED-MASK-RESIDUAL-TIME.md)
+  removes the weak running term on every block of a
+  fixed-mask tail, even at small active residuals. It
+  confines possible divergence to sparse row contributions.
 * [Persistent blocks](PERSISTENT-BLOCKS.md) remove the weak
   running cost on sufficiently long cancellation blocks.
   This trades it for a discounted charge at correct gates
