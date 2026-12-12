@@ -188,6 +188,7 @@ ALGEBRA_SCRIPTS = (
     "a_polar_axis.py",
     "a_polar_dominant.py",
     "a_zero_pencil.py",
+    "a_reciprocal_g.py",
     "c_finite_projection.py",
     "c_constant_projection.py",
     "c_horizontal_null.py",
