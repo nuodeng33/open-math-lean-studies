@@ -216,6 +216,13 @@ No new publication is claimed. The main question remains open.
   low-diversity ranges. This includes rank one. Such pairs form a
   null event at lengths four and six and have the strict verdict
   of the frozen offset almost surely at length five.
+* [One fast contracting direction](FINITE-FAST-CURVATURE.md)
+  excludes convergent positive-overlap pairs with $q_-\le K\eta$
+  and $q_+$ in a fixed compact subinterval of $(0,2)$. Combined,
+  the verdict results now hold for all convergent positive-overlap
+  pairs with $q_+\le2-\delta$ and $|q_++q_--2|\ge\delta$
+  for any fixed $0<\delta<1/4$, at sufficiently small steps
+  depending on the cutoffs and data.
 * The remaining tasks include unrestricted interacting survivors,
   other lengths, larger steps and effective
   evaluation at positive diversity. The new results are classical
@@ -316,6 +323,7 @@ python -B verify_o8_pair_curvature.py
 python -B verify_o8_comparable_scales.py
 python -B verify_o8_separated_scales.py
 python -B verify_o8_near_singular.py
+python -B verify_o8_finite_fast_curvature.py
 python -B verify_o8_vanishing_rows.py
 python -B verify_o8_hidden_slice.py
 python -B verify_o8_coupled_returns.py
