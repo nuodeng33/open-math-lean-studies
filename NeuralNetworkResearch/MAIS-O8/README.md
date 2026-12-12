@@ -50,6 +50,13 @@ No new publication is claimed. The main question remains open.
   At both 2% and 20% diversity only positive-probe first deaths
   contribute. At other diversities a bounded switching event may
   also contribute within the listed intervals.
+* [Lagged loss comparisons](LAGGED-DEEP-GAIN.md) bound squared
+  residual mass on deep gates at any fixed finite width, with
+  arbitrary hidden heights and changing masks. The error is
+  $O((Q+D)/N)$ beyond initial and endpoint terms when
+  $\eta H^2N^4$ and $\eta N/\gamma$ are small. Here $H$ bounds
+  only the readout norm. A further estimate is needed to control
+  the full linear residual sum $D$.
 * [Weighted activation and curvature criteria](WEIGHTED-HEIGHT-DRIFT.md)
   at width two allow arbitrarily large positive heights. If the
   readout norm is bounded by $H$, sufficient conditions for
