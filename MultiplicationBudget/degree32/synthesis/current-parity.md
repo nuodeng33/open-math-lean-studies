@@ -5,7 +5,7 @@
      d_0\equiv I_{\rm sec},\qquad N\equiv I_5+I_{\rm sec},\qquad
      H_{\rm old}\equiv1+I_5+I_{\rm sec}\pmod2 .
 \]
-令 \(I_6\) 只计原反射中末十二次因子的六次或更高槽已有极点的质量。[五次排除](reflection-fifth-matrix.md)给出 \(I_5=I_6\)，这一步对实际质量成立。[并列情形](reflection-fifth-tie.md)还排除了五次、六次、八次并列而九、十两槽严格次之的区域。进一步，[单项式两轴和缺位排除](reflection-monomial.md)证明对奇剩余次数的位，要么 \(\overline{D_{*,9}}=\bar G=0\)，要么 \(\overline{D_{*,10}}\ \overline{D_{*,9}}\ \bar F\bar G\ne0\)，后一种还需真实单项式源的半差和斜率均非零。当前未定的是 \(I_6+I_{\rm sec}\) 的奇偶。下面保留各条独立计数路线的分解与证明依赖。
+令 \(I_6\) 只计原反射中末十二次因子的六次或更高槽已有极点的质量。[五次排除](reflection-fifth-matrix.md)给出 \(I_5=I_6\)，这一步对实际质量成立。[并列情形](reflection-fifth-tie.md)还排除了五次、六次、八次并列而九、十两槽严格次之的区域。进一步，[单项式两轴和缺位排除](reflection-monomial.md)证明对奇剩余次数的位，要么 \(\overline{D_{*,9}}=\bar G=0\)，要么 \(\overline{D_{*,10}}\ \overline{D_{*,9}}\ \bar F\bar G\ne0\)，后一种还需真实单项式源的半差和斜率均非零。在前一种情形，[六次余式主导排除](reflection-sixth.md)还证明若归一的十次槽也为非单位，则最高尺度只能由八次槽单独达到。当前未定的是 \(I_6+I_{\rm sec}\) 的奇偶。下面保留各条独立计数路线的分解与证明依赖。
 
 研究对象为题给 33 参数有序 B 图。令 \(k\) 为冻结除中心化首一输出 \(Y_{10}\) 外全部一般目标标签的有理函数域。正规曲线在 \(Y_{10}=\infty\) 上的每个点 \(v\) 贡献 \(e_vf_v\)，其中 \(e_v=-v(Y_{10})\)，\(f_v=[\kappa(v):k]\)。原来的有限可分函数域次数满足 \(N=\sum_v e_v f_v\)。下面的表中，正整数只在所指真分支上相加。
 
