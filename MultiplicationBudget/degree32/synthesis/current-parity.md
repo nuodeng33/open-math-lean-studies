@@ -5,7 +5,7 @@
  d_0\equiv I_{\rm sec},\qquad N\equiv I_{\rm first}+I_{\rm sec},\qquad
  H_{\rm old}\equiv1+I_{\rm first}+I_{\rm sec}\pmod2 .
 \]
-旧证明中把第一项限于八次槽独自主导、以及删去平衡双头的步骤撤回。[完整低位移排除](reflection-free-tail.md)和[末因子有限性](reflection-free-finite.md)已用两条自由列重证，故 \(I_{\rm first}\) 模二可限于末十二次四次及以上槽发散的位。[新的四次窗口](reflection-free-wide.md)还将四次发散且五次以上有界的奇贡献限于 \(8\bar D_{*,10}=3Y_{30}\)、常数严格小于四次槽平方且奇高方向早于目标的两种情形。[第一种奇方向](reflection-free-first.md)经独立位移计算已排除。[第二方向](reflection-free-second.md)通过四次不可约式、两组小结果式和分离尺度消元也已排偶。故 \(I_{\rm first}\equiv I_5\pmod 2\)，其中 \(I_5\) 只计五次或更高槽已有极点的位。独立铅笔的计算如下。
+旧证明中把第一项限于八次槽独自主导、以及删去平衡双头的步骤撤回。[完整低位移排除](reflection-free-tail.md)和[末因子有限性](reflection-free-finite.md)已用两条自由列重证，故 \(I_{\rm first}\) 模二可限于末十二次四次及以上槽发散的位。[新的四次窗口](reflection-free-wide.md)还将四次发散且五次以上有界的奇贡献限于 \(8\bar D_{*,10}=3Y_{30}\)、常数严格小于四次槽平方且奇高方向早于目标的两种情形。[第一种奇方向](reflection-free-first.md)经独立位移计算已排除。[第二方向](reflection-free-second.md)通过四次不可约式、两组小结果式和分离尺度消元也已排偶。故 \(I_{\rm first}\equiv I_5\pmod 2\)，其中 \(I_5\) 只计五次或更高槽已有极点的位。[完整五次排偶](reflection-free-fifth.md)进一步给出 \(I_5\equiv I_6\)，其中 \(I_6\) 至少有一项六次或更高槽发散。此前关于更高首部的排除仍撤回。独立铅笔的计算如下。
 
 研究对象为题给 33 参数有序 B 图。令 \(k\) 为冻结除中心化首一输出 \(Y_{10}\) 外全部一般目标标签的有理函数域。正规曲线在 \(Y_{10}=\infty\) 上的每个点 \(v\) 贡献 \(e_vf_v\)，其中 \(e_v=-v(Y_{10})\)，\(f_v=[\kappa(v):k]\)。原来的有限可分函数域次数满足 \(N=\sum_v e_v f_v\)。下面的表中，正整数只在所指真分支上相加。
 

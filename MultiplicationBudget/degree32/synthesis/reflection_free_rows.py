@@ -84,6 +84,36 @@ def witness():
     print('Full eleven rows vanish. Restricted S6,S5:',restricted[1:3])
 
 
+def raw_regression():
+    # Do not use an inverse or any guard. Read alpha from the two Q8 weights
+    # of the two degree-twelve operands and the octic constant from the Q12 shift.
+    from random import Random
+    src=run_path(str(Path(__file__).parent/'inputs'/'five-d'/'verify.py'))
+    rng=Random(310512)
+    zero_alpha=zero_h=0
+    for batch in range(48):
+        theta=[0]+[rng.randint(-2,2) for _ in range(31)]+[1]
+        if batch%4==0:
+            theta[12]=theta[24]
+        if batch%6==0:
+            theta[2]=theta[3]=theta[7]=0
+        Y,D=src['circuit'](theta,True)
+        Y,D=[list(map(F,pp)) for pp in (Y,D)]
+        V=div(Y,mul(D,D))[0]
+        W,L=div(D,V)
+        alpha=F(theta[12]-theta[24])
+        high=(D[10],D[9],D[8],L[6],L[5],alpha)
+        T,V0,W0,_,_,h=section(Y,*high)
+        t=D[4]
+        c,r,s=sub(sub(D,T),scale(W0,t))[:3]
+        rec,C8,out=rows(Y,*high,t,V0[0]-theta[20],c,s,r)
+        assert rec==D and out==[0]*11
+        zero_alpha+=int(not alpha)
+        zero_h+=int(not h)
+    assert zero_h and zero_alpha
+    print('48 direct gate regressions passed, including alpha=0:',zero_alpha,'and h=0:',zero_h)
+
+
 def universal():
     ctx=fmpq_mpoly_ctx.get(('a','b','d','f','g','al','t','u','c','s','r')+
                            tuple('y'+str(i) for i in range(19,31)))
@@ -103,4 +133,5 @@ def universal():
 
 if __name__=='__main__':
     witness()
+    raw_regression()
     universal()
