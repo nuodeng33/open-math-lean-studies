@@ -6,6 +6,13 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Sharp simultaneous cut costs](TIGHT-JOINT-CUT-OBSTRUCTION.md)
+  show that explicitly supplying either side of every cut can
+  require $\Theta(m^2/\log(m+2))$ joint binary grammar rules for
+  $m$ cuts of an $m$-rule word. Even genuine Enderton tautologies
+  can force this cost for sparse first-event marks. This rules out
+  linear size for those witnesses. It leaves unrestricted arithmetic
+  proofs and the lower bound for $F$ open.
 * [Small residues and sampled ranks](SMALL-RESIDUES-AND-SAMPLED-RANKS.md)
   supply the sharper aligned candidate. For $K=k+2$,
   $\lambda=\log_2(K+2)$, $\ell_0(x)=x$ and
@@ -188,7 +195,8 @@ including the edge from a relation to each maximal term.
 
 ## Reproduction and publication status
 
-Run `python -B verify_small_residues.py`, `python -B verify_uniform_syntax.py`, `python -B verify_dynamic_interval_hit.py`,
+Run `python -B verify_joint_cut_obstruction.py`,
+`python -B verify_small_residues.py`, `python -B verify_uniform_syntax.py`, `python -B verify_dynamic_interval_hit.py`,
 `python -B verify_subtree_length_propagation.py`,
 `python -B verify_dynamic_additive_counts.py`, `python -B verify_free_events.py`, `python -B verify_blocked_binders.py`, `python -B verify_interval_rank_routing.py`,
 `python -B verify_rank_map_decisions.py`, `python -B verify_periodic_stack.py`,
