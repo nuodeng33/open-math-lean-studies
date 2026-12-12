@@ -6,13 +6,19 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* **[Current conditional bound using rectangular products](RECTANGULAR-DIGIT-PRODUCTS.md).**
+  Under the stated aligned PA assumptions, the written bound
+  is $F(k,n)=O((k+2)^{11/6}\log^{25/6}(k+4))$ uniformly in $n$.
+  The path verifier uses $O(m^{33/20})$ gates. This still
+  leaves a gap above the reflection-spectrum lower bound
+  and does not implement the arithmetic templates in a checker.
 * **[Padded blocks on sparse contributor lists](SPARSE-FORK-BLOCKS.md).**
   The simultaneous signed suffix evaluator now costs
   $O(m^{11/6}\log^5(m+2))$ units. Sparse gaps are handled
   separately at two scales. Whole padding blocks are reused
   across lists in different orders.
 * **[Separate groups for fork and offset](TWO-GROUP-FORKS.md).**
-  The unrestricted joint literal charge is now
+  The earlier unrestricted joint literal charge was
   $O(m^{13/7}\log^5(m+2))$ units. With the spectral one-row
   bound and the stated aligned PA implementation hypotheses,
   $F(k,n)=O((k+2)^{13/7}\log^{29/7}(k+4))$ uniformly in $n$.
