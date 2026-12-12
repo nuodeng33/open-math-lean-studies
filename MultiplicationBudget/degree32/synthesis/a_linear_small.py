@@ -64,7 +64,11 @@ def check():
         g*(2*l**2-15*l*g+9*g**2/2-4*A),
         g*(24*l**2+12*l*g-5*g**2-16*A),
         g*(88*l**2-28*l*g-g**2-68*A)]
-    print("Polar G: exact divisibility at 1/G=0, R14 pivot and three quadratic heads checked.")
+    # When the original R14 is zero in the residue field, do not drop
+    # the weight-two physical S14 and R13/R15 terms.
+    for i,c,d in [(4,-1,2),(5,19,-16),(7,46,-32)]:
+        assert coef(i,3).subs({33:0})==pure(coef(i,3))+g*(c*S[14]+d*R[13])
+    print("Polar G: exact divisibility, R14 pivot and all three heads over R14=0 checked.")
 
 
 def third():
