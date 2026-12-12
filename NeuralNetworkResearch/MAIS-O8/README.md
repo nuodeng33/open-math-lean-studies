@@ -50,6 +50,13 @@ No new publication is claimed. The main question remains open.
   At both 2% and 20% diversity only positive-probe first deaths
   contribute. At other diversities a bounded switching event may
   also contribute within the listed intervals.
+* [Weighted activation and curvature criteria](WEIGHTED-HEIGHT-DRIFT.md)
+  at width two allow arbitrarily large positive heights. If the
+  readout norm is bounded by $H$, sufficient conditions for
+  convergence on a tail are $\eta H^8\le c$ with
+  $\sqrt{\beta_i}\|z_i\|\le H$, or $\eta H^9\le c$ with
+  readout Hessian norm at most $H^2$ at the discrete vertices.
+  The latter allows large updates across the decision boundary.
 * [Contraction lengths in any fixed dimension](FINITE-WIDTH-CONTRACTIONS.md)
   give a drift bound under $\eta H^4\le c$ at any finite
   width with arbitrary switches, also for singular
