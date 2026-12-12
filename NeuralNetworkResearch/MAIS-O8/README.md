@@ -204,6 +204,11 @@ No new publication is claimed. The main question remains open.
   positive eigenvalues with a fixed lower ratio, under the
   separation conditions from two and trace two. The disjoint
   case below curvature one with a fixed gap has a null basin.
+* [Separated curvatures](SEPARATED-PAIR-SCALES.md) cover
+  positive-overlap convergent pairs with $K\eta\le q_-\le q_+/4$
+  even when $q_-/q_+$ is arbitrarily small, for $q_+$ below
+  two with a fixed gap and trace separated from two. Here $K$
+  is a sufficiently large constant.
 * The remaining tasks include unrestricted interacting survivors,
   other lengths, larger steps and effective
   evaluation at positive diversity. The new results are classical
@@ -302,6 +307,7 @@ python -B verify_o8_dyadic_loss.py
 python -B verify_o8_residual_clock.py
 python -B verify_o8_pair_curvature.py
 python -B verify_o8_comparable_scales.py
+python -B verify_o8_separated_scales.py
 python -B verify_o8_vanishing_rows.py
 python -B verify_o8_hidden_slice.py
 python -B verify_o8_coupled_returns.py
