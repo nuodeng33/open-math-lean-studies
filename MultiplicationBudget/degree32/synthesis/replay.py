@@ -218,6 +218,7 @@ ALGEBRA_SCRIPTS = (
     "reflection_free_finite.py",
     "reflection_free_tail.py",
     "reflection_free_wide.py",
+    "reflection_free_first.py",
     "reflection_rank.py",
     "reflection_chern.py",
     "reflection_constant.py",
