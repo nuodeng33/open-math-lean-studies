@@ -173,6 +173,11 @@ No new publication is claimed. The main question remains open.
   training gate is at most a prescribed multiple of the joint
   readout magnitude. The step bound depends on that multiple.
   Unbounded growth dominated by large activations remains open.
+* [A common residual clock for changing masks](MOVING-MASK-CLOCK.md)
+  extends the pair estimate with a charge for the
+  distance of switched gates from the activation plane.
+  Opposite terminal signs can cancel in the signed
+  version. No estimate here bounds that cost on all paths.
 * [Affine constraints for fixed masks](FIXED-MASK-CONES.md)
   remove the height ratio assumption for a geometric
   class of pairs. At length four, exact arithmetic excludes
