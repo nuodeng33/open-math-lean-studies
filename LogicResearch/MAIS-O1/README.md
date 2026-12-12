@@ -6,6 +6,13 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Direct quotation editing](QUOTATION-EDIT.md) gives a
+  linear conversion test on the actual proof file. A graph
+  on bounded local indices records which occurrences of
+  the quoted term must change together. On the class
+  with a successful near-shortest file the joint answer
+  is comparable to its reflection spectrum cutoff.
+  Substitutions forming the quotation can obstruct the test.
 * [A length threshold on the second grammar alone](FRONTIER-PARITY.md)
   gives all ordinary suffix answers with arbitrary flips at
   $O(m^{9/5}L^3+m^{4/3}H^{1/3})$ literal units, where
