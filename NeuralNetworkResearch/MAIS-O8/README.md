@@ -142,6 +142,11 @@ No new publication is claimed. The main question remains open.
   an eventual verdict. The proof combines [coupled rational
   returns](COUPLED-RATIONAL-RETURNS.md) with the
   [symmetric switching case](COUPLED-SYMMETRIC-RETURN.md).
+* [Two survivors with zero limiting overlap](ZERO-OVERLAP-BOUNDED-PAIR.md)
+  form a null event under an activation cap and sufficiently
+  small step for the same low-diversity intervals. This covers
+  one limiting row vanishing while the other still has
+  strictly positive activations.
 * The remaining tasks include unrestricted interacting survivors,
   other lengths, larger steps and effective
   evaluation at positive diversity. The new results are classical
@@ -238,6 +243,7 @@ python -B verify_o8_multi_live.py
 python -B verify_o8_vanishing_rows.py
 python -B verify_o8_hidden_slice.py
 python -B verify_o8_coupled_returns.py
+python -B verify_o8_zero_overlap.py
 python -B verify_tilted_probe.py
 ~~~
 
