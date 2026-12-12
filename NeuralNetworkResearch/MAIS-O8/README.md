@@ -74,6 +74,12 @@ No new publication is claimed. The main question remains open.
   uses rational intervals, with separate initial estimates for
   the conditional and unrestricted probabilities. Its
   small-step and termination promises remain explicit.
+* [Drift under arbitrary activation changes](SHARPER-CAP-DRIFT.md)
+  improves the sufficient cap condition to $\eta H^{10}\le c$.
+  The gain estimate has an endpoint penalty independent of
+  the smallest positive residual. At width two this yields
+  a Gaussian error of order $\exp(-c\eta^{-1/5})$ in the
+  three stated length and diversity ranges.
 * **Stretched exponential bound on the Gaussian law.**
   The [polynomial-cap estimate](POLYNOMIAL-CAP-DRIFT.md)
   controls cumulative motion at any fixed finite width under
