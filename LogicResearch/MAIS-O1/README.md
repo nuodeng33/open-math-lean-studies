@@ -6,6 +6,14 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Conversion from three Boolean circuits](CIRCUIT-INTERFACE-CONVERSION.md)
+  reduces the aligned conversion to name differences, free
+  bits and joint Boolean evaluation with an additional
+  $O(m^{79/40}\log^3(m+2))$ written symbols. Under the PA
+  hypotheses and the aggregate conditions in §5 it gives
+  $O(K^{79/40}\lambda^{41/40})$ for that restricted family,
+  $K=k+2$, $\lambda=\log_2(K+2)$. A fixed power saving for
+  the unrestricted spectrum remains open.
 * [Sampled boundary paths](SAMPLED-BOUNDARY-PATHS.md)
   compute all whole-stream branches in $O(m^{3/2}\log(m+2))$
   Boolean gates. One arbitrary input interval with jointly
