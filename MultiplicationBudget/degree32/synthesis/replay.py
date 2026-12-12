@@ -232,6 +232,7 @@ ALGEBRA_SCRIPTS = (
     "reflection_tenth_projection.py",
     "reflection_tenth_complete.py",
     "reflection_balanced_complete.py",
+    "reflection_octic_pencil.py",
     "reflection_rank.py",
     "reflection_chern.py",
     "reflection_constant.py",

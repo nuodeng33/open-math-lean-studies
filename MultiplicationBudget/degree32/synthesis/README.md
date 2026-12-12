@@ -27,7 +27,7 @@
  N\equiv I_{\rm oct}+I_{\rm sec},\qquad
  H_{\rm old}\equiv1+I_{\rm oct}+I_{\rm sec}\pmod2 .
 \]
-这里两项仍未决定。两份新证明的 31 进计算需分别运行 [十次首部](reflection_tenth_complete.py)和[平衡首部](reflection_balanced_complete.py)的 `--msolve` 选项。默认检查只重建输入。
+这里两项仍未决定。[共同三阶矩阵](reflection-octic-pencil.md)已将两次反射中满足指定严格阶界的八次区域同时排空。两份新证明的 31 进计算需分别运行 [十次首部](reflection_tenth_complete.py)和[平衡首部](reflection_balanced_complete.py)的 `--msolve` 选项。默认检查只重建输入。
 
 独立的[一步加权极限](eighth-degree.md)给出 \(N=9+I_w,\ H_{\rm old}\equiv I_w\)。有限九点可以[同时为实](eighth-nine-real.md)，但仍缺 \(I_w\) 的奇偶。
 
