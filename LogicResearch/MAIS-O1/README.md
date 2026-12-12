@@ -6,6 +6,12 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Arbitrary intervals of dyadic words](DYADIC-INTERVAL-PAIRS.md)
+  give ordinary circuits of $O(m^{3/2}\log(m+2))$
+  gates with arbitrary shifts, lengths and flips.
+  For unpriced interval endpoints the exponent is sharp
+  up to logarithms by a matching counting family.
+  This assumes equal-halves joins in the master words.
 * [Dynamic access to compressed words with additive shifts](DYNAMIC-SHIFTED-TABLES.md)
   permits both row and column to be chosen independently
   at every request, with arbitrary collisions. Cost is
