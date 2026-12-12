@@ -173,6 +173,14 @@ No new publication is claimed. The main question remains open.
   training gate is at most a prescribed multiple of the joint
   readout magnitude. The step bound depends on that multiple.
   Unbounded growth dominated by large activations remains open.
+* [Grouped displacement](GROUPED-DISPLACEMENT.md) and
+  [one-sided squared-readout changes](GROUPED-DRAWDOWN.md)
+  allow a long cancellation interval to be paid by
+  the maximum drop of each squared readout plus the
+  radius times net hidden displacements. For the long
+  example this cost divided by the squared scale tends
+  to zero even though the previous work cost diverges
+  in those units. General repeated costs remain open.
 * [Expansion and Gaussian probability of long balance](BALANCE-EXPANSION.md)
   give a tangent expansion test near a weak-readout
   axis. On the explicit family below, actual differences
