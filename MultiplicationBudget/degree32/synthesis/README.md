@@ -11,7 +11,7 @@
 
 |量|所属映射和已完成部分|尚需计算的区域|
 |---|---|---|
-|\(I_6\)|[第一次反射](current-parity.md#反射铅笔的独立结算)的有限固定中心贡献 \(d_0\)。已排除[低槽](reflection-small-tail.md)和[四次单独发散](reflection-split.md)的奇贡献。|原末十二次因子中至少一个六次或更高的槽发散。[两类首部](reflection-monomial.md)中，偶高位只余[十次主导四元系统](reflection-tenth.md)或八次独自主导，[六次余式主导区](reflection-sixth.md)已排除奇贡献。平衡双头须两个缺位均非零。|
+|\(I_6\)|[第一次反射](current-parity.md#反射铅笔的独立结算)的有限固定中心贡献 \(d_0\)。已排除[低槽](reflection-small-tail.md)和[四次单独发散](reflection-split.md)的奇贡献。|原末十二次因子中至少一个六次或更高的槽发散。[六次余式主导排除](reflection-sixth.md)及[十次主导区的 31 进证明](reflection-tenth-31.md)后，偶高位只余八次独自主导。另有[平衡双头且两个缺位、半差、斜率均非零](reflection-monomial.md)。|
 |\(I_{\rm sec}\)|[第二次反射](quarter-jet.md)在 \(G_0\) 上按 \(X^2\) 的奇偶分组。[全部有限固定中心](quarter-rank.md)恰贡献 \(d_{00}\equiv0\)。|这次反射中 \(G_0\) 的无穷远质量。等价地可直接判 \(d_0\) 的奇偶。|
 
 这两次反射使用不同的赋值。比较的是各自的总次数，不把具体分支逐个对应。独立的[一步加权极限](eighth-degree.md)给出 \(N=9+I_w,\ H_{\rm old}\equiv I_w\)。有限九点可以[同时为实](eighth-nine-real.md)，但仍缺 \(I_w\) 的奇偶。
