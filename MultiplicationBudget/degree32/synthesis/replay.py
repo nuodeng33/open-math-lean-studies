@@ -220,6 +220,7 @@ ALGEBRA_SCRIPTS = (
     "reflection_small_tail.py",
     "reflection_fourth.py",
     "reflection_window.py",
+    "reflection_deep.py",
     "dominant_octic_head.py",
 )
 
