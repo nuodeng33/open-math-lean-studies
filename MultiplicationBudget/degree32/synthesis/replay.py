@@ -160,6 +160,7 @@ ALGEBRA_SCRIPTS = (
     "a_joint_jet.py",
     "a_linear_head.py",
     "a_linear_endpoint.py",
+    "a_uniform_axis.py",
     "ac_transverse_signs.py",
     "fixed_c_product_degree.py",
     "tilted_ninth.py",
