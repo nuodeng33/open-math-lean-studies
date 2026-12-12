@@ -64,7 +64,7 @@ def normal(xx):
     return V.from_dict(out)
 
 
-def solve(src,wt,N,initial,inv=None):
+def solve(src,wt,N,initial,inv=None,pole=6):
     ids=tuple(initial)
     laurent=inv is None
     norm=normal if laurent else lambda xx:xx
@@ -75,7 +75,7 @@ def solve(src,wt,N,initial,inv=None):
             assert not any(any(mm[1:]) for mm in vv.monoms())
             return sum(sy.Rational(str(c0))*x**mm[0] for mm,c0 in vv.to_dict().items())
         mat=sy.Matrix([[entry(pp,j) for j in ids] for pp in src[:len(ids)]])
-        assert sy.expand(mat.det())=={3:4*x**4,4:-4*x**6}[len(ids)]
+        assert sy.expand(mat.det())=={3:4*x**4,4:-4*x**pole}[len(ids)]
         def pol(pp):
             return sum((int(cc.p)*L**6*eps**int(mm[0])/int(cc.q)
                         for mm,cc in sy.Poly(sy.cancel(x**6*pp),x).terms()),zz)
