@@ -6,6 +6,13 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Addresses of sparse rule occurrences](ORDINAL-ORIGINS.md)
+  handle arbitrary flips on two ordinary masters of
+  linear total logarithmic edge span with jointly additive
+  interval endpoints and the stated second-side occurrence
+  ranks. With bounded ranks the cost is
+  $O(m^{9/5}\log^3(m+2))$ literal units. A second-side
+  prefix requires no such rank restriction.
 * [Unequal splits and arbitrary shifts](NEAR-DYADIC-SHIFT-OBSTRUCTION.md)
   give $O(m^{9/5}\log^3(m+2))$ gates for bounded-ratio
   masters when the first side splits within polynomial
