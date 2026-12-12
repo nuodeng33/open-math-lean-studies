@@ -163,9 +163,17 @@ bounds the joint precision of a low-rank approximation.
 A small power-of-two residue of the actual recurrence restores
 the exact integer result.
 
+[A dynamic interval hit](DYNAMIC-INTERVAL-HIT.md) extends the
+free-bit query to an arbitrary subtree and arbitrary name with
+one set of universal tests. [Subtree length propagation](SUBTREE-LENGTH-PROPAGATION.md)
+then handles self-containing terms and all ordinary substitutions,
+including the edge from a relation to each maximal term.
+
 ## Reproduction and publication status
 
-Run `python -B verify_dynamic_additive_counts.py`, `python -B verify_free_events.py`, `python -B verify_blocked_binders.py`, `python -B verify_interval_rank_routing.py`,
+Run `python -B verify_dynamic_interval_hit.py`,
+`python -B verify_subtree_length_propagation.py`,
+`python -B verify_dynamic_additive_counts.py`, `python -B verify_free_events.py`, `python -B verify_blocked_binders.py`, `python -B verify_interval_rank_routing.py`,
 `python -B verify_rank_map_decisions.py`, `python -B verify_periodic_stack.py`,
 `python -B verify_implicit_instantiation.py`,
 `python -B verify_axiom_noticing.py`,
