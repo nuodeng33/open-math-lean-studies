@@ -19,7 +19,7 @@
 | 十次达到，九次较小，归一五次余式是单位 | [排偶](reflection-free-tenth-g.md) |
 | 十次达到，九次与归一五次余式均较小 | [低槽极点排偶](reflection-tenth-signs.md)，[有限矩阵用平方零理想与方向换元判偶](reflection-tenth-complete.md)。另有[四参数检验](reflection-tenth-projection.md) |
 | 十次与九次同时达到 | [奇次数域上的单项式源不存在](reflection-balanced-complete.md)，该区排偶 |
-| 八次独自达到 | [两个量均整的区域已排偶](reflection-octic-constant-pole.md)，其它仍待计算 |
+| 八次独自达到 | [归一四次位移 \(t\) 整的区域已排偶](reflection-octic-alpha-pole.md)，其它仍待计算 |
 
 以 \(I_{\rm oct}\) 表示第一次反射中八次槽独自达到最高物理尺度的区域质量。此处的最高尺度比较五次到十次槽的绝对值开对应物理缺次根，必须大于 1。现在
 \[
@@ -27,7 +27,7 @@
  N\equiv I_{\rm oct}+I_{\rm sec},\qquad
  H_{\rm old}\equiv1+I_{\rm oct}+I_{\rm sec}\pmod2 .
 \]
-这里两项仍未决定。[共同三阶矩阵](reflection-octic-pencil.md)进一步给出[两种强迫列](reflection-octic-scales.md)和[处处满秩证明](reflection-octic-rank.md)。再由[常数极点上的四对抵消](reflection-octic-constant-pole.md)，第一次八次独占区现在只须保留归一后的 \(x=\alpha\) 或 \(t\) 有极点的位。第二次反射也可删去原八次槽有极点、归一后 \(a,f\to0\) 且 \(x,t\) 都整的区域。两处都不要求 \(s,r,u,c\) 有界。两份新证明的 31 进计算需分别运行 [十次首部](reflection_tenth_complete.py)和[平衡首部](reflection_balanced_complete.py)的 `--msolve` 选项。八次区需要运行 [10007 进秩检验](reflection_octic_rank.py)的同名选项。默认检查只重建输入并验证恒等式和散列。
+这里两项仍未决定。[共同三阶矩阵](reflection-octic-pencil.md)进一步给出[两种强迫列](reflection-octic-scales.md)和[处处满秩证明](reflection-octic-rank.md)。再由[常数极点上的四对抵消](reflection-octic-constant-pole.md)和[半差极点上的整除](reflection-octic-alpha-pole.md)，第一次八次独占区现在只须保留 \(t=D_{*,4}^{\rm raw}/(D_{*,8}^{\rm raw})^2\) 有极点的位。第二次反射也可删去原八次槽有极点、归一后 \(a,f\to0\) 且 \(t\) 整的区域。两处都不要求 \(s,r,u,c,\alpha\) 有界。两份新证明的 31 进计算需分别运行 [十次首部](reflection_tenth_complete.py)和[平衡首部](reflection_balanced_complete.py)的 `--msolve` 选项。八次区需要运行 [10007 进秩检验](reflection_octic_rank.py)的同名选项。默认检查只重建输入并验证恒等式和散列。
 
 独立的[一步加权极限](eighth-degree.md)给出 \(N=9+I_w,\ H_{\rm old}\equiv I_w\)。有限九点可以[同时为实](eighth-nine-real.md)，但仍缺 \(I_w\) 的奇偶。
 
