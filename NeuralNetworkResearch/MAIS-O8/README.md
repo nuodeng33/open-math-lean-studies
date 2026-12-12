@@ -135,6 +135,12 @@ No new publication is claimed. The main question remains open.
   training gate is at most a prescribed multiple of the joint
   readout magnitude. The step bound depends on that multiple.
   Unbounded growth dominated by large activations remains open.
+* [Averaged loss drift without a cap](AVERAGED-LOSS-WITHOUT-A-CAP.md)
+  forces convergence to a balanced endpoint or an arbitrarily
+  small upper bound on mean active residual weighted by squared
+  readouts, for a sufficiently small fixed step depending on
+  that bound. There is no assumption on trajectory size, masks
+  or readout signs. The step can be chosen for all finite widths.
 * [Geometric convergence with interacting units](MULTI-LIVE-BOUNDED-CONVERGENCE.md)
   holds inside a prescribed terminal radius at a step sufficiently
   small for that radius, with simultaneous gate and readout sign
