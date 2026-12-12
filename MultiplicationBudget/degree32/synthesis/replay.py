@@ -227,6 +227,7 @@ ALGEBRA_SCRIPTS = (
     "reflection_sixth_packet.py",
     "reflection_sixth_wide.py",
     "reflection_free_ninth.py",
+    "reflection_free_tenth_g.py",
     "reflection_rank.py",
     "reflection_chern.py",
     "reflection_constant.py",
