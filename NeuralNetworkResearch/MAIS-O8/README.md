@@ -173,6 +173,16 @@ No new publication is claimed. The main question remains open.
   training gate is at most a prescribed multiple of the joint
   readout magnitude. The step bound depends on that multiple.
   Unbounded growth dominated by large activations remains open.
+* [High cancellation and collinearity](HIGH-CANCELLATION.md)
+  use a [relative-offset bound](RELATIVE-OFFSET-ESTIMATE.md)
+  to exclude shallow dominant wrong gates from the
+  remaining high cost. At charged states the larger
+  readout's wrong maximum is strictly canceled by its
+  partner. Only the smaller row makes negative margins,
+  and the active inputs with appreciable residual are
+  collinear for suitably chosen cutoffs. The note gives
+  static examples at every length. Summability of this
+  more restricted cost remains open.
 * [Repeated high excursions](REPEATED-HIGH-EXCURSIONS.md)
   remove the separate positive radial cost. For two
   infinitely reversing survivors the remaining high
