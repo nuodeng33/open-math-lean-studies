@@ -74,6 +74,11 @@ No new publication is claimed. The main question remains open.
   uses rational intervals, with separate initial estimates for
   the conditional and unrestricted probabilities. Its
   small-step and termination promises remain explicit.
+* [Quartic readout potential](QUARTIC-READOUT-DRIFT.md)
+  at width two gives $\eta H^4\le c$ with arbitrary masks
+  and deaths, and Gaussian error $O(\exp(-c'\eta^{-1/2}))$
+  in the three selection ranges above. It allows an initial
+  cap of order $\eta^{-1/4}$, leaving full support open.
 * [Residual scales along the hidden path](RESIDUAL-SCALE-DRIFT.md)
   give a sufficient step condition $\eta H^6\le c$ at
   arbitrary finite width and with changing masks. For
