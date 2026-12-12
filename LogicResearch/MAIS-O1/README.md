@@ -10,7 +10,7 @@ notes and do not establish that full joint asymptotic.
   remove the nonnegative length assumption for path sums
   and sampled letters. Coarse coordinates stop at a narrow
   interval, where a balanced exact search suffices. The
-  common dictionary and stride use $O(m^{11/6}\log^3(m+2))$
+  common dictionary and stride use $O(m^{7/4}\log^3(m+2))$
   additional grammar and addition nodes even at unknown
   query positions.
 * [Signed lengths via graph cuts and residues](CUT-RESIDUES.md)

@@ -19,7 +19,7 @@ nonnegative addition graphs for $H,w_i,H-w_i$ are counted
 once. Let $d_v(p)$ be the sum on the true path to position
 $p$ in the whole word of rule $v$. In
 \[
-                            O(m^{11/6}L^3)                    \tag{1}
+                            O(m^{7/4}L^3)                    \tag{1}
 \]
 additional ordinary grammar and nonnegative addition nodes
 one can supply a common binary word $W$, a common stride
@@ -45,7 +45,7 @@ expanded lengths occurs in the output grammar.
 
 ## 1. A finite descending program
 
-Use $B=\lceil m^{1/6}\rceil$, $a=\lceil\log_2(8B+8)\rceil$,
+Use $B=\lceil m^{1/4}\rceil$, $a=\lceil\log_2(8B+8)\rceil$,
 $h=B+a$. Split the rules in order into consecutive groups
 of at most $B$ joins, with letters taken as outputs at the
 bottom. Scale $s$ has upper endpoint $U_s=2^{(s+1)h}$
@@ -492,7 +492,8 @@ graph just once. Thus the total in §5 is bounded by
     \big[m(1+m/h)+m B^2(h+a+B)
               +m(1+m/B+m/h)L\big] L^2\right),
 \]
-which proves (1). The extra logarithm permits separate
+where $m^2/B$ and $mB^3$ are both $O(m^{7/4})$.
+This proves (1). The extra logarithm permits separate
 dyadic sums and power multiples. If an inactive pair
 needs $U_s-D_s$ use the shared interval sums of the
 powers of two, not a fresh $h$-bit list per node.
@@ -532,3 +533,6 @@ represented as repetitions for this check. The replay
 verifies the address arithmetic and actual branch
 routing, without constructing all the addition-only
 auxiliary graphs in §5 or generating PA proofs.
+Two independent AI reviews checked the proof. The
+quarter-power choice of group size uses the same
+construction, balancing the two main costs.
