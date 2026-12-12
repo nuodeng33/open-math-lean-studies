@@ -6,6 +6,12 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Singular-vector corrections for path counts](SPECTRAL-PATH-COUNTS.md)
+  give a total verifier with $O(m^{17/10})$ Boolean gates.
+  The witnesses and checks use finite integers. The PA cost
+  argument uses the specified all-tautologies calculus. The
+  resulting one-row price is $O(m^{37/20}\log^2(m+2))$
+  units before charging identifiers.
 * [Transferring the reflection budget across quotation schemes](QUOTATION-TRANSFER.md)
   needs only the PA implication from auxiliary to target
   provability on a certified pair of codes. For functional
