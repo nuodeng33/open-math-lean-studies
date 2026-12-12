@@ -195,7 +195,78 @@ def verify_equilateral_stationary_point(activation, near):
     print("equilateral stationary point inside the near-balanced rectangle", flush=True)
 
 
-def main(center=ACTIVATION, premiums=PREMIUMS, bounds=BOUNDS, near=NEAR, radius=Q(0)):
+PREMIUMS_Q979 = (
+    (0, 15, 3), (15, 22, 3), (22, 30, 3), (30, 34, 3), (34, 36, 3), (36, 38, 3),
+    (38, 40, 4), (40, 42, 5), (42, 44, 8), (44, 46, 11), (46, 48, 16), (48, 50, 23),
+    (50, 52, 30), (52, 54, 40), (54, 56, 51), (56, 58, 63), (58, 60, 77), (60, 62, 91),
+    (62, 64, 106), (64, 66, 122), (66, 68, 137), (68, 70, 151), (70, 72, 165), (72, 74, 177),
+    (74, 76, 188), (76, 78, 196), (78, 80, 201), (80, 82, 202), (82, 84, 202), (84, 86, 200),
+    (86, 88, 193), (88, 89, 181), (89, 90, 174), (90, 92, 164), (92, 94, 142), (94, 96, 113),
+    (96, 98, 79), (98, 100, 41),
+)
+BOUNDS_Q979 = {
+    **BOUNDS,
+    "maxHNorm": Q(146, 1000), "maxHTrace": Q(207, 1000),
+    "maxEfficiencyDefect": Q(625, 1000000), "minEfficiency": Q(199, 1000),
+    "maxNullSquare": Q(802, 1000), "relativeOffError": Q(34, 100),
+    "nearNullCeiling": Q(35, 100),
+}
+PROJECTOR_Q979 = {
+    "maxDeficit": Q(3, 1000), "maxOffDifference": Q(162, 1000),
+    "radialSlope": Q(7, 100), "shapeSlope": Q(25, 10000), "curvature": Q(26, 100000),
+}
+
+
+def rational_pair(value):
+    return [value.numerator, value.denominator]
+
+
+def verify_projected_near(activation, bounds, projector, scratch):
+    """Couple all three profiled rows to the same nearby rank-two projector."""
+    ceiling = bounds["nearNullCeiling"]
+    deficit = projector["maxDeficit"]
+    smallest_null = 1 - 2 * ceiling
+    smallest_projector_diagonal = 1 - ceiling
+    smallest_efficiency = smallest_projector_diagonal - deficit
+    assert Q(1, 3) < ceiling < Q(1, 2)
+    assert bounds["maxEfficiencyDefect"] <= deficit and smallest_efficiency > Q(1, 2)
+    factor = ceiling / (4 * smallest_null * smallest_projector_diagonal**2)
+    ideal_difference_squared = factor * (ceiling - smallest_null)**2
+    error_squared = 2 * deficit / (smallest_projector_diagonal * smallest_efficiency)
+    remainder = projector["maxOffDifference"]**2 - ideal_difference_squared - error_squared
+    assert remainder > 0 and remainder**2 > 4 * ideal_difference_squared * error_squared
+    shape_slope = projector["shapeSlope"]
+    row_factor = smallest_projector_diagonal * smallest_efficiency
+    retained_slope = projector["radialSlope"] - shape_slope / row_factor
+    assert retained_slope > 0
+    young_coefficient = 6 * shape_slope**2 * factor / (4 * retained_slope * row_factor)
+    assert young_coefficient < projector["curvature"]
+    fixture = {
+        "activationRange": span(activation), "maxNullSquare": rational_pair(ceiling),
+        "minEfficiency": rational_pair(smallest_efficiency), "maxEfficiency": rational_pair(2 * ceiling),
+        "maxOffDifference": rational_pair(projector["maxOffDifference"]),
+        "radialSlope": rational_pair(projector["radialSlope"]), "shapeSlope": rational_pair(shape_slope),
+        "curvature": rational_pair(projector["curvature"]), "shellCellBudget": 10000, "curveCellBudget": 1500000,
+    }
+    output = run_node("verify_tied_three_feature_projection.cjs", fixture, scratch, "projected-near")
+    print(output.strip(), flush=True)
+
+
+def verify_projected_equilateral_root(activation):
+    H, C = row_moments(True, True)
+    stationary, model = center_models(H, C, True)
+    axis = [activation.lo + (activation.hi - activation.lo) * Q(i, 16) for i in range(17)]
+    for lower, upper in zip(axis, axis[1:]):
+        slab = Interval(lower, upper)
+        bias, _, _, _, _ = moving_reference(slab, {True: stationary}, {True: model}, (Q(1, 2), Q(1)), 32)
+        assert 0 < 1 - bias.hi <= 1 - bias.lo < Q(1, 2) and bias.lo > slab.hi / 2
+        evaluate = interval_evaluator({U: Interval.point(Q(1, 2)), V: Interval.point(Q(1, 2)), B: bias, q: slab})
+        assert evaluate(H).lo > 0 and evaluate(C).lo > 0
+    print("positive equilateral amplitude and shallow clipping on sixteen root slabs", flush=True)
+
+
+def main(center=ACTIVATION, premiums=PREMIUMS, bounds=BOUNDS, near=NEAR, radius=Q(0), projector=None,
+         ratio_cap=Q(24)):
     activation = Interval(center-radius, center+radius)
     assert Q(2, 3) <= activation.lo <= activation.hi < 1
     variance = Interval(variance_at(activation.hi), variance_at(activation.lo))
@@ -207,11 +278,10 @@ def main(center=ACTIVATION, premiums=PREMIUMS, bounds=BOUNDS, near=NEAR, radius=
     evaluate = interval_evaluator({q: Interval(-radius, radius)})
     benchmark = evaluate(excess)
     assert 0 < benchmark.lo <= benchmark.hi < variance.lo
-    ratio_cap = Q(24)
-    verify_tied_ratio_cap(activation.lo, variance.lo, (variance - benchmark).hi, ratio_cap)
-
-    def rational_pair(value):
-        return [value.numerator, value.denominator]
+    # Subtract the trial variance at the same q before bounding the quartic.
+    # The remaining variance coefficient is f-1 <= 0 whenever the lower bound
+    # contains the variance term v*f. The active-only exterior uses f=0.
+    verify_tied_ratio_cap(activation.lo, variance.hi, variance.hi - benchmark.lo, ratio_cap)
 
     chamber = {"threshold": rational_pair(bounds["maxThreshold"]), "biasRatio": rational_pair(bounds["maxBiasRatio"])}
     rows = compact_rows(premiums, activation, variance, benchmark, bounds)
@@ -219,11 +289,15 @@ def main(center=ACTIVATION, premiums=PREMIUMS, bounds=BOUNDS, near=NEAR, radius=
         scratch = Path(temporary)
         verify_row_bounds(activation, variance, ratio_cap, premiums, None, scratch)
         verify_row_bounds(activation, variance, ratio_cap, rows, chamber, scratch)
-        verify_equilateral_stationary_point(activation, near)
+        if projector is None:
+            verify_equilateral_stationary_point(activation, near)
+        else:
+            verify_projected_equilateral_root(activation)
         stationary_fixture = {
             "activationRange": span(activation), "trialLossAboveVariance": span(-benchmark),
             "bounds": {name: rational_pair(value) for name, value in bounds.items()},
             "near": near, "outerCellBudget": 80000, "localCellBudget": 80000,
+            "projectedNear": projector is not None,
         }
         if radius:
             stationary_fixture.update(
@@ -231,13 +305,15 @@ def main(center=ACTIVATION, premiums=PREMIUMS, bounds=BOUNDS, near=NEAR, radius=
                 benchmarkCenter=span(-Q(excess.subs(q, 0))),
                 benchmarkDerivative=span(-evaluate(excess.diff(q))),
             )
-        print(run_node("verify_tied_three_feature_stationary.cjs", stationary_fixture, scratch, "stationary").strip())
+        print(run_node("verify_tied_three_feature_stationary.cjs", stationary_fixture, scratch, "stationary").strip(), flush=True)
+        if projector is not None:
+            verify_projected_near(activation, bounds, projector, scratch)
     print(f"global tied equilateral optimum certified for q in [{activation.lo}, {activation.hi}]")
 
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--activation", choices=("0.98", "0.99"), default="0.98")
+    parser.add_argument("--activation", choices=("0.98", "0.99", "0.979-0.98"), default="0.98")
     parser.add_argument("--radius", type=Q, default=Q(0))
     args = parser.parse_args()
     if args.radius < 0:
@@ -245,5 +321,9 @@ if __name__ == "__main__":
     if args.activation == "0.99":
         bounds = BOUNDS_Q99_SLAB if args.radius else BOUNDS_Q99
         main(Q(99, 100), PREMIUMS_Q99, bounds, NEAR_Q99, args.radius)
+    elif args.activation == "0.979-0.98":
+        if args.radius:
+            parser.error("the 0.979-0.98 replay specifies its exact endpoints")
+        main(Q(1959, 2000), PREMIUMS_Q979, BOUNDS_Q979, radius=Q(1, 2000), projector=PROJECTOR_Q979)
     else:
         main(radius=args.radius)

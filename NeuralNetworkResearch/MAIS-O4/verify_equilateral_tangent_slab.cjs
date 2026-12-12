@@ -397,7 +397,7 @@ function verifyAffine(ratios,shift,efficiencyRange,maxSquared,donorSlope=zero){
       assert(referenceCurve && fixture.integratedLocal && rowEfficiency && fixture.weightedAnisotropy);
       assert(shift[0]===0 && shift[1]===0 && !efficiencyRange && !maxSquared && donorSlope===zero);
       assert(cappedBalance.cap===.987 && cappedBalance.width===.05 && cappedBalance.rampSlope===8);
-      assert(fixture.activationRange[0]>=.6025 && fixture.activationRange[1]<=.605);
+      assert(fixture.activationRange[0]>=.600 && fixture.activationRange[1]<=.605);
       assert(fixture.weightedBridge.perfectBonus===2.5 && !fixture.weightedBridge.balancedEfficiency);
       const dq=sub(q,qc);
       const varianceC=sub(div(qc,point(3)),square(scale(qc,.5)));

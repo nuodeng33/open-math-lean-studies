@@ -107,18 +107,17 @@ The certified chord bound between \(q=.580,.615\) and the rational equilateral w
 \]
 For \(a\le1\) the right side is at most \((2D+D^2)/9\). For \(1\le a\le6\), use \(L_i\ge(.595/3)((a-1)/(a+1))^2\). The six Bernstein slabs in the replay prove that this upper bound is below \(.00312\) everywhere. [Exact comparison](verify_early_collinear_exclusion.py)
 
-## Cap-centered balance on q in [.6025,.605]
+## Cap-centered balance on q in [.600,.605]
 
 The Gram restriction gives a continuous extension of the equilateral
-plateau to \(q=.6025\). On this band set
-\[
-\begin{aligned}
- P&=.987, & a&=1-\rho, & \rho&=.05, & d&=P-a,\\
- \kappa&=.68, & \tau&=5/2, &
- B(q)&=.0104-.1(q-.6025), &
- \epsilon(q)&=.00078-.04(q-.6025).
-\end{aligned}
-\]
+plateau to \(q=.600\). Use \(P=.987\), \(\rho=.05\), \(a=1-\rho\),
+\(d=P-a\), and \(\tau=5/2\) throughout. The schedule on each band is
+
+| Activation interval | \(\kappa\) | \(B(q)\) | \(\epsilon(q)\) |
+| --- | --- | --- | --- |
+| \([.600,.6025]\) | \(.701\) | \(.010665-.106(q-.600)\) | \(.00089-.044(q-.600)\) |
+| \([.6025,.605]\) | \(.68\) | \(.0104-.1(q-.6025)\) | \(.00078-.04(q-.6025)\) |
+
 In the combined correction use
 \[
 \begin{aligned}
@@ -152,13 +151,16 @@ comparisons bounds its gain by \(3A(q)\). The equilateral model
 attains that gain at coherence \(1/2\), which is the three-line
 packing minimum in two dimensions.
 
-The five slabs have width 0.0005. In increasing order of activation
-the all-inhibitory comparisons process 2,493,669, 2,044,569,
-1,746,729, 1,523,705, and 1,343,425 boxes. Each slab also checks
-both reflected atom patterns and the affine domain.
+Both replays use five slabs of width 0.0005. The all-inhibitory box
+counts in increasing order of activation are 4,779,623, 4,252,667,
+3,837,561, 3,487,187, and 3,177,223 on the lower band and 2,493,669,
+2,044,569, 1,746,729, 1,523,705, and 1,343,425 on the upper band.
+Each slab also checks both reflected atom patterns and the affine
+domain.
 
 Run the certificate from the repository root.
 
 ~~~text
+python -B NeuralNetworkResearch/MAIS-O4/verify_middle_activation_bridges.py capped-combined-lower --width 1/2000 --jobs 5
 python -B NeuralNetworkResearch/MAIS-O4/verify_middle_activation_bridges.py capped-combined --width 1/2000 --jobs 5
 ~~~

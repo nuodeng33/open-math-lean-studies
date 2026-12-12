@@ -76,6 +76,14 @@ COMBINED_BRIDGE = Bridge(
 
 
 BRIDGES = {
+    "capped-combined-lower": Bridge(
+        (Q(".600"),Q(".6025")), True, Q(2133,200000), Q(-53,500), Q(701,1000), Q(1),
+        (Q(232862568241,800000000000), Q(25911967361,8000000000000),
+         Q(-12148029,16000000000000), Q(-2152161,32000000000000)),
+        stationary_chamber=(Q(".27"),Q(".35")), partitioned_projector=True,
+        perfect_bonus=MAX_PERFECT_BONUS, balance_amount=Q(89,100000), balance_slope=Q(-11,250),
+        balance_width=Q(1,20), balance_ramp_width=Q(1,8), competitive_efficiency_cap=Q(".987"),
+    ),
     "capped-combined": Bridge(
         (Q(".6025"),Q(".605")), True, Q(13,1250), Q(-1,10), Q(17,25), Q(1),
         (Q(1883624830173,6400000000000), Q(20718564169,6400000000000),
@@ -238,7 +246,8 @@ def verify_reference(bridge, H, C):
         else:
             from verify_early_collinear_exclusion import verify_competitive_efficiency_guard
 
-            assert bridge==BRIDGES["capped-combined"] and cap==Q(".987")
+            assert bridge in (BRIDGES["capped-combined-lower"],BRIDGES["capped-combined"])
+            assert cap==Q(".987")
             rho=bridge.balance_width
             slope=1/bridge.balance_ramp_width
             ramp_bottom=1-cap/2-Q(1,2)/slope

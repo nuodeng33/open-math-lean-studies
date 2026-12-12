@@ -10,8 +10,8 @@ The [finite stationary-value selector](PLANAR-STATIONARY-FRONTIER.md) gives an e
 | --- | --- |
 | All sparsities at the first cap | [Exact equilateral minimum at \(c=1/2\)](RECIPROCAL-Q-SLABS.md). Below it at most two columns are stored and the loss is \((m-2)v\). |
 | Sufficiently high sparsity, all caps | [Three-feature frontier](UNIFORM-THREE-FEATURE-FRONTIER.md) and [five-feature frontier](HIGH-SPARSITY-FIVE-FEATURE-FRONTIER.md). The five-feature proof joins the saturated four-line branch to the interior branch and then reaches the pentagon cap and its plateau. |
-| \(0.6025\le q\le0.967\), all three-feature caps | [Global equilateral plateau](ROW-EFFICIENCY-FRONTIER.md) above the first packing cap, with \(c^*=1/2\). The [combined correction](COMBINED-ROW-EFFICIENCY.md) covers the lower end. |
-| \(q=0.98\) and \(0.989999\le q\le0.990001\), all three-feature caps | [Tied global equilateral optima](TIED-ACTIVATION-Q98.md), including a qualitative continuation around \(q=0.98\). |
+| \(0.600\le q\le0.967\), all three-feature caps | [Global equilateral plateau](ROW-EFFICIENCY-FRONTIER.md) above the first packing cap, with \(c^*=1/2\). The [combined correction](COMBINED-ROW-EFFICIENCY.md) covers the lower end. |
+| \(0.979\le q\le0.980\) and \(0.989999\le q\le0.990001\), all three-feature caps | [Projected three-row comparison](TIED-PROJECTOR-SLAB-Q979.md) and [tied global equilateral optima](TIED-ACTIVATION-Q98.md), with \(c^*=1/2\). |
 | \(0.72\le q\le0.785\) at the four-line cap | [Exact five-feature plateau](SECOND-CAP-ROW-REDUCTION.md) across \(1/\sqrt2\). |
 | \(0<q\le0.173\) at the five-line cap | [Strict third packing jump](ATTAINMENT-AND-PLANAR-JUMPS.md#an-explicit-third-packing-jump-through-q0173), with all five projective lines equally spaced at the cap. |
 | \(0<q\le0.087\) at the five-line cap | [Regular pentagon directions in every optimum](PENTAGON-ORIENTATION.md). The line lengths and biases are further classified in the sufficiently high-sparsity regime. |
@@ -53,6 +53,8 @@ python -B NeuralNetworkResearch/MAIS-O4/verify_first_cap_pair_crossing.py
 python -B NeuralNetworkResearch/MAIS-O4/verify_early_collinear_exclusion.py
 python -B NeuralNetworkResearch/MAIS-O4/verify_dense_collinear_bridge.py
 python -B NeuralNetworkResearch/MAIS-O4/verify_balanced_pair_angular_threshold.py
+python -B NeuralNetworkResearch/MAIS-O4/verify_middle_activation_bridges.py capped-combined-lower --width 1/2000 --jobs 5
+python -B NeuralNetworkResearch/MAIS-O4/verify_tied_three_feature_anchor.py --activation 0.979-0.98
 python -B NeuralNetworkResearch/MAIS-O4/verify_tied_three_feature_anchor.py
 python -B NeuralNetworkResearch/MAIS-O4/verify_tied_three_feature_anchor.py --activation 0.99
 node NeuralNetworkResearch/MAIS-O4/verify_dense_pentagon_fourier.cjs

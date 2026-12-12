@@ -457,5 +457,7 @@ checkInitialConstants();
 const result=cover(fixture.outerCellBudget);
 console.log("stationary null cover",JSON.stringify(result));
 assert(result.open===0,"Outside-band cover is incomplete.");
-const localCells=verifyTiedLocal(nearRectangle(),activation,fixture.localCellBudget);
-console.log("local tied Hessian cells",localCells);
+if(!fixture.projectedNear){
+    const localCells=verifyTiedLocal(nearRectangle(),activation,fixture.localCellBudget);
+    console.log("local tied Hessian cells",localCells);
+}
