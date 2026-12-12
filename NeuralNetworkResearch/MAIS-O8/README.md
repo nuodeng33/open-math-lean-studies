@@ -97,6 +97,15 @@ No new publication is claimed. The main question remains open.
   smaller order than the sign-stable unbounded group. For a single
   locked sign a subsequence condition on the historical maximum
   already rules out an unbounded reversing unit.
+* [A reversing unit beside a locked one](FORCED-REVERSAL-BUDGET.md)
+  cannot be unbounded at sufficiently small fixed steps. At width
+  two this settles the unbounded case with at least one unbounded
+  unit of eventual sign. The [additive forcing estimate](ADDITIVE-REVERSAL-CHARGE.md)
+  extends the verdict to any number of unbounded eventual-sign
+  partners and one other survivor. The historical squared norm of
+  an infinitely reversing unit is controlled by offset variation
+  and residual-weighted offset size, with a coefficient of order
+  the step squared. No common trajectory radius is needed here.
 * [Geometric convergence with interacting units](MULTI-LIVE-BOUNDED-CONVERGENCE.md)
   holds inside a prescribed terminal radius at a step sufficiently
   small for that radius, with simultaneous gate and readout sign
@@ -203,6 +212,7 @@ python -B verify_o8_switch_returns.py
 python -B verify_o8_odd_returns.py
 python -B verify_o8_quiet_stretches.py
 python -B verify_o8_smaller_groups.py
+python -B verify_o8_forced_budget.py
 python -B verify_o8_positive_decision.py
 python -B o8_positive_decision.py --replay
 python -B verify_o8_mixed_fans.py

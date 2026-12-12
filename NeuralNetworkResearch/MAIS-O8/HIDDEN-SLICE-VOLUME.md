@@ -113,7 +113,9 @@ is at most
 If this tends to zero, Fubini and finite-time absolute continuity
 give nullity. Countable localization can specify rational balls
 inside the neighborhoods above, rational decay bounds, integer
-tail starts, integer tube constants and word lists. When using
+tail starts, integer tube constants and word lists from a fixed
+countable family of sequences of lists. The list for each length
+must cover every path in the same localized set. When using
 a common analytic reference derivative for a ball, it suffices
 that the difference estimate holds throughout that ball. No
 conditioning on an individual endpoint is needed.
