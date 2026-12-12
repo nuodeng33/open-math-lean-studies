@@ -128,9 +128,22 @@ the listed binding certificates these give linear charges in
 their description size for the empty-prefix noticing test.
 The worst-case description size and general axiomhood remain open.
 
+## Boolean intervals of the compressed proof
+
+[Monotone rank maps](RANK-MAP-DECISIONS.md) and the
+[interval routing argument](INTERVAL-RANK-ROUTING.md) give
+$O(m^2\log\log(m+4)/\log(m+2))$ gates for paired first events
+on arbitrary intervals in the two prefix-truncated streams.
+The second proof removes the first note's supplied-root restriction.
+Under the same PA assumptions, this module costs
+$O(m^2\sqrt{\log(m+2)})$ symbols including its correctness tests.
+The global cost also includes parsing, substitution and the
+remaining arithmetic checks.
+
 ## Reproduction and publication status
 
-Run `python -B verify_periodic_stack.py`,
+Run `python -B verify_interval_rank_routing.py`,
+`python -B verify_rank_map_decisions.py`, `python -B verify_periodic_stack.py`,
 `python -B verify_implicit_instantiation.py`,
 `python -B verify_axiom_noticing.py`,
 `python -B verify_valuation_families.py`,
