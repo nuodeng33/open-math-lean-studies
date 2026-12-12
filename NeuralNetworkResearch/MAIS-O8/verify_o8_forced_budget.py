@@ -93,9 +93,30 @@ def shifted_gates():
     print("Gate threshold, perturbation and residual-cost bounds:",count)
 
 
+def perturbations():
+    # Rational odds multiplier s = exp(y b). For 1/8 <= s <= 8 use
+    # |s-1| as a proxy for |b| in this finite sigmoid-ratio check.
+    for odds in (Q(1,10**8), Q(1,10), Q(1), Q(53), Q(10**9)):
+        for s in (Q(1,8), Q(1,3), Q(1), Q(5,4), Q(8)):
+            old = 1/(1+odds)
+            new = 1/(1+s*odds)
+            assert abs(old-new) <= new*abs(s-1)
+    count = 0
+    for g in map(Q, (-100, -2, 0, 1, 5)):
+        for E in (Q(0), Q(1,37), Q(2)):
+            for ar in (Q(1,89),Q(1),Q(201)):
+                for B in (9,13,51):
+                    # At the stated lambda the mixed coefficient equals B/4.
+                    assert (B*ar*(abs(g)+E)/4
+                            <= g*g/16 + B*B*ar**2/2 + E**2/16)
+                    count += 1
+    print("Perturbation checks: 25 sigmoid ratios and", count, "mixed costs")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Assertions required")
     local_constants()
     check_partners()
     shifted_gates()
+    perturbations()

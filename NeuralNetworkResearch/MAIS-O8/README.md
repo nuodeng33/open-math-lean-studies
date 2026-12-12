@@ -106,6 +106,14 @@ No new publication is claimed. The main question remains open.
   an infinitely reversing unit is controlled by offset variation
   and residual-weighted offset size, with a coefficient of order
   the step squared. No common trajectory radius is needed here.
+* [Square-summable residual perturbations](SQUARE-SUMMABLE-RESIDUAL-ERRORS.md)
+  extend this conclusion to **every unbounded trajectory with at
+  most one infinitely reversing survivor**, up to a null set. More
+  generally the bounded companions may themselves reverse provided
+  $\sum_k a_{j,k}^2R_{j,k}$ is finite for each, with $R_{j,k}$
+  the active residual sum. This result holds at any finite width
+  with a sufficiently small fixed step depending only on the data
+  and width.
 * [Geometric convergence with interacting units](MULTI-LIVE-BOUNDED-CONVERGENCE.md)
   holds inside a prescribed terminal radius at a step sufficiently
   small for that radius, with simultaneous gate and readout sign
