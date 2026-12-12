@@ -27,7 +27,7 @@
  N\equiv I_{\rm oct}+I_{\rm sec},\qquad
  H_{\rm old}\equiv1+I_{\rm oct}+I_{\rm sec}\pmod2 .
 \]
-这里两项仍未决定。[共同三阶矩阵](reflection-octic-pencil.md)进一步给出[两种强迫列](reflection-octic-scales.md)和[处处满秩证明](reflection-octic-rank.md)。再由[常数极点上的四对抵消](reflection-octic-constant-pole.md)和[半差极点上的整除](reflection-octic-alpha-pole.md)，第一次八次独占区现在只须保留 \(t=D_{*,4}^{\rm raw}/(D_{*,8}^{\rm raw})^2\) 有极点的位。第二次反射也可删去原八次槽有极点、归一后 \(a,f\to0\) 且 \(t\) 整的区域。两处都不要求 \(s,r,u,c,\alpha\) 有界。若 \(t\) 有极点，[两个常数尺度](reflection-octic-quartic.md)也已排偶，只须考虑 \(|t|<|c|<|t|^2\) 及 \(|c|>|t|^2\)。两份新证明的 31 进计算需分别运行 [十次首部](reflection_tenth_complete.py)和[平衡首部](reflection_balanced_complete.py)的 `--msolve` 选项。八次区需要运行 [10007 进秩检验](reflection_octic_rank.py)的同名选项。默认检查只重建输入并验证恒等式和散列。
+这里两项仍未决定。[共同三阶矩阵](reflection-octic-pencil.md)进一步给出[两种强迫列](reflection-octic-scales.md)和[处处满秩证明](reflection-octic-rank.md)。再由[常数极点上的四对抵消](reflection-octic-constant-pole.md)和[半差极点上的整除](reflection-octic-alpha-pole.md)，第一次八次独占区现在只须保留 \(t=D_{*,4}^{\rm raw}/(D_{*,8}^{\rm raw})^2\) 有极点的位。第二次反射也可删去原八次槽有极点、归一后 \(a,f\to0\) 且 \(t\) 整的区域。两处都不要求 \(s,r,u,c,\alpha\) 有界。若 \(t\) 有极点，由[两个常数尺度](reflection-octic-quartic.md)和[深常数区域](reflection-octic-deep.md)的证明，只须考虑 \(|t|<|c|<|t|^2\)。两份新证明的 31 进计算需分别运行 [十次首部](reflection_tenth_complete.py)和[平衡首部](reflection_balanced_complete.py)的 `--msolve` 选项。八次区需要运行 [10007 进秩检验](reflection_octic_rank.py)的同名选项。默认检查只重建输入并验证恒等式和散列。
 
 独立的[一步加权极限](eighth-degree.md)给出 \(N=9+I_w,\ H_{\rm old}\equiv I_w\)。有限九点可以[同时为实](eighth-nine-real.md)，但仍缺 \(I_w\) 的奇偶。
 

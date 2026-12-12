@@ -238,6 +238,7 @@ ALGEBRA_SCRIPTS = (
     "reflection_octic_constant_pole.py",
     "reflection_octic_alpha_pole.py",
     "reflection_octic_quartic.py",
+    "reflection_octic_deep.py",
     "reflection_rank.py",
     "reflection_chern.py",
     "reflection_constant.py",
