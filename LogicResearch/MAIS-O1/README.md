@@ -6,6 +6,14 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Modular first-hit markers](MODULAR-HIT-MARKERS.md)
+  remove the list charge for arbitrarily many second-side
+  prefixes with arbitrary internal cuts against ordinary
+  first intervals. All orders and flips cost
+  $O(m^{9/5}\log^3(m+2))$ literal units, improving to
+  $O(m^{3/2}\log^3(m+2))$ for first-side prefixes too.
+  The extension prices second intervals by their total
+  prefix decomposition and signed length graph.
 * [Nonnegative padding](SLACK-ADDITIONS.md) realizes
   differences with relative slack $\delta$ by actual
   additions in $O((m+q+1)\log((m+2)/\delta))$ rules.
