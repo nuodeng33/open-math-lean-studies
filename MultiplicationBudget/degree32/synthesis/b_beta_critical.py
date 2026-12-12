@@ -25,36 +25,43 @@ p=101
 C=nmod_mpoly_ctx.get(('a','b','i','f','g'),p)
 a,b,i,f,g=C.gens()
 zero=C.constant(0);one=C.constant(1)
-M,N,K=Y[30],Y[29],Y[27]
-k=(M-3*a)*51
-l=(N-3*b)*51
-chi=(-M*N-3*M*b-3*N*a+15*a*b+2*K)*17
-h=chi-a*l-b*k+2*k*l
-H=[zero,zero,zero,chi,zero,b,a,zero,one]
-def act(P,j=0): return sum(v*m[j+s] for s,v in enumerate(P))
-T=[zero]*5+[g,f,chi+a*l+b*k,i,b+l,a+k,zero,one]
-E=[0,1,2,4]
-Mat=nmod_mat([[m[j+s] for j in range(1,5)] for s in E],p)
-rhs=[-act(T,s) for s in E]
-for j,row in enumerate(Mat.inv().tolist(),1):
-    T[j]=sum(int(c)*r for c,r in zip(row,rhs))
-assert all(not act(T,s) for s in E)
-V,Y0=div([y*one for y in Y],mul(T,T))
-P,R=div(Y0,T)
-W,L=div(T,V)
-assert V[6]==a and V[5]==b and V[3]==chi and not L[7]
-U=[zero,b-l,a-k,zero,one]
-C0=add(scale(V,h),scale(U,-P[11]))
-C0[0]=zero
-polys=[act(H),act(mul(T,H)),act(mul(T,T)),
-       h*((V[4]-a*a)*P[11]+b*P[10]+a*P[9]-P[7])-P[11]*(L[3]-k*L[5]-l*L[6])]
-eh=[(act(mul(T,C0),j),act(C0,j)) for j in E[1:]]
-eh.append((act(mul(T,mul(C0,C0))),act(mul(C0,C0))))
-eh.append((R[11],-P[11]))
-x0,y0=eh[0]
-polys.extend(x0*ty-y0*tx for tx,ty in eh[1:])
-assert len(polys)==8 and int(Mat.det())==5
 
+
+def critical_system(Y,m):
+    M,N,K=Y[30],Y[29],Y[27]
+    k=(M-3*a)*51
+    l=(N-3*b)*51
+    chi=(-M*N-3*M*b-3*N*a+15*a*b+2*K)*17
+    h=chi-a*l-b*k+2*k*l
+    H=[zero,zero,zero,chi,zero,b,a,zero,one]
+    def act(P,j=0): return sum(v*m[j+s] for s,v in enumerate(P))
+    T=[zero]*5+[g,f,chi+a*l+b*k,i,b+l,a+k,zero,one]
+    E=[0,1,2,4]
+    Mat=nmod_mat([[m[j+s] for j in range(1,5)] for s in E],p)
+    rhs=[-act(T,s) for s in E]
+    for j,row in enumerate(Mat.inv().tolist(),1):
+        T[j]=sum(int(c)*r for c,r in zip(row,rhs))
+    assert all(not act(T,s) for s in E)
+    V,Y0=div([y*one for y in Y],mul(T,T))
+    P,R=div(Y0,T)
+    W,L=div(T,V)
+    assert V[6]==a and V[5]==b and V[3]==chi and not L[7]
+    U=[zero,b-l,a-k,zero,one]
+    C0=add(scale(V,h),scale(U,-P[11]))
+    C0[0]=zero
+    polys=[act(H),act(mul(T,H)),act(mul(T,T)),
+           h*((V[4]-a*a)*P[11]+b*P[10]+a*P[9]-P[7])-P[11]*(L[3]-k*L[5]-l*L[6])]
+    eh=[(act(mul(T,C0),j),act(C0,j)) for j in E[1:]]
+    eh.append((act(mul(T,mul(C0,C0))),act(mul(C0,C0))))
+    eh.append((R[11],-P[11]))
+    x0,y0=eh[0]
+    polys.extend(x0*ty-y0*tx for tx,ty in eh[1:])
+    assert len(polys)==8
+    return polys,h,T,V,P,R,L,int(Mat.det())
+
+
+polys,h,T,V,P,R,L,matdet=critical_system(Y,m)
+assert matdet==5
 den=76*a+35
 num=-63*a-89
 assert polys[0]==den*b-num and den.gcd(num)==1

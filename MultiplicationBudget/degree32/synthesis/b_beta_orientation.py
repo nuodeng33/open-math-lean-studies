@@ -50,7 +50,7 @@ def jac(t):
     return y,lam,src.det_mod(mat,101)[0]
 
 
-def recovery(Y,m):
+def pencil(Y,m):
     def poly(a):return nmod_poly(a,101)
     s=poly([0,1])
     def syseq(i):
@@ -77,7 +77,7 @@ def recovery(Y,m):
         assert int(ans(4))==f(4)
         return ans
     ts=[cramer(j) for j in range(12)]; dd=ts[-1]
-    assert dd==poly([69,31,17]) and dd.gcd(ts[0])==1
+    assert dd.degree()==2 and dd.gcd(ts[0])==1
     assert all(pp.degree()<=2 for pp in ts[9:])
     A=Y[30]*dd-2*ts[10]
     B=Y[29]*dd-2*ts[9]
@@ -89,6 +89,13 @@ def recovery(Y,m):
     c2=(Y[26]*dd-2*ts[6]-2*Y[30]*ts[8]-2*Y[29]*ts[9]-2*Y[28]*ts[10])*dd**2+(3*Y[30]*ts[10]**2+6*ts[10]*ts[8]+3*ts[9]**2)*dd-4*ts[10]**3
     f=ts[7]*dd-c3-A*l-B*k
     g=ts[6]*dd**2-c2-k*c4-l*B*dd-M0*A
+    return ts,dd,f,g,s
+
+
+def recovery(Y,m):
+    def poly(a):return nmod_poly(a,101)
+    ts,dd,f,g,s=pencil(Y,m)
+    assert dd==poly([69,31,17])
     assert f==poly([30,18,88,68,36,54]) and g==poly([2,30,66,16,95,34,74,24])
     assert f.gcd(g)==s+18
     assert dd(0)!=0 and f(0)!=0
