@@ -329,6 +329,10 @@ No new publication is claimed. The main question remains open.
   $(118,-9,-25)$ and $h_1$ can be arbitrarily small.
   The proof uses a density lemma for finite matrix products
   and a strictly signed quadratic logistic correction.
+* [Four-step cancellation](MIXED-FOUR-STEP-CORRECTION.md)
+  improves this to $h_2\ge K\eta$ at the same fixed-cap
+  scope. A remaining positive-measure case must also have
+  $A_1/A_2\le K'\eta$ on a set of positive lower density.
 * The remaining tasks include unrestricted interacting survivors,
   other lengths, larger steps and effective
   evaluation at positive diversity. The new results are classical
