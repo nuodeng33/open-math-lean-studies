@@ -173,6 +173,13 @@ No new publication is claimed. The main question remains open.
   training gate is at most a prescribed multiple of the joint
   readout magnitude. The step bound depends on that multiple.
   Unbounded growth dominated by large activations remains open.
+* [Reciprocal activation heights](RECIPROCAL-HEIGHTS.md)
+  force a large partner gate on almost all of the squared
+  residual movement if two fixed-mask reversing rows fail
+  to converge. This excludes the event under the specified
+  wrong-label span and comparable-height conditions. A
+  separate sign-run inequality uses only the absence of
+  new correct activations before the next reversal.
 * [Radial drawdown](RADIAL-BLOCK-COST.md) needs only
   the largest drop in the joint squared readout norm on
   each selected block, with the previous quadratic running
