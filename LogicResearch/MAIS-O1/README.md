@@ -6,6 +6,11 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Carries bounded at equality](EQUALITY-ONLY-CARRIES.md)
+  give linear-unit joint letter tests for sparse signed expansions
+  of left lengths and gaps in two families of nonbinary places,
+  including Fibonacci and certain long backward recurrences.
+  The certificate only needs small carries at an actual equality.
 * [Path circuits and address circuits](JOINT-LETTERS-BY-PATH-CIRCUITS.md)
   give two conditional proof bounds for arbitrary joint letter
   tests, including a linear-unit bound for dyadic grammars and
@@ -209,7 +214,8 @@ including the edge from a relation to each maximal term.
 
 ## Reproduction and publication status
 
-Run `python -B verify_path_letters.py`,
+Run `python -B verify_equality_carries.py`,
+`python -B verify_path_letters.py`,
 `python -B verify_indexed_parity.py`,
 `python -B verify_joint_cut_obstruction.py`,
 `python -B verify_small_residues.py`, `python -B verify_uniform_syntax.py`, `python -B verify_dynamic_interval_hit.py`,
