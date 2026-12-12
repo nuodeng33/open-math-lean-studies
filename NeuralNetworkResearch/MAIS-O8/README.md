@@ -77,6 +77,14 @@ No new publication is claimed. The main question remains open.
   can disturb the monotone part of the probe. On this event a
   frozen probe with active gate rules out cancellation to zero
   almost surely.
+* [Interacting bounded survivors](INTERACTING-BOUNDED-SURVIVORS.md)
+  and the [quiet interval analysis](QUIET-STRETCH-EXCLUSION.md)
+  give almost-sure eventual probe decisions at arbitrary finite
+  width and sufficiently small fixed step whenever at least one
+  unit is unbounded and all unbounded units eventually fix their
+  signs. The bounded units can interact with no prior sign
+  assumptions. The remaining trajectory classes are entirely
+  bounded networks and networks with unbounded reversing units.
 * [Geometric convergence with interacting units](MULTI-LIVE-BOUNDED-CONVERGENCE.md)
   holds inside a prescribed terminal radius at a step sufficiently
   small for that radius, with simultaneous gate and readout sign
@@ -167,6 +175,7 @@ python -B verify_o8_weak_returns.py
 python -B verify_o8_stopping.py
 python -B verify_o8_switch_returns.py
 python -B verify_o8_odd_returns.py
+python -B verify_o8_quiet_stretches.py
 python -B verify_o8_mixed_fans.py
 python -B verify_o8_length_six_pairs.py
 python -B verify_o8_multi_live.py
