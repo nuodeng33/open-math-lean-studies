@@ -102,6 +102,12 @@ No new publication is claimed. The main question remains open.
   small for that radius, with simultaneous gate and readout sign
   changes allowed. It gives a strict loss test for death or exit.
   A zero limiting probe logit still needs a separate sign analysis.
+* [Angular limits](BOUNDED-ANGULAR-MODES.md) force eventual
+  readout signs for two bounded survivors in a prescribed ball
+  with limiting training overlap bounded below, at sufficiently
+  small steps depending on those bounds. The [hidden slice
+  estimate](HIDDEN-SLICE-VOLUME.md) controls the cost of a fixed
+  mask word even with a singular limiting activation Gram matrix.
 * The remaining tasks include unrestricted interacting survivors,
   other lengths, larger steps and effective
   evaluation at positive diversity. The new results are classical
@@ -194,6 +200,7 @@ python -B o8_positive_decision.py --replay
 python -B verify_o8_mixed_fans.py
 python -B verify_o8_length_six_pairs.py
 python -B verify_o8_multi_live.py
+python -B verify_o8_hidden_slice.py
 python -B verify_tilted_probe.py
 ~~~
 
