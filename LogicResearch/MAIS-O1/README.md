@@ -89,9 +89,22 @@ Finitely many bounded reflection budgets are absorbed into the
 constant by Löb's theorem. This is a reduction, not a proof of
 linear conversion or a claim that no other asymptotic is possible.
 
+## A comparison for unrestricted compressed files
+
+The [valuation-family argument](VALUATION-FAMILIES.md) gives the
+comparison $F=\Theta(R+J)$ at the original inputs, where $J$ is
+the largest minimum price of a string dictionary excluding all
+the specified families of Boolean valuations for a qualifying
+target. This reduction uses the literal proof rules directly,
+including arbitrary compression. A dictionary with $m$ nodes
+needs at most $m+1$ simultaneous countervaluations and linear
+order can be necessary. The unresolved issue is how large $J$
+can be relative to $R$ in the worst case.
+
 ## Reproduction and publication status
 
-Run `python -B verify_outer_support.py`, `python -B verify_axiom_support.py`,
+Run `python -B verify_valuation_families.py`,
+`python -B verify_outer_support.py`, `python -B verify_axiom_support.py`,
 `python -B verify_near_quadratic.py`,
 `python -B verify_multiplier_reuse.py`, and
 `python -B verify_o1_selectors.py` from this directory.
