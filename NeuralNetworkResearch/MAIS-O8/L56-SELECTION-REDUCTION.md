@@ -29,6 +29,12 @@ In particular at either length and $\varepsilon=1/50$ or $1/5$
 the result is exactly the first-death sum. No effective truncation
 modulus or general evaluation of $\Pr(\mathcal B)$ is claimed.
 
+**Subsequent strengthening.** The [rational switching and endpoint
+analysis](ODD-SWITCH-RETURN.md#6-zero-slopes-and-the-probability-consequence)
+proves $\Pr(\mathcal B)=0$ for every fixed rational diversity in the
+two lengths at sufficiently small fixed steps. The interval analysis
+below is needed for that result and still applies to real diversities.
+
 ## 1. Reduction to a finite set of limit directions
 
 Use [the all-length probe verdict](PROBE-TIES-ALL-LENGTHS.md)
