@@ -48,19 +48,19 @@ def cubmat():
 
 
 def verify_rank():
-                ker=B[0,:].cross(B[1,:])
-                assert ker[1].subs(p,0)==-16*r**3*t
-                assert ker[2].subs({p:0,t:0})==9*r**4
-                G=groebner([v.subs(p,1) for v in ker],t,r,domain='QQ')
-                assert G.reduce(expand(R*R6))[1]==0
-                assert G.reduce(expand((t-t3)*R6))[1]==0
-                assert Poly(R6,r,modulus=13).is_irreducible and Poly(R,r,modulus=13).is_irreducible
-                assert b[:2,1:3].is_zero_matrix and b[0,0]==b[1,0]!=0
-                assert red(b[:2,3:].det())!=0
-                assert expand(F3)==expand(8*(c**3+c**2+c+1)-(3*c+6)*r)
-                assert rd(b[:,[0,3,4]].det())!=0
-                assert rd(cubmat()[:5,:].applyfunc(rd).det(method='domain-ge'))!=0
-                print("Rank-one remainder away from p=r=0: sextic or cubic. Rank six excluded on the cubic.")
+    ker=B[0,:].cross(B[1,:])
+    assert ker[1].subs(p,0)==-16*r**3*t
+    assert ker[2].subs({p:0,t:0})==9*r**4
+    G=groebner([v.subs(p,1) for v in ker],t,r,domain='QQ')
+    assert G.reduce(expand(R*R6))[1]==0
+    assert G.reduce(expand((t-t3)*R6))[1]==0
+    assert Poly(R6,r,modulus=13).is_irreducible and Poly(R,r,modulus=13).is_irreducible
+    assert b[:2,1:3].is_zero_matrix and b[0,0]==b[1,0]!=0
+    assert red(b[:2,3:].det())!=0
+    assert expand(F3)==expand(8*(c**3+c**2+c+1)-(3*c+6)*r)
+    assert rd(b[:,[0,3,4]].det())!=0
+    assert rd(cubmat()[:5,:].applyfunc(rd).det(method='domain-ge'))!=0
+    print("Rank-one remainder away from p=r=0: sextic or cubic. Rank six excluded on the cubic.")
 
 
 # Arithmetic in Q[r]/R, with c and k left indeterminate.
@@ -136,7 +136,7 @@ def verify_minors():
     H,rr=divmod(G,J**4)
     assert not rr and H.degrees()==(0,78,0) and H.gcd(J).is_constant()
     H17=nmod_poly([int(v.numerator)*pow(int(v.denominator),-1,17)
-                   for v in [q.coeffs()[0] if q else fmpq(0) for q in coeffs(H,1)]],17)
+       for v in [q.coeffs()[0] if q else fmpq(0) for q in coeffs(H,1)]],17)
     assert H17.degree()==78 and sorted((q.degree(),e) for q,e in H17.factor()[1])==[(6,1),(72,1)]
     print("Norm degrees 186,186. Common degree 114 = 4*9+78. Mod 17 degrees 6 and 72.")
 
