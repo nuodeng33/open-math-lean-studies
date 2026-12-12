@@ -209,6 +209,13 @@ No new publication is claimed. The main question remains open.
   pairs with positive overlap and spectrum separated from zero,
   two and the trace resonance have a null basin under the
   specified small-step conditions.
+* [Quadratic trace strip](TRACE-STRIP.md) reduces the excluded
+  neighborhood of trace two to $|2-\operatorname{tr}Q|<K\eta^2$
+  when the eigenvalues stay away from zero and two and the
+  overlap is positive. A length-five example in that strip
+  admits every weak pair sequence at the level of exact
+  derivative products. It obstructs the counting method and
+  gives no nonlinear counterexample.
 * [Comparable curvature scales](COMPARABLE-PAIR-SCALES.md)
   extend the convergent-pair verdict to arbitrarily small
   positive eigenvalues with a fixed lower ratio, under the
@@ -337,6 +344,7 @@ python -B verify_o8_multi_live.py
 python -B verify_o8_dyadic_loss.py
 python -B verify_o8_residual_clock.py
 python -B verify_o8_pair_curvature.py
+python -B verify_o8_trace_strip.py
 python -B verify_o8_comparable_scales.py
 python -B verify_o8_separated_scales.py
 python -B verify_o8_near_singular.py
