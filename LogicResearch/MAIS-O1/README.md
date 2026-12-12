@@ -6,6 +6,10 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Charging the two boundary leaves](BOUNDARY-LEAF-CHARGE.md)
+  reduces the signed sampled-table construction to
+  $O(m^{5/3}\log^3(m+2))$ nodes. Internal copies use ordinary
+  sums and the exact searches share their running sums.
 * [Singular-vector corrections for path counts](SPECTRAL-PATH-COUNTS.md)
   give a total verifier with $O(m^{17/10})$ Boolean gates.
   The witnesses and checks use finite integers. The PA cost

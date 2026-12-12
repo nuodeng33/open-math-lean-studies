@@ -43,8 +43,10 @@ calculation of the pairing between the two corrections.
 
 Use the [degree reduction and orientation](SUBQUADRATIC-PATH-COUNTS.md#1-sparse-linear-systems)
 of the earlier argument. After adding vertices on which input
-bits are zero, write $n=O(m)$ and $M=I-A^\top$ for the
-adjusted graph. Both maximum absolute row and column sums of
+bits are zero for the original query, write $n=O(m)$ and
+$M=I-A^\top$ for the adjusted graph. The auxiliary masks on
+this graph are unrestricted during the singleton and union
+inductions, including at the added vertices. Both maximum absolute row and column sums of
 $M$ are at most three, and $M$ is unit triangular. We may pad
 to $n\ge64$. Put $H=\lceil\sqrt n\rceil$, $R=M^{-1}$.
 Use a real singular value decomposition
