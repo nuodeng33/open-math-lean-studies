@@ -50,6 +50,11 @@ No new publication is claimed. The main question remains open.
   At both 2% and 20% diversity only positive-probe first deaths
   contribute. At other diversities a bounded switching event may
   also contribute within the listed intervals.
+* [Two returns at the switching boundary](WEAK-RETURNS-AND-CURVATURE.md)
+  remove the arithmetic test for mixed double ties. For every
+  fixed $\delta>0$ the bounded positive switching term at lengths
+  five and six is restricted to $Q<\delta$ at sufficiently small
+  steps depending on $\delta$. This leaves the low-curvature case.
 * [Geometric convergence with interacting units](MULTI-LIVE-BOUNDED-CONVERGENCE.md)
   holds inside a prescribed terminal radius at a step sufficiently
   small for that radius, with simultaneous gate and readout sign
@@ -136,6 +141,7 @@ python -B verify_o8_uniform_step.py
 python -B verify_o8_lengths_56.py
 python -B verify_o8_persistent_classification.py
 python -B verify_o8_switch_entropy.py
+python -B verify_o8_weak_returns.py
 python -B verify_o8_mixed_fans.py
 python -B verify_o8_length_six_pairs.py
 python -B verify_o8_multi_live.py

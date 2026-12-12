@@ -31,6 +31,11 @@ strictly positive projections on the two inputs, by the integrated
 sigmoid derivative. Put
 $H(u)=h_{pz}\cdot u$ on the actual chamber on this tail.
 
+The [weak return theorem](WEAK-RETURNS-AND-CURVATURE.md) now
+removes both $a\gamma\ne b\alpha$ and the arithmetic condition
+in the following sufficient test. We retain the original calculation
+for comparison and finite verification.
+
 **Theorem.** Define
 \[
  I=\left[\max(83/100,E_{01}/E_{11}),\

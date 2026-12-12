@@ -8,7 +8,7 @@ import sympy as sp
 from verify_o8_bounded_offsets import data, multitied, dot, cross, mul, add
 
 
-def mixed_rows(L):
+def mixed_rows(L, *, geometric_only=False):
     D = data(L)
     probe = (1, (L+1)//2, 0)
     for eps, rays in sorted(multitied(L)[2].items()):
@@ -29,6 +29,11 @@ def mixed_rows(L):
             ds = [dot(P, h) for h in hs]
             es = [dot(Z, h) for h in hs]
             if min(ds+es) <= 0:
+                continue
+            if geometric_only:
+                if a > 0 and b > 0 and ds[0] < ds[3]:
+                    assert all(dot(h, u) == 0 for h in hs)
+                    yield eps, u, ds, es
                 continue
             assert a > 0 and b > 0 and a*wt(Z) != b*wt(P)
             assert ds[0] < ds[3] and all(dot(h, u) == 0 for h in hs)

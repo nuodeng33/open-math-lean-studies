@@ -7,6 +7,10 @@ discrete and the step is fixed when proving each null statement.
 The limiting scalar map below is used to count short words, not to
 replace the trajectory at unbounded times.
 
+The [two-cycle argument](WEAK-RETURNS-AND-CURVATURE.md) sharpens (2)
+to the bound $\beta$ for every parameter, including double returns.
+Thus the arithmetic test in §2 is optional.
+
 ## 1. A weak scalar word bound
 
 Fix $0<q<1$, constants $a_0>a_1$ and $c>0$. Put $\beta=q^{-2}$.
