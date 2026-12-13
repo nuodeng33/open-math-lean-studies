@@ -8,6 +8,16 @@ No new publication is claimed. The main question remains open.
 
 ## Current results and proof dependencies
 
+* **[Strict accuracy already determines the width-three probe](STRICT-ACCURACY-PROBE.md).**
+  With positive diversity and sufficiently small fixed steps,
+  eventual strict training accuracy forces unbounded rows of
+  both signs and $f_k(X_*)=-\Theta(\log k)$ off finite readout
+  zeros. The same conclusion holds at any finite width with
+  at most two live rows outside the locked cones after reset.
+  The [coverage proof](SUBLINEAR-OFFSET-COVER.md) allows growing
+  offsets. [Exact checks](verify_o8_strict_probe.py) test the
+  two grid orientations, corner inequalities and probe deficit.
+  The recurrent-error event is still open.
 * **[Eventual strict accuracy at width two](WIDTH-TWO-STRICT-ACCURACY.md).**
   At positive diversity and $0<\eta\le1/(4(2L+1)^3)$,
   eventual strict training accuracy is equivalent to vanishing
