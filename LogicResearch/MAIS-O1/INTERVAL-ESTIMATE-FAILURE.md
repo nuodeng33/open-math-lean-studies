@@ -48,8 +48,20 @@ $D_0(n)$ the intervals can be chosen to satisfy
 \]
 Thus the budgets and actual overhead values can be
 arbitrarily far below saturation in this computable
-multiplicative sense. The witness need not have proof
-length close to $K_j$.
+multiplicative sense. More generally, one may replace
+the left side of (3) by **any fixed total computable
+function** of $n,H_j,F(H_j,n)$. The witness need not
+have proof length close to $K_j$.
+
+**Weaker hypothesis.** For the same choice of $r$, it
+suffices on the row that a fixed finite bound on $A$
+holds over infinitely many entire candidate intervals
+(1). The bound can depend on $n,w$. There is no
+restriction on the estimates off those intervals.
+Thus if an estimator majorizes the target on even one
+budget of every candidate interval beyond a computable
+cutoff, its maximum over (1) must tend to infinity in
+$j$ on each sufficiently large short-advice row.
 
 For example a single algorithm giving a joint
 constant-factor estimate of $F$ would be bounded along
@@ -218,10 +230,12 @@ of the uniform threshold. These choices are independent
 of the eventual description outputs.
 
 Fix one such description printing $(w,t)$. Choose
-$a_0$ to be any upper bound for the row of $A$. As
-$j$ increases, all tests in step 1 eventually pass
+$a_0$ to be a bound on the entire row or, in the
+weaker version, a bound working on infinitely many
+candidate intervals. Along the corresponding unbounded
+sequence of $j$, all tests in step 1 eventually pass
 for this choice. The constructed list is unsatisfiable
-at every such trial. The deterministic scan in step 3
+on this sequence. The deterministic scan in step 3
 eventually fits its clock. If that scan finds no witness,
 there is therefore a true instance of $A_0$. If it finds
 a proof of either type, the reflection wrapper instead
@@ -258,6 +272,8 @@ on the left supplies one and the same qualifying sentence
 at every budget on the interval. For the next cutoff
 take the maximum of $H_j$, the prescribed spacing
 function at $(n,H_j)$ and $D_0(n)(H_j+F(H_j,n)+1)$.
+For the general version include the requested computable
+function of $n,H_j,F(H_j,n)$ in this maximum as well.
 Repeat. Test (5) is decidable by finite scans, since
 $C$ itself is bounded-search computable. Computing
 the next cutoff may also use the total algorithm for
