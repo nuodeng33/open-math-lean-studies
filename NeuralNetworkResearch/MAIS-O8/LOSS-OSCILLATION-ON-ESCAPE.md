@@ -183,3 +183,40 @@ improvement between the increases in §2. These estimates
 do not rule out such decreases through nearly dependent
 activation columns. They also do not decide the limit
 of the strict probe probability.
+
+## 4. Opposite margins at the same large full-rank vertices
+
+In fact there are constants $\gamma,\rho>0$ depending on
+the same parameters as in (1) such that on the indicated
+escape outside the null set, arbitrarily late vertices
+satisfy **all three** tests
+\[
+       s_2(Z)\ge \rho P,\qquad
+       \min_i y_i f_i\le-\gamma,\qquad
+       \max_i y_i f_i\ge\gamma .                             \tag{6}
+\]
+At the starts $p$ and grid ends $r$ of §2,
+$A=O(1/S)$ and $D=O(1/S)$, so
+\[
+          \sum_i\beta_i y_i f_i=a\cdot g=O(1/S^2).
+\]
+Concavity at $f_p$ gives $G_p\ge a_p\cdot g_p$.
+Consequently $G_r\ge\xi_\alpha/2$ for large $S$.
+The improvement of a single margin is zero at zero
+and has derivative between zero and one. Since the
+weights sum to one, at least one margin is therefore
+at least $\xi_\alpha/2$. Every residual is at least
+$\beta_*>0$, so the positive part of the displayed
+sum at $r$ is at least $\beta_* \xi_\alpha/2$.
+The negative part must have magnitude at least
+$\beta_* \xi_\alpha/4$ for late starts. Since
+$\sum_i\beta_i\le1$, some margin is at most
+$-\beta_* \xi_\alpha/4$. Finally $s_2(Z_r)\ge\alpha S/2$
+and $P_r\le2S$ give the first test with $\rho=\alpha/4$.
+
+In particular under the small-step hypothesis, bounded
+logits and $\liminf_n\min_i y_i f_{i,n}\ge0$ almost
+surely preclude $P_n\to\infty$. No loss convergence
+assumption is needed for this consequence. Eventual
+correctness with strict positive margins is included,
+as are margins approaching zero through negative values.

@@ -14,8 +14,11 @@ See [the comparison of overlapping results](#relation-to-earlier-proofs) for the
   At width two, positive diversity and $0<\eta<(2L+1)^{-2}$,
   almost surely a largest training activation tending to
   infinity with bounded logits requires loss oscillation of
-  a fixed positive size for each logit bound. This allows
-  cancellation. At any finite width and step with bounded
+  a fixed positive size for each logit bound. There must
+  also be arbitrarily late full-rank vertices with both
+  positive and negative margins bounded away from zero.
+  The result allows cancellation between rows.
+  At any finite width and step with bounded
   logits, [a positive fraction of readout energy](ENERGY-NEAR-RANK-DEFICIENCY.md)
   on unbounded trajectories occurs below a fixed threshold
   for the least singular value of the activation matrix.
