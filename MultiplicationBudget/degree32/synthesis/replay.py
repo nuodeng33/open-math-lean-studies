@@ -225,6 +225,7 @@ ALGEBRA_SCRIPTS = (
     "c_sixth_quartic.py",
     "c_wall_sextics.py",
     "c_wall_pencils.py",
+    "c_wall_poles.py",
     "abc_real_signs.py",
     "ac_transverse_signs.py",
     "ac_flag_signs.py",
