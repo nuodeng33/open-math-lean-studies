@@ -6,6 +6,20 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* **[Time to estimate the joint profile](BUDGET-TIME-LOWER.md).**
+  Any uniform constant-factor estimate of $F(k,n)$ by a
+  binary-output multitape algorithm takes $\Omega(k)$ time
+  at every sufficiently late budget on each sufficiently
+  large row, even with sublinear row advice. This is a lower
+  bound on the cost of the estimate, not on $F/k$. It uses
+  [linear written cost for an accepting run](LINEAR-RUN-INTERNALIZATION.md)
+  and external soundness of concrete PA for run sentences.
+  [The dyadic proof](DYADIC-ADVICE-LOWER.md) uses consistency
+  and Löb alone, and gives sharp linear advice order for
+  polynomial-time row-bounded majorization of $R$.
+  [Finite checks](verify_linear_run_chunks.py) test the
+  open-tail stack substitutions and clock arithmetic.
+
 * **[Current conditional upper bound](REPRESENTATIVE-DESCENTS.md#3-one-arbitrary-pair).**
   Under the stated aligned PA assumptions,
   $F(k,n)=O((k+2)^{179/100}\log^{121/100}(k+4))$ uniformly
