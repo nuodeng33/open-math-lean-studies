@@ -6,6 +6,18 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* **[Current conditional upper bound](GEOMETRIC-REPRESENTATIVES.md).**
+  Under the stated aligned PA assumptions and the cited
+  rectangular multiplication bound,
+  $F(k,n)=O((k+2)^{7/4}\log^{17/4}(k+4))$ uniformly in $n$.
+  A geometrically decreasing list of comparisons at each
+  level shares first discrepancies, using one adaptive
+  numerical pool across all levels. The simultaneous
+  literal price now determines the logarithmic factor.
+  [Finite checks](verify_geometric_representatives.py)
+  test both origin types and chains of up to eight pointers.
+  Neither a matching lower bound nor a compiled PA
+  implementation is supplied.
 * **[Why checker agreement must be specified](TEMPLATE-GUARD-SEPARATION.md).**
   The same raw checker can have an extensionally correct
   $\Delta_1$ representation agreeing provably on each fixed
@@ -49,7 +61,7 @@ notes and do not establish that full joint asymptotic.
   [Finite checks](verify_linear_run_chunks.py) test the
   open-tail stack substitutions and clock arithmetic.
 
-* **[Current conditional upper bound](REPRESENTATIVE-DESCENTS.md#3-one-arbitrary-pair).**
+* **[Earlier conditional upper bound](REPRESENTATIVE-DESCENTS.md#3-one-arbitrary-pair).**
   Under the stated aligned PA assumptions,
   $F(k,n)=O((k+2)^{179/100}\log^{121/100}(k+4))$ uniformly
   in $n$. Two rounds of shared first differences combine
