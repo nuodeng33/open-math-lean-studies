@@ -77,10 +77,10 @@
 [两条 Hankel 页](a-strict-hankel.md)的 \(D_\pm\) 再扣除本页与[直线外页](a-strict-off-line.md)，两端和扣出 \(-3-\eta\)，两端差扣出 0。尚待处理的只剩两条直线，记其未计部分为 \(B_\pm\)。于是
 \[
 \begin{aligned}
- 2I_A&=17-\eta+\operatorname{sgn}(A\tau)-L_{51}-n-e_0+
- 2\chi+J_5+J_6+2G_0+\operatorname{sgn}(CPQ\tau)+B_++B_-,\\
- B_+-B_-&=-\operatorname{sgn}(C Q)-(2+n)\operatorname{sgn}j
-          -2G_1-\operatorname{sgn}\tau+\operatorname{sgn}(C\tau).
+ 2I_A&=21-\eta+\operatorname{sgn}(A\tau)-L_{51}-n+
+ 2\chi+J_5+J_6+2G_0+B_++B_-,\\
+ B_+-B_-&=(2-n)\operatorname{sgn}j
+          -2G_1-\operatorname{sgn}\tau.
 \end{aligned}
 \]
 此处 \(A\) 恢复为 \(-2 f(0)\)，其它符号沿用两条 Hankel 页。

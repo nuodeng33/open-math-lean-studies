@@ -137,17 +137,16 @@
 将两式代入，并用[归一矩公式](a-strict-hankel.md)，得到全图恒等式
 \[
 \boxed{\begin{aligned}
-2 I_A={}&17-\eta+2\operatorname{sgn}(A\tau)-L_{51}-n
-          -e_0(1-\operatorname{sgn}(Q\tau))\\
+2 I_A={}&21-\eta+2\operatorname{sgn}(A\tau)-L_{51}-n
+          \\
       &\quad +2\chi+J_5+J_6+2G_0+2Z_9,\\
-2G_1={}&-\operatorname{sgn}(CQ)-(2+n)\operatorname{sgn}j
-                         +\operatorname{sgn}(C\tau).
+2G_1={}&(2-n)\operatorname{sgn}j.
 \end{aligned}}                                                        \tag{3}
 \]
-第二式来自[有向数恒定](a-horizontal-index.md)，是新的交叉检验条件。它不提供第一式中 \(G_0\) 的值。下列各页给出各量的定义。
+第二式来自[有向数恒定](a-horizontal-index.md)，是新的交叉检验条件。它不提供第一式中 \(G_0\) 的值。[更正记录与独立算例](a-index-audit.md)给出两处符号改正和交叉核查，[Lean](AIndexAssembly.lean)核验改正后的求和。下列各页给出各量的定义。
 
 * \(\eta=\operatorname{sgn}\bar R_{14}\)，\(C,Q,e_0\) 用[两条 Hankel 页](a-strict-hankel.md)的原始意义，\(e_0=\operatorname{sgn}(CP)\)。
 * \(L_{51}\) 是[首批极点页](a-cubic-ends.md)的 \(L\)，\(n,\chi\) 用[有限形状大 K 页](a-polar-axis.md)，\(J_5,J_6\) 用[小 K 页](a-zero-pencil.md)，\(G_0,G_1\) 用[倒数 g 页](a-reciprocal-g.md)。
 * \(Z_9\) 只取 (2) 中的九次代数。每个有贡献的实根只作一次判号。
 
-由有序提升，A 类有序复泛型次数至少 \(24338+2(3+2\cdot7+9\cdot3)=24426\)。[Lean](AQuadraticLineEnds.lean)核验首式二择与计数，矩阵、分支穷尽、级数、取向和拼合均为计算机辅助经典证明。全图有向公式已不含未知极点项。**尚未证明右侧对所有一般实冻结标签都不为零**。零有向数也不能推出无实电路。
+由有序提升，A 类有序复泛型次数至少 \(24338+2(3+2\cdot7+9\cdot3)=24426\)。[Lean](AQuadraticLineEnds.lean)核验首式二择与计数，矩阵、分支穷尽、级数、取向和拼合均为计算机辅助经典证明。全图有向公式已不含未知极点项。**尚未证明第一式右侧对所有一般实冻结标签都不为零**。零有向数也不能推出无实电路。

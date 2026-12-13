@@ -161,35 +161,38 @@ def linear12():
  K0=de/ep**2/rho**8
  w=alpha*W/rho**15
  coords=[K0,alpha*U/rho**14,w,alpha/rho**12,alpha**2*G/rho**24,1/rho**3,-Q*rho**3/4]
- src=sp.factor(sp.Matrix(coords).jacobian([U,W,G,Q,Z,d,rho]).det())
-
- # source has omitted r at column index 2, sign in last row cofactor positive.
+ aux=sp.Symbol("r_aux")
+ src=sp.factor(sp.Matrix([*coords,aux]).jacobian([U,W,aux,G,Q,Z,d,rho]).det())
+ assert src==3*d**5/(4*Z**18*rho**105)
+ # The auxiliary row is last and its independent variable is third.
  factor=sp.factor(src*K0**12*w*rho**345*alpha**(-26)*(-2/ep)*(-1)*rho**(-5-14*3))
- assert sp.cancel(factor+3*W*Z**32*rho**215/(2*d**8))==0
+ assert sp.cancel(factor-3*W*Z**32*rho**215/(2*d**8))==0
  ff=sp.Matrix([j0-Q,Z*A+d*(Z-Q-j0),d*(-9*Z+15*Q/4-3*j0/4)])
  sol={Q:j0,Z:j0/3,d:A/5}
  assert not any(ff.subs(sol).applyfunc(sp.factor)) and sp.factor(ff.jacobian([Q,Z,d]).det().subs(sol))==3*A*j0
  v=d*(-8*Z+4*Q-4*j0)
  lead=-4*Z**6/d
  assert sp.cancel((-v/lead).subs(sol)+486*A**2/(25*j0**5))==0
- assert sp.factor((-64)*ff.jacobian([Q,Z,d]).det()*(-36*v/rho)/factor).subs({W:-2,**sol}).factor()==-sp.Rational(11384956040305711104,1953125)*A**10/(j0**30*rho**216)
+ assert sp.factor((-64)*ff.jacobian([Q,Z,d]).det()*(-36*v/rho)/factor).subs({W:-2,**sol}).factor()==sp.Rational(11384956040305711104,1953125)*A**10/(j0**30*rho**216)
 
 def quad12():
  ep=r**2*Z/S
  de=r**6*d
  alpha=de/ep**3
  coords,mul=raw(True,r,ep,r**5*Q,alpha,U,W,G*r**6)
- src=sp.factor(coords.jacobian([U,W,G,Q,Z,d,r]).det())
+ aux=sp.Symbol("r_aux")
+ src=sp.factor(sp.Matrix([*coords,aux]).jacobian([U,W,aux,G,Q,Z,d,r]).det())
+ assert src==-S**17*d**5/(2*Z**18*r**66)
  factor=sp.factor(src*mul*(-2/ep)*r**(-5-11*3-9))
  ff=sp.Matrix([j0-Q,A*Z/S+G*(j0-Q)+d*(-2*Q-Z/4),G*(j0-Q-Z)+d*(11*Q/4+j0/4+5*Z/4),-4*(G+d)*S])
  sol={Q:j0,Z:-4*j0/3,G:4*A/(5*S),d:-4*A/(5*S)}
  v=-2*G*Z+d*(4*Q-4*j0)
  lead=-4*(Z/S)**6/d
  jac=sp.factor(ff.jacobian([G,Q,Z,d]).det().subs(sol))
- assert sp.cancel(factor+U*Z**32*r**143/(S**33*d**8))==0
+ assert sp.cancel(factor-U*Z**32*r**143/(S**33*d**8))==0
  assert not any(ff.subs(sol).applyfunc(sp.factor)) and jac==12*A*j0
  assert sp.cancel((-v/lead).subs(sol)+243*A**2*S**4/(3200*j0**5))==0
- assert sp.factor(4*jac*(-24*v/r)/factor).subs({U:-2,**sol}).factor()==-sp.Rational(5559060566555523,268435456000000000)*A**10*S**24/(j0**30*r**144)
+ assert sp.factor(4*jac*(-24*v/r)/factor).subs({U:-2,**sol}).factor()==sp.Rational(5559060566555523,268435456000000000)*A**10*S**24/(j0**30*r**144)
 
 
 def wide_sign():

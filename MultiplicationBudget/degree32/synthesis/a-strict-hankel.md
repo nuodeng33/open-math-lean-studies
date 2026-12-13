@@ -93,7 +93,9 @@
 | 图 | \(\operatorname{sgn}R_3\) | 对 \(I_A\) 的贡献 |
 |---|---|---|
 |一次| \(\operatorname{sgn}y\) | \(+1\) |
-|二次| \(-\operatorname{sgn}(PQ)\) | \(\operatorname{sgn}(C P Q\tau)\) |
+|二次| \(-\operatorname{sgn}(PQ)\) | \(\operatorname{sgn}(C P)=e_0\) |
+
+二次图比值的首项为 \(13C\tau^7/(16P Q^3s^{54})\)。这里 \(s^{54}=t^{27}\)，在 \(t<0\) 时为负。用 \(Q\tau t>0\) 得符号为 \(\operatorname{sgn}(CP)\)，见[符号核验](AIndexAssembly.lean)。
 
 [Lean](AStrictHankel.lean)核验两个行列式化简与一次图的恢复方程。上述穷尽、级数和定向为计算机辅助经典证明。有序复次数下界为 \(23768+2(11+13)=23816\)。
 
@@ -102,10 +104,10 @@
 现在只须处理物理 \(K\to0,\ |K|\ge|R_{15}^{\rm phys}|\)，且 \(u,w,\ell=O(K)\)，\(g\) 任意。把该区域扣除旧的 56 与 148 两批之后的两端贡献记 \(D_+,D_-\)。以前页的 \(C_\pm\) 替换得
 \[
 \begin{aligned}
- 2 I_A&=20+\operatorname{sgn}(A\tau)-L_{51}-n-e_0+
-   2\chi+J_5+J_6+2G_0+\operatorname{sgn}(CPQ\tau)+D_++D_-,\\
- D_+-D_-&=-\operatorname{sgn}(C Q)-(2+n)\operatorname{sgn}j
-          -2G_1-\operatorname{sgn}\tau+\operatorname{sgn}(C\tau).
+ 2 I_A&=24+\operatorname{sgn}(A\tau)-L_{51}-n+
+   2\chi+J_5+J_6+2G_0+D_++D_-,\\
+ D_+-D_-&=(2-n)\operatorname{sgn}j
+          -2G_1-\operatorname{sgn}\tau.
 \end{aligned}
 \]
 这里用 \(\operatorname{sgn}(\tau\det M_D)=\operatorname{sgn}(CQ)\)。
