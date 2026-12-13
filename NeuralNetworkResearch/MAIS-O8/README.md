@@ -55,6 +55,13 @@ No new publication is claimed. The main question remains open.
   have null infinitely reversing basins at every positive
   diversity for sufficiently small fixed steps. Both
   use the actual signs on the exceptional masks.
+* **[Rational switching without a ratio restriction](ODD-RETURN-WINDOWS.md).**
+  For a bounded, eventually fixed-sign survivor with one
+  recurring gate, a rational slope fraction suffices for
+  nullity under the stated hypotheses, including at central
+  odd denominators. The new weight estimate controls a
+  backward departure following a backward reset. It also
+  covers the window where the leading reset drift vanishes.
 * **[Single limiting tie on a bounded positive-readout tail](SINGLE-SWITCH-SIZE.md).**
   At any length with nonnegative limiting probe and one
   tied training input the jump to transverse ratio is at
