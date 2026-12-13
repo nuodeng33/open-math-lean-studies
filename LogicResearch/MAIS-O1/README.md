@@ -6,6 +6,14 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* **[Current conditional upper bound](PACKED-EXIT-MARKERS.md#5-conditional-written-bound).**
+  Under the stated aligned PA assumptions,
+  $F(k,n)=O((k+2)^{9/5}\log^{21/5}(k+4))$ uniformly in $n$.
+  All exit fields share one path address, and sparse contributing
+  pieces share one marker per job and stride. Their actual
+  clipped prefixes are essential. The same estimate applies
+  at the reflection cutoff. The matching lower comparison
+  and the PA implementation remain open.
 * **[Pooled path-count checks](POOLED-PATH-CHECKS.md).**
   Combining the digit products for all calls and adapting
   the comparison bands to the rule counts gives a one-row
