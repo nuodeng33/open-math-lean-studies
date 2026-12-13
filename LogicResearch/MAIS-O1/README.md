@@ -6,7 +6,12 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
-* **[Current conditional bound using rectangular products](RECTANGULAR-DIGIT-PRODUCTS.md).**
+* **[Pooled path-count checks](POOLED-PATH-CHECKS.md).**
+  Combining the digit products for all calls and adapting
+  the comparison bands to the rule counts gives a one-row
+  bound of $O(m^{9/5}L^2)$ units. This includes adaptive
+  restarts and uses the stated arithmetic assumptions.
+* **[Conditional bound using rectangular products](RECTANGULAR-DIGIT-PRODUCTS.md).**
   Under the stated aligned PA assumptions, the written bound
   is $F(k,n)=O((k+2)^{11/6}\log^{25/6}(k+4))$ uniformly in $n$.
   The path verifier uses $O(m^{33/20})$ gates. This still
