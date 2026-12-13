@@ -6,6 +6,17 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* **[Why checker agreement must be specified](TEMPLATE-GUARD-SEPARATION.md).**
+  The same raw checker can have an extensionally correct
+  $\Delta_1$ representation agreeing provably on each fixed
+  formula's entire numeral-substitution family and satisfying
+  ordinary derivability, yet its reflection overhead can
+  exceed a prescribed primitive-recursive rate at linear
+  budgets. This changes the formula inside the box and
+  can violate the standing expansion bound. It gives no
+  such speedup for the intended natural predicate.
+  [Finite checks](verify_template_guard.py) exercise the
+  implication counts, countdown and append costs only.
 * **[Long intervals of simultaneous failure](INTERVAL-ESTIMATE-FAILURE.md).**
   Every binary polynomial-time row-bounded estimate with
   sublinear row advice, even with a fixed computable correction,
