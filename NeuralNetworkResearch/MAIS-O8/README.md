@@ -8,6 +8,13 @@ No new publication is claimed. The main question remains open.
 
 ## Current results and proof dependencies
 
+* **[A positive normalized margin at large norm](POSITIVE-MARGIN-ESCAPE.md).**
+  At any finite width and any fixed step, for each
+  $\delta>0$ one sufficiently large state with every
+  training margin at least $\delta\|\Theta\|^2$ forces
+  divergence with square-summable motion and probe
+  logit tending to minus infinity. This is a sufficient
+  condition. The size threshold is not numerical.
 * **[Finite exceptional sets at width one](FINITE-EXCEPTION-SELECTION.md).**
   At every integer $L\ge4$, the ordinary
   selection limit exists at sufficiently small fixed
