@@ -8,6 +8,17 @@ No new publication is claimed. The main question remains open.
 
 ## Current results and proof dependencies
 
+* **[Loss decay with at most two unbounded reversing rows](TWO-REVERSER-ESCAPE.md).**
+  At any finite width and any fixed positive step, for
+  positive diversity off finite-time readout zeros, if loss
+  tends to zero and at most two unbounded rows change sign
+  infinitely often, then all unbounded rows eventually lock,
+  the full direction converges and the probe tends to minus
+  infinity. A [squared residual test](SQUARED-RESIDUAL-ESCAPE.md)
+  gives another sufficient condition without a reversal count.
+  [Exact local checks](verify_o8_two_reverser_escape.py)
+  cover cone steps, orientation switches and excursion inequalities.
+  Neither hypothesis is automatic for arbitrary initializations.
 * **[All positive diversities at lengths seven and eight](L78-SELECTION.md).**
   At width one and sufficiently small fixed steps, the
   ordinary limit exists. For every rational diversity only
