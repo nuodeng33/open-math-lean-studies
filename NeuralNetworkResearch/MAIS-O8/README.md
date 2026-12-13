@@ -8,6 +8,15 @@ No new publication is claimed. The main question remains open.
 
 ## Current results and proof dependencies
 
+* **[Vanishing loss with at most three unbounded rows](THREE-REVERSER-ESCAPE.md).**
+  At arbitrary fixed step and positive diversity, off finite
+  readout zeros, vanishing training loss implies escape when
+  at most three rows are unbounded. This includes width three
+  without any reversal hypothesis. The [narrow-band comparison](NARROW-READOUT-BANDS.md)
+  allows arbitrarily large hidden vectors relative to the readout.
+  [Rational checks](verify_o8_narrow_readout_bands.py) cover
+  interpolation, exclusive motion and both partition budgets.
+  The probability of loss decay is still unknown.
 * **[Loss decay with at most two unbounded reversing rows](TWO-REVERSER-ESCAPE.md).**
   At any finite width and any fixed positive step, for
   positive diversity off finite-time readout zeros, if loss
