@@ -47,8 +47,8 @@ Indeed it gives entry for some $\delta$, and the conclusions
 give such a sequence. No quantitative value for $N_0$ is
 obtained here.
 
-For $m\ge2$ this describes an open set of positive Gaussian
-probability at every scale. Take $v=(0,-1,1)$ and put the
+For $m\ge2$ the entry set contains a nonempty open subset
+of positive Gaussian probability at every scale. Take $v=(0,-1,1)$ and put the
 first two normalized rows at
 $(1/2,v/(2\sqrt2))$, $(-1/2,-v/(2\sqrt2))$, with any
 other rows zero. The joint norm is one and every normalized

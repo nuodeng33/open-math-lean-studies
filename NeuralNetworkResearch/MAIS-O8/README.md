@@ -8,6 +8,15 @@ No new publication is claimed. The main question remains open.
 
 ## Current results and proof dependencies
 
+* **[Logarithmic entry at any finite width and step](LOGARITHMIC-MARGIN-ENTRY.md).**
+  If all training margins reach $32\log N$ together at
+  a sufficiently large parameter norm $N$, then the
+  [normalized minimum tends to a positive level](POSITIVE-MARGIN-LEVELS.md)
+  and the minimum raw training margin is
+  $\log k+\log\log k+O(1)$. A [two-row cover of each label](DIAGONAL-COVER-MARGIN.md)
+  gives a width-independent lower bound $\sqrt3/8$ on the
+  limiting level and a strictly negative normalized probe.
+  The norm threshold is not evaluated.
 * **[A positive normalized margin at large norm](POSITIVE-MARGIN-ESCAPE.md).**
   At any finite width and any fixed step, for each
   $\delta>0$ one sufficiently large state with every
