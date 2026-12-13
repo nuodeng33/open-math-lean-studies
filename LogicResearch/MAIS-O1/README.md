@@ -6,7 +6,16 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
-* **[Current conditional upper bound](PACKED-EXIT-MARKERS.md#5-conditional-written-bound).**
+* **[Current conditional upper bound](REPRESENTATIVE-DESCENTS.md#3-one-arbitrary-pair).**
+  Under the stated aligned PA assumptions,
+  $F(k,n)=O((k+2)^{179/100}\log^{121/100}(k+4))$ uniformly
+  in $n$. Two rounds of shared first differences combine
+  with the [neighbor pattern at a dense fork](TRIE-FORK-OFFSETS.md).
+  The simultaneous literal price is now $O(m^{7/4}L^5)$
+  units. The one-row arithmetic comparison dominates.
+  Neither the matching lower bound nor compilation of
+  the underlying PA templates is supplied here.
+* **[Earlier conditional upper bound](PACKED-EXIT-MARKERS.md#5-conditional-written-bound).**
   Under the stated aligned PA assumptions,
   $F(k,n)=O((k+2)^{9/5}\log^{21/5}(k+4))$ uniformly in $n$.
   All exit fields share one path address, and sparse contributing
