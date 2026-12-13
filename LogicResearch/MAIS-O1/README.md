@@ -6,6 +6,14 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* **[Near-equal proof lengths](NEAR-EQUAL-PROOF-COSTS.md).**
+  The time obstruction persists even when each qualifying
+  sentence must fit **both** proof budgets, exceed any
+  computable length threshold in $n$ and have additive
+  length gap at most $b(\rho)g(\rho)$, with $b$ the bit
+  length bound and $g$ any unbounded nondecreasing computable
+  positive integer function. No large reflection speedup
+  is needed for this computational lower bound.
 * **[Time to estimate the joint profile](BUDGET-TIME-LOWER.md).**
   Any uniform constant-factor estimate of $F(k,n)$ by a
   binary-output multitape algorithm takes $\Omega(k)$ time
