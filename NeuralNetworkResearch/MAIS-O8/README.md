@@ -8,6 +8,13 @@ No new publication is claimed. The main question remains open.
 
 ## Current results and proof dependencies
 
+* **[All positive diversities at lengths seven and eight](L78-SELECTION.md).**
+  At width one and sufficiently small fixed steps, the
+  ordinary limit exists. For every rational diversity only
+  positive-probe first deaths contribute. The [suffix-middle
+  proof](SUFFIX-MIDDLES.md) addresses 32 directions left
+  by the general sieve. The stronger two-sided computation
+  still has separate conditions.
 * **[Logarithmic entry at any finite width and step](LOGARITHMIC-MARGIN-ENTRY.md).**
   If all training margins reach $32\log N$ together at
   a sufficiently large parameter norm $N$, then the
@@ -767,7 +774,7 @@ No new publication is claimed. The main question remains open.
 
 Use a positive diversity and the sufficiently small fixed
 step hypotheses for the width-one verdict. These include
-every diversity at lengths four through six, and at any
+every diversity at lengths four through eight, and at any
 length all diversities outside $E_+$ of the
 [finite-exception theorem](FINITE-EXCEPTION-SELECTION.md).
 Let $\tau$ be the first iterate with at most one train-live unit,
@@ -798,7 +805,8 @@ or signed separator summability otherwise). At zero offset apply the
 single-neuron verdict. Write $\mathcal B_\tau$ for the bounded
 switching event in that theorem applied to the survivor at
 reset. It can be taken empty up to null sets at length four,
-at rational diversity outside $E_+$ and in the real interval
+at rational diversity through length eight or outside $E_+$,
+and in the real interval
 of the two-sided computation result. Thus, writing $f_k$ for
 the total probe,
 \[

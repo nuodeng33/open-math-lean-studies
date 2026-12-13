@@ -14,7 +14,11 @@ that step, with no limit in $\eta$.
 At lengths four through six the earlier proofs for
 [length four](LENGTH-FOUR-SELECTION.md) and
 [lengths five and six](L56-SELECTION-REDUCTION.md)
-already give existence without any exceptions.
+already give existence without any exceptions. The
+[additional analysis of lengths seven and eight](L78-SELECTION.md)
+also removes the exceptions for existence and the rational
+first-death formula there. The lists below retain their
+original definitions for reproducibility.
 
 ## 1. Statement
 
