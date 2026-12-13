@@ -8,6 +8,18 @@ No new publication is claimed. The main question remains open.
 
 ## Current results and proof dependencies
 
+* **[A necessary two-row obstruction at any finite width](TWO-INFINITE-MOVEMENTS.md).**
+  At positive diversity and sufficiently small fixed steps,
+  failure of eventual strict probe selection on an unbounded
+  path requires at least two rows that each reverse infinitely
+  often and have divergent squared hidden movement, up to a
+  null set. On bounded paths, absence of such a pair gives
+  full parameter convergence but still leaves a zero probe
+  limit to analyze. The [absolute](SUMMABLE-RESIDUAL-PERTURBATIONS.md)
+  and [square-root](SQUARE-ROOT-RESIDUAL-ERRORS.md) perturbation
+  estimates keep the error in the actual vertex residuals.
+  [Exact checks](verify_o8_residual_perturbations.py) cover the
+  envelope, logistic comparisons and movement bounds.
 * **[A count of strict errors outside the tested rows](UNCOVERED-ERROR-COUNT.md).**
   At any fixed width, positive diversity and sufficiently small
   fixed steps, with at least one permanently tested row and
