@@ -208,6 +208,7 @@ ALGEBRA_SCRIPTS = (
     "a_index_zero.py",
     "a_index_lines.py",
     "a_uniform_pencil.py",
+    "a_exterior.py",
     "c_finite_projection.py",
     "c_constant_projection.py",
     "c_horizontal_null.py",
