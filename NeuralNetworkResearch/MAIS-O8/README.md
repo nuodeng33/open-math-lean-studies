@@ -8,6 +8,8 @@ No new publication is claimed. The main question remains open.
 
 ## Current results and proof dependencies
 
+See [the comparison of overlapping results](#relation-to-earlier-proofs) for the scope of the reversal estimates.
+
 * **[Width two before the first test or death](WIDTH-TWO-FIRST-EVENT.md).**
   At lengths 4–8 for every positive diversity, and for other
   lengths outside the stated finite exceptional lists, existence
@@ -1019,6 +1021,35 @@ python -B verify_o8_canceled_wrong.py
 python -B verify_o8_cancellation_switches.py
 python -B verify_tilted_probe.py
 ~~~
+
+## Relation to earlier proofs
+
+The [additive charge](ADDITIVE-REVERSAL-CHARGE.md)
+(commit `62d062a`) already proves the outside-logit
+estimate and the comparison with multiple unbounded
+fixed-sign partners. The [window proof](OUTSIDE-LOGIT-FORCING.md)
+uses a different large-gate argument for the same charge.
+These count once. The [earlier residual comparison](SQUARE-SUMMABLE-RESIDUAL-ERRORS.md)
+(commit `8b4fcba`) gives the squared-error control
+and the unbounded verdict with at most one infinitely
+reversing survivor. The [absolute-error](SUMMABLE-RESIDUAL-PERTURBATIONS.md)
+and [square-root](SQUARE-ROOT-RESIDUAL-ERRORS.md) routes
+overlap with that result. In particular for
+$e=\sum_i|\beta_i-\beta_i^\circ|$ the old $e^2$ charge
+already follows from either of those summability hypotheses.
+
+For the [two-row obstruction](TWO-INFINITE-MOVEMENTS.md)
+the additional steps are the summation over gates **before**
+squaring, using bounded hidden vectors, and retaining the
+negative movement terms in the zero-charge case. The first
+gives $e^2\le C_{\rm path}\sum_j a_j^2R_j^2$ for the
+omitted group by finite-dimensional Cauchy–Schwarz.
+It replaces $\sum_k a_j^2R_j<\infty$ in the earlier
+application by finite squared hidden movement, allowing
+smaller active masses. The second also yields the stated
+bounded-trajectory conclusion. The strict verdict for a
+bounded trajectory with zero limiting probe still requires
+separate analysis.
 
 ## Publication decision
 

@@ -1,5 +1,10 @@
 # O8 — two rows with divergent squared hidden movement are necessary
 
+[The original squared-error comparison](SQUARE-SUMMABLE-RESIDUAL-ERRORS.md)
+already supplies the perturbation estimate for small
+residual errors. See [the scope comparison](README.md#relation-to-earlier-proofs)
+for the changed hypotheses in the application.
+
 In the original simultaneous iteration let
 \[
              E_j=\sum_{k\ge0}\|u_{j,k+1}-u_{j,k}\|^2 .

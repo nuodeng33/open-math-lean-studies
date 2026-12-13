@@ -1,5 +1,9 @@
 # O8 — a reversing row can be charged to the outside logits alone
 
+This is an alternative proof of the estimate in
+[the earlier additive argument](ADDITIVE-REVERSAL-CHARGE.md),
+using a time window for large outside gates.
+
 Use the [forcing proof](FORCED-REVERSAL-BUDGET.md), denoted
 by **F** below. Use its $L\ge4$, positive diversity,
 fixed positive step, $B=2L+1$, $\omega_*=\min_j\omega_j$,
