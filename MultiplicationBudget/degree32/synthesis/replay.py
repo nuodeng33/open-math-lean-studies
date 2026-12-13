@@ -200,6 +200,7 @@ ALGEBRA_SCRIPTS = (
     "a_strict_hankel.py",
     "a_strict_off_line.py",
     "a_linear_outer.py",
+    "a_linear_line.py",
     "c_finite_projection.py",
     "c_constant_projection.py",
     "c_horizontal_null.py",
