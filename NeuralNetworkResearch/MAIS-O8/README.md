@@ -8,6 +8,17 @@ No new publication is claimed. The main question remains open.
 
 ## Current results and proof dependencies
 
+* **[Finite exceptional sets at width one](FINITE-EXCEPTION-SELECTION.md).**
+  For every $L\ge7$ except $8,13,14,16$, the ordinary
+  selection limit exists at sufficiently small fixed
+  steps outside a finite list of rational diversities.
+  For rational diversity outside a second finite list
+  the first-death probability is computable to arbitrary
+  accuracy, under the same type of step promise. There is
+  also an explicit open interval at zero for real diversity.
+  At lengths 7, 9, 10 and 11 both 2% and 20% admit the
+  two-sided computation. The four omitted lengths require
+  further persistent-ray analysis.
 * At zero diversity the [finite-decision argument](ZERO-DIVERSITY-FINITE-DECISION.md)
   covers arbitrary widths and positive steps, with an almost-sure
   terminating decision and a probability approximation procedure.
@@ -726,7 +737,7 @@ No new publication is claimed. The main question remains open.
   with $\sigma,\theta$ the smaller and larger eigenvalues
   of $Q$. The remaining sector there has $h_2/h_1=O(\theta)$.
 * The remaining tasks include unrestricted interacting survivors,
-  other lengths, larger steps and effective
+  lengths and diversities outside the results above, larger steps and effective
   evaluation at positive diversity. The new results are classical
   and have no end-to-end Lean certificate. Independent AI proof
   checks covered the all-length probe lemma, alternation, two-step
