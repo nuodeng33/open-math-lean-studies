@@ -6,6 +6,14 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [A second anchor for first discrepancies](SECOND-ANCHOR.md)
+  lowers the one-row estimate to $O(m^{1.734} L^4)$ units.
+  [Comparing boundary paths](HASHED-CONTRIBUTOR-PATHS.md)
+  finds the winning contributing turn and its neighbor in
+  $O(m^{5/3}L^4)$ units. Recovering all required offsets
+  is a separate cost. See the
+  [two-anchor replay](verify_second_anchor.py) and the
+  [path comparison replay](verify_hashed_contributor_paths.py).
 * **[Current conditional upper bound](GEOMETRIC-REPRESENTATIVES.md).**
   Under the stated aligned PA assumptions and the cited
   rectangular multiplication bound,
