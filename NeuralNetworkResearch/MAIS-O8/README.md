@@ -15,8 +15,18 @@ No new publication is claimed. The main question remains open.
   proof](SUFFIX-MIDDLES.md) addresses 32 directions left
   by the general sieve. The stronger two-sided computation
   still has separate conditions.
+* **[Six times the logarithm of the norm](SIX-LOG-ENTRY.md).**
+  For positive diversity, any fixed step and any finite
+  width, it suffices that every signed training logit be
+  at least $6\log N$ at one sufficiently large norm $N$.
+  Then the full direction and normalized margin converge,
+  and the limit of the probe logit divided by $\log k$ is
+  at most $-h/(h+1)$, $h=\lceil L/2\rceil$. This uses
+  [a relative hidden gain](RELATIVE-HIDDEN-GAIN.md) to
+  reduce the previous coefficient 32. Entry from arbitrary
+  initializations remains open.
 * **[Full direction after escape](DIRECTION-CONVERGENCE.md).**
-  Under the entry criterion below, the entire parameter
+  Under either logarithmic entry criterion, the entire parameter
   vector divided by its norm converges. The proof gives
   an algebraic bound on the margin deficit and an
   $O((\log\log k)^{-1/(3m+4)})$ directional error bound.
