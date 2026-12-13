@@ -10,6 +10,22 @@ No new publication is claimed. The main question remains open.
 
 See [the comparison of overlapping results](#relation-to-earlier-proofs) for the scope of the reversal estimates.
 
+* **[What large readouts require](RESIDUAL-WINDOWS-AT-LARGE-READOUTS.md).**
+  At width two, positive diversity and $0<\eta<(2L+1)^{-2}$,
+  bounded training logits force bounded readouts, including
+  under cancellation. More generally, under the stated
+  margin condition, unbounded readouts require arbitrarily
+  long windows in residual time with arbitrarily small
+  cumulative readout-weighted active mass. The proof covers
+  nonvanishing steps in residual time.
+* **[A uniform bound above a rank threshold](BOUNDED-PRODUCT-ABOVE-RANK-THRESHOLD.md).**
+  At width two with bounded training logits, both rows live
+  and any fixed step, $P\|a\|$ is uniformly bounded where
+  the smaller singular value of the training activation
+  matrix exceeds a fixed threshold. No normalization of
+  that singular value is needed.
+  [Finite checks](verify_o8_residual_windows.py) cover
+  identities from both proofs.
 * **[Loss oscillation on bounded-logit escape](LOSS-OSCILLATION-ON-ESCAPE.md).**
   At width two, positive diversity and $0<\eta<(2L+1)^{-2}$,
   almost surely a largest training activation tending to
