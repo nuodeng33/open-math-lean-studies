@@ -124,7 +124,7 @@ def wide_signs():
     a=diag(aa,-6)
     assert a.derivative(14)==4*Z**9
     h=[o]
-    for i in range(1,10):
+    for i in range(1,12):
         val=zz if i==1 else v[23-i]
         h.append((val*Z**i+Z**(i-1)*(o if i==1 else v[35-i])
                   -sum((h[j]*h[i-j] for j in range(1,i)),zz))/2)
@@ -132,6 +132,11 @@ def wide_signs():
     def collapse(poly):
         assert not poly.derivative(14).derivative(14)
         return poly*a.derivative(14)-poly.derivative(14)*a
+    # Replace the two coefficients by the next two square-root slots.
+    h10,h11=[sub(h[i],{18:J+3*v[20]*v[21]/4}) for i in (10,11)]
+    raw=diag(bb,-9)
+    assert not collapse(raw.subs({0:0})-4*h11-2*h10)
+    assert not collapse(raw.derivative(0).derivative(0).subs({0:0})/2+10*h10)
     b=collapse(diag(bb,-9))
     c=collapse(diag(cc,-9))
     b0=b.subs({0:0})

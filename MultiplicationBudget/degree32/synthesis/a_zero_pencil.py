@@ -104,6 +104,7 @@ def finite_ell():
     assert sp.cancel(G.diff(names[30])-2*H*U/τ)==0
     assert not F.has(names[30])
     print("Unit ell: two row jets, two pivots and the sextic checked.")
+    return p6.as_expr(),sp.cancel(G*U**4)
 
 
 def quintic():
@@ -133,6 +134,7 @@ def quintic():
     jac=sp.Matrix(ps[1:6]).jacobian([W,l1,h,b1,a1]).subs(sub)
     assert sp.expand(jac.det(method='berkowitz')-12*τ*U**9*d)==0
     print("Quintic, guards and signed pivot verified.")
+    return num,rem
 
 
 if __name__=="__main__":

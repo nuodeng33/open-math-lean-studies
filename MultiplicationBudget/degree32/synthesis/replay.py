@@ -205,6 +205,7 @@ ALGEBRA_SCRIPTS = (
     "a_g_244.py",
     "a_g_boundary.py",
     "a_g_small.py",
+    "a_index_zero.py",
     "c_finite_projection.py",
     "c_constant_projection.py",
     "c_horizontal_null.py",

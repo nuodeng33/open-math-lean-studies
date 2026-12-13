@@ -79,6 +79,7 @@ def exceptional():
     assert init[r].subs(rev).cancel()==S13*d/32
     assert ee[6].derivative(22)==2*ctx.gen(1)*ctx.gen(0)**3
     print("Critical u-axis: quadratic, 19/24 odd part and Jacobian checked.")
+    return M5,M6
 
 
 if __name__=="__main__":
