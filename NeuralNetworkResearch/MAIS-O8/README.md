@@ -50,6 +50,13 @@ No new publication is claimed. The main question remains open.
   At both 2% and 20% diversity only positive-probe first deaths
   contribute. At other diversities a bounded switching event may
   also contribute within the listed intervals.
+* **[Thin gates at every sufficiently large scale](RECORD-CONTACTS.md).**
+  At $\eta\ge64B^2L/\omega_*$ a single surviving row almost
+  surely reaches a correct gate of height $O(1/R)$ with
+  readout at least $cR$ between its first hits of $R$ and
+  $K R$, for every sufficiently large $R$. This finite
+  comparison allows sign changes, including return overshoots.
+  The probability of indefinitely repeated contacts is open.
 * **[One survivor at any positive step](ONE-ROW-RECORDS.md).**
   Its historical maximum training height is at most a constant
   times one plus the initial maximum and the historical maximum
