@@ -1,4 +1,5 @@
 """Exact affine exclusions for SINGLE-SWITCH-SIZE.md."""
+from fractions import Fraction as Q
 from verify_o8_bounded_offsets import data, sectors, n2, dot, cross, intersect
 
 
@@ -33,7 +34,7 @@ def small(L):
                     a = sign if j in J else -sign
                     constraints.append((a*dot(u, z), a*dot(v, z), True))
                 # change t=(1-eps)*L/eps to eps
-                result = intersect([(L*b, a-L*b, t) for a, b, t in constraints])
+                result = intersect([(Q(L*b), Q(a-L*b), t) for a, b, t in constraints])
                 if result:
                     live.append((x, H, T, result))
     assert not live, live
