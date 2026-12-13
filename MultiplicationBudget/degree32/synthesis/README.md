@@ -16,7 +16,7 @@
 
 [另一张四次换号边界](a-quartic-exceptional.md)在 \(R_{15}\ne0\) 的一般点贡献一次，有实横截分支。[去掉均值有限假设](a-finite-flag.md)后，规范前缀整的全部位对该目标除子的推前合计为奇数。若第五门四次因子整，[半差平方有极点](a-shift-high.md)和[趋零](a-shift-zero.md)两侧的奇贡献都已穷尽，合计为一。[四次因子的两项同尺度发散](a-joint-amplitude.md)已由整数理想证书和十阶展开排偶。[一次项主导区已全部排偶](a-linear-complete.md)，使用[共同上界](a-uniform-axis.md)、[四次位移排除](a-linear-quartic.md)和[单项式直线](a-linear-head.md)。在二次项严格主导的一侧，由[另一位移上界](a-quadratic-axis.md)、[大半差排除](a-quadratic-large.md)与[四次位移定理](a-quadratic-quartic.md)，物理半差平方只能趋零。[剩余直线定理](a-quadratic-line.md)与[直线上非退化点的排除](a-quadratic-regular.md)将待查中心压到一个点。[末点排除与完整范数定理](a-quadratic-endpoint.md)完成四种情形的拼合。
 
-**[C 类沿 \(Y_3\) 的完整判别式因子](c-horizontal-complete.md)**　判别式中依赖 \(Y_3\) 的奇因子恰为[三张已知的墙](c-signed-divisors.md)。[有限八次分类](c-finite-projection.md)去掉三个守卫，[仅常数发散](c-constant-projection.md)在高标签一般时排偶，[物理尺度](c-horizontal-null.md)只留严格四次项主导。提升读出平面的法向后，以两个五次行列式和四个一元 gcd 完成排除。不依赖 \(Y_3\) 的因子和整体符号还未确定。 [剩余因子的分离定理](c-mixed-vertical.md)证明去掉三张墙的本原方程后，余下因子可以写成关于 \(Y_5\) 和 \(Y_6\) 的两个单变量因子之积，其它高标签作系数。
+**[C 类沿 \(Y_3\) 的完整判别式因子](c-horizontal-complete.md)**　判别式中依赖 \(Y_3\) 的奇因子恰为[三张已知的墙](c-signed-divisors.md)。[有限八次分类](c-finite-projection.md)去掉三个守卫，[仅常数发散](c-constant-projection.md)在高标签一般时排偶，[物理尺度](c-horizontal-null.md)只留严格四次项主导。提升读出平面的法向后，以两个五次行列式和四个一元 gcd 完成排除。不依赖 \(Y_3\) 的因子和整体符号还未确定。 [剩余因子的分离定理](c-mixed-vertical.md)证明去掉三张墙的本原方程后，余下因子可以写成关于 \(Y_5\) 和 \(Y_6\) 的两个单变量因子之积，其它高标签作系数。[单独含 \(Y_5\) 的候选边界](c-fifth-normal.md)只有四次、二次两种主导尺度；两项并列时八次常数必须更大。
 
 [三组 A、C 实横截交](ac-transverse-signs.md)上，进一步得到[两张完整判别式的四种符号](ac-flag-signs.md)。两类的有序实原像数模四可独立取 0 或 2，同时为 0 模四仍不能判定实解数为零。
 

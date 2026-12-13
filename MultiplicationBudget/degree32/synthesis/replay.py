@@ -214,6 +214,7 @@ ALGEBRA_SCRIPTS = (
     "c_horizontal_null.py",
     "c_horizontal_complete.py",
     "c_mixed_vertical.py",
+    "c_fifth_normal.py",
     "abc_real_signs.py",
     "ac_transverse_signs.py",
     "ac_flag_signs.py",
