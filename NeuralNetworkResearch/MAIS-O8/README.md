@@ -15,6 +15,14 @@ No new publication is claimed. The main question remains open.
   proof](SUFFIX-MIDDLES.md) addresses 32 directions left
   by the general sieve. The stronger two-sided computation
   still has separate conditions.
+* **[Entry at four times the logarithm of the norm](FOUR-LOG-ENTRY.md).**
+  At positive diversity, arbitrary finite width and any
+  fixed positive step, it suffices to reach
+  $\min_i y_i f(x_i)\ge4\log N-\log\log N+C_0$
+  at sufficiently large norm $N$. The block endpoints
+  are median occurrences of frequent joint masks. This
+  improves the coefficient six in the earlier comparison.
+  The constants and the probability of entry remain open.
 * **[Six times the logarithm of the norm](SIX-LOG-ENTRY.md).**
   For positive diversity, any fixed step and any finite
   width, it suffices that every signed training logit be
@@ -26,7 +34,7 @@ No new publication is claimed. The main question remains open.
   reduce the previous coefficient 32. Entry from arbitrary
   initializations remains open.
 * **[Full direction after escape](DIRECTION-CONVERGENCE.md).**
-  Under either logarithmic entry criterion, the entire parameter
+  Under any of these logarithmic entry criteria, the entire parameter
   vector divided by its norm converges. The proof gives
   an algebraic bound on the margin deficit and an
   $O((\log\log k)^{-1/(3m+4)})$ directional error bound.
