@@ -215,6 +215,7 @@ ALGEBRA_SCRIPTS = (
     "a_ten_lines.py",
     "a_ten_limits.py",
     "a_ten_special.py",
+    "a_quadric_infinity.py",
     "a_real_norm.py",
     "a_uniform_pencil.py",
     "a_exterior.py",
