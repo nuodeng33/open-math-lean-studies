@@ -209,6 +209,8 @@ ALGEBRA_SCRIPTS = (
     "a_index_lines.py",
     "a_real_strip.py",
     "a_wall_ratio.py",
+    "a_nine_height.py",
+    "a_nine_sign.py",
     "a_real_norm.py",
     "a_uniform_pencil.py",
     "a_exterior.py",
