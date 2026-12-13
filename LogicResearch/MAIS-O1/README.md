@@ -14,6 +14,11 @@ notes and do not establish that full joint asymptotic.
   clipped prefixes are essential. The same estimate applies
   at the reflection cutoff. The matching lower comparison
   and the PA implementation remain open.
+* [A first-hit locator from sampled cut suffixes](CUT-SUFFIX-LOCATOR.md)
+  costs $O(m^{7/4}L^4)$ literal units for arbitrary static
+  right endpoints, with signed graphs for starts and cuts.
+  It gives the winning fork and payload. Supplying positions
+  for joint aligned comparisons remains a separate charge.
 * **[Pooled path-count checks](POOLED-PATH-CHECKS.md).**
   Combining the digit products for all calls and adapting
   the comparison bands to the rule counts gives a one-row
