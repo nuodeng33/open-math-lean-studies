@@ -8,6 +8,16 @@ No new publication is claimed. The main question remains open.
 
 ## Current results and proof dependencies
 
+* **[A count of strict errors outside the tested rows](UNCOVERED-ERROR-COUNT.md).**
+  At any fixed width, positive diversity and sufficiently small
+  fixed steps, with at least one permanently tested row and
+  at most two other untested survivors, a small enough multiple
+  of $\eta^{-2}\log\log n$ errors on inputs outside all tested
+  rows suffices for eventual selection. Errors touching the
+  tested rows are unrestricted. A signed series of finite-time
+  probabilities isolates the remaining contribution to the
+  ordinary limit. [Finite checks](verify_o8_error_count.py)
+  cover changes of sign of the frozen sum and the error charges.
 * **[One remaining row at arbitrary width](ONE-REMAINING-ROW.md).**
   At positive diversity and sufficiently small fixed steps,
   once there is a permanently live locked row and at most
