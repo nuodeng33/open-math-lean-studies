@@ -10,6 +10,20 @@ No new publication is claimed. The main question remains open.
 
 See [the comparison of overlapping results](#relation-to-earlier-proofs) for the scope of the reversal estimates.
 
+* **[Near collisions of readout curvatures](CURVATURE-NEAR-COLLISIONS.md)**
+  and **[small positive overlap](SMALL-POSITIVE-OVERLAP.md)**.
+  At width two and positive diversity, suppose the maximum
+  training activation $P$ tends to infinity with bounded
+  logits and $\|a\|=o(P)$ (automatic at $\eta<(2L+1)^{-2}$).
+  Almost surely the two readout curvature eigenvalues come
+  within $O(P)$ infinitely often while their scale is
+  $P^2$. With both rows live there must also be arbitrarily
+  late full-rank states with a shared input and one positive
+  activation of size $O(P^{-3})$. These statements may use
+  **different** vertices. See the [gap checks](verify_o8_curvature_gap.py)
+  and [overlap checks](verify_o8_small_overlap.py).
+  The remaining cases include transitions between these
+  regimes, unbounded logits and returns to bounded activation.
 * **[What large readouts require](RESIDUAL-WINDOWS-AT-LARGE-READOUTS.md).**
   At width two, positive diversity and $0<\eta<(2L+1)^{-2}$,
   bounded training logits force bounded readouts, including
