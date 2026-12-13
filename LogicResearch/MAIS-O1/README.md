@@ -6,6 +6,16 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* **[Long intervals of simultaneous failure](INTERVAL-ESTIMATE-FAILURE.md).**
+  Every binary polynomial-time row-bounded estimate with
+  sublinear row advice, even with a fixed computable correction,
+  is beaten throughout exponentially many disjoint intervals
+  $[2^j,2^{2^{\lfloor j/r\rfloor}}]$ per sufficiently large
+  row. One near-equal-cost sentence witnesses each entire
+  interval. The budgets and overheads can be taken arbitrarily
+  far below saturation in the stated computable sense.
+  [Finite checks](verify_clause_intervals.py) exercise Boolean
+  gate clauses, input ranges and the exponent inequality.
 * **[Near-equal proof lengths](NEAR-EQUAL-PROOF-COSTS.md).**
   The time obstruction persists even when each qualifying
   sentence must fit **both** proof budgets, exceed any
