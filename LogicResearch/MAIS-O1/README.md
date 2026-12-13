@@ -6,6 +6,15 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* **[Current conditional upper bound](FRESH-RANK-MARKERS.md#7-assembly-and-scope).**
+  Under the stated aligned PA assumptions and the external
+  rectangular multiplication bound, the written charge is
+  $F(k,n)=O((k+2)^{87/50}\log^{213/50}(k+4))$ uniformly
+  in $n$. The simultaneous estimate combines the ranks
+  of fresh labels with the two path reductions below.
+  [Finite checks](verify_fresh_rank_markers.py) cover
+  the selector and offset arithmetic. A matching lower
+  comparison and the PA implementation remain open.
 * [Shared first positions in dense prefixes](DENSE-PREFIX-POSITIONS.md)
   assign the turns of an endpoint path to blocks of consecutive
   rule slots. For maximum gap and fresh count $O(m^{.26})$
@@ -20,7 +29,7 @@ notes and do not establish that full joint asymptotic.
   is a separate cost. See the
   [two-anchor replay](verify_second_anchor.py) and the
   [path comparison replay](verify_hashed_contributor_paths.py).
-* **[Current conditional upper bound](GEOMETRIC-REPRESENTATIVES.md).**
+* **[Earlier conditional upper bound](GEOMETRIC-REPRESENTATIVES.md).**
   Under the stated aligned PA assumptions and the cited
   rectangular multiplication bound,
   $F(k,n)=O((k+2)^{7/4}\log^{17/4}(k+4))$ uniformly in $n$.
