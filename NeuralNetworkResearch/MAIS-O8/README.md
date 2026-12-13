@@ -10,6 +10,17 @@ No new publication is claimed. The main question remains open.
 
 See [the comparison of overlapping results](#relation-to-earlier-proofs) for the scope of the reversal estimates.
 
+* **[Loss oscillation on bounded-logit escape](LOSS-OSCILLATION-ON-ESCAPE.md).**
+  At width two, positive diversity and $0<\eta<(2L+1)^{-2}$,
+  almost surely a largest training activation tending to
+  infinity with bounded logits requires loss oscillation of
+  a fixed positive size for each logit bound. This allows
+  cancellation. At any finite width and step with bounded
+  logits, [a positive fraction of readout energy](ENERGY-NEAR-RANK-DEFICIENCY.md)
+  on unbounded trajectories occurs below a fixed threshold
+  for the least singular value of the activation matrix.
+  [Finite checks](verify_o8_rank_energy.py) cover the scaled
+  identities, endpoints and logit pairing.
 * **[Divergent maximum training activation at width two](MOVING-READOUT-DIRECTION.md).**
   At positive diversity and any fixed step, almost surely
   $P_n\to\infty$ implies $\limsup P_n\|a_n\|=\infty$, where
