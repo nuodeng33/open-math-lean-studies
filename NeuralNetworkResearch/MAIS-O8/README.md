@@ -10,6 +10,17 @@ No new publication is claimed. The main question remains open.
 
 See [the comparison of overlapping results](#relation-to-earlier-proofs) for the scope of the reversal estimates.
 
+* **[Divergent maximum training activation at width two](MOVING-READOUT-DIRECTION.md).**
+  At positive diversity and any fixed step, almost surely
+  $P_n\to\infty$ implies $\limsup P_n\|a_n\|=\infty$, where
+  $P_n$ is the largest training activation over both rows.
+  This covers changing masks and changes of the leading row.
+  Under a bounded product the proof first establishes
+  [convergence of the training logits](DIVERGENT-SCALE-LOGITS.md)
+  and [loss of full rank after normalization](FULL-RANK-PASSAGES.md)
+  at any fixed finite width. The probability argument tracks
+  a moving readout direction when only one singular value
+  remains large.
 * **[Unequal activation scales](CLIPPED-SECANT-CURVATURE.md).**
   At width two with positive diversity and any fixed step,
   write $P=Z_l$ for the maximum training activation of a row
