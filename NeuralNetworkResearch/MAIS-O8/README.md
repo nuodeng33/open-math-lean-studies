@@ -15,6 +15,12 @@ No new publication is claimed. The main question remains open.
   proof](SUFFIX-MIDDLES.md) addresses 32 directions left
   by the general sieve. The stronger two-sided computation
   still has separate conditions.
+* **[Full direction after escape](DIRECTION-CONVERGENCE.md).**
+  Under the entry criterion below, the entire parameter
+  vector divided by its norm converges. The proof gives
+  an algebraic bound on the margin deficit and an
+  $O((\log\log k)^{-1/(3m+4)})$ directional error bound.
+  It allows changes of training masks throughout.
 * **[Logarithmic entry at any finite width and step](LOGARITHMIC-MARGIN-ENTRY.md).**
   If all training margins reach $32\log N$ together at
   a sufficiently large parameter norm $N$, then the
