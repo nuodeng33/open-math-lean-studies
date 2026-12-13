@@ -50,6 +50,12 @@ No new publication is claimed. The main question remains open.
   At both 2% and 20% diversity only positive-probe first deaths
   contribute. At other diversities a bounded switching event may
   also contribute within the listed intervals.
+* **[The equal neutral one-gate case](NEUTRAL-RADIAL-BOUND.md).**
+  With opposite slopes, equal gradient norms and neutral
+  curvature, projection to the next side change rules out
+  infinite recurrence at sufficiently small step. There is
+  no sign assumption on the mutual product of the gradients
+  or on the quadratic logistic correction.
 * **[Mixed ties with signed projections at any length](TIED-MASK-POTENTIAL.md).**
   If every tied projection has the sign of its label on
   both extreme masks, the one-row basin of infinite readout
