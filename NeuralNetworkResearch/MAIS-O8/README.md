@@ -50,6 +50,12 @@ No new publication is claimed. The main question remains open.
   At both 2% and 20% diversity only positive-probe first deaths
   contribute. At other diversities a bounded switching event may
   also contribute within the listed intervals.
+* **[At most one recurrent gate at any length](ONE-RECURRENT-GATE.md).**
+  At sufficiently small steps, infinite reversals with at
+  most one infinitely switching training gate have null
+  basin. This includes the parallel case, both zero-slope
+  endpoints and all [opposite projections](OPPOSITE-PROJECTIONS.md)
+  with no mutual inner-product restriction.
 * **[The equal neutral one-gate case](NEUTRAL-RADIAL-BOUND.md).**
   With opposite slopes, equal gradient norms and neutral
   curvature, projection to the next side change rules out
