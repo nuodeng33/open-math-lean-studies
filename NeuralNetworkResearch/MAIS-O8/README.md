@@ -50,6 +50,12 @@ No new publication is claimed. The main question remains open.
   At both 2% and 20% diversity only positive-probe first deaths
   contribute. At other diversities a bounded switching event may
   also contribute within the listed intervals.
+* **[Single limiting tie on a bounded positive-readout tail](SINGLE-SWITCH-SIZE.md).**
+  At any length with nonnegative limiting probe and one
+  tied training input the jump to transverse ratio is at
+  most $1/2$ on a possible recurrent tail. At rational
+  positive diversity this removes the corresponding bounded
+  switching contribution for sufficiently small fixed steps.
 * **[At most one recurrent gate at any length](ONE-RECURRENT-GATE.md).**
   At sufficiently small steps, infinite reversals with at
   most one infinitely switching training gate have null
