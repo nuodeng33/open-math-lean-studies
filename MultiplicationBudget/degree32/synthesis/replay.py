@@ -207,6 +207,7 @@ ALGEBRA_SCRIPTS = (
     "a_g_small.py",
     "a_index_zero.py",
     "a_index_lines.py",
+    "a_real_strip.py",
     "a_real_norm.py",
     "a_uniform_pencil.py",
     "a_exterior.py",
