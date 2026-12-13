@@ -6,6 +6,12 @@ charged Enderton calculus. The [published v1](https://doi.org/10.5281/zenodo.250
 is the earlier staircase result. The later results below are research
 notes and do not establish that full joint asymptotic.
 
+* [Shared first positions in dense prefixes](DENSE-PREFIX-POSITIONS.md)
+  assign the turns of an endpoint path to blocks of consecutive
+  rule slots. For maximum gap and fresh count $O(m^{.26})$
+  this gives a static offset graph of $O(m^{1.70} L^2)$
+  nodes. The [finite replay](verify_dense_prefix_positions.py)
+  checks both kinds of offset recovery.
 * [A second anchor for first discrepancies](SECOND-ANCHOR.md)
   lowers the one-row estimate to $O(m^{1.734} L^4)$ units.
   [Comparing boundary paths](HASHED-CONTRIBUTOR-PATHS.md)
