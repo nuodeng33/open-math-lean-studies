@@ -749,7 +749,11 @@ No new publication is claimed. The main question remains open.
 
 ## Extension to a random time at any finite width
 
-Fix the preceding positive-diversity hypotheses for length four, five or six.
+Use a positive diversity and the sufficiently small fixed
+step hypotheses for the width-one verdict. These include
+every diversity at lengths four through six, and at any
+length all diversities outside $E_+$ of the
+[finite-exception theorem](FINITE-EXCEPTION-SELECTION.md).
 Let $\tau$ be the first iterate with at most one train-live unit,
 or infinity if none. Training death of a unit is absorbing. Then
 the probe decision has an almost-sure limit on $\{\tau<\infty\}$,
@@ -776,8 +780,10 @@ by the tilted barrier. A bounded survivor contributes a quantity
 tending to zero (by the endpoint theorem for infinitely many reversals,
 or signed separator summability otherwise). At zero offset apply the
 single-neuron verdict. Write $\mathcal B_\tau$ for the bounded
-switching event in the length-five and length-six theorem applied to
-the survivor at reset, and take it empty at length four. Thus, writing $f_k$ for
+switching event in that theorem applied to the survivor at
+reset. It can be taken empty up to null sets at length four,
+at rational diversity outside $E_+$ and in the real interval
+of the two-sided computation result. Thus, writing $f_k$ for
 the total probe,
 \[
  \begin{aligned}
@@ -790,6 +796,19 @@ the total probe,
 No independence of the offset and the survivor after a reset is
 used. This formula isolates the remaining problem on paths retaining
 at least two live units forever.
+
+Under the stronger finite-decision promise of the
+[width-one theorem](FINITE-EXCEPTION-SELECTION.md#1-statement),
+the [any-width stopping rule](FINITE-ACTIVITY-TESTS.md#3-two-sided-probability-bounds)
+has an additional guarantee. Write $T$ for its stopping time.
+Then $\Pr(T=\infty,\tau<\infty)=0$. Indeed, after a finite
+reset either every row dies or the remaining row almost surely
+has unbounded parameters and eventually passes the permanent
+activity test. Hence the limiting gap of the two finite bounds
+is $\Pr(T=\infty,\tau=\infty)$. This can be smaller than
+$\Pr(\tau=\infty)$ since all surviving rows may pass the test
+while two or more remain live. No almost-sure stopping result
+on that latter event is assumed.
 
 For example at length four and width two the initial part $\{\tau=0\}$ alone has
 mass $2D-D^2=0.44604713866\ldots$, where $D=0.25571990397\ldots$
