@@ -9,16 +9,19 @@ No new publication is claimed. The main question remains open.
 ## Current results and proof dependencies
 
 * **[Finite exceptional sets at width one](FINITE-EXCEPTION-SELECTION.md).**
-  For every $L\ge7$ except $8,13,14,16$, the ordinary
+  At every integer $L\ge4$, the ordinary
   selection limit exists at sufficiently small fixed
   steps outside a finite list of rational diversities.
   For rational diversity outside a second finite list
   the first-death probability is computable to arbitrary
   accuracy, under the same type of step promise. There is
   also an explicit open interval at zero for real diversity.
-  At lengths 7, 9, 10 and 11 both 2% and 20% admit the
-  two-sided computation. The four omitted lengths require
-  further persistent-ray analysis.
+  [Short windows](PERSISTENT-SHORT-WINDOWS.md) cover the
+  four remaining persistent cases. The [angular sweep](ANGULAR-LISTS.md)
+  checks the two-sided computation criterion for 2% and
+  20% at every length from 7 through 17, extending the
+  earlier results at lengths 4–6. No numerical threshold
+  or general algorithm for irrational slopes is claimed.
 * At zero diversity the [finite-decision argument](ZERO-DIVERSITY-FINITE-DECISION.md)
   covers arbitrary widths and positive steps, with an almost-sure
   terminating decision and a probability approximation procedure.

@@ -7,16 +7,14 @@ fixed step $\eta>0$ depending on $L,\varepsilon$ before
 sampling the initialization. All assertions below are at
 that step, with no limit in $\eta$.
 
-**Length scope for this note.** Use
+**Length scope.** The result below holds for
 \[
-                   L\ge7,\qquad L\notin\{8,13,14,16\}.       \tag{1}
+                         L\ge4.                              \tag{1}
 \]
-This includes *every* integer $L\ge17$. The four omitted
-lengths have separate persistent directions, independent of
-the finite lists defined below. The earlier proofs for
+At lengths four through six the earlier proofs for
 [length four](LENGTH-FOUR-SELECTION.md) and
 [lengths five and six](L56-SELECTION-REDUCTION.md)
-are unchanged.
+already give existence without any exceptions.
 
 ## 1. Statement
 
@@ -121,29 +119,54 @@ direction at the same diversity.
 ## 3. Persistent rays and the verdict
 
 By [the all-length classification](PERSISTENT-CLASSIFICATION.md),
+using the tied angle tests at both extreme masks,
 every persistent ray with multiple ties has mixed signs.
-For lengths (1) all pass the signed projection test except
-possibly the following. We include all probe signs here.
+The following two tables contain every exception to the
+signed projection test and the two possible top ties.
+This step includes all probe signs.
 
 | Direction | Lengths in scope | Reversal exclusion |
 |---|---|---|
-| $(9,-1,-4)$ | all | two-gate test with reversed labels |
+| $(9,-1,-4)$ | from 5 | two-gate test with reversed labels |
 | $(44,-3,-5)$ | 11 | two-gate test with reversed labels |
 | $(54,-4,-7)$ | from 11 | two-gate test with reversed labels |
 | $(88,-5,-8)$ | 11 | [top tie](L11-PERSISTENT-TOP.md) |
 | $(135,-7,-10)$ | from 17 | [exceptional pair](PERSISTENT-MIXED-135.md) |
 
-For the first three rows the script below checks the exact
+In addition to the rows above, the following cases
+complete the persistent list that requires separate treatment.
+
+| Direction | Length | Reversal exclusion |
+|---|---:|---|
+| $(16,-1,-4)$ | 4 | [length-four persistent case](LENGTH-FOUR-SELECTION.md) |
+| $(10,-1,-3)$ | 5 | [persistent pair](L56-PERSISTENT-RAYS.md) |
+| $(12,-1,-2)$ | 8 | [short windows](PERSISTENT-SHORT-WINDOWS.md) |
+| $(37,-2,-3)$ | 13 | [short windows](PERSISTENT-SHORT-WINDOWS.md) |
+| $(35,-2,-3)$ | 14 | [short windows](PERSISTENT-SHORT-WINDOWS.md) |
+| $(105,-5,-7)$ | 16 | [short windows](PERSISTENT-SHORT-WINDOWS.md) |
+
+For the first three rows of the first table the script
+below checks the exact
 Gram and projection inequalities of §2. The first and third
 strict and tied sets are fixed from lengths five and eleven
 respectively, with no top point involved. For fixed signs
 [the classification, §7](PERSISTENT-CLASSIFICATION.md#7-a-consequence-for-eventual-signs)
-leaves in this range only the last row, with eventual
-negative sign, the tied negative input off and $(1,5,10)$
-the only possible recurrent gate. Its oriented slope fraction
-is $42/126=1/3$ by the linked table. Thus the
-[rational switching theorem](ODD-RETURN-WINDOWS.md) excludes
-that basin too, even at irrational diversity.
+leaves only the following cases, all with eventual
+negative sign and one changing positive-label gate.
+The other positive ties stay on and the negative ties off.
+
+| Direction | Changing $(p,c)$ | Oriented projections off, on | Slope fraction |
+|---|---|---|---|
+| $(10,-1,-3)$ | $(1,3)$ | $11,0$ | $1$ |
+| $(12,-1,-2)$ | $(2,5)$ | $2,-28$ | $1/15$ |
+| $(135,-7,-10)$ | $(5,10)$ | $42,-84$ | $1/3$ |
+
+These are the negatives of the last two entries in
+the corresponding rows of the classification's angle
+table, in common units. As in the single-tie argument
+below the transverse gradient is nonzero. Thus the
+[rational switching theorem](ODD-RETURN-WINDOWS.md)
+excludes these basins too, even at irrational diversity.
 
 For infinite reversals we have [convergence](REVERSAL-ENDPOINTS.md)
 and [alternation](ALTERNATION-AND-NULL-FAST-LIMITS.md)
@@ -237,10 +260,9 @@ $\varepsilon$. This proves the third assertion.
 
 ## 5. Examples and exact reproduction
 
-An independent AI audit checked the assembly and reproduced
-the exclusion counts using every mask on all 3,680 isolated
-directions of the displayed lengths. The last column gives
-a sufficient upper endpoint
+An independent AI audit reproduced the counts over all
+3,680 isolated directions at lengths 7, 9, 10 and 11.
+The last column gives a sufficient upper endpoint
 for **two-sided computation at every real diversity strictly
 below it**. In fact below the first top-dependent sector
 the same conclusion holds at every real diversity outside
@@ -251,6 +273,7 @@ the single-tie calculation.
 | $L$ | Isolated diversities before tests | Size of $E_+$ | Size of $E_{\rm all}$ | First top-dependent sector | Open upper endpoint |
 |---:|---:|---:|---:|---:|---:|
 | 7 | 222 | 12 | 50 | $29/75$ | $7/58$ |
+| 8 | 402 | 20 | 81 | $24/73$ | $4/61$ |
 | 9 | 654 | 38 | 136 | $333/1216$ | $1/21$ |
 | 10 | 1048 | 56 | 198 | $51/182$ | $10/279$ |
 | 11 | 1525 | 100 | 285 | $88/353$ | $11/610$ |
@@ -264,9 +287,10 @@ displayed row. These are fixed-step promises as in §1.
 
 Run `python -B verify_o8_isolated_sieve.py`, or add
 `--length 7 --detail` to list individual rays, unresolved
-parameters and sector intervals at length seven. The script
-reports the isolated test also at length eight, where one
-persistent direction needs an additional argument.
+parameters and sector intervals at length seven. The angular
+sweep in [the fast list calculation](ANGULAR-LISTS.md)
+reproduces the two finite lists and extends the checks
+at $1/50$ and $1/5$ through length seventeen.
 For the sector test use every open sector of every training
 tie plane, including negative probes. For each of the
 two orientations of $X\times(sG)$ impose the strict signs

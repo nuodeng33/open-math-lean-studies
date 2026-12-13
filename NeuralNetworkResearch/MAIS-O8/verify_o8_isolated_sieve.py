@@ -15,6 +15,10 @@ def classify(u, eps, L, D):
     assert len(J) and len(F) >= 2
     h = tuple(sum(weight(x)*y*x[j] for x, y in J) for j in range(3))
     assert dot(u, h) == 0
+    return classify_gradient(u, h, F, weight)
+
+
+def classify_gradient(u, h, F, weight):
     labels = {y for _, y in F}
     if len(labels) == 1:
         # Minimize each linear determinant over all masks.
