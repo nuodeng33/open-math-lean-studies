@@ -221,6 +221,7 @@ ALGEBRA_SCRIPTS = (
     "c_fifth_quartic.py",
     "c_sixth_normal.py",
     "c_sixth_linear.py",
+    "c_sixth_quartic.py",
     "abc_real_signs.py",
     "ac_transverse_signs.py",
     "ac_flag_signs.py",
