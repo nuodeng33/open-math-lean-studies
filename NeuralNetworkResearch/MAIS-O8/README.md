@@ -8,6 +8,18 @@ No new publication is claimed. The main question remains open.
 
 ## Current results and proof dependencies
 
+* **[Eventual strict accuracy at width two](WIDTH-TWO-STRICT-ACCURACY.md).**
+  At positive diversity and $0<\eta\le1/(4(2L+1)^3)$,
+  eventual strict training accuracy is equivalent to vanishing
+  loss and escape. No uniform margin is required.
+  At [width three](WIDTH-THREE-MARGIN-SPLIT.md), for sufficiently
+  small fixed steps off finite readout zeros, even an eventual
+  lower bound $c/k$ on the minimum margin gives escape.
+  A strictly correct tail without escape would have both
+  near-zero and logarithmic margins on a set of iterations
+  of density one. [Exact checks](verify_o8_strict_accuracy.py)
+  test bounded-row growth and the retained-row mass estimate.
+  How often these conditions occur remains open.
 * **[Vanishing loss with at most three unbounded rows](THREE-REVERSER-ESCAPE.md).**
   At arbitrary fixed step and positive diversity, off finite
   readout zeros, vanishing training loss implies escape when
