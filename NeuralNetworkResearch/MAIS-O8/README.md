@@ -8,6 +8,15 @@ No new publication is claimed. The main question remains open.
 
 ## Current results and proof dependencies
 
+* **[Width two before the first test or death](WIDTH-TWO-FIRST-EVENT.md).**
+  At lengths 4–8 for every positive diversity, and for other
+  lengths outside the stated finite exceptional lists, existence
+  at sufficiently small fixed steps is equivalent to convergence
+  of the single finite-time probability of a positive probe
+  **before either row dies or passes a permanent test**.
+  The constant term includes a possible bounded one-row term
+  which vanishes in the stated rational cases. The outstanding
+  probability has no proved tail rate.
 * **[A necessary two-row obstruction at any finite width](TWO-INFINITE-MOVEMENTS.md).**
   At positive diversity and sufficiently small fixed steps,
   failure of eventual strict probe selection on an unbounded
