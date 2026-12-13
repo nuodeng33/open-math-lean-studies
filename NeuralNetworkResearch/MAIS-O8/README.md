@@ -50,6 +50,14 @@ No new publication is claimed. The main question remains open.
   At both 2% and 20% diversity only positive-probe first deaths
   contribute. At other diversities a bounded switching event may
   also contribute within the listed intervals.
+* **[Surviving a large reversal](REVERSAL-CONE.md).**
+  When $\|u\|\le\eta |a|\omega_*^2/64$, two more live
+  updates force the largest wrong height to be
+  $O(|a|/\eta+1/|a|)$ for $\eta\ge1$, except for a
+  negative-to-positive reversal followed by a top contact
+  at nonuniform weights. A complementary cone with small
+  wrong height needs a contact at $c\ge6$ to avoid
+  simultaneous gate decrease.
 * **[Thin gates at every sufficiently large scale](RECORD-CONTACTS.md).**
   At $\eta\ge64B^2L/\omega_*$ a single surviving row almost
   surely reaches a correct gate of height $O(1/R)$ with
