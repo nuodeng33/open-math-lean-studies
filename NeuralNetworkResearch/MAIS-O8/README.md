@@ -10,6 +10,17 @@ No new publication is claimed. The main question remains open.
 
 See [the comparison of overlapping results](#relation-to-earlier-proofs) for the scope of the reversal estimates.
 
+* **[Unequal activation scales](CLIPPED-SECANT-CURVATURE.md).**
+  At width two with positive diversity and any fixed step,
+  write $P=Z_l$ for the maximum training activation of a row
+  with infinitely many readout reversals. Almost surely one
+  cannot have $P\to\infty$, $|a_l|+|a_j|+Z_j=O(P^{1-\sigma})$
+  and $|a_j|Z_j\le C+h\log P$ on a tail with $3h/2<\sigma\le1$,
+  $h\ge0$. A bounded one-sided partner output improves the
+  condition to $h<\sigma$. The underlying
+  [comparison of two trajectories](SECANT-EXPANSION.md)
+  also gives a weighted curvature test and a finite-length
+  estimate with arbitrary changes of activation mask.
 * **[Width two before the first test or death](WIDTH-TWO-FIRST-EVENT.md).**
   At lengths 4–8 for every positive diversity, and for other
   lengths outside the stated finite exceptional lists, existence
