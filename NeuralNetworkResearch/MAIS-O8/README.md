@@ -50,6 +50,16 @@ No new publication is claimed. The main question remains open.
   At both 2% and 20% diversity only positive-probe first deaths
   contribute. At other diversities a bounded switching event may
   also contribute within the listed intervals.
+* **[Mixed ties with signed projections at any length](TIED-MASK-POTENTIAL.md).**
+  If every tied projection has the sign of its label on
+  both extreme masks, the one-row basin of infinite readout
+  reversals at this endpoint is null at sufficiently small
+  fixed steps. The proof handles near-critical curvature
+  and families with arbitrarily many ties. Together with
+  [the persistent angle classification](PERSISTENT-CLASSIFICATION.md)
+  this covers all persistent mixed rays with nonnegative
+  probe at $L\ge39$: the largest surviving exceptional
+  probe cutoff is $\lceil L/2\rceil\le135/7$.
 * **[Surviving a large reversal](REVERSAL-CONE.md).**
   When $\|u\|\le\eta |a|\omega_*^2/64$, two more live
   updates force the largest wrong height to be
