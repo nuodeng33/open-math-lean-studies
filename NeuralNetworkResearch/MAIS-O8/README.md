@@ -8,6 +8,15 @@ No new publication is claimed. The main question remains open.
 
 ## Current results and proof dependencies
 
+* **[One remaining row at arbitrary width](ONE-REMAINING-ROW.md).**
+  At positive diversity and sufficiently small fixed steps,
+  once there is a permanently live locked row and at most
+  one other live row outside the cones on a tail, the
+  probe verdict stabilizes almost surely. This allows
+  arbitrarily many training mistakes. A [forcing bound](OUTSIDE-LOGIT-FORCING.md)
+  charges an infinitely reversing row only to the outside
+  logits and their variation. [Rational tests](verify_o8_outside_logit_forcing.py)
+  check separate row charges, offset windows and gate transfers.
 * **[Eventual nonnegative training margins](NONNEGATIVE-TRAINING-PROBE.md).**
   At widths one through three and sufficiently small fixed
   steps, positive diversity, even arbitrarily changing
