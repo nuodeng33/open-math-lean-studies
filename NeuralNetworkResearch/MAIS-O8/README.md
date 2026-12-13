@@ -8,6 +8,15 @@ No new publication is claimed. The main question remains open.
 
 ## Current results and proof dependencies
 
+* **[Eventual nonnegative training margins](NONNEGATIVE-TRAINING-PROBE.md).**
+  At widths one through three and sufficiently small fixed
+  steps, positive diversity, even arbitrarily changing
+  training ties are allowed. Almost surely on this event,
+  either all rows freeze or $f_k(X_*)=-\Theta(\log k)$.
+  The [finite checks](verify_o8_nonnegative_probe.py)
+  cover activation inclusion, deactivation and the
+  squared-height estimate. The remaining probability
+  contribution comes from recurrent strict errors.
 * **[Strict accuracy already determines the width-three probe](STRICT-ACCURACY-PROBE.md).**
   With positive diversity and sufficiently small fixed steps,
   eventual strict training accuracy forces unbounded rows of
