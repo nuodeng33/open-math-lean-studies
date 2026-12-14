@@ -63,7 +63,35 @@ def Acheck(Y,R,P,F):
  N=q*(W-W[0]); r=-2*q*q*W[0]; s=rho+r*j/q
  narrow(Y-(M*M-N*N+r*T+s*D))
  return q,D,T,M,delta,r,s
+
+def b_action(R,P,F):
+ # Actual first derivatives of res(PF(log F-log P)+R log(R/rho))
+ # in the four E directions. Series at infinity stop at order 33.
+ def tangent_log(A,B,n):
+  d=A.degree()
+  assert B.degree()<d
+  coeff=[Q(0)]
+  for j in range(1,n+1):
+   z=B[d-j] if d>=j else Q(0)
+   coeff.append((z-sum(A[d-i]*coeff[j-i] for i in range(1,min(j,d)+1)))/A[d])
+  return coeff[1:]
+ def res_product(G,s):
+  return sum(G[j]*s[j] for j in range(G.degree()+1))
+ k,v,w=P.xgcd(F)
+ assert k==1
+ f,p,r=logvec(F,33),logvec(P,33),logvec(R/R[8],9)
+ for j in E:
+  dR=X**j; dP=(-dR*w)%P; dF=(-dR-F*dP)//P
+  dT=F*dP+P*dF
+  assert dT==-dR
+  dlF=tangent_log(F,dF,33); dlP=tangent_log(P,dP,33); dlR=tangent_log(R,dR,9)
+  g0=res_product(dT,[i-j0 for i,j0 in zip(f,p)])+res_product(F*P,[i-j0 for i,j0 in zip(dlF,dlP)])
+  g1=res_product(dR,r)+res_product(R,dlR)
+  assert g0+g1==0 and g0+g1==-(f[j]-p[j]-r[j])
+  if j==1:assert g0-g1==-2*R[6]/R[8]
+
 def Bcheck(Y,R,P,F):
+ b_action(R,P,F)
  rho,A,B,J=common(Y,R,P,F)
  x,y,z=head(Y); k=x-3*A/2; l=y-3*B/2
  assert P.degree()==12 and J==quad(Y,A,B)
@@ -240,6 +268,7 @@ for k in 'ABC':
  cases=[check_sources(k,vgen(jj)) for jj in range(1,5)]
  print(k,'4 exact round trips; (rho,det J mod 65521)=',*cases)
 
+print('B action: four E derivatives, plus sign, exact')
 def contact():
  from flint import fmpq_mpoly_ctx
  B=fmpq_mpoly_ctx.get(["rho","P","Q","J","x","y","z","w","e","f","beta"])
