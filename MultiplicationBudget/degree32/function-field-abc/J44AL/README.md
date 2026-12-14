@@ -110,7 +110,7 @@ T 的七次前缀条件移项正是 \(\delta\Delta=2uv\)。这也证明了 (A) �
 记 \(p=x-4a,\ \ell=y-4b,\ h=z-3ay-3bx+12ab\)，取
 \[
  f,g,j_1=(\mathcal E_3,\mathcal E_2,\mathcal E_1)|_{u=v=0},\quad
- U=j_1+(p-a)f/2,\quad C=c_*+bu+av,\quad
+ U=j_1+(p-a)f/2,\quad C=c_*-bu-av,\quad
  r=[u^1v^0]\mathcal E_2 .
 \]
 这里 r 与 \(d_0\) 只差一个与 \(d_0,u,v\) 无关的平移。令 \(p_0=-10a^2+4ax+4\sigma-S_{12}\)，撇号为固定其它旗及高槽的 \(\partial_\sigma\)。短长除给出
