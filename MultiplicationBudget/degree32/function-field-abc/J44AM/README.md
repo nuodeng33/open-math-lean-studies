@@ -112,7 +112,11 @@
  H_B&=(\rho h_\rho^2\theta_6)^2 .
  \end{aligned}                                                        \tag{2}
 \]
-同样，\((b_i)_{i\in E}\) 是固定余量坐标下的驻点条件：对 \(PF(\log F-\log P)-R\log(R/\rho)\) 取 res 再沿 E 求导即为 \(-b_i\)。
+同样，\((b_i)_{i\in E}\) 是固定余量坐标下的驻点条件：对
+\[
+   \operatorname{res}\big(PF(\log F-\log P)+R\log(R/\rho)\big)
+\]
+沿 E 求导即为 \(-b_i\)。两项间是**加号**：\(d(PF)=-dR\)，而 \(P\,dF-F\,dP\) 与 \(dR-(d\rho/\rho)R\) 都是多项式，无负一次项。
 
 原图为 \(D(M^2-N^2)+V_0(M+N)+\beta D\bmod E\)，其中 \(V_0\in E,\ N=qD+e_0,\ e_0\in E\)，D 首一八次缺七，M 首一十二次缺十一，\(M_7=D_3+A l+B k\)。故
 \[
@@ -245,5 +249,5 @@ python3 -B verify-residual-radius.py
 PYTHONPATH="$D/synthesis:$D/a_exchange/boundary_chart:$PYTHONPATH" python3 -B verify-residual-radius.py --cross
 ~~~
 
-依赖 python-flint 0.9.0。D 为上述 ebd7f530 的 MultiplicationBudget/degree32；若 boundary_chart 在外层按实际位置。测试每图四组完整原源，依次经 R、分法、守卫及八行反推原式；另验换号、权次、模 65521 的根分法切向行列式。微商用有理差除以素数再约化，切向先由模素数扩展欧几里得求出。--cross 再与固定上游原图核对。另有不特化的锥与余切恒等式、Morse 专化和分法数算术。一般性、根置换、相对度和全称范围为经典证明；脚本不替代这些证明，也没有对某个未知靶计算 (5)。
+依赖 python-flint 0.9.0。D 为上述 ebd7f530 的 MultiplicationBudget/degree32；若 boundary_chart 在外层按实际位置。测试每图四组完整原源，依次经 R、分法、守卫及八行反推原式；另验换号、权次、模 65521 的根分法切向行列式。微商用有理差除以素数再约化，切向先由模素数扩展欧几里得求出。--cross 再与固定上游原图核对。另有 B 势沿 E 的有理留数微分、不特化的锥与余切恒等式、Morse 专化和分法数算术。一般性、根置换、相对度和全称范围为经典证明；脚本不替代这些证明，也没有对某个未知靶计算 (5)。
 
