@@ -191,6 +191,7 @@ assert eq[0]==f-2*u*v
 assert eq[1]==g+r*u+(p+a)*u**2-v**2
 assert eq[2]==h+s*u+r*v+(l+b)*u**2+2*p*u*v
 assert dW==C-l*u-p*v
+assert C==c(W,3)+c(Z,7)-b*u-a*v
 
 h0=z-3*a*y-3*b*x+12*a*b
 p0=-10*a*a+4*a*x+4*si-vv[12]
