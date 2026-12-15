@@ -7,3 +7,4 @@ import PaleyFrame.ProgressionPlus
 import PaleyFrame.Equivalence
 import PaleyFrame.Round3
 import PaleyFrame.Round4
+import PaleyFrame.Round5
