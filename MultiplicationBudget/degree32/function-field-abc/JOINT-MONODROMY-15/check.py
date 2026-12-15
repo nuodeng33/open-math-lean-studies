@@ -57,10 +57,30 @@ def sign_walls():
     print("A and C sign wall products", 67, 26)
 
 
+def zero_section(data):
+    for key, expected in zip("ABC", (78, 100, 95), strict=True):
+        g = data["chart"](key)[0]
+        v = [(23 * i + 19 * i * i) % 103 - 51 for i in range(27)] + [0]
+        if key == "A":
+            v[3], v[4] = -v[8], -v[9]
+        else:
+            v[0] *= 2
+            v[1] *= 2
+            v[7], v[8] = -v[0] // 2, -v[1] // 2
+        rows = [data["coef"](g, i) for i in TAGS]
+        assert not rows[-1](*v) and not rows[-2](*v)
+        J = nmod_mat(
+            [[int(f.derivative(j)(*v)) % 101 for j in range(27)] for f in rows], 101
+        )
+        assert int(J.det()) == expected
+        print(key, "Y29 = Y30 = 0, Jacobian mod 101", expected)
+
+
 def c_lower():
     # Form the tangent quotient directly from the 27 ordered outputs.
     p = 101
     data = runpy.run_path(str(ROOT / "J44AK" / "verify-joint-scalar.py"))
+    zero_section(data)
     chart, coef = data["chart"], data["coef"]
     g, _, _, flip = chart("C")
     assert flip == [17, 18, 19, 20]
