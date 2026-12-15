@@ -1,0 +1,75 @@
+# MF-25 研究断点　2026-12-16
+
+本分支继续处理 \(d(6)\) 的 30 与 32 两种可能。
+完整的共同实缺口还没有找到，也没有证明三图联合稠密。
+本轮成果为经典证明和精确运算。未把整条依赖链形式化为 Lean。
+
+## 先看完整三图
+
+1. [联合单值群](README.md)（`d6841bc`）处理原先 27 个系数
+   全部给定的情形。次数记作 \(2a,b,2c\)，A、C 各保留半差两号。
+   通过普通折的局部交换、目标偏导的无极点性和正权归纳，
+   三图的一般复单值群是 \(W_a\times S_b\times W_c\)。
+   任一给定非恒定多项式路径的一般平移仍有逐图传递性。
+   第一图奇换号是否保留，由八维空间 \(V_0\) 精确区分。
+   这不说明具体实室的复共轭有无不动点。
+2. [共同缺口](GAP.md)（`cba80008a41d759b39d10f168ba2358c401a19e1`）
+   给出同一目标上三图同时无实逆的带号和。
+   其本原多项式绝对不可约，规范后首项是八次幂、常数项是平方。
+   任一有理点的严格负值，或任一光滑实零点，都足以证明存在共同开缺口。
+   反方向可在 §4 的二次方程代数中证明 \(-1\) 为平方和。
+   §5 排除了全部仿射一次平方项的方案。没有生成指数次数的整式。
+3. 如果改走边界路线，使用 [J44AE](../J44AE/README.md) 的六个来源。
+   [SIX-GLOBAL](../SIX-GLOBAL-15/README.md) 指出的相对同调变化
+   必须来自多标记共同作用。单个局部解或某张图的有向数为零都不判定原题。
+
+## 再看 B 图的实提升
+
+* [精确次数](../ODD-PROJECTION-15/THREE-INFINITY.md)（`5e44389`）
+  是固定三个源参数 \((A,d,q)\)，配 24 个实际槽的 1155 次投影。
+  仿射交数 \(10359-4932-4272=1155\)。这不是完整 B 图的次数。
+* [有限平坦性](../ODD-PROJECTION-15/PROPER.md)（`ffb64d1`）与
+  [真门守卫](../ODD-PROJECTION-15/GUARD.md)（`5c3cd74`）
+  给一般高部上全部九个低标签的一致结果。大 q 的两侧都有真门。
+* [最后三项](../ODD-PROJECTION-15/JOINT.md)（`339ecdd`）
+  对 \(Y_6,Y_{10},Y_{12}\) 的同源检验给 175 个十八次生成元。
+  若用平方和方程，关于这三项的最低次数为 36。旗变量次数另计。
+  没有证明任意一般实靶都存在合格的旗。下一步应针对同一目标证明
+  实零点存在，或在一般开部给出三图同时无逆证书。
+
+## 复算
+
+Python 3.12.16、SymPy 1.14.0、python-flint 0.9.0。
+完整图的跨核检查需要固定上游
+[ebd7f530 的 degree32](https://github.com/nuodeng33/open-math-lean-studies/tree/ebd7f53001554bc0566b20fc881f3adabeaf2797/MultiplicationBudget/degree32)，将 synthesis 与
+a_exchange/boundary_chart 加入 PYTHONPATH，保留断言。
+从本目录运行下列命令。本轮均实际运行成功。
+
+~~~sh
+python -B check.py --cross
+python -IB gap.py
+python -B ../J44AB/verify-critical-walls.py --cross
+python -B ../J44AC/verify-polar-separation.py --cross
+python -B ../J44AK/verify-joint-scalar.py --cross
+python -B ../J15/verify-j15-all-axes.py --cross
+~~~
+
+投影命令从 `../ODD-PROJECTION-15` 运行。
+
+~~~sh
+python -B four.py
+python -B three_cert.py
+python -B three_bound.py
+python -B three_finite.py --exact
+python -B three_vertical.py
+python -B three_infinity.py --vertices
+python -B unbounded.py
+python -B finite_lift.py
+python -B guard.py
+python -B joint.py
+python -B joint_jets.py
+~~~
+
+有限域秩、模素数因子次数、方向导数、局部幂级数消项和区间证书
+各有专门用途。`gap.py` 的四组小例只核公式。
+上游赋值分类按固定证明引用，没有重新穷举。没有进行论文或版本发布。
