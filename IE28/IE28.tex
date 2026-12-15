@@ -1,0 +1,616 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.06in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\DeclareMathOperator{\tr}{tr}
+\hypersetup{pdftitle={A twelve-node counterexample to positive diagonal nilpotence for collocation},pdfauthor={Minrui Xu}}
+\title{\bfseries A twelve-node counterexample to positive diagonal nilpotence for collocation}
+\author{Minrui Xu\\{\small\href{https://orcid.org/0009-0004-9123-7093}{ORCID 0009-0004-9123-7093}}}
+\date{Preprint, version 1, 15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every stage count $s\ge12$ we construct an open family of normalized
+positive collocation nodes on which the spectral radius of the stiff-limit
+iteration matrix is bounded away from zero uniformly over positive diagonal
+preconditioners. This disproves the universal existence assertion in IE-28.
+The construction compresses eleven nodes near one and appends a distant
+twelfth node before rescaling. We choose the cluster shape so that every
+positive solution on the cluster lies on a single branch. A negative
+coefficient previously computed by Holden then forces a real twelfth
+power to be negative. We give exact rational checks for the finite
+computations and Lean proofs for selected steps.
+\end{abstract}
+
+\section*{The fixed-diagonal question}
+Let $0<c_1<\cdots<c_s\le1$, let $\ell_j$ be the Lagrange cardinal
+polynomials, and put $Q_{ij}=\int_0^{c_i}\ell_j(t)\,dt$.
+The conjecture of van der Houwen and de Swart \cite{vdh}, in the
+formulation of IE-28 \cite{ie}, asks whether some positive real diagonal
+$D$ makes $I-D^{-1}Q$ nilpotent. The diagonal is fixed across iterations,
+with no ordering of its entries. This is the stiff limit of
+$z(I-zD)^{-1}(Q-D)$, distinct from the nonstiff condition on $Q-D$
+discussed in \cite{min}.
+
+\begin{theorem}
+For each $s\ge12$ there are a nonempty relatively open set $\mathcal O$
+of strictly increasing positive nodes with $c_s=1$ and a constant
+$\kappa>0$ such that
+\[
+   \rho_{\rm sp}(I-D^{-1}Q(c))\ge\kappa
+   \qquad(c\in\mathcal O,\ D>0\ \text{diagonal}).
+\]
+In particular, one can take dyadic rational nodes.
+\end{theorem}
+
+Holden \cite{holden} proved existence for two and three nodes, for
+scaled Laguerre nodes and near complete confluence. Hernandez
+\cite{hernandez} constructed further families, including separated
+nodes. Our first eleven nodes are tightly clustered relative to
+their location, while the last is far away. Holden's Proposition~6.1
+already gives the negative coefficient at eleven nodes. His Theorem~6.2
+excludes a stronger eigenpolynomial condition. To use that sign here,
+we must rule out every other positive solution on our chosen cluster
+and prevent escape of the diagonal as the last node recedes.
+We do not determine the smallest possible stage count for failure.
+
+\section{Matrix conventions}
+
+For an ordered tuple \(x\) of \(m\) distinct real numbers write
+\[
+ L(x)_{ij}=\frac1{x_i-x_j}\quad(i\ne j),\qquad
+ L(x)_{ii}=\sum_{j\ne i}\frac1{x_i-x_j}.
+\]
+For positive nodes write \(K(x)=L(x)+\operatorname{diag}(1/x_i)\).
+Let \(f(X)=\prod_i(X-x_i)\). Writing \(S=\operatorname{diag}(f'(x_i))\), the matrix \(SLS^{-1}\) equals
+the ordinary polynomial
+differentiation matrix in nodal coordinates on degrees \(<m\), by
+differentiating the cardinal polynomials. In particular \(L\) is
+nilpotent of rank \(m-1\). The same conjugation sends \(K\) to the
+nodal action of \(q\mapsto q'+q/X\). Since multiplication of this
+operator by \(X\) gives \(1+X\partial_X\),
+\[
+ \det K(x)=\frac{m!}{\prod_i x_i}.
+\]
+The integration matrix \(Q_{ij}=\int_0^{x_i}\ell_j(s)\,ds\)
+for the cardinal polynomials \(\ell_j\) is invertible. Its inverse
+takes the samples of \(Xq(X)\) to samples of \((Xq)'\), hence is
+diagonally similar to \(K\) by the factors \(x_i f'(x_i)\). All
+these diagonal similarities commute with \(D\). More explicitly, for \(C=\operatorname{diag}(x_i)\), one has \(Q^{-1}=CSK(CS)^{-1}\). The conjectured
+nilpotence therefore amounts to \(DK\) having characteristic
+polynomial \((z-1)^m\), by inversion and similarity.
+
+Use \(e_j(A)=[u^j]\det(I+uA)\). If \(A_\nu\to A\) and
+\(D_\nu A_\nu\) have spectra tending to zero, with
+\(D_\nu\to D\ge0\) diagonal, then \(DA\) is nilpotent. For the
+nonempty support \(S\) of \(D\), one has
+\(e_{|S|}(DA)=\det A[S,S]\prod_{i\in S}D_{ii}\), so this principal
+minor must vanish. Thus nonvanishing of all nonempty proper principal
+minors forces every nonzero such limiting diagonal to have full
+support. If the determinant of \(A\) is also nonzero, even full
+support is impossible.
+
+\section{Ordinary differentiation with a unique positive scaling}
+
+We construct ordered \(0=x_1<x_2<\cdots<x_m\), for each
+\(2\le m\le 11\), with the following two properties.
+
+\begin{enumerate}\item All nonempty proper principal minors of \(L(x)\) are nonzero.
+\item If \(D>0\) and \(DL(x)\) is nilpotent, \(D\) is constant.
+\end{enumerate}
+
+First record a regularity fact, independent of these properties.
+At \(D=I\) the differential of \((e_1,\ldots,e_{m-1})(DL(x))\)
+has kernel precisely the constant diagonal variations. Indeed
+for variation \(V\) diagonal the \(j\)-th differential is
+\((-1)^{j-1}\operatorname{tr}(V L^j)\), by expanding
+\(\det(I+u L)=1\) to first order in \(D\). For \(V_{ii}=x_i^k\)
+this trace can be taken on polynomial coefficients as
+multiplication by \(X^k\) modulo \(f\) after \(j\) differentiations.
+When \(k<j\) degrees decrease and the trace is zero. When \(k=j\)
+the trace is
+\(\sum_{l=j}^{m-1}l!/(l-j)!=j!\binom m{j+1}\).
+This proves the assertion by triangularity on the basis
+\(1,X,\ldots,X^{m-1}\). In particular the equations are regular
+on the normalization \(d_1=1\).
+
+Start with \((0,1)\), where the trace equation gives \(d_1=d_2\).
+Suppose the properties hold at \(m\) and append
+\(x_{m+1}=R=1/\varepsilon\), with \(\varepsilon>0\) sufficiently
+small. The first property persists. A proper subblock solely in
+the old nodes retains its nonzero limit if it omits an old node.
+The block on all old nodes has nonzero determinant, since every
+principal cofactor of the new differentiation matrix is nonzero.
+Indeed in polynomial evaluation coordinates its kernel is the
+constant vector and the left kernel is the leading-coefficient
+functional with entries \(1/f_{\rm new}'(x_i)\), all nonzero.
+For a block containing the last node and a proper set \(S\) of
+old nodes the determinant is
+\(m\varepsilon\det L(x)[S,S]+O(\varepsilon^2)\) by expanding
+the last row and column, with the empty determinant equal to 1.
+
+For the second property, take any sequence of positive solutions
+as \(\varepsilon\to0\), normalizing the largest old \(d_i\) to 1.
+Write \(b=\varepsilon d_{m+1}\). The trace equation bounds \(b\),
+since the last diagonal of \(DL(x,R)\) is
+\(b\sum_{i=1}^m(1-\varepsilon x_i)^{-1}\) and the old block stays
+bounded. In a subsequential limit the upper right block vanishes,
+the last diagonal tends to \(mb_*\), and the lower left block is
+bounded. Nilpotence forces \(b_*=0\) and nilpotence of the old
+limiting block. By the support observation and both induction
+properties, all old entries tend to 1. We may now normalize instead
+by \(d_1=1\) with the same conclusions.
+
+In these unscaled variables the matrix \(DL(x,R)\) is analytic in
+\((d_2,\ldots,d_m,\varepsilon,b)\) near the limiting point. Its
+old diagonal corrections are \(-\varepsilon d_i/(1-\varepsilon x_i)\),
+its upper right entries equal those corrections, its lower left
+entries are \(b/(1-\varepsilon x_i)\), and its last diagonal is the sum
+of those lower left entries. At \((\varepsilon,b)=(0,0)\) the last
+site decouples completely. The regularity just proved solves
+\(e_1=\cdots=e_{m-1}=0\) uniquely for the old entries, analytically
+in \((\varepsilon,b)\) near zero. Let \(F(\varepsilon,b)\) be the
+remaining \(e_m\) on this graph. The determinant equation is automatic.
+
+\subsection{The first nonzero Taylor term of the reduced equation}
+
+For each fixed finite real \(t\) substitute \(b=\varepsilon t\).
+On the nodes \(\varepsilon x_1,\ldots,\varepsilon x_m,1\) interpolate
+the old weights by
+\[
+ P(z)=1+\sum_{j=1}^{m-1}p_j z^j,\qquad
+ d_i=P(\varepsilon x_i),\quad d_{m+1}=t.
+\]
+Scaling all nodes multiplies differentiation by the inverse scale.
+Thus \(e_j(DL(x,R))\) is \(\varepsilon^j\) times the corresponding
+coefficient for the scaled nodes. The latter coefficient has an
+analytic extension to \(\varepsilon=0\) in variables \(p,t\).
+Indeed write a polynomial of degree at most \(m\) as
+\[
+ r(z)+f_\varepsilon(z)\frac{y-r(1)}{f_\varepsilon(1)},\qquad
+ f_\varepsilon(z)=\prod_{i=1}^m(z-\varepsilon x_i),\quad \deg r<m.
+\]
+The coordinates are \((r,y)\). Differentiate, multiply the old output
+by \(P(z)\) and reduce modulo \(f_\varepsilon\), and multiply the
+last derivative value by \(t\). This uses analytic operations even
+at zero. The limiting matrix \(A_m(p,t)\) acts by
+\[
+ (r,y)\longmapsto
+ \left(P(z)[r'(z)+m z^{m-1}(y-r(1))]\bmod z^m,\
+             t[r'(1)+m(y-r(1))]\right).                     \tag{1}
+\]
+
+In the order \(1,z,\ldots,z^{m-1},y\) it is lower Hessenberg with
+superdiagonal \(1,2,\ldots,m\). For \(1\le j<m\),
+\(e_j(A_m)\) is independent of \(p_k\) for \(k>j\) and affine in
+\(p_j\), with coefficient
+\[
+ a_{m,j}=(-1)^{j-1}j!\binom m{j+1}.                         \tag{2}
+\]
+In fact \(p_j\) occurs with multiplier \(l\) in row \(l+j-1\),
+column \(l\), for \(1\le l\le m-j\), using zero-based indices.
+A permutation term of a principal \(j\)-minor using such an entry
+must close with precisely \(j-1\) superdiagonal steps, giving the
+product \(l(l+1)\cdots(l+j-1)\) with sign \((-1)^{j-1}\).
+A larger row-minus-column offset cannot occur.
+
+Consequently for every finite \(t\) the limiting first \(m-1\)
+equations have a unique triangular solution \(p(t)\), polynomial
+in \(t\), and its Jacobian is invertible. The scaled equations
+therefore admit a local analytic solution in \(\varepsilon\)
+through \(p(t)\). Its old diagonals tend to 1 and \(d_1=1\).
+By uniqueness in the \emph{unscaled} implicit problem this solution
+must lie on the graph defining \(F\) for small nonzero
+\(\varepsilon\). It follows that
+\[
+ F(\varepsilon,\varepsilon t)
+   =\varepsilon^m(R_m(t)+O_t(\varepsilon)),\qquad
+ R_m(t)=e_m(A_m(p(t),t)).                                   \tag{3}
+\]
+Since (3) holds for every finite \(t\), comparison with the two-variable
+Taylor series of \(F\) proves that all terms of total degree less than
+\(m\) vanish. Its homogeneous term of degree \(m\) is
+\(\varepsilon^m R_m(b/\varepsilon)\), and \(\deg R_m\le m\).
+The two-variable Taylor remainder is \(O((|\varepsilon|+|b|)^{m+1})\).
+This step allows \(t\) to diverge along arbitrary solution sequences.
+
+\subsection{A finite exact sign computation and completion of induction}
+
+For \(2\le m\le10\), exact evaluation of (1)–(3) gives
+\[
+ R_m(t)=s_m(t-1)\sum_{k=0}^{m-1}q_{mk}t^k,\qquad
+ s_m\ne0,\qquad q_{mk}>0.                                  \tag{4}
+\]
+For \(t=0,\ldots,m\) start with all \(p_j=0\) for \(j>0\).
+In increasing order for \(j=1,\ldots,m-1\), set
+\(p_j=-e_j(A_m)/a_{m,j}\), recomputing with the previously set
+entries. Record \(e_m(A_m)\). If \(P_i(u)\) is the determinant
+of the leading size \(i\) block of \(I+uA_m\), use \(P_0=1\)
+and the last-row formula
+\[
+ P_{i+1}=P_i+\sum_{j=0}^i
+   (-1)^{i-j}u^{i-j+1}(A_m)_{ij}
+       \left(\prod_{h=j}^{i-1}(A_m)_{h,h+1}\right)P_j.
+\]
+Interpolate the recorded values by forward differences up to degree
+\(m\), divide by \(t-1\) and remove the common rational factor.
+The rational check uses only
+Python's standard library. The following table gives the signed
+scale and the two extreme coefficients of the primitive quotient.
+All $54$ coefficients are in \texttt{checks/tables.txt}. To verify
+positivity without reading that file, write $R_m=\sum r_i t^i$ and
+check that all tail sums $\sum_{i=k+1}^m r_i$ have the sign of $s_m$
+for $0\le k<m$, and that $\sum r_i=0$.
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+$m$ & $s_m$ & $q_{m0}$ & $q_{m,m-1}$\\
+\midrule
+2 & $-2$ & 1 & 2\\
+3 & $3$ & 2 & 9\\
+4 & $-4/3$ & 18 & 192\\
+5 & $5/8$ & 192 & 5000\\
+6 & $-3/250$ & 60000 & 3888000\\
+7 & $7/135$ & 97200 & 15882615\\
+8 & $-8/84035$ & 423536400 & 176234168320\\
+9 & $9/802816$ & 32369541120 & 34558596366336\\
+10 & $-5/476171136$ & 345585963663360 & 952342272000000000\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the constant solution \(F(\varepsilon,\varepsilon)=0\)
+identically. Hence \(F=(b-\varepsilon)G\) with \(G\) analytic, by
+expanding in \(b-\varepsilon\). Its leading homogeneous term is
+\[
+ s_m\sum_{k=0}^{m-1} q_{mk}\varepsilon^{m-1-k}b^k .
+\]
+It is bounded away from zero in absolute value on the compact segment
+\(\varepsilon,b\ge0,\ \varepsilon+b=1\). By homogeneity and the
+Taylor remainder, \(G\ne0\) throughout a punctured neighborhood
+of the origin in this quadrant. Thus any sufficiently late solution
+in the original sequence must have \(b=\varepsilon\), and unscaled
+implicit uniqueness forces every old entry to be 1. A sequence of
+nonconstant solutions is impossible, proving the induction. Choose
+the successive \(R\)'s to be integers sufficiently large in this
+order and fix the resulting eleven-site shape \(x\).
+
+\section{Compress the eleven sites}
+
+Put \(n=11\) and \(c_i=1+\delta x_i\) for small \(\delta>0\).
+Then \(\delta K(c)=L(x)+\operatorname{diag}(\delta/c_i)\).
+In particular all nonempty proper principal minors of \(K(c)\)
+are nonzero for sufficiently small \(\delta\), and the full
+determinant is positive.
+
+Any sequence of full positive solutions as \(\delta\to0\) satisfies
+\(\prod_i d_i=\prod_i c_i/n!\), so \(H=\max d_i\) is bounded below.
+For any subsequential limit of \(D/H\), the spectrum of
+\((D/H)\delta K(c)\) tends to zero. The two properties of \(x\)
+force the limiting diagonal to be \(I\), since it has at least one
+entry 1. The product therefore forces
+\[
+ D\longrightarrow \rho^{-1}I,\qquad \rho=(n!)^{1/n}.
+\]
+At \(\delta=0\) the analytic system
+\[
+ e_j(D\delta K(c))=\binom n j\delta^j\quad(1\le j<n),\qquad
+ \prod_i d_i=\prod_i c_i/n!
+\]
+is regular at this point. Indeed the first \(n-1\) differentials
+have precisely the common scaling in their kernel by Section 2 and
+homogeneity, and the product differential is nonzero on it. The
+implicit function theorem gives a unique nearby solution, which
+is positive. The limit just proved excludes any other positive
+solution for all sufficiently small \(\delta>0\).
+
+\subsection{Determine the sign required at a distant right node}
+
+For this unique solution put \(N=DK(c)-I\), and write \(\mathbf1\)
+for the all-ones vector. We need
+\[
+ U:=\mathbf1^t N^{n-1}D\mathbf1
+   =\operatorname{tr}(N^{n-1}D)<0.                           \tag{5}
+\]
+The equality follows from
+\([N,\operatorname{diag}(c)]=D-D\mathbf1\mathbf1^t\). Indeed, multiplication by \(N^{n-1}\) and taking the trace gives zero on
+the left.
+
+The trace, unlike individual skew entries, can be computed in a
+nonsingular polynomial chart at \(\delta=0\). Use \(y=X-1\) and let
+\(J_\delta\) be multiplication by \(y\) modulo
+\(\prod(y-\delta x_i)\) on \(1,y,\ldots,y^{n-1}\).
+Write \(E=1+(1+y)\partial_y\). If
+\(d_i=c_i g(\delta x_i)/\rho\), with \(g\) a polynomial of degree
+\(<n\), then in this chart \(\rho DK\) acts by \(B=g(J_\delta)E\),
+while \(\rho D\) acts by \(g(J_\delta)(I+J_\delta)\). These identities
+for \(\delta>0\) follow directly from Section 1 and change of basis.
+
+At zero \(J=J_0\) is the lower shift. The determinant of \(g(J)E\)
+is \(n!g_0^n\), so choose \(g_0=1\). For \(1\le k<n\), the equation
+\(e_k(B)=\binom n k\rho^k\) solves affinely for \(g_k\) with
+coefficient \(a_{n,k}\) from (2), by the same superdiagonal argument.
+Indeed \(E\) has diagonal \(1,\ldots,n\) and superdiagonal
+\(1,\ldots,n-1\), and \(J^k E\) has minimum row-minus-column offset
+\(k-1\). The full system is regular, including the \(g_0\)
+determinant pivot. The implicit solution at small \(\delta>0\)
+produces positive diagonals, necessarily the unique solution above.
+
+This sign can be checked with the same elementary determinant
+recurrence as (4). Replace \(\rho\) temporarily by a variable \(r\),
+keep \(g_0=1\), and solve just the first \(n-1\)
+equations as above with \(r^k\) on the right. Compute the polynomial
+\[
+ T(r)=\operatorname{tr}\big((B-rI)^{n-1}g(J)(I+J)\big).
+\]
+Each \(g_k\) has degree at most \(k\) in \(r\). Indeed the weight of
+an entry \(B_{ij}\) under weights \(\operatorname{wt}(g_k)=k\) is
+at most \(i-j+1\). Hence every principal size \(k\) term has weight
+at most \(k\), and triangularity gives the degree assertion by
+induction. The analogous bound on the final factor in \(T\) is
+\(i-j\), so tracing a product gives \(\deg T\le n-1\).
+
+Evaluate $T$ at $r=0,\ldots,10$ and interpolate as above.
+The full coefficients are in \texttt{checks/tables.txt}.
+Bisect \([4,6]\) 140 times comparing the midpoint's eleventh power
+with \(11!\). Bound each monomial by using the two resulting
+endpoints, reversing their order for negative coefficients. Exact
+rational arithmetic gives
+\[
+ -1.7\cdot10^{-10}<T(\rho)/11!<-1.6\cdot10^{-10}.
+\]
+An independent scalar recurrence (Appendix~A) verifies the
+same sign and gives a narrower enclosure.
+The middle expression is the limit of \(U\) by the trace formula
+and \(\rho^{11}=11!\). This proves (5) for sufficiently small
+\(\delta>0\). Fix one such rational \(\delta\) also satisfying all
+preceding smallness conditions. Denote the unique solution by
+\(D_*\) and the corresponding nilpotent matrix by \(N_*\).
+
+\section{A distant twelfth node}
+
+Append \(c_{12}=1/\eta\) with sufficiently small \(\eta>0\).
+For a putative solution denote the first eleven diagonal entries
+by the diagonal matrix \(D\), and set \(h=\eta d_{12}\),
+\(v_i=(1-\eta c_i)^{-1}\). The new uncentered scaled inverse is
+exactly
+\[
+ M=\begin{pmatrix}
+ D(K(c)-\eta\operatorname{diag}(v)) &-\eta Dv\\
+ h v^t & h(1+\sum_i v_i)
+ \end{pmatrix}
+ =\operatorname{diag}(D,h) B_\eta.
+\]
+The matrix \(B_\eta\) converges to the lower block triangular matrix
+with diagonal blocks \(K(c),12\) and bottom left row \(\mathbf1^t\).
+Every nonempty principal minor of this limit is nonzero by our
+fixed choice of \(c\). Thus along any sequence of positive solutions
+as \(\eta\to0\), all entries of \((D,h)\) are bounded. Otherwise
+divide by their maximum and apply the support observation of
+Section 1. Their product \(h\det D=\prod_{i=1}^{11}c_i/12!\)
+bounds all entries away from zero as well. Every limit has repeated-one
+spectrum and the block form forces \(h\to1/12\), \(D\to D_*\).
+
+Write
+\[
+ N_\eta=D(K(c)-\eta\operatorname{diag}(v))-I,\qquad
+ y=h(1+\sum_i v_i)-1.
+\]
+We have \(y\to0\). Evaluate the exact required characteristic
+polynomial of \(M-I\) at its final diagonal entry \(y\). By the
+bordered determinant identity,
+\[
+ y^{12}=\det(yI-(M-I))
+       =\eta h\,v^t\operatorname{adj}(yI-N_\eta)D v.        \tag{6}
+\]
+This identity holds even for singular \(yI-N_\eta\). The scalar
+multiplying \(\eta h>0\) tends to
+\[
+ \mathbf1^t\operatorname{adj}(-N_*)D_*\mathbf1
+  =\mathbf1^t N_*^{10}D_*\mathbf1=U<0.
+\]
+The adjugate identity follows by expanding
+\(z^{11}(zI-N_*)^{-1}\) at nonzero \(z\) and taking its constant term.
+Equation (6) therefore contradicts \(y^{12}\ge0\). There can be no
+sequence of positive solutions for \(\eta\to0\), proving nonexistence
+for every sufficiently small positive \(\eta\).
+
+Take \(\eta\) rational and small enough also that all principal minors
+of \(B_\eta\) remain nonzero. Then all principal minors of the
+corresponding \(K\) are nonzero. This ensures openness of nonexistence,
+since positive solutions at nearby shapes would again be bounded by
+the support argument, bounded away from zero by the product, and
+have a convergent subsequence giving a solution at the chosen shape.
+Finally scale all twelve nodes by \(\eta\). This multiplies \(Q\) by
+\(\eta\) and preserves the existence question by the same rescaling
+of the diagonal. The normalized counterexamples have positive rational
+nodes in \((0,1]\).
+
+\section{Every larger order also has open families of counterexamples}
+
+Suppose a fixed \(p\)-node positive tuple has no positive diagonal for
+the full repeated-one spectrum and all its nonempty principal minors
+of \(K\) are nonzero. Repeat the block formula of Section 4 with \(p\)
+in place of eleven. The limit of \(B_\eta\) has diagonal blocks
+\(K(c)\) and \(p+1\), and all its nonempty principal minors are nonzero.
+If positive solutions existed along some \(\eta\to0\), the same
+normalization and product bound would give a positive limit \(D\)
+with \(DK(c)\) of repeated-one spectrum. This contradicts the
+assumption at \(p\). So every sufficiently distant new node gives
+another counterexample with all nonempty principal minors nonzero.
+Openness and optional rational rescaling follow as before. Starting
+at twelve proves the assertion for every order at least twelve.
+This argument gives no minimality statement about twelve.
+
+
+\paragraph{Uniform spectral gap.}
+Fix one resulting normalized tuple. If there were no neighborhood
+and common positive lower bound, we could take tuples converging to it
+and diagonals with spectral radii tending to zero. All eigenvalues of
+$D^{-1}Q$ would then tend to one, as would their reciprocals, the
+eigenvalues of $DK$. If the largest diagonal entry diverged along a
+subsequence, normalization by that entry would yield a nonzero limiting
+diagonal with nilpotent product, contrary to the principal minors of
+$K$. With bounded entries, $\det(DK)\to1$ excludes zero entries in
+any limit. We obtain a positive solution at the fixed tuple, a
+contradiction. Density gives the dyadic assertion. This completes
+the proof of Theorem~1. \hfill$\square$
+
+\appendix
+\section{An independent scalar sign calculation}
+Use the chart of Section~3 at confluence and absorb
+$u=1/\rho$ into the polynomial multiplier. In other words, write
+$\gamma=u g$, $\gamma(0)=u$, $J$ for multiplication by $y$ modulo
+$y^n$, and put
+\[
+ M=\gamma(J)\big(1+(1+y)\partial_y\big),\qquad
+ W=\gamma(J)(1+J).
+\]
+The operator $W$ is the chart for the physical diagonal $D$.
+Require the first $n-1$ elementary coefficients of $M$ to match
+those of the identity. This makes sense at any $u>0$ by the
+triangular solution. At $u^n=1/n!$ the determinant also matches.
+
+Set $H(0)=0$, $H'=1/((1+y)\gamma(y))$. For the pencil with
+a marking variable $\mu$,
+\[
+ \det(zI-M-\mu W)
+ =u^n n!\,[y^n]\,\frac{\exp(zH(y)-\mu y)}{1+y}.             \tag{A.1}
+\]
+Indeed for input $q$ with $q_0=1$, the formal equation for vanishing
+output is $q'/q=zH'-1/(1+y)-\mu$. Its solution is the series on
+the right. The first $n-1$ rows uniquely set $q_1,\ldots,q_{n-1}$
+with pivots $-ju$ for $1\le j<n$. The omitted degree-$n$ input
+coefficient would have contributed $-nu q_n$ to the final row.
+The actual residual is therefore $nu q_n$, giving (A.1) including
+its sign, or equivalently check the monic leading term.
+
+Write $N=M-I$. The first $n-1$ coefficients of $\det(zI-N)$
+after the leading term vanish. Comparing coefficients in
+$(zI-N)\operatorname{adj}(zI-N)=\det(zI-N)I$ shows
+$\operatorname{adj}(-N)=N^{n-1}$, even before matching the
+constant term. Differentiating (A.1) at $(z,\mu)=(1,0)$ thus gives
+\[
+ U(u)=\operatorname{tr}(N^{n-1}W)
+       =u^n n!\,[y^{n-1}]\frac{\exp H(y)}{1+y}.             \tag{A.2}
+\]
+
+\subsection*{A triangular rational recurrence}
+
+Let $h$ be the inverse series to $H$, write $h=u\xi F$ and
+$V=F^{-n}$ with $F_0=V_0=1$. Change formal residue variable
+$y=h(\xi)$ in (A.1) at $\mu=0$, using the formal change-of-variables rule (a derivative has zero residue, and $h'/h$ has residue one).
+Matching the coefficients of $z^n,\ldots,z$ to those of
+$(z-1)^n$ says exactly that
+\[
+ \frac{h'}{1+h}\left(\frac{\xi}{h}\right)^{n+1}
+      \equiv u^{-n}\exp(-\xi)\pmod{\xi^n}.
+\]
+Equivalently
+\[
+ V-\frac{\xi}{n}V' \equiv (1+u\xi F)e^{-\xi}\pmod{\xi^n}.
+\]
+In (A.2) the same substitution contributes one extra factor $h/\xi$,
+so that
+\[
+                    U(u)=n!\,u F_{n-1}.                    \tag{A.3}
+\]
+For $k=1,\ldots,n-1$ use $E_j=(-1)^j/j!$ and compute in order
+\[
+ V_k=\frac n{n-k}\left(E_k+u\sum_{i=0}^{k-1}F_i E_{k-1-i}\right),
+ \qquad
+ F_k=-\frac1{nk}\sum_{j=1}^k(n(k-j)+j)V_j F_{k-j}.
+\]
+The second formula is $n V F'=-F V'$. This calculation uses only
+polynomials over the rationals and never requires interpolating
+a matrix trace.
+
+
+For $n=11$, let $s=10^{14}$, $a=20369756797298$ and $d=354375000$.
+Writing $dU(u)=\sum_{i=1}^{11}q_i u^i$, the recurrence gives, in order,
+\[
+\begin{gathered}
+-291639931,\ -40426298,\ -50216320,\ -338226812,\ 18800815836,\\
+-743093592384,\ 15843854380508,\ -197732562039320,\\
+1469056581475472,\ -6319592220608876,\ 14145516000000000.
+\end{gathered}
+\]
+Direct integer arithmetic gives $11!a^{11}<s^{11}<11!(a+1)^{11}$.
+Form $B_-$ by summing $q_i s^{11-i}$ times $a^i$ for positive
+coefficients and $(a+1)^i$ for negative ones. Reverse the choices
+for $B_+$. Then
+\[
+ -17ds^{11}<10^{11} B_- \le 10^{11} B_+ < -16ds^{11}.
+\]
+This proves the sign at $11!u^{11}=1$.
+
+\paragraph{Identification with Holden's coefficient.}
+Write $U_0$ for the confluent limit of (5). In the confluent polynomial
+chart put \(D_0=g(J)(I+J)/\rho\), \(K_0=(I+J)^{-1}E\),
+\(N_0=D_0K_0-I\) and \(w(J)=D_0^{-1}\), with \(\deg w<n\).
+Then \(\det D_0=1/n!\) and
+\[
+ U_0=[s]\det(-N_0+sD_0)
+    =\frac1{n!}[s]\det(w(J)+sI-K_0).
+\]
+For \(y=X-1\) define \(P_s(y)\) by truncating
+\(\exp(\int_0^y w(v)\,dv+sy)\) through degree \(n\).
+Multiplying the output by \(I+J\) yields the first \(n\) coefficients
+of \((w+s)p-p'\) for \(p=(1+y)q\). Append the boundary row
+\(p(-1)=0\) first, in coefficients \(p_0,\ldots,p_n\).
+Eliminating the constant term gives the restricted determinant since
+\(q\mapsto(p_1,\ldots,p_n)\) has determinant one. Instead eliminating
+\(p_1,\ldots,p_n\) by pivots \(-1,\ldots,-n\) gives
+\(\det(w(J)+sI-K_0)=(-1)^n n! P_s(-1)\).
+At \(s=0\) this vanishes. Truncating \(y P_0(y)\) therefore gives
+\([s]P_s(-1)=(-1)^n[y^n]P_0(y)\), so \(U_0=[y^n]P_0(y)\).
+
+Indeed \(\det(K_0-\lambda w(J))/n!=(1-\lambda)^n\) and
+\(w(0)=\rho>0\), which identifies \(w(X-1)\) with Holden's unique
+positive-at-one seed. Thus \(P_0(X-1)\) is his normalized eigenpolynomial.
+
+\section*{Reproducibility}
+The \href{https://github.com/nuodeng33/open-math-lean-studies/tree/365284d357ca6ca03d606cd1934761f04a44c8c8/IE28}{fixed source snapshot}
+contains the four Python checks, Lean sources, dependency lock and logs.
+Run \texttt{python replay.py} with Python 3.9 or later for the exact
+arithmetic. The independent reciprocal-pencil check uses polynomial
+determinants and first variations to verify all nine quotients and
+the eleven coefficients of $T$. It gives
+$-16645745541<10^{20}U_0<-16645745540$, where $U_0$ is the
+confluent limit of (5).
+
+With Lean 4.24.0, run \texttt{lake exe cache get} and
+\texttt{lake build}. The sources verify the recurrence evaluation,
+the sign, the scalar exclusion with the two successive limits as
+hypotheses, and the quadrant estimate given bounds on the leading
+term and remainder. The matrix identities, rigidity and compactness
+arguments, implicit functions, derivation of the recurrence and
+spectral gap are proved here by classical arguments. Theorem~1 as
+a whole has no Lean verification.
+
+\section*{AI assistance}
+OpenAI models assisted with exploratory derivations, checking arguments,
+drafting, and writing the exact arithmetic and Lean code.
+
+\begin{thebibliography}{9}
+\bibitem{vdh} P.~J. van der Houwen and J.~J.~B. de Swart.
+\href{https://doi.org/10.1137/S1064827595287456}{Triangularly implicit iteration methods for ODE-IVP solvers}.
+\emph{SIAM J. Sci. Comput.} 18 (1997), 41--55, \S3.2.1.
+\bibitem{ie} Open Problems in Numerical Linear Algebra.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/9ce314fedcf74a73e7b90248adc1af28d56243a1/linear-systems-and-elimination/IE-28/README.md}{IE-28, Positive diagonal preconditioning with a nilpotent stiff limit}.
+\bibitem{min} G.~\v{C}aklovi\'c, T.~Lunet, S.~G\"otschel and D.~Ruprecht.
+\href{https://doi.org/10.1137/24M1649800}{Improving efficiency of parallel across the method spectral deferred corrections}.
+\emph{SIAM J. Sci. Comput.} 47 (2025), A430--A453, \S2.2.3.
+\bibitem{holden} S.~Holden.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/9ce314fedcf74a73e7b90248adc1af28d56243a1/references/holden-ie-extensions-2026-09-13/manuscripts/IE-28/report.pdf}{IE-28 report}, 2026, \S\S2--3, Theorem~5.3, Proposition~6.1 and Theorem~6.2.
+\bibitem{hernandez} D.~Hernandez.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/9ce314fedcf74a73e7b90248adc1af28d56243a1/references/hernandez-ie28-2026-12-01/SOLUTION.md}{IE-28 submission}, 2026, Families I and II and Proposition~3.
+\end{thebibliography}
+\end{document}
