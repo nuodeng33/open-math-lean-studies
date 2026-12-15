@@ -98,7 +98,7 @@ $$
 $$
 有 $A\le m$，因为 $A-m=[-(C-E)(T-1)+t\sigma m(u-1)]/t$
 且 $T-1\ge t(u-1)$、$C-E-\sigma m=C-m>0$。
-由 L13k (2) 和 L13ka (3)，
+由 [L13k 勘误](L13k-erratum.md) (2′) 给出的 $H>C$、本稿 (1) 和 L13ka (3)，
 $$
   D\le tm/H<\min(b_0/2,1/5),\qquad
         0<\beta\le t/(1+t),\qquad 0<b_0\le1/2 .

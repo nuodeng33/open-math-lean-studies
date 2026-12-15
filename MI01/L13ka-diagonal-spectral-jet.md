@@ -47,8 +47,18 @@ $B_1(1)\ge (2n-tu)/K$。令 $\chi=v(l+cm/d)$，则
 $d B_1(1)-u\ge d(n-\chi)/c>0$：确实
 $$
         T v+c m v=(C-m)v,\qquad
-        (C-m)v/n+m v\le(C+K m)/H<1 ,
+        (C-m)v/n+m v\le(C+Ka m)/H<1 .
 $$
+这里按 [L13k 勘误](L13k-erratum.md) (2′) 取 $H>C+K(E+a\sigma m)\ge C+Ka m$。
+前一不等式将左侧乘 $H$，得到
+$$
+  (C-m)(1-\lambda^t)+mG_t(\lambda)
+        =C+m\lambda G_K(\lambda)-(C-m)\lambda^t
+        \le C+Kam .
+$$
+确实 $G_K(\lambda)\le K$，且由 Young 有
+$K\lambda\le t\lambda\le Ka+\lambda^t/a^K$，
+$m/a^K=\sigma/g\le1\le C-m$。
 故 $n-c m v/d>T v/d>l v$。在 (2) 按此减小分母，再用 $zd-r=nd-(C-m)v$ 展开，得到
 $$
  Q_j\le 1-(2+c)C v+[1+c(9/2-\sigma)]m v+
