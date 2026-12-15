@@ -19,7 +19,8 @@
    任一有理点的严格负值，或任一光滑实零点，都足以证明存在共同开缺口。
    反方向可在 §4 的二次方程代数中证明 \(-1\) 为平方和。
    §5 排除了全部仿射一次平方项的方案。没有生成指数次数的整式。
-3. 如果改走边界路线，使用 [J44AE](../J44AE/README.md) 的六个来源。
+3. [四次检验](QUARTIC.md)直接用原图关系。四次式取到零或在有理点小于 1 就给共同开缺口，普遍下界 1 给联合稠密。它的变量数可能很大，尚未得出哪种情况成立。
+4. 如果改走边界路线，使用 [J44AE](../J44AE/README.md) 的六个来源。
    [SIX-GLOBAL](../SIX-GLOBAL-15/README.md) 指出的相对同调变化
    必须来自多标记共同作用。单个局部解或某张图的有向数为零都不判定原题。
 
@@ -48,6 +49,7 @@ a_exchange/boundary_chart 加入 PYTHONPATH，保留断言。
 ~~~sh
 python -B check.py --cross
 python -IB gap.py
+python -IB quartic.py
 python -B ../J44AB/verify-critical-walls.py --cross
 python -B ../J44AC/verify-polar-separation.py --cross
 python -B ../J44AK/verify-joint-scalar.py --cross
