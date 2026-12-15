@@ -52,6 +52,7 @@ def high_identity():
     assert not s.expand(2 * sigma + g + (ell - x) * e + (k - A) * b)
     assert sigma.diff(c) == 0
     gamma = (4 * A - V[2]) / 2
+    assert not s.expand(sigma.diff(y) + 3 * gamma / 2)
     beta = (4 * x - V[3]) / 2
     tau = s.expand(sigma - beta * e - gamma * b)
     assert not tau.has(r, y, c)
