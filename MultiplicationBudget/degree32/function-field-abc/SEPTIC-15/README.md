@@ -36,6 +36,11 @@
   上述结论在 \(r/s\) 的一个开邻域内有统一版本，见 §6。
   这里计的是**指定区域**内的贡献，完整有向数仍允许相消。
 
+[复核与实支计数](AUDIT.md)给出两类判别式符号下所有可能的实支数。
+各有一组资料实现 22 支全实，与十六次轴的逆合并后，
+在正、负两端分别至少有 60、56 个有序正则实逆。
+同页核对了原图行列式的符号，以及平面三次曲线的八种实分歧数据。
+
 [上游二次曲面](https://github.com/nuodeng33/open-math-lean-studies/blob/ebd7f53001554bc0566b20fc881f3adabeaf2797/MultiplicationBudget/degree32/synthesis/a-quadric-infinity.md)
 已有高四行的 22 个复驻点及其曲面指数。
 [J44M](../J44M/README.md)、[J44N §5](../J44N/README.md) 已给低扰动的
