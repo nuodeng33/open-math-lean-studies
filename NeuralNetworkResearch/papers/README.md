@@ -7,6 +7,7 @@ Minrui Xu · [ORCID 0009-0004-9123-7093](https://orcid.org/0009-0004-9123-7093).
 | Clipped projections in bottleneck ReLU reconstruction | [v1 · 10.5281/zenodo.25040600](https://doi.org/10.5281/zenodo.25040600) | [10.5281/zenodo.25040599](https://doi.org/10.5281/zenodo.25040599) | [O48](https://github.com/Math-for-AI-Safety/MAIS/issues/58), [O49](https://github.com/Math-for-AI-Safety/MAIS/issues/60) |
 | Weight decay and selection of accurate ReLU circuits on finite multiplication tables | [v1 · 10.5281/zenodo.25040669](https://doi.org/10.5281/zenodo.25040669) | [10.5281/zenodo.25040668](https://doi.org/10.5281/zenodo.25040668) | [O52](https://github.com/Math-for-AI-Safety/MAIS/issues/59), [O57](https://github.com/Math-for-AI-Safety/MAIS/issues/67); [related O55 contribution](https://github.com/Math-for-AI-Safety/MAIS/issues/66) |
 | Normalized logits and representation selection on finite multiplication tables | [v1 · 10.5281/zenodo.25053990](https://doi.org/10.5281/zenodo.25053990) | [10.5281/zenodo.25053989](https://doi.org/10.5281/zenodo.25053989) | [O5](https://github.com/Math-for-AI-Safety/MAIS/issues/41#issuecomment-7588666011) |
+| Failure of the selection limit in the coin-line ReLU model | [v1 · 10.5281/zenodo.25235939](https://doi.org/10.5281/zenodo.25235939) | [10.5281/zenodo.25235938](https://doi.org/10.5281/zenodo.25235938) | [O8](https://github.com/Math-for-AI-Safety/MAIS/issues/72#issuecomment-7733564471) · [Reproduction](../MAIS-O8/Parity/README.md) |
 
 ## Citations
 

@@ -2,7 +2,7 @@
 
 Minrui Xu · [ORCID](https://orcid.org/0009-0004-9123-7093)
 
-**Partial progress.** The unrestricted positive-diversity selection limit remains open.
+**Partial progress.** This paper concerns finite decisions at zero diversity and a positive-diversity freezing basin. A [separate companion paper](Parity/README.md) gives a counterexample to universal convergence at positive diversity. General classification remains open.
 
 ## Read and reproduce
 

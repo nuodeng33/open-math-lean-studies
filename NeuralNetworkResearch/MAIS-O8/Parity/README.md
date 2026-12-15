@@ -2,6 +2,10 @@
 
 Minrui Xu · 15 December 2026 · companion to [Finite decisions in the coin-line ReLU model](https://doi.org/10.5281/zenodo.25085779).
 
+[Zenodo v1](https://doi.org/10.5281/zenodo.25235939) · [PDF](O8-Parity.pdf) · [LaTeX](O8-Parity.tex) · [MAIS review thread](https://github.com/Math-for-AI-Safety/MAIS/issues/72#issuecomment-7733564471) · [ORCID](https://orcid.org/0009-0004-9123-7093)
+
+The [release revision](https://github.com/nuodeng33/open-math-lean-studies/tree/9850588e4aadaa38de2275d075a3336fe865b832/NeuralNetworkResearch/MAIS-O8/Parity) contains the paper and verification sources. The paper cites the preceding verification snapshot. All three public downloads matched the [local SHA-256 values](evidence/SHA256SUMS). The extracted archive passed its exact arithmetic replay, standalone build and 53-theorem audit. The [repository build](evidence/full-build.txt) completed 3,321 jobs with two pre-existing O5 linter warnings in MAISSelectionFace and MAISSelectionScaleGap.
+
 ## Claim and limits
 
 At width one, length 827 and diversity 255499169/1017554298, for every sufficiently small fixed positive step, the even and odd limits of the unconditioned strict-probe probability exist for every positive Gaussian scale. The even limit is larger for sufficiently small scales. The two limits can coincide only on a discrete subset of positive scales. The construction gives no numerical step or scale threshold. It leaves classification and evaluation at other parameters open. In particular, it gives no general multirow law. The [original problem](https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/open-problems/MAIS-O8.md) uses the [simultaneous fixed-step rule](https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/agendas/A8/MAIS-A8.tex#L268).
