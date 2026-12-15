@@ -1,0 +1,1547 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.06in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\Relu}{ReLU}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+
+\hypersetup{pdftitle={Failure of the selection limit in the coin-line ReLU model},pdfauthor={Minrui Xu}}
+\title{\bfseries Failure of the selection limit in the coin-line ReLU model}
+\author{Minrui Xu\\{\small\href{https://orcid.org/0009-0004-9123-7093}{ORCID 0009-0004-9123-7093}}}
+\date{Preprint, version 1, 15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The probability of a wrong action at the coin-line probe need not
+converge under fixed-step gradient descent. At width one we give
+a rational training distribution on a line of length 827 for which
+the even and odd limits both exist but differ at all sufficiently
+small Gaussian scales, for every sufficiently small fixed positive step.
+The proof compares the Gaussian masses of the two phases, including
+trajectories outside a trapping region. Two invariantly paired polygons
+give positive volume. A bound on the multiplicity of returns to switching
+lines controls transverse area down to the edge of its support.
+\end{abstract}
+
+\section{Question and result}
+We use MAIS-O8 and the simultaneous update of MAIS-A8, Problem~5.1
+\cite{agenda}. At width one the parameters are $z=(a,u)\in\R^4$,
+the four initial coordinates independent $N(0,\sigma^2)$.
+Write $f_z(X)=a[u\cdot X]_+$, $X=(1,p,c)$, $0\le p\le L$,
+$1\le c\le L$, $p\ne c$, and $y_X=\operatorname{sgn}(c-p)$.
+Conditioning on $p\ne c$ gives
+$\omega_X=\varepsilon/L^2+(1-\varepsilon)\mathbf1_{c=L}/L$.
+With derivative zero at a closed gate, each step is
+\[
+ g_z=\sum_{u\cdot X>0}\frac{\omega_X y_X X}{1+\exp(y_X f_z(X))},
+ \qquad (a',u')=(a+\eta u\cdot g_z,u+\eta a g_z).
+\]
+At $X_*=(1,\lceil L/2\rceil,0)$ put
+$q_\varepsilon(k;1,\sigma,L,\eta)=\Pr(f_{z_k}(X_*)>0)$.
+The strict inequality matters for dead gates.
+
+\begin{theorem}
+Take
+\[
+          m=1,\qquad L=827,\qquad
+                 \varepsilon=\frac{255499169}{1017554298}.      \tag{1}
+\]
+In particular this uses a rational training distribution, a fixed
+full-batch step, strict positive-probe bit, and four independent
+centered Gaussian coordinates of one common scale $\sigma$.
+
+At (1) there is $\eta_0>0$ such that for each fixed
+$0<\eta<\eta_0$ both parity limits exist at every $\sigma>0$.
+At each such step
+\[
+      \lim_{k\to\infty}q_\varepsilon(2k;1,\sigma,L,\eta)
+       >
+      \lim_{k\to\infty}q_\varepsilon(2k+1;1,\sigma,L,\eta)       \tag{2}
+\]
+for all sufficiently small $\sigma>0$. They are unequal outside
+a possibly empty discrete set of positive scales. Consequently
+the ordinary scalar limit need not exist.
+
+\end{theorem}
+
+The step and scale thresholds are existential. The length and diversity are fixed before the step, and the step is fixed before the scale is decreased. We make no minimality
+claim for 827. This answers the universal existence question negatively.
+Computing the limit where it exists and classifying general positive
+diversities and widths remain open. For the zero-diversity results
+see \cite{prior,issues}. Even persistent oscillation on an open set
+would leave open the possibility of exact cancellation between phases.
+
+\paragraph{Inputs from the endpoint analysis.}
+We use three fixed-data results from the pinned proof notes
+\cite{endpoint,alternation,gate}, for sufficiently small steps.
+Apart from a null set, all finite iterates avoid training ties
+and zero readouts, and finite resets preserve absolute continuity.
+On infinitely reversing paths,
+\[
+ (a_i,u_i)\to(0,u_*),\qquad
+ \sum_X\omega_X y_X[u_*\cdot X]_+=0,\qquad
+ \frac{1}{256L^2}<q:=\frac{\eta}4\sum_X\omega_X[u_*\cdot X]_+^2-1<1 .
+\]
+The signs eventually alternate at every step, and at least two
+training gates change status infinitely often, hence are tied at
+$u_*$. These are the reversal endpoint, strict alternation and
+one-recurrent-gate results respectively. In applying the second,
+the preliminary lower curvature estimate follows directly from
+the excursion argument in \cite{endpoint}, equations (23)--(24).
+Indeed for $\mathcal H(u)=\frac12\sum\omega_Xy_X[u\cdot X]_+$
+and $B=2L+1$, the Lipschitz constant is at most $B/2$, and
+$\|\Delta u_i\|/(\eta|a_i|)\le B/2+o(1)$.
+If the limiting curvature $1+q$ were below $1-\eta^2B^2/4$,
+the coefficient $1-Q_i$ of $a_i$ in
+$a_{i+1}=(1-Q_i)a_i+\eta\mathcal H(u_i)$ would eventually
+dominate $|\eta\Delta\mathcal H_i/a_i|$. At each excursion entry
+of sign $\nu$ this gives $\nu\mathcal H(u_i)\ge |a_i|/\eta$,
+the contradiction at exit in that argument. Here $Q_i$ uses the
+logistic derivative averaged from zero to the current margin.
+The cited proofs, including the cases in the one-gate reduction, are included in the reproduction archive. All null sets are for a fixed step and are common to the positive
+Gaussian scales. We call an endpoint visible if $u_*\cdot X_*\ge0$.
+
+\section{A single visible direction with a strictly active top site}
+For $X=(1,p,c)$ use $0\le p\le L$, $1\le c\le L$, $p\ne c$,
+$y_X=\operatorname{sgn}(c-p)$. Give top inputs $c=L$ weight
+$W=762364076/308947$ and all others weight one, with actual
+probabilities $\omega_X=\varepsilon w_X/L^2$. Use
+\[
+ \begin{gathered}H=255,\quad g=5/12,\quad b=12,\quad V=(-H,1,-g)/L,\\
+ v=bL V,\qquad Z_X=v\cdot X=12(p-255)-5c .\end{gathered}
+\]
+Write $J$ for the strict positive sites and $F$ for the ties.
+The unweighted sums over $J\cup F$ are
+\[
+ \begin{split}
+ \sum y_X X&=(-241914,-148241532,-55317283),\\
+ A=\sum y_X Z_X&=-762055129,\qquad
+ \sum Z_X^2=3010908870805.
+ \end{split}
+\]
+The strict top sites have $n=227$ consecutive heights starting
+at $\mu=5$ in increments of 12. The top sum of heights is
+$D=nP=308947$ with prime $P=1361$. We have $\gcd(A,D)=1$ and
+$W=1-A/D$. Therefore the ray is balanced. For any tied mask $m_0$
+write $G_{m_0}=\sum_{J\cup m_0} w_X y_X X$. These vectors are
+orthogonal to $V$. Direct summation gives
+\[
+      K=\tfrac14\sum_X\omega_X[V\cdot X]_+^2
+              =226266934221247711/55251663062913440064.
+\]
+The raw probe is strictly positive since $414>255$.
+All these finite sums are evaluated directly in \texttt{check\_data}.
+
+\paragraph{Isolation.}
+Use the affine height at the endpoint, up to positive scaling.
+A height independent of $p$ cannot vanish at two different coins
+and, if visible and strictly active on top, is positive throughout
+the training coins, contradicting the existence of ties.
+For $p+\lambda c-H'$ with $\lambda\ge0$, visibility gives $H'\le414$.
+Pair $(p,c)$ with $(c,p)$ for $p>c\ge1$. Their combined unweighted
+deficit is at most $p-c$ and the extra position-zero terms only lower
+it. The total deficit is at most $(L^3-L)/6$.
+The upward case is ruled out by
+$6(-A)\sum_{p=0}^{L-1}[p-414]_+>D(L^3-L)$.
+
+For $H'-p-yc$ with $y\le1$ each such pair has nonpositive deficit.
+The only possibilities are therefore C with height $p-H'-yc$,
+$y>0$, and B with height $H'-p-yc$, $y>1$. Two ties have
+different coins and give a rational slope with numerator and
+denominator bounded by $L$. A tie below the top makes the C
+threshold positive on top and the B threshold less than $L$.
+After clearing the denominator, let $\mu'$ be the least strictly
+positive top height. Coprimality of $A,D$ forces the top height
+sum to be a positive multiple of $D$.
+In the C and B orientations with two or more ties,
+the integral heights in $i=L-p,\ k=L-c$ coordinates have
+one of the forms
+\[
+ h-b'i+a'k,\quad h=n'b'+\mu',
+ \qquad\text{or}\qquad
+ h-b'L+b'i+a'k,\quad h=(n'-1)b'+\mu'.
+\]
+Here $n'$ counts strict top sites, $1\le\mu'\le b'$ and
+$1\le a',b'\le L$ are coprime with $a'>b'$ in B.
+The sum of positive top heights is $m'D$ with positive integer $m'$, so
+\[
+              n'((n'-1)b'+2\mu')=2m'D.
+\]
+The replay loops over $1\le n'\le L$, multiples of
+$n'/\gcd(n',2D)$ for $m'$ through $Ln'(n'+1)/(2D)$, and
+every feasible $b',\mu'$ by this equality. It makes no
+assumption of mixed labels, slope sign beyond those stated,
+or absence of a top tie.
+
+At fixed top tuple, the signed sum decreases strictly with
+$a'$ throughout each slope range. For C the derivative of the
+\emph{deficit} along the linear pieces is $\sum_k k d_k$, where
+the active $i$ range is a prefix ending at $m_k$ and
+$d_k=\sum_{i=0}^{m_k}\operatorname{sgn}(k-i)$. The diagonal
+is harmless. Here $m_k$ is nondecreasing and in $[0,L]$.
+For $1\le k<L/2$ the count $d_{L-k}$ is positive. If
+$d_k<0$, then $-d_k=m_k-2k$ and
+$d_{L-k}\ge m_k-2k$ by either the full prefix below $L-k$
+or $2(L-k)-m_{L-k}\ge L-2k$. Pairing these rows proves
+strict positivity. For B each active row is a suffix. Its
+signed count is at least $k-L$ for $2k<L$, and at least
+$3k-2L$ otherwise since the suffix starts at or before $L-k$.
+The sum of $k$ times these lower bounds is $23225468>0$.
+Thus binary search for the value $m'A$ loses no integer
+solution, even at a cut. The code \texttt{charge} sums each row by
+truncated arithmetic progressions. Among 1,224 top tuples and
+21,704 charge evaluations only the original primitive C ray
+remains.
+\paragraph{The prime.}
+The strict top vector is
+$T_0=n(1,L-(n+1)/2,L)$. Modulo $P$ we have
+$D G_{m_0}\equiv -A T_0$. The 68 ties are off top,
+with 36 negative labels. The code \texttt{contact} checks
+$v^2,T_0^2,X\cdot T_0\ne0$ modulo $P$ for the respective
+vectors and each tie, and independence of $X,T_0$ by
+$0<L-c<P$. Tied evaluations are affine in $c$, so the
+open-sector masks are prefixes or suffixes in increasing
+coin order. The signed sums of $c-L$ on the 136 such masks
+are all distinct modulo $P$. This proves distinctness and
+nonparallelism of every pairwise gradient difference to
+$T_0$ modulo $P$ directly.
+These are the arithmetic hypotheses used in Appendix~B. In particular,
+the sector alphabet includes both sides of a cut via closure.
+
+\section{Two polygons and open sets of alternating trajectories}
+For physical readout $a$ set $r=|a|$, and write
+\[
+ u=sV/\sqrt\eta+\frac{\eta\varepsilon}{2b}r
+       \big((w_1-gw_2)/H,w_1,w_2\big),\quad
+ D_m=b(G_{m,p},G_{m,c})/L^2,\quad q(s)=Ks^2-1.
+\]
+Here $m$ as a subscript denotes a mask, and the width remains
+one. In particular $D_F$ uses all ties. We distinguish $q(s)$,
+a curvature parameter, from the selection probability $q_\varepsilon(k;\cdot)$. The sign at a tied input is the sign at $w$ of the linear
+form with coefficients
+\[
+                     Z_c=(p+1/H,c-g/H).
+\]
+Put
+\[
+ \tau_0=1691/5000,\qquad q_0=1-\tau_0/(bL)=49618309/49620000.
+\]
+In the zero-amplitude limit followed by $\eta\downarrow0$
+at $q(s)=q_0$, the positive start with mask $m$, the negative
+middle with full tied mask, and the next positive start have
+successive transverse coordinates
+\[
+             w,\qquad w'=(w+D_m)/q_0,\qquad
+                      w''=(w'-D_F)/q_0.                       \tag{3}
+\]
+
+This follows from the signed chart in Appendix~C by
+a fixed linear coordinate change. In fact for fixed data
+on bounded coordinates, as $r\to0$ at fixed $\eta$, the
+ratio is $q(s)+O_L(\eta^2)+O_{L,\eta}(r)$, and the transverse
+numerator is $w\pm D_m+O_{L,\eta}(r)$. The longitudinal change
+is $O_{L,\eta}(r^2)$. The errors are uniform over the finite
+set of branch extensions. The nontied raw gates have a fixed
+nonzero gap on a compact positive endpoint segment.
+
+The two polygons $B_0,B_1$ are the convex hulls of the two
+lists \texttt{POLYGONS} in the replay, in units of $10^{-6}$. Each
+has 15 vertices. They are full dimensional, disjoint and
+in $w_1>0,\ gw_1+w_2<0$. Each positive tied mask is a prefix
+since $Z_c\cdot w$ decreases with the coin. The code \texttt{trap}
+intersects each polygon with all the closed half-planes of
+each such prefix and its complementary suffix, allowing
+equality on either side. An edge from $y$ to $x$ with
+opposite signed evaluations $v_y,v_x$ meets a cut at
+$(v_x y-v_y x)/(v_x-v_y)$. Keeping all inside vertices
+and those intersections gives precisely the clipped polygon.
+This also retains singleton and segment cases.
+
+The nonempty pieces have the following certified bounds. The
+slack is in the supremum norm at the second image, by dividing
+each target half-plane margin by the sum of the absolute
+normal coordinates.
+
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Source & Active prefix sizes & Vertices counted & Minimum certified slack\\
+\midrule
+$B_0$ & $1,\ldots,12$ & 59 & $39949\cdot10^{-10}$\\
+$B_1$ & $19,\ldots,27$ & 47 & $72485\cdot10^{-10}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+On every piece $w'$ has strictly positive components and
+all ties strictly on, and $w''$ is strictly inside the other
+polygon. Checking vertices suffices because both maps of (3)
+are affine on the piece and all target conditions are linear.
+The finite list thus gives positive margins \emph{even on the cuts}.
+The polygon coordinates were chosen using approximate searches
+for a trapping pair. All membership and transfer bounds in
+this proof are verified by exact arithmetic on the listed
+rational coordinates.
+
+By the uniform errors following (3), the same strict inclusions
+hold in the actual map on a sufficiently small fixed interval
+around $s_0=\sqrt{(1+q_0)/K}$, at every sufficiently small fixed
+positive step, for sufficiently small positive amplitudes
+depending on that step. The same choices keep all ratios in a
+compact subinterval of $(0,1)$, keep the probe strictly active,
+and ensure $bL(1-q(s))>3/10$ throughout, with strict margins.
+To iterate, start in the inner half of the longitudinal interval,
+so the sum of longitudinal changes, bounded by a fixed multiple
+of $r_0^2$ at the fixed step by geometric decay, stays below
+the margin. Thus an open set with positive initial readout in
+the chart, at arbitrarily small amplitudes, alternates forever.
+
+This gives positive volume strictly below the upper terminal cost
+of Section~4. By shrinking the amplitude interval we can keep a
+fixed gap to that cost.
+
+\section{Localization and the negative mask}
+Write $u_*=s_\infty V/\sqrt\eta$ on the selected ray,
+$t(s)=s^2\|V\|^2/\eta$ and $R(z)^2=\|z\|^2-t(s_\infty)$ for a
+reversing initial state $z$. Let $I$ be the compact interval of
+positive $s$ defined by
+\[
+               1/(256 L^2)\le q\le1-\frac{3}{10bL}.           \tag{4}
+\]
+
+\paragraph{Small excess.}
+For all reversing endpoints the initial squared norm dominates the
+terminal squared norm. On $I$, as $R\downarrow0$ the entire orbit
+localizes near its endpoint and alternates from time zero.
+Take the threshold $M_0>2$ of \cite[\S2]{endpoint}, calling $|a|<M_0$ low and its complement high. The block potential of \cite[\S\S3--4]{endpoint} tends to the squared terminal norm. At a low
+start its value is at most $\|u_0\|^2$. At a high start with
+$|a_0|\ge M_0>2$ the first low value is at most $\|u_0\|^2+1$.
+Complete blocks and grouped high stretches decrease the potential.
+This proves $R^2\ge0$ and excludes any high start or later high
+stretch for small $R$, since each later group costs at least
+$M_0^2/8$. The complete low blocks cover the path, and (17)
+there bounds $\eta^2\sum a_i^2 R_i^2\le R(z)^2$ for its active
+residuals $R_i$. Hidden norms at block starts and inside blocks
+are uniformly bounded by those estimates because $t$ is bounded
+at the fixed data and step. A reversing trajectory always has a live input. Thus $R_i$ are uniformly positive
+and $\sup_i|a_i|\to0$.
+
+In a small neighborhood of the compact endpoint segment the
+recurrence $a_{i+2}=(2-Q_{i+1})a_{i+1}+(Q_i-1+e_i)a_i$, where $e_i=\eta\Delta\mathcal H_i/a_i$,
+has both coefficients positive and the coefficient of $a_i$,
+$Q_i-1+e_i$, bounded above by a fixed number below one. Indeed
+ $Q_i-1$ is close to the local $q(s)$ and $e_i=O(\eta^2L^2)$.
+Use the slightly enlarged compact interval before shrinking
+the step. From the last entrance onwards, a pair of adjacent
+equal signs would persist forever, so signs alternate and
+the magnitudes contract geometrically every two steps. The
+remaining total hidden displacement, including the last
+entrance step, is $O(\sup_i |a_i|)=o(1)$ at these fixed
+parameters. This precludes any earlier outside state and
+gives the claimed localization.
+
+
+Set $q_i=Q_i-1$, $r_i=|a_i|$, $\rho_i=r_{i+1}/r_i$, $q=q(s_\infty)$ and $\mathcal E=V^\perp$. The two-step contraction gives
+\[
+       \rho_i=q+O_{L,\varepsilon}(\eta^2)+o_{R\to0}(1),
+       \qquad
+       \|\Pi_{\mathcal E}u_i\|\le C_{L,\varepsilon}\eta r_i .
+                                                               \tag{4a}
+\]
+Indeed sum the alternating ratio defect
+$r_{i+2}-q_{i+1}r_{i+1}=-(r_{i+1}-q_i r_i)+e_i r_i$
+backwards by summing the alternating series of errors to infinity. Its bound is
+$C_{L,\varepsilon}\eta^2(r_i+r_{i+1})$, using the two-step
+contraction with constants fixed by the enlarged (4).
+Absorb the last term. The integrated sigmoid $q_i$ tends
+uniformly to the endpoint value as $R\to0$. Now sum all
+remaining hidden steps to the actual endpoint to obtain
+the second bound. Thus the square in the area lemma of Appendix~C can
+be chosen in advance to contain all positive starts in
+its chart. All errors below can be made as small as needed
+first by shrinking the step at fixed data and then by
+taking $R$ small at that fixed step.
+
+
+\paragraph{The negative mask on localized orbits.}
+Let $E^\pm=b\sum (p,c)/L^2$ over the ties of label $\pm1$,
+respectively, both unsigned. Define
+\[
+  G^-=(D_F-E^+)/(bL),\qquad G^+=(D_F+E^-)/(bL).
+\]
+These sandwich $D_m/(bL)$ componentwise. Put $t_0=3/10$,
+$\tau=bL(1-q)$ and
+\[
+ J_0=\max_{t\in\{t_0,bL\}}\left(
+      \frac{G_2^++E_2^+/t}{2-t/(bL)}-G_2^-\right).
+\]
+The code \texttt{guard} verifies
+\[
+ \begin{gathered}
+ G^->0,\qquad E^+>E^-,\qquad t_0G_2^->E_2^-,\\
+         Z_{c,1}G_1^->Z_{c,2}J_0\qquad(1\le c\le L) .         \tag{5}
+ \end{gathered}
+\]
+The last test uses $p=H+gc$ and is affine in $c$, so only
+the endpoints are needed. Both coefficients of $Z_c$ are
+positive. Also the expression maximized in $J_0$ is bounded
+by its endpoint maximum on the whole interval. Indeed
+$1/[t(2-t/(bL))]=1/(2t)+1/[2bL(2-t/(bL))]$ and both
+summands are convex there.
+
+Consider a localized alternating sequence.
+On a negative step each unnormalized tied evaluation $r_i Z_c\cdot w_i$ decreases, by (5)
+and the transverse numerator estimate of \S3. Hence
+$m_{i+1}\subseteq m_i$ on that step.  The exact pair
+calculation with errors gives
+\[
+ \frac{r_iw_i-r_{i+2}w_{i+2}}{r_i}
+     =(1-q)D_{m_{i+1}}+(D_{m_i}-D_{m_{i+1}})+o(1).
+\]
+Here the errors can be made uniformly arbitrarily small by
+shrinking $\eta$ at the \emph{fixed} grid and then the norm
+excess at that step. The middle difference lies between
+$-E^-$ and $E^+$. Sum over consecutive pairs, weighting by $r_{i+2j}/r_i$. These weights have a uniform geometric majorant, and their sum is $1/(1-q^2)+o(1)$. The terminal displacement tends to zero since $w_i$ is bounded by (4a) in the fixed chart. This yields
+\[
+ \frac{G_2^- - E_2^-/\tau}{1+q}-o(1)
+        \le w_{i,2}/(bL)\le
+ \frac{G_2^+ + E_2^+/\tau}{1+q}+o(1).
+\]
+The lower bound is positive. If any tied input has nonpositive
+evaluation, then $w_{i,1}<0$. Thus
+$r_{i+1}w_{i+1}/(r_i bL)$ is bounded componentwise above by
+$(-G_1^-,J_0)+o(1)$. Equation (5) makes all ties off at
+this positive start. The preceding negative mask is empty
+or a suffix, since its affine evaluation is strictly negative
+at coin zero. Its signed sum is componentwise nonnegative. A suffix reaching a negative tie contains all the positives
+and is bounded below by $E^+-E^-$, and all other suffixes
+contain only positive labels.  The pair displacement above thus has both
+components strictly positive. The missing gate is strictly
+more negative two steps later in the unnormalized displacement
+$r_{i+2}w_{i+2}$. The same argument repeats, contradicting
+convergence of this displacement to zero. This proves the
+required full negative mask property.
+
+\section{Comparing the unconditioned probabilities}
+Let $C$ be the probability of eventual strict constant readout sign
+and eventual probe bit one. Appendix~A gives a common contribution
+$C$ on both parities since $W\ge 2L$. For infinitely reversing
+paths a negative limiting raw probe contributes zero eventually.
+With nonnegative limiting probe and a strict top, Section~2 leaves
+only our ray, whose raw probe is strictly positive.
+
+\paragraph{Endpoints without a strict top.}
+Write their heights as $d+ap+gc$. Pair $(p,c)$ with $(c,p)$
+for $1\le p<c$. If $g>a$, liveness gives strictly positive
+balance including the extra position-zero terms. If $g=a$, all extra
+terms must be off, impossible for $a\le0$ by liveness and for
+$a>0$ since the top attains the maximum. Thus $g<a$.
+Pair each off-top positive $(p,c)$ with $(c+1,p+1)$, a bijection
+onto the negatives. The latter height exceeds the former by
+$2a+(c-p-1)(a-g)$. Hence $a>0$ contradicts balance. For $a=0$,
+coin one is active and the pair $(0,2),(3,1)$ gives strictness.
+Thus $g<a<0$ and after scaling the height is $H'-p-\lambda c$
+with $\lambda>1$ and $0<H'\le\lambda L$.
+If the probe itself is tied then
+the height is proportional to $414-p-(t/j)c$ with
+$1\le j<t$ coprime integers, since at least two training ties
+are required. Each tied coin is a positive multiple of $j$,
+so $2t\le414$. The check \texttt{persistent} tests all 13,089 such
+pairs. For each coin set $u=414j-tc$ and use sums of
+$[u-jp]_+$ over the positive and negative intervals separated
+at $p=c$. The smallest absolute signed balance in these
+integral units is 13,803. Therefore no such endpoint has
+the probe tied.
+For a unit representative the clipped heights are at most $1-c/L$,
+since the unnormalized norm is at least $H'$. Thus
+\[
+ 1<1+q\le\frac{\eta\varepsilon\|u_*\|^2}{4L}
+ \sum_{c=1}^L(1-c/L)^2<\eta\varepsilon\|u_*\|^2/12 .
+\]
+Moreover the check in \texttt{check\_data} gives
+\[
+                     2\|V\|^2/K<47<12/\varepsilon .
+\]
+
+Consequently the initial squared norm on this event exceeds
+$47/\eta$, whereas $t(\max I)<47/\eta$.
+
+Write $P_\pm$ for the probabilities of positive and negative
+late-even readouts on the selected ray, and $R_\pm$ for their
+counterparts with positive limiting probe and no strict top.
+These events refer to infinitely reversing paths and are Borel by
+countable limit operations. By dominated convergence,
+\[
+ q_{\rm even}=C+P_++R_+,\qquad q_{\rm odd}=C+P_-+R_- . \tag{6}
+\]
+
+\paragraph{Gaussian comparison.}
+For the positive starts we use the transverse survivor area result
+of Appendix~C, in orthonormal coordinates $x$ on $V^\perp$ with
+$u=sV/\sqrt\eta+hrx$, $h=\eta\varepsilon/(2L^2)$.
+It compares the distribution of the terminal coordinate at small
+initial amplitude to its zero-amplitude counterpart, including
+where the latter has zero density.
+Use a tolerance $0<d<1/2$ so small that
+\[
+          \max_{s\in I} q(s)^2\,\frac{(1+d)^3}{1-d}
+                       \left(\frac{1+d}{1-d}\right)^{3/2}<1 .
+                                                               \tag{7}
+\]
+Set $D(q)=(1+q)(3-q)/(1-q^2)$.
+By localization the late-even phase agrees with the initial sign at small $R$. On the positive chart survivors with terminal $s\in I$ and
+small enough initial $r$, and also on all localized negative
+starts above, we have
+\[
+  (1-d)D(q) r^2\le R(z)^2\le(1+d)D(q) r^2,\qquad
+                   \rho_0\le (1+d)q,\qquad q=q(s).             \tag{8}
+\]
+For the positive survivors, (C.1)--(C.2) in Appendix~C on the bounded
+chart give every ratio within $O_{L,\varepsilon}(\eta^2)+
+O_{L,\varepsilon,\eta}(r)$ of $q$. For negative starts
+use (4a). The exact identity
+$u_i\cdot\Delta u_i=a_i\Delta a_i$ gives the decrease
+of total squared norm on a step as
+\[
+ r_i^2\big((1+\rho_i)(3-\rho_i)-\eta^2\|h_i\|^2\big),
+                 \qquad \Delta u_i=\eta a_i h_i .
+\]
+Here $\|h_i\|\le2L+1$. Sum geometrically using the ratio
+bounds on the fixed compact range. This proves (8) after
+shrinking the step before the small-radius cutoff. The
+initial norm excess also tends to zero on positive chart
+survivors as $r\to0$.
+
+The negative-phase states selected by (4) and sufficiently small
+$R$ all have a common analytic branch for the first update
+$T$. It is injective on their neighborhood and satisfies
+\[
+                    |\det DT(z)|\ge(1-d)q(s_\infty).
+                                                               \tag{9}
+\]
+Indeed at each endpoint on the closed segment, in original
+coordinates the derivative has diagonal blocks $-q(s),I$
+and off-diagonal blocks $hG_F^\top,hG_F$. Every average
+of these matrices has least singular value bounded below,
+since it has the same form with averaged $q$ and that
+average is bounded away from zero. Its determinant has
+magnitude $q_{\rm avg}+h^2\|G_F\|^2$. On a sufficiently
+thin convex tube the derivatives are uniformly close to
+this family, so integration on segments gives injectivity.
+Use localization at the actual endpoint for (9).
+The image of the negative set lies in the positive chart
+survivors with unchanged terminal coordinate. Its initial
+amplitude is at most $(1+d)q$ times that of its preimage.
+
+Put $\beta=1/(2\sigma^2)$. Omit the common Gaussian
+normalization in the following two volume integrals,
+writing $\widehat P_\pm=(2\pi\sigma^2)^2 P_\pm$. The
+positive chart Jacobian is $C_* r^2$ where
+$C_*=h^2\|V\|/\sqrt\eta$. Let $p(s)$ be the transverse
+area in (C.3) of Appendix~C
+and set
+\[
+ \mathcal I(\beta)= C_*
+  \int_I e^{-\beta t(s)}p(s)
+      \left(\int_0^\infty r^2 e^{-\beta D(q(s)) r^2}\,dr\right)ds ,
+                                                               \tag{10}
+\]
+Then as $\beta\to\infty$,
+\[
+ \begin{split}
+ \widehat P_+ &\ge ((1+d)^{-3/2}-o(1))\mathcal I(\beta),\\
+ \widehat P_- &\le
+  \left(\frac{(1+d)^3\max_I q^2}{(1-d)^{5/2}}+o(1)\right)
+         \mathcal I(\beta)+O(\exp[-\beta\,t(\max I)]) .
+ \end{split}                                                  \tag{11}
+\]
+
+For the first inequality restrict to small positive chart
+survivors and use the upper bound on $R^2$ in (8). For
+the second use (9) on the localized negative states and
+change variables to their first images. Denote the \emph{image}
+amplitude by $r$. The preimage has squared norm at least
+\[
+             t(s)+\frac{(1-d)D(q(s))r^2}{(1+d)^2 q(s)^2}.
+\]
+Enlarge the image to all small positive chart survivors
+in estimating this integral, choosing the original cutoff
+small enough to fit. There is also the Jacobian cost
+$1/((1-d)q(s))$. The area lemma applies to the resulting
+integrals because the weights now depend only on $r,s_\infty$.
+In both cases its uniform relative error integrates to
+$O(\beta^{-1/2})$ relative to the corresponding inner
+Gaussian integral. Extending that integral from a fixed
+small radius to infinity costs an exponentially small
+relative error uniformly on $I$. Its scaling in a positive
+coefficient multiplying $\beta D(q)$ is the power $-3/2$,
+giving exactly the factors in (11).
+
+For clarity, we justify all omissions of trajectories from
+the negative integral. Terminal parameters above (4) cost
+$O(\exp[-\beta t(\max I)])$ by $R^2\ge0$ and the radial
+Gaussian tail. The lower terminal cutoff in (4) discards
+only a null set. The remaining negative states outside
+the local tube have some fixed $R\ge R_0>0$. We must use
+the \emph{actual} bottom terminal norm here, which need not
+be $t(\min I)$.
+
+Let $t_*$ be the essential infimum of terminal squared norms
+on the two phases of this ray together for Lebesgue measure. This is
+unchanged by any positive Gaussian density. By the open
+patch in \S3, $t_*<t(\max I)$. The essential infimum of $t$
+with respect to $p(s)\,ds$ on $I$ is also $t_*$. In one
+direction (C.3) of the area lemma ensures every set of endpoints
+of positive $p(s)\,ds$ measure is attained with positive
+initial volume in the positive chart. In the other direction,
+for any positive-volume reversing event with endpoints
+in $I$, all its trajectories off null sets eventually have
+arbitrarily small $R$, by convergence. Advance each to a
+positive start sufficiently late to have the chart bounds
+and full-negative property for the entire future, by \S4
+applied at that reset. The reset is some finite time.
+Thus a terminal set null for $p(s)\,ds$ would give only a
+null event by (C.3), Fubini in $r$, finite-time absolute
+continuity and countable union over reset times.
+
+It follows that $\mathcal I(\beta)$ dominates a positive
+constant depending on $\epsilon$ times
+$\beta^{-3/2}e^{-\beta(t_*+\epsilon)}$ for every $\epsilon>0$.
+The negative trajectories with $R\ge R_0$ have
+$\|z\|^2\ge t_*+R_0^2$ almost everywhere. Their radial
+Gaussian integral is therefore $o(\mathcal I(\beta))$,
+included in the little-oh term of (11), as is the
+higher-terminal remainder. This proves (11) without any
+lower bound on how much of the terminal interval is occupied
+near $t_*$.
+
+
+By (7) and (11), the difference of the two unnormalized
+masses is bounded below by a positive multiple of $\mathcal I$
+for large $\beta$. The unnormalized mass of the remaining visible
+reversers is $O(e^{-47\beta/\eta})$ by the same four-dimensional
+tail estimate. Since $t_*<t(\max I)<47/\eta$, this proves (2).
+The limiting parity bits are fixed measurable functions of the initial
+state at a fixed step. The difference of their integrals against
+$e^{-\beta\|z\|^2}dz$ is holomorphic on $\operatorname{Re}\beta>0$
+by domination on compact subsets. It is nonzero for large real $\beta$,
+so its positive real zeros are isolated. This proves Theorem~1.
+\hfill$\square$
+
+\section*{Reproducibility}
+The \href{https://github.com/nuodeng33/open-math-lean-studies/tree/ac264e0258eefecad92d3fdf70f92bc6435bf09d/NeuralNetworkResearch/MAIS-O8/Parity}{fixed verification snapshot}
+provides the rational vertices, checker and replay logs. Run
+\texttt{python -I -B verify\_o8\_length\_827.py} with Python 3.10
+or newer and assertions enabled. The archived Lean project uses
+Lean 4.24.0 and the standard library. Run \texttt{lake build}
+and \texttt{python audit.py} in its root.
+
+Lean checks the grid identities and selected arithmetic inequalities,
+the two polygon transfers with weak cut choices, the bridge from the
+grid sums to the translations, iteration of the homogeneous map
+at $q_0$ and a finite coding bound used in Appendix~B.
+The exhaustive competitor searches use Python. The passage to
+the actual logistic iteration, the endpoint and contact arguments,
+area estimates and Gaussian comparison are classical proofs.
+Theorem~1 is not formalized end to end.
+
+\section*{AI assistance}
+OpenAI models assisted with exploratory derivations, drafting,
+checking the arguments and writing Python and Lean code.
+
+\appendix
+\section{The probe on eventually fixed readout signs}
+
+
+Work at width one with integer \(L\ge8\), \(0<\varepsilon\le1\),
+\(h=\lceil L/2\rceil\), \(B=2L+1\), and assume
+\[
+ W=1+L(1-\varepsilon)/\varepsilon\ \ge 2L,\qquad
+ 0<\eta\le 1/(512 B^3).
+\]
+In particular the weight condition holds eventually along any
+sequence with \(L\to\infty\) and \(\varepsilon\to1/5\).
+
+Use \(X=(1,h,0)\), \(v=(0,-1,1)\), and the training points
+\(x=(1,p,c)\) with \(0\le p\le L,\ 1\le c\le L,\ p\ne c\).
+Their labels are \(y_x=\operatorname{sgn}(c-p)\) and their weights
+are \(\omega_x=\varepsilon w_x/L^2\), where \(w_x=W\) on \(c=L\)
+and \(w_x=1\) elsewhere. Set \(f(x)=a[u\cdot x]_+\).
+The simultaneous step is
+\[
+ M=\{x:u\cdot x>0\},\qquad
+ g=\sum_{x\in M}\frac{\omega_x y_x x}{1+\exp(y_x f(x))},
+ \qquad
+ \Delta a=\eta u\cdot g,\qquad \Delta u=\eta a g .
+ \tag{A.1}
+\]
+
+\emph{Claim.} For every initial state whose readout has eventually
+fixed strict sign, the bit \(\mathbf 1_{\{f(X)>0\}}\) is eventually
+constant. Thus for the event \(E\) of eventually fixed strict sign
+and any initial probability law,
+\[
+ \lim_{k\to\infty}\Pr(E,\ f_k(X)>0)
+  =\Pr(E,\ f_k(X)>0\text{ for all sufficiently large }k).
+ \tag{A.2}
+\]
+The right side contributes the same constant to both parity limits.
+This argument does not evaluate it or require a null-basin result.
+
+\subsection{A positive survivor}
+
+A negative readout gives bit zero. An empty training mask freezes
+the row. It remains to consider \(a>0\) on a tail with every mask
+nonempty. Write \(w=X\cdot u,\ t=v\cdot u,\ d=v\cdot g\).
+In (A.1) the sum \(R\) of the unsigned residual weights satisfies
+\(0<R\le1,\ R\le d\le L\), since \(y_x v\cdot x=|c-p|\)
+and the \(L\) inputs per coin give \(\sum_x\omega_x=1\).
+Consequently
+\[
+ |g_0|\le d,\qquad \|g\|\le BR\le Bd,\qquad
+ \|g\|^2\le B^2 d,\qquad \Delta t=\eta a d>0 .
+\]
+Summing gives \(\|u\|\le Bt+C,\ |u_0|\le t+C\) for some
+\(C\ge0\) depending on the trajectory.
+
+Suppose first that \(t\to\infty\). Eventually \(\|u\|\le2Bt\).
+At a step with \(a\ge Bt\) this gives
+\(\Delta a\le 2B\Delta t\), while \(a<Bt\) gives
+\(a'\le Bt+2\eta B^2t\le 2Bt\), with primes denoting the next
+state. Thus \(a\le2Bt+C'\), in particular \(a\le3Bt\) eventually.
+Cancellation of the first-order terms gives
+\[
+ \Delta(\|u\|^2-a^2)
+   =\eta^2(a^2\|g\|^2-(u\cdot g)^2)
+   \le 3\eta B^3 t\Delta t .
+\]
+Sum this on the tail using \(2t\Delta t\le\Delta(t^2)\).
+Since \(\|u\|^2\ge t^2/2\), we obtain \(a\ge t/2\) eventually.
+
+Whenever \(w\ge-t/4\), each positive training point obeys
+\[
+ u\cdot x=\lambda w+(1-\lambda)u_0+ct
+   \ \ge\ \lambda t/4-|1-\lambda|C,\qquad
+ \lambda=(p+c)/h.
+\]
+Indeed \(c-|1-\lambda|\ge\lambda/2\), using \(c\ge1\) for
+\(\lambda\le1\) and \(2c\ge h\lambda+1\) otherwise. Also
+\(X+v=(1,h-1,1)\) is a negative training point with gate at least
+\(3t/4\). Thus the positive residuals tend uniformly to zero on
+these steps, while this negative residual is at least
+\(\omega_{X+v}/2\). All training points have product at least one
+with \(X\). Eventually \(X\cdot g\le-\omega_{X+v}/4\) on these
+steps. If \(w<-t/4\), the bound
+\(|\Delta w|\le3\eta B^3t<t/4\) prevents a jump to a positive
+value. While \(w>0\) its decrease is at least
+\(\eta t\omega_{X+v}/8\). Thus \(w\) becomes nonpositive in
+finite time and can never turn positive again.
+
+\subsection{Finite separator limit}
+
+If \(t\) stays bounded, so does \(u\). When \(a\ge1\),
+\[
+ \Delta(a^2)=2u\cdot\Delta u+(\Delta a)^2\le C_1\Delta t
+\]
+by \(\|g\|\le Bd,\ \|g\|^2\le B^2d\). When \(a<1\), \(a'\) is
+bounded by \(1+\eta B\sup\|u\|\). Summing on runs with \(a\ge1\)
+proves boundedness of \(a\). Since the training logits are bounded
+and \(M\ne\varnothing\), \(d\) is bounded away from zero. Thus
+\(\sum a_k<\infty\) on the tail, \(a\to0\), and \(u\to u_*\) by
+absolute summability of the hidden steps.
+
+Put \(J=\{x:u_*\cdot x>0\}\) and call \(x\) tied if
+\(u_*\cdot x=0\). Write
+\[
+ G_M=\sum_{x\in M}w_x y_x x,\qquad \widetilde g=2L^2g/\varepsilon.
+\]
+Then \(\widetilde g-G_M\to0\) as all logits vanish. Every late
+mask consists of \(J\) and a subset of the ties. Taking the limit
+in \(\Delta a\) gives \(u_*\cdot G_J=0\). On every nonempty
+positive-readout step we also have the strict inequality
+\[
+                    X\cdot\widetilde g<X\cdot G_M,                 \tag{A.3}
+\]
+because \(2y/(1+\exp(yf))<y\) for both labels when \(f>0\),
+and \(X\cdot x>0\).
+
+A nonzero \(X\cdot u_*\) settles the bit. If the mask stabilizes,
+\(w\) is eventually strictly monotone by the sign of
+\(X\cdot G_M\), with (A.3) giving a decrease in case of equality.
+Hence we may assume \(X\cdot u_*=0\) and some tied input exists.
+
+\subsubsection*{The origin}
+
+Suppose \(u_*=0\). Put \(D=-t>0,\ r=u_p\), so \(u_c=r-D\).
+Summing \(|\Delta u_0|\le\Delta t\) to the limit gives
+\(|u_0|\le D\), and liveness forces \(r>0\) since otherwise
+\(u\cdot x\le D-cD\le0\) everywhere. If \(w\le0\), then
+\(r\le D/h\). Every top gate is off, since
+\(u_0\le-hr<0\) and \((2L-1)r-LD<0\). Each active positive
+\((p,c)\) now has a distinct active negative partner
+\((c+1,p+1)\), whose gate exceeds its own by
+\(2r+(c-p-1)D>0\). The pair contributes
+\(-h(c+1-p)<0\) to \(X\cdot G_M\). Any remaining active
+negatives also contribute strictly negatively. By finiteness
+of the masks, \(X\cdot g<0\) at every sufficiently late such
+step. A nonpositive \(w\) would then decrease forever, contrary
+to \(w\to0\). This decides the origin case.
+
+\subsection{A nonzero limit tied at the probe}
+
+The probe and one training tie force
+\(u_*=b(-h,1,\lambda)\) with \(b\ne0\), since all training
+coins are positive. Every tie satisfies \(p+\lambda c=h\).
+If \(J=\varnothing\), the linear form \(p+\lambda c\) must
+have maximum \(h\) when \(b>0\) or minimum \(h\) when \(b<0\).
+In the first case \((L,1)\) forces \(\lambda\le h-L<0\),
+and in the second \((0,1)\) forces \(\lambda\ge h>0\).
+The only possible tie is respectively \((L,1)\) or \((0,1)\),
+so liveness makes the late mask constant.
+
+Assume \(J\ne\varnothing\). Its balance \(u_*\cdot G_J=0\)
+requires both labels. If \(b>0\), a strict positive satisfies
+\(h<p+\lambda c\le(1+\lambda)c-1\), hence \(\lambda>-1/2\)
+since \(c\le L\le2h\).
+If \(b<0\), we must have \(\lambda>1\). Otherwise every strict
+negative has an equally or more active positive mirror with at
+least its weight, and \((0,1)\) is an additional strict positive,
+contradicting balance.
+
+For every \(G\perp u_*\) and tied \(x=(1,p,c)\), eliminating
+\(G_p=hG_0-\lambda G_c\) gives
+\[
+ x\cdot G=A_c X\cdot G+c F v\cdot G,\qquad
+ A_c=\frac{1+h(p+c)+\lambda}{1+h^2+\lambda},\qquad
+ F=\frac{1+h^2+\lambda^2}{1+h^2+\lambda}.                         \tag{A.4}
+\]
+Both coefficients are positive. For late masks \(G_M\perp u_*\)
+by balance, so \(u_*\cdot g\to0\). Put
+\(D_k=v\cdot(u_*-u_k)=\sum_{i\ge k}\eta a_i d_i>0\).
+Since \(d_i\) is bounded below, summing the hidden updates yields
+\(u_*\cdot(u_k-u_*)=o(D_k)\). Apply (A.4) to the projection of
+\(u_k-u_*\) onto \(u_*^\perp\) to obtain
+\[
+              x\cdot u_k=A_c w_k-c F D_k+o(D_k).
+\]
+Thus \(w_k\le0\) forces every tie off at late times. If
+\(X\cdot G_J\le0\), (A.3) would then force \(w\) to decrease
+forever, inconsistent with \(w\to0\). In this case \(w\)
+is eventually strictly positive.
+
+It remains to consider \(X\cdot G_J>0\). This rules out \(b<0\).
+Indeed, when \(b<0,\ \lambda>1\), all top inputs are off. Each
+strict positive with \(p\ge1\) has a strict negative mirror,
+and the pair contributes \(-h(c-p)\le-h\) to \(X\cdot G_J\).
+Every unpaired strict negative contributes at most \(-1-2h\).
+At least one strict negative exists. The remaining positives have
+\(p=0,\ \lambda c<h\), so contribute at most \(h-1\) altogether.
+
+For \(b>0\), the large top weight rules out \(\lambda\ge0\).
+At each \(p<L\) there are at most \(L\) negative inputs.
+Their rectified heights divided by \(b\) are bounded by
+\([p-h+\lambda L]_+\), the top height divided by \(b\).
+At \(p=L\) there are \(L-1\) negatives and no top input.
+With \(n=L-h\), the weight condition \(W\ge2L\) therefore gives
+\[
+ \begin{aligned}
+  u_*\cdot G_J/b
+  &\ge L\sum_{p=h+1}^{L-1}(p-h+\lambda L)-(L-1)(n+\lambda L)\\
+  &=L(n-1)(n/2+\lambda L)-(L-1)(n+\lambda L)>0
+ \end{aligned}
+\]
+as \(n\ge4\). This contradicts balance.
+
+Finally \(-1/2<\lambda<0\). At \(p=h+j\), \(1\le j\le L-h\),
+every \(1\le c\le 2j-1\) gives a strict negative. Hence
+\[
+ v\cdot G_J\ge\sum_{j=1}^{L-h}\sum_{c=1}^{2j-1}(h+j-c)
+     =h(L-h)^2\ge h(h-1)^2 .
+\]
+If a negative tie exists, write \(\lambda=t_0/s\) in lowest terms
+with \(s>0\). Then \(s\ge3,\ s+t_0\ge2\). All negative ties have
+\(c=js,\ p=h-jt_0,\ j(s+t_0)\le h-1\), so their number is at
+most \((h-1)/2\). For each such \(x\), \(p<h+c/2\), and its
+product with any training point is at most \(1+2h^2+3hc\).
+As \(F>1\) and \(X\cdot G_J>0\), (A.4) gives for every late mask
+\[
+ x\cdot G_M\ge
+ c h(h-1)^2-\frac{h-1}{2}(1+2h^2+3hc)>0 .
+\]
+Here only tied negatives can decrease the projection, each with
+weight one. The last inequality uses
+\(2ch(h-1)-(1+2h^2+3hc)\ge4h^2-15h-1>0\) for \(c\ge3,\ h\ge4\).
+Thus every tied negative gate increases strictly to zero on a tail
+and is then off. With or without such ties, we now have
+\(X\cdot G_M\ge X\cdot G_J>0\) eventually. Therefore \(w\)
+increases strictly to zero and is eventually negative.
+
+This proves the claim. The event and the finite-time bits in (A.2)
+are measurable by (A.1) and countable set operations. Bounded
+convergence gives (A.2).
+\section{A prime obstruction to branching returns}
+This appendix proves the finite-block estimate needed in Appendix~C.
+The arithmetic data are those of Section~2.
+\subsection{Setup}
+Let $v$ be the primitive
+normal, $\mathcal E=v^\perp$ the two-dimensional plane,
+$F$ the ties, $J$ the strict active set, and
+\[
+ G_m=\sum_{X\in J\cup m} w_X y_X X,\quad
+ w_X=1+(W-1)\mathbf1_{c=L},\qquad m\subseteq F.
+\]
+All $G_m$ belong to $\mathcal E$. We only use masks on the
+ties that occur in open sectors of the plane. At a boundary we
+allow every such mask having the point in its closure. All
+ties have unit weight. Put $h=\eta\varepsilon/(2L^2)$, $\zeta=-q$, $q$ arbitrary real,
+and consider the matrices on a signed readout and a vector in
+$\mathcal E$,
+\[
+       (a,x)\longmapsto
+       (\zeta a+h^2G_m\cdot x,\ x+aG_m).
+                                                               \tag{B.1}
+\]
+The signed readout is normalized to one at positive starts.
+One letter means a positive mask $m$ followed by the \emph{full}
+negative mask $F$. We consider trajectories with nonzero
+readouts for the projective normalizations and strictly alternating
+signs. These are orbit restrictions, enforced in the bounded
+chart below by the small-step bounds. We also require nonsingular
+matrices, which is automatic for $q>0$ by the Schur complement.
+The positive cut for $X$ is the projective line
+$\mathcal L_X=\{X\cdot x=0\}$. Signs of $X\cdot x$ select the
+positive mask. The following two obstructions even allow the
+full negative letter to be prescribed without its guard.
+
+\emph{Lemma.} The following hold for transcendental positive $\eta$.
+\begin{itemize}\item No nonempty word in the paired alphabet preserves any one
+  $\mathcal L_X$ as a line.
+\item At a positive start there cannot be two finite projective
+  returns to the very same point with different first masks.
+  Weak cuts as specified above are allowed.
+
+\end{itemize} The prime in this result is unrelated to the period of a word.
+Periods divisible by that prime are allowed.
+
+\subsection{Reduction of the matrices}
+
+Let $D=nP$ be the reduced denominator of $W$ and set
+$g_m=D G_m$, $t=h^2/D^2$. Replacing $x$ by $D x$ in (B.1)
+gives
+\[
+ A_m=\begin{pmatrix}\zeta&t g_m^\top\\ g_m&I\end{pmatrix},
+ \qquad g_m=g_F+D(G_m-G_F).                                  \tag{B.2}
+\]
+Use the Gauss valuation at $P$ on $\mathbb Q(t)$, taking the
+minimum coefficient valuation on polynomials and subtracting
+for quotients. This works because $t$ is transcendental and the
+product of nonzero reduced polynomials is nonzero. The residue
+$\bar t$ is transcendental over the prime field. Extend the
+valuation to a field including $\zeta$, any coordinates under
+consideration and the needed eigenvalues. Here one can first
+extend by the Gauss valuation on a transcendence basis. Embed
+the remaining algebraic extension in an algebraic closure of
+the completion, and restrict the extended absolute value there
+(\cite[Theorem~1.2.2.4 and Corollary~1.2.2.5]{crew}).
+Use a nonarchimedean absolute value, so reduction
+is on elements of norm at most one. Normalize a projective
+vector by setting a coordinate of largest norm to one. All
+reductions below take place in characteristic $P$.
+
+By the finite-field properties in Section~2 all the $g_m$
+reduce to a common $g$, a nonzero multiple of the unweighted
+strict top sum. The reduced plane is nondegenerate since
+$v^2\ne0$. In particular the integral projection
+$I-vv^\top/v^2$ lifts every reduced plane vector by applying it
+to any integral lift of the three coordinates. The vector $g$
+has $g^2\ne0$, and we may use a
+perpendicular basis vector $e$ in the reduced plane, chosen
+over the prime field. For each tie, $X\cdot g$ and $X\cdot e$
+are nonzero. Moreover for distinct masks the integer difference
+$G_m-G_{m'}$ reduces to a vector with nonzero $e$ component.
+
+First suppose $|\zeta|\le1$ in this valuation. Every matrix
+reduces to
+\[
+ A=\begin{pmatrix}\bar\zeta&\bar t g^\top\\g&I\end{pmatrix}.
+\]
+On $(0,e)$ it is identity. Its other two eigenvalues
+$\alpha,\beta$ satisfy
+\[
+                  (1-\alpha)(1-\beta)=-\bar t\,g^2 .           \tag{B.3}
+\]
+The eigenvector for a root $\gamma$ is $(\gamma-1,g)$.
+In particular at least one root is transcendental over
+the prime field. If a length-$N$ product preserved the cut
+line, the covector $(0,X)$ would be a left eigenvector of it.
+The eigenvalue is integral, as seen by evaluating the covector
+on $(0,g_F)$ where its pairing is a unit. The reduced covector
+would be a left eigenvector of $A^N$, possibly
+with eigenvalue zero. Pairing with $(0,e)$ forces eigenvalue
+one, while pairing with the eigenvector for a transcendental
+root is incompatible with that value. This proves the first
+obstruction in this case.
+
+\subsection{Comparing two loops at a finite residue}
+
+Suppose we have different first masks and a common starting
+vector $w$ returning projectively. It lies on a cut $X$.
+By repetition take the two loops to have the same even
+physical length $N\ge4$. Normalize $w$ as above. The two
+products on $w$ are scalar multiples of $w$, so $\bar w$
+is an eigenvector of $A^N$. Write
+$d_i=\overline{G_{m_i}-G_{\tilde m_i}}$ in chronological
+order beginning at $i=0$. Every odd $d_i$ vanishes. Subtract
+the two products, divide by $D$ and reduce. The resulting vector
+\[
+  \sum_{i=0}^{N-1} A^{N-1-i}
+       \begin{pmatrix}0&\bar t d_i^\top\\d_i&0\end{pmatrix}
+       A^i\bar w                                             \tag{B.4}
+\]
+is a multiple of $\bar w$, since even before reduction the
+quotient is integral and proportional to the normalized $w$.
+
+\emph{Nonzero component on $(0,e)$.} The eigenvalue of $A^N$
+on $\bar w$ must equal one. By the cut condition $\bar w$
+cannot be purely in that component. Hence one root, say
+$\alpha$, satisfies $\alpha^N=1$, and $\beta$ is transcendental
+by (B.3). Rescale so that
+\[
+       \bar w=(\alpha-1,g)+(0,B e),\qquad
+                       B=-X\cdot g/(X\cdot e).
+\]
+In particular the hidden part is nonzero. The original
+positive-start point is on just one cut, since two distinct
+ties span the plane in characteristic zero. Thus $d_0=\pm X$.
+Apply the left eigenform $((\beta-1)/\bar t,g)$ to (B.4).
+It annihilates $\bar w$, so
+\[
+  0=\sum_i\beta^{N-1-i}
+       \big[(\beta-1)d_i\cdot(\alpha^i g+B e)
+                    +(\alpha-1)\alpha^i g\cdot d_i\big].
+\]
+This is a polynomial in $\beta$ over algebraic constants.
+The first dot product vanishes at $i=0$ by the cut, and
+$d_1=0$. Thus the coefficient of $\beta^{N-1}$ is
+$(\alpha-1)g\cdot d_0\ne0$, impossible.
+
+\emph{Zero component on $(0,e)$.} The cut now forces
+$\bar w=(1,0)$ up to scaling. The two roots must have equal
+$N$th powers, since otherwise this vector is not an eigenvector
+of $A^N$ on that two-dimensional space. Thus
+$\alpha=\xi\beta$ with $\xi^N=1$, and $\beta$ transcendental.
+This includes repeated roots. The readout $a_i$ of
+$A^i(1,0)$ is a polynomial in $\beta$ over algebraic constants
+with only degrees $i$ and $i-1$ for $i\ge1$. Indeed $a_0=1$,
+$a_1=(1+\xi)\beta-1$ and the recurrence has coefficients
+$(1+\xi)\beta,-\xi\beta^2$. Taking the $e$ component in
+(B.4) gives $0=\sum_i a_i e\cdot d_i$. The constant coefficient
+is $e\cdot d_0\ne0$ because $d_1=0$. This too is impossible.
+
+\subsection{A pole of the curvature parameter}
+
+Now let $|\zeta|>1$ and $r=1/\zeta$. In this section only,
+$O(r)$ denotes a valuation bound in norm by $|r|$.
+Starting at $(1,0)$, a length-$N$ product has final hidden
+part which after multiplication by $r^{N-1}$ reduces to $g$.
+This follows by induction on (B.2). It precludes preserving
+any cut line.
+
+For two projective loops as before, normalize $w=(a_0,u_0)$.
+The initial hidden part must have norm one. Indeed a unit
+readout would immediately dominate the hidden part and keep
+dominating, with final readout of norm $|\zeta|^N$ and final
+hidden part, after scaling by $r^{N-1}/a_0$, reducing to $g$.
+That contradicts the terminal cut $X$. Now every pre-step
+readout has norm at most $|r|$. At the first violation, the
+hidden part through the next state would be integral and the
+next readout of norm greater than one, thereafter strictly
+dominating through the end, contrary to the projective return.
+Thus every hidden part reduces to $\bar u_0$, and
+\[
+                 \overline{a_0/r}=-\bar t\,g\cdot\bar u_0\ne0 .
+\]
+Here $\bar u_0$ is perpendicular to $X$ and $g$ is independent
+of $X$. Again $d_0=\pm X$.
+
+Let $(\Delta a_i,\Delta u_i)$ be the difference of the two
+states divided by $D$. At time one $\Delta a_1=0$ exactly by
+the cut, and $\Delta u_1=a_0(G_{m_0}-G_{\tilde m_0})$.
+The common full second letter gives
+$\Delta a_2=t g_F\cdot\Delta u_1,\ \Delta u_2=\Delta u_1$.
+Therefore $\Delta u_3=O(r)$ and
+\[
+ \overline{\Delta a_3}=
+    -\bar t^2 (g\cdot\bar u_0)(g\cdot d_0)
+                              +\bar t\,d_2\cdot\bar u_0\ne0 .
+\]
+For the last inequality normalize $\bar u_0$ by its unit
+coordinate. Its direction is fixed over the prime field by
+the plane and cut, so the quadratic coefficient cannot cancel.
+From that time onward the readout difference grows by
+$|\zeta|$ at each step and strictly dominates the hidden
+difference. Indeed the forcing terms in the difference
+recurrence from the second trajectory are integral while
+the matrix off-diagonals are integral. This is inconsistent
+with a difference proportional to $w$. The two obstructions
+are proved.
+
+\subsection{Subexponential local multiplicity}
+
+Restrict positive normalized coordinates to any compact box on
+which the prescribed branches and normalizations are nonsingular.
+Let $H_j$ count, maximized over the starting point, the number
+of length-$j$ paired words from that point satisfying the weak
+cut guards and remaining in the box at positive starts. Then
+\[
+                         \limsup H_j^{1/j}\le1 .               \tag{B.5}
+\]
+Indeed fix an integer $k$. The points on a cut returning to
+that same cut along any prescribed word of length $1$ through
+$k$ form a finite set $E_k$. This follows by intersecting the
+line with its projective preimage and using the first
+obstruction. At each point of $E_k$ prescribe the first
+letter of any return to the \emph{point}, or an arbitrary letter
+if there is no return. By the second obstruction, departure
+can differ from the prescription only on the last visit to
+that point. Outside $E_k$, in each block of $k$ consecutive
+starts at most $|F|$ cut visits are possible, since otherwise
+some cut repeats from such a start. Off the cuts the letter
+is forced. Thus for a specified initial point all words are
+described by at most $|E_k|+|F|\lceil j/k\rceil$ exceptional
+positions and their letters. Use the binomial bound, first
+letting $j\to\infty$, then $k\to\infty$.
+
+For clarity about uniformity, at any fixed $q_*$ take a single
+large $j$ in (B.5). For $q$ near $q_*$ the same count bound
+holds for all initial points in any sufficiently small common
+box of starting coordinates, and even for sufficiently small
+perturbations of the maps and guards that retain the same
+sector alphabet. Normalization denominators stay bounded away
+from zero on the compact boxes used here. Otherwise, by shrinking
+the box diameter, the parameter distance and perturbations
+to zero, a convergent subsequence with a fixed excess list
+of distinct words would give that list from a single point
+with weak guards at $q_*$. Here finitely many steps are
+considered. A finite cover of a compact parameter interval
+suffices, allowing different block lengths on different sets.
+
+\subsection{Removing the transcendence condition for fixed blocks}
+
+Only one finite-block bound with a prescribed small exponent
+is needed. Given $\xi>0$ and a lower bound on the block length,
+there exists a fixed $j$ above that bound such that for every
+sufficiently small positive $\eta$ and \emph{every} admissible
+$q$, the length-$j$ weak multiplicity is at most $e^{\xi j}$.
+The permitted starting square size in \S~B.5 may depend on the
+actual step.
+
+Indeed fix $k$ large in the binomial estimate in \S~B.5. If $M$ is
+the size of the alphabet, then
+$|E_k|\le |F|\sum_{l=1}^k M^l$ whenever the first obstruction
+holds through length $k$. Choose $j\ge k$ sufficiently large
+that the binomial bound with this uniform estimate is below
+$e^{\xi j}$. In the encoding of a word of length $j$ we
+need only prescribe the first letter of returns of length
+\emph{at most $j$} at the points of $E_k$, because every
+nonfinal visit in this word has such a return within the
+word. Thus only the second obstruction through length $j$
+is required. These choices of $k,j$ are independent of $q,\eta$.
+
+For these finite length bounds the bad steps form a
+semialgebraic subset of the real line. To see this, take the
+finite union over the indicated words and cuts, using the
+matrix products of (B.1). Line preservation is proportionality
+of covectors on the three-dimensional space. Two projective
+returns at a common starting vector with readout one require
+proportionalities and the finitely many weak sign constraints,
+nonzero denominators and nonsingularity. All are polynomial
+tests, introducing the intermediate vectors as variables if
+desired. Project out $q$ and the vector variables by the
+Tarski--Seidenberg projection theorem.
+By \S\S~B.2--B.4 this set
+contains no transcendental step. A semialgebraic set in one
+variable with no interval is finite. Exclude these finitely
+many positive values by a small-step threshold. This proves
+the assertion without excluding any arithmetic class of
+small enough steps. The same compactness argument of \S~B.5
+then works at each such step with the fixed length $j$.
+\section{Transverse survivor area through the support edge}
+Constants here may depend on the fixed data, the step and the chosen
+compact curvature interval. We use the ray of Section~2.
+\subsection{Chart and conclusion}
+
+Let $V$ be the fixed scaled ray and $s>0$ the longitudinal
+coordinate, so the endpoint is $(0,sV/\sqrt\eta)$. Take a
+compact positive interval of $s$ with
+\[
+ q(s)=\eta\sum_X\omega_X[sV\cdot X/\sqrt\eta]_+^2/4-1
+                \quad\text{in a compact subinterval of }(0,1).
+\]
+Enlarge the interval slightly while retaining this property.
+The bounds on $q$ are fixed before the step. Write
+$h=\eta\varepsilon/(2L^2)$ and use orthonormal coordinates in
+the plane $\mathcal E=V^\perp$. For physical readout
+$a=\sigma_0 r$, $\sigma_0=\pm1$, $r>0$, put
+\[
+               u=sV/\sqrt\eta+h r x,\qquad x\in\mathcal E .
+\]
+Use positive starts, one positive step and one negative step
+with the \emph{full} mask on the ties for the latter. All
+nontied gates keep their strict limiting signs in this chart
+for bounded $x$ and small $r$. Let $G_m$ denote the weighted
+gradients in Appendix~B. On each
+prescribed smooth extension one physical step has
+\[
+ \begin{split}
+  r'&=\rho r,\quad \rho=q(s)-\sigma_0 h^2 G_m\cdot x+O(r),\\
+  s'&=s+O(r^2),\\
+  x'&=(x+\sigma_0 G_m+O(r))/\rho .
+ \end{split}                                                  \tag{C.1}
+\]
+Indeed use the linear sigmoid expansion for the readout,
+the zero-logit gradient $\varepsilon G_m/(2L^2)$ perpendicular
+to $V$, and a smooth error $O(r)$ in this gradient. The factors
+in the errors after division by the displayed powers of $r$
+are smooth up to zero. The formula for $r'$ uses the opposite
+sign for the new readout, valid for small enough step and
+then small $r$ as $\rho>0$.
+
+On a paired word write the map as
+\[
+       r'=r R_m(r,s,x),\quad s'=s+r^2 B_m(r,s,x),\quad
+                         x'=\Phi_m(r,s,x).                    \tag{C.2}
+\]
+Primes from here on denote a pair. At $r=0$ it fixes $s$
+and has the projective transverse map $F_{m,s}$ of
+Appendix~B, (B.1). Its two sign tests
+are the linear cuts for $m$ at $x$ and the full-mask tests
+$X\cdot(x+G_m)>0$ for $X$ tied. At $r>0$ the second test
+has smooth errors $O(r)$. Only positive masks attained
+in open sectors are used. Boundary choices are immaterial
+in the volume calculations below.
+
+Let $\lambda(s)=q(s)^{-2}$. On any fixed bounded transverse box,
+as $\eta$ decreases, $F_{m,s}$ is $C^1$ close uniformly to
+\[
+               x\longmapsto\lambda(s)(x+G_m-q(s)G_F).
+\]
+First take a closed square $B$ centered at zero sufficiently
+large that all the inverses of these affine maps send it
+strictly inside itself. The square can be enlarged by any
+fixed amount before shrinking the step. Then take $\eta$
+sufficiently small and $r$ sufficiently small. On every
+branch we have $0<R_m\le\rho_*<1$, and $D_x\Phi_m$ is
+arbitrarily close to $\lambda(s)I$. The inverse in $x$
+with $r,s$ fixed exists on all of $B$, takes values in its
+interior and contracts by a common factor below one. Indeed
+move the error against the affine map to the right and
+apply contraction on $B$. Use unguarded smooth extensions
+in this statement.
+
+Call the states whose positive starts stay in $B$ with
+all the indicated sign tests forever survivors in this chart.
+They converge to the endpoint with longitudinal limit
+$s_\infty$, since $r$ decays geometrically. Bound the starting
+$s$ to the enlarged interval, using only terminal values in
+the original one. All calculations may take place on a
+further slight enlargement, since total drift is $O(r^2)$.
+Let $p(s)$ denote ordinary area of the set of forever survivors
+in $B$ for the \emph{zero-amplitude transverse map}, with both
+its mask tests. This is only a map on normalized coordinates.
+
+\emph{Area lemma.} There is $c>0$ such that at every parameter,
+either $p(s)=0$ or $p(s)\ge c$. At fixed sufficiently small
+positive initial amplitude $r$, push $dx\,ds_{\rm initial}$
+on actual survivors to $s_\infty$. On the original interval
+its density $p_r(s)$ satisfies
+\[
+                      p_r(s)=(1+O(r))p(s)
+                        \quad\text{almost everywhere}.         \tag{C.3}
+\]
+The bound is uniform, including near discontinuities of the
+support. No smoothness of $p$ is needed.
+
+\subsection{Local counts and stretching}
+
+Use the finite-block multiplicity and compactness estimate
+of Appendix~B, \S\S~B.5--B.6. Write
+$\lambda_{\min}=\min\lambda>1$ on the enlarged range.
+Pick a small $\xi>0$ so
+$\exp(6\xi)\rho_*<1$ and $\exp(6\xi)<\lambda_{\min}$.
+In choosing the small-step threshold in \S~C.1 we can first fix
+$\rho_*$ strictly above the maximum of $q^2$ and below one,
+then require all singular values of $D_x F_{m,s}$ to lie
+between $\lambda(s)e^{-\xi/4}$ and $\lambda(s)e^{\xi/4}$.
+The same bounds with $\xi/2$ apply to (C.2) for small $r$.
+
+Choose a sufficiently large fixed $k$ by \S~B.6 there and impose
+the resulting small-step threshold. Near each fixed terminal
+parameter the local multiplicity is at most $e^{\xi k}$
+for words of length $k$ on a sufficiently fine square, uniformly
+in this neighborhood and for small $r$. This counts \emph{words},
+also if different initial points of the square are used. Use
+finitely many such neighborhoods with a margin for the initial
+and terminal longitudinal coordinates. All estimates involving
+the chosen block length are now finite. In particular, for
+histories with longitudinal coordinate within $O(r^2)$ of
+a specified $s$ throughout, the total number of prefixes of
+length $j$ is bounded by
+\[
+                      C e^{3\xi j}\lambda(s)^{2j}.             \tag{C.4}
+\]
+Here the constants in the drift bound can be any fixed ones
+as needed for (C.2). Indeed, for a chosen word from a square
+of side $w$ the diameter after $k$ steps is at most
+$\sqrt2\,w(\lambda(s)e^{\xi/2})^k+O_k(r)$ by iterating
+the branch Lipschitz bound in the convex box $B$, treating
+the amplitude and longitudinal offsets as perturbations.
+Take $r$ small after the finite mesh. Thus at most
+$C_0(\lambda(s)e^{\xi/2})^{2k}$ next squares are possible
+per word with a numerical $C_0$ absorbed by $e^{\xi k}$.
+Iterate and absorb the initial mesh and final partial block.
+For the corresponding inverse transverse determinant at fixed
+$s$ and zero amplitude a prefix of length $j$ costs at most
+$\lambda(s)^{-2j} e^{\xi j}$. The same estimates apply if one
+stops just before any omitted guard.
+
+\subsection{A uniform lower bound whenever the area is positive}
+
+Fix $s$, use the zero-amplitude map with its guards and
+remove points leaving $B$ or violating the tests. Each
+length-$k$ domain is a convex polygon up to boundaries.
+Indeed all cuts and box constraints pulled back by a
+projective map with prescribed positive denominators are
+linear inequalities. The corresponding $k$-step branch is
+smooth and injective there. The number of nonempty domains
+meeting any one small grid square of \S~C.2 is at most
+$e^{\xi k}$, counting closures by weak tests.
+
+Let $\mathcal L$ be density transport under this open map,
+that is, sum the values on its surviving inverse branches
+divided by their absolute Jacobians. Use functions extended
+by zero outside $B$ and ordinary total variation in the plane.
+For the $k$ chosen as in \S~C.2 one has
+\[
+ \operatorname{Var}(\mathcal L^k f)
+      \le \tfrac12\operatorname{Var}(f)+C\|f\|_1.              \tag{C.5}
+\]
+Here $C$ is uniform after taking its maximum on the finite
+cover. The numerical lower bounds on $k$ in \S\S~C.2--C.3 can both
+be imposed before applying the finite-block result.
+
+For smooth $f$, on each polygon differentiate the transported
+density and change variables back. The cost of differentiating
+$f$ is at most
+$(e^{\xi/2}/\lambda_{\min})^k\int|\nabla f|$ summed over
+disjoint interiors. Differentiating the reciprocal Jacobian
+costs $C_k\|f\|_1$ by smoothness on each bounded branch,
+with uniform bounds for fixed $k$. On the image of the
+polygon boundary the jump cost is bounded by
+$(e^{\xi/2}/\lambda_{\min})^k\int_{\partial U}|f|$ on the
+source polygon $U$, since stretching of a unit tangent
+divided by the absolute determinant is at most the inverse
+least singular value. These bounds also follow by integrating
+against divergences of smooth vector fields of norm at most
+one and using the divergence theorem.
+
+On each grid square of side $w$ a convex polygon boundary
+costs at most
+\[
+      C_0\int_{\rm square}(|\nabla f|+|f|/w).
+\]
+Indeed on each line parallel to a coordinate axis the
+boundary has at most two transverse intersections. Bound
+each value by the line average of $|f|$ plus the integral
+of its absolute derivative. Integrate over parallel lines
+and add the two axes, whose projected lengths dominate
+arclength in sum. Grid edges can be counted on either side
+or twice. Multiplying by the local multiplicity bound gives
+the gradient coefficient
+$(1+C_0 e^{\xi k})(e^{\xi/2}/\lambda_{\min})^k<1/2$
+for sufficiently large $k$. This proves (C.5). To pass to
+functions of bounded variation convolve with smooth approximate
+identities, using the divergence definition of variation for
+the upper bound on the convolutions and lower semicontinuity
+on the limit. Transport contracts $L^1$ by change of variables.
+
+Now $f_i=\mathcal L^{ik}\mathbf1_B$ has mass decreasing
+to $p(s)$. From (C.5) its variation has upper limit at most
+$2C p(s)$. In two dimensions $\|f_i\|_2\le C'\operatorname{Var} f_i$.
+For smooth compactly supported functions bound the two
+factors in $|f|^2$ by integrals of the absolute derivative
+along the two respective coordinate lines, then integrate.
+Convolution and Fatou give the general case. On the forever
+survivor set $S$ one has $\int_S f_i=p(s)$ exactly, since
+surviving $ik$ steps and then forever is the same event.
+Cauchy--Schwarz therefore gives
+$p(s)\le 2CC'p(s)\sqrt{p(s)}$ in the limit. This proves the gap.
+
+\subsection{Comparing finite histories at the same final coordinate}
+
+Use a fixed paired word of length $n$ without its sign guards.
+Prescribe $r_0=r$, $s_n=s$ and $x_n=y\in B$. For small $r$
+there is a unique trajectory of (C.2) with these boundary data,
+$x_i\in B$ and all $s_i$ in the enlarged region. Write $z_i$
+for the inverse history with the same endpoint and zero amplitude.
+With $\theta<1$ chosen slightly above $\rho_*$ so
+$e^{5\xi}\theta<1$, uniformly in $n$ and the word,
+\[
+ r_i\le r\rho_*^i,\qquad |s_i-s|\le C r^2\rho_*^{2i},
+             \qquad |x_i-z_i|\le C r\rho_*^i .                 \tag{C.6}
+\]
+For existence take tentative $(s_i,x_i)$ in the enlarged
+interval and square. Compute $r_i$ forward by the first equation
+of (C.2). The change between two such computations at time $i$
+is at most $C r\theta^i$ times the sup distance of the two
+tentative lists. Indeed the derivative in $r_i$ is bounded
+by a number strictly below $\theta$ while the other derivatives
+are $O(r_i)$. Replace each $s_i$ by $s$ minus the tail sum
+of $r_j^2 B_{m_j}$ and each $x_i$ by the one-step inverse of
+$\Phi_{m_i}$ at the tentative $x_{i+1}$ with tentative $s_i$
+and computed $r_i$. Keep final values fixed. The new $s$
+distance costs $O(r^2)$ times the sup distance. The new $x$
+distance costs at most a fixed contraction times the previous
+$x$ distance plus $C$ times the $s$ distance and $O(r)$
+times the combined distance. Weight the $s$ distance heavily
+first and then shrink $r$. This gives a contraction into the
+closed box, using the longitudinal margin. It proves existence,
+uniqueness and smooth dependence for each prescribed finite
+word (or use the implicit function theorem).
+Equation (C.6) follows by summing the drift and using transverse
+inverse contraction backwards. Even if a sign guard fails
+along these calculations the smooth extensions can be used.
+
+Denote by $J_n$ the absolute Jacobian of the inverse
+$(s,y)\mapsto(s_0,x_0)$ at fixed $r$. At zero amplitude it
+is just the two-dimensional inverse Jacobian $J_n^0$ at
+fixed $s$. One has
+\[
+                         J_n/J_n^0=1+O(r) .                   \tag{C.7}
+\]
+Here is the derivative estimate, including the effect of the
+amplitude changing along the graph. Propagate the constant
+initial-amplitude graph locally forward, measuring its slope
+in the variables $(s_i,x_i)$ with a fixed large weight on
+$s_i$. At $r=0$ the base derivative has blocks
+$(1,0;\,\partial_s F,D_x F)$. Its inverse norm is at most
+$1+\gamma$ for arbitrarily small fixed $\gamma>0$ by increasing
+that weight, since $D_x F$ is uniformly expanding. The same
+estimate with $2\gamma$ holds on sufficiently small amplitudes
+and graph slopes by continuity. Choose $\gamma$ small enough
+that $(1+2\gamma)\rho_*<\theta$. The new slope is bounded by
+\[
+       (1+2\gamma)\big[(\rho_*+O(r_i))\,\text{old slope}
+                                                   +C r_i\big]
+\]
+by differentiating $r_i R_{m_i}$. Thus all slopes are
+$O(r\theta^i)$ by induction, starting at zero. The one-step
+base determinant along the graph consequently differs from
+the one at $(0,s,z_i)$ by $O(r\theta^i)$, by (C.6).
+These determinants are bounded away from zero. Multiplying
+and summing the logarithmic errors proves (C.7). This argument
+also gives local invertibility at every stage. The sign
+boundaries are null on a fixed initial amplitude slice. At a given stage use the base coordinates on this graph,
+where each guard has nonzero transverse derivative by (C.1)
+and the slope bound. There are only finitely many branches
+at each finite stage. The same facts apply to square boundaries.
+
+\subsection{Sum from the last guard in doubt}
+
+At fixed $r$ transport $dx_0\,ds_0$ on states surviving
+$n$ pairs to $s_n=s$. Its density $p_{r,n}(s)$ is the sum
+over all words of the integrals of $J_n$ over $y\in B$
+passing the actual inverse-history guards. The analogous
+$p_{0,n}(s)$ is ordinary area surviving $n$ pairs at zero
+amplitude. This is change of variables on the inverses of \S~C.4.
+The starting longitudinal interval gives no additional cut
+for these terminal values because of the margin.
+
+For a word and $y$ call an index $j<n$ close if some linear
+guard at $z_j$ of the indicated ideal branch has absolute
+value at most $C_* r\rho_*^j$, with $C_*$ a sufficiently
+large fixed constant. This includes both the initial cuts
+and the negative full-mask tests of \S~C.1. By (C.6), outside close
+indices the actual and ideal tests agree. We impose no
+condition on the other version of the trajectory when
+estimating histories accepted by one version. All inverse
+coordinates already lie in $B$.
+
+\emph{Last-index bound.} At fixed $s$, the total density in
+either version from histories whose last close index is
+$j$ is bounded by
+\[
+                    C r(\rho_* e^{4\xi})^j.                   \tag{C.8}
+\]
+Indeed there are at most (C.4) possible prefixes of length $j$
+in the accepted version. In the ideal Jacobian, these prefixes
+cost at most $\lambda(s)^{-2j}e^{\xi j}$ each. The ideal
+suffix starting at $j$ passes every guard \emph{after} that
+step. Integrate its inverse Jacobian by changing $y$ to
+$z_j$. Ignoring the guards at step $j$ costs at most the
+fixed number of letters there, because thereafter the ideal
+itinerary from that point with the chosen letter is unique
+apart from null sets. For that letter $z_j$ lies in finitely
+many strips of total area $O(r\rho_*^j)$. This proves (C.8)
+by (C.7), with the same estimate when using the ideal density.
+In particular there is no loss growing with the suffix length.
+
+Off this exceptional sum one may compare the two integrals
+using (C.7) directly. Thus
+\[
+       |p_{r,n}(s)-p_{0,n}(s)|\le C r
+\]
+uniformly. As $n\to\infty$ the measures on the actual side
+converge against continuous compactly supported tests in
+the interior parameter range to the survivor measure at
+$s_\infty$. Indeed non-survivors eventually disappear and
+survivors have $s_n\to s_\infty$. On the ideal side use
+$p_{0,n}\downarrow p$. Hence the limit has a density
+within $Cr$ of $p$ almost everywhere. The interval of interest
+is inside a slightly larger range where the same argument
+works, so this also excludes atoms at its endpoints.
+
+One further step is critical. To exclude any density at all
+where $p=0$, fix $J\ge1$. Histories with any close index
+at or after $J$ cost at most $C r(\rho_* e^{4\xi})^J$ by (C.8).
+In the others the entire ideal suffix from $J$ passes the
+guards. As before, use (C.7), bound the inverse determinant
+for the first $J$ steps and sum over those prefixes. The
+remaining integral is bounded by $p_{0,n-J}(s)$. Thus
+\[
+       p_{r,n}(s)\le C_J p_{0,n-J}(s)
+                             +C r(\rho_* e^{4\xi})^J .
+\]
+Pass to measures against nonnegative continuous tests and then
+to the almost-everywhere density inequality. Let $J\to\infty$
+on the set where $p=0$. This gives $p_r=0$ there. On its
+complement the uniform positive gap of \S~C.3 turns the additive
+error into the relative one in (C.3). These inequalities of
+measures hold for every small $r$. They form a measurable kernel
+in $r$ by integration of the Borel survivor indicator and the
+pointwise limit of the endpoint maps. Thus we can integrate the
+inequalities in $r$ directly by Fubini without selecting versions
+of the densities simultaneously. This finishes the area lemma.
+
+\begin{thebibliography}{9}
+\bibitem{agenda} L.~Levine and the MAIS project.
+\href{https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/open-problems/MAIS-O8.md}{A predictive theory of out-of-distribution generalization},
+\href{https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/agendas/A8/MAIS-A8.tex#L268}{Agenda A8, Problem 5.1}.
+\bibitem{prior} M.~Xu. \href{https://doi.org/10.5281/zenodo.25085779}{Finite decisions in the coin-line ReLU model}. Preprint, 2026.
+\bibitem{issues} 26david26. Zero-diversity contributions to
+\href{https://github.com/Math-for-AI-Safety/MAIS/issues/26}{MAIS-O82, issue 26}
+and \href{https://github.com/Math-for-AI-Safety/MAIS/issues/25}{MAIS-O83, issue 25}.
+\bibitem{endpoint} M.~Xu. \href{https://github.com/nuodeng33/open-math-lean-studies/blob/bbdd9c06c0875b59d29f57048d1d4093488d812f/NeuralNetworkResearch/MAIS-O8/REVERSAL-ENDPOINTS.md}{Convergence and a curvature bound for infinitely reversing readouts}, \S\S1--7. Research notes, 2026.
+\bibitem{alternation} M.~Xu. \href{https://github.com/nuodeng33/open-math-lean-studies/blob/bbdd9c06c0875b59d29f57048d1d4093488d812f/NeuralNetworkResearch/MAIS-O8/ALTERNATION-AND-NULL-FAST-LIMITS.md}{Infinite reversals force almost-sure strict alternation}, \S\S1--4, with the \href{https://github.com/nuodeng33/open-math-lean-studies/blob/bbdd9c06c0875b59d29f57048d1d4093488d812f/NeuralNetworkResearch/MAIS-O8/REVERSAL-CURVATURE-WINDOW.md}{curvature window}. Research notes, 2026.
+\bibitem{gate} M.~Xu. \href{https://github.com/nuodeng33/open-math-lean-studies/blob/bbdd9c06c0875b59d29f57048d1d4093488d812f/NeuralNetworkResearch/MAIS-O8/ONE-RECURRENT-GATE.md}{One recurrent gate at any length}, with the \href{https://github.com/nuodeng33/open-math-lean-studies/blob/bbdd9c06c0875b59d29f57048d1d4093488d812f/NeuralNetworkResearch/MAIS-O8/ZERO-DIVERSITY-FINITE-DECISION.md}{fixed-mask exclusion, \S5.2}. Research notes, 2026.
+\bibitem{crew} R.~Crew. \href{https://people.clas.ufl.edu/rcrew/files/LCFT.pdf#page=25}{Local class field theory}, \S1.2.2.
+\end{thebibliography}
+\end{document}
