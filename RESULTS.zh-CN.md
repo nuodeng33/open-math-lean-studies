@@ -21,3 +21,4 @@
 - **1 号，四节点配置法。** 对节点 $(q^3,q^2,q,1)$ 且 $1/3\le q\le1/2$，存在正对角矩阵 $D$ 使 $(I-D^{-1}A)^4=0$，其中 $A$ 由拉格朗日基函数的实际积分定义。任意四个不同正节点的情形仍开放。[Lean 定理](MatrixFormal/MatrixCertificates/Result.lean) · [论文草稿](MatrixResearch/manuscript.pdf)
 - **2 号，七输入 ReLU。** 已有对受限整数门类的分离定理，以及更大无偏置整数网络类对任意有限实样本的匹配定理。是否存在同一个两隐层整数权重网络在所有实输入上计算两倍的最大值仍未判定。[定理与模型](ReluResearch/README.md)
 - **后续队列。** 登记表共有 11 个目标。3 号之后是 1、2 号，再是三道 Wolfram Rule 30，最后是原 4–8 号。这里发布的是阶段研究成果；本次没有提交赏金申请。[题单与原始来源](RESEARCH.md) · [各题的已知边界](FRONTIERS.md)
+- **FR-03，Paley 框架的列子集条件数。** 该题仍开放。[研究包](FR03PaleyResearch/README.md) · [原题](https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/main/frames-and-matrix-designs/FR-03)。记录的内容是：标准 Gram/Seidel 约化，已逐条写清并经 Lean 检验，包括与一致的实二次型界等价；FR-03 若成立会推出什么；一个幅度有限的无条件推广，即在已有的等差支撑上再并任意一个规模至多 \(c\sqrt{p}/(1+\log p)\) 的集合，指数不变，Lean 中把 Heath-Brown–Pierce 与 Weil 的输入写成显式假设；一条以双线性 Paley 特征和为条件的定理；Weil 矩方法为什么过不了平方根量级的说明；以及只作为启发式下界的数值。约化本身不是新结果。

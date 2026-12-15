@@ -1,0 +1,22 @@
+== Thm1
+5 gram_err=2.8e-16 PP*-2I=2.4e-16 A2err=0.0e+00 spec_ok True
+13 gram_err=2.6e-15 PP*-2I=2.1e-15 A2err=0.0e+00 spec_ok True
+17 gram_err=4.3e-15 PP*-2I=4.9e-15 A2err=0.0e+00 spec_ok True
+29 gram_err=4.6e-15 PP*-2I=7.4e-15 A2err=0.0e+00 spec_ok True
+37 gram_err=5.5e-15 PP*-2I=8.9e-15 A2err=0.0e+00 spec_ok True
+41 gram_err=5.8e-15 PP*-2I=7.1e-15 A2err=0.0e+00 spec_ok True
+53 gram_err=6.9e-15 PP*-2I=1.3e-14 A2err=0.0e+00 spec_ok True
+61 gram_err=8.6e-15 PP*-2I=1.2e-14 A2err=0.0e+00 spec_ok True
+101 gram_err=1.2e-14 PP*-2I=1.7e-14 A2err=0.0e+00 spec_ok True
+197 gram_err=2.7e-14 PP*-2I=5.1e-14 A2err=0.0e+00 spec_ok True
+== Thm2 (kappa formula, dilation, inf-column bound)
+kappa formula max rel err 2.5e-14; inf-column bound held in all trials
+== Thm3(c) Jacobi identity
+Jacobi identity OK
+== Lemma 4.1 W(p) vs exact max incomplete correlation (all gamma, all windows)
+101 max~17  sqrt(p)=10.0  W=113.9  ratio max/sqrt(p)=1.69
+257 max~35  sqrt(p)=16.0  W=211.0  ratio max/sqrt(p)=2.18
+401 max~42  sqrt(p)=20.0  W=281.1  ratio max/sqrt(p)=2.10
+1009 max~68  sqrt(p)=31.8  W=503.9  ratio max/sqrt(p)=2.14
+2003 max~100  sqrt(p)=44.8  W=771.0  ratio max/sqrt(p)=2.23
+4001 max~150  sqrt(p)=63.3  W=1176.8  ratio max/sqrt(p)=2.37
