@@ -75,7 +75,14 @@ roots = ["MAISO6SquareProbes", "MAISO6QuadraticSlices", "MAISO6FourierShapes"]
 
 [[lean_lib]]
 name = "MAISO8"
-roots = ["MAISO8PureMask"]
+roots = [
+  "MAISO8PureMask",
+  "MAISO8.Length827Grid",
+  "MAISO8.Length827Trap",
+  "MAISO8.Length827Bridge",
+  "MAISO8.Length827Orbit",
+  "MAISO8.ContactEncoding",
+]
 
 [[lean_lib]]
 name = "MAISO92"

@@ -1,0 +1,7 @@
+name = "o8parity"
+version = "1.0.0"
+defaultTargets = ["MAISO8"]
+
+[[lean_lib]]
+name = "MAISO8"
+roots = ["MAISO8.Length827Grid","MAISO8.Length827Trap","MAISO8.Length827Bridge","MAISO8.Length827Orbit","MAISO8.ContactEncoding"]
