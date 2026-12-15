@@ -1,26 +1,6 @@
 import BorderedLimit
 
-open Filter
-open scoped Topology
-
 namespace IE28
-
-/-- Retain the order of the two limits. At each fixed cluster, a putative
-sequence of solutions may have its own nontrivial indexing filter. -/
-theorem two_scale_exclusion {α β : Type*} {l : Filter α} {k : Filter β} [k.NeBot]
-    {u : ℝ} {v f : ℕ → ℝ} {U : α → ℝ}
-    (hu : 0 < u) (hn : (Nat.factorial 11 : ℝ) * u^11 = 1)
-    (hr : SatisfiesRecurrence u v f)
-    (hU : Tendsto U l (𝓝 ((Nat.factorial 11 : ℝ) * u * f 10))) :
-    ∀ᶠ a in l, ¬ ∃ η h y s : β → ℝ, Tendsto s k (𝓝 (U a)) ∧
-      (∀ᶠ i in k, 0 < η i ∧ 0 < h i ∧ y i ^ 12 = η i * h i * s i) := by
-  filter_upwards [hU.eventually (eventually_lt_nhds (recurrence_mark_neg hu hn hr))]
-    with a ha
-  rintro ⟨η, h, y, s, hs, he⟩
-  obtain ⟨i, ⟨hi, hj, eq⟩, hneg⟩ := (he.and (hs.eventually (eventually_lt_nhds ha))).exists
-  have bad := mul_neg_of_pos_of_neg (mul_pos hi hj) hneg
-  rw [← eq] at bad
-  exact (not_lt_of_ge (by positivity : 0 ≤ y i ^ 12)) bad
 
 /-- Uniform exclusion after analytic division. Normalize by the larger
 coordinate, so the estimate also covers unbounded b / ε. -/
@@ -48,5 +28,4 @@ theorem quadrant_root {m : ℕ} {ε b G R c C : ℝ} (he : 0 < ε) (hb : 0 ≤ b
 
 end IE28
 
-#print axioms IE28.two_scale_exclusion
 #print axioms IE28.quadrant_root

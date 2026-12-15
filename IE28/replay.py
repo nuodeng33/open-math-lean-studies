@@ -10,6 +10,26 @@ import tempfile
 base = Path(__file__).resolve().parent
 os.chdir(base)
 
+# Require each released result exactly once, in the expected module.
+AUDIT = {
+    "ResidueSign": ("scaledMark_bounds", "scaledMark_neg"),
+    "Recurrence": ("recurrence_mark_eq", "recurrence_mark_neg"),
+    "BorderedLimit": ("eventually_bordered_identity_fails", "no_bordered_family",
+                      "two_scale_exclusion"),
+    "IE28": ("quadrant_root",),
+}
+
+def audit(module, output):
+    reports = re.findall(r"'(IE28\.[^']+)' depends on axioms: \[([^\]]*)\]", output)
+    expected = sorted("IE28." + name for name in AUDIT[module])
+    actual = sorted(name for name, _ in reports)
+    if actual != expected:
+        raise SystemExit(f"{module}: expected {expected}, got {actual}")
+    for name, axioms in reports:
+        extra = set(axioms.split(", ")) - {"propext", "Classical.choice", "Quot.sound"}
+        if extra:
+            raise SystemExit(f"{name}: unexpected axioms {sorted(extra)}")
+
 def kernel():
     if not os.environ.get("LEAN_PATH"):
         raise SystemExit("Run lake env python replay.py --kernel")
@@ -17,8 +37,7 @@ def kernel():
     with tempfile.TemporaryDirectory() as temp:
         env = dict(os.environ)
         env["LEAN_PATH"] = temp + os.pathsep + env["LEAN_PATH"]
-        reports = []
-        for module in ("ResidueSign", "Recurrence", "BorderedLimit", "IE28"):
+        for module in AUDIT:
             file = Path(module + ".lean")
             print(hashlib.sha256(file.read_bytes()).hexdigest(), file, flush=True)
             result = subprocess.run(["lean", "--trust=0", "-j1", "-o",
@@ -26,11 +45,7 @@ def kernel():
                                     env=env, stdout=subprocess.PIPE, encoding="utf8")
             print(result.stdout, end="", flush=True)
             result.check_returncode()
-            reports.extend(re.findall(r"'(IE28\.[^']+)' depends on axioms: \[([^\]]*)\]", result.stdout))
-        if len(set(name for name, _ in reports)) != 8 or any(
-                set(ax.split(", ")) - {"propext", "Classical.choice", "Quot.sound"}
-                for _, ax in reports):
-            raise SystemExit("Axiom audit failed")
+            audit(module, result.stdout)
         print("PASS: eight named results, standard axioms only.")
 
 if __name__ == "__main__":
