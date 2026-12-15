@@ -59,10 +59,14 @@ class Sheet:
     def solve(self, mat):
         a = [row.copy() for row in mat]
         for j in range(6):
-            for i in range(j, 6):
-                if a[i][j].gcd(self.R).degree() == 0:
-                    a[j], a[i] = a[i], a[j]
+            # Over a product of fields the invertible components of a pivot
+            # can occur in different rows. Only change the missing ones.
+            for i in range(j + 1, 6):
+                g = a[j][j].gcd(self.R)
+                if not g.degree():
                     break
+                t = self.R // g
+                a[j] = [(v + t * w) % self.R for v, w in zip(a[j], a[i], strict=True)]
             s = self.inv(a[j][j])
             a[j] = [(v * s) % self.R for v in a[j]]
             for i in range(6):
@@ -188,7 +192,28 @@ def adjugate_at(A, t):
     return val
 
 
+def split_pivot_test():
+    from check import sample
+
+    flag, Y = sample()
+    for i, v in zip(
+        (2, 3, 5, 10, 13, 14, 17),
+        ("0", "1", "3", "33001/64", "38391/128", "2304073/2048", "-147255/64"),
+        strict=True,
+    ):
+        Y[i] = S.Rational(v)
+    for xi, yi in [(1, 0), (2, 1)]:
+        *_, F, G = high(flag, Y, S.Integer(xi), S.Integer(yi))
+        assert not F and not G
+    sheet = Sheet(flag, Y)
+    assert not sheet.R(1) and not sheet.R(2)
+    p = sheet.matrices()[0].charpoly()
+    assert p.degree() == 27 and not p.gcd(p.derivative()).degree()
+    print("split-pivot specialization in the reduced quotient passed")
+
+
 def test():
+    split_pivot_test()
     import sys
     from pathlib import Path
 
