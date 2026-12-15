@@ -1,8 +1,9 @@
 # FR-03 — rigorous results (with complete proofs)
 
 Everything in this file is proved below; numerics are in numerics.md and are evidence only.
-Statements described as known are in the literature and are re-proved only for completeness.
-Statements not found in a bounded search are marked as such. Machine-checked parts are listed in lean/README.md.
+Statements marked **(known)** are in the literature and are re-proved only for completeness;
+statements marked **(new here)** are, to my knowledge (bounded literature search, 2026-12-16), not in
+the literature or the repository. Machine-checked parts are listed in lean/README.md.
 
 ## 0. Notation
 
@@ -151,6 +152,12 @@ logarithm): with $F(z)=\chi(x-z)\chi(x'-z)$, $\sum_{h\in H}F(ah)=\frac1m\sum_{y\
 But the diagonal block $A_{aH}$ is exactly the open case of Theorem 3(c), so this does not give a theorem.
 
 ## 5. Why exponent improvements for progressions are blocked (analysis, not an impossibility claim)
+
+> **Erratum (2026-12-16, Asia/Shanghai).**
+> * The conclusion of this section is **withdrawn**: "Improving 9/16 seems to need a better Burgess-type bound for linearly twisted short character sums". The same goes for the remark after Theorem 4 that the exponent (ε < 1/16) "is not improved".
+> * 9/16 is optimal only for the route below, which applies Heath-Brown–Pierce to the **primal** symbol. Completing the sum and applying classical Burgess (partial Gaussian sums, Burgess 1988; or HBP Thm 1.4) on the **dual** side handles unions of R common-step progressions of length ≤ p^{3/4−δ}.
+> * See results_round4.md, Theorem 9. Two referees verified it independently: review/VERIFY_three_quarters.md and review/REVIEW_round3_search.md.
+> * The text below is kept unchanged as the original record.
 
 For one progression, $\|A_P\|\le\sup_\theta\big|\sum_{|h|<H}\chi(c+h)e(h\theta)\big|$, and the repository applies Heath-Brown–Pierce
 Thm 1.4: $H^{1-1/r}p^{1/(4(r-1))+\epsilon}$ for $H<p^{1/2+1/(4(r-1))}$. Beating $\sqrt p$ needs

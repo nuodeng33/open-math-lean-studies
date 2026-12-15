@@ -1,6 +1,15 @@
 # FR-03 — round 3 (theory), 2026-12-16 (Asia/Shanghai)
 
 **Status: FR-03 remains open.** *Revised 2026-12-16 after the round-3 referee report (review/REVIEW_round3.md, fixes F0–F8). The pre-fix version is kept in review/results_round3_before_fixes.md.*
+
+> **Erratum (2026-12-16, Asia/Shanghai; round 4).**
+> * results_round4.md, Theorem 9 (verified by two referees) proves ρ(S) → 0 for S in R common-step progressions of length ≤ p^{3/4−δ}, using completion + classical Burgess on the dual side.
+> * The following statements in this file are therefore **withdrawn**:
+>   - Cor 5.3, "the exponent is unchanged: |S| ≍ p^{9/16−η}". Cor 5.3 now holds up to p^{3/4−δ} (results_round4.md Cor 9.1).
+>   - Prop 7, "never exceeds the rank-1 size p^{9/16}", read as a limit on what is provable. Prop 7 is superseded except in the regime of many short rows.
+>   - Cor 8's size limit p^{9/16−η}. It is now 1.4|S| ≤ p^{3/4−δ} (Cor 9.2).
+>   - §6 TB2, "κ₀ ≥ 1/16 is stronger than everything known even in rank 1". The rank-1 specialisation is proved for all κ₀ < 1/4; genuine rank-2 TB2 stays open.
+> * Short dated notes mark each place. The original sentences are kept.
  Notation: A_S = (χ(x−y))_{x,y∈S}, χ the Legendre symbol, p ≡ 1 (mod 4), e(u) = e^{2πiu}, and
 e_p(u) = e(u/p). ‖·‖ is the spectral norm. ρ(S) = ‖A_S‖/√p (by the dilation symmetry this equals max(λ_max, −λ_min)/√p).
 The Gram deviation of (Φ_p)_S is ≤ ρ(S) + √(|S|/p) (results.md Thm 2.2), and κ² ≤ (1+Δ)/(1−Δ) whenever the deviation is Δ < 1.
@@ -142,7 +151,7 @@ p₀ is **not effective**: the repository's θ₀ = o(1) comes from Heath-Brown�
 
   A real guarantee also needs θ₀ ≤ τ, i.e. an explicit Heath-Brown–Pierce constant; the numerics suggest θ₀ ≈ 0.2–0.6 at p ≤ 1.2·10⁵.
   The computation is in the round-3 fix log (python snippet; values reproducible from the formula above).
-* The exponent is unchanged: |S| ≍ p^{9/16−η}.
+* The exponent is unchanged: |S| ≍ p^{9/16−η}. *[Withdrawn 2026-12-16: with Theorem 9 of results_round4.md as H0, the same statement holds up to p^{3/4−δ}.]*
 
 *Sharpness of the method (remark; the reduction is rigorous, the open status is to my knowledge).* Any version of Theorem 5 allowing
 arbitrary T with |T| ≥ C√p would in particular bound ‖A_T‖ ≤ (1−δ)√p for all |T| = C√p (take S₀ = ∅). That is FR-03 at the single scale
@@ -196,7 +205,7 @@ plausible via Bohr-set duality, but I did not prove it, so no combination with T
 *Status of TB2.*
 * **Relation to rank 1:** L₂ = 1 is excluded by nothing, and so is the 2-proper choice m₂ = (2L₁−1)m₁, θ₂ = (2L₁−1)θ₁. In that case σ_P is a
   linearly twisted sum over one interval of length ≈ 4L₁L₂. So **TB2 contains the rank-1 Heath-Brown–Pierce-type statement at length
-  p^{1/2+κ₀}**. HBP Thm 1.4 proves that only for κ₀ < 1/16. **TB2 with κ₀ ≥ 1/16 is stronger than everything known even in rank 1** (referee, F5).
+  p^{1/2+κ₀}**. HBP Thm 1.4 proves that only for κ₀ < 1/16. **TB2 with κ₀ ≥ 1/16 is stronger than everything known even in rank 1** (referee, F5). *[Withdrawn 2026-12-16: completion + Burgess (results_round4.md Lemma 2) proves this rank-1 specialisation for every κ₀ < 1/4. Only genuine rank-2 TB2 remains open to my knowledge.]*
 * **Closest literature, and why none of it is TB2:**
   * Kerr, "Some mixed character sums" (arXiv:1410.3587): mixed sums over boxes in F_{q^n}, and with products of linear forms.
   * Pierce, "Burgess bounds for multi-dimensional short mixed character sums" (J. Number Theory 163 (2016); arXiv:1404.6994): one
@@ -230,7 +239,7 @@ Then ‖A_S‖ ≤ C_ε·R·(2H)^{2/3}·p^{1/8+ε}. Hence ρ(S) → 0 uniformly 
 
 *Status.* This is the repository's argument (PR #403) with the dependence on r made explicit. I record it because the repository states
 it only for fixed r. It covers rank-2 GAPs whose two side lengths both tend to infinity (for example H = p^{1/2}, R = p^{1/24−2ε},
-|S| = p^{13/24−2ε}). For generic m₂ these are not coverable by O(1) progressions; for special m₂, e.g. m₂ ≡ (L₁+j)m₁ with small j ≥ 0, the GAP lies in one progression already covered by the repository (F6). **It never exceeds the rank-1 size p^{9/16}**, since
+|S| = p^{13/24−2ε}). For generic m₂ these are not coverable by O(1) progressions; for special m₂, e.g. m₂ ≡ (L₁+j)m₁ with small j ≥ 0, the GAP lies in one progression already covered by the repository (F6). **It never exceeds the rank-1 size p^{9/16}** *[2026-12-16: this describes only this method. Theorem 9 (results_round4.md) reaches p^{3/4−δ} for R ≤ p^{η−o(1)} rows.]*, since
 R·H ≤ p^{3/8−2ε}H^{1/3}. No combination with Theorem 5 is claimed: with r = R progressions, Theorem 5's cross term grows like √(Rτ).
 
 ---------------------------------------------------------------------------------------------------------------------------
@@ -246,7 +255,7 @@ Then (Φ_p)_{S∪T∪{∞}} has κ₂ ≤ √((1+Δ)/(1−Δ)) with Δ = τ + 8^
 *Proof.*
 1. Freiman's 2.4-theorem in ℤ/pℤ: if |2S| < 2.4|S| − 3 and |S| < p/35 (p large), then S lies in a progression of at most |2S| − |S| + 1 terms.
    (Stated e.g. in V. Lev's problem page "Small doubling modulo a prime"; Freiman 1961; Rødseth and others for refinements.)
-2. Here |2S| − |S| + 1 < 1.4|S| ≤ p^{9/16−η}. So S lies in one progression of admissible length; apply the repository (r = 1), and Cor. 5.3 for T. ∎
+2. Here |2S| − |S| + 1 < 1.4|S| ≤ p^{9/16−η}. So S lies in one progression of admissible length; apply the repository (r = 1), and Cor. 5.3 for T. ∎ *[2026-12-16: by Theorem 9 of results_round4.md the size condition relaxes to 1.4|S| ≤ p^{3/4−δ}; see Cor 9.2 there.]*
 
 *Status.* This is an immediate combination of known theorems; I record it because it is the clean "small doubling" case.
 * Doubling between 2.4 and 3: the conjectured 3k−4 theorem in ℤ/pℤ would give the same conclusion. Lev's page says it follows from

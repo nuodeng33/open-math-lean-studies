@@ -1,7 +1,7 @@
 # PaleyFrame: Lean 4 formalization for FR-03
 
 Toolchain: `leanprover/lean4:v4.24.0`, Mathlib `f897ebcf72cd16f89ab4577d0c826cd14afaafc7` (same pins as open-math-lean-studies/MatrixFormal).
-Build: `lake exe cache get && lake build` ends with "Build completed successfully (7360 jobs)". The root now also imports Equivalence and Round3 (build_round3_fixes.log; the round-1 log, at 7358 jobs, is in build.log).
+Build: `lake exe cache get && lake build` ends with "Build completed successfully (7361 jobs)". The root also imports Equivalence, Round3 and Round4 (build_round4.log; see ROUND4.md). The root now also imports Equivalence and Round3 (build_round3_fixes.log; the round-1 log, at 7358 jobs, is in build.log).
 Two unused-variable warnings remain (`hp`, Calibration.lean:215; `hθ0`, RealForm.lean:199).
 `grep -rn "sorry\|admit\|^axiom" PaleyFrame` finds nothing. AxiomCheck.lean prints `#print axioms` for every main theorem: all depend only on
 `[propext, Classical.choice, Quot.sound]` (axioms.log).
@@ -37,7 +37,7 @@ Thm 3(c) (Jacobi-sum identity), the Fourier/uncertainty remark, and CondLE ⇔ �
 No numerical claim is presented as a theorem. The exact certificates for the specific supports are in ../scripts/certify.py (rational arithmetic).
 
 ## Round 2 additions
-The root imports `PaleyFrame.Equivalence`. Axiom check: `lake env lean AxiomCheckRound2.lean` (axioms_round2.log: only the standard three). The earlier separate build is in build_round2.log. Round 3 is summarized in ROUND3.md.
+The root imports `PaleyFrame.Equivalence`, `PaleyFrame.Round3`, and `PaleyFrame.Round4`. Axiom check: `lake env lean AxiomCheckRound2.lean` (axioms_round2.log: only the standard three). The earlier separate build of Equivalence is in build_round2.log. Round 4 is summarized in ROUND4.md.
 
 | Lean name | Statement |
 |---|---|
