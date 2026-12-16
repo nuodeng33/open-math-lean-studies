@@ -1,0 +1,31 @@
+name = "MAISFormal"
+version = "0.1.0"
+defaultTargets = ["MAISO8"]
+
+[[lean_lib]]
+name = "MAISO8"
+roots = ["MAISO8PureMask", "CoinLine", "OneStep", "GateBounds", "Recruitment", "OneUpdateLaw",
+  "MixedCoin", "BasinShape", "BasinInvariant", "Freeze", "FreezeEvents", "GaussianRow", "GaussianFreeze",
+  "ConeNull", "ExpandingCone", "SaddleAvoidance",
+  "AnalyticNull", "AnalyticTransport", "MarginDecay", "MaskExtension", "FiniteLaws", "NoTies",
+  "Survivor", "SurvivorFixed", "MaskedDerivative", "TheoremOne", "StrictDecision",
+  "RationalExp", "RationalBox", "IntervalNet", "RationalTest",
+  "RationalDensity", "DyadicMass", "GridMass", "OracleMass", "ComputeSelection", "FastSelection",
+  "RayChecks", "RayLink", "AngleCert", "BaselineBound", "TriangleGram",
+  "SliceDensity", "RatioIntegral", "RatioLaw", "Dominance",
+  "PlaneRatio", "FrameLaw", "Wedge", "Pentagon",
+  "InactiveMass", "FaceLaw", "RatioGrid", "GridKernel",
+  "GridBudget", "GridFace", "GridChart", "GridPhysical",
+  "RealGram", "GridPhysicalScore", "GridLift", "GridMeasure",
+  "GridBatch0", "GridBatch1536", "GridBatch3072", "GridBatch4608",
+  "GridBatch6144", "GridBatch7680", "GridBatch9216", "GridBatch10752",
+  "GridBatch12288", "GridBatch13824", "GridBatch15360", "GridBatch16896",
+  "GridBatch18432", "GridBatch19968", "GridReplay", "CubeResult", "StrictUnion",
+  "Drift", "RowMotion", "ShiftLock", "RowTrace", "TiltComparison", "DeepProbe", "StripGeometry",
+  "CoolResidual", "StripAction", "StripNetwork", "Temperate", "MixTerminal", "ClassifiedVerdict",
+  "SingleShape", "SingleLimit", "SingleGate", "SingleVerdict", "PureTail", "Paper"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
