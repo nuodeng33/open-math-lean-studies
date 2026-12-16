@@ -31,6 +31,13 @@ jobs:
           echo "MATHLIB_DIR=$lib" >> "$GITHUB_ENV"
           cd "$lib"
           lake exe cache get
+          for pkg in .lake/packages/*; do
+            if [[ ! -d "$pkg/.lake/build/lib/lean" ]]; then
+              echo "Building dependency $pkg omitted by cache"
+              (cd "$pkg" && lake build)
+            fi
+            test -d "$pkg/.lake/build/lib/lean"
+          done
       - name: Rebuild all IE28 sources and print both transitive axiom sets
         shell: bash
         run: |
