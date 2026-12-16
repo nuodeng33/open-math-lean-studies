@@ -1,0 +1,55 @@
+name: IE28 replay c0b8718
+on:
+  push:
+    branches: [ie28-replay-c0b8718]
+    paths: ['.github/workflows/ie28-replay.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c0b871804a68f450a6ef075e2e92683e7dc317e7
+          persist-credentials: false
+      - name: Install pinned Lean and prepare Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd IE28/release/lean-2026-12-16/ie28
+          elan toolchain install "$(cat lean-toolchain)"
+          lib="$RUNNER_TEMP/mathlib4"
+          git init "$lib"
+          git -C "$lib" remote add origin https://github.com/leanprover-community/mathlib4.git
+          git -C "$lib" fetch --depth=1 origin "$(cat mathlib.commit)"
+          git -C "$lib" checkout --detach FETCH_HEAD
+          echo "MATHLIB_DIR=$lib" >> "$GITHUB_ENV"
+          cd "$lib"
+          lake exe cache get
+      - name: Rebuild all IE28 sources and print both transitive axiom sets
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd IE28/release/lean-2026-12-16/ie28
+          {
+            date -u +%FT%TZ
+            echo "https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            git rev-parse HEAD
+            test "$(git rev-parse HEAD)" = c0b871804a68f450a6ef075e2e92683e7dc317e7
+            lean --version
+            git -C "$MATHLIB_DIR" rev-parse HEAD
+            echo "bash replay.sh (lean -j1 --trust=0 per module)"
+            bash replay.sh
+            date -u +%FT%TZ
+          } 2>&1 | tee "$RUNNER_TEMP/ie28-c0b8718.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ie28-c0b8718
+          path: ${{ runner.temp }}/ie28-c0b8718.txt
+          if-no-files-found: error
