@@ -1,0 +1,518 @@
+name = "MAISO4"
+version = "0.1.0"
+defaultTargets = ["O4V2Global"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+
+[[lean_lib]]
+name = "MAISReLU"
+
+[[lean_lib]]
+name = "MAISSparseUniform"
+
+[[lean_lib]]
+name = "MAISClipping"
+
+[[lean_lib]]
+name = "MAISO4SimplexEncoder"
+
+[[lean_lib]]
+name = "MAISO4RowEfficiency"
+
+[[lean_lib]]
+name = "MAISO4FirstCap"
+
+[[lean_lib]]
+name = "MAISO4Slice"
+
+[[lean_lib]]
+name = "MAISO4Rows"
+
+[[lean_lib]]
+name = "MAISO4Fresh"
+
+[[lean_lib]]
+name = "MAISO4Rank"
+
+[[lean_lib]]
+name = "MAISO4Coercive"
+
+[[lean_lib]]
+name = "MAISO4Trim"
+
+[[lean_lib]]
+name = "MAISO4Compact"
+
+[[lean_lib]]
+name = "MAISO4Envelope"
+
+[[lean_lib]]
+name = "MAISO4Stationary"
+
+[[lean_lib]]
+name = "MAISO4MatrixStress"
+
+[[lean_lib]]
+name = "MAISO4Active"
+
+[[lean_lib]]
+name = "MAISO4Trace"
+
+[[lean_lib]]
+name = "MAISO4Decouple"
+
+[[lean_lib]]
+name = "MAISO4NullLine"
+
+[[lean_lib]]
+name = "MAISO4Block"
+
+[[lean_lib]]
+name = "MAISO4Truncated"
+
+[[lean_lib]]
+name = "MAISO4TrialIntegral"
+
+[[lean_lib]]
+name = "MAISO4Trial"
+
+[[lean_lib]]
+name = "MAISO4Drop"
+
+[[lean_lib]]
+name = "MAISO4Pad"
+
+[[lean_lib]]
+name = "MAISO4Reduction"
+
+[[lean_lib]]
+name = "MAISPolynomialBranches"
+
+[[lean_lib]]
+name = "MAISParametricPolynomials"
+
+[[lean_lib]]
+name = "MAISRealSignature"
+
+[[lean_lib]]
+name = "MAISSymmetricElimination"
+
+[[lean_lib]]
+name = "MAISParametricSignature"
+
+[[lean_lib]]
+name = "MAISPolynomialSigns"
+
+[[lean_lib]]
+name = "MAISHermiteQuery"
+
+[[lean_lib]]
+name = "MAISParametricElimination"
+
+[[lean_lib]]
+name = "MAISRealQuantifierElimination"
+
+[[lean_lib]]
+name = "MAISO4Moments"
+
+[[lean_lib]]
+name = "MAISO4Mixed"
+
+[[lean_lib]]
+name = "MAISO4Expressions"
+
+[[lean_lib]]
+name = "MAISO4CompiledRisk"
+
+[[lean_lib]]
+name = "MAISO4LocalValues"
+
+[[lean_lib]]
+name = "MAISO4Binder"
+
+[[lean_lib]]
+name = "MAISO4LocalProgram"
+
+[[lean_lib]]
+name = "MAISO4StationaryCandidates"
+
+[[lean_lib]]
+name = "MAISO4Algebraic"
+
+[[lean_lib]]
+name = "MAISO4CapProgram"
+
+[[lean_lib]]
+name = "MAISO4Selector"
+
+[[lean_lib]]
+name = "MAISO4Budget"
+
+[[lean_lib]]
+name = "MAISO4Transfer"
+
+[[lean_lib]]
+name = "MAISO4Angle"
+
+[[lean_lib]]
+name = "MAISO4SingleRow"
+
+[[lean_lib]]
+name = "MAISO4Corners"
+
+[[lean_lib]]
+name = "MAISO4Gain"
+
+[[lean_lib]]
+name = "MAISO4Universal"
+
+[[lean_lib]]
+name = "MAISO4Polynomial"
+
+[[lean_lib]]
+name = "MAISO4Radix"
+
+[[lean_lib]]
+name = "MAISO4Digits"
+
+[[lean_lib]]
+name = "MAISO4Witness"
+
+[[lean_lib]]
+name = "MAISO4Cone"
+
+[[lean_lib]]
+name = "MAISO4Score"
+
+[[lean_lib]]
+name = "MAISO4Leaf"
+
+[[lean_lib]]
+name = "MAISO4Subdivision"
+
+[[lean_lib]]
+name = "MAISO4Certificates0"
+
+[[lean_lib]]
+name = "MAISO4Certificates1"
+
+[[lean_lib]]
+name = "MAISO4Certificates2"
+
+[[lean_lib]]
+name = "MAISO4Certificates3"
+
+[[lean_lib]]
+name = "MAISO4Certificates4"
+
+[[lean_lib]]
+name = "MAISO4Certificates5"
+
+[[lean_lib]]
+name = "MAISO4Certificates6"
+
+[[lean_lib]]
+name = "MAISO4Certificates7"
+
+[[lean_lib]]
+name = "MAISO4Certificates8"
+
+[[lean_lib]]
+name = "MAISO4Fans0"
+
+[[lean_lib]]
+name = "MAISO4Fans1"
+
+[[lean_lib]]
+name = "MAISO4Fans2"
+
+[[lean_lib]]
+name = "MAISO4Fans3"
+
+[[lean_lib]]
+name = "MAISO4Central"
+
+[[lean_lib]]
+name = "MAISO4DenseSide"
+
+[[lean_lib]]
+name = "MAISO4Analytic"
+
+[[lean_lib]]
+name = "MAISO4Three"
+
+[[lean_lib]]
+name = "MAISO4Primitive"
+
+[[lean_lib]]
+name = "MAISO4Packing"
+
+[[lean_lib]]
+name = "MAISO4Low"
+
+[[lean_lib]]
+name = "MAISO4Localization"
+
+[[lean_lib]]
+name = "MAISO4Core"
+
+[[lean_lib]]
+name = "MAISO4Balance"
+
+[[lean_lib]]
+name = "MAISO4Gradient"
+
+[[lean_lib]]
+name = "MAISO4ScaleLimits"
+
+[[lean_lib]]
+name = "MAISO4Remainder"
+
+[[lean_lib]]
+name = "MAISO4Contact"
+
+[[lean_lib]]
+name = "MAISO4Support"
+
+[[lean_lib]]
+name = "MAISO4Centering"
+
+[[lean_lib]]
+name = "MAISO4Strong"
+
+[[lean_lib]]
+name = "MAISO4Single"
+
+[[lean_lib]]
+name = "MAISO4Opening"
+
+[[lean_lib]]
+name = "MAISO4Patch"
+
+[[lean_lib]]
+name = "MAISO4Competitor"
+
+[[lean_lib]]
+name = "MAISO4Benchmark"
+
+[[lean_lib]]
+name = "MAISO4Pinning"
+
+[[lean_lib]]
+name = "MAISO4Optimizer"
+
+[[lean_lib]]
+name = "MAISO4SingletonGerm"
+
+[[lean_lib]]
+name = "MAISO4Profile"
+
+[[lean_lib]]
+name = "MAISO4Tilt"
+
+[[lean_lib]]
+name = "MAISO4Orientation"
+
+[[lean_lib]]
+name = "MAISO4Quadratic"
+
+[[lean_lib]]
+name = "MAISO4MomentsLimit"
+
+[[lean_lib]]
+name = "MAISO4Rates"
+
+[[lean_lib]]
+name = "MAISO4Winner"
+
+[[lean_lib]]
+name = "MAISO4Curvature"
+
+[[lean_lib]]
+name = "MAISO4ScaledRows"
+
+[[lean_lib]]
+name = "MAISO4Admissible"
+
+[[lean_lib]]
+name = "MAISO4Path"
+
+[[lean_lib]]
+name = "MAISO4Upper"
+
+[[lean_lib]]
+name = "MAISO4CapBound"
+
+[[lean_lib]]
+name = "MAISO4Chart"
+
+[[lean_lib]]
+name = "MAISO4CompactChart"
+
+[[lean_lib]]
+name = "MAISO4GramShift"
+
+[[lean_lib]]
+name = "MAISO4Tangent"
+
+[[lean_lib]]
+name = "MAISO4Lower"
+
+[[lean_lib]]
+name = "MAISO4ChartLimit"
+
+[[lean_lib]]
+name = "MAISO4ChartWinner"
+
+[[lean_lib]]
+name = "MAISO4Expansion"
+
+[[lean_lib]]
+name = "MAISO4Cosine"
+
+[[lean_lib]]
+name = "MAISO4Contributions"
+
+[[lean_lib]]
+name = "MAISO4Main"
+
+[[lean_lib]]
+name = "O4V2Sublevel"
+
+[[lean_lib]]
+name = "O4V2Ordered"
+
+[[lean_lib]]
+name = "O4V2Thresholds"
+
+[[lean_lib]]
+name = "O4V2TraceAndCount"
+
+[[lean_lib]]
+name = "O4V2Power"
+
+[[lean_lib]]
+name = "O4V2Ball"
+
+[[lean_lib]]
+name = "O4V2Strict"
+
+[[lean_lib]]
+name = "O4V2Physical"
+
+[[lean_lib]]
+name = "O4V2Producer"
+
+[[lean_lib]]
+name = "O4V2Geometry"
+
+[[lean_lib]]
+name = "O4V2Numerator"
+
+[[lean_lib]]
+name = "O4V2Assembly"
+
+[[lean_lib]]
+name = "O4V2Dimension"
+
+[[lean_lib]]
+name = "O4V2Graphs"
+
+[[lean_lib]]
+name = "O4V2Arithmetic"
+
+[[lean_lib]]
+name = "O4V2Search"
+
+[[lean_lib]]
+name = "O4V2Recovery"
+
+[[lean_lib]]
+name = "O4V2Pencil"
+
+[[lean_lib]]
+name = "O4V2PencilRow"
+
+[[lean_lib]]
+name = "O4V2Eliminant"
+
+[[lean_lib]]
+name = "O4V2Replay"
+
+[[lean_lib]]
+name = "O4V2Choose"
+
+[[lean_lib]]
+name = "O4V2Matrix"
+
+[[lean_lib]]
+name = "O4V2Index"
+
+[[lean_lib]]
+name = "O4V2CapSlice"
+
+[[lean_lib]]
+name = "O4V2CapMargin"
+
+[[lean_lib]]
+name = "O4V2CapBridge"
+
+[[lean_lib]]
+name = "O4V2CapTails"
+
+[[lean_lib]]
+name = "O4V2Cert"
+
+[[lean_lib]]
+name = "O4V2CertScore"
+
+[[lean_lib]]
+name = "O4V2CertTree"
+
+[[lean_lib]]
+name = "O4V2Cert0"
+
+[[lean_lib]]
+name = "O4V2Cert1"
+
+[[lean_lib]]
+name = "O4V2Cert2"
+
+[[lean_lib]]
+name = "O4V2Cert3"
+
+[[lean_lib]]
+name = "O4V2Cert4"
+
+[[lean_lib]]
+name = "O4V2Cert5"
+
+[[lean_lib]]
+name = "O4V2CertLink"
+
+[[lean_lib]]
+name = "O4V2CertAnchor"
+
+[[lean_lib]]
+name = "O4V2CertEntry"
+
+[[lean_lib]]
+name = "O4V2Curves"
+
+[[lean_lib]]
+name = "O4V2Bias"
+
+[[lean_lib]]
+name = "O4V2Expansion"
+
+[[lean_lib]]
+name = "O4V2Scalar"
+
+[[lean_lib]]
+name = "O4V2Center"
+
+[[lean_lib]]
+name = "O4V2Global"
