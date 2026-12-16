@@ -1,0 +1,519 @@
+2026-12-16T19:27:49Z
+https://github.com/nuodeng33/open-math-lean-studies/actions/runs/49884408109
+c0b871804a68f450a6ef075e2e92683e7dc317e7
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+bash replay.sh (lean -j1 --trust=0 per module)
+README.md: OK
+REPLAY.txt: OK
+THEOREM-ONE.md: OK
+donor-source-git.json: OK
+lean/AnalyticCoefficient.lean: OK
+lean/AnchorData10.lean: OK
+lean/AnchorData2.lean: OK
+lean/AnchorData3.lean: OK
+lean/AnchorData4.lean: OK
+lean/AnchorData5.lean: OK
+lean/AnchorData6.lean: OK
+lean/AnchorData7.lean: OK
+lean/AnchorData8.lean: OK
+lean/AnchorData9.lean: OK
+lean/BorderCompactness.lean: OK
+lean/BorderMinors.lean: OK
+lean/BorderPersistence.lean: OK
+lean/BorderZeroLimit.lean: OK
+lean/BorderedAdjugate.lean: OK
+lean/CertifiedQuadrant.lean: OK
+lean/CharacteristicGap.lean: OK
+lean/CollocationInverse.lean: OK
+lean/CompressionChart.lean: OK
+lean/CompressionImplicit.lean: OK
+lean/CompressionLimits.lean: OK
+lean/CompressionMark.lean: OK
+lean/CompressionScale.lean: OK
+lean/CompressionSolutions.lean: OK
+lean/CompressionSpectrum.lean: OK
+lean/CompressionUniqueness.lean: OK
+lean/CompressionWeights.lean: OK
+lean/ConfluentAffine.lean: OK
+lean/ConfluentCompanion.lean: OK
+lean/ConfluentHessenberg.lean: OK
+lean/ConfluentMatrix.lean: OK
+lean/ConfluentPivotMatrix.lean: OK
+lean/ConfluentPivotValue.lean: OK
+lean/ConfluentRayLift.lean: OK
+lean/ConfluentRayLimit.lean: OK
+lean/ConfluentSmooth.lean: OK
+lean/ConfluentTriangular.lean: OK
+lean/DyadicChamber.lean: OK
+lean/ElevenNegativeMark.lean: OK
+lean/EulerBranch.lean: OK
+lean/EulerBranchJacobian.lean: OK
+lean/EulerBranchScale.lean: OK
+lean/EulerDet.lean: OK
+lean/EulerPhysical.lean: OK
+lean/ExactAnchor.lean: OK
+lean/ExactElimination.lean: OK
+lean/ExactPencil.lean: OK
+lean/FarBorder.lean: OK
+lean/FarImplicit.lean: OK
+lean/FarResidual.lean: OK
+lean/FastAnchor.lean: OK
+lean/HessenbergDifferential.lean: OK
+lean/HessenbergTrace.lean: OK
+lean/IE28TheoremOne.lean: OK
+lean/KBorderExclusion.lean: OK
+lean/KBorderLimit.lean: OK
+lean/KBorderMark.lean: OK
+lean/KrylovMark.lean: OK
+lean/LimitCompactness.lean: OK
+lean/NilpotentAdjugate.lean: OK
+lean/NodalCofactors.lean: OK
+lean/NodeScaling.lean: OK
+lean/NormalizeExtension.lean: OK
+lean/NormalizedChamber.lean: OK
+lean/NormalizedJacobian.lean: OK
+lean/OrdinaryBase.lean: OK
+lean/OrdinaryDifferentiation.lean: OK
+lean/PhysicalBorderSequence.lean: OK
+lean/PhysicalK.lean: OK
+lean/QuadrantDerivative.lean: OK
+lean/RegularGraph.lean: OK
+lean/RhoArithmetic.lean: OK
+lean/RhoChecks0.lean: OK
+lean/RhoChecks1.lean: OK
+lean/RhoChecks2.lean: OK
+lean/RhoChecks3.lean: OK
+lean/RhoData.lean: OK
+lean/RhoEndpoints.lean: OK
+lean/RhoFast.lean: OK
+lean/RhoMatrices.lean: OK
+lean/RhoResult.lean: OK
+lean/RhoSign.lean: OK
+lean/SeparatedEleven.lean: OK
+lean/SeparatedInduction.lean: OK
+lean/ShiftedEuler.lean: OK
+lean/ShiftedKrylov.lean: OK
+lean/ShiftedMark.lean: OK
+lean/ShiftedPivot.lean: OK
+lean/ShiftedTriangular.lean: OK
+lean/SpectralGap.lean: OK
+lean/SplitPolynomialChart.lean: OK
+lean/StiffTransport.lean: OK
+lean/SupportMinor.lean: OK
+lean/TaylorPolynomial.lean: OK
+lean/TaylorQuadrant.lean: OK
+lean/TaylorRays.lean: OK
+lean/TaylorRemainder.lean: OK
+lean/TraceKernel.lean: OK
+lean/TraceTriangular.lean: OK
+lean/TraceVariation.lean: OK
+lean/TruncatedVariation.lean: OK
+lean-toolchain: OK
+mathlib-lake-manifest.json: OK
+mathlib.commit: OK
+replay.sh: OK
+
+==> CollocationInverse
+'IE28.collocation_mul_nodalInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.collocation_inverse_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> PhysicalK
+'IE28.lagrange_derivative_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.lagrange_derivative_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.nodePolynomial_derivative_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.nodalDerivative_diagonal_similarity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.collocation_inverse_diagonal_similarity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> SupportMinor
+'IE28.charpoly_diagonal_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.coeff_diagonal_mul_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.positive_of_proper_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.support_minor_eq_zero_of_nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.support_minor_eq_zero_of_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.not_zero_spectrum_of_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> LimitCompactness
+'IE28.positive_limit_of_det_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.zero_spectrum_normalized_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.bounded_row_weights_of_rev_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> CharacteristicGap
+'IE28.repeated_one_of_rev_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.no_approach_repeated_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.local_uniform_coefficient_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> SpectralGap
+'IE28.reciprocal_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.real_rev_coeff_limit_of_stiff_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.local_uniform_stiff_radius_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.local_uniform_stiff_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> StiffTransport
+'IE28.physical_stiff_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.physical_stiff_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> OrdinaryDifferentiation
+'IE28.nodalDerivative_pow_card_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.ordinaryL_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.ordinaryL_pow_card_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> TraceTriangular
+'IE28.trace_nodalWeighted_eq_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.trace_ordinaryL_monomial_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.trace_ordinaryL_monomial_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.trace_ordinaryL_monomial_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> TraceKernel
+'IE28.trace_common_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> TraceVariation
+'IE28.traceVariation_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.ordinary_coefficient_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.normalized_variation_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> AnalyticCoefficient
+'IE28.plusCoefficient_directional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.ordinary_normalized_directional' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> NormalizedJacobian
+'IE28.normalizedOldEq_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> RegularGraph
+'IE28.regular_zero_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> NodalCofactors
+'IE28.ordinaryL_compl_singleton_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> NormalizedChamber
+'IE28.continuousAt_physicalK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.normalized_chamber_stiff_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> FarBorder
+'IE28.ordinary_distantBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.physical_distantBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.distantBlock_continuousAt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.scaled_distantBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> BorderMinors
+'IE28.distant_minor_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.eventually_K_border_full_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> BorderPersistence
+'IE28.K_distant_full_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.L_distant_proper_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> BorderZeroLimit
+'IE28.zero_charpoly_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.normalized_old_border_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> BorderCompactness
+'IE28.bounded_border_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.normalized_distant_L_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> PhysicalBorderSequence
+'IE28.physical_distant_L_normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> FarImplicit
+'IE28.physical_far_implicit_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> FarResidual
+'IE28.constant_branch_in_far_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.physical_far_rigidity_from_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> ConfluentCompanion
+'IE28.nodeCompanion_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.nodeCompanion_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> SplitPolynomialChart
+'IE28.splitStep_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.splitStep_exact_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> NodeScaling
+'IE28.ordinary_scaled_distant_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.physicalK_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> ConfluentMatrix
+'IE28.splitChartMatrix_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.splitChartMatrix_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.splitChart_physical_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> ConfluentSmooth
+'IE28.local_confluentCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.splitJet_zero_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.splitJet_zero_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> ConfluentHessenberg
+'IE28.splitChartMatrix_zero_hessenberg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.splitChartMatrix_zero_superdiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.splitChartMatrix_zero_old_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> TruncatedVariation
+'IE28.additiveVarPencil_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> HessenbergTrace
+'IE28.hessenberg_trace_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.hessenberg_superdiag_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.hessenberg_trace_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> HessenbergDifferential
+'IE28.lowerTrace_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.hessenberg_pivot_directional' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> ConfluentPivotMatrix
+'IE28.confluentOrdered_hessenberg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.confluentOrdered_superdiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.confluentOrdered_pivot_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> ConfluentPivotValue
+'IE28.confluent_pivot_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.confluent_higher_derivative_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> ConfluentAffine
+'IE28.confluent_pivot_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.confluent_higher_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> ConfluentTriangular
+'IE28.confluent_low_dependence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.confluent_full_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> ConfluentRayLift
+'IE28.rayEquations_invertible_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.actual_ray_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> ConfluentRayLimit
+'IE28.actual_reduced_ray_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> TaylorRays
+'IE28.analytic_ray_partial_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.analytic_ray_identifies_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> TaylorPolynomial
+'IE28.actual_residual_taylor_rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.ray_polynomial_samples_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> QuadrantDerivative
+'IE28.quadrant_root_from_raw_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.eventual_quadrant_root_from_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> TaylorRemainder
+'IE28.raw_second_coordinate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.actual_residual_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> TaylorQuadrant
+'IE28.actual_quadrant_from_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.actual_leading_term_of_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.homogeneousQuotient_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> ExactElimination
+'IE28.exactDet_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> ExactPencil
+'IE28.exactConfluent_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.confluent_coefficient_eq_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> ExactAnchor
+'IE28.checked_anchor_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> CertifiedQuadrant
+'IE28.physical_far_rigidity_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> OrdinaryBase
+'IE28.L_two_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> SeparatedInduction
+'IE28.separatedAppend' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> CompressionChart
+'IE28.K_compression_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.compressedK_proper_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> CompressionMark
+CompressionMark.lean:35:0: warning: automatically included section variable(s) unused in theorem `IE28.trace_rank_one`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'IE28.physical_mark_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> ShiftedEuler
+'IE28.actual_compressed_D_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.actual_compressed_B_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> ShiftedMark
+ShiftedMark.lean:34:10: warning: This simp argument is unused:
+  Matrix.smul_mul
+
+Hint: Omit it from the simp argument list.
+  simp [̵M̵a̵t̵r̵i̵x̵.̵s̵m̵u̵l̵_̵m̵u̵l̵,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵s̵m̵u̵l̵]̵[̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲_̲s̲m̲u̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ShiftedMark.lean:34:26: warning: This simp argument is unused:
+  Matrix.mul_smul
+
+Hint: Omit it from the simp argument list.
+  simp [Matrix.smul_mul,̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵s̵m̵u̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'IE28.physical_mark_eq_shiftedMark' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> ShiftedPivot
+'IE28.shiftedCollision_pivot_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> ShiftedTriangular
+'IE28.shiftedCollision_all_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> EulerBranchScale
+'IE28.analytic_euler_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> EulerBranchJacobian
+'IE28.collisionFirst_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> EulerBranch
+'IE28.actual_euler_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> EulerDet
+'IE28.physicalK_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> CompressionWeights
+'IE28.compressed_product_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.positive_norm_bound_from_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> CompressionSpectrum
+'IE28.physical_unity_spectrum_of_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> CompressionImplicit
+'IE28.actual_compression_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> CompressionSolutions
+'IE28.physical_solution_to_compression_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.compression_system_to_physical_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> EulerPhysical
+'IE28.exact_physical_compressed_mark_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> ShiftedKrylov
+'IE28.shiftedCollision_terminal_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> RhoArithmetic
+'IE28.Rho.eval_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> KrylovMark
+
+==> RhoMatrices
+RhoMatrices.lean:57:55: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'IE28.Rho.matA_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.Rho.rightStep_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> RhoData
+
+==> RhoFast
+'IE28.Rho.mulFast_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> RhoChecks0
+
+==> RhoChecks1
+
+==> RhoChecks2
+
+==> RhoChecks3
+
+==> RhoEndpoints
+'IE28.Rho.Data.checked_dv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.Rho.Data.checked_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> RhoSign
+'IE28.Rho.Data.checked_mark_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> RhoResult
+'IE28.Rho.Data.exact_coalescent_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.Rho.Data.exact_coalescent_negative_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> CompressionLimits
+'IE28.compressed_normalized_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> CompressionScale
+'IE28.compressed_full_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> CompressionUniqueness
+'IE28.physical_compression_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> AnchorData2
+'IE28.checkedData2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.quotientData2' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> AnchorData3
+'IE28.checkedData3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.quotientData3' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> AnchorData4
+'IE28.checkedData4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.quotientData4' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> AnchorData5
+'IE28.checkedData5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.quotientData5' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> AnchorData6
+'IE28.checkedData6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.quotientData6' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> AnchorData7
+'IE28.checkedData7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.quotientData7' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> AnchorData8
+'IE28.checkedData8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.quotientData8' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> AnchorData9
+'IE28.checkedData9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.quotientData9' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> FastAnchor
+'IE28.checkHessAnchor_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> AnchorData10
+'IE28.checkedData10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.quotientData10' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> SeparatedEleven
+'IE28.separated_ordinary_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> ElevenNegativeMark
+'IE28.eleven_physical_negative_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> KBorderLimit
+'IE28.K_border_seq_cluster' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> BorderedAdjugate
+'IE28.det_border_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> NilpotentAdjugate
+'IE28.nilpotent_negative_adjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> KBorderMark
+'IE28.K_border_exact_last_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.K_border_mark_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> KBorderExclusion
+'IE28.distant_obstruction_of_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.distant_obstruction_of_negative_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> NormalizeExtension
+'IE28.K_normalized_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> DyadicChamber
+'IE28.exists_dyadic_in_open_chamber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.normalized_chamber_stiff_gap_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+==> IE28TheoremOne
+'IE28.twelve_node_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.twelve_node_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IE28.theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: IE28.theorem_one and the twelve-node seed rebuilt with the pinned Lean kernel.
+2026-12-16T19:40:38Z
