@@ -1,0 +1,16 @@
+# IE-28 Theorem 1: Lean 4.24.0 formalization and replay
+
+This archive formalizes the displayed original Theorem 1 of “A twelve-node counterexample to positive diagonal nilpotence for collocation.” It contains exactly the local source dependency closure of the final theorem, the toolchain and dependency pins, and a sequential replay path. [Original fixed PDF](https://github.com/nuodeng33/open-math-lean-studies/blob/3b6792e316c3b621a1d75a08a305ac69f35feaeb/IE28/IE28.pdf), SHA-256 `bdba75db2ebd8fbcdc75758b860c0d5ef35aec1ea103c66cf415528deb0cb3aa` ([Zenodo](https://doi.org/10.5281/zenodo.25223946)).
+
+The main declarative entry is `IE28.theorem_one` in `lean/IE28TheoremOne.lean`. Its indexing uses stage count `n+1`, and requires `12 ≤ n+1`. It proves a nonempty relatively open normalized strictly positive ordered node family, its dyadic witness, and a uniform positive spectral-radius lower bound over all nodes in that family and *all* positive real diagonal preconditioners of the actual collocation matrix. `IE28.twelve_node_obstruction` establishes the 12-node seed via the signed, singular-safe border equation; the uniform spectral result is not merely a nilpotence claim. See `THEOREM-ONE.md` for statement-to-source crosswalk.
+
+The optional Appendix A computes the same sign by an alternative formal-series recurrence. That alternative exposition is not re-formalized here; the exact sign inequality and its role in Theorem 1 are discharged by the main route. No minimum order below 12, no complete classification of node tuples, and no human peer review are asserted here. A separate specification check and independent Lean kernel replay were carried out. OpenAI models assisted with the formalization and verification.
+
+## Rebuild
+
+You need Bash, Python 3, Git, Lean 4.24.0 on PATH, and a Mathlib checkout at the exact commit in `mathlib.commit` with the exact checked-out package revisions and prebuilt dependencies. In that Mathlib checkout use the normal pinned Lake dependency setup and Mathlib cache; if selective caches omit them, first build `Mathlib.LinearAlgebra.Lagrange` and `Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff` there. All lock checks run locally; the supplied replay never downloads a dependency or modifies the Mathlib checkout.
+
+1. `MATHLIB_DIR=/path/to/mathlib4 bash replay.sh --preflight` checks SHA-256 for the delivered artifacts, donor Git hashes, Lean version, Mathlib commit and transitive package revisions. It does not claim a Lean rebuild.
+2. `MATHLIB_DIR=/path/to/mathlib4 bash replay.sh` compiles one module at a time, `lean -j1 --trust=0`, in a fresh temporary OLean directory. The exact finite arithmetic certificates are intentionally serial; allow several minutes for each of the four `RhoChecks` files. `IE28_MIN_FREE_KB` optionally changes the preflight bound for the compute-heavy modules (default 1800000); a value of zero is appropriate only when a separate host scheduler already enforces memory limits. The wrapper refuses nested parallel Lean launches. Existing release .olean files are not reused.
+
+A successful run checks actual `#print axioms` output for both main endpoints for exactly the three standard items. The original paper is linked above; proof replay does not need it. `SHA256SUMS` authenticates consistency with the included archival manifest, not author identity.
