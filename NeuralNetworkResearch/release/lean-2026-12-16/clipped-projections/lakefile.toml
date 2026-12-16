@@ -1,0 +1,89 @@
+name = "MAISFormal"
+version = "0.1.0"
+defaultTargets = ["MAISClippedPaper"]
+
+[[lean_lib]]
+name = "MAISClipping"
+
+[[lean_lib]]
+name = "MAISTiltedPair"
+
+[[lean_lib]]
+name = "MAISFullRank"
+
+[[lean_lib]]
+name = "MAISAlignmentFrontier"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+
+[[lean_lib]]
+name = "MAISRightLimit"
+
+[[lean_lib]]
+name = "MAISMultiJump"
+
+[[lean_lib]]
+name = "MAISTiedBound"
+
+[[lean_lib]]
+name = "MAISAxisReduction"
+
+[[lean_lib]]
+name = "MAISBalancedRoot"
+
+[[lean_lib]]
+name = "MAISBalancedMoments"
+
+[[lean_lib]]
+name = "MAISBalancedGain"
+
+[[lean_lib]]
+name = "MAISBalancedMinimum"
+
+[[lean_lib]]
+name = "MAISBalancedScale"
+
+[[lean_lib]]
+name = "MAISPairTent"
+
+[[lean_lib]]
+name = "MAISPairMidpoint"
+
+[[lean_lib]]
+name = "MAISPairCompare"
+
+[[lean_lib]]
+name = "MAISTiedSingleton"
+
+[[lean_lib]]
+name = "MAISTiedPacking"
+
+[[lean_lib]]
+name = "MAISHighSparsity"
+
+[[lean_lib]]
+name = "MAISScalarCode"
+
+[[lean_lib]]
+name = "MAISScalarSupport"
+
+[[lean_lib]]
+name = "MAISScalarAssignment"
+
+[[lean_lib]]
+name = "MAISScalarCriterion"
+
+[[lean_lib]]
+name = "MAISProjection"
+
+[[lean_lib]]
+name = "MAISScalarFrontier"
+
+[[lean_lib]]
+name = "MAISRecoveryComparison"
+
+[[lean_lib]]
+name = "MAISClippedPaper"

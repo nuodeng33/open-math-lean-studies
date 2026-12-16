@@ -1,0 +1,13 @@
+name = "O92"
+version = "0.1.0"
+defaultTargets = ["O92Model"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+
+[[lean_lib]]
+name = "O92Model"
+
+roots = ["O92Model","O92Mixed","O92Strict", "O92Clarke", "O92ReLU", "O92Velocity", "O92Motion", "O92Death", "O92Gaussian", "ConeNull", "O92Energy", "O92Trap", "O92Avoid", "O92Probability"]
