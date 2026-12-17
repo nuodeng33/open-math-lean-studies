@@ -1,0 +1,19 @@
+name: O5 Selection Law Palomar full preflight
+on:
+  push:
+    branches: ['palomar/o5-preflight-20261217']
+    paths: ['.github/workflows/palomar-o5-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  o5:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: nuodeng33/open-math-lean-studies
+      commit: d0bc8c13aed76d13a7681e4de70cd8312a969d81
+      pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
+      request_id: o5test000001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","formalization_metadata_path":"formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
