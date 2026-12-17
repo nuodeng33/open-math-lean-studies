@@ -1,0 +1,54 @@
+version: "v0.4"
+project:
+  name: "Noncancelling mixed-frequency minimizers for modular addition"
+  description: >-
+    Lean formalization of exact strictly interior noncancelling mixed-frequency
+    fits and their local and global learning-coefficient guarantees under the
+    stated width bounds, plus the original singular-value comparison.
+  authors:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  responsible_maintainers:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  license: "CC-BY-4.0"
+repository:
+  role: "substantive-development"
+classification:
+  arxiv: ["cs.LG"]
+  msc2020: ["68T07"]
+sources:
+  - title: "Noncancelling mixed-frequency minimizers for modular addition"
+    authors: ["Minrui Xu"]
+    id: "https://doi.org/10.5281/zenodo.25295524"
+    type: "preprint"
+    relationship: "formalizes"
+  - title: "MAIS modular addition and Fourier forcing discussion"
+    id: "https://github.com/Math-for-AI-Safety/MAIS/issues/21"
+    type: "problem statement"
+    relationship: "background"
+status:
+  scope: >-
+    Eight original verification endpoints: the two width regimes, global
+    all-fit comparison, exact coefficient with the stated local volume laws,
+    spectral and Frobenius bounds, and the stated-width negation of forcing.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex and Dot"
+      tool_setup: "Lean with pinned Mathlib and source replay"
+  notes: "AI-assisted exploration, development, verification and packaging under human direction."
+fidelity:
+  divergences: >-
+    The Lean argument changes the construction of the witness and avoids a
+    Gaussian Fourier integral without changing the stated hypotheses or the
+    numbered conclusions. There is no claim at p=5 and H=9, no assertion of
+    a general full local power-log expansion, and no Lean proof of external
+    Cslib namespace transport here. Challenge contains separate statement-only
+    placeholders that are not imported by the Solution.
+review:
+  status: "agent-reviewed"
+  notes: "The original release has an independent Lean replay; this is not journal peer review."
