@@ -1,0 +1,62 @@
+version: "v0.4"
+project:
+  name: "A twelve-node counterexample to positive diagonal nilpotence for collocation"
+  description: >-
+    For every collocation stage count at least twelve, the ordered positive node
+    tuples normalized at the last node contain a nonempty relatively open family
+    with a dyadic member. Throughout that family and for every strictly positive
+    real diagonal, the spectral radius of the collocation error matrix has a
+    uniform strictly positive lower bound. The smallest counterexample stage
+    is not claimed.
+  authors:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  responsible_maintainers:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  license: "Apache-2.0"
+repository:
+  role: "substantive-development"
+classification:
+  arxiv: ["math.NA"]
+  msc2020: ["65L05", "65L20", "65F15"]
+sources:
+  - title: "A twelve-node counterexample to positive diagonal nilpotence for collocation"
+    authors: ["Minrui Xu"]
+    id: "https://doi.org/10.5281/zenodo.25295487"
+    type: "preprint"
+    relationship: "formalizes"
+  - title: "Open Problems in Numerical Linear Algebra: IE-28"
+    id: "https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/445"
+    type: "problem statement"
+    relationship: "background"
+  - title: "Published Lean verification of IE-28 Theorem 1"
+    authors: ["Minrui Xu"]
+    id: "https://github.com/nuodeng33/open-math-lean-studies/tree/c0b871804a68f450a6ef075e2e92683e7dc317e7/IE28/release/lean-2026-12-16/ie28"
+    type: "formalization"
+    relationship: "adapts"
+status:
+  scope: "Theorem 1, including the actual collocation matrix, uniform positive spectral lower bound, relatively open set and dyadic member."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex and Dot"
+      tool_setup: "Lean with pinned Mathlib; source and axiom replay"
+  notes: >-
+    AI-assisted mathematical exploration, drafting, proof development, and
+    verification packaging under human direction.
+fidelity:
+  divergences: >-
+    The submission concerns Theorem 1, not a characterization of the minimum
+    counterexample stage or a determination of all node tuples. Challenge
+    contains a statement-only placeholder; the Solution must not depend on it.
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The earlier public 4.24 snapshot was independently recompiled from source
+    with zero external trust. The maintainer of the open-problem catalogue
+    checked that its statement matches the problem's matrix and diagonal
+    quantifier; this is not a claim of editorial acceptance or human proof review.

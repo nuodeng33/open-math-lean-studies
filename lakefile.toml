@@ -1,0 +1,315 @@
+name = "IE28Palomar"
+version = "0.1.0"
+defaultTargets = ["Challenge", "IE28TheoremOne"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+
+[[lean_lib]]
+name = "AnalyticCoefficient"
+
+[[lean_lib]]
+name = "AnchorData10"
+
+[[lean_lib]]
+name = "AnchorData2"
+
+[[lean_lib]]
+name = "AnchorData3"
+
+[[lean_lib]]
+name = "AnchorData4"
+
+[[lean_lib]]
+name = "AnchorData5"
+
+[[lean_lib]]
+name = "AnchorData6"
+
+[[lean_lib]]
+name = "AnchorData7"
+
+[[lean_lib]]
+name = "AnchorData8"
+
+[[lean_lib]]
+name = "AnchorData9"
+
+[[lean_lib]]
+name = "BorderCompactness"
+
+[[lean_lib]]
+name = "BorderMinors"
+
+[[lean_lib]]
+name = "BorderPersistence"
+
+[[lean_lib]]
+name = "BorderZeroLimit"
+
+[[lean_lib]]
+name = "BorderedAdjugate"
+
+[[lean_lib]]
+name = "CertifiedQuadrant"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "CharacteristicGap"
+
+[[lean_lib]]
+name = "CollocationInverse"
+
+[[lean_lib]]
+name = "CompressionChart"
+
+[[lean_lib]]
+name = "CompressionImplicit"
+
+[[lean_lib]]
+name = "CompressionLimits"
+
+[[lean_lib]]
+name = "CompressionMark"
+
+[[lean_lib]]
+name = "CompressionScale"
+
+[[lean_lib]]
+name = "CompressionSolutions"
+
+[[lean_lib]]
+name = "CompressionSpectrum"
+
+[[lean_lib]]
+name = "CompressionUniqueness"
+
+[[lean_lib]]
+name = "CompressionWeights"
+
+[[lean_lib]]
+name = "ConfluentAffine"
+
+[[lean_lib]]
+name = "ConfluentCompanion"
+
+[[lean_lib]]
+name = "ConfluentHessenberg"
+
+[[lean_lib]]
+name = "ConfluentMatrix"
+
+[[lean_lib]]
+name = "ConfluentPivotMatrix"
+
+[[lean_lib]]
+name = "ConfluentPivotValue"
+
+[[lean_lib]]
+name = "ConfluentRayLift"
+
+[[lean_lib]]
+name = "ConfluentRayLimit"
+
+[[lean_lib]]
+name = "ConfluentSmooth"
+
+[[lean_lib]]
+name = "ConfluentTriangular"
+
+[[lean_lib]]
+name = "DyadicChamber"
+
+[[lean_lib]]
+name = "ElevenNegativeMark"
+
+[[lean_lib]]
+name = "EulerBranch"
+
+[[lean_lib]]
+name = "EulerBranchJacobian"
+
+[[lean_lib]]
+name = "EulerBranchScale"
+
+[[lean_lib]]
+name = "EulerDet"
+
+[[lean_lib]]
+name = "EulerPhysical"
+
+[[lean_lib]]
+name = "ExactAnchor"
+
+[[lean_lib]]
+name = "ExactElimination"
+
+[[lean_lib]]
+name = "ExactPencil"
+
+[[lean_lib]]
+name = "FarBorder"
+
+[[lean_lib]]
+name = "FarImplicit"
+
+[[lean_lib]]
+name = "FarResidual"
+
+[[lean_lib]]
+name = "FastAnchor"
+
+[[lean_lib]]
+name = "HessenbergDifferential"
+
+[[lean_lib]]
+name = "HessenbergTrace"
+
+[[lean_lib]]
+name = "IE28TheoremOne"
+
+[[lean_lib]]
+name = "KBorderExclusion"
+
+[[lean_lib]]
+name = "KBorderLimit"
+
+[[lean_lib]]
+name = "KBorderMark"
+
+[[lean_lib]]
+name = "KrylovMark"
+
+[[lean_lib]]
+name = "LimitCompactness"
+
+[[lean_lib]]
+name = "NilpotentAdjugate"
+
+[[lean_lib]]
+name = "NodalCofactors"
+
+[[lean_lib]]
+name = "NodeScaling"
+
+[[lean_lib]]
+name = "NormalizeExtension"
+
+[[lean_lib]]
+name = "NormalizedChamber"
+
+[[lean_lib]]
+name = "NormalizedJacobian"
+
+[[lean_lib]]
+name = "OrdinaryBase"
+
+[[lean_lib]]
+name = "OrdinaryDifferentiation"
+
+[[lean_lib]]
+name = "PhysicalBorderSequence"
+
+[[lean_lib]]
+name = "PhysicalK"
+
+[[lean_lib]]
+name = "QuadrantDerivative"
+
+[[lean_lib]]
+name = "RegularGraph"
+
+[[lean_lib]]
+name = "RhoArithmetic"
+
+[[lean_lib]]
+name = "RhoChecks0"
+
+[[lean_lib]]
+name = "RhoChecks1"
+
+[[lean_lib]]
+name = "RhoChecks2"
+
+[[lean_lib]]
+name = "RhoChecks3"
+
+[[lean_lib]]
+name = "RhoData"
+
+[[lean_lib]]
+name = "RhoEndpoints"
+
+[[lean_lib]]
+name = "RhoFast"
+
+[[lean_lib]]
+name = "RhoMatrices"
+
+[[lean_lib]]
+name = "RhoResult"
+
+[[lean_lib]]
+name = "RhoSign"
+
+[[lean_lib]]
+name = "SeparatedEleven"
+
+[[lean_lib]]
+name = "SeparatedInduction"
+
+[[lean_lib]]
+name = "ShiftedEuler"
+
+[[lean_lib]]
+name = "ShiftedKrylov"
+
+[[lean_lib]]
+name = "ShiftedMark"
+
+[[lean_lib]]
+name = "ShiftedPivot"
+
+[[lean_lib]]
+name = "ShiftedTriangular"
+
+[[lean_lib]]
+name = "SpectralGap"
+
+[[lean_lib]]
+name = "SplitPolynomialChart"
+
+[[lean_lib]]
+name = "StiffTransport"
+
+[[lean_lib]]
+name = "SupportMinor"
+
+[[lean_lib]]
+name = "TaylorPolynomial"
+
+[[lean_lib]]
+name = "TaylorQuadrant"
+
+[[lean_lib]]
+name = "TaylorRays"
+
+[[lean_lib]]
+name = "TaylorRemainder"
+
+[[lean_lib]]
+name = "TraceKernel"
+
+[[lean_lib]]
+name = "TraceTriangular"
+
+[[lean_lib]]
+name = "TraceVariation"
+
+[[lean_lib]]
+name = "TruncatedVariation"
+
