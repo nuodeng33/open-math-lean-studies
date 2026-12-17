@@ -1,0 +1,19 @@
+name: o6 distinct Palomar registration preflight
+on:
+  push:
+    branches: ['palomar/o6-identity-preflight-20261217']
+    paths: ['.github/workflows/palomar-o6-identity-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: nuodeng33/open-math-lean-studies
+      commit: 2b084ce325e1a8a6d694f1a7d8e77a80920c4b47
+      pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
+      request_id: o6test000003
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.o6.json","formalization_metadata_path":"formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
