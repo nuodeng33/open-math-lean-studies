@@ -1,0 +1,390 @@
+name = "O2Palomar"
+version = "0.1.0"
+defaultTargets = ["Challenge", "O2Palomar"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "O2Palomar"
+
+[[lean_lib]]
+name = "O2PalomarNumerals"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2CommonRegret"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2FourProfiles"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Adaptive"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Diameter"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Anchors"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Compression"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Separation"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Dual"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2SparseWitnesses"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Rational"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Midrange"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2CenterLower"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Radius"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Ambient"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Outside"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Plan"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Fibers"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2FiniteTests"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Sampling"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Floor"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Compatibility"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Minimax"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2RightContinuity"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Binary"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2FixedBudget"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Matrix"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Trees"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2MatrixLower"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2MatrixUpper"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Nets"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2GridBridge"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Denom"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Repair"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Discretize"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2GameLimit"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Threshold"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Guess"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2EqThree"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Width"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2WidthSharp"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Phase"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Midpoint"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Bernstein"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Coeff"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Contact"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2ThirtyOne"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Information"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Packing"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2RatesLower"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2MiddleLower"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Moments"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Extrapolate"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Tail"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Stencil"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Propagation"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2LogTransfer"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2BridgeMargin"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Bridge"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Mean"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2LowLower"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Median"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2WeightStep"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Ordered"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2ShiftGrid"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Recover"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Robust"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Anchor"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Compare"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2LogSearch"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Rates"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2AvgDiff"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Batch"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Forward"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Smooth"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Jet"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Hermite"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2ContactFit"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2RationalArc"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2MiddleFit"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2CountRisk"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2MiddleBudget"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2LocalQuery"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2LowPlans"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Tight"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2FastTest"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2FastCollect"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2PatchPlan"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2SmallBudget"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "TestCPT"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "TestAdaptive"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "TestFinite"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2DAGRates"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO2Main"
+srcDir = "proof"

@@ -1,0 +1,38 @@
+version: "v0.4"
+project:
+  name: "Minimax recovery of causal models from sampled behavior"
+  description: "The 27 Lean entrypoints recorded in the published Main build: the model, minimax and radius laws, examples, robust sample-complexity bounds, finite-grid limits, and scalar phase results, plus one proved rational-grid embedding helper."
+  authors:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  responsible_maintainers:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  license: "CC-BY-4.0"
+repository:
+  role: "substantive-development"
+classification:
+  arxiv: ["cs.LG", "math.ST"]
+  msc2020: ["62C20", "68T05"]
+sources:
+  - title: "Minimax recovery of causal models from sampled behavior"
+    authors: ["Minrui Xu"]
+    id: "https://doi.org/10.5281/zenodo.25295568"
+    type: "preprint"
+    relationship: "formalizes"
+status:
+  scope: "The 27 Lean entrypoints recorded in the published Main build: the model, minimax and radius laws, examples, robust sample-complexity bounds, finite-grid limits, and scalar phase results, plus one proved rational-grid embedding helper."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex and Dot"
+      tool_setup: "Pinned Lean/Mathlib source replay and separate specification elaboration."
+  notes: "AI-assisted research, formalization, and verification under human direction."
+fidelity:
+  divergences: "The package does not implement executable quantifier elimination or claim to formalize the source manuscript\u2019s every intermediate estimate. Its exact 31-query example is not a claim that 31 queries are necessary."
+review:
+  status: "agent-reviewed"
+  notes: "Not external peer review."
