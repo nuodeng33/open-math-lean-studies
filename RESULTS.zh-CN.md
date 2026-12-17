@@ -1,6 +1,16 @@
 # 研究成果与未决问题
 
-2026 年 11 月 30 日。**MF-25 同次模型的最终取值仍开放。** [Lean 阅读导航](MatrixFormal/README.md)
+2026 年 12 月 18 日更新。**MF-25 同次模型的最终取值仍开放。** [Lean 阅读导航](MatrixFormal/README.md)
+
+## 外部认可与正式收录
+
+- **IE-28：原猜想已否定，正式标记 Lean verified（2026 年 12 月 17 日合入）。** 对每个不少于 12 的阶段数，存在非空相对开节点集，使所有正实对角预条件矩阵对应的刚性极限谱半径具有统一正下界。最小失败阶数仍开放。目录维护方核对了原题对应性及公开内核重放记录。[官方条目](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/linear-systems-and-elimination/IE-28/README.md) · [合入 PR #457](https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/457) · [论文 v2](https://doi.org/10.5281/zenodo.25295487) · [101 模块重放](https://github.com/nuodeng33/open-math-lean-studies/actions/runs/49884408109)。
+- **MF-25：30 次精确乘法成本定理获 [Wolfram MathWorld 霍纳法则词条](https://mathworld.wolfram.com/HornersRule.html) 正文引用。** 这属于专业参考资料引用，不等同于期刊同行评议；32 次同次稠密性仍开放。
+- **MAIS：** [#77](https://github.com/Math-for-AI-Safety/MAIS/issues/77) 将 [O2 预印本](https://doi.org/10.5281/zenodo.25079604) 列为先前研究，[#76](https://github.com/Math-for-AI-Safety/MAIS/issues/76) 讨论与 O6 的研究联系。这些交流不代表官方审核通过。
+
+## MAIS 近期公开研究
+
+[O1](https://doi.org/10.5281/zenodo.25085227) · [O2](https://doi.org/10.5281/zenodo.25079604) · [O3](https://doi.org/10.5281/zenodo.25079690) · [O4 v2](https://doi.org/10.5281/zenodo.25114486) · [O6 讨论](https://github.com/Math-for-AI-Safety/MAIS/issues/21) · [O8 非收敛反例](https://zenodo.org/records/25235939)。各项结论及形式化覆盖以对应论文和提交为准；不将候选成果标为已获 MAIS 官方认可。
 
 ## MF-25 还差哪一步
 
