@@ -1,0 +1,19 @@
+name: Group Decay Palomar full preflight
+on:
+  push:
+    branches: ['palomar/group-decay-preflight-20261217']
+    paths: ['.github/workflows/palomar-group-decay-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  group-decay:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: nuodeng33/open-math-lean-studies
+      commit: 71daa6cb84714b366173a24296183a0d2cd27db4
+      pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
+      request_id: gdtest000001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.group-decay.json","formalization_metadata_path":"formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
