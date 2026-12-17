@@ -1,0 +1,19 @@
+name: Clipped Projections Palomar full preflight
+on:
+  push:
+    branches: ['palomar/clipped-preflight-20261217']
+    paths: ['.github/workflows/palomar-clipped-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  clipped:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: nuodeng33/open-math-lean-studies
+      commit: 3129574062f2963c90c728dc39f91f636a0fe2d3
+      pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
+      request_id: clipped00001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","formalization_metadata_path":"formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
