@@ -123,13 +123,14 @@ theorem tail_pivot {E : Table p} {B : Matrix (Inputs p) (Inputs p) ℝ} {δ : �
     · simp [slice,he]; positivity
 
 theorem inputs_size (hp : 0 < p) : 2 ≤ Fintype.card (Inputs p) := by
-  simp only [Inputs,Fintype.card_sum,Fintype.card_fin]; omega
+  simpa only [Inputs, Fintype.card_sum, Fintype.card_fin] using
+    (Nat.add_le_add (Nat.succ_le_of_lt hp) (Nat.succ_le_of_lt hp))
 
 theorem inputs_at_zero {p : ℕ} (hp : 0 < p) : 0 < Fintype.card (Inputs p) :=
-  lt_of_lt_of_le (by decide : 0 < 2) (inputs_size hp)
+  lt_of_lt_of_le (Nat.zero_lt_succ 1) (inputs_size hp)
 
 theorem inputs_at_one {p : ℕ} (hp : 0 < p) : 1 < Fintype.card (Inputs p) :=
-  lt_of_lt_of_le (by decide : 1 < 2) (inputs_size hp)
+  lt_of_lt_of_le (Nat.lt_succ_self 1) (inputs_size hp)
 
 
 /-- Lemma 2. In fact oddness is unnecessary and the factor is explicit. -/

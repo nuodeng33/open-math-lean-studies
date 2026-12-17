@@ -94,14 +94,19 @@ variable {p : ℕ} {J : Type} [Fintype J]
 def sumSquares (z : Output p) := ∑ a, ∑ b, ∑ c, (z a b c)^2
 
 def loss [NeZero p] (w : Params J p) :=
-  sumSquares (output w - target) / (2 * (p:ℝ)^2)
+  sumSquares (output w - target) / (((2 : ℕ) : ℝ) * (p:ℝ)^2)
+end
+
+section
+variable {p : ℕ} {J : Type} [Fintype J] [NeZero p]
+variable (μ : Measure (Params J p))
+
+def sublevel (V : Set (Params J p)) (ε : ℝ) := {x ∈ V | loss x < ε}
 end
 
 section
 variable {p : ℕ} [NeZero p] {J : Type} [Fintype J]
 variable (μ : Measure (Params J p))
-
-def sublevel (V : Set (Params J p)) (ε : ℝ) := {x ∈ V | loss x < ε}
 
 def localPowers (x : Params J p) : Set ℝ :=
   {a | ∃ R : ℝ, 0 < R ∧ ∃ C : ℝ, 0 < C ∧ ∀ᶠ ε in 𝓝[>] (0:ℝ),
@@ -157,13 +162,14 @@ def axes (p : ℕ) : Set (Table p) :=
 def axisDistance (E : Table p) := sInf ((fun V => fro (E - V)) '' axes p)
 
 theorem inputs_size (hp : 0 < p) : 2 ≤ Fintype.card (Inputs p) := by
-  simp only [Inputs,Fintype.card_sum,Fintype.card_fin]; omega
+  simpa only [Inputs, Fintype.card_sum, Fintype.card_fin] using
+    (Nat.add_le_add (Nat.succ_le_of_lt hp) (Nat.succ_le_of_lt hp))
 
 theorem inputs_at_zero {p : ℕ} (hp : 0 < p) : 0 < Fintype.card (Inputs p) :=
-  lt_of_lt_of_le (by decide : 0 < 2) (inputs_size hp)
+  lt_of_lt_of_le (Nat.zero_lt_succ 1) (inputs_size hp)
 
 theorem inputs_at_one {p : ℕ} (hp : 0 < p) : 1 < Fintype.card (Inputs p) :=
-  lt_of_lt_of_le (by decide : 1 < 2) (inputs_size hp)
+  lt_of_lt_of_le (Nat.lt_succ_self 1) (inputs_size hp)
 
 
 theorem lemma_two (hp : 0 < p) : ∃ b : ℝ, 0 < b ∧ ∀ E : Table p,

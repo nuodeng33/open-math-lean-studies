@@ -16,7 +16,7 @@ variable {p : ℕ} {J : Type} [Fintype J]
 
 def sumSquares (z : Output p) := ∑ a, ∑ b, ∑ c, (z a b c)^2
 def loss [NeZero p] (w : Params J p) :=
-  sumSquares (output w - target) / (2 * (p:ℝ)^2)
+  sumSquares (output w - target) / (((2 : ℕ) : ℝ) * (p:ℝ)^2)
 
 theorem output_dim (p : ℕ) : finrank ℝ (Output p) = p^3 := by
   simp [Output,Module.finrank_pi_fintype]
