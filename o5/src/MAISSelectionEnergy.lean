@@ -38,9 +38,13 @@ def secondWeight (i : I) (a : G) : Params I G →L[ℝ] ℝ :=
 def outputWeight (i : I) (a : G) : Params I G →L[ℝ] ℝ :=
   (coordinate i a).comp ((ContinuousLinearMap.snd ℝ _ _).comp (ContinuousLinearMap.snd ℝ _ _))
 
+theorem realContinuousAddPalomar : ContinuousAdd ℝ :=
+  (IsTopologicalRing.toIsSemitopologicalRing ℝ).toContinuousAdd
+
 /-- Identification of a parameter vector with its covector for the Euclidean
 inner product over all input and output weights. -/
 def euclideanCovector (v : Params I G) : Params I G →L[ℝ] ℝ :=
+  letI : ContinuousAdd ℝ := realContinuousAddPalomar
   ∑ i, ((∑ a, v.1 i a • firstWeight i a) + (∑ a, v.2.1 i a • secondWeight i a) +
     ∑ a, v.2.2 i a • outputWeight i a)
 

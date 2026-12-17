@@ -119,6 +119,7 @@ omit [DecidableEq G] [DecidableEq I] in
 /-- Absolute continuity in its integral representation; the derivative
 need only satisfy the actual Clarke inclusion almost everywhere. -/
 def QuadraticIntegralPath (rate : ℝ) (p v : ℝ → Params I G) : Prop :=
+  letI : MeasureTheory.OuterMeasureClass (Measure ℝ) ℝ := MeasureTheory.Measure.instOuterMeasureClass
   ContinuousOn p (Ici 0) ∧
   (∀ t ≥ 0, IntervalIntegrable v volume 0 t ∧
     (∫ u in 0..t, v u) = p t - p 0) ∧

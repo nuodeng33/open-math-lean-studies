@@ -23,7 +23,7 @@ private theorem zero_of_rank_zero {V : FDRep ℂ G} (h : Module.finrank ℂ V = 
   exact Subsingleton.elim (α:=V) _ _
 
 omit [Fintype G] in
-private theorem char_zero_of_rank_zero {V : FDRep ℂ G} (h : Module.finrank ℂ V = 0) :
+theorem char_zero_of_rank_zero {V : FDRep ℂ G} (h : Module.finrank ℂ V = 0) :
     V.character = 0 := by
   let : Subsingleton V := Module.finrank_zero_iff.mp h
   funext g

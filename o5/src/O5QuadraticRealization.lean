@@ -44,7 +44,7 @@ theorem label_surj (k : Key G) : ∃ i : Species G, labelOf G i = k := by
   exact ⟨⟨φ,hφ⟩,Subtype.ext hE⟩
 
 def quadraticCutoff (G : Type) [Group G] [Fintype G] [DecidableEq G] :=
-  2 / ((Fintype.card G : ℝ) * Real.sqrt (2*(Fintype.card G : ℝ)+14) *
+  ((2 : ℕ) : ℝ) / ((Fintype.card G : ℝ) * Real.sqrt (((2 : ℕ) : ℝ)*(Fintype.card G : ℝ)+((14 : ℕ) : ℝ)) *
     Real.sqrt (Fintype.card (Species G) : ℝ))
 
 theorem quadratic_witness_strict (S : Finset (Key G)) (hS : S.Nonempty)

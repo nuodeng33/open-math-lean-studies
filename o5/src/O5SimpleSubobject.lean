@@ -13,7 +13,7 @@ namespace MAIS.O5Regular
 noncomputable section
 variable {G : Type} [Group G] {V W : FDRep ℂ G}
 
-instance : HasZeroObject (FDRep ℂ G) := by
+instance catalogHasZeroPalomar : HasZeroObject (FDRep ℂ G) := by
   let Z := FDRep.of (Representation.trivial ℂ G (Fin 0 → ℂ))
   refine ⟨⟨Z,(IsZero.iff_id_eq_zero Z).mpr ?_⟩⟩
   apply Action.Hom.ext
@@ -22,7 +22,7 @@ instance : HasZeroObject (FDRep ℂ G) := by
   intro x
   exact Subsingleton.elim _ _
 
-private theorem underlying_injective (f : V ⟶ W) [Mono f] : Function.Injective f.hom.hom.hom :=
+theorem underlying_injective (f : V ⟶ W) [Mono f] : Function.Injective f.hom.hom.hom :=
   (Rep.mono_iff_injective ((forget₂ (FDRep ℂ G) (Rep ℂ G)).map f)).mp inferInstance
 
 private theorem underlying_comm (f : V ⟶ W) (g : G) (x : V) :

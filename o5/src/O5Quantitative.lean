@@ -15,8 +15,8 @@ variable {I G : Type*} [Fintype I] [Fintype G] [Group G]
   [Nonempty I] [Nontrivial G] [DecidableEq G]
 
 def p1 (I G : Type*) [Fintype I] [Fintype G] (τ : ℝ≥0) :=
-  ((2*h0 I G)* (sqrt (2*π*(τ:ℝ)^2))⁻¹) ^ n I G *
-    exp (-(r0 G*(1+δ0 G))^2 / (2*(τ:ℝ)^2))
+  ((((2 : ℕ) : ℝ)*h0 I G)* (sqrt (((2 : ℕ) : ℝ)*π*(τ:ℝ)^2))⁻¹) ^ n I G *
+    exp (-(r0 G*(1+δ0 G))^2 / (((2 : ℕ) : ℝ)*(τ:ℝ)^2))
 
 theorem quantitative_basin_mass {τ : ℝ≥0} (hτ : 0 < τ) {a : ℝ} (ha : a ≤ κ G/2) :
     0 < p1 I G τ ∧ ENNReal.ofReal (p1 I G τ) ≤ law τ (basin (I:=I) (G:=G) a) := by

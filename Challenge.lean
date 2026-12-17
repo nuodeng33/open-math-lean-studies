@@ -138,9 +138,13 @@ def secondWeight (i : I) (a : G) : Params I G →L[ℝ] ℝ :=
   (coordinate i a).comp ((ContinuousLinearMap.fst ℝ _ _).comp (ContinuousLinearMap.snd ℝ _ _))
 def outputWeight (i : I) (a : G) : Params I G →L[ℝ] ℝ :=
   (coordinate i a).comp ((ContinuousLinearMap.snd ℝ _ _).comp (ContinuousLinearMap.snd ℝ _ _))
+theorem realContinuousAddPalomar : ContinuousAdd ℝ :=
+  (IsTopologicalRing.toIsSemitopologicalRing ℝ).toContinuousAdd
+
 /-- Identification of a parameter vector with its covector for the Euclidean
 inner product over all input and output weights. -/
 def euclideanCovector (v : Params I G) : Params I G →L[ℝ] ℝ :=
+  letI : ContinuousAdd ℝ := realContinuousAddPalomar
   ∑ i, ((∑ a, v.1 i a • firstWeight i a) + (∑ a, v.2.1 i a • secondWeight i a) +
     ∑ a, v.2.2 i a • outputWeight i a)
 end end MAIS.SelectionEnergy end section
@@ -221,8 +225,8 @@ open scoped NNReal ENNReal namespace MAIS.SelectionGaussianQuantitative noncompu
 variable {I G : Type*} [Fintype I] [Fintype G] [Group G]
   [Nonempty I] [Nontrivial G] [DecidableEq G]
 def p1 (I G : Type*) [Fintype I] [Fintype G] (τ : ℝ≥0) :=
-  ((2*h0 I G)* (sqrt (2*π*(τ:ℝ)^2))⁻¹) ^ n I G *
-    exp (-(r0 G*(1+δ0 G))^2 / (2*(τ:ℝ)^2))
+  ((((2 : ℕ) : ℝ)*h0 I G)* (sqrt (((2 : ℕ) : ℝ)*π*(τ:ℝ)^2))⁻¹) ^ n I G *
+    exp (-(r0 G*(1+δ0 G))^2 / (((2 : ℕ) : ℝ)*(τ:ℝ)^2))
 end end MAIS.SelectionGaussianQuantitative end section
 open Finset
 open scoped BigOperators namespace MAIS.O5Regular noncomputable section
@@ -252,7 +256,7 @@ theorem regular_char [DecidableEq G] (g : G) :
 end end MAIS.O5Regular end section
 open CategoryTheory CategoryTheory.Limits namespace MAIS.O5Regular noncomputable section
 variable {G : Type} [Group G] {V W : FDRep ℂ G}
-instance : HasZeroObject (FDRep ℂ G) := by
+instance catalogHasZeroPalomar : HasZeroObject (FDRep ℂ G) := by
   let Z := FDRep.of (Representation.trivial ℂ G (Fin 0 → ℂ))
   refine ⟨⟨Z,(IsZero.iff_id_eq_zero Z).mpr ?_⟩⟩
   apply Action.Hom.ext
@@ -260,7 +264,7 @@ instance : HasZeroObject (FDRep ℂ G) := by
   apply LinearMap.ext
   intro x
   exact Subsingleton.elim _ _
-private theorem underlying_injective (f : V ⟶ W) [Mono f] : Function.Injective f.hom.hom.hom :=
+theorem underlying_injective (f : V ⟶ W) [Mono f] : Function.Injective f.hom.hom.hom :=
   (Rep.mono_iff_injective ((forget₂ (FDRep ℂ G) (Rep ℂ G)).map f)).mp inferInstance
 private theorem underlying_comm (f : V ⟶ W) (g : G) (x : V) :
     f.hom.hom.hom (V.ρ g x) = W.ρ g (f.hom.hom.hom x) :=
@@ -431,7 +435,7 @@ end end MAIS.O5Regular end section
 open CategoryTheory CategoryTheory.Limits namespace MAIS.O5Regular noncomputable section
 variable {G : Type} [Group G] [Fintype G]
 omit [Fintype G] in
-private theorem char_zero_of_rank_zero {V : FDRep ℂ G} (h : Module.finrank ℂ V = 0) :
+theorem char_zero_of_rank_zero {V : FDRep ℂ G} (h : Module.finrank ℂ V = 0) :
     V.character = 0 := by
   let : Subsingleton V := Module.finrank_zero_iff.mp h
   funext g
@@ -676,7 +680,7 @@ abbrev TableSpace (G : Type) [Fintype G] := EuclideanSpace ℂ (G × G × G)
 def scale (G : Type) [Fintype G] : ℝ :=
   Real.sqrt ((Fintype.card G : ℝ)^3)
 def table (u : ComplexTable G) : TableSpace G :=
-  WithLp.toLp 2 fun (x : G × G × G) => u x.1 x.2.1 x.2.2 / (scale G : ℂ)
+  WithLp.toLp ((2 : ℕ) : ENNReal) fun (x : G × G × G) => u x.1 x.2.1 x.2.2 / (scale G : ℂ)
 def asComplex (v : LogitTable G) : ComplexTable G := fun a b c => v a b c
 variable [Group G]
 def tensor (χ : G → ℂ) : TableSpace G :=
@@ -732,7 +736,7 @@ theorem label_surj (k : Key G) : ∃ i : Species G, labelOf G i = k := by
   obtain ⟨φ,hφ,hE⟩ := Finset.mem_image.mp k.2
   exact ⟨⟨φ,hφ⟩,Subtype.ext hE⟩
 def quadraticCutoff (G : Type) [Group G] [Fintype G] [DecidableEq G] :=
-  2 / ((Fintype.card G : ℝ) * Real.sqrt (2*(Fintype.card G : ℝ)+14) *
+  ((2 : ℕ) : ℝ) / ((Fintype.card G : ℝ) * Real.sqrt (((2 : ℕ) : ℝ)*(Fintype.card G : ℝ)+((14 : ℕ) : ℝ)) *
     Real.sqrt (Fintype.card (Species G) : ℝ))
 end end MAIS.O5Regular end section
 open Set Finset MeasureTheory MAIS.Decay MAIS.SelectionSupport MAIS.SelectionNonzeroLimit MAIS.SelectionRadial MAIS.SelectionLaw
@@ -786,6 +790,7 @@ omit [DecidableEq G] [DecidableEq I] in
 /-- Absolute continuity in its integral representation; the derivative
 need only satisfy the actual Clarke inclusion almost everywhere. -/
 def QuadraticIntegralPath (rate : ℝ) (p v : ℝ → Params I G) : Prop :=
+  letI : MeasureTheory.OuterMeasureClass (Measure ℝ) ℝ := MeasureTheory.Measure.instOuterMeasureClass
   ContinuousOn p (Ici 0) ∧
   (∀ t ≥ 0, IntervalIntegrable v volume 0 t ∧
     (∫ u in 0..t, v u) = p t - p 0) ∧

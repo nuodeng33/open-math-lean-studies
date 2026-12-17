@@ -20,7 +20,7 @@ def scale (G : Type) [Fintype G] : ℝ :=
   Real.sqrt ((Fintype.card G : ℝ)^3)
 
 def table (u : ComplexTable G) : TableSpace G :=
-  WithLp.toLp 2 fun (x : G × G × G) => u x.1 x.2.1 x.2.2 / (scale G : ℂ)
+  WithLp.toLp ((2 : ℕ) : ENNReal) fun (x : G × G × G) => u x.1 x.2.1 x.2.2 / (scale G : ℂ)
 
 theorem scale_sq : (scale G : ℂ)^2 = (Fintype.card G : ℂ)^3 := by
   unfold scale
