@@ -22,9 +22,11 @@ def collocationQ (c : ι → ℝ) : Matrix ι ι ℝ :=
 /-- Entrywise inclusion of real matrices into complex matrices. -/
 def cm : Matrix ι ι ℝ →+* Matrix ι ι ℂ := Complex.ofRealHom.mapMatrix
 
+theorem complexRootDomain : IsDomain ℂ := instIsDomain
+
 /-- Maximum modulus of the complex characteristic roots, with the empty maximum zero. -/
 def rootRadius (M : Matrix ι ι ℂ) : ℝ :=
-  (M.charpoly.roots.toFinset.sup (fun z => ‖z‖₊) : ℝ≥0)
+  ((@Polynomial.roots ℂ _ complexRootDomain M.charpoly).toFinset.sup (fun z => ‖z‖₊) : ℝ≥0)
 
 /-- Strictly increasing positive nodes with final node normalized to one. -/
 abbrev NormalizedChamber (n : ℕ) :=

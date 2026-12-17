@@ -83,10 +83,12 @@ theorem complex_coeff_limit_of_roots_one {M : ℕ → Matrix ι ι ℂ}
   simp only [Function.comp_def, map_one, Finset.prod_const, Finset.card_univ, Fintype.card_fin] at H
   simpa only [charpoly_eq_rootVector (M _), Matrix.charpoly_one] using H
 
+theorem complexRootDomain : IsDomain ℂ := instIsDomain
+
 /-- Genuine complex spectral radius, defined by the maximum modulus of the
 characteristic roots (with the empty-dimensional maximum defined as zero). -/
 def rootRadius (M : Matrix ι ι ℂ) : ℝ :=
-  (M.charpoly.roots.toFinset.sup (fun z => ‖z‖₊) : ℝ≥0)
+  ((@Polynomial.roots ℂ _ complexRootDomain M.charpoly).toFinset.sup (fun z => ‖z‖₊) : ℝ≥0)
 
 theorem rootRadius_nonneg (M : Matrix ι ι ℂ) : 0 ≤ rootRadius M :=
   NNReal.coe_nonneg _

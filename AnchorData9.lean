@@ -1,6 +1,6 @@
 module
 
-public import ExactAnchor
+public import FastAnchor
 
 @[expose] public section
 
@@ -21,12 +21,92 @@ def anchorRows9 : Fin 10 → Fin 8 → ℚ := ![
   ![(-2), (-155/7), (-2470/7), (-368362/49), (-10166329/49), (-10403002045/1372), (-137998055410/343), (-489120583463804/12005)]]
 def anchorResiduals9 : Fin 10 → ℚ := ![(-362880), 0, (55811171782388439/401408), (200791204750269/32), (17812709277508993329/200704), (9555580235354535/14), (1441644242069872265625/401408), (6529189122756565479/448), (100237793567556561021/2048), (6973456364696915424/49)]
 
+/- Use the same per-node exact Hessenberg checker as AnchorData10. -/
 set_option maxHeartbeats 0 in
-set_option maxRecDepth 65536 in
+set_option maxRecDepth 32768 in
+private theorem check9_0 :
+    checkHessAnchor (Fin.cons 1 (anchorRows9 0)) 0 (anchorResiduals9 0) := by
+  unfold checkHessAnchor
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 32768 in
+private theorem check9_1 :
+    checkHessAnchor (Fin.cons 1 (anchorRows9 1)) 1 (anchorResiduals9 1) := by
+  unfold checkHessAnchor
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 32768 in
+private theorem check9_2 :
+    checkHessAnchor (Fin.cons 1 (anchorRows9 2)) 2 (anchorResiduals9 2) := by
+  unfold checkHessAnchor
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 32768 in
+private theorem check9_3 :
+    checkHessAnchor (Fin.cons 1 (anchorRows9 3)) 3 (anchorResiduals9 3) := by
+  unfold checkHessAnchor
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 32768 in
+private theorem check9_4 :
+    checkHessAnchor (Fin.cons 1 (anchorRows9 4)) 4 (anchorResiduals9 4) := by
+  unfold checkHessAnchor
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 32768 in
+private theorem check9_5 :
+    checkHessAnchor (Fin.cons 1 (anchorRows9 5)) 5 (anchorResiduals9 5) := by
+  unfold checkHessAnchor
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 32768 in
+private theorem check9_6 :
+    checkHessAnchor (Fin.cons 1 (anchorRows9 6)) 6 (anchorResiduals9 6) := by
+  unfold checkHessAnchor
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 32768 in
+private theorem check9_7 :
+    checkHessAnchor (Fin.cons 1 (anchorRows9 7)) 7 (anchorResiduals9 7) := by
+  unfold checkHessAnchor
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 32768 in
+private theorem check9_8 :
+    checkHessAnchor (Fin.cons 1 (anchorRows9 8)) 8 (anchorResiduals9 8) := by
+  unfold checkHessAnchor
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 32768 in
+private theorem check9_9 :
+    checkHessAnchor (Fin.cons 1 (anchorRows9 9)) 9 (anchorResiduals9 9) := by
+  unfold checkHessAnchor
+  decide +kernel
+
 theorem checkedData9 : ∀ j : Fin 10,
     checkAnchor (Fin.cons 1 (anchorRows9 j)) (j.val : ℚ) (anchorResiduals9 j) := by
-  unfold checkAnchor
-  decide +kernel
+  intro j
+  apply checkHessAnchor_sound
+  fin_cases j
+  · exact check9_0
+  · exact check9_1
+  · exact check9_2
+  · exact check9_3
+  · exact check9_4
+  · exact check9_5
+  · exact check9_6
+  · exact check9_7
+  · exact check9_8
+  · exact check9_9
 
 theorem quotientData9 : (∀ i : Fin 9, 0 < quotient9 i) ∧ scale9 ≠ 0 ∧
     ∀ j : Fin 10, anchorResiduals9 j =
