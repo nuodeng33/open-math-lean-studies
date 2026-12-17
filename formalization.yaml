@@ -1,0 +1,35 @@
+version: "v0.4"
+project:
+  name: "Weight decay and selection of accurate ReLU circuits on finite multiplication tables"
+  description: "Six Lean endpoints cover the five numbered results: threshold, sharp critical flow, odd cyclic bounds and order, separate selection events, and the S5 width-128 basins."
+  authors:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  responsible_maintainers:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  license: "CC-BY-4.0"
+repository:
+  role: "substantive-development"
+sources:
+  - title: "Weight decay and selection of accurate ReLU circuits on finite multiplication tables"
+    authors: ["Minrui Xu"]
+    id: "https://doi.org/10.5281/zenodo.25295591"
+    type: "preprint"
+    relationship: "formalizes"
+status:
+  scope: "Six Lean endpoints cover the five numbered results: threshold, sharp critical flow, odd cyclic bounds and order, separate selection events, and the S5 width-128 basins."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex and Dot"
+      tool_setup: "Pinned Lean/Mathlib source replay and separate specification elaboration."
+  notes: "AI-assisted research, formalization, and verification under human direction."
+fidelity:
+  divergences: "Results concern the stated complete Clarke flows. No general existence theorem for such flows or measurable selections, and no large-prime expected-frequency theorem, is asserted."
+review:
+  status: "agent-reviewed"
+  notes: "Not external peer review."
