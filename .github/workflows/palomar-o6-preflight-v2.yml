@@ -1,0 +1,19 @@
+name: O6 Palomar full preflight (matched bound terms)
+on:
+  push:
+    branches: ['palomar/o6-preflight-v2-20261217']
+    paths: ['.github/workflows/palomar-o6-preflight-v2.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  o6:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: nuodeng33/open-math-lean-studies
+      commit: d11408cae709077dc19d1c55ae0560d7cd66f170
+      pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
+      request_id: o6test000002
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","formalization_metadata_path":"formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
