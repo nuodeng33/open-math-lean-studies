@@ -1,0 +1,19 @@
+name: O5 Palomar full preflight (unified proof closure)
+on:
+  push:
+    branches: ['palomar/o5-preflight-v4-20261217']
+    paths: ['.github/workflows/palomar-o5-preflight-v4.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  o5:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: nuodeng33/open-math-lean-studies
+      commit: a98456094263b52c6cf70bbbd893ab29157bf8c0
+      pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
+      request_id: o5test000004
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.o5.json","formalization_metadata_path":"formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
