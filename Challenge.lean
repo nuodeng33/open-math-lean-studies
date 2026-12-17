@@ -141,10 +141,15 @@ def outputWeight (i : I) (a : G) : Params I G →L[ℝ] ℝ :=
 theorem realContinuousAddPalomar : ContinuousAdd ℝ :=
   (IsTopologicalRing.toIsSemitopologicalRing ℝ).toContinuousAdd
 
+theorem realSMulCommPalomar : SMulCommClass ℝ ℝ ℝ := inferInstance
+theorem realContinuousSMulPalomar : ContinuousConstSMul ℝ ℝ := inferInstance
+
 /-- Identification of a parameter vector with its covector for the Euclidean
 inner product over all input and output weights. -/
 def euclideanCovector (v : Params I G) : Params I G →L[ℝ] ℝ :=
   letI : ContinuousAdd ℝ := realContinuousAddPalomar
+  letI : SMulCommClass ℝ ℝ ℝ := realSMulCommPalomar
+  letI : ContinuousConstSMul ℝ ℝ := realContinuousSMulPalomar
   ∑ i, ((∑ a, v.1 i a • firstWeight i a) + (∑ a, v.2.1 i a • secondWeight i a) +
     ∑ a, v.2.2 i a • outputWeight i a)
 end end MAIS.SelectionEnergy end section
@@ -603,53 +608,7 @@ theorem catalog [DecidableEq G] :
       (∀ φ, φ ∈ Q ↔ NontrivialIrredChar φ) ∧
       (∀ φ ∈ Q, ∀ V : FDRep ℂ G, Simple V → V.character = φ → d φ = Module.finrank ℂ V) ∧
       (∀ g : G, ∑ φ ∈ Q, (d φ : ℝ) * (φ g).re =
-        (if g = 1 then (Fintype.card G : ℝ) else 0) - 1) := by
-  classical
-  obtain ⟨L,hL,hReg,hCount⟩ := regular_decomp (G:=G)
-  let C : Multiset (G → ℂ) := (L.map FDRep.character : List (G → ℂ))
-  let R := C.toFinset
-  let d (φ : G → ℂ) := C.count φ
-  have hc (V : FDRep ℂ G) (hV : Simple V) : d V.character = Module.finrank ℂ V := by
-    change Multiset.count V.character (↑(L.map FDRep.character) : Multiset _) = _
-    rw [Multiset.coe_count]
-    exact (count_map L V.character).trans (hCount V hV)
-  have hcover (φ : G → ℂ) : φ ∈ R ↔ IrredChar φ := by
-    constructor
-    · intro h
-      have he : φ ∈ L.map FDRep.character := by simpa [R,C] using h
-      obtain ⟨V,hV,rfl⟩ := List.mem_map.mp he
-      exact ⟨V,hL V hV,rfl⟩
-    · rintro ⟨V,hV,rfl⟩
-      letI := hV
-      exact Multiset.mem_toFinset.mpr ((Multiset.count_pos).mp (by change 0 < d V.character; rw [hc V hV]; exact simple_rank_pos V))
-  obtain ⟨V,hV,hV1⟩ := trivial_character (G:=G)
-  have hOne : (1 : G → ℂ) ∈ R := (hcover 1).mpr ⟨V,hV,hV1⟩
-  have hdOne : d 1 = 1 := by
-    have h := hc V hV
-    rw [hV1] at h
-    have h' : (Module.finrank ℂ V : ℂ) = 1 := by
-      rw [← FDRep.char_one, hV1,Pi.one_apply]
-    exact h.trans (by exact_mod_cast h')
-  have hsum : (∑ φ ∈ R, d φ • φ) = (regular G).character := by
-    have h := congrArg (Multiset.sumAddMonoidHom : Multiset (G → ℂ) →+ (G → ℂ))
-      (Multiset.toFinset_sum_count_nsmul_eq C)
-    have h' : (∑ φ ∈ R, d φ • φ) = C.sum := by
-      simpa only [map_sum,map_nsmul,Multiset.coe_sumAddMonoidHom,Multiset.sum_singleton,R,d] using h
-    exact h'.trans hReg
-  refine ⟨R.erase 1,d,?_,?_,?_⟩
-  · intro φ
-    simp [hcover,NontrivialIrredChar,and_comm]
-  · intro φ _ V hV hEq
-    rw [← hEq]
-    exact hc V hV
-  intro g
-  have he := congrArg (fun f : G → ℂ => (f g).re) hsum
-  rw [← Finset.add_sum_erase _ _ hOne, hdOne, one_nsmul] at he
-  simp only [Pi.add_apply,Pi.one_apply,Complex.add_re,Complex.one_re,
-    Finset.sum_apply,Complex.re_sum,nsmul_eq_mul,Pi.mul_apply,Pi.natCast_apply,Complex.mul_re,Complex.natCast_re,
-    Complex.natCast_im,zero_mul,sub_zero,regular_char,apply_ite Complex.re,
-    Complex.zero_re] at he
-  linarith
+        (if g = 1 then (Fintype.card G : ℝ) else 0) - 1) := by sorry
 end end MAIS.O5Regular end section
 open Set Filter Topology MeasureTheory MAIS.SelectionRadial MAIS.SelectionNonzeroLimit MAIS.SelectionPositiveBarrier MAIS.SelectionAllOff MAIS.SelectionLaw MAIS.SelectionNonDirac
 open scoped NNReal ENNReal namespace MAIS.O5Regular noncomputable section
@@ -785,6 +744,9 @@ def quadraticReachable (rate : ℝ) (p : Params I G) : Set (Params I G →L[ℝ]
       ∀ n, HasFDerivAt (quadraticObjective rate) (D n) (x n)}
 omit [DecidableEq G] [DecidableEq I] in
 def quadraticClarke (rate : ℝ) (p : Params I G) : Set (Params I G →L[ℝ] ℝ) :=
+  letI : ContinuousAdd ℝ := MAIS.SelectionEnergy.realContinuousAddPalomar
+  letI : SMulCommClass ℝ ℝ ℝ := MAIS.SelectionEnergy.realSMulCommPalomar
+  letI : ContinuousConstSMul ℝ ℝ := MAIS.SelectionEnergy.realContinuousSMulPalomar
   closure (convexHull ℝ (quadraticReachable rate p))
 omit [DecidableEq G] [DecidableEq I] in
 /-- Absolute continuity in its integral representation; the derivative

@@ -28,3 +28,5 @@
 - `MAIS.O5OriginalEdgeCases.catalog_degree_charTwo` proves the actual degree ceiling input for any finite characteristic-two field; `prescribed_positive_cutoff_examples` then changes the group to supply the same emptiness at any specified positive cutoff. Does not assert emptiness on an interval adjoining zero for a single fixed group.
 
 None of these theorems claims a distribution on a regime with several competing detectable nonempty classes. The Gaussian laws concern a fixed measurable choice of complete paths, not a prior over path choices or a new global selector-existence theorem.
+
+The Comparator additionally checks `MAIS.O5Regular.catalog`, the existing supporting theorem establishing the irreducible-character catalog with uniqueness-of-degree and weighted sum properties. The Challenge specifies its original statement; the unchanged Solution supplies the proof. It is not an extra paper result or hypothesis.

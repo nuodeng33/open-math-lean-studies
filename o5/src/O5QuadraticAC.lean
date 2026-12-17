@@ -50,6 +50,9 @@ def quadraticReachable (rate : ℝ) (p : Params I G) : Set (Params I G →L[ℝ]
 
 omit [DecidableEq G] [DecidableEq I] in
 def quadraticClarke (rate : ℝ) (p : Params I G) : Set (Params I G →L[ℝ] ℝ) :=
+  letI : ContinuousAdd ℝ := MAIS.SelectionEnergy.realContinuousAddPalomar
+  letI : SMulCommClass ℝ ℝ ℝ := MAIS.SelectionEnergy.realSMulCommPalomar
+  letI : ContinuousConstSMul ℝ ℝ := MAIS.SelectionEnergy.realContinuousSMulPalomar
   closure (convexHull ℝ (quadraticReachable rate p))
 
 omit [DecidableEq G] [DecidableEq I] in
