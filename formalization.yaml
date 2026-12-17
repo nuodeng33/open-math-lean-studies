@@ -1,0 +1,44 @@
+version: "v0.4"
+project:
+  name: "Clipped projections in bottleneck ReLU reconstruction"
+  description: "Lean verification of the nine numbered results, with separate one-row and multi-row jump statements."
+  authors:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  responsible_maintainers:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  license: "CC-BY-4.0"
+repository:
+  role: "substantive-development"
+classification:
+  arxiv: ["cs.LG"]
+  msc2020: ["68T07"]
+sources:
+  - title: "Clipped projections in bottleneck ReLU reconstruction"
+    authors: ["Minrui Xu"]
+    id: "https://doi.org/10.5281/zenodo.25295373"
+    type: "preprint"
+    relationship: "formalizes"
+status:
+  scope: "Nine numbered results of the preprint. No additional claims on the open questions."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex and Dot"
+      tool_setup: "Pinned Lean and Mathlib; from-source replay and Comparator"
+  notes: "AI-assisted mathematical exploration, development, and verification under human direction."
+fidelity:
+  divergences: >-
+    The Challenge uses the original parameter space, measure, loss and
+    conclusions. The sInf description of the root in the high-sparsity
+    statement is proved equal to the original unique-root choice on the
+    original guard and agrees outside it. The proof-only hypotheses of
+    Proposition 4 are explicitly included. No open question in Section 6 is
+    claimed. The separate Challenge stubs are not imported by the Solution.
+review:
+  status: "agent-reviewed"
+  notes: "Independent machine replay is not journal peer review."
