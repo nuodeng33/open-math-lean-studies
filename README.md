@@ -4,10 +4,17 @@ Minrui Xu · [ORCID 0009-0004-9123-7093](https://orcid.org/0009-0004-9123-7093)
 
 AI-assisted mathematical research, with versioned manuscripts, Lean certificates, exact-arithmetic replays, and explicit verification scope.
 
+## External recognition
+
+- **IE-28 — resolved in the negative, Lean verified (17 December 2026).** The OpenProblemsInNLA catalog accepted Theorem 1 after checking correspondence with the original 1997 collocation conjecture and reviewing the public kernel replay. For every stage count $s\ge12$, a nonempty relatively open set of normalized positive nodes admits a uniform positive lower bound on the stiff-limit spectral radius over all positive real diagonal preconditioners. The smallest failing stage remains open. [Official resolution](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/linear-systems-and-elimination/IE-28/README.md) · [Merged PR #457](https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/457) · [Preprint v2](https://doi.org/10.5281/zenodo.25295487) · [101-module trust-zero replay](https://github.com/nuodeng33/open-math-lean-studies/actions/runs/49884408109).
+- **MF-25 — degree-30 theorem cited in Wolfram MathWorld.** The [Horner's Rule entry](https://mathworld.wolfram.com/HornersRule.html) cites the exact six-product cost theorem in itsmain text. This is a reference-work citation, not journal peer review or resolution of the remaining degree-32 density question.
+- **MAIS — external research interaction.** [Issue #77](https://github.com/Math-for-AI-Safety/MAIS/issues/77) cites the [O2 preprint](https://doi.org/10.5281/zenodo.25079604) as prior work; [#76](https://github.com/Math-for-AI-Safety/MAIS/issues/76) discusses connections with O6. These are research interactions, not editorial acceptance.
+
 ## Research at a glance
 
 | Research track | Current results and evidence |
 | --- | --- |
+| **Collocation and preconditioning** | **IE-28: resolved, Lean verified.** [Official catalog](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/linear-systems-and-elimination/IE-28/README.md) · [Preprint v2](https://doi.org/10.5281/zenodo.25295487). |
 | **Polynomial evaluation and arithmetic complexity** | **MF-25:** the reviewed partial result $d(6)\in\{30,32\}$ is recorded in [OpenProblemsInNLA](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-functions-and-stability/MF-25/README.md). [Maintainer's technical review](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/406#issuecomment-7483773443) · [Merged catalog update #430](https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/430) · [MF-25 v2 preprint](https://doi.org/10.5281/zenodo.24690891) · [Verification scope](MF25-V2-REVIEW.md). The exact degree-32 density question remains open. |
 | **Mathematics of neural networks** | [MAIS-A4 / A5 research index](NeuralNetworkResearch/README.md) · [Papers and reproduction packages](NeuralNetworkResearch/papers/README.md). [O48/O49 preprint](https://doi.org/10.5281/zenodo.25040600), [O52/O57 preprint](https://doi.org/10.5281/zenodo.25040669), [O5 preprint](https://doi.org/10.5281/zenodo.25053990), and the submitted [O45](https://github.com/Math-for-AI-Safety/MAIS/issues/62#issuecomment-7594020159) and [O51](https://github.com/Math-for-AI-Safety/MAIS/issues/65#issuecomment-7594021318) candidate-solution manuscripts. MAIS review is pending. |
 
@@ -28,6 +35,8 @@ MF-25 asks which degrees admit approximation of every real target by **outputs o
 | What is known for an individual degree-32 example? | The degree-32 Taylor polynomial of the exponential has exact real cost six. [Lean theorem](MatrixFormal/MatrixCertificates/Taylor32Cost.lean) · [Independent preprint](https://doi.org/10.5281/zenodo.24690907) · [Reproduction package](MultiplicationBudget/degree32/taylor_exp/Taylor32-reproduction.zip) |
 
 ## Neural network mathematics
+
+Recent public work: [O1](https://doi.org/10.5281/zenodo.25085227), [O2](https://doi.org/10.5281/zenodo.25079604), [O3](https://doi.org/10.5281/zenodo.25079690), [O4 v2](https://doi.org/10.5281/zenodo.25114486), [O6 discussion](https://github.com/Math-for-AI-Safety/MAIS/issues/21), and [O8 selection-limit counterexample](https://zenodo.org/records/25235939). See each manuscript and submission for exact theorem and verification scope; MAIS editorial acceptance is not asserted.
 
 The [paper index](NeuralNetworkResearch/papers/README.md) distinguishes public DOI versions from candidate-solution drafts and links the reproduction packages and formalization scope.
 
