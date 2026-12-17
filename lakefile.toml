@@ -11,12 +11,12 @@ rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
 name = "Transformer"
 srcDir = "donor/src"
 globs = ["Transformer.+"]
-leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, "Elab.async" = false }
+moreLeanArgs = ["-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-DElab.async=false"]
 
 [[lean_lib]]
 name = "PinnedDonorCheck"
 srcDir = "donor/src"
-leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, "Elab.async" = false }
+moreLeanArgs = ["-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-DElab.async=false"]
 
 [[lean_lib]]
 name = "Challenge"
