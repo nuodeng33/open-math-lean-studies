@@ -1,0 +1,19 @@
+name: O2 Palomar full preflight
+on:
+  push:
+    branches: ['palomar/o2-preflight-20261217']
+    paths: ['.github/workflows/palomar-o2-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  o2:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: nuodeng33/open-math-lean-studies
+      commit: 1aa41d2509f39f87e980f10e139d6d09b1eb7e85
+      pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
+      request_id: o2test000001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.o2.json","formalization_metadata_path":"formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
