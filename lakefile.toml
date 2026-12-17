@@ -1,0 +1,713 @@
+name = "MAISO5Palomar"
+version = "0.1.0"
+defaultTargets = ["Challenge", "O5Palomar"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+
+[[lean_lib]]
+name = "Transformer"
+srcDir = "donor/src"
+globs = ["Transformer.+"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, "Elab.async" = false }
+
+[[lean_lib]]
+name = "PinnedDonorCheck"
+srcDir = "donor/src"
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, "Elab.async" = false }
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "O5Palomar"
+
+[[lean_lib]]
+name = "MAISDecay"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISDecayObjective"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISSelectionEndpoint"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISSelectionSupport"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISSelectionLaw"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISSelectionGaussianSupport"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISSelectionRadial"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISSelectionFace"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISSelectionRelativeFlow"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISSelectionEnergy"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISSelectionSlowTime"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISSelectionVariance"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISSelectionRadialFlow"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISSelectionNormalizedFlow"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISSelectionNonzeroLimit"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISSelectionExponentialEnvelope"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5Barrier"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5Persistent"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5AllOff"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5OffProbability"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5NonDirac"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5LimitSupport"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5Taylor"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5Lipschitz"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5Cube"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5Ball"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5Quantitative"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5QuantitativeLaw"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5Regular"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5SimpleSubobject"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5Peel"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5Decompose"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5RegularDecomp"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5Catalog"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5Canonical"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5Conjugate"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5Projection"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ActualProjection"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5TerminalTransfer"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISSelectionCriticalLimit"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISSelectionBaselineCollapse"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5Dissipation"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5EndpointReduction"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5QuadraticCharacters"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5QuadraticTensor"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5SL2Generators"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5SL2Degree"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5QuadraticRealization"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISSelectionCutoff"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5SL2Irreducible"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5QuadraticAllPatterns"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5CharacterConvolution"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ConvolutionNorm"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5WidthOneBound"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ExactCutoff"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ExactFixedExample"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5RankM"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5RankMPhysical"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5RankMClass"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5SmallFlow"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5QuadraticFlow"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5QuadraticBound"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5QuadraticReach"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5QuadraticNonzero"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5QuadraticAnalytic"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5QuadraticInverse"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5LieClosure"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5LieZero"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5LieTerminal"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5LieAsymptotic"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5QuadraticLift"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5QuadraticLiftDynamics"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5LieTensor"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5QuadraticOrigin"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5QuadraticTerminal"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5QuadraticCriticalLimit"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5QuadraticLaw"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5QuadraticAC"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5QuadraticACLaw"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5QuadraticEnergy"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5QuadraticRadialBound"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5QuadraticLarge"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5QuadraticLargeLaw"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5QuadraticAnalyticEnergy"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluAnalyticFace"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISSelectionTaylorRemainder"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISSelectionFaceTaylor"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISSelectionFiniteDescent"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ExponentialFinite"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluExponentialPrefix"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluResidualFan"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluPrefixRemainder"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluPrefixAugment"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluDescentBridge"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISSelectionFaceRayleigh"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ExponentialAngularSlope"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISSelectionAngularLength"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ExponentialRayleighNormalization"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ExponentialRayleighChain"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ExponentialRayleighLimit"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ExponentialRadialAmplitude"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ExponentialRadialError"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ExponentialModeIntegration"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ExponentialArcLength"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ExponentialMode"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ExponentialAmbientFace"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ExponentialRegularity"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ExponentialFanRegularity"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ExponentialModeCompact"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ExponentialZeroAlternative"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISSelectionFaceOperator"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISSelectionUniformFace"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluPhysicalFanPotential"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluPhysicalPackedFlow"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluSubtractModes"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluRelativePackedError"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluNormalizedHybrid"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluPhysicalResidualFlow"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluPhysicalZeroPrefixMode"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluFirstPhysicalMode"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ExponentialHilbertScalar"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ExponentialAugmentedMode"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluAnchoredGeometry"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluLateLipschitz"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluLateCommonEigen"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluRescaledEigen"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluPhysicalModeEigen"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluGeneralPrefixMode"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluPhysicalExponentialEndpoint"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluNonresonantOutput"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISSelectionScaleGap"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISSelectionRatioTrap"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluResonantPhysical"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluResonantSlope"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluResonantTrap"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluResonantClock"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISSelectionSlowDissipation"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ResonantScaleJet"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluResonantDissipation"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ResonantTensorJet"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluGradientJet"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluQuarticValue"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluQuarticPhysical"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISSelectionAngularVelocity"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluQuarticAngular"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluQuarticPathJet"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5QuarticCompactBounds"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "MAISSelectionFaceProjection"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5QuarticProjectionEstimate"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluResonantProjectedQuartic"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluResonantEnergyLimit"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ResonantUnitGradient"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ResonantSphereGradient"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5AnalyticLocalTrap"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5AnalyticParameterLimit"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5QuadraticLocalSlopeBridge"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5QuadraticAnalyticClosureGate"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5WeightedAngularLimit"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5CompactSlopeUniform"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5AnalyticSlopeSchema"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluLocalSlopeBridge"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluResonantSlopeTransfer"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluResonantMultiFaceSlope"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluResonantClosureData"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluActualResonantEndpoint"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluAnalyticFaceSlope"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5ReluSelectionUnderAnalyticSlope"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5AnalyticSlopeEuclideanCoordinates"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5MainAnalyticAdapter"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5NativeUnconditionalEndpoints"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5OriginalEdgeCases"
+srcDir = "o5/src"
+
+[[lean_lib]]
+name = "O5OriginalStatements"
+srcDir = "o5/src"

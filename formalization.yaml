@@ -1,0 +1,51 @@
+version: "v0.4"
+project:
+  name: "Normalized logits and representation selection on finite multiplication tables"
+  description: >-
+    Lean verification of the original finite-group selection laws for ReLU
+    and squared activation, their physical terminal states, and the stated
+    finite-group cutoff and representation bounds.
+  authors:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  responsible_maintainers:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  license: "CC-BY-4.0"
+repository:
+  role: "substantive-development"
+classification:
+  arxiv: ["cs.LG"]
+  msc2020: ["68T07", "20C15"]
+sources:
+  - title: "Normalized logits and representation selection on finite multiplication tables"
+    authors: ["Minrui Xu"]
+    id: "https://doi.org/10.5281/zenodo.25305528"
+    type: "preprint"
+    relationship: "formalizes"
+  - title: "Lean analytic gradient inequality in fxeqxmulfx/transformer"
+    authors: ["Mikhail Borisov"]
+    id: "https://github.com/fxeqxmulfx/transformer/tree/81de463fb080dae67cde610dea100e35702f1f07"
+    type: "formalization"
+    relationship: "adapts"
+status:
+  scope: "Eighteen endpoints covering the original selection, terminal, projection, convergence, and finite-group claims as mapped in PROOF-INDEX.md."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex and Dot"
+      tool_setup: "Pinned Lean/Mathlib. Lean source replay and independent specification matching."
+  notes: "AI-assisted research, writing, formalization, and verification under human direction."
+fidelity:
+  divergences: >-
+    The proof uses a polynomial-lift/Lie-jet route for the same terminal
+    conclusion instead of formalizing a separate analytic-extension
+    argument in section 4.2. No general existence theorem for measurable
+    complete-path selections is asserted. The donor is used in the proof,
+    not as a new model hypothesis.
+review:
+  status: "agent-reviewed"
+  notes: "Formalization/replay, not human peer review."
