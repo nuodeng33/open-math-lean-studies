@@ -1,3 +1,5 @@
+> **Historical crosswalk for the Lean 4.24 release.** Its replay command, hashes, and claims about unchanged source are for that release only, not for this Lean 4.37 port. For current commands, version relationships, and checked scope, use [README.md](README.md), `lean-toolchain`, `lake-manifest.json` and `comparator.clipped.json`.
+
 # clipped-projections — Lean reproduction
 
 All nine numbered results; open questions not covered.
