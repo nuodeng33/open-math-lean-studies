@@ -233,7 +233,7 @@ theorem width_one {m : ℕ} {s δ : ℝ} (hm : 2 ≤ m) (hs : 0 < s) (hs' : s < 
   unfold gap at hsg
   linarith [single_bound he hs.le hs'.le]
 
-/-- Theorem 3, k = 1: the actual right limit, sharp comparison and strict-jump regime. -/
+/-- Theorem 3, k = 1: the right limit and an upper bound; `3/7 < s` suffices for a strict jump. -/
 theorem theorem3_one {m : ℕ} {s : ℝ} (hm : 2 ≤ m) (hs : 0 < s) (hs' : s < 1) :
     Tendsto (frontier m 1 s) (𝓝[>] 0) (𝓝 (rightLoss m 1 s)) ∧
     rightLoss m 1 s ≤ ((m-2 : ℕ) : ℝ) * variance s + min (variance s) ((1-s)^2/3) ∧
