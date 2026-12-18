@@ -1,3 +1,5 @@
+> **Historical crosswalk.** This file documents the Lean 4.24 reproduction of the v1 mathematical manuscript (25079732), not commands, source hashes or verification receipts for the current Lean 4.37 port. Follow the current [README](README.md) to build this checkout. The same eight named verification endpoints are listed in [comparator.o6.json](comparator.o6.json); the first two index-bound proof names in the port follow Lean 4.37 spelling.
+
 # MAIS-O6 v1: Lean formalization and replay
 
 **Source:** Xu, *Noncancelling mixed-frequency minimizers for modular addition*, [Zenodo 25079732](https://doi.org/10.5281/zenodo.25079732), version 1. Exact original archive SHA256 c809985c43897899f6834688e8f4b9a6352d3e7cf186bdd37bdf1be0532a9b9b; TeX ffe0030f54317a358c5d9693b80ee6eab3e95fe027c036e4ef9c23f53f1531e4. Use NeuralNetworkResearch/Formal/ in that archive, Lean 4.24.0 and Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7.
