@@ -20,13 +20,17 @@ classification:
 sources:
   - title: "Noncancelling mixed-frequency minimizers for modular addition"
     authors: ["Minrui Xu"]
-    id: "https://doi.org/10.5281/zenodo.25295524"
+    id: "https://doi.org/10.5281/zenodo.25079732"
     type: "preprint"
     relationship: "formalizes"
   - title: "MAIS modular addition and Fourier forcing discussion"
     id: "https://github.com/Math-for-AI-Safety/MAIS/issues/21"
     type: "problem statement"
     relationship: "background"
+related_formalizations:
+  - id: "https://github.com/nuodeng33/open-math-lean-studies/tree/cce3b3ba842638f9897d23d9a833f3f9f29fc775/NeuralNetworkResearch/release/lean-2026-12-16/mais-o6"
+    relationship: "adapts"
+    note: "The December 16 Lean 4.24 reproduction of the v1 paper, also associated with the newer deposit DOI 10.5281/zenodo.25295524. The exact input ZIP is identified by its verified SHA256 in README.md. The current solution is its Lean 4.37 port."
 status:
   scope: >-
     Eight original verification endpoints: the two width regimes, global
@@ -50,5 +54,5 @@ fidelity:
     Cslib namespace transport here. Challenge contains separate statement-only
     placeholders that are not imported by the Solution.
 review:
-  status: "agent-reviewed"
-  notes: "The original release has an independent Lean replay; this is not journal peer review."
+  status: "author-verified"
+  notes: "The earlier snapshot passed Palomar mechanical verification (public run 50012902823). That is not an independent comparison of this revised package with the paper or journal peer review."
