@@ -39,7 +39,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [MatrixFormal, ReluResearch]
+        project: [MatrixFormal, ReluResearch, FR03PaleyResearch/lean]
     defaults:
       run:
         working-directory: ${{ matrix.project }}
@@ -51,9 +51,13 @@ jobs:
           sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch pinned Mathlib imports
+        if: matrix.project != 'FR03PaleyResearch/lean'
         run: |
           mapfile -t imports < <(git grep -h '^import Mathlib\.' -- '*.lean' | awk '{print $2}' | sort -u)
           lake exe cache get "${imports[@]}"
+      - name: Fetch the Mathlib cache for the Paley frame
+        if: matrix.project == 'FR03PaleyResearch/lean'
+        run: lake exe cache get
       - name: Reuse identically sourced degree-30 row proofs
         if: matrix.project == 'MatrixFormal'
         uses: actions/cache@v4
@@ -103,6 +107,11 @@ jobs:
       - name: Verify two-hidden-layer results
         if: matrix.project == 'ReluResearch'
         run: lake build
+      - name: Verify Paley-frame certificates
+        if: matrix.project == 'FR03PaleyResearch/lean'
+        run: |
+          lake build
+          lake build PaleyFrame.Equivalence
       - name: Check the degree-32 chart lemmas
         if: matrix.project == 'MatrixFormal'
         run: |
