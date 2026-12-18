@@ -1,7 +1,12 @@
 version: "v0.4"
 project:
   name: "Clipped projections in bottleneck ReLU reconstruction"
-  description: "Lean verification of the nine numbered results, with separate one-row and multi-row jump statements."
+  description: >-
+    Lean verification of the clipping gain and alignment frontier, right-limit
+    bounds and strict jumps, and distinct full-rank local minima. It also verifies
+    bounds and reductions for tied reconstruction, the exact eventual
+    high-sparsity optimum for input width twice the bottleneck, and the scalar
+    recovery comparison.
   authors:
     - name: "Minrui Xu"
       orcid: "0009-0004-9123-7093"
@@ -17,9 +22,21 @@ classification:
 sources:
   - title: "Clipped projections in bottleneck ReLU reconstruction"
     authors: ["Minrui Xu"]
-    id: "https://doi.org/10.5281/zenodo.25295373"
+    id: "https://doi.org/10.5281/zenodo.25040600"
     type: "preprint"
     relationship: "formalizes"
+  - title: "MAIS-O48: the impurity threshold under a bottleneck"
+    id: "https://github.com/Math-for-AI-Safety/MAIS/issues/58"
+    type: "problem statement"
+    relationship: "background"
+  - title: "MAIS-O49: strict upper bounds for both proposed wiring costs"
+    id: "https://github.com/Math-for-AI-Safety/MAIS/issues/60"
+    type: "problem statement"
+    relationship: "background"
+related_formalizations:
+  - id: "https://github.com/nuodeng33/open-math-lean-studies/tree/5ae7ec82207dc7e68d086d2a504a06905e61258a/NeuralNetworkResearch/release/clipped-projections"
+    relationship: "adapts"
+    note: "Pinned earlier Lean 4.24 reproduction; Theorem 2 reuses its population-frontier component. See README for the SHA256, related v2 deposit, and distinction from the Lean 4.37 port."
 status:
   scope: "Nine numbered results of the preprint. No additional claims on the open questions."
   sorry_count: 0
@@ -40,5 +57,5 @@ fidelity:
     Proposition 4 are explicitly included. No open question in Section 6 is
     claimed. The separate Challenge stubs are not imported by the Solution.
 review:
-  status: "agent-reviewed"
-  notes: "Independent machine replay is not journal peer review."
+  status: "author-verified"
+  notes: "The earlier snapshot passed Palomar mechanical verification (public run 50014676938). This does not attest independent editorial review of the revised package or journal peer review."
