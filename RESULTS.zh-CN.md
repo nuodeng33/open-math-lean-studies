@@ -4,7 +4,7 @@
 
 ## 外部认可与正式收录
 
-- **IE-28：原猜想已否定，正式标记 Lean verified（2026 年 12 月 17 日合入）。** 对每个不少于 12 的阶段数，存在非空相对开节点集，使所有正实对角预条件矩阵对应的刚性极限谱半径具有统一正下界。最小失败阶数仍开放。目录维护方核对了原题对应性及公开内核重放记录。[官方条目](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/linear-systems-and-elimination/IE-28/README.md) · [合入 PR #457](https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/457) · [论文 v2](https://doi.org/10.5281/zenodo.25295487) · [101 模块重放](https://github.com/nuodeng33/open-math-lean-studies/actions/runs/49884408109)。
+- **IE-28：原猜想已否定，正式标记 Lean verified（2026 年 12 月 17 日合入）。** 对每个不少于 12 的阶段数，存在非空相对开节点集，使所有正实对角预条件矩阵对应的刚性极限谱半径具有统一正下界。最小失败阶数仍开放。目录维护方核对了原题对应性及公开内核重放记录。[官方条目](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/linear-systems-and-elimination/IE-28/README.md) · [合入 PR #457](https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/457) · [论文 v2](https://doi.org/10.5281/zenodo.25295487) · [101 模块重放](https://github.com/nuodeng33/open-math-lean-studies/actions/runs/49884408109)。 本仓库亦被正式登记为 IE-28 的外部形式化声明源（external-statement-source），包含固定提交版本及 Lean 定理入口。[官方登记程序](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/tools/statement_inventory.py)。
 - **MF-25：30 次精确乘法成本定理获 [Wolfram MathWorld 霍纳法则词条](https://mathworld.wolfram.com/HornersRule.html) 正文引用。** 这属于专业参考资料引用，不等同于期刊同行评议；32 次同次稠密性仍开放。
 - **MAIS：** [#77](https://github.com/Math-for-AI-Safety/MAIS/issues/77) 将 [O2 预印本](https://doi.org/10.5281/zenodo.25079604) 列为先前研究，[#76](https://github.com/Math-for-AI-Safety/MAIS/issues/76) 讨论与 O6 的研究联系。这些交流不代表官方审核通过。
 
