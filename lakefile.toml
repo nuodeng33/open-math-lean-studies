@@ -1,0 +1,24 @@
+name = "MAISO3Palomar"
+version = "0.1.0"
+defaultTargets = ["MAISO3"]
+
+[[lean_lib]]
+name = "MAISO3"
+roots = ["O3Release"]
+
+[[lean_lib]]
+name = "O3ChallengeCore"
+roots = ["ChallengeRanksCompact2"]
+
+[[lean_lib]]
+name = "O3ChallengeExamples"
+roots = ["ChallengeMatchedExamples"]
+
+[[lean_lib]]
+name = "O3ChallengeAlgebraic"
+roots = ["ChallengeAlgebraicAudit"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"

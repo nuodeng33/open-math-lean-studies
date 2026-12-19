@@ -1,0 +1,42 @@
+version: "v0.4"
+project:
+  name: "Identifiability and sample complexity of nonnegative dictionary learning: matched examples"
+  description: "Four pairs of nonnegative dictionary systems with matched aggregate statistics and distinct recovery or merging behavior."
+  authors:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  responsible_maintainers:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  license: "CC-BY-4.0"
+repository:
+  role: "substantive-development"
+classification:
+  arxiv: ["cs.LG", "math.ST"]
+  msc2020: ["68T05"]
+sources:
+  - title: "Identifiability and sample complexity of nonnegative dictionary learning"
+    authors: ["Minrui Xu"]
+    id: "https://doi.org/10.5281/zenodo.25079690"
+    type: "preprint"
+    relationship: "formalizes"
+related_formalizations:
+  - id: "https://github.com/nuodeng33/open-math-lean-studies/tree/3f64333b89b684544f574144e7d41503013deb8b/NeuralNetworkResearch/release/lean-2026-12-16/mais-o3"
+    relationship: "adapts"
+    note: "Pinned December 16 Lean 4.24 formalization of the v1 mathematics, associated with newer reproduction DOI 10.5281/zenodo.25295554. Exact upstream ZIP SHA256: 069306ccb994e318c8c2a401630c4f0d4af4c290612d8c78b8145f7d20df62de. This port uses Lean 4.37.0-rc1."
+status:
+  scope: "16 original §4 endpoints for the four matched examples, including their physical-model realization and reported exact comparison margins."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI"
+      tool_setup: "Pinned Lean and Mathlib source replay and statement comparison"
+  notes: "AI-assisted proof development, verification and adaptation under author direction."
+fidelity:
+  divergences: "These examples show the stated statistics cannot distinguish the exhibited cases and do not extend the failure to arbitrary statistics. The separate statement-only Challenge is not imported by the Solution. This entry does not claim the scopes of the companion Comparator configurations."
+review:
+  status: "author-verified"
+  notes: "Local from-source Lean verification of the original 83 targets and exact type comparison to the disjoint Challenge selections. Official Comparator preflight is not yet claimed."

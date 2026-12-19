@@ -1,0 +1,49 @@
+name: O3 Palomar mechanical preflight
+on:
+  push:
+    branches: ['palomar/o3-preflight-20261219']
+  workflow_dispatch:
+    inputs:
+      target:
+        type: choice
+        required: true
+        options:
+          - core
+          - examples
+          - algebraic
+permissions:
+  contents: read
+jobs:
+  core:
+    if: github.event_name == 'push' || inputs.target == 'core'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@66628c5302b279ce0f5c9ddc56ff5b31221f7fcc
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 66628c5302b279ce0f5c9ddc56ff5b31221f7fcc
+      request_id: o3core000001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.o3.core.json","formalization_metadata_path":"formalization.o3.core.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+  examples:
+    if: github.event_name == 'push' || inputs.target == 'examples'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@66628c5302b279ce0f5c9ddc56ff5b31221f7fcc
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 66628c5302b279ce0f5c9ddc56ff5b31221f7fcc
+      request_id: o3exam000001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.o3.examples.json","formalization_metadata_path":"formalization.o3.examples.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+  algebraic:
+    if: github.event_name == 'push' || inputs.target == 'algebraic'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@66628c5302b279ce0f5c9ddc56ff5b31221f7fcc
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 66628c5302b279ce0f5c9ddc56ff5b31221f7fcc
+      request_id: o3algb000001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.o3.algebraic.json","formalization_metadata_path":"formalization.o3.algebraic.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
