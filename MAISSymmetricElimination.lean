@@ -54,7 +54,7 @@ def schurComplement {K : Type*} [Sub K] [Mul K] [Div K] {n : ℕ}
   let first : Fin (n + 1) := @OfNat.ofNat (Fin (n + 1)) 0 (@Fin.instOfNat (n + 1) (@Nat.instNeZeroSucc n) 0)
   fun i j => A i.succ j.succ - A i.succ first * A first j.succ / A first first
 
-private theorem schurComplement_formula {K : Type*} [Sub K] [Mul K] [Div K] {n : ℕ}
+theorem schurComplement_formula {K : Type*} [Sub K] [Mul K] [Div K] {n : ℕ}
     (A : Matrix (Fin (n + 1)) (Fin (n + 1)) K) :
     schurComplement A = Matrix.of (fun i j => A i.succ j.succ - A i.succ 0 * A 0 j.succ / A 0 0) := rfl
 
