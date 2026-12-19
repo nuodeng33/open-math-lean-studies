@@ -474,9 +474,19 @@ structure Name where
   poly : Polynomial ℚ
   lo : ℚ
   hi : ℚ
+/-- The characteristic-zero certificate shared by the rational evaluations on reals. -/
+theorem realCharZeroCanonical : CharZero ℝ :=
+  @FloorSemiring.instCharZero ℝ
+    (@Ring.toSemiring ℝ (@DivisionRing.toRing ℝ Real.instDivisionRing)) Real.partialOrder
+    (@FloorRing.toFloorSemiring ℝ Real.instRing Real.linearOrder Real.instFloorRing)
+
+/-- The standard rational algebra on the real numbers. -/
+noncomputable def realRatAlgebraCanonical : Algebra ℚ ℝ :=
+  @DivisionRing.toRatAlgebra ℝ Real.instDivisionRing realCharZeroCanonical
+
 /-- The tested number is a root strictly inside the nominated interval. -/
 def Name.hit (c : Name) (r : ℝ) :=
-  Polynomial.aeval r c.poly = 0 ∧ (c.lo:ℝ) < r ∧ r < c.hi
+  @Polynomial.aeval ℚ ℝ Rat.commSemiring Real.semiring realRatAlgebraCanonical r c.poly = 0 ∧ (c.lo:ℝ) < r ∧ r < c.hi
 /-- The interval and nonzero rational polynomial name precisely the tested real number. -/
 def Name.Names (c : Name) (r : ℝ) :=
   c.poly ≠ 0 ∧ ∀ s, c.hit s ↔ s = r
@@ -510,7 +520,7 @@ def allPolys : SignTree Unit Bool → Finset (Polynomial ℚ)
   | .leaf _ => ∅
   | .test p f => insert (uni p) (Finset.univ.biUnion fun s => allPolys (f s))
 def candidateRoots (t : SignTree Unit Bool) : Finset ℝ :=
-  (allPolys t).biUnion fun p => (p.aroots ℝ).toFinset
+  (allPolys t).biUnion fun p => (@Polynomial.aroots ℚ Rat.commRing p ℝ Real.commRing Real.instIsDomain realRatAlgebraCanonical).toFinset
 def roots (t : SignTree Unit Bool) :=
   (candidateRoots t).filter fun y => t.run (fun _ => y) = true
 /-- Finite rational-sign test for an output isolating interval. -/

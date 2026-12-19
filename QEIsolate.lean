@@ -28,7 +28,7 @@ def allPolys : SignTree Unit Bool → Finset (Polynomial ℚ)
   | .test p f => insert (uni p) (Finset.univ.biUnion fun s => allPolys (f s))
 
 def candidateRoots (t : SignTree Unit Bool) : Finset ℝ :=
-  (allPolys t).biUnion fun p => (p.aroots ℝ).toFinset
+  (allPolys t).biUnion fun p => (@Polynomial.aroots ℚ Rat.commRing p ℝ Real.commRing Real.instIsDomain realRatAlgebraCanonical).toFinset
 
 lemma simple_root {p : P Unit} {r : ℝ} (hr : r ∉ (uni p).aroots ℝ) :
     ∀ᶠ y in 𝓝 r, sign (aeval (fun _ => y) p) = sign (aeval (fun _ => r) p) := by

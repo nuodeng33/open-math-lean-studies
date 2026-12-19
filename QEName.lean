@@ -19,8 +19,18 @@ structure Name where
   lo : ℚ
   hi : ℚ
 
+/-- The characteristic-zero certificate shared by the rational evaluations on reals. -/
+theorem realCharZeroCanonical : CharZero ℝ :=
+  @FloorSemiring.instCharZero ℝ
+    (@Ring.toSemiring ℝ (@DivisionRing.toRing ℝ Real.instDivisionRing)) Real.partialOrder
+    (@FloorRing.toFloorSemiring ℝ Real.instRing Real.linearOrder Real.instFloorRing)
+
+/-- The standard rational algebra on the real numbers. -/
+noncomputable def realRatAlgebraCanonical : Algebra ℚ ℝ :=
+  @DivisionRing.toRatAlgebra ℝ Real.instDivisionRing realCharZeroCanonical
+
 def Name.hit (c : Name) (r : ℝ) :=
-  Polynomial.aeval r c.poly = 0 ∧ (c.lo:ℝ) < r ∧ r < c.hi
+  @Polynomial.aeval ℚ ℝ Rat.commSemiring Real.semiring realRatAlgebraCanonical r c.poly = 0 ∧ (c.lo:ℝ) < r ∧ r < c.hi
 
 def Name.Names (c : Name) (r : ℝ) :=
   c.poly ≠ 0 ∧ ∀ s, c.hit s ↔ s = r
@@ -49,7 +59,7 @@ def Name.test (c : Name) (r : P I) : Formula I :=
 
 @[simp] lemma Name.test_iff (x : I → ℝ) (c : Name) (r : P I) :
     (c.test r).Holds x ↔ c.hit (aeval x r) := by
-  simp [Name.test,Formula.Holds,Name.hit,← Polynomial.aeval_algHom_apply]
+  simp [Name.test,Formula.Holds,Name.hit,← Polynomial.aeval_algHom_apply] <;> (intro _ _; rfl)
 
 def ratVal (p : P Empty) : ℚ := aeval (fun e : Empty => e.elim) p
 
