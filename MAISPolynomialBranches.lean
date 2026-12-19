@@ -69,20 +69,20 @@ private theorem fractionTree_correct {ι : Type*} (x : ι → ℝ) (a : Expr ι)
     let f := (fractionTree a).run x
     MvPolynomial.aeval x f.den ≠ 0 ∧ MvPolynomial.aeval x f.num / MvPolynomial.aeval x f.den = a.eval x := by
   induction a with
-  | polynomial p => simp [fractionTree, eval]
+  | polynomial p => simp [fractionTree_polynomial, eval]
   | add a b ha hb =>
-    simp only [fractionTree, SignTree.run_bind, SignTree.run_leaf, map_mul, map_add, eval]
+    simp only [fractionTree_add, SignTree.run_bind, SignTree.run_leaf, map_mul, map_add, eval]
     refine ⟨mul_ne_zero ha.1 hb.1, ?_⟩
     rw [← ha.2, ← hb.2]
     field_simp [ha.1, hb.1]
   | neg a ha =>
-    simp only [fractionTree, SignTree.run_bind, SignTree.run_leaf, map_neg, eval]
+    simp only [fractionTree_neg, SignTree.run_bind, SignTree.run_leaf, map_neg, eval]
     exact ⟨ha.1, by rw [neg_div, ha.2]⟩
   | mul a b ha hb =>
-    simp only [fractionTree, SignTree.run_bind, SignTree.run_leaf, map_mul, eval]
+    simp only [fractionTree_mul, SignTree.run_bind, SignTree.run_leaf, map_mul, eval]
     exact ⟨mul_ne_zero ha.1 hb.1, by rw [mul_div_mul_comm, ha.2, hb.2]⟩
   | inv a ha =>
-    simp only [fractionTree, SignTree.run_bind, SignTree.run_test, eval]
+    simp only [fractionTree_inv, SignTree.run_bind, SignTree.run_test, eval]
     split_ifs with h
     · have hn := sign_eq_zero_iff.mp h
       have hz : a.eval x = 0 := by rw [← ha.2, hn, zero_div]

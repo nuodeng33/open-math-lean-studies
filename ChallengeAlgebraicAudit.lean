@@ -145,15 +145,16 @@ instance {ι : Type*} : Div (Expr ι) := ⟨fun a b => a * b⁻¹⟩
 structure Fraction (ι : Type*) where
   num : MvPolynomial ι ℚ
   den : MvPolynomial ι ℚ
-def fractionTree {ι : Type*} : Expr ι → SignTree ι (Fraction ι)
-  | .polynomial p => .leaf ⟨p, 1⟩
-  | .add a b => (fractionTree a).bind fun f => (fractionTree b).bind fun g =>
-    .leaf ⟨f.num * g.den + g.num * f.den, f.den * g.den⟩
-  | .neg a => (fractionTree a).bind fun f => .leaf ⟨-f.num, f.den⟩
-  | .mul a b => (fractionTree a).bind fun f => (fractionTree b).bind fun g =>
-    .leaf ⟨f.num * g.num, f.den * g.den⟩
-  | .inv a => (fractionTree a).bind fun f =>
-    .test f.num fun s => if s = 0 then .leaf ⟨0, 1⟩ else .leaf ⟨f.den, f.num⟩
+def fractionTree {ι : Type*} : Expr ι → SignTree ι (Fraction ι) :=
+  Expr.rec (motive := fun _ => SignTree ι (Fraction ι))
+    (fun p => .leaf ⟨p, 1⟩)
+    (fun _ _ ta tb => ta.bind fun f => tb.bind fun g =>
+      .leaf ⟨f.num * g.den + g.num * f.den, f.den * g.den⟩)
+    (fun _ ta => ta.bind fun f => .leaf ⟨-f.num, f.den⟩)
+    (fun _ _ ta tb => ta.bind fun f => tb.bind fun g =>
+      .leaf ⟨f.num * g.num, f.den * g.den⟩)
+    (fun _ ta => ta.bind fun f =>
+      .test f.num fun s => if s = 0 then .leaf ⟨0, 1⟩ else .leaf ⟨f.den, f.num⟩)
 /-- Compile a sign of an arithmetic expression into parameter polynomial tests. -/
 def signTree {ι : Type*} (a : Expr ι) : SignTree ι SignType :=
   (fractionTree a).bind fun f => .test (f.num * f.den) .leaf
