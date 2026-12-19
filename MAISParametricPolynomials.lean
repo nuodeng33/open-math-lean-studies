@@ -48,9 +48,14 @@ def mul {ι : Type*} : Coefficients ι → Coefficients ι → Coefficients ι
   | [], _ => []
   | a :: p, q => add (scale a q) (0 :: mul p q)
 
-def derivative {ι : Type*} : Coefficients ι → Coefficients ι
-  | [] => []
-  | _ :: p => add p (0 :: derivative p)
+def derivative {ι : Type*} : Coefficients ι → Coefficients ι :=
+  List.rec (motive := fun _ => Coefficients ι) [] (fun _ p dp => add p (0 :: dp))
+
+private theorem derivative_nil {ι : Type*} :
+    derivative ([] : Coefficients ι) = [] := rfl
+private theorem derivative_cons {ι : Type*} (a : Expr ι) (p : Coefficients ι) :
+    derivative (a :: p) = add p (0 :: derivative p) := rfl
+
 
 def monomial {ι : Type*} (n : ℕ) (a : Expr ι) : Coefficients ι :=
   List.replicate n 0 ++ [a]
@@ -95,9 +100,9 @@ def monomial {ι : Type*} (n : ℕ) (a : Expr ι) : Coefficients ι :=
 @[simp] theorem specialize_derivative {ι : Type*} (x : ι → ℝ) (p : Coefficients ι) :
     specialize x (derivative p) = (specialize x p).derivative := by
   induction p with
-  | nil => simp [derivative]
+  | nil => simp [derivative_nil]
   | cons a p ih =>
-    simp [derivative, ih, derivative_mul]
+    simp [derivative_cons, ih, derivative_mul]
 
 @[simp] theorem specialize_monomial {ι : Type*} (x : ι → ℝ) (n : ℕ) (a : Expr ι) :
     specialize x (monomial n a) = Polynomial.monomial n (a.eval x) := by
@@ -126,12 +131,23 @@ theorem degree_specialize_lt_length {ι : Type*} (x : ι → ℝ) (p : Coefficie
   exact Expr.eval_zero x
 
 /-- Inspect the leading nonzero coefficient at the given specialization. -/
-def leading {ι : Type*} : Coefficients ι → SignTree ι (Option (ℕ × Expr ι))
-  | [] => .leaf none
-  | a :: p => (leading p).bind fun
-    | some (n, c) => .leaf (some (n + 1, c))
-    | none => a.signTree.bind fun s =>
-      if s = 0 then .leaf none else .leaf (some (0, a))
+def leading {ι : Type*} : Coefficients ι → SignTree ι (Option (ℕ × Expr ι)) :=
+  List.rec (motive := fun _ => SignTree ι (Option (ℕ × Expr ι))) (.leaf none)
+    (fun a _ prev => prev.bind fun op =>
+      op.elim (a.signTree.bind fun s => if s = 0 then .leaf none else .leaf (some (0, a)))
+        (fun nc => .leaf (some (nc.1 + 1, nc.2))))
+
+private theorem leading_cons {ι : Type*} (a : Expr ι) (p : Coefficients ι) :
+    leading (a :: p) = ((leading p).bind fun
+      | some (n, c) => .leaf (some (n + 1, c))
+      | none => a.signTree.bind fun s =>
+        if s = 0 then .leaf none else .leaf (some (0, a))) := by
+  apply congrArg (fun f => (leading p).bind f)
+  funext o
+  cases o with
+  | none => rfl
+  | some nc => cases nc; rfl
+
 
 theorem leading_correct {ι : Type*} (x : ι → ℝ) (p : Coefficients ι) :
     match (leading p).run x with
@@ -141,7 +157,7 @@ theorem leading_correct {ι : Type*} (x : ι → ℝ) (p : Coefficients ι) :
   induction p with
   | nil => rfl
   | cons a p ih =>
-    simp only [leading, SignTree.run_bind, specialize_cons]
+    simp only [leading_cons, SignTree.run_bind, specialize_cons]
     cases hp : (leading p).run x with
     | none =>
       rw [hp] at ih

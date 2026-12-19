@@ -180,18 +180,18 @@ def scale {ι : Type*} (a : Expr ι) (p : Coefficients ι) : Coefficients ι := 
 def mul {ι : Type*} : Coefficients ι → Coefficients ι → Coefficients ι
   | [], _ => []
   | a :: p, q => add (scale a q) (0 :: mul p q)
-def derivative {ι : Type*} : Coefficients ι → Coefficients ι
-  | [] => []
-  | _ :: p => add p (0 :: derivative p)
+def derivative {ι : Type*} : Coefficients ι → Coefficients ι :=
+  List.rec (motive := fun _ => Coefficients ι) [] (fun _ p dp => add p (0 :: dp))
+
 def monomial {ι : Type*} (n : ℕ) (a : Expr ι) : Coefficients ι :=
   List.replicate n 0 ++ [a]
 /-- Inspect the leading nonzero coefficient at the given specialization. -/
-def leading {ι : Type*} : Coefficients ι → SignTree ι (Option (ℕ × Expr ι))
-  | [] => .leaf none
-  | a :: p => (leading p).bind fun
-    | some (n, c) => .leaf (some (n + 1, c))
-    | none => a.signTree.bind fun s =>
-      if s = 0 then .leaf none else .leaf (some (0, a))
+def leading {ι : Type*} : Coefficients ι → SignTree ι (Option (ℕ × Expr ι)) :=
+  List.rec (motive := fun _ => SignTree ι (Option (ℕ × Expr ι))) (.leaf none)
+    (fun a _ prev => prev.bind fun op =>
+      op.elim (a.signTree.bind fun s => if s = 0 then .leaf none else .leaf (some (0, a)))
+        (fun nc => .leaf (some (nc.1 + 1, nc.2))))
+
 def divModFuel {ι : Type*} : ℕ → Coefficients ι → Coefficients ι →
     SignTree ι (Coefficients ι × Coefficients ι) :=
   Nat.rec (motive := fun _ => Coefficients ι → Coefficients ι →
