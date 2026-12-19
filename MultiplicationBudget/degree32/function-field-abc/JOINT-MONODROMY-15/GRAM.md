@@ -4,8 +4,8 @@ Use the ordered charts of [J44AA §2](../J44AA/README.md). Keep all 27
 ordinary output slots at **one** target. The variables below are ordinary
 affine coordinates on polynomial graphs isomorphic to the sources.
 All degrees in this note count these coordinates with weight one, holding
-the target fixed. There is no degree bound here on rational functions of
-the target.
+the target fixed. [Height](HEIGHT.md) also bounds the degree of the
+entries in the target, using a common denominator for all minors.
 
 | chart | graph variables | quadratic equations | linear equations | test space up to degree |
 |---|---:|---:|---:|---:|

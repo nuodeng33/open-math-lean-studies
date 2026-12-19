@@ -173,6 +173,7 @@ def graph(k):
     ds = [max(map(sum, f.to_dict())) for f in eq]
     assert set(ds) == {1, 2} and ds.count(1) == 4
     print(k, size, ds.count(2), ds.count(2) // 2 + 1)
+    return subs, eq
 
 
 def ranks():
