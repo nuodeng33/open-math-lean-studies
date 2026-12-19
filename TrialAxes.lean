@@ -18,8 +18,10 @@ namespace Antipodes
 def nx : D := planar (-1) 0 (by norm_num)
 def ny : D := planar 0 (-1) (by norm_num)
 def A : Dict (Ambient 2) 4 := ![xray,nx,yray,ny]
-def w : D := planar (r/2) (r/2) (by nlinarith [r2])
-def nw : D := planar (-r/2) (-r/2) (by nlinarith [r2])
+theorem w_exact_unit : (r/((2 : ℕ) : ℝ))^2+(r/((2 : ℕ) : ℝ))^2=1 := by nlinarith [r2]
+def w : D := planar (r/((2 : ℕ) : ℝ)) (r/((2 : ℕ) : ℝ)) w_exact_unit
+theorem nw_exact_unit : (-r/((2 : ℕ) : ℝ))^2+(-r/((2 : ℕ) : ℝ))^2=1 := by nlinarith [r2]
+def nw : D := planar (-r/((2 : ℕ) : ℝ)) (-r/((2 : ℕ) : ℝ)) nw_exact_unit
 def cmp : Dict (Ambient 2) 4 := ![xray,nx,w,nw]
 
 theorem ortho : ∀ i j, i ≠ j → ⟪(A i:Ambient 2),(A j:Ambient 2)⟫ ≤ 0 := by

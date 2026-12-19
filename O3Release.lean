@@ -45,7 +45,8 @@ theorem bounded_inverse {n : ℕ} {U V : Dict (Ambient n) m} {C : Fin m → Code
   have ht := mul_le_mul_of_nonneg_left (perturb H Hrank he hsmall x)
     (show 0 ≤ coeff m h s by unfold coeff; positivity)
   apply le_trans _ ht
-  rw [← mul_assoc,← mul_assoc,coeff,show 2*Real.sqrt m*h/s*(s/2) = h*Real.sqrt m by field_simp]
+  rw [← mul_assoc,← mul_assoc,coeff]
+  rw [show ((2 : ℕ) : ℝ)*Real.sqrt m*h/s*(s/2) = h*Real.sqrt m by field_simp <;> norm_num <;> ring]
 
 end Rank
 

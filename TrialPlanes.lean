@@ -16,14 +16,18 @@ variable {q : ℕ} {T : Design m q} {V U C : Dict (Ambient n) m}
 
 namespace Planes
 
-def v (a b c d : ℝ) (h : a*a+b*b+c*c+d*d=1) : Dir (Ambient 4) :=
-  ⟨WithLp.toLp 2 ![a,b,c,d],by
+theorem v_coordinates_unit (a b c d : ℝ) (h : a*a+b*b+c*c+d*d=1) :
+    (WithLp.toLp ((2 : ℕ) : ENNReal) ![a,b,c,d] : Ambient 4) ∈
+      (Metric.sphere (0 : Ambient 4) 1 : Set (Ambient 4)) := by
+    change (WithLp.toLp 2 ![a,b,c,d] : Ambient 4) ∈ Metric.sphere 0 1
     rw [Metric.mem_sphere,dist_zero_right]
     have hs := real_inner_self_eq_norm_sq (WithLp.toLp 2 ![a,b,c,d] : Ambient 4)
     rw [Algebraic.euclidean_product] at hs
     simp only [Fin.sum_univ_succ,Finset.univ_eq_empty,Finset.sum_empty,add_zero] at hs
     change a*a+(b*b+(c*c+d*d)) = ‖(WithLp.toLp 2 ![a,b,c,d]:Ambient 4)‖^2 at hs
-    nlinarith [norm_nonneg (WithLp.toLp 2 ![a,b,c,d]:Ambient 4)]⟩
+    nlinarith [norm_nonneg (WithLp.toLp 2 ![a,b,c,d]:Ambient 4)]
+def v (a b c d : ℝ) (h : a*a+b*b+c*c+d*d=1) : Dir (Ambient 4) :=
+  ⟨WithLp.toLp ((2 : ℕ) : ENNReal) ![a,b,c,d], v_coordinates_unit a b c d h⟩
 
 @[simp] theorem z0 (a b c d h) : (v a b c d h:Ambient 4) 0 = a := rfl
 @[simp] theorem z1 (a b c d h) : (v a b c d h:Ambient 4) 1 = b := rfl

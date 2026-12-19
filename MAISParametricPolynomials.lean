@@ -347,9 +347,7 @@ theorem gcd_correct {ι : Type*} (x : ι → ℝ) (p q : Coefficients ι) :
   gcdFuel_correct x p.length p q (degree_specialize_lt_length x p)
 
 def makeMonic {ι : Type*} (p : Coefficients ι) : SignTree ι (Coefficients ι) :=
-  (leading p).bind fun
-    | none => .leaf []
-    | some (_, c) => .leaf (scale c⁻¹ p)
+  (leading p).bind (fun o => o.elim (SignTree.leaf []) (fun z => SignTree.leaf (scale (z.2)⁻¹ p)))
 
 theorem makeMonic_correct {ι : Type*} (x : ι → ℝ) (p : Coefficients ι) :
     specialize x ((makeMonic p).run x) = normalize (specialize x p) := by
@@ -367,6 +365,7 @@ theorem makeMonic_correct {ι : Type*} (x : ι → ℝ) (p : Coefficients ι) :
       intro hz
       simp [hz] at hl
     have hcn : c.eval x ≠ 0 := hl.2 ▸ leadingCoeff_ne_zero.mpr hpn
+    simp only [Option.elim_some, Prod.snd]
     rw [SignTree.run_leaf, specialize_scale]
     change C (c.eval x)⁻¹ * specialize x p = normalize (specialize x p)
     have hm : (C (c.eval x)⁻¹ * specialize x p).Monic := by

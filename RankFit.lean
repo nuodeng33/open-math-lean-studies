@@ -17,7 +17,7 @@ variable {U V : Dict (Ambient n) m} {x y z : Code m} {C : Fin m → Code m}
 
 /-- The lower singular-value inequality on the original columns. -/
 def RankAt (V : Dict (Ambient n) m) (s : ℝ) :=
-  ∀ x : Code m, s * ‖(WithLp.toLp 2 x : Ambient m)‖ ≤ ‖fit V x‖
+  ∀ x : Code m, s * ‖(WithLp.toLp ((2 : ℕ) : ENNReal) x : Ambient m)‖ ≤ ‖fit V x‖
 
 def ℓ₁ (z : Code m) := ∑ i, |z i|
 theorem lpos (z : Code m) : 0 ≤ ℓ₁ z := Finset.sum_nonneg fun _ _ => abs_nonneg _

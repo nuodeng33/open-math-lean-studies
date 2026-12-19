@@ -57,7 +57,7 @@ def Scheme.costAt (S : Scheme lam μ m) (l : ℕ) (U : Dict E m) :=
 def Scheme.Test (S : Scheme lam μ m) (s : Dict E m → ℝ) :=
   ∀ j : ℕ, 1 ≤ j → ∃ l : ℕ, 1 ≤ l ∧ ∃ V ∈ S.D l, (∀ W ∈ S.D l, S.costAt l V ≤ S.costAt l W) ∧
     ∀ W ∈ S.D l, 1 / (j:ℝ) - mesh lam (S.P l).B (tau l) ≤ s W →
-      S.costAt l V + tau l < S.costAt l W - 2 * tau l
+      S.costAt l V + tau l < S.costAt l W - ((2 : ℕ) : ℝ) * tau l
 
 theorem to_test (hl : 0 < lam) (hμ : Moment μ) (S : Scheme lam μ m) (s : Dict E m → ℝ) :
     (S.grid hμ hl).Test s ↔ S.Test s := by

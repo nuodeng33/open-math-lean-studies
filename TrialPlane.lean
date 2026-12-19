@@ -18,13 +18,16 @@ variable {q : ℕ} {T : Design m q} {V U C : Dict (Ambient n) m}
 
 abbrev D := Dir (Ambient 2)
 
-def planar (x y : ℝ) (h : x^2 + y^2 = 1) : D :=
-  ⟨WithLp.toLp 2 ![x,y], by
+theorem planar_coordinates_unit (x y : ℝ) (h : x^2 + y^2 = 1) :
+    (WithLp.toLp ((2 : ℕ) : ENNReal) ![x,y] : Ambient 2) ∈ (Metric.sphere (0 : Ambient 2) 1 : Set (Ambient 2)) := by
+    change (WithLp.toLp 2 ![x,y] : Ambient 2) ∈ Metric.sphere 0 1
     rw [Metric.mem_sphere,dist_zero_right]
     have hs := real_inner_self_eq_norm_sq (WithLp.toLp 2 ![x,y] : Ambient 2)
     rw [Algebraic.euclidean_product,Fin.sum_univ_two] at hs
     change x*x+y*y = ‖(WithLp.toLp 2 ![x,y] : Ambient 2)‖^2 at hs
-    nlinarith [norm_nonneg (WithLp.toLp 2 ![x,y] : Ambient 2)]⟩
+    nlinarith [norm_nonneg (WithLp.toLp 2 ![x,y] : Ambient 2)]
+def planar (x y : ℝ) (h : x^2 + y^2 = 1) : D :=
+  ⟨WithLp.toLp ((2 : ℕ) : ENNReal) ![x,y], planar_coordinates_unit x y h⟩
 
 @[simp] theorem planar_zero (x y h) : (planar x y h:Ambient 2) 0 = x := rfl
 @[simp] theorem planar_one (x y h) : (planar x y h:Ambient 2) 1 = y := rfl

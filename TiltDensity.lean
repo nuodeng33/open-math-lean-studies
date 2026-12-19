@@ -18,7 +18,7 @@ namespace Tilt
 open Trials Metric
 abbrev E := Ambient 2
 abbrev N := RawNoise 2
-abbrev Ξ (z : N) : E := WithLp.toLp 2 z
+abbrev Ξ (z : N) : E := WithLp.toLp ((2 : ℕ) : ENNReal) z
 
 def pdf (v : ℝ≥0) (r : ℝ) : ℝ := (2*Real.pi*v)⁻¹ * Real.exp (-r^2/(2*v))
 

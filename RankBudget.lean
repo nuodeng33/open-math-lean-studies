@@ -22,7 +22,7 @@ variable {π : Measure (Finset (Fin m))} {ν : Measure ℝ}
   [IsProbabilityMeasure π] [IsProbabilityMeasure ν]
 
 def D0 (m : ℕ) (h s e A lam B : ℝ) :=
-  coeff m h s * (e * A + Real.sqrt (2*lam*B))
+  coeff m h s * (e * A + Real.sqrt (((2 : ℕ) : ℝ)*lam*B))
 def delta (m : ℕ) (h s e A lam B α : ℝ) :=
   (B-A+D0 m h s e A lam B+A*e)/α
 def errCap (m : ℕ) (h s e A lam B α : ℝ) :=

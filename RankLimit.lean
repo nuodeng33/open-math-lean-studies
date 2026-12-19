@@ -35,7 +35,7 @@ theorem fixed_rate (m : ℕ) (hs : 0 < s) (ha : 0 < a) (hγ : 0 < γ) (hα : 0 <
     ring
   have hd : delta m (height A γ a) s (err lam A γ a) A lam A α = d₁ * Real.sqrt lam := by
     unfold d₁ delta D0
-    rw [he,show 2 * lam * A = lam * (2*A) by ring, Real.sqrt_mul hl]
+    rw [he,show ((2 : ℕ) : ℝ) * lam * A = lam * (((2 : ℕ) : ℝ)*A) by ring, Real.sqrt_mul hl]
     ring
   have hp : 0 ≤ e₁ := by unfold e₁ err; positivity
   have hq : 0 ≤ d₁ := by
@@ -66,14 +66,14 @@ theorem scaling {ι : Type*} {L : Filter ι} (m n : ℕ)
     ring
   have he : Tendsto (fun x => err (p x) (B x) γ a) L (𝓝 0) := by
     simpa only [err,zero_mul,zero_div,Real.sqrt_zero,mul_zero] using
-      ((((hp.mul hb).div_const γ).sqrt).const_mul 2).div_const a
+      ((((hp.mul hb).div_const γ).sqrt).const_mul ((2 : ℕ) : ℝ)).div_const a
   have hc : Tendsto (fun x => coeff m (height (B x) γ a) s) L
       (𝓝 (coeff m (height A γ a) s)) :=
-    ((((hb.const_mul 2).div_const (a*γ)).const_mul (2*Real.sqrt m)).div_const s)
+    ((((hb.const_mul ((2 : ℕ) : ℝ)).div_const (a*γ)).const_mul (((2 : ℕ) : ℝ)*Real.sqrt m)).div_const s)
   have hd : Tendsto (fun x => delta m (height (B x) γ a) s (err (p x) (B x) γ a)
       A (p x) (B x) α) L (𝓝 0) := by
     have h := (((hb.sub_const A).add (hc.mul ((he.mul_const A).add
-      (((hp.const_mul 2).mul hb).sqrt)))).add (he.const_mul A)).div_const α
+      (((hp.const_mul ((2 : ℕ) : ℝ)).mul hb).sqrt)))).add (he.const_mul A)).div_const α
     simpa only [delta,D0,sub_self,mul_zero,zero_mul,Real.sqrt_zero,add_zero,zero_div] using h
   have h := (((he.const_sub 1).div (hd.const_add 1) (by norm_num)).const_sub 1)
   exact ⟨he,by simpa only [resolution,errCap,Pi.div_apply,sub_zero,add_zero,div_one,sub_self] using h⟩

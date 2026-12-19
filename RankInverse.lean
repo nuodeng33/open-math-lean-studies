@@ -23,7 +23,8 @@ theorem perturb (H : Columns V U C e h) (Hrank : RankAt V s)
   have h₃ := mul_le_mul_of_nonneg_right hsmall (norm_nonneg (WithLp.toLp 2 x : Ambient m))
   have h₄ := norm_add_le (fit V x - fit U (mul C x)) (fit U (mul C x))
   rw [sub_add_cancel] at h₄
-  linarith [Hrank x]
+  have hr : s * ‖(WithLp.toLp 2 x : Ambient m)‖ ≤ ‖fit V x‖ := Hrank x
+  linarith
 
 theorem invertible (H : Columns V U C e h) (Hrank : RankAt V s)
     (hs : 0 < s) (he : 0 ≤ e) (hsmall : Real.sqrt m * e ≤ s/2) :
@@ -37,7 +38,7 @@ theorem invertible (H : Columns V U C e h) (Hrank : RankAt V s)
     exact sub_eq_zero.mp (congrArg WithLp.ofLp ht)
   exact ⟨hi,LinearMap.surjective_of_injective hi⟩
 
-def coeff (m : ℕ) (h s : ℝ) := 2*Real.sqrt m*h/s
+def coeff (m : ℕ) (h s : ℝ) := ((2 : ℕ) : ℝ)*Real.sqrt m*h/s
 
 theorem inv_estimate (H : Columns V U C e h) (Hrank : RankAt V s)
     (hs : 0 < s) (he : 0 ≤ e) (hh : 0 ≤ h) (hsmall : Real.sqrt m * e ≤ s/2)
@@ -48,7 +49,9 @@ theorem inv_estimate (H : Columns V U C e h) (Hrank : RankAt V s)
   have ht := mul_le_mul_of_nonneg_left (perturb H Hrank he hsmall x)
     (show 0 ≤ coeff m h s by unfold coeff; positivity)
   apply le_trans _ ht
-  rw [← mul_assoc,← mul_assoc,coeff,show 2*Real.sqrt m*h/s*(s/2) = h*Real.sqrt m by field_simp]
+  rw [← mul_assoc,← mul_assoc,coeff]
+  norm_num only [Nat.cast_ofNat]
+  rw [show 2*Real.sqrt m*h/s*(s/2) = h*Real.sqrt m by field_simp]
 
 theorem discrepancy (H : Columns V U C e h) (Hrank : RankAt V s)
     (hs : 0 < s) (he : 0 ≤ e) (hh : 0 ≤ h) (hsmall : Real.sqrt m * e ≤ s/2)

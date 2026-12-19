@@ -17,7 +17,7 @@ open Trials Metric
 
 open scoped Sparse
 
-def coins := Table.law (fun _ : Fin 2 => (1/2:ℝ))
+def coins := Table.law (fun _ : Fin 2 => (1/((2 : ℕ) : ℝ):ℝ))
 instance : IsProbabilityMeasure coins := Table.law_prob (fun _ => by norm_num)
     (by norm_num [Fin.sum_univ_two])
 
@@ -80,15 +80,16 @@ theorem upper_slice (hl : 0 < lam) (hv : 0 < (v:ℝ)) (i : Fin 2) :
     slice lam v C i ≤ lam * 6 + (5/4+2*v)*Real.exp (-1/(8*v)) := by
   have hi : Integrable (fun z => 1 + ‖Ξ z‖^2) (iid 2 v) :=
     (integrable_const _).add (gaussian_moment 2 v).1
+  have hhalf : (1/((2 : ℕ) : ℝ) : ℝ) = 1/2 := by norm_num
   have hm : MeasurableSet {z : N | 1/2 < ‖Ξ z‖} := by
     apply measurableSet_lt measurable_const; unfold Ξ; fun_prop
   have ht : Integrable (fun z => tail ‖Ξ z‖) (iid 2 v) := by
     convert hi.indicator hm using 1
     funext z
-    simp only [tail, Set.indicator, Set.mem_Ioi, Set.mem_setOf_eq]
+    simp only [tail, hhalf, Set.indicator, Set.mem_Ioi, Set.mem_setOf_eq]
   refine (integral_mono (slice_int hl v i C) ((integrable_const (lam*6)).add ht) ?_).trans_eq ?_
   · intro z
-    simp only [Pi.add_apply,tail]
+    simp only [Pi.add_apply,tail,hhalf]
     by_cases h : 1/2 < ‖Ξ z‖
     · rw [indicator_of_mem (mem_Ioi.mpr h)]
       linarith [slice_bound hl i z C]

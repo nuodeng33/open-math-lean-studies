@@ -46,7 +46,7 @@ theorem tail_rare (hn : 0 < N) (hg : 0 < g) (hm : Moment μ)
   exact le_of_mul_le_mul_left (ha.trans (by linarith)) (show 0 < g/16 by positivity)
 
 def threshold (B g r η : ℝ) (d : ℕ) : ℝ :=
-  8*B^4/g^2*((d:ℝ)*Real.log (1+2/r) + Real.log (8/η))
+  ((8 : ℕ) : ℝ)*B^4/g^2*((d:ℝ)*Real.log (1+((2 : ℕ) : ℝ)/r) + Real.log (((8 : ℕ) : ℝ)/η))
 
 theorem exp_small {r : ℝ} {d : ℕ} (hb : 0 < B) (hg : 0 < g) (hr : 0 < r) (he : 0 < η)
     (ht : threshold B g r η d ≤ N) :

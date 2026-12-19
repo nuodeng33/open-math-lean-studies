@@ -22,8 +22,10 @@ theorem rlo : 1 < r := by
   have hr : 0 < r := Real.sqrt_pos.mpr (by norm_num)
   nlinarith [r2]
 
-def u := planar (r/2) (-1/2) (by nlinarith [r2])
-def w := planar (-1/2) (r/2) (by nlinarith [r2])
+theorem u_coordinates_exact_unit : (r/((2 : ℕ) : ℝ))^2 + (-1/((2 : ℕ) : ℝ))^2 = 1 := by nlinarith [r2]
+def u := planar (r/((2 : ℕ) : ℝ)) (-1/((2 : ℕ) : ℝ)) u_coordinates_exact_unit
+theorem w_coordinates_exact_unit : (-1/((2 : ℕ) : ℝ))^2 + (r/((2 : ℕ) : ℝ))^2 = 1 := by nlinarith [r2]
+def w := planar (-1/((2 : ℕ) : ℝ)) (r/((2 : ℕ) : ℝ)) w_coordinates_exact_unit
 def C : Dict E 2 := ![u,w]
 def ua := planar (r/2) (1/2) (by nlinarith [r2])
 def wa := planar (1/2) (r/2) (by nlinarith [r2])

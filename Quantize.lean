@@ -15,7 +15,7 @@ variable {m : ℕ} {U : Dict E m} {y : E} {z : Code m} {lam : ℝ}
 
 variable [MeasurableSpace E] [BorelSpace E] {μ : Measure E} {B t : ℝ}
 
-def tail (B : ℝ) (y : E) := if B < ‖y‖ then ‖y‖ ^ 2 / 2 else 0
+def tail (B : ℝ) (y : E) := if B < ‖y‖ then ‖y‖ ^ 2 / ((2 : ℕ) : ℝ) else 0
 
 theorem tail_measurable (B : ℝ) : Measurable (tail (E := E) B) :=
   Measurable.ite (measurableSet_lt measurable_const measurable_norm)
@@ -25,6 +25,7 @@ theorem tail_bounded (B : ℝ) (y : E) : ‖tail B y‖ ≤ ‖y‖ ^ 2 / 2 := b
   rw [Real.norm_eq_abs,tail]
   split
   · rw [abs_of_nonneg (by positivity)]
+    norm_num
   simp; positivity
 
 theorem tail_integrable (hμ : Moment μ) (B : ℝ) : Integrable (tail B) μ :=

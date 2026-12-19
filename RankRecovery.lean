@@ -59,7 +59,7 @@ theorem from_budget (Hrank : RankAt V s)
   rw [errCap,sub_sub_cancel]
   exact alignment H he' i (mass_cap H ha' hα ht i)
 
-def inflated (n : ℕ) (A lam v g : ℝ) := A + (n*v/2+g)/lam
+def inflated (n : ℕ) (A lam v g : ℝ) := A + (n*v/((2 : ℕ) : ℝ)+g)/lam
 def resolution (m : ℕ) (s a γ α A lam B : ℝ) :=
   errCap m (height B γ a) s (err lam B γ a) A lam B α
 

@@ -29,6 +29,7 @@ theorem noisy_zero (μ : Measure (Ambient n)) [IsProbabilityMeasure μ] : noisy 
     filter_upwards [ae_of_ae_map measurable_snd.aemeasurable hs] with p hp
     simp only [hp, add_zero]
   unfold noisy
+  change Measure.map (fun p => p.1 + WithLp.toLp 2 p.2) (μ.prod (iid n 0)) = μ
   rw [Measure.map_congr he,Measure.map_fst_prod,measure_univ,one_smul]
 
 theorem control [IsProbabilityMeasure μ] (hl : 0 < lam) (hm : Moment μ)

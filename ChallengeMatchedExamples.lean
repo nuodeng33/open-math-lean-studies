@@ -50,7 +50,7 @@ section
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {m : ℕ} {U : Dict E m} {y : E} {z : Code m} {lam : ℝ}
 def direction (y : E) : E := ‖y‖⁻¹ • y
-def radial (lam r : ℝ) : ℝ := r ^ 2 / 2 - max (r - lam) 0 ^ 2 / 2
+def radial (lam r : ℝ) : ℝ := r ^ 2 / ((2 : ℕ) : ℝ) - max (r - lam) 0 ^ 2 / ((2 : ℕ) : ℝ)
 end
 section
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -84,7 +84,7 @@ section
 abbrev Ambient (n : ℕ) := EuclideanSpace ℝ (Fin n)
 def iid (n : ℕ) (v : ℝ≥0) := Measure.pi fun _ : Fin n => gaussianReal 0 v
 def noisy (μ : Measure (Ambient n)) (v : ℝ≥0) :=
-  (μ.prod (iid n v)).map (fun p => p.1 + WithLp.toLp 2 p.2)
+  (μ.prod (iid n v)).map (fun p => p.1 + WithLp.toLp ((2 : ℕ) : ENNReal) p.2)
 end
 section
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -261,13 +261,16 @@ end Sparse
 namespace Trials
 section
 abbrev D := Dir (Ambient 2)
-def planar (x y : ℝ) (h : x^2 + y^2 = 1) : D :=
-  ⟨WithLp.toLp 2 ![x,y], by
+theorem planar_coordinates_unit (x y : ℝ) (h : x^2 + y^2 = 1) :
+    (WithLp.toLp ((2 : ℕ) : ENNReal) ![x,y] : Ambient 2) ∈ (Metric.sphere (0 : Ambient 2) 1 : Set (Ambient 2)) := by
+    change (WithLp.toLp 2 ![x,y] : Ambient 2) ∈ Metric.sphere 0 1
     rw [Metric.mem_sphere,dist_zero_right]
     have hs := real_inner_self_eq_norm_sq (WithLp.toLp 2 ![x,y] : Ambient 2)
     rw [Algebraic.euclidean_product,Fin.sum_univ_two] at hs
     change x*x+y*y = ‖(WithLp.toLp 2 ![x,y] : Ambient 2)‖^2 at hs
-    nlinarith [norm_nonneg (WithLp.toLp 2 ![x,y] : Ambient 2)]⟩
+    nlinarith [norm_nonneg (WithLp.toLp 2 ![x,y] : Ambient 2)]
+def planar (x y : ℝ) (h : x^2 + y^2 = 1) : D :=
+  ⟨WithLp.toLp ((2 : ℕ) : ENNReal) ![x,y], planar_coordinates_unit x y h⟩
 def xray : D := planar 1 0 (by norm_num)
 def yray : D := planar 0 1 (by norm_num)
 end
@@ -376,8 +379,9 @@ end
 section
 open scoped Classical Sparse
 variable {n m q : ℕ}
-def r : ℝ := Real.sqrt 2
-theorem r2 : r^2 = 2 := Real.sq_sqrt (by norm_num)
+def r : ℝ := Real.sqrt ((2 : ℕ) : ℝ)
+theorem r_sqrt_arg_nonnegative : 0 ≤ ((2 : ℕ) : ℝ) := by positivity
+theorem r2 : r^2 = 2 := Real.sq_sqrt r_sqrt_arg_nonnegative
 theorem rlo : 7/5 < r := by
   have h₀ : 0 < r := Real.sqrt_pos.mpr (by norm_num)
   nlinarith [r2]
@@ -424,8 +428,10 @@ variable {n m q : ℕ}
 def nx : D := planar (-1) 0 (by norm_num)
 def ny : D := planar 0 (-1) (by norm_num)
 def A : Dict (Ambient 2) 4 := ![xray,nx,yray,ny]
-def w : D := planar (r/2) (r/2) (by nlinarith [r2])
-def nw : D := planar (-r/2) (-r/2) (by nlinarith [r2])
+theorem w_exact_unit : (r/((2 : ℕ) : ℝ))^2+(r/((2 : ℕ) : ℝ))^2=1 := by nlinarith [r2]
+def w : D := planar (r/((2 : ℕ) : ℝ)) (r/((2 : ℕ) : ℝ)) w_exact_unit
+theorem nw_exact_unit : (-r/((2 : ℕ) : ℝ))^2+(-r/((2 : ℕ) : ℝ))^2=1 := by nlinarith [r2]
+def nw : D := planar (-r/((2 : ℕ) : ℝ)) (-r/((2 : ℕ) : ℝ)) nw_exact_unit
 end
 end Antipodes
 namespace Antipodes
@@ -439,14 +445,18 @@ namespace Planes
 section
 open scoped Classical Sparse
 variable {n m q : ℕ}
-def v (a b c d : ℝ) (h : a*a+b*b+c*c+d*d=1) : Dir (Ambient 4) :=
-  ⟨WithLp.toLp 2 ![a,b,c,d],by
+theorem v_coordinates_unit (a b c d : ℝ) (h : a*a+b*b+c*c+d*d=1) :
+    (WithLp.toLp ((2 : ℕ) : ENNReal) ![a,b,c,d] : Ambient 4) ∈
+      (Metric.sphere (0 : Ambient 4) 1 : Set (Ambient 4)) := by
+    change (WithLp.toLp 2 ![a,b,c,d] : Ambient 4) ∈ Metric.sphere 0 1
     rw [Metric.mem_sphere,dist_zero_right]
     have hs := real_inner_self_eq_norm_sq (WithLp.toLp 2 ![a,b,c,d] : Ambient 4)
     rw [Algebraic.euclidean_product] at hs
     simp only [Fin.sum_univ_succ,Finset.univ_eq_empty,Finset.sum_empty,add_zero] at hs
     change a*a+(b*b+(c*c+d*d)) = ‖(WithLp.toLp 2 ![a,b,c,d]:Ambient 4)‖^2 at hs
-    nlinarith [norm_nonneg (WithLp.toLp 2 ![a,b,c,d]:Ambient 4)]⟩
+    nlinarith [norm_nonneg (WithLp.toLp 2 ![a,b,c,d]:Ambient 4)]
+def v (a b c d : ℝ) (h : a*a+b*b+c*c+d*d=1) : Dir (Ambient 4) :=
+  ⟨WithLp.toLp ((2 : ℕ) : ENNReal) ![a,b,c,d], v_coordinates_unit a b c d h⟩
 def a1 := v (3/5) (4/5) 0 0 (by norm_num)
 def a2 := v (3/5) (-4/5) 0 0 (by norm_num)
 def a3 := v 0 0 (3/5) (4/5) (by norm_num)
@@ -472,9 +482,12 @@ def T₁ : Design 3 1 where
   L := fun _ => 0
   R := fun _ => 1
   ne := fun _ => by decide
-def t : D := planar (3/5) (4/5) (by norm_num)
-def t' : D := planar (3/5) (-4/5) (by norm_num)
-def s : D := planar (-3/5) (4/5) (by norm_num)
+theorem t_exact_unit : (((3 : ℕ) : ℝ)/((5 : ℕ) : ℝ))^2+(((4 : ℕ) : ℝ)/((5 : ℕ) : ℝ))^2=1 := by norm_num
+def t : D := planar (((3 : ℕ) : ℝ)/((5 : ℕ) : ℝ)) (((4 : ℕ) : ℝ)/((5 : ℕ) : ℝ)) t_exact_unit
+theorem tprime_exact_unit : (((3 : ℕ) : ℝ)/((5 : ℕ) : ℝ))^2+(-((4 : ℕ) : ℝ)/((5 : ℕ) : ℝ))^2=1 := by norm_num
+def t' : D := planar (((3 : ℕ) : ℝ)/((5 : ℕ) : ℝ)) (-((4 : ℕ) : ℝ)/((5 : ℕ) : ℝ)) tprime_exact_unit
+theorem s_exact_unit : (-((3 : ℕ) : ℝ)/((5 : ℕ) : ℝ))^2+(((4 : ℕ) : ℝ)/((5 : ℕ) : ℝ))^2=1 := by norm_num
+def s : D := planar (-((3 : ℕ) : ℝ)/((5 : ℕ) : ℝ)) (((4 : ℕ) : ℝ)/((5 : ℕ) : ℝ)) s_exact_unit
 def A : Dict (Ambient 2) 3 := ![t,t',xray]
 def B : Dict (Ambient 2) 3 := ![t,s,xray]
 end
@@ -492,12 +505,19 @@ def T₂ : Design 2 1 where
   L := fun _ => 0
   R := fun _ => 1
   ne := fun _ => by decide
-def t : D := planar (12/13) (5/13) (by norm_num)
-def t' : D := planar (12/13) (-5/13) (by norm_num)
-def s : D := planar (-12/13) (5/13) (by norm_num)
+theorem t_exact_unit : (((12 : ℕ) : ℝ)/((13 : ℕ) : ℝ))^2+(((5 : ℕ) : ℝ)/((13 : ℕ) : ℝ))^2=1 := by norm_num
+def t : D := planar (((12 : ℕ) : ℝ)/((13 : ℕ) : ℝ)) (((5 : ℕ) : ℝ)/((13 : ℕ) : ℝ)) t_exact_unit
+theorem tprime_coordinates_unit :
+    (((12 : ℕ) : ℝ) / ((13 : ℕ) : ℝ)) ^ 2 +
+    (-((5 : ℕ) : ℝ) / ((13 : ℕ) : ℝ)) ^ 2 = 1 := by norm_num
+
+def t' : D := planar (((12 : ℕ) : ℝ) / ((13 : ℕ) : ℝ))
+  (-((5 : ℕ) : ℝ) / ((13 : ℕ) : ℝ)) tprime_coordinates_unit
+theorem s_exact_unit : (-((12 : ℕ) : ℝ)/((13 : ℕ) : ℝ))^2+(((5 : ℕ) : ℝ)/((13 : ℕ) : ℝ))^2=1 := by norm_num
+def s : D := planar (-((12 : ℕ) : ℝ)/((13 : ℕ) : ℝ)) (((5 : ℕ) : ℝ)/((13 : ℕ) : ℝ)) s_exact_unit
 def A : Dict (Ambient 2) 2 := ![t,t']
 def B : Dict (Ambient 2) 2 := ![t,s]
-def penalty : ℝ := 4/5
+def penalty : ℝ := ((4 : ℕ) : ℝ)/((5 : ℕ) : ℝ)
 end
 end Two
 section

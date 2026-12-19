@@ -43,7 +43,7 @@ theorem lim (hv : 0 < (v:ℝ)) : Tendsto (prim v) atTop (𝓝 0) := by
   field_simp
   ring
 
-def tail (x : ℝ) := (Ioi (1/2:ℝ)).indicator (fun t => 1+t^2) x
+def tail (x : ℝ) := (Ioi (1/((2 : ℕ) : ℝ):ℝ)).indicator (fun t => 1+t^2) x
 
 theorem tail_integral (hv : 0 < (v:ℝ)) :
     (∫ z, tail ‖Ξ z‖ ∂iid 2 v) =
@@ -62,10 +62,12 @@ theorem tail_integral (hv : 0 < (v:ℝ)) :
     funext x
     by_cases h : 1/2 < x
     · unfold tail
-      rw [indicator_of_mem (mem_Ioi.mpr h),indicator_of_mem (mem_Ioi.mpr h),pdf]
+      have h' : (1/((2 : ℕ) : ℝ):ℝ) < x := by simpa only [Nat.cast_ofNat] using h
+      rw [indicator_of_mem (mem_Ioi.mpr h'),indicator_of_mem (mem_Ioi.mpr h),pdf]
       ring
     unfold tail
-    rw [indicator_of_notMem (show x ∉ Ioi (1/2:ℝ) from h),
+    have h' : x ∉ Ioi (1/((2 : ℕ) : ℝ):ℝ) := by simpa only [mem_Ioi, Nat.cast_ofNat] using h
+    rw [indicator_of_notMem h',
       indicator_of_notMem (show x ∉ Ioi (1/2:ℝ) from h),mul_zero,mul_zero]
   have ht := integral_Ioi_of_hasDerivAt_of_nonneg' (a:=1/2) (fun x _ => deriv hv x)
     (fun x hx => by have h : 0 < x := lt_trans (by norm_num) hx; positivity) (lim hv)

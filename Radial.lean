@@ -22,7 +22,7 @@ theorem dir_inner (hy : 0 < ‖y‖) : ⟪y, direction y⟫ = ‖y‖ := by
   rw [direction, real_inner_smul_right, real_inner_self_eq_norm_mul_norm,
     ← mul_assoc, inv_mul_cancel₀ hy.ne', one_mul]
 
-def radial (lam r : ℝ) : ℝ := r ^ 2 / 2 - max (r - lam) 0 ^ 2 / 2
+def radial (lam r : ℝ) : ℝ := r ^ 2 / ((2 : ℕ) : ℝ) - max (r - lam) 0 ^ 2 / ((2 : ℕ) : ℝ)
 
 theorem radial_low {r : ℝ} (h : r ≤ lam) : radial lam r = r ^ 2 / 2 := by
   simp [radial, max_eq_right (sub_nonpos.mpr h)]

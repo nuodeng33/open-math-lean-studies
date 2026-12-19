@@ -40,8 +40,8 @@ theorem risk_truth (hl : 0 < lam) (hν : Integrable (fun x => x^2) ν) (hpos : �
   refine (loss_le hl hω).trans_eq ?_
   simp [cost,signal_eq]
 
-def err (lam B γ a : ℝ) := 2*Real.sqrt (lam*B/γ)/a
-def height (B γ a : ℝ) := 2*B/(a*γ)
+def err (lam B γ a : ℝ) := ((2 : ℕ) : ℝ)*Real.sqrt (lam*B/γ)/a
+def height (B γ a : ℝ) := ((2 : ℕ) : ℝ)*B/(a*γ)
 
 theorem solo_exists (hl : 0 < lam) (hν : Integrable (fun x => x^2) ν)
     (ha : 0 < a) (hB : 0 < B) (hγ : 0 < γ)
@@ -84,7 +84,7 @@ theorem normalized (hl : 0 < lam) (ha : 0 < a) (hB : 0 < B) (hγ : 0 < γ)
       apply le_of_mul_le_mul_left _ hl
       unfold height
       refine hx.trans_eq ?_
-      field_simp
+      field_simp <;> norm_num
     exact h₁.trans (mul_le_mul_of_nonneg_right ht (by unfold height; positivity))
   rw [show fit U (t⁻¹ • z) = t⁻¹ • fit U z from map_smul (synth U) _ _,
     show (V i:Ambient n) - t⁻¹ • fit U z = t⁻¹ • (t • (V i:Ambient n) - fit U z) by

@@ -18,7 +18,7 @@ variable [MeasurableSpace E] [BorelSpace E] {μ : Measure E} {A J : Finset (Dir 
 
 variable {B g r : ℝ} {W : Dict E m}
 
-def radius (lam B g : ℝ) := min 1 (min (2*lam/B) (g*lam/(12*B^3)))
+def radius (lam B g : ℝ) := min 1 (min (((2 : ℕ) : ℝ)*lam/B) (g*lam/(((12 : ℕ) : ℝ)*B^3)))
 
 def clipped (lam B : ℝ) (U : Dict E m) (y : E) :=
   if B < ‖y‖ then 0 else loss lam y U

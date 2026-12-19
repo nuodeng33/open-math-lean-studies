@@ -38,7 +38,7 @@ theorem iid_dominates (n : ℕ) (hv : v ≠ 0) : (volume : Measure (RawNoise n))
     exact h
 
 def noisy (μ : Measure (Ambient n)) (v : ℝ≥0) :=
-  (μ.prod (iid n v)).map (fun p => p.1 + WithLp.toLp 2 p.2)
+  (μ.prod (iid n v)).map (fun p => p.1 + WithLp.toLp ((2 : ℕ) : ENNReal) p.2)
 
 /-- An arbitrary independent signal convolved with nondegenerate, centered
     i.i.d. Gaussian noise dominates Lebesgue measure, regardless of signal atoms. -/

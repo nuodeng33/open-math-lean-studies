@@ -14,7 +14,7 @@ variable {n m : ℕ} {v : ℝ≥0} {lam : ℝ} {μ : Measure (Ambient n)}
 namespace Tilt
 open Trials Metric
 
-def center : E := (-1/3:ℝ) • (yray:E)
+def center : E := (-1/((3 : ℕ) : ℝ):ℝ) • (yray:E)
 def disk : Set E := ball center (1/24)
 
 theorem mem_disk {z : E} (hz : z ∈ disk) : ‖z-center‖ < 1/24 := by

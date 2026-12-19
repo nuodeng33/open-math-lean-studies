@@ -52,7 +52,7 @@ theorem variation (hl : 0 < lam) (hy : ‖y‖ ≤ B) (hd : dist U W ≤ r) :
     _ ≤ B * (B ^ 2 / (2 * lam) * r) + (B^2 / (2*lam) * r)^2/2 := by linarith
     _ = _ := by field_simp;ring
 
-def mesh (lam B t : ℝ) := min t (min (lam * t / (B + 1)^3) (2 * lam * √t / (B + 1)^2))
+def mesh (lam B t : ℝ) := min t (min (lam * t / (B + 1)^3) (((2 : ℕ) : ℝ) * lam * √t / (B + 1)^2))
 
 theorem mesh_pos (hl : 0 < lam) (hB : 1 ≤ B) (ht : 0 < t) : 0 < mesh lam B t := by
   have : 0 < B := by linarith

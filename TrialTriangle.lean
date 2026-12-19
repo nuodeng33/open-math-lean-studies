@@ -24,9 +24,12 @@ def T₁ : Design 3 1 where
   R := fun _ => 1
   ne := fun _ => by decide
 
-def t : D := planar (3/5) (4/5) (by norm_num)
-def t' : D := planar (3/5) (-4/5) (by norm_num)
-def s : D := planar (-3/5) (4/5) (by norm_num)
+theorem t_exact_unit : (((3 : ℕ) : ℝ)/((5 : ℕ) : ℝ))^2+(((4 : ℕ) : ℝ)/((5 : ℕ) : ℝ))^2=1 := by norm_num
+def t : D := planar (((3 : ℕ) : ℝ)/((5 : ℕ) : ℝ)) (((4 : ℕ) : ℝ)/((5 : ℕ) : ℝ)) t_exact_unit
+theorem tprime_exact_unit : (((3 : ℕ) : ℝ)/((5 : ℕ) : ℝ))^2+(-((4 : ℕ) : ℝ)/((5 : ℕ) : ℝ))^2=1 := by norm_num
+def t' : D := planar (((3 : ℕ) : ℝ)/((5 : ℕ) : ℝ)) (-((4 : ℕ) : ℝ)/((5 : ℕ) : ℝ)) tprime_exact_unit
+theorem s_exact_unit : (-((3 : ℕ) : ℝ)/((5 : ℕ) : ℝ))^2+(((4 : ℕ) : ℝ)/((5 : ℕ) : ℝ))^2=1 := by norm_num
+def s : D := planar (-((3 : ℕ) : ℝ)/((5 : ℕ) : ℝ)) (((4 : ℕ) : ℝ)/((5 : ℕ) : ℝ)) s_exact_unit
 def A : Dict (Ambient 2) 3 := ![t,t',xray]
 def B : Dict (Ambient 2) 3 := ![t,s,xray]
 def cmp : Dict (Ambient 2) 3 := ![xray,s,yray]

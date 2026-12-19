@@ -217,9 +217,7 @@ def gcdFuel {ι : Type*} : ℕ → Coefficients ι → Coefficients ι → SignT
 def gcd {ι : Type*} (p q : Coefficients ι) : SignTree ι (Coefficients ι) :=
   gcdFuel p.length p q
 def makeMonic {ι : Type*} (p : Coefficients ι) : SignTree ι (Coefficients ι) :=
-  (leading p).bind fun
-    | none => .leaf []
-    | some (_, c) => .leaf (scale c⁻¹ p)
+  (leading p).bind (fun o => o.elim (SignTree.leaf []) (fun z => SignTree.leaf (scale (z.2)⁻¹ p)))
 end
 end MAIS.ParametricPolynomials
 end
@@ -304,9 +302,7 @@ open scoped Polynomial
 namespace MAIS.ParametricElimination
 noncomputable section
 def chooseFactor {ι : Type*} (p : Coefficients ι) : SignTree ι (Coefficients ι) :=
-  (leading p).bind fun
-    | none => .leaf [1]
-    | some (n, _) => .leaf (if n ≠ 0 then p else [1])
+  (leading p).bind (fun o => o.elim (SignTree.leaf [1]) (fun z => SignTree.leaf (if z.1 ≠ 0 then p else [1])))
 def cuttingTree {ι : Type*} : {n : ℕ} → (Fin n → Coefficients ι) → SignTree ι (Coefficients ι)
   | 0, _ => .leaf [1]
   | _ + 1, p => (chooseFactor (p 0)).bind fun first =>
@@ -314,9 +310,7 @@ def cuttingTree {ι : Type*} : {n : ℕ} → (Fin n → Coefficients ι) → Sig
 def rawTestTree {ι : Type*} {n : ℕ} (p : Fin n → Coefficients ι) : SignTree ι (Coefficients ι) :=
   (cuttingTree p).bind fun cutting =>
     let d := ParametricPolynomials.derivative cutting
-    (leading d).bind fun
-      | none => .leaf cutting
-      | some _ => .leaf (mul cutting d)
+    (leading d).bind (fun o => o.elim (SignTree.leaf cutting) (fun _ => SignTree.leaf (mul cutting d)))
 def testTree {ι : Type*} {n : ℕ} (p : Fin n → Coefficients ι) : SignTree ι (Coefficients ι) :=
   (rawTestTree p).bind fun raw =>
     (gcd raw (ParametricPolynomials.derivative raw)).bind fun divisor =>
@@ -334,16 +328,14 @@ def matrixTree {ι : Type*} (q g : Coefficients ι) (n : ℕ) :
         remainderCoeffTree q (mul g (ParametricPolynomials.monomial (i.val + j.val + k.val) 1))
           k.val).bind fun terms => .leaf (sumExprs terms)
 def queryTree {ι : Type*} (q g : Coefficients ι) : SignTree ι ℤ :=
-  (leading q).bind fun
-    | none => .leaf 0
-    | some (n, _) => (matrixTree q g n).bind compileSignature
+  (leading q).bind
+    (fun o => o.elim (SignTree.leaf 0) (fun pair => (matrixTree q g pair.1).bind compileSignature))
 def powExpr {ι : Type*} (a : Expr ι) : ℕ → Expr ι
   | 0 => 1
   | n + 1 => a * powExpr a n
 def endSignTree {ι : Type*} (p : Coefficients ι) (right : Bool) : SignTree ι SignType :=
-  (leading p).bind fun
-    | none => .leaf 0
-    | some (n, c) => (c * powExpr (if right then 1 else -1) n).signTree
+  (leading p).bind (fun o => o.elim (SignTree.leaf 0)
+    (fun z => (z.2 * powExpr (if right then 1 else -1) z.1).signTree))
 def powPoly {ι : Type*} (p : Coefficients ι) : ℕ → Coefficients ι
   | 0 => [1]
   | n + 1 => mul p (powPoly p n)

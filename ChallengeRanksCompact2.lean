@@ -50,7 +50,7 @@ section
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {m : ℕ} {U : Dict E m} {y : E} {z : Code m} {lam : ℝ}
 def direction (y : E) : E := ‖y‖⁻¹ • y
-def radial (lam r : ℝ) : ℝ := r ^ 2 / 2 - max (r - lam) 0 ^ 2 / 2
+def radial (lam r : ℝ) : ℝ := r ^ 2 / ((2 : ℕ) : ℝ) - max (r - lam) 0 ^ 2 / ((2 : ℕ) : ℝ)
 end
 section
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -84,7 +84,7 @@ section
 abbrev Ambient (n : ℕ) := EuclideanSpace ℝ (Fin n)
 def iid (n : ℕ) (v : ℝ≥0) := Measure.pi fun _ : Fin n => gaussianReal 0 v
 def noisy (μ : Measure (Ambient n)) (v : ℝ≥0) :=
-  (μ.prod (iid n v)).map (fun p => p.1 + WithLp.toLp 2 p.2)
+  (μ.prod (iid n v)).map (fun p => p.1 + WithLp.toLp ((2 : ℕ) : ENNReal) p.2)
 end
 section
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -175,19 +175,19 @@ def mergeScore (V : Dict E m) (ε δ : ℝ) (hm : 2 ≤ m) : Dict E m → ℝ :=
   least fun t : Triple m => fun U => Q (V t.2.val.1) (V t.2.val.2) (U t.1) ε δ
 end
 section
-def tau (l : ℕ) := ((1 : ℝ)/2)^l
+def tau (l : ℕ) := ((1 : ℝ)/((2 : ℕ) : ℝ))^l
 end
 section
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {m : ℕ} {U : Dict E m} {y : E} {z : Code m} {lam : ℝ}
 variable {W : Dict E m} {r B t : ℝ}
-def mesh (lam B t : ℝ) := min t (min (lam * t / (B + 1)^3) (2 * lam * √t / (B + 1)^2))
+def mesh (lam B t : ℝ) := min t (min (lam * t / (B + 1)^3) (((2 : ℕ) : ℝ) * lam * √t / (B + 1)^2))
 end
 section
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {m : ℕ} {U : Dict E m} {y : E} {z : Code m} {lam : ℝ}
 variable [MeasurableSpace E] [BorelSpace E] {μ : Measure E} {B t : ℝ}
-def tail (B : ℝ) (y : E) := if B < ‖y‖ then ‖y‖ ^ 2 / 2 else 0
+def tail (B : ℝ) (y : E) := if B < ‖y‖ then ‖y‖ ^ 2 / ((2 : ℕ) : ℝ) else 0
 structure Rounded (μ : Measure E) (t : ℝ) where
   B : ℝ
   cutoff : 1 ≤ B
@@ -217,7 +217,7 @@ def Scheme.costAt (S : Scheme lam μ m) (l : ℕ) (U : Dict E m) :=
 def Scheme.Test (S : Scheme lam μ m) (s : Dict E m → ℝ) :=
   ∀ j : ℕ, 1 ≤ j → ∃ l : ℕ, 1 ≤ l ∧ ∃ V ∈ S.D l, (∀ W ∈ S.D l, S.costAt l V ≤ S.costAt l W) ∧
     ∀ W ∈ S.D l, 1 / (j:ℝ) - mesh lam (S.P l).B (tau l) ≤ s W →
-      S.costAt l V + tau l < S.costAt l W - 2 * tau l
+      S.costAt l V + tau l < S.costAt l W - ((2 : ℕ) : ℝ) * tau l
 end
 theorem scalar_minimum : ∀ {lam r : ℝ},
   0 < lam → 0 ≤ r → IsLeast ((fun t => Max.max (r - t) 0 ^ 2 / 2 + lam * t) '' Set.Ici 0) (Dictionary.radial lam r) := by sorry
@@ -430,13 +430,16 @@ end Sparse
 namespace Trials
 section
 abbrev D := Dir (Ambient 2)
-def planar (x y : ℝ) (h : x^2 + y^2 = 1) : D :=
-  ⟨WithLp.toLp 2 ![x,y], by
+theorem planar_coordinates_unit (x y : ℝ) (h : x^2 + y^2 = 1) :
+    (WithLp.toLp ((2 : ℕ) : ENNReal) ![x,y] : Ambient 2) ∈ (Metric.sphere (0 : Ambient 2) 1 : Set (Ambient 2)) := by
+    change (WithLp.toLp 2 ![x,y] : Ambient 2) ∈ Metric.sphere 0 1
     rw [Metric.mem_sphere,dist_zero_right]
     have hs := real_inner_self_eq_norm_sq (WithLp.toLp 2 ![x,y] : Ambient 2)
     rw [Algebraic.euclidean_product,Fin.sum_univ_two] at hs
     change x*x+y*y = ‖(WithLp.toLp 2 ![x,y] : Ambient 2)‖^2 at hs
-    nlinarith [norm_nonneg (WithLp.toLp 2 ![x,y] : Ambient 2)]⟩
+    nlinarith [norm_nonneg (WithLp.toLp 2 ![x,y] : Ambient 2)]
+def planar (x y : ℝ) (h : x^2 + y^2 = 1) : D :=
+  ⟨WithLp.toLp ((2 : ℕ) : ENNReal) ![x,y], planar_coordinates_unit x y h⟩
 def xray : D := planar 1 0 (by norm_num)
 def yray : D := planar 0 1 (by norm_num)
 end
@@ -448,17 +451,19 @@ open Trials Metric
 open scoped Sparse
 abbrev E := Ambient 2
 abbrev N := RawNoise 2
-abbrev Ξ (z : N) : E := WithLp.toLp 2 z
+abbrev Ξ (z : N) : E := WithLp.toLp ((2 : ℕ) : ENNReal) z
 def truth : Dict E 2 := ![xray,yray]
 def r : ℝ := Real.sqrt 3
 theorem r2 : r^2 = 3 := Real.sq_sqrt (by norm_num)
-def u := planar (r/2) (-1/2) (by nlinarith [r2])
-def w := planar (-1/2) (r/2) (by nlinarith [r2])
+theorem u_coordinates_exact_unit : (r/((2 : ℕ) : ℝ))^2 + (-1/((2 : ℕ) : ℝ))^2 = 1 := by nlinarith [r2]
+def u := planar (r/((2 : ℕ) : ℝ)) (-1/((2 : ℕ) : ℝ)) u_coordinates_exact_unit
+theorem w_coordinates_exact_unit : (-1/((2 : ℕ) : ℝ))^2 + (r/((2 : ℕ) : ℝ))^2 = 1 := by nlinarith [r2]
+def w := planar (-1/((2 : ℕ) : ℝ)) (r/((2 : ℕ) : ℝ)) w_coordinates_exact_unit
 def C : Dict E 2 := ![u,w]
-def center : E := (-1/3:ℝ) • (yray:E)
+def center : E := (-1/((3 : ℕ) : ℝ):ℝ) • (yray:E)
 def disk : Set E := ball center (1/24)
-def tail (x : ℝ) := (Ioi (1/2:ℝ)).indicator (fun t => 1+t^2) x
-def coins := Table.law (fun _ : Fin 2 => (1/2:ℝ))
+def tail (x : ℝ) := (Ioi (1/((2 : ℕ) : ℝ):ℝ)).indicator (fun t => 1+t^2) x
+def coins := Table.law (fun _ : Fin 2 => (1/((2 : ℕ) : ℝ):ℝ))
 def events : Measure (Finset (Fin 2)) := coins.map (fun i => {i})
 def base : Measure E := coins.map fun i => (truth i:E)
 end
@@ -505,9 +510,9 @@ def Best (lam : ℝ) (X : Fin N → E) (U : Dict E m) : Prop :=
   ∀ W : Dict E m, empirical lam X U ≤ empirical lam X W
 def passes (V : Dict E m) (ε : ℝ) (J : Finset (Dir E)) :=
   ∀ I : Finset (Fin m), I.card ≤ needed J m (capUnion V ε I)
-def radius (lam B g : ℝ) := min 1 (min (2*lam/B) (g*lam/(12*B^3)))
+def radius (lam B g : ℝ) := min 1 (min (((2 : ℕ) : ℝ)*lam/B) (g*lam/(((12 : ℕ) : ℝ)*B^3)))
 def threshold (B g r η : ℝ) (d : ℕ) : ℝ :=
-  8*B^4/g^2*((d:ℝ)*Real.log (1+2/r) + Real.log (8/η))
+  ((8 : ℕ) : ℝ)*B^4/g^2*((d:ℝ)*Real.log (1+((2 : ℕ) : ℝ)/r) + Real.log (((8 : ℕ) : ℝ)/η))
 end
 end Samples
 
@@ -577,7 +582,7 @@ def truth (t l : ℕ) : Dict (Space t l) (width t l) := feature ∘ pos.symm
 scoped instance eventSpace (t l : ℕ) : MeasurableSpace (Event t l) := ⊤
 scoped instance eventSingle (t l : ℕ) : MeasurableSingletonClass (Event t l) :=
   ⟨fun _ => trivial⟩
-def a (t l : ℕ) : ℝ := 1/2^(width t l+3)
+def a (t l : ℕ) : ℝ := 1/((2 : ℕ) : ℝ)^(width t l+3)
 def b (t l : ℕ) : ℝ := 1/(4*(t:ℝ)^2*l)
 def c (t l : ℕ) : ℝ :=
   (1 - a t l - t*b t l - t*l*(t-1:ℝ)*b t l)/t
@@ -723,7 +728,7 @@ variable {U V : Dict (Ambient n) m} {x y z : Code m} {C : Fin m → Code m}
   {s h e a B γ : ℝ}
 /-- The lower singular-value inequality on the original columns. -/
 def RankAt (V : Dict (Ambient n) m) (s : ℝ) :=
-  ∀ x : Code m, s * ‖(WithLp.toLp 2 x : Ambient m)‖ ≤ ‖fit V x‖
+  ∀ x : Code m, s * ‖(WithLp.toLp ((2 : ℕ) : ENNReal) x : Ambient m)‖ ≤ ‖fit V x‖
 def ℓ₁ (z : Code m) := ∑ i, |z i|
 def mul (C : Fin m → Code m) : Code m →ₗ[ℝ] Code m where
   toFun x := ∑ i, x i • C i
@@ -739,19 +744,19 @@ namespace Rank
 section
 open scoped Sparse
 variable {n m : ℕ}
-def coeff (m : ℕ) (h s : ℝ) := 2*Real.sqrt m*h/s
+def coeff (m : ℕ) (h s : ℝ) := ((2 : ℕ) : ℝ)*Real.sqrt m*h/s
 def mean (π : Measure (Finset (Fin m))) (ν : Measure ℝ) (i : Fin m) :=
   π.real {S | i ∈ S} * ∫ x, x ∂ν
 def budget (π : Measure (Finset (Fin m))) (ν : Measure ℝ) := ∑ i, mean π ν i
-def err (lam B γ a : ℝ) := 2*Real.sqrt (lam*B/γ)/a
-def height (B γ a : ℝ) := 2*B/(a*γ)
+def err (lam B γ a : ℝ) := ((2 : ℕ) : ℝ)*Real.sqrt (lam*B/γ)/a
+def height (B γ a : ℝ) := ((2 : ℕ) : ℝ)*B/(a*γ)
 def D0 (m : ℕ) (h s e A lam B : ℝ) :=
-  coeff m h s * (e * A + Real.sqrt (2*lam*B))
+  coeff m h s * (e * A + Real.sqrt (((2 : ℕ) : ℝ)*lam*B))
 def delta (m : ℕ) (h s e A lam B α : ℝ) :=
   (B-A+D0 m h s e A lam B+A*e)/α
 def errCap (m : ℕ) (h s e A lam B α : ℝ) :=
   1-(1-e)/(1+delta m h s e A lam B α)
-def inflated (n : ℕ) (A lam v g : ℝ) := A + (n*v/2+g)/lam
+def inflated (n : ℕ) (A lam v g : ℝ) := A + (n*v/((2 : ℕ) : ℝ)+g)/lam
 def resolution (m : ℕ) (s a γ α A lam B : ℝ) :=
   errCap m (height B γ a) s (err lam B γ a) A lam B α
 end

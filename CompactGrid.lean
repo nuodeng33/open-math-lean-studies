@@ -8,7 +8,7 @@ noncomputable section
 open Set Filter Topology
 namespace Dictionary
 
-def tau (l : ℕ) := ((1 : ℝ)/2)^l
+def tau (l : ℕ) := ((1 : ℝ)/((2 : ℕ) : ℝ))^l
 
 lemma tau_pos (l : ℕ) : 0 < tau l := by unfold tau; positivity
 

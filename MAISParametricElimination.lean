@@ -25,9 +25,7 @@ namespace MAIS.ParametricElimination
 noncomputable section
 
 def chooseFactor {ι : Type*} (p : Coefficients ι) : SignTree ι (Coefficients ι) :=
-  (leading p).bind fun
-    | none => .leaf [1]
-    | some (n, _) => .leaf (if n ≠ 0 then p else [1])
+  (leading p).bind (fun o => o.elim (SignTree.leaf [1]) (fun z => SignTree.leaf (if z.1 ≠ 0 then p else [1])))
 
 private theorem specialize_chooseFactor {ι : Type*} (x : ι → ℝ) (p : Coefficients ι) :
     specialize x ((chooseFactor p).run x) =
@@ -42,7 +40,7 @@ private theorem specialize_chooseFactor {ι : Type*} (x : ι → ℝ) (p : Coeff
     obtain ⟨n, a⟩ := pair
     rw [he] at h
     have hd : (specialize x p).natDegree = n := natDegree_eq_of_degree_eq_some h.1
-    simp only [SignTree.run_leaf, hd]
+    simp only [Option.elim_some, Prod.fst, SignTree.run_leaf, hd]
     split_ifs <;> simp
 
 def cuttingTree {ι : Type*} : {n : ℕ} → (Fin n → Coefficients ι) → SignTree ι (Coefficients ι)
@@ -62,9 +60,7 @@ private theorem specialize_cuttingTree {ι : Type*} {n : ℕ} (x : ι → ℝ)
 def rawTestTree {ι : Type*} {n : ℕ} (p : Fin n → Coefficients ι) : SignTree ι (Coefficients ι) :=
   (cuttingTree p).bind fun cutting =>
     let d := ParametricPolynomials.derivative cutting
-    (leading d).bind fun
-      | none => .leaf cutting
-      | some _ => .leaf (mul cutting d)
+    (leading d).bind (fun o => o.elim (SignTree.leaf cutting) (fun _ => SignTree.leaf (mul cutting d)))
 
 private theorem specialize_rawTestTree {ι : Type*} {n : ℕ} (x : ι → ℝ)
     (p : Fin n → Coefficients ι) :
@@ -77,8 +73,7 @@ private theorem specialize_rawTestTree {ι : Type*} {n : ℕ} (x : ι → ℝ)
   have hd : specialize x d = (cuttingPolynomial (fun i => specialize x (p i))).derivative :=
     (specialize_derivative x r).trans (congrArg Polynomial.derivative hr)
   simp only [rawTestTree, SignTree.run_bind]
-  change specialize x (SignTree.run x (match (leading d).run x with
-    | none => .leaf r | some _ => .leaf (mul r d))) = _
+  change specialize x (SignTree.run x (((leading d).run x).elim (SignTree.leaf r) (fun _ => SignTree.leaf (mul r d)))) = _
   unfold rawTestPolynomial
   dsimp only
   cases he : (leading d).run x with
@@ -148,9 +143,8 @@ private theorem run_matrixTree {ι : Type*} (x : ι → ℝ) (q g : Coefficients
     Expr.eval_one, monomial_one_right_eq_X_pow, hermiteMatrix, modByMonic_eq_mod _ hq]
 
 def queryTree {ι : Type*} (q g : Coefficients ι) : SignTree ι ℤ :=
-  (leading q).bind fun
-    | none => .leaf 0
-    | some (n, _) => (matrixTree q g n).bind compileSignature
+  (leading q).bind
+    (fun o => o.elim (SignTree.leaf 0) (fun pair => (matrixTree q g pair.1).bind compileSignature))
 
 private theorem run_queryTree {ι : Type*} (x : ι → ℝ) (q g : Coefficients ι)
     (hq : (specialize x q).Monic) :
@@ -166,6 +160,7 @@ private theorem run_queryTree {ι : Type*} (x : ι → ℝ) (q g : Coefficients 
     rw [he] at h
     have hn : (specialize x q).natDegree = n := natDegree_eq_of_degree_eq_some h.1
     subst n
+    simp only [Option.elim_some,Prod.fst] at *
     rw [SignTree.run_bind, run_compileSignature, run_matrixTree x q g hq]
 
 def powExpr {ι : Type*} (a : Expr ι) : ℕ → Expr ι
@@ -179,9 +174,8 @@ private theorem eval_powExpr {ι : Type*} (x : ι → ℝ) (a : Expr ι) (n : �
   | succ n ih => simp only [powExpr, Expr.eval_mul, pow_succ', ih]
 
 def endSignTree {ι : Type*} (p : Coefficients ι) (right : Bool) : SignTree ι SignType :=
-  (leading p).bind fun
-    | none => .leaf 0
-    | some (n, c) => (c * powExpr (if right then 1 else -1) n).signTree
+  (leading p).bind (fun o => o.elim (SignTree.leaf 0)
+    (fun z => (z.2 * powExpr (if right then 1 else -1) z.1).signTree))
 
 private theorem run_endSignTree {ι : Type*} (x : ι → ℝ) (p : Coefficients ι) (r : Bool) :
     (endSignTree p r).run x = sign ((specialize x p).leadingCoeff *

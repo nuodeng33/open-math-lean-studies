@@ -25,13 +25,20 @@ def T₂ : Design 2 1 where
   R := fun _ => 1
   ne := fun _ => by decide
 
-def t : D := planar (12/13) (5/13) (by norm_num)
-def t' : D := planar (12/13) (-5/13) (by norm_num)
-def s : D := planar (-12/13) (5/13) (by norm_num)
+theorem t_exact_unit : (((12 : ℕ) : ℝ)/((13 : ℕ) : ℝ))^2+(((5 : ℕ) : ℝ)/((13 : ℕ) : ℝ))^2=1 := by norm_num
+def t : D := planar (((12 : ℕ) : ℝ)/((13 : ℕ) : ℝ)) (((5 : ℕ) : ℝ)/((13 : ℕ) : ℝ)) t_exact_unit
+theorem tprime_coordinates_unit :
+    (((12 : ℕ) : ℝ) / ((13 : ℕ) : ℝ)) ^ 2 +
+    (-((5 : ℕ) : ℝ) / ((13 : ℕ) : ℝ)) ^ 2 = 1 := by norm_num
+
+def t' : D := planar (((12 : ℕ) : ℝ) / ((13 : ℕ) : ℝ))
+  (-((5 : ℕ) : ℝ) / ((13 : ℕ) : ℝ)) tprime_coordinates_unit
+theorem s_exact_unit : (-((12 : ℕ) : ℝ)/((13 : ℕ) : ℝ))^2+(((5 : ℕ) : ℝ)/((13 : ℕ) : ℝ))^2=1 := by norm_num
+def s : D := planar (-((12 : ℕ) : ℝ)/((13 : ℕ) : ℝ)) (((5 : ℕ) : ℝ)/((13 : ℕ) : ℝ)) s_exact_unit
 def A : Dict (Ambient 2) 2 := ![t,t']
 def B : Dict (Ambient 2) 2 := ![t,s]
 def cmp : Dict (Ambient 2) 2 := ![xray,yray]
-def penalty : ℝ := 4/5
+def penalty : ℝ := ((4 : ℕ) : ℝ)/((5 : ℕ) : ℝ)
 theorem pos : 0 < penalty := by norm_num [penalty]
 variable {W : Dict (Ambient 2) 2}
 

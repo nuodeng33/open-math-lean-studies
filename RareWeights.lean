@@ -15,7 +15,7 @@ scoped instance eventSpace (t l : ℕ) : MeasurableSpace (Event t l) := ⊤
 scoped instance eventSingle (t l : ℕ) : MeasurableSingletonClass (Event t l) :=
   ⟨fun _ => trivial⟩
 
-def a (t l : ℕ) : ℝ := 1/2^(width t l+3)
+def a (t l : ℕ) : ℝ := 1/((2 : ℕ) : ℝ)^(width t l+3)
 def b (t l : ℕ) : ℝ := 1/(4*(t:ℝ)^2*l)
 def c (t l : ℕ) : ℝ :=
   (1 - a t l - t*b t l - t*l*(t-1:ℝ)*b t l)/t
@@ -30,7 +30,7 @@ theorem a_bound (t l : ℕ) : 0 < a t l ∧ a t l ≤ 1/8 := by
   unfold a 
   refine ⟨by positivity,one_div_le_one_div_of_le (by norm_num) ?_⟩
   have hs := pow_le_pow_right₀ (show (1:ℝ) ≤ 2 by norm_num) (show 3 ≤ width t l+3 by omega)
-  norm_num at hs
+  norm_num at hs ⊢
   exact hs
 
 theorem b_pos (ht : 2 ≤ t) (hl : 1 ≤ l) : 0 < b t l := by

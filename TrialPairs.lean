@@ -15,8 +15,9 @@ variable {n m : ℕ} {v : ℝ≥0} {lam : ℝ} {μ : Measure (Ambient n)}
 namespace Trials
 variable {q : ℕ} {T : Design m q} {V U C : Dict (Ambient n) m}
 
-def r : ℝ := Real.sqrt 2
-theorem r2 : r^2 = 2 := Real.sq_sqrt (by norm_num)
+def r : ℝ := Real.sqrt ((2 : ℕ) : ℝ)
+theorem r_sqrt_arg_nonnegative : 0 ≤ ((2 : ℕ) : ℝ) := by positivity
+theorem r2 : r^2 = 2 := Real.sq_sqrt r_sqrt_arg_nonnegative
 theorem rlo : 7/5 < r := by
   have h₀ : 0 < r := Real.sqrt_pos.mpr (by norm_num)
   nlinarith [r2]
