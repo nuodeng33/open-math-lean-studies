@@ -24,7 +24,16 @@ abbrev extra (g : Fin t) : Atom t l := Sum.inr g
 def index : Axis t l ≃ Fin (dim t l) := Fintype.equivFinOfCardEq (by
   simp [Axis,dim,Nat.add_comm])
 def pos : Atom t l ≃ Fin (width t l) := Fintype.equivFinOfCardEq (by
-  simp [Axis,Atom,width,Nat.mul_add]; omega)
+  unfold Atom Axis width
+  rw [Fintype.card_sum, Fintype.card_option, Fintype.card_prod]
+  simp only [Fintype.card_fin]
+  calc
+    t*l+1+t = (t*l+t)+1 :=
+      (Nat.add_assoc (t*l) 1 t).trans
+        ((congrArg (fun n : ℕ => t*l+n) (Nat.add_comm 1 t)).trans
+          (Nat.add_assoc (t*l) t 1).symm)
+    _ = 1+t*(l+1) :=
+      (Nat.add_comm (t*l+t) 1).trans (congrArg (fun n : ℕ => 1+n) (Nat.mul_succ t l).symm))
 
 def axis (i : Axis t l) : Dir (Space t l) :=
   ⟨EuclideanSpace.single (index i) 1,by simp⟩

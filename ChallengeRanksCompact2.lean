@@ -169,7 +169,9 @@ def recoverScore [NeZero m] (V : Dict E m) (ε : ℝ) : Dict E m → ℝ :=
   least fun τ : Equiv.Perm (Fin m) => most fun i U => 1 - ε - ⟪(U (τ i) : E),(V i : E)⟫
 abbrev Triple (m : ℕ) := Fin m × {p : Fin m × Fin m // p.1 < p.2}
 theorem triple_exists (hm : 2 ≤ m) : Nonempty (Triple m) :=
-  ⟨⟨⟨0,by omega⟩, ⟨(⟨0,by omega⟩,⟨1,by omega⟩),by simp⟩⟩⟩
+  ⟨⟨⟨0, Nat.zero_lt_of_lt (lt_of_lt_of_le Nat.one_lt_two hm)⟩,
+    ⟨(⟨0, Nat.zero_lt_of_lt (lt_of_lt_of_le Nat.one_lt_two hm)⟩,
+      ⟨1, lt_of_lt_of_le Nat.one_lt_two hm⟩), (show (0 : ℕ) < 1 from Nat.zero_lt_one)⟩⟩⟩
 def mergeScore (V : Dict E m) (ε δ : ℝ) (hm : 2 ≤ m) : Dict E m → ℝ :=
   letI := triple_exists hm
   least fun t : Triple m => fun U => Q (V t.2.val.1) (V t.2.val.2) (U t.1) ε δ
@@ -534,7 +536,16 @@ abbrev extra (g : Fin t) : Atom t l := Sum.inr g
 def index : Axis t l ≃ Fin (dim t l) := Fintype.equivFinOfCardEq (by
   simp [Axis,dim,Nat.add_comm])
 def pos : Atom t l ≃ Fin (width t l) := Fintype.equivFinOfCardEq (by
-  simp [Axis,Atom,width,Nat.mul_add]; omega)
+  unfold Atom Axis width
+  rw [Fintype.card_sum, Fintype.card_option, Fintype.card_prod]
+  simp only [Fintype.card_fin]
+  calc
+    t*l+1+t = (t*l+t)+1 :=
+      (Nat.add_assoc (t*l) 1 t).trans
+        ((congrArg (fun n : ℕ => t*l+n) (Nat.add_comm 1 t)).trans
+          (Nat.add_assoc (t*l) t 1).symm)
+    _ = 1+t*(l+1) :=
+      (Nat.add_comm (t*l+t) 1).trans (congrArg (fun n : ℕ => 1+n) (Nat.mul_succ t l).symm))
 def axis (i : Axis t l) : Dir (Space t l) :=
   ⟨EuclideanSpace.single (index i) 1,by simp⟩
 theorem basis_inner (i j : Axis t l) :

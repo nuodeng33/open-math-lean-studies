@@ -84,7 +84,9 @@ theorem q_lip (u v : Dir E) (j : Fin m) (ε δ : ℝ) :
 abbrev Triple (m : ℕ) := Fin m × {p : Fin m × Fin m // p.1 < p.2}
 
 theorem triple_exists (hm : 2 ≤ m) : Nonempty (Triple m) :=
-  ⟨⟨⟨0,by omega⟩, ⟨(⟨0,by omega⟩,⟨1,by omega⟩),by simp⟩⟩⟩
+  ⟨⟨⟨0, Nat.zero_lt_of_lt (lt_of_lt_of_le Nat.one_lt_two hm)⟩,
+    ⟨(⟨0, Nat.zero_lt_of_lt (lt_of_lt_of_le Nat.one_lt_two hm)⟩,
+      ⟨1, lt_of_lt_of_le Nat.one_lt_two hm⟩), (show (0 : ℕ) < 1 from Nat.zero_lt_one)⟩⟩⟩
 
 def mergeScore (V : Dict E m) (ε δ : ℝ) (hm : 2 ≤ m) : Dict E m → ℝ :=
   letI := triple_exists hm
