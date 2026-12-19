@@ -113,9 +113,14 @@ namespace SignTree
 def bind {ι α β : Type*} : SignTree ι α → (α → SignTree ι β) → SignTree ι β
   | .leaf a, f => f a
   | .test p next, f => .test p fun s => (next s).bind f
-def run {ι α : Type*} (x : ι → ℝ) : SignTree ι α → α
-  | .leaf a => a
-  | .test p next => run x (next (sign (MvPolynomial.aeval x p)))
+theorem runRealCharZeroCanonical : CharZero ℝ :=
+  @IsStrictOrderedRing.toCharZero ℝ (@Ring.toSemiring ℝ Real.instRing)
+    Real.partialOrder Real.instIsStrictOrderedRing
+
+def run {ι α : Type*} (x : ι → ℝ) : SignTree ι α → α :=
+  letI : Algebra ℚ ℝ := @DivisionRing.toRatAlgebra ℝ Real.instDivisionRing runRealCharZeroCanonical
+  SignTree.rec (motive := fun _ => α) id
+    (fun p _ values => values (sign (MvPolynomial.aeval x p)))
 /-- Sequence a finite family of sign tests without fixing the parameters. -/
 def sequenceFin {ι α : Type*} : {n : ℕ} → (Fin n → SignTree ι α) → SignTree ι (Fin n → α)
   | 0, _ => .leaf Fin.elim0
