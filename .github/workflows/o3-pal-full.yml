@@ -15,24 +15,24 @@ permissions:
   contents: read
 jobs:
   core:
-    if: github.event_name == 'workflow_dispatch' && inputs.target == 'core'
+    if: github.event_name == 'push' || inputs.target == 'core'
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@66628c5302b279ce0f5c9ddc56ff5b31221f7fcc
     with:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
       pipeline_commit: 66628c5302b279ce0f5c9ddc56ff5b31221f7fcc
-      request_id: o3core000005
+      request_id: o3core000014
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"comparator.o3.core.json","formalization_metadata_path":"o3-scopes/core/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
   examples:
-    if: github.event_name == 'workflow_dispatch' && inputs.target == 'examples'
+    if: github.event_name == 'push' || inputs.target == 'examples'
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@66628c5302b279ce0f5c9ddc56ff5b31221f7fcc
     with:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
       pipeline_commit: 66628c5302b279ce0f5c9ddc56ff5b31221f7fcc
-      request_id: o3exam000004
+      request_id: o3exam000014
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"comparator.o3.examples.json","formalization_metadata_path":"o3-scopes/examples/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
@@ -43,7 +43,7 @@ jobs:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
       pipeline_commit: 66628c5302b279ce0f5c9ddc56ff5b31221f7fcc
-      request_id: o3algb000013
+      request_id: o3algb000014
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"comparator.o3.algebraic.json","formalization_metadata_path":"o3-scopes/algebraic/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
