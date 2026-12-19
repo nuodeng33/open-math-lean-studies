@@ -193,28 +193,30 @@ def leading {ι : Type*} : Coefficients ι → SignTree ι (Option (ℕ × Expr 
     | none => a.signTree.bind fun s =>
       if s = 0 then .leaf none else .leaf (some (0, a))
 def divModFuel {ι : Type*} : ℕ → Coefficients ι → Coefficients ι →
-    SignTree ι (Coefficients ι × Coefficients ι)
-  | 0, p, _ => .leaf ([], p)
-  | fuel + 1, p, q => (leading q).bind fun
-    | none => .leaf ([], p)
-    | some (m, b) => (leading p).bind fun
-      | none => .leaf ([], p)
-      | some (n, a) =>
-        if n < m then .leaf ([], p)
-        else
-          let term := monomial (n - m) (a / b)
-          let residual := add p (neg (mul q term))
-          (divModFuel fuel residual q).bind fun result =>
-            .leaf (add term result.1, result.2)
+    SignTree ι (Coefficients ι × Coefficients ι) :=
+  Nat.rec (motive := fun _ => Coefficients ι → Coefficients ι →
+      SignTree ι (Coefficients ι × Coefficients ι))
+    (fun p _ => .leaf ([], p))
+    (fun _ ih p q => (leading q).bind fun oq =>
+      oq.elim (.leaf ([], p)) fun mb =>
+        (leading p).bind fun op =>
+          op.elim (.leaf ([], p)) fun na =>
+            if na.1 < mb.1 then .leaf ([], p)
+            else
+              let term := monomial (na.1 - mb.1) (na.2 / mb.2)
+              let residual := add p (neg (mul q term))
+              (ih residual q).bind fun result => .leaf (add term result.1, result.2))
+
 /-- Long division after specialization, including a zero divisor. -/
 def divMod {ι : Type*} (p q : Coefficients ι) :
     SignTree ι (Coefficients ι × Coefficients ι) :=
   divModFuel p.length p q
-def gcdFuel {ι : Type*} : ℕ → Coefficients ι → Coefficients ι → SignTree ι (Coefficients ι)
-  | 0, _, q => .leaf q
-  | fuel + 1, p, q => (leading p).bind fun
-    | none => .leaf q
-    | some _ => (divMod q p).bind fun result => gcdFuel fuel result.2 p
+def gcdFuel {ι : Type*} : ℕ → Coefficients ι → Coefficients ι → SignTree ι (Coefficients ι) :=
+  Nat.rec (motive := fun _ => Coefficients ι → Coefficients ι → SignTree ι (Coefficients ι))
+    (fun _ q => .leaf q)
+    (fun _ ih p q => (leading p).bind fun op =>
+      op.elim (.leaf q) (fun _ => (divMod q p).bind fun result => ih result.2 p))
+
 def gcd {ι : Type*} (p q : Coefficients ι) : SignTree ι (Coefficients ι) :=
   gcdFuel p.length p q
 def makeMonic {ι : Type*} (p : Coefficients ι) : SignTree ι (Coefficients ι) :=

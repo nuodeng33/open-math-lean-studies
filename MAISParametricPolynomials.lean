@@ -164,9 +164,25 @@ theorem leading_correct {ι : Type*} (x : ι → ℝ) (p : Coefficients ι) :
           one_mul, ih.2]⟩
 
 def divModFuel {ι : Type*} : ℕ → Coefficients ι → Coefficients ι →
-    SignTree ι (Coefficients ι × Coefficients ι)
-  | 0, p, _ => .leaf ([], p)
-  | fuel + 1, p, q => (leading q).bind fun
+    SignTree ι (Coefficients ι × Coefficients ι) :=
+  Nat.rec (motive := fun _ => Coefficients ι → Coefficients ι →
+      SignTree ι (Coefficients ι × Coefficients ι))
+    (fun p _ => .leaf ([], p))
+    (fun _ ih p q => (leading q).bind fun oq =>
+      oq.elim (.leaf ([], p)) fun mb =>
+        (leading p).bind fun op =>
+          op.elim (.leaf ([], p)) fun na =>
+            if na.1 < mb.1 then .leaf ([], p)
+            else
+              let term := monomial (na.1 - mb.1) (na.2 / mb.2)
+              let residual := add p (neg (mul q term))
+              (ih residual q).bind fun result => .leaf (add term result.1, result.2))
+
+private theorem divModFuel_zero {ι : Type*} (p q : Coefficients ι) :
+    divModFuel 0 p q = .leaf ([], p) := rfl
+
+private theorem divModFuel_succ {ι : Type*} (fuel : ℕ) (p q : Coefficients ι) :
+    divModFuel (fuel + 1) p q = (((leading q).bind fun
     | none => .leaf ([], p)
     | some (m, b) => (leading p).bind fun
       | none => .leaf ([], p)
@@ -176,7 +192,20 @@ def divModFuel {ι : Type*} : ℕ → Coefficients ι → Coefficients ι →
           let term := monomial (n - m) (a / b)
           let residual := add p (neg (mul q term))
           (divModFuel fuel residual q).bind fun result =>
-            .leaf (add term result.1, result.2)
+            .leaf (add term result.1, result.2))) := by
+  apply congrArg (fun f => (leading q).bind f)
+  funext oq
+  cases oq with
+  | none => rfl
+  | some mb =>
+    obtain ⟨m, b⟩ := mb
+    apply congrArg (fun f => (leading p).bind f)
+    funext op
+    cases op with
+    | none => rfl
+    | some na =>
+      obtain ⟨n, a⟩ := na
+      rfl
 
 /-- Long division after specialization, including a zero divisor. -/
 def divMod {ι : Type*} (p q : Coefficients ι) :
@@ -191,7 +220,7 @@ private theorem divModFuel_zero_right {ι : Type*} (x : ι → ℝ) (fuel : ℕ)
   | succ fuel =>
     have h := leading_correct x q
     cases he : (leading q).run x with
-    | none => simp [divModFuel, he]
+    | none => simp [divModFuel_succ, he]
     | some pair =>
       obtain ⟨m, b⟩ := pair
       rw [he] at h
@@ -209,11 +238,11 @@ private theorem divModFuel_spec {ι : Type*} (x : ι → ℝ) (fuel : ℕ)
       by_contra hn
       rw [degree_eq_natDegree hn, Nat.cast_zero] at hp
       exact (not_lt_of_ge (WithBot.coe_le_coe.mpr (Nat.zero_le _))) hp
-    simp [divModFuel, hz]
+    simp [divModFuel_zero, hz]
     exact bot_lt_iff_ne_bot.mpr (degree_ne_bot.mpr hq)
   | succ fuel ih =>
     have hleadQ := leading_correct x q
-    simp only [divModFuel, SignTree.run_bind]
+    simp only [divModFuel_succ, SignTree.run_bind]
     cases hqr : (leading q).run x with
     | none =>
       rw [hqr] at hleadQ
@@ -295,11 +324,22 @@ theorem divMod_correct {ι : Type*} (x : ι → ℝ) (p q : Coefficients ι) :
   · have h := divModFuel_spec x p.length p q (degree_specialize_lt_length x p) hq
     exact quotient_of_decomposition hq h.1 h.2
 
-def gcdFuel {ι : Type*} : ℕ → Coefficients ι → Coefficients ι → SignTree ι (Coefficients ι)
-  | 0, _, q => .leaf q
-  | fuel + 1, p, q => (leading p).bind fun
-    | none => .leaf q
-    | some _ => (divMod q p).bind fun result => gcdFuel fuel result.2 p
+def gcdFuel {ι : Type*} : ℕ → Coefficients ι → Coefficients ι → SignTree ι (Coefficients ι) :=
+  Nat.rec (motive := fun _ => Coefficients ι → Coefficients ι → SignTree ι (Coefficients ι))
+    (fun _ q => .leaf q)
+    (fun _ ih p q => (leading p).bind fun op =>
+      op.elim (.leaf q) (fun _ => (divMod q p).bind fun result => ih result.2 p))
+
+private theorem gcdFuel_zero {ι : Type*} (p q : Coefficients ι) :
+    gcdFuel 0 p q = .leaf q := rfl
+
+private theorem gcdFuel_succ {ι : Type*} (fuel : ℕ) (p q : Coefficients ι) :
+    gcdFuel (fuel + 1) p q = ((leading p).bind fun
+      | none => .leaf q
+      | some _ => (divMod q p).bind fun result => gcdFuel fuel result.2 p) := by
+  apply congrArg (fun f => (leading p).bind f)
+  funext op
+  cases op <;> rfl
 
 def gcd {ι : Type*} (p q : Coefficients ι) : SignTree ι (Coefficients ι) :=
   gcdFuel p.length p q
@@ -313,10 +353,10 @@ private theorem gcdFuel_correct {ι : Type*} (x : ι → ℝ) (fuel : ℕ) (p q 
       by_contra hn
       rw [degree_eq_natDegree hn, Nat.cast_zero] at hp
       exact (not_lt_of_ge (WithBot.coe_le_coe.mpr (Nat.zero_le _))) hp
-    simp [gcdFuel, hz]
+    simp [gcdFuel_zero, hz]
   | succ fuel ih =>
     have hlead := leading_correct x p
-    simp only [gcdFuel, SignTree.run_bind]
+    simp only [gcdFuel_succ, SignTree.run_bind]
     cases h : (leading p).run x with
     | none =>
       rw [h] at hlead
