@@ -232,11 +232,13 @@ def indices (n : ℕ) : List (Fin n × Fin n) :=
 /-- Move the chosen pivot index to the head of both dimensions. -/
 def movePivot {K : Type*} {n : ℕ} (A : Matrix (Fin (n + 1)) (Fin (n + 1)) K)
     (i : Fin (n + 1)) : Matrix (Fin (n + 1)) (Fin (n + 1)) K :=
-  A.submatrix (Equiv.swap 0 i) (Equiv.swap 0 i)
+  let first : Fin (n + 1) := @OfNat.ofNat (Fin (n + 1)) 0 (@Fin.instOfNat (n + 1) (@Nat.instNeZeroSucc n) 0)
+  A.submatrix (Equiv.swap first i) (Equiv.swap first i)
 /-- The remaining matrix after eliminating a nonzero first diagonal entry. -/
 def schurComplement {K : Type*} [Sub K] [Mul K] [Div K] {n : ℕ}
     (A : Matrix (Fin (n + 1)) (Fin (n + 1)) K) : Matrix (Fin n) (Fin n) K :=
-  fun i j => A i.succ j.succ - A i.succ 0 * A 0 j.succ / A 0 0
+  let first : Fin (n + 1) := @OfNat.ofNat (Fin (n + 1)) 0 (@Fin.instOfNat (n + 1) (@Nat.instNeZeroSucc n) 0)
+  fun i j => A i.succ j.succ - A i.succ first * A first j.succ / A first first
 noncomputable section
 end
 end MAIS.SymmetricElimination

@@ -31,7 +31,8 @@ private theorem mem_indices {n : ℕ} (i j : Fin n) : (i, j) ∈ indices n := by
 /-- Move the chosen pivot index to the head of both dimensions. -/
 def movePivot {K : Type*} {n : ℕ} (A : Matrix (Fin (n + 1)) (Fin (n + 1)) K)
     (i : Fin (n + 1)) : Matrix (Fin (n + 1)) (Fin (n + 1)) K :=
-  A.submatrix (Equiv.swap 0 i) (Equiv.swap 0 i)
+  let first : Fin (n + 1) := @OfNat.ofNat (Fin (n + 1)) 0 (@Fin.instOfNat (n + 1) (@Nat.instNeZeroSucc n) 0)
+  A.submatrix (Equiv.swap first i) (Equiv.swap first i)
 
 /-- Add basis vector `j` to basis vector `i` in a quadratic form. -/
 def addCoordinate {K : Type*} [CommRing K] {n : ℕ} (A : Matrix (Fin n) (Fin n) K)
@@ -50,7 +51,12 @@ def pivotMatrix {K : Type*} [CommRing K] [DecidableEq K] {n : ℕ}
 /-- The remaining matrix after eliminating a nonzero first diagonal entry. -/
 def schurComplement {K : Type*} [Sub K] [Mul K] [Div K] {n : ℕ}
     (A : Matrix (Fin (n + 1)) (Fin (n + 1)) K) : Matrix (Fin n) (Fin n) K :=
-  fun i j => A i.succ j.succ - A i.succ 0 * A 0 j.succ / A 0 0
+  let first : Fin (n + 1) := @OfNat.ofNat (Fin (n + 1)) 0 (@Fin.instOfNat (n + 1) (@Nat.instNeZeroSucc n) 0)
+  fun i j => A i.succ j.succ - A i.succ first * A first j.succ / A first first
+
+private theorem schurComplement_formula {K : Type*} [Sub K] [Mul K] [Div K] {n : ℕ}
+    (A : Matrix (Fin (n + 1)) (Fin (n + 1)) K) :
+    schurComplement A = Matrix.of (fun i j => A i.succ j.succ - A i.succ 0 * A 0 j.succ / A 0 0) := rfl
 
 /-- Positive pivots contribute one, negative pivots contribute minus one.
 The recursion and all numerical operations are executable over the rationals. -/
@@ -102,7 +108,9 @@ private theorem schurComplement_map {K L : Type*} [Field K] [Field L]
     (f : K →+* L) {n : ℕ} (A : Matrix (Fin (n + 1)) (Fin (n + 1)) K) :
     schurComplement (A.map f) = (schurComplement A).map f := by
   ext i j
-  simp [schurComplement, map_div₀]
+  rw [schurComplement_formula, schurComplement_formula]
+  change _ = f (A i.succ j.succ - A i.succ 0 * A 0 j.succ / A 0 0)
+  simp [map_div₀]
 
 /-- Exact arithmetic in a smaller coefficient field gives the same pivot
 choices and signature after an order-preserving embedding. -/
@@ -236,7 +244,8 @@ private theorem schurComplement_symm {n : ℕ} {A : Matrix (Fin (n + 1)) (Fin (n
     (hA : A.IsSymm) : (schurComplement A).IsSymm := by
   apply Matrix.IsSymm.ext
   intro i j
-  simp only [schurComplement, hA.apply i.succ j.succ, hA.apply 0 i.succ,
+  rw [schurComplement_formula]
+  simp only [Matrix.of_apply, hA.apply i.succ j.succ, hA.apply 0 i.succ,
     hA.apply 0 j.succ, mul_comm]
 
 private def rowDot {n : ℕ} (A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) :
@@ -267,7 +276,8 @@ private theorem quadratic_schur {n : ℕ} {A : Matrix (Fin (n + 1)) (Fin (n + 1)
     (schurComplement A).toBilin' y y =
       (∑ i : Fin n, ∑ j : Fin n, y i * A i.succ j.succ * y j) -
         (rowDot A y) ^ 2 / A 0 0 := by
-  simp only [Matrix.toBilin'_apply, schurComplement, mul_sub, sub_mul, Finset.sum_sub_distrib]
+  rw [schurComplement_formula]
+  simp only [Matrix.toBilin'_apply, Matrix.of_apply, mul_sub, sub_mul, Finset.sum_sub_distrib]
   congr 1
   simp only [rowDot_apply, _root_.sq, div_eq_mul_inv, Finset.mul_sum, Finset.sum_mul, hA.apply 0]
   apply Finset.sum_congr rfl
