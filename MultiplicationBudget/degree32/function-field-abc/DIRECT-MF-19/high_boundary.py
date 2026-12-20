@@ -12,7 +12,7 @@ def square(a):
     ]
 
 
-c = [sp.S.One, sp.S.Zero, *sp.symbols("c2:10")]
+c = [sp.S.One, sp.S.Zero, *sp.symbols("c2:14")]
 f = square(c)
 s = square(f)
 t = square(s)
@@ -34,3 +34,27 @@ for i in (3, 5, 7, 9):
     assert t[i].subs({c[j]: 0 for j in range(3, i, 2)}) == 8 * c[i]
 assert s[7].subs({c[3]: 0, c[5]: 0}) == 4 * c[7]
 print("Eighth-root pivots, two axes and all four ordinary odd coordinates checked.")
+
+# The next obstruction is the coefficient of X^-1 in Y^(3/8).
+wall = {c[j]: 0 for j in (5, 6, 7, 9)}
+res = sp.expand(sum(c[j] * f[13 - j] for j in range(14)))
+M0 = 2 * f[13] + (x * f[11] + y * f[10]) / 2
+tmp = list(s)
+for j in range(14):
+    tmp[j] = sp.expand(
+        tmp[j]
+        - (x * tmp[j - 2] / 4 if j >= 2 else 0)
+        - (y * tmp[j - 3] / 4 if j >= 3 else 0)
+    )
+assert not (tmp[13] - M0).subs(wall).expand()
+assert not (M0 - 4 * res / 3).subs(wall).expand()
+assert (
+    not (
+        M0 - 4 * (c[13] + 2 * c[2] * c[11] + 2 * c[3] * c[10] + 2 * c[2] * c[3] * c[8])
+    )
+    .subs(wall)
+    .expand()
+)
+assert not (t[13] - 5 * t[2] * t[11] / 8 - 2 * M0).subs({**wall, c[3]: 0}).expand()
+assert res.diff(c[13]) == 3
+print("Projected residue, Y^(3/8), and the additional ordinary Y19 condition checked.")
