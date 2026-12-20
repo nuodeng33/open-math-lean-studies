@@ -1,0 +1,9 @@
+$ python -B b_hzero.py
+exact mixed derivative, quotient vector, three tangential identities and principal parts PASS
+large w, separation at h=b=0 and cubic exclusion PASS
+h=0 finite normalized bilinear block: both unit ideals PASS
+exit 0
+
+$ python -B b_h_ell.py
+ell=h=0 transverse support bounds PASS
+exit 0
