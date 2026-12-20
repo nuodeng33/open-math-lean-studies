@@ -147,31 +147,37 @@ def volumes():
     print("normalized volumes", volumes, "Newton number", mu, "simplices", simplices)
 
 
-def field_witness():
+def field_witness(degree=2657):
+    assert degree in (2657, 2655)
+    dim = 7
     p = 65521
     assert all(p % i for i in range(2, 257))
     data = [
         list(map(int, row.split()))
         for row in Path(__file__)
-        .with_name("b-gradient-2657.txt")
+        .with_name(f"b-gradient-{degree}.txt")
         .read_text()
         .splitlines()
     ]
-    assert [len(row) for row in data] == [2658] + [2657] * 6
+    assert [len(row) for row in data] == [degree + 1] + [degree] * (dim - 1)
     H = nmod_poly(data[0], p)
-    assert H.degree() == 2657 and H[2657] == 1 and H.gcd(H.derivative()) == 1
+    assert H.degree() == degree and H[degree] == 1 and H.gcd(H.derivative()) == 1
     zero = nmod_poly([], p)
     one = nmod_poly([1], p)
     var = [nmod_poly([0, 1], p)] + [nmod_poly(r, p) for r in data[1:]]
     # Lists are now in *descending* X degree. Entries are already in K.
     A, B, k, l, chi, theta = 2, 5, 7, -3, 17, 11
+    if degree == 2655:
+        chi = A * l + B * k - 2 * k * l
+        theta = 2 * A * k * k * l - B * l * l - chi * k * k
     a, b = A + k, B + l
     g = chi + A * l + B * k
     M, N = A + 2 * a, B + 2 * b
     high = 2 * g + 2 * a * b + chi + 2 * a * B + 2 * b * A
     Y = [1, 0, M, N, 2, high] + [i * i % 31 - 7 for i in range(6, 34)]
     Y[-1] = 0
-    assert (chi - A * l - B * k + 2 * k * l) % p
+    h = chi - A * l - B * k + 2 * k * l
+    assert (h % p == 0) == (degree == 2655)
     T = [one, zero, one * a, one * b, zero, one * g] + [zero] * 7
     T[9] = one * theta
     L = {4: 1, 2: k, 1: l}
@@ -197,7 +203,9 @@ def field_witness():
 
     C = divide([one * i for i in Y], 29)
     D = divide(C, 25)
-    assert D[9] == 27961
+    if degree == 2657:
+        assert D[9] == 27961
+    assert D[9].gcd(H) == one
     assert all(sum((C[21 + i] * r for i, r in q.items()), zero) == 0 for q in Q)
     # Independent monic Euclidean remainder. Use the 21 coefficients of the quotient.
     rem = [one * y for y in Y[:33]]
@@ -208,6 +216,7 @@ def field_witness():
     assert not any(rem[32 - i] for i in (11, 10, 9, 7))
     assert all(rem[32 - i] == r * rem[24] for i, r in [(6, A), (5, B), (3, chi)])
     # Hessian -res Y Q_i Q_j / T^2 over the finite etale algebra.
+    cols = Q
     J = [
         [
             -sum(
@@ -218,16 +227,16 @@ def field_witness():
                 ),
                 zero,
             )
-            for r in Q
+            for r in cols
         ]
         for q in Q
     ]
-    for i in range(7):
+    for i in range(dim):
         g, inv, _ = J[i][i].xgcd(H)
         assert g == one
-        for a1 in range(i + 1, 7):
+        for a1 in range(i + 1, dim):
             r = (J[a1][i] * inv) % H
-            for j in range(i, 7):
+            for j in range(i, dim):
                 J[a1][j] = (J[a1][j] - r * J[i][j]) % H
             assert not J[a1][i]
     print(
