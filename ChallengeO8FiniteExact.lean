@@ -198,8 +198,13 @@ open MAIS.O8PureMask
 noncomputable section
 namespace MAIS.CoinLine
 variable {L m : ℕ} {S : Net m} {η : ℝ}
+-- Preserve the exact original module-local proof name after combining definitions.
+theorem Large._proof_1 : Nat.AtLeastTwo ((1 : ℕ) + 1) :=
+  @Nat.instAtLeastTwoHAddOfNat (1 : ℕ) (@Nat.instNeZeroSucc (0 : ℕ))
+set_option linter.auxLemma false in
 def Large (L : ℕ) (η : ℝ) : Prop :=
-  2 * (L : ℝ) / Real.sqrt (1 + (L : ℝ)^2) ≤ η
+  (@OfNat.ofNat ℝ (nat_lit 2) (@instOfNatAtLeastTwo ℝ (nat_lit 2) Real.instNatCast Large._proof_1)) *
+    (L : ℝ) / Real.sqrt (1 + (L : ℝ)^2) ≤ η
 end MAIS.CoinLine
 end
 
