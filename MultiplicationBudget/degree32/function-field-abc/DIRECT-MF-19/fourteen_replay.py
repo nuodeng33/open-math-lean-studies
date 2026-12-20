@@ -2,13 +2,13 @@
 
 Requires Python 3.10+ and mpmath (tested with 1.3.0). Run
     python -B fourteen_replay.py
-The fixtures use 145 decimal places and both signs of tau and D_star.
+The first tests use 145 decimal places and both signs of tau and D_star.
+The second tests use 180 decimal places and both signs of I/tau at D_star=0.
 No project module is imported. This checks finite examples, independently
 of the exact polynomial identities and the implicit-function proof.
 """
 
 import mpmath as mp
-
 
 SIZE = 33
 FREE = {0, 1, 2, 4}
@@ -173,7 +173,7 @@ def replay_products(t, target, S, K, a, b, L, k, U, W, small, D0, Z, P, m, C):
     return first_guard, second_guard, max(errors), determinant
 
 
-def fixture(tau, side, branch):
+def fixture(tau, side, branch, *, second_order=False):
     bar_s = polynomial(*[rational((-1) ** i * (i + 1), 23) for i in range(15)], 0, 1)
     bar_s[14] = 99
     ratio = polynomial(*[rational(i - 6, 11) for i in range(16)])
@@ -181,6 +181,14 @@ def fixture(tau, side, branch):
     quartic = rational(11520 + 75264 + 77480 - 105968 + 24869, 96)
     ratio[11] = 3 * bar_s[12] / 4 + quartic - 2 * side
     transverse = side * rational(4, 10**6)
+    if second_order:
+        assert side == branch and abs(tau) == 10**6
+        bar_s = add(monomial(16), scale(-45, monomial(14)))
+        ratio = add(monomial(15), scale(rational(-565, 12), monomial(13)),
+                    scale(rational(-58915, 96), monomial(11)))
+        theta0 = mp.sign(tau) * rational(1, 10**7)
+        initial_d = theta0 * branch * rational(1031209387085, 369792)
+        transverse = tau * theta0 * initial_d
     remainder = scale(tau, ratio)
     remainder[14] = transverse
     target = add(multiply(bar_s, bar_s), remainder)
@@ -223,12 +231,13 @@ def fixture(tau, side, branch):
         weights = (4, 3, 1, 3, 3, 3, 3)
         return [value*(t*v)**pole/t**weight for value, pole, weight in zip(rows, poles, weights)]
 
-    u = v = mp.mpf(branch)
+    v = mp.mpf(branch)
+    u = -3*v if second_order else v
     P, Q = bar_s[14], ratio[13]
     a0 = 10*u*u + rational(73, 3)*u*v - rational(149, 12)*v*v
     u0 = 5*v*v*(2*u-v)/12
     r3 = (-3*bar_s[13]-6*P*u+17*P*v-12*Q*v+28*u*u*v-6*u*v*v+24*u*a0-24*v*a0)
-    start = (-v/2, u0, r3, u, v, a0, mp.mpf(side*2))
+    start = (-v/2, u0, r3, u, v, a0, initial_d if second_order else mp.mpf(side*2))
     root = mp.findroot(chart, start, tol=mp.mpf("1e-120"), maxsteps=30)
     return chart(*root, replay=True)
 
@@ -245,6 +254,14 @@ def main():
             for branch, result in ((1, first), (-1, second)):
                 print(tau, 2*side, branch, "|", *(mp.nstr(x, 9) for x in result))
     print("4 targets, 8 regular branches checked numerically, 16 ordered six-product evaluations.")
+    mp.mp.dps = 180
+    print("Second order at D*=0: tau sign(I/tau) | t G D guard1 guard2 max_error det_J14")
+    for tau in (10**6, -10**6):
+        for direction in (1, -1):
+            result = fixture(tau, direction, direction, second_order=True)
+            assert abs(result[0]**3 * 10**7 - mp.sign(tau)) < mp.mpf("0.001")
+            print(tau, direction, "|", *(mp.nstr(x, 9) for x in result))
+    print("4 second-order targets, 8 more ordered six-product evaluations.")
 
 
 if __name__ == "__main__":
