@@ -82,8 +82,8 @@ def allowed(m):
     return True
 
 
-def masks(pts):
-    for ray in OUTER:
+def masks(pts, outer):
+    for ray in outer:
         v = tuple(sum(x * y for x, y in zip(ray, p)) - ray[-1] for p in pts)
         assert max(v) == 0
         yield frozenset(i for i, r in enumerate(v) if r == 0)
@@ -91,16 +91,16 @@ def masks(pts):
         yield frozenset(i for i, p in enumerate(pts) if not p[j])
 
 
-def volumes():
-    pts = [m for m in rows() if allowed(m)]
-    assert len(pts) == 269
+def volumes(extra=(), outer=OUTER):
+    pts = [m for m in rows() if allowed(m) or name(m) in extra]
+    assert len(pts) == 269 + len(extra)
     assert pts[0] == (0,) * 7
     allpts = frozenset(range(len(pts)))
     assert all(
         all(not x or m[:j] + (x - 1,) + m[j + 1 :] in pts for j, x in enumerate(m))
         for m in pts
     )
-    faces = tuple(masks(pts))
+    faces = tuple(masks(pts, outer))
 
     @lru_cache(None)
     def cone(face, k):
@@ -143,13 +143,16 @@ def volumes():
                 assert any(edge <= h and not face <= h for h in faces)
         volumes.append(v)
     mu = sum((-1) ** (7 - i) * v for i, v in enumerate(volumes))
-    assert volumes == [1, 27, 331, 2320, 9786, 24584, 33889, 19733] and mu == 2657
+    if extra:
+        assert volumes == [1, 27, 334, 2358, 9977, 25055, 34451, 19990] and mu == 2667
+    else:
+        assert volumes == [1, 27, 331, 2320, 9786, 24584, 33889, 19733] and mu == 2657
     print("normalized volumes", volumes, "Newton number", mu, "simplices", simplices)
 
 
 def field_witness(degree=2657):
-    assert degree in (2657, 2655)
-    dim = 7
+    assert degree in (2657, 2655, 5292)
+    dim = 8 if degree == 5292 else 7
     p = 65521
     assert all(p % i for i in range(2, 257))
     data = [
@@ -170,6 +173,8 @@ def field_witness(degree=2657):
     if degree == 2655:
         chi = A * l + B * k - 2 * k * l
         theta = 2 * A * k * k * l - B * l * l - chi * k * k
+    elif degree == 5292:
+        theta = var.pop()
     a, b = A + k, B + l
     g = chi + A * l + B * k
     M, N = A + 2 * a, B + 2 * b
@@ -216,7 +221,7 @@ def field_witness(degree=2657):
     assert not any(rem[32 - i] for i in (11, 10, 9, 7))
     assert all(rem[32 - i] == r * rem[24] for i, r in [(6, A), (5, B), (3, chi)])
     # Hessian -res Y Q_i Q_j / T^2 over the finite etale algebra.
-    cols = Q
+    cols = Q + ([{3: 1}] if dim == 8 else [])
     J = [
         [
             -sum(
@@ -231,6 +236,26 @@ def field_witness(degree=2657):
         ]
         for q in Q
     ]
+    if dim == 8:
+        theta0 = 2 * A * k * k * l - B * l * l - chi * k * k
+
+        def quotient(y):
+            return h * (y[13] + k * y[11] + l * y[10]) + (theta - theta0) * y[9]
+
+        assert not quotient(D) % H
+        F = divide(D, 9)
+
+        def delta_m(q):
+            return [
+                -2
+                * sum(
+                    (r * F[n - 12 + i] for i, r in q.items() if n - 12 + i >= 0), zero
+                )
+                for n in range(14)
+            ]
+
+        J.append([quotient(delta_m(q)) % H for q in cols])
+        J[7][7] += D[9]
     for i in range(dim):
         g, inv, _ = J[i][i].xgcd(H)
         assert g == one
@@ -244,7 +269,9 @@ def field_witness(degree=2657):
         p,
         "squarefree degree",
         H.degree(),
-        "residues, remainder and Hessian PASS",
+        "residues, remainder and Hessian PASS"
+        if dim == 7
+        else "residues, remainder, quotient row and Jacobian PASS",
     )
 
 
