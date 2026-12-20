@@ -235,6 +235,34 @@ def contraction(eq, guess, w6):
     return x[5] - radius, x[5] + radius
 
 
+def check_last_three(D, L, K, M, T, YD, seeds):
+    S = {2: -T[-2], 1: -T[-3]}
+    base = add(YD, scale(-1, prod(M, M)), scale(K, prod(D, D)), scale(2, prod(D, S)))
+
+    def project(pol):
+        return [pol[j] - D[j] * pol[8] for j in (6, 5, 3)]
+
+    p = project(prod(L, L))
+    q = project(scale(2, add(prod(L, S), scale(-K, M), scale(K, prod(D, L)))))
+    r = project(add(prod(S, S), scale(K, base)))
+    assert p == [-4, 8, -4]
+    disc = [b * b - 4 * a * c for a, b, c in zip(p, q, r)]
+    det = sum(
+        p[i] * (q[(i + 1) % 3] * r[(i + 2) % 3] - q[(i + 2) % 3] * r[(i + 1) % 3])
+        for i in range(3)
+    )
+    boxes = [
+        [(-1623, -1622), (-4534, -4533), (24669, 24670), (-183608, -183607)],
+        [(2178, 2179), (10473, 10474), (-1764, -1763), (38271, 38272)],
+    ]
+    for seed, bounds in zip(seeds, boxes, strict=True):
+        x = [Q(z, 10**20) for z in seed]
+        for po, (low, high) in zip([*disc, det], bounds, strict=True):
+            err = radius_change(po, x, Q(1, 10**11))
+            assert low < po(*x) - err <= po(*x) + err < high
+    print("Last three discriminants and determinants on both boxes OK")
+
+
 def simultaneous():
     ring = fmpq_mpoly_ctx.get(["d4", "d2", "d1", "c", "beta", "K"], "lex")
     d4, d2, d1, c, beta, K = ring.gens()
@@ -288,6 +316,7 @@ def simultaneous():
     a, b = [contraction(eq, z, W[6]) for z in seeds]
     assert a[1] < b[0]
     print("Two disjoint negative-sheet solutions with G=0 OK")
+    check_last_three(D, L, K, M, T, YD, seeds)
 
 
 if __name__ == "__main__":
