@@ -212,6 +212,9 @@ def separation():
     assert d1.degrees()[0] <= 2
     d2 = head(d1, [1], 2)
     assert not d2.derivative(len(names) - 3)
+    for pol in (b, g0, d2):
+        # T28 in d2 is the independent ratio c, not the free Y4.
+        assert all(not pol.derivative(names.index(f"T{i}")) for i in range(14, 28))
     sample = sub(d2, A=one, B=one, k=zero, l=zero)
     assert sample == u**2 * (gs[names.index("T6")] - gs[names.index("T7")] - 1) * (
         c**2 / 3 + c + 1
