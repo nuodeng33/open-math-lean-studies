@@ -77,6 +77,23 @@ def axis(old, use_p):
             z = n - sum(a * h for a, h in zip(b, vec)) + b[18] - b[12 if use_p else 13]
             m = degree - sum(a * h for a, h in zip(b, wt))
             assert min(z, m) >= 0, (i, z, m)
+            if use_p:
+                # At the second scale N=s/a, a=sqrt(|y|), t/s^2 bounded.
+                e0 = z + b[12]
+                ay = b[2] + b[5] + b[18] + b[16] + b[14] + b[20] - int(i != 2)
+                lu = (
+                    b[1]
+                    + 2 * b[2]
+                    + b[6]
+                    + 2 * b[5]
+                    + 3 * b[18]
+                    + 2 * b[16]
+                    + 3 * b[14]
+                    - [3, 2, 1, 3, 3, 3, 4, 3, 3, 3][i]
+                )
+                es = 2 * e0 + lu + b[10]
+                ea = 2 * ay - lu
+                assert es == m and es + 2 * ea >= 0
             if m == 0 and not b[10]:
                 assert z == 0
                 parts[e] = c

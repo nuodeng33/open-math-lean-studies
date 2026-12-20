@@ -98,6 +98,8 @@ def initial(old, p_axis=False, keep_other=False):
                     es = 2 * e + lu + m[10]
                     ea = e - lu + 2 * ay
                     assert es == top - order - j and es >= 0
+                    # Also valid when t/s^2 = H*a/s^5 tends to zero.
+                    assert es + 2 * (ea - e) >= 0
                     if e:
                         assert es + 2 * ea >= 2
                     else:
