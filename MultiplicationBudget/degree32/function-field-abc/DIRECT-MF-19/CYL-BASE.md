@@ -32,6 +32,23 @@
 零有向数本身不能证明无逆。[J11](../J11/README.md) 是另一中心的正半纤维。
 本页在同一组高标签上同时处理两侧和有限部分，不对低部加有界假设。
 
+**加入正轴的两组比较。** [外侧根](CYL-OUTER.md) 和
+[五次项的中间区](CYL-MIDDLE.md) 把 (1) 进一步限制到
+\[
+ \begin{array}{ll}
+ 0.24<z<2.5,\\
+ 2.5\le z<3.6,&
+   \sqrt z<Y_0'<8.3-8(z-2.5)+1.9(z-2.5)^2,\\
+ 5.4<z<5.89,&
+   2.6<Y_0'<10,\quad 5.6<\xi<9.9 .
+ \end{array}                                                         \tag{1a}
+\]
+并且后两个窗口中 \(j=0,J_6=2\) 是必要的。
+确实在 \(z\ge2.5\) 且 \(J_{\rm cut}=-6\) 时，外侧根定理给
+\(J_6\ge2\)。所以必须有 \(j=0\)，再用中间区定理即得。
+特别是 \(z\ge5.89\) 或 \(3.6\le z\le5.4\) 的两段都已覆盖，
+仍允许其它所有余式互相独立地变化。
+
 ## 2. 同一归一化处理正负余式
 
 使用 [上游勘误后的有向公式](https://github.com/nuodeng33/open-math-lean-studies/blob/ebd7f53001554bc0566b20fc881f3adabeaf2797/MultiplicationBudget/degree32/synthesis/a-index-audit.md)
