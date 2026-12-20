@@ -1,0 +1,38 @@
+MF-25. Cubic transverse directions. Windows x86_64.
+Python 3.12.14, python-flint 0.9.0, SymPy 1.14.0, Clang 22.1.4.
+Working directory: MultiplicationBudget/degree32/function-field-abc.
+The local toolchain and scratch paths are abbreviated as $dir and $out.
+The first path is the Lean 4.33.1 Windows distribution used solely for clang
+and its libraries. This is not a Lean proof.
+
+& "$dir/bin/clang.exe" -O3 -fno-fast-math -ffp-contract=off -DTUBE_BARE -std=c++17 -Wall -Wextra -fno-exceptions -fno-rtti -shared -o "$out/replay.dll" DIRECT-MF-19/cubic_tube.cpp -fuse-ld=lld -L"$dir/lib" -nostdlib "-Wl,--entry,DllMain" "$dir/lib/clang/22/lib/windows/libclang_rt.builtins-x86_64.a" -lmsvcrt -lmingw32 -lmingwex -lkernel32
+Exit code 0.
+
+python -B -X utf8 -u DIRECT-MF-19/cubic_cover.py "$out/replay.dll" --workers 5
+Two divisions, four pivots, 11 rows and all 121 derivatives checked.
+Six closed partitions: 16146 leaves to validate, outside cone [0, 24, 169, 36, 164, 475]
+0 2649 verified, 2649 with fourth-gate guard; 0 excluded by sign.
+1 710 verified, 710 with fourth-gate guard; 24 excluded by sign.
+2 2240 verified, 2240 with fourth-gate guard; 169 excluded by sign.
+3 870 verified, 870 with fourth-gate guard; 36 excluded by sign.
+4 2115 verified, 2115 with fourth-gate guard; 164 excluded by sign.
+5 7562 verified, 7562 with fourth-gate guard; 475 excluded by sign.
+Full coverage verified. 16146
+Exit code 0.
+
+python -B -X utf8 DIRECT-MF-19/cubic_lift.py
+Physical division, both upper carries, the flag and the guard checked.
+Exit code 0.
+
+python -B -X utf8 DIRECT-MF-19/a_lift.py
+Both physical changes of basis and the free readout correction checked.
+Seven equations and the unshifted square16 normalization verified.
+Quintic, guards and signed pivot verified.
+Unit ell: two row jets, two pivots and the sextic checked.
+Critical u-axis: quadratic, 19/24 odd part and Jacobian checked.
+Combined leading rows, triangular graph and exceptional p=q=0 control verified.
+Jacobian at the endpoint, orders 10,11,12,13 and S6,S5,S4,S3 pivots checked.
+Normalized R5,R6 slopes and high pivots verified.
+First forms and both extra columns checked.
+Seven-row equations, L, and all five direction scalings checked.
+Exit code 0.
