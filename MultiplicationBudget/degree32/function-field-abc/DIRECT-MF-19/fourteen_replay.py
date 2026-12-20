@@ -252,6 +252,15 @@ def main():
             first, second = (fixture(tau, side, branch) for branch in (1, -1))
             assert first[1] * second[1] < 0 and first[-1] * second[-1] < 0
             for branch, result in ((1, first), (-1, second)):
+                # FOURTEEN-JUMP (4). For this fixture u=v=branch and
+                # 256*u**2-4*u*v+359*v**2 = 611 at the center.
+                # The raw Jacobian is the scaled one divided by t**160.
+                t, det = result[0], result[-1]
+                theta = t**3
+                q_lead = mp.sqrt(theta**3*tau/4)
+                scaled_j = theta**12 * det / (t**160 * 2**17 * q_lead)
+                expected = rational(-611*2*side*tau**7, 16*branch)
+                assert abs(scaled_j/expected - 1) < rational(1, 300)
                 print(tau, 2*side, branch, "|", *(mp.nstr(x, 9) for x in result))
     print("4 targets, 8 regular branches checked numerically, 16 ordered six-product evaluations.")
     mp.mp.dps = 180
