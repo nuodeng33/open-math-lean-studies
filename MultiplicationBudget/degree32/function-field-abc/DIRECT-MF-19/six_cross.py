@@ -28,9 +28,9 @@ def residual(y):
     return tuple((f[d] - square(d)) % P for d in (15, 14))
 
 
-def q0_arc(base, vel):
-    """Second-order curve in the Q0 chart, with t the running parameter."""
-    z = [nmod_poly([a, b], P) for a, b in zip(base, vel, strict=True)]
+def q0_arc(base, vel, *higher, order=3):
+    """Q0 Taylor curve with t running, truncated modulo t**order."""
+    z = [nmod_poly(list(coeffs), P) for coeffs in zip(base, vel, *higher, strict=True)]
     t = nmod_poly([0, 1], P)
     M = z[:15] + [0, 1]
     x, y, z11 = M[14], M[13], M[11]
@@ -57,7 +57,7 @@ def q0_arc(base, vel):
         2 * u * w * c + r * dd,
     ]
     assert flag[1][0] == (2 * Q * Q * b)[0] != 0
-    inv = flag[1].inverse_series_trunc(3)
+    inv = flag[1].inverse_series_trunc(order)
     corr = {k: eta * value * inv for k, value in zip((8, 6, 5, 3), flag, strict=True)}
     prod = original["prod"]
     return [
@@ -67,7 +67,7 @@ def q0_arc(base, vel):
             + (lam * N[k] if k < len(N) else 0)
             + corr.get(k, 0)
         )
-        % (t**3)
+        % (t**order)
         for k in degrees
     ]
 
