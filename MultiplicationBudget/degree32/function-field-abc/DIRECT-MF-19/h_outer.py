@@ -51,6 +51,8 @@ def weights(p_axis):
     R = [5, 0, 5, 5, 4, 5, 4, 4, 3, 4, 3, 3, 2]
     h = [0] * 7 + S + R
     count = 0
+    # Additional q-axis estimate with S13 normalized to +1 or -1.
+    margin = []
     for i, row in enumerate(rows):
         f = row.compose(*a)
         if i == 2:
@@ -67,11 +69,22 @@ def weights(p_axis):
                 assert j >= 0 and j % 2 == 0
             else:
                 j = m[20]
+            if not p_axis and e:
+                # Dp, Dq, b*, T and y have their own scales.
+                size = sum(
+                    m[k] * (23 - k if k < 22 else 51 - k)
+                    for k in range(7, 35)
+                    if k not in (14, 16, 17, 18, 20)
+                )
+                margin.append(22 * e + 33 * m[20] + 11 * m[16] - size - 6 * int(i == 2))
             v = 2 * m[21] + 3 * j
             if not e:
                 assert v <= d
             else:
                 assert v + d * int(i == 2) <= c * e
+    if not p_axis:
+        assert min(margin) == 9
+        print("Normalized q-axis secondary margin:", min(margin))
     print("p" if p_axis else "q", "simultaneous weights checked on", count, "terms.")
 
     # Corollary for M growing with x,y,H bounded and y bounded away from 0.
