@@ -9,8 +9,9 @@
 \]
 这里 \(\epsilon>0,\ \sigma\ne0,\ (m,n)\ne(0,0)\)。
 与 [有界半差十次页](BOUNDED-TEN.md) 的区别是另外三个标签也在移动。
-两类实支的半差首项都满足 \(|q|\asymp\epsilon\)，
-且半差的十次项趋于非零数。
+在 \(m\ne0\) 时两类实支的半差首项都满足 \(|q|\asymp\epsilon\)。
+在 \(m=0\) 时下述变斜率支满足 \(|q|\asymp\epsilon^2\)。
+半差的十次项趋于非零数。
 
 **变斜率实支。** 先任意给定 \(m,n,\sigma\) 如上。
 对一般 \(\mathcal H^\circ\)，任意有限 \(C_0\) 及一切充分小的
@@ -18,7 +19,7 @@
 \[
  \begin{cases}
   6+\mathbf 1_{\sigma A_9\tau<0}-\mathbf 1_{\sigma<0}, &m\ne0,\\
-  6,&m=0 .
+  5,&m=0\quad(\text{避开所有截距时至少六个}).
  \end{cases}                                                         \tag{2}
 \]
 实际可按本文给出的实中心逐个计入。中心复数目在两行分别为 263、236。
@@ -52,9 +53,9 @@
 记 \(h=D\sigma w^2\)。在 \(\epsilon=0\) 这两行是
 \[
  m=Dn+2D\sigma w+\eta,\qquad
- ym=yDn+2D(y-3b)\sigma w+B\eta .
+ ym=BDn+2D(y-3b)\sigma w+B\eta .
 \]
-行列式非零，解得 \(w=2(mv-n)/\sigma,\ \eta=m-Dn-2D\sigma w\)。
+行列式非零，解得 \(w=2mv/\sigma,\ \eta=m-Dn-2D\sigma w\)。
 其余行在零处相对于基底只有第八、五项的增加
 \[
         Z_8=h+2Dnw+w\eta,\qquad
@@ -65,12 +66,12 @@
 因此在原十次形状方程中将 \(R_8,R_5\) 分别减去 \(Z_8,Z_5\) 即可。
 根式第十一、十三行不变。第十二、十五行分别增加
 \[
- \boxed{\quad \frac{vZ_8}{2}=-\frac{(mv-n)(mv-3n)}{\sigma},
+ \boxed{\quad \frac{vZ_8}{2}=-\frac{mv(mv-n)}{\sigma},
  \qquad \frac v2\left(Z_5-\frac{y+B}2 Z_8\right)
-                  =\frac{b(mv-n)(3mv-5n)}{\sigma} .\quad}           \tag{3}
+                  =\frac{bmv(3mv-n)}{\sigma} .\quad}           \tag{3}
 \]
 四个原主元对 \(R_9,R_8,R_7,R_5\) 仍为 \(-v/2\)。
-故形状上的附加非零条件 \(b(5B-y)(3B-y)(mv-n)\ne0\)
+故形状上的附加非零条件 \(b(5B-y)(3B-y)\ne0\)
 只是一般标签的开条件。具体地，在通用关联中可自由取形状
 \((a,B,c,v)\)，再解这四个标签，故各个坏集维数严格下降。
 
@@ -95,7 +96,7 @@
   后者更高，均高于分母的 12 阶。第二组 \(v=\delta^{-7}\)
   将第四行再除 \(w_1\)，额外项的阶至少为 11，
   高于分母的 4 阶。两组原隐式主元皆保持，计数不变。
-* 若 \(m=0\)，两项只是常数与 b 的常数倍。固定 v、零端、
+* 若 \(m=0\)，两项都为零。固定 v、零端、
   无穷端前两组仍同上。第三组改用原
   [十次 236 次页 §4](https://github.com/nuodeng33/open-math-lean-studies/blob/ebd7f53001554bc0566b20fc881f3adabeaf2797/MultiplicationBudget/degree32/synthesis/a-ten-limits.md)
   的 \(w_1\) 有限非零图。正规化后的新增两项均为 \(O(t_1^6)\)，
@@ -103,8 +104,14 @@
 
 因此两类计数为所述 263 与 236，正尺度有向数即 (2)。
 形状的简单根、六个高位三角主元和 §1 的两个主元给出解析提升。
-一般标签上 \(w\ne0\)，故在充分小的正 \(\epsilon\) 上可以回到两门守卫非零
-的实际图。对固定这样的 \(\epsilon\)，(1) 对四个自由参数的变换可逆，
+当 \(m\ne0\) 时 \(w\ne0\)，故在充分小的正 \(\epsilon\) 上可以回到两门守卫非零
+的实际图。若 \(m=0\)，在原来乘过 \(\epsilon\) 的第三行再减去
+B 倍第六行。零截面的 w 主元是 \(2Db\sigma\)，故
+\(w=\epsilon(C_0-e_i)/(2Db\sigma)+O(\epsilon^2)\)，
+因在 \(w=0\) 时两行之差恰为 \(\epsilon(C_0-e_i)\)
+（差按目标减实际输出），见[零方向](ZERO-TILT.md)。
+一般的截距互异，故最多丢一个中心。
+这里使用的是消去其它变量后的零截面，六次读出可随 \(\epsilon\) 改动。对固定这样的 \(\epsilon\)，(1) 对四个自由参数的变换可逆，
 隐解对所有高低目标都光滑，完整图满秩。
 
 ## 3. 固定斜率的显式三次式
@@ -131,24 +138,27 @@
 \[
  h=D\sigma w^2,\qquad U=w(m-Dn),\qquad Z'=Z-2Dnw.
 \]
-因 \(G_1-yG_4=2\phi\)，其中 G 是交线页 §2 的一阶导数，
-二次槽对第三项组合的贡献消失。剩余三式为
+沿 \(b=tr\) 有
+\(L_1/D=y+t(2U_5-2xy-4r)+O(t^2)\)，
+\(L_4/D=1+2(\gamma-x)t+O(t^2)\)，\(L_6/D=2t+O(t^2)\)。
+特别 \(L_1-yL_4-\phi L_6\) 的一次系数为 \(-4Dr\)，
+因零阶的 B 也随 t 变化。剩余三式为
 \[
-       Z'=h+(T+J)W,\quad U=2h+TW,\quad C=(2J-3T)h-2T^2W.            \tag{4}
+       Z'=h+(T+J)W,\quad U=2h+TW,\quad C=(2J-3T)h-2T^2W-2(T-J)Dnw.            \tag{4}
 \]
-前两式配合第三式，给
+记 \(V=w(m+Dn)\)。前两式配合第三式，给
 \[
- T=\frac{JU-C}{Z'+U},\qquad W=\frac{Z'-U+h}{J},\qquad
-          (2JZ'+3JU-C)h=C(Z'-U)+2JU^2.
+ T=\frac{JV-C}{Z+U},\qquad W=\frac{Z-V+h}{J},\qquad
+          J(U-2h)(Z+U)-(JV-C)(Z-V+h)=0.
 \]
-前两个解回量分别来自 \(C=JU-T(Z'+U)\) 及第一、二式之差。
-只要 \(J(Z'+U)\ne0\)，上述三式与 (4) 通过可逆消元互推。
+前两个解回量分别来自 \(C=JV-T(Z+U)\) 及第一、二式之差。
+只要 \(J(Z+U)\ne0\)，上述三式与 (4) 通过可逆消元互推。
 代入 w 后即
 \[
  \boxed{\quad
- C Z-C(m+Dn)w+
- [2J(m-Dn)^2-D\sigma(2JZ-C)]w^2
-       -JD\sigma(3m-7Dn)w^3=0 .\quad}                              \tag{5}
+ C Z-[C(m+Dn)+2JDnZ]w+
+ [2J(m^2+D^2n^2)-D\sigma(2JZ-C)]w^2
+       -JD\sigma(3m-Dn)w^3=0 .\quad}                              \tag{5}
 \]
 
 在联合一般标签上，三次式有三个简单的非零复根。

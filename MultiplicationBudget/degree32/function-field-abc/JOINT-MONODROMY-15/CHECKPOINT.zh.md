@@ -4,6 +4,27 @@
 完整的共同实缺口还没有找到，也没有证明三图联合稠密。
 本轮成果为经典证明和精确运算。未把整条依赖链形式化为 Lean。
 
+## 2026-12-20　更正变斜率的二次槽响应和固定斜率的移动项
+
+本段取代 `11c792ad` 至 `72a4be34` 涉及二次槽的旧公式。
+在 [过渡页](../DIRECT-MF-19/TEN-TRANSITION.md) 的第 3 行，
+\(S_2\) 的系数应为 \(BD\)，原稿误作 \(yD\)。
+横向页相应改成 \(\sigma w=2(mv+pv/(y-B))\)。
+固定斜率 \(b=tr\) 还要在第三行保留 \(-4rDnw\)，
+三次式的最高项应是 \(-JD\sigma(3m-Dn)w^3\)。
+已直接从 \(U^2/S\) 的卷积重验，补入 `ten_transition.py`。
+修正后 263、236、361、343 的一般形状次数及实度公式不变。
+
+当 \(m=p=0\) 且两个低余式有界时，
+变斜率支 \(|q|\) 的一致可达尺度为 \(\epsilon^2\)，
+原先的一阶说法撤回。更普遍地，[零方向](../DIRECT-MF-19/ZERO-TILT.md)
+在 \(Z=1+|R_6|+|R_3|,\ Z(Z+|S_2|)\le\delta |S_0|\)
+给至少八个有序正则真逆，\(|q|\asymp Z/|S_0|\)。
+相对缩放后的有限截距可使某一支正好在 q 零处，未计为真逆。
+`ten_transition.py`、`transverse_ten.py`、`uniform_tilt.py`、
+`three_shapes.py`、`four_normals.py`、`bounded_ten.py`、
+`cross_lines.py`、`tilted_ten.py` 实跑通过。纠错不计新成果。
+
 ## 2026-12-20　三次与六次余式独立增长的十次实度
 
 [全部横向](../DIRECT-MF-19/TRANSVERSE-TEN.md) 取消 \(R_3-yR_6\) 小比例限制。

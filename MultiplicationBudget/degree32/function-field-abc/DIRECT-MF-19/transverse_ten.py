@@ -18,31 +18,27 @@ if not __debug__:
 def readout():
     v, m, n, p, B, y, w, sigma = s.symbols("v m n p B y w s")
     b = (y - B) / 4
-    W = 2 * (m * v - n) + p * v / (2 * b)
+    W = 2 * m * v + p * v / (2 * b)
     g = w * (m * v + n - sigma * w) / 2
     i = b * w * (2 * sigma * w - m * v - n) / 2
     eta = m - n / v - 2 * sigma * w / v
     assert (
         s.cancel(
-            (n * y / v + 2 * (y - 3 * b) * sigma * w / v + B * eta - y * m - p).subs(
+            (n * B / v + 2 * (y - 3 * b) * sigma * w / v + B * eta - y * m - p).subs(
                 w, W / sigma
             )
         )
         == 0
     )
-    j = (m * v + n) * ((y - B) * (m * v - n) + p * v) / 4
+    j = (m * v + n) * ((y - B) * m * v + p * v) / 4
     assert s.cancel(sigma * (i + 2 * b * g).subs(w, W / sigma) - j) == 0
     d = p * v / (y - B)
     assert (
-        s.cancel(
-            sigma * g.subs(w, W / sigma) + (m * v - n + d) * (m * v - 3 * n + 2 * d)
-        )
-        == 0
+        s.cancel(sigma * g.subs(w, W / sigma) + (m * v + d) * (m * v - n + 2 * d)) == 0
     )
     assert (
         s.cancel(
-            sigma * i.subs(w, W / sigma)
-            - b * (m * v - n + d) * (3 * m * v - 5 * n + 4 * d)
+            sigma * i.subs(w, W / sigma) - b * (m * v + d) * (3 * m * v - n + 4 * d)
         )
         == 0
     )
