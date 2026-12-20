@@ -64,12 +64,17 @@ def initial(old, p_axis=False):
     wt[18], wt[14], wt[slope] = -6, -3, -2
     # The other slope is o(1). It has no prescribed rate.
     parts = []
-    for f, top in zip(rows, [12, 22, 26, 21, 39, 39, 38, -3, 3, 3]):
+    v = [2, 3, 2, 3, 6, -1, 0] if p_axis else [2, 2, 3, 3, 6, 0, -1]
+    for f, top, n in zip(
+        rows, [12, 22, 26, 21, 39, 39, 38, -3, 3, 3], [5, 8, 9, 8, 14, 14, 14, 0, 2, 2]
+    ):
         out = {}
         for m, c in f.terms():
             order = sum(i * j for i, j in zip(wt, m))
             assert order <= top
             if order == top and m[other] == 0:
+                # Net exponent of t/N^3 after the definition of V.
+                assert n - sum(i * j for i, j in zip(v, m)) + m[18] - m[10] == 0
                 out[m] = c
         parts.append(old.gg.symbols(sh.ctx.from_dict(out)))
     k, u, w, ell, g, beta, p = old.names[:7]
