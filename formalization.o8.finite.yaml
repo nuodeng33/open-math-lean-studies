@@ -1,0 +1,42 @@
+version: "v0.4"
+project:
+  name: "Finite decisions in the coin-line ReLU model"
+  description: "The finite-time laws, strict decision tests and probability certificates, and the named positive-diversity results for the original coin-line ReLU model."
+  authors:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  responsible_maintainers:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  license: "Apache-2.0"
+repository:
+  role: "substantive-development"
+classification:
+  arxiv: ["cs.LG", "math.ST"]
+  msc2020: ["68T05"]
+sources:
+  - title: "Finite decisions in the coin-line ReLU model"
+    authors: ["Minrui Xu"]
+    id: "https://doi.org/10.5281/zenodo.25085779"
+    type: "preprint"
+    relationship: "formalizes"
+related_formalizations:
+  - id: "https://github.com/nuodeng33/open-math-lean-studies/tree/2947db182af32c601b7e6027716aa203036a8cd2/NeuralNetworkResearch/release/lean-2026-12-16/mais-o8-finite-decisions"
+    relationship: "adapts"
+    note: "Pinned 98-source Lean 4.24 reproduction. This port uses Lean 4.37.0-rc1 and the same 23 exported verification endpoints."
+status:
+  scope: "All 23 original Paper endpoints; not the separate parity paper, an unrestricted positive-diversity limit, or other supplementary numerical tables."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI"
+      tool_setup: "Pinned Lean/Mathlib source replay, statement audit, and Comparator packaging"
+  notes: "AI-assisted formalization, verification, and adaptation under author direction."
+fidelity:
+  divergences: "The independent statement-only Challenge is not imported by the Solution. Conditional single-live results preserve the original hypotheses. The basin bound is not an overall success probability."
+review:
+  status: "author-verified"
+  notes: "Prior author reproduction and local checked port of 98 original Lean modules. The separate original 23 printed target types matched. Official full reusable preflight is not yet claimed."

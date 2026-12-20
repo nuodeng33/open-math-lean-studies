@@ -1,0 +1,16 @@
+name = "MAISO8FinitePalomar"
+version = "0.1.0"
+defaultTargets = ["MAISO8Finite"]
+
+[[lean_lib]]
+name = "MAISO8Finite"
+roots = ["Paper"]
+
+[[lean_lib]]
+name = "MAISO8FiniteChallenge"
+roots = ["ChallengeO8FiniteExact"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
