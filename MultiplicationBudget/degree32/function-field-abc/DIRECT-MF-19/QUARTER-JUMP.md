@@ -91,15 +91,15 @@
 除已经处理的三项外，只须保证固定次数的一元式根简单，
 相应的判号量非零。上述 50 点要求也可用乘法行列式检验：
 取 [原程序](https://github.com/nuodeng33/open-math-lean-studies/blob/ebd7f53001554bc0566b20fc881f3adabeaf2797/MultiplicationBudget/degree32/synthesis/a_index_zero.py)
-`lcalc(pt, True)</BT> 的两式 g、b，要求
+`lcalc(pt, True)` 的两式 g、b，要求
 \(\deg g=50,\ \gcd(g,g'b)=1\)。g 无重即给 50 个不同的 l，
 每个交点长度一。b 是以 \(B_0\) 替换最后一行后的行列式。
 若交点上 \(B_0=W=0\)，五行都被在该点求值的非零列消去，必有 b 为零。
 故上述测试足够。
 
 [精确程序](quarter_jump.py) 在 \(d=0\) 上取上游
-`data(44)</BT> 并改 \(S_7=477/16\)，同时验证上述条件、
-\(c\ne0\)、九次式的简单性与判号，以及 `gc</BT>、`others</BT>
+`data(44)` 并改 \(S_7=477/16\)，同时验证上述条件、
+\(c\ne0\)、九次式的简单性与判号，以及 `gc`、`others`
 用到的保次和非消失条件。另三个有理点也通过。
 这些都是清分母后的有限个多项式非消失条件。
 \(d=0\) 是关于 \(S_7\) 的多项式图，故这些条件同时给出其上稠密一般集。
