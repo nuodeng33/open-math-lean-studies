@@ -18,7 +18,7 @@ x, y = ring.gens()
 scale = 10**6
 
 
-def initial(old, p_axis=False):
+def initial(old, p_axis=False, keep_other=False):
     """Both anisotropic weight limits, keeping the other slope at weight zero."""
     import a_shift_high as sh
 
@@ -35,9 +35,10 @@ def initial(old, p_axis=False):
         + y0 * x0**3 / 32
         + x0 * args[16] / 2
     )
-    args[10] = 2 * sh.S[3] - sh.M.compose(*args).subs(
-        {i: 0 for i in (5, 6, 14, 16, 17, 18)}
-    )
+    cut = (5, 6, 14, 16, 17, 18)
+    if keep_other:
+        cut = (5, 6, 14, 16 if p_axis else 17, 18)
+    args[10] = 2 * sh.S[3] - sh.M.compose(*args).subs({i: 0 for i in cut})
     assert args[10].derivative(10) == 1
     rows = list(sh.ee)
     rows[4] = sh.mix
@@ -62,19 +63,48 @@ def initial(old, p_axis=False):
         slope, other = 17, 16
     wt += [0] * 28
     wt[18], wt[14], wt[slope] = -6, -3, -2
-    # The other slope is o(1). It has no prescribed rate.
+    # With keep_other, the other slope can stay bounded away from zero.
     parts = []
     v = [2, 3, 2, 3, 6, -1, 0] if p_axis else [2, 2, 3, 3, 6, 0, -1]
-    for f, top, n in zip(
-        rows, [12, 22, 26, 21, 39, 39, 38, -3, 3, 3], [5, 8, 9, 8, 14, 14, 14, 0, 2, 2]
+    for row_id, (f, top, n) in enumerate(
+        zip(
+            rows,
+            [12, 22, 26, 21, 39, 39, 38, -3, 3, 3],
+            [5, 8, 9, 8, 14, 14, 14, 0, 2, 2],
+        )
     ):
         out = {}
         for m, c in f.terms():
             order = sum(i * j for i, j in zip(wt, m))
             assert order <= top
+            j = n - sum(i * e for i, e in zip(v, m)) + m[18] - m[10]
+            if keep_other:
+                assert 0 <= j <= top - order
+                assert order < top or not m[other]
+                if p_axis:
+                    # s=sqrt(abs(Dp)), a=sqrt(abs(y)), t=(H/s**5)*s**2*a*unit.
+                    e = j + m[10]
+                    ay = m[2] + m[5] + m[18] + m[16] + m[14] + m[20] - int(row_id != 2)
+                    lu = (
+                        m[1]
+                        + 2 * m[2]
+                        + m[6]
+                        + 2 * m[5]
+                        + 3 * m[18]
+                        + 2 * m[16]
+                        + 3 * m[14]
+                        - [3, 2, 1, 3, 3, 3, 4, 3, 3, 3][row_id]
+                    )
+                    es = 2 * e + lu + m[10]
+                    ea = e - lu + 2 * ay
+                    assert es == top - order - j and es >= 0
+                    if e:
+                        assert es + 2 * ea >= 2
+                    else:
+                        assert ea >= 0 and not es
             if order == top and m[other] == 0:
                 # Net exponent of t/N^3 after the definition of V.
-                assert n - sum(i * j for i, j in zip(v, m)) + m[18] - m[10] == 0
+                assert j == 0
                 out[m] = c
         parts.append(old.gg.symbols(sh.ctx.from_dict(out)))
     k, u, w, ell, g, beta, p = old.names[:7]
