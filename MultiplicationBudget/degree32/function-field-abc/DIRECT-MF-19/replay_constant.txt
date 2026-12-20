@@ -1,0 +1,98 @@
+Python 3.12.14 python-flint 0.9.0 SymPy 1.14.0
+Pinned helper modules ebd7f53001554bc0566b20fc881f3adabeaf2797
+
+== division.py ==
+division, linear pivots, product, two tilts OK
+weighted limit, both original gates, S4 and S0 OK
+S2 sample at a=b=0: resultant 75, two base lengths 19, squarefree remainder 37
+S1 sample at a=b=0: resultant 75, two base lengths 19, squarefree remainder 37
+
+== constant_fibre.py ==
+two complementary remainders and all growth bounds OK
+T=0 stationary sextic, 3 linear pivots, constant -1/16 OK
+balanced quartet and sextic support OK
+unique balanced centre, signs and guards OK, coefficient [-0.01204101 +/- 3.07e-9]
+
+== constant_axis.py ==
+Both vanishing-flag directions excluded by leading systems.
+Degenerate axis: initial Jacobian pivots and both S7 slopes OK.
+Two S0/K^2 limits sum to 19/10.
+
+== resonant_fibre.py ==
+weighted Taylor equations at r=1/2 OK
+degree 12, opposite end signs, separation and simplicity OK
+both original guards and coefficient of S0/K^3 OK
+
+== constant_poles.py ==
+Pivots, quadratic coefficients, old coordinates, guards OK
+Both vanishing-flag directions excluded by leading systems.
+Compact K permits the same escape exclusions.
+Two g-pole examples and one finite k-zero example OK
+Two orientation changes and the three low pivots OK
+
+== constant_escape.py ==
+Seven equations and the unshifted square16 normalization verified.
+E0..E7 linked. S0 occurs only in E4, with coefficient -k.
+Oversized u: Newton weights and final coefficient -29/4.
+Large L: maximal minors and two pole coefficients.
+Linear dominant, bounded L: line, pivot and weights 11/10/12.
+Quadratic dominant, bounded L: g pole and entire residual line.
+Quadratic endpoint: four rows, Q chart and three two-column ranks.
+Mixed finite chart: two 28th powers, c^2=0.
+
+== constant_orientation.py ==
+all eight division rows reduced to FOURTEEN, including orientation
+linear pivots and sign permutations OK
+sample K orientations: [-1, -1, 1, -1, 1] height-weighted sum: -1
+
+== large_thin.py ==
+Seven equations and the unshifted square16 normalization verified.
+Large L: extended weights, leading rank and pole checked.
+Large L: exact first differential (0,0,p*r0) and all weights through 8.
+Finite L: weight 9, complementary row to weight 12, and linear pivots.
+Signed changes, k and constant asymptotic checked.
+
+== large_core.py ==
+Monomial, large L: exact branch and residual t*kappa.
+Common matrix, g pole, large L and zero-amplitude point OK.
+Columns 1,2,4 have rank three for X nonzero: resultant gcd X^12.
+
+== large_annulus.py ==
+no mixed or linearized g pole / zero vector
+u=0: first two columns independent, finite rank drop for three
+u != 0: residual first column nonzero
+finite projection of all limiting even-axis zeros with u K != 0
+
+== core_branches.py ==
+Displacement bounds and g pole: linear
+Displacement bounds and g pole: quadratic
+Two vanishing-amplitude rank tests OK.
+Degree 12 excluded; 54 simple candidates, ten real.
+X h det k Z contribution [(1, -1, -1, -1, -1, 1), (1, -1, -1, -1, 1, -1), (1, -1, -1, -1, 1, -1), (1, 1, 1, -1, 1, -1), (-1, -1, 1, -1, -1, 1)]
+Large L, rho orders through 4, full t: linear
+Large L, rho orders through 4, full t: quadratic
+
+== small_constant.py ==
+high centre, tangent, original guards OK
+two cubics, S0 coefficient, six independent parameters OK
+two squarefree degree-13 eliminants, both with five real roots in test
+
+== small_flags.py ==
+high centre, tangent, original guards OK
+two cubics, S0 coefficient, six independent parameters OK
+Uniform bounds, pivots and large-g exclusions OK
+Small-u,w and comparable single-axis heads OK
+Both ordinary large axes OK
+Degenerate large-u axis and its two possible signs OK
+Bounded L: sextic and two R11 slopes OK
+Both balanced centres and p=0 continuation OK
+Gamma=3/2 sextic, chart signs and slopes OK
+Small-K resonance, guards and orientation OK
+
+== pole_sum.py ==
+Exact rows, K derivatives, and Jc = -J4 at three centers OK.
+Affine p=beta=0: determinant pivots and cubic coefficients OK.
+Two balanced, two quadratic, and the linear direction checked.
+
+All 14 local arithmetic checks completed.
+The global arguments and prior results cited in the text are not machine-checked by this driver.
