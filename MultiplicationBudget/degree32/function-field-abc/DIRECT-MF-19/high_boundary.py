@@ -70,3 +70,13 @@ assert (
 Y22 = t[10] - 3 * t[8] * t[2] / 4 + 91 * t[4] * t[2] ** 3 / 512 - 273 * t[2] ** 5 / 4096
 assert not Y22.subs({**wall, c[3]: 0, c[10]: -c[2] * c[8]}).expand()
 print("Derivative entries and the seventh ordinary Y22 condition checked.")
+
+# Compare the remaining odd coordinates on the deep intersection.
+at_y0 = {**wall, c[3]: 0}
+assert not (s[11] - 2 * f[11]).subs(at_y0).expand()
+assert not (t[11] - 2 * s[11]).subs(at_y0).expand()
+assert not (t[13] - 2 * M0).subs({**at_y0, c[11]: 0}).expand()
+assert not (s[9] - b - x * s[7] / 2).subs(c[3], 0).expand()
+assert not (s[7] - 2 * Dp).subs(c[3], 0).expand()
+assert not (tmp[13] - s[13] + x * s[11] / 4).subs(at_y0).expand()
+print("Six ordinary odd vanishings and the boundary derivative at y=0 checked.")
