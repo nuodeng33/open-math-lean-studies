@@ -58,3 +58,15 @@ assert (
 assert not (t[13] - 5 * t[2] * t[11] / 8 - 2 * M0).subs({**wall, c[3]: 0}).expand()
 assert res.diff(c[13]) == 3
 print("Projected residue, Y^(3/8), and the additional ordinary Y19 condition checked.")
+
+assert not (f[10] - 2 * (c[10] + c[2] * c[8])).subs(wall).expand()
+assert not (f[11] - 2 * (c[11] + c[3] * c[8])).subs(wall).expand()
+assert (
+    not (res - 3 * (c[13] - 2 * c[2] * c[3] * c[8]))
+    .subs(wall)
+    .subs({c[10]: -c[2] * c[8], c[11]: -c[3] * c[8]})
+    .expand()
+)
+Y22 = t[10] - 3 * t[8] * t[2] / 4 + 91 * t[4] * t[2] ** 3 / 512 - 273 * t[2] ** 5 / 4096
+assert not Y22.subs({**wall, c[3]: 0, c[10]: -c[2] * c[8]}).expand()
+print("Derivative entries and the seventh ordinary Y22 condition checked.")
