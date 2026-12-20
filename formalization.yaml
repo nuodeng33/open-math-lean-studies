@@ -25,7 +25,7 @@ related_formalizations:
     relationship: "adapts"
     note: "Pinned 98-source Lean 4.24 reproduction. This port uses Lean 4.37.0-rc1 and the same 23 exported verification endpoints."
 status:
-  scope: "All 23 original Paper endpoints; not the separate parity paper, an unrestricted positive-diversity limit, or other supplementary numerical tables."
+  scope: "All 23 original Paper endpoints plus the two supporting termination proof contracts used in the executable probability specifications; not the separate parity paper, an unrestricted positive-diversity limit, or other supplementary numerical tables."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
