@@ -1,0 +1,45 @@
+$ python -B b_seven.py
+normalized volumes [1, 27, 331, 2320, 9786, 24584, 33889, 19733] Newton number 2657 simplices 3085
+prime 65521 squarefree degree 2657 residues, remainder and Hessian PASS
+low terms on outer faces 69 remaining leading cases ['e:vvv', 's:vvd', 'u:vdt', 'u:vvvd']
+exit 0
+
+$ python -B b_eight.py
+normalized volumes [1, 27, 334, 2358, 9977, 25055, 34451, 19990] Newton number 2667 simplices 2695
+extended rows and both escaping systems (8+2) PASS
+prime 65521 squarefree degree 5292 residues, remainder, quotient row and Jacobian PASS
+exit 0
+
+$ python -B b_g22.py
+four pivots, Schur pair, affine quadric, quartic and both axis cubic jets OK
+exit 0
+
+$ python -B b_g2.py
+S and J translation identity, cubic and mixed powers OK
+Hessian, two centers, 12R^2/5 OK
+exit 0
+
+$ python -B b_growth.py
+normal form, all support bounds and secondary leading system PASS
+intermediate quintic, conic and transverse intersection PASS
+exit 0
+
+$ python -B b_angles.py
+-30 10 2 0 0
+-15 10 2 2 2
+-5 10 2 3 1
+-1 8 2 4 0
+-0.1 8 2 3 1
+0.005 10 2 7 1
+0.1 10 2 6 0
+0.55 10 4 5 1
+1 10 4 4 2
+1.4 10 4 5 3
+1.472 12 4 6 2
+1.6 6 4 3 1
+2.1 8 4 3 1
+3.1 10 4 2 2
+11 8 4 1 1
+20 8 4 0 0
+walls [-20.2419225605, -9.9139972353, -2.735400355, -0.1934134187, 0, 0.0083670151, 0.5, 0.5821355784, 1.3367502412, 1.4712223083, 1.5474836796, 2.0, 2.4421937021, 10.9170268693, 11.5836708721]
+exit 0
