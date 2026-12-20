@@ -17,7 +17,7 @@ LOW = (7, 22, 24, 26, 27, 28, 30, 32, 33)
 # S0, B3, B5, B7, B8, B9, B11, B13, B14.
 
 
-def make_rows():
+def make_rows(*, details=False):
     """Use the same division as FOURTEEN, retaining the constant of N/q."""
     e = [zero, b, a, zero, one]
     e2 = product(e, e)
@@ -107,6 +107,8 @@ def make_rows():
     )
     assert det and not any(det.degrees()[j] for j in LOW)
     assert f.derivative(30) == -one / 2
+    if details:
+        return f, D, A, N, P5, P3, det, h, k, C, E, F, Z, T, ell
     return f, D, A, N, P5, P3, det, h, k
 
 
