@@ -4,6 +4,16 @@
 完整的共同实缺口还没有找到，也没有证明三图联合稠密。
 本轮成果为经典证明和精确运算。未把整条依赖链形式化为 Lean。
 
+## 2026-12-20　同取向计数大 K 有界旗与小 K 十三次族
+
+[端点取向](../DIRECT-MF-19/CONSTANT-ORIENTATION.md) 将比例曲线、除法行和
+原 A 定向精确对齐。大 K 有界旗的截值净数为 \(-2\operatorname{sgn}A_9\)，
+按实际残差加权后为 \(n-4-\sum\operatorname{sgn}\mu_\pm\)。小 K 的十三次族
+净数为 \(-\operatorname{sgn}\tau\)，高度加权只须另算一个六次式。
+`python -B constant_orientation.py` 核过八行、各排列及样本五个方向。
+本页量词限制在所列各组，完整残差过零数是旧 \(I_A\) 的负数，
+未用两组直接相减判定 \(d(6)\)。
+
 ## 2026-12-20　区分平方根常数过零与两种极点换号
 
 [常数纤维的极点](../DIRECT-MF-19/CONSTANT-POLES.md) 在 K 正紧、a,b 有界时
