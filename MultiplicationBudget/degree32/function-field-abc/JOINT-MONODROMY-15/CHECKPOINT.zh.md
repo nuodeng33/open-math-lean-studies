@@ -4,6 +4,15 @@
 完整的共同实缺口还没有找到，也没有证明三图联合稠密。
 本轮成果为经典证明和精确运算。未把整条依赖链形式化为 Lean。
 
+## 2026-12-20　有限正 K 上无界四次系数的全排除
+
+[逃逸排除](../DIRECT-MF-19/CONSTANT-ESCAPE.md) 保留常数投影的七行及两条
+互补余式。对一般 26 项及 K 的正紧区间，a、b 一致有界，允许 s 发散。
+结合 [两类极点](../DIRECT-MF-19/CONSTANT-POLES.md) 可以在任一正紧 K 带上
+使用全曲线交数，不再需要另算无界旗侧面。
+`python -B constant_escape.py "$D/synthesis"` 以固定上游 ebd7f530 的 degree32
+目录为 D 完整复跑通过。大 K 和小 K 需另计，无新增 Lean。
+
 ## 2026-12-20　同取向计数大 K 有界旗与小 K 十三次族
 
 [端点取向](../DIRECT-MF-19/CONSTANT-ORIENTATION.md) 将比例曲线、除法行和
