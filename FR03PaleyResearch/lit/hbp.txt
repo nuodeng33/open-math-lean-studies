@@ -1,0 +1,1088 @@
+                                           Burgess bounds for short mixed character sums
+arXiv:1404.1677v1 [math.NT] 7 Apr 2014
+
+
+
+
+                                                                        D. R. Heath-Brown∗
+                                                                           L. B. Pierce†
+
+
+                                                                               Abstract
+                                                   This paper proves nontrivial bounds for short mixed character sums by
+                                               introducing estimates for Vinogradov’s mean value theorem into a version
+                                               of the Burgess method.
+
+
+                                         1     Introduction
+                                         Let χ(n) be a non-principal character of modulus q, and consider the character
+                                         sum                                      X
+                                                                  S(N, H) =             χ(n).                     (1.1)
+                                                                                  N <n≤N +H
+
+                                         The classical Pólya-Vinogradov inequality provides the bound
+                                                                        |S(N, H)| ≪ q 1/2 log q,
+                                         which is nontrivial only if the length H of the character sum is longer than
+                                         q 1/2+ε . In a classic series of papers, Burgess [2], [3], [4], [5] introduced a
+                                         method for bounding short character sums that results in the following well-
+                                         known bound: for χ a primitive multiplicative character to a prime modulus q
+                                         one has                                        r+1
+                                                                                    1
+                                                                   |S(N, H)| ≪ H 1− r q 4r2 log q,                   (1.2)
+                                         for any integer r ≥ 1; moreover this bound is uniform in N . This provides
+                                         a nontrivial estimate for S(N, H) as soon as H > q 1/4+ε ; more precisely if
+                                         H = q 1/4+κ , then the Burgess bound is of size Hq −δ with δ ≈ κ2 . Indeed
+                                         Burgess proved a similar bound for arbitrary moduli q when r ≤ 3, and for
+                                         general cube-free moduli for all r.
+                                             Burgess bounds have found valuable applications in a range of settings, and
+                                         it would be highly desirable to develop variations of the Burgess method for
+                                         mixed character sums of the form
+                                                                X
+                                                                        eq (f1 (n)f2 (n))χ(f3 (n)f4 (n)),
+                                                              N <n≤N +H
+                                            ∗ Mathematical Institute, Radcliffe Observatory Quarter, Woodstock Road, Oxford
+
+                                         OX2 6GG, rhb@maths.ox.ac.uk
+                                            † Hausdorff Center for Mathematics, 62 Endenicher Allee, 53115 Bonn, pierce@math.uni-
+
+                                         bonn.de
+
+
+                                                                                    1
+for appropriate polynomials f1 , . . . , f4 and eq (t) = e2πit/q . However, it has
+proved difficult to handle sums involving χ evaluated at anything other than a
+linear function of n.
+    This paper will be concerned with the short mixed character sum
+                                          X
+                      S(f ; N, H) =              e(f (n))χ(n),                (1.3)
+                                        N <n≤N +H
+
+
+for prime moduli q, where f is a real-valued polynomial and e(t) = e2πit . Recall
+that at its heart, the Burgess method involves breaking the range of the sum-
+mand n into residue classes modulo an auxiliary prime p. One then averages
+over a set of such primes p, and it is crucial that the argument of the characters
+may be made independent of p (although the range of summation may still de-
+pend on p). More explicitly, fix a prime p ∤ q and split the set of n ∈ (N, N + H]
+into residue classes modulo p by writing n = aq + pm with 0 ≤ a < p and
+m ∈ (N ′ , N ′ + H ′ ] with N ′ = (N − aq)/p, H ′ = H/p. Then, for example, the
+multiplicative character sum (1.1) may be written as
+               X           X                             X          X
+ S(N, H) =                         χ(aq + pm) = χ(p)                        χ(m),
+            0≤a<p   N ′ <m≤N ′ +H ′                         0≤a<p   N ′ <m≤N ′ +H ′
+
+so that after averaging over a set P of primes,
+
+                               1 X X                    X
+               |S(N, H)| ≤                                        χ(m) .              (1.4)
+                              |P|
+                                      p∈P 0≤a<p N ′ <m≤N ′ +H ′
+
+
+The Burgess argument then proceeds by manipulating the intervals of summa-
+tion in order to reach a complete character sum that may be bounded (in most
+cases) by the Weil bound. This reveals a fundamental barrier quickly reached
+by a naive application of the Burgess method to the mixed character sum (1.3):
+it is not trivial to make the argument of the polynomial f independent of suffi-
+ciently many primes p, and without this independence, averaging over auxiliary
+primes as in (1.4) cannot proceed successfully.
+     For the case of f linear, Burgess [6] proved that for f (n) = an/q with
+0 < a < q and q prime,
+                                                1   1
+                      |S(f ; N, H)| ≪ H 1− r q 4(r−1) (log q)2 ,                      (1.5)
+
+for any r ≥ 2 and 0 < N, H < q; this was later extended in [7] to the case
+r = 3 and q an arbitrary positive integer. A similar result was also proved
+by Friedlander and Iwaniec [11], as a consequence of more general bounds for
+weighted multiplicative character sums.
+    In a 1995 paper, Enflo [10] reported a nontrivial bound for S(f ; N, H) for
+f a real-valued polynomial of any degree d and H = q 1/2 , with q prime. His
+proof introduced the idea of using Weyl differencing d times before applying the
+Burgess method, thus stripping off the exponential factor e(f (n)) entirely. This
+
+
+                                            2
+insight removes the problem of dependence on the auxiliary primes, and allows
+the Burgess method to proceed. A careful analysis of Enflo’s method gives the
+following result:
+Theorem 1.1. Let f be a real-valued polynomial of degree d and χ a non-
+                                                                        3   1
+principal character to a prime modulus q. Then for any r ≥ 1 and H < q 4 + 4r
+we have                                              1       r+1
+                           e(f (n))χ(n) ≪r,d,ε H 1− 2d r q 2d+2 r2 +ε ,
+                   X
+
+                N <n≤N +H
+
+uniformly in N .
+     As this result is surpassed by new methods, we do not give a proof here.
+Note that this recovers the original Burgess bound (1.2) in the case d = 0, and
+for any d it proves a nontrivial bound as long as H > q 1/4+ε . Note also that it
+is clear that an upper bound on H is required as soon as d ≥ 1. For example,
+if f (n) = n/q and H = mq for some m ≥ 1 then S(f ; N, H) = mGq (χ), where
+Gq (χ) is the Gauss sum. Then |S(f ; N, H)| = Hq −1/2 precisely, so it is not
+possible to attain a generic upper bound of the form H α q β with α < 1 for
+arbitrary H.
+     More recently, Chang [9] introduced another idea that allows one to remove
+the dependence of e(f (n)) on the auxiliary primes p. Roughly speaking, the
+idea is to approximate S(f ; N, H) by S(f˜; N, H), where f˜ has real coefficients
+that are sufficiently close to those of f but are independent of p. Chang’s result
+improves on that of Enflo, proving that as soon as H > q 1/4+κ ,
+                              X
+                                   e(f (n))χ(n) ≪ Hq −δ ,                    (1.6)
+                           0<n≤H
+
+where
+                                              κ2
+                           δ=                              .                 (1.7)
+                                   4((d + 1)2 + 2)(1 + 2κ)
+(In fact Chang’s results in [9] apply more generally to mixed character sums over
+Fqn for any n ≥ 1.) Chang furthermore proved in [8] a result for square-free q
+                                                                      −2
+that is similar to (1.6), but with an additional factor τ (q)4(log d)d .
+    A refinement of Chang’s argument improves the result to:
+Theorem 1.2. Let f be a real-valued polynomial of degree d ≥ 0 and χ a
+non-principal character to a prime modulus q. Set
+                                            d(d + 1)
+                                     D :=            .                       (1.8)
+                                               2
+                           1   1
+Then if r ≥ 1 and H < q 2 + 4r we have
+                 X                             1  r+1+D
+                        e(f (n))χ(n) ≪r,d H 1− r q 4r2 (log q)2 ,
+               N <n≤N +H
+
+uniformly in N .
+
+                                             3
+    We shall use the notation (1.8) throughout the paper.
+    We do not claim Theorem 1.2 as substantially new; the small improvement
+is a consequence of approximating the coefficients of monomials in f more ac-
+curately for higher degree monomials; Chang approximates the coefficients with
+the same accuracy for every degree. Supposing that the result of Theorem 1.1
+achieves its minimum at a value r0 , we may compare it to the result of Theorem
+1.2 for r = 2d r0 , and see that Theorem 1.2 is as strong for d = 1, 2 and stronger
+                                                                  1   1
+than Theorem 1.1 for d ≥ 3. Additionally, note that for H < q 2 + 4r , the bound
+of Theorem 1.2 is nontrivial only if r ≥ 1 + D.
+              1
+    If H = q 4 +κ for some small κ > 0, then Theorem 1.2 yields a nontrivial
+           −δ
+bound Hq where δ behaves approximately like
+
+                                          κ2
+                                    δ=       ,                                 (1.9)
+                                         D+1
+for sufficiently small κ and sufficiently large d, and hence is approximately a
+factor of 8 better than (1.7). (See Section 3.2 for details.)
+    The novelty of this paper appears in the following strategy: by choosing the
+coefficients of f˜ according to a certain grid, we are able to introduce a nontrivial
+auxiliary averaging that leads to a bound involving the number Jr,d (X) occuring
+in Vinogradov’s mean value theorem. This is the number of solutions to the
+system of Diophantine equations given by
+
+               xm            m    m              m
+                1 + · · · + xr = xr+1 + · · · + x2r ,    1 ≤ m ≤ d,
+
+where d is the degree of f and 1 ≤ x1 , . . . , x2r ≤ X. The celebrated new results
+of Wooley (most recently [15] [16]) on Vinogradov’s mean value theorem provide
+exceptionally sharp bounds for Jr,d (X) and lead to a significant improvement
+on Theorem 1.2.
+   Let us recall the main conjecture in the setting of Vinogradov’s mean value
+theorem:
+Conjecture 1.1. For every r ≥ 1, d ≥ 1 and ε > 0,
+
+                        Jr,d (X) ≪r,d,ε X ε (X r + X 2r−D ).                  (1.10)
+
+   Conditional on this bound for Jr,d (X) we prove our main result:
+Theorem 1.3. Let f be a real-valued polynomial of degree d ≥ 1 and χ a non-
+principal character to a prime modulus q. Assume Conjecture 1.1 holds. Then
+                              1     1
+for integers r > D and H < q 2 + 4(r−D) we have
+                                                   1    r+1−D
+                            e(f (n))χ(n) ≪r,ε H 1− r q 4r(r−D) +ε ,
+                     X
+                                                                      (1.11)
+                  N <n≤N +H
+
+uniformly in N , for any ε > 0.
+   The method of proof for Theorem 1.3 also yields character sum bounds
+(conditional on Conjecture 1.1) in the range r ≤ D, but it turns out that these
+
+                                          4
+bounds are no better than trivial. Note that the d = 0 case of (1.11) would
+recover the classical Burgess bound (1.2). For fixed d, in the limit as r → ∞,
+the bound (1.11) is nontrivial for H ≥ q 1/4+ε . A direct comparison shows that
+(1.11) matches Theorem 1.2 when r = D + 1 (though the admissible range for
+H is longer), and is sharper as soon as r > D + 1.
+             1
+    If H = q 4 +κ for some small κ > 0, then Theorem 1.3 would yield a nontrivial
+          −δ
+bound Hq where δ behaves approximately like
+                                                2
+                                          2κ
+                             δ=        √            .                     (1.12)
+                                   1 + 1 + 4Dκ
+(See Section 4.2 for details.) For any fixed d, as κ → 0, this behaves like
+                                     δ = κ2 ,
+which we note is independent of d, and is in fact as strong as the original Burgess
+bound for multiplicative character sums.
+    Note that for d = 1, 2, the bound of Conjecture 1.1 holds true trivially, for
+all r ≥ 1. Thus the following are immediate corollaries of Theorem 1.3:
+Theorem 1.4. Let f be a linear real-valued polynomial and χ a non-principal
+                                                              1   1
+character to a prime modulus q. Then for r ≥ 2 and H < q 2 + 4(r−1) we have
+                                                  1      1
+                           e(f (n))χ(n) ≪r,ε H 1− r q 4(r−1) +ε ,
+                     X
+
+                  N <n≤N +H
+
+uniformly in N , for any ε > 0.
+    Note that this generalizes the result (1.5) since f may now be any real-valued
+linear polynomial.
+Theorem 1.5. Let f be a quadratic real-valued polynomial and χ a non-principal
+                                                             1  1
+character to a prime modulus q. Then for r ≥ 4 and H < q 2 + 4(r−3) we have
+                                                1    r−2
+                           e(f (n))χ(n) ≪ H 1− r q 4r(r−3) +ε ,
+                     X
+
+                   N <n≤N +H
+
+uniformly in N , for any ε > 0.
+    Recent breakthroughs of Wooley have provided very strong results toward
+Conjecture 1.1. At the time of writing, the conjecture is now known to hold for
+all r if d = 3 and for r ≥ d(d − 1) when d ≥ 4 (see [16]), and for 100% of the
+critical interval 1 ≤ r ≤ D (see [15]). In our application, the results of Wooley
+for large r make the following cases of Theorem 1.3 unconditional.
+Theorem 1.6. Let f be a real-valued polynomial of degree 3 and χ a non-
+                                                                    1     1
+principal character to a prime modulus q. Then for r ≥ 7 and H < q 2 + 4(r−6)
+we have                                                  r−5
+                                                   1
+                            e(f (n))χ(n) ≪r,ε H 1− r q 4r(r−6) +ε ,
+                     X
+
+                 N <n≤N +H
+
+uniformly in N , for any ε > 0.
+
+                                        5
+   For d ≥ 4, we have:
+Theorem 1.7. Let f be a real-valued polynomial of degree d ≥ 4 and χ a
+non-principal character to a prime modulus q. Then for r ≥ d(d − 1) and
+      1      1
+H < q 2 + 4(r−D) we have
+                                                  1    r+1−D
+                           e(f (n))χ(n) ≪r,ε H 1− r q 4r(r−D) +ε ,
+                     X
+
+                  N <n≤N +H
+
+uniformly in N , for any ε > 0.
+   Finally, in the intermediate range D < r < d(d − 1), we apply the so-called
+approximate main conjecture of [15], which states that for all d ≥ 4,
+
+                           Jr,d (X) ≪ X ∆r,d (X r + X 2r−D )
+
+where ∆r,d = O(d) (see Theorem 1.5 of [15]). This results in the following:
+Theorem 1.8. Let f be a real-valued polynomial of degree d ≥ 4 and χ a non-
+principal character to a prime modulus q. Then for D < r < d(d − 1) and
+       1      1
+H < q 2 + 4(r−D+∆) we have
+                                                      r+1−D+2∆
+                          e(f (n))χ(n) ≪r,ε H 1−1/r q 4r(r−D+∆) +ε ,
+                   X
+
+                N <n≤N +H
+
+where
+                                  ∆ = ∆r,d = O(d)
+is as specified in [15].
+
+    We have stated these results in terms of polynomials f (n). However it is
+clear in principle that one can prove estimates for suitable general real-valued
+functions f (n) by approximating them by appropriate polynomials. Moreover,
+these methods can be extended to certain multi-variable sums. We intend to
+return to this issue in the near future.
+    Although in this paper we shall confine ourselves to prime moduli q, most
+of our results can be modified to apply to general square-free moduli. In some
+cases however we cannot handle the full range r > D occuring in Theorem 1.3.
+We leave the details to the reader.
+    For our proofs it will be convenient to assume that d ≥ 1. This enables us
+to replace the use of the Menchov-Rademacher device (originating in [13], [14])
+by the simpler “partial summation by Fourier series” of Bombieri and Iwaniec
+[1]. Of course Theorem 1.2 remains true for d = 0, since it reduces to Burgess’s
+bound (1.2).
+
+
+
+
+                                          6
+2     The Burgess method with coefficient approx-
+      imation
+To begin the proof of Theorems 1.2 and 1.3, we consider
+
+                                                           X
+       Td (N, H, χ) = T (N, H) =      sup        sup               e(f (n))χ(n) ,
+                                     deg(f )=d K≤H N <n≤N +K
+
+
+where f runs over real-valued polynomials and χ is a non-principal multiplicative
+character to a prime modulus q. We first note that T (N, H) has period q with
+respect to N , so that we can assume from now on that 0 ≤ N < q.
+    Fix a set of primes P = {P < p ≤ 2P } for some parameter P ≤ H that we
+will choose later. Since H = o(q) in all our theorems we will have p ∤ q for p ∈ P.
+Hence we can split n ∈ (N, N + K] into residue classes modulo p by writing
+n = aq + pm with 0 ≤ a < p. This produces values m ∈ (Na,p , Na,p + Ka,p ] with
+Na,p = (N − aq)/p and Ka,p = K/p ≤ H/P . Then
+     X                      X              X
+             e(f (n))χ(n) =                           e(f (aq + pm))χ(aq + pm),
+N <n≤N +K                    0≤a<p   Na,p <m≤Na,p +Ka,p
+
+and as a result                        X
+                        T (N, H) ≤              T (Na,p , H/P ).
+                                      0≤a<p
+
+We proceed to average over P, producing
+                                 X X
+                T (N, H) ≤ |P|−1        T (Na,p , H/P ).                            (2.1)
+                                       p∈P 0≤a<p
+
+    We now use the following lemma.
+
+Lemma 2.1. For any real number L ≥ 1 we have
+                                   X
+                 T (U, L) ≤ 4L−1          T (m, 2L).                                (2.2)
+                                         U−L<m≤U
+
+    To see this, note that
+
+                                        X
+                       T (U, L) =                  e(f (n))χ(n)
+                                     U<n≤U+K
+
+
+for some polynomial f and some positive real number K ≤ L. Moreover if
+U − L < m ≤ U then
+       X                     X                     X
+             e(f (n))χ(n) =         e(f (n))χ(n) −     e(f (n))χ(n),
+    U<n≤U+K                    m<n≤U+K                         m<n≤U
+
+
+
+
+                                            7
+whence
+                           X
+                                       e(f (n))χ(n) ≤ 2T (m, 2L),
+                      U<n≤U+K
+
+since U + K ≤ m + 2L. The result then follows since the interval (U − L, U ]
+contains at least L/2 integers m.
+    Applying (2.2) to (2.1) with U = Na,p and L = H/P , we may conclude that
+                                  X X              X
+   T (N, H) ≪ |P|−1 (H/P )−1                                  T (m, 2H/P )
+                                         p∈P       0≤a<p       Na,p −H/P <m≤Na,p
+                                   X           X                 X
+                    −1
+             ≪ H         (log q)                                               T (m, 2H/P ),
+                                   p∈P     0≤a<p         Na,p −H/P <m≤Na,p
+
+on noting that |P| ≫ P (log P )−1 ≫ P (log q)−1 . We now define
+                                                             
+                                 N − aq H             N − aq
+             A(m) = # (a, p) :           −     <m≤              ,
+                                   p        P            p
+which allows us to write
+                                                     X
+                 T (N, H) ≪ H −1 (log q)                   A(m)T (m, 2H/P ).                       (2.3)
+                                                     m∈Z
+
+   We then set                                   X
+                                        S1 =          A(m)
+                                                  m
+and                                             X
+                                       S2 =           A(m)2 ,
+                                                 m
+and we note the following facts, which we will prove in Section 5.
+Lemma 2.2. We have A(m) = 0 unless |m| ≤ 2q. Moreover if HP < q then
+S1 ≤ S2 ≪ HP .
+   From a repeated application of Hölder’s inequality, it then follows from (2.3)
+that
+                                                                     2r1
+                                      1   1
+                                             X                      
+                                   1−
+       T (N, H) ≪ H −1 (log q)S1 r S22r              T (m, 2H/P )2r
+                                                                    
+                                                              |m|≤2q
+                                                                                       2r1
+                               1           1
+                                                          X                           
+                            − 2r       1− 2r
+                   ≪ H             P           (log q)                T (m, 2H/P )2r           .
+                                                                                      
+                                                             |m|≤2q
+
+As previously noted, the function T (m, K) is periodic in m, with period q, so
+that in fact we have
+                                              ( q                ) 2r1
+                            1       1
+                                               X
+            T (N, H) ≪ H − 2r P 1− 2r (log q)     T (m, 2H/P )2r       . (2.4)
+                                                           m=1
+
+
+                                                  8
+   For any M and K > 0 we now define
+
+                                                 X
+                 T0 (M, K) =      sup                         e(f (n))χ(n) .
+                               deg(f )=d M<n≤M+K
+
+
+We can relate T (M, K) to T0 (M, K) using the following lemma, which is an
+immediate consequence of Lemma 2.2 of Bombieri and Iwaniec [1].
+Lemma 2.3. Let an be a sequence of complex numbers supported on the integers
+n ∈ (A, A + B], and let I be any subinterval of (A, A + B]. Then
+
+                 X                                     X
+                       an ≪ log(B + 2) sup                        an e(θn) .
+                 n∈I                        θ∈R A<n≤A+B
+
+
+   Thus if d ≥ 1 and K ≤ q then
+
+              T (M, K) ≪ T0 (M, K) log(K + 2) ≪ T0 (M, K) log q.
+
+This is the only place in the argument where the condition d ≥ 1 is used. We
+now see that (2.4) becomes
+                                     1       1                          1
+                  T (N, H) ≪ H − 2r P 1− 2r (log q)2 S3 (2H/P ) 2r ,           (2.5)
+
+where we have set
+                                         q
+                                         X
+                            S3 (K) =            T0 (m, K)2r .
+                                         m=1
+
+    We proceed to develop a bound for S3 (K), under the assumption that K ≤ q.
+Having removed the maximum over the length of our intervals we now handle
+the maximum over the polynomials f . In effect we do this by replacing the
+maximum by a sum over all “distinct” polynomials modulo 1. The principle
+here is that two polynomials will be effectively equivalent if their coefficients are
+sufficiently close.
+    Let Q ≥ K be an integer parameter to be chosen in due course. We par-
+tition [0, 1]d+1 into boxes Bα of side-length Q−j in the j-th coordinate, for
+j = 0, . . . , d. Note that the total number of boxes is QD . For each box Bα ,
+fix θα = (θα,0 , . . . , θα,d ) to be the vertex of Bα with the least value in each
+coordinate. Thus each θα takes the form
+
+                            (c0 Q−0 , c1 Q−1 , . . . , cd Q−d )
+
+for some integers 0 ≤ cj ≤ Qj − 1, 0 ≤ j ≤ d. (Chang’s original argument [9]
+chooses the boxes to be of side-length Q−d in all coordinates, and allows θα to
+be any point in the box Bα .) Define for any θ ∈ [0, 1]d+1 the polynomial
+                                             d
+                                             X
+                                 θ(X) :=           θj X j .
+                                             j=0
+
+
+                                            9
+For any integer m, positive real number t, and index α, set
+
+                                         X
+                    T (α; m, t) :=              e(θα (n))χ(n + m) .
+                                        0<n≤t
+
+
+We use these sums to approximate T0 (m, K) as follows.
+Lemma 2.4. Given an integer m and real numbers Q ≥ K > 0, there is an
+index α such that
+                                              Z K
+                                           −1
+              T0 (m, K) ≪d T (α; m, K) + K        T (α; m, t)dt.
+                                                           0
+
+   To prove this we observe that for integral m we have
+
+                                                     X
+               T0 (m, K) =           sup                       e(f (n))χ(n)
+                                   deg(f )=d m<n≤m+K
+
+
+                                                 X
+                               =     sup                 e(f (n))χ(n + m) .
+                                   deg(f )=d 0<n≤K
+
+
+Suppose then that
+
+                                         X
+                     T0 (m, K) =                    e(f (n))χ(n + m)
+                                        0<n≤K
+
+
+for some polynomial f of degree d, and write f (X) = fd X d + . . . + f0 . Clearly
+we may assume that 0 ≤ fj ≤ 1 for 0 ≤ j ≤ d. We then choose α so that
+|fj − θα,j | ≤ Q−j for each index j and temporarily write δj = fj − θα,j for
+notational convenience. Then, by summation by parts, we have
+      X
+            e(f (n))χ(n + m)
+   0<n≤K
+                                 
+                 X       Xd
+                                j
+             =         e   δj n  e(θα (n))χ(n + m)
+                 n≤K       j=0
+                          
+                 Xd          X
+             = e   δj K j    e(θα (n))χ(n + m)
+                     j=0            n≤K
+                                                                             
+                               Z K X                          d    X d
+                           −                 e(θα (n))χ(n + m)     e     δj tj  dt.
+                               0                              dt
+                                       n≤t                            j=0
+
+
+
+
+                                               10
+Since |δj | ≤ Q−j we have
+                              
+                      d                d                   d
+              d    X                 X                   X
+                 e       δj tj  ≤ 2π     j|δj |tj−1 ≤ 2π     jQ−j K j−1 ,
+              dt     j=0              j=1                 j=1
+
+for 0 ≤ t ≤ K. Thus if Q ≫ K we have
+                                         
+                                  d
+                          d X j 
+                             e       δj t   ≪d K −1
+                          dt     j=0
+
+and hence
+          X                                                         Z K
+               e(f (n))χ(n + m) ≪d T (α; N, K) + K −1                       T (α; N, t)dt,
+         n≤K                                                            0
+
+which proves the lemma.
+   An application of Hölder’s now allows us to deduce from Lemma 2.4 that
+                                                 Z K
+           T0 (m, K)2r ≪d T (α; m, K)2r + K −1       T (α; m, t)2r dt
+                                                             0
+
+for some index α depending on m and K. This dependence is rather awkward,
+and we circumvent it in the most trivial way by summing over all available
+indices α, giving
+                       X                       XZ K
+        T0 (m, K)2r ≪d    T (α; m, K)2r + K −1      T (α; m, t)2r dt.
+                           α                                 α      0
+
+Thus                                                    Z K
+                       S3 (K) ≪d S4 (K) + K −1                   S4 (t)dt                    (2.6)
+                                                         0
+if 0 < K ≪ Q, where we have defined
+                                        q
+                                       XX
+                           S4 (τ ) =            T (α; m, τ )2r .
+                                       α m=1
+
+    Thus we now turn our attention to bounding the sum S4 (τ ). Recall the
+definition of the boxes Bα , and in particular the definition of the vertices θα . If
+x = (x1 , . . . , x2r ) we write
+                                            2r
+                                                           !
+                                        X   X
+                            ΣA (x; q) =   e    ε(i)θα (xi ) ,
+                                       α        i=1
+
+where ε(i) = (−1)i . We also set
+                                            q
+                                            X
+                           ΣB (x; χ, q) =             χ(Fx (m))
+                                            m=1
+
+
+                                           11
+where the polynomial Fx (X) is defined by
+                                         2r
+                                         Y
+                              Fx (X) =      (X + xi )δq (i) .                        (2.7)
+                                         i=1
+
+Here δq (i) = 1 if i is even and = ∆(q) − 1 if i is odd, where ∆(q) is the order of
+the character χ modulo q.
+   With this notation we then see upon expanding the sum that
+                       q
+                      XX                          X
+          S4 (τ ) =           T (α; m, τ )2r =             ΣA (x; q)ΣB (x; χ, q).    (2.8)
+                      α m=1                        x
+                                                 0<xi ≤τ
+
+   We will first prove Theorem 1.2 by averaging trivially over the boxes Bα and
+running the Weil bound argument that is typically found in applications of the
+Burgess method. The key proposition for Theorem 1.2 is:
+Proposition 2.1. Suppose q is prime. Then for any τ ≤ q we have
+                           q
+                          XX
+              S4 (τ ) =           T (α; m, τ )2r ≪r QD (τ r q + τ 2r q 1/2 ).        (2.9)
+                          α m=1
+
+   Second, we will improve on this by averaging nontrivially over the boxes Bα ,
+resulting in the key proposition for Theorem 1.3:
+Proposition 2.2. Suppose q is prime. Then for any τ ≤ q we have
+                     q
+                    XX                                                
+        S4 (τ ) =           T (α; m, τ )2r ≪r QD τ r q + Jr,d (τ )q 1/2 .           (2.10)
+                    α m=1
+
+    The propositions will be proved and the resulting theorems deduced in Sec-
+tions 3 and 4, respectively. Although Proposition 2.1 is an immediate conse-
+quence of Proposition 2.2 we have chosen to state and prove Proposition 2.1
+separately, in order to highlight the different aspects of our treatment.
+
+
+3    The multiplicative component
+We first consider the multiplicative character sum ΣB (x; χ, q). The well-known
+Weil bound implies the following:
+Lemma 3.1. Let χ be a character of order ∆(q) > 1 modulo a prime q. Suppose
+that F (X) is a polynomial which is not a perfect ∆(q)-th power over Fq [X]. Then
+                          q
+                          X                             √
+                                χ(F (m)) ≤ (deg(F ) − 1) q.
+                          m=1
+
+
+
+
+                                            12
+   We can apply Lemma 3.1 to show that ΣB (x; χ, q) is bounded by Or (q 1/2 ),
+unless the polynomial Fx (X) is a perfect ∆(q)-th power over Fq . We define
+x = (x1 , . . . , x2r ) to be bad if for all i = 1 . . . , 2r, there exists j 6= i such that
+xj = xi , and x to be good otherwise. We take B(τ ) to be the collection of
+bad x with 0 < xi ≤ τ and similarly G(τ ) to be the collection of good x with
+0 < xi ≤ τ . The following is immediate:
+Lemma 3.2. There are at most r2r+1 τ r bad x with 0 < xi ≤ τ , so that
+                                         #B(τ ) ≪r τ r .                                 (3.1)
+    For the proof of the lemma we write the set {x1 , . . . , x2r } without repetitions
+as {y1 , . . . , yt }, say, where t ≤ r since x is bad. We may suppose that the yi
+are arranged in ascending order. There are at most rK r choices for such a set
+{y1 , . . . , yt }, and at most r2r choices for x which correspond to each such set.
+This suffices for the lemma.
+    Furthermore:
+Lemma 3.3. Fix x with 0 < xi ≤ τ for each i = 1, . . . , 2r and fix a prime q.
+If τ ≤ q and Fx (X) is a perfect ∆(q)-th power modulo q, then x is bad.
+   This is obvious since if there were only one index i for which xi takes a given
+value y say, then the factor X + y occurs in Fx (X) with multiplicity either 1 or
+∆(q) − 1, neither of which is divisible by ∆(q).
+   If x is bad, we will apply the trivial bound O(q) to ΣB (x; χ, q); we may
+conclude from (3.1) that
+                              X         q
+                                        X
+                                             χ(Fx (m)) ≪r τ r q.                         (3.2)
+                            x∈B(τ ) m=1
+
+   For good x we may apply Lemmas 3.1 and 3.3 to obtain the following stan-
+dard result.
+Lemma 3.4. If q is prime and τ ≤ q then
+                            X           q
+                                        X
+                                    |       χ(Fx (m))| ≪r τ 2r q 1/2 .                   (3.3)
+                          x∈G(τ ) m=1
+
+
+3.1     Proof of Theorem 1.2
+At this point we may prove Proposition 2.1. Using the trivial bound
+                                        |ΣA (x; q)| ≤ QD
+in (2.8), we observe that
+          q
+         XX
+                   T (α; m, τ )2r
+           α m=1
+                                                                                  
+                          X     q
+                                X                          X     q
+                                                                 X
+            ≤ QD                       χ(Fx (m)) +                      χ(Fx (m))  .
+                         x∈G(τ ) m=1                    x∈B(τ ) m=1
+
+
+
+                                                13
+We substitute the bounds (3.3) and (3.2) to complete the proof of Proposition
+2.1. Applying Proposition 2.1 to S4 (K) and S4 (t) in (2.6), we may conclude
+that for any K ≤ q we have
+
+                        S3 (K) ≪r,d QD (K 2r q 1/2 + K r q)
+
+so long as the integer Q is at least K. We apply this in (2.5) with K = 2H/P
+and Q = ⌈2H/P ⌉, obtaining
+                                                                               1
+                                                                              2r
+                     1      1                  D
+  T (N, H) ≪r,d H − 2r P 1− 2r (log q)2 (H/P ) 2r (H/P )2r q 1/2 + (H/P )r q      .
+
+We then extract the best result by choosing P such that
+                          1
+                            Hq −1/(2r) ≤ P ≤ Hq −1/(2r) .
+                          2
+                                                                           1   1
+The restriction HP < q of Lemma 2.2 is then satisfied when H < q 2 + 4r , and
+we will also have 2H/P ≤ q for sufficiently large q. We therefore obtain the
+result of Theorem 1.2 in the form
+                                              1   r+1+D
+                       T (N, H) ≪r,d H 1− r q      4r2    (log q)2 .
+
+3.2    Optimal choice of r
+Recall that we have set
+                                       1
+                                 D=      d(d + 1).
+                                       2
+                           1
+We observe that if H = q 4 +κ for small κ > 0, then the bound of Theorem 1.2
+is of the form Hq −δ where
+
+                                    κr − 41 (D + 1)
+                               δ=                   .
+                                           r2
+As a function of r, this attains a maximum at the real value
+                                          1
+                                              (D + 1)
+                               r(κ, d) := 2           .
+                                                κ
+Upon choosing the closest integer r = r(κ, d) + θ where −1/2 < θ ≤ 1/2, we
+compute that for this choice of r we have
+                                    1
+                                    4 (D + 1) + κθ
+                                                        
+                        2
+                  δ=κ       1         2              2 2
+                                                           .
+                            4 (D + 1) + (d + 1)κθ + κ θ
+
+For sufficiently small κ this behaves like
+
+                                          κ2
+                                    δ=       .
+                                         D+1
+
+
+                                         14
+4         Introduction of the Vinogradov bounds
+We improve on the strategy of Theorem 1.2 by treating the additive character
+sum ΣA (x; q) in (2.8) nontrivially. Recalling the definition of the vector θα =
+(θα,1 , θα,2 , . . . , θα,d ), we see that
+              2r                                  2r                       2r
+                                 !                                                    !
+   X         X                           X        X                        X
+         e          ε(i)θα (xi )     =     e θα,1    ε(i)xi + · · · + θα,d    ε(i)xdi
+      α     i=1                         α                i=1                         i=1
+                                                s
+                                       d      Q                P2r            !!
+                                                                         s
+                                       Y      X            c    i=1 ε(i)xi
+                                  =                  e              s
+                                       s=1    c=1
+                                                                  Q
+                                         D
+                                  = Q ΞQ (x),
+
+say, where ΞQ (x) is the indicator function for the set
+                                                     2r
+                                                     X
+      {x = (x1 , . . . , x2r ) ∈ N2r ∩ (0, τ ]2r :         ε(i)xsi ≡ 0 (mod Qs ), ∀s ≤ d}.
+                                                     i=1
+
+   Our application has 0 ≤ τ ≤ K in (2.6), and Q ≥ K in Lemma 2.4. Moreover
+we will be taking K = 2H/P in (2.5). Any integer Q ≥ 2H/P is therefore
+acceptable. In the definition of ΞQ (x) we will have
+                   2r
+                   X
+                         ε(i)xsi < 2rτ s ≤ 2rK s ≤ (2rK)s = (4rH/P )s .
+                   i=1
+
+Thus, by taking Q = ⌈4rH/P ⌉, the congruences in the set above can hold only
+if they are actually equalities in Z. We may then replace ΞQ (x) by the indicator
+function Ξ(x) of the set
+                                                                     2r
+                                                                     X
+      Vr,d (τ ) := {x = (x1 , . . . , x2r ) ∈ N2r ∩ (0, τ ]2r :            ε(i)xsi = 0, ∀s ≤ d}.
+                                                                     i=1
+
+    Then we see that (2.8) may be bounded by
+                          q
+                         XX
+                                 T (α; m, τ )2r ≤ QD {Σ(G) + Σ(B)},
+                         α m=1
+
+where
+                                            X              q
+                                                           X
+                           Σ(G) =                               χ(Fx (m))
+                                    x∈G(τ )∩Vr,d (τ ) m=1
+
+and
+                                          X              q
+                                                         X
+                          Σ(B) =                                χ(Fx (m)) .
+                                    x∈B(τ )∩Vr,d (τ ) m=1
+
+
+
+                                                15
+We now prove Proposition 2.2. Lemma 3.3 shows that Fx (X) is not a perfect
+∆(q)-th power modulo q for x ∈ G(τ ) and τ ≤ q, and then Lemma 3.1 yields
+                                 q
+                                 X
+                                        χ(Fx (m)) ≪r q 1/2 .
+                                 m=1
+
+We expect x to be good generically, so we will apply the upper bound
+
+                       #(G(τ ) ∩ Vr,d (τ )) ≤ #Vr,d (τ ) = Jr,d (τ ),
+
+whence
+                              X            q
+                                           X
+               Σ(G) =                            χ(Fx (m)) ≪r Jr,d (τ )q 1/2 .        (4.1)
+                         x∈G(τ )∩Vr,d (τ ) m=1
+
+For x ∈ B(K) we use (3.2) to deduce that
+
+                    X          q
+                               X                       X       q
+                                                               X
+      Σ(B) =                           χ(Fx (m)) ≤                  χ(Fx (m)) ≪r τ r q.
+               x∈B(τ )∩Vr,d (τ ) m=1                  x∈B(τ ) m=1
+
+Proposition 2.2 then follows.
+
+4.1     Proof of Theorem 1.3
+We proceed to prove Theorem 1.3. Assuming that Conjecture 1.1 holds, we see
+from Proposition 2.2 that
+                                 n                            o
+                S4 (τ ) ≪r,d,ε QD (τ r + τ 2r−D )q 1/2 + τ r q q ε .  (4.2)
+
+If r ≤ D, the contribution of bad x dominates, and we cannot obtain a nontrivial
+bound. Thus from now on we only consider r > D. Since d is then bounded
+in terms of r, the implied constant in the ≪r,d,ε notation may be bounded as a
+function of r and ε alone. We now apply (4.2) to (2.6) to conclude that for any
+1 ≤ K ≤ q we have
+
+                        S3 (K) ≪r,ε QD (K 2r−D q 1/2 + K r q)q ε .
+
+We apply this to (2.5) to obtain
+
+                              1      1    D
+                                                                  2r1
+           T (N, H) ≪r,ε H − 2r P 1− 2r Q 2r K 2r−D q 1/2 + K r q       qε .
+
+As before we take K = 2H/P and Q = ⌈4rH/P ⌉. It is optimal to choose P to
+balance the last two terms by taking
+                            1         1                 1
+                              Hq − 2(r−D) ≤ P < Hq − 2(r−D) .                         (4.3)
+                            2
+
+
+
+                                              16
+We may then satisfy the requirement HP < q of Lemma 2.2 by restricting
+      1      1
+H < q 2 + 4(r−D) ; the requirement 2H/P ≤ q holds for sufficiently large q. Then
+                                                   r+1−D
+                         T (N, H) ≪r,ε H 1−1/r q 4r(r−D) +ε .
+
+This completes the proof of Theorem 1.3.
+    As already noted, Theorems 1.4 through 1.6 hold because Conjecture 1.1
+is trivially true for d = 1, 2 and is now known to be true for d = 3 by recent
+results of Wooley [16]. For d ≥ 4 Wooley [16], [15] has proved the following
+results towards Conjecture 1.1:
+Proposition 4.1. For d ≥ 4 and r ≥ d(d − 1),
+                         Jr,d (X) ≪r,ε X ε (X r + X 2r−D ).                  (4.4)
+
+For d ≥ 4 and D < r < d(d − 1) then
+
+                              Jr,d (X) ≪r X 2r−D+∆,                          (4.5)
+
+where the order of magnitude of ∆ = ∆(r, d) is O(d), as specified in [15].
+   The result (4.4) immediately implies Theorem 1.7. Theorem 1.8 follows from
+applying (4.5) in Proposition 2.2 to deduce that
+              q
+             XX                                                   
+                      T (α; m, τ )2r ≪r,ε QD τ 2r−D+∆ q 1/2 + τ r q q ε .
+              α m=1
+
+The argument then proceeds as before, after choosing P such that
+                        1          1                   1
+                          Hq − 2(r−D+∆) ≤ P < Hq − 2(r−D+∆)
+                        2
+in place of (4.3).
+
+4.2    A note on δ
+We remark that if H = q 1/4+κ for some small κ > 0 then Theorem 1.3 would
+give a nontrivial bound Hq −δ where
+                                     4κ(r − D) − 1
+                                δ=                 .
+                                       4r(r − D)
+As a function of r this attains a maximum at the real value
+                                          √
+                                       1 + 4Dκ + 1
+                           rκ,d := D +             .
+                                            4κ
+We choose r to be an integer r = rκ,d + θ with −1/2 < θ ≤ 1/2, and for this
+choice, δ is approximately
+                                             2
+                                      2κ
+                           δ=       √            .
+                                1 + 1 + 4Dκ
+
+                                         17
+For any fixed d, as κ → 0, this behaves like
+
+                                         δ = κ2 ,
+
+which we note is independent of d.
+
+
+5     Proof of Lemma 2.2
+This is merely a generalization of the proof in Section 4 of [12]. The first
+property in Lemma 2.2 is a direct result of the definition of A(m), on using our
+assumption that 0 ≤ N ≤ q.
+   For the second property we first note that A(m) ≤ A(m)2 since A(m) is a
+non-negative integer. It follows that S1 ≤ S2 .
+   We now observe that A(m)2 counts quadruples (p, p′ , a, a′ ) for which
+
+                  N − aq                             N − a′ q
+             m≤          < m + H/P,           m≤              < m + H/P.
+                    p                                  p′
+For such a quadruple we must have
+
+                           N − aq N − a′ q
+                                 −         ≤ H/P.
+                             p      p′
+
+Under this condition there are O(H/P ) corresponding values of m. It follows
+that
+    X                                                 N − aq N − a′ q
+         A(m)2    ≪   HP −1 #{p, p′ , a, a′ : 0 ≤           −         ≤ H/P }
+     m
+                                                        p      p′
+                               X
+                  ≪   HP −1             M(p, p′ ),                          (5.1)
+                              p,p′ ∈P
+
+where
+                                                     N − aq N − a′ q
+    M(p, p′ ) = #{a (mod p), a′ (mod p′ ) : 0 ≤            −         ≤ H/P }.
+                                                       p      p′
+
+First consider the case p = p′ . Then
+                                          Hp   2H
+                            |a − a′ | ≤      ≤    < 1,
+                                          Pq    q
+
+since H = o(q) in all our theorems. Thus a = a′ so that M(p, p) ≪ P and hence
+                 ′       2
+P
+   p=p′ ∈P M(p, p ) ≪ P , which makes an satisfactory contribution to (5.1).
+    Next, consider the case p 6= p′ . We choose (by Bertrand’s postulate) a prime
+l such that
+                                     q       2q
+                                       <l≤ .
+                                     H       H
+
+
+                                            18
+                                                                  h        i        h i
+                                                                      Nl
+(Here we use the fact that H < q for large enough q.) Let M =         q        or 1+ Nq l
+be chosen so that l ∤ M . Then |N l/q − M | ≤ 1 implies that |N − qM/l| ≤ q/l,
+so that
+                   qM/l − aq    qM/l − a′ q     H     q    q
+                              −        ′
+                                             ≤    + + ′
+                       p             p          P    lp lp
+for every pair a, a′ counted by M(p, p′ ). Thus
+
+                                       pp′ Hl            2pp′
+      |M (p′ − p) − (ap′ − a′ p)l| ≤          + p′ + p ≤      + p′ + p ≤ 12P.
+                                        qP                P
+
+For a given δ there is at most one way to choose a, a′ with 0 ≤ a < p and
+0 ≤ a′ < p′ which satisfy ap′ − a′ p = δ. Thus
+     X
+           M(p, p′ ) ≪ #{p 6= p′ ∈ P, |m| ≤ 12P : M (p′ − p) ≡ m (mod l)}.
+   p6=p′ ∈P
+
+We chose M so that l ∤ M , and hence the condition M (p′ − p) ≡ m (mod l)
+determines p′ − p uniquely modulo l. Since by hypothesis P < q/H < l this
+suffices to determine at most two values for p′ − p in Z. So we may choose
+p freely and there are then at most two possibilities for p′ . As a result, after
+counting up the possible choices for m, we conclude that
+                              X
+                                    M(p, p′ ) ≪ P 2 .
+                             p6=p′ ∈P
+
+Applying this in (5.1), we conclude that
+                              X
+                                  A(m)2 ≪ HP,
+                                 m
+
+as required.
+
+
+Acknowledgements
+Pierce was partially supported during this work by a Marie Curie Fellowship
+funded by the European Commission and the National Science Foundation on
+grant DMS-0902658.
+
+
+References
+ [1] E. Bombieri and H. Iwaniec, On the order of ζ(1/2 + it), Ann. Suola Norm.
+     Sup. Pisa Cl. Sci. (4) 13 (1986), 449–472.
+ [2] D. A. Burgess, The distribution of quadratic residues and non-residues,
+     Mathematika 4 (1957), 106–112.
+
+
+
+                                          19
+ [3]         , On character sums and L-series, J. Reine Angew. Math. 3 (1962),
+       193–206.
+ [4]          , On character sums and L-series II, Proc. London Math. Soc. 3
+       (1963), 524–536.
+ [5]          , The character sum estimate with r = 3, J. London Math. Soc. (2)
+       33 (1986), 219–226.
+ [6]          , Partial Gauss sums, Bull. London Math. Soc. 20 (1988), 589–592.
+ [7]          , Partial Gauss sums II, Bull. London Math. Soc. 21 (1989), 153–
+       158.
+ [8] M.-C. Chang, Short character sums for composite moduli, arXiv:1201.0229.
+ [9]          , An estimate of incomplete mixed character sums, An Irregular
+       Mind, Bolyai Soc. Math. Stud., vol. 21, János Bolyai Math. Soc., Budapest,
+       2010, pp. 243–250.
+[10] P. Enflo, Some problems in the interface between number theory, harmonic
+     analysis and geometry of Euclidean space, Quaestiones Mathematicae 18
+     (1995), 309–323.
+[11] J. Friedlander and H. Iwaniec, Estimates for character sums, Proc. Amer-
+     ican Math. Soc. 119 (1993), 365–372.
+[12] D. R. Heath-Brown, Burgess’s bounds for character sums, Proceedings in
+     Mathematics and Statistics, Springer, New York 43 (2012), 199–213.
+[13] D. Menchov, Sur les séries de fonctions orthogonales, Fund. Math. 1 (1923),
+     82–105.
+[14] H. Rademacher, Einige Sätze über Reihen von allgemeinen Orthogonal-
+     Funktionen, Math. Ann. 87 (1922), 112–138.
+[15] T. Wooley, Approximating the Main Conjecture in Vinogradov’s Mean
+     Value Theorem, arXiv:1401.2932.
+[16]         , The cubic case of the Main Conjecture in Vinogradov’s Mean Value
+       Theorem, arXiv:1401.3150.
+
+
+
+
+                                        20
+

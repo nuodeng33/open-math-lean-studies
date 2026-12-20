@@ -1,0 +1,1310 @@
+                                                    THE ROAD TO DETERMINISTIC MATRICES WITH THE
+                                                           RESTRICTED ISOMETRY PROPERTY
+
+                                                AFONSO S. BANDEIRA, MATTHEW FICKUS, DUSTIN G. MIXON, AND PERCY WONG
+arXiv:1202.1234v2 [math.FA] 23 Feb 2012
+
+
+
+
+                                                  Abstract. The restricted isometry property (RIP) is a well-known matrix condition that
+                                                  provides state-of-the-art reconstruction guarantees for compressed sensing. While random
+                                                  matrices are known to satisfy this property with high probability, deterministic constructions
+                                                  have found less success. In this paper, we consider various techniques for demonstrating
+                                                  RIP deterministically, some popular and some novel, and we evaluate their performance. In
+                                                  evaluating some techniques, we apply random matrix theory and inadvertently find a simple
+                                                  alternative proof that certain random matrices are RIP. Later, we propose a particular class
+                                                  of matrices as candidates for being RIP, namely, equiangular tight frames (ETFs). Using
+                                                  the known correspondence between real ETFs and strongly regular graphs, we investigate
+                                                  certain combinatorial implications of a real ETF being RIP. Specifically, we give probabilistic
+                                                  intuition for a new bound on the clique number of Paley graphs of prime order, and we
+                                                  conjecture that the corresponding ETFs are RIP in a manner similar to random matrices.
+
+
+
+
+                                                                                     1. Introduction
+                                            Let x be an unknown N-dimensional vector with the property that at most K of its entries
+                                          are nonzero, that is, x is K-sparse. The goal of compressed sensing is to construct relatively
+                                          few non-adaptive linear measurements along with a stable and efficient reconstruction al-
+                                          gorithm that exploits this sparsity structure. Expressing each measurement as a row of an
+                                          M × N matrix Φ, we have the following noisy system:
+                                                                                          y = Φx + z.                                               (1)
+                                          In the spirit of compressed sensing, we only want a few measurements: M ≪ N. Also, in
+                                          order for there to exist an inversion process for (1), Φ must map K-sparse vectors injec-
+                                          tively, or equivalently, every subcollection of 2K columns of Φ must be linearly independent.
+                                          Unfortunately, the natural reconstruction method in this general case, i.e., finding the spars-
+                                          est approximation of y from the dictionary of columns of Φ, is known to be NP-hard [21].
+                                          Moreover, the independence requirement does not impose any sort of dissimilarity between
+                                          columns of Φ, meaning distinct identity basis elements could lead to similar measurements,
+                                          thereby bringing instability in reconstruction.
+
+                                            2000 Mathematics Subject Classification. Primary: 15A42. Secondary: 05E30, 15B52, 60F10, 94A12.
+                                            Key words and phrases. restricted isometry property, compressed sensing, equiangular tight frames.
+                                            The authors thank Prof. Peter Sarnak and Joel Moreira for insightful discussions and helpful suggestions.
+                                          ASB was supported by NSF Grant No. DMS-0914892, MF was supported by NSF Grant No. DMS-1042701
+                                          and AFOSR Grant Nos. F1ATA01103J001 and F1ATA00183G003, and DGM was supported by the A.B. Kro-
+                                          ngard Fellowship. The views expressed in this article are those of the authors and do not reflect the official
+                                          policy or position of the United States Air Force, Department of Defense, or the U.S. Government.
+                                                                                                1
+2                           BANDEIRA, FICKUS, MIXON, AND WONG
+
+  To get around the NP-hardness of sparse approximation, we need more structure in the
+matrix Φ. Instead of considering linear independence of all subcollections of 2K columns, it
+has become common to impose a much stronger requirement: that every submatrix of 2K
+columns of Φ be well-conditioned. To be explicit, we have the following definition:
+Definition 1. The matrix Φ has the (K, δ)-restricted isometry property (RIP) if
+                             (1 − δ)kxk2 ≤ kΦxk2 ≤ (1 + δ)kxk2
+for every K-sparse vector x. The smallest δ for which Φ is (K, δ)-RIP is the restricted
+isometry constant (RIC) δK .
+  In words, matrices which satisfy RIP act as a near-isometry on sufficiently sparse vectors.
+Note that a (2K, δ)-RIP matrix with δ < 1 necessarily has that all subcollections of 2K
+columns are linearly independent. Also, the well-conditioning requirement of RIP forces
+dissimilarity in the columns of Φ to provide stability in reconstruction. Most importantly,
+the additional structure of RIP allows for the possibility of getting around the NP-hardness
+of sparse approximation. Indeed, a significant result in compressed sensing is that RIP
+sensing matrices enable efficient reconstruction:
+Theorem 2 (Theorem 1.3 in [8]).  √ Suppose an M × N matrix Φ has the (2K, δ)-restricted
+isometry property for some δ < 2 − 1. Assuming kzk ≤ ε, then for every K-sparse vector
+x ∈ RN , the following reconstruction from (1):
+                           x̃ = arg min kx̂k1    s.t. ky − Φx̂k ≤ ε
+satisfies kx̃ − xk ≤ Cε, where C only depends on δ.
+    The fact that RIP sensing matrices convert an NP-hard reconstruction problem into an
+ℓ1 -minimization problem has prompted many in the community to construct RIP matrices.
+Among these constructions, the most successful have been random matrices, such as matrices
+with independent Gaussian or Bernoulli entries [4], or matrices whose rows were randomly
+selected from the discrete Fourier transform matrix [25]. With high probability, these random
+constructions support sparsity levels K on the order of logMα N for some α ≥ 1. Intuitively,
+this level of sparsity is near-optimal because K cannot exceed M2 by the linear independence
+condition. Unfortunately, it is difficult to check whether a particular instance of a random
+                                                                                  N
+matrix is (K, δ)-RIP, as this involves the calculation of singular values for all K submatrices
+of K columns of the matrix. For this reason, and for the sake of reliable sensing standards,
+many have become interested in finding deterministic RIP matrix constructions.
+    In the next section, we review the well-understood techniques that are commonly used to
+analyze the restricted isometry of deterministic constructions: the Gershgorin circle theorem,
+and the spark of a matrix. Unfortunately, neither technique demonstrates RIP for sparsity
+levels as large as what random constructions are known to support; rather, with these tech-
+niques, a deterministic
+               √          M × N matrix Φ can only be shown to have RIP for sparity levels on
+the order of M . This limitation has become known as the “square-root bottleneck,” and
+it poses an important problem in matrix design [30].
+    To date, the only deterministic construction that manages to go beyond this bottleneck
+is given by Bourgain et al. [7]; in Section 3, we discuss what they call flat RIP, which is
+   THE ROAD TO DETERMINISTIC MATRICES WITH THE RESTRICTED ISOMETRY PROPERTY                 3
+
+the technique they use to demonstrate RIP. It is important to stress the significance of
+their contribution: Before [7], it was unclear how deterministic analysis might break the
+bottleneck, and as such, their result is a major theoretical achievement. On the other
+hand, their improvement over the square-root bottleneck is notably slight compared to what
+random matrices provide. However, by our Theorem 14, their    √ technique can actually be
+used to demonstrate RIP for sparsity levels much larger than M, meaning one could very
+well demonstrate random-like performance given the proper construction. Our result applies
+their technique to random matrices, and it inadvertently serves as a simple alternative proof
+that certain random matrices are RIP. In Section 4, we introduce an alternate technique,
+which by our Theorem 17, can also demonstrate RIP for large sparsity levels.
+   After considering the efficacy of these techniques to demonstrate RIP, it remains to find
+a deterministic construction that is amenable to analysis. To this end, we discuss various
+properties of a particularly nice matrix which comes from frame theory, called an equiangular
+tight frame (ETF). Specifically, real ETFs can be characterized in terms of their Gram
+matrices using strongly regular graphs [32]. By applying the techniques of Sections 3 and 4
+to real ETFs, we derive equivalent combinatorial statements in graph theory. By focussing
+on the ETFs which correspond to Paley graphs of prime order, we are able to make important
+statements about their clique numbers and provide some intuition for an open problem in
+number theory. We conclude by conjecturing that the Paley ETFs are RIP in a manner
+similar to random matrices.
+
+
+                           2. Well-understood techniques
+2.1. Applying Gershgorin’s circle thoerem. Take an M × N matrix Φ. For a given K,
+we wish to find some δ for which Φ is (K, δ)-RIP. To this end, it is useful to consider the
+following expression for the restricted isometry constant:
+                               δK =      max         kΦ∗K ΦK − IK k2 .                   (2)
+                                      K⊆{1,...,N }
+                                       |K|=K
+
+Here, ΦK denotes the submatrix consisting of columns of Φ indexed by K. Note that we
+are not tasked with actually computing δK ; rather, we recognize that Φ is (K, δ)-RIP for
+every δ ≥ δK , and so we seek an upper bound on δK . The following classical result offers a
+particularly easy-to-calculate bound on eigenvalues:
+Theorem 3 (Gershgorin circle theorem [17]). For each eigenvalue λ of a K × K matrix A,
+there is an index i ∈ {1, . . . , K} such that
+                                                      K
+                                                      X
+                                 λ − A[i, i] ≤               A[i, j] .
+                                                      j=1
+                                                      j6=i
+
+  To use this theorem, take some Φ with unit-norm columns. Note that Φ∗K ΦK is the
+Gram matrix of the columns indexed by K, and as such, the diagonal entries are 1, and
+the off-diagonal entries are inner products between distinct columns of Φ. Let µ denote the
+4                            BANDEIRA, FICKUS, MIXON, AND WONG
+
+worst-case coherence of Φ = [ϕ1 · · · ϕN ]:
+                                    µ :=      max           |hϕi , ϕj i|.
+                                           i,j∈{1,...,N }
+                                               i6=j
+
+Then the size of each off-diagonal entry of Φ∗K ΦK is ≤ µ, regardless of our choice for K.
+Therefore, for every eigenvalue λ of Φ∗K ΦK − IK , the Gershgorin circle theorem gives
+                                              K
+                                              X
+                           |λ| = |λ − 0| ≤           |hϕi , ϕj i| ≤ (K − 1)µ.               (3)
+                                              j=1
+                                              j6=i
+
+Since (3) holds for every eigenvalue λ of Φ∗K ΦK − IK and every choice of K ⊆ {1, . . . , N}, we
+conclude from (2) that δK ≤ (K − 1)µ, i.e., Φ is (K, (K − 1)µ)-RIP. This process of using the
+Gershgorin circle theorem to demonstrate RIP for deterministic constructions has become
+standard in the community [3, 14, 16].
+  Recall that random RIP constructions support sparsity levels K on the order of logMα N for
+some α ≥ 1. To see how well the Gershgorin circle theorem demonstrates RIP, we need to
+express µ in terms of M and N. To this end, we consider the following result:
+Theorem 4 (Welch bound [33]). Every M × N matrix with unit-norm columns has worst-
+case coherence                      s
+                                       N −M
+                                µ≥             .
+                                      M(N − 1)
+  To use this result, we consider matrices whose worst-case coherence achieves equality in
+the Welch bound. These are known as equiangular tight frames [29], which can be defined
+as follows:
+Definition 5. A matrix is said to be an equiangular tight frame (ETF) if
+    (i) the columns have unit norm,
+   (ii) the rows are orthogonal with equal norm, and
+  (iii) the inner products between distinct columns are equal in modulus.
+   To date, there are three general constructions that build several families of ETFs [16, 32,
+34]. Since ETFs achieve equality in the Welch bound, we can further analyze what it means
+for an M × N ETF Φ to be    √ (K, (K − 1)µ)-RIP. In particular,
+                                                             √ since Theorem 2 requires that
+                                                       2K
+Φ be (2K, δ)-RIP for δ < 2 − 1, it suffices to have M < 2 − 1, since this implies
+                                                      √
+                                             s
+                                                N −M          2K     √
+                  δ = (2K − 1)µ = (2K − 1)                 ≤ √ < 2 − 1.                      (4)
+                                               M(N − 1)         M
+                                                                                    √
+That is, ETFs form sensing matrices that support sparsity levels K on the order of M . Most
+other deterministic constructions have identical bounds on sparsity levels [3, 14, 16]. In fact,
+since ETFs minimize coherence, they are necessarily optimal constructions in terms of the
+Gershgorin demonstration of RIP, but the question remains whether they are actually RIP
+for larger sparsity levels; the Gershgorin demonstration fails to account for cancellations in
+the sub-Gram matrices Φ∗K ΦK , and so this technique is too weak to indicate either possibility.
+   THE ROAD TO DETERMINISTIC MATRICES WITH THE RESTRICTED ISOMETRY PROPERTY                      5
+
+2.2. Spark considerations. Recall that, in order for an inversion process for (1) to exist, Φ
+must map K-sparse vectors injectively, or equivalently, every subcollection of 2K columns of
+Φ must be linearly independent. This linear independence condition can be nicely expressed
+in more general terms, as the following definition provides:
+
+Definition 6. The spark of a matrix Φ is the size of the smallest linearly dependent subset
+of columns, i.e.,
+                                       n                       o
+                       Spark(Φ) = min kxk0 : F x = 0, x 6= 0 .
+
+   This definition was introduced by Dohono and Elad [15] to help build a theory of sparse
+representation that later gave birth to modern compressed sensing. The concept of spark is
+also found in matroid theory, where it goes by the name girth [1]. The condition that every
+subcollection of 2K columns of Φ is linearly independent is equivalent to Spark(Φ) > 2K.
+Relating spark to RIP, suppose Φ is (K, δ)-RIP with Spark(Φ) ≤ K. Then there exists a
+nonzero K-sparse vector x such that
+
+                                  (1 − δ)kxk2 ≤ kΦxk2 = 0,
+
+and so δ ≥ 1. The reason behind this stems from our necessary linear independence condition:
+RIP implies linear independence, and so small spark implies linear dependence, which in turn
+implies not RIP.
+  As an example of using spark to analyze RIP, we now consider a construction that dates
+back to Seidel [27], and was recently developed further in [16]. Here, a special type of block
+design is used to build an ETF. Let’s start with a definition:
+
+Definition 7. A (t, k, v)-Steiner system is a v-element set V with a collection of k-element
+subsets of V , called blocks, with the property that any t-element subset of V is contained
+in exactly one block. The {0, 1}-incidence matrix A of a Steiner system has entries A[i, j],
+where A[i, j] = 1 if the ith block contains the jth element, and otherwise A[i, j] = 0.
+
+  One example of a Steiner system is a set with all possible two-element blocks. This forms
+a (2, 2, v)-Steiner system because every pair of elements is contained in exactly one block.
+The following theorem details how to construct ETFs using Steiner systems.
+
+Theorem 8 (Theorem 1 in [16]). Every (2, k, v)-Steiner system can be used to build a
+v(v−1)         v−1
+k(k−1)
+       × v(1 + k−1 ) equiangular tight frame Φ according the following procedure:
+                     v(v−1)
+    (i) Let A be the k(k−1)  × v incidence matrix of a (2, k, v)-Steiner system.
+                         v−1            v−1
+   (ii) Let H be a (1 + k−1 ) × (1 + k−1    ) (possibly complex) Hadamard matrix.
+                                                v(v−1)        v−1
+  (iii) For each j = 1, . . . , v, let Φj be a k(k−1)  × (1 + k−1   ) matrix obtained from the jth
+        column of A by replacing each of the one-valued entries with a distinct row of H, and
+        every zero-valued entry with a row of zeros.
+                                                                  1
+  (iv) Concatenate and rescale the Φj ’s to form Φ = ( k−1  v−1
+                                                                ) 2 [Φ1 · · · Φv ].
+6                             BANDEIRA, FICKUS, MIXON, AND WONG
+
+   As an example, we build an ETF from a (2,2,4)-Steiner system. In this case, we make use
+of the corresponding incidence matrix A along with a 4 × 4 Hadamard matrix H:
+                          + +
+                                      
+                                                                    
+                         +      +                   + + + +
+                         +          +              + − + − 
+                                      
+                   A=                 ,      H=   + + − − .
+                                                                     
+                             + +      
+                             +      +               + − − +
+                                     + +
+In both of these matrices, pluses represent 1’s, minuses represent −1’s, and blank spaces
+represent 0’s. For the matrix A, each row represents a block. Since each block contains
+two elements, each row of the matrix has two ones. Also, any two elements determines a
+unique common row, and so any two columns have a single one in common. To form the
+corresponding 6 × 16 ETF Φ, we replace the three ones in each column of A with the second,
+third, and fourth rows of H. Normalizing the columns gives the following 6 × 16 ETF:
+                    + − + − + − + −
+                                                                             
+                   + + − −                       + − + −                     
+               1  + − − +                                      + − + − 
+                                                                              
+         Φ= √                                                                .       (5)
+                3                 + + − − + + − −                            
+                                  + − − +                       + + − − 
+                                                  + − − + + − − +
+   It is easy to verify that Φ satisfies Definition 5. Several infinite families of (2, k, v)-Steiner
+systems are already known, and Theorem 8 says that each one can be used to build a different
+ETF. Recall from the previous subsection that Steiner ETFs, being ETFs, are optimal
+constructions in terms of the Gershgorin demonstration of RIP. We now use the notion of
+spark to further analyze Steiner ETFs. Specifically, note that the first four columns in (5)
+are linearly
+           √ dependent. As such, Spark(Φ) ≤ 4. In general, the spark of a Steiner ETF is
+   v−1
+≤ k−1   ≤ √ 2M (see Theorem 3 of [16] and discussion thereafter), and so having K on the
+order of M is necessary for a Steiner ETF to be (K, δ)-RIP for some δ < 1. This answers
+the closing question of the previous
+                                √        subsection: in general, ETFs are not RIP for sparsity
+levels larger than the order of M. This contrasts with random constructions, which support
+sparsity levels as large as the order of logMα N for some α ≥ 1. That said, are there techniques
+to demonstrate √ that certain deterministic matrices are RIP for sparsity levels larger than
+the order of M ?
+
+                            3. Flat restricted orthogonality
+   In [7], Bourgain et al. provided a deterministic construction of M × N RIP matrices that
+support sparsity levels K on the order of M 1/2+ε for some small value of ε. To date, this
+is the only known deterministic RIP construction that breaks the so-called “square-root
+bottleneck.” In this section, we analyze their technique for demonstrating RIP, but first, we
+provide some historical context. We begin with a definition:
+   THE ROAD TO DETERMINISTIC MATRICES WITH THE RESTRICTED ISOMETRY PROPERTY                     7
+
+Definition 9. The matrix Φ has (K, θ)-restricted orthogonality (RO) if
+                                     |hΦx, Φyi| ≤ θkxkkyk
+for every pair of K-sparse vectors x, y with disjoint support. The smallest θ for which Φ has
+(K, θ)-RO is the restricted orthogonality constant (ROC) θK .
+  In the past, restricted orthogonality was studied to produce reconstruction performance
+guarantees for both ℓ1 -minimization and the Dantzig selector [9, 10]. Intuitively, restricted
+orthogonality is important to compressed sensing because any stable inversion process for (1)
+would require Φ to map vectors of disjoint support to particularly dissimilar measurements.
+For the present paper, we are interested in upper bounds on RICs; in this spirit, the following
+result illustrates some sort of equivalence between RICs and ROCs:
+Lemma 10 (Lemma 1.2 in [9]). θK ≤ δ2K ≤ θK + δK .
+  To be fair, the above upper bound on δ2K does not immediately help in estimating δ2K ,
+as it requires one to estimate δK . Certainly, we may iteratively apply this bound to get
+            δ2K ≤ θK + θ⌈K/2⌉ + θ⌈K/4⌉ + · · · + θ1 + δ1 ≤ (1 + ⌈log2 K⌉)θK + δ1 .            (6)
+Note that δ1 is particularly easy to calculate:
+
+                                   δ1 =     max          kϕn k2 − 1 ,
+                                          n∈{1,...,N }
+
+which is zero when the columns of Φ have unit norm. In pursuit of a better upper bound
+on δ2K , we use techniques from [7] to remove the log factor from (6):
+Lemma 11. δ2K ≤ 2θK + δ1 .
+Proof. Given a matrix Φ = [ϕ1 · · · ϕN ], we want to upper-bound the smallest δ for which
+(1 − δ)kxk2 ≤ kΦxk2 ≤ (1 + δ)kxk2 , or equivalently:
+                                               x 2
+                                       δ ≥ kΦ kxk k −1                                        (7)
+
+for every nonzero 2K-sparse vector x. We observe from (7) that we may take x to have unit
+norm without loss of generality. Letting K denote a size-2K set that contains the support
+of x, and letting {xk }k∈K denote the corresponding entries of x, the triangle inequality gives
+                                   X           X      
+                         2
+                   kΦxk − 1 =           xi ϕi ,   xj ϕj − 1
+                                      i∈K          j∈K
+                                   XX                               X
+                               =               hxi ϕi , xj ϕj i +         kxi ϕi k2 − 1
+                                    i∈K j∈K                         i∈K
+                                        j6=i
+                                   XX                                X
+                               ≤               hxi ϕi , xj ϕj i +           kxi ϕi k2 − 1 .   (8)
+                                    i∈K j∈K                           i∈K
+                                        j6=i
+8                                   BANDEIRA, FICKUS, MIXON, AND WONG
+
+                     2
+        P
+Since    i∈K |xi |       = 1, the second term of (8) satisfies
+                          X                   X                      X
+                              kxi ϕi k2 − 1 ≤    |xi |2 kϕi k2 − 1 ≤   |xi |2 δ1 = δ1 ,                                             (9)
+                          i∈K                     i∈K                                    i∈K
+
+and so it remains to bound the first term of (8). To this end, we note that for each i, j ∈ K
+with j 6= i, the term hxi ϕi , xj ϕj i appears in
+                                       X X X
+                                                  hxi ϕi , xj ϕj i
+                                            I⊆K i∈I j∈K\I
+                                           |I|=K
+
+as many times as there are size-K subsets of K which contain i but not j, i.e., 2K−2
+                                                                                      
+                                                                                 K−1
+                                                                                        times.
+Thus, we use the triangle inequality and the definition of restricted orthogonality to get
+           XX                          1   X X X
+                  hxi ϕi , xj ϕj i = 2K−2               hxi ϕi , xj ϕj i
+             i∈K j∈K                              K−1        I⊆K i∈I j∈K\I
+                 j6=i                                       |I|=K
+
+                                                  1         X X                         X               
+                                          ≤      2K−2
+                                                                              xi ϕi ,           xj ϕj
+                                                 K−1         I⊆K         i∈I             j∈K\I
+                                                            |I|=K
+                                                                         X                  1/2  X                    1/2
+                                                  1         X
+                                                                                         2                           2
+                                          ≤      2K−2
+                                                                   θK           |xi |                       |xj |              .
+                                                 K−1         I⊆K           i∈I                      j∈K\I
+                                                            |I|=K
+                                                                         2 1/2                          2 1/2
+                                                                                                              ≤ 12 , and so
+                                                             P                      P
+At this point, x having unit norm implies (                     i∈I |xi | )    (             j∈K\I |xj | )
+                                                                                  2K
+                                                                                                      
+             XX                                   1          X θK
+                                                                                   K   θK              2 θK
+                           hxi ϕi , xj ϕj i ≤    2K−2
+                                                                         =       2K−2
+                                                                                                  = 4−      .
+                                                                     2                  2              K 2
+                                                                                    
+              i∈K j∈K                             K−1        I⊆K                 K−1
+                  j6=i                                      |I|=K
+
+Applying both this and (9) to (8) gives the result.                                                                                  
+  Having discussed the relationship between restricted isometry and restricted orthogonality,
+we are now ready to introduce the property used in [7] to demonstrate RIP:
+Definition 12. The matrix Φ = [ϕ1 · · · ϕN ] has (K, θ̂)-flat restricted orthogonality if
+                           X         X 
+                                ϕi ,      ϕj ≤ θ̂(|I||J |)1/2
+                                           i∈I        j∈J
+
+for every disjoint pair of subsets I, J ⊆ {1, . . . , N} with |I|, |J | ≤ K.
+   Note that Φ has (K, θK )-flat restricted orthogonality (FRO) by taking x and y in Def-
+inition 9 to be the characteristic functions χI and χJ , respectively. Also to be clear, flat
+restricted orthogonality is called flat RIP in [7]; we feel the name change is appropriate
+considering the preceeding literature. Moreover, the definition of flat RIP in [7] required Φ
+to have unit-norm columns, whereas we strengthen the corresponding results so as to make
+no such requirement. Interestingly, FRO bears some resemblence to the cut-norm of the
+   THE ROAD TO DETERMINISTIC MATRICES WITH THE RESTRICTED ISOMETRY PROPERTY                     9
+
+Gram matrix Φ∗ Φ, defined as the maximum value of | i∈I j∈J hϕi , ϕj i| over all subsets
+                                                        P P
+
+I, J ⊆ {1, . . . , N}; the cut-norm has received some attention recently for the hardness of
+its approximation [2]. The following theorem illustrates the utility of flat restricted orthog-
+onality as an estimate of the RIC:
+Theorem 13. A matrix with (K, θ̂)-flat restricted orthogonality has a restricted orthogonality
+constant θK which is ≤ C θ̂ log K, and we may take C = 75.
+   Indeed, when combined with Lemma 11, this result gives an upper bound on the RIC:
+δ2K ≤ 2C θ̂ log K + δ1 . The noteworthy benefit of this upper bound is that the problem of
+estimating singular values of submatrices is reduced to a combinatorial problem of bounding
+the coherence of disjoint sums of columns. Furthermore, this reduction comes at the price of
+a mere log factor in the estimate. In [7], Bourgain et al. managed to satisfy this combinatorial
+coherence property using techniques from additive combinatorics. While we will not discuss
+their construction, we find the proof of Theorem 13 to be instructive; our proof is valid for
+all values of K (as opposed to sufficiently large K in the original [7]), and it has near-optimal
+constants where appropriate. The proof can be found in the Appendix.
+   To reiterate, Bourgain et al. [7] used flat restricted orthogonality to build the only known
+deterministic construction of M × N RIP matrices that support sparsity levels K on the
+order of M 1/2+ε for some small value of ε. We are particularly interested in the efficacy
+of FRO as a technique to demonstrate RIP in general. Certainly, [7] shows that FRO can
+produce at least an ε improvement over the Gershgorin technique discussed in the previous
+section, but it remains to be seen whether FRO can do better.
+   In the remainder of this section, we will show that flat restricted orthogonality is actu-
+ally capable of demonstrating RIP with much higher sparsity levels than indicated by [7].
+Hopefully, this realization will spur further research in deterministic constructions which
+satisfy FRO. To evaluate FRO, we investigate how well it performs with random matrices;
+in doing so, we give an alternative proof that certain random matrices satisfy RIP with high
+probability:
+Theorem 14. Construct an M × N matrix Φ by drawing each of its entries independently
+from a Gaussian distribution with mean zero and variance M1 , take C to be the constant
+                                                      (1−α)δ
+from Theorem 13, and set α = 0.01. Then Φ has (K, 2C    log K
+                                                              )-flat restricted orthogonality
+and δ1 ≤ αδ, and therefore the (2K, δ)-restricted isometry property, with high probability
+                 2
+provided M ≥ 33C
+              δ2
+                   K log2 K log N.
+  In proving this result, we will make use of the following Bernstein inequality:
+Theorem 15 (see [5, 35]). Let {Zm }M
+                                   m=1 be independent random variables of mean zero with
+bounded moments, and suppose there exists L > 0 such that
+                                          E|Zm |2 k−2
+                                E|Zm |k ≤        L k!                               (10)
+                                             2
+for every k ≥ 2. Then
+                          XM           XM           1/2 
+                                                    2             2
+                       Pr      Zm ≥ 2t       E|Zm |          ≤ e−t                  (11)
+                              m=1            m=1
+10                              BANDEIRA, FICKUS, MIXON, AND WONG
+
+                   M
+                  X                  1/2
+              1                   2
+provided t ≤             E|Zm |              .
+             2L    m=1
+
+Proof of Theorem 14. Considering Lemma 11, it suffices to show that Φ has restricted or-
+thogonality and that δ1 is sufficiently small. First, to demonstrate restricted orthogonality,
+it suffices to demonstrate FRO by Theorem 13, and so we will ensure that the following
+quantity is small:
+                    X         X  X      M X              X        
+                          ϕi ,     ϕj =             ϕi [m]       ϕj [m] .                (12)
+                          i∈I         j∈J          m=1       i∈I         j∈J
+                     P                                   P
+Notice that Xm := i∈I ϕi [m] and Ym := j∈J ϕj [m] are mutually independent over all
+m = 1, . . . , M since I and J are disjoint. Also, Xm is Gaussian with mean zero and
+variance |I|
+         M
+             , while Ym similarly has mean zero and variance |J M
+                                                                 |
+                                                                   . Viewed this way, (12) being
+small corresponds to the sum of independent random variables Zm := Xm Ym having its
+probability measure concentrated at zero. To this end, Theorem 15 is naturally applicable,
+as the absolute central moments of a Gaussian random variable X with mean zero and
+variance σ 2 are well known:
+                                     ( q
+                                          2 k
+                                            σ (k − 1)!! if k odd,
+                            E|X|k =       π
+                                            σ k (k − 1)!! if k even.
+Since Zm = Xm Ym is a product of independent Gaussian random variables, this gives
+                                 |I| k/2  |J | k/2           2  (|I||J |)1/2 k
+            k        k      k
+      E|Zm | = E|Xm | E|Ym | ≤                           (k − 1)!! ≤                   k!.
+                                   M          M                            M
+                                                                   1/2
+Further since E|Zm |2 = |I||J
+                         M2
+                              |
+                                , we may define L := 2 (|I||J |)
+                                                                   to get (10). Later, we will take
+        √          1
+                                                            M
+θ̂ < δ < 2 − 1 < 2 . Considering
+                     √        √                                    M            1/2
+                   θ̂ M           M     1  |I||J | 1/2         1 X           2
+              t :=        <          =     M              =             E|Zm |        ,
+                      2          4     2L      M2              2L m=1
+
+we therefore have (11), which in this case has the form
+                       "                                #
+                           X        X                             2
+                    Pr         ϕi ,   ϕj ≥ θ̂(|I||J |)1/2 ≤ 2e−M θ̂ /4 ,
+                                i∈I          j∈J
+
+where the probability is doubled due to the symmetric distribution of M
+                                                                       P
+                                                                         m=1 Zm . Since we
+need to account for all possible choices of I and J , we will perform a union bound. The
+total number of choices is given by
+                       K X   K                      2
+                      X            N     N − |I|      2 N
+                                                   ≤K         ≤ N 2K ,
+                                  |I|     |J |          K
+                         |I|=1 |J |=1
+   THE ROAD TO DETERMINISTIC MATRICES WITH THE RESTRICTED ISOMETRY PROPERTY 11
+
+and so the union bound gives
+     h                             i                             M θ̂2           
+                                         −M θ̂ 2 /4   2K
+   Pr Φ does not have (K, θ̂)-FRO ≤ 2e              N = 2 exp −         + 2K log N . (13)
+                                                                      4
+Thus, Gaussian matrices tend to have FRO, and hence restricted orthogonality by Theo-
+rem 13; this is made more precise below.
+  Again by Lemma 11, it remains to show that δ1 is sufficiently small. To this end, we note
+that Mkϕn k2 has chi-squared distribution with M degrees of freedom, and so we can use
+another (simpler) concentration-of-measure result; see Lemma 1 of [20]:
+                                           r t         t 
+                                                             
+                                  2
+                        Pr kϕn k − 1 ≥ 2               +       ≤ 2e−t
+                                                    M    M
+for any t > 0. Specifically, we pick
+                                            r tt     4t
+                                 δ ′ := 2          +≤     ,
+                                         M     M       M
+and we perform a union bound over the N choices for ϕn :
+                          h        i          Mδ ′           
+                        Pr δ1 > δ ′ ≤ 2 exp −         + log N .                    (14)
+                                                   4
+To summarize, Lemma 11, the union bound, Theorem 13, and (13) and (14) give
+      h       i      h     (1 − α)δ             i
+    Pr δ2K > δ ≤ Pr θK >             or δ1 > αδ
+                               2
+                     h     (1 − α)δ i      h        i
+                ≤ Pr θK >             + Pr δ1 > αδ
+                               2
+                     h                  (1 − α)δ          i   h       i
+                ≤ Pr Φ does not have K,               -FRO + Pr δ1 > αδ
+                                            2C log K
+                        M  (1 − α)δ 2                        Mαδ           
+                ≤ 2 exp −                    + 2K log N + 2 exp −        + log N ,
+                            4 2C log K                               4
+                2
+and so M ≥ 33C
+            δ2
+               K log2 K log N gives that Φ has (2K, δ)-RIP with high probability.          
+   We note that a version of Theorem 14 also holds for matrices whose entries are independent
+Bernoulli random variables taking values ± √1M with equal probability. In this case, one can
+again apply Theorem 15 by comparing moments with those of the Gaussian distribution;
+also, a union bound with δ1 will not be necessary since the columns have unit norm, meaning
+δ1 = 0.
+
+                    4. Restricted isometry by the power method
+  In the previous section, we established the efficacy of flat restricted orthogonality as a
+technique to demonstrate RIP. While flat restricted orthogonality has proven useful in the
+past [7], future deterministic RIP constructions might not use this technique. Indeed, it
+would be helpful to have other techniques available that demonstrate RIP beyond the square-
+root bottleneck. In pursuit of such techniques, we recall that the smallest δ for which Φ is
+12                           BANDEIRA, FICKUS, MIXON, AND WONG
+
+(K, δ)-RIP is given in terms of operator norms in (2). In addition, we notice that for any
+self-adjoint matrix A,
+                               kAk2 = kλ(A)k∞ ≤ kλ(A)kp ,
+where λ(A) denotes the spectrum of A with multiplicities. Let A = UDU ∗ be the eigenvalue
+decomposition of A. When p is even, we can express kλ(A)kp in terms of an easy-to-calculate
+trace:
+                       kλ(A)kpp = Tr[D p ] = Tr[(UDU ∗ )p ] = Tr[Ap ].
+Combining these ideas with the fact that k · kp → k · k∞ pointwise leads to the following:
+Theorem 16. Given an M × N matrix Φ, define
+                                                                            1
+                            δK;q :=      max         Tr[(Φ∗K ΦK − IK )2q ] 2q .
+                                      K⊆{1,...,N }
+                                        |K|=K
+
+Then Φ has the (K, δK;q )-restricted isometry property for every q ≥ 1. Moreover, the re-
+stricted isometry constant of Φ is approached by these estimates: limq→∞ δK;q = δK .
+   Similar to flat restricted orthogonality, this power method has a combinatorial aspect that
+prompts one to check every sub-Gram matrix of size K; one could argue that the power
+method is slightly less combinatorial, as flat restricted orthogonality is a statement about
+all pairs of disjoint subsets of size ≤ K. Regardless, the work of Bourgain et al. [7] illustrates
+that combinatorial properties can be useful, and there may exist constructions to which the
+power method would be naturally applied. Moreover, we note that since δK;q approaches δK ,
+a sufficiently large choice of q should deliver better-than-ε improvement over the Gershgorin
+analysis. How large should q be? If we assume Φ has unit-norm columns, taking q = 1 gives
+                                                      XX
+      2
+     δK;1 = max Tr[(Φ∗K ΦK − IK )2 ] = max                   |hϕi , ϕj i|2 ≤ K(K − 1)µ2 ,     (15)
+           K⊆{1,...,N }                        K⊆{1,...,N }
+            |K|=K                                |K|=K      i∈K j∈K
+                                                                j6=i
+
+where µ is the worst-case coherence of Φ. Equality is achieved above whenever Φ is an ETF,
+in which case (15) along with√reasoning similar to (4) demonstrates that Φ is RIP with
+sparsity levels on the order of M, as the Gershgorin analysis established. It remains to be
+shown how δK;2 compares. To make this comparison, we apply the power method to random
+matrices:
+Theorem 17. Construct an M × N matrix Φ by drawing each of its entries independently
+from a Gaussian distribution with mean zero and variance M1 , and take δK;q to be as defined
+in Theorem 16. Then δK;q ≤ δ, and therefore Φ has the (K, δ)-restricted isometry property,
+with high probability provided M ≥ 81
+                                   δ2
+                                      K 1+1/q log eN
+                                                  K
+                                                     .
+
+   While flat restricted orthogonality comes with a negligible penalty of log2 K in the number
+of measurements, the power method has a penalty of K 1/q . As such, the case q = 1 uses
+the order of K 2 measurements, which matches our calculation in (15). Moreover, the power
+method with q = 2 can demonstrate RIP with K 3/2 measurements, i.e., K ∼ M 1/2+1/6 ,
+which is considerably better than an ε improvement over the Gershgorin technique.
+   THE ROAD TO DETERMINISTIC MATRICES WITH THE RESTRICTED ISOMETRY PROPERTY 13
+
+Proof of Theorem 17. Take t := 3Kδ1/2q − ( M
+                                           K 1/2
+                                              )    and pick K ⊆ {1, . . . , N}. Then Theo-
+rem II.13 of [13] states
+            r                                         r      
+                  K                                          K                     2
+     Pr 1 −          + t ≤ σmin (ΦK ) ≤ σmax (ΦK ) ≤ 1 +       +t      ≥ 1 − 2e−M t /2 .
+                  M                                         M
+Continuing, we use the fact that λ(Φ∗K ΦK ) = σ(ΦK )2 to get
+               2
+    1 − 2e−M t /2
+                r      2                                       r      2 
+                     K                 ∗               ∗                K
+     ≤ Pr 1 −          +t     ≤ λmin (ΦK ΦK ) ≤ λmax (ΦK ΦK ) ≤ 1 +       +t
+                     M                                                  M
+                r                                               r     
+                    K               ∗               ∗                 K
+     ≤ Pr 1 − 3        + t ≤ λmin (ΦK ΦK ) ≤ λmax (ΦK ΦK ) ≤ 1 + 3      +t ,       (16)
+                    M                                                 M
+                                                       K 1/2
+where the last inequality follows from the fact that ( M ) + t < 1. Since Φ∗K ΦK and IK
+are simultaneously diagonalizable, the spectrum of ΦK ΦK − IK is given by λ(Φ∗K ΦK − IK ) =
+                                                     ∗
+
+λ(Φ∗K ΦK ) − 1. Combining this with (16) then gives
+                                           r         
+                          ∗                      K                    2
+                  Pr λ(ΦK ΦK − IK )      ≤3         +t    ≥ 1 − 2e−M t /2 .
+                                      ∞          M
+                      1                    1
+Considering Tr[A2q ] 2q = kλ(A)k2q ≤ K 2q kλ(A)k∞ , we continue:
+                                                                 
+                              1              1                                   2
+              ∗           2q 2q                     ∗
+     Pr Tr[(ΦK ΦK − IK ) ] ≤ δ ≥ Pr K 2q λ(ΦK ΦK − IK )          ≤ δ ≥ 1 − 2e−M t /2 .
+                                                                    ∞
+
+From here, we perform a union bound over all possible choices of K:
+                                                                         
+                       ∗              1
+                                  2q 2q         N             ∗             1
+                                                                        2q 2q
+       Pr ∃K s.t. Tr[(ΦK ΦK − IK ) ] > δ ≤          Pr Tr[(ΦK ΦK − IK ) ] > δ
+                                                K
+                                                     Mt2             eN 
+                                            ≤ 2 exp −         + K log      .                (17)
+                                                          2           K
+                                                             1/2             1/2
+Rearranging M ≥ 81
+                δ2
+                   K 1+1/q log eN
+                               K
+                                  gives K 1/2 ≤ 9K 1/2q δM
+                                                        log1/2 (eN/K)
+                                                                         δM
+                                                                       ≤ 9K 1/2q , and so
+
+                                           2                  2
+              Mt2     1 δM 1/2                  1 2δM 1/2
+                                                
+                                       1/2                                    eN
+                   =              − K         ≥                    ≥  2K log       .        (18)
+               2      2 3K 1/2q                 2 9K 1/2q                      K
+Combining (17) and (18) gives the result.                                                     
+
+                   5. Equiangular tight frames as RIP candidates
+  In Section 2, we observed that equiangular tight frames (ETFs) are optimal RIP matrices
+under the Gershgorin analysis. In the present section, we reexamine ETFs as prospective RIP
+matrices. Specifically, we consider the possibility
+                                           √        that certain classes of M ×N ETFs support
+sparsity levels K larger than the order of M . Before analyzing RIP, let’s first observe some
+important features of ETFs. Recall that Definition 5 characterized ETFs in terms of their
+rows and columns. Interestingly, real ETFs have a natural alternative characterization.
+14                           BANDEIRA, FICKUS, MIXON, AND WONG
+
+  Let Φ be a real M ×N ETF, and consider the corresponding Gram matrix Φ∗ Φ. Observing
+Definition 5, we have from (i) that the diagonal entries of Φ∗ Φ are 1’s. Also, (iii) indicates
+that the off-diagonal entries are equal in absolute value (to the Welch bound); since Φ has
+real entries, the phase of each off-diagonal entry of Φ∗ Φ is either positive or negative. Letting
+µ denote the absolute value of the off-diagonal entries, we can decompose the Gram matrix
+as Φ∗ Φ = IN + µS, where S is a matrix of zeros on the diagonal and ±1’s on the off-diagonal.
+Here, S is referred to as a Seidel adjacency matrix, as S encodes the adjacency rule of a
+simple graph with i ↔ j whenever S[i, j] = −1; this correspondence originated in [31].
+  There is an important equivalence class amongst ETFs: given an ETF Φ, one can negate
+any of the columns to form another ETF Φ′ . Indeed, the ETF properties in Definition 5 are
+easily verified to hold for this new matrix. For obvious reasons, Φ and Φ′ are called flipping
+equivalent. This equivalence plays a key role in the following result, which characterizes real
+ETFs in terms of a particular class of strongly regular graphs:
+Definition 18. We say a simple graph G is strongly regular of the form srg(v, k, λ, µ) if
+    (i) G has v vertices,
+   (ii) every vertex has k neighbors (i.e., G is k-regular),
+  (iii) every two adjacent vertices have λ common neighbors, and
+  (iv) every two non-adjacent vertices have µ common neighbors.
+Theorem 19 (Corollary 5.6 in [32]). Every real M × N equiangular tight frame with N >
+M + 1 is flipping equivalent to a frame whose Seidel adjacency matrix corresponds to the join
+of a vertex with a strongly regular graph of the form
+                                                                r
+                         3L − N L                 N              N      M(N − 1)
+          srg N − 1, L,           ,     ,   L :=    −1+ 1−                        .
+                            2       2             2             2M       N −M
+Conversely, every such graph corresponds to flipping equivalence classes of equiangular tight
+frames in the same manner.
+   The previous two sections illustrated the main issue with the Gershgorin analysis: it ig-
+nores important cancellations in the sub-Gram matrices. We suspect that such cancellations
+would be more easily observed in a real ETF, since Theorem 19 neatly represents the Gram
+matrix’s off-diagonal oscillations in terms of adjacencies in a strongly regular graph. The
+following result gives a taste of how useful this graph representation can be:
+Theorem 20. Take a real equiangular tight frame Φ with worst-case coherence µ, and let G
+denote the corresponding strongly regular graph in Theorem 19. Then the restricted isometry
+constant of Φ is given by δK = (K − 1)µ for every K ≤ ω(G) + 1, where ω(G) denotes the
+size of the largest clique in G.
+Proof. The Gershgorin analysis (3) gives the bound δK ≤ (K − 1)µ, and so it suffices to
+prove δK ≥ (K − 1)µ. Since K ≤ ω(G) + 1, there exists a clique of size K in the join of G
+with a vertex. Let K denote the vertices of this clique, and take SK to be the corresponding
+Seidel adjacency submatrix. In this case, SK = IK − JK , where JK is the K × K matrix of
+all 1’s. Observing the decomposition Φ∗K ΦK = IK + µSK , it follows from (2) that
+                 δK ≥ kΦ∗K ΦK − IK k2 = kµSK k2 = µkIK − JK k2 = (K − 1)µ,
+   THE ROAD TO DETERMINISTIC MATRICES WITH THE RESTRICTED ISOMETRY PROPERTY 15
+
+which concludes the proof.                                                                         
+
+  This result indicates that the Gershgoin analysis is tight for all real ETFs, at least for
+sufficiently small values of K. In particular, in order for a real ETF to be RIP beyond the
+square-root bottleneck, its graph must have a small clique number. As an example, note
+that the first four columns of the Steiner ETF in (5) have negative inner products with
+each other, and thus the corresponding subgraph is a √    clique. In general, each block of an
+M × N Steiner ETF, whose size is guaranteed to be O( M ), is a lower-dimensional simplex
+and therefore has this property; this
+                                  √ is an alternative proof that the Gershgorin analysis of
+Steiner ETFs is tight for K = O( M ).
+
+5.1. Equiangular tight frames with flat restricted orthogonality. To find ETFs that
+are RIP beyond the square-root bottleneck, we must apply better techniques than Gersh-
+gorin. We first consider what it means for an ETF to have (K, θ̂)-flat restricted orthogonality.
+Take a real ETF Φ = [ϕ1 · · · ϕN ] with worst-case coherence µ, and note that the correspond-
+ing Seidel adjacency matrix S can be expressed in terms of the usual {0, 1}-adjacency ma-
+trix A of the same graph: S[i, j] = 1 − 2A[i, j] whenever i 6= j. Therefore, for every disjoint
+I, J ⊆ {1, . . . , N} with |I|, |J | ≤ K, we want
+                            X          X        XX
+                     1/2
+          θ̂(|I||J |) ≥            ϕi ,   ϕj =          µS[i, j]
+                              i∈I     j∈J           i∈I j∈J
+                                               XX                             1
+                             = µ |I||J | − 2           A[i, j] = 2µ E(I, J ) − |I||J | ,         (19)
+                                               i∈I j∈J
+                                                                              2
+
+where E(I, J ) denotes the number of edges between I and J in the graph. This condition
+bears a striking resemblence to the following well-known result in graph theory:
+Lemma 21 (Expander mixing lemma [19]). Given a d-regular graph of n vertices, the second
+largest eigenvalue λ of its adjacency matrix satisfies
+                                             d
+                                E(I, J ) −     |I||J | ≤ λ(|I||J |)1/2
+                                             n
+for every pair of vertex subsets I, J .
+   In words, the expander mixing lemma says that the number of edges between vertex subsets
+of a regular graph is roughly what you would expect in a random regular graph. For this
+lemma to be applicable to (19), we need the strongly regular graph of Theorem 19 to satisfy
+  L
+N −1
+      = nd ≈ 12 . Using the formula for L, it is not difficult to show that | NL−1 − 12 | = O(M −1/2 )
+provided N = O(M) and N ≥ 2M. Furthermore, the second largest eigenvalue of the
+strongly regular graph will be λ ≈ 12 N 1/2 , and so the expander mixing lemma says the
+optimal θ̂ is ≤ 2µλ ≈ ( N M    ) since µ = ( MN(N
+                            −M 1/2                 −M
+                                                    −1)
+                                                        )1/2 . This is a rather weak estimate for θ̂
+because the expander mixing lemma does not account for the sizes of I and J being ≤ K.
+Put in this light, a real ETF that has flat restricted orthogonality corresponds to a strongly
+regular graph that satisfies a particularly strong version of the expander mixing lemma.
+16                               BANDEIRA, FICKUS, MIXON, AND WONG
+
+5.2. Equiangular tight frames and the power method. Next, we try applying the
+power method to ETFs. Given a real ETF Φ = [ϕ1 · · · ϕN ], let H := Φ∗ Φ − IN denote the
+“hollow” Gram matrix. Also, take EK to be the N × K matrix built from the columns of IN
+that are indexed by K. Then
+
+     Tr[(Φ∗K ΦK − IK )2q ] = Tr[(EK∗ Φ∗ ΦEK − IK )2q ] = Tr[(EK∗ HEK )2q ] = Tr[(HEK EK∗ )2q ].
+
+Since EK EK∗ = k∈K δk δk∗ , where δk is the kth identity basis element, we continue:
+                P
+
+                                                            X              2q 
+                  Tr[(Φ∗K ΦK − IK )2q ] = Tr            H           δk δk∗
+                                                              k∈K
+                                                X               X
+                                          =             ···              Tr[Hδk0 δk∗0 · · · Hδk2q−1 δk∗2q−1 ]
+                                                k0 ∈K         k2q−1 ∈K
+                                                X               X
+                                          =             ···              δk∗0 Hδk1 · · · δk∗2q−1 Hδk0 ,                     (20)
+                                                k0 ∈K         k2q−1 ∈K
+
+
+where the last step used the cyclic property of the trace. From here, note that H has a zero
+diagonal, meaning several of the terms in (20) are zero, namely, those for which kℓ+1 = kℓ
+for some ℓ ∈ Z2q . To simplify (20), take K(2q) to be the set of 2q-tuples satisfying kℓ+1 6= kℓ
+for every ℓ ∈ Z2q :
+                                     X           Y                                       X        Y
+      Tr[(Φ∗K ΦK − IK )2q ] =                           hϕkℓ , ϕkℓ+1 i = µ2q                             S[kℓ , kℓ+1 ],     (21)
+                                 {kℓ }∈K(2q) ℓ∈Z2q                                   {kℓ }∈K(2q) ℓ∈Z2q
+
+
+where µ is the wost-case coherence of Φ, and S is the corresponding Seidel adjacency matrix.
+Note that the left-hand side is necessarily nonnegative, while it is not immediate why the
+right-hand side should be. This indicates that more simplification can be done, but for the
+sake of clarity, we will perform this simplification in the special case where q = 2; the general
+case is very similar. When q = 2, we are concerned with 4-tuples {k0 , k1 , k2 , k3 } ∈ K(4) . Let’s
+partition these 4-tuples according to the value taken by k0 and kq = k2 . Note, for a fixed k0
+and k2 , that k1 can be any value other than k0 or k2 , as can k3 . This leads to the following
+simplification:
+   X Y                        X X X                                   X                          
+              S[kℓ , kℓ+1 ] =                   S[k0 , k1 ]S[k1 , k2 ]       S[k2 , k3 ]S[k3 , k0 ]
+{kℓ }∈K(4) ℓ∈Z4                 k0 ∈K k2 ∈K          k1 ∈K                                        k3 ∈K
+                                                 k0 6=k1 6=k2                                 k2 6=k3 6=k0
+                                X X              X                                   2
+                            =                              S[k0 , k]S[k, k2]
+                                k0 ∈K k2 ∈K       k∈K
+                                              k0 =
+                                                 6 k6=k2
+                                X X                                       2      X X            X                           2
+                            =                   S[k0 , k]S[k, k0 ] +                                       S[k0 , k]S[k, k2] .
+                                k0 ∈K   k∈K                                     k0 ∈K k2 ∈K       k∈K
+                                        k6=k0                                         k2 6=k0 k0 6=k6=k2
+   THE ROAD TO DETERMINISTIC MATRICES WITH THE RESTRICTED ISOMETRY PROPERTY 17
+
+The first term above is K(K − 1)2 , while the other term is not as easy to analyze, as we
+expect a certain degree of cancellation. Substituting this simplification into (21) gives
+                                               X X X                              2
+              ∗          4     4            2
+         Tr[(ΦK ΦK − IK ) ] = µ K(K − 1) +                        S[k0 , k]S[k, k2] .
+                                                 k0 ∈K k2 ∈K       k∈K
+                                                       k2 6=k1 k0 6=k6=k2
+
+If there were no cancellations in the second term, then it would equal K(K − 1)(K − 2)2 ,
+thereby dominating the expression. However, if oscillations occured as a ±1 Bernoulli random
+variable, we could expect this term to be on the order of K 3 , matching the order of the first
+term. In this hypothetical case, since µ ≤ M −1/2 , the parameter δK;2
+                                                                   4
+                                                                       defined in Theorem 16
+          K3
+scales as M 2 , and so M ∼ K 3/2 ; this corresponds to the behavior exhibited in Theorem 17.
+To summarize, much like flat restricted orthogonality, applying the power method to ETFs
+leads to interesting combinatorial questions regarding subgraphs, even when q = 2.
+5.3. The Paley equiangular tight frame as an RIP candidate. Pick some prime
+p ≡ 1 mod 4, and build an M × p matrix H by selecting the M := p+1          2
+                                                                              rows of the p × p
+discrete Fourier transform matrix which are indexed by Q, the quadratic residues modulo p
+(including zero). To be clear, the entries of H are scaled to have unit modulus. Next, take D
+to be an M × M diagonal matrix whose zeroth diagonal entry is p−1/2 , and whose remaining
+M − 1 entries are ( 2p )1/2 . Now build the matrix Φ by concatenating DH with the zeroth
+identity basis element; for example, when p = 5, we have a 3 × 6 matrix:
+              q              q            q            q            q               
+                   1            1             1            1            1
+                                                                                  1
+              q5             q5           q5           q5           q5              
+        Φ=        2            2 −2πi/5      2 −2πi2/5    2 −2πi3/5    2 −2πi4/5
+                                  e             e            e            e       0  .
+                                                                                    
+              q5             q5           q5           q5           q5              
+                   2            2 −2πi4/5     2 −2πi3/5    2 −2πi2/5    2 −2πi/5
+                   5            5
+                                  e           5
+                                                e          5
+                                                             e          5
+                                                                          e       0
+We claim that in general, this process produces an M × 2M equiangular tight frame, which
+we call the Paley ETF [24]. Presuming for the moment that this claim is true, we have the
+following result which lends hope for the Paley ETF as an RIP matrix:
+Lemma 22. An M × 2M Paley equiangular tight frame has restricted isometry constant
+δK < 1 for all K ≤ M.
+Proof. First, we note that Theorem 6 of [1] used Chebotarëv’s theorem [28] to prove that the
+spark of the M × 2M Paley ETF Φ is M + 1, that is, every size-M subcollection of columns
+of Φ forms a spanning set. Thus, for every K ⊆ {1, . . . , 2M} of size ≤ M, the smallest
+singular value of ΦK is positive. It remains to show that the square of the largest singular
+value is strictly less than 2. Let x be a unit vector for which kΦ∗K xk = kΦ∗K k2 . Then since
+the spark of Φ is M + 1, the columns of ΦKc span, and so
+    kΦK k22 = kΦ∗K k22 = kΦ∗K xk2 < kΦ∗K xk2 + kΦ∗Kc xk2 = kΦ∗ xk2 ≤ kΦ∗ k22 = kΦΦ∗ k2 = 2,
+where the final step follows from Definition 5(i)-(ii), which imply ΦΦ∗ = 2IM .               
+  Now that we have an interest in the Paley ETF Φ, we wish to verify that it is, in fact, an
+ETF. It suffices to show that the columns of Φ have unit norm, and that the inner products
+between distinct columns equal the Welch bound in absolute value. Certainly, the zeroth
+18                          BANDEIRA, FICKUS, MIXON, AND WONG
+
+identity basis element is unit-norm, while the squared norm of each of the other columns is
+given by p1 +(M −1) 2p = 2Mp−1 = 1. Also, the inner product between the zeroth identity basis
+element and any other column equals the zeroth entry of that column: p−1/2 = ( MN(N −M
+                                                                                      −1)
+                                                                                          )1/2 .
+It remains to calculate the inner product between distinct columns which are not identity
+basis elements. To this end, note that since a2 = b2 if and only if a = ±b, the sequence
+{k 2 }p−1
+      k=1 ⊆ Zp doubly covers Q \ {0}, and so
+
+                             r                     r                          p−1
+                    1     X  2                          2 2πimn′ /p
+                                                                       
+                                                                             1 X 2πi(n′ −n)k2 /p
+                                        −2πimn/p
+       hϕn , ϕn′ i = +                  e                  e               =       e             .
+                    p               p                    p                   p k=0
+                         m∈Q\{0}
+
+This well-known expression is called a quadratic Gauss sum, and since p ≡ 1 mod 4, its value
+                                                                                ′
+is determined by the Legendre symbol in the following way: hϕn , ϕn′ i = √1p ( n p−n ) for every
+n, n′ ∈ Zp with n 6= n′ , where
+                         
+               
+                k         +1 if k is a nonzero quadratic residue modulo p,
+                    :=       0 if k = 0,
+                p        
+                            −1 otherwise.
+
+   Having established that Φ is an ETF, we notice that the inner products between distinct
+columns of Φ are real. This implies that the columns of Φ can be unitarily rotated to form a
+real ETF Ψ; indeed, one may take Ψ to be the M × 2M matrix formed by taking the nonzero
+rows of LT in the Cholesky factorization Φ∗ Φ = LLT . As such, we consider the Paley ETF to
+be real. From here, Theorem 19 prompts us to find the corresponding strongly regular graph.
+First, we can flip the identity basis element so that its inner products with the other columns
+of Φ are all negative. As such, the corresponding vertex in the graph will be adjacent to each
+of the other vertices; naturally, this will be the vertex to which the strongly regular graph is
+                                                                 ′
+joined. For the remaining vertices, n ↔ n′ precisely when ( n p−n ) = −1, that is, when n′ − n
+is not a quadratic residue. The corresponding subgraph is therefore the complement of the
+Paley graph, namely, the Paley graph [26]. In general, Paley graphs of order p necessarily
+have p ≡ 1 mod 4, and so this correspondence is particularly natural.
+   One interesting thing about the Paley ETF’s restricted isometry is that it lends insight into
+important properties of the Paley graph. The following is the best known upper bound for
+the clique number of the Paley graph of prime order (see Theorem 13.14 of [6] and discussion
+thereafter), and we give a new proof of this bound using restricted isometry:
+
+Theorem 23. Let G denote the Paley graph of prime order p. Then the size of the largest
+                √
+clique is ω(G) < p.
+
+Proof. We start by showing ω(G) + 1 ≤ M. Suppose otherwise: that there exists a clique K
+of size M + 1 in the join of a vertex with G. Then the corresponding sub-Gram matrix of the
+Paley ETF has the form Φ∗K ΦK = (1 + µ)IM +1 − µJM +1 , where µ = p−1/2 is the worst-case
+coherence and JM +1 is the (M + 1) × (M + 1) matrix of 1’s. Since the largest eigenvalue of
+JM +1 is M +1, the smallest eigenvalue of Φ∗K ΦK is 1+p−1/2 −(M +1)p−1/2 = 1− 21 (p+1)p−1/2 ,
+which is negative when p ≥ 5, contradicting the fact that Φ∗K ΦK is positive semidefinite.
+   THE ROAD TO DETERMINISTIC MATRICES WITH THE RESTRICTED ISOMETRY PROPERTY 19
+
+  Since ω(G) + 1 ≤ M, we can apply Lemma 22 and Theorem 20 to get
+                                                   ω(G)
+                       1 > δω(G)+1 = ω(G) + 1 − 1 µ = √ ,                                    (22)
+                                                       p
+and rearranging gives the result.                                                               
+   It is common to apply probabilistic and heuristic reasoning to gain intuition in number
+theory. For example, consecutive entries of the Legendre symbol are known to mimic cer-
+tain properties of a ±1 Bernoulli random variable [22]. Moreover, Paley graphs enjoy a
+certain quasi-random property that was studied in [11]. On the other hand, Graham and
+Ringrose [18] showed that, while random graphs of size p have an expected clique number
+of (1 + o(1))2 log p/ log 2, Paley graphs of prime order deviate from this random behavior,
+having a clique number ≥ c log p log log log p infinitely often. The best known universal lower
+bound, (1/2 + o(1)) log p/ log 2, is given in [12], which indicates that the random graph anal-
+ysis is at least tight in some sense. Regardless, this has a significant difference from the
+               √
+upper bound p in Theorem 23, and it would be nice if probabilistic arguments could be
+leveraged to improve this bound, or at least provide some intuition.
+   Note that our proof (22) hinged on the fact that δω(G)+1 < 1, courtesy of Lemma 22.
+Hence, any improvement to our estimate for δω(G)+1 would directly lead to the best known
+upper bound on the Paley graph’s clique number. To approach such an improvement, note
+that for large p, the Fourier portion of the Paley ETF DH is not significatly different from
+                                            2 1/2                             2
+the normalized partial Fourier matrix ( p+1    ) H; indeed, kHK∗ D 2 HK − p+1   HK∗ HK k2 ≤ p2 for
+every K ⊆ Zp of size ≤ p+1 2
+                             , and so the difference vanishes. If we view the quadratic residues
+modulo p (the row indices of H) as random, then a random partial Fourier matrix serves as
+a proxy for the Fourier portion of the Paley ETF. This in mind, we appeal to the following:
+Theorem 24 (Theorem 3.2 in [23]). Draw rows from the N × N discrete Fourier transform
+matrix uniformly at random with replacement to construct an M × N matrix, and then
+normalize the columns to form Φ. Then Φ has restricted isometry constant δK ≤ δ with
+probability 1 − ε provided logMM ≥ δC2 K log2 K log N log ε−1 , where C is a universal constant.
+  In our case, both M and N scale as p, and so picking δ to achieve equality above gives
+                                   C′
+                              δ 2 = K log2 K log2 p log ε−1 .
+                                   p
+Continuing as in (22), denote ω = ω(G) and take K = ω to get
+                        C′                                 (ω − 1)2   ω2
+                           ω log2 ω log2 p log ε−1 ≥ δω2 =          ≥    ,
+                        p                                     p       2p
+and then rearranging gives ω/ log2 ω ≤ C ′′ log2 p log ε−1 with probability 1 − ε. Interestingly,
+having ω/ log2 ω = O(log3 p) with high probability (again, under the model that quadratic
+residues are random) agrees with the results of Graham and Ringrose [18]. This gives some
+intuition for what we can expect the size of the Paley graph’s clique number to be, while
+at the same time demonstrating the power of Paley ETFs as RIP candidates. We conclude
+with the following, which can be reformulated in terms of both flat restricted orthogonality
+and the power method:
+20                               BANDEIRA, FICKUS, MIXON, AND WONG
+
+Conjecture 25. The√ Paley equiangular tightCpframe has the (K, δ)-restricted isometry prop-
+erty with some δ < 2 − 1 whenever K ≤ logα p , for some universal constants C and α.
+
+                                                       6. Appendix
+  In this section, we prove Theorem 13, which states that a matrix with (K, θ̂)-flat restricted
+orthogonality has θK ≤ C θ̂ log K, that is, it has restricted orthogonality. The proof below is
+adapted from the proof of Lemma 3 in [7]. Our proof has the benefit of being valid for all
+values of K (as opposed to sufficiently large K in the original [7]), and it has near-optimal
+constants where appropriate. Moreover in this version, the columns of the matrix are not
+required to have unit norm.
+Proof of Theorem 13. Given arbitrary disjoint subsets I, J ⊆ {1, . . . , N} with |I|, |J | ≤ K,
+we will bound the following quantity three times, each time with different constraints on
+{xi }i∈I and {yj }j∈J :
+                                 X             X       
+                                        xi ϕi ,   y j ϕj .                                  (23)
+                                                   i∈I            j∈J
+
+To be clear, our third bound will have no constraints on {xi }i∈I and {yj }j∈J , thereby demon-
+strating restricted orthogonality. Note that by assumption, (23) is ≤ θ̂(|I||J |)1/2 whenever
+the xi ’s and yj ’s are in {0, 1}. We first show that this bound is preserved when we relax the
+xi ’s and yj ’s to lie in the interval [0, 1].
+    Pick a disjoint pair of subsets I ′ , J ′ ⊆ {1, . . . , N} with |I ′ |, |J ′ | ≤ K. Starting with some
+k ∈ I ′ , note that flat restricted orthogonality gives that
+                         X          X 
+                                ϕi ,   ϕj ≤ θ̂(|I||J |)1/2 ,
+                           i∈I          j∈J
+                      X                X          
+                                 ϕi ,         ϕj       ≤ θ̂(|I \ {k}||J |)1/2 ≤ θ̂(|I||J |)1/2
+                       i∈I\{k}          j∈J
+
+for every disjoint I, J ⊆ {1, . . . , N} with |I|, |J | ≤ K and k ∈ I. Thus, we may take any
+xk ∈ [0, 1] to form a convex combination of these two expressions, and then the triangle
+inequality gives
+                               X           X                  X          X 
+                        1/2
+             θ̂(|I||J |) ≥ xk          ϕi ,   ϕj + (1 − xk )           ϕi ,  ϕj
+                                          i∈I          j∈J                                          i∈I\{k}      j∈J
+                                    X                 X                                X                     X          
+                           ≥ xk                 ϕi ,         ϕj       + (1 − xk )                        ϕi ,         ϕj
+                                          i∈I          j∈J                                  i∈I\{k}             j∈J
+                                 X                                                       
+                                                xk , i = k                       X
+                           =                                              ϕi ,         ϕj       .                              (24)
+                                                1, i 6= k
+                                        i∈I                                      j∈J
+
+Since (24) holds for every disjoint I, J ⊆ {1, . . . , N} with |I|, |J | ≤ K and k ∈ I, we can
+do the same thing with an additional index i ∈ I ′ or j ∈ J ′ , and replace the corresponding
+   THE ROAD TO DETERMINISTIC MATRICES WITH THE RESTRICTED ISOMETRY PROPERTY 21
+
+unit coefficient with some xi or yj in [0, 1]. Continuing in this way proves the claim that
+(23) is ≤ θ̂(|I||J |)1/2 whenever the xi ’s and yj ’s lie in the interval [0, 1].
+PFor the2
+            second bound, we assume the xi ’s and yj ’s are nonnegative with unit norm:
+            P        2
+      x
+   i∈I i  =    j∈J yj = 1. To bound (23) in this case, we partition I and J according to the
+size of the corresponding coefficients:
+
+         Ik := {i ∈ I : 2−(k+1) < xi ≤ 2−k },Jk := {j ∈ J : 2−(k+1) < yj ≤ 2−k }.
+
+Note the unit-norm constraints ensure that I = ∞
+                                               S                  S∞
+                                                 k=0 Ik and J =     k=0 Jk . The triangle
+inequality thus gives
+          X                 X                         ∞ X
+                                                       X                            ∞ X
+                                                                                     X                      
+                   xi ϕi ,         y j ϕj       =                          xi ϕi ,                 y j ϕj
+             i∈I             j∈J                           k1 =0 i∈Ik1               k2 =0 j∈Jk2
+                                                      ∞ X
+                                                        ∞                            X                                 
+                                                      X
+                                                                        −(k1 +k2 )                 xi        X yj
+                                                ≤                   2                                  ϕi ,          ϕ .
+                                                                                                                  −k2 j
+                                                                                                                                 (25)
+                                                      k1 =0 k2 =0                       i∈Ik1
+                                                                                                  2−k1      j∈J
+                                                                                                                2
+                                                                                                                 k2
+
+
+
+By the definitions of Ik1 and Jk2 , the coefficients of ϕi and ϕj in (25) all lie in [0, 1]. As
+such, we continue by applying our first bound:
+                   X                  X                       ∞ X
+                                                                X ∞
+                             xi ϕi ,         y j ϕj        ≤                  2−(k1 +k2 ) θ̂(|Ik1 ||Jk2 |)1/2
+                      i∈I              j∈J                      k1 =0 k2 =0
+                                                                 X   ∞                          ∞
+                                                                                               X                          
+                                                                              −k        1/2                 −k        1/2
+                                                           = θ̂             2 |Ik |                      2 |Jk |             .   (26)
+                                                                    k=0                            k=0
+
+We now observe from the definition of Ik that
+                                            X               ∞ X
+                                                            X                        ∞
+                                                                                     X
+                                   1=              x2i =                  x2i >            4−(k+1) |Ik |.
+                                             i∈I            k=0 i∈Ik                 k=0
+
+
+Thus for any positive integer t, the Cauchy-Schwarz inequality gives
+                        ∞
+                        X                               t−1
+                                                        X                             ∞
+                                                                                      X
+                                2−k |Ik |1/2 =                  2−k |Ik |1/2 +              2−k |Ik |1/2
+                         k=0                              k=0                         k=t
+                                                                 t−1
+                                                                X                    1/2        ∞
+                                                                                                  X
+                                                          1/2              −k
+                                                   ≤t                    4 |Ik |              +         2−k K 1/2
+                                                                  k=0                             k=t
+                                                            1/2            1/2 −t
+                                                   < 2(t          +K            2 ),                                             (27)
+
+and similarly for the Jk ’s. For a fixed K, we note that (27) is minimized when K 1/2 2−t =
+t−1/2                                                                                  −1/2
+2 log 2
+        , and so we pick t to be the smallest positive integer such that K 1/2 2−t ≤ 2t log 2 . With
+22                                      BANDEIRA, FICKUS, MIXON, AND WONG
+
+this, we continue (26):
+       X            X                               2
+             xi ϕi ,   yj ϕj < θ̂ 2(t1/2 + K 1/2 2−t )
+          i∈I          j∈J
+                                                               2
+                                                        t−1/2
+                                                                                             
+                                                   1/2                        1        1
+                                            ≤ 4θ̂ t +             = 4θ̂ t +      +              .                               (28)
+                                                       2 log 2              log 2 (2 log 2)2 t
+
+From here, we claim that t ≤ ⌈ log K
+                                log 2
+                                      ⌉. Considering the definition of t, this is easily verified
+for K = 2, 3, . . . , 7 by showing K 1/2 2−s ≤ 2s log 2 for s = ⌈ log K−1/2
+                                                                   log 2
+                                                                         ⌉. For K ≥ 8, one can use
+calculus to verify the second inequality of the following:
+                                                             −1/2                     −1/2
+                  log K
+          1/2 −⌈ log 2 ⌉
+                                  log K
+                             1/2 − log 2      1     log K                    1     log K
+        K 2              ≤K 2            ≤                 +1         ≤                        ,
+                                           2 log 2 log 2                  2 log 2 log 2
+
+meaning t ≤ ⌈ log  K
+               log 2
+                     ⌉. Substituting t ≤ log  K
+                                           log 2
+                                                 + 1 and t ≥ 1 into (28) then gives
+     X                                                                
+                   X                  log K            1          1
+           xi ϕi ,     yj ϕj < 4θ̂            +1+          +           2
+                                                                           = θ̂(C0 log K + C1 ),
+       i∈I         j∈J
+                                       log 2         log 2   (2 log 2)
+
+                                                                             C1
+with C0 ≈ 5.77, C1 ≈ 11.85. As such, (23) is ≤ C ′ θ̂ log K with C ′ = C0 + log 2
+                                                                                  in this case.
+  We are now ready for the final bound on (23) in which we apply no constraints on the xi ’s
+and yj ’s. To do this, we consider the positive and negative real and imaginary parts of these
+coefficients:
+                                    X3
+                              xi =     xi,k ik s.t. xi,k ≥ 0 ∀k,
+                                                     k=0
+
+and similarly for the yj ’s. With this decomposition, we apply the triangle inequality to get
+                X                    X                          3
+                                                               X X                           3
+                                                                                             XX                             
+                                                                                     k1                            k2
+                            xi ϕi ,         y j ϕj        =                   xi,k1 i ϕi ,                 yj,k2 i ϕj
+                      i∈I             j∈J                         i∈I k1 =0                  j∈J k2 =0
+
+                                                              X 3
+                                                              3 X           X                    X                
+                                                          ≤                          xi,k1 ϕi ,         yj,k2 ϕj        .
+                                                              k1 =0 k2 =0      i∈I                j∈J
+
+Finally, we normalize the coefficients by ( i∈I x2i,k1 )1/2 and ( j∈J yj,k
+                                                                         2
+                                                                             )1/2 so we can apply
+                                                                 PP
+                                                                           2
+our second bound:
+           X           X           X3 X 3 X            1/2  X       1/2
+                                                      2             2
+                xi ϕi ,   y j ϕj ≤                  xi,k1          yj,k2      C ′ θ̂ log K
+                i∈I           j∈J                        k1 =0 k2 =0    i∈I                   j∈J
+
+                                                     ≤ (C θ̂ log K)kxkkyk,
+
+where C = 4C ′ ≈ 74.17 by the Cauchy-Schwarz inequality, and so we are done.                                                      
+ THE ROAD TO DETERMINISTIC MATRICES WITH THE RESTRICTED ISOMETRY PROPERTY 23
+
+                                           References
+ [1] B. Alexeev, J. Cahill, D.G. Mixon, Full spark frames, submitted, Available online: arXiv:1110.3548
+ [2] N. Alon, A. Naor, Approximating the cut-norm via Grothendieck’s inequality, SIAM J. Comput. 35
+     (2006) 787–803.
+ [3] L. Applebaum, S.D. Howard, S. Searle and R. Calderbank, Chirp sensing codes: Deterministic com-
+     pressed sensing measurements for fast recovery, Appl. Comp. Harmon. Anal. 26 (2009) 283–290.
+ [4] R. Baraniuk, M. Davenport, R. DeVore and M. Wakin, A simple proof of the restricted isometry
+     property for random matrices, Constr. Approx. 28 (2008) 253–263.
+ [5] S.N. Bernstein, Theory of Probability, 4th ed., Moscow-Leningrad, 1946.
+ [6] B. Bollobás, Random Graphs, 2nd ed., Cambridge, 2001.
+ [7] J. Bourgain, S. Dilworth, K. Ford, S. Konyagin and D. Kutzarova, Explicit constructions of RIP
+     matrices and related problems, Duke Math. J. 159 (2011) 145–185.
+ [8] E.J. Candès, The restricted isometry property and its implications for compressed sensing,
+     C. R. Acad. Sci. Paris, Ser. I 346 (2008) 589–592.
+ [9] E.J. Candès and T. Tao, Decoding by linear programming, IEEE Trans. Inform. Theory 44 (2005)
+     4203–4215.
+[10] E.J. Candès and T. Tao, The Dantzig selector: Statistical estimation when p is much larger than n,
+     Ann. Statist. 35 (2007) 2313–2351.
+[11] F.R.K. Chung, R.L. Graham and R.M. Wilson, Quasi-random graphs, Combinat. 9 (1989) 345–362.
+[12] S.D. Cohen, Clique numbers of Paley graphs, Quaestiones Math. 11 (1988), 225–231.
+[13] K.R. Davidson and S.J. Szarek, Local operator theory, random matrices and Banach spaces, In:
+     Handbook in Banach Spaces Vol I, ed. W.B. Johnson, J. Lindenstrauss, Elsevier (2001), 317–366.
+[14] R.A. DeVore, Deterministic constructions of compressed sensing matrices, J. Complexity 23 (2007)
+     918–925.
+[15] D.L. Donoho and M. Elad, Optimally sparse representation in general (nonorthogonal) dictionaries
+     via ℓ1 minimization, Proc. Nat. Acad. Sci. USA 100 (2003) 2197–2202.
+[16] M. Fickus, D.G. Mixon and J.C. Tremain, Steiner equiangular tight frames, Linear Algebra Appl. 436
+     (2012) 1014–1027.
+[17] S. Gerschgorin, Über die Abgrenzung der Eigenwerte einer Matrix, Izv. Akad. Nauk. USSR Otd. Fiz.-
+     Mat. 7 (1931) 749–754.
+[18] S.W. Graham and C.J. Ringrose, Lower bounds for least quadratic non-residues, Prog. Math. 85
+     (1990) 269–309.
+[19] S. Hoory, N. Linial and A. Wigderson, Expander graphs and their applications,
+     Bull. Amer. Math. Soc. 43 (2006) 439–561.
+[20] B. Laurent and P. Massart, Adaptive estimation of a quadratic functional by model selection,
+     Ann. Statist. 28 (2000) 1302–1338.
+[21] B.K. Natarajan, Sparse approximate solutions to linear systems, SIAM J. Comput. 24 (1995) 227–234.
+[22] R. Peralta, On the distribution of quadratic residues and nonresidues modulo a prime number,
+     Math. Comput. 58 (1992) 433–440.
+[23] H. Rauhut, Stability results for random sampling of sparse trigonometric polynomials, IEEE Trans. In-
+     form. Theory 54 (2008) 5661–5670.
+[24] J.M. Renes, Equiangular tight frames from Paley tournaments, Linear Algebra Appl. 426 (2007)
+     497–501.
+[25] M. Rudelson and R. Vershynin, On sparse reconstruction from Fourier and Gaussian measurements,
+     Comm. Pure Appl. Math. 61 (2008) 1025–1045.
+[26] H. Sachs, Über selbstkomplementäre Graphen, Publ. Math. Debrecen 9 (1962) 270–288.
+[27] J.J. Seidel, A survey of two-graphs, in: Proc. Intern. Coll. Teorie Combinatorie (1973) 481–511.
+[28] P. Stevenhagen, H.W. Lenstra, Chebotarëv and his density theorem, Math. Intelligencer 18 (1996)
+     26–37.
+24                                BANDEIRA, FICKUS, MIXON, AND WONG
+
+     [29] T. Strohmer and R.W. Heath, Grassmannian frames with applications to coding and communication,
+          Appl. Comp. Harmon. Anal. 14 (2003) 257–275.
+     [30] T. Tao, Open question: Deterministic UUP matrices,
+          http://terrytao.wordpress.com/2007/07/02/open-question-deterministic-uup-matrices.
+     [31] J.H. van Lint, J.J. Seidel, Equilateral point sets in elliptic geometry, Nederl. Akad. Weten-
+          sch. Proc. Ser. A 69 (1966) 335–348; Indag. Math. 28.
+     [32] S. Waldron, On the construction of equiangular frames from graphs, Linear Algebra Appl. 431 (2009)
+          2228–2242.
+     [33] L.R. Welch, Lower bounds on the maximum cross correlation of signals, IEEE Trans. Inform. Theory
+          20 (1974) 397–399.
+     [34] P. Xia, S. Zhou and G.B Giannakis, Achieving the Welch bound with difference sets, IEEE Trans. In-
+          form. Theory 51 (2005) 1900–1907.
+     [35] V.V. Yurinskii, Exponential inequalities for sums of random vectors, J. Multivariate Anal. 6 (1976)
+          473–499.
+
+  (Bandeira) Program in Applied and Computational Mathematics, Princeton University,
+Princeton, New Jersey 08544, USA; E-mail: ajsb@math.princeton.edu
+
+ (Fickus) Department of Mathematics and Statistics, Air Force Institute of Technology,
+Wright-Patterson Air Force Base, OH 45433, USA; matthew.fickus@afit.edu
+
+  (Mixon) Program in Applied and Computational Mathematics, Princeton University, Prince-
+ton, New Jersey 08544, USA; E-mail: dmixon@princeton.edu
+
+  (Wong) Program in Applied and Computational Mathematics, Princeton University, Prince-
+ton, New Jersey 08544, USA; E-mail: pakwong@math.princeton.edu
+
