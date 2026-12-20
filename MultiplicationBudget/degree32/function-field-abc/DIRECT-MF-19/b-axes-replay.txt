@@ -1,0 +1,12 @@
+$ python -B b_axes.py
+cubic, both axes, normalization checks pass
+two axis limits, normalized degrees 7 and 10, gcd w+1, residuals -64/9 and -49/9 PASS
+exit 0
+
+$ python -B xcut.py
+cubic, both axes, normalization checks pass
+two exact tangential identities and leading orders OK
+twenty coefficient and derivative bounds at both weights OK
+B=ell ordinary x-axis unit ideal OK
+ell=0 large S leading forms OK
+exit 0
