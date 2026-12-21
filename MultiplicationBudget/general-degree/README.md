@@ -19,10 +19,10 @@ Overshooting and cancelling can improve the maximum over that restricted
 model by at most $O(m^2/t^2)$. The bounded remainder in
 $m^2/\Delta(m)-t-\log_2 t$ has not been determined.
 
-The [split-shift construction](GENERAL-FLAT.md) gives an explicit one-sided bound for this remainder, even when each product is degree-capped at the top target:
+The [six-layer construction](TRANSFER-FRONT.md) improves the earlier [split-shift construction](GENERAL-FLAT.md), even when each product is degree-capped at the top target. It gives
 $$
  \liminf_{m\to\infty}
- \left(\frac{m^2}{m^2-d(m)}-t-\log_2 t\right)\ge -4/5 .
+ \left(\frac{m^2}{m^2-d(m)}-t-\log_2 t\right)> -41/100 .
 $$
 It computes every lower-degree real polynomial as well when the cap stays at that top degree. The [local rigidity law](LOCAL-RIGIDITY.md) concerns the original order of products in near-optimal independent-output points. Typically the two input degrees are both asymptotic to half of the new pivot degree. A displacement of $\lfloor n/\log_2 n\rfloor$ gates typically doubles that degree.
 
@@ -58,9 +58,9 @@ one input law. The main proof needs just one.
 $$
  0\le d_{\rm alg}(m)-d_{\mathbb R}(m)
     \le d_{\rm alg}(m)-d_{\rm all}(m)
-    \le (67/15+o(1))\,m^2/t^2 .
+    <4m^2/t^2 \qquad(m\ \text{sufficiently large}).
 $$
-For every $C>67/30$, at sufficiently large m, an additional $\lceil C m/t^2\rceil$ products suffice to evaluate every polynomial through the original algebraic threshold with one analytic family of real weights. This allows a new wiring. The proof [prepares pivot degrees](PREP.md), [bounds the loss from unrestricted high-degree cancellation](REVERSE-TAIL.md), and [counts the low-degree part of the initial space](ENDPOINT-LOSS.md). Neither equality at the original budget nor a constant degree gap follows.
+At sufficiently large m an additional $\lfloor 2m/t^2\rfloor$ products suffice to evaluate every polynomial through the original algebraic threshold with one analytic family of real weights. This allows a new wiring. The proof [prepares pivot degrees](PREP.md), [bounds the loss from unrestricted high-degree cancellation](REVERSE-TAIL.md), and [counts the low-degree part of the initial space](ENDPOINT-LOSS.md) with a [sharper integral bound](LOW-ANALYTIC.md). The real construction uses [eight fixed determinant witnesses](transfer-front-replay.txt). Neither equality at the original budget nor a constant degree gap follows.
 
 There is also an exact formula for the smallest maximum flattened weight along a weighted ray. At seven products, [degree 42](SEVEN-42.md) has a regular monomial preimage, certified by two independent integer interval computations. The [history sieve](SEVEN-FLAG.md) eliminates 43 and gives
 $$

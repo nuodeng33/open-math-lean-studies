@@ -52,8 +52,9 @@ $$
 with $A$ large enough depending on the wiring, $X^R+p/u(p)$ stays in this neighborhood for every $p$, since $\|p\|_2/u(p)\le1/(2A)$. Subtract $X^R$ and multiply by $u(p)$. This is a single analytic choice even at $p=0$ and across all changes of degree. The argument is existential and gives no uniform bound on numerical conditioning.
 
 The [explicit-constant proof](EXPLICIT-TRANSFER.md) shows that any
-$C>67/30$ suffices in this theorem, and gives $67/15+o(1)$ in the
-degree comparison in units of $m^2/t^2$.
+$C\ge2$ suffices in this theorem, even with rounding down,
+and gives an eventual strict bound of 4 in the degree comparison
+in units of $m^2/t^2$.
 
 The same proof works if the algebraic starting threshold uses complex programs with exact-degree output and algebraically independent coefficients, since the obstruction works in characteristic zero. This observation does not assert that complex dominance implies real dominance at each fixed budget.
 

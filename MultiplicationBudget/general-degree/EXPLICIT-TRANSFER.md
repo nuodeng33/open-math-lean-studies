@@ -12,17 +12,18 @@ All statements here are asymptotic. No fixed-budget equality is assumed.
 **Theorem.** The algebraic maximum satisfies
 $$
  \limsup_{m\to\infty}
-  \left(\frac{m^2}{m^2-d_{\rm alg}(m)}-T-V\right)\le \frac{11}{3}.  \tag{1}
+  \left(\frac{m^2}{m^2-d_{\rm alg}(m)}-T-V\right)\le 3.5884.       \tag{1}
 $$
 Consequently
 $$
  0\le d_{\rm alg}(m)-d_{\mathbb R}(m)
     \le d_{\rm alg}(m)-d_{\rm all}(m)
-    \le \left(\frac{67}{15}+o(1)\right)\frac{m^2}{T^2}.              \tag{2}
+    < 4\frac{m^2}{T^2}\qquad(m\ \text{sufficiently large}).        \tag{2}
 $$
-For each constant $C>67/30$ and all sufficiently large m,
+In fact the limsup of the gap divided by $m^2/T^2$ is strictly below
+$3.9984$. For all sufficiently large m,
 $$
-             m+\left\lceil C m/T^2\right\rceil                       \tag{3}
+             m+\left\lfloor 2m/T^2\right\rfloor                       \tag{3}
 $$
 products suffice for a single family evaluating every real target
 through $d_{\rm alg}(m)$ with a global analytic choice of weights.
@@ -31,10 +32,13 @@ claim that an arbitrary dominant chart has dense real image. The
 previous [two-term result](SECOND-TERM.md) only gives unspecified
 constants at the scale of (2) and (3).
 
-The extra loss of 2 in (1) beyond the low-end estimate $5/3$ is
+The extra loss of 2 in (1) beyond the [low-end estimate](LOW-ANALYTIC.md) of $1.5884$ is
 controlled by differentiating **pairs of reverse sensitivities** and
 choosing their pivot rows over the rational function field in X.
 No bound on degrees of rational-function denominators enters.
+On the real side, a [construction with linked copies](TRANSFER-FRONT.md)
+uses eight fixed integer matrix witnesses. The upper obstruction has
+an elementary integral calculation and does not use these witnesses.
 
 ## 1. Working at one algebraically independent output
 
@@ -164,26 +168,46 @@ to hold. In particular for $1/2\le u\le1$ only the half-height
 portion of a density with $2K<z_i\le4Ku$ can contribute at
 $\log_2(Ku)$, up to null endpoints. This includes the zero top
 length convention and excludes the unit interval for $z_i>2a_i$
-in this range. The direct integral bound in that note now gives
+in this range. The direct integral bound there first gives $5/3$ for the low
+contribution. The [two-case integral estimate](LOW-ANALYTIC.md)
+uses the very same hypotheses and reduces that contribution to
+at most $1.5884$. Thus
 $$
-                          E/K^2\ge t-v-11/3-o(1).
+                          E/K^2\ge t-v-3.5884-o(1).
 $$
 Since $4n+1=o(K^2)$ this is the desired upper estimate on r at n.
 In the expression
 $$
-  r\le n^2-\frac{n^2}{t+v+11/3}+o(K^2)
+  r\le n^2-\frac{n^2}{t+v+3.5884}+o(K^2)
 $$
 the main term is increasing for large n. Replace n by m and use
-$n/m\to1$. This gives (1). By [GENERAL-FLAT](GENERAL-FLAT.md),
+$n/m\to1$. This gives (1). By [TRANSFER-FRONT](TRANSFER-FRONT.md),
+for an absolute $\chi<0.41$ the constructed regular monomial degree
+$R(m)$ satisfies
 $$
-   d_{\rm all}(m)\ge m^2-\frac{m^2}{T+V-4/5}+o(m^2/T^2).
+   d_{\rm all}(m)\ge R(m)\ge m^2-\frac{m^2}{T+V-\chi}+o(m^2/T^2).
 $$
-Subtracting yields $11/3+4/5=67/15$ in (2). Increasing the construction
-budget by $\lceil C m/T^2\rceil$ adds $(2C+o(1))m^2/T^2$ to that
-lower estimate. For $C>67/30$ it therefore supplies a regular real
-monomial of degree strictly above $d_{\rm alg}(m)$, including the
-separate power for subtraction. Use the analytic rescaling of
-[WEIGHTED-LIFTS §2](WEIGHTED-LIFTS.md) to obtain (3).
+Subtracting gives a limsup at most $3.5884+\chi<3.9984$ in units
+of $m^2/T^2$, proving (2). Increasing the construction budget by
+$\lfloor 2m/T^2\rfloor$ adds $(4+o(1))m^2/T^2$ to the displayed
+lower estimate by the mean value theorem. The strict margin absorbs
+rounding. Thus the constructed degree exceeds $d_{\rm alg}(m)$,
+with the separate power for subtraction included. Use the global
+analytic rescaling of [TRANSFER-FRONT §6](TRANSFER-FRONT.md) to obtain (3).
+
+There is a fixed-target version. For integer degree d define $a(d)$
+as the minimum product count admitting a real open image at exact degree d.
+Define $e(d)$ as the minimum count evaluating every polynomial through
+degree d with one analytic family. Then
+$$
+       \limsup_{d\to\infty}
+       \frac{(e(d)-a(d))(\log_2 d)^2}{\sqrt d}<8.
+$$
+Indeed $a(d)\sim\sqrt d$ by the raw parameter bound and the real
+construction through all lower degrees. At $m=a(d)$ we have
+$d\le d_{\rm alg}(m)$. In (3) one may replace 2 by $1.9995$ since
+$2\cdot1.9995>3.9984$. Now $(\log_2 d)/T\to2$. This argument does
+not use monotonicity in d of dominance or same-degree density.
 
 The exact equality of the two boundaries at a given budget, a constant
 bound on their difference, and the existence of a limiting third term
