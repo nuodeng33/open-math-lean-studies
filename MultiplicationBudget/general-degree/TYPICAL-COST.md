@@ -12,6 +12,10 @@ comparison at all three budgets with the quantifiers in its §1.
 algebraic inverse information is shared by fixed quotients.
 [Real separation for lists](REAL-QUOTIENTS.md) treats actual costs and
 cuts among such queries, conditional only on a gap at the chosen degree.
+[Rigidity of octic readouts](READOUT-TRANSFER.md) excludes nonlinear
+dominant transfers preserving that direction with just the twelve new
+coordinates, even with branch changes. It also describes the collapse
+of the low image for a uniform rational descent.
 [Signed cuts of the marking curve](MARK-CUTS-44.md) test all genuine
 seven-gate inverses, including pairs on a single component.
 
