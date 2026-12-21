@@ -64,6 +64,8 @@ For generic attainable degree-44 targets the optimal maximum weight for $s^{44}p
 
 [Residue extension](RESIDUE-EXTENSION.md) reuses one regular monomial program. Starting with degree 42, it gives exact evaluation at degree $6m$ for every $m\ge7$, and at degree $42+8(m-8)$ for $m\ge8$. These bounds use the [verified residue minors](residue-replay.txt). Two further tools are [real centers and additional products](REAL-CENTERS.md) and [signs in finite flag families](REAL-DESCENT.md). An odd number of unordered choices need not yield a pair of real factors.
 
+[Finite sign tests](REAL-SIGN-TEST.md) give a uniform decision procedure for all the boundaries using two critical-point calculations, including exceptional targets and noncompact fibers. The arithmetic bound $2^{O(m^5)}$ is a theoretical estimate. The [unit tests](real-sign-replay.txt) check the two trace steps on small systems and a zero infimum achieved only at infinity. They do not decide the open cases.
+
 ## Seven to nine products
 
 The [exact algebraic boundaries](KHAN-BORDER.md) for seven, eight and nine products are 44, 56 and 72. They upper-bound the real same-degree maxima. Each boundary has a nonempty open set of exact real outputs by an integer Jacobian certificate. This leaves global density undecided.
@@ -80,7 +82,7 @@ These are classical arguments. The asymptotic results use no computational premi
 
 ## Checks
 
-Run from this directory with Python 3.10 or later and python-flint for the two constructions and the boundary cases. The [first run](replay.txt) and [the variable-width checks](tapered-replay.txt) were obtained with assertions enabled.
+Run from this directory with Python 3.10 or later, SymPy for the trace examples and python-flint for the two constructions and the boundary cases. The [first run](replay.txt) and [the variable-width checks](tapered-replay.txt) were obtained with assertions enabled.
 
 ```sh
 python -B khan_sieve.py
@@ -91,6 +93,7 @@ python -B seven_reverse.py
 python -B seven_paths.py
 python -B weighted_tests.py
 python -B residue_extension.py
+python -B real_sign_examples.py
 python -B general_binary.py
 python -B general_tapered.py
 python -B general_flat.py
