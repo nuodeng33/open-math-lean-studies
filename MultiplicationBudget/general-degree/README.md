@@ -27,6 +27,19 @@ proposed restriction to 0 and 4 while preserving the observed
 convexity through this range. The same trial rule gives
 $d_{\rm alg}(15)\ge200$. These are statements about open images.
 
+[Universal simultaneous division](COMMON-FIBER.md) gives, for
+**every** degree-44 target, a five-dimensional family of triples of
+monic degree-12 divisors. The actual quotients are regular in A,
+B and C respectively, and each divisor is already present through
+four products in the corresponding inverse. A single correction
+below degree 12 makes the three extensions agree with a regular
+seven-product output. Degree 56 has a corresponding ten-parameter
+nested statement. [A common seven-product space](JOINT-FIBERS.md)
+gives further simultaneous readouts on both cubic tails, with
+[local recovery from one pair](JOINT-ARB.md). The original
+remainder still matters. [Dyadic checks](joint-fibers-replay.txt) ·
+[forward balls](joint-qcheck-replay.txt) · [reverse balls](joint-arb-replay.txt).
+
 [The inverse from five products at 44](FIFTH-MARK.md) uses
 the same real degree-24 product as the C ending at 32. For a
 given state one quadratic is sharp through degree 31. On every

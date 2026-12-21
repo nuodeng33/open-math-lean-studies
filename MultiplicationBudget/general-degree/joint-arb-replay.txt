@@ -1,0 +1,67 @@
+$ python -B joint_arb.py
+center 7 radius 2^ -520  ||Cf||<2^ -780  ||I-CJ||<2^ -493
+joint 129 7 radius 2^ -310  ||Cf||<2^ -506  ||I-CJ||<2^ -285
+rows 5,6,7 norm I-CJ < 2^-284
+shifted 7 norm I-CJ < 2^-296
+A omit 5 norm I-CJ < 2^-285
+A omit 6 norm I-CJ < 2^-285
+A omit 7 norm I-CJ < 2^-282
+A raw six norm I-CJ < 2^-287
+A shifted quotient norm I-CJ < 2^-287
+A base quotient radius 2^ -150  ||Cf||<2^ -290  ||I-CJ||<2^ -125
+B omit 5 norm I-CJ < 2^-290
+B omit 6 norm I-CJ < 2^-291
+B omit 7 norm I-CJ < 2^-291
+B raw six norm I-CJ < 2^-294
+B shifted quotient norm I-CJ < 2^-294
+B base quotient radius 2^ -150  ||Cf||<2^ -297  ||I-CJ||<2^ -133
+C omit 5 norm I-CJ < 2^-281
+C omit 6 norm I-CJ < 2^-286
+C omit 7 norm I-CJ < 2^-287
+C raw six norm I-CJ < 2^-289
+C shifted quotient norm I-CJ < 2^-289
+C base quotient radius 2^ -150  ||Cf||<2^ -295  ||I-CJ||<2^ -130
+A pair 38 norm I-CJ < 2^-240
+A 38 determinant [-1.27620796562e-5 +/- 2.95e-17]
+A shifted rank 31 norm I-CJ < 2^-235
+B pair 38 norm I-CJ < 2^-236
+B 38 determinant [0.000967423562206 +/- 2.93e-16]
+B shifted rank 31 norm I-CJ < 2^-246
+C pair 38 norm I-CJ < 2^-241
+C 38 determinant [0.488868883259 +/- 2.61e-13]
+C shifted rank 31 norm I-CJ < 2^-246
+PASS 7
+center 8 radius 2^ -520  ||Cf||<2^ -781  ||I-CJ||<2^ -494
+quotient 8 to 7 norm I-CJ < 2^-495
+joint 129 8 radius 2^ -310  ||Cf||<2^ -502  ||I-CJ||<2^ -285
+rows 5,6,7 norm I-CJ < 2^-285
+shifted 7 norm I-CJ < 2^-297
+A omit 5 norm I-CJ < 2^-286
+A omit 6 norm I-CJ < 2^-284
+A omit 7 norm I-CJ < 2^-286
+A raw six norm I-CJ < 2^-287
+A shifted quotient norm I-CJ < 2^-287
+A base quotient radius 2^ -150  ||Cf||<2^ -288  ||I-CJ||<2^ -124
+B omit 5 norm I-CJ < 2^-286
+B omit 6 norm I-CJ < 2^-287
+B omit 7 norm I-CJ < 2^-287
+B raw six norm I-CJ < 2^-290
+B shifted quotient norm I-CJ < 2^-290
+B base quotient radius 2^ -150  ||Cf||<2^ -293  ||I-CJ||<2^ -130
+C omit 5 norm I-CJ < 2^-285
+C omit 6 norm I-CJ < 2^-284
+C omit 7 norm I-CJ < 2^-285
+C raw six norm I-CJ < 2^-284
+C shifted quotient norm I-CJ < 2^-282
+C base quotient radius 2^ -150  ||Cf||<2^ -292  ||I-CJ||<2^ -128
+A pair 38 norm I-CJ < 2^-249
+A 38 determinant [921670.847912 +/- 3.65e-7]
+A shifted rank 31 norm I-CJ < 2^-233
+B pair 38 norm I-CJ < 2^-245
+B 38 determinant [473.167788901 +/- 1.88e-10]
+B shifted rank 31 norm I-CJ < 2^-244
+C pair 38 norm I-CJ < 2^-251
+C 38 determinant [35206.9523504 +/- 2.67e-8]
+C shifted rank 31 norm I-CJ < 2^-225
+PASS 8
+exit 0
