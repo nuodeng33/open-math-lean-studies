@@ -16,6 +16,11 @@ The argument allows arbitrary intermediate degrees and cancellations. For each f
 
 To check the lower bound on the deficit, start with [§1 of the growth proof](ROBUST-GROWTH.md) for the field point and Jacobian, then read [§§1–3 of the degree estimate](ENERGY.md), [the sampling lemma](SHIFT-DISPERSION.md) and [the packing argument](PROB-PACK.md). Section 6 of the last file assembles the result. The sampling argument proves existence by a probability estimate and needs no simulation. The shorter [growth proof](ROBUST-GROWTH.md) and the [bound of one half](ADAPTIVE-HALF.md) give earlier, weaker constants by an independent method.
 
+A [quantitative version](QUANTITATIVE.md) uses a [Fourier concentration bound](PIVOT-CONCENTRATION.md), a variable cut and estimates for the empirical distributions. With $t=\log_2 m$ it gives the unrestricted error bound
+$$
+        \Delta(m)=m^2/t+O(m^2\sqrt{\log_2 t}/t^{3/2}).
+$$
+
 ## Bounded intermediate degrees
 
 [Logarithmic degree counting](ENERGY.md) gives the first two terms of the deficit under a cap on all register degrees. When the cap is the target degree itself, or any bound between that degree and $Cm^2$ for fixed $C\ge 1$, the deficit is

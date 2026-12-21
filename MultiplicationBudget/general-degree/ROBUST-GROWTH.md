@@ -303,5 +303,6 @@ degree $r$. This proves the theorem.
 
 The proof is classical, in characteristic zero. No finite search, bound on
 the maximum intermediate degree, or assertion of generic behavior for every
-real circuit is used. The precise leading constant and the exact function
-$d(m)$ remain undetermined.
+real circuit is used. This argument alone does not identify the leading constant.
+The later [specialization argument](PROB-PACK.md) proves that it is one.
+The exact integer function $d(m)$ remains undetermined here.

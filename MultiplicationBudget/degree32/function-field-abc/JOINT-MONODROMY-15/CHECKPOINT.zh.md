@@ -4,6 +4,14 @@
 完整的共同实缺口还没有找到，也没有证明三图联合稠密。
 本轮成果为经典证明和精确运算。未把整条依赖链形式化为 Lean。
 
+## 2026-12-21　一般亏损首项的无条件误差
+
+[定量证明](../../../general-degree/QUANTITATIVE.md) 取 \(t=\log_2m\)，得到
+\[
+\Delta(m)=m^2/t+O(m^2\sqrt{\log_2 t}/t^{3/2}).
+\]
+用[频率覆盖和抽样](../../../general-degree/PIVOT-CONCENTRATION.md) 控制独立和的集中概率，截面预算扣去已用损失，分层取样允许重复数值，并在停止前控制经验分布。此估计弱于有界中间次数下的两项渐近式，尚不能读出一般情形的下一项。经独立 AI 数学审读，未用 Lean。
+
 ## 2026-12-21　一般实同次模型的亏损首项常数为一
 
 [射影特化和配对求和](../../../general-degree/PROB-PACK.md) 联同[反集中引理](../../../general-degree/SHIFT-DISPERSION.md)、[次数积分](../../../general-degree/ENERGY.md)及[变长链构造](../../../general-degree/GENERAL-TAPERED.md)，给出
