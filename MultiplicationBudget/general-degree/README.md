@@ -3,7 +3,17 @@
 We use the [catalog's real same-degree Euclidean model](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-functions-and-stability/MF-25/README.md).
 Write $\Delta(m)=m^2-d(m)$. A lower bound on $\Delta$ is an obstruction to approximation. An upper bound on $\Delta$ here comes from exact real evaluation.
 
-## Results under study
+## Order of the deficit
+
+[Full proof of the lower bound on the deficit](ROBUST-GROWTH.md) · [Exact construction for the other direction](GENERAL-TAPERED.md)
+
+$
+ d(m)=m^2-\Theta\!\left(\frac{m^2}{\log_2 m}\right).
+$
+
+For the normalized deficit $\Delta(m)\log_2 m/m^2$, the lower limit is at least $1/[16(2+18/\log_2(3/2))]$ and the upper limit is at most $1$. The lower bound allows arbitrary overshoot and cancellation. It uses independent shifts of prefix polynomials, a Jacobian bound from the suffix and a growth argument that survives deletion of directions. The construction gives exact real evaluation through its stated threshold.
+
+## Related arguments and finite budgets
 
 * [Pivot losses and the high rows of the Jacobian](PIVOT-GAPS.md) prove $\liminf\Delta(m)/m^{3/2}\ge 1/\sqrt{12}$. This permits arbitrary intermediate degrees, including cancellations far above the target. In particular neither a linear deficit nor an $O(m\log m)$ deficit is possible.
 * [A weighted family of cuts](MULTICUT.md) strengthens this to $\liminf\Delta(m)/m^{3/2}\ge\sqrt{2}/3$. For each earlier pivot we get pairs of degrees from two reverse sensitivities. A forest argument across different gates prevents overcounting.
@@ -11,7 +21,7 @@ Write $\Delta(m)=m^2-d(m)$. A lower bound on $\Delta$ is an obstruction to appro
 * [Two perturbations and a binary tree](GENERAL-BINARY.md) give $\limsup\Delta(m)\log_2(m)/m^2\le1$. The construction evaluates **every** real polynomial through the stated threshold exactly. [Four finite-field checks](general_binary.py) exercise the Jacobian and the subtraction of the fixed polynomial.
 * [A construction with chains of different lengths](GENERAL-TAPERED.md) sharpens the bound to $\Delta(m)\le m^2/(t+\log_2 t)+O(m^2/t^2)$ for $t=\log_2 m$. The proof starts from the circuit itself and can be read independently. [Additional checks](general_tapered.py) cover the variable widths, base polynomial and degree estimates.
 
-These are classical arguments. Only the stated finite part of the sieve depends on a computation. The growth order of $\Delta$, the exact function $d(m)$ and the separate [six-product decision](../README.md) remain open in this work.
+These are classical arguments. Only the stated finite part of the sieve depends on a computation. The leading constant, the exact function $d(m)$ and the separate [six-product decision](../README.md) remain open in this work.
 
 ## Checks
 
