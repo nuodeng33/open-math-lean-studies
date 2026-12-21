@@ -31,6 +31,9 @@ immersions have a double point of the **first** kind for every
 general real target. One-direction solvability alone, or an unoriented
 count that also includes the second kind, is insufficient for this
 criterion.
+[Boundary winding](REAL-MARK-WINDING.md) detects true pairs by
+real positions. [Signed cuts](MARK-CUTS-44.md) include self-intersections
+and give the full count by variation.
 
 ## 1. The surface and two charts of the curve
 

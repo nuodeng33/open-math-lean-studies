@@ -12,6 +12,8 @@ comparison at all three budgets with the quantifiers in its §1.
 algebraic inverse information is shared by fixed quotients.
 [Real separation for lists](REAL-QUOTIENTS.md) treats actual costs and
 cuts among such queries, conditional only on a gap at the chosen degree.
+[Signed cuts of the marking curve](MARK-CUTS-44.md) test all genuine
+seven-gate inverses, including pairs on a single component.
 
 ## 1. The two ends of the typical set
 
