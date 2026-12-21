@@ -1,0 +1,16 @@
+$ python -B polar_cubic.py
+Bilinear Jacobian, cubic, discriminant and two-position identities. PASS
+Separation equations, scalar limit and midpoint slope. PASS
+exit 0
+
+$ python -B parallel_repair.py
+43 rows, radius 2^-100, defect < 1/4, inverse norm < 2^34
+residue [-0.67800773028568376798009698432 +/- 4.54e-30]
+quartic resultant [-9.93938548474888e-46 +/- 3.67e-61]
+real position [-0.59931 +/- 4.91e-6] cubic correction [0.0018707 +/- 6.30e-8]
+real position [0.51526 +/- 5.91e-6] cubic correction [-0.000113 +/- 4.48e-7]
+PASS
+guards [-0.0050007732 +/- 2.28e-11] [-0.10663522 +/- 2.09e-9] eta [-0.0094317223 +/- 8.34e-12] midpoint [0.2834869769 +/- 4.64e-11]
+escape [0.011502781 +/- 3.16e-10] [-0.0049695446 +/- 2.86e-11] [-0.012348170 +/- 3.02e-10]
+Separated positions and unbounded correction guards. PASS
+exit 0

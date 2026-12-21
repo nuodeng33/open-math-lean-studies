@@ -69,6 +69,16 @@ two real positions somewhere on the full curve of marked data.
 [Integer check](one-direction-forward-replay.txt) and
 [real pencil checks](one-direction-replay.txt).
 
+For **any** nondegenerate four-product prefix and arbitrary weak
+factors, [simultaneous repair](PARALLEL-REPAIR.md) supplies the lower
+factor exactly with two products. A third is always sufficient for
+the prescribed plane, and can be necessary. On the generic open
+set it only has to correct a three-dimensional remainder from the
+first two gates. The two-product remainder can diverge even though
+the lower factor is held fixed. The [cubic formula](POLAR-CUBIC.md)
+supplies the auxiliary product explicitly.
+[Symbolic and interval checks](parallel-repair-replay.txt).
+
 The [marked curve theorem](MARKED-CURVE.md) identifies the
 needed crossings and separates same-position ambiguities.
 The [second-position equation](SECOND-POSITION.md) removes two
