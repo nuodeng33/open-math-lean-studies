@@ -155,7 +155,7 @@ suffices. Indeed the image of that open is constructible and dense,
 hence contains a relative open. For the uniqueness and order tests
 one good representation proves the assertion for the entire space.
 Adding readout to the remaining lower-dimensional subset still
-has dimension less than $r+1$. This includes the exceptional signs
+has dimension less than $r+1$. This includes zero or undefined square tests
 and failed guards above. Discarded histories lie over a proper
 algebraic subset by the classification. Thus at a general real target
 one can test the finitely many actual complex candidate spaces, retain
