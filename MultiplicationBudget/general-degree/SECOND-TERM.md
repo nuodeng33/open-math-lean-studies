@@ -73,7 +73,11 @@ between $p$ (exclusive) and $k$ (inclusive) are available, since the
 total loss after $p$ is at most $16sK^2$.
 
 Use the joint projective records of [PROB-PACK §1](PROB-PACK.md)
-with cut $k$. Let $U$ be the recorded span of the $l=2(n-k)$ reverse
+with cut $k$. In a limiting flag a product can fall in the old space
+even though the recorded space gains a new direction. Its new pivot
+can then exceed the product degree. We always use the extended
+ordinary-gate convention of [LOCAL-FLAG](LOCAL-FLAG.md), in particular
+the unit interval when $z_i>2a_i$. Let $U$ be the recorded span of the $l=2(n-k)$ reverse
 sensitivities to the input slots of the gates after $k$.
 Every specialization of these records satisfies
 $$

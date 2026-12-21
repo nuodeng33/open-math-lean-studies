@@ -45,6 +45,10 @@ and [block estimate](BLOCK-DEFICIT.md) are intermediate error bounds.
 The [variable-width terminal tree](TERMINAL-TREE.md) allows more than
 one input law. The main proof needs just one.
 
+## Seven to nine products
+
+The [exact algebraic boundaries](KHAN-BORDER.md) for seven, eight and nine products are 44, 56 and 72. They upper-bound the real same-degree maxima. Each boundary has a nonempty open set of exact real outputs by an integer Jacobian certificate. This leaves global density undecided.
+
 ## Related arguments and finite budgets
 
 * [Pivot losses and the high rows of the Jacobian](PIVOT-GAPS.md) prove $\liminf\Delta(m)/m^{3/2}\ge 1/\sqrt{12}$. This permits arbitrary intermediate degrees, including cancellations far above the target. In particular neither a linear deficit nor an $O(m\log m)$ deficit is possible.
@@ -53,7 +57,7 @@ one input law. The main proof needs just one.
 * [Two perturbations and a binary tree](GENERAL-BINARY.md) give $\limsup\Delta(m)\log_2(m)/m^2\le1$. The construction evaluates **every** real polynomial through the stated threshold exactly. [Four finite-field checks](general_binary.py) exercise the Jacobian and the subtraction of the fixed polynomial.
 * [A construction with chains of different lengths](GENERAL-TAPERED.md) sharpens the bound to $\Delta(m)\le m^2/(t+\log_2 t)+O(m^2/t^2)$ for $t=\log_2 m$. The proof starts from the circuit itself and can be read independently. [Additional checks](general_tapered.py) cover the variable widths, base polynomial and degree estimates.
 
-These are classical arguments. Only the stated finite part of the sieve depends on a computation. In the unrestricted model the bounded remainder described above, the exact function $d(m)$ and the separate [six-product decision](../README.md) remain open in this work.
+These are classical arguments. The asymptotic results use no computational premise. The finite sieves and Jacobian witnesses are computer-assisted. In the unrestricted model the bounded remainder described above, the exact function $d(m)$ and the separate [six-product decision](../README.md) remain open in this work.
 
 ## Checks
 
@@ -61,11 +65,18 @@ Run from this directory with Python 3 and python-flint for the two constructions
 
 ```sh
 python -B khan_sieve.py
+python -B khan_border.py
+python -B border_forward.py
 python -B general_binary.py
 python -B general_tapered.py
 python -B taper_edges.py
 python -B energy.py
+python -B local_flag_check.py
 ```
+
+[Extended local checks](local-flag-replay.txt) cover 100,352 relaxed choices
+of old pivots, factor degrees and new pivot, including constants and
+67,840 cases with a new degree above twice the larger factor degree.
 
 [Boundary tests for the tapered chains](taper-edges-replay.txt) include one chain group, single leaves and alternative scalar values. [Degree overlap tests](energy-replay.txt) use exact rational endpoint ratios.
 

@@ -313,8 +313,14 @@ preparation, by (2) and (3), is at most
 $$
  C\sum_j\frac{j^2 2^{-j/2}}{u^3} R_j+O(u/L+Lu n^{-1/10}).
 $$
-The constants are absolute. Summing over the geometric scales gives
-$o(1)(R+1)$. All the near-one factors also cost $o(1)$ in total.
+The constants are absolute. With $u_g=\log L_g$, summing over the
+geometric scales gives
+$$
+ O\!\left(R/u_g^3+u_g/L_g+t\log(t)n^{-1/10}\right)=o(1)(R+1).
+$$
+Indeed $L_i/L_{i+1}\ge 3/2$ and both geometric sums are controlled by
+their respective extreme ends. This also covers arbitrarily slow growth
+of $L_g$. All the near-one factors cost $o(1)$ in total.
 At the end apply WEIGHTED-FOURIER to the starting laws and their
 exponents. The additive errors sum to at most $n^{-8}$ before the
 common factor, since only polynomially many levels in $t$ occur and
