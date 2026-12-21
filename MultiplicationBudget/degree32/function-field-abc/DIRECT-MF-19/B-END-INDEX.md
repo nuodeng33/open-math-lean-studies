@@ -7,13 +7,16 @@
 \(C=\pi_D(D_0L-P)\)。排除端点时往往只需前八行加
 \(M_5=C_6W_5-C_5W_6\)；读出存在性时仍需恢复 \(\zeta\)。
 有限旗只指 p、q 有限，不限制 \(\theta\)。
+完整商余系统的统一结论见[有界旗定理](B-FLAGS.md)。
+下表的物理系数是在该区主导的尺度
+\(\max(|p|^{1/2},|q|^{1/3})\) 下逐次首一化后第一十二次因子的系数。
 
 | 极限 | 已核结论 | 范围与限制 |
 |---|---|---|
 | \(\lvert q\rvert\to\infty,\ p=o(\lvert q\rvert^{2/3})\) | [Q](B-ANGLE-Q.md) 排物理有界端；物理无界端按 \(\beta=pq/h\) 的极限分 [QOUT](B-ANGLE-QOUT.md)、[QZERO](B-ANGLE-QZERO.md)、[QINFTY](B-ANGLE-QINFTY.md)。仅余 [ESCAPE](B-ANGLE-ESCAPE.md) 的 51 个方向，须 pq 非零有限且末行不零 | 对有界目标且极限 H 非零，允许 \(h\to0\)，只要求每项 \(h\ne0\) |
 | \(\lvert p\rvert,\lvert q\rvert\to\infty,\ q=o(\lvert p\rvert^{3/2})\) | [EVEN](B-ANGLE-EVEN.md) 排物理有界端，[OUT](B-ANGLE-OUT.md) 排物理无界端，合计无实端 | 无 |
 | \(\lvert p\rvert\to\infty,\ q\to0\) | [PZERO](B-ANGLE-PZERO.md) 只余 ESCAPE 的 51 个方向，末行均不零 | 允许 \(h\to0\)，各项取 \(h\ne0\) |
-| \(\lvert p\rvert\to\infty,\ q\) 趋非零有限值 | [一般参数](B-P-PARAMETER.md) 在物理有界时排除全逆。§3 在超大尺度给出塌缩要求 | 尚须处理物理无界端 |
+| \(\lvert p\rvert\to\infty,\ q\) 趋非零有限值 | [一般参数](B-P-PARAMETER.md) 排除物理有界端，[PREAL](B-ANGLE-PREAL.md) 排除物理无界端 | 使用完整真商，包括第三槽 |
 | \(\lvert q\rvert\asymp\lvert p\rvert^{3/2}\to\infty\) | [MONOMIAL](B-MONOMIAL.md) 排除完整商余实逆，含物理有界与无界两端 | 不排除只配平前十行 |
 | 有限旗，\(pq\ne0,\lvert\theta\rvert\to\infty\) | [ANGLES](B-ANGLES.md) 给权内非塌缩指标，八行只有十一条普通壁和一条降秩壁。[ROWS](B-ANGLE-ROWS.md) 排降秩端并计普通壁 | 含末行时 [B-THETA](B-THETA.md) 排除所有速度，允许 h 趋零 |
 | 有限旗，\(pq=0,\lvert\theta\rvert\to\infty\) | [ZERO](B-ANGLE-ZERO.md) 排权内非塌缩八行 | 含末行仍由 B-THETA 排除 |
