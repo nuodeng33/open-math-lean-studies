@@ -5,6 +5,7 @@ preconditioners. Every certificate inequality uses integer arithmetic.
 """
 
 import json
+import sys
 from itertools import zip_longest
 from pathlib import Path
 
@@ -38,12 +39,12 @@ def mul(x, y):
 class Chart:
     """The scalar graph retains the unreduced upper six rows at every step."""
 
-    def __init__(self, k, fixed):
+    def __init__(self, k, fixed, augmented=False):
         self.k = k
         self.degree = 42 + 12 * k
         n = self.n = 45 + 13 * k + k * (k - 1) // 2
         self.active = [i for i in range(n) if i not in fixed]
-        assert len(self.active) == self.degree + 1
+        assert len(self.active) == self.degree + 1 + 3 * int(augmented)
         z, o = n, n + 1
         ops = self.ops = [None] * (n + 2)
         self.count = 0
@@ -120,6 +121,9 @@ class Chart:
         assert pos == n and len(Y) == self.degree + 7 and self.count == k + 7
         self.out = Y[: self.degree + 1]
         self.low = V + old
+        if augmented:
+            assert k == 5
+            self.out.extend(D[j] for j in (7, 8, 10))
 
     def evaluate(self, seed, radius):
         assert len(seed) == self.n
@@ -135,7 +139,7 @@ class Chart:
 
     def residual(self, vals):
         y = [vals[j] for j in self.out]
-        y[-1] = add(y[-1], neg(ONE))
+        y[self.degree] = add(y[self.degree], neg(ONE))
         return y
 
     def jacobian(self, vals):
@@ -197,11 +201,11 @@ def error(B, J):
     )
 
 
-def check(k, data):
+def check(k, data, augmented=False):
     fixed, nums = data
     assert all(type(x) == int for x in fixed + nums)
     assert len(fixed) == len(set(fixed)) and all(0 <= j < len(nums) for j in fixed)
-    graph = Chart(k, fixed)
+    graph = Chart(k, fixed, augmented)
     seed = [v << (BITS - 120) for v in nums]
     f = graph.residual(graph.evaluate(seed, 0))
     box = graph.evaluate(seed, RADIUS)
@@ -228,9 +232,22 @@ def check(k, data):
     )
     assert q << 10 < S * S and e << 80 < S * S and rho << 10 < S * S
     assert q + (e << 70) < S * S
+    if augmented:
+        reduced = [row[:5] + row[6:] for row in low[:12]]
+        rho12 = error(approximate_inverse(reduced), reduced)
+        print("twelve residues excluding D, rho12 < 2^", rho12.bit_length() - 2 * BITS)
+        assert rho12 << 10 < S * S
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and sys.argv[1:] == ["--augmented"]:
+    check(
+        5,
+        json.loads(Path(__file__).with_name("bridge_augmented.json").read_text()),
+        True,
+    )
+    print("PASS")
+elif __name__ == "__main__":
+    assert not sys.argv[1:]
     rows = json.loads(Path(__file__).with_name("bridge_centers.json").read_text())
     assert len(rows) == 6
     for k, row in enumerate(rows):

@@ -68,7 +68,7 @@ The [common degree-12 recurrence](BRIDGE.md) gives the following regular monomia
 |---|---:|---:|---:|---:|---:|---:|
 | Exact degree | 42 | 54 | 66 | 78 | 90 | 102 |
 
-From the twelve-product certificate every $m\ge13$ also admits degree $102+12(m-13)$ after paying once to prepare the multiplier.
+A [constrained twelve-product certificate](BRIDGE-ALL.md) forces an existing register to be exactly $X^{12}$ at the center. The same recurrence therefore continues for **every integer $m\ge7$**, with a regular monomial of degree $12m-42$ and no additional preparation gate. This is an exact real lower bound. The maximum remains to be determined. [Two integer interval checks](bridge-augmented-replay.txt).
 
 [Residue extension](RESIDUE-EXTENSION.md) reuses one regular monomial program. Starting with degree 42, it gives exact evaluation at degree $6m$ for every $m\ge7$, and at degree $42+8(m-8)$ for $m\ge8$. These bounds use the [verified residue minors](residue-replay.txt). Two further tools are [real centers and additional products](REAL-CENTERS.md) and [signs in finite flag families](REAL-DESCENT.md). An odd number of unordered choices need not yield a pair of real factors.
 
@@ -105,6 +105,8 @@ python -B weighted_tests.py
 python -B residue_extension.py
 python -B bridge_checks.py
 python -B bridge_forward.py
+python -B bridge_checks.py --augmented
+python -B bridge_forward.py --augmented
 python -B complementary_35_minor.py
 python -B complementary_35_checks.py
 python -B real_sign_examples.py

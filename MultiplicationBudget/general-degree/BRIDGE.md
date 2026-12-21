@@ -21,7 +21,11 @@ In particular we have the following exact lower bounds.
 | Number of old residue vectors | 8 | 9 | 10 | 11 | 12 | 13 |
 
 With further products the degree can always be increased by 6 per
-product. After one preparation product at the eleven- or twelve-product point,
+product. An [additional constrained preimage at twelve products](BRIDGE-ALL.md)
+continues the same degree-12 recurrence for **all** $m\ge7$, achieving
+$12m-42$ with no preparation product. The following weaker alternative
+uses only the unconstrained seeds on this page.
+After one preparation product at the eleven- or twelve-product point,
 it can instead be increased by 12 per product. In particular for all
 $m\ge12$ we can achieve the larger of $102+6(m-12)$ and $102+12(m-13)$.
 These are bounds for exact evaluation at the displayed degrees.

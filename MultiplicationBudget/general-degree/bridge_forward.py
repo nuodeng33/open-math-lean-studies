@@ -1,7 +1,7 @@
 """Independent forward integer interval proof for the degree-12 recurrence.
 
 Python 3.9+ only. Run with bridge_centers.json as the sole argument or
-put it next to this file. No other file or evaluator is used.
+put it next to this file. Use --augmented for the additional constrained seed in bridge_augmented.json.
 """
 
 import json
@@ -275,7 +275,83 @@ def certify(k, entry):
         assert bound < S * S
 
 
-if __name__ == "__main__":
+constraints = (10, 8, 7)
+
+
+def first_jet(y, d):
+    return y[:103] + [d[i] for i in constraints]
+
+
+def certify_augmented(entry):
+    fixed, nums = entry
+    assert len(nums) == 120 and len(fixed) == 14
+    assert fixed == [3, 26, 35, 55, 56, 63, 89, 102, 107, 108, 114, 117, 118, 119]
+    assert all(type(x) == int for x in nums + fixed)
+    active = [i for i in range(len(nums)) if i not in fixed]
+    assert len(active) == 106
+    center = [(v << (BITS - 120),) * 2 for v in nums]
+    box = [
+        (l - RAD, h + RAD) if i in active else (l, h) for i, (l, h) in enumerate(center)
+    ]
+    y, old, _ = evaluate(5, center, None)
+    assert len(old) == 13
+    f = [u for u, v in first_jet(y, old[5])]
+    f[102] = add(f[102], neg(ONE))
+    cols = []
+    extcols = []
+    for j in active:
+        y, old, _ = evaluate(5, box, j)
+        d = old[5]
+        assert len(d) == 13 and d[12] == one
+        cols.append([v for u, v in first_jet(y, d)])
+        # Differential of D*Y_5 including variation of D, on all 106 variables.
+        ext = product(y, d)
+        check_vanish(ext, 114)
+        extcols.append([v for u, v in ext[:115]] + [d[i][1] for i in constraints])
+    J = list(zip(*cols))
+    inverse = precondition(J)
+    q = defect(inverse, J)
+    e = max(abs_dot(row, f) for row in inverse)
+    print("full order", len(J), "q,e strict exponents", power(q), power(e), flush=True)
+    assert q << 10 < S * S and e << 80 < S * S and q + (e << 70) < S * S
+    for k in [13, 12]:
+        L = old if k == 13 else old[:5] + old[6:]
+        assert len(L) == k
+        mat = [[p[i][0] if i < len(p) else ZERO for p in L] for i in range(k)]
+        rho = defect(precondition(mat), mat)
+        print(
+            "residue count",
+            k,
+            "D removed",
+            k == 12,
+            "defect < 2^",
+            power(rho),
+            flush=True,
+        )
+        assert rho << 10 < S * S
+    for p in L:
+        extcols.append(
+            [p[i][0] if i < len(p) else ZERO for i in range(115)] + [ZERO] * 3
+        )
+    M = list(zip(*extcols))
+    assert len(M) == 118
+    error = defect(precondition(M), M)
+    print(
+        "full D*Y_5+readout Jacobian with three constraint rows",
+        len(M),
+        "defect < 2^",
+        power(error),
+        flush=True,
+    )
+    assert error < S * S
+
+
+if __name__ == "__main__" and sys.argv[1:] == ["--augmented"]:
+    certify_augmented(
+        json.loads(Path(__file__).with_name("bridge_augmented.json").read_text())
+    )
+    print("PASS")
+elif __name__ == "__main__":
     source = (
         Path(sys.argv[1])
         if len(sys.argv) > 1
