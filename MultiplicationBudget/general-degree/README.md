@@ -18,6 +18,13 @@ $d_{\rm alg}(12)\le128$. The [two triples on the A prefix](TWELVE-FORWARD.md)
 meet that bound, so $d_{\rm alg}(12)=128$. The real equalities at these larger
 budgets remain open.
 
+The [translation test](SUFFIX-TRANSLATIONS.md) rules out replacing
+a general four-gate prefix by any other prefix with the same pivots
+before the target is known. [Conditioning on target rows](CONDITIONED-TAIL.md)
+gives a five-coordinate real transition in which the generic scalar
+choice is recovered rationally. The [common four-gate space](SHARED-PREFIX.md)
+also has an exact linear test on the singular locus.
+
 [Canonical layers](CANONICAL-LAYERS.md) recover the ordered stages from
 one final space. The [fixed-space sign theorem](SPACE-DESCENT.md)
 shows at every budget six through twelve that some real final spaces
