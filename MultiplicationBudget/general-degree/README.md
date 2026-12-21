@@ -18,6 +18,14 @@ $d_{\rm alg}(12)\le128$. The [two triples on the A prefix](TWELVE-FORWARD.md)
 meet that bound, so $d_{\rm alg}(12)=128$. The real equalities at these larger
 budgets remain open.
 
+[Canonical layers](CANONICAL-LAYERS.md) recover the ordered stages from
+one final space. The [fixed-space sign theorem](SPACE-DESCENT.md)
+shows at every budget six through twelve that some real final spaces
+over an open set of targets fail real generation under every ordering.
+The remaining question is whether other spaces cover the targets.
+At six the B space always descends generically, whereas A and C each
+carry one essential sign.
+
 ## Two terms without an intermediate degree cap
 
 [中文证明导读](GUIDE.zh.md) · [Main theorem and proof](SECOND-TERM.md) · [Exact real construction](GENERAL-TAPERED.md)
