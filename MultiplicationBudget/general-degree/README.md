@@ -78,6 +78,13 @@ only row 39 can keep an entire 44 space, and only row 18 can
 keep an entire 32 space from a dominant history. The latter
 admits [exactly two A choices](pencil-56a-replay.txt).
 
+[Exact lifts with collapsing spaces](COLLAPSED-FLAGS.md) work for
+arbitrary lower targets from 32 to 44, 44 to 56 and 32 to 56.
+On these branches no limiting space can contain a realization of
+a general lower target, even after arbitrary affine input changes.
+[Dyadic proof](collapsed-flags-replay.txt) and
+[real pair replay](collapsed-flags-reverse-replay.txt).
+
 The [eight-product construction at 55](EIGHT-55.md) proves
 $d_{\mathbb R}(8)\in\{55,56\}$. It supplies a single real wiring
 for **every** degree-55 polynomial, with two separate contraction
