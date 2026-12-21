@@ -6,6 +6,8 @@ An open gap always refers to the union over **all** real programs.
 quotient maps against this definition. A stronger
 [whole-fiber test](QUOTIENT-PLANES.md) at 32 and 44 allows a completely
 arbitrary remainder after the lower target has been fixed.
+A [single explicit divisor](UNIVERSAL-DIVISOR.md) gives a compatible
+comparison at all three budgets with the quantifiers in its §1.
 
 ## 1. The two ends of the typical set
 
