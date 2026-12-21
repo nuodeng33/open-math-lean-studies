@@ -67,6 +67,13 @@ upper entries. This is a function-field result. Finding the
 primitive equation and deciding the two real product splits
 remain separate tasks. [Independent cross-check](jet-crosscheck-replay.txt).
 
+At 56 the [complete eight-product classification](EIGHT-FLAGS.md)
+leaves exactly 32 dominant histories. Every one has zero slack.
+Nine use a repeat below the first possible cancellation degree.
+The exclusions include all histories with an intermediate 64.
+[Full table](eight-flags-replay.txt) and
+[independent degree checks](nine56-reverse-replay.txt).
+
 The [eight-product construction at 55](EIGHT-55.md) proves
 $d_{\mathbb R}(8)\in\{55,56\}$. It supplies a single real wiring
 for **every** degree-55 polynomial, with two separate contraction

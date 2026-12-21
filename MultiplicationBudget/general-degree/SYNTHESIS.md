@@ -129,6 +129,10 @@ for all budgets. See the [two runs](synthesis-replay.txt) and the
 | 10 | 88 | 67 | 176 | 176 | 10 |
 | 11 | 108 | 2 | 2 | 2 | 2 |
 
+The original lower test in this table only constructs the direct
+histories. The [complete analysis at eight](EIGHT-FLAGS.md)
+excludes 25 of the 57 and certifies 9 more, giving 32 in total.
+
 At six all paths start with $2,4,8$ by successive doublings.
 Three tails are
 $$
