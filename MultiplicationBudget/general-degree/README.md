@@ -58,6 +58,15 @@ specific eight-product chart above the bound is 53 over the
 degree-56 target. [Integer derivative check](prefix-orbit-replay.txt).
 These are restrictions on transfer methods, independent of density.
 
+[Inverse differentiation](INVERSE-JET.md) recovers a generic
+unlabelled inverse from a single octic coefficient or from its
+scale invariant $H_5^2/H_6^3$ at 44 and in the selected chart at
+56. [Independence of distinct octic pairs](SEVEN-HEAD-JETS.md)
+also permits any fixed nonconstant rational function of the two
+upper entries. This is a function-field result. Finding the
+primitive equation and deciding the two real product splits
+remain separate tasks. [Independent cross-check](jet-crosscheck-replay.txt).
+
 The [eight-product construction at 55](EIGHT-55.md) proves
 $d_{\mathbb R}(8)\in\{55,56\}$. It supplies a single real wiring
 for **every** degree-55 polynomial, with two separate contraction
