@@ -138,7 +138,49 @@ $$
 Indeed the positive part is continuous, and the corresponding integral
 against $\mu$ is bounded by the full Riemann sum with mesh $1/K$.
 
-## 3. A short integer check
+## 3. A direct integral bound
+
+Let $P$ be zero on $[0,1/2]$ and thereafter the integral, starting
+at $1/2$, of the piecewise linear interpolant through
+$$
+       (1/2,0),\ (2/3,1),\ (4/5,5/4),\ (1,1),\ (2,1).
+$$
+This interpolant is a lower bound for p. The endpoint values are
+exact, and p is concave between successive breakpoints by direct
+differentiation. Since $693/1000<\ln 2<7/10$ by the series for
+$2\operatorname{arctanh}(1/3)$, we have
+$$
+                 z-2/5-J(z)
+             \le H(z)=z-2/5-\tfrac{10}7(P(z)-P(z/2)).
+$$
+In order from left to right the four nonconstant pieces of P are
+$$
+ 3(z-1/2)^2,\quad 15z^2/16-z/4-1/6,\quad
+ -5z^2/8+9z/4-7/6,\quad z-13/24.
+$$
+There is no positive part before $2/5$. Here are the values of H
+and upper bounds for the integral of its positive part ending at
+each listed right endpoint.
+
+| Interval | $H$ on the left | $H$ on the right | Integral bound |
+|---|---:|---:|---:|
+| $[2/5,1/2]$ | $0$ | $1/10$ | $1/200$ |
+| $[1/2,2/3]$ | $1/10$ | $31/210$ | $181/7560$ |
+| $[2/3,4/5]$ | $31/210$ | $1/15$ | $2/135$ |
+| $[4/5,1]$ | $1/15$ | $-23/420$ | $14/3825$ |
+| $[1,4/3]$ | $-23/420$ | $-11/140$ | $0$ |
+| $[4/3,8/5]$ | $-11/140$ | $3/140$ | $3/4900$ |
+| $[8/5,2]$ | $3/140$ | $6/35$ | $43/1050$ |
+
+In the first three and last intervals H is affine or concave with
+nonnegative endpoint values, so integrate it directly. On the
+three other intervals H is convex, so integrate the positive part
+of its secant. The sum is
+$50032/562275<9/100$. Hence the left side of (3) is at most
+$2500/693-3+24/25+9/100<5/3$. This proof needs no numerical
+quadrature or computer certificate.
+
+## 4. A separate integer check
 
 [endpoint_loss.py](endpoint_loss.py) verifies (3) in standard Python. [Replay](endpoint-loss-replay.txt).
 Use $693/1000<\ln2<7/10$ from the series for

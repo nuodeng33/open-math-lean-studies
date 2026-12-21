@@ -164,7 +164,7 @@ to hold. In particular for $1/2\le u\le1$ only the half-height
 portion of a density with $2K<z_i\le4Ku$ can contribute at
 $\log_2(Ku)$, up to null endpoints. This includes the zero top
 length convention and excludes the unit interval for $z_i>2a_i$
-in this range. The integer mesh bound from that note now gives
+in this range. The direct integral bound in that note now gives
 $$
                           E/K^2\ge t-v-11/3-o(1).
 $$
