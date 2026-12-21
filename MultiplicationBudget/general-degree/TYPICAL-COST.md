@@ -3,7 +3,9 @@
 We use the [real same-degree model](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-functions-and-stability/MF-25/README.md).
 An open gap always refers to the union over **all** real programs.
 [The accompanying transfer theorem](AFFINE-GAPS.md) tests three related
-quotient maps against this definition.
+quotient maps against this definition. A stronger
+[whole-fiber test](QUOTIENT-PLANES.md) at 32 and 44 allows a completely
+arbitrary remainder after the lower target has been fixed.
 
 ## 1. The two ends of the typical set
 

@@ -128,6 +128,10 @@ from a fixed compact family, provided the divisor keeps its degree.
 This concerns the actual images, without requiring common registers.
 It leaves open propagation of **nonemptiness** to other targets.
 
+For the first pair a [moving hyperplane argument](QUOTIENT-PLANES.md)
+also excludes all remainders at once at selected lower targets,
+including arbitrarily large remainders depending on the quotient.
+
 ## 3. Localization of a possible upper gap
 
 Consider monic targets, which suffice by free scaling. Define
