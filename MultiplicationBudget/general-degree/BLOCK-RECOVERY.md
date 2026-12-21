@@ -12,7 +12,9 @@ sizes of the gaps. The full descent test on one proposed terminal
 space uses only linear algebra, univariate gcd and real signs. For the degree-128 construction
 we also give a **linear spectral recovery** of the second triple.
 This works in arbitrary width subject to explicit dimension
-conditions. The first triple requires a separate small calculation.
+conditions. For the first triple a separate [six-dimensional linear system](FIRST-TRIPLE.md)
+recovers a cubic. Both triples thus use only rational linear algebra
+and signs at the roots of cubics.
 
 The tested programs have a common limitation. Even a perfect decision
 on one terminal space is not a decision on the union of all spaces
@@ -72,7 +74,7 @@ $$
 on L, using the inverse on that common image. Its b distinct
 eigenlines are exactly the product directions. On every real
 eigenline compute the T by T block of Q. This block is independent
-of the lift since $C\subseteq B$. It has rank two, and the
+of the lift since $C\subseteq B$. It has rank two, and
 under (2) the direction splits if and only if a nonsingular
 principal two by two minor is negative. Equivalently an indefinite restriction
 of rank two is required.
@@ -100,7 +102,8 @@ additional directions, including ones with other operand degrees.
 
 Real splitting implies that the top form is indefinite, since
 it has rank two and is a product of distinct real linear forms.
-For the converse impose the following additional hypothesis.
+For the converse impose the following additional hypothesis over
+**the complex numbers**.
 $$
  \text{every nonzero contraction } T^*\to C
  \text{ of a tensor in }\mathcal N\text{ has rank at least three}.
@@ -260,7 +263,9 @@ requires $p>0$ and a real common value of $\lambda$.
 
 Write (4) in quotient coordinates as
 $\alpha\lambda^2+\beta\lambda+\gamma=0$. These vector coefficients
-have degrees at most $0,2,4$ in the monic direction coordinates.
+have degrees at most $0,2,3$ in the monic direction coordinates.
+The fourth-degree part cancels since the quadratic part of R
+is the outer square of the linear part of u.
 On the general product directions $\alpha,\beta$ are independent.
 To see this, $\alpha$ is the class of $L^2$ and the other vector
 is twice the class of $L V$. The map $f\mapsto Lf\bmod U$ is
@@ -271,8 +276,8 @@ Holding $D_T\ne0$ fixed, one can vary D freely by $E_+$.
 This proves independence generically and makes $\lambda$ rational
 in the direction. Eliminate it with two coordinates where
 $\alpha_i\beta_j-\alpha_j\beta_i\ne0$. The numerator and denominator
-have degrees at most four and two, so the residual degrees after
-clearing are at most eight. In particular a real direction needs
+have degrees at most three and two, so the residual degrees after
+clearing are at most seven. In particular a real direction needs
 only the sign of p on this open. There are zero, one, or two free
 direction coordinates, respectively, for the single, pair or
 triple. The pair and triple consist of all complex directions
@@ -295,14 +300,12 @@ linear equations. At the last triple-to-singleton step in the
 degree-128 chart, take any nonsingular principal two-row block
 in the rank-two top restriction, using the last observation of §2.
 
-For (3) and (4) the script uses univariate gcd or a small
-two-variable Gröbner basis followed by a linear recovery and
-one univariate polynomial. It requires the latter triangular
-shape in the two-variable cases. It discards zeros of the chosen
+For (3) and (4) with a pencil the script uses univariate gcd.
+It discards zeros of the chosen
 denominator and of the sign guard, checks the expected number of
 distinct complex directions, and isolates real roots to decide
-the sign. For §2 the analogous computation uses the characteristic
-polynomial and one column of the adjugate. Failed auxiliary
+the sign. For the first triple see [the cubic reduction](FIRST-TRIPLE.md).
+For §2 the analogous computation uses the characteristic polynomial and one column of the adjugate. Failed auxiliary
 choices can require another minor or projection. Exceptions in
 this calculation do not establish nonreachability.
 

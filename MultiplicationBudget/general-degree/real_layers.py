@@ -11,6 +11,7 @@ from random import Random
 
 import sympy as s
 
+from first_triple import first_count
 from parallel_counts import five, nine, signs
 from recover_triple import spectral_count
 
@@ -112,6 +113,8 @@ def single_head(U, Y):
     # all pairs also detects spurious simultaneous zero denominators.
     den = [s.expand(b[j] * a[j0] - b[j0] * a[j]) for j in range(len(a))]
     num = [s.expand(c[j0] * a[j] - c[j] * a[j0]) for j in range(len(a))]
+    if len(Y) == 3:
+        return first_count(Q, ker, p, den, num)
     j1 = next((i for i, e in enumerate(den) if e), None)
     require(j1 is not None, "missing linear recovery")
     D, N = den[j1], num[j1]
@@ -127,28 +130,13 @@ def single_head(U, Y):
     if len(Y) == 1:
         require(p and D and not tests, "outside regular singleton chart")
         return int(bool(p > 0))
-    return reduce_count(tests, [t, v][: len(Y) - 1], p, D, len(Y))
+    return reduce_count(tests, p, D, len(Y))
 
 
-def reduce_count(equations, variables, sign, guard, b):
-    if len(variables) == 1:
-        g = s.Poly(s.gcd_list(list(equations)), variables[0], domain=s.QQ)
-    else:
-        # First triple at twelve products, a projective plane.
-        basis = s.groebner(list(equations), *variables, domain=s.QQ, order="grevlex")
-        require(basis.is_zero_dimensional, "nonfinite layer fiber")
-        B = basis.fglm("lex")
-        require(
-            len(B.polys) == 2
-            and B.polys[0].degree(variables[0]) == 1
-            and B.polys[1].degree(variables[0]) == 0,
-            "change the pencil projection",
-        )
-        sign = B.reduce(s.expand(sign))[1]
-        guard = B.reduce(s.expand(guard))[1]
-        g = s.Poly(B.polys[1].as_expr(), variables[-1], domain=s.QQ)
-    sign = s.Poly(sign, variables[-1], domain=s.QQ)
-    guard = s.Poly(guard, variables[-1], domain=s.QQ)
+def reduce_count(equations, sign, guard, b):
+    g = s.Poly(s.gcd_list(list(equations)), t, domain=s.QQ)
+    sign = s.Poly(sign, t, domain=s.QQ)
+    guard = s.Poly(guard, t, domain=s.QQ)
     g = g.sqf_part()
     # Only the open on which b recovered complex directions survive.
     # The generic secant bound is required here.
@@ -183,7 +171,7 @@ def two_heads(U, Y):
         require(not ind and not residue.norm() and det, "singular last gate")
         return int(bool(det < 0))
     if not ind:
-        return reduce_count(list(residue), [t], -det, s.S.One, 2)
+        return reduce_count(list(residue), -det, s.S.One, 2)
     # One moving cross relation. Solve the shared shift by two rows,
     # then check the equations, using minors of degree at most eight.
     a, b, c = [s.Matrix([r.coeff(v, i) for r in residue]) for i in (2, 1, 0)]
@@ -196,7 +184,7 @@ def two_heads(U, Y):
             sq = b[i] * c[j] - b[j] * c[i]
             tests = [s.expand(num**2 - den * sq)]
             tests.extend(s.expand(r) for r in (a * sq + b * num + c * den))
-            return reduce_count(tests, [t], -det, den, 2)
+            return reduce_count(tests, -det, den, 2)
     raise ValueError("no independent pair for the moving relation")
 
 
