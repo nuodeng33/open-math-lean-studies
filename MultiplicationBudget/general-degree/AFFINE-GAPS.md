@@ -5,7 +5,8 @@ In the notation of [typical minimum costs](TYPICAL-COST.md), call a target
 specified budget, with leading coefficient and translation allowed.
 Our witnesses have invertible centered coefficient differential.
 Regularity gives interior of $E_m$. It need not give the minimum cost
-at a special point.
+at a special point. See [real quotient lists](REAL-QUOTIENTS.md)
+for simultaneous comparisons including competing divisors of the same degree.
 
 ## 1. A theorem for all fixed divisors
 

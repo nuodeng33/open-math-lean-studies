@@ -10,6 +10,8 @@ A [single explicit divisor](UNIVERSAL-DIVISOR.md) gives a compatible
 comparison at all three budgets with the quantifiers in its §1.
 [Simultaneous division](QUOTIENT-TOWER.md) determines how much
 algebraic inverse information is shared by fixed quotients.
+[Real separation for lists](REAL-QUOTIENTS.md) treats actual costs and
+cuts among such queries, conditional only on a gap at the chosen degree.
 
 ## 1. The two ends of the typical set
 

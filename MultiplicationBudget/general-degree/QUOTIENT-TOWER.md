@@ -243,6 +243,8 @@ $c_{\rm real}$ sheets are fixed. Those fixed sheets are the real
 ordered solutions. For divisors in different classes the sign
 characters are algebraically independent modulo squares. This last
 fact makes no assertion that all real sign patterns are attained.
+[Real tests §4](REAL-QUOTIENTS.md) gives all pairwise possibilities
+for distinct classes, even with actual regular programs.
 
 **Lower bounds on selection by algebraic operations.** Omit one
 of the indicated queries, giving all the others and arbitrary
