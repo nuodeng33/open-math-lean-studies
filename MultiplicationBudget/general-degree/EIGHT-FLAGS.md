@@ -12,6 +12,10 @@ the full real problem is the union of these 32 families. Each has
 only finitely many choices of the entire sequence of register
 spaces at a general target. Neither the individual open images
 nor their number proves that the union is dense.
+For history 25 see [the two signs](MIXED-25.md),
+[recovery from one scalar](MIXED-SCALAR.md),
+[terminal escape](MIXED-TERMINAL.md) and
+[compensation on the same target](MIXED-SIGNS.md).
 
 ## 1. Finite list and method
 
