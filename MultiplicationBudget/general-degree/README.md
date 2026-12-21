@@ -74,7 +74,7 @@ A [constrained twelve-product certificate](BRIDGE-ALL.md) forces an existing reg
 
 [Finite sign tests](REAL-SIGN-TEST.md) give a uniform decision procedure for all the boundaries using two critical-point calculations, including exceptional targets and noncompact fibers. The arithmetic bound $2^{O(m^5)}$ is a theoretical estimate. The [unit tests](real-sign-replay.txt) check the two trace steps on small systems and a zero infimum achieved only at infinity. They do not decide the open cases.
 
-[Mixed derivatives in a Horner recurrence](MIXED-HORNER.md) give a same-budget sufficient condition and a regular monomial of degree $\lfloor(m+1)^2/2\rfloor$ for every positive m. The determinant has a closed product formula. [Supplementary checks](mixed-horner-replay.txt).
+[Mixed derivatives in a Horner recurrence](MIXED-HORNER.md) give a same-budget sufficient condition and a regular monomial of degree $\lfloor(m+1)^2/2\rfloor$ for every positive m. The determinant has a closed product formula. [Supplementary checks](mixed-horner-replay.txt). There is also a [direct integer center and a general second derivative test](HORNER-SEED.md), with [integer determinant checks](horner-seed-replay.txt).
 
 [Two complementary derivative spaces](COMPLEMENTARY.md) give a short, purely real construction of regular monomials at degree $m(m+1)/2$ for every $m\ge1$. The seed version also gives $42+35(m-18)$ at $m\ge18$, improving that specific bound for $31\le m\le38$. [Interval minor and differential checks](complementary-replay.txt).
 
