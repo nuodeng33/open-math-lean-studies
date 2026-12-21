@@ -5,7 +5,10 @@ It disproves a possible shortcut from factor exchange to a second
 split direction. The loop obstructs a deduction from the [sign change of the
 second-position polynomial](SECOND-POSITION.md) alone.
 It gives no unattainable target. [Exact verification](exchange-loop-replay.txt). The fixed-target
-restriction is addressed in §5.
+restriction is addressed in §5. The stronger
+[fixed-target construction](FIXED-EXCHANGE.md) now gives a whole
+exchange component over a single target, stable under perturbations
+of all coefficients.
 
 ## 1. The circle
 

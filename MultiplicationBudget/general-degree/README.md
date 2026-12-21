@@ -68,7 +68,12 @@ sign now test for the second real direction on general fibers.
 [Exact specialization](second-position-replay.txt).
 An [exchange circle](EXCHANGE-LOOP.md) shows why switching
 the first factors alone does not force a positive second split.
-This example permits changes in the lower target coefficients.
+A [fixed-target exchange component](FIXED-EXCHANGE.md) has the same
+failure on an open set of real targets. In fact a
+[whole neighborhood of the limiting weak data](NORMAL-EXCLUSION.md)
+has no two split positions there, even allowing diverging input
+differences. This leaves other weak data over the same targets
+untested. [Independent local checks](fixed-exchange-replay.txt).
 
 At [a fixed four-product prefix](SEVEN-UPPER.md) the first thirteen
 coefficient drops have an exact real inequality for repeated multiplication

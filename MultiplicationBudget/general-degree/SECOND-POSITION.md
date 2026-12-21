@@ -286,4 +286,6 @@ one for each position. A crossing caused solely by two different
 factorizations at one position does not contribute. The theorem
 does not establish a positive crossing for all general targets.
 The monomial construction of ONE-DIRECTION supplies an entire
-real tail on which there is none.
+real tail on which there is none. Moreover the odd count on an
+exchange loop can consist entirely of negative second directions
+even [with the target fixed](FIXED-EXCHANGE.md).
