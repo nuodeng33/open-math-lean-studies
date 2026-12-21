@@ -76,6 +76,13 @@ A [constrained twelve-product certificate](BRIDGE-ALL.md) forces an existing reg
 
 [Two complementary derivative spaces](COMPLEMENTARY.md) give a short, purely real construction of regular monomials at degree $m(m+1)/2$ for every $m\ge1$. The seed version also gives $42+35(m-18)$ at $m\ge18$, improving that specific bound for $31\le m\le38$. [Interval minor and differential checks](complementary-replay.txt).
 
+### Eliminating the final products
+
+* [Two products](TWO-PRODUCT-ELIMINATION.md) reduce to three possible patterns, with equivalent tests on the positive and negative indices of real symmetric matrices.
+* [Successive doublings](DOUBLE-CHAIN.md) use the polynomial parts of Laurent roots. Even after the reduction, one must keep a possible low-degree tail at the first product.
+* [Two parallel products followed by one multiplication](PARALLEL-PENCIL.md) reduce to finding two distinct real product directions on a pencil, or to a separate dependent case.
+* [Degree 44 as a test case](PENCIL-44.md) leaves eleven real parameters and a quadratic gcd sign test on the generic target space. In [an exact example](pencil-replay.txt), two distinct real roots of the gcd both lead to nonreal factors. This excludes that pencil alone.
+
 ## Seven to nine products
 
 The [exact algebraic boundaries](KHAN-BORDER.md) for seven, eight and nine products are 44, 56 and 72. They upper-bound the real same-degree maxima. Each boundary has a nonempty open set of exact real outputs by an integer Jacobian certificate. This leaves global density undecided.
@@ -110,6 +117,7 @@ python -B bridge_forward.py --augmented
 python -B complementary_35_minor.py
 python -B complementary_35_checks.py
 python -B real_sign_examples.py
+python -B pencil_44.py
 python -B general_binary.py
 python -B general_tapered.py
 python -B general_flat.py
