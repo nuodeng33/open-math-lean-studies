@@ -60,6 +60,13 @@ two real positions somewhere on the full curve of marked data.
 [Integer check](one-direction-forward-replay.txt) and
 [real pencil checks](one-direction-replay.txt).
 
+The [marked curve theorem](MARKED-CURVE.md) identifies the
+needed crossings and separates same-position ambiguities.
+The [second-position equation](SECOND-POSITION.md) removes two
+extraneous resultant factors. A degree-ten equation and one
+sign now test for the second real direction on general fibers.
+[Exact specialization](second-position-replay.txt).
+
 At [a fixed four-product prefix](SEVEN-UPPER.md) the first thirteen
 coefficient drops have an exact real inequality for repeated multiplication
 after the six-product B or C ending. Changing the fourth product alone
