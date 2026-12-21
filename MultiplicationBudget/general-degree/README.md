@@ -139,6 +139,22 @@ a general lower target, even after arbitrary affine input changes.
 [Dyadic proof](collapsed-flags-replay.txt) and
 [real pair replay](collapsed-flags-reverse-replay.txt).
 
+There is also a simultaneous [positive and negative transfer
+theorem](OPPOSITE-LIFTS.md). An [exact lift](POLAR-LIFT.md)
+of a given real inverse from 32 to 44 or 44 to 56 keeps every low
+coefficient up to an overall scale. The very same upper targets
+also have other regular inverses from which no such space can be
+extracted even in the limit. A [different A lift](ASCENT-44-A.md)
+can prescribe all six highest rows independently of the lower
+target. [Symbolic check](ascent44-replay.txt) and
+[two real checks](opposite-lifts-replay.txt).
+
+For [B](DESCENT-44-B.md) and [C](DESCENT-44-C.md) a prescribed
+rational choice of the normalized upper drops 2, 3 and 5 prevents
+space containment even with unbounded program parameters. The B
+theorem assumes finite limits of the three drops. C also covers
+projective limits of escaping drops. [Residue checks](descent44-replay.txt).
+
 The [eight-product construction at 55](EIGHT-55.md) proves
 $d_{\mathbb R}(8)\in\{55,56\}$. It supplies a single real wiring
 for **every** degree-55 polynomial, with two separate contraction
