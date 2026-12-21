@@ -149,6 +149,17 @@ a general lower target, even after arbitrary affine input changes.
 [Dyadic proof](collapsed-flags-replay.txt) and
 [real pair replay](collapsed-flags-reverse-replay.txt).
 
+At the actual six-product space used for 44, the [seven
+degree-56 continuations](FULL-ENDINGS.md) can all be reconstructed
+to the **constant term** by linear algebra and quadratic tests
+over a general target. [The head formulas](SEVEN-ENDINGS.md)
+compare the two discriminants. [One residue](HEAD-RECOVERY.md)
+recovers four coordinates across budgets and leaves the same
+18 real choices at 44 and in three of these continuations.
+The other four take at most 21 choices. This does not select a
+successful prefix. [Rank certificates](full-endings-replay.txt)
+and [direct head checks](head-recovery-replay.txt).
+
 There is also a simultaneous [positive and negative transfer
 theorem](OPPOSITE-LIFTS.md). An [exact lift](POLAR-LIFT.md)
 of a given real inverse from 32 to 44 or 44 to 56 keeps every low
