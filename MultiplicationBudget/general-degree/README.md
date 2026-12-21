@@ -3,16 +3,18 @@
 We use the [catalog's real same-degree Euclidean model](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-functions-and-stability/MF-25/README.md).
 Write $\Delta(m)=m^2-d(m)$. A lower bound on $\Delta$ is an obstruction to approximation. An upper bound on $\Delta$ here comes from exact real evaluation.
 
-## Order of the deficit
+## Leading term of the deficit
 
-[中文证明导读](GUIDE.zh.md) · [Growth proof](ROBUST-GROWTH.md) · [Lower constant of one half](ADAPTIVE-HALF.md) · [Exact construction](GENERAL-TAPERED.md)
+[中文证明导读](GUIDE.zh.md) · [Degree counting](ENERGY.md) · [Concentration estimate](SHIFT-DISPERSION.md) · [Specialization and the final bound](PROB-PACK.md) · [Exact construction](GENERAL-TAPERED.md)
 
 $$
- \frac12 \ \le\ \liminf_{m\to\infty}\frac{\Delta(m)\log_2 m}{m^2}
- \ \le\ \limsup_{m\to\infty}\frac{\Delta(m)\log_2 m}{m^2}\ \le\ 1.
+ \lim_{m\to\infty}\frac{\Delta(m)\log_2 m}{m^2}=1,\qquad
+ d(m)=m^2-(1+o(1))\frac{m^2}{\log_2 m}.
 $$
 
-Thus $d(m)=m^2-\Theta(m^2/\log_2 m)$. The shorter growth proof already gives the order. Tracking the dimensions of shifted subspaces at each gate gives the stronger lower limit of $1/2$. The lower bound allows arbitrary overshoot and cancellation. It uses independent shifts of prefix polynomials, a Jacobian bound from the suffix and a growth argument that survives deletion of directions. The construction gives exact real evaluation through its stated threshold.
+The argument allows arbitrary intermediate degrees and cancellations. For each fixed $c<1$, every sufficiently large budget $m$ and every integer $r\ge m^2-cm^2/\log_2 m$, the exact-degree outputs satisfy a nonzero rational polynomial relation. For the other inequality we give exact real evaluation at every degree through the threshold of the construction.
+
+To check the lower bound on the deficit, start with [§1 of the growth proof](ROBUST-GROWTH.md) for the field point and Jacobian, then read [§§1–3 of the degree estimate](ENERGY.md), [the sampling lemma](SHIFT-DISPERSION.md) and [the packing argument](PROB-PACK.md). Section 6 of the last file assembles the result. The sampling argument proves existence by a probability estimate and needs no simulation. The shorter [growth proof](ROBUST-GROWTH.md) and the [bound of one half](ADAPTIVE-HALF.md) give earlier, weaker constants by an independent method.
 
 ## Bounded intermediate degrees
 
@@ -21,7 +23,7 @@ $$
        \frac{m^2}{t+\log_2 t}+O\!\left(\frac{m^2}{t^2}\right),
        \qquad t=\log_2 m .
 $$
-The proof allows degree drops. Beating the leading coefficient one in the unrestricted model would require a positive fraction of new pivots above $m^{2+\eta}$ for some fixed $\eta>0$ on a component with independent output coefficients.
+This estimate allows degree drops. The second term in the expansion of this restricted deficit has yet to be established here without a degree cap.
 
 ## Related arguments and finite budgets
 
@@ -31,7 +33,7 @@ The proof allows degree drops. Beating the leading coefficient one in the unrest
 * [Two perturbations and a binary tree](GENERAL-BINARY.md) give $\limsup\Delta(m)\log_2(m)/m^2\le1$. The construction evaluates **every** real polynomial through the stated threshold exactly. [Four finite-field checks](general_binary.py) exercise the Jacobian and the subtraction of the fixed polynomial.
 * [A construction with chains of different lengths](GENERAL-TAPERED.md) sharpens the bound to $\Delta(m)\le m^2/(t+\log_2 t)+O(m^2/t^2)$ for $t=\log_2 m$. The proof starts from the circuit itself and can be read independently. [Additional checks](general_tapered.py) cover the variable widths, base polynomial and degree estimates.
 
-These are classical arguments. Only the stated finite part of the sieve depends on a computation. In the unrestricted model the leading constant, the exact function $d(m)$ and the separate [six-product decision](../README.md) remain open in this work.
+These are classical arguments. Only the stated finite part of the sieve depends on a computation. In the unrestricted model the next term of the deficit, the exact function $d(m)$ and the separate [six-product decision](../README.md) remain open in this work.
 
 ## Checks
 
