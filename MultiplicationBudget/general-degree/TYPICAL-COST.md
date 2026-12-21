@@ -8,6 +8,8 @@ quotient maps against this definition. A stronger
 arbitrary remainder after the lower target has been fixed.
 A [single explicit divisor](UNIVERSAL-DIVISOR.md) gives a compatible
 comparison at all three budgets with the quantifiers in its §1.
+[Simultaneous division](QUOTIENT-TOWER.md) determines how much
+algebraic inverse information is shared by fixed quotients.
 
 ## 1. The two ends of the typical set
 

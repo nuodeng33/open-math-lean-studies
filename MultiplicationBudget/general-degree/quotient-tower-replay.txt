@@ -1,0 +1,127 @@
+Local cross-checks of inputs to QUOTIENT-TOWER.md
+Working directory: MultiplicationBudget/degree32/function-field-abc
+Include synthesis and a_exchange/boundary_chart on PYTHONPATH from
+MultiplicationBudget/degree32 in checkout ebd7f53001554bc0566b20fc881f3adabeaf2797.
+These checks concern the finite certificates, not the group argument
+or the complete sign-divisor valuation proofs.
+
+$ python -B JOINT-MONODROMY-15/check.py --cross
+Seven equations and the unshifted square16 normalization verified.
+A critical degree 3 prime 65521 root 547 lambda3,5 16128 48612
+Hessian rank,det,fold 27 55115 32712
+joint A guards 65230 49 20557 [65216, 25634]
+guards h,H,disc 2 4 8 True True True
+B pole guard 64 True True
+guards r,c,sk,sb 4 6 36 84 True True True
+B critical degree 2 prime 65539 root 15023 lambda3,5 62939 54476
+Hessian rank,det,fold 27 14232 39354
+joint A guards 29772 57246 23519 [30620, 34096]
+guards h,H,disc 2 4 8 True True True
+B pole guard 64 True True
+guards r,c,sk,sb 4 6 36 84 True True True
+C critical degree 2 prime 65521 root 42182 lambda3,5 6049 46665
+Hessian rank,det,fold 27 44118 47281
+joint A guards 2258 15233 47176 [1664, 11827]
+guards h,H,disc 2 4 8 True True True
+B pole guard 64 True True
+guards r,c,sk,sb 4 6 36 84 True True True
+PASS: three real folds, simultaneous guards; neither exposed contact nor coverage asserted.
+A finite conormal product 53955
+B finite conormal product 33538
+C finite conormal product 8294
+1 3 offsets -1342817/192 114197683/768 determinants 97 9 29 rank 31 i -125/9
+A and C sign wall products 67 26
+A q index 20 mod 101: J 94 minor (Y3,q) 52 minor weight 135
+A direct ordered upstream outputs and q variations: 20/20
+A Hilbert bounds: W <= 10830959 degree_q <= 2707739
+B q index 17 mod 101: J 39 minor (Y3,q) 42 minor weight 132
+B direct ordered upstream outputs and q variations: 20/20
+B Hilbert bounds: W <= 2947420 degree_q <= 736855
+C q index 17 mod 101: J 20 minor (Y3,q) 49 minor weight 116
+C direct ordered upstream outputs and q variations: 20/20
+C Hilbert bounds: W <= 1195277 degree_q <= 298819
+PASS: scalar and weights only. The union verdict remains open.
+A Y29 = Y30 = 0, Jacobian mod 101 78
+B Y29 = Y30 = 0, Jacobian mod 101 100
+C Y29 = Y30 = 0, Jacobian mod 101 95
+C tangent rank 23 simple directions 6 ordered lifts 12
+exit 0
+
+$ python -B J44AB/verify-critical-walls.py --cross
+Seven equations and the unshifted square16 normalization verified.
+A critical degree 3 prime 65521 root 547 lambda3,5 16128 48612
+Hessian rank,det,fold 27 55115 32712
+joint A guards 65230 49 20557 [65216, 25634]
+guards h,H,disc 2 4 8 True True True
+B pole guard 64 True True
+guards r,c,sk,sb 4 6 36 84 True True True
+B critical degree 2 prime 65539 root 15023 lambda3,5 62939 54476
+Hessian rank,det,fold 27 14232 39354
+joint A guards 29772 57246 23519 [30620, 34096]
+guards h,H,disc 2 4 8 True True True
+B pole guard 64 True True
+guards r,c,sk,sb 4 6 36 84 True True True
+C critical degree 2 prime 65521 root 42182 lambda3,5 6049 46665
+Hessian rank,det,fold 27 44118 47281
+joint A guards 2258 15233 47176 [1664, 11827]
+guards h,H,disc 2 4 8 True True True
+B pole guard 64 True True
+guards r,c,sk,sb 4 6 36 84 True True True
+PASS: three real folds, simultaneous guards; neither exposed contact nor coverage asserted.
+A weight 160 prime 107 factor degrees [2, 45, 113]
+A weight 160 prime 131 factor degrees [11, 17, 59, 73]
+A A normal test 0 D factor 36895
+A C high gcd 1
+B weight 157 prime 101 factor degrees [1, 6, 150]
+B weight 157 prime 107 factor degrees [1, 5, 40, 41, 70]
+B weight 157 prime 109 factor degrees [2, 3, 7, 31, 114]
+B A normal test 58095 D factor 61739
+B C high gcd 1
+B minors degrees [306, 306, 306] gcd 1+88+4+4; ranks 20 4
+C weight 141 prime 101 factor degrees [5, 55, 81]
+C weight 141 prime 113 factor degrees [1, 12, 128]
+C A normal test 21313 D factor 527
+C C high gcd x + 4
+PASS: distinct critical walls; generic critical counts A/B/C = 2/1/2 in ordered sources.
+exit 0
+
+$ python -B J44AC/verify-polar-separation.py --cross
+Seven equations and the unshifted square16 normalization verified.
+A critical degree 3 prime 65521 root 547 lambda3,5 16128 48612
+Hessian rank,det,fold 27 55115 32712
+joint A guards 65230 49 20557 [65216, 25634]
+guards h,H,disc 2 4 8 True True True
+B pole guard 64 True True
+guards r,c,sk,sb 4 6 36 84 True True True
+B critical degree 2 prime 65539 root 15023 lambda3,5 62939 54476
+Hessian rank,det,fold 27 14232 39354
+joint A guards 29772 57246 23519 [30620, 34096]
+guards h,H,disc 2 4 8 True True True
+B pole guard 64 True True
+guards r,c,sk,sb 4 6 36 84 True True True
+C critical degree 2 prime 65521 root 42182 lambda3,5 6049 46665
+Hessian rank,det,fold 27 44118 47281
+joint A guards 2258 15233 47176 [1664, 11827]
+guards h,H,disc 2 4 8 True True True
+B pole guard 64 True True
+guards r,c,sk,sb 4 6 36 84 True True True
+PASS: three real folds, simultaneous guards; neither exposed contact nor coverage asserted.
+A psi degree 11 gcd(r,psi) 1
+B psi degree 11 gcd(r,psi) 1
+C psi degree 11 gcd(r,psi) 1
+PASS: each finite wall has the extra constant-pole guard; no existence claim.
+exit 0
+
+$ python -B J15/verify-j15-all-axes.py --cross
+Seven equations and the unshifted square16 normalization verified.
+chart A monomials 1544 radius 1/2000000000
+40 signed axes passed; worst rH*1000 < 355 at signed axis 30
+40 upstream outputs and 1080 derivative columns passed in A
+chart B monomials 1284 radius 1/2500000
+40 signed axes passed; worst rH*1000 < 438 at signed axis 29
+40 upstream outputs and 1080 derivative columns passed in B
+chart C monomials 1212 radius 1/5000000
+40 signed axes passed; worst rH*1000 < 446 at signed axis 5
+40 upstream outputs and 1080 derivative columns passed in C
+3 x 40 raw inverse boxes; odd-axis reflection covers all 3 x 54 signed directions
+exit 0

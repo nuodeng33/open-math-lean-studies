@@ -1,5 +1,6 @@
 # Joint independence for translated and lower-dimensional queries
 
+For both levels of quotients of one target, see [QUOTIENT-TOWER](QUOTIENT-TOWER.md).
 Use [TERMINAL-MONODROMY-44](TERMINAL-MONODROMY-44.md). Let $E=\langle1,X,X^2,X^4\rangle$ and
 write $W=\mathbb A^{39}$ for the essential centered monic degree-44
 coefficients, indexed by $I=(3,5,\ldots,42)$. Denote the common
