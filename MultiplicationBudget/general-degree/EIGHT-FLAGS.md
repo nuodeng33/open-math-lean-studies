@@ -224,4 +224,5 @@ the original real density question is exactly density of the finite
 union of the 32 real images, or equivalently coverage by the union of
 their same-degree Euclidean closures. The assertion allows arbitrary
 sequences of diverging parameters. It does not require taking limits
-inside any chart.
+inside any chart. For the restrictions this puts on sharing spaces
+with six and seven products see [the inclusion theorem](SPACE-INCLUSION.md).

@@ -73,6 +73,10 @@ Nine use a repeat below the first possible cancellation degree.
 The exclusions include all histories with an intermediate 64.
 [Full table](eight-flags-replay.txt) and
 [independent degree checks](nine56-reverse-replay.txt).
+The [space inclusion theorem](SPACE-INCLUSION.md) shows that
+only row 39 can keep an entire 44 space, and only row 18 can
+keep an entire 32 space from a dominant history. The latter
+admits [exactly two A choices](pencil-56a-replay.txt).
 
 The [eight-product construction at 55](EIGHT-55.md) proves
 $d_{\mathbb R}(8)\in\{55,56\}$. It supplies a single real wiring
