@@ -24,6 +24,11 @@ for **every** degree-55 polynomial, with two separate contraction
 certificates at the monomial. [Integer check](eight55-replay.txt)
 and [independent interval check](eight55-arb-replay.txt).
 
+The [two-pair construction at 70](NINE-70.md) proves
+$70\le d_{\mathbb R}(9)\le72$. It uses the same prefix with
+a second unequal-head polarization. [Direct integer proof](nine70-replay.txt)
+and [an independent check with both real splits](nine70-arb-replay.txt).
+
 The [translation test](SUFFIX-TRANSLATIONS.md) rules out replacing
 a general four-gate prefix by any other prefix with the same pivots
 before the target is known. [Conditioning on target rows](CONDITIONED-TAIL.md)
