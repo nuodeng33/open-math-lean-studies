@@ -49,6 +49,15 @@ can remove this inequality. Two [Laurent constructions](SEVEN-TEN.md)
 detail the limiting behavior of different real secants. Their partial
 projections are subsumed by the stronger cubic-line result above.
 
+The [cyclic third-space test](PREFIX-ORBIT.md) gives a global
+obstruction to lowering the budget by preserving even the first
+three products. At 44 to 32 a dominant algebraic correspondence
+allowing such a choice on a dense set must have at least 41
+geometric generic components over the degree-44 target. From the
+specific eight-product chart above the bound is 53 over the
+degree-56 target. [Integer derivative check](prefix-orbit-replay.txt).
+These are restrictions on transfer methods, independent of density.
+
 The [eight-product construction at 55](EIGHT-55.md) proves
 $d_{\mathbb R}(8)\in\{55,56\}$. It supplies a single real wiring
 for **every** degree-55 polynomial, with two separate contraction
