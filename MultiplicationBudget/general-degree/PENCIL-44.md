@@ -1,5 +1,9 @@
 # The generic seven-product test at degree 44 with eleven real unknowns
 
+[SIX-CHOICES](SIX-CHOICES.md) reduces the eleven choices below to
+six by a rational inverse on the generic incidence. Its last
+two-position test is unchanged.
+
 This is an application of the [parallel-pencil criterion](PARALLEL-PENCIL.md).
 For generic targets the entire seven-gate problem at 44, including reality
 of both product directions, can be tested using eleven real scalar choices,

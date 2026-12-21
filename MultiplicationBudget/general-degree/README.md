@@ -46,6 +46,12 @@ alternative requires a different prefix from any compatible pair
 of the displayed charts. In fact [both alternative spaces fail](CUBIC-FOLDS.md#5-incompatible-six-product-spaces-for-arbitrary-suffixes)
 to reach the opposite target with **any** remaining gates in budget.
 
+[The six-scalar test for 44](SIX-CHOICES.md) recovers the two
+terminal factors and the readout from five prefix coordinates and
+one coefficient, by linear algebra. The [sparse rank check](six-choices-replay.txt)
+uses exact integer arithmetic. The remaining questions are global
+existence of successful data and the two real splits.
+
 At [a fixed four-product prefix](SEVEN-UPPER.md) the first thirteen
 coefficient drops have an exact real inequality for repeated multiplication
 after the six-product B or C ending. Changing the fourth product alone
