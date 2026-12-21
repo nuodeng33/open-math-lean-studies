@@ -62,6 +62,14 @@ $$
 $$
 For generic attainable degree-44 targets the optimal maximum weight for $s^{44}p(X/s)$ grows as $\Theta(s^{-4/95})$. There is no bounded local lifting at the monomial in this convention. The question of real density with unbounded weights remains open.
 
+The [common degree-12 recurrence](BRIDGE.md) gives the following regular monomial lower bounds, with [reverse](bridge-replay.txt) and [forward](bridge-forward-replay.txt) integer interval certificates. Each bound covers every real polynomial of the indicated exact degree.
+
+| Products | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---:|---:|---:|---:|---:|---:|
+| Exact degree | 42 | 54 | 66 | 78 | 90 | 102 |
+
+From the twelve-product certificate every $m\ge13$ also admits degree $102+12(m-13)$ after paying once to prepare the multiplier.
+
 [Residue extension](RESIDUE-EXTENSION.md) reuses one regular monomial program. Starting with degree 42, it gives exact evaluation at degree $6m$ for every $m\ge7$, and at degree $42+8(m-8)$ for $m\ge8$. These bounds use the [verified residue minors](residue-replay.txt). Two further tools are [real centers and additional products](REAL-CENTERS.md) and [signs in finite flag families](REAL-DESCENT.md). An odd number of unordered choices need not yield a pair of real factors.
 
 [Finite sign tests](REAL-SIGN-TEST.md) give a uniform decision procedure for all the boundaries using two critical-point calculations, including exceptional targets and noncompact fibers. The arithmetic bound $2^{O(m^5)}$ is a theoretical estimate. The [unit tests](real-sign-replay.txt) check the two trace steps on small systems and a zero infimum achieved only at infinity. They do not decide the open cases.
@@ -95,6 +103,8 @@ python -B seven_reverse.py
 python -B seven_paths.py
 python -B weighted_tests.py
 python -B residue_extension.py
+python -B bridge_checks.py
+python -B bridge_forward.py
 python -B complementary_35_minor.py
 python -B complementary_35_checks.py
 python -B real_sign_examples.py
