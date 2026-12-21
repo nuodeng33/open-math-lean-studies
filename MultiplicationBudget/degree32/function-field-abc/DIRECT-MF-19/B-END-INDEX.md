@@ -14,7 +14,7 @@
 | \(\lvert p\rvert,\lvert q\rvert\to\infty,\ q=o(\lvert p\rvert^{3/2})\) | [EVEN](B-ANGLE-EVEN.md) 排物理有界端，[OUT](B-ANGLE-OUT.md) 排物理无界端，合计无实端 | 无 |
 | \(\lvert p\rvert\to\infty,\ q\to0\) | [PZERO](B-ANGLE-PZERO.md) 只余 ESCAPE 的 51 个方向，末行均不零 | 允许 \(h\to0\)，各项取 \(h\ne0\) |
 | \(\lvert p\rvert\to\infty,\ q\) 趋非零有限值 | [一般参数](B-P-PARAMETER.md) 在物理有界时排除全逆。§3 在超大尺度给出塌缩要求 | 尚须处理物理无界端 |
-| \(\lvert q\rvert\asymp\lvert p\rvert^{3/2}\to\infty\) | §3 在超大尺度给出塌缩要求 | 物理有界端为单项式目标，另有物理无界端 |
+| \(\lvert q\rvert\asymp\lvert p\rvert^{3/2}\to\infty\) | [MONOMIAL](B-MONOMIAL.md) 排除完整商余实逆，含物理有界与无界两端 | 不排除只配平前十行 |
 | 有限旗，\(pq\ne0,\lvert\theta\rvert\to\infty\) | [ANGLES](B-ANGLES.md) 给权内非塌缩指标，八行只有十一条普通壁和一条降秩壁。[ROWS](B-ANGLE-ROWS.md) 排降秩端并计普通壁 | 含末行时 [B-THETA](B-THETA.md) 排除所有速度，允许 h 趋零 |
 | 有限旗，\(pq=0,\lvert\theta\rvert\to\infty\) | [ZERO](B-ANGLE-ZERO.md) 排权内非塌缩八行 | 含末行仍由 B-THETA 排除 |
 

@@ -1,0 +1,44 @@
+$ python -B b_axis_reduction.py
+physical affine supplementary ranks PASS
+compact extra and q-axis compatibility PASS
+mixed regular and flat PASS
+exit 0
+
+$ python -B b_monomial.py
+[excerpt: support checks, rational constant isolation, input, solver sizes and exit checks]
+R=b alignment excluded PASS
+unit flag: both theta supports and secondary terms PASS
+collapse pair PASS
+two h-axis systems PASS
+theta-axis secondary PASS
+constant isolation, terms and bits 2316 4054
+input SHA-256 77286ffb8eb0f738a128f2198a6a7bf0b337b83f80382b0b64c39ba23077ef32
+max. matrix data              27822 x 33320 (12.805%)
+msolve overall time         493.28 sec (elapsed) / 940.50 sec (cpu)
+max. matrix data                263 x 545 (13.313%)
+msolve overall time           0.02 sec (elapsed) /  0.01 sec (cpu)
+max. matrix data                357 x 440 (8.881%)
+msolve overall time           0.02 sec (elapsed) /  0.01 sec (cpu)
+max. matrix data                 53 x 43 (6.275%)
+msolve overall time           0.01 sec (elapsed) /  0.00 sec (cpu)
+mono1 unit ideal PASS
+monoom2 unit ideal PASS
+monoc2 unit ideal PASS
+ang1 unit ideal PASS
+ang0 unit ideal PASS
+exit 0
+
+$ python -B ../J44BB/verify-compact-beta.py --cross
+S=0 guard: -6325/96*B^2 + 715/32
+S=0 guard: 1331/48*B^3 - 429/40*B
+S=0 guard: 803/48*B^3 - 429/80*B
+mod 65521 resultant degree = bound: 1160 running gcd degree: 1160
+mod 65521 resultant degree = bound: 2000 running gcd degree: 32
+mod 65521 resultant degree = bound: 2304 running gcd degree: 0
+large flags: exact top form and negative definite A^6 coefficient
+beta seed 0 det30/det7 = -324 real transfer sign: -1
+beta seed 1 det30/det7 = -324 real transfer sign: -1
+beta seed 2 det30/det7 = -324 real transfer sign: 1
+beta seed 3 det30/det7 = -324 real transfer sign: 1
+beta compactness checks: OK; no degree value or d(6) claimed
+exit 0
