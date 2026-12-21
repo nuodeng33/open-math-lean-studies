@@ -18,6 +18,12 @@ $d_{\rm alg}(12)\le128$. The [two triples on the A prefix](TWELVE-FORWARD.md)
 meet that bound, so $d_{\rm alg}(12)=128$. The real equalities at these larger
 budgets remain open.
 
+The [eight-product construction at 55](EIGHT-55.md) proves
+$d_{\mathbb R}(8)\in\{55,56\}$. It supplies a single real wiring
+for **every** degree-55 polynomial, with two separate contraction
+certificates at the monomial. [Integer check](eight55-replay.txt)
+and [independent interval check](eight55-arb-replay.txt).
+
 The [translation test](SUFFIX-TRANSLATIONS.md) rules out replacing
 a general four-gate prefix by any other prefix with the same pivots
 before the target is known. [Conditioning on target rows](CONDITIONED-TAIL.md)
