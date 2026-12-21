@@ -76,6 +76,12 @@ A [constrained twelve-product certificate](BRIDGE-ALL.md) forces an existing reg
 
 [Two complementary derivative spaces](COMPLEMENTARY.md) give a short, purely real construction of regular monomials at degree $m(m+1)/2$ for every $m\ge1$. The seed version also gives $42+35(m-18)$ at $m\ge18$, improving that specific bound for $31\le m\le38$. [Interval minor and differential checks](complementary-replay.txt).
 
+### Continuous choices and singular monomial tests
+
+* [Continuous selection](CONTINUOUS-SELECTION.md) has exact maxima 30 and 42 for six and seven products. On a sphere of radius R about the degree-32 or degree-44 monomial, respectively, the best uniform error with continuous raw weights and exact-degree outputs is exactly R. The choice need only be defined on the sphere. This restriction is absent from MF-25.
+* The [weighted inverse theorem](HOLDER-LAW.md) computes the sharp two-point Hölder exponent on open families of weighted rays by the support of the inverse Jacobian of a square chart. At [six products and degree 32](SIX-HOLDER.md) this exponent for raw programs is $2/29$. Both signs of the centered degree-30 coefficient occur in the existence statement. [Exact checks](six-holder-replay.txt).
+* [Odd local degree](MIRROR-DEGREE.md) gives sufficient tests at singular points as well as a rank obstruction in two particular reflection-symmetric charts at degrees 56 and 72. [Exact checks](mirror-replay.txt). This does not exclude other real programs.
+
 ### Eliminating the final products
 
 * [Two products](TWO-PRODUCT-ELIMINATION.md) reduce to three possible patterns, with equivalent tests on the positive and negative indices of real symmetric matrices.
