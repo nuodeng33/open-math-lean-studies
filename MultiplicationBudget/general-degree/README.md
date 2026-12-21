@@ -36,6 +36,17 @@ is one. Each split is available for every target after a suitable
 linear correction. The factors still have to be built in compatible
 spaces. [Two independent arithmetic checks](packet-replay.txt).
 
+The [two-quartic theorem](TWO-QUARTICS.md) reduces a general
+six-product A inverse to four real choices. For fixed generic
+quartics it gives nine complex completions through degree 9,
+with the parity of the positive real scales determined by one sign.
+At seven, the [quadratic pairing](HIGH-PAIR-44.md#6-the-discriminant-in-independent-coordinates)
+makes the discriminant an explicit function of four independent
+coordinates. [Both real product positions](HIGH-PAIR-44.md) can
+be prescribed while matching every coefficient through row 17
+from the top, plus six old readouts. These are projections.
+The low coefficients must still be matched at the same choices.
+
 The [cubic lines and joint real transitions](CUBIC-LINE.md)
 link six, seven and eight products by two explicit projections with
 twelve free parameters each. At each of 32, 44 and 56, all other
