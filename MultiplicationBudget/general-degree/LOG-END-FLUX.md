@@ -52,7 +52,11 @@ Call every remaining end **unclassified**. This term does not
 postulate a particular degeneration. It allows unbounded quartics,
 loss of $h$, failures at $\Phi a_0=0$, and any approach not contained
 in the ordinary weak charts specified above. The calculation below
-does not claim that LOG exhausts the real ends.
+does not claim that LOG exhausts the real ends. The separate
+[constant-dominant calculation](CONSTANT-ENDS-44.md) proves
+that in its regime the other ends cancel level by level.
+For finite ratios see [CUBE-ENDS-44](CUBE-ENDS-44.md) and
+[branch I](CUBE-FIRST-44.md).
 
 Orient $\Gamma_Y$ as in §3. For each end write $o=+1$ if the
 orientation goes out toward this end, and $o=-1$ otherwise.
