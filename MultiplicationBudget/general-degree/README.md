@@ -29,10 +29,11 @@ $70\le d_{\mathbb R}(9)\le72$. It uses the same prefix with
 a second unequal-head polarization. [Direct integer proof](nine70-replay.txt)
 and [an independent check with both real splits](nine70-arb-replay.txt).
 
-A [degree-15 recurrence](STRIDE-15.md) gives
-$d_{\rm ex}(m)\ge15m-65$ for $9\le m\le15$, in particular
-$85,100,115$ at ten through twelve products. The same construction
-with preparation and a residue basis gives $15m-95$ for every
+A [degree-15 recurrence](STRIDE-15.md) gives regular monomials at
+$15m-65$ for $9\le m\le22$, ending at 265. Together with
+the eight-product chart and a uniform Horner extension for
+$m\ge23$, this gives the stated exact degree for **every $m\ge8$**.
+The nine-product seed with preparation and a residue basis gives $15m-95$ for every
 $m\ge15$ and $18m-164$ for every $m\ge18$.
 [Forward checks](stride15-replay.txt), [reverse checks](stride15-reverse-replay.txt)
 and [residue checks](stride15-residues-replay.txt).

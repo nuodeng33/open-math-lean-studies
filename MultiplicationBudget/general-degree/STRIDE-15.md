@@ -4,7 +4,7 @@ Use the [degree-70 program](NINE-70.md) and its coordinates. Write
 $$
  V=(H,R,Q,X^2,X,1),\quad W=(P,E,B,H,R,Q,X^2,X,1).
 $$
-For $r=70,85,\dots,145$ append one actual product and read out
+For $r=70,85,\dots,250$ append one actual product and read out
 $$
  Y_{r+15}=Y_r(D+[z_{r:r+6}]_V)+[z_{r+6:r+15}]_W+\kappa_rY_{70}.
 $$
@@ -19,10 +19,10 @@ In particular all larger-budget solutions reparametrize the old program.
 ## Certified conclusions
 
 **Theorem.** With m products every real polynomial of exact degree
-$15m-65$ can be evaluated for $9\le m\le15$. Each of these
+$15m-65$ can be evaluated for $9\le m\le22$. Each of these
 degrees admits a regular monomial and a real analytic choice
 of weights. For the nine-product case use [the base proof](NINE-70.md).
-For the remaining cases use the six rows below. These extend
+For the remaining cases use the thirteen rows below. These extend
 the degree at **the same budget** beyond the earlier
 [degree-12 recurrence](BRIDGE.md). They do not determine the
 maximal degrees.
@@ -52,6 +52,13 @@ derivative defect $<2^{-d}$ in maximum norm.
 |130|75|24|130|2|
 |145|75|24|130|2|
 |160|75|24|130|2|
+|175|96|32|125|2|
+|190|96|32|125|2|
+|205|96|32|125|2|
+|220|96|32|125|2|
+|235|96|32|125|2|
+|250|96|32|125|2|
+|265|96|32|125|2|
 
 [Integer replay](stride15-replay.txt). Both squared spacings are
 strictly above $1/256$ on every box. Only real multiplications of
@@ -84,8 +91,42 @@ reverse propagation on the scalar graph. It uses three new point
 proposals and a fixed matrix of inverse midpoints. The
 [reverse replay](stride15-reverse-replay.txt) gives one common
 choice $(a,b,e,d)=(90,32,140,2)$ and verifies the two splitting
-guards on all six boxes. The same contraction argument applies.
+guards on all thirteen boxes. The same contraction argument applies.
 The checks share no derivative implementation.
+
+## Removing the start and end restrictions on the bound
+
+For every integer $m\ge8$ **the exact degree** $15m-65$ has
+a regular monomial. The family above handles $9\le m\le22$,
+and [the eight-product chart](EIGHT-55.md) handles $m=8$.
+
+For $m\ge23$ use the explicit integer point in
+[HORNER-SEED §3](HORNER-SEED.md#3-an-explicit-integer-point-with-h2q).
+With $c+k$ gates it gives degree $2c(k+1)$ and keeps all powers
+through $X^c$ identically available. With $u$ more products we can
+raise the degree by **any** integer from $0$ through $cu$.
+For a step of length $1\le j\le c$, multiply the current output
+by $X^j$ and add an arbitrary polynomial of degree below $j$.
+At the monomial point the differential is triangular with the
+new $j$ coefficients first. A zero step costs nothing.
+
+Except at $m=24$ put
+$$
+ c=10,\qquad u=\left\lceil\frac{m-23}{4}\right\rceil,\qquad k=m-c-u .
+$$
+Here $k\ge0$ and the desired increment is $20u-5(m-23)$.
+It lies in $[0,10u]$, since for $m-23=0$ or $m-23\ge2$
+we have $(m-23)/4\le u\le(m-23)/2$. For $m=24$ take
+$c=12,k=11,u=1$ and add seven to 288. This proves the claim
+at all the indicated budgets without extrapolating the numeric
+centers.
+
+For $m\le7$ the line $15m-65$ is dominated by known lower bounds
+on the maximum, including [30 at six](../README.md) and
+[42 at seven](SEVEN-42.md). Thus $d_{\rm ex}(m)\ge15m-65$
+globally. There is a construction at the stated exact degrees
+from eight onward. Beyond 22 the degree obtained by optimizing
+$2c(m+1-c)$ already gives a larger maximum lower bound.
 
 ## How the proposals were obtained
 
@@ -150,9 +191,13 @@ $W,Y_{70}$ with $I=0,\ldots,9$. Old and new $\kappa$'s are
 allowed to change during continuation by minimum norm corrections,
 then frozen for final verification. The preliminary 6-variable
 least squares fit need not have zero residual, in particular the fits
-for the last two steps did not. All search outputs, including the
+for the steps to 145 and 160 did not. All search outputs, including the
 existence of the paths and their regularity, are dispensable in the
-proof. The certificates suffice for reproduction without the numerical continuation.
+proof. For the longer extensions a useful alternative was to fix
+the trial constant at $1/2$, use five coordinates against residues 10 to 14
+and give residue 9 to the extra correction first, then release the
+constant. The certificates suffice for reproduction without any
+numerical continuation.
 
 ## A warning about pure multipliers
 
