@@ -54,7 +54,13 @@ one input law. The main proof needs just one.
 
 ## From algebraic dominance to real evaluation
 
-[Weighted lifts](WEIGHTED-LIFTS.md) distinguishes the algebraic, dense real and exact real boundaries. The difference between the largest and smallest is $O(m^2/(\log_2 m)^2)$. With $O(m/(\log_2 m)^2)$ additional products, a single program evaluates every real target through the algebraic threshold with a global analytic choice of weights. This uses the two-term estimates and allows a new wiring.
+[Weighted lifts](WEIGHTED-LIFTS.md) distinguishes the algebraic, dense real and exact real boundaries. The [quantitative transfer theorem](EXPLICIT-TRANSFER.md) gives, with $t=\log_2 m$,
+$$
+ 0\le d_{\rm alg}(m)-d_{\mathbb R}(m)
+    \le d_{\rm alg}(m)-d_{\rm all}(m)
+    \le (67/15+o(1))\,m^2/t^2 .
+$$
+For every $C>67/30$, at sufficiently large m, an additional $\lceil C m/t^2\rceil$ products suffice to evaluate every polynomial through the original algebraic threshold with one analytic family of real weights. This allows a new wiring. The proof [prepares pivot degrees](PREP.md), [bounds the loss from unrestricted high-degree cancellation](REVERSE-TAIL.md), and [counts the low-degree part of the initial space](ENDPOINT-LOSS.md). Neither equality at the original budget nor a constant degree gap follows.
 
 There is also an exact formula for the smallest maximum flattened weight along a weighted ray. At seven products, [degree 42](SEVEN-42.md) has a regular monomial preimage, certified by two independent integer interval computations. The [history sieve](SEVEN-FLAG.md) eliminates 43 and gives
 $$
