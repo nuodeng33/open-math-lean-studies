@@ -76,7 +76,7 @@ SEED = [
 ]
 
 
-def chart(z):
+def base_and_registers(z):
     t, a, c, d, b, u, v = z[:7]
     one = Poly([J1])
     X = Poly([J0, J1])
@@ -112,7 +112,12 @@ def chart(z):
     V4 = [E, *V3]
     M = P + linear(z[45:53], V4)
     N = E + linear(z[53:60], V3)
-    return (M + N) * (M - N) + linear(z[60:70], [P, *V4, one])
+    Y = (M + N) * (M - N) + linear(z[60:70], [P, *V4, one])
+    return Y, D, [*V, one], [P, E, B, *V, one]
+
+
+def chart(z):
+    return base_and_registers(z)[0]
 
 
 if __name__ == "__main__":
