@@ -33,6 +33,8 @@ def nine(a, b, c, h, g, i, j, k, l1, A, B, C):
 
 
 def signs(F, p):
+    if F.degree() < 1 or not F.is_sqf or p.is_zero or F.gcd(p).degree() != 0:
+        raise ValueError("need a square-free nonconstant and a coprime sign test")
     total = F.count_roots(-oo, oo)
     if p.degree() <= 0:
         return total, total if p.LC() > 0 else 0
@@ -71,7 +73,11 @@ def check_nine(data):
     for row in range(19):
         assert poly(remainder.coeff(x, row)).rem(F).is_zero
     values = signs(F, p)
-    print("I", F.as_expr(), "real, split", values)
+    assert p.degree() == z.degree() == 2 and p.LC() > 0
+    assert (F - (C - A * B) * z**5).rem(p).is_zero
+    r = p.resultant(z)
+    assert (-1) ** values[1] == (-1 if r > 0 else 1)
+    print("I", F.as_expr(), "real, split", values, "resultant", r)
     return values
 
 

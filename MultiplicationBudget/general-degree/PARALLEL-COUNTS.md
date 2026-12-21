@@ -22,7 +22,10 @@ Call a real direction split if it has a genuine product representative
 over the reals. For a finite intersection one can test individual
 directions. Membership in the closure alone is insufficient.
 
-**Span rule.** A parallel block adds exactly L if and only if the
+**Span rule.** Use the same admissible product set for all b slots.
+With different prescribed heads one must instead find an independent
+choice matching each slot to an admissible direction. Under the common
+set hypothesis the parallel block adds exactly L if and only if the
 split directions in $\mathbb P L$ span L. When every b distinct
 intersection points are independent this is precisely the inequality
 $$
@@ -145,6 +148,25 @@ $$
 $$
 There are 36 unordered complex choices. The actual signs in (3)
 cannot be replaced by a count of real projective points.
+
+**A shortcut given a first split.** For quadratic p and z with
+$\deg a=1$, put $R=\operatorname{Res}_t(p,z)$ and let k count
+the split directions under the guards of (3). Then
+$$
+                         (-1)^k=-\operatorname{sgn}R .
+$$
+Indeed $\mathcal F\equiv(C-AB)z^5\bmod p$ by (2), and p has
+positive leading coefficient. With distinct real roots of p the
+parity of the number of roots of $\mathcal F$ between them is
+negative in sign convention exactly when z changes sign between
+the two endpoints. This gives the sign of R. If p has nonreal
+roots or a repeated real root, R is positive and there are no
+roots of $\mathcal F$ with $p<0$. Subtract from an odd total.
+Consequently when $R<0$ one genuine real direction already guarantees
+a second. An independent sufficient test with real roots $t_-<t_+$
+of p is that $(C-AB)z(t_-)$ have the sign of the leading coefficient
+of $\mathcal F$ and $(C-AB)z(t_+)$ have the opposite sign. Then each
+exterior interval contains a split direction.
 
 ## 3. History II and a quintic
 
