@@ -9,6 +9,8 @@ On general target data the curves are smooth, can cross only in
 ordinary nodes, and the transverse parameter really smooths these
 nodes. The limiting pencil always has a product at infinity.
 This last fact alone supplies no genuine pair.
+[The first-branch calculation](CUBE-FIRST-44.md) separates the
+real positions and shows cancellation at every nonzero end level.
 
 Use [MARKED-CURVE](MARKED-CURVE.md) with $Y$ a fixed general monic
 centered real target of degree 44. All pre-limit weak solutions have
