@@ -83,9 +83,9 @@ A [constrained twelve-product certificate](BRIDGE-ALL.md) forces an existing reg
 * [Two parallel products followed by one multiplication](PARALLEL-PENCIL.md) reduce to finding two distinct real product directions on a pencil, or to a separate dependent case.
 * [Degree 44 as a test case](PENCIL-44.md) leaves eleven real parameters and a quadratic gcd sign test on the generic target space. In [an exact example](pencil-replay.txt), two distinct real roots of the gcd both lead to nonreal factors. This excludes that pencil alone.
 
-## Seven to nine products
+## Seven to ten products
 
-The [exact algebraic boundaries](KHAN-BORDER.md) for seven, eight and nine products are 44, 56 and 72. They upper-bound the real same-degree maxima. Each boundary has a nonempty open set of exact real outputs by an integer Jacobian certificate. This leaves global density undecided.
+The [exact algebraic boundaries](KHAN-BORDER.md) for seven, eight and nine products are 44, 56 and 72. For [ten products the boundary is 88](TEN-88.md). The [last-block rank obstruction](ODD-FRONTIER.md) excludes 89 and all higher degrees for ten products. At nine products, 71 already has a nonempty real open image. They upper-bound the real same-degree maxima. Each boundary has a nonempty open set of exact real outputs by an integer Jacobian certificate. This leaves global density undecided.
 
 ## Related arguments and finite budgets
 
@@ -118,6 +118,10 @@ python -B complementary_35_minor.py
 python -B complementary_35_checks.py
 python -B real_sign_examples.py
 python -B pencil_44.py
+python -B odd_frontier.py
+python -B odd_interpolate.py
+python -B ten_88.py
+python -B ten_88_interpolate.py
 python -B general_binary.py
 python -B general_tapered.py
 python -B general_flat.py

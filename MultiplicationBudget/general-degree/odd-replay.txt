@@ -1,0 +1,26 @@
+$ python -B odd_frontier.py
+m=9, degree=71, parameters, rank, leading residue, intermediate degrees: (73, 72, 59, 17, 35)
+prefixes: [1, 1, 2, 9, 71, 322, 2093, 11849, 46535, 108778]
+prefixes already containing target: 348
+complete paths before enhanced tests: 75
+exclusions: {'parallel': 49, 'quadratic': 25, 'union': 1}
+m=10, degree=89: no remaining history
+m=10, degree 90 last prefix count 42205 excluded {'parallel': 32, 'quadratic': 5}
+m=10, degree 91 last prefix count 13480 excluded {}
+m=10, degree 92 last prefix count 3773 excluded {}
+m=10, degree 93 last prefix count 900 excluded {}
+m=10, degree 94 last prefix count 169 excluded {}
+m=10, degree 95 last prefix count 25 excluded {}
+m=10, degree 96 last prefix count 6 excluded {}
+m=10, degree 97 last prefix count 0 excluded {}
+m=10, degree 98 last prefix count 0 excluded {}
+m=10, degree 99 last prefix count 0 excluded {}
+m=10, degree 100 last prefix count 0 excluded {}
+m=10, degree 101 last prefix count 0 excluded {}
+PASS: no surviving history in 89 through 101
+exit 0
+
+$ python -B odd_interpolate.py
+degree 71, direct third product, 22-point differences per parameter
+modulus 101 columns 73 rank 72 leading residue 59
+exit 0
