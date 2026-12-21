@@ -66,6 +66,9 @@ The [second-position equation](SECOND-POSITION.md) removes two
 extraneous resultant factors. A degree-ten equation and one
 sign now test for the second real direction on general fibers.
 [Exact specialization](second-position-replay.txt).
+An [exchange circle](EXCHANGE-LOOP.md) shows why switching
+the first factors alone does not force a positive second split.
+This example permits changes in the lower target coefficients.
 
 At [a fixed four-product prefix](SEVEN-UPPER.md) the first thirteen
 coefficient drops have an exact real inequality for repeated multiplication
@@ -98,6 +101,8 @@ Nine use a repeat below the first possible cancellation degree.
 The exclusions include all histories with an intermediate 64.
 [Full table](eight-flags-replay.txt) and
 [independent degree checks](nine56-reverse-replay.txt).
+The final space [distinguishes all 32 histories](DISTINGUISH-56.md)
+at general targets, even when the degree sets coincide.
 The [space inclusion theorem](SPACE-INCLUSION.md) shows that
 only row 39 can keep an entire 44 space, and only row 18 can
 keep an entire 32 space from a dominant history. The latter
