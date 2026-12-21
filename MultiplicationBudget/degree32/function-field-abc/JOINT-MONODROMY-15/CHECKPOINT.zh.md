@@ -4,6 +4,10 @@
 完整的共同实缺口还没有找到，也没有证明三图联合稠密。
 本轮成果为经典证明和精确运算。未把整条依赖链形式化为 Lean。
 
+## 2026-12-21　实构造的显式常数与原始程序的局部结构
+
+[等长配对与移位拆分](../../../general-degree/GENERAL-FLAT.md)给出 $\liminf(m^2/(m^2-d_{\rm all})-t-\log_2 t)\ge-4/5$，$d_{\rm all}$ 要求所有更低次数也可精确计算。中间乘法次数均不超过构造的顶次数。[十八组整数调度与三组微分核验](../../../general-degree/flat-replay.txt)通过。另证[近最优原程序的局部结构](../../../general-degree/LOCAL-RIGIDITY.md)，典型门两因子次数各接近新主元一半，向后移动 $n/\log_2n$ 门约倍增。没有认定第三项常数存在或最优。
+
 ## 2026-12-21　同一单项式原像的跨预算扩展
 
 [余数扩展](../../../general-degree/RESIDUE-EXTENSION.md)从七门 42 次出发，低次用旧寄存器取余，高次用一个可逆算子，证明每个 $m\ge7$ 均有 $6m$ 次精确实计算，另有 $m\ge8$ 的 $42+8(m-8)$ 次族。三个余数子式[整区间验证](../../../general-degree/residue-replay.txt)通过。同步[实中心判据](../../../general-degree/REAL-CENTERS.md)和[有限旗标的实下降](../../../general-degree/REAL-DESCENT.md)。不同次数的可达性未假设单调，单族反例不作全模型反例。

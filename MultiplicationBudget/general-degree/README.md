@@ -19,6 +19,13 @@ Overshooting and cancelling can improve the maximum over that restricted
 model by at most $O(m^2/t^2)$. The bounded remainder in
 $m^2/\Delta(m)-t-\log_2 t$ has not been determined.
 
+The [split-shift construction](GENERAL-FLAT.md) gives an explicit one-sided bound for this remainder, even when each product is degree-capped at the top target:
+$$
+ \liminf_{m\to\infty}
+ \left(\frac{m^2}{m^2-d(m)}-t-\log_2 t\right)\ge -4/5 .
+$$
+It computes every lower-degree real polynomial as well when the cap stays at that top degree. The [local rigidity law](LOCAL-RIGIDITY.md) concerns the original order of products in near-optimal independent-output points. Typically the two input degrees are both asymptotic to half of the new pivot degree. A displacement of $\lfloor n/\log_2 n\rfloor$ gates typically doubles that degree.
+
 ### Reading the proof
 
 | Step | Argument |
@@ -73,7 +80,7 @@ These are classical arguments. The asymptotic results use no computational premi
 
 ## Checks
 
-Run from this directory with Python 3 and python-flint for the two constructions and the boundary cases. The [first run](replay.txt) and [the variable-width checks](tapered-replay.txt) were obtained with assertions enabled.
+Run from this directory with Python 3.10 or later and python-flint for the two constructions and the boundary cases. The [first run](replay.txt) and [the variable-width checks](tapered-replay.txt) were obtained with assertions enabled.
 
 ```sh
 python -B khan_sieve.py
@@ -86,6 +93,7 @@ python -B weighted_tests.py
 python -B residue_extension.py
 python -B general_binary.py
 python -B general_tapered.py
+python -B general_flat.py
 python -B taper_edges.py
 python -B energy.py
 python -B local_flag_check.py
@@ -96,6 +104,8 @@ python -B local_flag_check.py
 [Extended local checks](local-flag-replay.txt) cover 100,352 relaxed choices
 of old pivots, factor degrees and new pivot, including constants and
 67,840 cases with a new degree above twice the larger factor degree.
+
+[Split-shift checks](flat-replay.txt) cover 18 large integer schedules and three smaller coefficient, first-variation and subtraction examples.
 
 [Boundary tests for the tapered chains](taper-edges-replay.txt) include one chain group, single leaves and alternative scalar values. [Degree overlap tests](energy-replay.txt) use exact rational endpoint ratios.
 
