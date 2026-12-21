@@ -1,0 +1,65 @@
+$ python -B synthesize.py 8
+1 2 terminal 1 paths 1 pass residue 1 certified 1
+2 4 terminal 1 paths 1 pass residue 1 certified 1
+3 8 terminal 1 paths 1 pass residue 1 certified 1
+4 12 terminal 3 paths 3 pass residue 3 certified 3
+6 32 terminal 4 paths 6 pass residue 3 certified 3
+5 20 terminal 5 paths 5 pass residue 5 certified 5
+7 44 terminal 1 paths 1 pass residue 1 certified 1
+8 56 terminal 38 paths 58 pass residue 57 certified 23
+PASS: recovered algebraic maxima [2, 4, 8, 12, 20, 32, 44, 56]
+exit 0
+
+$ python -B seven_paths.py
+visited histories by number of products: [1, 1, 2, 9, 20, 69, 208, 475]
+survivors for r >= 43: [(44, ((1, 1, 2), (2, 2, 4), (4, 4, 8), (8, 4, 12), (12, 12, 24), (12, 12, 20), (24, 20, 44)), 6)]
+exit 0
+
+$ python -B ../degree30/verify.py
+31 x 31 rational preconditioner is nonsingular modulo 101 after clearing denominators.
+Lipschitz upper bound 150535536026752455641 / 2^80
+Center image displacement bound 3066595643 / 2^80
+Worst-case image displacement 75482991212 / 2^80 < 562949953421312 / 2^80
+Verified target radius = 2^(-56).
+exit 0
+
+$ python -B seven_42.py
+PASS: ||I-RJ||_infinity < 2^-10, ||R(F(center)-X^42)||_infinity < 2^-70
+verified numerators over 2^160: 6166347842690101346275070081760105530 549258434578
+exit 0
+
+$ python -B eight55.py
+dimension 55 radius 2^-40 precision 224
+inverse row norm < 2^18 scaled integer 5968699602432012982697819051344830924042890610927427599900401548002995371
+center correction < 2^-160 scaled integer 912992744756640933053128578553413496339503721489844675790495754204098997798725589295
+derivative defect < 2^-2 scaled integer 28262053224128155298719259435161348939794354406332815146193172510025711124969539418647153315505068841607799850374187496173971236233559
+PASS
+exit 0
+
+$ python -B joint_cubic.py
+anchor 32
+dimension 31 radius 2^-78 precision 224
+inverse row norm < 2^10 scaled integer 2189097137049937743626893301344191274015306093483319687709254327258870
+center correction < 2^-150 scaled integer 174623890833190834185361872078298600321441862073889655009231447980689945
+derivative defect < 2^-2 scaled integer 145836840520152490990111533725388926760380185171879431570059889458327343962813091271138449452153043243582294594627256
+rank 31 inverse defect < 2^-24
+rank 43 inverse defect < 2^-24
+rank 55 inverse defect < 2^-24
+anchor 44
+dimension 43 radius 2^-78 precision 224
+inverse row norm < 2^10 scaled integer 16676215295700556133269095743676309246284106486759127411627378234106472
+center correction < 2^-150 scaled integer 13792996496469637588180945042420463500510911289185001655980446768238693617
+derivative defect < 2^-2 scaled integer 62759867164491020701499142860331906761095884774474675842101104365522729864869581945802553597145775332729126443162798602
+rank 31 inverse defect < 2^-24
+rank 43 inverse defect < 2^-24
+rank 55 inverse defect < 2^-24
+anchor 56
+dimension 55 radius 2^-78 precision 224
+inverse row norm < 2^10 scaled integer 8895899495927957363407939330770168778735564177694853978426678688763387
+center correction < 2^-150 scaled integer 9664661826647494923972656806339069972872217427660915937791034880608115557
+derivative defect < 2^-2 scaled integer 71762209512667947625190395409199504127702017534648121578964262693758961518788184565029128294453424214001018164189461745
+rank 31 inverse defect < 2^-24
+rank 43 inverse defect < 2^-24
+rank 55 inverse defect < 2^-24
+PASS
+exit 0

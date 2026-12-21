@@ -27,6 +27,18 @@ proposed restriction to 0 and 4 while preserving the observed
 convexity through this range. The same trial rule gives
 $d_{\rm alg}(15)\ge200$. These are statements about open images.
 
+[Typical minimum costs](TYPICAL-COST.md) identify the largest
+cost seen on an open set at each boundary degree with the least
+budget for same-degree density. At 32, 44 and 56, the costs are the
+boundary budgets and potentially one more. Writing $\varepsilon_m$
+for occurrence of that extra typical cost, the two local convexity
+inequalities together say $\varepsilon_6=\varepsilon_7\ge\varepsilon_8$.
+[Fixed division separates the three tests](AFFINE-GAPS.md).
+For any two fixed degree-12 divisors, each nonempty component of a
+true open gap can occur with both other degrees regular, on an
+open set in the 57 joint coordinates. Existence of a gap at another
+target remains open. [Two interval checks](typical-replay.txt).
+
 [Centering real factors by one free readout](CYCLIC-PACKETS.md)
 works simultaneously as a method at 32, 44 and 56. The signed
 degrees at 32 with 8 and 12 as smaller factor, 44 with 20, and
