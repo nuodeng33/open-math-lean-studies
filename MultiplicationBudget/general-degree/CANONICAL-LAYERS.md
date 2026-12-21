@@ -177,7 +177,7 @@ obstruction to forming a real basis.
 ## 4. Recovering the layers at the algebraic boundary
 
 Take the words in [BELLMAN §5](BELLMAN.md#5-paired-lower-witnesses),
-all three endings at six, both at eleven, and the
+all three endings at six, the two prefixes at nine obtained by replacing the last three gates of the eleven-product histories by one doubling, both at eleven, and the
 [two triples](TWELVE-FORWARD.md) at twelve. Use the positive registers
 with constants removed. Use the repeated products as parallel blocks,
 retaining their differences from the first product. The following table
@@ -194,7 +194,8 @@ the kernel is always zero.
 | 6 | $2,4,8,12,p,32$ with $p=16,20,24$ | – |
 | 7 | $2,4,8,12,(24,20),44$ | – |
 | 8 | $2,4,8,12,14,(28,26),56$ | $(6,1)$ |
-| 9 | $2,4,8,9,(18,17),(36,35),72$ | $(5,1)$ |
+| 9 I | $2,4,8,9,(18,17),(36,35),72$ | $(5,1)$ |
+| 9 II | $2,4,6,12,(18,16),(36,34),72$ | $(4,1),(7,2)$ |
 | 10 | $2,4,6,8,14,(22,20),(44,42),88$ | $(4,1),(5,2),(8,4)$ |
 | 11 I | $2,4,8,9,(18,17),(36,35),(72,71),108$ | $(5,1)$ |
 | 11 II | $2,4,6,12,(18,16),(36,34),(72,70),108$ | $(4,1),(7,2)$ |
