@@ -5,21 +5,22 @@ Write $\Delta(m)=m^2-d(m)$. A lower bound on $\Delta$ is an obstruction to appro
 
 ## Order of the deficit
 
-[Full proof of the lower bound on the deficit](ROBUST-GROWTH.md) · [Exact construction for the other direction](GENERAL-TAPERED.md)
+[中文证明导读](GUIDE.zh.md) · [Growth proof](ROBUST-GROWTH.md) · [Lower constant of one half](ADAPTIVE-HALF.md) · [Exact construction](GENERAL-TAPERED.md)
 
-$
- d(m)=m^2-\Theta\!\left(\frac{m^2}{\log_2 m}\right).
-$
+$$
+ \frac12 \ \le\ \liminf_{m\to\infty}\frac{\Delta(m)\log_2 m}{m^2}
+ \ \le\ \limsup_{m\to\infty}\frac{\Delta(m)\log_2 m}{m^2}\ \le\ 1.
+$$
 
-For the normalized deficit $\Delta(m)\log_2 m/m^2$, the lower limit is at least $1/[16(2+18/\log_2(3/2))]$ and the upper limit is at most $1$. The lower bound allows arbitrary overshoot and cancellation. It uses independent shifts of prefix polynomials, a Jacobian bound from the suffix and a growth argument that survives deletion of directions. The construction gives exact real evaluation through its stated threshold.
+Thus $d(m)=m^2-\Theta(m^2/\log_2 m)$. The shorter growth proof already gives the order. Tracking the dimensions of shifted subspaces at each gate gives the stronger lower limit of $1/2$. The lower bound allows arbitrary overshoot and cancellation. It uses independent shifts of prefix polynomials, a Jacobian bound from the suffix and a growth argument that survives deletion of directions. The construction gives exact real evaluation through its stated threshold.
 
 ## Bounded intermediate degrees
 
 [Logarithmic degree counting](ENERGY.md) gives the first two terms of the deficit under a cap on all register degrees. When the cap is the target degree itself, or any bound between that degree and $Cm^2$ for fixed $C\ge 1$, the deficit is
-$
+$$
        \frac{m^2}{t+\log_2 t}+O\!\left(\frac{m^2}{t^2}\right),
        \qquad t=\log_2 m .
-$
+$$
 The proof allows degree drops. Beating the leading coefficient one in the unrestricted model would require a positive fraction of new pivots above $m^{2+\eta}$ for some fixed $\eta>0$ on a component with independent output coefficients.
 
 ## Related arguments and finite budgets

@@ -148,15 +148,15 @@ new pivot degrees.
 A necessary condition in the unrestricted problem follows by selecting
 only the gates below a threshold in (1). For a sequence of independent
 outputs of degrees $r$ with
-$
+$$
        (m^2-r)\log_2 m/m^2\ \longrightarrow\ \lambda<\infty
-$
+$$
 we have $n/m\to1$. For each fixed $\eta\ge0$, use $M=m^{2+\eta}$,
 $d=\lceil m/\log m\rceil$ and $E\le m^2+4m+1-r$. Then
-$
+$$
   \limsup \frac{\#\{i:z_i\le m^{2+\eta}\}}m
                  \ \le\ \sqrt{(1+\eta)\lambda}.
-$
+$$
 In particular beating the coefficient one by any fixed amount would
 require a positive fraction of new pivots above $m^{2+\eta}$ for some
 fixed $\eta>0$. A small number of exceptional very high products cannot
