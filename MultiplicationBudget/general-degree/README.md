@@ -55,6 +55,8 @@ $$
 $$
 For generic attainable degree-44 targets the optimal maximum weight for $s^{44}p(X/s)$ grows as $\Theta(s^{-4/95})$. There is no bounded local lifting at the monomial in this convention. The question of real density with unbounded weights remains open.
 
+[Residue extension](RESIDUE-EXTENSION.md) reuses one regular monomial program. Starting with degree 42, it gives exact evaluation at degree $6m$ for every $m\ge7$, and at degree $42+8(m-8)$ for $m\ge8$. These bounds use the [verified residue minors](residue-replay.txt). Two further tools are [real centers and additional products](REAL-CENTERS.md) and [signs in finite flag families](REAL-DESCENT.md). An odd number of unordered choices need not yield a pair of real factors.
+
 ## Seven to nine products
 
 The [exact algebraic boundaries](KHAN-BORDER.md) for seven, eight and nine products are 44, 56 and 72. They upper-bound the real same-degree maxima. Each boundary has a nonempty open set of exact real outputs by an integer Jacobian certificate. This leaves global density undecided.
@@ -81,6 +83,7 @@ python -B seven_42.py
 python -B seven_reverse.py
 python -B seven_paths.py
 python -B weighted_tests.py
+python -B residue_extension.py
 python -B general_binary.py
 python -B general_tapered.py
 python -B taper_edges.py

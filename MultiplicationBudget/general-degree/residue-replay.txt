@@ -1,0 +1,10 @@
+$ python -B residue_extension.py
+full convolution gate degree envelopes [(1, 1), (2, 2), (4, 2), (6, 6), (12, 12), (12, 12), (24, 24)] scalar DAG nodes 2082
+center target error before preconditioning times 2^110 <= 1
+||I-RJ||_inf < 2^ -32 , upper bound rounded up on grid 2^-160 = 174242589139032987761819228841315938638
+||R f(center)||_inf < 2^ -121 , upper bound rounded up on grid 2^-160 = 549258429949
+PASS: certified self-map and contraction, integer left inverse checked
+mod X^ 6 minor between 24846834 and 24846835 in units of 10^-9
+mod X^ 7 minor between 24846834 and 24846835 in units of 10^-9
+mod X^ 8 minor between -3894466 and -3894465 in units of 10^-9
+exit 0
