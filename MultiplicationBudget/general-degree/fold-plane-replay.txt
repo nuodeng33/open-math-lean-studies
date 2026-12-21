@@ -1,0 +1,75 @@
+$ python -B collision_walls.py
+Collision
+det J 435
+normal [0, 0, 0, 806, 0, 315, 777, 138, 705, 601]
+fourth-space determinant 371
+FG 14
+conic coeff 675 44 64 513 ad-bc 399
+conic forms [582, 99, 613, 926, 344] [473, 941, 745, 284, 336, 279, 777] gcd [1007, 1]
+h, p, Delta 367 169 95
+quintics [0, 0, 214, 244, 995, 723] [0, 0, 246, 8, 374, 816] gcd [0, 0, 1]
+Input escape
+det J 869
+normal [0, 0, 0, 655, 0, 487, 715, 867, 548, 909]
+fourth-space determinant 294
+FG 14
+conic coeff 675 889 80 70 ad-bc 346
+conic forms [560, 528, 125, 882, 688] [83, 398, 725, 867, 28, 29, 489] gcd [1007, 1]
+h, p, Delta 367 169 95
+quintics [0, 250, 534, 980, 164, 184] [0, 938, 1001, 49, 144, 160] gcd [0, 526, 1]
+PASS
+exit 0
+
+$ python -B critical_walls.py
+collision kernel 11, image 8, quadratics 36
+X escape kernel 11, image 8, quadratics 36
+readout determinant [155, 250] [855, 675, 868, 850] [1, 447, 51, 747, 764, 609] discriminant [898, 298, 253, 332, 178, 41, 492]
+cubic normal 385 fold 289 readout 160
+conic 675 984 122 757 444
+octics [815, 474, 754, 827, 774] [829, 701, 184, 37, 222, 188, 350] gcd [1]
+PASS
+exit 0
+
+$ python -B all_gcd.py
+seed 1763 size 128 det degree 43
+All 39 entries in adjugate row 38 coprime to determinant
+gcd with octic readout derivative equals monic h [1]
+exact degree 43
+seed 1763 size 1024 det degree 398
+All 39 entries in adjugate row 38 coprime to determinant
+gcd with octic readout derivative equals monic h [46111, 0, 24966, 7502, 0, 1]
+exit 0
+
+$ python -B terminal_curve.py
+Increment, determinant 0 36923
+Increment, determinant 1 65403
+Increment, determinant 4 51605
+Rank 14 with columns [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14]
+D determinant, conormal product 31908 22557
+DX determinant, conormal product 36759 20448
+exit 0
+
+$ python -B fold_check.py
+conic 675 984 122 757 beta 55 true [1, 2, 868, 631, 506, 359]
+Hess rank, low determinant 6 544
+true jets [0, 0, 451, 23]
+projective low point [[456, 832]]
+minor 141 leading 76 at zero 285
+minor 214 leading 33 at zero 40
+common divisor x + 1007 true rank 35, infinity rank 36
+PASS
+exit 0
+
+$ python -B fold_plane.py
+conic 675 984 122 757 true hom. mark [  1   2 868 631 506 359] readout beta 55
+readout curve [55, 1004] terminal ranks [6, 12, 14]
+true jet [[  0   0 451  23]] Hess rank 6 low det 544
+pairing [429 370 316] [[779 813 368 189]]
+co lengths 52
+shapes (52, 36, 19) n infinity 36
+true rank 35
+degree, leading coefficient 141 76
+degree, leading coefficient 214 33
+gcd x + 1007
+PASS
+exit 0

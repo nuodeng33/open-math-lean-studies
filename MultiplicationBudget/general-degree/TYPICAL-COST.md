@@ -104,6 +104,11 @@ case exactly when $\varepsilon_m=1$. In fact
 $$
              H_m=\operatorname{int}\{Y:c(Y)=m+1\}.                 \tag{2}
 $$
+At 44 the [finite fold theorem](TERMINAL-MONODROMY-44.md) shows
+what extra test would turn a real fold into a genuine open gap.
+[Joint inverse independence](TRANSLATED-QUERIES-44.md) concerns
+algebraic choices only.
+
 An exceptional target of cost $m+1$ alone would not settle this bit.
 A typical cost of $m$ is also compatible with a nonempty $H_m$.
 
