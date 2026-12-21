@@ -115,4 +115,4 @@ $$
 $$
 in the conventions of BELLMAN §5 gives degree 126. The same seed
 with modulus 257 gives 132 columns and rank 127. The probe mode
-checks this example as well. Thus $126\le d_{\rm alg}(12)\le128$.
+checks this example as well. This first construction gives $126\le d_{\rm alg}(12)\le128$. The [two triples](TWELVE-FORWARD.md) improve the lower bound to 128.

@@ -14,7 +14,8 @@ only potentially dominant histories are respectively three, one and
 two, and each has a full-rank real example. They give a finite list
 for the joint real image question. The
 [terminal growth estimate](BELLMAN-JUMP.md) gives
-$126\le d_{\rm alg}(12)\le128$. The real equalities at these larger
+$d_{\rm alg}(12)\le128$. The [two triples on the A prefix](TWELVE-FORWARD.md)
+meet that bound, so $d_{\rm alg}(12)=128$. The real equalities at these larger
 budgets remain open.
 
 ## Two terms without an intermediate degree cap
