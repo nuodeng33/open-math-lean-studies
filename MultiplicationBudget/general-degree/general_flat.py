@@ -189,6 +189,7 @@ def small(r, M, seed, groups):
         return dict(enumerate(active, nv - len(active)))
 
     open_strips = set()
+    direct_controls = []
     for s in range(1, r + 1):
         layer = []
         for i in range(A[s]):
@@ -201,9 +202,16 @@ def small(r, M, seed, groups):
             B = X**L + (DELTA * pow(2, i, P) % P) * X**U
             lv = B + EPS * T
             dl = plus(times(dT, EPS), inject(s, skip))
+            # Vary the coefficient of X^U in both occurrences of B.
+            alpha = nv
+            direct_controls.append(nv)
+            dl[alpha] = X**U
+            nv += 1
             rv = X ** e[s] + values[j]
             dr = plus(derivatives[j], inject(s))
             v, dv = jets(lv, dl, rv, dr)
+            dv[alpha] -= X ** (U + e[s])
+            assert dv[alpha] == X**U * values[j]
             layer.append((v - B * X ** e[s], dv))
             if i % M == 0:
                 mask = formal[j // M]
@@ -319,11 +327,19 @@ def small(r, M, seed, groups):
     assert P0 == P1
     assert len(set(holes)) == len(holes) == n[-1] - A[0]
     assert min(holes) >= 0 and max(holes) < B
-    assert nv == B - len(holes) == len(DOUT)
+    assert nv == B == len(DOUT)
+    assert len(direct_controls) == len(holes)
+    # The old restricted minor is kept as an independent check. The new
+    # square matrix uses every row, with no final correction polynomial.
     H = set(holes)
-    rows = [j for j in range(B) if j not in H]
-    R = nmod_mat([[int(DOUT[i][j]) for j in rows] for i in range(nv)], P)
-    assert R.rank() == nv
+    old_rows = [j for j in range(B) if j not in H]
+    C = set(direct_controls)
+    reduced = nmod_mat(
+        [[int(DOUT[i][j]) for j in old_rows] for i in range(B) if i not in C], P
+    )
+    assert reduced.rank() == len(old_rows)
+    full = nmod_mat([[int(DOUT[i][j]) for j in range(B)] for i in range(B)], P)
+    assert full.rank() == B
     assert any(x and y for x, y in used_offsets)
     assert nonzero_cross
     print(
@@ -333,11 +349,9 @@ def small(r, M, seed, groups):
         used_offsets,
         "raw degree",
         uncorrected_degree,
-        "rank",
-        nv,
-        "+",
-        len(H),
-        "=",
+        "reduced rank",
+        len(old_rows),
+        "full rank",
         B,
         "later strips",
         sorted(open_strips),

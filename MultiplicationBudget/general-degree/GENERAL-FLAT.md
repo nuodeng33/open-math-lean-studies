@@ -115,7 +115,7 @@ length $n_s$, allowing a shorter last strip. In a strip starting at b
 with length w, write $i=b+j$. Define
 $$
  l_b=n_s+b,\qquad p_b=\max(n_{s+1},l_b+n_s)=e_s-w,\qquad
- M_{s,i}=V_s[j],\qquad A_{s,i}=X^{l_b}+\delta\,2^i X^{p_b}.          \tag{3}
+ M_{s,i}=V_s[j],\qquad A_{s,i}=X^{l_b}+(\delta\,2^i+\gamma_{s,i})X^{p_b}.          \tag{3}
 $$
 The list position j is counted from zero. The equality for $p_b$
 follows by distinguishing a full strip from the final partial strip.
@@ -125,7 +125,9 @@ $$
  B_{s,i}=(A_{s,i}+\varepsilon B_{\rm prev}+[V_s])
              (X^{e_s}+M_{s,i}+[V_s])-A_{s,i} X^{e_s}.              \tag{4}
 $$
-The fixed subtraction uses only powers. The mask $M_{s,i}$ is a
+The free coefficient $\gamma_{s,i}$ is initialized at zero. Its two
+occurrences, in the input and the subtraction, vary together. The
+subtraction uses only fixed powers with free scalar coefficients. The mask $M_{s,i}$ is a
 previous register, possibly on a different chain.
 
 For an actual side of index i, starting at $s_0$ and ending at h,
@@ -161,15 +163,15 @@ The output is
 $$
  X^B\left(X^{a_0 D_*}+
       \sum_{u<D_*}(X^{a_0})^u\sum_{i<a_0}\tau_{ui}X^i\right)
-   +\sum_g X^{Q_g}\sum_{l<M} y_g^l H_{g,l}-P+J .                  \tag{7}
+   +\sum_g X^{Q_g}\sum_{l<M} y_g^l H_{g,l}-P .                  \tag{7}
 $$
 The free $\tau_{ui}$ are separate parameters. The fixed polynomial P is the base value of the
-middle sum, and J is the linear correction below. The top Horner block
+middle sum. The top Horner block
 uses only the initial width $a_0$.
 
 ## 3. The derivative columns
 
-For each free coefficient at (4), divide the corresponding column of the
+For each free coefficient at (4), including $\gamma_{s,i}$, divide the corresponding column of the
 differential of (7) by $\varepsilon^{h-s+1+(r+1)i}$. Take
 $\varepsilon\to0$, for now with $\delta\ne0$ fixed. This normalization
 keeps only the path along its own chain. Indeed, variation of an earlier
@@ -185,6 +187,7 @@ and $X^{Q_g+lL_g}$ at (7). Their product is $X^{P_g+p+lL_g}$.
 The same statement applies to the columns of the free combinations
 in (5) and of free sides, without any initial division.
 
+Write $A_{s,i}$ at $\gamma_{s,i}=0$ for the rest of this section.
 At this limit $B_{s,i}^0=A_{s,i}M_{s,i}^0$. In the next limit
 $\delta\to0$, induction gives $B_{s,i}^0\to X^{n_s+i}$, since
 $M_{s,i}^0\to X^j$. In particular $V_s^0$ becomes the list of
@@ -196,10 +199,15 @@ After factoring out the common propagation multiplier, the recursion at
 level s gives the columns
 $$
        V_{s+1}^0,\qquad A_{s,i}V_s^0,\qquad
-                  (X^{e_s}+M_{s,i}^0)\mathcal D_{\rm prev}.       \tag{8}
+                  (X^{e_s}+M_{s,i}^0)\mathcal D_{\rm prev},\qquad
+                  X^{p_b}M_{s,i}^0 .       \tag{8}
 $$
 At birth the previous list is simply $V_{s_0}^0$, supplied by the
-first factor there. Thus no free injection is used twice.
+first factor there. Thus no free injection is used twice. The final
+column comes from $\gamma_{s,i}$. At the base its immediate derivative is
+$X^{p_b}(X^{e_s}+M_{s,i})-X^{p_b+e_s}=X^{p_b}M_{s,i}$.
+This cancellation keeps the full parameter family in the degree bound
+and supplies the otherwise missing column without another product.
 
 Keep every column of the second list. From the first list keep all columns
 outside the current strip of new registers. For the new register
@@ -213,20 +221,11 @@ column of $B_{s,i}^0$. The unchanged first list gives the interval
 $[0,n_{s+1})$ except $[l_b,l_b+w)$. The second list fills
 $[l_b,l_b+n_s)$. Together they give $[0,p_b)$ without overlap:
 either the strip is full or it ends at $n_{s+1}$. The column operation
-supplies $[p_b,e_s)$ except $p_b+j$. The last list in (8) translates
-all previous leading degrees by $e_s$, since $j<n_s$. This proves
-(5)'s length, with one missing leading degree per active level. A free
-side directly gives its entire interval.
-
-For each actual chunk $i=i_*+l$ of terminal shift p, and each active
-level s on it, put
-$$
- D_0'=P_g+p+\sum_{v=s+1}^h e_v+p_b+(i_*-b).
-$$
-The missing positions in (7) are precisely $D_0'+l(L_g+1)$. Add to J
-one term $X^{D_0'}\sum_{l<M}\rho_l(X y_g)^l$ for this chunk and level,
-using new independent parameters. This fills the gaps below B. The top
-Horner coefficients fill the remaining $a_0D_*$ positions. The limiting
+supplies $[p_b,e_s)$ except $p_b+j$. The final column of (8) supplies
+exactly $p_b+j$. Its third list translates all previous leading degrees
+by $e_s$, since $j<n_s$. This proves (5)'s full length. A free side
+directly gives its entire interval. The top Horner coefficients supply
+the remaining $a_0D_*$ positions. The limiting
 columns have distinct consecutive leading degrees, so their determinant
 is nonzero. First choose $\delta\ne0$ small, then $\varepsilon\ne0$
 small, by continuity of the two consecutive limits.
@@ -286,15 +285,14 @@ the bound because the partial sums use only smaller shifts of the same
 corrected products. In (4) the part subtracted from a product has degree
 at most $2e_s=O(m)$. Thus even before that subtraction every product
 in the chains stays below $R$. The top block in (7) is monic of degree
-$R$, and J lies below B by construction.
+$R$.
 
 **Fixed powers and subtraction.** Compute powers of $X$ through $a_0$.
 Put $z=X^M$. All level and strip endpoints, the local shifts $p,p'$
 of (6), and the lengths $L_g$ are multiples of M. The bound
 $L_g=O(Sar^2)$ shows that precomputing powers of z through $O(S^2r^2)$
 supplies the fixed terms of (4), the local shifts and the group Horner
-bases. Use binary powering for each large fixed power in (6), (7)
-and J. In (6) the same powers are used throughout a chunk. Only $S$
+bases. Use binary powering for each large fixed power in (6) and (7). In (6) the same powers are used throughout a chunk. Only $S$
 chunks are needed and no required exponent is above R.
 
 For the fixed base computation, take the chosen nonzero perturbation
@@ -322,16 +320,13 @@ for $Z^M,\sum_{l<M}Z^l$ at the relevant base Z. The remaining shift is
 either $Q_g$ or $P_g$. This computes P without a second run of the
 gates. Scalar preprocessing of the coefficient polynomials costs no gates.
 Even before combining terms, the degrees in this calculation are at most
-$P_g+ML_g+O(MS^2r^2+Mr)\le B+o(R-B)$. For J use the actual last
-block in block Horner and for individual powers do not overshoot the
-requested exponent. This keeps every auxiliary product within the cap.
+$P_g+ML_g+O(MS^2r^2+Mr)\le B+o(R-B)$. In all binary power computations
+use exponents at most the requested one.
 
-**Total cost.** Each term of J uses $O(\sqrt M)$ products for its
-M-term polynomial by block Horner, plus its prefix power. There are
-$O(Sr)$ terms. The chain registers including the seed cost at most U
+**Total cost.** The chain registers including the seed cost at most U
 products, and (6) costs a. The remaining cost is
 $$
- O\left(D_*+(q+1)M+S^2r^2+(q+1)r^2t+Sr(\sqrt M+t)\right)
+ O\left(D_*+(q+1)M+S^2r^2+(q+1)r^2t+St\right)
                               =o(m/t^{5/2}),
 $$
 using $M\asymp m/t^9,\ S\asymp t^8$.
@@ -400,10 +395,12 @@ pairs, independently of the large-budget degree estimates.
 Using $\delta=13,\ \varepsilon=7$ in the field modulo $998244353$,
 they propagate all actual first variations, including changes through
 masks on other chains. Omitting just the designated own-chain injections
-and projecting away the J positions gives ranks 191, 1512, 1290.
-Restoring the 11, 34, 30 J positions gives all 202, 1546, 1320 lower
-coefficients, respectively. In the second example the first layer has
-three strips and the next one includes a partial second strip. The
-program also verifies the base subtraction via a separate multivariate
-expansion and geometric sums, and checks the actual products before
-and after subtracting the fixed power. [Run log](flat-replay.txt).
+and setting aside the newly varying coefficients, the rows outside
+their designated positions give ranks 191, 1512, 1290. Computing all
+columns from the products themselves, including the variation in the
+subtraction at (4), gives full ranks 202, 1546, 1320. There is no
+additional output polynomial supplying the missing positions. In the
+second example the first layer has three strips and the next one
+includes a partial second strip. The program also checks the base
+subtraction by a separate multivariate expansion and geometric sums.
+[Run log](flat-replay.txt).
