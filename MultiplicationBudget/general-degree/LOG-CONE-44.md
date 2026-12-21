@@ -23,6 +23,10 @@ signs of the first square discriminant. The [signed count of
 markings](LOG-MARK-44.md) and [second real position](LOG-PAIR-44.md)
 use that extension.
 
+When the constant shift grows at most linearly in the octic shift,
+the [cube-root calculation](CUBE-ENDS-44.md) instead applies under
+its compactness assumptions.
+
 ## 1. The three equations
 
 Use $L=X^4+dX^2+eX$, $W=L+c$, with real $d,e,c$.
