@@ -16,7 +16,12 @@ The argument allows arbitrary intermediate degrees and cancellations. For each f
 
 To check the lower bound on the deficit, start with [§1 of the growth proof](ROBUST-GROWTH.md) for the field point and Jacobian, then read [§§1–3 of the degree estimate](ENERGY.md), [the sampling lemma](SHIFT-DISPERSION.md) and [the packing argument](PROB-PACK.md). Section 6 of the last file assembles the result. The sampling argument proves existence by a probability estimate and needs no simulation. The shorter [growth proof](ROBUST-GROWTH.md) and the [bound of one half](ADAPTIVE-HALF.md) give earlier, weaker constants by an independent method.
 
-A [quantitative version](QUANTITATIVE.md) uses a [Fourier concentration bound](PIVOT-CONCENTRATION.md), a variable cut and estimates for the empirical distributions. With $t=\log_2 m$ it gives the unrestricted error bound
+The [refined estimate](BLOCK-DEFICIT.md) prepares distributions in successive time intervals. It combines [a one-step choice lemma](LOCAL-FLAG.md), [transfer between intervals](BLOCK-TRANSFER.md), [Fourier concentration](PIVOT-CONCENTRATION.md) and [a uniform sumset estimate](SUMSET-WITNESSES.md). With $t=\log_2 m$, the unrestricted bound is
+$$
+        \Delta(m)=m^2/t+O\!\left(m^2(\log_2 t)^2/t^2\right).
+$$
+
+An [earlier quantitative version](QUANTITATIVE.md) uses only one initial collection of pivots and gives the weaker error estimate
 $$
         \Delta(m)=m^2/t+O(m^2\sqrt{\log_2 t}/t^{3/2}).
 $$
