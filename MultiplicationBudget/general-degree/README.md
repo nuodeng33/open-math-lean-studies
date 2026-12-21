@@ -45,6 +45,16 @@ and [block estimate](BLOCK-DEFICIT.md) are intermediate error bounds.
 The [variable-width terminal tree](TERMINAL-TREE.md) allows more than
 one input law. The main proof needs just one.
 
+## From algebraic dominance to real evaluation
+
+[Weighted lifts](WEIGHTED-LIFTS.md) distinguishes the algebraic, dense real and exact real boundaries. The difference between the largest and smallest is $O(m^2/(\log_2 m)^2)$. With $O(m/(\log_2 m)^2)$ additional products, a single program evaluates every real target through the algebraic threshold with a global analytic choice of weights. This uses the two-term estimates and allows a new wiring.
+
+There is also an exact formula for the smallest maximum flattened weight along a weighted ray. At seven products, [degree 42](SEVEN-42.md) has a regular monomial preimage, certified by two independent integer interval computations. The [history sieve](SEVEN-FLAG.md) eliminates 43 and gives
+$$
+                         d_{\mathbb R}(7)\in\{42,44\}.
+$$
+For generic attainable degree-44 targets the optimal maximum weight for $s^{44}p(X/s)$ grows as $\Theta(s^{-4/95})$. There is no bounded local lifting at the monomial in this convention. The question of real density with unbounded weights remains open.
+
 ## Seven to nine products
 
 The [exact algebraic boundaries](KHAN-BORDER.md) for seven, eight and nine products are 44, 56 and 72. They upper-bound the real same-degree maxima. Each boundary has a nonempty open set of exact real outputs by an integer Jacobian certificate. This leaves global density undecided.
@@ -67,12 +77,18 @@ Run from this directory with Python 3 and python-flint for the two constructions
 python -B khan_sieve.py
 python -B khan_border.py
 python -B border_forward.py
+python -B seven_42.py
+python -B seven_reverse.py
+python -B seven_paths.py
+python -B weighted_tests.py
 python -B general_binary.py
 python -B general_tapered.py
 python -B taper_edges.py
 python -B energy.py
 python -B local_flag_check.py
 ```
+
+[Forward intervals and the history sieve](seven-replay.txt), [reverse intervals](seven-reverse-replay.txt) and [degree and rescaling checks](weighted-replay.txt) use Python's standard library only.
 
 [Extended local checks](local-flag-replay.txt) cover 100,352 relaxed choices
 of old pivots, factor degrees and new pivot, including constants and
