@@ -27,6 +27,18 @@ proposed restriction to 0 and 4 while preserving the observed
 convexity through this range. The same trial rule gives
 $d_{\rm alg}(15)\ge200$. These are statements about open images.
 
+[The inverse from five products at 44](FIFTH-MARK.md) uses
+the same real degree-24 product as the C ending at 32. For a
+given state one quadratic is sharp through degree 31. On every
+general successful inverse the data through 27 determine the sixth
+space uniquely, with a second exclusion of the other root through
+degree 17. A six-by-six linear system gives the last factors.
+The remaining twelve rows form a quadratic graph with three
+affine observations. [Singular cases and quadratic rank](CATALAN-TAIL.md) ·
+[forward](catalan-mark-replay.txt) and [reverse](catalan-tail-replay.txt)
+rational checks. Selecting an admissible five-product state for each
+target is open.
+
 [Typical minimum costs](TYPICAL-COST.md) identify the largest
 cost seen on an open set at each boundary degree with the least
 budget for same-degree density. At 32, 44 and 56, the costs are the
