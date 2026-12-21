@@ -1,0 +1,13 @@
+$ python -B terminal_walls.py
+32 pairs of affine dimensions [((10, 11), 1), ((11, 11), 1), ((12, 12), 1)]
+44 pairs of affine dimensions [((13, 13), 1)]
+56 pairs of affine dimensions [((12, 14), 1), ((12, 15), 1), ((13, 13), 1), ((13, 14), 2), ((14, 13), 1), ((14, 14), 2), ((14, 15), 3), ((15, 15), 9), ((16, 16), 12)]
+PASS
+exit 0
+
+$ python -B wall_hessians.py
+horizontal normal at 3 385 order 39 Hessian 152 product form 251
+collision normal at 3 806 order 38 Hessian 346 product form 488
+X escape normal at 3 655 order 38 Hessian 722 product form 753
+PASS
+exit 0

@@ -27,6 +27,17 @@ proposed restriction to 0 and 4 while preserving the observed
 convexity through this range. The same trial rule gives
 $d_{\rm alg}(15)\ge200$. These are statements about open images.
 
+[Curvature at a joint gap](TERMINAL-WALLS.md) applies to every
+dominant history at 32, 44 and 56. At a general smooth separation
+transverse to the cubic, bounded terminal operands force both signs
+of curvature. Divergence forces an affine piece of dimension at
+least 10, 13 or 12 respectively. At 44 the [readout critical
+curve](CRITICAL-WALLS.md) has genus two. A general point of its
+horizontal fold image has no escaping marked pair, and both
+[real limiting walls](WALL-COMPETITION.md) admit regular
+competitors in explicitly described regions. This does not show
+compensation everywhere. [Dimension and curvature checks](terminal-walls-replay.txt).
+
 [Quartic slopes at 56](QUARTIC-56.md) give two regular genuine
 programs with slopes of opposite signs on the entire exterior of
 each cubic and quartic plane. The high coefficients can be fixed
