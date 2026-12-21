@@ -52,6 +52,14 @@ one coefficient, by linear algebra. The [sparse rank check](six-choices-replay.t
 uses exact integer arithmetic. The remaining questions are global
 existence of successful data and the two real splits.
 
+[One real direction for every target](ONE-DIRECTION.md) constructs
+a real curve of weak data at degree 44 with one specified, genuine
+degree-24 product. The displayed tail never has a second product,
+even over the complexes. The remaining global problem is to find
+two real positions somewhere on the full curve of marked data.
+[Integer check](one-direction-forward-replay.txt) and
+[real pencil checks](one-direction-replay.txt).
+
 At [a fixed four-product prefix](SEVEN-UPPER.md) the first thirteen
 coefficient drops have an exact real inequality for repeated multiplication
 after the six-product B or C ending. Changing the fourth product alone
