@@ -1,0 +1,96 @@
+$ python -B fold_transfer.py
+seed slot shift 1 2 839 [962, 261, 640]
+rank 43 14 7
+pivs [4, 5, 6, 8, 9, 10, 12]
+rank through rows 13,14,21: 7 8 14
+fold 240 readout covector [794, 618]
+relaxed False position 725 D-H [246, 731, 307] 712 mu 414 eta 0
+linear det 929
+first mismatch 14 692 891
+fold 577 readout covector [317, 1003]
+constant u_T direction 743 -42 slope at 16 572 B ascending [409, 399, 357, 763, 404, 829]
+relaxed True position 725 D-H [246, 731, 307] 444 mu 482 eta 839
+linear det 504
+first mismatch 15 209 712
+fold 240 readout covector [353, 638]
+constant u_T direction 176 -349 slope at 16 710 B ascending [688, 936, 884, 851, 877, 952]
+relaxed False position 717 D-H [246, 731, 307] 123 mu 724 eta 0
+linear det 994
+first mismatch 14 692 179
+fold 804 readout covector [90, 597]
+constant u_T direction 736 -223 slope at 16 360 B ascending [860, 536, 351, 805, 6, 736]
+relaxed True position 717 D-H [246, 731, 307] 676 mu 889 eta 290
+linear det 330
+first mismatch 15 209 560
+fold 20 readout covector [379, 810]
+constant u_T direction 67 -184 slope at 16 534 B ascending [465, 92, 359, 245, 431, 335]
+readout determinants [888, 156, 463, 337, 912, 47, 736, 269, 268, 1004]
+PASS
+exit 0
+
+$ python -B fold_direct.py
+upper t, quadratic ascending, shift, new z38, fold: 2 [821, 35, 542] 839 324 240
+rank Qbase 14
+complement [3, 5]
+mark,relaxed 725 False det 823 sigma 666 solutions [246, 731, 307, 712, 414]
+pivots of ascending elimination [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+det11 929
+rank 30 fold 577 nonmatching row 14 692 891
+degrees [5, 1, 2, 9]
+quintic 829*x^5 + 404*x^4 + 763*x^3 + 357*x^2 + 399*x + 409
+gcds with slope, cofactor, unfolding, cusp [1, 1, 1, 1]
+rank Qbase 14
+complement [3, 5]
+mark,relaxed 725 True det 835 sigma 666 solutions [246, 731, 307, 444, 482, 839]
+pivots of ascending elimination [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+det11 504
+rank 30 fold 240 nonmatching row 15 209 712
+degrees [5, 1, 2, 9]
+quintic 952*x^5 + 877*x^4 + 851*x^3 + 884*x^2 + 936*x + 688
+gcds with slope, cofactor, unfolding, cusp [1, 1, 1, 1]
+rank Qbase 14
+complement [3, 5]
+mark,relaxed 717 False det 780 sigma 666 solutions [246, 731, 307, 123, 724]
+pivots of ascending elimination [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+det11 994
+rank 30 fold 804 nonmatching row 14 692 179
+degrees [5, 1, 2, 9]
+quintic 736*x^5 + 6*x^4 + 805*x^3 + 351*x^2 + 536*x + 860
+gcds with slope, cofactor, unfolding, cusp [1, 1, 1, 1]
+rank Qbase 14
+complement [3, 5]
+mark,relaxed 717 True det 673 sigma 666 solutions [246, 731, 307, 676, 889, 290]
+pivots of ascending elimination [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+det11 330
+rank 30 fold 20 nonmatching row 15 209 560
+degrees [5, 1, 2, 9]
+quintic 335*x^5 + 431*x^4 + 245*x^3 + 359*x^2 + 92*x + 465
+gcds with slope, cofactor, unfolding, cusp [1, 1, 1, 1]
+PASS
+exit 0
+
+$ python -B octic_competition.py --reverse
+sign 1 kappa > 3 and H6 < -1/2
+dimension 43 radius 2^-40 precision 224
+inverse row norm < 2^17 scaled integer 17164809271154940082447613804172579855683384786850124465536108959367582
+center correction < 2^-145 scaled integer 9221853854323624838918127291505361897605487286843963576660942974191279534
+derivative defect < 2^-2 scaled integer 7427626292575020635011295832575500999901104966239210319495083666882823272075226472257755668104790353293348754772425282062492354420
+sign 1 reverse real products, ball radius 2^-64, defect < 2^-18, error < 2^-145
+sign -1 kappa > 3 and H6 < -1/2
+dimension 43 radius 2^-40 precision 224
+inverse row norm < 2^17 scaled integer 23269508090678836332365637204777281576860285627710195472826740129165466
+center correction < 2^-145 scaled integer 11706795736344623844300891175202490333067995528518376904075283872033226681
+derivative defect < 2^-2 scaled integer 6870202682291698758841516257211603272400125488592725449822804127220781338297999297389941719604537579794040444108993319933929294383
+sign -1 reverse real products, ball radius 2^-64, defect < 2^-18, error < 2^-145
+PASS
+exit 0
+
+$ python -B ../degree32/function-field-abc/J15/verify-j15-all-axes.py
+chart A monomials 1544 radius 1/2000000000
+40 signed axes passed; worst rH*1000 < 355 at signed axis 30
+chart B monomials 1284 radius 1/2500000
+40 signed axes passed; worst rH*1000 < 438 at signed axis 29
+chart C monomials 1212 radius 1/5000000
+40 signed axes passed; worst rH*1000 < 446 at signed axis 5
+3 x 40 raw inverse boxes; odd-axis reflection covers all 3 x 54 signed directions
+exit 0

@@ -27,6 +27,20 @@ proposed restriction to 0 and 4 while preserving the observed
 convexity through this range. The same trial rule gives
 $d_{\rm alg}(15)\ge200$. These are statements about open images.
 
+[Transferring fold normals](FOLD-TRANSFER.md) keeps the first
+five products at 32 and 44. Matching the fifth product's normal
+functional gives sharp agreement through coefficient 13. Freeing
+that functional gives sharp agreement through 14 and a birational
+chart for the ordered C critical divisor. In reverse, a general
+C fold has genuine real seven-product folds with the same marked
+functional. [The local missing side can be chosen](FOLD-SIDES.md)
+independently on each lower branch, even on affine tails covered
+by regular programs in A, B and C. Each generic critical line
+also has a real cusp giving open coverage nearby.
+[Arithmetic and interval checks](fold-transfer-replay.txt).
+These are transfers of stationary data. A true open gap requires
+control of competing inverse points.
+
 [Curvature at a joint gap](TERMINAL-WALLS.md) applies to every
 dominant history at 32, 44 and 56. At a general smooth separation
 transverse to the cubic, bounded terminal operands force both signs
