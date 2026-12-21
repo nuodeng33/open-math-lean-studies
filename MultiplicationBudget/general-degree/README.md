@@ -33,6 +33,16 @@ The remaining question is whether other spaces cover the targets.
 At six the B space always descends generically, whereas A and C each
 carry one essential sign.
 
+A [diagonal real lift](DIAGONAL-LIFT.md) prescribes all upper
+coefficients through degree seven and the degree-five coefficient
+at six gates, leaving two unspecified centered entries. It extends
+to every scale $d\ge4$. A separate [pair of complete pivot histories](TWO-HOLES.md)
+shows that moving one early missing pivot can replace a real open gap
+by full generic real coverage with the same last two doublings.
+The [readout fold argument](BLOCK-COMPENSATION.md) proves open
+overlap of realizable spaces with impossible real spaces at the same
+targets, at the algebraic endpoints from six through twelve products.
+
 ## Two terms without an intermediate degree cap
 
 [中文证明导读](GUIDE.zh.md) · [Main theorem and proof](SECOND-TERM.md) · [Exact real construction](GENERAL-TAPERED.md)
