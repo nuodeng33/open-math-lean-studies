@@ -94,6 +94,16 @@ has no two split positions there, even allowing diverging input
 differences. This leaves other weak data over the same targets
 untested. [Independent local checks](fixed-exchange-replay.txt).
 
+The [collision theorem](COLLISION.md) proves a global unit
+jump in the unlabelled signed real count on crossing a hypersurface,
+including all possible unbounded competitors. The compactified real
+inverse graph over the centered sphere has zero top homology.
+Counting [all four real types](SIGNATURE.md) forces any invariant
+linear weighting of the signed counts to give them equal weights.
+This rules out a constant parity proof of real positivity. The
+counts could still be positive everywhere on general targets.
+[Independent modular checks](collision-replay.txt).
+
 At [a fixed four-product prefix](SEVEN-UPPER.md) the first thirteen
 coefficient drops have an exact real inequality for repeated multiplication
 after the six-product B or C ending. Changing the fourth product alone

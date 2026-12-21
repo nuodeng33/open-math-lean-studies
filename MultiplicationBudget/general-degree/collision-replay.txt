@@ -1,0 +1,27 @@
+$ python -B collision_walls.py
+Collision
+det J 435
+normal [0, 0, 0, 806, 0, 315, 777, 138, 705, 601]
+fourth-space determinant 371
+FG 14
+conic coeff 675 44 64 513 ad-bc 399
+conic forms [582, 99, 613, 926, 344] [473, 941, 745, 284, 336, 279, 777] gcd [1007, 1]
+h, p, Delta 367 169 95
+quintics [0, 0, 214, 244, 995, 723] [0, 0, 246, 8, 374, 816] gcd [0, 0, 1]
+Input escape
+det J 869
+normal [0, 0, 0, 655, 0, 487, 715, 867, 548, 909]
+fourth-space determinant 294
+FG 14
+conic coeff 675 889 80 70 ad-bc 346
+conic forms [560, 528, 125, 882, 688] [83, 398, 725, 867, 28, 29, 489] gcd [1007, 1]
+h, p, Delta 367 169 95
+quintics [0, 250, 534, 980, 164, 184] [0, 938, 1001, 49, 144, 160] gcd [0, 526, 1]
+PASS
+exit 0
+
+$ python -B collision_series.py
+collision det 435 prefix 371 conic gcd x + 1007 pencil gcd x^2
+input escape det 869 prefix 294 conic gcd x + 1007 pencil gcd x^2 + 526*x
+PASS
+exit 0
