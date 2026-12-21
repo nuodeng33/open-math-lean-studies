@@ -27,6 +27,15 @@ proposed restriction to 0 and 4 while preserving the observed
 convexity through this range. The same trial rule gives
 $d_{\rm alg}(15)\ge200$. These are statements about open images.
 
+The [cubic lines and joint real transitions](CUBIC-LINE.md)
+link six, seven and eight products by two explicit projections with
+twelve free parameters each. At each of 32, 44 and 56, all other
+coefficients may be fixed arbitrarily and both tails of the cubic
+coefficient are attained exactly. All three charts can be regular
+simultaneously. The remaining bounded ranges matter for real density.
+[Joint check](joint-cubic-replay.txt) and
+[independent reverse check](seven-cubic-reverse-replay.txt).
+
 The [eight-product construction at 55](EIGHT-55.md) proves
 $d_{\mathbb R}(8)\in\{55,56\}$. It supplies a single real wiring
 for **every** degree-55 polynomial, with two separate contraction
