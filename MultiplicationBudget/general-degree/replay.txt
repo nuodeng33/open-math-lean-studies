@@ -1,0 +1,13 @@
+$ python -B khan_sieve.py
+m 10 retained prefixes per r [64508, 16578, 2793, 273, 14, 0, 0, 0, 0, 0] PASS
+m 11 retained prefixes per r [101396, 15479, 1972, 100, 0, 0, 0, 0, 0, 0, 0] PASS
+m 12 retained prefixes per r [100419, 11220, 815, 31, 0, 0, 0, 0, 0, 0, 0, 0] PASS
+m 13 retained prefixes per r [40258, 3312, 142, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] PASS
+exit 0
+
+$ python -B general_binary.py
+r,b,M = 2 0 2 degree 82 rank after top pivots 36 / 36
+r,b,M = 2 1 3 degree 744 rank after top pivots 378 / 378
+r,b,M = 3 1 2 degree 856 rank after top pivots 288 / 288
+r,b,M = 3 2 2 degree 3840 rank after top pivots 1216 / 1216
+exit 0

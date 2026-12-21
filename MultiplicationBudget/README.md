@@ -1,6 +1,6 @@
 # Six-product real polynomial evaluation
 
-[November 2026 research summary (中文)](../RESULTS.zh-CN.md)
+[November 2026 research summary (中文)](../RESULTS.zh-CN.md) · [General budgets and the deficit $m^2-d(m)$](general-degree/README.md)
 
 Start with 1 and x, allow arbitrary real linear combinations, and charge one gate when two available polynomials are multiplied. For the real same-degree formulation of MF-25, the maximum **d(6) is 30 or 32**. Both bounds and the omission of 31 are checked directly from the definitions in [Lean](../MatrixFormal/MatrixCertificates/MultiplicationDichotomy.lean). The existence proof gives exact representations for every real polynomial of degree 30. The particular real degree-30 truncated Taylor polynomial constructed by Jarlebring and Lorentzon is an earlier result.
 
