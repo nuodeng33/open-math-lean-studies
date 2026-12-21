@@ -13,6 +13,15 @@ $
 
 For the normalized deficit $\Delta(m)\log_2 m/m^2$, the lower limit is at least $1/[16(2+18/\log_2(3/2))]$ and the upper limit is at most $1$. The lower bound allows arbitrary overshoot and cancellation. It uses independent shifts of prefix polynomials, a Jacobian bound from the suffix and a growth argument that survives deletion of directions. The construction gives exact real evaluation through its stated threshold.
 
+## Bounded intermediate degrees
+
+[Logarithmic degree counting](ENERGY.md) gives the first two terms of the deficit under a cap on all register degrees. When the cap is the target degree itself, or any bound between that degree and $Cm^2$ for fixed $C\ge 1$, the deficit is
+$
+       \frac{m^2}{t+\log_2 t}+O\!\left(\frac{m^2}{t^2}\right),
+       \qquad t=\log_2 m .
+$
+The proof allows degree drops. Beating the leading coefficient one in the unrestricted model would require a positive fraction of new pivots above $m^{2+\eta}$ for some fixed $\eta>0$ on a component with independent output coefficients.
+
 ## Related arguments and finite budgets
 
 * [Pivot losses and the high rows of the Jacobian](PIVOT-GAPS.md) prove $\liminf\Delta(m)/m^{3/2}\ge 1/\sqrt{12}$. This permits arbitrary intermediate degrees, including cancellations far above the target. In particular neither a linear deficit nor an $O(m\log m)$ deficit is possible.
@@ -21,17 +30,21 @@ For the normalized deficit $\Delta(m)\log_2 m/m^2$, the lower limit is at least 
 * [Two perturbations and a binary tree](GENERAL-BINARY.md) give $\limsup\Delta(m)\log_2(m)/m^2\le1$. The construction evaluates **every** real polynomial through the stated threshold exactly. [Four finite-field checks](general_binary.py) exercise the Jacobian and the subtraction of the fixed polynomial.
 * [A construction with chains of different lengths](GENERAL-TAPERED.md) sharpens the bound to $\Delta(m)\le m^2/(t+\log_2 t)+O(m^2/t^2)$ for $t=\log_2 m$. The proof starts from the circuit itself and can be read independently. [Additional checks](general_tapered.py) cover the variable widths, base polynomial and degree estimates.
 
-These are classical arguments. Only the stated finite part of the sieve depends on a computation. The leading constant, the exact function $d(m)$ and the separate [six-product decision](../README.md) remain open in this work.
+These are classical arguments. Only the stated finite part of the sieve depends on a computation. In the unrestricted model the leading constant, the exact function $d(m)$ and the separate [six-product decision](../README.md) remain open in this work.
 
 ## Checks
 
-Run from this directory with Python 3 and python-flint for the two constructions. The [first run](replay.txt) and [the variable-width checks](tapered-replay.txt) were obtained with assertions enabled.
+Run from this directory with Python 3 and python-flint for the two constructions and the boundary cases. The [first run](replay.txt) and [the variable-width checks](tapered-replay.txt) were obtained with assertions enabled.
 
 ```sh
 python -B khan_sieve.py
 python -B general_binary.py
 python -B general_tapered.py
+python -B taper_edges.py
+python -B energy.py
 ```
+
+[Boundary tests for the tapered chains](taper-edges-replay.txt) include one chain group, single leaves and alternative scalar values. [Degree overlap tests](energy-replay.txt) use exact rational endpoint ratios.
 
 The arguments build on [Hernandez's asymptotic construction](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/hernandez-mf25-2026-12-01/SOLUTION.md)
 and [Khan's obstruction](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/467).
