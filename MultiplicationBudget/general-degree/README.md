@@ -3,37 +3,47 @@
 We use the [catalog's real same-degree Euclidean model](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-functions-and-stability/MF-25/README.md).
 Write $\Delta(m)=m^2-d(m)$. A lower bound on $\Delta$ is an obstruction to approximation. An upper bound on $\Delta$ here comes from exact real evaluation.
 
-## Leading term of the deficit
+## Two terms without an intermediate degree cap
 
-[中文证明导读](GUIDE.zh.md) · [Degree counting](ENERGY.md) · [Concentration estimate](SHIFT-DISPERSION.md) · [Specialization and the final bound](PROB-PACK.md) · [Exact construction](GENERAL-TAPERED.md)
+[中文证明导读](GUIDE.zh.md) · [Main theorem and proof](SECOND-TERM.md) · [Exact real construction](GENERAL-TAPERED.md)
 
+With $t=\log_2 m$, the result is
 $$
- \lim_{m\to\infty}\frac{\Delta(m)\log_2 m}{m^2}=1,\qquad
- d(m)=m^2-(1+o(1))\frac{m^2}{\log_2 m}.
+\Delta(m)=\frac{m^2}{t+\log_2 t}+O\!\left(\frac{m^2}{t^2}\right)
+         =\frac{m^2}{t}-\frac{m^2\log_2 t}{t^2}
+                        +O\!\left(\frac{m^2}{t^2}\right).
 $$
+In particular $\Delta(m)\log_2 m/m^2\to1$. The same two terms hold
+if all products are required to stay at or below the target degree.
+Overshooting and cancelling can improve the maximum over that restricted
+model by at most $O(m^2/t^2)$. The bounded remainder in
+$m^2/\Delta(m)-t-\log_2 t$ has not been determined.
 
-The argument allows arbitrary intermediate degrees and cancellations. For each fixed $c<1$, every sufficiently large budget $m$ and every integer $r\ge m^2-cm^2/\log_2 m$, the exact-degree outputs satisfy a nonzero rational polynomial relation. For the other inequality we give exact real evaluation at every degree through the threshold of the construction.
+### Reading the proof
 
-To check the lower bound on the deficit, start with [§1 of the growth proof](ROBUST-GROWTH.md) for the field point and Jacobian, then read [§§1–3 of the degree estimate](ENERGY.md), [the sampling lemma](SHIFT-DISPERSION.md) and [the packing argument](PROB-PACK.md). Section 6 of the last file assembles the result. The sampling argument proves existence by a probability estimate and needs no simulation. The shorter [growth proof](ROBUST-GROWTH.md) and the [bound of one half](ADAPTIVE-HALF.md) give earlier, weaker constants by an independent method.
+| Step | Argument |
+| --- | --- |
+| Independent coefficients and the high-degree rank bound | [Field point](ROBUST-GROWTH.md#1-a-field-point-and-two-counts-of-its-available-parameters), [projective specialization](PROB-PACK.md#1-specializations-and-the-cut-constraint), [local choices](LOCAL-FLAG.md) |
+| Counting parameter losses | [Degree densities](ENERGY.md), [stability of the distribution of costs](COST-STABILITY.md) |
+| Combining contributions from many time intervals | [Frequency covering](PIVOT-CONCENTRATION.md#3-frequency-packing-from-good-buckets), [weighted Fourier bound](WEIGHTED-FOURIER.md), [sampling and merging](ROLLING-POOLS.md) |
+| Excluding every possible set of reverse degrees | [Difference witnesses](SUMSET-WITNESSES.md), [last tree and conclusion](SECOND-TERM.md#4-from-one-law-to-many-high-pivots) |
+| Matching lower bound on the degree | [Tapered chains](GENERAL-TAPERED.md), [degree check including auxiliary gates](ENERGY.md#5-matching-the-estimate-without-exceeding-the-output-degree) |
 
-The [refined estimate](BLOCK-DEFICIT.md) prepares distributions in successive time intervals. It combines [a one-step choice lemma](LOCAL-FLAG.md), [transfer between intervals](BLOCK-TRANSFER.md), [Fourier concentration](PIVOT-CONCENTRATION.md) and [a uniform sumset estimate](SUMSET-WITNESSES.md). With $t=\log_2 m$, the unrestricted bound is
-$$
-        \Delta(m)=m^2/t+O\!\left(m^2(\log_2 t)^2/t^2\right).
-$$
+The theorem is a classical proof. Random choices establish existence of
+a specialization and require no simulation. The earlier estimates below
+are recorded separately so that the argument for the leading constant
+can be checked without the finer error analysis.
 
-An [earlier quantitative version](QUANTITATIVE.md) uses only one initial collection of pivots and gives the weaker error estimate
-$$
-        \Delta(m)=m^2/t+O(m^2\sqrt{\log_2 t}/t^{3/2}).
-$$
+### Earlier unrestricted bounds
 
-## Bounded intermediate degrees
-
-[Logarithmic degree counting](ENERGY.md) gives the first two terms of the deficit under a cap on all register degrees. When the cap is the target degree itself, or any bound between that degree and $Cm^2$ for fixed $C\ge 1$, the deficit is
-$$
-       \frac{m^2}{t+\log_2 t}+O\!\left(\frac{m^2}{t^2}\right),
-       \qquad t=\log_2 m .
-$$
-This estimate allows degree drops. The second term in the expansion of this restricted deficit has yet to be established here without a degree cap.
+The [short growth proof](ROBUST-GROWTH.md) gives the order by a different
+method, and [adaptive shift dimensions](ADAPTIVE-HALF.md) give a lower
+constant of one half. For a shorter proof of the sharp leading constant
+read [the sampling lemma](SHIFT-DISPERSION.md) and [the packing argument](PROB-PACK.md)
+after the field point and degree densities. The [one-cut estimate](QUANTITATIVE.md)
+and [block estimate](BLOCK-DEFICIT.md) are intermediate error bounds.
+The [variable-width terminal tree](TERMINAL-TREE.md) allows more than
+one input law. The main proof needs just one.
 
 ## Related arguments and finite budgets
 
@@ -43,7 +53,7 @@ This estimate allows degree drops. The second term in the expansion of this rest
 * [Two perturbations and a binary tree](GENERAL-BINARY.md) give $\limsup\Delta(m)\log_2(m)/m^2\le1$. The construction evaluates **every** real polynomial through the stated threshold exactly. [Four finite-field checks](general_binary.py) exercise the Jacobian and the subtraction of the fixed polynomial.
 * [A construction with chains of different lengths](GENERAL-TAPERED.md) sharpens the bound to $\Delta(m)\le m^2/(t+\log_2 t)+O(m^2/t^2)$ for $t=\log_2 m$. The proof starts from the circuit itself and can be read independently. [Additional checks](general_tapered.py) cover the variable widths, base polynomial and degree estimates.
 
-These are classical arguments. Only the stated finite part of the sieve depends on a computation. In the unrestricted model the next term of the deficit, the exact function $d(m)$ and the separate [six-product decision](../README.md) remain open in this work.
+These are classical arguments. Only the stated finite part of the sieve depends on a computation. In the unrestricted model the bounded remainder described above, the exact function $d(m)$ and the separate [six-product decision](../README.md) remain open in this work.
 
 ## Checks
 
