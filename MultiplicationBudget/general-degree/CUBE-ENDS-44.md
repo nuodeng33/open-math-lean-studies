@@ -11,6 +11,10 @@ nodes. The limiting pencil always has a product at infinity.
 This last fact alone supplies no genuine pair.
 [The first-branch calculation](CUBE-FIRST-44.md) separates the
 real positions and shows cancellation at every nonzero end level.
+On [the second branch](CUBE-HEIGHT-44.md) the corresponding **paired**
+height sum on the regular pieces is zero by [the two scales at
+infinity](CUBE-CONSTANT-44.md). A cut by the sign of the first square
+minimum retains an independent row-19 correction.
 
 Use [MARKED-CURVE](MARKED-CURVE.md) with $Y$ a fixed general monic
 centered real target of degree 44. All pre-limit weak solutions have
