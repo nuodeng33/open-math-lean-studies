@@ -266,6 +266,9 @@ two. No other effect of these corrections leaves $\mathcal B$.
 Now (1) realizes the **entire** target. Thus the 13 scalar
 coordinates of the target in (9) must be met with
 $5+5+1+2=13$ variables and the one strict inequality.
+The [three-scalar recovery](THREE-35.md) reduces the remaining
+13 equations and the [spectral test](SCALAR-35.md) recovers all
+real labels using one algebraic branch and its gradient.
 For each fixed general $V,A,S,P,Q$ the class on the left
 can be prescribed arbitrarily by adding an element of
 $\mathcal W$ to the output. This last observation allows upper
