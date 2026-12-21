@@ -18,6 +18,15 @@ $d_{\rm alg}(12)\le128$. The [two triples on the A prefix](TWELVE-FORWARD.md)
 meet that bound, so $d_{\rm alg}(12)=128$. The real equalities at these larger
 budgets remain open.
 
+At the next two budgets the [loss windows and terminal zero
+blocks](WINDOW-CUT.md) and the [matching real open
+charts](DELAYED-FRONT.md) give $d_{\rm alg}(13)=150$ and
+$d_{\rm alg}(14)=174$. Their successive increments are 22 and 24.
+The two new second differences are both 2. This disproves the
+proposed restriction to 0 and 4 while preserving the observed
+convexity through this range. The same trial rule gives
+$d_{\rm alg}(15)\ge200$. These are statements about open images.
+
 The [eight-product construction at 55](EIGHT-55.md) proves
 $d_{\mathbb R}(8)\in\{55,56\}$. It supplies a single real wiring
 for **every** degree-55 polynomial, with two separate contraction

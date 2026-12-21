@@ -1,0 +1,80 @@
+$ ./window_cut 12 129 7
+m 12 filter >= 129 window budget 7 backward rule new
+1 prefix states 1 suffix queries 0
+2 prefix states 2 suffix queries 0
+3 prefix states 6 suffix queries 0
+4 prefix states 19 suffix queries 0
+5 prefix states 49 suffix queries 0
+6 prefix states 174 suffix queries 13
+7 prefix states 413 suffix queries 434
+8 prefix states 972 suffix queries 2298
+9 prefix states 1857 suffix queries 11637
+10 prefix states 1526 suffix queries 39985
+11 prefix states 1850 suffix queries 32969
+degree 129 exposed 47 remaining 0
+degree 130 exposed 2 remaining 0
+EXCLUDED
+exit 0
+
+$ ./window_cut 13 151 7 --old-back
+m 13 filter >= 151 window budget 7 backward rule old
+1 prefix states 1 suffix queries 0
+2 prefix states 2 suffix queries 0
+3 prefix states 6 suffix queries 0
+4 prefix states 25 suffix queries 0
+5 prefix states 77 suffix queries 0
+6 prefix states 326 suffix queries 0
+7 prefix states 1427 suffix queries 204
+8 prefix states 5065 suffix queries 2674
+9 prefix states 15557 suffix queries 18848
+10 prefix states 33964 suffix queries 105140
+11 prefix states 26666 suffix queries 277404
+12 prefix states 33407 suffix queries 187255
+candidate 151 { 256 128 124 64 60 32 28 16 12 8 4 2 1 } 128 128 151 loss 11+7
+candidate 151 { 192 188 96 92 48 44 24 20 12 8 4 2 1 } 96 96 151 loss 11+4
+candidate 151 { 384 192 144 96 48 44 24 20 12 8 4 2 1 } 96 96 151 loss 9+6
+degree 151 exposed 763 remaining 3
+degree 152 exposed 164 remaining 0
+degree 153 exposed 3 remaining 0
+UNRESOLVED
+exit 1
+
+$ ./window_cut 13 151 7
+m 13 filter >= 151 window budget 7 backward rule new
+1 prefix states 1 suffix queries 0
+2 prefix states 2 suffix queries 0
+3 prefix states 6 suffix queries 0
+4 prefix states 25 suffix queries 0
+5 prefix states 77 suffix queries 0
+6 prefix states 326 suffix queries 0
+7 prefix states 1427 suffix queries 204
+8 prefix states 5065 suffix queries 2674
+9 prefix states 15557 suffix queries 18848
+10 prefix states 33964 suffix queries 105140
+11 prefix states 26666 suffix queries 277404
+12 prefix states 33407 suffix queries 187255
+degree 151 exposed 763 remaining 0
+degree 152 exposed 164 remaining 0
+degree 153 exposed 3 remaining 0
+EXCLUDED
+exit 0
+
+$ ./window_cut 13 151 -1
+m 13 filter >= 151 window budget -1 backward rule new
+1 prefix states 1 suffix queries 0
+2 prefix states 2 suffix queries 0
+3 prefix states 6 suffix queries 0
+4 prefix states 25 suffix queries 0
+5 prefix states 77 suffix queries 0
+6 prefix states 326 suffix queries 0
+7 prefix states 1557 suffix queries 0
+8 prefix states 7036 suffix queries 0
+9 prefix states 29879 suffix queries 0
+10 prefix states 115726 suffix queries 0
+11 prefix states 288947 suffix queries 0
+12 prefix states 298822 suffix queries 0
+degree 151 exposed 763 remaining 0
+degree 152 exposed 164 remaining 0
+degree 153 exposed 3 remaining 0
+EXCLUDED
+exit 0
