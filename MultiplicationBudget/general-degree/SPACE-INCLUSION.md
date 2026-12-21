@@ -199,9 +199,11 @@ $$
             B_i=(F+M_i)^2-D_i^2,\quad M_i,D_i\in V_+,\quad i=0,1 .
 $$
 Their difference has degree 24. Hence
-$\Delta=M_1-M_0\in\langle H,Q,S,X\rangle$ and $\Delta_8\ne0$.
+$\Delta=M_1-M_0\in\langle H,Q,S,X\rangle$ and
+$2\Delta_8+(D_0)_{12}^2-(D_1)_{12}^2\ne0$.
 Conversely these are the only restrictions, with the first mean
-free. Every A realization has the same $V_5$ since its pivots
+free. The stronger condition $\Delta_8\ne0$ holds generically,
+but is unnecessary. Every A realization has the same $V_5$ since its pivots
 through 16 fill all those slots. Its new pivot must be a product
 in the pencil $B_\lambda=(1-\lambda)B_0+\lambda B_1$ modulo $V_5$.
 

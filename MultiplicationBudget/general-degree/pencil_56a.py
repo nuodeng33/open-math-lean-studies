@@ -90,7 +90,7 @@ def main(seed=1):
     assert rank(tables[0]) == 2 and rank(tables[1]) == 2
     y0, y1 = square(D0), square(D1)
     assert y0[0] and y1[0] and det([y0[:2], y1[:2]]) != 0
-    assert change[-1]
+    assert change[-1] and (2 * change[-1] + y0[0] - y1[0]) % P
     print("pencil position determinant", det([y0[:2], y1[:2]]))
     d = []
     for rows in ((0, 1, 3), (2, 4, 5)):
