@@ -66,6 +66,8 @@ For generic attainable degree-44 targets the optimal maximum weight for $s^{44}p
 
 [Finite sign tests](REAL-SIGN-TEST.md) give a uniform decision procedure for all the boundaries using two critical-point calculations, including exceptional targets and noncompact fibers. The arithmetic bound $2^{O(m^5)}$ is a theoretical estimate. The [unit tests](real-sign-replay.txt) check the two trace steps on small systems and a zero infimum achieved only at infinity. They do not decide the open cases.
 
+[Two complementary derivative spaces](COMPLEMENTARY.md) give a short, purely real construction of regular monomials at degree $m(m+1)/2$ for every $m\ge1$. The seed version also gives $42+35(m-18)$ at $m\ge18$, improving that specific bound for $31\le m\le38$. [Interval minor and differential checks](complementary-replay.txt).
+
 ## Seven to nine products
 
 The [exact algebraic boundaries](KHAN-BORDER.md) for seven, eight and nine products are 44, 56 and 72. They upper-bound the real same-degree maxima. Each boundary has a nonempty open set of exact real outputs by an integer Jacobian certificate. This leaves global density undecided.
@@ -93,6 +95,8 @@ python -B seven_reverse.py
 python -B seven_paths.py
 python -B weighted_tests.py
 python -B residue_extension.py
+python -B complementary_35_minor.py
+python -B complementary_35_checks.py
 python -B real_sign_examples.py
 python -B general_binary.py
 python -B general_tapered.py
