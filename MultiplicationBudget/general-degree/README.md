@@ -40,6 +40,14 @@ gives further simultaneous readouts on both cubic tails, with
 remainder still matters. [Dyadic checks](joint-fibers-replay.txt) ·
 [forward balls](joint-qcheck-replay.txt) · [reverse balls](joint-arb-replay.txt).
 
+[The corresponding inverse at 56](FIFTH-UPPER.md) treats seven
+histories sharing the fifth product and a second parallel
+degree-24 product. Three orders give a circle criterion through
+degree 43. Two others fill its open failures on this projection.
+The exceptional set and the finite weak candidate tests at general
+genuine data are explicit. [Exact checks](fifth-upper-replay.txt).
+This concerns seven of the 32 dominant histories.
+
 [The inverse from five products at 44](FIFTH-MARK.md) uses
 the same real degree-24 product as the C ending at 32. For a
 given state one quadratic is sharp through degree 31. On every

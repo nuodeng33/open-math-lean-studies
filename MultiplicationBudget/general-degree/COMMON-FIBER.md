@@ -327,6 +327,24 @@ This does not exclude a degenerate representation. The independent
 divisors in Theorem 1 are mathematically relevant even at its
 starting high block.
 
+The rank loss at $h=0$ is intrinsic to the displayed ordered
+coordinates. Put $q=X^4+(H_6-L_2)X^2+(H_5-L_1)X$. Then
+$Lq-H\in E$ exactly when $h=0$. In that case varying $H$ by $s q$
+keeps both $V_8$ and $V$ fixed. All later operands and readouts
+may be kept fixed by triangular changes of coordinates. The
+variation gives a nonzero kernel at the six-product map.
+
+At any high block, a common divisor in B and C would force a
+common space $V$ since $[H]=[Y]-3[D]$ determines $H$ modulo
+$E$ and $V=E+\langle H,D\rangle$. If A and either B or C
+use the same divisor **and** the same $V$, their octic classes
+coincide and the two head equations give $[H]=2[\phi]$.
+Thus $\phi^2\in E+\langle H\rangle$. In A, adding $s\phi$ to
+the monic twelve at the fifth gate adds $s\phi^2$ to its product.
+It can be subtracted in both last operands, giving a kernel in the
+A chart. These arguments apply to the stated charts and allow
+unrelated programs at the same target.
+
 ## 7. What this implies for real gaps
 
 At fixed high entries the simultaneous completion at 44 retains
