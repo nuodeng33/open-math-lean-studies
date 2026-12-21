@@ -1,0 +1,30 @@
+$ python -B shared_escape.py
+PASS octics with free constants, three tag changes and three upper equations
+PASS varying A,B,r jointly in M_Z and theta
+exit 0
+
+$ python -B shared_hole.py
+PASS compatible triples and square exclusions
+PASS 38/41 tag and residual, 39/40/42 force A=12, B=12h, r=0
+PASS exact M_Z and theta for free A, B, r, with h of either sign
+PASS negative and positive outer ranges, including the p=0 equation
+PASS limiting interval and marking signs
+exit 0
+
+$ python -B head_circle.py
+PASS factor heads and the complete circle identity with arbitrary shifts
+PASS prefix variation and the two quadratic coefficients -3 and -10
+exit 0
+
+$ python -B triple_pair_audit.py
+PASS compatible triples and square exclusions
+PASS 38/41 tag and residual, 39/40/42 force A=12, B=12h, r=0
+PASS exact M_Z and theta for free A, B, r, with h of either sign
+PASS negative and positive outer ranges, including the p=0 equation
+PASS limiting interval and marking signs
+Z,Y exact residues and two square coordinates passed
+Z,N recovered octic tag, both lower residues, two positive square coordinates and exact D through residue passed
+Z,N f4,f2,f1,f0 229 229*u - 229*d - 48 229*v - 229*e - 48*h 11*u*d - 11*d**2 - 11*a4 - 2302
+Y,N common V test and discriminant passed
+Y,N f4,f2,f1,f0 -11 -11*u + 11*d - 12 -11*v + 11*e - 12*h 11*u*d - 11*d**2 - 11*a4 + 19
+exit 0

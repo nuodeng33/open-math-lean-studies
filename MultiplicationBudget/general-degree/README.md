@@ -36,6 +36,19 @@ is one. Each split is available for every target after a suitable
 linear correction. The factors still have to be built in compatible
 spaces. [Two independent arithmetic checks](packet-replay.txt).
 
+[A sharp threshold for simultaneous real projections](THREE-HEADS.md)
+uses the six-product C mark and the seven-product pencil, then
+allows all seven endings over that space at eight products.
+Writing $z=(H_6-2L_2)(H_5-2L_1)/\mathrm{res}(H/L)$, every
+compatible type slice lies in joint closure exactly for
+$-1/4\le z\le2$ (varying the type in taking closure).
+Outside the interval, all three pairs can be realized separately
+on a relatively open set that is missed jointly. The proof uses
+[the interval for a fixed seventh space](SHARED-INTERVAL.md),
+[the additional two orders](SHARED-ESCAPE.md), and
+[symbolic checks](shared-heads-replay.txt). This rules out a
+pairwise gluing principle but leaves the separate real boundaries open.
+
 The [two-quartic theorem](TWO-QUARTICS.md) reduces a general
 six-product A inverse to four real choices. For fixed generic
 quartics it gives nine complex completions through degree 9,
