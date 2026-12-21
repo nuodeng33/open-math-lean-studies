@@ -1,0 +1,14 @@
+$ python -B segment_transfer.py
+profile (1, 1, 2, 5, 7, 9, 9) interval 2/9 17/72 remainder > 61/100
+profile (1, 1, 2, 5, 7, 8, 8) interval 17/72 17/64 remainder > 61/100
+profile (1, 1, 2, 5, 7, 7, 7) interval 17/64 17/56 remainder > 61/100
+profile (1, 2, 2, 7, 8, 8, 8) interval 17/56 11/32 remainder > 61/100
+profile (1, 2, 3, 6, 8, 8, 8) interval 11/32 3/8 remainder > 61/100
+profile (1, 1, 2, 4, 5, 5, 5) interval 3/8 2/5 remainder > 61/100
+profile (1, 2, 3, 6, 7, 7, 7) interval 2/5 3/7 remainder > 61/100
+profile (2, 2, 4, 8, 9, 9, 9) interval 3/7 4/9 remainder > 61/100
+96 aggregate schedules, all eight cases
+explicit packing: 5120 chunks, 128 rows, 3 copies, gap 1822599
+explicit packing: 10240 chunks, 256 rows, 4 copies, gap 6479920
+PASS
+exit 0

@@ -21,7 +21,10 @@ derivatives going **from one copy to another**. This allows source
 values and target propagation to be chosen independently for each
 determinant test. An additional set of fixed polynomials fills the
 diagonal. Eight fixed integer calculations apply to all sufficiently
-large m. The number of different matrices does not grow with m.
+large m. The number of matrix witnesses requiring numerical certification
+does not grow with m. The [full-length construction](SEGMENT-TRANSFER.md)
+uses the same eight pairs of determinants to obtain a stronger
+remainder bound of $+0.61$.
 
 As in [Hernandez's construction](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/hernandez-mf25-2026-12-01/SOLUTION.md)
 we use a regular point and subtract a fixed base polynomial.
