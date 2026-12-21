@@ -27,6 +27,15 @@ proposed restriction to 0 and 4 while preserving the observed
 convexity through this range. The same trial rule gives
 $d_{\rm alg}(15)\ge200$. These are statements about open images.
 
+[Centering real factors by one free readout](CYCLIC-PACKETS.md)
+works simultaneously as a method at 32, 44 and 56. The signed
+degrees at 32 with 8 and 12 as smaller factor, 44 with 20, and
+56 with 24, are $-4,-18,-182,-8703$. For 16 plus 16 the two
+orders cancel and [unordered parity](UNORDERED-CENTERING.md)
+is one. Each split is available for every target after a suitable
+linear correction. The factors still have to be built in compatible
+spaces. [Two independent arithmetic checks](packet-replay.txt).
+
 The [cubic lines and joint real transitions](CUBIC-LINE.md)
 link six, seven and eight products by two explicit projections with
 twelve free parameters each. At each of 32, 44 and 56, all other
