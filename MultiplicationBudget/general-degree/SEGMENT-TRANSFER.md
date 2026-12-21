@@ -376,7 +376,7 @@ $2\sum_i(64w_iD_-/d_6)^2>5>1/\ln2$, whence $h''(D)<0$.
 Both endpoints $z$ of each interval satisfy $h(z)>.61$.
 An exact check writes
 $.39-\sum_i(1-64w_i z/d_6)^2=A/B_0$ with $B_0>0$ and compares
-$z^{B_0}$ with $2^A$. Equivalently one can round $A/B_0$ down
+$z^{B_0}$ with $2^A$. It suffices to round $A/B_0$ down
 to a multiple of $10^{-4}$ before exponentiating. This stronger
 check is made in [segment_transfer.py](segment_transfer.py).
 There are only sixteen comparisons.

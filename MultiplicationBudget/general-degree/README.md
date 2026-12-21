@@ -3,6 +3,20 @@
 We use the [catalog's real same-degree Euclidean model](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-functions-and-stability/MF-25/README.md).
 Write $\Delta(m)=m^2-d(m)$. A lower bound on $\Delta$ is an obstruction to approximation. An upper bound on $\Delta$ here comes from exact real evaluation.
 
+## Exact degrees at a fixed budget
+
+The main question is the exact real same-degree boundary for arbitrary
+budgets. The [degree-set recurrence](BELLMAN.md) and
+[constructive search](SYNTHESIS.md) recover the algebraic maxima
+$2,4,8,12,20,32,44,56,72,88,108$ for $1\le m\le11$
+without taking the answers as inputs. At six, seven and eleven the
+only potentially dominant histories are respectively three, one and
+two, and each has a full-rank real example. They give a finite list
+for the joint real image question. The
+[terminal growth estimate](BELLMAN-JUMP.md) gives
+$126\le d_{\rm alg}(12)\le128$. The real equalities at these larger
+budgets remain open.
+
 ## Two terms without an intermediate degree cap
 
 [中文证明导读](GUIDE.zh.md) · [Main theorem and proof](SECOND-TERM.md) · [Exact real construction](GENERAL-TAPERED.md)
@@ -19,12 +33,12 @@ Overshooting and cancelling can improve the maximum over that restricted
 model by at most $O(m^2/t^2)$. The bounded remainder in
 $m^2/\Delta(m)-t-\log_2 t$ has not been determined.
 
-The [full-length chains](SEGMENT-TRANSFER.md) improve the earlier [split-shift construction](GENERAL-FLAT.md), even when each product is degree-capped at the top target. It gives
+The [full-length chains](SEGMENT-TRANSFER.md) improve the earlier [split-shift construction](GENERAL-FLAT.md), even when each product is degree-capped at the top target. They give
 $$
  \liminf_{m\to\infty}
  \left(\frac{m^2}{m^2-d(m)}-t-\log_2 t\right)> 61/100 .
 $$
-It computes every lower-degree real polynomial as well when the cap stays at that top degree. The [local rigidity law](LOCAL-RIGIDITY.md) concerns the original order of products in near-optimal independent-output points. Typically the two input degrees are both asymptotic to half of the new pivot degree. A displacement of $\lfloor n/\log_2 n\rfloor$ gates typically doubles that degree.
+The construction computes every lower-degree real polynomial as well when the cap stays at that top degree. The [local rigidity law](LOCAL-RIGIDITY.md) concerns the original order of products in near-optimal independent-output points. Typically the two input degrees are both asymptotic to half of the new pivot degree. A displacement of $\lfloor n/\log_2 n\rfloor$ gates typically doubles that degree.
 
 ### Reading the proof
 
