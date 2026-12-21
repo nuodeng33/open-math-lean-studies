@@ -39,7 +39,15 @@ The [transverse folds](CUBIC-FOLDS.md) of the seven- and eight-product maps
 have opposite local sides for a simultaneous change in the cubic.
 Both exact critical targets have other regular inverses. Each
 alternative requires a different prefix from any compatible pair
-of the displayed charts.
+of the displayed charts. In fact [both alternative spaces fail](CUBIC-FOLDS.md#5-incompatible-six-product-spaces-for-arbitrary-suffixes)
+to reach the opposite target with **any** remaining gates in budget.
+
+At [a fixed four-product prefix](SEVEN-UPPER.md) the first thirteen
+coefficient drops have an exact real inequality for repeated multiplication
+after the six-product B or C ending. Changing the fourth product alone
+can remove this inequality. Two [Laurent constructions](SEVEN-TEN.md)
+detail the limiting behavior of different real secants. Their partial
+projections are subsumed by the stronger cubic-line result above.
 
 The [eight-product construction at 55](EIGHT-55.md) proves
 $d_{\mathbb R}(8)\in\{55,56\}$. It supplies a single real wiring

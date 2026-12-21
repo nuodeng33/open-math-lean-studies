@@ -215,3 +215,100 @@ This proves contraction and invertibility as in the cubic-line proof.
 [Reproduction log](cubic-other-replay.txt). The argument is local
 in target space. It supplies no uniform coverage statement over
 other critical values.
+
+## 5. Incompatible six-product spaces for arbitrary suffixes
+
+There is a stronger incompatibility if the six-product space of an
+alternative in §4 is retained. For each independently chosen pair
+$p',q'$ in the two radius-$2^{-94}$ boxes there, take the alternative
+regular inverses certified in §4.
+
+* From the space after six products of the alternative for $p'$, **no
+  two further products** can approximate $q'$ in the same degree.
+* From the corresponding space of the alternative for $q'$, **no one
+  further product** can approximate $p'$ in the same degree.
+
+The suffixes are unrestricted and may use any basis of the retained
+space. These exclusions also hold if retained spaces from the same charts vary
+toward these chosen spaces and the weights in the suffixes are unbounded.
+
+For a centered monic polynomial $U$ of degree $n$ define
+$$
+ [U]=(U_{n-2},U_{n-3},U_{n-5}-U_{n-2}U_{n-3})
+$$
+with negative subscripts interpreted as zero. These three entries
+add under multiplication by direct expansion. Whenever the change
+starts at drop four and the drop-five slot of the change vanishes,
+the bracket stays fixed.
+
+The space after six products has monic pivots
+$0,1,2,4,8,12,20,24$. Put $\sigma_H=[H]$ and
+$\theta=[L]=(d,e,-de)$. At the last four pivots the brackets of
+arbitrary monic representatives are respectively
+$$
+ \sigma_H,\quad \sigma_H+\theta,\quad
+ 2\sigma_H+\theta,\quad 2\sigma_H+2\theta.
+$$
+Indeed (2) gives the leading products $TH$ and $T^2$, changed only at
+drop four or later with missing fifth drop. The previous pivot in
+each of these four cases is at least four below, and all earlier
+pivots at distance four have a missing next slot.
+
+A single further product reaching 44 must use $24+20$. Thus the
+output has bracket $4\sigma_H+3\theta$. In particular starting
+from the alternative for $q'$ it must have second drop $4H_6+3d$.
+
+To reach 56, the first of two further products must have degree
+$D>24$, at most 48. The last product has degree exactly 56,
+since nothing else can cancel its leading term. If it uses degree
+$D$ on both sides then $D=28$. Otherwise its other input has an
+old pivot degree $56-D$. Listing all possible sums for $D$ in
+the old pivots gives precisely these necessary cases:
+
+| First pair | Last pair | Required bracket |
+| --- | --- | --- |
+| $24+24$ | $48+8$ | $5\sigma_H+4\theta$ |
+| $24+20$ | $44+12$ | $5\sigma_H+4\theta$ |
+| $24+12$ | $36+20$ | $5\sigma_H+4\theta$ |
+| $24+8$ | $32+24$ | $5\sigma_H+4\theta$ |
+| $20+12$ | $32+24$ | $5\sigma_H+4\theta$ |
+| $20+8$ | $28+28$ | $6\sigma_H+2\theta$ |
+| $24+4$ | $28+28$ | $4\sigma_H+4\theta+2\theta'$ |
+
+Here $\theta'=(d',e',-d'e')$ is the bracket of the arbitrary
+monic quartic in the first pair. The same gap check applies to the new
+degree-$D$ input, even at $D=28$. The final readout starts at least
+eight drops below the top. This also handles nonmonic products by
+normalizing leading coefficients before the comparison.
+
+Use the alternative for $p'$ and let
+$(a,b,c)=[q']-[p']$. The first five rows require $a=H_6+d$,
+the sixth requires $a=2H_6-d$, and the last requires
+$$
+  2c+ab-bd-ae+3de=0,
+$$
+by eliminating $d',e'$ from $(a,b,c)=\theta+2\theta'$.
+The [interval check](cubic_suffix.py) repeats the §4 contractions,
+then tests all four obstructions on the whole target boxes:
+
+| Required zero | Approximate value |
+| --- | ---: |
+| $a-H_6-d$ for the seven-product alternative | $-0.19406$ |
+| $a-2H_6+d$ for that alternative | $0.12659$ |
+| $2c+ab-bd-ae+3de$ for that alternative | $-0.27733$ |
+| $p'_{42}-4H_6-3d$ for the eight-product alternative | $0.21131$ |
+
+Each absolute value exceeds $1/10$. These are closed polynomial
+conditions, so taking limits cannot remove the exclusions. For a
+varying six-product space in this pivot stratum, $\sigma_H$ and
+$\theta$ can equivalently be read from the brackets of the monic
+echelon representatives at 8 and 12, which depend continuously on
+the space. If spaces from the same charts converge to the given
+one, the pivot stratum is unchanged. The finite choice of first
+pair requires only passing to a subsequence. Run
+`python -B cubic_suffix.py` with assertions enabled.
+[Reproduction log](cubic-suffix-replay.txt).
+
+Thus the two local compensations require a change of earlier
+registers when transferred to the opposite target. This does not
+exclude unrelated preimages of the same targets.
