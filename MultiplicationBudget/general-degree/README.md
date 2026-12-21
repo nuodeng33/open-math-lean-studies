@@ -27,6 +27,16 @@ proposed restriction to 0 and 4 while preserving the observed
 convexity through this range. The same trial rule gives
 $d_{\rm alg}(15)\ge200$. These are statements about open images.
 
+[Quartic slopes at 56](QUARTIC-56.md) give two regular genuine
+programs with slopes of opposite signs on the entire exterior of
+each cubic and quartic plane. The high coefficients can be fixed
+arbitrarily. [The plane gap theorem](PLANE-GAPS.md) covers all
+programs and their limits. At 56 each possible gap component on
+this plane is bounded and convex. At 32 and 44 a nonempty gap
+on a general such plane contains an unbounded half-strip.
+The oriented line criterion can use three connected witnesses
+to prove coverage of a whole plane. [Two interval checks](quartic-replay.txt).
+
 [The common translation section](COMMON-HEAD-SECTION.md) meets
 every orbit on both sides of each comparison. A single real analytic
 change of variables can be made invertible over any prescribed
