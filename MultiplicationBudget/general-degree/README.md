@@ -35,6 +35,10 @@ coefficient are attained exactly. All three charts can be regular
 simultaneously. The remaining bounded ranges matter for real density.
 [Joint check](joint-cubic-replay.txt) and
 [independent reverse check](seven-cubic-reverse-replay.txt).
+At seven the [full two-dimensional exterior](SEVEN-ARC.md)
+covers $X^{44}+aX^{32}+bX^3$ for all real $a,b$. With other
+coefficients fixed, the entire exterior of a bounded region in
+the $(a,b)$ plane is attainable. [Uniform arc proof](seven-arc-replay.txt).
 The [transverse folds](CUBIC-FOLDS.md) of the seven- and eight-product maps
 have opposite local sides for a simultaneous change in the cubic.
 Both exact critical targets have other regular inverses. Each
