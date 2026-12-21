@@ -27,6 +27,18 @@ proposed restriction to 0 and 4 while preserving the observed
 convexity through this range. The same trial rule gives
 $d_{\rm alg}(15)\ge200$. These are statements about open images.
 
+[The common translation section](COMMON-HEAD-SECTION.md) meets
+every orbit on both sides of each comparison. A single real analytic
+change of variables can be made invertible over any prescribed
+bounded regions, yet take both regions to opposite regular images.
+[Independent targets and the joint typical set](HEAD-CORRECTIONS.md)
+show the sharp correction counts 16 and 28 in a specified aligned
+division problem. With two fixed corrected projections, every
+combination of the actual typical costs occurs locally around one
+degree-56 target. This result does not assume that any expensive
+cost is typical. [Independence of the B and C octics](BC-HEAD-INDEPENDENCE.md)
+distinguishes agreement of leading data from genuine common inverses.
+
 [Universal simultaneous division](COMMON-FIBER.md) gives, for
 **every** degree-44 target, a five-dimensional family of triples of
 monic degree-12 divisors. The actual quotients are regular in A,
