@@ -34,7 +34,9 @@ component degrees vanish. In particular:
 
 There is no assumed properness of raw inverses, no bound at infinity
 on the weak solution surface, and no assumption that a particular
-first marking works. The integer tests do not yet prove that some
+first marking works. The [calculation at the logarithmic ends](LOG-END-FLUX.md) gives
+an imbalance on the two nonzero levels, one for each sign of $h$.
+The integer tests do not yet prove that some
 cut has to be nonzero for every general real target.
 
 ## 1. A quartic on each end fiber
