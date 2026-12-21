@@ -35,6 +35,11 @@ coefficient are attained exactly. All three charts can be regular
 simultaneously. The remaining bounded ranges matter for real density.
 [Joint check](joint-cubic-replay.txt) and
 [independent reverse check](seven-cubic-reverse-replay.txt).
+The [transverse folds](CUBIC-FOLDS.md) of the seven- and eight-product maps
+have opposite local sides for a simultaneous change in the cubic.
+Both exact critical targets have other regular inverses. Each
+alternative requires a different prefix from any compatible pair
+of the displayed charts.
 
 The [eight-product construction at 55](EIGHT-55.md) proves
 $d_{\mathbb R}(8)\in\{55,56\}$. It supplies a single real wiring
