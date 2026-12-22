@@ -1,0 +1,8 @@
+$ python -B eight_log_check.py
+case -1 [0, 1, 1, 0, 1, -1, 4, 0, 0] -2 30 -2 -2 48
+signs 0 2 degree -2 predicted -2
+case 0 [0, 1, 1, 0, 1, 0, 4, 0, 0] -2 23 0 -2 1/2
+signs 1 2 degree -1 predicted -1
+case 1 [0, 1, 1, 0, 1, 1, 4, 0, 0] -2 18 2 -2 -30
+signs 3 3 degree 0 predicted 0
+exit 0
