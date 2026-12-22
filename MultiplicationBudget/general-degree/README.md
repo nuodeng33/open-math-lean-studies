@@ -29,6 +29,12 @@ is at degree 25, [intersection length and signed tests](LOSS-SEVEN-32.md)
 cover further lines with eleven linear conditions. See the
 [independent signed and multiplicity audit](LOSS-SEVEN-32-AUDIT.md).
 
+[A signed intersection at the square of a shifted fourth power](CONSTANT-SQUARE-32.md)
+gives density one at $(Q^4+D)^2+E$ for every real $D$ and every
+centered monic quartic $Q$. For negative $D$ there are at least
+two different final factor pairs on general two-sided approaches.
+See the [independent bivariate and subresultant proof](SQUARE-SIGNED-32-AUDIT.md).
+
 [Squares of quartic compositions](SQUARE-CENTERS-32.md) reduces the
 possible exceptions at 32 to six parameters modulo the four free
 readouts. It gives an exact relation between two normal coordinates

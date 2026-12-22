@@ -26,7 +26,8 @@ slice and dimension six modulo $E$. On $Y_{29}=0$ the same formula
 requires $b=0$ and has dimension five modulo $E$.
 All these centers have exact programs. The ordinary density-one
 property at $t^8+E$ is already in [the cubic remainder test](QUARTIC-POWERS-67.md).
-The exception in (1) is a necessary condition for a failure of
+For $A=B=0$ and arbitrary real $D$, [the signed selection](CONSTANT-SQUARE-32.md)
+now proves ambient density one as well. The exception in (1) is a necessary condition for a failure of
 ambient density one at these centers, with no assertion that such
 a failure occurs.
 

@@ -1,0 +1,16 @@
+$ python -B square_signed32_check.py
+K, B(0), A(0)
+degree 66 positive roots (floor(1000j), sign of -g) [(128, -1), (248, -1), (266, -1)]
+degree 92 positive roots (floor(1000j), sign of -g) [(122, -1), (133, 1), (249, -1), (255, -1), (566, -1)]
+degree 82 positive roots (floor(1000j), sign of -g) [(64, -1), (128, 1), (177, -1), (249, -1), (267, -1)]
+end 0 B,A,N
+[3*j/16, -15*j**2/2, -j/4, j**2/2, -j/2, -20*j**2, -3*j]
+[-3*j/8, -3/16, j/2, 1/16, 3*j/2, -1, 0]
+[3*j, 3/2, -4*j, -1/2, -12*j, 8, 0]
+end 1 B,A,N
+[-12*j**3, 4*j**4, 10*j**3, -2*j**2, -2*j, -4*j**2, -2*j]
+[45*j**3/2, -9*j**4, -18*j**3, 21*j**2/4, 9*j/2, 9*j**2, 0]
+[3*j, -2*j**2, -4*j, 1/2, 1/j, 2, 0]
+Both ends, small / middle / large roots and the middle cancellations verified
+PASS
+exit 0
