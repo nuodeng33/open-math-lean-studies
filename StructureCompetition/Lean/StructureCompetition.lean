@@ -9,3 +9,4 @@ public import StructureCompetition.Presentation
 public import StructureCompetition.NormRobustness
 public import StructureCompetition.Perturbation
 import StructureCompetition.StableCore
+import StructureCompetition.MatrixPolynomial
