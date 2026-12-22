@@ -251,6 +251,14 @@ loss. Scalar nonemptiness alone does not establish compatibility.
 
 ## Exact degrees at a fixed budget
 
+[Recurrence of affine runs](AFFINE-RUNS.md) gives a restriction on
+both boundaries separately. Eventual convexity and evenness would
+force at least $(1-o(1))M/\log_2 M$ flat centers in every sufficiently
+large $[M,2M]$. Independently of both assumptions, an affine run
+has length $O(M/\log M)$ there and eventual periodicity of the second
+differences is impossible. The asymptotics can also accommodate
+strictly increasing integer increments when parity changes.
+
 The main question is the exact real same-degree boundary for arbitrary
 budgets. The [degree-set recurrence](BELLMAN.md) and
 [constructive search](SYNTHESIS.md) recover the algebraic maxima
