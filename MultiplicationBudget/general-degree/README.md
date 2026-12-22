@@ -152,6 +152,14 @@ solutions for every 56 target. [Testing seven endings together](THREE-PROBE-56.m
 leaves an explicit error term on the part missed by the other
 25 histories. Its vanishing is open.
 
+[Six to seven products](MOVING-LABEL-32.md) and
+[the reverse test](MOVING-LABEL-44.md) give error comparisons
+with explicit residual terms. The necessary compatibility of a
+weak product can be measured with [seven or 22 separate scalar
+responses](FINITE-HEIGHT-TEST.md), without an answer at the
+center. The two measurements are comparable with polynomial
+loss. Scalar nonemptiness alone does not establish compatibility.
+
 ## Exact degrees at a fixed budget
 
 The main question is the exact real same-degree boundary for arbitrary
