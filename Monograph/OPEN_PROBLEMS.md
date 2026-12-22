@@ -7,7 +7,7 @@
 |编号|固定证据|待解决的问题|
 |---|---|---|
 |O-1|R `MultiplicationBudget/degree32/function-field-abc/JOINT-MONODROMY-15/CHECKPOINT.zh.md` 导言|$d(6)=30$ 还是 32。需同一实目标下三图共同缺口或联合稠密证明。|
-|O-2|R/G B-EXCHANGE 导言与 §4，R/G REFLECTION-RANK §4，S/A b-parity、current-parity|有序 B 的普通复次数奇偶。旧稿的偶性声称尚不可作已证前提。转交度 +2 不能替代整体 Brouwer 度。见 [ABC 专审](ABC/B_PARITY_AUDIT.zh.md)。|
+|O-2|R/G B-EXCHANGE 导言与 §4，R/G REFLECTION-RANK §4，S/A b-parity、current-parity|有序 B 的普通复次数奇偶。旧稿的偶性声称尚不可作已证前提。转交度 +2 不能替代整体 Brouwer 度。见 [ABC 专审](ABC/B_PARITY_AUDIT.zh.md)。[有序原门](OrderedB/README.zh.md) 已直接证明 $N$ 有限且正、奇数蕴涵 $d(6)=32$、旧切片漏掉一般目标的全部解。总奇偶仍未判定。|
 |O-3|R/G TYPICAL-COST §3、QUARTIC-COMPETITION §2、PROJECTED-LOW-ENDS-56|七门 42 或 44，八门 55 或 56。06-I 仅作条件分类，$G₇⇒G₆$、$G₆⇒G₇$、$G₈⇒G₇$ 均缺一般证明。变斜率族遗漏分量的三次投影与水平遗漏区间实际能否重叠仍未定。|
 |O-4|R/G SECOND-TERM、SEGMENT-TRANSFER、README|$m²/Δ(m)−log₂m−log₂log₂m$ 有界及已有单侧加强不决定其极限、精确余项或 $g(m)$。另需清查第三项可用上界。|
 |O-5|R/C WEIGHTED-CUBE 式 (1)|$0<D<1/2$ 固定时，一阶指数与对数项的上下估计不决定最优对数修正。|

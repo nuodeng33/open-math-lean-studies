@@ -12,6 +12,8 @@
 - [逐历史分类](Histories/README.zh.md) 重放 23 模块、447 个常量。[逐历史查询](HistoryIndex/README.zh.md) 另重放 10 模块、213 个常量。[原始图、射线与查询](Extensions/README.zh.md) 重放 8 模块、460 个常量。[首一 16 次构造](EvenAnchor/README.zh.md) 重放 8 模块、171 个常量。[Taylor32 补证](TaylorProofs/README.zh.md) 从三个上游包取 13 模块重新构建重放，另重建重放 9 个本包模块、核对 410 个常量。各包都从固定核心出发，复验命令见各自说明。
 - 四个固定 Git 树、旧工程依赖图、ABC 清单均已复算。全书其余材料未据此认定通过。
 
+[有序 B 的独立证明](OrderedB/README.zh.md) 单独依赖已核验的核心。在无本包对象的新目录中，19 个模块均通过严格编译和逐个导入重放。1,038 项本地常量与 241 条具名证明的公理都属于标准三项的子集。参见 [消元核对](ABC/ReviewB/TRANSFER.zh.md)，该项为独立计算和经典论证，未将求解器输出计作 Lean 证明。
+
 ## 在新检出中复算
 
 要求可读到 [四树索引](SOURCE_INDEX.md) 所列 Git 对象、Python 3.10+、指定 Lean 与 Lake。无 elan 时把指定版本 bin 放入 PATH。仅在新检出或专用副本内执行。
