@@ -159,3 +159,36 @@
 * 谱归一化后，以 \(\|Q\|_B^2-\|Q\|_\sigma^2\|P\|_B^2\) 的正增量控制未平方谱比。非临界型有严格向内且与原型正交的直线方向，单轴和高于三次的双轴有双侧可行线段。网格取最低余弦，必要时乘径向因子补齐齐次次数。它在所有接触点上与原型取值一致。两型不同时，沿连接线段的配对一阶项为零，能量有严格二阶增量。
 * 剩余的低频单余弦 \(P(t)=\cos k(t-s)\) 取 \(H(t)=\sin k(t-s)\sin((d-k)(t-s))\)。正负基础频率两项的二项式质量已大于 8，故原型能量小于 \(2^{d-1}/4\)。`wave_eval` 以 \(i\) 处的复取值表示与最高谐波的配对，补有径向因子的较低次谐波在该点为零。积化和差给 \(\|H\|_B^2\ge2^{d-1}/4\)。两种符号的扰动都有谱范数平方上界 \(1+t^2\)，至少一种给所需改善。
 * 三次下界来自前批显式可行弧。上界直接在对称实三次型上测试。写扰动后多项式为 \(a+3xX+3yX^2+bX^3\)。在 \((1,x)\) 及 \((y,1)\) 取值，计入齐次归一化分母。距 \(1+X^3\) 至多 \(\delta\le1\) 时得到 \(\|Q\|_B^2\le2\|Q\|_\sigma^2+102\delta^3\)。\(\delta\le1/2\) 时未平方谱比降幅至多 \(408\delta^3\)。`Motion` 用任意纯幂展开证明旋转、反射、整体变号保持配对和距离，然后按尺度转移到整个例外轨道。
+
+## 第十二批 13 个模块
+
+`ArcChain, ArcRigidity, ArcUnique, ArcCount, ArcLift, Chebyshev, ChebSites, ChebChain, ChebRigid, FullContacts, ArcComplete, InactiveForm, CodimensionOne`。入口 `StructureCompetition.BinaryForms.CodimensionOne`。累计 151 份源清单 SHA-256 为 `50799d96826e9c0854f76ebdd22769d8e3c28475aef2e1ec743f89ec9894450e`。本批新增 13 次严格编译、44 项具名公理检查和 13 次逐模块重放均通过，累计 819 条具名证明。
+
+**BINARY-CODIM-ONE 命题及 §1。** `one_inactive_iff` 在不要求局部极大或接触平衡的前提下，双向刻画 \(d\ge3\)、谱归一、非常定、有 \(d\) 条不同临界线和 \(d-1\) 条接触线的二元型。恰为
+\[
+ P(t)=aT_d(b\cos(t-s)),\qquad |a|=1,\quad \cos(\pi/d)<b<1 .
+\]
+`cheb` 用乘径向因子的齐次三项递推定义，`cheb_cos` 与 `cheb_trace` 证明实际余弦表达。候选在整个参数区间可行。`saturated_harmonic` 对全部有 \(d\) 条接触线的非常定可行型给出最高谐波。
+
+**比较证明。** 把待考察的临界线放在半周期右端 \(s\)。其余 \(d-1\) 条接触线落在开区间 \((s-\pi,s)\)，与端点一起耗尽导数的根数，故相邻接触必交替。两个这样的型若在 \(s\) 处取值相同，且最右内接触符号相同，则差型在 \(s\) 至少二重为零。在先结束的一列交替点后加上另一列的末点。若两列同点结束，选择到右端之间一个差值非零的点，交换两型次序使符号相反。这样得到 \(d\) 个交替符号的测试点。差型在接触测试点取零就至少二重，其他变号间隙均强制内部零点。加上右端两重后，差型的根数至少 \(d+1\)，故两型相同。`ArcChain.rigid` 实现这一唯一性论证。由端点函数值选 \(b\)，并用末个内接触的符号选 \(a\)，与显式候选比较得正规形。全饱和情形取 \(b=1\)。
+
+**局部极大限制。** `balanced_one_inactive` 由网格奇偶条件和支集完备性直接推出有 \(d-1\) 条接触线的非常定平衡型必须为三次双轴。`no_single_inactive` 再用三次可行弧排除。未用所有局部极值均已分类这一结论反推正规形。独立的二次因子恒等式、最高谐波数量界和弧长估计按后续批次分别核验。
+
+## 第十三批 22 个模块
+
+`SecondKind, ChebDerivative, ChebDefect, ChebIdentity, TopAmplitude, BernsteinPhase, BernsteinGrid, Bernstein, SignedModes, ModeEnergy, FourierData, OrthogonalModes, Parseval, Integrated, ModeWeights, TopBound, TopTest, CosineThreshold, TopExclusion, ReflectedSum, RealModes, RealWeights`。入口 `StructureCompetition.BinaryForms.RealWeights`。累计 173 份源清单 SHA-256 为 `69ef0046330a4d34ad66e86bd27565ca96e4278d57de044cbb54490f3c2cc514`。新增 22 次严格编译、85 项具名公理检查和 22 次逐模块重放均通过，累计 904 条具名证明。
+
+**BINARY-CODIM-ONE 式 (1)。** 先由第十二批的独立正规形引入第二类 Chebyshev 齐次型，再对显式余弦求导。令 \(Y\) 为垂直于所选临界线的单位线性型，\(I=x^2+y^2\)。`inactive_identity` 给出次数为 \(d-1\) 的 \(Q\) 及
+\[
+ G=YQ,\qquad I^d-P^2=Q^2(Y^2/d^2+cI),\qquad c=(1-b^2)/(d^2b^2)>0 .
+\]
+`cheb_quadratic_positive` 验证二次因子在整个单位圆上为正。这里 \(b\) 是正规形中 Chebyshev 自变量的缩放因子。复点 \(i\) 处取值的递推给 `cheb_amplitude`，最高谐波振幅恰为 \(b^d\)。
+
+**§4 精细 Bernstein 界。** `bernstein` 对每个次数 \(d>0\) 的可行型和每个角度证明 \(P^2+(P'/d)^2\le1\)。若某点违界，选带符号幅值绝对值大于一的最高谐波，使函数值和一阶导数同时吻合。差型在该点至少二重为零，在前一个开半周期有 \(d\) 个严格交替符号的测试点。内部变号强制至少 \(d-1\) 条额外零线，矛盾。此证明不要求临界点简单、已知局部极大或预先满足平衡条件。
+
+**§2 谐波权重与式 (3)、(4)。** `fourier_data` 以任意实纯幂展开构造 \(d+1\) 个共轭对称复系数。分别计算混合型的 Bombieri 配对和角导数。在 \(d+1\) 个等距射影采样点，不同的带符号频率 \(d-2j\) 的差对应非平凡单位根，故离散 Parseval 恒等式精确。将两端共轭项合并，`FourierData.cosines` 给余弦及相位展开。正频率振幅非负，常数项保留符号，权 \(b_j=a_j^2\)，常数项权为 \(2a_j^2\)。`energy_formula` 和 `integrated_real` 给
+\[
+  \frac{\|P\|_B^2}{2^{d-1}}=\sum_{j=0}^{\lfloor d/2\rfloor}\frac{b_j}{\binom dj},
+ \qquad \sum_j b_j\frac{1+(1-2j/d)^2}{2}\le1.
+\]
+第二式对可行型成立。取 \(C=d-2+2/d\)，内侧频率的加权代价至少为 \(C\)，最靠外的一对内侧频率取等。`top_control` 对所有 \(d\ge3\) 的可行型给最高振幅 \(a\le1\)，等号强制最高谐波。若平衡，则支撑性给 \(a\le\|P\|_B^2/2^{d-1}\)，`Balanced.top_bound` 得非谐波时 \(a\le1/(d-3+2/d)\)。`log_cos_increasing` 证实 \(x\log\cos(\pi/x)\) 在 \(x>2\) 上严格递增。于是 \(d\ge6\) 时 \(\cos^d(\pi/d)\ge27/64\)，`high_single_exclusion` 独立排除正好缺一条临界线的平衡型。

@@ -1,6 +1,6 @@
 module
 
 public import StructureCompetition.PencilSelection.FiniteCover
-public import StructureCompetition.PencilSelection.GenuineGuard
+public import StructureCompetition.PencilSelection.PenaltyIdentity
 
-/-! Analytic selections, simultaneous approximation and the two explicit test pencils. -/
+/-! Analytic pencils, obstructions for simultaneous readouts and the two-position penalty. -/

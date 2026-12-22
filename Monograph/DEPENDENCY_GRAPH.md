@@ -63,3 +63,5 @@
 [05-K14](KhanBounds/README.zh.md) 与 [05-CUT](CutRanks/README.zh.md) 共同使用 05-E 的代数独立域点。第一条逐门归一化并合并两个方向的强制行和末门取余。第二条以有理导子恢复系数变分，通过切口秩、前缀能量及高次移位约束得到超线性亏损。两条均允许任意中间升次与抵消。
 
 [07-QE 到 10-M-6b](../StructureCompetition/Lean/Audit/MOMENT_COMPARISON.zh.md) 由矩阵范数的量化表达、有限维锥约化、半代数投影和可行费用的根界推出 (13)，再接前批误差估计。零缺陷时谱分解保持成本。有限符号测试还给 [07-S](../StructureCompetition/Lean/Audit/SEMI_GEOMETRY.zh.md) 的截面与开放性。10-PS 的真实程序与 ThreeShared 的整空间旗障碍在 [10-PAIR](../StructureCompetition/Lean/Audit/PENCIL_GUARDS.zh.md) 合流。
+
+[第七章半代数证明链](../StructureCompetition/Lean/Audit/SEMI_GEOMETRY.zh.md) 中，07-S 经区间选择、向量选点、边界曲线给路径与局部连通。相对开放分块推出 07-C 的稳健输出稠密。由半代数投影、线性投影维数与截面分离给 07-G 的严格降维。07-C、07-G 接原有菜单支配和统一实现证明，得到 07-M。可用 `Presents` 和 `presentation_adaptive` 将半代数表示条件与各章原有比较接合。普通连续满射的下界和半代数表示的极限密度须区分。

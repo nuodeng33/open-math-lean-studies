@@ -1,5 +1,5 @@
 module
 
-public import StructureCompetition.BinaryForms.FixedEnergy
+public import StructureCompetition.BinaryForms.RealWeights
 
-/-! Critical binary forms, tensor distances and sharp quadratic or cubic improvement. -/
+/-! Binary forms, sharp improvement rates, codimension one and Fourier weights. -/

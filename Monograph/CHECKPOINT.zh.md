@@ -12,6 +12,8 @@ WSL Ubuntu 用户 nuodeng，~/mf25-4371/Lean 是专用编译副本。以 Windows
 
 ## 当前成果与下一个引理
 
+第二十一轮 chap21-lean.tar 的 SHA-256 为 a6b45a0edfa2bdb1504330949e3f898b12d4460f041e1de3a9d76e8a8ac12932。主工程 869 个模块、5,256 项公理打印、12,965 个本地声明与 869 项重放通过。半代数几何到 Minima，07-C、07-G、07-M 均已过四关。第九章到 RealWeights，第十章到 PenaltyIdentity。后续接 TranslatedMatrices、IsolatedGaps、余维一后段与双读出式 (9)。
+
 第二十轮 chap20-lean.tar SHA-256 为 d74961a95683d54a2296c3332bca5c98ed6600265f858d75e27e73cd0c83f083。主工程 757 个模块、4,732 条显式公理打印、11,919 个本地常量与 757 项导入重放通过。二元型到 FixedEnergy，铅笔到 FiniteCover 和 GenuineGuard，二阶矩与实投影到 SmallDefect 及 Growth，第七章半代数几何到 Strips。下一批接一般参数分量、Glaeser 稳定、表示极小值、双标记距离与余维一分类。
 
 第五章 [十四门起的上界](KhanBounds/README.zh.md) 通过四关，第三步 (4,3,2) 只需费用 5。10–13 门的特殊节省与整数筛另证。[切口秩](CutRanks/README.zh.md) 已严格重放 107+21 模块，后续无上限反向界接多尺度变分和自适应剖面。

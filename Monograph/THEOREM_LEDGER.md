@@ -53,8 +53,8 @@ P2 的 $n≥2$，实对称或复 Hermitian，实向量空间拓扑。有效输�
 
 |编号|来源|陈述与范围|Lean 声明|依赖与剩余义务|状态|
 |---|---|---|---|---|---|
-|07-C|R/C INTRINSIC §2 定理 1|上述半代数模型下，$R_f$ 有限个开且道路连通的分量，各分量闭像覆盖 $L$。|F `StructureCompetition.theorem1_component_isOpen_isPathConnected`、`StructureCompetition.theorem1_closed_outputs_cover`|局部道路连通性、有限性和稠密性仍需推出|条件完成 / 未查 / 待审|
-|07-G|R/C STABLE-CORE §1|始终以 $L$ 为底，每次取前次限制的逐点开放点。$dim L$ 步后稳定并等于最大开放限制 $M$。|F `StructureCompetition.glaeserIter_stabilizes_of_dim_drop`|建立具体半代数维数，证明初始坏像界和逐步严格降维|条件完成 / 未查 / 待审|
+|07-C|R/C INTRINSIC §2 定理 1|半代数参数、连续半代数输出，稳健分量有限、开、路连通，闭输出覆盖。任意策略族逐菜单满足误差比较。|`StructureCompetition.SemiGeometry.attainability`、`maximal_strategies`|07-QE、07-S、曲线选择、投影相对开放和原组件定理|已机验 / 标准子集 / 四关通过|
+|07-G|R/C STABLE-CORE §1|以原闭像 L 为底，Glaeser 迭代到其维数即稳定并等于最大开放限制 M。|`StructureCompetition.SemiGeometry.stabilization`、`stable_cover`|07-C、线性投影维数、相对内部、初始与逐轮严格降维|已机验 / 标准子集 / 四关通过|
 |08-R|R/C SYMMETRIC 导言|任意预算的有效像等于秩至多预算的轨迹，且为闭集。|F `StructureCompetition.RankOneAtom.range_effMap_eq_rankLocus`、`StructureCompetition.RankOneAtom.closure_range_effMap`|谱分解、秩次可加上界|已机验 / 标准三项 / 见有效模型盲审|
 |08-E|R/C SYMMETRIC §1 定理 1|$2≤m≤n$，鲁棒开放恰为非零独立列方向，分量按有序符号词共 $2^m$ 个，不同闭像为 $B_0,…,B_m$ 且各必需。|`StructureCompetition.RankOneAtom.robust_iff_independent`、`StructureCompetition.RankOneAtom.component_classification`、`StructureCompetition.RankOneAtom.component_count`|消元、同步换列及补谱|已机验 / 标准三项 / 见有效模型盲审|
 |08-L|同上|单槽有效映射相对其像为恒等且锥连通。$m>n$ 时鲁棒开放集连通，闭像为全空间。|`StructureCompetition.RankOneAtom.theorem1_one`、`StructureCompetition.RankOneAtom.theorem1_spare`|单槽满射及备用槽连通稠密|已机验 / 标准三项 / 见 P2 主结果盲审|
@@ -194,3 +194,11 @@ P2 的 $n≥2$，实对称或复 Hermitian，实向量空间拓扑。有效输�
 [10-PAIR](../StructureCompetition/Lean/Audit/PENCIL_GUARDS.zh.md) 对应 R/G PAIR-OBSTRUCTION §§1–4 及 §5 有理解例。`StructureCompetition.PencilSelection.pair_obstruction` 在弱标准对四项检验和整空间闭包障碍下给模 V 独立两向量的严格正距离。`pair_dichotomy` 另要求 $h≠0$。`shared_pair_dichotomy` 和 `genuine_feasible` 分别核对分离实例及可行实例。累计 150 源、929 项显式检查与重放，独立复核另计。
 
 [07-S](../StructureCompetition/Lean/Audit/SEMI_GEOMETRY.zh.md) 对应 R/C INTRINSIC §2 的纤维基础。任意半代数子集按最后一个实坐标作有限覆盖，`StructureCompetition.SemiGeometry.strips` 使每个截面序凸、投影对其像开放。依赖 07-QE 的有限导数闭包与中值定理，首批 6 源、23 项目标机验重放。
+
+[07-C、07-G、07-M](../StructureCompetition/Lean/Audit/SEMI_GEOMETRY.zh.md) · R/C INTRINSIC §2、STABLE-CORE §1。命名空间 `StructureCompetition.SemiGeometry`。对原模型的连续半代数图给出 `dense_robust`、`semi_robust`、`first_drop`、`later_drop`、`stabilization`。对所有连续半代数满射，`presentation_adaptive` 固定自适应极限，`simultaneous_minimum` 以同一实现对每个紧测试集和正整数 j 取得两种最小值，`strict_iff` 刻画严格优势。43 份业务源、171 条公开目标均通过。[分量复核](../StructureCompetition/Lean/Audit/SEMI_GEOMETRY_REFEREE.zh.md)和[分量复现](../StructureCompetition/Lean/Audit/SEMI_GEOMETRY_BLIND.zh.md)、[稳定核复核](../StructureCompetition/Lean/Audit/SEMI_STABLE_REFEREE.zh.md)和[稳定核复现](../StructureCompetition/Lean/Audit/SEMI_GEOMETRY_MINIMA_BLIND.zh.md)通过。PROPER-CORE 的无条件适当提升与同伦性质另列。
+
+[09-BF-12、13](../StructureCompetition/Lean/Audit/BINARY_FORMS.zh.md) 对应 R/C BINARY-CODIM-ONE §§1–2。前缀 `StructureCompetition.BinaryForms`。`one_inactive_iff` 在没有局部极值前提下刻画一条不活跃临界线的正规形，`saturated_harmonic` 处理全接触。`FourierData.energy_formula` 和 `integrated_real` 保留实频率权的常数项。累计 173 源、904 条公开目标通过。[独立重建](../StructureCompetition/Lean/Audit/BINARY_FORMS_RATES_BLIND.zh.md)覆盖至 CodimensionOne 151 源，后续未计入该次重建。
+
+[10-PAIR-8、10](../StructureCompetition/Lean/Audit/PENCIL_PENALTY.zh.md) 对应 R/G PAIR-OBSTRUCTION §§5–6。`StructureCompetition.PencilSelection.marked_comparison`、`penalty_identity`、`restricted_penalty` 由两项实际读出的系数恢复带半代数因子的比较和双标记闭包距离公式，保留缩放、平移和旧读出。190 源、1,176 条公开目标通过。全七门反向转移另属式 (9)。
+
+[05-CUT 独立数学审查](Audit/CUT_RANKS_REFEREE.zh.md) 和[独立重建](Audit/CUT_RANKS_BLIND.zh.md) 通过，外部 Lean 核查含实际前缀和后缀的变分上界。原稿各分项的证明路线见包说明。

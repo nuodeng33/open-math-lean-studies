@@ -1,5 +1,5 @@
 module
 
-public import StructureCompetition.SemiGeometry.Strips
+public import StructureCompetition.SemiGeometry.Minima
 
-/-! Finite covers by semialgebraic sets with open interval-fiber projections. -/
+/-! Semialgebraic components, maximal strategies and Glaeser stabilization. -/
