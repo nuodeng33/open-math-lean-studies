@@ -1,0 +1,15 @@
+$ python -B loss_four_critical32.py --full --line loss-four-conjugate32.json
+Seven equations and the unshifted square16 normalization verified.
+Jacobian at the endpoint, orders 10,11,12,13 and S6,S5,S4,S3 pivots checked.
+Derived F,G,J at weights 10,12,13 from the original endpoint
+All six inner coefficients and the missing first outer correction checked
+Inner resultant constant and common-root formulas checked
+All twelve rational leading blocks are invertible
+Test 0 degree 167 inner coefficients (0, 14406)
+Test 1 degree 168 inner coefficients (28040, 0)
+Even-degree example ('real points in each fiber', [1, 1, 1, 1, 1, 1, 1])
+Square-free degree 168 with exactly two real triples
+Infinite example identically zero, affine real branch
+Degree 168 vertical test (True, ('real points in each fiber', [1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1]))
+PASS
+exit 0

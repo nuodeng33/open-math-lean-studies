@@ -28,6 +28,11 @@ coefficients independently in the A closure. See the
 is at degree 25, [intersection length and signed tests](LOSS-SEVEN-32.md)
 cover further lines with eleven linear conditions. See the
 [independent signed and multiplicity audit](LOSS-SEVEN-32-AUDIT.md).
+In the [critical degree-28 case](LOSS-FOUR-CRITICAL-32.md) a norm
+of degree at most 168 and two trace signatures decide the parameter
+criterion. The [cofactor audit](LOSS-FOUR-AUDIT-32.md) gives an
+open family with exactly two selected high points, a family of
+entire lines, and a double real projection root with no real lift.
 
 [A signed intersection at the square of a shifted fourth power](CONSTANT-SQUARE-32.md)
 gives density one at $(Q^4+D)^2+E$ for every real $D$ and every
