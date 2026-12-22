@@ -220,3 +220,20 @@ with the actual weights, including unbounded ones. Scaling singleton
 generators down and their input weights up gives the counterexample
 to an unweighted rule. The exponent depends on the family and
 candidate directions, and this is a conditional comparison.
+
+## Shared readouts
+
+[SHARED-READOUT](SHARED-READOUT.md) uses the spherical zone theorem
+for a lower bound on arbitrary lists. The limit with a fixed common
+space follows from two singular values on a circle and compactness.
+The [individual realization](../MultiplicationBudget/general-degree/PENCIL-SELECTION.md)
+uses a certified weak point and two simple real root ends. The
+[obstruction](../MultiplicationBudget/general-degree/ONE-DIRECTION-SHARED.md)
+allows every ordered program including a fourth product of degree
+16 and a sixth product of degree 64. In the independent check the
+base points required special care. Both quadratic and linear
+directions can occur, and the perturbation identity controls all
+base points at once. The lower endpoint of six for individual
+targets is stated for general prescribed degree-44 outputs and
+same-degree approximation to a degree-24 member. No optimality
+of this particular pencil among all weak inverses is asserted.

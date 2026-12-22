@@ -37,6 +37,10 @@ variable parameters is part of the model.
   sufficient angular test and a least-degree sextic. Its products
   give a [weighted cube problem](WEIGHTED-CUBE.md) with exponentially
   many necessary strategies at exact coverage.
+* [Shared readout spaces](SHARED-READOUT.md) bounds the cost of a finite
+  library of computations. It applies to every selected weak factor
+  space in the [direction theorem](../MultiplicationBudget/general-degree/PENCIL-SELECTION.md),
+  with an exact leading constant under a common-space constraint.
 * [Proof and review ledger](AUDIT.md) records dependencies, review limits
   and open questions.
 
