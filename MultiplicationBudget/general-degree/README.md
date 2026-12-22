@@ -7,6 +7,12 @@ Write $\Delta(m)=m^2-d(m)$. A lower bound on $\Delta$ is an obstruction to appro
 
 [六门与七门实稠密性的独立判定](STATUS-67.zh.md) is a short guide in Chinese.
 
+[Two upper coefficients at degree 32](B-CUBE-32.md) give two sufficient
+inequalities for exact six-product evaluation. They cover more than
+99.9368 percent by volume of the centered monic unit coefficient box.
+The [translated even-variable chart](B-CONE-32.md) supplies the first
+interval certificate. The remaining region can still have interior.
+
 [Real circles at 32](SIX-CIRCLE.md) give two opposite oriented
 contributions. [Separate counts on the correction axes](SIX-ENDS.md)
 prevent a cancellation between the known ends alone if B has no
