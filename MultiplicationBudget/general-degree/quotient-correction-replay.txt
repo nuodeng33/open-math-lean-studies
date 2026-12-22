@@ -1,0 +1,19 @@
+$ python -B quotient_correction_arb.py
+row 17 h [-1.86157342397070331147260177197 +/- 7.84e-30] R11/h [0.0027720367596767631513212931 +/- 8.14e-29] Phi_t [0.25421089299666850775011484 +/- 5.11e-27]
+lower det [19524152.15476928406600 +/- 8.25e-15]
+upper det [-127570.775247035767216 +/- 5.05e-16]
+M -1 [-0.016580579765572105098931 +/- 7.29e-25]
+M 1 [-0.0165805797655721050989314 +/- 5.75e-26]
+nine-row minors 220
+row 3 h [0.61408061148502891568340927431 +/- 5.92e-30] R11/h [-0.2936335407130791556097768615 +/- 8.53e-29] Phi_t [-0.276596571860312460712324451 +/- 3.87e-28]
+lower det [848.061841764937719154 +/- 5.84e-19]
+upper det [-123633.6897336167449122 +/- 5.69e-17]
+M -1 [0.0086813142393220732198038 +/- 4.01e-26]
+M 1 [0.00868131423932207321980381 +/- 3.37e-27]
+nine-row minors 220
+exit 0
+
+$ python -B quotient_correction_forward.py
+slot 3 joint contraction, lower and upper determinants, residue signs, 220 complementary minors PASS
+slot 17 joint contraction, lower and upper determinants, residue signs, 220 complementary minors PASS
+exit 0
