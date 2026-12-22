@@ -75,3 +75,5 @@ python3 verify.py --jobs 3 --replay --report /tmp/mf25-lean-audit.json
 第二十一轮 9,459 项构建任务完成，表中含 BinaryForms 173、PencilSelection 190、SemiGeometry 43 个业务源。5,234 项打印依赖标准三公理，11 项只依赖 propext 和 Quot.sound，7 项只依赖 propext，4 项无公理。第七章完整的有限分量、稳健输出稠密性与维数下降均已纳入原始接口。详见[分量与稳定核](../StructureCompetition/Lean/Audit/SEMI_GEOMETRY.zh.md)。
 
 第 5 章 [Variations](Variations/README.zh.md) 以已验证的 128 模块核心为起点，另在空目录严格重建和重放 127 个实际依赖及 32 个本包模块。逐项检查 480 个常量，含定理常量 358、源码具名证明 156。只依赖标准三项子集。逐项记录 SHA-256 为 `f0f5811e9b057b401038ad313116681e6d809ee36806985beb569bc2fe5f20f6`，打包的审计清单为 `bff54fbd239abea64e2b82ca8418172feabc3d7f0470950add6a6ca95884eb1c`。独立审查还以原始实程序与恰次量词重述了子集计费和闭包障碍。
+
+第 5 章 [ShiftProfiles](ShiftProfiles/README.zh.md) 在已验证的核心外，另由源码重建并重放 158 个实际依赖和 36 个本包模块。核对 394 个本地常量，含 326 个定理常量、134 个具名证明，仅标准三公理的子集。逐项记录 SHA-256 为 `5f06ffb75e69f13a61fd98832ac32f5110abdd4c916b564202f631d4290edb75`，归档摘要和重跑命令见包说明。

@@ -209,3 +209,5 @@ $$
 \le\limsup\frac{(m^2-a(m))T}{m^2}\le 1.
 $$
 `obstruction` 在每个固定 $c<1/(16s)$、充分大 $m$ 和所有 $r≥m^2-cm^2/T$ 给恰 $r$ 次实输出的非零有理障碍。允许中间超次抵消。`order` 及 `deficit_theta` 证明缺口量级，不给 $D-d$ 的同阶下界。[独立数学审查](Audit/VARIATIONS_REFEREE.zh.md)及[盲审重建](Audit/VARIATIONS_BLIND.zh.md)通过。
+
+[05-HALF](ShiftProfiles/README.zh.md) 对照 R/G ADAPTIVE-HALF，命名空间 `MultiplicationBudget.ShiftProfiles`。对任意固定实数 $c<1/2$，存在仅依赖 $c$ 的起点，在其后所有 $m$ 及每个 $r≥m^2-cm^2/\log_2m$，`obstruction` 给出消去该次数全部至多 $m$ 门实输出的非零有理多项式。允许超次抵消。对每个 $d≤a≤D$，`bounds` 给出 $(m^2-a(m))\log_2(m)/m^2$ 的下极限至少 $1/2$，上极限至多 $1$。两条直接推论为 `adaptive_half` 与 `algebraic_half`。已通过[独立数学审查](Audit/SHIFT_PROFILES_REFEREE.zh.md)和[盲审重放](Audit/SHIFT_PROFILES_BLIND.zh.md)。
