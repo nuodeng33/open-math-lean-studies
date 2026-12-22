@@ -7,6 +7,13 @@ Write $\Delta(m)=m^2-d(m)$. A lower bound on $\Delta$ is an obstruction to appro
 
 [六门与七门实稠密性的独立判定](STATUS-67.zh.md) is a short guide in Chinese.
 
+[Local density on two quartic hypersurfaces](QUARTIC-DENSITY-67.md)
+holds outside explicit composition sets of codimensions 19 and 28.
+It includes a proof using just B at six. For every composition
+center the [thin regions and tangent hyperplanes](QUARTIC-WEIGHT-GROUPS.md)
+have density one. See the [order exchange](SWAP-REVIEW-44.md)
+and [integer certificates](NIL-GRADES-CHECK.md).
+
 [Boundaries at 44](WALL-FIELDS-44.md) gives six possible limits
 on a general separating boundary with bounded prefix and bounded
 terminal factors. It determines all tangent polynomial fields of

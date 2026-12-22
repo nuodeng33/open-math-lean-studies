@@ -20,13 +20,15 @@ Int = ct.c_longlong
 
 
 @contextmanager
-def compiled(source, trap):
+def compiled(source, trap, *, nil=False):
     compiler = (
         os.environ.get("QFACE_CXX") or shutil.which("clang") or shutil.which("g++")
     )
     if not compiler:
         raise RuntimeError("Set QFACE_CXX to a C++17 compiler with signed __int128.")
     flags = ["-std=c++17", "-O3", "-Wall", "-Wextra", "-fno-exceptions", "-fno-rtti"]
+    if nil:
+        flags.append("-DNIL_TARGET")
     if trap:
         flags += ["-fsanitize=undefined", "-fsanitize-trap=undefined", "-ftrapv"]
     if os.name != "nt":

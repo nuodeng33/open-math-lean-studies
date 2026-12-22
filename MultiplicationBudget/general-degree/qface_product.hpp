@@ -1,5 +1,5 @@
 // Slots 4i+k denote Z^i U^k, with U^4 = AA U^2 + BB U + CC.
-// Every input length here is 1 modulo 4.
+// NIL_TARGET sets U^4=0. Every input length here is 1 modulo 4.
 struct Poly {
   int n;
   Scalar a[D]{};
@@ -13,7 +13,11 @@ struct Poly {
     return *this;
   }
 };
+#if defined(NIL_TARGET)
+Scalar rhs[N]{};
+#else
 Scalar AA, BB, CC;
+#endif
 inline Poly mul(const Poly &a, const Poly &b) {
   if (a.n + b.n >= D || b.n % 4) {
     failed = true;
@@ -21,6 +25,11 @@ inline Poly mul(const Poly &a, const Poly &b) {
   }
   Poly o(a.n + b.n);
   for (int i = 0; i <= a.n; i++) {
+#if defined(NIL_TARGET)
+    for (int j = 0; j <= b.n; ++j)
+      if (i % 4 + j % 4 < 4)
+        o[i + j] += a[i] * b[j];
+#else
     int end = b.n;
     for (int j = 0; j <= end; j += 4) {
       Scalar v0 = a[i] * b[j];
@@ -57,6 +66,7 @@ inline Poly mul(const Poly &a, const Poly &b) {
         o[k] += AA * v2 + BB * v3;
       }
     }
+#endif
   }
   return o;
 }

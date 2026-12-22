@@ -1,17 +1,27 @@
 // Integer Taylor verification on a two-dimensional quartic parameter face.
-// Implementations need signed 128-bit integers. No floating point is used.
+// The nilpotent variant uses wider integers. No floating point is used.
 #if defined(_WIN32)
 #define API extern "C" __declspec(dllexport)
 #else
 #define API extern "C"
 #endif
+#if defined(NIL_TARGET)
+using I = __int128;
+using Big = _BitInt(256);
+static_assert(sizeof(I) == 16 && sizeof(Big) == 32);
+#else
 using I = long long;
 using Big = __int128;
 static_assert(sizeof(I) == 8 && sizeof(Big) == 16);
+#endif
 constexpr int DEG = 8, NC = (DEG + 1) * (DEG + 2) / 2;
 constexpr int no(int i) { return i * (i + 1) / 2; }
-constexpr int SHIFT = 50;
-constexpr I UNIT = I(1) << SHIFT, CAP = I(1) << 61;
+#if defined(NIL_TARGET)
+constexpr int SHIFT = 96, CAP_BIT = 121;
+#else
+constexpr int SHIFT = 50, CAP_BIT = 61;
+#endif
+constexpr I UNIT = I(1) << SHIFT, CAP = I(1) << CAP_BIT;
 static int ord = DEG;
 static bool failed;
 inline I check(Big x) {

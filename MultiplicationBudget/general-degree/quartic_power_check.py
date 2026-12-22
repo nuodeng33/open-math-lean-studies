@@ -150,10 +150,10 @@ def add(*terms):
     return out
 
 
-def model32(x, mul, jac):
+def model32(x, mul, jac, lead=0):
     h, p, j, k, v, t = x[:6]
-    H = {8: 1, 6: h, 5: v, 3: 5 * h * v / 2}
-    T = {12: 1, 10: -h / 2, 9: -v / 2, 7: -h * v / 2, 6: p, 5: j, 3: k}
+    H = {8: 1, 6: h, 5: v, 3: 5 * h * v / 2 + lead}
+    T = {12: 1, 10: -h / 2, 9: -v / 2, 7: -h * v / 2 + lead, 6: p, 5: j, 3: k}
     V = [H, {4: 1}, {2: 1}, {1: 1}, {0: 1}]
 
     def lin(i, lo):
@@ -193,7 +193,7 @@ def model32(x, mul, jac):
     return val, [[term(col.get(i, 0)) for col in cols] for i in SIXS]
 
 
-def model(x, abc, jac=False, zeta=0):
+def model(x, abc, jac=False, zeta=0, lead=0):
     """Formal multiplication by collecting U^4 through U^6 in each Z block."""
     a, b, c = abc
 
@@ -221,11 +221,11 @@ def model(x, abc, jac=False, zeta=0):
         }
 
     if len(x) == 25:
-        return model32(x, mul, jac)
+        return model32(x, mul, jac, lead)
     assert len(x) == 37
     h, p, j, k, v, t = x[:6]
-    H = {8: 1, 6: h, 5: v, 3: 7 * h * v / 3}
-    T = {12: 1, 10: -h / 3, 9: -v / 3, 7: -h * v / 3, 6: p, 5: j, 3: k}
+    H = {8: 1, 6: h, 5: v, 3: 7 * h * v / 3 + lead}
+    T = {12: 1, 10: -h / 3, 9: -v / 3, 7: -h * v / 3 + lead, 6: p, 5: j, 3: k}
     V = [T, H, {4: 1}, {2: 1}, {1: 1}, {0: 1}]
 
     def lin(i, lo, hi):

@@ -15,6 +15,10 @@ template <class Scalar> struct System {
     T[10] = -h / 2;
     T[9] = -v / 2;
     T[7] = -h * v / 2;
+#if defined(NIL_TARGET)
+    H[3] += 1;
+    T[7] += 1;
+#endif
     T[6] = x[1];
     T[5] = x[2];
     T[3] = x[3];
@@ -42,7 +46,12 @@ template <class Scalar> struct System {
     for (int j = 28; j >= 3; j--)
       if (j != 27 && j != 4)
         y[ix++] = Y[j];
+#if defined(NIL_TARGET)
+    for (int i = 0; i < N; ++i)
+      y[i] -= rhs[i];
+#else
     y[alt] -= x[5];
+#endif
     if (!J)
       return;
     Poly DM;
@@ -95,9 +104,18 @@ template <class Scalar> struct System {
   }
 };
 static bool guards(Series *X, I *r, I *out) {
+#if defined(NIL_TARGET)
+  Series g = X[0] * X[4] * 10 + 1;
+  I dv = check(10 * Big(ceilq(Big(X[0].mag()) * r[4] + Big(X[4].mag()) * r[0] +
+                    Big(r[0]) * r[4])));
+  out[1] = pos(g.a[0]) - g.variation() - dv;
+  out[2] = UNIT;
+  return !failed && out[1] > 0 && out[2] > 0;
+#else
   out[1] = pos(X[0].a[0]) - X[0].variation() - r[0];
   out[2] = pos(X[4].a[0]) - X[4].variation() - r[4];
   out[3] = pos(X[5].a[0]);
   return out[1] > 0 && out[2] > 0 && out[3] > 0;
+#endif
 }
 #include "qface_verify.hpp"

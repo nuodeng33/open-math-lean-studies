@@ -18,6 +18,10 @@ template <class Scalar> struct System {
     T[10] = -h / 3;
     T[9] = (a - v) / 3;
     T[7] = -h * v / 3 + xi / 4;
+#if defined(NIL_TARGET)
+    H[3] += 1;
+    T[7] += 1;
+#endif
     T[6] = x[1];
     T[5] = x[2];
     T[3] = x[3];
@@ -52,7 +56,12 @@ template <class Scalar> struct System {
     for (int j = 40; j >= 3; j--)
       if (j != 39 && j != 4)
         y[ix++] = Y[j];
+#if defined(NIL_TARGET)
+    for (int i = 0; i < N; ++i)
+      y[i] -= rhs[i];
+#else
     y[alt] -= x[5];
+#endif
     if (!J)
       return;
     // Transposed derivative. Z here denotes F + beta G, not a slot basis
@@ -127,9 +136,18 @@ template <class Scalar> struct System {
 };
 
 static bool guards(Series *X, I *r, I *out) {
+#if defined(NIL_TARGET)
+  Series g = X[0] * X[4] * 77 + 9;
+  I dv = check(77 * Big(ceilq(Big(X[0].mag()) * r[4] + Big(X[4].mag()) * r[0] +
+                    Big(r[0]) * r[4])));
+  out[1] = pos(g.a[0]) - g.variation() - dv;
+  out[2] = X[21].a[0] - X[21].variation() - r[20];
+  return !failed && out[1] > 0 && out[2] > 0;
+#else
   out[1] = pos(X[0].a[0]) - X[0].variation() - r[0];
   out[2] = pos(X[4].a[0]) - X[4].variation() - r[4];
   out[3] = X[21].a[0] - X[21].variation() - r[20];
   return out[1] > 0 && out[2] > 0 && out[3] > 0;
+#endif
 }
 #include "qface_verify.hpp"

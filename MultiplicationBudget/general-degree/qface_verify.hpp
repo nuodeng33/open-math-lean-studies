@@ -6,15 +6,27 @@ static I M[N][N], RR[N][N];
 static I load_inputs(const I *x, const I *p, Series X[(N + 1)],
                      System<Series> &eq) {
   failed = false;
+#if defined(NIL_TARGET)
+  for (int i = 0; i < N; ++i) {
+    for (int j = 0; j < 3; ++j)
+      eq.rhs[i].a[j] = check(p[3 * i + j]);
+    eq.rhs[i].mag();
+  }
+#else
   Series *co[3] = {&eq.AA, &eq.BB, &eq.CC};
   for (int i = 0; i < 3; i++) {
     for (int j = 0; j < 3; j++)
       co[i]->a[j] = check(p[3 * i + j]);
     co[i]->mag();
   }
+#endif
   for (int i = 0; i < (N + 1); i++)
     X[i].a[0] = check(x[i]);
+#if defined(NIL_TARGET)
+  return !failed && x[FIXED] == 0;
+#else
   return !failed && x[FIXED] != 0;
+#endif
 }
 
 API int proposal_jac(const I *x, const I *p, I *out) {
@@ -39,7 +51,7 @@ API int certify(const I *x, const I *p, const I *B, I *out) {
     Big a = 0;
     for (int j = 0; j < N; j++)
       a += pos(check(B[N * i + j]));
-    if (failed || a >= (Big(1) << 63))
+    if (failed || a >= (Big(1) << (CAP_BIT + 2)))
       return -2;
   }
   // No accuracy hypothesis on this predictor. Reset for verification below.
@@ -101,7 +113,7 @@ API int certify(const I *x, const I *p, const I *B, I *out) {
     Big e = 0, sum = 0;
     for (int j = 0; j < N; j++) {
       sum += RR[i][j];
-      if (sum >= (Big(1) << 64))
+      if (sum >= (Big(1) << (CAP_BIT + 3)))
         return -6;
       e += Big(RR[i][j]) * Y[j].mag();
     }
@@ -110,8 +122,13 @@ API int certify(const I *x, const I *p, const I *B, I *out) {
   if (failed)
     return -7;
   // The derivative handles all linear dependence on the error.
+#if defined(NIL_TARGET)
+  // A target is constant in the error variables and has no nonlinear part.
+  System<Dev> nonlinear{};
+#else
   System<Dev> nonlinear{Dev(eq.AA.mag(), 0, 0), Dev(eq.BB.mag(), 0, 0),
                         Dev(eq.CC.mag(), 0, 0)};
+#endif
   Dev Z[(N + 1)], W[N];
   for (int i = 0; i < (N + 1); i++)
     Z[i] = Dev(X[i].mag(), 0, 0);
