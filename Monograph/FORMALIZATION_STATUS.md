@@ -9,6 +9,7 @@
 - [逐文件原始公理清单](lean-audit.json) 中 P0、P1、P3 原审计、P2、ABC、P3 增量、三次族、网格、有理求解、相变分别 39、53、52、498、38、169、344、95、34、181 条，合计 1,503 条。仅含标准三公理的子集。数量含辅助引理和定义。P2、P3 增量、三次族、网格、有理求解与相变自动列举公开 theorem 和 lemma，其他组采用显式目标列表，仍需核对作者声明覆盖。独立第六章的七条条件引理已在下方的连接包内重新验证。
 - 新增 Lean.collectAxioms 对导入的全部本地常量逐一检查，含私有和生成项。共 4,639 项，其中内核标为 theorem 的常量 3,798 项。按模块的数量与公理并集见报告的 environment。扫描模块集合与逐源检查及重放集合完全相同。此统计不代表原稿命题数。
 - [第一章迁移](Legacy4371/README.zh.md) 在独立包中构建与重放 128 个模块，逐项打印 4,086 个常量的公理。[预算连接包](Legacy4371/Connections/README.zh.md) 另重放 18 个模块、456 个常量，含 7 个原有局部凸性引理。[33 维定量包](Refinements/README.zh.md) 另经 12 模块重放、241 个常量公理逐项比对。[系数子式](Minors/README.zh.md) 另经 8 模块重放及 782 个常量的逐项比对。历史声明与原稿定量证书的边界见 [迁移记录](MIGRATION_STATUS.md)。
+- [逐历史分类](Histories/README.zh.md) 重放 23 模块、447 个常量。[原始图、射线与查询](Extensions/README.zh.md) 重放 8 模块、460 个常量。[首一 16 次构造](EvenAnchor/README.zh.md) 重放 8 模块、171 个常量。各包都从固定核心出发，复验命令见各自说明。
 - 四个固定 Git 树、旧工程依赖图、ABC 清单均已复算。全书其余材料未据此认定通过。
 
 ## 在新检出中复算
@@ -30,3 +31,5 @@ python3 verify.py --jobs 3 --replay --report /tmp/mf25-lean-audit.json
 [三次族独立盲审](../StructureCompetition/Lean/Audit/CUBIC_BLIND.zh.md) 针对第八轮冻结输入的 101 个相关模块。另见第九轮 [整数搜索](../StructureCompetition/Lean/Audit/ALGORITHM.zh.md) 与 [网格定理及反例](../StructureCompetition/Lean/Audit/SPACING.zh.md)。后两项未使用旧审查结果作为独立验收。
 
 [第十轮的数学复审](../StructureCompetition/Lean/Audit/GRID_ARITHMETIC_REFEREE.zh.md) 核对了网格、路径、搜索、[可执行精确判号](../StructureCompetition/Lean/Audit/ARITHMETIC.zh.md) 和相变的极限函数，尚需从离散游戏推得两种渐近律。额外推论以 [Bottleneck](../StructureCompetition/Lean/Audit/BOTTLENECK.zh.md) 的量词为准。
+
+[网格、算术和连续相变函数的独立复验](../StructureCompetition/Lean/Audit/GRID_ARITHMETIC_BLIND.zh.md) 覆盖第十轮中相关的 136 模块，未含后续新增模块。

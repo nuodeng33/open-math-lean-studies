@@ -37,3 +37,7 @@ python Monograph/Lean/check.py --lean lean
 ## 第一章定量补证
 
 [Refinements](Refinements/README.zh.md) 复用已验证的 4.37.1 核心，按目标闭立方分别给出残差分子 117354 和 2136 的原稿上界、预条件器精确范数、收缩、位移和原六门程序连接。逐行核对保持两组 33 维原数据，未改动旧工程。定量包的公理与重放单列。核心补审范围和未迁原件见[第三关记录](Audit/FOUNDATIONS_EXTENDED_REFEREE.zh.md)。
+
+## 第一章第二组原件及补证
+
+[Extensions](Extensions/README.zh.md) 独立迁入 34 权重图的两份原件、单项式普通射线及无约束六门查询，保存原始 Git blob 清单。旧版访问私有声明的语法改用模块制 `import all`。新切锥定义显式核验扰动趋零。新增两处连接分别把采样邻域接回系数、把精确次数开盒推广到所有自然数预算。另有 [Histories](Histories/README.zh.md) 的实际因子次数分类与 [EvenAnchor](EvenAnchor/README.zh.md) 的原稿系数子式，均为旧核外的新证明。
