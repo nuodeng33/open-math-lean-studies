@@ -32,6 +32,16 @@ cost even when every independent pair on the same pencil is obstructed.
 The six-product simultaneous cost is different from the scalar
 worst error at 32.
 
+A [sharp comparison using one sign](SIGNED-GLUING.md) bounds
+this shared six-product loss by two independently optimized
+five-product pairs. The scale is the smaller of the square root
+of the pair error and the error divided by the square root
+of an absolute octic residue. Both rates are attained. Without
+a common sign the [explicit pair](FIVE-JOINT.md#4-opposite-signs-which-exclude-all-alternative-positions-as-well)
+can fail even in closure. Separately, [one nested example at every
+budget](THREE-SHARED.md) has individual exact evaluation at $m$
+and shared cost $m+1$ even in closure.
+
 ## Exact degrees at a fixed budget
 
 The main question is the exact real same-degree boundary for arbitrary

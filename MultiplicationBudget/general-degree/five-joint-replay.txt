@@ -1,0 +1,13 @@
+$ python -B five_joint.py
+Pencil and both cubic equations verified.
+Two exact moving-prefix escapes verified.
+Both regularized escaping inverses have Jacobian 2.
+Pair guards: (-1, 1, 5/4, 0, -2, -1/2) 0 0 0 -1/4 -3/8
+exit 0
+
+$ python -B signed_gluing.py
+Square coordinates and independent quartic shifts verified.
+First quintic: 4*(t - 1)*(t + 1)*(r*t + 2*t**3 - 2*t - 1)
+Second limiting quintic: 2*(t - 1)*(t + 1)*(t**3 - t - 1)
+Pair guards: (-1, 1, 5/4, 0, -2, -1/2) 0 0 0 -1/4 -3/8
+exit 0
