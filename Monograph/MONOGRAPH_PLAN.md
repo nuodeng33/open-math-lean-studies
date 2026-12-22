@@ -36,7 +36,7 @@
 |7 内在竞态|C `INTRINSIC.md`、`STABLE-CORE.md`、`PROPER-CORE.md`|有限菜单与鲁棒开放定义，补半代数平凡化和坏像降维|表示不变性、全范数与扰动稳定、最小表示、紧纤维实现与同伦|
 |8 矩阵|C `SYMMETRIC.md`、`MATRIX-POLYNOMIAL.md`|P2 三种预算、两域、输入商与稳定核心，P3 误差阈值与见证|系数开集、分块拓扑，`CUBIC-MENUS.md`、`SPACING.md`、`CUBIC-TRANSITION.md` 的有限优化和相变|
 |9 张量与覆盖|C 全部 `BINARY-*.md`、`ANGULAR.md`、`WEIGHTED-CUBE.md`|二元模式与二元型分开，分清全局极值、局部极值和一阶平衡|余维一、渐近和有效界、偶径向与三次鞍点、六次阈值及指数覆盖|
-|10 应用|C `SHARED-READOUT.md`、`MOMENT-COMPARISON.md`、`TRANSLATED-MATRICES.md`、`ISOLATED-GAPS.md`|先封闭真实读出空间族，区分逐目标与共享优化|G `THREE-SHARED.md`、`PENCIL-SELECTION.md`、`PAIR-OBSTRUCTION.md`、`SIGNED-GLUING.md`、`COMMON-LABEL.md`、`SCALED-INDEX-67.md`、`SECOND-JET.md`|
+|10 应用|C `SHARED-READOUT.md`、`MOMENT-COMPARISON.md`、`TRANSLATED-MATRICES.md`、`ISOLATED-GAPS.md`|真实读出闭包与 [10-X](../StructureCompetition/Lean/Audit/THREE_SHARED.zh.md) 已接通。继续二阶矩比较、平移矩阵和放宽模型|G `THREE-SHARED.md`、`PENCIL-SELECTION.md`、`PAIR-OBSTRUCTION.md`、`SIGNED-GLUING.md`、`COMMON-LABEL.md`、`SCALED-INDEX-67.md`、`SECOND-JET.md`|
 
 ## 审核尺度
 

@@ -51,3 +51,23 @@
 * 最后把能量增益转为比值下降，在非零点做径向归一化。可微性给原点附近线性的位移界，有限维范数比较把它换成 Frobenius 预算。常数可依赖给定张量，预算的全称量词保留。
 
 第二批逐源编译及公开定理公理检查均已通过。第三次方的最优性例子和 §6 的稳定性估计不属于这 51 个模块的结论。
+
+## 第三批 7 个模块
+
+第三批在前两批的基础上新增 `Entry, Diagonal, CubeProbe, StarBound, CubicSharp, CubeFamily, CubeWitness`。入口为 `StructureCompetition.BinaryMode.CubeWitness`。累计 58 份文件的上述清单 SHA256 为 `c36b0702f4f83b3eba6cbd2f2e7cdf137b82918b9e36844e8c1036d388c003c0`。前三批 58 次逐源严格编译、317 个公开定理或引理的 `#print axioms` 及 58 次逐模块 `leanchecker -v` 均通过。三标准公理之外无依赖。
+
+**原文 §5 的锐性。** 取 \(T_0=e_0^{\otimes3}+e_1^{\otimes3}\)。Lean 的两个下标为 0 和 1。`exact_cubic_order` 在同一预算给 \(c\delta^3\) 的存在下界和 \(200\delta^3\) 的全称上界。后者允许所有实 \(2\times2\times2\) 张量，不要求对称、同范数或预先谱归一化。常数 200 无最优性主张。
+
+设 \(\|A-T_0\|_F\le\delta\le1/2\)，\(\sigma=\|A\|_\sigma\)。每项坐标误差至多为 \(\delta\)，且 \(\sigma\le1+\delta\)。在任一对角项 \(a=A_{iii}\) 的三个单下标邻居 \(x,y,z\) 上作原稿的三向测试，记 \(S=x^2+y^2+z^2\)。三项双变项的绝对值各至多 \(\delta^3\)，三变项的绝对值至多 \(2\delta^3\)。三条测试向量长度的积 \(r\) 满足
+\[
+ r\le(1+r^2)/2\le1+S/2+2\delta^3,
+ \qquad a+S-5\delta^3\le \sigma r.
+\]
+这给 \(\sigma-a\ge S/2-11\delta^3\)，配合 \(\sigma+a\ge2-2\delta\) 得 \(a^2+S\le\sigma^2+25\delta^3\)。两组共八个坐标恰好无重无漏。于是 \(\|A\|_F^2\le2\sigma^2+50\delta^3\)，而 \(\|A\|_F^2\ge1/4\)，推出所述比值上界。
+
+`cube_witness` 另给出原文显式路径。令 \(P=x_0y_0+x_1y_1,\ Q=x_0y_0-x_1y_1,\ W=x_0y_1-x_1y_0\)。在原输出坐标取
+\[
+ \tfrac12\sqrt{1+t}\,P(e_0+e_1)
+ +\tfrac12\frac{\sqrt{1-t}\,Q+t\sqrt{1+t}\,W}{\sqrt{1+t^2}}\,(e_0-e_1).
+\]
+路径在零点解析，零值为 \(T_0\)。对整个 \(|t|\le1\) 有谱范数至多一，平方 Frobenius 范数恰为 \(2+2t^3/(1+t^2)\)。

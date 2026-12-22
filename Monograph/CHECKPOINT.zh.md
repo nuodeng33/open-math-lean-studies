@@ -12,7 +12,9 @@ WSL Ubuntu 用户 nuodeng，~/mf25-4371/Lean 是专用编译副本。以 Windows
 
 ## 当前成果与下一个引理
 
-第十五轮 chapter10b-lean.tar 的 SHA-256 为 8bbe109699accdff6c39b6efc164c966efec36e172517168cb3b0576d244bd86。主工程 350 模块、2,425 项打印和 6,837 项本地声明及 350 项重放通过。第九章已到 CubicDescent，第十章到 PencilSelection.Sequence 和 ThreeShared.Individual。下批合并 10-X 完整上下界与 09-BM 的锐性例。
+第十六轮 chapter10c-lean.tar 的 SHA-256 为 070eae17578bd2cd66dc76b3c619d84b20f5f47cc09f89a338369fd81ccc013d。主工程 392 模块、2,728 项公理打印和 7,671 项本地声明及 392 项重放通过。[10-X](../StructureCompetition/Lean/Audit/THREE_SHARED.zh.md) 的任意预算结论已过四关，第三关独立核对实际乘积消元，第四关独立复建和重放 83 个模块。第九章已到 CubeWitness，第十章铅笔到 Sixth。下一批接双实输入稳定性、一般射影方向与两锥的二阶矩比较。
+
+第十五轮 chapter10b-lean.tar 的 SHA-256 为 8bbe109699accdff6c39b6efc164c966efec36e172517168cb3b0576d244bd86。主工程 350 模块、2,425 项打印和 6,837 项本地声明及 350 项重放通过。第九章已到 CubicDescent，第十章到 PencilSelection.Sequence 和 ThreeShared.Individual。
 
 第一章 [RealDegrees](RealDegrees/README.zh.md) 已对 5 门 15–17、6 门 21–28 共 11 组精确目标完成严格编译和导入重放。[逐次数汇总](Spectra/README.zh.md) 已从新目录复建重放 26 个依赖和本包 7 模块，并通过独立数学审查和盲审。Generic32 正在移植 R 的共同开集、五重根切片、两条实分支、实因子下降。保留全部非零条件。
 

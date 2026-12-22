@@ -2,12 +2,12 @@
 
 本轮由 Grokbot 提交 ef465471 新建隔离工作树。十章尚未验收。先看 [命题台账](THEOREM_LEDGER.md)、[P2 分项表](../StructureCompetition/Lean/Audit/STATUS_SYMMETRIC.md)、[ABC 清单](ABC/README.md)、[增量稿](RESEARCH_DELTA.zh.md)。
 
-## WSL Ubuntu，2026-12-22，第十五轮，全尺寸局部定理、立方下降和嵌套族个体上界
+## WSL Ubuntu，2026-12-22，第十六轮，任意预算的共享成本下界、有限菜单与立方下降锐性
 
 - Lean 4.37.1，commit 6be762c4573d467cf3159beda61a8e74cc269a36。Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf，连同其他八个依赖核对实际 HEAD。
-- 空项目构建目录，复用锁定外部包及 Mathlib 官方缓存。默认目标 StructureCompetition、Audit、MonographABC，Audit 直接导入 AxiomsSymmetric、AxiomsExtensions、AxiomsCubic、AxiomsSpacing、AxiomsCubicArithmetic、AxiomsCubicTransition、AxiomsSharedReadout、AxiomsBinaryMode、AxiomsPencilSelection 和 AxiomsThreeShared。350 个本项目模块通过构建和逐文件 --trust=0。内核从各模块导入环境重放 350 项成功，未从空内核重放全部外部依赖。
-- [逐文件原始公理清单](lean-audit.json) 中 P0、P1、P3 原审计、P2、ABC、P3 增量、三次族、网格、有理求解、相变、共享读出、双实输入、铅笔、嵌套族分别 39、53、52、498、38、283、344、95、76、242、201、283、166、55 条，合计 2,425 条。仅含标准三公理的子集。数量含辅助引理和定义。P2、P3 增量、三次族、网格、有理求解、相变、共享读出、双实输入、铅笔与嵌套族自动列举公开 theorem 和 lemma，其他组采用显式目标列表，仍需核对作者声明覆盖。独立第六章的七条条件引理已在下方的连接包内重新验证。
-- 新增 Lean.collectAxioms 对导入的全部本地常量逐一检查，含私有和生成项。共 6,837 项，其中内核标为 theorem 的常量 5,535 项。按模块的数量与公理并集见报告的 environment。扫描模块集合与逐源检查及重放集合完全相同。此统计不代表原稿命题数。
+- 空项目构建目录，复用锁定外部包及 Mathlib 官方缓存。默认目标 StructureCompetition、Audit、MonographABC，Audit 直接导入 AxiomsSymmetric、AxiomsExtensions、AxiomsCubic、AxiomsSpacing、AxiomsCubicArithmetic、AxiomsCubicTransition、AxiomsSharedReadout、AxiomsBinaryMode、AxiomsPencilSelection 和 AxiomsThreeShared。392 个本项目模块通过构建和逐文件 --trust=0。内核从各模块导入环境重放 392 项成功，未从空内核重放全部外部依赖。
+- [逐文件原始公理清单](lean-audit.json) 中 P0、P1、P3 原审计、P2、ABC、P3 增量、三次族、网格、有理求解、相变、共享读出、双实输入、铅笔、嵌套族分别 39、53、52、498、38、283、344、95、76、242、201、317、318、172 条，合计 2,728 条。仅含标准三公理的子集。数量含辅助引理和定义。P2、P3 增量、三次族、网格、有理求解、相变、共享读出、双实输入、铅笔与嵌套族自动列举公开 theorem 和 lemma，其他组采用显式目标列表，仍需核对作者声明覆盖。独立第六章的七条条件引理已在下方的连接包内重新验证。
+- 新增 Lean.collectAxioms 对导入的全部本地常量逐一检查，含私有和生成项。共 7,671 项，其中内核标为 theorem 的常量 6,075 项。按模块的数量与公理并集见报告的 environment。扫描模块集合与逐源检查及重放集合完全相同。此统计不代表原稿命题数。
 - [第一章迁移](Legacy4371/README.zh.md) 在独立包中构建与重放 128 个模块，逐项打印 4,086 个常量的公理。[预算连接包](Legacy4371/Connections/README.zh.md) 另重放 18 个模块、456 个常量，含 7 个原有局部凸性引理。[33 维定量包](Refinements/README.zh.md) 另经 12 模块重放、241 个常量公理逐项比对。[系数子式](Minors/README.zh.md) 另经 8 模块重放及 782 个常量的逐项比对。历史声明与原稿定量证书的边界见 [迁移记录](MIGRATION_STATUS.md)。
 - [逐历史分类](Histories/README.zh.md) 重放 23 模块、447 个常量。[逐历史查询](HistoryIndex/README.zh.md) 另重放 10 模块、213 个常量。[原始图、射线与查询](Extensions/README.zh.md) 重放 8 模块、460 个常量。[首一 16 次构造](EvenAnchor/README.zh.md) 重放 8 模块、171 个常量。[Taylor32 补证](TaylorProofs/README.zh.md) 从三个上游包取 13 模块重新构建重放，另重建重放 9 个本包模块、核对 410 个常量。[34 权重数值与邻域](Chart34Exact/README.zh.md) 单独重建重放 4 个实际依赖与 10 个本包模块。[复同次稠密性](ComplexChart/README.zh.md) 从空目录重建重放 4 个实际依赖与 7 个本包模块，核对本包 124 个常量。各包都从固定核心出发，复验命令见各自说明。
 - 四个固定 Git 树、旧工程依赖图、ABC 清单均已复算。全书其余材料未据此认定通过。
@@ -44,6 +44,8 @@ python3 verify.py --jobs 3 --replay --report /tmp/mf25-lean-audit.json
 
 第一章 [11 张单项式图](RealDegrees/README.zh.md) 的 16 个模块用全新输出目录编译并逐一导入重放。855 项逐个核对公理，具名证明 79 条。独立反向区间复算 255 行、11 个负测试，结果摘要为 `7fe52c36a1fdf8fb4e13c4c53d8d5b5ee41d30173cc226f55fc14836fa0b2674`。
 
-[01-RD 第四关](Audit/REAL_DEGREES_BLIND.zh.md) 在独立环境核对 255 行、6,113 个差商区间，并重新构建和重放 16 个模块。[05-SEG 与 05-QB](BudgetAsymptotics/README.zh.md) 从新目录重建 1 个上游和本地 28 个模块，逐模块核对公理、导入重放。作者与第二套复建输出的 454 个本地常量逐项记录摘要均为 `9a973317703c1cfcaf0570f5ff1ba00dc1671a43df63023d35fb857693691aca`。数学语义审查与盲审不由这次复跑代替。
+[01-RD 第四关](Audit/REAL_DEGREES_BLIND.zh.md) 在独立环境核对 255 行、6,113 个差商区间，并重新构建和重放 16 个模块。[05-SEG 与 05-QB](BudgetAsymptotics/README.zh.md) 从新目录重建 1 个上游和本地 28 个模块，逐模块核对公理、导入重放。作者与第二套复建输出的 454 个本地常量逐项记录摘要均为 `9a973317703c1cfcaf0570f5ff1ba00dc1671a43df63023d35fb857693691aca`。其后[独立数学审查](Audit/BUDGET_ASYMPTOTICS_REFEREE.zh.md)和[独立复现](Audit/BUDGET_ASYMPTOTICS_BLIND.zh.md)通过。0.613 仍仅为整数长度的估计。
 
 [01-SPEC](Spectra/README.zh.md) 从核验核心开始，在同一新目录分别对 26 个实际导入和 7 个本包模块执行严格编译和逐项重放。90 个本地常量和 47 个具名证明的公理在允许范围。另有 [9 个公开接口复验](Audit/SPECTRA_BLIND.zh.md)。
+
+[10-X](../StructureCompetition/Lean/Audit/THREE_SHARED.zh.md) 在 R/G THREE-SHARED §5 所指的实际空间上完成。独立[第三关](../StructureCompetition/Lean/Audit/THREE_SHARED_REFEREE.zh.md)与[第四关](../StructureCompetition/Lean/Audit/THREE_SHARED_BLIND.zh.md)均通过。后者复建 Nested 的导入闭包 83 个模块，逐项重放并核对 1,857 项常量和 737 条具名打印。该范围含 20 个 ThreeShared 模块及其 172 个公开目标。第十六轮的整包审核另外包括 58 个 BinaryMode 模块与 34 个 PencilSelection 模块。

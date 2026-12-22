@@ -63,7 +63,7 @@ P2 的 $n≥2$，实对称或复 Hermitian，实向量空间拓扑。有效输�
 |08-P|R/C MATRIX-POLYNOMIAL 导言、§2|任意 $n≥1$ 的实对称或复 Hermitian 矩阵，正首项奇次实多项式，τ 为严格极值切分的闭值域覆盖实线最少数。全空间的最小闭像覆盖数为 $C(n+τ−1,n)$。|F `StructureCompetition.MatrixPolynomial.exact_global_strategy_count`|排序谱、区间见证、分量词双射，重放覆盖上界和下界|已机验 / 标准三项子集 / 见 P3 盲审|
 |09-B|R/C BINARY-CLASSIFICATION 导言|非零实二元齐次型 $d≥3$ 的圆周一致范数与 Bombieri 范数之比的局部极小，模正交变换和非零缩放，仅有 $Re(x+iy)^d$ 和偶次径向型，后者非全局。|待建|接触、循环符号界与例外三次轨道|未开始 / — / 待审|
 |09-A|R/C ANGULAR 导言、§1|保持输入的平面 proper 满射，两坐标同正次数齐次，按稳定规则在任意范数单位球面出现固定误差为正的最低次数为六。|待建|绕数、角振幅与稳定集，六次构造及低次排除|未开始 / — / 待审|
-|10-X|R/G THREE-SHARED §§1、5|取 §1 的 $W,G,T,H$。每个 $m≥6$，令 $X_m=W+span(GTH^{j−7}:7≤j≤m)$。则维数 $m+2$，每个目标可用至多 $m$ 门精确算出，共享及共享闭包成本均为 $m+1$。|待建|混合 Horner、前缀强制、极限第五空间、平方交集与紧性。共享闭包要在单位球面一致逼近|未开始 / — / 待审|
+|10-X|R/G THREE-SHARED §§1、5|取 §1 的 $W,G,T,H$。每个 $m≥6$，令 $X_m=W+span(GTH^{j−7}:7≤j≤m)$。则维数 $m+2$，每个目标可用至多 $m$ 门精确算出，共享及共享闭包成本均为 $m+1$。|`StructureCompetition.ThreeShared.nested`、`strict_error`|专用两乘积恒等式、前缀强制、极限平方交集与紧性、七次必要条件。共享闭包在单位球面一致逼近|已机验重放 / 标准三项子集 / [三审](../StructureCompetition/Lean/Audit/THREE_SHARED_REFEREE.zh.md)及[盲审](../StructureCompetition/Lean/Audit/THREE_SHARED_BLIND.zh.md)通过|
 
 第六章新增候选 [06-JP56 至 06-TX56](RESEARCH_DELTA.zh.md) 另列，尚未验收。
 
@@ -138,3 +138,11 @@ P2 的 $n≥2$，实对称或复 Hermitian，实向量空间拓扑。有效输�
 [10-X-1 至 10-X-3](../StructureCompetition/Lean/Audit/THREE_SHARED.zh.md) · R/G THREE-SHARED §§1、5。对所有 $m≥6$，`StructureCompetition.ThreeShared.dim_targets`、`individual`、`joint` 在原始多项式模型证明维数 $m+2$、每个目标有 m 门程序且存在一套 $m+1$ 门公共程序。4 源、55 项公开目标已编译、核对标准公理并重放。下界及两次独立复审另列。
 
 [01-SPEC](Spectra/README.zh.md) · R/M README 第 168–172 行和 53f90cfff7cc298c0101556d4853dc8b110cabbc 的 G REAL-SPECTRA-67 §1。命名空间 `MultiplicationBudget.Spectra`。任意域上对 0 至 6 门，`possible_iff` 将可能次数归约到六门允许表并给出显式单项式程序。实系数下 `through_twenty_eight`、`six_pointwise`、`open_iff`、`identity_free_iff`、`dense_iff`、`universal_iff` 和 `dense_minima` 联立六门逐次数谱、开像、稠密与 29、30、31 的最小稠密预算。32 次保留实稠密及逐点全覆盖两个判定。依赖 01-RD、GeneralChain、四倍次数构造及核心 01-30、01-31、01-J、01-D。11 个 Connections 和 15 个 RealDegrees 模块全部重建重放，再核 7 个本包模块的 90 个常量与 [47 条具名证明](Spectra/DECLARATIONS.tsv)。标准公理子集，[第三关](Audit/SPECTRA_REFEREE.zh.md)、[第四关](Audit/SPECTRA_BLIND.zh.md)均通过。
+
+[09-BM-8](../StructureCompetition/Lean/Audit/BINARY_MODE.zh.md) · R/C BINARY-MODE §5。对两个正交对角项之和，`StructureCompetition.BinaryMode.exact_cubic_order` 在同一邻域给出三阶下降的存在下界和全张量三阶上界，`cube_witness` 核对原稿显式路径。58 个模块、317 个公开目标通过内核、标准公理和重放。
+
+[10-PS-4 至 10-PS-6](../StructureCompetition/Lean/Audit/PENCIL_OBSTRUCTION.zh.md) · R/G THREE-SHARED §2 的实乘积排除。前缀 `StructureCompetition.PencilSelection`。由移动行表与七次式排除第二实方向，`sixth_impossible` 容许两个因子都使用第五门，容许系数发散。34 个模块、318 个公开目标通过内核、标准公理和重放。独立复核见 10-X 的相应子链。
+
+[10-X-4 至 10-X-7](../StructureCompetition/Lean/Audit/THREE_SHARED.zh.md) · R/G THREE-SHARED §§1–3、5。前缀 `StructureCompetition.ThreeShared`。`fifth_intersection`、`no_flag`、`shared_costs` 给出全部嵌套例下界。`finite_flag` 证明 W、K、J 的共享和共享闭包成本分别为 7、8、9。`strict_error` 对每个正整数 j、每个足够大的完整系数空间以及其上任意实范数给出严格正的统一分离常数，所有目标均可自适应精确计算的结论针对嵌套族。总入口 `nested` 仅要求 $m≥6$。20 个模块、172 个公开目标通过内核、标准公理和重放，四关已过。其余个体内部性和 §4 扰动另列。
+
+05-SEG、05-QB 的[第三关](Audit/BUDGET_ASYMPTOTICS_REFEREE.zh.md)及[第四关](Audit/BUDGET_ASYMPTOTICS_BLIND.zh.md)已通过，05-R 的布线前提仍保留。

@@ -68,16 +68,53 @@ public import StructureCompetition.BinaryMode
 #print axioms StructureCompetition.BinaryMode.spectral_nonneg
 #print axioms StructureCompetition.BinaryMode.spectral_le_iff
 
+-- CubeFamily.lean
+#print axioms StructureCompetition.BinaryMode.cube_family_apply
+#print axioms StructureCompetition.BinaryMode.cube_family_sq
+#print axioms StructureCompetition.BinaryMode.standard_apply
+#print axioms StructureCompetition.BinaryMode.cube_family_energy
+#print axioms StructureCompetition.BinaryMode.cube_curve_zero
+#print axioms StructureCompetition.BinaryMode.cube_curve_analytic
+#print axioms StructureCompetition.BinaryMode.cube_curve_energy
+
+-- CubeProbe.lean
+#print axioms StructureCompetition.BinaryMode.leaning_sq
+#print axioms StructureCompetition.BinaryMode.cube_probe
+#print axioms StructureCompetition.BinaryMode.cube_probe_bound
+#print axioms StructureCompetition.BinaryMode.leaning_product
+
+-- CubeWitness.lean
+#print axioms StructureCompetition.BinaryMode.cube_curve_product
+#print axioms StructureCompetition.BinaryMode.cube_curve_feasible
+#print axioms StructureCompetition.BinaryMode.cube_witness
+
 -- CubicDescent.lean
 #print axioms StructureCompetition.BinaryMode.smooth_energy
 #print axioms StructureCompetition.BinaryMode.smooth_radial
 #print axioms StructureCompetition.BinaryMode.radial_improvement
 #print axioms StructureCompetition.BinaryMode.cubic_descent
 
+-- CubicSharp.lean
+#print axioms StructureCompetition.BinaryMode.diagonal_energy_bound
+#print axioms StructureCompetition.BinaryMode.diagonal_energy_lower
+#print axioms StructureCompetition.BinaryMode.diagonal_gain_bound
+#print axioms StructureCompetition.BinaryMode.exact_cubic_order
+
 -- Defect.lean
 #print axioms StructureCompetition.BinaryMode.saturated_inner
 #print axioms StructureCompetition.BinaryMode.defect_linear
 #print axioms StructureCompetition.BinaryMode.defect_formula
+
+-- Diagonal.lean
+#print axioms StructureCompetition.BinaryMode.standard_inner
+#print axioms StructureCompetition.BinaryMode.diagonal_value
+#print axioms StructureCompetition.BinaryMode.diagonal_entry
+#print axioms StructureCompetition.BinaryMode.diagonal_spectral
+#print axioms StructureCompetition.BinaryMode.diagonal_energy
+#print axioms StructureCompetition.BinaryMode.diagonal_ne
+#print axioms StructureCompetition.BinaryMode.diagonal_ratio
+#print axioms StructureCompetition.BinaryMode.diagonal_nonglobal
+#print axioms StructureCompetition.BinaryMode.stars_partition
 
 -- Dimension.lean
 #print axioms StructureCompetition.BinaryMode.two_rows
@@ -86,6 +123,14 @@ public import StructureCompetition.BinaryMode
 #print axioms StructureCompetition.BinaryMode.hidden_unit_bound
 #print axioms StructureCompetition.BinaryMode.hidden_bound
 #print axioms StructureCompetition.BinaryMode.tie_exists
+
+-- Entry.lean
+#print axioms StructureCompetition.BinaryMode.spectral_sq_le_energy
+#print axioms StructureCompetition.BinaryMode.spectral_le_frobenius
+#print axioms StructureCompetition.BinaryMode.spectral_sub_bound
+#print axioms StructureCompetition.BinaryMode.entry_bound
+#print axioms StructureCompetition.BinaryMode.entry_dist
+#print axioms StructureCompetition.BinaryMode.entry_energy
 
 -- Even.lean
 #print axioms StructureCompetition.BinaryMode.quarterTurn_orthogonal
@@ -344,6 +389,9 @@ public import StructureCompetition.BinaryMode
 #print axioms StructureCompetition.BinaryMode.offset_D
 #print axioms StructureCompetition.BinaryMode.squeeze_inner
 #print axioms StructureCompetition.BinaryMode.omitted_fixed
+
+-- StarBound.lean
+#print axioms StructureCompetition.BinaryMode.star_bound
 
 -- Stationarity.lean
 #print axioms StructureCompetition.BinaryMode.controlled_feasible
