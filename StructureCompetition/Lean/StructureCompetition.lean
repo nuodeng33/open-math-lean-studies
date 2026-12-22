@@ -16,3 +16,4 @@ public import StructureCompetition.Spacing
 public import StructureCompetition.CubicArithmetic
 public import StructureCompetition.CubicTransition
 public import StructureCompetition.SharedReadout
+public import StructureCompetition.BinaryMode

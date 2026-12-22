@@ -22,7 +22,7 @@ python3 -B check_cubic_lean.py
 
 上例返回 `448 984 1552 2132 2709 3266 3777`。追加预算 6 会返回 `none`。证明从类型化输入开始，解析和格式化另作回归测试。Lean 默认采用递归平方消元。新增 `--dyadic` 采用原 Python 中的平方类合并及细化区间。程序的正确性不依赖两个独立实现的运行结果一致。这里没有验证 Python 解释器语义或代数数一般位复杂度。
 
-[交叉检查](../check_cubic_lean.py) 同时复核原有 Python 解法、穷举最短路径和两个可执行 Lean 算法，覆盖 600 个小规模游戏、5,100 个端点、27,800 条边及 1,200 条预算限制。另测 6 个大规模/边界例子和固定边 (0,5) 上 14/33 的等号及上下各 10⁻¹⁸。见[逐例输出摘要](CUBIC_EXACT.json)。标准内核证据见[审计入口](AxiomsCubicArithmetic.lean)，独立数学核对见[复审](GRID_ARITHMETIC_REFEREE.zh.md)，第四关另行登记。
+[交叉检查](../check_cubic_lean.py) 同时复核原有 Python 解法、穷举最短路径和两个可执行 Lean 算法，覆盖 600 个小规模游戏、5,100 个端点、27,800 条边及 1,200 条预算限制。另测 6 个大规模/边界例子和固定边 (0,5) 上 14/33 的等号及上下各 10⁻¹⁸。见[逐例输出摘要](CUBIC_EXACT.json)。标准内核证据见[审计入口](AxiomsCubicArithmetic.lean)，独立数学核对见[复审](GRID_ARITHMETIC_REFEREE.zh.md)，[第四关独立重建](DYADIC_BLIND.zh.md) 已通过。
 
 ## 08-AR-6 至 08-AR-9 · 按原稿方法判号
 

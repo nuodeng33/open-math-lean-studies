@@ -13,17 +13,18 @@
   },
   "sha256": {
     "Audit/Axioms.lean": "06987dbb4dd6db7732ab73c71c0b4750499831647ea7be78a781b68d0352e583",
+    "Audit/AxiomsBinaryMode.lean": "d7d3517765436a8658505be53ee697f6f77d23fe602a75b360e4f96373238fd2",
     "Audit/AxiomsCubic.lean": "cecfaab182c314934c322d8045f148abdad521be0a83af461221e13fca8458c2",
     "Audit/AxiomsCubicArithmetic.lean": "1a4556b24c6e5ae852bf8a76abb9a773c0007f9804b62aa86e5856c6624ab1bf",
     "Audit/AxiomsCubicTransition.lean": "443078c2ad991f7c73c413ba7bb01024587a6812bb490f163211ab358e3932c9",
     "Audit/AxiomsExtensions.lean": "049843d0a656e954f11fc9bdb19eda6e65957f7649f717bd47f22f778efd5475",
     "Audit/AxiomsMatrixPolynomial.lean": "0c73aaaf5e918bb7ef8aa2770a12f1be92db771768175ed87f54749f4667d93c",
-    "Audit/AxiomsSharedReadout.lean": "410036984d0bcbdaaabf6d2df0133e9f44c6654e8bc5e666cb7bf3e98e71f8ae",
+    "Audit/AxiomsSharedReadout.lean": "2ad10f8b7fe1f8ed9d44b6b98a1cafe789178fb3272c47cbc307ad16e0ba7fa8",
     "Audit/AxiomsSpacing.lean": "118770b1f4898ddb3ef1819c2607be7c1b9a524d7e5e14abb601d61286658dfa",
     "Audit/AxiomsStableCore.lean": "97d882c534ae7a1046a05de5a71998423bc47d41689ceec44b7c1388bf628fe2",
     "Audit/AxiomsSymmetric.lean": "57c9b073a55a58e81a9ce369ac7006cb4460de82eab08327bd7f11b14bb3d805",
     "Audit/Statements.lean": "6df5a60dc1a74d3171fdad6bc5ec6e177d351df4c812828c07ac8ad6aa5d9688",
-    "Audit.lean": "e9fa352e31d7f9538a1f92b8baadbadb3f2cdc601f29eea9f78d83d8a08c07d1",
+    "Audit.lean": "93cb6734738492383b802c5e6f5b5567e7adb6989648699ce94509c3a1058b7e",
     "MonographABC/FreeRowsWitness.lean": "0ce16f222ae655731b87a11eb01028f7b17df69acb4326470b11cf6ff7ca0f06",
     "MonographABC/OrderedChart.lean": "de96f726e9a69eab5dfbd03eb45232c1872175890057e97badcc4aa3563c99c4",
     "MonographABC/ReflectionFreeRows.lean": "f87adf85127a74806ff6143a7725962a4227305c2983002703ad9932925556f6",
@@ -33,6 +34,28 @@
     "MonographABC/WeightedParity.lean": "7dfc2b7e51d3fe4454390fd06d4d2e9fda1fa6651f39db04df39be55c2792306",
     "MonographABC.lean": "cc8c97fa85176791f468eacbcfb14330886fbdce74a5c50b929c3ae8708b7372",
     "StructureCompetition/Basic.lean": "5d0abfccfe525bd4b71f803a1290c63ebabdfedfc89e3aeb92d8ce13fe36bd45",
+    "StructureCompetition/BinaryMode/Augment.lean": "cfc890a929e6c7b7d158ac0cbbc0b96e16c7372946f861ea83d81612e7a125db",
+    "StructureCompetition/BinaryMode/Blocks.lean": "e72d76f3fdf6a42a006259c8c59ebabb64acfdc9eff9abcc860f9e55eabe3c6e",
+    "StructureCompetition/BinaryMode/Completion.lean": "bc09114e93757df56cedfc96d2356fa9604146a648200871c46d7e7dfc20a2f9",
+    "StructureCompetition/BinaryMode/Contacts.lean": "2f1f9a393c2e74b7cf861f00e2d9260be08f6312442edc0ee404f0e35a40e3e8",
+    "StructureCompetition/BinaryMode/Core.lean": "dc3100ac1c1982b15492631447a7b733c63ce771fb26a47cd2af9f2b781eebb5",
+    "StructureCompetition/BinaryMode/Defect.lean": "8d8e85fc321efed9bb6f126ee3434cb3e6c22fc96605e97429559d9c256319c9",
+    "StructureCompetition/BinaryMode/Even.lean": "6c89d9edb7128b3019bf723c97d1eb4ab6a523658d69b80339222fc081c739ba",
+    "StructureCompetition/BinaryMode/Frames.lean": "76e6a45d606e340f50c9116f689fe19db4d7b88295ff4d6d07ce1d1915e2eddb",
+    "StructureCompetition/BinaryMode/Global.lean": "592daebe37c20455ca095af2d3da857a93667b44bf53fafa8ecb19031d3d2641",
+    "StructureCompetition/BinaryMode/Interpolation.lean": "6c3259381a91d27cc4550095d6f957161a6119b9920acf792b131b1d43f5dacf",
+    "StructureCompetition/BinaryMode/LargeOutput.lean": "e9902298cce30d7f7c16b0aa1e41e0f981941ac741db22238d79b5f5b4f12722",
+    "StructureCompetition/BinaryMode/MixedBound.lean": "bc94ca93241387fb76a3ee2d76b9de165e56f534d57889919c5c0b0b54cf8b64",
+    "StructureCompetition/BinaryMode/Nearest.lean": "8a27090e16a71c575dc650a6a89c48636a10be091f4736600eda80f00564ede0",
+    "StructureCompetition/BinaryMode/OddBound.lean": "f5271932639ee8b4caf0108e44b319d5b4170c854cde61dcdb2d1f328144f68c",
+    "StructureCompetition/BinaryMode/OddModel.lean": "e8761542f63417152e578465d0aec6ab8d5992485e547e0f999865ad86db39ef",
+    "StructureCompetition/BinaryMode/PolarRow.lean": "15cbcee6eba29afb853e3b9b118f94713b3878846b1a30bf48a39db6abdde338",
+    "StructureCompetition/BinaryMode/Projection.lean": "3ed0af53c20c1c09316714238836b895a66bc723e449367b40395c03a76b8d1a",
+    "StructureCompetition/BinaryMode/Quadratic.lean": "83104a5a35a6079344fc737298958698ad59c02764795e4d2e54e9d5fe0fec66",
+    "StructureCompetition/BinaryMode/Saturation.lean": "c51fccb8306bea72d915a3d535f3254a25ed3988abb2ddf15e99c25407054f29",
+    "StructureCompetition/BinaryMode/Sharp.lean": "020c8d7a10eec05227892b49a10334f73712931c9aed114380d438af24f8a222",
+    "StructureCompetition/BinaryMode/SingularFrame.lean": "e8557a03b27d2ee6c03eb5f0fc05fa2c2861e18ee4c4d4498e3a263084eaeb81",
+    "StructureCompetition/BinaryMode.lean": "aa5a950ea90236774277038fb9816230e06e7660fd7a23f3b353079672d59445",
     "StructureCompetition/Components.lean": "c303585c15dbb53a002849f7ccb8975d955dfcbded5c27df7cb6316bf7a1075f",
     "StructureCompetition/CubicArithmetic/Algebraic.lean": "f22254525ef4b85a4e8d8f3b23450da2c43defcff4b1a0de9f5776d924ca5fd8",
     "StructureCompetition/CubicArithmetic/Clear.lean": "92c9e4e41899bb3a3ac2bdbc5cf4c8f8c668a0cb6effb8573ceb6212d40a12a3",
@@ -197,17 +220,31 @@
     "StructureCompetition/Perturbation.lean": "3eb651059e038f6bb7be3e105f5226ccc7fa1021356ce77d1e8b7dfd3513e853",
     "StructureCompetition/Presentation.lean": "69d1c3bedb2beda034d02c8e643580bc55837ad5825f0c4dec20a591278d829e",
     "StructureCompetition/SharedReadout/Angles.lean": "8b782f432da1e08d59e3aa92979a10f26a7b0d8ef2296ef82cdb2e1c3104389e",
+    "StructureCompetition/SharedReadout/Approximation.lean": "1635f596392d517ae0d6fcc7af759f77d68fcbe1d906b81880b5a5e5e116090f",
     "StructureCompetition/SharedReadout/Density.lean": "123481b08937c2d22969156fa90a9a1941f033a8e2d8b9e9396b38dfd47c2f66",
+    "StructureCompetition/SharedReadout/Distribution.lean": "1cb12e67507e8ed053999519cbb554ef0a4fec2c24dcfd041c68d3a543fe27c7",
     "StructureCompetition/SharedReadout/Envelope.lean": "cdf1b2b0ac74f9754d3252252c389022757d251844744185eaa616a39dc746de",
     "StructureCompetition/SharedReadout/Frame.lean": "c86e49cb8e709f8ab0c7da2d87e1e4fb67503ccd8efa87cc20238c942450a288",
     "StructureCompetition/SharedReadout/Grass.lean": "912123d3775528a3b169373ac26396bf6537b4965b52e0c9caed02476bca496a",
+    "StructureCompetition/SharedReadout/Inflation.lean": "601aad08afbe99618d7812c502da75cf59fba892dbdc6a2d1ad8c400339b7dbc",
+    "StructureCompetition/SharedReadout/LeadingUpper.lean": "7376542f9bebc6cf20d673f8cc18fdceae2b351f48787e8b1db30b828c087a82",
+    "StructureCompetition/SharedReadout/Limit.lean": "a975d450a41bfca5e2ba24a38a0652ebf21d819a9fdab61ea2bc6cdd9608ce95",
+    "StructureCompetition/SharedReadout/LocalMass.lean": "8e7c5f37723148c3049c51ce6a0fd9fc99fc4299d1f07751587cd4506f8cb41a",
     "StructureCompetition/SharedReadout/Lower.lean": "c57727e3a6600c196ecc21ea85b594b8b3c168950619dbaad786caafdb21c53c",
+    "StructureCompetition/SharedReadout/Mass.lean": "7e3b5cb53f9be8b6cadf0e3af4fe4a69d0ca7c9c00a171eabf8cf560b0bdcaaf",
+    "StructureCompetition/SharedReadout/MeasurableMesh.lean": "ded656a8a35ea4e71cd974caa612b883635a0d1b582c5fd1955e02cf22e8a8c6",
     "StructureCompetition/SharedReadout/Model.lean": "48a30cebe97406ea6426e40c15e84f330bc88f32093e8c00271190cf1c2d7962",
+    "StructureCompetition/SharedReadout/Norms.lean": "69768cb9c4d6dbbb56b2ee9b8c21d2e2bbf080d47b881c0620f148f249045e08",
     "StructureCompetition/SharedReadout/Optimize.lean": "8f9dd298bfd03fd8e0145cd393a926236f5c8ac9a833b7e6ff6ba2b4d43b5cd1",
+    "StructureCompetition/SharedReadout/Quantiles.lean": "adc37fb9b9495dea67b696cb4fd514a2b176869152684335f16a7143b423b870",
     "StructureCompetition/SharedReadout/Spectrum.lean": "3cc6a18f73e77383ab8ab371e07e289596f0f6ba1ff04835f64d67ae5e3de618",
+    "StructureCompetition/SharedReadout/Transport.lean": "ff8f66677fc718479f75a0e1033e18f9c0080594d15e76e90832491f172dc35f",
+    "StructureCompetition/SharedReadout/Universal.lean": "9efedb9e8edcdebf4bc83ee6fe9388167cc6194898c54fa28e2fbf77c94f7910",
     "StructureCompetition/SharedReadout/Upper.lean": "0e9331b5571a3a6bbb9045e20df45be9c362558f8cd6c0ea3060dab9ad4f2927",
+    "StructureCompetition/SharedReadout/Weak.lean": "5516768a6056d84a198ad7a075799bbe37f4260bb0b984ca2ffe90c67a229c34",
+    "StructureCompetition/SharedReadout/WeightedCover.lean": "7b6ac3e0a8305d3f8b734945caf53cfdf2c3ef9306bce8beb7fd45472c6ab801",
     "StructureCompetition/SharedReadout/Zone.lean": "53887d65b134dd0ba9648a7c97ade0acdf466b227b04dc262725005a39a800a0",
-    "StructureCompetition/SharedReadout.lean": "b017d2d19549b14d29a57c2ed3b7a67c74d62beb0b30608c7f0b8ed92761b849",
+    "StructureCompetition/SharedReadout.lean": "c5536eb10bb9a0b11c8f21a73082310bfe286885ff97dcafbe826fc2df3874db",
     "StructureCompetition/Spacing/Confinement.lean": "8b70f952b0e48ed645a1cd5e12ba27d3c8599f10ef5d61ddab8f4540df514356",
     "StructureCompetition/Spacing/Core.lean": "d7b455c183f2f3c9b6e2c5a109fae8271cab9c49259a4a0bc185c9d83570ed29",
     "StructureCompetition/Spacing/Counterexample.lean": "c27c097d3c38ae560b19c965688dd89c698a2d278b4901ca1c309f2b2ba0b4f1",
@@ -271,17 +308,18 @@
     "StructureCompetition/Symmetric/SupportLift.lean": "ea1d25792405237b2c6268753648895f143df1becc3eabd7a3fec880e3b0a506",
     "StructureCompetition/Symmetric/Theorem1.lean": "43a7a6808d75b7c16b6555ee0159458182e3dff44ce4a73b8cb82c639884dbe5",
     "StructureCompetition/Symmetric.lean": "18d35204d76864c3d9ec7695e3408fe729ecb4de96b79a28e4af4f284e0d0115",
-    "StructureCompetition.lean": "ef74072700f0fc2a0c91e6bdd36889405e492422b72ef0f7be635d2a9c55e8a0",
+    "StructureCompetition.lean": "4a1d94ad4661f8b5d0f150b6b15e29f9d60e78bee7331736d92417df5da20cbf",
     "lakefile.toml": "c33a9c284172162a206fd25443df4e483736f703da0e70156cea1ea9d59a3f9c",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
     "lake-manifest.json": "73f3652fd83cfbc77796adecb06d33d43b0cde2ef36cb9beff2ea9d7515b59c4",
-    "verify.py": "bb2bd4cdb8b3eab894ab5f9fcd943ed1a386fb3632eed7832ba947a551cfc8b2",
+    "verify.py": "983184c81b2a6e6610cb5fbd38eb205ee94af45562b515fee24edcd480ec7cfd",
     "check_cubic_lean.py": "9990f7d09b2f6ef09b15fd8057188ee84ac7abf847486eb9ac145ff2df5c9d1c",
     "Audit/transition_referee.py": "4f1d0c607b8435ca49695eb5d638de2b752d746fe24d92dcbfd2b576c1cdd35a"
   },
   "replay_from_imports": [
     "Audit",
     "Audit.Axioms",
+    "Audit.AxiomsBinaryMode",
     "Audit.AxiomsCubic",
     "Audit.AxiomsCubicArithmetic",
     "Audit.AxiomsCubicTransition",
@@ -302,6 +340,28 @@
     "MonographABC.WeightedParity",
     "StructureCompetition",
     "StructureCompetition.Basic",
+    "StructureCompetition.BinaryMode",
+    "StructureCompetition.BinaryMode.Augment",
+    "StructureCompetition.BinaryMode.Blocks",
+    "StructureCompetition.BinaryMode.Completion",
+    "StructureCompetition.BinaryMode.Contacts",
+    "StructureCompetition.BinaryMode.Core",
+    "StructureCompetition.BinaryMode.Defect",
+    "StructureCompetition.BinaryMode.Even",
+    "StructureCompetition.BinaryMode.Frames",
+    "StructureCompetition.BinaryMode.Global",
+    "StructureCompetition.BinaryMode.Interpolation",
+    "StructureCompetition.BinaryMode.LargeOutput",
+    "StructureCompetition.BinaryMode.MixedBound",
+    "StructureCompetition.BinaryMode.Nearest",
+    "StructureCompetition.BinaryMode.OddBound",
+    "StructureCompetition.BinaryMode.OddModel",
+    "StructureCompetition.BinaryMode.PolarRow",
+    "StructureCompetition.BinaryMode.Projection",
+    "StructureCompetition.BinaryMode.Quadratic",
+    "StructureCompetition.BinaryMode.Saturation",
+    "StructureCompetition.BinaryMode.Sharp",
+    "StructureCompetition.BinaryMode.SingularFrame",
     "StructureCompetition.Components",
     "StructureCompetition.CubicArithmetic",
     "StructureCompetition.CubicArithmetic.Algebraic",
@@ -467,15 +527,29 @@
     "StructureCompetition.Presentation",
     "StructureCompetition.SharedReadout",
     "StructureCompetition.SharedReadout.Angles",
+    "StructureCompetition.SharedReadout.Approximation",
     "StructureCompetition.SharedReadout.Density",
+    "StructureCompetition.SharedReadout.Distribution",
     "StructureCompetition.SharedReadout.Envelope",
     "StructureCompetition.SharedReadout.Frame",
     "StructureCompetition.SharedReadout.Grass",
+    "StructureCompetition.SharedReadout.Inflation",
+    "StructureCompetition.SharedReadout.LeadingUpper",
+    "StructureCompetition.SharedReadout.Limit",
+    "StructureCompetition.SharedReadout.LocalMass",
     "StructureCompetition.SharedReadout.Lower",
+    "StructureCompetition.SharedReadout.Mass",
+    "StructureCompetition.SharedReadout.MeasurableMesh",
     "StructureCompetition.SharedReadout.Model",
+    "StructureCompetition.SharedReadout.Norms",
     "StructureCompetition.SharedReadout.Optimize",
+    "StructureCompetition.SharedReadout.Quantiles",
     "StructureCompetition.SharedReadout.Spectrum",
+    "StructureCompetition.SharedReadout.Transport",
+    "StructureCompetition.SharedReadout.Universal",
     "StructureCompetition.SharedReadout.Upper",
+    "StructureCompetition.SharedReadout.Weak",
+    "StructureCompetition.SharedReadout.WeightedCover",
     "StructureCompetition.SharedReadout.Zone",
     "StructureCompetition.Spacing",
     "StructureCompetition.Spacing.Confinement",
@@ -736,6 +810,646 @@
           "Quot.sound"
         ],
         "StructureCompetition.cubic_perturbation_counterexample": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "Audit/AxiomsBinaryMode.lean",
+      "axioms": {
+        "StructureCompetition.BinaryMode.extraRow_sq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.augmented_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.augmented_exact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.augmented_reduce": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.pullRight_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.stack_sq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.split_axis": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.completes_mono": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.completion_step": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.binary_completion": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.feasible_iff_completion": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.slice_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.tight_basis": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.aligned_defect": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.defect_identity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.contact_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.finrank_vec": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.finrank_domain": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.energy_basis": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.energy_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.basis_at": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.continuous_energy": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.energy_smul": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.energy_zero_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.frobenius_sq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.frobenius_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.in_unitPairs": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.unitPairs_nonempty": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.tests_compact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.spectral_isGreatest": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.exists_contact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.test_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.spectral_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.spectral_le_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.saturated_inner": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.defect_linear": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.defect_formula": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.quarterTurn_orthogonal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.complexStructure_orthogonal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.rectangular_orthogonal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.ordinary_orthogonal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.dim_pair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.combine_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.binary_sq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.combine_sq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.combine_orthogonal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.ratio_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.global_is_local": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.global_iff_ratio": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.global_iff_energy": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.ordinary_classification": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.odd_classification": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.odd_contacts": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.perpendicular_unit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.common_contact_factor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.frameMap_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.frameMap_sq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.frameMap_reconstruct": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.gram_interpolation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.energy_improves": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.local_obstruction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.large_improving_path": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.large_local_iff_global": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.remaining_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.axis_gap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.mixed_on_axis": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.mixed_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.rawRay_ne": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.ray_norm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.ray_inner": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.projection_test": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.nearest_family": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.unit_distance": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.pencil_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.odd_det": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.singular_direction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.zero_product": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.odd_energy_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.capacity_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.energy_capacity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.ratio_sq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.lower_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.oddTurn_orthogonal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.oddTurn_sq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.axis_unit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.oddSlice_orthogonal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.oddSlice_sq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.oddTensor_sq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.contact_inner_first": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.contact_inner_second": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.mixedRow_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.binary_frame": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.mixed_factor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.domain_inner_smul": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.domain_inner_sq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.pure_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.rankOne_unit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.projection_identity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.cone_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.contact_distance": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.nearest_iff_energy": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.nearest_projection": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.nearest_iff_contact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.spectral_product_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.discriminant_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.deficit_cauchy": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.remove_saturated": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.normalized": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.product_norm_formula": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.norm_on_product": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.energy_products": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.energy_deficit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.deficit_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.indexed_deficit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.product_deficit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.energy_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.spectral_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.energy_eq_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.orthogonal_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.orthogonal_spectral": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.oddTensor_spectral": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.oddTensor_energy": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.capacity_attained": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.ratio_attained": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.orthogonal_image_basis": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.complete_columns": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.BinaryMode.singular_frame": [
           "propext",
           "Classical.choice",
           "Quot.sound"
@@ -5775,6 +6489,66 @@
           "Classical.choice",
           "Quot.sound"
         ],
+        "StructureCompetition.SharedReadout.weighted_mass_tendsto": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.regular_of_finite": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.majorant_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.majorant_ge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.majorant_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.majorant_lipschitz": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.majorant_tendsto": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.majorant_mass": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.envelope_mass_weighted": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.envelope_mass": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.density_mass_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.density_mass_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
         "StructureCompetition.SharedReadout.sigma_nonneg": [
           "propext",
           "Classical.choice",
@@ -5841,6 +6615,46 @@
           "Quot.sound"
         ],
         "StructureCompetition.SharedReadout.density_near": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.ratio_iff_scale": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.optimal_tendsto_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.empirical_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.angular_shift": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.angular_neg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.empirical_shift": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.empirical_neg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.empirical_convergence_bounded": [
           "propext",
           "Classical.choice",
           "Quot.sound"
@@ -6005,6 +6819,76 @@
           "Classical.choice",
           "Quot.sound"
         ],
+        "StructureCompetition.SharedReadout.cellFactor_ge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.inflated_ge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.inflated_integrable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.inflated_mass": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.cell_center": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.weighted_mesh": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.width_of_mesh": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.leading_upper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.width_tendsto_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.family_limit_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.leading_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.leading_constant": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.leading_constant_of_finite": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.local_mass": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
         "StructureCompetition.SharedReadout.unit_maximizer": [
           "propext",
           "Classical.choice",
@@ -6031,6 +6915,66 @@
           "Quot.sound"
         ],
         "StructureCompetition.SharedReadout.width_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.mass_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.mass_continuous": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.mass_mean": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.mass_mono": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.mass_distance": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.mass_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.mass_mesh": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.cover_length": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.mass_cover_length": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.inflated_mesh": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.select_inflation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.measurable_mesh": [
           "propext",
           "Classical.choice",
           "Quot.sound"
@@ -6135,6 +7079,46 @@
           "Classical.choice",
           "Quot.sound"
         ],
+        "StructureCompetition.SharedReadout.feasible_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.normWidth_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.normWidth_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.feasible_of_menu": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.normWidth_upper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.normWidth_ambient": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.normWidth_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.reciprocal_order": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
         "StructureCompetition.SharedReadout.worst_stable": [
           "propext",
           "Classical.choice",
@@ -6171,6 +7155,31 @@
           "Quot.sound"
         ],
         "StructureCompetition.SharedReadout.width_zero_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.integral_gap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.integral_constant_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.mass_strict": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.mass_cells": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.density_locally_integrable": [
           "propext",
           "Classical.choice",
           "Quot.sound"
@@ -6241,6 +7250,61 @@
           "Quot.sound"
         ],
         "StructureCompetition.SharedReadout.incidence": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.loss_neg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.transport_center": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.transport_density": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.frame_invariant": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.universal_upper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.universal_limit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.total_invariant": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.optimal_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.universal_distribution": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.actual_distribution": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.actual_optimal_exists": [
           "propext",
           "Classical.choice",
           "Quot.sound"
@@ -6316,6 +7380,66 @@
           "Quot.sound"
         ],
         "StructureCompetition.SharedReadout.two_dimensional": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.density_measurable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.density_integrable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.angular_total": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.angular_integral": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.empirical_integral": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.weak_from_scale": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.weak_distribution": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.empirical_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.empirical_sum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.score_continuous": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.select_score": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.weighted_cover": [
           "propext",
           "Classical.choice",
           "Quot.sound"
@@ -9808,6 +10932,94 @@
       "axioms": {}
     },
     {
+      "source": "StructureCompetition/BinaryMode/Augment.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/BinaryMode/Blocks.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/BinaryMode/Completion.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/BinaryMode/Contacts.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/BinaryMode/Core.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/BinaryMode/Defect.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/BinaryMode/Even.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/BinaryMode/Frames.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/BinaryMode/Global.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/BinaryMode/Interpolation.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/BinaryMode/LargeOutput.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/BinaryMode/MixedBound.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/BinaryMode/Nearest.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/BinaryMode/OddBound.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/BinaryMode/OddModel.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/BinaryMode/PolarRow.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/BinaryMode/Projection.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/BinaryMode/Quadratic.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/BinaryMode/Saturation.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/BinaryMode/Sharp.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/BinaryMode/SingularFrame.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/BinaryMode.lean",
+      "axioms": {}
+    },
+    {
       "source": "StructureCompetition/Components.lean",
       "axioms": {}
     },
@@ -10464,7 +11676,15 @@
       "axioms": {}
     },
     {
+      "source": "StructureCompetition/SharedReadout/Approximation.lean",
+      "axioms": {}
+    },
+    {
       "source": "StructureCompetition/SharedReadout/Density.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/SharedReadout/Distribution.lean",
       "axioms": {}
     },
     {
@@ -10480,7 +11700,31 @@
       "axioms": {}
     },
     {
+      "source": "StructureCompetition/SharedReadout/Inflation.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/SharedReadout/LeadingUpper.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/SharedReadout/Limit.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/SharedReadout/LocalMass.lean",
+      "axioms": {}
+    },
+    {
       "source": "StructureCompetition/SharedReadout/Lower.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/SharedReadout/Mass.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/SharedReadout/MeasurableMesh.lean",
       "axioms": {}
     },
     {
@@ -10488,7 +11732,15 @@
       "axioms": {}
     },
     {
+      "source": "StructureCompetition/SharedReadout/Norms.lean",
+      "axioms": {}
+    },
+    {
       "source": "StructureCompetition/SharedReadout/Optimize.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/SharedReadout/Quantiles.lean",
       "axioms": {}
     },
     {
@@ -10496,7 +11748,23 @@
       "axioms": {}
     },
     {
+      "source": "StructureCompetition/SharedReadout/Transport.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/SharedReadout/Universal.lean",
+      "axioms": {}
+    },
+    {
       "source": "StructureCompetition/SharedReadout/Upper.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/SharedReadout/Weak.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/SharedReadout/WeightedCover.lean",
       "axioms": {}
     },
     {
@@ -10775,6 +12043,11 @@
       "theorem_constants": 0,
       "axioms": []
     },
+    "Audit.AxiomsBinaryMode": {
+      "constants": 0,
+      "theorem_constants": 0,
+      "axioms": []
+    },
     "Audit.AxiomsCubic": {
       "constants": 0,
       "theorem_constants": 0,
@@ -10900,6 +12173,200 @@
     "StructureCompetition.Basic": {
       "constants": 9,
       "theorem_constants": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.BinaryMode": {
+      "constants": 0,
+      "theorem_constants": 0,
+      "axioms": []
+    },
+    "StructureCompetition.BinaryMode.Augment": {
+      "constants": 18,
+      "theorem_constants": 16,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.BinaryMode.Blocks": {
+      "constants": 29,
+      "theorem_constants": 27,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.BinaryMode.Completion": {
+      "constants": 5,
+      "theorem_constants": 4,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.BinaryMode.Contacts": {
+      "constants": 9,
+      "theorem_constants": 8,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.BinaryMode.Core": {
+      "constants": 40,
+      "theorem_constants": 27,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.BinaryMode.Defect": {
+      "constants": 4,
+      "theorem_constants": 4,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.BinaryMode.Even": {
+      "constants": 16,
+      "theorem_constants": 12,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.BinaryMode.Frames": {
+      "constants": 35,
+      "theorem_constants": 28,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.BinaryMode.Global": {
+      "constants": 16,
+      "theorem_constants": 14,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.BinaryMode.Interpolation": {
+      "constants": 15,
+      "theorem_constants": 14,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.BinaryMode.LargeOutput": {
+      "constants": 6,
+      "theorem_constants": 6,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.BinaryMode.MixedBound": {
+      "constants": 12,
+      "theorem_constants": 11,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.BinaryMode.Nearest": {
+      "constants": 14,
+      "theorem_constants": 11,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.BinaryMode.OddBound": {
+      "constants": 28,
+      "theorem_constants": 26,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.BinaryMode.OddModel": {
+      "constants": 21,
+      "theorem_constants": 14,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.BinaryMode.PolarRow": {
+      "constants": 24,
+      "theorem_constants": 23,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.BinaryMode.Projection": {
+      "constants": 30,
+      "theorem_constants": 26,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.BinaryMode.Quadratic": {
+      "constants": 12,
+      "theorem_constants": 11,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.BinaryMode.Saturation": {
+      "constants": 14,
+      "theorem_constants": 14,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.BinaryMode.Sharp": {
+      "constants": 8,
+      "theorem_constants": 8,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.BinaryMode.SingularFrame": {
+      "constants": 3,
+      "theorem_constants": 3,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -12371,9 +13838,27 @@
         "propext"
       ]
     },
+    "StructureCompetition.SharedReadout.Approximation": {
+      "constants": 16,
+      "theorem_constants": 14,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "StructureCompetition.SharedReadout.Density": {
       "constants": 52,
       "theorem_constants": 31,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.SharedReadout.Distribution": {
+      "constants": 20,
+      "theorem_constants": 17,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -12407,9 +13892,63 @@
         "propext"
       ]
     },
+    "StructureCompetition.SharedReadout.Inflation": {
+      "constants": 17,
+      "theorem_constants": 15,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.SharedReadout.LeadingUpper": {
+      "constants": 3,
+      "theorem_constants": 3,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.SharedReadout.Limit": {
+      "constants": 5,
+      "theorem_constants": 5,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.SharedReadout.LocalMass": {
+      "constants": 4,
+      "theorem_constants": 3,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "StructureCompetition.SharedReadout.Lower": {
       "constants": 7,
       "theorem_constants": 7,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.SharedReadout.Mass": {
+      "constants": 18,
+      "theorem_constants": 17,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.SharedReadout.MeasurableMesh": {
+      "constants": 4,
+      "theorem_constants": 4,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -12425,9 +13964,27 @@
         "propext"
       ]
     },
+    "StructureCompetition.SharedReadout.Norms": {
+      "constants": 10,
+      "theorem_constants": 8,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "StructureCompetition.SharedReadout.Optimize": {
       "constants": 10,
       "theorem_constants": 9,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.SharedReadout.Quantiles": {
+      "constants": 6,
+      "theorem_constants": 5,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -12443,9 +14000,45 @@
         "propext"
       ]
     },
+    "StructureCompetition.SharedReadout.Transport": {
+      "constants": 6,
+      "theorem_constants": 6,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.SharedReadout.Universal": {
+      "constants": 14,
+      "theorem_constants": 14,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "StructureCompetition.SharedReadout.Upper": {
       "constants": 20,
       "theorem_constants": 18,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.SharedReadout.Weak": {
+      "constants": 17,
+      "theorem_constants": 13,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.SharedReadout.WeightedCover": {
+      "constants": 16,
+      "theorem_constants": 14,
       "axioms": [
         "Classical.choice",
         "Quot.sound",

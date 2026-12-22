@@ -12,3 +12,4 @@ import Audit.AxiomsCubicArithmetic
 import Audit.AxiomsCubicTransition
 import StructureCompetition.CubicArithmetic.Driver
 import Audit.AxiomsSharedReadout
+import Audit.AxiomsBinaryMode

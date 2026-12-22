@@ -216,7 +216,8 @@ if __name__ == '__main__':
                  Path('Audit/AxiomsSpacing.lean'): namespaced_targets('Spacing'),
                  Path('Audit/AxiomsCubicArithmetic.lean'): namespaced_targets('CubicArithmetic'),
                  Path('Audit/AxiomsCubicTransition.lean'): namespaced_targets('CubicTransition'),
-                 Path('Audit/AxiomsSharedReadout.lean'): namespaced_targets('SharedReadout')}
+                 Path('Audit/AxiomsSharedReadout.lean'): namespaced_targets('SharedReadout'),
+                 Path('Audit/AxiomsBinaryMode.lean'): namespaced_targets('BinaryMode')}
     for file, data in generated.items():
         if args.generate:
             file.write_text(data, encoding='utf-8', newline='\n')
