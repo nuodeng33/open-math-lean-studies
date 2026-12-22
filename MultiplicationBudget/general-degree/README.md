@@ -18,6 +18,13 @@ $X^{56}+\Pi_6$ and a uniform four-dimensional exterior at
 fixed higher entries. This bounds all four low coordinates of a
 possible joint miss simultaneously.
 
+[Two arbitrary corrections through degree eleven](TWIN-X.md)
+occur simultaneously in the real seven-product limit of history
+48. This gives every $(S^4+bS^2+f)^2+\Pi_{27}$ with $S$ monic
+centered of degree seven and $f\in\Pi_{11}$, and a full fifth-entry
+band at ordinary centers even with unbounded fourth-root shifts.
+An independent check uses the 23 unreduced equations.
+
 [Typical minimum costs](TYPICAL-COST.md) isolate the three possible
 extra costs. [Worst approximation on the unit sphere](WORST-ERROR.md)
 gives their equivalent zero-error tests, including all lower-degree
@@ -312,6 +319,13 @@ regions of exact attainment.
 $X^{56}+\Pi_6$ and a uniform four-dimensional exterior at
 fixed higher entries. This bounds all four low coordinates of a
 possible joint miss simultaneously.
+
+[Two arbitrary corrections through degree eleven](TWIN-X.md)
+occur simultaneously in the real seven-product limit of history
+48. This gives every $(S^4+bS^2+f)^2+\Pi_{27}$ with $S$ monic
+centered of degree seven and $f\in\Pi_{11}$, and a full fifth-entry
+band at ordinary centers even with unbounded fourth-root shifts.
+An independent check uses the 23 unreduced equations.
 
 [Typical minimum costs](TYPICAL-COST.md) identify the largest
 cost seen on an open set at each boundary degree with the least
