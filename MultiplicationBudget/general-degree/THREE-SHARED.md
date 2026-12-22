@@ -261,17 +261,17 @@ degree slice.
 
 For an infinite version use $W$ and a different continuation.
 For each $m\ge6$ take
-$
+$$
  X_6=W,\qquad P_j=GT H^{j-7}\quad(j\ge7),\qquad
  X_m=W+\langle P_7,\ldots,P_m\rangle .
-$
+$$
 The symbol $X_m$ denotes a real space of polynomials in $X$.
 Then
-$
+$$
  \dim X_m=m+2,\quad
  \sup_{f\in X_m} {\rm cost}(f)\le m,\qquad
  {\rm shared\ closure\ cost}(X_m)={\rm shared\ cost}(X_m)=m+1 .
-$
+$$
 In particular on each unit sphere the adaptive worst error is zero,
 while any fixed finite number of preselected programs with $m$
 products has strictly positive worst error. These statements
@@ -300,10 +300,10 @@ modulo $W$ with the added direction space:
   The degree 40 is missing as well.
 * At 32 the only possible direction is $AH$ up to lower terms.
   Subtracting the terms in degrees 32, 28, 26, 25 and 24 leaves
-  $
+  $$
        P_7-A(H+X^2+X)-A/4
                     =\tfrac14 X^{22}+O(X^{20}).
-  $
+  $$
   Row 22 is above every remaining pivot. This also verifies
   independence without a rank computation.
 
