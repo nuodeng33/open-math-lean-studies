@@ -7,6 +7,12 @@ Write $\Delta(m)=m^2-d(m)$. A lower bound on $\Delta$ is an obstruction to appro
 
 [六门与七门实稠密性的独立判定](STATUS-67.zh.md) is a short guide in Chinese.
 
+[Exact real windows for two six-product limits](QUARTIC-WINDOWS-32.md)
+handles the singular conic and arbitrary labels. For one family the
+gap has an endpoint of algebraic degree 17. Another family has a
+half-open gap. See the [independent double resultant](quartic_windows32_audit.py).
+These gaps apply only to the specified limiting programs.
+
 [Two odd coefficients at 32](ODD-EVEN-32.md) and
 [at 44](ODD-EVEN-44.md) give regular programs along all transverse
 arcs on the two quartic hypersurfaces outside their composition

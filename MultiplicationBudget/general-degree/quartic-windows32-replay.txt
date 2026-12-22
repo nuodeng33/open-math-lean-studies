@@ -1,0 +1,22 @@
+$ python -B quartic_windows32.py
+Common conic, centered B equations and C discriminant checked
+Leading coefficients, turn values and first three L coefficients checked
+B ordinary and transverse determinant at q=1: -5/2 -64
+B remainders modulo q^2-1/12: (-43073/248832)*x + (-380237/1492992) (-211351/576)*x + 79753/1296
+C ordinary and transverse determinant at q=1: 7/4 128
+C remainders modulo q^2-1/12: 2245/1728*x + 3373/41472 1009/6*x + (-280/3)
+The critical vertex gives a circle and the centered cubic
+Degree-seven slot and real fourth-product pivot checked
+Degree-17 upper endpoint strictly between 0.0757312606859426 and 0.0757312606859427
+B transverse determinant has no zero on either sheet for 0<u<1
+Critical half-open interval at h=3 checked
+Seven test cases including k=1/32 passed
+PASS
+exit 0
+
+$ python -B quartic_windows32_audit.py
+Two direct coefficient maps give the common conic and discriminant test
+Degrees and multiplicities of the projected discriminant [(1, 3), (2, 4), (2, 4), (4, 2), (5, 2), (17, 1)]
+Degree-17 threshold, contact multiplicity four and k=1/32 confirmed
+Split conic, nonsingular exterior samples and entire vertex checked
+exit 0
