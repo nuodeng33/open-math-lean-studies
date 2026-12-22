@@ -158,6 +158,11 @@ separate its generating lines from the other histories. Thus a
 whole arc of lines can be covered point by point while almost
 none of the lines individually arise by a single quartic readout.
 See [the independent audit](OBLIQUE-AUDIT.md).
+[A free fourteen over another seven](FREE-SEVEN-56.md) gives a
+whole readout plane from limits of 49, 48 and 56, including
+spaces excluded even from the closure of 55. At each ordinary
+center at most two points of that plane can escape the first
+derivative test for interior.
 [The projective winding test](PROJECTIVE-POLE-54.md) follows
 the entire third-space circle in 54 and states the outstanding
 escape condition. See also [the independent check](HORIZONTAL-AUDIT.md).
