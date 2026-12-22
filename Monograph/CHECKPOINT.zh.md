@@ -8,7 +8,8 @@ WSL Ubuntu 用户 nuodeng，~/mf25-4371/Lean 是专用编译副本。以 Windows
 
 ## 当前成果与下一个引理
 
-1. [P2 状态](../StructureCompetition/Lean/Audit/STATUS_SYMMETRIC.md)。原有三模块和新加入 Theorem1、Elimination、RawAndQuotient、SignWords 已通过检查。下一个引理 wordFiber_pathConnected。已证明 word_constant 和 word_embedding。先在两个独立标架同步替换第 i 列，取两个剩余列张成空间之并以外的向量 w。左右可分别选 ±w 保证线段不中退化集合，原子终点相同。按槽迭代。再从组件双射计算 2^m 及各组件闭像，将真实 W 接入签名误差。
-2. m>n 用 n 个基槽的开块、备槽交换与稠密性。M 需把低秩小余项拆到零槽。原始参数在方阵单零权处可消去 n−1 个活跃项，双零权处用逆矩阵反证。另证射影标记适当商。见 [源稿审计](../StructureCompetition/Lean/Audit/P2_SOURCE_REVIEW.zh.md)。
-3. [历史 ABC](ABC/README.md) 第一次迁移 4 个历史文件，另有 3 个新模块。不得把修订稿有序 B 偶性登记为无条件结论。[第六章](Lean/LocalConvexity.lean) 仅条件推理。已登记 dc3d2c31 的两篇 56 次增量。按 [十章计划](MONOGRAPH_PLAN.md) 持续检查新增成果。
-4. 逐项保留原文量词、SHA、依赖与四关结果。P2 完成后继续其他章节，独立审计未执行前不得签收。每个阶段保存检查点与可重建提交。
+1. [P2 分项状态](../StructureCompetition/Lean/Audit/STATUS_SYMMETRIC.md)。有效模型三个预算段的主要结论、实际分量闭像、最少策略数、Schatten 与算子范数、全范数严格差距、可缩性、私有开邻域和唯一典型成本已通过本轮机验。[独立审查](../StructureCompetition/Lean/Audit/REVIEW_EFFECTIVE_1_TO_N.zh.md) 仅复现到 ComponentErrors。Spare 和 BoundaryErrors 另行独立审查。逐文件结果见 lean-audit.json。
+2. 下一条证明义务为最大开放限制 M。建议新增 Symmetric/Support.lean，先证 support_rank_iff_independent。将非零槽过滤到支集，以 Fin k 重排后复用 raw_full_rank_iff。open_rank_support 与 stableCore_subset_openLocus 已给必要方向。充分性按槽数归纳，先将一个非零头部换到首位，separating_pivot 从总和精确取出该项，pivot_rank_drop 降低剩余预算。全零分支需证明任意秩至多 m 且趋零的目标有趋零的谱原子分解，非零项数等于秩。可从 Atoms.lean 的 range_effMap_eq_rankLocus 提取谱枚举并用 continuous_eigDesc 和单位特征向量界控制。最后用 Glaeser 的 isOpenMap_restrictToTarget_iff_subset_glaeserStep，另做收缩与稳定菜单等式。
+3. 原始参数若方阵单零权，消去 n−1 个活跃项，证明余项落在保留的最后方向。双零权用逆矩阵反证。还需 m<n 的范围反例、实定向和复路径、射影标记适当商及完整误差。见 [源稿审计](../StructureCompetition/Lean/Audit/P2_SOURCE_REVIEW.zh.md)。
+4. [历史 ABC](ABC/README.md) 已迁移 4 个历史文件，另有 3 个新模块。不得把修订稿有序 B 偶性登记为无条件结论。[第六章](Lean/LocalConvexity.lean) 仅条件推理。已核对研究线到 72e349106622b2c4d8e384cdbf3050d48a56ec59，三次增量见 [独立清单](RESEARCH_DELTA.zh.md)。固定四树索引不随研究线漂移。
+5. 审计生成器 verify.py 给 P2 新模块默认使用 StructureCompetition.RankOneAtom，若改命名空间须更新生成器。新模块应导入上一阶段所需文件，再由 StructureCompetition/Symmetric.lean 统一导出。验收前保留原两个根边界。不写入研究分支。按 [十章计划](MONOGRAPH_PLAN.md) 在 P2 后继续。不用文件数量估算完成率。
