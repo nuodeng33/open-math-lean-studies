@@ -2,11 +2,11 @@
 
 本轮由 Grokbot 提交 ef465471 新建隔离工作树。十章尚未验收。先看 [命题台账](THEOREM_LEDGER.md)、[P2 分项表](../StructureCompetition/Lean/Audit/STATUS_SYMMETRIC.md)、[ABC 清单](ABC/README.md)、[增量稿](RESEARCH_DELTA.zh.md)。
 
-## WSL Ubuntu，2026-12-22，第三轮支集与表示
+## WSL Ubuntu，2026-12-22，第四轮，P2 实际误差及适当商反例
 
 - Lean 4.37.1，commit 6be762c4573d467cf3159beda61a8e74cc269a36。Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf，连同其他八个依赖核对实际 HEAD。
-- 空项目构建目录，复用锁定外部包及 Mathlib 官方缓存。默认目标 StructureCompetition、Audit、MonographABC、Audit.AxiomsSymmetric。68 个本项目模块通过构建和逐文件 --trust=0。内核从各模块导入环境重放 68 项成功，未从空内核重放全部外部依赖。
-- [逐文件原始公理清单](lean-audit.json) 中 P0、P1、P3、P2、ABC 分别 39、53、52、401、38 条，合计 583 条。仅含标准三公理的子集。数量含辅助引理和定义。P2 自动列举公开 theorem 和 lemma，其他组采用显式目标列表，仍需核对作者声明覆盖。独立第六章另有七条条件引理。
+- 空项目构建目录，复用锁定外部包及 Mathlib 官方缓存。默认目标 StructureCompetition、Audit、MonographABC、Audit.AxiomsSymmetric。79 个本项目模块通过构建和逐文件 --trust=0。内核从各模块导入环境重放 79 项成功，未从空内核重放全部外部依赖。
+- [逐文件原始公理清单](lean-audit.json) 中 P0、P1、P3、P2、ABC 分别 39、53、52、489、38 条，合计 671 条。仅含标准三公理的子集。数量含辅助引理和定义。P2 自动列举公开 theorem 和 lemma，其他组采用显式目标列表，仍需核对作者声明覆盖。独立第六章另有七条条件引理。
 - 四个固定 Git 树、旧工程依赖图、ABC 清单均已复算。全书其余材料未据此认定通过。
 
 ## 在新检出中复算

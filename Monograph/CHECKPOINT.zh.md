@@ -10,6 +10,6 @@ WSL Ubuntu 用户 nuodeng，~/mf25-4371/Lean 是专用编译副本。以 Windows
 
 1. [P2 分项状态](../StructureCompetition/Lean/Audit/STATUS_SYMMETRIC.md)。有效模型三个预算段的主要结论、实际分量闭像、最少策略数、Schatten 与算子范数、全范数严格差距、可缩性、私有开邻域和唯一典型成本已通过本轮机验。[独立审查](../StructureCompetition/Lean/Audit/REVIEW_EFFECTIVE_1_TO_N.zh.md) 仅复现到 ComponentErrors。Spare 和 BoundaryErrors 另行独立审查。逐文件结果见 lean-audit.json。
 2. 已证明 08-P2-M1、M2，Support、SpectralPadding、SupportLift、StableMenus 分别负责支集压缩、零点一致小谱分解、任意位置递归局部提升、可缩及菜单误差。原始参数在 m<n 和方阵时的双向分类、定向分量、任意 m≥n 的满闭像分量，以及标记线投影的适当商和 m<n 的误差衔接均已机验。
-3. 下一项整合 LineSquare、LineSpare 的适当连通纤维非开反例，原生指标与微分映射单独检查。需安排补充独立审计与重建，再挂入主根。P3 §5 已启动 BlockTopology，先用独立区间见证在每个块构造等基数覆盖与分离样本，沿有限乘积证明精确球和球面判据。要处理 τ=1 时单个端点即可代表全部球面贡献的边界。
+3. 第四轮 p2i 已合并 LineSquare、LineSpare、Policies、RawThinNativeOperator、RawSquareSubmersion、RawSquareRankCone 等。还要单独核对 RawSquareAnalytic，登记独立盲审，明确范围并验收后再从 StructureCompetition、Audit 总入口导出。P3 §5 的四个 Block*.lean 在专用工作树另行开发，已单模块构建，下一步做审计入口、全量严格核验与独立复现。P3 §3 优先证明达到上界时所有临界点均为单根并给出欧氏系数开邻域内的统一正误差下界。
 4. [历史 ABC](ABC/README.md) 已迁移 4 个历史文件，另有 3 个新模块。不得把修订稿有序 B 偶性登记为无条件结论。[第六章](Lean/LocalConvexity.lean) 仅条件推理。已核对研究线到 13eca4e588cd3954533418cfe376f1700dca5924，五次增量见 [独立清单](RESEARCH_DELTA.zh.md)。固定四树索引不随研究线漂移。
 5. 审计生成器 verify.py 给 P2 新模块默认使用 StructureCompetition.RankOneAtom，若改命名空间须更新生成器。新模块应导入上一阶段所需文件，再由 StructureCompetition/Symmetric.lean 统一导出。验收前保留原两个根边界。不写入研究分支。按 [十章计划](MONOGRAPH_PLAN.md) 在 P2 后继续。不用文件数量估算完成率。

@@ -161,6 +161,31 @@ public import StructureCompetition.Symmetric
 #print axioms StructureCompetition.RankOneAtom.line_nonempty
 #print axioms StructureCompetition.RankOneAtom.line_pathConnected
 
+-- LineSpare.lean
+#print axioms StructureCompetition.RankOneAtom.lineInput_locallyPathConnected
+#print axioms StructureCompetition.RankOneAtom.lineSlot_pathConnected
+#print axioms StructureCompetition.RankOneAtom.continuous_linePrepend
+#print axioms StructureCompetition.RankOneAtom.linePrepend_robust
+#print axioms StructureCompetition.RankOneAtom.line_connected_dense
+#print axioms StructureCompetition.RankOneAtom.line_pathConnected_robust
+#print axioms StructureCompetition.RankOneAtom.line_full_output
+#print axioms StructureCompetition.RankOneAtom.line_all_menus
+
+-- LineSquare.lean
+#print axioms StructureCompetition.RankOneAtom.continuous_robustStoreLines
+#print axioms StructureCompetition.RankOneAtom.robustStoreLines_open
+#print axioms StructureCompetition.RankOneAtom.robustStoreLines_surjective
+#print axioms StructureCompetition.RankOneAtom.robustStoreLines_output
+#print axioms StructureCompetition.RankOneAtom.robustStoreLines_reverse
+#print axioms StructureCompetition.RankOneAtom.line_square_dense
+#print axioms StructureCompetition.RankOneAtom.line_square_pathConnected
+#print axioms StructureCompetition.RankOneAtom.line_square_nonsingular_mem
+#print axioms StructureCompetition.RankOneAtom.line_square_component
+#print axioms StructureCompetition.RankOneAtom.line_square_full_output
+#print axioms StructureCompetition.RankOneAtom.line_square_errors
+#print axioms StructureCompetition.RankOneAtom.line_square_strict_robust
+#print axioms StructureCompetition.RankOneAtom.line_square_counterexample
+
 -- LineThin.lean
 #print axioms StructureCompetition.RankOneAtom.lineThinHomeomorph_val
 #print axioms StructureCompetition.RankOneAtom.line_thin_components
@@ -174,6 +199,11 @@ public import StructureCompetition.Symmetric
 #print axioms StructureCompetition.RankOneAtom.line_thin_schatten
 #print axioms StructureCompetition.RankOneAtom.line_thin_schatten_gap
 #print axioms StructureCompetition.RankOneAtom.line_thin_opNorm
+
+-- Policies.lean
+#print axioms StructureCompetition.RankOneAtom.three_policies_thin
+#print axioms StructureCompetition.RankOneAtom.retained_policies_full
+#print axioms StructureCompetition.RankOneAtom.proper_counterexample_native
 
 -- RawAndQuotient.lean
 #print axioms StructureCompetition.RankOneAtom.continuous_collapse
@@ -191,6 +221,11 @@ public import StructureCompetition.Symmetric
 #print axioms StructureCompetition.RankOneAtom.raw_exists_full_output
 #print axioms StructureCompetition.RankOneAtom.raw_all_menus
 #print axioms StructureCompetition.RankOneAtom.raw_effective_square_gap
+
+-- RawProjection.lean
+#print axioms StructureCompetition.RankOneAtom.collapse_quotient
+#print axioms StructureCompetition.RankOneAtom.collapse_not_open_at
+#print axioms StructureCompetition.RankOneAtom.collapse_quotient_not_open
 
 -- RawSpare.lean
 #print axioms StructureCompetition.RankOneAtom.continuous_rawPrepend
@@ -214,6 +249,13 @@ public import StructureCompetition.Symmetric
 #print axioms StructureCompetition.RankOneAtom.raw_square_nonsingular_mem
 #print axioms StructureCompetition.RankOneAtom.raw_square_full_output
 #print axioms StructureCompetition.RankOneAtom.raw_square_exists_full_output
+
+-- RawSquareDerivative.lean
+#print axioms StructureCompetition.RankOneAtom.differentiable_rawMap
+#print axioms StructureCompetition.RankOneAtom.fderiv_rawMap_apply
+#print axioms StructureCompetition.RankOneAtom.fixedWeightMap_coe
+#print axioms StructureCompetition.RankOneAtom.differentiable_fixedWeightMap
+#print axioms StructureCompetition.RankOneAtom.fderiv_fixedWeightMap_apply
 
 -- RawSquareObstruction.lean
 #print axioms StructureCompetition.RankOneAtom.raw_square_not_open_of_two_zeros
@@ -239,6 +281,29 @@ public import StructureCompetition.Symmetric
 #print axioms StructureCompetition.RankOneAtom.rawReverse_output
 #print axioms StructureCompetition.RankOneAtom.raw_square_join_or_reverse
 #print axioms StructureCompetition.RankOneAtom.raw_square_join_complex
+
+-- RawSquareRankCone.lean
+#print axioms StructureCompetition.RankOneAtom.tangent_rankLocus_kernel_to_range
+#print axioms StructureCompetition.RankOneAtom.tangent_rankLocus_zero_block
+#print axioms StructureCompetition.RankOneAtom.fderiv_fixedWeightMap_range_subset_tangent
+#print axioms StructureCompetition.RankOneAtom.fixedWeightMap_kernel
+#print axioms StructureCompetition.RankOneAtom.fderiv_fixedWeightMap_range_eq_tangent
+#print axioms StructureCompetition.RankOneAtom.tangentConeAt_rankLocus
+#print axioms StructureCompetition.RankOneAtom.exact_rank_eventually
+#print axioms StructureCompetition.RankOneAtom.tangentConeAt_exact_rank
+#print axioms StructureCompetition.RankOneAtom.signed_frame_tangent
+
+-- RawSquareSubmersion.lean
+#print axioms StructureCompetition.RankOneAtom.raw_square_tangent_lift
+#print axioms StructureCompetition.RankOneAtom.fderiv_raw_square_surjective
+#print axioms StructureCompetition.RankOneAtom.fderiv_rawMap_zero_block
+#print axioms StructureCompetition.RankOneAtom.fderiv_raw_square_surjective_iff
+
+-- RawSquareTangent.lean
+#print axioms StructureCompetition.RankOneAtom.solve_column_variation
+#print axioms StructureCompetition.RankOneAtom.column_variation_iff
+#print axioms StructureCompetition.RankOneAtom.fderiv_fixedWeightMap_range
+#print axioms StructureCompetition.RankOneAtom.fderiv_fixedWeightMap_range_block
 
 -- RawThin.lean
 #print axioms StructureCompetition.RankOneAtom.closure_raw_range
@@ -287,6 +352,51 @@ public import StructureCompetition.Symmetric
 #print axioms StructureCompetition.RankOneAtom.errors_of_range_eq
 #print axioms StructureCompetition.RankOneAtom.errors_of_full_output
 #print axioms StructureCompetition.RankOneAtom.raw_errors_of_full_output
+
+-- RawThinNative.lean
+#print axioms StructureCompetition.RankOneAtom.glaeserStep_post_homeomorph
+#print axioms StructureCompetition.RankOneAtom.openLocus_post_homeomorph
+#print axioms StructureCompetition.RankOneAtom.robustLocus_post_homeomorph
+#print axioms StructureCompetition.RankOneAtom.stableCore_post_homeomorph
+#print axioms StructureCompetition.RankOneAtom.component_images_post_homeomorph
+#print axioms StructureCompetition.RankOneAtom.stable_images_post_homeomorph
+#print axioms StructureCompetition.RankOneAtom.menu_errors_closure
+#print axioms StructureCompetition.RankOneAtom.robust_errors_post_homeomorph
+#print axioms StructureCompetition.RankOneAtom.stable_errors_post_homeomorph
+#print axioms StructureCompetition.RankOneAtom.robust_norm_menus
+#print axioms StructureCompetition.RankOneAtom.stable_norm_menus
+#print axioms StructureCompetition.RankOneAtom.adaptive_norm_target
+#print axioms StructureCompetition.RankOneAtom.raw_thin_exact_images
+#print axioms StructureCompetition.RankOneAtom.raw_thin_robust_dense
+#print axioms StructureCompetition.RankOneAtom.raw_thin_native_menus
+#print axioms StructureCompetition.RankOneAtom.adaptive_post_homeomorph
+#print axioms StructureCompetition.RankOneAtom.raw_thin_native_norm
+#print axioms StructureCompetition.RankOneAtom.stable_native_norm
+#print axioms StructureCompetition.RankOneAtom.raw_native_full
+
+-- RawThinNativeOperator.lean
+#print axioms StructureCompetition.RankOneAtom.euclidean_mul_norm_le
+#print axioms StructureCompetition.RankOneAtom.opNormHerm_eq_euclidean
+#print axioms StructureCompetition.RankOneAtom.opNormHerm_eq_l2Operator
+#print axioms StructureCompetition.RankOneAtom.menu_errors_post_isometry
+#print axioms StructureCompetition.RankOneAtom.robust_errors_post_isometry
+#print axioms StructureCompetition.RankOneAtom.effective_matrix_opNorm
+#print axioms StructureCompetition.RankOneAtom.raw_thin_matrix_opNorm
+
+-- RawThinNativeSummary.lean
+#print axioms StructureCompetition.RankOneAtom.effective_robust_dense_output
+#print axioms StructureCompetition.RankOneAtom.effective_native_outputs
+#print axioms StructureCompetition.RankOneAtom.effective_native_summary
+#print axioms StructureCompetition.RankOneAtom.effective_native_schatten
+#print axioms StructureCompetition.RankOneAtom.effective_native_square_gap
+#print axioms StructureCompetition.RankOneAtom.effective_native_schatten_gap_iff
+#print axioms StructureCompetition.RankOneAtom.square_short_opNorm_menus
+#print axioms StructureCompetition.RankOneAtom.thin_opNorm_menus
+#print axioms StructureCompetition.RankOneAtom.square_full_menus
+#print axioms StructureCompetition.RankOneAtom.square_short_menus_gap
+#print axioms StructureCompetition.RankOneAtom.effective_native_square_threshold
+#print axioms StructureCompetition.RankOneAtom.effective_native_opNorm
+#print axioms StructureCompetition.RankOneAtom.effective_native_every_norm_gap_iff
 
 -- SchattenNorm.lean
 #print axioms StructureCompetition.eigDesc_smul_nonneg

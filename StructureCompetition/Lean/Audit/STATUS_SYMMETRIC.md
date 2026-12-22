@@ -38,3 +38,17 @@
 |08-P2-RO · 119–121|1≤n≤m 时原始表示存在闭像全空间的分量，任意实范数、正容量菜单误差均零。|raw_component_step、raw_square_exists_full_output、raw_exists_full_output、raw_all_menus|只要求一个分量，未声称原始模型在冗余预算下的全部分量分类。|
 |08-P2-LP · 134–155|单位迹秩一投影表示无向线，单槽模型同胚于包含实际列像的关联空间。n>0 的乘积投影适当、满、商、各纤维道路连通。n≥2 且 m>0 时非开。|lineOf_eq_iff、lineIncidenceHomeomorph、lineCollapse_proper、lineCollapse_quotient、lineCollapse_fiber_pathConnected、lineCollapse_not_open|以 storeLines_robust_iff 转移非零向量的开放商。|
 |08-P2-LT · 151–155|2≤m<n 时上层与有效层的分量及闭像族一致，Schatten 严格优势保留。|lineThinHomeomorph、line_thin_components、line_thin_outputs_eq、line_thin_errors、line_thin_schatten_gap|方阵的完整反例另由 LineSquare 衔接。|
+
+## 第四轮 · 真实指标和适当商反例
+
+以下入口统一在 StructureCompetition.RankOneAtom。数学范围由 084c682fdabdd61b3dacb44b6bfecb195a22f322 的 SYMMETRIC.md 确定。[第三关独立审查](P2_REFEREE.zh.md) 包括 p2h 快照及报告列出的两项增量，另有 [矩形与范数接口](RAW_THIN.zh.md)、[直线商](LINE_QUOTIENT.zh.md) 作者记录。
+
+|编号|原文、命题与实测范围|Lean 入口及依赖|
+|---|---|---|
+|08-P2-N1|§1–2，n≥2、m≥1，真实 W_R、W_M、W_inf_R、W_inf_M 与目标闭像误差之间的全预算关系。换范数时同步更换单位球面和度量。|robust_norm_menus、stable_norm_menus、effective_native_summary、effective_native_schatten、effective_native_schatten_gap_iff|
+|08-P2-N2|§2，所有 j≥1 的算子范数误差曲线，原稿单槽例外与真实欧氏算子范数相接。所有实范数均有严格优势当且仅当 m=n 且 j≤n。|opNormHerm_eq_euclidean、opNormHerm_eq_l2Operator、effective_matrix_opNorm、effective_native_every_norm_gap_iff|
+|08-P2-N3|§1，第 132–157 行。原始到有效投影在 n>0 时为商映射，任一保留方向的零权槽阻止开放。方阵上，保留直线到有效原子的投影为适当连通纤维商，鲁棒集合严格改变。|collapse_quotient、collapse_not_open_at、line_square_strict_robust、line_square_counterexample|
+|08-P2-N4|第 140–157 行，n≥2、j≥1。单位球面上，方阵适当商提升后的 W_R(j) 为零，低于原误差当且仅当 j≤n，双方自适应均为零。2≤m<n 三种政策误差相同。|proper_counterexample_native、three_policies_thin、retained_policies_full、line_all_menus|
+|08-P2-N5|第 45–57、100–104 行，固定非零权重时的导数像，满列秩输出的秩层实切锥与其正交补块条件，原始方阵变量的导数满射充要。|fderiv_fixedWeightMap_apply、fderiv_fixedWeightMap_range、signed_frame_tangent、tangentConeAt_rankLocus、fderiv_raw_square_surjective_iff|
+
+审查指出的单零权导数、算子范数同一性和原始投影商拓扑已分别补入。**测试集的限定不可省略**。固定误差严格为正在所选范数单位球面上证明，若改为任意紧集，取单点零集就不成立。原稿取向结论按每个实取向分别表述。切锥证明不宣称完成一般流形图册理论。直线提升的开放性经开放满射证明，不假设射影坐标可全局连续选向量。

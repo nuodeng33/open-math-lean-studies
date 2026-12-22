@@ -1,7 +1,7 @@
 module
 
-/- P2 working root. Gate reports live in Audit/STATUS_SYMMETRIC.md. -/
-public import StructureCompetition.Symmetric.StableMenus
-public import StructureCompetition.Symmetric.LineThin
+/- SYMMETRIC §1 and §2. See Audit/STATUS_SYMMETRIC.md for scope. -/
+public import StructureCompetition.Symmetric.Policies
 public import StructureCompetition.Symmetric.RawSquareOrientation
-public import StructureCompetition.Symmetric.RawOvercomplete
+public import StructureCompetition.Symmetric.RawSquareRankCone
+public import StructureCompetition.Symmetric.RawSquareSubmersion
