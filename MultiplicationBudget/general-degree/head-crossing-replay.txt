@@ -1,0 +1,21 @@
+$ python -B head_crossing.py
+3 Theta, transverse parameters, and gamma leading identities verified
+3 no-root witness: (2*s**6 + 3*s**5 + 2*s**4 + 2)/2 after multiplying by s^3
+4 Theta, transverse parameters, and gamma leading identities verified
+4 no-root witness: (5*s**6 + 8*s**5 + 5*s**4 + 5)/5 after multiplying by s^3
+44 original scaled pair verified
+44 eta 1 diagonal -6 12 R10,R9 5/12 -1/12
+44 eta -1 diagonal 6 -12 R10,R9 5/12 1/12
+56 original scaled pair verified
+56 eta 1 diagonal -4 -20 R10,R9 14/27 -4/27
+56 eta -1 diagonal 4 20 R10,R9 14/27 4/27
+simultaneous production and prescribed first mark verified
+Omega, new pivot, (5) and (11) verified
+PASS
+exit 0
+
+$ python -B residue_crossing.py
+all 306 basis products in (4)-(5) verified
+both leading coefficients in (8) verified
+regular scaling and degree-20 mark equations verified
+exit 0
