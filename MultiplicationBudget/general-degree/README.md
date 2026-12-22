@@ -89,6 +89,14 @@ that changes that coefficient to first order. This permits all
 32 families as labelled competitors for the two-time 44 and 56
 test. A compensating history need not preserve that label.
 
+An [exact interval comparison](QUARTIC-COMPETITION.md) eliminates
+the quartic entry at degree 56. At positive tolerance the lines
+of the eleven tilted histories give a finite overlap test including
+motion of the high block. A gap requires a simultaneous miss by
+the 21 horizontal histories. [The nearest-output restriction](LOW-NORMAL-SELECTION.md)
+forces both sides of any open gap to involve tilted histories
+and gives quantitative estimates even for unbounded operands.
+
 ## Exact degrees at a fixed budget
 
 The main question is the exact real same-degree boundary for arbitrary
