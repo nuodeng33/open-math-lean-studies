@@ -2,7 +2,7 @@ module
 
 public import StructureCompetition.CubicMenus
 
--- The cubic family and exact menu thresholds.
+-- Every public lemma and theorem in this chapter.
 
 -- Balanced.lean
 #print axioms StructureCompetition.CubicMenus.high_flat_exact
@@ -15,6 +15,63 @@ public import StructureCompetition.CubicMenus
 #print axioms StructureCompetition.CubicMenus.bisect_count
 #print axioms StructureCompetition.CubicMenus.bisect_correct
 #print axioms StructureCompetition.CubicMenus.lastTrue_correct
+
+-- Bottleneck.lean
+#print axioms StructureCompetition.CubicMenus.CutPath.mem_menu
+#print axioms StructureCompetition.CubicMenus.CutPath.node_mem
+#print axioms StructureCompetition.CubicMenus.CutPath.nonempty
+#print axioms StructureCompetition.CubicMenus.CutPath.card
+#print axioms StructureCompetition.CubicMenus.CutPath.ofMenu_menu
+#print axioms StructureCompetition.CubicMenus.CutPath.first_least
+#print axioms StructureCompetition.CubicMenus.CutPath.last_greatest
+#print axioms StructureCompetition.CubicMenus.CutPath.adjacent_iff
+#print axioms StructureCompetition.CubicMenus.CutPath.pathCosts_eq
+#print axioms StructureCompetition.CubicMenus.CutPath.path_maximum
+#print axioms StructureCompetition.CubicMenus.pathBottlenecks_eq_menuCosts
+#print axioms StructureCompetition.CubicMenus.pathBottlenecks_finite
+#print axioms StructureCompetition.CubicMenus.cubic_path_minimum
+
+-- BottleneckEdges.lean
+#print axioms StructureCompetition.CubicMenus.isolatedEndMenu_nonempty
+#print axioms StructureCompetition.CubicMenus.isolatedGapMenu_nonempty
+#print axioms StructureCompetition.CubicMenus.isolatedEndMenu_test_iff
+#print axioms StructureCompetition.CubicMenus.isolatedGapMenu_adjacent
+#print axioms StructureCompetition.CubicMenus.isolatedGapMenu_test_iff
+#print axioms StructureCompetition.CubicMenus.menuValue_greatest_success
+#print axioms StructureCompetition.CubicMenus.endValue_isGreatest
+#print axioms StructureCompetition.CubicMenus.gapValue_isGreatest
+#print axioms StructureCompetition.CubicMenus.endValue_eq_zero_iff
+#print axioms StructureCompetition.CubicMenus.gapValue_eq_zero_iff
+#print axioms StructureCompetition.CubicMenus.endValue_full
+#print axioms StructureCompetition.CubicMenus.gapValue_one_step
+#print axioms StructureCompetition.CubicMenus.menuValue_bottleneck
+
+-- BottleneckOptima.lean
+#print axioms StructureCompetition.CubicMenus.endValue_tight
+#print axioms StructureCompetition.CubicMenus.gapValue_tight
+#print axioms StructureCompetition.CubicMenus.gapValue_optimum
+#print axioms StructureCompetition.CubicMenus.endValue_optimum
+
+-- BottleneckPresentations.lean
+#print axioms StructureCompetition.CubicMenus.compact_presentation_comparison
+#print axioms StructureCompetition.CubicMenus.matrix_presentation_comparison
+#print axioms StructureCompetition.CubicMenus.block_presentation_comparison
+#print axioms StructureCompetition.CubicMenus.block_sphere_nonempty
+#print axioms StructureCompetition.CubicMenus.compact_presentation_minimum
+#print axioms StructureCompetition.CubicMenus.compact_presentation_threshold
+#print axioms StructureCompetition.CubicMenus.matrix_presentation_minimum
+#print axioms StructureCompetition.CubicMenus.block_presentation_minimum
+#print axioms StructureCompetition.CubicMenus.matrix_presentation_curves
+#print axioms StructureCompetition.CubicMenus.block_presentation_curves
+#print axioms StructureCompetition.CubicMenus.cubic_zero_extended_minimum
+#print axioms StructureCompetition.CubicMenus.cubic_extended_advantage
+
+-- BottleneckPrivate.lean
+#print axioms StructureCompetition.CubicMenus.flat_component_iff
+#print axioms StructureCompetition.CubicMenus.private_sphere_unique
+#print axioms StructureCompetition.CubicMenus.private_sphere_excludes_nonmaximal
+#print axioms StructureCompetition.CubicMenus.flat_sphere_all_cuts
+#print axioms StructureCompetition.CubicMenus.private_sphere_unique_iff
 
 -- ClipBounds.lean
 #print axioms StructureCompetition.CubicMenus.clipExcess_nonneg

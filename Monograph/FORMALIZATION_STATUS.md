@@ -2,12 +2,12 @@
 
 本轮由 Grokbot 提交 ef465471 新建隔离工作树。十章尚未验收。先看 [命题台账](THEOREM_LEDGER.md)、[P2 分项表](../StructureCompetition/Lean/Audit/STATUS_SYMMETRIC.md)、[ABC 清单](ABC/README.md)、[增量稿](RESEARCH_DELTA.zh.md)。
 
-## WSL Ubuntu，2026-12-22，第九轮，最短菜单算法与网格极限分布
+## WSL Ubuntu，2026-12-22，第十轮，矩阵菜单求解与连续极限函数
 
 - Lean 4.37.1，commit 6be762c4573d467cf3159beda61a8e74cc269a36。Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf，连同其他八个依赖核对实际 HEAD。
-- 空项目构建目录，复用锁定外部包及 Mathlib 官方缓存。默认目标 StructureCompetition、Audit、MonographABC，Audit 直接导入 AxiomsSymmetric、AxiomsExtensions、AxiomsCubic 和 AxiomsSpacing。164 个本项目模块通过构建和逐文件 --trust=0。内核从各模块导入环境重放 164 项成功，未从空内核重放全部外部依赖。
-- [逐文件原始公理清单](lean-audit.json) 中 P0、P1、P3 原审计、P2、ABC、P3 增量、三次族、网格分别 39、53、52、498、38、169、297、95 条，合计 1,241 条。仅含标准三公理的子集。数量含辅助引理和定义。P2、P3 增量、三次族和网格自动列举公开 theorem 和 lemma，其他组采用显式目标列表，仍需核对作者声明覆盖。独立第六章的七条条件引理已在下方的连接包内重新验证。
-- 新增 Lean.collectAxioms 对导入的全部本地常量逐一检查，含私有和生成项。共 3,915 项，其中内核标为 theorem 的常量 3,275 项。按模块的数量与公理并集见报告的 environment。扫描模块集合与逐源检查及重放集合完全相同。此统计不代表原稿命题数。
+- 空项目构建目录，复用锁定外部包及 Mathlib 官方缓存。默认目标 StructureCompetition、Audit、MonographABC，Audit 直接导入 AxiomsSymmetric、AxiomsExtensions、AxiomsCubic、AxiomsSpacing、AxiomsCubicArithmetic 和 AxiomsCubicTransition。191 个本项目模块通过构建和逐文件 --trust=0。内核从各模块导入环境重放 191 项成功，未从空内核重放全部外部依赖。
+- [逐文件原始公理清单](lean-audit.json) 中 P0、P1、P3 原审计、P2、ABC、P3 增量、三次族、网格、有理求解、相变分别 39、53、52、498、38、169、344、95、34、94 条，合计 1,416 条。仅含标准三公理的子集。数量含辅助引理和定义。P2、P3 增量、三次族、网格、有理求解与相变自动列举公开 theorem 和 lemma，其他组采用显式目标列表，仍需核对作者声明覆盖。独立第六章的七条条件引理已在下方的连接包内重新验证。
+- 新增 Lean.collectAxioms 对导入的全部本地常量逐一检查，含私有和生成项。共 4,447 项，其中内核标为 theorem 的常量 3,623 项。按模块的数量与公理并集见报告的 environment。扫描模块集合与逐源检查及重放集合完全相同。此统计不代表原稿命题数。
 - [第一章迁移](Legacy4371/README.zh.md) 在独立包中构建与重放 128 个模块，逐项打印 4,086 个常量的公理。[预算连接包](Legacy4371/Connections/README.zh.md) 另重放 18 个模块、456 个常量，含 7 个原有局部凸性引理。历史声明与原稿定量证书的边界见 [迁移记录](MIGRATION_STATUS.md)。
 - 四个固定 Git 树、旧工程依赖图、ABC 清单均已复算。全书其余材料未据此认定通过。
 
@@ -25,6 +25,8 @@ lake exe cache get
 python3 verify.py --jobs 3 --replay --report /tmp/mf25-lean-audit.json
 ```
 
-新增声明后按模块维护生成器，执行 python3 verify.py --generate，再检查模块和命名空间。[P2 盲审](../StructureCompetition/Lean/Audit/P2_BLIND_FINAL.zh.md) 复现的是 bd25ca5e 的 489 项快照。另外 9 项为盲审附录的推论和解析坐标补强。P3 分块审查见 [专题报告](../StructureCompetition/Lean/Audit/STATUS_BLOCKS.zh.md)。 P3 §2–3 见 [极大闭像](../StructureCompetition/Lean/Audit/MAXIMAL.zh.md) 与 [系数稳定性](../StructureCompetition/Lean/Audit/STATUS_COEFFICIENTS.zh.md)。 [P3 独立盲审](../StructureCompetition/Lean/Audit/P3_BLIND_FINAL.zh.md) 另行重建及重放了 36 个模块，记录了各组的语义边界，未将整章判为完成。 冻结包后增加的 [三次族与菜单](../StructureCompetition/Lean/Audit/CUBIC.zh.md) 和 [全线误差](../StructureCompetition/Lean/Audit/GLOBAL.zh.md) 的第三、四关分别跟踪。 上一轮 [独立数学审查](../StructureCompetition/Lean/Audit/CUBIC_REFEREE.zh.md) 覆盖 42 份增量源码，包含 [有限优化](../StructureCompetition/Lean/Audit/FINITE_MENUS.zh.md)、[零高度极限](../StructureCompetition/Lean/Audit/LIMIT.zh.md) 与 [临界容差](../StructureCompetition/Lean/Audit/CRITICAL.zh.md)。[第一章第二批的第三关](Audit/FOUNDATIONS_REFEREE.zh.md) 限于 01-M、01-30-Q、01-30、01-31 精确成本、01-D 及 01-ABC 输出层。
+新增声明后按模块维护生成器，执行 python3 verify.py --generate，再检查模块和命名空间。[P2 盲审](../StructureCompetition/Lean/Audit/P2_BLIND_FINAL.zh.md) 复现的是 bd25ca5e 的 489 项快照。另外 9 项为盲审附录的推论和解析坐标补强。P3 分块审查见 [专题报告](../StructureCompetition/Lean/Audit/STATUS_BLOCKS.zh.md)。 P3 §2–3 见 [极大闭像](../StructureCompetition/Lean/Audit/MAXIMAL.zh.md) 与 [系数稳定性](../StructureCompetition/Lean/Audit/STATUS_COEFFICIENTS.zh.md)。 [P3 独立盲审](../StructureCompetition/Lean/Audit/P3_BLIND_FINAL.zh.md) 另行重建及重放了 36 个模块，记录了各组的语义边界，未将整章判为完成。 冻结包后增加的 [三次族与菜单](../StructureCompetition/Lean/Audit/CUBIC.zh.md) 和 [全线误差](../StructureCompetition/Lean/Audit/GLOBAL.zh.md) 的第三、四关分别跟踪。 第八轮 [独立数学审查](../StructureCompetition/Lean/Audit/CUBIC_REFEREE.zh.md) 覆盖 42 份增量源码，包含 [有限优化](../StructureCompetition/Lean/Audit/FINITE_MENUS.zh.md)、[零高度极限](../StructureCompetition/Lean/Audit/LIMIT.zh.md) 与 [临界容差](../StructureCompetition/Lean/Audit/CRITICAL.zh.md)。[第一章第二批的第三关](Audit/FOUNDATIONS_REFEREE.zh.md) 限于 01-M、01-30-Q、01-30、01-31 精确成本、01-D 及 01-ABC 输出层。
 
-[三次族独立盲审](../StructureCompetition/Lean/Audit/CUBIC_BLIND.zh.md) 针对上轮冻结输入的 101 个相关模块。另见本轮 [整数搜索](../StructureCompetition/Lean/Audit/ALGORITHM.zh.md) 与 [网格定理及反例](../StructureCompetition/Lean/Audit/SPACING.zh.md)。后两项未使用旧审查结果作为独立验收。
+[三次族独立盲审](../StructureCompetition/Lean/Audit/CUBIC_BLIND.zh.md) 针对第八轮冻结输入的 101 个相关模块。另见第九轮 [整数搜索](../StructureCompetition/Lean/Audit/ALGORITHM.zh.md) 与 [网格定理及反例](../StructureCompetition/Lean/Audit/SPACING.zh.md)。后两项未使用旧审查结果作为独立验收。
+
+[第十轮的数学复审](../StructureCompetition/Lean/Audit/GRID_ARITHMETIC_REFEREE.zh.md) 核对了网格、路径、搜索、[可执行精确判号](../StructureCompetition/Lean/Audit/ARITHMETIC.zh.md) 和相变的极限函数，尚需从离散游戏推得两种渐近律。额外推论以 [Bottleneck](../StructureCompetition/Lean/Audit/BOTTLENECK.zh.md) 的量词为准。

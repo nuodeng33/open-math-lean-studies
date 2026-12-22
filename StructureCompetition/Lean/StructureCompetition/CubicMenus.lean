@@ -2,6 +2,7 @@ module
 
 public import StructureCompetition.MatrixPolynomial.CubeHomeomorph
 public import StructureCompetition.CubicMenus.Exact
+public import StructureCompetition.CubicMenus.Bottleneck
 public import StructureCompetition.CubicMenus.Operator
 public import StructureCompetition.CubicMenus.Solver
 public import StructureCompetition.CubicMenus.Worst

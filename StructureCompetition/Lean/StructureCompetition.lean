@@ -13,3 +13,5 @@ public import StructureCompetition.StableCore
 public import StructureCompetition.MatrixPolynomial
 public import StructureCompetition.CubicMenus
 public import StructureCompetition.Spacing
+public import StructureCompetition.CubicArithmetic
+public import StructureCompetition.CubicTransition

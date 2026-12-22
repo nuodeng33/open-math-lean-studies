@@ -1,0 +1,123 @@
+module
+
+public import StructureCompetition.CubicTransition
+
+-- Every public lemma and theorem in this chapter.
+
+-- EdgeProblem.lean
+#print axioms StructureCompetition.CubicTransition.index_ratio
+#print axioms StructureCompetition.CubicTransition.ratio_index
+#print axioms StructureCompetition.CubicTransition.index_lt_index
+#print axioms StructureCompetition.CubicTransition.edge_facts
+
+-- ProfilesBase.lean
+#print axioms StructureCompetition.CubicTransition.criticalR_bounds
+#print axioms StructureCompetition.CubicTransition.criticalM_bounds
+#print axioms StructureCompetition.CubicTransition.criticalM_pos
+#print axioms StructureCompetition.CubicTransition.criticalM_endpoints
+#print axioms StructureCompetition.CubicTransition.criticalM_reflect
+#print axioms StructureCompetition.CubicTransition.continuous_criticalM
+#print axioms StructureCompetition.CubicTransition.criticalM_half
+#print axioms StructureCompetition.CubicTransition.criticalM_sharp_le
+#print axioms StructureCompetition.CubicTransition.criticalM_pow_le_two
+#print axioms StructureCompetition.CubicTransition.criticalA_pos
+#print axioms StructureCompetition.CubicTransition.criticalA_bounds
+#print axioms StructureCompetition.CubicTransition.criticalA_pow
+#print axioms StructureCompetition.CubicTransition.criticalA_strict
+#print axioms StructureCompetition.CubicTransition.continuous_criticalA
+
+-- ProfilesConstants.lean
+#print axioms StructureCompetition.CubicTransition.criticalM_positive
+#print axioms StructureCompetition.CubicTransition.criticalM_pow_positive
+#print axioms StructureCompetition.CubicTransition.criticalI_pos
+#print axioms StructureCompetition.CubicTransition.criticalI_integral
+#print axioms StructureCompetition.CubicTransition.critical_zero_drift
+#print axioms StructureCompetition.CubicTransition.gaugeBranch_eq_low
+#print axioms StructureCompetition.CubicTransition.critical_negative_drift
+
+-- ProfilesFixed.lean
+#print axioms StructureCompetition.CubicTransition.tendsto_fixedH
+#print axioms StructureCompetition.CubicTransition.fixedH_joint
+#print axioms StructureCompetition.CubicTransition.fixedH_positive
+#print axioms StructureCompetition.CubicTransition.fixedJ_pos
+#print axioms StructureCompetition.CubicTransition.fixed_assumptions
+#print axioms StructureCompetition.CubicTransition.fixed_spacing
+
+-- ProfilesFixedBasic.lean
+#print axioms StructureCompetition.CubicTransition.fixedCap_pos
+#print axioms StructureCompetition.CubicTransition.fixedTerm_ge
+#print axioms StructureCompetition.CubicTransition.fixedTerm_le_one_iff
+#print axioms StructureCompetition.CubicTransition.fixedTerm_strict
+#print axioms StructureCompetition.CubicTransition.fixedObjective_strict
+#print axioms StructureCompetition.CubicTransition.fixed_split_bounds
+#print axioms StructureCompetition.CubicTransition.tendsto_fixedObjective
+
+-- ProfilesFixedBounds.lean
+#print axioms StructureCompetition.CubicTransition.fixed_height_le
+#print axioms StructureCompetition.CubicTransition.fixed_half_feasible
+#print axioms StructureCompetition.CubicTransition.fixedH_ge_of_feasible
+#print axioms StructureCompetition.CubicTransition.fixedH_bounds
+#print axioms StructureCompetition.CubicTransition.fixedH_pos
+#print axioms StructureCompetition.CubicTransition.fixedH_reflect
+#print axioms StructureCompetition.CubicTransition.fixedH_endpoints
+#print axioms StructureCompetition.CubicTransition.fixedH_slack
+#print axioms StructureCompetition.CubicTransition.fixedH_gt_of_strict
+#print axioms StructureCompetition.CubicTransition.fixedH_min_le
+
+-- ProfilesFixedMinimum.lean
+#print axioms StructureCompetition.CubicTransition.fixedFeasible_limit
+#print axioms StructureCompetition.CubicTransition.fixedFeasible_eventually_not
+#print axioms StructureCompetition.CubicTransition.fixedH_attained
+#print axioms StructureCompetition.CubicTransition.fixedH_minimum
+#print axioms StructureCompetition.CubicTransition.fixedH_unique
+
+-- ProfilesGauge.lean
+#print axioms StructureCompetition.CubicTransition.gauge_join
+#print axioms StructureCompetition.CubicTransition.gaugeBranch_cont
+#print axioms StructureCompetition.CubicTransition.gaugeBranch_low
+#print axioms StructureCompetition.CubicTransition.gaugeBranch_high
+#print axioms StructureCompetition.CubicTransition.gaugeBranch_strict
+#print axioms StructureCompetition.CubicTransition.gaugeBranch_zero
+#print axioms StructureCompetition.CubicTransition.gaugeBranch_pos
+#print axioms StructureCompetition.CubicTransition.criticalG_pos
+#print axioms StructureCompetition.CubicTransition.criticalG_cont
+#print axioms StructureCompetition.CubicTransition.criticalG_strict
+#print axioms StructureCompetition.CubicTransition.criticalG_positive
+#print axioms StructureCompetition.CubicTransition.criticalG_endpoints
+#print axioms StructureCompetition.CubicTransition.criticalG_bounds
+
+-- ProfilesIntegral.lean
+#print axioms StructureCompetition.CubicTransition.critical_family
+#print axioms StructureCompetition.CubicTransition.critical_level_unique
+#print axioms StructureCompetition.CubicTransition.critical_total_lt_one
+#print axioms StructureCompetition.CubicTransition.critical_level_iff
+#print axioms StructureCompetition.CubicTransition.critical_assumptions
+#print axioms StructureCompetition.CubicTransition.critical_spacing
+
+-- ProfilesInverse.lean
+#print axioms StructureCompetition.CubicTransition.cost_join
+#print axioms StructureCompetition.CubicTransition.costBranch_cont
+#print axioms StructureCompetition.CubicTransition.criticalL_cont
+#print axioms StructureCompetition.CubicTransition.costBranch_low
+#print axioms StructureCompetition.CubicTransition.costBranch_high
+#print axioms StructureCompetition.CubicTransition.cost_gauge_iff
+#print axioms StructureCompetition.CubicTransition.critical_thresholds
+
+-- ProfilesLimits.lean
+#print axioms StructureCompetition.CubicTransition.gaugeBranch_atTop
+#print axioms StructureCompetition.CubicTransition.gauge_small_level
+#print axioms StructureCompetition.CubicTransition.gauge_large_level
+#print axioms StructureCompetition.CubicTransition.critical_total_bounds
+#print axioms StructureCompetition.CubicTransition.critical_total_small_positive
+#print axioms StructureCompetition.CubicTransition.critical_total_small_nonpos
+#print axioms StructureCompetition.CubicTransition.critical_total_large
+#print axioms StructureCompetition.CubicTransition.critical_total_strictAnti
+#print axioms StructureCompetition.CubicTransition.critical_total_cont
+
+-- ProfilesMaximum.lean
+#print axioms StructureCompetition.CubicTransition.power_tangent
+#print axioms StructureCompetition.CubicTransition.objective_unconstrained_le
+#print axioms StructureCompetition.CubicTransition.objective_low_le
+#print axioms StructureCompetition.CubicTransition.critical_maximizer
+#print axioms StructureCompetition.CubicTransition.criticalL_isGreatest
+#print axioms StructureCompetition.CubicTransition.criticalL_slack

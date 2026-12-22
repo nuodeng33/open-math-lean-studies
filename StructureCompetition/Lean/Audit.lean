@@ -8,3 +8,6 @@ import Audit.AxiomsExtensions
 import Audit.AxiomsSymmetric
 import Audit.AxiomsCubic
 import Audit.AxiomsSpacing
+import Audit.AxiomsCubicArithmetic
+import Audit.AxiomsCubicTransition
+import StructureCompetition.CubicArithmetic.Driver

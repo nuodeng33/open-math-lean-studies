@@ -1,4 +1,4 @@
-"""Run in StructureCompetition/Lean. Regenerate P2, P3 extension, and cubic audit imports with --generate."""
+"""Run in StructureCompetition/Lean. Regenerate the programmatic audit imports with --generate."""
 import argparse
 import concurrent.futures
 import hashlib
@@ -15,11 +15,10 @@ P2 = Path("StructureCompetition/Symmetric")
 AUDIT = Path("Audit/AxiomsSymmetric.lean")
 P3 = Path("StructureCompetition/MatrixPolynomial")
 P3_AUDIT = Path("Audit/AxiomsExtensions.lean")
-CUBIC = Path('StructureCompetition/CubicMenus')
 CUBIC_AUDIT = Path('Audit/AxiomsCubic.lean')
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 DECL = re.compile(r"^(?:@\[.*?\]\s*)?(?:protected )?(?:theorem|lemma)\s+([^\s(:{]+)", re.M)
-FORBIDDEN = re.compile(r"\b(?:sorry|admit|sorryAx|axiom|native_decide|implemented_by|unsafe|extern)\b")
+FORBIDDEN = re.compile(r"\b(?:sorry|admit|sorryAx|axiom|native_decide|implemented_by|unsafe|extern|debug\.skipKernelTC|ofReduceBool|ofReduceNat|trustCompiler)\b|decide\s+\+native")
 PRINT = re.compile(r"^#print axioms\s+(\S+)", re.M)
 RESULT = re.compile(r"^'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)\s*$", re.M)
 LEAN = '6be762c4573d467cf3159beda61a8e74cc269a36'
@@ -56,9 +55,8 @@ def extension_targets():
 
 
 def cubic_targets():
-    lines = ['module', '', 'public import StructureCompetition.CubicMenus', '',
-             '-- The cubic family and exact menu thresholds.']
-    for path in sorted([*CUBIC.glob('*.lean'), *P3.glob('Cube*.lean')]):
+    lines = namespaced_targets('CubicMenus').splitlines()
+    for path in sorted(P3.glob('Cube*.lean')):
         lines += ['', '-- ' + path.name]
         ns = 'StructureCompetition.CubicMenus.'
         lines.extend('#print axioms ' + ns + d for d in DECL.findall(path.read_text(encoding='utf-8')))
@@ -163,7 +161,9 @@ if __name__ == '__main__':
     parser.add_argument('--report', type=Path)
     args = parser.parse_args()
     generated = {AUDIT: targets(), P3_AUDIT: extension_targets(), CUBIC_AUDIT: cubic_targets(),
-                 Path('Audit/AxiomsSpacing.lean'): namespaced_targets('Spacing')}
+                 Path('Audit/AxiomsSpacing.lean'): namespaced_targets('Spacing'),
+                 Path('Audit/AxiomsCubicArithmetic.lean'): namespaced_targets('CubicArithmetic'),
+                 Path('Audit/AxiomsCubicTransition.lean'): namespaced_targets('CubicTransition')}
     for file, data in generated.items():
         if args.generate:
             file.write_text(data, encoding='utf-8', newline='\n')
@@ -183,7 +183,7 @@ if __name__ == '__main__':
     def hashes():
         return {p.as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                 for p in paths + [Path(f) for f in ('lakefile.toml', 'lean-toolchain',
-                                                     'lake-manifest.json', 'verify.py')]}
+                                                     'lake-manifest.json', 'verify.py', 'check_cubic_lean.py')]}
     initial = hashes()
     for path in paths:
         for i, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
