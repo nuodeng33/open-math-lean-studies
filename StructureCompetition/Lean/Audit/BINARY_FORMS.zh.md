@@ -77,3 +77,35 @@
  Q_r=rP+\frac{r-r^3}{2}A^3.
 \]
 圆周上 \(Q_r=(3rA-(rA)^3)/2\)，故 \(r^2\le2\) 时可行。其平方范数为 \(2+2(r^2-1)^3\)，与 \(P\) 的平方距离为 \(2(r-1)^2(r^4+2r^3-r+1)\)。`cubic_improvement` 取 \(r=1+\delta/16\)，对每个 \(0<\delta\le1\) 给范数距离不超过 \(\delta\)、平方范数增加至少 \(\delta^3/256\) 的可行型。`Support.large` 因而对所有 \(d\ge3\) 的局部极大点排除一、二线支集。上述具体改进量仍需与任意对称三次微扰的改善上界分开。三线以上的平衡分类、谐波全局性和其余比值局部速率均未由本批给出。
+
+## 第六批 19 个模块
+
+`Multiplicity, RootMass, Sweep, Gaps, Rolle, Directional, Definiteness, Changes, Cuts, Parity, SignLaw` 与 `Lift, ExtraRoot, Omitted, Neighbors, AdjacentSigns, Patterns, EqualSigns, SignChoices`。入口 `StructureCompetition.BinaryForms.SignChoices`。累计 69 份源清单 SHA-256 为 `876e1532c0e709e89c76be766f3e19c61879f434f6d3d7128197d0eee1456c57`。两组各自通过严格逐源编译、具名公理检查与逐模块加锁重放。新增具名证明分别为 55 和 38，累计 422。
+
+**BINARY-BALANCE §§1–2 与 BINARY-CLASSIFICATION §3。** `Vanishes f t n` 要求从函数值开始连续 \(n\) 阶为零，`RootMass f n` 要求某一半开射影周期中的有限见证重数和至少 \(n\)。借反足变换将见证移到任意半周期。沿 \((-\sin q,\cos q)\) 的方向导数在角坐标中为
+\[
+ d\sin(t-q) f(t)+\cos(t-q) f'(t).
+\]
+在 \(q\pm\pi/2\) 所在直线上保留全部重数，其他见证点各至多损失一重。把前一条直线取作周期端点，内点中每个相邻开区间用 \(f(t)/\cos^d(t-q)\) 的 Rolle 定理补回一根。`RootMass.sweep` 得出总损失不超过一。\(\texttt{RootMass.degree}\) 用不使方向导数恒零的方向归纳，给出含重数的次数上界。
+
+`sign_variation` 与 `sign_variation_of_order` 对至少两条互异支撑线、系数非零且合成型非零的实幂和给出循环符号变差上界。选择内部每个变号间隙的一点，必要时在首尾之间再取一点。变号次数与总次数之差为偶数时，逐次求导后所有剩余系数同号，且剩余次数为偶数。至少两条不同实直线保证没有共同实零点。符号变差不小于次数时直接用次数上界。整个论证包括无穷远方向、跨周期末端的符号约定以及任意有限角重数。
+
+**平衡的符号分类。** `Lift.shift` 同时移动支集和权值。以所选支撑线作为周期终点，沿其垂线的导数消去该项。余下各支撑线上导数值与对应新系数同号，在终点却有一根。`forced_closing` 将该额外根与内部每个变号间隙的根相加，迫使循环首尾之间还须有变号。`Lift.skip`、`Lift.wrap` 随之推出全部相邻符号乘积相同。\(k\ge3\) 时 `Support.alternatives` 给两种可能。同号型要求偶次数且 \(2k\le d\)，交替型要求 \(k\le d\) 且 \(d-k\) 为偶数。同号型的界由与径向型相减后每条支撑线至少二重得到。非常定同号型沿远离同符号径向型的直线可改进，故 `Support.alternating` 对每个非常定局部极大点给出交替支集。任意平衡型的等间距和全接触结论尚需进一步论证。
+
+## 第七批 12 个模块
+
+`Commutator, Annihilator, Remaining, Alternation, Saturation, Constraint, Oscillator, Frequency, CountFrequency, Recognition, Existence, Classification`。入口 `StructureCompetition.BinaryForms.Classification`。累计 81 份源清单 SHA-256 为 `d594d8b915bd3200653e67a5c6749549e552e332ecd036f6de451adab7889edd`，本组 12 次严格编译、59 项具名公理检查和 12 次单模块重放均通过，累计 481 条具名证明。
+
+**BINARY-CLASSIFICATION §4 支集饱和。** 非常定局部极大点的正权支集已知有 \(k\ge3\) 条线，交替符号且 \(d-k\) 为偶数。记 \(G=P'\)，对每条支撑线取一次垂直方向导数。在任意处理到的子集 \(T\) 上，记 \(F_T(t)=\prod_{s\in T}\sin(t-s)\)。`stage_step` 通过交换角导数与方向导数证明中途精确式。所得型是角导数与普通幂和之和，二者系数分别乘上 \(F_T\) 与 \(-F_T'\)，另有公共下降阶乘。取 \(T\) 为全部支集时，前一项消失。在支撑线 \(s\) 上，
+\[
+ F_T'(s)=\prod_{t\in T,\ t\ne s}\sin(s-t).
+\]
+`kernel_flip` 证明相邻两项的乘积为负。与原有交替符号相乘后，剩余幂和的系数同号。因此若 \(k<d\)，所得偶次型在实圆周无零点。另一方面 \(G\) 有 \(d\) 个实射影根，逐步应用 `RootMass.sweep` 后仍有至少 \(d-k\) 个根，矛盾。`Support.full` 给 \(k=d\)，`LocalMaximum.all_active` 给所有临界线都接触。
+
+**谐波的必要性。** 选 \(G(t)\ne0\) 的射影代表，令 \(c=(1-P(t)^2)/G(t)^2>0\)。\((x^2+y^2)^d-P^2-cG^2\) 在 \(d\) 条接触线上至少二重消失，又有一个额外零点，故恒零。求导后由非零型只有有限个射影根得到 \(P+cP''=0\)。`oscillator_solution` 以守恒量给出 \(P(x)=P(s)\cos(u(x-s))\)，其中 \(s\) 为任一接触，\(u=1/\sqrt c\)。相邻接触间距至少 \(\pi/u\)，首尾间距计入后推出 \(d\le u\)。若 \(u>d\)，角度 \(s-j\pi/u\)（\(j=0,\ldots,d\)）在同一射影周期内又给出 \(d+1\) 个临界根。故 \(u=d\)。
+
+**局部、全局和比值。** `global_exists` 通过有限插值表示和有界数据的紧性得到谱球平方范数的极大点。`global_iff`、`local_iff` 及 `local_nonglobal_iff` 对所有 \(d\ge3\) 分类。全局极大点恰为相位任意的谐波，余下局部极大点只在偶次出现，为正负径向型。`ratio_classification` 对每个非零实二元型给出经谱归一化后局部比值极小的充要条件。`sharp_ratio` 给
+\[
+ \mathcal R(P)^2\ge 1/2^{d-1}
+\]
+并等价刻画等号。未使用维数阈值、已知的谐波最优定理或平衡型等间距分类。这里的分类基于实二元型的对称扰动。所有非极小点的一致阶数陈述、三次退化点的最优速率、纯张量与系数空间之间额外的同构结论需要分别核验。

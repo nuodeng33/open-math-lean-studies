@@ -38,3 +38,11 @@
 - [Distance](../StructureCompetition/MomentComparison/Distance.lean) 的 `distance_maxima` 在 $E_K^2\le1/2$ 时分别对单位方向外积和全部迹一正半定矩阵给出式 (8) 的同一最大值 $R_K$。距离允许矩锥中任意元素。
 
 累计 29 份业务源和 233 项公开目标通过作者侧机验及[独立复验](MOMENT_COMPARISON_BLIND.zh.md)。原稿 (9)、(10) 及 §6 另列。应用到特定的多项式预算仍需给出映射及生成条件。
+
+## 第三批 · 最优矩结构和带缺陷的比较
+
+[Excess](../StructureCompetition/MomentComparison/Excess.lean) 的 `Cone.excess_identity` 分解核范数超额。若 p 是最坏单位方向，$E_K^2<1/2$ 时，[Mixed](../StructureCompetition/MomentComparison/Mixed.lean) 的 `Cone.optimal_iff` 同时给出必要性和充分性。最优矩满足 $Zp=p$ 与 $\operatorname{tr}Z=1+R_K$，可用朝向 p 的接触方向作加权分解。[Balanced](../StructureCompetition/MomentComparison/Balanced.lean) 的 `Cone.all_covariances` 保留 $E_K>0$。在 $E_K^2=1/2$ 的端点，负部迹前面的系数消失，不能据此推出负部为零。对满足严格接触缺口的项，`inactive_mass` 的总质量控制仍含此端点。
+
+[Defect](../StructureCompetition/MomentComparison/Defect.lean) 从 (11) 推出迹伴随的下界，缺陷项为 $(1+R_K)b$。[Triple](../StructureCompetition/MomentComparison/Triple.lean) 在接收空间对称矩阵维数上多加两维，保留矩阵、加权误差和成本。输入可取整个发送空间的单位向量。[Uniform](../StructureCompetition/MomentComparison/Uniform.lean) 从逐方向逐精度的有限表示推出闭包上的一致费用界，允许测试集不闭。[Power](../StructureCompetition/MomentComparison/Power.lean) 给定幂次费用界时，在半精度上消化缺陷系数，再推 (13) 与误差幂律。仅从半代数性推出费用包络的步骤另列。
+
+本轮共 40 份业务源、287 条具名证明。新增 32 份相对于首批的[独立数学审查](MOMENT_EXTENSION_REFEREE.zh.md)已通过，新增于 Distance 后的部分仍需独立重放。

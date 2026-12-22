@@ -1,6 +1,6 @@
 module
 
 public import StructureCompetition.PencilSelection.Sixth
-public import StructureCompetition.PencilSelection.ParallelEscape
+public import StructureCompetition.PencilSelection.FiniteCover
 
-/-! Actual polynomial program spaces, all projective directions and escaping factors. -/
+/-! Polynomial programs, escaping factors and analytic selection rules. -/

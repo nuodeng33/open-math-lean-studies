@@ -1,5 +1,5 @@
 module
 
-public import StructureCompetition.BinaryForms.CubicExclude
+public import StructureCompetition.BinaryForms.Classification
 
-/-! Real binary forms, critical directions, radial exceptions and small supports. -/
+/-! Full classification of extrema of real binary forms. -/

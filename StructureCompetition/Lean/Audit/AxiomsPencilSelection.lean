@@ -4,6 +4,15 @@ public import StructureCompetition.PencilSelection
 
 -- Every public lemma and theorem in this chapter.
 
+-- ActualProgram.lean
+#print axioms StructureCompetition.PencilSelection.SelectsAt.separated
+#print axioms StructureCompetition.PencilSelection.SelectsAt.plane
+#print axioms StructureCompetition.PencilSelection.SelectsAt.program
+#print axioms StructureCompetition.PencilSelection.SelectsAt.combination
+#print axioms StructureCompetition.PencilSelection.SelectsAt.rows
+#print axioms StructureCompetition.PencilSelection.IsMark.position_eq
+#print axioms StructureCompetition.PencilSelection.SelectsAt.positions
+
 -- Adjusted.lean
 #print axioms StructureCompetition.PencilSelection.adjust_mem
 #print axioms StructureCompetition.PencilSelection.inverseScale_eq
@@ -11,12 +20,75 @@ public import StructureCompetition.PencilSelection
 #print axioms StructureCompetition.PencilSelection.EndGuard.adjust_scale
 #print axioms StructureCompetition.PencilSelection.GoodRoot.scaled_at
 
+-- AffineRules.lean
+#print axioms StructureCompetition.PencilSelection.reciprocal_pullback
+#print axioms StructureCompetition.PencilSelection.reciprocal_tail
+#print axioms StructureCompetition.PencilSelection.affine_rules
+
 -- AllDirections.lean
 #print axioms StructureCompetition.PencilSelection.GoodInfinity.all_large
 #print axioms StructureCompetition.PencilSelection.GoodInfinity.preserve
 #print axioms StructureCompetition.PencilSelection.projective_selection
 #print axioms StructureCompetition.PencilSelection.all_real_directions
 #print axioms StructureCompetition.PencilSelection.preserving_the_pencil
+
+-- Alternating.lean
+#print axioms StructureCompetition.PencilSelection.alternate_eq
+#print axioms StructureCompetition.PencilSelection.alternate_far
+#print axioms StructureCompetition.PencilSelection.alternating_rules
+
+-- AnalyticCrossing.lean
+#print axioms StructureCompetition.PencilSelection.analytic_crossing
+
+-- AnalyticEnd.lean
+#print axioms StructureCompetition.PencilSelection.analytic_scales
+#print axioms StructureCompetition.PencilSelection.GoodRoot.branch
+
+-- AnalyticEntry.lean
+#print axioms StructureCompetition.PencilSelection.EntryAnalytic.const
+#print axioms StructureCompetition.PencilSelection.EntryAnalytic.offset
+#print axioms StructureCompetition.PencilSelection.EntryAnalytic.scale
+#print axioms StructureCompetition.PencilSelection.analytic_wedge
+#print axioms StructureCompetition.PencilSelection.analytic_crossTerm
+#print axioms StructureCompetition.PencilSelection.analytic_coefs
+#print axioms StructureCompetition.PencilSelection.analytic_combine
+#print axioms StructureCompetition.PencilSelection.analytic_fiber
+#print axioms StructureCompetition.PencilSelection.analytic_rev
+#print axioms StructureCompetition.PencilSelection.analytic_tail
+#print axioms StructureCompetition.PencilSelection.analytic_edge
+
+-- AnalyticHead.lean
+#print axioms StructureCompetition.PencilSelection.analytic_descend
+#print axioms StructureCompetition.PencilSelection.analytic_monic
+
+-- AnalyticRows.lean
+#print axioms StructureCompetition.PencilSelection.AnalyticRows.const
+#print axioms StructureCompetition.PencilSelection.AnalyticRows.add
+#print axioms StructureCompetition.PencilSelection.AnalyticRows.sub
+#print axioms StructureCompetition.PencilSelection.AnalyticRows.scale
+#print axioms StructureCompetition.PencilSelection.AnalyticRows.mul
+#print axioms StructureCompetition.PencilSelection.AnalyticRows.comp
+#print axioms StructureCompetition.PencilSelection.analytic_low
+#print axioms StructureCompetition.PencilSelection.EntryAnalytic.rows
+#print axioms StructureCompetition.PencilSelection.EntryAnalytic.error
+#print axioms StructureCompetition.PencilSelection.EntryAnalytic.operand
+
+-- AnalyticTilt.lean
+#print axioms StructureCompetition.PencilSelection.analytic_tilt
+#print axioms StructureCompetition.PencilSelection.TiltGuard.persistence
+#print axioms StructureCompetition.PencilSelection.TiltGuard.analytic
+
+-- Arcs.lean
+#print axioms StructureCompetition.PencilSelection.arcPoint_ne
+#print axioms StructureCompetition.PencilSelection.arcPoint_analytic
+#print axioms StructureCompetition.PencilSelection.arcPoint_cover
+#print axioms StructureCompetition.PencilSelection.compact_arcs
+
+-- BoundedRules.lean
+#print axioms StructureCompetition.PencilSelection.HomogeneousRule.bounded
+#print axioms StructureCompetition.PencilSelection.projective_unit
+#print axioms StructureCompetition.PencilSelection.bound_both
+#print axioms StructureCompetition.PencilSelection.two_rules
 
 -- Center.lean
 #print axioms StructureCompetition.PencilSelection.Reads.old_center
@@ -27,6 +99,12 @@ public import StructureCompetition.PencilSelection
 #print axioms StructureCompetition.PencilSelection.Reads.center_trace
 #print axioms StructureCompetition.PencilSelection.Reads.trace_A
 #print axioms StructureCompetition.PencilSelection.Reads.trace_G
+
+-- Centers.lean
+#print axioms StructureCompetition.PencilSelection.Realizes.center
+#print axioms StructureCompetition.PencilSelection.IsCenter.twelve
+#print axioms StructureCompetition.PencilSelection.IsCenter.high
+#print axioms StructureCompetition.PencilSelection.Realizes.analytic_centers
 
 -- Chart.lean
 #print axioms StructureCompetition.PencilSelection.Rows.entry_rows
@@ -50,6 +128,12 @@ public import StructureCompetition.PencilSelection
 #print axioms StructureCompetition.PencilSelection.plane_dimension
 #print axioms StructureCompetition.PencilSelection.codimension_two
 #print axioms StructureCompetition.PencilSelection.contains_seven
+
+-- ConeRule.lean
+#print axioms StructureCompetition.PencilSelection.coneLift_homogeneous
+#print axioms StructureCompetition.PencilSelection.lift_finite
+#print axioms StructureCompetition.PencilSelection.lift_vertical
+#print axioms StructureCompetition.PencilSelection.homogeneous_rules
 
 -- Coordinates.lean
 #print axioms StructureCompetition.PencilSelection.operand_mem
@@ -159,6 +243,18 @@ public import StructureCompetition.PencilSelection
 #print axioms StructureCompetition.PencilSelection.finite_shifts
 #print axioms StructureCompetition.PencilSelection.directions_of_roots
 
+-- FiniteCover.lean
+#print axioms StructureCompetition.PencilSelection.TwoRules.arcs
+#print axioms StructureCompetition.PencilSelection.original_mark
+#print axioms StructureCompetition.PencilSelection.shifted_leading
+#print axioms StructureCompetition.PencilSelection.restored_rules
+
+-- FinitePlan.lean
+#print axioms StructureCompetition.PencilSelection.EndGuard.adjust_rows
+#print axioms StructureCompetition.PencilSelection.EndGuard.fit
+#print axioms StructureCompetition.PencilSelection.EndGuard.analytic
+#print axioms StructureCompetition.PencilSelection.GoodRoot.local_plan
+
 -- Fourth.lean
 #print axioms StructureCompetition.PencilSelection.Near.partialFit
 #print axioms StructureCompetition.PencilSelection.corrected_column
@@ -176,6 +272,13 @@ public import StructureCompetition.PencilSelection
 #print axioms StructureCompetition.PencilSelection.A_outside
 #print axioms StructureCompetition.PencilSelection.Chosen.square
 #print axioms StructureCompetition.PencilSelection.choose_fifth
+
+-- Grid.lean
+#print axioms StructureCompetition.PencilSelection.near_floor
+#print axioms StructureCompetition.PencilSelection.parity_distance
+#print axioms StructureCompetition.PencilSelection.near_unique
+#print axioms StructureCompetition.PencilSelection.near_open
+#print axioms StructureCompetition.PencilSelection.uniform_intervals
 
 -- Individual.lean
 #print axioms StructureCompetition.PencilSelection.twoTwelves_program
@@ -200,6 +303,20 @@ public import StructureCompetition.PencilSelection
 #print axioms StructureCompetition.PencilSelection.Along.criterion_spread
 #print axioms StructureCompetition.PencilSelection.Along.vanish
 #print axioms StructureCompetition.PencilSelection.Reads.origin_criterion
+
+-- LocalBounds.lean
+#print axioms StructureCompetition.PencilSelection.ruleDomain_open
+#print axioms StructureCompetition.PencilSelection.ruleDomain_mono
+#print axioms StructureCompetition.PencilSelection.local_bound
+#print axioms StructureCompetition.PencilSelection.HomogeneousRule.saturated
+
+-- LocalEnd.lean
+#print axioms StructureCompetition.PencilSelection.EndGuard.persistence
+#print axioms StructureCompetition.PencilSelection.GoodRoot.local_branch
+
+-- LocalTilt.lean
+#print axioms StructureCompetition.PencilSelection.GoodInfinity.tilt_branch
+#print axioms StructureCompetition.PencilSelection.GoodInfinity.local_tilt
 
 -- Low.lean
 #print axioms StructureCompetition.PencilSelection.oneProduct_mono
@@ -349,6 +466,12 @@ public import StructureCompetition.PencilSelection
 #print axioms StructureCompetition.PencilSelection.ParallelGuard.same
 #print axioms StructureCompetition.PencilSelection.ParallelGuard.complete
 
+-- Partners.lean
+#print axioms StructureCompetition.PencilSelection.IsMark.marked
+#print axioms StructureCompetition.PencilSelection.IsMark.genuine
+#print axioms StructureCompetition.PencilSelection.IsCenter.realize
+#print axioms StructureCompetition.PencilSelection.EntryAnalytic.partners
+
 -- Pivots.lean
 #print axioms StructureCompetition.PencilSelection.ExactSize.extend
 #print axioms StructureCompetition.PencilSelection.ExactSize.eq
@@ -407,6 +530,12 @@ public import StructureCompetition.PencilSelection
 #print axioms StructureCompetition.PencilSelection.rank_U
 #print axioms StructureCompetition.PencilSelection.rank_V
 #print axioms StructureCompetition.PencilSelection.rank_plane
+
+-- Prescription.lean
+#print axioms StructureCompetition.PencilSelection.AnalyticPlan.comp
+#print axioms StructureCompetition.PencilSelection.Fit.scale
+#print axioms StructureCompetition.PencilSelection.Fit.finite
+#print axioms StructureCompetition.PencilSelection.Fit.reciprocal
 
 -- Program.lean
 #print axioms StructureCompetition.PencilSelection.old_mem
@@ -521,6 +650,26 @@ public import StructureCompetition.PencilSelection
 #print axioms StructureCompetition.PencilSelection.Fitted.push
 #print axioms StructureCompetition.PencilSelection.Fitted.step
 
+-- Selection.lean
+#print axioms StructureCompetition.PencilSelection.Fit.realize
+#print axioms StructureCompetition.PencilSelection.AnalyticPlan.realize
+#print axioms StructureCompetition.PencilSelection.local_selections
+
+-- SelectionGerm.lean
+#print axioms StructureCompetition.PencilSelection.AnalyticRows.congr
+#print axioms StructureCompetition.PencilSelection.AnalyticSelection.congr
+#print axioms StructureCompetition.PencilSelection.AnalyticSelection.comp
+#print axioms StructureCompetition.PencilSelection.SelectsAt.scale
+#print axioms StructureCompetition.PencilSelection.SelectsAt.finite
+#print axioms StructureCompetition.PencilSelection.SelectsAt.reciprocal
+#print axioms StructureCompetition.PencilSelection.GoodNear.congr
+
+-- SelectionWeights.lean
+#print axioms StructureCompetition.PencilSelection.SelectsAt.interpolate
+#print axioms StructureCompetition.PencilSelection.SelectsAt.data_degree
+#print axioms StructureCompetition.PencilSelection.AnalyticSelection.weights
+#print axioms StructureCompetition.PencilSelection.AnalyticSelection.data
+
 -- Sequence.lean
 #print axioms StructureCompetition.PencilSelection.limit_const
 #print axioms StructureCompetition.PencilSelection.CoeffLimit.congr
@@ -542,6 +691,15 @@ public import StructureCompetition.PencilSelection
 #print axioms StructureCompetition.PencilSelection.wedge_first_smul
 #print axioms StructureCompetition.PencilSelection.GoodRoot.shift_det
 #print axioms StructureCompetition.PencilSelection.GoodRoot.shift_values
+
+-- ShiftSelection.lean
+#print axioms StructureCompetition.PencilSelection.shiftDirection_ne
+#print axioms StructureCompetition.PencilSelection.shiftDirection_analytic
+#print axioms StructureCompetition.PencilSelection.IsMark.shift
+#print axioms StructureCompetition.PencilSelection.SelectsAt.shift
+#print axioms StructureCompetition.PencilSelection.HomogeneousRule.shift
+#print axioms StructureCompetition.PencilSelection.GoodNear.shift
+#print axioms StructureCompetition.PencilSelection.shifted_two_rules
 
 -- Simultaneous.lean
 #print axioms StructureCompetition.PencilSelection.symmetric_mark
@@ -593,6 +751,32 @@ public import StructureCompetition.PencilSelection
 #print axioms StructureCompetition.PencilSelection.Stable.dual
 #print axioms StructureCompetition.PencilSelection.Stable.fresh
 #print axioms StructureCompetition.PencilSelection.Stable.extend
+
+-- Tilt.lean
+#print axioms StructureCompetition.PencilSelection.tilted_plus
+#print axioms StructureCompetition.PencilSelection.tilted_minus
+#print axioms StructureCompetition.PencilSelection.Entry.scale_twice
+#print axioms StructureCompetition.PencilSelection.leftE_fiber
+#print axioms StructureCompetition.PencilSelection.rightE_fiber
+#print axioms StructureCompetition.PencilSelection.untilted
+
+-- TiltPlan.lean
+#print axioms StructureCompetition.PencilSelection.TiltGuard.positive
+#print axioms StructureCompetition.PencilSelection.TiltGuard.conditions
+#print axioms StructureCompetition.PencilSelection.TiltGuard.fit
+#print axioms StructureCompetition.PencilSelection.TiltGuard.analytic_plan
+#print axioms StructureCompetition.PencilSelection.GoodInfinity.local_plan
+
+-- TiltSystem.lean
+#print axioms StructureCompetition.PencilSelection.GoodInfinity.tilt_initial
+#print axioms StructureCompetition.PencilSelection.GoodInfinity.tilt_affine
+#print axioms StructureCompetition.PencilSelection.TiltGuard.same
+#print axioms StructureCompetition.PencilSelection.TiltGuard.divisors
+
+-- TwoRules.lean
+#print axioms StructureCompetition.PencilSelection.direction_bound
+#print axioms StructureCompetition.PencilSelection.one_position_impossible
+#print axioms StructureCompetition.PencilSelection.exactly_two_rules
 
 -- Unique.lean
 #print axioms StructureCompetition.PencilSelection.Reads.pivot_zero

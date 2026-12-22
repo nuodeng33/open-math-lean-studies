@@ -21,3 +21,4 @@ public import StructureCompetition.PencilSelection
 public import StructureCompetition.ThreeShared
 public import StructureCompetition.MomentComparison
 public import StructureCompetition.BinaryForms
+public import StructureCompetition.RealProjection

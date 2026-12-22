@@ -1,5 +1,5 @@
 module
 
-public import StructureCompetition.MomentComparison.Distance
+public import StructureCompetition.MomentComparison.Power
 
-/-! Readout cones, moments and comparison, optimal sampling and nuclear distance. -/
+/-! Moment transfer, optimal contact decompositions and weighted defects. -/
