@@ -90,3 +90,5 @@ P2 的 $n≥2$，实对称或复 Hermitian，实向量空间拓扑。有效输�
 [08-TR-2 至 08-TR-7](../StructureCompetition/Lean/Audit/TRANSITION.zh.md) 覆盖 R/C CUBIC-TRANSITION 的有限误差、固定折叠高度矩阵值及分布、零误差区和积分常数。路径与任意非空切分菜单双向对应，见 `StructureCompetition.CubicTransition.cubic_optimum_eq`、`fixed_matrix_limit`。已严格机验与重放，公理为标准三项子集。新增证明待两轮独立审查。
 
 [01-31-Q、01-32-Q](Refinements/README.zh.md) 对照 R/degree30/manuscript.tex 第 234–240、314–323 行，用 `MultiplicationBudget.SharpCube` 的区间转实数引理，在 `MultiplicationBudget.Boundary31.Sharp` 和 `MultiplicationBudget.Cubic32.Cert.Sharp` 内各自证明 `sharp_cover` 及数值细项。12 个模块已机验与重放，[95 条具名证明](Refinements/DECLARATIONS.tsv) 只用标准公理子集。[第三关独立数学复核](Audit/REFINEMENTS_REFEREE.zh.md) 已通过，第四关另核。[核心第三关补审](Audit/FOUNDATIONS_EXTENDED_REFEREE.zh.md) 针对 a5a198e1 的闭包、三套 33 维证书、雅可比、参数计数与输出层分类，未覆盖新带标签历史或新定量包。
+
+[01-J-M](Minors/README.zh.md) 对应 R/M degree32/classification 表中三个具体整数。已由 `MultiplicationBudget.Rank32.Minors.manuscript_minor` 从 35 个原权重中选取原列，证明实系数雅可比子式的模 101 余数为 48、30、59。8 个模块、[122 条具名证明](Minors/DECLARATIONS.tsv)已严格机验与重放，标准公理子集。[第三关](Audit/MINORS_REFEREE.zh.md) 另从整数卷积和消元独立复算。第四关另核。
