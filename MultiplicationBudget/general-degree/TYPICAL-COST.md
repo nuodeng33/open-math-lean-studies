@@ -13,7 +13,9 @@ algebraic inverse information is shared by fixed quotients.
 [Real separation for lists](REAL-QUOTIENTS.md) treats actual costs and
 cuts among such queries, conditional only on a gap at the chosen degree.
 [All active affine projections](ALL-LINES.md) have global real
-sections by regular programs. [Nonlinear projection](NONLINEAR-PROJECTION.md)
+sections by regular programs. The [octic and sextic exterior](OCTIC-EDGE.md)
+at 44 confines escaping low exceptions to one plane of directions.
+[Nonlinear projection](NONLINEAR-PROJECTION.md)
 gives separate algebraic and finite-wall results.
 [Rigidity of octic readouts](READOUT-TRANSFER.md) excludes nonlinear
 dominant transfers preserving that direction with just the twelve new
