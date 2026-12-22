@@ -1,0 +1,10 @@
+$ python -B check_cubic.py
+direct comparison, quadratic DP and greedy: 600 games, 27800 edges
+n 64 t 2 b 1/16 tolerance 0 count 65 first/last 0 64
+n 64 t 2 b 1/8 tolerance 0 count 32 first/last 1 63
+n 64 t 2 b 1/8 tolerance 1/50 count 4 first/last 13 59
+n 4000 t 2 b 1/64 tolerance 1/100 count 7 first/last 448 3777
+n 1000000 t 2 b 1/1000 tolerance 1/100 count 6 first/last 132884 930200
+n 1000000 t 1 b 1/1000000 tolerance 1/1000 count 12 first/last 62245 972622
+PASS: exact comparisons include equality and both sides of the zero-error threshold.
+exit 0

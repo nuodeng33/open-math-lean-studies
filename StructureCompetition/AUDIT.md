@@ -67,3 +67,18 @@ magnitude at the original number of above-threshold entries would
 be unjustified. At integer thresholds the strict inequality defining
 an eigenvalue outside the band is essential. The sharpness proofs
 are classical, with no sampling premise.
+
+## 2026-12-22. Cubic rate and computation
+
+[CUBIC-TRANSITION](CUBIC-TRANSITION.md) depends on [the integer
+formula](CUBIC-MENUS.md) and [the spacing lemma](SPACING.md).
+An independent context recovered the critical scale and piecewise
+threshold by a separate scalar maximization. A tentative constant
+missing a factor at zero drift was discarded. Keeping the constraint
+on the two lengths is essential for negative drift. The fixed
+subcritical formula additionally uses a compactness argument and
+the endpoint limits of the scalar minimization. A cross-check
+restricted the zero-band comparison with the signed model to
+$n\ge2$, as the effective single-slot cone is connected.
+The exact arithmetic [run](check-cubic.txt) checks the implementation,
+without being used to infer the asymptotic limit.

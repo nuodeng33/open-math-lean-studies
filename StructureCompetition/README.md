@@ -18,7 +18,10 @@ variable parameters is part of the model.
   gives an unavoidable advantage under every continuous presentation
   retaining the input matrix and an exact count for an operator norm
   ball or sphere. [Cubic menus](CUBIC-MENUS.md) treats finite Schatten
-  norms and reduces the error to ordered integer choices.
+  norms and reduces the error to ordered integer choices. The
+  [transition theorem](CUBIC-TRANSITION.md) determines the limiting
+  error and optimal distribution of those choices. A
+  [standard-library solver](cubic_menu.py) is included.
 * [Proof and review ledger](AUDIT.md) records dependencies, review limits
   and open questions.
 

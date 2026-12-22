@@ -143,9 +143,44 @@ and elementary evaluations to decide an error bound for $k$ counts.
 These are arithmetic costs, with real comparisons, not a bound
 on algebraic bit complexity.
 
-At $b\downarrow0$ the clipped sets converge on bounded balls to
+For $n\ge2$, as $b\downarrow0$ the clipped sets converge on bounded balls to
 the signature sets of [SYMMETRIC](SYMMETRIC.md) with $m=n$.
 Each distance changes by at most $n^{1/t}b$, since eigenvalues
 in the clipping band can be set to zero. The limiting **menu**
 errors agree with that model, while setting $a=0$ in the matrix
 map itself merges all branches. These two operations do not commute.
+
+## 3. Exact local implementation
+
+[cubic_menu.py](cubic_menu.py) accepts an integer size, exponent
+one or two, a positive rational fold height and a nonnegative rational
+error threshold. It returns a shortest list of positions by the
+threshold proof above. Examples for Python 3.11+ use only the standard
+library.
+
+~~~sh
+python -B cubic_menu.py 4000 2 1/64 1/100
+python -B check_cubic.py
+~~~
+
+At exponent two the comparison of neighboring costs may involve
+several square roots. The code combines equal rational square
+classes, then encloses each remaining root by integer square roots
+on refining dyadic grids. For completeness the roots in distinct
+classes are linearly independent over the rationals. Adjoin square
+roots of a basis of their span in the multiplicative group modulo
+squares. Inductively the products have distinct characters under
+independent sign changes. The next independent square root cannot
+already lie in the field, since all sign changes would send it to
+plus or minus itself, making it a rational multiple of a single
+previous product. It therefore doubles the field and the sign
+changes extend. This proves termination even in equality cases.
+
+[The independent test](check_cubic.py) uses at most two positive
+radicals per comparison and clears them by squaring after checking
+signs. It searches all integer tail lengths for each small edge and
+uses unrestricted shortest paths. See the [recorded run](check-cubic.txt)
+for 600 comparisons of complete games, 27,800 edge checks and
+larger examples. It does not construct large dense matrices.
+The [rate calculation](CUBIC-TRANSITION.md) uses the proved formula,
+independently of those tests.
