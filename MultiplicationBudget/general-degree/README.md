@@ -135,6 +135,13 @@ has an entire covered strip even with unbounded cubic and fifth
 coefficients. [Four more directions from 48](VERTICAL-48.md)
 give two distinct realizations throughout the noncentral strip.
 This applies over the high blocks admitting the indicated chart.
+[Three histories approaching an oblique line](OBLIQUE-JOIN.md)
+make the fifth-product sign of 55 dispensable at the specified
+third space. On the common line itself they give closure, and
+in a band off it at least two histories give exact programs.
+[The projective winding test](PROJECTIVE-POLE-54.md) follows
+the entire third-space circle in 54 and states the outstanding
+escape condition. See also [the independent check](HORIZONTAL-AUDIT.md).
 
 A [second-derivative test](SECOND-JET.md) uses three independently
 chosen scalar responses to a motion of a 44 target. It measures
