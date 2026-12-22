@@ -7,6 +7,15 @@ Write $\Delta(m)=m^2-d(m)$. A lower bound on $\Delta$ is an obstruction to appro
 
 [六门与七门实稠密性的独立判定](STATUS-67.zh.md) is a short guide in Chinese.
 
+[Two odd coefficients at 32](ODD-EVEN-32.md) and
+[at 44](ODD-EVEN-44.md) give regular programs along all transverse
+arcs on the two quartic hypersurfaces outside their composition
+sets. When both upper odd entries vanish at the center and some
+lower active odd entry survives, either upper entry can move to first
+order. See the [two projected interval proofs](ODD-BALL.md),
+[degree-44 audit](ODD-AUDIT-44.md) and full integer replays
+[at 32](odd-even32-replay.txt) and [at 44](odd-even44-replay.txt).
+
 [The high-coefficient plane theorem](PLANE-FIBERS-32.md) allows
 ten arbitrary independent linear conditions on the twelve high
 coefficients at 32. Inside the resulting plane choose a point

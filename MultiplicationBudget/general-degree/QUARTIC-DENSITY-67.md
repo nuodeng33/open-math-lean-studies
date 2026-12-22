@@ -40,6 +40,8 @@ upper bounds, with constants depending on the fixed point.
 | six | $Y_{27}=7Y_{30}Y_{29}/8$ | $O(r^{2/15})$ | $O(r^{1/11})$ |
 | seven | $Y_{39}=10Y_{42}Y_{41}/11$ | $O(r^{1/12})$ | $O(r^{1/17})$ |
 
+For an improvement at $b=0$ see the update below.
+
 The only centers on these hypersurfaces left undecided by this
 statement have respectively 19 and 28 independent equalities in the
 centered monic space. At those centers there is an exact program.
@@ -98,6 +100,28 @@ polynomials of exact degree by locally using the leading coefficient
 and centering shift as two extra smooth coordinates. The corresponding
 changes of input and readout are free. No ambient density-one
 conclusion here implies there are no narrow open gaps.
+
+### Update for centers with $b=0$
+
+The [two odd coefficients at 32](ODD-EVEN-32.md) and
+[their degree-44 counterpart](ODD-EVEN-44.md) strengthen the last
+column to $O(r^{2/15})$ at six and $O(r^{1/12})$ at seven.
+The same exclusions $\mathcal P_k$ apply. For **both** budgets,
+every differentiable arc transverse to $\Delta=0$ at any remaining
+center has regular programs on both sufficiently short punctured sides.
+
+Indeed, at $b=\Delta=0$ the chosen $t$ is even. If an odd term above
+degree one occurs, its highest degree is $n-3-2d$, where
+$2\le d\le n/2-3$. The two cited theorems then apply, even if the
+only nonzero first derivative of the pair $(Y_{n-3},\Delta)$ is
+the first one. For $d>2$ the corresponding exponents $3/(d-2)$
+are at least $3/11$ and $3/17$, respectively. For $d=2$ it suffices
+to remove a set of codimension two. If all such odd terms vanish,
+the independence of the odd slots forces all $A_i,C_j$ to vanish.
+Off $\mathcal P_k$ a $B_i$ is nonzero. The ordinary-order argument
+below already gives the claimed estimates and arc statement in
+this case, with $1/(h_*-1)$ for $h_*>1$ and an entire punctured
+neighborhood for $h_*=1$. Constants depend on the fixed center.
 
 ## The limit equations used in the proof
 
