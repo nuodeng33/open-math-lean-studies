@@ -1,0 +1,14 @@
+$ python -B plane_losses32_audit.py --repo .
+Seven equations and the unshifted square16 normalization verified.
+Jacobian at the endpoint, orders 10,11,12,13 and S6,S5,S4,S3 pivots checked.
+Derived F,G,J at weights 10,12,13 from the original endpoint
+65 translated cube tests passed, score in units of 1e-40 at most 499360466948
+Exceptional plane (11,13), including arbitrary V20, checked
+Cubic high-line coefficient checked
+All raw slice powers, degree bounds and signed inner limits passed for loss 4
+All raw slice powers, degree bounds and signed inner limits passed for loss 6
+Loss 4 degree 15 zero order 3 ordered (Jac,j) [(-1, -1), (1, -1), (-1, -1), (1, -1)]
+Loss 6 degree 10 zero order 2 ordered (Jac,j) [(1, -1), (-1, -1), (-1, -1), (1, 1)]
+All ordinary inner roots, orientation factors and cancelling pairs checked
+PASS
+exit 0

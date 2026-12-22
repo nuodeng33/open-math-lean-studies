@@ -7,6 +7,16 @@ Write $\Delta(m)=m^2-d(m)$. A lower bound on $\Delta$ is an obstruction to appro
 
 [六门与七门实稠密性的独立判定](STATUS-67.zh.md) is a short guide in Chinese.
 
+[The high-coefficient plane theorem](PLANE-FIBERS-32.md) allows
+ten arbitrary independent linear conditions on the twelve high
+coefficients at 32. Inside the resulting plane choose a point
+on an unbounded real analytic curve, then allow all nineteen lower
+coefficients independently in the A closure. See the
+[plane audit](PLANE-LOSSES-32-AUDIT.md), [five-line count](VERTICAL-LINES-32.md),
+[fixed-prefix sharpness](VERTICAL-AUDIT-32.md),
+[one-dimensional tests](EVERY-LINE-32.md) and
+[additional directions](HIGH-LOSSES-32.md).
+
 [Squares of quartic compositions](SQUARE-CENTERS-32.md) reduces the
 possible exceptions at 32 to six parameters modulo the four free
 readouts. It gives an exact relation between two normal coordinates

@@ -1,0 +1,22 @@
+$ python -B audit_vertical32.py .
+Raw seven-row recurrence, tangent determinant -8 and four pivots verified
+Raw to quartic translation 23 32 60
+Integrated F and G, PDE, Jacobian and all raw monomial weights verified
+Five angular roots and both separations, with odd orders 3,5,7,9
+All finite-jump data and Laurent endpoint substitutions verified
+Slope sections have full degrees and four triangular odd pivots
+Norm degree 51, squarefree, Sturm variations [26, 21] giving 5 real points
+At p = 1000003 the multiplication characteristic polynomial has 51 distinct geometric roots
+Forced parallel lines. Five distinct nonzero offsets with signs -1 -1 -1 -1 1
+Norm degree 51, squarefree, Sturm variations [28, 23] giving 5 real points
+At p = 1000003 the multiplication characteristic polynomial has 46 distinct geometric roots
+exit 0
+
+$ python -B -c "import audit_vertical32 as x, vertical_lines32 as y; assert x.get_chart()==y.chart(); print('Both direct coefficient systems agree')"
+Raw seven-row recurrence, tangent determinant -8 and four pivots verified
+Raw to quartic translation 23 32 60
+Seven equations and the unshifted square16 normalization verified.
+Jacobian at the endpoint, orders 10,11,12,13 and S6,S5,S4,S3 pivots checked.
+Order-three descent, leading graph, and R5 transverse pivot verified.
+Both direct coefficient systems agree
+exit 0

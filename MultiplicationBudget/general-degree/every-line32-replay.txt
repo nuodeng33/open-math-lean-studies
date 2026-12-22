@@ -1,0 +1,48 @@
+$ python -B vertical_lines32.py
+Seven equations and the unshifted square16 normalization verified.
+Jacobian at the endpoint, orders 10,11,12,13 and S6,S5,S4,S3 pivots checked.
+Order-three descent, leading graph, and R5 transverse pivot verified.
+Quartic coordinates, two first derivatives, PDE and axis data verified.
+Four negative ends and the fifth finite-scale expansion verified.
+Sharp test h=-1, k=r=1. 51 simple l values, five real, 51 distinct slopes.
+exit 0
+
+$ python -B every_line32.py
+Seven equations and the unshifted square16 normalization verified.
+Jacobian at the endpoint, orders 10,11,12,13 and S6,S5,S4,S3 pivots checked.
+Order-three descent, leading graph, and R5 transverse pivot verified.
+Leading c10 and c12 lines verified.
+Four nonzero angular ends of c8 verified.
+p nonzero and (p=0, v nonzero) inner expansions verified.
+p=v=0, both signs, finite axial singularities verified.
+exit 0
+
+$ python -B vparallel32.py
+Seven equations and the unshifted square16 normalization verified.
+Jacobian at the endpoint, orders 10,11,12,13 and S6,S5,S4,S3 pivots checked.
+Order-three descent, leading graph, and R5 transverse pivot verified.
+Slope pair of degrees 10 and 12. Odd pivots nonzero at each stage.
+Five real solutions, all slope 4-c2/2, distinct from the specified line.
+The other 46 intersection parameters are all distinct and nonreal. Modular power rank 46
+exit 0
+
+$ python -B high_losses32.py
+Raw-line quadratic, cubic and loss-two corrections verified.
+Seven equations and the unshifted square16 normalization verified.
+Jacobian at the endpoint, orders 10,11,12,13 and S6,S5,S4,S3 pivots checked.
+Order-three descent, leading graph, and R5 transverse pivot verified.
+loss 4 nonzero angular roots 12 real signs [(-1, -1), (1, -1), (-1, -1), (1, -1)]
+loss 6 nonzero angular roots 8 real signs [(1, -1), (-1, -1), (-1, -1), (1, 1)]
+All inner scales and both l signs verified.
+exit 0
+
+$ python -B plane_curve32.py
+Seven equations and the unshifted square16 normalization verified.
+Jacobian at the endpoint, orders 10,11,12,13 and S6,S5,S4,S3 pivots checked.
+Order-three descent, leading graph, and R5 transverse pivot verified.
+Weighted homogeneity verified for F, G, J.
+All 65 pairs have simple roots and all three coordinates are nonzero.
+relative residual <= 499359014494 *10^-40
+derivative bound <= 75942093968176917 *10^-40
+Exceptional pair (11,13) angular system has rank at most two.
+exit 0
