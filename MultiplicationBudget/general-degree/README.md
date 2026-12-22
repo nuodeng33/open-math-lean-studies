@@ -61,6 +61,16 @@ The [lower](MARKED-PAIR-TANGENT.md) and
 still hold with arbitrarily small errors above the requested
 output degrees.
 
+[Two complete C outputs](DOUBLE-C-TRANSFER.md) recover their
+common prefix rationally on the ordinary incidence. With one
+free scalar their unlabelled data give all ordinary programs of
+history 39. [One octic coefficient](ONE-LABEL.md) tests compatibility
+using the entire inverse lists of just two probes. This yields
+weighted distance identities in both directions. The scalar
+errors of the individual probes can all vanish, even on four
+whole real curves, with joint incompatibility on a relative open
+set. Changing the presentation of the receiving target is essential.
+
 ## Exact degrees at a fixed budget
 
 The main question is the exact real same-degree boundary for arbitrary
