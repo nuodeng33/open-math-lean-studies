@@ -61,3 +61,5 @@ python3 verify.py --jobs 3 --replay --report /tmp/mf25-lean-audit.json
 第十七轮使用 chapter10d-lean.tar 的相同源码从空目录完成重建和全体重放，首次运行中断在 276 项，仅计后一次 454/454 完整运行。3,125 项显式公理打印用三条标准公理，9 项只用 propext 和 Quot.sound，7 项只用 propext，3 项无依赖。独立复验包括[有效及原始对称模型的 9 项补证](../StructureCompetition/Lean/Audit/P2_SUPPLEMENT_BLIND.zh.md)、[共享读出](../StructureCompetition/Lean/Audit/SHARED_READOUT_BLIND.zh.md)、[双实输入](../StructureCompetition/Lean/Audit/BINARY_MODE_BLIND.zh.md)和[二阶矩对偶](../StructureCompetition/Lean/Audit/MOMENT_DUAL_BLIND.zh.md)。
 
 第十八轮章内清单覆盖 50 个 BinaryForms、61 个 PencilSelection、29 个 MomentComparison 业务模块。3,552 条显式打印依赖三条标准公理，9 项只用 propext 和 Quot.sound，7 项只用 propext，3 项无依赖。[独立复验](../StructureCompetition/Lean/Audit/MOMENT_COMPARISON_BLIND.zh.md) 对二阶矩部分另从原稿复建 31 个模块，重核 424 项常量和 10 个外部测试，范围至式 (8)。
+
+[原始乘法预算入口](Original32/README.zh.md) 核对 R 的 30 项导入和传递闭包中 157 个原始 Git 对象。复用 120 份核心迁移，重新编译重放 37 个跨包上游和 4 个本包模块。47 个常量、10 个具名证明，公理只用允许子集。[独立复核](Audit/ORIGINAL32_REFEREE.zh.md) 对比每个节点的可达集，[独立复现](Audit/ORIGINAL32_BLIND.zh.md) 另行复算两图雅可比并重建包。

@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 import subprocess
 
@@ -104,6 +105,39 @@ def check_main(data):
           sum(r["constants"] for r in report["environment"].values()))
 
 
+def check_original32(prefix, data, old):
+    archive = {}
+    for parent in ("Legacy4371", "Extensions", "Generic32", "Wires32"):
+        manifest = json.loads(data[BOOK+parent+"/AUDIT.json"])
+        for path, entry in manifest.get("legacy", manifest.get("original_blobs", {})).items():
+            name = (path[:-5].replace("/", ".") if parent == "Legacy4371"
+                    else parent+"."+Path(path).stem)
+            blob = entry["git_blob"] if isinstance(entry, dict) else entry
+            require(blob == old[path] and name not in archive, (parent, name))
+            archive[name] = (path, blob)
+    rows = ["module\toriginal\tgit_blob"] + [
+        "\t".join((name, *archive[name])) for name in sorted(archive)]
+    require(len(archive) == 157 and ("\n".join(rows)+"\n").encode() == data[prefix+"ORIGINALS.tsv"],
+            prefix+"originals")
+    expected = re.findall(r"^    `([\w.]+)[,\]]", data[prefix+"Audit.lean"].decode(), re.M)
+    require(expected == sorted(archive), prefix+"environment check")
+    renamed = {path[:-5].replace("/", "."): name for name, (path, _) in archive.items()}
+    require(len(renamed) == len(archive), prefix+"duplicates")
+    original = git("show", R+":MatrixFormal/MatrixFormal.lean").decode().splitlines()[3:33]
+    roots = [line.removeprefix("import ") for line in original]
+    actual = re.findall(r"^public import ([\w.]+)$", data[prefix+"Imports.lean"].decode(), re.M)
+    require(len(roots) == 30 and actual == [renamed[name] for name in roots], prefix+"roots")
+    graph = contents(dict(archive.values()))
+    pending, reached = set(roots), set()
+    while pending:
+        name = pending.pop()
+        reached.add(name)
+        source = graph[archive[renamed[name]][0]].decode()
+        children = re.findall(r"^import (MatrixCertificates\.[\w.]+)", source, re.M)
+        pending.update(set(children) - reached)
+    same(reached, renamed, prefix+"original closure")
+
+
 def check_port(prefix, report, data, old):
     key = prefix.rstrip("/").split("/")[-1]
     for path, obj in report.get("original_blobs", {}).items():
@@ -132,6 +166,8 @@ def check_port(prefix, report, data, old):
                 upstream = origin+name.split(".")[0]+"/"
             require(norm(data[path]) == digest, path)
             require(json.loads(data[upstream+"AUDIT.json"])["sha256"][name] == digest, name)
+    if key == "Original32":
+        check_original32(prefix, data, old)
     if key == "RealDegrees":
         require(data[prefix+"real67.json"] == git("show", REAL+":MultiplicationBudget/general-degree/real67.json"), key)
     if key == "Spectra":

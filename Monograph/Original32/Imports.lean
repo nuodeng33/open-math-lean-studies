@@ -1,0 +1,33 @@
+module
+
+/- The 30 multiplication-budget entries from the original public library. -/
+public import MatrixCertificates.MultiplicationDegree
+public import MatrixCertificates.Degree30Result
+public import Extensions.MultiplicationOpen
+public import MatrixCertificates.MultiplicationDichotomy
+public import MatrixCertificates.Degree31Result
+public import MatrixCertificates.MultiplicationRank32Open
+public import MatrixCertificates.MultiplicationHighStrip
+public import MatrixCertificates.MultiplicationClassifyResult
+public import MatrixCertificates.MultiplicationHole
+public import Generic32.Degree32BLinear
+public import Generic32.Degree32BGeneric
+public import Generic32.Degree32TwoBranches
+public import Wires32.Degree32FiveCoefficients
+public import Extensions.MultiplicationUniversalQuery
+public import Generic32.MultiplicationOddFiber
+public import Generic32.MultiplicationSwapParity
+public import Wires32.MultiplicationFieldExchange
+public import Generic32.MultiplicationGenericExact
+public import MatrixCertificates.Degree32EvenResult
+public import MatrixCertificates.MultiplicationCubicTail
+public import MatrixCertificates.MultiplicationDegree31Border
+public import Extensions.MultiplicationMonomialRays
+public import MatrixCertificates.Degree31AmbientClosure
+public import MatrixCertificates.Degree32SevenCost
+public import Generic32.MultiplicationFivefold
+public import Generic32.MultiplicationFivefoldSlice
+public import Generic32.FivefoldBallNoSOS
+public import Generic32.MultiplicationRealFactorDescent
+public import Wires32.Product24TwinNeighborhood
+public import MatrixCertificates.Taylor32Cost

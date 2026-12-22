@@ -12,6 +12,8 @@ WSL Ubuntu 用户 nuodeng，~/mf25-4371/Lean 是专用编译副本。以 Windows
 
 ## 当前成果与下一个引理
 
+第一章 [30 个原始入口](Original32/README.zh.md) 的 157 个历史模块已经一一接入并核对。`Original32` 两个真实电路连接通过四关。收缩模型的缺口不能用来判定 d(6)。下一步沿历史清单单独核对原稿的定义等价与量化结论，不重复 Taylor32 计算。
+
 第十八轮 chapter10e-lean.tar 的 SHA-256 为 181e86848e974abcc6c39612762c0b1c4c752462edf41b65e29ea564e9506825。主工程 526 个模块、3,571 项打印和 9,390 个本地常量及全部 526 项导入重放通过。第九章到 BinaryForms.CubicExclude，第十章到 PencilSelection.ParallelEscape、MomentComparison.Distance。下轮接二元型分类、多项式铅笔解析规则、(9)–(10) 与实半代数投影。
 
 第十七轮 chapter10d-lean.tar 的 SHA-256 为 cc6d077dc76a62119374fcccdcfb14c754d70eef88999b1ca9490840d065e549。主工程 454 模块、3,144 项显式公理、8,668 个本地常量及 454 项重放均通过。第九章到 BinaryMode.SharpStability 与 BinaryForms.Determinant，第十章到 PencilSelection.AllDirections 和 MomentComparison.Nuclear。下一批汇合二元型的临界根、解析选取及比较映射。

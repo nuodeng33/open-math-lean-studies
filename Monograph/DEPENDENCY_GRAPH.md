@@ -53,3 +53,5 @@
 [二阶矩比较](../StructureCompetition/Lean/Audit/MOMENT_COMPARISON.zh.md) 从全读出并的实际距离出发。最小本征向量和最近直线 → 误差比值的精确对偶 → 全部取等方向。对称算子迹配对和实谱分解 → 核范数的极值表示。具体跨预算应用仍须独立构造合适的线性映射。
 
 [矩锥与混合](../StructureCompetition/Lean/Audit/MOMENT_COMPARISON.zh.md) 的迹有界截集紧性给出矩锥闭性，接线性分离和对偶判据。第二条路径由实际凸包紧性、中心内切球与规范得到原子分布，结合任意概率空间的二阶矩下界得到式 (7)，再由谱分解与对偶检验得到式 (8)。[二元型](../StructureCompetition/Lean/Audit/BINARY_FORMS.zh.md) 的实线性型比较和角导数根数给出接触插值和局部平衡，再分小支撑和三线以上的情形。
+
+[第一章原始入口](Original32/README.zh.md) 的直接依赖来自 Legacy4371、Extensions、Generic32、Wires32。01-W24 的邻域、原图次数上界和实际计算给 01-OR-T。01-W5 的满射接收缩族判别式和闭包得到 01-OR-R。两条均不依赖 B 的泛型次数奇偶。
