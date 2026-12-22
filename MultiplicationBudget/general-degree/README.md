@@ -34,6 +34,13 @@ criterion. The [cofactor audit](LOSS-FOUR-AUDIT-32.md) gives an
 open family with exactly two selected high points, a family of
 entire lines, and a double real projection root with no real lift.
 
+[An eleventh power with a fixed ninth-power term](NINTH-44.md)
+has ordinary-ball density one at seven products for all real
+nonzero coefficients of the correction. See the [arbitrary-precision
+verification](NINTH-44-CHECK.md), [28-row reduction and order of
+the fourth pivot](NINTH-28-44.md), and [limitations of this scaling
+for smaller powers](NINTH-44-OBSTRUCTION.md).
+
 [A moving branch for positive quadratic coefficient](SQUARE-POSITIVE-32.md)
 proves density one at $(Q^4+A Q^2+D)^2+E$ for $A>0$ and arbitrary
 real $D$. For $D<A^2/4$ at least two distinct terminal factor pairs

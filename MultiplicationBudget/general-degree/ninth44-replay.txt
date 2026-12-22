@@ -1,0 +1,29 @@
+$ python -B ninth44.py
+five closed faces covered 978 squares
+face 0 boxes 134 updates 7 max ratio per billion 999606222 min margins in units of 2^-50 152790050734690 157357518754575 55357386014854
+face 1 boxes 188 updates 4 max ratio per billion 999591286 min margins in units of 2^-50 287659081636127 20207028439289 60903062035151
+face 2 boxes 289 updates 5 max ratio per billion 999542501 min margins in units of 2^-50 120639677994744 32013041443233 53331234611899
+face 3 boxes 230 updates 5 max ratio per billion 999797344 min margins in units of 2^-50 152748690810919 411550734632793 174268783617808
+face 4 boxes 137 updates 3 max ratio per billion 998394962 min margins in units of 2^-50 176493590461962 487245084628260 41327157560107
+all integer checks passed
+exit 0
+
+$ python -B ninth44.py --trap
+five closed faces covered 978 squares
+face 0 boxes 134 updates 7 max ratio per billion 999606222 min margins in units of 2^-50 152790050734690 157357518754575 55357386014854
+face 1 boxes 188 updates 4 max ratio per billion 999591286 min margins in units of 2^-50 287659081636127 20207028439289 60903062035151
+face 2 boxes 289 updates 5 max ratio per billion 999542501 min margins in units of 2^-50 120639677994744 32013041443233 53331234611899
+face 3 boxes 230 updates 5 max ratio per billion 999797344 min margins in units of 2^-50 152748690810919 411550734632793 174268783617808
+face 4 boxes 137 updates 3 max ratio per billion 998394962 min margins in units of 2^-50 176493590461962 487245084628260 41327157560107
+all integer checks passed
+exit 0
+
+$ python -B ninth44_physical.py
+240 physical identities at both signs of mu and of the leading scalar
+U^4 = Z, Z^9 + U^3: radius 2^-128, residual < r/4, derivative norm < 1/4
+|h|, |v|, |m| all > 1/10 on the certified box
+exit 0
+
+$ python -B ninth44_symbolic.py
+At h = 0, U^4 = AU^2 + BU + C: one low identity, three divided rows and the nonzero-guard formula checked.
+exit 0
