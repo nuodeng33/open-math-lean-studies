@@ -163,6 +163,11 @@ whole readout plane from limits of 49, 48 and 56, including
 spaces excluded even from the closure of 55. At each ordinary
 center at most two points of that plane can escape the first
 derivative test for interior.
+[The fourth-root translation](ROOT-SHIFT-56.md) adds a fourth
+passage in 47. Over an open set with both first-order failures,
+47 supplies the missing sign and the full plane stays interior
+along the entire translation. On another open set all four
+local passages miss together.
 [The projective winding test](PROJECTIVE-POLE-54.md) follows
 the entire third-space circle in 54 and states the outstanding
 escape condition. See also [the independent check](HORIZONTAL-AUDIT.md).
