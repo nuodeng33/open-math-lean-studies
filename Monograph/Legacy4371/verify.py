@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import nullcontext
 from collections import Counter
 import hashlib
 import json
@@ -111,10 +112,19 @@ def inspect_output(out, modules, originals):
         if mod in (AUDIT_MOD, ROOT_MOD):
             continue
         source = originals / f
-        before, after = named(source), named(ROOT / f)
-        require([x[1] for x in before] == [x[1] for x in after], f"named proof list changed: {f}")
-        provenance[f.as_posix()] = {"git_blob": git_blob(source), "constants": expected[mod]}
-        for (old, _), (new, short) in zip(before, after):
+        after = named(ROOT / f)
+        if mod == "MatrixCertificates.Degree30Manuscript":
+            before = []
+        else:
+            before = named(source)
+            provenance[f.as_posix()] = {"git_blob": git_blob(source), "constants": expected[mod]}
+        ported = [(line, name) for line, name in after
+                  if not (mod == "MatrixCertificates.Degree30Manuscript"
+                          or re.fullmatch(r"manuscript_row(?:[0-9]|[12][0-9]|30)", name))]
+        require([x[1] for x in before] == [x[1] for x in ported], f"named proof list changed: {f}")
+        original_line = {new: old for (old, _), (new, _) in zip(before, ported)}
+        for new, short in after:
+            old = original_line.get(new, "-")
             hits = [r for r in rows if r["module"] == mod and r["line"] == new and r["theorem"]
                     and (r["name"] == short or r["name"].endswith("." + short))]
             require(len(hits) == 1, f"{f}:{new} {short}: {len(hits)} matches")
@@ -154,8 +164,14 @@ def verify(work, originals, modules, paths):
                      "-o", ".lake/build/lib/lean/LegacyAxioms.olean"])
     rows, origins, named_rows = inspect_output(out, modules, originals)
     print(f"{len(rows)} declarations checked, {len(named_rows)} named proofs.", flush=True)
-    replay = run(work, ["lake", "env", "leanchecker", "-v", ROOT_MOD, AUDIT_MOD, "MatrixCertificates"])
-    actual = sorted(re.findall(r"^replaying (\S+)$", replay, re.M))
+    # Limit the lifetime of each replay process, especially for large arithmetic proofs.
+    actual = []
+    for start in range(0, len(modules), 8):
+        group = sorted(modules)[start:start + 8]
+        print("Replaying", group[0], "through", group[-1], flush=True)
+        replay = run(work, ["lake", "env", "leanchecker", "-v", *group])
+        actual.extend(re.findall(r"^replaying (\S+)$", replay, re.M))
+    actual.sort()
     require(actual == sorted(modules), f"replay mismatch {set(modules) ^ set(actual)}")
     print(f"Replayed {len(actual)} modules.", flush=True)
     check_pins(work)
@@ -164,7 +180,8 @@ def verify(work, originals, modules, paths):
                 f"source changed during verification: {f}")
     payload = {
         "source_commit": PIN, "matrix_formal_tree": TREE,
-        "legacy": origins, "lean": LEAN, "mathlib": MATHLIB, "trust": 0,
+        "legacy": origins, "additions": [r[3] for r in named_rows if r[1] == "-"],
+        "lean": LEAN, "mathlib": MATHLIB, "trust": 0,
         "replayed": actual, "sha256": initial, "print_axioms": len(rows),
         "named_proofs": len(named_rows), "axioms": sorted({a for r in rows for a in r["axioms"]})}
     tsv = ["module\toriginal_line\tported_line\tdeclaration\taxioms\tdirect_local_constants"]
@@ -177,14 +194,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--packages", type=Path, default=ROOT / ".lake/packages")
     parser.add_argument("--originals", type=Path, default=ROOT.parents[1] / "MatrixFormal")
+    parser.add_argument("--build-dir", type=Path, help="keep artifacts in an empty directory")
     parser.add_argument("--report", type=Path, help="also save all generated constants and dependencies")
     parser.add_argument("--record", action="store_true", help="refresh audit files after a new port")
     args = parser.parse_args()
     modules = sources()
     paths = [*modules.values(), *(Path(f) for f in (
         "lean-toolchain", "lakefile.toml", "lake-manifest.json", "verify.py"))]
-    with tempfile.TemporaryDirectory(prefix="legacy4371-") as tmp:
-        work = Path(tmp)
+    if args.build_dir is not None:
+        args.build_dir.mkdir(parents=True, exist_ok=True)
+        require(not any(args.build_dir.iterdir()), "--build-dir must be empty")
+    directory = (nullcontext(args.build_dir) if args.build_dir else
+                 tempfile.TemporaryDirectory(prefix="legacy4371-"))
+    with directory as tmp:
+        work = Path(tmp).resolve()
         (work / ".lake").mkdir()
         (work / ".lake/packages").symlink_to(args.packages.resolve(strict=True), target_is_directory=True)
         result, rows = verify(work, args.originals.resolve(strict=True), modules, paths)

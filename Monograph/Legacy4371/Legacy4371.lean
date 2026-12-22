@@ -1,6 +1,9 @@
 module
 
-public import MatrixCertificates.MultiplicationChartDimension
-public import MatrixCertificates.MultiplicationPivotCount
-public import MatrixCertificates.MultiplicationRank32Coefficients
-public import MatrixCertificates.MultiplicationThirtyRoot
+public import MatrixCertificates.Degree30Manuscript
+public import MatrixCertificates.Degree31BoundaryData
+public import MatrixCertificates.Degree31Result
+public import MatrixCertificates.Degree32CubicData
+public import MatrixCertificates.MultiplicationClassifyResult
+public import MatrixCertificates.Taylor32Five
+public import MatrixCertificates.Taylor32Root

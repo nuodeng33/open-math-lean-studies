@@ -10,11 +10,12 @@ MF-25 从 $1,X$ 起步，实线性组合免费，计非标量乘法，允许中�
 
 |编号|来源|陈述与范围|Lean 声明|依赖与未证义务|状态|
 |---|---|---|---|---|---|
-|01-30|R/M README 导言，L Degree30Result:10–15|任意实 30 次多项式最小成本为 6。|`MultiplicationBudget.minimal_cost_degree_thirty`|精确构造与五门下界，迁移上游证书|进行中 / 未查 / 待审|
-|01-31|L MultiplicationDegree31Border:217–224|实 31 次多项式最小成本为 7，其 33 维系数向量在六门确切 32 次输出的闭包。|`MultiplicationBudget.degree31_cost_and_ambient_closure`|七门构造、六门缺次、最高系数趋零的逼近，待迁移|进行中 / 未查 / 待审|
-|01-D|R/M README 导言，L MultiplicationDichotomy:9–70|实同次 $d(6)∈{30,32}$，且 $d(6)=32$ 当且仅当六门同次像在 32 次稠密。|`MultiplicationBudget.dSix_eq_thirty_or_thirty_two`，`MultiplicationBudget.dSix_eq_thirty_two_iff`|01-30、六门缺 31、超过 32 不稠密，检查最大值定义|进行中 / 未查 / 待审|
+|01-30|R/M README 导言，L Degree30Result:10–15|任意实 30 次多项式最小成本为 6。|`MultiplicationBudget.minimal_cost_degree_thirty`|精确构造、31 行局部证书与五门下界|已机验 / 标准三项子集 / 待审|
+|01-31|L MultiplicationDegree31Border:217–224|实 31 次多项式最小成本为 7，其 33 维系数向量在六门确切 32 次输出的闭包。|`MultiplicationBudget.degree31_cost_and_ambient_closure`|精确成本见 01-31-exact，尚缺最高系数趋零的逼近|进行中 / 见分项 / 待审|
+|01-D|R/M README 导言，L MultiplicationDichotomy:9–70|实同次 $d(6)∈{30,32}$，且 $d(6)=32$ 当且仅当六门同次像在 32 次稠密。|`MultiplicationBudget.dSix_eq_thirty_or_thirty_two`，`MultiplicationBudget.dSix_eq_thirty_two_iff`|01-30、六门缺 31、超过 32 不稠密及最大值定义|已机验 / 标准三项子集 / 待审|
 |01-E|R/M README §The real clause，L Degree31AmbientClosure:63|65 个实系数的全输出环境中，次数至多 31 的多项式均属六门像欧氏闭包。|`MultiplicationBudget.FullRealClosure.degree_le31_mem_euclidean`|嵌入与补零，待迁移|进行中 / 未查 / 待审|
 |01-Z|同上，L Degree31AmbientClosure:106|同一环境中，次数至多 32 的实多项式均属六门像实 Zariski 闭包。|`MultiplicationBudget.FullRealClosure.degree_le32_mem_zariski`|非空欧氏开像与多项式消去，不推出 01-D 右支|进行中 / 未查 / 待审|
+|01-31-exact|R/M degree30/manuscript.tex 第 162–167 行|每个恰 31 次实多项式的最小成本为 7。|`MultiplicationBudget.minimal_cost_degree_thirty_one`|01-30、除 X 的余式和六门缺次|已机验 / 标准三项子集 / 待审|
 |02-Q|S/A a-quadric-infinity 导言、§1|一般高标签及 $K>0,a,b$，原文 $Tpq(pq−2T)(3b−S₁₃)disc(C)≠0$。仅计 $E₀$ 至修正后的 $E₃$，一般有 22 个不同复解。判别式正时实指数和 −4 且至少四个鞍点，负时两分量各 −1 且各至少一个鞍点。|仅局部 `MF25.AQuadricInfinity.factor_u`、`MF25.AQuadricInfinity.factor_w`|位移七行、无穷远排除、交数和 Hessian。缺计数与指数证明，不外推至完整 A 图|进行中 / 未查 / 待审|
 |03-R|R/G REFLECTION-RANK 导言、§4|特征零、32 次有序 B 反射束的一般偶目标上，每个仿射偶原像的九个活动奇列独立，加自由线性读出后奇秩为十。|待建|两次除法、例外关联维数及交集相容性，不含无穷远|未开始 / — / 待审|
 |04-B|R/G PAIR-CHARTS §§1–2、PAIR-B-BOUND §§1–3|任意固定紧集内首一中心化 (20,12) 对，在五门共同程序各自次数上限下，原始对距离 $j_B$ 满足 $cη≤j_B≤C√η$。$η$ 为原始留数绝对值加校正后式 (2) 前的圆周最小残差，常数在紧集上一致为正。|待建|校正第 15 系数、射影无穷点与逆构造|未开始 / — / 待审|
@@ -24,7 +25,7 @@ MF-25 从 $1,X$ 起步，实线性组合免费，计非标量乘法，允许中�
 |05-R|R/G SEGMENT-TRANSFER 导言及 R/G README|同模型 $liminf_{m→∞}(m²/Δ(m)−t−log₂ t)>0.61$。|待建|TRANSFER-FRONT §§1–2、全长链及 $R≤d(m)$，余项极限未定|未开始 / — / 待审|
 |05-K|R/G KHAN-SIEVE 导言、§4|任意 $m≥10$ 且 $r≥m(m−1)$，同次可达集上有非零有理多项式恒等式，从而 $d(m)<m(m−1)$。|待建|Khan 计数法与本稿加强，10–13 门整数筛完整性和可靠性待证|未开始 / — / 待审|
 |01-T|L Taylor32Target:7、Taylor32Cost:18 起|实指数函数在 0 处截到 32 次的 Taylor 多项式最小乘法成本为 6。|`MultiplicationBudget.Taylor32.exact_cost`|归一化、六门存在性和五门下界，核对证书|进行中 / 未查 / 待审|
-|01-ABC|L MultiplicationClassifyResult 末两定理|实同次 $d(6)=32$ 当且仅当所有最高系数非零的 33 维实向量均在三类主导输出并的闭包中。|`MultiplicationBudget.Classify32.dSix_eq_32_iff_three_charts`|01-D、薄代数片剔除，待迁移|进行中 / 未查 / 待审|
+|01-ABC|L MultiplicationClassifyResult 末两定理|实同次 $d(6)=32$ 当且仅当所有最高系数非零的 33 维实向量均在三类主导输出并的闭包中。|`MultiplicationBudget.Classify32.dSix_eq_32_iff_three_charts`|01-D、薄代数片剔除见 `MultiplicationBudget.Classify32.cover_with_hypersurface`，各图保留 35 个实权重，未判定联合稠密|已机验 / 标准三项子集 / 待审|
 |01-J|L MultiplicationRank32Open 末定理|对每个保留形状，系数映射像是参数零点像的邻域。|`MultiplicationBudget.Rank32.all_coefficient_images_open`|三个模 101 的 Jacobian 单位证书、实提升与插值坐标，待迁移|进行中 / 未查 / 待审|
 
 ## 第 6 章，预算缺口的条件等价
@@ -64,7 +65,7 @@ P2 的 $n≥2$，实对称或复 Hermitian，实向量空间拓扑。有效输�
 |09-A|R/C ANGULAR 导言、§1|保持输入的平面 proper 满射，两坐标同正次数齐次，按稳定规则在任意范数单位球面出现固定误差为正的最低次数为六。|待建|绕数、角振幅与稳定集，六次构造及低次排除|未开始 / — / 待审|
 |10-X|R/G THREE-SHARED §§1、5|取 §1 的 $W,G,T,H$。每个 $m≥6$，令 $X_m=W+span(GTH^{j−7}:7≤j≤m)$。则维数 $m+2$，每个目标可用至多 $m$ 门精确算出，共享及共享闭包成本均为 $m+1$。|待建|混合 Horner、前缀强制、极限第五空间、平方交集与紧性。共享闭包要在单位球面一致逼近|未开始 / — / 待审|
 
-第六章新增候选 [06-JP56 至 06-QC56](RESEARCH_DELTA.zh.md) 另列，尚未验收。
+第六章新增候选 [06-JP56 至 06-FS56](RESEARCH_DELTA.zh.md) 另列，尚未验收。
 
 第八章新增声明及上游依赖详见 [08-P2-00 至 08-P2-11 及后续分项](../StructureCompetition/Lean/Audit/STATUS_SYMMETRIC.md)。[有效模型盲审](../StructureCompetition/Lean/Audit/P2_BLIND_FINAL.zh.md) 仅对应报告内冻结快照。
 
@@ -73,3 +74,7 @@ P2 的 $n≥2$，实对称或复 Hermitian，实向量空间拓扑。有效输�
 [08-P3-A1 至 08-P3-A5](../StructureCompetition/Lean/Audit/MAXIMAL.zh.md) 依次对应极大区间、排序与坐标投影、分量分类、反链内最小覆盖、五次严格差距例。来源为 R/C MATRIX-POLYNOMIAL §§1–2，五次例为新增推论。精确声明见上表所链接分项文件，公理均属标准三项子集。
 
 [08-P3-C1 至 08-P3-C4](../StructureCompetition/Lean/Audit/STATUS_COEFFICIENTS.zh.md) 记录所有充分小正 ε、导数根与临界值、共同见证、系数空间中统一的算子误差跃迁。[独立数学复核](../StructureCompetition/Lean/Audit/P3_COEFF_MAX_REFEREE.zh.md) 逐项给出 §§1–3 的量词边界与误读反例。
+
+[第一章独立工程](Legacy4371/README.zh.md) 对照 01-M、01-30-Q、01-30、01-31-exact、01-D 和 01-ABC。每条本地具名证明的依赖及来源行号见 [逐声明表](Legacy4371/DECLARATIONS.tsv)。
+
+[08-CU-01 至 08-CU-10](../StructureCompetition/Lean/Audit/CUBIC.zh.md) 记录三次族适当性、立方同胚、谱条件、严格取整、阈值、表示最小化与单切分距离。[08-P3-G](../StructureCompetition/Lean/Audit/GLOBAL.zh.md) 记录 R/C MATRIX-POLYNOMIAL §§1、5 的严格极值、全空间扩展实值曲线与两个实际表示最小值。两组均已联合机验且公理为标准三项子集，待独立复审。

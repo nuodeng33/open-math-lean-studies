@@ -5,6 +5,7 @@ public import StructureCompetition.MatrixPolynomial
 -- P3 extensions to the inherited matrix polynomial chapter.
 
 -- Parameterized degree construction
+#print axioms StructureCompetition.MatrixPolynomial.sharpPoly_natDegree
 #print axioms StructureCompetition.MatrixPolynomial.sharpPoly_small
 
 -- BlockComposition.lean
@@ -81,6 +82,41 @@ public import StructureCompetition.MatrixPolynomial
 #print axioms StructureCompetition.MatrixPolynomial.sharp_family_stable
 #print axioms StructureCompetition.MatrixPolynomial.tauBall_zero_eq_of_saturated
 #print axioms StructureCompetition.MatrixPolynomial.sharp_open_transition
+
+-- GlobalLine.lean
+#print axioms StructureCompetition.MatrixPolynomial.tauGlobal_pos
+#print axioms StructureCompetition.MatrixPolynomial.tauBall_le_tauGlobal
+#print axioms StructureCompetition.MatrixPolynomial.tauGlobal_eventually_ball
+#print axioms StructureCompetition.MatrixPolynomial.tauGlobal_zero
+#print axioms StructureCompetition.MatrixPolynomial.tauGlobal_eq_one_iff
+#print axioms StructureCompetition.MatrixPolynomial.exists_tauGlobal_le_two
+#print axioms StructureCompetition.MatrixPolynomial.component_distance_attained
+#print axioms StructureCompetition.MatrixPolynomial.globalW_le_iff
+#print axioms StructureCompetition.MatrixPolynomial.globalW_eq_zero_iff
+#print axioms StructureCompetition.MatrixPolynomial.globalW_eq_top_iff
+
+-- GlobalMenu.lean
+#print axioms StructureCompetition.MatrixPolynomial.globalMenuErr_le_iff
+#print axioms StructureCompetition.MatrixPolynomial.globalMenuErr_eq_top_iff
+#print axioms StructureCompetition.MatrixPolynomial.globalW_le_of_domination
+#print axioms StructureCompetition.MatrixPolynomial.exists_attaining_global_menu
+#print axioms StructureCompetition.MatrixPolynomial.globalW_le_iff_cover
+#print axioms StructureCompetition.MatrixPolynomial.globalW_le_iff_all_balls
+#print axioms StructureCompetition.MatrixPolynomial.globalW_eq_iSup_balls
+
+-- GlobalPresentation.lean
+#print axioms StructureCompetition.MatrixPolynomial.globalW_M_eq_R
+#print axioms StructureCompetition.MatrixPolynomial.globalW_M_le_comp
+#print axioms StructureCompetition.MatrixPolynomial.global_presentation_minimality
+#print axioms StructureCompetition.MatrixPolynomial.global_presentation_isLeast
+#print axioms StructureCompetition.MatrixPolynomial.global_native_curves
+
+-- GlobalStrict.lean
+#print axioms StructureCompetition.MatrixPolynomial.isLocalExtr_iff_strictTurningPoint
+#print axioms StructureCompetition.MatrixPolynomial.OddPosLeadPoly.mem_extrFinset_iff_strict
+#print axioms StructureCompetition.MatrixPolynomial.closure_openRange_eq
+#print axioms StructureCompetition.MatrixPolynomial.glaeserIter_matPoly_eq_stableCore
+#print axioms StructureCompetition.MatrixPolynomial.matPoly_loci_strict
 
 -- MaximalCover.lean
 #print axioms StructureCompetition.MatrixPolynomial.MaximalAlphabet.exists_minimum_subalphabet

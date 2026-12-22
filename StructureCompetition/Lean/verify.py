@@ -1,4 +1,4 @@
-"""Run in StructureCompetition/Lean. Regenerate P2 and P3 extension audit imports with --generate."""
+"""Run in StructureCompetition/Lean. Regenerate P2, P3 extension, and cubic audit imports with --generate."""
 import argparse
 import concurrent.futures
 import hashlib
@@ -15,6 +15,8 @@ P2 = Path("StructureCompetition/Symmetric")
 AUDIT = Path("Audit/AxiomsSymmetric.lean")
 P3 = Path("StructureCompetition/MatrixPolynomial")
 P3_AUDIT = Path("Audit/AxiomsExtensions.lean")
+CUBIC = Path('StructureCompetition/CubicMenus')
+CUBIC_AUDIT = Path('Audit/AxiomsCubic.lean')
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 DECL = re.compile(r"^(?:@\[.*?\]\s*)?(?:protected )?(?:theorem|lemma)\s+([^\s(:{]+)", re.M)
 FORBIDDEN = re.compile(r"\b(?:sorry|admit|sorryAx|axiom|native_decide|implemented_by|unsafe|extern)\b")
@@ -42,12 +44,23 @@ def extension_targets():
     lines = ['module', '', 'public import StructureCompetition.MatrixPolynomial', '',
              '-- P3 extensions to the inherited matrix polynomial chapter.']
     extension_files = sorted(path for path in P3.glob('*.lean')
-                             if path.name.startswith(('Block', 'Coefficient', 'Maximal')))
+                             if path.name.startswith(('Block', 'Coefficient', 'Global', 'Maximal')))
     lines.extend(['', '-- Parameterized degree construction',
+                  '#print axioms StructureCompetition.MatrixPolynomial.sharpPoly_natDegree',
                   '#print axioms StructureCompetition.MatrixPolynomial.sharpPoly_small'])
     for path in extension_files:
         lines += ['', '-- ' + path.name]
         ns = 'StructureCompetition.MatrixPolynomial.'
+        lines.extend('#print axioms ' + ns + d for d in DECL.findall(path.read_text(encoding='utf-8')))
+    return '\n'.join(lines) + '\n'
+
+
+def cubic_targets():
+    lines = ['module', '', 'public import StructureCompetition.CubicMenus', '',
+             '-- The cubic family and exact menu thresholds.']
+    for path in sorted([*CUBIC.glob('*.lean'), *P3.glob('Cube*.lean')]):
+        lines += ['', '-- ' + path.name]
+        ns = 'StructureCompetition.CubicMenus.'
         lines.extend('#print axioms ' + ns + d for d in DECL.findall(path.read_text(encoding='utf-8')))
     return '\n'.join(lines) + '\n'
 
@@ -80,6 +93,45 @@ def verify(path):
     return {'source':path.as_posix(), 'axioms':{n: [] if not d else [s.strip() for s in d.split(',')] for n,d in actual}}
 
 
+def inspect_environment(paths):
+    """Inspect every local declaration, including private and generated helpers."""
+    modules = {'.'.join(p.with_suffix('').parts) for p in paths}
+    scan = 'import Lean\n' + ''.join(f'import {m}\n' for m in sorted(modules)) + """
+open Lean
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  for modName in env.header.moduleNames, md in env.header.moduleData do
+    if (`StructureCompetition).isPrefixOf modName || (`Audit).isPrefixOf modName ||
+        (`MonographABC).isPrefixOf modName then
+      let mut total : Nat := 0
+      let mut proofs : Nat := 0
+      let mut used : NameSet := {}
+      for name in md.constNames do
+        let some ci := env.find? name | throwError "missing declaration {name}"
+        total := total + 1
+        if ci.isTheorem then proofs := proofs + 1
+        for ax in ← collectAxioms name do
+          unless #[`propext,`Classical.choice,`Quot.sound].contains ax do
+            throwError "unexpected axiom {ax} in {name}"
+          used := used.insert ax
+      logInfo m!"AUDIT_MODULE {modName} {total} {proofs} {used.toArray}"
+"""
+    out = run(['lake', 'env', 'lean', '--trust=0', '--stdin'], input=scan)
+    records = re.findall(r'^AUDIT_MODULE (\S+) (\d+) (\d+) #?\[([^\]]*)\]$', out, re.M)
+    by_module = {name: dict(constants=int(n), theorem_constants=int(th),
+                            axioms=sorted(x.strip() for x in deps.split(',') if x.strip()))
+                 for name, n, th, deps in records}
+    if set(by_module) != modules or len(records) != len(modules):
+        raise RuntimeError(f'environment scan mismatch {set(by_module) ^ modules}\n{out[-700:]}')
+    for name, row in by_module.items():
+        if not set(row['axioms']) <= ALLOWED:
+            raise RuntimeError(f'{name}: unexpected axiom scan {row}')
+    total = sum(row['constants'] for row in by_module.values())
+    print(f'{total} local declarations scanned across {len(modules)} modules.', flush=True)
+    return dict(sorted(by_module.items()))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--generate', action='store_true')
@@ -87,7 +139,7 @@ if __name__ == '__main__':
     parser.add_argument('--jobs', type=int, default=2)
     parser.add_argument('--report', type=Path)
     args = parser.parse_args()
-    generated = {AUDIT: targets(), P3_AUDIT: extension_targets()}
+    generated = {AUDIT: targets(), P3_AUDIT: extension_targets(), CUBIC_AUDIT: cubic_targets()}
     for file, data in generated.items():
         if args.generate:
             file.write_text(data, encoding='utf-8', newline='\n')
@@ -127,6 +179,7 @@ if __name__ == '__main__':
         results = list(pool.map(verify, paths))
     count = sum(len(row['axioms']) for row in results)
     print(f'{len(paths)} modules, {count} axiom results. All checked with --trust=0.')
+    environment = inspect_environment(paths)
     replay = []
     if args.replay:
         modules = {'.'.join(p.with_suffix('').parts) for p in paths}
@@ -140,5 +193,6 @@ if __name__ == '__main__':
         raise RuntimeError('source changed during verification')
     if args.report:
         args.report.write_text(json.dumps(dict(lean=LEAN, pins=packages, sha256=initial,
-                                                replay_from_imports=replay, checks=results),
+                                                replay_from_imports=replay, checks=results,
+                                                environment=environment),
                                           indent=2, ensure_ascii=False)+'\n', encoding='utf-8')

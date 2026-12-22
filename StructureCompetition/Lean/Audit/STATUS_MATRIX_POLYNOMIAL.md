@@ -44,3 +44,7 @@
 | §5 Eq. (5) | Exact operator-norm sphere error curves: `W_j(S_R) ≤ δ` for `τ_ball = 1` and `W_j(S_R) ≤ δ ↔ Nat.choose (n + τ_ball - 1) n - Nat.choose (n + τ_ball - 3) n ≤ j` for `τ_ball ≥ 2` | `card_sphereMonoWord`, `W_le_sphere_of_tau_eq_one`, `W_le_iff_sphere_of_two_le` | `MultisetCounting.lean`:851; `OperatorNorm.lean`:729, 881 | 完全证明 | `[propext, Classical.choice, Quot.sound]` |
 | §5 Block Composition (Combinatorics) | Product formula `∏ b, Nat.choose (n_b + τ_b - 1) n_b` for block-diagonal monotone words | `card_block_monoWords` | `MultisetCounting.lean`:992 | 完全证明 | `[propext, Classical.choice, Quot.sound]` |
 | §5 Block Composition (Analytical Map) | Independent product map with maximum operator metric, exact ball and sphere curves | `blockMap_loci`, `block_component_classification`, `block_native_curves` | [§5 report](STATUS_BLOCKS.zh.md) | [增量盲审通过](P3_BLIND_FINAL.zh.md) | 标准三项子集 |
+
+## 第七轮增补
+
+在上述基线外另证 [严格极值、正步稳定核与全空间扩展误差](GLOBAL.zh.md)，含可能的无穷误差和真实表示比较。三次族的所有词、极大闭像、球面私人性、Schatten 精确阈值、算子阈值与误差见 [三次族](CUBIC.zh.md)。[立方根](CUBE.zh.md) 另证一般奇次及保参映射的适当性。[单切分距离](CLIP.zh.md) 记录最近点和双尾公式。这些增补的独立语义审查及盲审不沿用先前结果。

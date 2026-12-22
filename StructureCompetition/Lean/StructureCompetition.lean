@@ -9,5 +9,6 @@ public import StructureCompetition.Presentation
 public import StructureCompetition.NormRobustness
 public import StructureCompetition.Perturbation
 public import StructureCompetition.Symmetric
-import StructureCompetition.StableCore
-import StructureCompetition.MatrixPolynomial
+public import StructureCompetition.StableCore
+public import StructureCompetition.MatrixPolynomial
+public import StructureCompetition.CubicMenus
