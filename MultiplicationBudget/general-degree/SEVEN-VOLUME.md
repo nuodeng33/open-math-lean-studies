@@ -1,8 +1,12 @@
-# A volume refinement using the same two cone tests
+# Volume bounds for exact real evaluation at degree 44
 
-Keep the hypotheses, six interval boxes, and constants of [SEVEN-CONE-44](SEVEN-CONE-44.md).
-Only the integration is changed. Exact evaluation covers **more than
-96.511 percent** of the centered monic unit coefficient cube.
+The [larger real region](ADJOINT-CONE-44.md) gives **more than
+98.2722 percent** of the centered monic unit coefficient cube by
+the integration below. The earlier [six boxes](SEVEN-CONE-44.md)
+alone give more than 96.511 percent. Both calculations use the
+radius excluding rows 39 and 41. The additional sufficient
+conditions with [three special rows](SEVEN-THREE.md) can be used
+independently.
 
 ## Normalized directions
 
@@ -118,3 +122,20 @@ $$
 $$
 The four free coefficients do not enter the argument. The same dilation
 as in the original theorem transfers the fraction to weighted boxes.
+
+## The larger region
+
+Repeat the same proof with $C=1123/100$ and the two inequalities
+of [ADJOINT-CONE-44](ADJOINT-CONE-44.md). It now suffices to consider
+$0<t<1/\sqrt{2}$ and $0\le k<1/10$. Use $T=707107/10^6$,
+$\Delta k=1/(10L)$ and the same numbers $N,M,L$ of subdivisions.
+The second exact comparison in the [script](seven_volume.py) gives
+$$
+ \frac{465130831745199840262420942096072294439}
+      {26921617852495350988800000000000000000000}
+          <\frac{17278}{10^6}
+$$
+as an upper bound on the uncovered fraction. This is an integral
+over the full 43 coefficients of the centered monic slice, leaving
+the four free readouts arbitrary. It does not imply that the
+remaining set has empty interior.

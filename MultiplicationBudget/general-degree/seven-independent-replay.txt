@@ -1,0 +1,32 @@
+$ python -B seven_independent44.py
+side 0 kind 1 max ratio [0.958029661677 +/- 1.51e-13] guard [0.28431761 +/- 1.52e-9] kappa [0.19468261 +/- 2.88e-9]
+side 1 kind 1 max ratio [0.955509880252 +/- 1.50e-13] guard [0.28430186 +/- 3.15e-9] kappa [0.19464766 +/- 5.71e-10]
+side 2 kind 1 max ratio [0.971010766293 +/- 3.57e-13] guard [0.28422887 +/- 1.33e-9] kappa [0.19456664 +/- 3.17e-9]
+side 3 kind -1 max ratio [0.971120817569 +/- 2.87e-13] guard [1.8468935 +/- 2.63e-8] kappa [0.90031743 +/- 1.62e-10]
+side 4 kind -1 max ratio [0.956747066576 +/- 4.28e-13] guard [1.8505289 +/- 3.35e-9] kappa [0.90086186 +/- 2.20e-9]
+side 5 kind -1 max ratio [0.949386747507 +/- 2.12e-13] guard [1.8675872 +/- 2.23e-8] kappa [0.90161386 +/- 4.40e-9]
+side 6 kind -1 max ratio [0.965690499902 +/- 8.16e-14] guard [1.8496129 +/- 3.56e-8] kappa [0.90107156 +/- 4.15e-9]
+side 7 kind -1 max ratio [0.940675559948 +/- 2.04e-13] guard [1.8695791 +/- 2.79e-8] kappa [0.90222267 +/- 2.67e-9]
+side 8 kind -1 max ratio [0.981682516605 +/- 2.15e-13] guard [1.8710447 +/- 2.56e-8] kappa [0.90133727 +/- 1.56e-9]
+side 9 kind -1 max ratio [0.977230955942 +/- 3.07e-13] guard [1.8573239 +/- 4.65e-8] kappa [0.90213560 +/- 4.15e-9]
+side 10 kind -1 max ratio [0.934023514405 +/- 1.88e-14] guard [1.8712219 +/- 1.96e-8] kappa [0.90276455 +/- 2.66e-9]
+side 11 kind -1 max ratio [0.965653138957 +/- 2.60e-13] guard [1.8478341 +/- 9.46e-9] kappa [0.90133986 +/- 3.57e-10]
+side 12 kind -1 max ratio [0.960251453637 +/- 4.88e-13] guard [1.8739412 +/- 4.65e-8] kappa [0.90237235 +/- 6.56e-10]
+side 13 kind -1 max ratio [0.980006962928 +/- 2.74e-13] guard [1.8593158 +/- 1.06e-8] kappa [0.89928882 +/- 1.51e-9]
+ALL SIDES PASS
+exit 0
+
+$ python -B seven_middle44.py
+cone kind 0 max ratio [0.991877682711 +/- 4.28e-13] guard [0.099303047 +/- 2.86e-11] kappa [0.035684871 +/- 2.35e-10]
+middle 1 kind 2 max ratio [0.988691249165 +/- 8.54e-14] guard [2.2602164 +/- 2.70e-8] kappa [1.6364346 +/- 4.29e-8]
+middle 2 kind 2 max ratio [0.988607967604 +/- 1.49e-14] guard [2.2592698 +/- 1.12e-8] kappa [1.6480602 +/- 1.62e-8]
+middle 3 kind 2 max ratio [0.996025459049 +/- 4.73e-14] guard [2.2572943 +/- 4.65e-8] kappa [1.6520468 +/- 4.71e-8]
+middle 4 kind 2 max ratio [0.989850359789 +/- 2.62e-13] guard [2.2609292 +/- 3.74e-8] kappa [1.6512316 +/- 2.14e-8]
+middle 5 kind 2 max ratio [0.989342625276 +/- 1.43e-13] guard [2.2556477 +/- 3.28e-8] kappa [1.6590159 +/- 1.08e-8]
+middle 6 kind 2 max ratio [0.991655923195 +/- 2.98e-13] guard [2.0667478 +/- 4.47e-8] kappa [1.5265597 +/- 5.35e-10]
+middle 7 kind 2 max ratio [0.988435017851 +/- 2.25e-13] guard [2.2612490 +/- 1.71e-8] kappa [1.6598511 +/- 6.75e-9]
+middle 8 kind 2 max ratio [0.996335295907 +/- 2.15e-13] guard [0.21861904 +/- 5.97e-11] kappa [2.2996863 +/- 8.4e-11]
+middle 9 kind 2 max ratio [0.987539791304 +/- 4.83e-13] guard [2.0683580 +/- 3.90e-8] kappa [1.5261520 +/- 1.71e-8]
+middle 10 kind 2 max ratio [0.994858697371 +/- 7.57e-14] guard [0.21867874 +/- 3.12e-9] kappa [2.2967997 +/- 3.77e-8]
+ALL MIDDLE AND CONE PASS
+exit 0

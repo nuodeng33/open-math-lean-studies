@@ -28,7 +28,7 @@ def shift(j, b, t, step):
     return -(-UNIT * start // 1), -(-UNIT * slope // 1)
 
 
-def radius_row(j, t, step, L):
+def radius_row(j, t, step, L, C):
     """Lower bound on the allowable coefficient radius, integer units."""
     m = (20 if j % 2 else 22) - j // 2
     fac = UNIT * (C * step) ** m / t ** (m - 2 * (j % 2))
@@ -55,15 +55,15 @@ def cell(rows, k):
     return P, G
 
 
-def audit(N=24, M=24, L=288):
-    assert T * T > Q(3, 4)
+def audit(N=24, M=24, L=288, *, C=C, T=T, K=K, A=Q(4, 3)):
+    assert T * T * A > 1
     assert sum(44 - j for j in SLOTS) == 810
     assert all((20 if j % 2 else 22) - j // 2 >= 2 for j in SLOTS)
     step = K / L
     total = 0
     for n in range(1, N + 1):
         t = T * n / N
-        radii = [radius_row(j, t, step, L) for j in SLOTS]
+        radii = [radius_row(j, t, step, L, C) for j in SLOTS]
         # Deal with the last two terms of M_* uniformly over q <= 1.
         indices = [
             i
@@ -91,4 +91,8 @@ if __name__ == "__main__":
     print("uncovered fraction upper bound", loss)
     print("exact coverage at least", float(100 - 100 * loss), "percent")
     assert loss < Q(3489, 100000)
+    newer = audit(C=Q(1123, 100), T=Q(707107, 10**6), K=Q(1, 10), A=Q(2))
+    print("signed-error uncovered upper bound", newer)
+    print("signed-error coverage at least", float(100 - 100 * newer), "percent")
+    assert newer < Q(17278, 10**6)
     print("PASS")

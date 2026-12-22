@@ -8,11 +8,12 @@ Write $\Delta(m)=m^2-d(m)$. A lower bound on $\Delta$ is an obstruction to appro
 [六门与七门实稠密性的独立判定](STATUS-67.zh.md) is a short guide in Chinese.
 
 [Three high odd rows at 32](B-THREE-32.md) and
-[two upper rows at 44](SEVEN-CONE-44.md) give independent sufficient
+[the degree 44 bounds](ADJOINT-CONE-44.md), including the
+[additional free row at 44](SEVEN-THREE.md), give independent sufficient
 conditions for exact real evaluation. In the centered monic unit
 coefficient boxes the certified exact volume fractions exceed
 [99.997403 percent at 32](SIX-VOLUME.md) and
-[96.511 percent at 44](SEVEN-VOLUME.md). Both remaining regions
+[98.2722 percent at 44](SEVEN-VOLUME.md). Both remaining regions
 can still have interior. See also the [two-row estimate at 32](B-CUBE-32.md)
 and [the translated even-variable chart](B-CONE-32.md).
 
