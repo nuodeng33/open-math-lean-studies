@@ -18,3 +18,4 @@ import Audit.AxiomsThreeShared
 import Audit.AxiomsMomentComparison
 import Audit.AxiomsBinaryForms
 import Audit.AxiomsRealProjection
+import Audit.AxiomsSemiGeometry

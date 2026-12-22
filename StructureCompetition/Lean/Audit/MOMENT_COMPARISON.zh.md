@@ -46,3 +46,19 @@
 [Defect](../StructureCompetition/MomentComparison/Defect.lean) 从 (11) 推出迹伴随的下界，缺陷项为 $(1+R_K)b$。[Triple](../StructureCompetition/MomentComparison/Triple.lean) 在接收空间对称矩阵维数上多加两维，保留矩阵、加权误差和成本。输入可取整个发送空间的单位向量。[Uniform](../StructureCompetition/MomentComparison/Uniform.lean) 从逐方向逐精度的有限表示推出闭包上的一致费用界，允许测试集不闭。[Power](../StructureCompetition/MomentComparison/Power.lean) 给定幂次费用界时，在半精度上消化缺陷系数，再推 (13) 与误差幂律。仅从半代数性推出费用包络的步骤另列。
 
 本轮共 40 份业务源、287 条具名证明。新增 32 份相对于首批的[独立数学审查](MOMENT_EXTENSION_REFEREE.zh.md)已通过，新增于 Distance 后的部分仍需独立重放。
+
+## 第四批 · 半代数情形的自动幂界
+
+固定一族映射与缺陷上界对 A 和测试集 T。令 $E_K,E_L$ 为发送端和接收端的单位球面误差，$R_K=E_K^2/(1-E_K^2)$。[PolynomialTests](../StructureCompetition/MomentComparison/PolynomialTests.lean) 到 [CostTests](../StructureCompetition/MomentComparison/CostTests.lean) 用平方内积刻画算子范数约束，依赖可取到的对偶最大值处理核范数严格不等式。诱导范数的图通过所有上界刻画，适用于零空间。
+
+[Entry](../StructureCompetition/MomentComparison/Entry.lean)、[SemiCone](../StructureCompetition/MomentComparison/SemiCone.lean) 保留三个加权量，项数至多为接收对称矩阵空间维数加二，允许空和。[SemiTests](../StructureCompetition/MomentComparison/SemiTests.lean) 消去所有表示变量及测试方向，由[实投影与幂次界](REAL_PROJECTION.zh.md) 推出 `Generates.envelope`。此处只依赖 A 与 T。
+
+[Automatic](../StructureCompetition/MomentComparison/Automatic.lean) 的 `Approximates` 按式 (12) 原量词，允许任意项数和权重。若 A 与 T 半代数，T 在单位球面上且满足 (12)，`semialgebraic_comparison` 给出常数 $C≥1$ 和非负整数 $a$。对其后任意满足 (11)、T 中存在接收最坏方向的两个锥，
+$$
+E_L^2≤ε+Cε^{-a}R_K \qquad (0<ε≤1).
+$$
+若 $E_K^2≤1/2$，则 $E_L≤\sqrt{1+C}\,2^{1/(2+2a)}E_K^{1/(1+a)}$。精度减半的因子已吸收进 C。[ExactTransfer](../StructureCompetition/MomentComparison/ExactTransfer.lean) 的 `semialgebraic_exact` 将零缺陷情形直接接到所有无统一费用上限的正半定输入和之并的闭包。
+
+[反例](../StructureCompetition/MomentComparison/SmallDefect.lean) 在实直线和两个坐标轴之间取 $Z↦t\operatorname{tr}(Z)pp^t$。$t$ 可任意小，权 $1/t$ 可任意大。每个单位方向均可精确生成，但对任意有限表示，核范数误差加加权缺陷至少为 1。发送误差为 0 而接收误差平方为 $1/2$。
+
+累计 52 份业务源、341 条目标。接续的[第三关](MOMENT_AUTOMATIC_REFEREE.zh.md)和[第四关](MOMENT_EXTENSION_BLIND.zh.md)通过。原稿中三个具体求值问题的映射构造仍是应用条件。

@@ -61,3 +61,5 @@
 [07-QE](../StructureCompetition/Lean/Audit/REAL_PROJECTION.zh.md) 由完整导数符号族、伪余式降次及向量空间逐生成元消去得到实投影。它为 10-M 的表示费用测试及 07-C 的相对邻域提供量词消去。10-M 的接触和超额用谱正负部分解，带缺陷的传递再由三元组锥约化与紧性把逐点费用转为每一精度的一致费用。
 
 [05-K14](KhanBounds/README.zh.md) 与 [05-CUT](CutRanks/README.zh.md) 共同使用 05-E 的代数独立域点。第一条逐门归一化并合并两个方向的强制行和末门取余。第二条以有理导子恢复系数变分，通过切口秩、前缀能量及高次移位约束得到超线性亏损。两条均允许任意中间升次与抵消。
+
+[07-QE 到 10-M-6b](../StructureCompetition/Lean/Audit/MOMENT_COMPARISON.zh.md) 由矩阵范数的量化表达、有限维锥约化、半代数投影和可行费用的根界推出 (13)，再接前批误差估计。零缺陷时谱分解保持成本。有限符号测试还给 [07-S](../StructureCompetition/Lean/Audit/SEMI_GEOMETRY.zh.md) 的截面与开放性。10-PS 的真实程序与 ThreeShared 的整空间旗障碍在 [10-PAIR](../StructureCompetition/Lean/Audit/PENCIL_GUARDS.zh.md) 合流。

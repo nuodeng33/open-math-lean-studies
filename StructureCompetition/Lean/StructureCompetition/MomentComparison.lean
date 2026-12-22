@@ -1,5 +1,5 @@
 module
 
-public import StructureCompetition.MomentComparison.Power
+public import StructureCompetition.MomentComparison.SmallDefect
 
-/-! Moment transfer, optimal contact decompositions and weighted defects. -/
+/-! Second moments, semialgebraic power laws and the need for weighted defects. -/

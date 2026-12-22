@@ -109,3 +109,53 @@
  \mathcal R(P)^2\ge 1/2^{d-1}
 \]
 并等价刻画等号。未使用维数阈值、已知的谐波最优定理或平衡型等间距分类。这里的分类基于实二元型的对称扰动。所有非极小点的一致阶数陈述、三次退化点的最优速率、纯张量与系数空间之间额外的同构结论需要分别核验。
+
+## 第八批 18 个模块
+
+`Anchors, Cancellation, Difference, CommonSite, Mirror, Symmetry, EqualGaps, Spacing, Sites, Frequencies, Admissible, Sieve, Regular, RegularContacts, GridOrbit, GridWeights, BalanceLaw, Congruence`。入口 `StructureCompetition.BinaryForms.Congruence`。累计 99 份源清单 SHA-256 为 `353fdac080c74807024dcc29e5096bfdc3805f38fbd4bb50ab7ecaee7096edf2`，新增 18 次严格编译、104 项具名公理检查和 18 次单模块重放均通过，累计 585 条具名证明。
+
+**BINARY-BALANCE 定理 1，§§3–4。** `balance_iff` 对每个 \(d\ge3\) 的实二元型双向分类所有谱归一化的平衡，包括非局部极大者。除径向、单轴、双轴情形外，若支集有 \(k\ge3\) 条线，同号要求 \(d\) 为偶数且 \(2k\le d\)，交替要求 \(k\le d\) 且 \(d-k\) 为偶数。实现中相邻符号之比 \(e=1,-1\) 分别对应原稿的指数 \(0,1\)。`Support.complete` 给非常定情形的支集恰为全接触集、权全相同。权唯一性已由第五批证明。
+
+**反射证明。** 原稿通过与等分网格比较排除不等间距。这里先证明单点条件下的唯一性 `Lift.rigid`。把一个支撑位置共同的、符号和权都相同的点放在周期右端。两式作差，在该点相消，并至少二重为零。令 \(V\) 为合并同线项、删去零系数后留下的支集，\(Z\) 为其中差值为零的点。每个 \(Z\) 中的点至少二重，差值非零的点其系数符号与差值相同。内部的变号间隙至多有 \(2|Z|\) 个与 \(Z\) 相接，其余均强制一条不同的内部零线。连同已删去的共同端点，总根数至少为内部变号数加二，超过含首尾比较的变号数。若仅余一条非零系数的线，原始支集还留下至少两条非重合的零线，亦不可能。因而两型相同。
+
+把这个结论应用于原型与其关于任意支撑轴的镜像，`Lift.symmetric` 给出镜面对称，支集唯一性又保证相邻间隙等长。包括跨周期的间隙在内，其总和为 \(\pi\)，故每个间距为 \(\pi/k\)。`Support.agree` 用差型对所有支撑纯幂正交得到等值即相同。
+
+**反向构造和 §6 数值。** 在步长 \(\pi/k\) 的网格上对单位纯幂取相邻系数比 \(e\) 的和，`packet_expansion` 从 \(\cos^d\) 的带符号二项式频率展开和有限几何和保留恰当的频率。`active_modes` 用正权推出接触点上每个保留余弦都达到相同符号。同号时频率 \(0,2k\) 同时出现，交替时频率 \(k\) 出现，故无额外接触。`regular_lift`、`regular_balanced` 证明这些归一化网格都平衡。`Support.point` 给原型的显式相位、整体符号、支集及权。对于 \(e=(-1)^r\)，`critical_residue` 给精确平方谱比
+\[
+ b=2^{-d}\!\sum_{0\le j\le d,\ d-2j\equiv rk\pmod{2k}}\binom dj ,
+ \qquad w_s=(kb)^{-1}.
+\]
+这里的数值允许不同轨道重复。轨道的实际商计数和核范数等号分类由后续模块单独核对。
+
+## 第九批 11 个模块
+
+`Criticality, ContactCone, Nuclear, Duality, Orbit, Labels, GridLabels, AxisLabels, Codes, ClassLabels, OrbitCount`。入口 `StructureCompetition.BinaryForms.OrbitCount`。累计 110 份源清单 SHA-256 为 `0154810972e8795f67f6025f019abe78d03deab0ca680c4f39b96e411727e6f9`。本批新增 11 次严格编译、56 项具名公理检查和 11 次单模块重放均通过，累计 641 条具名证明。
+
+**一阶条件与对偶等号。** 在谱范数为一的实二元型上，`CriticalPoint` 对每个 Bombieri 正交方向 \(Q\) 要求存在一条接触线使 \(P(s)Q(s)\ge0\)。`critical_iff`、`first_iff` 与 `supporting_iff` 证明这等价于每个弱向内方向的配对非正、谱球上该型支撑自身、具有非负接触分解。证明用向内严格扰动和有限接触集上的插值，径向型另行处理。`nuclear` 定义为谱单位球上配对的上确界，插值紧性给真正最大值。已证范数性质以及对每个非零型的
+\[
+ \|P\|_B^2\le\|P\|_\sigma\|P\|_*,\qquad
+ \text{等号成立}\ \Longleftrightarrow\ P/\|P\|_\sigma\text{ 平衡}.
+\]
+`critical_cases` 和 `dual_cases` 接到前批四类全表。这里采用具体切向判据及对称谱球对偶范数。
+
+**轨道计数。** `Related` 允许非零实数倍和角坐标 \(t\mapsto \pm t+b\)，涵盖旋转与反射。归一化后该倍数绝对值为一。标签为射影接触数和一个布尔值，后者恰在 \(d\) 偶且全圆取值不变号时为真。无限接触集的 `ncard` 记为 0，归一化保证有限接触集非空。旋转与反射后的半周期代表由显式双射比较。`orbit_label` 证明标签相同当且仅当同轨，`orbit_bijection` 给临界型的实际商集与全标签集间的双射。偶数 \(d=2r\) 的真标签为 \(0,\ldots,r\)，假标签为 \(2,4,\ldots,2r\)。奇数 \(d=2r+1\) 有假标签 \(1,3,\ldots,2r+1\) 和 2。`critical_orbits` 给 \(d\ge3\) 时轨道总数分别为 \(d+1\)、\((d+3)/2\)。此结论不要求各轨道的临界值互异。
+
+## 第十批 10 个模块
+
+`Projection, Closest, Metric, Sphere, Strict, Arrays, Frobenius, TensorNearest, TensorSphere, TensorCases`。入口 `StructureCompetition.BinaryForms.TensorCases`。累计 120 份源清单 SHA-256 为 `22d4c3705fbce77b0defbeb1643c80991c43290d1773801585fca9ddf920f861`。本批新增 10 次严格编译、64 项具名公理检查和 10 次逐模块重放均通过，累计 705 条具名证明。
+
+**BINARY-CLASSIFICATION 的张量结论。** `nearest_iff` 把全部最近纯幂写成谱接触线上的正交投影。射影半周期包括竖直线，两个不同代表之间的余弦绝对值严格小于一，故 \(d>0\) 且原型非零时这些投影各不相同。`unit_distance` 证明球面归一化邻域的距离平方界，`worst_iff` 得到 Frobenius 单位球面上局部最坏与原谱比局部极小的双向等价。径向极小对所有离开正比例射线的充分小扰动严格成立，限制到单位球面时成为通常的严格局部最坏。
+
+用 \(\{1,\ldots,d\}\) 的子集 \(S\) 记录张量下标中取第二个坐标的位置。完整数组有 \(2^d\) 项。`Symmetric` 要求任意位置置换下不变。任意两个等势子集可由置换相连，因此在 \(|S|=j\) 层每个条目均等于 \(c_j/\binom dj\)。`tensor_bijective` 给全体系数与全体对称数组的双射，`tensor_pair` 直接求和得到 Frobenius 配对恰为 Bombieri 配对，`tensor_eval` 给对角取值，`tensor_pure` 给对称秩一锥的双向对应。锥包含零，非零原型的最近点均为非零投影。
+
+`Symmetric.classification` 直接对真实对称数组量化。对 \(d\ge3\)，局部最坏恰为谐波和偶径向两类，全局最坏恰为谐波。距离平方为 \(1-\mathcal R^2\)。`WorstGlobal.nearest` 给 \(1-2^{1-d}\) 和 \(d\) 个最近数组，全部按 \(a+dt\in\pi\mathbb Z\) 的等间隔射影线索引。`WorstLocal.nonglobal` 给 \(d=2n\) 时 \(1-\binom{2n}n/2^{2n}\)，整个射影半周期与最近数组集双射。这里的最优逼近以对称秩一锥为目标，未使用非对称谱范数的 Banach 定理。
+
+## 第十一批 18 个模块
+
+`Rates, EnergyGain, ImprovingRay, Descent, AxisRates, LowestMode, ModeBound, WaveEval, ModeVariation, QuadraticRates, RigidMotion, DiagonalOrbit, CubicEstimate, CubicTests, CubicLimit, DiagonalClass, SharpRates, FixedEnergy`。入口 `StructureCompetition.BinaryForms.FixedEnergy`。累计 138 份源清单 SHA-256 为 `28d8b5445e57117739ecc04e4d9528c03fbdda1fa0c9dbfd7318b232fabfae30`。本批新增 18 次严格编译、70 项具名公理检查和 18 次逐模块重放均通过，累计 775 条具名证明。
+
+**BINARY-CLASSIFICATION 的速率与 BINARY-BALANCE §5。** `Improves d P q` 量化一个依赖于原型的正数 \(c\)，要求对每个充分小的正 \(\delta\) 都存在非零竞争型 \(Q\)，使 \(\|Q-P\|_B\le\delta\) 且 \(\mathcal R(P)-\mathcal R(Q)\ge c\delta^q\)。`quadratic_iff` 在所有 \(d\ge3\) 上证明二阶保证恰好等价于既非局部极小又不属于 \(x^3+y^3\) 的正交缩放轨道。`cubic_exception_iff` 给这个轨道与归一化的带符号正交二轴条件的等价。`exact_cubic` 有同一半径下的存在性下界和对整闭球内任意非零型的上界，阶数均为三。`fixed_energy_iff` 还证明改善见证可以保留原 Bombieri 范数。
+
+* 谱归一化后，以 \(\|Q\|_B^2-\|Q\|_\sigma^2\|P\|_B^2\) 的正增量控制未平方谱比。非临界型有严格向内且与原型正交的直线方向，单轴和高于三次的双轴有双侧可行线段。网格取最低余弦，必要时乘径向因子补齐齐次次数。它在所有接触点上与原型取值一致。两型不同时，沿连接线段的配对一阶项为零，能量有严格二阶增量。
+* 剩余的低频单余弦 \(P(t)=\cos k(t-s)\) 取 \(H(t)=\sin k(t-s)\sin((d-k)(t-s))\)。正负基础频率两项的二项式质量已大于 8，故原型能量小于 \(2^{d-1}/4\)。`wave_eval` 以 \(i\) 处的复取值表示与最高谐波的配对，补有径向因子的较低次谐波在该点为零。积化和差给 \(\|H\|_B^2\ge2^{d-1}/4\)。两种符号的扰动都有谱范数平方上界 \(1+t^2\)，至少一种给所需改善。
+* 三次下界来自前批显式可行弧。上界直接在对称实三次型上测试。写扰动后多项式为 \(a+3xX+3yX^2+bX^3\)。在 \((1,x)\) 及 \((y,1)\) 取值，计入齐次归一化分母。距 \(1+X^3\) 至多 \(\delta\le1\) 时得到 \(\|Q\|_B^2\le2\|Q\|_\sigma^2+102\delta^3\)。\(\delta\le1/2\) 时未平方谱比降幅至多 \(408\delta^3\)。`Motion` 用任意纯幂展开证明旋转、反射、整体变号保持配对和距离，然后按尺度转移到整个例外轨道。

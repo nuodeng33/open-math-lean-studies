@@ -1,5 +1,5 @@
 module
 
-public import StructureCompetition.BinaryForms.Classification
+public import StructureCompetition.BinaryForms.FixedEnergy
 
-/-! Full classification of extrema of real binary forms. -/
+/-! Critical binary forms, tensor distances and sharp quadratic or cubic improvement. -/

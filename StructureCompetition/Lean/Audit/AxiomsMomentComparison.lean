@@ -4,6 +4,20 @@ public import StructureCompetition.MomentComparison
 
 -- Every public lemma and theorem in this chapter.
 
+-- Automatic.lean
+#print axioms StructureCompetition.MomentComparison.approximates_iff
+#print axioms StructureCompetition.MomentComparison.Approximates.on_closure
+#print axioms StructureCompetition.MomentComparison.semialgebraic_comparison
+
+-- Axes.lean
+#print axioms StructureCompetition.MomentComparison.DefectExample.line_error
+#print axioms StructureCompetition.MomentComparison.DefectExample.plane_sq
+#print axioms StructureCompetition.MomentComparison.DefectExample.plane_inner
+#print axioms StructureCompetition.MomentComparison.DefectExample.pair_norm
+#print axioms StructureCompetition.MomentComparison.DefectExample.axes_upper
+#print axioms StructureCompetition.MomentComparison.DefectExample.diagonal_contact
+#print axioms StructureCompetition.MomentComparison.DefectExample.axes_error
+
 -- Balanced.lean
 #print axioms StructureCompetition.MomentComparison.Cone.mixed_covariance
 #print axioms StructureCompetition.MomentComparison.Cone.all_covariances
@@ -37,6 +51,11 @@ public import StructureCompetition.MomentComparison
 #print axioms StructureCompetition.MomentComparison.Cone.contact_bound
 #print axioms StructureCompetition.MomentComparison.Cone.dual_equality
 #print axioms StructureCompetition.MomentComparison.Cone.candidate_zero_iff
+
+-- CostTests.lean
+#print axioms StructureCompetition.MomentComparison.mass_le_iff
+#print axioms StructureCompetition.MomentComparison.semi_mass_le
+#print axioms StructureCompetition.MomentComparison.semi_mass_eq
 
 -- Covariance.lean
 #print axioms StructureCompetition.MomentComparison.quad_ext
@@ -119,6 +138,22 @@ public import StructureCompetition.MomentComparison
 #print axioms StructureCompetition.MomentComparison.quad_sum
 #print axioms StructureCompetition.MomentComparison.psd_in_line
 #print axioms StructureCompetition.MomentComparison.rank_one_iff
+
+-- Entry.lean
+#print axioms StructureCompetition.MomentComparison.semi_valid
+#print axioms StructureCompetition.MomentComparison.poly_contribution
+#print axioms StructureCompetition.MomentComparison.realize_entries
+
+-- ExactData.lean
+#print axioms StructureCompetition.MomentComparison.exactFamily_semi
+#print axioms StructureCompetition.MomentComparison.exactFamily_controlled
+#print axioms StructureCompetition.MomentComparison.psd_data
+#print axioms StructureCompetition.MomentComparison.within_data
+
+-- ExactTransfer.lean
+#print axioms StructureCompetition.MomentComparison.exact_generation
+#print axioms StructureCompetition.MomentComparison.semi_sphere
+#print axioms StructureCompetition.MomentComparison.semialgebraic_exact
 
 -- Excess.lean
 #print axioms StructureCompetition.MomentComparison.Cone.candidate_trace
@@ -231,6 +266,13 @@ public import StructureCompetition.MomentComparison
 #print axioms StructureCompetition.MomentComparison.nuclear_neg
 #print axioms StructureCompetition.MomentComparison.nuclear_continuous
 
+-- NuclearTests.lean
+#print axioms StructureCompetition.MomentComparison.nuclear_le_iff
+#print axioms StructureCompetition.MomentComparison.nuclear_lt_iff
+#print axioms StructureCompetition.MomentComparison.semi_nuclear_le
+#print axioms StructureCompetition.MomentComparison.semi_nuclear_lt
+#print axioms StructureCompetition.MomentComparison.semi_sym_eq
+
 -- Orientation.lean
 #print axioms StructureCompetition.MomentComparison.Cone.orient
 #print axioms StructureCompetition.MomentComparison.Cone.orient_zero
@@ -253,6 +295,15 @@ public import StructureCompetition.MomentComparison
 #print axioms StructureCompetition.MomentComparison.Cone.Physical.disk_inside
 #print axioms StructureCompetition.MomentComparison.Cone.Physical.exact_energy
 #print axioms StructureCompetition.MomentComparison.Cone.Physical.sampling_infimum
+
+-- PolynomialTests.lean
+#print axioms StructureCompetition.MomentComparison.poly_inner
+#print axioms StructureCompetition.MomentComparison.poly_norm_sq
+#print axioms StructureCompetition.MomentComparison.semi_unit
+#print axioms StructureCompetition.MomentComparison.poly_atom
+#print axioms StructureCompetition.MomentComparison.poly_action
+#print axioms StructureCompetition.MomentComparison.poly_observe
+#print axioms StructureCompetition.MomentComparison.semi_contraction
 
 -- Power.lean
 #print axioms StructureCompetition.MomentComparison.Envelope.half
@@ -309,6 +360,25 @@ public import StructureCompetition.MomentComparison
 #print axioms StructureCompetition.MomentComparison.second_dom
 #print axioms StructureCompetition.MomentComparison.second_known
 
+-- SemiCone.lean
+#print axioms StructureCompetition.MomentComparison.semi_triple_eq
+#print axioms StructureCompetition.MomentComparison.semi_realizes
+#print axioms StructureCompetition.MomentComparison.semi_dataCone
+
+-- SemiTests.lean
+#print axioms StructureCompetition.MomentComparison.semi_good_data
+#print axioms StructureCompetition.MomentComparison.semi_tests
+#print axioms StructureCompetition.MomentComparison.Generates.envelope
+
+-- SmallDefect.lean
+#print axioms StructureCompetition.MomentComparison.DefectExample.tiny_graph
+#print axioms StructureCompetition.MomentComparison.DefectExample.family_semi
+#print axioms StructureCompetition.MomentComparison.DefectExample.point_generation
+#print axioms StructureCompetition.MomentComparison.DefectExample.small_unweighted
+#print axioms StructureCompetition.MomentComparison.DefectExample.trace_price
+#print axioms StructureCompetition.MomentComparison.DefectExample.weighted_lower
+#print axioms StructureCompetition.MomentComparison.DefectExample.weighted_fails
+
 -- Spectral.lean
 #print axioms StructureCompetition.MomentComparison.action_apply
 #print axioms StructureCompetition.MomentComparison.action_atom
@@ -331,6 +401,14 @@ public import StructureCompetition.MomentComparison
 #print axioms StructureCompetition.MomentComparison.PSD.range_eigen
 #print axioms StructureCompetition.MomentComparison.PSD.least_of_equality
 #print axioms StructureCompetition.MomentComparison.zero_images
+
+-- TraceMap.lean
+#print axioms StructureCompetition.MomentComparison.DefectExample.tiny_apply
+#print axioms StructureCompetition.MomentComparison.DefectExample.tiny_unit
+#print axioms StructureCompetition.MomentComparison.DefectExample.tiny_norm
+#print axioms StructureCompetition.MomentComparison.DefectExample.tiny_mass
+#print axioms StructureCompetition.MomentComparison.DefectExample.tiny_defect
+#print axioms StructureCompetition.MomentComparison.DefectExample.family_controlled
 
 -- TracePair.lean
 #print axioms StructureCompetition.MomentComparison.Cone.dual_compact

@@ -22,3 +22,4 @@ public import StructureCompetition.ThreeShared
 public import StructureCompetition.MomentComparison
 public import StructureCompetition.BinaryForms
 public import StructureCompetition.RealProjection
+public import StructureCompetition.SemiGeometry

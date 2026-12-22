@@ -18,3 +18,11 @@
 ## 验证边界
 
 第十九轮覆盖 17 个源、126 条具名证明。按文件名升序对 `sha256sum *.lean` 的清单再取 SHA-256 得 `99cbcc92d699324c6e4fab06f04c4e94c3b9b46d7e8d489d692886fb55860372`。[第三关](REAL_PROJECTION_REFEREE.zh.md)与[独立重建](REAL_PROJECTION_BLIND.zh.md)的冻结范围至 Quantifiers 共 16 个源、121 条具名证明。Coordinates 的五条在此另计。实投影本身未给幂次增长、分量有限性或 Hardt 平凡化。
+
+## 第二批 · 可行费用的幂次界
+
+[AtZero](../StructureCompetition/RealProjection/AtZero.lean) 将一维多项式函数还原为普通实多项式。非零首项系数在零点右侧满足 $|a(ε)|≥c ε^n$，其中 $c>0$。其他系数在小邻域有共同上界。[RootBounds](../StructureCompetition/RealProjection/RootBounds.lean) 用 Cauchy 根界控制从某个 $D/ε^n$ 起的整条射线。[Cutoff](../StructureCompetition/RealProjection/Cutoff.lean) 取有限组上界和指数的最大值，用介值定理证明所有符号在该射线上不变，整式为零时也成立。
+
+[Growth](../StructureCompetition/RealProjection/Growth.lean) 的 `Semi.power_bound` 设 $P(ε,C)$ 半代数，放宽精度和费用上限都保持可行，且每一正精度有可行费用。则存在 $D≥1$、自然数 $n$，使所有 $0<ε≤1$ 均有 $P(ε,D/ε^n)$。在小精度时先把费用放大到截止点以上，再把相同符号传回截止点。余下精度用单调性补齐。故无需假定最低费用能取到，也无需选择连续的最优表示。
+
+累计 21 个业务源和 138 条目标。四个增长文件的[数学复核](MOMENT_AUTOMATIC_REFEREE.zh.md)及从 Coordinates 到 Growth 的[独立重建](REAL_PROJECTION_GROWTH_BLIND.zh.md)已通过。

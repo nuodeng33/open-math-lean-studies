@@ -1,6 +1,6 @@
 module
 
-public import StructureCompetition.PencilSelection.Sixth
 public import StructureCompetition.PencilSelection.FiniteCover
+public import StructureCompetition.PencilSelection.GenuineGuard
 
-/-! Polynomial programs, escaping factors and analytic selection rules. -/
+/-! Analytic selections, simultaneous approximation and the two explicit test pencils. -/

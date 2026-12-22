@@ -1,5 +1,5 @@
 module
 
-public import StructureCompetition.RealProjection.Coordinates
+public import StructureCompetition.RealProjection.Growth
 
-/-! Real polynomial signs, finite-dimensional quantifier elimination and finite sign tables. -/
+/-! Real quantifier elimination and polynomial growth of feasible costs. -/

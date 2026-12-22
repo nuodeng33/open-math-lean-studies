@@ -19,11 +19,28 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.last_extends
 #print axioms StructureCompetition.BinaryForms.adjacent_products
 
+-- Admissible.lean
+#print axioms StructureCompetition.BinaryForms.Admissible.grid_pos
+#print axioms StructureCompetition.BinaryForms.Admissible.degree
+#print axioms StructureCompetition.BinaryForms.Admissible.abs
+#print axioms StructureCompetition.BinaryForms.Admissible.power
+#print axioms StructureCompetition.BinaryForms.Support.admissible
+#print axioms StructureCompetition.BinaryForms.mem_modes
+#print axioms StructureCompetition.BinaryForms.mode_zero
+#print axioms StructureCompetition.BinaryForms.mode_double
+#print axioms StructureCompetition.BinaryForms.mode_basic
+#print axioms StructureCompetition.BinaryForms.Admissible.nonempty
+
 -- Alternation.lean
 #print axioms StructureCompetition.BinaryForms.sin_pos_chart
 #print axioms StructureCompetition.BinaryForms.kernel_deriv_ne
 #print axioms StructureCompetition.BinaryForms.kernel_flip
 #print axioms StructureCompetition.BinaryForms.uniform_sign
+
+-- Anchors.lean
+#print axioms StructureCompetition.BinaryForms.Gap.unique_right
+#print axioms StructureCompetition.BinaryForms.charge_sites
+#print axioms StructureCompetition.BinaryForms.anchor_roots
 
 -- Angular.lean
 #print axioms StructureCompetition.BinaryForms.trace_smooth
@@ -44,6 +61,19 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.stage_step
 #print axioms StructureCompetition.BinaryForms.stage_finish
 
+-- Arrays.lean
+#print axioms StructureCompetition.BinaryForms.word_count
+#print axioms StructureCompetition.BinaryForms.word_bound
+#print axioms StructureCompetition.BinaryForms.word_weight
+#print axioms StructureCompetition.BinaryForms.tensor_symmetric
+#print axioms StructureCompetition.BinaryForms.Symmetric.depends_card
+#print axioms StructureCompetition.BinaryForms.toForm_degree
+#print axioms StructureCompetition.BinaryForms.toForm_coeff
+#print axioms StructureCompetition.BinaryForms.Symmetric.entry
+#print axioms StructureCompetition.BinaryForms.Symmetric.represented
+#print axioms StructureCompetition.BinaryForms.Form.recovered
+#print axioms StructureCompetition.BinaryForms.tensor_bijective
+
 -- AxesExclude.lean
 #print axioms StructureCompetition.BinaryForms.axis_ne
 #print axioms StructureCompetition.BinaryForms.cross_form
@@ -51,6 +81,21 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.cross_trace
 #print axioms StructureCompetition.BinaryForms.cross_feasible
 #print axioms StructureCompetition.BinaryForms.two_not_maximal
+
+-- AxisLabels.lean
+#print axioms StructureCompetition.BinaryForms.axis_right_angle
+#print axioms StructureCompetition.BinaryForms.signed_cos
+#print axioms StructureCompetition.BinaryForms.signed_sin
+#print axioms StructureCompetition.BinaryForms.signed_even
+#print axioms StructureCompetition.BinaryForms.signed_odd
+#print axioms StructureCompetition.BinaryForms.relative_axis
+#print axioms StructureCompetition.BinaryForms.axes_action
+#print axioms StructureCompetition.BinaryForms.axes_rep
+
+-- AxisRates.lean
+#print axioms StructureCompetition.BinaryForms.SingleAxis.gain
+#print axioms StructureCompetition.BinaryForms.DoubleAxis.gain
+#print axioms StructureCompetition.BinaryForms.DoubleAxis.cubic_gain
 
 -- Balance.lean
 #print axioms StructureCompetition.BinaryForms.trace_neg
@@ -60,6 +105,12 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.LocalMinimum.balanced
 #print axioms StructureCompetition.BinaryForms.Support.read_weight
 #print axioms StructureCompetition.BinaryForms.Support.unique
+
+-- BalanceLaw.lean
+#print axioms StructureCompetition.BinaryForms.Support.point
+#print axioms StructureCompetition.BinaryForms.Support.complete
+#print axioms StructureCompetition.BinaryForms.Support.constant
+#print axioms StructureCompetition.BinaryForms.balance_iff
 
 -- Basis.lean
 #print axioms StructureCompetition.BinaryForms.cardinal_forms
@@ -84,6 +135,10 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.energy_step
 #print axioms StructureCompetition.BinaryForms.energy_difference
 
+-- Cancellation.lean
+#print axioms StructureCompetition.BinaryForms.additional_double
+#print axioms StructureCompetition.BinaryForms.cancelled_power
+
 -- Changes.lean
 #print axioms StructureCompetition.BinaryForms.gap_last
 #print axioms StructureCompetition.BinaryForms.change_mem
@@ -105,6 +160,10 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.spectral_nonneg
 #print axioms StructureCompetition.BinaryForms.spectral_le_bombieri
 
+-- ClassLabels.lean
+#print axioms StructureCompetition.BinaryForms.CriticalPoint.rep
+#print axioms StructureCompetition.BinaryForms.label_realized
+
 -- Classification.lean
 #print axioms StructureCompetition.BinaryForms.wave_global
 #print axioms StructureCompetition.BinaryForms.global_iff
@@ -115,6 +174,23 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.sharp_energy
 #print axioms StructureCompetition.BinaryForms.sharp_energy_iff
 #print axioms StructureCompetition.BinaryForms.sharp_ratio
+
+-- Closest.lean
+#print axioms StructureCompetition.BinaryForms.projection_bijection
+#print axioms StructureCompetition.BinaryForms.wave_varies
+#print axioms StructureCompetition.BinaryForms.harmonic_closest
+#print axioms StructureCompetition.BinaryForms.radial_closest
+#print axioms StructureCompetition.BinaryForms.error_minimum
+#print axioms StructureCompetition.BinaryForms.error_unit
+#print axioms StructureCompetition.BinaryForms.Nearest.unit_error
+
+-- Codes.lean
+#print axioms StructureCompetition.BinaryForms.labels_mem
+#print axioms StructureCompetition.BinaryForms.labels_card
+
+-- CommonSite.lean
+#print axioms StructureCompetition.BinaryForms.difference_size
+#print axioms StructureCompetition.BinaryForms.Lift.rigid
 
 -- Commutator.lean
 #print axioms StructureCompetition.BinaryForms.rotor_deriv
@@ -137,6 +213,12 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.RotationAt.bound
 #print axioms StructureCompetition.BinaryForms.Compares.bound
 
+-- Congruence.lean
+#print axioms StructureCompetition.BinaryForms.cis_one_iff
+#print axioms StructureCompetition.BinaryForms.cis_eq_iff
+#print axioms StructureCompetition.BinaryForms.mem_modes_residue
+#print axioms StructureCompetition.BinaryForms.critical_residue
+
 -- Constraint.lean
 #print axioms StructureCompetition.BinaryForms.double_plus_one
 #print axioms StructureCompetition.BinaryForms.constraint_form
@@ -144,6 +226,14 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.constraint_value
 #print axioms StructureCompetition.BinaryForms.constraint_derivative
 #print axioms StructureCompetition.BinaryForms.constraint_order
+
+-- ContactCone.lean
+#print axioms StructureCompetition.BinaryForms.FirstOrder.zero
+#print axioms StructureCompetition.BinaryForms.FirstOrder.finite
+#print axioms StructureCompetition.BinaryForms.FirstOrder.balanced
+#print axioms StructureCompetition.BinaryForms.critical_iff
+#print axioms StructureCompetition.BinaryForms.first_iff
+#print axioms StructureCompetition.BinaryForms.supporting_iff
 
 -- Core.lean
 #print axioms StructureCompetition.BinaryForms.Form.coeff_zero
@@ -178,6 +268,12 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.simple_vertical
 #print axioms StructureCompetition.BinaryForms.LocalMaximum.critical_simple
 
+-- Criticality.lean
+#print axioms StructureCompetition.BinaryForms.CriticalPoint.first
+#print axioms StructureCompetition.BinaryForms.FirstOrder.supporting
+#print axioms StructureCompetition.BinaryForms.Supporting.first
+#print axioms StructureCompetition.BinaryForms.Support.critical
+
 -- Crossing.lean
 #print axioms StructureCompetition.BinaryForms.Crosses.zero
 #print axioms StructureCompetition.BinaryForms.Crosses.derivative_nonpos
@@ -196,10 +292,20 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.two_energy
 #print axioms StructureCompetition.BinaryForms.cubic_axis_value
 
+-- CubicEstimate.lean
+#print axioms StructureCompetition.BinaryForms.cubic_tail
+#print axioms StructureCompetition.BinaryForms.cubic_denominator
+#print axioms StructureCompetition.BinaryForms.cubic_probe
+
 -- CubicExclude.lean
 #print axioms StructureCompetition.BinaryForms.cubic_improvement
 #print axioms StructureCompetition.BinaryForms.cubic_not_maximal
 #print axioms StructureCompetition.BinaryForms.Support.large
+
+-- CubicLimit.lean
+#print axioms StructureCompetition.BinaryForms.diagonal_energy_limit
+#print axioms StructureCompetition.BinaryForms.diagonal_upper
+#print axioms StructureCompetition.BinaryForms.diagonal_limit
 
 -- CubicPath.lean
 #print axioms StructureCompetition.BinaryForms.cubic_start
@@ -208,6 +314,13 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.cubic_feasible
 #print axioms StructureCompetition.BinaryForms.cubic_energy
 #print axioms StructureCompetition.BinaryForms.cubic_distance
+
+-- CubicTests.lean
+#print axioms StructureCompetition.BinaryForms.hom_spectral_sq
+#print axioms StructureCompetition.BinaryForms.cubic_coeff_energy
+#print axioms StructureCompetition.BinaryForms.cubic_near
+#print axioms StructureCompetition.BinaryForms.cubic_first_test
+#print axioms StructureCompetition.BinaryForms.cubic_second_test
 
 -- Cuts.lean
 #print axioms StructureCompetition.BinaryForms.sineProduct_pos
@@ -221,11 +334,38 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.sineProduct_cons
 #print axioms StructureCompetition.BinaryForms.RootMass.test
 
+-- Descent.lean
+#print axioms StructureCompetition.BinaryForms.noncritical_gain
+#print axioms StructureCompetition.BinaryForms.feasible_chord
+#print axioms StructureCompetition.BinaryForms.competitor_gain
+
 -- Determinant.lean
 #print axioms StructureCompetition.BinaryForms.expand_quadratic
 #print axioms StructureCompetition.BinaryForms.determinant_identity
 #print axioms StructureCompetition.BinaryForms.independent_gap
 #print axioms StructureCompetition.BinaryForms.nonreal_gap
+
+-- DiagonalClass.lean
+#print axioms StructureCompetition.BinaryForms.chart_preserves_orthogonal
+#print axioms StructureCompetition.BinaryForms.chart_axes
+#print axioms StructureCompetition.BinaryForms.unit_diagonal
+#print axioms StructureCompetition.BinaryForms.cubic_exception_iff
+
+-- DiagonalOrbit.lean
+#print axioms StructureCompetition.BinaryForms.Motion.ratio_eq
+#print axioms StructureCompetition.BinaryForms.Motion.limit
+#print axioms StructureCompetition.BinaryForms.diagonal_axes
+#print axioms StructureCompetition.BinaryForms.diagonal_pair
+#print axioms StructureCompetition.BinaryForms.DoubleAxis.normal
+#print axioms StructureCompetition.BinaryForms.DoubleAxis.model
+
+-- Difference.lean
+#print axioms StructureCompetition.BinaryForms.Lift.amplitude_eq
+#print axioms StructureCompetition.BinaryForms.difference_repr
+#print axioms StructureCompetition.BinaryForms.signed_margin
+#print axioms StructureCompetition.BinaryForms.Lift.margin
+#print axioms StructureCompetition.BinaryForms.difference_sign
+#print axioms StructureCompetition.BinaryForms.difference_double
 
 -- Directional.lean
 #print axioms StructureCompetition.BinaryForms.Form.as_mixture
@@ -238,6 +378,23 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.double_zero_rotation
 #print axioms StructureCompetition.BinaryForms.LocalMaximum.no_double_zero
 #print axioms StructureCompetition.BinaryForms.padded_square
+
+-- Duality.lean
+#print axioms StructureCompetition.BinaryForms.nuclear_iff_balance
+#print axioms StructureCompetition.BinaryForms.dual_equality
+#print axioms StructureCompetition.BinaryForms.critical_cases
+#print axioms StructureCompetition.BinaryForms.dual_cases
+
+-- EnergyGain.lean
+#print axioms StructureCompetition.BinaryForms.ratio_upper
+#print axioms StructureCompetition.BinaryForms.squared_decrease
+#print axioms StructureCompetition.BinaryForms.EnergyGain.improves
+
+-- EqualGaps.lean
+#print axioms StructureCompetition.BinaryForms.Lift.reflect_erase
+#print axioms StructureCompetition.BinaryForms.Lift.neighbor_sum
+#print axioms StructureCompetition.BinaryForms.Lift.adjacent_width
+#print axioms StructureCompetition.BinaryForms.Lift.closing_width
 
 -- EqualSigns.lean
 #print axioms StructureCompetition.BinaryForms.shared_contacts
@@ -262,14 +419,42 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.gap_zero_mass
 #print axioms StructureCompetition.BinaryForms.forced_closing
 
+-- FixedEnergy.lean
+#print axioms StructureCompetition.BinaryForms.same_radius_distance
+#print axioms StructureCompetition.BinaryForms.fixed_energy_iff
+
 -- Flat.lean
 #print axioms StructureCompetition.BinaryForms.flat_sign
 #print axioms StructureCompetition.BinaryForms.flat_inward
+
+-- Frequencies.lean
+#print axioms StructureCompetition.BinaryForms.cis_zero
+#print axioms StructureCompetition.BinaryForms.cis_pi
+#print axioms StructureCompetition.BinaryForms.cis_neg
+#print axioms StructureCompetition.BinaryForms.cis_ne
+#print axioms StructureCompetition.BinaryForms.cis_sub
+#print axioms StructureCompetition.BinaryForms.cis_sym
+#print axioms StructureCompetition.BinaryForms.mode_value
+#print axioms StructureCompetition.BinaryForms.mode_pi
+#print axioms StructureCompetition.BinaryForms.cosine_power
 
 -- Frequency.lean
 #print axioms StructureCompetition.BinaryForms.oscillator_solution
 #print axioms StructureCompetition.BinaryForms.LocalMaximum.frequency
 #print axioms StructureCompetition.BinaryForms.angle_separation
+
+-- Frobenius.lean
+#print axioms StructureCompetition.BinaryForms.tensor_sub
+#print axioms StructureCompetition.BinaryForms.tensor_scale
+#print axioms StructureCompetition.BinaryForms.tensor_pair
+#print axioms StructureCompetition.BinaryForms.tensor_frob
+#print axioms StructureCompetition.BinaryForms.tensor_distance
+#print axioms StructureCompetition.BinaryForms.tensor_atom
+#print axioms StructureCompetition.BinaryForms.tensor_eval
+#print axioms StructureCompetition.BinaryForms.RankOne.tensor
+#print axioms StructureCompetition.BinaryForms.RankOne.form
+#print axioms StructureCompetition.BinaryForms.Pure.preimage
+#print axioms StructureCompetition.BinaryForms.tensor_pure
 
 -- Gaps.lean
 #print axioms StructureCompetition.BinaryForms.gap_mem
@@ -293,6 +478,33 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.sample_moment
 #print axioms StructureCompetition.BinaryForms.sample_identity
 
+-- GridLabels.lean
+#print axioms StructureCompetition.BinaryForms.radial_rep
+#print axioms StructureCompetition.BinaryForms.axis_rep
+#print axioms StructureCompetition.BinaryForms.regular_translation
+#print axioms StructureCompetition.BinaryForms.regular_positive
+#print axioms StructureCompetition.BinaryForms.regular_changes
+#print axioms StructureCompetition.BinaryForms.regular_rep
+
+-- GridOrbit.lean
+#print axioms StructureCompetition.BinaryForms.Exhausts.shift
+#print axioms StructureCompetition.BinaryForms.Exhausts.standard
+#print axioms StructureCompetition.BinaryForms.Exhausts.nonconstant
+#print axioms StructureCompetition.BinaryForms.regular_nonconstant
+#print axioms StructureCompetition.BinaryForms.regular_balanced
+#print axioms StructureCompetition.BinaryForms.regular_contact_set
+#print axioms StructureCompetition.BinaryForms.regular_contact_count
+#print axioms StructureCompetition.BinaryForms.regular_energy
+#print axioms StructureCompetition.BinaryForms.regular_ratio
+
+-- GridWeights.lean
+#print axioms StructureCompetition.BinaryForms.Support.signed
+#print axioms StructureCompetition.BinaryForms.Support.reduction
+#print axioms StructureCompetition.BinaryForms.Support.agree
+#print axioms StructureCompetition.BinaryForms.Support.normal_form
+#print axioms StructureCompetition.BinaryForms.signed_contacts
+#print axioms StructureCompetition.BinaryForms.Support.grid_complete
+
 -- Harmonic.lean
 #print axioms StructureCompetition.BinaryForms.cis_add
 #print axioms StructureCompetition.BinaryForms.cis_mul
@@ -315,6 +527,12 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.radial_gap
 #print axioms StructureCompetition.BinaryForms.radial_exception
 
+-- ImprovingRay.lean
+#print axioms StructureCompetition.BinaryForms.gain_ray
+#print axioms StructureCompetition.BinaryForms.gain_segment
+#print axioms StructureCompetition.BinaryForms.gain_feasible
+#print axioms StructureCompetition.BinaryForms.gain_both
+
 -- Interpolate.lean
 #print axioms StructureCompetition.BinaryForms.perpendicular_form
 #print axioms StructureCompetition.BinaryForms.perpendicular_value
@@ -325,6 +543,14 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.vanish_nonzero
 #print axioms StructureCompetition.BinaryForms.trace_sum
 #print axioms StructureCompetition.BinaryForms.interpolate
+
+-- Labels.lean
+#print axioms StructureCompetition.BinaryForms.Related.single
+#print axioms StructureCompetition.BinaryForms.Related.single_iff
+#print axioms StructureCompetition.BinaryForms.label_eq
+#print axioms StructureCompetition.BinaryForms.label_invariant
+#print axioms StructureCompetition.BinaryForms.signed_relation
+#print axioms StructureCompetition.BinaryForms.Represents.signed
 
 -- Lift.lean
 #print axioms StructureCompetition.BinaryForms.period_chart
@@ -345,11 +571,47 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.energy_triangle
 #print axioms StructureCompetition.BinaryForms.normalize_distance
 
+-- LowestMode.lean
+#print axioms StructureCompetition.BinaryForms.padded_form
+#print axioms StructureCompetition.BinaryForms.padded_trace
+#print axioms StructureCompetition.BinaryForms.even_grid_gain
+#print axioms StructureCompetition.BinaryForms.Admissible.alternating
+#print axioms StructureCompetition.BinaryForms.mixed_grid_gain
+
 -- MeanSign.lean
 #print axioms StructureCompetition.BinaryForms.sign_ratio
 #print axioms StructureCompetition.BinaryForms.short_segment
 #print axioms StructureCompetition.BinaryForms.segment_sign
 #print axioms StructureCompetition.BinaryForms.slope_sign
+
+-- Metric.lean
+#print axioms StructureCompetition.BinaryForms.bombieri_nonneg
+#print axioms StructureCompetition.BinaryForms.pair_le_bombieri
+#print axioms StructureCompetition.BinaryForms.bombieri_distance
+#print axioms StructureCompetition.BinaryForms.bombieri_triangle
+#print axioms StructureCompetition.BinaryForms.unit_nonzero
+#print axioms StructureCompetition.BinaryForms.energy_unit
+#print axioms StructureCompetition.BinaryForms.unit_distance
+
+-- Mirror.lean
+#print axioms StructureCompetition.BinaryForms.reflect_top
+#print axioms StructureCompetition.BinaryForms.reflect_open
+#print axioms StructureCompetition.BinaryForms.reflect_closed
+#print axioms StructureCompetition.BinaryForms.reflect_twice
+#print axioms StructureCompetition.BinaryForms.reflect_axis
+#print axioms StructureCompetition.BinaryForms.Lift.mirror_value
+#print axioms StructureCompetition.BinaryForms.Lift.mirror
+
+-- ModeBound.lean
+#print axioms StructureCompetition.BinaryForms.lower_choose
+#print axioms StructureCompetition.BinaryForms.mass_lower
+#print axioms StructureCompetition.BinaryForms.small_grid_energy
+
+-- ModeVariation.lean
+#print axioms StructureCompetition.BinaryForms.difference_frequency
+#print axioms StructureCompetition.BinaryForms.sine_product
+#print axioms StructureCompetition.BinaryForms.cosine_test
+#print axioms StructureCompetition.BinaryForms.low_mode_gain
 
 -- Moment.lean
 #print axioms StructureCompetition.BinaryForms.radial_coeff_zero
@@ -383,6 +645,16 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.cone_bound
 #print axioms StructureCompetition.BinaryForms.projection_nearest
 
+-- Nuclear.lean
+#print axioms StructureCompetition.BinaryForms.nuclear_max
+#print axioms StructureCompetition.BinaryForms.pair_le_nuclear
+#print axioms StructureCompetition.BinaryForms.pair_abs_nuclear
+#print axioms StructureCompetition.BinaryForms.nuclear_nonneg
+#print axioms StructureCompetition.BinaryForms.nuclear_add
+#print axioms StructureCompetition.BinaryForms.nuclear_scale
+#print axioms StructureCompetition.BinaryForms.norm_duality
+#print axioms StructureCompetition.BinaryForms.nuclear_zero
+
 -- Omitted.lean
 #print axioms StructureCompetition.BinaryForms.erase_endpoint
 #print axioms StructureCompetition.BinaryForms.active_sweep
@@ -396,6 +668,20 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.inward_feasible
 #print axioms StructureCompetition.BinaryForms.LocalMaximum.inward
 #print axioms StructureCompetition.BinaryForms.LocalMaximum.weak
+
+-- Orbit.lean
+#print axioms StructureCompetition.BinaryForms.Related.refl
+#print axioms StructureCompetition.BinaryForms.Related.symm
+#print axioms StructureCompetition.BinaryForms.Related.trans
+#print axioms StructureCompetition.BinaryForms.chart_motion
+#print axioms StructureCompetition.BinaryForms.move_inverse
+#print axioms StructureCompetition.BinaryForms.scale_unit
+#print axioms StructureCompetition.BinaryForms.same_contact_count
+
+-- OrbitCount.lean
+#print axioms StructureCompetition.BinaryForms.orbit_label
+#print axioms StructureCompetition.BinaryForms.orbit_bijection
+#print axioms StructureCompetition.BinaryForms.critical_orbits
 
 -- Oscillator.lean
 #print axioms StructureCompetition.BinaryForms.LocalMaximum.constraint
@@ -437,6 +723,15 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.slot_weak
 #print axioms StructureCompetition.BinaryForms.product_gap
 
+-- Projection.lean
+#print axioms StructureCompetition.BinaryForms.RankOne.at_angle
+#print axioms StructureCompetition.BinaryForms.Nearest.distance
+#print axioms StructureCompetition.BinaryForms.nearest_iff
+#print axioms StructureCompetition.BinaryForms.closest_image
+#print axioms StructureCompetition.BinaryForms.projection_injective
+#print axioms StructureCompetition.BinaryForms.closest_card
+#print axioms StructureCompetition.BinaryForms.normalized_lines
+
 -- Projective.lean
 #print axioms StructureCompetition.BinaryForms.vertical_value
 #print axioms StructureCompetition.BinaryForms.antipodal
@@ -444,6 +739,12 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.direction_count
 #print axioms StructureCompetition.BinaryForms.contacts_critical
 #print axioms StructureCompetition.BinaryForms.contact_count
+
+-- QuadraticRates.lean
+#print axioms StructureCompetition.BinaryForms.grid_rate
+#print axioms StructureCompetition.BinaryForms.normalized_rate
+#print axioms StructureCompetition.BinaryForms.quadratic_rate
+#print axioms StructureCompetition.BinaryForms.cubic_rate
 
 -- Quadrature.lean
 #print axioms StructureCompetition.BinaryForms.pair_sum
@@ -477,6 +778,11 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.radial_local_minimum
 #print axioms StructureCompetition.BinaryForms.constant_maximum
 
+-- Rates.lean
+#print axioms StructureCompetition.BinaryForms.shrink_radius
+#print axioms StructureCompetition.BinaryForms.Improves.scale
+#print axioms StructureCompetition.BinaryForms.ImprovementLimit.scale
+
 -- RealRoots.lean
 #print axioms StructureCompetition.BinaryForms.complex_pair
 #print axioms StructureCompetition.BinaryForms.complex_pair_degree
@@ -487,6 +793,24 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.wave_of_frequency
 #print axioms StructureCompetition.BinaryForms.LocalMaximum.is_wave
 #print axioms StructureCompetition.BinaryForms.GlobalMaximum.is_wave
+
+-- Regular.lean
+#print axioms StructureCompetition.BinaryForms.regular_form
+#print axioms StructureCompetition.BinaryForms.mode_positive
+#print axioms StructureCompetition.BinaryForms.Admissible.mass_pos
+#print axioms StructureCompetition.BinaryForms.Admissible.value_pos
+#print axioms StructureCompetition.BinaryForms.regular_value
+#print axioms StructureCompetition.BinaryForms.regular_feasible
+#print axioms StructureCompetition.BinaryForms.mode_node
+#print axioms StructureCompetition.BinaryForms.regular_node
+#print axioms StructureCompetition.BinaryForms.regular_spectral
+#print axioms StructureCompetition.BinaryForms.active_modes
+
+-- RegularContacts.lean
+#print axioms StructureCompetition.BinaryForms.regular_quantization
+#print axioms StructureCompetition.BinaryForms.quantized_site
+#print axioms StructureCompetition.BinaryForms.regular_contacts
+#print axioms StructureCompetition.BinaryForms.regular_lift
 
 -- Remaining.lean
 #print axioms StructureCompetition.BinaryForms.RootMass.stage
@@ -499,6 +823,15 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.LocalMaximum.representation
 #print axioms StructureCompetition.BinaryForms.support_of_nonneg
 #print axioms StructureCompetition.BinaryForms.LocalMaximum.balance_finite
+
+-- RigidMotion.lean
+#print axioms StructureCompetition.BinaryForms.inverse_angle
+#print axioms StructureCompetition.BinaryForms.motion_mixture
+#print axioms StructureCompetition.BinaryForms.Form.move
+#print axioms StructureCompetition.BinaryForms.Motion.pairing
+#print axioms StructureCompetition.BinaryForms.Motion.sub
+#print axioms StructureCompetition.BinaryForms.Motion.bombieri_eq
+#print axioms StructureCompetition.BinaryForms.Motion.spectral_eq
 
 -- Rolle.lean
 #print axioms StructureCompetition.BinaryForms.root_union
@@ -545,6 +878,22 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.abs_eventually_small
 #print axioms StructureCompetition.BinaryForms.axis_not_maximal
 
+-- SharpRates.lean
+#print axioms StructureCompetition.BinaryForms.Improves.not_local
+#print axioms StructureCompetition.BinaryForms.cubic_bound
+#print axioms StructureCompetition.BinaryForms.ImprovementLimit.no_quadratic
+#print axioms StructureCompetition.BinaryForms.quadratic_iff
+#print axioms StructureCompetition.BinaryForms.exact_cubic
+
+-- Sieve.lean
+#print axioms StructureCompetition.BinaryForms.sum_unity
+#print axioms StructureCompetition.BinaryForms.Admissible.root
+#print axioms StructureCompetition.BinaryForms.mode_shift
+#print axioms StructureCompetition.BinaryForms.sieve
+#print axioms StructureCompetition.BinaryForms.packet_form
+#print axioms StructureCompetition.BinaryForms.packet_trace
+#print axioms StructureCompetition.BinaryForms.packet_expansion
+
 -- SignChoices.lean
 #print axioms StructureCompetition.BinaryForms.Support.alternatives
 #print axioms StructureCompetition.BinaryForms.Support.alternating
@@ -554,6 +903,17 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.sign_variation
 #print axioms StructureCompetition.BinaryForms.sign_variation_of_order
 
+-- Sites.lean
+#print axioms StructureCompetition.BinaryForms.node_zero
+#print axioms StructureCompetition.BinaryForms.node_last
+#print axioms StructureCompetition.BinaryForms.node_succ
+#print axioms StructureCompetition.BinaryForms.node_strict
+#print axioms StructureCompetition.BinaryForms.sites_card
+#print axioms StructureCompetition.BinaryForms.node_mem
+#print axioms StructureCompetition.BinaryForms.node_location
+#print axioms StructureCompetition.BinaryForms.Support.nodes
+#print axioms StructureCompetition.BinaryForms.Support.grid
+
 -- SmallSupport.lean
 #print axioms StructureCompetition.BinaryForms.axis_spectral
 #print axioms StructureCompetition.BinaryForms.axis_support
@@ -561,6 +921,11 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.Support.single_all
 #print axioms StructureCompetition.BinaryForms.Support.double_all
 #print axioms StructureCompetition.BinaryForms.Support.small_all
+
+-- Spacing.lean
+#print axioms StructureCompetition.BinaryForms.constant_gaps
+#print axioms StructureCompetition.BinaryForms.gap_span
+#print axioms StructureCompetition.BinaryForms.Lift.spacing
 
 -- Spectral.lean
 #print axioms StructureCompetition.BinaryForms.trace_add
@@ -578,6 +943,12 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.spectral_distance
 #print axioms StructureCompetition.BinaryForms.spectral_unit_ne
 
+-- Sphere.lean
+#print axioms StructureCompetition.BinaryForms.error_compare
+#print axioms StructureCompetition.BinaryForms.worst_iff
+#print axioms StructureCompetition.BinaryForms.local_targets
+#print axioms StructureCompetition.BinaryForms.global_targets
+
 -- Square.lean
 #print axioms StructureCompetition.BinaryForms.rotor_lin
 #print axioms StructureCompetition.BinaryForms.LocalMaximum.exclude_square
@@ -592,6 +963,12 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.cosine_rev
 #print axioms StructureCompetition.BinaryForms.Support.pair_first
 #print axioms StructureCompetition.BinaryForms.Support.double
+
+-- Strict.lean
+#print axioms StructureCompetition.BinaryForms.StrictUpToScale.scale
+#print axioms StructureCompetition.BinaryForms.StrictMaximum.strict
+#print axioms StructureCompetition.BinaryForms.radial_strict_ratio
+#print axioms StructureCompetition.BinaryForms.StrictUpToScale.worst
 
 -- Support.lean
 #print axioms StructureCompetition.BinaryForms.axis_form
@@ -616,9 +993,35 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.sweep_quotient
 #print axioms StructureCompetition.BinaryForms.sweep_between
 
+-- Symmetry.lean
+#print axioms StructureCompetition.BinaryForms.chart_back
+#print axioms StructureCompetition.BinaryForms.Lift.unique
+#print axioms StructureCompetition.BinaryForms.Lift.mirror_eq
+#print axioms StructureCompetition.BinaryForms.Lift.symmetric
+#print axioms StructureCompetition.BinaryForms.Lift.reflects
+
 -- Taylor.lean
 #print axioms StructureCompetition.BinaryForms.shifted_trace_deriv
 #print axioms StructureCompetition.BinaryForms.trace_taylor
+
+-- TensorCases.lean
+#print axioms StructureCompetition.BinaryForms.NearestTensor.distance
+#print axioms StructureCompetition.BinaryForms.WorstGlobal.nearest
+#print axioms StructureCompetition.BinaryForms.WorstLocal.nonglobal
+
+-- TensorNearest.lean
+#print axioms StructureCompetition.BinaryForms.tensor_nearest
+#print axioms StructureCompetition.BinaryForms.tensor_minimum
+#print axioms StructureCompetition.BinaryForms.tensor_error
+#print axioms StructureCompetition.BinaryForms.nearest_image
+#print axioms StructureCompetition.BinaryForms.harmonic_tensors
+#print axioms StructureCompetition.BinaryForms.radial_tensors
+
+-- TensorSphere.lean
+#print axioms StructureCompetition.BinaryForms.local_tensor_iff
+#print axioms StructureCompetition.BinaryForms.global_tensor_iff
+#print axioms StructureCompetition.BinaryForms.StrictlyWorst.tensor
+#print axioms StructureCompetition.BinaryForms.Symmetric.classification
 
 -- Trial.lean
 #print axioms StructureCompetition.BinaryForms.trial_energy
@@ -646,3 +1049,8 @@ public import StructureCompetition.BinaryForms
 #print axioms StructureCompetition.BinaryForms.LocalMaximum.first
 #print axioms StructureCompetition.BinaryForms.LocalMaximum.second
 #print axioms StructureCompetition.BinaryForms.LocalMaximum.rotating
+
+-- WaveEval.lean
+#print axioms StructureCompetition.BinaryForms.wave_eval
+#print axioms StructureCompetition.BinaryForms.padded_orthogonal
+#print axioms StructureCompetition.BinaryForms.difference_lower

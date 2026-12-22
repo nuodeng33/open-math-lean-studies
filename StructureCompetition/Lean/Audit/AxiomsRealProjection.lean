@@ -4,6 +4,12 @@ public import StructureCompetition.RealProjection
 
 -- Every public lemma and theorem in this chapter.
 
+-- AtZero.lean
+#print axioms StructureCompetition.RealProjection.real_polynomial
+#print axioms StructureCompetition.RealProjection.point_continuous
+#print axioms StructureCompetition.RealProjection.lower_at_zero
+#print axioms StructureCompetition.RealProjection.small_positive
+
 -- Boundary.lean
 #print axioms StructureCompetition.RealProjection.regular_near
 #print axioms StructureCompetition.RealProjection.Weak.neighborhood
@@ -30,6 +36,12 @@ public import StructureCompetition.RealProjection
 #print axioms StructureCompetition.RealProjection.finite_table
 #print axioms StructureCompetition.RealProjection.forall_exists
 #print axioms StructureCompetition.RealProjection.exists_forall
+
+-- Cutoff.lean
+#print axioms StructureCompetition.RealProjection.ray_sign
+#print axioms StructureCompetition.RealProjection.single_cutoff
+#print axioms StructureCompetition.RealProjection.larger_cutoff
+#print axioms StructureCompetition.RealProjection.finite_cutoff
 
 -- Eliminate.lean
 #print axioms StructureCompetition.RealProjection.split_polynomial
@@ -59,6 +71,9 @@ public import StructureCompetition.RealProjection
 #print axioms StructureCompetition.RealProjection.PMap.prod
 #print axioms StructureCompetition.RealProjection.PMap.fst
 #print axioms StructureCompetition.RealProjection.PMap.snd
+
+-- Growth.lean
+#print axioms StructureCompetition.RealProjection.Semi.power_bound
 
 -- Guards.lean
 #print axioms StructureCompetition.RealProjection.cut_degree
@@ -131,6 +146,11 @@ public import StructureCompetition.RealProjection
 #print axioms StructureCompetition.RealProjection.cancelTop_lt
 #print axioms StructureCompetition.RealProjection.cancelTop_value
 #print axioms StructureCompetition.RealProjection.pseudo_exists
+
+-- RootBounds.lean
+#print axioms StructureCompetition.RealProjection.coeff_uniform
+#print axioms StructureCompetition.RealProjection.cauchy_estimate
+#print axioms StructureCompetition.RealProjection.root_cutoff
 
 -- Signs.lean
 #print axioms StructureCompetition.RealProjection.SameSign.refl

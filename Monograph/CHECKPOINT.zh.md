@@ -12,6 +12,8 @@ WSL Ubuntu 用户 nuodeng，~/mf25-4371/Lean 是专用编译副本。以 Windows
 
 ## 当前成果与下一个引理
 
+第二十轮 chap20-lean.tar SHA-256 为 d74961a95683d54a2296c3332bca5c98ed6600265f858d75e27e73cd0c83f083。主工程 757 个模块、4,732 条显式公理打印、11,919 个本地常量与 757 项导入重放通过。二元型到 FixedEnergy，铅笔到 FiniteCover 和 GenuineGuard，二阶矩与实投影到 SmallDefect 及 Growth，第七章半代数几何到 Strips。下一批接一般参数分量、Glaeser 稳定、表示极小值、双标记距离与余维一分类。
+
 第五章 [十四门起的上界](KhanBounds/README.zh.md) 通过四关，第三步 (4,3,2) 只需费用 5。10–13 门的特殊节省与整数筛另证。[切口秩](CutRanks/README.zh.md) 已严格重放 107+21 模块，后续无上限反向界接多尺度变分和自适应剖面。
 
 第十九轮 chap19-lean.tar 的 SHA-256 为 88da057959a2bad48e139dee1d1e764b165471f5f5d03d565cd6a8c6c0646123。616 模块、4,029 项公理打印和 10,376 个本地常量均检查通过，含逐模块重放。二元型到 Classification，铅笔到 FiniteCover，二阶矩到 Power，有限实投影到 Coordinates。下一步合并第九章平衡轨道及数组度量，铅笔对障碍，二阶矩的半代数增长与加权反例。第七章利用完整导数符号区间补第八章共用的分量与稠密性。
