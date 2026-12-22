@@ -23,3 +23,5 @@ public import StructureCompetition.MomentComparison
 public import StructureCompetition.BinaryForms
 public import StructureCompetition.RealProjection
 public import StructureCompetition.SemiGeometry
+public import StructureCompetition.TranslatedMatrices
+public import StructureCompetition.IsolatedGaps

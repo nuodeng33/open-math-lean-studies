@@ -58,7 +58,7 @@ P2 的 $n≥2$，实对称或复 Hermitian，实向量空间拓扑。有效输�
 |08-R|R/C SYMMETRIC 导言|任意预算的有效像等于秩至多预算的轨迹，且为闭集。|F `StructureCompetition.RankOneAtom.range_effMap_eq_rankLocus`、`StructureCompetition.RankOneAtom.closure_range_effMap`|谱分解、秩次可加上界|已机验 / 标准三项 / 见有效模型盲审|
 |08-E|R/C SYMMETRIC §1 定理 1|$2≤m≤n$，鲁棒开放恰为非零独立列方向，分量按有序符号词共 $2^m$ 个，不同闭像为 $B_0,…,B_m$ 且各必需。|`StructureCompetition.RankOneAtom.robust_iff_independent`、`StructureCompetition.RankOneAtom.component_classification`、`StructureCompetition.RankOneAtom.component_count`|消元、同步换列及补谱|已机验 / 标准三项 / 见有效模型盲审|
 |08-L|同上|单槽有效映射相对其像为恒等且锥连通。$m>n$ 时鲁棒开放集连通，闭像为全空间。|`StructureCompetition.RankOneAtom.theorem1_one`、`StructureCompetition.RankOneAtom.theorem1_spare`|单槽满射及备用槽连通稠密|已机验 / 标准三项 / 见 P2 主结果盲审|
-|08-M|R/C SYMMETRIC §1 最大开放限制|$2≤m≤n$，$M$ 恰为非零项列方向独立的元组，且可缩。|`StructureCompetition.RankOneAtom.stableCore_iff_active_independent`、`StructureCompetition.RankOneAtom.stableCore_contractible`|消元、有限谱原子补零、最大性|已机验 / 标准三项子集 / 待审|
+|08-M|R/C SYMMETRIC §1 最大开放限制|$2≤m≤n$，$M$ 恰为非零项列方向独立的元组，且可缩。|`StructureCompetition.RankOneAtom.stableCore_iff_active_independent`、`StructureCompetition.RankOneAtom.stableCore_contractible`|消元、有限谱原子补零、最大性|已机验 / 标准三项子集 / [独立审查](../StructureCompetition/Lean/Audit/P2_REFEREE.zh.md)和[盲审](../StructureCompetition/Lean/Audit/P2_BLIND_FINAL.zh.md)通过|
 |08-W|R/C SYMMETRIC §2|$2≤m≤n$，有限 $t≥1$ 的 Schatten 单位球面上 $W_∞^t=1−m/n$，$W_1^t=1−⌊m/2⌋/n$。|F `StructureCompetition.schatten_W_inf_rpow`、`StructureCompetition.schatten_W_one_rpow`|08-E 将实际分量闭像与 `sigFamily` 等同，`StructureCompetition.RankOneAtom.component_schatten` 已接通|已机验 / 标准三项 / 见有效模型盲审|
 |08-P|R/C MATRIX-POLYNOMIAL 导言、§2|任意 $n≥1$ 的实对称或复 Hermitian 矩阵，正首项奇次实多项式，τ 为严格极值切分的闭值域覆盖实线最少数。全空间的最小闭像覆盖数为 $C(n+τ−1,n)$。|F `StructureCompetition.MatrixPolynomial.exact_global_strategy_count`|排序谱、区间见证、分量词双射，重放覆盖上界和下界|已机验 / 标准三项子集 / 见 P3 盲审|
 |09-B|R/C BINARY-CLASSIFICATION 导言|非零实二元齐次型 $d≥3$ 的圆周一致范数与 Bombieri 范数之比的局部极小，模正交变换和非零缩放，仅有 $Re(x+iy)^d$ 和偶次径向型，后者非全局。|`StructureCompetition.BinaryForms.ratio_classification`|接触、循环符号界、三次例外与支撑饱和|已机验 / 标准子集 / 四关通过|
@@ -211,3 +211,11 @@ $$
 `obstruction` 在每个固定 $c<1/(16s)$、充分大 $m$ 和所有 $r≥m^2-cm^2/T$ 给恰 $r$ 次实输出的非零有理障碍。允许中间超次抵消。`order` 及 `deficit_theta` 证明缺口量级，不给 $D-d$ 的同阶下界。[独立数学审查](Audit/VARIATIONS_REFEREE.zh.md)及[盲审重建](Audit/VARIATIONS_BLIND.zh.md)通过。
 
 [05-HALF](ShiftProfiles/README.zh.md) 对照 R/G ADAPTIVE-HALF，命名空间 `MultiplicationBudget.ShiftProfiles`。对任意固定实数 $c<1/2$，存在仅依赖 $c$ 的起点，在其后所有 $m$ 及每个 $r≥m^2-cm^2/\log_2m$，`obstruction` 给出消去该次数全部至多 $m$ 门实输出的非零有理多项式。允许超次抵消。对每个 $d≤a≤D$，`bounds` 给出 $(m^2-a(m))\log_2(m)/m^2$ 的下极限至少 $1/2$，上极限至多 $1$。两条直接推论为 `adaptive_half` 与 `algebraic_half`。已通过[独立数学审查](Audit/SHIFT_PROFILES_REFEREE.zh.md)和[盲审重放](Audit/SHIFT_PROFILES_BLIND.zh.md)。
+
+[10-TR](../StructureCompetition/Lean/Audit/TRANSLATED_MATRICES.zh.md) 对照 R/C TRANSLATED-MATRICES 全文。矩阵平移对应实际多项式平移。对实对称矩阵族及总秩 $k$，平移下界指数 $\kappa>0$ 时零和迫使各项为零，$\kappa>2k$ 时补块为零且各项秩至多 $2k$，$\kappa>4k-2$ 时各项半正定且共用支撑。给出严格秩一阈值的反例和有限正测度的几乎处处版本。`positive_refined` 允许单矩阵用最低主元修正。四关通过。
+
+[10-IG1](../StructureCompetition/Lean/Audit/ISOLATED_GAPS.zh.md) 对照 R/C ISOLATED-GAPS §§1、5。真实旧寄存器、自由系数、平行乘法、任意三行和两个特殊前缀均已机验。此处只登记式 (1)–(3) 及 §5 的任意头部构造。
+
+[10-PS7](../StructureCompetition/Lean/Audit/PENCIL_SPHERE.zh.md) 与 [10-PS8](../StructureCompetition/Lean/Audit/PENCIL_FLAG.zh.md) 对照 R/G SEVEN-FLAG §1、PAIR-OBSTRUCTION §6 式 (9)。七次乘积的代数独立 45 维输出有唯一通过筛选的主导历史。真实同次输出与通过检验的主图几乎处处有同一成员资格，两者闭包在球面上也几乎处处一致。在保留通过检验的实际标记对的限制下，$E_7≤\operatorname{ess\,sup}D_R$，两侧同时为零。结论不判定零性。[早期盲审](../StructureCompetition/Lean/Audit/PENCIL_SELECTION_BLIND.zh.md) 对应最初 150 份源。
+
+[09-C14、09-C15](../StructureCompetition/Lean/Audit/BINARY_FORMS.zh.md) 对照 R/C BINARY-CODIM-ONE §§3–4。核对低次能量导数与邻域增益，合并单条非活动线排除。实临界线恰 $d$ 条时，通过整弧长度、三角乘积及交错得平衡非谐波型的 $(1-2(l/\sqrt d)^2)\log d≤16$ 和相应下极限 $1/\sqrt 2$。不调用局部极大全分类。

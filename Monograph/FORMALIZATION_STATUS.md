@@ -2,12 +2,12 @@
 
 本轮由 Grokbot 提交 ef465471 新建隔离工作树。十章尚未验收。从本仓库运行 `python3 -IB Monograph/verify_snapshot.py` 可核对当前 Git 提交的源码与验收记录，也可追加本地提交号或树对象。该检查只读取 Git 对象并核对摘要、依赖、模块及公理清单。Lean 的实际重建与导入重放仍按各包命令执行。先看 [命题台账](THEOREM_LEDGER.md)、[P2 分项表](../StructureCompetition/Lean/Audit/STATUS_SYMMETRIC.md)、[ABC 清单](ABC/README.md)、[增量稿](RESEARCH_DELTA.zh.md)。
 
-## WSL Ubuntu，2026-12-22，第二十一轮，稳健分量与稳定核心、二元型余维一、双输出罚项
+## WSL Ubuntu，2026-12-22，第二十二轮，平移矩阵与共同支撑、真实读出、余维一与孤立缺口前缀
 
 - Lean 4.37.1，commit 6be762c4573d467cf3159beda61a8e74cc269a36。Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf，连同其他八个依赖核对实际 HEAD。
-- 空项目构建目录，复用锁定外部包及 Mathlib 官方缓存。默认目标 StructureCompetition、Audit、MonographABC，Audit 直接导入 AxiomsSymmetric、AxiomsExtensions、AxiomsCubic、AxiomsSpacing、AxiomsCubicArithmetic、AxiomsCubicTransition、AxiomsSharedReadout、AxiomsBinaryMode、AxiomsPencilSelection、AxiomsThreeShared、AxiomsMomentComparison、AxiomsBinaryForms、AxiomsRealProjection 和 AxiomsSemiGeometry。869 个本项目模块通过构建和逐文件 --trust=0。内核从各模块导入环境重放 869 项成功，未从空内核重放全部外部依赖。
-- [逐文件原始公理清单](lean-audit.json) 中 P0、P1、P3 原审计、P2、ABC、P3 增量、三次族、网格、有理求解、相变、共享读出、双实输入、铅笔、嵌套族、二阶矩、二元型、实投影、半代数几何分别 39、53、52、498、38、283、344、95、76、242、201、433、1,176、172、341、904、138、171 条，合计 5,256 条。仅含标准三公理的子集。数量含辅助引理和定义。P2、P3 增量、三次族、网格、有理求解、相变、共享读出、双实输入、铅笔、嵌套族、二阶矩、二元型、实投影与半代数几何自动列举公开 theorem 和 lemma，其他组采用显式目标列表，仍需核对作者声明覆盖。独立第六章的七条条件引理已在下方的连接包内重新验证。
-- 新增 Lean.collectAxioms 对导入的全部本地常量逐一检查，含私有和生成项。共 12,965 项，其中内核标为 theorem 的常量 10,222 项。按模块的数量与公理并集见报告的 environment。扫描模块集合与逐源检查及重放集合完全相同。此统计不代表原稿命题数。
+- 空项目构建目录，复用锁定外部包及 Mathlib 官方缓存。默认目标 StructureCompetition、Audit、MonographABC，Audit 直接导入 AxiomsSymmetric、AxiomsExtensions、AxiomsCubic、AxiomsSpacing、AxiomsCubicArithmetic、AxiomsCubicTransition、AxiomsSharedReadout、AxiomsBinaryMode、AxiomsPencilSelection、AxiomsThreeShared、AxiomsMomentComparison、AxiomsBinaryForms、AxiomsRealProjection、AxiomsSemiGeometry、AxiomsTranslatedMatrices 和 AxiomsIsolatedGaps。979 个本项目模块通过构建和逐文件 --trust=0。内核从各模块导入环境重放 979 项成功，未从空内核重放全部外部依赖。
+- [逐文件原始公理清单](lean-audit.json) 中 P0、P1、P3 原审计、P2、ABC、P3 增量、三次族、网格、有理求解、相变、共享读出、双实输入、铅笔、嵌套族、二阶矩、二元型、实投影、半代数几何、平移矩阵、孤立缺口分别 39、53、52、498、38、283、344、95、76、242、201、433、1,424、172、341、1,004、138、171、157、32 条，合计 5,793 条。仅含标准三公理的子集。数量含辅助引理和定义。P2、P3 增量、三次族、网格、有理求解、相变、共享读出、双实输入、铅笔、嵌套族、二阶矩、二元型、实投影、半代数几何、平移矩阵与孤立缺口自动列举公开 theorem 和 lemma，其他组采用显式目标列表，仍需核对作者声明覆盖。独立第六章的七条条件引理已在下方的连接包内重新验证。
+- 新增 Lean.collectAxioms 对导入的全部本地常量逐一检查，含私有和生成项。共 14,100 项，其中内核标为 theorem 的常量 11,087 项。按模块的数量与公理并集见报告的 environment。扫描模块集合与逐源检查及重放集合完全相同。此统计不代表原稿命题数。
 - [第一章迁移](Legacy4371/README.zh.md) 在独立包中构建与重放 128 个模块，逐项打印 4,086 个常量的公理。[预算连接包](Legacy4371/Connections/README.zh.md) 另重放 18 个模块、456 个常量，含 7 个原有局部凸性引理。[33 维定量包](Refinements/README.zh.md) 另经 12 模块重放、241 个常量公理逐项比对。[系数子式](Minors/README.zh.md) 另经 8 模块重放及 782 个常量的逐项比对。历史声明与原稿定量证书的边界见 [迁移记录](MIGRATION_STATUS.md)。
 - [逐历史分类](Histories/README.zh.md) 重放 23 模块、447 个常量。[逐历史查询](HistoryIndex/README.zh.md) 另重放 10 模块、213 个常量。[原始图、射线与查询](Extensions/README.zh.md) 重放 8 模块、460 个常量。[首一 16 次构造](EvenAnchor/README.zh.md) 重放 8 模块、171 个常量。[Taylor32 补证](TaylorProofs/README.zh.md) 从三个上游包取 13 模块重新构建重放，另重建重放 9 个本包模块、核对 410 个常量。[34 权重数值与邻域](Chart34Exact/README.zh.md) 单独重建重放 4 个实际依赖与 10 个本包模块。[复同次稠密性](ComplexChart/README.zh.md) 从空目录重建重放 4 个实际依赖与 7 个本包模块，核对本包 124 个常量。各包都从固定核心出发，复验命令见各自说明。
 - 四个固定 Git 树、旧工程依赖图、ABC 清单均已复算。全书其余材料未据此认定通过。
@@ -77,3 +77,5 @@ python3 verify.py --jobs 3 --replay --report /tmp/mf25-lean-audit.json
 第 5 章 [Variations](Variations/README.zh.md) 以已验证的 128 模块核心为起点，另在空目录严格重建和重放 127 个实际依赖及 32 个本包模块。逐项检查 480 个常量，含定理常量 358、源码具名证明 156。只依赖标准三项子集。逐项记录 SHA-256 为 `f0f5811e9b057b401038ad313116681e6d809ee36806985beb569bc2fe5f20f6`，打包的审计清单为 `bff54fbd239abea64e2b82ca8418172feabc3d7f0470950add6a6ca95884eb1c`。独立审查还以原始实程序与恰次量词重述了子集计费和闭包障碍。
 
 第 5 章 [ShiftProfiles](ShiftProfiles/README.zh.md) 在已验证的核心外，另由源码重建并重放 158 个实际依赖和 36 个本包模块。核对 394 个本地常量，含 326 个定理常量、134 个具名证明，仅标准三公理的子集。逐项记录 SHA-256 为 `5f06ffb75e69f13a61fd98832ac32f5110abdd4c916b564202f631d4290edb75`，归档摘要和重跑命令见包说明。
+
+第二十二轮 9,703 项构建任务通过，979 个本地模块从各自的导入环境重放。5,766 项打印依赖标准三公理，11 项只依赖 propext 和 Quot.sound，7 项只依赖 propext，9 项无公理。本轮固定 PencilSelection 236、BinaryForms 199、TranslatedMatrices 30、IsolatedGaps 4 个业务源。导出清单和源码按同一 Git 树生成。独立审查只覆盖各自报告指明的范围。

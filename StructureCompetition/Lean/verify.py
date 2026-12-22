@@ -223,7 +223,9 @@ if __name__ == '__main__':
                  Path('Audit/AxiomsMomentComparison.lean'): namespaced_targets('MomentComparison'),
                  Path('Audit/AxiomsBinaryForms.lean'): namespaced_targets('BinaryForms'),
                  Path('Audit/AxiomsRealProjection.lean'): namespaced_targets('RealProjection'),
-                 Path('Audit/AxiomsSemiGeometry.lean'): namespaced_targets('SemiGeometry')}
+                 Path('Audit/AxiomsSemiGeometry.lean'): namespaced_targets('SemiGeometry'),
+                 Path('Audit/AxiomsTranslatedMatrices.lean'): namespaced_targets('TranslatedMatrices'),
+                 Path('Audit/AxiomsIsolatedGaps.lean'): namespaced_targets('IsolatedGaps')}
     for file, data in generated.items():
         if args.generate:
             file.write_text(data, encoding='utf-8', newline='\n')

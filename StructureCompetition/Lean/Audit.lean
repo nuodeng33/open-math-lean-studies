@@ -19,3 +19,5 @@ import Audit.AxiomsMomentComparison
 import Audit.AxiomsBinaryForms
 import Audit.AxiomsRealProjection
 import Audit.AxiomsSemiGeometry
+import Audit.AxiomsTranslatedMatrices
+import Audit.AxiomsIsolatedGaps

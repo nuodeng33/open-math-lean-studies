@@ -69,3 +69,5 @@
 第 5 章 [Variations](Variations/README.zh.md) 从 ReverseBounds 的代数独立域点、CutRanks 的特征零导子和系数变分，得到同一程序的任意子集费用与总预算。稀疏抽行与移位独立性增长受切口秩约束，故可不预设最大中间次数而得到实输出的有理障碍。再接 TaperedConstruction 的正向构造，夹逼实边界与代数边界的缺口量级。
 
 第 5 章 [ShiftProfiles](ShiftProfiles/README.zh.md) 以前置的 Variations、CutRanks、ReverseBounds 及 TaperedConstruction 为依赖。沿层号自适应调整移位宽度，对同一独立输出的总费用计入局部损失，比较丰富层和末端独立族的大小，得到原模型下极限至少二分之一。
+
+第 10 章 TranslatedMatrices 从普通单项式平移、主元插值和衰减测试出发，经极化与最高反对角线消元得补块消失。小秩正性再给共同支撑，测度版通过限制积分与可数稠密方向转移。PencilSelection 的一般寄存器、记录域和七门筛选接回双标记主图，配合第 7 章实投影与符号测试，关闭零测例外假设。IsolatedGaps 引入同一程序语义与对数行，单独记录比较模型。第 9 章临界线乘积与弧交错接平方根下界，独立于总分类。

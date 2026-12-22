@@ -192,3 +192,33 @@
  \qquad \sum_j b_j\frac{1+(1-2j/d)^2}{2}\le1.
 \]
 第二式对可行型成立。取 \(C=d-2+2/d\)，内侧频率的加权代价至少为 \(C\)，最靠外的一对内侧频率取等。`top_control` 对所有 \(d\ge3\) 的可行型给最高振幅 \(a\le1\)，等号强制最高谐波。若平衡，则支撑性给 \(a\le\|P\|_B^2/2^{d-1}\)，`Balanced.top_bound` 得非谐波时 \(a\le1/(d-3+2/d)\)。`log_cos_increasing` 证实 \(x\log\cos(\pi/x)\) 在 \(x>2\) 上严格递增。于是 \(d\ge6\) 时 \(\cos^d(\pi/d)\ge27/64\)，`high_single_exclusion` 独立排除正好缺一条临界线的平衡型。
+
+## 第十四批 18 个模块
+
+`SmallCheb, SmallEnergy, SmallDerivatives, SmallMonotone, SmallArc, FullArc, CriticalFrame, ArcPacking, ArcProduct, SplitRotor, CriticalProduct, SineSplit, Interlacing, SineJensen, InterlaceProduct, ArcInterlace, SineProduct, CosineProduct`。入口 `StructureCompetition.BinaryForms.CosineProduct`。累计 191 份源清单 SHA-256 为 `4064d0a6a71adf7ee0517d466d1928e2e59ea55fb629a41a75a4f07fc647dd5a`。新增 18 次严格编译、72 项具名公理检查和 18 次逐模块重放均通过，累计 976 条具名证明。
+
+**BINARY-CODIM-ONE §3。** 对 \(d=3,4,5\) 直接计算旋转前后相等的 Bombieri 能量，得到原文关于 \(s=b^2\) 的三个多项式和导数界。三次在 \(s=1/2\) 导数为零，利用立方函数的严格单调性处理。四次和五次分别使用 \(F\ge-1\) 和 \(F\ge-5/4\)。`cheb_distance` 验证系数邻域的连续性，`small_no_max` 在任意给定邻域构造能量更大的可行型。`codim_one_arc` 合并第十三批的高次排除，独立证明正好一条非活动临界线时不能局部极大。
+
+**§4 式 (6)、(7) 和式 (8) 中的三角乘积。** `CriticalFrame` 对 \(d\) 条不同实射影临界线选一个活动端点 \(b\)，在 \((b,b+\pi]\) 内逐一列出临界角，再插入 \(b\) 闭合。两端均活动的临界弧共有 \(m\) 条，`CriticalFrame.missing` 得 \(r=d-m\le2l\)。`FullArc.length` 在开弧用精细 Bernstein 界控制 \(\arcsin P\) 的导数，弧长 \(h_i\ge\pi/d\)。中值定理在每条开弧给出样点 \(|G(\xi_i)|h_i=2\)，均值不等式推出 \(\prod_i|G(\xi_i)|\ge(2m/\pi)^m\)。
+
+`exact_split` 由零线和一个附加值确定二元型。再取复点 \(i\) 比较最高振幅，`CriticalFrame.left_product` 得 \(|G(t)|=(da/2)\prod_{\gamma}2|\sin(t-\gamma)|\)。交错点按循环位移分组，用正弦的凹性与算术几何均值不等式控制各组。等距正弦乘积由 `sine_progression` 直接分解谐波得到，`CriticalFrame.arc_interlace` 给活动弧左端点的双乘积至多 \(2^m\)。对等距乘积求导给 `sine_grid`，对称折半给 `sine_half` 的 \(\sqrt d\)。`half_factorization` 和 `cosine_cap` 完成 \(4\prod_{j=1}^{m-2}2\cos(j\pi/(2d))\) 的尾段改写及阶乘上界。任意附加临界线与样点的几何估计留待下一批。
+
+## 第十五批 8 个模块
+
+`ShiftedArcs, CenteredArcs, ExtraDirection, Aggregate, FiniteRestriction, LogCap, LossBound, SquareRootLoss`。入口 `StructureCompetition.BinaryForms.SquareRootLoss`。累计 199 份源清单 SHA-256 为 `b42a799519ba4cf0a3c011961f249d2b8a204e318c69c0bb4b9db7e2981aaf6d`。新增 8 次严格编译、28 项具名公理检查和 8 次逐模块重放均通过，累计 1004 条具名证明。
+
+**BINARY-CODIM-ONE §4 式 (8) 和 (9)。** 任选实角 \(\gamma\)，把每个样点放进 \((\gamma,\gamma+\pi]\)，所属整条闭弧平移相同的整倍半周期。平移后弧仍有互不相交的内部。若有 \(k\ge2\) 个样点到中心 \(\gamma+\pi/2\) 的距离至多 \(a\)，去掉最左一条弧后，其余 \(k-1\) 条弧的左端点均在长 \(2a\) 的中心区间中，且相隔至少 \(\pi/d\)。于是 \((k-2)\pi\le2da\)。反复去掉最远样点即可控制乘积，无需假设距离互异。`CriticalFrame.extra_product` 给式 (8)，连同 (6)、(7) 和精确分解得到
+\[
+ (2m/\pi)^m \le (da)^m B_{d,r}^{\,r}.
+\]
+这里 \(a\) 恢复为最高振幅。结合平衡非谐波的上界，`CriticalFrame.finite_restriction` 在 \(m\ge2\) 时给完整的式 (9)。
+
+**式 (5) 的统一有限估计。** 取指数级数中第 \(r+1\) 项即得 \(B_{d,r}\le4(\sqrt d)^{r+2}\exp(\sqrt d/2)\)。若 \(l\le\sqrt d\) 且 \(d\ge16\)，则 \(r\le2l\) 给 \(m\ge d/2\)，由式 (9) 得
+\[
+ m(\log d-7)\le r\left(3+\frac{r+2}{2}\log d+\frac{\sqrt d}{2}\right).
+\]
+以 \(\log d\le2\sqrt d\) 控制右侧低次项。`Balanced.loss_bound` 对 \(d\ge16\) 的所有平衡非谐波型，只需临界射影方向数恰为 \(d\)，证明
+\[
+ \left(1-2(l/\sqrt d)^2\right)\log d\le16.
+\]
+当 \(l>\sqrt d\) 时左侧已非正。由此 `balanced_sqrt_loss` 和 `local_sqrt_loss` 给 \(\liminf l/\sqrt d\ge1/\sqrt2\)。取扩展实值下极限，包含比值趋向正无穷的情形。全程未调用局部极大全分类以排除假设。§5 的外部逆函数估计 (10)、(11) 尚未包含。
