@@ -1,0 +1,22 @@
+$ python -B bounded_readout.py
+X1 31 22282
+X2 31 60491
+X3 31 33016
+Y1 31 33208
+Y2 31 23013
+Y3 31 46587
+Y4 31 49338
+Y5 31 653
+PASS
+exit 0
+
+$ python -B bounded_readout_check.py
+L^2, h, prefix normalization OK
+top coefficients of G and FG OK
+full decomposition of F including all E entries OK
+q coefficients, 2UV s^3, -3U s^2 B OK
+first correction, residual matrix and cubic face OK
+finite exceptional matrices OK
+all three high faces, leading coefficients and transverse Jacobians OK
+PASS
+exit 0
