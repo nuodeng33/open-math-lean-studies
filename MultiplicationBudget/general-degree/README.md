@@ -143,6 +143,13 @@ This applies over the high blocks admitting the indicated chart.
 make the fifth-product sign of 55 dispensable at the specified
 third space. On the common line itself they give closure, and
 in a band off it at least two histories give exact programs.
+[The reverse classification](OBLIQUE-RIGIDITY.md) forces $a=-2t$
+when switching from the relaxed 55 curve at a fixed seventh space.
+Even when the spaces change, [two derivative tests](ROOT-SLOPE-55.md)
+separate its generating lines from the other histories. Thus a
+whole arc of lines can be covered point by point while almost
+none of the lines individually arise by a single quartic readout.
+See [the independent audit](OBLIQUE-AUDIT.md).
 [The projective winding test](PROJECTIVE-POLE-54.md) follows
 the entire third-space circle in 54 and states the outstanding
 escape condition. See also [the independent check](HORIZONTAL-AUDIT.md).
