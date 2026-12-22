@@ -97,6 +97,12 @@ the 21 horizontal histories. [The nearest-output restriction](LOW-NORMAL-SELECTI
 forces both sides of any open gap to involve tilted histories
 and gives quantitative estimates even for unbounded operands.
 
+[The geometry of the tilted lines](QUARTIC-MONODROMY.md) gives
+a single supporting line at a general exposed endpoint. The
+algebraic splitting group of these lines still has all permutations
+with the cubic fixed. Even all the tilted flags together do not
+lower the degree of a history-39 outer multiplier.
+
 ## Exact degrees at a fixed budget
 
 The main question is the exact real same-degree boundary for arbitrary
