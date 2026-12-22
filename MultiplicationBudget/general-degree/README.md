@@ -31,6 +31,13 @@ lists on two prescribed head coefficients. At seven products
 [the order test](ONE-ORDER-7.md) uses a single actual product
 mark on the weak surface, keeping the two positions distinct.
 
+[Uniqueness over the three-product space](MARKED-CONORMAL-7.md) excludes
+other marked factorizations and escapes at a general two-mark value.
+[The node test](NODE-JET-7.md) recovers the two branches from the quadratic
+and cubic terms of the implicit equation of a single-mark projection.
+This reduces the general real test to finitely many plane crossings.
+The global implicit equation has not been expanded.
+
 [Bounded weak pencils at degree 44](RAY-ESCAPE-7.md) distinguish
 separated and merging positions on the eight rays. The
 [real position counts](WEAK-WALL.md) with zero or [one actual mark](ONE-SPECTRUM.md)

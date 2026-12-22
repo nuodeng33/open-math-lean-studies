@@ -1,0 +1,14 @@
+$ python -B marked_conormal7.py
+polar rank 43, fixed-space rank 38, conormals 2
+pairings rank 21, relation blocks rank 6, G pairings rank 2
+quartic matrix (3432, 3300) rank 3298 nullity 2
+PASS
+exit 0
+
+$ python -B marked_conormal7_check.py
+independent raw polar output and direct quartic evaluations passed 3
+independent raw polar output and direct quartic evaluations passed 2
+verified full lifted vector 361 168 at 955
+verified full lifted vector 648 603 at 597
+extra point rank 3298
+exit 0
