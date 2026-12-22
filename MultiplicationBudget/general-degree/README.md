@@ -5,6 +5,15 @@ Write $\Delta(m)=m^2-d(m)$. A lower bound on $\Delta$ is an obstruction to appro
 
 ## The real boundary at six, seven and eight products
 
+The [third-drop theorem](THIRD-DROP.md) covers the full centered
+hyperplane $Y_{n-3}=0$ in real same-degree closure at all three
+budgets. It gives regular exact programs on both sides where
+$Y_{n-5}\ne0$ and the transverse displacement is sufficiently small.
+At six products the same targets have all three kinds of programs.
+The [two-dimensional exterior at 44](OCTIC-EDGE.md) and
+[three-dimensional exterior at 56](LOW-PLANE-56.md) give other
+regions of exact attainment.
+
 [Typical minimum costs](TYPICAL-COST.md) isolate the three possible
 extra costs. [Worst approximation on the unit sphere](WORST-ERROR.md)
 gives their equivalent zero-error tests, including all lower-degree
@@ -118,6 +127,15 @@ affine observations. [Singular cases and quadratic rank](CATALAN-TAIL.md) ·
 [forward](catalan-mark-replay.txt) and [reverse](catalan-tail-replay.txt)
 rational checks. Selecting an admissible five-product state for each
 target is open.
+
+The [third-drop theorem](THIRD-DROP.md) covers the full centered
+hyperplane $Y_{n-3}=0$ in real same-degree closure at all three
+budgets. It gives regular exact programs on both sides where
+$Y_{n-5}\ne0$ and the transverse displacement is sufficiently small.
+At six products the same targets have all three kinds of programs.
+The [two-dimensional exterior at 44](OCTIC-EDGE.md) and
+[three-dimensional exterior at 56](LOW-PLANE-56.md) give other
+regions of exact attainment.
 
 [Typical minimum costs](TYPICAL-COST.md) identify the largest
 cost seen on an open set at each boundary degree with the least
