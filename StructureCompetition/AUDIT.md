@@ -168,3 +168,16 @@ error. The final finite proof uses a direct convex secant, avoiding the
 differentiated estimate entirely. The [symbolic replay](check-binary-forms.txt)
 and [Arb checks](check-binary-effective.txt) pass locally and cover
 the specific identities and constant margins only.
+
+## Moment comparison
+
+The proof of (1) and (5) of [MOMENT-COMPARISON](MOMENT-COMPARISON.md)
+was checked independently by the nearest direction of a least
+eigenvector. The alternative proof via optimal unbiased sampling
+gives the same normalization. The signed decomposition in (10)
+needs the strict inequality $R_K<1$ to force the negative part
+to vanish. The rank-one gauge and equality of maxima have known
+counterparts in resource theory, cited in §5. The
+[translation obstruction](../MultiplicationBudget/general-degree/TRANSLATION-ORDER.md)
+has separate hypotheses on the polynomial model. It does not
+imply the local convexity conjecture.

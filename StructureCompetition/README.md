@@ -43,3 +43,10 @@ variable parameters is part of the model.
 All proofs here are classical unless an explicit verification method is given.
 The terms fixed and adaptive refer only to the choice of strategy. A fixed
 strategy may still fit its parameters to each target.
+
+[Comparing whole unions through second moments](MOMENT-COMPARISON.md)
+gives an exact operator formulation, including all optimal covariance
+matrices, and a sufficient rule for transfer across dimensions.
+[The polynomial application](../MultiplicationBudget/general-degree/TRANSLATION-ORDER.md)
+rules out low translation orders for such a rule. The application
+depends on this general theory in one direction only.
