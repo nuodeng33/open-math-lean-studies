@@ -21,4 +21,4 @@
 
 ## 核验记录
 
-公理入口为 [AxiomsCubic](AxiomsCubic.lean) 与 [AxiomsExtensions](AxiomsExtensions.lean)。联合机器结果见 [全局记录](../../../Monograph/FORMALIZATION_STATUS.md) 和 [逐模块报告](../../../Monograph/lean-audit.json)。此前针对系数稳定性的独立盲审早于本批源码。本页各项的独立数学复核与盲审仍需单独登记。
+公理入口为 [AxiomsCubic](AxiomsCubic.lean) 与 [AxiomsExtensions](AxiomsExtensions.lean)。联合机器结果见 [全局记录](../../../Monograph/FORMALIZATION_STATUS.md) 和 [逐模块报告](../../../Monograph/lean-audit.json)。此前针对系数稳定性的独立盲审早于本批源码。本页各项的[独立数学复核](CUBIC_REFEREE.zh.md) 已单列。后续全部表示的扩展误差与空菜单边界见 [08-FM-09](FINITE_MENUS.zh.md)，第四关另行登记。

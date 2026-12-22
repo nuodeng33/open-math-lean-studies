@@ -4,6 +4,13 @@ public import StructureCompetition.CubicMenus
 
 -- The cubic family and exact menu thresholds.
 
+-- Balanced.lean
+#print axioms StructureCompetition.CubicMenus.high_flat_exact
+#print axioms StructureCompetition.CubicMenus.low_flat_exact
+#print axioms StructureCompetition.CubicMenus.menuValue_tight
+#print axioms StructureCompetition.CubicMenus.diag_on_sphere
+#print axioms StructureCompetition.CubicMenus.gap_balanced
+
 -- ClipBounds.lean
 #print axioms StructureCompetition.CubicMenus.clipExcess_nonneg
 #print axioms StructureCompetition.CubicMenus.dist_schattenEquiv_rpow_desc
@@ -26,6 +33,14 @@ public import StructureCompetition.CubicMenus
 #print axioms StructureCompetition.CubicMenus.clipMatrix_mem_cut
 #print axioms StructureCompetition.CubicMenus.sortedEig_diag_sort
 #print axioms StructureCompetition.CubicMenus.dist_clipMatrix_rpow
+
+-- Cost.lean
+#print axioms StructureCompetition.CubicMenus.level_gt
+#print axioms StructureCompetition.CubicMenus.cost_nonneg
+#print axioms StructureCompetition.CubicMenus.tail_at_level
+#print axioms StructureCompetition.CubicMenus.signCost_le_iff
+#print axioms StructureCompetition.CubicMenus.positive_mass_of_tail
+#print axioms StructureCompetition.CubicMenus.signCost_of_tail
 
 -- Cover.lean
 #print axioms StructureCompetition.CubicMenus.covers_iff_hits
@@ -58,6 +73,14 @@ public import StructureCompetition.CubicMenus
 #print axioms StructureCompetition.CubicMenus.small_height_count
 #print axioms StructureCompetition.CubicMenus.cubic_presentation_isLeast
 
+-- Excess.lean
+#print axioms StructureCompetition.CubicMenus.excessMass_nonneg
+#print axioms StructureCompetition.CubicMenus.excessMass_zero
+#print axioms StructureCompetition.CubicMenus.excessMass_power
+#print axioms StructureCompetition.CubicMenus.weighted_root_power
+#print axioms StructureCompetition.CubicMenus.excessMass_jensen
+#print axioms StructureCompetition.CubicMenus.convexOn_excessMass
+
 -- Flat.lean
 #print axioms StructureCompetition.CubicMenus.card_left
 #print axioms StructureCompetition.CubicMenus.card_right
@@ -69,6 +92,11 @@ public import StructureCompetition.CubicMenus
 #print axioms StructureCompetition.CubicMenus.realize_split
 #print axioms StructureCompetition.CubicMenus.realize_cap
 
+-- Flatten.lean
+#print axioms StructureCompetition.CubicMenus.tailEnergy_le_prefix_average
+#print axioms StructureCompetition.CubicMenus.tailEnergy_prefix
+#print axioms StructureCompetition.CubicMenus.flatten_tail
+
 -- Folds.lean
 #print axioms StructureCompetition.CubicMenus.cubic_extrema
 #print axioms StructureCompetition.CubicMenus.cubic_critical_values
@@ -77,6 +105,54 @@ public import StructureCompetition.CubicMenus
 #print axioms StructureCompetition.CubicMenus.mem_cubic_openRange
 #print axioms StructureCompetition.CubicMenus.cubic_all_words
 #print axioms StructureCompetition.CubicMenus.cubic_component_count
+
+-- LimitBound.lean
+#print axioms StructureCompetition.CubicMenus.normCut_mono_height
+#print axioms StructureCompetition.CubicMenus.normCut_always_nonempty
+#print axioms StructureCompetition.CubicMenus.norm_clipMatrix_zero_le
+#print axioms StructureCompetition.CubicMenus.dist_clipMatrix_zero_le
+#print axioms StructureCompetition.CubicMenus.normCut_approx_zero
+#print axioms StructureCompetition.CubicMenus.hausdorffDist_normCut_ball_le
+#print axioms StructureCompetition.CubicMenus.normCut_error_diff
+#print axioms StructureCompetition.CubicMenus.W_normCut_diff
+#print axioms StructureCompetition.CubicMenus.tendstoUniformly_hausdorffDist_normCut
+#print axioms StructureCompetition.CubicMenus.tendstoUniformly_normCut_error
+#print axioms StructureCompetition.CubicMenus.menuErr_normCut_diff
+#print axioms StructureCompetition.CubicMenus.tendstoUniformly_W_normCut
+
+-- LimitCubic.lean
+#print axioms StructureCompetition.CubicMenus.cubic_zero_robust
+#print axioms StructureCompetition.CubicMenus.cubic_zero_components
+#print axioms StructureCompetition.CubicMenus.cubic_zero_output
+#print axioms StructureCompetition.CubicMenus.cubic_zero_one_strategy
+#print axioms StructureCompetition.CubicMenus.cubic_zero_errors
+#print axioms StructureCompetition.CubicMenus.cubic_zero_presentation_isLeast
+#print axioms StructureCompetition.CubicMenus.cubic_square_error_bound
+#print axioms StructureCompetition.CubicMenus.cubic_uniform_limit
+#print axioms StructureCompetition.CubicMenus.cubic_tendsto_squareEffective
+#print axioms StructureCompetition.CubicMenus.cubic_full_capacity
+
+-- LimitRadial.lean
+#print axioms StructureCompetition.CubicMenus.smul_mem_normCut
+#print axioms StructureCompetition.CubicMenus.strategyErr_normCut_smul_le
+#print axioms StructureCompetition.CubicMenus.normCut_radial_witness
+#print axioms StructureCompetition.CubicMenus.menuErr_normCut_eq_sphere
+#print axioms StructureCompetition.CubicMenus.W_normCut_eq_sphere
+
+-- LimitSignature.lean
+#print axioms StructureCompetition.CubicMenus.cut_zero_iff_sigFamily
+#print axioms StructureCompetition.CubicMenus.normCut_zero_eq_sigFamily
+#print axioms StructureCompetition.CubicMenus.normCut_zero_eq_squareEffective
+#print axioms StructureCompetition.CubicMenus.squareEffective_sphere_threshold
+#print axioms StructureCompetition.CubicMenus.squareEffective_sphere_one
+#print axioms StructureCompetition.CubicMenus.squareEffective_eq_sphere
+#print axioms StructureCompetition.CubicMenus.W_zero_of_full_outputs
+#print axioms StructureCompetition.CubicMenus.squareEffective_stable_zero
+
+-- LimitTransition.lean
+#print axioms StructureCompetition.CubicMenus.cubic_noncommutation
+#print axioms StructureCompetition.CubicMenus.cubic_noncommutation_ball_sphere
+#print axioms StructureCompetition.CubicMenus.cubic_one_limit_rpow
 
 -- Mass.lean
 #print axioms StructureCompetition.CubicMenus.outlierCap_le
@@ -104,10 +180,76 @@ public import StructureCompetition.CubicMenus
 #print axioms StructureCompetition.CubicMenus.cubic_menus
 #print axioms StructureCompetition.CubicMenus.cubic_presentation_minimality
 
+-- Necessity.lean
+#print axioms StructureCompetition.CubicMenus.highTail_endTest
+#print axioms StructureCompetition.CubicMenus.lowTail_endTest
+#print axioms StructureCompetition.CubicMenus.two_tails_gapTest
+#print axioms StructureCompetition.CubicMenus.extreme_or_adjacent
+#print axioms StructureCompetition.CubicMenus.test_necessary
+
 -- Operator.lean
 #print axioms StructureCompetition.CubicMenus.cubic_tauBall
 #print axioms StructureCompetition.CubicMenus.cubic_operator_thresholds
 #print axioms StructureCompetition.CubicMenus.cubic_operator_error
+
+-- Optimization.lean
+#print axioms StructureCompetition.CubicMenus.menuTest_iff_target
+#print axioms StructureCompetition.CubicMenus.menuTest_iff_error
+#print axioms StructureCompetition.CubicMenus.menuValue_isGreatest
+#print axioms StructureCompetition.CubicMenus.menuValue_eq
+#print axioms StructureCompetition.CubicMenus.menuCosts_finite
+#print axioms StructureCompetition.CubicMenus.menuCosts_least
+#print axioms StructureCompetition.CubicMenus.cubic_finite_optimization
+
+-- Prefixes.lean
+#print axioms StructureCompetition.CubicMenus.drop_nonneg
+#print axioms StructureCompetition.CubicMenus.positive_of_drop
+#print axioms StructureCompetition.CubicMenus.drop_sum
+#print axioms StructureCompetition.CubicMenus.drop_total
+#print axioms StructureCompetition.CubicMenus.weight_nonneg
+#print axioms StructureCompetition.CubicMenus.weight_sum
+#print axioms StructureCompetition.CubicMenus.prefix_reconstruct
+
+-- Presentations.lean
+#print axioms StructureCompetition.CubicMenus.extendedW_empty
+#print axioms StructureCompetition.CubicMenus.extendedW_lower
+#print axioms StructureCompetition.CubicMenus.extendedW_finite
+#print axioms StructureCompetition.CubicMenus.extended_cubic_values
+#print axioms StructureCompetition.CubicMenus.extended_cubic_minimality
+#print axioms StructureCompetition.CubicMenus.all_presentations
+
+-- Signs.lean
+#print axioms StructureCompetition.CubicMenus.positiveMass_nonneg
+#print axioms StructureCompetition.CubicMenus.negativeMass_nonneg
+#print axioms StructureCompetition.CubicMenus.positiveMass_anti
+#print axioms StructureCompetition.CubicMenus.negativeMass_anti
+#print axioms StructureCompetition.CubicMenus.split_mass
+#print axioms StructureCompetition.CubicMenus.excessMass_max
+#print axioms StructureCompetition.CubicMenus.highTail_energy
+#print axioms StructureCompetition.CubicMenus.lowTail_energy
+#print axioms StructureCompetition.CubicMenus.positive_at_slot
+#print axioms StructureCompetition.CubicMenus.negative_at_slot
+#print axioms StructureCompetition.CubicMenus.highTail_anti
+#print axioms StructureCompetition.CubicMenus.lowTail_anti
+#print axioms StructureCompetition.CubicMenus.highTail_nonneg
+#print axioms StructureCompetition.CubicMenus.lowTail_nonneg
+
+-- Strict.lean
+#print axioms StructureCompetition.CubicMenus.signCost_continuous
+#print axioms StructureCompetition.CubicMenus.signCost_strict
+#print axioms StructureCompetition.CubicMenus.exists_larger_test
+#print axioms StructureCompetition.CubicMenus.endViolation_iff
+#print axioms StructureCompetition.CubicMenus.gapViolation_iff
+#print axioms StructureCompetition.CubicMenus.menuViolation_iff
+#print axioms StructureCompetition.CubicMenus.menuViolation_iff_error
+#print axioms StructureCompetition.CubicMenus.W_le_iff_noViolation
+
+-- Sufficiency.lean
+#print axioms StructureCompetition.CubicMenus.card_slots
+#print axioms StructureCompetition.CubicMenus.high_flat_witness
+#print axioms StructureCompetition.CubicMenus.low_flat_witness
+#print axioms StructureCompetition.CubicMenus.flatWitness_of_test
+#print axioms StructureCompetition.CubicMenus.flatWitness_matrix
 
 -- Threshold.lean
 #print axioms StructureCompetition.CubicMenus.hits_iff_fits
@@ -118,6 +260,10 @@ public import StructureCompetition.CubicMenus
 #print axioms StructureCompetition.CubicMenus.endpointCuts_hits
 #print axioms StructureCompetition.CubicMenus.endpointCuts_card
 #print axioms StructureCompetition.CubicMenus.exists_hits_iff
+
+-- Worst.lean
+#print axioms StructureCompetition.CubicMenus.active_gap
+#print axioms StructureCompetition.CubicMenus.worst_flat_spectrum
 
 -- CubeHomeomorph.lean
 #print axioms StructureCompetition.CubicMenus.injective_matPoly_of_strictMono

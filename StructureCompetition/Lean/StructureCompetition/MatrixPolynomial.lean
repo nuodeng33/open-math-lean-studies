@@ -3,6 +3,7 @@ module
 public import StructureCompetition.MatrixPolynomial.BlockComposition
 public import StructureCompetition.MatrixPolynomial.CubeHomeomorph
 public import StructureCompetition.MatrixPolynomial.GlobalPresentation
+public import StructureCompetition.MatrixPolynomial.CriticalGlobal
 public import StructureCompetition.MatrixPolynomial.MaximalGap
 public import StructureCompetition.MatrixPolynomial.CoefficientStability
 

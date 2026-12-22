@@ -44,7 +44,7 @@ def extension_targets():
     lines = ['module', '', 'public import StructureCompetition.MatrixPolynomial', '',
              '-- P3 extensions to the inherited matrix polynomial chapter.']
     extension_files = sorted(path for path in P3.glob('*.lean')
-                             if path.name.startswith(('Block', 'Coefficient', 'Global', 'Maximal')))
+                             if path.name.startswith(('Block', 'Coefficient', 'Critical', 'Global', 'Maximal')))
     lines.extend(['', '-- Parameterized degree construction',
                   '#print axioms StructureCompetition.MatrixPolynomial.sharpPoly_natDegree',
                   '#print axioms StructureCompetition.MatrixPolynomial.sharpPoly_small'])

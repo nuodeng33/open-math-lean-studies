@@ -83,6 +83,54 @@ public import StructureCompetition.MatrixPolynomial
 #print axioms StructureCompetition.MatrixPolynomial.tauBall_zero_eq_of_saturated
 #print axioms StructureCompetition.MatrixPolynomial.sharp_open_transition
 
+-- CriticalCover.lean
+#print axioms StructureCompetition.MatrixPolynomial.enlargedRanges_mono_tolerance
+#print axioms StructureCompetition.MatrixPolynomial.critical_cover_univ_iff
+#print axioms StructureCompetition.MatrixPolynomial.critical_cover_Icc_iff
+#print axioms StructureCompetition.MatrixPolynomial.critical_count_univ
+#print axioms StructureCompetition.MatrixPolynomial.critical_count_ball
+#print axioms StructureCompetition.MatrixPolynomial.critical_reduction_ball
+#print axioms StructureCompetition.MatrixPolynomial.critical_reduction_univ
+#print axioms StructureCompetition.MatrixPolynomial.critical_least_univ
+#print axioms StructureCompetition.MatrixPolynomial.critical_error_univ
+
+-- CriticalEndpoint.lean
+#print axioms StructureCompetition.MatrixPolynomial.intervalCover_iff_endpointCover
+#print axioms StructureCompetition.MatrixPolynomial.minCoverCount_eq_endpointCoverCount
+#print axioms StructureCompetition.MatrixPolynomial.tauBall_endpointCoverCount
+#print axioms StructureCompetition.MatrixPolynomial.univ_endpointCoverCount
+
+-- CriticalErrors.lean
+#print axioms StructureCompetition.MatrixPolynomial.critical_error_least
+#print axioms StructureCompetition.MatrixPolynomial.critical_ball_error
+#print axioms StructureCompetition.MatrixPolynomial.critical_sphere_error
+#print axioms StructureCompetition.MatrixPolynomial.critical_native_errors
+#print axioms StructureCompetition.MatrixPolynomial.critical_endpoint_formulas
+#print axioms StructureCompetition.MatrixPolynomial.finite_block_candidates
+#print axioms StructureCompetition.MatrixPolynomial.critical_reduction_blocks
+#print axioms StructureCompetition.MatrixPolynomial.critical_block_errors
+
+-- CriticalGlobal.lean
+#print axioms StructureCompetition.MatrixPolynomial.critical_global_error
+#print axioms StructureCompetition.MatrixPolynomial.finite_successfulHalfGaps
+#print axioms StructureCompetition.MatrixPolynomial.critical_global_least
+#print axioms StructureCompetition.MatrixPolynomial.critical_global_formula
+
+-- CriticalSets.lean
+#print axioms StructureCompetition.MatrixPolynomial.finite_criticalHalfGaps
+#print axioms StructureCompetition.MatrixPolynomial.finite_criticalTolerances
+#print axioms StructureCompetition.MatrixPolynomial.zero_mem_criticalHalfGaps
+#print axioms StructureCompetition.MatrixPolynomial.criticalHalfGaps_subset
+#print axioms StructureCompetition.MatrixPolynomial.zero_mem_criticalTolerances
+#print axioms StructureCompetition.MatrixPolynomial.finiteRangeEndpoints_eq
+#print axioms StructureCompetition.MatrixPolynomial.mem_criticalHalfGaps_iff
+#print axioms StructureCompetition.MatrixPolynomial.mem_criticalTolerances_iff
+#print axioms StructureCompetition.MatrixPolynomial.exists_critical_floor
+
+-- CriticalTransfer.lean
+#print axioms StructureCompetition.MatrixPolynomial.critical_transfer_univ
+#print axioms StructureCompetition.MatrixPolynomial.critical_transfer_Icc
+
 -- GlobalLine.lean
 #print axioms StructureCompetition.MatrixPolynomial.tauGlobal_pos
 #print axioms StructureCompetition.MatrixPolynomial.tauBall_le_tauGlobal
