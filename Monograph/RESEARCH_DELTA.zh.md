@@ -99,3 +99,14 @@
 - **03-V32**　同版 [SIX-VOLUME](https://github.com/nuodeng33/open-math-lean-studies/blob/3a7c90a6b44c8d29c2166a5e65f51f15816b5f83/MultiplicationBudget/general-degree/SIX-VOLUME.md) 的单位系数盒中，未覆盖体积占比上界为 $170783434253371/6578477405660160000$，精确覆盖占比超过 99.997403%。逐行权重和有理积分计算已复跑。此结果未排除同时缺口，亦未给复泛型次数的奇偶性。
 
 从 3a7c90a6 的 G 目录单独归档，在 Python 3、python-flint 0.9.0、SymPy 1.14.0 下启用断言运行 `bounded_readout`、`bounded_readout_check`、`b_cone`、`b_cone_check`、`b_cube`、`b_three`、`b_three_check.py caps-50.json`、`six_volume`。八份标准输出和四份随稿 replay 记录的对应区段逐字核对相同。两套三行检验均通过 16 个盒，复验的是指定程序和有理数值，尚需形式化误差包含、几何恢复及积分论证。
+
+## 第十三次增量 · 截至 3722ed15319dce4853d8fc3fde9189a10450f299
+
+相对 3a7c90a6b44c8d29c2166a5e65f51f15816b5f83 共 8 个提交、115 份文件，新增 20,656 行、删除 17 行。G 目录对象为 `311310cc7bd4c862dcdcdac826b9efc7cfee41fa`。下列条目记录研究稿范围及定点算术复算，未并入 Lean 定理计数。
+
+- **03-B32**　40fea82b 的 [B-FOUR-32](https://github.com/nuodeng33/open-math-lean-studies/blob/3722ed15319dce4853d8fc3fde9189a10450f299/MultiplicationBudget/general-degree/B-FOUR-32.md) 加入第 23 行，给出非零第 29 行时的四个必要缺口条件。四个面分别检查了 24、8、406、320 个盒。同期 [SURFACE-32](https://github.com/nuodeng33/open-math-lean-studies/blob/3722ed15319dce4853d8fc3fde9189a10450f299/MultiplicationBudget/general-degree/SURFACE-32.md) 考察假定存在缺口时的路径与可能的边界。
+- **02-A32**　d46d4891 的 [NEGATIVE-A-32](https://github.com/nuodeng33/open-math-lean-studies/blob/3722ed15319dce4853d8fc3fde9189a10450f299/MultiplicationBudget/general-degree/NEGATIVE-A-32.md) 给出任何实四次式八次幂处的局部密度一。完整的 27 行系统在指定样本处有至少八个互不相交的正则实解，简化图的无解不能直接用于完整图。c3b20795 的 [QUARTIC-CONIC-32](https://github.com/nuodeng33/open-math-lean-studies/blob/3722ed15319dce4853d8fc3fde9189a10450f299/MultiplicationBudget/general-degree/QUARTIC-CONIC-32.md) 和 [接触分析](https://github.com/nuodeng33/open-math-lean-studies/blob/3722ed15319dce4853d8fc3fde9189a10450f299/MultiplicationBudget/general-degree/QUARTIC-CONTACT-32.md) 进一步比较两个缩放区域内的程序。
+- **03-Q32**　fb8cf2bf 的 [四次余式判据](https://github.com/nuodeng33/open-math-lean-studies/blob/3722ed15319dce4853d8fc3fde9189a10450f299/MultiplicationBudget/general-degree/QUARTIC-POWERS-67.md) 以模四次式的余式三次系数非零给出横截方向。32 次的 1,746 个格子通过整数检验。该结果保留局部半径与方向条件，不排除收窄的开缺口。
+- **06-44**　66663863、880395f5、e3baf1d5 和 3722ed15 分别涉及七门三行与体积、四行条件、[四次超曲面的同次闭包](https://github.com/nuodeng33/open-math-lean-studies/blob/3722ed15319dce4853d8fc3fde9189a10450f299/MultiplicationBudget/general-degree/QUARTIC-WALL-44.md)和边界切向场。七门条目仅登记，未从 32 次的复算推得 44 次结论。
+
+在上述 G 目录的独立归档中，用 Python 3.14.4、python-flint 0.9.0、SymPy 1.14.0 启用断言运行。十六次标准输出与九份随稿 replay 对应段逐字相符。依次为 `b_four`、`b_four_physical`、`b_four_check`、`negative_a32`、`negative_a32_check`、`negative_a32_physical`、`negative_a32_point`、`a_pressure6`、`bc_affine6`、`a_pair6`、`quartic_conic32`、`quartic_lines32`、`quartic_raw32`、`quartic_contact32`、`quartic_power_physical`、`quartic_power_check`。两个 B 校核脚本使用 `b-four-seeds.json`。末项使用 `32 --jobs 2 --progress`，工作进程从 5 改为 2。实程序抽样脚本在两个次数各核对 160 组。这里的抽样和精确盒验证须与原稿中的邻域论证区分。
