@@ -1,5 +1,9 @@
 # Two upper coefficients confine every possible miss at degree 32
 
+[B-THREE-32](B-THREE-32.md) adds a third free odd coefficient and
+[SIX-VOLUME](SIX-VOLUME.md) gives a stronger volume estimate.
+The second test here remains useful independently.
+
 Let $Y$ be any real monic polynomial of degree 32 with $Y_{31}=0$.
 Write $I=\{3,5,6,\ldots,30\}$, and define
 $$
