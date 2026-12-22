@@ -1,0 +1,26 @@
+$ python -B weakdiv7.py
+weighted Bezout bound 58772228385/8192
+J weight 289 degree 289 J(b) 2839
+probe 36 output 3 degree 537 bound 537
+gcd degree 0 factor degrees []
+h gcd 0 repeated 0
+D 1
+PASS
+exit 0
+
+$ python -B onediv7.py
+weighted Bezout bound 19205647563878685/5767168
+J weight 349 degree 349 J(b) 2064
+probe 36 output 3 degree 657 bound 657
+gcd degree 0 factor degrees []
+h gcd 0 repeated 0
+D 1
+PASS
+exit 0
+
+$ python -B crosscheck7.py
+weak determinant 137
+first determinant 63270
+second determinant 40404
+PASS
+exit 0

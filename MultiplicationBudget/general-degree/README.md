@@ -3,7 +3,21 @@
 We use the [catalog's real same-degree Euclidean model](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-functions-and-stability/MF-25/README.md).
 Write $\Delta(m)=m^2-d(m)$. A lower bound on $\Delta$ is an obstruction to approximation. An upper bound on $\Delta$ here comes from exact real evaluation.
 
-## The real boundary at six, seven and eight products
+## The real maxima at six and at seven products
+
+[One scalar correction](SCALAR-67.md) gives separate branch tests for
+32 and for 44. For every general target, every level of the upper
+octic coefficient has only finitely many corrected solutions. All
+genuine solutions are simple zeros of the correction on these arcs.
+At both ends of the coefficient axis both signs of the correction
+occur for either sign of the prefix residue. The sign change must
+be on a single continued arc to give a solution.
+
+[Six-product weak fibers](WEAK-SIX.md) and
+[seven-product weak fibers](TWO-WEAK-7.md) give uniform finite
+lists on two prescribed head coefficients. At seven products
+[the order test](ONE-ORDER-7.md) uses a single actual product
+mark on the weak surface, keeping the two positions distinct.
 
 [Degree by degree at six and seven products](REAL-SPECTRA-67.md).
 At six, every real target of each positive degree through 28 and of
@@ -12,6 +26,12 @@ and at 42. There is no output at 29 or 31 with six products.
 Seven products allow individual outputs at 43 but no open image
 there. The real density questions at 32 with six products and at
 41 and 44 with seven products are distinguished throughout.
+
+## Local convexity and comparisons of budgets
+
+[The two logical implications](TYPICAL-COST.md#3-the-exact-logical-content-of-local-convexity)
+are a separate question. Neither is an assumption for the individual
+real maxima above.
 
 [Translations and the cubic test](AFFINE-PREFIX.md) determine the
 effect of input changes for the earlier four-product example.

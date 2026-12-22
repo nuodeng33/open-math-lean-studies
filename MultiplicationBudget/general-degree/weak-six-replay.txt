@@ -1,0 +1,28 @@
+$ python -B weak_six.py
+A ('u', 'v') 3 det 156 156 probe 283 283 gcd 8 None
+A weighted bound 2495453103/3584 696275
+B ('u', 'v') 3 det 124 124 probe 219 219 gcd 0 1
+B weighted bound 5072535/512 9907
+C ('u', 'v') 3 det 84 84 probe 139 139 gcd 5 x^5 + 19900*x^3 + 55825*x^2 + 18638
+C weighted bound 2595645/3584 724
+C, z alone in weights 2,3,5 19161
+(1, 1, 0, 0) [9, 9, 9] 12*x 0 12
+(1, 0, 0, 1) [9, 9, 9] 12*x + (-12) -12 12
+(0, 1, 1, 0) [10, 10, 10] 12*x + (-12) -12 12
+(0, 0, 1, 1) [10, 10, 10] 12*x + 24 24 12
+PASS
+exit 0
+
+$ python -B weak_six_check.py
+prime 1000003
+A on h=0 after eliminating z, omitted index 0 minor 668202
+A true and corrected fixed-u determinants 142736 737835
+A weighted curve determinant, probe, gcd degrees 156 283 8
+B on h=0 after eliminating z, omitted index 0 minor 476890
+B true and corrected fixed-u determinants 771421 634663
+B weighted curve determinant, probe, gcd degrees 124 219 0
+C on h=0 after eliminating z, omitted index 2 minor 570423
+C true and corrected fixed-u determinants 529957 545082
+C weighted curve determinant, probe, gcd degrees 84 139 5
+PASS
+exit 0
