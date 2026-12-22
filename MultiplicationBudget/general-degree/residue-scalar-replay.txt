@@ -1,0 +1,12 @@
+$ python -B residue_scalar.py
+OK: all divisor rows, corrected inverse, both degrees
+OK: degree 44 weighted long division in the full symbolic head
+OK: degree 56 weighted long division in the full symbolic head
+OK: order of the two quadratic roots and R11 signs
+exit 0
+
+$ python -B residue_scalar_series.py
+k 3 leading powers 8 7 highest t terms OK
+k 4 leading powers 11 10 highest t terms OK
+signs OK
+exit 0
