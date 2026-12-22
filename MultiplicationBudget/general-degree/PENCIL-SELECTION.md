@@ -246,3 +246,9 @@ This order-of-play obstruction concerns a two-dimensional factor
 pencil together with its old readouts. A different weak solution
 of the same $Y$ could allow a single program. No upper error
 comparison follows by dropping the infimum over those solutions.
+
+[Two readouts](PAIR-OBSTRUCTION.md) suffice to obstruct a shared
+program already, as long as their classes modulo $V$ are independent
+and both approximants have degree at most 24. That result also
+compares the full seven-product error with a six-product joint
+penalty varying the weak solution and the target.

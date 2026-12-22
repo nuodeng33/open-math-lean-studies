@@ -24,6 +24,14 @@ a strict order-of-play inequality within each of four histories.
 The corresponding inequality for the coarse degree histories
 and the three gap implications are open.
 
+At 44 the [two-output comparison](PAIR-OBSTRUCTION.md) expresses
+distance to the closed dominant chart by a six-product simultaneous
+cost, with explicit weights and all weak factorizations allowed.
+[Individual directions](PENCIL-SELECTION.md) can be free of that
+cost even when every independent pair on the same pencil is obstructed.
+The six-product simultaneous cost is different from the scalar
+worst error at 32.
+
 ## Exact degrees at a fixed budget
 
 The main question is the exact real same-degree boundary for arbitrary
