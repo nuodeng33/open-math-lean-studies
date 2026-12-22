@@ -1,6 +1,8 @@
 module
 
 public import StructureCompetition.MatrixPolynomial.BlockComposition
+public import StructureCompetition.MatrixPolynomial.MaximalGap
+public import StructureCompetition.MatrixPolynomial.CoefficientStability
 
 /-!
 # Matrix Polynomials Umbrella Module (P3: `StructureCompetition/MATRIX-POLYNOMIAL.md`)
@@ -9,6 +11,8 @@ Re-exports the implemented results of matrix-polynomial structure competition on
 `HermitianMat 𝕜 n` (`𝕜 = ℝ` or `𝕜 = ℂ`):
 - `MultisetCounting`: minimal interval covers, greedy separation witnesses, monotone words,
   sphere monotone words, and block products.
+- MaximalGap: maximal output ranges, classification and an explicit gap example.
+- CoefficientStability: the sharp open family and the uniform positive error bound.
 - `ScalarBranches`: odd-degree positive-leading polynomials, critical points, monotone branches,
   cover number `τ`, cubic family, and odd-degree upper bound.
 - `SharpDegreeBound`: exact attainability of `Nat.choose (n + (D - 1) / 2) n` for every odd `D`.

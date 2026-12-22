@@ -41,7 +41,11 @@ def targets():
 def extension_targets():
     lines = ['module', '', 'public import StructureCompetition.MatrixPolynomial', '',
              '-- P3 extensions to the inherited matrix polynomial chapter.']
-    for path in sorted(P3.glob('Block*.lean')):
+    extension_files = sorted(path for path in P3.glob('*.lean')
+                             if path.name.startswith(('Block', 'Coefficient', 'Maximal')))
+    lines.extend(['', '-- Parameterized degree construction',
+                  '#print axioms StructureCompetition.MatrixPolynomial.sharpPoly_small'])
+    for path in extension_files:
         lines += ['', '-- ' + path.name]
         ns = 'StructureCompetition.MatrixPolynomial.'
         lines.extend('#print axioms ' + ns + d for d in DECL.findall(path.read_text(encoding='utf-8')))

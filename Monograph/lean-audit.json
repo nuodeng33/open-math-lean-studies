@@ -13,7 +13,7 @@
   },
   "sha256": {
     "Audit/Axioms.lean": "06987dbb4dd6db7732ab73c71c0b4750499831647ea7be78a781b68d0352e583",
-    "Audit/AxiomsExtensions.lean": "b3a7aaf1135dfee11ced80529e36bde86f2220b37d4e1fb57d2bf206866a320b",
+    "Audit/AxiomsExtensions.lean": "265cc74d429dbfc2519ed579288031245423f9f4fc2943b20ef92f045ed4cce5",
     "Audit/AxiomsMatrixPolynomial.lean": "0c73aaaf5e918bb7ef8aa2770a12f1be92db771768175ed87f54749f4667d93c",
     "Audit/AxiomsStableCore.lean": "97d882c534ae7a1046a05de5a71998423bc47d41689ceec44b7c1388bf628fe2",
     "Audit/AxiomsSymmetric.lean": "57c9b073a55a58e81a9ce369ac7006cb4460de82eab08327bd7f11b14bb3d805",
@@ -34,15 +34,24 @@
     "StructureCompetition/MatrixPolynomial/BlockPacking.lean": "af6a6fb1457398c0954e96e81acf6ddb0e237086ecc37ff7059da4bf8db44255",
     "StructureCompetition/MatrixPolynomial/BlockTopology.lean": "75822ead6bae970927b0b5001c244d07577d1549fde4fd0b499dba2f764dbeda",
     "StructureCompetition/MatrixPolynomial/BlockWords.lean": "f1dfcc78b1864a7c2c4a681a43754b3212a2e6cd9f11c1c1bc3a688831952a9e",
+    "StructureCompetition/MatrixPolynomial/CoefficientBands.lean": "75327abf9a41cccf4f5186a0ade76eccef6b08bcac1dd2e5a7325afbcf548bc5",
+    "StructureCompetition/MatrixPolynomial/CoefficientExtrema.lean": "bd23f206f0287e6048c6a1e5982a2ff933a9413757b3a7a5b93df0bc979ef2a6",
+    "StructureCompetition/MatrixPolynomial/CoefficientSpace.lean": "2f30d916c93024587f1b9f97166cf53367c67e79041c5917ebaab61c920e42e6",
+    "StructureCompetition/MatrixPolynomial/CoefficientStability.lean": "1d89802839ab7bed6da97e270ca10a4e66501dd152c3f167744e5c258f906832",
     "StructureCompetition/MatrixPolynomial/Main.lean": "cdd618c39b93d85d01e49b4ccff3c05ebdebcb9222cf590d56a73de842307f35",
     "StructureCompetition/MatrixPolynomial/MatrixComponents.lean": "f9439e9dc30baadca51b0d889256ade758edf413873e04e765fab4e268798122",
     "StructureCompetition/MatrixPolynomial/MatrixOpenLocus.lean": "6e837a8847eebf456df581d1f0588635a1eb51ad60ea1f063b99bf59765f47db",
+    "StructureCompetition/MatrixPolynomial/MaximalCover.lean": "b1908bd2a6913b5ce535b9dcde9456f1989825ba130a6293fb3c80f648a4e113",
+    "StructureCompetition/MatrixPolynomial/MaximalGap.lean": "0597f04976c2f81afe681aeda8167483264753ec1f9e1f295525c763b2f98a4b",
+    "StructureCompetition/MatrixPolynomial/MaximalOutputs.lean": "80b217eaa18d0109bc90b587be3cfdd1ec83bcbf9ae6ae7b0286221fa66270eb",
+    "StructureCompetition/MatrixPolynomial/MaximalRanges.lean": "5d741d9770b450b09e60a0db23dbe440c87196c00e29cc991b411ec3f923470a",
+    "StructureCompetition/MatrixPolynomial/MaximalWords.lean": "fafefa7d8b7084ba4403da03eb3f13e4476c1e97adaa18fa11a7f72af0337073",
     "StructureCompetition/MatrixPolynomial/MultisetCounting.lean": "5ffd5b2022d7527d5ff2972314fe897adfdac2317a53a2068603794bc2f943ca",
     "StructureCompetition/MatrixPolynomial/OperatorNorm.lean": "badfd9281684a3bfcc93a4db0eb769f4fc995809c4d2b1fad6226b6f115a43cb",
     "StructureCompetition/MatrixPolynomial/ScalarBranches.lean": "b3d1217d17be95b0db4348d35838ef08492e1b4acede56e069f1e1e12cdebf79",
-    "StructureCompetition/MatrixPolynomial/SharpDegreeBound.lean": "f45976c0dfc7266b47f69d1405f9ff7e6e5e1f721ebda67d788b2bf3b3368dcc",
+    "StructureCompetition/MatrixPolynomial/SharpDegreeBound.lean": "739f8488fbdcf60ff8366f7dc35d57b8ed004fc1a3b998add8c0794463088be8",
     "StructureCompetition/MatrixPolynomial/SpectralLocus.lean": "e345d9acfa1c6e510e52e6037680a044d09e545c3b26cadf539dcbda6d20853e",
-    "StructureCompetition/MatrixPolynomial.lean": "74177c5eccb1a3698bfeda03749bf8a64f6c30527939e62bd253b97b490f9105",
+    "StructureCompetition/MatrixPolynomial.lean": "81e44a67f3468b3f41660aef210a0e2287a4d29dab4e071629103a3e9e9d7899",
     "StructureCompetition/MenuError.lean": "a3c8fc7388612d906ace0689cbd32d18a5903388c0cc4bf48c40a7949dd7a4ff",
     "StructureCompetition/NormRobustness.lean": "7a412188d455f707e298666fcacd7af01a76c99be9a0b9c2900b8f2df9a3b431",
     "StructureCompetition/OpenLocus.lean": "7609f8592badef30cae2996fd39af9324e20502356bdfb4821caf40fbe28ac7d",
@@ -101,7 +110,7 @@
     "lakefile.toml": "c33a9c284172162a206fd25443df4e483736f703da0e70156cea1ea9d59a3f9c",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
     "lake-manifest.json": "73f3652fd83cfbc77796adecb06d33d43b0cde2ef36cb9beff2ea9d7515b59c4",
-    "verify.py": "1c03b483e2d801910ec6cd3794dc958b70e7079c7c69f8b4e26c3f92df489c93"
+    "verify.py": "1970a19c9ccc06004900089fd8c3e5191a281fb149e66c1c17c2fffcaf5a2d21"
   },
   "replay_from_imports": [
     "Audit",
@@ -128,9 +137,18 @@
     "StructureCompetition.MatrixPolynomial.BlockPacking",
     "StructureCompetition.MatrixPolynomial.BlockTopology",
     "StructureCompetition.MatrixPolynomial.BlockWords",
+    "StructureCompetition.MatrixPolynomial.CoefficientBands",
+    "StructureCompetition.MatrixPolynomial.CoefficientExtrema",
+    "StructureCompetition.MatrixPolynomial.CoefficientSpace",
+    "StructureCompetition.MatrixPolynomial.CoefficientStability",
     "StructureCompetition.MatrixPolynomial.Main",
     "StructureCompetition.MatrixPolynomial.MatrixComponents",
     "StructureCompetition.MatrixPolynomial.MatrixOpenLocus",
+    "StructureCompetition.MatrixPolynomial.MaximalCover",
+    "StructureCompetition.MatrixPolynomial.MaximalGap",
+    "StructureCompetition.MatrixPolynomial.MaximalOutputs",
+    "StructureCompetition.MatrixPolynomial.MaximalRanges",
+    "StructureCompetition.MatrixPolynomial.MaximalWords",
     "StructureCompetition.MatrixPolynomial.MultisetCounting",
     "StructureCompetition.MatrixPolynomial.OperatorNorm",
     "StructureCompetition.MatrixPolynomial.ScalarBranches",
@@ -395,6 +413,11 @@
     {
       "source": "Audit/AxiomsExtensions.lean",
       "axioms": {
+        "StructureCompetition.MatrixPolynomial.sharpPoly_small": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
         "StructureCompetition.MatrixPolynomial.block_error_curves": [
           "propext",
           "Classical.choice",
@@ -541,6 +564,376 @@
           "Quot.sound"
         ],
         "StructureCompetition.MatrixPolynomial.block_witness_exists": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.branchBand_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.branchBand_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.branchBand_cast": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.isClosed_branchBand": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.keep_exclusions": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.transfer_excluded_points": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.tauBall_le_univ": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.tau_lower_of_exclusions": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.exists_witness_radius": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.max_tau_all_extrema": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.all_extrema_simple": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.eventually_strictMono": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.extrema_and_values_nearby": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.fromVector_coeff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.fromVector_left": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.fromVector_degree": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.continuous_coeff_eval": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.continuous_coeff_eval_at": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.nearby_vector_odd": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.strict_bracket": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.extr_inside_bracket": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.nearby_extremum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.preserve_strict_comparisons": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.stable_witnesses": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.tauBall_sharp_from_witnesses": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.coefficient_stability": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.sharp_family_stable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.tauBall_zero_eq_of_saturated": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.sharp_open_transition": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.MaximalAlphabet.exists_minimum_subalphabet": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.MaximalAlphabet.minimum_cover_by_words": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.global_lower_bound_closed_outputs": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.OddPosLeadPoly.minimum_cover_maximalClosedOutputs": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.OddPosLeadPoly.sUnion_maximalClosedOutputs": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.OddPosLeadPoly.minimum_lt_maximalClosedOutputs_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.MaximalAlphabet.two_le_tau": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.gapQuintic_natDegree": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.gapQuintic_numExtr": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.gapQuintic_tau": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.gapQuintic_maximalScalarRanges": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.gapQuintic_counts": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.gapQuintic_ratio": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.gapQuintic_unbounded": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.closure_compOutputs_eq_wordBox": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.MaximalAlphabet.exists_component": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.MaximalAlphabet.dominates_component": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.MaximalAlphabet.output_mem_maximalClosedOutputs": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.MaximalAlphabet.mem_maximalClosedOutputs_iff_existsUnique": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.MaximalAlphabet.maximalClosedOutputs_eq_range": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.MaximalAlphabet.ncard_maximalClosedOutputs": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.closure_compOutputs_mem_maximal_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.OddPosLeadPoly.ncard_maximalClosedOutputs": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.ClosedInterval.toSet_subset_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.ClosedInterval.clip_of_mem": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.OddPosLeadPoly.mem_maximalScalarRanges_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.OddPosLeadPoly.exists_dominating_range": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.MaximalAlphabet.subset_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.MaximalAlphabet.ranges_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.MaximalAlphabet.ncard": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.MaximalAlphabet.tau_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.OddPosLeadPoly.exists_maximalAlphabet": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.OddPosLeadPoly.tau_le_maximalScalarRanges": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.isFeasibleWord_iff_exists_strictMono": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.exists_strictMono_of_monotone_hi": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.wordBox_mono": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.sortedEig_image_wordBox": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.wordBox_subset_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.wordBox_subset_sort": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.MaximalAlphabet.feasible": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.MaximalAlphabet.coordinate_image": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.MaximalAlphabet.dominates_word": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.MaximalAlphabet.output_subset_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.MaximalAlphabet.output_subset_output_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.MaximalAlphabet.output_injective": [
           "propext",
           "Classical.choice",
           "Quot.sound"
@@ -3827,6 +4220,22 @@
       "axioms": {}
     },
     {
+      "source": "StructureCompetition/MatrixPolynomial/CoefficientBands.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/MatrixPolynomial/CoefficientExtrema.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/MatrixPolynomial/CoefficientSpace.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/MatrixPolynomial/CoefficientStability.lean",
+      "axioms": {}
+    },
+    {
       "source": "StructureCompetition/MatrixPolynomial/Main.lean",
       "axioms": {}
     },
@@ -3836,6 +4245,26 @@
     },
     {
       "source": "StructureCompetition/MatrixPolynomial/MatrixOpenLocus.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/MatrixPolynomial/MaximalCover.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/MatrixPolynomial/MaximalGap.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/MatrixPolynomial/MaximalOutputs.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/MatrixPolynomial/MaximalRanges.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/MatrixPolynomial/MaximalWords.lean",
       "axioms": {}
     },
     {

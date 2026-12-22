@@ -4,6 +4,9 @@ public import StructureCompetition.MatrixPolynomial
 
 -- P3 extensions to the inherited matrix polynomial chapter.
 
+-- Parameterized degree construction
+#print axioms StructureCompetition.MatrixPolynomial.sharpPoly_small
+
 -- BlockComposition.lean
 #print axioms StructureCompetition.MatrixPolynomial.block_error_curves
 #print axioms StructureCompetition.MatrixPolynomial.block_menu_policy
@@ -41,3 +44,95 @@ public import StructureCompetition.MatrixPolynomial
 #print axioms StructureCompetition.MatrixPolynomial.interior_word_count
 #print axioms StructureCompetition.MatrixPolynomial.spectrum_hits_endpoint
 #print axioms StructureCompetition.MatrixPolynomial.block_witness_exists
+
+-- CoefficientBands.lean
+#print axioms StructureCompetition.MatrixPolynomial.branchBand_iff
+#print axioms StructureCompetition.MatrixPolynomial.branchBand_zero
+#print axioms StructureCompetition.MatrixPolynomial.branchBand_cast
+#print axioms StructureCompetition.MatrixPolynomial.isClosed_branchBand
+#print axioms StructureCompetition.MatrixPolynomial.keep_exclusions
+#print axioms StructureCompetition.MatrixPolynomial.transfer_excluded_points
+#print axioms StructureCompetition.MatrixPolynomial.tauBall_le_univ
+#print axioms StructureCompetition.MatrixPolynomial.tau_lower_of_exclusions
+#print axioms StructureCompetition.MatrixPolynomial.exists_witness_radius
+
+-- CoefficientExtrema.lean
+#print axioms StructureCompetition.MatrixPolynomial.max_tau_all_extrema
+#print axioms StructureCompetition.MatrixPolynomial.all_extrema_simple
+#print axioms StructureCompetition.MatrixPolynomial.eventually_strictMono
+#print axioms StructureCompetition.MatrixPolynomial.extrema_and_values_nearby
+
+-- CoefficientSpace.lean
+#print axioms StructureCompetition.MatrixPolynomial.fromVector_coeff
+#print axioms StructureCompetition.MatrixPolynomial.fromVector_left
+#print axioms StructureCompetition.MatrixPolynomial.fromVector_degree
+#print axioms StructureCompetition.MatrixPolynomial.continuous_coeff_eval
+#print axioms StructureCompetition.MatrixPolynomial.continuous_coeff_eval_at
+#print axioms StructureCompetition.MatrixPolynomial.nearby_vector_odd
+#print axioms StructureCompetition.MatrixPolynomial.strict_bracket
+#print axioms StructureCompetition.MatrixPolynomial.extr_inside_bracket
+#print axioms StructureCompetition.MatrixPolynomial.nearby_extremum
+
+-- CoefficientStability.lean
+#print axioms StructureCompetition.MatrixPolynomial.preserve_strict_comparisons
+#print axioms StructureCompetition.MatrixPolynomial.stable_witnesses
+#print axioms StructureCompetition.MatrixPolynomial.tauBall_sharp_from_witnesses
+#print axioms StructureCompetition.MatrixPolynomial.coefficient_stability
+#print axioms StructureCompetition.MatrixPolynomial.sharp_family_stable
+#print axioms StructureCompetition.MatrixPolynomial.tauBall_zero_eq_of_saturated
+#print axioms StructureCompetition.MatrixPolynomial.sharp_open_transition
+
+-- MaximalCover.lean
+#print axioms StructureCompetition.MatrixPolynomial.MaximalAlphabet.exists_minimum_subalphabet
+#print axioms StructureCompetition.MatrixPolynomial.MaximalAlphabet.minimum_cover_by_words
+#print axioms StructureCompetition.MatrixPolynomial.global_lower_bound_closed_outputs
+#print axioms StructureCompetition.MatrixPolynomial.OddPosLeadPoly.minimum_cover_maximalClosedOutputs
+#print axioms StructureCompetition.MatrixPolynomial.OddPosLeadPoly.sUnion_maximalClosedOutputs
+#print axioms StructureCompetition.MatrixPolynomial.OddPosLeadPoly.minimum_lt_maximalClosedOutputs_iff
+
+-- MaximalGap.lean
+#print axioms StructureCompetition.MatrixPolynomial.MaximalAlphabet.two_le_tau
+#print axioms StructureCompetition.MatrixPolynomial.gapQuintic_natDegree
+#print axioms StructureCompetition.MatrixPolynomial.gapQuintic_numExtr
+#print axioms StructureCompetition.MatrixPolynomial.gapQuintic_tau
+#print axioms StructureCompetition.MatrixPolynomial.gapQuintic_maximalScalarRanges
+#print axioms StructureCompetition.MatrixPolynomial.gapQuintic_counts
+#print axioms StructureCompetition.MatrixPolynomial.gapQuintic_ratio
+#print axioms StructureCompetition.MatrixPolynomial.gapQuintic_unbounded
+
+-- MaximalOutputs.lean
+#print axioms StructureCompetition.MatrixPolynomial.closure_compOutputs_eq_wordBox
+#print axioms StructureCompetition.MatrixPolynomial.MaximalAlphabet.exists_component
+#print axioms StructureCompetition.MatrixPolynomial.MaximalAlphabet.dominates_component
+#print axioms StructureCompetition.MatrixPolynomial.MaximalAlphabet.output_mem_maximalClosedOutputs
+#print axioms StructureCompetition.MatrixPolynomial.MaximalAlphabet.mem_maximalClosedOutputs_iff_existsUnique
+#print axioms StructureCompetition.MatrixPolynomial.MaximalAlphabet.maximalClosedOutputs_eq_range
+#print axioms StructureCompetition.MatrixPolynomial.MaximalAlphabet.ncard_maximalClosedOutputs
+#print axioms StructureCompetition.MatrixPolynomial.closure_compOutputs_mem_maximal_iff
+#print axioms StructureCompetition.MatrixPolynomial.OddPosLeadPoly.ncard_maximalClosedOutputs
+
+-- MaximalRanges.lean
+#print axioms StructureCompetition.MatrixPolynomial.ClosedInterval.toSet_subset_iff
+#print axioms StructureCompetition.MatrixPolynomial.ClosedInterval.clip_of_mem
+#print axioms StructureCompetition.MatrixPolynomial.OddPosLeadPoly.mem_maximalScalarRanges_iff
+#print axioms StructureCompetition.MatrixPolynomial.OddPosLeadPoly.exists_dominating_range
+#print axioms StructureCompetition.MatrixPolynomial.MaximalAlphabet.subset_iff
+#print axioms StructureCompetition.MatrixPolynomial.MaximalAlphabet.ranges_eq
+#print axioms StructureCompetition.MatrixPolynomial.MaximalAlphabet.ncard
+#print axioms StructureCompetition.MatrixPolynomial.MaximalAlphabet.tau_le
+#print axioms StructureCompetition.MatrixPolynomial.OddPosLeadPoly.exists_maximalAlphabet
+#print axioms StructureCompetition.MatrixPolynomial.OddPosLeadPoly.tau_le_maximalScalarRanges
+
+-- MaximalWords.lean
+#print axioms StructureCompetition.MatrixPolynomial.isFeasibleWord_iff_exists_strictMono
+#print axioms StructureCompetition.MatrixPolynomial.exists_strictMono_of_monotone_hi
+#print axioms StructureCompetition.MatrixPolynomial.wordBox_mono
+#print axioms StructureCompetition.MatrixPolynomial.sortedEig_image_wordBox
+#print axioms StructureCompetition.MatrixPolynomial.wordBox_subset_iff
+#print axioms StructureCompetition.MatrixPolynomial.wordBox_subset_sort
+#print axioms StructureCompetition.MatrixPolynomial.MaximalAlphabet.feasible
+#print axioms StructureCompetition.MatrixPolynomial.MaximalAlphabet.coordinate_image
+#print axioms StructureCompetition.MatrixPolynomial.MaximalAlphabet.dominates_word
+#print axioms StructureCompetition.MatrixPolynomial.MaximalAlphabet.output_subset_iff
+#print axioms StructureCompetition.MatrixPolynomial.MaximalAlphabet.output_subset_output_iff
+#print axioms StructureCompetition.MatrixPolynomial.MaximalAlphabet.output_injective

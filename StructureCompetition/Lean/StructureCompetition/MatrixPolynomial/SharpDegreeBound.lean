@@ -424,18 +424,17 @@ lemma sharpPoly_extrFinset (r : ℕ) (hr : 1 ≤ r) {ε : ℝ} (hε0 : 0 < ε) (
             exact (div_pos_iff_of_pos_right hsub).mp hq_pos
           linarith
 
-/-- **Sharpness of the Degree Bound (§3)**:
-For every `r ≥ 1` (`D = 2 * r - 1`), there exists an `OddPosLeadPoly` `P` with
-`P.p.natDegree = 2 * r - 1` and `P.tau = r`, attaining
-`Nat.choose (n + P.tau - 1) n = Nat.choose (n + (D - 1) / 2) n`. -/
-theorem exists_sharp_odd_poly (r : ℕ) (hr : 1 ≤ r) :
-    ∃ P : OddPosLeadPoly, P.p.natDegree = 2 * r - 1 ∧ P.tau = r := by
+/-- The prescribed primitive achieves the maximal number of intervals
+for *every* sufficiently small positive parameter. -/
+theorem sharpPoly_small (r : ℕ) (hr : 1 ≤ r) :
+    ∀ᶠ ε in 𝓝[>] (0 : ℝ), (sharpPoly r hr ε).tau = r := by
   by_cases hr1 : r = 1
   · subst hr1
-    refine ⟨sharpPoly 1 le_rfl 0, sharpPoly_natDegree 1 le_rfl 0, ?_⟩
-    have hle := (sharpPoly 1 le_rfl 0).tau_le_half_deg_succ
+    apply Eventually.of_forall
+    intro ε
+    have hle := (sharpPoly 1 le_rfl ε).tau_le_half_deg_succ
     rw [sharpPoly_natDegree] at hle
-    have hge := (sharpPoly 1 le_rfl 0).tau_pos
+    have hge := (sharpPoly 1 le_rfl ε).tau_pos
     omega
   · -- r ≥ 2: pick witness values z_j = p_0(j + 1/2) for j : Fin r
     let z : Fin r → ℝ := fun j => (sharpPoly r hr 0).p.eval ((j.1 : ℝ) + 1 / 2)
@@ -450,7 +449,7 @@ theorem exists_sharp_odd_poly (r : ℕ) (hr : 1 ≤ r) :
       · exact hmono0 (by dsimp; push_cast; linarith)
     -- By continuity of (ε, x) ↦ p_ε(x) at (0, i + 1), there is ε ∈ (0, 1/4) such that
     -- for all i < r - 1, both p_ε(i + 1 - ε) and p_ε(i + 1 + ε) lie in (z_i, z_{i+1})!
-    have hε_ex : ∃ ε : ℝ, 0 < ε ∧ ε < 1 / 4 ∧
+    have hε_ex : ∀ᶠ ε in 𝓝 (0 : ℝ),
         ∀ i : Fin (r - 1),
           z ⟨i.1, by omega⟩ < (sharpPoly r hr ε).p.eval (((i.1 : ℝ) + 1) - ε) ∧
           (sharpPoly r hr ε).p.eval (((i.1 : ℝ) + 1) - ε) < z ⟨i.1 + 1, by omega⟩ ∧
@@ -482,15 +481,14 @@ theorem exists_sharp_odd_poly (r : ℕ) (hr : 1 ≤ r) :
           z ⟨i.1, by omega⟩ < (sharpPoly r hr ε).p.eval (((i.1 : ℝ) + 1) + ε) ∧
           (sharpPoly r hr ε).p.eval (((i.1 : ℝ) + 1) + ε) < z ⟨i.1 + 1, by omega⟩ :=
         Filter.eventually_all.mpr hev_i
-      obtain ⟨δ, hδ, hball⟩ := Metric.eventually_nhds_iff.mp hall
-      let ε := min (δ / 2) (1 / 8)
-      refine ⟨ε, lt_min (half_pos hδ) (by norm_num), lt_of_le_of_lt (min_le_right _ _) (by norm_num), ?_⟩
-      apply hball
-      rw [Real.dist_eq, sub_zero, abs_of_pos (lt_min (half_pos hδ) (by norm_num))]
-      exact lt_of_le_of_lt (min_le_left _ _) (half_lt_self hδ)
-    obtain ⟨ε, hε0, hε4, hε_bounds⟩ := hε_ex
+      exact hall
+    have hsmall : ∀ᶠ ε in 𝓝[>] (0 : ℝ), ε < 1 / 4 :=
+      (eventually_lt_nhds (show (0 : ℝ) < 1 / 4 by norm_num)).filter_mono nhdsWithin_le_nhds
+    filter_upwards [self_mem_nhdsWithin, hsmall, hε_ex.filter_mono nhdsWithin_le_nhds]
+      with ε hε0 hε4 hε_bounds
+    change 0 < ε at hε0
     let P := sharpPoly r hr ε
-    refine ⟨P, sharpPoly_natDegree r hr ε, ?_⟩
+    change P.tau = r
     have hle : P.tau ≤ r := by
       have h := P.tau_le_half_deg_succ
       rw [sharpPoly_natDegree] at h
@@ -660,6 +658,15 @@ theorem exists_sharp_odd_poly (r : ℕ) (hr : 1 ≤ r) :
       rw [← hTcard]
       exact card_ge_of_separated_witnesses P.closedRange Set.univ z (fun _ => Set.mem_univ _) hsep hTcov
     omega
+
+/-- **Sharpness of the Degree Bound (§3)**:
+For every `r ≥ 1` (`D = 2 * r - 1`), there exists an `OddPosLeadPoly` `P` with
+`P.p.natDegree = 2 * r - 1` and `P.tau = r`, attaining
+`Nat.choose (n + P.tau - 1) n = Nat.choose (n + (D - 1) / 2) n`. -/
+theorem exists_sharp_odd_poly (r : ℕ) (hr : 1 ≤ r) :
+    ∃ P : OddPosLeadPoly, P.p.natDegree = 2 * r - 1 ∧ P.tau = r := by
+  obtain ⟨ε, hε⟩ := (sharpPoly_small r hr).exists
+  exact ⟨_, sharpPoly_natDegree r hr ε, hε⟩
 
 /-- **Corollary (Sharpness of `K(n, τ) ≤ Nat.choose (n + (D - 1)/2) n`, §3)**:
 For every `n ≥ 0` and every odd degree `D = 2 * r - 1` (`r ≥ 1`), there exists an
