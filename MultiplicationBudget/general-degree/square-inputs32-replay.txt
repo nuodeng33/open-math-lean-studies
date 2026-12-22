@@ -1,0 +1,143 @@
+Additional input checks for SQUARE-CENTERS-32.md
+Working directory: MultiplicationBudget/degree32/function-field-abc/DIRECT-MF-19
+Python 3.12 with assertions enabled, python-flint 0.9.0 and SymPy.
+The temporary build folder is denoted by <tmp>.
+
+$ python -B tail_transverse.py
+3 -1 --+++++-
+3 1 ----++++
+5 -1 --++++-+
+5 1 ---+++++
+6 -1 ---+++++
+6 1 +-+--++-
+7 -1 --++++--
+7 1 ---+++++
+8 -1 ++-++-+-
+8 1 --++++++
+9 -1 --+-++++
+9 1 ---+++++
+10 -1 ----+++-
+10 1 --+-+-++
+11 -1 --+-++++
+11 1 +----+++
+12 -1 -+--+++-
+12 1 --++++--
+13 -1 --+++++-
+13 1 ---+++++
+14 -1 +--++-+-
+14 1 +-++--+-
+Both signs on all eleven axes. All Jacobians and gate guards passed.
+exit 0
+
+$ python -B odd_weights.py
+Seven equations and the unshifted square16 normalization verified.
+Quintic, guards and signed pivot verified.
+Unit ell: two row jets, two pivots and the sextic checked.
+Critical u-axis: quadratic, 19/24 odd part and Jacobian checked.
+Combined leading rows, triangular graph and exceptional p=q=0 control verified.
+Jacobian at the endpoint, orders 10,11,12,13 and S6,S5,S4,S3 pivots checked.
+Normalized R5,R6 slopes and high pivots verified.
+b 1
+1e6 Y floor -66595 signs ['+', '-', '+', '-', '-', '-', '+']
+b 2
+1e6 Y floor 22913551 signs ['+', '-', '+', '+', '+', '-', '-']
+b 2
+1e6 Y floor -41472365 signs ['+', '+', '-', '-', '+', '+', '+']
+b 3
+1e6 Y floor -148061856 signs ['+', '-', '-', '-', '+', '-', '-']
+b 4
+1e6 Y floor 39633529 signs ['+', '+', '+', '+', '-', '-', '-']
+b 4
+1e6 Y floor -511257305 signs ['+', '+', '-', '-', '-', '+', '-']
+b 5
+1e6 Y floor -7474671414 signs ['+', '+', '-', '-', '+', '+', '+']
+b 6
+1e6 Y floor 564050123 signs ['+', '+', '+', '+', '-', '+', '-']
+b 6
+1e6 Y floor -11929015039 signs ['+', '+', '-', '-', '+', '-', '-']
+b 7
+1e6 Y floor -12707006 signs ['+', '-', '-', '-', '+', '-', '-']
+b 8
+1e6 Y floor 506020203 signs ['+', '+', '+', '+', '-', '-', '-']
+b 8
+1e6 Y floor -5214671370 signs ['+', '+', '-', '-', '+', '-', '-']
+b 9
+1e6 Y floor 1174032072457 signs ['+', '-', '+', '+', '-', '+', '-']
+b 10
+1e6 Y floor 1249649 signs ['+', '-', '-', '+', '+', '+', '+']
+b 10
+1e6 Y floor -44069369920023 signs ['+', '+', '-', '-', '+', '-', '-']
+b 11
+1e6 Y floor -68125650697 signs ['+', '-', '+', '-', '+', '-', '-']
+b 12
+1e6 Y floor 28013039807986 signs ['+', '+', '-', '+', '+', '-', '-']
+b 12
+1e6 Y floor -60023627533342 signs ['+', '+', '-', '-', '+', '-', '-']
+b 13
+1e6 Y floor 794981367898120 signs ['+', '+', '+', '+', '-', '-', '+']
+All thirteen odd weights, both relative signs.
+exit 0
+
+$ clang -O3 -fno-fast-math -ffp-contract=off -std=c++17 -fno-exceptions -fno-rtti -shared tail_tube.cpp -o <tmp>/new-tail32.dll
+exit 0
+$ python -B tail_four.py <tmp>/new-tail32.dll
+Two signed changes of variables in each chart, rows, guards and all derivative nodes checked.
+-1 1978 passed; diagnostic radius and contraction maxima 0.00026180623109901835 0.685418564474235
+1 1 passed; diagnostic radius and contraction maxima 2.963461121885366e-07 0.004543212874193491
+-2 1441 passed; diagnostic radius and contraction maxima 5.400439075781968e-05 0.6849937959119299
+2 556 passed; diagnostic radius and contraction maxima 0.00012563403386650542 0.6863942793947683
+-3 2136 passed; diagnostic radius and contraction maxima 6.227005958054216e-05 0.6846291176805294
+3 563 passed; diagnostic radius and contraction maxima 0.00013204966557193515 0.684513557120853
+-4 566 passed; diagnostic radius and contraction maxima 7.636326824371628e-05 0.6872928582647491
+4 1694 passed; diagnostic radius and contraction maxima 8.455900048746048e-05 0.6864823205160715
+Verified every cell and every guard. 8935
+exit 0
+
+$ python -B quartic_threshold.py
+C: one transition in (559669/1375280, 407328/1000931) , ordinary fold, transverse check passed.
+B: all 14 real critical candidates strictly below 81/200.
+exit 0
+
+$ python -B b_quartic.py
+Pure rows, both Jacobians and unique branch checked.
+Regularity over the full sector checked, leaves = 1401
+exit 0
+
+$ python -B b_quartic_companion.py
+sizes 23 54
+R 264 (16, 12, 8, 5, 0) 64
+h 287 (14, 13, 3, 3, 5)
+j2 742 (24, 18, 12, 6, 0)
+JJ 465 (20, 16, 9, 6, 0)
+lim 1729 (32, 16, 5)
+lim 180 (14, 7, 2)
+lim 3228 (40, 20, 6)
+lim 3 (2, 1, 0)
+lim 5 (2, 1, 0)
+lim 3 (2, 1, 0)
+Negative B (Fraction(0, 1), Fraction(1, 4)) (Fraction(-4, 25), Fraction(1, 20)) (523, 5)
+Negative B (Fraction(1, 4), Fraction(1, 2)) (Fraction(-4, 25), Fraction(9, 100)) (112, 4)
+Negative B (Fraction(1, 2), Fraction(3, 4)) (Fraction(-4, 25), Fraction(3, 25)) (34, 3)
+Negative B (Fraction(3, 4), Fraction(1, 1)) (Fraction(-4, 25), Fraction(3, 20)) (22, 3)
+Negative B (Fraction(1, 1), Fraction(2, 1)) (Fraction(-4, 25), Fraction(9, 50)) (16, 2)
+exit 0
+
+$ python -B c_quartic.py
+C or negative B, face 0 (1672, 10)
+C or negative B, face 1 (1240, 9)
+C or negative B, face 2 (595, 8)
+exit 0
+
+$ clang -O3 -fno-fast-math -ffp-contract=off -std=c++17 -fno-exceptions -fno-rtti -shared cubic_tube.cpp -o <tmp>/new-cubic32.dll
+exit 0
+$ python -B cubic_cover.py <tmp>/new-cubic32.dll --workers 4
+Two divisions, four pivots, 11 rows and all 121 derivatives checked.
+Six closed partitions: 16146 leaves to validate, outside cone [0, 24, 169, 36, 164, 475]
+0 2649 verified, 2649 with fourth-gate guard; 0 excluded by sign.
+1 710 verified, 710 with fourth-gate guard; 24 excluded by sign.
+2 2240 verified, 2240 with fourth-gate guard; 169 excluded by sign.
+3 870 verified, 870 with fourth-gate guard; 36 excluded by sign.
+4 2115 verified, 2115 with fourth-gate guard; 164 excluded by sign.
+5 7562 verified, 7562 with fourth-gate guard; 475 excluded by sign.
+Full coverage verified. 16146
+exit 0

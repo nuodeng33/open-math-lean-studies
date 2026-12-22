@@ -7,6 +7,11 @@ Write $\Delta(m)=m^2-d(m)$. A lower bound on $\Delta$ is an obstruction to appro
 
 [六门与七门实稠密性的独立判定](STATUS-67.zh.md) is a short guide in Chinese.
 
+[Squares of quartic compositions](SQUARE-CENTERS-32.md) reduces the
+possible exceptions at 32 to six parameters modulo the four free
+readouts. It gives an exact relation between two normal coordinates
+and estimates for their joint tangencies.
+
 [Local density on two quartic hypersurfaces](QUARTIC-DENSITY-67.md)
 holds outside explicit composition sets of codimensions 19 and 28.
 It includes a proof using just B at six. For every composition
