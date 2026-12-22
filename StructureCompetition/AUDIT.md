@@ -136,3 +136,35 @@ dimension two, outside the sign lemma. It now uses strictly positive
 square indices and checks nonvanishing. [Reproduction](check-angular.txt)
 passed on all 90 valid tests. The general proof uses no sampling
 assumption.
+
+## 2026-12-22. Binary forms in all degrees
+
+The [main proof](BINARY-CLASSIFICATION.md) uses a rotation, Gaussian
+moments, contact separation and [Reznick's binary sign test,
+Theorem 3.2](https://reznick.web.illinois.edu/hdfv3.pdf#page=8).
+The numerical global ratio and the balance criterion are from
+[Agrachev, Kozhasov and Uschmajew](https://arxiv.org/pdf/1904.00488).
+Neither is claimed as an original discovery. Two model contexts
+tested the argument with different reductions. Important checks
+were the twisted closing sign, deleting one term before the sign
+test, the support of size two in degree three and the even radial
+strict local maximum. The real-root proof only needs real roots
+with multiplicity. Nonvanishing of the final derivative ensures
+no intermediate directional derivative was zero.
+
+[BINARY-BALANCE](BINARY-BALANCE.md) obtains the list by comparing
+two supports, allowing zero net coefficients and unlisted contacts.
+It yields a second local classification. The dual characterization
+uses the earlier paper's Theorem 1.13. The number counts orbits
+up to scaling and orthogonal changes, without assuming different
+orbits have different numerical ratios.
+
+The earlier estimates [on critical directions](BINARY-FORMS.md),
+[one inactive direction and arcs](BINARY-CODIM-ONE.md), [the compactness
+proof](BINARY-ASYMPTOTIC.md) and [an explicit high-degree bound](BINARY-EFFECTIVE.md)
+are retained for independent comparison. They are redundant for the
+all-degree theorem. An earlier curvature calculation had a factor-of-two
+error. The final finite proof uses a direct convex secant, avoiding the
+differentiated estimate entirely. The [symbolic replay](check-binary-forms.txt)
+and [Arb checks](check-binary-effective.txt) pass locally and cover
+the specific identities and constant margins only.

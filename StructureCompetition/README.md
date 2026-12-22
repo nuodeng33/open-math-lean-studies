@@ -28,6 +28,11 @@ variable parameters is part of the model.
   classifies all local worst targets of the full real tensor problem
   in size $m\times n\times 2$. It gives a sharp cubic improvement
   away from the optimizing set and a distance bound near that set.
+* [All local worst real symmetric binary tensors](BINARY-CLASSIFICATION.md)
+  covers every degree $d\ge3$, including the even radial exception
+  and the cubic saddle. [All balanced forms](BINARY-BALANCE.md)
+  classifies the larger first-order list and computes its norm values.
+  The two proofs are independent of the high-degree estimates.
 * [Homogeneous maps of the plane](ANGULAR.md) gives a necessary and
   sufficient angular test and a least-degree sextic. Its products
   give a [weighted cube problem](WEIGHTED-CUBE.md) with exponentially
