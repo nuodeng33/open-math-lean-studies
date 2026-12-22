@@ -13,6 +13,10 @@ At six products the same targets have all three kinds of programs.
 The [two-dimensional exterior at 44](OCTIC-EDGE.md) and
 [three-dimensional exterior at 56](LOW-PLANE-56.md) give other
 regions of exact attainment.
+[Four connected families](SIXTH-PATHS.md) now give every
+$X^{56}+\Pi_6$ and a uniform four-dimensional exterior at
+fixed higher entries. This bounds all four low coordinates of a
+possible joint miss simultaneously.
 
 [Typical minimum costs](TYPICAL-COST.md) isolate the three possible
 extra costs. [Worst approximation on the unit sphere](WORST-ERROR.md)
@@ -272,6 +276,10 @@ At six products the same targets have all three kinds of programs.
 The [two-dimensional exterior at 44](OCTIC-EDGE.md) and
 [three-dimensional exterior at 56](LOW-PLANE-56.md) give other
 regions of exact attainment.
+[Four connected families](SIXTH-PATHS.md) now give every
+$X^{56}+\Pi_6$ and a uniform four-dimensional exterior at
+fixed higher entries. This bounds all four low coordinates of a
+possible joint miss simultaneously.
 
 [Typical minimum costs](TYPICAL-COST.md) identify the largest
 cost seen on an open set at each boundary degree with the least
