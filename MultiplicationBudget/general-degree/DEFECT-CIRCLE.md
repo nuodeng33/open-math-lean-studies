@@ -10,8 +10,13 @@ the first shift $s$ to either infinity.
 of [RESIDUE-THREE](RESIDUE-THREE.md) §§1,4 along this branch. Then
 $$
  \lim_{s\to\pm\infty}s^{-8} E
-      =-(3x_3^2-2x_3)\,(z_1X^2+z_2X)L,\qquad
+      =-(3x_3^2-2x_3)\,P_z,\qquad
      z=\frac{\alpha}{2}(U,-V_1),\qquad x_3<0.                       \tag{1}
+$$
+Here and below use the representative after the free old readouts,
+$$
+ P_z=z_1 X^6+z_2 X^5+(e z_1+d z_2)X^3
+    =L(z_1X^2+z_2X)-d z_1X^4-e z_2X^2.
 $$
 Therefore neither end of this parameterization can deliver a
 vanishing simultaneous defect. The limiting directions on the
@@ -80,7 +85,7 @@ $$
 $$
 Taking the negative sign gives (1) because $Z$ stays bounded,
 the pivot projection modulo $V$ is continuous on this bounded
-family, and $n$ uses only rows $6,5,3$. The formula for $x_3$ is
+family, and $n$ projects to $P_z$ on rows $6,5,3$. The formula for $x_3$ is
 $2\alpha^2 U V_1/(h d_\tau)$ with $U V_1/h>0$ and $d_\tau<0$,
 so the vector is nonzero.
 
@@ -90,3 +95,5 @@ nonzero can be chosen by prescribing the ratio of $U,V_1$ and
 then making both magnitudes large. The limit $h/(U V_1)\to9/14$
 works also for opposite signs. The two signs of $\alpha$ are
 available. The axis directions follow by closure. [RESIDUE-SEPARATION](RESIDUE-SEPARATION.md) gives the same limits with both positions distinct throughout the approximating sequence.
+
+[DEFECT-CROSSING](DEFECT-CROSSING.md) varies the sign regime and cancels the leading coefficient transversely. For the consequences for every scalar test, including the missing normals, see [DEFECT-SECONDARY](DEFECT-SECONDARY.md) and its [independent audit](AUDIT-NORMALS.md).

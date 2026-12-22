@@ -1,0 +1,47 @@
+$ python -B residue_secondary.py
+Laurent recurrence verified through weight 13
+All leading terms of rows 17,16,15,14,13 verified
+OK: reduced analytic pivots
+Monomial remainder and rational elimination verified
+largest weights and the shared coefficient at 10,9,7 verified
+two cancellations, four derivatives and bounded remainders verified
+exit 0
+
+$ python -B residue_six.py
+Laurent recurrence verified through weight 13
+All leading terms of rows 17,16,15,14,13 verified
+OK: reduced analytic pivots
+Monomial remainder and rational elimination verified
+Leading L^2 residues verified
+First jet, affine f,i-prime dependence and exceptional-head weights verified
+Residual divisor constraints and both signs verified
+exit 0
+
+$ python -B defect_crossing.py
+order 8 correct
+four higher entries at order 7 verified for general trial data
+two transverse coefficients and the collective order 7 verified
+exit 0
+
+$ python -B defect_normals.py
+Laurent recurrence verified through weight 13
+All leading terms of rows 17,16,15,14,13 verified
+OK: reduced analytic pivots
+Monomial remainder and rational elimination verified
+largest weights and the shared coefficient at 10,9,7 verified
+two cancellations, four derivatives and bounded remainders verified
+Leading L^2 residues verified
+First jet, affine f,i-prime dependence and exceptional-head weights verified
+Residual divisor constraints and both signs verified
+both normal controls before the divisor limit verified
+both simple roots lie in the available range of the shift
+exit 0
+
+$ python -B residue_separation.py
+Laurent recurrence verified through weight 13
+All leading terms of rows 17,16,15,14,13 verified
+OK: reduced analytic pivots
+Monomial remainder and rational elimination verified
+All 10 direct derivative coefficients and both low entries verified
+Divided square correction and two analytic pivots verified
+exit 0

@@ -7,7 +7,8 @@ from sympy.polys.rings import ring
 if not __debug__:
     raise RuntimeError("enable assertions")
 R, *vs = ring(
-    "u v w d e H4 H2 H1 j f4 f2 f1 t a i l b p q theta r m n E0 E2 E3 E4 tau delta", QQ
+    "u v w d e H4 H2 H1 j f4 f2 f1 t a i l b p q theta r m n E0 E2 E3 E4 tau delta xx yy zz",
+    QQ,
 )
 (
     u,
@@ -39,6 +40,9 @@ R, *vs = ring(
     E4,
     tau,
     delta,
+    xx,
+    yy,
+    zz,
 ) = vs
 U, V = u - 2 * d, v - 2 * e
 h = w - e * u - d * v + 2 * d * e
