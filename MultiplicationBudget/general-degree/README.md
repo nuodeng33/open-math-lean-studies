@@ -117,6 +117,14 @@ cubic and quartic pair. [A two-dimensional matrix](PLANE-SWITCH-56.md)
 determines when the local approaches alone suffice, even for
 unbounded low coefficients. All three can miss together in one
 parameter region while another program of 56 covers the miss.
+[Two horizontal switches](HORIZONTAL-SWITCHES.md) exclude every
+finite slope-zero generator of 54 and 48 as a possible projected
+endpoint over general high data. A different history approaches
+the same line with a different first derivative at fixed high data.
+[An odd cubic in the final readout](POLE-FOLD-54.md) forces
+real tangencies of the high projection. Near each general
+tangency the two histories 48 and 54 suffice, and on one
+side a single connected family in 54 covers all low pairs.
 
 A [second-derivative test](SECOND-JET.md) uses three independently
 chosen scalar responses to a motion of a 44 target. It measures
