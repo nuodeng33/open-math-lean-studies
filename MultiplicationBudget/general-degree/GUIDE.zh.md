@@ -1,5 +1,7 @@
 # MF-25 一般乘法预算的证明导读
 
+[六门与七门的单独判定](STATUS-67.zh.md)按预算列出候选值、已证条件及尚未解决的实稠密性问题。[局部凸性](TYPICAL-COST.md#3-the-exact-logical-content-of-local-convexity)单列，两边均可独立阅读。
+
 设 $t=\log_2 m$，$\Delta=m^2-d(m)$。这里的 $d(m)$ 使用[原题](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-functions-and-stability/MF-25/README.md)的实数同次近似。每次乘法的两项可以任意取自此前所有寄存器的实线性张成。除了最后读出的次数，题目没有要求中间次数受限。
 
 ## 原题的两项渐近式

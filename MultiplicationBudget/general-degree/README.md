@@ -5,6 +5,18 @@ Write $\Delta(m)=m^2-d(m)$. A lower bound on $\Delta$ is an obstruction to appro
 
 ## The real maxima at six and at seven products
 
+[六门与七门实稠密性的独立判定](STATUS-67.zh.md) is a short guide in Chinese.
+
+[Real circles at 32](SIX-CIRCLE.md) give two opposite oriented
+contributions. [Separate counts on the correction axes](SIX-ENDS.md)
+prevent a cancellation between the known ends alone if B has no
+genuine solution. [The circle at 44](SEVEN-CIRCLE.md) has eight
+certified ray crossings. [Input exchanges and the two residue signs](SEVEN-ENDS.md)
+give a necessary number of further ends in a miss.
+[The spacing boundary](SEVEN-SPACING.md) identifies the finite
+limits after allowed exchanges. These tests are independent. Neither
+an open gap nor density at either top degree has been proved here.
+
 [One scalar correction](SCALAR-67.md) gives separate branch tests for
 32 and for 44. For every general target, every level of the upper
 octic coefficient has only finitely many corrected solutions. All

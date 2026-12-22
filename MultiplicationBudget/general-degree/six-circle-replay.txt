@@ -1,0 +1,26 @@
+$ python -B six_circle.py 4
+edge 0 parts 1 verified 1
+edge 20 parts 2 verified 22
+edge 40 parts 1 verified 57
+edge 60 parts 1 verified 94
+edge 80 parts 1 verified 114
+edge 100 parts 1 verified 134
+edge 120 parts 1 verified 161
+edge 140 parts 1 verified 183
+edge 160 parts 2 verified 214
+edge 180 parts 1 verified 236
+u 1 vertices 188 closed intervals 243 join units 1 max split 4
+axis crossings [(29, 14, 1), (129, 32, 1), (133, 14, -1), (187, 32, -1)]
+winding 1
+oriented slice determinant negative at initial join
+PASS
+edge 0 parts 4 verified 4
+edge 20 parts 7 verified 61
+edge 40 parts 3 verified 100
+edge 60 parts 4 verified 152
+u -1 vertices 70 closed intervals 176 join units 1 max split 8
+axis crossings [(13, 14, 1), (30, 32, 1), (41, 14, -1), (69, 32, -1)]
+winding 1
+oriented slice determinant negative at initial join
+PASS
+exit 0

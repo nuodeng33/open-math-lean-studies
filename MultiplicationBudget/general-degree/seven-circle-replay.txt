@@ -1,0 +1,21 @@
+$ python -B check_seven_circle.py
+t = 2 all 44 columns checked
+t = 3 all 44 columns checked
+PASS
+exit 0
+
+$ python -B seven_circle.py 4
+edge 0 parts 1 verified 1
+edge 20 parts 1 verified 21
+edge 40 parts 1 verified 41
+edge 60 parts 1 verified 61
+edge 80 parts 1 verified 109
+edge 100 parts 1 verified 129
+edge 120 parts 1 verified 149
+edge 140 parts 1 verified 177
+oriented slice determinant negative at initial join
+vertices 142 closed intervals 179 join units 0 max split 9
+axis and mark crossings [(0, 1, 1), (5, 2, 1), (11, 0, 1), (15, 3, 1), (20, 1, -1), (100, 2, -1), (141, 0, -1), (141, 3, -1)]
+winding -1
+PASS
+exit 0
