@@ -12,6 +12,8 @@ WSL Ubuntu 用户 nuodeng，~/mf25-4371/Lean 是专用编译副本。以 Windows
 
 ## 当前成果与下一个引理
 
+第五章 [十四门起的上界](KhanBounds/README.zh.md) 通过四关，第三步 (4,3,2) 只需费用 5。10–13 门的特殊节省与整数筛另证。[切口秩](CutRanks/README.zh.md) 已严格重放 107+21 模块，后续无上限反向界接多尺度变分和自适应剖面。
+
 第十九轮 chap19-lean.tar 的 SHA-256 为 88da057959a2bad48e139dee1d1e764b165471f5f5d03d565cd6a8c6c0646123。616 模块、4,029 项公理打印和 10,376 个本地常量均检查通过，含逐模块重放。二元型到 Classification，铅笔到 FiniteCover，二阶矩到 Power，有限实投影到 Coordinates。下一步合并第九章平衡轨道及数组度量，铅笔对障碍，二阶矩的半代数增长与加权反例。第七章利用完整导数符号区间补第八章共用的分量与稠密性。
 
 [第五章反向界](ReverseBounds/README.zh.md) 的 78 个上游和 32 个本包模块已严格复验。若实际乘积次数全都至多为目标上限，三种边界的两项展开和分母余项上极限 7/2 已通过四关。原始模型下 `necessary_tail` 只给高次枢轴的必要条件。后续接 KhanBounds、CutRanks 和带任意升次的反向界。

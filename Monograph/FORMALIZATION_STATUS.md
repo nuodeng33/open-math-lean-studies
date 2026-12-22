@@ -67,3 +67,5 @@ python3 verify.py --jobs 3 --replay --report /tmp/mf25-lean-audit.json
 [反向界](ReverseBounds/README.zh.md) 从空包目录重建并重放 78 个上游模块及 32 个本包模块。390 个本地常量，304 个定理常量，183 个具名证明。详细记录 SHA-256 为 `6075595a3d71831a822abfbb5aaeb3e76d0bb121519407f6d60213faa05b5a6e`。[第三关](Audit/REVERSE_BOUNDS_REFEREE.zh.md)与[第四关](Audit/REVERSE_BOUNDS_BLIND.zh.md)通过。次数上限的适用范围见原稿与台账。
 
 第十九轮在空项目构建目录完成 8,925 项构建任务，新增后共 81 个 BinaryForms、90 个 PencilSelection、40 个 MomentComparison、17 个 RealProjection 业务模块。4,010 条显式记录用到三条标准公理，9 条只用 propext 和 Quot.sound，7 条只用 propext，3 条无公理依赖。实投影至 Quantifiers 的[独立复现](../StructureCompetition/Lean/Audit/REAL_PROJECTION_BLIND.zh.md)另行逐模块编译重放，覆盖 16 个源和 219 个常量。
+
+[KhanBounds](KhanBounds/README.zh.md) 与 [CutRanks](CutRanks/README.zh.md) 两次分别从空包目录重建和重放相同的 107 个上游模块，再各验 17 和 21 个本包模块。前者核对 288 个常量、223 个定理常量及 64 个具名证明，通过[独立数学复核](Audit/KHAN_BOUNDS_REFEREE.zh.md)和[独立重建](Audit/KHAN_BOUNDS_BLIND.zh.md)。后者核对 213 个常量、168 个定理常量及 91 条具名证明，独立两关另记。均为无中间次数限制的原模型。

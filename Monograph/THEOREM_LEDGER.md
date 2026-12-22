@@ -23,7 +23,7 @@ MF-25 从 $1,X$ 起步，实线性组合免费，计非标量乘法，允许中�
 |05-T|R/G GENERAL-TAPERED 导言、§§1–5|存在常数 $C$ 使每个充分大的整数 $m$，每个次数至多 $m²−m²/(t+log₂ t)−Cm²/t²$ 的实多项式都能精确以至多 $m$ 门计算，$t=log₂m$。|`MultiplicationBudget.TaperedConstruction.exact_through`|分层链、逆函数定理、预算与次数估计，C=48|核验重放 / 标准三项 / [三审](Audit/TAPERED_CONSTRUCTION_REFEREE.zh.md)及[独立复现](Audit/TAPERED_CONSTRUCTION_BLIND.zh.md)通过|
 |05-D|R/G SECOND-TERM 式 (1)|无中间次数限制的实同次模型，$m→∞$ 时 $Δ(m)=m²/t−m²log₂(t)/t²+O(m²/t²)$。|`MultiplicationBudget.TaperedConstruction.two_term_iff_reverse`|05-T 给亏损上界，反向需独立输出与抽样链|前向与等价已机验 / 标准三项 / 原始反向待证|
 |05-R|R/G SEGMENT-TRANSFER 导言及 R/G README|同模型 $liminf_{m→∞}(m²/Δ(m)−t−log₂ t)>0.61$。|待建|TRANSFER-FRONT §§1–2、全长链及 $R≤d(m)$，余项极限未定|未开始 / — / 待审|
-|05-K|R/G KHAN-SIEVE 导言、§4|任意 $m≥10$ 且 $r≥m(m−1)$，同次可达集上有非零有理多项式恒等式，从而 $d(m)<m(m−1)$。|待建|Khan 计数法与本稿加强，10–13 门整数筛完整性和可靠性待证|未开始 / — / 待审|
+|05-K|R/G KHAN-SIEVE 导言、§4|任意 $m≥10$ 且 $r≥m(m−1)$，同次可达集上有非零有理多项式恒等式，从而 $d(m)<m(m−1)$。|`MultiplicationBudget.KhanBounds.rational_obstruction` 覆盖 14 门起|Khan 计数法与本稿加强，10–13 门整数筛完整性和可靠性待证|部分完成 / 标准子集 / 14 门起四关通过|
 |01-T|L Taylor32Target:7、Taylor32Cost:18 起|实指数函数在 0 处截到 32 次的 Taylor 多项式最小乘法成本为 6。|`MultiplicationBudget.Taylor32.exact_cost`|归一化、严格区间证书、六门构造和五门下界|已机验 / 标准三项子集 / [核心盲审](Audit/FOUNDATIONS_BLIND.zh.md)通过|
 |01-ABC|L MultiplicationClassifyResult 末两定理|实同次 $d(6)=32$ 当且仅当所有最高系数非零的 33 维实向量均在三类主导输出并的闭包中。|`MultiplicationBudget.Classify32.dSix_eq_32_iff_three_charts`|01-D、薄代数片剔除见 `MultiplicationBudget.Classify32.cover_with_hypersurface`，各图保留 35 个实权重，未判定联合稠密|已机验 / 标准三项子集 / [核心盲审](Audit/FOUNDATIONS_BLIND.zh.md)通过|
 |01-J|L MultiplicationRank32Open 末定理|对每个保留形状，系数映射像是参数零点像的邻域。|`MultiplicationBudget.Rank32.all_coefficient_images_open`|三个模 101 的 Jacobian 单位证书、实提升与插值坐标。全 35 权重导数秩见 `MultiplicationBudget.Rank32.full_jacobian_rank`|已机验 / 标准三项子集 / [核心盲审](Audit/FOUNDATIONS_BLIND.zh.md)通过|
@@ -182,3 +182,7 @@ P2 的 $n≥2$，实对称或复 Hermitian，实向量空间拓扑。有效输�
 [10-PS-4](../StructureCompetition/Lean/Audit/PENCIL_ANALYTIC.zh.md) 对照 R/G PENCIL-SELECTION §3。在 `Realizes`、非零前缀参数、两不同好根和无穷远条件下，`StructureCompetition.PencilSelection.two_rules` 和 `TwoRules.arcs` 给覆盖全体实射影方向的两条统一有界解析规则。再设 F 和 G 首一且次数为 24 与 20、精确标记至多一个时， `exactly_two_rules` 给最小数。90 源、609 条具名证明机验和重放，独立审查另列。
 
 [10-M-5、6a](../StructureCompetition/Lean/Audit/MOMENT_COMPARISON.zh.md) 对应 R/C MOMENT-COMPARISON (9)–(13)。`StructureCompetition.MomentComparison.Cone.optimal_iff`、`Cone.all_covariances` 和 `Cone.inactive_mass` 处理最坏单位方向的最优分解、正误差平衡协方差与端点质量控制。由 (11)、(12) 得加权缺陷估计及每个精度的统一费用。幂次结论在本批中保留 `Envelope`。累计 40 源、287 项公理打印及重放，[第三关](../StructureCompetition/Lean/Audit/MOMENT_EXTENSION_REFEREE.zh.md)通过，第四关至 Distance。
+
+[05-K14](KhanBounds/README.zh.md) 对应 R/G KHAN-SIEVE §§1–2。对 $m≥14$、$r≥m(m-1)$，`MultiplicationBudget.KhanBounds.rational_obstruction`、`closed_identity`、`nowhere_dense` 和 `some_separation` 给实际实输出与同次闭包上的非零有理恒等式、空内部和正距离分离。依赖 05-E、归一化、两向强制坐标与末门取余。17 模块公理检查和重放、[第三关](Audit/KHAN_BOUNDS_REFEREE.zh.md)、[第四关](Audit/KHAN_BOUNDS_BLIND.zh.md)通过。第三门表 (4,3,2) 的费用下界保留 5，原稿额外换基给 6。较弱下界已满足增长归纳。原表逐项同一性和 10–13 门另列。
+
+[05-CUT](CutRanks/README.zh.md) 对应 R/G PIVOT-GAPS、MULTICUT、ROBUST-GROWTH §2 和 ENERGY。`MultiplicationBudget.CutRanks.obstruction` 对任意 $c<√(8/27)$ 和充分大的 $m$，在 $r≥m²−cm√m$ 时给无上限实输出上的有理障碍。`real_liminf`、`algebraic_liminf` 给实和代数亏损除以 $m√m$ 的下极限至少 $√(8/27)$。`pivot_gaps_liminf`、`multicut_liminf` 给两篇前稿的数值推论。21 模块、91 项具名证明及全部常量公理通过严格检查与重放，独立两关另计。
