@@ -41,3 +41,5 @@ python3 verify.py --jobs 3 --replay --report /tmp/mf25-lean-audit.json
 第一章独立盲审已覆盖 [128 模块核心及 18 模块连接](Audit/FOUNDATIONS_BLIND.zh.md)、[23 模块带标签历史](Audit/HISTORIES_BLIND.zh.md)及 [8 模块 16 次构造](Audit/EVEN_ANCHOR_BLIND.zh.md)。依赖与范围以各报告的冻结版本为准。
 
 [原稿根式判号的独立复现](../StructureCompetition/Lean/Audit/DYADIC_BLIND.zh.md) 覆盖 95 个模块，含 16 个直接模块、76 个公开目标、6,356 组根式和 600 组游戏。本轮新增的[共享读出](../StructureCompetition/Lean/Audit/SHARED_READOUT_LIMIT.zh.md) 25 份源码及[双实输入](../StructureCompetition/Lean/Audit/BINARY_MODE.zh.md) 21 份源码已合并重放，分别有[独立数学审查](../StructureCompetition/Lean/Audit/SHARED_READOUT_REFEREE.zh.md)和[首批审查](../StructureCompetition/Lean/Audit/BINARY_MODE_REFEREE.zh.md)，第四关另记。
+
+第一章 [11 张单项式图](RealDegrees/README.zh.md) 的 16 个模块用全新输出目录编译并逐一导入重放。855 项逐个核对公理，具名证明 79 条。独立反向区间复算 255 行、11 个负测试，结果摘要为 `7fe52c36a1fdf8fb4e13c4c53d8d5b5ee41d30173cc226f55fc14836fa0b2674`。
