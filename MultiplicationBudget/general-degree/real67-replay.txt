@@ -1,0 +1,56 @@
+$ python -B real67.py
+5 15 9 step < 2^ -128 defect < 2^ -51
+5 16 10 step < 2^ -131 defect < 2^ -53
+5 17 11 step < 2^ -128 defect < 2^ -46
+6 21 14 step < 2^ -128 defect < 2^ -48
+6 22 15 step < 2^ -128 defect < 2^ -47
+6 23 16 step < 2^ -128 defect < 2^ -46
+6 24 17 step < 2^ -128 defect < 2^ -46
+6 25 18 step < 2^ -128 defect < 2^ -47
+6 26 19 step < 2^ -128 defect < 2^ -42
+6 27 20 step < 2^ -128 defect < 2^ -44
+6 28 21 step < 2^ -128 defect < 2^ -43
+7 33 25 step < 2^ -128 defect < 2^ -45
+7 34 26 step < 2^ -128 defect < 2^ -46
+7 35 27 step < 2^ -128 defect < 2^ -42
+7 36 28 step < 2^ -128 defect < 2^ -43
+7 37 29 step < 2^ -128 defect < 2^ -41
+7 38 30 step < 2^ -128 defect < 2^ -42
+7 39 31 step < 2^ -128 defect < 2^ -44
+7 40 32 step < 2^ -128 defect < 2^ -39
+All 19 monic boxes certified.
+exit 0
+
+$ python -B real67_adjoint.py
+adjoint box 5 15 size 9 OK
+adjoint box 5 16 size 10 OK
+adjoint box 5 17 size 11 OK
+adjoint box 6 21 size 14 OK
+adjoint box 6 22 size 15 OK
+adjoint box 6 23 size 16 OK
+adjoint box 6 24 size 17 OK
+adjoint box 6 25 size 18 OK
+adjoint box 6 26 size 19 OK
+adjoint box 6 27 size 20 OK
+adjoint box 6 28 size 21 OK
+adjoint box 7 33 size 25 OK
+adjoint box 7 34 size 26 OK
+adjoint box 7 35 size 27 OK
+adjoint box 7 36 size 28 OK
+adjoint box 7 37 size 29 OK
+adjoint box 7 38 size 30 OK
+adjoint box 7 39 size 31 OK
+adjoint box 7 40 size 32 OK
+PASS
+exit 0
+
+$ python -B real67_edges.py
+41, zero slack ((1, 1, 2), (2, 2, 4), (4, 4, 8), (8, 8, 16), (16, 8, 24), (16, 8, 17), (24, 17, 41))
+41, zero slack ((1, 1, 2), (2, 2, 4), (4, 4, 8), (8, 8, 16), (8, 8, 9), (16, 16, 32), (32, 9, 41))
+41, zero slack ((1, 1, 2), (2, 2, 4), (4, 4, 8), (8, 8, 16), (8, 8, 9), (16, 9, 25), (25, 16, 41))
+41, zero slack ((1, 1, 2), (2, 2, 4), (4, 1, 5), (5, 4, 9), (9, 9, 18), (18, 18, 36), (36, 5, 41))
+41, zero slack ((1, 1, 2), (2, 2, 4), (4, 1, 5), (5, 4, 9), (9, 9, 18), (18, 5, 23), (23, 18, 41))
+41, prime 127 full evaluation and coefficient ranks 42 42
+41, prime 257 full evaluation and coefficient ranks 42 42
+43 monomial chain verified
+exit 0

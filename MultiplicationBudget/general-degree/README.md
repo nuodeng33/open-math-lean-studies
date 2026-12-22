@@ -5,6 +5,14 @@ Write $\Delta(m)=m^2-d(m)$. A lower bound on $\Delta$ is an obstruction to appro
 
 ## The real boundary at six, seven and eight products
 
+[Degree by degree at six and seven products](REAL-SPECTRA-67.md).
+At six, every real target of each positive degree through 28 and of
+degree 30 can be evaluated exactly. At seven this holds through 40
+and at 42. There is no output at 29 or 31 with six products.
+Seven products allow individual outputs at 43 but no open image
+there. The real density questions at 32 with six products and at
+41 and 44 with seven products are distinguished throughout.
+
 [Translations and the cubic test](AFFINE-PREFIX.md) determine the
 effect of input changes for the earlier four-product example.
 All translates give real maxima $6,12,22$, with exact attainment
