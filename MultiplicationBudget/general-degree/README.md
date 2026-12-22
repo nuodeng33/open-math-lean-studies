@@ -74,6 +74,14 @@ The [reverse construction](COMMON-LABEL.md) uses one 49-dimensional
 incidence of two degree-44 outputs for all three lower charts,
 the seven-product family and, with six extra scalars, history 39.
 
+[A uniform obstruction at large quartic coefficient](BETA-SURROGATES.md)
+uses every degree-44 target. On expanding sets of probes all three
+lower charts can attain the individual polynomials with either
+octic sign, yet the simultaneous five-product losses stay bounded
+away from zero. The obstruction to the conditioned lift survives
+resequencing all sufficiently large quartic coefficients at a
+general target.
+
 ## Exact degrees at a fixed budget
 
 The main question is the exact real same-degree boundary for arbitrary
