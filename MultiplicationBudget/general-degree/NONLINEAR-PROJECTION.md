@@ -6,8 +6,8 @@ Let $X=\mathbb A^N$ be its active target in degree $n$, so
 $N=n-5$, and the weights are $2,3,\ldots,n-5,n-3$.
 Let $K=\mathbb C(X)$ and $L$ the function field of a **single**
 generic inverse. At six this is the ordered chart. At seven
-and eight history 39 it is the polar chart. The full seven-gate
-ordered statement follows below as well.
+and eight history 39 it is the polar chart. The full ordered statements at both
+44 and 56 (history 39) follow below as well.
 
 Let $P:X\dashrightarrow\mathbb A^s$ be a dominant rational map
 with $s<N$, and set
@@ -157,39 +157,50 @@ coordinates when checking the first hypothesis.
 
 ## 2. How much of the splitting fields can be shared
 
-At 44 use the [full action on ordered inverses](TERMINAL-MONODROMY-44.md)
+At 44 use the [full action on ordered inverses](TERMINAL-MONODROMY-44.md).
+At 56 consider the [corresponding action for history 39](LABEL-WALLS39.md).
+At both degrees write
 $$
-                G=D_8^M\rtimes S_M,\qquad M\ge41 .
+               G=D_8^M\rtimes S_M
 $$
-Here $M$ counts unlabelled solutions and $D_8$ has order eight.
-In this full group the projected-data extension $K_*$ leaves at
-least the subgroup
+with $M\ge41$ at 44 and $M\ge53$ at 56. Here $M$ counts unlabelled
+solutions, and $D_8$ has order eight.
+
+**Full splitting-field result.** Under either hypothesis of §1,
+adjoining $K_*$ preserves **all of $G$**, even with every ordering
+of positions and inputs. In particular the complete splitting
+field is linearly disjoint from $K_*$ over $K$.
+
+Indeed, besides the finite fold use the two label walls, one for
+collision of the two positions and one for a single input pair
+escaping with limiting direction $X$. The [tangent-field calculation](LABEL-TANGENCY.md)
+on each of them gives precisely the two properties used in
+§1. These are homogeneity and the absence of nonpositive weight
+polynomial tangent fields except scalar multiples of Euler.
+Hence the proof of projection dominance, including the equality
+case of (1), applies to all three divisors. The corresponding
+inertias survive over $K_*$. On unlabelled blocks, conjugates
+of the finite fold generate $S_M$. The two other inertias are
+supported in one block each. Conjugate them into the same block.
+One reflection exchanges the positions and the other exchanges
+one pair of inputs. They generate $D_8$. Conjugate to every
+block to get $D_8^M$ and then the entire group. The passive
+extension of §1 works verbatim.
+
+The [normal closure of just the finite fold](FOLD-39.md#5-exact-normal-closure-of-the-finite-fold-including-labels)
+in this group is the smaller subgroup
 $$
   G_0=\ker\left(G\longrightarrow D_8^{\rm ab}\right),
-  \qquad (g_1,\ldots,g_M;\pi)\longmapsto\prod_i [g_i] .             \tag{2}
+  \qquad (g_1,\ldots,g_M;\pi)\longmapsto\prod_i [g_i] .              \tag{2}
 $$
-In particular even the **ordered** inverse degree at 44 is
-unchanged. When $n=32$, for the joint three-chart extension with group
-$W_a\times S_b\times W_c$, at least
-$W_a^+\times S_b\times W_c^+$ remains. In both cases the full
-splitting field can share with $K_*$ at most an elementary
-abelian quotient of order four. The claim concerns the
-possible common field. It does not assume the two residual
-characters are independent over $K_*$.
-
-For (2), the ordinary finite fold exchanges two blocks and
-only those, without other simultaneous label changes, by the
-cited fold theorem. Its order is two and the labels within
-the two blocks are paired inversely. Conjugating identifies
-one such element with a pure transposition. Its normal
-closure contains every pure permutation and each product of
-$g$ at one coordinate with $g^{-1}$ at another. Commuting two
-of these latter elements with just one index shared gives
-every commutator on that index. These generators give exactly
-(2), as is seen first on the abelianized coordinates and then
-on their kernel. At 32 use the three distinct finite fold
-inertias, as in the joint proof. The same projection theorem
-applies separately to all three hypersurfaces.
+The same group calculation applies at 44. For a general dominant
+rational map whose restriction to the fold is dominant, (2)
+alone is guaranteed by this fold argument. At 32 apply §1
+to the three distinct finite fold hypersurfaces. As in the
+[joint proof](../degree32/function-field-abc/JOINT-MONODROMY-15/README.md),
+at least $W_a^+\times S_b\times W_c^+$ of $W_a\times S_b\times W_c$
+survives. Here a common elementary abelian quotient of order
+at most four is left open by the three finite folds.
 
 There is a useful stronger form. For $G=A^r\rtimes S_r$ with
 $A$ equal to $D_8,C_2$ or the trivial group, put
@@ -211,10 +222,10 @@ alternating group by simplicity and the group orders, hence
 kills the normal closure. Transitivity uses the freedom to
 alter a chosen block and compensate on another.
 
-Consequently at 44 even after adjoining $K_*$ one may interleave
-arbitrary radical towers and arbitrary steps of degree at most
-40 and still retain the full individual ordered and unlabelled
-degrees. Indeed a step of index below $M$ preserves $P_M$ by
+Consequently at 44 or 56 (history 39) even after adjoining
+$K_*$ one may interleave arbitrary radical towers and arbitrary
+steps of degree at most 40 or 52 respectively and still retain
+the full individual ordered and unlabelled degrees. Indeed a step of index below $M$ preserves $P_M$ by
 the subgroup bound, and a solvable normal extension preserves
 it by perfectness. Apply this successively. At six the corresponding
 uniform bound is 28, since the [axis orbits](READOUT-RIGIDITY.md#2-the-only-common-quadratic-of-the-directions)
@@ -223,7 +234,7 @@ contributes sixteen different octic directions. At B and C
 the cubic orbit contributes 29. These are bounds on distinct
 unlabelled blocks.
 
-## 3. Two-way application at 44 and 32
+## 3. Two-way applications and towers
 
 In addition to §1 assume $P:44\to32$ has geometrically integral
 generic fibers on the active **target** space, or equivalently
@@ -231,15 +242,33 @@ that $k$ is relatively algebraically closed in $K$.
 This holds, for example, for coordinate projection after
 invertible triangular polynomial changes, including truncated
 formal powers and logarithms with invertible linear part.
-Then base change from $k$ to $K$ preserves the full joint
-lower group. By (2), adjoining the **whole** upper splitting
-field can cut the lower group only by an abelian quotient.
-Thus the product of the three lower perfect subgroups still
-acts. This leaves each lower ordered inverse degree intact,
-even under the subsequent steps of degree at most 28 above.
-Conversely all lower solutions taken together are already
-algebraic over the projected data, so §2 applies to the upper
-solutions without this additional relative-closure assumption.
+Base change from $k$ to $K$ then preserves the full joint
+lower group. All three lower charts together give a splitting
+field contained after base change in $K_*$. By §2 the joint group
+of upper and lower inverses is the **direct product**
+$$
+          (D_8^{M_{44}}\rtimes S_{M_{44}})
+                        \times W_a\times S_b\times W_c .
+$$
+Thus adjoining even the complete upper solution list with all
+its labellings leaves the entire joint lower group unchanged.
+In the other direction preservation of the full upper group
+does not require geometric integrality of projection fibers.
+
+The same proof applies to $56\to32$ and $56\to44$ for history
+39 as the upper chart. In particular take successive projections
+$56\to44\to32$ each meeting the two requirements (one of the
+two hypotheses of §1, plus geometrically integral generic fibers).
+The combined group has **all five independent factors**, the
+56 wreath product, the 44 wreath product, and the three 32 groups.
+Indeed the lower pair already has its product group and is
+algebraic over the target of degree 44. Passing from this target
+to the 56 target preserves its group by regularity of the
+extension. Apply §2 at 56 to separate it from the remaining
+factor. This uses only the two consecutive projections. No
+weighted-degree bound on the composite is needed.
+The small-degree restrictions of §2 work separately for each
+factor even when every other list has been adjoined.
 
 For example, no recipe taking finitely many algebraic choices
 over the projected degree-32 coefficients, all degree-44 input
@@ -253,10 +282,34 @@ No matching of intermediate spaces is required.
 
 ## 4. Real consequences and scope
 
-If a smooth separating patch of an actual open gap belongs to
-one of the finite fold hypersurfaces in §1, every projection
-covered by that section has full differential on a dense
-open subpatch of the wall. A smooth real open piece of an
+**Real counts at fixed lower data.** Let $P$ be a real projection
+as in §1 from degree 44 or 56 (history 39). For **each** of the
+two label walls, there is a nonempty open set of values of $P$
+such that within every such fiber the number of genuine real
+unlabelled inverse orbits takes two consecutive values on open
+pieces. In particular all the projected algebraic and real data
+can stay identical while the parity changes. The two open sets
+for the two walls need not coincide.
+
+Take a real general boundary parameter on the relevant wall.
+At 44 use [the collision](COLLISION.md) and [the single-input wall](SIGNATURE.md).
+At 56 use [the corresponding count](LABEL-WALLS39.md#4-the-marking-limits-inertia-and-real-count).
+In the first case the sign of the position spacing squared
+changes, and on the second one real pair changes to a conjugate
+pair. Use the real boundary charts throughout. In each case the unique
+changing orbit is genuine on just one side. All other orbits
+have locally constant real type, including all possible escapes
+by the cited wall analyses. The real smooth patch is Zariski
+dense in its wall, so the restricted map is submersive somewhere
+there by §2. In a neighborhood the projection coordinates and
+a local defining function of the wall can thus be independently
+prescribed. This proves the count assertion, with the same
+pair of counts on a small enough patch.
+
+**Gap boundaries.** If a smooth separating patch of an actual
+open gap belongs to one of the finite fold hypersurfaces in §1
+or either label wall of §2, every projection covered by §1 has
+full differential on a dense open subpatch of the wall. A smooth real open piece of an
 irreducible hypersurface is Zariski dense. At each such point
 a curve **within the projection fiber** crosses from the
 cheaper chamber to the expensive one. In fact the ambient
@@ -264,8 +317,10 @@ and restricted differentials are both onto, leaving a kernel
 direction transverse to the wall. Thus even full knowledge
 of the projected input and all its inverse solutions cannot
 tell which of these two real costs occurs along that fiber.
-This statement requires an exposed finite wall. It does not
-supply one or rule out gaps bounded only by escaping solutions.
+The unit changes need not be from zero to one. This last
+statement on costs requires an exposed wall and provides no
+such exposure. At 56 contributions from other histories must
+also be controlled.
 
 In particular (1) here and the [readout-direction obstruction](READOUT-TRANSFER.md)
 are different tests. This theorem allows changes that move
