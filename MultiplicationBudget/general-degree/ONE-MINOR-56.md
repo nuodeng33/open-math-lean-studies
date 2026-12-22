@@ -18,9 +18,11 @@ TWO-MINORS-56.
 real closure of history 48. In particular the entire space
 $N+\Pi_{25}$ belongs to this one closure. This includes
 $(S^2+F)^4+\Pi_{41}$ for every centered monic seven $S$ and
-$F\in\Pi_4$. The stronger statement with the full remainder $\Pi_{46}$
-in place of $\Pi_{41}$, and other real consequences, follow
-in §6. The condition imposes no further real-root test.
+$F\in\Pi_4$. There is no further real-root test. See §6 for the
+stronger degree-46 conclusion.
+On a dense relatively open subset of $H=0$ there is a neighborhood
+in the full space lying in this closure. All targets in that
+neighborhood with $H\ne0$ admit regular exact programs of 48.
 
 The order of the limits matters. We couple the positive number
 $L$ of TWO-MINORS-56 to the signed number $e$ of TWIN-X by
@@ -86,7 +88,7 @@ by $-2(a_2-a_1)\beta_0 e^3$ with $\beta_0$ the tenth-row shape
 coefficient up to sign as in TWIN-X. This gives genuine products
 with the same first five spaces and the required pivot history.
 
-## 2. Four certified common shapes
+## 2. Six certified common shapes
 
 At zero the coefficient array of a scaled half-difference is
 $$
@@ -121,7 +123,7 @@ $$
           \chi=\operatorname{sgn}(\ell\lambda_2).
 $$
 Run [one_minor_56.py](one_minor_56.py) with
-[the four proposals](one-minor-seeds.txt) and the local
+[the six proposals](one-minor-seeds.txt) and the local
 [twin_x.py](twin_x.py). It imports the dual-number class and
 ordinary quotient, then forms the modified equations by convolution.
 With 384-bit balls and six midpoint Newton proposals it checks
@@ -129,10 +131,10 @@ a contraction in maximum norm on a closed box of radius $2^{-108}$.
 The midpoint preconditioned center step has norm less than one
 eighth the radius and the derivative of the fixed point map has
 norm below $1/8$ on the whole box. It also checks the eliminated
-pivots, both $\lambda_i$, $\ell$ and $|\mu|>1$.
-The following signs are certified. The two rows in each group
-give different shapes with the same two required positions treated
-by the common prefix construction.
+pivots, both $\lambda_i$, $\ell$ and the following signs.
+In the first table $|\mu|>1$ in both rows. In the second table
+we use two pairs of rows with opposite signs of $\lambda_1\rho$.
+See [the run log](one-minor-56-replay.txt).
 $$
  \begin{array}{c|c|c}
  \operatorname{sgn}(\lambda_1\lambda_2)&
@@ -143,9 +145,11 @@ $$
  \qquad
  \begin{array}{c|c|c}
  \operatorname{sgn}(\lambda_1\lambda_2)&
- \operatorname{sgn}(\mu\chi)&\operatorname{sgn}(\lambda_1\rho)\\\hline
+ \operatorname{sgn}(\mu\chi-1)&\operatorname{sgn}(\lambda_1\rho)\\\hline
  +&+&-\\
- +&-&-
+ +&-&-\\
+ +&+&+\\
+ +&-&+
  \end{array}                                                       \tag{4}
 $$
 
@@ -277,7 +281,8 @@ infinity and the other to negative infinity, since $|\mu|>1$
 and $p_*,b_*$ are nonzero. Each shape therefore solves every
 ordinary $F$.
 
-**Negative $k_*$.** Use the second group. Choose the sign of $J$
+**Negative $k_*$.** Fix either sign of $\lambda_1\rho$ and
+use the two rows having that sign in the second group. Choose the sign of $J$
 so that
 $$
             \operatorname{sgn}J=\chi\operatorname{sgn}((1-x)\omega).
@@ -373,13 +378,13 @@ Use
 $$
           s/\rho=2c\beta\,\mu J(1-x)/((\Gamma_1+\Gamma_2)\rho).
 $$
-For $k_*<0$ the two solves from opposite ends likewise give
-opposite sides whenever $p_*b_*<0$. Indeed (9) gives
+For $k_*<0$ use only the interval starting from zero. Both signs
+of $\lambda_1\rho$ solve for every ordinary $F$ there. By (9),
 $\operatorname{sgn}(s/\rho)=
  \operatorname{sgn}(c\beta\lambda_1\rho\omega)$ and
-$\omega$ has opposite signs on the two selected branches.
+$\omega$ always has the sign of $p_*$ on this interval.
 
-Consequently in these regions each such datum has an ordinary
+Consequently each such datum has an ordinary
 open neighborhood in the full centered space contained in the
 closure. All nearby outputs off $H=0$ are realized by regular
 exact programs of 48 on the corresponding side. To see this,
@@ -446,3 +451,88 @@ test at 384 bits, radius $2^{-100}$, center step below one
 eighth the radius and derivative norm below $2^{-64}$.
 See [both runs](one-minor-56-replay.txt). No sign or existence
 claim depends on decimal inspection of the roots.
+
+## 8. A common neighborhood for all four low coefficients
+
+The sign argument gives a little more than analytic local
+inversion at regular roots. In this section require on $H=0$
+only
+$$
+   apc\beta\ne0,\qquad c(A_4+S_5a)-aC_{11}\ne0,                     \tag{13}
+$$
+and one excluded scalar value of $F$. Namely let $F_0$ be the
+limit of the right side of (8) at 1 for $k_*>0$. For $k_*<0$
+use its common limit at the upper endpoint of the positive
+interval from zero in §4. Require $F\ne F_0$.
+This allows $b_*=0$ and critical values strictly crossed by the
+one-variable test.
+
+For every fixed $(N_7,\ldots,N_{54})$ satisfying these conditions
+there is a **single open neighborhood of this block** on which
+**every** choice of $N_6,N_5,N_4,N_3$ lies in the joint tilted
+closure. All the targets there with $H\ne0$ are attained exactly.
+The first four rows being varied are completely unrestricted,
+including simultaneous unbounded variations. In particular
+throughout this neighborhood there is no tilted gap to project.
+No horizontal history enters this assertion.
+
+Here is a proof which also handles multiple scalar roots.
+Choose a desired side of $H=0$. In §4 for $k_*>0$, choose
+one of the two intervals and the sign of $J$ with the required
+infinite end. The two intervals give opposite signs of $s/\rho$.
+When $b_*=0$ the infinite end on $x>1$ still works, since
+$J^2\sim k_*/x$ and the unbounded term grows like $\sqrt{x}$.
+For $k_*<0$ use the positive interval starting at zero and
+the pair of rows giving the required side. In either case
+there is **one fixed shape and a compact subinterval**
+$[x_1,x_2]$ of the admissible open interval on which the two
+endpoint values straddle $F$ strictly. On this subinterval
+all signs and denominators stay valid. We may take the
+subinterval as close to a sign-changing root as desired,
+since the algebraic branch is nonconstant.
+
+Use the triangular coordinates of TWO-MINORS-56 §1 with
+the raw $w$ used here. Use $H$ in place of $d$ and $F$ in
+place of $w$, both permissible by (13). Call the other 53
+coordinates $y$. For each $x$ in the subinterval construct
+the point with the given $y$, $H=0$ and $F$ prescribed by
+the right side of (8). Thus (5)–(7) hold identically, and
+the analytic maps of §3 are available *before* inverting (8).
+For each fixed $x$, the map of $(y,e)$ to the 53 output
+coordinates and the output determinant, at $e=0$, has
+derivative of block form
+$$
+              \begin{pmatrix} I_{53}&*\\0&\partial_e H\end{pmatrix}.
+$$
+The numerator in (10) is independent of $F$ and $x$.
+The derivative stays invertible uniformly on the interval.
+The implicit solves agree for nearby $x$ by uniqueness near
+the initial controls. More explicitly use the inverse of
+the displayed matrix at the initial controls to precondition
+the equation for each $x$. Continuity and compactness give
+a common small ball of increments on which the fixed point
+map is a contraction and a common neighborhood of output
+data. The solved $e$ is on the permitted side by (10).
+The remaining output coordinate varies continuously in $x$.
+Its endpoint values still straddle the required nearby one,
+so the intermediate value theorem finishes the construction.
+It gives an actual program when $H\ne0$, with no regularity
+claim in the multiple-root case. At $H=0$ use the closed result.
+The same argument on the other side gives a full neighborhood
+at every point under the stated tests.
+
+Finally the tests in this section involve only rows 19 and
+above. Near any chosen block starting at row seven,
+[SIXTH-PATHS](SIXTH-PATHS.md) covers all sufficiently large
+$|N_6|$ uniformly, independently of the other three low rows.
+On the remaining bounded range of $N_6$,
+[LOW-PLANE-56](LOW-PLANE-56.md) covers the exterior of one
+common box in those three rows. Apply the preceding argument
+at each point of the compact box of all four entries.
+A finite subcover and the intersection of the corresponding
+high neighborhoods prove the assertion.
+
+The choice of a high neighborhood matters. A proof covering
+a dense relative subset of one hypersurface alone does not
+show that these neighborhoods fill the space of all high
+blocks. In particular this argument does not settle $d(8)$.

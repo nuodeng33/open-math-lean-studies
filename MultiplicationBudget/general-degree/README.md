@@ -34,6 +34,11 @@ the two scales. The whole locus $A_6 C_{12}=A_5 C_{13}$
 is covered in 48, including all $S^8+\Pi_{46}$ and $W^2+\Pi_{25}$
 for monic bases of degrees 7 and 28. This leaves nonzero
 determinants of both signs to consider.
+[Six real shapes](ONE-MINOR-56.md#5-crossing-the-determinant)
+give two-sided coverage near a dense relative open subset
+of that hypersurface. The same high neighborhood works for
+the [whole four-dimensional low fiber](ONE-MINOR-56.md#8-a-common-neighborhood-for-all-four-low-coefficients),
+even at some critical scalar values.
 
 [Typical minimum costs](TYPICAL-COST.md) isolate the three possible
 extra costs. [Worst approximation on the unit sphere](WORST-ERROR.md)
@@ -346,6 +351,11 @@ the two scales. The whole locus $A_6 C_{12}=A_5 C_{13}$
 is covered in 48, including all $S^8+\Pi_{46}$ and $W^2+\Pi_{25}$
 for monic bases of degrees 7 and 28. This leaves nonzero
 determinants of both signs to consider.
+[Six real shapes](ONE-MINOR-56.md#5-crossing-the-determinant)
+give two-sided coverage near a dense relative open subset
+of that hypersurface. The same high neighborhood works for
+the [whole four-dimensional low fiber](ONE-MINOR-56.md#8-a-common-neighborhood-for-all-four-low-coefficients),
+even at some critical scalar values.
 
 [Typical minimum costs](TYPICAL-COST.md) identify the largest
 cost seen on an open set at each boundary degree with the least

@@ -124,11 +124,12 @@ def verify(line):
         "mu",
         mu.str(8),
     )
-    assert abs(mu) > 1
+
     if a * b < 0:
+        assert abs(mu) > 1
         return -1, cs, sign((g + h) * rho)
     assert a * b > 0
-    return 1, sign(mu * cs), sign(rho * a)
+    return 1, sign(mu * cs - 1), sign(rho * a)
 
 
 if __name__ == "__main__":
@@ -136,6 +137,14 @@ if __name__ == "__main__":
     signatures = [verify(line) for line in rows]
     print("signatures", signatures)
     assert all(
-        q in signatures for q in [(-1, 1, -1), (-1, -1, 1), (1, 1, -1), (1, -1, -1)]
+        q in signatures
+        for q in [
+            (-1, 1, -1),
+            (-1, -1, 1),
+            (1, 1, -1),
+            (1, -1, -1),
+            (1, 1, 1),
+            (1, -1, 1),
+        ]
     )
     print("PASS")

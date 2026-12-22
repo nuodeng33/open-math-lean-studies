@@ -140,11 +140,13 @@ def proof(raw):
     mu = (g + h) / (g - h)
     csg = sign((g - h) * b2)
     rho = box[2]
-    assert abs(mu) > 1 and lips < B(2) ** -64
+    assert lips < B(2) ** -64
+    if a * b2 < 0:
+        assert abs(mu) > 1
     flags = (
         (-1, csg, sign((g + h) * rho))
         if a * b2 < 0
-        else (1, sign(mu * csg), sign(rho * a))
+        else (1, sign(mu * csg - 1), sign(rho * a))
     )
     print("lambda, Gamma, mu, rho", *[float(k) for k in (a, b2, g, h, mu, rho)], flags)
     return flags
@@ -159,6 +161,14 @@ if __name__ == "__main__":
     lines = Path(__file__).with_name("one-minor-seeds.txt").read_text().splitlines()
     signatures = [proof(line.split()) for line in lines]
     assert all(
-        q in signatures for q in [(-1, 1, -1), (-1, -1, 1), (1, 1, -1), (1, -1, -1)]
+        q in signatures
+        for q in [
+            (-1, 1, -1),
+            (-1, -1, 1),
+            (1, 1, -1),
+            (1, -1, -1),
+            (1, 1, 1),
+            (1, -1, 1),
+        ]
     )
     print("PASS")
