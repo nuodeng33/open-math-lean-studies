@@ -33,3 +33,7 @@ python Monograph/Lean/check.py --lean lean
 [连接层](Legacy4371/Connections/README.zh.md) 保持原件 LocalConvexity.lean 不变，对 16 个新增模块、算术原件和审计模块重复构建及重放。124 条具名证明含原来 7 条。456 个常量接受白名单检查。已核对 [连接证据](Legacy4371/Connections/AUDIT.json) 中每个文件、原算术模块与核心源码指纹之间的关系。
 
 01-30、01-31 的精确部分、01-D、01-ABC 输出覆盖和 01-30-Q 已由[第二批独立数学审查](Audit/FOUNDATIONS_REFEREE.zh.md) 核对。第三批增加同次与全输出比较、开像和完整秩、Taylor32、D(6) 和五门、一般预算及跨预算连接。这些新增结果仍需第三、四关。不得由覆盖选定依赖闭包推断整部第一章、全部历史证明或原猜想已经完成。
+
+## 第一章定量补证
+
+[Refinements](Refinements/README.zh.md) 复用已验证的 4.37.1 核心，按目标闭立方分别给出残差分子 117354 和 2136 的原稿上界、预条件器精确范数、收缩、位移和原六门程序连接。逐行核对保持两组 33 维原数据，未改动旧工程。定量包的公理与重放单列。核心补审范围和未迁原件见[第三关记录](Audit/FOUNDATIONS_EXTENDED_REFEREE.zh.md)。
