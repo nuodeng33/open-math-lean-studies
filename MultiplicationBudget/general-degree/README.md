@@ -281,6 +281,13 @@ proposed restriction to 0 and 4 while preserving the observed
 convexity through this range. The same trial rule gives
 $d_{\rm alg}(15)\ge200$. These are statements about open images.
 
+[Moving the intermediate heads](MOVING-BLOCKS.md) gives open images
+at degrees $228,256,288,320,354,390,432$ for budgets 16 to 22.
+The first and fifth values exclude both endpoints of the initially
+observed degree line $32m-288$ as algebraic maxima. The remaining
+equal increments are among constructions, with no matching upper
+bounds asserted here.
+
 [Transferring fold normals](FOLD-TRANSFER.md) keeps the first
 five products at 32 and 44. Matching the fifth product's normal
 functional gives sharp agreement through coefficient 13. Freeing
