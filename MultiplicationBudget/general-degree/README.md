@@ -7,6 +7,13 @@ Write $\Delta(m)=m^2-d(m)$. A lower bound on $\Delta$ is an obstruction to appro
 
 [六门与七门实稠密性的独立判定](STATUS-67.zh.md) is a short guide in Chinese.
 
+[A cubic remainder test](QUARTIC-POWERS-67.md) gives a local exact
+program in every direction $P$ with $[X^3]\big(P\bmod Q\big)\ne0$ at $Q^8$
+for six products and at $Q^{11}$ for seven. It bounds the possible
+missed volume fraction at these points, with explicit exponents.
+The [two integer checks](QFACE-CERTIFICATE.md) cover 1,746 closed
+squares at six and 963 at seven.
+
 [Density one at eighth powers of quartics](NEGATIVE-A-32.md) proves
 that near every such center almost every direction has an open cone
 of exact six-product programs. The proof uses a negative real root

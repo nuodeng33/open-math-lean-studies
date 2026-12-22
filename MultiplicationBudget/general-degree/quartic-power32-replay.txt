@@ -1,0 +1,31 @@
+$ python -B quartic_power32.py
+five closed faces covered 843 squares
+sign 1 face 0 count 170 max ratio per billion 998617835 minimum h,v margins in units of 2^-50 85060709337874 171244971355136
+sign 1 face 1 count 131 max ratio per billion 999419253 minimum h,v margins in units of 2^-50 358437713197203 98032069696132
+sign 1 face 2 count 256 max ratio per billion 997510472 minimum h,v margins in units of 2^-50 124300366931302 205070257903707
+sign 1 face 3 count 158 max ratio per billion 999652796 minimum h,v margins in units of 2^-50 150573270698807 69173197674524
+sign 1 face 4 count 128 max ratio per billion 998844890 minimum h,v margins in units of 2^-50 33392221242741 365536956040443
+five closed faces covered 903 squares
+sign -1 face 0 count 128 max ratio per billion 999799844 minimum h,v margins in units of 2^-50 29511230267033 83344581468088
+sign -1 face 1 count 137 max ratio per billion 996348246 minimum h,v margins in units of 2^-50 145482648789148 4134084520597
+sign -1 face 2 count 256 max ratio per billion 999387013 minimum h,v margins in units of 2^-50 170347836092 46775079510735
+sign -1 face 3 count 251 max ratio per billion 999931539 minimum h,v margins in units of 2^-50 19262077851156 266701131725528
+sign -1 face 4 count 131 max ratio per billion 999240936 minimum h,v margins in units of 2^-50 46264355128504 262591005885829
+all 1746 integer tests passed
+exit 0
+
+$ python -B quartic_power32.py --trap
+five closed faces covered 843 squares
+sign 1 face 0 count 170 max ratio per billion 998617835 minimum h,v margins in units of 2^-50 85060709337874 171244971355136
+sign 1 face 1 count 131 max ratio per billion 999419253 minimum h,v margins in units of 2^-50 358437713197203 98032069696132
+sign 1 face 2 count 256 max ratio per billion 997510472 minimum h,v margins in units of 2^-50 124300366931302 205070257903707
+sign 1 face 3 count 158 max ratio per billion 999652796 minimum h,v margins in units of 2^-50 150573270698807 69173197674524
+sign 1 face 4 count 128 max ratio per billion 998844890 minimum h,v margins in units of 2^-50 33392221242741 365536956040443
+five closed faces covered 903 squares
+sign -1 face 0 count 128 max ratio per billion 999799844 minimum h,v margins in units of 2^-50 29511230267033 83344581468088
+sign -1 face 1 count 137 max ratio per billion 996348246 minimum h,v margins in units of 2^-50 145482648789148 4134084520597
+sign -1 face 2 count 256 max ratio per billion 999387013 minimum h,v margins in units of 2^-50 170347836092 46775079510735
+sign -1 face 3 count 251 max ratio per billion 999931539 minimum h,v margins in units of 2^-50 19262077851156 266701131725528
+sign -1 face 4 count 131 max ratio per billion 999240936 minimum h,v margins in units of 2^-50 46264355128504 262591005885829
+all 1746 integer tests passed
+exit 0

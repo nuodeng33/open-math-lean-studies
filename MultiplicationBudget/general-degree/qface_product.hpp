@@ -1,0 +1,62 @@
+// Slots 4i+k denote Z^i U^k, with U^4 = AA U^2 + BB U + CC.
+// Every input length here is 1 modulo 4.
+struct Poly {
+  int n;
+  Scalar a[D]{};
+  explicit Poly(int q = 0) : n(q) {}
+  Scalar &operator[](int j) { return a[j]; }
+  const Scalar &operator[](int j) const { return a[j]; }
+  Poly &add(const Poly &q, Scalar s = 1) {
+    n = bigger(n, q.n);
+    for (int j = 0; j <= q.n; j++)
+      a[j] += s * q[j];
+    return *this;
+  }
+};
+Scalar AA, BB, CC;
+inline Poly mul(const Poly &a, const Poly &b) {
+  if (a.n + b.n >= D || b.n % 4) {
+    failed = true;
+    return Poly(0);
+  }
+  Poly o(a.n + b.n);
+  for (int i = 0; i <= a.n; i++) {
+    int end = b.n;
+    for (int j = 0; j <= end; j += 4) {
+      Scalar v0 = a[i] * b[j];
+      o[i + j] += v0;
+      if (j == end)
+        break;
+      Scalar v1 = a[i] * b[j + 1], v2 = a[i] * b[j + 2], v3 = a[i] * b[j + 3];
+      int k = i + j;
+      switch (i % 4) {
+      case 0:
+        o[k + 1] += v1;
+        o[k + 2] += v2;
+        o[k + 3] += v3;
+        break;
+      case 1:
+        o[k + 1] += v1;
+        o[k + 2] += v2;
+        o[k + 1] += AA * v3;
+        o[k] += BB * v3;
+        o[k - 1] += CC * v3;
+        break;
+      case 2:
+        o[k + 1] += v1;
+        o[k] += AA * v2 + BB * v3;
+        o[k - 1] += BB * v2 + CC * v3;
+        o[k - 2] += CC * v2;
+        o[k + 1] += AA * v3;
+        break;
+      case 3:
+        Scalar r = v1 + AA * v3;
+        o[k - 3] += CC * r;
+        o[k - 2] += BB * r + CC * v2;
+        o[k - 1] += AA * r + BB * v2 + CC * v3;
+        o[k] += AA * v2 + BB * v3;
+      }
+    }
+  }
+  return o;
+}

@@ -1,0 +1,72 @@
+$ python -B quartic_power_check.py 32 --jobs 5 --progress
+Verified closed cover 1746 cells
+50 checked
+100 checked
+150 checked
+200 checked
+250 checked
+300 checked
+350 checked
+400 checked
+450 checked
+500 checked
+550 checked
+600 checked
+650 checked
+700 checked
+750 checked
+800 checked
+850 checked
+900 checked
+950 checked
+1000 checked
+1050 checked
+1100 checked
+1150 checked
+1200 checked
+1250 checked
+1300 checked
+1350 checked
+1400 checked
+1450 checked
+1500 checked
+1550 checked
+1600 checked
+1650 checked
+1700 checked
+face 0 298 max steps 4 max ratio x 1e8 at most 99997465
+face 1 268 max steps 3 max ratio x 1e8 at most 99969665
+face 2 512 max steps 3 max ratio x 1e8 at most 99975952
+face 3 409 max steps 3 max ratio x 1e8 at most 99953081
+face 4 259 max steps 3 max ratio x 1e8 at most 99925191
+All 1746 arbitrary precision tests passed
+exit 0
+
+$ python -B quartic_power_check.py 44 --jobs 5 --progress
+Verified closed cover 963 cells
+50 checked
+100 checked
+150 checked
+200 checked
+250 checked
+300 checked
+350 checked
+400 checked
+450 checked
+500 checked
+550 checked
+600 checked
+650 checked
+700 checked
+750 checked
+800 checked
+850 checked
+900 checked
+950 checked
+face 0 128 max steps 3 max ratio x 1e8 at most 99936908
+face 1 323 max steps 3 max ratio x 1e8 at most 99974923
+face 2 256 max steps 3 max ratio x 1e8 at most 99911869
+face 3 128 max steps 2 max ratio x 1e8 at most 98472454
+face 4 128 max steps 2 max ratio x 1e8 at most 99769778
+All 963 arbitrary precision tests passed
+exit 0
