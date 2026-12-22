@@ -1,0 +1,32 @@
+# 命题依赖与缺失接口
+
+编号见 [台账](THEOREM_LEDGER.md)。箭头表示证明所需的输入方向。只有第六章的实线逻辑链在本目录有新的内核结果，其他关系是从固定稿提取的待核对证明路线。研究稿目录缩写见 [计划](MONOGRAPH_PLAN.md)。
+
+## 第六章的输入边界
+
+`Monograph/Lean/LocalConvexity.lean` 只依赖 `Std`。以下输入均为显式条件，未将缺口存在性、跨预算传递或局部凸性写作既定事实。
+
+|`Inputs` 字段|来源与构造|尚需连接|
+|---|---|---|
+|maximum|G TYPICAL-COST §1，L MultiplicationDichotomy 的六门特例|以精确次数为索引定义相对闭包和补集。用 $2^m$ 界及非空性证明最大值属于集合。|
+|covered20、covered30|G TWO-HOLES、01-30|所有目标都有精确程序，推出相对闭包的补集为空。|
+|covered42、covered55|G SEVEN-42、EIGHT-55|分别给出任意实 42、55 次目标的七、八门程序。|
+|missing31、missing43|01-D 的缺次引理、G SEVEN-FLAG|把次数排除变成相对补集非空。单个无法精确计算的目标不足以推出缺口。|
+|upper|G SYNTHESIS、TYPICAL-COST §2|从 20、32、44、56 四个代数上界推出上方同次实像不稠密，核对升次抵消和递推删枝。|
+
+`06-B → 06-M → 06-D → {06-F, 06-S} → 06-I`，另有 `06-B + 06-D → 06-T`。两条 iff 的逆向证明也保留。证明未使用“可达次数向下封闭”。进一步要从 06-F、06-S 推出猜想，需要真实缺口传递。
+
+## 其余证明链
+
+|链|依赖方向|首要接口或分歧|
+|---|---|---|
+|同次与环境闭包|六门原始程序 → 01-30、缺 31、超过 32 不稠密 → 01-D。32 次小首项邻域 → 01-31 → 01-E。Jacobian 开像 → 01-Z|全输出嵌入要保留到 64 次，不能由 01-E 或 01-Z 反推 32 次实同次稠密。|
+|A、B 与 C|原始门 → 规范形与有理逆 → 纤维。A 位移四行 → 02-Q。B 仿射秩 → 03-R。反射束的完整正规位质量分解 → 历史奇偶算术。|有序与无序、局部守卫和商需分别追踪。03-R 不能替代无穷分区。[B 审计](ABC/B_PARITY_AUDIT.zh.md)|
+|双读出|G MEAN-PAIR、PAIR-CHARTS → 五门的 A、B、C 双读出判据 → 给定同一目标优化分解。PAIR-B-BOUND → 04-B。DROP-FLAG、DROP-B → 04-U|C 要求第五门输入为 12+12，不能混用 16+8。闭包前分别约束两个输出次数。|
+|一般预算|Hernandez 链式构造 → 05-T。Khan 独立输出 → ROBUST-GROWTH、PROB-PACK、LOCAL-FLAG → ENERGY、COST-STABILITY → ROLLING-POOLS 与 SUMSET-WITNESSES → 05-D 的亏损下界。另由 TRANSFER-FRONT → 05-R|WEIGHTED-FOURIER、PIVOT-CONCENTRATION §3 进入抽样链。05-K 的有限筛不充当 05-D 的前提。|
+|八门竞争|EIGHT-FLAGS、PREFIX-56、LOW-NORMAL-SELECTION → 水平与变斜率族 → 06-Q → QUARTIC-COMPETITION §2|先在全约化空间取闭包，再切固定高块。薄历史需单独证明不能填满开放缺口。|
+|一般竞态|半代数局部道路连通和有限性、Hardt 平凡化 → 07-C。坏像严格降维 → 07-G → STABLE-CORE 最小呈现 → PROPER-CORE|有限维空间范数等价不能替代半代数输入。|
+|有效对称模型|谱分解 → 08-R → 08-E 或 08-L → 真实闭像族 → 08-W。逐点开放与尾谱补全 → 08-M|原始权重为零时方向仍保留。商的连续、proper 和连通纤维不保证开放。|
+|矩阵多项式与后继|单调分支、闭区间覆盖、谱有序性、分量闭像 → 08-P → 误差曲线 → CUBIC-MENUS。整数公式与 SPACING → CUBIC-TRANSITION|球面见证至少有一个端点。分块乘积计数仍缺真实映射的乘积开放性和闭像结论。|
+|张量与覆盖|接触与循环符号变化 → 09-B。角度提升与稳定分量 → 09-A → WEIGHTED-CUBE|全局与局部最优分开。整数阈值处用严格超界条件。|
+|有限库与共享成本|MIXED-HORNER + 极限乘积空间强制 → 10-X。Grassmann 紧化和有限线性空间并 → 有限菜单正误差|每个目标可重新选择程序不保证共同程序。ISOLATED-GAPS 的比较模型不能作为原始电路反例。|

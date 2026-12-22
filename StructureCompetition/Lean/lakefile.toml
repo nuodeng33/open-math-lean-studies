@@ -1,6 +1,6 @@
 name = "structure_competition"
 version = "0.1.0"
-defaultTargets = ["StructureCompetition", "Audit"]
+defaultTargets = ["StructureCompetition", "Audit", "MonographABC", "Audit.AxiomsSymmetric"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -17,3 +17,6 @@ name = "StructureCompetition"
 
 [[lean_lib]]
 name = "Audit"
+
+[[lean_lib]]
+name = "MonographABC"

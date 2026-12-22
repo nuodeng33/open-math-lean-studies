@@ -13,12 +13,12 @@ Formalizes:
   convexity of `|·|^t`, Parseval's identity, and `ℓ^t` Minkowski).
 - `opNormHerm : RealNorm (HermMat 𝕜 n)` (operator / spectral norm).
 - Exact Schatten `t`-norm distance from `Y` to `sigLocus 𝕜 n m p` (`B_p`).
-- Exact formulas for `1 ≤ m ≤ n`:
+- Exact formulas for the signature family when `1 ≤ m ≤ n` (effective strategies for `2 ≤ m ≤ n`):
   `(W_inf)^t = 1 - m / n`, `(W_1)^t = 1 - ⌊m / 2⌋ / n`.
 - Strict gap `W_inf = 0 < W_1` at `m = n` under EVERY `RealNorm` (via `NormRobustness.lean`).
 - Operator-norm exact results: for `m < n`, `W_inf = W_1 = 1`; for `m = n`, `W_inf = 0` and
   every menu omitting a signature has `menuErr = 1`.
-- Boundary budgets `m = 1` (`W_inf^t = W_1^t = 1 - 1/n`) and `m > n` (`W_inf = W_1 = 0`).
+- Single-strategy families at the boundary budgets `m = 1` (`W_inf^t = W_1^t = 1 - 1/n`) and `m > n` (`W_inf = W_1 = 0`).
 -/
 
 @[expose] public section

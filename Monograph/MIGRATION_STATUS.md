@@ -1,0 +1,27 @@
+# 版本迁移与复现
+
+## 现有验证范围
+
+|材料|基线|本轮已做|下一条具体义务|
+|---|---|---|---|
+|四分支|[完整 SHA 与来源索引](SOURCE_INDEX.md)|枚举全部 Git 树，读取每个 Markdown 与 Lean 源对象，提取标题、声明和勘误候选；选择首批命题审查|逐条补录剩余原文量词与证明依赖。TSV 的生成不计为数学复核。|
+|MatrixFormal|四树相同，Lean 4.24.0，Mathlib `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`|保留原文件与锁定版本。选七个出口，生成含自身的 114 个不同模块[导入顺序](LEGACY_IMPORTS.md)|在独立副本按顺序迁移。首批处理 MultiplicationChart、Interval、MultiplicationThirty、Degree30Tools。核对私有引用和证书边界。|
+|ABC 历史|S 与 H，R 与 F 下没有 synthesis 目录|见 [迁移清单](ABC/README.md) 与 [奇偶审计](ABC/B_PARITY_AUDIT.zh.md)|保留源 SHA 和修订关系。按局部证书、方程组、原始图分层，不能用算术装配替代几何连接。|
+|高维竞态|F `StructureCompetition/Lean/`，Lean 4.37.1，Mathlib `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`|核对 P0、P1、P2、P3 的关键声明与历史审计；R 与 F 的 INTRINSIC、STABLE-CORE、SYMMETRIC、MATRIX-POLYNOMIAL 四稿无差异|P2 的实际组件连接见专项状态记录。P0、P1 和 P3 的额外前提及遗留空缺见 [未决表](OPEN_PROBLEMS.md)。|
+|第六章条件推论|R 的 TYPICAL-COST §3|新增 [LocalConvexity.lean](Lean/LocalConvexity.lean)，仅用 Lean 4.37.1 自带 Std。Windows 与 WSL Ubuntu 均在各自临时空目录生成 olean，七项声明在 `--trust=0` 下均仅标准三公理。|把 `Inputs` 八个字段分别落实到真实几何对象。安排独立数学审计和盲审。|
+
+全源字面扫描的唯一命中是历史 `ReflectionTenthWide31.lean:10` 英文文档注释中的动词 `admit`。该扫描不能验证导入、公理、声明是否可编译或定理是否等价。
+
+## 重建步骤
+
+在含四个 Git 快照的克隆根目录执行。若用浅克隆，先从源仓库取得 [来源索引](SOURCE_INDEX.md) 所列四条分支在固定提交处的树和文件。使用 Python 3.10+ 与 Git。Lean 检查使用已安装的 4.37.1，支持指定绝对路径。
+
+```sh
+python Monograph/source_index.py --check
+python Monograph/legacy_deps.py --check
+python Monograph/Lean/check.py --lean lean
+```
+
+若要查看未压缩的逐文件索引，在第一个命令后追加 `--out Monograph/.scan`，目录需为空或尚不存在。明细由提交和脚本确定，摘要包括三个文件的 SHA-256。历史命中与本轮新增模块分开核对。
+
+`Lean/check.py` 先核对二进制版本与提交 `6be762c4573d467cf3159beda61a8e74cc269a36`，再将唯一源码复制进新的临时目录。从头生成编译对象，断言退出码、目标清单、每条公理输出及白名单。没有依赖 Mathlib，也未加载项目的旧缓存。该复现只覆盖 06-B、06-M、06-D、06-F、06-S、06-I、06-T，尚未接入全书根模块。

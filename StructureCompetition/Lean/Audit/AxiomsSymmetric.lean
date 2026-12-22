@@ -1,0 +1,176 @@
+module
+
+public import StructureCompetition.Symmetric
+
+-- Public P2 lemmas and theorems, including the three inherited modules.
+
+-- Atoms.lean
+#print axioms StructureCompetition.RankOneAtom.coe_zero
+#print axioms StructureCompetition.RankOneAtom.rank_rankOne_le_one
+#print axioms StructureCompetition.RankOneAtom.rank_smul_le
+#print axioms StructureCompetition.RankOneAtom.mkAtom_coe
+#print axioms StructureCompetition.RankOneAtom.continuous_mkAtom
+#print axioms StructureCompetition.RankOneAtom.continuous_smulAtom
+#print axioms StructureCompetition.RankOneAtom.continuous_effMap
+#print axioms StructureCompetition.RankOneAtom.continuous_atomTrace
+#print axioms StructureCompetition.RankOneAtom.re_trace_eq_sum_eigDesc
+#print axioms StructureCompetition.RankOneAtom.atom_decomp
+#print axioms StructureCompetition.RankOneAtom.atomTrace_ne_zero_iff
+#print axioms StructureCompetition.RankOneAtom.isOpen_atomTrace_pos
+#print axioms StructureCompetition.RankOneAtom.isOpen_atomTrace_neg
+#print axioms StructureCompetition.RankOneAtom.atom_ne_zero_of_trace_pos
+#print axioms StructureCompetition.RankOneAtom.atom_ne_zero_of_trace_neg
+#print axioms StructureCompetition.RankOneAtom.exists_atomDir
+#print axioms StructureCompetition.RankOneAtom.atomDir_ne_zero
+#print axioms StructureCompetition.RankOneAtom.atom_eq_signReal_smul_rankOne_dir
+#print axioms StructureCompetition.RankOneAtom.rankOne_smul_eq_iff_collinear
+#print axioms StructureCompetition.RankOneAtom.isPathConnected_rankOneAtom
+#print axioms StructureCompetition.RankOneAtom.isConnected_effInput
+#print axioms StructureCompetition.RankOneAtom.rank_add_le_herm
+#print axioms StructureCompetition.RankOneAtom.rank_sum_le_herm
+#print axioms StructureCompetition.RankOneAtom.range_effMap_eq_rankLocus
+#print axioms StructureCompetition.RankOneAtom.closure_range_effMap
+#print axioms StructureCompetition.RankOneAtom.posIndex_effMap_le
+#print axioms StructureCompetition.RankOneAtom.negIndex_effMap_le
+
+-- Elimination.lean
+#print axioms StructureCompetition.RankOneAtom.pivotValue_coe
+#print axioms StructureCompetition.RankOneAtom.continuous_pivotValue
+#print axioms StructureCompetition.RankOneAtom.pivot_continuousAt
+#print axioms StructureCompetition.RankOneAtom.pivot_apply
+#print axioms StructureCompetition.RankOneAtom.pivot_rank_drop
+#print axioms StructureCompetition.RankOneAtom.rank_zero_herm
+#print axioms StructureCompetition.RankOneAtom.pivot_recovers_atom
+#print axioms StructureCompetition.RankOneAtom.separating_pivot
+#print axioms StructureCompetition.RankOneAtom.effMap_succ
+#print axioms StructureCompetition.RankOneAtom.effMap_rank_le
+#print axioms StructureCompetition.RankOneAtom.local_section
+#print axioms StructureCompetition.RankOneAtom.full_rank_open
+#print axioms StructureCompetition.RankOneAtom.robust_iff_full_rank
+#print axioms StructureCompetition.RankOneAtom.robust_count_closure
+
+-- RawAndQuotient.lean
+#print axioms StructureCompetition.RankOneAtom.continuous_collapse
+#print axioms StructureCompetition.RankOneAtom.continuous_rawMap
+#print axioms StructureCompetition.RankOneAtom.mkAtom_dir
+#print axioms StructureCompetition.RankOneAtom.collapse_surjective
+#print axioms StructureCompetition.RankOneAtom.raw_range
+#print axioms StructureCompetition.RankOneAtom.raw_factor
+#print axioms StructureCompetition.RankOneAtom.frame_rank_iff
+#print axioms StructureCompetition.RankOneAtom.raw_full_rank_iff
+#print axioms StructureCompetition.RankOneAtom.robust_iff_independent
+#print axioms StructureCompetition.RankOneAtom.inactive_not_open
+
+-- SchattenNorm.lean
+#print axioms StructureCompetition.eigDesc_smul_nonneg
+#print axioms StructureCompetition.eigDesc_zero
+#print axioms StructureCompetition.eigDesc_diag_of_antitone
+#print axioms StructureCompetition.sum_rpow_rayleigh_le_sum_rpow_eigDesc
+#print axioms StructureCompetition.schattenNorm_rpow
+#print axioms StructureCompetition.abs_eigDesc_le_opNormHerm
+#print axioms StructureCompetition.schatten_infDist_sigLocus_rpow
+#print axioms StructureCompetition.continuous_toX_herm
+#print axioms StructureCompetition.isClosed_image_ofX_herm
+#print axioms StructureCompetition.mem_sphere_ofX_iff
+#print axioms StructureCompetition.iUnion_sigFamily_eq_rankLocus
+#print axioms StructureCompetition.globalClosure_sigFamily_norm
+#print axioms StructureCompetition.schatten_infDist_sigLocus_rpow_le_compl
+#print axioms StructureCompetition.schatten_W_inf_rpow
+#print axioms StructureCompetition.schatten_W_one_rpow
+#print axioms StructureCompetition.schatten_m_eq_one_rpow
+#print axioms StructureCompetition.schatten_m_gt_n
+#print axioms StructureCompetition.opNorm_m_lt_n
+#print axioms StructureCompetition.opNorm_m_eq_n_omitting_signature
+#print axioms StructureCompetition.every_norm_strict_gap_m_eq_n
+
+-- SignWords.lean
+#print axioms StructureCompetition.RankOneAtom.weight_le
+#print axioms StructureCompetition.RankOneAtom.weight_word
+#print axioms StructureCompetition.RankOneAtom.perm_of_weight
+#print axioms StructureCompetition.RankOneAtom.wordFiber_image
+#print axioms StructureCompetition.RankOneAtom.wordFiber_closure
+#print axioms StructureCompetition.RankOneAtom.wordFiber_nonempty
+#print axioms StructureCompetition.RankOneAtom.word_constant
+#print axioms StructureCompetition.RankOneAtom.word_embedding
+
+-- Spectral.lean
+#print axioms StructureCompetition.HermMat.isHermitian
+#print axioms StructureCompetition.HermMat.ext
+#print axioms StructureCompetition.HermMat.coe_zero
+#print axioms StructureCompetition.HermMat.coe_add
+#print axioms StructureCompetition.HermMat.coe_neg
+#print axioms StructureCompetition.HermMat.coe_sub
+#print axioms StructureCompetition.HermMat.coe_smul
+#print axioms StructureCompetition.HermMat.coe_sum
+#print axioms StructureCompetition.HermMat.mul_star_self
+#print axioms StructureCompetition.HermMat.isClosed_hermitian
+#print axioms StructureCompetition.HermMat.diag_coe
+#print axioms StructureCompetition.HermMat.rankOne_apply
+#print axioms StructureCompetition.HermMat.rankOne_zero
+#print axioms StructureCompetition.HermMat.rankOne_smul
+#print axioms StructureCompetition.HermMat.rankOne_mulVec
+#print axioms StructureCompetition.HermMat.trace_rankOne
+#print axioms StructureCompetition.HermMat.re_trace_rankOne
+#print axioms StructureCompetition.HermMat.rankOne_eq_zero_iff
+#print axioms StructureCompetition.HermMat.continuous_rankOne
+#print axioms StructureCompetition.HermMat.conjHerm_coe
+#print axioms StructureCompetition.HermMat.conjHerm_rankOne
+#print axioms StructureCompetition.HermMat.eigDesc_antitone
+#print axioms StructureCompetition.HermMat.toEuclideanLin_eigBasis
+#print axioms StructureCompetition.HermMat.mulVec_eigBasis
+#print axioms StructureCompetition.HermMat.spectral_sum
+#print axioms StructureCompetition.HermMat.rayleigh_eq_re_dotProduct
+#print axioms StructureCompetition.HermMat.rayleigh_add
+#print axioms StructureCompetition.HermMat.rayleigh_sub
+#print axioms StructureCompetition.HermMat.rayleigh_neg
+#print axioms StructureCompetition.HermMat.rayleigh_smul
+#print axioms StructureCompetition.HermMat.rayleigh_rankOne
+#print axioms StructureCompetition.HermMat.rayleigh_conjHerm
+#print axioms StructureCompetition.HermMat.rayleigh_spectral
+#print axioms StructureCompetition.HermMat.sum_norm_sq_eigBasis
+#print axioms StructureCompetition.HermMat.exists_unit_rayleigh_le
+#print axioms StructureCompetition.HermMat.exists_unit_rayleigh_ge
+#print axioms StructureCompetition.HermMat.weyl_add_le
+#print axioms StructureCompetition.HermMat.eigDesc_neg
+#print axioms StructureCompetition.HermMat.continuous_eigDesc
+#print axioms StructureCompetition.HermMat.posIndex_le_n
+#print axioms StructureCompetition.HermMat.negIndex_le_n
+#print axioms StructureCompetition.HermMat.eigDesc_eq_eigenvalues₀
+#print axioms StructureCompetition.HermMat.posIndex_add_negIndex_eq_rank
+#print axioms StructureCompetition.HermMat.posIndex_neg
+#print axioms StructureCompetition.HermMat.negIndex_neg
+#print axioms StructureCompetition.HermMat.posIndex_le_iff
+#print axioms StructureCompetition.HermMat.posIndex_le_iff_exists_nonpos_subspace
+#print axioms StructureCompetition.HermMat.posIndex_conjHerm_of_isUnit
+#print axioms StructureCompetition.HermMat.negIndex_conjHerm_of_isUnit
+#print axioms StructureCompetition.HermMat.weyl_sub_of_posIndex_le
+#print axioms StructureCompetition.HermMat.isClosed_posIndex_le
+#print axioms StructureCompetition.HermMat.isClosed_negIndex_le
+#print axioms StructureCompetition.HermMat.isClosed_sigLocus
+#print axioms StructureCompetition.HermMat.isClosed_rankLocus
+#print axioms StructureCompetition.HermMat.isOpen_posIndex_ge
+#print axioms StructureCompetition.HermMat.isOpen_negIndex_ge
+
+-- Theorem1.lean
+#print axioms StructureCompetition.RankOneAtom.effMap_one
+#print axioms StructureCompetition.RankOneAtom.robustLocus_one
+#print axioms StructureCompetition.RankOneAtom.theorem1_one
+#print axioms StructureCompetition.RankOneAtom.least_budget
+#print axioms StructureCompetition.RankOneAtom.saturated_inertia
+#print axioms StructureCompetition.RankOneAtom.one_component
+#print axioms StructureCompetition.RankOneAtom.one_component_output
+#print axioms StructureCompetition.RankOneAtom.one_component_errors
+#print axioms StructureCompetition.RankOneAtom.diagonal_frame
+#print axioms StructureCompetition.RankOneAtom.posIndex_eq_of_cut
+#print axioms StructureCompetition.RankOneAtom.closure_stratum
+#print axioms StructureCompetition.RankOneAtom.rank_of_stratum
+#print axioms StructureCompetition.RankOneAtom.fullCount_image
+#print axioms StructureCompetition.RankOneAtom.closure_fullCount_image
+#print axioms StructureCompetition.RankOneAtom.private_signature
+#print axioms StructureCompetition.RankOneAtom.lift_stratum
+#print axioms StructureCompetition.RankOneAtom.open_inertia
+#print axioms StructureCompetition.RankOneAtom.open_rank_support
+#print axioms StructureCompetition.RankOneAtom.sum_replace
+#print axioms StructureCompetition.RankOneAtom.smulAtom_nonzero
+#print axioms StructureCompetition.RankOneAtom.robust_no_zero
+#print axioms StructureCompetition.RankOneAtom.robust_full_rank

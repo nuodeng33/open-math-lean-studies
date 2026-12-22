@@ -1,0 +1,67 @@
+# 首批命题台账
+
+[来源索引](SOURCE_INDEX.md) 给出 R、F、S、H 的完整固定提交。R/M 是 R 的 `MultiplicationBudget/`，R/G 是其中 `general-degree/`，R/C 是 R 的 `StructureCompetition/`，S/A 是 S 的 `MultiplicationBudget/degree32/synthesis/`，L 为 R 的 `MatrixFormal/MatrixCertificates/`。下表省略文稿扩展名。历史 Lean 状态限于各自快照，后续 P2 补充以专项审计记录为准。其余候选从索引拆分，不能据标题判断已证。
+
+状态列依次为工作进度、公理检查、独立数学审计与盲审。未查表示本表未重放，标准三项表示 `[propext, Classical.choice, Quot.sound]`，待审表示两项独立检查均未验收。
+
+MF-25 从 $1,X$ 起步，实线性组合免费，计非标量乘法，允许中间升次与抵消。$d(m)$ 按确切目标次数输出取欧氏闭包，$D(m)$ 为代数边界。实代数差距 $g(m)=D(m)-d(m)$ 与亏损 $Δ(m)=m²-d(m)$ 分开。R/G AFTER-678.zh 是研究提纲。
+
+## 第 1 至 5 章
+
+|编号|来源|陈述与范围|Lean 声明|依赖与未证义务|状态|
+|---|---|---|---|---|---|
+|01-30|R/M README 导言，L Degree30Result:10–15|任意实 30 次多项式最小成本为 6。|`MultiplicationBudget.minimal_cost_degree_thirty`|精确构造与五门下界，迁移上游证书|进行中 / 未查 / 待审|
+|01-31|L MultiplicationDegree31Border:217–224|实 31 次多项式最小成本为 7，其 33 维系数向量在六门确切 32 次输出的闭包。|`MultiplicationBudget.degree31_cost_and_ambient_closure`|七门构造、六门缺次、最高系数趋零的逼近，待迁移|进行中 / 未查 / 待审|
+|01-D|R/M README 导言，L MultiplicationDichotomy:9–70|实同次 $d(6)∈{30,32}$，且 $d(6)=32$ 当且仅当六门同次像在 32 次稠密。|`MultiplicationBudget.dSix_eq_thirty_or_thirty_two`，`MultiplicationBudget.dSix_eq_thirty_two_iff`|01-30、六门缺 31、超过 32 不稠密，检查最大值定义|进行中 / 未查 / 待审|
+|01-E|R/M README §The real clause，L Degree31AmbientClosure:63|65 个实系数的全输出环境中，次数至多 31 的多项式均属六门像欧氏闭包。|`MultiplicationBudget.FullRealClosure.degree_le31_mem_euclidean`|嵌入与补零，待迁移|进行中 / 未查 / 待审|
+|01-Z|同上，L Degree31AmbientClosure:106|同一环境中，次数至多 32 的实多项式均属六门像实 Zariski 闭包。|`MultiplicationBudget.FullRealClosure.degree_le32_mem_zariski`|非空欧氏开像与多项式消去，不推出 01-D 右支|进行中 / 未查 / 待审|
+|02-Q|S/A a-quadric-infinity 导言、§1|一般高标签及 $K>0,a,b$，原文 $Tpq(pq−2T)(3b−S₁₃)disc(C)≠0$。仅计 $E₀$ 至修正后的 $E₃$，一般有 22 个不同复解。判别式正时实指数和 −4 且至少四个鞍点，负时两分量各 −1 且各至少一个鞍点。|仅局部 `MF25.AQuadricInfinity.factor_u`、`MF25.AQuadricInfinity.factor_w`|位移七行、无穷远排除、交数和 Hessian。缺计数与指数证明，不外推至完整 A 图|进行中 / 未查 / 待审|
+|03-R|R/G REFLECTION-RANK 导言、§4|特征零、32 次有序 B 反射束的一般偶目标上，每个仿射偶原像的九个活动奇列独立，加自由线性读出后奇秩为十。|待建|两次除法、例外关联维数及交集相容性，不含无穷远|未开始 / — / 待审|
+|04-B|R/G PAIR-CHARTS §§1–2、PAIR-B-BOUND §§1–3|任意固定紧集内首一中心化 (20,12) 对，在五门共同程序各自次数上限下，原始对距离 $j_B$ 满足 $cη≤j_B≤C√η$。$η$ 为原始留数绝对值加校正后式 (2) 前的圆周最小残差，常数在紧集上一致为正。|待建|校正第 15 系数、射影无穷点与逆构造|未开始 / — / 待审|
+|04-U|R/G DROP-UNION 导言、§3|若能以三类主导历史实际末 8 维空间族的紧并填充该降次球，则 B 的普通复次数为奇数。|待建|DROP-FLAG §§1–5、DROP-B §§1–4、相对 Euler 障碍，未肯定填充或奇偶性|未开始 / — / 待审|
+|05-T|R/G GENERAL-TAPERED 导言、§§1–5|存在常数 $C$ 使每个充分大的整数 $m$，每个次数至多 $m²−m²/(t+log₂ t)−Cm²/t²$ 的实多项式都能精确以至多 $m$ 门计算，$t=log₂m$。|待建|分层链、逆函数定理、预算与次数估计|未开始 / — / 待审|
+|05-D|R/G SECOND-TERM 式 (1)|无中间次数限制的实同次模型，$m→∞$ 时 $Δ(m)=m²/t−m²log₂(t)/t²+O(m²/t²)$。|待建|05-T 给亏损上界，反向需独立输出与抽样链|未开始 / — / 待审|
+|05-R|R/G SEGMENT-TRANSFER 导言及 R/G README|同模型 $liminf_{m→∞}(m²/Δ(m)−t−log₂ t)>0.61$。|待建|TRANSFER-FRONT §§1–2、全长链及 $R≤d(m)$，余项极限未定|未开始 / — / 待审|
+|05-K|R/G KHAN-SIEVE 导言、§4|任意 $m≥10$ 且 $r≥m(m−1)$，同次可达集上有非零有理多项式恒等式，从而 $d(m)<m(m−1)$。|待建|Khan 计数法与本稿加强，10–13 门整数筛完整性和可靠性待证|未开始 / — / 待审|
+|01-T|L Taylor32Target:7、Taylor32Cost:18 起|实指数函数在 0 处截到 32 次的 Taylor 多项式最小乘法成本为 6。|`MultiplicationBudget.Taylor32.exact_cost`|归一化、六门存在性和五门下界，核对证书|进行中 / 未查 / 待审|
+|01-ABC|L MultiplicationClassifyResult 末两定理|实同次 $d(6)=32$ 当且仅当所有最高系数非零的 33 维实向量均在三类主导输出并的闭包中。|`MultiplicationBudget.Classify32.dSix_eq_32_iff_three_charts`|01-D、薄代数片剔除，待迁移|进行中 / 未查 / 待审|
+|01-J|L MultiplicationRank32Open 末定理|对每个保留形状，系数映射像是参数零点像的邻域。|`MultiplicationBudget.Rank32.all_coefficient_images_open`|三个模 101 的 Jacobian 单位证书、实提升与插值坐标，待迁移|进行中 / 未查 / 待审|
+
+## 第 6 章，预算缺口的条件等价
+
+来源 R/G `TYPICAL-COST` §§1–3，第 139–168 行。新模块为 [LocalConvexity.lean](Lean/LocalConvexity.lean)。$G(m,r)$ 表示确切 $r$ 次目标中，预算 $m$ 的同次输出相对闭包有非空补集。$G_i=G(i,12i−40)$，$ε_i=1_{G_i}$。Lean 的 `Gap` 为任意命题族，尚未与真实电路连接。
+
+共同输入 `MF25.LocalConvexity.Inputs` 为各 $5≤m≤8$ 的 $d(m)$ 都是最大无缺口次数，20、30、42、55 在各自预算下无缺口，六门 31 与七门 43 有缺口，每个 $r>12m−40$ 有缺口。没有假设全部较低次数无缺口。各输入来源见 [依赖图](DEPENDENCY_GRAPH.md)。
+
+|编号|陈述|Lean 声明|依赖与剩余义务|状态|
+|---|---|---|---|---|
+|06-B|任意命题 $P$，$P$ 成立且指标为 1，或 $P$ 不成立且指标为 0。|`MF25.LocalConvexity.bit_spec`|指标定义与经典判定|进行中 / 标准三项 / 待审|
+|06-M|任意预算有最大无缺口次数，若 lo 无缺口、hi 以上均有缺口、严格中间次数均有缺口，则最大次数为 hi 减去 (hi−lo) 乘 hi 缺口指标。|`MF25.LocalConvexity.two_candidates`|06-B，未要求向下封闭|进行中 / 标准三项 / 待审|
+|06-D|共同输入下 $(d(5),d(6),d(7),d(8))=(20,32−2ε₆,44−2ε₇,56−ε₈)$。|`MF25.LocalConvexity.degrees`|06-M，欠电路实例|条件完成 / 标准三项 / 待审|
+|06-F|共同输入下 $2d(6)≤d(5)+d(7)$ 当且仅当 $2ε₆≥ε₇$，也等价于 $G₇⇒G₆$。|`MF25.LocalConvexity.first_iff`|06-D，欠电路实例|条件完成 / 标准三项 / 待审|
+|06-S|共同输入下 $2d(7)≤d(6)+d(8)$ 当且仅当 $4ε₇≥2ε₆+ε₈$，也等价于 $(G₆∨G₈)⇒G₇$。|`MF25.LocalConvexity.second_iff`|06-D，欠电路实例|条件完成 / 标准三项 / 待审|
+|06-I|共同输入下两式同时成立当且仅当 $ε₆=ε₇≥ε₈$。|`MF25.LocalConvexity.simultaneous_iff`|06-F、06-S，欠电路实例|条件完成 / 标准三项 / 待审|
+|06-T|共同输入下两式同时成立当且仅当后三个预算值组成 (32,44,56)、(30,42,56)、(30,42,55) 之一。|`MF25.LocalConvexity.triples_iff`|06-D，欠电路实例|条件完成 / 标准三项 / 待审|
+|06-Q|R/G QUARTIC-COMPETITION §§1–2。在中心化首一 56 次约化空间先取全闭包，固定高块和三次项 $x$，全主导闭包的距离对四次项取上确界，等于 $min(e_H(x),e_L(x))$，其中 $H$ 为 21 水平族投影，$L$ 为 11 变斜率族闭包，$e_L$ 同取四次项上确界。|待建|水平自由性、全部 32 历史穷尽及无界逼近，缺口区间是否重叠未定|未开始 / — / 待审|
+
+## 第 7 至 10 章
+
+$X$ 为有限维实赋范空间，$P$ 为非空半代数空间，$f:P→X$ 为连续半代数映射，$L$ 为其像闭包，$R_f$ 为相对 $L$ 的逐点开放集合在 $P$ 中的内部。菜单允许一至 $j$ 个策略，$W_j$ 先选菜单再取非空紧测试集上的最坏距离，$W_∞$ 使用全像闭包。
+
+P2 的 $n≥2$，实对称或复 Hermitian，实向量空间拓扑。有效输入为 $m$ 个允许零的秩至多一原子，输出为和。原始输入保留每项实权与列向量。$B_p$ 表示正负惯性指数分别不超过 $p,m−p$ 的输出集合。
+
+|编号|来源|陈述与范围|Lean 声明|依赖与剩余义务|状态|
+|---|---|---|---|---|---|
+|07-C|R/C INTRINSIC §2 定理 1|上述半代数模型下，$R_f$ 有限个开且道路连通的分量，各分量闭像覆盖 $L$。|F `StructureCompetition.theorem1_component_isOpen_isPathConnected`、`StructureCompetition.theorem1_closed_outputs_cover`|局部道路连通性、有限性和稠密性仍需推出|条件完成 / 未查 / 待审|
+|07-G|R/C STABLE-CORE §1|始终以 $L$ 为底，每次取前次限制的逐点开放点。$dim L$ 步后稳定并等于最大开放限制 $M$。|F `StructureCompetition.glaeserIter_stabilizes_of_dim_drop`|建立具体半代数维数，证明初始坏像界和逐步严格降维|条件完成 / 未查 / 待审|
+|08-R|R/C SYMMETRIC 导言|任意预算的有效像等于秩至多预算的轨迹，且为闭集。|F `StructureCompetition.RankOneAtom.range_effMap_eq_rankLocus`、`StructureCompetition.RankOneAtom.closure_range_effMap`|谱分解、秩次可加上界，待重放|进行中 / 未查 / 待审|
+|08-E|R/C SYMMETRIC §1 定理 1|$2≤m≤n$，鲁棒开放恰为非零独立列方向，分量按有序符号词共 $2^m$ 个，不同闭像为 $B_0,…,B_m$ 且各必需。|F 仅有 `StructureCompetition.RankOneAtom.posIndex_effMap_le` 和 `StructureCompetition.RankOneAtom.negIndex_effMap_le` 等上游|需双向开放判据、符号纤维连通、私有输出及补谱|进行中 / 未查 / 待审|
+|08-L|同上|单槽有效映射相对其像为恒等且锥连通。$m>n$ 时鲁棒开放集连通，闭像为全空间。|F 上游 `StructureCompetition.RankOneAtom.isPathConnected_rankOneAtom`|需从单槽同胚或多槽稠密连通子集推出实际分量结论|进行中 / 未查 / 待审|
+|08-M|R/C SYMMETRIC §1 最大开放限制|$2≤m≤n$，$M$ 恰为非零项列方向独立的元组，且可缩。|待建|07-G 或直接证明最大性，分离谱投影与小尾补全|未开始 / — / 待审|
+|08-W|R/C SYMMETRIC §2|$2≤m≤n$，有限 $t≥1$ 的 Schatten 单位球面上 $W_∞^t=1−m/n$，$W_1^t=1−⌊m/2⌋/n$。|F `StructureCompetition.schatten_W_inf_rpow`、`StructureCompetition.schatten_W_one_rpow`|08-E 将实际分量闭像与 `sigFamily` 等同，需传递菜单误差|进行中 / 未查 / 待审|
+|08-P|R/C MATRIX-POLYNOMIAL 导言、§2|任意 $n≥1$ 的实对称或复 Hermitian 矩阵，正首项奇次实多项式，τ 为严格极值切分的闭值域覆盖实线最少数。全空间的最小闭像覆盖数为 $C(n+τ−1,n)$。|F `StructureCompetition.MatrixPolynomial.exact_global_strategy_count`|排序谱、区间见证、分量词双射，重放覆盖上界和下界|进行中 / 未查 / 待审|
+|09-B|R/C BINARY-CLASSIFICATION 导言|非零实二元齐次型 $d≥3$ 的圆周一致范数与 Bombieri 范数之比的局部极小，模正交变换和非零缩放，仅有 $Re(x+iy)^d$ 和偶次径向型，后者非全局。|待建|接触、循环符号界与例外三次轨道|未开始 / — / 待审|
+|09-A|R/C ANGULAR 导言、§1|保持输入的平面 proper 满射，两坐标同正次数齐次，按稳定规则在任意范数单位球面出现固定误差为正的最低次数为六。|待建|绕数、角振幅与稳定集，六次构造及低次排除|未开始 / — / 待审|
+|10-X|R/G THREE-SHARED §§1、5|取 §1 的 $W,G,T,H$。每个 $m≥6$，令 $X_m=W+span(GTH^{j−7}:7≤j≤m)$。则维数 $m+2$，每个目标可用至多 $m$ 门精确算出，共享及共享闭包成本均为 $m+1$。|待建|混合 Horner、前缀强制、极限第五空间、平方交集与紧性。共享闭包要在单位球面一致逼近|未开始 / — / 待审|
+
+第六章新增候选 [06-JP56 和 06-PS56](RESEARCH_DELTA.zh.md) 另列，尚未验收。

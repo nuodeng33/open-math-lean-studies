@@ -1,0 +1,1886 @@
+{
+  "lean": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "pins": {
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "plausible": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+    "LeanSearchClient": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+    "importGraph": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+    "proofwidgets": "b73b2425e20b658d63cd5ae2ed30be6348834470",
+    "aesop": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+    "Qq": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+    "batteries": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+    "Cli": "34f029c3662d55f9d83b8231c636030769aaa555"
+  },
+  "checks": [
+    {
+      "source": "Audit/Axioms.lean",
+      "axioms": {
+        "StructureCompetition.lipschitzWith_strategyErr": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.lipschitzWith_menuPointErr": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.exists_max_menuPointErr": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.exists_max_infDist_globalClosure": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.W_antitone": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.tendsto_W_atTop": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.nonattainment_example": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.arbitrary_split_example": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.exists_attaining_menu": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.W_le_iff_closed_nbhd_cover": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.W_inf_eq_zero_and_W_one_pos_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.private_target_characterization": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.W_eq_of_mutual_domination": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.exists_maximal_closedAttainable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.isOpenMap_restrictToTarget_robustLocus": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.subset_robustLocus_of_isOpen_isOpenMap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.theorem1_component_isOpen_isPathConnected": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.theorem1_closed_outputs_cover": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.theorem1_maximal_strategies": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.theorem2_openLocus_comp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.theorem2_robustLocus_comp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.theorem2_component_maps_into": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.theorem2_errors": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.component_surj_of_connected_fibers": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.component_surj_of_isProperMap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.component_surj_of_isProperMap_locallyConnected": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.component_surj_of_isCoveringMap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.open_surjective_counterexample": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RealNorm.equiv_ambient": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.comparable_norms_error_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.theorem3_norm_robust_strict_advantage": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.boundary_smooth_norm_iff_span": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.smooth_norm_strict_advantage_of_span": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.W_perturbation_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.W_inf_perturbation_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.Gamma_perturbation_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.infDist_eq_inter_closedBall_two": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.cubic_zero_robustLocus": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.cubic_perturbation_counterexample": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "Audit/AxiomsMatrixPolynomial.lean",
+      "axioms": {
+        "StructureCompetition.MatrixPolynomial.exists_minCover": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.greedy_witnesses_Icc": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.greedy_witnesses_univ": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.card_monoWord": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.card_sphereMonoWord": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.mem_sorted_word_of_monotone_intervals": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.card_block_monoWords": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.card_monoWord_le_pow": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.OddPosLeadPoly.branch_monotonicity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.OddPosLeadPoly.even_numExtr": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.OddPosLeadPoly.increasing_branches_cover_univ": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.OddPosLeadPoly.closedRange_covers_univ": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.OddPosLeadPoly.tau_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.OddPosLeadPoly.tau_le_half_deg_succ": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.OddPosLeadPoly.strategyCount_le_degree_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.OddPosLeadPoly.cubicPoly_zero_tau": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.OddPosLeadPoly.cubicPoly_pos_tau": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.exists_sharp_odd_poly": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.sharp_strategyCount_degree_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.HermitianMat.spectral_eq_conj_sortedDiag": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.HermitianMat.weyl_ineq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.continuous_matPoly": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.surjective_matPoly": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.isOpen_isSpectralOpen": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.isSpectralOpen_subset_robustLocus": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.openLocus_matPoly_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.robustLocus_matPoly_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.robustLocus_eq_openLocus_matPoly": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.exists_joined_diagonal_unitary": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.isPathConnected_wordFiber": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.componentWord_bijective": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.finite_connectedComponents_matPoly": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.closedOutput_component_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.isClosed_isHermitian": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.sortedEig_mem_enlarge_of_strategyErr_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.strategyErr_le_of_monotone_enlarge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.exists_ordered_minCover_Icc": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.W_le_iff_ball": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.W_le_iff_sphere_of_two_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.W_le_sphere_of_tau_eq_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.cubic_private_schatten_targets": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.strategyErr_withNorm_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.W_withNorm_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.W_inf_withNorm_eq_zero_of_eq_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.exists_threshold_radius": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.exact_global_strategy_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.flagship_main_theorem": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.flagship_main_theorem_any_norm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.stableCore_matPoly_eq_robustLocus": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.flagship_presentation_minimality": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.flagship_degree_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.flagship_sharp_degree_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "Audit/AxiomsStableCore.lean",
+      "axioms": {
+        "StructureCompetition.isOpenMap_restrictToTarget_iff_subset_glaeserStep": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.isOpenMap_restrictToTarget_iff_glaeserStep_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.subset_stableCore_of_isOpenMap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.isOpenMap_restrictToTarget_stableCore": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.stableCore_eq_gfp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.robustLocus_subset_stableCore": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.stableCore_subset_openLocus": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.stableCore_subset_glaeserIter": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.stableCore_eq_glaeserIter_of_stabilized": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.mem_glaeserStep_iff_tendsto_infEDist": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.mem_glaeserIter_succ_of_open_along_bad_closure": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.glaeserBadImage_succ_subset_closure": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.glaeserBadImage_empty_permanent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.glaeserIter_stabilizes_of_dim_drop": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.stableCore_closed_outputs_cover": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.dense_stableCore_of_dense_robustLocus": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.isOpenMap_image_of_comp_isOpenMap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.image_stableCore_comp_subset": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.image_robustLocus_comp_subset": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.stableComponent_maps_into": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.robustComponent_maps_into_stableCore": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.W_M_le_W_R_comp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.W_M_le_W_M_comp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.isConnected_universalProj_fiber": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.universal_attains": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.theorem1_simultaneous_minimum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.theorem1_strict_advantage_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.isProperMap_properUniversalProj": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.properUniversal_attains_of_isLocallyClosed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.W_M_eq_W_R_of_stableCore_eq_robustLocus": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.glaeserStep_comp_open_surj": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.glaeserIter_comp_open_surj": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.stableCore_comp_open_surj": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.W_M_eq_of_open_surj_connected_fibers": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.coarsening_id_single_strategy": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.deadzoneMap_loci": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.deadzoneMap_strict_gap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.isClosed_stepASet": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.surjective_stepAProj": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.isProperMap_stepAProj": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.stepA0_glaeser_loci": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.stepA_glaeserIter_succ_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.stepAMark_exact_removal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.stepA_stabilizes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.theorem2_sharpness_coverage_dim1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.isClosed_sharpSpace": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.isProperMap_sharpProj": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.surjective_sharpProj": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.isConnected_sharpSpace": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.sharp_glaeserIter_ball": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.sharpMark_exact_removal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.sharpOpenSector_subset_robustLocus": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.theorem2_sharpness_coverage": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "Audit/AxiomsSymmetric.lean",
+      "axioms": {
+        "StructureCompetition.RankOneAtom.coe_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.rank_rankOne_le_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.rank_smul_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.mkAtom_coe": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.continuous_mkAtom": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.continuous_smulAtom": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.continuous_effMap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.continuous_atomTrace": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.re_trace_eq_sum_eigDesc": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.atom_decomp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.atomTrace_ne_zero_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.isOpen_atomTrace_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.isOpen_atomTrace_neg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.atom_ne_zero_of_trace_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.atom_ne_zero_of_trace_neg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.exists_atomDir": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.atomDir_ne_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.atom_eq_signReal_smul_rankOne_dir": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.rankOne_smul_eq_iff_collinear": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.isPathConnected_rankOneAtom": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.isConnected_effInput": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.rank_add_le_herm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.rank_sum_le_herm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.range_effMap_eq_rankLocus": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.closure_range_effMap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.posIndex_effMap_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.negIndex_effMap_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.pivotValue_coe": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.continuous_pivotValue": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.pivot_continuousAt": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.pivot_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.pivot_rank_drop": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.rank_zero_herm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.pivot_recovers_atom": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.separating_pivot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.effMap_succ": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.effMap_rank_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.local_section": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.full_rank_open": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.robust_iff_full_rank": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.robust_count_closure": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.continuous_collapse": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.continuous_rawMap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.mkAtom_dir": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.collapse_surjective": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.raw_range": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.raw_factor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.frame_rank_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.raw_full_rank_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.robust_iff_independent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.inactive_not_open": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.eigDesc_smul_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.eigDesc_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.eigDesc_diag_of_antitone": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.sum_rpow_rayleigh_le_sum_rpow_eigDesc": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.schattenNorm_rpow": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.abs_eigDesc_le_opNormHerm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.schatten_infDist_sigLocus_rpow": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.continuous_toX_herm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.isClosed_image_ofX_herm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.mem_sphere_ofX_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.iUnion_sigFamily_eq_rankLocus": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.globalClosure_sigFamily_norm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.schatten_infDist_sigLocus_rpow_le_compl": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.schatten_W_inf_rpow": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.schatten_W_one_rpow": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.schatten_m_eq_one_rpow": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.schatten_m_gt_n": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.opNorm_m_lt_n": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.opNorm_m_eq_n_omitting_signature": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.every_norm_strict_gap_m_eq_n": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.weight_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.weight_word": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.perm_of_weight": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.wordFiber_image": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.wordFiber_closure": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.wordFiber_nonempty": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.word_constant": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.word_embedding": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.isHermitian": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.ext": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.coe_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.coe_add": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.coe_neg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.coe_sub": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.coe_smul": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.coe_sum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.mul_star_self": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.isClosed_hermitian": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.diag_coe": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.rankOne_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.rankOne_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.rankOne_smul": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.rankOne_mulVec": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.trace_rankOne": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.re_trace_rankOne": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.rankOne_eq_zero_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.continuous_rankOne": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.conjHerm_coe": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.conjHerm_rankOne": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.eigDesc_antitone": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.toEuclideanLin_eigBasis": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.mulVec_eigBasis": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.spectral_sum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.rayleigh_eq_re_dotProduct": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.rayleigh_add": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.rayleigh_sub": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.rayleigh_neg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.rayleigh_smul": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.rayleigh_rankOne": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.rayleigh_conjHerm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.rayleigh_spectral": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.sum_norm_sq_eigBasis": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.exists_unit_rayleigh_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.exists_unit_rayleigh_ge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.weyl_add_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.eigDesc_neg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.continuous_eigDesc": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.posIndex_le_n": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.negIndex_le_n": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.eigDesc_eq_eigenvalues₀": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.posIndex_add_negIndex_eq_rank": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.posIndex_neg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.negIndex_neg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.posIndex_le_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.posIndex_le_iff_exists_nonpos_subspace": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.posIndex_conjHerm_of_isUnit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.negIndex_conjHerm_of_isUnit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.weyl_sub_of_posIndex_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.isClosed_posIndex_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.isClosed_negIndex_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.isClosed_sigLocus": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.isClosed_rankLocus": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.isOpen_posIndex_ge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.HermMat.isOpen_negIndex_ge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.effMap_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.robustLocus_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.theorem1_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.least_budget": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.saturated_inertia": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.one_component": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.one_component_output": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.one_component_errors": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.diagonal_frame": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.posIndex_eq_of_cut": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.closure_stratum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.rank_of_stratum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.fullCount_image": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.closure_fullCount_image": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.private_signature": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.lift_stratum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.open_inertia": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.open_rank_support": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.sum_replace": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.smulAtom_nonzero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.robust_no_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.robust_full_rank": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "Audit/Statements.lean",
+      "axioms": {}
+    },
+    {
+      "source": "Audit.lean",
+      "axioms": {}
+    },
+    {
+      "source": "MonographABC/FreeRowsWitness.lean",
+      "axioms": {
+        "MonographABC.FreeRowsWitness.octic": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MonographABC.FreeRowsWitness.twelfth": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MonographABC.FreeRowsWitness.twentieth": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MonographABC.FreeRowsWitness.finalFactor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MonographABC.FreeRowsWitness.lastGate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MonographABC.FreeRowsWitness.output": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MonographABC.FreeRowsWitness.D": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MonographABC.FreeRowsWitness.V": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MonographABC.FreeRowsWitness.W": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MonographABC.FreeRowsWitness.L": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MonographABC.FreeRowsWitness.P": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MonographABC.FreeRowsWitness.R": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MonographABC.FreeRowsWitness.expanded": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MonographABC.FreeRowsWitness.division": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MonographABC.FreeRowsWitness.discrepancies": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "MonographABC/OrderedChart.lean",
+      "axioms": {
+        "MonographABC.OrderedChart.absorb_constant": [
+          "propext"
+        ],
+        "MonographABC.OrderedChart.full": [],
+        "MonographABC.OrderedChart.fiberEquiv": [
+          "propext"
+        ],
+        "MonographABC.OrderedChart.fiber_card": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "MonographABC/ReflectionFreeRows.lean",
+      "axioms": {
+        "MF25.ReflectionFreeRows.eliminate": [
+          "propext",
+          "Quot.sound"
+        ],
+        "MF25.ReflectionFreeRows.translate": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "MonographABC/ReflectionParityAssembly.lean",
+      "axioms": {
+        "MF25.ReflectionParityAssembly.assemble": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MF25.ReflectionParityAssembly.fixed_parity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MF25.ReflectionParityAssembly.real_count_ge_ten": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "MonographABC/ReflectionRank.lean",
+      "axioms": {
+        "MF25.ReflectionRank.gauge": [
+          "propext",
+          "Quot.sound"
+        ],
+        "MF25.ReflectionRank.odd_identity": [
+          "propext",
+          "Quot.sound"
+        ],
+        "MF25.ReflectionRank.head": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MF25.ReflectionRank.constant_link": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MF25.ReflectionRank.macaulay_obstruction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MF25.ReflectionRank.no_kernel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "MonographABC/ReflectionRankLift.lean",
+      "axioms": {
+        "MF25.ReflectionRank.lift_left_inverse": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MF25.ReflectionRank.lift_injective": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MF25.ReflectionRank.macaulay_obstruction_mod101": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "MonographABC/WeightedParity.lean",
+      "axioms": {
+        "_private.MonographABC.WeightedParity.0.MonographABC.WeightedParity.perm_sum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MonographABC.WeightedParity.fixedWeight": [],
+        "MonographABC.WeightedParity.fixed_mass": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MonographABC.WeightedParity.ef_mass": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MonographABC.WeightedParity.same_parity_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "MonographABC.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/Basic.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/Components.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/FiniteCover.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/MatrixPolynomial/Main.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/MatrixPolynomial/MatrixComponents.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/MatrixPolynomial/MatrixOpenLocus.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/MatrixPolynomial/MultisetCounting.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/MatrixPolynomial/OperatorNorm.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/MatrixPolynomial/ScalarBranches.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/MatrixPolynomial/SharpDegreeBound.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/MatrixPolynomial/SpectralLocus.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/MatrixPolynomial.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/MenuError.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/NormRobustness.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/OpenLocus.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/Perturbation.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/Presentation.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/StableCore/CoreEquivalence.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/StableCore/Glaeser.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/StableCore/Sharpness.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/StableCore/SharpnessStepA.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/StableCore.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/Symmetric/Atoms.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/Symmetric/Elimination.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/Symmetric/RawAndQuotient.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/Symmetric/SchattenNorm.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/Symmetric/SignWords.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/Symmetric/Spectral.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/Symmetric/Theorem1.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/Symmetric.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition.lean",
+      "axioms": {}
+    }
+  ]
+}
