@@ -43,14 +43,12 @@ def extension_targets():
     lines = ['module', '', 'public import StructureCompetition.MatrixPolynomial', '',
              '-- P3 extensions to the inherited matrix polynomial chapter.']
     extension_files = sorted(path for path in P3.glob('*.lean')
-                             if path.name.startswith(('Block', 'Coefficient', 'Critical', 'Global', 'Maximal')))
+                             if path.name.startswith(('Block', 'Coefficient', 'Critical', 'Global', 'Maximal',
+                                                      'Differential', 'LeadingSign', 'SharpRanges')))
     lines.extend(['', '-- Parameterized degree construction',
                   '#print axioms StructureCompetition.MatrixPolynomial.sharpPoly_natDegree',
                   '#print axioms StructureCompetition.MatrixPolynomial.sharpPoly_small'])
-    for path in extension_files:
-        lines += ['', '-- ' + path.name]
-        ns = 'StructureCompetition.MatrixPolynomial.'
-        lines.extend('#print axioms ' + ns + d for d in DECL.findall(path.read_text(encoding='utf-8')))
+    lines.extend(collect_targets(P3, extension_files))
     return '\n'.join(lines) + '\n'
 
 
@@ -68,7 +66,13 @@ def namespaced_targets(root):
     directory = Path('StructureCompetition', root)
     lines = ['module', '', f'public import StructureCompetition.{root}', '',
              '-- Every public lemma and theorem in this chapter.']
-    for path in sorted(directory.rglob('*.lean')):
+    lines.extend(collect_targets(directory, sorted(directory.rglob('*.lean'))))
+    return '\n'.join(lines) + '\n'
+
+
+def collect_targets(directory, paths):
+    lines = []
+    for path in paths:
         lines += ['', '-- ' + path.relative_to(directory).as_posix()]
         scopes = []
         for line in path.read_text(encoding='utf-8').splitlines():
@@ -83,7 +87,7 @@ def namespaced_targets(root):
                 lines.append('#print axioms ' + name)
         if scopes:
             raise RuntimeError(f'unclosed namespace in {path}: {scopes}')
-    return '\n'.join(lines) + '\n'
+    return lines
 
 
 def run(cmd, **kw):
@@ -153,10 +157,58 @@ run_cmd do
     return dict(sorted(by_module.items()))
 
 
+def replay_modules(modules, lock, batch):
+    """Use the compiler's LeanChecker.replayFromImports on exact module names.
+
+    The stock CLI accepts a prefix and creates all replay tasks together.
+    Small isolated processes avoid retaining an entire chapter at once.
+    Zero selects the original whole-library CLI.
+    """
+    env = dict(os.environ, LEAN_NUM_THREADS='1')
+    prefix = ['flock', str(lock)] if lock else []
+    if batch < 0:
+        raise ValueError("negative replay batch size")
+    if not batch:
+        targets = sorted({m.split('.')[0] for m in modules})
+        out = run(prefix + ['lake', 'env', 'leanchecker', '-v', *targets], env=env)
+        return sorted(re.findall(r'^replaying (\S+)$', out, re.M))
+
+    names = sorted(modules)
+    for name in names:
+        if not re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]*(?:\.[A-Za-z_][A-Za-z_0-9]*)*', name):
+            raise RuntimeError(f"unexpected module name {name!r}")
+    replayed = []
+    for start in range(0, len(names), batch):
+        targets = names[start:start+batch]
+        requested = ', '.join(json.dumps(n) for n in targets)
+        # This is an external audit of previously built files. No proof is
+        # imported from the generated input. Report only successful calls.
+        program = f"""import LeanChecker
+open Lean
+#eval do
+  initSearchPath (← findSysroot)
+  for name in [{requested}] do
+    replayFromImports name.toName
+    IO.println s!"replaying {{name}}"
+"""
+        out = run(prefix + ['lake', 'env', 'lean', '--trust=0',
+                            '-DwarningAsError=true', '--stdin'], input=program, env=env)
+        got = re.findall(r'^replaying (\S+)$', out, re.M)
+        if got != targets:
+            raise RuntimeError(f"replay mismatch: {targets!r}\n{out[-1200:]}")
+        replayed += got
+        print(f'Replayed {len(replayed)}/{len(names)} through {targets[-1]}.', flush=True)
+    return replayed
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--generate', action='store_true')
     parser.add_argument('--replay', action='store_true', help='replay local modules from their imports')
+    parser.add_argument('--replay-lock', type=Path,
+                        help='optional flock path shared with concurrent verification runs')
+    parser.add_argument('--replay-batch', type=int, default=12,
+                        help='modules per isolated LeanChecker invocation, 0 for the stock CLI')
     parser.add_argument('--jobs', type=int, default=2)
     parser.add_argument('--report', type=Path)
     args = parser.parse_args()
@@ -183,7 +235,7 @@ if __name__ == '__main__':
     def hashes():
         return {p.as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                 for p in paths + [Path(f) for f in ('lakefile.toml', 'lean-toolchain',
-                                                     'lake-manifest.json', 'verify.py', 'check_cubic_lean.py')]}
+                                                     'lake-manifest.json', 'verify.py', 'check_cubic_lean.py', 'Audit/transition_referee.py')]}
     initial = hashes()
     for path in paths:
         for i, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
@@ -207,9 +259,7 @@ if __name__ == '__main__':
     replay = []
     if args.replay:
         modules = {'.'.join(p.with_suffix('').parts) for p in paths}
-        out = run(['lake', 'env', 'leanchecker', '-v', *sorted({p.split('.')[0] for p in modules})],
-                  env=dict(os.environ, LEAN_NUM_THREADS='2'))
-        replay = sorted(re.findall(r'^replaying (\S+)$', out, re.M))
+        replay = replay_modules(modules, args.replay_lock, args.replay_batch)
         if sorted(modules) != replay:
             raise RuntimeError(f'replay coverage mismatch: {modules ^ set(replay)}')
         print(f'{len(replay)} local modules replayed from imports.', flush=True)

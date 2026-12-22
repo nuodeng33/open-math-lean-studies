@@ -8,6 +8,14 @@ public import StructureCompetition.MatrixPolynomial
 #print axioms StructureCompetition.MatrixPolynomial.sharpPoly_natDegree
 #print axioms StructureCompetition.MatrixPolynomial.sharpPoly_small
 
+-- BlockAnalytic.lean
+#print axioms StructureCompetition.MatrixPolynomial.polynomialMatrix_analytic
+#print axioms StructureCompetition.MatrixPolynomial.realMatrix_analytic
+#print axioms StructureCompetition.MatrixPolynomial.realBlockMap_apply
+#print axioms StructureCompetition.MatrixPolynomial.block_analytic
+#print axioms StructureCompetition.MatrixPolynomial.block_derivative
+#print axioms StructureCompetition.MatrixPolynomial.block_regular_iff
+
 -- BlockComposition.lean
 #print axioms StructureCompetition.MatrixPolynomial.block_error_curves
 #print axioms StructureCompetition.MatrixPolynomial.block_menu_policy
@@ -23,6 +31,15 @@ public import StructureCompetition.MatrixPolynomial
 #print axioms StructureCompetition.MatrixPolynomial.card_product_boundary
 #print axioms StructureCompetition.MatrixPolynomial.BlockWitness.ball_threshold
 #print axioms StructureCompetition.MatrixPolynomial.BlockWitness.sphere_threshold
+
+-- BlockSigns.lean
+#print axioms StructureCompetition.MatrixPolynomial.signed_analytic
+#print axioms StructureCompetition.MatrixPolynomial.signed_block_analytic
+#print axioms StructureCompetition.MatrixPolynomial.blockSigns_zero
+#print axioms StructureCompetition.MatrixPolynomial.signed_block_eq
+#print axioms StructureCompetition.MatrixPolynomial.signed_block_loci
+#print axioms StructureCompetition.MatrixPolynomial.signed_policy
+#print axioms StructureCompetition.MatrixPolynomial.signed_block_curves
 
 -- BlockTopology.lean
 #print axioms StructureCompetition.MatrixPolynomial.pi_openLocus
@@ -131,6 +148,31 @@ public import StructureCompetition.MatrixPolynomial
 #print axioms StructureCompetition.MatrixPolynomial.critical_transfer_univ
 #print axioms StructureCompetition.MatrixPolynomial.critical_transfer_Icc
 
+-- DifferentialCriterion.lean
+#print axioms StructureCompetition.MatrixPolynomial.realMatrixMap_apply
+#print axioms StructureCompetition.MatrixPolynomial.spectral_frame
+#print axioms StructureCompetition.MatrixPolynomial.regular_iff_slopes
+#print axioms StructureCompetition.MatrixPolynomial.regular_iff
+#print axioms StructureCompetition.MatrixPolynomial.regular_implies_open
+#print axioms StructureCompetition.MatrixPolynomial.simple_root_extremum
+#print axioms StructureCompetition.MatrixPolynomial.simple_open_iff_regular
+#print axioms StructureCompetition.MatrixPolynomial.cube_open_singular
+
+-- DifferentialFormula.lean
+#print axioms StructureCompetition.MatrixPolynomial.raw_differential
+#print axioms StructureCompetition.MatrixPolynomial.real_differential
+
+-- DifferentialFrame.lean
+#print axioms StructureCompetition.MatrixPolynomial.slope_const
+#print axioms StructureCompetition.MatrixPolynomial.slope_add
+#print axioms StructureCompetition.MatrixPolynomial.slope_step
+#print axioms StructureCompetition.MatrixPolynomial.frame_add
+#print axioms StructureCompetition.MatrixPolynomial.frame_mul
+#print axioms StructureCompetition.MatrixPolynomial.frame_scalar
+#print axioms StructureCompetition.MatrixPolynomial.frame_undo
+#print axioms StructureCompetition.MatrixPolynomial.frame_injective
+#print axioms StructureCompetition.MatrixPolynomial.frame_polynomial
+
 -- GlobalLine.lean
 #print axioms StructureCompetition.MatrixPolynomial.tauGlobal_pos
 #print axioms StructureCompetition.MatrixPolynomial.tauBall_le_tauGlobal
@@ -165,6 +207,84 @@ public import StructureCompetition.MatrixPolynomial
 #print axioms StructureCompetition.MatrixPolynomial.closure_openRange_eq
 #print axioms StructureCompetition.MatrixPolynomial.glaeserIter_matPoly_eq_stableCore
 #print axioms StructureCompetition.MatrixPolynomial.matPoly_loci_strict
+
+-- LeadingSign.lean
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.lead_ne_zero
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.positive_p
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.positive_degree
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.scalarSign_apply
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.eval_eq
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.eval_injective_iff
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.turns_iff
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.cut_iff
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.matrixSign_zero
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.evaluate_val
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.continuous_evaluate
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.surjective_evaluate
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.proper_evaluate
+
+-- LeadingSignCounts.lean
+#print axioms StructureCompetition.MatrixPolynomial.globalCoverSizes_isometry
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.exact_count
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.count_le_degree
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.global_error
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.global_curve
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.global_infinite
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.ball_errors
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.ball_curve
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.sphere_curve
+
+-- LeadingSignNorm.lean
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.normSign_apply
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.normSign_image
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.norm_errors
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.large_ball_all_norms
+
+-- LeadingSignOrder.lean
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.position_twice
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.scalarSign_twice
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.reflect_sorted
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.matrixSign_sorted
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.sorted_values
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.feasible_iff
+
+-- LeadingSignPolicies.lean
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.native_policy
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.usable
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.compact_minimality
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.global_minimality
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.global_minima
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.any_global_cover
+
+-- LeadingSignRanges.lean
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.branchImage_eq
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.branchClosure_eq
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.branch_band_iff
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.covers_iff
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.coverCount_image
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.coverCount_global
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.coverCount_ball
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.tau_eq
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.tau_le_degree
+
+-- LeadingSignTransport.lean
+#print axioms StructureCompetition.MatrixPolynomial.output_open_isometry
+#print axioms StructureCompetition.MatrixPolynomial.output_robust_isometry
+#print axioms StructureCompetition.MatrixPolynomial.isometry_point_error
+#print axioms StructureCompetition.MatrixPolynomial.isometry_menu_errors
+#print axioms StructureCompetition.MatrixPolynomial.isometry_global_errors
+#print axioms StructureCompetition.MatrixPolynomial.output_menu_isometry
+#print axioms StructureCompetition.MatrixPolynomial.output_global_isometry
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.robust_evaluate
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.stable_evaluate
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.loci
+
+-- LeadingSignWords.lean
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.component_input
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.word_spec
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.word_feasible
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.word_bijective
+#print axioms StructureCompetition.MatrixPolynomial.OddRealPoly.closed_output
 
 -- MaximalCover.lean
 #print axioms StructureCompetition.MatrixPolynomial.MaximalAlphabet.exists_minimum_subalphabet
@@ -220,3 +340,33 @@ public import StructureCompetition.MatrixPolynomial
 #print axioms StructureCompetition.MatrixPolynomial.MaximalAlphabet.output_subset_iff
 #print axioms StructureCompetition.MatrixPolynomial.MaximalAlphabet.output_subset_output_iff
 #print axioms StructureCompetition.MatrixPolynomial.MaximalAlphabet.output_injective
+
+-- SharpRanges.lean
+#print axioms StructureCompetition.MatrixPolynomial.numExtr_of_sharp
+#print axioms StructureCompetition.MatrixPolynomial.rise_private_exists
+#print axioms StructureCompetition.MatrixPolynomial.rise_mem
+#print axioms StructureCompetition.MatrixPolynomial.RisePrivate.after_max
+#print axioms StructureCompetition.MatrixPolynomial.RisePrivate.before_min
+
+-- SharpRangesFamily.lean
+#print axioms StructureCompetition.MatrixPolynomial.sharpPoly_integral
+#print axioms StructureCompetition.MatrixPolynomial.descent_turns
+#print axioms StructureCompetition.MatrixPolynomial.sharpPoly_extrema_order
+#print axioms StructureCompetition.MatrixPolynomial.sharpPoly_pair_turns
+#print axioms StructureCompetition.MatrixPolynomial.sharpPoly_private_neighborhood
+
+-- SharpRangesGeometry.lean
+#print axioms StructureCompetition.MatrixPolynomial.descent_mem_iff
+#print axioms StructureCompetition.MatrixPolynomial.sharp_rise_gap
+#print axioms StructureCompetition.MatrixPolynomial.sharp_rise_mem_iff
+#print axioms StructureCompetition.MatrixPolynomial.sharp_descent_eq
+#print axioms StructureCompetition.MatrixPolynomial.sharp_descents_ordered
+
+-- SharpRangesPrivate.lean
+#print axioms StructureCompetition.MatrixPolynomial.RisePrivate.all_ranges
+#print axioms StructureCompetition.MatrixPolynomial.sharp_private_points
+#print axioms StructureCompetition.MatrixPolynomial.ordered_descents
+#print axioms StructureCompetition.MatrixPolynomial.sharpPoly_geometry
+
+-- SharpRangesStable.lean
+#print axioms StructureCompetition.MatrixPolynomial.sharp_private_stability

@@ -9,5 +9,7 @@ public import StructureCompetition.CubicTransition.IntegralsTwo
 public import StructureCompetition.CubicTransition.IntegralsExpansion
 public import StructureCompetition.CubicTransition.Allocation
 public import StructureCompetition.CubicTransition.Transfer
+public import StructureCompetition.CubicTransition.CriticalMatrix
+public import StructureCompetition.CubicTransition.ComponentLabels
 
-/-! Finite matrix values, fixed-height asymptotics and the critical cost functions. -/
+/-! Finite matrix values, fixed-height and critical asymptotics, and uniform empirical laws. -/

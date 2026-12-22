@@ -1,6 +1,10 @@
 module
 
 public import StructureCompetition.MatrixPolynomial.BlockComposition
+public import StructureCompetition.MatrixPolynomial.BlockSigns
+public import StructureCompetition.MatrixPolynomial.LeadingSignNorm
+public import StructureCompetition.MatrixPolynomial.LeadingSignWords
+public import StructureCompetition.MatrixPolynomial.SharpRangesFamily
 public import StructureCompetition.MatrixPolynomial.CubeHomeomorph
 public import StructureCompetition.MatrixPolynomial.GlobalPresentation
 public import StructureCompetition.MatrixPolynomial.CriticalGlobal
@@ -25,6 +29,10 @@ Re-exports the implemented results of matrix-polynomial structure competition on
   bijection, and closed-output formula Eq. (2).
 - `OperatorNorm`: §4 cubic Schatten `t`-norm private targets, §5 operator-norm ball/sphere
   error curves Eqs. (4)–(5).
+- DifferentialCriterion: the real Fréchet derivative and its exact spectral criterion.
+- BlockAnalytic and BlockSigns: analyticity, derivatives, mixed leading signs and block counts.
+- LeadingSign: signed scalar ranges, output isometries and original component labels.
+- SharpRanges: the sharp descending intervals and uniform private witnesses.
 - BlockComposition: the product map, its actual components, and the exact ball and sphere counts.
 - `Main`: §2 Flagship Main Theorem Eq. (1) (operator norm & arbitrary real norms), global exact
   strategy count, presentation minimality, and sharp odd-degree bound.
