@@ -93,9 +93,9 @@ P2 的 $n≥2$，实对称或复 Hermitian，实向量空间拓扑。有效输�
 
 [01-J-M](Minors/README.zh.md) 对应 R/M degree32/classification 表中三个具体整数。已由 `MultiplicationBudget.Rank32.Minors.manuscript_minor` 从 35 个原权重中选取原列，证明实系数雅可比子式的模 101 余数为 48、30、59。8 个模块、[122 条具名证明](Minors/DECLARATIONS.tsv)已严格机验与重放，标准公理子集。[第三关](Audit/MINORS_REFEREE.zh.md) 另从整数卷积和消元独立复算。[第四关](Audit/MINORS_BLIND.zh.md) 已重新构建、重放并与原稿核对。
 
-[01-H](Histories/README.zh.md) 对应 R/M degree32/classification.md 的逐历史穷尽。`MultiplicationBudget.Histories.program_classification` 同时分类真实带标签程序的开像与闭包内点，`classification` 接到三图、整个排除并的 32 参数覆盖和单个非零多项式关系。严格增长 20 行及五个重复层次均由真实程序推出。重复 4 的参数上界由 29 收紧到 28，未声称是最小值。23 模块、[145 条具名证明](Histories/DECLARATIONS.tsv)已机验与重放，标准公理子集。[第三关](Audit/HISTORIES_REFEREE.zh.md) 已通过，第四关另核。
+[01-H](Histories/README.zh.md) 对应 R/M degree32/classification.md 的逐历史穷尽。`MultiplicationBudget.Histories.program_classification` 同时分类真实带标签程序的开像与闭包内点，`classification` 接到三图、整个排除并的 32 参数覆盖和单个非零多项式关系。严格增长 20 行及五个重复层次均由真实程序推出。重复 4 的参数上界由 29 收紧到 28，未声称是最小值。23 模块、[145 条具名证明](Histories/DECLARATIONS.tsv)已机验与重放，标准公理子集。[独立数学复审](Audit/HISTORIES_REFEREE.zh.md)与[第四关](Audit/HISTORIES_BLIND.zh.md) 已通过。
 
-[01-16-J](EvenAnchor/README.zh.md) 对应 R/M degree30/manuscript.tex 第 169–221 行。由 `MultiplicationBudget.Even32.Manuscript.manuscript_det` 得原 16 阶系数行列式 $-2^{46}$，余数为 19。`value_program` 经独立系数到门权重的编译接上真实程序，`scaled_in_chart`、`five_products`、`six_products_even` 从此子式推出覆盖。8 模块和 [53 条具名证明](EvenAnchor/DECLARATIONS.tsv) 已核验重放。标准公理子集。[第三关](Audit/EVEN_ANCHOR_REFEREE.zh.md) 已独立复算，另排第四关。
+[01-16-J](EvenAnchor/README.zh.md) 对应 R/M degree30/manuscript.tex 第 169–221 行。由 `MultiplicationBudget.Even32.Manuscript.manuscript_det` 得原 16 阶系数行列式 $-2^{46}$，余数为 19。`value_program` 经独立系数到门权重的编译接上真实程序，`scaled_in_chart`、`five_products`、`six_products_even` 从此子式推出覆盖。8 模块和 [53 条具名证明](EvenAnchor/DECLARATIONS.tsv) 已核验重放。标准公理子集。[第三关](Audit/EVEN_ANCHOR_REFEREE.zh.md) 已独立复算，[第四关](Audit/EVEN_ANCHOR_BLIND.zh.md) 已通过。
 
 [01-J34、01-RAY、01-Q、05-Q](Extensions/README.zh.md) 对应 34 权重图、过单项式的直线与有限系数查询。入口包括 `MultiplicationBudget.Chart.neighbourhood34`、`MultiplicationBudget.MonomialRays.tangentConeAt_monomial` 和 `MultiplicationBudget.UniversalQuery.rationalBox_iff`。任意预算与次数的不稠密性等价于存在有理开盒，不自动给出判定答案。8 模块和 [114 条具名证明](Extensions/DECLARATIONS.tsv) 已核验重放。标准公理子集。[第三关](Audit/EXTENSIONS_REFEREE.zh.md) 已复核，另排第四关。
 
@@ -110,3 +110,7 @@ P2 的 $n≥2$，实对称或复 Hermitian，实向量空间拓扑。有效输�
 [01-TQ、01-TS、01-TM](TaylorProofs/README.zh.md) 细化 R/M degree32/taylor_exp/manuscript.tex 第 32–124 行。依赖 01-H 的原始标签、01-31-Q 的区间估计与 01-Q 的权重表示。由 `MultiplicationBudget.Taylor32.Paper.unique_real_solution` 与 `labelled_solution` 给出指定闭盒内的准确解及因子次数。形式幂级数的 `inverse_coefficient`、`forced_zero` 连接五门障碍。`MultiplicationBudget.MatrixProgram.matrix_taylor_exact` 对每个正阶的统一矩阵程序给出六门下界，同一套六门权重适用所有阶。9 个模块和实际引用的 13 个上游模块经严格编译和重放，本包 [90 条具名证明](TaylorProofs/DECLARATIONS.tsv) 仅用三标准公理的子集。[独立数学审查](Audit/TAYLOR_PROOFS_REFEREE.zh.md) 通过，第四关另排。
 
 [03-OB-1 至 03-OB-4](OrderedB/README.zh.md) 由 S 下 inputs/five-d/verify.py 第 92–108 行、reflection-free-rows.md §§1–4 和 b-parity.md 首节直接建立原有序 33 参数图。完整命名空间 `MultiplicationBudget.OrderedB`。由 `raw_change`、`reduceFiber`、`generic_exclusion`、`missed_open_image` 给出两列的自由性、29 变量等价求解和旧限制漏掉的实开集。由原图正则点、Baire 定理和有限可分扩张的嵌入数得 `degree_finite`、`degree_positive`、`dSix_of_odd`。已机验和逐项重放，19 模块、1,038 个常量、[241 条具名证明](OrderedB/DECLARATIONS.tsv)，只用标准公理子集。第三、四关另核。待判定的是 $N$ 的奇偶本身。
+
+[01-J34-N](Chart34Exact/README.zh.md) 对照 R/M README.md 第 176 行的原权重与原列序。命名空间 `MultiplicationBudget.Chart.Exact34` 的 `manuscript`、`joint_neighborhood`、`local_coverage` 依赖 01-J34，核对系数、取样、Vandermonde 三个行列式模 101 分别为 53、66、87。任意指定原权重开邻域内可实现恰 32 次系数的一个开球。4 个上游和 10 个本包模块已机验、重放，共 711 个常量，其中本包 391 个，标准公理子集。[数学复核](Audit/CHART34_EXACT_REFEREE.zh.md) 已通过。独立重建另记。
+
+[01-M 至 01-ABC 等基础结果的独立重建](Audit/FOUNDATIONS_BLIND.zh.md) 覆盖核心与连接包共 146 个模块，逐项核对 4,542 个常量。历史未接入的 A/B/C 结论、七八门未决输入不在此验收范围。
