@@ -39,6 +39,11 @@ give two-sided coverage near a dense relative open subset
 of that hypersurface. The same high neighborhood works for
 the [whole four-dimensional low fiber](ONE-MINOR-56.md#8-a-common-neighborhood-for-all-four-low-coefficients),
 even at some critical scalar values.
+[A different simultaneous limit](H7-TWIN-56.md) reaches
+nonzero determinants. At fixed entries through row 21 its
+test covers a line in rows 20 and 19 with every lower row
+free, with a possible excluded interval on that line when
+the two prescribed positions require an extra real sign.
 
 [Typical minimum costs](TYPICAL-COST.md) isolate the three possible
 extra costs. [Worst approximation on the unit sphere](WORST-ERROR.md)
@@ -356,6 +361,11 @@ give two-sided coverage near a dense relative open subset
 of that hypersurface. The same high neighborhood works for
 the [whole four-dimensional low fiber](ONE-MINOR-56.md#8-a-common-neighborhood-for-all-four-low-coefficients),
 even at some critical scalar values.
+[A different simultaneous limit](H7-TWIN-56.md) reaches
+nonzero determinants. At fixed entries through row 21 its
+test covers a line in rows 20 and 19 with every lower row
+free, with a possible excluded interval on that line when
+the two prescribed positions require an extra real sign.
 
 [Typical minimum costs](TYPICAL-COST.md) identify the largest
 cost seen on an open set at each boundary degree with the least
