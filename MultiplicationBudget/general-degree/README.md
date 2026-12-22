@@ -29,6 +29,11 @@ coefficient boxes the certified exact volume fractions exceed
 can still have interior. See also the [two-row estimate at 32](B-CUBE-32.md)
 and [the translated even-variable chart](B-CONE-32.md).
 
+[Four odd rows at 44](SEVEN-FOUR.md) give exact evaluation with
+rows 35, 37 and 39 simultaneously free, subject to a condition on
+row 41 and the 35 other active entries. The [independent check](SEVEN-FOUR-AUDIT.md)
+covers 86 closed boxes and 688 physical substitutions.
+
 [Four odd rows at 32](B-FOUR-32.md) allow arbitrary simultaneous
 coefficients of degrees 23, 25 and 27 under a condition on row 29 and
 the other 23 active entries. The [support theorem](SURFACE-32.md)

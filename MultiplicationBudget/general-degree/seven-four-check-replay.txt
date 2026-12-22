@@ -1,0 +1,12 @@
+$ python -B seven_four_physical.py seven-four-seeds.jsonl
+688 physical corner substitutions and all 36 residuals passed
+exit 0
+
+$ python -B seven_four_check.py seven-four-seeds.jsonl
+central bounds at 37,35 10080771071/2717660000 23076879285521/2989426000000
+closed rectangles checked
+face 0 1 positive t 0 max ratio [0.943687979263 +/- 2.79e-13] min t abs [0.005032001405 +/- 2.54e-13] min guard [0.2843505349 +/- 2.94e-11] min kappa [0.1946915507 +/- 3.87e-11]
+face 1 1 positive t 1 max ratio [0.929534631395 +/- 4.53e-13] min t abs [0.05072287402 +/- 3.56e-12] min guard [1.885621457 +/- 2.43e-10] min kappa [0.9024680144 +/- 1.81e-11]
+face 2 84 positive t 83 max ratio [0.983637270602 +/- 4.94e-13] min t abs [0.04285185037 +/- 2.25e-12] min guard [0.003689344299 +/- 3.28e-13] min kappa [0.008289515798 +/- 2.87e-13]
+PASS
+exit 0
