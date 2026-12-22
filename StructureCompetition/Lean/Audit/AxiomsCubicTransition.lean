@@ -4,11 +4,130 @@ public import StructureCompetition.CubicTransition
 
 -- Every public lemma and theorem in this chapter.
 
+-- Allocation.lean
+#print axioms StructureCompetition.CubicTransition.criticalR_reciprocal
+#print axioms StructureCompetition.CubicTransition.critical_weight_lower
+#print axioms StructureCompetition.CubicTransition.critical_weight_optimal
+#print axioms StructureCompetition.CubicTransition.critical_weight_slack
+
+-- Coverage.lean
+#print axioms StructureCompetition.CubicTransition.criticalHeight_normalized
+#print axioms StructureCompetition.CubicTransition.mass_threshold
+#print axioms StructureCompetition.CubicTransition.high_fold_count
+#print axioms StructureCompetition.CubicTransition.high_fold_zero
+#print axioms StructureCompetition.CubicTransition.critical_zero
+
 -- EdgeProblem.lean
 #print axioms StructureCompetition.CubicTransition.index_ratio
 #print axioms StructureCompetition.CubicTransition.ratio_index
 #print axioms StructureCompetition.CubicTransition.index_lt_index
 #print axioms StructureCompetition.CubicTransition.edge_facts
+
+-- FixedLaw.lean
+#print axioms StructureCompetition.CubicTransition.fixed_eventually_below
+#print axioms StructureCompetition.CubicTransition.fixed_sequential_law
+#print axioms StructureCompetition.CubicTransition.fixed_edge_fine
+#print axioms StructureCompetition.CubicTransition.fixed_edge_assumptions
+#print axioms StructureCompetition.CubicTransition.fixed_edge_spacing
+
+-- FixedNormalize.lean
+#print axioms StructureCompetition.CubicTransition.fixedTerm_rescale
+#print axioms StructureCompetition.CubicTransition.fixed_pair_max
+#print axioms StructureCompetition.CubicTransition.fixed_pair_upper
+#print axioms StructureCompetition.CubicTransition.fixed_one_upper
+
+-- FixedOne.lean
+#print axioms StructureCompetition.CubicTransition.fixedH_divided_strict
+#print axioms StructureCompetition.CubicTransition.fixedH_limit_one
+#print axioms StructureCompetition.CubicTransition.fixedJ_limit_one
+#print axioms StructureCompetition.CubicTransition.fixedJ_asymptotic_one
+
+-- FixedRound.lean
+#print axioms StructureCompetition.CubicTransition.fixed_round
+#print axioms StructureCompetition.CubicTransition.fixed_spare_split
+#print axioms StructureCompetition.CubicTransition.fixed_term_limit
+#print axioms StructureCompetition.CubicTransition.fixed_balanced_bound
+
+-- FixedScale.lean
+#print axioms StructureCompetition.CubicTransition.fixedHeight_nonneg
+#print axioms StructureCompetition.CubicTransition.fixedTerm_nonneg
+#print axioms StructureCompetition.CubicTransition.fixed_signCost
+#print axioms StructureCompetition.CubicTransition.fixed_mirror_ratio
+#print axioms StructureCompetition.CubicTransition.fixed_scaled_gap
+#print axioms StructureCompetition.CubicTransition.fixed_pair_fits
+#print axioms StructureCompetition.CubicTransition.fixed_cost_nonneg
+#print axioms StructureCompetition.CubicTransition.fixed_pair_bound
+
+-- FixedTangent.lean
+#print axioms StructureCompetition.CubicTransition.fixed_term_divided
+#print axioms StructureCompetition.CubicTransition.fixed_weight_threshold
+#print axioms StructureCompetition.CubicTransition.fixedH_divided_upper
+
+-- FixedUpper.lean
+#print axioms StructureCompetition.CubicTransition.fixed_sign_le
+#print axioms StructureCompetition.CubicTransition.fixed_cost_upper
+
+-- FixedWitness.lean
+#print axioms StructureCompetition.CubicTransition.fixed_sizes
+#print axioms StructureCompetition.CubicTransition.fixed_long_gap_law
+#print axioms StructureCompetition.CubicTransition.fixed_eventually_above
+
+-- FixedZero.lean
+#print axioms StructureCompetition.CubicTransition.fixedH_zero_value
+#print axioms StructureCompetition.CubicTransition.fixedH_zero
+#print axioms StructureCompetition.CubicTransition.fixedJ_zero
+#print axioms StructureCompetition.CubicTransition.fixedJ_continuous
+#print axioms StructureCompetition.CubicTransition.fixedJ_limit_zero
+
+-- IntegralsConvergence.lean
+#print axioms StructureCompetition.CubicTransition.unit_integral_limit
+
+-- IntegralsExpansion.lean
+#print axioms StructureCompetition.CubicTransition.critical_root_limit
+#print axioms StructureCompetition.CubicTransition.critical_moment_limit
+#print axioms StructureCompetition.CubicTransition.critical_drift_first_order
+#print axioms StructureCompetition.CubicTransition.critical_drift_asymptotic
+#print axioms StructureCompetition.CubicTransition.critical_levels_first_order
+
+-- IntegralsMoment.lean
+#print axioms StructureCompetition.CubicTransition.criticalM_integral
+#print axioms StructureCompetition.CubicTransition.criticalG_nonneg_drift
+#print axioms StructureCompetition.CubicTransition.critical_root_upper
+#print axioms StructureCompetition.CubicTransition.critical_moment_identity
+#print axioms StructureCompetition.CubicTransition.critical_root_ratio
+
+-- IntegralsOne.lean
+#print axioms StructureCompetition.CubicTransition.criticalM_one
+#print axioms StructureCompetition.CubicTransition.criticalI_one
+
+-- IntegralsTwo.lean
+#print axioms StructureCompetition.CubicTransition.integral_sqrt_unit_product
+#print axioms StructureCompetition.CubicTransition.criticalI_two
+
+-- PathGrid.lean
+#print axioms StructureCompetition.CubicTransition.position_mono
+#print axioms StructureCompetition.CubicTransition.position_mem
+#print axioms StructureCompetition.CubicTransition.pathNode_first
+#print axioms StructureCompetition.CubicTransition.pathNode_last
+#print axioms StructureCompetition.CubicTransition.pathNode_middle
+#print axioms StructureCompetition.CubicTransition.pathNode_grid
+#print axioms StructureCompetition.CubicTransition.pathNode_strict
+#print axioms StructureCompetition.CubicTransition.gridMenu_tracks
+#print axioms StructureCompetition.CubicTransition.gridMenu_valid
+#print axioms StructureCompetition.CubicTransition.path_of_valid
+#print axioms StructureCompetition.CubicTransition.index_step
+#print axioms StructureCompetition.CubicTransition.left_edge
+#print axioms StructureCompetition.CubicTransition.right_edge
+#print axioms StructureCompetition.CubicTransition.middle_edge
+#print axioms StructureCompetition.CubicTransition.pathCosts_iff
+
+-- PathValue.lean
+#print axioms StructureCompetition.CubicTransition.cut_value_nonneg
+#print axioms StructureCompetition.CubicTransition.edge_value_nonneg
+#print axioms StructureCompetition.CubicTransition.value_eq
+#print axioms StructureCompetition.CubicTransition.optimum_eq
+#print axioms StructureCompetition.CubicTransition.cubic_optimum_eq
+#print axioms StructureCompetition.CubicTransition.empirical_eq
 
 -- ProfilesBase.lean
 #print axioms StructureCompetition.CubicTransition.criticalR_bounds
@@ -121,3 +240,9 @@ public import StructureCompetition.CubicTransition
 #print axioms StructureCompetition.CubicTransition.critical_maximizer
 #print axioms StructureCompetition.CubicTransition.criticalL_isGreatest
 #print axioms StructureCompetition.CubicTransition.criticalL_slack
+
+-- Transfer.lean
+#print axioms StructureCompetition.CubicTransition.transfer_cuts
+#print axioms StructureCompetition.CubicTransition.CutLimit.of_menuErr
+#print axioms StructureCompetition.CubicTransition.transfer_matrices
+#print axioms StructureCompetition.CubicTransition.fixed_matrix_limit

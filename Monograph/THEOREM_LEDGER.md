@@ -86,3 +86,5 @@ P2 的 $n≥2$，实对称或复 Hermitian，实向量空间拓扑。有效输�
 [第一章第三批](Legacy4371/README.zh.md) 按原稿定位新增 01-32-E、01-32-C、01-32-7 及 05-A6，分别记录偶多项式、三次项尾部、七门上界与有理闭立方刻画、`MultiplicationBudget.AlgebraicBoundary.D_six` 等。另见 [一般和小预算](Legacy4371/Connections/README.zh.md) 中的 05-A、06-5、06-7/8 及 05-D 条件归约，及其[逐声明清单](Legacy4371/Connections/DECLARATIONS.tsv)。均已严格机验及重放，仅含标准三项子集。五、六门结果无条件，七八门的有限窗口归约保留具体待证次数。两项独立审查未继承至新增结果。
 
 [08-AR-1 至 08-AR-5](../StructureCompetition/Lean/Audit/ARITHMETIC.zh.md) 为 CUBIC-MENUS §§2–3 精确实代数比较、二次方程和两个有理可执行指数。[08-FM-11](../StructureCompetition/Lean/Audit/BOTTLENECK.zh.md) 补单边最大值、实际路径、私有分量唯一性和表示最小化。08-TR-1 对应 CUBIC-TRANSITION §§1–2 连续费用与密度，包括 `StructureCompetition.CubicTransition.critical_thresholds`、`criticalL_isGreatest`、`critical_level_unique`、`fixedH_minimum` 和 `fixedH_joint`。三组已机验、重放，公理为标准三项子集。[第三关](../StructureCompetition/Lean/Audit/GRID_ARITHMETIC_REFEREE.zh.md) 逐项说明剩余连接。第四关另审。
+
+[08-TR-2 至 08-TR-7](../StructureCompetition/Lean/Audit/TRANSITION.zh.md) 覆盖 R/C CUBIC-TRANSITION 的有限误差、固定折叠高度矩阵值及分布、零误差区和积分常数。路径与任意非空切分菜单双向对应，见 `StructureCompetition.CubicTransition.cubic_optimum_eq`、`fixed_matrix_limit`。已严格机验与重放，公理为标准三项子集。新增证明待两轮独立审查。
