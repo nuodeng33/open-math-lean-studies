@@ -1,0 +1,9 @@
+$ python -B marked_tangent.py
+exact determinant, first 41 rows of the augmented Jacobian: -3464239104
+exit 0
+
+$ python -B marked_crosscheck.py
+exact determinant, first 41 rows of the augmented Jacobian: -3464239104
+Independent exact finite differences, value interpolation and all 41 columns agree.
+Weak recovery matrix and final cofactor correct.
+exit 0

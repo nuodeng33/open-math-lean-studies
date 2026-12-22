@@ -444,3 +444,10 @@ $E_7$ by [SEVEN-COMPETITION](SEVEN-COMPETITION.md) §1, which accounts for nondo
 histories. Neither (8) nor (10) would permit substituting the distance
 to two *independently chosen* six-product programs. The separation
 in the first four sections is one reason this distinction matters.
+
+For comparison, the [limiting flag proof](PAIR-TANGENT.md)
+and [two-operand variations](MARKED-PAIR-TANGENT.md) give generic
+positive distance for **just the pair** even if all rows through
+degree 64 may be small and nonzero above the requested degrees.
+Their statements use general data. The all-target proof here uses
+the cap on both readouts before taking closure.
