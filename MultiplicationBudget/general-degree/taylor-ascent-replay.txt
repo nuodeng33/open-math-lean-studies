@@ -1,0 +1,16 @@
+$ python -B ../degree32/taylor_exp/verify.py
+Preconditioner rank modulo 101: 33
+Center error <= 3474 / 2^80
+Contraction factor <= 28787868873310678 / 2^80
+Preconditioner infinity norm = 190567282795231309306265600 / 2^80
+Displacement <= 10178 / 2^80 < 274877906944 / 2^80
+Verified the real six-product enclosure and all 33 Taylor coefficients.
+The five-product square-root obstruction is -4514400312954241/277326388342554624
+exit 0
+
+$ python -B taylor44.py
+PASS: q(X)=44! E44(32X-1)/32^44. All shifted coefficients checked.
+43 independent parameters. Squared spacing > 1/4.
+Box radius 2^-50. Inverse bound 2^18, residual step < 2^-130, defect < 1/4.
+Regular real inversion for maximum coefficient distance <= 2^-72.
+exit 0
