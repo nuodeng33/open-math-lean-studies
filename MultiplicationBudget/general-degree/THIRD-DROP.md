@@ -42,6 +42,10 @@ the limiting variables. The proof uses actual real signs, permits
 parameters to diverge on approach, and continues to impose exact
 degree on the entire approximating sequence.
 
+[Two additional real signs at the seventh drop](SEVENTH-DROP.md)
+exclude every closest contact on this entire hypersurface, even
+at the points with fifth drop zero.
+
 ## 1. The change of scale in the odd coordinates
 
 Use a square centered chart $F$ in §2 with each coordinate given

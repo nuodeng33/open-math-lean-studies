@@ -204,4 +204,8 @@ At 56 use [the three-low-entry theorem](LOW-PLANE-56.md).
 All estimates use genuine real output families or their closures.
 The bounds are not approximations to a claimed nonzero maximum.
 
-For the geometry of an extremizer see [the contact theorem](WORST-CONTACT.md).
+[Stronger bounds](WORST-BOUNDS.md) from the covered third-drop
+hypersurface are $E^2<3/8$ throughout this table and $E^2<1/3$
+for the full lists at 44 and 56. For the geometry of an extremizer
+see [the contact theorem](WORST-CONTACT.md) and
+[the strict sign restriction](SEVENTH-DROP.md).
