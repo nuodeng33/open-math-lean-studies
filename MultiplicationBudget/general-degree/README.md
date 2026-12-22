@@ -5,6 +5,15 @@ Write $\Delta(m)=m^2-d(m)$. A lower bound on $\Delta$ is an obstruction to appro
 
 ## The real boundary at six, seven and eight products
 
+[A counterexample to propagation from arbitrary fixed prefixes](PREFIX-CONTACT.md)
+uses actual four-product spaces with pivots $0,1,2,4,5,6$ and
+all possible continuations. For any finite list of these spaces
+the algebraic degrees at zero, one and two more products are
+$2,12,22$, but the real ones are $2,12,20$. At the last budget
+the real answer rises to 22 on any affine line of parameters
+and 24 on any affine plane. This distinguishes restrictions on
+the set of available prefixes from the unrestricted MF-25 question.
+
 The [third-drop theorem](THIRD-DROP.md) covers the full centered
 hyperplane $Y_{n-3}=0$ in real same-degree closure at all three
 budgets. It gives regular exact programs on both sides where
@@ -334,54 +343,6 @@ affine observations. [Singular cases and quadratic rank](CATALAN-TAIL.md) ·
 [forward](catalan-mark-replay.txt) and [reverse](catalan-tail-replay.txt)
 rational checks. Selecting an admissible five-product state for each
 target is open.
-
-The [third-drop theorem](THIRD-DROP.md) covers the full centered
-hyperplane $Y_{n-3}=0$ in real same-degree closure at all three
-budgets. It gives regular exact programs on both sides where
-$Y_{n-5}\ne0$ and the transverse displacement is sufficiently small.
-At six products the same targets have all three kinds of programs.
-The [two-dimensional exterior at 44](OCTIC-EDGE.md) and
-[three-dimensional exterior at 56](LOW-PLANE-56.md) give other
-regions of exact attainment.
-[Four connected families](SIXTH-PATHS.md) now give every
-$X^{56}+\Pi_6$ and a uniform four-dimensional exterior at
-fixed higher entries. This bounds all four low coordinates of a
-possible joint miss simultaneously.
-
-[Two arbitrary corrections through degree eleven](TWIN-X.md)
-occur simultaneously in the real seven-product limit of history
-48. This gives every $(S^4+bS^2+f)^2+\Pi_{27}$ with $S$ monic
-centered of degree seven and $f\in\Pi_{11}$, and a full fifth-entry
-band at ordinary centers even with unbounded fourth-root shifts.
-An independent check uses the 23 unreduced equations.
-[Two determinant tests](TWO-MINORS-56.md) use only eight
-triangular coordinates of a general target. With the stated
-real sign they give the entire remaining affine fiber. One
-consequence is $(S^2+F)^4+\Pi_{39}$ for every centered monic
-seven $S$ and arbitrary $F\in\Pi_4$.
-[One determinant now suffices](ONE-MINOR-56.md) by coupling
-the two scales. The whole locus $A_6 C_{12}=A_5 C_{13}$
-is covered in 48, including all $S^8+\Pi_{46}$ and $W^2+\Pi_{25}$
-for monic bases of degrees 7 and 28. This leaves nonzero
-determinants of both signs to consider.
-[Six real shapes](ONE-MINOR-56.md#5-crossing-the-determinant)
-give two-sided coverage near a dense relative open subset
-of that hypersurface. The same high neighborhood works for
-the [whole four-dimensional low fiber](ONE-MINOR-56.md#8-a-common-neighborhood-for-all-four-low-coefficients),
-even at some critical scalar values.
-[Uniform large shifts](ONE-ANGULAR-56.md) keep a common
-normal neighborhood over an unbounded two-dimensional
-family and allow 22 further varying coefficients.
-[Higher-order contact](DETERMINANT-CONTACT-56.md) bounds
-possible misses in the whole remaining plane by a rectangle
-of area $O(|H|^{7/5})$ on the ordinary charts. No exterior ball
-can touch at the included determinant points, even when both
-of the first response coefficients vanish.
-[A different simultaneous limit](H7-TWIN-56.md) reaches
-nonzero determinants. At fixed entries through row 21 its
-test covers a line in rows 20 and 19 with every lower row
-free, with a possible excluded interval on that line when
-the two prescribed positions require an extra real sign.
 
 [Typical minimum costs](TYPICAL-COST.md) identify the largest
 cost seen on an open set at each boundary degree with the least

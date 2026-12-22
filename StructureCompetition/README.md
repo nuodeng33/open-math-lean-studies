@@ -65,3 +65,9 @@ shows why the joint error implications do not follow from
 semialgebraicity, contact balance and extension by one gate. It
 is a comparison model and does not contradict the original
 circuit conjecture.
+
+[Failure of contact propagation after four products](../MultiplicationBudget/general-degree/PREFIX-CONTACT.md)
+keeps real multiplication throughout and admits every continuation.
+For the specified pivot cell the maximum dense degree after two
+more products is 20, 22 or 24 according to the largest dimension
+in a finite union of affine parameter spaces.
