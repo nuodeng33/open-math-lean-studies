@@ -1,8 +1,8 @@
-Library, audit and Lake inputs (UTF-8, LF), SHA-256 ab260c752a329c554c66e720fb63a58ca6d71169d208613b1ce26949d73395d6
-Import closure and source scan passed for 73 library files and the entry point
+Library, audit and Lake inputs (UTF-8, LF), SHA-256 e025ea376dd953370cea0df0c0c03949e115cec7e7ae514f1e8cf5ed1ce5fbb8
+Import closure and source scan passed for 75 library files and the entry point
 Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
 Lake version 5.0.0-src+6be762c (Lean version 4.37.1)
-Build completed successfully (6917 jobs).
+Build completed successfully (6921 jobs).
 mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
 plausible a8bf4891aaf66ddc65658bd750547a9bf92d24e9
 LeanSearchClient bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c
@@ -110,10 +110,19 @@ Cli 34f029c3662d55f9d83b8231c636030769aaa555
 'SignBudget.Rate.cluster_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SignBudget.Rate.fixed_cluster_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SignBudget.Rate.exponential_cluster_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
-Axiom checks passed for 98 statements
+'SignBudget.Asymmetric.explicit_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBudget.Asymmetric.explicit_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBudget.Asymmetric.explicit_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBudget.Asymmetric.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBudget.Concrete.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBudget.Concrete.chebyshev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBudget.Concrete.lagged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBudget.Concrete.concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom checks passed for 106 statements
 Replayed SignBudget
 Replayed SignBudget.Amplifier
 Replayed SignBudget.AsymCircuit
+Replayed SignBudget.AsymExplicit
 Replayed SignBudget.AsymRoots
 Replayed SignBudget.Asymmetric
 Replayed SignBudget.Balance
@@ -123,6 +132,7 @@ Replayed SignBudget.Certificate
 Replayed SignBudget.Characters
 Replayed SignBudget.Compiler
 Replayed SignBudget.Composition
+Replayed SignBudget.Concrete
 Replayed SignBudget.Continuity
 Replayed SignBudget.Cost
 Replayed SignBudget.Crest
@@ -185,4 +195,4 @@ Replayed SignBudget.Subthreshold
 Replayed SignBudget.Table
 Replayed SignBudget.Threshold
 Replayed SignBudget.Witness
-PASS (73 modules plus entry point)
+PASS (75 modules plus entry point)
