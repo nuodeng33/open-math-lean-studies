@@ -49,3 +49,5 @@ python3 verify.py --jobs 3 --replay --report /tmp/mf25-lean-audit.json
 [01-SPEC](Spectra/README.zh.md) 从核验核心开始，在同一新目录分别对 26 个实际导入和 7 个本包模块执行严格编译和逐项重放。90 个本地常量和 47 个具名证明的公理在允许范围。另有 [9 个公开接口复验](Audit/SPECTRA_BLIND.zh.md)。
 
 [10-X](../StructureCompetition/Lean/Audit/THREE_SHARED.zh.md) 在 R/G THREE-SHARED §5 所指的实际空间上完成。独立[第三关](../StructureCompetition/Lean/Audit/THREE_SHARED_REFEREE.zh.md)与[第四关](../StructureCompetition/Lean/Audit/THREE_SHARED_BLIND.zh.md)均通过。后者复建 Nested 的导入闭包 83 个模块，逐项重放并核对 1,857 项常量和 737 条具名打印。该范围含 20 个 ThreeShared 模块及其 172 个公开目标。第十六轮的整包审核另外包括 58 个 BinaryMode 模块与 34 个 PencilSelection 模块。
+
+[01-G、01-F、01-B2](Generic32/README.zh.md) 的 24 模块在核对原始 23 个 Git 对象后从空目录重建、重放，1,929 个常量的逐项依赖与公理记录摘要为 `53d6ccdf89bb20c026ee990f9fdcc0a525d8afd183c7d2fa1d18b4cf7c83e8c9`。524 条具名证明。

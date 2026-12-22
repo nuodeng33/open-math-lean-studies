@@ -5,7 +5,7 @@
 |材料|基线|本轮已做|下一条具体义务|
 |---|---|---|---|
 |四分支|[完整 SHA 与来源索引](SOURCE_INDEX.md)|枚举全部 Git 树，读取每个 Markdown 与 Lean 源对象，提取标题、声明和勘误候选；选择首批命题审查|逐条补录剩余原文量词与证明依赖。TSV 的生成不计为数学复核。|
-|MatrixFormal|四树相同，Lean 4.24.0，Mathlib `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`|保留原文件与锁定版本。选七个出口，生成含自身的 114 个不同模块[导入顺序](LEGACY_IMPORTS.md)|在独立副本按顺序迁移。首批处理 MultiplicationChart、Interval、MultiplicationThirty、Degree30Tools。核对私有引用和证书边界。|
+|MatrixFormal|四树相同，Lean 4.24.0，Mathlib `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`|保留原文件与锁定版本。选七个出口，生成含自身的 114 个不同模块[导入顺序](LEGACY_IMPORTS.md)|七出口依赖和后继包已在独立副本迁移，详见下方各批。继续追踪系数投影、函数域交换及 product24 双支。|
 |ABC 历史|S 与 H，R 与 F 下没有 synthesis 目录|见 [迁移清单](ABC/README.md) 与 [奇偶审计](ABC/B_PARITY_AUDIT.zh.md)|保留源 SHA 和修订关系。按局部证书、方程组、原始图分层，不能用算术装配替代几何连接。|
 |高维竞态|F `StructureCompetition/Lean/`，Lean 4.37.1，Mathlib `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`|核对 P0、P1、P2、P3 的关键声明与历史审计；R 与 F 的 INTRINSIC、STABLE-CORE、SYMMETRIC、MATRIX-POLYNOMIAL 四稿无差异|P2 的实际组件连接见专项状态记录。P0、P1 和 P3 的额外前提及遗留空缺见 [未决表](OPEN_PROBLEMS.md)。|
 |第六章条件推论|R 的 TYPICAL-COST §3|新增 [LocalConvexity.lean](Lean/LocalConvexity.lean)，仅用 Lean 4.37.1 自带 Std。Windows 与 WSL Ubuntu 均在各自临时空目录生成 olean，七项声明在 `--trust=0` 下均仅标准三公理。|把 `Inputs` 八个字段分别落实到真实几何对象。安排独立数学审计和盲审。|
@@ -32,7 +32,7 @@ python Monograph/Lean/check.py --lean lean
 
 [连接层](Legacy4371/Connections/README.zh.md) 保持原件 LocalConvexity.lean 不变，对 16 个新增模块、算术原件和审计模块重复构建及重放。124 条具名证明含原来 7 条。456 个常量接受白名单检查。已核对 [连接证据](Legacy4371/Connections/AUDIT.json) 中每个文件、原算术模块与核心源码指纹之间的关系。
 
-01-30、01-31 的精确部分、01-D、01-ABC 输出覆盖和 01-30-Q 已由[第二批独立数学审查](Audit/FOUNDATIONS_REFEREE.zh.md) 核对。第三批增加同次与全输出比较、开像和完整秩、Taylor32、D(6) 和五门、一般预算及跨预算连接。这些新增结果仍需第三、四关。不得由覆盖选定依赖闭包推断整部第一章、全部历史证明或原猜想已经完成。
+01-30、01-31 的精确部分、01-D、01-ABC 输出覆盖和 01-30-Q 已由[第二批独立数学审查](Audit/FOUNDATIONS_REFEREE.zh.md) 核对。第三批增加同次与全输出比较、开像和完整秩、Taylor32、D(6) 和五门、一般预算及跨预算连接。其后已完成[第三关补审](Audit/FOUNDATIONS_EXTENDED_REFEREE.zh.md)和[第四关](Audit/FOUNDATIONS_BLIND.zh.md)。不得由覆盖选定依赖闭包推断整部第一章、全部历史证明或原猜想已经完成。
 
 ## 第一章定量补证
 
@@ -41,3 +41,7 @@ python Monograph/Lean/check.py --lean lean
 ## 第一章第二组原件及补证
 
 [Extensions](Extensions/README.zh.md) 独立迁入 34 权重图的两份原件、单项式普通射线及无约束六门查询，保存原始 Git blob 清单。旧版访问私有声明的语法改用模块制 `import all`。新切锥定义显式核验扰动趋零。新增两处连接分别把采样邻域接回系数、把精确次数开盒推广到所有自然数预算。另有 [Histories](Histories/README.zh.md) 的实际因子次数分类与 [EvenAnchor](EvenAnchor/README.zh.md) 的原稿系数子式，均为旧核外的新证明。
+
+## 实主开集与五重根
+
+[Generic32](Generic32/README.zh.md) 逐项核对 [23 个原始 blob](Generic32/check.py)，保留数学命名空间和参数条件。代码采用模块制，显式引用所需的私有定义，拆分了 B 图的高次系数消元。23 个证明模块和审计入口重建、重放、1,929 个本地常量与 [524 条具名证明](Generic32/DECLARATIONS.tsv) 通过。两组实分支、相对开缺口与奇数判据的量词见[独立数学审查](Audit/GENERIC32_REFEREE.zh.md)。

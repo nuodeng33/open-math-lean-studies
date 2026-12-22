@@ -146,3 +146,5 @@ P2 的 $n≥2$，实对称或复 Hermitian，实向量空间拓扑。有效输�
 [10-X-4 至 10-X-7](../StructureCompetition/Lean/Audit/THREE_SHARED.zh.md) · R/G THREE-SHARED §§1–3、5。前缀 `StructureCompetition.ThreeShared`。`fifth_intersection`、`no_flag`、`shared_costs` 给出全部嵌套例下界。`finite_flag` 证明 W、K、J 的共享和共享闭包成本分别为 7、8、9。`strict_error` 对每个正整数 j、每个足够大的完整系数空间以及其上任意实范数给出严格正的统一分离常数，所有目标均可自适应精确计算的结论针对嵌套族。总入口 `nested` 仅要求 $m≥6$。20 个模块、172 个公开目标通过内核、标准公理和重放，四关已过。其余个体内部性和 §4 扰动另列。
 
 05-SEG、05-QB 的[第三关](Audit/BUDGET_ASYMPTOTICS_REFEREE.zh.md)及[第四关](Audit/BUDGET_ASYMPTOTICS_BLIND.zh.md)已通过，05-R 的布线前提仍保留。
+
+[01-G、01-F、01-B2](Generic32/README.zh.md) · R/M README 第 25–83 行、R/MatrixFormal 的 23 份原始 Lean。命名空间 `MultiplicationBudget`。在 01-ABC 的三个真实图上，`GenericExact.common_open_decides` 给同一个非空主开集上的判定等价，`FivefoldSlice.dSix_eq_32_iff_principal_slice` 与 `dSix_eq_30_iff_relative_fivefold_hole` 处理 28 参数切片。`FivefoldWitness.no_square16_certificate` 排除特定中心及半径的 SOS 证书。`Degree32BGeneric.generic_exact_B` 和 `TwoRationalBranches.two_actual_wires` 给中心化 B 的正则判据与整片邻域内两套不同实程序。A、C 的 `SwapParity.generic_even` 与 B 的奇偶性分开。另见[独立审查](Audit/GENERIC32_REFEREE.zh.md)。24 模块、1,929 个常量、[524 条具名证明](Generic32/DECLARATIONS.tsv)通过内核、标准三公理与导入重放。
