@@ -50,3 +50,8 @@ matrices, and a sufficient rule for transfer across dimensions.
 [The polynomial application](../MultiplicationBudget/general-degree/TRANSLATION-ORDER.md)
 rules out low translation orders for such a rule. The application
 depends on this general theory in one direction only.
+
+[Translated matrices](TRANSLATED-MATRICES.md) proves a common
+support rule for signed sums controlled only after translating
+the underlying polynomials. Its [application to finite families](../MultiplicationBudget/general-degree/MOMENT-ASCENT.md)
+includes arbitrary cancellation at the specified orders.

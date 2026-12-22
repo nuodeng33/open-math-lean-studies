@@ -181,3 +181,16 @@ counterparts in resource theory, cited in §5. The
 [translation obstruction](../MultiplicationBudget/general-degree/TRANSLATION-ORDER.md)
 has separate hypotheses on the polynomial model. It does not
 imply the local convexity conjecture.
+
+## Simultaneous translates
+
+[TRANSLATED-MATRICES](TRANSLATED-MATRICES.md) was checked
+independently in both the rank-one and general cases. The
+essential count is $k+j-h\le2k$ even if the pivots or the nonzero
+entries on a given antidiagonal have gaps. The coordinate complement
+is used by congruence. The test is on the annihilator of the
+range, without assuming an orthogonal coefficient basis. The
+rank-one example attains the excluded endpoint $\kappa=2$.
+The [application](../MultiplicationBudget/general-degree/MOMENT-ASCENT.md)
+also requires two-sided cubic tails of the sending family. Its
+closedness proof is for a finite fixed list only.
