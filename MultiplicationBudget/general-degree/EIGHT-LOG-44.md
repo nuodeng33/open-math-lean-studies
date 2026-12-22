@@ -14,7 +14,7 @@ degree-twenty divisor such that, **for every choice of all the remaining
 target entries**, the following eight equations have a real solution:
 $$
      \operatorname{res}(F/H)=0,\qquad
-               [X^i](Y-FG)=0\quad(13\le i\le19),                   \tag{1}
+               [X^i]\,(Y-FG)=0\quad(13\le i\le19),                   \tag{1}
 $$
 where $F=[Y/G]_+$. The solutions supplied here have $F,G\in V^2$.
 The conclusion also holds for arbitrary constant changes of the eight
