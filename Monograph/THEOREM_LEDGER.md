@@ -164,3 +164,9 @@ P2 的 $n≥2$，实对称或复 Hermitian，实向量空间拓扑。有效输�
 [10-PS-7](../StructureCompetition/Lean/Audit/PENCIL_DIRECTIONS.zh.md) · R/G PENCIL-SELECTION §§1–2 与两篇修复稿。`StructureCompetition.PencilSelection.preserving_the_pencil` 在同一图满足 $h≠0$、两个不同实根检验和无穷守卫时，对所有实射影方向及任何分离下界给出真实乘积修复。累计 50 个模块、429 条公开目标机验、重放、标准公理通过。具体目标的守卫证据另计。
 
 [10-MC-1、2](../StructureCompetition/Lean/Audit/MOMENT_COMPARISON.zh.md) · R/C MOMENT-COMPARISON §1 的极值与 §2 的迹配对、核范数。`StructureCompetition.MomentComparison.Cone.dual_max`、`dual_max_unit` 和 `dual_equality` 针对闭、实数伸缩不变且张成的读出集合。`nuclear_max` 给出迹对偶。8 个模块、94 条具名证明通过内核、标准公理与重放，独立数学审查及盲审均通过。
+
+[09-BF-2 至 5](../StructureCompetition/Lean/Audit/BINARY_FORMS.zh.md) · R/C BINARY-FORMS §§1–4、BINARY-BALANCE (1)、§§2、5 和 BINARY-CLASSIFICATION §§1、5。命名空间 `StructureCompetition.BinaryForms`。度数 $d≥3$，`binary_forms` 对谱球上的非恒定局部极大给出恰 d 个不同实射影临界方向、非退化性及接触数双界。径向型严格局部非全局。`LocalMaximum.balanced`、`Support.unique` 与单、双轴排除给小支撑结论，唯一性限制在非常定情形。50 模块、329 条公开目标机验重放，三标准公理子集。完整分类另列。
+
+[10-PS-8、9](../StructureCompetition/Lean/Audit/PENCIL_ESCAPE.zh.md) · R/G PENCIL-SELECTION §§2–3、TWO-MARK-PROJECTION §§5–6 与 PARALLEL-REPAIR §§3–4。`StructureCompetition.PencilSelection` 的 `independent_rays` 保留比值不等条件，`GoodInfinity.escape` 只量化到所构造的整条平行端。61 份源、483 条公开目标机验重放，标准公理通过。
+
+[10-MC-3 至 8](../StructureCompetition/Lean/Audit/MOMENT_COMPARISON.zh.md) · R/C MOMENT-COMPARISON §§1–4、§5 式 (7) 和 (8)。命名空间 `StructureCompetition.MomentComparison`。`comparison`、`power_transfer`、`transport_equality` 和 `reverse_distance` 分别处理闭包比较、近似成本、等号与反向阈值。`Cone.sampling_minimum` 对 Borel 概率测度给最小值，`Cone.Physical.sampling_infimum` 在稠密且全实数伸缩不变的实际输出集给下确界。`Cone.distance_maxima` 的核范数恒等式保留误差平方至多一半。29 份源、233 条公开目标机验重放，标准公理及[独立盲审](../StructureCompetition/Lean/Audit/MOMENT_COMPARISON_BLIND.zh.md)通过，第一批之后的第三关另列。

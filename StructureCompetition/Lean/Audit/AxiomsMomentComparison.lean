@@ -4,6 +4,28 @@ public import StructureCompetition.MomentComparison
 
 -- Every public lemma and theorem in this chapter.
 
+-- Closed.lean
+#print axioms StructureCompetition.MomentComparison.atom_continuous
+#print axioms StructureCompetition.MomentComparison.Cone.packets_compact
+#print axioms StructureCompetition.MomentComparison.Cone.packets_subset
+#print axioms StructureCompetition.MomentComparison.Cone.trace_cutoff
+#print axioms StructureCompetition.MomentComparison.Cone.moments_closed
+#print axioms StructureCompetition.MomentComparison.Cone.trace_compact
+
+-- Comparison.lean
+#print axioms StructureCompetition.MomentComparison.within_bound
+#print axioms StructureCompetition.MomentComparison.closure_bound
+#print axioms StructureCompetition.MomentComparison.comparison
+#print axioms StructureCompetition.MomentComparison.comparison_all
+#print axioms StructureCompetition.MomentComparison.qualitative
+#print axioms StructureCompetition.MomentComparison.approximate
+#print axioms StructureCompetition.MomentComparison.Cone.error_le_of_ratio
+#print axioms StructureCompetition.MomentComparison.compare_errors
+
+-- Conditioning.lean
+#print axioms StructureCompetition.MomentComparison.power_estimate
+#print axioms StructureCompetition.MomentComparison.power_transfer
+
 -- Contacts.lean
 #print axioms StructureCompetition.MomentComparison.lower_eigen
 #print axioms StructureCompetition.MomentComparison.upper_eigen
@@ -26,6 +48,41 @@ public import StructureCompetition.MomentComparison
 #print axioms StructureCompetition.MomentComparison.Cone.denominator_pos
 #print axioms StructureCompetition.MomentComparison.Cone.ratio_nonneg
 
+-- Disk.lean
+#print axioms StructureCompetition.MomentComparison.Cone.inrad_pos
+#print axioms StructureCompetition.MomentComparison.Cone.inrad_sq
+#print axioms StructureCompetition.MomentComparison.Cone.units_compact
+#print axioms StructureCompetition.MomentComparison.Cone.negative
+#print axioms StructureCompetition.MomentComparison.Cone.disk_compact
+#print axioms StructureCompetition.MomentComparison.Cone.disk_convex
+#print axioms StructureCompetition.MomentComparison.Cone.disk_small
+#print axioms StructureCompetition.MomentComparison.Cone.disk_upper
+#print axioms StructureCompetition.MomentComparison.Cone.polar_test
+#print axioms StructureCompetition.MomentComparison.Cone.polar_radius
+#print axioms StructureCompetition.MomentComparison.Cone.disk_contains
+#print axioms StructureCompetition.MomentComparison.Cone.disk_nhds
+#print axioms StructureCompetition.MomentComparison.Cone.gauge_ge
+#print axioms StructureCompetition.MomentComparison.Cone.gauge_le
+
+-- Distance.lean
+#print axioms StructureCompetition.MomentComparison.mix_mem
+#print axioms StructureCompetition.MomentComparison.mix_psd
+#print axioms StructureCompetition.MomentComparison.Cone.distance_le
+#print axioms StructureCompetition.MomentComparison.Cone.le_distance
+#print axioms StructureCompetition.MomentComparison.Cone.distance_nonneg
+#print axioms StructureCompetition.MomentComparison.Cone.testing_distance
+#print axioms StructureCompetition.MomentComparison.Cone.lower_at_worst
+#print axioms StructureCompetition.MomentComparison.Cone.cover_density
+#print axioms StructureCompetition.MomentComparison.Cone.distance_bound_density
+#print axioms StructureCompetition.MomentComparison.Cone.distance_maxima
+
+-- Distribution.lean
+#print axioms StructureCompetition.MomentComparison.atom_scale
+#print axioms StructureCompetition.MomentComparison.atom_zero
+#print axioms StructureCompetition.MomentComparison.Cone.carrier_zero
+#print axioms StructureCompetition.MomentComparison.Cone.moments_samples
+#print axioms StructureCompetition.MomentComparison.Cone.moments_probability
+
 -- DualBound.lean
 #print axioms StructureCompetition.MomentComparison.Upper.of_norm
 #print axioms StructureCompetition.MomentComparison.orthogonal
@@ -35,6 +92,24 @@ public import StructureCompetition.MomentComparison
 #print axioms StructureCompetition.MomentComparison.Cone.lower_bound
 #print axioms StructureCompetition.MomentComparison.Cone.lower_quad
 #print axioms StructureCompetition.MomentComparison.Cone.pointwise
+
+-- DualCone.lean
+#print axioms StructureCompetition.MomentComparison.in_moments_iff
+#print axioms StructureCompetition.MomentComparison.preserves_dual
+#print axioms StructureCompetition.MomentComparison.PSD.kills
+#print axioms StructureCompetition.MomentComparison.quad_sum
+#print axioms StructureCompetition.MomentComparison.psd_in_line
+#print axioms StructureCompetition.MomentComparison.rank_one_iff
+
+-- Expectation.lean
+#print axioms StructureCompetition.MomentComparison.moment_integrable
+#print axioms StructureCompetition.MomentComparison.integrate_linear
+#print axioms StructureCompetition.MomentComparison.eval_integrable
+#print axioms StructureCompetition.MomentComparison.moment_trace
+#print axioms StructureCompetition.MomentComparison.moment_mem
+#print axioms StructureCompetition.MomentComparison.first_integrable
+#print axioms StructureCompetition.MomentComparison.square_integral
+#print axioms StructureCompetition.MomentComparison.moment_dominates
 
 -- Extremal.lean
 #print axioms StructureCompetition.MomentComparison.outer_apply
@@ -55,6 +130,56 @@ public import StructureCompetition.MomentComparison
 #print axioms StructureCompetition.MomentComparison.Cone.dual_max
 #print axioms StructureCompetition.MomentComparison.Cone.dual_max_unit
 
+-- Gauge.lean
+#print axioms StructureCompetition.MomentComparison.Cone.gauge_pos_unit
+#print axioms StructureCompetition.MomentComparison.Cone.gauge_in_disk
+#print axioms StructureCompetition.MomentComparison.Cone.gauge_bound
+#print axioms StructureCompetition.MomentComparison.Cone.gauge_worst
+#print axioms StructureCompetition.MomentComparison.Cone.inverse_radius
+#print axioms StructureCompetition.MomentComparison.Cone.gauge_sq_le
+#print axioms StructureCompetition.MomentComparison.Cone.maximum_gauge
+#print axioms StructureCompetition.MomentComparison.Cone.gauge_mixture
+
+-- Hull.lean
+#print axioms StructureCompetition.MomentComparison.finite_mixture
+#print axioms StructureCompetition.MomentComparison.compact_mixSet
+#print axioms StructureCompetition.MomentComparison.compact_hull
+
+-- Induced.lean
+#print axioms StructureCompetition.MomentComparison.mass_bound
+#print axioms StructureCompetition.MomentComparison.mass_le_on
+#print axioms StructureCompetition.MomentComparison.mass_nonneg
+#print axioms StructureCompetition.MomentComparison.nuclear_map
+#print axioms StructureCompetition.MomentComparison.mass_minimal
+#print axioms StructureCompetition.MomentComparison.pull_norm
+
+-- Laws.lean
+#print axioms StructureCompetition.MomentComparison.probability_law
+#print axioms StructureCompetition.MomentComparison.law_supported
+#print axioms StructureCompetition.MomentComparison.law_integrable
+#print axioms StructureCompetition.MomentComparison.law_integral
+
+-- Moments.lean
+#print axioms StructureCompetition.MomentComparison.Cone.moments_zero
+#print axioms StructureCompetition.MomentComparison.Cone.moments_add
+#print axioms StructureCompetition.MomentComparison.Cone.moments_scale
+#print axioms StructureCompetition.MomentComparison.Cone.moments_convex
+#print axioms StructureCompetition.MomentComparison.Cone.atom_mem
+#print axioms StructureCompetition.MomentComparison.Cone.positive_iff
+#print axioms StructureCompetition.MomentComparison.Cone.observation
+#print axioms StructureCompetition.MomentComparison.Cone.moments_psd
+#print axioms StructureCompetition.MomentComparison.Cone.finite_moments
+#print axioms StructureCompetition.MomentComparison.preserves_iff
+#print axioms StructureCompetition.MomentComparison.Preserves.pull_positive
+#print axioms StructureCompetition.MomentComparison.Preserves.lower
+
+-- Noise.lean
+#print axioms StructureCompetition.MomentComparison.Cone.polar_output
+#print axioms StructureCompetition.MomentComparison.Cone.polar_moment
+#print axioms StructureCompetition.MomentComparison.Cone.dominates_trace
+#print axioms StructureCompetition.MomentComparison.Cone.gauge_lower
+#print axioms StructureCompetition.MomentComparison.Cone.best_noise
+
 -- Nuclear.lean
 #print axioms StructureCompetition.MomentComparison.nuclear_nonneg
 #print axioms StructureCompetition.MomentComparison.PSD.nuclear_eq
@@ -72,6 +197,13 @@ public import StructureCompetition.MomentComparison
 #print axioms StructureCompetition.MomentComparison.nuclear_neg
 #print axioms StructureCompetition.MomentComparison.nuclear_continuous
 
+-- Physical.lean
+#print axioms StructureCompetition.MomentComparison.interior_closure_convex
+#print axioms StructureCompetition.MomentComparison.Cone.Physical.units_dense
+#print axioms StructureCompetition.MomentComparison.Cone.Physical.disk_inside
+#print axioms StructureCompetition.MomentComparison.Cone.Physical.exact_energy
+#print axioms StructureCompetition.MomentComparison.Cone.Physical.sampling_infimum
+
 -- Rayleigh.lean
 #print axioms StructureCompetition.MomentComparison.quad_continuous
 #print axioms StructureCompetition.MomentComparison.quad_smul
@@ -84,6 +216,42 @@ public import StructureCompetition.MomentComparison
 #print axioms StructureCompetition.MomentComparison.eigen_at_min
 #print axioms StructureCompetition.MomentComparison.eigen_least
 #print axioms StructureCompetition.MomentComparison.op_le
+
+-- Reduction.lean
+#print axioms StructureCompetition.MomentComparison.Conic.zero
+#print axioms StructureCompetition.MomentComparison.Conic.generator
+#print axioms StructureCompetition.MomentComparison.Conic.add
+#print axioms StructureCompetition.MomentComparison.Conic.scale
+#print axioms StructureCompetition.MomentComparison.Conic.convex
+#print axioms StructureCompetition.MomentComparison.Conic.relation
+#print axioms StructureCompetition.MomentComparison.Conic.reduce
+#print axioms StructureCompetition.MomentComparison.Conic.thin
+#print axioms StructureCompetition.MomentComparison.Conic.bounded
+#print axioms StructureCompetition.MomentComparison.Conic.sum
+#print axioms StructureCompetition.MomentComparison.Conic.of_generators
+
+-- Reverse.lean
+#print axioms StructureCompetition.MomentComparison.select_term
+#print axioms StructureCompetition.MomentComparison.reveals_of_piece
+#print axioms StructureCompetition.MomentComparison.reveals_of_sum
+#print axioms StructureCompetition.MomentComparison.reveals_exact
+#print axioms StructureCompetition.MomentComparison.reveals_closure
+#print axioms StructureCompetition.MomentComparison.reverse_distance
+
+-- Sampling.lean
+#print axioms StructureCompetition.MomentComparison.Cone.sampling_lower
+#print axioms StructureCompetition.MomentComparison.Cone.energies_of_mixture
+#print axioms StructureCompetition.MomentComparison.Cone.sampling_minimum
+
+-- Second.lean
+#print axioms StructureCompetition.MomentComparison.quad_add
+#print axioms StructureCompetition.MomentComparison.quad_sub
+#print axioms StructureCompetition.MomentComparison.second_quad
+#print axioms StructureCompetition.MomentComparison.second_trace
+#print axioms StructureCompetition.MomentComparison.square_mean
+#print axioms StructureCompetition.MomentComparison.second_mem
+#print axioms StructureCompetition.MomentComparison.second_dom
+#print axioms StructureCompetition.MomentComparison.second_known
 
 -- Spectral.lean
 #print axioms StructureCompetition.MomentComparison.action_apply
@@ -102,6 +270,12 @@ public import StructureCompetition.MomentComparison
 #print axioms StructureCompetition.MomentComparison.PSD.trace
 #print axioms StructureCompetition.MomentComparison.PSD.lower
 
+-- TraceEquality.lean
+#print axioms StructureCompetition.MomentComparison.PSD.equality_axes
+#print axioms StructureCompetition.MomentComparison.PSD.range_eigen
+#print axioms StructureCompetition.MomentComparison.PSD.least_of_equality
+#print axioms StructureCompetition.MomentComparison.zero_images
+
 -- TracePair.lean
 #print axioms StructureCompetition.MomentComparison.Cone.dual_compact
 #print axioms StructureCompetition.MomentComparison.Sym.self
@@ -113,3 +287,10 @@ public import StructureCompetition.MomentComparison
 #print axioms StructureCompetition.MomentComparison.tracePair_inj
 #print axioms StructureCompetition.MomentComparison.observe_pull
 #print axioms StructureCompetition.MomentComparison.quad_pull
+
+-- Transport.lean
+#print axioms StructureCompetition.MomentComparison.contact_image
+#print axioms StructureCompetition.MomentComparison.pull_upper
+#print axioms StructureCompetition.MomentComparison.sends_contacts
+#print axioms StructureCompetition.MomentComparison.term_equality
+#print axioms StructureCompetition.MomentComparison.transport_equality

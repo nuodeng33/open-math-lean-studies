@@ -18,3 +18,62 @@
  =(ae-bc)^2(\|xyD\|_B^2-\langle x^2D,y^2D\rangle_B).
 \]
 `independent_gap`、`nonreal_gap` 因此覆盖线性型独立时原稿重根与非实根论证所用的两条严格能量比较。这一批尚未把比较回接到可行的二阶扰动，也未据此宣称临界根或分类主定理。
+
+## 第二批 12 个模块
+
+`Rotor, Angular, Projective, Interpolate, Taylor, Compact, Compare, Trial, Variation, Coupled, ExcludePair, RealRoots`。入口 `StructureCompetition.BinaryForms.RealRoots`。累计 22 份源文件的上述清单 SHA-256 为 `9fdc7f7cd5a41e67e5870a1aedd62765a73b62e0c29efc2124d5d7f1a8a3f394`，22 次逐源编译、153 条具名公理核查及 22 次逐模块重放均通过。
+
+**§1 变分与计数。** `rotor` 是角导数在仿射坐标中的表达式 \((1+X^2)P'-dXP\)。`trace_derivative` 先在余弦非零处计算，再用导数连续性证明包含垂直方向的一致公式。`skew_identity` 由相邻二项式递推实现旋转的反对称内积恒等式。`direction_count` 计入垂直方向，当第 \(d\) 个系数为零时，其余仿射根至多 \(d-1\) 个。`contact_count` 由极值点驻定性给出非恒定时的接触数上界。`interpolate` 对至多 \(d+1\) 个射影代表证明齐次插值，包括垂直点。
+
+两次中值定理给出 `trace_taylor`。对每个正步长 \(h\)、角度 \(x\) 和可正可负的速度 \(a\)，某个 \(u\in(0,h)\) 使
+\[
+ P(x+ha)=P(x)+haG(x)+h^2a^2P''(x+ua)/2.
+\]
+在 `RotationAt` 中只需速度在给定接触点连续。若 \(Q=aG\) 于该点附近成立，且 \(H=a^2P''/2\) 在该点取值正确，则连续性和上述公式给任意 \(\varepsilon>0\) 的邻域谱估计 \(1+\varepsilon h^2\)。也允许在某些接触点直接有 `InwardAt` 的一侧内向条件。用紧区间及端点的反足关系取得所有方向共用的一段步长。`LocalMaximum.first` 对任意在接触集消失的同次 \(Q\) 给 \(\langle P,Q\rangle_B=0\)。`LocalMaximum.second` 使用平方能量的精确展开与径向归一化给出原稿 (1)。
+
+**§2 非实根。** `LocalMaximum.coupled` 对两个互补角速度只插值一个二次校正，另一个取 \(P''/2-H\)。若 \(G=(A^2+B^2)D\)，\(A,B\) 独立，则两速度分别取 \((A^2-B^2)/(A^2+B^2)\)、\(2AB/(A^2+B^2)\)。两条二阶不等式相加后与第一批的 `nonreal_gap` 矛盾。`LocalMaximum.all_real` 对 \(d\ge2\) 非恒定谱球局部极大点排除所有非实仿射根，`LocalMaximum.real_split` 给出 \(\mathbb R[X]\) 上分裂。垂直方向本来就是真实方向，其重数不由本批单独限定。
+
+## 第三批 8 个模块
+
+`MeanSign, Crossing, Flat, Quotient, Square, Critical, Double, RootLaw`。入口 `StructureCompetition.BinaryForms.RootLaw`。累计 30 份文件的清单 SHA-256 为 `78acf05fd3f9567e23527d7396520651784cdb1d2733387d670699bd215167cb`。30 次严格逐源编译、185 条具名公理核查及 30 次逐模块重放全部通过。
+
+**原稿定理。** `binary_forms` 对每个 \(d\ge3\) 的实二元齐次型，只假设在谱球上局部极大化平方 Bombieri 范数、圆周上不恒定。结论包含谱归一化、实分裂、恰 \(d\) 个不同的实射影临界根、任意实角的一阶导为零时二阶导非零，以及接触数 \(k\) 满足 \((d+2)\mathbin{\mathrm{div}}2\le k\le d\)。左端正是 \(\lceil(d+1)/2\rceil\)。`binary_ratio` 是谱归一化的局部比值极小版本。非退化性对所有临界方向有效，包括非接触方向。
+
+**§3 的平坦接触。** 若 \(G=B^2D\)，取实线性型 \(A=B'\)，令 \(Q=ABD,\ V=A^2D,\ H=V'/2\)。此处撇号均为角导数。非零线性型 \(B\) 与其角导数必独立。对于 \(B(s)\ne0\) 的接触，角速度 \(\alpha=A/B\) 可微，\(Q=\alpha G,\ V=\alpha^2G\) 给所需的两阶比较。
+
+在 \(B(s)=0\) 的接触，无需预设任何重数上限。若 \(f'\) 实解析，则对所有足够近的 \(x\)，某个 \(c_x>0\) 满足
+\[
+ f(x)-f(s)=c_x(x-s)f'(x).
+\]
+`slope_sign` 从实解析零点的孤立性及中值定理得到此式。导数在邻域恒零的情形也包括在内。记 \(\sigma=P(s)\)，则 \((x-s)\sigma G(x)\le0\)。把同一结论用于 \(B\)，得 \(B(x)=c_x(x-s)A(x)\)。于是 \(G=c_x(x-s)Q,\ Q=c_x(x-s)V\)，推出 \(\sigma Q\le0,\ (x-s)\sigma V\le0\)。连续性迫使 \(V(s)=0\)，再由上述中值论证给 \(\sigma V'\le0\)。两项在同一固定邻域内弱内向。`LocalMaximum.double_variation` 用一阶消失和二阶不等式推出 \(\|Q\|_B^2\le\langle G,V\rangle_B\)，与严格比较矛盾。仿射重复根对应 \((X-a)^2\)，垂直重复根对应仿射次数至多 \(d-2\) 时的 \(x^2\) 因子，均已排除。
+
+**§4 接触下界。** 若 \(2k\le d\)，取全部接触直线方程之积的平方，按需再乘 \(x^{d-2k}\)。所得 \(Q\ne0\)，在各接触取值及角导数均为零。取 \(Q\) 与 \(G\) 的连续延拓差商之比为角速度。由于临界根均简单，分母在对应接触非零，角速度在该点为零，二次校正可取零。二阶不等式将迫使 \(\|Q\|_B^2\le0\)，矛盾。
+
+## 第四批 8 个模块
+
+`Radial, Grid, Moment, Quadrature, Basis, RadialMax, Harmonic, HarmonicNorm`，入口 `StructureCompetition.BinaryForms.HarmonicNorm`。累计 38 份文件的清单 SHA-256 为 `8131cdde1cd9ac663a135a7335b62522183a6abcee256af24b48395694ee81fb`。本批严格逐源编译 8 次，60 项具名证明公理检查、8 次逐模块重放均通过，累计 245 条具名证明。
+
+**BINARY-FORMS §4 径向例外。** 设 \(d=2n\)，取 \(N>d\) 个等角射影方向。\(N\) 条单位线性型的 \(2n\) 次幂之和在这 \(N\) 点取同一值 \(M\)，由射影根数界推出其恒等于 \(M I\)，其中 \(I=(x^2+y^2)^n\)。比较常数项和二次项求出 \(M=N\binom{2n}{n}/2^{2n}\)。`radial_pair` 和 `radial_energy` 给出精确有限求积与 \(\|I\|_B^2=2^{2n}/\binom{2n}n\)。
+
+取 \(N=d+1\)，以 \(B_s\) 为各点的插值基。对谱球内的 \(I-H\)，各点 \(H(s)\ge0\)。`finite_bound` 以系数空间的柯西不等式控制有限个 \(\langle B_s,H\rangle_B\)。当 \(H\) 的范数充分小时，
+\[
+  \|H\|_B^2 = \sum_s H(s)\langle B_s,H\rangle_B
+       \le M^{-1}\sum_s H(s)=\langle I,H\rangle_B .
+\]
+只要 \(H\ne0\) 就有 \(\|I-H\|_B^2<\|I\|_B^2\)。由此得到严格局部极大。任意谱球局部极大必有谱范数一，见 `LocalMaximum.unit`。由反足奇偶性和同次插值，`constant_maximum` 穷尽所有圆周恒定的局部极大点。
+
+**顶频谐波。** `wave d a` 是 \(\Re(e^{ia}(x+iy)^d)\)，其圆周值为 \(\cos(a+dt)\)。`wave_pair` 以二项式交错和算出任意两个相位的内积。对 \(d>0\)，`wave_spectral` 给谱范数一，`wave_energy` 给平方 Bombieri 范数 \(2^{d-1}\)，`wave_contacts` 刻画全部接触角。`radial_exception` 由此证明每个偶数 \(d\ge4\) 的两个径向型都严格局部极大且非全局极大。本批未使用谐波全局最优性作前提，也未在本批证明其全局最优。
+
+## 第五批 12 个模块
+
+`OneSided, Support, Represent, Balance, Stationary, TwoAxes, SmallSupport, Segment, AxesExclude, CubicAxis, CubicPath, CubicExclude`，入口 `StructureCompetition.BinaryForms.CubicExclude`。累计 50 源的清单 SHA-256 为 `f3b99fec30ad3217b7aa0553a7e1ba52f41285d35bde7720bea4a44815bb1362`。本批 12 次严格编译、84 项具名公理检查、12 次单模块加锁重放均通过，累计 329 条具名证明。
+
+**BINARY-BALANCE (1)、§2、§5，BINARY-CLASSIFICATION §1。** `Support` 记录谱归一化、有限互异射影代表、正权、接触条件和有符号纯幂分解，允许有未列出的接触。`LocalMaximum.weak` 对每个弱内向的同次方向推出配对非正，证明时先扣除任意小的正倍原型得到严格内向。对非常定型，取全部接触点的有符号基数插值型 \(B_s\)，使其在 \(s\) 处等于原型的接触符号，在其他接触点为零。负的插值方向弱内向，因此 \(w_s=\langle P,B_s\rangle_B\ge0\)。任意同次型减去其接触插值后与原型正交，故这些权给出所需表示，滤去零权即可。圆周恒定的情形用上一批的等角网格分解。`LocalMaximum.balanced` 与 `LocalMinimum.balanced` 对谱球局部极大及任意非零比值局部极小的谱归一化都给出平衡。`Support.mass` 给总权等于平方范数。`Support.unique` 在非常定情形用同一组插值型读回权，证明支集和其上正权唯一。
+
+**一、二条支撑线。** `Support.single`、`Support.double` 分别得到权一的单轴纯幂和正交双轴有符号和。正交性由第一支撑线上的角驻定和射影代表的正弦差非零推出。`axis_support`、`axes_support` 给反向构造。\(d\ge3\) 时，`Support.small_all` 证明接触集正是所列支集，平方谱比依次为一与二分之一。`axis_not_maximal` 用正交纯幂作双侧扰动，`two_not_maximal` 对 \(d\ge4\) 用 \(\ell_s^{d-2}\ell_t^2\) 作双侧扰动。
+
+**BINARY-CLASSIFICATION §5 的三次改进。** 令 \(P=a\ell_s^3+b\ell_t^3\)，其中 \(a,b=\pm1\)，两轴正交。记 \(A=a\ell_s+b\ell_t\)，取
+\[
+ Q_r=rP+\frac{r-r^3}{2}A^3.
+\]
+圆周上 \(Q_r=(3rA-(rA)^3)/2\)，故 \(r^2\le2\) 时可行。其平方范数为 \(2+2(r^2-1)^3\)，与 \(P\) 的平方距离为 \(2(r-1)^2(r^4+2r^3-r+1)\)。`cubic_improvement` 取 \(r=1+\delta/16\)，对每个 \(0<\delta\le1\) 给范数距离不超过 \(\delta\)、平方范数增加至少 \(\delta^3/256\) 的可行型。`Support.large` 因而对所有 \(d\ge3\) 的局部极大点排除一、二线支集。上述具体改进量仍需与任意对称三次微扰的改善上界分开。三线以上的平衡分类、谐波全局性和其余比值局部速率均未由本批给出。

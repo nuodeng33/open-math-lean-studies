@@ -2,12 +2,12 @@
 
 本轮由 Grokbot 提交 ef465471 新建隔离工作树。十章尚未验收。从本仓库运行 `python3 -IB Monograph/verify_snapshot.py` 可核对当前 Git 提交的源码与验收记录，也可追加本地提交号或树对象。该检查只读取 Git 对象并核对摘要、依赖、模块及公理清单。Lean 的实际重建与导入重放仍按各包命令执行。先看 [命题台账](THEOREM_LEDGER.md)、[P2 分项表](../StructureCompetition/Lean/Audit/STATUS_SYMMETRIC.md)、[ABC 清单](ABC/README.md)、[增量稿](RESEARCH_DELTA.zh.md)。
 
-## WSL Ubuntu，2026-12-22，第十七轮，双实输入稳定性、二元型、铅笔和矩锥对偶
+## WSL Ubuntu，2026-12-22，第十八轮，二元型的临界点和平衡、铅笔极限与矩锥比较
 
 - Lean 4.37.1，commit 6be762c4573d467cf3159beda61a8e74cc269a36。Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf，连同其他八个依赖核对实际 HEAD。
-- 空项目构建目录，复用锁定外部包及 Mathlib 官方缓存。默认目标 StructureCompetition、Audit、MonographABC，Audit 直接导入 AxiomsSymmetric、AxiomsExtensions、AxiomsCubic、AxiomsSpacing、AxiomsCubicArithmetic、AxiomsCubicTransition、AxiomsSharedReadout、AxiomsBinaryMode、AxiomsPencilSelection、AxiomsThreeShared、AxiomsMomentComparison 和 AxiomsBinaryForms。454 个本项目模块通过构建和逐文件 --trust=0。内核从各模块导入环境重放 454 项成功，未从空内核重放全部外部依赖。
-- [逐文件原始公理清单](lean-audit.json) 中 P0、P1、P3 原审计、P2、ABC、P3 增量、三次族、网格、有理求解、相变、共享读出、双实输入、铅笔、嵌套族、二阶矩、二元型分别 39、53、52、498、38、283、344、95、76、242、201、433、429、172、94、95 条，合计 3,144 条。仅含标准三公理的子集。数量含辅助引理和定义。P2、P3 增量、三次族、网格、有理求解、相变、共享读出、双实输入、铅笔、嵌套族、二阶矩与二元型自动列举公开 theorem 和 lemma，其他组采用显式目标列表，仍需核对作者声明覆盖。独立第六章的七条条件引理已在下方的连接包内重新验证。
-- 新增 Lean.collectAxioms 对导入的全部本地常量逐一检查，含私有和生成项。共 8,668 项，其中内核标为 theorem 的常量 6,841 项。按模块的数量与公理并集见报告的 environment。扫描模块集合与逐源检查及重放集合完全相同。此统计不代表原稿命题数。
+- 空项目构建目录，复用锁定外部包及 Mathlib 官方缓存。默认目标 StructureCompetition、Audit、MonographABC，Audit 直接导入 AxiomsSymmetric、AxiomsExtensions、AxiomsCubic、AxiomsSpacing、AxiomsCubicArithmetic、AxiomsCubicTransition、AxiomsSharedReadout、AxiomsBinaryMode、AxiomsPencilSelection、AxiomsThreeShared、AxiomsMomentComparison 和 AxiomsBinaryForms。526 个本项目模块通过构建和逐文件 --trust=0。内核从各模块导入环境重放 526 项成功，未从空内核重放全部外部依赖。
+- [逐文件原始公理清单](lean-audit.json) 中 P0、P1、P3 原审计、P2、ABC、P3 增量、三次族、网格、有理求解、相变、共享读出、双实输入、铅笔、嵌套族、二阶矩、二元型分别 39、53、52、498、38、283、344、95、76、242、201、433、483、172、233、329 条，合计 3,571 条。仅含标准三公理的子集。数量含辅助引理和定义。P2、P3 增量、三次族、网格、有理求解、相变、共享读出、双实输入、铅笔、嵌套族、二阶矩与二元型自动列举公开 theorem 和 lemma，其他组采用显式目标列表，仍需核对作者声明覆盖。独立第六章的七条条件引理已在下方的连接包内重新验证。
+- 新增 Lean.collectAxioms 对导入的全部本地常量逐一检查，含私有和生成项。共 9,390 项，其中内核标为 theorem 的常量 7,479 项。按模块的数量与公理并集见报告的 environment。扫描模块集合与逐源检查及重放集合完全相同。此统计不代表原稿命题数。
 - [第一章迁移](Legacy4371/README.zh.md) 在独立包中构建与重放 128 个模块，逐项打印 4,086 个常量的公理。[预算连接包](Legacy4371/Connections/README.zh.md) 另重放 18 个模块、456 个常量，含 7 个原有局部凸性引理。[33 维定量包](Refinements/README.zh.md) 另经 12 模块重放、241 个常量公理逐项比对。[系数子式](Minors/README.zh.md) 另经 8 模块重放及 782 个常量的逐项比对。历史声明与原稿定量证书的边界见 [迁移记录](MIGRATION_STATUS.md)。
 - [逐历史分类](Histories/README.zh.md) 重放 23 模块、447 个常量。[逐历史查询](HistoryIndex/README.zh.md) 另重放 10 模块、213 个常量。[原始图、射线与查询](Extensions/README.zh.md) 重放 8 模块、460 个常量。[首一 16 次构造](EvenAnchor/README.zh.md) 重放 8 模块、171 个常量。[Taylor32 补证](TaylorProofs/README.zh.md) 从三个上游包取 13 模块重新构建重放，另重建重放 9 个本包模块、核对 410 个常量。[34 权重数值与邻域](Chart34Exact/README.zh.md) 单独重建重放 4 个实际依赖与 10 个本包模块。[复同次稠密性](ComplexChart/README.zh.md) 从空目录重建重放 4 个实际依赖与 7 个本包模块，核对本包 124 个常量。各包都从固定核心出发，复验命令见各自说明。
 - 四个固定 Git 树、旧工程依赖图、ABC 清单均已复算。全书其余材料未据此认定通过。
@@ -59,3 +59,5 @@ python3 verify.py --jobs 3 --replay --report /tmp/mf25-lean-audit.json
 [Wires32](Wires32/README.zh.md) 在中断后另起空目录完整重建和重放，11 模块、868 个常量，191 条具名证明。独立复现的两份记录逐字节相同，第三关及盲审复算两组采样行列式为模 101 下的 97 和 1。
 
 第十七轮使用 chapter10d-lean.tar 的相同源码从空目录完成重建和全体重放，首次运行中断在 276 项，仅计后一次 454/454 完整运行。3,125 项显式公理打印用三条标准公理，9 项只用 propext 和 Quot.sound，7 项只用 propext，3 项无依赖。独立复验包括[有效及原始对称模型的 9 项补证](../StructureCompetition/Lean/Audit/P2_SUPPLEMENT_BLIND.zh.md)、[共享读出](../StructureCompetition/Lean/Audit/SHARED_READOUT_BLIND.zh.md)、[双实输入](../StructureCompetition/Lean/Audit/BINARY_MODE_BLIND.zh.md)和[二阶矩对偶](../StructureCompetition/Lean/Audit/MOMENT_DUAL_BLIND.zh.md)。
+
+第十八轮章内清单覆盖 50 个 BinaryForms、61 个 PencilSelection、29 个 MomentComparison 业务模块。3,552 条显式打印依赖三条标准公理，9 项只用 propext 和 Quot.sound，7 项只用 propext，3 项无依赖。[独立复验](../StructureCompetition/Lean/Audit/MOMENT_COMPARISON_BLIND.zh.md) 对二阶矩部分另从原稿复建 31 个模块，重核 424 项常量和 10 个外部测试，范围至式 (8)。

@@ -1,5 +1,5 @@
 module
 
-public import StructureCompetition.MomentComparison.Nuclear
+public import StructureCompetition.MomentComparison.Distance
 
-/-! Second moments, spectral errors for readout cones and the trace pairing. -/
+/-! Readout cones, moments and comparison, optimal sampling and nuclear distance. -/

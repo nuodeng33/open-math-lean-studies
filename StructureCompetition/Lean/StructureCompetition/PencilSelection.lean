@@ -1,6 +1,6 @@
 module
 
 public import StructureCompetition.PencilSelection.Sixth
-public import StructureCompetition.PencilSelection.AllDirections
+public import StructureCompetition.PencilSelection.ParallelEscape
 
-/-! Actual polynomial program spaces and the two-dimensional selection problem. -/
+/-! Actual polynomial program spaces, all projective directions and escaping factors. -/

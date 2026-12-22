@@ -12,6 +12,8 @@ WSL Ubuntu 用户 nuodeng，~/mf25-4371/Lean 是专用编译副本。以 Windows
 
 ## 当前成果与下一个引理
 
+第十八轮 chapter10e-lean.tar 的 SHA-256 为 181e86848e974abcc6c39612762c0b1c4c752462edf41b65e29ea564e9506825。主工程 526 个模块、3,571 项打印和 9,390 个本地常量及全部 526 项导入重放通过。第九章到 BinaryForms.CubicExclude，第十章到 PencilSelection.ParallelEscape、MomentComparison.Distance。下轮接二元型分类、多项式铅笔解析规则、(9)–(10) 与实半代数投影。
+
 第十七轮 chapter10d-lean.tar 的 SHA-256 为 cc6d077dc76a62119374fcccdcfb14c754d70eef88999b1ca9490840d065e549。主工程 454 模块、3,144 项显式公理、8,668 个本地常量及 454 项重放均通过。第九章到 BinaryMode.SharpStability 与 BinaryForms.Determinant，第十章到 PencilSelection.AllDirections 和 MomentComparison.Nuclear。下一批汇合二元型的临界根、解析选取及比较映射。
 
 第一章 [Generic32](Audit/GENERIC32_BLIND.zh.md) 和第五章 [TaperedConstruction](Audit/TAPERED_CONSTRUCTION_BLIND.zh.md) 已独立复建并重放。指定研究版本的三行 32 次覆盖证书复跑在[第十二次增量](RESEARCH_DELTA.zh.md)另列。可在仓库根运行 `python3 -IB Monograph/verify_snapshot.py` 对照 Git 源文件和各个包的机器记录。

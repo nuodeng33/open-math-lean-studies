@@ -1,5 +1,5 @@
 module
 
-public import StructureCompetition.BinaryForms.Determinant
+public import StructureCompetition.BinaryForms.CubicExclude
 
-/-! Real homogeneous binary forms in the Bombieri and spectral norms. -/
+/-! Real binary forms, critical directions, radial exceptions and small supports. -/

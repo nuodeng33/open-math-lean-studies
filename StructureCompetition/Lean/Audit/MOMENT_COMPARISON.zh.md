@@ -17,3 +17,24 @@
 [TracePair](../StructureCompetition/MomentComparison/TracePair.lean) 先在所有对称算子中用迹配对，再由单射和维数相等构造到实对偶的线性等价。任意线性映射的拉回由此得到，`quad_pull` 对真实外积直接成立。[Spectral](../StructureCompetition/MomentComparison/Spectral.lean) 用实特征基还原任意对称算子。[Nuclear](../StructureCompetition/MomentComparison/Nuclear.lean) 将核范数定义为全部特征值绝对值之和，`nuclear_attained` 和 `nuclear_max` 给出达到对偶上界的符号算子。正半定时此范数等于迹。
 
 本批 8 个模块与 94 条具名证明有[独立数学审查](MOMENT_DUAL_REFEREE.zh.md)和[独立复现](MOMENT_DUAL_BLIND.zh.md)。本批范围止于核范数，矩锥闭性、映射比较和采样问题另列。
+## 第二批 · 矩锥、比较与取等条件
+
+[Reduction](../StructureCompetition/MomentComparison/Reduction.lean) 的 `Conic.bounded` 用实线性关系消去一个非负权重。既保留每个标签，也保留原和，最后的项数至多为向量空间的维数。[Moments](../StructureCompetition/MomentComparison/Moments.lean) 的 `finite_moments` 把权重的平方根吸收到方向，故每个可达矩都可写为至多 $\dim\operatorname{Sym}(X)$ 个实际外积之和。[Closed](../StructureCompetition/MomentComparison/Closed.lean) 利用迹等于所有方向的模平方和，证明有界迹的截集紧致并得到整个矩锥闭性。[DualCone](../StructureCompetition/MomentComparison/DualCone.lean) 由线性分离和迹对偶给出双极判据、正向包含与对偶包含的等价及秩一成员的反向恢复。
+
+[Induced](../StructureCompetition/MomentComparison/Induced.lean) 的 `mass_minimal` 在全体对称矩阵上定义核范数诱导的算子成本，拉回的算子范数由此控制。[Comparison](../StructureCompetition/MomentComparison/Comparison.lean) 允许发送端输入为任意正半定矩阵，映射只需把可达矩锥送入另一可达矩锥。目标端最坏方向的外积可以只在有限和的闭包中。若成本上限为 C，则 `comparison` 同时给出
+\[
+ E_L^2\le C R_K,\qquad E_L^2\le 1/2\Rightarrow R_L\le C R_K.
+\]
+`compare_errors` 在后者且 $C\ge1$ 时推出 $E_L\le\sqrt C E_K$。无统一成本的版本只传递零误差。[Conditioning](../StructureCompetition/MomentComparison/Conditioning.lean) 将式 (6) 的近似条件推广到每个费用限制内的闭包，零值单独处理。
+
+[TraceEquality](../StructureCompetition/MomentComparison/TraceEquality.lean) 与 [Transport](../StructureCompetition/MomentComparison/Transport.lean) 的 `transport_equality` 从精确和达到等号推出每个非零成本项的整个像空间落在拉回的最小本征空间。任一这样的单位本征向量一定最坏，其任意最近方向都给出零配对。对该矩的任一正分解，每个非零、正权原子归一化后都是目标的最近方向，符号由平方吸收。[Reverse](../StructureCompetition/MomentComparison/Reverse.lean) 的 `reverse_distance` 只要求精确表示及正接收误差，提取至少一个映射达到反向谱阈值。闭包情形 `reveals_closure` 使用任意严格小于阈值的正数。
+
+## 第二批 · 采样和核范数距离
+
+[Hull](../StructureCompetition/MomentComparison/Hull.lean) 在多一维的向量中记录权重总和，由锥约化推出有限维紧集的实际凸包紧致。[Disk](../StructureCompetition/MomentComparison/Disk.lean) 与 [Gauge](../StructureCompetition/MomentComparison/Gauge.lean) 由分离定理得到极集判据，证明单位集合凸包包含半径 $\sqrt{1-E_K^2}$ 的球，每个最坏方向都达到规范平方最大值 $1/(1-E_K^2)$。
+
+- [best_noise](../StructureCompetition/MomentComparison/Noise.lean) 和 [sampling_minimum](../StructureCompetition/MomentComparison/Sampling.lean) 的实际命名空间为 `Cone`。式 (7) 的两个最小值均等于单位方向 p 的规范平方。涉及单位方向的优化假设原空间非平凡。一般随机输出用 Bochner 积分，均值固定为 p，二阶矩有限。分布版本在有限维空间的 Borel 可测结构上陈述，`sampling_lower` 适用于任意概率空间。[Distribution](../StructureCompetition/MomentComparison/Distribution.lean) 还从任一可达矩反向构造原子概率分布。
+- [Physical](../StructureCompetition/MomentComparison/Physical.lean) 以实际方向凸包的内部代替原稿的基底余项修正。若实际输出集实数伸缩不变且闭包是 K，则任意严格大于规范的半径都能在该半径上有限采样、精确保持均值。得到相同下确界，不要求在实际集合内取到。
+- [Distance](../StructureCompetition/MomentComparison/Distance.lean) 的 `distance_maxima` 在 $E_K^2\le1/2$ 时分别对单位方向外积和全部迹一正半定矩阵给出式 (8) 的同一最大值 $R_K$。距离允许矩锥中任意元素。
+
+累计 29 份业务源和 233 项公开目标通过作者侧机验及[独立复验](MOMENT_COMPARISON_BLIND.zh.md)。原稿 (9)、(10) 及 §6 另列。应用到特定的多项式预算仍需给出映射及生成条件。
