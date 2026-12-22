@@ -251,6 +251,13 @@ loss. Scalar nonemptiness alone does not establish compatibility.
 
 ## Exact degrees at a fixed budget
 
+[Constructed open images through 32 products](OPEN-RUNS.md)
+include a degree-355 program at 20 and three further improvements
+using variable scalar subtractions. In the current table the runs
+of slopes 28, 32 and 35 meet at budgets 17 and 19. These are
+differences between witnesses. Several longer apparent runs were
+broken by further constructions.
+
 [Recurrence of affine runs](AFFINE-RUNS.md) gives a restriction on
 both boundaries separately. Eventual convexity and evenness would
 force at least $(1-o(1))M/\log_2 M$ flat centers in every sufficiently

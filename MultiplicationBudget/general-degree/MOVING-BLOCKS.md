@@ -1,5 +1,8 @@
 # Open images past the apparent run of slope 32
 
+A [later construction](OPEN-RUNS.md) raises the degree at 20 from
+354 to 355 and continues through 32 products.
+
 All coefficients and operations are real in the
 [MF-25 model](TYPICAL-COST.md). Write $D$ for the largest degree
 with nonempty real open image and $d$ for the same-degree real

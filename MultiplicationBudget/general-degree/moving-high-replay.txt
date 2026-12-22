@@ -1,0 +1,35 @@
+$ python -B moving_high.py
+m 23 degree 468 mod 1009 lead 34 columns 475 rank 469
+m 23 degree 468 mod 65537 lead 40582 columns 475 rank 469
+m 24 degree 512 mod 1009 lead 649 columns 519 rank 513
+m 24 degree 512 mod 65537 lead 56366 columns 519 rank 513
+m 25 degree 560 mod 1009 lead 247 columns 567 rank 561
+m 25 degree 560 mod 65537 lead 54645 columns 567 rank 561
+m 26 degree 600 mod 1009 lead 722 columns 613 rank 601
+m 26 degree 600 mod 65537 lead 15462 columns 613 rank 601
+m 27 degree 648 mod 1009 lead 695 columns 657 rank 649
+m 27 degree 648 mod 65537 lead 56600 columns 657 rank 649
+m 28 degree 700 mod 1009 lead 595 columns 705 rank 701
+m 28 degree 700 mod 65537 lead 24756 columns 705 rank 701
+m 29 degree 748 mod 1009 lead 964 columns 756 rank 749
+m 29 degree 748 mod 65537 lead 19629 columns 756 rank 749
+m 30 degree 800 mod 1009 lead 45 columns 815 rank 801
+m 30 degree 800 mod 65537 lead 28702 columns 815 rank 801
+m 31 degree 864 mod 1009 lead 420 columns 871 rank 865
+m 31 degree 864 mod 65537 lead 24021 columns 871 rank 865
+m 32 degree 916 mod 1009 lead 791 columns 921 rank 917
+m 32 degree 916 mod 65537 lead 4914 columns 921 rank 917
+All coefficient and evaluation matrices agree.
+exit 0
+
+$ python -B movable_leads.py
+m 20 r 355 mod 1009 lead 589 constraints 2 joint rank 358 off-constraint degree 355
+m 20 r 355 mod 65537 lead 2292 constraints 2 joint rank 358 off-constraint degree 355
+m 23 r 470 mod 1009 lead 654 constraints 2 joint rank 473 off-constraint degree 470
+m 23 r 470 mod 65537 lead 2721 constraints 2 joint rank 473 off-constraint degree 470
+m 29 r 750 mod 1009 lead 735 constraints 3 joint rank 754 off-constraint degree 750
+m 29 r 750 mod 65537 lead 58754 constraints 3 joint rank 754 off-constraint degree 750
+m 30 r 804 mod 1009 lead 587 constraints 3 joint rank 808 off-constraint degree 804
+m 30 r 804 mod 65537 lead 462 constraints 3 joint rank 808 off-constraint degree 804
+Both extended differentials agree.
+exit 0
