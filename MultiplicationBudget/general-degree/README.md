@@ -7,6 +7,14 @@ Write $\Delta(m)=m^2-d(m)$. A lower bound on $\Delta$ is an obstruction to appro
 
 [六门与七门实稠密性的独立判定](STATUS-67.zh.md) is a short guide in Chinese.
 
+[Boundaries at 44](WALL-FIELDS-44.md) gives six possible limits
+on a general separating boundary with bounded prefix and bounded
+terminal factors. It determines all tangent polynomial fields of
+degree at most two on their algebraic closures. See [zero residue](ZERO-WALL-44.md),
+[shifts inside the old space](OLD-SHIFTS-44.md) and [escaping roots](OUTER-44.md)
+for exclusions that do not assume bounded product inputs.
+An actual separating patch has yet to be established.
+
 [A whole hypersurface at 44](QUARTIC-WALL-44.md) lies in the real
 same-degree closure. In centered monic coordinates it is
 $Y_{39}=10Y_{42}Y_{41}/11$, with all lower rows free. See the

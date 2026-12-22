@@ -1,0 +1,21 @@
+$ python -B zero_wall44.py
+H1 0 rank 51 determinant 62
+H1 1 rank 51 determinant 541
+H1 2 rank 51 determinant 384
+H2 0 rank 51 determinant 832
+H2 1 rank 51 determinant 667
+H2 2 rank 51 determinant 632
+H3 0 rank 49 determinant 595
+H3 1 rank 49 determinant 523
+H3 2 rank 49 determinant 926
+H4 0 rank 47 determinant 443
+H4 1 rank 47 determinant 167
+H4 2 rank 47 determinant 512
+exit 0
+
+$ python -B zero_wall44_check.py
+H1 3 complete derivatives agree with the polynomial product test
+H2 3 complete derivatives agree with the polynomial product test
+H3 3 complete derivatives agree with the polynomial product test
+H4 3 complete derivatives agree with the polynomial product test
+exit 0

@@ -1,0 +1,35 @@
+$ python -B wall_fields44.py
+I chart determinant 256
+J chart determinant 768
+A chart determinant 640
+B chart determinant 749
+B0 chart determinant 790
+Q1 chart determinant 573
+Q2 chart determinant 122
+fold 605 samples, 121 weights, total rank 31940
+D 605 samples, 121 weights, total rank 31940
+S 605 samples, 121 weights, total rank 31940
+X 605 samples, 121 weights, total rank 31940
+Q1 605 samples, 121 weights, total rank 31940
+Q2 605 samples, 121 weights, total rank 31940
+exit 0
+
+$ python -B wall_check44.py
+D all 39 derivatives agree, determinant 675
+X all 39 derivatives agree, determinant 114
+S all 39 derivatives agree, determinant 382
+fold all 39 derivatives agree, determinant 231
+I all 39 derivatives agree, determinant 256
+J all 39 derivatives agree, determinant 768
+A all 39 derivatives agree, determinant 640
+B all 39 derivatives agree, determinant 749
+B0 all 39 derivatives agree, determinant 790
+Q1 all 39 derivatives agree, determinant 573
+Q2 all 39 derivatives agree, determinant 122
+fold verified 605 complete derivatives and conormal equations
+D verified 605 complete derivatives and conormal equations
+X verified 605 complete derivatives and conormal equations
+S verified 605 complete derivatives and conormal equations
+Q1 verified 605 complete derivatives and conormal equations
+Q2 verified 605 complete derivatives and conormal equations
+exit 0
