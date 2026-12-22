@@ -1,0 +1,15 @@
+$ python -B exchange_sweep.py
+-182736
+exit 0
+
+$ python -B exchange_fixed.py
+X**2 [3, -1, 47/4, -43/4, -29/4, -18] -9995651316
+X [-3, 1/2, -13/4, -7/4, 5/4, 15/2] -11368857600
+exit 0
+
+$ python -B exchange_check.py
+independent centered differences, determinant -182736
+pole cancellation and swept coefficient verified as formal identities
+fixed at zero X^2 -9995651316
+fixed at zero X -11368857600
+exit 0
