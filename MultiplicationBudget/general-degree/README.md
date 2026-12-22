@@ -24,6 +24,14 @@ a strict order-of-play inequality within each of four histories.
 The corresponding inequality for the coarse degree histories
 and the three gap implications are open.
 
+For evaluating a proposed pair of inputs to a six-product chart,
+[the mean and difference](MEAN-PAIR.md) have two exact residue
+loci and [the B and C pairs](PAIR-CHARTS.md) have a common
+calculation with one projective parameter. The
+[uniform rank bound](PAIR-B-BOUND.md) includes a parameter at
+infinity and has a sharp square-root exponent. These results
+still require optimizing over decompositions of the scalar target.
+
 At 44 the [two-output comparison](PAIR-OBSTRUCTION.md) expresses
 distance to the closed dominant chart by a six-product simultaneous
 cost, with explicit weights and all weak factorizations allowed.
