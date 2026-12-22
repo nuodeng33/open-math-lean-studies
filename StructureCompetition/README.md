@@ -8,6 +8,12 @@ variable parameters is part of the model.
 * [Intrinsic strategies and changes of presentation](INTRINSIC.md) proves
   coverage by closed outputs, invariance under specified quotients and a
   test for strict advantage under every norm.
+* [The minimum over every continuous presentation](STABLE-CORE.md)
+  uses Glaeser refinement and proves that the last refinement can
+  change the necessary menu size from one to any prescribed number.
+* [Sums of symmetric rank-one terms](SYMMETRIC.md) gives a test of
+  what happens to the answer when a zero-weight term retains its
+  direction. The two notions of advantage can disagree.
 * [Proof and review ledger](AUDIT.md) records dependencies, review limits
   and open questions.
 
