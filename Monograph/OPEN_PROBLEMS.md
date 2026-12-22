@@ -7,7 +7,7 @@
 |编号|固定证据|待解决的问题|
 |---|---|---|
 |O-1|R `MultiplicationBudget/degree32/function-field-abc/JOINT-MONODROMY-15/CHECKPOINT.zh.md` 导言|$d(6)=30$ 还是 32。需同一实目标下三图共同缺口或联合稠密证明。|
-|O-2|R/G B-EXCHANGE 导言与 §4，R/G REFLECTION-RANK §4，S/A b-parity、current-parity|有序 B 的普通复次数奇偶。旧稿的偶性声称尚不可作已证前提。转交度 +2 不能替代整体 Brouwer 度。见 [ABC 专审](ABC/B_PARITY_AUDIT.zh.md)。[有序原门](OrderedB/README.zh.md) 已直接证明 $N$ 有限且正、奇数蕴涵 $d(6)=32$、旧切片漏掉一般目标的全部解。总奇偶仍未判定。|
+|O-2|R/G B-EXCHANGE §4，S/A b-parity、current-parity|[修订稿复核](ABC/ReviewB/README.zh.md) 支持原有序复次数 $N$ 偶的计算机辅助论证。[原门 Lean](OrderedB/README.zh.md) 已证明 $N$ 有限且正、奇数蕴涵 $d(6)=32$、旧切片遗漏一般解。仍缺反射分区、局部长度与总偶性的端到端核验。交换铅笔的独立计数也未闭合。|
 |O-3|R/G TYPICAL-COST §3、QUARTIC-COMPETITION §2、PROJECTED-LOW-ENDS-56|七门 42 或 44，八门 55 或 56。06-I 仅作条件分类，$G₇⇒G₆$、$G₆⇒G₇$、$G₈⇒G₇$ 均缺一般证明。变斜率族遗漏分量的三次投影与水平遗漏区间实际能否重叠仍未定。|
 |O-4|R/G SECOND-TERM、SEGMENT-TRANSFER、README|$m²/Δ(m)−log₂m−log₂log₂m$ 有界及已有单侧加强不决定其极限、精确余项或 $g(m)$。另需清查第三项可用上界。|
 |O-5|R/C WEIGHTED-CUBE 式 (1)|$0<D<1/2$ 固定时，一阶指数与对数项的上下估计不决定最优对数修正。|
@@ -23,7 +23,8 @@
 
 |编号|源与位置|旧论证问题|处置|
 |---|---|---|---|
-|E-1|S/A reflection-finite-d:34 起、reflection-free-rows:28–48,67–85|高槽对齐不能锁定额外两个低次自由度。|排除该切片的无条件外推。核查修订稿重新分区，未由此否定修订稿本身。|
+|E-1|S/A reflection-finite-d:34 起、reflection-free-rows:28–48,67–85|高槽对齐不能锁定额外两个低次自由度。|排除该切片的无条件外推。[修订稿](ABC/ReviewB/README.zh.md) 已恢复两列并重新分区。|
+|E-5|S/A reflection-second-shift.md:71|第三行应加上第一行的 $5b$ 倍。误作减法会留下 $10xbs$。|[改正并复算](ABC/ReviewB/README.zh.md)。后续对 $u$ 的界仍成立。|
 |E-2|R/C AUDIT:31–36|早期尖锐性例子假定整条接缝都会消失。|以单个带标记提升的修订构造为对象，分别检查消失与余下纤维。|
 |E-3|R/C AUDIT:72–82|三次相变的试算常数在零漂移处漏因子。|不沿用该常数，按两长度约束重新极值化，零带与有符号模型比较限制为 $n≥2$。|
 

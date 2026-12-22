@@ -12,7 +12,7 @@
 - [逐历史分类](Histories/README.zh.md) 重放 23 模块、447 个常量。[逐历史查询](HistoryIndex/README.zh.md) 另重放 10 模块、213 个常量。[原始图、射线与查询](Extensions/README.zh.md) 重放 8 模块、460 个常量。[首一 16 次构造](EvenAnchor/README.zh.md) 重放 8 模块、171 个常量。[Taylor32 补证](TaylorProofs/README.zh.md) 从三个上游包取 13 模块重新构建重放，另重建重放 9 个本包模块、核对 410 个常量。[34 权重数值与邻域](Chart34Exact/README.zh.md) 单独重建重放 4 个实际依赖与 10 个本包模块。[复同次稠密性](ComplexChart/README.zh.md) 从空目录重建重放 4 个实际依赖与 7 个本包模块，核对本包 124 个常量。各包都从固定核心出发，复验命令见各自说明。
 - 四个固定 Git 树、旧工程依赖图、ABC 清单均已复算。全书其余材料未据此认定通过。
 
-[有序 B 的独立证明](OrderedB/README.zh.md) 单独依赖已核验的核心。在无本包对象的新目录中，19 个模块均通过严格编译和逐个导入重放。1,038 项本地常量与 241 条具名证明的公理都属于标准三项的子集。参见 [消元核对](ABC/ReviewB/TRANSFER.zh.md)，该项为独立计算和经典论证，未将求解器输出计作 Lean 证明。
+[有序 B 的独立证明](OrderedB/README.zh.md) 单独依赖已核验的核心。在无本包对象的新目录中，19 个模块均通过严格编译和逐个导入重放。1,038 项本地常量与 241 条具名证明的公理都属于标准三项的子集。[第三关](Audit/ORDERED_B_REFEREE.zh.md)与[第四关](Audit/ORDERED_B_BLIND.zh.md)均已通过。另见[消元核对](ABC/ReviewB/TRANSFER.zh.md)与[反射复审](ABC/ReviewB/README.zh.md)，复审的总偶性依据为独立计算和经典论证，未将求解器输出计作 Lean 证明。
 
 ## 在新检出中复算
 

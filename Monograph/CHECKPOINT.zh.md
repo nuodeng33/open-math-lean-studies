@@ -6,7 +6,7 @@ Windows 专用工作树 E:\mf25-monograph-4371，分支 codex/mf25-monograph-437
 
 WSL Ubuntu 用户 nuodeng，~/mf25-4371/Lean 是专用编译副本。以 Windows 专用 Git 树为准，核对差异后将改动的源码同步到 WSL。勿覆盖 .lake/packages。第一轮另从空的项目输出目录重建，环境见 [实测记录](FORMALIZATION_STATUS.md)。灾备在 E:\mf25-lean-backups，使用 git bundle verify 验证本地包。Windows 自带 py 启动器的登记路径失效，可以用 Codex primary runtime dependencies 下 python/python.exe 或 WSL python3。
 
-主线始终是章节 Lean，第一梯队是第 1、8 章，第二梯队是第 10、9、5 章，第三梯队是第 7 章。并行支线为原有序 B 的总奇偶与错误影响。已完成 [OrderedB](OrderedB/README.zh.md) 全 19 模块严格编译、1,038 项常量公理核对、241 个具名证明和逐项重放。只在证明原有序复度为奇且核对通过后，按用户要求在 GitHub 通知研究方并核对接收。不得从单端计数触发。后续验证 [修订稿 335 组跨特征推移](ABC/ReviewB/TRANSFER.zh.md)、两次反射的完整分区、交换铅笔全部剩余支。当前仍未判定原图奇偶。
+主线始终是章节 Lean，第一梯队是第 1、8 章，第二梯队是第 10、9、5 章，第三梯队是第 7 章。并行支线为原有序 B 的总奇偶与错误影响。已完成 [OrderedB](OrderedB/README.zh.md) 全 19 模块严格编译、1,038 项常量公理核对、241 个具名证明和逐项重放。只在证明原有序复度为奇且核对通过后，按用户要求在 GitHub 通知研究方并核对接收。不得从单端计数触发。[335 组跨特征推移](ABC/ReviewB/TRANSFER.zh.md)及[两次反射经典复核](ABC/ReviewB/README.zh.md) 支持修订后有序复次数为偶数。端到端 Lean 质量分解与独立交换铅笔均未完成。未触发奇数通知。
 
 优先级以 [执行顺序](MONOGRAPH_PLAN.md) 为准。先做第一、八章，第二梯队为第十、九、五章，第三梯队为第七章。其余 6、7、8 门精确值与跨预算推导暂缓。
 
