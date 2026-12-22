@@ -1,0 +1,64 @@
+$ python -B label_separation_56.py
+43 [158, 1004, 507, 330]
+2 [0, 408, 979, 195, 493, 807]
+3 [0, 274, 193, 176, 769, 31, 416, 682, 617, 1006]
+4 [0, 145, 831, 770, 955, 418, 911, 611, 56, 137, 832, 386, 740, 26, 90]
+Macaulay coefficient rank 26 of 28
+55 [463, 328, 650, 662]
+2 [0, 271, 936, 308, 147, 689]
+3 [0, 590, 209, 928, 678, 137, 831, 877, 52, 690]
+4 [0, 1002, 210, 55, 817, 33, 892, 70, 92, 969, 200, 149, 858, 24, 246]
+Macaulay coefficient rank 26 of 28
+multiplier rank on degrees 0 through 24 is 23, unit and D killed
+quartic {32: 90, 45: 299, 47: 408, 48: 428, 49: 573, 52: 422, 53: 422, 54: 954, 55: 720, 56: 716, 57: 142}
+head defect {17: 700, 18: 61, 22: 688, 23: 700, 24: 700, 25: 305, 28: 119, 29: 119, 30: 317, 31: 317, 37: 467, 43: 528, 44: 136, 46: 136}
+remaining [35, 36, 38, 39, 40, 41, 42]
+PASS
+exit 0
+
+$ python -B scalar_jet39.py
+du on X^3, X^5, X^6, X^8: [463, 328, 650, 662]
+u Taylor 2 [0, 271, 936, 308, 147, 689]
+u Taylor 3 [0, 590, 209, 928, 678, 137, 831, 877, 52, 690]
+u Taylor 4 [0, 1002, 210, 55, 817, 33, 892, 70, 92, 969, 200, 149, 858, 24, 246]
+Macaulay 31 28 26
+octic curvature [[997, 637], [568, 594]]
+degree through 24 23 nullity 2
+PASS
+exit 0
+
+$ python -B scalar_sieve39.py
+17 zero slope 700
+18 zero slope 61
+22 zero slope 688
+23 zero slope 700
+24 zero slope 700
+25 zero slope 305
+28 zero slope 119
+29 zero slope 119
+30 zero slope 317
+31 zero slope 317
+32 quartic 90
+35 zero slope 0
+36 zero slope 0
+37 zero slope 467
+38 zero slope 0
+39 zero slope 0
+40 zero slope 0
+41 zero slope 0
+42 zero slope 0
+43 zero slope 528
+44 zero slope 136
+45 quartic 299
+46 zero slope 136
+47 quartic 408
+48 quartic 428
+49 quartic 573
+52 quartic 422
+53 quartic 422
+54 quartic 954
+55 quartic 720
+56 quartic 716
+57 quartic 142
+PASS
+exit 0

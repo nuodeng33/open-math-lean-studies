@@ -82,6 +82,13 @@ away from zero. The obstruction to the conditioned lift survives
 resequencing all sufficiently large quartic coefficients at a
 general target.
 
+[A low readout test across all 32 histories](LABEL-SEPARATION-56.md)
+identifies a geometric 39 inverse by the change in its octic
+coefficient. Every other flag has a free quartic or octic direction
+that changes that coefficient to first order. This permits all
+32 families as labelled competitors for the two-time 44 and 56
+test. A compensating history need not preserve that label.
+
 ## Exact degrees at a fixed budget
 
 The main question is the exact real same-degree boundary for arbitrary
