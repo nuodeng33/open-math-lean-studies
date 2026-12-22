@@ -5,6 +5,15 @@ Write $\Delta(m)=m^2-d(m)$. A lower bound on $\Delta$ is an obstruction to appro
 
 ## The real boundary at six, seven and eight products
 
+[How many parameters are needed in the first four gates?](PREFIX-FREEDOM.md)
+For a real **open** image at the algebraic boundaries from six
+through eleven products the minimum dimensions of the family
+of fourth spaces are exactly $9,9,5,6,6,6$. At the actual real
+optima from six through ten, even a finite list of such spaces
+up to arbitrary affine input changes cannot suffice. The
+individual maxima over fixed spaces fail to recover the joint
+maximum.
+
 [A counterexample to propagation from arbitrary fixed prefixes](PREFIX-CONTACT.md)
 uses actual four-product spaces with pivots $0,1,2,4,5,6$ and
 all possible continuations. For any finite list of these spaces

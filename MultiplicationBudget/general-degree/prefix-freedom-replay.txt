@@ -1,0 +1,30 @@
+$ python -B prefix_freedom.py
+products floor dimension>= visited (basic and jump pruning)
+6 30 6 37 25
+6 32 9 27 16
+7 42 5 49 29
+7 44 9 79 19
+8 55 5 309 36
+8 56 5 90 34
+9 70 5 1894 160
+9 72 6 734 35
+10 85 4 28861 12376
+10 88 6 11695 2594
+11 108 6 28341 4513
+12 128 4 58483 3266
+exit 0
+
+$ python -B prefix_columns.py
+6 32 mod 127 ranks 33 24 prefix required by this minor at most 9
+6 32 mod 257 ranks 33 24 prefix required by this minor at most 9
+7 44 mod 127 ranks 45 36 prefix required by this minor at most 9
+7 44 mod 257 ranks 45 36 prefix required by this minor at most 9
+8 56 mod 127 ranks 57 52 prefix required by this minor at most 5
+8 56 mod 257 ranks 57 52 prefix required by this minor at most 5
+9 72 mod 127 ranks 73 67 prefix required by this minor at most 6
+9 72 mod 257 ranks 73 67 prefix required by this minor at most 6
+10 88 mod 127 ranks 89 83 prefix required by this minor at most 6
+10 88 mod 257 ranks 89 83 prefix required by this minor at most 6
+11 108 mod 127 ranks 109 103 prefix required by this minor at most 6
+11 108 mod 257 ranks 109 103 prefix required by this minor at most 6
+exit 0
