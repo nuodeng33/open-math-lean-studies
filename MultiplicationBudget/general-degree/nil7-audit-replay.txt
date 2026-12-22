@@ -1,0 +1,25 @@
+$ python -B nil7_check.py --jobs 4
+axis 18 max contraction score times 1e9 at most 92571
+b8 2 max contraction score times 1e9 at most 1417
+quartic-pair44 37 max contraction score times 1e9 at most 1240503
+quartic-mixed44 57 max contraction score times 1e9 at most 81342284
+PASS
+exit 0
+
+$ python -B nil7_identities.py
+114 exact split products, physical changes, signed scalings and nilpotent identities
+6084 exact Jacobian entries passed
+relative volume powers 5/2 2/3 1/2
+PASS
+exit 0
+
+$ python -B nil7_hermite.py
+Undivided lower block -917/131072 top block -11707147403468403145274499135971/42295370196570362615955456
+A,C 1/2 0 signatures 1 -1 positive 0
+A,C 1 1/2 signatures 3 -1 positive 1
+A,C -2 -1/2 signatures 3 1 positive 2
+A,C 1/2 -1/2 signatures 3 3 positive 3
+A,C -1/2 0 signatures 5 3 positive 4
+A,C 0 0 signatures 5 5 positive 5
+PASS
+exit 0

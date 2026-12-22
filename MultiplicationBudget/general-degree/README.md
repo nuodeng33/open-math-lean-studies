@@ -7,6 +7,13 @@ Write $\Delta(m)=m^2-d(m)$. A lower bound on $\Delta$ is an obstruction to appro
 
 [六门与七门实稠密性的独立判定](STATUS-67.zh.md) is a short guide in Chinese.
 
+[A whole hypersurface at 44](QUARTIC-WALL-44.md) lies in the real
+same-degree closure. In centered monic coordinates it is
+$Y_{39}=10Y_{42}Y_{41}/11$, with all lower rows free. See the
+[interior and density estimates](QUARTIC-STRATA-44.md),
+[direction equations](QUARTIC-DIRECTIONS-44.md), [quintic test](QUARTIC-MARKS-44.md)
+and [independent verification](QUARTIC-WALL-44-AUDIT.md).
+
 [A cubic remainder test](QUARTIC-POWERS-67.md) gives a local exact
 program in every direction $P$ with $[X^3]\big(P\bmod Q\big)\ne0$ at $Q^8$
 for six products and at $Q^{11}$ for seven. It bounds the possible
