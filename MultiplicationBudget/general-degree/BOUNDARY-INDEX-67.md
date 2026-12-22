@@ -276,3 +276,9 @@ For (1) one can use this synchronized family instead, defining $\mathcal R$ in $
 ## 9. Independent arithmetic checks
 
 The short standard-library script [boundary_index_67.py](boundary_index_67.py) checks twelve rational instances of all four receiving constructions, including each leading pivot and the vanishing of every higher coefficient under a displacement, the common triples, both formulas for the default head, and the two orientation sign products. See the [local replay](boundary-index-67-replay.txt). These arithmetic checks supplement the degree and projection arguments above.
+
+For the limitation of synchronized versions see
+[the moving-scale audit](SCALED-INDEX-67.md). The independent
+reference neighborhoods there can replace the sending-error
+hypothesis. With unrestricted planes, scales and orbit ranks
+the disagreement test recovers the receiving cone itself.

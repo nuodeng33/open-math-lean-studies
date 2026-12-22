@@ -235,6 +235,16 @@ increase to $r$.
 
 ## 4. Which part of the comparison is still open
 
+**Subsequent audit.** [SCALED-INDEX-67 §§2 and 6](SCALED-INDEX-67.md)
+shows that one may remove the sending-error term altogether from
+(5) using a small open set of regular sending references at each
+relevant head. Thus proving vanishing of this synchronized defect
+on the shell already suffices for receiving density on its own.
+With the large list of §7 there, the defect even detects exactly
+the zero test of the receiving problem. The estimate with the
+sending term remains valid and gives no separate evidence
+for cross-budget propagation.
+
 Near the monomial the first step of (1) is unavoidable, even on a
 fixed regular cone with a well-conditioned angular inverse. Moving
 to a shell removes the forced small scale and preserves any true
