@@ -34,6 +34,12 @@ criterion. The [cofactor audit](LOSS-FOUR-AUDIT-32.md) gives an
 open family with exactly two selected high points, a family of
 entire lines, and a double real projection root with no real lift.
 
+[A moving branch for positive quadratic coefficient](SQUARE-POSITIVE-32.md)
+proves density one at $(Q^4+A Q^2+D)^2+E$ for $A>0$ and arbitrary
+real $D$. For $D<A^2/4$ at least two distinct terminal factor pairs
+persist on general approaches. See the [196-coefficient
+proof and independent scale analysis](SQUARE-POSITIVE-32-AUDIT.md).
+
 [A degree-thirteen test for any quartic square](SQUARE-ZERO-32.md)
 counts real solutions on one limiting branch. It also gives an explicit
 family with a zero pivot and density one. The [slot and Sylvester

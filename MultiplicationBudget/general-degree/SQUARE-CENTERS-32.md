@@ -27,7 +27,10 @@ requires $b=0$ and has dimension five modulo $E$.
 All these centers have exact programs. The ordinary density-one
 property at $t^8+E$ is already in [the cubic remainder test](QUARTIC-POWERS-67.md).
 For $A=B=0$ and arbitrary real $D$, [the signed selection](CONSTANT-SQUARE-32.md)
-now proves ambient density one as well. The exception in (1) is a necessary condition for a failure of
+now proves ambient density one as well. The [positive quadratic case](SQUARE-POSITIVE-32.md) does the same
+when $A>0,B=0$. For $A<0$ and $B\ne0$ see also
+[the exceptional family](SQUARE-ZERO-32.md) in §7 there.
+The exception in (1) is a necessary condition for a failure of
 ambient density one at these centers, with no assertion that such
 a failure occurs.
 
