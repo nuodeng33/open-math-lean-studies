@@ -9,11 +9,11 @@ if not __debug__:
     raise RuntimeError("enable assertions")
 
 
-def check(line):
+def check(line, sign=None):
     tag, *data = line.split()
     j, sg, amplitude, *seed = map(int, data)
     assert len(seed) == len(slots) == 27
-    assert tag in ("A", "B") and sg in (1, -1) and amplitude == 1
+    assert tag in ("A", "B", "C") and sg in (1, -1) and amplitude == 1
     beta, axis = slots.index(29), slots.index(32 - j)
     fix = 23 if tag == "A" else 19
 
@@ -27,6 +27,8 @@ def check(line):
     vals = chart(tag, [Jet(Box(v), {}) for v in c], J0)[0]
     a = vals[beta].v.c
     assert UNIT >> 12 < abs(a) < UNIT << 12
+    if sign is not None:
+        assert sign in (-1, 1) and sign * a > 0
     box = [Jet(Box(t, UNIT >> 75), {}) for t in c]
     tau = Jet(Box(0, UNIT >> 165), {})
     guards = chart(tag, box, tau)[1]

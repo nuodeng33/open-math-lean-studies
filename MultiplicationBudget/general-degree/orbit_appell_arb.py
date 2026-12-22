@@ -13,11 +13,14 @@ if not __debug__:
 ctx.prec = 352
 
 
-def check(line, angular):
+def check(line, angular, sign=None):
     tag, *r = line.split()
     j, sg, b, *seed = map(int, r)
     assert (
-        sg in (-1, 1) and int(angular) == j % 2 and tag in ("A", "B") and len(seed) == n
+        sg in (-1, 1)
+        and int(angular) == j % 2
+        and tag in ("A", "B", "C")
+        and len(seed) == n
     )
     ib = slots.index(29)
     f = 23 if tag == "A" else 19
@@ -75,6 +78,8 @@ def check(line, angular):
     assert all(abs(x) > arb(2) ** -18 for x in guards(tag, b0))
     if angular:
         assert abs(a) > arb(2) ** -12
+        if sign is not None:
+            assert sign in (-1, 1) and sign * a > 0
     print(tag, j, "beta", a.str(12) if angular else "flow sign " + str(sg), "verified")
     return j if angular else (j, sg)
 
