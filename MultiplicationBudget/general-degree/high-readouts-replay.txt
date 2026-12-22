@@ -6,3 +6,12 @@ degree 32 counts by common center [(False, 3), (True, 18)]
 degree 44 counts by common center [(True, 13)]
 PASS
 exit 0
+
+$ python -B high_readouts_cross.py
+6 32 Counter({True: 18, False: 3})
+[(1, 1, 2), (2, 2, 4), (4, 2, 6), (6, 6, 12), (12, 4, 16), (16, 16, 32)] tilt numerator -14 rank mod 1009 28
+[(1, 1, 2), (2, 2, 4), (4, 2, 6), (6, 4, 10), (10, 6, 16), (16, 16, 32)] tilt numerator -14 rank mod 1009 28
+[(1, 1, 2), (2, 2, 4), (4, 2, 6), (6, 2, 8), (8, 8, 16), (16, 16, 32)] tilt numerator -36 rank mod 1009 26
+7 44 Counter({True: 13})
+PASS
+exit 0

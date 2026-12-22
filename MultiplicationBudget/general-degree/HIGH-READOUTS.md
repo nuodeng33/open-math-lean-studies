@@ -2,7 +2,7 @@
 
 Use [PLANE-GAPS](PLANE-GAPS.md). A high block consists of degrees $5,\ldots,n$ in ordinary coordinates. A general high block means outside a proper real algebraic set, with leading coefficient nonzero. Equivalently we can prescribe the monic centered normalization and use degrees $5,\ldots,n-2$ there. Put $A=Y_4,B=Y_3$ after centering.
 
-**Theorem.** At 44 a general high block admits **only horizontal readout lines**, even taking the full real closure before fixing the block. Any nonempty full gap at such a block is a finite union of whole strips
+**Theorem.** At 44 a general high block admits **only horizontal second-gate readout directions**, even taking the full real closure before fixing the block. Any nonempty full gap at such a block is a finite union of whole strips
 $$
                        A\in\mathbb R,\qquad b_-<B<b_+ .
 $$
@@ -46,7 +46,7 @@ This follows by undoing the translation, and persists in any limit at nonzero le
 
 Two of the three unmarked words at 32 are (1). The third ends $6+2,8+8,16+16$. By the root lemma of [SYNTHESIS §1](SYNTHESIS.md) the residue of its monic square root vanishes, since pivot 8 lacks a preceding 7. This is already a nonzero condition on the high projection, using degrees $15,\ldots,32$ only. It is therefore discarded at a general high block.
 
-For the two words (1) the [replay](high-readouts-replay.txt) computes the differential on rows $5,\ldots,32$ by exact polynomial arithmetic modulo 127. Both ranks are 28 and the tilt differs from the final center at the witness. These tests certify real submersions by lifting the integer coordinates. Four independent low readouts give total rank at least 32. The upper bound is 32 by §1 or the nondominance in SYNTHESIS. This proves both the necessity of keeping these two words on the high projection and the asserted codimensions. The implementation uses Python with python-flint.
+For the two words (1) the [replay](high-readouts-replay.txt) computes the differential on rows $5,\ldots,32$ by exact polynomial arithmetic modulo 127. Both ranks are 28 and the tilt differs from the final center at the witness. These tests certify real submersions by lifting the integer coordinates. Four independent low readouts give total rank at least 32. The upper bound is 32 by §1 or the nondominance in SYNTHESIS. This proves both the necessity of keeping these two words on the high projection and the asserted codimensions. The implementation uses Python with python-flint. A separate [standard-library check](high_readouts_cross.py) recomputes the prices by testing each truncation degree directly and checks all lower pivot candidates in the center propagation. Reverse differentiation at other integer inputs gives the same two high ranks modulo 1009 and tilt numerators $-14$.
 
 ## 3. Uniform strips and a sharper seventh-budget comparison
 
