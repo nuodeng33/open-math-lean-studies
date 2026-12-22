@@ -101,3 +101,19 @@ concern spaces, without any claim of preserving the value of the
 computation along the homotopy. This is a classical argument using
 existing triangulation and Glaeser theory. Its precise relation to
 other resolution constructions still merits literature review.
+
+## 2026-12-22. Binary mode in a full tensor
+
+[BINARY-MODE](BINARY-MODE.md) uses a self-contained proof of the
+binary case of Calderón completion, orthogonal compression and
+finite-dimensional spectral theory. The numerical global ratios
+are prior results. We checked [the two equations and the qualification
+on rectangular dimensions](https://arxiv.org/pdf/1707.02569#page=7).
+Two independent model contexts checked the classification, including
+possible ties and the odd square exceptional orbit. A separate
+derivation checked the square-root trace estimate, the free choice
+inside the eigenvalue-one block, the principal-angle constants and
+the two sharp orders in §§5–6. The exact script verifies only the
+explicit examples. The theorem concerns the norm ratio on the
+whole nonzero tensor space, with **no symmetry restriction**.
+The local question with symmetric tensors is a separate problem.

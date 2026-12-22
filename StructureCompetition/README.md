@@ -24,6 +24,10 @@ variable parameters is part of the model.
   [transition theorem](CUBIC-TRANSITION.md) determines the limiting
   error and optimal distribution of those choices. A
   [standard-library solver](cubic_menu.py) is included.
+* [Rank-one approximation with a binary mode](BINARY-MODE.md)
+  classifies all local worst targets of the full real tensor problem
+  in size $m\times n\times 2$. It gives a sharp cubic improvement
+  away from the optimizing set and a distance bound near that set.
 * [Proof and review ledger](AUDIT.md) records dependencies, review limits
   and open questions.
 
