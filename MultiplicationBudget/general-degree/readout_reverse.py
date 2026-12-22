@@ -9,7 +9,7 @@ if not __debug__:
     raise RuntimeError("enable assertions")
 
 
-def replay(chart, n, p, count):
+def inverse_series(chart, n, p, count):
     t = Poly([0, 1], p)
     zero = t**0 * 0
     one = t**0
@@ -119,6 +119,12 @@ def replay(chart, n, p, count):
     def D(i, j):
         return Poly([int(a[(2, 3, 5)[i], j]) for a in M], p)
 
+    return y, d, D, guess, high
+
+
+def replay(chart, n, p, count):
+    y, d, D, _, high = inverse_series(chart, n, p, count)
+    low = (8, 6, 5, 3)
     rows = []
     for i in range(3):
         cols = []

@@ -14,7 +14,7 @@ low = (8, 6, 5, 3)
 band = 64
 
 
-def lift(kind, N, shifts=(1, 3, 7, 12)):
+def lift(kind, N, shifts=(1, 3, 7, 12), *, with_program=False):
     n = sizes[kind]
     assert sizes[kind] + 1 < band
     s = entries()
@@ -66,6 +66,8 @@ def lift(kind, N, shifts=(1, 3, 7, 12)):
     y = [pack(goal[i + j * band] for j in range(N)) for i in low]
     d = [X**0] + [pack(z[i][j * band] for j in range(N)) for i in [2, 3, 5]]
     D = [[pack(out[j][i, k] for j in range(N)) for k in range(n)] for i in range(3)]
+    if with_program:
+        return y, d, D, [pack(a[j * band] for j in range(N)) for a in z]
     return y, d, D
 
 
