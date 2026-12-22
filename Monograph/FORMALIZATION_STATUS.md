@@ -63,3 +63,5 @@ python3 verify.py --jobs 3 --replay --report /tmp/mf25-lean-audit.json
 第十八轮章内清单覆盖 50 个 BinaryForms、61 个 PencilSelection、29 个 MomentComparison 业务模块。3,552 条显式打印依赖三条标准公理，9 项只用 propext 和 Quot.sound，7 项只用 propext，3 项无依赖。[独立复验](../StructureCompetition/Lean/Audit/MOMENT_COMPARISON_BLIND.zh.md) 对二阶矩部分另从原稿复建 31 个模块，重核 424 项常量和 10 个外部测试，范围至式 (8)。
 
 [原始乘法预算入口](Original32/README.zh.md) 核对 R 的 30 项导入和传递闭包中 157 个原始 Git 对象。复用 120 份核心迁移，重新编译重放 37 个跨包上游和 4 个本包模块。47 个常量、10 个具名证明，公理只用允许子集。[独立复核](Audit/ORIGINAL32_REFEREE.zh.md) 对比每个节点的可达集，[独立复现](Audit/ORIGINAL32_BLIND.zh.md) 另行复算两图雅可比并重建包。
+
+[反向界](ReverseBounds/README.zh.md) 从空包目录重建并重放 78 个上游模块及 32 个本包模块。390 个本地常量，304 个定理常量，183 个具名证明。详细记录 SHA-256 为 `6075595a3d71831a822abfbb5aaeb3e76d0bb121519407f6d60213faa05b5a6e`。[第三关](Audit/REVERSE_BOUNDS_REFEREE.zh.md)与[第四关](Audit/REVERSE_BOUNDS_BLIND.zh.md)通过。次数上限的适用范围见原稿与台账。

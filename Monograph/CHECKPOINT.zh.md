@@ -12,6 +12,8 @@ WSL Ubuntu 用户 nuodeng，~/mf25-4371/Lean 是专用编译副本。以 Windows
 
 ## 当前成果与下一个引理
 
+[第五章反向界](ReverseBounds/README.zh.md) 的 78 个上游和 32 个本包模块已严格复验。若实际乘积次数全都至多为目标上限，三种边界的两项展开和分母余项上极限 7/2 已通过四关。原始模型下 `necessary_tail` 只给高次枢轴的必要条件。后续接 KhanBounds、CutRanks 和带任意升次的反向界。
+
 第一章 [30 个原始入口](Original32/README.zh.md) 的 157 个历史模块已经一一接入并核对。`Original32` 两个真实电路连接通过四关。收缩模型的缺口不能用来判定 d(6)。下一步沿历史清单单独核对原稿的定义等价与量化结论，不重复 Taylor32 计算。
 
 第十八轮 chapter10e-lean.tar 的 SHA-256 为 181e86848e974abcc6c39612762c0b1c4c752462edf41b65e29ea564e9506825。主工程 526 个模块、3,571 项打印和 9,390 个本地常量及全部 526 项导入重放通过。第九章到 BinaryForms.CubicExclude，第十章到 PencilSelection.ParallelEscape、MomentComparison.Distance。下轮接二元型分类、多项式铅笔解析规则、(9)–(10) 与实半代数投影。

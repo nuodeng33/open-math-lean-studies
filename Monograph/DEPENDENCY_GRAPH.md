@@ -55,3 +55,5 @@
 [矩锥与混合](../StructureCompetition/Lean/Audit/MOMENT_COMPARISON.zh.md) 的迹有界截集紧性给出矩锥闭性，接线性分离和对偶判据。第二条路径由实际凸包紧性、中心内切球与规范得到原子分布，结合任意概率空间的二阶矩下界得到式 (7)，再由谱分解与对偶检验得到式 (8)。[二元型](../StructureCompetition/Lean/Audit/BINARY_FORMS.zh.md) 的实线性型比较和角导数根数给出接触插值和局部平衡，再分小支撑和三线以上的情形。
 
 [第一章原始入口](Original32/README.zh.md) 的直接依赖来自 Legacy4371、Extensions、Generic32、Wires32。01-W24 的邻域、原图次数上界和实际计算给 01-OR-T。01-W5 的满射接收缩族判别式和闭包得到 01-OR-R。两条均不依赖 B 的泛型次数奇偶。
+
+[05-E](ReverseBounds/README.zh.md) 从无有理恒等式与真实可达约束产生域点，按先后次序删去冗余乘积，逐门追踪扩充的枢轴与记录域。能量不等式和密度截断给二次上限下的反向界。与 05-T 合成 05-CAP。05-TAIL 保留高次枢轴计数项，接无上限模型时必须另证该项可控。
