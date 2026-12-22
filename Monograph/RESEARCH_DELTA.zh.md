@@ -80,11 +80,11 @@
 
 ## 第十一次增量 · 截至 bfe7be2166e30c48d77a2bcfe1cf2b30564ff84a
 
-相对 4a388239 共 61 份文件有变化，集中在 G 和 J 的检查点。以下编号仅跟踪新增稿件。除 01-RD 已有机验外，其余指向数学手稿，不计作 Lean 结论。
+相对 4a388239 共 61 份文件有变化，集中在 G 和 J 的检查点。以下编号仅跟踪新增稿件。除 01-RD、01-SPEC 已有机验外，其余指向数学手稿，不计作 Lean 结论。
 
 - **05-OR**　afc6b96a21001cd3bc6da882f69b0de5d685c017 的 OPEN-RUNS.md 将开像证据补至 32 门。20 门的下界由 354 提至 355。只给 D 的下界。
 - **05-F15**　ea4678901b6b079b38112127662c976daa0c54a8 的 FIFTEEN.md 给出 D(15)=200，实同次 160≤d(15)≤200。需要无中间次数限制的终端历史排除与满秩构造。
 - **06-AF**　ed51ebb7d351a327743404efc55f7700d727f322 的 AFFINE-PREFIX、AFFINE-COUNTEREXAMPLES 及关联页。前缀空间含整个仿射轨道，仍限于指定族。未给无约束反例。
-- **01-RD、01-SPEC**　53f90cfff7cc298c0101556d4853dc8b110cabbc 的 REAL-SPECTRA-67.md。五门 15–17 和六门 21–28 的 [11 个真实程序](RealDegrees/README.zh.md) 已经机验。逐次数总表另行合入。七门 33–40、42 次精确、41 与 44 次开像和 43 次无内点暂只登记。
+- **01-RD、01-SPEC**　53f90cfff7cc298c0101556d4853dc8b110cabbc 的 REAL-SPECTRA-67.md。五门 15–17 和六门 21–28 的 [11 个真实程序](RealDegrees/README.zh.md) 已经机验。[逐次数总表](Spectra/README.zh.md) 已完成 0 至 6 门可能次数和六门实系数判别。七门 33–40、42 次精确、41 与 44 次开像和 43 次无内点暂只登记。
 - **03-W6、06-W7**　a576a0e10b61ce49e6af7d71ad3e4bd03a6c5583 的 WEAK-SIX、SCALAR-67、TWO-WEAK-7、ONE-ORDER-7。有限放宽候选须经过真实乘法检验。不同实分支上出现相反符号不足以判定某条分支过零。
 - **03-C6、06-C7**　bfe7be2166e30c48d77a2bcfe1cf2b30564ff84a 的 SIX-CIRCLE、SIX-ENDS、SEVEN-CIRCLE、SEVEN-ENDS、SEVEN-SPACING 与 STATUS-67.zh。六门两条已知实圈的外向有向贡献相反。其余端尚未排除，绕数与原有序图的复度需分别计数。六、七门最大值问题仍未由此解决。

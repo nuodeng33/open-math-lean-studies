@@ -10,12 +10,12 @@ MF-25 从 $1,X$ 起步，实线性组合免费，计非标量乘法，允许中�
 
 |编号|来源|陈述与范围|Lean 声明|依赖与未证义务|状态|
 |---|---|---|---|---|---|
-|01-30|R/M README 导言，L Degree30Result:10–15|任意实 30 次多项式最小成本为 6。|`MultiplicationBudget.minimal_cost_degree_thirty`|精确构造、31 行局部证书与五门下界|已机验 / 标准三项子集 / 数学审计通过、待盲审|
-|01-31|L MultiplicationDegree31Border:217–224|实 31 次多项式最小成本为 7，其 33 维系数向量在六门确切 32 次输出的闭包。|`MultiplicationBudget.degree31_cost_and_ambient_closure`|精确成本见 01-31-exact，另有 `MultiplicationBudget.degree31_comparison`|已机验 / 标准三项子集 / 仅精确成本有数学复核|
-|01-D|R/M README 导言，L MultiplicationDichotomy:9–70|实同次 $d(6)∈{30,32}$，且 $d(6)=32$ 当且仅当六门同次像在 32 次稠密。|`MultiplicationBudget.dSix_eq_thirty_or_thirty_two`，`MultiplicationBudget.dSix_eq_thirty_two_iff`|01-30、六门缺 31、超过 32 不稠密及最大值定义|已机验 / 标准三项子集 / 数学审计通过、待盲审|
-|01-E|R/M README §The real clause，L Degree31AmbientClosure:63|65 个实系数的全输出环境中，次数至多 31 的多项式均属六门像欧氏闭包。|`MultiplicationBudget.FullRealClosure.degree_le31_mem_euclidean`|嵌入与补零，未确定最大值|已机验 / 标准三项子集 / 待审|
-|01-Z|同上，L Degree31AmbientClosure:106|同一环境中，次数至多 32 的实多项式均属六门像实 Zariski 闭包。|`MultiplicationBudget.FullRealClosure.degree_le32_mem_zariski`|非空欧氏开像与多项式消去，不推出 01-D 右支|已机验 / 标准三项子集 / 待审|
-|01-31-exact|R/M degree30/manuscript.tex 第 162–167 行|每个恰 31 次实多项式的最小成本为 7。|`MultiplicationBudget.minimal_cost_degree_thirty_one`|01-30、除 X 的余式和六门缺次|已机验 / 标准三项子集 / 数学审计通过、待盲审|
+|01-30|R/M README 导言，L Degree30Result:10–15|任意实 30 次多项式最小成本为 6。|`MultiplicationBudget.minimal_cost_degree_thirty`|精确构造、31 行局部证书与五门下界|已机验 / 标准三项子集 / [核心盲审](Audit/FOUNDATIONS_BLIND.zh.md)通过|
+|01-31|L MultiplicationDegree31Border:217–224|实 31 次多项式最小成本为 7，其 33 维系数向量在六门确切 32 次输出的闭包。|`MultiplicationBudget.degree31_cost_and_ambient_closure`|精确成本见 01-31-exact，另有 `MultiplicationBudget.degree31_comparison`|已机验 / 标准三项子集 / [核心盲审](Audit/FOUNDATIONS_BLIND.zh.md)通过|
+|01-D|R/M README 导言，L MultiplicationDichotomy:9–70|实同次 $d(6)∈{30,32}$，且 $d(6)=32$ 当且仅当六门同次像在 32 次稠密。|`MultiplicationBudget.dSix_eq_thirty_or_thirty_two`，`MultiplicationBudget.dSix_eq_thirty_two_iff`|01-30、六门缺 31、超过 32 不稠密及最大值定义|已机验 / 标准三项子集 / [核心盲审](Audit/FOUNDATIONS_BLIND.zh.md)通过|
+|01-E|R/M README §The real clause，L Degree31AmbientClosure:63|65 个实系数的全输出环境中，次数至多 31 的多项式均属六门像欧氏闭包。|`MultiplicationBudget.FullRealClosure.degree_le31_mem_euclidean`|嵌入与补零，未确定最大值|已机验 / 标准三项子集 / [核心盲审](Audit/FOUNDATIONS_BLIND.zh.md)通过|
+|01-Z|同上，L Degree31AmbientClosure:106|同一环境中，次数至多 32 的实多项式均属六门像实 Zariski 闭包。|`MultiplicationBudget.FullRealClosure.degree_le32_mem_zariski`|非空欧氏开像与多项式消去，不推出 01-D 右支|已机验 / 标准三项子集 / [核心盲审](Audit/FOUNDATIONS_BLIND.zh.md)通过|
+|01-31-exact|R/M degree30/manuscript.tex 第 162–167 行|每个恰 31 次实多项式的最小成本为 7。|`MultiplicationBudget.minimal_cost_degree_thirty_one`|01-30、除 X 的余式和六门缺次|已机验 / 标准三项子集 / [核心盲审](Audit/FOUNDATIONS_BLIND.zh.md)通过|
 |02-Q|S/A a-quadric-infinity 导言、§1|一般高标签及 $K>0,a,b$，原文 $Tpq(pq−2T)(3b−S₁₃)disc(C)≠0$。仅计 $E₀$ 至修正后的 $E₃$，一般有 22 个不同复解。判别式正时实指数和 −4 且至少四个鞍点，负时两分量各 −1 且各至少一个鞍点。|仅局部 `MF25.AQuadricInfinity.factor_u`、`MF25.AQuadricInfinity.factor_w`|位移七行、无穷远排除、交数和 Hessian。缺计数与指数证明，不外推至完整 A 图|进行中 / 未查 / 待审|
 |03-R|R/G REFLECTION-RANK 导言、§4|特征零、32 次有序 B 反射束的一般偶目标上，每个仿射偶原像的九个活动奇列独立，加自由线性读出后奇秩为十。|待建|两次除法、例外关联维数及交集相容性，不含无穷远|未开始 / — / 待审|
 |04-B|R/G PAIR-CHARTS §§1–2、PAIR-B-BOUND §§1–3|任意固定紧集内首一中心化 (20,12) 对，在五门共同程序各自次数上限下，原始对距离 $j_B$ 满足 $cη≤j_B≤C√η$。$η$ 为原始留数绝对值加校正后式 (2) 前的圆周最小残差，常数在紧集上一致为正。|待建|校正第 15 系数、射影无穷点与逆构造|未开始 / — / 待审|
@@ -24,9 +24,9 @@ MF-25 从 $1,X$ 起步，实线性组合免费，计非标量乘法，允许中�
 |05-D|R/G SECOND-TERM 式 (1)|无中间次数限制的实同次模型，$m→∞$ 时 $Δ(m)=m²/t−m²log₂(t)/t²+O(m²/t²)$。|待建|05-T 给亏损上界，反向需独立输出与抽样链|未开始 / — / 待审|
 |05-R|R/G SEGMENT-TRANSFER 导言及 R/G README|同模型 $liminf_{m→∞}(m²/Δ(m)−t−log₂ t)>0.61$。|待建|TRANSFER-FRONT §§1–2、全长链及 $R≤d(m)$，余项极限未定|未开始 / — / 待审|
 |05-K|R/G KHAN-SIEVE 导言、§4|任意 $m≥10$ 且 $r≥m(m−1)$，同次可达集上有非零有理多项式恒等式，从而 $d(m)<m(m−1)$。|待建|Khan 计数法与本稿加强，10–13 门整数筛完整性和可靠性待证|未开始 / — / 待审|
-|01-T|L Taylor32Target:7、Taylor32Cost:18 起|实指数函数在 0 处截到 32 次的 Taylor 多项式最小乘法成本为 6。|`MultiplicationBudget.Taylor32.exact_cost`|归一化、严格区间证书、六门构造和五门下界|已机验 / 标准三项子集 / 待审|
-|01-ABC|L MultiplicationClassifyResult 末两定理|实同次 $d(6)=32$ 当且仅当所有最高系数非零的 33 维实向量均在三类主导输出并的闭包中。|`MultiplicationBudget.Classify32.dSix_eq_32_iff_three_charts`|01-D、薄代数片剔除见 `MultiplicationBudget.Classify32.cover_with_hypersurface`，各图保留 35 个实权重，未判定联合稠密|已机验 / 标准三项子集 / 数学审计通过、待盲审|
-|01-J|L MultiplicationRank32Open 末定理|对每个保留形状，系数映射像是参数零点像的邻域。|`MultiplicationBudget.Rank32.all_coefficient_images_open`|三个模 101 的 Jacobian 单位证书、实提升与插值坐标。全 35 权重导数秩见 `MultiplicationBudget.Rank32.full_jacobian_rank`|已机验 / 标准三项子集 / 待审|
+|01-T|L Taylor32Target:7、Taylor32Cost:18 起|实指数函数在 0 处截到 32 次的 Taylor 多项式最小乘法成本为 6。|`MultiplicationBudget.Taylor32.exact_cost`|归一化、严格区间证书、六门构造和五门下界|已机验 / 标准三项子集 / [核心盲审](Audit/FOUNDATIONS_BLIND.zh.md)通过|
+|01-ABC|L MultiplicationClassifyResult 末两定理|实同次 $d(6)=32$ 当且仅当所有最高系数非零的 33 维实向量均在三类主导输出并的闭包中。|`MultiplicationBudget.Classify32.dSix_eq_32_iff_three_charts`|01-D、薄代数片剔除见 `MultiplicationBudget.Classify32.cover_with_hypersurface`，各图保留 35 个实权重，未判定联合稠密|已机验 / 标准三项子集 / [核心盲审](Audit/FOUNDATIONS_BLIND.zh.md)通过|
+|01-J|L MultiplicationRank32Open 末定理|对每个保留形状，系数映射像是参数零点像的邻域。|`MultiplicationBudget.Rank32.all_coefficient_images_open`|三个模 101 的 Jacobian 单位证书、实提升与插值坐标。全 35 权重导数秩见 `MultiplicationBudget.Rank32.full_jacobian_rank`|已机验 / 标准三项子集 / [核心盲审](Audit/FOUNDATIONS_BLIND.zh.md)通过|
 
 ## 第 6 章，预算缺口的条件等价
 
@@ -136,3 +136,5 @@ P2 的 $n≥2$，实对称或复 Hermitian，实向量空间拓扑。有效输�
 [10-PS-1 至 10-PS-3](../StructureCompetition/Lean/Audit/PENCIL_SELECTION.zh.md) · R/G PENCIL-SELECTION 导言与 §4，`StructureCompetition.PencilSelection` 的 `individually_six`、`through_all`、`six_zero_iff` 给出非退化前缀下个体求值及 Grassmann 判据。15 模块含逐系数收敛接口、166 个显式目标，内核、公理、重放通过。一般铅笔的障碍不作为无条件前提。
 
 [10-X-1 至 10-X-3](../StructureCompetition/Lean/Audit/THREE_SHARED.zh.md) · R/G THREE-SHARED §§1、5。对所有 $m≥6$，`StructureCompetition.ThreeShared.dim_targets`、`individual`、`joint` 在原始多项式模型证明维数 $m+2$、每个目标有 m 门程序且存在一套 $m+1$ 门公共程序。4 源、55 项公开目标已编译、核对标准公理并重放。下界及两次独立复审另列。
+
+[01-SPEC](Spectra/README.zh.md) · R/M README 第 168–172 行和 53f90cfff7cc298c0101556d4853dc8b110cabbc 的 G REAL-SPECTRA-67 §1。命名空间 `MultiplicationBudget.Spectra`。任意域上对 0 至 6 门，`possible_iff` 将可能次数归约到六门允许表并给出显式单项式程序。实系数下 `through_twenty_eight`、`six_pointwise`、`open_iff`、`identity_free_iff`、`dense_iff`、`universal_iff` 和 `dense_minima` 联立六门逐次数谱、开像、稠密与 29、30、31 的最小稠密预算。32 次保留实稠密及逐点全覆盖两个判定。依赖 01-RD、GeneralChain、四倍次数构造及核心 01-30、01-31、01-J、01-D。11 个 Connections 和 15 个 RealDegrees 模块全部重建重放，再核 7 个本包模块的 90 个常量与 [47 条具名证明](Spectra/DECLARATIONS.tsv)。标准公理子集，[第三关](Audit/SPECTRA_REFEREE.zh.md)、[第四关](Audit/SPECTRA_BLIND.zh.md)均通过。

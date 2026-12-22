@@ -14,7 +14,7 @@ WSL Ubuntu 用户 nuodeng，~/mf25-4371/Lean 是专用编译副本。以 Windows
 
 第十五轮 chapter10b-lean.tar 的 SHA-256 为 8bbe109699accdff6c39b6efc164c966efec36e172517168cb3b0576d244bd86。主工程 350 模块、2,425 项打印和 6,837 项本地声明及 350 项重放通过。第九章已到 CubicDescent，第十章到 PencilSelection.Sequence 和 ThreeShared.Individual。下批合并 10-X 完整上下界与 09-BM 的锐性例。
 
-第一章 [RealDegrees](RealDegrees/README.zh.md) 已对 5 门 15–17、6 门 21–28 共 11 组精确目标完成严格编译和导入重放。逐次数汇总包 Spectra 已本地编译，按固定源码复建上游中。Generic32 正在移植 R 的共同开集、五重根切片、两条实分支、实因子下降。保留全部非零条件。
+第一章 [RealDegrees](RealDegrees/README.zh.md) 已对 5 门 15–17、6 门 21–28 共 11 组精确目标完成严格编译和导入重放。[逐次数汇总](Spectra/README.zh.md) 已从新目录复建重放 26 个依赖和本包 7 模块，并通过独立数学审查和盲审。Generic32 正在移植 R 的共同开集、五重根切片、两条实分支、实因子下降。保留全部非零条件。
 
 第十四轮 chapter10a-lean.tar 的 SHA-256 为 b61b9af46aecbc492e372772a7042ca8f6ef3804bac4c052e5dfd794b29790a0。主工程 297 模块、2,048 项公理打印、6,032 个本地常量及 297 项重放全部通过。[共享读出](../StructureCompetition/Lean/Audit/SHARED_READOUT_LIMIT.zh.md) 已到 Norms，[双实输入](../StructureCompetition/Lean/Audit/BINARY_MODE.zh.md) 首批止于 Completion、LargeOutput、Nearest。下一批审查其余局部至全局、奇方共轭及定量部分。第五章 [BudgetAsymptotics](BudgetAsymptotics/README.zh.md) 的 28 个模块和 1 个上游已复算通过，含长度三阶下界和真实矩形分块。TaperedConstruction 另在接具体门和整数排布。第十章 THREE-SHARED §§1、5 的逐目标与共享上界采用新恒等式，后续以保留全系数的投影极限证明共享下界。[第八章根式判号](../StructureCompetition/Lean/Audit/DYADIC_BLIND.zh.md) 已独立重放 95 个模块。
 
