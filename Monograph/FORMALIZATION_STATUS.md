@@ -1,6 +1,6 @@
 # 形式化实测记录
 
-本轮由 Grokbot 提交 ef465471 新建隔离工作树。十章尚未验收。先看 [命题台账](THEOREM_LEDGER.md)、[P2 分项表](../StructureCompetition/Lean/Audit/STATUS_SYMMETRIC.md)、[ABC 清单](ABC/README.md)、[增量稿](RESEARCH_DELTA.zh.md)。
+本轮由 Grokbot 提交 ef465471 新建隔离工作树。十章尚未验收。从本仓库运行 `python3 -IB Monograph/verify_snapshot.py` 可核对当前 Git 提交的源码与验收记录，也可追加本地提交号或树对象。该检查只读取 Git 对象并核对摘要、依赖、模块及公理清单。Lean 的实际重建与导入重放仍按各包命令执行。先看 [命题台账](THEOREM_LEDGER.md)、[P2 分项表](../StructureCompetition/Lean/Audit/STATUS_SYMMETRIC.md)、[ABC 清单](ABC/README.md)、[增量稿](RESEARCH_DELTA.zh.md)。
 
 ## WSL Ubuntu，2026-12-22，第十六轮，任意预算的共享成本下界、有限菜单与立方下降锐性
 
@@ -52,4 +52,6 @@ python3 verify.py --jobs 3 --replay --report /tmp/mf25-lean-audit.json
 
 [01-G、01-F、01-B2](Generic32/README.zh.md) 的 24 模块在核对原始 23 个 Git 对象后从空目录重建、重放，1,929 个常量的逐项依赖与公理记录摘要为 `53d6ccdf89bb20c026ee990f9fdcc0a525d8afd183c7d2fa1d18b4cf7c83e8c9`。524 条具名证明。
 
-[第五章递减宽度构造](TaperedConstruction/README.zh.md) 第二套私有构建重建并重放 11 个 Connections、24 个 BudgetAsymptotics 和 44 个本包模块。887 条逐项打印与常量公理扫描一致，257 条具名证明。第二套逐项记录 SHA-256 为 `60667f2399590c800ccaefae1656bb2f2c6c7b36e82c4336a812d2fe40126e40`。已完成[独立数学复审](Audit/TAPERED_CONSTRUCTION_REFEREE.zh.md)，独立盲审单列。
+[第五章递减宽度构造](TaperedConstruction/README.zh.md) 第二套私有构建重建并重放 11 个 Connections、24 个 BudgetAsymptotics 和 44 个本包模块。887 条逐项打印与常量公理扫描一致，257 条具名证明。第二套逐项记录 SHA-256 为 `60667f2399590c800ccaefae1656bb2f2c6c7b36e82c4336a812d2fe40126e40`。已完成[独立数学复审](Audit/TAPERED_CONSTRUCTION_REFEREE.zh.md)和[独立盲审](Audit/TAPERED_CONSTRUCTION_BLIND.zh.md)。具体分层电路与原文构造不同，核验范围是实精确覆盖和前向估计。
+
+[01-G、01-F、01-B2 独立重建](Audit/GENERIC32_BLIND.zh.md) 在私有目录复算全部 24 个模块，记录摘要相同。仓库根执行 `python3 -IB Monograph/Audit/recompute_generic32.py MatrixFormal` 可另验两条分支的系数行列式、采样行列式及指定切片球，还包括 36 个归一化回代样本。

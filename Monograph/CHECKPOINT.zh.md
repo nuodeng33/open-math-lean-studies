@@ -12,6 +12,8 @@ WSL Ubuntu 用户 nuodeng，~/mf25-4371/Lean 是专用编译副本。以 Windows
 
 ## 当前成果与下一个引理
 
+第一章 [Generic32](Audit/GENERIC32_BLIND.zh.md) 和第五章 [TaperedConstruction](Audit/TAPERED_CONSTRUCTION_BLIND.zh.md) 已独立复建并重放。指定研究版本的三行 32 次覆盖证书复跑在[第十二次增量](RESEARCH_DELTA.zh.md)另列。可在仓库根运行 `python3 -IB Monograph/verify_snapshot.py` 对照 Git 源文件和各个包的机器记录。
+
 [第五章递减宽度构造](TaperedConstruction/README.zh.md) 的 44 模块及 35 个上游已完成两次清洁重放，给出精确覆盖、常数 48 的前向界和实边界、代数边界的共同首项。反向从次数有界模型到无界中间次数的过渡须单独核对。
 
 第十六轮 chapter10c-lean.tar 的 SHA-256 为 070eae17578bd2cd66dc76b3c619d84b20f5f47cc09f89a338369fd81ccc013d。主工程 392 模块、2,728 项公理打印和 7,671 项本地声明及 392 项重放通过。[10-X](../StructureCompetition/Lean/Audit/THREE_SHARED.zh.md) 的任意预算结论已过四关，第三关独立核对实际乘积消元，第四关独立复建和重放 83 个模块。第九章已到 CubeWitness，第十章铅笔到 Sixth。下一批接双实输入稳定性、一般射影方向与两锥的二阶矩比较。

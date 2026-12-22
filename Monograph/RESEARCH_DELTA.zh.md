@@ -88,3 +88,14 @@
 - **01-RD、01-SPEC**　53f90cfff7cc298c0101556d4853dc8b110cabbc 的 REAL-SPECTRA-67.md。五门 15–17 和六门 21–28 的 [11 个真实程序](RealDegrees/README.zh.md) 已经机验。[逐次数总表](Spectra/README.zh.md) 已完成 0 至 6 门可能次数和六门实系数判别。七门 33–40、42 次精确、41 与 44 次开像和 43 次无内点暂只登记。
 - **03-W6、06-W7**　a576a0e10b61ce49e6af7d71ad3e4bd03a6c5583 的 WEAK-SIX、SCALAR-67、TWO-WEAK-7、ONE-ORDER-7。有限放宽候选须经过真实乘法检验。不同实分支上出现相反符号不足以判定某条分支过零。
 - **03-C6、06-C7**　bfe7be2166e30c48d77a2bcfe1cf2b30564ff84a 的 SIX-CIRCLE、SIX-ENDS、SEVEN-CIRCLE、SEVEN-ENDS、SEVEN-SPACING 与 STATUS-67.zh。六门两条已知实圈的外向有向贡献相反。其余端尚未排除，绕数与原有序图的复度需分别计数。六、七门最大值问题仍未由此解决。
+
+## 第十二次增量 · 截至 3a7c90a6b44c8d29c2166a5e65f51f15816b5f83
+
+相对 bfe7be21 共有 65 份文件变动。下列七门结果仅登记，不改已定的章节顺序。六门区间证书和脚本为定点复现，尚未给出相应的 Lean 端到端证明。
+
+- **03-BR**　30ecc07f467464e00f2db01c043dc1e6e1a5c58f 的 BOUNDED-READOUT.md 处理两条轴曲线的八种有界读出边界。有界对象是多项式 W 的系数向量，原有参数和操作数仍可逃逸。不能由此排除无界读出。
+- **06-44**　5a9b395edbc1c67b4f3b1cea6938fda8bb778499 的 ONE-SPECTRUM、POSITION-COUNTS、RAY-ESCAPE-7 和 WEAK-WALL 区分有限实位置、可校正位置与真实乘积。f638aebd9fbb05fc4c49516814a6b1e55ffff91f 的 NODE-JET-7、MARKED-CONORMAL-7 给结点处的标记检验。3a7c90a6 的 SEVEN-CONE-44、SEVEN-VOLUME 另给 44 次系数盒的局部构造和体积估计。
+- **03-B32**　212fb40e0bfa812fdffb38ebab54fd2b037855f9 的 B-CONE-32 和 B-CUBE-32 给首一中心化 32 次的真实六门充分条件。后续 [B-THREE-32](https://github.com/nuodeng33/open-math-lean-studies/blob/3a7c90a6b44c8d29c2166a5e65f51f15816b5f83/MultiplicationBudget/general-degree/B-THREE-32.md) 同时使用第 29、27、25 三行。第 29 行为零时给闭包结论。其他情形的候选缺口必须满足三个严格不等式，不能据此断言候选点均为漏点。
+- **03-V32**　同版 [SIX-VOLUME](https://github.com/nuodeng33/open-math-lean-studies/blob/3a7c90a6b44c8d29c2166a5e65f51f15816b5f83/MultiplicationBudget/general-degree/SIX-VOLUME.md) 的单位系数盒中，未覆盖体积占比上界为 $170783434253371/6578477405660160000$，精确覆盖占比超过 99.997403%。逐行权重和有理积分计算已复跑。此结果未排除同时缺口，亦未给复泛型次数的奇偶性。
+
+从 3a7c90a6 的 G 目录单独归档，在 Python 3、python-flint 0.9.0、SymPy 1.14.0 下启用断言运行 `bounded_readout`、`bounded_readout_check`、`b_cone`、`b_cone_check`、`b_cube`、`b_three`、`b_three_check.py caps-50.json`、`six_volume`。八份标准输出和四份随稿 replay 记录的对应区段逐字核对相同。两套三行检验均通过 16 个盒，复验的是指定程序和有理数值，尚需形式化误差包含、几何恢复及积分论证。
