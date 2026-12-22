@@ -20,8 +20,8 @@ MF-25 从 $1,X$ 起步，实线性组合免费，计非标量乘法，允许中�
 |03-R|R/G REFLECTION-RANK 导言、§4|特征零、32 次有序 B 反射束的一般偶目标上，每个仿射偶原像的九个活动奇列独立，加自由线性读出后奇秩为十。|待建|两次除法、例外关联维数及交集相容性，不含无穷远|未开始 / — / 待审|
 |04-B|R/G PAIR-CHARTS §§1–2、PAIR-B-BOUND §§1–3|任意固定紧集内首一中心化 (20,12) 对，在五门共同程序各自次数上限下，原始对距离 $j_B$ 满足 $cη≤j_B≤C√η$。$η$ 为原始留数绝对值加校正后式 (2) 前的圆周最小残差，常数在紧集上一致为正。|待建|校正第 15 系数、射影无穷点与逆构造|未开始 / — / 待审|
 |04-U|R/G DROP-UNION 导言、§3|若能以三类主导历史实际末 8 维空间族的紧并填充该降次球，则 B 的普通复次数为奇数。|待建|DROP-FLAG §§1–5、DROP-B §§1–4、相对 Euler 障碍，未肯定填充或奇偶性|未开始 / — / 待审|
-|05-T|R/G GENERAL-TAPERED 导言、§§1–5|存在常数 $C$ 使每个充分大的整数 $m$，每个次数至多 $m²−m²/(t+log₂ t)−Cm²/t²$ 的实多项式都能精确以至多 $m$ 门计算，$t=log₂m$。|待建|分层链、逆函数定理、预算与次数估计|未开始 / — / 待审|
-|05-D|R/G SECOND-TERM 式 (1)|无中间次数限制的实同次模型，$m→∞$ 时 $Δ(m)=m²/t−m²log₂(t)/t²+O(m²/t²)$。|待建|05-T 给亏损上界，反向需独立输出与抽样链|未开始 / — / 待审|
+|05-T|R/G GENERAL-TAPERED 导言、§§1–5|存在常数 $C$ 使每个充分大的整数 $m$，每个次数至多 $m²−m²/(t+log₂ t)−Cm²/t²$ 的实多项式都能精确以至多 $m$ 门计算，$t=log₂m$。|`MultiplicationBudget.TaperedConstruction.exact_through`|分层链、逆函数定理、预算与次数估计，C=48|核验重放 / 标准三项 / [三审](Audit/TAPERED_CONSTRUCTION_REFEREE.zh.md)通过|
+|05-D|R/G SECOND-TERM 式 (1)|无中间次数限制的实同次模型，$m→∞$ 时 $Δ(m)=m²/t−m²log₂(t)/t²+O(m²/t²)$。|`MultiplicationBudget.TaperedConstruction.two_term_iff_reverse`|05-T 给亏损上界，反向需独立输出与抽样链|前向与等价已机验 / 标准三项 / 原始反向待证|
 |05-R|R/G SEGMENT-TRANSFER 导言及 R/G README|同模型 $liminf_{m→∞}(m²/Δ(m)−t−log₂ t)>0.61$。|待建|TRANSFER-FRONT §§1–2、全长链及 $R≤d(m)$，余项极限未定|未开始 / — / 待审|
 |05-K|R/G KHAN-SIEVE 导言、§4|任意 $m≥10$ 且 $r≥m(m−1)$，同次可达集上有非零有理多项式恒等式，从而 $d(m)<m(m−1)$。|待建|Khan 计数法与本稿加强，10–13 门整数筛完整性和可靠性待证|未开始 / — / 待审|
 |01-T|L Taylor32Target:7、Taylor32Cost:18 起|实指数函数在 0 处截到 32 次的 Taylor 多项式最小乘法成本为 6。|`MultiplicationBudget.Taylor32.exact_cost`|归一化、严格区间证书、六门构造和五门下界|已机验 / 标准三项子集 / [核心盲审](Audit/FOUNDATIONS_BLIND.zh.md)通过|
@@ -148,3 +148,5 @@ P2 的 $n≥2$，实对称或复 Hermitian，实向量空间拓扑。有效输�
 05-SEG、05-QB 的[第三关](Audit/BUDGET_ASYMPTOTICS_REFEREE.zh.md)及[第四关](Audit/BUDGET_ASYMPTOTICS_BLIND.zh.md)已通过，05-R 的布线前提仍保留。
 
 [01-G、01-F、01-B2](Generic32/README.zh.md) · R/M README 第 25–83 行、R/MatrixFormal 的 23 份原始 Lean。命名空间 `MultiplicationBudget`。在 01-ABC 的三个真实图上，`GenericExact.common_open_decides` 给同一个非空主开集上的判定等价，`FivefoldSlice.dSix_eq_32_iff_principal_slice` 与 `dSix_eq_30_iff_relative_fivefold_hole` 处理 28 参数切片。`FivefoldWitness.no_square16_certificate` 排除特定中心及半径的 SOS 证书。`Degree32BGeneric.generic_exact_B` 和 `TwoRationalBranches.two_actual_wires` 给中心化 B 的正则判据与整片邻域内两套不同实程序。A、C 的 `SwapParity.generic_even` 与 B 的奇偶性分开。另见[独立审查](Audit/GENERIC32_REFEREE.zh.md)。24 模块、1,929 个常量、[524 条具名证明](Generic32/DECLARATIONS.tsv)通过内核、标准三公理与导入重放。
+
+[05-T、05-D 正向与首项](TaperedConstruction/README.zh.md) · R/G GENERAL-TAPERED、SECOND-TERM 式 (1)。命名空间 `MultiplicationBudget.TaperedConstruction`。真实 1、X 初始程序经分层微分、重叠行消元、校正和取整推出 `capped_through` 和 `expanded_deficit`。各充分大的 m，令 $T=\log_2m,V=\log_2T$，则 $0<m^2-d(m)≤m^2/(T+V)+48m^2/T^2$。实同次与代数边界均与 $m^2$ 渐近等价。`forward` 和三项 `iff_reverse` 把缺项归结为原始反向。35 个上游与 44 个本包模块通过空目录核验重放，[257 条具名证明](TaperedConstruction/DECLARATIONS.tsv)，本包 887 个常量均限于标准三公理。

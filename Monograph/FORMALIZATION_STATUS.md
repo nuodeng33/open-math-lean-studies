@@ -51,3 +51,5 @@ python3 verify.py --jobs 3 --replay --report /tmp/mf25-lean-audit.json
 [10-X](../StructureCompetition/Lean/Audit/THREE_SHARED.zh.md) 在 R/G THREE-SHARED §5 所指的实际空间上完成。独立[第三关](../StructureCompetition/Lean/Audit/THREE_SHARED_REFEREE.zh.md)与[第四关](../StructureCompetition/Lean/Audit/THREE_SHARED_BLIND.zh.md)均通过。后者复建 Nested 的导入闭包 83 个模块，逐项重放并核对 1,857 项常量和 737 条具名打印。该范围含 20 个 ThreeShared 模块及其 172 个公开目标。第十六轮的整包审核另外包括 58 个 BinaryMode 模块与 34 个 PencilSelection 模块。
 
 [01-G、01-F、01-B2](Generic32/README.zh.md) 的 24 模块在核对原始 23 个 Git 对象后从空目录重建、重放，1,929 个常量的逐项依赖与公理记录摘要为 `53d6ccdf89bb20c026ee990f9fdcc0a525d8afd183c7d2fa1d18b4cf7c83e8c9`。524 条具名证明。
+
+[第五章递减宽度构造](TaperedConstruction/README.zh.md) 第二套私有构建重建并重放 11 个 Connections、24 个 BudgetAsymptotics 和 44 个本包模块。887 条逐项打印与常量公理扫描一致，257 条具名证明。第二套逐项记录 SHA-256 为 `60667f2399590c800ccaefae1656bb2f2c6c7b36e82c4336a812d2fe40126e40`。已完成[独立数学复审](Audit/TAPERED_CONSTRUCTION_REFEREE.zh.md)，独立盲审单列。
