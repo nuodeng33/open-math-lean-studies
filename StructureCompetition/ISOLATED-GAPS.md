@@ -111,7 +111,9 @@ dilation merely changes the sign of the real cube root used
 to normalize $\beta$. On the zero slice the stated choices
 transform by their weights. These rules define semialgebraic
 sets by polynomial operations and projection. Finally allow
-every extension in §§3–4.
+every extension in §§3–4. Form the extensions of actual states
+before closing the output sets. A drop in a Grassmann limit
+is not a new free multiplication operand.
 
 ## 2. The open miss and compensation
 
@@ -389,6 +391,45 @@ on their exteriors also do not suffice. This is a comparison
 with the geometric properties of
 [PLANE-GAPS](../MultiplicationBudget/general-degree/PLANE-GAPS.md),
 not an identification of the families.
+
+The slope conclusion can include **every** fixed high block.
+For this stronger version also allow $B_t$ with $t=\alpha s$,
+$s>|\beta|^{1/3}$, in centered monic coordinates before the
+third-drop normalization. Use the new output relation
+$$
+              Y_3-\alpha s Y_4=\mu s^2 Y_5+\lambda s^{53}
+$$
+with $\alpha,\mu\in\{-1,1\}$ and
+$\lambda\in\{-3,-2,-1,1,2,3\}$. All other coordinates are free.
+This is again a family with the full old readouts and finitely
+many choices at a generic target. More explicitly, choose the
+representative with old pivot coefficients zero and prescribe
+the cubic by this formula. The full old readout preserves it.
+The weights give signed dilation invariance, with the sign of
+$\alpha$ and $\lambda$ reversed under input reflection. It
+misses an entire neighborhood of the previous candidate miss:
+there $\beta$ is near one and the last term dominates the
+other three uniformly for all admissible $s$.
+
+Fix all higher coordinates and put
+$R=\max(|Y_3|^{1/53},|Y_4|^{1/52},|Y_5|^{1/51})$.
+For $R>0$ and each $\alpha$ at least one of $s=R/4,R/2$ satisfies
+$$
+                |Y_3-\alpha sY_4|+s^2|Y_5|>3s^{53}.
+$$
+Indeed division by $R^{53}$ and failure at both points would
+bound $|Y_4|/R^{52}$ by $24/2^{53}$, and then both other
+normalized entries strictly below one. For large $R$ the two
+test scales are admissible. Choose $\mu$ to get the indicated
+sum as the absolute value of the left side after moving the
+$Y_5$ term over. Choose the sign of $\lambda$ accordingly.
+Each of the three magnitudes gives a positive root at or above
+the chosen scale by comparison at infinity. A multiple root
+would satisfy $53Y_3=52\alpha sY_4+51\mu s^2Y_5$.
+That nonzero quadratic or lower-degree polynomial in $s$
+can rule out at most two magnitudes. Hence at least one root
+is simple, giving a regular inverse in the model for each
+slope sign even at $\beta=0$.
 
 ### Genuine full-dimensional families with unrestricted prefix data
 
