@@ -3,6 +3,18 @@
 We use the [catalog's real same-degree Euclidean model](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-functions-and-stability/MF-25/README.md).
 Write $\Delta(m)=m^2-d(m)$. A lower bound on $\Delta$ is an obstruction to approximation. An upper bound on $\Delta$ here comes from exact real evaluation.
 
+## The real boundary at six, seven and eight products
+
+[Typical minimum costs](TYPICAL-COST.md) isolate the three possible
+extra costs. [Worst approximation on the unit sphere](WORST-ERROR.md)
+gives their equivalent zero-error tests, including all lower-degree
+limits. At a positive maximum there are
+[balanced contacts of different real readout spaces](WORST-CONTACT.md).
+[One binary choice about the first four spaces](PREFIX-GAME.md) has
+a strict order-of-play inequality within each of four histories.
+The corresponding inequality for the coarse degree histories
+and the three gap implications are open.
+
 ## Exact degrees at a fixed budget
 
 The main question is the exact real same-degree boundary for arbitrary

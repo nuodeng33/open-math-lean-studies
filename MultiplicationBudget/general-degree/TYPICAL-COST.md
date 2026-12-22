@@ -24,6 +24,11 @@ of the low image for a uniform rational descent.
 [Signed cuts of the marking curve](MARK-CUTS-44.md) test all genuine
 seven-gate inverses, including pairs on a single component.
 
+The [worst-error formulation](WORST-ERROR.md) retains real limits and
+locates [balanced nearest contacts](WORST-CONTACT.md) in a positive gap.
+The [prefix comparison](PREFIX-GAME.md) proves a strict decision-order
+inequality within each of four individual histories.
+
 ## 1. The two ends of the typical set
 
 Write $\Pi_r=\mathbb R[X]_{\le r}$ and
