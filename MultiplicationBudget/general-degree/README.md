@@ -24,6 +24,11 @@ occur simultaneously in the real seven-product limit of history
 centered of degree seven and $f\in\Pi_{11}$, and a full fifth-entry
 band at ordinary centers even with unbounded fourth-root shifts.
 An independent check uses the 23 unreduced equations.
+[Two determinant tests](TWO-MINORS-56.md) use only eight
+triangular coordinates of a general target. With the stated
+real sign they give the entire remaining affine fiber. One
+consequence is $(S^2+F)^4+\Pi_{39}$ for every centered monic
+seven $S$ and arbitrary $F\in\Pi_4$.
 
 [Typical minimum costs](TYPICAL-COST.md) isolate the three possible
 extra costs. [Worst approximation on the unit sphere](WORST-ERROR.md)
@@ -326,6 +331,11 @@ occur simultaneously in the real seven-product limit of history
 centered of degree seven and $f\in\Pi_{11}$, and a full fifth-entry
 band at ordinary centers even with unbounded fourth-root shifts.
 An independent check uses the 23 unreduced equations.
+[Two determinant tests](TWO-MINORS-56.md) use only eight
+triangular coordinates of a general target. With the stated
+real sign they give the entire remaining affine fiber. One
+consequence is $(S^2+F)^4+\Pi_{39}$ for every centered monic
+seven $S$ and arbitrary $F\in\Pi_4$.
 
 [Typical minimum costs](TYPICAL-COST.md) identify the largest
 cost seen on an open set at each boundary degree with the least
