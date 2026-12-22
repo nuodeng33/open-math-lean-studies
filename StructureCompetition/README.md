@@ -28,6 +28,10 @@ variable parameters is part of the model.
   classifies all local worst targets of the full real tensor problem
   in size $m\times n\times 2$. It gives a sharp cubic improvement
   away from the optimizing set and a distance bound near that set.
+* [Homogeneous maps of the plane](ANGULAR.md) gives a necessary and
+  sufficient angular test and a least-degree sextic. Its products
+  give a [weighted cube problem](WEIGHTED-CUBE.md) with exponentially
+  many necessary strategies at exact coverage.
 * [Proof and review ledger](AUDIT.md) records dependencies, review limits
   and open questions.
 

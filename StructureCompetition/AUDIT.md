@@ -117,3 +117,22 @@ the two sharp orders in §§5–6. The exact script verifies only the
 explicit examples. The theorem concerns the norm ratio on the
 whole nonzero tensor space, with **no symmetry restriction**.
 The local question with symmetric tensors is a separate problem.
+
+## 2026-12-22. A proper homogeneous system
+
+[ANGULAR](ANGULAR.md) uses STABLE-CORE. The only candidate in the
+plane has zero winding and angular range exactly one turn.
+The explicit sextic, its exact error and its lower degree obstruction
+were independently checked by factorization and ordinary
+differentiation. The original coefficient perturbation can retain
+branches even when the minimum over presentations becomes zero.
+[WEIGHTED-CUBE](WEIGHTED-CUBE.md) passes to products. We rederived
+the distance identity, reviewed the fourth moments and finite-vertex
+union bound, and compared the geometry to Kondo et al., Eq. (186).
+The decoder restriction matters. The explicit logarithmic upper
+term improves the specific cited construction, with no optimality
+claim. The first shell test generator included the zero vector in
+dimension two, outside the sign lemma. It now uses strictly positive
+square indices and checks nonvanishing. [Reproduction](check-angular.txt)
+passed on all 90 valid tests. The general proof uses no sampling
+assumption.
