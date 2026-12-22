@@ -62,6 +62,12 @@ The [degree-eight analysis](BALANCE-44.md) and its
 [singular case](SMALL-44.md) leave the limiting direction of a
 divergent readout in the span of the four free rows when the
 prefix is bounded.
+The [outer root scale](LOW-READOUT-44.md),
+[exclusion of the tenfold orbits](TEN-ORBIT-44.md) and
+[second scale](SECOND-SCALE-44.md) leave two possible ordinary
+quartic directions modulo constants. The constant case remains open.
+The [independent calculations](READOUT-AUDIT-44.md) use exact
+ranks and coprime monic factor lifting.
 An actual separating patch has yet to be established.
 
 [A whole hypersurface at 44](QUARTIC-WALL-44.md) lies in the real

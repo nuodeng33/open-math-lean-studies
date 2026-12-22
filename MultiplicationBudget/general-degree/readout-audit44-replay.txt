@@ -1,0 +1,31 @@
+$ python -B readout_odd44.py
+Coprime modular pairs and residual rank three at all ten placements checked
+Real ten-orbit rows checked at j=2, c=2
+PASS
+exit 0
+
+$ python -B readout_direct44.py
+Rank 2790 rows 4064 columns 2800 mod 65521
+Rational tail 4064 962
+Nullity upper and lower bounds 10 10
+All monomials divisible by a^3 vanish at weight 25
+Rank 674 rows 1381 columns 680 mod 65521
+Rational tail 1381 200
+Nullity upper and lower bounds 6 6
+After setting a=0, all monomials divisible by b^2 vanish at weight 32
+Final pivots checked in the two remaining cases
+PASS
+exit 0
+
+$ python -B orbit_lift44.py
+Coprime factorization lifted through t^17 and all four log rows checked
+Free high coefficients, both residue tests and the seventeenth-row pivot checked
+All limiting pencil coefficients checked. Slopes of A_F and M_3 are 4 and 2*l-alpha
+PASS
+exit 0
+
+$ python -B readout_lift44.py
+Octic first. Direct high rows 22,21,18,17 and the quartic conormal term checked.
+Twelve first. Direct quartic log drops and the residue 3*u*v*D^2/16 checked.
+PASS
+exit 0
