@@ -126,6 +126,16 @@ real tangencies of the high projection. Near each general
 tangency the two histories 48 and 54 suffice, and on one
 side a single connected family in 54 covers all low pairs.
 
+[Signs on real parameter curves](TILT-WINDING-56.md) restrict
+missing intervals by following the whole curve through infinity.
+[Two passages in 57](VERTICAL-57.md) and
+[a restriction on 56](VERTICAL-56.md) treat vertical limits.
+[The common vertical plane](VERTICAL-FIRST.md) of 54 and 57
+has an entire covered strip even with unbounded cubic and fifth
+coefficients. [Four more directions from 48](VERTICAL-48.md)
+give two distinct realizations throughout the noncentral strip.
+This applies over the high blocks admitting the indicated chart.
+
 A [second-derivative test](SECOND-JET.md) uses three independently
 chosen scalar responses to a motion of a 44 target. It measures
 the joint six-product cost on ordinary guarded data, even though
