@@ -1,0 +1,14 @@
+$ node double_pole44.js
+{
+  high: [ 23, 0, 821 ],
+  det: 156,
+  minor: [ [ 349, 542, 425 ], [ 630, 928, 778 ], [ 685, 127, 612 ] ],
+  minorDet: 794
+}
+exit 0
+
+$ python -B double_pole44_check.py
+mod 1009 high entries [23, 0, 821]
+det 156 inverse block [[349, 542, 425], [630, 928, 778], [685, 127, 612]] block det 794
+fixed-high determinant 766 PASS
+exit 0
