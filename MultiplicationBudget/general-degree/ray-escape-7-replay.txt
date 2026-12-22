@@ -1,0 +1,25 @@
+$ python -B ray_rank.py
+s_OX [('D', (826, 43)), ('E', (966, 43)), ('L', (32, 43)), ('R', (886, 43))]
+s_OF [('D', (551, 43)), ('E', (854, 43)), ('L', (521, 43)), ('R', (123, 43))]
+s_OY [('D', (421, 43)), ('E', (421, 43)), ('R', (421, 43))]
+s_FF [('D', (403, 43)), ('E', (968, 43)), ('L', (617, 43)), ('R', (593, 43))]
+s_ZZ [('D', (911, 43))]
+s_OZ [('L', (638, 43))]
+two [('E', (283, 43)), ('L', (257, 43))]
+zero [('D', (409, 43)), ('E', (792, 43)), ('L', (595, 43))]
+null [('E', (203, 43))]
+tangent [('D', (19, 43))]
+parallel [('D', (11, 43))]
+escape [('E', (461, 43))]
+vanish [('E', (487, 43))]
+cone [('E', (387, 43))]
+PASS
+exit 0
+
+$ python -B secant_checks.py
+projected resultant [1536, 4224, 13712, 11112, 16501, 1297, 16768, -12516, -3776, 2208] simple and coprime to p,a
+two finite lifts and transverse determinant PASS
+cone secants PASS
+cubic reciprocal escape PASS
+PASS
+exit 0

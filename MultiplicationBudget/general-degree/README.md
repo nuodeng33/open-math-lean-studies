@@ -31,6 +31,14 @@ lists on two prescribed head coefficients. At seven products
 [the order test](ONE-ORDER-7.md) uses a single actual product
 mark on the weak surface, keeping the two positions distinct.
 
+[Bounded weak pencils at degree 44](RAY-ESCAPE-7.md) distinguish
+separated and merging positions on the eight rays. The
+[real position counts](WEAK-WALL.md) with zero or [one actual mark](ONE-SPECTRUM.md)
+occur at every large prescribed octic head of either sign, for every
+target. With [two actual marks](POSITION-COUNTS.md) all eight counts
+occur at the same target throughout two explicit open neighborhoods.
+Counting correctable positions alone cannot distinguish these cases.
+
 [Degree by degree at six and seven products](REAL-SPECTRA-67.md).
 At six, every real target of each positive degree through 28 and of
 degree 30 can be evaluated exactly. At seven this holds through 40
