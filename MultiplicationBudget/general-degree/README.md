@@ -29,6 +29,11 @@ triangular coordinates of a general target. With the stated
 real sign they give the entire remaining affine fiber. One
 consequence is $(S^2+F)^4+\Pi_{39}$ for every centered monic
 seven $S$ and arbitrary $F\in\Pi_4$.
+[One determinant now suffices](ONE-MINOR-56.md) by coupling
+the two scales. The whole locus $A_6 C_{12}=A_5 C_{13}$
+is covered in 48, including all $S^8+\Pi_{46}$ and $W^2+\Pi_{25}$
+for monic bases of degrees 7 and 28. This leaves nonzero
+determinants of both signs to consider.
 
 [Typical minimum costs](TYPICAL-COST.md) isolate the three possible
 extra costs. [Worst approximation on the unit sphere](WORST-ERROR.md)
@@ -336,6 +341,11 @@ triangular coordinates of a general target. With the stated
 real sign they give the entire remaining affine fiber. One
 consequence is $(S^2+F)^4+\Pi_{39}$ for every centered monic
 seven $S$ and arbitrary $F\in\Pi_4$.
+[One determinant now suffices](ONE-MINOR-56.md) by coupling
+the two scales. The whole locus $A_6 C_{12}=A_5 C_{13}$
+is covered in 48, including all $S^8+\Pi_{46}$ and $W^2+\Pi_{25}$
+for monic bases of degrees 7 and 28. This leaves nonzero
+determinants of both signs to consider.
 
 [Typical minimum costs](TYPICAL-COST.md) identify the largest
 cost seen on an open set at each boundary degree with the least
