@@ -1,0 +1,11 @@
+MF-01: m=0, delta=1/2, p=1
+score 10*z0**2 + 95*z1**2/16 - 15*z1 + 10 d,L 3 9
+crest, monic x + (-10/19)
+accepted minimum to power 1 = 45/76 tests 20
+estimate sqrt(45/76), exact optimum 1/3
+score (x**2 + 1)**2 + 1 d,L 7 7 crest, monic x^3 + (-4)*x^2 + 5*x + (-2)
+accepted minimum to power 1 = 35/16 tests 96
+score (x**2 - 1)**2 + 1 d,L 7 7 crest, monic x^3 + (-4)*x^2 + 5*x + (-2)
+accepted minimum to power 1 = 35/32 tests 96
+unattained minimum: d,L 7 49 monic crest (x-2)*(x-1)^10, crest only
+PASS
