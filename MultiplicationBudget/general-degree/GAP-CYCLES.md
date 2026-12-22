@@ -19,7 +19,7 @@ into the next open gap, then **all budgets on the cycle are full**.
 Two extensions will be useful.
 
 1. One may require membership only in the closure of the next gap
-   if the first five descending rows together have rank five and
+   if the first five descending rows have Jacobian rank five in monic coordinates and
    the first three still satisfy the stated hypothesis.
 2. It suffices that each map transport a dense subset of the gap
    in this latter version. More generally it suffices that it
@@ -150,3 +150,40 @@ each open gap maps into the complement of that interior, which
 is exactly $B$ on the monic chart. This statement concerns a
 whole union. It does not say every point of the open piece has
 a regular inverse in some one specified history.
+
+## 4. Removing the triangular hypothesis
+
+For transport of the actual open gaps it suffices throughout the
+cycle to assume only that the monic coefficient maps carry the
+first entry $x_1$ to a fixed nonconstant affine function of $x_1$.
+All other entries, **including the second and third**, are free.
+Normalize each first row to $y_1=x_1$. If there is a nonempty
+gap, the entire maps $C_s$ in §2 preserve the open gap. The
+[compression theorem](ASCENDING-COMPRESSION.md) at 32 now gives
+(3) without imposing (1) on the individual arrows. The proof of
+(4) needed only the first entry. The same contradiction follows.
+
+For a two-map cycle at 32 and 44 there is a version with **no**
+leading-block or triangular restriction. Use full linear maps
+on coefficient vectors taking each nonempty exact-degree gap into
+the next one, allowing any nonzero leading coefficients. It
+suffices that the rank of the composition on $\Pi_{32}$ be 33.
+Indeed each map takes $\Pi_4$ into $\Pi_4$ by exactly the argument
+of §1 of the compression theorem using the open quartic tails
+at these two degrees. That argument works between either pair
+of degrees. The exponent of the ratio excluding a nonzero leading
+functional on $\Pi_4$ is now the input degree minus four.
+The restriction of each map to $\Pi_4$ is consequently invertible.
+Thus the resulting quartic slope cannot be constant under
+translations, since a fixed centered quartic and $\Pi_2$ would
+give only four dimensions. Formula (2) there forces the leading
+functional to be a multiple of the input leading functional and
+the center to be a nonconstant affine function of the input center.
+Normalize them and apply the preceding paragraph.
+
+Hence if both gaps exist, any full linear pair sending the open
+gaps into one another must lose rank on the round trip. This
+does not apply to arbitrary correspondences or to a bare comparison
+of the two global maxima. The rank assertion has only been used
+at full rank. When transporting a gap out of 56, the quartic-tail
+step cannot be assumed since those low gaps are bounded.
