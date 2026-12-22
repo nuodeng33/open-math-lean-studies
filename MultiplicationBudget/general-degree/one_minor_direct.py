@@ -114,7 +114,7 @@ def system(x):
     return f, Mat(rows).transpose()
 
 
-def proof(raw):
+def proof(raw, *, angular=False):
     x = propose(raw)
     for _ in range(4):
         f, J = system(x)
@@ -148,6 +148,8 @@ def proof(raw):
         if a * b2 < 0
         else (1, sign(mu * csg - 1), sign(rho * a))
     )
+    if angular:
+        return flags[:2] + (sign(rho),)
     print("lambda, Gamma, mu, rho", *[float(k) for k in (a, b2, g, h, mu, rho)], flags)
     return flags
 

@@ -39,6 +39,9 @@ give two-sided coverage near a dense relative open subset
 of that hypersurface. The same high neighborhood works for
 the [whole four-dimensional low fiber](ONE-MINOR-56.md#8-a-common-neighborhood-for-all-four-low-coefficients),
 even at some critical scalar values.
+[Uniform large shifts](ONE-ANGULAR-56.md) keep a common
+normal neighborhood over an unbounded two-dimensional
+family and allow 22 further varying coefficients.
 [A different simultaneous limit](H7-TWIN-56.md) reaches
 nonzero determinants. At fixed entries through row 21 its
 test covers a line in rows 20 and 19 with every lower row
@@ -361,6 +364,9 @@ give two-sided coverage near a dense relative open subset
 of that hypersurface. The same high neighborhood works for
 the [whole four-dimensional low fiber](ONE-MINOR-56.md#8-a-common-neighborhood-for-all-four-low-coefficients),
 even at some critical scalar values.
+[Uniform large shifts](ONE-ANGULAR-56.md) keep a common
+normal neighborhood over an unbounded two-dimensional
+family and allow 22 further varying coefficients.
 [A different simultaneous limit](H7-TWIN-56.md) reaches
 nonzero determinants. At fixed entries through row 21 its
 test covers a line in rows 20 and 19 with every lower row
