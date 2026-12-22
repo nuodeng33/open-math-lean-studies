@@ -8,6 +8,10 @@ quotient maps against this definition. A stronger
 arbitrary remainder after the lower target has been fixed.
 A [single explicit divisor](UNIVERSAL-DIVISOR.md) gives a compatible
 comparison at all three budgets with the quantifiers in its §1.
+[Translation on every source orbit](ORBIT-FIBERS.md) works for all
+fixed divisors, both directions and every real input. [The selected
+upper inverses](ODD-PREFIX-SEPARATION.md) separate from all general
+lower prefixes even for an expanding ball of remainders.
 [Simultaneous division](QUOTIENT-TOWER.md) determines how much
 algebraic inverse information is shared by fixed quotients.
 [Real separation for lists](REAL-QUOTIENTS.md) treats actual costs and
