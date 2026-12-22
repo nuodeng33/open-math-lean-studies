@@ -7,6 +7,13 @@ Write $\Delta(m)=m^2-d(m)$. A lower bound on $\Delta$ is an obstruction to appro
 
 [六门与七门实稠密性的独立判定](STATUS-67.zh.md) is a short guide in Chinese.
 
+[Two arbitrary cubic-layer slots](CUBIC-PAIRS-67.md) covers
+every pair of lower slots, even at unequal weights, on 313 and
+2,286 closed intervals at degrees 32 and 44. The ordinary programs
+can cover an entire real cubic line with a uniform perturbation
+radius. At six this includes both exact intervals missed by the
+restricted limits below. See the [integer checks](cubic_pairs.py).
+
 [Exact real windows for two six-product limits](QUARTIC-WINDOWS-32.md)
 handles the singular conic and arbitrary labels. For one family the
 gap has an endpoint of algebraic degree 17. Another family has a
