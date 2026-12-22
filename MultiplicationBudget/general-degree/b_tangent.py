@@ -81,7 +81,7 @@ def raw(z, sg):
     )
 
 
-def verify(rec, sg, p, eps):
+def verify(rec, sg, p, eps, equation=raw):
     x = [arb(i) / 10**18 for i in rec["x"]]
     w = [arb(i) / 10**19 for i in rec["w"]]
     T = (
@@ -96,7 +96,7 @@ def verify(rec, sg, p, eps):
     J = []
     for k in range(38):
         u = [arb_poly([a, int(i == k)]) for i, a in enumerate(z)]
-        J.append([v[1] for v in raw(u, sg)])
+        J.append([v[1] for v in equation(u, sg)])
     J0 = Mat(J[:12]).transpose()
     B = (J0 * T).inv().mid()
     assert 0 not in B.det()
@@ -110,7 +110,7 @@ def verify(rec, sg, p, eps):
     for j in range(26):
         V[12 + j, 12 + j] = eps[j]
     z = [Model(a, Mat([row])) for a, row in zip(z, V.tolist(), strict=True)]
-    f = raw(z, sg)
+    f = equation(z, sg)
     r = []
     for i in range(12):
         row = Mat(1, 38)

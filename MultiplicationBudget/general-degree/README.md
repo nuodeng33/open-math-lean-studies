@@ -17,6 +17,12 @@ coefficient boxes the certified exact volume fractions exceed
 can still have interior. See also the [two-row estimate at 32](B-CUBE-32.md)
 and [the translated even-variable chart](B-CONE-32.md).
 
+[Four odd rows at 32](B-FOUR-32.md) allow arbitrary simultaneous
+coefficients of degrees 23, 25 and 27 under a condition on row 29 and
+the other 23 active entries. The [support theorem](SURFACE-32.md)
+restricts where a connected component of a possible real gap can end.
+These two statements only concern six products.
+
 [Real circles at 32](SIX-CIRCLE.md) give two opposite oriented
 contributions. [Separate counts on the correction axes](SIX-ENDS.md)
 prevent a cancellation between the known ends alone if B has no

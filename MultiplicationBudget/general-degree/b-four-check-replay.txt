@@ -1,0 +1,12 @@
+$ python -B b_four_physical.py b-four-seeds.json
+758 physical substitutions and all 12 residuals passed
+exit 0
+
+$ python -B b_four_check.py b-four-seeds.json
+Partition, shift coefficients and central bound 7846444863/65536 PASS
+face 0 count 24 positive t 6 max ratio [0.990190044049 +/- 2.52e-13] min abs(t) [0.1279837862 +/- 1.06e-11]
+face 1 count 8 positive t 4 max ratio [0.922354390346 +/- 2.14e-13] min abs(t) [0.1137160092 +/- 1.99e-11]
+face 2 count 406 positive t 38 max ratio [0.992565840398 +/- 2.12e-13] min abs(t) [0.4753874727 +/- 1.63e-11]
+face 3 count 320 positive t 282 max ratio [0.992897875621 +/- 2.71e-13] min abs(t) [0.3518295393 +/- 4.75e-11]
+PASS
+exit 0

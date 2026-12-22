@@ -1,0 +1,13 @@
+$ python -B a_pressure6.py
+A 50 rational chart inversions, ten-planes, three-planes and control derivatives PASS
+exit 0
+
+$ python -B bc_affine6.py
+B 100 rational five-plane tests and exact physical-coordinate affinities PASS
+C 100 rational five-plane tests and exact physical-coordinate affinities PASS
+exit 0
+
+$ python -B a_pair6.py
+both leading coefficients small | 128 pairs | 600 matched velocities | PASS
+second leading coefficient bounded below | 32 pairs | 96 matched velocities | PASS
+exit 0
