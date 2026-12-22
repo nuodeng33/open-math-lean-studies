@@ -24,7 +24,10 @@ coefficients independently in the A closure. See the
 [plane audit](PLANE-LOSSES-32-AUDIT.md), [five-line count](VERTICAL-LINES-32.md),
 [fixed-prefix sharpness](VERTICAL-AUDIT-32.md),
 [one-dimensional tests](EVERY-LINE-32.md) and
-[additional directions](HIGH-LOSSES-32.md).
+[additional directions](HIGH-LOSSES-32.md). When the highest change
+is at degree 25, [intersection length and signed tests](LOSS-SEVEN-32.md)
+cover further lines with eleven linear conditions. See the
+[independent signed and multiplicity audit](LOSS-SEVEN-32-AUDIT.md).
 
 [Squares of quartic compositions](SQUARE-CENTERS-32.md) reduces the
 possible exceptions at 32 to six parameters modulo the four free
