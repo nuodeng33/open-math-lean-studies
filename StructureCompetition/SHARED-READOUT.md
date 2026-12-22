@@ -168,3 +168,13 @@ upper bound. The example proves no strict inequality between A, B
 and C as history labels, nor between representations in a model
 which already allows the readout space itself to vary after seeing
 the input.
+
+## 4. Strictness at every budget
+
+[An explicit nested sequence](../MultiplicationBudget/general-degree/THREE-SHARED.md#5-a-nested-example-for-every-budget-with-exact-individual-outputs)
+gives one target space of dimension $m+2$ for **each** $m\ge6$.
+Every member is exactly attainable with $m$ products. For a fixed
+readout space even closure requires $m+1$ products. Thus $w_*=0$
+and $w_k>0$ at each finite $k$ for the $m$-product model.
+At $m=6$ use (1) as well. The spanning condition in §1 has not
+been assumed for the subsequent members of the sequence.
