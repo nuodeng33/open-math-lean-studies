@@ -1,5 +1,5 @@
 module
 
-public import SignBudget.Main
+public import SignBudget.SharpFour
 public import SignBudget.RateInterval
 public import SignBudget.Concrete

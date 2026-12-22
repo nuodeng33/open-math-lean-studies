@@ -1,8 +1,8 @@
-Library, audit and Lake inputs (UTF-8, LF), SHA-256 e025ea376dd953370cea0df0c0c03949e115cec7e7ae514f1e8cf5ed1ce5fbb8
-Import closure and source scan passed for 75 library files and the entry point
+Library, audit and Lake inputs (UTF-8, LF), SHA-256 d224e65331ae8a863bf6696654a7e46b54b089091c2b44fa8f87c173590195e0
+Import closure and source scan passed for 101 library files and the entry point
 Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
 Lake version 5.0.0-src+6be762c (Lean version 4.37.1)
-Build completed successfully (6921 jobs).
+Build completed successfully (6973 jobs).
 mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
 plausible a8bf4891aaf66ddc65658bd750547a9bf92d24e9
 LeanSearchClient bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c
@@ -118,7 +118,26 @@ Cli 34f029c3662d55f9d83b8231c636030769aaa555
 'SignBudget.Concrete.chebyshev' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SignBudget.Concrete.lagged' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SignBudget.Concrete.concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
-Axiom checks passed for 106 statements
+'SignBudget.Four.profile7_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBudget.Four.rem7_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBudget.Four.seven_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBudget.Four.sharp7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBudget.Four.top7_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBudget.Four.leading_seven_surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBudget.Four.leading_seven_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBudget.Four.corner_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBudget.Four.Controls.radial_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBudget.Four.Controls.blossom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBudget.Four.Controls.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBudget.Four.global_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBudget.Four.optimal_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBudget.Four.rectangle_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBudget.Four.eventually_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBudget.Four.seven_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBudget.Four.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBudget.MF01.sharp_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBudget.MF01.leading_constant_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom checks passed for 125 statements
 Replayed SignBudget
 Replayed SignBudget.Amplifier
 Replayed SignBudget.AsymCircuit
@@ -130,10 +149,25 @@ Replayed SignBudget.Bell
 Replayed SignBudget.Capacity
 Replayed SignBudget.Certificate
 Replayed SignBudget.Characters
+Replayed SignBudget.ChartSeven
+Replayed SignBudget.ChebSeven
 Replayed SignBudget.Compiler
 Replayed SignBudget.Composition
 Replayed SignBudget.Concrete
 Replayed SignBudget.Continuity
+Replayed SignBudget.Controls.Row1
+Replayed SignBudget.Controls.Row2
+Replayed SignBudget.Controls.Row3
+Replayed SignBudget.Controls.Row4
+Replayed SignBudget.Controls.Row5
+Replayed SignBudget.Controls.Row6
+Replayed SignBudget.Controls.Row7
+Replayed SignBudget.Controls.Row8
+Replayed SignBudget.CornerBounds
+Replayed SignBudget.CornerExpansion
+Replayed SignBudget.CornerHorner
+Replayed SignBudget.CornerPolynomial
+Replayed SignBudget.CornerSeven
 Replayed SignBudget.Cost
 Replayed SignBudget.Crest
 Replayed SignBudget.Critical
@@ -150,8 +184,10 @@ Replayed SignBudget.FourUpper
 Replayed SignBudget.Gap
 Replayed SignBudget.GapScale
 Replayed SignBudget.GapSpectrum
+Replayed SignBudget.GlobalSeven
 Replayed SignBudget.GrowthThreshold
 Replayed SignBudget.Guard
+Replayed SignBudget.JetSeven
 Replayed SignBudget.Jets
 Replayed SignBudget.LagCircuit
 Replayed SignBudget.LagDecay
@@ -163,6 +199,7 @@ Replayed SignBudget.LagTrigger
 Replayed SignBudget.LagUniform
 Replayed SignBudget.LaggedGap
 Replayed SignBudget.Leading
+Replayed SignBudget.LeadingSeven
 Replayed SignBudget.Locate
 Replayed SignBudget.Main
 Replayed SignBudget.Matching
@@ -173,19 +210,23 @@ Replayed SignBudget.Monomials
 Replayed SignBudget.MovingGap
 Replayed SignBudget.Obstruction
 Replayed SignBudget.OneRoot
+Replayed SignBudget.OptimalProgram
 Replayed SignBudget.Packets
 Replayed SignBudget.Parametric
 Replayed SignBudget.Peel
 Replayed SignBudget.Pencil
 Replayed SignBudget.PositiveRatio
 Replayed SignBudget.PowerTest
+Replayed SignBudget.ProfileSeven
 Replayed SignBudget.Rate
 Replayed SignBudget.RateInterval
 Replayed SignBudget.RationalScore
 Replayed SignBudget.Reduce
+Replayed SignBudget.RemainderSeven
 Replayed SignBudget.RootTest
 Replayed SignBudget.Search
 Replayed SignBudget.Separation
+Replayed SignBudget.SharpFour
 Replayed SignBudget.Small
 Replayed SignBudget.Smooth
 Replayed SignBudget.Squeeze
@@ -194,5 +235,9 @@ Replayed SignBudget.Stretch
 Replayed SignBudget.Subthreshold
 Replayed SignBudget.Table
 Replayed SignBudget.Threshold
+Replayed SignBudget.TopSeven
+Replayed SignBudget.UpperProfile
+Replayed SignBudget.UpperSeven
+Replayed SignBudget.UpperShape
 Replayed SignBudget.Witness
-PASS (75 modules plus entry point)
+PASS (101 modules plus entry point)

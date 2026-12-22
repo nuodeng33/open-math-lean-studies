@@ -33,7 +33,10 @@ def run(*args, env=None):
 
 
 def check_sources():
-    files = [Path("SignBudget.lean"), *sorted(Path("SignBudget").rglob("*.lean"))]
+    files = [
+        Path("SignBudget.lean"),
+        *sorted(Path("SignBudget").rglob("*.lean"), key=Path.as_posix),
+    ]
     modules = {".".join(f.with_suffix("").parts): f for f in files}
     require(len(modules) > 1, "No library modules")
     reached = set()
@@ -96,6 +99,11 @@ def check_axioms():
         "MF01.witnessTest_sound",
         "Rate.one_per_bit",
         "Four.matching",
+        "MF01.positive_bound",
+        "MF01.positive_tendsto",
+        "MF01.endpoint",
+        "MF01.sharp_four",
+        "MF01.leading_constant_range",
     ]:
         require("SignBudget." + item in expected, f"Missing main theorem {item}")
     report = run(
