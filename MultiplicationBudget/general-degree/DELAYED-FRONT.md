@@ -1,7 +1,9 @@
 # Three real open images from delayed terminal operands
 
 These are constructive lower bounds. No rank failure or omitted candidate
-here proves an upper bound. The code runs on standard Python 3.9 or later.
+here proves an upper bound. The matching upper proofs are in
+[WINDOW-CUT](WINDOW-CUT.md) and [FIFTEEN](FIFTEEN.md).
+The code runs on standard Python 3.9 or later.
 
 ## Square Jacobian certificates
 

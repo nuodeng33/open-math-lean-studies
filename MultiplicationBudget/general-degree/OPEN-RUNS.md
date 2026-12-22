@@ -6,7 +6,8 @@ evaluable within the given number of products. Thus $r_m\le D(m)$
 in the [original model](TYPICAL-COST.md). No upper bound on $d(m)$
 or lower bound on $d(m)$ follows just from these witnesses. Differences
 are between successive entries here starting at the
-[earlier degree 200](DELAYED-FRONT.md). Subtraction refers to a scalar
+[proved maximum 200 at fifteen products](FIFTEEN.md).
+Subtraction refers to a scalar
 multiple of a previous product, which is a free linear operation.
 
 | $m$ | $r_m$ | change | final operand ceilings | subtraction |

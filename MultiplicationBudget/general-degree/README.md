@@ -285,8 +285,10 @@ charts](DELAYED-FRONT.md) give $d_{\rm alg}(13)=150$ and
 $d_{\rm alg}(14)=174$. Their successive increments are 22 and 24.
 The two new second differences are both 2. This disproves the
 proposed restriction to 0 and 4 while preserving the observed
-convexity through this range. The same trial rule gives
-$d_{\rm alg}(15)\ge200$. These are statements about open images.
+convexity through this range. At [fifteen products](FIFTEEN.md)
+the exact open-image maximum is $d_{\rm alg}(15)=200$.
+The increment is 26, again giving second difference 2.
+The current interval for the original real maximum is $[160,200]$.
 
 [Moving the intermediate heads](MOVING-BLOCKS.md) gives open images
 at degrees $228,256,288,320,354,390,432$ for budgets 16 to 22.
