@@ -202,3 +202,10 @@ P2 的 $n≥2$，实对称或复 Hermitian，实向量空间拓扑。有效输�
 [10-PAIR-8、10](../StructureCompetition/Lean/Audit/PENCIL_PENALTY.zh.md) 对应 R/G PAIR-OBSTRUCTION §§5–6。`StructureCompetition.PencilSelection.marked_comparison`、`penalty_identity`、`restricted_penalty` 由两项实际读出的系数恢复带半代数因子的比较和双标记闭包距离公式，保留缩放、平移和旧读出。190 源、1,176 条公开目标通过。全七门反向转移另属式 (9)。
 
 [05-CUT 独立数学审查](Audit/CUT_RANKS_REFEREE.zh.md) 和[独立重建](Audit/CUT_RANKS_BLIND.zh.md) 通过，外部 Lean 核查含实际前缀和后缀的变分上界。原稿各分项的证明路线见包说明。
+
+[05-Energy、05-Growth](Variations/README.zh.md) 对应 R/G ENERGY §§1–3 和 ROBUST-GROWTH §§1–5。命名空间 `MultiplicationBudget.Variations`。由真实的无有理恒等式假设，`estimate` 给同一条程序、域点和费用，允许任意门子集且只对入选门施加局部主元上界。对每个 $d≤a≤D$，令 $T=\log_2 m$、$s=2+18/\log_2(3/2)$，则
+$$
+\frac{1}{16s}\le\liminf\frac{(m^2-a(m))T}{m^2}
+\le\limsup\frac{(m^2-a(m))T}{m^2}\le 1.
+$$
+`obstruction` 在每个固定 $c<1/(16s)$、充分大 $m$ 和所有 $r≥m^2-cm^2/T$ 给恰 $r$ 次实输出的非零有理障碍。允许中间超次抵消。`order` 及 `deficit_theta` 证明缺口量级，不给 $D-d$ 的同阶下界。[独立数学审查](Audit/VARIATIONS_REFEREE.zh.md)及[盲审重建](Audit/VARIATIONS_BLIND.zh.md)通过。

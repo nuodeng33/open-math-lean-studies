@@ -12,6 +12,8 @@ WSL Ubuntu 用户 nuodeng，~/mf25-4371/Lean 是专用编译副本。以 Windows
 
 ## 当前成果与下一个引理
 
+第 5 章 [Variations](Variations/README.zh.md) 的任意门子集能量和不限制中间次数的缺口量级已过四关。对实边界、代数边界以及夹在二者之间的任意序列，都有 $m^2-a(m)=\Theta(m^2/\log_2 m)$。首项系数与第二项要用更强估计，不能直接引用受限模型。
+
 第三章独立交换路线已登记 [零端和原端的复核范围](ABC/ExchangeB/README.zh.md)。两族 1971 和一族 112 均为局部计数，原端 11870 仅为简单点下界。十个算术入口通过。未穷尽的固定点与逃逸仍影响总奇偶。研究稿[第十三次增量](RESEARCH_DELTA.zh.md)至 3722ed15，十六次算术复算与记录一致。
 
 第二十一轮 chap21-lean.tar 的 SHA-256 为 a6b45a0edfa2bdb1504330949e3f898b12d4460f041e1de3a9d76e8a8ac12932。主工程 869 个模块、5,256 项公理打印、12,965 个本地声明与 869 项重放通过。半代数几何到 Minima，07-C、07-G、07-M 均已过四关。第九章到 RealWeights，第十章到 PenaltyIdentity。后续接 TranslatedMatrices、IsolatedGaps、余维一后段与双读出式 (9)。

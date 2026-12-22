@@ -73,3 +73,5 @@ python3 verify.py --jobs 3 --replay --report /tmp/mf25-lean-audit.json
 第二十轮 9,233 项构建任务通过。138 个 BinaryForms、150 个 PencilSelection、52 个 MomentComparison、21 个 RealProjection、6 个 SemiGeometry 业务模块进入本轮。4,712 条显式记录使用三标准公理，9 条只用 propext 和 Quot.sound，7 条只用 propext，4 条不含公理。二阶矩后续 23 项及实投影后续 5 项的独立重建详见[二阶矩](../StructureCompetition/Lean/Audit/MOMENT_EXTENSION_BLIND.zh.md)和[增长](../StructureCompetition/Lean/Audit/REAL_PROJECTION_GROWTH_BLIND.zh.md)。
 
 第二十一轮 9,459 项构建任务完成，表中含 BinaryForms 173、PencilSelection 190、SemiGeometry 43 个业务源。5,234 项打印依赖标准三公理，11 项只依赖 propext 和 Quot.sound，7 项只依赖 propext，4 项无公理。第七章完整的有限分量、稳健输出稠密性与维数下降均已纳入原始接口。详见[分量与稳定核](../StructureCompetition/Lean/Audit/SEMI_GEOMETRY.zh.md)。
+
+第 5 章 [Variations](Variations/README.zh.md) 以已验证的 128 模块核心为起点，另在空目录严格重建和重放 127 个实际依赖及 32 个本包模块。逐项检查 480 个常量，含定理常量 358、源码具名证明 156。只依赖标准三项子集。逐项记录 SHA-256 为 `f0f5811e9b057b401038ad313116681e6d809ee36806985beb569bc2fe5f20f6`，打包的审计清单为 `bff54fbd239abea64e2b82ca8418172feabc3d7f0470950add6a6ca95884eb1c`。独立审查还以原始实程序与恰次量词重述了子集计费和闭包障碍。

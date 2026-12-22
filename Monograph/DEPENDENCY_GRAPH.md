@@ -65,3 +65,5 @@
 [07-QE 到 10-M-6b](../StructureCompetition/Lean/Audit/MOMENT_COMPARISON.zh.md) 由矩阵范数的量化表达、有限维锥约化、半代数投影和可行费用的根界推出 (13)，再接前批误差估计。零缺陷时谱分解保持成本。有限符号测试还给 [07-S](../StructureCompetition/Lean/Audit/SEMI_GEOMETRY.zh.md) 的截面与开放性。10-PS 的真实程序与 ThreeShared 的整空间旗障碍在 [10-PAIR](../StructureCompetition/Lean/Audit/PENCIL_GUARDS.zh.md) 合流。
 
 [第七章半代数证明链](../StructureCompetition/Lean/Audit/SEMI_GEOMETRY.zh.md) 中，07-S 经区间选择、向量选点、边界曲线给路径与局部连通。相对开放分块推出 07-C 的稳健输出稠密。由半代数投影、线性投影维数与截面分离给 07-G 的严格降维。07-C、07-G 接原有菜单支配和统一实现证明，得到 07-M。可用 `Presents` 和 `presentation_adaptive` 将半代数表示条件与各章原有比较接合。普通连续满射的下界和半代数表示的极限密度须区分。
+
+第 5 章 [Variations](Variations/README.zh.md) 从 ReverseBounds 的代数独立域点、CutRanks 的特征零导子和系数变分，得到同一程序的任意子集费用与总预算。稀疏抽行与移位独立性增长受切口秩约束，故可不预设最大中间次数而得到实输出的有理障碍。再接 TaperedConstruction 的正向构造，夹逼实边界与代数边界的缺口量级。
