@@ -12,6 +12,9 @@ comparison at all three budgets with the quantifiers in its §1.
 algebraic inverse information is shared by fixed quotients.
 [Real separation for lists](REAL-QUOTIENTS.md) treats actual costs and
 cuts among such queries, conditional only on a gap at the chosen degree.
+[All active affine projections](ALL-LINES.md) have global real
+sections by regular programs. [Nonlinear projection](NONLINEAR-PROJECTION.md)
+gives separate algebraic and finite-wall results.
 [Rigidity of octic readouts](READOUT-TRANSFER.md) excludes nonlinear
 dominant transfers preserving that direction with just the twelve new
 coordinates, even with branch changes. It also describes the collapse

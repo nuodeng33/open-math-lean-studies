@@ -113,6 +113,18 @@ budget for same-degree density. At 32, 44 and 56, the costs are the
 boundary budgets and potentially one more. Writing $\varepsilon_m$
 for occurrence of that extra typical cost, the two local convexity
 inequalities together say $\varepsilon_6=\varepsilon_7\ge\varepsilon_8$.
+[All active lines](ALL-LINES.md) have two regular tails, in
+particular at 44 and 56 by two checks on all 134 axis seeds.
+Every proper affine projection of the active targets admits a
+global analytic semialgebraic section by real programs.
+[Direction-preserving rational maps](READOUT-TRANSFER.md) have
+low-coordinate rank at most one. Separately, [finite fold
+rigidity](TANGENT-FIELDS.md) and [nonlinear projections](NONLINEAR-PROJECTION.md)
+show that a wide class of dimension reductions leave the generic
+algebraic inverse degrees intact. The eight-gate fold used there
+is [history 39](CRITICAL-39.md). These results leave all three
+open-gap implications undecided.
+
 [Fixed division separates the three tests](AFFINE-GAPS.md).
 For any two fixed degree-12 divisors, each nonempty component of a
 true open gap can occur with both other degrees regular, on an
