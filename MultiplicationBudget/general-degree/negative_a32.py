@@ -9,11 +9,15 @@ if not __debug__:
     raise RuntimeError("Run with assertions enabled.")
 
 
-def acontrols():
+def acontrols(square=False):
     keys = "j g f W d U s10 s6 s2 r14 r10 r6 b c tau r11 r7 r3"
+    if square:
+        keys += " alpha eta rho"
     syms = s.symbols(keys)
     ctx = fmpq_mpoly_ctx.get(tuple(keys.split()))
-    J, G, F, W, D2, U, s10, s6, s2, r14, r10, r6, b, c, tau, r11, r7, r3 = ctx.gens()
+    J, G, F, W, D2, U, s10, s6, s2, r14, r10, r6, b, c, tau, r11, r7, r3 = ctx.gens()[
+        :18
+    ]
     one, zero = ctx.constant(1), ctx.constant(0)
 
     def vec(dct):
@@ -47,6 +51,8 @@ def acontrols():
         return q, r
 
     S = vec({16: one, 11: 3 * one / 2, 10: s10, 7: b, 6: s6, 3: c, 2: s2})
+    if square:
+        S[8], S[4], S[0] = ctx.gens()[18:]
     R = vec({14: r14, 10: r10, 6: r6, 15: tau, 11: r11, 7: r7, 3: r3})
     e = vec({4: one, 1: -F, 2: -D2})
     D = quotient(S, e)[0]

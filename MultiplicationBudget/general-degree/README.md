@@ -34,6 +34,12 @@ criterion. The [cofactor audit](LOSS-FOUR-AUDIT-32.md) gives an
 open family with exactly two selected high points, a family of
 entire lines, and a double real projection root with no real lift.
 
+[A degree-thirteen test for any quartic square](SQUARE-ZERO-32.md)
+counts real solutions on one limiting branch. It also gives an explicit
+family with a zero pivot and density one. The [slot and Sylvester
+audit](SQUARE-ZERO-32-AUDIT.md) classifies that exceptional family
+on the specified branch.
+
 [A signed intersection at the square of a shifted fourth power](CONSTANT-SQUARE-32.md)
 gives density one at $(Q^4+D)^2+E$ for every real $D$ and every
 centered monic quartic $Q$. For negative $D$ there are at least
