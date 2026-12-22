@@ -154,3 +154,13 @@ P2 的 $n≥2$，实对称或复 Hermitian，实向量空间拓扑。有效输�
 [01-G、01-F、01-B2 独立复现](Audit/GENERIC32_BLIND.zh.md) 已过，24 份源、1,929 个本地常量和 524 条具名证明均独立核验。[复算脚本](Audit/recompute_generic32.py) 按照原始资料重算系数行列式、取样余数和五重根球证人。
 
 [01-W5、01-W24、03-XF](Wires32/README.zh.md) · R/MatrixFormal 的 Degree32FiveCoefficients、Product24Twins 及 Product24TwinNeighborhood 等八份关联源、MultiplicationFieldExchange。命名空间 `MultiplicationBudget`。`Degree32FiveCoefficients.product20_five_coefficients` 和 `product20_discriminant` 给实际首一中心化 B 六门五行满射及收缩平方判据的适用边界。`Product24Twins.both_types_neighborhood` 给共同 33 维实邻域，其中共轭一侧保留非实性。`FieldExchange.field_exchange` 给两生成元关系在有限塔中的特征多项式与交换次数，保留不可约性及域塔相容条件，未将抽象结果数值化为 B 的奇偶性。11 模块和 868 个常量及 [191 条具名证明](Wires32/DECLARATIONS.tsv) 已验，仅标准三公理子集。[第三关](Audit/WIRES32_REFEREE.zh.md)及[独立复现](Audit/WIRES32_BLIND.zh.md)通过。
+
+[08-P2 增补](../StructureCompetition/Lean/Audit/STATUS_SYMMETRIC.md) · 4 个有效模型推论和 5 个原始方阵实解析声明通过独立复验。共享读出 [10-SR](../StructureCompetition/Lean/Audit/SHARED_READOUT_BLIND.zh.md) 的独立重建包括 25 个业务模块、4 个上游及 2 个入口，585 个常量逐项核验。
+
+[09-BM-9、10](../StructureCompetition/Lean/Audit/BINARY_MODE.zh.md) · R/C BINARY-MODE §6。`StructureCompetition.BinaryMode.stability` 和 `stability_nine` 对 $m≥n>0$ 且谱范数为一的实张量，证明到归一化全局极小者的平方距离至多为普通情形 $5η$、奇方阵 $9η$。保留原 $24η$ 版本。`sharp_stability` 给每个 $0≤η≤1$ 的 $3×2×2$ 例子，任何此类极小者都距离平方至少 $η/2$。累计 82 份、433 条公开目标通过内核、标准公理和重放。[独立复现](../StructureCompetition/Lean/Audit/BINARY_MODE_BLIND.zh.md)通过，初批之外的数学补审另列。
+
+[09-BF-1](../StructureCompetition/Lean/Audit/BINARY_FORMS.zh.md) · R/C BINARY-FORMS 和 BINARY-CLASSIFICATION，`StructureCompetition.BinaryForms`。实齐次二元型的 Bombieri 几何、垂直点、最近纯幂、谱球局部极值等价和线性型的两条严格比较见 `projection_nearest`、`normalize_iff`、`independent_gap`、`nonreal_gap`。10 个模块、95 条公开目标机验、重放、标准公理通过。分类另列。
+
+[10-PS-7](../StructureCompetition/Lean/Audit/PENCIL_DIRECTIONS.zh.md) · R/G PENCIL-SELECTION §§1–2 与两篇修复稿。`StructureCompetition.PencilSelection.preserving_the_pencil` 在同一图满足 $h≠0$、两个不同实根检验和无穷守卫时，对所有实射影方向及任何分离下界给出真实乘积修复。累计 50 个模块、429 条公开目标机验、重放、标准公理通过。具体目标的守卫证据另计。
+
+[10-MC-1、2](../StructureCompetition/Lean/Audit/MOMENT_COMPARISON.zh.md) · R/C MOMENT-COMPARISON §1 的极值与 §2 的迹配对、核范数。`StructureCompetition.MomentComparison.Cone.dual_max`、`dual_max_unit` 和 `dual_equality` 针对闭、实数伸缩不变且张成的读出集合。`nuclear_max` 给出迹对偶。8 个模块、94 条具名证明通过内核、标准公理与重放，独立数学审查及盲审均通过。

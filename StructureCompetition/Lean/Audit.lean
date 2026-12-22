@@ -15,3 +15,5 @@ import Audit.AxiomsSharedReadout
 import Audit.AxiomsBinaryMode
 import Audit.AxiomsPencilSelection
 import Audit.AxiomsThreeShared
+import Audit.AxiomsMomentComparison
+import Audit.AxiomsBinaryForms

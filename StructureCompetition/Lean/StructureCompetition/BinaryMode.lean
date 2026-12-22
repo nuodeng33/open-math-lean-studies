@@ -1,5 +1,5 @@
 module
 
-public import StructureCompetition.BinaryMode.CubeWitness
+public import StructureCompetition.BinaryMode.SharpStability
 
-/-! Sharp tensor norm bounds, local rigidity and cubic descent for a two-dimensional real input. -/
+/-! Sharp tensor norm bounds, local rigidity cubic descent and stability for a two-dimensional real input. -/

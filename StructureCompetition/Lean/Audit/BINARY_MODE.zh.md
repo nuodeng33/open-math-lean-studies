@@ -71,3 +71,38 @@
  +\tfrac12\frac{\sqrt{1-t}\,Q+t\sqrt{1+t}\,W}{\sqrt{1+t^2}}\,(e_0-e_1).
 \]
 路径在零点解析，零值为 \(T_0\)。对整个 \(|t|\le1\) 有谱范数至多一，平方 Frobenius 范数恰为 \(2+2t^3/(1+t^2)\)。
+
+## 第四批 21 个模块
+
+第四批新增 `Alignment, ScaleFrame, Compress, Retain, SkewMax, SkewSet, SkewBuild, SkewAxes, TwinFrame, TwinEigen, TwinClamp, Residual, ResidualFloor, FloorComparison, FrameEnergy, KernelFloor, OrdinaryStability, OddWitness, OddAxis, OddClamp, Stability`。入口为 `StructureCompetition.BinaryMode.Stability`。累计 79 份文件的清单 SHA256 为 `77d36b7bce2c69baa48e226a7db819c5046baafd547176d7247f5f7bcdc1ecf4`。79 次逐源严格编译、419 个公开定理或引理的公理检查和 79 次逐模块重放均通过。
+
+**原文 §6 稳定性。** `stability` 对 \(m\ge n>0,\ \|T\|_\sigma=1\) 给出谱归一化的全局极小者 \(U\)，满足 (7) 的 \(5\eta\) 与 \(24\eta\)。`stability_nine` 将其中的 \(24\) 换为 \(9\)，未主张常数最优。这里给出另一条证明，无需正算子平方根的迹范数估计。
+
+取补全 \(F=(T,D)\)，令 \(L=F^*F-I\)，取其标准二元坐标下的斜对称块 \(K\)。在正交补上逐次选 \(K\) 的最大奇异平面。即使最大奇异值为零也可补足一整对。每平面取正交单位向量 \(u,v\)，满足 \(Ku=sv,\ Kv=-su\)。在二元积空间每平面给两条高方向和两条低方向
+\[
+ h_i=(e_0\otimes a_i+e_1\otimes b_i)/\sqrt2,\qquad
+ l_i=(e_0\otimes a_i-e_1\otimes b_i)/\sqrt2,
+\quad (a_i,b_i)=(v,u),\,(-u,v).
+\]
+对应的 \(F^*F\) 特征值为 \(1+s_i,\ 1-s_i\)。记 \(d\) 为选中的平面数，\(C=\sum_{i=1}^{2d}(1-s_i)\)。删去低方向，高方向放大到 Gram 值二，余部保持不变。其 Gram 变化在所有乘积向量上为零，因为每平面的两项正负抵消。
+
+* 设 \(\tau\) 为最后一个平面的奇异值，\(c=1-\tau\)。未选部分的 \(K\) 算子范数至多 \(\tau\)。在 \(\ker T\) 的一组 \(r\) 维正交基上求和，再用 Bessel 不等式，得 \(C+(r-2d)c\le\|D\|_F^2\)。普通情形按 \(d=\lceil(2n-m)_+/2\rceil\) 选择。若 \(d>0\)，则 \(r\ge2d-1\) 且 \(C\ge2c\)，故 \(C\le2\eta\)。\(d=0\) 时 \(C=0\)。奇方阵 \(n=2d+1\) 的剩余一维斜块为零，可取 \(c=1\)，得 \(C\le\|D\|_F^2-1=\eta\)。
+* 设调整后补全为 \(Y\)，被删正交单位方向总集合为 \(J\)。当 \(\operatorname{rank}Y\le m\) 时，在 \(\operatorname{range}Y\) 上作奇异向量分解，选等距读出，内积至少达到原投影读出。因放大的都是正交方向，所得 \(U\) 满足
+  \[
+    \|T-U\|_F^2\le\|U\|_F^2-\|T\|_F^2+2\sum_{j\in J}\|Tj\|^2 .
+  \]
+  普通情形只删低方向，和至多 \(C\)，即得 \(5\eta\)。
+* 奇方阵需从余部再删一个方向。取 \(x\in\ker T\) 单位且正交于全部低方向，维数保证可取。令 \(y\) 是 \(x\) 在余部上的投影。由 \(\|Dx\|^2=1+\sum s_i\langle h_i,x\rangle^2\le1+\eta\) 及 \(C\le\eta\) 得 \(\|y\|^2\ge1-2\eta\)。若 \(y\ne0\)，选 \(z=y/\|y\|\)，则 \(\langle Dz,Dx\rangle=\|y\|\)，所以 \(1-\|Dz\|^2=\|Tz\|^2\le3\eta\)。若 \(y=0\) 则 \(\eta\ge1/2\)，任意余部单位 \(z\) 都足够。再删 \(z\) 后秩至多 \(n\)，乘积上恰损失 \(\langle z,x_1\otimes x_2\rangle^2\)，所以可行且平方能量 \(2n-1\)。容量不等式强制谱为一。上述压缩距离因而至多 \(\eta+2(\eta+3\eta)=9\eta\)。
+
+## 第五批 3 个模块
+
+新增 `RankTwo, Tilted, SharpStability`。最终单入口 `StructureCompetition.BinaryMode.SharpStability`。82 个源文件的上述清单 SHA256 为 `cba856a602714ccf2ad2a5e72a7e5641ec3ec5a4a32f7915b2784d87376fcadd`。82 次严格编译、433 条具名定理或引理的 `#print axioms` 和 82 次逐模块 `leanchecker -v` 均通过。逐模块按原导入重放，每次锁定一个模块，私有构建目录使用固定 4.37.1 依赖。此处为作者逐批检查记录，独立全环境核验另计。
+
+**原文 §6 的阶数。** `stability_example` 给出每个实角 \(\theta\) 的原稿例子。`sharp_stability` 对任意 \(0\le\eta\le1\) 取 \(s=\sqrt\eta,\ c=\sqrt{1-\eta}\)，给出谱为一且亏损恰为 \(\eta\) 的实 \(3\times2\times2\) 张量 \(T\)。任意谱归一化的全局极小者 \(U\) 都有 \(\|T-U\|_F^2\ge\eta/2\)。证明复用第四批的成对选择，在零亏损的 \(U\) 上整个低方向对都在核中，故其矩阵秩至多二。取任意垂直于它的输出空间的单位 \(w\)，有
+\[
+ \|T-U\|_F^2\ge\|T^*w\|^2 =
+ w_0^2+w_1^2+(cw_1+sw_2)^2+(cw_0)^2\ge s^2/2.
+\]
+末步由 \((2cw_1+sw_2)^2\ge0\) 与 \(c^2+s^2=1\) 得到，无需限制为小角度。
+
+至此已覆盖原稿全张量的局部与全局主结论、分类、接触、最近点、定量下降、统一稳定性和两个锐性例子。采用不同证明处按上述各批说明。未将原文的每个辅助矩阵分解陈述另立同名定理。实对称二元型问题的允许扰动不同，另包处理。

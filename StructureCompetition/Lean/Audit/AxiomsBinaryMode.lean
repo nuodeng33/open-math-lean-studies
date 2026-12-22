@@ -9,6 +9,13 @@ public import StructureCompetition.BinaryMode
 #print axioms StructureCompetition.BinaryMode.orthogonal_axis
 #print axioms StructureCompetition.BinaryMode.adapted_basis
 
+-- Alignment.lean
+#print axioms StructureCompetition.BinaryMode.overlap_basis
+#print axioms StructureCompetition.BinaryMode.energy_sub
+#print axioms StructureCompetition.BinaryMode.overlap_cycle
+#print axioms StructureCompetition.BinaryMode.overlap_polar
+#print axioms StructureCompetition.BinaryMode.projected_alignment
+
 -- Area.lean
 #print axioms StructureCompetition.BinaryMode.area_apply
 #print axioms StructureCompetition.BinaryMode.area_null
@@ -40,6 +47,13 @@ public import StructureCompetition.BinaryMode
 #print axioms StructureCompetition.BinaryMode.rotation_skew
 #print axioms StructureCompetition.BinaryMode.rotation_square
 #print axioms StructureCompetition.BinaryMode.rotation_frame
+
+-- Compress.lean
+#print axioms StructureCompetition.BinaryMode.joint_sq
+#print axioms StructureCompetition.BinaryMode.joint_inner
+#print axioms StructureCompetition.BinaryMode.kernel_rank
+#print axioms StructureCompetition.BinaryMode.joint_projection_bound
+#print axioms StructureCompetition.BinaryMode.compress
 
 -- Contacts.lean
 #print axioms StructureCompetition.BinaryMode.slice_bound
@@ -138,6 +152,19 @@ public import StructureCompetition.BinaryMode
 #print axioms StructureCompetition.BinaryMode.rectangular_orthogonal
 #print axioms StructureCompetition.BinaryMode.ordinary_orthogonal
 
+-- FloorComparison.lean
+#print axioms StructureCompetition.BinaryMode.SkewSet.trace_floor
+#print axioms StructureCompetition.BinaryMode.SkewSet.odd_residual
+#print axioms StructureCompetition.BinaryMode.SkewSet.high_remainder
+
+-- FrameEnergy.lean
+#print axioms StructureCompetition.BinaryMode.bessel_sq
+#print axioms StructureCompetition.BinaryMode.bessel_sq_left
+#print axioms StructureCompetition.BinaryMode.energy_rows
+#print axioms StructureCompetition.BinaryMode.energy_frame
+#print axioms StructureCompetition.BinaryMode.energy_unit
+#print axioms StructureCompetition.BinaryMode.kernel_frame
+
 -- Frames.lean
 #print axioms StructureCompetition.BinaryMode.dim_pair
 #print axioms StructureCompetition.BinaryMode.combine_apply
@@ -182,6 +209,11 @@ public import StructureCompetition.BinaryMode
 #print axioms StructureCompetition.BinaryMode.block_parts
 #print axioms StructureCompetition.BinaryMode.kernel_product
 #print axioms StructureCompetition.BinaryMode.missing_pair
+
+-- KernelFloor.lean
+#print axioms StructureCompetition.BinaryMode.SkewSet.weighted_floor
+#print axioms StructureCompetition.BinaryMode.SkewSet.ordinary_cost
+#print axioms StructureCompetition.BinaryMode.SkewSet.odd_cost
 
 -- LargeOutput.lean
 #print axioms StructureCompetition.BinaryMode.energy_improves
@@ -244,6 +276,9 @@ public import StructureCompetition.BinaryMode
 #print axioms StructureCompetition.BinaryMode.maximum_tie
 #print axioms StructureCompetition.BinaryMode.global_of_normalized
 
+-- OddAxis.lean
+#print axioms StructureCompetition.BinaryMode.SkewSet.axis_choice
+
 -- OddBound.lean
 #print axioms StructureCompetition.BinaryMode.pencil_apply
 #print axioms StructureCompetition.BinaryMode.odd_det
@@ -255,6 +290,11 @@ public import StructureCompetition.BinaryMode
 #print axioms StructureCompetition.BinaryMode.ratio_sq
 #print axioms StructureCompetition.BinaryMode.lower_bound
 
+-- OddClamp.lean
+#print axioms StructureCompetition.BinaryMode.SkewSet.odd_clamp
+#print axioms StructureCompetition.BinaryMode.defect_energy
+#print axioms StructureCompetition.BinaryMode.defect_global
+
 -- OddModel.lean
 #print axioms StructureCompetition.BinaryMode.oddTurn_orthogonal
 #print axioms StructureCompetition.BinaryMode.oddTurn_sq
@@ -262,6 +302,11 @@ public import StructureCompetition.BinaryMode
 #print axioms StructureCompetition.BinaryMode.oddSlice_orthogonal
 #print axioms StructureCompetition.BinaryMode.oddSlice_sq
 #print axioms StructureCompetition.BinaryMode.oddTensor_sq
+
+-- OddWitness.lean
+#print axioms StructureCompetition.BinaryMode.SkewSet.kernel_perp
+#print axioms StructureCompetition.BinaryMode.SkewSet.free_unit
+#print axioms StructureCompetition.BinaryMode.SkewSet.odd_remainder
 
 -- Orbit.lean
 #print axioms StructureCompetition.BinaryMode.complex_conjugate
@@ -275,6 +320,11 @@ public import StructureCompetition.BinaryMode
 #print axioms StructureCompetition.BinaryMode.orbit_local
 #print axioms StructureCompetition.BinaryMode.odd_orbit_iff
 #print axioms StructureCompetition.BinaryMode.model_contacts
+
+-- OrdinaryStability.lean
+#print axioms StructureCompetition.BinaryMode.whole_of_spectral
+#print axioms StructureCompetition.BinaryMode.plane_count
+#print axioms StructureCompetition.BinaryMode.ordinary_stability
 
 -- OtherColumn.lean
 #print axioms StructureCompetition.BinaryMode.chosen_expands
@@ -323,6 +373,11 @@ public import StructureCompetition.BinaryMode
 #print axioms StructureCompetition.BinaryMode.local_exceptional
 #print axioms StructureCompetition.BinaryMode.binary_mode
 
+-- RankTwo.lean
+#print axioms StructureCompetition.BinaryMode.global_rank_two
+#print axioms StructureCompetition.BinaryMode.missing_row
+#print axioms StructureCompetition.BinaryMode.missing_row_bound
+
 -- RateBasics.lean
 #print axioms StructureCompetition.BinaryMode.frobenius_scale
 #print axioms StructureCompetition.BinaryMode.ratio_scale
@@ -340,6 +395,26 @@ public import StructureCompetition.BinaryMode
 #print axioms StructureCompetition.BinaryMode.replace_sq
 #print axioms StructureCompetition.BinaryMode.replace_energy
 
+-- Residual.lean
+#print axioms StructureCompetition.BinaryMode.perpendicular_remainder
+#print axioms StructureCompetition.BinaryMode.remainder_image
+#print axioms StructureCompetition.BinaryMode.remainder_sq
+#print axioms StructureCompetition.BinaryMode.remainder_inner
+
+-- ResidualFloor.lean
+#print axioms StructureCompetition.BinaryMode.legs_norm
+#print axioms StructureCompetition.BinaryMode.offset_norm
+#print axioms StructureCompetition.BinaryMode.SkewSet.free_parts
+#print axioms StructureCompetition.BinaryMode.SkewSet.free_offset
+#print axioms StructureCompetition.BinaryMode.SkewSet.free_floor
+#print axioms StructureCompetition.BinaryMode.SkewSet.free_zero
+
+-- Retain.lean
+#print axioms StructureCompetition.BinaryMode.adjust_perp
+#print axioms StructureCompetition.BinaryMode.split_rescaling_sq
+#print axioms StructureCompetition.BinaryMode.retain_overlap
+#print axioms StructureCompetition.BinaryMode.retain
+
 -- Saturation.lean
 #print axioms StructureCompetition.BinaryMode.normalized
 #print axioms StructureCompetition.BinaryMode.product_norm_formula
@@ -355,16 +430,47 @@ public import StructureCompetition.BinaryMode
 #print axioms StructureCompetition.BinaryMode.orthogonal_iff
 #print axioms StructureCompetition.BinaryMode.orthogonal_spectral
 
+-- ScaleFrame.lean
+#print axioms StructureCompetition.BinaryMode.adjust_apply
+#print axioms StructureCompetition.BinaryMode.adjust_at
+#print axioms StructureCompetition.BinaryMode.adjust_orth
+#print axioms StructureCompetition.BinaryMode.adjust_fixed
+#print axioms StructureCompetition.BinaryMode.adjust_image_inner
+#print axioms StructureCompetition.BinaryMode.adjust_image_sq
+#print axioms StructureCompetition.BinaryMode.overlap_adjust
+
 -- Sharp.lean
 #print axioms StructureCompetition.BinaryMode.oddTensor_spectral
 #print axioms StructureCompetition.BinaryMode.oddTensor_energy
 #print axioms StructureCompetition.BinaryMode.capacity_attained
 #print axioms StructureCompetition.BinaryMode.ratio_attained
 
+-- SharpStability.lean
+#print axioms StructureCompetition.BinaryMode.tilted_row
+#print axioms StructureCompetition.BinaryMode.tilted_floor
+#print axioms StructureCompetition.BinaryMode.tilted_rank_bound
+#print axioms StructureCompetition.BinaryMode.stability_example
+#print axioms StructureCompetition.BinaryMode.sharp_stability
+
 -- SingularFrame.lean
 #print axioms StructureCompetition.BinaryMode.orthogonal_image_basis
 #print axioms StructureCompetition.BinaryMode.complete_columns
 #print axioms StructureCompetition.BinaryMode.singular_frame
+
+-- SkewAxes.lean
+#print axioms StructureCompetition.BinaryMode.twins_card
+#print axioms StructureCompetition.BinaryMode.SkewSet.nonneg
+#print axioms StructureCompetition.BinaryMode.SkewSet.le_one
+#print axioms StructureCompetition.BinaryMode.SkewSet.lower_value
+#print axioms StructureCompetition.BinaryMode.SkewSet.right_orthonormal
+#print axioms StructureCompetition.BinaryMode.SkewSet.left_orthonormal
+#print axioms StructureCompetition.BinaryMode.SkewSet.k_right
+#print axioms StructureCompetition.BinaryMode.SkewSet.k_left
+#print axioms StructureCompetition.BinaryMode.SkewSet.cost_nonneg
+#print axioms StructureCompetition.BinaryMode.SkewSet.cost_bound
+#print axioms StructureCompetition.BinaryMode.SkewSet.cost_pair
+#print axioms StructureCompetition.BinaryMode.SkewSet.rest_left
+#print axioms StructureCompetition.BinaryMode.SkewSet.rest_right
 
 -- SkewBlock.lean
 #print axioms StructureCompetition.BinaryMode.dcomm
@@ -382,6 +488,24 @@ public import StructureCompetition.BinaryMode
 #print axioms StructureCompetition.BinaryMode.block_zero
 #print axioms StructureCompetition.BinaryMode.cube_null
 
+-- SkewBuild.lean
+#print axioms StructureCompetition.BinaryMode.cons_ortho
+#print axioms StructureCompetition.BinaryMode.SkewSet.expand
+#print axioms StructureCompetition.BinaryMode.select_planes
+#print axioms StructureCompetition.BinaryMode.SkewSet.last_line
+
+-- SkewMax.lean
+#print axioms StructureCompetition.BinaryMode.operator_contact
+#print axioms StructureCompetition.BinaryMode.skew_plane
+
+-- SkewSet.lean
+#print axioms StructureCompetition.BinaryMode.perpendicular_union
+#print axioms StructureCompetition.BinaryMode.mem_outside
+#print axioms StructureCompetition.BinaryMode.outside_rank
+#print axioms StructureCompetition.BinaryMode.SkewSet.rest_iff
+#print axioms StructureCompetition.BinaryMode.SkewSet.rest_rank
+#print axioms StructureCompetition.BinaryMode.SkewSet.stays
+
 -- Squeeze.lean
 #print axioms StructureCompetition.BinaryMode.squeeze_apply
 #print axioms StructureCompetition.BinaryMode.squeeze_silent
@@ -389,6 +513,11 @@ public import StructureCompetition.BinaryMode
 #print axioms StructureCompetition.BinaryMode.offset_D
 #print axioms StructureCompetition.BinaryMode.squeeze_inner
 #print axioms StructureCompetition.BinaryMode.omitted_fixed
+
+-- Stability.lean
+#print axioms StructureCompetition.BinaryMode.odd_stability
+#print axioms StructureCompetition.BinaryMode.stability_nine
+#print axioms StructureCompetition.BinaryMode.stability
 
 -- StarBound.lean
 #print axioms StructureCompetition.BinaryMode.star_bound
@@ -436,3 +565,38 @@ public import StructureCompetition.BinaryMode
 #print axioms StructureCompetition.BinaryMode.chosen_image
 #print axioms StructureCompetition.BinaryMode.normalize_tied
 #print axioms StructureCompetition.BinaryMode.paired_ties
+
+-- Tilted.lean
+#print axioms StructureCompetition.BinaryMode.tilted_apply
+#print axioms StructureCompetition.BinaryMode.tilted_inner
+#print axioms StructureCompetition.BinaryMode.three_sq
+#print axioms StructureCompetition.BinaryMode.tilted_product
+#print axioms StructureCompetition.BinaryMode.tilted_spectral
+#print axioms StructureCompetition.BinaryMode.tilted_energy
+
+-- TwinClamp.lean
+#print axioms StructureCompetition.BinaryMode.SkewSet.cancel_plane
+#print axioms StructureCompetition.BinaryMode.SkewSet.boost_le
+#print axioms StructureCompetition.BinaryMode.SkewSet.boost_cost
+#print axioms StructureCompetition.BinaryMode.SkewSet.boost_cancel
+#print axioms StructureCompetition.BinaryMode.SkewSet.clamp
+
+-- TwinEigen.lean
+#print axioms StructureCompetition.BinaryMode.cross_alt
+#print axioms StructureCompetition.BinaryMode.joint_offset
+#print axioms StructureCompetition.BinaryMode.cross_contraction
+#print axioms StructureCompetition.BinaryMode.SkewSet.off_left
+#print axioms StructureCompetition.BinaryMode.SkewSet.off_right
+#print axioms StructureCompetition.BinaryMode.SkewSet.high_offset
+#print axioms StructureCompetition.BinaryMode.SkewSet.low_offset
+#print axioms StructureCompetition.BinaryMode.SkewSet.high_eigen
+#print axioms StructureCompetition.BinaryMode.SkewSet.low_eigen
+#print axioms StructureCompetition.BinaryMode.SkewSet.low_sum
+
+-- TwinFrame.lean
+#print axioms StructureCompetition.BinaryMode.half_root_sq
+#print axioms StructureCompetition.BinaryMode.half_root_pos
+#print axioms StructureCompetition.BinaryMode.twin_orthogonal
+#print axioms StructureCompetition.BinaryMode.twin_perp
+#print axioms StructureCompetition.BinaryMode.twin_difference
+#print axioms StructureCompetition.BinaryMode.SkewSet.frames

@@ -9,7 +9,7 @@
 |独立反驳|[审稿意见](P2_REFEREE.zh.md)。保留关于取向及测试集的原稿勘误。审查时指出的导数、算子范数和原始商拓扑项均已补入。|
 |独立盲审和复现|[从原稿复算](P2_BLIND_FINAL.zh.md)。独立重建并重放 P2 导入闭包的 52 个本地模块，逐项复核 489 个目标及 1448 条声明记录。外部依赖使用锁定缓存。|
 
-此后将盲审附录的四项推论纳入 [Corollaries](../StructureCompetition/Symmetric/Corollaries.lean)，并在 [RawSquareAnalytic](../StructureCompetition/Symmetric/RawSquareAnalytic.lean) 加入 5 个实解析补强声明。新增 9 项经联合机验，解析补强不计入先前的独立盲审。一般半代数、Hardt 和维数下降属于第七章。原稿的部分微分几何证明由局部截面或切锥证明替代，未据此宣称构造了完整流形图册。
+此后将盲审附录的四项推论纳入 [Corollaries](../StructureCompetition/Symmetric/Corollaries.lean)，并在 [RawSquareAnalytic](../StructureCompetition/Symmetric/RawSquareAnalytic.lean) 加入 5 个实解析补强声明。新增 9 项通过联合机验及另行[独立数学审查](P2_SUPPLEMENT_REFEREE.zh.md)和[独立重建](P2_SUPPLEMENT_BLIND.zh.md)。后者复建并重放 53 个模块，核对 498 条公开声明和 9 个额外外部目标。一般半代数、Hardt 和维数下降属于第七章。原稿的部分微分几何证明由局部截面或切锥证明替代，未据此宣称构造了完整流形图册。
 
 ## 历史阶段记录
 
