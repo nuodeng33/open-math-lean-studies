@@ -35,7 +35,8 @@ history always gives a new component.
    characters. The only possible finite horizontal ramification
    of a common subextension is at a point $(0,c)$ on a tilted
    dual curve. This last test includes points reached at infinity
-   in program parameters.
+   in program parameters. [The three wall exclusions](QUARTIC-WALLS39.md)
+   subsequently eliminate all three characters.
 
 At a real boundary the same curves describe the possible first
 contacts in the quartic direction. Section 5 gives a dichotomy
@@ -231,11 +232,10 @@ on the ordered choices. To see the latter, any motion of
 one block's labels can be compensated on a different block
 by the inverse. Thus the degree of **one ordered inverse**
 cannot fall, even if the whole eight-product tilted flag
-list is supplied. If the three generating divisors of
-LABEL-WALLS39 avoid the horizontal branch locations of §3
-generically, their inertia would independently show full
-disjointness after all the flags are given. That extra check
-is not needed for the degree statement.
+list is supplied. The stronger [full splitting-field result](QUARTIC-WALLS39.md)
+uses the three generating divisors of LABEL-WALLS39 and the
+horizontal branch locations of §3. It also rules out single
+horizontal support on those divisors at general high data.
 
 **The particular twelve in a seven-to-eight transfer.**
 On a general program of 39 let $D$ denote the outer twelve

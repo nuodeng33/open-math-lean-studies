@@ -102,6 +102,13 @@ a single supporting line at a general exposed endpoint. The
 algebraic splitting group of these lines still has all permutations
 with the cubic fixed. Even all the tilted flags together do not
 lower the degree of a history-39 outer multiplier.
+[All three generating walls of 39](QUARTIC-WALLS39.md) avoid
+the horizontal line data of the eleven competitors, giving full
+splitting-field independence. [Projected endpoints](PROJECTED-LOW-ENDS-56.md)
+are controlled by a finite list of heights. At any of these
+three walls a projected end needs two distinct support lines
+and its quartic width opens linearly. This leaves the actual
+ordering of the two families of intervals open.
 
 A [second-derivative test](SECOND-JET.md) uses three independently
 chosen scalar responses to a motion of a 44 target. It measures
