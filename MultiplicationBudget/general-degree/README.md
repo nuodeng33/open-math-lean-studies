@@ -110,6 +110,14 @@ three walls a projected end needs two distinct support lines
 and its quartic width opens linearly. This leaves the actual
 ordering of the two families of intervals open.
 
+[A common limiting third space](JOINT-PLANE-56.md) gives an
+irreducible hypersurface of high coefficients. Near each general
+real center constructed there, 48, 54 and 56 cover **every**
+cubic and quartic pair. [A two-dimensional matrix](PLANE-SWITCH-56.md)
+determines when the local approaches alone suffice, even for
+unbounded low coefficients. All three can miss together in one
+parameter region while another program of 56 covers the miss.
+
 A [second-derivative test](SECOND-JET.md) uses three independently
 chosen scalar responses to a motion of a 44 target. It measures
 the joint six-product cost on ordinary guarded data, even though
