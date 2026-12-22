@@ -7,6 +7,13 @@ Write $\Delta(m)=m^2-d(m)$. A lower bound on $\Delta$ is an obstruction to appro
 
 [六门与七门实稠密性的独立判定](STATUS-67.zh.md) is a short guide in Chinese.
 
+[Density one at eighth powers of quartics](NEGATIVE-A-32.md) proves
+that near every such center almost every direction has an open cone
+of exact six-product programs. The proof uses a negative real root
+of a fixed quartic and a sign change for a resultant. It also
+bounds the radius of any missing ball by a higher power of the
+ambient radius. See the [independent audit](NEGATIVE-A-AUDIT.md).
+
 [Three high odd rows at 32](B-THREE-32.md) and
 [the degree 44 bounds](ADJOINT-CONE-44.md), including the
 [additional free row at 44](SEVEN-THREE.md), give independent sufficient
