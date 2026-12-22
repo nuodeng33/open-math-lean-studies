@@ -113,6 +113,14 @@ are controlled by a finite list of heights. At any of these
 three walls a projected end needs two distinct support lines
 and its quartic width opens linearly. This leaves the actual
 ordering of the two families of intervals open.
+[Sign cells and four contacts](QUADRATIC-COVER-56.md) bound
+the number of competing sign choices quadratically in the
+number of connected pieces, even at positive tolerance.
+Connections can change the program and the high block.
+[The signed graph](VERTICAL-CUT-56.md) gives a multiplicity test
+on the joint line set. At the common vertical chart below,
+at least five distinct regular slopes occur throughout the
+noncentral strip, with seven near an ordinary point.
 
 [A common limiting third space](JOINT-PLANE-56.md) gives an
 irreducible hypersurface of high coefficients. Near each general
