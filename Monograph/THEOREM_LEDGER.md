@@ -57,13 +57,13 @@ P2 的 $n≥2$，实对称或复 Hermitian，实向量空间拓扑。有效输�
 |08-R|R/C SYMMETRIC 导言|任意预算的有效像等于秩至多预算的轨迹，且为闭集。|F `StructureCompetition.RankOneAtom.range_effMap_eq_rankLocus`、`StructureCompetition.RankOneAtom.closure_range_effMap`|谱分解、秩次可加上界|已机验 / 标准三项 / 见有效模型盲审|
 |08-E|R/C SYMMETRIC §1 定理 1|$2≤m≤n$，鲁棒开放恰为非零独立列方向，分量按有序符号词共 $2^m$ 个，不同闭像为 $B_0,…,B_m$ 且各必需。|`StructureCompetition.RankOneAtom.robust_iff_independent`、`StructureCompetition.RankOneAtom.component_classification`、`StructureCompetition.RankOneAtom.component_count`|消元、同步换列及补谱|已机验 / 标准三项 / 见有效模型盲审|
 |08-L|同上|单槽有效映射相对其像为恒等且锥连通。$m>n$ 时鲁棒开放集连通，闭像为全空间。|`StructureCompetition.RankOneAtom.theorem1_one`、`StructureCompetition.RankOneAtom.theorem1_spare`|单槽满射及备用槽连通稠密|已机验 / 标准三项 / 冗余槽待盲审|
-|08-M|R/C SYMMETRIC §1 最大开放限制|$2≤m≤n$，$M$ 恰为非零项列方向独立的元组，且可缩。|待建|07-G 或直接证明最大性，分离谱投影与小尾补全|未开始 / — / 待审|
+|08-M|R/C SYMMETRIC §1 最大开放限制|$2≤m≤n$，$M$ 恰为非零项列方向独立的元组，且可缩。|`StructureCompetition.RankOneAtom.stableCore_iff_active_independent`、`StructureCompetition.RankOneAtom.stableCore_contractible`|消元、有限谱原子补零、最大性|已机验 / 标准三项子集 / 待审|
 |08-W|R/C SYMMETRIC §2|$2≤m≤n$，有限 $t≥1$ 的 Schatten 单位球面上 $W_∞^t=1−m/n$，$W_1^t=1−⌊m/2⌋/n$。|F `StructureCompetition.schatten_W_inf_rpow`、`StructureCompetition.schatten_W_one_rpow`|08-E 将实际分量闭像与 `sigFamily` 等同，`StructureCompetition.RankOneAtom.component_schatten` 已接通|已机验 / 标准三项 / 见有效模型盲审|
 |08-P|R/C MATRIX-POLYNOMIAL 导言、§2|任意 $n≥1$ 的实对称或复 Hermitian 矩阵，正首项奇次实多项式，τ 为严格极值切分的闭值域覆盖实线最少数。全空间的最小闭像覆盖数为 $C(n+τ−1,n)$。|F `StructureCompetition.MatrixPolynomial.exact_global_strategy_count`|排序谱、区间见证、分量词双射，重放覆盖上界和下界|进行中 / 未查 / 待审|
 |09-B|R/C BINARY-CLASSIFICATION 导言|非零实二元齐次型 $d≥3$ 的圆周一致范数与 Bombieri 范数之比的局部极小，模正交变换和非零缩放，仅有 $Re(x+iy)^d$ 和偶次径向型，后者非全局。|待建|接触、循环符号界与例外三次轨道|未开始 / — / 待审|
 |09-A|R/C ANGULAR 导言、§1|保持输入的平面 proper 满射，两坐标同正次数齐次，按稳定规则在任意范数单位球面出现固定误差为正的最低次数为六。|待建|绕数、角振幅与稳定集，六次构造及低次排除|未开始 / — / 待审|
 |10-X|R/G THREE-SHARED §§1、5|取 §1 的 $W,G,T,H$。每个 $m≥6$，令 $X_m=W+span(GTH^{j−7}:7≤j≤m)$。则维数 $m+2$，每个目标可用至多 $m$ 门精确算出，共享及共享闭包成本均为 $m+1$。|待建|混合 Horner、前缀强制、极限第五空间、平方交集与紧性。共享闭包要在单位球面一致逼近|未开始 / — / 待审|
 
-第六章新增候选 [06-JP56 至 06-V48](RESEARCH_DELTA.zh.md) 另列，尚未验收。
+第六章新增候选 [06-JP56 至 06-FH](RESEARCH_DELTA.zh.md) 另列，尚未验收。
 
-第八章新增声明及上游依赖详见 [08-P2-00 至 08-P2-11](../StructureCompetition/Lean/Audit/STATUS_SYMMETRIC.md)。[有效模型盲审](../StructureCompetition/Lean/Audit/REVIEW_EFFECTIVE_1_TO_N.zh.md) 仅对应报告内冻结快照。
+第八章新增声明及上游依赖详见 [08-P2-00 至 08-P2-11 及第三轮分项](../StructureCompetition/Lean/Audit/STATUS_SYMMETRIC.md)。[有效模型盲审](../StructureCompetition/Lean/Audit/REVIEW_EFFECTIVE_1_TO_N.zh.md) 仅对应报告内冻结快照。

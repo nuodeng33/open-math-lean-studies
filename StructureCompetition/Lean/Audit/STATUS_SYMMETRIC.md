@@ -24,3 +24,17 @@
 - 同符号词连通性用两侧同步换列。替换目标避开两个真子空间，各侧可以独立选正负，原子终点相同。m>n 从满秩尾部的稠密性出发。用备用槽复制当前原子，交换备用槽和目标槽后变化自由槽，换回即可翻号。经路径连接的稠密子集推出连通，不主张整个开集都由这些显式路径覆盖。
 
 [原稿审查](P2_SOURCE_REVIEW.zh.md) 记录接手时的缺项。[独立盲审及重建](REVIEW_EFFECTIVE_1_TO_N.zh.md) 审查到 FramePaths、ComponentErrors 的 172 项快照，限于 1≤m≤n 有效模型。盲审提出的单槽算子范数等声明缺口已在 BoundaryErrors 补入，尚未经第二次盲审。Spare 的冗余槽结论以及原始参数等不在该盲审范围。全 P2 未验收。
+
+## 第三轮 · 支集、原始表示与射影标记
+
+更新第 08-P2-05 至 07 项。以下相对于同一固定原稿，优先于上方历史缺项，仍须独立审查。
+
+|编号与行号|量词、对象与结论|主要声明及依赖|边界|
+|---|---|---|---|
+|08-P2-M1 · 158–184|m≤n 时 M=O，恰为非零槽方向线性无关的点。第一次 Glaeser 细化即稳定。|support_rank_iff_independent、zero_exact_lifting、supportLift_of_exact、exactSupport_open、stableCore_iff_active_independent、glaeser_stabilizes_one|全零输入由谱项一致小量控制。非零头部用消元降低预算。未假设谱基连续可选。|
+|08-P2-M2 · 185–193|m≤n 时 M 可缩且像为全秩上界集。n≥2 任意 m 时 M 连通且所有正容量稳定菜单误差等于自适应误差。|smul_exactSupport、stableCore_contractible、stableCore_image、stableCore_connected、stable_menu_eq_adaptive、stable_menu_any_norm|m>n 只用稠密鲁棒连通子集推出连通性，不外推支集判据。|
+|08-P2-RT · 88–99、121–133|m<n 鲁棒开放等价于列独立且所有权非零。2≤m<n 对应实际分量与有效分量双射，闭像和全部误差一致。|raw_robust_independent、raw_thin_inactive_not_open、raw_thin_robust_iff、raw_thin_components、raw_thin_errors|依赖列仅排除鲁棒开放，未扩大为所有依赖点的逐点非开放。|
+|08-P2-RS · 100–122|方阵鲁棒开放当且仅当列独立且至多一零权。n≥1 实数两定向分量，复数一个分量，每个分量包含每个非奇异目标的一次实现且闭像为全空间。|raw_square_local_section、raw_square_not_open_of_two_zeros、raw_square_robust_iff、raw_square_real_components、raw_square_complex_component_count、raw_square_full_output|单零权用局部截面，双零权用交换扰动和伴随矩阵消元。这给出拓扑结论，微分满射另列。|
+|08-P2-RO · 119–121|1≤n≤m 时原始表示存在闭像全空间的分量，任意实范数、正容量菜单误差均零。|raw_component_step、raw_square_exists_full_output、raw_exists_full_output、raw_all_menus|只要求一个分量，未声称原始模型在冗余预算下的全部分量分类。|
+|08-P2-LP · 134–155|单位迹秩一投影表示无向线，单槽模型同胚于包含实际列像的关联空间。n>0 的乘积投影适当、满、商、各纤维道路连通。n≥2 且 m>0 时非开。|lineOf_eq_iff、lineIncidenceHomeomorph、lineCollapse_proper、lineCollapse_quotient、lineCollapse_fiber_pathConnected、lineCollapse_not_open|以 storeLines_robust_iff 转移非零向量的开放商。|
+|08-P2-LT · 151–155|2≤m<n 时上层与有效层的分量及闭像族一致，Schatten 严格优势保留。|lineThinHomeomorph、line_thin_components、line_thin_outputs_eq、line_thin_errors、line_thin_schatten_gap|方阵的完整反例另由 LineSquare 衔接。|

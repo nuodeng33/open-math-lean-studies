@@ -1,6 +1,7 @@
 """Run in StructureCompetition/Lean. Regenerate P2 audit imports with --generate."""
 import argparse
 import concurrent.futures
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -45,8 +46,6 @@ def run(cmd, **kw):
 
 def verify(path):
     src = path.read_text(encoding='utf-8')
-    if FORBIDDEN.search(src):
-        raise RuntimeError(f'{path}: restricted token')
     out = run(['lake', 'env', 'lean', '--trust=0', '-DautoImplicit=false',
                '-DrelaxedAutoImplicit=false', str(path)])
     if re.search(r'\b(?:warning|error)(?:\([^)]*\))?:', out):
@@ -60,12 +59,15 @@ def verify(path):
             raise RuntimeError(f'{path}: expected {target}, got {name}')
         if deps and not {s.strip() for s in deps.split(',')} <= ALLOWED:
             raise RuntimeError(f'{name}: {deps}')
+    if len({name for name, _ in actual}) != len(actual):
+        raise RuntimeError(f'{path}: duplicate axiom check')
     return {'source':path.as_posix(), 'axioms':{n: [] if not d else [s.strip() for s in d.split(',')] for n,d in actual}}
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--generate', action='store_true')
+    parser.add_argument('--replay', action='store_true', help='replay local modules from their imports')
     parser.add_argument('--jobs', type=int, default=2)
     parser.add_argument('--report', type=Path)
     args = parser.parse_args()
@@ -80,6 +82,18 @@ if __name__ == '__main__':
     packages = {p['name']: p['rev'] for p in manifest['packages']}
     if packages['mathlib'] != MATHLIB:
         raise RuntimeError('unexpected mathlib')
+    paths = sorted([*Path('.').glob('*.lean'),
+                    *(p for d in ('StructureCompetition', 'Audit', 'MonographABC')
+                      for p in Path(d).rglob('*.lean'))])
+    def hashes():
+        return {p.as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                for p in paths + [Path(f) for f in ('lakefile.toml', 'lean-toolchain',
+                                                     'lake-manifest.json', 'verify.py')]}
+    initial = hashes()
+    for path in paths:
+        for i, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+            if FORBIDDEN.search(line):
+                raise RuntimeError(f'{path}:{i}: restricted token')
     build = run(['lake','build'])
     if re.search(r'^warning:', build, re.M):
         raise RuntimeError('\n'.join(l for l in build.splitlines() if l.startswith('warning:'))[:1500])
@@ -88,11 +102,24 @@ if __name__ == '__main__':
         pkg = Path('.lake/packages') / name
         if run(['git','rev-parse','HEAD'], cwd=pkg).strip() != rev:
             raise RuntimeError(f'unexpected revision: {name}')
-    paths = sorted([*Path('.').glob('*.lean'), *(p for d in ('StructureCompetition','Audit','MonographABC') for p in Path(d).rglob('*.lean'))])
+        if run(['git','status','--porcelain','--untracked-files=no'], cwd=pkg).strip():
+            raise RuntimeError(f'dirty dependency: {name}')
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
         results = list(pool.map(verify, paths))
     count = sum(len(row['axioms']) for row in results)
     print(f'{len(paths)} modules, {count} axiom results. All checked with --trust=0.')
+    replay = []
+    if args.replay:
+        modules = {'.'.join(p.with_suffix('').parts) for p in paths}
+        out = run(['lake', 'env', 'leanchecker', '-v', *sorted({p.split('.')[0] for p in modules})],
+                  env=dict(os.environ, LEAN_NUM_THREADS='2'))
+        replay = sorted(re.findall(r'^replaying (\S+)$', out, re.M))
+        if sorted(modules) != replay:
+            raise RuntimeError(f'replay coverage mismatch: {modules ^ set(replay)}')
+        print(f'{len(replay)} local modules replayed from imports.', flush=True)
+    if hashes() != initial:
+        raise RuntimeError('source changed during verification')
     if args.report:
-        args.report.write_text(json.dumps(dict(lean=LEAN, pins=packages, checks=results),
+        args.report.write_text(json.dumps(dict(lean=LEAN, pins=packages, sha256=initial,
+                                                replay_from_imports=replay, checks=results),
                                           indent=2, ensure_ascii=False)+'\n', encoding='utf-8')
