@@ -14,6 +14,11 @@ variable parameters is part of the model.
 * [Sums of symmetric rank-one terms](SYMMETRIC.md) gives a test of
   what happens to the answer when a zero-weight term retains its
   direction. The two notions of advantage can disagree.
+* [Polynomial equations on Hermitian matrices](MATRIX-POLYNOMIAL.md)
+  gives an unavoidable advantage under every continuous presentation
+  retaining the input matrix and an exact count for an operator norm
+  ball or sphere. [Cubic menus](CUBIC-MENUS.md) treats finite Schatten
+  norms and reduces the error to ordered integer choices.
 * [Proof and review ledger](AUDIT.md) records dependencies, review limits
   and open questions.
 

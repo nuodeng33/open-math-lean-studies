@@ -45,3 +45,25 @@ strategy rule. The stable set calculation uses orthogonal spectral
 completion including zero atoms. No covering conclusion about
 arbitrary raw matrix factorizations is inferred from the effective
 data model.
+
+## 2026-12-22. Spectral inverse model
+
+[MATRIX-POLYNOMIAL](MATRIX-POLYNOMIAL.md) depends on STABLE-CORE and
+elementary matrix analysis. The positive gap survives the presentation
+minimum, unlike the rank-one data model. Independent model contexts
+checked the collision perturbation on a repeated eigenspace, the
+strictly feasible word condition, interval witnesses, the critical
+degree construction and the operator norm argument. For the sphere
+one must retain an endpoint witness. Section 5 treats this distinction.
+A check against primary matrix functions and the differential test is
+in §6. The formula counts closed images required over a target family,
+not the number of roots of a single matrix equation.
+
+[CUBIC-MENUS](CUBIC-MENUS.md) uses the spectral model and the subspace
+bound in SYMMETRIC. Two derivations of the flat-prefix reduction use
+convexity in spectral mass or concavity of required mass in the
+prescribed loss. The prefix length may shrink, so imposing uniform
+magnitude at the original number of above-threshold entries would
+be unjustified. At integer thresholds the strict inequality defining
+an eigenvalue outside the band is essential. The sharpness proofs
+are classical, with no sampling premise.
