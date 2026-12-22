@@ -241,3 +241,106 @@ the trace of summands with
 $|\langle p,u_i\rangle|^2\le(1-\delta)\eta^2$ is at most
 $\epsilon/\delta$ for $0<\delta\le1$. This last bound sees
 nonactive alternatives as well as exact contacts.
+
+## 6. Automatic power bounds, even for comparisons using singular limits
+
+A semialgebraic generation argument need not estimate its own
+conditioning in order to prove a power comparison. Here is a
+version allowing small defects **on the receiving side too**.
+All the data measuring those defects must be supplied independently
+of the two unknown worst errors.
+
+For a specified semialgebraic family of pairs $(\Phi,b)$ require
+$b\ge0$ and
+$$
+  \operatorname{dist}_1(\Phi(xx^t),M_L)\le b\|x\|^2
+                            \quad(x\in K).                         \tag{11}
+$$
+The number $b$ can come from a construction with a discarded
+remainder. In the exact case take $b=0$. Let $T$ be a fixed set
+of unit directions containing a worst receiving direction.
+For each $p\in\overline T$ and every $\epsilon>0$, suppose one can use
+nonnegative weights $w_j$, unit inputs $x_j$ in the **ambient**
+space and members of the family to get
+$$
+ \left\|pp^t-\sum_j w_j\Phi_j(x_jx_j^t)\right\|_1+
+            \sum_j w_j b_j <\epsilon .                            \tag{12}
+$$
+There is no a priori bound on the number of summands or on the cost
+$C=\sum_j w_j\|\Phi_j\|_{1\to1}$. Unbounded coefficients before taking
+limits are permitted. It suffices to check the test on $T$ by
+approximating any limit direction first. If $T$ is semialgebraic,
+then for some $A\ge1$ and nonnegative integer $a$ determined by
+the proposed family and test set,
+$$
+   E_L^2\le\epsilon+A\epsilon^{-a}R_K,\qquad 0<\epsilon\le1 .        \tag{13}
+$$
+In particular for $E_K^2\le1/2$,
+$$
+   E_L\le\sqrt{1+A}\,2^{1/(2a+2)} E_K^{1/(a+1)}.
+$$
+The most useful test set for avoiding circular constants is the
+entire unit sphere. It can also be an explicitly prescribed larger
+set of candidates certified independently of the error values.
+
+**Proof.** Put $d=\dim\operatorname{Sym}(Y)$. Apply elementary
+conic reduction to the triples
+$(\Phi_j(x_jx_j^t),b_j,\|\Phi_j\|_{1\to1})$ in dimension $d+2$.
+A real dependence permits a weight to be removed while all three
+sums stay fixed. Thus $d+2$ terms suffice. Allow zero terms.
+
+For each accuracy there is a uniform finite bound on the cost.
+An approximation with strict inequality works on a neighborhood
+of the test direction. Use compactness of $\overline T$.
+The supremum over this compact set of the infimal costs is a
+finite, nonincreasing semialgebraic function $g(\epsilon)$.
+Indeed infima and suprema are expressed by inequalities with
+quantifiers over the reals. The matrix norms are semialgebraic
+by the real spectral theorem and compact maximization, and
+the length of a representation is bounded as just shown.
+This uses only real projection for semialgebraic sets.
+
+For clarity, a power bound follows without a regularity
+hypothesis on the optimal decompositions. The graph of $g$ has
+empty interior. In a finite polynomial sign description some
+nonzero describing polynomial must vanish at each graph point.
+Their product $P$ is nonzero and $P(\epsilon,g(\epsilon))=0$.
+The leading coefficient of $P$ as a polynomial in its second
+argument is bounded below in absolute value by $c\epsilon^a$
+for sufficiently small positive $\epsilon$, for some $c>0$ and
+integer $a\ge0$. All the other coefficients are bounded. The
+ordinary polynomial root bound gives
+$g(\epsilon)+1\le A\epsilon^{-a}$, enlarging $A$ away from zero
+by monotonicity. This proof separates the source of the exponent
+from the geometry used to establish (11) and (12).
+
+To conclude, take $Q=(1-E_L^2)I-pp^t$ at a worst direction.
+It has operator norm at most one. By (11),
+$\Phi_j^*Q+b_j I\in P_K$. Applying (1) directly to this shifted
+form would also charge the shift in the cost. Instead use the
+eigenvector proof of (1) with the bound $-b_j$ in place of
+zero. It gives
+$$
+      \lambda_{\min}(\Phi_j^*Q)\ge
+            -R_K\|\Phi_j\|_{1\to1}-(1+R_K)b_j .
+$$
+One can remove the extra factor on the defect by using (12) at
+accuracy $\epsilon/2$ when $R_K\le1$. For $R_K>1$ the asserted
+bound is automatic. Pair with $Q$ and enlarge $A$ to absorb the
+factor $2^a$. This proves (13), with the zero case obtained by
+sending $\epsilon$ to zero.
+
+The defect in (12) is **weighted**. A vanishing defect on single
+generators with a diverging sum of weights need not work. For
+example, let $K=X=\mathbb R$ and let $L$ be the two coordinate
+axes in $\mathbb R^2$. Use maps $z\mapsto t z pp^t$ for unit
+$p$ and $t>0$. A single input square generates each test at
+weight $1/t$, and the unweighted defect is at most $t$. Yet
+$E_L^2=1/2$ while $E_K=0$. This also shows why testing only
+operators converging to zero can give a spurious comparison.
+
+In particular (3) plus semialgebraic generation **in closure**
+on the entire test sphere already gives a power law, independent
+of whether the optimal representations have bounded cost.
+The argument does not supply the missing admissible maps for
+the three polynomial-evaluation problems.

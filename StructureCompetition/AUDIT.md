@@ -208,3 +208,15 @@ The finite-slope claim applies after normalization of a nonzero
 third drop. The original quadratic fold is an additional
 operation, absent from MF-25. No cost assertion for that problem
 is derived from this countermodel.
+
+## Condition numbers of comparison families
+
+[Moment comparison §6](MOMENT-COMPARISON.md) uses finite conic
+reduction in dimension $\dim\operatorname{Sym}(Y)+2$, a compact
+cover and an elementary univariate polynomial root estimate after
+semialgebraic projection. The family may depend on the direction
+and the accuracy. The defect estimate tests the cost-weighted sum
+with the actual weights, including unbounded ones. Scaling singleton
+generators down and their input weights up gives the counterexample
+to an unweighted rule. The exponent depends on the family and
+candidate directions, and this is a conditional comparison.
