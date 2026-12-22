@@ -97,11 +97,11 @@ P2 的 $n≥2$，实对称或复 Hermitian，实向量空间拓扑。有效输�
 
 [01-16-J](EvenAnchor/README.zh.md) 对应 R/M degree30/manuscript.tex 第 169–221 行。由 `MultiplicationBudget.Even32.Manuscript.manuscript_det` 得原 16 阶系数行列式 $-2^{46}$，余数为 19。`value_program` 经独立系数到门权重的编译接上真实程序，`scaled_in_chart`、`five_products`、`six_products_even` 从此子式推出覆盖。8 模块和 [53 条具名证明](EvenAnchor/DECLARATIONS.tsv) 已核验重放。标准公理子集。[第三关](Audit/EVEN_ANCHOR_REFEREE.zh.md) 已独立复算，[第四关](Audit/EVEN_ANCHOR_BLIND.zh.md) 已通过。
 
-[01-J34、01-RAY、01-Q、05-Q](Extensions/README.zh.md) 对应 34 权重图、过单项式的直线与有限系数查询。入口包括 `MultiplicationBudget.Chart.neighbourhood34`、`MultiplicationBudget.MonomialRays.tangentConeAt_monomial` 和 `MultiplicationBudget.UniversalQuery.rationalBox_iff`。任意预算与次数的不稠密性等价于存在有理开盒，不自动给出判定答案。8 模块和 [114 条具名证明](Extensions/DECLARATIONS.tsv) 已核验重放。标准公理子集。[第三关](Audit/EXTENSIONS_REFEREE.zh.md) 已复核，另排第四关。
+[01-J34、01-RAY、01-Q、05-Q](Extensions/README.zh.md) 对应 34 权重图、过单项式的直线与有限系数查询。入口包括 `MultiplicationBudget.Chart.neighbourhood34`、`MultiplicationBudget.MonomialRays.tangentConeAt_monomial` 和 `MultiplicationBudget.UniversalQuery.rationalBox_iff`。任意预算与次数的不稠密性等价于存在有理开盒，不自动给出判定答案。8 模块和 [114 条具名证明](Extensions/DECLARATIONS.tsv) 已核验重放。标准公理子集。[第三关](Audit/EXTENSIONS_REFEREE.zh.md) 与[第四关](Audit/EXTENSIONS_BLIND.zh.md) 均通过。
 
 [08-AR、08-FM-11、08-TR-1、08-ALG 与 08-SP 独立盲审](../StructureCompetition/Lean/Audit/GRID_ARITHMETIC_BLIND.zh.md) 已对 chapter8b 的 136 个相关模块独立重建、审计和重放。适用范围以冻结输入为准，SPACING 原稿错误逆向见 E-4。
 
-[01-HI](HistoryIndex/README.zh.md) 延续 R/M degree32/classification.md 的模型，细化到[全部 89 条标签序列](HistoryIndex/HISTORIES.tsv)。命名空间 `MultiplicationBudget.Histories.Index`。由 01-H 的 `inspect`、翻倍上界与插入定理推出 `index_program_iff`、`feasible_card`、`five_and_six`。每行都有真实程序，`query_spec` 与 `query_obstruction` 说明费用为 33 的三个主导族及其余 86 条的共同代数障碍。费用是覆盖参数上界。10 模块、[63 个具名证明](HistoryIndex/DECLARATIONS.tsv) 已严格机验和重放，仅用标准公理子集。[第三关](Audit/HISTORY_INDEX_REFEREE.zh.md) 另验 912,294 个实际因子对。第四关待复现。
+[01-HI](HistoryIndex/README.zh.md) 延续 R/M degree32/classification.md 的模型，细化到[全部 89 条标签序列](HistoryIndex/HISTORIES.tsv)。命名空间 `MultiplicationBudget.Histories.Index`。由 01-H 的 `inspect`、翻倍上界与插入定理推出 `index_program_iff`、`feasible_card`、`five_and_six`。每行都有真实程序，`query_spec` 与 `query_obstruction` 说明费用为 33 的三个主导族及其余 86 条的共同代数障碍。费用是覆盖参数上界。10 模块、[63 个具名证明](HistoryIndex/DECLARATIONS.tsv) 已严格机验和重放，仅用标准公理子集。[第三关](Audit/HISTORY_INDEX_REFEREE.zh.md) 另验 912,294 个实际因子对。[第四关](Audit/HISTORY_INDEX_BLIND.zh.md) 用独立次数枚举核对全部 89 行并重建重放。
 
 [08-TR-8 至 08-TR-14](../StructureCompetition/Lean/Audit/CRITICAL_TRANSITION.zh.md) 对应 R/C CUBIC-TRANSITION §§1–2，沿 08-TR-1 至 7、08-SP 的充分方向证明 `StructureCompetition.CubicTransition.critical_matrix_limit`，并对分量菜单由 `component_labels`、`fixed_component_limit` 与 `critical_component_limit` 证明去重、计重分布。计重结论要求该列菜单达到原映射的最优渐近常数。机验及重放通过，仅三标准公理子集。[第三关含修订](../StructureCompetition/Lean/Audit/TRANSITION_REFEREE.zh.md)、[临界盲审](../StructureCompetition/Lean/Audit/TRANSITION_CRITICAL_BLIND.zh.md) 及分量标签的独立盲审通过。
 
@@ -114,3 +114,5 @@ P2 的 $n≥2$，实对称或复 Hermitian，实向量空间拓扑。有效输�
 [01-J34-N](Chart34Exact/README.zh.md) 对照 R/M README.md 第 176 行的原权重与原列序。命名空间 `MultiplicationBudget.Chart.Exact34` 的 `manuscript`、`joint_neighborhood`、`local_coverage` 依赖 01-J34，核对系数、取样、Vandermonde 三个行列式模 101 分别为 53、66、87。任意指定原权重开邻域内可实现恰 32 次系数的一个开球。4 个上游和 10 个本包模块已机验、重放，共 711 个常量，其中本包 391 个，标准公理子集。[数学复核](Audit/CHART34_EXACT_REFEREE.zh.md) 已通过。独立重建另记。
 
 [01-M 至 01-ABC 等基础结果的独立重建](Audit/FOUNDATIONS_BLIND.zh.md) 覆盖核心与连接包共 146 个模块，逐项核对 4,542 个常量。历史未接入的 A/B/C 结论、七八门未决输入不在此验收范围。
+
+[01-CX](ComplexChart/README.zh.md) 取 R/M README.md 第 176 行与 degree32/classification.md 第 49 至 61 行的真实线路。命名空间 `MultiplicationBudget.ComplexChart`。由 01-J34、三图开像、Chevalley 和零点定理得到 `pointwise_constructible`、`common_principal`、`common_dense`。对每个 32 次复目标与任意正误差，`same_degree_with_fixed_slot` 给出一个四图同时能产生的同次六乘近似，原 34 权重的零基第 29 项固定为 5。实权问题保留。4 个上游与 7 个本包模块已机验重放，本包 124 项公理打印及 [39 条具名证明](ComplexChart/DECLARATIONS.tsv) 仅用标准公理子集。[第三关](Audit/COMPLEX_CHART_REFEREE.zh.md) 通过，独立重建另记。
