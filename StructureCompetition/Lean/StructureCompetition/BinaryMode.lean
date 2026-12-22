@@ -1,7 +1,5 @@
 module
 
-public import StructureCompetition.BinaryMode.Completion
-public import StructureCompetition.BinaryMode.LargeOutput
-public import StructureCompetition.BinaryMode.Nearest
+public import StructureCompetition.BinaryMode.CubicDescent
 
-/-! Sharp tensor norm bounds, contact and completion for a two-dimensional real input. -/
+/-! Sharp tensor norm bounds, local rigidity and cubic descent for a two-dimensional real input. -/

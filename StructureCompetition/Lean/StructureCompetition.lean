@@ -17,3 +17,5 @@ public import StructureCompetition.CubicArithmetic
 public import StructureCompetition.CubicTransition
 public import StructureCompetition.SharedReadout
 public import StructureCompetition.BinaryMode
+public import StructureCompetition.PencilSelection
+public import StructureCompetition.ThreeShared

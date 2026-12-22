@@ -29,3 +29,25 @@
 **边界。** 本批的局部结论限于 \(m\ge 2n\)。在 \(n\le m<2n\) 尚需解决所补行块的压缩扰动。奇方模型的实现及接触亏损已经核验，单一正交轨道的共轭分类尚未由本批给出。§§5–6 的定量速率和稳定性也未计入此批。
 
 **核验。** 以 Lean 4.37.1、固定 Mathlib、单线程逐源 `--trust=0 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -Dpp.unicode.fun=true`，每个公开 lemma 和 theorem 单列 `#print axioms`，仅容许 propext、Classical.choice、Quot.sound 的子集。两组分别为 15/103、6/24 个模块与公开定理。21 个模块逐个 `leanchecker -v` 重放。联合入口、合并后的环境扫描及独立重放由总验收另记。
+
+## 第二批 30 个模块
+
+第一批保留。新增 `Normalize, ThirdOrder, ReplaceRow, Mix, Stationarity, Legs, Dimension, Gram, SkewBlock, Moment, Tangent, Squeeze, Ties, MetricPath, Supported, TieVariation, TieScalar, Area, Kernel, OtherColumn, HiddenLine, PartialComplex, Parity, Qualitative, ComplexFrame, Adapted, Orbit, OrbitLaw, RateBasics, CubicDescent`。入口为 `StructureCompetition.BinaryMode.CubicDescent`，共 51 个源模块，283 个公开定理或引理。按模块文件名排序、每行由 SHA256、两个空格、文件名和 LF 构成的清单 SHA256 为 `0df8040035638e8c115cfe685ff762b2b234073d16cda9f0dd2df014caab4e46`。
+
+**原文结论。** `binary_mode` 在 \(m\ge n\ge2\) 给出局部蕴含全局、精确平方值 (1)、全方向接触及实参数互异最近点。`local_iff_global`、`local_iff_value` 也允许 \(n=1\)。`local_ordinary` 给谱为一时的正交乘法充要判据，`odd_orbit_iff` 在 \(n=2d+1\) 给与显式 `oddTensor` 同轨的充要判据，`model_contacts` 给 (2) 的乘积为零判据。`cubic_descent` 以输入非零、非全局及 \(m\ge n>0\) 为条件，给出
+\[
+ \exists c,\delta_0>0,\quad \forall\,0<\delta<\delta_0,\quad
+ \exists U\ne0,\quad\|U\|_F=\|T\|_F,\ \|U-T\|_F\le\delta,\
+ \mathcal R(U)\le\mathcal R(T)-c\delta^3 .
+\]
+因此同时实现原文 (6) 和固定球面版本。
+
+**压缩与平局。** 取谱为一的 \(T\) 及补行 \(D\)，记 \(L=T^*T+D^*D-I\)。以下论证只用 `ThirdOrder`，即一条在零点可微且正向可行的曲线若有 \(t^p f(t)\) 作能量增益下界，\(p\le3\) 且 \(f\) 在零点连续，则 \(f(0)\le0\)。局部能量极大蕴含这条条件。反向否定这条条件直接产生下降曲线所需的正系数。
+
+* 把 \(T\) 的任选单位行 \(x\) 换成 \((x+t y)/\sqrt{1+t^2}\)，\(y\) 为 \(D\) 的任选单位输出坐标对应行。一次、二次系数给行正交和 \(\|x\|\ge\|y\|\)。\(m+1>n\) 保证某个非平凡行组合在一条二元坐标腿上的分量为零，故是纯张量。用补行在纯张量的等式得 \(\|D^*\|\le1\)。
+* 任取二元正交基，\(L\) 的对角块为零，非对角块为一对互反的斜对称算子。因此 \(L^3\) 在乘积方向的二次值也为零。令 \(B=L-L^2\)，则 \((I+L)B=L-L^3\)。以 \(I+tB\) 作输入变换后只需 \(1+O(t^2)\) 缩放即可保持可行，故相应能量一阶系数为零。总行块的一阶系数也是零。遗漏块逐列的一阶项等于 \(\|D^*Dz\|^2-\|Dz\|^2-\|DLz\|^2\)，总和为零迫使 \(DL=0\)。
+* 若 \(D\ne0\)，两侧都有行长一的单位输出方向。取支撑在 \(\ker L\) 且在纯张量上二次值为零的自伴 \(B\)，用其正交特征基构造 \((I+tB)^{1/2}\)。平方根在零点逐列可微，能量恰为一次函数。在等长行转动后同时用这族变换和反号变换，能量差形如 \(\pm t^2(a+t b)/(1+t^2)\)，先看两侧二阶再看三阶，必有 \(a=b=0\)。这给整个平局空间上同一标量二次型。用由任意两个斜块核向量构造的对称有向面积算子，排除两个独立的核方向。
+* 所有遗失行因而共用第二因子 \(v\)。取其中一条单位遗失行作 \(b_0\otimes v\)，则 \(T(b_0\otimes v)=0\)。另一腿的伴随单射，进而 \(m=n\)。该腿本身也单射，故每一条遗失行均平行于 \(b_0\otimes v\)，遗失能量恰一。余下的 \(v^\perp\) 上存在正交斜结构，故维数为偶数。按正交对 \((u,Ju)\) 逐步补基给出共轭及全体正规轨道。
+* 最后把能量增益转为比值下降，在非零点做径向归一化。可微性给原点附近线性的位移界，有限维范数比较把它换成 Frobenius 预算。常数可依赖给定张量，预算的全称量词保留。
+
+第二批逐源编译及公开定理公理检查均已通过。第三次方的最优性例子和 §6 的稳定性估计不属于这 51 个模块的结论。
