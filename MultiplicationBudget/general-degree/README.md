@@ -50,6 +50,17 @@ can fail even in closure. Separately, [one nested example at every
 budget](THREE-SHARED.md) has individual exact evaluation at $m$
 and shared cost $m+1$ even in closure.
 
+At 56 a [seven-product joint readout](JOINT-44-24.md) with six
+additional scalars controls history 39. Near general true
+inverses the two different joint distances at six and seven
+products are comparable on a whole weak neighborhood. On the
+two-dimensional fiber with fixed final target both are first
+order, even with individually regular scalar programs.
+The [lower](MARKED-PAIR-TANGENT.md) and
+[upper](JOINT-LEAK-44.md) separations for general marked pairs
+still hold with arbitrarily small errors above the requested
+output degrees.
+
 ## Exact degrees at a fixed budget
 
 The main question is the exact real same-degree boundary for arbitrary
