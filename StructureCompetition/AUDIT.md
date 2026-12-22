@@ -82,3 +82,22 @@ restricted the zero-band comparison with the signed model to
 $n\ge2$, as the effective single-slot cone is connected.
 The exact arithmetic [run](check-cubic.txt) checks the implementation,
 without being used to infer the asymptotic limit.
+
+## 2026-12-22. Proper realization
+
+[PROPER-CORE](PROPER-CORE.md) strengthens STABLE-CORE by realizing
+the optimum over all presentations with a single proper surjection
+having compact contractible fibers, even when the maximal open
+restriction fails local closedness. The proof uses compatible
+semialgebraic triangulation, projection and dimension theory. It
+does not require triangulating the map. A proposed single compact
+piece could lose a lift at its own boundary. The final proof uses
+$\dim L+1$ nested compact pieces and a polynomial relation among
+their distances. Independent contexts checked the uniform power
+argument and the shell induction. The barycentric version uses
+$r_i=0$ as the active test and $r_i=h_i=0$ on the compact pieces.
+It gives explicit strong deformation retractions. These retractions
+concern spaces, without any claim of preserving the value of the
+computation along the homotopy. This is a classical argument using
+existing triangulation and Glaeser theory. Its precise relation to
+other resolution constructions still merits literature review.

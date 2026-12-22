@@ -11,6 +11,8 @@ variable parameters is part of the model.
 * [The minimum over every continuous presentation](STABLE-CORE.md)
   uses Glaeser refinement and proves that the last refinement can
   change the necessary menu size from one to any prescribed number.
+  [Proper realization](PROPER-CORE.md) attains the minimum without
+  losing compactness over compact sets or changing homotopy types.
 * [Sums of symmetric rank-one terms](SYMMETRIC.md) gives a test of
   what happens to the answer when a zero-weight term retains its
   direction. The two notions of advantage can disagree.

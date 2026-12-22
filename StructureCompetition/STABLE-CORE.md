@@ -70,7 +70,10 @@ If $M$ is locally closed in $P$, replace $M$ in the construction
 of $Q$ by its relative closure. Since $M$ is open in that closure,
 the same positive-height sets give the upper bound. Now $q$ is
 proper as well. Without this extra condition the first construction
-can fail to be proper. If $M=R_f$, the identity already attains
+can fail to be proper. [PROPER-CORE](PROPER-CORE.md) removes the
+extra condition entirely by varying the fiber heights. Its realizing
+map has compact interval fibers, with homotopy equivalences also on
+the relevant open restrictions. If $M=R_f$, the identity already attains
 the minimum. For arbitrary open surjections the refinement commutes
 with inverse image at every step by [INTRINSIC, Theorem 2](INTRINSIC.md)
 applied to the restricted maps. Thus the proper open and connected-fiber
