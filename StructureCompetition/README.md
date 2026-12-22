@@ -55,3 +55,9 @@ depends on this general theory in one direction only.
 support rule for signed sums controlled only after translating
 the underlying polynomials. Its [application to finite families](../MultiplicationBudget/general-degree/MOMENT-ASCENT.md)
 includes arbitrary cancellation at the specified orders.
+
+[Isolated gaps with real prefixes and genuine adjoining products](ISOLATED-GAPS.md)
+shows why the joint error implications do not follow from
+semialgebraicity, contact balance and extension by one gate. It
+is a comparison model and does not contradict the original
+circuit conjecture.

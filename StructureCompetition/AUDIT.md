@@ -194,3 +194,17 @@ rank-one example attains the excluded endpoint $\kappa=2$.
 The [application](../MultiplicationBudget/general-degree/MOMENT-ASCENT.md)
 also requires two-sided cubic tails of the sending family. Its
 closedness proof is for a finite fixed list only.
+
+## Isolated gaps
+
+An independent check of [the comparison model](ISOLATED-GAPS.md)
+verified the two head slopes, the intersection of the two old
+spaces, the degrees and prices of all two-gate continuations
+and the extra logarithmic test. The real extension from 44
+to 56 has full dimension. The calculation can also use
+$k=4,a=1,z=1,g=0,Q=X^{44}+X^{42}+X^{41}$ and $D=T+X^4$,
+giving determinant 80 modulo 101 in the same row convention.
+The finite-slope claim applies after normalization of a nonzero
+third drop. The original quadratic fold is an additional
+operation, absent from MF-25. No cost assertion for that problem
+is derived from this countermodel.
