@@ -1,4 +1,17 @@
-# P2 · SYMMETRIC.md 工作状态
+# P2 · SYMMETRIC.md 验收总览
+
+**主定理按原稿的数学结论完成四关核验。** 起点为 ef465471，盲审对应已推送的 bd25ca5eb430e0a52abbb394427ae9a545fcae9b。覆盖 n≥2 的实对称及复 Hermitian 矩阵，任意正整数预算，允许零槽。原始网络、有效原子、无向直线三种输入按各自的实际拓扑和连通分量处理。严格误差比较均在每个指定范数自己的单位球面上。
+
+|核验|证据与限制|
+|---|---|
+|数学对应|[起点评审](P2_SOURCE_REVIEW.zh.md)、[原始薄矩形与误差](RAW_THIN.zh.md)、[原始方阵与微分](RAW_SQUARE.zh.md)、[适当商](LINE_QUOTIENT.zh.md)。下文按阶段记录，早期缺项由后续行更新。|
+|内核|bd25ca5e 的 489 项 P2 公开声明通过。工作根已并入 StructureCompetition 与 Audit。当前导出清单见 [AxiomsSymmetric](AxiomsSymmetric.lean)，重放和逐项公理见 [机器报告](../../../Monograph/lean-audit.json)。|
+|独立反驳|[审稿意见](P2_REFEREE.zh.md)。保留关于取向及测试集的原稿勘误。审查时指出的导数、算子范数和原始商拓扑项均已补入。|
+|独立盲审和复现|[从原稿复算](P2_BLIND_FINAL.zh.md)。独立重建并重放 P2 导入闭包的 52 个本地模块，逐项复核 489 个目标及 1448 条声明记录。外部依赖使用锁定缓存。|
+
+此后将盲审附录的四项推论纳入 [Corollaries](../StructureCompetition/Symmetric/Corollaries.lean)，并在 [RawSquareAnalytic](../StructureCompetition/Symmetric/RawSquareAnalytic.lean) 加入 5 个实解析补强声明。新增 9 项经联合机验，解析补强不计入先前的独立盲审。一般半代数、Hardt 和维数下降属于第七章。原稿的部分微分几何证明由局部截面或切锥证明替代，未据此宣称构造了完整流形图册。
+
+## 历史阶段记录
 
 原文取 research/mf25-function-field-abc 的 084c682fdabdd61b3dacb44b6bfecb195a22f322，和接手提交 ef46547192ec4ab98e44eccaa0b099f2951e1455 的该文件一致。精确位置见 [独立原稿评审](P2_SOURCE_REVIEW.zh.md)。分支工作根为 StructureCompetition.Symmetric 和 Audit.AxiomsSymmetric。保留原有两个已审根的边界。以下新声明均在 StructureCompetition.RankOneAtom 命名空间。实数与复数统一为 RCLike。
 
@@ -23,7 +36,7 @@
 - 08-P2-11。one_opNorm 和 one_schatten 直接在唯一实际分量族上证明 m=1 任意正菜单容量的误差。spare_all_menus 对 m>n 得所有实范数下零误差。
 - 同符号词连通性用两侧同步换列。替换目标避开两个真子空间，各侧可以独立选正负，原子终点相同。m>n 从满秩尾部的稠密性出发。用备用槽复制当前原子，交换备用槽和目标槽后变化自由槽，换回即可翻号。经路径连接的稠密子集推出连通，不主张整个开集都由这些显式路径覆盖。
 
-[原稿审查](P2_SOURCE_REVIEW.zh.md) 记录接手时的缺项。[独立盲审及重建](REVIEW_EFFECTIVE_1_TO_N.zh.md) 审查到 FramePaths、ComponentErrors 的 172 项快照，限于 1≤m≤n 有效模型。盲审提出的单槽算子范数等声明缺口已在 BoundaryErrors 补入，尚未经第二次盲审。Spare 的冗余槽结论以及原始参数等不在该盲审范围。全 P2 未验收。
+[原稿审查](P2_SOURCE_REVIEW.zh.md) 记录接手时的缺项。[独立盲审及重建](REVIEW_EFFECTIVE_1_TO_N.zh.md) 审查到 FramePaths、ComponentErrors 的 172 项快照，限于 1≤m≤n 有效模型。盲审提出的单槽算子范数等声明缺口已在 BoundaryErrors 补入，尚未经第二次盲审。Spare 的冗余槽结论以及原始参数等不在该盲审范围。当时全 P2 尚未验收。
 
 ## 第三轮 · 支集、原始表示与射影标记
 

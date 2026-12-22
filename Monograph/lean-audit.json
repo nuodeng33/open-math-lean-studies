@@ -13,11 +13,12 @@
   },
   "sha256": {
     "Audit/Axioms.lean": "06987dbb4dd6db7732ab73c71c0b4750499831647ea7be78a781b68d0352e583",
+    "Audit/AxiomsExtensions.lean": "b3a7aaf1135dfee11ced80529e36bde86f2220b37d4e1fb57d2bf206866a320b",
     "Audit/AxiomsMatrixPolynomial.lean": "0c73aaaf5e918bb7ef8aa2770a12f1be92db771768175ed87f54749f4667d93c",
     "Audit/AxiomsStableCore.lean": "97d882c534ae7a1046a05de5a71998423bc47d41689ceec44b7c1388bf628fe2",
-    "Audit/AxiomsSymmetric.lean": "0afd03c5070d323f6fafc10d61ffa87007d5d422604dd7c04b9de73bb3ea666d",
+    "Audit/AxiomsSymmetric.lean": "57c9b073a55a58e81a9ce369ac7006cb4460de82eab08327bd7f11b14bb3d805",
     "Audit/Statements.lean": "6df5a60dc1a74d3171fdad6bc5ec6e177d351df4c812828c07ac8ad6aa5d9688",
-    "Audit.lean": "1f367786d63aae811fa8e591d0913b510cdba69248c9a7f850b30e08a99c0dc5",
+    "Audit.lean": "4a64d77896efd9030c9a14fd06a08dc38a4f890796df6bf0061872e464bd8a6b",
     "MonographABC/FreeRowsWitness.lean": "0ce16f222ae655731b87a11eb01028f7b17df69acb4326470b11cf6ff7ca0f06",
     "MonographABC/OrderedChart.lean": "de96f726e9a69eab5dfbd03eb45232c1872175890057e97badcc4aa3563c99c4",
     "MonographABC/ReflectionFreeRows.lean": "f87adf85127a74806ff6143a7725962a4227305c2983002703ad9932925556f6",
@@ -29,6 +30,10 @@
     "StructureCompetition/Basic.lean": "5d0abfccfe525bd4b71f803a1290c63ebabdfedfc89e3aeb92d8ce13fe36bd45",
     "StructureCompetition/Components.lean": "c303585c15dbb53a002849f7ccb8975d955dfcbded5c27df7cb6316bf7a1075f",
     "StructureCompetition/FiniteCover.lean": "4a3578ec3eef06393d98019de752792ad0c710966ad0f30ef9d6270972a10960",
+    "StructureCompetition/MatrixPolynomial/BlockComposition.lean": "0df6d98876811e32ddd7091058f5896d3034fcb38a8a65932f1215790556d99c",
+    "StructureCompetition/MatrixPolynomial/BlockPacking.lean": "af6a6fb1457398c0954e96e81acf6ddb0e237086ecc37ff7059da4bf8db44255",
+    "StructureCompetition/MatrixPolynomial/BlockTopology.lean": "75822ead6bae970927b0b5001c244d07577d1549fde4fd0b499dba2f764dbeda",
+    "StructureCompetition/MatrixPolynomial/BlockWords.lean": "f1dfcc78b1864a7c2c4a681a43754b3212a2e6cd9f11c1c1bc3a688831952a9e",
     "StructureCompetition/MatrixPolynomial/Main.lean": "cdd618c39b93d85d01e49b4ccff3c05ebdebcb9222cf590d56a73de842307f35",
     "StructureCompetition/MatrixPolynomial/MatrixComponents.lean": "f9439e9dc30baadca51b0d889256ade758edf413873e04e765fab4e268798122",
     "StructureCompetition/MatrixPolynomial/MatrixOpenLocus.lean": "6e837a8847eebf456df581d1f0588635a1eb51ad60ea1f063b99bf59765f47db",
@@ -37,7 +42,7 @@
     "StructureCompetition/MatrixPolynomial/ScalarBranches.lean": "b3d1217d17be95b0db4348d35838ef08492e1b4acede56e069f1e1e12cdebf79",
     "StructureCompetition/MatrixPolynomial/SharpDegreeBound.lean": "f45976c0dfc7266b47f69d1405f9ff7e6e5e1f721ebda67d788b2bf3b3368dcc",
     "StructureCompetition/MatrixPolynomial/SpectralLocus.lean": "e345d9acfa1c6e510e52e6037680a044d09e545c3b26cadf539dcbda6d20853e",
-    "StructureCompetition/MatrixPolynomial.lean": "19008966b57c30d6f17c689e88a6cd74c71e76b70b9f8429249c458bd3b8cbc0",
+    "StructureCompetition/MatrixPolynomial.lean": "74177c5eccb1a3698bfeda03749bf8a64f6c30527939e62bd253b97b490f9105",
     "StructureCompetition/MenuError.lean": "a3c8fc7388612d906ace0689cbd32d18a5903388c0cc4bf48c40a7949dd7a4ff",
     "StructureCompetition/NormRobustness.lean": "7a412188d455f707e298666fcacd7af01a76c99be9a0b9c2900b8f2df9a3b431",
     "StructureCompetition/OpenLocus.lean": "7609f8592badef30cae2996fd39af9324e20502356bdfb4821caf40fbe28ac7d",
@@ -51,6 +56,7 @@
     "StructureCompetition/Symmetric/Atoms.lean": "c1433f56b24bc6e2a1f3bee1073668329cd20f132911d91c2c322871dc1f5c80",
     "StructureCompetition/Symmetric/BoundaryErrors.lean": "4f44e602b0927495bcc4edbda56abacfd4ebc00295376fb854f211554404aa29",
     "StructureCompetition/Symmetric/ComponentErrors.lean": "88966ed136494f4ad49ed653633ff4c18d93f44c5312f272aae100e707356804",
+    "StructureCompetition/Symmetric/Corollaries.lean": "5966de2b9a9bd25720d73028efb509ab6fdb5d367a9afee505b781c645f42060",
     "StructureCompetition/Symmetric/Elimination.lean": "db22688d024c033ceb9d824de3dda9c05a278f71622f8503c0c6786d9408f8e0",
     "StructureCompetition/Symmetric/FramePaths.lean": "8d3351ff43b11a7c8388cdec7efb31b5a600d42125639ae2e8745220540d6da6",
     "StructureCompetition/Symmetric/LineLocus.lean": "de78a13e0a5323011020314a9a579828f1ffbc2135cc7aa62621e7cc924fb163",
@@ -66,6 +72,7 @@
     "StructureCompetition/Symmetric/RawProjection.lean": "72fa48b02c1f052b14592ea071a3c6d82281b4f7888932cf3d8c7c72ca846556",
     "StructureCompetition/Symmetric/RawSpare.lean": "bc185fd932ba6bdaa681a2e294788076378082d6976ae7cf8f60a5bfa221c16f",
     "StructureCompetition/Symmetric/RawSquare.lean": "ca3581d5c0ba87dd629c01fc2cedf6f95968e2e62ff71e969b416e15639c4d61",
+    "StructureCompetition/Symmetric/RawSquareAnalytic.lean": "96e9aa3eac2bd89b356f4f926ec5cad47626323454147cde83e5e705f13c887e",
     "StructureCompetition/Symmetric/RawSquareComponents.lean": "a465cd619a50bbcfbb9a3ae9df7b540341b6c291b0dd80b202cbf129e1fc19f2",
     "StructureCompetition/Symmetric/RawSquareDerivative.lean": "05d0c0f8de5ef144739d19b5bd228497fa020a2b4b943314c1921a012ac08b55",
     "StructureCompetition/Symmetric/RawSquareObstruction.lean": "a7e8973865b6ccfb0944c36284ab7b2e340853d3c87476d05f3c535f1db4a8b7",
@@ -89,16 +96,17 @@
     "StructureCompetition/Symmetric/Support.lean": "f6a883f0d94e71fe2300207992020dc0cdd7c3b33e92734fa0426c1cc66561e4",
     "StructureCompetition/Symmetric/SupportLift.lean": "ea1d25792405237b2c6268753648895f143df1becc3eabd7a3fec880e3b0a506",
     "StructureCompetition/Symmetric/Theorem1.lean": "43a7a6808d75b7c16b6555ee0159458182e3dff44ce4a73b8cb82c639884dbe5",
-    "StructureCompetition/Symmetric.lean": "4ed552e4d7e1534a89717eda7013619d496e0d52ca92445ec39cb8eff3442f53",
-    "StructureCompetition.lean": "a0b1a7d141e1099f969ace758753c0aa0c11913f5d7d7a1261dc9434bdc9b1ba",
-    "lakefile.toml": "8f304d1c320a5c809c836ad7a00dfdfeec4581fb16657f0408fb845ab6ca0bec",
+    "StructureCompetition/Symmetric.lean": "18d35204d76864c3d9ec7695e3408fe729ecb4de96b79a28e4af4f284e0d0115",
+    "StructureCompetition.lean": "8f23a42fa90a92e75bde25d292738233f3e8295dbed55315e909d50c66e653d8",
+    "lakefile.toml": "c33a9c284172162a206fd25443df4e483736f703da0e70156cea1ea9d59a3f9c",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
     "lake-manifest.json": "73f3652fd83cfbc77796adecb06d33d43b0cde2ef36cb9beff2ea9d7515b59c4",
-    "verify.py": "294338a9b85c82646f355c5e9843aee6568ce2524595574a71e918c5b88d8bc9"
+    "verify.py": "1c03b483e2d801910ec6cd3794dc958b70e7079c7c69f8b4e26c3f92df489c93"
   },
   "replay_from_imports": [
     "Audit",
     "Audit.Axioms",
+    "Audit.AxiomsExtensions",
     "Audit.AxiomsMatrixPolynomial",
     "Audit.AxiomsStableCore",
     "Audit.AxiomsSymmetric",
@@ -116,6 +124,10 @@
     "StructureCompetition.Components",
     "StructureCompetition.FiniteCover",
     "StructureCompetition.MatrixPolynomial",
+    "StructureCompetition.MatrixPolynomial.BlockComposition",
+    "StructureCompetition.MatrixPolynomial.BlockPacking",
+    "StructureCompetition.MatrixPolynomial.BlockTopology",
+    "StructureCompetition.MatrixPolynomial.BlockWords",
     "StructureCompetition.MatrixPolynomial.Main",
     "StructureCompetition.MatrixPolynomial.MatrixComponents",
     "StructureCompetition.MatrixPolynomial.MatrixOpenLocus",
@@ -138,6 +150,7 @@
     "StructureCompetition.Symmetric.Atoms",
     "StructureCompetition.Symmetric.BoundaryErrors",
     "StructureCompetition.Symmetric.ComponentErrors",
+    "StructureCompetition.Symmetric.Corollaries",
     "StructureCompetition.Symmetric.Elimination",
     "StructureCompetition.Symmetric.FramePaths",
     "StructureCompetition.Symmetric.LineLocus",
@@ -153,6 +166,7 @@
     "StructureCompetition.Symmetric.RawProjection",
     "StructureCompetition.Symmetric.RawSpare",
     "StructureCompetition.Symmetric.RawSquare",
+    "StructureCompetition.Symmetric.RawSquareAnalytic",
     "StructureCompetition.Symmetric.RawSquareComponents",
     "StructureCompetition.Symmetric.RawSquareDerivative",
     "StructureCompetition.Symmetric.RawSquareObstruction",
@@ -372,6 +386,161 @@
           "Quot.sound"
         ],
         "StructureCompetition.cubic_perturbation_counterexample": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "Audit/AxiomsExtensions.lean",
+      "axioms": {
+        "StructureCompetition.MatrixPolynomial.block_error_curves": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.block_menu_policy": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.block_native_curves": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.labelled_scalar_channels": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.W_le_iff_witnesses": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.pi_error_le_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.block_error_classification": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.pi_witness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.card_bdry": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.card_product_boundary": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.BlockWitness.ball_threshold": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.BlockWitness.sphere_threshold": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.pi_openLocus": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.pi_robustLocus": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.component_eq_of_common": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.pi_component_projection": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.pi_component_set": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.pi_component_equiv": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.pi_image_equiv": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.pi_stable_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.blockMap_surjective": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.blockMap_continuous": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.blockMap_loci": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.block_component_classification": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.block_components_finite": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.witness_of_separation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.edgeWord_nonempty": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.interior_word_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.spectrum_hits_endpoint": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.MatrixPolynomial.block_witness_exists": [
           "propext",
           "Classical.choice",
           "Quot.sound"
@@ -1127,6 +1296,26 @@
           "Quot.sound"
         ],
         "StructureCompetition.RankOneAtom.dense_component_upper_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.attainable_nested": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.distinct_component_outputs": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.spare_pathConnected": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.stable_universal_attainment": [
           "propext",
           "Classical.choice",
           "Quot.sound"
@@ -1922,6 +2111,31 @@
           "Quot.sound"
         ],
         "StructureCompetition.RankOneAtom.raw_square_robust": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.contDiff_rankOne": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.contDiff_rawMap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.contDiff_fixedWeightMap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.raw_square_submersion_chart": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.RankOneAtom.raw_square_analytic_section": [
           "propext",
           "Classical.choice",
           "Quot.sound"
@@ -3597,6 +3811,22 @@
       "axioms": {}
     },
     {
+      "source": "StructureCompetition/MatrixPolynomial/BlockComposition.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/MatrixPolynomial/BlockPacking.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/MatrixPolynomial/BlockTopology.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/MatrixPolynomial/BlockWords.lean",
+      "axioms": {}
+    },
+    {
       "source": "StructureCompetition/MatrixPolynomial/Main.lean",
       "axioms": {}
     },
@@ -3685,6 +3915,10 @@
       "axioms": {}
     },
     {
+      "source": "StructureCompetition/Symmetric/Corollaries.lean",
+      "axioms": {}
+    },
+    {
       "source": "StructureCompetition/Symmetric/Elimination.lean",
       "axioms": {}
     },
@@ -3742,6 +3976,10 @@
     },
     {
       "source": "StructureCompetition/Symmetric/RawSquare.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/Symmetric/RawSquareAnalytic.lean",
       "axioms": {}
     },
     {

@@ -1,0 +1,43 @@
+module
+
+public import StructureCompetition.MatrixPolynomial
+
+-- P3 extensions to the inherited matrix polynomial chapter.
+
+-- BlockComposition.lean
+#print axioms StructureCompetition.MatrixPolynomial.block_error_curves
+#print axioms StructureCompetition.MatrixPolynomial.block_menu_policy
+#print axioms StructureCompetition.MatrixPolynomial.block_native_curves
+#print axioms StructureCompetition.MatrixPolynomial.labelled_scalar_channels
+
+-- BlockPacking.lean
+#print axioms StructureCompetition.MatrixPolynomial.W_le_iff_witnesses
+#print axioms StructureCompetition.MatrixPolynomial.pi_error_le_iff
+#print axioms StructureCompetition.MatrixPolynomial.block_error_classification
+#print axioms StructureCompetition.MatrixPolynomial.pi_witness
+#print axioms StructureCompetition.MatrixPolynomial.card_bdry
+#print axioms StructureCompetition.MatrixPolynomial.card_product_boundary
+#print axioms StructureCompetition.MatrixPolynomial.BlockWitness.ball_threshold
+#print axioms StructureCompetition.MatrixPolynomial.BlockWitness.sphere_threshold
+
+-- BlockTopology.lean
+#print axioms StructureCompetition.MatrixPolynomial.pi_openLocus
+#print axioms StructureCompetition.MatrixPolynomial.pi_robustLocus
+#print axioms StructureCompetition.MatrixPolynomial.component_eq_of_common
+#print axioms StructureCompetition.MatrixPolynomial.pi_component_projection
+#print axioms StructureCompetition.MatrixPolynomial.pi_component_set
+#print axioms StructureCompetition.MatrixPolynomial.pi_component_equiv
+#print axioms StructureCompetition.MatrixPolynomial.pi_image_equiv
+#print axioms StructureCompetition.MatrixPolynomial.pi_stable_eq
+#print axioms StructureCompetition.MatrixPolynomial.blockMap_surjective
+#print axioms StructureCompetition.MatrixPolynomial.blockMap_continuous
+#print axioms StructureCompetition.MatrixPolynomial.blockMap_loci
+#print axioms StructureCompetition.MatrixPolynomial.block_component_classification
+#print axioms StructureCompetition.MatrixPolynomial.block_components_finite
+
+-- BlockWords.lean
+#print axioms StructureCompetition.MatrixPolynomial.witness_of_separation
+#print axioms StructureCompetition.MatrixPolynomial.edgeWord_nonempty
+#print axioms StructureCompetition.MatrixPolynomial.interior_word_count
+#print axioms StructureCompetition.MatrixPolynomial.spectrum_hits_endpoint
+#print axioms StructureCompetition.MatrixPolynomial.block_witness_exists

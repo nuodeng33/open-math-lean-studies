@@ -20,18 +20,20 @@ Monograph-grade Lean 4 formalization of `StructureCompetition/INTRINSIC.md` from
 - `Audit/Statements.lean` — type-signature ledger of all 39 main theorems
 - `Audit/Axioms.lean` — `#print axioms` audit confirming only `[propext, Classical.choice, Quot.sound]`
 
-## Reproducing Verification
+## Monograph extensions
 
-```bash
-export PATH=$HOME/.elan/bin:$PATH
+- [P2](Audit/STATUS_SYMMETRIC.md) covers the signed rank-one model, raw parameters, the line quotient, the stable core and norm-dependent errors. Its main lemmas are exported by StructureCompetition.
+- [Matrix polynomial blocks](Audit/STATUS_BLOCKS.zh.md) extend P3 to products with the maximum operator metric.
+- [MonographABC](../../Monograph/ABC/README.md) records the status of imported and new local lemmas. Ordered B parity remains open.
+- [Full status and reproducibility](../../Monograph/FORMALIZATION_STATUS.md) distinguish the pinned input trees, independent reviews and unverified work.
+
+## Reproducing verification
+
+Use Lean 4.37.1 on PATH. In a clean checkout run the following from StructureCompetition/Lean.
+
+```sh
 lake exe cache get
-lake build
+python3 verify.py --replay --report /tmp/mf25-lean-audit.json
 ```
 
-Strict kernel re-verification (`--trust=0`) on every module:
-
-```bash
-for f in StructureCompetition/*.lean StructureCompetition.lean; do
-  lake env lean --trust=0 "$f"
-done
-```
+The script checks the version and manifest, builds the roots, runs each project source with `--trust=0`, checks the explicit axiom records, and compares the local module list to the kernel replay log. External dependency caches are reused.

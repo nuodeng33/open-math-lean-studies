@@ -1,11 +1,11 @@
 module
 
-public import StructureCompetition.MatrixPolynomial.Main
+public import StructureCompetition.MatrixPolynomial.BlockComposition
 
 /-!
 # Matrix Polynomials Umbrella Module (P3: `StructureCompetition/MATRIX-POLYNOMIAL.md`)
 
-Re-exports the complete formalization of matrix-polynomial structure competition on
+Re-exports the implemented results of matrix-polynomial structure competition on
 `HermitianMat 𝕜 n` (`𝕜 = ℝ` or `𝕜 = ℂ`):
 - `MultisetCounting`: minimal interval covers, greedy separation witnesses, monotone words,
   sphere monotone words, and block products.
@@ -17,7 +17,8 @@ Re-exports the complete formalization of matrix-polynomial structure competition
 - `MatrixComponents`: §1 Lemma 2 Givens-rotation unitary orbit connectedness, component-word
   bijection, and closed-output formula Eq. (2).
 - `OperatorNorm`: §4 cubic Schatten `t`-norm private targets, §5 operator-norm ball/sphere
-  error curves Eqs. (4)–(5), and block composition.
+  error curves Eqs. (4)–(5).
+- BlockComposition: the product map, its actual components, and the exact ball and sphere counts.
 - `Main`: §2 Flagship Main Theorem Eq. (1) (operator norm & arbitrary real norms), global exact
   strategy count, presentation minimality, and sharp odd-degree bound.
 -/

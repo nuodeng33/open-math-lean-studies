@@ -1,0 +1,6 @@
+module
+
+public import MatrixCertificates.MultiplicationChartDimension
+public import MatrixCertificates.MultiplicationPivotCount
+public import MatrixCertificates.MultiplicationRank32Coefficients
+public import MatrixCertificates.MultiplicationThirtyRoot

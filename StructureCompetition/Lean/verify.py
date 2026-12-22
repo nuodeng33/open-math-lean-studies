@@ -1,4 +1,4 @@
-"""Run in StructureCompetition/Lean. Regenerate P2 audit imports with --generate."""
+"""Run in StructureCompetition/Lean. Regenerate P2 and P3 extension audit imports with --generate."""
 import argparse
 import concurrent.futures
 import hashlib
@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parent
 os.chdir(ROOT)
 P2 = Path("StructureCompetition/Symmetric")
 AUDIT = Path("Audit/AxiomsSymmetric.lean")
+P3 = Path("StructureCompetition/MatrixPolynomial")
+P3_AUDIT = Path("Audit/AxiomsExtensions.lean")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 DECL = re.compile(r"^(?:@\[.*?\]\s*)?(?:protected )?(?:theorem|lemma)\s+([^\s(:{]+)", re.M)
 FORBIDDEN = re.compile(r"\b(?:sorry|admit|sorryAx|axiom|native_decide|implemented_by|unsafe|extern)\b")
@@ -32,6 +34,16 @@ def targets():
             ns += 'HermMat.'
         elif path.stem != 'SchattenNorm':
             ns += 'RankOneAtom.'
+        lines.extend('#print axioms ' + ns + d for d in DECL.findall(path.read_text(encoding='utf-8')))
+    return '\n'.join(lines) + '\n'
+
+
+def extension_targets():
+    lines = ['module', '', 'public import StructureCompetition.MatrixPolynomial', '',
+             '-- P3 extensions to the inherited matrix polynomial chapter.']
+    for path in sorted(P3.glob('Block*.lean')):
+        lines += ['', '-- ' + path.name]
+        ns = 'StructureCompetition.MatrixPolynomial.'
         lines.extend('#print axioms ' + ns + d for d in DECL.findall(path.read_text(encoding='utf-8')))
     return '\n'.join(lines) + '\n'
 
@@ -71,11 +83,14 @@ if __name__ == '__main__':
     parser.add_argument('--jobs', type=int, default=2)
     parser.add_argument('--report', type=Path)
     args = parser.parse_args()
+    generated = {AUDIT: targets(), P3_AUDIT: extension_targets()}
+    for file, data in generated.items():
+        if args.generate:
+            file.write_text(data, encoding='utf-8', newline='\n')
+        elif file.read_text(encoding='utf-8') != data:
+            raise RuntimeError(f'{file}: list requires regeneration')
     if args.generate:
-        AUDIT.write_text(targets(), encoding='utf-8', newline='\n')
         sys.exit()
-    if AUDIT.read_text(encoding='utf-8') != targets():
-        raise RuntimeError('P2 audit list requires regeneration')
     if LEAN not in run(['lean', '--version']):
         raise RuntimeError('unexpected compiler')
     manifest = json.loads(Path('lake-manifest.json').read_text(encoding='utf-8'))

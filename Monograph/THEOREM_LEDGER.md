@@ -56,7 +56,7 @@ P2 的 $n≥2$，实对称或复 Hermitian，实向量空间拓扑。有效输�
 |07-G|R/C STABLE-CORE §1|始终以 $L$ 为底，每次取前次限制的逐点开放点。$dim L$ 步后稳定并等于最大开放限制 $M$。|F `StructureCompetition.glaeserIter_stabilizes_of_dim_drop`|建立具体半代数维数，证明初始坏像界和逐步严格降维|条件完成 / 未查 / 待审|
 |08-R|R/C SYMMETRIC 导言|任意预算的有效像等于秩至多预算的轨迹，且为闭集。|F `StructureCompetition.RankOneAtom.range_effMap_eq_rankLocus`、`StructureCompetition.RankOneAtom.closure_range_effMap`|谱分解、秩次可加上界|已机验 / 标准三项 / 见有效模型盲审|
 |08-E|R/C SYMMETRIC §1 定理 1|$2≤m≤n$，鲁棒开放恰为非零独立列方向，分量按有序符号词共 $2^m$ 个，不同闭像为 $B_0,…,B_m$ 且各必需。|`StructureCompetition.RankOneAtom.robust_iff_independent`、`StructureCompetition.RankOneAtom.component_classification`、`StructureCompetition.RankOneAtom.component_count`|消元、同步换列及补谱|已机验 / 标准三项 / 见有效模型盲审|
-|08-L|同上|单槽有效映射相对其像为恒等且锥连通。$m>n$ 时鲁棒开放集连通，闭像为全空间。|`StructureCompetition.RankOneAtom.theorem1_one`、`StructureCompetition.RankOneAtom.theorem1_spare`|单槽满射及备用槽连通稠密|已机验 / 标准三项 / 冗余槽待盲审|
+|08-L|同上|单槽有效映射相对其像为恒等且锥连通。$m>n$ 时鲁棒开放集连通，闭像为全空间。|`StructureCompetition.RankOneAtom.theorem1_one`、`StructureCompetition.RankOneAtom.theorem1_spare`|单槽满射及备用槽连通稠密|已机验 / 标准三项 / 见 P2 主结果盲审|
 |08-M|R/C SYMMETRIC §1 最大开放限制|$2≤m≤n$，$M$ 恰为非零项列方向独立的元组，且可缩。|`StructureCompetition.RankOneAtom.stableCore_iff_active_independent`、`StructureCompetition.RankOneAtom.stableCore_contractible`|消元、有限谱原子补零、最大性|已机验 / 标准三项子集 / 待审|
 |08-W|R/C SYMMETRIC §2|$2≤m≤n$，有限 $t≥1$ 的 Schatten 单位球面上 $W_∞^t=1−m/n$，$W_1^t=1−⌊m/2⌋/n$。|F `StructureCompetition.schatten_W_inf_rpow`、`StructureCompetition.schatten_W_one_rpow`|08-E 将实际分量闭像与 `sigFamily` 等同，`StructureCompetition.RankOneAtom.component_schatten` 已接通|已机验 / 标准三项 / 见有效模型盲审|
 |08-P|R/C MATRIX-POLYNOMIAL 导言、§2|任意 $n≥1$ 的实对称或复 Hermitian 矩阵，正首项奇次实多项式，τ 为严格极值切分的闭值域覆盖实线最少数。全空间的最小闭像覆盖数为 $C(n+τ−1,n)$。|F `StructureCompetition.MatrixPolynomial.exact_global_strategy_count`|排序谱、区间见证、分量词双射，重放覆盖上界和下界|进行中 / 未查 / 待审|
@@ -66,4 +66,6 @@ P2 的 $n≥2$，实对称或复 Hermitian，实向量空间拓扑。有效输�
 
 第六章新增候选 [06-JP56 至 06-FH](RESEARCH_DELTA.zh.md) 另列，尚未验收。
 
-第八章新增声明及上游依赖详见 [08-P2-00 至 08-P2-11 及第三轮分项](../StructureCompetition/Lean/Audit/STATUS_SYMMETRIC.md)。[有效模型盲审](../StructureCompetition/Lean/Audit/REVIEW_EFFECTIVE_1_TO_N.zh.md) 仅对应报告内冻结快照。
+第八章新增声明及上游依赖详见 [08-P2-00 至 08-P2-11 及后续分项](../StructureCompetition/Lean/Audit/STATUS_SYMMETRIC.md)。[有效模型盲审](../StructureCompetition/Lean/Audit/P2_BLIND_FINAL.zh.md) 仅对应报告内冻结快照。
+
+[08-P3-B1 至 08-P3-B4](../StructureCompetition/Lean/Audit/STATUS_BLOCKS.zh.md) 记录原文 §5 分块组合，含最大度量下的闭球、球面阈值及独立标量通道。

@@ -53,6 +53,12 @@ public import StructureCompetition.Symmetric
 #print axioms StructureCompetition.RankOneAtom.dense_refinement_lower_bound
 #print axioms StructureCompetition.RankOneAtom.dense_component_upper_bound
 
+-- Corollaries.lean
+#print axioms StructureCompetition.RankOneAtom.attainable_nested
+#print axioms StructureCompetition.RankOneAtom.distinct_component_outputs
+#print axioms StructureCompetition.RankOneAtom.spare_pathConnected
+#print axioms StructureCompetition.RankOneAtom.stable_universal_attainment
+
 -- Elimination.lean
 #print axioms StructureCompetition.RankOneAtom.pivotValue_coe
 #print axioms StructureCompetition.RankOneAtom.continuous_pivotValue
@@ -241,6 +247,13 @@ public import StructureCompetition.Symmetric
 #print axioms StructureCompetition.RankOneAtom.raw_square_local_section
 #print axioms StructureCompetition.RankOneAtom.raw_square_open
 #print axioms StructureCompetition.RankOneAtom.raw_square_robust
+
+-- RawSquareAnalytic.lean
+#print axioms StructureCompetition.RankOneAtom.contDiff_rankOne
+#print axioms StructureCompetition.RankOneAtom.contDiff_rawMap
+#print axioms StructureCompetition.RankOneAtom.contDiff_fixedWeightMap
+#print axioms StructureCompetition.RankOneAtom.raw_square_submersion_chart
+#print axioms StructureCompetition.RankOneAtom.raw_square_analytic_section
 
 -- RawSquareComponents.lean
 #print axioms StructureCompetition.RankOneAtom.raw_square_full_rank_dense
