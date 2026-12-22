@@ -1,6 +1,8 @@
 # 第一章旧工程的 Lean 4.37.1 独立迁移
 
-本批重建了 90 个历史模块，新增 1 个定量证明模块，另有导入根与审计模块。共 529 条具名证明，含私有和自动生成内容在内共有 2182 条声明接受公理检查。[七项出口](../LEGACY_IMPORTS.md) 中已核验 01-30、01-D、01-ABC。31 次精确成本已核验，01-31 还包含全输出边界，不能合并计为已完成。01-J、01-E/Z 和 01-T 尚待证书组装。独立数学审计和独立盲审均待办。
+已覆盖 [七项出口](../LEGACY_IMPORTS.md) 的全部 114 个历史依赖模块，另补 6 个历史模块、6 个新模块、导入根和审计模块。合计 128 个模块从空目录构建并按各自导入环境重放。1102 条具名证明与 4086 条含生成项的声明逐项核验。五门、一般预算、渐近表述及第六章条件的额外结果另见 [Connections](Connections/README.zh.md)。两组均未完成独立数学审计和独立盲审。
+
+**已知边界仍有区别。** 六门同次实欧氏边界为 30 或 32，恰同次的有理恒等式边界为 32。把全部输出放进同一个 65 维空间后，欧氏闭包至少覆盖到 31 次，实 Zariski 闭包至少覆盖到 32 次。这里没有给出两个全输出边界的精确值。
 
 ## 主要结果
 
@@ -9,11 +11,23 @@
 |编号|研究稿定位|Lean 结果与准确范围|
 |---|---|---|
 |01-M|[degree30/manuscript.tex 第 40–55、128–163 行](../../MultiplicationBudget/degree30/manuscript.tex#L40-L55)|[Computes](MatrixCertificates/MultiplicationDegree.lean#L20) 每门仅扩张线性空间，允许冗余、中间升次和多次首项抵消。[degree_allowed_at_most_six](MatrixCertificates/MultiplicationDegree.lean#L205) 对任意域、任意初始一次以下空间成立。零多项式的自然次数记 0。最多六门的次数落在 0 至 28 或 30、32、33、34、36、40、48、64 中。这里只证明必要条件。|
-|01-30-Q|[同稿第 74–120 行](../../MultiplicationBudget/degree30/manuscript.tex#L74-L120) 与 [原始证书](../../MultiplicationBudget/degree30/certificate.json)|[Degree30.Paper](MatrixCertificates/Degree30Manuscript.lean) 逐项给出预条件器单射、中心误差、收缩、位移上界和闭立方内的解，见下文。|
-|01-30|[同稿第 56–59、121–167 行](../../MultiplicationBudget/degree30/manuscript.tex#L121-L167)|[minimal_cost_degree_thirty](MatrixCertificates/Degree30Result.lean#L19) 对每个实系数、恰 30 次的多项式给出六门程序及所有程序至少六门。由 [局部覆盖](MatrixCertificates/MultiplicationThirtyCertified.lean)、[图的六门许可](MatrixCertificates/Degree30Membership.lean)、[缩放](MatrixCertificates/MultiplicationScaling.lean) 和 [次数排除](MatrixCertificates/MultiplicationLower.lean) 连接到原始模型。|
-|01-31-exact|[同稿第 162–167 行](../../MultiplicationBudget/degree30/manuscript.tex#L162-L167)|[minimal_cost_degree_thirty_one](MatrixCertificates/Degree31Result.lean#L22) 对每个实系数、恰 31 次的多项式给出七门程序及所有程序至少七门。上界先计算除以 X 的 30 次商，再乘回 X 并加常数。|
-|01-D|[同稿第 61–72 行](../../MultiplicationBudget/degree30/manuscript.tex#L61-L72)|[dSix_eq_thirty_or_thirty_two](MatrixCertificates/MultiplicationDichotomy.lean#L58) 和 [dSix_eq_thirty_two_iff](MatrixCertificates/MultiplicationDichotomy.lean#L68) 使用恰好同次输出在实系数空间的欧氏闭包。[高次非稠密](MatrixCertificates/MultiplicationUpper.lean#L194) 对一切 r 大于 32 成立。31 次被排除，32 次是否稠密仍未决。|
+|01-30-Q|[degree30/manuscript.tex 第 74–120 行](../../MultiplicationBudget/degree30/manuscript.tex#L74-L120) 与 [原始证书](../../MultiplicationBudget/degree30/certificate.json)|[Degree30.Paper](MatrixCertificates/Degree30Manuscript.lean) 逐项给出预条件器单射、中心误差、收缩、位移上界和闭立方内的解，见下文。|
+|01-30|[degree30/manuscript.tex 第 56–59、121–167 行](../../MultiplicationBudget/degree30/manuscript.tex#L121-L167)|[minimal_cost_degree_thirty](MatrixCertificates/Degree30Result.lean#L19) 对每个实系数、恰 30 次的多项式给出六门程序及所有程序至少六门。由 [局部覆盖](MatrixCertificates/MultiplicationThirtyCertified.lean)、[图的六门许可](MatrixCertificates/Degree30Membership.lean)、[缩放](MatrixCertificates/MultiplicationScaling.lean) 和 [次数排除](MatrixCertificates/MultiplicationLower.lean) 连接到原始模型。|
+|01-31-exact|[degree30/manuscript.tex 第 162–167 行](../../MultiplicationBudget/degree30/manuscript.tex#L162-L167)|[minimal_cost_degree_thirty_one](MatrixCertificates/Degree31Result.lean#L22) 对每个实系数、恰 31 次的多项式给出七门程序及所有程序至少七门。上界先计算除以 X 的 30 次商，再乘回 X 并加常数。|
+|01-D|[degree30/manuscript.tex 第 61–72 行](../../MultiplicationBudget/degree30/manuscript.tex#L61-L72)|[dSix_eq_thirty_or_thirty_two](MatrixCertificates/MultiplicationDichotomy.lean#L58) 和 [dSix_eq_thirty_two_iff](MatrixCertificates/MultiplicationDichotomy.lean#L68) 使用恰好同次输出在实系数空间的欧氏闭包。[高次非稠密](MatrixCertificates/MultiplicationUpper.lean#L194) 对一切 r 大于 32 成立。31 次被排除，32 次是否稠密仍未决。|
 |01-ABC|[degree32/classification.md 第 15–61 行](../../MultiplicationBudget/degree32/classification.md#exhaustion-of-circuits)|[cover_with_hypersurface](MatrixCertificates/MultiplicationClassifyResult.lean#L42) 给出单个非零多项式，三族以外的每个六门以下恰 32 次输出均是其零点。[six_dense_iff_three_charts](MatrixCertificates/MultiplicationClassifyResult.lean#L65) 和 [dSix_eq_32_iff_three_charts](MatrixCertificates/MultiplicationClassifyResult.lean#L78) 保留了三类图各自全部 35 个实权重。这是等价判据，未判定联合稠密性。|
+|01-31|[degree30/manuscript.tex 第 222–254 行](../../MultiplicationBudget/degree30/manuscript.tex#L222-L254) 与 [证书说明](../../MultiplicationBudget/degree32/degree31_boundary/README.md)|[degree31_neighborhood_exact](MatrixCertificates/MultiplicationDegree31Border.lean#L231) 在任意恰 31 次目标附近，所有最高次系数非零的 32 次邻点都能以六门精确计算。[degree31_comparison](MatrixCertificates/ClosureModels.lean#L22) 对同一目标给出精确七门、不能同次六门逼近、可用 32 次输出逼近、两种全输出闭包成员性。|
+|01-E/Z|[degree30/manuscript.tex 第 255–308 行](../../MultiplicationBudget/degree30/manuscript.tex#L255-L308)|[degree_le31_mem_euclidean](MatrixCertificates/Degree31AmbientClosure.lean#L67) 与 [degree_le32_mem_zariski](MatrixCertificates/Degree31AmbientClosure.lean#L112) 包括所有更低次数及零多项式。[real_conjecture_5_2_fails](MatrixCertificates/Degree31AmbientClosure.lean#L146) 排除全输出两种解释下的 30，保留同次欧氏问题。研究稿注明此前已有复数全输出结果及其蕴含的实 Zariski 结论。|
+|01-J|[classification.md 第 5–13、49–61 行](../../MultiplicationBudget/degree32/classification.md#lean-verification-of-the-classification)|三个 33 阶模 101 逆矩阵逐行连接到实际采样雅可比。[coefficient_derivative_rank](MatrixCertificates/Degree32RankWitness.lean#L33) 经可逆 Vandermonde 变换得 33 个活动权重的实系数导数秩 33。[exact_degree_open_image](MatrixCertificates/Degree32RankWitness.lean#L61) 对每族保留非零最高次和实际程序。[完整 35 个权重的秩](Connections/FullJacobian.lean#L52) 在连接层。这里核验可逆性，未把采样矩阵的行列式等同于稿中的系数子式数值。|
+|01-T|[Taylor 稿第 32 行起](../../MultiplicationBudget/degree32/taylor_exp/manuscript.tex#L32)|[Taylor32.exact_cost](MatrixCertificates/Taylor32Cost.lean#L23) 给出截至 32 次的实指数 Taylor 多项式最小成本为六。上界来自实际归一化、33 维区间证书和仿射逆变换，下界来自五门中心化约束及无穷远平方根的 15 次系数矛盾。|
+|01-32-E|[degree30/manuscript.tex 第 169–221 行](../../MultiplicationBudget/degree30/manuscript.tex#L169-L221)|[Degree32EvenResult](MatrixCertificates/Degree32EvenResult.lean) 给出所有实恰 16 次多项式的五门上界，及所有实恰 32 次偶多项式的六门上界。保留复合形式和奇次系数逐项消失两种陈述。|
+|01-32-C|[degree30/manuscript.tex 第 309–347 行](../../MultiplicationBudget/degree30/manuscript.tex#L309-L347) 与 [三次项证书](../../MultiplicationBudget/degree32/cubic/README.md)|[six_products_match_non_cubic_coefficients](MatrixCertificates/MultiplicationCubicTail.lean#L323) 固定所有非三次系数，最高次非零，两个充分远的三次项尾部都能精确六门计算。|
+|01-32-7|[MultiplicationBudget/README 第 29–36 行](../../MultiplicationBudget/README.md#L29-L36)|[Degree32SevenCost](MatrixCertificates/Degree32SevenCost.lean#L39) 对每个实恰 32 次目标给出七门上界。同次边界为 30 当且仅当存在非空开集上最小成本恒为七。[ClosureModels](MatrixCertificates/ClosureModels.lean#L34) 进一步证明可要求有理中心、正有理半径的闭立方，并与六门实代数差距为 2 等价。未给出实际缺口。|
+|05-A6|[BELLMAN 第 3–13 行](../../MultiplicationBudget/general-degree/BELLMAN.md#L3-L13) 与 [同次模型](../../MultiplicationBudget/general-degree/SECOND-TERM.md#L3)|[DegreeSixAlgebraic](MatrixCertificates/DegreeSixAlgebraic.lean) 定义每个自然数预算的 d 与 D，证明两个最大值实际取得且 d ≤ D ≤ 2ᵐ，d(6) 与旧 dSix 一致，D(6) = 32。gap(6) 为 0 或 2。零次恰同次目标排除零多项式，并单独证明稠密。|
+
+### 有理系数障碍
+
+原高次实关系足以反驳欧氏稠密。BELLMAN 对代数最大值要求**有理系数**多项式恒等式。[RationalSixCharts](MatrixCertificates/RationalSixCharts.lean) 将符号参数图定义在有理数上，允许在任意实权重处求值。[high_obstruction](MatrixCertificates/RationalHighObstruction.lean#L177) 证明对任意 m 加一门且目标次数严格超过 2ᵐ 的情形，若达到该次数的每条严格增长路径的参数数目少于输出坐标数，就存在单个非零有理关系。非增长门的后续最大次数由翻倍界控制。代入 m = 5，六门的有限检查给出所有高于 32 的次数的有理关系。下界用三族之一的实开像和有理数到实数的单射。[五门与一般上界](Connections/README.zh.md) 另有稀疏参数论证。
 
 ## 数值证书的数学连接
 
@@ -29,19 +43,21 @@
 
 ## 迁移审查与证据
 
-- [逐声明台账](DECLARATIONS.tsv) 列出每条具名定理的完整 Lean 名、原件和移植版声明行、公理、直接引用的本地常量。每条以“01 加完整 Lean 名”区分。原路径为 `MatrixFormal/` 后接模块名改点为斜线并加 `.lean`。原件行记作 `-` 的 42 项是新增的 31 行定量界和 11 条组装、实数证明，均对应上述 01-30-Q。精确量词见相应源码行。[审计快照](AUDIT.json) 记录原件 blob、移植文件哈希、内核及逐模块重放范围。
-- 将各定理声明从行首至证明体之前逐条比较，忽略空白和行末注释。487 条历史具名证明中 479 条声明文本一致，另外 8 条只在未使用的形参名前加下划线，涉及 `MultiplicationSmallTrees` 的 7 个 `size` 和 `MultiplicationUpper.recursive` 的 5 个绑定名。命名实参调用者需要使用新名字。此比较不涵盖上下文中隐式的类型类参数。
-- 迁移使用新版 Lean 模块系统。需要内核归约的数表改成可展开定义，未改表值。乘法排除中的内部检查将一对因子按次数排序。反序分支用交换律在原线性空间内证明加入的乘积相同，再重建有序历史见证，见 [safe_sound](MatrixCertificates/MultiplicationDegree.lean#L181)。每个实际程序仍受覆盖，不假设因子已经排序。行等式采用内核判定和函数外延。
-- [32 次模逆到实开集](MatrixCertificates/MultiplicationRank32Coefficients.lean#L100) 仍以可逆性为前提。[Taylor32 的平方障碍](MatrixCertificates/Taylor32Root.lean#L54) 与 [五门中心化约束](MatrixCertificates/Taylor32Five.lean) 对应 [Taylor 稿第 83 行起](../../MultiplicationBudget/degree32/taylor_exp/manuscript.tex#L83)，尚未据此声称完整成本。三个 33 维 [边界](../../MultiplicationBudget/degree32/degree31_boundary/README.md)、[三次项](../../MultiplicationBudget/degree32/cubic/README.md)、[Taylor](../../MultiplicationBudget/degree32/taylor_exp/manuscript.tex#L46) 数据表已导入，仍需逐个完成数值核验及上下游连接。
+- [逐声明台账](DECLARATIONS.tsv) 列出每条具名证明的完整 Lean 名、原件和移植版声明行、公理、直接引用的本地常量。以表中编号加完整 Lean 名作标识。原路径为 `MatrixFormal/` 后接模块名改点为斜线并加 `.lean`。精确量词见相应源码行。[审计快照](AUDIT.json) 包含原件 Git blob、移植文件哈希、内核及逐模块重放范围。
+- 原件行记作 `-` 的 75 项是新增证明。包括 01-30-Q 的 31 个逐行界及 11 条实数和组装证明，01-J 的实矩阵秩与开集，01-31、01-32-7 的闭包比较与有理闭立方，05-A6 的有理参数图、计数障碍及一般边界证明。新增表述按上述稿件论点推导，不代表首创归属。
+- 1027 条原有具名证明中，忽略空白与行末注释后，1018 条声明文本一致。8 条只在未使用的形参名前加下划线，涉及 `MultiplicationSmallTrees` 的 7 个 `size` 和 `MultiplicationUpper.recursive` 的 5 个绑定名。命名实参调用者需要使用新名字。另 1 条 `CubicTail.affine_input` 改为公开，供两个 Taylor 模块直接引用。脚本逐项检查这些变化。文本比较不涵盖隐式上下文中未写出的类型类参数，也不能替代独立数学审查。
+- 使用新版模块系统。需要内核归约的数表改成可展开定义，未改表值。乘法排除中的内部检查将因子按次数排序，反序分支用交换律证明扩张的线性空间相同，再重建有序历史见证，见 [safe_sound](MatrixCertificates/MultiplicationDegree.lean#L181)。每个实际程序仍受覆盖，不假设输入已经排序。行等式采用内核判定和函数外延。
 
 ## 从干净目录重建
 
-在完整仓库的本目录下使用 Lean 4.37.1、Git 和 Python 3.10+。Mathlib 固定提交为 `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`，依赖锁与主工程相同。以下命令使用新的临时目录，只链接已有包，不读取任何旧本地构建对象。若主工程已有对应依赖，可直接运行第三行，省去前两行。
+在完整仓库的本目录下使用 Lean 4.37.1、Git 和 Python 3.10+。Mathlib 固定提交为 `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`，依赖锁与主工程相同。若依赖已在主工程准备好，可跳过首行并在第二行增加 `--packages ../../StructureCompetition/Lean/.lake/packages`。第三行只复用此次获得的核验目录。
 
 ~~~sh
 lake exe cache get
-python3 verify.py
-python3 verify.py --packages ../../StructureCompetition/Lean/.lake/packages --report /tmp/legacy4371-full.json
+python3 verify.py --build-dir .lake/clean-core
+python3 Connections/check.py --core-build .lake/clean-core
 ~~~
 
-复现脚本会逐批编译计算量较大的证明，避免同时加载多份大型证书。可用 `--build-dir` 指定一个空目录保留构建物。Lake 给本地证明库和根模块传入 `--trust=0`，审计模块以相同参数独立编译。通过 `import all` 读取含私有定义的每个本地声明，逐项执行 `#print axioms`，核对名称、公理集合和条数。仅允许 `propext`、`Classical.choice`、`Quot.sound`。随后 `leanchecker -v` 按各自导入环境重放全部本地模块，含根和审计模块。这里未重新验证整个 Mathlib。具名清单和哈希检查不能替代独立数学审查。
+`--build-dir` 需指向空目录或尚未创建的目录。省略该选项时使用临时目录。单独执行 `python3 Connections/check.py` 会先从空目录重建和核验核心。两个脚本均可附加 `--report` 和一个 JSON 路径，取得含自动生成项的全声明按名依赖记录。
+
+脚本只链接已固定的依赖包，不读取旧版本地工程构建对象。分批编译大型数值证明，每批至多两项。Lake 给本地证明库和根模块传入 `--trust=0`，审计模块以相同参数独立编译。通过 `import all` 取得每个模块含私有定义在内的声明，逐项执行 `#print axioms` 并核对名称、集合和条数。仅允许 `propext`、`Classical.choice`、`Quot.sound`。最后按各自导入环境用 `leanchecker -v` 重放全部本地模块，包含根和审计模块。未重新验证整个 Mathlib。

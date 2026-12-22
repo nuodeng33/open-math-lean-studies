@@ -1,9 +1,7 @@
 module
 
+public import MatrixCertificates.ClosureModels
 public import MatrixCertificates.Degree30Manuscript
-public import MatrixCertificates.Degree31BoundaryData
-public import MatrixCertificates.Degree31Result
-public import MatrixCertificates.Degree32CubicData
+public import MatrixCertificates.Degree32EvenResult
 public import MatrixCertificates.MultiplicationClassifyResult
-public import MatrixCertificates.Taylor32Five
-public import MatrixCertificates.Taylor32Root
+public import MatrixCertificates.Taylor32Cost

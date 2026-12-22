@@ -65,6 +65,29 @@ def cubic_targets():
     return '\n'.join(lines) + '\n'
 
 
+def namespaced_targets(root):
+    """Nested namespaces with named ends, one per line in the new chapters."""
+    directory = Path('StructureCompetition', root)
+    lines = ['module', '', f'public import StructureCompetition.{root}', '',
+             '-- Every public lemma and theorem in this chapter.']
+    for path in sorted(directory.rglob('*.lean')):
+        lines += ['', '-- ' + path.relative_to(directory).as_posix()]
+        scopes = []
+        for line in path.read_text(encoding='utf-8').splitlines():
+            opened = re.fullmatch(r'namespace\s+(\S+)', line)
+            closed = re.fullmatch(r'end\s+(\S+)', line)
+            if opened:
+                scopes.append(opened.group(1))
+            elif closed and scopes and closed.group(1) == scopes[-1]:
+                scopes.pop()
+            elif match := DECL.match(line):
+                name = '.'.join(scopes + [match.group(1)])
+                lines.append('#print axioms ' + name)
+        if scopes:
+            raise RuntimeError(f'unclosed namespace in {path}: {scopes}')
+    return '\n'.join(lines) + '\n'
+
+
 def run(cmd, **kw):
     result = subprocess.run(cmd, text=True, encoding='utf-8', stdout=subprocess.PIPE,
                             stderr=subprocess.STDOUT, **kw)
@@ -139,7 +162,8 @@ if __name__ == '__main__':
     parser.add_argument('--jobs', type=int, default=2)
     parser.add_argument('--report', type=Path)
     args = parser.parse_args()
-    generated = {AUDIT: targets(), P3_AUDIT: extension_targets(), CUBIC_AUDIT: cubic_targets()}
+    generated = {AUDIT: targets(), P3_AUDIT: extension_targets(), CUBIC_AUDIT: cubic_targets(),
+                 Path('Audit/AxiomsSpacing.lean'): namespaced_targets('Spacing')}
     for file, data in generated.items():
         if args.generate:
             file.write_text(data, encoding='utf-8', newline='\n')

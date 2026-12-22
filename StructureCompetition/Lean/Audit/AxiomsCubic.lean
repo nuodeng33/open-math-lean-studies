@@ -11,6 +11,11 @@ public import StructureCompetition.CubicMenus
 #print axioms StructureCompetition.CubicMenus.diag_on_sphere
 #print axioms StructureCompetition.CubicMenus.gap_balanced
 
+-- Bisection.lean
+#print axioms StructureCompetition.CubicMenus.bisect_count
+#print axioms StructureCompetition.CubicMenus.bisect_correct
+#print axioms StructureCompetition.CubicMenus.lastTrue_correct
+
 -- ClipBounds.lean
 #print axioms StructureCompetition.CubicMenus.clipExcess_nonneg
 #print axioms StructureCompetition.CubicMenus.dist_schattenEquiv_rpow_desc
@@ -33,6 +38,13 @@ public import StructureCompetition.CubicMenus
 #print axioms StructureCompetition.CubicMenus.clipMatrix_mem_cut
 #print axioms StructureCompetition.CubicMenus.sortedEig_diag_sort
 #print axioms StructureCompetition.CubicMenus.dist_clipMatrix_rpow
+
+-- Comparisons.lean
+#print axioms StructureCompetition.CubicMenus.realOracle_correct
+#print axioms StructureCompetition.CubicMenus.sign_search
+#print axioms StructureCompetition.CubicMenus.checkEnd_correct
+#print axioms StructureCompetition.CubicMenus.searchPair_correct
+#print axioms StructureCompetition.CubicMenus.checkEdge_correct
 
 -- Cost.lean
 #print axioms StructureCompetition.CubicMenus.level_gt
@@ -81,6 +93,17 @@ public import StructureCompetition.CubicMenus
 #print axioms StructureCompetition.CubicMenus.excessMass_jensen
 #print axioms StructureCompetition.CubicMenus.convexOn_excessMass
 
+-- FirstMin.lean
+#print axioms StructureCompetition.CubicMenus.FirstMinimum.antitone
+#print axioms StructureCompetition.CubicMenus.FirstMinimum.monotone
+#print axioms StructureCompetition.CubicMenus.FirstMinimum.le
+#print axioms StructureCompetition.CubicMenus.FirstMinimum.strict_before
+#print axioms StructureCompetition.CubicMenus.firstMinBy_correct
+#print axioms StructureCompetition.CubicMenus.firstMin_correct
+#print axioms StructureCompetition.CubicMenus.signCost_falling
+#print axioms StructureCompetition.CubicMenus.sign_firstMin
+#print axioms StructureCompetition.CubicMenus.sign_min_bracket
+
 -- Flat.lean
 #print axioms StructureCompetition.CubicMenus.card_left
 #print axioms StructureCompetition.CubicMenus.card_right
@@ -105,6 +128,35 @@ public import StructureCompetition.CubicMenus
 #print axioms StructureCompetition.CubicMenus.mem_cubic_openRange
 #print axioms StructureCompetition.CubicMenus.cubic_all_words
 #print axioms StructureCompetition.CubicMenus.cubic_component_count
+
+-- Greedy.lean
+#print axioms StructureCompetition.CubicMenus.signCost_mono
+#print axioms StructureCompetition.CubicMenus.endViolation_mono
+#print axioms StructureCompetition.CubicMenus.gapViolation_mono
+#print axioms StructureCompetition.CubicMenus.no_gap_one_step
+#print axioms StructureCompetition.CubicMenus.end_at_n
+#print axioms StructureCompetition.CubicMenus.farthest_ok
+#print axioms StructureCompetition.CubicMenus.le_farthest
+#print axioms StructureCompetition.CubicMenus.startCut_ok
+#print axioms StructureCompetition.CubicMenus.le_startCut
+#print axioms StructureCompetition.CubicMenus.end_ok_iff_start
+#print axioms StructureCompetition.CubicMenus.jump_ok
+#print axioms StructureCompetition.CubicMenus.le_jump
+#print axioms StructureCompetition.CubicMenus.jump_ge
+#print axioms StructureCompetition.CubicMenus.jump_progress
+#print axioms StructureCompetition.CubicMenus.jump_mono
+#print axioms StructureCompetition.CubicMenus.greedy_mono
+#print axioms StructureCompetition.CubicMenus.chosen_card_le
+
+-- GreedyProof.lean
+#print axioms StructureCompetition.CubicMenus.first_chosen
+#print axioms StructureCompetition.CubicMenus.last_chosen
+#print axioms StructureCompetition.CubicMenus.chosen_edges
+#print axioms StructureCompetition.CubicMenus.chosen_valid_iff
+#print axioms StructureCompetition.CubicMenus.jump_passes_next
+#print axioms StructureCompetition.CubicMenus.remaining_card
+#print axioms StructureCompetition.CubicMenus.greedy_iff
+#print axioms StructureCompetition.CubicMenus.cubic_greedy_iff
 
 -- LimitBound.lean
 #print axioms StructureCompetition.CubicMenus.normCut_mono_height
@@ -201,6 +253,14 @@ public import StructureCompetition.CubicMenus
 #print axioms StructureCompetition.CubicMenus.menuCosts_least
 #print axioms StructureCompetition.CubicMenus.cubic_finite_optimization
 
+-- PairMin.lean
+#print axioms StructureCompetition.CubicMenus.bind_diff
+#print axioms StructureCompetition.CubicMenus.binding_falling
+#print axioms StructureCompetition.CubicMenus.capped_le
+#print axioms StructureCompetition.CubicMenus.bind_optimal
+#print axioms StructureCompetition.CubicMenus.combineMin_correct
+#print axioms StructureCompetition.CubicMenus.pairMin_correct
+
 -- Prefixes.lean
 #print axioms StructureCompetition.CubicMenus.drop_nonneg
 #print axioms StructureCompetition.CubicMenus.positive_of_drop
@@ -218,6 +278,20 @@ public import StructureCompetition.CubicMenus
 #print axioms StructureCompetition.CubicMenus.extended_cubic_minimality
 #print axioms StructureCompetition.CubicMenus.all_presentations
 
+-- Search.lean
+#print axioms StructureCompetition.CubicMenus.charged_correct
+#print axioms StructureCompetition.CubicMenus.chargedLast_correct
+#print axioms StructureCompetition.CubicMenus.startBy_correct
+#print axioms StructureCompetition.CubicMenus.jumpBy_correct
+
+-- Shortest.lean
+#print axioms StructureCompetition.CubicMenus.greedy_reaches
+#print axioms StructureCompetition.CubicMenus.stop_exists
+#print axioms StructureCompetition.CubicMenus.stopIndex_le_iff
+#print axioms StructureCompetition.CubicMenus.stopIndex_le_n
+#print axioms StructureCompetition.CubicMenus.shortest_isLeast
+#print axioms StructureCompetition.CubicMenus.optimalCuts_correct
+
 -- Signs.lean
 #print axioms StructureCompetition.CubicMenus.positiveMass_nonneg
 #print axioms StructureCompetition.CubicMenus.negativeMass_nonneg
@@ -233,6 +307,21 @@ public import StructureCompetition.CubicMenus
 #print axioms StructureCompetition.CubicMenus.lowTail_anti
 #print axioms StructureCompetition.CubicMenus.highTail_nonneg
 #print axioms StructureCompetition.CubicMenus.lowTail_nonneg
+
+-- Slope.lean
+#print axioms StructureCompetition.CubicMenus.realCost_nat
+#print axioms StructureCompetition.CubicMenus.realCost_hasDerivAt
+#print axioms StructureCompetition.CubicMenus.costSlope_le_of_right_nonpos
+#print axioms StructureCompetition.CubicMenus.signCost_step
+#print axioms StructureCompetition.CubicMenus.signCost_diff
+#print axioms StructureCompetition.CubicMenus.slope_neg_iff
+
+-- Solver.lean
+#print axioms StructureCompetition.CubicMenus.cutList_step
+#print axioms StructureCompetition.CubicMenus.runBy_correct
+#print axioms StructureCompetition.CubicMenus.solveBy_spec
+#print axioms StructureCompetition.CubicMenus.cutList_finset
+#print axioms StructureCompetition.CubicMenus.solveBy_correct
 
 -- Strict.lean
 #print axioms StructureCompetition.CubicMenus.signCost_continuous

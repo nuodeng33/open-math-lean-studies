@@ -12,3 +12,4 @@ public import StructureCompetition.Symmetric
 public import StructureCompetition.StableCore
 public import StructureCompetition.MatrixPolynomial
 public import StructureCompetition.CubicMenus
+public import StructureCompetition.Spacing

@@ -4,15 +4,15 @@
 
 ## 第六章的输入边界
 
-`Monograph/Lean/LocalConvexity.lean` 只依赖 `Std`。以下输入均为显式条件，未将缺口存在性、跨预算传递或局部凸性写作既定事实。
+`Monograph/Lean/LocalConvexity.lean` 只依赖 `Std`。[真实电路连接层](Legacy4371/Connections/LocalConvexityBridge.lean) 导入原件。`inputs_iff` 中只剩三个七门和两个八门输入。第一条局部凸性等价可由三个七门输入单独推出。
 
-|`Inputs` 字段|来源与构造|尚需连接|
+|`Inputs` 字段|来源与构造|本轮连接及仍需证明的事项|
 |---|---|---|
-|maximum|G TYPICAL-COST §1，L MultiplicationDichotomy 的六门特例|以精确次数为索引定义相对闭包和补集。用 $2^m$ 界及非空性证明最大值属于集合。|
-|covered20、covered30|G TWO-HOLES、01-30|所有目标都有精确程序，推出相对闭包的补集为空。|
+|maximum|G TYPICAL-COST §1，L MultiplicationDichotomy 的六门特例|已从同次稠密和相对缺口的否定等价推出。任意预算最大值都可取到。|
+|covered20、covered30|G TWO-HOLES、01-30|已证明。30 次逐点精确可达。20 次只需稠密，改动第九次系数后至多一个参数值未由构造覆盖。|
 |covered42、covered55|G SEVEN-42、EIGHT-55|分别给出任意实 42、55 次目标的七、八门程序。|
-|missing31、missing43|01-D 的缺次引理、G SEVEN-FLAG|把次数排除变成相对补集非空。单个无法精确计算的目标不足以推出缺口。|
-|upper|G SYNTHESIS、TYPICAL-COST §2|从 20、32、44、56 四个代数上界推出上方同次实像不稠密，核对升次抵消和递推删枝。|
+|missing31、missing43|01-D 的缺次引理、G SEVEN-FLAG|六门 31 次已由次数排除连接。七门 43 次须证相对补集非空。单个无法精确计算的目标不足以推出缺口。|
+|upper|G SYNTHESIS、TYPICAL-COST §2|已有一般 d≤D，五至八门 D 上界分别为 20、32、46、61。只余七门 45、46 和八门 57 至 61 同次非稠密，保留任意升次抵消。|
 
 `06-B → 06-M → 06-D → {06-F, 06-S} → 06-I`，另有 `06-B + 06-D → 06-T`。两条 iff 的逆向证明也保留。证明未使用“可达次数向下封闭”。进一步要从 06-F、06-S 推出猜想，需要真实缺口传递。
 

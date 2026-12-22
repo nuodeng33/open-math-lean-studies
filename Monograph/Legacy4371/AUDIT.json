@@ -1,5 +1,9 @@
 {
   "additions": [
+    "MultiplicationBudget.no_same_degree_approximants_31",
+    "MultiplicationBudget.degree31_comparison",
+    "MultiplicationBudget.Degree32Cost.dSix_eq_30_iff_closed_rational_cube",
+    "MultiplicationBudget.Degree32Cost.gap_six_eq_two_iff_closed_rational_cube",
     "_private.MatrixCertificates.Degree30Manuscript.0.MultiplicationBudget.Degree30.Paper.row",
     "_private.MatrixCertificates.Degree30Manuscript.0.MultiplicationBudget.Degree30.Paper.matrix_mem",
     "_private.MatrixCertificates.Degree30Manuscript.0.MultiplicationBudget.Degree30.Paper.residual_mem",
@@ -11,6 +15,25 @@
     "_private.MatrixCertificates.Degree30Manuscript.0.MultiplicationBudget.Degree30.Paper.perturbed_center",
     "MultiplicationBudget.Degree30.Paper.displacement",
     "MultiplicationBudget.Degree30.Paper.solution",
+    "MultiplicationBudget.Rank32.sampled_rank",
+    "MultiplicationBudget.Rank32.coefficient_derivative_rank",
+    "MultiplicationBudget.Rank32.exact_degree_open_image",
+    "MultiplicationBudget.AlgebraicBoundary.exact_of_positive",
+    "MultiplicationBudget.AlgebraicBoundary.dense_zero",
+    "_private.MatrixCertificates.DegreeSixAlgebraic.0.MultiplicationBudget.AlgebraicBoundary.rational_identity_of_open",
+    "MultiplicationBudget.AlgebraicBoundary.of_open",
+    "MultiplicationBudget.AlgebraicBoundary.of_dense",
+    "MultiplicationBudget.AlgebraicBoundary.le_pow",
+    "MultiplicationBudget.AlgebraicBoundary.D_greatest",
+    "MultiplicationBudget.AlgebraicBoundary.d_greatest",
+    "MultiplicationBudget.AlgebraicBoundary.d_le_D",
+    "MultiplicationBudget.AlgebraicBoundary.d_add_gap",
+    "MultiplicationBudget.AlgebraicBoundary.dense_six_iff",
+    "MultiplicationBudget.AlgebraicBoundary.d_six",
+    "MultiplicationBudget.AlgebraicBoundary.six_at_thirty_two",
+    "MultiplicationBudget.AlgebraicBoundary.six_greatest",
+    "MultiplicationBudget.AlgebraicBoundary.D_six",
+    "MultiplicationBudget.AlgebraicBoundary.deficit_and_gap_six",
     "MultiplicationBudget.Degree30.Checks.manuscript_row0",
     "MultiplicationBudget.Degree30.Checks.manuscript_row1",
     "MultiplicationBudget.Degree30.Checks.manuscript_row2",
@@ -41,7 +64,17 @@
     "MultiplicationBudget.Degree30.Checks.manuscript_row27",
     "MultiplicationBudget.Degree30.Checks.manuscript_row28",
     "MultiplicationBudget.Degree30.Checks.manuscript_row29",
-    "MultiplicationBudget.Degree30.Checks.manuscript_row30"
+    "MultiplicationBudget.Degree30.Checks.manuscript_row30",
+    "_private.MatrixCertificates.RationalHighObstruction.0.MultiplicationBudget.RationalChart.rational_relation",
+    "_private.MatrixCertificates.RationalHighObstruction.0.MultiplicationBudget.RationalChart.recursive",
+    "MultiplicationBudget.RationalChart.high_obstruction",
+    "MultiplicationBudget.RationalChart.six_obstruction",
+    "MultiplicationBudget.RationalChart.evaluate_X",
+    "MultiplicationBudget.RationalChart.length_spec",
+    "MultiplicationBudget.RationalChart.spec_lift",
+    "MultiplicationBudget.RationalChart.spec_addGate",
+    "MultiplicationBudget.RationalChart.gate_reproduces",
+    "MultiplicationBudget.RationalChart.output_reproduces"
   ],
   "axioms": [
     "Classical.choice",
@@ -66,6 +99,30 @@
       "constants": 3,
       "git_blob": "6fdf2a7657be5e5bbe683117b9624beafc40c870"
     },
+    "MatrixCertificates/Degree31AmbientClosure.lean": {
+      "constants": 26,
+      "git_blob": "bcd9cf6e2c41fe875ee2c3a2aa602c87421da060"
+    },
+    "MatrixCertificates/Degree31BoundaryChecks0.lean": {
+      "constants": 20,
+      "git_blob": "21042f83e16b4ec568bdc965a2e28a51e1d37dfd"
+    },
+    "MatrixCertificates/Degree31BoundaryChecks1.lean": {
+      "constants": 16,
+      "git_blob": "8f7ac17f194c48d2134143bbf2da01ce85030cb8"
+    },
+    "MatrixCertificates/Degree31BoundaryChecks2.lean": {
+      "constants": 16,
+      "git_blob": "8b4ca2ac2ca4d6fa927da9f67ad59f7386767873"
+    },
+    "MatrixCertificates/Degree31BoundaryChecks3.lean": {
+      "constants": 16,
+      "git_blob": "e277623fa147a27bf3d3606344732f535554eb44"
+    },
+    "MatrixCertificates/Degree31BoundaryCube.lean": {
+      "constants": 16,
+      "git_blob": "673bdf2462f828a9c1f787c70b7b734d5cbeac7d"
+    },
     "MatrixCertificates/Degree31BoundaryData.lean": {
       "constants": 114,
       "git_blob": "71b572241d6124348d5b107031ea8eaf06dc46c6"
@@ -78,6 +135,22 @@
       "constants": 10,
       "git_blob": "a0ce31ce40d226226fcb1594f52c19bf445b5372"
     },
+    "MatrixCertificates/Degree32CubicChecks0.lean": {
+      "constants": 74,
+      "git_blob": "aec91aa9ee176a466ea9650c98b17a273c58834a"
+    },
+    "MatrixCertificates/Degree32CubicChecks1.lean": {
+      "constants": 64,
+      "git_blob": "b25849969a6f389334ae2ce7163884cda7aed5fb"
+    },
+    "MatrixCertificates/Degree32CubicChecks2.lean": {
+      "constants": 64,
+      "git_blob": "087682f577d0191e86306e09d436fbb40051b5a1"
+    },
+    "MatrixCertificates/Degree32CubicChecks3.lean": {
+      "constants": 64,
+      "git_blob": "0d26d2670c83bd66c3d1288ee72067f9fd75a9fc"
+    },
     "MatrixCertificates/Degree32CubicData.lean": {
       "constants": 113,
       "git_blob": "f84bebfa362afb2159b8fbb97087df46bd85d7bd"
@@ -85,6 +158,30 @@
     "MatrixCertificates/Degree32CubicModel.lean": {
       "constants": 42,
       "git_blob": "da27f6d97888a1628448cd571a1cff79f9b0c0b8"
+    },
+    "MatrixCertificates/Degree32CubicResult.lean": {
+      "constants": 18,
+      "git_blob": "e78959efc6813dc66b05cc003cac663fd22befbf"
+    },
+    "MatrixCertificates/Degree32EvenCert.lean": {
+      "constants": 206,
+      "git_blob": "78c87b15cbd92303d6203462c0aa432702425528"
+    },
+    "MatrixCertificates/Degree32EvenChart.lean": {
+      "constants": 58,
+      "git_blob": "6831b806d06d9eea4e7411c6d87f355912f0ab19"
+    },
+    "MatrixCertificates/Degree32EvenProgram.lean": {
+      "constants": 20,
+      "git_blob": "f322c8649b2d3b62bdf3dbf856dd9561dfefc74d"
+    },
+    "MatrixCertificates/Degree32EvenResult.lean": {
+      "constants": 8,
+      "git_blob": "7966364afc19da5d31a76221508e65b04e434ee4"
+    },
+    "MatrixCertificates/Degree32SevenCost.lean": {
+      "constants": 14,
+      "git_blob": "ddfe7ad95b30054b454efd2aef517b82c34b6a53"
     },
     "MatrixCertificates/Interval.lean": {
       "constants": 96,
@@ -122,9 +219,17 @@
       "constants": 32,
       "git_blob": "716b10352a69c5a8515721dceeeaaa4d8d74f399"
     },
+    "MatrixCertificates/MultiplicationCubicTail.lean": {
+      "constants": 67,
+      "git_blob": "eaba779c94b66386a9ee8c61e390df8246f43412"
+    },
     "MatrixCertificates/MultiplicationDegree.lean": {
       "constants": 61,
       "git_blob": "bf9a4b8c5d13c40e40c56a6f0f28796e824b7729"
+    },
+    "MatrixCertificates/MultiplicationDegree31Border.lean": {
+      "constants": 46,
+      "git_blob": "a15c497484415346fad687ab97bdd276951fb4d1"
     },
     "MatrixCertificates/MultiplicationDepthSafety.lean": {
       "constants": 28,
@@ -145,6 +250,10 @@
     "MatrixCertificates/MultiplicationHighStrip.lean": {
       "constants": 28,
       "git_blob": "dc77d421fac209bacd2aa0af9ed60ec2b48d550d"
+    },
+    "MatrixCertificates/MultiplicationHole.lean": {
+      "constants": 5,
+      "git_blob": "0cdf40a0423ac7cbad35f8d531c898c4324f1c47"
     },
     "MatrixCertificates/MultiplicationLocal.lean": {
       "constants": 54,
@@ -174,6 +283,18 @@
       "constants": 54,
       "git_blob": "9fc4b1f5b56b0142e522443de022ad89cf88222d"
     },
+    "MatrixCertificates/MultiplicationRank32Cert16.lean": {
+      "constants": 303,
+      "git_blob": "a76a2fdc33fb4036650fcb2c82b2c91db3cce9a0"
+    },
+    "MatrixCertificates/MultiplicationRank32Cert20.lean": {
+      "constants": 303,
+      "git_blob": "b93490085db3b7462d2447bc773cdc8a649b705e"
+    },
+    "MatrixCertificates/MultiplicationRank32Cert24.lean": {
+      "constants": 303,
+      "git_blob": "2535bdadf9675b1f6c8c637b8e3b5943c9ffe84c"
+    },
     "MatrixCertificates/MultiplicationRank32Coefficients.lean": {
       "constants": 65,
       "git_blob": "37c535eb41f037807a60e5c6bb5328afa21be362"
@@ -185,6 +306,10 @@
     "MatrixCertificates/MultiplicationRank32Model.lean": {
       "constants": 67,
       "git_blob": "5807af222b21f9e47cbe53f034d1901235eadd89"
+    },
+    "MatrixCertificates/MultiplicationRank32Open.lean": {
+      "constants": 3,
+      "git_blob": "471d682aefdf74622a3df19893737dcfcaed4e65"
     },
     "MatrixCertificates/MultiplicationScaling.lean": {
       "constants": 14,
@@ -394,6 +519,30 @@
       "constants": 15,
       "git_blob": "5e4e5200734ac75aa910cf13d5bb187a53a23a5e"
     },
+    "MatrixCertificates/Taylor32Checks0.lean": {
+      "constants": 20,
+      "git_blob": "e1ac99421e90c8e4d2f8c005b59fa6cf8c76cf57"
+    },
+    "MatrixCertificates/Taylor32Checks1.lean": {
+      "constants": 16,
+      "git_blob": "00bac8283e30f7b7fbc688abb171550528ea3880"
+    },
+    "MatrixCertificates/Taylor32Checks2.lean": {
+      "constants": 16,
+      "git_blob": "b2556b5df937b2cb8fb8ed850b7ddf677138fe7e"
+    },
+    "MatrixCertificates/Taylor32Checks3.lean": {
+      "constants": 16,
+      "git_blob": "418a39df7d819d3fb8090bb559c6e925ec08d0b9"
+    },
+    "MatrixCertificates/Taylor32Cost.lean": {
+      "constants": 5,
+      "git_blob": "2837dd3a0938fe316c427edd5b44ed16b9cd27d8"
+    },
+    "MatrixCertificates/Taylor32Cube.lean": {
+      "constants": 12,
+      "git_blob": "13a899957a2f44cb20ec67b3c59e88513b11aa3f"
+    },
     "MatrixCertificates/Taylor32Data.lean": {
       "constants": 114,
       "git_blob": "86138d9c3063c0b9ed78047b3f1db5338479d01a"
@@ -401,6 +550,10 @@
     "MatrixCertificates/Taylor32Five.lean": {
       "constants": 39,
       "git_blob": "e77638deb2e61292c18c844ca48d3c79317b2556"
+    },
+    "MatrixCertificates/Taylor32Result.lean": {
+      "constants": 4,
+      "git_blob": "cacb1b27c59bb46c3a05973739c5a6c064128e5e"
     },
     "MatrixCertificates/Taylor32Root.lean": {
       "constants": 22,
@@ -413,21 +566,40 @@
   },
   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
   "matrix_formal_tree": "6e996dd0fe31e449994d1fc7e078f471beb252dc",
-  "named_proofs": 529,
-  "print_axioms": 2182,
+  "named_proofs": 1102,
+  "print_axioms": 4086,
   "replayed": [
     "Legacy4371",
     "LegacyAxioms",
+    "MatrixCertificates.ClosureModels",
     "MatrixCertificates.Degree30Conclusion",
     "MatrixCertificates.Degree30Manuscript",
     "MatrixCertificates.Degree30Membership",
     "MatrixCertificates.Degree30Result",
     "MatrixCertificates.Degree30Tools",
+    "MatrixCertificates.Degree31AmbientClosure",
+    "MatrixCertificates.Degree31BoundaryChecks0",
+    "MatrixCertificates.Degree31BoundaryChecks1",
+    "MatrixCertificates.Degree31BoundaryChecks2",
+    "MatrixCertificates.Degree31BoundaryChecks3",
+    "MatrixCertificates.Degree31BoundaryCube",
     "MatrixCertificates.Degree31BoundaryData",
     "MatrixCertificates.Degree31Result",
     "MatrixCertificates.Degree32CubicChart",
+    "MatrixCertificates.Degree32CubicChecks0",
+    "MatrixCertificates.Degree32CubicChecks1",
+    "MatrixCertificates.Degree32CubicChecks2",
+    "MatrixCertificates.Degree32CubicChecks3",
     "MatrixCertificates.Degree32CubicData",
     "MatrixCertificates.Degree32CubicModel",
+    "MatrixCertificates.Degree32CubicResult",
+    "MatrixCertificates.Degree32EvenCert",
+    "MatrixCertificates.Degree32EvenChart",
+    "MatrixCertificates.Degree32EvenProgram",
+    "MatrixCertificates.Degree32EvenResult",
+    "MatrixCertificates.Degree32RankWitness",
+    "MatrixCertificates.Degree32SevenCost",
+    "MatrixCertificates.DegreeSixAlgebraic",
     "MatrixCertificates.Interval",
     "MatrixCertificates.IntervalBounds",
     "MatrixCertificates.IntervalRoot",
@@ -437,12 +609,15 @@
     "MatrixCertificates.MultiplicationClassifyResult",
     "MatrixCertificates.MultiplicationClassifyStart",
     "MatrixCertificates.MultiplicationClassifyTree",
+    "MatrixCertificates.MultiplicationCubicTail",
     "MatrixCertificates.MultiplicationDegree",
+    "MatrixCertificates.MultiplicationDegree31Border",
     "MatrixCertificates.MultiplicationDepthSafety",
     "MatrixCertificates.MultiplicationDichotomy",
     "MatrixCertificates.MultiplicationDualEight",
     "MatrixCertificates.MultiplicationFinalists",
     "MatrixCertificates.MultiplicationHighStrip",
+    "MatrixCertificates.MultiplicationHole",
     "MatrixCertificates.MultiplicationLocal",
     "MatrixCertificates.MultiplicationLower",
     "MatrixCertificates.MultiplicationNormalizedFactors",
@@ -450,9 +625,13 @@
     "MatrixCertificates.MultiplicationOcticComplete",
     "MatrixCertificates.MultiplicationOcticSection",
     "MatrixCertificates.MultiplicationPivotCount",
+    "MatrixCertificates.MultiplicationRank32Cert16",
+    "MatrixCertificates.MultiplicationRank32Cert20",
+    "MatrixCertificates.MultiplicationRank32Cert24",
     "MatrixCertificates.MultiplicationRank32Coefficients",
     "MatrixCertificates.MultiplicationRank32Membership",
     "MatrixCertificates.MultiplicationRank32Model",
+    "MatrixCertificates.MultiplicationRank32Open",
     "MatrixCertificates.MultiplicationScaling",
     "MatrixCertificates.MultiplicationSmallTrees",
     "MatrixCertificates.MultiplicationSparseGate",
@@ -505,24 +684,52 @@
     "MatrixCertificates.MultiplicationUpper",
     "MatrixCertificates.MultiplicationUpperDegrees",
     "MatrixCertificates.MultiplicationWordDepth",
+    "MatrixCertificates.RationalHighObstruction",
+    "MatrixCertificates.RationalSixCharts",
+    "MatrixCertificates.Taylor32Checks0",
+    "MatrixCertificates.Taylor32Checks1",
+    "MatrixCertificates.Taylor32Checks2",
+    "MatrixCertificates.Taylor32Checks3",
+    "MatrixCertificates.Taylor32Cost",
+    "MatrixCertificates.Taylor32Cube",
     "MatrixCertificates.Taylor32Data",
     "MatrixCertificates.Taylor32Five",
+    "MatrixCertificates.Taylor32Result",
     "MatrixCertificates.Taylor32Root",
     "MatrixCertificates.Taylor32Target"
   ],
   "sha256": {
-    "Legacy4371.lean": "df34b065daf43d82f4c8024e12d10054cea1621c643ad4f7663a8e565190da3e",
-    "LegacyAxioms.lean": "d2ba0f2130eb7ae034da55733cb9ffdbf2faaa014a5b27da7c2c9e785f2587c9",
+    "Legacy4371.lean": "9c00454eb74f2c032c782d7f365aa179d0fc582628950a99ebbae48a9283b88f",
+    "LegacyAxioms.lean": "eafea48591735016b565c9e758e2b472b313293bbed49acf46e7f05621664f12",
+    "MatrixCertificates/ClosureModels.lean": "b07739b90371d4f5b248ebcdaf92293739120eb7b25d38cd05960d57bd23e944",
     "MatrixCertificates/Degree30Conclusion.lean": "f9cfa1fc03c9325581901ba7144a18d89006626c461a0eb02f37fd1e715c0cca",
     "MatrixCertificates/Degree30Manuscript.lean": "24ddd9e6d5b92b62fcd50d78c51166e4032dcda765e9eeebce6bb3daf77a0449",
     "MatrixCertificates/Degree30Membership.lean": "d75ff0a2a93aa0f1980e601cc6b91ccf29949891f0d501969058de53b7060b84",
     "MatrixCertificates/Degree30Result.lean": "fcb237904f7558b7bc76d233bc1f036b171bd9bbe2c87ee9aa38f463e96e3e86",
     "MatrixCertificates/Degree30Tools.lean": "12f39785dd2009745ce8318e2436aef3dfb4a193e3f03636d62aa5b9e02ce1e9",
+    "MatrixCertificates/Degree31AmbientClosure.lean": "0e3ce84883d866bd3cf53de2e645ea1b35a845a5ab7d624bed5085388f08e5ae",
+    "MatrixCertificates/Degree31BoundaryChecks0.lean": "37d10b339f11fc598232befddb52d51116f43d67ae760aec35ca00447ec406d4",
+    "MatrixCertificates/Degree31BoundaryChecks1.lean": "a8586d4fc15407a4e690441c719af2d42a065ce0ebbac311b2e99b9ce96d1557",
+    "MatrixCertificates/Degree31BoundaryChecks2.lean": "7cf85f4ba0bf2297e1a1dda75547f1a1168a937a9ce62ed8e7a37197abae924b",
+    "MatrixCertificates/Degree31BoundaryChecks3.lean": "8ec7da7deeed13ec8b2107412c03c1fd60c7bb83bdb3cbb83cd5fe040e8b2b4d",
+    "MatrixCertificates/Degree31BoundaryCube.lean": "59279306d8f6e1e9e9b35dd343c40db230750efdc22956d7d135a92d27d57374",
     "MatrixCertificates/Degree31BoundaryData.lean": "3d0cee9ceb1f62bd2afdf185bed584e546810f907542fbbe9c36a75ef3393803",
     "MatrixCertificates/Degree31Result.lean": "7122b55cfe6a16660dbc151a15774635e82667273407246b74abb18cfd444d5e",
     "MatrixCertificates/Degree32CubicChart.lean": "1dd44acc9e0235c11bfb05749eb4e87abfb851d01817a0491bdd5005779e0a8f",
+    "MatrixCertificates/Degree32CubicChecks0.lean": "b244ae06037f5de165abe5db743e3bebdfa099def7fff1c9ad4a3293b43471e4",
+    "MatrixCertificates/Degree32CubicChecks1.lean": "b0e40d4ff156390cb67a033057cc3dd8d46cc49194bc5c2c8ee833139f66617c",
+    "MatrixCertificates/Degree32CubicChecks2.lean": "17263edf1926bef35e6e1dc625a5c2deb5a1cf4cfcadabb19c908f74ced0004d",
+    "MatrixCertificates/Degree32CubicChecks3.lean": "028aa2fdd7c9bb59544e02254c0461d8533706030877538eaa37bcac52b16517",
     "MatrixCertificates/Degree32CubicData.lean": "5ad36d680adf3937ef1b871fa8ff29d1a29e65a50ad30cd8ec33918ee5275192",
     "MatrixCertificates/Degree32CubicModel.lean": "6160e9a775bf702421a34a9ba86c083fb36afb61a1cc30b05c295cb1a5966bae",
+    "MatrixCertificates/Degree32CubicResult.lean": "b5bdd12850d3d7f7a7661c2773911feaf884c43b9ebc3d04e4bf987206265f28",
+    "MatrixCertificates/Degree32EvenCert.lean": "21ffb697b9fdac3ed9994f9631691af83505aebded8328ab461c55155b883ddd",
+    "MatrixCertificates/Degree32EvenChart.lean": "db34100dfd19a9c2b97873282bbf6e7b307df3cd77a8987f17cff02bec38a23c",
+    "MatrixCertificates/Degree32EvenProgram.lean": "67f435d1f3907454038964566058e86cc301e1d27d4bed496563a414ce974390",
+    "MatrixCertificates/Degree32EvenResult.lean": "d5818bec95fd975a77de5f7870470da0bc3b1f35d380192423e06abe72cf7e3d",
+    "MatrixCertificates/Degree32RankWitness.lean": "aca81513dba36dab87cb42e398c4f07461be96001f7967d0c5f72139a3a93e95",
+    "MatrixCertificates/Degree32SevenCost.lean": "ae8a00eb64e2bcf83331108213792b67038232bd2268a636e0202e0d6812c97e",
+    "MatrixCertificates/DegreeSixAlgebraic.lean": "c09b42f01b6fa4f02bc30f08897d40de3cd82d357d8cba5d8f3325e3ed25b772",
     "MatrixCertificates/Interval.lean": "0b31218586d495832b9fe56604afa1bff8d3834375caf84c90f918a44af4cd8e",
     "MatrixCertificates/IntervalBounds.lean": "faa75ef1641d6ab868c8b9527403dab921a341196dde2a1945e5d2649b526efb",
     "MatrixCertificates/IntervalRoot.lean": "ae487b33ef56c8413030c733bdbe98010ddc3cd570fb17e43af32b54622b5e84",
@@ -532,12 +739,15 @@
     "MatrixCertificates/MultiplicationClassifyResult.lean": "3be593e4c7988c7249ce4190a4f2227e6f84b9d87ee24db81d10b013854d2015",
     "MatrixCertificates/MultiplicationClassifyStart.lean": "b94ffaf776b2ab3c0873e64645b48ddc340d59cc69acc93d3e2562a17fa77435",
     "MatrixCertificates/MultiplicationClassifyTree.lean": "86983aa6c52beb0a2ae5d60ffef40ca755024c02ba5f32c4e71e50d562f001d8",
+    "MatrixCertificates/MultiplicationCubicTail.lean": "724d85aa44f5087fe33dae36ac2a8cd53466e187656aaef21cfd10ae2f714e3a",
     "MatrixCertificates/MultiplicationDegree.lean": "b8e21fdebf1197cfd940c615fddd1a252b14fbb297f2a7c25532e0271717a62d",
+    "MatrixCertificates/MultiplicationDegree31Border.lean": "48d9cbefdbc1f02049385c902ddc739b7edbad4ee85d6ad0f3cdb2c69faccd11",
     "MatrixCertificates/MultiplicationDepthSafety.lean": "461d6691d8da58d5d1098e23abe9f2f2d4b079d2c5b2b4043e607a34860c267f",
     "MatrixCertificates/MultiplicationDichotomy.lean": "7c27c4a3b293b60428791de13d55500fb8e107b9a60235aee28c6790cc7823fe",
     "MatrixCertificates/MultiplicationDualEight.lean": "4a0ec8b75ffa93f49f2a8713abfb0caaa879133e16ec0e3af801bd6e9ecaf52b",
     "MatrixCertificates/MultiplicationFinalists.lean": "c326b09c4a580d3601d721cefbbd0c02c8a5d8f55700d5c048d29a13dde09d07",
     "MatrixCertificates/MultiplicationHighStrip.lean": "2911b90ffbb4c9219170bb3d7e0b3a2f733274ac0b89fc0403c622b89781dbc6",
+    "MatrixCertificates/MultiplicationHole.lean": "c7272492be49ce15740dcee841f855e8794b99f431a43db4965d8d23e57ccdc2",
     "MatrixCertificates/MultiplicationLocal.lean": "3a90dc8f72e76ac649ad6b41238085885a982e5e2d02e2b9fb77b17d95c9a337",
     "MatrixCertificates/MultiplicationLower.lean": "768a08c085b1d154f3131de459d38b8c8eb0a86a935339c8c505ab675c465df2",
     "MatrixCertificates/MultiplicationNormalizedFactors.lean": "d33ea180b0c85059f0353974ea9e89deefce6811234fb4ea0fb67d6f0cffd245",
@@ -545,9 +755,13 @@
     "MatrixCertificates/MultiplicationOcticComplete.lean": "93a2ec6571b0df55e0375da8169326d4f21eead77c9ccf44d82da00f15ab7cce",
     "MatrixCertificates/MultiplicationOcticSection.lean": "4764339069d7a0f8ebfbe7eabac37af11e8b7a53d9f94dafeadce7cb558a4f39",
     "MatrixCertificates/MultiplicationPivotCount.lean": "0d6228d287f16e4717e63bc8f1cbf3d5b2e8b85eece172ae60fdc3f7c7e0fa0f",
+    "MatrixCertificates/MultiplicationRank32Cert16.lean": "af932d4d0b3df8c5db07017ee421e007da0cd8f7c690b5fb4e27329edd12a9ce",
+    "MatrixCertificates/MultiplicationRank32Cert20.lean": "bd63bdec344076a2b3a9ab2abc28a94b214474dffa49337b901e8045203878d6",
+    "MatrixCertificates/MultiplicationRank32Cert24.lean": "ef95ca39175d47b1159d03dbd1cf237dc384314232b05fd035981eb2cea7c72d",
     "MatrixCertificates/MultiplicationRank32Coefficients.lean": "6f9cb209bbd354e0ba6202d4847f6946d51709612c0b5e06f1097699529061c0",
     "MatrixCertificates/MultiplicationRank32Membership.lean": "8900ebcd7eed1efee346298eede44f6406ecb4dd0bcf1d15ef57021b2dfd9c07",
     "MatrixCertificates/MultiplicationRank32Model.lean": "dc10699ae95e35f4afb1226afdd6a5da41fb43c82fb87b5673f24de8e3bd7c98",
+    "MatrixCertificates/MultiplicationRank32Open.lean": "2b12566676d4949e2729281477189705461e818978e8da80e4ea0a381a9a2b70",
     "MatrixCertificates/MultiplicationScaling.lean": "e711575433ebb460f7e04884824a9fb15019fb76fb8f3e58c214a8d02483344b",
     "MatrixCertificates/MultiplicationSmallTrees.lean": "573cbbc5260d3730f6f7144082f4e48aa92a9e60b273b6b3603e42301d239c8e",
     "MatrixCertificates/MultiplicationSparseGate.lean": "769771177217a411426d2816069ce54ecdb2a59c43c8f69d3609458951342974",
@@ -600,14 +814,23 @@
     "MatrixCertificates/MultiplicationUpper.lean": "56351b3f09d72f0503e3424defed2d31e99ee414801c56fb15398d57807e7732",
     "MatrixCertificates/MultiplicationUpperDegrees.lean": "b1e7e83440630355dee52f45f8457e93da6a6a64e99ef322595b6f9e736e3abd",
     "MatrixCertificates/MultiplicationWordDepth.lean": "488be8208c6073b52adc69a166633345453a88865fe25cde925eb99720404001",
+    "MatrixCertificates/RationalHighObstruction.lean": "7fd2602e275c5f163e1bcd0742c82c3222c0144b83edb9ec46715763dd4e09f1",
+    "MatrixCertificates/RationalSixCharts.lean": "10dda594e087f9d0c4617677326142ba43c95eb18cbb2d8c651ce89489d50fcd",
+    "MatrixCertificates/Taylor32Checks0.lean": "489219630c2fdc038869abd4868fd239956c3d065cad5df8bbb50774ea09ea02",
+    "MatrixCertificates/Taylor32Checks1.lean": "bc399045544911039b349ffdd22062312a48927d1f0d0a6e1ff24305ee73d3b2",
+    "MatrixCertificates/Taylor32Checks2.lean": "0c8ba6136769f02d62ea554d4bd15ef55ceac2ec76a81e90344f143907df1a09",
+    "MatrixCertificates/Taylor32Checks3.lean": "75ff89ae1768f76c4f60f8de8fcfc060e0b2553c178323ea388d6a0e4adcd957",
+    "MatrixCertificates/Taylor32Cost.lean": "4204d7310aad10f234bcd3c5cd3f48a735f2ceebcb132c2785535d3fdbda01ef",
+    "MatrixCertificates/Taylor32Cube.lean": "84c40797f81df4628f56c916b0a11823b3443095fdad36ddc44a3adcd6575a2c",
     "MatrixCertificates/Taylor32Data.lean": "c95bcea95a523e5e8795f14fe18019a0d430c747732dfeac80fe52f007ba7bfd",
     "MatrixCertificates/Taylor32Five.lean": "a6d6319378b9bca455df2757923c37c68b1b438f98c36f1f44f7d4c5a393ec57",
+    "MatrixCertificates/Taylor32Result.lean": "7007df2fd666d7c6031350fcfdb4195576bf8364387f8ff8f68a04843ba9ab69",
     "MatrixCertificates/Taylor32Root.lean": "a5c7dd736595233141eb7c002db38afc19db173193e953d10c1eb4e84852640e",
     "MatrixCertificates/Taylor32Target.lean": "7cb548bcad0407dfcfa49f3ae32e63b63f295522099641fe648229aaa96b0fb8",
     "lake-manifest.json": "73f3652fd83cfbc77796adecb06d33d43b0cde2ef36cb9beff2ea9d7515b59c4",
     "lakefile.toml": "5bad4b9888452e6d9d671e1ea7a928d256b19f33acd3d37642004c2d85faf0bf",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
-    "verify.py": "deb961b6b4e33dced30d79ad59da603b0a8a6bc87ff09c2ec56f94f887fb2cfe"
+    "verify.py": "937444e8988a491374ef81995b48909fd68e32d23230c2af06a08e6fd7201116"
   },
   "source_commit": "084c682fdabdd61b3dacb44b6bfecb195a22f322",
   "trust": 0

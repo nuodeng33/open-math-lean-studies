@@ -29,6 +29,14 @@ PRINTED = re.compile(r"^'(.+?)' (?:depends on axioms: \[([^\]]*)\]|does not depe
 ENV = dict(os.environ, LEAN_NUM_THREADS="2")
 ROOT_MOD = "Legacy4371"
 AUDIT_MOD = "LegacyAxioms"
+NEW = {
+    "MatrixCertificates.Degree30Manuscript",
+    "MatrixCertificates.Degree32RankWitness",
+    "MatrixCertificates.RationalSixCharts",
+    "MatrixCertificates.RationalHighObstruction",
+    "MatrixCertificates.DegreeSixAlgebraic",
+    "MatrixCertificates.ClosureModels",
+}
 
 
 def require(ok, msg):
@@ -94,6 +102,40 @@ def named(path):
     return pairs
 
 
+def proof_header(lines, start):
+    """Text audit for these ports only. Does not infer implicit parameters or compare Lean types."""
+    chars = []
+    depth = 0
+    for line in lines[start - 1:]:
+        for pos, char in enumerate(line):
+            if line.startswith("--", pos):
+                break
+            if not depth and line.startswith(":=", pos):
+                return " ".join("".join(chars).split())
+            depth += int(char in "([{⟨⦃") - int(char in ")]}⟩⦄")
+            chars.append(char)
+        chars.append(" ")
+    raise RuntimeError(f"unterminated proof header on line {start}")
+
+
+def check_headers(source, port, pairs):
+    if not pairs:
+        return
+    left = read(source).decode().splitlines()
+    right = read(port).decode().splitlines()
+    for new, old in pairs.items():
+        a, b = proof_header(left, old), proof_header(right, new)
+        # A private helper now serves two separate Taylor modules.
+        if port.stem == "MultiplicationCubicTail" and a.startswith("private theorem affine_input "):
+            a = a.removeprefix("private ")
+        if port.stem == "MultiplicationSmallTrees":
+            b = b.replace("(_size :", "(size :")
+        if port.stem == "MultiplicationUpper" and a.startswith("private theorem recursive "):
+            for binder in ("high", "comp", "cap", "prev", "budget"):
+                b = b.replace(f"(_{binder} :", f"({binder} :")
+        require(a == b, f"proof header changed: {port.name}:{new}")
+
+
 def inspect_output(out, modules, originals):
     expected = {k: int(n) for k, n in re.findall(r"^MODULE (\S+) (\d+)$", out, re.M)}
     require(set(expected) == set(modules) - {AUDIT_MOD}, "incomplete module coverage")
@@ -113,16 +155,17 @@ def inspect_output(out, modules, originals):
             continue
         source = originals / f
         after = named(ROOT / f)
-        if mod == "MatrixCertificates.Degree30Manuscript":
+        if mod in NEW:
             before = []
         else:
             before = named(source)
             provenance[f.as_posix()] = {"git_blob": git_blob(source), "constants": expected[mod]}
         ported = [(line, name) for line, name in after
-                  if not (mod == "MatrixCertificates.Degree30Manuscript"
+                  if not (mod in NEW
                           or re.fullmatch(r"manuscript_row(?:[0-9]|[12][0-9]|30)", name))]
         require([x[1] for x in before] == [x[1] for x in ported], f"named proof list changed: {f}")
         original_line = {new: old for (old, _), (new, _) in zip(before, ported)}
+        check_headers(source, ROOT / f, original_line)
         for new, short in after:
             old = original_line.get(new, "-")
             hits = [r for r in rows if r["module"] == mod and r["line"] == new and r["theorem"]
@@ -140,12 +183,12 @@ def small_batches(modules):
     degree = "MatrixCertificates.MultiplicationDegree"
     if degree in modules:
         yield [degree]
-    paired = [m for m in ordered if ".MultiplicationThirtyRows." in m]
-    for i in range(0, len(paired), 2):
-        yield paired[i:i+2]
-    for m in ordered:
-        if re.search(r"(?:MultiplicationThirtyBounds\d|Checks\d|Rank32Cert\d+)$", m):
-            yield [m]
+    for pattern in (r"MultiplicationThirtyRows[.]R[0-9]+", r"MultiplicationThirtyBounds[0-3]",
+                    r"Rank32Cert[0-9]+", r"BoundaryChecks[0-3]", r"CubicChecks[0-3]",
+                    r"Taylor32Checks[0-3]"):
+        paired = [m for m in ordered if re.search(pattern + "$", m)]
+        for i in range(0, len(paired), 2):
+            yield paired[i:i+2]
 
 
 def verify(work, originals, modules, paths):
