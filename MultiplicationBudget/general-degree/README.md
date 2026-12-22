@@ -103,6 +103,15 @@ algebraic splitting group of these lines still has all permutations
 with the cubic fixed. Even all the tilted flags together do not
 lower the degree of a history-39 outer multiplier.
 
+A [second-derivative test](SECOND-JET.md) uses three independently
+chosen scalar responses to a motion of a 44 target. It measures
+the joint six-product cost on ordinary guarded data, even though
+the inverse can change at each probe. The [relaxed two-register
+extension](WEAK-SIXTH-56.md) gives two global real analytic
+solutions for every 56 target. [Testing seven endings together](THREE-PROBE-56.md)
+leaves an explicit error term on the part missed by the other
+25 histories. Its vanishing is open.
+
 ## Exact degrees at a fixed budget
 
 The main question is the exact real same-degree boundary for arbitrary
