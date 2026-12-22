@@ -20,6 +20,10 @@ terminal factors. It determines all tangent polynomial fields of
 degree at most two on their algebraic closures. See [zero residue](ZERO-WALL-44.md),
 [shifts inside the old space](OLD-SHIFTS-44.md) and [escaping roots](OUTER-44.md)
 for exclusions that do not assume bounded product inputs.
+The [degree-eight analysis](BALANCE-44.md) and its
+[singular case](SMALL-44.md) leave the limiting direction of a
+divergent readout in the span of the four free rows when the
+prefix is bounded.
 An actual separating patch has yet to be established.
 
 [A whole hypersurface at 44](QUARTIC-WALL-44.md) lies in the real
