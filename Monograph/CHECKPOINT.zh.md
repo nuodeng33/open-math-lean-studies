@@ -12,6 +12,8 @@ WSL Ubuntu 用户 nuodeng，~/mf25-4371/Lean 是专用编译副本。以 Windows
 
 ## 当前成果与下一个引理
 
+第 5 章 [Specialization](Specialization/README.zh.md) 已过四关。任意可达前缀上的二阶段选择、任意后续前缀的延伸和切口约束共用同一条程序的费用。完整抽样和首项极限仍按后续包核对。[增量索引](RESEARCH_DELTA.zh.md) 只读跟踪到 b3cd8abe，重跑 23 项算术检查。
+
 第二十二轮合并 979 个本项目模块。第 10 章 [平移矩阵](../StructureCompetition/Lean/Audit/TRANSLATED_MATRICES.zh.md) 完成四关，有限和与有限测度版均已覆盖。铅笔至 236 源，七门真实同次输出与双标记主图的闭包差异落在闭零测例外内，`full_penalty` 已无额外例外覆盖假设，仍未判定误差是否为零。[比较模型](../StructureCompetition/Lean/Audit/ISOLATED_GAPS.zh.md) 首批验证到式 (3)。第 9 章二元型至 199 源，余维一篇的独立平方根下界通过。下一批继续对数增强、铅笔定量比较及比较模型的真实乘法延长。
 
 第 5 章 [自适应移位](ShiftProfiles/README.zh.md) 的归一化缺口下极限已加强到 $1/2$，适用于没有另加中间次数限制的原问题。以 [Variations](Variations/README.zh.md) 的总费用、任意子集能量和切口约束为起点。独立数学复核与盲审均通过。后续全首项需要更强的抽样论证。

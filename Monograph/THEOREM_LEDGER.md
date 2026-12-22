@@ -219,3 +219,5 @@ $$
 [10-PS7](../StructureCompetition/Lean/Audit/PENCIL_SPHERE.zh.md) 与 [10-PS8](../StructureCompetition/Lean/Audit/PENCIL_FLAG.zh.md) 对照 R/G SEVEN-FLAG §1、PAIR-OBSTRUCTION §6 式 (9)。七次乘积的代数独立 45 维输出有唯一通过筛选的主导历史。真实同次输出与通过检验的主图几乎处处有同一成员资格，两者闭包在球面上也几乎处处一致。在保留通过检验的实际标记对的限制下，$E_7≤\operatorname{ess\,sup}D_R$，两侧同时为零。结论不判定零性。[早期盲审](../StructureCompetition/Lean/Audit/PENCIL_SELECTION_BLIND.zh.md) 对应最初 150 份源。
 
 [09-C14、09-C15](../StructureCompetition/Lean/Audit/BINARY_FORMS.zh.md) 对照 R/C BINARY-CODIM-ONE §§3–4。核对低次能量导数与邻域增益，合并单条非活动线排除。实临界线恰 $d$ 条时，通过整弧长度、三角乘积及交错得平衡非谐波型的 $(1-2(l/\sqrt d)^2)\log d≤16$ 和相应下极限 $1/\sqrt 2$。不调用局部极大全分类。
+
+[05-SP](Specialization/README.zh.md) 对照 R/G PROB-PACK §1。`MultiplicationBudget.Specialization.necessary` 在原模型上从无有理恒等式出发，给同一程序、独立系数点、全体子集估计和可延伸的枢轴状态。对每个可达 $D$ 先选非空 $F⊆D$，再对每个 $x∈F$ 选非空 $G_x⊆D$，两次丢弃的数量之和不超过本门费用。每个允许的 $y$ 都能把状态延伸到包含 $D$ 和 $x+y$ 的下一状态。切口反向乘子包含直接读出，前缀费用可保留。四关通过。

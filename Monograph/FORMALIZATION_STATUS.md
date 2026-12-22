@@ -79,3 +79,5 @@ python3 verify.py --jobs 3 --replay --report /tmp/mf25-lean-audit.json
 第 5 章 [ShiftProfiles](ShiftProfiles/README.zh.md) 在已验证的核心外，另由源码重建并重放 158 个实际依赖和 36 个本包模块。核对 394 个本地常量，含 326 个定理常量、134 个具名证明，仅标准三公理的子集。逐项记录 SHA-256 为 `5f06ffb75e69f13a61fd98832ac32f5110abdd4c916b564202f631d4290edb75`，归档摘要和重跑命令见包说明。
 
 第二十二轮 9,703 项构建任务通过，979 个本地模块从各自的导入环境重放。5,766 项打印依赖标准三公理，11 项只依赖 propext 和 Quot.sound，7 项只依赖 propext，9 项无公理。本轮固定 PencilSelection 236、BinaryForms 199、TranslatedMatrices 30、IsolatedGaps 4 个业务源。导出清单和源码按同一 Git 树生成。独立审查只覆盖各自报告指明的范围。
+
+[第五章枢轴特化](Specialization/README.zh.md) 以已验证的核心为起点，158 个上游及 23 个本包模块另经严格重建、重放。共 246 项常量、181 项定理常量、93 项具名证明，仅依赖标准三公理子集。逐项记录 SHA-256 为 `5c2e7c472872c2b37370ad9b7488fb06a0a289c2494c156ad5377daa921e00b9`。见[独立数学校核](Audit/SPECIALIZATION_REFEREE.zh.md)和[盲审重建](Audit/SPECIALIZATION_BLIND.zh.md)。

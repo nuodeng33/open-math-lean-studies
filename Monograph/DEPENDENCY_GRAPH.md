@@ -71,3 +71,5 @@
 第 5 章 [ShiftProfiles](ShiftProfiles/README.zh.md) 以前置的 Variations、CutRanks、ReverseBounds 及 TaperedConstruction 为依赖。沿层号自适应调整移位宽度，对同一独立输出的总费用计入局部损失，比较丰富层和末端独立族的大小，得到原模型下极限至少二分之一。
 
 第 10 章 TranslatedMatrices 从普通单项式平移、主元插值和衰减测试出发，经极化与最高反对角线消元得补块消失。小秩正性再给共同支撑，测度版通过限制积分与可数稠密方向转移。PencilSelection 的一般寄存器、记录域和七门筛选接回双标记主图，配合第 7 章实投影与符号测试，关闭零测例外假设。IsolatedGaps 引入同一程序语义与对数行，单独记录比较模型。第 9 章临界线乘积与弧交错接平方根下界，独立于总分类。
+
+第 5 章 [Specialization](Specialization/README.zh.md) 用 Variations 的任意门子集计费和域点，在赋值子环内逐步延伸枢轴状态。切口约束保留同一点、前缀、可达集合及费用，为后续 Packing 的频率分散和 Pools 的动态抽样提供输入。

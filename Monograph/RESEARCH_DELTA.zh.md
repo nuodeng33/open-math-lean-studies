@@ -110,3 +110,26 @@
 - **06-44**　66663863、880395f5、e3baf1d5 和 3722ed15 分别涉及七门三行与体积、四行条件、[四次超曲面的同次闭包](https://github.com/nuodeng33/open-math-lean-studies/blob/3722ed15319dce4853d8fc3fde9189a10450f299/MultiplicationBudget/general-degree/QUARTIC-WALL-44.md)和边界切向场。七门条目仅登记，未从 32 次的复算推得 44 次结论。
 
 在上述 G 目录的独立归档中，用 Python 3.14.4、python-flint 0.9.0、SymPy 1.14.0 启用断言运行。十六次标准输出与九份随稿 replay 对应段逐字相符。依次为 `b_four`、`b_four_physical`、`b_four_check`、`negative_a32`、`negative_a32_check`、`negative_a32_physical`、`negative_a32_point`、`a_pressure6`、`bc_affine6`、`a_pair6`、`quartic_conic32`、`quartic_lines32`、`quartic_raw32`、`quartic_contact32`、`quartic_power_physical`、`quartic_power_check`。两个 B 校核脚本使用 `b-four-seeds.json`。末项使用 `32 --jobs 2 --progress`，工作进程从 5 改为 2。实程序抽样脚本在两个次数各核对 160 组。这里的抽样和精确盒验证须与原稿中的邻域论证区分。
+
+## 第十四次增量 · 截至 b3cd8abe8abf60191859a75731dcb3b824cbc70e
+
+相对 3722ed15319dce4853d8fc3fde9189a10450f299 共 12 个提交、148 份文件，新增 28,462 行、删除 17 行，G 目录对象 `9bc4f7018a26de60f5554199a9241fd030c1496d`。以下为分批原稿索引，七门结果只登记。每项仍需单独的端到端证明。
+
+- **02-PL32**　26b8bdc1 至 fc5c7f1e 的 [PLANE-FIBERS-32](https://github.com/nuodeng33/open-math-lean-studies/blob/b3cd8abe8abf60191859a75731dcb3b824cbc70e/MultiplicationBudget/general-degree/PLANE-FIBERS-32.md)、[EVERY-LINE-32](https://github.com/nuodeng33/open-math-lean-studies/blob/b3cd8abe8abf60191859a75731dcb3b824cbc70e/MultiplicationBudget/general-degree/EVERY-LINE-32.md) 及四阶、七阶损失复核处理高部选择。给第 30 至 19 行施加十个独立实线性条件，解平面中有无界实解析曲线。曲线上每个高部允许任取十九个低系数，所得目标在 A 类同次闭包内。逼近过程中允许高部改变。
+- **02-SQ32**　843c53ca、df625695、c70c18b1、a7219f75 的平方中心族参见 [SQUARE-ZERO-32](https://github.com/nuodeng33/open-math-lean-studies/blob/b3cd8abe8abf60191859a75731dcb3b824cbc70e/MultiplicationBudget/general-degree/SQUARE-ZERO-32.md) 与 [SQUARE-POSITIVE-32](https://github.com/nuodeng33/open-math-lean-studies/blob/b3cd8abe8abf60191859a75731dcb3b824cbc70e/MultiplicationBudget/general-degree/SQUARE-POSITIVE-32.md)。十三次测试的适用范围是指定的退化首层。正二次系数的分支给局部体积密度一，未给全邻域覆盖。因 `negative_a32.py` 新增了可选的三个平方参数，原默认选项及配套复算也重跑了。
+- **06-Q67**　607ad6a2、f8807022 的 [QUARTIC-DENSITY-67](https://github.com/nuodeng33/open-math-lean-studies/blob/b3cd8abe8abf60191859a75731dcb3b824cbc70e/MultiplicationBudget/general-degree/QUARTIC-DENSITY-67.md) 和 [ODD-BALL](https://github.com/nuodeng33/open-math-lean-studies/blob/b3cd8abe8abf60191859a75731dcb3b824cbc70e/MultiplicationBudget/general-degree/ODD-BALL.md) 细分四次超曲面上的横截弧、复合式中心及切平面。一般复合式中心的切平面结论和周围全空间的密度结论分开使用。
+- **06-N44**　37a08d30、ad1646e4、b3cd8abe 新增 [EIGHTH-ESCAPE-44](https://github.com/nuodeng33/open-math-lean-studies/blob/b3cd8abe8abf60191859a75731dcb3b824cbc70e/MultiplicationBudget/general-degree/EIGHTH-ESCAPE-44.md)、[TEN-ORBIT-44](https://github.com/nuodeng33/open-math-lean-studies/blob/b3cd8abe8abf60191859a75731dcb3b824cbc70e/MultiplicationBudget/general-degree/TEN-ORBIT-44.md) 及带固定九次幂修正的 [NINTH-44](https://github.com/nuodeng33/open-math-lean-studies/blob/b3cd8abe8abf60191859a75731dcb3b824cbc70e/MultiplicationBudget/general-degree/NINTH-44.md)。这些材料不影响本轮独立核验的第 5、9、10 章定理范围。
+
+### 32 次算术复跑
+
+归档到独立目录后，以本地只读 Git 对象供固定的历史图输入。Python 3.14.4、python-flint 0.9.0、SymPy 1.14.0，启用断言。下表 23 项均退出零且标准输出与原稿对应 replay 区段逐字一致。仅核对列出的程序。
+
+|组|脚本及参数|
+|---|---|
+|A 类旧接口|negative_a32、negative_a32_check、negative_a32_physical|
+|交线|vertical_lines32、every_line32、vparallel32、high_losses32、plane_curve32、`audit_vertical32.py .`|
+|横截| `odd_ball.py 32`、`odd_even32.py --jobs 2` |
+|平方|square_center32、square_constant32、square_special32、square_zero32、square_zero32_audit、square_positive32、square_positive32_check|
+|消元|loss_seven32、audit_loss_seven32、`plane_losses32_audit.py --repo .`、loss_four_audit32、`loss_four_critical32.py --full --line loss-four-conjugate32.json`|
+
+复现的是各指定算术子结论，未把脚本一致性计作一般目标可解、全局稠密或原 B 图泛型度的证据。
