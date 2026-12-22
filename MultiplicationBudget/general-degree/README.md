@@ -168,6 +168,13 @@ passage in 47. Over an open set with both first-order failures,
 47 supplies the missing sign and the full plane stays interior
 along the entire translation. On another open set all four
 local passages miss together.
+[A real inverse on the 34 upper rows](FREE-SEVEN-INVERSE.md)
+works at every input in that projection. In fact the
+[two initial slopes](FIXED-LOW-FLAG.md) can be prescribed
+arbitrarily there. Off a specified hypersurface one connected
+real family in 56 realizes every slope pair while fixing those
+upper entries. Matching the other rows on the same programs
+remains essential.
 [The projective winding test](PROJECTIVE-POLE-54.md) follows
 the entire third-space circle in 54 and states the outstanding
 escape condition. See also [the independent check](HORIZONTAL-AUDIT.md).
