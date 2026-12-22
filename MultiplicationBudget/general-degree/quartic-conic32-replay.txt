@@ -1,0 +1,27 @@
+$ python -B quartic_conic32.py
+Both conic reductions, the C sextic and the two discriminant identities passed.
+Transverse determinants: 352 167/2
+Leading resultants and the order of the two B roots passed.
+C has six real sextic roots, all with Q squared negative.
+u=0, v=z=1, no B norm root, real C roots with Q squared negative: 6
+z = 20 degree 34, no real roots.
+z = 10000 degree 34, no real roots.
+z = 1/8, irreducible norm, four real roots, transverse determinant a unit at the test prime.
+A has third block determinant 236523/16 and two transverse determinants 1/4 - 2*z.
+exit 0
+
+$ python -B quartic_lines32.py
+(0, 1) 0 1 8 max norm [0.434454 +/- 2.42e-7] min |k| [0.396826 +/- 3.60e-7] min |guard| [1.27220 +/- 4.32e-6]
+(0, 1) 0 -1 6 max norm [0.174664 +/- 1.56e-7] min |k| [0.258604 +/- 3.69e-7] min |guard| [0.186760 +/- 1.77e-7]
+(0, 1) 1 1 4 max norm [0.000478638 +/- 1.76e-10] min |k| [0.450988 +/- 3.89e-7] min |guard| [0.220704 +/- 3.92e-9]
+(0, 1) 1 -1 8 max norm [0.496467 +/- 3.16e-8] min |k| [0.486730 +/- 3.72e-7] min |guard| [0.434621 +/- 3.14e-7]
+(51, 50) 0 1 8 max norm [0.848398 +/- 4.30e-7] min |k| [0.393585 +/- 5.12e-8] min |guard| [1.30606 +/- 4.45e-6]
+(51, 50) 0 -1 6 max norm [0.356668 +/- 3.28e-7] min |k| [0.255312 +/- 2.29e-7] min |guard| [0.182871 +/- 4.59e-7]
+(51, 50) 1 1 4 max norm [0.000549707 +/- 1.42e-10] min |k| [0.451554 +/- 2.31e-7] min |guard| [0.220779 +/- 1.94e-8]
+(51, 50) 1 -1 8 max norm [0.495944 +/- 4.52e-7] min |k| [0.486730 +/- 4.19e-7] min |guard| [0.434622 +/- 2.24e-7]
+52 intervals on two complete lines passed.
+exit 0
+
+$ python -B quartic_raw32.py
+all 52 direct nilpotent 27-row substitutions and derivative determinants passed
+exit 0

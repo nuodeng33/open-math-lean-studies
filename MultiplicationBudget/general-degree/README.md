@@ -14,6 +14,11 @@ of a fixed quartic and a sign change for a resultant. It also
 bounds the radius of any missing ball by a higher power of the
 ambient radius. See the [independent audit](NEGATIVE-A-AUDIT.md).
 
+In the [quartic composition analysis](QUARTIC-CONIC-32.md), two
+neighborhoods permit an unrestricted cubic entry in B. A
+[fourth-order contact](QUARTIC-CONTACT-32.md) in the reduced
+equations occurs on each family while the full inverse is regular.
+
 [Three high odd rows at 32](B-THREE-32.md) and
 [the degree 44 bounds](ADJOINT-CONE-44.md), including the
 [additional free row at 44](SEVEN-THREE.md), give independent sufficient
