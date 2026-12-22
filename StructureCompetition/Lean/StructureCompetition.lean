@@ -1,0 +1,10 @@
+module
+
+public import StructureCompetition.Basic
+public import StructureCompetition.MenuError
+public import StructureCompetition.FiniteCover
+public import StructureCompetition.OpenLocus
+public import StructureCompetition.Components
+public import StructureCompetition.Presentation
+public import StructureCompetition.NormRobustness
+public import StructureCompetition.Perturbation
