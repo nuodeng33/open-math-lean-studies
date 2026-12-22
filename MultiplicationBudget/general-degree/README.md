@@ -54,6 +54,18 @@ verification](NINTH-44-CHECK.md), [28-row reduction and order of
 the fourth pivot](NINTH-28-44.md), and [limitations of this scaling
 for smaller powers](NINTH-44-OBSTRUCTION.md).
 
+[An open region of square centers at 32](SQUARE-REGION-32.md)
+allows the three coefficients of $Q^4+A Q^2+B Q+D$ to vary
+independently. Near its square plus a free readout there is
+ordinary volume density one when $D>0$, $0<A\ll\sqrt D$ and
+$|B|\ll A^{3/2}$ with sufficiently small absolute constants.
+See the [changing pivots](TILT-RANK-32.md), [angular threshold](TILTED-SQUARE-32.md),
+[fixed-section bound](FINITE-ESCAPE-32.md), [necessary window inequalities](SQUARE-WINDOWS-32.md),
+[turns](SQUARE-TURNS-32.md), the three compact tests
+[at the axis](TILT-AXIS-32.md), [at negative b](TILT-NEGATIVE-B-32.md)
+and [at positive z](TILT-POSITIVE-AXIS-32.md), and the
+[independent review](SQUARE-REGION-32-CHECK.md).
+
 [A moving branch for positive quadratic coefficient](SQUARE-POSITIVE-32.md)
 proves density one at $(Q^4+A Q^2+D)^2+E$ for $A>0$ and arbitrary
 real $D$. For $D<A^2/4$ at least two distinct terminal factor pairs

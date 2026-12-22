@@ -1,0 +1,13 @@
+$ python -B square_windows32.py
+Common conic, centered B equations and C discriminant checked
+Leading coefficients, turn values and first three L coefficients checked
+Square, remainder and conic labels checked
+D>0: D/c^2 <= 1/7 and positive lower endpoint checked
+Negative turn forces w<1/21, y<1/200, |x|<1/90
+Positive Bernstein controls (degree, floor(1000 * minimum)):
+(9, 87) (8, 3500) (2, 186777) (1, 492000) (2, 240000) (2, 32000) (6, 55590) (5, 21200) (17, 1168) (23, 47064) (8, 9713760)
+Tilted lower and reflected upper test checked
+P(w/(16y))=0 and neither limit chart: w=1/100, y=1/4000, z=1/1500
+B transverse determinant norm at infinity: -8482489/78732
+PASS
+exit 0

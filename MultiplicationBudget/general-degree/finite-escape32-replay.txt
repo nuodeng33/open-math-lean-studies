@@ -1,0 +1,6 @@
+$ python -B finite_escape32.py
+Label weights verified. Columns 1, b, c gain two powers.
+Shape Jacobian -1. Both second-order expansions verified for symbolic P.
+xi(P) = 2*(8*P**2 - 3)*(32*P**4 - 20*P**2 + 1) zeta(P) = -4*P*(128*P**6 - 200*P**4 + 84*P**2 - 9)
+At the endpoint, gc, bc/p, lc/p^2, nc tend to -1, 2, 9, 2.
+exit 0

@@ -1,0 +1,19 @@
+$ python -B tilt_positive_axis32.py
+degree 66 positive roots (floor(1000j), sign of -g) [(128, -1), (248, -1), (266, -1)]
+degree 92 positive roots (floor(1000j), sign of -g) [(122, -1), (133, 1), (249, -1), (255, -1), (566, -1)]
+j 13/100 all coefficient bounds for L passed
+j 7/50 all coefficient bounds for L passed
+Eight edge resultants, degrees [92, 96, 92, 96, 96, 96, 96, 96]
+Each has one candidate in (0,13/100], all have g positive
+end 0 B,A,N
+[3*j/16, -15*j**2/2, -j/4, j**2/2, -j/2, -20*j**2, -3*j]
+[-3*j/8, -3/16, j/2, 1/16, 3*j/2, -1, 0]
+[3*j, 3/2, -4*j, -1/2, -12*j, 8, 0]
+end 1 B,A,N
+[-12*j**3, 4*j**4, 10*j**3, -2*j**2, -2*j, -4*j**2, -2*j]
+[45*j**3/2, -9*j**4, -18*j**3, 21*j**2/4, 9*j/2, 9*j**2, 0]
+[3*j, -2*j**2, -4*j, 1/2, 1/j, 2, 0]
+Origin limit, bounded and two escaping scales verified
+Pointwise lower bounds for both rectangles verified
+PASS
+exit 0
