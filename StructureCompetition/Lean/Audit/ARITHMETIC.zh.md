@@ -20,6 +20,21 @@ lake env lean --run StructureCompetition/CubicArithmetic/Driver.lean 4000 2 1/64
 python3 -B check_cubic_lean.py
 ```
 
-上例返回 `448 984 1552 2132 2709 3266 3777`。追加预算 6 会返回 `none`。证明从类型化输入开始，解析和格式化另作回归测试。原 Python 脚本用平方类合并及细化区间，Lean 的判号利用递归平方消元。程序的正确性不依赖两个独立实现的运行结果一致。这里没有验证 Python 解释器语义或代数数一般位复杂度。
+上例返回 `448 984 1552 2132 2709 3266 3777`。追加预算 6 会返回 `none`。证明从类型化输入开始，解析和格式化另作回归测试。Lean 默认采用递归平方消元。新增 `--dyadic` 采用原 Python 中的平方类合并及细化区间。程序的正确性不依赖两个独立实现的运行结果一致。这里没有验证 Python 解释器语义或代数数一般位复杂度。
 
-[交叉检查](../check_cubic_lean.py) 同时复核原有 Python 解法、穷举最短路径和可执行 Lean，覆盖 600 个小规模游戏、5,100 个端点、27,800 条边及 1,200 条预算限制。另测 6 个大规模/边界例子和固定边 (0,5) 上 14/33 的等号及上下各 10⁻¹⁸。见[逐例输出摘要](CUBIC_EXACT.json)。标准内核证据见[审计入口](AxiomsCubicArithmetic.lean)，独立数学核对见[复审](GRID_ARITHMETIC_REFEREE.zh.md)，第四关另行登记。
+[交叉检查](../check_cubic_lean.py) 同时复核原有 Python 解法、穷举最短路径和两个可执行 Lean 算法，覆盖 600 个小规模游戏、5,100 个端点、27,800 条边及 1,200 条预算限制。另测 6 个大规模/边界例子和固定边 (0,5) 上 14/33 的等号及上下各 10⁻¹⁸。见[逐例输出摘要](CUBIC_EXACT.json)。标准内核证据见[审计入口](AxiomsCubicArithmetic.lean)，独立数学核对见[复审](GRID_ARITHMETIC_REFEREE.zh.md)，第四关另行登记。
+
+## 08-AR-6 至 08-AR-9 · 按原稿方法判号
+
+固定版本为 `084c682fdabdd61b3dacb44b6bfecb195a22f322` 的 [CUBIC-MENUS §3](../../CUBIC-MENUS.md#L167-L177) 和 [cubic_menu.py](../../cubic_menu.py#L14-L48)，后者的 Git blob 为 `0da358b6d4dc2518707ee2b2dbb64cc871c861f6`。以下声明均位于 `StructureCompetition.CubicArithmetic`。
+
+- **08-AR-6**　[SquareClasses](../StructureCompetition/CubicArithmetic/SquareClasses.lean) 和 [IntegerRoots](../StructureCompetition/CubicArithmetic/IntegerRoots.lean) 用 Galois 作用下的符号字符与 Dedekind 线性无关性证明 `classes_independent`。任意有限族正整数，若任意两项的乘积都不是平方数，实平方根在有理数上就线性无关。无须假定各项的平方类在乘法群中线性无关。
+- **08-AR-7**　[Grouping](../StructureCompetition/CubicArithmetic/Grouping.lean) 和 [Clear](../StructureCompetition/CubicArithmetic/Clear.lean) 对任意有理系数及自然数被开方数列表证明 `DyadicTest.group_correct`、`group_zero`、`prepare_value`。忽略零项，首次出现的代表即便系数变为零也保留。乘积开方的整数检验无需素因子分解。清分时只乘以正的最小公倍数。自然数 0 也允许作为被开方数，其项先删除。
+- **08-AR-8**　[GridBounds](../StructureCompetition/CubicArithmetic/GridBounds.lean) 给出带符号端点，平方数的额外宽度为零。整数区间宽度不超过清分后各系数绝对值之和。[DyadicLoop](../StructureCompetition/CubicArithmetic/DyadicLoop.lean) 从 16 位开始每轮翻倍。`eventually_separated` 证明非零时最终严格分离，非构造选出的上界只用于递归良基证明，执行时不需要该值。[RadicalSign](../StructureCompetition/CubicArithmetic/RadicalSign.lean) 的 `DyadicTest.sign_correct` 对所有列表给出正、负、零三种结果。
+- **08-AR-9**　[DyadicOracle](../StructureCompetition/CubicArithmetic/DyadicOracle.lean) 的 `same_test`、`same_oracle` 和 `same_solve` 给出两套算法的函数相等，覆盖菜单本身。`dyadic_game` 将判号接到 Schatten 指数 1、2、正维数、正预算、正实 a、正有理 b=2a³、非负有理容差和夹在球面与闭球间的紧测试集。成功时给出严格递增的最短切分清单，失败时该预算不足。
+
+~~~sh
+lake env lean --trust=0 --run StructureCompetition/CubicArithmetic/Driver.lean --dyadic 4000 2 1/64 1/100
+~~~
+
+本轮 [76 条公理打印](AxiomsCubicArithmetic.lean) 通过，含该子目录原有结果。独立语义核对和 Pell 近相消见[复核记录](DYADIC_REFEREE.zh.md)。

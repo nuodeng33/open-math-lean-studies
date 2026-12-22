@@ -14,15 +14,16 @@
   "sha256": {
     "Audit/Axioms.lean": "06987dbb4dd6db7732ab73c71c0b4750499831647ea7be78a781b68d0352e583",
     "Audit/AxiomsCubic.lean": "cecfaab182c314934c322d8045f148abdad521be0a83af461221e13fca8458c2",
-    "Audit/AxiomsCubicArithmetic.lean": "c6114b96ac12c923bdba7d1d0c70373a969bdd2ba8f68212f1dd8266e04f100d",
+    "Audit/AxiomsCubicArithmetic.lean": "1a4556b24c6e5ae852bf8a76abb9a773c0007f9804b62aa86e5856c6624ab1bf",
     "Audit/AxiomsCubicTransition.lean": "443078c2ad991f7c73c413ba7bb01024587a6812bb490f163211ab358e3932c9",
     "Audit/AxiomsExtensions.lean": "049843d0a656e954f11fc9bdb19eda6e65957f7649f717bd47f22f778efd5475",
     "Audit/AxiomsMatrixPolynomial.lean": "0c73aaaf5e918bb7ef8aa2770a12f1be92db771768175ed87f54749f4667d93c",
+    "Audit/AxiomsSharedReadout.lean": "410036984d0bcbdaaabf6d2df0133e9f44c6654e8bc5e666cb7bf3e98e71f8ae",
     "Audit/AxiomsSpacing.lean": "118770b1f4898ddb3ef1819c2607be7c1b9a524d7e5e14abb601d61286658dfa",
     "Audit/AxiomsStableCore.lean": "97d882c534ae7a1046a05de5a71998423bc47d41689ceec44b7c1388bf628fe2",
     "Audit/AxiomsSymmetric.lean": "57c9b073a55a58e81a9ce369ac7006cb4460de82eab08327bd7f11b14bb3d805",
     "Audit/Statements.lean": "6df5a60dc1a74d3171fdad6bc5ec6e177d351df4c812828c07ac8ad6aa5d9688",
-    "Audit.lean": "8b90a425034db978b326a3ce4048ae672238a54e076e6905d2c64c304c60b5e0",
+    "Audit.lean": "e9fa352e31d7f9538a1f92b8baadbadb3f2cdc601f29eea9f78d83d8a08c07d1",
     "MonographABC/FreeRowsWitness.lean": "0ce16f222ae655731b87a11eb01028f7b17df69acb4326470b11cf6ff7ca0f06",
     "MonographABC/OrderedChart.lean": "de96f726e9a69eab5dfbd03eb45232c1872175890057e97badcc4aa3563c99c4",
     "MonographABC/ReflectionFreeRows.lean": "f87adf85127a74806ff6143a7725962a4227305c2983002703ad9932925556f6",
@@ -34,12 +35,20 @@
     "StructureCompetition/Basic.lean": "5d0abfccfe525bd4b71f803a1290c63ebabdfedfc89e3aeb92d8ce13fe36bd45",
     "StructureCompetition/Components.lean": "c303585c15dbb53a002849f7ccb8975d955dfcbded5c27df7cb6316bf7a1075f",
     "StructureCompetition/CubicArithmetic/Algebraic.lean": "f22254525ef4b85a4e8d8f3b23450da2c43defcff4b1a0de9f5776d924ca5fd8",
+    "StructureCompetition/CubicArithmetic/Clear.lean": "92c9e4e41899bb3a3ac2bdbc5cf4c8f8c668a0cb6effb8573ceb6212d40a12a3",
     "StructureCompetition/CubicArithmetic/Correctness.lean": "b026e222c9d6ccbaf861cd5ba1c77e940f7f7d2ae2ca6223314720f92e8ef9e6",
-    "StructureCompetition/CubicArithmetic/Driver.lean": "f4c483c1dc6f9796e57cedb0af5bc98cc1c96be8c3e0b6b432c12113ad1b6916",
+    "StructureCompetition/CubicArithmetic/Driver.lean": "87668de5679be2bc130304aebb5a133aa976d65551251ccc89e52568035d4103",
+    "StructureCompetition/CubicArithmetic/DyadicLoop.lean": "1f38b7ab78118b45aa950c9e682b8ea4aa54d2fd3c0fe47cdb82bc7d46d9d726",
+    "StructureCompetition/CubicArithmetic/DyadicOracle.lean": "426ebf70db540334c3831d5cdac3974585f338e64438d74aa75cd5e2d1215542",
+    "StructureCompetition/CubicArithmetic/GridBounds.lean": "213ed7c0ea90c1cfc2ad423dfae43b752d517ecafe4bbf160ffb228ffa7e96a6",
+    "StructureCompetition/CubicArithmetic/Grouping.lean": "6232e181cb6c2dea651db22c14dcfbfda178e48e854563a089584f0cf47c7ce3",
+    "StructureCompetition/CubicArithmetic/IntegerRoots.lean": "33d2347e9788dabe2fe6aa3c55a27d1a0b761421f2766d91e7b0cec7682c4ba9",
     "StructureCompetition/CubicArithmetic/MassOracle.lean": "c2124b0e5aec324a2068417ae2932b84a987f233184b1b421e83f10d83fa26ba",
+    "StructureCompetition/CubicArithmetic/RadicalSign.lean": "dbfee44c7cab8ee5bc4688f7bbe5ee8de751c080e8ac396f1f5b05009e42d7cc",
     "StructureCompetition/CubicArithmetic/Radicals.lean": "a660b48e153484adc439196e01eaa964e4835fb1f0628e7aed444f9a0fa60ee2",
     "StructureCompetition/CubicArithmetic/Solve.lean": "f0aaa502728531d2c12c34fa0f7e54a91ea2022b912711ef9552e4d57c69a284",
-    "StructureCompetition/CubicArithmetic.lean": "3981e7841fcec3a72d528594162889a41b3636e7e7ab612f421dee513970e896",
+    "StructureCompetition/CubicArithmetic/SquareClasses.lean": "25a676ed6b82ce8328abf82fc0ebf3ab527e3579b034804f58b7c60da876e2ff",
+    "StructureCompetition/CubicArithmetic.lean": "53b3a0fef0b8d97d79dbf2d29821ff0d6227c634a444af06ab7d4fc9c3d26b76",
     "StructureCompetition/CubicMenus/Balanced.lean": "c6a2bc2c8e89b7cfd82770de15a489e5554925b77697abace2e3a05035e65f9c",
     "StructureCompetition/CubicMenus/Bisection.lean": "387eeda56ff912fa143e3a0ac9376f1c455b519bc1abd3485688da01c1d2afcb",
     "StructureCompetition/CubicMenus/Bottleneck.lean": "10aa32a94e427d8dcd95e461e36e44988b87ad8e1d9fbb25bed7144598bb3524",
@@ -187,6 +196,18 @@
     "StructureCompetition/OpenLocus.lean": "7609f8592badef30cae2996fd39af9324e20502356bdfb4821caf40fbe28ac7d",
     "StructureCompetition/Perturbation.lean": "3eb651059e038f6bb7be3e105f5226ccc7fa1021356ce77d1e8b7dfd3513e853",
     "StructureCompetition/Presentation.lean": "69d1c3bedb2beda034d02c8e643580bc55837ad5825f0c4dec20a591278d829e",
+    "StructureCompetition/SharedReadout/Angles.lean": "8b782f432da1e08d59e3aa92979a10f26a7b0d8ef2296ef82cdb2e1c3104389e",
+    "StructureCompetition/SharedReadout/Density.lean": "123481b08937c2d22969156fa90a9a1941f033a8e2d8b9e9396b38dfd47c2f66",
+    "StructureCompetition/SharedReadout/Envelope.lean": "cdf1b2b0ac74f9754d3252252c389022757d251844744185eaa616a39dc746de",
+    "StructureCompetition/SharedReadout/Frame.lean": "c86e49cb8e709f8ab0c7da2d87e1e4fb67503ccd8efa87cc20238c942450a288",
+    "StructureCompetition/SharedReadout/Grass.lean": "912123d3775528a3b169373ac26396bf6537b4965b52e0c9caed02476bca496a",
+    "StructureCompetition/SharedReadout/Lower.lean": "c57727e3a6600c196ecc21ea85b594b8b3c168950619dbaad786caafdb21c53c",
+    "StructureCompetition/SharedReadout/Model.lean": "48a30cebe97406ea6426e40c15e84f330bc88f32093e8c00271190cf1c2d7962",
+    "StructureCompetition/SharedReadout/Optimize.lean": "8f9dd298bfd03fd8e0145cd393a926236f5c8ac9a833b7e6ff6ba2b4d43b5cd1",
+    "StructureCompetition/SharedReadout/Spectrum.lean": "3cc6a18f73e77383ab8ab371e07e289596f0f6ba1ff04835f64d67ae5e3de618",
+    "StructureCompetition/SharedReadout/Upper.lean": "0e9331b5571a3a6bbb9045e20df45be9c362558f8cd6c0ea3060dab9ad4f2927",
+    "StructureCompetition/SharedReadout/Zone.lean": "53887d65b134dd0ba9648a7c97ade0acdf466b227b04dc262725005a39a800a0",
+    "StructureCompetition/SharedReadout.lean": "b017d2d19549b14d29a57c2ed3b7a67c74d62beb0b30608c7f0b8ed92761b849",
     "StructureCompetition/Spacing/Confinement.lean": "8b70f952b0e48ed645a1cd5e12ba27d3c8599f10ef5d61ddab8f4540df514356",
     "StructureCompetition/Spacing/Core.lean": "d7b455c183f2f3c9b6e2c5a109fae8271cab9c49259a4a0bc185c9d83570ed29",
     "StructureCompetition/Spacing/Counterexample.lean": "c27c097d3c38ae560b19c965688dd89c698a2d278b4901ca1c309f2b2ba0b4f1",
@@ -250,12 +271,12 @@
     "StructureCompetition/Symmetric/SupportLift.lean": "ea1d25792405237b2c6268753648895f143df1becc3eabd7a3fec880e3b0a506",
     "StructureCompetition/Symmetric/Theorem1.lean": "43a7a6808d75b7c16b6555ee0159458182e3dff44ce4a73b8cb82c639884dbe5",
     "StructureCompetition/Symmetric.lean": "18d35204d76864c3d9ec7695e3408fe729ecb4de96b79a28e4af4f284e0d0115",
-    "StructureCompetition.lean": "edf6fb1f5e1acbadc6ee10bdff5adb42e58c3ce5f5e33dec94990dbec3a054c2",
+    "StructureCompetition.lean": "ef74072700f0fc2a0c91e6bdd36889405e492422b72ef0f7be635d2a9c55e8a0",
     "lakefile.toml": "c33a9c284172162a206fd25443df4e483736f703da0e70156cea1ea9d59a3f9c",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
     "lake-manifest.json": "73f3652fd83cfbc77796adecb06d33d43b0cde2ef36cb9beff2ea9d7515b59c4",
-    "verify.py": "c04fecaf3942444b7aca1029d31cb2d782c87a9046e3796dce461d0abfb84d90",
-    "check_cubic_lean.py": "18a48bab6c054432698dfed828909d7854a6f43fe9264c49561fcf16ed37b771",
+    "verify.py": "bb2bd4cdb8b3eab894ab5f9fcd943ed1a386fb3632eed7832ba947a551cfc8b2",
+    "check_cubic_lean.py": "9990f7d09b2f6ef09b15fd8057188ee84ac7abf847486eb9ac145ff2df5c9d1c",
     "Audit/transition_referee.py": "4f1d0c607b8435ca49695eb5d638de2b752d746fe24d92dcbfd2b576c1cdd35a"
   },
   "replay_from_imports": [
@@ -266,6 +287,7 @@
     "Audit.AxiomsCubicTransition",
     "Audit.AxiomsExtensions",
     "Audit.AxiomsMatrixPolynomial",
+    "Audit.AxiomsSharedReadout",
     "Audit.AxiomsSpacing",
     "Audit.AxiomsStableCore",
     "Audit.AxiomsSymmetric",
@@ -283,11 +305,19 @@
     "StructureCompetition.Components",
     "StructureCompetition.CubicArithmetic",
     "StructureCompetition.CubicArithmetic.Algebraic",
+    "StructureCompetition.CubicArithmetic.Clear",
     "StructureCompetition.CubicArithmetic.Correctness",
     "StructureCompetition.CubicArithmetic.Driver",
+    "StructureCompetition.CubicArithmetic.DyadicLoop",
+    "StructureCompetition.CubicArithmetic.DyadicOracle",
+    "StructureCompetition.CubicArithmetic.GridBounds",
+    "StructureCompetition.CubicArithmetic.Grouping",
+    "StructureCompetition.CubicArithmetic.IntegerRoots",
     "StructureCompetition.CubicArithmetic.MassOracle",
+    "StructureCompetition.CubicArithmetic.RadicalSign",
     "StructureCompetition.CubicArithmetic.Radicals",
     "StructureCompetition.CubicArithmetic.Solve",
+    "StructureCompetition.CubicArithmetic.SquareClasses",
     "StructureCompetition.CubicMenus",
     "StructureCompetition.CubicMenus.Balanced",
     "StructureCompetition.CubicMenus.Bisection",
@@ -435,6 +465,18 @@
     "StructureCompetition.OpenLocus",
     "StructureCompetition.Perturbation",
     "StructureCompetition.Presentation",
+    "StructureCompetition.SharedReadout",
+    "StructureCompetition.SharedReadout.Angles",
+    "StructureCompetition.SharedReadout.Density",
+    "StructureCompetition.SharedReadout.Envelope",
+    "StructureCompetition.SharedReadout.Frame",
+    "StructureCompetition.SharedReadout.Grass",
+    "StructureCompetition.SharedReadout.Lower",
+    "StructureCompetition.SharedReadout.Model",
+    "StructureCompetition.SharedReadout.Optimize",
+    "StructureCompetition.SharedReadout.Spectrum",
+    "StructureCompetition.SharedReadout.Upper",
+    "StructureCompetition.SharedReadout.Zone",
     "StructureCompetition.Spacing",
     "StructureCompetition.Spacing.Confinement",
     "StructureCompetition.Spacing.Core",
@@ -2457,6 +2499,41 @@
           "Classical.choice",
           "Quot.sound"
         ],
+        "StructureCompetition.CubicArithmetic.DyadicTest.denominator_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.DyadicTest.divides": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.DyadicTest.whole_correct": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.DyadicTest.cleared_correct": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.DyadicTest.prepare_value": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.DyadicTest.group_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.DyadicTest.prepare_nonzero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
         "StructureCompetition.CubicArithmetic.solve_matches": [
           "propext",
           "Classical.choice",
@@ -2468,6 +2545,137 @@
           "Quot.sound"
         ],
         "StructureCompetition.CubicArithmetic.height_has_parameter": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.DyadicTest.initial": [
+          "propext"
+        ],
+        "StructureCompetition.CubicArithmetic.DyadicTest.doubled": [
+          "propext"
+        ],
+        "StructureCompetition.CubicArithmetic.DyadicTest.shift": [
+          "propext"
+        ],
+        "StructureCompetition.CubicArithmetic.DyadicTest.scale_pos": [
+          "propext"
+        ],
+        "StructureCompetition.CubicArithmetic.DyadicTest.precision": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.DyadicTest.eventually_separated": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.DyadicTest.advance": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.DyadicTest.loop_correct": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.read_expand": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.same_test": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.same_mass": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.same_oracle": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.same_solve": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.dyadic_game": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.DyadicTest.grid_cell": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.DyadicTest.signed_cell": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.DyadicTest.signed_width": [
+          "propext",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.DyadicTest.grid_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.DyadicTest.representatives": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.DyadicTest.combine_grouped": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.DyadicTest.combine_read": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.DyadicTest.group_correct": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.DyadicTest.zero_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.same_class_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.isqrt_test": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.algebraicRoot_sq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.algebraicRoot_ne": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.classes_independent": [
           "propext",
           "Classical.choice",
           "Quot.sound"
@@ -2493,6 +2701,26 @@
           "Quot.sound"
         ],
         "StructureCompetition.CubicArithmetic.oracleTwo_correct": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.DyadicTest.sign_correct": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.DyadicTest.sign_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.DyadicTest.sign_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.DyadicTest.sign_neg": [
           "propext",
           "Classical.choice",
           "Quot.sound"
@@ -2588,6 +2816,21 @@
           "Quot.sound"
         ],
         "StructureCompetition.CubicArithmetic.positiveMenu_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.ratio_sign": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.separated_chars": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.CubicArithmetic.independent_radicals": [
           "propext",
           "Classical.choice",
           "Quot.sound"
@@ -5488,6 +5731,606 @@
           "Quot.sound"
         ],
         "StructureCompetition.MatrixPolynomial.flagship_sharp_degree_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "source": "Audit/AxiomsSharedReadout.lean",
+      "axioms": {
+        "StructureCompetition.SharedReadout.radius_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.radius_antitone": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.radius_le_half_pi": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.sin_radius_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.sin_radius_antitone": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.first_zero_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.product_zero_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.sigma_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.sigma_le_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.sigma_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.sigma_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.incident_ne": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.density_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.density_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.density_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.density_le_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.density_periodic": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.scaleOf_continuous": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.scaleOf_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.density_attained": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.density_near": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.envelope_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.grass_nonempty": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.envelope_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.envelope_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.envelope_le_density": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.envelope_mono": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.envelope_compare": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.envelope_continuous": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.envelope_tendsto": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.direction_mem": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.direction_unit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.tangent_mem": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.tangent_unit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.tangent_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.direction_neg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.rotate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.direction_continuous": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.projective_direction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.polar": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.decompose_target": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.subset_grass": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.projection_norm_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.projectors_compact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.projector_range": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.range_in_grass": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.projector_image": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.grass_idem": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.gap_loss": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.gap_residual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.same_rank_near": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.grass_iff_same_rank": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.grass_preserves_prefix": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.unit_maximizer": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.supporting_normal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.hard_target": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.worst_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.width_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.width_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.loss_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.loss_le_dist": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.loss_le_norm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.loss_of_mem": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.chooseLoss_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.chooseLoss_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.chooseLoss_le_worst": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.worst_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.worst_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.width_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.width_le_worst": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.width_le_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.width_antitone_family": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.adaptive_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.norm_residual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.loss_le_residual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.loss_le_residual_unit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.width_one_le_norm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.worst_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.width_one_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.worst_stable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.approximate_list": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.width_grass": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.adaptive_grass": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.projectorWorst_lipschitz": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.optimal_list": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.near_optimal_list": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.width_zero_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.loss_defect": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.loss_zero_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.loss_continuous": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.residual_le_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.residual_mono": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.prefix_residual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.closest_exists": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.closest_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.tangent_orthogonal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.closest_orthogonal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.closest_tangent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.singular_formula": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.singular_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.incidence": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.midpoint_mesh": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.sin_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.direction_mesh": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.family_exists": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.adaptive_through": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.chooseLoss_attained": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.loss_norm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.loss_add_smul": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.loss_smul": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.loss_incident": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.worst_from_circle": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.worst_circle_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.equal_list": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.width_upper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.two_dimensional": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.norm_arc": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.arc_inner": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StructureCompetition.SharedReadout.equal_zones": [
           "propext",
           "Classical.choice",
           "Quot.sound"
@@ -8973,6 +9816,10 @@
       "axioms": {}
     },
     {
+      "source": "StructureCompetition/CubicArithmetic/Clear.lean",
+      "axioms": {}
+    },
+    {
       "source": "StructureCompetition/CubicArithmetic/Correctness.lean",
       "axioms": {}
     },
@@ -8981,7 +9828,31 @@
       "axioms": {}
     },
     {
+      "source": "StructureCompetition/CubicArithmetic/DyadicLoop.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/CubicArithmetic/DyadicOracle.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/CubicArithmetic/GridBounds.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/CubicArithmetic/Grouping.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/CubicArithmetic/IntegerRoots.lean",
+      "axioms": {}
+    },
+    {
       "source": "StructureCompetition/CubicArithmetic/MassOracle.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/CubicArithmetic/RadicalSign.lean",
       "axioms": {}
     },
     {
@@ -8990,6 +9861,10 @@
     },
     {
       "source": "StructureCompetition/CubicArithmetic/Solve.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/CubicArithmetic/SquareClasses.lean",
       "axioms": {}
     },
     {
@@ -9585,6 +10460,54 @@
       "axioms": {}
     },
     {
+      "source": "StructureCompetition/SharedReadout/Angles.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/SharedReadout/Density.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/SharedReadout/Envelope.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/SharedReadout/Frame.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/SharedReadout/Grass.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/SharedReadout/Lower.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/SharedReadout/Model.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/SharedReadout/Optimize.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/SharedReadout/Spectrum.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/SharedReadout/Upper.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/SharedReadout/Zone.lean",
+      "axioms": {}
+    },
+    {
+      "source": "StructureCompetition/SharedReadout.lean",
+      "axioms": {}
+    },
+    {
       "source": "StructureCompetition/Spacing/Confinement.lean",
       "axioms": {}
     },
@@ -9877,6 +10800,11 @@
       "theorem_constants": 0,
       "axioms": []
     },
+    "Audit.AxiomsSharedReadout": {
+      "constants": 0,
+      "theorem_constants": 0,
+      "axioms": []
+    },
     "Audit.AxiomsSpacing": {
       "constants": 0,
       "theorem_constants": 0,
@@ -10001,6 +10929,15 @@
         "propext"
       ]
     },
+    "StructureCompetition.CubicArithmetic.Clear": {
+      "constants": 21,
+      "theorem_constants": 11,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "StructureCompetition.CubicArithmetic.Correctness": {
       "constants": 7,
       "theorem_constants": 6,
@@ -10011,8 +10948,53 @@
       ]
     },
     "StructureCompetition.CubicArithmetic.Driver": {
-      "constants": 13,
+      "constants": 15,
       "theorem_constants": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.CubicArithmetic.DyadicLoop": {
+      "constants": 21,
+      "theorem_constants": 16,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.CubicArithmetic.DyadicOracle": {
+      "constants": 34,
+      "theorem_constants": 22,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.CubicArithmetic.GridBounds": {
+      "constants": 18,
+      "theorem_constants": 11,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.CubicArithmetic.Grouping": {
+      "constants": 27,
+      "theorem_constants": 17,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.CubicArithmetic.IntegerRoots": {
+      "constants": 16,
+      "theorem_constants": 15,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -10022,6 +11004,15 @@
     "StructureCompetition.CubicArithmetic.MassOracle": {
       "constants": 15,
       "theorem_constants": 12,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.CubicArithmetic.RadicalSign": {
+      "constants": 6,
+      "theorem_constants": 5,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -10040,6 +11031,15 @@
     "StructureCompetition.CubicArithmetic.Solve": {
       "constants": 73,
       "theorem_constants": 38,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.CubicArithmetic.SquareClasses": {
+      "constants": 13,
+      "theorem_constants": 12,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -11351,6 +12351,110 @@
     "StructureCompetition.Presentation": {
       "constants": 22,
       "theorem_constants": 22,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.SharedReadout": {
+      "constants": 0,
+      "theorem_constants": 0,
+      "axioms": []
+    },
+    "StructureCompetition.SharedReadout.Angles": {
+      "constants": 42,
+      "theorem_constants": 38,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.SharedReadout.Density": {
+      "constants": 52,
+      "theorem_constants": 31,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.SharedReadout.Envelope": {
+      "constants": 10,
+      "theorem_constants": 9,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.SharedReadout.Frame": {
+      "constants": 53,
+      "theorem_constants": 35,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.SharedReadout.Grass": {
+      "constants": 20,
+      "theorem_constants": 17,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.SharedReadout.Lower": {
+      "constants": 7,
+      "theorem_constants": 7,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.SharedReadout.Model": {
+      "constants": 33,
+      "theorem_constants": 25,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.SharedReadout.Optimize": {
+      "constants": 10,
+      "theorem_constants": 9,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.SharedReadout.Spectrum": {
+      "constants": 21,
+      "theorem_constants": 19,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.SharedReadout.Upper": {
+      "constants": 20,
+      "theorem_constants": 18,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructureCompetition.SharedReadout.Zone": {
+      "constants": 9,
+      "theorem_constants": 8,
       "axioms": [
         "Classical.choice",
         "Quot.sound",

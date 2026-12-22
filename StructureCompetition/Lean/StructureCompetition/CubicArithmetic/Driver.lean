@@ -1,12 +1,13 @@
 module
 
-public meta import StructureCompetition.CubicArithmetic.Correctness
-public import StructureCompetition.CubicArithmetic.Correctness
+public meta import StructureCompetition.CubicArithmetic.DyadicOracle
+public import StructureCompetition.CubicArithmetic.DyadicOracle
 
 /-!
 # Command-line front end
 
-Run with `lake env lean --run StructureCompetition/CubicArithmetic/Driver.lean n t b w [budget]`.
+Run with `lake env lean --run StructureCompetition/CubicArithmetic/Driver.lean [--dyadic] n t b w [budget]`
+The optional flag selects the integer interval algorithm of cubic_menu.py..
 The proof of solve_game starts at typed numeric inputs. String parsing
 and output formatting are tested separately by check_cubic_lean.py.
 -/
@@ -25,7 +26,7 @@ def parseFraction (s : String) : Option ℚ := do
     return ((← x.toNat?) : ℚ) / d
   | _ => none
 
-def answer (extra : Bool) (args : List String) : Option String := do
+def answer (dyadic extra : Bool) (args : List String) : Option String := do
   let sn :: st :: sb :: sw :: rest := args | none
   let n ← sn.toNat?
   let t ← match st with
@@ -39,11 +40,11 @@ def answer (extra : Bool) (args : List String) : Option String := do
     | [x] => x.toNat?
     | _ => none
   guard (0 < n && 0 < b)
-  let result := match solve n t b w budget with
+  let result := match (if dyadic then dyadicSolve else solve) n t b w budget with
     | none => "none"
     | some l => String.intercalate " " (l.map toString)
   if extra then
-    let o := oracle t b w
+    let o := (if dyadic then dyadicOracle else oracle) t b w
     let positions := List.range (n+1)
     let ends := positions.map fun p => if (checkEnd o n p).1 then "1" else "0"
     let edges := positions.flatMap fun q =>
@@ -51,13 +52,13 @@ def answer (extra : Bool) (args : List String) : Option String := do
     return result ++ "\t" ++ String.join ends ++ "\t" ++ String.join edges
   else return result
 
-def batch (extra : Bool) : IO UInt32 := do
+def batch (dyadic extra : Bool) : IO UInt32 := do
   let stream ← IO.getStdin
   repeat
     let line ← stream.getLine
     if line.isEmpty then break
     let args := (line.trimAscii.toString.splitOn " ").filter (· != "")
-    let some result := answer extra args | do
+    let some result := answer dyadic extra args | do
       IO.eprintln "Expected positive n, exponent 1 or 2, positive b, nonnegative w and optional budget"
       return 2
     IO.println result
@@ -66,10 +67,13 @@ def batch (extra : Bool) : IO UInt32 := do
 end StructureCompetition.CubicArithmetic
 
 def main (args : List String) : IO UInt32 := do
-  if args == ["--batch"] then return ← batch false
-  if args == ["--audit"] then return ← batch true
-  let some result := answer false args | do
-    IO.eprintln "Usage: n {1|2} b w [budget]. Use nonnegative integers or fractions a/b."
+  let (dyadic,args) := match args with
+    | "--dyadic" :: rest => (true,rest)
+    | _ => (false,args)
+  if args == ["--batch"] then return ← batch dyadic false
+  if args == ["--audit"] then return ← batch dyadic true
+  let some result := answer dyadic false args | do
+    IO.eprintln "Usage: [--dyadic] n {1|2} b w [budget]. Use nonnegative integers or fractions a/b."
     return 2
   IO.println result
   return 0

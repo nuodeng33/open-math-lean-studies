@@ -15,15 +15,22 @@ sys.path.insert(0, str(ROOT.parent))
 import check_cubic
 from cubic_menu import Cubic
 
-def run(cases, mode):
+def run_once(cases, mode, flags):
     data = ''.join(' '.join(map(str, row))+'\n' for row in cases)
-    out = subprocess.run(['lake','env','lean','--trust=0','--run',DRIVER,mode],
+    out = subprocess.run(['lake','env','lean','--trust=0','--run',DRIVER,*flags,mode],
                          input=data, text=True, encoding='utf-8', capture_output=True, cwd=ROOT)
     if out.returncode or out.stderr:
         raise RuntimeError(f'{out.returncode}: {out.stderr[-800:]} {out.stdout[-800:]}')
     results = out.stdout.splitlines()
     assert len(results)==len(cases), (len(results), len(cases))
     return results
+
+def run(cases, mode):
+    original = run_once(cases, mode, [])
+    dyadic = run_once(cases, mode, ['--dyadic'])
+    for row,a,b in zip(cases,original,dyadic):
+        assert a == b, (row,mode,a,b)
+    return original
 
 def fmt(values):
     return 'none' if values is None else ' '.join(str(int(x)) for x in values)
@@ -65,7 +72,7 @@ def main():
     for row,ans,ref in zip(budget+more+extra,actual,expected):
         assert ans == ref,(row,ans,ref)
     assert edges == 27800 and len(cases) == 600
-    print(json.dumps(dict(games=len(cases), endpoints=ends, edges=edges,
+    print(json.dumps(dict(comparators=["recursive","dyadic"], games=len(cases), endpoints=ends, edges=edges,
         limits=len(budget), threshold_bits=threshold_bits, more=actual[len(budget):],
         outputs_sha256=hashlib.sha256(('\n'.join(results+actual+edge_cases)+'\n').encode()).hexdigest()),
         indent=2))

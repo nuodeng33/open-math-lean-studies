@@ -66,7 +66,7 @@ def namespaced_targets(root):
     directory = Path('StructureCompetition', root)
     lines = ['module', '', f'public import StructureCompetition.{root}', '',
              '-- Every public lemma and theorem in this chapter.']
-    lines.extend(collect_targets(directory, sorted(directory.rglob('*.lean'))))
+    lines.extend(collect_targets(directory, sorted(directory.rglob('*.lean'), key=Path.as_posix)))
     return '\n'.join(lines) + '\n'
 
 
@@ -215,7 +215,8 @@ if __name__ == '__main__':
     generated = {AUDIT: targets(), P3_AUDIT: extension_targets(), CUBIC_AUDIT: cubic_targets(),
                  Path('Audit/AxiomsSpacing.lean'): namespaced_targets('Spacing'),
                  Path('Audit/AxiomsCubicArithmetic.lean'): namespaced_targets('CubicArithmetic'),
-                 Path('Audit/AxiomsCubicTransition.lean'): namespaced_targets('CubicTransition')}
+                 Path('Audit/AxiomsCubicTransition.lean'): namespaced_targets('CubicTransition'),
+                 Path('Audit/AxiomsSharedReadout.lean'): namespaced_targets('SharedReadout')}
     for file, data in generated.items():
         if args.generate:
             file.write_text(data, encoding='utf-8', newline='\n')
