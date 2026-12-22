@@ -70,6 +70,9 @@ weighted distance identities in both directions. The scalar
 errors of the individual probes can all vanish, even on four
 whole real curves, with joint incompatibility on a relative open
 set. Changing the presentation of the receiving target is essential.
+The [reverse construction](COMMON-LABEL.md) uses one 49-dimensional
+incidence of two degree-44 outputs for all three lower charts,
+the seven-product family and, with six extra scalars, history 39.
 
 ## Exact degrees at a fixed budget
 
