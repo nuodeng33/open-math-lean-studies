@@ -7,6 +7,12 @@ degree cap, or requirement of a continuous inverse. The result does
 **not** give a counterexample to local convexity for the unrestricted
 problem.
 
+[Allowing all input translations](AFFINE-PREFIX.md) changes the real
+maxima of the finite-list model to $6,12,22$. A cubic discriminant
+decides the result for all affine changes. [Two other prefix
+families](AFFINE-COUNTEREXAMPLES.md) retain the convexity violation
+even with all affine changes allowed.
+
 ## 1. The model and the result
 
 Write $\Pi_d=\mathbb R[X]_{\le d}$ and $P_i=[X^i]P$. For

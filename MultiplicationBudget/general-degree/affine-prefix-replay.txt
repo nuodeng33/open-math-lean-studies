@@ -1,0 +1,22 @@
+$ python -B affine_prefix.py
+Affine functional, discriminant and leading rows at 22 and 24 verified.
+Open point at degree 24: determinant 4*y-6*A.
+E rows and two positive quadratics verified. Discriminant degree at most four for arbitrary data.
+PASS
+exit 0
+
+$ python -B affine_counterexamples.py
+A: monomial at 20, minor -378880 without the translation 0
+B: 17 and 34 determinants -6 -228851587177512960
+Single orbit: rank 32 at the monomial, three residue minors of absolute value 2.
+Single orbit: reduced determinants 1 -12 full absolute determinant 26388279066624
+PASS
+exit 0
+
+$ python -B affine_evaluation.py
+Both six-gate prefix identities and A monomial center verified.
+A signed 20 by 20 determinants in parameter omission order [0, 0, 775188480, 0, 5304320, 3031040, 0, 43950080, 11745280, 757760, 378880, 0, 0, 0, -11745280, 757760, -378880, 0, 0, 0, 0]
+B actual first, second monic chart determinants -6 -228851587177512960
+B determinants in reduced convention -6 13640617560
+PASS
+exit 0

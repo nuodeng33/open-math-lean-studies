@@ -5,6 +5,22 @@ Write $\Delta(m)=m^2-d(m)$. A lower bound on $\Delta$ is an obstruction to appro
 
 ## The real boundary at six, seven and eight products
 
+[Translations and the cubic test](AFFINE-PREFIX.md) determine the
+effect of input changes for the earlier four-product example.
+All translates give real maxima $6,12,22$, with exact attainment
+at each of these degrees. With the full affine group, the final
+real maximum is 24 precisely when an available cubic
+$\ell_\theta((X+x)^6)$ has three distinct real roots.
+
+[Two counterexamples with the full affine group](AFFINE-COUNTEREXAMPLES.md)
+show why that repair does not make a general convexity law. For a
+choice between two genuine six-product prefix orbits, the open
+maxima with zero, one and two further products are $6,20,34$.
+The dense maxima are $4,20,\le34$, a strict violation even with
+every middle target attained. A second example uses a single
+orbit. These restrictions matter for comparison with the
+unrestricted MF-25 problem.
+
 [How many parameters are needed in the first four gates?](PREFIX-FREEDOM.md)
 For a real **open** image at the algebraic boundaries from six
 through eleven products the minimum dimensions of the family
