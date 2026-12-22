@@ -133,7 +133,38 @@ def region(mapping, center, beta, gamma):
     x = [Jet(Box(a, radius), {}) for a in center]
     _, guards = mapping(x, omega)
     assert all(abs(v.v.c) - v.v.r > UNIT // 64 for v in guards)
+    vslot = {27: 1, 43: 31, 55: 41}[len(x)]
+    U = x[0].v
+    V = x[vslot].v
+    assert min(abs(z.c) - z.r for z in (U, V)) > UNIT >> 8
+    print(
+        "Signs of normalized H6, H5, beta*H6:",
+        1 if U.c > 0 else -1,
+        1 if V.c > 0 else -1,
+        1 if value * U.c > 0 else -1,
+    )
     print("Signed angular center numerator / 2^224:", value)
+    A = Box(value)
+    num = A * A * A * A * A * U * U * U
+    den = V * V
+    key = (len(x), 1 if value * U.c > 0 else -1, 1 if U.c > 0 else -1)
+    lo, hi = {
+        (27, -1, 1): (-205000, -204000),
+        (27, -1, -1): (-1, 0),
+        (27, 1, 1): (50, 51),
+        (43, 1, 1): (22, 23),
+        (55, 1, 1): (27, 28),
+    }[key]
+
+    def positive(term):
+        return term.c > term.r
+
+    assert (
+        positive(den)
+        and positive(num - Box(lo * UNIT) * den)
+        and positive(Box(hi * UNIT) * den - num)
+    )
+    print("Scaled octic invariant strictly between", lo, "and", hi)
     verify(full, center, 48, 20, 80, 2)
     assert (UNIT >> 80) + (UNIT >> 50) + (UNIT >> 50) < radius
     print("PASS: |omega| <= 2^-126, all target entries vary by 2^-70")

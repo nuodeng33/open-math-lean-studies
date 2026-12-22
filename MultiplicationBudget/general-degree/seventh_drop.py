@@ -50,6 +50,13 @@ def certify(row):
     assert all(abs(g.v.c) - g.v.r > UNIT >> 18 for g in guards)
     if n > 32:
         assert guards[0].v.c > 0
+    vslot = {32: 1, 44: 31, 56: 41}[n]
+    assert all(abs(box[i].v.c) - box[i].v.r > UNIT >> 8 for i in [0, vslot])
+    print(
+        "Signs of normalized H6 and H5:",
+        1 if box[0].v.c > 0 else -1,
+        1 if box[vslot].v.c > 0 else -1,
+    )
     verify(full, center, 64, 30, 100, 2)
     assert (UNIT >> 100) + (UNIT >> 66) + (UNIT >> 66) < UNIT >> 64
     print("PASS: signed parameter through 2^-150, all target rows through 2^-96.")

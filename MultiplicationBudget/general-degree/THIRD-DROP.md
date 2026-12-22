@@ -42,6 +42,9 @@ the limiting variables. The proof uses actual real signs, permits
 parameters to diverge on approach, and continues to impose exact
 degree on the entire approximating sequence.
 
+[The signed scale and orientation calculation](SIGNED-SCALES.md)
+continues a real inverse meromorphically through this entire crossing
+where the fifth drop is nonzero, and separates five prefix shapes.
 [Two additional real signs at the seventh drop](SEVENTH-DROP.md)
 exclude every closest contact on this entire hypersurface, even
 at the points with fifth drop zero.
