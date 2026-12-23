@@ -26,6 +26,9 @@ public import StructureCompetition.Intrinsic
 #print axioms StructureCompetition.Intrinsic.Geometric.Region.slide_zero
 #print axioms StructureCompetition.Intrinsic.Geometric.Region.slide_one
 
+-- AxisCosts.lean
+#print axioms StructureCompetition.Intrinsic.Axes.costs
+
 -- BalancedChart.lean
 
 -- BoundedEmbed.lean
@@ -82,6 +85,15 @@ public import StructureCompetition.Intrinsic
 #print axioms StructureCompetition.Intrinsic.aux_metric
 #print axioms StructureCompetition.Intrinsic.first_coverage
 
+-- CubicBands.lean
+#print axioms StructureCompetition.Intrinsic.TurningCubic.split
+#print axioms StructureCompetition.Intrinsic.TurningCubic.unit_tests
+#print axioms StructureCompetition.Intrinsic.TurningCubic.perturbed
+
+-- CubicJump.lean
+#print axioms StructureCompetition.Intrinsic.TurningCubic.one_component
+#print axioms StructureCompetition.Intrinsic.TurningCubic.uniform_jump
+
 -- Descent.lean
 #print axioms StructureCompetition.Intrinsic.Contact.descends_eventually
 
@@ -98,6 +110,17 @@ public import StructureCompetition.Intrinsic
 #print axioms StructureCompetition.Intrinsic.PowerEstimate.regular_chains
 #print axioms StructureCompetition.Intrinsic.PowerEstimate.empty_interior
 #print axioms StructureCompetition.Intrinsic.PowerEstimate.gap
+
+-- EuclideanAxes.lean
+#print axioms StructureCompetition.Intrinsic.Axes.radius_pos
+#print axioms StructureCompetition.Intrinsic.Axes.radius_sq
+#print axioms StructureCompetition.Intrinsic.Axes.unit_iff
+#print axioms StructureCompetition.Intrinsic.Axes.square
+#print axioms StructureCompetition.Intrinsic.Axes.hit_lower
+#print axioms StructureCompetition.Intrinsic.Axes.fixed_unit
+#print axioms StructureCompetition.Intrinsic.Axes.upper
+#print axioms StructureCompetition.Intrinsic.Axes.diagonal
+#print axioms StructureCompetition.Intrinsic.Axes.euclidean
 
 -- EveryPresentation.lean
 #print axioms StructureCompetition.Intrinsic.empty_menus
@@ -125,6 +148,13 @@ public import StructureCompetition.Intrinsic
 #print axioms StructureCompetition.Intrinsic.PowerEstimate.Rapid.push
 #print axioms StructureCompetition.Intrinsic.PowerEstimate.Rapid.upper
 #print axioms StructureCompetition.Intrinsic.PowerEstimate.remove_first
+
+-- FixedHomotopy.lean
+#print axioms StructureCompetition.Intrinsic.Relative.homotopy_of_chart
+
+-- FixedModel.lean
+#print axioms StructureCompetition.Intrinsic.Relative.fixed_model
+#print axioms StructureCompetition.Intrinsic.Relative.fixed_target
 
 -- FullModel.lean
 #print axioms StructureCompetition.Intrinsic.BalancedChart.full_models
@@ -251,6 +281,11 @@ public import StructureCompetition.Intrinsic
 #print axioms StructureCompetition.Intrinsic.HeightRule.robust_image
 #print axioms StructureCompetition.Intrinsic.HeightRule.core_image
 
+-- MaximumAxes.lean
+#print axioms StructureCompetition.Intrinsic.Axes.max_lower
+#print axioms StructureCompetition.Intrinsic.Axes.max_unit
+#print axioms StructureCompetition.Intrinsic.Axes.maximum
+
 -- MenuTransport.lean
 #print axioms StructureCompetition.Intrinsic.Contact.move_menu
 #print axioms StructureCompetition.Intrinsic.Contact.move_values
@@ -292,6 +327,11 @@ public import StructureCompetition.Intrinsic
 #print axioms StructureCompetition.Intrinsic.BalancedChart.present_back
 #print axioms StructureCompetition.Intrinsic.BalancedChart.original_model
 
+-- Partition.lean
+#print axioms StructureCompetition.Intrinsic.Presentations.Partition.identify
+#print axioms StructureCompetition.Intrinsic.Presentations.Partition.family
+#print axioms StructureCompetition.Intrinsic.Presentations.Partition.errors
+
 -- Passive.lean
 #print axioms StructureCompetition.Intrinsic.Presentations.sections_through_points
 #print axioms StructureCompetition.Intrinsic.Presentations.passive_components
@@ -306,6 +346,10 @@ public import StructureCompetition.Intrinsic
 
 -- PathMenus.lean
 #print axioms StructureCompetition.Intrinsic.Presentations.confined
+
+-- PlaneGaps.lean
+#print axioms StructureCompetition.Intrinsic.Axes.same_lines
+#print axioms StructureCompetition.Intrinsic.Axes.two_norms
 
 -- PositiveImage.lean
 #print axioms StructureCompetition.Intrinsic.HeightRule.positive_subset
@@ -379,6 +423,28 @@ public import StructureCompetition.Intrinsic
 
 -- RegionGraph.lean
 #print axioms StructureCompetition.Intrinsic.Geometric.region_of_rule
+
+-- RelativeLargest.lean
+#print axioms StructureCompetition.Intrinsic.Relative.largest_upstairs
+#print axioms StructureCompetition.Intrinsic.Relative.robust_image
+#print axioms StructureCompetition.Intrinsic.Relative.robust_test
+
+-- RelativeMinimum.lean
+#print axioms StructureCompetition.Intrinsic.Relative.homotopy_of_bounded
+
+-- RelativeOutputs.lean
+#print axioms StructureCompetition.Intrinsic.Relative.exact_outputs
+#print axioms StructureCompetition.Intrinsic.Relative.three_outputs
+
+-- RelativeRobust.lean
+#print axioms StructureCompetition.Intrinsic.Relative.OpenRestriction.image
+#print axioms StructureCompetition.Intrinsic.Relative.robust_open
+#print axioms StructureCompetition.Intrinsic.Relative.Largest.robust
+#print axioms StructureCompetition.Intrinsic.Relative.base_open
+#print axioms StructureCompetition.Intrinsic.Relative.positive_robust
+#print axioms StructureCompetition.Intrinsic.Relative.robust_eq
+
+-- RelativeTarget.lean
 
 -- Reweight.lean
 #print axioms StructureCompetition.Intrinsic.Marked.weight_floor
@@ -537,6 +603,12 @@ public import StructureCompetition.Intrinsic
 #print axioms StructureCompetition.Intrinsic.BalancedChart.continuous_turn
 #print axioms StructureCompetition.Intrinsic.BalancedChart.trace_turn
 #print axioms StructureCompetition.Intrinsic.BalancedChart.trace_last
+
+-- UniformCubic.lean
+#print axioms StructureCompetition.Intrinsic.TurningCubic.bounded
+#print axioms StructureCompetition.Intrinsic.TurningCubic.uniform_compact
+#print axioms StructureCompetition.Intrinsic.TurningCubic.proper
+#print axioms StructureCompetition.Intrinsic.TurningCubic.polynomial
 
 -- UniformPolynomial.lean
 #print axioms StructureCompetition.Intrinsic.PowerEstimate.join_inverse

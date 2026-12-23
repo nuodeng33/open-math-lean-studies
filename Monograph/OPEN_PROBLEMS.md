@@ -14,7 +14,7 @@
 
 ## 已定位的形式化缺口
 
-- `07-C` 和 `07-G` 的额外几何前提已由[第二十一轮半代数证明](../StructureCompetition/Lean/Audit/SEMI_GEOMETRY.zh.md)消去。一般适当实现、正高度部分与稳定核心之间的半代数同伦等价仍属 PROPER-CORE 的后续任务。
+- `07-C` 和 `07-G` 的额外几何前提已由[第二十一轮半代数证明](../StructureCompetition/Lean/Audit/SEMI_GEOMETRY.zh.md)消去。[第七章验收](../StructureCompetition/Lean/Audit/CHAPTER7.zh.md) 已完成一般适当实现及三种半代数同伦等价。任意闭目标的最大开放限制按给定目标取相对邻域。
 - F `SchattenNorm.lean:1402,1450` 的单槽结论以单一秩轨迹为策略族，多槽结论甚至不带 $m$，使用单一全空间族。本分支已由 08-L 和菜单一致性补齐有效模型衔接，冗余槽和追加声明的覆盖范围见 [P2 盲审](../StructureCompetition/Lean/Audit/P2_BLIND_FINAL.zh.md)。$m=n$ 时原始参数一个零权与两个零权的开放性不同，不能从有效模型直接搬用。
 - R/C MATRIX-POLYNOMIAL §3 说的是给定构造的固定次数邻域和统一误差下界。F `Audit/STATUS_MATRIX_POLYNOMIAL.md:39` 的简写不能直接升级为任意多项式的双向局部常值定理。本分支由 08-P3-C1 至 C4 完成原稿的统一稳定性，08-P3-B1 至 B4 接通分块映射和两类误差。首轮盲审列出的 §4 全部可行词、式 (3)、矩阵立方同胚和保参适当性，以及 §5 全空间可能无穷的容差曲线和三次阈值已在第七轮单独机验。第八轮已机验有限临界值穷尽和三次族紧测试集上所有满表示的扩展误差。第十二轮已完成[平稳拐点的微分对照、两种首项符号和分块解析性](../StructureCompetition/Lean/Audit/MATRIX_SUPPLEMENT.zh.md)。任意半代数表示的分量像稠密性已由通用定理 07-C 给出，使用时须核对相应映射图的半代数性。
 - R/G AFTER-678.zh 明示为后续研究提纲。离散凹性、接触传播或一般闭式公式不能由此直接入账。R/C ISOLATED-GAPS 的限制模型也不能据以否定原问题。

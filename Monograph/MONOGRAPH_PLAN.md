@@ -33,7 +33,7 @@
 |4 C 与 ABC|G `PAIR-CHARTS.md`、`PAIR-B-BOUND.md`、`DROP-FLAG.md`、`DROP-B.md`、`DROP-UNION.md`|第五门 12+12 与 16+8 分开，(24,8) 共同程序、符号和逃逸|第六门重建、商余式、共同目标与标签、Grassmann 闭包、降次旗和球面填充、正交补丛|
 |5 一般预算|G `README.md`、`SYNTHESIS.md`、`SECOND-TERM.md`|递推的完备性、Jacobian 判据与真实构造分开证明|历史和调度、`KHAN-SIEVE.md`、`ROBUST-GROWTH.md`、`ENERGY.md`、`GENERAL-TAPERED.md`、`SEGMENT-TRANSFER.md`、`LOCAL-RIGIDITY.md`、第三项上下界与额外成本|
 |6 六至八门|G `TYPICAL-COST.md`、`WORST-ERROR.md`、`WORST-CONTACT.md`、`EIGHT-FLAGS.md`|先核对次数上界、全覆盖与缺次，实例化条件逻辑|42、44、55、56 的分支标记、七维误差、真实匹配、接触平衡、协方差与零方差、跨预算比较、标签传递、21+11 区间判据|
-|7 内在竞态|C `INTRINSIC.md`、`STABLE-CORE.md`、`PROPER-CORE.md`|有限菜单与鲁棒开放定义，补半代数平凡化和坏像降维|表示不变性、全范数与扰动稳定、最小表示、紧纤维实现与同伦|
+|7 内在竞态|C `INTRINSIC.md`、`STABLE-CORE.md`、`PROPER-CORE.md`|[端到端验收通过](../StructureCompetition/Lean/Audit/CHAPTER7.zh.md)，含坏像降维与兼容剖分|表示不变性、全范数与扰动稳定、最小表示、紧纤维实现、三种同伦及确切覆盖数|
 |8 矩阵|C `SYMMETRIC.md`、`MATRIX-POLYNOMIAL.md`|P2 三种预算、两域、输入商与稳定核心，P3 误差阈值与见证|系数开集、分块拓扑，`CUBIC-MENUS.md`、`SPACING.md`、`CUBIC-TRANSITION.md` 的有限优化和相变|
 |9 张量与覆盖|C 全部 `BINARY-*.md`、`ANGULAR.md`、`WEIGHTED-CUBE.md`|二元模式与二元型分开，分清全局极值、局部极值和一阶平衡|余维一、渐近和有效界、偶径向与三次鞍点、六次阈值及指数覆盖|
 |10 应用|C `SHARED-READOUT.md`、`MOMENT-COMPARISON.md`、`TRANSLATED-MATRICES.md`、`ISOLATED-GAPS.md`|真实读出闭包与 [10-X](../StructureCompetition/Lean/Audit/THREE_SHARED.zh.md) 已接通。继续二阶矩比较、平移矩阵和放宽模型|G `THREE-SHARED.md`、`PENCIL-SELECTION.md`、`PAIR-OBSTRUCTION.md`、`SIGNED-GLUING.md`、`COMMON-LABEL.md`、`SCALED-INDEX-67.md`、`SECOND-JET.md`|

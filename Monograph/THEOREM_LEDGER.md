@@ -277,3 +277,5 @@ $$
 [06-56-COEFF](Audit/EightFlags/README.zh.md) 对照 R/G EIGHT-FLAGS §5、PREFIX-56 §1、LOW-NORMAL-SELECTION §2。逐项核对原稿 32 张图的完整系数雅可比，各找到一个模 1009 非零的 57 阶子式，并按选出的逆矩阵回读三次方向对应的四次斜率变化。11 个非零编号与原稿一致，另 21 个点的一阶值均为零。后者尚未仅凭此得出全域恒等式。该项是候选算术证据，未计入 Lean 验收。
 
 [07-P、07-H](../StructureCompetition/Lean/Audit/PROPER_REALIZATION.zh.md) 对应研究树 `9cb44924` 的 PROPER-CORE 全文和 STABLE-CORE §1 的适当实现。命名空间 `StructureCompetition.Triangulation`。给定连续半代数图，`canMark` 经维数归纳构造兼容标记，`proper_minimum_and_homotopies` 对固定像闭包同步实现全部菜单最小值、正层和两类分量的三种同伦等价。`proper_realization` 对固定的闭半代数目标、任意给定开放限制实现正层结论。第二十五轮严格编译及公理重放通过。[独立审读](../StructureCompetition/Lean/Audit/TRIANGULATION_REFEREE.zh.md)记录固定目标差别。
+
+[07-L、07-D、07-N、07-E](../StructureCompetition/Lean/Audit/CHAPTER7.zh.md) 对应研究稿 PROPER-CORE 总定理与 §1、STABLE-CORE §§1–2、INTRINSIC §§1–4。命名空间 `StructureCompetition.Triangulation` 下的 `proper_fixed_target` 与 `proper_largest` 将三个投影的同伦结论扩展到任意给定闭半代数目标；`uniform_vanishing`、`glaeser_distance` 和 `sharp_count` 分别给出统一总次数界、空纤维距离无穷的判据和最小菜单确切基数。开满射反例、极大成员与两个范数及三次族的真实误差见章节索引。独立重建及审稿四关通过。

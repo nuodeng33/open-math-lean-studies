@@ -26,3 +26,4 @@ import Audit.AxiomsIntrinsic
 import Audit.AxiomsProjectionBands
 import Audit.AxiomsProjectionAxis
 import Audit.AxiomsTriangulation
+import Audit.AxiomsIntrinsicExamples

@@ -99,3 +99,5 @@
 第五章以 DiscreteFourier 的样本卷积接 MinimumSample，同时从 FrequencyPacking 的严格多数界进入 WeightedActivation。两者在下游以短区间概率和积分上界相接。
 
 第七章兼容剖分由 ProjectionAxis 的轴选取、ProjectionBands 的连续根截面、底面测试、Triangulation 的棱柱注入和 ProjectionAxis 的棱柱覆盖给出。用分段伸缩和重心细分完成维数归纳，`canMark` 供给 `bounded_of_mark`。结合 Intrinsic 内的统一幂估计、适当高度规则和标记同伦，得到 [proper_minimum_and_homotopies](../StructureCompetition/Lean/StructureCompetition/Triangulation/ProperRealization.lean)。
+
+第七章的一般闭目标首先经 RelativeLoci 与 RelativeSemi 将稳健域及最大开放限制限制到闭像在目标内的相对内部，再由 FixedTarget 串联兼容剖分与 RelativeMinimum。SharpCount 用有限覆盖取得性把零误差和所有更小正预算的严格下界译为确切覆盖数。[章节证明索引](../StructureCompetition/Lean/Audit/CHAPTER7.zh.md) 列出入口和独立验收。

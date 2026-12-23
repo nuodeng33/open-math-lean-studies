@@ -2,6 +2,13 @@
 
 本轮由 Grokbot 提交 ef465471 新建隔离工作树。十章尚未验收。从本仓库运行 `python3 -IB Monograph/verify_snapshot.py` 可核对当前 Git 提交的源码与验收记录，也可追加本地提交号或树对象。该检查只读取 Git 对象并核对摘要、依赖、模块及公理清单。Lean 的实际重建与导入重放仍按各包命令执行。先看 [命题台账](THEOREM_LEDGER.md)、[P2 分项表](../StructureCompetition/Lean/Audit/STATUS_SYMMETRIC.md)、[ABC 清单](ABC/README.md)、[增量稿](RESEARCH_DELTA.zh.md)。
 
+## Windows 原生，2026-12-23，第二十六轮，第七章端到端验收
+
+- [本章索引](../StructureCompetition/Lean/Audit/CHAPTER7.zh.md) 对应研究提交 `9cb44924` 的 INTRINSIC、STABLE-CORE 和 PROPER-CORE。五组新增 191 个业务模块，具名公理打印 620 项。主工程现有 1,569 个模块、8,395 条公理查询、20,348 个本地声明，其中 15,633 个定理常量。
+- Lean 4.37.1 的版本提交及九项依赖与第二十五轮一致。[主核验清单](Audit/Chapter7/verification.json) 按传递导入复用第二十四轮的未变部分。454 个模块在 Windows 严格编译，1,115 个沿用原检查。488 个有本机重放记录，1,081 个沿用原重放。20,348 个本地声明已在同一环境完整扫描。
+- [独立盲验](../StructureCompetition/Lean/Audit/CHAPTER7_BLIND.zh.md) 对第七章 283 个模块从空目录编译，全部在内核中重放。复核 1,162 个命名定理和引理、2,549 个本地声明及四份外部重述。没有引入标准三公理以外的依赖。按相对路径排序的源清单 SHA-256 为 `5a3a6f666690c465889a62843ebe25d6c3035fa77e60e6a3aa556076860a9e03`。
+- 在仓库根运行 `python3 -IB Monograph/Audit/Chapter7/check.py HEAD` 可把实际导入闭包、源码摘要、主账本与[独立结果](Audit/Chapter7/independent.json) 逐模块对齐。该命令只核对记录，干净构建和重放命令见本章索引。
+
 ## Windows 原生，2026-12-23，第二十五轮，第七章同步最小值与三种同伦
 
 - 使用 Lean 4.37.1 及第二十四轮的九项依赖锁定版本，实查编译器和各依赖的 Git 对象与跟踪文件状态。检查范围覆盖主工程 1,538 模块、8,297 项具名公理结果和 20,164 个本地声明，其中 15,499 个为定理常量。完整新环境逐一调用 `collectAxioms`。仅出现标准三公理的子集。

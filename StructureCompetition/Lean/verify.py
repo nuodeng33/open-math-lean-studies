@@ -230,7 +230,8 @@ if __name__ == '__main__':
                  Path('Audit/AxiomsIntrinsic.lean'): namespaced_targets('Intrinsic'),
                  Path('Audit/AxiomsProjectionBands.lean'): namespaced_targets('ProjectionBands'),
                  Path('Audit/AxiomsProjectionAxis.lean'): namespaced_targets('ProjectionAxis'),
-                 Path('Audit/AxiomsTriangulation.lean'): namespaced_targets('Triangulation')}
+                 Path('Audit/AxiomsTriangulation.lean'): namespaced_targets('Triangulation'),
+                 Path('Audit/AxiomsIntrinsicExamples.lean'): namespaced_targets('IntrinsicExamples')}
     for file, data in generated.items():
         if args.generate:
             file.write_text(data, encoding='utf-8', newline='\n')

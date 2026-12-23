@@ -30,3 +30,4 @@ public import StructureCompetition.Intrinsic
 public import StructureCompetition.ProjectionBands
 public import StructureCompetition.ProjectionAxis
 public import StructureCompetition.Triangulation
+public import StructureCompetition.IntrinsicExamples

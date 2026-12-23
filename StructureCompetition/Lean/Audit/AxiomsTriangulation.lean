@@ -21,10 +21,22 @@ public import StructureCompetition.Triangulation
 
 -- Definitions.lean
 
+-- ExactCover.lean
+#print axioms StructureCompetition.Triangulation.least_cover
+
 -- FiniteFaces.lean
 #print axioms StructureCompetition.Triangulation.pieces
 #print axioms StructureCompetition.Triangulation.compact_faces
 #print axioms StructureCompetition.Triangulation.semi_faces
+
+-- FixedTarget.lean
+#print axioms StructureCompetition.Triangulation.proper_fixed_target
+#print axioms StructureCompetition.Triangulation.proper_largest
+
+-- GlaeserDistance.lean
+#print axioms StructureCompetition.Triangulation.inverseDistance_empty
+#print axioms StructureCompetition.Triangulation.limits_in_fiber
+#print axioms StructureCompetition.Triangulation.glaeser_distance
 
 -- Induction.lean
 #print axioms StructureCompetition.Triangulation.vertical_step
@@ -58,11 +70,27 @@ public import StructureCompetition.Triangulation
 
 -- Realization.lean
 
+-- RelativeLoci.lean
+#print axioms StructureCompetition.Triangulation.active_iff
+#print axioms StructureCompetition.Triangulation.active_open
+#print axioms StructureCompetition.Triangulation.target_eq
+#print axioms StructureCompetition.Triangulation.needed
+#print axioms StructureCompetition.Triangulation.robust_relative
+#print axioms StructureCompetition.Triangulation.largest_relative
+
+-- RelativeSemi.lean
+#print axioms StructureCompetition.Triangulation.semi_active
+#print axioms StructureCompetition.Triangulation.relative_open_sets
+
 -- Separated.lean
 #print axioms StructureCompetition.Triangulation.Prism.single_mass
 #print axioms StructureCompetition.Triangulation.Prism.below_cut
 #print axioms StructureCompetition.Triangulation.Prism.above_cut
 #print axioms StructureCompetition.Triangulation.Prism.across_cut
+
+-- SharpCount.lean
+#print axioms StructureCompetition.Triangulation.last_step
+#print axioms StructureCompetition.Triangulation.sharp_count
 
 -- StretchSpec.lean
 
@@ -76,6 +104,14 @@ public import StructureCompetition.Triangulation
 #print axioms StructureCompetition.Triangulation.unfold_inj
 #print axioms StructureCompetition.Triangulation.unfold_cover
 #print axioms StructureCompetition.Triangulation.unfold_cont
+
+-- UniformDegree.lean
+#print axioms StructureCompetition.Triangulation.coord_sum
+#print axioms StructureCompetition.Triangulation.linear_form
+#print axioms StructureCompetition.Triangulation.degree_uniform
+
+-- UniformVanishing.lean
+#print axioms StructureCompetition.Triangulation.uniform_vanishing
 
 -- VerticalUnique.lean
 #print axioms StructureCompetition.Triangulation.Prism.Cell.range

@@ -1,5 +1,7 @@
 # Formalization Status — `StructureCompetition` (`INTRINSIC.md`)
 
+The [Chapter 7 index](Audit/CHAPTER7.zh.md) records the completed proofs, including the explicit treatment of a general closed target, and the independent replay. The ledger below describes the earlier foundation snapshot.
+
 - **Toolchain**: `leanprover/lean4:v4.37.1`
 - **Mathlib**: `v4.37.1` (rev `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`)
 - **Upstream manuscript commit**: `3ae3a2efe7c9eed3c29a8ddf8e83fa30abbb0704` (`nuodeng33/open-math-lean-studies`, branch `research/mf25-function-field-abc`)

@@ -13,6 +13,8 @@
 
 对于任意闭半代数目标 $L$ 和给定的半代数开限制 $M$，同文件的 `proper_realization` 证明正高度部分的相应结论。此处“开限制”只要求 $f|_M$ 作为到 $L$ 的映射是开的，$M$ 本身可以既不开也不局部闭。
 
+[任意闭目标的加强结论](../StructureCompetition/Triangulation/FixedTarget.lean) 进一步构造相对最大开放限制，证明其半代数性以及相应的三种同伦等价。两类目标的区别见[第七章索引](CHAPTER7.zh.md)。
+
 ## 消除兼容剖分假设
 
 [Induction](../StructureCompetition/Triangulation/Induction.lean) 的 `canMark` 对空间维数归纳，处理任意有限族有界半代数子集。零维使用一个顶点。后继步采用下列构造。
