@@ -226,7 +226,11 @@ if __name__ == '__main__':
                  Path('Audit/AxiomsSemiGeometry.lean'): namespaced_targets('SemiGeometry'),
                  Path('Audit/AxiomsTranslatedMatrices.lean'): namespaced_targets('TranslatedMatrices'),
                  Path('Audit/AxiomsIsolatedGaps.lean'): namespaced_targets('IsolatedGaps'),
-                 Path('Audit/AxiomsAngular.lean'): namespaced_targets('Angular')}
+                 Path('Audit/AxiomsAngular.lean'): namespaced_targets('Angular'),
+                 Path('Audit/AxiomsIntrinsic.lean'): namespaced_targets('Intrinsic'),
+                 Path('Audit/AxiomsProjectionBands.lean'): namespaced_targets('ProjectionBands'),
+                 Path('Audit/AxiomsProjectionAxis.lean'): namespaced_targets('ProjectionAxis'),
+                 Path('Audit/AxiomsTriangulation.lean'): namespaced_targets('Triangulation')}
     for file, data in generated.items():
         if args.generate:
             file.write_text(data, encoding='utf-8', newline='\n')

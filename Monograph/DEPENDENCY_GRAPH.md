@@ -97,3 +97,5 @@
 第五章由严格加权多数得到跨频率的共同点，经相位弦长与二分覆盖得到 FrequencyPacking。DiscreteFourier 以有限均匀空间上的实际随机变量证明整数反演与区间界。FourierSharing 将首组混合的实指数积接到独立整数和的点质量，同时保留积分误差项。
 
 第五章以 DiscreteFourier 的样本卷积接 MinimumSample，同时从 FrequencyPacking 的严格多数界进入 WeightedActivation。两者在下游以短区间概率和积分上界相接。
+
+第七章兼容剖分由 ProjectionAxis 的轴选取、ProjectionBands 的连续根截面、底面测试、Triangulation 的棱柱注入和 ProjectionAxis 的棱柱覆盖给出。用分段伸缩和重心细分完成维数归纳，`canMark` 供给 `bounded_of_mark`。结合 Intrinsic 内的统一幂估计、适当高度规则和标记同伦，得到 [proper_minimum_and_homotopies](../StructureCompetition/Lean/StructureCompetition/Triangulation/ProperRealization.lean)。

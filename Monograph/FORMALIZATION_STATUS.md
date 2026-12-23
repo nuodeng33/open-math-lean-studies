@@ -2,6 +2,13 @@
 
 本轮由 Grokbot 提交 ef465471 新建隔离工作树。十章尚未验收。从本仓库运行 `python3 -IB Monograph/verify_snapshot.py` 可核对当前 Git 提交的源码与验收记录，也可追加本地提交号或树对象。该检查只读取 Git 对象并核对摘要、依赖、模块及公理清单。Lean 的实际重建与导入重放仍按各包命令执行。先看 [命题台账](THEOREM_LEDGER.md)、[P2 分项表](../StructureCompetition/Lean/Audit/STATUS_SYMMETRIC.md)、[ABC 清单](ABC/README.md)、[增量稿](RESEARCH_DELTA.zh.md)。
 
+## Windows 原生，2026-12-23，第二十五轮，第七章同步最小值与三种同伦
+
+- 使用 Lean 4.37.1 及第二十四轮的九项依赖锁定版本，实查编译器和各依赖的 Git 对象与跟踪文件状态。检查范围覆盖主工程 1,538 模块、8,297 项具名公理结果和 20,164 个本地声明，其中 15,499 个为定理常量。完整新环境逐一调用 `collectAxioms`。仅出现标准三公理的子集。
+- 新增四个源码组共 162 份业务模块，Intrinsic 110、ProjectionBands 23、ProjectionAxis 13、Triangulation 16。公理打印依次 356、63、49、54 项。四组、各组入口和公理清单，以及依赖变动的四个共同模块均已用 `--trust=0` 编译，警告作错并关闭两种隐式变量选项，随后在导入环境中重放。
+- [本轮核验方式](Audit/Chapter7/verification.json) 按源码及全部传递导入判断是否复用。合计有 443 模块在 Windows 严格编译，1,095 模块沿用第二十四轮的逐源检查。457 个模块有本机重放记录，1,081 个不变模块沿用原有重放。源与结果见 [主账本](lean-audit.json)。没有把复用的检查记为一次全书冷构建。
+- [主定理与来源](../StructureCompetition/Lean/Audit/PROPER_REALIZATION.zh.md) 给出应用目标和任意闭目标各自的入口。专著第三关已独立审读剖分及应用主证明，第四关的全章独立重建另记。
+
 ## WSL Ubuntu，2026-12-23，第二十四轮，弱解方向、孤立误差、有效分类与平面角度
 
 - Lean 4.37.1，commit 6be762c4573d467cf3159beda61a8e74cc269a36。Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf，连同其他八个依赖核对实际 HEAD。

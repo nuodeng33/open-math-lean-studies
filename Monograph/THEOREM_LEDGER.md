@@ -275,3 +275,5 @@ $$
 [05-WA](WeightedActivation/README.zh.md) 对照 R/G WEIGHTED-FOURIER §3 式 (5)、(6)。`MultiplicationBudget.WeightedActivation.integral_bound` 对满足指定逐点惩罚条件的可积实函数和闭单位盘内的相位中心，以独立激活率 $1-e^{-r_k}$ 得到带宽内积分上界 $2^{20}\mathbb E(2^{-|J(V)|})/M$。每个 $r_k$ 非负。$J(V)$ 取已激活桶的三格并。
 
 [06-56-COEFF](Audit/EightFlags/README.zh.md) 对照 R/G EIGHT-FLAGS §5、PREFIX-56 §1、LOW-NORMAL-SELECTION §2。逐项核对原稿 32 张图的完整系数雅可比，各找到一个模 1009 非零的 57 阶子式，并按选出的逆矩阵回读三次方向对应的四次斜率变化。11 个非零编号与原稿一致，另 21 个点的一阶值均为零。后者尚未仅凭此得出全域恒等式。该项是候选算术证据，未计入 Lean 验收。
+
+[07-P、07-H](../StructureCompetition/Lean/Audit/PROPER_REALIZATION.zh.md) 对应研究树 `9cb44924` 的 PROPER-CORE 全文和 STABLE-CORE §1 的适当实现。命名空间 `StructureCompetition.Triangulation`。给定连续半代数图，`canMark` 经维数归纳构造兼容标记，`proper_minimum_and_homotopies` 对固定像闭包同步实现全部菜单最小值、正层和两类分量的三种同伦等价。`proper_realization` 对固定的闭半代数目标、任意给定开放限制实现正层结论。第二十五轮严格编译及公理重放通过。[独立审读](../StructureCompetition/Lean/Audit/TRIANGULATION_REFEREE.zh.md)记录固定目标差别。

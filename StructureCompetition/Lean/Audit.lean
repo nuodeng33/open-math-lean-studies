@@ -22,3 +22,7 @@ import Audit.AxiomsSemiGeometry
 import Audit.AxiomsTranslatedMatrices
 import Audit.AxiomsIsolatedGaps
 import Audit.AxiomsAngular
+import Audit.AxiomsIntrinsic
+import Audit.AxiomsProjectionBands
+import Audit.AxiomsProjectionAxis
+import Audit.AxiomsTriangulation

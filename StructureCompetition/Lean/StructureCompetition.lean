@@ -26,3 +26,7 @@ public import StructureCompetition.SemiGeometry
 public import StructureCompetition.TranslatedMatrices
 public import StructureCompetition.IsolatedGaps
 public import StructureCompetition.Angular
+public import StructureCompetition.Intrinsic
+public import StructureCompetition.ProjectionBands
+public import StructureCompetition.ProjectionAxis
+public import StructureCompetition.Triangulation
