@@ -12,6 +12,8 @@ WSL Ubuntu 用户 nuodeng，~/mf25-4371/Lean 是专用编译副本。以 Windows
 
 ## 当前成果与下一个引理
 
+第五章 [最小样本](MinimumSample/README.zh.md) 把随取值变化的短区间界转成独立和的最大点质量。[桶激活](WeightedActivation/README.zh.md) 把逐点指数惩罚转成覆盖格数的指数期望。两包均通过四关。下游还要估计该期望，并对实际傅里叶积验证前提。
+
 本轮登记至研究提交 9cb44924 的[增量原稿](RESEARCH_DELTA.zh.md)和[两组有限域图](Audit/PairCharts45/README.zh.md)。在幂零商环独立复核 17 个 39 元点及三个核方向，矩阵候选可从 2,943 字节种子直接生成。下一步将一阶矩阵和三个核方向上的二次项接入实际图的 Lean 计算，并核对实特化。尚无同一连通分量上的异号点证书。
 
 第五章 [FrequencyPacking](FrequencyPacking/README.zh.md)、[DiscreteFourier](DiscreteFourier/README.zh.md)、[FourierSharing](FourierSharing/README.zh.md) 已通过四关。下一步是把最小抽样、桶激活和加权集中的原子上界接入同一分布，当前 `reduce` 明确保留点质量假设。

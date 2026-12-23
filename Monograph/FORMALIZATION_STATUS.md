@@ -133,3 +133,9 @@ python3 verify.py --jobs 3 --replay --report /tmp/mf25-lean-audit.json
 [FourierSharing](FourierSharing/README.zh.md) 的上游 15 个模块、本包 11 个模块均已严格核验重放。本包 100 个常量，其中定理常量 73 个，具名证明 38 个。逐项报告 SHA-256 为 `e8568225f6b0561f76366faec48c18cd519cb59d6fb692e9b216804a7d593d98`。见[数学审查](Audit/FOURIER_SHARING_REFEREE.zh.md)与[盲审复现](Audit/FOURIER_SHARING_BLIND.zh.md)。
 
 三包的独立复验从已核对的核心和上游对象出发，重编并重放 28 个本地模块，共 251 个常量，含 204 个定理常量。
+
+[MinimumSample](MinimumSample/README.zh.md) 的上游 15 个模块、本包 8 个模块均已严格核验重放。本包 52 个常量，其中定理常量 43 个，具名证明 20 个。逐项报告 SHA-256 为 `4f58489d43a79d3c54bd5f3153b4a884ef4b3be0d417d11fb7984fd7cb48bb67`。见[数学审查](Audit/MINIMUM_SAMPLE_REFEREE.zh.md)与[盲审复现](Audit/MINIMUM_SAMPLE_BLIND.zh.md)。
+
+[WeightedActivation](WeightedActivation/README.zh.md) 的上游 7 个模块、本包 5 个模块均已严格核验重放。本包 29 个常量，其中定理常量 21 个，具名证明 15 个。逐项报告 SHA-256 为 `843c910d657fa1cd50ccff22a35ca22614f1908afae82ecdd85a2af7a5acea4e`。见[数学审查](Audit/WEIGHTED_ACTIVATION_REFEREE.zh.md)与[盲审复现](Audit/WEIGHTED_ACTIVATION_BLIND.zh.md)。
+
+两包另各自核对并复用已重放的上游对象，重新编译和重放 13 个本地模块，共 81 个常量，含 64 个定理常量。

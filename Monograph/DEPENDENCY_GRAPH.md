@@ -95,3 +95,5 @@
 第五章由 ReverseBounds 的真实历史、末两门联合消元与 KhanBounds 的增长界进入 KhanSieve。十至十三门由保留四个最大枢轴的有限筛排除，十四门起调用 KhanBounds。代数独立输出点由原模型的无恒等式条件产生，闭包上的恒等式由连续性得到。
 
 第五章由严格加权多数得到跨频率的共同点，经相位弦长与二分覆盖得到 FrequencyPacking。DiscreteFourier 以有限均匀空间上的实际随机变量证明整数反演与区间界。FourierSharing 将首组混合的实指数积接到独立整数和的点质量，同时保留积分误差项。
+
+第五章以 DiscreteFourier 的样本卷积接 MinimumSample，同时从 FrequencyPacking 的严格多数界进入 WeightedActivation。两者在下游以短区间概率和积分上界相接。

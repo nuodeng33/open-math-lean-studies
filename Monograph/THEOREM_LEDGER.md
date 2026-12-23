@@ -269,3 +269,7 @@ $$
 [05-FS](FourierSharing/README.zh.md) 对照 R/G WEIGHTED-FOURIER §1。`MultiplicationBudget.FourierSharing.reduce` 处理两两不交、共用指定首来源的有限组。在 `Groups`、`Scale` 的大小条件下，保留原实指数 $h_i\ge2^{71}L_i\log_2 L_i$，构造整数变量 $Y$。若 $\lceil64t\rceil$ 次独立并集抽样与 $Y$ 的独立和各点质量至多 $b$，则加权积分至多 $b+12(t/P)2^{-T}$。该步尚需下游证明适当的 $b$。
 
 [10-45-FIN](Audit/PairCharts45/README.zh.md) 对照 3ffef6ae 的 G/NIL-PAIRS-44-CHECK。两素域上复算有限点的导数矩阵、核方向二次项、替换列后的左右逆和法向子式。仅为输入证书的算术复核，未计入 Lean 完成项。真实计数仍依赖实分支、局部穷尽性与严格守卫。
+
+[05-MS](MinimumSample/README.zh.md) 对照 R/G WEIGHTED-FOURIER §2。`MultiplicationBudget.MinimumSample.integrate_minimum` 取非空有限均匀空间上的自然数单射 $x$，$N$ 为其基数，$Y$ 为独立的有限整数变量。若 $t\ge4$、$N\ge2t$、$64t\le q\le65t$，且对每个样本值 $z$ 和整数中心的半径 $z$ 区间，$Y$ 的质量不超过 $2^{25}2^{-T+8t(d(z)+1)/N}$，则 $q$ 次独立 $x$ 抽样与 $Y$ 之和的点质量不超过 $2^{37}(t/N)2^{-T}$。其中 $d(z)$ 只计严格小于 $z$ 的样本。
+
+[05-WA](WeightedActivation/README.zh.md) 对照 R/G WEIGHTED-FOURIER §3 式 (5)、(6)。`MultiplicationBudget.WeightedActivation.integral_bound` 对满足指定逐点惩罚条件的可积实函数和闭单位盘内的相位中心，以独立激活率 $1-e^{-r_k}$ 得到带宽内积分上界 $2^{20}\mathbb E(2^{-|J(V)|})/M$。每个 $r_k$ 非负。$J(V)$ 取已激活桶的三格并。
