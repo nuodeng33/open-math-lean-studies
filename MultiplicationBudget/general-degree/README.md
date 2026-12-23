@@ -17,6 +17,15 @@ can approach a single program there. The same seven ordinary direction
 coordinates [control exceptional directions for all moving quartics](PURE-UNIFORM-32.md).
 See also [the stronger scalar projection question](PURE-MOVING-32.md).
 
+[A uniform six-product estimate in all 33 coefficients](FULL-BOX-32-AUDIT.md)
+allows arbitrary monic centered $Q$ and any additive polynomial of
+degree at most four. Around $Q^8+e$ the fraction missing regular
+programs in a radius-$r$ ball is $O(r^\alpha)$ for a common
+$\alpha>0$, with no bound on the coefficients of $Q$ and $e$.
+A fixed one-parameter quadratic correction works simultaneously
+for all values of another 21 coordinates. See the
+[exact coefficient checks](full_box32_audit.py).
+
 [Sharp six-product displacement](POINTWISE-32.md) gives the optimal
 one-point exponent $1/2$ on this power neighborhood, even with
 finitely many reference programs. At seven products
