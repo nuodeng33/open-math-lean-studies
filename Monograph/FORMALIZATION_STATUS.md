@@ -99,3 +99,13 @@ python3 verify.py --jobs 3 --replay --report /tmp/mf25-lean-audit.json
 [RecordedFlags](RecordedFlags/README.zh.md) 的上游 218 个模块、本包 6 个模块均已严格核验重放。本包 52 个常量，其中定理常量 28 个，具名证明 19 个。逐项报告 SHA-256 为 `b93255ee389aaa22417c5e7a2de26ad399a58cfbe889ec56b243e5ac75a746a8`。见[数学审查](Audit/RECORDED_FLAGS_REFEREE.zh.md)与[盲审复现](Audit/RECORDED_FLAGS_BLIND.zh.md)。
 
 第二十四轮的干净构建共 10,593 个 Lake 作业。严格编译、逐源摘要核对和从各自导入环境重放的模块集合均为 1,368 项。7,775 次显式公理打印中，7,736 条用三项标准公理，18 条仅用 `propext` 和 `Quot.sound`，10 条无公理，8 条仅用 `propext`，3 条仅用 `propext` 和 `Classical.choice`。二元型的有效分类和渐近结论已有独立数学审查与盲审复现。角度、铅笔与孤立缺口按各自审查报告的范围计入，完整批次仍有待审部分。
+
+[StableProfiles](StableProfiles/README.zh.md) 的上游 218 个模块、本包 13 个模块均已严格核验重放。本包 196 个常量，其中定理常量 137 个，具名证明 96 个。逐项报告 SHA-256 为 `7ddfa675c18d99e92b719427d749c855e0e716561aa19e38bb21a4981f121a9c`。见[数学审查](Audit/STABLE_PROFILES_REFEREE.zh.md)与[盲审复现](Audit/STABLE_PROFILES_BLIND.zh.md)。
+
+[CostFlatness](CostFlatness/README.zh.md) 的上游 230 个模块、本包 13 个模块均已严格核验重放。本包 120 个常量，其中定理常量 95 个，具名证明 65 个。逐项报告 SHA-256 为 `7e77909541c99d651eb583eecf6fefa5478d1fd76077ffedfb18dcb266e06b46`。见[数学审查](Audit/COST_FLATNESS_REFEREE.zh.md)与[盲审复现](Audit/COST_FLATNESS_BLIND.zh.md)。
+
+[CostTransport](CostTransport/README.zh.md) 的上游 242 个模块、本包 14 个模块均已严格核验重放。本包 125 个常量，其中定理常量 101 个，具名证明 61 个。逐项报告 SHA-256 为 `4b52b37c496f42ca5659445f450994f004d7fc49ec185e780a109fa555558f04`。见[数学审查](Audit/COST_TRANSPORT_REFEREE.zh.md)与[盲审复现](Audit/COST_TRANSPORT_BLIND.zh.md)。
+
+[CostWindows](CostWindows/README.zh.md) 的上游 255 个模块、本包 8 个模块均已严格核验重放。本包 72 个常量，其中定理常量 49 个，具名证明 25 个。逐项报告 SHA-256 为 `45baa1940ac3a95c5b38e984e6b183de30de48c0a671d78f02072d9f43cae47f`。见[数学审查](Audit/COST_WINDOWS_REFEREE.zh.md)与[盲审复现](Audit/COST_WINDOWS_BLIND.zh.md)。
+
+本次独立复验按上游模块、源码和既有重放记录逐项匹配，复用已核验的上游对象，分别重编和重放 48 个本地模块。各包的 `check.py` 支持从同一固定核心重新编译整个传递依赖。

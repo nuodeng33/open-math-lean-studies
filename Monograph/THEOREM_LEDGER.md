@@ -251,3 +251,9 @@ $$
 [10-PS11](../StructureCompetition/Lean/Audit/PENCIL_TARGET.zh.md)、[10-PS12](../StructureCompetition/Lean/Audit/PENCIL_UNIQUE.zh.md) 和 [10-PS13](../StructureCompetition/Lean/Audit/PENCIL_GENERIC.zh.md) 对照 R/G PENCIL-SELECTION。在每个中心首一实 44 次目标上，`one_pair_every_direction` 先选同一弱分解，此后任意方向可保留整个组合、两因子的高位和任意指定的分离下界。`pencil_selection` 给原平面唯一的真实位置与整体代价。`generic_individual_and_shared` 对一般目标给八维空间中单独最坏代价六、整体代价七。不能据单独实现把两个真实读出放进同一六门程序。
 
 [10-IG4 至 10-IG6](../StructureCompetition/Lean/Audit/ISOLATED_GAPS.zh.md) 对照 R/C ISOLATED-GAPS §§2–6。对严格的基本折叠模型和加入任意头部、斜率的联合模型恢复普通变量与误差。零误差当且仅当 $|m-m_*|≥1/2$。式 (8) 的四个整数证书由内核检验。44 到 56 次的实际一步延伸有 57 维普通开像。式 (9) 添加的真实程序族另计。
+
+[05-CS1](StableProfiles/README.zh.md) 和 [05-CS2](CostFlatness/README.zh.md) 对照 R/G COST-STABILITY §§1–3。`MultiplicationBudget.StableProfiles.Sample.estimates` 给所选普通门的重叠与未来偏差估计，不要求平坦性。`MultiplicationBudget.CostFlatness.flatness` 对非空子列、$K\ge1$、可测支撑集上的有限平方误差与 $\sigma\le1$，给出总时间偏差至多 $3181 NK\sqrt{\sigma}$。中间跳过的门仍可出现在旧枢轴中。
+
+[05-CS3](CostTransport/README.zh.md) 对照 R/G COST-STABILITY §4。`MultiplicationBudget.CostTransport.cost_stability` 显式构造将归一费用经验分布耦合到 $[0,2]$ 上均匀分布的概率测度，$W_1\le3187\sqrt{\sigma}$，全部实区间的概率差不超过 $226\sigma^{1/4}$。同一费用重复出现时保留其重数。
+
+[05-CW](CostWindows/README.zh.md) 对照 R/G SECOND-TERM §3 式 (9)、ROLLING-POOLS §2。`MultiplicationBudget.CostWindows.localized` 在两个真实枢轴切口间恢复费用，额外开销至多 $4KD+\sum(c_i-\ell_i)$。`qualified` 在两个切口均满足阻挡条件、$K\ge1$、$0<\theta\le2$、$c_i\ge\ell_i$、$4N'\ge3|W|+8D$ 且总误差含开销不超过 $(\theta/3616)^4(3|W|K/4)$ 时，对包含时段内入选普通门的窗口 $W$ 给出至少 $\theta|W|/8$ 个候选。四包的独立数学审查与重建分别列于[实测记录](FORMALIZATION_STATUS.md)。
