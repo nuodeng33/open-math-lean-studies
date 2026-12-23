@@ -26,6 +26,13 @@ A fixed one-parameter quadratic correction works simultaneously
 for all values of another 21 coordinates. See the
 [exact coefficient checks](full_box32_audit.py).
 
+[Translating the leading power](SHIFTED-COEFFICIENTS.md) gives at each
+degree a smooth real curve with one graph and two compact ovals. A
+third vanishing coefficient singles out seven points, with a verified
+dyadic enclosure of every point. A related [binomial family](SHIFT-BINOMIAL.md)
+has regular solutions for a whole real line of cubic coefficients in
+the limiting table. Each budget has two integer proofs on 14 intervals.
+
 [Sharp six-product displacement](POINTWISE-32.md) gives the optimal
 one-point exponent $1/2$ on this power neighborhood, even with
 finitely many reference programs. At seven products
