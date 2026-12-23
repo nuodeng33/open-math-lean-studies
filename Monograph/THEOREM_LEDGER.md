@@ -273,3 +273,5 @@ $$
 [05-MS](MinimumSample/README.zh.md) 对照 R/G WEIGHTED-FOURIER §2。`MultiplicationBudget.MinimumSample.integrate_minimum` 取非空有限均匀空间上的自然数单射 $x$，$N$ 为其基数，$Y$ 为独立的有限整数变量。若 $t\ge4$、$N\ge2t$、$64t\le q\le65t$，且对每个样本值 $z$ 和整数中心的半径 $z$ 区间，$Y$ 的质量不超过 $2^{25}2^{-T+8t(d(z)+1)/N}$，则 $q$ 次独立 $x$ 抽样与 $Y$ 之和的点质量不超过 $2^{37}(t/N)2^{-T}$。其中 $d(z)$ 只计严格小于 $z$ 的样本。
 
 [05-WA](WeightedActivation/README.zh.md) 对照 R/G WEIGHTED-FOURIER §3 式 (5)、(6)。`MultiplicationBudget.WeightedActivation.integral_bound` 对满足指定逐点惩罚条件的可积实函数和闭单位盘内的相位中心，以独立激活率 $1-e^{-r_k}$ 得到带宽内积分上界 $2^{20}\mathbb E(2^{-|J(V)|})/M$。每个 $r_k$ 非负。$J(V)$ 取已激活桶的三格并。
+
+[06-56-COEFF](Audit/EightFlags/README.zh.md) 对照 R/G EIGHT-FLAGS §5、PREFIX-56 §1、LOW-NORMAL-SELECTION §2。逐项核对原稿 32 张图的完整系数雅可比，各找到一个模 1009 非零的 57 阶子式，并按选出的逆矩阵回读三次方向对应的四次斜率变化。11 个非零编号与原稿一致，另 21 个点的一阶值均为零。后者尚未仅凭此得出全域恒等式。该项是候选算术证据，未计入 Lean 验收。
