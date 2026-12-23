@@ -161,6 +161,12 @@
 
 另以[幂零商环复算](Audit/PairCharts45/README.zh.md) 核对五标记例和补偿例。使用给定的 17 个点和三个核方向，直接读取一、二阶系数，与原插值脚本比对。28,509 个一阶项及 129 个二次项均相符。此证据限于模 1583 和模 101 的指定图，不能单独保证实分支存在、实分裂或盒内穷尽。
 
+### 44 次纯幂的五个面
+
+在 b5d3e585 的 [SOLID-44](https://github.com/nuodeng33/open-math-lean-studies/blob/b5d3e5857e08b9d1cd624e0e67c8308badcb98fa/MultiplicationBudget/general-degree/SOLID-44.md) 上从第一行重新运行完整整数复核。使用原脚本、原 C++、原始 `pure-center44.txt`，运行 `python -B solid44.py pure-center44.txt --all-faces --jobs 2 --trap --progress 1000 --log all.jsonl`。原生 Windows，Python 3.12.14、python-flint 0.9.0、clang 23.1.3。未使用续跑日志。输入标识 `3984b14e6c0376d42fd77ee6f8ae6d5c55e6cfbf933fa90fdb485d2427deca84`。
+
+五个面分别有 161、1,034、6,499、3,149、4,196 行。全部 15,039 个编号恰好各一次，全部成功，三项守卫余量均严格为正，最大收缩比向上取整到十亿分之一后为 0.999945007。统一换行、去除耗时后与原稿输出逐字节一致。将每行前四项按编号排序，以无空格 JSON 取 SHA-256 得 `4a4d2c95a8a7a93d81acb87298ec9d7737482d0cb7dfdfcdf9bd89887cc29a32`。本项复现的是原稿指定五面分割及计算证书，实目标的覆盖定理仍需完整 Lean 连接。
+
 ## 第十七次增量 · 截至 9cb4492429ef0e7cd4545874d4c7b2ac36c991f2
 
 G 目录对象为 `827aae7b9b8445ffbc006270d209a5c9602ee68e`。本次直接归档该目录，SHA-256 为 `a7cf7acacdb168fbf80a7fdf972dc3f5af7271c05995fc109c2b7ed54ff09a9a`。相对 b5d3e585 新增四篇原稿、三个脚本和三份输出，另有入口更新。
