@@ -7,6 +7,16 @@ Write $\Delta(m)=m^2-d(m)$. A lower bound on $\Delta$ is an obstruction to appro
 
 [六门与七门实稠密性的独立判定](STATUS-67.zh.md) is a short guide in Chinese.
 
+[Seven positions in one ordinary degree-44 pencil](SEVEN-MARK-MAX.md)
+attain a sharp bound. At the same weak point all 21 pairs give
+regular real programs. After varying only coefficients 3, 5, 6
+the 21 programs use $1,16,17,19$ or $21$ distinct three-product
+spaces. The [35 coincidence surfaces](SEVEN-MARK-CHAMBERS.md)
+give 982 regions on a transverse sphere.
+[The upper bound](SEVEN-MARK-BOUND-CHECK.md) includes an infinite
+position and exceptional square tests. These local counts are
+independent of the nilpotent construction.
+
 [Six products near every nontrivial centered quartic eighth power](PURE-CENTER-32.md)
 gives real analytic local sections at $Q^8+E$ whenever $Q\ne X^4$.
 Two integer proofs cover 7,368 closed squares and give an
