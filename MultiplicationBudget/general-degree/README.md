@@ -54,6 +54,16 @@ criterion. The [cofactor audit](LOSS-FOUR-AUDIT-32.md) gives an
 open family with exactly two selected high points, a family of
 entire lines, and a double real projection root with no real lift.
 
+[The eighth-power correction at seven](DOUBLE-FOUR-44.md)
+admits an explicit real limiting factorization for each table.
+Nevertheless the [first-order label test](SPLIT-CONTACT-44.md)
+permits at most two surfaces and three planes in the specified
+bounded chart, including double and merged product positions.
+[The review](SEVEN-DOUBLE-REVIEW-44.md) removes the separate
+interpolation bound using [the quadratic forms](BOUNDED-INTERPOLANTS-44.md),
+[an even double root](EVEN-DOUBLE-44.md) and [the fourth power](ORDINARY-X4-44.md).
+See also [the rational cubic-line criterion](SPLIT-LABEL-44.md).
+
 [An eleventh power with a fixed ninth-power term](NINTH-44.md)
 has ordinary-ball density one at seven products for all real
 nonzero coefficients of the correction. See the [arbitrary-precision
