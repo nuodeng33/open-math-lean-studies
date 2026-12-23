@@ -73,6 +73,14 @@ though a larger one still supplies three regular solutions. In the
 cut a transverse sphere into 62 regions. See [direct rank and
 incidence checks](NIL-PAIRS-44-CHECK.md).
 
+[A single sign test for general cubic-layer data](NIL-AVOID-44.md)
+reduces the seven-product **limiting** problem to a real curve with
+four equations in five variables. A change of sign on one component
+certifies a regular pair. [The underlying marked chart](NIL-MARKED-44.md)
+also handles singular shape pivots. A [potential](NIL-POTENTIAL-44.md)
+gives the two upper parameters by a two-row linear system.
+See [the independent rank and elimination checks](NIL-AVOID-44-CHECK.md).
+
 [Four simultaneous transitions in the 45 ordinary coefficients](NIL-PHYSICAL-44.md)
 lift this compensation example to real degree-44 programs
 arbitrarily near **every** $Q^{11}+E$. In two nested compact
