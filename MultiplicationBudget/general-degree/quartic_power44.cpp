@@ -6,7 +6,7 @@ inline int idx(int i) { return i + (i >= FIXED); }
 template <class Scalar> struct System {
 #include "qface_product.hpp"
   inline void get(const Scalar *x, Scalar *y, Scalar J[][N], int alt) {
-    // x[5] is the nonzero target coefficient, not a variable of the inverse.
+    // x[5] holds a prescribed coefficient outside the inverse variables.
     Scalar xi = 0, a = 0;
     Scalar h = x[0], v = x[4];
     Poly H(8), T(12);

@@ -17,6 +17,12 @@ can approach a single program there. The same seven ordinary direction
 coordinates [control exceptional directions for all moving quartics](PURE-UNIFORM-32.md).
 See also [the stronger scalar projection question](PURE-MOVING-32.md).
 
+[Arbitrary input translations at 32](SHIFTED-CORRECTION-32.md)
+allow every monic real quartic $Q$ and $e\in\Pi_4$ in the full
+33-dimensional uniform estimate. A 21-dimensional space can vary
+simultaneously. The extra [physical lines and limiting cube](SHIFTED-LINES.md)
+use two integer proofs on 248 intervals and 1,182 squares.
+
 [A uniform six-product estimate in all 33 coefficients](FULL-BOX-32-AUDIT.md)
 allows arbitrary monic centered $Q$ and any additive polynomial of
 degree at most four. Around $Q^8+e$ the fraction missing regular

@@ -82,8 +82,13 @@ def equation(x, abc, jac=False):
 
 
 def check(row):
-    ctx.prec = 220
     x, abc = arguments(row)
+    return check_chart(x, abc)
+
+
+def check_chart(x, abc):
+    """The fixed entry x[5] may be an interval polynomial on the parameter box."""
+    ctx.prec = 220
     var = [i for i in range(len(x)) if i != 5]
     n = len(var)
     assert n in (24, 36)

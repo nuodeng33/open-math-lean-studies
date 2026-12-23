@@ -6,6 +6,26 @@ static I M[N][N], RR[N][N];
 static I load_inputs(const I *x, const I *p, Series X[(N + 1)],
                      System<Series> &eq) {
   failed = false;
+#if defined(POWER_LINE)
+#if !defined(PURE_CENTER)
+#error POWER_LINE requires PURE_CENTER
+#endif
+  // Three table entries and the cubic target depend on one parameter.
+  // Each entry has DEG+1 power coefficients followed by an l1 error.
+  for (int i = 0; i <= N; ++i)
+    X[i].a[0] = check(x[i]);
+  Series *params[4] = {&eq.AA, &eq.BB, &eq.CC, &X[FIXED]};
+  for (int i = 0; i < 4; ++i) {
+    const I *b = p + i * (DEG + 2);
+    for (int j = 0; j <= DEG; ++j)
+      params[i]->a[no(j)] = check(b[j]);
+    params[i]->err = check(b[DEG + 1]);
+    if (params[i]->err < 0)
+      return false;
+    params[i]->mag();
+  }
+  return !failed && x[FIXED] == 0;
+#else
 #if defined(NIL_TARGET)
   for (int i = 0; i < N; ++i) {
     for (int j = 0; j < 3; ++j)
@@ -26,6 +46,7 @@ static I load_inputs(const I *x, const I *p, Series X[(N + 1)],
   return !failed && x[FIXED] == 0;
 #else
   return !failed && x[FIXED] != 0;
+#endif
 #endif
 }
 

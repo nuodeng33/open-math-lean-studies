@@ -21,7 +21,7 @@ SEED = 2**49
 BASE = Path(__file__).resolve().parent
 
 
-def build(n, path):
+def build(n, path, *, power_line=False):
     compiler = os.environ.get("QFACE_CXX") or shutil.which("clang")
     if not compiler:
         raise RuntimeError(
@@ -39,6 +39,8 @@ def build(n, path):
         "-fsanitize-trap=undefined",
         "-ftrapv",
     ]
+    if power_line:
+        flags += ["-DPOWER_LINE"]
     if os.name != "nt":
         flags += ["-fPIC"]
     flags += ["-dynamiclib" if sys.platform == "darwin" else "-shared"]
