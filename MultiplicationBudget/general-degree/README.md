@@ -27,6 +27,13 @@ can approach a single program there. The same seven ordinary direction
 coordinates [control exceptional directions for all moving quartics](PURE-UNIFORM-32.md).
 See also [the stronger scalar projection question](PURE-MOVING-32.md).
 
+[Seven products near nontrivial eleventh powers](PURE-CENTER-44.md)
+give a real analytic inverse at every $Q^{11}+E$ for centered
+monic $Q\ne X^4$. The [integer proof](SOLID-44.md) covers
+15,039 closed squares and yields the weighted radius $2^{-288}$.
+At $X^{44}+E$ even a locally bounded choice of all raw weights is
+impossible. This does not exclude density by unbounded programs.
+
 [Arbitrary input translations at 32](SHIFTED-CORRECTION-32.md)
 allow every monic real quartic $Q$ and $e\in\Pi_4$ in the full
 33-dimensional uniform estimate. A 21-dimensional space can vary

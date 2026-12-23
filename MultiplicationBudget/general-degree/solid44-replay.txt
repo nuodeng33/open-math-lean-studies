@@ -1,0 +1,30 @@
+$ python -B solid44.py pure-center44.txt --all-faces --jobs 2 --trap --progress 1000 --log all44.jsonl
+partition 0 rows 161
+partition 1 rows 1034
+partition 2 rows 6499
+partition 3 rows 3149
+partition 4 rows 4196
+sha256 3984b14e6c0376d42fd77ee6f8ae6d5c55e6cfbf933fa90fdb485d2427deca84 rows 15039 selected 15039 trap True
+processed 1000 of 15039 failed 0 seconds 226.65
+processed 2000 of 15039 failed 0 seconds 435.38
+processed 3000 of 15039 failed 0 seconds 643.32
+processed 4000 of 15039 failed 0 seconds 855.43
+processed 5000 of 15039 failed 0 seconds 1064.46
+processed 6000 of 15039 failed 0 seconds 1264.04
+processed 7000 of 15039 failed 0 seconds 1469.09
+processed 8000 of 15039 failed 0 seconds 1674.71
+processed 9000 of 15039 failed 0 seconds 1885.84
+processed 10000 of 15039 failed 0 seconds 2099.11
+processed 11000 of 15039 failed 0 seconds 2305.74
+processed 12000 of 15039 failed 0 seconds 2507.92
+processed 13000 of 15039 failed 0 seconds 2718.64
+processed 14000 of 15039 failed 0 seconds 2927.32
+processed 15000 of 15039 failed 0 seconds 3136.81
+processed 15039 of 15039 failed 0 seconds 3145.17
+face 0 rows 161 steps [(1, 122), (2, 37), (3, 2)] max ratio * 1e9 rounded up 988732761 guard margins * 2^96 [5930208590510636673274590623, 13023988356567363047418946903, 550711995340838429303306643]
+face 1 rows 1034 steps [(1, 799), (2, 184), (3, 27), (4, 14), (6, 3), (7, 3), (8, 1), (9, 1), (11, 1), (12, 1)] max ratio * 1e9 rounded up 998966682 guard margins * 2^96 [561745010755070087113283065, 9089893691210493081024591752, 1222057165318997673295561]
+face 2 rows 6499 steps [(1, 5742), (2, 636), (3, 98), (4, 16), (5, 3), (6, 4)] max ratio * 1e9 rounded up 999760648 guard margins * 2^96 [58092065304875223146582634, 7394591096402812377630105500, 129757521302448663870238]
+face 3 rows 3149 steps [(1, 2448), (2, 591), (3, 84), (4, 18), (5, 4), (7, 1), (8, 1), (9, 1), (10, 1)] max ratio * 1e9 rounded up 999681037 guard margins * 2^96 [4280427978044289710524924557, 4044451434806583754762935927, 2432781811258082979357830]
+face 4 rows 4196 steps [(1, 3545), (2, 563), (3, 64), (4, 21), (5, 2), (7, 1)] max ratio * 1e9 rounded up 999945007 guard margins * 2^96 [634817006058408623396168, 9857071144985119717371474631, 26456169646266682952815388]
+closed face partitions passed 15039
+exit 0

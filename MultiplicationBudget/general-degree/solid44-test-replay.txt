@@ -1,0 +1,29 @@
+$ python -B pure_symbolic.py 44
+Degree 44 physical quotient terms 106601 Jacobian entries 1296 terms 500767
+PASS
+exit 0
+
+$ python -B pure_physical.py 44
+exact coordinate inputs checked for 15039 rows, and scales 8 through 64 on all faces
+44 symbolic physical prefix and arbitrary three upper entries checked
+44 303 rational centers checked in the ordinary variable, including 10908 derivative columns
+PASS
+exit 0
+
+$ python -B solid44_test.py pure-center44.txt --row 229 --trap
+15 full bivariate products and rounding radii matched
+5 physical shapes, 180 residuals and 6480 derivatives enclosed
+1296 complete signed matrix convolutions matched [1, -24576, 24576, 4096, 19] ratio 998966682
+exit 0
+
+$ python -B solid44_test.py pure-center44.txt --row 383 --trap
+15 full bivariate products and rounding radii matched
+5 physical shapes, 180 residuals and 6480 derivatives enclosed
+1296 complete signed matrix convolutions matched [1, 8192, 28672, 4096, 23] ratio 994133908
+exit 0
+
+$ python -B solid44_test.py pure-center44.txt --row 13447 --trap
+15 full bivariate products and rounding radii matched
+5 physical shapes, 180 residuals and 6480 derivatives enclosed
+1296 complete signed matrix convolutions matched [4, 12288, 10240, 2048, 26] ratio 999945007
+exit 0
