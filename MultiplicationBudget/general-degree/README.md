@@ -56,6 +56,15 @@ though a larger one still supplies three regular solutions. In the
 cut a transverse sphere into 62 regions. See [direct rank and
 incidence checks](NIL-PAIRS-44-CHECK.md).
 
+[Four simultaneous transitions in the 45 ordinary coefficients](NIL-PHYSICAL-44.md)
+lift this compensation example to real degree-44 programs
+arbitrarily near **every** $Q^{11}+E$. In two nested compact
+parameter boxes the inner count takes every value from zero to
+ten on open direction sets. The outer one still supplies at least
+three. Ten distinct degree-20 factors with bounded program weights
+occur on a positive fraction of small balls, even at the monomial.
+See the [audit of the lift](NIL-PHYSICAL-44-CHECK.md).
+
 [Sharp six-product displacement](POINTWISE-32.md) gives the optimal
 one-point exponent $1/2$ on this power neighborhood, even with
 finitely many reference programs. At seven products
