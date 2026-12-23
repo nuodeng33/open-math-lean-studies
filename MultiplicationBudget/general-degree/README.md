@@ -39,6 +39,12 @@ dyadic enclosure of every point. A related [binomial family](SHIFT-BINOMIAL.md)
 has regular solutions for a whole real line of cubic coefficients in
 the limiting table. Each budget has two integer proofs on 14 intervals.
 
+[Seven entire real lines at degree 44](SHIFTED-LINES-44.md)
+verify the exceptional translated shapes at this budget by two
+integer arguments on 591 intervals. In an open neighborhood of
+each of these quartic shapes, the five coefficients through
+degree four can vary without restriction.
+
 [Sharp six-product displacement](POINTWISE-32.md) gives the optimal
 one-point exponent $1/2$ on this power neighborhood, even with
 finitely many reference programs. At seven products
