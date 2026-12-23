@@ -133,3 +133,46 @@
 |消元|loss_seven32、audit_loss_seven32、`plane_losses32_audit.py --repo .`、loss_four_audit32、`loss_four_critical32.py --full --line loss-four-conjugate32.json`|
 
 复现的是各指定算术子结论，未把脚本一致性计作一般目标可解、全局稠密或原 B 图泛型度的证据。
+
+## 第十五次增量 · 截至 794df6c36377b2ffa3ee7b30b281c63ad5ced897
+
+相对 b3cd8abe 共 6 个提交，G 目录对象为 `7cd4fa486c8144617c4b306b4d39a0868bb3c6a5`，本次归档 SHA-256 为 `2d2a524c996820d70d350b8ddc4225b5551add852f81f56ffb8dc8ffc3123f62`。各原稿所属章和版本对象见[逐稿表](RESEARCH_ROUTES.tsv)。
+
+- [CUBIC-PAIRS-67](https://github.com/nuodeng33/open-math-lean-studies/blob/794df6c36377b2ffa3ee7b30b281c63ad5ced897/MultiplicationBudget/general-degree/CUBIC-PAIRS-67.md) 允许选取任意两处低三次层坐标，普通整条直线的方向和中心参数按原文给定。不可直接推广到所有三次层。
+- [ORDINARY-356](https://github.com/nuodeng33/open-math-lean-studies/blob/794df6c36377b2ffa3ee7b30b281c63ad5ced897/MultiplicationBudget/general-degree/ORDINARY-356.md) 在 32 和 44 次分别给出非零三元组在普通 3、5、6 槽的正则实现，允许另加任意 $e\in\langle1,X,X^2,X^4\rangle$。零三元组另论。
+- [BOUNDED-INTERPOLANTS-44](https://github.com/nuodeng33/open-math-lean-studies/blob/794df6c36377b2ffa3ee7b30b281c63ad5ced897/MultiplicationBudget/general-degree/BOUNDED-INTERPOLANTS-44.md) 在文中列出的极限情形控制还原前两份插值二次式。位置可以合并或逃逸，不能预设两判别式都有统一正下界。
+
+在隔离归档中开启 Python 断言，使用 Python 3.14.4、python-flint 0.9.0、SymPy 1.14.0。需要本地编译的步骤调用 WSL 中 Lean 4.37.1 所附 clang。本次 30 条命令均退出零且与各自的记录一致。按命令作键的结果文件 SHA-256 为 `bf55f9339f4efc8e07dc30083306319aa8251590db12091fba79804f0b29dfeb`。
+
+|原稿分组|运行项，文件名省略 .py|
+|---|---|
+|插值、接触及分裂|bounded_interpolants44、double_four44、even_blocks44、even_double44、seven_double_review44、split_contact44、split_label44、split_rows44|
+|普通坐标|ordinary35、ordinary356_native、ordinary356 各取 32 和 44，另跑 ordinary356_physical|
+|两项三次层|cubic_pairs 各取 32 和 44，均加 `--trap --jobs 3`|
+|32 次相关计算|finite_escape32、quartic_windows32、quartic_windows32_audit、square_apex_witness32、square_apex32、square_region32_check、square_turns32、square_windows32、tilt_axis32、tilt_negative_b32、tilt_positive_axis32、tilt_rank32、tilted_square32|
+
+## 第十六次增量 · 截至 b5d3e5857e08b9d1cd624e0e67c8308badcb98fa
+
+相对 794df6c3 共 10 个提交，G 目录对象为 `3994831fe0256124778a5897e0df7ac10bed41ce`，本次归档 SHA-256 为 `7ffed92546aa4c9a668ce5fe39997079e9492fd133606fc9636d96157ae0d9da`。范围覆盖纯幂中心、平移、低位自由系数、七个位置及幂零计数。
+
+[普通 45 维主稿](https://github.com/nuodeng33/open-math-lean-studies/blob/3ffef6aeef231580e742e9387df715ab2098bb6a/MultiplicationBudget/general-degree/NIL-PHYSICAL-44.md) 对应 3ffef6ae。四个局部转变同时出现和两个共同紧盒中的计数分开验证。计数对象是指定区域中的四维形状，允许交换两个位置。此处的 45 是普通目标系数个数。
+
+在 3ffef6ae 与 b5d3e585 内容相同的七份脚本上，逐一核对 `nil_pairs44_direct`、`nil_compensation44`、`nil_five44`、`nil_secant44_direct`、`nil_secant44`、`nil_secant44_signs`、`nil_secant44_symbols` 的原始输出，全部一致。七项结果 SHA-256 为 `65d9538d4fbd4e7028cae9c49da4d00733eec79706d2831b35a0f411a7727f31`。
+
+另以[幂零商环复算](Audit/PairCharts45/README.zh.md) 核对五标记例和补偿例。使用给定的 17 个点和三个核方向，直接读取一、二阶系数，与原插值脚本比对。28,509 个一阶项及 129 个二次项均相符。此证据限于模 1583 和模 101 的指定图，不能单独保证实分支存在、实分裂或盒内穷尽。
+
+## 第十七次增量 · 截至 9cb4492429ef0e7cd4545874d4c7b2ac36c991f2
+
+G 目录对象为 `827aae7b9b8445ffbc006270d209a5c9602ee68e`。本次直接归档该目录，SHA-256 为 `a7cf7acacdb168fbf80a7fdf972dc3f5af7271c05995fc109c2b7ed54ff09a9a`。相对 b5d3e585 新增四篇原稿、三个脚本和三份输出，另有入口更新。
+
+[NIL-MARKED-44](https://github.com/nuodeng33/open-math-lean-studies/blob/9cb4492429ef0e7cd4545874d4c7b2ac36c991f2/MultiplicationBudget/general-degree/NIL-MARKED-44.md) 用单标记曲线上的横截零点检验正则配对，保留倒数位置与全部守卫。[NIL-POTENTIAL-44](https://github.com/nuodeng33/open-math-lean-studies/blob/9cb4492429ef0e7cd4545874d4c7b2ac36c991f2/MultiplicationBudget/general-degree/NIL-POTENTIAL-44.md) 在两个线性枢轴可逆的开图上将弱条件降为两个方程。[NIL-AVOID-44](https://github.com/nuodeng33/open-math-lean-studies/blob/9cb4492429ef0e7cd4545874d4c7b2ac36c991f2/MultiplicationBudget/general-degree/NIL-AVOID-44.md) §6 对一般三次层 $W$ 的判据要求同一条正则曲线的**同一连通分量**上取到乘积 $B_+$ 的正负两种符号。两点分属不同分量时没有这个推论。
+
+三个原始脚本均以断言开启的 Python 3.14.4 和 python-flint 0.9.0 重跑，退出码均为零，标准错误为空。对照逐字节标准输出得到下表。
+
+|脚本|核对对象|标准输出 SHA-256|
+|---|---|---|
+|nil_potential44.py|两个形状各十个目标上的有理恒等式比较|`6ab8e76b2ba8e612dee4c8e59e0163ff0caa7020f7cf960dce5fe709f7b5d5ad`|
+|nil_avoid44.py|模 65521，三个齐次系统列秩 674、419、419，另验公因式与例外高行|`ffc1105053ecc9f8efd6d08605ee6a9050970468bda97d22ae71637834557320`|
+|nil_rank44_direct.py|模 65537，改用另一截面和方向导数行，列秩仍为 674、419、419|`e9be462eb334cfc96211ffc4c32cc7ba22b2ce87fc174b3c30c6cc06b70559e7`|
+
+秩与代数式复算不提供同分量的异号点。尚不能由此判定一般实目标可解或七门精确值。

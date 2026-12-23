@@ -267,3 +267,5 @@ $$
 [05-FP](FrequencyPacking/README.zh.md) 和 [05-DF](DiscreteFourier/README.zh.md) 对照 R/G WEIGHTED-FOURIER §§1、3 和 PIVOT-CONCENTRATION §3。`MultiplicationBudget.FrequencyPacking.simultaneous` 对非负权重、固定复中心和严格过半的相位检验，证明 $|\xi|\le1/(4M)$ 内的共同通过集测度至多 $M^{-1}2^{-|\cup_{k\in U}\{k,k+1,k+2\}|}$。`MultiplicationBudget.DiscreteFourier.interval_probability` 对任意非空有限均匀空间上的整数变量给出半径 $M>0$ 的小区间概率至多 $16M\int_{|\xi|\le1/(4M)}|\phi_X(\xi)|\,d\xi$。另有精确点质量反演和独立重复。
 
 [05-FS](FourierSharing/README.zh.md) 对照 R/G WEIGHTED-FOURIER §1。`MultiplicationBudget.FourierSharing.reduce` 处理两两不交、共用指定首来源的有限组。在 `Groups`、`Scale` 的大小条件下，保留原实指数 $h_i\ge2^{71}L_i\log_2 L_i$，构造整数变量 $Y$。若 $\lceil64t\rceil$ 次独立并集抽样与 $Y$ 的独立和各点质量至多 $b$，则加权积分至多 $b+12(t/P)2^{-T}$。该步尚需下游证明适当的 $b$。
+
+[10-45-FIN](Audit/PairCharts45/README.zh.md) 对照 3ffef6ae 的 G/NIL-PAIRS-44-CHECK。两素域上复算有限点的导数矩阵、核方向二次项、替换列后的左右逆和法向子式。仅为输入证书的算术复核，未计入 Lean 完成项。真实计数仍依赖实分支、局部穷尽性与严格守卫。
