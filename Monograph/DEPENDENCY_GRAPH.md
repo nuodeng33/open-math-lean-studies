@@ -81,3 +81,5 @@
 第五章 [Pools](Pools/README.zh.md) 接收 Packing 的原始分散界与 Specialization 的任意历史可达性。用重抽、碰撞矩和递归比较控制抽样，末两层四元组检验给同一次选择中的高位子集及差值限制。再用 Packing 的同差强制界得到有限参数障碍。
 
 第五章 [SharpLimits](SharpLimits/README.zh.md) 选取同时适用的层数、宽度和费用，联立 Packing 的分散估计与 Pools 的 `blocked`。高次数的统一有理关系给代数边界上界。真实程序下界来自 TaperedConstruction，结合 $d≤D$ 得精确首项和两边界之差的小量估计。
+
+第五章 [DiffuseObstruction](DiffuseObstruction/README.zh.md) 对指定卷积长度以有限频数逼近实权原子，再用 SharpLimits 的数值参数和 Pools 的比较得到有限阻碍。[RawDispersion](RawDispersion/README.zh.md) 从 Packing 的原始前缀分布取真实支撑，沿嵌套前缀保持两类质量上界。

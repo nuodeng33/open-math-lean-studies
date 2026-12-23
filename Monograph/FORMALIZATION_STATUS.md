@@ -89,3 +89,5 @@ python3 verify.py --jobs 3 --replay --report /tmp/mf25-lean-audit.json
 [Pools](Pools/README.zh.md) 从锁定核心重建、重放 214 个实际依赖及 33 个本包模块。核对本包 361 个常量，含 236 个定理常量、106 个具名证明，公理均在标准三项之内。逐项记录 SHA-256 为 `f5ebc5eb9143f82314d17e183030018bf597aaa3b9d7d0310ccd37f85d74c657`。见[数学审查](Audit/POOLS_REFEREE.zh.md)和[盲审复现](Audit/POOLS_BLIND.zh.md)。
 
 [SharpLimits](SharpLimits/README.zh.md) 以核验过的核心为起点，246 个依赖和 15 个本包模块独立重建重放。审查 168 项本地常量，其中定理常量 139 项、具名证明 59 条。仅标准三公理子集。逐项报告 SHA-256 为 `ef811a2d130d30c579a14e3ee7dc13d3f1616a764b77c2fedfd8cbe898cf8e22`。见[独立审查](Audit/SHARP_LIMITS_REFEREE.zh.md)和[盲审](Audit/SHARP_LIMITS_BLIND.zh.md)。
+
+[DiffuseObstruction](DiffuseObstruction/README.zh.md) 重建重放 260 个依赖、13 个本包模块，含 129 个常量、95 个定理常量及 37 个具名证明。逐项记录为 `31d26583cec96a63dde1fe42669d94316c996df8700ad51833c14a1c8e3d7e87`。[RawDispersion](RawDispersion/README.zh.md) 另重建重放 271 个依赖与五个本包模块，含 12 个常量和五个具名证明，逐项摘要 `c792e00880d9e7287188de90809b38481d7c5316593968fe78d872112edb988f`。两包仅用标准三公理的子集。

@@ -237,3 +237,7 @@ $$
 [05-PL](Pools/README.zh.md) 对照 R/G PROB-PACK §§2–5。`MultiplicationBudget.Pools.Scheme.success` 在逐层显式宽度、倍增、原子与费用条件下，从任意满足 Branches 的选择系统取得同一可达终点和至少 $a$ 个大于 $r$ 的枢轴，排除 $H+1$ 对端点全异的同差有序对。`blocked` 把构造用于真实无恒等式分支，推出在相应有效性和层数条件下必有 $a^2≤(\mathrm{totalCost}(m)-r)(1+3(H+1))$。两项的[第三关](Audit/POOLS_REFEREE.zh.md)和[第四关](Audit/POOLS_BLIND.zh.md)均通过。
 
 [05-SL](SharpLimits/README.zh.md) 对照 R/G PROB-PACK §6。`MultiplicationBudget.SharpLimits.identity` 对每个实数 $c<1$、所有充分大的 $m$ 与一切 $r≥m^2-cm^2/\log_2m$，给出恰好 $r$ 次的全部输出共有的非零有理恒等式。`equivalent` 对逐点夹在 $d,D$ 之间的任意自然数序列 $a$ 证明 $m^2-a(m)\sim m^2/\log_2m$。`gap_small` 给出 $D-d=o(m^2/\log_2m)$。首项通过四关，不据此断言两边界相等或决定下一阶。
+
+[05-DO](DiffuseObstruction/README.zh.md) 对照 R/G PROB-PACK 首段及 §§1–5。`MultiplicationBudget.DiffuseObstruction.impossible` 排除门数趋于无穷的独立输出序列，假设总剩余费用为 $O(n^2/\log_2 n)$，尚有正比例未用预算时已有实权分布，原子至多 $C_0/n$，任意 $L≥C\log_2 n$ 个独立样本之和的点质量至多 $n^{-2-η}$，$η>0$。见[审查](Audit/DIFFUSE_OBSTRUCTION_REFEREE.zh.md)与[独立复现](Audit/DIFFUSE_OBSTRUCTION_BLIND.zh.md)。
+
+[05-RD](RawDispersion/README.zh.md) 对照 R/G SHIFT-DISPERSION 式 (1)。`MultiplicationBudget.RawDispersion.arbitrary` 对给定 $c<1,ε>0$ 选 $0<γ<\min(1,ε)$ 及三个正常数。对所有充分大的 $n$、任意满足独立系数及 $(n^2+5n+1-r)\log_2 n≤cn^2$ 预算的无冗余程序，得到第 $\lfloor(1-γ)n\rfloor$ 个前缀的正次数分布，满足两类原子界。`uniform` 允许同一分布用于一个区间中全部切口。[第三关](Audit/RAW_DISPERSION_REFEREE.zh.md)和[第四关](Audit/RAW_DISPERSION_BLIND.zh.md)通过。

@@ -12,6 +12,8 @@ WSL Ubuntu 用户 nuodeng，~/mf25-4371/Lean 是专用编译副本。以 Windows
 
 ## 当前成果与下一个引理
 
+第五章 [任意分布的阻碍](DiffuseObstruction/README.zh.md) 与[原始前缀上的位移分散](RawDispersion/README.zh.md) 均已通过四关。分别记录给定实权分布的反证与原程序分布的构造。
+
 第五章 [SharpLimits](SharpLimits/README.zh.md) 四关通过。对真实输出与代数边界，$m^2$ 减去边界所得的差均等价于 $m^2/\log_2m$。所有中间次数及抵消都允许。更细的余量需继续按后续包核对。
 
 第五章 [Pools](Pools/README.zh.md) 完成四关。有限样本的父索引允许重复，下一层可依赖完整已实现的历史。同一批终点既能留下足够多高枢轴，又能避开端点全异的等差匹配，与原始切口费用界矛盾。这里保留数值条件，渐近参数的同时可行性在 SharpLimits 核对。
