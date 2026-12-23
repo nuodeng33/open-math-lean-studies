@@ -241,3 +241,5 @@ $$
 [05-DO](DiffuseObstruction/README.zh.md) 对照 R/G PROB-PACK 首段及 §§1–5。`MultiplicationBudget.DiffuseObstruction.impossible` 排除门数趋于无穷的独立输出序列，假设总剩余费用为 $O(n^2/\log_2 n)$，尚有正比例未用预算时已有实权分布，原子至多 $C_0/n$，任意 $L≥C\log_2 n$ 个独立样本之和的点质量至多 $n^{-2-η}$，$η>0$。见[审查](Audit/DIFFUSE_OBSTRUCTION_REFEREE.zh.md)与[独立复现](Audit/DIFFUSE_OBSTRUCTION_BLIND.zh.md)。
 
 [05-RD](RawDispersion/README.zh.md) 对照 R/G SHIFT-DISPERSION 式 (1)。`MultiplicationBudget.RawDispersion.arbitrary` 对给定 $c<1,ε>0$ 选 $0<γ<\min(1,ε)$ 及三个正常数。对所有充分大的 $n$、任意满足独立系数及 $(n^2+5n+1-r)\log_2 n≤cn^2$ 预算的无冗余程序，得到第 $\lfloor(1-γ)n\rfloor$ 个前缀的正次数分布，满足两类原子界。`uniform` 允许同一分布用于一个区间中全部切口。[第三关](Audit/RAW_DISPERSION_REFEREE.zh.md)和[第四关](Audit/RAW_DISPERSION_BLIND.zh.md)通过。
+
+[05-PJ、05-LF、05-RF](RecordedFlags/README.zh.md) 对照 R/G LOCAL-FLAG、PROB-PACK §1 及 ENERGY 的单门估计。`MultiplicationBudget.ProjectiveSections.ordinary_pair` 在保留给定前缀的特化中给出 $2|D|≤c_i+\operatorname{rank}(dx',dy')+2$。[LocalFlags](LocalFlags/README.zh.md) 的 `local_flag` 将高行和无法抵消的缺行计为 $ℓ$。`RecordedFlags.recorded` 在原始程序指定时刻和给定估值记录上同时得到普通选择、两级剔除上限 $p,q$，满足 $ℓ+p+q≤c_i$。第二次剔除集合可依赖首项。每一个保留的输入对有完整延伸，后续新枢轴允许改变。三包通过四关。

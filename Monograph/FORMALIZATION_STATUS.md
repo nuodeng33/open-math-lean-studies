@@ -91,3 +91,9 @@ python3 verify.py --jobs 3 --replay --report /tmp/mf25-lean-audit.json
 [SharpLimits](SharpLimits/README.zh.md) 以核验过的核心为起点，246 个依赖和 15 个本包模块独立重建重放。审查 168 项本地常量，其中定理常量 139 项、具名证明 59 条。仅标准三公理子集。逐项报告 SHA-256 为 `ef811a2d130d30c579a14e3ee7dc13d3f1616a764b77c2fedfd8cbe898cf8e22`。见[独立审查](Audit/SHARP_LIMITS_REFEREE.zh.md)和[盲审](Audit/SHARP_LIMITS_BLIND.zh.md)。
 
 [DiffuseObstruction](DiffuseObstruction/README.zh.md) 重建重放 260 个依赖、13 个本包模块，含 129 个常量、95 个定理常量及 37 个具名证明。逐项记录为 `31d26583cec96a63dde1fe42669d94316c996df8700ad51833c14a1c8e3d7e87`。[RawDispersion](RawDispersion/README.zh.md) 另重建重放 271 个依赖与五个本包模块，含 12 个常量和五个具名证明，逐项摘要 `c792e00880d9e7287188de90809b38481d7c5316593968fe78d872112edb988f`。两包仅用标准三公理的子集。
+
+[ProjectiveSections](ProjectiveSections/README.zh.md) 的上游 180 个模块、本包 20 个模块均已严格核验重放。本包 167 个常量，其中定理常量 131 个，具名证明 64 个。逐项报告 SHA-256 为 `ff6428c0fe6aa4631aa5d5bdc8f2fb6acc7d5254d95be0ce4012179ba90d3a9a`。见[数学审查](Audit/PROJECTIVE_SECTIONS_REFEREE.zh.md)与[盲审复现](Audit/PROJECTIVE_SECTIONS_BLIND.zh.md)。
+
+[LocalFlags](LocalFlags/README.zh.md) 的上游 199 个模块、本包 20 个模块均已严格核验重放。本包 209 个常量，其中定理常量 171 个，具名证明 81 个。逐项报告 SHA-256 为 `13466574f6b9875285a30f6861ceedb92597942cbde7224ce69e6a001a4f4b66`。见[数学审查](Audit/LOCAL_FLAGS_REFEREE.zh.md)与[盲审复现](Audit/LOCAL_FLAGS_BLIND.zh.md)。
+
+[RecordedFlags](RecordedFlags/README.zh.md) 的上游 218 个模块、本包 6 个模块均已严格核验重放。本包 52 个常量，其中定理常量 28 个，具名证明 19 个。逐项报告 SHA-256 为 `b93255ee389aaa22417c5e7a2de26ad399a58cfbe889ec56b243e5ac75a746a8`。见[数学审查](Audit/RECORDED_FLAGS_REFEREE.zh.md)与[盲审复现](Audit/RECORDED_FLAGS_BLIND.zh.md)。

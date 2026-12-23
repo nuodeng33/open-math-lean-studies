@@ -12,6 +12,8 @@ WSL Ubuntu 用户 nuodeng，~/mf25-4371/Lean 是专用编译副本。以 Windows
 
 ## 当前成果与下一个引理
 
+第五章 [输入的射影坐标](ProjectiveSections/README.zh.md)、[局部枢轴费用](LocalFlags/README.zh.md)和[固定当前记录的完整延伸](RecordedFlags/README.zh.md)均通过四关。每一个特殊输入对都要能保留先前指定的记录并延伸下去。后续接入多步总费用时，不能把取自不同估值的选择当成同一个见证。
+
 第五章 [任意分布的阻碍](DiffuseObstruction/README.zh.md) 与[原始前缀上的位移分散](RawDispersion/README.zh.md) 均已通过四关。分别记录给定实权分布的反证与原程序分布的构造。
 
 第五章 [SharpLimits](SharpLimits/README.zh.md) 四关通过。对真实输出与代数边界，$m^2$ 减去边界所得的差均等价于 $m^2/\log_2m$。所有中间次数及抵消都允许。更细的余量需继续按后续包核对。
