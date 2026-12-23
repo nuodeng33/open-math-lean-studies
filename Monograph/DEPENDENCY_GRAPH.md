@@ -89,3 +89,5 @@
 第九章由二元型的三段频率排除得到显式门槛，另从平面极角和真实开射线得到齐次映射的竞态条件。第十章以同一弱解、可修复方向和唯一真实位置相联，再由五门同次闭包的正距离给个体下界。孤立缺口从实投影的零测界接回原始折叠，式 (8) 的满秩证书与实逆函数定理给一步升阶开像。
 
 第五章将 LocalFlags 的单门收费和 ReverseBounds 的密度配对接入 StableProfiles。CostFlatness 保留原时间顺序，CostTransport 由这一顺序构造二维概率耦合。CostWindows 以两个切口处第 $D$ 大的真实旧枢轴控制支撑和删门费用，再用开区间误差下界恢复候选门数。
+
+第五章从 Packing 的差重数转到 WitnessRows 的和与交叉差，WitnessSampling 抽取不交端点，WitnessCodes 量化所有后选的第二集合。TerminalTests 通过 Pools 的比较试验把多项失效事件同时排除，再以真实切口费用推出必要不等式。TerminalTree 从单一可达来源逐门造出样本，首层宽度取末端宽度的 $16^{d+2}$ 倍。

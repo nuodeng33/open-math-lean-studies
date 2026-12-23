@@ -109,3 +109,15 @@ python3 verify.py --jobs 3 --replay --report /tmp/mf25-lean-audit.json
 [CostWindows](CostWindows/README.zh.md) 的上游 255 个模块、本包 8 个模块均已严格核验重放。本包 72 个常量，其中定理常量 49 个，具名证明 25 个。逐项报告 SHA-256 为 `45baa1940ac3a95c5b38e984e6b183de30de48c0a671d78f02072d9f43cae47f`。见[数学审查](Audit/COST_WINDOWS_REFEREE.zh.md)与[盲审复现](Audit/COST_WINDOWS_BLIND.zh.md)。
 
 本次独立复验按上游模块、源码和既有重放记录逐项匹配，复用已核验的上游对象，分别重编和重放 48 个本地模块。各包的 `check.py` 支持从同一固定核心重新编译整个传递依赖。
+
+[WitnessRows](WitnessRows/README.zh.md) 的上游 181 个模块、本包 7 个模块均已严格核验重放。本包 91 个常量，其中定理常量 77 个，具名证明 27 个。逐项报告 SHA-256 为 `4429f6bd612383530f7b34207cb6132e4581ba62b0cdc313f760ec27f161a20b`。见[数学审查](Audit/WITNESS_ROWS_REFEREE.zh.md)与[盲审复现](Audit/WITNESS_ROWS_BLIND.zh.md)。
+
+[WitnessSampling](WitnessSampling/README.zh.md) 的上游 187 个模块、本包 9 个模块均已严格核验重放。本包 90 个常量，其中定理常量 67 个，具名证明 36 个。逐项报告 SHA-256 为 `68ab1ab2fd9e831476d16900bcfc851f2dd64f5418eeac739d557d983cbee95c`。见[数学审查](Audit/WITNESS_SAMPLING_REFEREE.zh.md)与[盲审复现](Audit/WITNESS_SAMPLING_BLIND.zh.md)。
+
+[WitnessCodes](WitnessCodes/README.zh.md) 的上游 195 个模块、本包 14 个模块均已严格核验重放。本包 70 个常量，其中定理常量 54 个，具名证明 40 个。逐项报告 SHA-256 为 `541c6f3ae1849d026cd3fdb7dc23176d768e22909e7d1dfd67017e660fbfcbee`。见[数学审查](Audit/WITNESS_CODES_REFEREE.zh.md)与[盲审复现](Audit/WITNESS_CODES_BLIND.zh.md)。
+
+[TerminalTests](TerminalTests/README.zh.md) 的上游 273 个模块、本包 10 个模块均已严格核验重放。本包 70 个常量，其中定理常量 50 个，具名证明 21 个。逐项报告 SHA-256 为 `00b9467c2f2ed99ca66bbbb94d2e5d3e991f785e379e6bd3423351141696d67a`。见[数学审查](Audit/TERMINAL_TESTS_REFEREE.zh.md)与[盲审复现](Audit/TERMINAL_TESTS_BLIND.zh.md)。
+
+[TerminalTree](TerminalTree/README.zh.md) 的上游 282 个模块、本包 9 个模块均已严格核验重放。本包 79 个常量，其中定理常量 58 个，具名证明 19 个。逐项报告 SHA-256 为 `b81ed9e338a155dd45f084f37cd10efe383a3760af8219b606ed6cacd1322aa7`。见[数学审查](Audit/TERMINAL_TREE_REFEREE.zh.md)与[盲审复现](Audit/TERMINAL_TREE_BLIND.zh.md)。
+
+这五包另独立核对上游源码和重放记录，复用相符的上游对象并重建重放 49 个本地模块。合计 400 个常量，306 个定理常量。结论只覆盖各 README 中写明的量词。

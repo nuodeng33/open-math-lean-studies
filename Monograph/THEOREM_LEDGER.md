@@ -257,3 +257,7 @@ $$
 [05-CS3](CostTransport/README.zh.md) 对照 R/G COST-STABILITY §4。`MultiplicationBudget.CostTransport.cost_stability` 显式构造将归一费用经验分布耦合到 $[0,2]$ 上均匀分布的概率测度，$W_1\le3187\sqrt{\sigma}$，全部实区间的概率差不超过 $226\sigma^{1/4}$。同一费用重复出现时保留其重数。
 
 [05-CW](CostWindows/README.zh.md) 对照 R/G SECOND-TERM §3 式 (9)、ROLLING-POOLS §2。`MultiplicationBudget.CostWindows.localized` 在两个真实枢轴切口间恢复费用，额外开销至多 $4KD+\sum(c_i-\ell_i)$。`qualified` 在两个切口均满足阻挡条件、$K\ge1$、$0<\theta\le2$、$c_i\ge\ell_i$、$4N'\ge3|W|+8D$ 且总误差含开销不超过 $(\theta/3616)^4(3|W|K/4)$ 时，对包含时段内入选普通门的窗口 $W$ 给出至少 $\theta|W|/8$ 个候选。四包的独立数学审查与重建分别列于[实测记录](FORMALIZATION_STATUS.md)。
+
+[05-WR](WitnessRows/README.zh.md)、[05-WS](WitnessSampling/README.zh.md) 和 [05-WC](WitnessCodes/README.zh.md) 对照 R/G SUMSET-WITNESSES §§1–4。$|A|=|D|=N$，$A$ 的非零差重数至多 $M$。$17|A+D|<N^2$ 且 $2NM\le R^2$ 时，`MultiplicationBudget.WitnessRows.extraction` 给超过 $12N^2$ 个和、交叉差的表示数都不超过 $R$ 的见证。$h\ge3$ 且 $2048h^4M\le N$ 时，`WitnessSampling.polynomial` 从小和集假设抽取 $h^2$ 个有向对，全部端点互异。`WitnessCodes.simultaneous` 在统一联合概率假设下证明，成功且存在违例的概率趋于零。结论同时覆盖全部符合大小与重数要求的 $A$ 及后来选取的所有等大整数集 $D$。
+
+[05-TT](TerminalTests/README.zh.md) 和 [05-TR](TerminalTree/README.zh.md) 对照 R/G SECOND-TERM §4、PROB-PACK 的终端比较。`MultiplicationBudget.TerminalTests.Ready.extract` 从同一可达状态抽出高枢轴集合 $A$，对每个之后选取、基数至少 $a=|A|$ 的自然数集 $D$ 给出 $a^2\le17|A+D|$。`Ready.necessary` 在截面余量和费用限制下给出 $a^2\le17e$。`MultiplicationBudget.TerminalTree.obstruction` 将同一可达前缀上的单一来源接到这个矛盾，具体要求包括轻原子、配对和上界、卷积原子上界、试验的联合概率预算、足够的可用门及截面余量。完整定量条件见 [Main](TerminalTree/Main.lean)，这些条件仍须从渐近参数和真实程序取得。
