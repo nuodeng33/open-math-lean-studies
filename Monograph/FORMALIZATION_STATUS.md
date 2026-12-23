@@ -121,3 +121,7 @@ python3 verify.py --jobs 3 --replay --report /tmp/mf25-lean-audit.json
 [TerminalTree](TerminalTree/README.zh.md) 的上游 282 个模块、本包 9 个模块均已严格核验重放。本包 79 个常量，其中定理常量 58 个，具名证明 19 个。逐项报告 SHA-256 为 `b81ed9e338a155dd45f084f37cd10efe383a3760af8219b606ed6cacd1322aa7`。见[数学审查](Audit/TERMINAL_TREE_REFEREE.zh.md)与[盲审复现](Audit/TERMINAL_TREE_BLIND.zh.md)。
 
 这五包另独立核对上游源码和重放记录，复用相符的上游对象并重建重放 49 个本地模块。合计 400 个常量，306 个定理常量。结论只覆盖各 README 中写明的量词。
+
+[KhanSieve](KhanSieve/README.zh.md) 的上游 123 个模块、本包 37 个模块均已严格核验重放。本包 576 个常量，其中定理常量 444 个，具名证明 141 个。逐项报告 SHA-256 为 `cca28032750d8068a218a04354a7d54e2498d862f02b27dca6fc8a8c48671438`。见[数学审查](Audit/KHAN_SIEVE_REFEREE.zh.md)与[盲审复现](Audit/KHAN_SIEVE_BLIND.zh.md)。
+
+十至十三门的 24 个有限初值均由内核求值。作者与独立重建各自从固定核心重编并重放上游及本包共 160 个模块。37 个 Lean 源、校验器、声明表和公理清单共 40 个文件与独立副本逐字节一致。576 项公理打印中，93 项无公理，72 项仅用 `propext`，17 项仅用 `propext` 和 `Quot.sound`，394 项用三项标准公理。

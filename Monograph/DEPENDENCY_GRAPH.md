@@ -91,3 +91,5 @@
 第五章将 LocalFlags 的单门收费和 ReverseBounds 的密度配对接入 StableProfiles。CostFlatness 保留原时间顺序，CostTransport 由这一顺序构造二维概率耦合。CostWindows 以两个切口处第 $D$ 大的真实旧枢轴控制支撑和删门费用，再用开区间误差下界恢复候选门数。
 
 第五章从 Packing 的差重数转到 WitnessRows 的和与交叉差，WitnessSampling 抽取不交端点，WitnessCodes 量化所有后选的第二集合。TerminalTests 通过 Pools 的比较试验把多项失效事件同时排除，再以真实切口费用推出必要不等式。TerminalTree 从单一可达来源逐门造出样本，首层宽度取末端宽度的 $16^{d+2}$ 倍。
+
+第五章由 ReverseBounds 的真实历史、末两门联合消元与 KhanBounds 的增长界进入 KhanSieve。十至十三门由保留四个最大枢轴的有限筛排除，十四门起调用 KhanBounds。代数独立输出点由原模型的无恒等式条件产生，闭包上的恒等式由连续性得到。

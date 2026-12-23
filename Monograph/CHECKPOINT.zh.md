@@ -12,6 +12,8 @@ WSL Ubuntu 用户 nuodeng，~/mf25-4371/Lean 是专用编译副本。以 Windows
 
 ## 当前成果与下一个引理
 
+第五章 [KhanSieve](KhanSieve/README.zh.md) 的十至十三门有限筛与十四门起的上游结论已合并，四关通过。对每个 $m\ge10$ 同时有 $d(m)\le D(m)<m(m-1)$。未决的小预算精确值继续留空。后续重点是从真实程序接通第二项所需的窗口和原子估计。
+
 第五章和集见证、末端试验与单源抽样树已通过四关。[TerminalTree.obstruction](TerminalTree/Main.lean) 保留来源、可用门、原子质量及预算等假设。下一步用实际频率样本和切口证明这些假设可同时满足。
 
 第五章 [普通门费用的稳定性](CostTransport/README.zh.md) 和[切口间的候选门数](CostWindows/README.zh.md) 连同两个上游包已通过四关。真实程序的旧枢轴、实际费用下界和时间次序均保留。下一步将窗口估计接至具体切口与可延伸的见证，不能将单个窗口的充分条件直接替代第二项。
