@@ -1,0 +1,21 @@
+name = "sign_competition"
+version = "0.1.0"
+defaultTargets = ["SignCompetition"]
+moreLeanArgs = ["--trust=0", "-DwarningAsError=true"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "sign_budget"
+path = "../../SignBudget/Lean"
+
+[[require]]
+name = "structure_competition"
+git = "https://github.com/nuodeng33/open-math-lean-studies.git"
+rev = "33b417a6821d34a284b3c8b116e5612eaff7d356"
+subDir = "StructureCompetition/Lean"
+
+[[lean_lib]]
+name = "SignCompetition"
