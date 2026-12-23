@@ -12,6 +12,8 @@ WSL Ubuntu 用户 nuodeng，~/mf25-4371/Lean 是专用编译副本。以 Windows
 
 ## 当前成果与下一个引理
 
+第五章 [Pools](Pools/README.zh.md) 完成四关。有限样本的父索引允许重复，下一层可依赖完整已实现的历史。同一批终点既能留下足够多高枢轴，又能避开端点全异的等差匹配，与原始切口费用界矛盾。这里保留数值条件，渐近参数的同时可行性在 SharpLimits 核对。
+
 第五章 [Packing](Packing/README.zh.md) 四关通过。原始前缀上的独立和满足幂次分散界，任意可达切口在费用不等式下必须出现多对等差。随机池耦合和两条次数边界的首项极限单列。主工程第二十四轮已固定第九章二元型 297 源和角度 62 源、第十章铅笔 349 源和孤立缺口 118 源，在独立目录做全量验证。
 
 第二十三轮主工程 1,136 模块。第 9 章 [二元型](../StructureCompetition/Lean/Audit/BINARY_FORMS.zh.md) 至 283 源，独立审查覆盖余维一篇中的对数下界，定量分类另完成高频与低频排除。第 10 章 [铅笔选择](../StructureCompetition/Lean/Audit/PENCIL_ONE.zh.md) 至 270 源，给出所有中心目标的一个实际乘积方向。[孤立缺口](../StructureCompetition/Lean/Audit/ISOLATED_GAPS.zh.md) 至 43 源，规范切片与按指定次数添积通过四关，另证放宽的任意两步延长之闭包为零测集。后续恢复仿射系数和精确折叠约束，不能用比较模型的误差决定 MF-25。

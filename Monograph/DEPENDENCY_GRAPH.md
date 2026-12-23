@@ -77,3 +77,5 @@
 第九章 BINARY-CODIM-ONE 的三角乘积和圆盘提升分别给平方根及对数下界，BINARY-EFFECTIVE 另取允许量、频率集中和局部成对差分。第十章从固定次数的零集避让接七门主图的移动目标线性比较，另一条路径由 43 维区间校验接一方向解析解。IsolatedGaps 用第七章实投影与 PencilSelection 的寄存器、已知系数域、代数秩和零测引理，得到放宽两步延伸的薄性。严格的原模型后续单列。
 
 第五章由 Variations 的任意子集能量界取得分离的主元组。Packing 的有限群特征标核给未特化前缀的独立和界，另一端由 Specialization 的可达状态及 CutRanks 的秩约束强制出现重复差值。两端的连接另见随机池论证。
+
+第五章 [Pools](Pools/README.zh.md) 接收 Packing 的原始分散界与 Specialization 的任意历史可达性。用重抽、碰撞矩和递归比较控制抽样，末两层四元组检验给同一次选择中的高位子集及差值限制。再用 Packing 的同差强制界得到有限参数障碍。
