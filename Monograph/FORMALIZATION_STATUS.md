@@ -125,3 +125,11 @@ python3 verify.py --jobs 3 --replay --report /tmp/mf25-lean-audit.json
 [KhanSieve](KhanSieve/README.zh.md) 的上游 123 个模块、本包 37 个模块均已严格核验重放。本包 576 个常量，其中定理常量 444 个，具名证明 141 个。逐项报告 SHA-256 为 `cca28032750d8068a218a04354a7d54e2498d862f02b27dca6fc8a8c48671438`。见[数学审查](Audit/KHAN_SIEVE_REFEREE.zh.md)与[盲审复现](Audit/KHAN_SIEVE_BLIND.zh.md)。
 
 十至十三门的 24 个有限初值均由内核求值。作者与独立重建各自从固定核心重编并重放上游及本包共 160 个模块。37 个 Lean 源、校验器、声明表和公理清单共 40 个文件与独立副本逐字节一致。576 项公理打印中，93 项无公理，72 项仅用 `propext`，17 项仅用 `propext` 和 `Quot.sound`，394 项用三项标准公理。
+
+[FrequencyPacking](FrequencyPacking/README.zh.md) 直接使用固定核心，8 个本包模块均已严格核验重放。本包 74 个常量，其中定理常量 62 个，具名证明 33 个。逐项报告 SHA-256 为 `55b3398b12e6851aa0b02b5e3b2d457aa2fc6998290f187ba16d775639abef17`。见[数学审查](Audit/FREQUENCY_PACKING_REFEREE.zh.md)与[盲审复现](Audit/FREQUENCY_PACKING_BLIND.zh.md)。
+
+[DiscreteFourier](DiscreteFourier/README.zh.md) 的上游 7 个模块、本包 9 个模块均已严格核验重放。本包 77 个常量，其中定理常量 69 个，具名证明 45 个。逐项报告 SHA-256 为 `dff5d6ecd01ced5f910d4661e82ffca81e3a457ba76b9f4a1053d51ace85aeb6`。见[数学审查](Audit/DISCRETE_FOURIER_REFEREE.zh.md)与[盲审复现](Audit/DISCRETE_FOURIER_BLIND.zh.md)。
+
+[FourierSharing](FourierSharing/README.zh.md) 的上游 15 个模块、本包 11 个模块均已严格核验重放。本包 100 个常量，其中定理常量 73 个，具名证明 38 个。逐项报告 SHA-256 为 `e8568225f6b0561f76366faec48c18cd519cb59d6fb692e9b216804a7d593d98`。见[数学审查](Audit/FOURIER_SHARING_REFEREE.zh.md)与[盲审复现](Audit/FOURIER_SHARING_BLIND.zh.md)。
+
+三包的独立复验从已核对的核心和上游对象出发，重编并重放 28 个本地模块，共 251 个常量，含 204 个定理常量。

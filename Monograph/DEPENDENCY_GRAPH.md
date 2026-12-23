@@ -93,3 +93,5 @@
 第五章从 Packing 的差重数转到 WitnessRows 的和与交叉差，WitnessSampling 抽取不交端点，WitnessCodes 量化所有后选的第二集合。TerminalTests 通过 Pools 的比较试验把多项失效事件同时排除，再以真实切口费用推出必要不等式。TerminalTree 从单一可达来源逐门造出样本，首层宽度取末端宽度的 $16^{d+2}$ 倍。
 
 第五章由 ReverseBounds 的真实历史、末两门联合消元与 KhanBounds 的增长界进入 KhanSieve。十至十三门由保留四个最大枢轴的有限筛排除，十四门起调用 KhanBounds。代数独立输出点由原模型的无恒等式条件产生，闭包上的恒等式由连续性得到。
+
+第五章由严格加权多数得到跨频率的共同点，经相位弦长与二分覆盖得到 FrequencyPacking。DiscreteFourier 以有限均匀空间上的实际随机变量证明整数反演与区间界。FourierSharing 将首组混合的实指数积接到独立整数和的点质量，同时保留积分误差项。
