@@ -231,3 +231,5 @@ $$
 [10-PS10](../StructureCompetition/Lean/Audit/PENCIL_ONE.zh.md) 对照 R/G ONE-DIRECTION §1。对任意有界系数盒，充分负的同一参数尾段上，所有首一中心化 44 次目标具有实解析分解，且主铅笔中至少一个位置来自真实乘积。43 维算术证书由内核计算检验。此处的 $F,G∈V^2$ 指乘积张成，不能据此直接宣称每个元素都是一次乘积。
 
 [10-IG2](../StructureCompetition/Lean/Audit/ISOLATED_GAPS.zh.md) 对照 R/C ISOLATED-GAPS §§1–3 的规范化、判据、有界性与按指定次数的真实乘法。两族的联合漏点在且仅在 $|m-m_*|<1/2$ 时出现，等号属于真实读出。前 27 源四关通过。[10-IG3](../StructureCompetition/Lean/Audit/ISOLATED_GAPS.zh.md) 对应 §4，任意两步在 57 个普通系数中最多使用 56 个实标量，半代数投影和代数独立秩给出闭包零测。初始状态放开折叠等式，结论也控制严格遵守原条件的子集。
+
+[05-PK](Packing/README.zh.md) 对照 R/G SHIFT-DISPERSION 及 PROB-PACK 式 (1)、§§2、5。命名空间 `MultiplicationBudget.Packing.Scale`。对每个 $c<1$ 固定 $h≥12$，全体充分大的 $m$ 及 $r≥m^2-cm^2/\log_2m$，由无非零有理恒等式，`necessary` 取得未特化的原始分布及可延伸状态。`Law.powers` 对所有 $L≥C_h\log_2m$ 给独立和的单点概率上界 $m^{-2-3/(4h)}$，单次上界 $32h/m$。取 $g=\lfloor m/h\rfloor$。在 $m-g$ 步任意可达状态中，若其中超过 $r$ 的主元子集至少有 $a$ 个元素，$2a≤g$，且 $(m^2+4m+1-r)(1+3J)<a^2$，则 `unavoidable` 给出 $J$ 个不共端点的等差有序对。采用有限傅里叶核证明分散界。四关通过，独立抽样与自适应延伸之间的耦合另证。

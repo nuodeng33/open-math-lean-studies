@@ -83,3 +83,5 @@ python3 verify.py --jobs 3 --replay --report /tmp/mf25-lean-audit.json
 [第五章枢轴特化](Specialization/README.zh.md) 以已验证的核心为起点，158 个上游及 23 个本包模块另经严格重建、重放。共 246 项常量、181 项定理常量、93 项具名证明，仅依赖标准三公理子集。逐项记录 SHA-256 为 `5c2e7c472872c2b37370ad9b7488fb06a0a289c2494c156ad5377daa921e00b9`。见[独立数学校核](Audit/SPECIALIZATION_REFEREE.zh.md)和[盲审重建](Audit/SPECIALIZATION_BLIND.zh.md)。
 
 第二十三轮 10,127 项构建任务通过，1,136 个本地模块从各自的导入环境完整重放。6,546 项输出依赖标准三公理，14 项只依赖 propext 和 Quot.sound，2 项只依赖 propext 和 Classical.choice，7 项只依赖 propext，10 项无公理。本轮固定 PencilSelection 270、BinaryForms 283、IsolatedGaps 43 个业务源。导出入口与公理清单来自同一 Git 树，各独立复核范围见命题台账。
+
+[Packing](Packing/README.zh.md) 先从源码重建及重放 180 个上游模块，另验证本包 35 个模块。核对 398 个本地声明，321 个定理常量，154 条具名证明。独立重建的逐项报告 SHA-256 为 `94b34a88d0b8970342e93a16a8e1e2824d1919a1829892388f0cd00fcbf8af54`，原始记录和仓库文件逐项一致。另见[数学审查](Audit/PACKING_REFEREE.zh.md)与[盲审复现](Audit/PACKING_BLIND.zh.md)。
