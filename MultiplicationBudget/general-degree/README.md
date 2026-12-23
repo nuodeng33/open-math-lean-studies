@@ -27,6 +27,11 @@ gap has an endpoint of algebraic degree 17. Another family has a
 half-open gap. See the [independent double resultant](quartic_windows32_audit.py).
 These gaps apply only to the specified limiting programs.
 
+[A strict real fold](SQUARE-APEX-32.md) occurs at a rational label
+where both simplified six-product systems fail. The same label has
+[two other regular A parameters](SQUARE-APEX-WITNESS-32.md), certified
+in disjoint real boxes. The local fold does not obstruct those lifts.
+
 [Two odd coefficients at 32](ODD-EVEN-32.md) and
 [at 44](ODD-EVEN-44.md) give regular programs along all transverse
 arcs on the two quartic hypersurfaces outside their composition
