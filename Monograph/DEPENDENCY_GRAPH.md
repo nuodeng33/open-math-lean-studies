@@ -79,3 +79,5 @@
 第五章由 Variations 的任意子集能量界取得分离的主元组。Packing 的有限群特征标核给未特化前缀的独立和界，另一端由 Specialization 的可达状态及 CutRanks 的秩约束强制出现重复差值。两端的连接另见随机池论证。
 
 第五章 [Pools](Pools/README.zh.md) 接收 Packing 的原始分散界与 Specialization 的任意历史可达性。用重抽、碰撞矩和递归比较控制抽样，末两层四元组检验给同一次选择中的高位子集及差值限制。再用 Packing 的同差强制界得到有限参数障碍。
+
+第五章 [SharpLimits](SharpLimits/README.zh.md) 选取同时适用的层数、宽度和费用，联立 Packing 的分散估计与 Pools 的 `blocked`。高次数的统一有理关系给代数边界上界。真实程序下界来自 TaperedConstruction，结合 $d≤D$ 得精确首项和两边界之差的小量估计。

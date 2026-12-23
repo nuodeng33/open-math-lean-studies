@@ -87,3 +87,5 @@ python3 verify.py --jobs 3 --replay --report /tmp/mf25-lean-audit.json
 [Packing](Packing/README.zh.md) 先从源码重建及重放 180 个上游模块，另验证本包 35 个模块。核对 398 个本地声明，321 个定理常量，154 条具名证明。独立重建的逐项报告 SHA-256 为 `94b34a88d0b8970342e93a16a8e1e2824d1919a1829892388f0cd00fcbf8af54`，原始记录和仓库文件逐项一致。另见[数学审查](Audit/PACKING_REFEREE.zh.md)与[盲审复现](Audit/PACKING_BLIND.zh.md)。
 
 [Pools](Pools/README.zh.md) 从锁定核心重建、重放 214 个实际依赖及 33 个本包模块。核对本包 361 个常量，含 236 个定理常量、106 个具名证明，公理均在标准三项之内。逐项记录 SHA-256 为 `f5ebc5eb9143f82314d17e183030018bf597aaa3b9d7d0310ccd37f85d74c657`。见[数学审查](Audit/POOLS_REFEREE.zh.md)和[盲审复现](Audit/POOLS_BLIND.zh.md)。
+
+[SharpLimits](SharpLimits/README.zh.md) 以核验过的核心为起点，246 个依赖和 15 个本包模块独立重建重放。审查 168 项本地常量，其中定理常量 139 项、具名证明 59 条。仅标准三公理子集。逐项报告 SHA-256 为 `ef811a2d130d30c579a14e3ee7dc13d3f1616a764b77c2fedfd8cbe898cf8e22`。见[独立审查](Audit/SHARP_LIMITS_REFEREE.zh.md)和[盲审](Audit/SHARP_LIMITS_BLIND.zh.md)。
