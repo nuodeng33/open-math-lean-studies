@@ -45,6 +45,17 @@ integer arguments on 591 intervals. In an open neighborhood of
 each of these quartic shapes, the five coefficients through
 degree four can vary without restriction.
 
+[Real fold and exclusion in the seven-product limit](NIL-SECANT-44.md)
+finds a true loss of all nearby marked shapes. The
+[independent 39-variable proof](NIL-SECANT-44-CHECK.md) includes
+singular candidates and determines the side in ordinary polynomial
+coordinates locally. At another target [four independent folds](NIL-COMPENSATION-44.md)
+give every count from zero to ten in one shape neighborhood, even
+though a larger one still supplies three regular solutions. In the
+[five-position example](NIL-FIVE-44.md) the [collision curves](NIL-COLLISIONS-44.md)
+cut a transverse sphere into 62 regions. See [direct rank and
+incidence checks](NIL-PAIRS-44-CHECK.md).
+
 [Sharp six-product displacement](POINTWISE-32.md) gives the optimal
 one-point exponent $1/2$ on this power neighborhood, even with
 finitely many reference programs. At seven products
