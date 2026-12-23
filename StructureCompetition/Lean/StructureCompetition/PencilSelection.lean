@@ -1,6 +1,5 @@
 module
 
-public import StructureCompetition.PencilSelection.FiniteCover
-public import StructureCompetition.PencilSelection.GuardedSphere
+public import StructureCompetition.PencilSelection.OneDirection
 
-/-! Analytic pencils, obstructions for simultaneous readouts and the two-position penalty. -/
+/-! Analytic pencils, penalized readouts and an exact branch for the weak equations. -/

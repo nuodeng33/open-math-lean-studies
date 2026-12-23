@@ -221,3 +221,13 @@ $$
 [09-C14、09-C15](../StructureCompetition/Lean/Audit/BINARY_FORMS.zh.md) 对照 R/C BINARY-CODIM-ONE §§3–4。核对低次能量导数与邻域增益，合并单条非活动线排除。实临界线恰 $d$ 条时，通过整弧长度、三角乘积及交错得平衡非谐波型的 $(1-2(l/\sqrt d)^2)\log d≤16$ 和相应下极限 $1/\sqrt 2$。不调用局部极大全分类。
 
 [05-SP](Specialization/README.zh.md) 对照 R/G PROB-PACK §1。`MultiplicationBudget.Specialization.necessary` 在原模型上从无有理恒等式出发，给同一程序、独立系数点、全体子集估计和可延伸的枢轴状态。对每个可达 $D$ 先选非空 $F⊆D$，再对每个 $x∈F$ 选非空 $G_x⊆D$，两次丢弃的数量之和不超过本门费用。每个允许的 $y$ 都能把状态延伸到包含 $D$ 和 $x+y$ 的下一状态。切口反向乘子包含直接读出，前缀费用可保留。四关通过。
+
+[09-C16](../StructureCompetition/Lean/Audit/BINARY_FORMS.zh.md) 对照 R/C BINARY-CODIM-ONE §5。单位圆开弧单值延拓与有限采样 Poisson 估计给外部逆函数上界。保留平衡、非谐波和恰 $d$ 条临界射影线等相应条件，得 $\liminf l/\sqrt{d\log d}≥1/\pi$。此为条件下界，未推出相应极大元序列存在。独立[数学审查](../StructureCompetition/Lean/Audit/BINARY_CODIM_ONE_REFEREE.zh.md)及[盲审](../StructureCompetition/Lean/Audit/BINARY_FORMS_LOSS_BLIND.zh.md)通过。
+
+[09-A17、09-E18](../StructureCompetition/Lean/Audit/BINARY_FORMS.zh.md) 对照 R/C BINARY-ASYMPTOTIC §1、BINARY-EFFECTIVE §§1–2。从振幅权重、Harnack 下界和高频尾到主频限制，给出临界角集中与低频端矛盾。保留 $d≥10^6$ 和 $\beta≤1/48$ 的门槛。中间频率曲率估计另计。
+
+[10-PS9](../StructureCompetition/Lean/Audit/PENCIL_LINEAR.zh.md) 对照 R/G PAIR-OBSTRUCTION §6 式 (8)–(10)。先给定空间、次数后统一选线性比较常数。移动目标罚项的最坏值等于主图误差 $E_*$，满足 $E_7≤E_*≤C E_7$。固定目标的本质上确界只给下界与同时为零的判据。
+
+[10-PS10](../StructureCompetition/Lean/Audit/PENCIL_ONE.zh.md) 对照 R/G ONE-DIRECTION §1。对任意有界系数盒，充分负的同一参数尾段上，所有首一中心化 44 次目标具有实解析分解，且主铅笔中至少一个位置来自真实乘积。43 维算术证书由内核计算检验。此处的 $F,G∈V^2$ 指乘积张成，不能据此直接宣称每个元素都是一次乘积。
+
+[10-IG2](../StructureCompetition/Lean/Audit/ISOLATED_GAPS.zh.md) 对照 R/C ISOLATED-GAPS §§1–3 的规范化、判据、有界性与按指定次数的真实乘法。两族的联合漏点在且仅在 $|m-m_*|<1/2$ 时出现，等号属于真实读出。前 27 源四关通过。[10-IG3](../StructureCompetition/Lean/Audit/ISOLATED_GAPS.zh.md) 对应 §4，任意两步在 57 个普通系数中最多使用 56 个实标量，半代数投影和代数独立秩给出闭包零测。初始状态放开折叠等式，结论也控制严格遵守原条件的子集。

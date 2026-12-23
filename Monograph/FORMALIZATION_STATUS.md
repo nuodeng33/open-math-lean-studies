@@ -2,12 +2,12 @@
 
 本轮由 Grokbot 提交 ef465471 新建隔离工作树。十章尚未验收。从本仓库运行 `python3 -IB Monograph/verify_snapshot.py` 可核对当前 Git 提交的源码与验收记录，也可追加本地提交号或树对象。该检查只读取 Git 对象并核对摘要、依赖、模块及公理清单。Lean 的实际重建与导入重放仍按各包命令执行。先看 [命题台账](THEOREM_LEDGER.md)、[P2 分项表](../StructureCompetition/Lean/Audit/STATUS_SYMMETRIC.md)、[ABC 清单](ABC/README.md)、[增量稿](RESEARCH_DELTA.zh.md)。
 
-## WSL Ubuntu，2026-12-22，第二十二轮，平移矩阵与共同支撑、真实读出、余维一与孤立缺口前缀
+## WSL Ubuntu，2026-12-23，第二十三轮，主图误差、一方向解析解、临界线损失与任意两步延长
 
 - Lean 4.37.1，commit 6be762c4573d467cf3159beda61a8e74cc269a36。Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf，连同其他八个依赖核对实际 HEAD。
-- 空项目构建目录，复用锁定外部包及 Mathlib 官方缓存。默认目标 StructureCompetition、Audit、MonographABC，Audit 直接导入 AxiomsSymmetric、AxiomsExtensions、AxiomsCubic、AxiomsSpacing、AxiomsCubicArithmetic、AxiomsCubicTransition、AxiomsSharedReadout、AxiomsBinaryMode、AxiomsPencilSelection、AxiomsThreeShared、AxiomsMomentComparison、AxiomsBinaryForms、AxiomsRealProjection、AxiomsSemiGeometry、AxiomsTranslatedMatrices 和 AxiomsIsolatedGaps。979 个本项目模块通过构建和逐文件 --trust=0。内核从各模块导入环境重放 979 项成功，未从空内核重放全部外部依赖。
-- [逐文件原始公理清单](lean-audit.json) 中 P0、P1、P3 原审计、P2、ABC、P3 增量、三次族、网格、有理求解、相变、共享读出、双实输入、铅笔、嵌套族、二阶矩、二元型、实投影、半代数几何、平移矩阵、孤立缺口分别 39、53、52、498、38、283、344、95、76、242、201、433、1,424、172、341、1,004、138、171、157、32 条，合计 5,793 条。仅含标准三公理的子集。数量含辅助引理和定义。P2、P3 增量、三次族、网格、有理求解、相变、共享读出、双实输入、铅笔、嵌套族、二阶矩、二元型、实投影、半代数几何、平移矩阵与孤立缺口自动列举公开 theorem 和 lemma，其他组采用显式目标列表，仍需核对作者声明覆盖。独立第六章的七条条件引理已在下方的连接包内重新验证。
-- 新增 Lean.collectAxioms 对导入的全部本地常量逐一检查，含私有和生成项。共 14,100 项，其中内核标为 theorem 的常量 11,087 项。按模块的数量与公理并集见报告的 environment。扫描模块集合与逐源检查及重放集合完全相同。此统计不代表原稿命题数。
+- 空项目构建目录，复用锁定外部包及 Mathlib 官方缓存。默认目标 StructureCompetition、Audit、MonographABC，Audit 直接导入 AxiomsSymmetric、AxiomsExtensions、AxiomsCubic、AxiomsSpacing、AxiomsCubicArithmetic、AxiomsCubicTransition、AxiomsSharedReadout、AxiomsBinaryMode、AxiomsPencilSelection、AxiomsThreeShared、AxiomsMomentComparison、AxiomsBinaryForms、AxiomsRealProjection、AxiomsSemiGeometry、AxiomsTranslatedMatrices 和 AxiomsIsolatedGaps。1,136 个本项目模块通过构建和逐文件 --trust=0。内核从各模块导入环境重放 1,136 项成功，未从空内核重放全部外部依赖。
+- [逐文件原始公理清单](lean-audit.json) 中 P0、P1、P3 原审计、P2、ABC、P3 增量、三次族、网格、有理求解、相变、共享读出、双实输入、铅笔、嵌套族、二阶矩、二元型、实投影、半代数几何、平移矩阵、孤立缺口分别 39、53、52、498、38、283、344、95、76、242、201、433、1,604、172、341、1,353、138、171、157、289 条，合计 6,579 条。仅含标准三公理的子集。数量含辅助引理和定义。P2、P3 增量、三次族、网格、有理求解、相变、共享读出、双实输入、铅笔、嵌套族、二阶矩、二元型、实投影、半代数几何、平移矩阵与孤立缺口自动列举公开 theorem 和 lemma，其他组采用显式目标列表，仍需核对作者声明覆盖。独立第六章的七条条件引理已在下方的连接包内重新验证。
+- 新增 Lean.collectAxioms 对导入的全部本地常量逐一检查，含私有和生成项。共 15,979 项，其中内核标为 theorem 的常量 12,549 项。按模块的数量与公理并集见报告的 environment。扫描模块集合与逐源检查及重放集合完全相同。此统计不代表原稿命题数。
 - [第一章迁移](Legacy4371/README.zh.md) 在独立包中构建与重放 128 个模块，逐项打印 4,086 个常量的公理。[预算连接包](Legacy4371/Connections/README.zh.md) 另重放 18 个模块、456 个常量，含 7 个原有局部凸性引理。[33 维定量包](Refinements/README.zh.md) 另经 12 模块重放、241 个常量公理逐项比对。[系数子式](Minors/README.zh.md) 另经 8 模块重放及 782 个常量的逐项比对。历史声明与原稿定量证书的边界见 [迁移记录](MIGRATION_STATUS.md)。
 - [逐历史分类](Histories/README.zh.md) 重放 23 模块、447 个常量。[逐历史查询](HistoryIndex/README.zh.md) 另重放 10 模块、213 个常量。[原始图、射线与查询](Extensions/README.zh.md) 重放 8 模块、460 个常量。[首一 16 次构造](EvenAnchor/README.zh.md) 重放 8 模块、171 个常量。[Taylor32 补证](TaylorProofs/README.zh.md) 从三个上游包取 13 模块重新构建重放，另重建重放 9 个本包模块、核对 410 个常量。[34 权重数值与邻域](Chart34Exact/README.zh.md) 单独重建重放 4 个实际依赖与 10 个本包模块。[复同次稠密性](ComplexChart/README.zh.md) 从空目录重建重放 4 个实际依赖与 7 个本包模块，核对本包 124 个常量。各包都从固定核心出发，复验命令见各自说明。
 - 四个固定 Git 树、旧工程依赖图、ABC 清单均已复算。全书其余材料未据此认定通过。
@@ -81,3 +81,5 @@ python3 verify.py --jobs 3 --replay --report /tmp/mf25-lean-audit.json
 第二十二轮 9,703 项构建任务通过，979 个本地模块从各自的导入环境重放。5,766 项打印依赖标准三公理，11 项只依赖 propext 和 Quot.sound，7 项只依赖 propext，9 项无公理。本轮固定 PencilSelection 236、BinaryForms 199、TranslatedMatrices 30、IsolatedGaps 4 个业务源。导出清单和源码按同一 Git 树生成。独立审查只覆盖各自报告指明的范围。
 
 [第五章枢轴特化](Specialization/README.zh.md) 以已验证的核心为起点，158 个上游及 23 个本包模块另经严格重建、重放。共 246 项常量、181 项定理常量、93 项具名证明，仅依赖标准三公理子集。逐项记录 SHA-256 为 `5c2e7c472872c2b37370ad9b7488fb06a0a289c2494c156ad5377daa921e00b9`。见[独立数学校核](Audit/SPECIALIZATION_REFEREE.zh.md)和[盲审重建](Audit/SPECIALIZATION_BLIND.zh.md)。
+
+第二十三轮 10,127 项构建任务通过，1,136 个本地模块从各自的导入环境完整重放。6,546 项输出依赖标准三公理，14 项只依赖 propext 和 Quot.sound，2 项只依赖 propext 和 Classical.choice，7 项只依赖 propext，10 项无公理。本轮固定 PencilSelection 270、BinaryForms 283、IsolatedGaps 43 个业务源。导出入口与公理清单来自同一 Git 树，各独立复核范围见命题台账。

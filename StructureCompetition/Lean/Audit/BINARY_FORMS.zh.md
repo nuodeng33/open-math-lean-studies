@@ -222,3 +222,72 @@
  \left(1-2(l/\sqrt d)^2\right)\log d\le16.
 \]
 当 \(l>\sqrt d\) 时左侧已非正。由此 `balanced_sqrt_loss` 和 `local_sqrt_loss` 给 \(\liminf l/\sqrt d\ge1/\sqrt2\)。取扩展实值下极限，包含比值趋向正无穷的情形。全程未调用局部极大全分类以排除假设。§5 的外部逆函数估计 (10)、(11) 尚未包含。
+
+## 第十六批 40 个模块
+
+`DiskPolynomial, DiskDerivative, DoubledFrame, Slit, DiskEquation, CompactGraph, RatioDerivative, RatioImplicit, RatioCover, RatioBranches, RatioUniqueness, DiskSymmetry, RatioPotential, DiskCluster, BoundaryBranch, ClosedRatio, ArcParameter, RadialSlope, RadialLift, AngularRatio, Landing, LiftedArc, BoundarySlope, Subarcs, EdgeSamples, ProjectiveEdges, EdgeGrid, GridSamples, GridSpacing, RankedKernel, PairedPoisson, PoissonReadings, PoissonAverage, KernelLimits, TangentMesh, TangentLimit, ExteriorBound, MissingArcs, SmallTangent, LogarithmicLoss`。入口 `StructureCompetition.BinaryForms.LogarithmicLoss`。累计 239 份源清单 SHA-256 为 `58c96d2568d5fa2fc5c897ed806c053bf541cc10809f335a14cd147ec2cde7c9`。新增 40 次严格编译、169 项具名公理检查和 40 次逐模块重放均通过，累计 1173 条具名证明。
+
+**BINARY-CODIM-ONE §5 反演坐标。** 保留最高谐波的任意相位。把实角展开写成复多项式 \(H\)，使 \(H(e^{i\theta})=2e^{id\theta}P(\theta)\) 且 \(|H(0)|=a>0\)。角导数对应 \(K(z)=zH'(z)-dH(z)\)。\(K\) 非零且次数至多 \(2d\)，在已知临界方向的两倍共 \(2d\) 个单位圆点取零，故开盘内没有零点。令 \(z\) 与 \(q\) 为反演后的两个复变量，令 \(z=qT\)。求逆的方程化为
+\[
+ E(q,T)=H(qT)-(1+q^{2d})T^d=0.
+\]
+\(q=0\) 时方程保留有限极限 \(T^d=H(0)\)，无需预先选择最高系数的实相位。
+
+**全盘延拓。** 加上 \(|q|\le1, |qT|\le1\) 得紧图。\(|T|>2\) 时 \(|q|<1/2\)，方程及 \(H\) 在闭盘有界给 \(|T|\) 统一上界。对 \(0<|q|<1\)，\((1+q^{2d})/(2q^d)\) 避开实线段 \([-1,1]\)，故图中必有 \(|qT|<1\)。由 \(T\partial_T E=K(qT)\ne0\) 得图投影在开盘上局部同胚。紧性给覆盖，开盘单连通，故任一指定点的比值根均有单值延拓。局部隐函数使连续的解自动全纯。取一个分支 \(B\)，所有分支均为 \(\zeta B(\zeta q)\)，\(\zeta^d=1\)。\(B\) 偶，\(Z(q)=qB(q)\) 奇。对闭盘每点，可能的边界极限根有限。若有两个不同聚点，取到其中一点的距离，避开全部有限候选值而夹在两聚点距离之间。开盘与任意小球的交连通，介值定理给该距离，紧性给额外聚点，矛盾。故分支连续延到闭盘。
+
+**开弧提升。** \(U(q)=-\log|B(q)|\) 偶且调和，由 Schwarz 引理非负，且 \(U(0)=-\log(a)/d\)。每条整弧取递增匹配 \(P(y)=\cos(d\phi(y))\)，相位区间长 \(\pi/d\)。单位圆上 \(T=e^{iy}/e^{i\phi(y)}\) 是单根，开弧内 \(\phi'(y)>0\)。局部隐函数给的局部逆映射的径向对数模导数是 \(1/\phi'(y)>0\)，故从内侧足够近处其值落在开盘中。旋转分支只有有限个，沿径向取反复出现的一个，再由连续性得到圆上匹配。简单根的局部唯一性及开弧连通性使同一旋转适用于整条弧。将旋转吸收到相位中，`LiftedArc.slope` 给
+\[
+ \lim_{r\uparrow1}\frac{U(re^{i\phi(y)})}{1-r}=1/\phi'(y)-1 .
+\]
+\(Z\) 的奇性及原弧内部互不相交，保证提升区间模 \(\pi\) 也无内点重叠。
+
+**有限采样的 Poisson 估计。** 每个提升区间等分成 \(n\) 段，每段用中值定理取一点使 \(1/\phi'\) 恰为对应原弧子段与该段的长度比。于是 \(mn\) 个点的上述极限之和至多 \(n(d-m)\)。对任意积分角 \(\gamma\)，将样点移到其右侧半周期，整段随之平移。若 \(k\) 个样点距中心 \(\gamma+\pi/2\) 至多 \(x\)，各段左端落入长 \(2x+\pi/(dn)\) 的区间，彼此至少相隔 \(\pi/(dn)\)。故 \(2dnx\ge(k-2)\pi\)。
+
+在 \(0<r<\rho<1\) 用半径 \(\rho\) 上的 Poisson 公式，对互为对径的两个观测点取平均。核以中心距离 \(x\) 表示为
+\[
+ \frac{\rho^4-r^4}{(\rho^2-r^2)^2+(2\rho r\cos x)^2},
+\]
+在 \([0,\pi/2]\) 单调不减。先逐积分角按上述间距下界估计有限样点的核之和，再对非负 \(U\) 加权平均，常数部分恰乘以 \(U(0)\)。先令 \(\rho\uparrow1\)，再除以 \(1-r\) 并令 \(r\uparrow1\)。只对有限和逐项取极限，得
+\[
+ U(0)\sum_{j=1}^{mn-2}\sec^2(j\pi/(2dn))\le n(d-m).
+\]
+正切函数的导数给各段右端矩形下界，累加并令 \(n\to\infty\) 后，得到 \(\tan(m\pi/(2d))\,U(0)\le\pi(d-m)/(2d)\)。`CriticalFrame.exterior_upper` 对原框架 \(0<m<d\) 直接推出式 (10) 的上界，不需要平衡。`CriticalFrame.exterior_bound` 只在补上式 (10) 的下界时使用平衡和非谐波。这里的 \(d-m\) 就是原文的 \(r\)。
+
+**式 (11)。** 满弧数不超过活动线数，饱和必为谐波。对任一 \(0<b<1/\pi\)，假设 \(l\le b\sqrt{d\log d}\)，则 \(x=\pi(d-m)/(2d)>0\) 满足 \(dx^2\le(\pi b)^2\log d\)。取 \(1<\mu<1/(\pi b)^2\)，充分大的 \(d\) 有 \(x<\pi/2\) 且 \(\tan x\le\mu x\)。于是式 (10) 要求 \(\log d-1\le\mu(\pi b)^2\log d\)，矛盾。`balanced_log_loss` 与 `local_log_loss` 得 \(\liminf l/\sqrt{d\log d}\ge1/\pi\)，使用扩展实值下极限。此处不依赖局部极大总分类。
+
+## 第十七批 21 个模块
+
+`ModeAllowance, ModeShare, LargestShare, RelativeEnergy, DerivativePeak, CriticalModes, ModeCircle, HarnackLower, HarnackModes, ChooseScale, ModeTail, ModeHead, ExponentialLoss, BinomialPeak, EntropyWindow, LogThresholds, HighFrequency, EntropyGap, LowFrequency, CriticalExpense, Concentrated`。入口 `StructureCompetition.BinaryForms.Concentrated`。累计 260 份源清单 SHA-256 为 `7fe11baa591fcea9cde4f1bae38d440f430a741c91618cfa8032a1ebd70939f6`。新增 21 次严格编译、96 项具名公理检查和 21 次逐模块重放均通过，累计 1269 条具名证明。
+
+**BINARY-ASYMPTOTIC §1 和 BINARY-EFFECTIVE 式 (1)–(4)。** 以 \(\mu=M/2^{d-1}\) 表示归一化能量。提取平衡表示的 Fourier 系数，`FourierData.allowance` 给 \(e_j a_j=2|A_j|\le\mu\binom dj\)，振幅为绝对值，常数项的 \(e_j=2\)。`total_power` 给 \(\sum e_j a_j^2\le2\)。`Dominant` 取能量和式中最大的一项，`amplitude_lower` 与 `weight_window` 给 \(a_k\ge1/(d+1)\) 及 \(1/(d+1)\le\mu\binom dk\le2(d+1)\)。平衡给 \(M\ge1\)，尾部代价给 \(\mu\le a^2+2(1-a^2)/d\)。非谐波平衡在 \(d\ge8\) 时有 \(\mu\le3/d\)。实临界方向恰有 \(d\) 条且活动超过一半，必有一条两端活动的临界弧，因而 \(\max |G|\ge2/\pi\)。结合精确乘积给 \(a\ge1/(d\,2^d)\)，`CriticalFrame.rates` 控制两种对数率。
+
+**零指数率及高频端。** `criticalModes` 在 \(z=e^{2it}\) 取值 \(e^{idt}G(t)/d\)。它与第十六批 \(K\) 有 \(2d\,\mathrm{criticalModes}(z^2)=iK(z)\)，故开盘内无零点。边界模至多一，中心模 \(a/2\)。`harnack_disk` 用较小圆上的 Poisson 公式取得下界，再令圆半径趋于一。任意半径上的等距 \(d+1\) 点离散提取给出同样的系数模估计。特别在半径 \(1/4\) 有
+\[
+ a_j\le \frac{2d}{d-2j}\,4^j(a/2)^{3/5}\quad(2j<d).
+\]
+对 \(d\ge10^6\)，若 \(q=-\log\mu\le d/20\)，则 \(q>12\)。\(j\le q/3\) 时几何级数给振幅和至多 \(2e^{-0.13q}<1/2\)，故这些项贡献小于 \(\mu/2\)。令 \(j_0=\lfloor q/3\rfloor+1\)，有 \(48j_0\le d\)，由 \(\binom d{j_0}\ge48^{j_0}\) 得其余项贡献小于 \(\mu/4\)。`CriticalFrame.exponential_loss` 由此证明 \(q>d/20\)，直接排除零指数率。
+
+**熵估计与低频端的预备界。** 在二项分布参数 \(k/d\) 下直接比较相邻质量，证明第 \(k\) 项最大，给全部 \(0\le k\le d\) 的上下熵界。令 \(\beta=(d-2k)/d\)。高频端得 \(\log\binom dk>0.049d\)，由 \(\mathcal H(1/200)<0.032\) 推出 \(\beta<99/100\)。低频端对 \(I(\beta)=\log2-\mathcal H((1-\beta)/2)\) 用二阶导数证明 \(I(\beta)\le\beta^2/(2(1-\beta^2))\)。若 \(\beta\le1/48\)，`Dominant.low_energy` 给 \(\log(\pi dM/2)\le0.00026d\)。任取 \(|G(t)|\ge2/\pi\) 的角度，`CriticalFrame.expense` 对每个扇区半宽 \(x\in(0,\pi/2)\) 给偏离 \(t+\pi/2\) 至少 \(x\) 的临界线数乘 \(x^2/2\) 不超过 \(\log(\pi dM/2)\)。因此半宽 \(\pi/8\) 外的临界方向严格少于 \(d/280\)。这些定量引理均未使用局部极大总分类。低频端的最终矛盾和中间区间的曲率界尚待后续模块。
+
+## 第十八批 23 个模块
+
+`VerticalWindow, WindowDerivative, WindowValue, TestPlane, WindowPlane, SymmetricDifference, PlaneTests, Annihilation, RadialUpper, AbsolutePowers, DifferenceMVT, ProjectionMVT, ProjectionFactors, ProjectionLower, UnitGrid, GridCharts, GridProduct, GridWitness, MeanProjection, MeanDifferences, MeanCover, RadialLower, LowExclusion`。入口 `StructureCompetition.BinaryForms.LowExclusion`。累计 283 份源清单 SHA-256 为 `3fbc6c53bc0a793a0f3bceb61d2ed2766ba326a88f058b016b18b1fa29f87cff`。新增 23 次严格编译、84 项具名公理检查和 23 次逐模块重放均通过，累计 1353 条具名证明。
+
+**BINARY-EFFECTIVE §2 的低频矛盾。** 这里改用实平面上成对的中心差分处理奇偶两种次数，保留原稿的 \(d\ge10^6\) 与 \(\beta\le1/48\) 门槛。设 \(G=T'\)，取 \(|G(t)|\ge2/\pi\)，记半宽 \(\pi/8\) 的竖直扇区外全部临界角为 \(J\)，\(m=|J|\)。若 \(\log(\pi dM/2)\le0.00026d\)，则 \(280m<d\)。在 \([t+\pi/4-0.006,t+3\pi/4+0.006]\) 内，扇区内每个临界方向贡献的正弦因子至多 \(0.93\)。由乘积式有 \(|G|\le e^{-0.069d}\)。活动方向过半，窗内至少有一个活动方向。在距 \(z_0=e^{i(t+\pi/4)}\) 不超过 \(1/280\) 的实平面圆盘中，齐次型 \(F\) 与某个固定符号乘径向函数 \(I(z)=\|z\|^d\) 相差至多 \(2e^{-0.065d}\)。
+
+对每个 \(\alpha\in J\) 沿 \(v_\alpha=e^{i(\alpha+\pi/2)}/(2d)\) 施加两次 \(\Delta_v f(z)=(f(z+v)-f(z-v))/2\)，合成记为 \(D\)。总位移至多 \(m/d<1/280\)。平衡表示中扇区外的投影幂被精确消掉，余下每个投影模至多 \(0.93\)，质量为 \(M\)。`CriticalFrame.radial_upper` 得
+\[
+ |DI(z_0)|\le3e^{-0.065d}.
+\]
+
+**下界独立于二元型。** 对任意 \(m\) 个角度的列表和任意单位点 \(e^{it_0}\)，投影幂 \(f_s(z)=|\operatorname{Re}(ze^{-is})|^d\) 的差分在该点等于
+\[
+ \frac{(d)_{2m}}{(2d)^{2m}}
+ \prod_{\alpha\in J}\sin^2(s-\alpha)\, |\xi|^{d-2m},
+ \qquad |\xi-\cos(t_0-s)|\le 1/280 .
+\]
+`paired_power` 逐次用实中值定理，包括零投影及奇数次数时过零的情形。于是所有 \(s\) 都给非负差分。若 \(|s-t_0|\le0.08\) 且正弦乘积的模至少 \(100^{-m}\)，则 \(|\xi|\ge0.99\)，前面降阶乘与步长之比至少 \(4^{-2m}\)，故 \(Df_s(e^{it_0})\ge e^{-0.054d}\)。
+
+任意起始角 \(s\in[0,2\pi]\)，取 \(k=\lfloor64s\rfloor\le512\)，平移 \(t_0-1/16-k/64\)，再加 \(j/(8m)\)（\(0\le j\le m\)，\(m=0\) 单独处理）。这些点都在目标弧上。把各 \(\alpha\) 代表元取至 \(t_0\pm\pi/2\)，弧上距离不超过正弦绝对值的两倍。放大 \(8m\) 倍后，距离乘积来自单位网格上的首一多项式，其 \(m\) 阶前向差分为 \(m!\)，故有一点模至少 \(m!/2^m\ge(m/6)^m\)。还原尺度即得所需的乘积下界。
+
+对 \(513(m+1)\) 个平移的非负差分求和积分。每项角积分都等于 \(C_dDI(e^{it_0})\)，其中 \(C_d=\int_0^{2\pi}|\cos s|^d\,ds\in[0,2\pi]\)。点态和至少 \(e^{-0.054d}\)，而 \(513(m+1)\cdot3 e^{-0.065d}<e^{-0.054d}\)。这给 `radial_lower`，与上界矛盾。`CriticalFrame.heavy` 因而严格反转前述轻能量假设，再用上批的 `Dominant.low_energy` 得 `Dominant.low_excluded`。本论证不调用总分类，也无需另假设平衡表示的支撑等距。尚余中间频率的曲率估计。

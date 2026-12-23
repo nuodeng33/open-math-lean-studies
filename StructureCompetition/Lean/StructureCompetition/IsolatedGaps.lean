@@ -1,5 +1,5 @@
 module
 
-public import StructureCompetition.IsolatedGaps.Prefixes
+public import StructureCompetition.IsolatedGaps.Exception
 
-/-! Real prefixes and prescribed leading drops in the isolated gap comparison model. -/
+/-! Isolated normalized misses and thin arbitrary two-product continuations. -/

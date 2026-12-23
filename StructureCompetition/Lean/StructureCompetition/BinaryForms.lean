@@ -1,5 +1,5 @@
 module
 
-public import StructureCompetition.BinaryForms.SquareRootLoss
+public import StructureCompetition.BinaryForms.LowExclusion
 
-/-! Binary forms, sharp improvement rates, codimension one and Fourier weights. -/
+/-! Binary forms, sharp rates, codimension one and effective concentration bounds. -/
