@@ -114,7 +114,11 @@ static bool guards(Series *X, I *r, I *out) {
 #else
   out[1] = pos(X[0].a[0]) - X[0].variation() - r[0];
   out[2] = pos(X[4].a[0]) - X[4].variation() - r[4];
+#if defined(PURE_CENTER)
+  out[3] = UNIT;
+#else
   out[3] = pos(X[5].a[0]);
+#endif
   return out[1] > 0 && out[2] > 0 && out[3] > 0;
 #endif
 }

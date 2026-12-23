@@ -22,7 +22,7 @@ static I load_inputs(const I *x, const I *p, Series X[(N + 1)],
 #endif
   for (int i = 0; i < (N + 1); i++)
     X[i].a[0] = check(x[i]);
-#if defined(NIL_TARGET)
+#if defined(NIL_TARGET) || defined(PURE_CENTER)
   return !failed && x[FIXED] == 0;
 #else
   return !failed && x[FIXED] != 0;

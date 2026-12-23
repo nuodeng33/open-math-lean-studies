@@ -1,5 +1,9 @@
-// Slots 4i+k denote Z^i U^k, with U^4 = AA U^2 + BB U + CC.
-// NIL_TARGET sets U^4=0. Every input length here is 1 modulo 4.
+// Slots 4i+k denote Z^i U^k. By default U^4 = AA U^2 + BB U + CC.
+// PURE_CENTER adds Z to this right side. NIL_TARGET uses U^4=0.
+// The second factor always ends at an index divisible by four.
+#if defined(NIL_TARGET) && defined(PURE_CENTER)
+#error Choose only one table.
+#endif
 struct Poly {
   int n;
   Scalar a[D]{};
@@ -45,6 +49,9 @@ inline Poly mul(const Poly &a, const Poly &b) {
         o[k + 3] += v3;
         break;
       case 1:
+#if defined(PURE_CENTER)
+        o[k + 3] += v3;
+#endif
         o[k + 1] += v1;
         o[k + 2] += v2;
         o[k + 1] += AA * v3;
@@ -52,6 +59,10 @@ inline Poly mul(const Poly &a, const Poly &b) {
         o[k - 1] += CC * v3;
         break;
       case 2:
+#if defined(PURE_CENTER)
+        o[k + 2] += v2;
+        o[k + 3] += v3;
+#endif
         o[k + 1] += v1;
         o[k] += AA * v2 + BB * v3;
         o[k - 1] += BB * v2 + CC * v3;
@@ -60,6 +71,11 @@ inline Poly mul(const Poly &a, const Poly &b) {
         break;
       case 3:
         Scalar r = v1 + AA * v3;
+#if defined(PURE_CENTER)
+        o[k + 1] += r;
+        o[k + 2] += v2;
+        o[k + 3] += v3;
+#endif
         o[k - 3] += CC * r;
         o[k - 2] += BB * r + CC * v2;
         o[k - 1] += AA * r + BB * v2 + CC * v3;

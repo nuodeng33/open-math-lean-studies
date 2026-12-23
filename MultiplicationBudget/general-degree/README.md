@@ -7,6 +7,16 @@ Write $\Delta(m)=m^2-d(m)$. A lower bound on $\Delta$ is an obstruction to appro
 
 [六门与七门实稠密性的独立判定](STATUS-67.zh.md) is a short guide in Chinese.
 
+[Six products near every nontrivial centered quartic eighth power](PURE-CENTER-32.md)
+gives real analytic local sections at $Q^8+E$ whenever $Q\ne X^4$.
+Two integer proofs cover 7,368 closed squares and give an
+[explicit weighted neighborhood](PURE-RADIUS-32.md). At $X^{32}+E$
+itself [continuous local selection](LOW-SELECTION-67.md) is impossible,
+even though [sections from this restricted family](PURE-SECTION-32.md)
+can approach a single program there. The same seven ordinary direction
+coordinates [control exceptional directions for all moving quartics](PURE-UNIFORM-32.md).
+See also [the stronger scalar projection question](PURE-MOVING-32.md).
+
 [Three ordinary low coefficients](ORDINARY-356.md) gives regular
 exact programs at $X^n+aX^3+bX^5+cX^6+E$ for all nonzero triples
 at 32 and 44. In ordinary balls at the monomial centers the possible
