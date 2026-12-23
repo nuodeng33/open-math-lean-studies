@@ -7,6 +7,13 @@ Write $\Delta(m)=m^2-d(m)$. A lower bound on $\Delta$ is an obstruction to appro
 
 [六门与七门实稠密性的独立判定](STATUS-67.zh.md) is a short guide in Chinese.
 
+[Three ordinary low coefficients](ORDINARY-356.md) gives regular
+exact programs at $X^n+aX^3+bX^5+cX^6+E$ for all nonzero triples
+at 32 and 44. In ordinary balls at the monomial centers the possible
+missed fractions are $O(r^{7/25})$ and $O(r^{7/37})$. See the
+[physical verification and refined slice rates](ORDINARY-356-SLICES.md)
+and [quantifiers for unbounded families](CUBIC-PAIRS-AUDIT-67.md).
+
 [Two arbitrary cubic-layer slots](CUBIC-PAIRS-67.md) covers
 every pair of lower slots, even at unequal weights, on 313 and
 2,286 closed intervals at degrees 32 and 44. The ordinary programs
