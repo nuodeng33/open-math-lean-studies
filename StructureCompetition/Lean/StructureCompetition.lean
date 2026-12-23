@@ -25,3 +25,4 @@ public import StructureCompetition.RealProjection
 public import StructureCompetition.SemiGeometry
 public import StructureCompetition.TranslatedMatrices
 public import StructureCompetition.IsolatedGaps
+public import StructureCompetition.Angular

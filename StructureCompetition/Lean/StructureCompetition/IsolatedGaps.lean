@@ -1,5 +1,5 @@
 module
 
-public import StructureCompetition.IsolatedGaps.Exception
+public import StructureCompetition.IsolatedGaps.FullPromotion
 
-/-! Isolated normalized misses and thin arbitrary two-product continuations. -/
+/-! Independent error levels and an open image for actual adjoining products. -/

@@ -85,3 +85,5 @@
 第五章 [DiffuseObstruction](DiffuseObstruction/README.zh.md) 对指定卷积长度以有限频数逼近实权原子，再用 SharpLimits 的数值参数和 Pools 的比较得到有限阻碍。[RawDispersion](RawDispersion/README.zh.md) 从 Packing 的原始前缀分布取真实支撑，沿嵌套前缀保持两类质量上界。
 
 第五章从 Specialization 的特化记录经 ProjectiveSections 的剩余域输入线和共同微分秩进入 LocalFlags 的逐门收费，再由 RecordedFlags 给出指定原记录下的完整延伸。三者共享原程序的费用，不重复扣除普通费用和低位剔除费用。
+
+第九章由二元型的三段频率排除得到显式门槛，另从平面极角和真实开射线得到齐次映射的竞态条件。第十章以同一弱解、可修复方向和唯一真实位置相联，再由五门同次闭包的正距离给个体下界。孤立缺口从实投影的零测界接回原始折叠，式 (8) 的满秩证书与实逆函数定理给一步升阶开像。

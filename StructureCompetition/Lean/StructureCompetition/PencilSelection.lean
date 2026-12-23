@@ -1,5 +1,5 @@
 module
 
-public import StructureCompetition.PencilSelection.OneDirection
+public import StructureCompetition.PencilSelection.GenericSelection
 
-/-! Analytic pencils, penalized readouts and an exact branch for the weak equations. -/
+/-! From the common pencil to finite-exception generic selection. -/

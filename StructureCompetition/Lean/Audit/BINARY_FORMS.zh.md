@@ -291,3 +291,28 @@
 任意起始角 \(s\in[0,2\pi]\)，取 \(k=\lfloor64s\rfloor\le512\)，平移 \(t_0-1/16-k/64\)，再加 \(j/(8m)\)（\(0\le j\le m\)，\(m=0\) 单独处理）。这些点都在目标弧上。把各 \(\alpha\) 代表元取至 \(t_0\pm\pi/2\)，弧上距离不超过正弦绝对值的两倍。放大 \(8m\) 倍后，距离乘积来自单位网格上的首一多项式，其 \(m\) 阶前向差分为 \(m!\)，故有一点模至少 \(m!/2^m\ge(m/6)^m\)。还原尺度即得所需的乘积下界。
 
 对 \(513(m+1)\) 个平移的非负差分求和积分。每项角积分都等于 \(C_dDI(e^{it_0})\)，其中 \(C_d=\int_0^{2\pi}|\cos s|^d\,ds\in[0,2\pi]\)。点态和至少 \(e^{-0.054d}\)，而 \(513(m+1)\cdot3 e^{-0.065d}<e^{-0.054d}\)。这给 `radial_lower`，与上界矛盾。`CriticalFrame.heavy` 因而严格反转前述轻能量假设，再用上批的 `Dominant.low_energy` 得 `Dominant.low_excluded`。本论证不调用总分类，也无需另假设平衡表示的支撑等距。尚余中间频率的曲率估计。
+
+## 第十九批 14 个模块
+
+`LogChord, RadiusChord, RootsChord, CriticalChord, FrequencyPhase, PhaseGap, TiltWeights, TiltTerm, TiltBand, LogBand, CurvatureBudget, InteriorExclusion, Effective, Asymptotic`。入口 `StructureCompetition.BinaryForms.Asymptotic`。累计 297 份源清单 SHA-256 为 `b8bd689a8ea7b48762977fe36738e8d02b8be2d40889f228fd84acb0d2226bdb`。新增 14 次严格编译、50 项具名公理检查及 14 次逐模块重放通过，累计 1403 条具名证明。
+
+**BINARY-EFFECTIVE §3。** 用 \(s=\tanh\tau,\ r=(1-s)/(1+s)\)，在 \(|z|=1\) 处直接研究
+\[
+ F_z(s)=d\log(1+s)+\log|\mathrm{criticalModes}(rz)|,\qquad
+ \Psi(s)=d\log(1+s)+k\log r.
+\]
+第一个量等于原稿取角度最大值之前的量减 \(\log d\)。这样 \(s=1\) 直接落在多项式中心。临界多项式恰为 \(d\) 次，所有根 \(w\) 的模为一。按重数分解，用
+\[
+ (1+s)^2|rz-w|^2=|z-w|^2+s^2|z+w|^2
+\]
+和对数凹性得到每个因子关于 \(\log s\) 的支撑线。取 \(s=\beta/4,\beta,1\)，`mode_chord` 对同一角度逐根求和，权重为 \(-\log\beta\) 与 \(\log4\)。
+
+当 \(0<s\le\beta<1\)，对 \(j\le k\) 有 \(\binom dj r^j\le\binom dk r^k\)，其余项使用 Fourier 系数的统一上界。`log_band_upper` 给每个角度 \(F_z(s)\le\Psi(s)+2\log(d+1)\)。用角度极大点及离散系数提取，`log_band_lower` 给某个角度 \(F_z(s)\ge\Psi(s)+\log(\beta/(2(d+1)))\)。由能量界 \(F_z(1)\le\log M\le\Psi(\beta)+2\log(d+1)\)。其中 \(\Psi(\beta)=dI(\beta)\)，\(\Psi'(s)=d(\beta-s)/(1-s^2)\)。加上 \(d(\beta-s)^2/2\) 后在 \([\beta/4,\beta]\) 非减，所以 \(\Psi(\beta)-\Psi(\beta/4)\ge9d\beta^2/32\)。
+
+令 \(L=-\log\beta\)。在中间取达到下界的角度，另两端用对所有角度的上界，得到
+\[
+ L\frac{9d\beta^2}{32}\le (L+\log4)\log\frac{2(d+1)^3}{\beta}.
+\]
+当 \(1/48\le\beta\le99/100\)，右端严格小于 \((L+\log4)\,47d/10^6\)。以 \(1/4\) 为分界分别有 \(L+\log4\le2L\) 与 \(L+\log4\le140L\)。有理数精确比较产生两处矛盾，覆盖分界点及两端。
+
+**定理及依赖核对。** `Balanced.effective` 对 \(d\ge10^6\)、有 \(d\) 条临界线且接触过半的平衡型给出纯谐波结论。`LocalMaximum.effective` 保留原稿的临界线假设并从极大性取得接触数。`effective_ratio` 再用角导数实根定理去掉这一假设，配合常值情形和径向例外，并用 Fourier 能量估计直接证明谐波全局最优。`asymptotic_ratio` 由显式次数界推出 BINARY-ASYMPTOTIC 的充分大次数分类，采用定量证明，没有另行形式化原稿的子列极限推导。在私有编译环境中从该入口跟踪型别与证明项对本包声明的依赖，共 1108 个，包含 `Dominant.high_excluded`、`low_excluded`、`interior_excluded`。在 `Classification` 模块中只用 `Harmonic`、`RadialPoint` 两个定义及 `radial_class` 和它的辅助项，未用 `local_iff`、`LocalMaximum.is_wave`、`GlobalMaximum.is_wave`、`ratio_classification` 或 `wave_global`。

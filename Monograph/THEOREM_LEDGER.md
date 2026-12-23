@@ -243,3 +243,11 @@ $$
 [05-RD](RawDispersion/README.zh.md) 对照 R/G SHIFT-DISPERSION 式 (1)。`MultiplicationBudget.RawDispersion.arbitrary` 对给定 $c<1,ε>0$ 选 $0<γ<\min(1,ε)$ 及三个正常数。对所有充分大的 $n$、任意满足独立系数及 $(n^2+5n+1-r)\log_2 n≤cn^2$ 预算的无冗余程序，得到第 $\lfloor(1-γ)n\rfloor$ 个前缀的正次数分布，满足两类原子界。`uniform` 允许同一分布用于一个区间中全部切口。[第三关](Audit/RAW_DISPERSION_REFEREE.zh.md)和[第四关](Audit/RAW_DISPERSION_BLIND.zh.md)通过。
 
 [05-PJ、05-LF、05-RF](RecordedFlags/README.zh.md) 对照 R/G LOCAL-FLAG、PROB-PACK §1 及 ENERGY 的单门估计。`MultiplicationBudget.ProjectiveSections.ordinary_pair` 在保留给定前缀的特化中给出 $2|D|≤c_i+\operatorname{rank}(dx',dy')+2$。[LocalFlags](LocalFlags/README.zh.md) 的 `local_flag` 将高行和无法抵消的缺行计为 $ℓ$。`RecordedFlags.recorded` 在原始程序指定时刻和给定估值记录上同时得到普通选择、两级剔除上限 $p,q$，满足 $ℓ+p+q≤c_i$。第二次剔除集合可依赖首项。每一个保留的输入对有完整延伸，后续新枢轴允许改变。三包通过四关。
+
+[09-E19](../StructureCompetition/Lean/Audit/BINARY_FORMS.zh.md) 对照 R/C BINARY-EFFECTIVE §3 和 BINARY-ASYMPTOTIC。中间区间的严格曲率界与两端排除合并，`StructureCompetition.BinaryForms.effective_ratio` 得到 $d≥10^6$ 的有效分类，`asymptotic_ratio` 随之成立。已对照[独立数学核对](../StructureCompetition/Lean/Audit/BINARY_FORMS_RATES_REFEREE.zh.md)与[独立重建](../StructureCompetition/Lean/Audit/BINARY_FORMS_EFFECTIVE_BLIND.zh.md)。子列极限的原证明路线未另行逐步转写。
+
+[09-AN1 至 09-AN5](../StructureCompetition/Lean/Audit/ANGULAR.zh.md) 对照 R/C ANGULAR。由适当齐次满射取得辐角提升，判定输入点的开性、最大开限制与非平凡竞态的最低次数，覆盖闭扇形和六次例的转折角。止于 `ExactAngle`。分块代价与欧氏误差留至后续轮。
+
+[10-PS11](../StructureCompetition/Lean/Audit/PENCIL_TARGET.zh.md)、[10-PS12](../StructureCompetition/Lean/Audit/PENCIL_UNIQUE.zh.md) 和 [10-PS13](../StructureCompetition/Lean/Audit/PENCIL_GENERIC.zh.md) 对照 R/G PENCIL-SELECTION。在每个中心首一实 44 次目标上，`one_pair_every_direction` 先选同一弱分解，此后任意方向可保留整个组合、两因子的高位和任意指定的分离下界。`pencil_selection` 给原平面唯一的真实位置与整体代价。`generic_individual_and_shared` 对一般目标给八维空间中单独最坏代价六、整体代价七。不能据单独实现把两个真实读出放进同一六门程序。
+
+[10-IG4 至 10-IG6](../StructureCompetition/Lean/Audit/ISOLATED_GAPS.zh.md) 对照 R/C ISOLATED-GAPS §§2–6。对严格的基本折叠模型和加入任意头部、斜率的联合模型恢复普通变量与误差。零误差当且仅当 $|m-m_*|≥1/2$。式 (8) 的四个整数证书由内核检验。44 到 56 次的实际一步延伸有 57 维普通开像。式 (9) 添加的真实程序族另计。

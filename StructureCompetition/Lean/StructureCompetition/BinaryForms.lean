@@ -1,5 +1,5 @@
 module
 
-public import StructureCompetition.BinaryForms.LowExclusion
+public import StructureCompetition.BinaryForms.Asymptotic
 
-/-! Binary forms, sharp rates, codimension one and effective concentration bounds. -/
+/-! Binary forms, the critical-line deficit and quantitative classification. -/
