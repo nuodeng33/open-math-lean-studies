@@ -17,6 +17,14 @@ can approach a single program there. The same seven ordinary direction
 coordinates [control exceptional directions for all moving quartics](PURE-UNIFORM-32.md).
 See also [the stronger scalar projection question](PURE-MOVING-32.md).
 
+[Sharp six-product displacement](POINTWISE-32.md) gives the optimal
+one-point exponent $1/2$ on this power neighborhood, even with
+finitely many reference programs. At seven products
+[three sharp rates for weight growth](HEIGHT-SLICES-44.md) hold in
+regular regions of normalized directions, including all six signed
+model directions certified by [rational tests](height_axes44.py).
+These estimates allow arbitrary changes of program with the target.
+
 [Three ordinary low coefficients](ORDINARY-356.md) gives regular
 exact programs at $X^n+aX^3+bX^5+cX^6+E$ for all nonzero triples
 at 32 and 44. In ordinary balls at the monomial centers the possible
