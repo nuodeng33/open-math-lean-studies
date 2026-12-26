@@ -108,6 +108,17 @@ def main(repo):
             reject(r.validate_method, evidence, key, dict(group, checker_object="0"*64), buf)
             count += 9
             break
+    if "QuarterRankHead" in meta["modules"]:
+        key = "SecondPoleOpenAudit1ba779aab29f"
+        buf = r.normalized(evidence / "Audits" / (key + ".txt")).decode()
+        counts = meta["audits"][key]["counts"]
+        if r.SEVENTH in r.validate_audit(buf, counts) or r.SEVENTH in meta["claims"]:
+            raise ValueError("shared equation attributed to one client")
+        for bad in (buf + "\n", buf.replace(r.SEVENTH, r.SEVENTH + "0"),
+                    buf.replace("QuarterRankRowsM", "QuarterRankRowsX"),
+                    buf.replace('"line":null', '"line":50')):
+            reject(r.validate_audit, bad, counts)
+            count += 1
     for module,(key,_) in r.EQUATION_CLIENTS.items():
         if module not in meta["modules"]:
             continue

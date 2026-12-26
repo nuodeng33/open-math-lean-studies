@@ -67,6 +67,12 @@ def clean(text, name):
                           text), name)
 
 
+# Both row files unfold the same definition in QuarterRankModel. The shared
+# client QuarterRankHead imports both. Keep both generated equation records.
+SEVENTH = "MultiplicationBudget.BReflection.QuarterRank.seventh.eq_1"
+SEVENTH_DIGEST = "81e760207d13092a8bd7b229750545f617e85ce127e813abaf3d0711a5b1e923"
+
+
 def validate_audit(text, counts):
     clean(text, "audit")
     labels = re.findall(r"^MODULE (\S+) (\d+)$", text, re.M)
@@ -81,8 +87,14 @@ def validate_audit(text, counts):
     # Some imports synthesize an equation theorem for a common definition
     # independently. Only unnamed source locations on these rows may recur.
     repeated = {n for n,c in named.items() if c > 1}
+    if SEVENTH in named or {"QuarterRankRowsM", "QuarterRankRowsH"} <= counts.keys():
+        pair = [x for x in entries if x["name"] == SEVENTH]
+        require(digest(text.encode()) == SEVENTH_DIGEST and len(pair) == 2 and
+                {x["module"] for x in pair} == {"QuarterRankRowsM", "QuarterRankRowsH"} and
+                all(x.get("theorem") is True and "line" in x and x["line"] is None
+                    and x["axioms"] == ["propext"] for x in pair), "seventh equation")
     for d in entries:
-        if d["name"] in repeated:
+        if d["name"] in repeated and d["name"] != SEVENTH:
             require(d["module"].startswith("FirstRank.") and d["theorem"] is True
                     and "line" in d and d["line"] is None and d["axioms"] == ["propext"]
                     and re.fullmatch(r"MultiplicationBudget\.BReflection\.FirstRank\.row(?:[0-9]|1[0-3])\.eq_1",

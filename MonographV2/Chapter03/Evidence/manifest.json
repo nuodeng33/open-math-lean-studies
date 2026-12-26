@@ -61,7 +61,10 @@
     "SecondPoleLinkPlaneRank",
     "SecondPoleLinkSlope",
     "FirstSliceTrace019D",
-    "FirstSliceTrace019F"
+    "FirstSliceTrace019F",
+    "FirstPoleEscape",
+    "FirstSliceSeventeen019",
+    "SecondPoleLinkOpenRows"
   ],
   "claims": {
     "MF25.ReflectionSixthPacket.RatJet.secondIdealCheck_preserve": {
@@ -4131,6 +4134,310 @@
     },
     "MultiplicationBudget.BReflection.TransferWide.System019.ExactPrefix.p35": {
       "module": "FirstSliceTrace019F",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BCoordAlgebra.localArtinLength_eq": {
+      "module": "OriginalLocalLength",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BCoordAlgebra.weightedLocalLength_eq": {
+      "module": "OriginalLocalLength",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.semilinear_mass_parity": {
+      "module": "SemilinearMass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.regular_reflection": {
+      "module": "FirstPoleSubset",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.part_parity": {
+      "module": "FirstPoleSubset",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.escaping_parity": {
+      "module": "FirstPoleEscape",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.sum_pole_parity": {
+      "module": "FirstPoleEscape",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.value_ne": {
+      "module": "FirstSliceNorm019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.value_coeff": {
+      "module": "FirstSliceNorm019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.four_factors": {
+      "module": "FirstSliceNorm019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.value_eval": {
+      "module": "FirstSliceNorm019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.value_degree": {
+      "module": "FirstSliceNorm019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.pair_factor": {
+      "module": "FirstSliceNorm019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.distinct_samples": {
+      "module": "FirstSliceSeventeen019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.no_norm_point": {
+      "module": "FirstSliceSeventeen019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.test_inclusion": {
+      "module": "FirstSliceSeventeen019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.Universal.seventeen": {
+      "module": "FirstSliceSeventeen019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.norm_equivalence": {
+      "module": "FirstSliceSeventeen019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.solveV_rel": {
+      "module": "SecondPoleLinkOpenRows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.mono4": {
+      "module": "SecondPoleLinkOpenRows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.solveB_rel": {
+      "module": "SecondPoleLinkOpenRows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.solveG_rel": {
+      "module": "SecondPoleLinkOpenRows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.mixed3": {
+      "module": "SecondPoleLinkOpenRows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.solveV_mem": {
+      "module": "SecondPoleLinkOpenRows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.solveG_mem": {
+      "module": "SecondPoleLinkOpenRows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.mixed4": {
+      "module": "SecondPoleLinkOpenRows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.solveB_mem": {
+      "module": "SecondPoleLinkOpenRows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.solveU_mem": {
+      "module": "SecondPoleLinkOpenRows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.open_response": {
+      "module": "SecondPoleLinkOpenRows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.mono1": {
+      "module": "SecondPoleLinkOpenRows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.mixed1": {
+      "module": "SecondPoleLinkOpenRows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.solveD_rel": {
+      "module": "SecondPoleLinkOpenRows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.solve_axes": {
+      "module": "SecondPoleLinkOpenRows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.mono2": {
+      "module": "SecondPoleLinkOpenRows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.separate": {
+      "module": "SecondPoleLinkOpenRows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.mixed2": {
+      "module": "SecondPoleLinkOpenRows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.solveD_mem": {
+      "module": "SecondPoleLinkOpenRows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.solveU_rel": {
+      "module": "SecondPoleLinkOpenRows",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -11345,6 +11652,431 @@
       "imports_checked": {
         "FirstSliceTrace019E": "be05416bd9911ff45fba6aa96a1f7a07b6f4080bd3cf00350705481bec9f1ddb"
       }
+    },
+    "BRawMapFrames": {
+      "source": "360eee73ed2238abf5aca6d49d517202ad69fbddd0aaea47797c0cc357461a5c",
+      "root": "here",
+      "compiled_source": "360eee73ed2238abf5aca6d49d517202ad69fbddd0aaea47797c0cc357461a5c",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "5efa3b071bbf66696789889dfd3714d019f83a83189f8d1b0b3cb49392785640",
+      "imports": [
+        "BRowNaturalFull"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BRawRing.Data.slide_map' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "b9f7247e6f6000a9762934ddbf481776d8f3716ca304e55a6ff740eddf0f31c1",
+      "imports_checked": {
+        "BRowNaturalFull": "0056fa85616c03dfaa980125d40b6b4ef0ee70fb22c5f3143359df0991ffdf29"
+      }
+    },
+    "BRawMapAction": {
+      "source": "3e7306714cd82edaf44e495f02792653c24097cec0cbbbe6f1be476b25771837",
+      "root": "here",
+      "compiled_source": "3e7306714cd82edaf44e495f02792653c24097cec0cbbbe6f1be476b25771837",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "74f9801c692ac97a6e552eadfa19642e144c21e1de116d4778adac8a6eee0948",
+      "imports": [
+        "BRawMapFrames"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BRawRing.action_map' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BRawRing.rawFiber_map' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "c7da89e44b4d4282fd0d9789cae2731d017922ccbe0a53766e8359a3c87757ba",
+      "imports_checked": {
+        "BRawMapFrames": "5efa3b071bbf66696789889dfd3714d019f83a83189f8d1b0b3cb49392785640"
+      }
+    },
+    "BRingNatural": {
+      "source": "fcc7509db7a13825763b12664fe5b4b5bd139eaedcb0d122ca1f4321fa58c55c",
+      "root": "here",
+      "compiled_source": "fcc7509db7a13825763b12664fe5b4b5bd139eaedcb0d122ca1f4321fa58c55c",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "a5554b3bc38ca406d6e27ed98b876b5f4e3529a58578c938569e497db42f3130",
+      "imports": [
+        "BRawMapAction"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BOrderedRing.forwardLabels_map' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BOrderedRing.inverseLabels_map' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "d6c1ea991b588f38b8bd122e0c82255e00a928a3a5e2c6013da23e66249c5962",
+      "imports_checked": {
+        "BRawMapAction": "74f9801c692ac97a6e552eadfa19642e144c21e1de116d4778adac8a6eee0948"
+      }
+    },
+    "BRowNaturalFiber": {
+      "source": "e05919d03594cd6d3b42e918791dd7919c359f1cb293b7ab55015854b7536ad4",
+      "root": "here",
+      "compiled_source": "e05919d03594cd6d3b42e918791dd7919c359f1cb293b7ab55015854b7536ad4",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "7ed16718614c14d87ba4ddd04ae2953aa0ab61a7c5733f6b0fe6f74e0de773d9",
+      "imports": [
+        "BRingNatural"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BRowBridge.extract_map_on_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "8722c1349f8b763d67b9fbc055317bf535905347b2cf551dbf2fd62047911d30",
+      "imports_checked": {
+        "BRingNatural": "a5554b3bc38ca406d6e27ed98b876b5f4e3529a58578c938569e497db42f3130"
+      }
+    },
+    "BRawLocalMaps": {
+      "source": "21ae5c288f000d76977fdff5a64e966774781d156dc9712ea273bdf4562b3001",
+      "root": "here",
+      "compiled_source": "21ae5c288f000d76977fdff5a64e966774781d156dc9712ea273bdf4562b3001",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "3d5953107e9b5ff25ebc2302e05db9f554457ab651b749bc541bf74b585efe5a",
+      "imports": [
+        "BRowNaturalFiber"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BRawRing.mapLocalizedRaw' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BRawRing.mapLocalizedRows' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "27401317828bbd2d6a7b5273e7a3fb2d302a91293092bc2417f5b506b57e3fa7",
+      "imports_checked": {
+        "BRowNaturalFiber": "7ed16718614c14d87ba4ddd04ae2953aa0ab61a7c5733f6b0fe6f74e0de773d9"
+      }
+    },
+    "BRawNaturalFiber": {
+      "source": "38487710e9914b7d758bfe3d146dc5bf3bd076d91646006616e49e4ad8230050",
+      "root": "here",
+      "compiled_source": "38487710e9914b7d758bfe3d146dc5bf3bd076d91646006616e49e4ad8230050",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "aaca62ff5c5aa39f619483bb4253b4b5f4f54d323f05e2e8ed0bc1694eea53d0",
+      "imports": [
+        "BRawLocalMaps"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BRawRing.mapLocalizedRaw' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BRawRing.mapLocalizedRows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BRawRing.fullEleven_natural' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "003ef6678de925d243b1cabb99e9f9ac7eb77b74af2b2598f85b24b3e83a89a9",
+      "imports_checked": {
+        "BRawLocalMaps": "3d5953107e9b5ff25ebc2302e05db9f554457ab651b749bc541bf74b585efe5a"
+      }
+    },
+    "PresentedPoints": {
+      "source": "ff2067ee8f29fb6a0ef2b9af80afab1b5ac238138280ccacc29602229b261617",
+      "root": "here",
+      "compiled_source": "ff2067ee8f29fb6a0ef2b9af80afab1b5ac238138280ccacc29602229b261617",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "0453ff9641d45663d052f865c1708b2320d830f9b7dcbdf10912335788f69d75",
+      "imports": [
+        "BRawNaturalFiber",
+        "Mathlib.RingTheory.Ideal.Quotient.Operations",
+        "Mathlib.RingTheory.Length"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.PresentedPoints.pointEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.PresentedPoints.nontrivial_of_point' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "1919b20736765f666b4eb5ed3a7cc024470f10f14f5b4230efb65bef3b2c7fd1",
+      "imports_checked": {
+        "BRawNaturalFiber": "aaca62ff5c5aa39f619483bb4253b4b5f4f54d323f05e2e8ed0bc1694eea53d0"
+      }
+    },
+    "OriginalPresentations": {
+      "source": "b726c53b7b5937f991c3f40a7e6b64d011172ae5b5792c88de009ba344a40057",
+      "root": "here",
+      "compiled_source": "b726c53b7b5937f991c3f40a7e6b64d011172ae5b5792c88de009ba344a40057",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "11f2c87b9508666ddca0d6c09eba2b3d0e92fff7e915bcfb5ef9b421bfcd5cc9",
+      "imports": [
+        "PresentedPoints"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BCoordAlgebra.affinePointEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BCoordAlgebra.elevenPointEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "2e794327d9aabc32bd75ff2185d8d437d4858edc1b87d1fbd093fc3196404f37",
+      "imports_checked": {
+        "PresentedPoints": "0453ff9641d45663d052f865c1708b2320d830f9b7dcbdf10912335788f69d75"
+      }
+    },
+    "OriginalPointMaps": {
+      "source": "7edd9666e3f66480a1291440d06bd22a810b9f0c3b560e173a9aa9cbfe46e42d",
+      "root": "here",
+      "compiled_source": "7edd9666e3f66480a1291440d06bd22a810b9f0c3b560e173a9aa9cbfe46e42d",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "9b789579581eac16e47071468bf9eadbfee1ae23a33c61709042f20ac1c2f311",
+      "imports": [
+        "OriginalPresentations"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BCoordAlgebra.toRows_natural' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BCoordAlgebra.toAffine_natural' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "e2eeb61ba311915c0285d8a2af7abd1f361977ecd8b371a291c8d825f0e80423",
+      "imports_checked": {
+        "OriginalPresentations": "11f2c87b9508666ddca0d6c09eba2b3d0e92fff7e915bcfb5ef9b421bfcd5cc9"
+      }
+    },
+    "OriginalQuotientIso": {
+      "source": "835637aa6007cdfabbdec66e67ab739fe905322771f8fc336daa1093509bfd6f",
+      "root": "here",
+      "compiled_source": "835637aa6007cdfabbdec66e67ab739fe905322771f8fc336daa1093509bfd6f",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "29248dff5a23a9cbec6a7723dac70bb6c0292a6a371fee5f4489ed7984ec911f",
+      "imports": [
+        "OriginalPointMaps"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BCoordAlgebra.originalQuotientIso' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BCoordAlgebra.original_length_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "640263a53aa320cf8f870071f35367fcfefec89d974931eb6e8f868222390123",
+      "imports_checked": {
+        "OriginalPointMaps": "9b789579581eac16e47071468bf9eadbfee1ae23a33c61709042f20ac1c2f311"
+      }
+    },
+    "OriginalLocalLength": {
+      "source": "06faf3298fe58a572842e8764a587d5ffd033c0d2b734d175bbd0ef8cd5c1d2c",
+      "root": "here",
+      "compiled_source": "06faf3298fe58a572842e8764a587d5ffd033c0d2b734d175bbd0ef8cd5c1d2c",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "b9e655ee0bf32dbe356c674d56c827bf93c82bc30299e923a1a0132d5328a130",
+      "imports": [
+        "OriginalQuotientIso",
+        "Mathlib.RingTheory.Localization.AtPrime.Basic"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BCoordAlgebra.originalLocalIso' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BCoordAlgebra.weightedLocalLength_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BCoordAlgebra.localArtinLength_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "4366d7a4a8b671e443b8410a7b2dda4218ac432442a6d6045ae887dfca223b1b",
+      "imports_checked": {
+        "OriginalQuotientIso": "29248dff5a23a9cbec6a7723dac70bb6c0292a6a371fee5f4489ed7984ec911f"
+      }
+    },
+    "SemilinearPrime": {
+      "source": "334c756165a3948e4ba84b8b83ac10bb97818481b432cde3a33abec7d5c0781a",
+      "root": "here",
+      "compiled_source": "334c756165a3948e4ba84b8b83ac10bb97818481b432cde3a33abec7d5c0781a",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "20a01c60dcd140be6f1b5002b07a0718da82e9cd40d77b949946edd404943092",
+      "imports": [
+        "OriginalLocalLength",
+        "BReflection.InvolutionParity"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.Semilinear.primeAction_involutive' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.ramification_preserved' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "d5b8c05dd641a91272c4611c02a2ed10166e6b24fc213d863ae460afd0efb526",
+      "imports_checked": {
+        "OriginalLocalLength": "b9e655ee0bf32dbe356c674d56c827bf93c82bc30299e923a1a0132d5328a130",
+        "BReflection.InvolutionParity": "4904ef2016565d219ccc8aa668180778d93de46934b76b71578d1e2e9609b2bf"
+      }
+    },
+    "SemilinearResidue": {
+      "source": "1b46d6df6e59045f7b299b823536e3b0d22b2eba2b82528c3f74e56aba8eb99a",
+      "root": "here",
+      "compiled_source": "1b46d6df6e59045f7b299b823536e3b0d22b2eba2b82528c3f74e56aba8eb99a",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "5a1671aa2d933dcac2d77a63144df0c904cc6d5701ef3ef454868faaec49d93e",
+      "imports": [
+        "SemilinearPrime",
+        "Mathlib.RingTheory.Finiteness.Quotient"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.Semilinear.residueEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.inertia_preserved' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.fixed_nontrivial_even' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "2b874d6ab4e652c25f42ffebbf509c7b428a4bf521f86c2c8895b3ba3a73fec0",
+      "imports_checked": {
+        "SemilinearPrime": "20a01c60dcd140be6f1b5002b07a0718da82e9cd40d77b949946edd404943092"
+      }
+    },
+    "SemilinearMass": {
+      "source": "e2d3c2281ea7b796c1489d9269b89d50ea97fb04eea798df01af9d2c2ab97591",
+      "root": "here",
+      "compiled_source": "e2d3c2281ea7b796c1489d9269b89d50ea97fb04eea798df01af9d2c2ab97591",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "d122f91b404bb2fa723dc4ded5c51f58db2a99b669ca243967a1c6c8a6535036",
+      "imports": [
+        "SemilinearResidue"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.Semilinear.semilinear_mass_parity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "b33035c7fafbd5e9a2c56cc1d35c6e788d0a80569fb3df8e6e31911a499666bc",
+      "imports_checked": {
+        "SemilinearResidue": "5a1671aa2d933dcac2d77a63144df0c904cc6d5701ef3ef454868faaec49d93e"
+      }
+    },
+    "FirstPoleSubset": {
+      "source": "822bb4e4d56381767b0b2b52245377900a3172bfc7b1795007ed56239cc8a585",
+      "root": "here",
+      "compiled_source": "822bb4e4d56381767b0b2b52245377900a3172bfc7b1795007ed56239cc8a585",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "93d26c92663a213d61e37bd6fc9380d133ac80b2d364fe479a883eb79c4ed09b",
+      "imports": [
+        "SemilinearMass",
+        "FirstPoleTransport"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.part_parity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.regular_reflection' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "bd2e933511a16c43d0a6ef81765be734c3c0ab6d1f1bc43f97eaf87b826405ba",
+      "imports_checked": {
+        "SemilinearMass": "d122f91b404bb2fa723dc4ded5c51f58db2a99b669ca243967a1c6c8a6535036",
+        "FirstPoleTransport": "b21b1aaeef64a06af67b24d506023a98a7ca17a786bab18963bed3620d2c405e"
+      }
+    },
+    "FirstPoleEscape": {
+      "source": "45b11b5775d54896a877e5480ebbe0da67232ed0758118f958fa88570334fd1d",
+      "root": "here",
+      "compiled_source": "45b11b5775d54896a877e5480ebbe0da67232ed0758118f958fa88570334fd1d",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "7d45a0433d2dec2e5f864585c392f4debd4cfb732d80e39734186563fdba19d4",
+      "imports": [
+        "FirstPoleRegular",
+        "FirstPoleSubset"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.sum_pole_parity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.escaping_parity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "14410bebcd7031c6100c5dbf3d253c949b88ca9263a3768bc220fc070ebf32ce",
+      "imports_checked": {
+        "FirstPoleRegular": "13bcd17f8ba1460e842306f70f9ccaf065f6db7b810aac61764de3ae8b4811b7",
+        "FirstPoleSubset": "93d26c92663a213d61e37bd6fc9380d133ac80b2d364fe479a883eb79c4ed09b"
+      }
+    },
+    "FirstSliceNorm019": {
+      "source": "e8709c0f74bb45e37017fd9f9c111d81ef24d0efeadc73ce60e5a8ba1abdb496",
+      "root": "here",
+      "compiled_source": "e8709c0f74bb45e37017fd9f9c111d81ef24d0efeadc73ce60e5a8ba1abdb496",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "e9dd7d461e765d1ddb0bc7d43b4b55d762bcf7a6cec9dbae0dd24bdbc59a48c2",
+      "imports": [
+        "FirstSliceSmall019"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.pair_factor' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.four_factors' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.value_eval' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.value_degree' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.value_coeff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.value_ne' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "1ecd11560099489d6f6075199186b9217cf6022339a62e006f85c35917463492",
+      "imports_checked": {
+        "FirstSliceSmall019": "ff203ca88a49979efd76f3a726ef3aaf06a2bffe249e36f94b4422011d45e0fc"
+      }
+    },
+    "FirstSliceSeventeen019": {
+      "source": "68532f30c679fc9884c3024a7b0471d16d274b91fbda886d6a60129b6666e4ea",
+      "root": "here",
+      "compiled_source": "68532f30c679fc9884c3024a7b0471d16d274b91fbda886d6a60129b6666e4ea",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "d4a0c9c5641de6ce10cb848e1e94ccab83659395495bbc42f8d034eded911368",
+      "imports": [
+        "FirstSliceNorm019"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.Universal.seventeen' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.test_inclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.distinct_samples' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.no_norm_point' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.norm_equivalence' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "f156aeab8ab8370ce4a3ff9aacc37708111def8d52cf77d6569089415a69e9f2",
+      "imports_checked": {
+        "FirstSliceNorm019": "e9dd7d461e765d1ddb0bc7d43b4b55d762bcf7a6cec9dbae0dd24bdbc59a48c2"
+      }
+    },
+    "QuarterRankModel": {
+      "source": "24883ad714cbaa27e9008770eef29404ca4ee0e16553afb96d94563483b449d2",
+      "root": "here",
+      "compiled_source": "24883ad714cbaa27e9008770eef29404ca4ee0e16553afb96d94563483b449d2",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "eb9729cdd30abcea8d08e749f98884725a0063db2a3b6c5c1e00b5db84cf700b",
+      "imports": [
+        "BQuarterTwist.Quad",
+        "Mathlib.Tactic"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.QuarterRank.actual_M' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.QuarterRank.actual_H' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.QuarterRank.fixedOut_congr' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "0a6fda7d0c09a98755ccd2115d26b49bf71c7293be745669837a69b8522d0eca",
+      "imports_checked": {
+        "BQuarterTwist.Quad": "6199ade8fe84c4c16669c10d88ed36f11c83f6dac6c70f81bf2bd0a08526c13a"
+      }
+    },
+    "QuarterRankRowsM": {
+      "source": "290d1ef10a4ef649798952f89ccc4d515e9cc665cee673fe91c71ccbff2dbc02",
+      "root": "here",
+      "compiled_source": "290d1ef10a4ef649798952f89ccc4d515e9cc665cee673fe91c71ccbff2dbc02",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "06a1e7094f66dd08b3e827895965912630501b90a20b8d04bc9c084655f377c4",
+      "imports": [
+        "QuarterRankModel"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.QuarterRank.m_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "0dcfc7187624be730f31b9aa0053ab4bf5598558eec5db921ac62bf1a16a1605",
+      "imports_checked": {
+        "QuarterRankModel": "eb9729cdd30abcea8d08e749f98884725a0063db2a3b6c5c1e00b5db84cf700b"
+      }
+    },
+    "QuarterRankRowsH": {
+      "source": "10c5e4ba457dd3ef854aa04e485c26a181a234b0abcb24e9a1872caf1dc9528a",
+      "root": "here",
+      "compiled_source": "10c5e4ba457dd3ef854aa04e485c26a181a234b0abcb24e9a1872caf1dc9528a",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "6251fb97ea393f5249bfb842fb8a4cda95d0df06148f38ad8ea604dc4a596884",
+      "imports": [
+        "QuarterRankModel"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.QuarterRank.h_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "414020e32a846efd94643fc8284358b38fa3e968fba8a01fdc0ae699b85e79a2",
+      "imports_checked": {
+        "QuarterRankModel": "eb9729cdd30abcea8d08e749f98884725a0063db2a3b6c5c1e00b5db84cf700b"
+      }
+    },
+    "QuarterRankHead": {
+      "source": "bebf1a41924c26a819dc0002fa9397395ee940aaf618b192437af34d0074aa4c",
+      "root": "here",
+      "compiled_source": "bebf1a41924c26a819dc0002fa9397395ee940aaf618b192437af34d0074aa4c",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "9914b728d6fae0b3da24c9aced119373712ecffffa501857e0042d35a369179a",
+      "imports": [
+        "QuarterRankRowsM",
+        "QuarterRankRowsH"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.QuarterRank.head_eq30' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "a36b18a4395679805b3859793b8a770c9fe2d11e9506b26253105f6d709da607",
+      "imports_checked": {
+        "QuarterRankRowsM": "06a1e7094f66dd08b3e827895965912630501b90a20b8d04bc9c084655f377c4",
+        "QuarterRankRowsH": "6251fb97ea393f5249bfb842fb8a4cda95d0df06148f38ad8ea604dc4a596884"
+      }
+    },
+    "QuarterRankScale": {
+      "source": "2d2b48959ff6ddbad79e76c72ef1dcf748d57646a9ccdf4e5a688c6ee4b4b7eb",
+      "root": "here",
+      "compiled_source": "2d2b48959ff6ddbad79e76c72ef1dcf748d57646a9ccdf4e5a688c6ee4b4b7eb",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "314548722a4884cc5a997a07f7c3ac59a5ba4ffbf188a30333fff8785207d994",
+      "imports": [
+        "QuarterRankHead"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.QuarterRank.zeroRows_oddScale' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.QuarterRank.free_odd_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.QuarterRank.zeroRows_of_oddOut' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "1778f9586204d07e286146b3dd48d25c48cadfa234c1ed28e16fd148d7db428c",
+      "imports_checked": {
+        "QuarterRankHead": "9914b728d6fae0b3da24c9aced119373712ecffffa501857e0042d35a369179a"
+      }
+    },
+    "SecondPoleLinkOpenRows": {
+      "source": "19bcd9e77f30f3a92b67f2658cabe752d513d43963280f372ae000eb9a2bc7c4",
+      "root": "here",
+      "compiled_source": "19bcd9e77f30f3a92b67f2658cabe752d513d43963280f372ae000eb9a2bc7c4",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "aa1db0ba8d01b6293dd9d4acd4e62c54e5f8dc572d828079a0e97a1f5de31ba1",
+      "imports": [
+        "StagesB.Exchange",
+        "QuarterRankScale",
+        "SecondPoleLinkPlaneRank"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.Semilinear.SecondPole.solveU' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.solveU_rel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.solveU_mem' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.solveV' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.solveV_rel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.solveV_mem' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.solveB' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.solveB_rel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.solveB_mem' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.solveD' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.solveD_rel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.solveD_mem' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.solveG' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.solveG_rel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.solveG_mem' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.mono4' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.mono2' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.mono1' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.separate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.solved' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.solve_axes' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.mixed4' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.mixed3' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.mixed2' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.mixed1' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.mixedTop' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.open_response' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "d290b8a0e6e99206d515283cbcaeba61c4ce0aa98257f35477efe72a00e50715",
+      "imports_checked": {
+        "StagesB.Exchange": "432fb9752dc93155b60c1643df9a9665ec193d6c00cf0a84270395636f7ddfa2",
+        "QuarterRankScale": "314548722a4884cc5a997a07f7c3ac59a5ba4ffbf188a30333fff8785207d994",
+        "SecondPoleLinkPlaneRank": "4944dbcc00f27e1a7ac1d0a30aeb887327ebc33fef591cde477d75f30c14cc0a"
+      }
     }
   },
   "checks": {
@@ -12183,6 +12915,55 @@
         "FirstSliceTrace019E",
         "FirstSliceTrace019F"
       ]
+    },
+    "Imports_SemilinearMass": {
+      "exit": 0,
+      "log": "0291fd179dd83f614a2016f62edeabc97b9f0aeec76cad20c6e76a60552feea4",
+      "objects": {
+        "SemilinearMass": "d122f91b404bb2fa723dc4ded5c51f58db2a99b669ca243967a1c6c8a6535036"
+      },
+      "method": "LeanChecker.replayFromImports",
+      "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
+    },
+    "Imports_FirstPoleSubset": {
+      "exit": 0,
+      "log": "3fad872faaa4a7593aa5d7b636f3b5c8639a7fa80c8359e558e13945b61e1c88",
+      "objects": {
+        "FirstPoleSubset": "93d26c92663a213d61e37bd6fc9380d133ac80b2d364fe479a883eb79c4ed09b"
+      },
+      "method": "LeanChecker.replayFromImports",
+      "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
+    },
+    "Stock_FirstPoleEscape": {
+      "exit": 0,
+      "log": "e83bd0dc78ba1badcafc6d463afbe936879c3f7b15d581cf3129e47d6187ede6",
+      "objects": {
+        "FirstPoleEscape": "7d45a0433d2dec2e5f864585c392f4debd4cfb732d80e39734186563fdba19d4"
+      },
+      "method": "leanchecker -v"
+    },
+    "Sequential_dec9ad98dbda3c35b86c0b10": {
+      "exit": 0,
+      "log": "c4fd4d9c8cce7685419421dbf1a464d557c0ac682d11d78a77e17dd7c76b000e",
+      "objects": {
+        "FirstSliceNorm019": "e9dd7d461e765d1ddb0bc7d43b4b55d762bcf7a6cec9dbae0dd24bdbc59a48c2",
+        "FirstSliceSeventeen019": "d4a0c9c5641de6ce10cb848e1e94ccab83659395495bbc42f8d034eded911368"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "FirstSliceNorm019",
+        "FirstSliceSeventeen019"
+      ]
+    },
+    "Imports_SecondPoleLinkOpenRows": {
+      "exit": 0,
+      "log": "b6a925d9f3d2fec93af8e39fff0a758941c1edaeb6111979395718d2d0ff5f56",
+      "objects": {
+        "SecondPoleLinkOpenRows": "aa1db0ba8d01b6293dd9d4acd4e62c54e5f8dc572d828079a0e97a1f5de31ba1"
+      },
+      "method": "LeanChecker.replayFromImports",
+      "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
     }
   },
   "audits": {
@@ -12847,6 +13628,65 @@
       "counts": {
         "FirstSliceTrace019E": 219,
         "FirstSliceTrace019F": 120
+      }
+    },
+    "PoleEscapeAudit7a55fa61e766": {
+      "exit": 0,
+      "log": "a68da61aa3464c5bec7d3faf97dd0f72028e3e55c3777788344440ef16e8007b",
+      "source": "c0ac9845c636537824cef8179d4ef4d22640c61c65062f107fa6c103b1639315",
+      "counts": {
+        "BRawMapFrames": 54,
+        "BRawMapAction": 10,
+        "BRingNatural": 4,
+        "BRowNaturalFiber": 2,
+        "BRawLocalMaps": 10,
+        "BRawNaturalFiber": 8,
+        "PresentedPoints": 20,
+        "OriginalPresentations": 29,
+        "OriginalPointMaps": 14,
+        "OriginalQuotientIso": 21,
+        "OriginalLocalLength": 9,
+        "SemilinearPrime": 14,
+        "SemilinearResidue": 10,
+        "SemilinearMass": 14
+      }
+    },
+    "PoleEscapeAudit83c82252c970": {
+      "exit": 0,
+      "log": "1f700a768000207c225701e0465fbb58759ee4704cca8283429e638c5240c736",
+      "source": "dd3c205ffab8a1bd169e24edb3a4c8bf5786f5b8a93dd53756fa604d2906390f",
+      "counts": {
+        "FirstPoleSubset": 8,
+        "FirstPoleEscape": 14
+      }
+    },
+    "FirstSliceNorm019Group": {
+      "exit": 0,
+      "log": "a5b3c8d0d23ef325d4ac41e584c350f687c43ac598e7a5c470916a381e8118e4",
+      "source": "496205d031700a2d03c16b2fc8d2e37e0ff8d8f19297e198714cbaecdaf0b179",
+      "counts": {
+        "FirstSliceNorm019": 24,
+        "FirstSliceSeventeen019": 11
+      }
+    },
+    "SecondPoleOpenAudit1ba779aab29f": {
+      "exit": 0,
+      "log": "81e760207d13092a8bd7b229750545f617e85ce127e813abaf3d0711a5b1e923",
+      "source": "e2e59c44db4b243e800d91a0c0d52a8587a8c0d16652f60d2ac20c42d4f040ce",
+      "counts": {
+        "QuarterRankModel": 75,
+        "QuarterRankRowsM": 36,
+        "QuarterRankRowsH": 35,
+        "QuarterRankHead": 47,
+        "QuarterRankScale": 29
+      }
+    },
+    "SecondPoleAudit07efb395a4a325": {
+      "exit": 0,
+      "log": "7816b8af9a5aa185c18a5e2911264b930ec18d41c63afa1da8deb4cf57f93ba9",
+      "source": "f8b039f128d25a681bcb0afc70b43e17d1b924c385a0b3a88352d798af884213",
+      "counts": {
+        "SecondPoleLinkOpenRows": 38
       }
     }
   },
@@ -14122,9 +14962,143 @@
       "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
       "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "verbose": false
+    },
+    "BRawMapFrames": {
+      "source": "360eee73ed2238abf5aca6d49d517202ad69fbddd0aaea47797c0cc357461a5c",
+      "object": "5efa3b071bbf66696789889dfd3714d019f83a83189f8d1b0b3cb49392785640",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRawMapAction": {
+      "source": "3e7306714cd82edaf44e495f02792653c24097cec0cbbbe6f1be476b25771837",
+      "object": "74f9801c692ac97a6e552eadfa19642e144c21e1de116d4778adac8a6eee0948",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRingNatural": {
+      "source": "fcc7509db7a13825763b12664fe5b4b5bd139eaedcb0d122ca1f4321fa58c55c",
+      "object": "a5554b3bc38ca406d6e27ed98b876b5f4e3529a58578c938569e497db42f3130",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRowNaturalFiber": {
+      "source": "e05919d03594cd6d3b42e918791dd7919c359f1cb293b7ab55015854b7536ad4",
+      "object": "7ed16718614c14d87ba4ddd04ae2953aa0ab61a7c5733f6b0fe6f74e0de773d9",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRawLocalMaps": {
+      "source": "21ae5c288f000d76977fdff5a64e966774781d156dc9712ea273bdf4562b3001",
+      "object": "3d5953107e9b5ff25ebc2302e05db9f554457ab651b749bc541bf74b585efe5a",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRawNaturalFiber": {
+      "source": "38487710e9914b7d758bfe3d146dc5bf3bd076d91646006616e49e4ad8230050",
+      "object": "aaca62ff5c5aa39f619483bb4253b4b5f4f54d323f05e2e8ed0bc1694eea53d0",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "PresentedPoints": {
+      "source": "ff2067ee8f29fb6a0ef2b9af80afab1b5ac238138280ccacc29602229b261617",
+      "object": "0453ff9641d45663d052f865c1708b2320d830f9b7dcbdf10912335788f69d75",
+      "kind": "prior",
+      "receipt": "d0c608d00b8a086b6aa2ba5d286a80b09f687bdf95bf6f290dc261630824cea2",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "OriginalPresentations": {
+      "source": "b726c53b7b5937f991c3f40a7e6b64d011172ae5b5792c88de009ba344a40057",
+      "object": "11f2c87b9508666ddca0d6c09eba2b3d0e92fff7e915bcfb5ef9b421bfcd5cc9",
+      "kind": "prior",
+      "receipt": "d0c608d00b8a086b6aa2ba5d286a80b09f687bdf95bf6f290dc261630824cea2",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "OriginalPointMaps": {
+      "source": "7edd9666e3f66480a1291440d06bd22a810b9f0c3b560e173a9aa9cbfe46e42d",
+      "object": "9b789579581eac16e47071468bf9eadbfee1ae23a33c61709042f20ac1c2f311",
+      "kind": "prior",
+      "receipt": "d0c608d00b8a086b6aa2ba5d286a80b09f687bdf95bf6f290dc261630824cea2",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "OriginalQuotientIso": {
+      "source": "835637aa6007cdfabbdec66e67ab739fe905322771f8fc336daa1093509bfd6f",
+      "object": "29248dff5a23a9cbec6a7723dac70bb6c0292a6a371fee5f4489ed7984ec911f",
+      "kind": "prior",
+      "receipt": "d0c608d00b8a086b6aa2ba5d286a80b09f687bdf95bf6f290dc261630824cea2",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "OriginalLocalLength": {
+      "source": "06faf3298fe58a572842e8764a587d5ffd033c0d2b734d175bbd0ef8cd5c1d2c",
+      "object": "b9e655ee0bf32dbe356c674d56c827bf93c82bc30299e923a1a0132d5328a130",
+      "kind": "prior",
+      "receipt": "d0c608d00b8a086b6aa2ba5d286a80b09f687bdf95bf6f290dc261630824cea2",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "SemilinearPrime": {
+      "source": "334c756165a3948e4ba84b8b83ac10bb97818481b432cde3a33abec7d5c0781a",
+      "object": "20a01c60dcd140be6f1b5002b07a0718da82e9cd40d77b949946edd404943092",
+      "kind": "prior",
+      "receipt": "b29467ec3db7425d8d330557645168a2703858b65da0480d7a1b60f0a0c86404",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "SemilinearResidue": {
+      "source": "1b46d6df6e59045f7b299b823536e3b0d22b2eba2b82528c3f74e56aba8eb99a",
+      "object": "5a1671aa2d933dcac2d77a63144df0c904cc6d5701ef3ef454868faaec49d93e",
+      "kind": "prior",
+      "receipt": "b29467ec3db7425d8d330557645168a2703858b65da0480d7a1b60f0a0c86404",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "QuarterRankModel": {
+      "source": "24883ad714cbaa27e9008770eef29404ca4ee0e16553afb96d94563483b449d2",
+      "object": "eb9729cdd30abcea8d08e749f98884725a0063db2a3b6c5c1e00b5db84cf700b",
+      "kind": "stage",
+      "receipt": "c352557b14ba80d2e62d4ae708a0ba436f7b5ea298a9bacf4f39c36e80a97a1e"
+    },
+    "QuarterRankRowsM": {
+      "source": "290d1ef10a4ef649798952f89ccc4d515e9cc665cee673fe91c71ccbff2dbc02",
+      "object": "06a1e7094f66dd08b3e827895965912630501b90a20b8d04bc9c084655f377c4",
+      "kind": "stage",
+      "receipt": "a747525f7a745ada28a4349910f2d5bd1b8177acd893ed83e88d6056d038157c"
+    },
+    "QuarterRankRowsH": {
+      "source": "10c5e4ba457dd3ef854aa04e485c26a181a234b0abcb24e9a1872caf1dc9528a",
+      "object": "6251fb97ea393f5249bfb842fb8a4cda95d0df06148f38ad8ea604dc4a596884",
+      "kind": "stage",
+      "receipt": "41995c03dce21f97a93117b5c23e5504a129b6a2d1212b367817bf9607f03332"
+    },
+    "QuarterRankHead": {
+      "source": "bebf1a41924c26a819dc0002fa9397395ee940aaf618b192437af34d0074aa4c",
+      "object": "9914b728d6fae0b3da24c9aced119373712ecffffa501857e0042d35a369179a",
+      "kind": "stage",
+      "receipt": "b370059c8995c70e6cf1c88d70e5642ec22bde655c270aaa24cd458b7a1ac70e"
+    },
+    "QuarterRankScale": {
+      "source": "2d2b48959ff6ddbad79e76c72ef1dcf748d57646a9ccdf4e5a688c6ee4b4b7eb",
+      "object": "314548722a4884cc5a997a07f7c3ac59a5ba4ffbf188a30333fff8785207d994",
+      "kind": "stage",
+      "receipt": "230efef5f3e85a85e1fa8b4bd2c26b9b98f6ccc7ae81f11a0ab24cc5c93fd991"
     }
   },
-  "declarations": 18485,
+  "declarations": 19021,
   "input019": {
     "archive": "cca8df5b76532e71f2e042c1260a9d079fba1942805f36d10daa663f7c41a425",
     "original": "3d9d76f0c22854efd9f13b9361a724bb47fc8b5ae032acf3f13b9f7ec8c1accb",
