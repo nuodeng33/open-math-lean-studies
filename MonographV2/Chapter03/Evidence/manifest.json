@@ -38,7 +38,8 @@
     "FirstReduce019",
     "FirstBoundary019",
     "NW019S.Original",
-    "BReflection.DenseBridge"
+    "BReflection.DenseBridge",
+    "FirstEliminant019"
   ],
   "claims": {
     "MF25.ReflectionSixthPacket.RatJet.secondIdealCheck_preserve": {
@@ -1049,6 +1050,166 @@
     },
     "MultiplicationBudget.BReflection.TransferWide.Reduction.directions": {
       "module": "FirstResidueDirections",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.peel": {
+      "module": "FirstEliminant019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.low_linear": {
+      "module": "FirstEliminant019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.line6": {
+      "module": "FirstEliminant019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.bottom_iff": {
+      "module": "FirstEliminant019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.low_quadratic": {
+      "module": "FirstEliminant019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.without_t": {
+      "module": "FirstEliminant019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.line8": {
+      "module": "FirstEliminant019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.reduced_ideal_iff": {
+      "module": "FirstEliminant019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.eliminate": {
+      "module": "FirstEliminant019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.main_chart": {
+      "module": "FirstEliminant019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.mono_line": {
+      "module": "FirstEliminant019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.eliminated_rows": {
+      "module": "FirstEliminant019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.high_translation": {
+      "module": "FirstEliminant019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.choose_pivot": {
+      "module": "FirstEliminant019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.line10": {
+      "module": "FirstEliminant019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.line7": {
+      "module": "FirstEliminant019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.line5": {
+      "module": "FirstEliminant019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.line9": {
+      "module": "FirstEliminant019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.high_slice": {
+      "module": "FirstEliminant019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.minors_iff": {
+      "module": "FirstEliminant019",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -5817,6 +5978,28 @@
       "imports_checked": {
         "BReflection.DenseShift": "17bd84a59cdd4afdf534f9d858aceff839483718fcfc443525c8631911fe0d6b"
       }
+    },
+    "FirstEliminant019": {
+      "source": "93ba9cb0f9b30d834f36825328e7bb1eb1572bc1eeee5c512975c5500e8179ff",
+      "root": "here",
+      "compiled_source": "93ba9cb0f9b30d834f36825328e7bb1eb1572bc1eeee5c512975c5500e8179ff",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "c400f0b77b57e01d09a61737130d6f16e117b911a6df72098a5e1c42dad6be84",
+      "imports": [
+        "FirstUpper019",
+        "Mathlib.Data.Fin.VecNotation",
+        "FirstBoundary019",
+        "FirstReduce019"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.TransferWide.System019.Cut.mono_line' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.peel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.low_linear' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.low_quadratic' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.line5' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.line6' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.line7' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.line8' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.line9' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.line10' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.eliminate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.eliminated_rows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.bottom_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.high_translation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.high_slice' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.without_t' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.reduced_ideal_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.minors_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.choose_pivot' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.main_chart' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "8a1c859383e4ca82ec7c3aa3767d2ca8679f43f7ebb17660cd4f173824055f67",
+      "imports_checked": {
+        "FirstUpper019": "33c8fdf5c0a2b9915367a42955c0598e6a554cbdace9e9e81d50a329d760390d",
+        "FirstBoundary019": "03a0a9ce7f6960ccd2a0110aedff78e98d179a35824705e11a9ad56da51f2435",
+        "FirstReduce019": "2b09a4c6c5c0a42895850f94b5d4f5e7af4dfcb7235cb17b009ab5aa00e39ecf"
+      }
     }
   },
   "checks": {
@@ -6123,6 +6306,15 @@
       "log": "339886ebaff25dac438e7f089e0bc11b14ee0b01f43253cb6f87b7567437ab1a",
       "objects": {
         "FirstBoundary019": "03a0a9ce7f6960ccd2a0110aedff78e98d179a35824705e11a9ad56da51f2435"
+      },
+      "method": "LeanChecker.replayFromImports",
+      "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
+    },
+    "Imports_FirstEliminant019": {
+      "exit": 0,
+      "log": "48a979991504257bf7158f5dbf2f35833191e01a084a98749791ea820f89a1e1",
+      "objects": {
+        "FirstEliminant019": "c400f0b77b57e01d09a61737130d6f16e117b911a6df72098a5e1c42dad6be84"
       },
       "method": "LeanChecker.replayFromImports",
       "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
@@ -6475,6 +6667,14 @@
         "CF000.Block0014": 315,
         "CF000.Block0015": 153,
         "CF000.Final": 5
+      }
+    },
+    "Eliminant019Plain": {
+      "exit": 0,
+      "log": "7da50fbc311ebff5765327e3e04653acbc32c76af14207ead52e6ceaf05a3a6e",
+      "source": "007133c725e0d97a8743ea867ff0ce619038005ce2ad84cd80f857228dae9eda",
+      "counts": {
+        "FirstEliminant019": 111
       }
     }
   },
@@ -7380,7 +7580,7 @@
       "verbose": false
     }
   },
-  "declarations": 13649,
+  "declarations": 13760,
   "input019": {
     "archive": "cca8df5b76532e71f2e042c1260a9d079fba1942805f36d10daa663f7c41a425",
     "original": "3d9d76f0c22854efd9f13b9361a724bb47fc8b5ae032acf3f13b9f7ec8c1accb",
