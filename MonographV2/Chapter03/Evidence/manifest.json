@@ -49,7 +49,13 @@
     "FirstSliceVerify019",
     "FirstSliceJoint019",
     "FirstPoleEmbeddings",
-    "FirstPoleClosure"
+    "FirstPoleClosure",
+    "FirstRowSpecialize",
+    "FirstPoleRegular",
+    "FirstSliceSmall019",
+    "FirstSliceTrace019B",
+    "SecondPoleLinkElimination",
+    "SecondPoleLinkBase"
   ],
   "claims": {
     "MF25.ReflectionSixthPacket.RatJet.secondIdealCheck_preserve": {
@@ -2894,6 +2900,623 @@
     },
     "MultiplicationBudget.BReflection.GeometricMass.count_places": {
       "module": "FirstPoleClosure",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FreeRows.universal_eval": {
+      "module": "FirstRowSpecialize",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FreeRows.input_vec": {
+      "module": "FirstRowSpecialize",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FreeRows.specialize": {
+      "module": "FirstRowSpecialize",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.regular_map_iff": {
+      "module": "FirstPoleTransport",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.regular_map": {
+      "module": "FirstPoleTransport",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.pole_denominator": {
+      "module": "FirstPoleTransport",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.regular_iff": {
+      "module": "FirstPoleTransport",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.regular_at_contraction": {
+      "module": "FirstPoleRegular",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.escape_count": {
+      "module": "FirstPoleRegular",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.lift_root": {
+      "module": "FirstSliceTower019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.eval_residual": {
+      "module": "FirstSliceTower019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.centered_equation": {
+      "module": "FirstSliceTower019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.square_identity": {
+      "module": "FirstSliceTower019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.eval_det": {
+      "module": "FirstSliceTower019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.quadratic": {
+      "module": "FirstSliceTower019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.four_by_twenty": {
+      "module": "FirstSliceSmall019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.from_quotient": {
+      "module": "FirstSliceSmall019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.Universal.validD": {
+      "module": "FirstSliceSmall019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.Universal.validQ": {
+      "module": "FirstSliceSmall019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.Universal.necessity": {
+      "module": "FirstSliceSmall019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.from_five": {
+      "module": "FirstSliceSmall019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.recover_first": {
+      "module": "FirstSliceSmall019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.Universal.small_criterion": {
+      "module": "FirstSliceSmall019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.Universal.point": {
+      "module": "FirstSliceSmall019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.Universal.open_empty": {
+      "module": "FirstSliceSmall019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.small_unit": {
+      "module": "FirstSliceSmall019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.ExactPrefix.p15": {
+      "module": "FirstSliceTrace019A",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.ExactPrefix.p18": {
+      "module": "FirstSliceTrace019B",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.normalize_max": {
+      "module": "SecondPoleLinkBase",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.first_bounds_recover": {
+      "module": "SecondPoleLinkBase",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.pivots": {
+      "module": "SecondPoleLinkBase",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.parity_count": {
+      "module": "SecondPoleLinkBase",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.local_image_iff": {
+      "module": "SecondPoleLinkBase",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.pick_scale": {
+      "module": "SecondPoleLinkBase",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.weighted_parity_count": {
+      "module": "SecondPoleLinkBase",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.lift_input_iff": {
+      "module": "SecondPoleLinkBase",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.residue": {
+      "module": "SecondPoleLinkBase",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.packed_iff": {
+      "module": "SecondPoleLinkBase",
+      "axioms": []
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.choose_second": {
+      "module": "SecondPoleLinkBase",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.exchanged_beta": {
+      "module": "SecondPoleLinkBase",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.eleven": {
+      "module": "SecondPoleLinkBase",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.rescale": {
+      "module": "SecondPoleLinkBase",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.residue_unit": {
+      "module": "SecondPoleLinkBase",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.bounded_raw_iff": {
+      "module": "SecondPoleLinkBase",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.first_homogeneous": {
+      "module": "SecondPoleLinkBase",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.normalized_residue": {
+      "module": "SecondPoleLinkBase",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.common_order": {
+      "module": "SecondPoleLinkBase",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.both_iff": {
+      "module": "SecondPoleLinkBase",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.rowLift_iff": {
+      "module": "SecondPoleLinkBase",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.choose_first": {
+      "module": "SecondPoleLinkBase",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.pairU_mem": {
+      "module": "SecondPoleLinkElimination",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.pairB_rel": {
+      "module": "SecondPoleLinkElimination",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.pairI_rel": {
+      "module": "SecondPoleLinkElimination",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.pairU_rel": {
+      "module": "SecondPoleLinkElimination",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.pairH_rel": {
+      "module": "SecondPoleLinkElimination",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.input_mem": {
+      "module": "SecondPoleLinkElimination",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.pairV_rel": {
+      "module": "SecondPoleLinkElimination",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.pairL_decompose": {
+      "module": "SecondPoleLinkElimination",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.pairL_mem": {
+      "module": "SecondPoleLinkElimination",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.pair_regular": {
+      "module": "SecondPoleLinkElimination",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.pair_both_zero": {
+      "module": "SecondPoleLinkElimination",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.pairJ_mem": {
+      "module": "SecondPoleLinkElimination",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.pairV_mem": {
+      "module": "SecondPoleLinkElimination",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.pairJ_rel": {
+      "module": "SecondPoleLinkElimination",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.sample_input": {
+      "module": "SecondPoleLinkElimination",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.closed_sample": {
+      "module": "SecondPoleLinkElimination",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.pairB_mem": {
+      "module": "SecondPoleLinkElimination",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.closed_mem": {
+      "module": "SecondPoleLinkElimination",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.pairZ_mem": {
+      "module": "SecondPoleLinkElimination",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.pairL_rel": {
+      "module": "SecondPoleLinkElimination",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.pair_a_zero": {
+      "module": "SecondPoleLinkElimination",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.sample_zero": {
+      "module": "SecondPoleLinkElimination",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.pair_Z_zero": {
+      "module": "SecondPoleLinkElimination",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.pairI_mem": {
+      "module": "SecondPoleLinkElimination",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.Closed.pivot": {
+      "module": "SecondPoleLinkElimination",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.pairZ_rel": {
+      "module": "SecondPoleLinkElimination",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.pairH_mem": {
+      "module": "SecondPoleLinkElimination",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.pair_excluded": {
+      "module": "SecondPoleLinkElimination",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -9042,6 +9665,911 @@
         "FirstPoleCount": "aff2fa460544bd793815f02c7e3954f07f1685d3a8dee00134810ba3000b6f84",
         "FirstPoleEmbeddings": "999dcb1f55c98f47c8bbcbc582372dc817e2dd2f9ee77eedc25f3d5612d97284"
       }
+    },
+    "BRowDivision": {
+      "source": "7cb530bd1f567f67e486833ebfc96b88ee3d9811d25a70cbb6a6c6939c8ef756",
+      "root": "here",
+      "compiled_source": "7cb530bd1f567f67e486833ebfc96b88ee3d9811d25a70cbb6a6c6939c8ef756",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "029705c9e9a00bbac7b7b2808f8747f136f309331f65f7518f3d01167f0c90de",
+      "imports": [
+        "AffineB.Centered"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "AffineB.Centered": "6db335facd88af187c9615599a3a61c03eb0f9a3fd58104f3b846f65806e8852"
+      }
+    },
+    "BRowHigh": {
+      "source": "8f3120ae2c5f5a4adc4c51efce6157481da3e1d9a451a056c48a911f84bd5542",
+      "root": "here",
+      "compiled_source": "8f3120ae2c5f5a4adc4c51efce6157481da3e1d9a451a056c48a911f84bd5542",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "e4a2b202e1c26d5f8364c18ab1d1af356c48052445e3b725c97d6b838a68c242",
+      "imports": [
+        "BRowDivision"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "BRowDivision": "029705c9e9a00bbac7b7b2808f8747f136f309331f65f7518f3d01167f0c90de"
+      }
+    },
+    "BRowPivots": {
+      "source": "1f234988d3bc135b5344baf95ab00e2419ce0556178c2a615ef5000992889d37",
+      "root": "here",
+      "compiled_source": "1f234988d3bc135b5344baf95ab00e2419ce0556178c2a615ef5000992889d37",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "f84551d39e5a29369d8c8c78cfa6793fe7fb8aeebd65510d2df72c94002451f1",
+      "imports": [
+        "BRowHigh"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BRowBridge.w_diff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BRowBridge.l_diff_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BRowBridge.p_diff_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "35cd49cff4073325475990d5141fcc29c9d7c21dd3c4f5fd900a7ab349a26a6f",
+      "imports_checked": {
+        "BRowHigh": "e4a2b202e1c26d5f8364c18ab1d1af356c48052445e3b725c97d6b838a68c242"
+      }
+    },
+    "BRowSection": {
+      "source": "66b2693f77996e0b3c8c70f09317b8f0b3bf3803baf0788e298a4dd073ed54d1",
+      "root": "here",
+      "compiled_source": "66b2693f77996e0b3c8c70f09317b8f0b3bf3803baf0788e298a4dd073ed54d1",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "e55c11959729671f6efeab86295e87ddc85ad950775cc0f7b667a69a6b96aa80",
+      "imports": [
+        "BRowPivots"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BRowBridge.sectionT_rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "192511e7ad89bd6abceef3c42c38f8fe7843df8c2af239a4ed70367537c9d1ae",
+      "imports_checked": {
+        "BRowPivots": "f84551d39e5a29369d8c8c78cfa6793fe7fb8aeebd65510d2df72c94002451f1"
+      }
+    },
+    "BRowSectionUnique": {
+      "source": "f8f7dec83ae5b0e2c0bace6a6ee7b2b8bd9f84e107cadb0583b5ec19d53a8967",
+      "root": "here",
+      "compiled_source": "f8f7dec83ae5b0e2c0bace6a6ee7b2b8bd9f84e107cadb0583b5ec19d53a8967",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "99c619711346954fd3ce8b3266aaf756a3ada491110e812c03c7a58764d3afe8",
+      "imports": [
+        "BRowSection"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BRowBridge.section_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "dffe46e9d30908c5232e6e3cd7e09dba9319b3387216a58d39c31016f2bc1485",
+      "imports_checked": {
+        "BRowSection": "e55c11959729671f6efeab86295e87ddc85ad950775cc0f7b667a69a6b96aa80"
+      }
+    },
+    "BRowNextCoeff": {
+      "source": "3bc20311d6a63b7507efab7fc715e642378000dc493b1ada9df5830798f9f7fa",
+      "root": "here",
+      "compiled_source": "3bc20311d6a63b7507efab7fc715e642378000dc493b1ada9df5830798f9f7fa",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "0e12b748fc2576cfb9bb7529b9f2db6ea2b7864d8594ee10a38dc23d3158bdd9",
+      "imports": [
+        "BRowSectionUnique"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "BRowSectionUnique": "99c619711346954fd3ce8b3266aaf756a3ada491110e812c03c7a58764d3afe8"
+      }
+    },
+    "BRowFactors": {
+      "source": "a44facd2b51de1daf7ad9404690b73e6f05640708f5926d283b09611e1e6c68c",
+      "root": "here",
+      "compiled_source": "a44facd2b51de1daf7ad9404690b73e6f05640708f5926d283b09611e1e6c68c",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "aece37ef7b7d0d48bfc8980386680efa478fe92aa9481c53376b6cd535c7c05e",
+      "imports": [
+        "BRowNextCoeff"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BRowBridge.wbar_mul_slots' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "800ff26ad6e5db41583872a4d33f6517ac7b6d1ce5e3a1e7baa1014ec7c9bd3c",
+      "imports_checked": {
+        "BRowNextCoeff": "0e12b748fc2576cfb9bb7529b9f2db6ea2b7864d8594ee10a38dc23d3158bdd9"
+      }
+    },
+    "BRowLastFactor": {
+      "source": "636b9ac8a4c055fba6b9b9618ec2dc1d57e6b4bd61411117baa47139eadc1043",
+      "root": "here",
+      "compiled_source": "636b9ac8a4c055fba6b9b9618ec2dc1d57e6b4bd61411117baa47139eadc1043",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "527678666fa708c5bf683567c427f8fc7224234ac58e1207d8b6a3bdd42d551a",
+      "imports": [
+        "BRowFactors"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BRowBridge.section_factor_residual' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "2eb2a39d3fd6523f942148d3930fe57f554f5105b14528076a2e1ab9cfd88414",
+      "imports_checked": {
+        "BRowFactors": "aece37ef7b7d0d48bfc8980386680efa478fe92aa9481c53376b6cd535c7c05e"
+      }
+    },
+    "BRowOutput": {
+      "source": "315164467c790dc289e257706df41115fed14c12410a77c2cbf414f3d23a9d4d",
+      "root": "here",
+      "compiled_source": "315164467c790dc289e257706df41115fed14c12410a77c2cbf414f3d23a9d4d",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "25b7832d4f01278506d44286df09fa5541d9a5fdfb6bab4f2527272a5644b44a",
+      "imports": [
+        "BRowLastFactor"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BRowBridge.secU_support' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BRowBridge.secTerm_low' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BRowBridge.secLow_low' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BRowBridge.spill_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "9a8d3f51d85957ac628d133cf6bcf571752d981f2abd0280ebad3bcee3ccc25f",
+      "imports_checked": {
+        "BRowLastFactor": "527678666fa708c5bf683567c427f8fc7224234ac58e1207d8b6a3bdd42d551a"
+      }
+    },
+    "BRowPack": {
+      "source": "695345327aca69244d7c9e6d1f0e1a8a156652d5064ca67bad0781083a9e7f92",
+      "root": "here",
+      "compiled_source": "695345327aca69244d7c9e6d1f0e1a8a156652d5064ca67bad0781083a9e7f92",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "7c3a4487d9f62c16dae356766071ef7f01be23ad0556ab4bcea54f90dce3f75d",
+      "imports": [
+        "BRowOutput"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BRowBridge.recover_correct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BRowBridge.rows_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "b4aa80193af29899afc2d4c5e1c8ab9632084214c76ca6a695c34dc4247d6444",
+      "imports_checked": {
+        "BRowOutput": "25b7832d4f01278506d44286df09fa5541d9a5fdfb6bab4f2527272a5644b44a"
+      }
+    },
+    "BRowInputSource": {
+      "source": "a33c85eecdd9e8679c80305b140df065214402f77d7512a88d1fd0f09ccd1594",
+      "root": "here",
+      "compiled_source": "a33c85eecdd9e8679c80305b140df065214402f77d7512a88d1fd0f09ccd1594",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "3c07944f561ebf5b76ca916221f3a62a7ef5e7530cac028f2fde1f51a314a4bf",
+      "imports": [
+        "BRowPack"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BRowBridge.orig_vd_formula' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "916e8ae29a55941ca9a1b9a7596ba24daab72198bb3fea68fae703b6a28751fe",
+      "imports_checked": {
+        "BRowPack": "7c3a4487d9f62c16dae356766071ef7f01be23ad0556ab4bcea54f90dce3f75d"
+      }
+    },
+    "BRowInputGauge": {
+      "source": "c24e81df1da87e86e3fc0ff57fecfa6a546db1e65b512d9cde41db03e764db16",
+      "root": "here",
+      "compiled_source": "c24e81df1da87e86e3fc0ff57fecfa6a546db1e65b512d9cde41db03e764db16",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "bd2e82cf6f4fbd7ae9ffadac5de207a91b5b17ae8e0223e3eafc452e4236fdb9",
+      "imports": [
+        "BRowInputSource"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BRowBridge.orig_corr' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "c258deb44f1b150bdb20f5013009f5f11f54a8e6f1d676eb9b3a26f17041a0d5",
+      "imports_checked": {
+        "BRowInputSource": "3c07944f561ebf5b76ca916221f3a62a7ef5e7530cac028f2fde1f51a314a4bf"
+      }
+    },
+    "BRowGaugeShift": {
+      "source": "f1c3c19491092a5181c57bd34f8c6537c9550566b002eab85611873af15ab55e",
+      "root": "here",
+      "compiled_source": "f1c3c19491092a5181c57bd34f8c6537c9550566b002eab85611873af15ab55e",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "4c7cc7d8d1c0ff0d740cdd7a62423d900bb455a2f8373f7d86ee4656994a2a3c",
+      "imports": [
+        "BRowInputGauge"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BRowBridge.gauge_shift' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "7daf2aae20b7a75b4961c83515a81888777cc85f0c4b637b7d33f29c3be452e2",
+      "imports_checked": {
+        "BRowInputGauge": "bd2e82cf6f4fbd7ae9ffadac5de207a91b5b17ae8e0223e3eafc452e4236fdb9"
+      }
+    },
+    "BRowReadInputs": {
+      "source": "80702a48119a85aedb46f99ef43a112d330903f92d3302c579816f33a71b27bf",
+      "root": "here",
+      "compiled_source": "80702a48119a85aedb46f99ef43a112d330903f92d3302c579816f33a71b27bf",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "9493f33420a7dc861e74c8eb136f66fffc342e22873fe56eb3aa94d1ec0e09a3",
+      "imports": [
+        "BRowGaugeShift"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BRowBridge.extract_recover' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "ad83f8ae154507b93cda91d180a0965ca774c4a64ac38331bc6e60e8311da82d",
+      "imports_checked": {
+        "BRowGaugeShift": "4c7cc7d8d1c0ff0d740cdd7a62423d900bb455a2f8373f7d86ee4656994a2a3c"
+      }
+    },
+    "BRowOriginalInverse": {
+      "source": "11ab7b2e6f3c6110c68cf6c59270128fce35aedb5d3e061a432f711eb21fa8d9",
+      "root": "here",
+      "compiled_source": "11ab7b2e6f3c6110c68cf6c59270128fce35aedb5d3e061a432f711eb21fa8d9",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "1f8465b8e9f285e042b21e687eb45df387a4e02e3c69b3d3e2f9b887808564d3",
+      "imports": [
+        "BRowReadInputs"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BRowBridge.originalT_agree' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "0226ae69723d3e91446a1fb695ef3a4f1a23c6b051721684c196d7c2d3b24e56",
+      "imports_checked": {
+        "BRowReadInputs": "9493f33420a7dc861e74c8eb136f66fffc342e22873fe56eb3aa94d1ec0e09a3"
+      }
+    },
+    "BRowScheme": {
+      "source": "675661fe9d0dc5549609a24289b8a5b8df37f7885dc9c18bf7b0d4d5ab798ed6",
+      "root": "here",
+      "compiled_source": "675661fe9d0dc5549609a24289b8a5b8df37f7885dc9c18bf7b0d4d5ab798ed6",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "7bf11623586c23c6be98d70c741d3cf37d72d8fd212f0a8802f8f3ff38a44391",
+      "imports": [
+        "BRowOriginalInverse"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BRowBridge.recover_extract' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BRowBridge.original_rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BRowBridge.solutionEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "4a2d8b64ac99309ea7feb001555e2546c9a944f25d4cfd7eaf02bd87a238213c",
+      "imports_checked": {
+        "BRowOriginalInverse": "1f8465b8e9f285e042b21e687eb45df387a4e02e3c69b3d3e2f9b887808564d3"
+      }
+    },
+    "BRingOctic": {
+      "source": "c7d0a31d8ce013eb8fa1335fe13ba5d1206f9e7349f7ad659ab9cea3e25a0a25",
+      "root": "here",
+      "compiled_source": "c7d0a31d8ce013eb8fa1335fe13ba5d1206f9e7349f7ad659ab9cea3e25a0a25",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "c28816162ea2564c8317a3418732ad0ffc3c50f9bad48ed96b72b97da5f7e740",
+      "imports": [
+        "BRowScheme",
+        "AffineB.Universal"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "BRowScheme": "7bf11623586c23c6be98d70c741d3cf37d72d8fd212f0a8802f8f3ff38a44391",
+        "AffineB.Universal": "173499b38af0f2117331ea1338398ea96f257db25a0f4bac4372b725389be97e"
+      }
+    },
+    "BRingGuard": {
+      "source": "eb6e7b23a998d2c5e326dc876fc9f808d6ae123b9838850b5958de76895ae5c8",
+      "root": "here",
+      "compiled_source": "eb6e7b23a998d2c5e326dc876fc9f808d6ae123b9838850b5958de76895ae5c8",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "0cba487ecfe4710d14191432143c960ada05065955d19d333e1d2416b4853eda",
+      "imports": [
+        "BRingOctic"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "BRingOctic": "c28816162ea2564c8317a3418732ad0ffc3c50f9bad48ed96b72b97da5f7e740"
+      }
+    },
+    "BRingTwelve": {
+      "source": "f595546639a7b65839edb58fc980a466a60fa694b7d99ac4287f59a5c59d52fe",
+      "root": "here",
+      "compiled_source": "f595546639a7b65839edb58fc980a466a60fa694b7d99ac4287f59a5c59d52fe",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "e7cf9792a443b5129e3c6fb1d864a2919c400f6f84f102612d4177f8c2bf4a03",
+      "imports": [
+        "BRingGuard"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "BRingGuard": "0cba487ecfe4710d14191432143c960ada05065955d19d333e1d2416b4853eda"
+      }
+    },
+    "BRingPrefix": {
+      "source": "e061b28f41515dd3f94e36f302575989897b8b2869311d43fdeb26202fc6d837",
+      "root": "here",
+      "compiled_source": "e061b28f41515dd3f94e36f302575989897b8b2869311d43fdeb26202fc6d837",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "03bfabe1ce3dc5a5aad2e6f8ec07c28fc82234d80ab0d252fa35c6e239b5fda2",
+      "imports": [
+        "BRingTwelve"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "BRingTwelve": "e7cf9792a443b5129e3c6fb1d864a2919c400f6f84f102612d4177f8c2bf4a03"
+      }
+    },
+    "BRingTail": {
+      "source": "babb85e36dcca2b1d9cbb8f103891bd4771d786a081c8a4a21af31965f6c2e95",
+      "root": "here",
+      "compiled_source": "babb85e36dcca2b1d9cbb8f103891bd4771d786a081c8a4a21af31965f6c2e95",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "421c90df14a9c4224016b79af7762f867309c3931bd7c5dccc064ea2ead0c317",
+      "imports": [
+        "BRingPrefix"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "BRingPrefix": "03bfabe1ce3dc5a5aad2e6f8ec07c28fc82234d80ab0d252fa35c6e239b5fda2"
+      }
+    },
+    "BRingOutput": {
+      "source": "f5649e20eaabb114fcb96563aa814b1d3c33a4f21b5f89f67a3253bf2456a0bb",
+      "root": "here",
+      "compiled_source": "f5649e20eaabb114fcb96563aa814b1d3c33a4f21b5f89f67a3253bf2456a0bb",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "ef55948e89b714943a715c703331a3a3212f5c8876ea75b595a4bc73186047b9",
+      "imports": [
+        "BRingTail"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "BRingTail": "421c90df14a9c4224016b79af7762f867309c3931bd7c5dccc064ea2ead0c317"
+      }
+    },
+    "BRingGates": {
+      "source": "196d4d4681b179408efe1455bc73ddecca030ddaaeb4b73a9357238e3aa620c8",
+      "root": "here",
+      "compiled_source": "196d4d4681b179408efe1455bc73ddecca030ddaaeb4b73a9357238e3aa620c8",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "519144ae5b6f238ac84db4dd50a756efa2040baebf1070eac95a029264b514ef",
+      "imports": [
+        "BRingOutput"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "BRingOutput": "ef55948e89b714943a715c703331a3a3212f5c8876ea75b595a4bc73186047b9"
+      }
+    },
+    "BRingChange": {
+      "source": "82148abedb62a034f5a06ecbeda186e23f00a911e4792e2fda7a41e89c1bada1",
+      "root": "here",
+      "compiled_source": "82148abedb62a034f5a06ecbeda186e23f00a911e4792e2fda7a41e89c1bada1",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "8c83edaa01f0019e9b32e8c0d975e8eca004a95acdede7062834b57ab1c7b761",
+      "imports": [
+        "BRingGates"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "BRingGates": "519144ae5b6f238ac84db4dd50a756efa2040baebf1070eac95a029264b514ef"
+      }
+    },
+    "BRingCoords": {
+      "source": "8669e3561aada569083f6aa4a7b931c2c4ff715946cd8a377bc15d8f6a82556a",
+      "root": "here",
+      "compiled_source": "8669e3561aada569083f6aa4a7b931c2c4ff715946cd8a377bc15d8f6a82556a",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "058f6d0b7af202571ea1531b9c9842db85d310956b6afaab149cdb034de652a1",
+      "imports": [
+        "BRingChange"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "BRingChange": "8c83edaa01f0019e9b32e8c0d975e8eca004a95acdede7062834b57ab1c7b761"
+      }
+    },
+    "BRingCentered": {
+      "source": "ab9763878a2e2d668a3494a62a2a2580c370383a8a85c6649342cc39b38db9a0",
+      "root": "here",
+      "compiled_source": "ab9763878a2e2d668a3494a62a2a2580c370383a8a85c6649342cc39b38db9a0",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "130e557b43f057b1eeda05142bcda3ae4cdf8159978d17c3d851cd45a19bc53d",
+      "imports": [
+        "BRingCoords"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BOrderedRing.centeredLocalized' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BOrderedRing.centeredFiberLocalized' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BOrderedRing.centered_raw_value' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "94bb348454175085d5d48c64acfd2820d6f21175aa5e522e3f9b85a97cca8836",
+      "imports_checked": {
+        "BRingCoords": "058f6d0b7af202571ea1531b9c9842db85d310956b6afaab149cdb034de652a1"
+      }
+    },
+    "BRawBasis": {
+      "source": "fcd22b1e8875b0de16c9bd7c214fc86fb803bb6e69c1c09510c21763eb56f681",
+      "root": "here",
+      "compiled_source": "fcd22b1e8875b0de16c9bd7c214fc86fb803bb6e69c1c09510c21763eb56f681",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "91b11e05345ea19fd6cedbebf1aa677f6420a98fdd5b3d815ccdfffc4d2b9892",
+      "imports": [
+        "BRingCentered",
+        "OrderedB.Top",
+        "Mathlib.Algebra.Polynomial.Taylor"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "BRingCentered": "130e557b43f057b1eeda05142bcda3ae4cdf8159978d17c3d851cd45a19bc53d",
+        "OrderedB.Top": "41bae130e1264b942e0eb36b78498d264b42b6efd66e260051b5eb9c616bd34a"
+      }
+    },
+    "BRawShift": {
+      "source": "8c9932841b7cb8dcaf538ed101328ef3a16ffe6519a79504c774f29abba59535",
+      "root": "here",
+      "compiled_source": "8c9932841b7cb8dcaf538ed101328ef3a16ffe6519a79504c774f29abba59535",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "e7f548216081c41fec27034223b8f320bc7b12d8c28247fe254d0960bcf99307",
+      "imports": [
+        "BRawBasis"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "BRawBasis": "91b11e05345ea19fd6cedbebf1aa677f6420a98fdd5b3d815ccdfffc4d2b9892"
+      }
+    },
+    "BRawSmall": {
+      "source": "90b7fd99db8c3ad395d8413d915a2a96f52057977a6726d61ad19e24f22ffb25",
+      "root": "here",
+      "compiled_source": "90b7fd99db8c3ad395d8413d915a2a96f52057977a6726d61ad19e24f22ffb25",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "cc7f49d794f6098fd35193f177124cc8e58aff1204274e3cb6c6ffc3a0ade674",
+      "imports": [
+        "BRawBasis"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "BRawBasis": "91b11e05345ea19fd6cedbebf1aa677f6420a98fdd5b3d815ccdfffc4d2b9892"
+      }
+    },
+    "BRawOctic": {
+      "source": "339a8b431424f569a425687652fa19e2613533a42518ac5f5e857c0395f2e848",
+      "root": "here",
+      "compiled_source": "339a8b431424f569a425687652fa19e2613533a42518ac5f5e857c0395f2e848",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "620ca1d33b61d85e356b79ead2d4d94014e44489be7013389d4e5f7fa28c1a98",
+      "imports": [
+        "BRawShift",
+        "BRawSmall"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "BRawShift": "e7f548216081c41fec27034223b8f320bc7b12d8c28247fe254d0960bcf99307",
+        "BRawSmall": "cc7f49d794f6098fd35193f177124cc8e58aff1204274e3cb6c6ffc3a0ade674"
+      }
+    },
+    "BRawOctMove": {
+      "source": "9eefe52e62f3d630bc5f808781dff02f2008d0cc1b6e1ec2c87e028080796710",
+      "root": "here",
+      "compiled_source": "9eefe52e62f3d630bc5f808781dff02f2008d0cc1b6e1ec2c87e028080796710",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "ff75a03e3bb050652c722c16350cef08b7bf1d016552f1237c28d3981e97a370",
+      "imports": [
+        "BRawOctic"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "BRawOctic": "620ca1d33b61d85e356b79ead2d4d94014e44489be7013389d4e5f7fa28c1a98"
+      }
+    },
+    "BRawTwelfth": {
+      "source": "b31c2d6754c47400fd6b1f76daf4b1326b34b7a42e1a83de269b7722baf6bd1e",
+      "root": "here",
+      "compiled_source": "b31c2d6754c47400fd6b1f76daf4b1326b34b7a42e1a83de269b7722baf6bd1e",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "b2b8a0d4be0cbf86cb3e4c91f8bc36e01aced44bba95ffd3687d7ec576b1a04e",
+      "imports": [
+        "BRawOctMove"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "BRawOctMove": "ff75a03e3bb050652c722c16350cef08b7bf1d016552f1237c28d3981e97a370"
+      }
+    },
+    "BRawTwenty": {
+      "source": "e590b2a698d076255d620e02910ca22ed9e904d4a926104c15a73e83988d7d4a",
+      "root": "here",
+      "compiled_source": "e590b2a698d076255d620e02910ca22ed9e904d4a926104c15a73e83988d7d4a",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "5df7a0a923b966f3d0b11cdbc4a9b201ad6bc0bfafe4e611aed563f63fb9dfdc",
+      "imports": [
+        "BRawTwelfth"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "BRawTwelfth": "b2b8a0d4be0cbf86cb3e4c91f8bc36e01aced44bba95ffd3687d7ec576b1a04e"
+      }
+    },
+    "BRawFinal": {
+      "source": "b13f70e606b2cd42321d256778dd7dc96b8d6ebcafcec0c67001b0d95a61226f",
+      "root": "here",
+      "compiled_source": "b13f70e606b2cd42321d256778dd7dc96b8d6ebcafcec0c67001b0d95a61226f",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "651a1b9583efd5f37a98bd1192a38e05a22ff6f6e383059b9e04a5d6e646e25f",
+      "imports": [
+        "BRawTwenty"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "BRawTwenty": "5df7a0a923b966f3d0b11cdbc4a9b201ad6bc0bfafe4e611aed563f63fb9dfdc"
+      }
+    },
+    "BRawReadout": {
+      "source": "4ea32e74bbe0692ee3326715d3e1a720b44bd21cb9f460381baf3c78df799fa7",
+      "root": "here",
+      "compiled_source": "4ea32e74bbe0692ee3326715d3e1a720b44bd21cb9f460381baf3c78df799fa7",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "1e69b3433c09858b3335a2e92198b68e690245aaad7ec703df85033cdf798181",
+      "imports": [
+        "BRawFinal"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "BRawFinal": "651a1b9583efd5f37a98bd1192a38e05a22ff6f6e383059b9e04a5d6e646e25f"
+      }
+    },
+    "BRawSlots": {
+      "source": "ead0feee7326ad760567cdb169057ae2a9e1c8e5e867e7f21ec5686d11f18fac",
+      "root": "here",
+      "compiled_source": "ead0feee7326ad760567cdb169057ae2a9e1c8e5e867e7f21ec5686d11f18fac",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "232545e9e9218124406aea2567be375d61c69b84b89922db6842e38a98bf9a7d",
+      "imports": [
+        "BRawReadout"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "BRawReadout": "1e69b3433c09858b3335a2e92198b68e690245aaad7ec703df85033cdf798181"
+      }
+    },
+    "BRawWire": {
+      "source": "ef53ee9290f2f0a3ea2775a74e19484cecd4946c90a2cf76f58cfaba1b33b787",
+      "root": "here",
+      "compiled_source": "ef53ee9290f2f0a3ea2775a74e19484cecd4946c90a2cf76f58cfaba1b33b787",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "937fce2ca27f643ff29cc239c7245ffc52fa559560162e074a0fb3945f12ab22",
+      "imports": [
+        "BRawSlots"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "BRawSlots": "232545e9e9218124406aea2567be375d61c69b84b89922db6842e38a98bf9a7d"
+      }
+    },
+    "BRawAction": {
+      "source": "f960a167f71f48ed00ea37e7504eb67786dbada405443df2685a492ae6ec2295",
+      "root": "here",
+      "compiled_source": "f960a167f71f48ed00ea37e7504eb67786dbada405443df2685a492ae6ec2295",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "42733b785823e709e74d24a0574e3cbd8aada9dfd3db1750861bea4a714ad71f",
+      "imports": [
+        "BRawWire"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BRawRing.matchFiber' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "cf57e2775c52bcd7c822905e3e17bbb2d02905c98da84d1b8798318259b9be7f",
+      "imports_checked": {
+        "BRawWire": "937fce2ca27f643ff29cc239c7245ffc52fa559560162e074a0fb3945f12ab22"
+      }
+    },
+    "BRawNormalize": {
+      "source": "023bffb2744a3f27884c087f121cf76bd343a70cb3120e647d36ea1c8ea4e8ba",
+      "root": "here",
+      "compiled_source": "023bffb2744a3f27884c087f121cf76bd343a70cb3120e647d36ea1c8ea4e8ba",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "2b5439be3f6557dc5883d0320ce2e583a3e0374ca835c9f406423db822422549",
+      "imports": [
+        "BRawAction"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BRawRing.fullRawFiber' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BRawRing.fullAffineFiberLocalized' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "e197ef474bddf6ce74e3a59c47d0390685d551e14ba1b5068e041ba66da20819",
+      "imports_checked": {
+        "BRawAction": "42733b785823e709e74d24a0574e3cbd8aada9dfd3db1750861bea4a714ad71f"
+      }
+    },
+    "BRawEleven": {
+      "source": "0ae9524a31aee289963800c6ad0efdb649b1d178e005ee73f59bc474f3044cd2",
+      "root": "here",
+      "compiled_source": "0ae9524a31aee289963800c6ad0efdb649b1d178e005ee73f59bc474f3044cd2",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "42eca8fe4dcc0b94e01dce783d3bfb5360da0692093bc017c8d5a6093c8727fa",
+      "imports": [
+        "BRawNormalize"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BRawRing.affineElevenLocalized' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BRawRing.fullElevenFiberLocalized' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "f99a239fc77327f5d035ce378776678c84def2a1c8af0829e0b76ca6c91a8f81",
+      "imports_checked": {
+        "BRawNormalize": "2b5439be3f6557dc5883d0320ce2e583a3e0374ca835c9f406423db822422549"
+      }
+    },
+    "BRowNatural": {
+      "source": "b16259872e5faebbed38aca51352d92348ebb640fd471a31e615e9890e6e6cb1",
+      "root": "here",
+      "compiled_source": "b16259872e5faebbed38aca51352d92348ebb640fd471a31e615e9890e6e6cb1",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "1250d84d3cd63d05201056c3d32e3d1382562c9fb6afe29c7e70a7b0509e75cc",
+      "imports": [
+        "BRawEleven"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BRowBridge.sectionT_map' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "6a9fc861e58e883fb55ea74d669e7219d898674b777c48ce3a6e9e42de3771c2",
+      "imports_checked": {
+        "BRawEleven": "42eca8fe4dcc0b94e01dce783d3bfb5360da0692093bc017c8d5a6093c8727fa"
+      }
+    },
+    "BRowNaturalFull": {
+      "source": "5fd2833d447f74a75ef9f52db433a463829f45cdc7e7cd01153eeb41c791ca5c",
+      "root": "here",
+      "compiled_source": "5fd2833d447f74a75ef9f52db433a463829f45cdc7e7cd01153eeb41c791ca5c",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "0056fa85616c03dfaa980125d40b6b4ef0ee70fb22c5f3143359df0991ffdf29",
+      "imports": [
+        "BRowNatural"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BRowBridge.recover_map' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BRowBridge.rows_map' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "ae66b28c16944fd57ccaecd47bf3db0120c5ca402b0a0c463a0dbfd289ff3ab7",
+      "imports_checked": {
+        "BRowNatural": "1250d84d3cd63d05201056c3d32e3d1382562c9fb6afe29c7e70a7b0509e75cc"
+      }
+    },
+    "FirstRowSpecialize": {
+      "source": "3d6528179542bb5c516c8df583ca54dd5d28aa8c3650d5ed7b7a9685e1c9b006",
+      "root": "here",
+      "compiled_source": "3d6528179542bb5c516c8df583ca54dd5d28aa8c3650d5ed7b7a9685e1c9b006",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "133b2ba1ce2a612de5cbab67095d54e0af0c98da1f73bc17051a2f70732fd403",
+      "imports": [
+        "FirstSpecialize",
+        "BRowNaturalFull"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FreeRows.input_vec' depends on axioms: [propext]\n'MultiplicationBudget.BReflection.FreeRows.universal_eval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FreeRows.specialize' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "26f1286341b3ed7f4b43d902517614982956c95774ffc62b2dc963ac97fb6ed2",
+      "imports_checked": {
+        "FirstSpecialize": "b48a7ec57973ed174d3311836d76a33637c513402a131c045b97bf97879a19df",
+        "BRowNaturalFull": "0056fa85616c03dfaa980125d40b6b4ef0ee70fb22c5f3143359df0991ffdf29"
+      }
+    },
+    "FirstPoleTransport": {
+      "source": "9155746bec811c500921d297bf3bb6fad4a935f2a5ee2d8a09304f6af01ea61f",
+      "root": "here",
+      "compiled_source": "9155746bec811c500921d297bf3bb6fad4a935f2a5ee2d8a09304f6af01ea61f",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "b21b1aaeef64a06af67b24d506023a98a7ca17a786bab18963bed3620d2c405e",
+      "imports": [
+        "PrimeLocalField",
+        "FirstPoleEmbeddings",
+        "Mathlib.RingTheory.DedekindDomain.Dvr",
+        "Mathlib.RingTheory.Valuation.ValuationRing"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.regular_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.regular_map' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.pole_denominator' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.regular_map_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "0dc15b2a2fdc9e94e4adb04db559770ef4e8fa4a79a7aedfe9b204f7a51de72a",
+      "imports_checked": {
+        "PrimeLocalField": "93549f4b4cfaddd23a0bb767445bc34ba02d04bfc48b90c6e314109b3154fcce",
+        "FirstPoleEmbeddings": "999dcb1f55c98f47c8bbcbc582372dc817e2dd2f9ee77eedc25f3d5612d97284"
+      }
+    },
+    "FirstPoleRegular": {
+      "source": "83bce0595bca915803ee2d211462e37bb6a12e13bdce3f8658f0796135c0f5c1",
+      "root": "here",
+      "compiled_source": "83bce0595bca915803ee2d211462e37bb6a12e13bdce3f8658f0796135c0f5c1",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "13bcd17f8ba1460e842306f70f9ccaf065f6db7b810aac61764de3ae8b4811b7",
+      "imports": [
+        "FirstPoleClosure",
+        "FirstPoleTransport"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.regular_at_contraction' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.escape_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "6921d35019b614f009d3c5d3ca469fd39a5d0a9cdeea24ad53c54b15a9c6555f",
+      "imports_checked": {
+        "FirstPoleClosure": "94ab0ba162e1c7263e5cc71d995c1ddb9377169210242e1243ab07c9483fc01a",
+        "FirstPoleTransport": "b21b1aaeef64a06af67b24d506023a98a7ca17a786bab18963bed3620d2c405e"
+      }
+    },
+    "FirstSliceTower019": {
+      "source": "47180bea45b20e86ca633682fb84699f8f206289993bad72823b30af4b9362e4",
+      "root": "here",
+      "compiled_source": "47180bea45b20e86ca633682fb84699f8f206289993bad72823b30af4b9362e4",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "5fbdb8c6f53a733afd9d1da01b41d84183adda639bacefbfd706a7f841e74266",
+      "imports": [
+        "FirstSliceGCD019",
+        "Mathlib.Algebra.QuadraticAlgebra.Basic",
+        "Mathlib.RingTheory.Ideal.Operations"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.lift_root' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.square_identity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.centered_equation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.eval_det' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.quadratic' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.eval_residual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "c38f010f7738ddea0b878df31f83692ea5696faa0ebb279ab3bb56a2ab1af606",
+      "imports_checked": {
+        "FirstSliceGCD019": "2577006c9acf603416fa92150d241784e1b726e717a161656250ef2eefb4dd6c"
+      }
+    },
+    "FirstSliceSmall019": {
+      "source": "da069302af12b1f8858d15ac5f43ccd2d72117f3710eb6f5b2dcbebcc1401443",
+      "root": "here",
+      "compiled_source": "da069302af12b1f8858d15ac5f43ccd2d72117f3710eb6f5b2dcbebcc1401443",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "ff203ca88a49979efd76f3a726ef3aaf06a2bffe249e36f94b4422011d45e0fc",
+      "imports": [
+        "FirstSliceTower019",
+        "FirstSliceJoint019",
+        "Mathlib.LinearAlgebra.Matrix.ToLin"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.Universal.validQ' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.Universal.validD' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.Universal.point' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.Universal.necessity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.Universal.open_empty' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.Universal.small_criterion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.from_quotient' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.small_unit' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.recover_first' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.from_five' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Seed.four_by_twenty' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "a2988027c0e7e899672e1baf77590c9a9870bf17398fc41a96660dd8aecbdf15",
+      "imports_checked": {
+        "FirstSliceTower019": "5fbdb8c6f53a733afd9d1da01b41d84183adda639bacefbfd706a7f841e74266",
+        "FirstSliceJoint019": "c43e591f8f2df03c867ca1c0d69daa8c52cda45cfba2b6f5e731a8c8229e5eb4"
+      }
+    },
+    "FirstSliceTrace019A": {
+      "source": "c648a34f80ec125c533accd4091a11053e976a145c65e002dd3d84a8f7bfac23",
+      "root": "here",
+      "compiled_source": "c648a34f80ec125c533accd4091a11053e976a145c65e002dd3d84a8f7bfac23",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "c7662b3a810832bff4cd67f6842f590b3628a3a9744dde00cb53cd47abbc71f6",
+      "imports": [
+        "NW019S.Original"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.TransferWide.System019.ExactPrefix.p15' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "dfe298de49530a06e2b9c2d854c8d6e6e5d1a42cd7ef01b5db12803b3ad9f9ee",
+      "imports_checked": {
+        "NW019S.Original": "2cc126225d936f506307fd2a084e939e8983f2b84276945f8e8d383ff3ae56da"
+      }
+    },
+    "FirstSliceTrace019B": {
+      "source": "bedca0947fae4f3fefd1de303ac5268d7e114a7b1aa1a5f6bb72a8a3b415ae03",
+      "root": "here",
+      "compiled_source": "bedca0947fae4f3fefd1de303ac5268d7e114a7b1aa1a5f6bb72a8a3b415ae03",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "0006115d26c6fd0a89c2e3100c23bd0dcb95eda01b70617f3b9ffe8b9f8b2114",
+      "imports": [
+        "FirstSliceTrace019A"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.TransferWide.System019.ExactPrefix.p18' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "36fd2ffa611b3c9479f58ea630c07441da142527c6e3e4f969c39a8038877a9a",
+      "imports_checked": {
+        "FirstSliceTrace019A": "c7662b3a810832bff4cd67f6842f590b3628a3a9744dde00cb53cd47abbc71f6"
+      }
+    },
+    "SecondPoleLinkElimination": {
+      "source": "3d4ac285fd1badb6d9a6fa96ec1348c5039183053911b61859110abef72af4cb",
+      "root": "here",
+      "compiled_source": "3d4ac285fd1badb6d9a6fa96ec1348c5039183053911b61859110abef72af4cb",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "1721de071a6f309ce4e518e7cc93949e1ba3a7ca15bcac315ef26fe2b0c01b9b",
+      "imports": [
+        "QuarterRankGeometry",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.FinCases"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.Semilinear.SecondPole.Closed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Closed.pivot' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.closed_mem' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.sample' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.sample_input' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.sample_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.closed_sample' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pairU_mem' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pairU' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pairU_rel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pairB_mem' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pairB' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pairB_rel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pairL_mem' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pairL' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pairL_rel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pairI_mem' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pairI' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pairI_rel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pairZ_mem' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pairZ' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pairZ_rel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pairJ_mem' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pairJ' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pairJ_rel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pairH_mem' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pairH' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pairH_rel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pairV_mem' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pairV' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pairV_rel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.fullSupport' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.input_mem' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pairL_decompose' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pair_both_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pair_Z_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pair_regular' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pair_a_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pair_excluded' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "a00137cd81cfd86be9ce4b1f679604d9d3e728ff4561fd0021ecaadc02875fe3",
+      "imports_checked": {
+        "QuarterRankGeometry": "0792fa22fd4e7d80cd4f40450960b77e953ff98b5645ed562f5713fd5b347586"
+      }
+    },
+    "SecondPoleLinkBase": {
+      "source": "e3bac06b65b4704cb627cd89ce049612837bc60021e62c5ae1e2915665915409",
+      "root": "here",
+      "compiled_source": "e3bac06b65b4704cb627cd89ce049612837bc60021e62c5ae1e2915665915409",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "1e16bd5dc4d54ab37c5b85f08ca817d8d7b7f494750e2c6725994c092d839f80",
+      "imports": [
+        "BRowNaturalFull",
+        "NormalB.Labels",
+        "Mathlib.Algebra.DualNumber",
+        "Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation",
+        "StagesB.Scale",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Algebra.Polynomial.Eval.Degree",
+        "Mathlib.RingTheory.Valuation.LocalSubring",
+        "Mathlib.Data.Finset.Max",
+        "Mathlib.RingTheory.LocalRing.ResidueField.Basic",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Ring.Parity",
+        "Mathlib.Data.Finset.Card"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.Semilinear.SecondPole.local_image_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.both_iff' depends on axioms: [propext, Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.rowLift_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.packed_iff' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.lift_input_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.bounded' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.allBounds' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.colors' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.eleven' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.bounded_raw_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.forgetOdd' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.rationalMap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.firstBounds' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.first_bounds_recover' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.first_homogeneous' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.rescale' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.residue' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.choose_second' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.choose_first' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pivots' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.normalized_residue' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.common_order' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.exchanged_beta' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.residue_unit' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pick_scale' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.normalize_max' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.parity_count' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.weighted_parity_count' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "e625b671397abbb3e5ce522a52bb9d7b254c53c3965ad7f2ad5cf107d1886fc3",
+      "imports_checked": {
+        "BRowNaturalFull": "0056fa85616c03dfaa980125d40b6b4ef0ee70fb22c5f3143359df0991ffdf29",
+        "NormalB.Labels": "8284622d0406fdcfcd7efed6ba489fc633ba80d6bca88da93e340180a749b022",
+        "StagesB.Scale": "7dafdea406a4d45a32446d041867fa74e32beab1e43ad4734b937a8d96f89d3a"
+      }
     }
   },
   "checks": {
@@ -9744,6 +11272,75 @@
         "FirstPoleClosure": "94ab0ba162e1c7263e5cc71d995c1ddb9377169210242e1243ab07c9483fc01a"
       },
       "method": "leanchecker -v"
+    },
+    "Stock_FirstRowSpecialize": {
+      "exit": 0,
+      "log": "33c40d00b5ae63d767a5597ff98ef4c3d92db70867c052d4ef78043531d79d5b",
+      "objects": {
+        "FirstRowSpecialize": "133b2ba1ce2a612de5cbab67095d54e0af0c98da1f73bc17051a2f70732fd403"
+      },
+      "method": "leanchecker -v"
+    },
+    "Imports_FirstPoleTransport": {
+      "exit": 0,
+      "log": "d846aa0e9e06b24f56f7fff3159ec74b6d2aa9f35d790d6f533eff7efe98b201",
+      "objects": {
+        "FirstPoleTransport": "b21b1aaeef64a06af67b24d506023a98a7ca17a786bab18963bed3620d2c405e"
+      },
+      "method": "LeanChecker.replayFromImports",
+      "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
+    },
+    "Stock_FirstPoleRegular": {
+      "exit": 0,
+      "log": "580ab2746fa3fbec0195fdec64c8dcad82218f51a9d5d7ddf2985bd50afb3ebd",
+      "objects": {
+        "FirstPoleRegular": "13bcd17f8ba1460e842306f70f9ccaf065f6db7b810aac61764de3ae8b4811b7"
+      },
+      "method": "leanchecker -v"
+    },
+    "Sequential_6424accbb07d0da51250cc67": {
+      "exit": 0,
+      "log": "b8dc17e3bba1033db54ca258f29ec0221e20383d26b4205237e397bd37f36361",
+      "objects": {
+        "FirstSliceTower019": "5fbdb8c6f53a733afd9d1da01b41d84183adda639bacefbfd706a7f841e74266",
+        "FirstSliceSmall019": "ff203ca88a49979efd76f3a726ef3aaf06a2bffe249e36f94b4422011d45e0fc"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "FirstSliceTower019",
+        "FirstSliceSmall019"
+      ]
+    },
+    "Sequential_c2eeb923e65507b506fde095": {
+      "exit": 0,
+      "log": "920dcd936bb3b9412890b164cf968388ce17c9b52493d3fdaa3b3265b6035583",
+      "objects": {
+        "FirstSliceTrace019A": "c7662b3a810832bff4cd67f6842f590b3628a3a9744dde00cb53cd47abbc71f6",
+        "FirstSliceTrace019B": "0006115d26c6fd0a89c2e3100c23bd0dcb95eda01b70617f3b9ffe8b9f8b2114"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "FirstSliceTrace019A",
+        "FirstSliceTrace019B"
+      ]
+    },
+    "Stock_SecondPoleLinkElimination": {
+      "exit": 0,
+      "log": "5d6c7b8212b2617f7c5c8d3e1e229b0565ba4dfcb62bcf9c34f6f617275f5527",
+      "objects": {
+        "SecondPoleLinkElimination": "1721de071a6f309ce4e518e7cc93949e1ba3a7ca15bcac315ef26fe2b0c01b9b"
+      },
+      "method": "leanchecker -v"
+    },
+    "Stock_SecondPoleLinkBase": {
+      "exit": 0,
+      "log": "1eaa109bd2734dce1ed8266a13759e7193e31b63d972a3d54b664d81d14bed79",
+      "objects": {
+        "SecondPoleLinkBase": "1e16bd5dc4d54ab37c5b85f08ca817d8d7b7f494750e2c6725994c092d839f80"
+      },
+      "method": "leanchecker -v"
     }
   },
   "audits": {
@@ -10257,6 +11854,113 @@
         "FirstPoleTower": 9,
         "FirstPoleCount": 3,
         "FirstPoleClosure": 2
+      }
+    },
+    "RowSpecializationAudit32733435ba7c": {
+      "exit": 0,
+      "log": "7e6fe15ebafebe8557bb2794fd561b13e6dbe245b0abcf9a23b204a3d5d88413",
+      "source": "caa274f7f4bde9c88cffc8b07bd2fffb2a9b1d09eabad9dcaa33f3afc7514d86",
+      "counts": {
+        "BRowDivision": 8,
+        "BRowHigh": 35,
+        "BRowPivots": 29,
+        "BRowSection": 80,
+        "BRowSectionUnique": 27,
+        "BRowNextCoeff": 13,
+        "BRowFactors": 38,
+        "BRowLastFactor": 9,
+        "BRowOutput": 35,
+        "BRowPack": 42,
+        "BRowInputSource": 14,
+        "BRowInputGauge": 9,
+        "BRowGaugeShift": 13,
+        "BRowReadInputs": 11
+      }
+    },
+    "RowSpecializationAudite82f5dcd53fa": {
+      "exit": 0,
+      "log": "95f2e58c56ad053b1d0f5d991bf676b646faacc13112cfb2613f327c62516e40",
+      "source": "ffc45d60dbb9da25a45e14eb781a017b54a8c142fd45735c6bb3e90749ba2d9c",
+      "counts": {
+        "BRowOriginalInverse": 5,
+        "BRowScheme": 18,
+        "BRingOctic": 55,
+        "BRingGuard": 47,
+        "BRingTwelve": 16,
+        "BRingPrefix": 67,
+        "BRingTail": 52,
+        "BRingOutput": 12,
+        "BRingGates": 11,
+        "BRingChange": 21,
+        "BRingCoords": 9,
+        "BRingCentered": 28,
+        "BRawBasis": 28,
+        "BRawShift": 13
+      }
+    },
+    "RowSpecializationAuditadcf91777e7a": {
+      "exit": 0,
+      "log": "dd4ac580a1ca49d8f7d7147e0304ff16290d2c2cdd5bb9fe4020223953cefd0e",
+      "source": "daba931e5e89034cb3a02610e14b26400ce1a6aa13aa8d3f87ecfef4e7d8d911",
+      "counts": {
+        "BRawSmall": 19,
+        "BRawOctic": 50,
+        "BRawOctMove": 7,
+        "BRawTwelfth": 42,
+        "BRawTwenty": 42,
+        "BRawFinal": 42,
+        "BRawReadout": 45,
+        "BRawSlots": 6,
+        "BRawWire": 8,
+        "BRawAction": 9,
+        "BRawNormalize": 42,
+        "BRawEleven": 11,
+        "BRowNatural": 20,
+        "BRowNaturalFull": 19
+      }
+    },
+    "RowSpecializationAudit3cee6ae937a4": {
+      "exit": 0,
+      "log": "b8256320f2940df71a1c09d08c24c155d8dbc98f8a43ba3f92a233a29695c785",
+      "source": "b7637e078e56f61cb2a30fc297b90006e6e0d6017fc5d1e729c6cbbcef17f9f6",
+      "counts": {
+        "FirstRowSpecialize": 8
+      }
+    },
+    "PoleRegularAudite3eea4aa0ab4": {
+      "exit": 0,
+      "log": "bf4d02823317e4bef58a71b099501080df040120b309ff79cc5fba43a36f0667",
+      "source": "535c6a41a29b1f5b3d5d80f999040f8248ac15dd75f8ff7baed1926375c5721e",
+      "counts": {
+        "FirstPoleTransport": 11,
+        "FirstPoleRegular": 8
+      }
+    },
+    "FirstSliceSmall019Group": {
+      "exit": 0,
+      "log": "35c085d9bbbfce5c8af0c66f7853dc2e68fea39981f023f884fb440d47496c7c",
+      "source": "224d4b3a6ada834beb8705531452eb85cabd51763c6f3a4100da29d4a5dde724",
+      "counts": {
+        "FirstSliceTower019": 103,
+        "FirstSliceSmall019": 58
+      }
+    },
+    "FirstSliceRaw019Group": {
+      "exit": 0,
+      "log": "31fa7ef8570acd38db7ee021b29d978941089a27740e03e496f4ea51bae9713a",
+      "source": "514384accce1d5634e30c329714b728bafa30c2e14fe97dca5fba3dd0dc3f2ad",
+      "counts": {
+        "FirstSliceTrace019A": 123,
+        "FirstSliceTrace019B": 269
+      }
+    },
+    "SecondPoleAudit34e8a3537b52b3": {
+      "exit": 0,
+      "log": "767c5e492d9dd9bd74fb5cdf80e3c8e3cc4d130d478f8e231843693bb9b730b2",
+      "source": "54fed00af90781d7f2bfcbb8a1e75ad868617f8b2f75d129f10d70f47616a31d",
+      "counts": {
+        "SecondPoleLinkBase": 75,
+        "SecondPoleLinkElimination": 55
       }
     }
   },
@@ -11196,9 +12900,345 @@
       "compiler": "c440fe5a146e1261990458c646f08009bda605417662108b947ac14734e32818",
       "paired": true,
       "verbose": false
+    },
+    "BRowDivision": {
+      "source": "7cb530bd1f567f67e486833ebfc96b88ee3d9811d25a70cbb6a6c6939c8ef756",
+      "object": "029705c9e9a00bbac7b7b2808f8747f136f309331f65f7518f3d01167f0c90de",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRowHigh": {
+      "source": "8f3120ae2c5f5a4adc4c51efce6157481da3e1d9a451a056c48a911f84bd5542",
+      "object": "e4a2b202e1c26d5f8364c18ab1d1af356c48052445e3b725c97d6b838a68c242",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRowPivots": {
+      "source": "1f234988d3bc135b5344baf95ab00e2419ce0556178c2a615ef5000992889d37",
+      "object": "f84551d39e5a29369d8c8c78cfa6793fe7fb8aeebd65510d2df72c94002451f1",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRowSection": {
+      "source": "66b2693f77996e0b3c8c70f09317b8f0b3bf3803baf0788e298a4dd073ed54d1",
+      "object": "e55c11959729671f6efeab86295e87ddc85ad950775cc0f7b667a69a6b96aa80",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRowSectionUnique": {
+      "source": "f8f7dec83ae5b0e2c0bace6a6ee7b2b8bd9f84e107cadb0583b5ec19d53a8967",
+      "object": "99c619711346954fd3ce8b3266aaf756a3ada491110e812c03c7a58764d3afe8",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRowNextCoeff": {
+      "source": "3bc20311d6a63b7507efab7fc715e642378000dc493b1ada9df5830798f9f7fa",
+      "object": "0e12b748fc2576cfb9bb7529b9f2db6ea2b7864d8594ee10a38dc23d3158bdd9",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRowFactors": {
+      "source": "a44facd2b51de1daf7ad9404690b73e6f05640708f5926d283b09611e1e6c68c",
+      "object": "aece37ef7b7d0d48bfc8980386680efa478fe92aa9481c53376b6cd535c7c05e",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRowLastFactor": {
+      "source": "636b9ac8a4c055fba6b9b9618ec2dc1d57e6b4bd61411117baa47139eadc1043",
+      "object": "527678666fa708c5bf683567c427f8fc7224234ac58e1207d8b6a3bdd42d551a",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRowOutput": {
+      "source": "315164467c790dc289e257706df41115fed14c12410a77c2cbf414f3d23a9d4d",
+      "object": "25b7832d4f01278506d44286df09fa5541d9a5fdfb6bab4f2527272a5644b44a",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRowPack": {
+      "source": "695345327aca69244d7c9e6d1f0e1a8a156652d5064ca67bad0781083a9e7f92",
+      "object": "7c3a4487d9f62c16dae356766071ef7f01be23ad0556ab4bcea54f90dce3f75d",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRowInputSource": {
+      "source": "a33c85eecdd9e8679c80305b140df065214402f77d7512a88d1fd0f09ccd1594",
+      "object": "3c07944f561ebf5b76ca916221f3a62a7ef5e7530cac028f2fde1f51a314a4bf",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRowInputGauge": {
+      "source": "c24e81df1da87e86e3fc0ff57fecfa6a546db1e65b512d9cde41db03e764db16",
+      "object": "bd2e82cf6f4fbd7ae9ffadac5de207a91b5b17ae8e0223e3eafc452e4236fdb9",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRowGaugeShift": {
+      "source": "f1c3c19491092a5181c57bd34f8c6537c9550566b002eab85611873af15ab55e",
+      "object": "4c7cc7d8d1c0ff0d740cdd7a62423d900bb455a2f8373f7d86ee4656994a2a3c",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRowReadInputs": {
+      "source": "80702a48119a85aedb46f99ef43a112d330903f92d3302c579816f33a71b27bf",
+      "object": "9493f33420a7dc861e74c8eb136f66fffc342e22873fe56eb3aa94d1ec0e09a3",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRowOriginalInverse": {
+      "source": "11ab7b2e6f3c6110c68cf6c59270128fce35aedb5d3e061a432f711eb21fa8d9",
+      "object": "1f8465b8e9f285e042b21e687eb45df387a4e02e3c69b3d3e2f9b887808564d3",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRowScheme": {
+      "source": "675661fe9d0dc5549609a24289b8a5b8df37f7885dc9c18bf7b0d4d5ab798ed6",
+      "object": "7bf11623586c23c6be98d70c741d3cf37d72d8fd212f0a8802f8f3ff38a44391",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRingOctic": {
+      "source": "c7d0a31d8ce013eb8fa1335fe13ba5d1206f9e7349f7ad659ab9cea3e25a0a25",
+      "object": "c28816162ea2564c8317a3418732ad0ffc3c50f9bad48ed96b72b97da5f7e740",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRingGuard": {
+      "source": "eb6e7b23a998d2c5e326dc876fc9f808d6ae123b9838850b5958de76895ae5c8",
+      "object": "0cba487ecfe4710d14191432143c960ada05065955d19d333e1d2416b4853eda",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRingTwelve": {
+      "source": "f595546639a7b65839edb58fc980a466a60fa694b7d99ac4287f59a5c59d52fe",
+      "object": "e7cf9792a443b5129e3c6fb1d864a2919c400f6f84f102612d4177f8c2bf4a03",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRingPrefix": {
+      "source": "e061b28f41515dd3f94e36f302575989897b8b2869311d43fdeb26202fc6d837",
+      "object": "03bfabe1ce3dc5a5aad2e6f8ec07c28fc82234d80ab0d252fa35c6e239b5fda2",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRingTail": {
+      "source": "babb85e36dcca2b1d9cbb8f103891bd4771d786a081c8a4a21af31965f6c2e95",
+      "object": "421c90df14a9c4224016b79af7762f867309c3931bd7c5dccc064ea2ead0c317",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRingOutput": {
+      "source": "f5649e20eaabb114fcb96563aa814b1d3c33a4f21b5f89f67a3253bf2456a0bb",
+      "object": "ef55948e89b714943a715c703331a3a3212f5c8876ea75b595a4bc73186047b9",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRingGates": {
+      "source": "196d4d4681b179408efe1455bc73ddecca030ddaaeb4b73a9357238e3aa620c8",
+      "object": "519144ae5b6f238ac84db4dd50a756efa2040baebf1070eac95a029264b514ef",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRingChange": {
+      "source": "82148abedb62a034f5a06ecbeda186e23f00a911e4792e2fda7a41e89c1bada1",
+      "object": "8c83edaa01f0019e9b32e8c0d975e8eca004a95acdede7062834b57ab1c7b761",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRingCoords": {
+      "source": "8669e3561aada569083f6aa4a7b931c2c4ff715946cd8a377bc15d8f6a82556a",
+      "object": "058f6d0b7af202571ea1531b9c9842db85d310956b6afaab149cdb034de652a1",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRingCentered": {
+      "source": "ab9763878a2e2d668a3494a62a2a2580c370383a8a85c6649342cc39b38db9a0",
+      "object": "130e557b43f057b1eeda05142bcda3ae4cdf8159978d17c3d851cd45a19bc53d",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRawBasis": {
+      "source": "fcd22b1e8875b0de16c9bd7c214fc86fb803bb6e69c1c09510c21763eb56f681",
+      "object": "91b11e05345ea19fd6cedbebf1aa677f6420a98fdd5b3d815ccdfffc4d2b9892",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRawShift": {
+      "source": "8c9932841b7cb8dcaf538ed101328ef3a16ffe6519a79504c774f29abba59535",
+      "object": "e7f548216081c41fec27034223b8f320bc7b12d8c28247fe254d0960bcf99307",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRawSmall": {
+      "source": "90b7fd99db8c3ad395d8413d915a2a96f52057977a6726d61ad19e24f22ffb25",
+      "object": "cc7f49d794f6098fd35193f177124cc8e58aff1204274e3cb6c6ffc3a0ade674",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRawOctic": {
+      "source": "339a8b431424f569a425687652fa19e2613533a42518ac5f5e857c0395f2e848",
+      "object": "620ca1d33b61d85e356b79ead2d4d94014e44489be7013389d4e5f7fa28c1a98",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRawOctMove": {
+      "source": "9eefe52e62f3d630bc5f808781dff02f2008d0cc1b6e1ec2c87e028080796710",
+      "object": "ff75a03e3bb050652c722c16350cef08b7bf1d016552f1237c28d3981e97a370",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRawTwelfth": {
+      "source": "b31c2d6754c47400fd6b1f76daf4b1326b34b7a42e1a83de269b7722baf6bd1e",
+      "object": "b2b8a0d4be0cbf86cb3e4c91f8bc36e01aced44bba95ffd3687d7ec576b1a04e",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRawTwenty": {
+      "source": "e590b2a698d076255d620e02910ca22ed9e904d4a926104c15a73e83988d7d4a",
+      "object": "5df7a0a923b966f3d0b11cdbc4a9b201ad6bc0bfafe4e611aed563f63fb9dfdc",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRawFinal": {
+      "source": "b13f70e606b2cd42321d256778dd7dc96b8d6ebcafcec0c67001b0d95a61226f",
+      "object": "651a1b9583efd5f37a98bd1192a38e05a22ff6f6e383059b9e04a5d6e646e25f",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRawReadout": {
+      "source": "4ea32e74bbe0692ee3326715d3e1a720b44bd21cb9f460381baf3c78df799fa7",
+      "object": "1e69b3433c09858b3335a2e92198b68e690245aaad7ec703df85033cdf798181",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRawSlots": {
+      "source": "ead0feee7326ad760567cdb169057ae2a9e1c8e5e867e7f21ec5686d11f18fac",
+      "object": "232545e9e9218124406aea2567be375d61c69b84b89922db6842e38a98bf9a7d",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRawWire": {
+      "source": "ef53ee9290f2f0a3ea2775a74e19484cecd4946c90a2cf76f58cfaba1b33b787",
+      "object": "937fce2ca27f643ff29cc239c7245ffc52fa559560162e074a0fb3945f12ab22",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRawAction": {
+      "source": "f960a167f71f48ed00ea37e7504eb67786dbada405443df2685a492ae6ec2295",
+      "object": "42733b785823e709e74d24a0574e3cbd8aada9dfd3db1750861bea4a714ad71f",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRawNormalize": {
+      "source": "023bffb2744a3f27884c087f121cf76bd343a70cb3120e647d36ea1c8ea4e8ba",
+      "object": "2b5439be3f6557dc5883d0320ce2e583a3e0374ca835c9f406423db822422549",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRawEleven": {
+      "source": "0ae9524a31aee289963800c6ad0efdb649b1d178e005ee73f59bc474f3044cd2",
+      "object": "42eca8fe4dcc0b94e01dce783d3bfb5360da0692093bc017c8d5a6093c8727fa",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRowNatural": {
+      "source": "b16259872e5faebbed38aca51352d92348ebb640fd471a31e615e9890e6e6cb1",
+      "object": "1250d84d3cd63d05201056c3d32e3d1382562c9fb6afe29c7e70a7b0509e75cc",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
+    },
+    "BRowNaturalFull": {
+      "source": "5fd2833d447f74a75ef9f52db433a463829f45cdc7e7cd01153eeb41c791ca5c",
+      "object": "0056fa85616c03dfaa980125d40b6b4ef0ee70fb22c5f3143359df0991ffdf29",
+      "kind": "prior",
+      "receipt": "c426fff09330e389037028260f9780cd53fe2d8dc047261258b8218a526ac496",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verbose": false
     }
   },
-  "declarations": 15625,
+  "declarations": 17442,
   "input019": {
     "archive": "cca8df5b76532e71f2e042c1260a9d079fba1942805f36d10daa663f7c41a425",
     "original": "3d9d76f0c22854efd9f13b9361a724bb47fc8b5ae032acf3f13b9f7ec8c1accb",

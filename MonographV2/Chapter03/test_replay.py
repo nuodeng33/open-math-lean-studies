@@ -114,13 +114,14 @@ def main(repo):
         buf = r.normalized(evidence / "Audits" / (key + ".txt"))
         if r.generated_equations(key, buf, meta["claims"]) != {module}:
             raise ValueError("equation client")
-        for bad in (buf + b"\n", buf.replace(b"coeffH.eq_1", b"coeffH.eq_2"),
+        sample = next(n.encode() for n in sorted(r.EQUATIONS) if n.encode() in buf)
+        for bad in (buf + b"\n", buf.replace(sample, sample + b"2"),
                     buf.replace(module.encode(), b"Unknown"), buf.replace(b'"line":null', b'"line":1')):
             reject(r.generated_equations, key, bad, meta["claims"])
         reject(r.generated_equations, "Different", buf, meta["claims"])
         for n in r.EQUATIONS:
             reject(r.generated_equations, key, buf, {n: {}})
-        count += 7
+        count += 5 + len(r.EQUATIONS)
     print(f"All {count} negative tests passed.")
 
 

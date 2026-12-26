@@ -305,29 +305,41 @@ def check_boundary019(repo, upper, lower):
 # The two independent clients of FirstSliceMatrix019 both requested the
 # equation lemmas of coeffH and restE. FirstSliceJoint019 imports both clients
 # (the second via FirstSliceUnit019). Lean checked this joint environment.
-# Keep all four declaration reports and disallow treating any as a named claim.
+# FirstRank.Point and SecondPoleLinkBase independently generated the
+# equation for StagesB.src₁. It has no axiom dependencies. Require all
+# original records of each client and disallow treating one as a claim.
 EQUATION_CLIENTS = {
+    "FirstRank.Point": ("FirstDVRPlain",
+        "980a1b933663830b84512c889e27dcc0333e3b4488af74303415d7ea0ac9b94f"),
+    "SecondPoleLinkBase": ("SecondPoleAudit34e8a3537b52b3",
+        "767c5e492d9dd9bd74fb5cdf80e3c8e3cc4d130d478f8e231843693bb9b730b2"),
     "FirstSlicePair019": ("FirstSliceUnit019Group",
         "107b1d253f00f314c6b7720e923b5b2c04c520bd7e78217f4127c3b2292859eb"),
     "FirstSliceCover019": ("FirstSliceJoint019Group",
         "384df0a02175d920392e5b851f4e6091860d93827bf9950a7993d0df51ea94fc"),
 }
-EQUATIONS = {"MultiplicationBudget.BReflection.TransferWide.System019.Cut." + n + ".eq_1"
+CUT_EQUATIONS = {"MultiplicationBudget.BReflection.TransferWide.System019.Cut." + n + ".eq_1"
              for n in ("coeffH", "restE")}
+
+SRC_EQUATIONS = {"MultiplicationBudget.StagesB.src₁.eq_1"}
+EQUATIONS = CUT_EQUATIONS | SRC_EQUATIONS
 
 
 def generated_equations(audit, raw, claims):
     items = [json.loads(s[5:]) for s in raw.decode().splitlines() if s.startswith("DECL ")]
     selected = [x for x in items if x["name"] in EQUATIONS]
-    if not selected:
-        return set()
     modules = {m for m,(k,_) in EQUATION_CLIENTS.items() if k == audit}
+    if not selected and not modules:
+        return set()
     require(len(modules) == 1, "unrecognized equation client")
     m = next(iter(modules))
+    src = m in {"FirstRank.Point", "SecondPoleLinkBase"}
+    equations = SRC_EQUATIONS if src else CUT_EQUATIONS
+    allowed = [] if src else ["propext", "Classical.choice", "Quot.sound"]
     require(all(x["module"] == m and x.get("theorem") is True and "line" in x
-                and x["line"] is None and x["axioms"] == ["propext", "Classical.choice", "Quot.sound"]
+                and x["line"] is None and x["axioms"] == allowed
                 for x in selected), "equation signature")
-    require(len(selected) == 2 and {x["name"] for x in selected} == EQUATIONS, "missing equation")
+    require(len(selected) == len(equations) and {x["name"] for x in selected} == equations, "missing equation")
     require(EQUATIONS.isdisjoint(claims), "generated equation presented as a claim")
     require(digest(raw) == EQUATION_CLIENTS[m][1], "unexpected equation audit")
     return modules
