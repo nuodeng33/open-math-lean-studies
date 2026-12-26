@@ -29,7 +29,7 @@ def main():
     print("Checking Chapter 5 first edition index", flush=True)
     subprocess.run([sys.executable, "-B", str(index / "verify.py"), str(ROOT.parent / "Monograph")],
                    cwd=index, check=True)
-    for folder in ("JointRank", "Rolling", "PrintedShort", "PrefixBase", "RawCut", "PrefixLower"):
+    for folder in ("JointRank", "Rolling", "PrintedShort", "PrefixBase", "RawCut", "PrefixLower", "PrefixFull"):
         chapter = ROOT / "Chapter05" / folder
         print(f"Checking Chapter 5 {folder}", flush=True)
         subprocess.run([sys.executable, "-B", str(chapter / "verify.py"), "--check-only"],
