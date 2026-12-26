@@ -16,6 +16,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [3 · Proof partitions](SplitJobs/README.md) | For large jobs the driver can split proofs between declarations and reconstruct the original source before checking returned evidence. |
 | [3 · Further finite systems](WideJobs/README.md) | Six additional systems including the five claims for 177. The candidate inventory checks the original equations and restores each exact source. |
 | [3 · Verified eliminations](WideReceipts/README.md) | The [index](WideReceipts/Index.json) lists completed cases among the six additional systems. Only the recorded claims over the original equations are included. |
+| [3 · Larger certificates](LargeReceipts/README.md) | The [receipt index](LargeReceipts/Index.json) includes the original balanced system 003. Its 147 modules have an independent kernel replay. |
 | [3 · Quadratic displacement](Shift/README.md) | The two implications from the eleven normalized residue equations in Section 3.7 |
 | [3 · Ordered samples](Chapter03/Lean/OrderedSample.lean) | Original remainders, signed errors and Jacobian residues, with the parity implication kept conditional |
 | [3 · Constant chart 24](Chapter03/Lean/SecondFiniteConstantNeitherSplit.lean) | Two branches for the printed pair of residual equations in the second reflection |
