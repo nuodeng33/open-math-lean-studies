@@ -1,0 +1,1717 @@
+{
+ "base_evidence": "bc53d38410daa7b15d66ef9bff87048041bd7cc1d4879c0ad3863e255d138adf",
+ "base_manifest": "5f431bfadc2ad0d418bafa05e66ea828b6a76e2f2182c69624068a2929da8ee5",
+ "cases": {
+  "1": {
+   "active": [
+    "PrintedDense.Descriptor",
+    "PrintedDense.Permutation",
+    "PrintedDense.PackedRows",
+    "PrintedDense.PackedDet",
+    "PrintedDense.Responses",
+    "PrintedDense.Codes",
+    "PrintedDense.OrderJoin",
+    "PrintedDense.Literal",
+    "PrintedDense.R1.Layout",
+    "PrintedDense.R1.Codes",
+    "PrintedDense.R1.Order",
+    "PrintedDense.Adjoint",
+    "PrintedDense.Residue",
+    "PrintedDense.FastRows",
+    "PrintedDense.FastSource",
+    "PrintedDense.R1.Header",
+    "PrintedDense.R1.Matrix",
+    "PrintedDense.R1.Inputs",
+    "PrintedDense.LinearWindow",
+    "PrintedDense.R1.Batch00",
+    "PrintedDense.R1.Batch03",
+    "PrintedDense.R1.Batch06",
+    "PrintedDense.R1.Batch09",
+    "PrintedDense.R1.Final"
+   ],
+   "audit": "9d735c32ab2ce234dcd367d91b32cecbdc0c41e2d9bb52498f17cf3b4cf00602",
+   "base": [
+    "SegmentTransfer.KroneckerDet",
+    "SegmentTransfer.KronMat",
+    "BudgetAsymptotics.Phase",
+    "BudgetAsymptotics.Profiles",
+    "BudgetAsymptotics.Selection",
+    "BudgetAsymptotics.Moments",
+    "MatrixCertificates.MultiplicationDegree",
+    "MatrixCertificates.MultiplicationScaling",
+    "MatrixCertificates.MultiplicationPivotCount",
+    "MatrixCertificates.MultiplicationNormalizedFactors",
+    "MatrixCertificates.MultiplicationChartDimension",
+    "MatrixCertificates.MultiplicationSymbolicCharts",
+    "MatrixCertificates.MultiplicationUpperDegrees",
+    "MatrixCertificates.MultiplicationUpper",
+    "MatrixCertificates.RationalSixCharts",
+    "MatrixCertificates.RationalHighObstruction",
+    "MatrixCertificates.MultiplicationChart",
+    "MatrixCertificates.MultiplicationLocal",
+    "MatrixCertificates.MultiplicationRank32Model",
+    "MatrixCertificates.MultiplicationRank32Coefficients",
+    "MatrixCertificates.MultiplicationRank32Membership",
+    "MatrixCertificates.MultiplicationRank32Cert16",
+    "MatrixCertificates.MultiplicationRank32Cert20",
+    "MatrixCertificates.MultiplicationRank32Cert24",
+    "MatrixCertificates.MultiplicationRank32Open",
+    "MatrixCertificates.MultiplicationChartDiscard",
+    "MatrixCertificates.Degree32RankWitness",
+    "MatrixCertificates.Interval",
+    "MatrixCertificates.MultiplicationThirtyData",
+    "MatrixCertificates.MultiplicationThirty",
+    "MatrixCertificates.MultiplicationThirtyRel",
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.Degree30Membership",
+    "MatrixCertificates.Degree30Conclusion",
+    "MatrixCertificates.Degree30Tools",
+    "MatrixCertificates.IntervalBounds",
+    "MatrixCertificates.MultiplicationThirtyRows.R00",
+    "MatrixCertificates.MultiplicationThirtyRows.R01",
+    "MatrixCertificates.MultiplicationThirtyRows.R02",
+    "MatrixCertificates.MultiplicationThirtyRows.R03",
+    "MatrixCertificates.MultiplicationThirtyRows.R04",
+    "MatrixCertificates.MultiplicationThirtyRows.R05",
+    "MatrixCertificates.MultiplicationThirtyRows.R06",
+    "MatrixCertificates.MultiplicationThirtyRows.R07",
+    "MatrixCertificates.MultiplicationThirtyRows.R08",
+    "MatrixCertificates.MultiplicationThirtyRows.R09",
+    "MatrixCertificates.MultiplicationThirtyRows.R10",
+    "MatrixCertificates.MultiplicationThirtyRows.R11",
+    "MatrixCertificates.MultiplicationThirtyRows.R12",
+    "MatrixCertificates.MultiplicationThirtyRows.R13",
+    "MatrixCertificates.MultiplicationThirtyRows.R14",
+    "MatrixCertificates.MultiplicationThirtyRows.R15",
+    "MatrixCertificates.MultiplicationThirtyRows.R16",
+    "MatrixCertificates.MultiplicationThirtyRows.R17",
+    "MatrixCertificates.MultiplicationThirtyRows.R18",
+    "MatrixCertificates.MultiplicationThirtyRows.R19",
+    "MatrixCertificates.MultiplicationThirtyRows.R20",
+    "MatrixCertificates.MultiplicationThirtyRows.R21",
+    "MatrixCertificates.MultiplicationThirtyRows.R22",
+    "MatrixCertificates.MultiplicationThirtyRows.R23",
+    "MatrixCertificates.MultiplicationThirtyRows.R24",
+    "MatrixCertificates.MultiplicationThirtyRows.R25",
+    "MatrixCertificates.MultiplicationThirtyRows.R26",
+    "MatrixCertificates.MultiplicationThirtyRows.R27",
+    "MatrixCertificates.MultiplicationThirtyRows.R28",
+    "MatrixCertificates.MultiplicationThirtyRows.R29",
+    "MatrixCertificates.MultiplicationThirtyRows.R30",
+    "MatrixCertificates.MultiplicationThirtyChecked",
+    "MatrixCertificates.MultiplicationThirtyBounds0",
+    "MatrixCertificates.MultiplicationThirtyBounds1",
+    "MatrixCertificates.MultiplicationThirtyBounds2",
+    "MatrixCertificates.MultiplicationThirtyBounds3",
+    "MatrixCertificates.MultiplicationThirtyBounds",
+    "MatrixCertificates.IntervalRoot",
+    "MatrixCertificates.MultiplicationThirtyRoot",
+    "MatrixCertificates.MultiplicationThirtyCertified",
+    "MatrixCertificates.MultiplicationLower",
+    "MatrixCertificates.Degree30Result",
+    "MatrixCertificates.MultiplicationDichotomy",
+    "MatrixCertificates.DegreeSixAlgebraic",
+    "Connections.SecondTerm",
+    "BudgetAsymptotics.Dyadic",
+    "BudgetAsymptotics.Limits",
+    "BudgetAsymptotics.Rounded",
+    "BudgetAsymptotics.Units",
+    "BudgetAsymptotics.Cost",
+    "BudgetAsymptotics.Reciprocal",
+    "BudgetAsymptotics.Signal",
+    "BudgetAsymptotics.Asymptotic",
+    "BudgetAsymptotics.Counts",
+    "BudgetAsymptotics.Lengths",
+    "SegmentTransfer.TemplateCore",
+    "SegmentTransfer.TemplateVerify",
+    "SegmentTransfer.TemplateBridge",
+    "SegmentTransfer.PrintedSource"
+   ],
+   "determinant": 659,
+   "imports": {
+    "BudgetAsymptotics.Asymptotic": [
+     "BudgetAsymptotics.Signal"
+    ],
+    "BudgetAsymptotics.Cost": [
+     "BudgetAsymptotics.Units"
+    ],
+    "BudgetAsymptotics.Counts": [
+     "BudgetAsymptotics.Asymptotic"
+    ],
+    "BudgetAsymptotics.Dyadic": [
+     "Connections.SecondTerm"
+    ],
+    "BudgetAsymptotics.Lengths": [
+     "BudgetAsymptotics.Counts"
+    ],
+    "BudgetAsymptotics.Limits": [
+     "BudgetAsymptotics.Dyadic"
+    ],
+    "BudgetAsymptotics.Moments": [
+     "BudgetAsymptotics.Selection"
+    ],
+    "BudgetAsymptotics.Phase": [],
+    "BudgetAsymptotics.Profiles": [
+     "BudgetAsymptotics.Phase"
+    ],
+    "BudgetAsymptotics.Reciprocal": [
+     "BudgetAsymptotics.Cost"
+    ],
+    "BudgetAsymptotics.Rounded": [
+     "BudgetAsymptotics.Moments",
+     "BudgetAsymptotics.Limits"
+    ],
+    "BudgetAsymptotics.Selection": [
+     "BudgetAsymptotics.Profiles"
+    ],
+    "BudgetAsymptotics.Signal": [
+     "BudgetAsymptotics.Reciprocal"
+    ],
+    "BudgetAsymptotics.Units": [
+     "BudgetAsymptotics.Rounded"
+    ],
+    "Connections.SecondTerm": [
+     "MatrixCertificates.DegreeSixAlgebraic"
+    ],
+    "MatrixCertificates.Degree30Conclusion": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.Degree30Membership"
+    ],
+    "MatrixCertificates.Degree30Membership": [
+     "MatrixCertificates.MultiplicationScaling",
+     "MatrixCertificates.MultiplicationThirty"
+    ],
+    "MatrixCertificates.Degree30Result": [
+     "MatrixCertificates.Degree30Conclusion",
+     "MatrixCertificates.MultiplicationThirtyCertified",
+     "MatrixCertificates.MultiplicationLower"
+    ],
+    "MatrixCertificates.Degree30Tools": [],
+    "MatrixCertificates.Degree32RankWitness": [
+     "MatrixCertificates.MultiplicationRank32Open",
+     "MatrixCertificates.MultiplicationChartDiscard",
+     "MatrixCertificates.MultiplicationRank32Coefficients",
+     "MatrixCertificates.MultiplicationRank32Model"
+    ],
+    "MatrixCertificates.DegreeSixAlgebraic": [
+     "MatrixCertificates.RationalHighObstruction",
+     "MatrixCertificates.Degree32RankWitness",
+     "MatrixCertificates.MultiplicationDichotomy"
+    ],
+    "MatrixCertificates.Interval": [],
+    "MatrixCertificates.IntervalBounds": [
+     "MatrixCertificates.Interval",
+     "MatrixCertificates.Degree30Tools"
+    ],
+    "MatrixCertificates.IntervalRoot": [
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationChart": [],
+    "MatrixCertificates.MultiplicationChartDimension": [],
+    "MatrixCertificates.MultiplicationChartDiscard": [
+     "MatrixCertificates.MultiplicationChartDimension"
+    ],
+    "MatrixCertificates.MultiplicationDegree": [],
+    "MatrixCertificates.MultiplicationDichotomy": [
+     "MatrixCertificates.MultiplicationUpper",
+     "MatrixCertificates.Degree30Result"
+    ],
+    "MatrixCertificates.MultiplicationLocal": [
+     "MatrixCertificates.MultiplicationChart"
+    ],
+    "MatrixCertificates.MultiplicationLower": [
+     "MatrixCertificates.MultiplicationScaling"
+    ],
+    "MatrixCertificates.MultiplicationNormalizedFactors": [
+     "MatrixCertificates.MultiplicationScaling",
+     "MatrixCertificates.MultiplicationPivotCount"
+    ],
+    "MatrixCertificates.MultiplicationPivotCount": [],
+    "MatrixCertificates.MultiplicationRank32Cert16": [
+     "MatrixCertificates.MultiplicationRank32Model"
+    ],
+    "MatrixCertificates.MultiplicationRank32Cert20": [
+     "MatrixCertificates.MultiplicationRank32Model"
+    ],
+    "MatrixCertificates.MultiplicationRank32Cert24": [
+     "MatrixCertificates.MultiplicationRank32Model"
+    ],
+    "MatrixCertificates.MultiplicationRank32Coefficients": [
+     "MatrixCertificates.MultiplicationRank32Model"
+    ],
+    "MatrixCertificates.MultiplicationRank32Membership": [
+     "MatrixCertificates.MultiplicationRank32Coefficients",
+     "MatrixCertificates.MultiplicationScaling"
+    ],
+    "MatrixCertificates.MultiplicationRank32Model": [
+     "MatrixCertificates.MultiplicationLocal"
+    ],
+    "MatrixCertificates.MultiplicationRank32Open": [
+     "MatrixCertificates.MultiplicationRank32Membership",
+     "MatrixCertificates.MultiplicationRank32Cert16",
+     "MatrixCertificates.MultiplicationRank32Cert20",
+     "MatrixCertificates.MultiplicationRank32Cert24"
+    ],
+    "MatrixCertificates.MultiplicationScaling": [
+     "MatrixCertificates.MultiplicationDegree"
+    ],
+    "MatrixCertificates.MultiplicationSymbolicCharts": [
+     "MatrixCertificates.MultiplicationNormalizedFactors",
+     "MatrixCertificates.MultiplicationChartDimension"
+    ],
+    "MatrixCertificates.MultiplicationThirty": [],
+    "MatrixCertificates.MultiplicationThirtyBounds": [
+     "MatrixCertificates.MultiplicationThirtyBounds0",
+     "MatrixCertificates.MultiplicationThirtyBounds1",
+     "MatrixCertificates.MultiplicationThirtyBounds2",
+     "MatrixCertificates.MultiplicationThirtyBounds3"
+    ],
+    "MatrixCertificates.MultiplicationThirtyBounds0": [
+     "MatrixCertificates.MultiplicationThirtyData",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyBounds1": [
+     "MatrixCertificates.MultiplicationThirtyData",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyBounds2": [
+     "MatrixCertificates.MultiplicationThirtyData",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyBounds3": [
+     "MatrixCertificates.MultiplicationThirtyData",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyCertified": [
+     "MatrixCertificates.MultiplicationThirtyChecked",
+     "MatrixCertificates.MultiplicationThirtyBounds",
+     "MatrixCertificates.MultiplicationThirtyRoot"
+    ],
+    "MatrixCertificates.MultiplicationThirtyChecked": [
+     "MatrixCertificates.MultiplicationThirtyRows.R00",
+     "MatrixCertificates.MultiplicationThirtyRows.R01",
+     "MatrixCertificates.MultiplicationThirtyRows.R02",
+     "MatrixCertificates.MultiplicationThirtyRows.R03",
+     "MatrixCertificates.MultiplicationThirtyRows.R04",
+     "MatrixCertificates.MultiplicationThirtyRows.R05",
+     "MatrixCertificates.MultiplicationThirtyRows.R06",
+     "MatrixCertificates.MultiplicationThirtyRows.R07",
+     "MatrixCertificates.MultiplicationThirtyRows.R08",
+     "MatrixCertificates.MultiplicationThirtyRows.R09",
+     "MatrixCertificates.MultiplicationThirtyRows.R10",
+     "MatrixCertificates.MultiplicationThirtyRows.R11",
+     "MatrixCertificates.MultiplicationThirtyRows.R12",
+     "MatrixCertificates.MultiplicationThirtyRows.R13",
+     "MatrixCertificates.MultiplicationThirtyRows.R14",
+     "MatrixCertificates.MultiplicationThirtyRows.R15",
+     "MatrixCertificates.MultiplicationThirtyRows.R16",
+     "MatrixCertificates.MultiplicationThirtyRows.R17",
+     "MatrixCertificates.MultiplicationThirtyRows.R18",
+     "MatrixCertificates.MultiplicationThirtyRows.R19",
+     "MatrixCertificates.MultiplicationThirtyRows.R20",
+     "MatrixCertificates.MultiplicationThirtyRows.R21",
+     "MatrixCertificates.MultiplicationThirtyRows.R22",
+     "MatrixCertificates.MultiplicationThirtyRows.R23",
+     "MatrixCertificates.MultiplicationThirtyRows.R24",
+     "MatrixCertificates.MultiplicationThirtyRows.R25",
+     "MatrixCertificates.MultiplicationThirtyRows.R26",
+     "MatrixCertificates.MultiplicationThirtyRows.R27",
+     "MatrixCertificates.MultiplicationThirtyRows.R28",
+     "MatrixCertificates.MultiplicationThirtyRows.R29",
+     "MatrixCertificates.MultiplicationThirtyRows.R30"
+    ],
+    "MatrixCertificates.MultiplicationThirtyData": [
+     "MatrixCertificates.Interval"
+    ],
+    "MatrixCertificates.MultiplicationThirtyModel": [
+     "MatrixCertificates.MultiplicationThirtyData",
+     "MatrixCertificates.MultiplicationThirtyRel"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRel": [
+     "MatrixCertificates.MultiplicationThirty"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRoot": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalRoot"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R00": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R01": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R02": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R03": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R04": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R05": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R06": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R07": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R08": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R09": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R10": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R11": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R12": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R13": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R14": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R15": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R16": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R17": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R18": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R19": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R20": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R21": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R22": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R23": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R24": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R25": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R26": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R27": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R28": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R29": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R30": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationUpper": [
+     "MatrixCertificates.MultiplicationSymbolicCharts",
+     "MatrixCertificates.MultiplicationUpperDegrees"
+    ],
+    "MatrixCertificates.MultiplicationUpperDegrees": [
+     "MatrixCertificates.MultiplicationNormalizedFactors"
+    ],
+    "MatrixCertificates.RationalHighObstruction": [
+     "MatrixCertificates.RationalSixCharts",
+     "MatrixCertificates.MultiplicationUpper"
+    ],
+    "MatrixCertificates.RationalSixCharts": [
+     "MatrixCertificates.MultiplicationUpper",
+     "MatrixCertificates.MultiplicationSymbolicCharts"
+    ],
+    "PrintedDense.Adjoint": [
+     "PrintedDense.Responses"
+    ],
+    "PrintedDense.Codes": [
+     "PrintedDense.Permutation",
+     "PrintedDense.Responses"
+    ],
+    "PrintedDense.Descriptor": [
+     "SegmentTransfer.PrintedSource"
+    ],
+    "PrintedDense.FastRows": [
+     "PrintedDense.Residue"
+    ],
+    "PrintedDense.FastSource": [
+     "PrintedDense.FastRows"
+    ],
+    "PrintedDense.LinearWindow": [
+     "PrintedDense.FastRows"
+    ],
+    "PrintedDense.Literal": [],
+    "PrintedDense.OrderJoin": [
+     "PrintedDense.Codes"
+    ],
+    "PrintedDense.PackedDet": [
+     "PrintedDense.PackedRows"
+    ],
+    "PrintedDense.PackedRows": [
+     "SegmentTransfer.KroneckerDet"
+    ],
+    "PrintedDense.Permutation": [
+     "PrintedDense.Descriptor"
+    ],
+    "PrintedDense.R1.Batch00": [
+     "PrintedDense.R1.Matrix",
+     "PrintedDense.R1.Inputs",
+     "PrintedDense.LinearWindow"
+    ],
+    "PrintedDense.R1.Batch03": [
+     "PrintedDense.R1.Matrix",
+     "PrintedDense.R1.Inputs",
+     "PrintedDense.LinearWindow"
+    ],
+    "PrintedDense.R1.Batch06": [
+     "PrintedDense.R1.Matrix",
+     "PrintedDense.R1.Inputs",
+     "PrintedDense.LinearWindow"
+    ],
+    "PrintedDense.R1.Batch09": [
+     "PrintedDense.R1.Matrix",
+     "PrintedDense.R1.Inputs",
+     "PrintedDense.LinearWindow"
+    ],
+    "PrintedDense.R1.Codes": [
+     "PrintedDense.R1.Layout"
+    ],
+    "PrintedDense.R1.Final": [
+     "PrintedDense.R1.Batch00",
+     "PrintedDense.R1.Batch03",
+     "PrintedDense.R1.Batch06",
+     "PrintedDense.R1.Batch09"
+    ],
+    "PrintedDense.R1.Header": [
+     "PrintedDense.R1.Order",
+     "PrintedDense.FastSource"
+    ],
+    "PrintedDense.R1.Inputs": [
+     "PrintedDense.R1.Header",
+     "PrintedDense.FastRows"
+    ],
+    "PrintedDense.R1.Layout": [
+     "PrintedDense.OrderJoin",
+     "PrintedDense.Literal"
+    ],
+    "PrintedDense.R1.Matrix": [
+     "PrintedDense.R1.Header"
+    ],
+    "PrintedDense.R1.Order": [
+     "PrintedDense.R1.Codes"
+    ],
+    "PrintedDense.Residue": [
+     "PrintedDense.Adjoint"
+    ],
+    "PrintedDense.Responses": [
+     "PrintedDense.PackedDet",
+     "PrintedDense.Descriptor"
+    ],
+    "SegmentTransfer.KronMat": [
+     "SegmentTransfer.KroneckerDet"
+    ],
+    "SegmentTransfer.KroneckerDet": [],
+    "SegmentTransfer.PrintedSource": [
+     "SegmentTransfer.TemplateBridge"
+    ],
+    "SegmentTransfer.TemplateBridge": [
+     "SegmentTransfer.TemplateVerify"
+    ],
+    "SegmentTransfer.TemplateCore": [
+     "SegmentTransfer.KronMat",
+     "BudgetAsymptotics.Lengths"
+    ],
+    "SegmentTransfer.TemplateVerify": [
+     "SegmentTransfer.TemplateCore"
+    ]
+   },
+   "matrix": "7037baeb732c780b94f863cb4aa5949311f3478499e10b3f89bb69cbc82b53a0",
+   "order": [
+    "SegmentTransfer.KroneckerDet",
+    "SegmentTransfer.KronMat",
+    "BudgetAsymptotics.Phase",
+    "BudgetAsymptotics.Profiles",
+    "BudgetAsymptotics.Selection",
+    "BudgetAsymptotics.Moments",
+    "MatrixCertificates.MultiplicationDegree",
+    "MatrixCertificates.MultiplicationScaling",
+    "MatrixCertificates.MultiplicationPivotCount",
+    "MatrixCertificates.MultiplicationNormalizedFactors",
+    "MatrixCertificates.MultiplicationChartDimension",
+    "MatrixCertificates.MultiplicationSymbolicCharts",
+    "MatrixCertificates.MultiplicationUpperDegrees",
+    "MatrixCertificates.MultiplicationUpper",
+    "MatrixCertificates.RationalSixCharts",
+    "MatrixCertificates.RationalHighObstruction",
+    "MatrixCertificates.MultiplicationChart",
+    "MatrixCertificates.MultiplicationLocal",
+    "MatrixCertificates.MultiplicationRank32Model",
+    "MatrixCertificates.MultiplicationRank32Coefficients",
+    "MatrixCertificates.MultiplicationRank32Membership",
+    "MatrixCertificates.MultiplicationRank32Cert16",
+    "MatrixCertificates.MultiplicationRank32Cert20",
+    "MatrixCertificates.MultiplicationRank32Cert24",
+    "MatrixCertificates.MultiplicationRank32Open",
+    "MatrixCertificates.MultiplicationChartDiscard",
+    "MatrixCertificates.Degree32RankWitness",
+    "MatrixCertificates.Interval",
+    "MatrixCertificates.MultiplicationThirtyData",
+    "MatrixCertificates.MultiplicationThirty",
+    "MatrixCertificates.MultiplicationThirtyRel",
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.Degree30Membership",
+    "MatrixCertificates.Degree30Conclusion",
+    "MatrixCertificates.Degree30Tools",
+    "MatrixCertificates.IntervalBounds",
+    "MatrixCertificates.MultiplicationThirtyRows.R00",
+    "MatrixCertificates.MultiplicationThirtyRows.R01",
+    "MatrixCertificates.MultiplicationThirtyRows.R02",
+    "MatrixCertificates.MultiplicationThirtyRows.R03",
+    "MatrixCertificates.MultiplicationThirtyRows.R04",
+    "MatrixCertificates.MultiplicationThirtyRows.R05",
+    "MatrixCertificates.MultiplicationThirtyRows.R06",
+    "MatrixCertificates.MultiplicationThirtyRows.R07",
+    "MatrixCertificates.MultiplicationThirtyRows.R08",
+    "MatrixCertificates.MultiplicationThirtyRows.R09",
+    "MatrixCertificates.MultiplicationThirtyRows.R10",
+    "MatrixCertificates.MultiplicationThirtyRows.R11",
+    "MatrixCertificates.MultiplicationThirtyRows.R12",
+    "MatrixCertificates.MultiplicationThirtyRows.R13",
+    "MatrixCertificates.MultiplicationThirtyRows.R14",
+    "MatrixCertificates.MultiplicationThirtyRows.R15",
+    "MatrixCertificates.MultiplicationThirtyRows.R16",
+    "MatrixCertificates.MultiplicationThirtyRows.R17",
+    "MatrixCertificates.MultiplicationThirtyRows.R18",
+    "MatrixCertificates.MultiplicationThirtyRows.R19",
+    "MatrixCertificates.MultiplicationThirtyRows.R20",
+    "MatrixCertificates.MultiplicationThirtyRows.R21",
+    "MatrixCertificates.MultiplicationThirtyRows.R22",
+    "MatrixCertificates.MultiplicationThirtyRows.R23",
+    "MatrixCertificates.MultiplicationThirtyRows.R24",
+    "MatrixCertificates.MultiplicationThirtyRows.R25",
+    "MatrixCertificates.MultiplicationThirtyRows.R26",
+    "MatrixCertificates.MultiplicationThirtyRows.R27",
+    "MatrixCertificates.MultiplicationThirtyRows.R28",
+    "MatrixCertificates.MultiplicationThirtyRows.R29",
+    "MatrixCertificates.MultiplicationThirtyRows.R30",
+    "MatrixCertificates.MultiplicationThirtyChecked",
+    "MatrixCertificates.MultiplicationThirtyBounds0",
+    "MatrixCertificates.MultiplicationThirtyBounds1",
+    "MatrixCertificates.MultiplicationThirtyBounds2",
+    "MatrixCertificates.MultiplicationThirtyBounds3",
+    "MatrixCertificates.MultiplicationThirtyBounds",
+    "MatrixCertificates.IntervalRoot",
+    "MatrixCertificates.MultiplicationThirtyRoot",
+    "MatrixCertificates.MultiplicationThirtyCertified",
+    "MatrixCertificates.MultiplicationLower",
+    "MatrixCertificates.Degree30Result",
+    "MatrixCertificates.MultiplicationDichotomy",
+    "MatrixCertificates.DegreeSixAlgebraic",
+    "Connections.SecondTerm",
+    "BudgetAsymptotics.Dyadic",
+    "BudgetAsymptotics.Limits",
+    "BudgetAsymptotics.Rounded",
+    "BudgetAsymptotics.Units",
+    "BudgetAsymptotics.Cost",
+    "BudgetAsymptotics.Reciprocal",
+    "BudgetAsymptotics.Signal",
+    "BudgetAsymptotics.Asymptotic",
+    "BudgetAsymptotics.Counts",
+    "BudgetAsymptotics.Lengths",
+    "SegmentTransfer.TemplateCore",
+    "SegmentTransfer.TemplateVerify",
+    "SegmentTransfer.TemplateBridge",
+    "SegmentTransfer.PrintedSource",
+    "PrintedDense.Descriptor",
+    "PrintedDense.Permutation",
+    "PrintedDense.PackedRows",
+    "PrintedDense.PackedDet",
+    "PrintedDense.Responses",
+    "PrintedDense.Codes",
+    "PrintedDense.OrderJoin",
+    "PrintedDense.Literal",
+    "PrintedDense.R1.Layout",
+    "PrintedDense.R1.Codes",
+    "PrintedDense.R1.Order",
+    "PrintedDense.Adjoint",
+    "PrintedDense.Residue",
+    "PrintedDense.FastRows",
+    "PrintedDense.FastSource",
+    "PrintedDense.R1.Header",
+    "PrintedDense.R1.Matrix",
+    "PrintedDense.R1.Inputs",
+    "PrintedDense.LinearWindow",
+    "PrintedDense.R1.Batch00",
+    "PrintedDense.R1.Batch03",
+    "PrintedDense.R1.Batch06",
+    "PrintedDense.R1.Batch09",
+    "PrintedDense.R1.Final"
+   ],
+   "row": {
+    "bytes": 1947216,
+    "sha256": "a94d2d80be703941b72d21c79896c9d21e207cf92d0682df210576a6862c3e45"
+   },
+   "size": 1072,
+   "sources": {
+    "BudgetAsymptotics.Asymptotic": "28a28ae4d6b9d3649e2817b47549d9bb12f1ebbf7f4540c95793fc07df2e8d81",
+    "BudgetAsymptotics.Cost": "578d65c42bdb5be04a101551f9ab4911620a86135d2ae1a5e7fdb0ba6ceffdd5",
+    "BudgetAsymptotics.Counts": "28bba95d0c416cb4731efe577bdd8c3d5d6a047c24c58e9698ff432a05a4dee7",
+    "BudgetAsymptotics.Dyadic": "5db8a4be8c27517bd25be13d74c4fd26f110db8c39f912c1fceec2942841ef73",
+    "BudgetAsymptotics.Lengths": "943b06be6a3583df8f5e790d66b07d2c936cdaee4f553c87cbef6f3de9cdb720",
+    "BudgetAsymptotics.Limits": "688abcb8104a05fd5d07f0cb9a58819156bca72ede723d642193a5cc671c5641",
+    "BudgetAsymptotics.Moments": "40a3f94d3d19a99757e02f21f5bda189e643ad44aa6d39d6075a89cbc61d087b",
+    "BudgetAsymptotics.Phase": "ac28bc98b29d87588da31794e7974d85f72921e07d39931c22ab99bd07d8669c",
+    "BudgetAsymptotics.Profiles": "852196a8619ed7a70fbb56c4bb2b7b00c1520bd8950a2fa80e5051940d77adcd",
+    "BudgetAsymptotics.Reciprocal": "578f017c5477340f75ab6d0d14a1805ff7d0136230c3d589425a60ca8b9e6d56",
+    "BudgetAsymptotics.Rounded": "0e38c3df70644f59acb9e12fa947cfe20687a12b3a3020a08f96bf845557e0e6",
+    "BudgetAsymptotics.Selection": "8042d4edda490aee52545d75b86a94d36261841d0af360790161cd036e684f54",
+    "BudgetAsymptotics.Signal": "a77d6b73f4dadccb29a778150731da3d234d57b119948ba882abb313aaf62a9c",
+    "BudgetAsymptotics.Units": "7b36edfb6fb2338a89bb502e6de6e6f74e9045bc12d0054d594fa424651297e5",
+    "Connections.SecondTerm": "112ca74c6c8029f939c0f16aade4fb4648beecd2ca9d2e8e6ae365fb5888d186",
+    "MatrixCertificates.Degree30Conclusion": "f9cfa1fc03c9325581901ba7144a18d89006626c461a0eb02f37fd1e715c0cca",
+    "MatrixCertificates.Degree30Membership": "d75ff0a2a93aa0f1980e601cc6b91ccf29949891f0d501969058de53b7060b84",
+    "MatrixCertificates.Degree30Result": "fcb237904f7558b7bc76d233bc1f036b171bd9bbe2c87ee9aa38f463e96e3e86",
+    "MatrixCertificates.Degree30Tools": "12f39785dd2009745ce8318e2436aef3dfb4a193e3f03636d62aa5b9e02ce1e9",
+    "MatrixCertificates.Degree32RankWitness": "aca81513dba36dab87cb42e398c4f07461be96001f7967d0c5f72139a3a93e95",
+    "MatrixCertificates.DegreeSixAlgebraic": "c09b42f01b6fa4f02bc30f08897d40de3cd82d357d8cba5d8f3325e3ed25b772",
+    "MatrixCertificates.Interval": "0b31218586d495832b9fe56604afa1bff8d3834375caf84c90f918a44af4cd8e",
+    "MatrixCertificates.IntervalBounds": "faa75ef1641d6ab868c8b9527403dab921a341196dde2a1945e5d2649b526efb",
+    "MatrixCertificates.IntervalRoot": "ae487b33ef56c8413030c733bdbe98010ddc3cd570fb17e43af32b54622b5e84",
+    "MatrixCertificates.MultiplicationChart": "fabde8bc8bbbe0e37ae97ecbb407b1ff30098f1e5948b3f69476db4afd951476",
+    "MatrixCertificates.MultiplicationChartDimension": "cae9ff4f8673d2eb4600a61e638a74c730de68b7bf7b847aafa229f6265413f5",
+    "MatrixCertificates.MultiplicationChartDiscard": "c8d15188dffd10237220bf31529d4623134fac7093f405fa5e411030f3a79849",
+    "MatrixCertificates.MultiplicationDegree": "b8e21fdebf1197cfd940c615fddd1a252b14fbb297f2a7c25532e0271717a62d",
+    "MatrixCertificates.MultiplicationDichotomy": "7c27c4a3b293b60428791de13d55500fb8e107b9a60235aee28c6790cc7823fe",
+    "MatrixCertificates.MultiplicationLocal": "3a90dc8f72e76ac649ad6b41238085885a982e5e2d02e2b9fb77b17d95c9a337",
+    "MatrixCertificates.MultiplicationLower": "768a08c085b1d154f3131de459d38b8c8eb0a86a935339c8c505ab675c465df2",
+    "MatrixCertificates.MultiplicationNormalizedFactors": "d33ea180b0c85059f0353974ea9e89deefce6811234fb4ea0fb67d6f0cffd245",
+    "MatrixCertificates.MultiplicationPivotCount": "0d6228d287f16e4717e63bc8f1cbf3d5b2e8b85eece172ae60fdc3f7c7e0fa0f",
+    "MatrixCertificates.MultiplicationRank32Cert16": "af932d4d0b3df8c5db07017ee421e007da0cd8f7c690b5fb4e27329edd12a9ce",
+    "MatrixCertificates.MultiplicationRank32Cert20": "bd63bdec344076a2b3a9ab2abc28a94b214474dffa49337b901e8045203878d6",
+    "MatrixCertificates.MultiplicationRank32Cert24": "ef95ca39175d47b1159d03dbd1cf237dc384314232b05fd035981eb2cea7c72d",
+    "MatrixCertificates.MultiplicationRank32Coefficients": "6f9cb209bbd354e0ba6202d4847f6946d51709612c0b5e06f1097699529061c0",
+    "MatrixCertificates.MultiplicationRank32Membership": "8900ebcd7eed1efee346298eede44f6406ecb4dd0bcf1d15ef57021b2dfd9c07",
+    "MatrixCertificates.MultiplicationRank32Model": "dc10699ae95e35f4afb1226afdd6a5da41fb43c82fb87b5673f24de8e3bd7c98",
+    "MatrixCertificates.MultiplicationRank32Open": "2b12566676d4949e2729281477189705461e818978e8da80e4ea0a381a9a2b70",
+    "MatrixCertificates.MultiplicationScaling": "e711575433ebb460f7e04884824a9fb15019fb76fb8f3e58c214a8d02483344b",
+    "MatrixCertificates.MultiplicationSymbolicCharts": "aca7f3f7802f1251487e15cbe5908a9887167c1c7a3d2a3fe64e2730a37f9889",
+    "MatrixCertificates.MultiplicationThirty": "32ce6a0e4a2b73725560855a6add0a01a27cbea6509fac1dfc196e2f863c05e1",
+    "MatrixCertificates.MultiplicationThirtyBounds": "5d44e8df74901da7ba13729b393beddda0b7dd2e5828eb81b05ea1b01422c3a5",
+    "MatrixCertificates.MultiplicationThirtyBounds0": "9d7ffb8b2ec84f554ebe5a1df5f194d15a04ea3f38a2ef94c5f985ef879f7b8d",
+    "MatrixCertificates.MultiplicationThirtyBounds1": "8bd471aac816d2f720607e471153e3fcf498c309b5dfd364ff649b223e803d00",
+    "MatrixCertificates.MultiplicationThirtyBounds2": "b167f1a1ed93ac108dbb19a47ca97d56176b931609adee0ad054adc37a0145ba",
+    "MatrixCertificates.MultiplicationThirtyBounds3": "8a0d4a892c262e564277508bff391f42308927f0bc11517a1956b5ad889d111d",
+    "MatrixCertificates.MultiplicationThirtyCertified": "8d713a7fe2bbfa484e2c954f9bb6f84768c4e71deff14c10d2959c631a5fae20",
+    "MatrixCertificates.MultiplicationThirtyChecked": "214aec10a62d64e856e64c2a1da1022738739cfc741f94ac6d51be892c888ad6",
+    "MatrixCertificates.MultiplicationThirtyData": "8d5b7f705afdf0dfe05f049d7b1c1f4deba9f7807014c33176d03b350314c6a3",
+    "MatrixCertificates.MultiplicationThirtyModel": "0a0d19e846e71ae62ec0fa23d174971666aedaeb39f98ee00245ad452bcf7c27",
+    "MatrixCertificates.MultiplicationThirtyRel": "9d5c94c5a53ce9a7dcaad80a608db8e9df82b360077a64ac9ba3fd3f1a375e31",
+    "MatrixCertificates.MultiplicationThirtyRoot": "8866540d25d279d97119f034b0064e5a8518787f692619965929ab1c8d69bae8",
+    "MatrixCertificates.MultiplicationThirtyRows.R00": "d7b27685366baa6a245071ff38d335d65f958998d69e927cdcafc0858bc25e09",
+    "MatrixCertificates.MultiplicationThirtyRows.R01": "655fa8016a369c5700b012296c1c07abc8a1c65af259eee7c44cb98bab1f62f8",
+    "MatrixCertificates.MultiplicationThirtyRows.R02": "172f66696e5486b6456970250c8f2224db2073c05a5dd6c8589928b9438ed895",
+    "MatrixCertificates.MultiplicationThirtyRows.R03": "fb7e440286cb8ff9a512b2498b93e6fb4b1c0847ddd6acb5d16df94f6777e949",
+    "MatrixCertificates.MultiplicationThirtyRows.R04": "688929e1d57d61a55036639c997d677f19f0c51dfa7e3fe0d63a062d6802f40b",
+    "MatrixCertificates.MultiplicationThirtyRows.R05": "72d4fad578a1066da50fb9baeee88fb159a2223eeb18d380c077eacea0d1f9a5",
+    "MatrixCertificates.MultiplicationThirtyRows.R06": "360daa39aba5fdaef264fca62c5216dbbbaa8c9d3a78b588e0918ad456b539df",
+    "MatrixCertificates.MultiplicationThirtyRows.R07": "cc225f8fd3511409b9b0906aad3bc452d2713d361084ebd374c19deb73f2ff0d",
+    "MatrixCertificates.MultiplicationThirtyRows.R08": "681d1504e6c86d8a2e3f6600cde7ca86f969aa84a83c6ab4049641107c5b5d89",
+    "MatrixCertificates.MultiplicationThirtyRows.R09": "7d1d82d1ec485a6de3ffbc759335d66d5a06e79b39c58c23b498c7ef3835146a",
+    "MatrixCertificates.MultiplicationThirtyRows.R10": "af729d5afa0f05f0c75f1720fdeeb8228ece32670e666b8f093857ba45d660eb",
+    "MatrixCertificates.MultiplicationThirtyRows.R11": "c763f9b7aee2d14535169396f5aeeab0d5b3c2c4b371463debf9cd14585fe78c",
+    "MatrixCertificates.MultiplicationThirtyRows.R12": "8aa323b7f8aeec0a5271c5792c62eabbef84df9ac6484bec57447487b905ec34",
+    "MatrixCertificates.MultiplicationThirtyRows.R13": "2e89161fb5edfcb67d450c9124b61a27f8c2d53c2f562b724a9d58ba260f2354",
+    "MatrixCertificates.MultiplicationThirtyRows.R14": "1cf8b2a3dff68d465a6dbb83a6b3acef2b4e72cd9a588d4b7c0143ef0f13416a",
+    "MatrixCertificates.MultiplicationThirtyRows.R15": "f4644b687654356f615ba12e72509406ece26e975437f8a2fb60d9f7cdc6dc91",
+    "MatrixCertificates.MultiplicationThirtyRows.R16": "2aa36d6bfb4a09258bd0581d8db17ab8f9cb2e20385d9c811c367a2c903a3f48",
+    "MatrixCertificates.MultiplicationThirtyRows.R17": "888dd814095292d2cde61a282a9fe240556738956d3e4a8116e5cc984a1bd8c9",
+    "MatrixCertificates.MultiplicationThirtyRows.R18": "6a460ff568275f373ec5ce0983094efe9912a2b947f36f6a25f19cddacc8b5d0",
+    "MatrixCertificates.MultiplicationThirtyRows.R19": "75b8e6f5aeef9f484399c77e4941ebc479aa52410083479d83281bc747592b6e",
+    "MatrixCertificates.MultiplicationThirtyRows.R20": "b31dd8e66a6f342a42edff5823ffabda2262fb7ce9603541e4857bc2b8032432",
+    "MatrixCertificates.MultiplicationThirtyRows.R21": "b32e92428021f0ced3fdd55d6949ba90cb1587dbca0868d8b376f9b7e8bdcc7b",
+    "MatrixCertificates.MultiplicationThirtyRows.R22": "d4678f2c449c69cc645ff04d82d89acd7aa8dc8285afefffa136849029435856",
+    "MatrixCertificates.MultiplicationThirtyRows.R23": "dd833bae20dc83df2a8ff519ea4524df16fbebb8be3e5d9d29aed3a7fe8601d7",
+    "MatrixCertificates.MultiplicationThirtyRows.R24": "730956aa41a516151174fe5105f8690bb0e3626c83070dbf5430ee65b0f55892",
+    "MatrixCertificates.MultiplicationThirtyRows.R25": "748cba40857c8edd326f4bfcb7c6e14549e8bcaa39a8cfaf70893873b1ac3fb2",
+    "MatrixCertificates.MultiplicationThirtyRows.R26": "c0dd6645e90d4c0d950555f56eab02bd76fdaf2ab5148ec617bd4b4e28bb4280",
+    "MatrixCertificates.MultiplicationThirtyRows.R27": "b18df5da6081170304d52de40e4a31a4daa3b30b39b370bc95f0fad62395c6a8",
+    "MatrixCertificates.MultiplicationThirtyRows.R28": "2ed4468220d32802f029b7832162c8c83863795bff11a95a6f0e163219295884",
+    "MatrixCertificates.MultiplicationThirtyRows.R29": "cf3f6e8693b4c6135646d61165530c19b0322fd2aed070d95b8617b673758261",
+    "MatrixCertificates.MultiplicationThirtyRows.R30": "bfc1eb66618c4a8dfbcd39da7cb25eb5191d44f18515d73edb5e7934df290401",
+    "MatrixCertificates.MultiplicationUpper": "56351b3f09d72f0503e3424defed2d31e99ee414801c56fb15398d57807e7732",
+    "MatrixCertificates.MultiplicationUpperDegrees": "b1e7e83440630355dee52f45f8457e93da6a6a64e99ef322595b6f9e736e3abd",
+    "MatrixCertificates.RationalHighObstruction": "7fd2602e275c5f163e1bcd0742c82c3222c0144b83edb9ec46715763dd4e09f1",
+    "MatrixCertificates.RationalSixCharts": "10dda594e087f9d0c4617677326142ba43c95eb18cbb2d8c651ce89489d50fcd",
+    "PrintedDense.Adjoint": "878388fc5ba201e7c23344c997033550c0f4a2849586e240c73110ae5eb34717",
+    "PrintedDense.Codes": "76b92a3059a0e2d73fa2537428dcd1fef9775cba0f73e3f6212520db706999f9",
+    "PrintedDense.Descriptor": "ddfa724a63813ee474edfbfbcdd50084f10c8f9cb26953d67a5eff66babf5825",
+    "PrintedDense.FastRows": "9988ff8a67c3f3ee2cde8198360629333f41df7c1589d98a86ee4d7270feb3c6",
+    "PrintedDense.FastSource": "02867e6c91d85e9fcbff9ac61bcc363d56d1ec4cafd041a37fd59fde1ac93d77",
+    "PrintedDense.LinearWindow": "01c3b325f8d334e321c04664728a9b47098b505b5cafc0def84260edaad1569c",
+    "PrintedDense.Literal": "c9648c77c7a1e77dd7ee6f31fa8f915b8d06378e6379eda369cc12d779cbda56",
+    "PrintedDense.OrderJoin": "ea0d275a8bfa87fa0fba764438aa6f1cf630db8f7b839d724ab7a28eb1cc917e",
+    "PrintedDense.PackedDet": "f64e5f1fcf0f3d9495888e56a536d450d3bdd2c159ac391121397451ad4c15c0",
+    "PrintedDense.PackedRows": "270a85ce3600d30791000b88e03b17f822c9c3b0c2d9b66bb7d2c300b723fdbc",
+    "PrintedDense.Permutation": "c0e35a64ed194ad8d71ed1216bbda95dbbd213c4700a6afb007672c215ebadbb",
+    "PrintedDense.R1.Batch00": "42f9d65c2e7a3c328ceb258254d61cb6104781d2ccecd54cd4b5cf83859f9953",
+    "PrintedDense.R1.Batch03": "570f68b1ea40ad706e3a29b5501d224a30c83db60c2258e85e5130217a1ba8b7",
+    "PrintedDense.R1.Batch06": "eedb84e265ba3ead41197c9da9acafc54a77101a3d64db88a4b421969d13cb19",
+    "PrintedDense.R1.Batch09": "ec7b6132ebf1d38e3ce19e7b6d94196e1b39d7c23e12273b10aab42fd9a48c3c",
+    "PrintedDense.R1.Codes": "d02c011ea8b8c5e020a6602e0532ef260483679e213ee66621706a7460f45992",
+    "PrintedDense.R1.Final": "cc7976b7d130040a292d103cd0324968e12c035031c9734e6a8ae7bb72e8281e",
+    "PrintedDense.R1.Header": "491682713c79bfab3382c20359a4f36752f76926c9ca69d3ef97cb76554f1140",
+    "PrintedDense.R1.Inputs": "29792e24ac964895670427e01011eec576c12bd0235008ec002067bfee80be57",
+    "PrintedDense.R1.Layout": "bfa1204b2ce53c8877f3649937a478a74153184b463f9694e15b67ff8b17ffbb",
+    "PrintedDense.R1.Matrix": "52f85b52ee0f0773373ad35c1d34340bc9932e2b468478731540d08f0f455c0e",
+    "PrintedDense.R1.Order": "f917f4f754a1a06c0a8e048c80f1601265bc10ba566a0638bd92e65522747669",
+    "PrintedDense.Residue": "84f0597171eb7a6b23205e047001bcf162cc1a62a61856fee1c0749f9443b06a",
+    "PrintedDense.Responses": "6f26e6d9849041c34f000b144074fc91d6baa3886ad05f6090a99a6d8f4b949d",
+    "SegmentTransfer.KronMat": "adb65c7e23dd4e137409f4732b5fda7b8a78bc311dadb929595d4554c8c1b83c",
+    "SegmentTransfer.KroneckerDet": "b8f8838b30c4dcfa5a12da93ad02503891e6cb21fc87a4de6dc86982a77c2aba",
+    "SegmentTransfer.PrintedSource": "2183672e7d0a414cd7e69aeb9d61f4a756c6b45ecff750b65f02304a4d9374ed",
+    "SegmentTransfer.TemplateBridge": "3d86bc37999cc0a68684c4d8bdcaeacf5d5ea0a002433f11b108219dd941cbb5",
+    "SegmentTransfer.TemplateCore": "0f1bb4b8ffbbb4f5a333cd2a387f9734e25bd9a4d09cb80ed81cbf5ad458f7e0",
+    "SegmentTransfer.TemplateVerify": "3a3d146eba658cbf4838409adbc6c9799dd0d6ed72534b66e4943b22ab063a01"
+   },
+   "target": "PrintedDense.R1.Final"
+  },
+  "6": {
+   "active": [
+    "PrintedDense.Descriptor",
+    "PrintedDense.Permutation",
+    "PrintedDense.PackedRows",
+    "PrintedDense.PackedDet",
+    "PrintedDense.Responses",
+    "PrintedDense.Codes",
+    "PrintedDense.OrderJoin",
+    "PrintedDense.Literal",
+    "PrintedDense.R6.Layout",
+    "PrintedDense.R6.Codes",
+    "PrintedDense.R6.Order",
+    "PrintedDense.Adjoint",
+    "PrintedDense.Residue",
+    "PrintedDense.FastRows",
+    "PrintedDense.FastSource",
+    "PrintedDense.R6.Header",
+    "PrintedDense.R6.Matrix",
+    "PrintedDense.R6.Inputs",
+    "PrintedDense.LinearWindow",
+    "PrintedDense.R6.Batch00",
+    "PrintedDense.R6.Batch03",
+    "PrintedDense.R6.Batch06",
+    "PrintedDense.R6.Batch09",
+    "PrintedDense.R6.Final"
+   ],
+   "audit": "d4edf4216c7e3c215876b7ccf575306b1c18b517a4536f7fc42a3712c2a5b104",
+   "base": [
+    "SegmentTransfer.KroneckerDet",
+    "SegmentTransfer.KronMat",
+    "BudgetAsymptotics.Phase",
+    "BudgetAsymptotics.Profiles",
+    "BudgetAsymptotics.Selection",
+    "BudgetAsymptotics.Moments",
+    "MatrixCertificates.MultiplicationDegree",
+    "MatrixCertificates.MultiplicationScaling",
+    "MatrixCertificates.MultiplicationPivotCount",
+    "MatrixCertificates.MultiplicationNormalizedFactors",
+    "MatrixCertificates.MultiplicationChartDimension",
+    "MatrixCertificates.MultiplicationSymbolicCharts",
+    "MatrixCertificates.MultiplicationUpperDegrees",
+    "MatrixCertificates.MultiplicationUpper",
+    "MatrixCertificates.RationalSixCharts",
+    "MatrixCertificates.RationalHighObstruction",
+    "MatrixCertificates.MultiplicationChart",
+    "MatrixCertificates.MultiplicationLocal",
+    "MatrixCertificates.MultiplicationRank32Model",
+    "MatrixCertificates.MultiplicationRank32Coefficients",
+    "MatrixCertificates.MultiplicationRank32Membership",
+    "MatrixCertificates.MultiplicationRank32Cert16",
+    "MatrixCertificates.MultiplicationRank32Cert20",
+    "MatrixCertificates.MultiplicationRank32Cert24",
+    "MatrixCertificates.MultiplicationRank32Open",
+    "MatrixCertificates.MultiplicationChartDiscard",
+    "MatrixCertificates.Degree32RankWitness",
+    "MatrixCertificates.Interval",
+    "MatrixCertificates.MultiplicationThirtyData",
+    "MatrixCertificates.MultiplicationThirty",
+    "MatrixCertificates.MultiplicationThirtyRel",
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.Degree30Membership",
+    "MatrixCertificates.Degree30Conclusion",
+    "MatrixCertificates.Degree30Tools",
+    "MatrixCertificates.IntervalBounds",
+    "MatrixCertificates.MultiplicationThirtyRows.R00",
+    "MatrixCertificates.MultiplicationThirtyRows.R01",
+    "MatrixCertificates.MultiplicationThirtyRows.R02",
+    "MatrixCertificates.MultiplicationThirtyRows.R03",
+    "MatrixCertificates.MultiplicationThirtyRows.R04",
+    "MatrixCertificates.MultiplicationThirtyRows.R05",
+    "MatrixCertificates.MultiplicationThirtyRows.R06",
+    "MatrixCertificates.MultiplicationThirtyRows.R07",
+    "MatrixCertificates.MultiplicationThirtyRows.R08",
+    "MatrixCertificates.MultiplicationThirtyRows.R09",
+    "MatrixCertificates.MultiplicationThirtyRows.R10",
+    "MatrixCertificates.MultiplicationThirtyRows.R11",
+    "MatrixCertificates.MultiplicationThirtyRows.R12",
+    "MatrixCertificates.MultiplicationThirtyRows.R13",
+    "MatrixCertificates.MultiplicationThirtyRows.R14",
+    "MatrixCertificates.MultiplicationThirtyRows.R15",
+    "MatrixCertificates.MultiplicationThirtyRows.R16",
+    "MatrixCertificates.MultiplicationThirtyRows.R17",
+    "MatrixCertificates.MultiplicationThirtyRows.R18",
+    "MatrixCertificates.MultiplicationThirtyRows.R19",
+    "MatrixCertificates.MultiplicationThirtyRows.R20",
+    "MatrixCertificates.MultiplicationThirtyRows.R21",
+    "MatrixCertificates.MultiplicationThirtyRows.R22",
+    "MatrixCertificates.MultiplicationThirtyRows.R23",
+    "MatrixCertificates.MultiplicationThirtyRows.R24",
+    "MatrixCertificates.MultiplicationThirtyRows.R25",
+    "MatrixCertificates.MultiplicationThirtyRows.R26",
+    "MatrixCertificates.MultiplicationThirtyRows.R27",
+    "MatrixCertificates.MultiplicationThirtyRows.R28",
+    "MatrixCertificates.MultiplicationThirtyRows.R29",
+    "MatrixCertificates.MultiplicationThirtyRows.R30",
+    "MatrixCertificates.MultiplicationThirtyChecked",
+    "MatrixCertificates.MultiplicationThirtyBounds0",
+    "MatrixCertificates.MultiplicationThirtyBounds1",
+    "MatrixCertificates.MultiplicationThirtyBounds2",
+    "MatrixCertificates.MultiplicationThirtyBounds3",
+    "MatrixCertificates.MultiplicationThirtyBounds",
+    "MatrixCertificates.IntervalRoot",
+    "MatrixCertificates.MultiplicationThirtyRoot",
+    "MatrixCertificates.MultiplicationThirtyCertified",
+    "MatrixCertificates.MultiplicationLower",
+    "MatrixCertificates.Degree30Result",
+    "MatrixCertificates.MultiplicationDichotomy",
+    "MatrixCertificates.DegreeSixAlgebraic",
+    "Connections.SecondTerm",
+    "BudgetAsymptotics.Dyadic",
+    "BudgetAsymptotics.Limits",
+    "BudgetAsymptotics.Rounded",
+    "BudgetAsymptotics.Units",
+    "BudgetAsymptotics.Cost",
+    "BudgetAsymptotics.Reciprocal",
+    "BudgetAsymptotics.Signal",
+    "BudgetAsymptotics.Asymptotic",
+    "BudgetAsymptotics.Counts",
+    "BudgetAsymptotics.Lengths",
+    "SegmentTransfer.TemplateCore",
+    "SegmentTransfer.TemplateVerify",
+    "SegmentTransfer.TemplateBridge",
+    "SegmentTransfer.PrintedSource"
+   ],
+   "determinant": 390,
+   "imports": {
+    "BudgetAsymptotics.Asymptotic": [
+     "BudgetAsymptotics.Signal"
+    ],
+    "BudgetAsymptotics.Cost": [
+     "BudgetAsymptotics.Units"
+    ],
+    "BudgetAsymptotics.Counts": [
+     "BudgetAsymptotics.Asymptotic"
+    ],
+    "BudgetAsymptotics.Dyadic": [
+     "Connections.SecondTerm"
+    ],
+    "BudgetAsymptotics.Lengths": [
+     "BudgetAsymptotics.Counts"
+    ],
+    "BudgetAsymptotics.Limits": [
+     "BudgetAsymptotics.Dyadic"
+    ],
+    "BudgetAsymptotics.Moments": [
+     "BudgetAsymptotics.Selection"
+    ],
+    "BudgetAsymptotics.Phase": [],
+    "BudgetAsymptotics.Profiles": [
+     "BudgetAsymptotics.Phase"
+    ],
+    "BudgetAsymptotics.Reciprocal": [
+     "BudgetAsymptotics.Cost"
+    ],
+    "BudgetAsymptotics.Rounded": [
+     "BudgetAsymptotics.Moments",
+     "BudgetAsymptotics.Limits"
+    ],
+    "BudgetAsymptotics.Selection": [
+     "BudgetAsymptotics.Profiles"
+    ],
+    "BudgetAsymptotics.Signal": [
+     "BudgetAsymptotics.Reciprocal"
+    ],
+    "BudgetAsymptotics.Units": [
+     "BudgetAsymptotics.Rounded"
+    ],
+    "Connections.SecondTerm": [
+     "MatrixCertificates.DegreeSixAlgebraic"
+    ],
+    "MatrixCertificates.Degree30Conclusion": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.Degree30Membership"
+    ],
+    "MatrixCertificates.Degree30Membership": [
+     "MatrixCertificates.MultiplicationScaling",
+     "MatrixCertificates.MultiplicationThirty"
+    ],
+    "MatrixCertificates.Degree30Result": [
+     "MatrixCertificates.Degree30Conclusion",
+     "MatrixCertificates.MultiplicationThirtyCertified",
+     "MatrixCertificates.MultiplicationLower"
+    ],
+    "MatrixCertificates.Degree30Tools": [],
+    "MatrixCertificates.Degree32RankWitness": [
+     "MatrixCertificates.MultiplicationRank32Open",
+     "MatrixCertificates.MultiplicationChartDiscard",
+     "MatrixCertificates.MultiplicationRank32Coefficients",
+     "MatrixCertificates.MultiplicationRank32Model"
+    ],
+    "MatrixCertificates.DegreeSixAlgebraic": [
+     "MatrixCertificates.RationalHighObstruction",
+     "MatrixCertificates.Degree32RankWitness",
+     "MatrixCertificates.MultiplicationDichotomy"
+    ],
+    "MatrixCertificates.Interval": [],
+    "MatrixCertificates.IntervalBounds": [
+     "MatrixCertificates.Interval",
+     "MatrixCertificates.Degree30Tools"
+    ],
+    "MatrixCertificates.IntervalRoot": [
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationChart": [],
+    "MatrixCertificates.MultiplicationChartDimension": [],
+    "MatrixCertificates.MultiplicationChartDiscard": [
+     "MatrixCertificates.MultiplicationChartDimension"
+    ],
+    "MatrixCertificates.MultiplicationDegree": [],
+    "MatrixCertificates.MultiplicationDichotomy": [
+     "MatrixCertificates.MultiplicationUpper",
+     "MatrixCertificates.Degree30Result"
+    ],
+    "MatrixCertificates.MultiplicationLocal": [
+     "MatrixCertificates.MultiplicationChart"
+    ],
+    "MatrixCertificates.MultiplicationLower": [
+     "MatrixCertificates.MultiplicationScaling"
+    ],
+    "MatrixCertificates.MultiplicationNormalizedFactors": [
+     "MatrixCertificates.MultiplicationScaling",
+     "MatrixCertificates.MultiplicationPivotCount"
+    ],
+    "MatrixCertificates.MultiplicationPivotCount": [],
+    "MatrixCertificates.MultiplicationRank32Cert16": [
+     "MatrixCertificates.MultiplicationRank32Model"
+    ],
+    "MatrixCertificates.MultiplicationRank32Cert20": [
+     "MatrixCertificates.MultiplicationRank32Model"
+    ],
+    "MatrixCertificates.MultiplicationRank32Cert24": [
+     "MatrixCertificates.MultiplicationRank32Model"
+    ],
+    "MatrixCertificates.MultiplicationRank32Coefficients": [
+     "MatrixCertificates.MultiplicationRank32Model"
+    ],
+    "MatrixCertificates.MultiplicationRank32Membership": [
+     "MatrixCertificates.MultiplicationRank32Coefficients",
+     "MatrixCertificates.MultiplicationScaling"
+    ],
+    "MatrixCertificates.MultiplicationRank32Model": [
+     "MatrixCertificates.MultiplicationLocal"
+    ],
+    "MatrixCertificates.MultiplicationRank32Open": [
+     "MatrixCertificates.MultiplicationRank32Membership",
+     "MatrixCertificates.MultiplicationRank32Cert16",
+     "MatrixCertificates.MultiplicationRank32Cert20",
+     "MatrixCertificates.MultiplicationRank32Cert24"
+    ],
+    "MatrixCertificates.MultiplicationScaling": [
+     "MatrixCertificates.MultiplicationDegree"
+    ],
+    "MatrixCertificates.MultiplicationSymbolicCharts": [
+     "MatrixCertificates.MultiplicationNormalizedFactors",
+     "MatrixCertificates.MultiplicationChartDimension"
+    ],
+    "MatrixCertificates.MultiplicationThirty": [],
+    "MatrixCertificates.MultiplicationThirtyBounds": [
+     "MatrixCertificates.MultiplicationThirtyBounds0",
+     "MatrixCertificates.MultiplicationThirtyBounds1",
+     "MatrixCertificates.MultiplicationThirtyBounds2",
+     "MatrixCertificates.MultiplicationThirtyBounds3"
+    ],
+    "MatrixCertificates.MultiplicationThirtyBounds0": [
+     "MatrixCertificates.MultiplicationThirtyData",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyBounds1": [
+     "MatrixCertificates.MultiplicationThirtyData",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyBounds2": [
+     "MatrixCertificates.MultiplicationThirtyData",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyBounds3": [
+     "MatrixCertificates.MultiplicationThirtyData",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyCertified": [
+     "MatrixCertificates.MultiplicationThirtyChecked",
+     "MatrixCertificates.MultiplicationThirtyBounds",
+     "MatrixCertificates.MultiplicationThirtyRoot"
+    ],
+    "MatrixCertificates.MultiplicationThirtyChecked": [
+     "MatrixCertificates.MultiplicationThirtyRows.R00",
+     "MatrixCertificates.MultiplicationThirtyRows.R01",
+     "MatrixCertificates.MultiplicationThirtyRows.R02",
+     "MatrixCertificates.MultiplicationThirtyRows.R03",
+     "MatrixCertificates.MultiplicationThirtyRows.R04",
+     "MatrixCertificates.MultiplicationThirtyRows.R05",
+     "MatrixCertificates.MultiplicationThirtyRows.R06",
+     "MatrixCertificates.MultiplicationThirtyRows.R07",
+     "MatrixCertificates.MultiplicationThirtyRows.R08",
+     "MatrixCertificates.MultiplicationThirtyRows.R09",
+     "MatrixCertificates.MultiplicationThirtyRows.R10",
+     "MatrixCertificates.MultiplicationThirtyRows.R11",
+     "MatrixCertificates.MultiplicationThirtyRows.R12",
+     "MatrixCertificates.MultiplicationThirtyRows.R13",
+     "MatrixCertificates.MultiplicationThirtyRows.R14",
+     "MatrixCertificates.MultiplicationThirtyRows.R15",
+     "MatrixCertificates.MultiplicationThirtyRows.R16",
+     "MatrixCertificates.MultiplicationThirtyRows.R17",
+     "MatrixCertificates.MultiplicationThirtyRows.R18",
+     "MatrixCertificates.MultiplicationThirtyRows.R19",
+     "MatrixCertificates.MultiplicationThirtyRows.R20",
+     "MatrixCertificates.MultiplicationThirtyRows.R21",
+     "MatrixCertificates.MultiplicationThirtyRows.R22",
+     "MatrixCertificates.MultiplicationThirtyRows.R23",
+     "MatrixCertificates.MultiplicationThirtyRows.R24",
+     "MatrixCertificates.MultiplicationThirtyRows.R25",
+     "MatrixCertificates.MultiplicationThirtyRows.R26",
+     "MatrixCertificates.MultiplicationThirtyRows.R27",
+     "MatrixCertificates.MultiplicationThirtyRows.R28",
+     "MatrixCertificates.MultiplicationThirtyRows.R29",
+     "MatrixCertificates.MultiplicationThirtyRows.R30"
+    ],
+    "MatrixCertificates.MultiplicationThirtyData": [
+     "MatrixCertificates.Interval"
+    ],
+    "MatrixCertificates.MultiplicationThirtyModel": [
+     "MatrixCertificates.MultiplicationThirtyData",
+     "MatrixCertificates.MultiplicationThirtyRel"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRel": [
+     "MatrixCertificates.MultiplicationThirty"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRoot": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalRoot"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R00": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R01": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R02": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R03": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R04": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R05": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R06": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R07": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R08": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R09": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R10": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R11": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R12": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R13": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R14": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R15": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R16": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R17": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R18": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R19": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R20": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R21": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R22": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R23": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R24": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R25": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R26": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R27": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R28": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R29": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationThirtyRows.R30": [
+     "MatrixCertificates.MultiplicationThirtyModel",
+     "MatrixCertificates.IntervalBounds"
+    ],
+    "MatrixCertificates.MultiplicationUpper": [
+     "MatrixCertificates.MultiplicationSymbolicCharts",
+     "MatrixCertificates.MultiplicationUpperDegrees"
+    ],
+    "MatrixCertificates.MultiplicationUpperDegrees": [
+     "MatrixCertificates.MultiplicationNormalizedFactors"
+    ],
+    "MatrixCertificates.RationalHighObstruction": [
+     "MatrixCertificates.RationalSixCharts",
+     "MatrixCertificates.MultiplicationUpper"
+    ],
+    "MatrixCertificates.RationalSixCharts": [
+     "MatrixCertificates.MultiplicationUpper",
+     "MatrixCertificates.MultiplicationSymbolicCharts"
+    ],
+    "PrintedDense.Adjoint": [
+     "PrintedDense.Responses"
+    ],
+    "PrintedDense.Codes": [
+     "PrintedDense.Permutation",
+     "PrintedDense.Responses"
+    ],
+    "PrintedDense.Descriptor": [
+     "SegmentTransfer.PrintedSource"
+    ],
+    "PrintedDense.FastRows": [
+     "PrintedDense.Residue"
+    ],
+    "PrintedDense.FastSource": [
+     "PrintedDense.FastRows"
+    ],
+    "PrintedDense.LinearWindow": [
+     "PrintedDense.FastRows"
+    ],
+    "PrintedDense.Literal": [],
+    "PrintedDense.OrderJoin": [
+     "PrintedDense.Codes"
+    ],
+    "PrintedDense.PackedDet": [
+     "PrintedDense.PackedRows"
+    ],
+    "PrintedDense.PackedRows": [
+     "SegmentTransfer.KroneckerDet"
+    ],
+    "PrintedDense.Permutation": [
+     "PrintedDense.Descriptor"
+    ],
+    "PrintedDense.R6.Batch00": [
+     "PrintedDense.R6.Matrix",
+     "PrintedDense.R6.Inputs",
+     "PrintedDense.LinearWindow"
+    ],
+    "PrintedDense.R6.Batch03": [
+     "PrintedDense.R6.Matrix",
+     "PrintedDense.R6.Inputs",
+     "PrintedDense.LinearWindow"
+    ],
+    "PrintedDense.R6.Batch06": [
+     "PrintedDense.R6.Matrix",
+     "PrintedDense.R6.Inputs",
+     "PrintedDense.LinearWindow"
+    ],
+    "PrintedDense.R6.Batch09": [
+     "PrintedDense.R6.Matrix",
+     "PrintedDense.R6.Inputs",
+     "PrintedDense.LinearWindow"
+    ],
+    "PrintedDense.R6.Codes": [
+     "PrintedDense.R6.Layout"
+    ],
+    "PrintedDense.R6.Final": [
+     "PrintedDense.R6.Batch00",
+     "PrintedDense.R6.Batch03",
+     "PrintedDense.R6.Batch06",
+     "PrintedDense.R6.Batch09"
+    ],
+    "PrintedDense.R6.Header": [
+     "PrintedDense.R6.Order",
+     "PrintedDense.FastSource"
+    ],
+    "PrintedDense.R6.Inputs": [
+     "PrintedDense.R6.Header",
+     "PrintedDense.FastRows"
+    ],
+    "PrintedDense.R6.Layout": [
+     "PrintedDense.OrderJoin",
+     "PrintedDense.Literal"
+    ],
+    "PrintedDense.R6.Matrix": [
+     "PrintedDense.R6.Header"
+    ],
+    "PrintedDense.R6.Order": [
+     "PrintedDense.R6.Codes"
+    ],
+    "PrintedDense.Residue": [
+     "PrintedDense.Adjoint"
+    ],
+    "PrintedDense.Responses": [
+     "PrintedDense.PackedDet",
+     "PrintedDense.Descriptor"
+    ],
+    "SegmentTransfer.KronMat": [
+     "SegmentTransfer.KroneckerDet"
+    ],
+    "SegmentTransfer.KroneckerDet": [],
+    "SegmentTransfer.PrintedSource": [
+     "SegmentTransfer.TemplateBridge"
+    ],
+    "SegmentTransfer.TemplateBridge": [
+     "SegmentTransfer.TemplateVerify"
+    ],
+    "SegmentTransfer.TemplateCore": [
+     "SegmentTransfer.KronMat",
+     "BudgetAsymptotics.Lengths"
+    ],
+    "SegmentTransfer.TemplateVerify": [
+     "SegmentTransfer.TemplateCore"
+    ]
+   },
+   "matrix": "ba1fb74f7a2f46e40592bce22b78ea0fba0440893bcf4041299fa44ca37518e3",
+   "order": [
+    "SegmentTransfer.KroneckerDet",
+    "SegmentTransfer.KronMat",
+    "BudgetAsymptotics.Phase",
+    "BudgetAsymptotics.Profiles",
+    "BudgetAsymptotics.Selection",
+    "BudgetAsymptotics.Moments",
+    "MatrixCertificates.MultiplicationDegree",
+    "MatrixCertificates.MultiplicationScaling",
+    "MatrixCertificates.MultiplicationPivotCount",
+    "MatrixCertificates.MultiplicationNormalizedFactors",
+    "MatrixCertificates.MultiplicationChartDimension",
+    "MatrixCertificates.MultiplicationSymbolicCharts",
+    "MatrixCertificates.MultiplicationUpperDegrees",
+    "MatrixCertificates.MultiplicationUpper",
+    "MatrixCertificates.RationalSixCharts",
+    "MatrixCertificates.RationalHighObstruction",
+    "MatrixCertificates.MultiplicationChart",
+    "MatrixCertificates.MultiplicationLocal",
+    "MatrixCertificates.MultiplicationRank32Model",
+    "MatrixCertificates.MultiplicationRank32Coefficients",
+    "MatrixCertificates.MultiplicationRank32Membership",
+    "MatrixCertificates.MultiplicationRank32Cert16",
+    "MatrixCertificates.MultiplicationRank32Cert20",
+    "MatrixCertificates.MultiplicationRank32Cert24",
+    "MatrixCertificates.MultiplicationRank32Open",
+    "MatrixCertificates.MultiplicationChartDiscard",
+    "MatrixCertificates.Degree32RankWitness",
+    "MatrixCertificates.Interval",
+    "MatrixCertificates.MultiplicationThirtyData",
+    "MatrixCertificates.MultiplicationThirty",
+    "MatrixCertificates.MultiplicationThirtyRel",
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.Degree30Membership",
+    "MatrixCertificates.Degree30Conclusion",
+    "MatrixCertificates.Degree30Tools",
+    "MatrixCertificates.IntervalBounds",
+    "MatrixCertificates.MultiplicationThirtyRows.R00",
+    "MatrixCertificates.MultiplicationThirtyRows.R01",
+    "MatrixCertificates.MultiplicationThirtyRows.R02",
+    "MatrixCertificates.MultiplicationThirtyRows.R03",
+    "MatrixCertificates.MultiplicationThirtyRows.R04",
+    "MatrixCertificates.MultiplicationThirtyRows.R05",
+    "MatrixCertificates.MultiplicationThirtyRows.R06",
+    "MatrixCertificates.MultiplicationThirtyRows.R07",
+    "MatrixCertificates.MultiplicationThirtyRows.R08",
+    "MatrixCertificates.MultiplicationThirtyRows.R09",
+    "MatrixCertificates.MultiplicationThirtyRows.R10",
+    "MatrixCertificates.MultiplicationThirtyRows.R11",
+    "MatrixCertificates.MultiplicationThirtyRows.R12",
+    "MatrixCertificates.MultiplicationThirtyRows.R13",
+    "MatrixCertificates.MultiplicationThirtyRows.R14",
+    "MatrixCertificates.MultiplicationThirtyRows.R15",
+    "MatrixCertificates.MultiplicationThirtyRows.R16",
+    "MatrixCertificates.MultiplicationThirtyRows.R17",
+    "MatrixCertificates.MultiplicationThirtyRows.R18",
+    "MatrixCertificates.MultiplicationThirtyRows.R19",
+    "MatrixCertificates.MultiplicationThirtyRows.R20",
+    "MatrixCertificates.MultiplicationThirtyRows.R21",
+    "MatrixCertificates.MultiplicationThirtyRows.R22",
+    "MatrixCertificates.MultiplicationThirtyRows.R23",
+    "MatrixCertificates.MultiplicationThirtyRows.R24",
+    "MatrixCertificates.MultiplicationThirtyRows.R25",
+    "MatrixCertificates.MultiplicationThirtyRows.R26",
+    "MatrixCertificates.MultiplicationThirtyRows.R27",
+    "MatrixCertificates.MultiplicationThirtyRows.R28",
+    "MatrixCertificates.MultiplicationThirtyRows.R29",
+    "MatrixCertificates.MultiplicationThirtyRows.R30",
+    "MatrixCertificates.MultiplicationThirtyChecked",
+    "MatrixCertificates.MultiplicationThirtyBounds0",
+    "MatrixCertificates.MultiplicationThirtyBounds1",
+    "MatrixCertificates.MultiplicationThirtyBounds2",
+    "MatrixCertificates.MultiplicationThirtyBounds3",
+    "MatrixCertificates.MultiplicationThirtyBounds",
+    "MatrixCertificates.IntervalRoot",
+    "MatrixCertificates.MultiplicationThirtyRoot",
+    "MatrixCertificates.MultiplicationThirtyCertified",
+    "MatrixCertificates.MultiplicationLower",
+    "MatrixCertificates.Degree30Result",
+    "MatrixCertificates.MultiplicationDichotomy",
+    "MatrixCertificates.DegreeSixAlgebraic",
+    "Connections.SecondTerm",
+    "BudgetAsymptotics.Dyadic",
+    "BudgetAsymptotics.Limits",
+    "BudgetAsymptotics.Rounded",
+    "BudgetAsymptotics.Units",
+    "BudgetAsymptotics.Cost",
+    "BudgetAsymptotics.Reciprocal",
+    "BudgetAsymptotics.Signal",
+    "BudgetAsymptotics.Asymptotic",
+    "BudgetAsymptotics.Counts",
+    "BudgetAsymptotics.Lengths",
+    "SegmentTransfer.TemplateCore",
+    "SegmentTransfer.TemplateVerify",
+    "SegmentTransfer.TemplateBridge",
+    "SegmentTransfer.PrintedSource",
+    "PrintedDense.Descriptor",
+    "PrintedDense.Permutation",
+    "PrintedDense.PackedRows",
+    "PrintedDense.PackedDet",
+    "PrintedDense.Responses",
+    "PrintedDense.Codes",
+    "PrintedDense.OrderJoin",
+    "PrintedDense.Literal",
+    "PrintedDense.R6.Layout",
+    "PrintedDense.R6.Codes",
+    "PrintedDense.R6.Order",
+    "PrintedDense.Adjoint",
+    "PrintedDense.Residue",
+    "PrintedDense.FastRows",
+    "PrintedDense.FastSource",
+    "PrintedDense.R6.Header",
+    "PrintedDense.R6.Matrix",
+    "PrintedDense.R6.Inputs",
+    "PrintedDense.LinearWindow",
+    "PrintedDense.R6.Batch00",
+    "PrintedDense.R6.Batch03",
+    "PrintedDense.R6.Batch06",
+    "PrintedDense.R6.Batch09",
+    "PrintedDense.R6.Final"
+   ],
+   "row": {
+    "bytes": 2324988,
+    "sha256": "2dcaea5ef80b1261de17cf599c645f662274a892ca270c97f7248880ba797a3a"
+   },
+   "size": 1123,
+   "sources": {
+    "BudgetAsymptotics.Asymptotic": "28a28ae4d6b9d3649e2817b47549d9bb12f1ebbf7f4540c95793fc07df2e8d81",
+    "BudgetAsymptotics.Cost": "578d65c42bdb5be04a101551f9ab4911620a86135d2ae1a5e7fdb0ba6ceffdd5",
+    "BudgetAsymptotics.Counts": "28bba95d0c416cb4731efe577bdd8c3d5d6a047c24c58e9698ff432a05a4dee7",
+    "BudgetAsymptotics.Dyadic": "5db8a4be8c27517bd25be13d74c4fd26f110db8c39f912c1fceec2942841ef73",
+    "BudgetAsymptotics.Lengths": "943b06be6a3583df8f5e790d66b07d2c936cdaee4f553c87cbef6f3de9cdb720",
+    "BudgetAsymptotics.Limits": "688abcb8104a05fd5d07f0cb9a58819156bca72ede723d642193a5cc671c5641",
+    "BudgetAsymptotics.Moments": "40a3f94d3d19a99757e02f21f5bda189e643ad44aa6d39d6075a89cbc61d087b",
+    "BudgetAsymptotics.Phase": "ac28bc98b29d87588da31794e7974d85f72921e07d39931c22ab99bd07d8669c",
+    "BudgetAsymptotics.Profiles": "852196a8619ed7a70fbb56c4bb2b7b00c1520bd8950a2fa80e5051940d77adcd",
+    "BudgetAsymptotics.Reciprocal": "578f017c5477340f75ab6d0d14a1805ff7d0136230c3d589425a60ca8b9e6d56",
+    "BudgetAsymptotics.Rounded": "0e38c3df70644f59acb9e12fa947cfe20687a12b3a3020a08f96bf845557e0e6",
+    "BudgetAsymptotics.Selection": "8042d4edda490aee52545d75b86a94d36261841d0af360790161cd036e684f54",
+    "BudgetAsymptotics.Signal": "a77d6b73f4dadccb29a778150731da3d234d57b119948ba882abb313aaf62a9c",
+    "BudgetAsymptotics.Units": "7b36edfb6fb2338a89bb502e6de6e6f74e9045bc12d0054d594fa424651297e5",
+    "Connections.SecondTerm": "112ca74c6c8029f939c0f16aade4fb4648beecd2ca9d2e8e6ae365fb5888d186",
+    "MatrixCertificates.Degree30Conclusion": "f9cfa1fc03c9325581901ba7144a18d89006626c461a0eb02f37fd1e715c0cca",
+    "MatrixCertificates.Degree30Membership": "d75ff0a2a93aa0f1980e601cc6b91ccf29949891f0d501969058de53b7060b84",
+    "MatrixCertificates.Degree30Result": "fcb237904f7558b7bc76d233bc1f036b171bd9bbe2c87ee9aa38f463e96e3e86",
+    "MatrixCertificates.Degree30Tools": "12f39785dd2009745ce8318e2436aef3dfb4a193e3f03636d62aa5b9e02ce1e9",
+    "MatrixCertificates.Degree32RankWitness": "aca81513dba36dab87cb42e398c4f07461be96001f7967d0c5f72139a3a93e95",
+    "MatrixCertificates.DegreeSixAlgebraic": "c09b42f01b6fa4f02bc30f08897d40de3cd82d357d8cba5d8f3325e3ed25b772",
+    "MatrixCertificates.Interval": "0b31218586d495832b9fe56604afa1bff8d3834375caf84c90f918a44af4cd8e",
+    "MatrixCertificates.IntervalBounds": "faa75ef1641d6ab868c8b9527403dab921a341196dde2a1945e5d2649b526efb",
+    "MatrixCertificates.IntervalRoot": "ae487b33ef56c8413030c733bdbe98010ddc3cd570fb17e43af32b54622b5e84",
+    "MatrixCertificates.MultiplicationChart": "fabde8bc8bbbe0e37ae97ecbb407b1ff30098f1e5948b3f69476db4afd951476",
+    "MatrixCertificates.MultiplicationChartDimension": "cae9ff4f8673d2eb4600a61e638a74c730de68b7bf7b847aafa229f6265413f5",
+    "MatrixCertificates.MultiplicationChartDiscard": "c8d15188dffd10237220bf31529d4623134fac7093f405fa5e411030f3a79849",
+    "MatrixCertificates.MultiplicationDegree": "b8e21fdebf1197cfd940c615fddd1a252b14fbb297f2a7c25532e0271717a62d",
+    "MatrixCertificates.MultiplicationDichotomy": "7c27c4a3b293b60428791de13d55500fb8e107b9a60235aee28c6790cc7823fe",
+    "MatrixCertificates.MultiplicationLocal": "3a90dc8f72e76ac649ad6b41238085885a982e5e2d02e2b9fb77b17d95c9a337",
+    "MatrixCertificates.MultiplicationLower": "768a08c085b1d154f3131de459d38b8c8eb0a86a935339c8c505ab675c465df2",
+    "MatrixCertificates.MultiplicationNormalizedFactors": "d33ea180b0c85059f0353974ea9e89deefce6811234fb4ea0fb67d6f0cffd245",
+    "MatrixCertificates.MultiplicationPivotCount": "0d6228d287f16e4717e63bc8f1cbf3d5b2e8b85eece172ae60fdc3f7c7e0fa0f",
+    "MatrixCertificates.MultiplicationRank32Cert16": "af932d4d0b3df8c5db07017ee421e007da0cd8f7c690b5fb4e27329edd12a9ce",
+    "MatrixCertificates.MultiplicationRank32Cert20": "bd63bdec344076a2b3a9ab2abc28a94b214474dffa49337b901e8045203878d6",
+    "MatrixCertificates.MultiplicationRank32Cert24": "ef95ca39175d47b1159d03dbd1cf237dc384314232b05fd035981eb2cea7c72d",
+    "MatrixCertificates.MultiplicationRank32Coefficients": "6f9cb209bbd354e0ba6202d4847f6946d51709612c0b5e06f1097699529061c0",
+    "MatrixCertificates.MultiplicationRank32Membership": "8900ebcd7eed1efee346298eede44f6406ecb4dd0bcf1d15ef57021b2dfd9c07",
+    "MatrixCertificates.MultiplicationRank32Model": "dc10699ae95e35f4afb1226afdd6a5da41fb43c82fb87b5673f24de8e3bd7c98",
+    "MatrixCertificates.MultiplicationRank32Open": "2b12566676d4949e2729281477189705461e818978e8da80e4ea0a381a9a2b70",
+    "MatrixCertificates.MultiplicationScaling": "e711575433ebb460f7e04884824a9fb15019fb76fb8f3e58c214a8d02483344b",
+    "MatrixCertificates.MultiplicationSymbolicCharts": "aca7f3f7802f1251487e15cbe5908a9887167c1c7a3d2a3fe64e2730a37f9889",
+    "MatrixCertificates.MultiplicationThirty": "32ce6a0e4a2b73725560855a6add0a01a27cbea6509fac1dfc196e2f863c05e1",
+    "MatrixCertificates.MultiplicationThirtyBounds": "5d44e8df74901da7ba13729b393beddda0b7dd2e5828eb81b05ea1b01422c3a5",
+    "MatrixCertificates.MultiplicationThirtyBounds0": "9d7ffb8b2ec84f554ebe5a1df5f194d15a04ea3f38a2ef94c5f985ef879f7b8d",
+    "MatrixCertificates.MultiplicationThirtyBounds1": "8bd471aac816d2f720607e471153e3fcf498c309b5dfd364ff649b223e803d00",
+    "MatrixCertificates.MultiplicationThirtyBounds2": "b167f1a1ed93ac108dbb19a47ca97d56176b931609adee0ad054adc37a0145ba",
+    "MatrixCertificates.MultiplicationThirtyBounds3": "8a0d4a892c262e564277508bff391f42308927f0bc11517a1956b5ad889d111d",
+    "MatrixCertificates.MultiplicationThirtyCertified": "8d713a7fe2bbfa484e2c954f9bb6f84768c4e71deff14c10d2959c631a5fae20",
+    "MatrixCertificates.MultiplicationThirtyChecked": "214aec10a62d64e856e64c2a1da1022738739cfc741f94ac6d51be892c888ad6",
+    "MatrixCertificates.MultiplicationThirtyData": "8d5b7f705afdf0dfe05f049d7b1c1f4deba9f7807014c33176d03b350314c6a3",
+    "MatrixCertificates.MultiplicationThirtyModel": "0a0d19e846e71ae62ec0fa23d174971666aedaeb39f98ee00245ad452bcf7c27",
+    "MatrixCertificates.MultiplicationThirtyRel": "9d5c94c5a53ce9a7dcaad80a608db8e9df82b360077a64ac9ba3fd3f1a375e31",
+    "MatrixCertificates.MultiplicationThirtyRoot": "8866540d25d279d97119f034b0064e5a8518787f692619965929ab1c8d69bae8",
+    "MatrixCertificates.MultiplicationThirtyRows.R00": "d7b27685366baa6a245071ff38d335d65f958998d69e927cdcafc0858bc25e09",
+    "MatrixCertificates.MultiplicationThirtyRows.R01": "655fa8016a369c5700b012296c1c07abc8a1c65af259eee7c44cb98bab1f62f8",
+    "MatrixCertificates.MultiplicationThirtyRows.R02": "172f66696e5486b6456970250c8f2224db2073c05a5dd6c8589928b9438ed895",
+    "MatrixCertificates.MultiplicationThirtyRows.R03": "fb7e440286cb8ff9a512b2498b93e6fb4b1c0847ddd6acb5d16df94f6777e949",
+    "MatrixCertificates.MultiplicationThirtyRows.R04": "688929e1d57d61a55036639c997d677f19f0c51dfa7e3fe0d63a062d6802f40b",
+    "MatrixCertificates.MultiplicationThirtyRows.R05": "72d4fad578a1066da50fb9baeee88fb159a2223eeb18d380c077eacea0d1f9a5",
+    "MatrixCertificates.MultiplicationThirtyRows.R06": "360daa39aba5fdaef264fca62c5216dbbbaa8c9d3a78b588e0918ad456b539df",
+    "MatrixCertificates.MultiplicationThirtyRows.R07": "cc225f8fd3511409b9b0906aad3bc452d2713d361084ebd374c19deb73f2ff0d",
+    "MatrixCertificates.MultiplicationThirtyRows.R08": "681d1504e6c86d8a2e3f6600cde7ca86f969aa84a83c6ab4049641107c5b5d89",
+    "MatrixCertificates.MultiplicationThirtyRows.R09": "7d1d82d1ec485a6de3ffbc759335d66d5a06e79b39c58c23b498c7ef3835146a",
+    "MatrixCertificates.MultiplicationThirtyRows.R10": "af729d5afa0f05f0c75f1720fdeeb8228ece32670e666b8f093857ba45d660eb",
+    "MatrixCertificates.MultiplicationThirtyRows.R11": "c763f9b7aee2d14535169396f5aeeab0d5b3c2c4b371463debf9cd14585fe78c",
+    "MatrixCertificates.MultiplicationThirtyRows.R12": "8aa323b7f8aeec0a5271c5792c62eabbef84df9ac6484bec57447487b905ec34",
+    "MatrixCertificates.MultiplicationThirtyRows.R13": "2e89161fb5edfcb67d450c9124b61a27f8c2d53c2f562b724a9d58ba260f2354",
+    "MatrixCertificates.MultiplicationThirtyRows.R14": "1cf8b2a3dff68d465a6dbb83a6b3acef2b4e72cd9a588d4b7c0143ef0f13416a",
+    "MatrixCertificates.MultiplicationThirtyRows.R15": "f4644b687654356f615ba12e72509406ece26e975437f8a2fb60d9f7cdc6dc91",
+    "MatrixCertificates.MultiplicationThirtyRows.R16": "2aa36d6bfb4a09258bd0581d8db17ab8f9cb2e20385d9c811c367a2c903a3f48",
+    "MatrixCertificates.MultiplicationThirtyRows.R17": "888dd814095292d2cde61a282a9fe240556738956d3e4a8116e5cc984a1bd8c9",
+    "MatrixCertificates.MultiplicationThirtyRows.R18": "6a460ff568275f373ec5ce0983094efe9912a2b947f36f6a25f19cddacc8b5d0",
+    "MatrixCertificates.MultiplicationThirtyRows.R19": "75b8e6f5aeef9f484399c77e4941ebc479aa52410083479d83281bc747592b6e",
+    "MatrixCertificates.MultiplicationThirtyRows.R20": "b31dd8e66a6f342a42edff5823ffabda2262fb7ce9603541e4857bc2b8032432",
+    "MatrixCertificates.MultiplicationThirtyRows.R21": "b32e92428021f0ced3fdd55d6949ba90cb1587dbca0868d8b376f9b7e8bdcc7b",
+    "MatrixCertificates.MultiplicationThirtyRows.R22": "d4678f2c449c69cc645ff04d82d89acd7aa8dc8285afefffa136849029435856",
+    "MatrixCertificates.MultiplicationThirtyRows.R23": "dd833bae20dc83df2a8ff519ea4524df16fbebb8be3e5d9d29aed3a7fe8601d7",
+    "MatrixCertificates.MultiplicationThirtyRows.R24": "730956aa41a516151174fe5105f8690bb0e3626c83070dbf5430ee65b0f55892",
+    "MatrixCertificates.MultiplicationThirtyRows.R25": "748cba40857c8edd326f4bfcb7c6e14549e8bcaa39a8cfaf70893873b1ac3fb2",
+    "MatrixCertificates.MultiplicationThirtyRows.R26": "c0dd6645e90d4c0d950555f56eab02bd76fdaf2ab5148ec617bd4b4e28bb4280",
+    "MatrixCertificates.MultiplicationThirtyRows.R27": "b18df5da6081170304d52de40e4a31a4daa3b30b39b370bc95f0fad62395c6a8",
+    "MatrixCertificates.MultiplicationThirtyRows.R28": "2ed4468220d32802f029b7832162c8c83863795bff11a95a6f0e163219295884",
+    "MatrixCertificates.MultiplicationThirtyRows.R29": "cf3f6e8693b4c6135646d61165530c19b0322fd2aed070d95b8617b673758261",
+    "MatrixCertificates.MultiplicationThirtyRows.R30": "bfc1eb66618c4a8dfbcd39da7cb25eb5191d44f18515d73edb5e7934df290401",
+    "MatrixCertificates.MultiplicationUpper": "56351b3f09d72f0503e3424defed2d31e99ee414801c56fb15398d57807e7732",
+    "MatrixCertificates.MultiplicationUpperDegrees": "b1e7e83440630355dee52f45f8457e93da6a6a64e99ef322595b6f9e736e3abd",
+    "MatrixCertificates.RationalHighObstruction": "7fd2602e275c5f163e1bcd0742c82c3222c0144b83edb9ec46715763dd4e09f1",
+    "MatrixCertificates.RationalSixCharts": "10dda594e087f9d0c4617677326142ba43c95eb18cbb2d8c651ce89489d50fcd",
+    "PrintedDense.Adjoint": "878388fc5ba201e7c23344c997033550c0f4a2849586e240c73110ae5eb34717",
+    "PrintedDense.Codes": "76b92a3059a0e2d73fa2537428dcd1fef9775cba0f73e3f6212520db706999f9",
+    "PrintedDense.Descriptor": "ddfa724a63813ee474edfbfbcdd50084f10c8f9cb26953d67a5eff66babf5825",
+    "PrintedDense.FastRows": "9988ff8a67c3f3ee2cde8198360629333f41df7c1589d98a86ee4d7270feb3c6",
+    "PrintedDense.FastSource": "02867e6c91d85e9fcbff9ac61bcc363d56d1ec4cafd041a37fd59fde1ac93d77",
+    "PrintedDense.LinearWindow": "01c3b325f8d334e321c04664728a9b47098b505b5cafc0def84260edaad1569c",
+    "PrintedDense.Literal": "c9648c77c7a1e77dd7ee6f31fa8f915b8d06378e6379eda369cc12d779cbda56",
+    "PrintedDense.OrderJoin": "ea0d275a8bfa87fa0fba764438aa6f1cf630db8f7b839d724ab7a28eb1cc917e",
+    "PrintedDense.PackedDet": "f64e5f1fcf0f3d9495888e56a536d450d3bdd2c159ac391121397451ad4c15c0",
+    "PrintedDense.PackedRows": "270a85ce3600d30791000b88e03b17f822c9c3b0c2d9b66bb7d2c300b723fdbc",
+    "PrintedDense.Permutation": "c0e35a64ed194ad8d71ed1216bbda95dbbd213c4700a6afb007672c215ebadbb",
+    "PrintedDense.R6.Batch00": "c0325f555e0011a83aae8d9320623c8214e010b975df751f8618455293206686",
+    "PrintedDense.R6.Batch03": "c3b7f90a96a593917e02b9ea858bae920968779107cf5c6c9c6cc3f27f8c25da",
+    "PrintedDense.R6.Batch06": "44468617e24359814857d43b3fa17f7f8f76688b94e22bfa74e183522297ab6c",
+    "PrintedDense.R6.Batch09": "1280f6741d19d24160b154423c35274780bc5ca452358f327d62df11268924c6",
+    "PrintedDense.R6.Codes": "a962481694a6d2fe8b1cb777b8004111256b47c4e54362d0e77ef732f690ea39",
+    "PrintedDense.R6.Final": "19d8d8d49fd0280db91120becd71f5b71ca012783682ab84373a90e83b8c788e",
+    "PrintedDense.R6.Header": "711507c71c5955cfba2454649311cb461a903d194cc2feecc06554819f1ca1da",
+    "PrintedDense.R6.Inputs": "c660323d3819ac8eae4f7defa184f2eaa9cf185e8e87d5d43a25ef5479b14ec4",
+    "PrintedDense.R6.Layout": "974ff86b4b3f3961c9bac536b4473ea33cf492759d57381bfddeaf33d79d6ec4",
+    "PrintedDense.R6.Matrix": "e558e5378d1791ff4256e8e1edebb6b11b18cc1eea959278b53b558b04acfb62",
+    "PrintedDense.R6.Order": "efa5ba62c93030d1f49bf04e0f2f069530f12a1cbc13923d45b91fdadeb45171",
+    "PrintedDense.Residue": "84f0597171eb7a6b23205e047001bcf162cc1a62a61856fee1c0749f9443b06a",
+    "PrintedDense.Responses": "6f26e6d9849041c34f000b144074fc91d6baa3886ad05f6090a99a6d8f4b949d",
+    "SegmentTransfer.KronMat": "adb65c7e23dd4e137409f4732b5fda7b8a78bc311dadb929595d4554c8c1b83c",
+    "SegmentTransfer.KroneckerDet": "b8f8838b30c4dcfa5a12da93ad02503891e6cb21fc87a4de6dc86982a77c2aba",
+    "SegmentTransfer.PrintedSource": "2183672e7d0a414cd7e69aeb9d61f4a756c6b45ecff750b65f02304a4d9374ed",
+    "SegmentTransfer.TemplateBridge": "3d86bc37999cc0a68684c4d8bdcaeacf5d5ea0a002433f11b108219dd941cbb5",
+    "SegmentTransfer.TemplateCore": "0f1bb4b8ffbbb4f5a333cd2a387f9734e25bd9a4d09cb80ed81cbf5ad458f7e0",
+    "SegmentTransfer.TemplateVerify": "3a3d146eba658cbf4838409adbc6c9799dd0d6ed72534b66e4943b22ab063a01"
+   },
+   "target": "PrintedDense.R6.Final"
+  }
+ },
+ "common": {
+  "bytes": 129336,
+  "sha256": "6faa23c7b8d6ec84ebfd4c3c1e82ce6dc08d42d06416c2a1b9cf82e156b5d589"
+ },
+ "dependencies": {
+  "Cli": "34f029c3662d55f9d83b8231c636030769aaa555",
+  "LeanSearchClient": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+  "Qq": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+  "aesop": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+  "batteries": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+  "importGraph": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "plausible": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+  "proofwidgets": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+ },
+ "flags": [
+  "-j1",
+  "--trust=0",
+  "-DwarningAsError=true",
+  "-DautoImplicit=false",
+  "-DrelaxedAutoImplicit=false"
+ ],
+ "lean": "6be762c4573d467cf3159beda61a8e74cc269a36",
+ "legacy": [
+  "-j1",
+  "--trust=0"
+ ],
+ "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+ "mathlib_modules": [
+  "Mathlib.Algebra.MvPolynomial.Funext",
+  "Mathlib.Algebra.MvPolynomial.Rename",
+  "Mathlib.Algebra.Polynomial.BigOperators",
+  "Mathlib.Algebra.Polynomial.Degree.Defs",
+  "Mathlib.Algebra.Polynomial.Eval.Degree",
+  "Mathlib.Analysis.Asymptotics.Basic",
+  "Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv",
+  "Mathlib.Analysis.Complex.ExponentialBounds",
+  "Mathlib.Analysis.Normed.Group.Constructions",
+  "Mathlib.Analysis.SpecialFunctions.Log.Base",
+  "Mathlib.Basic.Real.Basic",
+  "Mathlib.Data.Fin.VecNotation",
+  "Mathlib.Data.Matrix.Block",
+  "Mathlib.Data.ZMod.Basic",
+  "Mathlib.LinearAlgebra.Determinant",
+  "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+  "Mathlib.LinearAlgebra.Matrix.Block",
+  "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+  "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+  "Mathlib.LinearAlgebra.Matrix.Rank",
+  "Mathlib.LinearAlgebra.Matrix.ToLin",
+  "Mathlib.LinearAlgebra.Vandermonde",
+  "Mathlib.Order.Lattice.Nat",
+  "Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis",
+  "Mathlib.RingTheory.Polynomial.Basic",
+  "Mathlib.Tactic",
+  "Mathlib.Tactic.FinCases",
+  "Mathlib.Tactic.LinearCombination",
+  "Mathlib.Topology.Algebra.Module.FiniteDimension",
+  "Mathlib.Topology.Algebra.MvPolynomial",
+  "Mathlib.Topology.MetricSpace.Contracting"
+ ]
+}

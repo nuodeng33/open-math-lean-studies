@@ -16,6 +16,10 @@ def main():
         for script in (["replay.py", "test_replay.py"] if args.test else ["replay.py"]):
             print(f"Running {(path / script).relative_to(ROOT)}", flush=True)
             subprocess.run([sys.executable, "-B", str(path / script)], cwd=path, check=True)
+    for k in ("1", "6"):
+        print(f"Checking Chapter 5 printed Jacobian input {k}", flush=True)
+        subprocess.run([sys.executable, "-B", str(ROOT / "Chapter05/PrintedJ/jobs.py"),
+                        "--case", k], cwd=ROOT, check=True)
     index = ROOT / "Chapter05/Published"
     print("Checking Chapter 5 first edition index", flush=True)
     subprocess.run([sys.executable, "-B", str(index / "verify.py"), str(ROOT.parent / "Monograph")],

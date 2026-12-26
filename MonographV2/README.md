@@ -26,6 +26,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [5 · Block evaluation and cuts](Chapter05/RawCut/README.md) | Integer rounding in §5.1 and the cut inequality for the original gate weights in §5.4 |
 | [5 · Prefix dimensions](Chapter05/PrefixLower/README.md) | Eleven necessary dimensions for an open image, the fourth cut, and the upper bounds 44, 56, 72 and 88 at budgets 7 through 10 |
 | [5 · Printed source determinants](Chapter05/PrintedShort/README.md) | Eight exact residues for the seed 1234 recurrence in the first edition |
+| [5 · Printed Jacobian inputs](Chapter05/PrintedJ/README.md) | Seed 1234, rows 1 and 6 of Section 5.11. These files specify two pending determinant checks. |
 | [5–6 · Prefix ranks and quartic geometry](Chapter05/PrefixBase/README.md) | Rank and reconstruction lemmas, horizontal cylinders, tilted closures and the projection test for a chamber |
 | [6 · Eight-product histories](Chapter06/Eight/sources.json) | The actual finite sieve, generic flag finiteness, all 32 open images and 31 archived inverse checks |
 | [6 · Canonical coordinates](Chapter06/History/manifest.json) | All 32 words, the split into nine deeper drops and 23 other words, and a lift with zero constant slots for every multiplication |
