@@ -30,6 +30,7 @@ import RankCompetition.NR01.TransferFaceDensity
 import RankCompetition.NR01.ShadowOneTwelve
 import RankCompetition.TR05.AxisRange
 import RankCompetition.NR01.ShadowComplementary
+import RankCompetition.NR01.TransferOrthogonal
 
 /-!
 Research results for the two problem statements. The exact target
