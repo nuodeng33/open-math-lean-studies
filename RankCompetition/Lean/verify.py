@@ -75,11 +75,12 @@ def main():
     env = dict(os.environ, LEAN_PATH=lean_path)
     report = run("lean", "--trust=0", "-DwarningAsError=true", "Audit.lean", env=env)
     print(report)
-    printed = re.findall(r"^'(\S+)' depends on axioms: \[([^]]*)\]", report, re.M)
+    # Lean wraps lists of axioms at the pretty printer's column limit.
+    printed = re.findall(r"^'(\S+)' depends on axioms:\s*\[([^]]*)\]", report, re.M)
     asked = re.findall(r"^#print axioms (\S+)", (HERE / "Audit.lean").read_text(encoding="utf-8"), re.M)
     require(asked and [n for n, _ in printed] == asked, "Incomplete public axiom audit")
     for name, axioms in printed:
-        require(set(axioms.split(", ")) <= ALLOWED, "Unapproved axiom in " + name)
+        require({part.strip() for part in axioms.split(",")} <= ALLOWED, "Unapproved axiom in " + name)
     checked = set(re.findall(r"^MODULE (\S+)$", report, re.M))
     require(checked == modules, "Mismatched project module coverage " + str(checked ^ modules))
     require(re.search(r"^PASS \d+ modules, \d+ declarations, \d+ theorem constants$", report, re.M),

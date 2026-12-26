@@ -74,6 +74,16 @@ open Lean
 #print axioms RankCompetition.TR05.binary_except_odd_top
 #print axioms RankCompetition.TR05.at_multiple
 #print axioms RankCompetition.TR05.Group.Growth.finish
+#print axioms RankCompetition.TR05.Confluence.escape
+#print axioms RankCompetition.NR01.Transfer.FreeTriangles.further_defects
+#print axioms RankCompetition.NR01.Transfer.Masks.lower_five
+#print axioms RankCompetition.TR05.Confluence.one_pair
+#print axioms RankCompetition.TR05.high_binary
+#print axioms RankCompetition.TR05.paired
+#print axioms RankCompetition.TR05.high_formats
+#print axioms RankCompetition.NR01.Transfer.SimplexBlocks.interior_neighbor
+#print axioms RankCompetition.NR01.Transfer.SimplexBlocks.lower_star
+#print axioms RankCompetition.NR01.Odd.Slice.FiveSlice.polygon_five
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -274,7 +284,87 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.TR05.multi_grouped,
     ``RankCompetition.TR05.ambient,
     ``RankCompetition.TR05.Pair.Block.multi_test,
-    ``RankCompetition.TR05.Group.Growth.motions])]
+    ``RankCompetition.TR05.Group.Growth.motions]),
+  (``RankCompetition.TR05.Confluence.escape, [
+    ``RankCompetition.TR05.Confluence.robust_open,
+    ``RankCompetition.TR05.Confluence.persistent,
+    ``RankCompetition.TR05.Confluence.local_curve,
+    ``RankCompetition.TR05.Confluence.split_near,
+    ``RankCompetition.TR05.Confluence.frozen,
+    ``RankCompetition.TR05.Confluence.orbit_flat,
+    ``RankCompetition.TR05.Confluence.column_line,
+    ``RankCompetition.TR05.Confluence.residual,
+    ``RankCompetition.TR05.Confluence.impossible,
+    ``StructureCompetition.RealProjection.coordinate_iff]),
+  (``RankCompetition.NR01.Transfer.FreeTriangles.further_defects, [
+    ``RankCompetition.NR01.Transfer.FreeTriangles.lower,
+    ``RankCompetition.NR01.Transfer.Masks.lower_tiles,
+    ``RankCompetition.NR01.Transfer.Masks.eight,
+    ``RankCompetition.NR01.Transfer.Masks.no_grid,
+    ``RankCompetition.NR01.Transfer.Masks.rectangle,
+    ``RankCompetition.NR01.Transfer.FreeTriangles.section_bound]),
+  (``RankCompetition.NR01.Transfer.Masks.lower_five, [
+    ``RankCompetition.NR01.Transfer.Masks.odd_tile_bound,
+    ``RankCompetition.NR01.Transfer.Masks.seven,
+    ``RankCompetition.NR01.Transfer.Masks.two_rows,
+    ``RankCompetition.NR01.Transfer.Masks.pencil_keys,
+    ``RankCompetition.NR01.Transfer.no_square_keys,
+    ``RankCompetition.NR01.Transfer.seven_arithmetic]),
+  (``RankCompetition.TR05.Confluence.one_pair, [
+    ``RankCompetition.TR05.Confluence.peel,
+    ``RankCompetition.TR05.Confluence.escape,
+    ``RankCompetition.TR05.Confluence.via_limits,
+    ``RankCompetition.TR05.Confluence.restore_injective,
+    ``RankCompetition.TR05.Confluence.restored,
+    ``RankCompetition.TR05.Confluence.cubic_limit,
+    ``RankCompetition.TR05.Confluence.polar_limit,
+    ``RankCompetition.TR05.Confluence.defect_limit,
+    ``RankCompetition.TR05.Confluence.defect_high,
+    ``RankCompetition.TR05.Confluence.local_curve,
+    ``RankCompetition.TR05.Confluence.persistent]),
+  (``RankCompetition.TR05.high_binary, [
+    ``RankCompetition.TR05.high_formats,
+    ``RankCompetition.TR05.high_binary_count,
+    ``RankCompetition.TR05.paired_budget,
+    ``RankCompetition.TR05.ambient,
+    ``RankCompetition.TR05.paired,
+    ``RankCompetition.TR05.Pair.Block.confluent_test,
+    ``RankCompetition.TR05.Pair.Block.unrestricted_tangents,
+    ``RankCompetition.TR05.Pair.Block.slot_test,
+    ``RankCompetition.TR05.Confluence.one_pair,
+    ``RankCompetition.TR05.Confluence.forced,
+    ``RankCompetition.TR05.Group.Mixed.all_mixed,
+    ``RankCompetition.TR05.Group.Mixed.convert_apply,
+    ``RankCompetition.TR05.Group.Mixed.many,
+    ``RankCompetition.TR05.Group.Growth.many_independent,
+    ``RankCompetition.TR05.Group.Growth.linear_phase,
+    ``RankCompetition.TR05.Group.Growth.flat,
+    ``RankCompetition.TR05.Group.Growth.decline,
+    ``RankCompetition.TR05.Pair.integral_top,
+    ``RankCompetition.TR05.Pair.angular,
+    ``StructureCompetition.RealProjection.coordinate_iff]),
+  (``RankCompetition.TR05.paired, [
+    ``RankCompetition.TR05.Confluence.ordinary_injective,
+    ``RankCompetition.TR05.Group.Mixed.full,
+    ``RankCompetition.TR05.Group.Mixed.ranges,
+    ``RankCompetition.TR05.Group.Mixed.polar_log,
+    ``RankCompetition.TR05.Group.Mixed.seed_injective,
+    ``RankCompetition.TR05.Group.Growth.capacity,
+    ``RankCompetition.TR05.Pair.Block.ordinary_point,
+    ``RankCompetition.TR05.Pair.infinite_of_test]),
+  (``RankCompetition.NR01.Transfer.SimplexBlocks.interior_neighbor, [
+    ``RankCompetition.NR01.Transfer.SimplexBlocks.lower_star,
+    ``RankCompetition.NR01.Transfer.SimplexBlocks.incomplete,
+    ``RankCompetition.NR01.Transfer.SimplexBlocks.lower_symbols,
+    ``RankCompetition.NR01.Transfer.SimplexBlocks.separates,
+    ``RankCompetition.NR01.Transfer.Quadratic.slope_rectangle,
+    ``RankCompetition.NR01.Transfer.SimplexBlocks.two_slopes]),
+  (``RankCompetition.NR01.Odd.Slice.FiveSlice.polygon_five, [
+    ``RankCompetition.NR01.Odd.Slice.Belt.no_six,
+    ``RankCompetition.NR01.Odd.Slice.Belt.ear_block,
+    ``RankCompetition.NR01.Odd.Slice.Belt.cross_tip,
+    ``RankCompetition.NR01.Odd.Slice.FiveSlice.polygon_bound,
+    ``RankCompetition.NR01.Odd.Slice.FiveSlice.isolated])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
