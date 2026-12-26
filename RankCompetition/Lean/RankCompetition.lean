@@ -51,6 +51,7 @@ import RankCompetition.NR01.RefinedLimit
 import RankCompetition.NR01.ShadowOneEight
 import RankCompetition.NR01.TransferWedgePressure
 import RankCompetition.NR01.RefinedDistinct
+import RankCompetition.NR01.TransferCubeSharp
 
 /-!
 Research results for the two problem statements. The exact target

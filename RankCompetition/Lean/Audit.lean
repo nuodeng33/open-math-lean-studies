@@ -196,6 +196,10 @@ open Lean
 #print axioms RankCompetition.NR01.Transfer.Wedge.forced_overlap
 #print axioms RankCompetition.NR01.Refined.distinct_gap
 #print axioms RankCompetition.NR01.Refined.distinct
+#print axioms RankCompetition.NR01.Transfer.exact_joint
+#print axioms RankCompetition.NR01.Transfer.exact_signed
+#print axioms RankCompetition.NR01.Transfer.signed_transition
+#print axioms RankCompetition.NR01.Transfer.necessary_joint
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -933,7 +937,20 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Refined.cut_valid,
     ``RankCompetition.NR01.Refined.cut_lt,
     ``RankCompetition.NR01.Refined.active,
-    ``RankCompetition.NR01.Refined.shrink])]
+    ``RankCompetition.NR01.Refined.shrink]),
+  (``RankCompetition.NR01.Transfer.exact_joint, [
+    ``RankCompetition.NR01.Transfer.Hollow.lower,
+    ``RankCompetition.NR01.Transfer.signed_joint,
+    ``RankCompetition.NR01.Transfer.signed_upper]),
+  (``RankCompetition.NR01.Transfer.exact_signed, [
+    ``RankCompetition.NR01.Transfer.lower_signed_distance,
+    ``RankCompetition.NR01.Transfer.signed_upper]),
+  (``RankCompetition.NR01.Transfer.signed_transition, [
+    ``RankCompetition.NR01.Transfer.Hollow.linear,
+    ``RankCompetition.NR01.Transfer.pair_hollow]),
+  (``RankCompetition.NR01.Transfer.necessary_joint, [
+    ``RankCompetition.NR01.Transfer.Hollow.lower,
+    ``RankCompetition.NR01.Transfer.pair_hollow])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
