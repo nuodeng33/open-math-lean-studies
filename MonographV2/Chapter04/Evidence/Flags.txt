@@ -1,0 +1,792 @@
+MODULE Ch4.ExactSingular 8
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.ExactSingular","name":"MultiplicationBudget.RegularB.frobenius_bound","theorem":true}
+'MultiplicationBudget.RegularB.frobenius_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.ExactSingular","name":"MultiplicationBudget.RegularB.sigma_sub_le","theorem":true}
+'MultiplicationBudget.RegularB.sigma_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.ExactSingular","name":"MultiplicationBudget.RegularB.frobenius","theorem":false}
+'MultiplicationBudget.RegularB.frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.ExactSingular","name":"MultiplicationBudget.RegularB.sigma_zero_iff","theorem":true}
+'MultiplicationBudget.RegularB.sigma_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.ExactSingular","name":"MultiplicationBudget.RegularB.zero_column_allowed","theorem":true}
+'MultiplicationBudget.RegularB.zero_column_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.ExactSingular","name":"MultiplicationBudget.RegularB.sigma_lipschitz","theorem":true}
+'MultiplicationBudget.RegularB.sigma_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.ExactSingular","name":"MultiplicationBudget.RegularB.frobenius.eq_1","theorem":true}
+'MultiplicationBudget.RegularB.frobenius.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.ExactSingular","name":"MultiplicationBudget.RegularB.nearest_rank_one","theorem":true}
+'MultiplicationBudget.RegularB.nearest_rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE DropUnion.MovingGramAnnihilator 13
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"DropUnion.MovingGramAnnihilator","name":"MultiplicationBudget.DropUnion.coeffColumns.eq_1","theorem":true}
+'MultiplicationBudget.DropUnion.coeffColumns.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"DropUnion.MovingGramAnnihilator","name":"MultiplicationBudget.DropUnion.coeffColumns_mulVec","theorem":true}
+'MultiplicationBudget.DropUnion.coeffColumns_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"DropUnion.MovingGramAnnihilator","name":"MultiplicationBudget.DropUnion.coeffGram","theorem":false}
+'MultiplicationBudget.DropUnion.coeffGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"DropUnion.MovingGramAnnihilator","name":"MultiplicationBudget.DropUnion.coeffColumns","theorem":false}
+'MultiplicationBudget.DropUnion.coeffColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"DropUnion.MovingGramAnnihilator","name":"MultiplicationBudget.DropUnion.gramAnnMatrix_continuousAt","theorem":true}
+'MultiplicationBudget.DropUnion.gramAnnMatrix_continuousAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"DropUnion.MovingGramAnnihilator","name":"MultiplicationBudget.DropUnion.continuous_coeffGram","theorem":true}
+'MultiplicationBudget.DropUnion.continuous_coeffGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"DropUnion.MovingGramAnnihilator","name":"MultiplicationBudget.DropUnion.coeffGram_det_ne","theorem":true}
+'MultiplicationBudget.DropUnion.coeffGram_det_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"DropUnion.MovingGramAnnihilator","name":"MultiplicationBudget.DropUnion.coeffGram.eq_1","theorem":true}
+'MultiplicationBudget.DropUnion.coeffGram.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"DropUnion.MovingGramAnnihilator","name":"MultiplicationBudget.DropUnion.continuous_coeffColumns","theorem":true}
+'MultiplicationBudget.DropUnion.continuous_coeffColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"DropUnion.MovingGramAnnihilator","name":"MultiplicationBudget.DropUnion.gramAnnMatrix","theorem":false}
+'MultiplicationBudget.DropUnion.gramAnnMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"DropUnion.MovingGramAnnihilator","name":"MultiplicationBudget.DropUnion.gramAnn","theorem":false}
+'MultiplicationBudget.DropUnion.gramAnn' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"DropUnion.MovingGramAnnihilator","name":"MultiplicationBudget.DropUnion.gramAnn_ker_iff","theorem":true}
+'MultiplicationBudget.DropUnion.gramAnn_ker_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"DropUnion.MovingGramAnnihilator","name":"MultiplicationBudget.DropUnion.moving_gram_annihilator","theorem":true}
+'MultiplicationBudget.DropUnion.moving_gram_annihilator' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Ch4.FlagProjector 9
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagProjector","name":"MultiplicationBudget.DropUnion.gramAnnMatrix.eq_1","theorem":true}
+'MultiplicationBudget.DropUnion.gramAnnMatrix.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagProjector","name":"MultiplicationBudget.DropUnion.LowFlags.project_is_orthogonal","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.project_is_orthogonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagProjector","name":"MultiplicationBudget.DropUnion.LowFlags.project_formula","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.project_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagProjector","name":"MultiplicationBudget.DropUnion.LowFlags.project_continuous","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.project_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagProjector","name":"MultiplicationBudget.DropUnion.LowFlags.projectsOnto","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.projectsOnto' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagProjector","name":"MultiplicationBudget.DropUnion.LowFlags.Square","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.Square' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagProjector","name":"MultiplicationBudget.DropUnion.LowFlags.project_limit","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.project_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagProjector","name":"MultiplicationBudget.DropUnion.LowFlags.project","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagProjector","name":"MultiplicationBudget.DropUnion.LowFlags.project.eq_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.project.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Ch4.PrefixTaylor 16
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.PrefixTaylor","name":"MultiplicationBudget.DropUnion.LowFlags.all_rows","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext"],"module":"Ch4.PrefixTaylor","name":"MultiplicationBudget.DropUnion.LowFlags.regular","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.regular' depends on axioms: [propext]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.PrefixTaylor","name":"MultiplicationBudget.DropUnion.LowFlags.columns.eq_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.columns.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.PrefixTaylor","name":"MultiplicationBudget.DropUnion.LowFlags.columns._proof_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.columns._proof_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.PrefixTaylor","name":"MultiplicationBudget.DropUnion.LowFlags.boundedInverse","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.boundedInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.PrefixTaylor","name":"MultiplicationBudget.DropUnion.LowFlags.cut._proof_2","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.cut._proof_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.PrefixTaylor","name":"MultiplicationBudget.DropUnion.LowFlags.all_rows._proof_1_2","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.all_rows._proof_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.PrefixTaylor","name":"MultiplicationBudget.DropUnion.LowFlags.cut._proof_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.cut._proof_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.PrefixTaylor","name":"MultiplicationBudget.DropUnion.LowFlags.cut","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.PrefixTaylor","name":"MultiplicationBudget.DropUnion.LowFlags.columns._proof_2","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.columns._proof_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.PrefixTaylor","name":"MultiplicationBudget.DropUnion.LowFlags.readInts","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.readInts' depends on axioms: [propext, Classical.choice]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.PrefixTaylor","name":"MultiplicationBudget.DropUnion.LowFlags.evaluateLow","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.evaluateLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.PrefixTaylor","name":"MultiplicationBudget.DropUnion.LowFlags.certified","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext"],"module":"Ch4.PrefixTaylor","name":"MultiplicationBudget.DropUnion.LowFlags.boundedBasis._proof_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.boundedBasis._proof_1' depends on axioms: [propext]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.PrefixTaylor","name":"MultiplicationBudget.DropUnion.LowFlags.boundedBasis","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.boundedBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.PrefixTaylor","name":"MultiplicationBudget.DropUnion.LowFlags.columns","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Ch4.TaylorSpace 18
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorSpace","name":"MultiplicationBudget.DropUnion.LowFlags.standard.eq_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.standard.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorSpace","name":"MultiplicationBudget.DropUnion.LowFlags.initialRows.eq_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.initialRows.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorSpace","name":"MultiplicationBudget.DropUnion.LowFlags.initialRows","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.initialRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorSpace","name":"MultiplicationBudget.DropUnion.LowFlags.basis_spans","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.basis_spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorSpace","name":"MultiplicationBudget.DropUnion.LowFlags.low_combination","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.low_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorSpace","name":"MultiplicationBudget.DropUnion.LowFlags.normalized_coeff._proof_1_3","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.normalized_coeff._proof_1_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorSpace","name":"MultiplicationBudget.DropUnion.LowFlags.prefix_limit._proof_1_2","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.prefix_limit._proof_1_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorSpace","name":"MultiplicationBudget.DropUnion.LowFlags.prefix_limit._proof_1_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.prefix_limit._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorSpace","name":"MultiplicationBudget.DropUnion.LowFlags.basis_independent","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.basis_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorSpace","name":"MultiplicationBudget.DropUnion.LowFlags.normalized_mem","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.normalized_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorSpace","name":"MultiplicationBudget.DropUnion.LowFlags.standard","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorSpace","name":"MultiplicationBudget.DropUnion.LowFlags.prefixSpace","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.prefixSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorSpace","name":"MultiplicationBudget.DropUnion.LowFlags.entries","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorSpace","name":"MultiplicationBudget.DropUnion.LowFlags.prefix_limit","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.prefix_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorSpace","name":"MultiplicationBudget.DropUnion.LowFlags.normalized.eq_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.normalized.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorSpace","name":"MultiplicationBudget.DropUnion.LowFlags.isomorphism","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.isomorphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorSpace","name":"MultiplicationBudget.DropUnion.LowFlags.normalized","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorSpace","name":"MultiplicationBudget.DropUnion.LowFlags.normalized_coeff","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.normalized_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Ch4.FlagSpaces 18
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagSpaces","name":"MultiplicationBudget.DropUnion.LowFlags.low_independent","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.low_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagSpaces","name":"MultiplicationBudget.DropUnion.LowFlags.rescaled_independent._proof_1_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.rescaled_independent._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagSpaces","name":"MultiplicationBudget.DropUnion.LowFlags.rowsSpace_rank","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.rowsSpace_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagSpaces","name":"MultiplicationBudget.DropUnion.LowFlags.rescaled_span","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.rescaled_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagSpaces","name":"MultiplicationBudget.DropUnion.LowFlags.monomials_iff._proof_1_2","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.monomials_iff._proof_1_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagSpaces","name":"MultiplicationBudget.DropUnion.LowFlags.monomials_iff._proof_1_3","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.monomials_iff._proof_1_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagSpaces","name":"MultiplicationBudget.DropUnion.LowFlags.flag_convergence","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.flag_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagSpaces","name":"MultiplicationBudget.DropUnion.LowFlags.monomials_iff","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.monomials_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagSpaces","name":"MultiplicationBudget.DropUnion.LowFlags.monomials","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.monomials' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagSpaces","name":"MultiplicationBudget.DropUnion.LowFlags.low_independent._proof_1_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.low_independent._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagSpaces","name":"MultiplicationBudget.DropUnion.LowFlags.rescaled_independent","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.rescaled_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagSpaces","name":"MultiplicationBudget.DropUnion.LowFlags.rowsSpace_rank._proof_1_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.rowsSpace_rank._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagSpaces","name":"MultiplicationBudget.DropUnion.LowFlags.rowsSpace.eq_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.rowsSpace.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagSpaces","name":"MultiplicationBudget.DropUnion.LowFlags.rowsSpace","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.rowsSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagSpaces","name":"MultiplicationBudget.DropUnion.LowFlags.monomials.eq_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.monomials.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagSpaces","name":"MultiplicationBudget.DropUnion.LowFlags.monomial_independent","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.monomial_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagSpaces","name":"MultiplicationBudget.DropUnion.LowFlags.prefixSpace.eq_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.prefixSpace.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagSpaces","name":"MultiplicationBudget.DropUnion.LowFlags.rescaled","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.rescaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Ch4.TaylorA 42
+DECL {"axioms":["propext"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.gi_a","theorem":true}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.gi_a' depends on axioms: [propext]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.gi_c","theorem":true}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.gi_c' depends on axioms: [propext,
+ Classical.choice]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.prefix7","theorem":true}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.prefix7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.prefix2","theorem":true}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.prefix2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.prefix6._proof_1_1","theorem":true}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.prefix6._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.prefix4","theorem":true}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.prefix4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.r6","theorem":false}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.r6' depends on axioms: [propext, Classical.choice]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.J7Fast","theorem":false}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.J7Fast' depends on axioms: [propext,
+ Classical.choice]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorA","name":"MultiplicationBudget.DropUnion.LowFlags.CertA.all_prefixes","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.CertA.all_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.prefix4._proof_1_1","theorem":true}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.prefix4._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext"],"module":"Ch4.TaylorA","name":"MultiplicationBudget.DropUnion.LowFlags.CertA.all_prefixes._proof_1_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.CertA.all_prefixes._proof_1_1' depends on axioms: [propext]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.gi_e._proof_1_1","theorem":true}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.gi_e._proof_1_1' depends on axioms: [propext,
+ Classical.choice]
+DECL {"axioms":["propext"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.prefix7._proof_1_2","theorem":true}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.prefix7._proof_1_2' depends on axioms: [propext]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.gi_d","theorem":true}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.gi_d' depends on axioms: [propext,
+ Classical.choice]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.gi_e","theorem":true}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.gi_e' depends on axioms: [propext,
+ Classical.choice]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.r2","theorem":false}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.r2' depends on axioms: [propext, Classical.choice]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.prefix3","theorem":true}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.prefix3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.gi_c._proof_1_1","theorem":true}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.gi_c._proof_1_1' depends on axioms: [propext,
+ Classical.choice]
+DECL {"axioms":["propext"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.prefix7._proof_1_1","theorem":true}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.prefix7._proof_1_1' depends on axioms: [propext]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.prefix2._proof_1_1","theorem":true}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.prefix2._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.gi_a._proof_1_1","theorem":true}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.gi_a._proof_1_1' depends on axioms: [propext]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.pVal","theorem":false}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.pVal' depends on axioms: [propext,
+ Classical.choice]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.prefix6","theorem":true}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.prefix6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.gi_b","theorem":true}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.gi_b' depends on axioms: [propext,
+ Classical.choice]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.gi_d._proof_1_1","theorem":true}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.gi_d._proof_1_1' depends on axioms: [propext,
+ Classical.choice]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.r4","theorem":false}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.r4' depends on axioms: [propext, Classical.choice]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.b7List","theorem":false}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.b7List' depends on axioms: [propext,
+ Classical.choice]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.b7Entry_eq","theorem":true}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.b7Entry_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorA","name":"MultiplicationBudget.DropUnion.LowFlags.CertA.certificate._proof_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.CertA.certificate._proof_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorA","name":"MultiplicationBudget.DropUnion.LowFlags.CertA.certificate","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.CertA.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":[],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.d_I","theorem":false}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.d_I' does not depend on any axioms
+DECL {"axioms":[],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.c_I","theorem":false}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.c_I' does not depend on any axioms
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.gi_b._proof_1_1","theorem":true}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.gi_b._proof_1_1' depends on axioms: [propext,
+ Classical.choice]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.J7Box_eq","theorem":true}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.J7Box_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.prefix5._proof_1_1","theorem":true}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.prefix5._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":[],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.b_I","theorem":false}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.b_I' does not depend on any axioms
+DECL {"axioms":[],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.e_I","theorem":false}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.e_I' does not depend on any axioms
+DECL {"axioms":[],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.a_I","theorem":false}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.a_I' does not depend on any axioms
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.r5","theorem":false}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.r5' depends on axioms: [propext, Classical.choice]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.r3","theorem":false}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.r3' depends on axioms: [propext, Classical.choice]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.prefix5","theorem":true}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.prefix5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorA","name":"_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.prefix3._proof_1_1","theorem":true}
+'_private.Ch4.TaylorA.0.MultiplicationBudget.DropUnion.LowFlags.CertA.prefix3._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MODULE Ch4.TaylorB 42
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.r2","theorem":false}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.r2' depends on axioms: [propext, Classical.choice]
+DECL {"axioms":[],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.b_IB","theorem":false}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.b_IB' does not depend on any axioms
+DECL {"axioms":["propext"],"module":"Ch4.TaylorB","name":"MultiplicationBudget.DropUnion.LowFlags.CertB.all_prefixes._proof_1_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.CertB.all_prefixes._proof_1_1' depends on axioms: [propext]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.b7ListB","theorem":false}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.b7ListB' depends on axioms: [propext,
+ Classical.choice]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.b7EntryB_eq","theorem":true}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.b7EntryB_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.giB_d","theorem":true}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.giB_d' depends on axioms: [propext]
+DECL {"axioms":[],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.d_IB","theorem":false}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.d_IB' does not depend on any axioms
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.r4","theorem":false}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.r4' depends on axioms: [propext, Classical.choice]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.prefix2._proof_1_1","theorem":true}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.prefix2._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.prefix2","theorem":true}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.prefix2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":[],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.e_IB","theorem":false}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.e_IB' does not depend on any axioms
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.prefix7","theorem":true}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.prefix7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.prefix7._proof_1_1","theorem":true}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.prefix7._proof_1_1' depends on axioms: [propext]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.prefix3._proof_1_1","theorem":true}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.prefix3._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.prefix3","theorem":true}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.prefix3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.giB_e","theorem":true}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.giB_e' depends on axioms: [propext]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.prefix5._proof_1_1","theorem":true}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.prefix5._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.giB_c._proof_1_1","theorem":true}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.giB_c._proof_1_1' depends on axioms: [propext]
+DECL {"axioms":[],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.c_IB","theorem":false}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.c_IB' does not depend on any axioms
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.r3","theorem":false}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.r3' depends on axioms: [propext, Classical.choice]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.prefix4._proof_1_1","theorem":true}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.prefix4._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.r5","theorem":false}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.r5' depends on axioms: [propext, Classical.choice]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.prefix5","theorem":true}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.prefix5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorB","name":"MultiplicationBudget.DropUnion.LowFlags.CertB.all_prefixes","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.CertB.all_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.giB_e._proof_1_1","theorem":true}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.giB_e._proof_1_1' depends on axioms: [propext]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.J7FastB","theorem":false}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.J7FastB' depends on axioms: [propext,
+ Classical.choice]
+DECL {"axioms":["propext"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.prefix7._proof_1_2","theorem":true}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.prefix7._proof_1_2' depends on axioms: [propext]
+DECL {"axioms":["propext"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.giB_c","theorem":true}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.giB_c' depends on axioms: [propext]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.r6","theorem":false}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.r6' depends on axioms: [propext, Classical.choice]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.prefix6._proof_1_1","theorem":true}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.prefix6._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.prefix6","theorem":true}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.prefix6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":[],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.a_IB","theorem":false}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.a_IB' does not depend on any axioms
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorB","name":"MultiplicationBudget.DropUnion.LowFlags.CertB.certificate","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.CertB.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.giB_a","theorem":true}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.giB_a' depends on axioms: [propext]
+DECL {"axioms":["propext"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.giB_b","theorem":true}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.giB_b' depends on axioms: [propext]
+DECL {"axioms":["propext"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.giB_a._proof_1_1","theorem":true}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.giB_a._proof_1_1' depends on axioms: [propext]
+DECL {"axioms":["propext"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.giB_b._proof_1_1","theorem":true}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.giB_b._proof_1_1' depends on axioms: [propext]
+DECL {"axioms":["propext"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.giB_d._proof_1_1","theorem":true}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.giB_d._proof_1_1' depends on axioms: [propext]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.prefix4","theorem":true}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.prefix4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorB","name":"MultiplicationBudget.DropUnion.LowFlags.CertB.certificate._proof_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.CertB.certificate._proof_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.J7BoxB_eq","theorem":true}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.J7BoxB_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext"],"module":"Ch4.TaylorB","name":"_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.pValB","theorem":false}
+'_private.Ch4.TaylorB.0.MultiplicationBudget.DropUnion.LowFlags.CertB.pValB' depends on axioms: [propext]
+MODULE Ch4.TaylorC 42
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.r4","theorem":false}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.r4' depends on axioms: [propext, Classical.choice]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.gi_b._proof_1_1","theorem":true}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.gi_b._proof_1_1' depends on axioms: [propext,
+ Classical.choice]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.prefix4","theorem":true}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.prefix4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.gi_c","theorem":true}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.gi_c' depends on axioms: [propext,
+ Classical.choice]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.prefix7","theorem":true}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.prefix7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.prefix2","theorem":true}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.prefix2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.gi_a","theorem":true}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.gi_a' depends on axioms: [propext]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.gi_d._proof_1_1","theorem":true}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.gi_d._proof_1_1' depends on axioms: [propext,
+ Classical.choice]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.prefix3","theorem":true}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.prefix3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.gi_e","theorem":true}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.gi_e' depends on axioms: [propext,
+ Classical.choice]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.r2","theorem":false}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.r2' depends on axioms: [propext, Classical.choice]
+DECL {"axioms":["propext"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.prefix7._proof_1_1","theorem":true}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.prefix7._proof_1_1' depends on axioms: [propext]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.gi_c._proof_1_1","theorem":true}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.gi_c._proof_1_1' depends on axioms: [propext,
+ Classical.choice]
+DECL {"axioms":[],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.e_I","theorem":false}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.e_I' does not depend on any axioms
+DECL {"axioms":["propext"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.gi_a._proof_1_1","theorem":true}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.gi_a._proof_1_1' depends on axioms: [propext]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.prefix2._proof_1_1","theorem":true}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.prefix2._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":[],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.b_I","theorem":false}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.b_I' does not depend on any axioms
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorC","name":"MultiplicationBudget.DropUnion.LowFlags.CertC.certificate._proof_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.CertC.certificate._proof_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.prefix3._proof_1_1","theorem":true}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.prefix3._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext"],"module":"Ch4.TaylorC","name":"MultiplicationBudget.DropUnion.LowFlags.CertC.all_prefixes._proof_1_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.CertC.all_prefixes._proof_1_1' depends on axioms: [propext]
+DECL {"axioms":[],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.d_I","theorem":false}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.d_I' does not depend on any axioms
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.prefix5._proof_1_1","theorem":true}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.prefix5._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":[],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.c_I","theorem":false}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.c_I' does not depend on any axioms
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.J7Box_eq","theorem":true}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.J7Box_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorC","name":"MultiplicationBudget.DropUnion.LowFlags.CertC.all_prefixes","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.CertC.all_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.J7Fast","theorem":false}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.J7Fast' depends on axioms: [propext,
+ Classical.choice]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.r6","theorem":false}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.r6' depends on axioms: [propext, Classical.choice]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.gi_b","theorem":true}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.gi_b' depends on axioms: [propext,
+ Classical.choice]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.prefix4._proof_1_1","theorem":true}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.prefix4._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.pVal","theorem":false}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.pVal' depends on axioms: [propext,
+ Classical.choice]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.prefix6","theorem":true}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.prefix6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.r5","theorem":false}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.r5' depends on axioms: [propext, Classical.choice]
+DECL {"axioms":["propext"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.prefix7._proof_1_2","theorem":true}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.prefix7._proof_1_2' depends on axioms: [propext]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.prefix5","theorem":true}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.prefix5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":[],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.a_I","theorem":false}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.a_I' does not depend on any axioms
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.r3","theorem":false}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.r3' depends on axioms: [propext, Classical.choice]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.prefix6._proof_1_1","theorem":true}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.prefix6._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.gi_d","theorem":true}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.gi_d' depends on axioms: [propext,
+ Classical.choice]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.gi_e._proof_1_1","theorem":true}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.gi_e._proof_1_1' depends on axioms: [propext,
+ Classical.choice]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.b7Entry_eq","theorem":true}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.b7Entry_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorC","name":"_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.b7List","theorem":false}
+'_private.Ch4.TaylorC.0.MultiplicationBudget.DropUnion.LowFlags.CertC.b7List' depends on axioms: [propext,
+ Classical.choice]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorC","name":"MultiplicationBudget.DropUnion.LowFlags.CertC.certificate","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.CertC.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Ch4.TaylorDerivative 13
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorDerivative","name":"MultiplicationBudget.DropUnion.LowFlags.derivativeAt.mul","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.derivativeAt.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorDerivative","name":"MultiplicationBudget.DropUnion.LowFlags.matrix_coordinates","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.matrix_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorDerivative","name":"MultiplicationBudget.DropUnion.LowFlags.derivativeAt.add","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.derivativeAt.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorDerivative","name":"MultiplicationBudget.DropUnion.LowFlags.row_derivative","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.row_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorDerivative","name":"MultiplicationBudget.DropUnion.LowFlags.chart","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorDerivative","name":"MultiplicationBudget.DropUnion.LowFlags.derivativeAt.const","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.derivativeAt.const' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":[],"module":"Ch4.TaylorDerivative","name":"MultiplicationBudget.DropUnion.LowFlags.matrix_coordinates._simp_1_2","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.matrix_coordinates._simp_1_2' does not depend on any axioms
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorDerivative","name":"MultiplicationBudget.DropUnion.LowFlags.unit.eq_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.unit.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorDerivative","name":"MultiplicationBudget.DropUnion.LowFlags.unit","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorDerivative","name":"MultiplicationBudget.DropUnion.LowFlags.input_derivative","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.input_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorDerivative","name":"MultiplicationBudget.DropUnion.LowFlags.regular_chart","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.regular_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorDerivative","name":"MultiplicationBudget.DropUnion.LowFlags.derivativeAt","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.derivativeAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorDerivative","name":"MultiplicationBudget.DropUnion.LowFlags.injective_of_intervals","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.injective_of_intervals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MODULE Ch4.TaylorInverse 8
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorInverse","name":"MultiplicationBudget.DropUnion.LowFlags.branch","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorInverse","name":"MultiplicationBudget.DropUnion.LowFlags.compact_domain","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.compact_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorInverse","name":"MultiplicationBudget.DropUnion.LowFlags.injective_box","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.injective_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorInverse","name":"MultiplicationBudget.DropUnion.LowFlags.center","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorInverse","name":"MultiplicationBudget.Cubic32.domain.eq_1","theorem":true}
+'MultiplicationBudget.Cubic32.domain.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorInverse","name":"MultiplicationBudget.DropUnion.LowFlags.regular_inverse","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.regular_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorInverse","name":"MultiplicationBudget.DropUnion.LowFlags.continuous_inverse","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.continuous_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorInverse","name":"MultiplicationBudget.DropUnion.LowFlags.branch_of_data","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.branch_of_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Ch4.TaylorBranches 29
+DECL {"axioms":[],"module":"Ch4.TaylorBranches","name":"MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_4","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_4' does not depend on any axioms
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorBranches","name":"MultiplicationBudget.DropUnion.LowFlags.target_eq","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.target_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorBranches","name":"MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_1' depends on axioms: [propext,
+ Classical.choice]
+DECL {"axioms":[],"module":"Ch4.TaylorBranches","name":"MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_5","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_5' does not depend on any axioms
+DECL {"axioms":[],"module":"Ch4.TaylorBranches","name":"MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_18","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_18' does not depend on any axioms
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorBranches","name":"_private.Ch4.TaylorBranches.0.MultiplicationBudget.DropUnion.LowFlags.jac_B_eq","theorem":true}
+'_private.Ch4.TaylorBranches.0.MultiplicationBudget.DropUnion.LowFlags.jac_B_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext"],"module":"Ch4.TaylorBranches","name":"MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_8","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_8' depends on axioms: [propext]
+DECL {"axioms":["propext"],"module":"Ch4.TaylorBranches","name":"MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_6","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_6' depends on axioms: [propext]
+DECL {"axioms":[],"module":"Ch4.TaylorBranches","name":"MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_19","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_19' does not depend on any axioms
+DECL {"axioms":["propext"],"module":"Ch4.TaylorBranches","name":"MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_14","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_14' depends on axioms: [propext]
+DECL {"axioms":["propext"],"module":"Ch4.TaylorBranches","name":"MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_11","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_11' depends on axioms: [propext]
+DECL {"axioms":["propext"],"module":"Ch4.TaylorBranches","name":"MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_9","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_9' depends on axioms: [propext]
+DECL {"axioms":["propext"],"module":"Ch4.TaylorBranches","name":"MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_10","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_10' depends on axioms: [propext]
+DECL {"axioms":["propext"],"module":"Ch4.TaylorBranches","name":"MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_12","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_12' depends on axioms: [propext]
+DECL {"axioms":[],"module":"Ch4.TaylorBranches","name":"MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_16","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_16' does not depend on any axioms
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorBranches","name":"_private.Ch4.TaylorBranches.0.MultiplicationBudget.DropUnion.LowFlags.bounds33_B_ok","theorem":true}
+'_private.Ch4.TaylorBranches.0.MultiplicationBudget.DropUnion.LowFlags.bounds33_B_ok' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext"],"module":"Ch4.TaylorBranches","name":"MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_13","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_13' depends on axioms: [propext]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorBranches","name":"MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_21","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_21' depends on axioms: [propext,
+ Classical.choice]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorBranches","name":"MultiplicationBudget.DropUnion.LowFlags.allInitialRows","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.allInitialRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorBranches","name":"_private.Ch4.TaylorBranches.0.MultiplicationBudget.DropUnion.LowFlags.center_B_eq","theorem":true}
+'_private.Ch4.TaylorBranches.0.MultiplicationBudget.DropUnion.LowFlags.center_B_eq' depends on axioms: [propext,
+ Classical.choice]
+DECL {"axioms":["propext"],"module":"Ch4.TaylorBranches","name":"MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_20","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_20' depends on axioms: [propext]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorBranches","name":"MultiplicationBudget.DropUnion.LowFlags.three_regular_branches","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.three_regular_branches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorBranches","name":"MultiplicationBudget.DropUnion.LowFlags.allInitialRows._proof_2","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.allInitialRows._proof_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":[],"module":"Ch4.TaylorBranches","name":"MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_2","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_2' does not depend on any axioms
+DECL {"axioms":[],"module":"Ch4.TaylorBranches","name":"MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_3","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_3' does not depend on any axioms
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorBranches","name":"MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_15","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_15' depends on axioms: [propext,
+ Classical.choice]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.TaylorBranches","name":"MultiplicationBudget.DropUnion.LowFlags.allInitialRows._proof_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.allInitialRows._proof_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice"],"module":"Ch4.TaylorBranches","name":"MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_7","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_7' depends on axioms: [propext,
+ Classical.choice]
+DECL {"axioms":[],"module":"Ch4.TaylorBranches","name":"MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_17","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.three_regular_branches._proof_1_17' does not depend on any axioms
+MODULE Ch4.BranchCurve 18
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.BranchCurve","name":"MultiplicationBudget.DropUnion.LowFlags.coefficient_ext._proof_1_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.coefficient_ext._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.BranchCurve","name":"MultiplicationBudget.DropUnion.LowFlags.target","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.BranchCurve","name":"MultiplicationBudget.DropUnion.LowFlags.target_coeff._proof_1_3","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.target_coeff._proof_1_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.BranchCurve","name":"MultiplicationBudget.DropUnion.LowFlags.realizes._proof_1_3","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.realizes._proof_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.BranchCurve","name":"MultiplicationBudget.DropUnion.LowFlags.curve","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.BranchCurve","name":"MultiplicationBudget.DropUnion.LowFlags.center.eq_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.center.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.BranchCurve","name":"MultiplicationBudget.DropUnion.LowFlags.coefficient_ext","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.coefficient_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.BranchCurve","name":"MultiplicationBudget.DropUnion.LowFlags.target_coeff","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.target_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.BranchCurve","name":"MultiplicationBudget.DropUnion.LowFlags.realizes","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.BranchCurve","name":"MultiplicationBudget.DropUnion.LowFlags.curve.eq_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.curve.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.BranchCurve","name":"MultiplicationBudget.DropUnion.LowFlags.curve_center","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.curve_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.BranchCurve","name":"MultiplicationBudget.DropUnion.LowFlags.rescaled_target","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.rescaled_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.BranchCurve","name":"MultiplicationBudget.DropUnion.LowFlags.realizes._proof_1_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.realizes._proof_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.BranchCurve","name":"MultiplicationBudget.DropUnion.LowFlags.curve_tendsto","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.curve_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.BranchCurve","name":"MultiplicationBudget.DropUnion.LowFlags.curve_center._proof_1_3","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.curve_center._proof_1_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.BranchCurve","name":"MultiplicationBudget.DropUnion.LowFlags.target.eq_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.target.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.BranchCurve","name":"MultiplicationBudget.DropUnion.LowFlags.actual_inverse_path","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.actual_inverse_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.BranchCurve","name":"MultiplicationBudget.DropUnion.LowFlags.target_coeff._proof_1_4","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.target_coeff._proof_1_4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MODULE Ch4.FlagTerminal 16
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagTerminal","name":"MultiplicationBudget.DropUnion.LowFlags.append_independent","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.append_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagTerminal","name":"MultiplicationBudget.DropUnion.LowFlags.rows_in_final._proof_1_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.rows_in_final._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagTerminal","name":"MultiplicationBudget.DropUnion.LowFlags.appendLast","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.appendLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagTerminal","name":"MultiplicationBudget.DropUnion.LowFlags.append_tendsto","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.append_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagTerminal","name":"MultiplicationBudget.DropUnion.LowFlags.finalSpace.eq_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.finalSpace.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagTerminal","name":"MultiplicationBudget.DropUnion.LowFlags.append_span","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.append_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagTerminal","name":"MultiplicationBudget.DropUnion.LowFlags.last_basis_span","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.last_basis_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagTerminal","name":"MultiplicationBudget.DropUnion.LowFlags.tilted_output_tendsto","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.tilted_output_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagTerminal","name":"MultiplicationBudget.DropUnion.LowFlags.lastBasis.eq_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.lastBasis.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagTerminal","name":"MultiplicationBudget.DropUnion.LowFlags.final_limit","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.final_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagTerminal","name":"MultiplicationBudget.DropUnion.LowFlags.lastBasis","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.lastBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagTerminal","name":"MultiplicationBudget.DropUnion.LowFlags.appendLast.eq_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.appendLast.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagTerminal","name":"MultiplicationBudget.DropUnion.LowFlags.rescaled_output","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.rescaled_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagTerminal","name":"MultiplicationBudget.DropUnion.LowFlags.rows_in_final","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.rows_in_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagTerminal","name":"MultiplicationBudget.DropUnion.DegreeDrop.plane.eq_1","theorem":true}
+'MultiplicationBudget.DropUnion.DegreeDrop.plane.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.FlagTerminal","name":"MultiplicationBudget.DropUnion.LowFlags.finalSpace","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.finalSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Ch4.CompleteFlag 12
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.CompleteFlag","name":"MultiplicationBudget.DropUnion.LowFlags.spaceLimit","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.spaceLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.CompleteFlag","name":"MultiplicationBudget.DropUnion.LowFlags.initialIsomorphisms._proof_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.initialIsomorphisms._proof_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.CompleteFlag","name":"MultiplicationBudget.DropUnion.LowFlags.iso_of_rows","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.iso_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.CompleteFlag","name":"MultiplicationBudget.DropUnion.LowFlags.select_basis","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.select_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.CompleteFlag","name":"MultiplicationBudget.DropUnion.LowFlags.certified_center._proof_1_2","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.certified_center._proof_1_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.CompleteFlag","name":"MultiplicationBudget.DropUnion.LowFlags.initialIsomorphisms","theorem":false}
+'MultiplicationBudget.DropUnion.LowFlags.initialIsomorphisms' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.CompleteFlag","name":"MultiplicationBudget.DropUnion.LowFlags.certified_center._proof_1_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.certified_center._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.CompleteFlag","name":"MultiplicationBudget.DropUnion.LowFlags.complete_flag._proof_1","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.complete_flag._proof_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.CompleteFlag","name":"MultiplicationBudget.DropUnion.LowFlags.preceding_limits","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.preceding_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.CompleteFlag","name":"MultiplicationBudget.DropUnion.LowFlags.initialIsomorphisms._proof_2","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.initialIsomorphisms._proof_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.CompleteFlag","name":"MultiplicationBudget.DropUnion.LowFlags.complete_flag","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.complete_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"module":"Ch4.CompleteFlag","name":"MultiplicationBudget.DropUnion.LowFlags.certified_center","theorem":true}
+'MultiplicationBudget.DropUnion.LowFlags.certified_center' depends on axioms: [propext, Classical.choice, Quot.sound]

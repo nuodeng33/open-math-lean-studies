@@ -25,7 +25,7 @@ def main():
         print(f"Checking Chapter 5 {folder}", flush=True)
         subprocess.run([sys.executable, "-B", str(chapter / "verify.py"), "--check-only"],
                        cwd=chapter, check=True)
-    for name in ("Scales", "Joint", "Sieve", "Upper", "SixProbability", "Grid"):
+    for name in ("Scales", "Joint", "Sieve", "Upper", "SixProbability", "Grid", "Classification"):
         print(f"Checking {name}", flush=True)
         subprocess.run([sys.executable, "-B", str(ROOT / "replay.py"), name], cwd=ROOT, check=True)
     print("All selected evidence checks passed.")

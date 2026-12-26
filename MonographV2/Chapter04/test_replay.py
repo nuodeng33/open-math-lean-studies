@@ -56,6 +56,10 @@ def main():
     reject("incorrect axiom list", lambda: replay.audit(damaged, manifest["audits"]["Joint"]["targets"]))
     tau = manifest["upstream"]
     mod = next(iter(tau["modified"]))
+    shared = next(m for m in manifest["reused"] if m.startswith("OrderedB."))
+    wire = "Prop47ActualWireOutput"
+    alter("changed shared source link", lambda p: p["reused"][shared]["original"].update(source="0"*64))
+    alter("changed saved transcript link", lambda p: p["reused"][wire].update(historical_hashes=[]))
     alter("changed upstream commit", lambda p: p["upstream"].update(commit="0"*40))
     alter("changed historical record", lambda p: p["historical"].update(digest="0"*64))
     alter("changed source adaptation", lambda p: p["sources"][mod]["tau"].update(blob="0"*40))

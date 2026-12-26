@@ -147,5 +147,27 @@ class UpperAndVolume(unittest.TestCase):
                 replay.read_packet("Grid")
 
 
+class ClassificationPacket(unittest.TestCase):
+    def test_cross_chapter_theorems(self):
+        data = replay.read_packet("Classification")[0]
+        ns = "MF25.LocalConvexity.Circuits."
+        for name in ("boundary_eight_actual", "actual_inputs", "actual_indicator",
+                     "actual_degrees", "second_actual", "triples_actual", "density_windows"):
+            self.assertIn(ns + name, data["endpoints"])
+
+    def test_changed_common_source(self):
+        source = replay.contents
+
+        def replaced(path):
+            data = source(path)
+            if "PrefixEight" in path.parts and "MatrixCertificates" in path.parts:
+                return data + b"\n"
+            return data
+
+        with patch.object(replay, "contents", replaced):
+            with self.assertRaisesRegex(ValueError, "prefix import"):
+                replay.read_packet("Classification")
+
+
 if __name__ == "__main__":
     unittest.main()

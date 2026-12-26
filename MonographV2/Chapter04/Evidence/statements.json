@@ -706,6 +706,33 @@
     },
     {
       "lines": [
+        318,
+        326
+      ],
+      "claim": "Exact Frobenius distance to the rank-one locus and a Lipschitz bound including zero columns",
+      "declarations": [
+        {
+          "module": "Ch4.ExactSingular",
+          "name": "MultiplicationBudget.RegularB.sigma_lipschitz",
+          "declaration": "sigma_lipschitz",
+          "line": 32
+        },
+        {
+          "module": "Ch4.ExactSingular",
+          "name": "MultiplicationBudget.RegularB.nearest_rank_one",
+          "declaration": "nearest_rank_one",
+          "line": 45
+        },
+        {
+          "module": "Ch4.ExactSingular",
+          "name": "MultiplicationBudget.RegularB.sigma_zero_iff",
+          "declaration": "sigma_zero_iff",
+          "line": 62
+        }
+      ]
+    },
+    {
+      "lines": [
         328,
         347
       ],
@@ -944,6 +971,162 @@
           "name": "MultiplicationBudget.DropUnion.sphereFrame_mem_OmegaHatC",
           "declaration": "sphereFrame_mem_OmegaHatC",
           "line": 850
+        }
+      ]
+    },
+    {
+      "lines": [
+        444,
+        448
+      ],
+      "claim": "The full wire and all six Taylor prefixes at once on one regular inverse branch in each history",
+      "declarations": [
+        {
+          "module": "Ch4.PrefixTaylor",
+          "name": "MultiplicationBudget.DropUnion.LowFlags.boundedInverse",
+          "declaration": "boundedInverse",
+          "line": 37
+        },
+        {
+          "module": "Ch4.PrefixTaylor",
+          "name": "MultiplicationBudget.DropUnion.LowFlags.all_rows",
+          "declaration": "all_rows",
+          "line": 83
+        },
+        {
+          "module": "Ch4.TaylorA",
+          "name": "MultiplicationBudget.DropUnion.LowFlags.CertA.all_prefixes",
+          "declaration": "all_prefixes",
+          "line": 113
+        },
+        {
+          "module": "Ch4.TaylorB",
+          "name": "MultiplicationBudget.DropUnion.LowFlags.CertB.all_prefixes",
+          "declaration": "all_prefixes",
+          "line": 113
+        },
+        {
+          "module": "Ch4.TaylorC",
+          "name": "MultiplicationBudget.DropUnion.LowFlags.CertC.all_prefixes",
+          "declaration": "all_prefixes",
+          "line": 113
+        },
+        {
+          "module": "Ch4.TaylorDerivative",
+          "name": "MultiplicationBudget.DropUnion.LowFlags.regular_chart",
+          "declaration": "regular_chart",
+          "line": 118
+        },
+        {
+          "module": "Ch4.TaylorInverse",
+          "name": "MultiplicationBudget.DropUnion.LowFlags.regular_inverse",
+          "declaration": "regular_inverse",
+          "line": 63
+        },
+        {
+          "module": "Ch4.TaylorBranches",
+          "name": "MultiplicationBudget.DropUnion.LowFlags.three_regular_branches",
+          "declaration": "three_regular_branches",
+          "line": 188
+        },
+        {
+          "module": "Ch4.TaylorSpace",
+          "name": "MultiplicationBudget.DropUnion.LowFlags.isomorphism",
+          "declaration": "isomorphism",
+          "line": 27
+        },
+        {
+          "module": "Ch4.TaylorSpace",
+          "name": "MultiplicationBudget.DropUnion.LowFlags.basis_spans",
+          "declaration": "basis_spans",
+          "line": 46
+        },
+        {
+          "module": "Ch4.TaylorSpace",
+          "name": "MultiplicationBudget.DropUnion.LowFlags.basis_independent",
+          "declaration": "basis_independent",
+          "line": 57
+        },
+        {
+          "module": "Ch4.CompleteFlag",
+          "name": "MultiplicationBudget.DropUnion.LowFlags.certified_center",
+          "declaration": "certified_center",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "lines": [
+        444,
+        448
+      ],
+      "claim": "All six earlier projectors and the terminal plane along one dilation for every monic P of degree 31",
+      "declarations": [
+        {
+          "module": "Ch4.BranchCurve",
+          "name": "MultiplicationBudget.DropUnion.LowFlags.actual_inverse_path",
+          "declaration": "actual_inverse_path",
+          "line": 84
+        },
+        {
+          "module": "Ch4.BranchCurve",
+          "name": "MultiplicationBudget.DropUnion.LowFlags.rescaled_target",
+          "declaration": "rescaled_target",
+          "line": 74
+        },
+        {
+          "module": "Ch4.TaylorSpace",
+          "name": "MultiplicationBudget.DropUnion.LowFlags.normalized_mem",
+          "declaration": "normalized_mem",
+          "line": 67
+        },
+        {
+          "module": "Ch4.TaylorSpace",
+          "name": "MultiplicationBudget.DropUnion.LowFlags.prefix_limit",
+          "declaration": "prefix_limit",
+          "line": 106
+        },
+        {
+          "module": "Ch4.FlagProjector",
+          "name": "MultiplicationBudget.DropUnion.LowFlags.project_is_orthogonal",
+          "declaration": "project_is_orthogonal",
+          "line": 22
+        },
+        {
+          "module": "Ch4.FlagProjector",
+          "name": "MultiplicationBudget.DropUnion.LowFlags.project_limit",
+          "declaration": "project_limit",
+          "line": 46
+        },
+        {
+          "module": "Ch4.FlagSpaces",
+          "name": "MultiplicationBudget.DropUnion.LowFlags.monomials_iff",
+          "declaration": "monomials_iff",
+          "line": 17
+        },
+        {
+          "module": "Ch4.FlagSpaces",
+          "name": "MultiplicationBudget.DropUnion.LowFlags.rescaled_span",
+          "declaration": "rescaled_span",
+          "line": 75
+        },
+        {
+          "module": "Ch4.FlagSpaces",
+          "name": "MultiplicationBudget.DropUnion.LowFlags.flag_convergence",
+          "declaration": "flag_convergence",
+          "line": 83
+        },
+        {
+          "module": "Ch4.FlagTerminal",
+          "name": "MultiplicationBudget.DropUnion.LowFlags.final_limit",
+          "declaration": "final_limit",
+          "line": 87
+        },
+        {
+          "module": "Ch4.CompleteFlag",
+          "name": "MultiplicationBudget.DropUnion.LowFlags.complete_flag",
+          "declaration": "complete_flag",
+          "line": 64
         }
       ]
     },

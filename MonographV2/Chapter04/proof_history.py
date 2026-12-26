@@ -53,6 +53,15 @@ def check_history(here, pack, validator):
     require(len(rows) == info['count'], 'record count')
     bound = {k for k, r in pack["reused"].items() if r.get("historical_record")}
     require(set(rows) == bound, "historical coverage")
+    for mod, rec in pack["reused"].items():
+        if mod.startswith(("OrderedB.", "ReflectionB.")):
+            link = rec["original"]
+            require(link["source"] == pack["sources"][mod]["sha256"], f"{mod} shared source")
+            require(link["object"] == pack["objects"][mod], f"{mod} shared object")
+            for key in ("receipt", "index", "strict"):
+                require(re.fullmatch(r"[a-f0-9]{64}", link[key]), f"{mod} shared {key}")
+        if "historical_hashes" in rec:
+            require(mod in rows, f"{mod} missing linked records")
     for mod, rec in rows.items():
         text = rec["receipt"]
         require(digest(text.encode()) == rec["sha256"], f"{mod} historical receipt")
@@ -76,6 +85,9 @@ def check_history(here, pack, validator):
             require(rec["source"] == hashes[0] and rec["object"] == hashes[1], mod)
         require(hashes[0] == pack["sources"][mod]["sha256"], f"{mod} historical source")
         require(hashes[1] == pack["objects"][mod], f"{mod} historical object")
+        previous = pack["reused"][mod]
+        if "historical_hashes" in previous:
+            require(previous["historical_hashes"] == list(hashes[2:]), f"{mod} historical link")
         for i, k in enumerate(("elaboration", "kernel"), start=2):
             log = rec[k]
             require(digest(log.encode()) == hashes[i], f"{mod} historical {k}")

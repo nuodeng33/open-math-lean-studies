@@ -6,17 +6,18 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 
 | Chapter | Scope |
 | --- | --- |
-| [3 · Finite fields](Finite/README.md) | Systems 000, 010, 220, 235 and 272 over the field of 31 elements, each using its original generators |
+| [3 · Finite fields](Finite/README.md) | Systems 000, 010, 151, 220, 235 and 272 over the field of 31 elements, each using its original generators |
 | [3 · Quadratic displacement](Shift/README.md) | The two implications from the eleven normalized residue equations in Section 3.7 |
 | [3 · Ordered pencils](Chapter03/README.md) | Coordinate recovery on constant chart 18, the label obstruction and the two projections of the second reflection |
-| [4 · Joint density](Chapter04/STATEMENTS.md) | Real chart closures and worst errors, quotient bases, B and C degeneracies, Euclidean bounds, Taylor limits, the projective double cover and the generic parity criterion |
+| [4 · Joint density](Chapter04/STATEMENTS.md) | Real chart closures and worst errors, quotient bases, B and C degeneracies, Euclidean bounds, Taylor limits, the projective double cover, all six levels of the Taylor flags and the generic parity criterion |
 | [5 · Theorem index](Chapter05/Published/README.md) | Links to 45 named statements in the first edition, with the corresponding historical audits |
 | [5 · Joint rank](Chapter05/JointRank/README.md) | Transfer from the schedule certificate to the full derivative rank of the corresponding circuit |
 | [5 · Unrestricted real boundary](Chapter05/Rolling/README.md) | The second term, its reciprocal remainder and sequential preparation, with the original verification records |
+| [5 · Algebraic upper bounds](Chapter05/PrefixEight/README.md) | The unrestricted bounds D(8) ≤ 56 and D(9) ≤ 72 from actual prefix histories |
 | [6 · Typical costs](Lean/Ch6Upper/TypicalCostActual.lean) | Proposition 6.2 and the exact endpoints in Proposition 6.7 |
 | [6 · Seven-product sieve](Lean/Ch6Upper/SevenFlagPublished.lean) | Rational exclusions at 43 and above 44, and one exceptional polynomial for all discarded paths at 44 |
 | [6 · Degree tables](Lean/Ch6Upper/PublishedSpectra.lean) | Exact constructions, open images and the density costs at degrees 29, 30 and 31 |
-| [6 · Local convexity](Lean/Ch6Upper/LocalClassification.lean) | First equivalence for the full program image and the remaining upper bound for the second test |
+| [6 · Local convexity](Lean/Ch6Upper/LocalClassification.lean) | Reduction to one finite window and its [unconditional discharge](Lean/ActualClassification.lean) |
 | [6 · Volume at degree 32](Lean/SixFreeProbability.lean) | Probability of the explicit sufficient region in the 31-coordinate cube, with the circuit inclusion still to prove |
 | [6 · Volume at degree 44](Lean/SevenVolumeTotalSplit.lean) | The full grid of integer loss terms and their weighted rational sum |
 | [6 · Weighted boxes](Lean/WeightedBoxes.lean) | Exact invariance of the proportion of computable centered monic polynomials under positive weighted dilation |
@@ -89,7 +90,11 @@ The [open image table](Lean/Ch6Upper/PublishedSpectra.lean) gives all degrees wi
 
 The [monomial neighborhood](Lean/Ch6Upper/MonicNeighborhood.lean) and [fixed inverse](Lean/Ch6Upper/DifferentiableBox.lean) lemmas use arbitrary coefficient neighborhoods and differentiability on a closed box, respectively. The fixed inverse gives a unique preimage in the box and an invertible derivative there. The [typical cost result](Lean/Ch6Upper/TypicalCostSummary.lean) applies to the actual images at degrees 32, 44 and 56. It leaves the three indicators of a gap unevaluated.
 
-The [local classification](Lean/Ch6Upper/LocalClassification.lean) verifies four of the five geometric inputs in the [first edition bridge](../Monograph/Legacy4371/Connections/LocalConvexityBridge.lean). It proves the first equivalence unconditionally. The common hypotheses are now equivalent to gaps at budget eight throughout degrees 57–61, or equivalently to `d 8 ≤ 56`. Under this bound both tests and the list of triples follow. No triple is selected.
+The [first step](Lean/Ch6Upper/LocalClassification.lean) verifies four of the five inputs in the [first edition bridge](../Monograph/Legacy4371/Connections/LocalConvexityBridge.lean). The remaining condition is exactly the exclusion of degrees 57–61 at budget eight, equivalently d(8) ≤ 56. The [prefix obstruction](Chapter05/PrefixEight/src/PrefixEightBound.lean) proves D(8) ≤ 56 without a cap on intermediate degrees. The [completed classification](Lean/ActualClassification.lean) combines this with d(8) ≤ D(8) and the open-image witness in degree 56.
+
+The larger algebraic degrees D(5), D(6), D(7), D(8) are 20, 32, 44, 56. The respective real density degrees d(6), d(7), d(8) remain in {30, 32}, {42, 44}, {55, 56}. Both convexity tests hold exactly when their triple is (32, 44, 56), (30, 42, 56) or (30, 42, 55). Neither test is assumed to hold. No triple is selected.
+
+The [cross-chapter check](Evidence/Classification/manifest.json) covers 405 sources, matching all 222 common sources between the two packages. It includes the main object identities for the final module before and after kernel replay, 18 theorem declarations and 11 explicit reports. Run `python -B MonographV2/replay.py Classification --build` to rebuild all imports and the final theorem.
 
 The [Upper manifest](Evidence/Upper/manifest.json) pins 411 sources, including the shared dependencies of the preceding packets. The audit covers 7,489 declarations in 130 chapter modules, including 5,312 theorem constants. There are three more import bridges. The 133 module records include 59 local replays and 56 prior pairs of logs matched by source and object. The same 18 historical entries as in the sieve retain the four digests and a local elaboration log. Counts include shared modules and should not be added across packets. Run `python -B MonographV2/replay.py Upper --build` for an independent build.
 

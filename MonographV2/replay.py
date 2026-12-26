@@ -9,6 +9,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
 
 HERE = Path(__file__).resolve().parent
@@ -24,7 +25,7 @@ IMPORT = re.compile(r"^(?:public )?(?:meta )?import (?:all )?([\w.]+)[ \t]*(?:--
 IMPORT_BRIDGES = {"KhanBounds.NormalizeCore": "KhanBounds.Normalize",
                   "KhanBounds.TrackCore": "KhanBounds.Track",
                   "KhanSieve.RepeatBoundActualCore": "KhanSieve.RepeatBound"}
-LOCAL = {"Ch6Upper", "WeightedDilation", "WeightedCoverage", "WeightedBoxes",
+LOCAL = {"ActualClassification", "Ch6Upper", "WeightedDilation", "WeightedCoverage", "WeightedBoxes",
          "BoxFixedPoint", "JointBoxResidual", "SixNormalizedJoint", "SevenRectangles",
          "VolumeSections", "VolumeCDF", "SixRadius", "SixGammaLaw", "SixLayercake",
          "SixMomentPieces", "SixBadSection", "SixSmallMoment", "SixMomentIntegral",
@@ -65,6 +66,8 @@ def source_for(module):
     family = module.split(".", 1)[0]
     if module in IMPORT_BRIDGES or family in LOCAL | THIRD_PARTY:
         return HERE / "Lean" / file_for(module)
+    if family == "CutRanks" or family.startswith("Prefix"):
+        return HERE / "Chapter05/PrefixEight/src" / file_for(module)
     base = {"StructureCompetition": LOCK, "LocalConvexity": ROOT / "Monograph/Lean",
             "MatrixCertificates": VENDOR, "Connections": VENDOR}.get(family, ROOT / "Monograph")
     return base / file_for(module)
@@ -130,6 +133,32 @@ def verify_prior_receipt(base, module, record):
     require(all(re.fullmatch(r"[0-9a-f]{64}", h) for h, _ in pairs), module + " digest")
 
 
+def verify_cross_chapter(pack, order, buffers):
+    """Match every import to the exact sources of the two audited packets."""
+    require(pack["roots"] == ["ActualClassification"], "classification root")
+    _, _, common, _ = read_packet("Upper")
+    prefix = HERE / "Chapter05/PrefixEight"
+    require(sha(contents(prefix / "SHA256SUMS")) == pack["prefix_digest"], "prefix archive")
+    require(sha(contents(HERE / "Evidence/Upper/manifest.json")) == pack["upper_digest"],
+            "upper archive")
+    shared = {}
+    for m in order:
+        if m == "ActualClassification":
+            continue
+        first = common.get(m)
+        extra = prefix / "src" / file_for(m)
+        require(first is not None or extra.is_file(), "unaccounted import " + m)
+        if first is not None:
+            require(first == buffers[m], "upper import " + m)
+        if extra.is_file():
+            require(contents(extra) == buffers[m], "prefix import " + m)
+            if first is not None:
+                shared[m] = sha(first)
+    require(shared == pack["shared"], "shared source list")
+    subprocess.run([sys.executable, "-B", str(prefix / "verify.py"),
+                    "--check-only"], cwd=prefix, check=True)
+
+
 def read_packet(tag):
     base = HERE / "Evidence" / tag
     pack = read(base / "manifest.json")
@@ -148,6 +177,10 @@ def read_packet(tag):
     for m in wrappers:
         expected_source = f"module\npublic import {IMPORT_BRIDGES[m]}\n".encode()
         require(buffers[m] == expected_source, "import bridge " + m)
+    if tag == "Classification":
+        verify_cross_chapter(pack, order, buffers)
+        targets = {"ActualClassification"}
+        wrappers = set()
     require((targets | wrappers) == set(pack["objects"]), "receipt coverage")
     for m, item in pack["objects"].items():
         require(item["source"] == pack["sources"][m], m)
@@ -242,7 +275,7 @@ def rebuild(tag, packages, target):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("packet", choices=["Typical", "Scales", "Joint", "Sieve", "Upper", "SixProbability", "Grid"], default="Typical", nargs="?")
+    parser.add_argument("packet", choices=["Typical", "Scales", "Joint", "Sieve", "Upper", "SixProbability", "Grid", "Classification"], default="Typical", nargs="?")
     parser.add_argument("--build", action="store_true", help="rebuild sources and replay modules")
     parser.add_argument("--packages", type=Path, default=LOCK / ".lake/packages")
     opts = parser.parse_args()
