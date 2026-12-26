@@ -1,0 +1,16 @@
+import CorrectedChapterEight
+#print axioms StructureCompetition.ChapterEight.robust_comp_on
+#print axioms StructureCompetition.ChapterEight.dense_robust_comp
+#print axioms StructureCompetition.ChapterEight.robust_uncoord
+#print axioms StructureCompetition.ChapterEight.dense_robust_uncoord
+#print axioms StructureCompetition.ChapterEight.adaptive_component_errors
+#print axioms StructureCompetition.ChapterEight.dense_of_component_cover
+#print axioms StructureCompetition.ChapterEight.upstairs_nonempty
+#print axioms StructureCompetition.ChapterEight.presentation_robust_dense
+#print axioms StructureCompetition.ChapterEight.retained_matrix_policy_transfer
+#print axioms StructureCompetition.ChapterEight.flagship_actual_semialgebraic
+#print axioms StructureCompetition.ChapterEight.matPoly_recode_dense
+#print axioms StructureCompetition.ChapterEight.flagship_actual_any_norm
+#print axioms StructureCompetition.ChapterEight.cubic_actual_presentation
+#print axioms StructureCompetition.ChapterEight.identity_retains_coordinates
+#print axioms StructureCompetition.ChapterEight.cubic_all_actual_iff

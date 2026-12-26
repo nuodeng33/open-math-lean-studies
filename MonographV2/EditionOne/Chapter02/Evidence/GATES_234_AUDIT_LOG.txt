@@ -1,0 +1,81 @@
+=== GATE 2: COMMENT-STRIPPED BANNED-TOKEN SCAN ===
+Scanned 228 Lean files: 0 banned-token hits.
+
+=== GATE 3: --trust=0 EXACT TYPES, #print axioms, & ALL-CONSTANTS collectAxioms ===
+Ch2SignedAudit.lean: rc=0 (1.94s)
+MultiplicationBudget.Ch2Signed3.signed_table : (MultiplicationBudget.Ch2Signed3.inp ℝ).disc = 140499 ∧
+  Nat.card MultiplicationBudget.Ch2Signed3.statSet = 6 ∧
+    ∑ i,
+          MultiplicationBudget.ARealIndexLocal.hessianSign (MultiplicationBudget.Ch2Signed3.inp ℝ)
+            ↑(MultiplicationBudget.Ch2Signed3.exactPoints i) =
+        -4 ∧
+      (∑ i,
+          MultiplicationBudget.ARealIndexLocal.hessianSign (MultiplicationBudget.Ch2Signed3.inp ℝ)
+              ↑(MultiplicationBudget.Ch2Signed3.exactPoints i) *
+            if 0 < (↑(MultiplicationBudget.Ch2Signed3.exactPoints i)).1 then 1 else -1) =
+        0
+MultiplicationBudget.Ch2Signed3.complex_count : ∀ (K : Type u_1) [inst : Field K] [CharZero K] [IsAlgClosed K],
+  Nat.card { x // (MultiplicationBudget.Ch2Signed3.inp K).system x } = 22
+MultiplicationBudget.Ch2Signed3.complex_count_C : Nat.card { x // (MultiplicationBudget.Ch2Signed3.inp ℂ).system x } =
+  22
+MultiplicationBudget.Ch2Signed4.signed_table : (MultiplicationBudget.Ch2Signed4.inp ℝ).disc = -11228 ∧
+  Nat.card MultiplicationBudget.Ch2Signed4.statSet = 2 ∧
+    ∑ i,
+          MultiplicationBudget.ARealIndexLocal.hessianSign (MultiplicationBudget.Ch2Signed4.inp ℝ)
+            ↑(MultiplicationBudget.Ch2Signed4.exactPoints i) =
+        -2 ∧
+      (∑ i,
+          MultiplicationBudget.ARealIndexLocal.hessianSign (MultiplicationBudget.Ch2Signed4.inp ℝ)
+              ↑(MultiplicationBudget.Ch2Signed4.exactPoints i) *
+            if 0 < (↑(MultiplicationBudget.Ch2Signed4.exactPoints i)).1 then 1 else -1) =
+        0
+MultiplicationBudget.Ch2Signed4.complex_count : ∀ (K : Type u_1) [inst : Field K] [CharZero K] [IsAlgClosed K],
+  Nat.card { x // (MultiplicationBudget.Ch2Signed4.inp K).system x } = 22
+MultiplicationBudget.Ch2Signed4.complex_count_C : Nat.card { x // (MultiplicationBudget.Ch2Signed4.inp ℂ).system x } =
+  22
+MultiplicationBudget.Ch2SignedEndToEnd.ch2_both_original_rational_samples : ((MultiplicationBudget.Ch2Signed3.inp
+          ℝ).disc =
+      140499 ∧
+    Nat.card MultiplicationBudget.Ch2Signed3.statSet = 6 ∧
+      ∑ i,
+            MultiplicationBudget.ARealIndexLocal.hessianSign (MultiplicationBudget.Ch2Signed3.inp ℝ)
+              ↑(MultiplicationBudget.Ch2Signed3.exactPoints i) =
+          -4 ∧
+        (∑ i,
+              MultiplicationBudget.ARealIndexLocal.hessianSign (MultiplicationBudget.Ch2Signed3.inp ℝ)
+                  ↑(MultiplicationBudget.Ch2Signed3.exactPoints i) *
+                if 0 < (↑(MultiplicationBudget.Ch2Signed3.exactPoints i)).1 then 1 else -1) =
+            0 ∧
+          Nat.card { x // (MultiplicationBudget.Ch2Signed3.inp ℂ).system x } = 22) ∧
+  (MultiplicationBudget.Ch2Signed4.inp ℝ).disc = -11228 ∧
+    Nat.card MultiplicationBudget.Ch2Signed4.statSet = 2 ∧
+      ∑ i,
+            MultiplicationBudget.ARealIndexLocal.hessianSign (MultiplicationBudget.Ch2Signed4.inp ℝ)
+              ↑(MultiplicationBudget.Ch2Signed4.exactPoints i) =
+          -2 ∧
+        (∑ i,
+              MultiplicationBudget.ARealIndexLocal.hessianSign (MultiplicationBudget.Ch2Signed4.inp ℝ)
+                  ↑(MultiplicationBudget.Ch2Signed4.exactPoints i) *
+                if 0 < (↑(MultiplicationBudget.Ch2Signed4.exactPoints i)).1 then 1 else -1) =
+            0 ∧
+          Nat.card { x // (MultiplicationBudget.Ch2Signed4.inp ℂ).system x } = 22
+'MultiplicationBudget.Ch2Signed3.signed_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplicationBudget.Ch2Signed3.complex_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplicationBudget.Ch2Signed3.complex_count_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplicationBudget.Ch2Signed4.signed_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplicationBudget.Ch2Signed4.complex_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplicationBudget.Ch2Signed4.complex_count_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplicationBudget.Ch2SignedEndToEnd.ch2_both_original_rational_samples' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ALL-CONSTANTS AUDIT PASS: 225 total local modules (27 new Ch2Signed modules), 6900 total constants (5983 theorems; 3806 new Ch2Signed constants / 3536 new theorems), 0 unexpected axioms (strictly subset of [propext, Classical.choice, Quot.sound])
+
+=== GATE 4: INDEPENDENT leanchecker KERNEL REPLAY ===
+leanchecker -v Ch2Signed3Final: rc=0 (3.64s)
+  stdout: replaying Ch2Signed3Final
+leanchecker -v Ch2Signed4Final: rc=0 (3.19s)
+  stdout: replaying Ch2Signed4Final
+leanchecker -v Ch2SignedEndToEnd: rc=0 (3.15s)
+  stdout: replaying Ch2SignedEndToEnd
+
+ALL FOUR HARD GATES PASSED 100%!

@@ -6,6 +6,8 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 
 | Chapter | Scope |
 | --- | --- |
+| [1 · Normalization and elimination](EditionOne/Chapter01/sources.json) | Three final modules on products, echelon degrees and finite rational families |
+| [2 · Stationary points](EditionOne/Chapter02/sources.json) | Original signed rational samples, the affine count and audit entries |
 | [3 · Finite fields](Finite/README.md) | Systems 000, 010, 151, 220, 235 and 272 over the field of 31 elements, each using its original generators |
 | [3 · Quadratic displacement](Shift/README.md) | The two implications from the eleven normalized residue equations in Section 3.7 |
 | [3 · Ordered samples](Chapter03/Lean/OrderedSample.lean) | Original remainders, signed errors and Jacobian residues, with the parity implication kept conditional |
@@ -27,7 +29,11 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [6 · Weighted boxes](Lean/WeightedBoxes.lean) | Exact invariance of the proportion of computable centered monic polynomials under positive weighted dilation |
 | [6 · Simultaneous constraints](Lean/JointBoxResidual.lean) | Rectangular fixed points, a simultaneous residual equation and the normalized six-product consumer |
 | [6 · Two planar tests](Lean/JetWords/Angles.lean) | Sharp angular radii and the [closed-component criterion](Lean/JetWords/Touch.lean) for a projected open interval |
+| [7 · Presentations](EditionOne/Chapter07/sources.json) | Connected images, coverings, the cubic example and artificial components |
+| [8 · Matrix strategies](EditionOne/Chapter08/sources.json) | The corrected entry point with all 293 source identities and 15 final audit reports |
 | [10 · Sign approximation](Chapter10/README.md) | The component theorems for four products and arbitrary budgets, with separate source trees and original independent receipts |
+
+The [archive guide](EditionOne/README.md) distinguishes original kernel receipts from new runs and lists the source graphs for Chapters 1, 2, 7 and 8.
 
 From the repository root, run `python -B MonographV2/check_all.py --test` to check the saved evidence and the rejection tests. Each chapter describes its separate clean-build command. Module and declaration counts measure the checked implementation. They do not measure the proportion of the book proved.
 

@@ -1,0 +1,38 @@
+import ARealIndexLocal.ActualIndex
+import ARealIndexLocal.ActualSaddles
+import ARealIndexLocal.NonVacuity
+import ARealIndexLocal.SampleSharp
+import AQuadricTransfer.RealCount
+import AResultantRegular.Generic
+
+#check @MultiplicationBudget.ARealIndexLocal.actual_hessian_indices
+#check @MultiplicationBudget.ARealIndexLocal.actual_hessian_card_lower
+#check @MultiplicationBudget.ARealIndexLocal.actual_saddle_card_lower
+#check @MultiplicationBudget.ARealIndexLocal.actual_saddle_set_card_lower
+#check @MultiplicationBudget.ARealIndexLocal.actual_pos_disc_nonvacuous
+#check @MultiplicationBudget.ARealIndexLocal.actual_neg_disc_nonvacuous
+#check @MultiplicationBudget.ARealIndexLocal.sampleH_real_roots_card_le_two
+#check @MultiplicationBudget.ARealIndexLocal.sample_negative_disc_sharp
+#check @MultiplicationBudget.ARealIndexLocal.actual_ring_stationary_sum
+#check @MultiplicationBudget.ARealIndexLocal.actual_disk_stationary_sum
+#check @MultiplicationBudget.ARealIndexLocal.finite_real_stationary
+#check @MultiplicationBudget.AResultant.Regular.actualFullOpen_hessian
+#check @MultiplicationBudget.AQuadricTransfer.real_complexified_count
+#check @MultiplicationBudget.AQuadricTransfer.real_box_complexified_count
+#check @MultiplicationBudget.AResultant.Generic.actualFullOpen_meets_box
+
+#print axioms MultiplicationBudget.ARealIndexLocal.actual_hessian_indices
+#print axioms MultiplicationBudget.ARealIndexLocal.actual_hessian_card_lower
+#print axioms MultiplicationBudget.ARealIndexLocal.actual_saddle_card_lower
+#print axioms MultiplicationBudget.ARealIndexLocal.actual_saddle_set_card_lower
+#print axioms MultiplicationBudget.ARealIndexLocal.actual_pos_disc_nonvacuous
+#print axioms MultiplicationBudget.ARealIndexLocal.actual_neg_disc_nonvacuous
+#print axioms MultiplicationBudget.ARealIndexLocal.sampleH_real_roots_card_le_two
+#print axioms MultiplicationBudget.ARealIndexLocal.sample_negative_disc_sharp
+#print axioms MultiplicationBudget.ARealIndexLocal.actual_ring_stationary_sum
+#print axioms MultiplicationBudget.ARealIndexLocal.actual_disk_stationary_sum
+#print axioms MultiplicationBudget.ARealIndexLocal.finite_real_stationary
+#print axioms MultiplicationBudget.AResultant.Regular.actualFullOpen_hessian
+#print axioms MultiplicationBudget.AQuadricTransfer.real_complexified_count
+#print axioms MultiplicationBudget.AQuadricTransfer.real_box_complexified_count
+#print axioms MultiplicationBudget.AResultant.Generic.actualFullOpen_meets_box

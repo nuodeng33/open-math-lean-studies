@@ -5,7 +5,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-PACKETS = (ROOT / "Finite", ROOT / "Shift", ROOT / "Chapter03", ROOT / "Chapter04", ROOT / "Chapter10", ROOT)
+PACKETS = (ROOT / "EditionOne", ROOT / "Finite", ROOT / "Shift", ROOT / "Chapter03", ROOT / "Chapter04", ROOT / "Chapter10", ROOT)
 
 
 def main():
