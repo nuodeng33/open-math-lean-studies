@@ -34,6 +34,7 @@ import RankCompetition.NR01.TransferOrthogonal
 import RankCompetition.NR01.ShadowLinear
 import RankCompetition.TR05.TernaryAll
 import RankCompetition.NR01.ShadowSeventySix
+import RankCompetition.NR01.TransferDirectionsLower
 
 /-!
 Research results for the two problem statements. The exact target
