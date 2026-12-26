@@ -66,6 +66,7 @@ import RankCompetition.NR01.TransferScaleLinks
 import RankCompetition.NR01.TransferScaleNecessary
 import RankCompetition.TR05.FanRange
 import RankCompetition.NR01.TransferNineOdd
+import RankCompetition.TR05.FanAspect
 
 /-!
 Research results for the two problem statements. The exact target

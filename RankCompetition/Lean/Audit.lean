@@ -229,6 +229,12 @@ open Lean
 #print axioms RankCompetition.NR01.Odd.exact_29
 #print axioms RankCompetition.NR01.Odd.lower_29
 #print axioms RankCompetition.NR01.Odd.lower_odd_nine
+#print axioms RankCompetition.TR05.one_free
+#print axioms RankCompetition.TR05.fan_ratio
+#print axioms RankCompetition.TR05.fan_prime
+#print axioms RankCompetition.TR05.fan_wide
+#print axioms RankCompetition.TR05.fan_weight
+#print axioms RankCompetition.TR05.fan_tail
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -1081,7 +1087,20 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Odd.Pair.nine_normal,
     ``RankCompetition.NR01.Odd.Slice.NineSlice.no_block,
     ``RankCompetition.NR01.Odd.Slice.Packet.nineFrame,
-    ``RankCompetition.NR01.upper])]
+    ``RankCompetition.NR01.upper]),
+  (``RankCompetition.TR05.one_free, [
+    ``RankCompetition.TR05.Fan.Robust.separate,
+    ``RankCompetition.TR05.Fan.binary_bound,
+    ``RankCompetition.TR05.Fan.Packing.batches,
+    ``RankCompetition.TR05.Pair.infinite_of_test]),
+  (``RankCompetition.TR05.fan_ratio, [
+    ``RankCompetition.TR05.Fan.Robust.separate,
+    ``RankCompetition.TR05.Fan.Alphabet.rs,
+    ``RankCompetition.TR05.Fan.Alphabet.stretch,
+    ``StructureCompetition.RealProjection.coordinate_iff]),
+  (``RankCompetition.TR05.fan_prime, [
+    ``RankCompetition.TR05.Fan.Alphabet.rs,
+    ``RankCompetition.TR05.Fan.Alphabet.install])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
