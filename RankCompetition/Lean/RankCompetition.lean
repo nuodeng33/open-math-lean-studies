@@ -12,6 +12,7 @@ import RankCompetition.NR01.ShadowFortyOne
 import RankCompetition.NR01.TransferRate
 import RankCompetition.NR01.TransferNonfaces
 import RankCompetition.TR05.Stationary
+import RankCompetition.TR05.Layers
 
 /-!
 Research results for the two problem statements. The exact target
