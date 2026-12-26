@@ -35,6 +35,7 @@ LOCAL = {"JetWords", "ActualClassification", "Ch6Upper", "WeightedDilation", "We
          "SevenVolumeLossBridge", "SevenVolumeWeightedGroup1", "SevenVolumeWeightedGroup2",
          "SevenVolumeWeightedGroup3", "SevenVolumeWeightedGroup4", "SevenVolumeTotalSplit",
          "VolumeGrid"}
+LOCAL |= {p.stem for p in (HERE / "Lean").glob("*.lean")}
 THIRD_PARTY = {"FixedPointTheorems"}
 EXTERNAL = {"Mathlib", "Lean", "Init", "Std", "Batteries", "Qq", "Aesop"}
 
@@ -122,7 +123,7 @@ def verify_prior_receipt(base, module, record):
         f"logs/{stem}.log": record["archived_elaboration"],
         f"logs/{stem}.kernel.log": record["replay"],
     }
-    if module == "SevenVolumeWeightedAbstract":
+    if module in {"SevenVolumeWeightedAbstract", "SevenVolumeListFold", "SevenVolumeChunk", "SevenVolumeChunkBridge"}:
         expected = {
             f"{stem}.lean": record["source"],
             f"objects/{stem}.olean": record["object"],
@@ -159,6 +160,52 @@ def verify_cross_chapter(pack, order, buffers):
                     "--check-only"], cwd=prefix, check=True)
 
 
+PARENTS = {"RowBounds": ("Upper", "Sieve"),
+           "Coverage32": ("SixProbability", "Scales", "Joint"),
+           "Coverage44": ("Grid", "Scales", "Joint", "SixProbability", "Coverage32")}
+EXACT_REPLAY = "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
+
+
+def check_extension(tag, pack, order, buffers):
+    """Splice only identical source and object hashes from verified parent packets."""
+    shared = {}
+    inherited = set()
+    for parent in PARENTS[tag]:
+        base = HERE / "Evidence" / parent
+        previous, _, _, _ = read_packet(parent)
+        require(pack["parents"][parent] == sha(contents(base / "manifest.json")), parent + " manifest")
+        for m, digest in previous["sources"].items():
+            if m not in buffers:
+                continue
+            require(digest == pack["sources"][m], m + " source across packets")
+            inherited.add(m)
+            if m in previous["objects"]:
+                other = previous["objects"][m]["object"]
+            elif m in previous.get("upstream_objects", {}):
+                other = previous["upstream_objects"][m]
+            elif m in previous.get("linked", {}):
+                other = previous["linked"][m]
+            else:
+                continue
+            require(shared.setdefault(m, other) == other, m + " conflicting imports")
+    require(set(pack["parents"]) == set(PARENTS[tag]), "parent packets")
+    require(shared == pack["linked"], "linked object digests")
+    active = set(order) - inherited
+    driver = HERE / "Chapter03/Evidence/ExactReplay.lean"
+    require(sha(contents(driver)) == pack["driver"] == EXACT_REPLAY, "checker driver")
+    require(set(pack["objects"]) == active == set(pack["modules"]), "audit coverage")
+    for m, r in pack["objects"].items():
+        require(r["origin"] in {"leanchecker -v", "LeanChecker.replayFromImports",
+                                 "matched four hashes"}, m + " replay method")
+        require((r["origin"] == "matched four hashes") == ("receipt_sha256" in r),
+                m + " archived replay")
+        require((r["origin"] == "LeanChecker.replayFromImports") == ("script" in r),
+                m + " direct replay")
+        if r["origin"] == "LeanChecker.replayFromImports":
+            require(r["script"] == EXACT_REPLAY, m + " exact replay")
+    return shared
+
+
 def read_packet(tag):
     base = HERE / "Evidence" / tag
     pack = read(base / "manifest.json")
@@ -181,6 +228,10 @@ def read_packet(tag):
         verify_cross_chapter(pack, order, buffers)
         targets = {"ActualClassification"}
         wrappers = set()
+    if tag in PARENTS:
+        shared = check_extension(tag, pack, order, buffers)
+        targets -= set(shared)
+        wrappers -= set(shared)
     require((targets | wrappers) == set(pack["objects"]), "receipt coverage")
     for m, item in pack["objects"].items():
         require(item["source"] == pack["sources"][m], m)
@@ -190,7 +241,8 @@ def read_packet(tag):
         for label, code in [("elaboration", "LEAN_EXIT=0"), ("replay", "CHECKER_EXIT=0")]:
             if label == "replay" and "receipt_sha256" in item:
                 require((tag in {"Sieve", "Upper"} and m.startswith("Ch6Upper.")) or
-                        (tag == "Grid" and m == "SevenVolumeWeightedAbstract"), m)
+                        (tag == "Grid" and m == "SevenVolumeWeightedAbstract") or
+                        (tag == "Coverage44" and m in {"SevenVolumeListFold", "SevenVolumeChunk", "SevenVolumeChunkBridge"}), m)
                 verify_prior_receipt(base, m, item)
                 continue
             buf = contents(base / (m + "." + label + ".log"))
@@ -213,6 +265,8 @@ def read_packet(tag):
     require(sha(probe) == pack["inspection"], "inspection source")
     evidence = contents(base / "Inspect.log")
     require(sha(evidence) == pack["log"] and evidence.strip().endswith(b"LEAN_EXIT=0"), "audit log")
+    require(not re.search(rb"\b(?:PANIC|sorryAx|Lean\.ofReduce(?:Bool|Nat)|error:|warning:)", evidence),
+            "audit diagnostic")
     table, axioms = validate_audit(evidence.decode("utf8"), targets)
     require(table == pack["modules"] and axioms == pack["endpoints"], "declarations")
     require(set(axioms) == set(re.findall(r"^#print axioms (\S+)", probe.decode(), re.M)), "reports")
@@ -232,8 +286,10 @@ def rebuild(tag, packages, target):
     env = {**os.environ, "LEAN_NUM_THREADS": "1"}
     env.pop("LEAN_PATH", None)
     env.pop("LEAN_SRC_PATH", None)
+    env.pop("LEAN_SYSROOT", None)
     require(LEAN in execute(["lean", "--version"], LOCK, env), "wrong Lean")
     binary = Path(execute(["lean", "--print-prefix"], LOCK, env).strip()) / "bin"
+    env["LEAN_SYSROOT"] = str(binary.parent)
     libs = [target]
     for name, rev in pack["pins"].items():
         checkout = packages / name
@@ -275,7 +331,7 @@ def rebuild(tag, packages, target):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("packet", choices=["Typical", "Scales", "Joint", "Sieve", "Upper", "SixProbability", "Grid", "Classification", "Planar"], default="Typical", nargs="?")
+    parser.add_argument("packet", choices=["Typical", "Scales", "Joint", "Sieve", "Upper", "SixProbability", "Grid", "Classification", "Planar", "RowBounds"], default="Typical", nargs="?")
     parser.add_argument("--build", action="store_true", help="rebuild sources and replay modules")
     parser.add_argument("--packages", type=Path, default=LOCK / ".lake/packages")
     opts = parser.parse_args()

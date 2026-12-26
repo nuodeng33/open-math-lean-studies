@@ -25,6 +25,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [6 · Real open images](Chapter06/README.md) | All 21 horizontal and 11 tilted programs, with 57×57 derivatives and nine exact degrees per program |
 | [6 · Typical costs](Lean/Ch6Upper/TypicalCostActual.lean) | Proposition 6.2 and the exact endpoints in Proposition 6.7 |
 | [6 · Seven-product sieve](Lean/Ch6Upper/SevenFlagPublished.lean) | Rational exclusions at 43 and above 44, and one exceptional polynomial for all discarded paths at 44 |
+| [6 · Row estimates and density](Lean/Ch6Upper/PublishedRowBounds.lean) | Strict matrix bounds on six closed boxes and the guarded chart criterion at degree 44 |
 | [6 · Degree tables](Lean/Ch6Upper/PublishedSpectra.lean) | Exact constructions, open images and the density costs at degrees 29, 30 and 31 |
 | [6 · Local convexity](Lean/Ch6Upper/LocalClassification.lean) | Reduction to one finite window and its [unconditional discharge](Lean/ActualClassification.lean) |
 | [6 · Volume at degree 32](Lean/SixFreeProbability.lean) | Probability of the explicit sufficient region in the 31-coordinate cube, with the circuit inclusion still to prove |
@@ -113,6 +114,23 @@ The larger algebraic degrees D(5), D(6), D(7), D(8) are 20, 32, 44, 56. The resp
 The [cross-chapter check](Evidence/Classification/manifest.json) covers 405 sources, matching all 222 common sources between the two packages. It includes the main object identities for the final module before and after kernel replay, 18 theorem declarations and 11 explicit reports. Run `python -B MonographV2/replay.py Classification --build` to rebuild all imports and the final theorem.
 
 The [Upper manifest](Evidence/Upper/manifest.json) pins 411 sources, including the shared dependencies of the preceding packets. The audit covers 7,489 declarations in 130 chapter modules, including 5,312 theorem constants. There are three more import bridges. The 133 module records include 59 local replays and 56 prior pairs of logs matched by source and object. The same 18 historical entries as in the sieve retain the four digests and a local elaboration log. Counts include shared modules and should not be added across packets. Run `python -B MonographV2/replay.py Upper --build` for an independent build.
+
+## Chapter 6 · The printed row bounds
+
+The [uniform row criterion](Lean/Ch6Upper/PublishedRowBounds.lean) gives three constants strictly below the thresholds in the last three columns. They bound the inverse matrix in row norm, the preconditioned residual at the center and the derivative defect throughout the **closed** parameter box.
+
+| Chart | Box radius | Inverse | Residual | Defect |
+| --- | ---: | ---: | ---: | ---: |
+| [Degree 42](Lean/Ch6Upper/OriginalBounds42.lean) | $2^{-60}$ | $277$ | $2^{-121}$ | $2^{-32}$ |
+| [Degree 55](Lean/Ch6Upper/OriginalBounds55.lean) | $2^{-40}$ | $2^{18}$ | $2^{-160}$ | $1/4$ |
+| [Alternative degree 55](Lean/Ch6Upper/OriginalBoundsH.lean) | $2^{-26}$ | $12500$ | $2^{-49}$ | $3/5$ |
+| [Cubic line, six products](Lean/Ch6Upper/OriginalBoundsC6.lean) | $2^{-23}$ | $128$ | $2^{-150}$ | $1/4$ |
+| [Cubic line, seven products](Lean/Ch6Upper/OriginalBoundsC7.lean) | $2^{-28}$ | $1024$ | $2^{-150}$ | $1/4$ |
+| [Cubic line, eight products](Lean/Ch6Upper/OriginalBoundsC8.lean) | $2^{-32}$ | $512$ | $2^{-150}$ | $1/4$ |
+
+The last two certificates use [43](Lean/Ch6Upper/ForwardC7.lean) and [55](Lean/Ch6Upper/ForwardC8.lean) individually checked forward columns. These bounds use the ordinary row norm. The [degree-44 reduction](Lean/Ch6Upper/ChartDensity44.lean) characterizes density on the locus of nonzero leading coefficient by the actual guarded chart. Outside an algebraic exception, one neighborhood and bound work for every preimage, the two reciprocal guards and a finite family of prescribed rational functions. The density question remains open.
+
+Run `python -B MonographV2/replay.py RowBounds` to check the saved evidence. The [ten new modules](Evidence/RowBounds/manifest.json) reuse the exact sources from Upper and Sieve. Their 111 linked project objects must have identical digests. The independent checks run the official [replay function](Chapter03/Evidence/ExactReplay.lean) after comparing the resolved object path with the expected one. The [audit](Evidence/RowBounds/Inspect.log) lists 1,198 declarations, 1,068 theorem entries and 13 selected endpoints. Pass `--build` for a fresh replay.
 
 ## Chapter 6 · The six-product volume integral
 

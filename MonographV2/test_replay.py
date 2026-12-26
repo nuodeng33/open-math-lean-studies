@@ -195,5 +195,55 @@ class ClassificationPacket(unittest.TestCase):
                 replay.read_packet("Classification")
 
 
+
+class RowPacket(unittest.TestCase):
+    def reject(self, mutate, reason):
+        read = replay.read
+        manifest = replay.HERE / "Evidence/RowBounds/manifest.json"
+
+        def tamper(p):
+            data = read(p)
+            if p == manifest:
+                mutate(data)
+            return data
+
+        with patch.object(replay, "read", tamper), self.assertRaisesRegex(ValueError, reason):
+            replay.read_packet("RowBounds")
+
+    def test_six_boxes_and_chart(self):
+        data = replay.read_packet("RowBounds")[0]
+        self.assertEqual(len(data["objects"]), 10)
+        self.assertEqual(len(data["endpoints"]), 13)
+        for name in ("Seven42.exactRows42", "Eight55.exactRows55", "Eight55H.exactRowsH",
+                     "CubicLine.exactRowsC6", "CubicLine.exactRowsC7", "CubicLine.exactRowsC8"):
+            self.assertIn("Ch6Upper." + name, data["endpoints"])
+        for name in ("degree44_density_iff", "degree44_no_gap_iff", "guarded_rational_control"):
+            self.assertIn("MF25.SevenFlag." + name, data["endpoints"])
+
+    def test_unlinked_parent(self):
+        self.reject(lambda d: d["parents"].update(Upper="f" * 64), "Upper manifest")
+
+    def test_different_dependency_object(self):
+        def mutate(d):
+            d["linked"][next(iter(d["linked"]))] = "0" * 64
+
+        self.reject(mutate, "linked object")
+
+    def test_wrong_replay_program(self):
+        def mutate(d):
+            d["objects"]["Ch6Upper.ChartDensity44"]["script"] = "f" * 64
+
+        self.reject(mutate, "exact replay")
+
+    def test_incomplete_declarations(self):
+        self.reject(lambda d: d["modules"].pop("Ch6Upper.OriginalBoundsC7"), "audit coverage")
+
+    def test_receipt_instead_of_fresh(self):
+        def mutate(d):
+            d["objects"]["Ch6Upper.OriginalBounds55"]["origin"] = "matched four hashes"
+
+        self.reject(mutate, "archived replay")
+
+
 if __name__ == "__main__":
     unittest.main()
