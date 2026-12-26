@@ -84,6 +84,15 @@ open Lean
 #print axioms RankCompetition.NR01.Transfer.SimplexBlocks.interior_neighbor
 #print axioms RankCompetition.NR01.Transfer.SimplexBlocks.lower_star
 #print axioms RankCompetition.NR01.Odd.Slice.FiveSlice.polygon_five
+#print axioms RankCompetition.NR01.Transfer.exact_distance
+#print axioms RankCompetition.NR01.Transfer.lower_transition
+#print axioms RankCompetition.NR01.Transfer.SpanCuts.small_side
+#print axioms RankCompetition.NR01.Odd.lower_42
+#print axioms RankCompetition.NR01.Odd.exact_42
+#print axioms RankCompetition.TR05.binary_all
+#print axioms RankCompetition.TR05.binary_range
+#print axioms RankCompetition.TR05.Binary.top
+#print axioms RankCompetition.NR01.Transfer.SimpleLift.lower_count
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -364,7 +373,61 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Odd.Slice.Belt.ear_block,
     ``RankCompetition.NR01.Odd.Slice.Belt.cross_tip,
     ``RankCompetition.NR01.Odd.Slice.FiveSlice.polygon_bound,
-    ``RankCompetition.NR01.Odd.Slice.FiveSlice.isolated])]
+    ``RankCompetition.NR01.Odd.Slice.FiveSlice.isolated]),
+  (``RankCompetition.NR01.Transfer.exact_distance, [
+    ``RankCompetition.NR01.Transfer.upper_distance,
+    ``RankCompetition.NR01.Transfer.line_upper,
+    ``RankCompetition.NR01.Transfer.lower_distance,
+    ``RankCompetition.NR01.Transfer.distance_rank,
+    ``RankCompetition.NR01.Transfer.Coupling.symmetric_bound]),
+  (``RankCompetition.NR01.Transfer.lower_transition, [
+    ``RankCompetition.NR01.Transfer.lower_distance_general,
+    ``RankCompetition.NR01.Transfer.distance_slack,
+    ``RankCompetition.NR01.Transfer.Coupling.symmetric_bound]),
+  (``RankCompetition.NR01.Transfer.SpanCuts.small_side, [
+    ``RankCompetition.NR01.Transfer.SpanCuts.necessary_overlap,
+    ``RankCompetition.NR01.Transfer.SpanCuts.overlap_of_small]),
+  (``RankCompetition.NR01.Odd.exact_42, [
+    ``RankCompetition.NR01.upper,
+    ``RankCompetition.NR01.Odd.lower_42,
+    ``RankCompetition.NR01.Odd.five_dimensional_necessary,
+    ``RankCompetition.NR01.Odd.Pair.wheel,
+    ``RankCompetition.NR01.Odd.Slice.FiveSlice.wheel_impossible,
+    ``RankCompetition.NR01.Odd.Slice.FiveSlice.triangle_count,
+    ``RankCompetition.NR01.Odd.Slice.FiveSlice.pentagon_count,
+    ``RankCompetition.NR01.Odd.Slice.FiveSlice.fork_at,
+    ``RankCompetition.NR01.Odd.Slice.Packet.side_cost,
+    ``RankCompetition.NR01.Odd.Slice.Packet.one_prism,
+    ``RankCompetition.NR01.Odd.Slice.Packet.six_pentagons,
+    ``RankCompetition.NR01.Odd.Slice.FiveSlice.polygon_five]),
+  (``RankCompetition.TR05.binary_all, [
+    ``RankCompetition.TR05.ambient,
+    ``RankCompetition.TR05.binary_range,
+    ``RankCompetition.TR05.paired,
+    ``RankCompetition.TR05.through_nine_dichotomy,
+    ``RankCompetition.TR05.Pair.Block.binary_test,
+    ``RankCompetition.TR05.Pair.infinite_of_test,
+    ``RankCompetition.TR05.Pair.angular,
+    ``RankCompetition.TR05.Binary.larger_modes,
+    ``RankCompetition.TR05.Binary.enlarge,
+    ``RankCompetition.TR05.Binary.top,
+    ``RankCompetition.TR05.Binary.certify,
+    ``RankCompetition.TR05.Binary.divide_at,
+    ``RankCompetition.TR05.Binary.Cuts.fits,
+    ``RankCompetition.TR05.Binary.blocked_13,
+    ``RankCompetition.TR05.Binary.provide_all,
+    ``RankCompetition.TR05.Binary.triangular,
+    ``RankCompetition.TR05.Binary.secondary,
+    ``RankCompetition.TR05.Binary.fixed_eq,
+    ``RankCompetition.TR05.Confluence.via_limits,
+    ``RankCompetition.TR05.Group.Growth.general_clear,
+    ``StructureCompetition.RealProjection.coordinate_iff]),
+  (``RankCompetition.NR01.Transfer.SimpleLift.lower_count, [
+    ``RankCompetition.NR01.Transfer.SimpleLift.long_count,
+    ``RankCompetition.NR01.Transfer.SimpleLift.long,
+    ``RankCompetition.NR01.Transfer.LocalRays.big,
+    ``RankCompetition.NR01.Transfer.LocalRays.lower_fourth,
+    ``RankCompetition.NR01.Transfer.lower_distance])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
