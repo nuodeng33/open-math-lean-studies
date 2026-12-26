@@ -11,6 +11,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [3 · Finite fields](Finite/README.md) | Systems 000, 010, 151, 220, 235 and 272 over the field of 31 elements, each using its original generators |
 | [3 · Quadratic displacement](Shift/README.md) | The two implications from the eleven normalized residue equations in Section 3.7 |
 | [3 · Ordered samples](Chapter03/Lean/OrderedSample.lean) | Original remainders, signed errors and Jacobian residues, with the parity implication kept conditional |
+| [3 · Constant chart 24](Chapter03/Lean/SecondFiniteConstantNeitherSplit.lean) | Two branches for the printed pair of residual equations in the second reflection |
 | [3 · Sixth residual packet](Chapter03/Lean/SixthPacketExhaustion.lean) | Length at most four under the local hypotheses, lifting to a complete ring and exhaustion when four distinct branches have been supplied |
 | [3 · Ordered pencils](Chapter03/README.md) | Three Jacobian residues, even geometric degree of the mixed map H, coordinate recovery and the second reflection, including the corrected sign in the row combination of Section 3.7 |
 | [4 · Joint density](Chapter04/STATEMENTS.md) | Real chart closures and worst errors, quotient bases, B and C degeneracies, Euclidean bounds, Taylor limits, the projective double cover, all six levels of the Taylor flags and the generic parity criterion |
@@ -19,6 +20,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [5 · Unrestricted real boundary](Chapter05/Rolling/README.md) | The second term, its reciprocal remainder and sequential preparation, with the original verification records |
 | [5 · Algebraic upper bounds](Chapter05/PrefixEight/README.md) | The unrestricted bounds D(8) ≤ 56 and D(9) ≤ 72 from actual prefix histories |
 | [5 · Block evaluation and cuts](Chapter05/RawCut/README.md) | Integer rounding in §5.1 and the cut inequality for the original gate weights in §5.4 |
+| [5 · Prefix dimensions](Chapter05/PrefixLower/README.md) | Eleven necessary dimensions for an open image, the fourth cut, and the upper bounds 44, 56, 72 and 88 at budgets 7 through 10 |
 | [5 · Printed source determinants](Chapter05/PrintedShort/README.md) | Eight exact residues for the seed 1234 recurrence in the first edition |
 | [5–6 · Prefix ranks and quartic geometry](Chapter05/PrefixBase/README.md) | Rank and reconstruction lemmas, horizontal cylinders, tilted closures and the projection test for a chamber |
 | [6 · Eight-product histories](Chapter06/Eight/sources.json) | The actual finite sieve, generic flag finiteness, all 32 open images and 31 archived inverse checks |

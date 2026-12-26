@@ -32,7 +32,8 @@
     "SecondOriginalValuation",
     "OrderedSample",
     "SecondOriginalPoleBounds",
-    "SixthPacketExhaustion"
+    "SixthPacketExhaustion",
+    "SecondFiniteConstantNeitherSplit"
   ],
   "claims": {
     "MF25.ReflectionSixthPacket.RatJet.secondIdealCheck_preserve": {
@@ -333,6 +334,14 @@
     },
     "MultiplicationBudget.BReflection.Semilinear.secondChartLift_coordinates": {
       "module": "SecondFiniteLostProjectionCoordinates",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.QuarterRank.constantNeither24_split": {
+      "module": "SecondFiniteConstantNeitherSplit",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -4761,6 +4770,27 @@
       "imports_checked": {
         "SixthPacketLift": "634ad94c87cfd25345749cca57bdfb15cf057f675bd2185d18aa87e83ea790d4"
       }
+    },
+    "SecondFiniteConstantNeitherSplit": {
+      "source": "16a64caad904db6157411059e4046827e5aafd90f5d3ff94cbf6d5b74ed49879",
+      "root": "here",
+      "compiled_source": "16a64caad904db6157411059e4046827e5aafd90f5d3ff94cbf6d5b74ed49879",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "7439f14096beb2b46d6fc70098af7bf89ae89d3ab124970e5cd82a4a4a30277e",
+      "imports": [
+        "SecondFiniteChartResidualDigits",
+        "SecondFinitePivotCertificate",
+        "SecondFinitePackedRat"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.QuarterRank.constantNeither24_split' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "e031126a4817758b544f594eda2fa5ec01436d5ce8de2a504d0b026c0ff1541e",
+      "imports_checked": {
+        "SecondFiniteChartResidualDigits": "6550a822e6c3ff3e8f8f86951d91450985ae58e997c6ab6ffcf48084389389c4",
+        "SecondFinitePivotCertificate": "47ac663461063f6aec3b61f0cf02220252d455636517a719c8faa873c395ae0c",
+        "SecondFinitePackedRat": "81967f8478012848500d162b5227db9a4f2eca400e334aefe810893f2fc155cd"
+      }
     }
   },
   "checks": {
@@ -4932,6 +4962,15 @@
       },
       "method": "LeanChecker.replayFromImports",
       "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
+    },
+    "Imports_SecondFiniteConstantNeitherSplit": {
+      "exit": 0,
+      "log": "75bb3748b319d94f4d2bc6452d63e67c0219008ad6e599409cb0ac0e45142984",
+      "objects": {
+        "SecondFiniteConstantNeitherSplit": "7439f14096beb2b46d6fc70098af7bf89ae89d3ab124970e5cd82a4a4a30277e"
+      },
+      "method": "LeanChecker.replayFromImports",
+      "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
     }
   },
   "audits": {
@@ -4967,6 +5006,28 @@
         "SecondFiniteLostProjection": 59,
         "SecondFiniteLostProjectionRows": 20,
         "SecondFiniteLostProjectionCoordinates": 1
+      }
+    },
+    "SecondNeitherSplit": {
+      "exit": 0,
+      "log": "ed23034d616f90aab474ad81b67f747258c3c1f5b1e27a22199a438c3265937a",
+      "source": "88720f8811b470cdf2aed11745b60d07e919d5ee425c309bf0eddf2c7e76156e",
+      "counts": {
+        "QuarterRankGeometry": 9,
+        "BReflection.TransferBase64Soundness": 34,
+        "SixthRatJetSound": 115,
+        "SixthRatSparse": 12,
+        "SecondFiniteChartRank": 9,
+        "SecondFiniteChartSupport": 22,
+        "SixthRatJetNaturality": 6,
+        "SecondFiniteChartResidual": 49,
+        "SecondFiniteChartResidualDigits": 39,
+        "SecondFiniteIdealCertificate": 4,
+        "SixthRatJetLiteral": 7,
+        "SecondFinitePivotCertificate": 7,
+        "SecondFiniteIdealBatch": 22,
+        "SecondFinitePackedRat": 15,
+        "SecondFiniteConstantNeitherSplit": 16
       }
     },
     "SharedReflection": {
@@ -6061,5 +6122,5 @@
       "verbose": false
     }
   },
-  "declarations": 4347
+  "declarations": 4363
 }

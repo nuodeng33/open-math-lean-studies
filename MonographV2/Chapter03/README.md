@@ -14,6 +14,7 @@ The [two-direction degree theorem](Lean/PencilTwist/Conclude.lean) proves that t
 | [Anisotropy](Lean/PencilTwist/Parameters.lean) | The form 10D − 3q and both binary subforms remain anisotropic over purely transcendental fields and all finite extensions of odd degree. The proof uses a [norm identity](Lean/PencilTwist/NormPair.lean) to transfer the obstruction. |
 | [Specialization at infinity](Lean/PencilTwist/Descent.lean) | For any chosen independent label in a field of odd degree, an [actual place](Lean/PencilTwist/Place.lean) gives odd pole order. The other labels retain their independence and odd residual degree. |
 | [Three comparisons](Lean/PencilTwist/Conclude.lean) | The comparisons at A and b in the residue field exclude cancellation at [the pole of C](Lean/PencilTwist/FinalPole.lean). The conclusion is `Even (Module.finrank (K MF25.BQuarterTwist.actualHFamily) (L 31))`. |
+| [Constant chart 24](Lean/SecondFiniteConstantNeitherSplit.lean) | The two original residual equations imply one of two pivot alternatives, retaining the additional polynomial equation on each branch. This only splits the chart. |
 | [Excluding a pole of x](Lean/SecondOriginalPoleBounds.lean) | Under the three row estimates, the corrected sum bounds the absolute value of u by max(1, &#124;x&#124;)³. At a pole of x, the second row would have a unique largest term. The conclusion includes integrality of x and u and the bound on xs. |
 | [Local length](Lean/SixthPacketLength.lean) | The two quadratic initial forms force the cube of the maximal ideal to vanish in the stipulated special fiber. Four coefficients suffice, including for a nonreduced algebra. [Adic lifting](Lean/SixthPacketLift.lean) preserves the four generators. Four distinct maps out of the resulting [generic algebra](Lean/SixthPacketExhaustion.lean) exhaust all its field-valued points. |
 | [Quadratic displacement](Lean/SecondOriginalValuation.lean) | Assuming the exceptional scale bounds of Section 3.7, the coefficient J + 5bf has the same absolute value as f. Adding 5b times the first row to the third gives &#124;u&#124; ≤ 1 and &#124;xs&#124; ≤ &#124;f&#124;. |
@@ -27,11 +28,11 @@ The last four results use the chart hypotheses stated in the Lean files. The exa
 
 ## Records and reproduction
 
-The [manifest](Evidence/manifest.json) names 101 endpoints and links 230 project modules to their import graphs, source hashes and object hashes. The [declaration audits](Evidence/Audits) check 4,347 declarations across 156 local modules and 4 shared evaluators from [Shift](../Shift). Dependencies on axioms are confined to `propext`, `Classical.choice` and `Quot.sound`.
+The [manifest](Evidence/manifest.json) names 102 endpoints and links 231 project modules to their import graphs, source hashes and object hashes. The [declaration audits](Evidence/Audits) check 4,363 declarations across 157 modules from this chapter and its finite systems and 4 shared evaluators from [Shift](../Shift). Dependencies on axioms are confined to `propext`, `Classical.choice` and `Quot.sound`.
 
-The [new independent replays](Evidence/Kernels) cover 84 modules. Earlier records cover 12 modules with [prior transcripts](Evidence/Prior), 4 checked Shift modules, 60 earlier project modules and 70 shared library modules. The receipts identify exact sources and objects. The optional clean rebuild checks the entire closure independently.
+The [new independent replays](Evidence/Kernels) cover 85 modules. Earlier records cover 12 modules with [prior transcripts](Evidence/Prior), 4 checked Shift modules, 60 earlier project modules and 70 shared library modules. The receipts identify exact sources and objects. The optional clean rebuild checks the entire closure independently.
 
-8 modules use [the single-module driver](Evidence/ExactReplay.lean). It checks the resolved object path before invoking LeanChecker.replayFromImports. The other 76 new replays use the leanchecker executable with its verbose flag.
+9 modules use [the single-module driver](Evidence/ExactReplay.lean). It checks the resolved object path before invoking LeanChecker.replayFromImports. The remaining 76 new replays use the leanchecker executable with its verbose flag.
 
 Run these commands from the repository root with Python 3.10 or later. The first two require only the standard library.
 

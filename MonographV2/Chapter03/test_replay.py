@@ -43,7 +43,19 @@ def main(repo):
     reject(r.validate_method, evidence, name, dict(single, checker="0"*64), raw)
     reject(r.validate_method, evidence, name, single, raw + b"replaying Extra\n")
     reject(r.validate_method, evidence, name, dict(single, objects={"Extra": "0"*64}), raw)
-    print("All 14 negative tests passed.")
+    count = 14
+    for key, group in meta["checks"].items():
+        if group["method"] == "LeanChecker.replayFromImports sequential":
+            buf = r.normalized(evidence / "Kernels" / (key + ".txt"))
+            order = group["modules"]
+            reject(r.validate_method, evidence, key, dict(group, checker="0"*64), buf)
+            reject(r.validate_method, evidence, key, dict(group, modules=order[::-1]), buf)
+            reject(r.validate_method, evidence, key, dict(group, modules=[order[0]]*2), buf)
+            reject(r.validate_method, evidence, key, group, buf.splitlines(keepends=True)[0])
+            reject(r.validate_method, evidence, key, group, buf + b"replaying Extra\n")
+            count += 5
+            break
+    print(f"All {count} negative tests passed.")
 
 
 if __name__ == "__main__":

@@ -47,7 +47,8 @@ def file_for(module):
 
 def source(repo, name, info):
     roots = {"here": HERE / "Lean", "legacy": repo / "Monograph/Legacy4371",
-             "shift": repo / "MonographV2/Shift/Lean", "core": repo / LOCK}
+             "shift": repo / "MonographV2/Shift/Lean",
+             "finite": repo / "MonographV2/Finite/Lean", "core": repo / LOCK}
     key = info["root"]
     require(key in roots, key)
     data = normalized(roots[key] / file_for(name))
@@ -91,7 +92,15 @@ def validate_kernel(text, modules):
 
 
 def validate_method(evidence, name, info, raw):
-    if info.get("method") == "LeanChecker.replayFromImports":
+    if info.get("method") == "LeanChecker.replayFromImports sequential":
+        order = info["modules"]
+        require(2 <= len(order) <= 4 and len(order) == len(set(order)) and
+                set(order) == set(info["objects"]), name + " independent group")
+        require(name == "Sequential_" + digest("|".join(order).encode())[:24], name)
+        require(raw.decode().splitlines() == ["replaying " + m for m in order], name)
+        require(info["checker"] == digest(normalized(evidence / "ExactReplayGroup.lean")) ==
+                "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698", name)
+    elif info.get("method") == "LeanChecker.replayFromImports":
         require(len(info["objects"]) == 1, name + " independent target")
         require(raw.decode().splitlines() == ["replaying " + next(iter(info["objects"]))], name)
         require(info["checker"] == digest(normalized(evidence / "ExactReplay.lean")) ==
@@ -139,7 +148,7 @@ def inspect(repo):
         require(imports == info["imports"], name + " imports")
         require(not re.search(r"(?m)^\s*(?:axiom|sorry|admit|unsafe)\b|\bnative_decide\b", text), name)
         require(re.fullmatch(r"[0-9a-f]{64}", info["object"]), name + " object hash")
-        if info["root"] in {"here", "shift"}:
+        if info["root"] in {"here", "finite", "shift"}:
             require(info["exit"] == 0 and digest(info["stdout"].encode()) == info["elaboration"],
                     name + " strict")
             clean(info["stdout"], name)
@@ -186,7 +195,7 @@ def inspect(repo):
         for t, value in thms.items():
             require(t not in theorems or theorems[t] == value, t + " conflicting axiom report")
             theorems[t] = value
-    require(set(audited) == {m for m, d in modules.items() if d["root"] in {"here", "shift"}},
+    require(set(audited) == {m for m, d in modules.items() if d["root"] in {"here", "finite", "shift"}},
             "uninspected module")
     require(sum(audited.values()) == data["declarations"], "declaration total")
     for name, info in data["claims"].items():
