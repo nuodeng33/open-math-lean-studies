@@ -13,6 +13,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [3 · Finite-field candidates](FiniteJobs/README.md) | Reconstruct systems 002, 234, 236, 249 and 275 from the original input. The source inventory alone proves no unit-ideal claim. |
 | [3 · Independent finite-field builds](FiniteReceipts/README.md) | Systems 002, 234, 236, 249 and 275 over the field of 31 elements, with their original equations, proof sources, compiler transcripts, kernel logs and declaration records. |
 | [3 · Larger finite systems](LargeJobs/README.md) | Candidate programs for 003, 252 and the four claims for 193. The input checks alone do not establish those claims. |
+| [3 · Proof partitions](SplitJobs/README.md) | For large jobs the driver can split proofs between declarations and reconstruct the original source before checking returned evidence. |
 | [3 · Further finite systems](WideJobs/README.md) | Six additional systems including the five claims for 177. The candidate inventory checks the original equations and restores each exact source. |
 | [3 · Verified eliminations](WideReceipts/README.md) | The [index](WideReceipts/Index.json) lists completed cases among the six additional systems. Only the recorded claims over the original equations are included. |
 | [3 · Quadratic displacement](Shift/README.md) | The two implications from the eleven normalized residue equations in Section 3.7 |
@@ -34,6 +35,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [5 · Sharp fourth-cut dimensions](Chapter05/PrefixFull/README.md) | For budgets 6 through 11, the algebraic degrees are 32, 44, 56, 72, 88 and 108. At these degrees the minimum prefix dimensions are 9, 9, 5, 6, 6 and 6. |
 | [5 · Printed source determinants](Chapter05/PrintedShort/README.md) | Eight exact residues for the seed 1234 recurrence in the first edition |
 | [5 · Printed Jacobians](Chapter05/PrintedJ/README.md) | The seed-1234 Jacobians in rows 1 and 6 have determinants 659 and 390 modulo 1009. Both 119-module dependency closures passed kernel replay. They share 108 modules. |
+| [5 · Segmented construction](Chapter05/Transfer/README.md) | Source packages and verification instructions for eight templates, analytic selection and the lower limit. The input inventory alone gives no credit for the endpoints. |
 | [5–6 · Prefix ranks and quartic geometry](Chapter05/PrefixBase/README.md) | Rank and reconstruction lemmas, horizontal cylinders, tilted closures and the projection test for a chamber |
 | [6 · Eight-product histories](Chapter06/Eight/sources.json) | The actual finite sieve, generic flag finiteness, all 32 open images and 31 archived inverse checks |
 | [6 · Canonical coordinates](Chapter06/History/manifest.json) | All 32 words, the split into nine deeper drops and 23 other words, and a lift with zero constant slots for every multiplication |
