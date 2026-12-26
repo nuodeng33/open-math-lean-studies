@@ -9,6 +9,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [1 · Normalization and elimination](EditionOne/Chapter01/sources.json) | Three final modules on products, echelon degrees and finite rational families |
 | [2 · Stationary points](EditionOne/Chapter02/sources.json) | Original signed rational samples, the affine count and audit entries |
 | [3 · Original finite equations](TransferIndex/README.md) | Coefficient-by-coefficient comparison for 265 historical systems and 61 uses in the ninth- and tenth-coefficient arguments |
+| [3 · Additional residue equations](ExtraIndex/README.md) | In 36 further historical systems, the 544 rows agree with the original generators. The shared family duplicates two individual targets. The [ledger](ExtraIndex/Index.json) records both proofs of each. |
 | [3 · Finite fields](Finite/README.md) | Systems 000, 010, 151, 220, 235 and 272 over the field of 31 elements, each using its original generators |
 | [3 · Finite-field candidates](FiniteJobs/README.md) | Reconstruct systems 002, 234, 236, 249 and 275 from the original input. The source inventory alone proves no unit-ideal claim. |
 | [3 · Independent finite-field builds](FiniteReceipts/README.md) | Systems 002, 234, 236, 249 and 275 over the field of 31 elements, with their original equations, proof sources, compiler transcripts, kernel logs and declaration records. |
@@ -50,7 +51,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [6 · Row estimates and density](Lean/Ch6Upper/PublishedRowBounds.lean) | Strict matrix bounds on six closed boxes and the guarded chart criterion at degree 44 |
 | [6 · Degree tables](Lean/Ch6Upper/PublishedSpectra.lean) | Exact constructions, open images and the density costs at degrees 29, 30 and 31 |
 | [6 · Local convexity](Lean/Ch6Upper/LocalClassification.lean) | Reduction to one finite window and its [unconditional discharge](Lean/ActualClassification.lean) |
-| [6 · Volume at degree 32](Lean/SixFreeProbability.lean) | Probability of the explicit sufficient region in the 31-coordinate cube, with the circuit inclusion still to prove |
+| [6 · Volume at degree 32](Lean/JetWords/SixCoverage.lean) | Six products suffice for more than 99.997403% of the 31-dimensional box at every positive weighted scale. The [probability bound](Lean/SixFreeProbability.lean) and the circuit inclusion are both verified. |
 | [6 · Volume at degree 44](Lean/SevenVolumeTotalSplit.lean) | The full grid of integer loss terms and their weighted rational sum |
 | [6 · Weighted boxes](Lean/WeightedBoxes.lean) | Exact invariance of the proportion of computable centered monic polynomials under positive weighted dilation |
 | [6 · Simultaneous constraints](Lean/JointBoxResidual.lean) | Rectangular fixed points, a simultaneous residual equation and the normalized six-product consumer |
