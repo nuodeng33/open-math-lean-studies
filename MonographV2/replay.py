@@ -1,0 +1,184 @@
+"""Inspect a monograph checkpoint, or rebuild it in an empty output directory."""
+from __future__ import annotations
+
+from graphlib import TopologicalSorter
+from pathlib import Path
+import argparse
+import hashlib
+import json
+import os
+import re
+import subprocess
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+LOCK = ROOT / "StructureCompetition/Lean"
+VENDOR = ROOT / "Monograph/Legacy4371"
+LEAN = "6be762c4573d467cf3159beda61a8e74cc269a36"
+MATHLIB = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+ALLOW = {"propext", "Classical.choice", "Quot.sound"}
+FLAGS = ["-j1", "--trust=0", "-DwarningAsError=true", "-DautoImplicit=false",
+         "-DrelaxedAutoImplicit=false", "-R", "."]
+IMPORT = re.compile(r"^(?:public )?(?:meta )?import (?:all )?([\w.]+)[ \t]*(?:--.*)?$", re.M)
+EXTERNAL = {"Mathlib", "Lean", "Init", "Std", "Batteries", "Qq", "Aesop"}
+
+
+def require(ok, where):
+    if not ok:
+        raise ValueError(str(where))
+
+
+def contents(file):
+    return file.read_bytes().replace(b"\r\n", b"\n")
+
+
+def sha(buf):
+    return hashlib.sha256(buf).hexdigest()
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def file_for(mod):
+    parts = mod.split(".")
+    require(all(p.isidentifier() for p in parts), mod)
+    return Path(*parts).with_suffix(".lean")
+
+
+def source_for(module):
+    family = module.split(".", 1)[0]
+    base = {"Ch6Upper": HERE / "Lean", "StructureCompetition": LOCK,
+            "MatrixCertificates": VENDOR, "Connections": VENDOR}.get(family, ROOT / "Monograph")
+    return base / file_for(module)
+
+
+def closure(starts):
+    deps = {}
+    buffers = {}
+
+    def visit(m):
+        if m in deps:
+            return
+        buf = contents(source_for(m))
+        imports = IMPORT.findall(buf.decode("utf8"))
+        children = [d for d in imports if d.split(".")[0] not in EXTERNAL]
+        deps[m] = list(dict.fromkeys(children))
+        buffers[m] = buf
+        for child in deps[m]:
+            visit(child)
+
+    for top in starts:
+        visit(top)
+    order = list(TopologicalSorter(deps).static_order())
+    return order, buffers
+
+
+def validate_audit(text, expected):
+    rows = re.findall(r"^V2MODULE (\S+) (\d+) (\d+)$", text, re.M)
+    require(len(rows) == len(expected) and {n for n, _, _ in rows} == set(expected), rows)
+    thms = re.findall(r"^V2THEOREM (\S+) (.*) \[([^\]\n]*)\]$", text, re.M)
+    require(len(thms) == len({(m, n) for m, n, _ in thms}), "duplicate declarations")
+    for m, count, proofs in rows:
+        require(int(count) >= int(proofs) == sum(r[0] == m for r in thms), m)
+    endpoints = re.findall(r"^'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)$", text, re.M)
+    for name, axioms in [*endpoints, *((n, ax) for _, n, ax in thms)]:
+        require({x.strip() for x in axioms.split(",") if x.strip()} <= ALLOW, name)
+    return ({m: [int(t), int(p)] for m, t, p in rows},
+            {name: sorted(set(a.replace(" ", "").split(",")) - {""}) for name, a in endpoints})
+
+
+def read_packet(tag):
+    base = HERE / "Evidence" / tag
+    pack = read(base / "manifest.json")
+    require(pack["lean"] == LEAN and pack["mathlib"] == MATHLIB, "wrong toolchain")
+    require(pack["flags"] == FLAGS, "unsupported elaboration options")
+    pins = {p["name"]: p["rev"] for p in read(LOCK / "lake-manifest.json")["packages"]}
+    require(pins == pack["pins"] and pins["mathlib"] == MATHLIB, "wrong package lock")
+    order, buffers = closure(pack["roots"])
+    require(pack["sources"] == {m: sha(buf) for m, buf in buffers.items()}, "source closure")
+    targets = {m for m in order if m.startswith("Ch6Upper.")}
+    require(targets == set(pack["objects"]), "receipt coverage")
+    for m, item in pack["objects"].items():
+        require(item["source"] == pack["sources"][m], m)
+        require(item["object"] == item["replayed_object"], m + " object mismatch")
+        for key in ("source", "object", "elaboration", "replay"):
+            require(re.fullmatch(r"[0-9a-f]{64}", item[key]), m + " " + key)
+        for label, code in [("elaboration", "LEAN_EXIT=0"), ("replay", "CHECKER_EXIT=0")]:
+            buf = contents(base / (m + "." + label + ".log"))
+            require(sha(buf) == item[label], m + " " + label)
+            text = buf.decode("utf8")
+            require(text.strip().endswith(code), m + " " + code)
+            require(not re.search(r"\b(?:warning|error|PANIC|sorryAx)\b", text), m)
+            if label == "replay":
+                require(re.findall(r"^replaying (\S+)", text, re.M) == [m], m)
+    probe = contents(base / "Inspect.lean")
+    require(sha(probe) == pack["inspection"], "inspection source")
+    evidence = contents(base / "Inspect.log")
+    require(sha(evidence) == pack["log"] and evidence.strip().endswith(b"LEAN_EXIT=0"), "audit log")
+    table, axioms = validate_audit(evidence.decode("utf8"), targets)
+    require(table == pack["modules"] and axioms == pack["endpoints"], "declarations")
+    require(set(axioms) == set(re.findall(r"^#print axioms (\S+)", probe.decode(), re.M)), "reports")
+    return pack, order, buffers, probe
+
+
+def execute(cmd, cwd, env):
+    p = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True)
+    text = (p.stdout + p.stderr).decode("utf8", "replace").replace("\r\n", "\n")
+    require(p.returncode == 0, (cmd, p.returncode, text[-2400:]))
+    require(not re.search(r"\b(?:warning|error)(?:\([^)]*\))?:|\b(?:PANIC|sorryAx)\b", text), cmd)
+    return text
+
+
+def rebuild(tag, packages, target):
+    pack, order, buffers, probe = read_packet(tag)
+    env = {**os.environ, "LEAN_NUM_THREADS": "1"}
+    env.pop("LEAN_PATH", None)
+    env.pop("LEAN_SRC_PATH", None)
+    require(LEAN in execute(["lean", "--version"], LOCK, env), "wrong Lean")
+    binary = Path(execute(["lean", "--print-prefix"], LOCK, env).strip()) / "bin"
+    libs = [target]
+    for name, rev in pack["pins"].items():
+        checkout = packages / name
+        require(execute(["git", "rev-parse", "HEAD"], checkout, env).strip() == rev, name)
+        require(not execute(["git", "status", "--porcelain", "-uno"], checkout, env), name)
+        lib = checkout / ".lake/build/lib/lean"
+        if lib.is_dir():
+            libs.append(lib)
+    env["LEAN_PATH"] = os.pathsep.join(map(str, libs))
+    for i, mod in enumerate(order, 1):
+        print(f"{i}/{len(order)} {mod}", flush=True)
+        src = file_for(mod)
+        (target / src).parent.mkdir(exist_ok=True, parents=True)
+        (target / src).write_bytes(buffers[mod])
+        execute([binary / "lean", *FLAGS, "-o", src.with_suffix(".olean"), src], target, env)
+    (target / "Inspect.lean").write_bytes(probe)
+    text = execute([binary / "lean", *FLAGS, "Inspect.lean"], target, env)
+    table, axioms = validate_audit(text, pack["modules"])
+    require(table == pack["modules"] and axioms == pack["endpoints"], "audit mismatch")
+    for family in sorted({m.split(".")[0] for m in order}):
+        print(f"replaying {family}", flush=True)
+        log = execute([binary / "leanchecker", "-v", family], target, env)
+        replayed = re.findall(r"^replaying (\S+)", log, re.M)
+        require(sorted(replayed) == sorted(m for m in order if m.startswith(family + ".")),
+                f"incomplete replay for {family}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("packet", choices=["Typical"], default="Typical", nargs="?")
+    parser.add_argument("--build", action="store_true", help="rebuild sources and replay modules")
+    parser.add_argument("--packages", type=Path, default=LOCK / ".lake/packages")
+    opts = parser.parse_args()
+    pack, order, _, _ = read_packet(opts.packet)
+    print(f"Verified {len(order)} sources, {len(pack['modules'])} checked modules and "
+          f"{len(pack['endpoints'])} endpoint reports.")
+    if opts.build:
+        with tempfile.TemporaryDirectory(prefix="mf25-") as directory:
+            rebuild(opts.packet, opts.packages.resolve(), Path(directory).resolve())
+        print("Full rebuild and independent kernel replay passed.")
+
+
+if __name__ == "__main__":
+    main()
