@@ -1,4 +1,4 @@
-"""Verify the two extra-equation cases of balanced system 019. Neither settles the open chart."""
+"""Verify three restrictions of system 019. Their common open complement remains unresolved."""
 
 from __future__ import annotations
 import argparse
@@ -12,13 +12,13 @@ import subprocess
 import time
 
 ROOT = Path(__file__).resolve().parent
-PIN = "981416c502613dbd8659d4ddfa27d10617b86aa12988372c244c5eaf37b0dd0d"
+PIN = "608d9c09099e63b2b52f42794bd96bd83887eb23603b8bab699072b7dbaaaa4a"
 SUPPORT = "9fdd5ef075cc3c4780422924d834da02e617a50e7ba96b71aa436623cbad2c73"
-CHOICES = ("axis","singular")
+CHOICES = ("axis","singular","zerof")
 SLICE = 12000
 BATCH = 32
 KERNEL_BATCH = 12
-SPLIT = re.compile(r"NW019(?:Axis|Singular)\.Block[0-9]{4}")
+SPLIT = re.compile(r"NW019(?:Axis|Singular|Zerof)\.Block[0-9]{4}")
 
 
 def require(ok, label):
@@ -96,11 +96,12 @@ def compare(j, repo, tag, data, endpoint):
     require(len(terms)==12 and all(re.fullmatch("0x[0-9a-f]+",t) for t in terms),"packed inputs")
     eqs = [r for r in rows.split(",") if r.strip()]
     require(len(eqs)==11,"original length")
-    eqs.append("x" if tag=="axis" else "11*h+4*d+8*f+8*v+2*x+7")
+    eqs.append({"axis":"x", "singular":"11*h+4*d+8*f+8*v+2*x+7", "zerof":"f"}[tag])
     for n,(expr,word) in enumerate(zip(eqs,terms,strict=True)):
         require(j.decode(int(word,16),10,31,2502,80)==j.parse_row(expr,vs,31),"generator "+str(n))
     require("def s : Scheme := ⟨31,10,2502,orig," in data,"scheme")
-    control = "x 1 = 0" if tag=="axis" else "11*x 3 + 4*x 0 + 8*x 2 + 8*x 4 + 2*x 1 + 7 = 0"
+    control = {"axis":"x 1 = 0", "zerof":"x 2 = 0",
+               "singular":"11*x 3 + 4*x 0 + 8*x 2 + 8*x 4 + 2*x 1 + 7 = 0"}[tag]
     require("(hx : "+control+")" in endpoint and "∀ r ∈ orig.take 11," in endpoint
             and "evalSPoly 10 x (unpackSPoly 2502 r) = 0) : False" in endpoint,"branch statement")
     require("segmented_one_mem_ideal 31 10 2502 10008 orig" in endpoint,"unit ideal")

@@ -1,4 +1,4 @@
-"""Inputs and rejection tests for the two exceptional hyperplanes."""
+"""Inputs and rejection tests for the three exceptional hyperplanes."""
 import replay as b
 
 
@@ -23,8 +23,9 @@ def check_one(repo, tag):
         raise ValueError("invalid branch accepted")
 
     args = (j,repo,tag)
-    other = "singular" if tag=="axis" else "axis"
-    reject(lambda:b.compare(j,repo,other,header,end))
+    for other in b.CHOICES:
+        if other != tag:
+            reject(lambda:b.compare(j,repo,other,header,end))
     local = b.re.search(r"^def orig : List ℕ := \[(.*)\]$",header,b.re.M)
     vals = local[1].split(", ")
     assert len(vals)==12
@@ -41,7 +42,7 @@ def check_one(repo, tag):
     reject(lambda:list(b.expand(m,src.replace(b'lemma ',b'def ',1),[count])))
     reject(lambda:list(b.expand(case["endpoint_module"],files[case["endpoint_module"]],[1])))
     reject(lambda:j.check_kernel("replaying "+m+"\n",list(files)))
-    assert done==26
+    assert done==27
     print("Checked",tag,len(files),"modules and",done,"rejections")
 
 
