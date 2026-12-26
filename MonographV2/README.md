@@ -15,6 +15,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [5 · Unrestricted real boundary](Chapter05/Rolling/README.md) | The second term, its reciprocal remainder and sequential preparation, with the original verification records |
 | [5 · Algebraic upper bounds](Chapter05/PrefixEight/README.md) | The unrestricted bounds D(8) ≤ 56 and D(9) ≤ 72 from actual prefix histories |
 | [5 · Printed source determinants](Chapter05/PrintedShort/README.md) | Eight exact residues for the seed 1234 recurrence in the first edition |
+| [5–6 · Prefix ranks and quartic geometry](Chapter05/PrefixBase/README.md) | Rank and reconstruction lemmas, horizontal cylinders, tilted closures and the projection test for a chamber |
 | [6 · Typical costs](Lean/Ch6Upper/TypicalCostActual.lean) | Proposition 6.2 and the exact endpoints in Proposition 6.7 |
 | [6 · Seven-product sieve](Lean/Ch6Upper/SevenFlagPublished.lean) | Rational exclusions at 43 and above 44, and one exceptional polynomial for all discarded paths at 44 |
 | [6 · Degree tables](Lean/Ch6Upper/PublishedSpectra.lean) | Exact constructions, open images and the density costs at degrees 29, 30 and 31 |
