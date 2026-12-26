@@ -1,0 +1,40 @@
+{
+  "doi": "10.5281/zenodo.25666351",
+  "url": "https://zenodo.org/records/25666351",
+  "title": "The extension complexity of polygons is of square-root order in the worst case",
+  "version": "v1",
+  "date": "2026-12-27",
+  "creator": "Minrui Xu",
+  "orcid": "0009-0004-9123-7093",
+  "license": "CC BY 4.0",
+  "type": "Preprint",
+  "source": "https://github.com/nuodeng33/open-math-lean-studies/tree/fb39ea540f57f26c4fd22ac386cad83e9af86ec9/PolygonXC",
+  "files": [
+    {
+      "name": "polygons.pdf",
+      "size": 357486,
+      "md5": "55a8a93c869d866ef131e49185a1aaa3",
+      "sha256": "fbc9833c7bd42ca0bda8a36ab9e0ae6ae6945748bc0931834008b6c97977e847"
+    },
+    {
+      "name": "polygons.tex",
+      "size": 54250,
+      "md5": "17059fd9a6f8bddd5af95df2d91f12d8",
+      "sha256": "826f879d6e97edf5b6082c91fe7553addeb7817196d53d0d36817e90d38887fc"
+    },
+    {
+      "name": "PolygonXC-source-v1.zip",
+      "size": 169863,
+      "md5": "82d1a4a9e64d281dd2e1a254d7983693",
+      "sha256": "291ec4f1e72cfa493f0e847cc4a461b1edbffc1adac9f3630f98235ce0548387"
+    }
+  ],
+  "descriptions": [
+    {
+      "description": "For every list of n ≥ 1 points in the real plane, its convex hull is the exact linear image of a nonempty bounded polyhedron defined by at most 168√n + 6 inequalities and finitely many equations. This proves the planar case of the conjecture following Theorem 1.3 of Kwan, Sauermann and Zhao (https://doi.org/10.1090/tran/8614). Together with the known lower bounds this determines the worst-case order Θ(√n). The paper gives a self-contained lower estimate and does not claim an optimal constant or a result in all dimensions.\n\nThe main geometric construction shares nonnegative generators across blocks of a convex chain by rescaling rows under simultaneous ratio inequalities. A separate application uses Chapter 7 and Proposition 7.1 of Xu and Wang, Structural Competition in Computation (https://doi.org/10.5281/zenodo.25578336). For matrices with m columns in the unit cube and real rank at most three, the worst-case dictionary width for exact representation with j choices has order √(m/j) for 1 ≤ j ≤ m. For a compact curve with n ≥ 2 coordinates, the smallest width attaining zero error at some finite budget is min(n,3).\n\nThe source archive includes the Lean 4.37.1 development, kernel replay record, target comparison, exact examples and LaTeX. The formal verification covers 64 project modules with --trust=0 and a fresh replay of the imports. OpenAI models assisted with proof design, derivations, verification, drafting and code. AI-assisted source reviews are included. This is a preprint without external human peer review.\n\nReproducibility files and audit trail at https://github.com/nuodeng33/open-math-lean-studies/tree/fb39ea540f57f26c4fd22ac386cad83e9af86ec9/PolygonXC",
+      "descriptionType": "Abstract"
+    }
+  ],
+  "datacite": "findable",
+  "verified": "The three public downloads were compared byte for byte with the release files."
+}

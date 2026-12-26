@@ -1,6 +1,8 @@
 # The extension complexity of polygons is of square-root order in the worst case
 
-Minrui Xu · Lean 4.37.1
+[Minrui Xu](https://orcid.org/0009-0004-9123-7093) · Lean 4.37.1 · Preprint v1
+
+[PDF](Paper/polygons.pdf) · [LaTeX](Paper/polygons.tex) · [DOI 10.5281/zenodo.25666351](https://doi.org/10.5281/zenodo.25666351) · [Lean and source ZIP](https://zenodo.org/records/25666351/files/PolygonXC-source-v1.zip?download=1) · [Public record](Publication/README.md) · [Upstream issue](https://github.com/google-deepmind/formal-conjectures/issues/12315)
 
 Every nonempty list of \(n\) points in the plane has a convex hull with a bounded linear extension of size at most \(168\sqrt n+6\). This proves the planar case of the conjecture following Theorem 1.3 of Kwan, Sauermann and Zhao, [*Extension complexity of low-dimensional polytopes*](https://doi.org/10.1090/tran/8614). The extension projects exactly onto the hull. The size counts inequalities, with equations free.
 
