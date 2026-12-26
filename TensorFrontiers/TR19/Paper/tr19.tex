@@ -1,0 +1,3140 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[left=28mm,right=28mm,top=28mm,bottom=28mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,array,tabularx}
+\usepackage[expansion=false,protrusion=true]{microtype}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{26,54,78}
+\definecolor{link}{RGB}{20,78,104}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+  bookmarksnumbered=true,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Exact best rank-one approximation ratios for real tensors},
+  pdfauthor={Minrui Xu},
+  pdfsubject={Algebraic isolation, sharp dimension formulas and product lines}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Best rank-one approximation ratios of real tensors}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\textfloatsep}{14pt plus 4pt minus 2pt}
+\setlength{\intextsep}{14pt plus 4pt minus 2pt}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=8000
+\widowpenalty=8000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\nn}{\boldsymbol{n}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\F}{\mathrm F}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{I}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\wt}{\mathcal E}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\OO}{\mathbb O}
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\tref}[1]{Theorem~\ref{#1}}
+\newcommand{\lref}[1]{Lemma~\ref{#1}}
+\newcommand{\sref}[1]{Section~\ref{#1}}
+\newcommand{\menu}{W_{\infty}}
+\newcommand{\hrd}{D}
+\newcommand{\Zset}{\mathcal Z}
+
+\title{\color{ink}\bfseries Exact best rank-one approximation ratios\\for real tensors}
+\author{Minrui Xu\\{\small\href{https://orcid.org/0009-0004-9123-7093}{ORCID 0009-0004-9123-7093}}}
+\date{Preprint, version 1, 26 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For every real tensor format we give a finite arithmetic rule for
+the minimum spectral norm on the Frobenius unit sphere.
+The dimensions determine an integer polynomial and a positive
+rational interval containing a single real root. This root is
+the square of the minimum. The general rule has very large size
+bounds. We also give direct formulas. For three ordered sides
+$2\le a\le b\le c$, the reciprocal squared minimum counts pairs
+$i<a$, $j<b$ with nonnegative indices and bitwise XOR below $c$
+whenever $a\le4$ or $c\le8$. In particular the cubes of sides
+five and six give $19$ and $28$. For four sides from two through
+eight, the corresponding tuple count is sharp in at least $206$
+of the $210$ formats. Using the binary-mode classification of Xu
+and Wang, we characterize equality in the odd square slice bound
+in every order. In tensor spaces of dimension greater than one,
+every finite dictionary of product lines has strictly larger worst
+error than unrestricted choice. The arithmetic rule, both extremal
+properties and the structural results are formalized in Lean.
+\end{abstract}
+
+\section{Determining the sharp ratio}\label{sec:intro}
+
+Let \(\nn=(n_1,\ldots,n_d)\) be a list of positive integers. Write
+\(I_{\nn}=\prod_i\{1,\ldots,n_i\}\) and \(N=\prod_i n_i\).
+For a real tensor \(T=(T_b)_{b\in I_{\nn}}\) and a tuple of vectors
+\(x_i\in\R^{n_i}\), put
+\[
+ P(x)_b=\prod_i x_{i,b_i},\qquad
+ F_T(x)=\ip{T}{P(x)}=\sum_{b\in I_{\nn}}T_b\prod_i x_{i,b_i}.
+\]
+The Frobenius and spectral norms and the best rank-one approximation
+ratio are
+\begin{equation}\label{eq:ratio}
+ \nrm T_{\F}^2=\sum_b T_b^2,\qquad
+ \nrm T_\sigma=\max_{\nrm{x_i}=1\ \forall i}\abs{F_T(x)},\qquad
+ \tau(\nn)=\min_{T\ne0}\frac{\nrm T_\sigma}{\nrm T_\F}.
+\end{equation}
+Problem TR-19 of Townsend~\cite{problem}, also
+\href{https://clopen.solutions/OP-00131/}{OP-00131 at Clopen},
+asks for the exact value of $\tau$ in every format with $d\ge3$
+and $2\le n_1\le\cdots\le n_d$. Auxiliary arguments also allow
+permutations and singleton modes.
+
+For unit factors $\nrm{P(x)}_\F=1$ and the best scalar multiple of
+$P(x)$ has coefficient $F_T(x)$. Thus $\tau(\nn)^2$ is the smallest
+fraction of energy captured by a best rank-one approximation.
+
+\begin{theorem}[All formats]\label{thm:exact}
+Given $d\ge3$ and $2\le n_1\le\cdots\le n_d$, the rule in
+\sref{sec:output} computes a nonzero $P_{\nn}\in\Z[X]$ and
+rationals $0<L<U$ by a finite number of integer and rational
+operations. There is exactly one real root $s$ of $P_{\nn}$ in
+$[L,U]$, and $L<s<U$. Then
+\[
+ \tau(\nn)=\sqrt{s},\qquad
+ \nrm T_\sigma\ge\sqrt{s}\,\nrm T_\F\quad\text{for every }T,
+\]
+and a tensor of Frobenius norm one attains equality.
+\end{theorem}
+
+This is an exact algebraic specification as a function of the
+dimensions. It requires no real optimization oracle. The general
+branch is much too large for ordinary numerical use. That algebraic
+answers are possible in principle follows from quantifier elimination
+over real closed fields \cite{collins,bpr}. We give the projection,
+the bounds on the coefficients, and the rational computation that
+selects the root, with proofs of termination and correctness.
+Sections~\ref{sec:selection}--\ref{sec:arith} give the construction.
+Readers interested in the algorithm can proceed there directly
+after the normalization in \sref{sec:energy}.
+
+\subsection{Direct formulas}
+
+Write $M(\nn)=\tau(\nn)^{-2}$. For example,
+\[
+\begin{array}{c|rrrrrr}
+ q&3&4&5&6&7&8\\\hline
+ M(q,q,q)&7&16&19&28&43&64
+\end{array}
+\]
+A single counting rule gives these entries and all rectangles
+through side eight. In \tref{thm:triples} we prove
+\[
+ M(a,b,c)=\#\{(i,j):0\le i<a,\ 0\le j<b,\ i\oplus j<c\}
+\]
+for $2\le a\le b\le c$ with $a\le4$ or $c\le8$, where
+$\oplus$ is bitwise exclusive or (XOR). Corollary~\ref{tri:regular}
+gives further unbounded families. For four ordered sides from two
+through eight, \tref{thm:quads} proves the analogous formula for all
+but four formats. We include the exact ranges in the statements
+because the count fails for some larger dimensions.
+
+For \(q\ge1\), write \(q=2^{4b+c}m\) with \(m\) odd and \(0\le c<4\).
+The Hurwitz--Radon number is
+\begin{equation}\label{eq:rho}
+ \rho(q)=8b+2^c.
+\end{equation}
+This function also controls an equality problem in all odd dimensions.
+
+\begin{theorem}[Odd square slices]\label{thm:main}
+Let \(p>1\) be odd and \(k\ge1\). Every real tensor of format
+\(k\times p\times p\) satisfies
+\begin{equation}\label{eq:odd-bound}
+ \nrm T_\F^2\le \bigl(k(p-1)+1\bigr)\nrm T_\sigma^2 .
+\end{equation}
+Equality holds for some nonzero \(T\) if and only if
+\begin{equation}\label{eq:criterion}
+ k\le\max\{\rho(p-1),\rho(p+1)\}.
+\end{equation}
+\end{theorem}
+
+Consequently \(\tau(k,p,p)=1/\sqrt{k(p-1)+1}\) throughout the range
+\eqref{eq:criterion}. Outside this range the ratio is strictly larger.
+
+The dimensions \(p-1\) and \(p+1\) arise from two ways of recovering a
+norm-preserving multiplication. At equality one unit combination of
+the slices is an isometry. After making that slice the identity, each
+transverse unit combination is skew-symmetric and loses one squared
+coordinate. A fixed lost line can be removed. A moving lost line can be
+filled by adding one coordinate, provided its signs can be chosen
+linearly. We prove this last assertion by comparing three rank-one
+quadratic forms in \sref{sec:rigidity}.
+
+These criteria extend in two ways. First, if there is a bilinear
+multiplication $\R^a\times\R^k\to\R^k$ preserving products of lengths,
+then for any list $\nn$
+\begin{equation}\label{eq:extension-summary}
+ \tau(a,k,\nn)=\frac{\tau(k,\nn)}{\sqrt a}.
+\end{equation}
+Second, for an arbitrary prefix $L$ of product $A$,
+\tref{thm:reduction} characterizes the equality
+$M(L,k,p,p)=A(k(p-1)+1)$ by \eqref{eq:criterion} and the
+smaller equality $M(L,k)=A$. In fourth order this gives an
+arithmetic criterion even when \eqref{eq:extension-summary} cannot
+be applied. Theorems~\ref{thm:menus} and~\ref{thm:budget}
+also compare the optimal rank-one approximation with a fixed finite
+set of product lines. For $N>1$ every such nonempty finite set
+has strictly larger worst error. The first budget with error below one is exactly $N$.
+
+\subsection{Prior work and proof dependencies}
+
+Qi introduced the ratio in connection with greedy rank-one
+approximation \cite[\S7, question~2]{qi}. Li and Zhao formulate
+the norm comparison problem in \cite[\S5, (15)]{lz}.
+K\"uhn and Peetre obtained sharp constants in small trilinear formats
+\cite{kp}. For a binary mode, Li, Nakatsukasa, Soma and Uschmajew
+\cite[eqs.~(2.1)--(2.3) and footnote~1]{lnsu} record the even
+short-side and odd-square formulas of Kong and Meng~\cite{km} and
+point out a problem with an extension to odd rectangular formats.
+Proposition~\ref{prop:binary} below treats all rectangles.
+Agrachev, Kozhasov and Uschmajew proved the \(3\times3\times3\)
+value \(1/\sqrt7\) by determining the maximal orthogonal rank
+\cite[Theorem~1.5 and Corollary~1.6]{aku}. General estimates and
+partially symmetric spaces are treated in \cite{kt}.
+
+The equivalence between sharpness of the elementary dimension bound
+and the existence of orthogonal tensors, and its connection with
+composition of squares, are developed in \cite[Theorems~3.5 and~4.1]{lnsu}.
+Their Theorem~4.5 constructs higher-order orthogonal tensors using
+multiplication tables of sizes \(2,4,8\). Formula
+\eqref{eq:extension-summary} concerns the optimum even when the starting
+format has no orthogonal tensor. The dimension test \eqref{eq:rho} for
+orthogonal multiplication is classical \cite{hurwitz,radon}.
+We give the divisibility and construction arguments needed here.
+For recent comparisons on sign tensors and asymptotic estimates
+see Pellegrino and Raposo Jr.~\cite[Appendix~A]{pr}. In the small
+formats a main issue is optimality of the constructions. Restrictions
+of octonion multiplication already appear in \cite[Remark~3]{kp}.
+
+For a nonzero tensor attaining equality in \eqref{eq:odd-bound},
+after normalizing the spectral norm the transverse matrices are
+skew-symmetric with constant corank one off the origin and with
+all nonzero singular values equal. \"Ozdemir~\cite[Theorem~1]{ozdemir}
+determined the maximum dimension of such a space and treated the
+two kernel types. The bound of Causin~\cite[Theorem~3.1.9]{causin}
+for spaces of constant-rank skew-symmetric matrices already implies
+the dimension obstruction. Our argument passes from tensor equality
+to these matrices and makes the linear choice of kernel vectors
+simultaneous in all directions. Its rank-one step is related to
+linear preserver results of Lim~\cite{lim} and Legi\v{s}a~\cite[Theorem~1]{legisa}.
+
+We use three results from Xu and Wang's
+\href{https://doi.org/10.5281/zenodo.25578336}{\emph{Structural Competition in Computation}}~\cite{mono}
+and its companion Lean library. Theorem~9.1 (p.~190) gives the
+binary-mode equality structure, applied here to planes of slices
+through a common isometry. Proposition~7.1 gives convergence for
+finite choices on compact sets. The real projection library supplies
+sign transfer on derivative-closed families, used here to eliminate
+variables in the general rule. Section~\ref{sec:verification}
+identifies the relevant proof dependencies.
+
+\section{Energy and two-dimensional restrictions}\label{sec:energy}
+
+\subsection{Normalization and slices}
+
+The unit tuples form a compact nonempty space. By Cauchy--Schwarz,
+\(\nrm T_\sigma\le\nrm T_\F\). Testing on coordinate vectors shows that
+\(\nrm T_\sigma=0\) only for \(T=0\). The inequality
+\(\abs{\nrm T_\sigma-\nrm U_\sigma}\le\nrm{T-U}_\F\) gives continuity.
+Homogeneity and compactness of the Frobenius unit sphere show that
+the minimum in \eqref{eq:ratio} is attained and \(0<\tau(\nn)\le1\).
+Equivalently,
+\begin{equation}\label{eq:energy}
+ \tau(\nn)^{-2}=\max_{\nrm T_\sigma\le1}\nrm T_\F^2.
+\end{equation}
+Indeed each nonzero tensor can be divided by its spectral norm, and
+a minimizer in \eqref{eq:ratio} realizes this maximum.
+
+For a tensor of format \(k\times p\times q\), identify its contraction
+in the first mode with the linear pencil
+\[
+ A(x)=\sum_{i=1}^k x_i A_i,\qquad A_i:\R^p\longrightarrow\R^q.
+\]
+The trilinear form is \(\ip{A(x)y}{z}\). We use column vectors for
+operators unless otherwise stated. Denote the sum of squared slice norms
+by \(\wt(A)=\sum_i\nrm{A_i}_\F^2=\nrm T_\F^2\).
+Since maximizing over \(z\) gives \(\nrm{A(x)y}\), the condition
+\(\nrm T_\sigma\le1\) is equivalent to
+\begin{equation}\label{eq:control}
+ \nrm{A(x)y}^2\le\nrm x^2\nrm y^2
+ \quad (x\in\R^k,\ y\in\R^p).
+\end{equation}
+An orthogonal change of the first-mode basis preserves both
+\eqref{eq:control} and \(\wt(A)\). For the second assertion apply
+Parseval to the coefficients of each fixed matrix entry.
+
+For any unit \(x\), \eqref{eq:control} gives
+\(\nrm{A(x)}_\F^2\le p\) by summing on an orthonormal basis.
+Equality forces \(A(x)\T A(x)=I\), since the positive semidefinite
+matrix \(I-A(x)\T A(x)\) then has trace zero. If \(A(x)\) has a unit
+kernel vector \(z\), applying the bound to the projections
+\(e_j-\ip{z}{e_j}z\) gives
+\begin{equation}\label{eq:projection}
+ \nrm{A(x)}_\F^2
+ =\sum_j\nrm{A(x)(e_j-\ip{z}{e_j}z)}^2
+ \le\sum_j(1-\ip{z}{e_j}^2)=p-1 .
+\end{equation}
+
+\begin{lemma}[Rotating away singular slices]\label{lem:rotate}
+Assume \(p=q\) is odd and \eqref{eq:control} holds.
+An orthonormal basis of \(\R^k\) can be chosen so that at least
+\(k-1\) associated slices are singular. Hence
+\(\wt(A)\le k(p-1)+1\). At equality one unit direction \(e\) has an
+orthogonal slice \(A(e)\).
+\end{lemma}
+\begin{proof}
+In any plane spanned by orthonormal \(u,v\), the continuous function
+\[
+ \theta\longmapsto\det A(u\cos\theta+v\sin\theta)
+\]
+takes opposite values at \(0\) and \(\pi\). It has a zero, including
+the possibility of a zero at an endpoint. Set aside the corresponding
+unit direction and repeat in its orthogonal complement while at least
+two dimensions remain. The last direction is unrestricted. Summing
+\eqref{eq:projection} on the \(k-1\) singular slices and using \(p\) for
+the last one gives \((k-1)(p-1)+p=k(p-1)+1\).
+At equality the last slice has squared norm \(p\) and is orthogonal.
+For \(k=1\) only this last step is needed.
+\end{proof}
+
+Together with scaling, \lref{lem:rotate} proves \eqref{eq:odd-bound}.
+It also gives an elementary way of recovering the values for a binary
+mode.
+
+\begin{proposition}[Binary mode]\label{prop:binary}
+If \(1\le p\le q\), then
+\[
+ \tau(2,p,q)^{-2}=
+ \begin{cases}
+   2p-1 & \text{if }p=q\text{ is odd},\\
+   2p & \text{otherwise}.
+ \end{cases}
+\]
+\end{proposition}
+\begin{proof}
+The two slice bounds give \(2p\), improved by one in the odd square
+case. For the construction use as many two-dimensional diagonal blocks
+\(\bigl(\begin{smallmatrix}a&-b\\ b&a\end{smallmatrix}\bigr)\)
+as possible in the pencil \(A(a,b)\). Each multiplies squared lengths
+by \(a^2+b^2\) and contributes four to the energy. An unpaired input
+coordinate \(w\) is sent to \((aw,bw)\) when two output coordinates
+remain, and to \(aw\) when only one remains. Fill unused outputs with
+zeros. These assignments satisfy \eqref{eq:control} and supply exactly
+the stated energies.
+\end{proof}
+
+\subsection{Equality on a binary plane}
+
+We record the binary equality argument in a form that keeps track of
+the kernel direction. It is the part of the monograph's Theorem~9.1
+used in the passage to several slices.
+
+\begin{lemma}[One lost square]\label{lem:binary}
+Let \(B:\R^2\times\R^p\to\R^p\) be bilinear, \(p\) odd, with
+\(\nrm{B(u,y)}\le\nrm u\nrm y\) and energy \(2p-1\).
+If \(\beta,z\) are unit vectors with \(B(\beta,z)=0\), then
+\begin{equation}\label{eq:binary-defect}
+ \nrm u^2\nrm y^2-\nrm{B(u,y)}^2
+      =\ip{\beta}{u}^2\ip z y^2
+ \qquad\text{for every }u,y .
+\end{equation}
+Such a pair always exists.
+\end{lemma}
+\begin{proof}
+Existence follows by the determinant argument. Let \(\Delta(u,y)\)
+be the left side of \eqref{eq:binary-defect}. In orthonormal bases
+beginning with \(\beta\) and \(z\), the sum of \(\Delta\) over all pairs
+of basis vectors is \(2p-(2p-1)=1\). Each summand is nonnegative and
+\(\Delta(\beta,z)=1\). In particular, for each remaining second basis
+vector \(w\), the positive semidefinite quadratic form
+\(u\mapsto\Delta(u,w)\) has zero trace and vanishes.
+For every fixed \(u\), those \(w\)'s therefore lie in the kernel of
+\(y\mapsto\Delta(u,y)\). This gives
+\(\Delta(u,y)=\Delta(u,z)\ip z y^2\).
+The same calculation in the first mode yields
+\(\Delta(u,z)=\ip{\beta}{u}^2\).
+\end{proof}
+
+\begin{proposition}[A common orthogonal slice]\label{prop:axis}
+Let \(p\) be odd, \(k\ge2\), and suppose that \eqref{eq:control} holds
+with \(q=p\) and \(\wt(A)=k(p-1)+1\). There are a unit vector
+\(e\in\R^k\), an orthogonal map \(U\) on \(\R^p\), and a linear map
+\(v\mapsto J_v\) on \(V=e^\perp\) such that
+\begin{equation}\label{eq:normal}
+ A(te+v)y=U(ty+J_v y).
+\end{equation}
+Every \(J_v\) is skew-symmetric. For each unit \(v\in V\) some unit
+\(z_v\in\R^p\) satisfies
+\begin{equation}\label{eq:partial}
+ J_v z_v=0,\qquad
+ \nrm{J_v y}^2=\nrm y^2-\ip{z_v}{y}^2.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take \(e\) from \lref{lem:rotate} and put \(U=A(e)\). For every unit
+\(v\) in \(V\), apply the same lemma to the \(k-1\) directions of
+\(v^\perp\). Subtract their energy bound from \(\wt(A)\) to get
+\(\nrm{A(v)}_\F^2\ge p-1\). On the other hand the two slices \(A(v)\)
+and \(U\) have total energy at most \(2p-1\), and the second contributes
+\(p\). Thus equality holds in the binary plane.
+
+Apply \lref{lem:binary} to \(B((a,b),y)=a A(v)y+b Uy\).
+Since \(U\) preserves lengths, \(\beta\) in \eqref{eq:binary-defect}
+is perpendicular to \((0,1)\). The identity becomes
+\[
+ \nrm{a A(v)y+b Uy}^2
+   =(a^2+b^2)\nrm y^2-a^2\ip{z_v}{y}^2 .
+\]
+The mixed coefficient gives \(\ip{U^{-1}A(v)y}{y}=0\). Polarization
+gives skew-symmetry. The coefficient of \(a^2\) gives
+\eqref{eq:partial}, with \(z_v=z\) from the binary identity.
+The formula \(J_v=U^{-1}A(v)\) defines a linear family on all of \(V\).
+The same \(U\) works on every plane because its action is prescribed
+by the full slice \(A(e)\).
+\end{proof}
+
+\section{The rank-one defect and its two possible forms}\label{sec:rigidity}
+
+For the family in \eqref{eq:normal}, put
+\begin{equation}\label{eq:loss}
+ D_v(x,y)=\nrm v^2\ip x y-\ip{J_v x}{J_v y}.
+\end{equation}
+It is a symmetric bilinear form in \(x,y\) and a homogeneous quadratic
+function of \(v\). By scaling and polarizing \eqref{eq:partial},
+\(D_v\) is positive semidefinite of rank one for \(v\ne0\), with trace
+\(\nrm v^2\). At \(v=0\) it vanishes. In particular
+\begin{equation}\label{eq:minor}
+ D_v(x,y)^2=D_v(x,x)D_v(y,y).
+\end{equation}
+The ambiguity of sign in \(z_v\) matters. A pointwise choice of a
+unit kernel vector need not in itself supply a linear map.
+
+\begin{theorem}[Fixed or linearly moving kernel]\label{thm:dichotomy}
+Under the hypotheses of Proposition~\ref{prop:axis}, one of the
+following identities holds simultaneously for every \(v\in V\)
+and \(y\in\R^p\).
+\begin{align}
+ D_v(y,y)&=\nrm v^2\ip z y^2
+   &&\text{for a fixed unit } z\in\R^p, \label{eq:fixed}\\
+ D_v(y,y)&=\ip{Lv}{y}^2
+   &&\text{for a linear isometry }L:V\longrightarrow\R^p.
+       \label{eq:moving}
+\end{align}
+These are also the two possible forms of the defect
+\((t^2+\nrm v^2)\nrm y^2-\nrm{A(te+v)y}^2\).
+\end{theorem}
+
+\begin{proof}
+Fix a unit \(f\in V\) and set \(z=z_f\). For \(y\perp z\) the quadratic
+form \(w\mapsto D_w(y,y)\) is nonnegative and vanishes at \(f\).
+Consequently its mixed term at \((f,v)\) is zero for every \(v\).
+Equivalently,
+\begin{equation}\label{eq:saturation}
+ \ip{J_f y}{J_v y}=\nrm y^2\ip f v .
+\end{equation}
+This follows by taking the coefficient of \(s\) in the nonnegative
+quadratic \(D_{f+sv}(y,y)\), whose constant term is zero.
+
+Define \(C(v)=J_f J_v z\). It depends linearly on \(v\) and lies in
+\(z^\perp\), since \(J_f z=0\). For the moment fix \(y\perp z\) and write
+\[
+ u=D_v(z,z),\quad b=D_v(z,y),\quad r=D_v(y,y),\quad
+ a=\ip f v,\quad c=\ip{C(v)}y .
+\]
+The first three quantities at \(v\pm f\) are
+\(u\pm2a+1,\ b\pm c,\ r\), respectively.
+Indeed \(J_fz=0\) gives the first expression, skew-symmetry gives the
+second, and \eqref{eq:saturation} gives the third. Applying
+\eqref{eq:minor} at \(v\) and \(v\pm f\), we get
+\[
+ b^2=ur,\qquad (b+c)^2=(u+2a+1)r,\qquad
+ (b-c)^2=(u-2a+1)r .
+\]
+Adding the last two and using the first gives \(r=c^2\).
+Subtracting gives \(bc=ar\). Hence \(b=ac\), also when \(c=0\)
+because then \(b^2=ur=0\). If \(c\ne0\), we further have \(u=a^2\).
+
+If \(C\) vanishes identically, then \(J_v z=0\) for every \(v\).
+In fact \(J_v z\perp z\) and \(J_f\) is isometric on \(z^\perp\).
+We have \(r=b=0\) for every \(y\perp z\) and \(u=\nrm v^2\),
+which proves \eqref{eq:fixed} after splitting a vector along \(z\).
+
+Otherwise fix \(y_0\perp z\) for which
+\(c_0(v)=\ip{C(v)}{y_0}\) is a nonzero linear functional. The quadratic
+form
+\[
+ Q(v)=D_v(z,z)-\ip f v^2
+\]
+vanishes wherever \(c_0(v)\ne0\). It vanishes on the kernel as well.
+Indeed, take \(w\) with \(c_0(w)\ne0\). For \(c_0(v)=0\) the three
+values \(Q(w+v),Q(w-v),Q(w)\) vanish, so the parallelogram identity
+gives \(Q(v)=0\).
+
+Now split any \(y\) as \(y_0'+\lambda z\), with \(y_0'\perp z\).
+The formulas for \(r,b,u\) give
+\begin{align*}
+ D_v(y,y)
+ &=\ip{C(v)}{y_0'}^2
+   +2\lambda\ip f v\ip{C(v)}{y_0'}+\lambda^2\ip f v^2\\
+ &=\ip{C(v)+\ip f v z}{y}^2 .
+\end{align*}
+Thus \(Lv=C(v)+\ip f v z\) is a single linear choice of root.
+Taking traces gives \(\nrm{Lv}^2=\nrm v^2\), as required.
+Finally, \eqref{eq:normal} and \(\ip{J_vy}y=0\) identify the tensor
+defect with \eqref{eq:loss} on the diagonal.
+\end{proof}
+
+\begin{remark}
+For \(k=2\) the parameter space \(V\) is one-dimensional and the two
+descriptions can agree. When \(k\ge3\) a linear isometry on \(V\)
+cannot have image in one line. The full-slice line itself is determined
+by the tensor, since taking traces in \eqref{eq:loss} gives
+\[
+ \nrm{A(x)}_\F^2=(p-1)\nrm x^2+\ip e x^2 .
+\]
+\end{remark}
+
+\subsection{Removing or adjoining one coordinate}
+
+An \emph{orthogonal multiplication} of type \([k,q,q]\) is a bilinear
+map \(B:\R^k\times\R^q\to\R^q\) with
+\(\nrm{B(x,y)}=\nrm x\nrm y\). If \(J_v\) is linear in \(v\), skew in
+the vector on which it acts, and satisfies
+\begin{equation}\label{eq:skewnorm}
+ \nrm{J_v y}^2=\nrm v^2\nrm y^2,
+\end{equation}
+then \((te+v,y)\mapsto ty+J_v y\) is such a multiplication with
+\(k=1+\dim V\). We use this observation in both cases of
+\tref{thm:dichotomy}.
+
+\begin{proposition}[Neighboring dimensions]\label{prop:neighbor}
+For odd \(p>1\) and \(k\ge1\), a nonzero equality case in
+\eqref{eq:odd-bound} exists if and only if there is an orthogonal
+multiplication of type \([k,p-1,p-1]\) or \([k,p+1,p+1]\).
+\end{proposition}
+\begin{proof}
+For \(k=1\) the identity slice suffices and scalar multiplication is
+available in either dimension. Let \(k\ge2\), and divide an equality
+case by its spectral norm. Apply Proposition~\ref{prop:axis} and
+\tref{thm:dichotomy}.
+
+In case \eqref{eq:fixed} one has \(J_vz=0\) by evaluating the defect
+at \(z\). Skew-symmetry makes \(z^\perp\) invariant under all \(J_v\).
+The restrictions to \(z^\perp\) satisfy \eqref{eq:skewnorm}, giving
+the smaller multiplication.
+
+In case \eqref{eq:moving} evaluate the defect at \(Lv\) to obtain
+\(J_v Lv=0\). On \(\R^p\oplus\R\) put
+\begin{equation}\label{eq:completion}
+ \widehat J_v(y,s)=\bigl(J_v y+sLv,-\ip{Lv}{y}\bigr).
+\end{equation}
+This is linear in \(v\) and skew-symmetric. The cross term in
+\(\nrm{J_vy+sLv}^2\) vanishes because \(J_v Lv=0\).
+The last coordinate restores the missing square in
+\eqref{eq:moving}, so
+\(\nrm{\widehat J_v(y,s)}^2=\nrm v^2(\nrm y^2+s^2)\).
+This gives the larger multiplication.
+
+Conversely let \(B(x)\) denote a multiplication pencil of either
+neighboring size. A common orthogonal change of output coordinates
+makes \(B(e_1)=I\). Every other basis slice is then skew-symmetric,
+as follows by expanding \(\nrm{B(e_1+t e_i)y}^2=(1+t^2)\nrm y^2\)
+for \(i\ne1\). In size \(p-1\), extend the pencil by the scalar block
+\(x_1\). In size \(p+1\), delete the first row and column. Each operation
+gives \eqref{eq:control}. In the former construction the first slice
+gains one unit of squared norm. In the latter the first slice loses
+one unit, while the other slices each lose two because their deleted
+diagonal entry is zero and their rows and columns have unit norm.
+Both constructions give squared slice norms \(p,p-1,\ldots,p-1\).
+Their spectral norm is one since their first slice is the identity.
+\end{proof}
+
+\section{The dimension obstruction and its realization}\label{sec:clifford}
+
+For \(s\ge0\) define \(D(s)\) by
+\begin{equation}\label{eq:D}
+\begin{split}
+ (D(0),\ldots,D(7))&=(1,2,4,4,8,8,8,8),\\
+ D(s+8)&=16D(s).
+\end{split}
+\end{equation}
+The argument below proves the needed form of the Hurwitz--Radon
+theorem using invariant subspaces and explicit products of generators.
+
+\begin{theorem}[Hurwitz--Radon divisibility]\label{thm:hr}
+For \(k,q\ge1\), orthogonal multiplication of type \([k,q,q]\)
+exists exactly when \(D(k-1)\mid q\), equivalently \(k\le\rho(q)\).
+\end{theorem}
+
+\subsection{Necessity}
+
+Normalize the first slice to the identity. The transverse pencil
+satisfies \eqref{eq:skewnorm} and is skew-symmetric. Polarization in
+the second variable shows that \(J_v\T J_v=\nrm v^2 I\), hence
+\(J_v^2=-\nrm v^2I\). Polarization in \(v\) gives, on any orthonormal
+basis of the \(s=k-1\) dimensional parameter space, generators
+\(J_0,\ldots,J_{s-1}\) with
+\begin{equation}\label{eq:clifford}
+ J_i\T=-J_i,\qquad J_i^2=-I,\qquad
+ J_i J_j=-J_j J_i\quad(i\ne j).
+\end{equation}
+Conversely these identities give the required linear pencil by taking
+linear combinations. We prove that \(D(s)\) divides the dimension of
+every common invariant subspace \(H\).
+
+If \(s=0\) there is no condition. A single generator forces even
+dimension, since the determinant of its square on \(H\) is both a real
+square and \((-1)^{\dim H}\). Two generators \(A,B\) force divisibility
+by four. For any unit \(y\in H\), the vectors
+\[
+ y,\quad Ay,\quad By,\quad ABy
+\]
+are orthonormal. This follows from \eqref{eq:clifford}, since \(A,B,AB\)
+are skew orthogonal and each pairwise product up to transpose is skew.
+Their span is stable under \(A,B\), and its orthogonal complement in
+\(H\) is stable by skew-symmetry. Iteration proves the assertion,
+which also applies to three generators by ignoring the third.
+
+We will use a halving observation. Suppose an involution \(P\) and an
+operator \(R\) with \(R^2=-I\) preserve a space \(H\), and \(PR=-RP\).
+Then \(H\) is the direct sum of the two eigenspaces of \(P\), by
+the projections \((I\pm P)/2\). The map \(R\) identifies these
+eigenspaces, with inverse \(-R\). It follows that
+\begin{equation}\label{eq:halve}
+ \dim H=2\dim\bigl(H\cap\ker(P-I)\bigr).
+\end{equation}
+With at least four generators, take \(P=J_0J_1J_2\) and \(R=J_3\).
+Here \(P^2=I\), and \(P\) commutes with \(J_0,J_1\). Thus its positive
+eigenspace has dimension divisible by four. This proves divisibility
+by eight for \(4\le s\le7\).
+
+For the periodic step write \(J_S\) for the product of generators with
+indices in \(S\), in increasing order. Reordering by \eqref{eq:clifford}
+gives
+\[
+ J_S^2=(-1)^{|S|(|S|+1)/2}I,\qquad
+ J_S J_T=(-1)^{|S||T|-|S\cap T|}J_T J_S .
+\]
+When \(s\ge8\), successively restrict to the positive eigenspaces of
+the four involutions listed below.
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c@{\qquad}c}
+ P_1 & P_2 & P_3 & P_4\\[2pt]
+ J_{\{0,1,2,3\}} & J_{\{0,1,4,5\}} & J_{\{0,2,4,6\}} & J_{\{4,5,6,7\}}\\[2pt]
+ \multicolumn{4}{c}{\text{Corresponding maps exchanging the eigenspaces}}\\[2pt]
+ J_3 & J_5 & J_6 & J_7
+\end{array}
+\]
+The four supports have pairwise even intersections. Each exchange
+index belongs to its own support and to none of the earlier ones.
+Thus both the next involution and its exchange map preserve the
+space already selected. Applying \eqref{eq:halve} four times gives a
+space \(H'\) with \(\dim H=16\dim H'\). Every \(J_i\) with \(i\ge8\)
+commutes with the four involutions and preserves \(H'\). Induction
+on \(s\) now proves the divisibility in \eqref{eq:D}, including
+the possibility \(H=0\).
+
+\subsection{Sufficiency}
+
+We give the construction in detail because it also produces extremal
+tensors. Types \([m,m,m]\) with \(m=1,2,4,8\) come from real, complex,
+quaternionic and octonionic multiplication. For clarity, the
+quaternion norm identity follows from the product
+\[
+ (a,u)(b,v)=(ab-u\cdot v,\ av+bu+u\times v)
+\]
+and \(\nrm{u\times v}^2=\nrm u^2\nrm v^2-(u\cdot v)^2\).
+For the eight-dimensional case take quaternion pairs with product
+\[
+ (a,b)(c,d)=(ac-\bar d b,\ da+b\bar c).
+\]
+The two mixed terms in the sum of squares cancel since
+\(\operatorname{Re}(ac\bar b d)=\operatorname{Re}(dac\bar b)\).
+For these identities, the quaternion \((a,(b,c,d))\) has complex
+matrix representation
+\(
+ \left(\begin{smallmatrix}
+ a+bi&c+di\\ -c+di&a-bi
+ \end{smallmatrix}\right).
+\)
+Direct multiplication gives the displayed quaternion law. Thus the
+product is associative and twice the real part is the matrix trace,
+which is cyclic. The remaining terms give
+\((\nrm a^2+\nrm b^2)(\nrm c^2+\nrm d^2)\). Restricting the coefficient
+variable to coordinate subspaces gives all types \([s+1,D(s),D(s)]\)
+for \(0\le s\le7\).
+
+For the periodic construction let \(A(u)\) and \(B(v)\) be multiplication
+pencils of types \([k,q,q]\) and \([\ell,r,r]\). Write
+\(X=A(u)\otimes I_r\) and \(Y=I_q\otimes B(v)\). These operators commute.
+The linear pencil
+\begin{equation}\label{eq:doubling}
+ C(u,v)=
+ \begin{pmatrix}
+ X&Y\\
+ -Y\T&X\T
+ \end{pmatrix}
+\end{equation}
+has \(C C\T=(\nrm u^2+\nrm v^2)I\). Indeed the top right block of
+the product is \(-XY+YX=0\). Each diagonal block is the indicated
+scalar times the identity because both row and column Gram matrices
+of a square multiplication pencil have that form. At the zero input
+the same identities hold directly. This proves the composition rule
+\([k+\ell,2qr,2qr]\).
+Choosing \(\ell=r=8\) gives the step \(s\mapsto s+8\) in \eqref{eq:D}.
+Repeating the resulting pencil on orthogonal diagonal blocks realizes
+every multiple of \(D(k-1)\).
+
+To see the numerical equivalence, put \(s=8a+j\), \(0\le j<8\).
+The exponent of two in \(D(s)\) is \(4a+e_j\), where
+\[
+ (e_0,\ldots,e_7)=(0,1,2,2,3,3,3,3).
+\]
+For \(q=2^{4b+c}m\) as in \eqref{eq:rho}, the inequality
+\(4a+e_j\le4b+c\) holds if \(a<b\), fails if \(a>b\), and for \(a=b\)
+says \(j+1\le2^c\). This is exactly \(s+1\le\rho(q)\), completing
+the proof of \tref{thm:hr}.
+
+\begin{proof}[Proof of \tref{thm:main}]
+The inequality is \lref{lem:rotate} after normalization. By
+Proposition~\ref{prop:neighbor} and \tref{thm:hr}, a normalized equality
+case exists precisely when \(D(k-1)\) divides \(p-1\) or \(p+1\).
+Both are positive. Applying \eqref{eq:rho} gives \eqref{eq:criterion}.
+The maximum in \eqref{eq:energy} is attained, so excluding equality
+implies a strict inequality for the optimal ratio.
+\end{proof}
+
+\begin{corollary}[Full square slices]\label{cor:full}
+For every \(q,k\ge1\),
+\[
+  \tau(k,q,q)\ge\frac1{\sqrt{kq}},
+  \qquad
+  \tau(k,q,q)=\frac1{\sqrt{kq}}\quad\Longleftrightarrow\quad k\le\rho(q).
+\]
+\end{corollary}
+\begin{proof}
+Each unit slice of a pencil satisfying \eqref{eq:control} has squared
+Frobenius norm at most \(q\). An orthogonal multiplication realizes
+equality in every direction. Conversely, if the energy is \(kq\),
+take any unit direction as the first vector of an orthonormal basis.
+Since the energy is independent of that basis, the chosen slice has
+squared norm \(q\) and is an isometry. This holds in every direction,
+so the pencil is an orthogonal multiplication. Apply \tref{thm:hr}.
+\end{proof}
+
+\begin{corollary}\label{cor:small}
+For odd \(p>1\) and \(1\le k\le4\), \eqref{eq:odd-bound} is sharp.
+If \(p\equiv1\) or \(7\pmod8\), it is sharp for \(1\le k\le8\).
+For an odd cube of side \(p>1\), it is sharp exactly for \(p=3,7\).
+In particular,
+\[
+ \tau(7,7,7)=\frac1{\sqrt{43}},\qquad
+ \tau(5,5,5)>\frac1{\sqrt{21}}.
+\]
+\end{corollary}
+\begin{proof}
+One neighbor of an odd number is divisible by four, and under the
+extra congruence one is divisible by eight. For a cube,
+\(\rho(p-1)\le p-1\). If \(q=p+1\), the condition is
+\(\rho(q)\ge q-1\). For an even \(q=2^{4b+c}m\) with \(m\ge3\),
+\(\rho(q)\le2^{4b+c}\le q/3\). For \(m=1\) and \(b\ge1\),
+\(8b+2^c\le 2^{4b+c}-2\), first at \(b=1\) for \(0\le c<4\)
+and then by induction. The only remaining even powers of two with
+\(q\ge4\) are \(4,8\).
+\end{proof}
+
+\section{Extensions to higher order}\label{sec:extension}
+
+The next identity relates two orders even when the numerical value
+for the smaller format is unknown.
+
+\begin{theorem}[Mode extension]\label{thm:extension}
+Suppose \(a,k\) are positive integers and there exists an orthogonal
+multiplication of type \([a,k,k]\). For every finite list \(\nn\)
+of positive dimensions, including the empty list,
+\[
+ \tau(a,k,\nn)=\frac{\tau(k,\nn)}{\sqrt a}.
+\]
+More precisely, there is a linear construction \(T\mapsto U\) such that
+\(\nrm U_\sigma=\nrm T_\sigma\) and
+\(\nrm U_\F^2=a\nrm T_\F^2\).
+\end{theorem}
+\begin{proof}
+For any tensor \(S\) of format \((a,k,\nn)\), denote its first-mode
+slices by \(S_i\). Testing the first input on the coordinate vector
+\(e_i\) gives \(\nrm{S_i}_\sigma\le\nrm S_\sigma\). Hence
+\[
+ \tau(k,\nn)^2\nrm S_\F^2
+ \le\sum_{i=1}^a\nrm{S_i}_\sigma^2\le a\nrm S_\sigma^2.
+\]
+This lower bound on the ratio uses no hypothesis on \(a,k\).
+
+Write the multiplication as \((u,v)\mapsto M(u)v\), with
+\(M(u)=\sum_{i=1}^a u_i M_i\). Each \(M_i\) is orthogonal.
+For each tail index \(b\in I_{\nn}\), form the column \(T_{\cdot b}\)
+of length \(k\) and define
+\[
+ U_{ijb}=\sum_{\ell=1}^k (M_i)_{\ell j}T_{\ell b}.
+\]
+Every \(i\)-slice applies \(M_i\T\) to each of these columns,
+proving the squared Frobenius identity. We also have
+\[
+ F_U(u,v,x)=F_T(M(u)v,x).
+\]
+The vector \(M(u)v\) is unit when both \(u,v\) are unit. Conversely,
+every unit \(w\) occurs by taking \(u=e_i\), \(v=M_i\T w\).
+Thus the spectral norm is preserved exactly. Use an extremizer for
+\((k,\nn)\) in this construction to obtain the reverse inequality.
+\end{proof}
+
+A permutation of modes merely reindexes the tensor sum and permutes
+the unit inputs. Both norms and \(\tau\) are invariant. Consequently
+the factor \(a\) may use any existing mode \(k\) with \(a\le\rho(k)\).
+Given a list \(L=(a_1,\ldots,a_b)\), start from \(\nn\) and insert
+\(a_b,\ldots,a_1\) successively at the front. At each step one may use
+an original mode or any mode already inserted. If each step admits an
+orthogonal multiplication, then
+\begin{equation}\label{eq:many}
+ \tau(L,\nn)=\frac{\tau(\nn)}{\sqrt{\prod_{j=1}^b a_j}}.
+\end{equation}
+In particular, any number of binary modes can use the same even
+dimension. The iteration requires no associativity.
+
+\begin{corollary}\label{cor:odd-list}
+Suppose \(p>1\) is odd, \eqref{eq:criterion} holds, and
+\(1\le a_j\le\rho(k)\) for all entries of \(L\). Then
+\begin{equation}\label{eq:prefix}
+ \tau(L,k,p,p)=
+ \frac{1}{\sqrt{(\prod_{j=1}^b a_j)\bigl(k(p-1)+1\bigr)}} .
+\end{equation}
+Under the same hypotheses on \(p,L\) but with
+\(k>\max\{\rho(p-1),\rho(p+1)\}\), the ratio is strictly larger than
+the right side.
+\end{corollary}
+\begin{proof}
+Apply \eqref{eq:many} using the original \(k\) at every step, and then
+apply \tref{thm:main}.
+\end{proof}
+
+For example, \(\rho(128)=16\) and \(\rho(16)=9\).
+Compressing from \(128\) gives the squared reciprocal ratio
+\(16\cdot126+1=2017\) for \((16,127,127)\). The four new modes
+\(2,4,7,9\) all use the mode of size \(16\). Their product is \(504\).
+It would be unnecessarily restrictive to demand that each new mode
+use its immediate neighbor, since \(\rho(9)=1\).
+Table~\ref{tab:examples} includes this example along with lower-order
+tests of both the compression and extension constructions.
+
+\begin{table}[!htbp]
+\centering
+\caption{Exact values. The last column names the
+general Lean theorem used for each specialization in the namespace
+\code{TensorFrontiers.TR19}.}\label{tab:examples}
+\small
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Format & \(\tau\) & Theorem\\
+\midrule
+\((2,3,3)\) & \(1/\sqrt5\) & \code{tau_odd}\\
+\((2,3,4)\) & \(1/\sqrt6\) & \code{tau_rect}\\
+\((3,3,3)\) & \(1/\sqrt7\) & \code{tau_three_odd}\\
+\((3,5,5)\) & \(1/\sqrt{13}\) & \code{tau_three_odd}\\
+\((5,5,5)\) & \(1/\sqrt{19}\) & \code{Small.five_cube}\\
+\((7,7,7)\) & \(1/\sqrt{43}\) & \code{tau_odd_le_eight}\\
+\((9,15,15)\) & \(1/\sqrt{127}\) & \code{tau_odd_of_hrAdmissible}\\
+\((9,17,17)\) & \(1/\sqrt{145}\) & \code{tau_odd_of_hrAdmissible}\\
+\((17,255,255)\) & \(1/\sqrt{4319}\) & \code{tau_odd_of_hrAdmissible}\\
+\((2,3,4,5,5)\) & \(1/\sqrt{102}\) & \code{tau_odd_prefix_of_hrAdmissible}\\
+\((2,4,7,9,16,127,127)\) & \(1/\sqrt{1\,016\,568}\) &
+  \code{tau_odd_prefix_of_hrAdmissible}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Pairing two inputs in fourth order}\label{sec:paired}
+
+A fourth mode can sometimes be added even when the multiplication
+required by \tref{thm:extension} does not exist. The two leading
+variables can act separately on a single neighboring dimension.
+
+\begin{theorem}[Two leading variables]\label{thm:paired}
+Let \(p>1\) be odd and let \(a,k\ge1\). Then
+\begin{equation}\label{eq:paired}
+ \tau(a,k,p,p)\ge
+ \frac{1}{\sqrt{ak(p-1)+\min\{a,k\}}}.
+\end{equation}
+Equality holds if and only if
+\begin{equation}\label{eq:paired-criterion}
+ \max\{a,k\}\le\max\{\rho(p-1),\rho(p+1)\}.
+\end{equation}
+In particular the smaller of the two leading dimensions can be
+arbitrary up to the larger one.
+\end{theorem}
+
+\begin{proof}
+Permute the first two modes to arrange \(a\le k\).
+The slicing inequality in the proof of \tref{thm:extension} and the
+odd-square estimate give
+\[
+ \tau(a,k,p,p)\ge\frac{\tau(k,p,p)}{\sqrt a}
+ \ge\frac{1}{\sqrt{a\bigl(k(p-1)+1\bigr)}}.
+\]
+This proves \eqref{eq:paired}. Equality requires equality in the
+second inequality, so \tref{thm:main} implies
+\eqref{eq:paired-criterion}.
+
+Conversely suppose \eqref{eq:paired-criterion} holds.
+Choose \(q\in\{p-1,p+1\}\) and a multiplication pencil \(R\) of
+type \([k,q,q]\) by \tref{thm:hr}. Let
+\(\iota:\R^a\to\R^k\) be the isometric inclusion on the first
+\(a\) coordinates. For \(u\in\R^a\) and \(v\in\R^k\), put
+\[
+ B(u,v)=R(v)R(\iota u)\T,\qquad
+ \alpha=\nrm u^2\nrm v^2,\qquad h=\ip{\iota u}{v}.
+\]
+In the column-vector convention,
+\(R(w)\T R(w)=R(w)R(w)\T=\nrm w^2 I_q\).
+Consequently \(B\T B=BB\T=\alpha I_q\).
+Polarizing the second identity for \(R\) gives
+\(B+B\T=2hI_q\). In particular every diagonal entry of \(B\)
+equals \(h\).
+
+Form a \(p\times p\) matrix \(C(u,v)\) by the following two
+constructions.
+\begin{itemize}
+\item If \(q=p-1\), take \(C=\operatorname{diag}(h,B)\).
+The scalar satisfies \(h^2\le\alpha\), and
+\(\nrm C_\F^2=q\alpha+h^2\).
+\item If \(q=p+1\), delete the first row and first column of
+\(B\). Each has squared length \(\alpha\), and their shared entry
+is \(h\). Hence \(\nrm C_\F^2=(q-2)\alpha+h^2\).
+\end{itemize}
+Both matrices are bilinear in \(u,v\), and both satisfy
+\begin{equation}\label{eq:paired-energy}
+ \nrm{C(u,v)y}^2\le\alpha\nrm y^2,\qquad
+ \nrm{C(u,v)}_\F^2=(p-1)\alpha+h^2.
+\end{equation}
+In the deletion case the first inequality follows by extending the
+input by zero and projecting the output.
+
+The four-linear form \(\ip{C(u,v)y}{z}\) now has spectral norm at
+most one. Its squared Frobenius norm is the sum of the second expression
+in \eqref{eq:paired-energy} over the \(ak\) input pairs of standard
+basis vectors. On those pairs \(\alpha=1\), and \(h^2\) equals one
+exactly \(a\) times. Thus the sum is \(ak(p-1)+a\).
+This realizes \eqref{eq:paired}.
+\end{proof}
+
+For instance, an orthogonal multiplication of type $[3,3,3]$
+cannot exist. The paired construction uses the neighboring dimensions
+$4,8,8$, respectively, for the following three examples.
+\[
+ \tau(3,3,3,3)=\frac{1}{\sqrt{21}},\qquad
+ \tau(5,5,7,7)=\frac{1}{\sqrt{155}},\qquad
+ \tau(7,7,7,7)=\frac{1}{\sqrt{301}}.
+\]
+For an odd fourth-order cube of side \(p>1\), the criterion is the
+same as for the odd third-order cube. Thus the bound is sharp exactly
+at \(p=3,7\). In particular \(\tau(5,5,5,5)>1/\sqrt{105}\).
+
+Further modes can use either of the two leading dimensions.
+For a list \(L\) of positive integers all at most
+\(\max\{\rho(a),\rho(k)\}\), equation~\eqref{eq:many} gives
+\[
+ \tau(L,a,k,p,p)=
+ \frac{1}{\sqrt{\bigl(\prod_{b\in L} b\bigr)
+       \bigl(ak(p-1)+\min\{a,k\}\bigr)}}
+ \quad\Longleftrightarrow\quad
+ \eqref{eq:paired-criterion}\ \text{holds},
+\]
+where repeated entries are included in the product.
+
+\paragraph{Lean statements.}
+The module \code{TensorFrontiers.TR19.Pairing} proves the fourth-order
+bound and its equality criterion as \code{tau_odd_pair_min_lower} and
+\code{tau_odd_pair_min_iff}. The declaration
+\code{tau_odd_pair_prefix_iff} handles further modes. All three belong
+to the namespace \code{TensorFrontiers.TR19}. The module also checks
+the four numerical examples directly.
+
+\section{The sharpness test for an arbitrary prefix}\label{sec:reduction}
+
+Let \(L=(a_1,\ldots,a_r)\) be a list of positive dimensions,
+\(A=\prod_{i=1}^r a_i\), and \(D=k(p-1)+1\). Empty products are one.
+A product of unit spheres below always uses the Euclidean norms of
+the factors. We work over the reals throughout.
+
+\begin{theorem}[Reduction by two modes]\label{thm:reduction}
+For \(k\ge1\) and odd \(p>1\),
+\begin{equation}\label{eq:red-bound}
+ \tau(L,k,p,p)\ge\frac{1}{\sqrt{AD}}.
+\end{equation}
+Equality holds precisely when both
+\begin{equation}\label{eq:red-criterion}
+ k\le\max\{\rho(p-1),\rho(p+1)\}
+ \quad\text{and}\quad
+ \tau(L,k)=\frac{1}{\sqrt A}
+\end{equation}
+hold. The second condition is equivalent to existence of a multilinear
+map
+\[
+ F:\R^{a_1}\times\cdots\times\R^{a_r}\longrightarrow\R^k,\qquad
+ \nrm{F(x_1,\ldots,x_r)}=\prod_{i=1}^r\nrm{x_i}.
+\]
+For an empty list take a fixed unit vector in \(\R^k\).
+\end{theorem}
+
+The smaller problem in \eqref{eq:red-criterion} is the elementary
+dimension-bound equality problem, connected with orthogonal tensors
+in \cite{lnsu}. Its distinguished output has size \(k\) even if
+another dimension is larger. For a single preceding mode the map
+is just an isometric embedding, giving \tref{thm:paired} in ordered
+dimensions. For two preceding modes it is the classical composition
+of sums of squares with a specified output size. Thus the criterion
+also applies where there is no known numerical classification of the
+smaller problem.
+
+\subsection{Saturation and a direction test}
+
+For the equivalence with \(F\), regard a tensor of format \((L,k)\)
+as a vector-valued multilinear map on the prefix. Its spectral norm
+is the largest output length at a unit tuple. Under a bound of one,
+the sum of squared output lengths at the \(A\) product basis vectors
+is at most \(A\). This sum equals the squared Frobenius norm for
+every choice of orthonormal bases in the factors. Equality therefore
+forces unit length at every unit tuple, by extending its factors to
+orthonormal bases. Conversely any such map realizes the stated ratio.
+The same argument applies to a tensor-valued output when each unit
+tuple gives a tensor with a fixed upper bound on squared Frobenius
+norm. We will use that observation with bound \(D\).
+
+\begin{lemma}[Saturated quadratic form]\label{lem:red-trace}
+Let \(q\) be a nonnegative quadratic form on \(\R^b\) with
+\(q(w)\le c\nrm w^2\) and \(\tr q\le c\). Suppose that
+\(\nrm u^2=c\) and \(q(u)=c^2\). Then
+\(q(w)=\ip u w^2\) for every \(w\).
+\end{lemma}
+\begin{proof}
+If \(c=0\), the assertion follows from the inequalities. Otherwise
+the nonnegative form \(c\nrm w^2-q(w)\) vanishes at \(u\), so \(u\)
+is in its kernel. In an orthonormal basis starting with
+\(u/\sqrt c\), the first diagonal entry of \(q\) is \(c\), exhausting
+the trace. The remaining diagonal entries of \(q\) are zero. By
+nonnegativity the corresponding vectors lie in its kernel, giving
+the assertion.
+\end{proof}
+
+Let \(T\) have format \((L,k,p,p)\) and spectral norm at most one.
+Contracting on a unit prefix tuple \(x\) gives a tensor \(T_x\) of
+format \((k,p,p)\) with spectral norm at most one. Thus
+\(\nrm{T_x}_\F^2\le D\) by \tref{thm:main}. Summing over a product
+basis proves \eqref{eq:red-bound}. If the bound is sharp, take
+an extremizer with \(\nrm T_\sigma=1\) and \(\nrm T_\F^2=AD\).
+By saturation, \(\nrm{T_x}_\F^2=D\) at every unit tuple \(x\).
+In particular the first condition in \eqref{eq:red-criterion}
+holds.
+
+Write \(M(x,v)\) for the square matrix of the last two variables
+with \(v\in\R^k\). For each unit tuple \(x\), the trace identity
+after \tref{thm:dichotomy} gives a unit vector \(z_x\in\R^k\) with
+\begin{equation}\label{eq:red-direction}
+ \nrm{M(x,v)}_\F^2-(p-1)\nrm v^2=\ip{z_x}{v}^2 .
+\end{equation}
+For \(k=1\) this follows directly from the energy. The signs of
+these vectors have yet to be chosen. We prove that a single
+multilinear map \(F\) supplies them for all unit tuples.
+
+\subsection{A consistent sign in every argument}
+
+Suppose \(r\ge1\), and write the unit prefix tuple as \((u,y)\),
+with \(u\in\R^{a_1}\) and \(y\) denoting the remaining factors.
+For a fixed unit \(y\) extend the left side of \eqref{eq:red-direction}
+homogeneously in the first argument, putting
+\[
+ Q_y(u,v)=\nrm{M((u,y),v)}_\F^2
+          -(p-1)\nrm u^2\nrm v^2 .
+\]
+For every \(u\), including zero, it has the form
+\[
+ Q_y(u,v)=\ip{z_u}{v}^2,\qquad \nrm{z_u}=\nrm u ,
+\]
+where the dependence of the choice \(z_u\) on \(y\) is suppressed.
+
+\begin{lemma}[Interchanging the first two tests]\label{lem:red-transition}
+For any choices of these roots,
+\begin{equation}\label{eq:red-transition}
+ \ip{z_w}{z_u}^2=Q_y(w,z_u)=\ip w u^2
+ \qquad(w,u\in\R^{a_1}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix \(u\). The quadratic form \(q(w)=Q_y(w,z_u)\) is nonnegative.
+By Cauchy--Schwarz it is at most \(\nrm{z_u}^2\nrm w^2\) and
+\(q(u)=\nrm u^4\). To determine its trace, freeze the \(k\)-dimensional
+input at \(z_u\) and vary \(w\). This gives a matrix pencil of size \(p\)
+with \(a_1\) parameters and spectral norm at most \(\nrm{z_u}\).
+The odd-square estimate for this pencil yields
+\[
+ \tr q
+ \le \bigl(a_1(p-1)+1\bigr)\nrm{z_u}^2
+      -a_1(p-1)\nrm{z_u}^2
+ =\nrm u^2.
+\]
+Apply \lref{lem:red-trace} with \(c=\nrm u^2\).
+\end{proof}
+
+\begin{lemma}[Signs of quadratic forms]\label{lem:red-sign}
+A real quadratic form taking only the values \(1,-1\) on the unit
+sphere is constant on that sphere. A scalar function which is
+homogeneous quadratic in each block separately and takes only those values at unit
+tuples is constant there.
+\end{lemma}
+\begin{proof}
+Homogeneity gives \(|q(x)|=\nrm x^2\) everywhere. If two unit vectors
+\(x,y\) had opposite values, the parallelogram identity would give
+\(q(x+y)=-q(x-y)\), forcing \(x\perp y\). Thus \(q(x+y)=\pm2\).
+But
+\[
+ q(x+2y)=2q(x+y)-3q(x)
+\]
+would then have absolute value one or seven, whereas
+\(\nrm{x+2y}^2=5\). The second assertion follows by varying one
+argument at a time. This also covers one-dimensional factors.
+\end{proof}
+
+We construct \(F\) by induction on \(r\). For \(r=0\), take a unit
+root in \eqref{eq:red-direction}. Assume the construction holds
+with one fewer variable. Fix the first variable successively at the
+basis vectors \(e_i\) and at \(\mathbf1/\sqrt{a_1}\), where
+\(\mathbf1=\sum_i e_i\). The resulting tensors still satisfy the
+same saturation hypothesis on the remaining prefix, so induction
+gives multilinear roots \(F_i(y)\) and \(G(y)/\sqrt{a_1}\).
+Thus \(F_i\) gives the root for \(e_i\) and \(G\) that for \(\mathbf1\).
+By \eqref{eq:red-transition}, at every unit \(y\) the vectors
+\(F_i(y)\) are orthonormal and
+\(\ip{G(y)}{F_i(y)}^2=1\).
+The inner product is quadratic in each argument of \(y\).
+By \lref{lem:red-sign} we can negate individual maps \(F_i\) once
+and for all to make each inner product one. Since
+\(\nrm{G(y)}^2=a_1\), it follows that \(G(y)=\sum_i F_i(y)\).
+
+Define the multilinear map
+\[
+ F(u,y)=\sum_i u_i F_i(y).
+\]
+Fix a unit tuple \(y\). For \(u\) with nonnegative entries choose
+the sign of \(z_u\) so that
+\(\ip{z_u}{G(y)}=\sum_i u_i\), possible by \eqref{eq:red-transition}.
+Each \(\ip{z_u}{F_i(y)}\) has absolute value \(u_i\), and their sum
+is \(\sum_i u_i\). Therefore each equals \(u_i\). Equality of the
+squared lengths now gives \(z_u=F(u,y)\). The identity
+\(Q_y(u,v)=\ip{F(u,y)}v^2\) extends to every \(u\) since both sides
+are quadratic in \(u\) and agree on its nonnegative orthant. Indeed,
+write \(u=u^+-u^-\) and apply the parallelogram identity to \(u^+\)
+and \(u^-\). Orthonormality gives \(\nrm{F(u,y)}=\nrm u\).
+Multilinearity restores the other lengths, completing the proof
+of necessity in \tref{thm:reduction}.
+
+\subsection{Constructing the larger tensor}
+
+Suppose \eqref{eq:red-criterion} holds, and let \(F\) be the
+norm-preserving map obtained from the smaller format.
+Use the construction of \tref{thm:paired} with \(a=k\) to get
+\(C(u,v)\). In the first input of \(C\) substitute \(F(x)\).
+The resulting tensor is multilinear in the prefix and the remaining
+three inputs. It has spectral norm at most one by
+\eqref{eq:paired-energy}. At every product basis vector \(x\) of the
+prefix, \(F(x)\) is a unit vector. Summing the second identity of
+\eqref{eq:paired-energy} in a standard basis of \(v\) gives
+\(k(p-1)+\nrm{F(x)}^2=D\) at this \(x\). Summing over the \(A\)
+prefix indices gives \(AD\). This proves sufficiency and completes
+\tref{thm:reduction}.
+
+For instance, suppose the prefix ends in dimensions \(b,k\) with
+\(b\ge2\) and \(k\) odd. Fixing all earlier inputs of \(F\) at unit
+vectors would give a multiplication of type \([b,k,k]\), impossible
+since \(\rho(k)=1\). Thus \eqref{eq:red-bound} is strict for any
+such prefix. For odd \(p>1\) the bound
+\[
+ \tau(\underbrace{p,\ldots,p}_{d\ \mathrm{modes}})
+ \ge \frac{1}{\sqrt{p^{d-3}\bigl(p(p-1)+1\bigr)}}
+\]
+is therefore strict at every order \(d\ge5\). Equality holds for \(p=3,7\) at orders three and four.
+
+\paragraph{Lean statements.}
+The module \code{TensorFrontiers.TR19.Reduction} proves the bound
+in \code{tau_odd_reduction_lower} and the equivalence in
+\code{tau_odd_reduction_iff}. The equality criterion with both
+smaller tensor ratios is \code{tau_odd_reduction}. The strict
+obstruction for a prefix ending in \(b,k\) is
+\code{tau_odd_double_strict}. All four declarations belong to
+\code{TensorFrontiers.TR19}. The argument controlling the signs
+uses the quadratic identities above, including at one-dimensional
+inputs.
+
+\section{A parity test for simultaneous zeros}\label{sec:mixed-parity}
+
+The upper estimates below require several kernel vectors in prescribed
+subspaces. Their simultaneous existence follows from a coefficient in
+a product of linear forms. This version of the Borsuk--Ulam argument
+is related to the recurrence in Ramos~\cite[\S3]{ramos} and Chan, Chen,
+Frick and Hull~\cite[Theorem~2.5 and Remark~2.8]{ccfh}. We give the
+finite cochain proof used in the formalization. It avoids assumptions
+of transversality.
+
+\begin{theorem}[Independent changes of sign]\label{thm:parity}
+Let $n_1,\ldots,n_k$ be positive integers, $e_i=n_i-1$, and
+$p=\sum_i e_i$. Suppose
+$F\colon\prod_i\R^{n_i}\to\R^p$ is continuous and the $j$th
+output changes by the factor $(-1)^{a_{ji}}$ on negating input $i$,
+where $a_{ji}\in\{0,1\}$. If
+\begin{equation}\label{eq:mixed-coeff}
+ [X_1^{e_1}\cdots X_k^{e_k}]
+ \prod_{j=1}^p\left(\sum_{i=1}^k a_{ji}X_i\right)
+             =1\quad\text{in }\mathbb F_2 ,
+\end{equation}
+then there is a zero of $F$ at which every input is nonzero.
+\end{theorem}
+
+\begin{proof}
+The conclusion is immediate when $p=0$. Use the sup norm and
+coefficients in $\mathbb F_2$. For a factor of dimension $n$ use
+the compact shell
+\[
+                K_n=\{x\in\R^n:1/n\le\|x\|_\infty\le1\}.
+\]
+If $F$ has no zero there on the product of the shells, its norm
+has a positive minimum. By uniform continuity, on each nonempty
+subset of sufficiently small diameter some output coordinate has
+a strict constant sign. Indeed choose a coordinate of largest
+absolute value at one point and require the variation of $F$ to be
+less than the minimum.
+
+\paragraph{Compatible refinements.}
+For an ordered list $L$ of vertices write $\partial L$ for the sum
+of the lists obtained by deleting one vertex, with the empty list
+permitted. Then $\partial^2=0$ by cancellation of the two orders
+of deletion. Let $A$ negate all vertices. In $\R^n$, with basis
+indexed from zero, let $H_i$ be the sum of the $2^i$ lists
+\[
+                 [e_i,\pm e_{i-1},\ldots,\pm e_0],
+                       \qquad 0\le i<n .
+\]
+For $i>0$ we have $\partial H_i=H_{i-1}+AH_{i-1}$, since all
+deletions except that of the first vertex cancel in pairs.
+
+For a nonempty list $L$ let $m(L)$ be its sole vertex for a
+singleton, and otherwise the midpoint of the first vertex and the
+center of the tail. Define $S[\ ]=[\ ]$ and recursively
+$SL=m(L)*(S\partial L)$, where $v*$ prepends $v$.
+The identity $\partial(v*D)=D+v*\partial D$ gives
+$\partial S=S\partial$ by induction, and $SA=AS$.
+Each original list belongs to a patch
+\[
+          \left\{x:\|x\|_\infty\le1,\quad
+                    \sum_l \eta_l x_l=1\right\}\subseteq K_n,
+                     \qquad \eta_l\in\{-1,1\}.
+\]
+Refinement preserves the patch by convexity. For a list of at most
+$n$ vertices of diameter $d$, the center is a convex combination
+with each coefficient at least $2^{-n}$, hence is within
+$(1-2^{-n})d$ of each vertex. Vertices of each refined list are
+centers of nested faces. The same bound therefore holds for its
+diameter. After sufficiently many refinements in each factor we
+obtain chains $D_i$ with the same boundary rule, $D_0=[e_0]$, and
+all lists as small as required in the first paragraph.
+
+\paragraph{Signs on product cells.}
+A cell is a tuple of ordered lists. Its vertices are the Cartesian
+product of the lists. A cell with vertices has dimension
+$\sum_i(\text{length}(L_i)-1)$. For a function $V$ on cells let
+$\delta V$ sum its values after one deletion in one list. This
+operator preserves vanishing on cells with an empty list. It satisfies
+$\delta^2=0$ by pairing the two orders of deletion, also for
+deletions in distinct factors.
+
+Let $V_0$ indicate that a cell has vertices. On such a cell let
+$\sigma_j$ be the sign bit of $F_j$ at the tuple of first vertices.
+In a tie at zero, give it the value $\sum_i a_{ji}u(x_i)$, where
+$u(x)$ is the sign bit of the first coordinate of $x$ attaining
+the absolute maximum. Set $\sigma_j=0$ on cells without vertices.
+On cells with vertices, the reflection $A_i$ on the $i$th input
+then adds $a_{ji}$ to $\sigma_j$. This holds also at zeros because
+$u(-x)=1+u(x)$ for every nonzero $x$.
+
+Set $V_j=\delta(\sigma_j V_{j-1})$ for $1\le j\le p$. On dimension
+$j+1$ one has $\delta V_j=0$, by the two endpoints of an edge if
+$j=0$ and by $\delta^2=0$ otherwise. On dimension $j$ the function
+$V_j$ is invariant under every $A_i$. For $j=0$ this is immediate.
+In the induction step the change of $V_j$ under $A_i$ is
+$a_{ji}\delta V_{j-1}=0$, since terms with empty lists vanish.
+If $F_h$ has a strict constant sign on all vertices of a top cell,
+$V_h$ vanishes on each of its $h$-dimensional subcells. Indeed
+the constant bit factors out, leaving $\delta V_{h-1}=0$. The
+recursion propagates the vanishing up to $V_p$ at the cell itself.
+Thus $V_p$ vanishes on every product of top lists in the refinement.
+
+\paragraph{Counting.}
+Index hemisphere chains in factor $i$ by $D^{(i)}_b$. For
+$\sum b_i=j$ let $B_j(b)$ sum $V_j$ over
+$\prod_i D^{(i)}_{b_i}$. We have $B_0(0)=1$. The boundary
+rule, applied to one factor at a time, gives
+\[
+ B_j(b)=\sum_{i:b_i>0} a_{ji}B_{j-1}(b-\mathbf e_i),
+\]
+where $\mathbf e_i$ is the $i$th coordinate vector. In fact the
+two copies of the preceding hemisphere, one reflected, pair off.
+The terms in $\sigma_j$ cancel and leave $a_{ji}V_{j-1}$ by
+invariance. For $b_i=0$ deletion in that factor leaves an empty list.
+This recurrence multiplies by one linear factor at a time in
+\eqref{eq:mixed-coeff}. At $b=e$ it gives $B_p(e)=1$, contradicting
+the vanishing just proved.
+\end{proof}
+
+\begin{corollary}\label{cor:odd-zero}
+Let $p=r+s-2$ with $r,s\ge1$. If $\binom{p}{s-1}$ is odd, every
+continuous $f\colon\R^r\times\R^s\to\R^p$ odd in each variable
+vanishes at a pair of nonzero vectors. An odd continuous map
+$\R^4\to\R^3$ vanishes at some nonzero vector.
+\end{corollary}
+\begin{proof}
+Use $(X+Y)^p$ for the first assertion and $X^3$ for the second.
+\end{proof}
+
+\begin{corollary}\label{cor:double-zero}
+Let $b\equiv2\pmod4$, $b\ge2$, and let
+$f\colon\R^5\times\R^b\to\R^b$ be continuous and odd in each
+variable. There exist a nonzero $x\in\R^5$ and two nonzero orthogonal
+vectors $y,z\in\R^b$ with $f(x,y)=f(x,z)=0$.
+\end{corollary}
+\begin{proof}
+Let $J\colon\R^{b-1}\to\R^b$ prepend a zero coordinate. Use the
+inputs $x,u,z$ of dimensions $5,b-1,b$ and the $2b+1$ constraints
+\[
+                 f(x,Ju),\qquad f(x,z),\qquad \ip{Ju}{z}.
+\]
+In $(X+Y)^b(X+Z)^b(Y+Z)$ the coefficient of $X^4Y^{b-2}Z^{b-1}$
+is $\binom b3\binom b1+\binom b2^2$. This is odd since $b$ is even
+and $b/2$ is odd. Apply \tref{thm:parity} and set $y=Ju$.
+\end{proof}
+
+\section{An integer construction in any order}\label{sec:witness}
+
+Use zero-based indices and let $\oplus$ mean bitwise exclusive or
+(XOR). For a list of side lengths $\nn$, put
+\[
+ Q(\nn)=\#\{(j_1,\ldots,j_d):0\le j_i<n_i,\
+                         j_1\oplus\cdots\oplus j_d=0\}.
+\]
+In particular $Q(a,b,c)$ counts pairs $i<a,j<b$ with $i\oplus j<c$.
+The count is useful both for constructing examples and for recognizing
+when slicing is sharp.
+
+\begin{theorem}\label{thm:witness}
+For $1\le n_i\le8$ there is a real tensor of format $\nn$ with
+entries $0,1,-1$, spectral norm one and squared Frobenius norm
+$Q(\nn)$. Consequently
+\[
+ Q(\nn)\le M(\nn)\le n_1 M(n_2,\ldots,n_d).
+\]
+For the upper bound take $d\ge2$. If $M(n_2,\ldots,n_d)$ is
+known, equality of the two bounds determines the larger format.
+\end{theorem}
+\begin{proof}
+Use the octonion table in a signed binary basis
+\cite[\S4]{am}, \cite[\S3.1]{lmo}. For reproducibility let
+$e_0=1$, let $e_i^2=-1$ for $1\le i\le7$, and use the
+oriented triples
+\[
+    123,\quad145,\quad176,\quad246,\quad257,\quad347,\quad365.
+\]
+A cyclic triple $ijk$ gives $e_i e_j=e_k$, with the opposite sign
+on reversal. Thus $e_i e_j$ has index $i\oplus j$. The norm
+identity can be checked directly from the table. Put
+$b_{ij}=e_i e_j$. For all $i,u,j,v$ the $8^4$ tests are
+\[
+ \ip{b_{ij}}{b_{uv}}+\ip{b_{uj}}{b_{iv}}=2\delta_{iu}\delta_{jv}.
+\]
+Indeed the two scalar products vanish unless $i\oplus j=u\oplus v$.
+For an explicit finite verification, read bit $8i+j$ of the
+hexadecimal integer \code{b2d8741eacc66a00}, starting at the low
+bit, as the indicator of a negative sign. Iterate over all four
+indices from zero through seven and substitute the signed coordinate
+vectors. The displayed tests are also checked by kernel reduction.
+Multiplying by $x_i x_u y_j y_v$ and summing gives
+$\nrm{xy}^2=\nrm x^2\nrm y^2$.
+
+Embed each input in the first $n_i$ coordinates. Use the scalar
+coordinate of the right-associated product
+$x_1(x_2(\cdots(x_{d-1}x_d)\cdots))$. Its norm on unit inputs is
+at most one, and it takes the value one at $(e_0,\ldots,e_0)$.
+On a tuple of basis vectors the scalar coordinate has square one
+precisely at the zero-XOR tuples. This proves the lower bound.
+For the upper bound fix the first input successively at each basis
+vector. Each slice has spectral norm at most one if the whole tensor
+does, and their squared Frobenius norms add.
+\end{proof}
+
+For computation start with $h_0=1$, $h_1=\cdots=h_7=0$. Read the
+side lengths from right to left. For a side of length $a$, replace
+all eight entries at once by
+\[
+               h'_j=\sum_{0\le i<a} h_{j\oplus i},\qquad 0\le j<8.
+\]
+The vector counts tuples with each possible XOR, so the final $h_0$
+is $Q(\nn)$. The recurrence uses at most $8\sum_i n_i$ additions.
+The restriction to small sides matters. For instance $Q(10,15,15)=141$
+but \tref{thm:main} gives $M(10,15,15)<141$, since the larger
+Hurwitz--Radon number of $14$ and $16$ is $9$.
+
+\section{Exact three-way ratios from binary digits}\label{sec:triples}
+
+For three modes the zero-XOR count has the simple form
+\begin{equation}\label{tri:count}
+ Q(a,b,c)=\#\{(i,k):0\le i<a,\ 0\le k<b,\ i\mathbin{\oplus} k<c\},
+\end{equation}
+where \(\oplus\) denotes bitwise XOR. Indeed, the third index is
+determined by the other two. We use the same count for a rectangle
+with zero rows, in which case the count is zero.
+
+K\"uhn and Peetre obtained lower bounds for \(M\) by restricting
+quaternion multiplication to initial coordinate spaces and described
+the octonion extension through side eight
+\cite[Theorem~2, Step~2 and Remark~3, pp.~178--180]{kp}.
+Their table through side four left an interval for the cube of side
+three. Agrachev, Kozhasov and Uschmajew obtained \(M(3,3,3)=7\)
+\cite[Theorem~1.5 and Corollary~1.6]{aku}.
+For the relation between full energy and orthogonal multiplication
+see \cite[Theorems~3.5 and~4.1]{lnsu}.
+We show that the restricted tables attain the optimum in the entire
+range through side eight. The proof bounds the energy of arbitrary
+real tensors, allowing every entry of every slice to vary.
+
+\begin{theorem}\label{thm:triples}
+Let \(2\le a\le b\le c\) with \(a\le8\). Then \(M(a,b,c)\ge Q(a,b,c)\).
+Put
+\[
+   j=c-b+1,\qquad D=ab-Q(a,b,c).
+\]
+The exact formula
+\begin{equation}\label{tri:exact}
+   M(a,b,c)=Q(a,b,c),\qquad
+   \tau(a,b,c)=\frac{1}{\sqrt{Q(a,b,c)}}
+\end{equation}
+holds if any of the following conditions holds.
+\begin{enumerate}
+\item \(c\le8\), or \(a\le4\) with no bound on \(b,c\).
+\item \(D=0\).
+\item \(j<a\), \(\binom{c\bmod 8}{j}\) is odd and \(D\le a-j\).
+\item \(b=c\) and \(b\equiv2\pmod4\).
+\end{enumerate}
+In particular the 84 ordered triples with sides from two to eight
+are covered, including
+\[
+   M(5,5,5)=19,\qquad M(5,5,6)=21,\qquad M(6,6,6)=28 .
+\]
+\end{theorem}
+
+\subsection{Construction on long rectangles}
+
+Let \(d=4\) or \(8\), with \(a\le d\), and write
+\[
+ b=hd+r,\quad 0\le r<d,\qquad t=\min(d,r+c-b).
+\]
+Then
+\begin{equation}\label{tri:tile}
+ Q(a,b,c)=ahd+Q(a,r,t),\qquad D=ar-Q(a,r,t).
+\end{equation}
+In fact, XOR with \(i<a\) preserves each block of \(d\)
+successive indices starting at a multiple of \(d\), acting only on
+the low bits. The first \(h\) blocks contribute \(ahd\) terms.
+For the remaining \(r\) inputs in the second mode, the prescribed
+output range retains precisely the first \(t\) positions of their block.
+
+Use the same first vector \(x\in\R^a\) in \(h\) copies of the
+\(a\times d\times d\) construction of Theorem~\ref{thm:witness}.
+Apply these maps to the corresponding blocks of the second vector.
+On its last \(r\) coordinates use the \(a\times r\times t\)
+restriction, omitting it if \(r=0\). Place the outputs in mutually
+orthogonal coordinate spaces and fill unused positions by zero.
+The squared norms of the output blocks sum to at most
+\(\nrm x^2\nrm y^2\) for second vector \(y\).
+The squared Frobenius norms add to \eqref{tri:tile}.
+In particular \(d=8\) gives the asserted lower bound throughout.
+
+\subsection{Ordering the slices and forcing a kernel}
+
+Consider any feasible pencil \(A(x)=\sum_{i=1}^a x_i A_i\) with
+\(A_i\colon\R^b\to\R^c\) and \(\nrm{A(x)}_{\op}\le\nrm x\).
+An orthogonal change of the first basis diagonalizes its Frobenius
+Gram matrix. Use this basis, ordered so that
+\begin{equation}\label{tri:eigen}
+  \nrm{A(x)}_{\F}^2=\sum_{i=1}^a\lambda_i x_i^2,\qquad
+  b\ge\lambda_1\ge\cdots\ge\lambda_a\ge0,\qquad
+  \wt(A)=\sum_{i=1}^a\lambda_i .
+\end{equation}
+For a unit vector supported on the first \(k\) coordinates, the left
+side is at least \(\lambda_k\). A kernel of dimension at least \(u\)
+for such a combination forces \(\lambda_k\le b-u\), by extending an
+orthonormal basis of the kernel.
+
+Suppose \(j<a\) and \(\binom cj\) is odd. Restrict \(x\) to the
+first \(j+1\) coordinates. The \(c\) equations \(A(x)y=0\) change
+sign under either input negation. Since \(c=j+b-1\), the coefficient
+of \(X^j Y^{b-1}\) in \((X+Y)^c\) is odd. Theorem~\ref{thm:parity}
+gives a zero with both vectors nonzero. Normalizing \(x\) gives
+\begin{equation}\label{tri:hopf}
+  \lambda_{j+1}\le b-1,\qquad \wt(A)\le ab-(a-j).
+\end{equation}
+Because \((1+X)^8=1+X^8\) modulo two, the relevant binomial
+parity depends only on \(c\bmod8\) for \(j<a\le8\).
+Similarly, when \(b=c\equiv2\pmod4\) and \(a\ge5\),
+Corollary~\ref{cor:double-zero} applied to the first five parameters
+provides a combination with two independent kernel vectors, giving
+\begin{equation}\label{tri:double}
+                        \lambda_5\le b-2 .
+\end{equation}
+The next estimate controls earlier slices, where a single kernel
+test can leave a gap.
+
+\subsection{The alternating form of a pair}
+
+\begin{proposition}\label{prop:pencil}
+Let \(A,B\colon\R^b\to\R^c\) satisfy
+\(\nrm{sA+tB}_{\op}^2\le s^2+t^2\) for all real \(s,t\).
+Put \(S=A\T B-B\T A\). If the alternating form of \(S\)
+vanishes on \(L\times L\), then
+\begin{equation}\label{tri:isotropic}
+ \nrm{A|_L}_{\F}^2+\nrm{B|_L}_{\F}^2\le c,\qquad
+ \nrm A_{\F}^2+\nrm B_{\F}^2\le c+2\operatorname{codim} L .
+\end{equation}
+In particular, rank at most \(2k\) for \(S\) gives a bound \(c+2k\)
+on the full sum. This gives \(c+2\) in dimension \(b=5\) when all
+four-row principal Pfaffians vanish, and \(c+4\) in dimension \(b=6\)
+when the Pfaffian vanishes.
+\end{proposition}
+
+\begin{proof}
+Write \(C=A|_L\), \(E=B|_L\) and \(U=\operatorname{im}C\).
+Then \(C\T E=E\T C\) in orthonormal coordinates on \(L\).
+Writing \(\pi\) for orthogonal projection onto \(U\), define
+\(H\colon U\to U\) by \(H(Cv)=\pi Ev\).
+This is well defined because \(Cv=0\) implies \(C\T Ev=0\).
+The same identity gives
+\[
+ \ip{H(Cv)}{Cw}=\ip{Cv}{H(Cw)},
+\]
+so \(H\) has an orthonormal eigenbasis. For a unit eigenvector
+\(u\) of eigenvalue \(\mu\), one has \(E\T u=\mu C\T u\).
+Applying the pencil bound to the transpose of \(C+\mu E\) gives
+\[
+ (1+\mu^2)^2\nrm{C\T u}^2\le1+\mu^2,
+ \qquad \nrm{C\T u}^2+\nrm{E\T u}^2\le1 .
+\]
+The last inequality holds also for unit \(u\in U^\perp\) because
+\(C\T u=0\). Summing over the resulting orthonormal basis proves the
+first inequality. Each extra unit input in an orthonormal basis of
+\(L^\perp\) adds at most two to the sum.
+
+An alternating form of rank \(2l\) has an isotropic subspace of
+codimension \(l\). Indeed one can split off a two-plane on which
+the form is nondegenerate whenever the form is nonzero, then repeat
+on its orthogonal complement for the form. Taking one line per
+plane and the radical gives the assertion. In six dimensions a
+zero Pfaffian implies rank at most four. In five dimensions the
+coefficients of the exterior square of the form are twice the
+principal Pfaffians of size four, so their vanishing implies rank
+at most two by the same plane decomposition.
+\end{proof}
+
+\subsection{Choosing a partner among the next slices}
+
+For fixed \(i\) and \(h\ge1\) with \(i+h\le a\), put
+\[
+   V_{i,h}=\operatorname{span}\{e_{i+1},\ldots,e_{i+h}\},
+   \qquad S_i(v)=A_i\T A(v)-A(v)\T A_i .
+\]
+If \(v\) is a unit vector in \(V_{i,h}\), the pair \(A_i,A(v)\)
+satisfies Proposition~\ref{prop:pencil} because \(v\perp e_i\).
+Also \(\nrm{A(v)}_{\F}^2\ge\lambda_{i+h}\). Thus a low-rank member
+of this linear family of alternating matrices bounds the sum of two
+specified eigenvalues, even though the selected \(v\) need not be
+a basis vector.
+
+\begin{lemma}\label{tri:even}
+If \(b\equiv2\pmod4\) and \(i+2\le a\), then
+\[
+                   \lambda_i+\lambda_{i+2}\le c+b-2.
+\]
+\end{lemma}
+
+\begin{proof}
+The Pfaffian of \(S_i(v)\) is a homogeneous polynomial of odd degree
+\(b/2\) on \(V_{i,2}\). It vanishes somewhere on the unit circle.
+There the rank is at most \(b-2\), so Proposition~\ref{prop:pencil}
+applies.
+
+For completeness, the formal proof obtains the same singular member
+without the general Pfaffian identity. For generators \(C,E\) of
+the pencil, take \(C\) nonsingular, since otherwise the first
+parameter already works. The operator \(D_0=C^{-1}E\) is self-adjoint
+for the nondegenerate alternating form \(\omega\) of \(C\).
+Choose a \(D_0\)-invariant isotropic subspace \(W\) of largest dimension.
+Its \(\omega\)-orthogonal complement is also invariant. For any
+\(u\) in that complement the cyclic span of \(u\) is isotropic, since
+\(\omega(D_0^k u,D_0^l u)=\omega(u,D_0^{k+l}u)=0\)
+by self-adjointness and skew-symmetry. Adjoining this span shows
+\(W=W^{\perp_\omega}\). Hence \(W\) has odd dimension \(b/2\)
+and the restriction of \(D_0\) has a real eigenvalue \(\mu\).
+Then \(E-\mu C\) is singular.
+\end{proof}
+
+The next step concerns real spaces of alternating matrices
+whose nonzero members have constant rank. Compare Causin~\cite[Theorem~3.1.9]{causin} for
+the general dimension bound. We include the argument in size five
+to show how the needed direction follows from an odd map to
+three coordinates.
+
+\begin{lemma}\label{tri:five}
+Every linear map from \(\R^4\) to the alternating \(5\times5\)
+matrices takes some nonzero input to a matrix of rank at most two.
+Consequently if \(b=5\) and \(i+4\le a\), then
+\[
+                  \lambda_i+\lambda_{i+4}\le c+2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Write the map as \(v\mapsto S(v)\) and suppose every nonzero input
+gives rank four. For indices \(k=1,\ldots,5\), let
+\[
+ p_k(v)=(-1)^{k-1}\operatorname{pf}(S(v)_{\widehat k,\widehat k}),
+\]
+where the indicated row and column are deleted. The Pfaffian on
+indices \(i<j<l<m\) is \(S_{ij}S_{lm}-S_{il}S_{jm}+S_{im}S_{jl}\).
+Consequently \(p\) is even and quadratic. It satisfies
+\(S(v)p(v)=0\), as direct expansion cancels the products in pairs.
+The last part of Proposition~\ref{prop:pencil} shows \(p(v)\ne0\)
+for \(v\ne0\), so \(p(v)\) spans the kernel.
+
+Fix \(v_0\ne0\) and put \(e=p(v_0)/\nrm{p(v_0)}\).
+The normalized vector \(p(v)/\nrm{p(v)}\) can never equal \(-e\).
+Indeed such a \(v\) cannot be collinear with \(v_0\), by quadratic
+homogeneity. On the segment from \(v_0\) to \(v\) each matrix kills
+\(e\) by linearity and the segment avoids zero. Its continuous
+normalized kernel vector could not change from \(e\) to \(-e\)
+within that line.
+
+For \(v\ne0\) reflect in the hyperplane perpendicular to
+\(p(v)+\nrm{p(v)}e\), and call the reflection \(H_v\).
+It depends continuously and evenly on \(v\) and takes \(e\)
+to \(-p(v)/\nrm{p(v)}\). Fix a unit \(u\perp e\).
+The vector
+\[
+                        H_v S(v) H_v u
+\]
+belongs to \(\{e,u\}^\perp\), since \(H_v S(v) H_v\) is skew
+and kills \(e\). The conjugated matrix has kernel \(\R e\), so the vector
+is nonzero. This gives a continuous odd map from \(S^3\) into
+\(\R^3\) avoiding zero, contradicting Theorem~\ref{thm:parity}
+with one sign rule. Equivalently the map extends at zero by zero
+because its norm is bounded by \(\nrm{S(v)}_{\op}\).
+Applying the result to \(S_i\) on \(V_{i,4}\), normalizing the
+chosen input and using Proposition~\ref{prop:pencil} proves the
+eigenvalue bound.
+\end{proof}
+
+\subsection{The matching bounds}
+
+\begin{proof}[Proof of Theorem~\ref{thm:triples}]
+The construction preceding \eqref{tri:eigen} gives the lower bound.
+The dimension estimate in \eqref{tri:eigen} and the kernel estimate
+\eqref{tri:hopf} give assertions 2 and 3. We first handle the
+squares in assertion 4, then the finite and unbounded ranges in
+assertion 1.
+
+\paragraph{Squares of side two modulo four.}
+Take \(b=c\equiv2\pmod4\). We claim
+\begin{equation}\label{tri:square}
+                 \wt(A)\le ab-2(a-2)=Q(a,b,b).
+\end{equation}
+For \(a=2\) the upper bound is immediate. For \(a=3\) use
+Lemma~\ref{tri:even} on \((1,3)\) and \(\lambda_2\le b\).
+For \(a\ge4\) use it on \((1,3)\) and \((2,4)\).
+This saves four units on the first four slices. Each remaining
+slice saves two by \eqref{tri:double}. To compute the count, apply
+\eqref{tri:tile} with \(d=8\). In the last block \(r=t\) is
+either two or six. For \(i=0,1\), XOR with \(i\) preserves that
+initial interval. For \(2\le i<a\) it loses exactly two entries.
+If \(r=2\), both inputs leave the interval. If \(r=6\), the
+preimages \(i\oplus6,i\oplus7\) are distinct and both below six.
+This proves \eqref{tri:square}.
+
+\paragraph{All dimensions at most eight.}
+Here is the arithmetic for the \(84=\binom93\) triples. For
+each fixed \(b,c\) the successive contributions to \(D\) as \(a\)
+increases are
+\[
+        D(a+1,b,c)-D(a,b,c)=
+            \#\{0\le k<b:a\oplus k\ge c\},
+\]
+where \(D(a,b,c)=ab-Q(a,b,c)\) and \(D(0,b,c)=0\).
+The following table lists exactly the nonzero losses apart from
+the six triples in \eqref{tri:six}. For each indicated range the
+loss is \(a-j\).
+\[
+\begin{array}{@{}ccccc@{}}
+ \toprule
+ b&c& a & j & \binom cj\\
+ \midrule
+ 3&3&2,3       &1&3\\
+ 5&5&2,3,4     &1&5\\
+ 5&6&3,4       &2&15\\
+ 5&7&4,5       &3&35\\
+ 6&7&3,4,5,6   &2&21\\
+ 7&7&2,\ldots,7&1&7\\
+ \bottomrule
+\end{array}
+\]
+Indeed for \(c=7\) the only excluded output is seven, and
+\(i\oplus7=7-i\) for \(0\le i<8\). For \(b=5\), \(c=5,6\)
+and \(0\le i<4\), only \(k=4\) can be lost, precisely when
+\(4+i\ge c\). For \(b=c=3\) only output three is lost.
+For \(b\le4\) and \(c\ge4\) all outputs lie below four,
+while \(b=2\) needs only two outputs. For \(c=8\) every triple
+has zero loss. This leaves the input \(i=4\) in the
+cases \(b=5, c=5,6\), and the square \(b=c=6\).
+Thus \(59\) triples use \(D=0\) and \(19\) use \eqref{tri:hopf}.
+
+The six remaining counts are
+\begin{equation}\label{tri:six}
+\begin{array}{@{}ccccccc@{}}
+ \toprule
+ (a,b,c)&(5,5,5)&(5,5,6)&(3,6,6)&(4,6,6)&(5,6,6)&(6,6,6)\\
+ \midrule
+ Q(a,b,c)&19&21&16&20&24&28\\
+ \bottomrule
+\end{array}
+\end{equation}
+The last four follow from \eqref{tri:square}. In the first two
+the input \(i=4\) contributes three and two additional losses,
+respectively. Lemma~\ref{tri:five} gives
+\(\lambda_1+\lambda_5\le c+2\). In the cube, \eqref{tri:hopf}
+gives \(\lambda_2\le4\), hence \(\wt(A)\le7+3\cdot4=19\).
+For \(c=6\) it gives \(\lambda_3\le4\), so that
+\(\wt(A)\le8+5+2\cdot4=21\). These prove the two remaining
+upper bounds.
+
+\paragraph{Unbounded rectangles with \(a\le4\).}
+Use \(d=4\) in \eqref{tri:tile}. We have \(D=0\) for \(r=0\)
+or \(t=4\). For \(r=1\) the last block has one input column
+and loses \(\max(0,a-t)\) entries. Here \(j=t\) if \(t<4\).
+When \(t=3\), the missing output three has preimage
+\(i\oplus3=3-i\), giving \(D=\max(0,a-j)\) with \(j=4-r\).
+In these cases with \(D>0\) the binomial coefficient
+\(\binom tj\) is odd, and \((1+X)^4=1+X^4\) modulo two gives
+the same parity for \(\binom cj\) since \(j<a\le4\).
+Apply \eqref{tri:hopf}. The only other case is \(r=t=2\),
+already covered by \eqref{tri:square}.
+\end{proof}
+
+\subsection{An explicit periodic family}
+
+\begin{corollary}\label{tri:regular}
+Let \(2\le a\le b\le c\), \(a\le8\), and put
+\[
+       r=b\bmod8,\qquad t=\min(8,r+c-b).
+\]
+Then \eqref{tri:exact} holds for every triple satisfying at least
+one of the following conditions.
+\begin{enumerate}
+\item \(a\le4\).
+\item \(r\le1\), \(r\ge6\), or \(t\ge7\).
+\item \(r=t=2\).
+\item \(a\le6\) and either \(r=2,\ t\ge5\) or \(r=3,\ t=6\).
+\end{enumerate}
+For fixed \(a,r,t\) in this list the quantity \(ab-M(a,b,c)\)
+is independent of the number of complete blocks.
+\end{corollary}
+
+\begin{proof}
+By \eqref{tri:tile} the loss depends only on \(a,r,t\).
+It is enough to consider \(a\ge5\), \(r>0\) and \(t<8\),
+so \(j=t-r+1\) and \(c\bmod8=t\).
+If \(r=1\) or \(t=7\), then \(D=\max(0,a-j)\) by counting
+the single input or the single missing output. When this loss
+is positive, \(\binom tj\) is odd since \(j=t\) or \(t=7\).
+For \(r=t\in\{2,6\}\) use \eqref{tri:square}.
+
+The cases left have \(a=5,6\). For \((r,t)=(2,6)\) the count
+is full since XOR by zero or one preserves \(\{0,\ldots,5\}\).
+For \((r,t)=(2,5)\) the only loss for each \(i\ge4\) is the
+output five. For \((r,t)=(3,6)\) the extra input \(k=2\)
+is lost exactly for \(i\ge4\). In the last two cases \(j=4\),
+\(D=a-4\) and \(\binom t4\) is odd. This suffices by
+Theorem~\ref{thm:triples}.
+\end{proof}
+
+There are \(44=\sum_{r=0}^7(9-r)\) pairs \(0\le r<8\),
+\(r\le t\le8\). For \(a=2,\ldots,8\) the respective numbers
+in Corollary~\ref{tri:regular} are \(44,44,44,34,34,31,31\),
+giving \(262\) of the \(308\) possible triples \((a,r,t)\).
+The criterion is sufficient. Outside its range one may still use
+the small-format theorem when \(c\le8\).
+
+\section{Four modes of dimensions two through eight}\label{sec:quads}
+
+For four modes the three-mode formula gives a first upper bound by
+slicing. To improve it we will choose several singular matrices in
+the same slice, or arrange singular pencils across both rows and
+columns of a matrix array.
+
+\begin{theorem}\label{thm:quads}
+For \(2\le a\le b\le c\le p\le8\), one has
+\[
+          M(a,b,c,p)=Q(a,b,c,p)
+\]
+except possibly at
+\((5,5,5,5),(5,5,5,6),(5,5,5,7),(5,5,6,6)\).
+Thus the zero-XOR count gives the exact ratio
+\(1/\sqrt{Q(a,b,c,p)}\) in at least \(206\) of the \(210\)
+nondecreasing formats in this range.
+\end{theorem}
+
+\subsection{Where the two elementary bounds differ}
+
+By \tref{thm:witness}, slicing in an orthonormal basis of the first
+mode, and \tref{thm:triples}, we have
+\begin{equation}\label{eq:quad-slice}
+ Q(a,b,c,p)\le M(a,b,c,p)\le aM(b,c,p)=aQ(b,c,p).
+\end{equation}
+Let \(\oplus\) denote bitwise XOR and write \([b]_0=\{0,\ldots,b-1\}\).
+For \(0\le i<b\) put
+\[
+ H_i=\#\{(j,k,l)\in[b]_0\times[c]_0\times[p]_0:
+                  j\oplus k\oplus l=i\}.
+\]
+The two ends of \eqref{eq:quad-slice} are \(\sum_{i<a}H_i\) and
+\(aH_0\). The table gives every strict comparison. Its last column
+reports the conclusions of the arguments below.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\((a,b,c,p)\) & \((H_0,\ldots,H_{a-1})\) & \(Q(a,b,c,p)\) &
+ \(aH_0\) & \(M(a,b,c,p)\)\\
+\midrule
+\((2,3,5,7)\)&\((15,14)\)&29&30&29\\
+\((3,3,5,6)\)&\((14,14,13)\)&41&42&41\\
+\((3,3,5,7)\)&\((15,14,14)\)&43&45&43\\
+\((3,3,6,6)\)&\((16,16,14)\)&46&48&46\\
+\((3,3,6,7)\)&\((17,17,16)\)&50&51&50\\
+\((5,5,6,7)\)&\((27,27,27,27,26)\)&134&135&134\\
+\midrule
+\((5,5,5,5)\)&\((19,19,19,19,13)\)&89&95&\([89,95]\)\\
+\((5,5,5,6)\)&\((21,21,21,21,17)\)&101&105&\([101,105]\)\\
+\((5,5,5,7)\)&\((23,23,23,23,21)\)&113&115&\([113,115]\)\\
+\((5,5,6,6)\)&\((24,24,24,24,22)\)&118&120&\([118,120]\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+An interval in the last column locates \(M\). We leave equality with the
+zero-XOR count undecided there. The general algebraic rule applies
+to all four.
+
+Here is a direct check that the list is complete. If any one of
+\(b,c,p\) is a power of two, its index set is invariant under
+the map \(j\mapsto j\oplus i\). Thus \(H_i=H_0\). It remains to
+consider \(b,c,p\in\{3,5,6,7\}\). If \(b=c=3\), then \(H_i=7\)
+for \(p=3\) and \(H_i=9\) otherwise. For \(c\ge5\) put \(D=8-c\),
+\(E=8-p\) and define
+\[
+ L_i(D,E)=
+ \#\{(j,k,l)\in[3]_0\times[D]_0\times[E]_0:
+                     j\oplus k\oplus l=i\}.
+\]
+For each of the six pairs, add one at the three indices
+\(k\oplus l,\ 1\oplus k\oplus l,\ 2\oplus k\oplus l\) for
+each \((k,l)\in[D]_0\times[E]_0\). This gives
+\[
+\begin{array}{c|rrrrrr}
+ (D,E)&(1,1)&(2,1)&(2,2)&(3,1)&(3,2)&(3,3)\\ \hline
+ L_0&1&2&4&3&5&7\\
+ L_1&1&2&4&2&5&7\\
+ L_2&1&1&2&2&4&7\\
+ L_3&0&1&2&2&4&6
+\end{array}
+\]
+with \(L_i=0\) for \(i\ge4\).
+
+The complement of \([c]_0\) in \([8]_0\) is \(7\oplus[D]_0\),
+where translation acts entrywise. For \(b=3\), inclusion and
+exclusion on the last two indices gives
+\(H_i=24-3(D+E)+L_i(D,E)\).
+For \(b\ge5\), set \(B=8-b\) and apply inclusion and exclusion
+to all three indices. The result is
+\[
+ H_i=64-8(B+D+E)+BD+BE+DE-R_i,
+\]
+where \(R_i\) counts triples from \([B]_0,[D]_0,[E]_0\)
+with XOR \(7\oplus i=7-i\). For \(B=3\) this is \(L_{7-i}(D,E)\).
+For \(B=1,2\) the XOR is less than \(B\) whereas \(7-i\ge B\),
+so \(R_i=0\). These formulas give exactly the ten rows above.
+There are \(\binom{10}{4}=210\) formats before exclusions,
+so \eqref{eq:quad-slice} already proves the result in \(200\) of them.
+
+\subsection{One singular matrix in every first-mode plane}
+
+Write a tensor with \(\nrm T_\sigma\le1\) as a trilinear map
+\[
+ f:\R^a\times\R^b\times\R^c\longrightarrow\R^p,\qquad
+ \ip{f(x,y,z)}{w}=F_T(x,y,z,w).
+\]
+Put \(A(x,y)z=f(x,y,z)\) and
+\(m(x)=\sum_j\nrm{A(x,e_j)}_\F^2\) for an orthonormal basis
+of \(\R^b\). This quadratic form is independent of the basis,
+and its trace is \(\nrm T_\F^2\).
+For unit \(x,y\) the matrix \(A(x,y)\) is a contraction and has
+squared Frobenius norm at most \(c\). If it has a nonzero kernel
+vector, the bound drops to \(c-1\). For fixed unit \(x\), each
+orthogonal unit direction \(y\) with such a kernel saves one unit in
+the estimate \(m(x)\le bc\), by completion to an orthonormal basis.
+The kernel vectors in the third mode may be different.
+
+Take \(b=3,c=5,p=7\) and \(a=2\) or \(3\). Restrict the first
+argument to any two-plane. The seven equations \(f(x,y,z)=0\)
+are odd in each argument. The test in \tref{thm:parity} gives
+\[
+ [XY^2Z^4](X+Y+Z)^7=\frac{7!}{1!\,2!\,4!}=105.
+\]
+The odd coefficient gives unit vectors with \(f(x,y,z)=0\).
+Consequently every two-plane contains a unit \(x\) with
+\(m(x)\le14\). Applying this to the plane of the two largest
+eigenvalues of \(m\) bounds the second eigenvalue by \(14\).
+The largest is at most \(15\). Thus
+\[
+       \nrm T_\F^2\le15+14(a-1),
+\]
+which gives \(29\) and \(43\).
+
+\subsection{Several singular matrices with a common first argument}
+
+Consider \((a,b,c,p)=(k+1,k+1,c,c+1)\) for
+\((k,c)=(2,5),(2,6),(4,6)\).
+For \(i=1,\ldots,k\), restrict \(y_i\) to the first \(i+1\)
+coordinates of \(\R^{k+1}\), let \(z_i\) vary in \(\R^c\), and
+take one common \(x\in\R^{k+1}\). We seek unit vectors satisfying
+\begin{equation}\label{eq:quad-simultaneous}
+ f(x,y_i,z_i)=0\quad(1\le i\le k),\qquad
+ \ip{y_i}{y_j}=0\quad(i<j).
+\end{equation}
+The \(k(c+1)+\binom{k}{2}\) equations match the total dimension
+of these \(2k+1\) spheres. The first group contributes the
+characters \(X+Y_i+Z_i\) with multiplicity \(c+1\), and the
+second group contributes \(Y_i+Y_j\). The coefficient to test is
+\[
+ \left[X^k\prod_{i=1}^kY_i^i Z_i^{c-1}\right]
+ \prod_{i=1}^k(X+Y_i+Z_i)^{c+1}
+ \prod_{i<j}(Y_i+Y_j).
+\]
+Extracting all the \(Z_i\) powers contributes
+\(\binom{c+1}{2}^k\), which is odd. Over the field of two elements,
+the polynomial still to be tested is
+\[
+ \prod_{i=1}^k(X^2+Y_i^2)\prod_{i<j}(Y_i+Y_j).
+\]
+The second product is the Vandermonde determinant in characteristic
+two. Its exponent lists are precisely the permutations of
+\(0,\ldots,k-1\). To obtain \(X^k\) we must pick \(Y_i^2\) at
+exactly \(k/2\) indices. Subtract two at these indices from
+\((1,\ldots,k)\). For \(k=2\) only the choice \(\{2\}\) gives a
+permutation, namely \((1,0)\). For \(k=4\) index \(2\) is required
+to produce a zero and index \(4\) to remove the exponent four.
+They give the permutation \((1,0,3,2)\). Thus the coefficient is
+odd in all three cases.
+
+One can check the integer counts as well. For each edge \(i<j\)
+choose one endpoint and let \(d_i\) count the choices of \(i\).
+Before reduction modulo two the coefficient is
+\[
+ \binom{c+1}{2}^k
+ \sum_{\text{endpoint choices}}\prod_{i=1}^k\binom{2}{i-d_i},
+\]
+using zero for an out-of-range lower index. The sum is \(5\) for
+\(k=2\) and \(65\) for \(k=4\), by enumerating two and sixty-four
+choices respectively. This gives \(1125,2205,12641265\).
+
+By \tref{thm:parity} we obtain \eqref{eq:quad-simultaneous}.
+The common \(x\) now satisfies \(m(x)\le(k+1)c-k\).
+By \tref{thm:triples} every unit first argument satisfies
+\[
+  m(x)\le M(k+1,c,c+1)=(k+1)c-(k-1).
+\]
+The selected argument improves this bound by one. Completing it to
+an orthonormal basis gives
+\[
+  \nrm T_\F^2\le (k+1)M(k+1,c,c+1)-1 .
+\]
+This proves the upper bounds \(41,50,134\), respectively.
+In the last case the \(34\) equations on nine spheres yield a
+slice of mass at most \(26\), and the four remaining slices
+have mass at most \(27\) each.
+
+\subsection{Four disjoint pairs of matrices}
+
+We finish with \(a=b=3,\ c=6,\ p\in\{6,7\}\).
+This also gives a second proof for \((3,3,6,7)\).
+For two \(p\)-by-\(6\) matrices write
+\[
+       g(A,B)=\operatorname{Pf}(A\T B-B\T A).
+\]
+The Pfaffian of a six by six alternating matrix is cubic, so
+\(g\) is odd in each of its arguments. When \(g(A,B)=0\), the
+alternating matrix is singular and has even rank at most four.
+If \(A,B\) form a contractive pencil, Proposition~\ref{prop:pencil}
+therefore gives
+\begin{equation}\label{eq:quad-pf}
+               \nrm A_\F^2+\nrm B_\F^2\le p+4.
+\end{equation}
+
+Take four unit vectors \(x,u,y,v\) in \(\R^3\), restricting \(x,y\)
+to fixed two-planes. Put \(s=x\times u\), \(t=y\times v\).
+Form a three by three array with entries \(A(r,c')\), using rows
+\(r=x,u,s\) and columns \(c'=y,v,t\). The following diagram marks
+the pairs by equal numbers. The asterisk marks the one unused entry.
+\[
+\begin{array}{c|ccc}
+    &y&v&t\\\hline
+ x &1&4&1\\
+ u &3&2&2\\
+ s &3&4&*
+\end{array}
+\]
+We impose \(\ip{x}{u}=\ip{y}{v}=0\) and one equation \(g=0\)
+on each of the four pairs. These are continuous scalar tests even
+before the orthogonality equations hold. For example the first pair
+has \(A(x,y)\) and \(A(x,y\times v)\). The signs under reversal
+of \(x\) or \(y\) cancel, whereas reversal of \(v\) changes the
+sign. In numerical order the four tests have characters \(V,Y,X,U\)
+in the variables \(X,U,Y,V\) for \(x,u,y,v\). The two orthogonality
+tests contribute \(X+U\) and \(Y+V\). Since
+\[
+    [XU^2YV^2](X+U)(Y+V)VYXU=1 ,
+\]
+\tref{thm:parity} gives a common zero. With unit inputs the rows
+and columns now both index orthonormal bases. All constraints are
+homogeneous in the inputs, so separate normalization also works
+if one starts with nonzero vectors.
+
+Each pair shares either its row or its column, and the other
+arguments are orthogonal unit vectors. Thus the two members form
+a contractive pencil by multilinearity and \(\nrm T_\sigma\le1\).
+Summing \eqref{eq:quad-pf} over the four pairs and allowing six
+for the unused matrix gives
+\[
+            \nrm T_\F^2\le4(p+4)+6 .
+\]
+This is \(46\) for \(p=6\) and \(50\) for \(p=7\). All six
+improved upper bounds coincide with the lower bound in
+\eqref{eq:quad-slice}. This completes the proof of \tref{thm:quads}.
+
+\section{A fixed dictionary of rank-one lines}\label{sec:menu}
+
+Consider the target set \(K=\{T:\nrm T_\F=1\}\) in the real Euclidean
+space of tensor coordinates. A strategy fixes a tuple \(x\) of unit
+factors and allows the scalar in
+\(S_x=\{rP(x):r\in\R\}\) to vary. Following Xu and Wang~\cite[Chapter~7, (26)]{mono},
+put
+\begin{align}
+ W_j&=\inf_{1\le |D|\le j}\ \max_{T\in K}\ \min_{x\in D}
+          \operatorname{dist}(T,S_x),\label{eq:menu}\\
+ \menu&=\max_{T\in K}\operatorname{dist}
+              \left(T,\overline{\bigcup_x S_x}\right).\notag
+\end{align}
+Here \(D\) is a finite set of unit tuples chosen before seeing the
+target. For each target one may choose a member of \(D\) and then a
+scalar. The rule permits a single selected line. Repetitions of a line
+have no effect. All assertions in this section use this particular
+dictionary. Changing the attainable sets or pooling several lines into
+one strategy can change the errors.
+
+\begin{theorem}[Budgets and their limit]\label{thm:menus}
+For every positive budget the infimum in \eqref{eq:menu} is attained.
+The errors decrease weakly to
+\[
+ \menu=\sqrt{1-\tau(\nn)^2}.
+\]
+When \(N>1\), one has \(W_j>\menu\) for every finite \(j\ge1\).
+For \(N=1\) all these errors are zero. Moreover
+\begin{equation}\label{eq:menu-threshold}
+ W_j=1\quad (1\le j<N),\qquad W_N=\sqrt{1-1/N}.
+\end{equation}
+Thus the smallest budget giving error strictly below one is \(N\).
+In particular \(\tau(\nn)^2>1/N\) if \(N>1\).
+\end{theorem}
+
+\begin{proof}
+Completing the square gives
+\[
+ \nrm{T-rP(x)}_\F^2=1-F_T(x)^2+(r-F_T(x))^2 .
+\]
+Taking the closure does not alter an infimum distance. Hence the
+unrestricted pointwise distance is \(\sqrt{1-\nrm T_\sigma^2}\).
+Maximizing proves the formula for \(\menu\). Monotonicity follows
+from the nested budgets. For any \(\varepsilon>0\), the relatively
+open sets where the distance to one of the lines is less than
+\(\menu+\varepsilon\) cover \(K\). A finite subcover proves convergence.
+
+To see attainment, represent a menu of at most \(j\) elements by a
+length-\(j\) tuple of strategies, allowing repetitions. The product of
+the factor spheres is compact, as is the space of those lists.
+The minimum of the \(j\) distances is jointly continuous in the list
+and \(T\) by the projection formula. Its maximum over the compact set
+\(K\) is continuous in the list and has a minimum. Removing repetitions
+recovers an admissible finite set.
+
+\smallskip
+\noindent\emph{Strictness.}
+Fix a finite menu and an extremizer \(T\in K\) with spectral norm
+\(\tau=\tau(\nn)\). Assume \(N>1\). Choose a mode of dimension at
+least two, permuting it to the front if necessary. We will preserve
+both norms of \(T\) and arrange that all menu contractions have
+absolute value strictly less than \(\tau\).
+
+Proceed through the menu. If the next contraction already has the
+desired strict inequality, leave the tensor unchanged. Otherwise write
+its value as \(q\), so \(|q|=\tau>0\). Denote the prescribed factor in
+the chosen mode by \(x\) and choose a unit \(y\perp x\). For real \(t\)
+put
+\[
+ c(t)=\frac{1-t^2}{1+t^2},\qquad s(t)=\frac{2t}{1+t^2}.
+\]
+Rotate the \(x,y\) plane by the matrix with first column
+\((c(t),s(t))\) and second column \((-s(t),c(t))\), fixing its
+orthogonal complement. Apply the adjoint of this rotation to each
+tensor fiber in the chosen mode. This preserves both norms. The
+contractions at parameters \(t\) and \(-t\) have sum \(2c(t)q\)
+by linearity in \(x\). For small enough \(0<t<1\), all earlier strict
+inequalities persist at both parameters by continuity. If the two
+new contractions both have absolute value \(\tau\), their sum belongs
+to \(\{-2q,0,2q\}\), impossible since \(0<c(t)<1\). At least one
+rotation gives the required next strict inequality. This proves the
+induction.
+
+The resulting tensor has distance strictly greater than \(\menu\) to
+each menu line. Apply this conclusion to an attaining menu to obtain
+the strict inequality for \(W_j\). The use of attainment here prevents
+loss of strictness on passage to the infimum. When \(N=1\), any line
+already fills the space.
+
+\smallskip
+\noindent\emph{The dimension threshold.}
+A unit vector perpendicular to fewer than \(N\) given lines
+exists by dimension. It proves the first equality in
+\eqref{eq:menu-threshold}. At budget \(N\), the coordinate lines give
+the upper bound because some squared coordinate of a unit target
+is at least \(1/N\).
+
+For the reverse inequality let \(u_1,\ldots,u_r\) be arbitrary unit
+generators of \(r\le N\) lines. If the map
+\(y\mapsto(\ip{y}{u_i})_{i=1}^r\) has a nonzero kernel, use a unit
+kernel vector. Otherwise \(r=N\) and the map is invertible. Let \(v_i\)
+be the inverse images of the coordinate vectors. Since
+\(\ip{v_i}{u_i}=1\), each \(\nrm{v_i}\ge1\). Starting at zero, choose
+the sign of each \(v_i\) so that adding it increases the squared
+length of the running sum by at least \(\nrm{v_i}^2\). This is possible
+by the parallelogram identity. The final sum has length at least
+\(\sqrt N\) and has inner products \(\pm1\) with all the \(u_i\).
+After normalization it has squared correlations at most \(1/N\).
+This proves the lower bound for arbitrary lines.
+When \(N>1\), comparison of \(\menu\) with \(W_N\) proves the last
+strict bound on the squared ratio.
+\end{proof}
+
+\subsection{A quantitative budget}
+
+An explicit menu can be formed from the boundaries of integer cubes.
+For a positive integer \(m\), let
+\[
+ B_m=\prod_{i=1}^d\left((2m+1)^{n_i}-(2m-1)^{n_i}\right),
+ \qquad H=2^d\sum_i(n_i-1).
+\]
+
+\begin{theorem}\label{thm:budget}
+For all \(j\ge B_m\),
+\[
+ 0\le W_j^2-\menu^2\le H/m^2 .
+\]
+\end{theorem}
+\begin{proof}
+In a mode of dimension \(p\), take all normalized integer vectors on
+the boundary of \([-m,m]^p\). The count before normalization is the
+difference of the counts in the cubes of radii \(m\) and \(m-1\).
+Taking all tuples costs at most \(B_m\) lines.
+
+Given a unit \(x\), put \(t=m/\nrm x_\infty\ge m\) and round \(tx\)
+coordinatewise to nearest integers, obtaining \(z\). At a largest
+coordinate in absolute value this is exact, and the other errors are
+at most \(1/2\). Thus \(z\) is on the stated boundary and
+\(\nrm{tx-z}^2\le(p-1)/4\). For \(v=z/\nrm z\) the triangle inequality
+and its reverse give
+\[
+ t\nrm{x-v}\le\nrm{tx-z}+\abs{\nrm z-t}\le2\nrm{tx-z}.
+\]
+The squared error in this factor is therefore at most \((p-1)/m^2\).
+
+Fix a unit target with spectral norm \(\sigma\le1\). Start at a
+maximizing tuple and replace the factors one at a time by their
+rounded directions. If the current factor \(u\) is replaced by \(v\),
+let \(e=\nrm{u-v}^2\) and also consider the reflected unit vector
+\(w=2\ip u v u-v\). We have \(v+w=(2-e)u\).
+With the other factors fixed, denote the contractions at \(u,v,w\)
+by \(f,a,b\). Then \(a+b+ef=2f\), so
+\[
+ 2|f|\le |a|+\sigma+e,\qquad
+ \sigma-|a|\le2(\sigma-|f|)+e .
+\]
+The initial deficit is zero. Iteration and \(\sigma+|a|\le2\)
+bound the final loss in squared contraction by \(2^d\sum_i e_i\).
+The projection formula now bounds the squared error of this fixed
+menu at every target by \(1-\tau(\nn)^2+H/m^2\).
+\end{proof}
+
+For format \((2,2,2)\), the values are \(W_7=1\),
+\(W_8=\sqrt{7/8}\) and \(\menu=\sqrt{3/4}\). Taking \(m=16\) gives
+\(B_m=2\,097\,152\) and a squared excess at most \(3/32\).
+The count is an upper budget supplied by the construction. It allows
+different tuples to determine the same line.
+
+\section{An exact finite rule for every format}\label{sec:selection}
+
+The dimension criteria above concern equality in particular norm
+bounds. We now give a separate way to determine \(\tau\) from the
+dimensions without assuming equality in any such bound. It uses a
+finite family of univariate integer polynomials and exact operations
+on real algebraic numbers. The same polynomials provide one
+of the isolating intervals in \sref{sec:arith}.
+
+\subsection{A closed upper ray}
+
+Introduce one variable \(t\), tensor entries \(T_b\), and factor
+coordinates \(x_{ij}\). Define the integer polynomials
+\[
+ P_0=\sum_b T_b^2-1,\qquad
+ P_i=\sum_j x_{ij}^2-1\quad(1\le i\le d),\qquad
+ Q=F_T(x)^2-t .
+\]
+Here \(T_b\) are indeterminates in \(F_T\). The threshold assertion is
+\begin{equation}\label{eq:cut}
+ \mathcal C(t)\quad\Longleftrightarrow\quad
+ \exists T\ \left[
+ P_0=0\ \wedge\
+ \forall x\left(\left(\bigwedge_{i=1}^d P_i=0\right)\Rightarrow Q\le0\right)
+ \right].
+\end{equation}
+By the two attained extrema in \eqref{eq:ratio},
+\begin{equation}\label{eq:ray}
+ \mathcal C(t)\quad\Longleftrightarrow\quad \tau(\nn)^2\le t
+ \qquad(t\in\R).
+\end{equation}
+Indeed any witness to \eqref{eq:cut} bounds the squared maximum
+contraction by \(t\). Conversely a unit minimizer works for all \(t\)
+in the displayed ray, including the endpoint.
+
+\subsection{A finite projection of signs}\label{sec:guards}
+
+For a formula evaluated on a tuple of real variables, a finite family
+of polynomials will be called a \emph{guard family} if the signs of
+its members determine the truth of the formula. Zero is a separate
+sign. Atoms in \eqref{eq:cut} have singleton guard families. Boolean
+combinations use the union of the families involved. We specify
+how to project a family when one variable is quantified. This uses
+derivatives and pseudo-division, as in the H\"ormander sign-table
+method described by McLaughlin and Harrison~\cite[\S\S3.1--3.3]{mclh}.
+
+Regard this variable as \(X\), with coefficient ring \(R\) the integer
+polynomial ring in the other variables. For a finite
+\(B\subset R[X]\) we will produce \(\Pi(B)\subset R\) with the following
+property. Whenever two real specializations \(\xi,\eta\) agree in sign
+on \(\Pi(B)\), for every real \(a\) there is a real \(b\) with
+\begin{equation}\label{eq:match}
+ \sgn f_\xi(a)=\sgn f_\eta(b)\quad(f\in B).
+\end{equation}
+The subscripts mean coefficient specialization. The converse transfer
+follows by interchanging \(\xi,\eta\).
+
+Use degree zero for the zero polynomial in the recursion and write
+\(\ell(f)\) for the leading coefficient, with \(\ell(0)=0\). Define
+\[
+ \operatorname{sh}(f)=f-\ell(f)X^{\deg f},\qquad
+ \mathcal T(f)=\{\operatorname{sh}^{\,i}(f):0\le i\le\deg f\}.
+\]
+Collect the leading coefficients of all these truncations in
+\[
+ H(B)=\bigcup_{f\in B}\{\ell(g):g\in\mathcal T(f)\}.
+\]
+Let \(\operatorname{pad}(B)\) consist of zero, the members of \(B\)
+and all their formal derivatives through their degrees. We always
+start the recursion by padding.
+
+For \(\deg g>0\) compute \(r(P,g)\) by starting at \(h=P\) and
+performing the replacement
+\begin{equation}\label{eq:prem}
+ h\longleftarrow \ell(g)h-\ell(h)X^{\deg h-\deg g}g
+ \quad\text{while }\deg h\ge\deg g .
+\end{equation}
+The degree drops each time. After \(b\) steps the result has smaller
+degree than \(g\) and, at every root \(z\) of \(g_\xi\), satisfies
+\begin{equation}\label{eq:prem-value}
+ r(P,g)_\xi(z)=\xi(\ell(g))^b P_\xi(z).
+\end{equation}
+For constant \(g\) set \(r(P,g)=0\).
+The exponent and the remainder depend on the formal polynomials, so
+the same exponent works after every specialization.
+
+For a padded family \(S\) of positive maximum degree \(h\), let
+\(S_h=\{P\in S:\deg P=h\}\). For each \(P\in S_h\), set
+\begin{align*}
+ B_P&=S\setminus\{P\},\\
+ R_P&=B_P\cup\{\operatorname{sh}(P)\}
+       \cup\{r(P,g):f\in B_P,\ g\in\mathcal T(f)\},\\
+ S_P&=\operatorname{pad}(R_P).
+\end{align*}
+The recursion on padded families is
+\begin{equation}\label{eq:recursion}
+ \mathcal P(S)=
+ \begin{cases}
+  \{f(0):f\in S\} & \text{if all degrees are zero},\\
+  H(S)\ \cup\ \displaystyle\bigcup_{P\in S_h}\mathcal P(S_P)
+        & \text{otherwise}.
+ \end{cases}
+\end{equation}
+Use \(\Pi(B)=\mathcal P(\operatorname{pad}(B))\).
+All new polynomials in \(R_P\setminus B_P\) have degree below \(h\).
+Padding introduces no new polynomial of degree \(h>0\). Thus the pair
+consisting of the maximum degree and the number of polynomials of
+that degree decreases lexicographically. The union over all possible
+pivots specifies a single finite construction.
+
+\begin{lemma}[Sign intervals]\label{lem:interval}
+Let \(B\) be a finite derivative-closed family of real univariate
+polynomials. Suppose that for every \(f\in B\) the sign at \(b\)
+equals the sign at \(a\) or else \(f(b)=0\). At every point strictly
+between \(a\) and \(b\) the entire sign vector equals that at \(a\).
+In particular each set realizing a fixed sign vector is an interval
+or a singleton whenever it is nonempty.
+\end{lemma}
+\begin{proof}
+Induct on the degree of each \(f\). Constants cause no difficulty.
+The derivative has constant sign on the open segment by induction.
+The mean value theorem makes \(f\) either constant or strictly
+monotone there, also controlling its values relative to the endpoints.
+In the latter case each interior value lies strictly between the two
+endpoint values, which implies the asserted sign. When both endpoint
+values are zero, monotonicity forces constancy. This proves the claim
+in either orientation of the segment.
+\end{proof}
+
+\begin{proposition}[Sign lifting]\label{prop:lift}
+The family \(\Pi(B)\) in \eqref{eq:recursion} has property
+\eqref{eq:match}.
+\end{proposition}
+\begin{proof}
+It suffices to prove the claim for a padded family \(S\).
+The degree-zero assertion follows directly. In the other case
+choose any pivot \(P\) of maximum degree \(h\), put \(B_0=B_P\),
+and use the induction hypothesis for \(S_P\). In particular the signs
+of all polynomials in \(R_P\) can be transferred together.
+The family \(B_0\) is derivative-closed and contains \(P'\).
+Indeed a derivative of positive degree \(h\) cannot arise from a
+member of \(S\) of degree at most \(h\).
+
+The tests \(H(S)\) resolve every drop of degree. For each \(f\in S\),
+either both specializations vanish identically or there is a common
+truncation \(g\in\mathcal T(f)\) with
+\(g_\xi=f_\xi,\ g_\eta=f_\eta\) and nonzero leading coefficients of
+the same sign. This follows by dropping formal leading terms while
+their coefficients vanish. In particular, at each end of the real
+line the signs of the two specialized families agree sufficiently
+far out. If \(\xi(\ell(P))=0\), then also \(\eta(\ell(P))=0\), and
+the shortened pivot in \(R_P\) already transfers its sign. We may
+therefore assume that \(P_\xi\) has degree \(h>0\), so its derivative
+is not identically zero.
+
+Call a point \(a\) a boundary point if it is a root of some
+\(f_\xi\) with \(f\in B_0\) and \(f_\xi\) nonzero as a polynomial.
+At such a point transfer the signs of \(R_P\) to \(b\).
+Then \(f_\eta(b)=0\). Its common truncation \(g\) has positive
+degree, since a nonzero constant has no root. Apply
+\eqref{eq:prem-value} to the two roots and the same remainder in
+\(R_P\). The powers of the surviving leading coefficients are nonzero
+and have matching signs. Cancelling their signs transfers the sign
+of \(P\) as well.
+
+Here is the interior step, which explains the role of real sign
+lifting in the construction. Fix \(a\) where
+\(\varepsilon P_\xi(a)>0\) for \(\varepsilon\in\{-1,1\}\).
+Consider all real \(u\) where each \(B_0\)-sign at \(a\) is either
+preserved or replaced by zero. This is a closed set, because a zero
+at \(a\) must remain zero. Intersect it with a large closed interval
+containing \(a\) in its interior and having both endpoints far enough
+out for the matching signs above. Maximize \(\varepsilon P_\xi\)
+on this compact set. A maximizer \(u\) is a boundary point or an
+interval endpoint. Otherwise it lies in an open neighborhood of
+unchanged signs, so \(P'_\xi(u)=0\), making it a boundary point after
+all.
+
+The full sign vector at \(u\), including the strict pivot sign,
+can be transferred to \(v\) by the boundary argument or the end
+signs. Also transfer the \(B_0\)-sign vector at \(a\) to some \(b\)
+by induction. At \(v\), the \(B_0\)-signs agree with those at \(b\)
+or become zero. If \(b=v\) we are done. Otherwise \lref{lem:interval}
+on the second specialization shows that every interior point between
+\(b\) and \(v\) has the signs of \(b\). Points sufficiently close to
+\(v\) retain the strict pivot sign by continuity.
+
+Finally, if \(P_\xi(a)=0\) away from the boundary, \(P'_\xi(a)\ne0\).
+Points arbitrarily close to \(a\) realize each strict pivot sign
+without changing the \(B_0\)-signs. Transfer both strict signs by the
+preceding step. The intermediate value theorem gives a zero between
+the two transferred points, and \lref{lem:interval} preserves all
+\(B_0\)-signs there. This proves the induction.
+\end{proof}
+
+\subsection{Evaluating the finite tests}
+
+A test consists of its guard family and a rule that evaluates it at
+a point. We require that matching guard signs give the same truth
+value. This holds for the initial comparisons and is preserved under
+the Boolean operations already described.
+
+For a real assignment to the other variables, specialize the guards
+\(B\) of the test to be quantified. Let \(Z\) be the union of the
+distinct real roots of the resulting nonzero univariate polynomials.
+Define
+\begin{equation}\label{eq:samples}
+ \mathcal S(Z)=\{0\}\cup Z\cup\{z-1,z+1:z\in Z\}
+              \cup\{(z+w)/2:z,w\in Z\}.
+\end{equation}
+Every sign vector attained on the real line is attained on this finite
+set. Roots are included. Between successive distinct roots the signs
+are constant, and the indicated midpoints include a sample of each
+bounded interval. The two unbounded intervals each have a sample
+one unit beyond the extreme root. If \(Z\) is empty use zero.
+
+For an existential quantifier over \(X\), replace the guards by
+\(\Pi(B)\) and accept when at least one point in \(\mathcal S(Z)\)
+passes the child test. This has the same truth value as quantification
+over the whole line by \eqref{eq:samples}. It also depends only on
+the new guard signs. Indeed, Proposition~\ref{prop:lift} transfers
+every child sign vector between any two assignments with matching new
+signs, in both directions. A universal quantifier is implemented by
+negating, applying the existential rule, then negating again. In
+particular the sample set at each step is formed from the specialized
+\emph{child} guards.
+
+Starting with the implication in \eqref{eq:cut}, eliminate all the
+factor coordinates universally. Conjoin \(P_0=0\), then eliminate
+all tensor coordinates existentially. One may use any fixed ordering
+inside each block, provided the child tests are evaluated in the
+corresponding reverse construction order. Let \(\mathcal A_{\nn}(t)\)
+denote the resulting finite truth test. The guard polynomials now
+depend only on \(t\). Equivalently, one can retain all coordinate
+labels and set every label other than \(t\) to zero at the end. Let
+\(\mathcal G_{\nn}\subset\Z[t]\) be this univariate family, and put
+\begin{equation}\label{eq:pool}
+ \Zset_{\nn}=\bigcup_{g\in\mathcal G_{\nn},\ g\ne0}
+             \{s\in\R:g(s)=0\}.
+\end{equation}
+
+\begin{theorem}[First accepted root]\label{thm:first}
+The set \(\Zset_{\nn}\) is finite and contains \(\tau(\nn)^2\).
+The exact ratio is
+\begin{equation}\label{eq:first}
+ \tau(\nn)=
+ \sqrt{\min\{s\in\Zset_{\nn}:\mathcal A_{\nn}(s)\}} .
+\end{equation}
+In particular a nonzero integer polynomial in the specified family
+vanishes at the squared ratio.
+\end{theorem}
+\begin{proof}
+The preceding induction proves that the test accepts exactly the
+closed ray \eqref{eq:ray}. If its endpoint were outside
+\(\Zset_{\nn}\), every nonzero guard would have a fixed sign in some
+neighborhood of the endpoint. The identically zero guards cannot
+change sign either. Finiteness gives one neighborhood on which the
+test is constant, contradicting rejection immediately to the left.
+Since the endpoint itself is accepted, it is the least accepted root.
+\end{proof}
+
+The guard construction uses finite integer polynomial arithmetic.
+For the test at a root, successive specializations may have real
+algebraic coefficients. Their roots and all affine sample points are
+again real algebraic. Thus ordinary exact real algebraic arithmetic,
+ordering and univariate real root isolation suffice to implement the
+rule \cite{bpr}. One should distinguish this statement about the
+operations required from the proof of the identities in Lean, where
+the finite root sets are mathematical objects.
+
+\section{A rational grid selecting the same root}\label{sec:grid}
+
+A second rule uses the same polynomial family and its univariate
+root set \eqref{eq:pool}. After these roots are available it replaces
+the nested evaluation of \(\mathcal A_{\nn}\) by a single finite
+rational minimax computation.
+
+For an integer \(K\ge1\) take nonzero integer tensors \(A\) with
+\(|A_b|\le K\), and tuples \(y\) of integer vectors with each
+\(y_i\ne0\) and \(|y_{ij}|\le K\). Define
+\begin{equation}\label{eq:grid}
+ g_K=
+ \min_A\max_y\frac{F_A(y)^2}
+   {(\sum_b A_b^2)\prod_i(\sum_j y_{ij}^2)}\ \in\Q,\qquad
+ C_{\nn}=2N\left(N+1+\sum_i(n_i+1)\right).
+\end{equation}
+All denominators are positive. There are \((2K+1)^N-1\) tensors
+and \(\prod_i((2K+1)^{n_i}-1)\) tuples. The score is the squared
+contraction after normalizing the tensor and each factor.
+Coordinate tuples detect a nonzero entry, so \(0<g_K\le1\).
+
+\begin{lemma}[Integer directions]\label{lem:round}
+For every unit \(x\in\R^m\) there is a nonzero integer vector \(z\)
+with entries in \([-K,K]\) such that
+\[
+ \left\|\frac{z}{\nrm z}-x\right\|_\infty\le\frac{m+1}{K}.
+\]
+\end{lemma}
+\begin{proof}
+Take \(z_i=\sgn(x_i)\lceil K|x_i|\rceil\), leaving zero fixed.
+Then \(K|x_i|\le |z_i|\le K\), \(|z_i-Kx_i|\le1\) and
+\(0\le z_i^2-K^2x_i^2\le2K\) by factoring the difference of squares.
+With \(s=\nrm z\) we obtain
+\(K^2\le s^2\le K^2+2mK\le(K+m)^2\).
+For \(u=z/s\), use
+\(K(u_i-x_i)=(K-s)u_i+z_i-Kx_i\) and \(|u_i|\le1\).
+\end{proof}
+
+\begin{proposition}[Certified grid error]\label{prop:grid}
+For each \(K\ge1\),
+\begin{equation}\label{eq:error}
+ \abs{g_K-\tau(\nn)^2}\le C_{\nn}/K .
+\end{equation}
+\end{proposition}
+\begin{proof}
+For real factors of absolute value at most one, telescoping
+one factor at a time gives
+\[
+ \left|\prod_i u_i-\prod_i v_i\right|\le\sum_i |u_i-v_i|.
+\]
+Apply \lref{lem:round} to a unit tensor, viewed as an \(N\)-vector,
+and to each of its unit inputs. Every one of the \(N\) summands
+in its contraction changes by at most
+\((N+1+\sum_i(n_i+1))/K\).
+Both contractions lie in \([-1,1]\), so the squared values differ by
+at most \(C_{\nn}/K\). This also holds if some of the arguments are
+kept fixed.
+
+For the upper estimate, round a true unit minimizer and test it at
+a maximizing grid tuple for that rounded tensor. Keeping this tuple
+fixed, the original minimizer gives squared contraction at most
+\(\tau(\nn)^2\). For the lower estimate, normalize a minimizing grid
+tensor and choose a maximizing continuous unit tuple for it.
+This gives squared contraction at least \(\tau(\nn)^2\).
+Rounding that tuple with the tensor fixed gives a grid score bounded
+above by \(g_K\). The two inequalities prove \eqref{eq:error}.
+\end{proof}
+
+To select a single root, abbreviate \(\Zset_{\nn}\) to \(Z\) and set
+\begin{align}
+ \lambda&=\min\bigl(\{1\}\cup\{|u-v|:u,v\in Z,\ u\ne v\}\bigr),
+ &\delta&=\frac{1}{\lfloor1/\lambda\rfloor+1},\label{eq:spacing}\\
+ K_*&=\lfloor 2C_{\nn}/\delta\rfloor+1,
+ &I_*&=[g_{K_*}-C_{\nn}/K_*,\,g_{K_*}+C_{\nn}/K_*].\label{eq:isolate}
+\end{align}
+The added value one handles a singleton root set. Since \(Z\) is
+finite, \(\lambda>0\) and \(0<\delta\le\lambda\). The interval has
+rational endpoints. One can replace \(\delta\) by any certified positive
+rational lower bound on the distance between distinct roots.
+
+\begin{theorem}[Rational isolation]\label{thm:grid}
+For every format,
+\[
+ Z\cap I_*=\{\tau(\nn)^2\},\qquad
+ \tau(\nn)=\sqrt{\sum_{s\in Z\cap I_*}s}.
+\]
+The selected squared ratio is also the unique root in \(Z\) nearest
+to \(g_{K_*}\).
+\end{theorem}
+\begin{proof}
+By \tref{thm:first} the desired point belongs to \(Z\).
+Proposition~\ref{prop:grid} puts it in the interval. The length
+\(2C_{\nn}/K_*<\delta\) excludes any second distinct root.
+For another root \(s\), the triangle inequality gives
+\[
+ |s-g_{K_*}|\ge\delta-C_{\nn}/K_*>
+ C_{\nn}/K_*\ge|\tau(\nn)^2-g_{K_*}|.
+\]
+Taking the nonnegative square root gives the result.
+\end{proof}
+
+Only the evaluation stage of this second rule dispenses with lifting
+through the child tests. The proof that the desired root belongs to
+\(Z\) still uses sign lifting. Neither root multiplicities nor extraneous
+roots affect the argument. The counts below \eqref{eq:grid} also show
+why this finite determination alone gives no useful general claim of
+computational efficiency.
+
+\section{Integer coefficients and a positive rational interval}\label{sec:arith}
+
+The construction in this section computes the data in
+\tref{thm:exact} without ordering any algebraic numbers or finding
+any real roots. One version uses the guard polynomials themselves.
+A second version uses only bounds on their sizes. We give explicit
+recurrences for the second version because it is the general branch
+of the executable definition \code{solve}. All integers in the
+algorithm are mathematical integers, with no limit on their sizes.
+
+\subsection{Separation by projection}\label{sec:spacing}
+
+For a finite family $\mathcal B\subset\Z[Z]$ put
+\[
+ h(\mathcal B)=1+
+ \max\bigl(\{0\}\cup\{|[Z^i]b|: b\in\mathcal B,\ 0\le i<\deg b\}\bigr).
+\]
+If a subset of $\R$ is finite and determined by the signs of
+$\mathcal B$, every member is a root of a nonzero polynomial in
+$\mathcal B$. Otherwise local constancy of the signs would give
+an interval of members. A root $z$ of a nonzero member therefore
+satisfies $|z|<h(\mathcal B)$, by the Cauchy bound and the fact
+that a nonzero integer leading coefficient has magnitude at least
+one. If all lower coefficients vanish, the only possible root is zero.
+Otherwise the bound is at least two. For $|z|>1$ divide through by
+the leading power and use the strict geometric bound on the finite
+sum of lower powers.
+
+For a nonzero $P\in\Z[X]$, use the two eliminations of
+\sref{sec:guards} on
+\begin{equation}\label{eq:gap-system}
+      \exists x,y\quad P(x)=P(y)=0,\qquad Z(x-y)=1 .
+\end{equation}
+Let $\mathcal B_P$ be the resulting univariate guard family. The
+accepted set is finite. In particular, any two distinct real roots
+$x,y$ of $P$ satisfy
+\begin{equation}\label{eq:gap-P}
+               |x-y|>1/h(\mathcal B_P).
+\end{equation}
+An empty accepted set causes no difficulty.
+
+For the implementation \code{Isolation.tr19}, order the factor
+coordinates by mode and then coordinate, and the tensor entries
+lexicographically by multi-index. Process each list from the end
+to the beginning, with the factor block first. In \eqref{eq:gap-system}
+eliminate $y$ before $x$. Take $G$ to be the product of all nonzero
+members of $\mathcal G_{\nn}$ in \eqref{eq:pool}. Set $P=XG$ so that zero is
+among the reference roots. Put $\delta=1/h(\mathcal B_P)$ and
+\begin{equation}\label{eq:finalbox}
+    K=\left\lfloor\frac{2C_{\nn}}{\delta}\right\rfloor+1,\qquad
+    L=g_K-\frac{\delta}{2},\qquad U=g_K+\frac{\delta}{2}.
+\end{equation}
+Then $G$ has precisely one distinct real root in $[L,U]$, namely
+$s=\tau(\nn)^2$. Indeed \tref{thm:first} gives $G(s)=0$, and
+\eqref{eq:error} puts $s$ in the interior. The width $\delta$
+excludes a second root by \eqref{eq:gap-P}. Applying the same gap
+to $s$ and zero gives $s>\delta$, hence $L>0$. The root may have
+multiplicity. None of these steps requires simplicity.
+
+\subsection{A dimension bound for the coefficient lists}\label{sec:boxes}
+
+Here are the recurrences for computing an alternative equation
+using just the side lengths. They overestimate both the number and
+the sizes of the polynomials considerably. We include the proof of
+the estimates to specify a stopping rule independent of any unknown
+quantity in the optimization.
+
+An integer polynomial in any number of variables has \emph{cost at
+most $b$} if it has an expression with the following inductive
+bounds. A variable costs zero and an integer constant $m$ costs
+$|m|$. Addition, subtraction and multiplication cost one plus the
+maximum of the input costs. A family has bound $b$ if it has at
+most $b$ members, each of cost at most $b$. For univariate rows with
+polynomial coefficients a row bound $b$ means at most $b$ rows,
+degree at most $b$ and coefficient costs at most $b$.
+
+\paragraph{Isolating a variable.}
+Put
+\begin{equation}\label{eq:split}
+   S(0)=1,\qquad
+   S(j+1)=\max\{3u+2,(2u+1)u^2\},\qquad u=S(j).
+\end{equation}
+From a family of bound $b$, writing the polynomials in one
+indeterminate gives row bound $S(b)$. Restricting to one coordinate
+axis gives degree and absolute integer coefficients at most $S(b)$.
+To prove both assertions use induction on expressions. The bound
+dominates $b$ and covers the leaves. With input bound $u$ a product
+has degree at most $2u$. Each coefficient is a sum of at most
+$2u+1$ products. Its cost is at most $u+1+(2u+1)$ and on an axis
+its magnitude is at most $(2u+1)u^2$. The same bounds cover a sum
+or difference.
+
+\paragraph{Eliminating a variable.}
+Use the auxiliary functions
+\[
+\begin{aligned}
+ H(b)&=b(b+1),              & A(b)&=\max\{H(b)+1,2b\},\\
+ R(b)&=\max\{b+H(b)+1,3b\},& J(b)&=A(R(b)).
+\end{aligned}
+\]
+Here $H(b)$ is a numerical bound for the leading coefficients
+collected in $H(B)$ of \sref{sec:guards}. Each row gives at most
+$b+1$ truncations, and they do not increase the coefficient costs.
+Padding adds zero and at most $b+1$ derivatives per row counting
+the row itself. Each differentiation costs at most one more, since
+the multiplier is an integer of size at most $b$. Thus $A(b)$
+bounds a padded family in the row sense. A single replacement in
+\eqref{eq:prem} forms two coefficient products and a subtraction,
+raising the cost by at most two. At most $b$ replacements occur in
+any one division. For each pivot the unpadded child therefore has
+bound $R(b)$, allowing one extra shortened row and at most $H(b)$
+remainders. After padding, the bound is $J(b)$.
+
+For a function $f$ of a natural argument define
+\[
+\begin{aligned}
+ U_f(0,b)&=f(b),\\
+ U_f(k+1,b)&=\max\{f(b),H(b)+b\,U_f(k,J(b))\},\\
+ D_0(b)&=b,\qquad
+ D_{h+1}(b)=\max\{b,U_{D_h}(b,b)\},\\
+ \Phi(b)&=D_b(A(b)).
+\end{aligned}
+\]
+The parameter $k$ bounds how many pivots can still be removed at
+the present degree. Each child loses at least one such pivot. At
+most $b$ children are taken in the union. The first term in the
+maximum defining $U_f$ allows the degree to drop immediately.
+The case of no positive degree takes just the constant coefficients.
+Induction on the degree and then on $k$ shows that $\Phi(b)$ is
+a family bound after one projection of rows of bound $b$. Indeed
+one pads once, and has at most $b$ degree levels, with at most
+the current row bound many pivots at the start of each level.
+The $b$ term in $D_{h+1}$ also covers constant families.
+
+\paragraph{Applying the two blocks.}
+Set $l=\sum_i n_i$ and $a=N+l+d+6$. Define
+\begin{equation}\label{eq:rec-values}
+ \begin{aligned}
+ V(0,b)&=b, &V(j+1,b)&=\Phi(S(V(j,b))),\\
+ B&=1+S\bigl(V(N,a+V(l,2a))\bigr),&
+ H_*&=1+S\bigl(V(2,4B+11)\bigr).
+ \end{aligned}
+\end{equation}
+The guards for the unit inputs in \eqref{eq:cut} have bound $a$,
+as does the squared contraction test. Each of the $N$ monomials
+of the contraction is a product of $d+1$ variables. Their sum
+followed by a square and a subtraction fits the stated cost.
+The guard for the tensor sphere has bound $a$ as well. A union
+can always use the sum of the bounds. Eliminating $l$ factor
+coordinates, adjoining the sphere guard and eliminating $N$ tensor
+entries gives the expression inside the last split for $B$.
+Consequently $\mathcal G_{\nn}$ contains a nonzero polynomial of
+degree and coefficient magnitudes at most $B$ vanishing at $s$.
+
+Let $\mathcal P_B$ consist of all nonzero integer polynomials of
+degree at most $B$ and coefficient magnitudes at most $B$. For
+any $p,q\in\mathcal P_B$ the two equations for $P=pq$ in
+\eqref{eq:gap-system} have cost at most $2B+4$ each. In fact $x^i$
+costs at most $i+1$, multiplying by a coefficient costs at most
+one more, and there are at most $B+1$ summands in $p$ or $q$.
+The inverse-difference equation costs at most three. Thus $4B+11$
+bounds the family. Projecting twice and applying the axis bound
+gives $h(\mathcal B_{pq})\le H_*$. By \eqref{eq:gap-P}, every pair
+of distinct real roots from the entire box is separated by more
+than $1/H_*$.
+
+\subsection{The output rule}\label{sec:output}
+
+\begin{proof}[Proof of \tref{thm:exact}]
+In the general case output
+\[
+          P_{\nn}(X)=\prod_{p\in\mathcal P_B}p(X)
+\]
+and the two rationals in \eqref{eq:finalbox} with $\delta=1/H_*$.
+List all words of length $B+1$ over the integers from $-B$ to $B$,
+omit the all-zero word and convolve the coefficient lists in
+increasing order of exponent. The product is nonzero. It has $s$
+as a root, and also has zero as a root because $B\ge1$. The same
+interval argument as above gives positivity, strict inclusion and
+uniqueness. Since $\sqrt s=\tau(\nn)$, normalization in
+\eqref{eq:energy} yields the sharp inequality and an attaining
+tensor.
+
+Whenever the formulas of the preceding sections certify $M(\nn)=m$
+for a positive integer $m$, one may output $mX-1$ and the endpoints
+$1/(2m),2/m$. The implementation tries such tests first. It uses
+the dimension bound when an output mode can hold an entire product
+basis, the three- and four-mode tests, the odd-square criterion with
+prefix tests, and extensions across one more mode. An unsuccessful
+test carries no implication about the optimum. The general branch
+works without any of these tests.
+\end{proof}
+
+\paragraph{Size of the computation.}
+The formula with projected guards usually avoids many irrelevant
+factors of $P_{\nn}$. Both procedures can be very costly.
+For $(5,5,5,5)$ the general coefficient list construction begins
+with $S(1310)$. Since $S(j+1)\ge2S(j)^3$, this single number
+already takes more than $10^{600}$ bits to write in binary.
+Even the grid with $K=1$ has $3^{625}-1$ nonzero tensor candidates.
+We do not evaluate this branch in the examples. In contrast, the
+direct computation for $(5,5,5)$ uses the count $19$, and returns
+$19X-1$ with isolating interval $[1/38,2/19]$.
+
+\section{Formal statements and reproduction}\label{sec:verification}
+
+The \href{https://github.com/nuodeng33/open-math-lean-studies/tree/92d1e60703e638c4e5b4d7116225c2938e44863c/TensorFrontiers/Lean}{Lean 4.37.1 development}
+is grouped under \code{TensorFrontiers.TR19}, with shared elimination
+lemmas in \code{TensorFrontiers.Exact}. We omit the common namespace
+prefix in most of the names below. The norms in \eqref{eq:ratio}
+are over $\R$. The library often acts on row vectors, transposing
+the matrices relative to the column convention in \sref{sec:energy}.
+
+\paragraph{What the answer computes.}
+For a list of dimensions, \code{solve} returns a list of integers
+and two rationals. It tries \code{Effective.dispatch} and uses
+\code{Effective.arithmetic} if that returns no value.
+The conclusion of \code{solve_correct} states nonvanishing of
+the polynomial, strict positivity of the lower endpoint, strict
+containment and uniqueness. The theorem \code{answer} identifies
+the nonnegative square root both as the least ratio and as the
+greatest valid constant. In \code{entrywise} the test on the
+coefficient list uses Horner evaluation. For every tensor there
+exist normalized inputs attaining at least the claimed lower bound
+on absolute contraction. Conversely one fixed Frobenius-unit tensor
+satisfies the reverse inequality at every unit tuple and attains
+equality at some tuple. In particular the input witnesses may depend
+on the tensor in the lower bound, and the extremal tensor in the
+upper bound is independent of the input tuple.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.46\linewidth}p{.49\linewidth}@{}}
+\toprule
+Result & Lean declaration\\
+\midrule
+Complete coordinate statement & \code{entrywise}\\
+Projection with size bounds & \code{Effective.project_bound}\\
+Root in the coefficient box & \code{Effective.ratio_root}\\
+Separation across the box & \code{Effective.separated}\\
+Construction of the full output & \code{Effective.enumerate_correct}\\
+Equation from projected guards & \code{Isolation.tr19}\\
+Certified direct tests & \code{Effective.dispatch_sound}\\
+Zero-XOR construction & \code{Xor.available}, \code{Xor.coordinate_sq}\\
+Three-mode formula & \code{Small.exact_xor}\\
+Residue tests & \code{Small.arithmetic_xor}, \code{Small.periodic}\\
+Simultaneous zero test & \code{Hopf.Many.zero_property}\\
+Four-mode table & \code{Xor.table}\\
+Odd square slices & \code{tau_odd_sharp_iff}\\
+Arbitrary prefixes & \code{tau_odd_reduction_iff}\\
+Finite sets of product lines & \code{competition}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Threshold and normal forms.}
+The declarations \code{spectral_isGreatest} and \code{tau_isLeast}
+prove attainment on the stated domains. The equivalence
+\code{cut_iff} includes equality at the endpoint.
+The rotation proof is \code{Square.weight_le_odd} and its equality step
+is \code{Square.exists_full_slice}. The frame argument and the binary
+plane restriction lead to \code{Rigidity.common_axis}.
+The statement \code{Rigidity.normal_forms} concerns the defect for all
+directions in the transverse space, including the linear isometry in
+\eqref{eq:moving}. Restriction and completion give
+\code{Rigidity.sharp_requires_neighbor}.
+The divisibility proof is \code{Clifford.dimension} and the existence
+theorem is \code{orthMul_of_hrAdmissible}.
+The precise equivalences are \code{tau_odd_iff_neighbor} for
+divisibility and \code{tau_odd_sharp_iff} for the numerical criterion.
+The strict complement is \code{tau_odd_strict}.
+
+\paragraph{Use of the binary-mode theorem.}
+The family \code{StructureCompetition.BinaryMode} treats binary
+inputs as maps out of a tensor product. The bridge
+\code{Rigidity.plane} puts the transverse slice first and the full
+slice second. It identifies the plane energy and verifies the
+spectral bound before using \code{odd_energy_le} and
+\code{odd_classification}. The lemmas \code{zero_product} and
+\code{defect_identity} locate a kernel vector in the first slice.
+The theorem \code{exceptional_slices} then gives the partial complex
+structure in \eqref{eq:partial}. The lemma \code{saturated_inner}
+supplies \eqref{eq:saturation}. No local-minimum classification,
+descent estimate or stability theorem is required for this implication.
+
+\paragraph{Higher orders and Chapter 7.}
+Both lifted norms are determined for every starting tensor by
+\code{Extension.frobSq_lift} and \code{Extension.spectral_lift}.
+Theorems \code{tau_extension_at} and \code{tau_prepend_many} permit
+an arbitrary target mode and repeated extensions.
+
+The menu development uses the definitions of
+\code{StructureCompetition.Basic}. The proof of
+\code{Menu.tendsto_W} directly invokes \code{tendsto_W_atTop} from
+\code{StructureCompetition.MenuError}.
+Theorems on attainment, strict avoidance, the dimension threshold
+and the quantitative bound include \code{Menu.W_attained},
+\code{Menu.W_inf_lt_W}, \code{Menu.W_size} and \code{Menu.W_sq_error},
+respectively. The strategy family is the one in \sref{sec:menu}.
+Theorems on changing the presentation of a computation are unnecessary.
+
+\paragraph{Real sign lifting and the two selectors.}
+The companion real projection library provides derivative-closed
+sign intervals, compatible boundary signs, specialization by truncations
+and the lifting lemma
+\code{StructureCompetition.RealProjection.Control.lift}.
+The proof of \code{Exact.restore} uses that lemma after transferring
+pivot signs at boundary points via fixed pseudo-remainders.
+The recursion in \eqref{eq:recursion} is specified by
+\code{Exact.projectOut}, with correctness \code{Exact.projectOut_spec}.
+An existence assertion for a family of projected signs alone would
+leave the list of univariate polynomials unspecified.
+
+The declarations \code{table_iff}, \code{exact_ratio} and
+\code{polynomial_certificate} express the finite test and its endpoint
+property. The rational computation is \code{gK}. Its estimate
+\code{grid_error} and root separation give \code{isolated_singleton},
+\code{exact_grid} and \code{selectors_agree}. The real root sets
+in those selectors are
+mathematical objects. The construction of $\mathcal P_B$ in
+\sref{sec:arith} avoids these objects in the data returned by
+\code{solve}.
+
+\paragraph{Verification and examples.}
+Use the source archive or the
+\href{https://github.com/nuodeng33/open-math-lean-studies/tree/af7604dce5aae054518df6bce046b079e877c9d4}{repository at the verification revision},
+including the sibling \code{StructureCompetition/Lean}.
+With Python 3.11 or later and the pinned Lean toolchain, run
+\begin{verbatim}
+    cd TensorFrontiers/Lean
+    lake exe cache get
+    python3 -B verify.py --fresh
+\end{verbatim}
+The verifier builds the local closure from source with
+\code{--trust=0}, using cached external libraries. It audits
+the declarations and replays all local modules through Lean's
+kernel. The last flag also replays the complete imports from an
+empty environment. The
+\href{https://github.com/nuodeng33/open-math-lean-studies/tree/af7604dce5aae054518df6bce046b079e877c9d4/TensorFrontiers/Verification}{record}
+covers 265 local modules, 4,374 declarations and 3,340 theorem
+constants. Only \code{propext}, \code{Classical.choice} and
+\code{Quot.sound} are permitted. The audit traces 83 required
+dependencies in proofs and definitions and checks that the calculation of
+\code{solve} does not depend on the definitions of the real
+optimization problems.
+
+The verifier also runs \code{Query.lean}. After a regular
+\code{lake build}, one may run
+\begin{verbatim}
+    lake env lean --run Query.lean 5 5 5
+    lake env lean --run Query.lean --small
+\end{verbatim}
+The second command exercises all 294 ordered three- and four-mode
+formats with sides from two to eight. A separate enumeration checks
+the 290 direct values against the literal counts. For the four
+remaining formats the driver reports the general branch and skips
+its evaluation. The proofs in the library are independent of this
+enumeration. The general theorem proves the exact specification of
+the integer and rational calculation, with no claim about its
+feasibility on a particular machine.
+
+\section*{AI assistance}
+OpenAI models assisted with exploratory derivations, checking arguments,
+drafting, and writing the exact arithmetic and Lean code. The accompanying
+source reviews were also performed by OpenAI models. They do not
+constitute human peer review.
+
+\begin{thebibliography}{99}
+\small
+\raggedright
+\setlength{\itemsep}{4pt plus 1pt minus 1pt}
+
+\bibitem{aku}
+A.~Agrachev, K.~Kozhasov and A.~Uschmajew,
+Chebyshev polynomials and best rank-one approximation ratio,
+\emph{SIAM J. Matrix Anal. Appl.} \textbf{41} (2020), 308--331.
+\doi{10.1137/19M1269713}.
+See also \href{https://arxiv.org/abs/1904.00488}{arXiv 1904.00488}.
+
+\bibitem{am}
+H.~Albuquerque and S.~Majid,
+Quasialgebra structure of the octonions,
+\emph{J. Algebra} \textbf{220} (1999), 188--224.
+\doi{10.1006/jabr.1998.7850}.
+
+\bibitem{bpr}
+S.~Basu, R.~Pollack and M.-F.~Roy,
+\emph{Algorithms in Real Algebraic Geometry}, 2nd ed.,
+Algorithms and Computation in Mathematics, vol.~10,
+Springer, 2006. \doi{10.1007/3-540-33099-2}.
+
+\bibitem{causin}
+A.~Causin, \emph{Real Linear Spaces of Matrices},
+PhD thesis, Sapienza University of Rome, 2007.
+\href{https://www.bdim.eu/item?fmt=pdf\&id=tesi_2007_CausinAndrea_1}{BDIM, thesis text}.
+
+\bibitem{ccfh}
+Y.~H.~Chan, S.~Chen, F.~Frick and J.~T.~Hull,
+Borsuk--Ulam theorems for products of spheres and Stiefel manifolds revisited,
+\emph{Topol. Methods Nonlinear Anal.} (2020).
+\doi{10.12775/tmna.2019.103}.
+Theorem numbers follow \href{https://arxiv.org/abs/1902.00935}{arXiv 1902.00935}.
+
+\bibitem{collins}
+G.~E.~Collins,
+Quantifier elimination for real closed fields by cylindrical
+algebraic decomposition,
+in B.~F.~Caviness and J.~R.~Johnson, eds.,
+\emph{Quantifier Elimination and Cylindrical Algebraic Decomposition},
+Springer, 1998, 85--121. \doi{10.1007/978-3-7091-9459-1_4}.
+
+\bibitem{hurwitz}
+A.~Hurwitz,
+\"Uber die Komposition der quadratischen Formen,
+\emph{Math. Ann.} \textbf{88} (1922), 1--25.
+\doi{10.1007/BF01448439}.
+
+\bibitem{km}
+X.~Kong and D.~Meng,
+The bounds for the best rank-1 approximation ratio of a finite
+dimensional tensor space,
+\emph{Pac. J. Optim.} \textbf{11} (2015), 323--337.
+For the range of the odd square formula see \cite[\S2]{lnsu}.
+
+\bibitem{kt}
+K.~Kozhasov and J.~Tonelli-Cueto,
+Probabilistic bounds on best rank-1 approximation ratio,
+\emph{Linear Multilinear Algebra} \textbf{72} (2024), 3000--3028.
+\doi{10.1080/03081087.2024.2304146}.
+
+\bibitem{kp}
+T.~K\"uhn and J.~Peetre,
+Embedding constants of trilinear Schatten--von Neumann classes,
+\emph{Proc. Estonian Acad. Sci. Phys. Math.} \textbf{55} (2006),
+174--181. \doi{10.3176/phys.math.2006.3.08}.
+
+\bibitem{legisa}
+P.~Legi\v{s}a,
+Adjacency preserving mappings on real symmetric matrices,
+\emph{Math. Commun.} \textbf{16} (2011), 419--432.
+\href{https://hrcak.srce.hr/file/111165}{Journal text}.
+
+\bibitem{lmo}
+A.~Lenzhen, S.~Morier-Genoud and V.~Ovsienko,
+New solutions to the Hurwitz problem on square identities,
+\emph{J. Pure Appl. Algebra} \textbf{215} (2011), 2903--2911.
+\doi{10.1016/j.jpaa.2011.04.011}.
+
+\bibitem{lnsu}
+Z.~Li, Y.~Nakatsukasa, T.~Soma and A.~Uschmajew,
+On orthogonal tensors and best rank-one approximation ratio,
+\emph{SIAM J. Matrix Anal. Appl.} \textbf{39} (2018), 400--425.
+\doi{10.1137/17M1144349}.
+Section and equation references follow
+\href{https://arxiv.org/abs/1707.02569}{arXiv 1707.02569}.
+
+\bibitem{lz}
+Z.~Li and Y.-B.~Zhao,
+On norm compression inequalities for partitioned block tensors,
+\emph{Calcolo} \textbf{57} (2020), article~11.
+\doi{10.1007/s10092-020-0356-x}.
+
+\bibitem{lim}
+M.~H.~Lim, Linear mappings on second symmetric product spaces that
+preserve rank less than or equal to one,
+\emph{Linear Multilinear Algebra} \textbf{26} (1990), 187--193.
+\doi{10.1080/03081089008817975}.
+
+\bibitem{mclh}
+S.~McLaughlin and J.~Harrison, A proof-producing decision procedure
+for real arithmetic, in \emph{Automated Deduction -- CADE-20},
+Lecture Notes in Computer Science, Springer, 2005, 295--314.
+\doi{10.1007/11532231_22}.
+
+\bibitem{ozdemir}
+Y.~\"Ozdemir, Spaces of skew-symmetric matrices satisfying
+$A^3=\lambda A$,
+\emph{Linear Algebra Appl.} \textbf{438} (2013), 1365--1371.
+\doi{10.1016/j.laa.2012.10.007}.
+
+\bibitem{pr}
+D.~Pellegrino and A.~Raposo Jr.,
+\emph{Hilbertian Kahane--Salem--Zygmund inequalities: Extremizers and
+quantitative gaps}, preprint, 2026.
+\href{https://arxiv.org/abs/2608.08246}{arXiv 2608.08246}.
+
+\bibitem{qi}
+L.~Qi, The best rank-one approximation ratio of a tensor space,
+\emph{SIAM J. Matrix Anal. Appl.} \textbf{32} (2011), 430--442.
+\doi{10.1137/100795802}.
+
+\bibitem{radon}
+J.~Radon, Lineare Scharen orthogonaler Matrizen,
+\emph{Abh. Math. Sem. Univ. Hamburg} \textbf{1} (1922), 1--14.
+\doi{10.1007/BF02940576}.
+
+\bibitem{ramos}
+E.~A.~Ramos,
+Equipartition of mass distributions by hyperplanes,
+\emph{Discrete Comput. Geom.} \textbf{15} (1996), 147--167.
+\doi{10.1007/BF02717729}.
+
+\bibitem{problem}
+A.~Townsend, \emph{Open Problems in Numerical Linear Algebra},
+2026, problem \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/948b4acd40fdc5ff849adb5a64266d2e43eb4f77/tensor-computations/TR-19/README.md}{TR-19},
+\emph{Exact best-rank-one approximation ratios for general tensor formats},
+accessed 26 December 2026.
+
+\bibitem{mono}
+M.~Xu and Z.~Wang,
+\emph{Structural Competition in Computation: Multiplicative Complexity,
+Real Algebraic Geometry, and Adaptive Approximation},
+version 1, 2026. \doi{10.5281/zenodo.25578336}.
+
+\end{thebibliography}
+\end{document}
