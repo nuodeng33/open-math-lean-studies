@@ -335,6 +335,29 @@ class IntegerRows(unittest.TestCase):
         self.reject(lambda r: r.update(replayed_object="a" * 64), "object mismatch")
 
 
+class LowPlanePacket(unittest.TestCase):
+    def test_signed_derivative_and_readouts(self):
+        p = replay.read_packet("LowPlane")[0]
+        self.assertEqual(len(p["modules"]), 6)
+        self.assertEqual(len(p["endpoints"]), 17)
+        for name in ("signed_scale", "controlled_along", "normal_triple", "physical_root",
+                     "monomial_chain", "monomial_low", "LocalPair.cover", "LocalPair.all_low",
+                     "LocalPair.uniform_exterior"):
+            self.assertIn("JetWords.LowPlane." + name, p["endpoints"])
+
+    def test_missing_final_object(self):
+        read = replay.read
+
+        def tamper(path):
+            p = read(path)
+            if path == replay.HERE / "Evidence/LowPlane/manifest.json":
+                del p["objects"]["JetWords.LowTargets"]
+            return p
+
+        with patch.object(replay, "read", tamper), self.assertRaisesRegex(ValueError, "audit coverage"):
+            replay.read_packet("LowPlane")
+
+
 class CentralSix(unittest.TestCase):
     def test_final_rows(self):
         p = replay.read_packet("Central06")[0]

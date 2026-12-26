@@ -29,7 +29,7 @@ def main():
         print(f"Checking Chapter 5 {folder}", flush=True)
         subprocess.run([sys.executable, "-B", str(chapter / "verify.py"), "--check-only"],
                        cwd=chapter, check=True)
-    for name in ("Scales", "Joint", "Sieve", "Upper", "RowBounds", "Central", "Central06", "SixProbability", "Coverage32", "Grid", "Classification", "Planar"):
+    for name in ("Scales", "Joint", "Sieve", "Upper", "RowBounds", "Central", "Central06", "SixProbability", "Coverage32", "LowPlane", "Grid", "Classification", "Planar"):
         print(f"Checking {name}", flush=True)
         subprocess.run([sys.executable, "-B", str(ROOT / "replay.py"), name], cwd=ROOT, check=True)
     print("Checking the integer certificate source inventory", flush=True)

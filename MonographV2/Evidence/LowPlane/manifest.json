@@ -1,0 +1,247 @@
+{
+  "driver": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70",
+  "endpoints": {
+    "JetWords.LowPlane.LocalPair.all_low": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JetWords.LowPlane.LocalPair.cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JetWords.LowPlane.LocalPair.uniform_exterior": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JetWords.LowPlane.Selected.window": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JetWords.LowPlane.central_polynomial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JetWords.LowPlane.choose": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JetWords.LowPlane.controlled_along": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JetWords.LowPlane.log_speed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JetWords.LowPlane.monomial_chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JetWords.LowPlane.monomial_low": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JetWords.LowPlane.normal_triple": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JetWords.LowPlane.normalized_coeff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JetWords.LowPlane.physical_root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JetWords.LowPlane.readout_scale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JetWords.LowPlane.scaled_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JetWords.LowPlane.scaled_deriv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JetWords.LowPlane.signed_scale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "flags": [
+    "-j1",
+    "--trust=0",
+    "-DwarningAsError=true",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-R",
+    "."
+  ],
+  "inspection": "c405c79c61b8512e37fb27c3a0013ba2d123deeb73d9177b34cf96f5176bce10",
+  "lean": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "linked": {},
+  "log": "5f4c0834a7418b9c4a6b81d8d09727f07b7f78203b6d763777f0a475e4b39041",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "modules": {
+    "JetWords.HighBlock": [
+      40,
+      27
+    ],
+    "JetWords.LowPlane": [
+      15,
+      8
+    ],
+    "JetWords.LowTargets": [
+      9,
+      9
+    ],
+    "JetWords.Monomial56": [
+      4,
+      4
+    ],
+    "JetWords.PhysicalRoot": [
+      26,
+      12
+    ],
+    "JetWords.ReadoutScale": [
+      40,
+      29
+    ]
+  },
+  "objects": {
+    "JetWords.HighBlock": {
+      "elaboration": "6f13e484e4955c5922d74e1b188bbd53d502d596f9194e078314bcf076fa8f4d",
+      "group": [
+        "JetWords.Monomial56",
+        "JetWords.LowPlane",
+        "JetWords.HighBlock",
+        "JetWords.PhysicalRoot",
+        "JetWords.ReadoutScale"
+      ],
+      "object": "212e3ef3c821e7a78524ebd0a20e50a2d82ff8465b69a72353c3410c935ad015",
+      "origin": "Lean.Kernel.Environment.replay graph",
+      "replay": "6a5af664af31148367629e92dfcdef792f5c5e98f4ce27bb26372b7ef6e912f9",
+      "replayed_object": "212e3ef3c821e7a78524ebd0a20e50a2d82ff8465b69a72353c3410c935ad015",
+      "script": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "source": "80c07062ff6a78ee2edc8f5a99f3b5420744a955d5681ddaa48e88860bd57f60"
+    },
+    "JetWords.LowPlane": {
+      "elaboration": "36c926528e2ca9cc598bffe3e7499e1da5d348956ec86978ab8294f6b611162c",
+      "group": [
+        "JetWords.Monomial56",
+        "JetWords.LowPlane",
+        "JetWords.HighBlock",
+        "JetWords.PhysicalRoot",
+        "JetWords.ReadoutScale"
+      ],
+      "object": "3b0786cd84340de0d75981cdcb9e9b114670977e8cb97528b9412d5a5f780057",
+      "origin": "Lean.Kernel.Environment.replay graph",
+      "replay": "6a5af664af31148367629e92dfcdef792f5c5e98f4ce27bb26372b7ef6e912f9",
+      "replayed_object": "3b0786cd84340de0d75981cdcb9e9b114670977e8cb97528b9412d5a5f780057",
+      "script": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "source": "5bdf6d5e8b51e61f95d68dec2d5aba5bf25626fdd0daf1c3d785414f5782f95e"
+    },
+    "JetWords.LowTargets": {
+      "elaboration": "beb6646302d20ac53819340db940d2e3f081918516dd7151638f85ec2078b469",
+      "object": "fbab52b458e7fee36c600f42387f1c82c973bfb606dddb0c9ce12515e978df08",
+      "origin": "leanchecker -v",
+      "replay": "defc7fa5f053b1dabaa86a75df88b3552ae985022a1c8e57f71bd0ce23b33e0d",
+      "replayed_object": "fbab52b458e7fee36c600f42387f1c82c973bfb606dddb0c9ce12515e978df08",
+      "source": "8a680dd85dd9b4511b4998422f8630f0bb88d6168f800d73c2e5f901c09dd913"
+    },
+    "JetWords.Monomial56": {
+      "elaboration": "dc84d1f7b9f912989e6e8de3bd39f150b2260599854fcf7254ea26076139b580",
+      "group": [
+        "JetWords.Monomial56",
+        "JetWords.LowPlane",
+        "JetWords.HighBlock",
+        "JetWords.PhysicalRoot",
+        "JetWords.ReadoutScale"
+      ],
+      "object": "aa50bff94d55924a54d2b291e6271b12d9e787e4ff7bd7f1d53dbc5bbc03304d",
+      "origin": "Lean.Kernel.Environment.replay graph",
+      "replay": "6a5af664af31148367629e92dfcdef792f5c5e98f4ce27bb26372b7ef6e912f9",
+      "replayed_object": "aa50bff94d55924a54d2b291e6271b12d9e787e4ff7bd7f1d53dbc5bbc03304d",
+      "script": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "source": "dc1d93760f18fbf1b516d61aa76825916f3692ea357d76ca212565757b2dc5c8"
+    },
+    "JetWords.PhysicalRoot": {
+      "elaboration": "0d5d812aa6d0e08143a405e82f93f5911ef8ba5bc949ae593e3aff83ac11d10e",
+      "group": [
+        "JetWords.Monomial56",
+        "JetWords.LowPlane",
+        "JetWords.HighBlock",
+        "JetWords.PhysicalRoot",
+        "JetWords.ReadoutScale"
+      ],
+      "object": "1b85a99a50d5c4f872a780188d7caf7cb27c2094f710566be97ca7096dea55bb",
+      "origin": "Lean.Kernel.Environment.replay graph",
+      "replay": "6a5af664af31148367629e92dfcdef792f5c5e98f4ce27bb26372b7ef6e912f9",
+      "replayed_object": "1b85a99a50d5c4f872a780188d7caf7cb27c2094f710566be97ca7096dea55bb",
+      "script": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "source": "227b9745906e96b1faf4a7edb22004370e3642dc8a025d52f1e89ab9cf9c904f"
+    },
+    "JetWords.ReadoutScale": {
+      "elaboration": "d6518685386c9b65dc4bb79681ae1efeff6c3ab1118e4c02f02967020621b078",
+      "group": [
+        "JetWords.Monomial56",
+        "JetWords.LowPlane",
+        "JetWords.HighBlock",
+        "JetWords.PhysicalRoot",
+        "JetWords.ReadoutScale"
+      ],
+      "object": "13e7da25db38d68458ae50952a3a74ee1d2644c3482025d217485d06ad7567bf",
+      "origin": "Lean.Kernel.Environment.replay graph",
+      "replay": "6a5af664af31148367629e92dfcdef792f5c5e98f4ce27bb26372b7ef6e912f9",
+      "replayed_object": "13e7da25db38d68458ae50952a3a74ee1d2644c3482025d217485d06ad7567bf",
+      "script": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "source": "78c26ffc7bce19a68ed995945f1c24e5fa3e169275bde80fe8d189e2595734ab"
+    }
+  },
+  "parents": {
+    "Scales": "1ccf8007b318301ca28606e63c0304886664e7a25ec65e814da84be86c95e195"
+  },
+  "pins": {
+    "Cli": "34f029c3662d55f9d83b8231c636030769aaa555",
+    "LeanSearchClient": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+    "Qq": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+    "aesop": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+    "batteries": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+    "importGraph": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "plausible": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+    "proofwidgets": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+  },
+  "roots": [
+    "JetWords.LowTargets"
+  ],
+  "sources": {
+    "JetWords.HighBlock": "80c07062ff6a78ee2edc8f5a99f3b5420744a955d5681ddaa48e88860bd57f60",
+    "JetWords.LowPlane": "5bdf6d5e8b51e61f95d68dec2d5aba5bf25626fdd0daf1c3d785414f5782f95e",
+    "JetWords.LowTargets": "8a680dd85dd9b4511b4998422f8630f0bb88d6168f800d73c2e5f901c09dd913",
+    "JetWords.Monomial56": "dc1d93760f18fbf1b516d61aa76825916f3692ea357d76ca212565757b2dc5c8",
+    "JetWords.PhysicalRoot": "227b9745906e96b1faf4a7edb22004370e3642dc8a025d52f1e89ab9cf9c904f",
+    "JetWords.ReadoutScale": "78c26ffc7bce19a68ed995945f1c24e5fa3e169275bde80fe8d189e2595734ab",
+    "MatrixCertificates.MultiplicationDegree": "b8e21fdebf1197cfd940c615fddd1a252b14fbb297f2a7c25532e0271717a62d",
+    "MatrixCertificates.MultiplicationScaling": "e711575433ebb460f7e04884824a9fb15019fb76fb8f3e58c214a8d02483344b"
+  }
+}

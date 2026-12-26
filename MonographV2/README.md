@@ -179,15 +179,25 @@ The build checks the declarations against the three permitted axioms, runs `lean
 
 ### Independent Linux replays
 
-The [case records](Evidence/RowChecks) cover cases 02, 03, 08 and 09. Each isolated run compiled twelve modules on Lean 4.37.1, inspected 597 declarations including 214 theorem entries, and replayed every module with `leanchecker -v`. The six shared objects match the Windows build byte for byte. The [reader](row_receipts.py) checks each receipt, all fourteen logs, every source digest and the exact set of modules and endpoints.
+The [case records](Evidence/RowChecks) cover cases 02, 03, 07, 08, 09 and 10. Each isolated run compiled twelve modules on Lean 4.37.1, inspected 597 declarations including 214 theorem entries, and replayed every module with `leanchecker -v`. The six shared objects match the Windows build byte for byte. The [reader](row_receipts.py) checks each receipt, all fourteen logs, every source digest and the exact set of modules and endpoints.
 
-Use `python -B MonographV2/row_receipts.py` to inspect these records offline. The four cases share dependencies. Their declaration counts overlap.
+Use `python -B MonographV2/row_receipts.py` to inspect these records offline. The six cases share dependencies. Their declaration counts overlap.
 
 ## Chapter 6 · The seven-product loss grid
 
 The [individual entries](Lean/VolumeGrid) evaluate the integer integration in Section 6.4 with 24 intervals in each of the first two coordinates, 288 in the third and denominator 2^36 for the rounded lower bounds. For each pair of indices the computation includes all 288 cells. The 24 slice totals give the [weighted loss](Lean/SevenVolumeTotalSplit.lean) of 3,946,762,319,226,112,845,519. After the prescribed normalization, the rational expression is strictly below 17,278 / 1,000,000. The geometric interpretation still needs the conditional measure estimates and all eleven chart certificates.
 
 The [audit](Evidence/Grid/manifest.json) covers 1,312 declarations in 57 modules. Each pair of row and slice files has one independent kernel log naming both modules. Eight other modules have individual kernel logs. For `SevenVolumeWeightedAbstract`, the local source and main object match the archived four-digest receipt and the local elaboration log is included. The original kernel log is known by digest. Run `python -B MonographV2/replay.py Grid --build` for a fresh build.
+
+## Chapter 6 · Dilation of the three low coefficients
+
+The [signed scalar theorem](Lean/JetWords/LowPlane.lean) finds a simple nonzero root for the two choices of dilation sign. Its coefficient functions may vary along each scaled path. The [high block](Lean/JetWords/HighBlock.lean) consists of 49 coordinates of weights 2 through 50. A derivative norm at most $2^{15}$ on the closed box of radius $2^{-100}$ bounds both logarithmic derivatives strictly by $2^{-79}$. [Restoring the original scale](Lean/JetWords/PhysicalRoot.lean) uses the maximum of the three weighted roots and the two specified slope intervals.
+
+[The monomial program](Lean/JetWords/Monomial56.lean) realizes $X^{56}+aX^{24}+bX^2+cX+d$ for arbitrary real coefficients with eight products. Its second product at degree 28 yields the power of degree 24 after subtraction.
+
+The [transfer to arbitrary targets](Lean/JetWords/ReadoutScale.lean) and [all low polynomials](Lean/JetWords/LowTargets.lean) use the explicit hypothesis `LocalPair`. It requires the two local readouts, their derivative bounds and their ranges. This packet proves the transfer and the uniform quartic exterior under those inputs. The separate construction of the two local inverse branches is outside this packet.
+
+Check the [six modules and 17 reports](Evidence/LowPlane/manifest.json) with `python -B MonographV2/replay.py LowPlane`. Pass `--build` to compile and replay the full dependency closure.
 
 ## Chapter 6 · Two planar tests
 

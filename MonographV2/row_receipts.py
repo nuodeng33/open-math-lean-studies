@@ -13,8 +13,10 @@ FOLDER = ROOT / "Evidence/RowChecks"
 PINS = {
     "02": "eb60efe4a2064d22ec52198aa32dc666d28ee0502a97ca172ec3143133cb0470",
     "03": "4327f06416706052a8532ea71f6a654d9c3e368d426828b7d9bd365869d6a913",
+    "07": "0279c721f6964cbe8488f7829d5827dbcba51ca38712051418b375ea952088de",
     "08": "4e5226ecaf9fc18b17ace53351bb0d12fac61852ed84b3445bc3ad1c7ad40991",
     "09": "c147fcc96d857a4f780144f257de3408d22f404e65e756408c81bb1deef0c99a",
+    "10": "04994990dad1db9c015ad6aceb8ef0e4b0b0bf0e35453ce29d67919934f99efd",
 }
 check, digest, data = rows.check, rows.digest, rows.data
 
