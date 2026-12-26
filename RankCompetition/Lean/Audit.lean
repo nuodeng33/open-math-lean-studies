@@ -221,6 +221,11 @@ open Lean
 #print axioms RankCompetition.NR01.Transfer.Scale.split
 #print axioms RankCompetition.NR01.Transfer.Scale.Hit.prime
 #print axioms RankCompetition.NR01.Transfer.Arc.fresh
+#print axioms RankCompetition.TR05.one_unbounded
+#print axioms RankCompetition.TR05.fan_axis
+#print axioms RankCompetition.TR05.fan_split
+#print axioms RankCompetition.TR05.fan_binary
+#print axioms RankCompetition.TR05.fan_height
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -1051,7 +1056,23 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Transfer.Scale.automorphism,
     ``RankCompetition.NR01.Transfer.Scale.linear_field,
     ``RankCompetition.NR01.Transfer.Incidence.count,
-    ``RankCompetition.NR01.Transfer.Scale.Compatible.signable])]
+    ``RankCompetition.NR01.Transfer.Scale.Compatible.signable]),
+  (``RankCompetition.TR05.one_unbounded, [
+    ``RankCompetition.TR05.fan_height,
+    ``RankCompetition.TR05.first_split,
+    ``RankCompetition.TR05.Fan.Tags.separate,
+    ``RankCompetition.TR05.Fan.Packing.batches,
+    ``RankCompetition.TR05.Fan.Net.total,
+    ``RankCompetition.TR05.Fan.Vertices.Pair.recover,
+    ``RankCompetition.TR05.Fan.Decode.possible,
+    ``RankCompetition.TR05.Fan.collect,
+    ``RankCompetition.TR05.Pair.infinite_of_test,
+    ``StructureCompetition.RealProjection.coordinate_iff]),
+  (``RankCompetition.TR05.fan_axis, [
+    ``RankCompetition.TR05.Pair.Block.test_fan,
+    ``RankCompetition.TR05.Fan.Possible.detect,
+    ``RankCompetition.TR05.Fan.spark,
+    ``RankCompetition.TR05.Fan.Vertices.tie])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
