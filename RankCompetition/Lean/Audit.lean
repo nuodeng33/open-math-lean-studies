@@ -155,6 +155,9 @@ open Lean
 #print axioms RankCompetition.NR01.Odd.Cubic.visible_linear
 #print axioms RankCompetition.NR01.Odd.Cubic.hidden_below_prediction
 #print axioms RankCompetition.NR01.Odd.Cubic.Facing.defective_size
+#print axioms RankCompetition.NR01.Transfer.necessary_cuts
+#print axioms RankCompetition.NR01.Transfer.lower_sweep
+#print axioms RankCompetition.NR01.Transfer.Fibers.shifted_two
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -709,7 +712,20 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Odd.Cubic.Facing.corner,
     ``RankCompetition.NR01.Odd.Cubic.TwoEnds.injective,
     ``RankCompetition.NR01.Odd.Slice.UniqueWeight.basis,
-    ``RankCompetition.NR01.Odd.Slice.positive_weights])]
+    ``RankCompetition.NR01.Odd.Slice.positive_weights]),
+  (``RankCompetition.NR01.Transfer.necessary_cuts, [
+    ``RankCompetition.NR01.Transfer.lower_sweep,
+    ``RankCompetition.NR01.Transfer.sweep_capacity,
+    ``RankCompetition.NR01.Transfer.one_line,
+    ``RankCompetition.NR01.Transfer.Runs.bound_nonempty,
+    ``RankCompetition.NR01.Transfer.Fibers.sweep_bound,
+    ``RankCompetition.NR01.Transfer.Fibers.shifted_two,
+    ``RankCompetition.NR01.Transfer.Fibers.level_bound,
+    ``RankCompetition.NR01.Transfer.Fibers.check_limits,
+    ``RankCompetition.NR01.Transfer.Fibers.golden_space,
+    ``RankCompetition.NR01.Transfer.Fibers.third_capacity,
+    ``RankCompetition.NR01.Transfer.Fibers.generic_bound,
+    ``RankCompetition.NR01.Transfer.Fibers.six_small])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
