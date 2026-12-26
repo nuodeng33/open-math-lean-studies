@@ -1,4 +1,4 @@
-2026-12-26T18:18:04+00:00 Compiling --trust=0 -j1 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false
+2026-12-26T19:08:38+00:00 Compiling --trust=0 -j1 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false
 Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
 mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
 plausible a8bf4891aaf66ddc65658bd750547a9bf92d24e9
@@ -9,68 +9,71 @@ aesop ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2
 Qq 18f91fdfbd847b5caa9f53cab0431d61a070bb7e
 batteries 18769424d1fbdc9c879be31a1c59d2f3aa5622b1
 Cli 34f029c3662d55f9d83b8231c636030769aaa555
-[1/61] PolygonXC.Basic a1683c602e9edb288e76106b71351beda16d2c6659e648ebb1e06917033a0d32
-[2/61] PolygonXC.Samples 2bed84d2e6d20efb2e21b128f3e594916b4b9445f9d2a18eba440d1a8c8134cd
-[3/61] PolygonXC.Axis 4945c05f87fbc5fc088c1aff61b31394d1468647f616ea3e5fefae4f40891c0a
-[4/61] PolygonXC.Cross 9293f9d920f6f00d059288186eeefbb43a5e1897dd927b7ea756465eebffa8b0
-[5/61] PolygonXC.Ledger 5dadf962c9bc9285ab9398d17f5da250805ffae30f5b6825df30b31ad882fe27
-[6/61] PolygonXC.Frame 229db5006d491160018c5434332a0c7c30662a76450a098f3ef4a5eb35ff7bde
-[7/61] PolygonXC.Costs acb3040161eb891f8f1836ae8f3c9c2f2b9df33d7479c385b702adb55f529681
-[8/61] PolygonXC.Transfer 2c247b4dec0a229932c03e3ef1c98e0a305a5c38ff5ab1bcbc34efb7777247aa
-[9/61] PolygonXC.CyclePath 760b66fe3190b7b75a982afd7773c87fa288ba0ac0331a5c456885a217d61084
-[10/61] PolygonXC.CyclePay 2624a3ed25ba0bd26c8f6072b37d2588c7c6a3a6b93372501bea281b61e09367
-[11/61] PolygonXC.CycleScale 6a31cc8a42e8f4a5dda30a2647564f5b4fc0f6656d8f5fbbf772d59a3f11777d
-[12/61] PolygonXC.Cycle 0b719f401e99a2d431ea644defa17d6583dd151921769488adc6a1c9a48d08c0
-[13/61] PolygonXC.CycleLaw 8020d8960380c0b048daddbdbfdb148c23433745eea7c340965b6ef2e8994112
-[14/61] PolygonXC.Guard 91cd24a1545aca0f3811018821bde032c602fc03137158e68c93f2a7d993b133
-[15/61] PolygonXC.Choose 7d5a0027c411872277274b4a18cef24ea26de7e7403904443f20583864976dcb
-[16/61] PolygonXC.Normalize 7ca3bd384a57421039c40ac88b0779b77362529c471a4743712ddf168f001fe7
-[17/61] PolygonXC.ShareDictionary 09af56bc712094fb3f8f375b0d3ece3543589d08cebfebcd3ecfcccb2cb427d7
-[18/61] PolygonXC.ShareResidual 25086a42cd6020cfd48dd8d1f97069f8a9a906bdb83e218740338fcc37367ed2
-[19/61] PolygonXC.ShareBlock 16fec28ff21ec75136d152daae5c45dba50373963d02fe1936866c022963c346
-[20/61] PolygonXC.Residual 469679a86fb560f60e0b97434eaba9411ddf805f000f6f41b705a4ae0af8f889
-[21/61] PolygonXC.Ray c066fbf8a6821ef28aee9823481c5ff15f507a161b5c484133e7926e1ea3a207
-[22/61] PolygonXC.Gap 3c6b73eafd8085658e1f12847c03f17d5a188f4cdcca5cb72dc121fcb0ae64eb
-[23/61] PolygonXC.Extraction 48cb52ac0de7cd14e69aac41b8cb468b663a8644d9dcbe81696dfdb4787014f5
-[24/61] PolygonXC.Assemble c1835ea15c69c4482e12dd5e869f43b010f5e403fe9069fd260fb141a7166979
-[25/61] PolygonXC.Chain 7d8be2a2ba27e4952379fec0328de395a82d39ae8fa2be3ac29782143dac8489
-[26/61] PolygonXC.GlobalRows 74f0d339654466e037b018ea3669438e84271270d8229e093245454449df1410
-[27/61] PolygonXC.GlobalColumns caed2c45224aa180a1b6caae3a652d199335e1b0734684ad97d5ca5bf48659b9
-[28/61] PolygonXC.GlobalDefs f5927200f0d1732d4fcb74a4d68a0a18d1bc9d939c54f2c8cb7b0b2948a215eb
-[29/61] PolygonXC.GlobalSlice 6b2d443f88f57585c0d4120c0a61de83555062469db7b18e98eb8317ced9cdae
-[30/61] PolygonXC.GlobalLift 3817efb25bc730d3a7b450fd138d5a52018466b2110a4ee25c9e3282e828e0ca
-[31/61] PolygonXC.Global 317d436afa50ea46f0d5bf9e216947b1d041b61241e8197602b42ce874525235
-[32/61] PolygonXC.Solution e876852dac1bd03d0215a2d0cbd3fc919ffb5a4d7764b4c72a2d013d85af1ca8
-[33/61] PolygonXC.LowerField 4952c045150ba6b6238f5993a8cba9eb7988ec03b42d985078fd57f5941ab632
-[34/61] PolygonXC.LowerBasis be459c9b8ff083aa394d1efeb62013f8db6d612503bb3535fe281ba259e2481f
-[35/61] PolygonXC.LowerProjection 01085a98809d759ad73e0a69e1bbf3f77389e2a281d73cda0952dcc9f9dc0db4
-[36/61] PolygonXC.Lower b54ac931914c3c7427fe791327f1a8afd22179a0cb5eab024d273fc33bc28160
-[37/61] PolygonXC.LowerChain 6459f91f1481dc932a3f5bcd6800b2dab3f3681d34a3443a56b116687528e74c
-[38/61] PolygonXC.LowerVertices 4f1a16742d42a18931ae03511ab2f7ac071d34572d1b94e4b76a20899dc9d9a0
-[39/61] PolygonXC.LowerEF 0090b520b57e9e1902b26b096c4175fcbee50fca724f3440f299fd0ca159aabe
-[40/61] PolygonXC.LowerPolygon ad0ac1c4b3d0f439d52d1bab10f1f0952c88b752d737c48f0d56616ce34647d5
-[41/61] PolygonXC.LowerDense ee03becb5a14040bb6fde3f93c0b0f1bf8ebf73cd6ed56809f7de328734cd812
-[42/61] PolygonXC.LowerGeneric 5df41d6f1fef8c7b602f0f70506cdde0554ee743c8ac486152ef58c62ebf2a58
-[43/61] PolygonXC.LowerPolygonGeneric acbdc9e0a9ec7b8dcb8e5156d380a848e80f72c73494793af016bde39708b580
-[44/61] PolygonXC.Worst 7fe6cc00e5672c79311606c61de06a52ccd8301312a92e59309a6b61f2324cc2
-[45/61] StructureCompetition.Basic 5d0abfccfe525bd4b71f803a1290c63ebabdfedfc89e3aeb92d8ce13fe36bd45
-[46/61] StructureCompetition.MenuError a3c8fc7388612d906ace0689cbd32d18a5903388c0cc4bf48c40a7949dd7a4ff
-[47/61] PolygonXC.Strategies 4a69319b4fcbbc55f977cb253c05be6e8f1b924dacb097f0823c5e6d7b4df667
-[48/61] PolygonXC.Planar afe41330bb9908efbad3015c96781f845e4f75284961519d43605b52bbcf3456
-[49/61] PolygonXC.Rank 19234695463d042a5bf2ff86e017c68b8e94e0285683bb66faf84de39e04542a
-[50/61] PolygonXC.Tangent c27626e5b86123fd1e8819c09905fa9ed9709e4e18620ab20dbb6a2d0ade2796
-[51/61] PolygonXC.Capacity 1cbdf08d6f4c280d483383e0582af9a591aa662d57d193d045fad351236e6f66
-[52/61] PolygonXC.Stability 32a92d5b43ad61308e79af9d3ecd0a53069a2ad004e92fb4951ba1db951d4546
-[53/61] PolygonXC.Strip 431764b17e7ced92f65364397f07ecd9672bfca2bae3e18341e78bb178ec4eb0
-[54/61] PolygonXC.Curve 942089d9301f55a11a06c53f38415442d74bb0e8cd52ece3dfd81f1031d30814
-[55/61] PolygonXC.Adaptive 7a3f5610a60d86d1a3715d98f64949404be0e5cffba03e3afe8dd8e7bb007cdd
-[56/61] PolygonXC.One e22d497eb2fc4d96629d7f652c2ef5ecd9afd6964bef7b23658733a079889f1d
-[57/61] PolygonXC.LowerMenuData 1f1a9876862075549ebe15d05bdc5e32bc3c021b211c34b90cd2a1ab91217617
-[58/61] PolygonXC.LowerMenuField b1ff24e684771374ee884ccb1035a463453509500905146fc80c13a95eee8e7a
-[59/61] PolygonXC.LowerMenu 3c09b54273e09f3bbbbe552e568e73d52e449f2da3a212f775e8f0a77f582db2
-[60/61] PolygonXC.Competition a2ddc646799313fc27a6caa41aa6f62584612c977f1c6d7a1628578e1ccbead2
-[61/61] PolygonXC 6154156046c793661060ba76040db6038f75de833b7361a8214d41a9f20fb9d6
-2026-12-26T18:19:35+00:00 Checking declarations and dependencies
+[1/64] PolygonXC.Basic a1683c602e9edb288e76106b71351beda16d2c6659e648ebb1e06917033a0d32
+[2/64] PolygonXC.Samples 2bed84d2e6d20efb2e21b128f3e594916b4b9445f9d2a18eba440d1a8c8134cd
+[3/64] PolygonXC.Axis 4945c05f87fbc5fc088c1aff61b31394d1468647f616ea3e5fefae4f40891c0a
+[4/64] PolygonXC.Cross 9293f9d920f6f00d059288186eeefbb43a5e1897dd927b7ea756465eebffa8b0
+[5/64] PolygonXC.Ledger 5dadf962c9bc9285ab9398d17f5da250805ffae30f5b6825df30b31ad882fe27
+[6/64] PolygonXC.Frame 229db5006d491160018c5434332a0c7c30662a76450a098f3ef4a5eb35ff7bde
+[7/64] PolygonXC.Costs acb3040161eb891f8f1836ae8f3c9c2f2b9df33d7479c385b702adb55f529681
+[8/64] PolygonXC.Transfer 2c247b4dec0a229932c03e3ef1c98e0a305a5c38ff5ab1bcbc34efb7777247aa
+[9/64] PolygonXC.CyclePath 760b66fe3190b7b75a982afd7773c87fa288ba0ac0331a5c456885a217d61084
+[10/64] PolygonXC.CyclePay 2624a3ed25ba0bd26c8f6072b37d2588c7c6a3a6b93372501bea281b61e09367
+[11/64] PolygonXC.CycleScale 6a31cc8a42e8f4a5dda30a2647564f5b4fc0f6656d8f5fbbf772d59a3f11777d
+[12/64] PolygonXC.Cycle 0b719f401e99a2d431ea644defa17d6583dd151921769488adc6a1c9a48d08c0
+[13/64] PolygonXC.CycleLaw 8020d8960380c0b048daddbdbfdb148c23433745eea7c340965b6ef2e8994112
+[14/64] PolygonXC.Guard 91cd24a1545aca0f3811018821bde032c602fc03137158e68c93f2a7d993b133
+[15/64] PolygonXC.Choose 7d5a0027c411872277274b4a18cef24ea26de7e7403904443f20583864976dcb
+[16/64] PolygonXC.Normalize 7ca3bd384a57421039c40ac88b0779b77362529c471a4743712ddf168f001fe7
+[17/64] PolygonXC.ShareDictionary 09af56bc712094fb3f8f375b0d3ece3543589d08cebfebcd3ecfcccb2cb427d7
+[18/64] PolygonXC.ShareResidual 25086a42cd6020cfd48dd8d1f97069f8a9a906bdb83e218740338fcc37367ed2
+[19/64] PolygonXC.ShareBlock 16fec28ff21ec75136d152daae5c45dba50373963d02fe1936866c022963c346
+[20/64] PolygonXC.Residual 469679a86fb560f60e0b97434eaba9411ddf805f000f6f41b705a4ae0af8f889
+[21/64] PolygonXC.Ray c066fbf8a6821ef28aee9823481c5ff15f507a161b5c484133e7926e1ea3a207
+[22/64] PolygonXC.Gap 3c6b73eafd8085658e1f12847c03f17d5a188f4cdcca5cb72dc121fcb0ae64eb
+[23/64] PolygonXC.Extraction 48cb52ac0de7cd14e69aac41b8cb468b663a8644d9dcbe81696dfdb4787014f5
+[24/64] PolygonXC.Assemble c1835ea15c69c4482e12dd5e869f43b010f5e403fe9069fd260fb141a7166979
+[25/64] PolygonXC.Chain 7d8be2a2ba27e4952379fec0328de395a82d39ae8fa2be3ac29782143dac8489
+[26/64] PolygonXC.GlobalRows 74f0d339654466e037b018ea3669438e84271270d8229e093245454449df1410
+[27/64] PolygonXC.GlobalColumns caed2c45224aa180a1b6caae3a652d199335e1b0734684ad97d5ca5bf48659b9
+[28/64] PolygonXC.GlobalDefs f5927200f0d1732d4fcb74a4d68a0a18d1bc9d939c54f2c8cb7b0b2948a215eb
+[29/64] PolygonXC.GlobalSlice 6b2d443f88f57585c0d4120c0a61de83555062469db7b18e98eb8317ced9cdae
+[30/64] PolygonXC.GlobalLift 3817efb25bc730d3a7b450fd138d5a52018466b2110a4ee25c9e3282e828e0ca
+[31/64] PolygonXC.Global 317d436afa50ea46f0d5bf9e216947b1d041b61241e8197602b42ce874525235
+[32/64] PolygonXC.Solution e876852dac1bd03d0215a2d0cbd3fc919ffb5a4d7764b4c72a2d013d85af1ca8
+[33/64] PolygonXC.LowerField 4952c045150ba6b6238f5993a8cba9eb7988ec03b42d985078fd57f5941ab632
+[34/64] PolygonXC.LowerBasis be459c9b8ff083aa394d1efeb62013f8db6d612503bb3535fe281ba259e2481f
+[35/64] PolygonXC.LowerProjection 01085a98809d759ad73e0a69e1bbf3f77389e2a281d73cda0952dcc9f9dc0db4
+[36/64] PolygonXC.Lower b54ac931914c3c7427fe791327f1a8afd22179a0cb5eab024d273fc33bc28160
+[37/64] PolygonXC.LowerChain 6459f91f1481dc932a3f5bcd6800b2dab3f3681d34a3443a56b116687528e74c
+[38/64] PolygonXC.LowerVertices 4f1a16742d42a18931ae03511ab2f7ac071d34572d1b94e4b76a20899dc9d9a0
+[39/64] PolygonXC.LowerEF 0090b520b57e9e1902b26b096c4175fcbee50fca724f3440f299fd0ca159aabe
+[40/64] PolygonXC.LowerPolygon ad0ac1c4b3d0f439d52d1bab10f1f0952c88b752d737c48f0d56616ce34647d5
+[41/64] PolygonXC.LowerDense ee03becb5a14040bb6fde3f93c0b0f1bf8ebf73cd6ed56809f7de328734cd812
+[42/64] PolygonXC.LowerGeneric 5df41d6f1fef8c7b602f0f70506cdde0554ee743c8ac486152ef58c62ebf2a58
+[43/64] PolygonXC.LowerPolygonGeneric acbdc9e0a9ec7b8dcb8e5156d380a848e80f72c73494793af016bde39708b580
+[44/64] PolygonXC.Worst 7fe6cc00e5672c79311606c61de06a52ccd8301312a92e59309a6b61f2324cc2
+[45/64] StructureCompetition.Basic 5d0abfccfe525bd4b71f803a1290c63ebabdfedfc89e3aeb92d8ce13fe36bd45
+[46/64] StructureCompetition.MenuError a3c8fc7388612d906ace0689cbd32d18a5903388c0cc4bf48c40a7949dd7a4ff
+[47/64] PolygonXC.Strategies 4a69319b4fcbbc55f977cb253c05be6e8f1b924dacb097f0823c5e6d7b4df667
+[48/64] PolygonXC.Planar afe41330bb9908efbad3015c96781f845e4f75284961519d43605b52bbcf3456
+[49/64] PolygonXC.Rank 19234695463d042a5bf2ff86e017c68b8e94e0285683bb66faf84de39e04542a
+[50/64] PolygonXC.Tangent c27626e5b86123fd1e8819c09905fa9ed9709e4e18620ab20dbb6a2d0ade2796
+[51/64] PolygonXC.Capacity 1cbdf08d6f4c280d483383e0582af9a591aa662d57d193d045fad351236e6f66
+[52/64] PolygonXC.Stability 32a92d5b43ad61308e79af9d3ecd0a53069a2ad004e92fb4951ba1db951d4546
+[53/64] PolygonXC.Strip 431764b17e7ced92f65364397f07ecd9672bfca2bae3e18341e78bb178ec4eb0
+[54/64] PolygonXC.Curve 942089d9301f55a11a06c53f38415442d74bb0e8cd52ece3dfd81f1031d30814
+[55/64] PolygonXC.Adaptive 7a3f5610a60d86d1a3715d98f64949404be0e5cffba03e3afe8dd8e7bb007cdd
+[56/64] PolygonXC.One e22d497eb2fc4d96629d7f652c2ef5ecd9afd6964bef7b23658733a079889f1d
+[57/64] PolygonXC.LowerMenuData 1f1a9876862075549ebe15d05bdc5e32bc3c021b211c34b90cd2a1ab91217617
+[58/64] PolygonXC.LowerMenuField b1ff24e684771374ee884ccb1035a463453509500905146fc80c13a95eee8e7a
+[59/64] PolygonXC.LowerMenu 3c09b54273e09f3bbbbe552e568e73d52e449f2da3a212f775e8f0a77f582db2
+[60/64] PolygonXC.Competition a2ddc646799313fc27a6caa41aa6f62584612c977f1c6d7a1628578e1ccbead2
+[61/64] PolygonXC.Two a244212bea9a5461ad6c5805be568e2c8806e9e725df34af03d30bccfedd41b0
+[62/64] PolygonXC.Bernstein 2b0c0c24d8fbc350850befc8fcbad180e39f919946d2ea64a99f26ad4c715116
+[63/64] PolygonXC.Threshold c0c8cb949f4004e1f86c3caa01c534cb4a6031d099cc6b7a4306e9578a7b967b
+[64/64] PolygonXC d9e52b8392e8b129a2f1b31d878b7b5ebde9f969ceef35d5016eeb5e8fa60f19
+2026-12-26T19:10:15+00:00 Checking declarations and dependencies
 'PolygonExtensionComplexity.polygon_extension_complexity_sqrt' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -102,6 +105,10 @@ Cli 34f029c3662d55f9d83b8231c636030769aaa555
 'PolygonXC.Dictionary.generic_menu_lower_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PolygonXC.Dictionary.generic_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PolygonXC.Dictionary.tangent_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonXC.Dictionary.exact_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonXC.Dictionary.width_two_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonXC.Dictionary.width_three_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonXC.Dictionary.adjacent_dictionary' depends on axioms: [propext, Classical.choice, Quot.sound]
 MODULE PolygonXC.Basic
 MODULE PolygonXC.Samples
 MODULE PolygonXC.Axis
@@ -162,6 +169,9 @@ MODULE PolygonXC.LowerMenuData
 MODULE PolygonXC.LowerMenuField
 MODULE PolygonXC.LowerMenu
 MODULE PolygonXC.Competition
+MODULE PolygonXC.Two
+MODULE PolygonXC.Bernstein
+MODULE PolygonXC.Threshold
 MODULE PolygonXC
 PROOF PolygonExtensionComplexity.polygon_extension_complexity_sqrt -> PolygonXC.extensionComplexity_le_of_chainBound
 PROOF PolygonExtensionComplexity.polygon_extension_complexity_sqrt -> PolygonXC.formulation_of_chainBound
@@ -245,13 +255,25 @@ PROOF PolygonExtensionComplexity.square_root_order -> PolygonExtensionComplexity
 PROOF PolygonExtensionComplexity.square_root_order -> PolygonXC.generic_polygon_xc_lower_exists
 PROOF PolygonExtensionComplexity.square_root_order -> PolygonXC.Blocks.chain_bound
 PROOF PolygonExtensionComplexity.square_root_order -> PolygonXC.Lower.vertex_field
-PASS 61 modules, 752 declarations, 529 theorem constants
-2026-12-26T18:19:37+00:00 Replaying local modules with leanchecker -v
+PROOF PolygonXC.Dictionary.exact_threshold -> PolygonXC.Dictionary.width_two_positive
+PROOF PolygonXC.Dictionary.exact_threshold -> PolygonXC.Dictionary.width_one_positive
+PROOF PolygonXC.Dictionary.exact_threshold -> PolygonXC.Dictionary.width_three_exact
+PROOF PolygonXC.Dictionary.exact_threshold -> PolygonXC.Dictionary.adjacent_dictionary
+PROOF PolygonXC.Dictionary.exact_threshold -> PolygonXC.Dictionary.curve_adaptive
+PROOF PolygonXC.Dictionary.exact_threshold -> PolygonXC.Dictionary.curve_convergence
+PROOF PolygonXC.Dictionary.exact_threshold -> PolygonXC.Dictionary.menuValue_zero_iff
+PROOF PolygonXC.Dictionary.exact_threshold -> PolygonXC.Dictionary.finite_le_curve
+PROOF PolygonXC.Dictionary.exact_threshold -> StructureCompetition.tendsto_W_atTop
+PROOF PolygonXC.Dictionary.exact_threshold -> StructureCompetition.W_inf_le_W
+PROOF PolygonXC.Dictionary.exact_threshold -> StructureCompetition.menuErr_le_iff
+PASS 64 modules, 800 declarations, 574 theorem constants
+2026-12-26T19:10:17+00:00 Replaying local modules with leanchecker -v
 replaying StructureCompetition.MenuError
 replaying StructureCompetition.Basic
 replaying PolygonXC.Ray
 replaying PolygonXC.Strategies
 replaying PolygonXC.CycleLaw
+replaying PolygonXC.Two
 replaying PolygonXC.Residual
 replaying PolygonXC.Strip
 replaying PolygonXC.Assemble
@@ -266,6 +288,7 @@ replaying PolygonXC.LowerPolygon
 replaying PolygonXC.LowerVertices
 replaying PolygonXC.Solution
 replaying PolygonXC.GlobalDefs
+replaying PolygonXC.Threshold
 replaying PolygonXC.Normalize
 replaying PolygonXC.CyclePay
 replaying PolygonXC.Tangent
@@ -295,6 +318,7 @@ replaying PolygonXC.LowerEF
 replaying PolygonXC.Competition
 replaying PolygonXC.Rank
 replaying PolygonXC.CycleScale
+replaying PolygonXC.Bernstein
 replaying PolygonXC.LowerMenuData
 replaying PolygonXC.Guard
 replaying PolygonXC.GlobalSlice
@@ -308,7 +332,7 @@ replaying PolygonXC.LowerProjection
 replaying PolygonXC.GlobalLift
 replaying PolygonXC.LowerMenu
 replaying PolygonXC
-2026-12-26T18:20:19+00:00 Replaying all imports with leanchecker -v --fresh PolygonXC
+2026-12-26T19:11:03+00:00 Replaying all imports with leanchecker -v --fresh PolygonXC
 replaying PolygonXC with --fresh
-2026-12-26T18:28:43+00:00 Replay complete. Local object hashes unchanged.
-Verified 61 modules and their proof dependencies.
+2026-12-26T19:18:45+00:00 Replay complete. Local object hashes unchanged.
+Verified 64 modules and their proof dependencies.

@@ -33,6 +33,10 @@ open Lean
 #print axioms PolygonXC.Dictionary.generic_menu_lower_exists
 #print axioms PolygonXC.Dictionary.generic_necessary
 #print axioms PolygonXC.Dictionary.tangent_lower
+#print axioms PolygonXC.Dictionary.exact_threshold
+#print axioms PolygonXC.Dictionary.width_two_positive
+#print axioms PolygonXC.Dictionary.width_three_exact
+#print axioms PolygonXC.Dictionary.adjacent_dictionary
 
 private def expected : List (Name × List Name) := [
   (``PolygonExtensionComplexity.polygon_extension_complexity_sqrt,[
@@ -125,7 +129,19 @@ private def expected : List (Name × List Name) := [
     ``PolygonExtensionComplexity.planar_hull_formulation,
     ``PolygonXC.generic_polygon_xc_lower_exists,
     ``PolygonXC.Blocks.chain_bound,
-    ``PolygonXC.Lower.vertex_field])]
+    ``PolygonXC.Lower.vertex_field]),
+  (``PolygonXC.Dictionary.exact_threshold,[
+    ``PolygonXC.Dictionary.width_two_positive,
+    ``PolygonXC.Dictionary.width_one_positive,
+    ``PolygonXC.Dictionary.width_three_exact,
+    ``PolygonXC.Dictionary.adjacent_dictionary,
+    ``PolygonXC.Dictionary.curve_adaptive,
+    ``PolygonXC.Dictionary.curve_convergence,
+    ``PolygonXC.Dictionary.menuValue_zero_iff,
+    ``PolygonXC.Dictionary.finite_le_curve,
+    ``StructureCompetition.tendsto_W_atTop,
+    ``StructureCompetition.W_inf_le_W,
+    ``StructureCompetition.menuErr_le_iff])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
