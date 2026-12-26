@@ -1,0 +1,40 @@
+{
+  "doi": "10.5281/zenodo.25666451",
+  "url": "https://zenodo.org/records/25666451",
+  "title": "Thirteen vertices suffice for a nonrational four-polytope",
+  "version": "v1",
+  "date": "2026-12-27",
+  "creator": "Minrui Xu",
+  "orcid": "0009-0004-9123-7093",
+  "license": "CC BY 4.0",
+  "type": "Preprint",
+  "source": "https://github.com/nuodeng33/open-math-lean-studies/tree/467164d3384708f5b13c7c861f56a79a92dd2355/Nonrational",
+  "files": [
+    {
+      "name": "Nonrational-source-v1.zip",
+      "size": 128603,
+      "md5": "7539fc5d67b555040984f8305296367d",
+      "sha256": "dce9ece40d9b610b5b7ea403f40b9fdf0874261d5d30e9eae97ba3563950804e"
+    },
+    {
+      "name": "thirteen.pdf",
+      "size": 354010,
+      "md5": "d07847150ed8543b9ccbdb2524fcd5af",
+      "sha256": "0f02db7b98baa829b7bf0d4ce08e172ed6f103df1bc6b34d3d71b9491757ed5e"
+    },
+    {
+      "name": "thirteen.tex",
+      "size": 44476,
+      "md5": "d65d89390246f8485fc0994b38112557",
+      "sha256": "74c852a72fa32758f6e62557c0cacb2bc87de39b56408b60f52fd27be23c61e9"
+    }
+  ],
+  "descriptions": [
+    {
+      "description": "The paper gives explicit nonrational four-polytopes with thirteen and fourteen vertices. For either combinatorial type, realization over a real subfield K is possible exactly when √5 belongs to K. Seven incidence implications force an irrational ratio in every realization. The construction answers the upper-bound variant of Firsching’s question (https://arxiv.org/abs/1803.05205). It improves the fifteen-vertex upper bound of Folkerts (https://doi.org/10.5281/zenodo.25210808). Combined with the earlier lower bound of eleven (https://doi.org/10.5281/zenodo.24366475), it leaves the exact minimum among 11, 12 and 13.\n\nFor each positive support pattern the least ordinary rank is five when K contains √5 and six otherwise. Rank-five rational products can meet all but one incidence with the exceptional positive entry tending to zero. Using the menu errors from Chapter 7 of Xu and Wang, Structural Competition in Computation (https://doi.org/10.5281/zenodo.25578336), the paper proves that two labellings of one rational vertex set cover every prescribed binary support row. Over fields missing √5 no single labelled configuration does so. The error comparison concerns binary supports.\n\nThe archive contains the Lean 4.37.1 proofs, kernel replay record, exact arithmetic programs, data and LaTeX. Formal verification covers 47 project modules with --trust=0 and a fresh replay of the imports. OpenAI models assisted with the configuration search, proof design, verification, drafting and code. AI-assisted source reviews are included. This is a preprint without external human peer review.\n\nReproducibility files and audit trail at https://github.com/nuodeng33/open-math-lean-studies/tree/467164d3384708f5b13c7c861f56a79a92dd2355/Nonrational",
+      "descriptionType": "Abstract"
+    }
+  ],
+  "datacite": "findable",
+  "verified": "The three public downloads were compared byte for byte with the release files."
+}

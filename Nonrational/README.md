@@ -1,6 +1,8 @@
 # Thirteen vertices suffice for a nonrational four-polytope
 
-Minrui Xu · Lean 4.37.1
+[Minrui Xu](https://orcid.org/0009-0004-9123-7093) · Lean 4.37.1 · Preprint v1
+
+[PDF](Paper/thirteen.pdf) · [LaTeX](Paper/thirteen.tex) · [DOI 10.5281/zenodo.25666451](https://doi.org/10.5281/zenodo.25666451) · [Lean and source ZIP](https://zenodo.org/records/25666451/files/Nonrational-source-v1.zip?download=1) · [Public record](Publication/README.md) · [Upstream issue](https://github.com/google-deepmind/formal-conjectures/issues/12316)
 
 There is a four-polytope with thirteen vertices whose nonempty face poset has no rational realization. For every subfield \(K\subseteq\mathbb R\), the constructed type is realizable over \(K\) exactly when \(\sqrt5\in K\). A second example has fourteen vertices and the same field criterion.
 
