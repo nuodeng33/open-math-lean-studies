@@ -1,0 +1,15 @@
+name = "polygon_xc"
+version = "0.1.0"
+defaultTargets = ["PolygonXC"]
+moreLeanArgs = ["--trust=0", "-DwarningAsError=true"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "structure_competition"
+path = "../../StructureCompetition/Lean"
+
+[[lean_lib]]
+name = "PolygonXC"
