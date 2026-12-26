@@ -211,6 +211,12 @@ open Lean
 #print axioms RankCompetition.TR05.first_split
 #print axioms RankCompetition.TR05.room_split
 #print axioms RankCompetition.TR05.narrow_exception
+#print axioms RankCompetition.NR01.Transfer.Arc.edge_bound
+#print axioms RankCompetition.NR01.Transfer.Arc.singleton_bound
+#print axioms RankCompetition.NR01.Transfer.Arc.separated
+#print axioms RankCompetition.NR01.Transfer.OddPower.disconnected
+#print axioms RankCompetition.NR01.Transfer.Scale.shorter
+#print axioms RankCompetition.NR01.Transfer.Scale.Entries.two
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -1019,7 +1025,23 @@ private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.narrow_exception, [
     ``RankCompetition.TR05.first_split,
     ``RankCompetition.TR05.room_split,
-    ``RankCompetition.TR05.Bundles.pay_of_gap])]
+    ``RankCompetition.TR05.Bundles.pay_of_gap]),
+  (``RankCompetition.NR01.Transfer.Arc.edge_bound, [
+    ``RankCompetition.NR01.Transfer.Arc.Core.bound,
+    ``RankCompetition.NR01.Transfer.Arc.Band.empty_arc]),
+  (``RankCompetition.NR01.Transfer.Arc.singleton_bound, [
+    ``RankCompetition.NR01.Transfer.Arc.transitions,
+    ``RankCompetition.NR01.Transfer.Arc.edge_bound]),
+  (``RankCompetition.NR01.Transfer.Arc.separated, [
+    ``RankCompetition.NR01.Transfer.Arc.spanned.raise]),
+  (``RankCompetition.NR01.Transfer.OddPower.disconnected, [
+    ``RankCompetition.NR01.Transfer.OddPower.Linked.negative,
+    ``RankCompetition.NR01.Transfer.OddPower.diametric_neg]),
+  (``RankCompetition.NR01.Transfer.Scale.shorter, [
+    ``RankCompetition.NR01.Transfer.Scale.disconnected,
+    ``RankCompetition.NR01.Transfer.Scale.entry]),
+  (``RankCompetition.NR01.Transfer.Scale.Entries.two, [
+    ``RankCompetition.NR01.Transfer.Scale.Defined.total])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

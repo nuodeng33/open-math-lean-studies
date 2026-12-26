@@ -58,6 +58,11 @@ import RankCompetition.NR01.TransferOddPermutation
 import RankCompetition.NR01.TransferDiagonalBound
 import RankCompetition.NR01.TransferArcCycles
 import RankCompetition.TR05.FirstSplit
+import RankCompetition.NR01.TransferArcBreak
+import RankCompetition.NR01.TransferArcTransitions
+import RankCompetition.NR01.TransferOddAntipodes
+import RankCompetition.NR01.TransferScaleKernel
+import RankCompetition.NR01.TransferScaleLinks
 
 /-!
 Research results for the two problem statements. The exact target
