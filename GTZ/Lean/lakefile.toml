@@ -1,0 +1,18 @@
+name = "ra18_real"
+version = "0.1.0"
+defaultTargets = ["RA18"]
+moreLeanArgs = ["--trust=0", "-DwarningAsError=true"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "structure_competition"
+path = "../../StructureCompetition/Lean"
+
+[[lean_lib]]
+name = "RA18"
+
+[[lean_lib]]
+name = "FixedPointTheorems"
