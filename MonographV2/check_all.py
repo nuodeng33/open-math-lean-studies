@@ -20,7 +20,7 @@ def main():
     print("Checking Chapter 5 joint rank", flush=True)
     subprocess.run([sys.executable, "-B", str(rank / "verify.py"), "--check-only"],
                    cwd=rank, check=True)
-    for name in ("Scales", "Joint"):
+    for name in ("Scales", "Joint", "Sieve"):
         print(f"Checking {name}", flush=True)
         subprocess.run([sys.executable, "-B", str(ROOT / "replay.py"), name], cwd=ROOT, check=True)
     print("All selected evidence checks passed.")

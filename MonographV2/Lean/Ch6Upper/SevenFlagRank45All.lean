@@ -1,0 +1,130 @@
+module
+public import Ch6Upper.SevenFlagRank45Pilot
+public import Ch6Upper.SevenFlag45Finite
+public import Ch6Upper.SevenFlagRank45Block01
+public import Ch6Upper.SevenFlagRank45Block03
+public import Ch6Upper.SevenFlagRank45Block05
+public import Ch6Upper.SevenFlagRank45Block07
+public import Ch6Upper.SevenFlagRank45Block09
+public import Ch6Upper.SevenFlagRank45Block11
+public import Ch6Upper.SevenFlagRank45Block13
+public import Ch6Upper.SevenFlagRank45Block15
+public import Ch6Upper.SevenFlagRank45Block17
+public import Ch6Upper.SevenFlagRank45Block19
+public import Ch6Upper.SevenFlagRank45Block21
+public import Ch6Upper.SevenFlagRank45Block23
+public import Ch6Upper.SevenFlagRank45Block25
+public import Ch6Upper.SevenFlagRank45Block27
+public import Ch6Upper.SevenFlagRank45Block29
+public import Ch6Upper.SevenFlagRank45Block31
+public import Ch6Upper.SevenFlagRank45Block33
+public import Ch6Upper.SevenFlagRank45Block35
+public import Ch6Upper.SevenFlagRank45Block37
+public import Ch6Upper.SevenFlagRank45Block39
+public import Ch6Upper.SevenFlagRank45Block41
+public import Ch6Upper.SevenFlagRank45Block43
+
+@[expose] public section
+namespace MF25.SevenFlag
+set_option maxHeartbeats 3000000 in
+theorem flag44_all_columns (j : Fin 45) : flag44ColumnCalc flag44Seed j = flag44Cols.getD j.val [] := by
+  fin_cases j
+  · exact flag44_col0
+  · exact flag44_col1
+  · exact flag44_col2
+  · exact flag44_col3
+  · exact flag44_col4
+  · exact flag44_col5
+  · exact flag44_col6
+  · exact flag44_col7
+  · exact flag44_col8
+  · exact flag44_col9
+  · exact flag44_col10
+  · exact flag44_col11
+  · exact flag44_col12
+  · exact flag44_col13
+  · exact flag44_col14
+  · exact flag44_col15
+  · exact flag44_col16
+  · exact flag44_col17
+  · exact flag44_col18
+  · exact flag44_col19
+  · exact flag44_col20
+  · exact flag44_col21
+  · exact flag44_col22
+  · exact flag44_col23
+  · exact flag44_col24
+  · exact flag44_col25
+  · exact flag44_col26
+  · exact flag44_col27
+  · exact flag44_col28
+  · exact flag44_col29
+  · exact flag44_col30
+  · exact flag44_col31
+  · exact flag44_col32
+  · exact flag44_col33
+  · exact flag44_col34
+  · exact flag44_col35
+  · exact flag44_col36
+  · exact flag44_col37
+  · exact flag44_col38
+  · exact flag44_col39
+  · exact flag44_col40
+  · exact flag44_col41
+  · exact flag44_col42
+  · exact flag44_col43
+  · exact flag44_col44
+set_option maxHeartbeats 3000000 in
+theorem flag44_all_inverse_rows (i : Fin 45) : flag44CheckRow i.val = true := by
+  fin_cases i
+  · exact flag44_invrow0
+  · exact flag44_invrow1
+  · exact flag44_invrow2
+  · exact flag44_invrow3
+  · exact flag44_invrow4
+  · exact flag44_invrow5
+  · exact flag44_invrow6
+  · exact flag44_invrow7
+  · exact flag44_invrow8
+  · exact flag44_invrow9
+  · exact flag44_invrow10
+  · exact flag44_invrow11
+  · exact flag44_invrow12
+  · exact flag44_invrow13
+  · exact flag44_invrow14
+  · exact flag44_invrow15
+  · exact flag44_invrow16
+  · exact flag44_invrow17
+  · exact flag44_invrow18
+  · exact flag44_invrow19
+  · exact flag44_invrow20
+  · exact flag44_invrow21
+  · exact flag44_invrow22
+  · exact flag44_invrow23
+  · exact flag44_invrow24
+  · exact flag44_invrow25
+  · exact flag44_invrow26
+  · exact flag44_invrow27
+  · exact flag44_invrow28
+  · exact flag44_invrow29
+  · exact flag44_invrow30
+  · exact flag44_invrow31
+  · exact flag44_invrow32
+  · exact flag44_invrow33
+  · exact flag44_invrow34
+  · exact flag44_invrow35
+  · exact flag44_invrow36
+  · exact flag44_invrow37
+  · exact flag44_invrow38
+  · exact flag44_invrow39
+  · exact flag44_invrow40
+  · exact flag44_invrow41
+  · exact flag44_invrow42
+  · exact flag44_invrow43
+  · exact flag44_invrow44
+theorem flag44_exact_rank : MvPolynomial.eval (fun k => (flag44Seed k : ℝ)) (Ch6Upper.GenericFiniteFibers.jacobianMatrix flag44Formal).det ≠ 0 :=
+  flag44_rank_of_checks flag44_all_columns flag44_all_inverse_rows
+#print axioms flag44_all_columns
+#print axioms flag44_all_inverse_rows
+#print axioms flag44_exact_rank
+end MF25.SevenFlag

@@ -21,6 +21,9 @@ ALLOW = {"propext", "Classical.choice", "Quot.sound"}
 FLAGS = ["-j1", "--trust=0", "-DwarningAsError=true", "-DautoImplicit=false",
          "-DrelaxedAutoImplicit=false", "-R", "."]
 IMPORT = re.compile(r"^(?:public )?(?:meta )?import (?:all )?([\w.]+)[ \t]*(?:--.*)?$", re.M)
+IMPORT_BRIDGES = {"KhanBounds.NormalizeCore": "KhanBounds.Normalize",
+                  "KhanBounds.TrackCore": "KhanBounds.Track",
+                  "KhanSieve.RepeatBoundActualCore": "KhanSieve.RepeatBound"}
 LOCAL = {"Ch6Upper", "WeightedDilation", "WeightedCoverage", "WeightedBoxes",
          "BoxFixedPoint", "JointBoxResidual", "SixNormalizedJoint", "SevenRectangles"}
 THIRD_PARTY = {"FixedPointTheorems"}
@@ -52,7 +55,7 @@ def file_for(mod):
 
 def source_for(module):
     family = module.split(".", 1)[0]
-    if family in LOCAL | THIRD_PARTY:
+    if module in IMPORT_BRIDGES or family in LOCAL | THIRD_PARTY:
         return HERE / "Lean" / file_for(module)
     base = {"StructureCompetition": LOCK,
             "MatrixCertificates": VENDOR, "Connections": VENDOR}.get(family, ROOT / "Monograph")
@@ -94,6 +97,24 @@ def validate_audit(text, expected):
             {name: sorted(set(a.replace(" ", "").split(",")) - {""}) for name, a in endpoints})
 
 
+def verify_prior_receipt(base, module, record):
+    """Some original four-hash receipts predate the available raw logs."""
+    filename = base / (module + ".receipt")
+    data = contents(filename)
+    require(sha(data) == record["receipt_sha256"], module + " receipt")
+    pairs = [s.split() for s in data.decode().splitlines()]
+    require(len(pairs) == 4 and all(len(p) == 2 for p in pairs), module + " receipt shape")
+    stem = module.split(".")[-1]
+    expected = {
+        f"src/Ch6Upper/{stem}.lean": record["source"],
+        f"objects/Ch6Upper/{stem}.olean": record["object"],
+        f"logs/{stem}.log": record["archived_elaboration"],
+        f"logs/{stem}.kernel.log": record["replay"],
+    }
+    require({p: h for h, p in pairs} == expected, module + " four recorded hashes")
+    require(all(re.fullmatch(r"[0-9a-f]{64}", h) for h, _ in pairs), module + " digest")
+
+
 def read_packet(tag):
     base = HERE / "Evidence" / tag
     pack = read(base / "manifest.json")
@@ -108,13 +129,21 @@ def read_packet(tag):
         license_file = HERE / "Lean/FixedPointTheorems/LICENSE"
         license_text = contents(license_file)
         require(sha(license_text) == pack["license_sha256"], "third-party license")
-    require(targets == set(pack["objects"]), "receipt coverage")
+    wrappers = set(order) & IMPORT_BRIDGES.keys()
+    for m in wrappers:
+        expected_source = f"module\npublic import {IMPORT_BRIDGES[m]}\n".encode()
+        require(buffers[m] == expected_source, "import bridge " + m)
+    require((targets | wrappers) == set(pack["objects"]), "receipt coverage")
     for m, item in pack["objects"].items():
         require(item["source"] == pack["sources"][m], m)
         require(item["object"] == item["replayed_object"], m + " object mismatch")
         for key in ("source", "object", "elaboration", "replay"):
             require(re.fullmatch(r"[0-9a-f]{64}", item[key]), m + " " + key)
         for label, code in [("elaboration", "LEAN_EXIT=0"), ("replay", "CHECKER_EXIT=0")]:
+            if label == "replay" and "receipt_sha256" in item:
+                require(tag in {"Sieve", "Upper"} and m.startswith("Ch6Upper."), m)
+                verify_prior_receipt(base, m, item)
+                continue
             buf = contents(base / (m + "." + label + ".log"))
             require(sha(buf) == item[label], m + " " + label)
             text = buf.decode("utf8")
@@ -166,17 +195,29 @@ def rebuild(tag, packages, target):
     text = execute([binary / "lean", *FLAGS, "Inspect.lean"], target, env)
     table, axioms = validate_audit(text, pack["modules"])
     require(table == pack["modules"] and axioms == pack["endpoints"], "audit mismatch")
+    # Windows resolves each search path while finding checker targets. Put
+    # the large, disjoint dependency trees first to avoid redundant lookups.
+    ordered = [(packages / "mathlib/.lake/build/lib/lean").resolve(),
+               (binary.parent / "lib/lean").resolve(), *[p.resolve() for p in libs]]
+    env["LEAN_PATH"] = os.pathsep.join(map(str, dict.fromkeys(ordered)))
     for family in sorted({m.split(".")[0] for m in order}):
-        print(f"replaying {family}", flush=True)
-        log = execute([binary / "leanchecker", "-v", family], target, env)
-        replayed = re.findall(r"^replaying (\S+)", log, re.M)
-        require(sorted(replayed) == sorted(m for m in order if m.startswith(family + ".")),
-                f"incomplete replay for {family}")
+        names = sorted(m for m in order if m.split(".")[0] == family)
+        # A large prefix causes the tool to retain many replay environments.
+        # Split large families into separate processes while keeping the exact
+        # namespace coverage. A module can itself be a prefix of another one.
+        queries = [family] if len(names) <= 4 else [
+            m for m in names if not any(m.startswith(t + ".") for t in names)]
+        replayed = []
+        for name in queries:
+            print(f"replaying {name}", flush=True)
+            log = execute([binary / "leanchecker", "-v", name], target, env)
+            replayed.extend(re.findall(r"^replaying (\S+)", log, re.M))
+        require(sorted(replayed) == names, f"incomplete replay for {family}")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("packet", choices=["Typical", "Scales", "Joint"], default="Typical", nargs="?")
+    parser.add_argument("packet", choices=["Typical", "Scales", "Joint", "Sieve"], default="Typical", nargs="?")
     parser.add_argument("--build", action="store_true", help="rebuild sources and replay modules")
     parser.add_argument("--packages", type=Path, default=LOCK / ".lake/packages")
     opts = parser.parse_args()

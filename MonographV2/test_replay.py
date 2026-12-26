@@ -93,5 +93,22 @@ class VolumePackets(unittest.TestCase):
                 replay.read_packet("Scales")
 
 
+class SievePacket(unittest.TestCase):
+    def test_primitive_path_theorem(self):
+        pack, _, _, _ = replay.read_packet("Sieve")
+        self.assertIn("MF25.SevenFlag.published_seven_sieve", pack["endpoints"])
+        self.assertEqual(pack["objects"]["Ch6Upper.SevenFlagPublished"]["origin"], "local")
+
+    def test_archived_digest_change(self):
+        before = replay.contents
+
+        def read(p):
+            return before(p) + b"\n" if p.suffix == ".receipt" else before(p)
+
+        with patch.object(replay, "contents", read):
+            with self.assertRaisesRegex(ValueError, "receipt"):
+                replay.read_packet("Sieve")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -10,6 +10,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [4 · Joint density](Chapter04/README.md) | Real chart closures, worst errors on the same unit sphere, the projection comparison and Taylor limits |
 | [5 · Joint rank](Chapter05/JointRank/README.md) | Transfer from the schedule certificate to the full derivative rank of the corresponding circuit |
 | [6 · Typical costs](Lean/Ch6Upper/TypicalCostActual.lean) | Proposition 6.2 and the general step for Proposition 6.7 |
+| [6 · Seven-product sieve](Lean/Ch6Upper/SevenFlagPublished.lean) | Rational exclusions at 43 and above 44, and one exceptional polynomial for all discarded paths at 44 |
 | [6 · Weighted boxes](Lean/WeightedBoxes.lean) | Exact invariance of the proportion of computable centered monic polynomials under positive weighted dilation |
 | [6 · Simultaneous constraints](Lean/JointBoxResidual.lean) | Rectangular fixed points, a simultaneous residual equation and the normalized six-product consumer |
 
@@ -59,3 +60,17 @@ The `Scales` packet covers three modules and the `Joint` packet covers four. Bot
 python -B MonographV2/replay.py Scales --build
 python -B MonographV2/replay.py Joint --build
 ```
+
+## Chapter 6 · Seven-product sieve
+
+[Proposition 6.5](Lean/Ch6Upper/SevenFlagPublished.lean) starts from the unnormalized program register. Each productive gate records its two input degrees in decreasing order and the new leading degree. Away from the zero locus of a single nonzero rational polynomial, every such history at degree 44 has the following triples.
+
+```text
+(1,1,2) (2,2,4) (4,4,8) (8,4,12) (12,12,24) (12,12,20) (24,20,44)
+```
+
+[Normalization](Lean/Ch6Upper/SevenFlagRawHistory.lean) preserves the recorded degrees. [Accounting](Lean/Ch6Upper/SevenFlagSamePath.lean) bounds the parameters of the given trajectory. The [enumeration](Lean/Ch6Upper/SevenFlagTraceFamily.lean) includes discarded branches, and [specialization](Lean/Ch6Upper/SevenFlagTraceSpecialize.lean) preserves a prescribed sequence. The [finite product](Lean/Ch6Upper/SevenFlagEveryPath.lean) combines the rational obstructions. The accompanying [45-coordinate map](Lean/Ch6Upper/SevenFlagOriginalGeneric.lean) has finite fibers and local uniform bounds on coordinates and reciprocal guards on a generic locus. The algebraic boundary is 44. The exact gap-free degree at seven products remains open.
+
+The [manifest](Evidence/Sieve/manifest.json) pins 340 project sources. The declaration audit covers 1,444 declarations in 93 chapter modules, including generated and private constants. Three additional files only re-export existing library modules. Of the 96 records, 47 have local kernel replays and 31 have prior strict and replay logs with matching sources and objects. For the remaining 18, the archive supplies the four original SHA-256 digests. Both the source and main object have been matched, and the local strict log is included. Those 18 historical replay logs are available by digest only. The six new modules leading to `published_seven_sieve` have local kernel logs.
+
+Run `python -B MonographV2/replay.py Sieve` to verify the archived evidence. Add `--build` to rebuild and replay the full dependency closure locally.
