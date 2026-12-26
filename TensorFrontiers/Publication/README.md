@@ -16,6 +16,8 @@ With all three files in one directory, save [SHA256SUMS](SHA256SUMS) there and r
 
 ## Scope
 
+The [Clopen announcement](https://clopen.solutions/submissions/a-counterexample-to-border-comons-conjecture-at-minimal-border-rank/v1/) records a disproof claim for OP-00127. At publication the paper carried the AI-Verified badge and the Lean verification passed, including kernel replay and three additional checkers. The platform reported that the automated reading of `TensorFrontiers.TR10.answer` could not be completed. Fidelity to the problem statement remained unconfirmed. See the [statement comparison](../Verification/scope.md) for the source review.
+
 Theorem 1.1 gives a negative answer for concise complex symmetric cubics of every dimension at least 9215. The ordinary border rank equals the first flattening rank. The paper leaves the precise symmetric border rank and the smallest counterexample dimension open. It discusses [earlier work on the nonminimal case](https://doi.org/10.5281/zenodo.25287230).
 
 The author filed [OpenProblemsInNLA #484](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/484) to report the solution and request review. The submission includes the limits of the result, the Lean checks and the role of [Xu and Wang’s monograph](https://doi.org/10.5281/zenodo.25578336). Proposition 7.1 enters the finite dictionary comparison in Corollary 11.1. The rank separation has an independent proof.

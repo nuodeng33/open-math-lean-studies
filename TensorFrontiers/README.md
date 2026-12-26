@@ -2,7 +2,7 @@
 
 **Minrui Xu** · [ORCID 0009-0004-9123-7093](https://orcid.org/0009-0004-9123-7093)
 
-[Zenodo v1](https://doi.org/10.5281/zenodo.25659580) · [Files and checksums](Publication/README.md) · [OpenProblemsInNLA #484](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/484)
+[Clopen v1](https://clopen.solutions/submissions/a-counterexample-to-border-comons-conjecture-at-minimal-border-rank/v1/) · [Zenodo v1](https://doi.org/10.5281/zenodo.25659580) · [Files and checksums](Publication/README.md) · [OpenProblemsInNLA #484](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/484)
 
 [Preprint](TR10/Paper/tr10.pdf) · [LaTeX](TR10/Paper/tr10.tex) · [Lean proof](Lean/TensorFrontiers/TR10.lean) · [Verification](Verification/README.md) · [Rational array](TR10/Sparse/README.md)
 
