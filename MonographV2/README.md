@@ -6,7 +6,8 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 
 | Chapter | Scope |
 | --- | --- |
-| [3 · Finite fields](Finite/README.md) | Systems 220, 235 and 272 over the field of 31 elements, with 11, 12 and 12 original generators respectively |
+| [3 · Finite fields](Finite/README.md) | Systems 000, 220, 235 and 272 over the field of 31 elements, each using its original generators |
+| [3 · Quadratic displacement](Shift/README.md) | The two implications from the eleven normalized residue equations in Section 3.7 |
 | [4 · Joint density](Chapter04/README.md) | Real chart closures and worst errors, regular B estimates, sharp Euclidean bounds, Taylor limits and the projective double cover |
 | [5 · Joint rank](Chapter05/JointRank/README.md) | Transfer from the schedule certificate to the full derivative rank of the corresponding circuit |
 | [6 · Typical costs](Lean/Ch6Upper/TypicalCostActual.lean) | Proposition 6.2 and the general step for Proposition 6.7 |
