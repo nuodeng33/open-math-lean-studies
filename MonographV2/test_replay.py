@@ -358,6 +358,32 @@ class LowPlanePacket(unittest.TestCase):
             replay.read_packet("LowPlane")
 
 
+class PlaneProgram(unittest.TestCase):
+    def test_centered_chart_and_readout(self):
+        p = replay.read_packet("Plane56")[0]
+        self.assertEqual(set(p["parents"]), {"Upper", "LowPlane"})
+        self.assertEqual(len(p["sources"]), 84)
+        self.assertEqual(len(p["modules"]), 6)
+        self.assertEqual(len(p["endpoints"]), 14)
+        self.assertEqual(len(p["linked"]), 13)
+        for name in ("disc", "eight_products", "output_head", "free_readout",
+                     "solve_readout", "local_of_chart", "pair_of_charts",
+                     "chart_analytic", "chart_formula", "jet_sound", "column_sound"):
+            self.assertIn("Ch6Upper.Plane56." + name, p["endpoints"])
+
+    def test_changed_parent(self):
+        read = replay.read
+
+        def tamper(path):
+            p = read(path)
+            if path == replay.HERE / "Evidence/Plane56/manifest.json":
+                p["linked"]["JetWords.LowTargets"] = "9" * 64
+            return p
+
+        with patch.object(replay, "read", tamper), self.assertRaisesRegex(ValueError, "linked object"):
+            replay.read_packet("Plane56")
+
+
 class CentralSix(unittest.TestCase):
     def test_final_rows(self):
         p = replay.read_packet("Central06")[0]

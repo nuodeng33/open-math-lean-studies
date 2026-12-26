@@ -203,6 +203,10 @@ The [transfer to arbitrary targets](Lean/JetWords/ReadoutScale.lean) and [all lo
 
 Check the [six modules and 17 reports](Evidence/LowPlane/manifest.json) with `python -B MonographV2/replay.py LowPlane`. Pass `--build` to compile and replay the full dependency closure.
 
+The [55-parameter program](Lean/Ch6Upper/Plane56Chart.lean) realizes both active readout changes in eight products whenever the coefficient at index 31 is positive. Its [leading terms](Lean/Ch6Upper/Plane56Head.lean) are independent of the parameters. The [readout proof](Lean/Ch6Upper/Plane56Readout.lean) also adjusts the three free coefficients and constructs the two local readouts from solutions of the chart equations. The [analyticity proof](Lean/Ch6Upper/Plane56Analytic.lean) and [dyadic derivative evaluator](Lean/Ch6Upper/Plane56Dual.lean) use the same chart. The [formula check](Lean/Ch6Upper/Plane56Circuit.lean) identifies the finite expression with the real polynomial.
+
+Run `python -B MonographV2/replay.py Plane56` for the [program and its 14 audit reports](Evidence/Plane56/manifest.json). This packet still needs the numerical inverse estimates for both centers to discharge the local hypotheses of the exterior theorem.
+
 ## Chapter 6 · Two planar tests
 
 [Angles](Lean/JetWords/Angles.lean) uses the real inner-product angle on the complex plane. It takes the infimum over unit directions of each cone, proves a bound at every unit vector and exhibits a vector attaining that bound. The cone of slopes between −1 and 1 has maximum angular distance π/4. Including the vertical line reduces it to π/8. These are the angular quantities in the example on page 141.
