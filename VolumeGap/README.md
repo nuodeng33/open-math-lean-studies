@@ -2,13 +2,13 @@
 
 **Partial result.** The joint order requested in [TR-03](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/8fe53be9731b46f63a1484d7f9d60aeb95dd962a/randomized-and-low-rank-approximation/TR-03/README.md) remains open in this development. This branch proves a strict lower bound and a reduction of the complementary upper bound to equal dimensions. A gap remains between the two estimates.
 
-For $2\le k\le n-2$ the formalized lower bound is
+For $2\le k\le n-2$, put $m=n-k$ and choose any integer $1\le d\le m$. The formalized bound is
 
 $$
-R_{n,k}\ \ge\ \frac{3(k+1)}{2(k+2)}\ >1 .
+R_{n,k}\ \ge\ \frac{3d(k+1)}{(k+d)(d+2)} .
 $$
 
-For example, the right side is $9/8$ at $k=2$, $5/4$ at $k=4$, and approaches $3/2$ as $k$ increases. This is a bound on the supremum. A strictly positive spectrum with $x_k<y_k$ exists for each admissible pair. No attainment of the supremum over spectra is assumed.
+Taking $d=2$ gives $3(k+1)/(2(k+2))>1$. Whenever $d^2\le k$ the bound is at least $3-9/d$. In particular $\liminf_{\min(k,n-k)\to\infty} R_{n,k}\ge3$. This leaves both convergence and unbounded growth undecided. A strictly positive spectrum with $x_k<y_k$ exists for each admissible pair. No attainment of the supremum over spectra is assumed.
 
 ## Scope and proof map
 
@@ -20,13 +20,30 @@ For example, the right side is $9/8$ at $k=2$, $5/4$ at $k=4$, and approaches $3
 * [Weighted](Lean/TR03/Weighted.lean) identifies $L_{s-1}$ with a polynomial expression for the determinant-squared weighted inverse trace. [Comparison](Lean/TR03/Comparison.lean) and [Spike](Lean/TR03/Spike.lean) then give $3x_k\le 2(k+2)s$ for every positive precision spectrum dominating an $s$-coordinate mask. The comparison only uses inverses on nonsingular blocks.
 * [Lower](Lean/TR03/Lower.lean) takes precision eigenvalues $1+t$ on the mask and $t$ off the mask, for $t>0$. A scalar polynomial inequality extends to zero. It involves no exchange of a limit with the maximum or minimum. See `TR03.ratio_lower` and `TR03.strict_spectrum`.
 
+## Varying the contraction rank
+
+For a rank-$d$ real orthogonal projection $P$ on $N$ coordinates, write $p_I=\det P_{II}$, $L_j=\sum_{|I|=j}p_I^2$ and $F=L_d$. Set
+
+$$
+T(P,v)=\sum_{|S|=d-1}\left(\sum_{i\notin S}v_i p_{S\cup\{i\}}\right)^2.
+$$
+
+[Packing](Lean/TR03/Packing.lean) gives $3T(P,v)\le(d+2)F\|v\|^2$ by induction from the rank-one Cauchy inequality. Here are the main steps.
+
+1. At a putative violation, [CofMaximum](Lean/TR03/CofMaximum.lean) maximizes $t=T/F$ jointly on the compact set of projections and the vector unit ball. The denominator is positive and homogeneity forces a unit maximizing vector.
+2. Let $A_i$ and $N_i$ be the parts of $F$ and $T$ indexed by sets containing $i$. Scale coordinate $i$ of the projected space by $\sqrt s$ for $s>0$. Up to a common positive factor, maximal minors containing $i$ acquire a factor $s$. Simultaneously replace $v_i$ by $v_i/s$. The two-sided maximality inequality yields $N_i=t(A_i-Fv_i^2)$ in [CofStationary](Lean/TR03/CofStationary.lean), without any simplicity assumption.
+3. [QuadraticSpan](Lean/TR03/QuadraticSpan.lean) supplies a projection $Q$ of trace at most $d(d+1)/2$ fixing coordinatewise products from the range of $P$. Each cofactor column belongs to this subspace by rank-one contraction or vanishes. It contains the maximizer $v$. Subtracting $zQ e_i$ from $v$ preserves $N_i$. The induction applied after contracting $i$ gives
+   $3t(A_i-Fv_i^2)\le(d+1)A_i(1-2zv_i+z^2 Q_{ii})$.
+4. [CofStep](Lean/TR03/CofStep.lean) and [CofSum](Lean/TR03/CofSum.lean) optimize a scalar inequality, handling $A_i=0$ separately. Summing with $\sum_i A_i=dF$ and the trace bound on $Q$ rules out $3t>d+2$.
+5. Testing on the vector of ones gives $3L_{d-1}\le N(d+2)L_d$. For projections of rank $m$ on $k+m$ coordinates, [LayerCarry](Lean/TR03/LayerCarry.lean) iterates contraction with the codimension fixed. The result is $3d L_{m-1}\le m(k+d)(d+2)L_m$. [RankTransfer](Lean/TR03/RankTransfer.lean) converts this to a ratio bound on the original positive-spectrum supremum by the scalar perturbation argument above. The resulting [RankBound](Lean/TR03/RankBound.lean) contains `TR03.rank_bound` and `TR03.approaches_three`.
+
 ## Reduction at fixed complementary size
 
 For $m=n-k$ and $k\ge m\ge1$, [Balanced.lean](Lean/TR03/Balanced.lean) proves
 
-$
+$$
 R_{n,k}\le 40 R_{2m,m}.
-$
+$$
 
 The stronger per-spectrum statement `TR03.spectrum_to_balanced` produces a positive comparison spectrum in dimension $2m$. The following steps explain where the dimension-free constant comes from.
 
@@ -41,9 +58,9 @@ The stronger per-spectrum statement `TR03.spectrum_to_balanced` produces a posit
 
 For $2\le k\le n/2$, [Covariance.lean](Lean/TR03/Covariance.lean) proves $R_{n,k}\le(260/3)R_{2k,k}$. Combining both directions, [Universal.lean](Lean/TR03/Universal.lean) gives the following **unconditional** comparison for every $2\le k\le n-2$, with $r=\min(k,n-k)$.
 
-$
+$$
 \frac{3(k+1)}{2(k+2)} \le R_{n,k}\le\frac{260}{3}R_{2r,r}.
-$
+$$
 
 Moreover the supremum over all size pairs with smaller dimension $r$ lies between $R_{2r,r}$ and $(260/3)R_{2r,r}$. The reverse comparison in this last assertion uses the presence of the balanced instance in the class. There is no pointwise reverse comparison asserted for every individual pair.
 
@@ -77,6 +94,6 @@ lake exe cache get
 python verify.py --fresh
 ```
 
-Alternatively, supply an existing clean cache of the pinned packages with `--packages PATH`. The verifier uses an empty output directory, `--trust=0`, warning-as-error, an axiom audit, proof dependency checks and kernel replay. The extra `--fresh` step replays the root with all imports from an empty kernel environment. [Machine log](verification.txt) · [AI review of the lower bound](review.md) · [AI review of precision reduction](review-balanced.md) · [AI review of covariance reduction](review-covariance.md).
+Alternatively, supply an existing clean cache of the pinned packages with `--packages PATH`. The verifier uses an empty output directory, `--trust=0`, warning-as-error, an axiom audit, proof dependency checks and kernel replay. The extra `--fresh` step replays the root with all imports from an empty kernel environment. [Machine log](verification.txt) · [AI review of the lower bound](review.md) · [AI review of precision reduction](review-balanced.md) · [AI review of covariance reduction](review-covariance.md) · [AI review of the all-rank estimate](review-cofactor.md).
 
 Research lead · Minrui Xu. OpenAI Codex assisted in the mathematics, Lean proofs, writing and automated review. No external human peer review or historical priority is claimed.

@@ -42,6 +42,20 @@ open Lean
 #print axioms TR03.envelope
 #print axioms TR03.unconditional_bounds
 #print axioms TR03.balanced_transfer
+#print axioms TR03.Cof.packing
+#print axioms TR03.Cof.slope_eq
+#print axioms TR03.Cof.fixed_at_max
+#print axioms TR03.Cof.stationary
+#print axioms TR03.Cof.scalar_test
+#print axioms TR03.Cof.sum_test
+#print axioms TR03.quadratic_support
+#print axioms TR03.reweight
+#print axioms TR03.Cof.layer_bound
+#print axioms TR03.layer_carry
+#print axioms TR03.rank_transfer
+#print axioms TR03.rank_bound
+#print axioms TR03.rank_estimate
+#print axioms TR03.approaches_three
 
 private def expected : List (Name × List Name) := [
   (``TR03.ratio_lower, [``TR03.dominated_mixed,
@@ -115,7 +129,33 @@ private def expected : List (Name × List Name) := [
     ``TR03.spectrum_to_balanced,
     ``TR03.balanced_reduction]),
   (``TR03.envelope, [``TR03.balanced_reduction]),
-  (``TR03.balanced_transfer, [``TR03.all_spectra])]
+  (``TR03.balanced_transfer, [``TR03.all_spectra]),
+  (``TR03.Cof.packing, [``TR03.Cof.maximum,
+    ``TR03.Cof.stationary,
+    ``TR03.reweight,
+    ``TR03.Reweight.minor_change,
+    ``TR03.Cof.linear_vanish,
+    ``TR03.Cof.norm_vary,
+    ``TR03.Cof.fixed_at_max,
+    ``TR03.Cof.local_cut,
+    ``TR03.Cof.norm_adjust,
+    ``TR03.Cof.col_vector,
+    ``TR03.Cof.scalar_test,
+    ``TR03.Cof.sum_test,
+    ``TR03.quadratic_support,
+    ``TR03.Cof.energy_sum]),
+  (``TR03.rank_bound, [``TR03.Cof.packing,
+    ``TR03.layer_carry,
+    ``TR03.rank_transfer,
+    ``TR03.Cof.layer_bound,
+    ``TR03.RankTransfer.ratio,
+    ``TR03.RankTransfer.cap,
+    ``TR03.dominated_mixed,
+    ``TR03.y_compl,
+    ``TR03.schur,
+    ``TR03.x_attained]),
+  (``TR03.approaches_three, [``TR03.rank_bound,
+    ``TR03.rank_estimate])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
