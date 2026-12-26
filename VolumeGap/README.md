@@ -1,6 +1,6 @@
 # TR-03 · A uniform strict gap over positive spectra
 
-**Partial result.** The joint order requested in [TR-03](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/8fe53be9731b46f63a1484d7f9d60aeb95dd962a/randomized-and-low-rank-approximation/TR-03/README.md) remains open in this development. This branch proves a strict lower bound and a reduction of the complementary upper bound to equal dimensions. A gap remains between the two estimates.
+**Partial result.** The joint order requested in [TR-03](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/8fe53be9731b46f63a1484d7f9d60aeb95dd962a/randomized-and-low-rank-approximation/TR-03/README.md) remains open in this development. Write $r=\min(k,n-k)$. This branch proves a strict lower bound and reduces the two-variable growth problem in both directions to a single balanced sequence. The growth rate of this sequence remains undetermined.
 
 For $2\le k\le n-2$, put $m=n-k$ and choose any integer $1\le d\le m$. The formalized bound is
 
@@ -62,13 +62,32 @@ $$
 \frac{3(k+1)}{2(k+2)} \le R_{n,k}\le\frac{260}{3}R_{2r,r}.
 $$
 
-Moreover the supremum over all size pairs with smaller dimension $r$ lies between $R_{2r,r}$ and $(260/3)R_{2r,r}$. The reverse comparison in this last assertion uses the presence of the balanced instance in the class. There is no pointwise reverse comparison asserted for every individual pair.
+The supremum over all size pairs with smaller dimension $r$ lies between $R_{2r,r}$ and $(260/3)R_{2r,r}$. The lower inequality for that supremum uses the balanced pair itself. A separate argument below yields a comparison for every single pair.
 
 * [Shift](Lean/TR03/Shift.lean) compares the two elementary ratios after absorbing the tail into the first $2k$ entries. [Walsh](Lean/TR03/Walsh.lean) controls the common shift using real sign matrices. The volume upper expression for the original spectrum is at most $65/2$ times that for the shifted core.
 * [Signal](Lean/TR03/Signal.lean), [Pair](Lean/TR03/Pair.lean) and [Observation](Lean/TR03/Observation.lean) split off the signal while preserving all original eigenvalues. One or two readings of a group retain a lower bound on noise along the constant direction.
 * [PredictionBridge](Lean/TR03/PredictionBridge.lean) removes at most one direction per group visited three or more times. With $\ell$ touched groups there are at most $(k-\ell)/2$ such directions. [Extension](Lean/TR03/Extension.lean), [Sequential](Lean/TR03/Sequential.lean) and [Remainder](Lean/TR03/Remainder.lean) turn the remaining $k-\ell$ observations into legal distinct choices on the same balanced matrix. This gives $x_{\rm core}\le (8/3)x_{\rm full}$, including a zero shift and a partially filled last block.
 
 Only the family of balanced estimates $R_{2r,r}\le C\sqrt r$ is needed as input in `TR03.balanced_transfer`. The resulting constant is larger than the one in `TR03.sqrt_transfer` above, which uses a wider family of assumptions. Neither implication is an unconditional formalization of the input.
+
+## Reverse transfers for individual dimensions
+
+[Pointwise](Lean/TR03/Pointwise.lean) establishes the following comparison for **each** $2\le k\le n-2$, with $r=\min(k,n-k)$.
+
+$$
+\frac{1}{672}R_{2r,r}\le R_{n,k}\le\frac{260}{3}R_{2r,r}.
+$$
+
+The two directions hold at the level of positive spectra with the same constants. Given the input spectrum in either problem, the proof supplies a positive comparison spectrum in the other. The new spectrum is chosen before the adversarial rotation. The transfers need not be inverses.
+
+**Keeping the number of observations fixed.** For $k=r$, [DualReverse](Lean/TR03/DualReverse.lean) proves $R_{2r,r}\le193R_{n,r}$. For a prescribed balanced spectrum it provides a positive extension at every factor $c>193$.
+
+* Zero-pad the spectrum provisionally. Write its data matrix as $U\Lambda^{1/2}$ with $U$ an $n$ by $2r$ isometry. At the diagonal orientation of the balanced model some $r$ coordinates leave tail trace at most the balanced worst error $X$. Denote the corresponding $r$ columns of $U$ by $U_1$.
+* The [dual set spectral sparsification argument of Boutsidis, Drineas and Magdon-Ismail, Lemma 10](https://www.cs.rpi.edu/~magdon/ps/conference/MatrixReconstructionFOCS2011.pdf#page=5) motivates [DualStep](Lean/TR03/DualStep.lean) and [DualSelect](Lean/TR03/DualSelect.lean). A full proof with two inverse-trace barriers produces one weighted sampler $S$ of $2r$ rows. The same sampler gives $(SU_1)^\top SU_1\succeq I/12$ and $(SU)^\top SU\preceq4I$.
+* [DualLoss](Lean/TR03/DualLoss.lean) bounds the sampled fit and sampled tail by $4X$ each. Their difference costs at most $16X$ in squared Frobenius norm. A left inverse of $SU_1$ costs at most $12$ in squared operator norm. Orthogonality adds the original tail cost, giving $193X$. [DualReading](Lean/TR03/DualReading.lean) extends the actual observed labels to exactly $r$ distinct choices, even when samples repeat.
+* [DualClosure](Lean/TR03/DualClosure.lean) uses closed inequalities on the rotation and all predictors. Compactness of the orthogonal group makes their projection closed. Thus arbitrarily small positive shifts permit the stated factor. No inverse at a singular block is needed. The constant $193$ follows after taking suprema.
+
+**Keeping the complementary size fixed.** For $n-k=r$, [ReversePrecision](Lean/TR03/ReversePrecision.lean) proves $R_{2r,r}\le672R_{n,k}$. Retain the largest $\lfloor3r/2\rfloor$ precision entries and add a common positive floor to all $n$ entries. [ReverseRows](Lean/TR03/ReverseRows.lean) extracts $2r$ coordinates by deleting rows and columns of a complementary projection with an inverse-trace barrier. [ReverseBlock](Lean/TR03/ReverseBlock.lean) compares the corresponding principal precision block to a rotated balanced spectrum, using the floor for discarded directions. [ReverseX](Lean/TR03/ReverseX.lean) gives $x_{\rm full}\le(28n/r)X$, and [ReverseY](Lean/TR03/ReverseY.lean) gives $nY\le24r\,y_{\rm full}$ for the balanced volume error $Y$. The product of the two constants is $672$.
 
 ## How much does a missing selection cost?
 
@@ -94,6 +113,6 @@ lake exe cache get
 python verify.py --fresh
 ```
 
-Alternatively, supply an existing clean cache of the pinned packages with `--packages PATH`. The verifier uses an empty output directory, `--trust=0`, warning-as-error, an axiom audit, proof dependency checks and kernel replay. The extra `--fresh` step replays the root with all imports from an empty kernel environment. [Machine log](verification.txt) · [AI review of the lower bound](review.md) · [AI review of precision reduction](review-balanced.md) · [AI review of covariance reduction](review-covariance.md) · [AI review of the all-rank estimate](review-cofactor.md).
+Alternatively, supply an existing clean cache of the pinned packages with `--packages PATH`. The verifier uses an empty output directory, `--trust=0`, warning-as-error, an axiom audit, proof dependency checks and kernel replay. The extra `--fresh` step replays the root with all imports from an empty kernel environment. [Machine log](verification.txt) · [AI review of the lower bound](review.md) · [AI review of precision reduction](review-balanced.md) · [AI review of covariance reduction](review-covariance.md) · [AI review of the all-rank estimate](review-cofactor.md) · [AI review of the reverse precision argument](review-reverse-precision.md) · [AI review of the reverse covariance argument](review-reverse-covariance.md).
 
 Research lead · Minrui Xu. OpenAI Codex assisted in the mathematics, Lean proofs, writing and automated review. No external human peer review or historical priority is claimed.

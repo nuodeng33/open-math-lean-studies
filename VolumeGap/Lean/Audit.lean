@@ -56,6 +56,22 @@ open Lean
 #print axioms TR03.rank_bound
 #print axioms TR03.rank_estimate
 #print axioms TR03.approaches_three
+#print axioms TR03.reverse_gram_swap
+#print axioms TR03.Reverse.select_rows
+#print axioms TR03.Reverse.bound_x
+#print axioms TR03.Reverse.bound_y
+#print axioms TR03.reverse_precision_spectrum
+#print axioms TR03.reverse_precision
+#print axioms TR03.Dual.step
+#print axioms TR03.Dual.chooseRows
+#print axioms TR03.Dual.compress
+#print axioms TR03.Dual.large_zero
+#print axioms TR03.Dual.extend
+#print axioms TR03.reverse_covariance_spectrum
+#print axioms TR03.reverse_covariance
+#print axioms TR03.from_balanced
+#print axioms TR03.pointwise_comparison
+#print axioms TR03.growth_lower_transfer
 
 private def expected : List (Name × List Name) := [
   (``TR03.ratio_lower, [``TR03.dominated_mixed,
@@ -155,7 +171,43 @@ private def expected : List (Name × List Name) := [
     ``TR03.schur,
     ``TR03.x_attained]),
   (``TR03.approaches_three, [``TR03.rank_bound,
-    ``TR03.rank_estimate])]
+    ``TR03.rank_estimate]),
+  (``TR03.reverse_precision, [``TR03.reverse_precision_spectrum,
+    ``TR03.Reverse.precision_extension,
+    ``TR03.Reverse.select_rows,
+    ``TR03.Reverse.delete_many,
+    ``TR03.Reverse.trace_barrier,
+    ``TR03.Reverse.scalar_shift,
+    ``TR03.Reverse.bound_x,
+    ``TR03.Reverse.bound_y,
+    ``TR03.Reverse.upper_rho,
+    ``TR03.Reverse.rho_slack,
+    ``TR03.reverse_gram_swap,
+    ``TR03.schur]),
+  (``TR03.reverse_covariance, [``TR03.reverse_covariance_spectrum,
+    ``TR03.Dual.extend,
+    ``TR03.Dual.down,
+    ``TR03.Dual.expand_y,
+    ``TR03.Dual.large_zero,
+    ``TR03.Dual.closed_large,
+    ``TR03.Dual.compress,
+    ``TR03.Dual.readings,
+    ``TR03.Dual.fit_small,
+    ``TR03.Dual.fit_large,
+    ``TR03.Dual.chooseRows,
+    ``TR03.Dual.run,
+    ``TR03.Dual.step,
+    ``TR03.Dual.low_shift,
+    ``TR03.Dual.high_shift,
+    ``TR03.Dual.update_prod,
+    ``TR03.reverse_gram_swap,
+    ``TR03.x_attained]),
+  (``TR03.from_balanced, [``TR03.reverse_precision_spectrum,
+    ``TR03.reverse_covariance_spectrum]),
+  (``TR03.pointwise_comparison, [``TR03.reverse_precision,
+    ``TR03.reverse_covariance,
+    ``TR03.balanced_reduction]),
+  (``TR03.growth_lower_transfer, [``TR03.pointwise_comparison])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
