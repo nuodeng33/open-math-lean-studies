@@ -8,4 +8,5 @@ To check the saved evidence from the repository root, run the following command.
 python3 -B MonographV2/FiniteReceipts/replay.py
 ~~~
 
+- [System 234](Evidence/234/Receipt.json) has 50 modules and 11404 audited declarations.
 - [System 236](Evidence/236/Receipt.json) has 34 modules and 8269 audited declarations.
