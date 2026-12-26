@@ -46,6 +46,15 @@ def main():
     print("Checking Chapter 5 first edition index", flush=True)
     subprocess.run([sys.executable, "-B", str(index / "verify.py"), str(ROOT.parent / "Monograph")],
                    cwd=index, check=True)
+    index = ROOT / "Chapter05/Intermediate"
+    print("Checking Chapter 5 intermediate arguments", flush=True)
+    subprocess.run([sys.executable, "-B", str(index / "verify.py"), str(ROOT.parent / "Monograph")],
+                   cwd=index, check=True)
+    quota = ROOT / "Chapter05/RollingQuota"
+    print("Checking Section 5.8 input inventory", flush=True)
+    subprocess.run([sys.executable, "-B", str(quota / "jobs.py")], cwd=quota, check=True)
+    if args.test:
+        subprocess.run([sys.executable, "-B", str(quota / "test_inputs.py")], cwd=quota, check=True)
     for folder in ("JointRank", "Rolling", "PrintedShort", "PrefixBase", "RawCut", "SourceCapacity", "CutMultiplicity", "PrefixLower", "PrefixFull"):
         chapter = ROOT / "Chapter05" / folder
         print(f"Checking Chapter 5 {folder}", flush=True)

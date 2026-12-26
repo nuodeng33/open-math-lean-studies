@@ -1,0 +1,4426 @@
+{
+ "lean": "6be762c4573d467cf3159beda61a8e74cc269a36",
+ "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+ "sources": {
+  "ReverseBounds.Band": {
+   "file": "ReverseBounds/Band.lean",
+   "sha256": "28b8676cbf47d69037fff04fa507df8d1eedbf63b9303a4b1828aa059e465332",
+   "imports": [],
+   "receipt": "ReverseBounds/AUDIT.json"
+  },
+  "ReverseBounds.Profile": {
+   "file": "ReverseBounds/Profile.lean",
+   "sha256": "63fc041f0807be3d00c590bd58f78bb0c86cc41a6a0abaabcb7d20091c428895",
+   "imports": [
+    "ReverseBounds.Band"
+   ],
+   "receipt": "ReverseBounds/AUDIT.json"
+  },
+  "ReverseBounds.Pair": {
+   "file": "ReverseBounds/Pair.lean",
+   "sha256": "1a287efac277152aec3404792a37546ef1f12709790db7372f6e559c105d4f1c",
+   "imports": [
+    "ReverseBounds.Profile"
+   ],
+   "receipt": "ReverseBounds/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationDegree": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationDegree.lean",
+   "sha256": "b8e21fdebf1197cfd940c615fddd1a252b14fbb297f2a7c25532e0271717a62d",
+   "imports": [],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationScaling": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationScaling.lean",
+   "sha256": "e711575433ebb460f7e04884824a9fb15019fb76fb8f3e58c214a8d02483344b",
+   "imports": [
+    "MatrixCertificates.MultiplicationDegree"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "BudgetAsymptotics.Gates": {
+   "file": "BudgetAsymptotics/Gates.lean",
+   "sha256": "edd690073d5f3c664a26b9fb75fae7fa0e59e5acf8e97719b874de50a48adde9",
+   "imports": [
+    "MatrixCertificates.MultiplicationScaling"
+   ],
+   "receipt": "BudgetAsymptotics/AUDIT.json"
+  },
+  "ReverseBounds.Packets": {
+   "file": "ReverseBounds/Packets.lean",
+   "sha256": "f7b37f2f7cd9e7ee3a9d7c37a24f871733e37059672fd92bb815f42e0218dbeb",
+   "imports": [
+    "BudgetAsymptotics.Gates"
+   ],
+   "receipt": "ReverseBounds/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationLower": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationLower.lean",
+   "sha256": "768a08c085b1d154f3131de459d38b8c8eb0a86a935339c8c505ab675c465df2",
+   "imports": [
+    "MatrixCertificates.MultiplicationScaling"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "ReverseBounds.Apply": {
+   "file": "ReverseBounds/Apply.lean",
+   "sha256": "320240e0f7e2d3a41133a25d3ba37de99c36cb11b7bec2b2b5d8d1a750e2e4b3",
+   "imports": [
+    "ReverseBounds.Packets",
+    "MatrixCertificates.MultiplicationLower"
+   ],
+   "receipt": "ReverseBounds/AUDIT.json"
+  },
+  "ReverseBounds.Over": {
+   "file": "ReverseBounds/Over.lean",
+   "sha256": "190e97a6f494b4246c343f8d622e1c65d9c36c953246cf2810f5badcec4af0e7",
+   "imports": [
+    "ReverseBounds.Apply"
+   ],
+   "receipt": "ReverseBounds/AUDIT.json"
+  },
+  "ReverseBounds.Parameters": {
+   "file": "ReverseBounds/Parameters.lean",
+   "sha256": "11c6508d43da5b08ec4e46c67dd96db6c7d0a9233c56b2fcfeee4ff2c0ffa97a",
+   "imports": [
+    "ReverseBounds.Over"
+   ],
+   "receipt": "ReverseBounds/AUDIT.json"
+  },
+  "ReverseBounds.Pivots": {
+   "file": "ReverseBounds/Pivots.lean",
+   "sha256": "a810b1eb196aa4f28c70256e8b10f290bb2eacf6da7fce62f49a502278a4724e",
+   "imports": [
+    "ReverseBounds.Apply"
+   ],
+   "receipt": "ReverseBounds/AUDIT.json"
+  },
+  "ReverseBounds.Stable": {
+   "file": "ReverseBounds/Stable.lean",
+   "sha256": "5ae6106c99f867c7af0f2d1da51356de14a7a08dfdb6388e96a1425306f14a67",
+   "imports": [
+    "ReverseBounds.Parameters",
+    "ReverseBounds.Pivots"
+   ],
+   "receipt": "ReverseBounds/AUDIT.json"
+  },
+  "ReverseBounds.Loss": {
+   "file": "ReverseBounds/Loss.lean",
+   "sha256": "2fc358749d6e95229877812ea5001c6203711bb788a86a7cee91b7072ff4b398",
+   "imports": [
+    "ReverseBounds.Stable"
+   ],
+   "receipt": "ReverseBounds/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationPivotCount": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationPivotCount.lean",
+   "sha256": "0d6228d287f16e4717e63bc8f1cbf3d5b2e8b85eece172ae60fdc3f7c7e0fa0f",
+   "imports": [],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationNormalizedFactors": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationNormalizedFactors.lean",
+   "sha256": "d33ea180b0c85059f0353974ea9e89deefce6811234fb4ea0fb67d6f0cffd245",
+   "imports": [
+    "MatrixCertificates.MultiplicationScaling",
+    "MatrixCertificates.MultiplicationPivotCount"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationChartDimension": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationChartDimension.lean",
+   "sha256": "cae9ff4f8673d2eb4600a61e638a74c730de68b7bf7b847aafa229f6265413f5",
+   "imports": [],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationSymbolicCharts": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationSymbolicCharts.lean",
+   "sha256": "aca7f3f7802f1251487e15cbe5908a9887167c1c7a3d2a3fe64e2730a37f9889",
+   "imports": [
+    "MatrixCertificates.MultiplicationNormalizedFactors",
+    "MatrixCertificates.MultiplicationChartDimension"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationUpperDegrees": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationUpperDegrees.lean",
+   "sha256": "b1e7e83440630355dee52f45f8457e93da6a6a64e99ef322595b6f9e736e3abd",
+   "imports": [
+    "MatrixCertificates.MultiplicationNormalizedFactors"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationUpper": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationUpper.lean",
+   "sha256": "56351b3f09d72f0503e3424defed2d31e99ee414801c56fb15398d57807e7732",
+   "imports": [
+    "MatrixCertificates.MultiplicationSymbolicCharts",
+    "MatrixCertificates.MultiplicationUpperDegrees"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.RationalSixCharts": {
+   "file": "Legacy4371/MatrixCertificates/RationalSixCharts.lean",
+   "sha256": "10dda594e087f9d0c4617677326142ba43c95eb18cbb2d8c651ce89489d50fcd",
+   "imports": [
+    "MatrixCertificates.MultiplicationUpper",
+    "MatrixCertificates.MultiplicationSymbolicCharts"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.RationalHighObstruction": {
+   "file": "Legacy4371/MatrixCertificates/RationalHighObstruction.lean",
+   "sha256": "7fd2602e275c5f163e1bcd0742c82c3222c0144b83edb9ec46715763dd4e09f1",
+   "imports": [
+    "MatrixCertificates.RationalSixCharts",
+    "MatrixCertificates.MultiplicationUpper"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationChart": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationChart.lean",
+   "sha256": "fabde8bc8bbbe0e37ae97ecbb407b1ff30098f1e5948b3f69476db4afd951476",
+   "imports": [],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationLocal": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationLocal.lean",
+   "sha256": "3a90dc8f72e76ac649ad6b41238085885a982e5e2d02e2b9fb77b17d95c9a337",
+   "imports": [
+    "MatrixCertificates.MultiplicationChart"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationRank32Model": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationRank32Model.lean",
+   "sha256": "dc10699ae95e35f4afb1226afdd6a5da41fb43c82fb87b5673f24de8e3bd7c98",
+   "imports": [
+    "MatrixCertificates.MultiplicationLocal"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationRank32Coefficients": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationRank32Coefficients.lean",
+   "sha256": "6f9cb209bbd354e0ba6202d4847f6946d51709612c0b5e06f1097699529061c0",
+   "imports": [
+    "MatrixCertificates.MultiplicationRank32Model"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationRank32Membership": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationRank32Membership.lean",
+   "sha256": "8900ebcd7eed1efee346298eede44f6406ecb4dd0bcf1d15ef57021b2dfd9c07",
+   "imports": [
+    "MatrixCertificates.MultiplicationRank32Coefficients",
+    "MatrixCertificates.MultiplicationScaling"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationRank32Cert16": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationRank32Cert16.lean",
+   "sha256": "af932d4d0b3df8c5db07017ee421e007da0cd8f7c690b5fb4e27329edd12a9ce",
+   "imports": [
+    "MatrixCertificates.MultiplicationRank32Model"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationRank32Cert20": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationRank32Cert20.lean",
+   "sha256": "bd63bdec344076a2b3a9ab2abc28a94b214474dffa49337b901e8045203878d6",
+   "imports": [
+    "MatrixCertificates.MultiplicationRank32Model"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationRank32Cert24": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationRank32Cert24.lean",
+   "sha256": "ef95ca39175d47b1159d03dbd1cf237dc384314232b05fd035981eb2cea7c72d",
+   "imports": [
+    "MatrixCertificates.MultiplicationRank32Model"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationRank32Open": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationRank32Open.lean",
+   "sha256": "2b12566676d4949e2729281477189705461e818978e8da80e4ea0a381a9a2b70",
+   "imports": [
+    "MatrixCertificates.MultiplicationRank32Membership",
+    "MatrixCertificates.MultiplicationRank32Cert16",
+    "MatrixCertificates.MultiplicationRank32Cert20",
+    "MatrixCertificates.MultiplicationRank32Cert24"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationChartDiscard": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationChartDiscard.lean",
+   "sha256": "c8d15188dffd10237220bf31529d4623134fac7093f405fa5e411030f3a79849",
+   "imports": [
+    "MatrixCertificates.MultiplicationChartDimension"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.Degree32RankWitness": {
+   "file": "Legacy4371/MatrixCertificates/Degree32RankWitness.lean",
+   "sha256": "aca81513dba36dab87cb42e398c4f07461be96001f7967d0c5f72139a3a93e95",
+   "imports": [
+    "MatrixCertificates.MultiplicationRank32Open",
+    "MatrixCertificates.MultiplicationChartDiscard",
+    "MatrixCertificates.MultiplicationRank32Coefficients",
+    "MatrixCertificates.MultiplicationRank32Model"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.Interval": {
+   "file": "Legacy4371/MatrixCertificates/Interval.lean",
+   "sha256": "0b31218586d495832b9fe56604afa1bff8d3834375caf84c90f918a44af4cd8e",
+   "imports": [],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyData": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyData.lean",
+   "sha256": "8d5b7f705afdf0dfe05f049d7b1c1f4deba9f7807014c33176d03b350314c6a3",
+   "imports": [
+    "MatrixCertificates.Interval"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirty": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirty.lean",
+   "sha256": "32ce6a0e4a2b73725560855a6add0a01a27cbea6509fac1dfc196e2f863c05e1",
+   "imports": [],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRel": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRel.lean",
+   "sha256": "9d5c94c5a53ce9a7dcaad80a608db8e9df82b360077a64ac9ba3fd3f1a375e31",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirty"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyModel": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyModel.lean",
+   "sha256": "0a0d19e846e71ae62ec0fa23d174971666aedaeb39f98ee00245ad452bcf7c27",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyData",
+    "MatrixCertificates.MultiplicationThirtyRel"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.Degree30Membership": {
+   "file": "Legacy4371/MatrixCertificates/Degree30Membership.lean",
+   "sha256": "d75ff0a2a93aa0f1980e601cc6b91ccf29949891f0d501969058de53b7060b84",
+   "imports": [
+    "MatrixCertificates.MultiplicationScaling",
+    "MatrixCertificates.MultiplicationThirty"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.Degree30Conclusion": {
+   "file": "Legacy4371/MatrixCertificates/Degree30Conclusion.lean",
+   "sha256": "f9cfa1fc03c9325581901ba7144a18d89006626c461a0eb02f37fd1e715c0cca",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.Degree30Membership"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.Degree30Tools": {
+   "file": "Legacy4371/MatrixCertificates/Degree30Tools.lean",
+   "sha256": "12f39785dd2009745ce8318e2436aef3dfb4a193e3f03636d62aa5b9e02ce1e9",
+   "imports": [],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.IntervalBounds": {
+   "file": "Legacy4371/MatrixCertificates/IntervalBounds.lean",
+   "sha256": "faa75ef1641d6ab868c8b9527403dab921a341196dde2a1945e5d2649b526efb",
+   "imports": [
+    "MatrixCertificates.Interval",
+    "MatrixCertificates.Degree30Tools"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R00": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R00.lean",
+   "sha256": "d7b27685366baa6a245071ff38d335d65f958998d69e927cdcafc0858bc25e09",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R01": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R01.lean",
+   "sha256": "655fa8016a369c5700b012296c1c07abc8a1c65af259eee7c44cb98bab1f62f8",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R02": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R02.lean",
+   "sha256": "172f66696e5486b6456970250c8f2224db2073c05a5dd6c8589928b9438ed895",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R03": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R03.lean",
+   "sha256": "fb7e440286cb8ff9a512b2498b93e6fb4b1c0847ddd6acb5d16df94f6777e949",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R04": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R04.lean",
+   "sha256": "688929e1d57d61a55036639c997d677f19f0c51dfa7e3fe0d63a062d6802f40b",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R05": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R05.lean",
+   "sha256": "72d4fad578a1066da50fb9baeee88fb159a2223eeb18d380c077eacea0d1f9a5",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R06": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R06.lean",
+   "sha256": "360daa39aba5fdaef264fca62c5216dbbbaa8c9d3a78b588e0918ad456b539df",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R07": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R07.lean",
+   "sha256": "cc225f8fd3511409b9b0906aad3bc452d2713d361084ebd374c19deb73f2ff0d",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R08": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R08.lean",
+   "sha256": "681d1504e6c86d8a2e3f6600cde7ca86f969aa84a83c6ab4049641107c5b5d89",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R09": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R09.lean",
+   "sha256": "7d1d82d1ec485a6de3ffbc759335d66d5a06e79b39c58c23b498c7ef3835146a",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R10": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R10.lean",
+   "sha256": "af729d5afa0f05f0c75f1720fdeeb8228ece32670e666b8f093857ba45d660eb",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R11": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R11.lean",
+   "sha256": "c763f9b7aee2d14535169396f5aeeab0d5b3c2c4b371463debf9cd14585fe78c",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R12": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R12.lean",
+   "sha256": "8aa323b7f8aeec0a5271c5792c62eabbef84df9ac6484bec57447487b905ec34",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R13": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R13.lean",
+   "sha256": "2e89161fb5edfcb67d450c9124b61a27f8c2d53c2f562b724a9d58ba260f2354",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R14": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R14.lean",
+   "sha256": "1cf8b2a3dff68d465a6dbb83a6b3acef2b4e72cd9a588d4b7c0143ef0f13416a",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R15": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R15.lean",
+   "sha256": "f4644b687654356f615ba12e72509406ece26e975437f8a2fb60d9f7cdc6dc91",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R16": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R16.lean",
+   "sha256": "2aa36d6bfb4a09258bd0581d8db17ab8f9cb2e20385d9c811c367a2c903a3f48",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R17": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R17.lean",
+   "sha256": "888dd814095292d2cde61a282a9fe240556738956d3e4a8116e5cc984a1bd8c9",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R18": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R18.lean",
+   "sha256": "6a460ff568275f373ec5ce0983094efe9912a2b947f36f6a25f19cddacc8b5d0",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R19": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R19.lean",
+   "sha256": "75b8e6f5aeef9f484399c77e4941ebc479aa52410083479d83281bc747592b6e",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R20": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R20.lean",
+   "sha256": "b31dd8e66a6f342a42edff5823ffabda2262fb7ce9603541e4857bc2b8032432",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R21": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R21.lean",
+   "sha256": "b32e92428021f0ced3fdd55d6949ba90cb1587dbca0868d8b376f9b7e8bdcc7b",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R22": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R22.lean",
+   "sha256": "d4678f2c449c69cc645ff04d82d89acd7aa8dc8285afefffa136849029435856",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R23": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R23.lean",
+   "sha256": "dd833bae20dc83df2a8ff519ea4524df16fbebb8be3e5d9d29aed3a7fe8601d7",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R24": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R24.lean",
+   "sha256": "730956aa41a516151174fe5105f8690bb0e3626c83070dbf5430ee65b0f55892",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R25": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R25.lean",
+   "sha256": "748cba40857c8edd326f4bfcb7c6e14549e8bcaa39a8cfaf70893873b1ac3fb2",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R26": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R26.lean",
+   "sha256": "c0dd6645e90d4c0d950555f56eab02bd76fdaf2ab5148ec617bd4b4e28bb4280",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R27": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R27.lean",
+   "sha256": "b18df5da6081170304d52de40e4a31a4daa3b30b39b370bc95f0fad62395c6a8",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R28": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R28.lean",
+   "sha256": "2ed4468220d32802f029b7832162c8c83863795bff11a95a6f0e163219295884",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R29": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R29.lean",
+   "sha256": "cf3f6e8693b4c6135646d61165530c19b0322fd2aed070d95b8617b673758261",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRows.R30": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRows/R30.lean",
+   "sha256": "bfc1eb66618c4a8dfbcd39da7cb25eb5191d44f18515d73edb5e7934df290401",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyChecked": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyChecked.lean",
+   "sha256": "214aec10a62d64e856e64c2a1da1022738739cfc741f94ac6d51be892c888ad6",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyRows.R00",
+    "MatrixCertificates.MultiplicationThirtyRows.R01",
+    "MatrixCertificates.MultiplicationThirtyRows.R02",
+    "MatrixCertificates.MultiplicationThirtyRows.R03",
+    "MatrixCertificates.MultiplicationThirtyRows.R04",
+    "MatrixCertificates.MultiplicationThirtyRows.R05",
+    "MatrixCertificates.MultiplicationThirtyRows.R06",
+    "MatrixCertificates.MultiplicationThirtyRows.R07",
+    "MatrixCertificates.MultiplicationThirtyRows.R08",
+    "MatrixCertificates.MultiplicationThirtyRows.R09",
+    "MatrixCertificates.MultiplicationThirtyRows.R10",
+    "MatrixCertificates.MultiplicationThirtyRows.R11",
+    "MatrixCertificates.MultiplicationThirtyRows.R12",
+    "MatrixCertificates.MultiplicationThirtyRows.R13",
+    "MatrixCertificates.MultiplicationThirtyRows.R14",
+    "MatrixCertificates.MultiplicationThirtyRows.R15",
+    "MatrixCertificates.MultiplicationThirtyRows.R16",
+    "MatrixCertificates.MultiplicationThirtyRows.R17",
+    "MatrixCertificates.MultiplicationThirtyRows.R18",
+    "MatrixCertificates.MultiplicationThirtyRows.R19",
+    "MatrixCertificates.MultiplicationThirtyRows.R20",
+    "MatrixCertificates.MultiplicationThirtyRows.R21",
+    "MatrixCertificates.MultiplicationThirtyRows.R22",
+    "MatrixCertificates.MultiplicationThirtyRows.R23",
+    "MatrixCertificates.MultiplicationThirtyRows.R24",
+    "MatrixCertificates.MultiplicationThirtyRows.R25",
+    "MatrixCertificates.MultiplicationThirtyRows.R26",
+    "MatrixCertificates.MultiplicationThirtyRows.R27",
+    "MatrixCertificates.MultiplicationThirtyRows.R28",
+    "MatrixCertificates.MultiplicationThirtyRows.R29",
+    "MatrixCertificates.MultiplicationThirtyRows.R30"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyBounds0": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyBounds0.lean",
+   "sha256": "9d7ffb8b2ec84f554ebe5a1df5f194d15a04ea3f38a2ef94c5f985ef879f7b8d",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyData",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyBounds1": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyBounds1.lean",
+   "sha256": "8bd471aac816d2f720607e471153e3fcf498c309b5dfd364ff649b223e803d00",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyData",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyBounds2": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyBounds2.lean",
+   "sha256": "b167f1a1ed93ac108dbb19a47ca97d56176b931609adee0ad054adc37a0145ba",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyData",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyBounds3": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyBounds3.lean",
+   "sha256": "8a0d4a892c262e564277508bff391f42308927f0bc11517a1956b5ad889d111d",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyData",
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyBounds": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyBounds.lean",
+   "sha256": "5d44e8df74901da7ba13729b393beddda0b7dd2e5828eb81b05ea1b01422c3a5",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyBounds0",
+    "MatrixCertificates.MultiplicationThirtyBounds1",
+    "MatrixCertificates.MultiplicationThirtyBounds2",
+    "MatrixCertificates.MultiplicationThirtyBounds3"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.IntervalRoot": {
+   "file": "Legacy4371/MatrixCertificates/IntervalRoot.lean",
+   "sha256": "ae487b33ef56c8413030c733bdbe98010ddc3cd570fb17e43af32b54622b5e84",
+   "imports": [
+    "MatrixCertificates.IntervalBounds"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyRoot": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyRoot.lean",
+   "sha256": "8866540d25d279d97119f034b0064e5a8518787f692619965929ab1c8d69bae8",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyModel",
+    "MatrixCertificates.IntervalRoot"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationThirtyCertified": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationThirtyCertified.lean",
+   "sha256": "8d713a7fe2bbfa484e2c954f9bb6f84768c4e71deff14c10d2959c631a5fae20",
+   "imports": [
+    "MatrixCertificates.MultiplicationThirtyChecked",
+    "MatrixCertificates.MultiplicationThirtyBounds",
+    "MatrixCertificates.MultiplicationThirtyRoot"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.Degree30Result": {
+   "file": "Legacy4371/MatrixCertificates/Degree30Result.lean",
+   "sha256": "fcb237904f7558b7bc76d233bc1f036b171bd9bbe2c87ee9aa38f463e96e3e86",
+   "imports": [
+    "MatrixCertificates.Degree30Conclusion",
+    "MatrixCertificates.MultiplicationThirtyCertified",
+    "MatrixCertificates.MultiplicationLower"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationDichotomy": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationDichotomy.lean",
+   "sha256": "7c27c4a3b293b60428791de13d55500fb8e107b9a60235aee28c6790cc7823fe",
+   "imports": [
+    "MatrixCertificates.MultiplicationUpper",
+    "MatrixCertificates.Degree30Result"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.DegreeSixAlgebraic": {
+   "file": "Legacy4371/MatrixCertificates/DegreeSixAlgebraic.lean",
+   "sha256": "c09b42f01b6fa4f02bc30f08897d40de3cd82d357d8cba5d8f3325e3ed25b772",
+   "imports": [
+    "MatrixCertificates.RationalHighObstruction",
+    "MatrixCertificates.Degree32RankWitness",
+    "MatrixCertificates.MultiplicationDichotomy"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "ReverseBounds.Point": {
+   "file": "ReverseBounds/Point.lean",
+   "sha256": "93bd745d8b16f64b42159a0f3d8a596b8a7982941efba60ee40eeb040d5d210f",
+   "imports": [
+    "MatrixCertificates.DegreeSixAlgebraic"
+   ],
+   "receipt": "ReverseBounds/AUDIT.json"
+  },
+  "ReverseBounds.Independent": {
+   "file": "ReverseBounds/Independent.lean",
+   "sha256": "1d49489e42b574bf9847a2a947a539fc8974a908e4aaa50db17fba31c1865256",
+   "imports": [
+    "ReverseBounds.Apply",
+    "ReverseBounds.Point"
+   ],
+   "receipt": "ReverseBounds/AUDIT.json"
+  },
+  "ReverseBounds.Ledger": {
+   "file": "ReverseBounds/Ledger.lean",
+   "sha256": "8c55275d6cce9261bf09b51ed39b9bd55e566cdf62622a88b491d8bcfae09b5d",
+   "imports": [
+    "ReverseBounds.Loss",
+    "ReverseBounds.Independent"
+   ],
+   "receipt": "ReverseBounds/AUDIT.json"
+  },
+  "ReverseBounds.Charge": {
+   "file": "ReverseBounds/Charge.lean",
+   "sha256": "cfea0d77783f68b92e8ca172c1f0ba519065758db4fe6077d4276c00b590d4d7",
+   "imports": [
+    "ReverseBounds.Ledger"
+   ],
+   "receipt": "ReverseBounds/AUDIT.json"
+  },
+  "ReverseBounds.Axis": {
+   "file": "ReverseBounds/Axis.lean",
+   "sha256": "225cf545195d1250b018b45105a32498ec103e422a214fb19fb0d07d768ddf95",
+   "imports": [
+    "ReverseBounds.Pair",
+    "ReverseBounds.Charge"
+   ],
+   "receipt": "ReverseBounds/AUDIT.json"
+  },
+  "ReverseBounds.Histogram": {
+   "file": "ReverseBounds/Histogram.lean",
+   "sha256": "718088ce3c48f221c587d38f565669e71a8fc76b951503d09c4e10ff0bff2586",
+   "imports": [
+    "ReverseBounds.Axis"
+   ],
+   "receipt": "ReverseBounds/AUDIT.json"
+  },
+  "ReverseBounds.Count": {
+   "file": "ReverseBounds/Count.lean",
+   "sha256": "d708a37808758e209b932ecf705afdcd3ffc58aaa480bcd30768c3ffe31507ea",
+   "imports": [
+    "ReverseBounds.Histogram"
+   ],
+   "receipt": "ReverseBounds/AUDIT.json"
+  },
+  "ReverseBounds.Energy": {
+   "file": "ReverseBounds/Energy.lean",
+   "sha256": "3545e5d278da1192f660f20858684e353bb95b96b4ecd2f36d78ece30051b607",
+   "imports": [
+    "ReverseBounds.Count"
+   ],
+   "receipt": "ReverseBounds/AUDIT.json"
+  },
+  "ReverseBounds.Threshold": {
+   "file": "ReverseBounds/Threshold.lean",
+   "sha256": "47e6dc95a0e7731f5e72fc59a3548036bef1160a7c6b13a093f3f5e26c125580",
+   "imports": [
+    "ReverseBounds.Energy"
+   ],
+   "receipt": "ReverseBounds/AUDIT.json"
+  },
+  "Connections.SecondTerm": {
+   "file": "Legacy4371/Connections/SecondTerm.lean",
+   "sha256": "112ca74c6c8029f939c0f16aade4fb4648beecd2ca9d2e8e6ae365fb5888d186",
+   "imports": [
+    "MatrixCertificates.DegreeSixAlgebraic"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "BudgetAsymptotics.Dyadic": {
+   "file": "BudgetAsymptotics/Dyadic.lean",
+   "sha256": "5db8a4be8c27517bd25be13d74c4fd26f110db8c39f912c1fceec2942841ef73",
+   "imports": [
+    "Connections.SecondTerm"
+   ],
+   "receipt": "BudgetAsymptotics/AUDIT.json"
+  },
+  "BudgetAsymptotics.Limits": {
+   "file": "BudgetAsymptotics/Limits.lean",
+   "sha256": "688abcb8104a05fd5d07f0cb9a58819156bca72ede723d642193a5cc671c5641",
+   "imports": [
+    "BudgetAsymptotics.Dyadic"
+   ],
+   "receipt": "BudgetAsymptotics/AUDIT.json"
+  },
+  "ReverseBounds.Scale": {
+   "file": "ReverseBounds/Scale.lean",
+   "sha256": "176d34bdda42dd830b7a7338386358738b5e0682884b378db70a714413a34b25",
+   "imports": [
+    "ReverseBounds.Threshold",
+    "BudgetAsymptotics.Limits"
+   ],
+   "receipt": "ReverseBounds/AUDIT.json"
+  },
+  "ReverseBounds.Obstruction": {
+   "file": "ReverseBounds/Obstruction.lean",
+   "sha256": "799d951455f8996020502b96edbbf84288bc8ed9bdc1371f6e6f34285cfbf535",
+   "imports": [
+    "ReverseBounds.Scale"
+   ],
+   "receipt": "ReverseBounds/AUDIT.json"
+  },
+  "TaperedConstruction.Prefix": {
+   "file": "TaperedConstruction/Prefix.lean",
+   "sha256": "4619a8c5aeffcd13434d8cf0a28fc050a58ccb45154debaeee0bb67ba92dd8e3",
+   "imports": [
+    "BudgetAsymptotics.Gates"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "BudgetAsymptotics.Differential": {
+   "file": "BudgetAsymptotics/Differential.lean",
+   "sha256": "9423d8e5adc3d0ad2cde9c4c9170f7003a0d88526627fa6a211708934c9ec0ad",
+   "imports": [],
+   "receipt": "BudgetAsymptotics/AUDIT.json"
+  },
+  "BudgetAsymptotics.LocalImage": {
+   "file": "BudgetAsymptotics/LocalImage.lean",
+   "sha256": "eadaddec244620f65f1b933494d9c338ce69b0698918a225a6aa6cd92b4eabf4",
+   "imports": [
+    "BudgetAsymptotics.Differential"
+   ],
+   "receipt": "BudgetAsymptotics/AUDIT.json"
+  },
+  "BudgetAsymptotics.Exact": {
+   "file": "BudgetAsymptotics/Exact.lean",
+   "sha256": "6e4427a150dfea4f3e5e3121dad8080fef9eacdfb848bf32d1e9aa7d442e6a48",
+   "imports": [
+    "BudgetAsymptotics.Gates",
+    "BudgetAsymptotics.LocalImage",
+    "MatrixCertificates.DegreeSixAlgebraic"
+   ],
+   "receipt": "BudgetAsymptotics/AUDIT.json"
+  },
+  "TaperedConstruction.Variation": {
+   "file": "TaperedConstruction/Variation.lean",
+   "sha256": "4c4793afea4366823936c169555c1988e95a198f5ae0e1a7376d7603378cbe36",
+   "imports": [
+    "BudgetAsymptotics.Exact"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Rank": {
+   "file": "TaperedConstruction/Rank.lean",
+   "sha256": "e52d1e74f5c2d211d8bc586852979b9faafb99c29948d7b26d1fd52101e731e8",
+   "imports": [
+    "TaperedConstruction.Prefix",
+    "TaperedConstruction.Variation"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Build": {
+   "file": "TaperedConstruction/Build.lean",
+   "sha256": "adc74d1796578544734d39483964abe61d420843ee084dd602d9f871be03b7ac",
+   "imports": [
+    "TaperedConstruction.Rank"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Powers": {
+   "file": "TaperedConstruction/Powers.lean",
+   "sha256": "b099f9b0808044f24148542c691a74e26c0aa7ae388c636ec6d276298dfe931b",
+   "imports": [
+    "TaperedConstruction.Build"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Upper": {
+   "file": "TaperedConstruction/Upper.lean",
+   "sha256": "3f7695a712256069995c066055f05b8b5305f019524f720c29f08593d2388c3e",
+   "imports": [
+    "TaperedConstruction.Prefix"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Columns": {
+   "file": "TaperedConstruction/Columns.lean",
+   "sha256": "806844c7b5f5f9805d6e0909068faba685103c6c175ced06492bd635cd5bd67e",
+   "imports": [
+    "TaperedConstruction.Upper"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Layer": {
+   "file": "TaperedConstruction/Layer.lean",
+   "sha256": "83ea80234a9411601be559a65d7b591155fb30c188dbdc6cc8dfeb5a9555da04",
+   "imports": [
+    "TaperedConstruction.Columns"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Widths": {
+   "file": "TaperedConstruction/Widths.lean",
+   "sha256": "15558c4cd37c3870a9cc4b7fd352c550a439cee2e85faef244e293ce2ea1cd19",
+   "imports": [
+    "TaperedConstruction.Layer"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Available": {
+   "file": "TaperedConstruction/Available.lean",
+   "sha256": "81042aa8515b62ed04931a618a902b6ead6b9bbab217451dcbf34e0f1ab02530",
+   "imports": [
+    "TaperedConstruction.Build"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Ready": {
+   "file": "TaperedConstruction/Ready.lean",
+   "sha256": "97a870a298db1842f19ef0bfdf32da7327a23566d5734d29ee7f67fd91d3b1f0",
+   "imports": [
+    "TaperedConstruction.Widths",
+    "TaperedConstruction.Available"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Gates": {
+   "file": "TaperedConstruction/Gates.lean",
+   "sha256": "cf7ec558218dd5615a82689adb6b80d9a4fe10a98584e5661a864da0519e0e55",
+   "imports": [
+    "TaperedConstruction.Ready"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Request": {
+   "file": "TaperedConstruction/Request.lean",
+   "sha256": "1a6f9fde12cbe881381ddf1331d85cb250fbb5565e577caedb21985d00f9c836",
+   "imports": [
+    "TaperedConstruction.Gates"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Advance": {
+   "file": "TaperedConstruction/Advance.lean",
+   "sha256": "592f0a40c862e85a5e46367b308a0c10f991f56903d0dabe6c7ab3cf4f884a3f",
+   "imports": [
+    "TaperedConstruction.Request"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Realize": {
+   "file": "TaperedConstruction/Realize.lean",
+   "sha256": "e5577fd19c69d322a862ee9f86599b046779f53c83b0e184a9c04cb5062885d4",
+   "imports": [
+    "TaperedConstruction.Advance"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Tools": {
+   "file": "TaperedConstruction/Tools.lean",
+   "sha256": "122f67bd2698dce0a6a3bfea55d69c44e547ead45a593521857f5288ef786c93",
+   "imports": [
+    "TaperedConstruction.Powers",
+    "TaperedConstruction.Realize"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Produce": {
+   "file": "TaperedConstruction/Produce.lean",
+   "sha256": "019db5c87366f69a0b8b59db26b629836d58bd41cdccf18d326516395c52cea5",
+   "imports": [
+    "TaperedConstruction.Tools"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.BaseValues": {
+   "file": "TaperedConstruction/BaseValues.lean",
+   "sha256": "5ad068a8b48f00bbe4506e7afdc3406f97c38cfaa59d58c84104243dcf1063b4",
+   "imports": [
+    "TaperedConstruction.Produce"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Block": {
+   "file": "TaperedConstruction/Block.lean",
+   "sha256": "654a36fbee7b203741590a968d5018aa4d1d6a45745e00542bbf2c7eb8ebc885",
+   "imports": [
+    "TaperedConstruction.BaseValues"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Series": {
+   "file": "TaperedConstruction/Series.lean",
+   "sha256": "0874701ebd38eadc981d5fabcd4fde0d1f1b2f4ba215c9dd956f64b677e4a1e6",
+   "imports": [
+    "TaperedConstruction.Block"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Subtraction": {
+   "file": "TaperedConstruction/Subtraction.lean",
+   "sha256": "c58b02d006188c962529e82c574abcc30139941fb96593b00fd5b8bb5352c91d",
+   "imports": [
+    "TaperedConstruction.Series"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Cells": {
+   "file": "TaperedConstruction/Cells.lean",
+   "sha256": "98d4e1a9245a8ee7485d6bf26260efec4fdb7683a6c953ad6d058aa729f82d02",
+   "imports": [
+    "TaperedConstruction.Subtraction"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Pack": {
+   "file": "TaperedConstruction/Pack.lean",
+   "sha256": "b882b2e068431f97de53003575b7c9c5b3fa3fa079101a36a0500baf051610cf",
+   "imports": [
+    "TaperedConstruction.Cells"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Row": {
+   "file": "TaperedConstruction/Row.lean",
+   "sha256": "bcbae91f9aadd0fc1a0e6aee0b5108991fe840b8d5410260b71636024796a30e",
+   "imports": [
+    "TaperedConstruction.Pack"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Readout": {
+   "file": "TaperedConstruction/Readout.lean",
+   "sha256": "645eb4eeeb1a29d8e996952a52a420872ec6826c6467de4959109d614a3778a2",
+   "imports": [
+    "TaperedConstruction.Row"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Rows": {
+   "file": "TaperedConstruction/Rows.lean",
+   "sha256": "f798cdb3999357f2ba44c7d4892bfa7b678e58af30c8c78d1f41c97be3abf8e3",
+   "imports": [
+    "TaperedConstruction.Readout"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Directions": {
+   "file": "TaperedConstruction/Directions.lean",
+   "sha256": "b2774e638ffa9ed0545ebecf746bab317226b101ada21e2765727d0d8d4282e4",
+   "imports": [
+    "TaperedConstruction.Rows"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.AllDirections": {
+   "file": "TaperedConstruction/AllDirections.lean",
+   "sha256": "3bd7d8fa96e1ed6e41ebbba2b0e442d1c8b9cb9be6d853915dde3343e48686ae",
+   "imports": [
+    "TaperedConstruction.Directions"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Tail": {
+   "file": "TaperedConstruction/Tail.lean",
+   "sha256": "59fbfe183a4676a00e0d3fe91361ec1a2db7beedb6a35bb5c3b1fccfd186bf07",
+   "imports": [
+    "TaperedConstruction.AllDirections"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Through": {
+   "file": "TaperedConstruction/Through.lean",
+   "sha256": "365773cb650c5c51b3b3d9ff1360e6468cc6f3295234bd8322b2c041b0e835d6",
+   "imports": [
+    "TaperedConstruction.Tail"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Mass": {
+   "file": "TaperedConstruction/Mass.lean",
+   "sha256": "bb80873d2611044208c26ab26a16857fed80fb8ab23b47079a39a6e7078c6253",
+   "imports": [
+    "TaperedConstruction.Through"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Bounds": {
+   "file": "TaperedConstruction/Bounds.lean",
+   "sha256": "340670ceb2efa007846fdedc516c2fb86cfdced2ed5a6328bea577c6f5808a73",
+   "imports": [
+    "TaperedConstruction.Mass"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Layout": {
+   "file": "TaperedConstruction/Layout.lean",
+   "sha256": "98a726bda683a6bfd9e24490ea5c0eb8fe463b3374a5552ddea89e4d530efff4",
+   "imports": [
+    "TaperedConstruction.Bounds"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Fit": {
+   "file": "TaperedConstruction/Fit.lean",
+   "sha256": "c105cc519b8bb09a77f7a4a5dedcc63103836f6e52276d76ea12a21136ef354c",
+   "imports": [
+    "TaperedConstruction.Layout"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Geometry": {
+   "file": "TaperedConstruction/Geometry.lean",
+   "sha256": "b6de9ebde022e2ae2a4b4264615494e5eb2d92214cdd1b0cf1eca83d4bcd719b",
+   "imports": [
+    "TaperedConstruction.Fit"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Overhead": {
+   "file": "TaperedConstruction/Overhead.lean",
+   "sha256": "86e7490c7f8b46adad5ba2abdf204fa9ae8647899723d32ce8b12bc97533457f",
+   "imports": [
+    "TaperedConstruction.Geometry"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "BudgetAsymptotics.Phase": {
+   "file": "BudgetAsymptotics/Phase.lean",
+   "sha256": "ac28bc98b29d87588da31794e7974d85f72921e07d39931c22ab99bd07d8669c",
+   "imports": [],
+   "receipt": "BudgetAsymptotics/AUDIT.json"
+  },
+  "BudgetAsymptotics.Profiles": {
+   "file": "BudgetAsymptotics/Profiles.lean",
+   "sha256": "852196a8619ed7a70fbb56c4bb2b7b00c1520bd8950a2fa80e5051940d77adcd",
+   "imports": [
+    "BudgetAsymptotics.Phase"
+   ],
+   "receipt": "BudgetAsymptotics/AUDIT.json"
+  },
+  "BudgetAsymptotics.Selection": {
+   "file": "BudgetAsymptotics/Selection.lean",
+   "sha256": "8042d4edda490aee52545d75b86a94d36261841d0af360790161cd036e684f54",
+   "imports": [
+    "BudgetAsymptotics.Profiles"
+   ],
+   "receipt": "BudgetAsymptotics/AUDIT.json"
+  },
+  "BudgetAsymptotics.Moments": {
+   "file": "BudgetAsymptotics/Moments.lean",
+   "sha256": "40a3f94d3d19a99757e02f21f5bda189e643ad44aa6d39d6075a89cbc61d087b",
+   "imports": [
+    "BudgetAsymptotics.Selection"
+   ],
+   "receipt": "BudgetAsymptotics/AUDIT.json"
+  },
+  "BudgetAsymptotics.Rounded": {
+   "file": "BudgetAsymptotics/Rounded.lean",
+   "sha256": "0e38c3df70644f59acb9e12fa947cfe20687a12b3a3020a08f96bf845557e0e6",
+   "imports": [
+    "BudgetAsymptotics.Moments",
+    "BudgetAsymptotics.Limits"
+   ],
+   "receipt": "BudgetAsymptotics/AUDIT.json"
+  },
+  "BudgetAsymptotics.Units": {
+   "file": "BudgetAsymptotics/Units.lean",
+   "sha256": "7b36edfb6fb2338a89bb502e6de6e6f74e9045bc12d0054d594fa424651297e5",
+   "imports": [
+    "BudgetAsymptotics.Rounded"
+   ],
+   "receipt": "BudgetAsymptotics/AUDIT.json"
+  },
+  "BudgetAsymptotics.Cost": {
+   "file": "BudgetAsymptotics/Cost.lean",
+   "sha256": "578d65c42bdb5be04a101551f9ab4911620a86135d2ae1a5e7fdb0ba6ceffdd5",
+   "imports": [
+    "BudgetAsymptotics.Units"
+   ],
+   "receipt": "BudgetAsymptotics/AUDIT.json"
+  },
+  "BudgetAsymptotics.Reciprocal": {
+   "file": "BudgetAsymptotics/Reciprocal.lean",
+   "sha256": "578f017c5477340f75ab6d0d14a1805ff7d0136230c3d589425a60ca8b9e6d56",
+   "imports": [
+    "BudgetAsymptotics.Cost"
+   ],
+   "receipt": "BudgetAsymptotics/AUDIT.json"
+  },
+  "BudgetAsymptotics.Signal": {
+   "file": "BudgetAsymptotics/Signal.lean",
+   "sha256": "a77d6b73f4dadccb29a778150731da3d234d57b119948ba882abb313aaf62a9c",
+   "imports": [
+    "BudgetAsymptotics.Reciprocal"
+   ],
+   "receipt": "BudgetAsymptotics/AUDIT.json"
+  },
+  "BudgetAsymptotics.Asymptotic": {
+   "file": "BudgetAsymptotics/Asymptotic.lean",
+   "sha256": "28a28ae4d6b9d3649e2817b47549d9bb12f1ebbf7f4540c95793fc07df2e8d81",
+   "imports": [
+    "BudgetAsymptotics.Signal"
+   ],
+   "receipt": "BudgetAsymptotics/AUDIT.json"
+  },
+  "BudgetAsymptotics.Counts": {
+   "file": "BudgetAsymptotics/Counts.lean",
+   "sha256": "28bba95d0c416cb4731efe577bdd8c3d5d6a047c24c58e9698ff432a05a4dee7",
+   "imports": [
+    "BudgetAsymptotics.Asymptotic"
+   ],
+   "receipt": "BudgetAsymptotics/AUDIT.json"
+  },
+  "BudgetAsymptotics.Lengths": {
+   "file": "BudgetAsymptotics/Lengths.lean",
+   "sha256": "943b06be6a3583df8f5e790d66b07d2c936cdaee4f553c87cbef6f3de9cdb720",
+   "imports": [
+    "BudgetAsymptotics.Counts"
+   ],
+   "receipt": "BudgetAsymptotics/AUDIT.json"
+  },
+  "BudgetAsymptotics.Capacity": {
+   "file": "BudgetAsymptotics/Capacity.lean",
+   "sha256": "5b9fcf5d69c72ece3f2ad61fe6c6fa49e3556aa0fe3f96a20a4cabce5fcfc84c",
+   "imports": [
+    "BudgetAsymptotics.Lengths"
+   ],
+   "receipt": "BudgetAsymptotics/AUDIT.json"
+  },
+  "BudgetAsymptotics.Room": {
+   "file": "BudgetAsymptotics/Room.lean",
+   "sha256": "89b07543d2d2d71de72253cb8c774fd4954870134e975b55cdc6726f05ef5fd7",
+   "imports": [
+    "BudgetAsymptotics.Capacity"
+   ],
+   "receipt": "BudgetAsymptotics/AUDIT.json"
+  },
+  "BudgetAsymptotics.Placement": {
+   "file": "BudgetAsymptotics/Placement.lean",
+   "sha256": "8322170ed0105ee9d896119bf37008024baab0af05e1882b274b359a9b8a4e87",
+   "imports": [
+    "BudgetAsymptotics.Room"
+   ],
+   "receipt": "BudgetAsymptotics/AUDIT.json"
+  },
+  "BudgetAsymptotics.Loss": {
+   "file": "BudgetAsymptotics/Loss.lean",
+   "sha256": "4bb7d1bb39940ae47ee0a5168010c1c5d8d1ece0e61db1c9fc3ecb4ebbb1ce67",
+   "imports": [
+    "BudgetAsymptotics.Placement"
+   ],
+   "receipt": "BudgetAsymptotics/AUDIT.json"
+  },
+  "BudgetAsymptotics.Degree": {
+   "file": "BudgetAsymptotics/Degree.lean",
+   "sha256": "f2bdc36f589529acd66a621ea03d3519a705ecde3b8c3b90481739a95f729d00",
+   "imports": [
+    "BudgetAsymptotics.Loss"
+   ],
+   "receipt": "BudgetAsymptotics/AUDIT.json"
+  },
+  "BudgetAsymptotics.Segment": {
+   "file": "BudgetAsymptotics/Segment.lean",
+   "sha256": "52889600f1e91cca313fdc7aa3c25dd9ac9c42e88ea8c6175546f621c1905ef3",
+   "imports": [
+    "BudgetAsymptotics.Degree"
+   ],
+   "receipt": "BudgetAsymptotics/AUDIT.json"
+  },
+  "TaperedConstruction.Window": {
+   "file": "TaperedConstruction/Window.lean",
+   "sha256": "d501f4c3fd6ed2a9320d2c15d91d885d022e79dc387ada8585c3d36a94b5c69a",
+   "imports": [
+    "TaperedConstruction.Overhead",
+    "BudgetAsymptotics.Segment"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Round": {
+   "file": "TaperedConstruction/Round.lean",
+   "sha256": "6dad4051b90bd40f86ada8fe8b238d324076424066a0428bc4c1f6d3fd599f7e",
+   "imports": [
+    "TaperedConstruction.Window"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Budget": {
+   "file": "TaperedConstruction/Budget.lean",
+   "sha256": "4d428f8f8fe563469d7be31bd8346e59f0797504a21f57c12f2d4611cde74ff6",
+   "imports": [
+    "TaperedConstruction.Round"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Degree": {
+   "file": "TaperedConstruction/Degree.lean",
+   "sha256": "e038103b5a2c222610c49750b45aae00fac2227507f4e5068d07a8de985be0ec",
+   "imports": [
+    "TaperedConstruction.Budget"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationSparseGate": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationSparseGate.lean",
+   "sha256": "769771177217a411426d2816069ce54ecdb2a59c43c8f69d3609458951342974",
+   "imports": [
+    "MatrixCertificates.MultiplicationUpperDegrees"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationSparseSymbolic": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationSparseSymbolic.lean",
+   "sha256": "7a64bbf4382f055f805412c84464f6599f10bc6031e8f829baa7274c4e6391bc",
+   "imports": [
+    "MatrixCertificates.MultiplicationSparseGate",
+    "MatrixCertificates.MultiplicationSymbolicCharts"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "Connections.FiveUpper": {
+   "file": "Legacy4371/Connections/FiveUpper.lean",
+   "sha256": "f73aa01ea7252ec5fab3c5b28ecd5c5b961eddaae8621e6de3147c4d36810260",
+   "imports": [
+    "MatrixCertificates.DegreeSixAlgebraic",
+    "MatrixCertificates.MultiplicationSparseSymbolic",
+    "MatrixCertificates.RationalHighObstruction",
+    "MatrixCertificates.MultiplicationSymbolicCharts"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationHighStrip": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationHighStrip.lean",
+   "sha256": "2911b90ffbb4c9219170bb3d7e0b3a2f733274ac0b89fc0403c622b89781dbc6",
+   "imports": [
+    "MatrixCertificates.MultiplicationChartDiscard"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationDualEight": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationDualEight.lean",
+   "sha256": "4a0ec8b75ffa93f49f2a8713abfb0caaa879133e16ec0e3af801bd6e9ecaf52b",
+   "imports": [
+    "MatrixCertificates.MultiplicationHighStrip",
+    "MatrixCertificates.MultiplicationNormalizedFactors",
+    "MatrixCertificates.MultiplicationSymbolicCharts"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationClassifyTree": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationClassifyTree.lean",
+   "sha256": "86983aa6c52beb0a2ae5d60ffef40ca755024c02ba5f32c4e71e50d562f001d8",
+   "imports": [
+    "MatrixCertificates.MultiplicationSparseSymbolic",
+    "MatrixCertificates.MultiplicationRank32Membership",
+    "MatrixCertificates.MultiplicationHighStrip"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationOcticBasis": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationOcticBasis.lean",
+   "sha256": "e183edae3b2b7be92c33c4c3b8f665ad3af15a09d5c35fbd30b0f20a120c7df9",
+   "imports": [
+    "MatrixCertificates.MultiplicationClassifyTree"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationWordDepth": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationWordDepth.lean",
+   "sha256": "488be8208c6073b52adc69a166633345453a88865fe25cde925eb99720404001",
+   "imports": [
+    "MatrixCertificates.MultiplicationOcticBasis"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationDepthSafety": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationDepthSafety.lean",
+   "sha256": "461d6691d8da58d5d1098e23abe9f2f2d4b079d2c5b2b4043e607a34860c267f",
+   "imports": [
+    "MatrixCertificates.MultiplicationWordDepth"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationOcticSection": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationOcticSection.lean",
+   "sha256": "4764339069d7a0f8ebfbe7eabac37af11e8b7a53d9f94dafeadce7cb558a4f39",
+   "imports": [
+    "MatrixCertificates.MultiplicationOcticBasis"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationFinalists": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationFinalists.lean",
+   "sha256": "c326b09c4a580d3601d721cefbbd0c02c8a5d8f55700d5c048d29a13dde09d07",
+   "imports": [
+    "MatrixCertificates.MultiplicationOcticSection"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationOcticComplete": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationOcticComplete.lean",
+   "sha256": "93a2ec6571b0df55e0375da8169326d4f21eead77c9ccf44d82da00f15ab7cce",
+   "imports": [
+    "MatrixCertificates.MultiplicationDualEight",
+    "MatrixCertificates.MultiplicationDepthSafety",
+    "MatrixCertificates.MultiplicationFinalists"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationSpecialGate": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationSpecialGate.lean",
+   "sha256": "471778f4edace6c41a9d8e37cbee8ee745850d73ca998518fc0ed95c60fe05c2",
+   "imports": [
+    "MatrixCertificates.MultiplicationClassifyTree"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationSmallTrees": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationSmallTrees.lean",
+   "sha256": "573cbbc5260d3730f6f7144082f4e48aa92a9e60b273b6b3603e42301d239c8e",
+   "imports": [
+    "MatrixCertificates.MultiplicationSpecialGate"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationClassifyStart": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationClassifyStart.lean",
+   "sha256": "b94ffaf776b2ab3c0873e64645b48ddc340d59cc69acc93d3e2562a17fa77435",
+   "imports": [
+    "MatrixCertificates.MultiplicationOcticBasis",
+    "MatrixCertificates.MultiplicationSmallTrees"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "MatrixCertificates.MultiplicationClassifyResult": {
+   "file": "Legacy4371/MatrixCertificates/MultiplicationClassifyResult.lean",
+   "sha256": "3be593e4c7988c7249ce4190a4f2227e6f84b9d87ee24db81d10b013854d2015",
+   "imports": [
+    "MatrixCertificates.MultiplicationOcticComplete",
+    "MatrixCertificates.MultiplicationClassifyStart",
+    "MatrixCertificates.MultiplicationDichotomy"
+   ],
+   "receipt": "Legacy4371/AUDIT.json"
+  },
+  "Connections.UniformUpper": {
+   "file": "Legacy4371/Connections/UniformUpper.lean",
+   "sha256": "e0e328d48b13f3c9b1fc147ffc0dd54c8c5f9a297a8e3448c351375e19071c87",
+   "imports": [
+    "Connections.FiveUpper",
+    "Connections.SecondTerm",
+    "Connections.FiveUpper",
+    "MatrixCertificates.RationalHighObstruction",
+    "MatrixCertificates.MultiplicationClassifyResult",
+    "MatrixCertificates.MultiplicationClassifyStart"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Forward": {
+   "file": "TaperedConstruction/Forward.lean",
+   "sha256": "68deee997253fa27511460f81be271a3effebf15339922916c8fee5e2110817d",
+   "imports": [
+    "TaperedConstruction.Degree",
+    "Connections.UniformUpper"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Limits": {
+   "file": "TaperedConstruction/Limits.lean",
+   "sha256": "6fa8bfbc6b28466eb62b9d5672bc2f41a82922fc8e67dc23da608111abc47c89",
+   "imports": [
+    "TaperedConstruction.Forward"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "Connections.OneHoleRoot": {
+   "file": "Legacy4371/Connections/OneHoleRoot.lean",
+   "sha256": "e983f387f38eeb26433df113af84df007be0ab52908e9c0dea1593eebc7a9dfc",
+   "imports": [
+    "MatrixCertificates.DegreeSixAlgebraic"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "Connections.OneHoleSign": {
+   "file": "Legacy4371/Connections/OneHoleSign.lean",
+   "sha256": "1f2c05720524df34584922e5f45ae05376eafa0daff5f374664b1073a860a2d7",
+   "imports": [
+    "Connections.OneHoleRoot"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "Connections.OneHoleSpace": {
+   "file": "Legacy4371/Connections/OneHoleSpace.lean",
+   "sha256": "62ce7e99e804a94667a9d9391f1eff8495b185148485c0736a12b2cae07cd78f",
+   "imports": [
+    "Connections.OneHoleRoot"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "Connections.OneHoleQuadratics": {
+   "file": "Legacy4371/Connections/OneHoleQuadratics.lean",
+   "sha256": "bb77026af553936e88592e19a760ea11bc39385cee9bf88953c9d4c2e4166c8a",
+   "imports": [
+    "Connections.OneHoleSpace"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "Connections.OneHoleMean": {
+   "file": "Legacy4371/Connections/OneHoleMean.lean",
+   "sha256": "1e122d4fa6ce713f93e22075406229b7b170f4f10c9870af6aa14ec958a84731",
+   "imports": [
+    "Connections.OneHoleQuadratics"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "Connections.OneHoleSolve": {
+   "file": "Legacy4371/Connections/OneHoleSolve.lean",
+   "sha256": "39adf334e9fa5ad4f9a51bfec721f71f491cf25f75defb9a59292e97cc35adae",
+   "imports": [
+    "Connections.OneHoleSign",
+    "Connections.OneHoleMean"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "Connections.DegreeTwenty": {
+   "file": "Legacy4371/Connections/DegreeTwenty.lean",
+   "sha256": "3d120dd31c5f9cc57b72de0df6a78c628388dd08d426d4c0ce186ec04118edd6",
+   "imports": [
+    "Connections.OneHoleSolve",
+    "Connections.FiveUpper",
+    "MatrixCertificates.Degree30Membership"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "Connections.SecondTermInputs": {
+   "file": "Legacy4371/Connections/SecondTermInputs.lean",
+   "sha256": "54cc0657f9aa941f29fe1157f1c321082879ce662d4e1975acf295efd007c01c",
+   "imports": [
+    "Connections.DegreeTwenty",
+    "Connections.SecondTerm"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "TaperedConstruction.Main": {
+   "file": "TaperedConstruction/Main.lean",
+   "sha256": "57eeb1b0944ba1df5620c08c1ee91526e66d15a536d7732045d1cf2d0971e90e",
+   "imports": [
+    "TaperedConstruction.Limits",
+    "Connections.SecondTermInputs"
+   ],
+   "receipt": "TaperedConstruction/AUDIT.json"
+  },
+  "ReverseBounds.Capped": {
+   "file": "ReverseBounds/Capped.lean",
+   "sha256": "d882d03a2e0b1a51b55677529c2cfb9bc44602cba9f0bbf80d9bcd5e86572369",
+   "imports": [
+    "ReverseBounds.Obstruction",
+    "TaperedConstruction.Main"
+   ],
+   "receipt": "ReverseBounds/AUDIT.json"
+  },
+  "ReverseBounds.Restricted": {
+   "file": "ReverseBounds/Restricted.lean",
+   "sha256": "96ce20c2fcba0cf4ecdebe5a1bd1497305ae2975e32ba07003b085e80f7b2f6c",
+   "imports": [
+    "ReverseBounds.Capped"
+   ],
+   "receipt": "ReverseBounds/AUDIT.json"
+  },
+  "ReverseBounds.Filled": {
+   "file": "ReverseBounds/Filled.lean",
+   "sha256": "3a0184ec10275bb86d1a1617e3c8b5c5c6e791f8425abd06da3b2add515bd993",
+   "imports": [
+    "ReverseBounds.Count"
+   ],
+   "receipt": "ReverseBounds/AUDIT.json"
+  },
+  "ReverseBounds.Truncate": {
+   "file": "ReverseBounds/Truncate.lean",
+   "sha256": "34e9cc70666d73847ce4e0727f41c7ed9af3b2fb18d34e742f7e5858a49a4fd1",
+   "imports": [
+    "ReverseBounds.Filled"
+   ],
+   "receipt": "ReverseBounds/AUDIT.json"
+  },
+  "ReverseBounds.TruncatedEnergy": {
+   "file": "ReverseBounds/TruncatedEnergy.lean",
+   "sha256": "b13a5dc780fd0297892868332cc3e38044532867db27a6f33e5cb40771784eec",
+   "imports": [
+    "ReverseBounds.Truncate"
+   ],
+   "receipt": "ReverseBounds/AUDIT.json"
+  },
+  "ReverseBounds.Quarter": {
+   "file": "ReverseBounds/Quarter.lean",
+   "sha256": "361c7793655d2c287de9e27cf5c3700f76ee953d993443866003c9d1a2ad1a78",
+   "imports": [
+    "ReverseBounds.TruncatedEnergy",
+    "ReverseBounds.Obstruction"
+   ],
+   "receipt": "ReverseBounds/AUDIT.json"
+  },
+  "ReverseBounds.Reciprocal": {
+   "file": "ReverseBounds/Reciprocal.lean",
+   "sha256": "db23519e5802b3ca87ab4d0327645381fd7538b07fb5c45f1c7f9399411f3f46",
+   "imports": [
+    "ReverseBounds.Quarter"
+   ],
+   "receipt": "ReverseBounds/AUDIT.json"
+  },
+  "ReverseBounds.History": {
+   "file": "ReverseBounds/History.lean",
+   "sha256": "d6d5b191888ff76bd020949dc7b779bbfdf6e3c7dd5c50edec172ae68f11757c",
+   "imports": [
+    "ReverseBounds.Restricted",
+    "ReverseBounds.Reciprocal"
+   ],
+   "receipt": "ReverseBounds/AUDIT.json"
+  },
+  "KhanBounds.Normalize": {
+   "file": "KhanBounds/Normalize.lean",
+   "sha256": "32ae6a06269540dfdde022aab820002600faf697a10d39e9873ff7c05028853d",
+   "imports": [
+    "ReverseBounds.History"
+   ],
+   "receipt": "KhanBounds/AUDIT.json"
+  },
+  "KhanBounds.Rows": {
+   "file": "KhanBounds/Rows.lean",
+   "sha256": "f8672af8de7b8719f4030d418a3a0bda6591c16dd530a10eea6fc4128b8051d2",
+   "imports": [
+    "KhanBounds.Normalize"
+   ],
+   "receipt": "KhanBounds/AUDIT.json"
+  },
+  "KhanBounds.Payment": {
+   "file": "KhanBounds/Payment.lean",
+   "sha256": "141ef167c05381946253c2372da227e00848215f5ebea508d649d1aae4c56d06",
+   "imports": [
+    "KhanBounds.Rows"
+   ],
+   "receipt": "KhanBounds/AUDIT.json"
+  },
+  "KhanBounds.Terminal": {
+   "file": "KhanBounds/Terminal.lean",
+   "sha256": "9d7478c904b3fa5139c48787900e83bb19b6513a453ef860de2f9bbc946ca64b",
+   "imports": [
+    "KhanBounds.Payment"
+   ],
+   "receipt": "KhanBounds/AUDIT.json"
+  },
+  "KhanBounds.Reduce": {
+   "file": "KhanBounds/Reduce.lean",
+   "sha256": "1224f4f17b58dbe43c03ea72a378a3c48fa5df37868a71f910e2bcdd29ea7a3d",
+   "imports": [
+    "KhanBounds.Terminal"
+   ],
+   "receipt": "KhanBounds/AUDIT.json"
+  },
+  "KhanBounds.Gap": {
+   "file": "KhanBounds/Gap.lean",
+   "sha256": "80d50d0bc8b2d0b8dbc307453da71af3847ac6fe8a238c6ecdb421c66ac0354d",
+   "imports": [
+    "KhanBounds.Reduce"
+   ],
+   "receipt": "KhanBounds/AUDIT.json"
+  },
+  "KhanBounds.Fees": {
+   "file": "KhanBounds/Fees.lean",
+   "sha256": "4f6fc9a9c2b0d95cf62bffa378dadaa5cd99aaa995af91d53f5518c97b4c2c4e",
+   "imports": [
+    "KhanBounds.Gap"
+   ],
+   "receipt": "KhanBounds/AUDIT.json"
+  },
+  "KhanBounds.Track": {
+   "file": "KhanBounds/Track.lean",
+   "sha256": "30b27c904d12bae78af2fddad5bfaebcd9b5a12951e51ac84cd621b5770e5d4f",
+   "imports": [
+    "KhanBounds.Fees"
+   ],
+   "receipt": "KhanBounds/AUDIT.json"
+  },
+  "KhanBounds.Endgame": {
+   "file": "KhanBounds/Endgame.lean",
+   "sha256": "fe65b0aa9a2dd0a82436cef3e4333fa04100f78f330c373d3b88eae8a82a75d2",
+   "imports": [
+    "KhanBounds.Track"
+   ],
+   "receipt": "KhanBounds/AUDIT.json"
+  },
+  "KhanBounds.Necessary": {
+   "file": "KhanBounds/Necessary.lean",
+   "sha256": "7034bec61b2ba24b989469f04b40adb5a3326e7ac6586c729e4157503e6e12f1",
+   "imports": [
+    "KhanBounds.Endgame"
+   ],
+   "receipt": "KhanBounds/AUDIT.json"
+  },
+  "KhanBounds.Growth": {
+   "file": "KhanBounds/Growth.lean",
+   "sha256": "20f1de7c9d611e12c8e6c5c46ce47de8194e22c4625b5216afbbad142adce9f5",
+   "imports": [
+    "KhanBounds.Necessary"
+   ],
+   "receipt": "KhanBounds/AUDIT.json"
+  },
+  "KhanBounds.Advance": {
+   "file": "KhanBounds/Advance.lean",
+   "sha256": "4910c3f3bed5aa5008322e0ee04779f377b165dd8b0e0bc272863ab40bb8bda2",
+   "imports": [
+    "KhanBounds.Growth"
+   ],
+   "receipt": "KhanBounds/AUDIT.json"
+  },
+  "KhanBounds.Seeds": {
+   "file": "KhanBounds/Seeds.lean",
+   "sha256": "79ca5a355e2d62ae77054c0bec013c4fa14c8fae83870324be48f02d268e4ef2",
+   "imports": [
+    "KhanBounds.Advance"
+   ],
+   "receipt": "KhanBounds/AUDIT.json"
+  },
+  "KhanBounds.Barriers": {
+   "file": "KhanBounds/Barriers.lean",
+   "sha256": "b7c1658bc93ab6662e737f5f639b471a8d6a14eb8c5ce982e4c53894244de5d9",
+   "imports": [
+    "KhanBounds.Seeds"
+   ],
+   "receipt": "KhanBounds/AUDIT.json"
+  },
+  "KhanBounds.Large": {
+   "file": "KhanBounds/Large.lean",
+   "sha256": "289c810958580d75b72343a13058c8bac87d6b992201d25052b3288bd5ba1f3d",
+   "imports": [
+    "KhanBounds.Barriers"
+   ],
+   "receipt": "KhanBounds/AUDIT.json"
+  },
+  "KhanBounds.Distance": {
+   "file": "KhanBounds/Distance.lean",
+   "sha256": "4a0d838c441fa4a01d2fbcbd8133ad7d35f898b44438dd95135c9e4690e6af74",
+   "imports": [
+    "KhanBounds.Large"
+   ],
+   "receipt": "KhanBounds/AUDIT.json"
+  },
+  "KhanSieve.Growth": {
+   "file": "KhanSieve/Growth.lean",
+   "sha256": "66ba76d6043c2c3d665d808f6d0c60c13940f2904b6d859f7064732aa90cebd7",
+   "imports": [
+    "KhanBounds.Distance"
+   ],
+   "receipt": "KhanSieve/AUDIT.json"
+  },
+  "KhanSieve.Window": {
+   "file": "KhanSieve/Window.lean",
+   "sha256": "d3fde03d4161465b99c267fe6ef42848e5881b903b107583420aba9e4ff5e80a",
+   "imports": [
+    "KhanSieve.Growth"
+   ],
+   "receipt": "KhanSieve/AUDIT.json"
+  },
+  "KhanSieve.FinalWindow": {
+   "file": "KhanSieve/FinalWindow.lean",
+   "sha256": "8cc5e949ce98924cd3d15f7d6dc5f19816ced3e1d29d04064c20b3e1b11d64b2",
+   "imports": [
+    "KhanSieve.Window"
+   ],
+   "receipt": "KhanSieve/AUDIT.json"
+  },
+  "KhanSieve.TerminalRanks": {
+   "file": "KhanSieve/TerminalRanks.lean",
+   "sha256": "00f14a3fa47a0885b64ad8899e160fca560f0d3436c4e8ca87abe2f3c00298c0",
+   "imports": [
+    "KhanSieve.FinalWindow"
+   ],
+   "receipt": "KhanSieve/AUDIT.json"
+  },
+  "KhanSieve.Four": {
+   "file": "KhanSieve/Four.lean",
+   "sha256": "1660453b7e9947a3eaec38628c5316c6dfab8ab2afd32160da554a846ca0db45",
+   "imports": [
+    "KhanSieve.TerminalRanks"
+   ],
+   "receipt": "KhanSieve/AUDIT.json"
+  },
+  "KhanSieve.Advance": {
+   "file": "KhanSieve/Advance.lean",
+   "sha256": "7639e836fa316bcc87efa5a0f0a9d791fbbc5d00979d3c4d0210b4afb4ca2470",
+   "imports": [
+    "KhanSieve.Four"
+   ],
+   "receipt": "KhanSieve/AUDIT.json"
+  },
+  "KhanSieve.Pairing": {
+   "file": "KhanSieve/Pairing.lean",
+   "sha256": "cd5ed291456baa752363e0cc3fb98839755dd3b459cef31a6783ccbace6a920a",
+   "imports": [
+    "KhanSieve.Advance"
+   ],
+   "receipt": "KhanSieve/AUDIT.json"
+  },
+  "KhanSieve.Drop": {
+   "file": "KhanSieve/Drop.lean",
+   "sha256": "af0f5c0c033fcb9596f3fdda07befc3d0dd91a12b1bf25e1c15918304069cfea",
+   "imports": [
+    "KhanSieve.Pairing"
+   ],
+   "receipt": "KhanSieve/AUDIT.json"
+  },
+  "KhanSieve.Closing": {
+   "file": "KhanSieve/Closing.lean",
+   "sha256": "5f7b6ec996291b03c9f54209bb4727c476cf0776b9433b1cf4fa5e74136e22fc",
+   "imports": [
+    "KhanSieve.Drop"
+   ],
+   "receipt": "KhanSieve/AUDIT.json"
+  },
+  "KhanSieve.FinalTest": {
+   "file": "KhanSieve/FinalTest.lean",
+   "sha256": "319c154ffa5a3fb59169187b60f3d1f12c096b0db987bf1934efde708a9efa98",
+   "imports": [
+    "KhanSieve.Closing"
+   ],
+   "receipt": "KhanSieve/AUDIT.json"
+  },
+  "KhanSieve.Sweep": {
+   "file": "KhanSieve/Sweep.lean",
+   "sha256": "310bd5a8d6c9bfcedf7fa744ef7a87b05f513331b51cce1f4a46a0b33b3d01ec",
+   "imports": [
+    "KhanSieve.FinalTest"
+   ],
+   "receipt": "KhanSieve/AUDIT.json"
+  },
+  "KhanSieve.StepTest": {
+   "file": "KhanSieve/StepTest.lean",
+   "sha256": "0ad6877185bc75ed1f953e201e2fec5f5e52885cf0420840bebdacb8ee2da493",
+   "imports": [
+    "KhanSieve.Sweep"
+   ],
+   "receipt": "KhanSieve/AUDIT.json"
+  },
+  "KhanSieve.Three": {
+   "file": "KhanSieve/Three.lean",
+   "sha256": "797b838f522ad82855050d460885208107e0b3e11626cea4f616e1a944b7bed4",
+   "imports": [
+    "KhanSieve.Sweep"
+   ],
+   "receipt": "KhanSieve/AUDIT.json"
+  },
+  "KhanSieve.Pass": {
+   "file": "KhanSieve/Pass.lean",
+   "sha256": "8564160bb5af2e22259b48fd7c604f5cffdf87532a746cdc96169156b9e3cb56",
+   "imports": [
+    "KhanSieve.StepTest",
+    "KhanSieve.Three"
+   ],
+   "receipt": "KhanSieve/AUDIT.json"
+  },
+  "KhanSieve.Thirteen": {
+   "file": "KhanSieve/Thirteen.lean",
+   "sha256": "7258aa8ffca76db6d42d937f4c69215e19e512ea1cffe9897977aca44f03f077",
+   "imports": [
+    "KhanSieve.Sweep"
+   ],
+   "receipt": "KhanSieve/AUDIT.json"
+  },
+  "KhanSieve.Twelve": {
+   "file": "KhanSieve/Twelve.lean",
+   "sha256": "3a04a45c319bc5b85fd834992c39c5275a63e096e23287556dfee05efffcdf8c",
+   "imports": [
+    "KhanSieve.Sweep"
+   ],
+   "receipt": "KhanSieve/AUDIT.json"
+  },
+  "KhanSieve.Eleven": {
+   "file": "KhanSieve/Eleven.lean",
+   "sha256": "c2a944bcc20d45938dfcce5a63e89472efe9a49a4c44c1401131c0777b6e89f9",
+   "imports": [
+    "KhanSieve.Sweep"
+   ],
+   "receipt": "KhanSieve/AUDIT.json"
+  },
+  "KhanSieve.Ten": {
+   "file": "KhanSieve/Ten.lean",
+   "sha256": "b04756d4448760bd0b15e38e69a431eba787e89988d2f017c7afbcdadfa77ac1",
+   "imports": [
+    "KhanSieve.Sweep"
+   ],
+   "receipt": "KhanSieve/AUDIT.json"
+  },
+  "KhanSieve.PathCheck": {
+   "file": "KhanSieve/PathCheck.lean",
+   "sha256": "5250df2bff1666da343b14ca5858ed7c73f508689e5afc18735940c3c7d50683",
+   "imports": [
+    "KhanSieve.Pass",
+    "KhanSieve.Thirteen",
+    "KhanSieve.Twelve",
+    "KhanSieve.Eleven",
+    "KhanSieve.Ten"
+   ],
+   "receipt": "KhanSieve/AUDIT.json"
+  },
+  "CutRanks.Derive": {
+   "file": "CutRanks/Derive.lean",
+   "sha256": "95868e0de0755c35a7e4f174e237a500a3fa0a384a2da3fc17bbb105a67e37bb",
+   "imports": [],
+   "receipt": "CutRanks/AUDIT.json"
+  },
+  "CutRanks.Tangent": {
+   "file": "CutRanks/Tangent.lean",
+   "sha256": "638b2dc27ea6559efb2249a84e9001fed20eef22211e57e2ef0f3edfe1b856bd",
+   "imports": [
+    "CutRanks.Derive",
+    "ReverseBounds.History"
+   ],
+   "receipt": "CutRanks/AUDIT.json"
+  },
+  "CutRanks.Fixed": {
+   "file": "CutRanks/Fixed.lean",
+   "sha256": "fc3e38a259e3812ab3428de057b4b73562d458b579daae128d9838c3b3cf50e2",
+   "imports": [
+    "CutRanks.Tangent"
+   ],
+   "receipt": "CutRanks/AUDIT.json"
+  },
+  "CutRanks.Dimension": {
+   "file": "CutRanks/Dimension.lean",
+   "sha256": "ddf7ac5f7c6d697ceb5977a0e59743dc9dd9b1f8b0b42b58ea4411bc7050752f",
+   "imports": [
+    "CutRanks.Fixed"
+   ],
+   "receipt": "CutRanks/AUDIT.json"
+  },
+  "CutRanks.Reverse": {
+   "file": "CutRanks/Reverse.lean",
+   "sha256": "02344e20c29bfa40164b1936ef9d55ba08374e8915ced29cfe7b35fae69ed9e6",
+   "imports": [
+    "CutRanks.Dimension"
+   ],
+   "receipt": "CutRanks/AUDIT.json"
+  },
+  "CutRanks.Restrict": {
+   "file": "CutRanks/Restrict.lean",
+   "sha256": "b7ad4e08d148eb7808a65f26ebede64cc7b9577878006b0225450331c0dec9e3",
+   "imports": [
+    "CutRanks.Reverse"
+   ],
+   "receipt": "CutRanks/AUDIT.json"
+  },
+  "CutRanks.Cut": {
+   "file": "CutRanks/Cut.lean",
+   "sha256": "f7676fc2771ba759106dd90230817061c42186c3df46abad74bc5fd9e78c08fa",
+   "imports": [
+    "CutRanks.Restrict"
+   ],
+   "receipt": "CutRanks/AUDIT.json"
+  },
+  "CutRanks.Ranks": {
+   "file": "CutRanks/Ranks.lean",
+   "sha256": "8cf918c9a3e11477f9a10c8a80a96210be011701e53fee0f510b621ffae1dcfd",
+   "imports": [
+    "CutRanks.Cut"
+   ],
+   "receipt": "CutRanks/AUDIT.json"
+  },
+  "CutRanks.FinitePivots": {
+   "file": "CutRanks/FinitePivots.lean",
+   "sha256": "e4efb9df2b102cd13866bd9bbbe99a227a7a0b937e21d98e41a0ce8570abc77e",
+   "imports": [
+    "CutRanks.Ranks"
+   ],
+   "receipt": "CutRanks/AUDIT.json"
+  },
+  "CutRanks.High": {
+   "file": "CutRanks/High.lean",
+   "sha256": "0ea12b7f0399890f7e6bb33b54783b7762bf0ff8053f62a6e5e7110a2451b700",
+   "imports": [
+    "CutRanks.FinitePivots"
+   ],
+   "receipt": "CutRanks/AUDIT.json"
+  },
+  "CutRanks.Symmetric": {
+   "file": "CutRanks/Symmetric.lean",
+   "sha256": "67e205f12db59a7cd6f85987461d725267f6a7fda74eb967f8036962f722c337",
+   "imports": [
+    "CutRanks.High"
+   ],
+   "receipt": "CutRanks/AUDIT.json"
+  },
+  "CutRanks.Shifts": {
+   "file": "CutRanks/Shifts.lean",
+   "sha256": "2f73a118672341611dc8d554a0756e06a180e802825a7d7e887e9cc246343cc1",
+   "imports": [
+    "CutRanks.Symmetric"
+   ],
+   "receipt": "CutRanks/AUDIT.json"
+  },
+  "CutRanks.Separated": {
+   "file": "CutRanks/Separated.lean",
+   "sha256": "2e729bce6104fa3017331e00de226ea89e2759b58f0dfa4bd88eb572540d5753",
+   "imports": [
+    "CutRanks.Shifts"
+   ],
+   "receipt": "CutRanks/AUDIT.json"
+  },
+  "CutRanks.Mass": {
+   "file": "CutRanks/Mass.lean",
+   "sha256": "6816f1028d6f27a0d16fd22e16cd942eddbc52079bfe2cfea7dd8499cce009ea",
+   "imports": [
+    "CutRanks.Separated"
+   ],
+   "receipt": "CutRanks/AUDIT.json"
+  },
+  "CutRanks.Windows": {
+   "file": "CutRanks/Windows.lean",
+   "sha256": "c9f4568eb3b56d0cea00a9d5f9a37962dd5db50a4ca22b3a3e5617f86a1447f6",
+   "imports": [
+    "CutRanks.Mass"
+   ],
+   "receipt": "CutRanks/AUDIT.json"
+  },
+  "CutRanks.BoundedWidth": {
+   "file": "CutRanks/BoundedWidth.lean",
+   "sha256": "16bc3f86eb534b8309b13ba1aa4b1b3cbc572ed755c39300b54b4ccbdb2d0f08",
+   "imports": [
+    "CutRanks.Windows"
+   ],
+   "receipt": "CutRanks/AUDIT.json"
+  },
+  "CutRanks.OneCut": {
+   "file": "CutRanks/OneCut.lean",
+   "sha256": "0a98bee17a3b4d255a547905c2ce367a6d29bf52eec517ec3505c886efbfb564",
+   "imports": [
+    "CutRanks.BoundedWidth"
+   ],
+   "receipt": "CutRanks/AUDIT.json"
+  },
+  "CutRanks.Negligible": {
+   "file": "CutRanks/Negligible.lean",
+   "sha256": "cf959705ad438067ab5ed4da5eaf5bcd53df3ef6984a4c0f545e6ba0b8cf0268",
+   "imports": [
+    "CutRanks.OneCut"
+   ],
+   "receipt": "CutRanks/AUDIT.json"
+  },
+  "CutRanks.Main": {
+   "file": "CutRanks/Main.lean",
+   "sha256": "13ccef80e0609eb2c39e7e74071b4ae293c210ad9dd1c3332ca69cd254b8b516",
+   "imports": [
+    "CutRanks.Negligible"
+   ],
+   "receipt": "CutRanks/AUDIT.json"
+  },
+  "CutRanks.Asymptotic": {
+   "file": "CutRanks/Asymptotic.lean",
+   "sha256": "f0d1c1b0643cabc06d158191e17c6d4ded8da34bcd8eecf877e4d92767eefb61",
+   "imports": [
+    "CutRanks.Main"
+   ],
+   "receipt": "CutRanks/AUDIT.json"
+  },
+  "Variations.Codimension": {
+   "file": "Variations/Codimension.lean",
+   "sha256": "16030ec71ab4e067f7c17d27ef152c10815c4ea9275a4827b896e67d63a00451",
+   "imports": [
+    "CutRanks.Asymptotic"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.Route": {
+   "file": "Variations/Route.lean",
+   "sha256": "1af06a8cbbb1dcc00b2d9ee12808a6d14f2c5f68b258b48a2af469b2c2a60dbb",
+   "imports": [
+    "Variations.Codimension"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.Freeze": {
+   "file": "Variations/Freeze.lean",
+   "sha256": "e6994fc62e6a42953db4c991ce36ca94603e6b5103d929b93995571f9b394ad8",
+   "imports": [
+    "Variations.Route"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.Charges": {
+   "file": "Variations/Charges.lean",
+   "sha256": "2435c246f5bc4b606f858bc75fd89d0949c2ff7df5f564a5ce9eb710f4b9f5ba",
+   "imports": [
+    "Variations.Freeze"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.Budget": {
+   "file": "Variations/Budget.lean",
+   "sha256": "3d715ef15ca7bc29c59c357b460beb8f2a9d7635e6e03d9038e16a198917b33b",
+   "imports": [
+    "Variations.Charges"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.Forced": {
+   "file": "Variations/Forced.lean",
+   "sha256": "fa95ffb222b520a60361295866481b248047c53a67a30e8e61b30cc90db6a49e",
+   "imports": [
+    "Variations.Budget"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.TangentCut": {
+   "file": "Variations/TangentCut.lean",
+   "sha256": "c1d7cb172217640ad87a282c2bd00b39ad4dee30f49a7f2dd101da947098fd1d",
+   "imports": [
+    "Variations.Forced"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.Degrees": {
+   "file": "Variations/Degrees.lean",
+   "sha256": "a49abf1415e44bd67e600539a6d3cfd2e362aed0d196aca3a1d7883164244369",
+   "imports": [
+    "Variations.TangentCut"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.Subset": {
+   "file": "Variations/Subset.lean",
+   "sha256": "74c12af3b2df4e5186bd3810f48448346def3636aa3f52fb9ff8d3c34df4d64d",
+   "imports": [
+    "Variations.Degrees"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.Energy": {
+   "file": "Variations/Energy.lean",
+   "sha256": "1a5c3114220d1ee4a3053a373450424c776ea21f505fb9a116400fbc051858d5",
+   "imports": [
+    "Variations.Subset"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.Growth": {
+   "file": "Variations/Growth.lean",
+   "sha256": "a0aa65fef38f7cbf83ace0dd313ca9137a0046847d166b40cd7e8a5427382e00",
+   "imports": [
+    "Variations.Energy"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.Split": {
+   "file": "Variations/Split.lean",
+   "sha256": "256cd1c4ec2392809558bce612350e444ddaf493776255813e03d3e4c0a8c354",
+   "imports": [
+    "Variations.Growth"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.Blocks": {
+   "file": "Variations/Blocks.lean",
+   "sha256": "ecbee8f0866a948ae0ef9b4bbbc7a4fd7746579a253fce1df228b49b70824194",
+   "imports": [
+    "Variations.Split"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.Collect": {
+   "file": "Variations/Collect.lean",
+   "sha256": "beb4dfc70dbf20b525f37e85bd406ecdb64b10fe369088a376b69685f075e011",
+   "imports": [
+    "Variations.Blocks"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.Echelon": {
+   "file": "Variations/Echelon.lean",
+   "sha256": "b644c7bc14e27fc2d1c816f5df7dc7170906c05d26a5372390a711ecd5a7b33a",
+   "imports": [
+    "Variations.Collect"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.Rows": {
+   "file": "Variations/Rows.lean",
+   "sha256": "53bec50ed1929391852f02f46f991e7aaae0375c8d638f2dd146a84a39cf7820",
+   "imports": [
+    "Variations.Echelon"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.SelectRows": {
+   "file": "Variations/SelectRows.lean",
+   "sha256": "6d207a0a5af63f6ed35a828e0faf9d4b7960b9f52481bae4e5ec57e692f07f14",
+   "imports": [
+    "Variations.Rows"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.PairRows": {
+   "file": "Variations/PairRows.lean",
+   "sha256": "58505343fe6443eba4258d55207ba4c3f0aa10c29866a534c5eb70233d9b7f96",
+   "imports": [
+    "Variations.SelectRows"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.Anchors": {
+   "file": "Variations/Anchors.lean",
+   "sha256": "a1f82eb3ab6aaa2f4e82c6a3a2f22d4e26d1246bb8d741db94abff1bcfd5f924",
+   "imports": [
+    "Variations.PairRows"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.Lift": {
+   "file": "Variations/Lift.lean",
+   "sha256": "09d7ae2039f115b33059515b81e0c55858120935f7761e491e252cfebad1aa75",
+   "imports": [
+    "Variations.Anchors"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.ChooseGate": {
+   "file": "Variations/ChooseGate.lean",
+   "sha256": "c87c6984dbf21c9ce5eb6e3795f326f56f858f5740eb24b6812e606121934927",
+   "imports": [
+    "Variations.Lift"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.Differentiate": {
+   "file": "Variations/Differentiate.lean",
+   "sha256": "fc98205a297b05ca921971eef372f7015cb57e937d6f980a1e593531d01fa9ba",
+   "imports": [
+    "Variations.ChooseGate"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.Isolation": {
+   "file": "Variations/Isolation.lean",
+   "sha256": "1b32291ca8e2325e78728ad86f6609ed9c25f38b49bbb701c62b5accb9db8aae",
+   "imports": [
+    "Variations.Differentiate"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.Expand": {
+   "file": "Variations/Expand.lean",
+   "sha256": "e3af9621a86c877f48f35e70147d16a178a9448decdf0ee7935877ea81b00866",
+   "imports": [
+    "Variations.Isolation"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.PairStep": {
+   "file": "Variations/PairStep.lean",
+   "sha256": "48247ac87ff612eaf74320556287cfeb72ded22be4c2d27841b3ad80cd1cfd01",
+   "imports": [
+    "Variations.Expand"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.Ladder": {
+   "file": "Variations/Ladder.lean",
+   "sha256": "49f30884cd85b7b071df49e4bb0b24501362961976c9869c9365c13f48acf025",
+   "imports": [
+    "Variations.PairStep"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.Count": {
+   "file": "Variations/Count.lean",
+   "sha256": "33119fb7465201eddc7c7226d0448c7cdf2d00d6aaa4a0648972dfd78d17193c",
+   "imports": [
+    "Variations.Ladder"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.Integer": {
+   "file": "Variations/Integer.lean",
+   "sha256": "a4baa2bfdd53a1d916990afd726c645313b9c7b68647f1c35a9926e0a8b0ac43",
+   "imports": [
+    "Variations.Count"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.Scales": {
+   "file": "Variations/Scales.lean",
+   "sha256": "398f19bbc49ae900de09b24ccef0593ac00a351736f0d67e944c50b1f3fa55c1",
+   "imports": [
+    "Variations.Integer"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.RobustGrowth": {
+   "file": "Variations/RobustGrowth.lean",
+   "sha256": "60e709d154ab4769c409e26f1f55cf3159cb4b5e74db1500d5c4c3b5754b49f3",
+   "imports": [
+    "Variations.Scales"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "Variations.Main": {
+   "file": "Variations/Main.lean",
+   "sha256": "9fd9413df96c1975918223e792756bbe58beb6f61a433821a5ce80011b4240a1",
+   "imports": [
+    "Variations.RobustGrowth"
+   ],
+   "receipt": "Variations/AUDIT.json"
+  },
+  "ShiftProfiles.Shift": {
+   "file": "ShiftProfiles/Shift.lean",
+   "sha256": "c13a2c2543c564b873f65d9c345b22935f0d84fe2ab9e1f278571523ea88a995",
+   "imports": [
+    "Variations.Main"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Increment": {
+   "file": "ShiftProfiles/Increment.lean",
+   "sha256": "91dbfa3d7ce8c2f66c23629b300867bd60897d28f5823f051f6c25f5eb667db5",
+   "imports": [
+    "ShiftProfiles.Shift"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Score": {
+   "file": "ShiftProfiles/Score.lean",
+   "sha256": "acd46c56d0fbdb02d2abcf31f447d63d48b56ca0fb0850351076a0b8c0c2fec1",
+   "imports": [
+    "ShiftProfiles.Increment"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Transfer": {
+   "file": "ShiftProfiles/Transfer.lean",
+   "sha256": "fb149cde4fba22935270bb70f5cb9a9ea2e759a0f3e454fbca7569896118a664",
+   "imports": [
+    "ShiftProfiles.Score"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Prefix": {
+   "file": "ShiftProfiles/Prefix.lean",
+   "sha256": "23a7b82ba4258a5a0f0a631750ee6828729b933f606b7a4c3a241572022b0cac",
+   "imports": [
+    "ShiftProfiles.Transfer"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Rows": {
+   "file": "ShiftProfiles/Rows.lean",
+   "sha256": "efe3b6ae62f137aff33237d82d991a79291275233375d3ccb2beff1cf4120067",
+   "imports": [
+    "ShiftProfiles.Prefix"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Anchored": {
+   "file": "ShiftProfiles/Anchored.lean",
+   "sha256": "e1426c67dcdc2a702f6aaf180be51e94496e0cb30c73c9c30ffe985d9b338e15",
+   "imports": [
+    "ShiftProfiles.Rows"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Response": {
+   "file": "ShiftProfiles/Response.lean",
+   "sha256": "6963391453d8be15d3bc6a25b14b5e5e6f1c0bab3daea6e656bd14ae5cfccff6",
+   "imports": [
+    "ShiftProfiles.Anchored"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Split": {
+   "file": "ShiftProfiles/Split.lean",
+   "sha256": "3530bea36a9954dd2f965212826da1f9058f3ce18a042c9edd26c89ae234da16",
+   "imports": [
+    "ShiftProfiles.Response"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Exceptional": {
+   "file": "ShiftProfiles/Exceptional.lean",
+   "sha256": "21a5c95e4f36c3220ed9361c5972b839e0dbb71515d3b53650b0553be9323d86",
+   "imports": [
+    "ShiftProfiles.Split"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Last": {
+   "file": "ShiftProfiles/Last.lean",
+   "sha256": "b3fe04ecc29ae05c68ca72ca50628192abe71edd2597a492a029399194d8c13f",
+   "imports": [
+    "ShiftProfiles.Exceptional"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Branch": {
+   "file": "ShiftProfiles/Branch.lean",
+   "sha256": "6edf05103028c9525222389f52e449d4b1301302a5d79de5b54635c8fdfe2160",
+   "imports": [
+    "ShiftProfiles.Last"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Slots": {
+   "file": "ShiftProfiles/Slots.lean",
+   "sha256": "0f5adc3fadd883ff2c35be7fb3be557ca9cb622d66b2b0df7d0e1eb2496de208",
+   "imports": [
+    "ShiftProfiles.Branch"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Assign": {
+   "file": "ShiftProfiles/Assign.lean",
+   "sha256": "16905b78d3ba0e8cd1077e85873789b02496688a9d9fe70d028e688ca2bd0f37",
+   "imports": [
+    "ShiftProfiles.Slots"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Convex": {
+   "file": "ShiftProfiles/Convex.lean",
+   "sha256": "9ee474f59af19af135bca1eaf79b48de1dcb00f4bf99d4fbcd69d91ed466d6a5",
+   "imports": [
+    "ShiftProfiles.Assign"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Pressure": {
+   "file": "ShiftProfiles/Pressure.lean",
+   "sha256": "dcd97ae126a8c506827a2b99e93f53b0009ad8e3988a93e7b22a40f46ae376fc",
+   "imports": [
+    "ShiftProfiles.Convex"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Uniform": {
+   "file": "ShiftProfiles/Uniform.lean",
+   "sha256": "d607879995fe60df6c4341d387f56081f619154b9822d734ce037b0bb82cca95",
+   "imports": [
+    "ShiftProfiles.Pressure"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Ceiling": {
+   "file": "ShiftProfiles/Ceiling.lean",
+   "sha256": "11f4a870c91c9101acd3b2a8aebf3e70ea6fb54ded7054290a2a85d73f4e3ce5",
+   "imports": [
+    "ShiftProfiles.Uniform"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Potential": {
+   "file": "ShiftProfiles/Potential.lean",
+   "sha256": "7c040e94f9110facc4572c94955e1c735e59f6b3db942b45b33bb2a95c568e8b",
+   "imports": [
+    "ShiftProfiles.Ceiling"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Geometric": {
+   "file": "ShiftProfiles/Geometric.lean",
+   "sha256": "560ccb5687aa4748f77ce48e574b8048a959b0d7ad252fa00588ce1e14dedb7d",
+   "imports": [
+    "ShiftProfiles.Potential"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Trim": {
+   "file": "ShiftProfiles/Trim.lean",
+   "sha256": "f035946de3709daf2d94d755f4cd419ef4168a10c5060c74a02f9b8eaa228015",
+   "imports": [
+    "ShiftProfiles.Geometric"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.FirstPair": {
+   "file": "ShiftProfiles/FirstPair.lean",
+   "sha256": "ea2ef8b1c29a82112f501fecec94a117f9c192367354f6228417f6d3f78b1911",
+   "imports": [
+    "ShiftProfiles.Trim"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Ladder": {
+   "file": "ShiftProfiles/Ladder.lean",
+   "sha256": "b6bd3d76e37dfc60e9503a3a930eee3ef4461fa0962ed594083102da6bdf04b4",
+   "imports": [
+    "ShiftProfiles.FirstPair"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Terminal": {
+   "file": "ShiftProfiles/Terminal.lean",
+   "sha256": "bf4324237e87c3775761373fa7e7b049e723e80839f1e8580ca94e0ccdbeae6c",
+   "imports": [
+    "ShiftProfiles.Ladder"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Finite": {
+   "file": "ShiftProfiles/Finite.lean",
+   "sha256": "9ad9e2444a45296ee5029c41665aa2a483d8311c2bf1d3caa1ce036176a2fd9f",
+   "imports": [
+    "ShiftProfiles.Terminal"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Choice": {
+   "file": "ShiftProfiles/Choice.lean",
+   "sha256": "f35de614e8cf8ec0aa96e8ae20f2301f0e5ef08d5eaccbf94f65e134aa4215e9",
+   "imports": [
+    "ShiftProfiles.Finite"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Frame": {
+   "file": "ShiftProfiles/Frame.lean",
+   "sha256": "c33643c3be52419b0f00557931b917f6d9b4ddc255cba36e001e0630b1dc09b3",
+   "imports": [
+    "ShiftProfiles.Choice"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Eventually": {
+   "file": "ShiftProfiles/Eventually.lean",
+   "sha256": "43991b687868a5215f21df12556f4d2ec6489a093f19481b530a8ee026d15563",
+   "imports": [
+    "ShiftProfiles.Frame"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Rounding": {
+   "file": "ShiftProfiles/Rounding.lean",
+   "sha256": "f185874d7d92fa7caddfd733d5fc9e6d296dabc977117c6571ba8d482538b30e",
+   "imports": [
+    "ShiftProfiles.Eventually"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Limits": {
+   "file": "ShiftProfiles/Limits.lean",
+   "sha256": "9cc480a48668528c517f46563c193ee64fec39a696cf32f17bf4e691835e7007",
+   "imports": [
+    "ShiftProfiles.Rounding"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Approx": {
+   "file": "ShiftProfiles/Approx.lean",
+   "sha256": "e7a9a859f7990ba6ab2e24bf8f5f0778617e638de3b8dcbbdf7db7d7c184dee0",
+   "imports": [
+    "ShiftProfiles.Limits"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Fit": {
+   "file": "ShiftProfiles/Fit.lean",
+   "sha256": "b2bb105876173194666f9199ce514218302e0c7a5b8f9f857d6d49147a65817a",
+   "imports": [
+    "ShiftProfiles.Approx"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Profit": {
+   "file": "ShiftProfiles/Profit.lean",
+   "sha256": "0c382cd39169526a574afd71594a0bba71331c0f83d48918d1d9306283474943",
+   "imports": [
+    "ShiftProfiles.Fit"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Obstruction": {
+   "file": "ShiftProfiles/Obstruction.lean",
+   "sha256": "57b60523a0dbf01f3a3a0778765a47a90abacbd88b044f6ed5cba9dd4990d5e3",
+   "imports": [
+    "ShiftProfiles.Profit"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "ShiftProfiles.Main": {
+   "file": "ShiftProfiles/Main.lean",
+   "sha256": "867bffdd11e9ecbe50786ee857ddfe9f61d2a2dcd48acc39071bb25adf562d31",
+   "imports": [
+    "ShiftProfiles.Obstruction"
+   ],
+   "receipt": "ShiftProfiles/AUDIT.json"
+  },
+  "Specialization.Powers": {
+   "file": "Specialization/Powers.lean",
+   "sha256": "aa8000d9787fb395e153bc29261196945ddde8589fe7883ba1199a6e4fdfff74",
+   "imports": [
+    "Variations.Main"
+   ],
+   "receipt": "Specialization/AUDIT.json"
+  },
+  "Specialization.Reduce": {
+   "file": "Specialization/Reduce.lean",
+   "sha256": "8ceb6a70a14841e8b0ce0b014a979aee370fe8e9630cd8f37374dc8f5834dfb1",
+   "imports": [
+    "Specialization.Powers"
+   ],
+   "receipt": "Specialization/AUDIT.json"
+  },
+  "Specialization.Chart": {
+   "file": "Specialization/Chart.lean",
+   "sha256": "84058bdd1e14bf2a5909215901d175dd87353eb4805f7b0aab37dae40dc1e57b",
+   "imports": [
+    "Specialization.Reduce"
+   ],
+   "receipt": "Specialization/AUDIT.json"
+  },
+  "Specialization.Proper": {
+   "file": "Specialization/Proper.lean",
+   "sha256": "d91bdbd3d84b46da89e2e1648373628a8d2c44066c0c3f913f22936458550862",
+   "imports": [
+    "Specialization.Chart"
+   ],
+   "receipt": "Specialization/AUDIT.json"
+  },
+  "Specialization.Constants": {
+   "file": "Specialization/Constants.lean",
+   "sha256": "b10ce951c39c9c5c21f1112439ba3ae20aab56a764a6308cd569c46e8f80c9bc",
+   "imports": [
+    "Specialization.Proper"
+   ],
+   "receipt": "Specialization/AUDIT.json"
+  },
+  "Specialization.Dependence": {
+   "file": "Specialization/Dependence.lean",
+   "sha256": "cf1ae85a599c2568f652824eb93c82ba60a6086e6af8723ca5f0d699b7ed6c07",
+   "imports": [
+    "Specialization.Constants"
+   ],
+   "receipt": "Specialization/AUDIT.json"
+  },
+  "Specialization.Base": {
+   "file": "Specialization/Base.lean",
+   "sha256": "b87a8f3e01116f02a96739efbe370cff38baacb780a7d9042c96f6e6aafc11c7",
+   "imports": [
+    "Specialization.Dependence"
+   ],
+   "receipt": "Specialization/AUDIT.json"
+  },
+  "Specialization.Leading": {
+   "file": "Specialization/Leading.lean",
+   "sha256": "f5991cef79bcc622f4ac884b0e0b21427c1a53ed614f233fcf2387ff8c9d0393",
+   "imports": [
+    "Specialization.Base"
+   ],
+   "receipt": "Specialization/AUDIT.json"
+  },
+  "Specialization.Flag": {
+   "file": "Specialization/Flag.lean",
+   "sha256": "65c014786377db604b239d39d2a2b9058f0725ec6e925a0f02a82bcc4923a888",
+   "imports": [
+    "Specialization.Leading"
+   ],
+   "receipt": "Specialization/AUDIT.json"
+  },
+  "Specialization.Residue": {
+   "file": "Specialization/Residue.lean",
+   "sha256": "30956aee7d0a292d5164e03c33be77f1c26ac6c0219d6f89e4ee59f7d04bf73e",
+   "imports": [
+    "Specialization.Flag"
+   ],
+   "receipt": "Specialization/AUDIT.json"
+  },
+  "Specialization.Basis": {
+   "file": "Specialization/Basis.lean",
+   "sha256": "086b92f996de0e15a7c5f3e0fc022dff43c5843120c9a1e47d481592aacc01f9",
+   "imports": [
+    "Specialization.Residue"
+   ],
+   "receipt": "Specialization/AUDIT.json"
+  },
+  "Specialization.LeadingRow": {
+   "file": "Specialization/LeadingRow.lean",
+   "sha256": "22c74bd73727fc51116fc102e91310758e105c4f684b1b7c2e8ff1f5e27f4900",
+   "imports": [
+    "Specialization.Basis"
+   ],
+   "receipt": "Specialization/AUDIT.json"
+  },
+  "Specialization.Keep": {
+   "file": "Specialization/Keep.lean",
+   "sha256": "dced128dd93da988165f93dc427242611764db1c9526047244cf0778fa5ed256",
+   "imports": [
+    "Specialization.LeadingRow"
+   ],
+   "receipt": "Specialization/AUDIT.json"
+  },
+  "Specialization.Pivot": {
+   "file": "Specialization/Pivot.lean",
+   "sha256": "d60ee586af3006281562beda18bbf95dd7035b0006fca2ce300f45720eb9df7d",
+   "imports": [
+    "Specialization.Keep"
+   ],
+   "receipt": "Specialization/AUDIT.json"
+  },
+  "Specialization.Adjoin": {
+   "file": "Specialization/Adjoin.lean",
+   "sha256": "d6f679b015db84a6a692a11711020ea44ca1114a584da5af1c79a0ba022f37f1",
+   "imports": [
+    "Specialization.Pivot"
+   ],
+   "receipt": "Specialization/AUDIT.json"
+  },
+  "Specialization.Options": {
+   "file": "Specialization/Options.lean",
+   "sha256": "d5fb5992a9fb0ca055932a2fecb3d7d59b984495b6b0e712b31f8bce29bc3d63",
+   "imports": [
+    "Specialization.Adjoin"
+   ],
+   "receipt": "Specialization/AUDIT.json"
+  },
+  "Specialization.Step": {
+   "file": "Specialization/Step.lean",
+   "sha256": "b4c8857ada69c2a08f31587c6889e272cfab2503ef1b5b32134a2a250b338fcf",
+   "imports": [
+    "Specialization.Options"
+   ],
+   "receipt": "Specialization/AUDIT.json"
+  },
+  "Specialization.Choice": {
+   "file": "Specialization/Choice.lean",
+   "sha256": "334a279219a486d43f6bfcf03a3393d4cc104a79716ec60d1bc6903b6d279c93",
+   "imports": [
+    "Specialization.Step"
+   ],
+   "receipt": "Specialization/AUDIT.json"
+  },
+  "Specialization.Initial": {
+   "file": "Specialization/Initial.lean",
+   "sha256": "bf74c0d46a19998aa5facd58e145812ee2735c46e4968add9ce2727368036777",
+   "imports": [
+    "Specialization.Choice"
+   ],
+   "receipt": "Specialization/AUDIT.json"
+  },
+  "Specialization.Sumset": {
+   "file": "Specialization/Sumset.lean",
+   "sha256": "ca6743eed9868af1009d0f33d33db3a386f6099d36af5e696d6fe740142bc2ae",
+   "imports": [
+    "Specialization.Initial"
+   ],
+   "receipt": "Specialization/AUDIT.json"
+  },
+  "Specialization.Constraint": {
+   "file": "Specialization/Constraint.lean",
+   "sha256": "ba26ea66209bc2855c60bb27d85e7a71246927049750d5c8c27b518aea06d6f7",
+   "imports": [
+    "Specialization.Sumset"
+   ],
+   "receipt": "Specialization/AUDIT.json"
+  },
+  "Specialization.Main": {
+   "file": "Specialization/Main.lean",
+   "sha256": "724cc6c3287fedc6c0196f9a8b86264a4255c6637e273b8cb29dc651cffea64e",
+   "imports": [
+    "Specialization.Constraint"
+   ],
+   "receipt": "Specialization/AUDIT.json"
+  },
+  "Packing.Differences": {
+   "file": "Packing/Differences.lean",
+   "sha256": "4e41ecc94b5a4d93b1a2eb58ff4d354d5c6de5a0128b7bd25a083a3ca470bcb6",
+   "imports": [
+    "Specialization.Main"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Delete": {
+   "file": "Packing/Delete.lean",
+   "sha256": "7208ff372a0dd3bfb4c1a16f7f828da41dbd417c8f54dc7228a700a19a343543",
+   "imports": [
+    "Packing.Differences"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Matching": {
+   "file": "Packing/Matching.lean",
+   "sha256": "0e2b65b66235ccf31183211db2a44c887751db400b83b861bf590f131c363715",
+   "imports": [
+    "Packing.Delete"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Obstruction": {
+   "file": "Packing/Obstruction.lean",
+   "sha256": "371be91bc75ec2df3ff072c58c619fa296a4ff4765a59f938dd9ae069ced2f43",
+   "imports": [
+    "Packing.Matching"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Windows": {
+   "file": "Packing/Windows.lean",
+   "sha256": "5369b58840554267f771513fd4c8157a4db4ec55ae42ad2772bbeaac08def99b",
+   "imports": [
+    "Packing.Obstruction"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Concentration": {
+   "file": "Packing/Concentration.lean",
+   "sha256": "3772853d7284f2adc832b03ea9ec70028f09a5bf6a6aadfcf8ed54ff0349dcb8",
+   "imports": [
+    "Packing.Windows"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Greedy": {
+   "file": "Packing/Greedy.lean",
+   "sha256": "7389c8cb8519eb68145aa97780c96350644d1af6773ffd394c38a39a6b86d0f6",
+   "imports": [
+    "Packing.Concentration"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Groups": {
+   "file": "Packing/Groups.lean",
+   "sha256": "24a43d4eb6227d236a5e4a3292f6ba06f16fbd946d48130b889bd281010f242a",
+   "imports": [
+    "Packing.Greedy"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Sources": {
+   "file": "Packing/Sources.lean",
+   "sha256": "cae22eb110a84e4e8c6c294f2db7130be6fa890b5952f34dcdab4dfd6958200f",
+   "imports": [
+    "Packing.Groups"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Average": {
+   "file": "Packing/Average.lean",
+   "sha256": "56ac3a22d34da22bf937ca62aec4d6c84c5e04e6e642de9abc1379e366f2762c",
+   "imports": [
+    "Packing.Sources"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Tone": {
+   "file": "Packing/Tone.lean",
+   "sha256": "f855332bf665c3a96d92e650e2e7dfdc2019b2ef4fb4fd2037d0f372ccb172f6",
+   "imports": [
+    "Packing.Average"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Spectrum": {
+   "file": "Packing/Spectrum.lean",
+   "sha256": "84fb4b5ac763c4477ec8e720846972ff00541a4512d80987894458d6f5f26e9d",
+   "imports": [
+    "Packing.Tone"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Character": {
+   "file": "Packing/Character.lean",
+   "sha256": "fb01fd47c48e16ccd2fb36d9be13aae3c65c8d6a6c0608491ecceadadb27fc0f",
+   "imports": [
+    "Packing.Spectrum"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Coin": {
+   "file": "Packing/Coin.lean",
+   "sha256": "c93fa73065a29e7f826a1e201bb6827b64080927ec7cb64bb51c40c41a66df32",
+   "imports": [
+    "Packing.Character"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Kernel": {
+   "file": "Packing/Kernel.lean",
+   "sha256": "1767efac478ec825cabcc22af5e1f8a4d3e47d3b58df7ea5c1f275ce51b95bde",
+   "imports": [
+    "Packing.Coin"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.KernelMean": {
+   "file": "Packing/KernelMean.lean",
+   "sha256": "b5817956122f0b27d397dcf29b9975d4b232d2cd49b6091343980aa9d1c8bd87",
+   "imports": [
+    "Packing.Kernel"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Cascade": {
+   "file": "Packing/Cascade.lean",
+   "sha256": "1e959cdfb7343615a44e1f618617ecff930242c47ba3ee0a62b9513eeee93b27",
+   "imports": [
+    "Packing.KernelMean"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Trial": {
+   "file": "Packing/Trial.lean",
+   "sha256": "52a8e1b2f5aa84a07b1617a46b383d32320e11f4749655d81ff792e00bd075b0",
+   "imports": [
+    "Packing.Cascade"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Decay": {
+   "file": "Packing/Decay.lean",
+   "sha256": "68e6fbd381e84629f8ca4db63f68613ccd51379ae621ad9f94b93ba2f08abcf7",
+   "imports": [
+    "Packing.Trial"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Atom": {
+   "file": "Packing/Atom.lean",
+   "sha256": "824c947db6ab76ad0c0ee1b21bf63bc9ee2a68af004d50b3d56b80686689588a",
+   "imports": [
+    "Packing.Decay"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Distribution": {
+   "file": "Packing/Distribution.lean",
+   "sha256": "0d0ae3f999ef331d0de653e3cb141a0253d3689eb6051518b5454205b71bdc12",
+   "imports": [
+    "Packing.Atom"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Sampling": {
+   "file": "Packing/Sampling.lean",
+   "sha256": "e39a6140775a46baa3ab7e501f1617c0e2471d87c3c041385c8bb6ca4cc63d49",
+   "imports": [
+    "Packing.Distribution"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.SmallBall": {
+   "file": "Packing/SmallBall.lean",
+   "sha256": "72dc01efbcc8e3da5093a3e7c0eec153e8966cb770a139a4790df7c4419cea73",
+   "imports": [
+    "Packing.Sampling"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Scale": {
+   "file": "Packing/Scale.lean",
+   "sha256": "4ddd3c37dcb0d74292aafe36a4b7ad89cc90765a5b5e986887e817f411064263",
+   "imports": [
+    "Packing.SmallBall"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Tail": {
+   "file": "Packing/Tail.lean",
+   "sha256": "e01f4c91a9636fa11f01f7dd5db2cc11b5c5b00749554398cb17ada3ff0e78e6",
+   "imports": [
+    "Packing.Scale"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Law": {
+   "file": "Packing/Law.lean",
+   "sha256": "c5ae5fd70f2cd0a7033a82cb41be7d4d202f0b732f8a48c68243009ae969627b",
+   "imports": [
+    "Packing.Tail"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Efficient": {
+   "file": "Packing/Efficient.lean",
+   "sha256": "2f286fe5d393fb1da67dac0f9dde7ad2341d160e727eb53c1a7521ab5d33cc0a",
+   "imports": [
+    "Packing.Law"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Room": {
+   "file": "Packing/Room.lean",
+   "sha256": "ad89d30e47dd25b8cf01af4901d1b243657cdc895a892015a9798dd41c7b0848",
+   "imports": [
+    "Packing.Efficient"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Clock": {
+   "file": "Packing/Clock.lean",
+   "sha256": "8ea106c4c1c8fc20ea3597a741b9766952f877d10cf1482a4d6088421184be3a",
+   "imports": [
+    "Packing.Room"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Regime": {
+   "file": "Packing/Regime.lean",
+   "sha256": "c536093b8f2b62c1940fcce05cdd27967eba60fa9c96ec37a8272f67310b907f",
+   "imports": [
+    "Packing.Clock"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Main": {
+   "file": "Packing/Main.lean",
+   "sha256": "0f8add0497a14069c161615aee155829bf03a266bc75b447d0ae7b08a8f38d36",
+   "imports": [
+    "Packing.Regime"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.PowerLaw": {
+   "file": "Packing/PowerLaw.lean",
+   "sha256": "d0964668bd3cf09c058dfb3933e550dbb67202eb895d12c032c98967df619973",
+   "imports": [
+    "Packing.Main"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Slack": {
+   "file": "Packing/Slack.lean",
+   "sha256": "5aea277582d2f790ce85905b42aa294978df7fa6087160441a45b2f33d7dde52",
+   "imports": [
+    "Packing.PowerLaw"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Packing.Ready": {
+   "file": "Packing/Ready.lean",
+   "sha256": "354a5a7a26ac72c7f306f5c37d51189bf1ad7c8c5a994c0374bc1f3b4cc64181",
+   "imports": [
+    "Packing.Slack"
+   ],
+   "receipt": "Packing/AUDIT.json"
+  },
+  "Pools.Exchange": {
+   "file": "Pools/Exchange.lean",
+   "sha256": "8f3b23c8495c10e6ce57fe4440667e46817e4df699ee9b4bc94feef9dadc79a7",
+   "imports": [
+    "Packing.Ready"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Collision": {
+   "file": "Pools/Collision.lean",
+   "sha256": "a11503221c9c5acb689931dba1eae18faeb6a3f0d86682b4214651ade4dd2544",
+   "imports": [
+    "Pools.Exchange"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Mask": {
+   "file": "Pools/Mask.lean",
+   "sha256": "565bcca8920964878cab7a4cb884da21a3b2fc62ded5e7ca3aa07323243f185f",
+   "imports": [
+    "Pools.Collision"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Resilience": {
+   "file": "Pools/Resilience.lean",
+   "sha256": "f52af7a162fee5ecd839699bc4673ee46b0b4deea60c7f3873a06189501fbe1b",
+   "imports": [
+    "Pools.Mask"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Refresh": {
+   "file": "Pools/Refresh.lean",
+   "sha256": "f68856de050008d191a54df2d03052091dc96dc94ad18ac3b93243649a4312e6",
+   "imports": [
+    "Pools.Resilience"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Moment": {
+   "file": "Pools/Moment.lean",
+   "sha256": "731c1b5c6f945d820bc3e5adf92d6c6ae9c9dbc96382b1e3b3e197613bdabc07",
+   "imports": [
+    "Pools.Refresh"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Cylinder": {
+   "file": "Pools/Cylinder.lean",
+   "sha256": "cf3bc59c0ab1f600b1d8bebeaae0f71c68bdb3d7003f83bb00d53272c7f56fa6",
+   "imports": [
+    "Pools.Moment"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Transition": {
+   "file": "Pools/Transition.lean",
+   "sha256": "18c5aeb140604834e7eb4a61a12cb05744b0206a44f1c7570f5725d6d583f97e",
+   "imports": [
+    "Pools.Cylinder"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Sequential": {
+   "file": "Pools/Sequential.lean",
+   "sha256": "0503d62277c862ffe6935fb01ffd3ddd0fc8bb9e040937d64e7d6386a5f6c169",
+   "imports": [
+    "Pools.Transition"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Projection": {
+   "file": "Pools/Projection.lean",
+   "sha256": "ea9af9af0ce374f856fd0cbc60986b4cbd9d3b8d834e723959a5842adf543398",
+   "imports": [
+    "Pools.Sequential"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Layer": {
+   "file": "Pools/Layer.lean",
+   "sha256": "efdc62e1fdf4c4ed2935592ec6aa22af6b3be1863b79d1118747db903cdb57a4",
+   "imports": [
+    "Pools.Projection"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Pair": {
+   "file": "Pools/Pair.lean",
+   "sha256": "02c7911f3bff1f2f4da7c7b5715950ff5f49707fef6844db22f8a0b9d43077ca",
+   "imports": [
+    "Pools.Layer"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Admission": {
+   "file": "Pools/Admission.lean",
+   "sha256": "3ca57a62753e45162396a4ef34dab7e06035366b611cc06c15e1ea33b83eae91",
+   "imports": [
+    "Pools.Pair"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Distinct": {
+   "file": "Pools/Distinct.lean",
+   "sha256": "089f71cea9b8ab9dabfc8b56c7e34d02f14ee3ead368b99cbbaa8d7e39177bf9",
+   "imports": [
+    "Pools.Admission"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.History": {
+   "file": "Pools/History.lean",
+   "sha256": "a3fb269d1b7115c6e6ccbb6131dd3bb3d3898e9a892ef6bf0deafb76dfe18b03",
+   "imports": [
+    "Pools.Distinct"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Sparse": {
+   "file": "Pools/Sparse.lean",
+   "sha256": "a65f543b33a33f6f21bf28a6a39be09e486d5e9ceb8fb2def8cf5984da4fdc11",
+   "imports": [
+    "Pools.Layer"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Transfer": {
+   "file": "Pools/Transfer.lean",
+   "sha256": "efd0ce2d46178ca85bf71630d753ea8efcf61e612302ca2dea93015d1ab36fe0",
+   "imports": [
+    "Pools.Sparse"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Disjoint": {
+   "file": "Pools/Disjoint.lean",
+   "sha256": "3b5ab8a1521f919b0b9d70259bad3096f759fcff9255bfb0c84fc0e4d1f6e63d",
+   "imports": [
+    "Pools.Transfer"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Block": {
+   "file": "Pools/Block.lean",
+   "sha256": "14aedb0778e0a2c60f05811b5a0e1b6837ec3e3b5ff222be1ac948cd158c9f67",
+   "imports": [
+    "Pools.History",
+    "Pools.Disjoint"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Timeline": {
+   "file": "Pools/Timeline.lean",
+   "sha256": "843cb0440a10b83092374005db8cc95e4cb9b37b94ed78a80b7d38c6373ee702",
+   "imports": [
+    "Pools.Block"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Reference": {
+   "file": "Pools/Reference.lean",
+   "sha256": "a0f6fbf425658e1ff67f655353ed45940abedce703541afc6f8092064fbe93dc",
+   "imports": [
+    "Pools.Timeline"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Viable": {
+   "file": "Pools/Viable.lean",
+   "sha256": "30217ba023ca824bbf42159ce5034faadb80e1e6e11fa3004d564e992d908b02",
+   "imports": [
+    "Pools.Reference"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Final": {
+   "file": "Pools/Final.lean",
+   "sha256": "c735f51c02993212577a16c7b51f33e8418263bcaef305c405fe4eccab537bbb",
+   "imports": [
+    "Pools.Viable"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Tests": {
+   "file": "Pools/Tests.lean",
+   "sha256": "003907e919b1593c5674873057ae8adf9d74653d068118002555071ddbf71e43",
+   "imports": [
+    "Pools.Final"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Small": {
+   "file": "Pools/Small.lean",
+   "sha256": "1b5391ecff29919a532de21f6272657458cb1029b04bfd8a401781dac5d4ffea",
+   "imports": [
+    "Pools.Tests"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Equal": {
+   "file": "Pools/Equal.lean",
+   "sha256": "55165d2376bfc86d3f32cde26f16e16930dd265aea628bdcdcab4b161b7098a5",
+   "imports": [
+    "Pools.Small"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Matching": {
+   "file": "Pools/Matching.lean",
+   "sha256": "d3a0973db084a8dcb99b606236c1ebb908b1af769eead9d4beaf5f9d5f7383a5",
+   "imports": [
+    "Pools.Equal"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Detectors": {
+   "file": "Pools/Detectors.lean",
+   "sha256": "da15ecd803be98ffb9a6747617f4e61d6e9165e33d34ac05018b405a0966ae9a",
+   "imports": [
+    "Pools.Matching"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Avoidance": {
+   "file": "Pools/Avoidance.lean",
+   "sha256": "84bea887dc84741867bb1caf47c3851cb83cedd7234f361ab06efdb27357494a",
+   "imports": [
+    "Pools.Detectors"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Chain": {
+   "file": "Pools/Chain.lean",
+   "sha256": "74b446e8385c004491eff08e52e9c4d1b486e181bb8caf491c80c63a709b4798",
+   "imports": [
+    "Pools.Avoidance"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Scheme": {
+   "file": "Pools/Scheme.lean",
+   "sha256": "557bdabb753e11d30f6487a60f155125e7e7e7bc87b3ac40cb27882ba63ac3ac",
+   "imports": [
+    "Pools.Chain"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "Pools.Main": {
+   "file": "Pools/Main.lean",
+   "sha256": "e02ef6a671b19aac403d7c356a92719ecf7cc5250b7d57afbcc3a953594ba0c1",
+   "imports": [
+    "Pools.Scheme"
+   ],
+   "receipt": "Pools/AUDIT.json"
+  },
+  "SharpLimits.Constants": {
+   "file": "SharpLimits/Constants.lean",
+   "sha256": "64d7a3270bc7abb356c70282121f29cfc4038fbf1666a91712d1b6f00f4f6f81",
+   "imports": [
+    "Pools.Main"
+   ],
+   "receipt": "SharpLimits/AUDIT.json"
+  },
+  "SharpLimits.Admission": {
+   "file": "SharpLimits/Admission.lean",
+   "sha256": "393cdea80fd2e19a8417bd6b09b446b92d774172350530beb2ef7c931f88dd8d",
+   "imports": [
+    "SharpLimits.Constants"
+   ],
+   "receipt": "SharpLimits/AUDIT.json"
+  },
+  "SharpLimits.Initial": {
+   "file": "SharpLimits/Initial.lean",
+   "sha256": "a2f60565d79b44e9543e275644c1f4d54274bfbb9ab85d85f31efcf571a2926f",
+   "imports": [
+    "SharpLimits.Admission"
+   ],
+   "receipt": "SharpLimits/AUDIT.json"
+  },
+  "SharpLimits.Geometric": {
+   "file": "SharpLimits/Geometric.lean",
+   "sha256": "bfb89fb6caab76b5be97f366d8061e6f957325a3a01d0739af32ef6b4e5bff97",
+   "imports": [
+    "SharpLimits.Initial"
+   ],
+   "receipt": "SharpLimits/AUDIT.json"
+  },
+  "SharpLimits.Timing": {
+   "file": "SharpLimits/Timing.lean",
+   "sha256": "c67330a2917a4948b06e5783027036f4ebd4d4920b69e8bcd6b2b752283323ab",
+   "imports": [
+    "SharpLimits.Geometric"
+   ],
+   "receipt": "SharpLimits/AUDIT.json"
+  },
+  "SharpLimits.Seeds": {
+   "file": "SharpLimits/Seeds.lean",
+   "sha256": "e4d85259486bc2fd41c4e2733d974c574b7396ce11ccb0bba417f3a90db1455e",
+   "imports": [
+    "SharpLimits.Timing"
+   ],
+   "receipt": "SharpLimits/AUDIT.json"
+  },
+  "SharpLimits.Widths": {
+   "file": "SharpLimits/Widths.lean",
+   "sha256": "5d03f61752f040f72d132470afb788a00bcad385e169883b20fc71f1bfcdec60",
+   "imports": [
+    "SharpLimits.Seeds"
+   ],
+   "receipt": "SharpLimits/AUDIT.json"
+  },
+  "SharpLimits.Margins": {
+   "file": "SharpLimits/Margins.lean",
+   "sha256": "4a9dac8f3d7c626165958311ad33687415601b991e6bcc056833d92b15d42f67",
+   "imports": [
+    "SharpLimits.Widths"
+   ],
+   "receipt": "SharpLimits/AUDIT.json"
+  },
+  "SharpLimits.Resources": {
+   "file": "SharpLimits/Resources.lean",
+   "sha256": "591a75e96a25b828b135cdba6ceeca9614fc2725faf94a2e764b762131756ec8",
+   "imports": [
+    "SharpLimits.Margins"
+   ],
+   "receipt": "SharpLimits/AUDIT.json"
+  },
+  "ProjectiveSections.Cover": {
+   "file": "ProjectiveSections/Cover.lean",
+   "sha256": "a2fcdc362a5dae029407ff7fb1ce1cf2cddbdac781834347859551139428be10",
+   "imports": [
+    "Specialization.Main"
+   ],
+   "receipt": "ProjectiveSections/AUDIT.json"
+  },
+  "ProjectiveSections.Minimal": {
+   "file": "ProjectiveSections/Minimal.lean",
+   "sha256": "28a1b31b025ea0acc858797aa358f2aced5dcd19577b0213d5df370593af8edd",
+   "imports": [
+    "ProjectiveSections.Cover"
+   ],
+   "receipt": "ProjectiveSections/AUDIT.json"
+  },
+  "ProjectiveSections.Interpolate": {
+   "file": "ProjectiveSections/Interpolate.lean",
+   "sha256": "71ec7f7751eb9ec0431315a92fba4d758cf10b23064ed871fe175c3e44666a2c",
+   "imports": [
+    "ProjectiveSections.Minimal"
+   ],
+   "receipt": "ProjectiveSections/AUDIT.json"
+  },
+  "ProjectiveSections.Ground": {
+   "file": "ProjectiveSections/Ground.lean",
+   "sha256": "f23139b6eb6a7f89c7b0be667e17ed17e3ff6cec06ab07a2acc1b19c4bc310c3",
+   "imports": [
+    "ProjectiveSections.Interpolate"
+   ],
+   "receipt": "ProjectiveSections/AUDIT.json"
+  },
+  "ProjectiveSections.Dominate": {
+   "file": "ProjectiveSections/Dominate.lean",
+   "sha256": "00e50432f3a30a761e70c557a861beeb7bc061959e8a281915106f0a98cc5b58",
+   "imports": [
+    "ProjectiveSections.Ground"
+   ],
+   "receipt": "ProjectiveSections/AUDIT.json"
+  },
+  "ProjectiveSections.Density": {
+   "file": "ProjectiveSections/Density.lean",
+   "sha256": "ab816580876198d83ad59142ae33043be36f75110143e25394b2b00f8923285d",
+   "imports": [
+    "ProjectiveSections.Dominate"
+   ],
+   "receipt": "ProjectiveSections/AUDIT.json"
+  },
+  "ProjectiveSections.Generic": {
+   "file": "ProjectiveSections/Generic.lean",
+   "sha256": "ab8fec69566d705bf474f60fb25293a404a120414dffdaa76c840289352eedb8",
+   "imports": [
+    "ProjectiveSections.Density"
+   ],
+   "receipt": "ProjectiveSections/AUDIT.json"
+  },
+  "ProjectiveSections.Affine": {
+   "file": "ProjectiveSections/Affine.lean",
+   "sha256": "caf77787332d045dfa5ccdfb919cf4123281e5f161e39786d784596611d93777",
+   "imports": [
+    "ProjectiveSections.Generic"
+   ],
+   "receipt": "ProjectiveSections/AUDIT.json"
+  },
+  "ProjectiveSections.Differentials": {
+   "file": "ProjectiveSections/Differentials.lean",
+   "sha256": "094974ac0eb51e521b669794bd90640a892ccda669644a55e9121ed02c1fa8af",
+   "imports": [
+    "ProjectiveSections.Affine"
+   ],
+   "receipt": "ProjectiveSections/AUDIT.json"
+  },
+  "ProjectiveSections.Vary": {
+   "file": "ProjectiveSections/Vary.lean",
+   "sha256": "44ee35573a0c45bfcabafa2dc7714827833b9790e3e7c6521b0a9ab96135a1dc",
+   "imports": [
+    "ProjectiveSections.Differentials"
+   ],
+   "receipt": "ProjectiveSections/AUDIT.json"
+  },
+  "ProjectiveSections.Reduction": {
+   "file": "ProjectiveSections/Reduction.lean",
+   "sha256": "51d499391d34a7d278a1fe5662f8f069f838ae1fb298543445fb78e4cb0a769c",
+   "imports": [
+    "ProjectiveSections.Vary"
+   ],
+   "receipt": "ProjectiveSections/AUDIT.json"
+  },
+  "ProjectiveSections.Coordinates": {
+   "file": "ProjectiveSections/Coordinates.lean",
+   "sha256": "8f3ffc8a0dffc06049f1f708bdbf48147ba08f817653380fe6ab731d72ce4a67",
+   "imports": [
+    "ProjectiveSections.Reduction"
+   ],
+   "receipt": "ProjectiveSections/AUDIT.json"
+  },
+  "ProjectiveSections.Rank": {
+   "file": "ProjectiveSections/Rank.lean",
+   "sha256": "fa43486ec83c7f641ae5de0e01ff5b50f0380065ecfe6f31443fceccdb503e53",
+   "imports": [
+    "ProjectiveSections.Coordinates"
+   ],
+   "receipt": "ProjectiveSections/AUDIT.json"
+  },
+  "ProjectiveSections.Axes": {
+   "file": "ProjectiveSections/Axes.lean",
+   "sha256": "65f7b6148c3286787d245f7329874f8df5191382f2426ba4edcfd969bd8f197f",
+   "imports": [
+    "ProjectiveSections.Rank"
+   ],
+   "receipt": "ProjectiveSections/AUDIT.json"
+  },
+  "ProjectiveSections.Survival": {
+   "file": "ProjectiveSections/Survival.lean",
+   "sha256": "408c5cdd5679a9f31a7e573b940edf766a7e3e9aa9b9c40dd6818ea42ba0d1ee",
+   "imports": [
+    "ProjectiveSections.Axes"
+   ],
+   "receipt": "ProjectiveSections/AUDIT.json"
+  },
+  "ProjectiveSections.Segre": {
+   "file": "ProjectiveSections/Segre.lean",
+   "sha256": "ca619f21e8f85401d8b691ca3a9d245e786de32df262309fdb7ee929026d81e5",
+   "imports": [
+    "ProjectiveSections.Survival"
+   ],
+   "receipt": "ProjectiveSections/AUDIT.json"
+  },
+  "ProjectiveSections.Pair": {
+   "file": "ProjectiveSections/Pair.lean",
+   "sha256": "b30080693bb60a7aef3b6dce7069be05f6ff0e3383487d0ab84836f66bb2d1fd",
+   "imports": [
+    "ProjectiveSections.Segre"
+   ],
+   "receipt": "ProjectiveSections/AUDIT.json"
+  },
+  "ProjectiveSections.Original": {
+   "file": "ProjectiveSections/Original.lean",
+   "sha256": "a79baf7e8d3b5d0eb7a68fe1f39f4c8a7ed2525567399e45d543b4c7ef6e2749",
+   "imports": [
+    "ProjectiveSections.Pair"
+   ],
+   "receipt": "ProjectiveSections/AUDIT.json"
+  },
+  "ProjectiveSections.Main": {
+   "file": "ProjectiveSections/Main.lean",
+   "sha256": "c2ea1eb3861e547df87f46ce68064c4951fa2928b1065736a3617fceabc79b1e",
+   "imports": [
+    "ProjectiveSections.Original"
+   ],
+   "receipt": "ProjectiveSections/AUDIT.json"
+  },
+  "LocalFlags.Residue": {
+   "file": "LocalFlags/Residue.lean",
+   "sha256": "2d500fcfc22d6869711b1ea93b9aa83a0ab87fb0daa8f2a6c41da41a231666de",
+   "imports": [
+    "ProjectiveSections.Main"
+   ],
+   "receipt": "LocalFlags/AUDIT.json"
+  },
+  "LocalFlags.Readings": {
+   "file": "LocalFlags/Readings.lean",
+   "sha256": "4aa97ab47a99d4bb532c211b2ff9cd378f503cf42af747cffb675dcc09f39066",
+   "imports": [
+    "LocalFlags.Residue"
+   ],
+   "receipt": "LocalFlags/AUDIT.json"
+  },
+  "LocalFlags.High": {
+   "file": "LocalFlags/High.lean",
+   "sha256": "d44cb2107f967424331314a53f1272a9a69e543cfcf6e5ceec6c2b9f295a3959",
+   "imports": [
+    "LocalFlags.Readings"
+   ],
+   "receipt": "LocalFlags/AUDIT.json"
+  },
+  "LocalFlags.Data": {
+   "file": "LocalFlags/Data.lean",
+   "sha256": "e52afa0a20c385aa545f25e64f71cc7bb99f7ffb71a5c7b77152b5a01dba6c68",
+   "imports": [
+    "LocalFlags.High"
+   ],
+   "receipt": "LocalFlags/AUDIT.json"
+  },
+  "LocalFlags.Specialize": {
+   "file": "LocalFlags/Specialize.lean",
+   "sha256": "c576eb0b128ae9a4e2e53ac8dfd1bd381cfe2becac690ad55fd912388c468f50",
+   "imports": [
+    "LocalFlags.Data"
+   ],
+   "receipt": "LocalFlags/AUDIT.json"
+  },
+  "LocalFlags.Counts": {
+   "file": "LocalFlags/Counts.lean",
+   "sha256": "75e17eb1550f272d67c49039e3ac4493ed0379e4876fda1bc07a9e660451d8ba",
+   "imports": [
+    "LocalFlags.Specialize"
+   ],
+   "receipt": "LocalFlags/AUDIT.json"
+  },
+  "LocalFlags.Ordinary": {
+   "file": "LocalFlags/Ordinary.lean",
+   "sha256": "47229ae4b35e89a5b2e7e336fe87b81691636c8941a4c1393806d710756a0dd6",
+   "imports": [
+    "LocalFlags.Counts"
+   ],
+   "receipt": "LocalFlags/AUDIT.json"
+  },
+  "LocalFlags.ChoiceRank": {
+   "file": "LocalFlags/ChoiceRank.lean",
+   "sha256": "b6a96ebffd9aaffa700711b332797131cce3e532cbbc0e060545a5dae2290387",
+   "imports": [
+    "LocalFlags.Ordinary"
+   ],
+   "receipt": "LocalFlags/AUDIT.json"
+  },
+  "LocalFlags.Restrictions": {
+   "file": "LocalFlags/Restrictions.lean",
+   "sha256": "236a368deaf8548610e9a0f09e20f51e5e4dbe061863d2955263a90d7fe12038",
+   "imports": [
+    "LocalFlags.ChoiceRank"
+   ],
+   "receipt": "LocalFlags/AUDIT.json"
+  },
+  "LocalFlags.Budgets": {
+   "file": "LocalFlags/Budgets.lean",
+   "sha256": "75288578d7d3a1f473df530178a4448893fa9ea40217d3579662e51f7df31210",
+   "imports": [
+    "LocalFlags.Restrictions"
+   ],
+   "receipt": "LocalFlags/AUDIT.json"
+  },
+  "LocalFlags.Composition": {
+   "file": "LocalFlags/Composition.lean",
+   "sha256": "3745d0499cc639c984c066e07f550778ca8010e26c29350b42eb0310bc84be93",
+   "imports": [
+    "LocalFlags.Budgets"
+   ],
+   "receipt": "LocalFlags/AUDIT.json"
+  },
+  "LocalFlags.Lift": {
+   "file": "LocalFlags/Lift.lean",
+   "sha256": "d9b73fc05875aef5df4c6f9a581d27a58b141589aee1661bbe4c0bb354799ef3",
+   "imports": [
+    "LocalFlags.Composition"
+   ],
+   "receipt": "LocalFlags/AUDIT.json"
+  },
+  "LocalFlags.Pairs": {
+   "file": "LocalFlags/Pairs.lean",
+   "sha256": "e37a03799ab26a5d9fc16f93be4171c4d0aa15cd99c53782e996c3a49a04fb4d",
+   "imports": [
+    "LocalFlags.Lift"
+   ],
+   "receipt": "LocalFlags/AUDIT.json"
+  },
+  "LocalFlags.Actual": {
+   "file": "LocalFlags/Actual.lean",
+   "sha256": "a4c40f2b788e4806ab34ecd367d4744d12d2882c92a5352489f53cdae2b0db4b",
+   "imports": [
+    "LocalFlags.Pairs"
+   ],
+   "receipt": "LocalFlags/AUDIT.json"
+  },
+  "LocalFlags.Selection": {
+   "file": "LocalFlags/Selection.lean",
+   "sha256": "feb54b2b0e0cfa8a4e7cddacd015d81b755860eb0f4b562eb511e444fcc46488",
+   "imports": [
+    "LocalFlags.Actual"
+   ],
+   "receipt": "LocalFlags/AUDIT.json"
+  },
+  "LocalFlags.Positive": {
+   "file": "LocalFlags/Positive.lean",
+   "sha256": "5a245dd894bf233ee0db3df5f9e0abbab0ae3b708b1528d4264957d9ff01dae0",
+   "imports": [
+    "LocalFlags.Selection"
+   ],
+   "receipt": "LocalFlags/AUDIT.json"
+  },
+  "LocalFlags.Costs": {
+   "file": "LocalFlags/Costs.lean",
+   "sha256": "a3f9d8e927d8c74f1bfa7e0c1e3bea7e5a17690c743dfa650492979d5ed8150a",
+   "imports": [
+    "LocalFlags.Positive"
+   ],
+   "receipt": "LocalFlags/AUDIT.json"
+  },
+  "LocalFlags.Density": {
+   "file": "LocalFlags/Density.lean",
+   "sha256": "4f85aa30269fa56df7e85968b1a15f11a6557eab08ad72b53046b4025c29f76b",
+   "imports": [
+    "LocalFlags.Costs"
+   ],
+   "receipt": "LocalFlags/AUDIT.json"
+  },
+  "LocalFlags.Main": {
+   "file": "LocalFlags/Main.lean",
+   "sha256": "532aac28b7d98ada17e682335e3ee6b436c5d404b55de09ba4256f0e1b56a29c",
+   "imports": [
+    "LocalFlags.Density"
+   ],
+   "receipt": "LocalFlags/AUDIT.json"
+  },
+  "StableProfiles.Row": {
+   "file": "StableProfiles/Row.lean",
+   "sha256": "188ce1a22451fb858b65fef3608e100ed802fb50d6803d4d37dbfc562fe1a1d5",
+   "imports": [
+    "LocalFlags.Main"
+   ],
+   "receipt": "StableProfiles/AUDIT.json"
+  },
+  "StableProfiles.Top": {
+   "file": "StableProfiles/Top.lean",
+   "sha256": "597bbeebc18a573c725f8963d9b4fbbb70a0b8c232c9a08c39e24d619063b7f4",
+   "imports": [
+    "StableProfiles.Row"
+   ],
+   "receipt": "StableProfiles/AUDIT.json"
+  },
+  "StableProfiles.Deviation": {
+   "file": "StableProfiles/Deviation.lean",
+   "sha256": "41d7cdedb789d6d8ced637407755d1847b53d53bbb3cdd7b1b394bc68f7e37d2",
+   "imports": [
+    "StableProfiles.Top"
+   ],
+   "receipt": "StableProfiles/AUDIT.json"
+  },
+  "StableProfiles.Locality": {
+   "file": "StableProfiles/Locality.lean",
+   "sha256": "017b633d8685935cf54b262cc7b0b15b0ee6223c3ca820966f7c98a165857f6a",
+   "imports": [
+    "StableProfiles.Deviation"
+   ],
+   "receipt": "StableProfiles/AUDIT.json"
+  },
+  "StableProfiles.Price": {
+   "file": "StableProfiles/Price.lean",
+   "sha256": "c5e777f5f5fa5dd737fc21622391c5f91aa8b8e20ae7afd84050c67af99e287a",
+   "imports": [
+    "StableProfiles.Row"
+   ],
+   "receipt": "StableProfiles/AUDIT.json"
+  },
+  "StableProfiles.DevPrice": {
+   "file": "StableProfiles/DevPrice.lean",
+   "sha256": "243d5e16e0019a1013142d000693a498202efb7dd264d52864cb764acd58f7e2",
+   "imports": [
+    "StableProfiles.Locality",
+    "StableProfiles.Price"
+   ],
+   "receipt": "StableProfiles/AUDIT.json"
+  },
+  "StableProfiles.Rim": {
+   "file": "StableProfiles/Rim.lean",
+   "sha256": "9a0be4f77b4bef20e2a53627933ccb03f51554c0390e00ebab068249e968f060",
+   "imports": [
+    "StableProfiles.Top"
+   ],
+   "receipt": "StableProfiles/AUDIT.json"
+  },
+  "StableProfiles.RimPrice": {
+   "file": "StableProfiles/RimPrice.lean",
+   "sha256": "a467890c23e4627e4030a791a89dfbc27167c94a6cd40dc01c3e324711acef65",
+   "imports": [
+    "StableProfiles.Rim",
+    "StableProfiles.Price"
+   ],
+   "receipt": "StableProfiles/AUDIT.json"
+  },
+  "StableProfiles.Sample": {
+   "file": "StableProfiles/Sample.lean",
+   "sha256": "0cb844e7e182d18c4018db31e3c6c6bfddfedf9187c149ca3ef430395f5b5668",
+   "imports": [
+    "StableProfiles.DevPrice",
+    "StableProfiles.RimPrice"
+   ],
+   "receipt": "StableProfiles/AUDIT.json"
+  },
+  "StableProfiles.Future": {
+   "file": "StableProfiles/Future.lean",
+   "sha256": "f661d9fc511985a386197dd1129f2f8c1b4611539ead38f4a0105d0c14718a46",
+   "imports": [
+    "StableProfiles.Sample"
+   ],
+   "receipt": "StableProfiles/AUDIT.json"
+  },
+  "StableProfiles.Totals": {
+   "file": "StableProfiles/Totals.lean",
+   "sha256": "971683119e0f6a50d6c82bb689811908c370f4f8263a282bf4b48cfc7216734a",
+   "imports": [
+    "StableProfiles.Future"
+   ],
+   "receipt": "StableProfiles/AUDIT.json"
+  },
+  "StableProfiles.Main": {
+   "file": "StableProfiles/Main.lean",
+   "sha256": "4eef55b3e1d116b7b5fa76c66adf36a854d4faee659157f92bd71eefd6cc0b7c",
+   "imports": [
+    "StableProfiles.Totals"
+   ],
+   "receipt": "StableProfiles/AUDIT.json"
+  },
+  "CostFlatness.Young": {
+   "file": "CostFlatness/Young.lean",
+   "sha256": "dff605a026762b3d79bedd1c1f9b8f7049733a6267a3f5bf77411560d2b9f12a",
+   "imports": [
+    "StableProfiles.Main"
+   ],
+   "receipt": "CostFlatness/AUDIT.json"
+  },
+  "CostFlatness.Flat": {
+   "file": "CostFlatness/Flat.lean",
+   "sha256": "41bbcd1556e9b0d8621916bf77263722f7dd2571ffb342c8fbcef7bae2308fda",
+   "imports": [
+    "CostFlatness.Young"
+   ],
+   "receipt": "CostFlatness/AUDIT.json"
+  },
+  "CostFlatness.Height": {
+   "file": "CostFlatness/Height.lean",
+   "sha256": "503c0fdd9de8057e355a1254d007578d98f01b92b044869238486ca3c32c142f",
+   "imports": [
+    "CostFlatness.Flat"
+   ],
+   "receipt": "CostFlatness/AUDIT.json"
+  },
+  "CostFlatness.Window": {
+   "file": "CostFlatness/Window.lean",
+   "sha256": "fb76eb2917dcce5d8722628a083eb927c474668eded8c67c631b5bc46ffaea76",
+   "imports": [
+    "CostFlatness.Height"
+   ],
+   "receipt": "CostFlatness/AUDIT.json"
+  },
+  "CostFlatness.LocalCount": {
+   "file": "CostFlatness/LocalCount.lean",
+   "sha256": "ae3e3b79e8916b7ba3fadeaf465e5901c53c9dd7851b20b429540353c5ff42a5",
+   "imports": [
+    "CostFlatness.Window"
+   ],
+   "receipt": "CostFlatness/AUDIT.json"
+  },
+  "CostFlatness.Tolls": {
+   "file": "CostFlatness/Tolls.lean",
+   "sha256": "8e8383408a77ca1e633d96536415e05b4be9fd6f2c8081ba70989f52834d6592",
+   "imports": [
+    "CostFlatness.LocalCount"
+   ],
+   "receipt": "CostFlatness/AUDIT.json"
+  },
+  "CostFlatness.Means": {
+   "file": "CostFlatness/Means.lean",
+   "sha256": "29026fe2d7acf72969e4464b1f9db064ef06271ea15b003e5f5a41b1cc464ce0",
+   "imports": [
+    "CostFlatness.Tolls"
+   ],
+   "receipt": "CostFlatness/AUDIT.json"
+  },
+  "CostFlatness.Centered": {
+   "file": "CostFlatness/Centered.lean",
+   "sha256": "5e1fe07bef34893059a0a8e46c95e33258d6d06c479a95dc54af92190e2811b4",
+   "imports": [
+    "CostFlatness.Means"
+   ],
+   "receipt": "CostFlatness/AUDIT.json"
+  },
+  "CostFlatness.Deviation": {
+   "file": "CostFlatness/Deviation.lean",
+   "sha256": "1292558ad93d1001c8c5e00be1f2e10ccca205c1d946e2d9a48d29f662509737",
+   "imports": [
+    "CostFlatness.Centered"
+   ],
+   "receipt": "CostFlatness/AUDIT.json"
+  },
+  "CostFlatness.Original": {
+   "file": "CostFlatness/Original.lean",
+   "sha256": "4d42997ce133a058fcb3091facf88f62a57e32f7d478fa1a36c62a0ab12e9b06",
+   "imports": [
+    "CostFlatness.Deviation"
+   ],
+   "receipt": "CostFlatness/AUDIT.json"
+  },
+  "CostFlatness.Area": {
+   "file": "CostFlatness/Area.lean",
+   "sha256": "3a4fdb6c6cdbc3d6a974b5c1fb60500d93f7199553f5c3ee10bdb5d930729883",
+   "imports": [
+    "CostFlatness.Original"
+   ],
+   "receipt": "CostFlatness/AUDIT.json"
+  },
+  "CostFlatness.Main": {
+   "file": "CostFlatness/Main.lean",
+   "sha256": "e8c0505bf482bca6a703144e0914ac928d75b9b6bf6ae294e83bf42ea0d0008b",
+   "imports": [
+    "CostFlatness.Area"
+   ],
+   "receipt": "CostFlatness/AUDIT.json"
+  },
+  "CostTransport.Intervals": {
+   "file": "CostTransport/Intervals.lean",
+   "sha256": "c101a34e340efa42d150918174718e85c21ac1cf8e67765f81c24fdafba24e5a",
+   "imports": [
+    "CostFlatness.Main"
+   ],
+   "receipt": "CostTransport/AUDIT.json"
+  },
+  "CostTransport.Share": {
+   "file": "CostTransport/Share.lean",
+   "sha256": "9eabfb154fa78d210c34d772052d71f5d9ede48d15fd957c7b4aa7b0a4e19f93",
+   "imports": [
+    "CostTransport.Intervals"
+   ],
+   "receipt": "CostTransport/AUDIT.json"
+  },
+  "CostTransport.Density": {
+   "file": "CostTransport/Density.lean",
+   "sha256": "1ce4873cad5a42f88a282ab58bd37cfdb9c46df3db30b72122733519e223a995",
+   "imports": [
+    "CostTransport.Share"
+   ],
+   "receipt": "CostTransport/AUDIT.json"
+  },
+  "CostTransport.Slice": {
+   "file": "CostTransport/Slice.lean",
+   "sha256": "697673a6ba1a6fc22cf444e266eb1f0411298f06fb9ff0535c5877f7ba2a17c5",
+   "imports": [
+    "CostTransport.Density"
+   ],
+   "receipt": "CostTransport/AUDIT.json"
+  },
+  "CostTransport.Bill": {
+   "file": "CostTransport/Bill.lean",
+   "sha256": "1f274fe3a02654a09189d7dcf96bec6a81cdb2d843c3b6f0bf8f8b1dd321ed09",
+   "imports": [
+    "CostTransport.Slice"
+   ],
+   "receipt": "CostTransport/AUDIT.json"
+  },
+  "CostTransport.Column": {
+   "file": "CostTransport/Column.lean",
+   "sha256": "073e34b2409222f393a7b5ff2cddab933a0601ca67a97353356a609d07d2d916",
+   "imports": [
+    "CostTransport.Bill"
+   ],
+   "receipt": "CostTransport/AUDIT.json"
+  },
+  "CostTransport.Uniform": {
+   "file": "CostTransport/Uniform.lean",
+   "sha256": "ecff6ed2a7f479e7423585ab4b3c5241a2cadbe768e8acc8bd5b6e9915e3c93e",
+   "imports": [
+    "CostTransport.Column"
+   ],
+   "receipt": "CostTransport/AUDIT.json"
+  },
+  "CostTransport.Coupling": {
+   "file": "CostTransport/Coupling.lean",
+   "sha256": "265d5dc5a2bbcfbe7dbeddea77243398bf3a2ce06b351190ee606fa1a349ccbd",
+   "imports": [
+    "CostTransport.Uniform"
+   ],
+   "receipt": "CostTransport/AUDIT.json"
+  },
+  "CostTransport.Wasserstein": {
+   "file": "CostTransport/Wasserstein.lean",
+   "sha256": "5ecb1fd68738b8721a127f1b6b8d8018c468390ce53e8b7d9fce8120e3c2b2e6",
+   "imports": [
+    "CostTransport.Coupling"
+   ],
+   "receipt": "CostTransport/AUDIT.json"
+  },
+  "CostTransport.Crossing": {
+   "file": "CostTransport/Crossing.lean",
+   "sha256": "b7f44d4a4344ca50f8f25b5688546235ab3a4e8e0d6e616c1a0fc3debeff716e",
+   "imports": [
+    "CostTransport.Wasserstein"
+   ],
+   "receipt": "CostTransport/AUDIT.json"
+  },
+  "CostTransport.Cuts": {
+   "file": "CostTransport/Cuts.lean",
+   "sha256": "859afbcf7afa3f486070b207d1e5ef0ddd815d525c46adfd9160f2196922a4c0",
+   "imports": [
+    "CostTransport.Crossing"
+   ],
+   "receipt": "CostTransport/AUDIT.json"
+  },
+  "CostTransport.Discrepancy": {
+   "file": "CostTransport/Discrepancy.lean",
+   "sha256": "75dfb8ef335aa21c160d6bf314fd449bf918018a4c5ce421464d587248fd494f",
+   "imports": [
+    "CostTransport.Cuts"
+   ],
+   "receipt": "CostTransport/AUDIT.json"
+  },
+  "CostTransport.Main": {
+   "file": "CostTransport/Main.lean",
+   "sha256": "be9e489e98be615ad60159e1b2bb4319670181e3a7c1d8870f43143208bbd964",
+   "imports": [
+    "CostTransport.Discrepancy"
+   ],
+   "receipt": "CostTransport/AUDIT.json"
+  },
+  "CostWindows.Support": {
+   "file": "CostWindows/Support.lean",
+   "sha256": "a6f0f3e5335d3b46d6d7ff228cb515fb80ff0d10e2129fc410770b0cba658a7a",
+   "imports": [
+    "CostTransport.Main"
+   ],
+   "receipt": "CostWindows/AUDIT.json"
+  },
+  "CostWindows.Expanded": {
+   "file": "CostWindows/Expanded.lean",
+   "sha256": "5ba027f02b4cc81693cc0c1034163b92b35d942095c27e51ce43a47ddc1f3bdc",
+   "imports": [
+    "CostWindows.Support"
+   ],
+   "receipt": "CostWindows/AUDIT.json"
+  },
+  "CostWindows.Split": {
+   "file": "CostWindows/Split.lean",
+   "sha256": "2af799a1052220e08a08068e22a8d00293321b93a78d7571ae6b0921ecd55727",
+   "imports": [
+    "CostWindows.Expanded"
+   ],
+   "receipt": "CostWindows/AUDIT.json"
+  },
+  "CostWindows.Barrier": {
+   "file": "CostWindows/Barrier.lean",
+   "sha256": "e86409e40b18535e453e93c23e65a66b332aece93e594284f8bec9647da69621",
+   "imports": [
+    "CostWindows.Split"
+   ],
+   "receipt": "CostWindows/AUDIT.json"
+  },
+  "CostWindows.Middle": {
+   "file": "CostWindows/Middle.lean",
+   "sha256": "e1bbba3d61c4e55834a7551073d84ea28e6522982d76a10db7c1f0b8056583c6",
+   "imports": [
+    "CostWindows.Barrier"
+   ],
+   "receipt": "CostWindows/AUDIT.json"
+  },
+  "CostWindows.Candidates": {
+   "file": "CostWindows/Candidates.lean",
+   "sha256": "0b50ab77769d09b14f2bf89fc35968f7fed94b09ed70897292ec728f0d96b167",
+   "imports": [
+    "CostWindows.Middle"
+   ],
+   "receipt": "CostWindows/AUDIT.json"
+  },
+  "CostWindows.Main": {
+   "file": "CostWindows/Main.lean",
+   "sha256": "deaeebd3698ef8ce04302567b25615fed0ccd24b3051c41a004d648bef959807",
+   "imports": [
+    "CostWindows.Candidates"
+   ],
+   "receipt": "CostWindows/AUDIT.json"
+  },
+  "WitnessRows.Rows": {
+   "file": "WitnessRows/Rows.lean",
+   "sha256": "e9aa732da32e295cd954e27fcbbe548120e9e6c4f46e36f6ac31e0eced75123d",
+   "imports": [
+    "Packing.Differences"
+   ],
+   "receipt": "WitnessRows/AUDIT.json"
+  },
+  "WitnessRows.Heavy": {
+   "file": "WitnessRows/Heavy.lean",
+   "sha256": "5b7a656f091e06cd64f1f0ff7af906264f2f776980f3dc314cbde1632264891f",
+   "imports": [
+    "WitnessRows.Rows"
+   ],
+   "receipt": "WitnessRows/AUDIT.json"
+  },
+  "WitnessRows.Quads": {
+   "file": "WitnessRows/Quads.lean",
+   "sha256": "fa269a3a7a151cec0852bbaff6e15a7cde33f1a2edcd6c318e8626339b9dde20",
+   "imports": [
+    "WitnessRows.Heavy"
+   ],
+   "receipt": "WitnessRows/AUDIT.json"
+  },
+  "WitnessRows.Light": {
+   "file": "WitnessRows/Light.lean",
+   "sha256": "5c4a4add870fde56e93a3b73d2dc83668518e899e5d21e05b7116571cb4881de",
+   "imports": [
+    "WitnessRows.Quads"
+   ],
+   "receipt": "WitnessRows/AUDIT.json"
+  },
+  "WitnessRows.Adjacent": {
+   "file": "WitnessRows/Adjacent.lean",
+   "sha256": "b9b0793dcc20d902294a42b56c1e66e6edce2ab3393a23f39752a37fa654755f",
+   "imports": [
+    "WitnessRows.Light"
+   ],
+   "receipt": "WitnessRows/AUDIT.json"
+  },
+  "WitnessRows.Main": {
+   "file": "WitnessRows/Main.lean",
+   "sha256": "6804ae4a521b5ba0a14a4d1de683ab2af980f91d0911785d12fe6abed4639294",
+   "imports": [
+    "WitnessRows.Adjacent"
+   ],
+   "receipt": "WitnessRows/AUDIT.json"
+  },
+  "WitnessSampling.Switch": {
+   "file": "WitnessSampling/Switch.lean",
+   "sha256": "680620953be2ed16e331b626b341ae82958ee8ae2ca52881e843aac6194654a6",
+   "imports": [
+    "WitnessRows.Main"
+   ],
+   "receipt": "WitnessSampling/AUDIT.json"
+  },
+  "WitnessSampling.Penalty": {
+   "file": "WitnessSampling/Penalty.lean",
+   "sha256": "dafa0898963a9ff28109e582f74ad20cccaa7022406fbcb1b1f575f6d760ee0c",
+   "imports": [
+    "WitnessSampling.Switch"
+   ],
+   "receipt": "WitnessSampling/AUDIT.json"
+  },
+  "WitnessSampling.Survival": {
+   "file": "WitnessSampling/Survival.lean",
+   "sha256": "d7a75030fbeeb7ce2cb06c1ec20fe9736f9754ccaa47f88e9586e22fc2db1e93",
+   "imports": [
+    "WitnessSampling.Penalty"
+   ],
+   "receipt": "WitnessSampling/AUDIT.json"
+  },
+  "WitnessSampling.Kept": {
+   "file": "WitnessSampling/Kept.lean",
+   "sha256": "5bda46c3f22e93775e6df34d93972e2def6b887d3ff9106236da1324ed42b2d4",
+   "imports": [
+    "WitnessSampling.Survival"
+   ],
+   "receipt": "WitnessSampling/AUDIT.json"
+  },
+  "WitnessSampling.Collision": {
+   "file": "WitnessSampling/Collision.lean",
+   "sha256": "0030adf8c7191a0d456c7997c6116503f3cd130ca3b722c7a01c61601d0e7e61",
+   "imports": [
+    "WitnessSampling.Kept"
+   ],
+   "receipt": "WitnessSampling/AUDIT.json"
+  },
+  "WitnessSampling.Neighbors": {
+   "file": "WitnessSampling/Neighbors.lean",
+   "sha256": "0e42d37168e9630e1054dc7539f2986a51c495f93a43619c59f287ddb747b3ff",
+   "imports": [
+    "WitnessSampling.Collision"
+   ],
+   "receipt": "WitnessSampling/AUDIT.json"
+  },
+  "WitnessSampling.Greedy": {
+   "file": "WitnessSampling/Greedy.lean",
+   "sha256": "bb4dca5b5c81ad467f36e0a1792b5822bb658aef3001ecd21692161debaecf2d",
+   "imports": [
+    "WitnessSampling.Neighbors"
+   ],
+   "receipt": "WitnessSampling/AUDIT.json"
+  },
+  "WitnessSampling.Main": {
+   "file": "WitnessSampling/Main.lean",
+   "sha256": "4c05de2c58b11adb0390554ab8db18d712fa773124d73d6af9b6841eabfc1009",
+   "imports": [
+    "WitnessSampling.Greedy"
+   ],
+   "receipt": "WitnessSampling/AUDIT.json"
+  },
+  "WitnessCodes.Signs": {
+   "file": "WitnessCodes/Signs.lean",
+   "sha256": "be8843069bda5dc2a63ef94c8befffdd18108d8f07c1ab3f0812cbea17e62a40",
+   "imports": [
+    "WitnessSampling.Main"
+   ],
+   "receipt": "WitnessCodes/AUDIT.json"
+  },
+  "WitnessCodes.Reach": {
+   "file": "WitnessCodes/Reach.lean",
+   "sha256": "c7fb91d3674e7026714fdbe25a51627bf614c5a5f87e6e1d420f2b1b982e76af",
+   "imports": [
+    "WitnessCodes.Signs"
+   ],
+   "receipt": "WitnessCodes/AUDIT.json"
+  },
+  "WitnessCodes.Rank": {
+   "file": "WitnessCodes/Rank.lean",
+   "sha256": "6d39f6e6b8a1b572474634dc4171c378925c808633b99b654f69d36c61bc9369",
+   "imports": [
+    "WitnessCodes.Reach"
+   ],
+   "receipt": "WitnessCodes/AUDIT.json"
+  },
+  "WitnessCodes.Shapes": {
+   "file": "WitnessCodes/Shapes.lean",
+   "sha256": "0214a253e62752b8976de679d99aa62bfa8967ef9b49eb40f8c248ae007cf3e5",
+   "imports": [
+    "WitnessCodes.Rank"
+   ],
+   "receipt": "WitnessCodes/AUDIT.json"
+  },
+  "WitnessCodes.Locate": {
+   "file": "WitnessCodes/Locate.lean",
+   "sha256": "452df2561df0950547cbf73c7c0b8f1b1dca682a58ec667dda6ab54e6910f12c",
+   "imports": [
+    "WitnessCodes.Shapes"
+   ],
+   "receipt": "WitnessCodes/AUDIT.json"
+  },
+  "WitnessCodes.Patterns": {
+   "file": "WitnessCodes/Patterns.lean",
+   "sha256": "ac39e7f8b8ec95567edf1a8d81f1857126d2a27c72215263babc8fb64087684f",
+   "imports": [
+    "WitnessCodes.Locate"
+   ],
+   "receipt": "WitnessCodes/AUDIT.json"
+  },
+  "WitnessCodes.Union": {
+   "file": "WitnessCodes/Union.lean",
+   "sha256": "91c11753594aee159331aff7c4875b6adfa4ca070f8732d5d93134d6945f5602",
+   "imports": [
+    "WitnessCodes.Patterns"
+   ],
+   "receipt": "WitnessCodes/AUDIT.json"
+  },
+  "WitnessCodes.Exponent": {
+   "file": "WitnessCodes/Exponent.lean",
+   "sha256": "7c7b34083c08d2be621d0c7777ff1f8a7447cd10080c1fb86ac9e2eca9ad2bb3",
+   "imports": [
+    "WitnessCodes.Union"
+   ],
+   "receipt": "WitnessCodes/AUDIT.json"
+  },
+  "WitnessCodes.Margin": {
+   "file": "WitnessCodes/Margin.lean",
+   "sha256": "163ca49eaa1f703bc169951310eae35617c06092d83ddb1fb93c3cc33fe30704",
+   "imports": [
+    "WitnessCodes.Exponent"
+   ],
+   "receipt": "WitnessCodes/AUDIT.json"
+  },
+  "WitnessCodes.Scales": {
+   "file": "WitnessCodes/Scales.lean",
+   "sha256": "f5789e9fa7ba912e4fa72521c21c1d61342c3eff230b9ec883490cd173e4fe68",
+   "imports": [
+    "WitnessCodes.Margin",
+    "BudgetAsymptotics.Limits"
+   ],
+   "receipt": "WitnessCodes/AUDIT.json"
+  },
+  "WitnessCodes.Powers": {
+   "file": "WitnessCodes/Powers.lean",
+   "sha256": "e6d913d7436148b9f25a8726c0b4fddf9b2fa482382506bbfe8ccc98c8ef047e",
+   "imports": [
+    "WitnessCodes.Scales"
+   ],
+   "receipt": "WitnessCodes/AUDIT.json"
+  },
+  "WitnessCodes.Choices": {
+   "file": "WitnessCodes/Choices.lean",
+   "sha256": "22ec632ca92670c9f23f051e853edb76f59beaa7474a264f9e2f84055f005f12",
+   "imports": [
+    "WitnessCodes.Scales"
+   ],
+   "receipt": "WitnessCodes/AUDIT.json"
+  },
+  "WitnessCodes.Main": {
+   "file": "WitnessCodes/Main.lean",
+   "sha256": "28b285e3508b0e090717053ed9158a9d32760ebdddde59b0680249e195c78c34",
+   "imports": [
+    "WitnessCodes.Powers",
+    "WitnessCodes.Choices"
+   ],
+   "receipt": "WitnessCodes/AUDIT.json"
+  },
+  "TerminalTests.Uniform": {
+   "file": "TerminalTests/Uniform.lean",
+   "sha256": "961ea1874f53c45efbbb18fa49621248f017dba34d1dbe129f6eac1e88e4622a",
+   "imports": [
+    "WitnessCodes.Main",
+    "Pools.Main"
+   ],
+   "receipt": "TerminalTests/AUDIT.json"
+  },
+  "TerminalTests.Clause": {
+   "file": "TerminalTests/Clause.lean",
+   "sha256": "84657968aa79b26b55b36596521e427f53312c0964dd3087014a9ea571beec97",
+   "imports": [
+    "TerminalTests.Uniform"
+   ],
+   "receipt": "TerminalTests/AUDIT.json"
+  },
+  "TerminalTests.Open": {
+   "file": "TerminalTests/Open.lean",
+   "sha256": "efc643fa0a4c73bf714cd05157449a6ace18211530c443e699ce53291dbbf154",
+   "imports": [
+    "TerminalTests.Clause"
+   ],
+   "receipt": "TerminalTests/AUDIT.json"
+  },
+  "TerminalTests.Test": {
+   "file": "TerminalTests/Test.lean",
+   "sha256": "394ff5400e8ab55c1ce8a64653241977995827c86d50dca78b58ffa6a1681433",
+   "imports": [
+    "TerminalTests.Open"
+   ],
+   "receipt": "TerminalTests/AUDIT.json"
+  },
+  "TerminalTests.Transfer": {
+   "file": "TerminalTests/Transfer.lean",
+   "sha256": "b15c8db01f64c4b03225e9a7653f491e7dad5c9a1f1cbaca2a910e31cecb546c",
+   "imports": [
+    "TerminalTests.Test"
+   ],
+   "receipt": "TerminalTests/AUDIT.json"
+  },
+  "TerminalTests.Budget": {
+   "file": "TerminalTests/Budget.lean",
+   "sha256": "c0ba27fd265637e86b20b7c25511733d40194650ad31cbdcf3c979d8687a9450",
+   "imports": [
+    "TerminalTests.Transfer"
+   ],
+   "receipt": "TerminalTests/AUDIT.json"
+  },
+  "TerminalTests.Ready": {
+   "file": "TerminalTests/Ready.lean",
+   "sha256": "5e1d5dcbaf300ae3bba77197111025b56edb66c698a453d90eb0690e4b971385",
+   "imports": [
+    "TerminalTests.Budget"
+   ],
+   "receipt": "TerminalTests/AUDIT.json"
+  },
+  "TerminalTests.Natural": {
+   "file": "TerminalTests/Natural.lean",
+   "sha256": "492d2feb401a467f294ce6586746a446f1454956183eebf08c7133464713608b",
+   "imports": [
+    "TerminalTests.Ready"
+   ],
+   "receipt": "TerminalTests/AUDIT.json"
+  },
+  "TerminalTests.Main": {
+   "file": "TerminalTests/Main.lean",
+   "sha256": "0703b49096629e8e70849388d81c4ce850a6de12481ee21ed18924e6e0572c35",
+   "imports": [
+    "TerminalTests.Natural"
+   ],
+   "receipt": "TerminalTests/AUDIT.json"
+  }
+ },
+ "audits": {
+  "ReverseBounds/AUDIT.json": "f8fd7f8f7b61320d5f5e50deb73b9be85cf80b6adf4ae4d828e8cc08dd228d73",
+  "Legacy4371/AUDIT.json": "5b6e4fc8b182ed4b970b6568aefeae8a5ea7a50f28c3a9eb2ab0e1c4036d3e89",
+  "BudgetAsymptotics/AUDIT.json": "f4b037016bde09949385eb3cda396c749dee70e83196dc6fe1ec9a56bec0c5ab",
+  "TaperedConstruction/AUDIT.json": "592d060b9dacdbc39f20e4bbd33f872fdbefadbf26967c76605ebd71845eebe6",
+  "KhanBounds/AUDIT.json": "65e9744ca5a5ca7534aeb95302690072ac26c64341a99dd8ea20ff779abced58",
+  "KhanSieve/AUDIT.json": "e7aac5a01ae9f90bc325ebe1a5115887528d62be911c4b26c3f1d878ff6fee4c",
+  "CutRanks/AUDIT.json": "452dd21717ea1a9c8e3b3517fb08852871c492b4f49db127b635d9d814a1cc0e",
+  "Variations/AUDIT.json": "bff54fbd239abea64e2b82ca8418172feabc3d7f0470950add6a6ca95884eb1c",
+  "ShiftProfiles/AUDIT.json": "e76414f74c0a1dd183b43511dde270fadf0d0c14e918b0bfdd8a4d24eb108ee8",
+  "Specialization/AUDIT.json": "e90aff616c032d05dc6c16ada6e3dcfcde694282c7f414d5852cce1ae069055a",
+  "Packing/AUDIT.json": "18447bb3627eb1e6e1e99cb7f08d34b235fd477ce0837c95b1d9851b0c927bcc",
+  "Pools/AUDIT.json": "b2d1465b5cdc770dacc96543ce6b63ba129077680f86127e3367b4d1216744d8",
+  "SharpLimits/AUDIT.json": "0f27a27346d224d25c67de7b73dc6bf0a455b824ff3980b985c816a7b87198d3",
+  "ProjectiveSections/AUDIT.json": "ae86aedc46737b3417c45fc43491a1bbcac807f7abeacbf8b6a05b3ac22ecae9",
+  "LocalFlags/AUDIT.json": "781547183ae066b5bf3fbff846f03aa5b8fb57f0660911512765dd2eb4b6cc0e",
+  "StableProfiles/AUDIT.json": "e5ef36c21213253ac7d6c1ea417fd80335bc8f444b0346fd8dabe68114117d04",
+  "CostFlatness/AUDIT.json": "a718461689070fac2897980efdf4df65ac0c26b800e3d36c5191680e54ce1845",
+  "CostTransport/AUDIT.json": "e613dbf9a80aa03ef1e7291286fda3d8c76a29d7605bb28d4aed0f0bb4023686",
+  "CostWindows/AUDIT.json": "987601c7301d78ce8fa0bc8ea24cc1f3cac9f71267d5c64303baa887ccc57ea4",
+  "WitnessRows/AUDIT.json": "099d3b32450d5225c70d16e67e3c7a5af98a4bf3d0cd620ac4a60962975e758b",
+  "WitnessSampling/AUDIT.json": "77efa743443b41c48c85aa16409d46065b14716507e9206e769c019216869d7d",
+  "WitnessCodes/AUDIT.json": "8a8a2673a6e605a6fe513d1f7854ac50c219ea309761de0e185b233a01ce05a1",
+  "TerminalTests/AUDIT.json": "6a79dc7fe165ff9aaba38f9b04d822b773cec96590ce39d9f53b082cd08f3046"
+ },
+ "ledger": {
+  "KhanSieve/DECLARATIONS.tsv": "086bf7962908c15b34961f297e50a7c8b45e728b84360ea3a7c59990e6191785",
+  "TaperedConstruction/DECLARATIONS.tsv": "a6a052714bb18b7606f00f6666687d6103b2a23893c761ab8aa1b73d837c9a6d",
+  "ReverseBounds/DECLARATIONS.tsv": "371346219bcf9357da904ecce61dfaa010be2bc35414dc48af911ec630b1f1e6",
+  "CutRanks/DECLARATIONS.tsv": "4ba6c19b76806c47a9aa7384f05f3dd05d4219684ceab462e7ed111103ff3db1",
+  "Variations/DECLARATIONS.tsv": "c6bf4d416a2d465483ee57146b71a222f78fe6b3b0e3c2394c9174bd8b0be1af",
+  "ShiftProfiles/DECLARATIONS.tsv": "9e2d8a0bad70a1feca0c01db6f6c3c7d276b07ac062de203dd5b976a2a8d6259",
+  "Packing/DECLARATIONS.tsv": "7da55640912d44aea037fb723d856407fcfe88bb6a2ed48c659532cdf5e058be",
+  "Pools/DECLARATIONS.tsv": "085d183f7cd57e6f5f0666baf8401f8343f8101ef4c51a41372de1c195aaa0e2",
+  "SharpLimits/DECLARATIONS.tsv": "0fce69422c159e7ea28c275a9a39c9192823c9e6d7377dca556a595eb3130302",
+  "CostWindows/DECLARATIONS.tsv": "1d011231dd1e06f4c2a69bb454f7e2545b1b2863da50797a76fa07d0cf83c0a3",
+  "WitnessRows/DECLARATIONS.tsv": "f24104067c742f267705d67ed2040c67c9cb3d2a1159bb4658f899ede1ba3290",
+  "TerminalTests/DECLARATIONS.tsv": "bab908e2ed83f0acd8adf5d2e2bc9e8c3b9f44df92499e69cee477bc6656dbf2",
+  "BudgetAsymptotics/DECLARATIONS.tsv": "9aef480560f8c6244d167ffd84b4e7d1cb8487d6ae038f1ffeafa0e55a60439b"
+ },
+ "count": 38
+}
