@@ -202,6 +202,8 @@ open Lean
 #print axioms RankCompetition.NR01.Transfer.necessary_joint
 #print axioms RankCompetition.NR01.Transfer.OddPower.minor_ne
 #print axioms RankCompetition.NR01.Transfer.OddPower.product_transfer
+#print axioms RankCompetition.TR05.three_even
+#print axioms RankCompetition.TR05.three_planes
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -959,7 +961,25 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Transfer.OddPower.unique_phase]),
   (``RankCompetition.NR01.Transfer.OddPower.product_transfer, [
     ``RankCompetition.NR01.Transfer.OddPower.conjugate,
-    ``RankCompetition.NR01.Transfer.OddPower.slack_polynomial])]
+    ``RankCompetition.NR01.Transfer.OddPower.slack_polynomial]),
+  (``RankCompetition.TR05.three_even, [
+    ``RankCompetition.TR05.three_planes]),
+  (``RankCompetition.TR05.three_planes, [
+    ``RankCompetition.TR05.from_mixed,
+    ``RankCompetition.TR05.Twin.fitted,
+    ``RankCompetition.TR05.Twin.transport,
+    ``RankCompetition.TR05.Twin.Plan.generic_block,
+    ``RankCompetition.TR05.Twin.Plan.combine,
+    ``RankCompetition.TR05.Twin.Frame.general,
+    ``RankCompetition.TR05.Twin.Frame.trial,
+    ``RankCompetition.TR05.Twin.Frame.pack,
+    ``RankCompetition.TR05.Twin.Frame.cross,
+    ``RankCompetition.TR05.Twin.wide_entry,
+    ``RankCompetition.TR05.Twin.transfer,
+    ``RankCompetition.TR05.Group.general_injective,
+    ``StructureCompetition.RealProjection.coordinate_iff,
+    ``RankCompetition.TR05.Confluence.one_pair,
+    ``RankCompetition.TR05.Pair.infinite_of_test])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
