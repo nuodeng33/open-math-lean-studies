@@ -16,6 +16,8 @@ With all three files in one directory, save [SHA256SUMS](SHA256SUMS) there and r
 
 ## Scope
 
+The [Clopen announcement](https://clopen.solutions/submissions/exact-best-rank-one-approximation-ratios-for-real-tensors/v1/) records the author's claim of a full resolution in the sense of an exact finite algebraic specification. The automated reviewers interpreted the registered problem more narrowly and classified the explicit families as partial progress. The platform reports a successful Lean build, kernel replay and independent checks. Matching the theorem to the intended scope of the problem is a separate judgment. See the [proof details and finite checks](../Verification/reader-notes.md).
+
 Theorem 1.1 determines the ratio for every format by an exact finite calculation. The general branch has very large size bounds. Four small quadruples are covered by this rule without evaluating it. The result makes no claim of a practical closed formula in every format.
 
 The author filed [OpenProblemsInNLA #485](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/485) to report the solution and request review. The submission includes the limits of the result, the Lean checks and the role of [Xu and Wang’s monograph](https://doi.org/10.5281/zenodo.25578336). The binary-mode classification enters the odd square slice argument. The proof for arbitrary dimensions calls the real projection library. The dictionary result uses Proposition 7.1.
