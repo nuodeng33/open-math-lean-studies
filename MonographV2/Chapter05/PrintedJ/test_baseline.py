@@ -66,5 +66,44 @@ class Archive(unittest.TestCase):
             baseline.same_closure(a, b)
 
 
+class AllDependencies(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from verify_closure import coverage
+        cls.merged = staticmethod(coverage)
+        cls.plan, cls.builds = baseline.saved_proofs()
+        cls.record = jobs.parse((baseline.PROOFS / "base1.json").read_bytes())
+
+    def test_merged(self):
+        self.assertEqual(len(self.merged(self.plan, self.builds, self.record)), 130)
+
+    def test_mismatched_parent(self):
+        b = copy.deepcopy(self.builds)
+        d = b["6"]["objects"]["MatrixCertificates.Degree30Conclusion"]
+        d["object"] = "c" * 64
+        with self.assertRaisesRegex(ValueError, "supporting objects"):
+            self.merged(self.plan, b, self.record)
+
+    def test_missing_dependency(self):
+        r = copy.deepcopy(self.record)
+        r["batches"].pop()
+        with self.assertRaisesRegex(ValueError, "coverage"):
+            self.merged(self.plan, self.builds, r)
+
+    def test_changed_kernel(self):
+        r = copy.deepcopy(self.record)
+        batch = r["batches"][0]
+        batch["log"] += "replaying AnotherModule\\n"
+        batch["sha256"] = jobs.digest(batch["log"].encode())
+        with self.assertRaisesRegex(ValueError, "transcript"):
+            self.merged(self.plan, self.builds, r)
+
+    def test_unverified_active_module(self):
+        b = copy.deepcopy(self.builds)
+        b["6"]["replayed"].pop()
+        with self.assertRaisesRegex(ValueError, "kernel scope"):
+            self.merged(self.plan, b, self.record)
+
+
 if __name__ == "__main__":
     unittest.main()

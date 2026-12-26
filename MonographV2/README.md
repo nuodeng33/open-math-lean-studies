@@ -32,7 +32,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [5 · Prefix dimensions](Chapter05/PrefixLower/README.md) | Eleven necessary dimensions for an open image, the fourth cut, and the upper bounds 44, 56, 72 and 88 at budgets 7 through 10 |
 | [5 · Sharp fourth-cut dimensions](Chapter05/PrefixFull/README.md) | For budgets 6 through 11, the algebraic degrees are 32, 44, 56, 72, 88 and 108. At these degrees the minimum prefix dimensions are 9, 9, 5, 6, 6 and 6. |
 | [5 · Printed source determinants](Chapter05/PrintedShort/README.md) | Eight exact residues for the seed 1234 recurrence in the first edition |
-| [5 · Printed Jacobians](Chapter05/PrintedJ/README.md) | The seed-1234 Jacobians in rows 1 and 6 have determinants 659 and 390 modulo 1009. Each has 24 independently replayed modules. |
+| [5 · Printed Jacobians](Chapter05/PrintedJ/README.md) | The seed-1234 Jacobians in rows 1 and 6 have determinants 659 and 390 modulo 1009. Both 119-module dependency closures passed kernel replay. They share 108 modules. |
 | [5–6 · Prefix ranks and quartic geometry](Chapter05/PrefixBase/README.md) | Rank and reconstruction lemmas, horizontal cylinders, tilted closures and the projection test for a chamber |
 | [6 · Eight-product histories](Chapter06/Eight/sources.json) | The actual finite sieve, generic flag finiteness, all 32 open images and 31 archived inverse checks |
 | [6 · Canonical coordinates](Chapter06/History/manifest.json) | All 32 words, the split into nine deeper drops and 23 other words, and a lift with zero constant slots for every multiplication |

@@ -41,12 +41,14 @@ A receiving host can concatenate the fragments with or without newlines. Compare
 The two rows passed in independent Linux builds. Modulo 1,009, the determinant is 659 at dimension 1,072 in row 1 and 390 at dimension 1,123 in row 6. The [receipt index](Receipts/index.json) identifies both the canonical record and the compressed archive. Run these checks from this directory to verify the 119 compiled modules, 24 dedicated kernel replays for each row and their declaration audits. Row 1 covers 891 declarations including 633 theorems. Row 6 covers 900 declarations including 641 theorems. The two builds agree on every shared artifact digest.
 
 ```sh
-python3 -B baseline.py
+python3 -B verify_closure.py
 python3 -B test_baseline.py
 ```
 
-Of the 95 source files shared with [PrintedShort](../PrintedShort), the source digests match for all 95 and the object digests match for 21. The 74 remaining modules are MatrixCertificates dependencies. Their earlier object receipts do not verify these Linux artifacts. Use the following command on the build host to replay all 95 dependencies against the existing build. Preserve the new JSON outside the build directory. This is a separate verification step.
+All 95 common sources match [PrintedShort](../PrintedShort). The 74 MatrixCertificates objects differ from the earlier compilation. The [separate replay](Receipts/base1.json) checks the complete set of 95 Linux dependencies with the official checker. The two determinant builds agree on all 108 overlapping modules, including every object and its dependency list. Each row has kernel coverage for all 119 modules. The union has 130 distinct modules.
+
+To repeat the additional check against an existing build, preserve the result in a separate file.
 
 ```sh
-python3 -B baseline.py --case 6 --bin /lean/bin --packages /project/.lake/packages --output /new/out6 --result /new/base6.json
+python3 -B baseline.py --case 1 --bin /lean/bin --packages /project/.lake/packages --output /new/out1 --result /new/base1.json
 ```

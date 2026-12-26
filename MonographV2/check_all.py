@@ -30,7 +30,7 @@ def main():
                         "--case", k], cwd=ROOT, check=True)
     print("Checking archived Jacobian builds", flush=True)
     printed = ROOT / "Chapter05/PrintedJ"
-    subprocess.run([sys.executable, "-B", str(printed / "baseline.py")], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "-B", str(printed / "verify_closure.py")], cwd=ROOT, check=True)
     if args.test:
         subprocess.run([sys.executable, "-B", str(printed / "test_baseline.py")], cwd=ROOT, check=True)
     index = ROOT / "Chapter05/Published"
