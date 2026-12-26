@@ -12,6 +12,8 @@ The [public record](https://zenodo.org/records/25659620) contains the PDF, a sta
 
 With all three files in one directory, save [SHA256SUMS](SHA256SUMS) there and run `sha256sum --check SHA256SUMS`. For independent verification, see the [pinned source](https://github.com/nuodeng33/open-math-lean-studies/tree/5a64c8609e4ea1d3e6c877152539b670daa7e941/TensorFrontiers) and [Lean 4.37.1 verification record](https://github.com/nuodeng33/open-math-lean-studies/tree/5a64c8609e4ea1d3e6c877152539b670daa7e941/TensorFrontiers/Verification).
 
+[Lean 4.32.0 compatibility package](Clopen/README.md) · [OP-00131](https://clopen.solutions/OP-00131/)
+
 ## Scope
 
 Theorem 1.1 determines the ratio for every format by an exact finite calculation. The general branch has very large size bounds. Four small quadruples are covered by this rule without evaluating it. The result makes no claim of a practical closed formula in every format.

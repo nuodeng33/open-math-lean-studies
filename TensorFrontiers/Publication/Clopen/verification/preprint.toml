@@ -1,0 +1,18 @@
+[submission]
+problems = ["OP-00131"]
+
+[lean]
+toolchain = "leanprover/lean4:v4.32.0"
+entry_modules = ["TensorFrontiers"]
+
+[[statements]]
+label = "Theorem 1.1 (TR-19)"
+lean = "TensorFrontiers.TR19.answer"
+latex = '''For every $d\ge3$ and $2\le n_1\le\cdots\le n_d$, the rule $\mathrm{solve}(n)$ returns a nonzero integer polynomial and rationals $0<L<U$. It has exactly one real root $s$ in $[L,U]$, with $L<s<U$. For real tensors of this format,
+\[
+ \sqrt{s}=\min_{T\ne0}\frac{\|T\|_\sigma}{\|T\|_F}
+ =\max\{c\in\mathbb R:\ c\|T\|_F\le\|T\|_\sigma\ \text{for every }T\}.
+\]
+A tensor of Frobenius norm one attains equality.'''
+problem = "OP-00131"
+claim = "full"
