@@ -190,6 +190,10 @@ open Lean
 #print axioms RankCompetition.NR01.Odd.lower_108
 #print axioms RankCompetition.NR01.Odd.bounds_108
 #print axioms RankCompetition.NR01.Odd.Cubic.impossible_108
+#print axioms RankCompetition.NR01.Transfer.Wedge.reproduce
+#print axioms RankCompetition.NR01.Transfer.Wedge.pressure
+#print axioms RankCompetition.NR01.Transfer.Wedge.two_slots
+#print axioms RankCompetition.NR01.Transfer.Wedge.forced_overlap
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -908,7 +912,19 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Odd.Cubic.Perimeter.patch_count]),
   (``RankCompetition.NR01.Odd.bounds_108, [
     ``RankCompetition.NR01.Odd.lower_108,
-    ``RankCompetition.NR01.upper])]
+    ``RankCompetition.NR01.upper]),
+  (``RankCompetition.NR01.Transfer.Wedge.forced_overlap, [
+    ``RankCompetition.NR01.Transfer.Wedge.sparse_lower,
+    ``RankCompetition.NR01.Transfer.Wedge.pressure,
+    ``RankCompetition.NR01.Transfer.Wedge.return_count,
+    ``RankCompetition.NR01.Transfer.Wedge.beginnings_cover,
+    ``RankCompetition.NR01.Transfer.Wedge.gap,
+    ``RankCompetition.NR01.Transfer.Wedge.reduce_turn,
+    ``RankCompetition.NR01.Transfer.Wedge.test_order]),
+  (``RankCompetition.NR01.Transfer.Wedge.two_slots, [
+    ``RankCompetition.NR01.Transfer.Wedge.agreement_iff,
+    ``RankCompetition.NR01.Transfer.Wedge.reproduce,
+    ``RankCompetition.NR01.Transfer.Wedge.incident_products])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
