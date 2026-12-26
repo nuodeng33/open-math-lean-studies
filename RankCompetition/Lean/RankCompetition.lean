@@ -19,6 +19,7 @@ import RankCompetition.NR01.TransferOddTiles
 import RankCompetition.TR05.Smoothing
 import RankCompetition.TR05.HighFormats
 import RankCompetition.NR01.TransferStar
+import RankCompetition.NR01.ShadowNoHex
 
 /-!
 Research results for the two problem statements. The exact target
