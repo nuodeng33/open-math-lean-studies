@@ -10,6 +10,12 @@ The [inspection record](Evidence/Inspect.log) checks the declarations in the new
 
 The [axis estimate](src/Ch6Upper/Plane56AxisScale.lean) tracks the factor $2^{-132}$ through monic normalization and translation by $-3/112$. Every affected row of index 3 through 54 lies within $2^{-92}$ of its reference value. The [translation estimate](src/Ch6Upper/Plane56AxisTranslate.lean) bounds a row using only rows at or above it. [Translating a physical history](src/Ch6Upper/Plane56DominantTranslate.lean) preserves every recorded degree, even when the new pivot is obtained by cancellation.
 
+## Recovering the full coefficient vector
+
+The [program equivalence](src/Ch6Upper/Plane56AxisAccess.lean) identifies the sequential computation predicate with membership in a register space built with the same number of products. An output of degree 56 needs a nonlinear first product. This allows the [restoration lemma](src/Ch6Upper/Plane56RestoreRows.lean) to set rows 0, 1 and 2 independently after changing variables.
+
+The [axis readout](src/Ch6Upper/Plane56AxisSeed.lean) and [top-coefficient comparison](src/Ch6Upper/Plane56AxisRatio.lean) use an explicit local inclusion around the translated reference polynomial. These results specify the required neighborhood as a hypothesis. Verifying the inclusion for the actual circuit is a separate step.
+
 Use Python 3.11 or later, from the repository root.
 
 ~~~sh

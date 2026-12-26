@@ -1,6 +1,13 @@
 # Chapter 5 §5.11 · Segmented construction and real limits
 
-This directory contains candidate Lean sources and an offline verifier. The inputs do not certify successful compilation. A completed receipt is tied to the exact source archive, inspection program, toolchain, dependencies, driver, compiled objects and original logs.
+The [returned evidence](../RemoteEvidence/README.md) verifies the construction and both its analytic and asymptotic consequences. The links below open the exact Lean sources of the four final modules.
+
+- [Wiring and the eventual 0.612 guarantee](Endpoints/Endpoint.lean)
+- [Analytic parameter selection and comparison of the three models](Endpoints/AnalyticWiring.lean)
+- [Normalized lower limit for the unrestricted real degree](Endpoints/RealLimit.lean)
+- [The lower bound 613/1000 for all three models](Endpoints/AllLimits.lean)
+
+Run `python3 -B check_endpoints.py` in this directory to compare those files byte for byte with the two source archives and check all nine names against the limits receipt.
 
 ## Scope
 

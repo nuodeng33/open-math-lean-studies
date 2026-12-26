@@ -52,6 +52,8 @@ def main():
     print("Checking Chapter 5 returned kernel transcripts", flush=True)
     remote = ROOT / "Chapter05/RemoteEvidence"
     subprocess.run([sys.executable, "-B", str(remote / "replay.py")], cwd=remote, check=True)
+    subprocess.run([sys.executable, "-B", str(ROOT / "Chapter05/Transfer/check_endpoints.py")],
+                   cwd=ROOT, check=True)
     index = ROOT / "Chapter05/Published"
     print("Checking Chapter 5 first edition index", flush=True)
     subprocess.run([sys.executable, "-B", str(index / "verify.py"), str(ROOT.parent / "Monograph")],

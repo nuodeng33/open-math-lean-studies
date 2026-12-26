@@ -12,7 +12,7 @@ SIX = HERE.parent
 ROOT = SIX.parent
 CONE = "Ch4.PolynomialAvoid"
 PREFIX = "Ch6Upper.Plane56"
-PIN = "deadd51bfea9ee8b05aa1176369f1db4dece3196785ef47b283761e7d08c77ee"
+PIN = "ab0a655fa7883560326e8010a54175d0a1d734281fc62d236fd9f64eeedda073"
 PLAN = {
     "Readouts":["Record","LargeReadout"],
     "Avoidance":["Thin"],
