@@ -57,6 +57,7 @@ import RankCompetition.TR05.ThreePlanes
 import RankCompetition.NR01.TransferOddPermutation
 import RankCompetition.NR01.TransferDiagonalBound
 import RankCompetition.NR01.TransferArcCycles
+import RankCompetition.TR05.FirstSplit
 
 /-!
 Research results for the two problem statements. The exact target

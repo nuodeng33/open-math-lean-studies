@@ -208,6 +208,9 @@ open Lean
 #print axioms RankCompetition.NR01.Transfer.Diagonals.singles_bound
 #print axioms RankCompetition.NR01.Transfer.Diagonals.odd_no_rectangle
 #print axioms RankCompetition.NR01.Transfer.Arc.tight_cycle
+#print axioms RankCompetition.TR05.first_split
+#print axioms RankCompetition.TR05.room_split
+#print axioms RankCompetition.TR05.narrow_exception
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -994,7 +997,29 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Transfer.OddPower.minor_ne]),
   (``RankCompetition.NR01.Transfer.Arc.tight_cycle, [
     ``RankCompetition.NR01.Transfer.OddPower.product_transfer,
-    ``RankCompetition.NR01.Transfer.Arc.closing])]
+    ``RankCompetition.NR01.Transfer.Arc.closing]),
+  (``RankCompetition.TR05.first_split, [
+    ``RankCompetition.TR05.from_mixed,
+    ``RankCompetition.TR05.Bundles.automatic,
+    ``RankCompetition.TR05.Bundles.iterate,
+    ``RankCompetition.TR05.Bundles.strip_budget,
+    ``RankCompetition.TR05.Bundles.end_three,
+    ``RankCompetition.TR05.Bundles.bottom_slots,
+    ``RankCompetition.TR05.Bundles.group_fit,
+    ``RankCompetition.TR05.Twin.fitted,
+    ``RankCompetition.TR05.Confluence.Band.balanced,
+    ``RankCompetition.TR05.Pair.infinite_of_test,
+    ``StructureCompetition.RealProjection.coordinate_iff]),
+  (``RankCompetition.TR05.room_split, [
+    ``RankCompetition.TR05.first_split,
+    ``RankCompetition.TR05.Bundles.four_axis,
+    ``RankCompetition.TR05.Bundles.initial_three,
+    ``RankCompetition.TR05.Bundles.plane_round,
+    ``RankCompetition.TR05.Bundles.pay_of_room]),
+  (``RankCompetition.TR05.narrow_exception, [
+    ``RankCompetition.TR05.first_split,
+    ``RankCompetition.TR05.room_split,
+    ``RankCompetition.TR05.Bundles.pay_of_gap])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
