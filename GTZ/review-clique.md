@@ -1,0 +1,10 @@
+# AI source review of the RA-18 clique exclusions
+
+I checked the SparseClique modules and CliqueComplement against the real statement and the weighted model. I found no substantive sign or quantifier defect. This is a mathematical reading of the Lean sources, separate from rebuilding the package. I had previously seen the related informal deletion argument, so this is not a fully blinded comparison.
+
+* Under positive weights of total strictly below one, full column rank and obstruction, the hypothesis that all deletions weakly win gives a positive definite common slack. Congruence normalizes this slack and preserves obstruction. Each deleted row then has squared length exactly one, using both weak domination and the nonpositive witness.
+* For two distinct labels the witness annihilating the other $r-1$ rows has both tested inner products nonzero. The residual square and strict coverage make the product of those two inner products and the mutual inner product positive. Applying the common dependence gives full support, then $c_i c_j(a_i\cdot a_j)<0$.
+* For each external row the two-deletion inequality follows from a nonzero obstruction witness for the actual selection with that row inserted. Multiplying the resulting signed off-diagonal expression by $-c_i c_j(a_i\cdot a_j)>0$ preserves the desired order. The symmetric matrix has zero row sums and nonnegative off-diagonal entries, so its quadratic form is nonpositive. Expansion gives $\|b\|^2(\|b\|^2-1)\le0$, valid also at zero. The trace contradiction uses every row at the same normalized scale.
+* Missing deletion and missing extension require no minimality. They imply a strictly losing neighbor in every row and every column of the exchange table through a weak winner. An effective multiple entry requires the minimum assumption and the contact count. The prescribed multiple exit additionally uses the balanced extremal hypothesis $n=2r$, carrying the zero-detection statement through the paired system.
+
+These are restrictions on weighted obstructions. They neither construct such an obstruction nor guarantee the original inverse spectral norm bound.

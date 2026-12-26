@@ -55,6 +55,27 @@ open Lean
 #print axioms RA18.Weight.contact_menu
 #print axioms RA18.Weight.contact_euclidean
 #print axioms RA18.Weight.failure_iff_menu
+#print axioms RA18.Weight.Clique.lower
+#print axioms RA18.Weight.Clique.normalized
+#print axioms RA18.Weight.missing_deletion
+#print axioms RA18.Weight.missing_extension
+#print axioms RA18.Weight.row_gap
+#print axioms RA18.Weight.col_gap
+#print axioms RA18.Weight.multiple_exchange
+#print axioms RA18.Weight.multiple_exit
+#print axioms RA18.Weight.positive_price
+#print axioms RA18.Weight.price_sum
+#print axioms RA18.Weight.tighten
+#print axioms RA18.Weight.neutral
+#print axioms RA18.Weight.prices
+#print axioms RA18.Weight.TightMin.units
+#print axioms RA18.Weight.Extremal.unit_partner
+#print axioms RA18.Weight.failure_iff_unit_rows
+#print axioms RA18.Weight.unit_reduction
+#print axioms RA18.Weight.unit_triple
+#print axioms RA18.Weight.unit_three_suffices
+#print axioms RA18.Weight.paired_units
+#print axioms RA18.Weight.three_iff_pair
 
 private def expected : List (Name × List Name) := [
   (``RA18.basic_product, [``RA18.one_direction,
@@ -154,7 +175,45 @@ private def expected : List (Name × List Name) := [
     ``RA18.Weight.line_threshold_upper,
     ``StructureCompetition.smooth_norm_strict_advantage_of_span,
     ``StructureCompetition.boundary_smooth_norm_iff_span,
-    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``RA18.Weight.missing_deletion, [``RA18.Weight.Clique.lower,
+    ``RA18.Weight.Clique.normalize,
+    ``RA18.Weight.Clique.normalized,
+    ``RA18.Weight.Clique.all_rows,
+    ``RA18.Weight.Clique.signed_energy,
+    ``RA18.Weight.Clique.pair_bound,
+    ``RA18.Weight.Clique.dependence]),
+  (``RA18.Weight.missing_extension, [``RA18.Weight.missing_deletion,
+    ``RA18.Weight.paired_exists,
+    ``RA18.Weight.Paired.lost,
+    ``RA18.Weight.Paired.win_iff]),
+  (``RA18.Weight.multiple_exchange, [``RA18.Weight.missing_deletion,
+    ``RA18.Weight.contact_count]),
+  (``RA18.Weight.multiple_exit, [``RA18.Weight.multiple_exchange,
+    ``RA18.Weight.Extremal.dual,
+    ``RA18.Weight.Paired.zero]),
+  (``RA18.Weight.unit_reduction, [``RA18.Weight.failure_iff_unit_rows,
+    ``RA18.Weight.minimum_exists,
+    ``RA18.Weight.Extremal.unit_partner,
+    ``RA18.Weight.TightMin.units,
+    ``RA18.Weight.tighten,
+    ``RA18.Weight.witness_full,
+    ``RA18.Weight.contact_spans,
+    ``RA18.Weight.prices,
+    ``RA18.Weight.neutral,
+    ``RA18.Weight.price_sum,
+    ``RA18.Weight.positive_price,
+    ``RA18.Weight.whiten]),
+  (``RA18.Weight.unit_three_suffices, [``RA18.Weight.unit_triple,
+    ``RA18.Weight.rank_or_corank_three]),
+  (``RA18.Weight.paired_units, [``RA18.Weight.tight_card_dual,
+    ``RA18.Weight.Extremal.dual,
+    ``RA18.Weight.TightMin.units]),
+  (``RA18.Weight.three_iff_pair, [``RA18.Weight.paired_units,
+    ``RA18.Weight.minimum_exists,
+    ``RA18.Weight.triple_reduction,
+    ``RA18.Weight.multiple_exchange,
+    ``RA18.Weight.missing_extension])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

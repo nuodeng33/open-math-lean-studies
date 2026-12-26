@@ -38,6 +38,23 @@ The minimum is over **all finite row counts at that rank**, including those larg
 
 The small ranks and weighted complementation have prior literature. See [Sun on two columns](https://arxiv.org/abs/2611.34506) and [Holden on weighted duality](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/8fe53be9731b46f63a1484d7f9d60aeb95dd962a/references/holden-ra18-2026-09-13/manuscript/ra18.tex). The unrestricted real conclusion is still open in this branch.
 
+## A unit-vector test at each remaining size
+
+[UnitModel](Lean/RA18/UnitModel.lean) sharpens the reduction. It suffices to check ordinary unit vectors in $\mathbb R^r$ with independent outer products, $3\le r$, $2r\le N\le r(r+1)/2$, and arbitrary strictly positive weights of sum one. For each such system one set of $r$ rows must dominate the weighted covariance in every direction. In particular the **six unit vectors with variable weights** test is equivalent to the all-row-count weighted problem at rank three.
+
+* [TightMin](Lean/RA18/TightMin.lean) chooses a minimum obstruction having the fewest tight sets for fixed rows. Choose one nonzero null witness $x_S$ on each tight set. A direction of change in the weights that does not increase total mass and increases no tested slack must be neutral at every chosen witness. Otherwise a small change would decrease the minimum or remove a tight set.
+* [StrictAlternative](Lean/RA18/StrictAlternative.lean) strictly separates a linear image from the simplex. This gives **positive** coefficients $p_S$ with $\sum_S p_S(a_i^\top x_S)^2=1$ for every row $i$. The effective contacts already span the input space. Thus $\sum_S p_S x_Sx_S^\top$ is positive definite.
+* [UnitRows](Lean/RA18/UnitRows.lean) uses this form to change the coordinates of every row by the same invertible matrix. The intermediate weights can change at fixed total cost when choosing the fewest tight sets. Independently making each old row a unit vector would lack this justification.
+* [UnitPair](Lean/RA18/UnitPair.lean) minimizes the count across all extremal systems at the same balanced size. Complementation preserves that count. Two separate invertible changes of coordinates then make both paired families unit vectors for the same positive weights. The theorem `three_iff_pair` gives an exact failure test at rank three with no remaining optimization over other ranks or row counts. It does not produce data satisfying that test.
+
+## Which contacts could occur together?
+
+In any positive-weight obstruction of total mass below one, every set of $r+1$ labels admits a deletion with a strictly negative slack direction. By complementation, every set of $r-1$ labels admits an extension with a strictly negative slack direction. Through a weakly winning $r$-set, every row and every column of the single exchange table therefore contains a strict loss.
+
+[SparseClique](Lean/RA18/SparseClique.lean) normalizes the common slack if all deletions win. A real sign argument in [SparseCliqueEnergy](Lean/RA18/SparseCliqueEnergy.lean) and [SparseCliquePair](Lean/RA18/SparseCliquePair.lean) then forces total weight at least one. [SparseCliqueExchange](Lean/RA18/SparseCliqueExchange.lean) combines this exclusion with contact counting. At minimum cost, each prescribed outside label appears in an effective contact that brings in at least two new labels. [CliqueComplement](Lean/RA18/CliqueComplement.lean) also gives a prescribed multiple exit for balanced extremal systems.
+
+See the AI source reviews of [the deletion and extension tests](review-clique.md) and [unit normalization and pairing](review-unit.md).
+
 ## Exact menu threshold for the contact directions
 
 Under the minimum-obstruction hypothesis, fix a label and take its effective null lines as strategies. Choose up to $j$ lines before a unit input is revealed, then use the nearest point on their union. For every norm differentiable away from zero, the optimal worst-case distance drops strictly below one **exactly at** $j=r$.
