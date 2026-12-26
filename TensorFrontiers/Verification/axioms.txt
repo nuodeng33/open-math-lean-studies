@@ -1,4 +1,7 @@
 'TensorFrontiers.TR10.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR10.Stability.every_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR10.Stability.rigid_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR10.Stability.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TensorFrontiers.TR10.Concrete.ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TensorFrontiers.TR10.least_rank_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TensorFrontiers.TR10.rational_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -146,6 +149,11 @@ MODULE TensorFrontiers.TR10.Polarization
 MODULE TensorFrontiers.TR10.Entrywise
 MODULE TensorFrontiers.TR10.RationalExample
 MODULE TensorFrontiers.TR10.Concrete
+MODULE TensorFrontiers.TR10.Stability.Basic
+MODULE TensorFrontiers.TR10.Stability.Ordinary
+MODULE TensorFrontiers.TR10.Stability.Rigid
+MODULE TensorFrontiers.TR10.Stability.Cancel
+MODULE TensorFrontiers.TR10.Stability.Every
 MODULE StructureCompetition.RealProjection.Signs
 MODULE StructureCompetition.RealProjection.Interval
 MODULE StructureCompetition.RealProjection.Cells
@@ -212,6 +220,18 @@ MODULE TensorFrontiers.TR10.Cubic.Upper
 MODULE TensorFrontiers.TR10.Cubic.Upper.Lanes
 MODULE TensorFrontiers.TR10
 MODULE TensorFrontiers
+PROOF TensorFrontiers.TR10.Stability.every_dimension -> TensorFrontiers.TR10.Stability.first
+PROOF TensorFrontiers.TR10.Stability.every_dimension -> TensorFrontiers.TR10.Stability.Witness.next
+PROOF TensorFrontiers.TR10.Stability.every_dimension -> TensorFrontiers.TR10.Stability.rigid_add
+PROOF TensorFrontiers.TR10.Stability.every_dimension -> TensorFrontiers.TR10.Stability.cancel
+PROOF TensorFrontiers.TR10.Stability.every_dimension -> TensorFrontiers.TR10.Cubic.Normalize.matched
+PROOF TensorFrontiers.TR10.Stability.every_dimension -> TensorFrontiers.TR10.Cubic.Normalize.exclude_collision
+PROOF TensorFrontiers.TR10.Stability.every_dimension -> TensorFrontiers.TR10.Stability.ordinary_add
+PROOF TensorFrontiers.TR10.Stability.every_dimension -> TensorFrontiers.TR10.Stability.concise_of_witness
+PROOF TensorFrontiers.TR10.Stability.every_dimension -> TensorFrontiers.TR10.Cubic.Local.Certificate.no_escape
+PROOF TensorFrontiers.TR10.Stability.every_dimension -> TensorFrontiers.TR10.Cubic.Compress.image
+PROOF TensorFrontiers.TR10.Stability.every_dimension -> TensorFrontiers.TR10.Cubic.Upper.Data.upper
+PROOF TensorFrontiers.TR10.Stability.every_dimension -> TensorFrontiers.TR10.polarize
 PROOF TensorFrontiers.TR10.answer -> TensorFrontiers.TR10.least_rank_gap
 PROOF TensorFrontiers.TR10.answer -> TensorFrontiers.TR10.exact_separation
 PROOF TensorFrontiers.TR10.answer -> TensorFrontiers.TR10.polarize
@@ -248,4 +268,4 @@ PROOF TensorFrontiers.TR10.Concrete.ranks -> TensorFrontiers.TR10.Cubic.Compress
 PROOF TensorFrontiers.TR10.Concrete.ranks -> TensorFrontiers.TR10.Cubic.Instance.counterexample
 PROOF TensorFrontiers.TR10.Concrete.ranks -> TensorFrontiers.TR10.arithmetic_witness
 PROOF TensorFrontiers.TR10.Concrete.ranks -> TensorFrontiers.TR10.polarize
-PASS 201 modules, 9778 declarations, 8562 theorem constants
+PASS 206 modules, 9917 declarations, 8652 theorem constants

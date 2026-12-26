@@ -1,5 +1,5 @@
-Source revision 7e945ff1b9c9e026ce55971f58606236fc601bec
-Cold build, UTC range of completed modules 2026-12-26T10:19:50+00:00 2026-12-26T11:19:32+00:00
+Source revision 1128c7c80bc5118b6e0721d78f4fa7986e14afe5
+Cold build, UTC range of completed modules 2026-12-26T10:19:50+00:00 2026-12-26T12:57:03+00:00
 Compiler options --trust=0 -j1 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false
 Project dependencies were built in this run. External libraries used prebuilt objects.
 Status and time are from the saved successful per-module runs.
@@ -151,6 +151,11 @@ Completion time / exit code / seconds / module / recursive digest
 2026-12-26T11:18:48+00:00  0      8.4  TensorFrontiers.TR10.Entrywise  4440750460c2bb9db48cd99c0c5a4072da6784a6beb25e157b9705bbe1bfb920
 2026-12-26T11:18:55+00:00  0      7.4  TensorFrontiers.TR10.RationalExample  3ef1a5918c7c170849587fffc5f9368b77a16e9e75f2b6cf1d77d46d9656de59
 2026-12-26T11:19:03+00:00  0      7.2  TensorFrontiers.TR10.Concrete  f7b83074fda54468380198b9c4b950ffda147b202b047d003c234d1c3e956e16
+2026-12-26T12:55:53+00:00  0      8.2  TensorFrontiers.TR10.Stability.Basic  48f85f638a6571039c184e39dc715fc632653e26e30c04d4ba2b718a7ecbd956
+2026-12-26T12:56:06+00:00  0     13.2  TensorFrontiers.TR10.Stability.Ordinary  7663689fbc3fa67fde3da2d6314e83e8eff90d2d4a35bcaf2bf3482a8c5dc759
+2026-12-26T12:56:18+00:00  0     11.8  TensorFrontiers.TR10.Stability.Rigid  1a27a4a67051afef7ce96b8a2571790d398b974181147ead2ae2272d3e370b48
+2026-12-26T12:56:30+00:00  0     11.8  TensorFrontiers.TR10.Stability.Cancel  471871e086bf66daaaa0d6ae72bcf0170fc87dd851c1a660b095ff2538cdd23b
+2026-12-26T12:56:40+00:00  0      9.8  TensorFrontiers.TR10.Stability.Every  eda098a0f588ff4979c2173bcd15d9609f89329cb72ce1c760459d1fd840320a
 2026-12-26T10:54:51+00:00  0      9.6  StructureCompetition.RealProjection.Signs  6f7a50c5db324a28765f33e50dadb2697451ce4333eedb3e03d094a985761d9d
 2026-12-26T10:54:59+00:00  0      7.6  StructureCompetition.RealProjection.Interval  97038872585ef214fde34a3e3cb0f854cebec850cb4774f0f3df18940f5f0b5d
 2026-12-26T10:55:07+00:00  0      7.4  StructureCompetition.RealProjection.Cells  ef8a50775e413a1186ba048b3414023278eb42cf2426219fc889f01b55b49d2d
@@ -215,6 +220,6 @@ Completion time / exit code / seconds / module / recursive digest
 2026-12-26T11:05:03+00:00  0      9.6  TensorFrontiers.TR10.HighDegree  5a0f1c38a6055cabc71ca28b3eacfcbbdb63d37c4f78698ef76f9eb184016cdc
 2026-12-26T11:05:12+00:00  0      8.4  TensorFrontiers.TR10.Cubic.Upper  13174c516f59fee2d992042b8ab0264f5075b606bc3a6fd91aaea4ce180f8b03
 2026-12-26T11:05:22+00:00  0     10.6  TensorFrontiers.TR10.Cubic.Upper.Lanes  20808d2c5b0c80b1960a27033dafaecbe659201c1c93b946efbc48e8b6e4447a
-2026-12-26T11:19:23+00:00  0     10.8  TensorFrontiers.TR10  a9c68b9f8f0742a270f87e06323e6fd0f77b182c9d1b889370b1372d313807c4
-2026-12-26T11:19:32+00:00  0      8.4  TensorFrontiers  cb6b6b0f4e17769abb051d123d79d951765a752b7731a4bdc895db87fac21af8
-PASS 201 modules, 13 named axiom checks, 36 required proof dependencies.
+2026-12-26T12:56:51+00:00  0     11.4  TensorFrontiers.TR10  1b2ab372fc298e1f0521ae45f27f922778960d47873c7393c415dc57dd8a0ec4
+2026-12-26T12:57:03+00:00  0     11.6  TensorFrontiers  343d61da1b6a8cc7c71510ea4cca51c82bef59a82d05a29353afc037fd96891c
+PASS 206 modules, 16 named axiom checks, 48 required proof dependencies.

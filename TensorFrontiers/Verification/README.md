@@ -23,6 +23,6 @@ To keep the newly built objects, add `--out /path/to/new-folder` with a fresh di
 
 ## Scope
 
-The imported closure has 201 local modules, including 13 from StructureCompetition. The audit covers 9,778 declarations, including 8,562 theorem constants, 13 named statements and 36 required dependency paths. See the independent [statement review](scope.md) and [proof and certificate review](proof.md).
+The imported closure has 206 local modules including 13 from StructureCompetition. The audit covers 9,917 declarations, 8,652 theorem constants, 16 named statements and 48 required dependency paths. The [statement](scope.md) and [proof and certificate](proof.md) reviews cover the base cubic. The [extension review](stability.md) covers the five new source files. All are independent AI reviews.
 
 The saved logs are evidence of these runs. A reader can reproduce the proof without trusting the logs or the Python checks. The trust base includes the Lean kernel, the three permitted standard axioms and the correspondence between the formal statement and the mathematical question. The supplied source reviews were performed by AI agents. They do not establish human peer review.
