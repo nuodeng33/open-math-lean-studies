@@ -37,6 +37,7 @@ import RankCompetition.NR01.ShadowSeventySix
 import RankCompetition.NR01.TransferDirectionsLower
 import RankCompetition.NR01.ShadowDensity
 import RankCompetition.TR05.FourAll
+import RankCompetition.NR01.ShadowInvisible
 
 /-!
 Research results for the two problem statements. The exact target
