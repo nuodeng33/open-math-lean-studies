@@ -485,6 +485,62 @@ class PhysicalPivots(unittest.TestCase):
             replay.read_packet("Pivots56")
 
 
+class OppositeSigns(unittest.TestCase):
+    def test_realization_in_both_boxes(self):
+        data = replay.read_packet("Box56")[0]
+        self.assertEqual(set(data["parents"]), {"Positive56", "Inverse56", "LowPlane"})
+        self.assertEqual(len(data["sources"]), 119)
+        self.assertEqual(len(data["linked"]), 39)
+        self.assertEqual(len(data["modules"]), 15)
+        self.assertEqual(data["roots"], ["Ch6Upper.Plane56Exact"])
+        for n in ("Pos.realization", "Neg.realization", "Pos.enclosure", "Neg.enclosure",
+                  "Neg.all_columns", "Neg.verified", "Neg.inverse_exists", "both_signs",
+                  "three_coordinates", "all_five", "bounded_high"):
+            self.assertIn("Ch6Upper.Plane56." + n, data["endpoints"])
+        for suffix in ["Matrix", "Certificate", *["Columns"+str(k) for k in range(6)],
+                       *["Defect"+str(k) for k in range(5)]]:
+            self.assertIn("Ch6Upper.Plane56Neg"+suffix, data["objects"])
+
+    def test_negative_box_keeps_the_positive_parent(self):
+        packet = replay.read_packet("Box56")[0]
+        positive = replay.read_packet("Positive56")[0]
+        base = "Ch6Upper.Plane56Positive"
+        self.assertEqual(packet["linked"][base], positive["objects"][base]["object"])
+        self.assertNotIn(base, packet["objects"])
+        self.assertNotEqual(positive["objects"]["Ch6Upper.Plane56PosMatrix"]["object"],
+                            packet["objects"]["Ch6Upper.Plane56NegMatrix"]["object"])
+
+
+class BoundaryAxis(unittest.TestCase):
+    def test_readout(self):
+        data = replay.read_packet("Axis56")[0]
+        self.assertEqual(set(data["parents"]), {"Upper"})
+        self.assertEqual(len(data["sources"]), 85)
+        self.assertEqual(len(data["linked"]), 9)
+        self.assertEqual(len(data["modules"]), 11)
+        self.assertEqual(data["roots"], ["Ch6Upper.Plane56AxisInverse"])
+        for n in ("translated_axis", "original_step", "verified", "kappa", "on_box",
+                  "all_columns", "jacobian", "inverse", "centered_readout"):
+            self.assertIn("Ch6Upper.Plane56.Axis." + n, data["endpoints"])
+        for n in ["Base", "Matrix", "Certificate", *["Columns"+str(k) for k in range(3)],
+                  *["Defect"+str(k) for k in range(3)]]:
+            self.assertIn("Ch6Upper.Plane56Axis" + n, data["objects"])
+
+    def test_changed_seed_and_modified_inverse(self):
+        import axis_witnesses as axis
+        original = replay.HERE / "Lean/Ch6Upper/Plane56AxisMatrix.lean"
+        real = replay.contents
+
+        def corrupt(p):
+            return real(p) + b"-- changed\n" if p == original else real(p)
+
+        with patch.object(replay, "contents", corrupt), self.assertRaises(ValueError):
+            replay.read_packet("Axis56")
+        with patch.object(axis.Path, "read_bytes", return_value=b"56 1 2 3\n"):
+            with self.assertRaises(AssertionError):
+                axis.data(original)
+
+
 class CentralSix(unittest.TestCase):
     def test_final_rows(self):
         p = replay.read_packet("Central06")[0]

@@ -19,7 +19,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [3 · Verified eliminations](WideReceipts/README.md) | The [index](WideReceipts/Index.json) lists completed cases among the six additional systems. Only the recorded claims over the original equations are included. |
 | [3 · Larger certificates](LargeReceipts/README.md) | The [receipt index](LargeReceipts/Index.json) includes the original balanced system 003. Its 147 modules have an independent kernel replay. |
 | [3 · First eleven equations](LinkedEnds/README.md) | Input checks for the reductions of systems 177 and 193 compare the generators with the original coefficients. The two implications for square-zero directions require separate kernel records. |
-| [3 · Partitioned kernel replays](SplitReceipts/README.md) | All five claims for system 177 pass on 84 parts reconstructed from 39 modules. System 238 proves the unit ideal for the eleven original equations of te0300w in characteristic 31. Its 37 source modules were verified in 84 parts and seven independent kernel batches. The [index](SplitReceipts/Index.json) links each completed claim to its replay. |
+| [3 · Partitioned kernel replays](SplitReceipts/README.md) | System 028 proves the unit ideal for nab00 in 141 parts and 12 kernel batches, reconstructed from 58 source modules. All five claims for system 177 pass on 84 parts reconstructed from 39 modules. System 238 proves the unit ideal for the eleven original equations of te0300w in characteristic 31. Its 37 source modules were verified in 84 parts and seven independent kernel batches. The [index](SplitReceipts/Index.json) links each completed claim to its replay. |
 | [3 · Quadratic displacement](Shift/README.md) | The two implications from the eleven normalized residue equations in Section 3.7 |
 | [3 · Ordered samples](Chapter03/Lean/OrderedSample.lean) | Original remainders, signed errors and Jacobian residues, with the parity implication kept conditional |
 | [3 · Constant chart 24](Chapter03/Lean/SecondFiniteConstantNeitherSplit.lean) | Two branches for the printed pair of residual equations in the second reflection |
@@ -254,7 +254,7 @@ Run `python -B MonographV2/replay.py Inverse56` to verify the [six modules and t
 
 The [first branch](Lean/Ch6Upper/Plane56Positive.lean) has an analytic inverse on the entire closed target box of radius $2^{-100}$ in the maximum norm. Each chosen inverse point stays within $2^{-72}$ of the positive dyadic center. The derivative is invertible there, and the inverse obeys the bounds needed for perturbing the two low coefficients. The [general argument](Lean/Ch6Upper/Plane56Bridge.lean) applies the row estimates to the actual 55-variable map. The [certificate](Lean/Ch6Upper/Plane56PosCertificate.lean) checks all 55 rows with their interval derivatives.
 
-Run `python -B MonographV2/replay.py Positive56` to check the [15 modules](Evidence/Positive56/manifest.json). Run `python -B MonographV2/plane_witnesses.py --columns Pos` to reconstruct all 55 positive derivative columns and the preconditioner from the seed. The declaration audit includes 320 entries, 247 theorem entries and 19 named reports. The second sign and the transfer to the degree-56 circuit are separate steps.
+Run `python -B MonographV2/replay.py Positive56` to check the [15 modules](Evidence/Positive56/manifest.json). Run `python -B MonographV2/plane_witnesses.py --columns Pos` to reconstruct all 55 positive derivative columns and the preconditioner from the seed. The declaration audit includes 320 entries, 247 theorem entries and 19 named reports. The [two-sign argument](Lean/Ch6Upper/Plane56Exact.lean) combines this branch and the opposite slope.
 
 ## Chapter 6 · Pivots of the degree-56 program
 
@@ -263,6 +263,18 @@ The [gate history](Lean/Ch6Upper/Plane56History.lean) verifies each input degree
 The [reconstruction](Lean/Ch6Upper/Plane56HeadRows.lean) preserves the monic centered head and recovers the full vector from 55 coefficients. The [derivative theorem](Lean/Ch6Upper/Plane56Output.lean) gives surjectivity of the final coefficient derivative when a differentiable local right inverse is supplied.
 
 Run `python -B MonographV2/replay.py Pivots56` for the [five modules](Evidence/Pivots56/manifest.json). Their declaration audit covers 98 entries including 75 theorem entries and 15 named reports.
+
+## Chapter 6 · Two signs and exact low-degree perturbations
+
+The [negative certificate](Lean/Ch6Upper/Plane56NegCertificate.lean) verifies all 55 derivative columns on the opposite branch. The [two slope ranges](Lean/Ch6Upper/Plane56Ranges.lean) ensure the sign choice works uniformly throughout the target box. The resulting [eight-product program](Lean/Ch6Upper/Plane56Exact.lean) computes every $X^{56}+q$ with $q$ of degree at most five. At a centered monic target whose coefficients of degrees 6 through 54 have absolute value at most $M$, it also suffices that the absolute value of the quartic coefficient exceed $(64(1+2^{100}M))^{52}$.
+
+Run `python -B MonographV2/replay.py Box56` to check the [15 new modules](Evidence/Box56/manifest.json). Run `python -B MonographV2/plane_witnesses.py --all-columns` to recover both integer matrices, all derivative columns and both signed enclosures from the original seeds.
+
+## Chapter 6 · A centered inverse at the degree-55 face
+
+The [original axis point](Lean/Ch6Upper/Plane56AxisReference.lean) gives a centered target in degree 56 after translation. The [local inverse](Lean/Ch6Upper/Plane56AxisInverse.lean) realizes every perturbation of its 55 free coefficients in the closed box of radius $2^{-92}$ using eight products. The parameter box has radius $2^{-68}$ and the parameter at index 23 stays above $1/10$. The certificate subtracts $X^3$ on both sides of the auxiliary equation. The final polynomial has exactly the prescribed coefficients.
+
+Run `python -B MonographV2/axis_witnesses.py` to reconstruct the reference data, 55 columns and 3,025 integer entries of the approximate inverse from the original seed. Run `python -B MonographV2/replay.py Axis56` to check the [eleven Lean modules](Evidence/Axis56/manifest.json) and their dependencies.
 
 ## Chapter 6 · Two planar tests
 
