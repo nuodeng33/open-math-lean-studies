@@ -72,6 +72,23 @@ open Lean
 #print axioms TR03.from_balanced
 #print axioms TR03.pointwise_comparison
 #print axioms TR03.growth_lower_transfer
+#print axioms TR03.Angle.rule_quad
+#print axioms TR03.Angle.project_drop
+#print axioms TR03.Angle.drop_rule_minor
+#print axioms TR03.Angle.drop_rule_layer
+#print axioms TR03.Angle.off_top
+#print axioms TR03.Angle.off_carry
+#print axioms TR03.Angle.two_layers
+#print axioms TR03.Angle.sum_ext
+#print axioms TR03.Angle.overlap
+#print axioms TR03.Angle.shell_le
+#print axioms TR03.Angle.mean_two_bound
+#print axioms TR03.Angle.mean_two_estimate
+#print axioms TR03.simultaneous_rank
+#print axioms TR03.Angle.finite_step
+#print axioms TR03.Angle.telescoping
+#print axioms TR03.Angle.meanSwap_two
+#print axioms TR03.Angle.all_swaps
 
 private def expected : List (Name × List Name) := [
   (``TR03.ratio_lower, [``TR03.dominated_mixed,
@@ -207,7 +224,40 @@ private def expected : List (Name × List Name) := [
   (``TR03.pointwise_comparison, [``TR03.reverse_precision,
     ``TR03.reverse_covariance,
     ``TR03.balanced_reduction]),
-  (``TR03.growth_lower_transfer, [``TR03.pointwise_comparison])]
+  (``TR03.growth_lower_transfer, [``TR03.pointwise_comparison]),
+  (``TR03.Angle.mean_two_estimate, [``TR03.Angle.mean_two_bound,
+    ``TR03.Angle.shell_le,
+    ``TR03.Angle.overlap,
+    ``TR03.Angle.sum_ext,
+    ``TR03.Angle.projection_extension,
+    ``TR03.Angle.count_supersets,
+    ``TR03.Angle.two_layers,
+    ``TR03.Angle.off_carry,
+    ``TR03.Angle.off_top,
+    ``TR03.Angle.drop_rule_layer,
+    ``TR03.Angle.drop_rule_minor,
+    ``TR03.Angle.det_drop,
+    ``TR03.Angle.rule_quad,
+    ``TR03.Angle.signs_four,
+    ``TR03.Cof.layer_bound]),
+  (``TR03.simultaneous_rank, [``TR03.small_rank_shift,
+    ``TR03.layer_carry,
+    ``TR03.Cof.layer_bound,
+    ``TR03.RankTransfer.cap,
+    ``TR03.proper_penalty,
+    ``TR03.menu_all,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover,
+    ``StructureCompetition.exists_attaining_menu,
+    ``TR03.lower_of_private,
+    ``TR03.permute_sets]),
+  (``TR03.Angle.all_swaps, [``TR03.Angle.telescoping,
+    ``TR03.Angle.finite_step,
+    ``TR03.Angle.shell_le,
+    ``TR03.Angle.overlap,
+    ``TR03.Angle.off_carry,
+    ``TR03.Angle.drop_rule_layer,
+    ``TR03.Angle.rule_quad,
+    ``TR03.Cof.mass_positive])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

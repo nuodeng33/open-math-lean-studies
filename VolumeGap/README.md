@@ -37,6 +37,28 @@ $$
 4. [CofStep](Lean/TR03/CofStep.lean) and [CofSum](Lean/TR03/CofSum.lean) optimize a scalar inequality, handling $A_i=0$ separately. Summing with $\sum_i A_i=dF$ and the trace bound on $Q$ rules out $3t>d+2$.
 5. Testing on the vector of ones gives $3L_{d-1}\le N(d+2)L_d$. For projections of rank $m$ on $k+m$ coordinates, [LayerCarry](Lean/TR03/LayerCarry.lean) iterates contraction with the codimension fixed. The result is $3d L_{m-1}\le m(k+d)(d+2)L_m$. [RankTransfer](Lean/TR03/RankTransfer.lean) converts this to a ratio bound on the original positive-spectrum supremum by the scalar perturbation argument above. The resulting [RankBound](Lean/TR03/RankBound.lean) contains `TR03.rank_bound` and `TR03.approaches_three`.
 
+## Exchange of arbitrary size
+
+Let $P$ be a real projection of rank $m\ge 1$ on $m+k$ coordinates, $k\ge1$. Define $p_B=\det(P_{BB})$, $L_j=\sum_{|S|=j}p_S^2$ and the ordered sum
+
+$
+A_h=\frac{(h!)^2}{(mk)^h L_m}
+\sum_{\substack{|B|=|C|=m\\|B\cap C|=m-h}}p_Bp_C .
+$
+
+For $1\le d$ and $h+d\le m+1$, [AllLayers](Lean/TR03/AllLayers.lean) proves
+
+$
+A_h\le\frac{2}{(h+1)(h+2)}
+\left(\frac{k+d+\max(h-1,0)}{k}\frac{d+2}{d}\right)^h .
+$
+
+Here $h$ can be zero. For fixed $h$ choose $d$ growing with $d/k\to 0$ within the allowed range. As both $k,m$ tend to infinity, the first three positive orders have upper limits at most $1/3,1/6,1/10$, respectively. These are bounds on averages. They do not identify a single basis optimal at all orders.
+
+* [Quadrature](Lean/TR03/Quadrature.lean) uses all sign vectors and the coordinate axes in a finite positive fourth-moment formula. [Direction](Lean/TR03/Direction.lean) removes the projection onto a single direction and sums the resulting squared minors. Singular minors and a zero projected direction are treated explicitly.
+* [OffTop](Lean/TR03/OffTop.lean) and [OffCarry](Lean/TR03/OffCarry.lean) deduce $(j+1)(j+3)d L_{m-j-1}\le(m-j)(k+d+j)(d+2)L_{m-j}$ for $0\le j\le m-d$.
+* [Overlap](Lean/TR03/Overlap.lean) proves $p_S=\sum_{B\supseteq S,\ |B|=m}p_B$ for $|S|\le m$. Squaring and summing counts each pair of extensions with multiplicity $\binom{|B\cap C|}{|S|}$. Nonnegativity gives the desired shell bound. The theorem `TR03.Angle.all_swaps` telescopes the adjacent estimates.
+
 ## Reduction at fixed complementary size
 
 For $m=n-k$ and $k\ge m\ge1$, [Balanced.lean](Lean/TR03/Balanced.lean) proves
@@ -93,7 +115,7 @@ The two directions hold at the level of positive spectra with the same constants
 
 In the space of residual vectors with the sup metric, distance to the hyperplane at coordinate $I$ equals that selection's nonnegative loss. [Competition](Lean/TR03/Competition.lean) identifies the optimal error $W_j$ of a menu of at most $j$ selections with the actual minimax residual for that menu size. In particular $W_{\binom nk}=x_k$.
 
-[Private](Lean/TR03/Private.lean) combines this representation with the same spectra used above. Fix any $1<c<3(k+1)/(2(k+2))$ and $A>0$. There is **one positive spectrum** on which
+[SimultaneousRank](Lean/TR03/SimultaneousRank.lean) extends the two-dimensional estimate of [Private](Lean/TR03/Private.lean) to all contraction ranks. Choose $1\le d\le n-k$. Fix any $1<c<3d(k+1)/((k+d)(d+2))$ and $A>0$. There is **one positive spectrum** on which
 
 $$
 c\,W_{\binom nk}<y_k,\qquad
@@ -102,7 +124,7 @@ $$
 
 For each omitted set the adversary can permute the large covariance eigenvalues onto those coordinates. This costs at least $1/t$ for any remaining selection, while the volume average stays bounded. The adversary sees the menu, then chooses one orientation, then the selector picks the best available member. This second comparison concerns restricted menus. It gives no growing lower bound for the original unrestricted ratio.
 
-`TR03.simultaneous_gap` uses finite-menu attainment and the neighborhood cover theorem from the [Lean companion](../StructureCompetition/Lean) of Minrui Xu and Zemao Wang's [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336). The numerical bound `TR03.ratio_lower` has a separate proof. [Audit.lean](Lean/Audit.lean) checks the proof dependencies of both.
+`TR03.simultaneous_rank` and `TR03.simultaneous_gap` use finite-menu attainment and the neighborhood cover theorem from the [Lean companion](../StructureCompetition/Lean) of Minrui Xu and Zemao Wang's [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336). The numerical bounds `TR03.rank_bound` and `TR03.ratio_lower` have separate proofs. [Audit.lean](Lean/Audit.lean) checks the proof dependencies of both comparisons.
 
 ## Verification and attribution
 
@@ -113,6 +135,6 @@ lake exe cache get
 python verify.py --fresh
 ```
 
-Alternatively, supply an existing clean cache of the pinned packages with `--packages PATH`. The verifier uses an empty output directory, `--trust=0`, warning-as-error, an axiom audit, proof dependency checks and kernel replay. The extra `--fresh` step replays the root with all imports from an empty kernel environment. [Machine log](verification.txt) · [AI review of the lower bound](review.md) · [AI review of precision reduction](review-balanced.md) · [AI review of covariance reduction](review-covariance.md) · [AI review of the all-rank estimate](review-cofactor.md) · [AI review of the reverse precision argument](review-reverse-precision.md) · [AI review of the reverse covariance argument](review-reverse-covariance.md).
+Alternatively, supply an existing clean cache of the pinned packages with `--packages PATH`. The verifier uses an empty output directory, `--trust=0`, warning-as-error, an axiom audit, proof dependency checks and kernel replay. The extra `--fresh` step replays the root with all imports from an empty kernel environment. [Machine log](verification.txt) · [AI review of the lower bound](review.md) · [AI review of precision reduction](review-balanced.md) · [AI review of covariance reduction](review-covariance.md) · [AI review of the all-rank estimate](review-cofactor.md) · [AI review of the reverse precision argument](review-reverse-precision.md) · [AI review of the reverse covariance argument](review-reverse-covariance.md) · [AI review of the fourth-moment argument](review-off-top.md) · [AI review of the overlap and menu estimates](review-overlap.md) · [AI review of the general exchange bound](review-all-layers.md).
 
 Research lead · Minrui Xu. OpenAI Codex assisted in the mathematics, Lean proofs, writing and automated review. No external human peer review or historical priority is claimed.
