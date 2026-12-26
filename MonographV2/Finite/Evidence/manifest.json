@@ -1,0 +1,558 @@
+{
+  "lean": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "pins": {
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "plausible": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+    "LeanSearchClient": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+    "importGraph": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+    "proofwidgets": "b73b2425e20b658d63cd5ae2ed30be6348834470",
+    "aesop": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+    "Qq": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+    "batteries": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+    "Cli": "34f029c3662d55f9d83b8231c636030769aaa555"
+  },
+  "flags": [
+    "-j1",
+    "--trust=0",
+    "-DwarningAsError=true",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-R",
+    "."
+  ],
+  "original": "cca8df5b76532e71f2e042c1260a9d079fba1942805f36d10daa663f7c41a425",
+  "cases": [
+    {
+      "index": 235,
+      "group": "reflection_tenth_complete",
+      "name": "te0300b_d",
+      "row_sha256": "57aa1412e7eb8879f18894f6fac7620b3ea30abb88d76a39d19020f74e262b9d",
+      "prime": 31,
+      "variables": [
+        "d",
+        "f",
+        "t",
+        "u",
+        "c",
+        "s",
+        "g",
+        "r",
+        "j"
+      ],
+      "generators": 12,
+      "fuel": 2502,
+      "original_module": "CF235.Original",
+      "endpoint_module": "CF235.Final",
+      "goals": {
+        "1": "MultiplicationBudget.BReflection.System235.sys235_reflection_tenth_complete_te0300b_d_unit_ideal"
+      },
+      "axioms": {
+        "MultiplicationBudget.BReflection.System235.sys235_reflection_tenth_complete_te0300b_d_unit_ideal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  ],
+  "modules": {
+    "BReflection.DenseArithmetic": {
+      "source": "04279bf0b1a5d9649bda490df473e140047b698c44e30599b758ab8877632f0b",
+      "compiled_source": "261541240173995ddca588e582751791da56b33e7f8d3bf7883047a662899766",
+      "final_crlf": true,
+      "object": "a9331a2b10d3a3b922c95f040a73cff3428e46cb627d1ac36f49a5a8d1e17bf0",
+      "imports": [
+        "BReflection.TransferNodeSoundness",
+        "Mathlib.Tactic.Ring"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.Dense.bound_repeated' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.Dense.bound_mask' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.Dense.bound_muladd' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.Dense.dot_muladd' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.Dense.bound_term' depends on axioms: [propext]\n'MultiplicationBudget.BReflection.Dense.dot_term' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "0dc73f5b9fb17701c2256b0c26f725230b019550fd455bc816254a0124573853",
+      "dependencies": {
+        "BReflection.TransferNodeSoundness": "be153009d750f150a1acd901162461ab52b1fa6f517c438892a22cdbc23576b5"
+      }
+    },
+    "BReflection.DenseBridge": {
+      "source": "6be5624b401cd994008f1f6554adfd430d8208cbe318da2d602cee085b460177",
+      "compiled_source": "139d6a109563cde8a3462f7a3b29bd4a3882b2309850dee7bc2fa9e99cb40f73",
+      "final_crlf": true,
+      "object": "5b4d17c133662a7f64ae2273bfdea0d6c6b3d6a6cb7d08817a57a3a6733ebc0e",
+      "imports": [
+        "BReflection.DenseShift"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.Dense.of_node' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "2f021cc72f50aea9bec82e4e39ab830665d890c1649e6690ba7b0f36959a40d9",
+      "dependencies": {
+        "BReflection.DenseShift": "17bd84a59cdd4afdf534f9d858aceff839483718fcfc443525c8631911fe0d6b"
+      }
+    },
+    "BReflection.DenseLinear": {
+      "source": "b2659ff4e71da29afefa01bcdba37a37a8eb99db02b1f8dad49e52025aae8a83",
+      "compiled_source": "d409fcc38f65df00c90be52e82ea8a10cb347243f73934adc22e99e8b3544d76",
+      "final_crlf": true,
+      "object": "aa1d102dec7a92870a89fbd96cfd835215e85466e43752152da9fd69fb5a343b",
+      "imports": [
+        "BReflection.DenseArithmetic"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.Dense.validate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.Dense.add' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.Dense.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.Dense.pack_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.Dense.original' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.Dense.recover' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "9a86a555b3db6c0171bd40a8fe55fa35a0e01752295a5890f1d957b31155be85",
+      "dependencies": {
+        "BReflection.DenseArithmetic": "a9331a2b10d3a3b922c95f040a73cff3428e46cb627d1ac36f49a5a8d1e17bf0"
+      }
+    },
+    "BReflection.DenseShift": {
+      "source": "39924baec8bf7935546ebdae9b296bbd182405849375f0b71a6a67da39696fea",
+      "compiled_source": "c4594b0ee3239a277fa16262c2e84079845ccb8e5f5f073f8012edfb923103f5",
+      "final_crlf": true,
+      "object": "17bd84a59cdd4afdf534f9d858aceff839483718fcfc443525c8631911fe0d6b",
+      "imports": [
+        "BReflection.DenseLinear"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.Dense.transfer_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.Dense.shift' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "2e0699ffac41435bd593160e57f3d464e8002694b5a56895a863c4bbe9680107",
+      "dependencies": {
+        "BReflection.DenseLinear": "aa1d102dec7a92870a89fbd96cfd835215e85466e43752152da9fd69fb5a343b"
+      }
+    },
+    "BReflection.TransferChunk": {
+      "source": "a160fe2384371d05f6da0038373811d0c8be991a60cfb073ec6aba9298305e93",
+      "compiled_source": "a160fe2384371d05f6da0038373811d0c8be991a60cfb073ec6aba9298305e93",
+      "final_crlf": false,
+      "object": "39d88d874fb050935030204f4adf85ec283986581a66578e0be7ca593ed0bd93",
+      "imports": [
+        "BReflection.TransferSoundness"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.runDAGSteps_append' depends on axioms: [propext, Classical.choice]\n",
+      "elaboration": "53d04a930dfba00e52b4090a7e3cf829ff149a820011b00fb6f88bf5ca9eea64",
+      "dependencies": {
+        "BReflection.TransferSoundness": "e80dc695056f56243f67716c1cdd93ab7f654fc0cfc4b2fe47b08c24c423fa2e"
+      }
+    },
+    "BReflection.TransferChunkSoundness": {
+      "source": "ebc5020c6cd40c7656c904933821d2bbfe1521424fb1444ee66a2f7f7f069d45",
+      "compiled_source": "ebc5020c6cd40c7656c904933821d2bbfe1521424fb1444ee66a2f7f7f069d45",
+      "final_crlf": false,
+      "object": "5d73db3c507c76a05600142dc200bbf322690b1ee45c41405339e7f8110af123",
+      "imports": [
+        "BReflection.TransferChunk"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.segmented_vars_mem_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.segmented_one_mem_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "2d40eedd98cd3bfa4b36532242f737ac9d51a7917bf42318d16f7f6132a1de4d",
+      "dependencies": {
+        "BReflection.TransferChunk": "39d88d874fb050935030204f4adf85ec283986581a66578e0be7ca593ed0bd93"
+      }
+    },
+    "BReflection.TransferNodeSoundness": {
+      "source": "5da912b7b30b0c8cd45d2de8f512c91dc7de57983f12612f3ce76aae2bdcc9a6",
+      "compiled_source": "d13eddcbf83d742d1c4b0b40efd54a944b11396743cca0585781950b3bdd4f4d",
+      "final_crlf": true,
+      "object": "be153009d750f150a1acd901162461ab52b1fa6f517c438892a22cdbc23576b5",
+      "imports": [
+        "BReflection.TransferChunkSoundness"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.node_orig' depends on axioms: [propext]\n'MultiplicationBudget.BReflection.nodes_sound' depends on axioms: [propext, Quot.sound]\n'MultiplicationBudget.BReflection.node_compact' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "d109828752852bd222aa54dc54beab277b683a8eb76f9bedfe338cf98180daa8",
+      "dependencies": {
+        "BReflection.TransferChunkSoundness": "5d73db3c507c76a05600142dc200bbf322690b1ee45c41405339e7f8110af123"
+      }
+    },
+    "BReflection.TransferSoundness": {
+      "source": "3be62d7a5711fd730e06bd26484cd73392321cbd5accc72f91965808cad4f8f7",
+      "compiled_source": "3be62d7a5711fd730e06bd26484cd73392321cbd5accc72f91965808cad4f8f7",
+      "final_crlf": false,
+      "object": "e80dc695056f56243f67716c1cdd93ab7f654fc0cfc4b2fe47b08c24c423fa2e",
+      "imports": [
+        "Mathlib.Algebra.MvPolynomial.Basic",
+        "Mathlib.Algebra.MvPolynomial.Eval",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.RingTheory.Ideal.Quotient.Operations"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {}
+    },
+    "CF235.Block0000": {
+      "source": "1a6015e5417f3bcc6db9a5be6083f04a76ccb52a692db7f3e0d2767996b68883",
+      "compiled_source": "1a6015e5417f3bcc6db9a5be6083f04a76ccb52a692db7f3e0d2767996b68883",
+      "final_crlf": false,
+      "object": "453c68b6112a4526ed471cdfd057ca33dbd56c1461b3afa5a2afcf1099b97acb",
+      "imports": [
+        "CF235.Original"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF235.Original": "e87816e6a3e47b81613eb00925409d8560c159e9cbf2e5e939ff318181ffea3b"
+      }
+    },
+    "CF235.Block0001": {
+      "source": "24b4fa1ba636e7597373ec875068970a9f1b07449a5a39ae9fba5fd7e6fd8171",
+      "compiled_source": "24b4fa1ba636e7597373ec875068970a9f1b07449a5a39ae9fba5fd7e6fd8171",
+      "final_crlf": false,
+      "object": "67c47c9d76a7445f6b2535708368aed9022e9591441892806d61125109ffefe6",
+      "imports": [
+        "CF235.Block0000"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF235.Block0000": "453c68b6112a4526ed471cdfd057ca33dbd56c1461b3afa5a2afcf1099b97acb"
+      }
+    },
+    "CF235.Block0002": {
+      "source": "88582667ee6c37ae7fe3e1a7b7338efcf26b8186af9902b0905d3f779f196445",
+      "compiled_source": "88582667ee6c37ae7fe3e1a7b7338efcf26b8186af9902b0905d3f779f196445",
+      "final_crlf": false,
+      "object": "4b0027543d45ee8507e66c7639dc4a043c85f8e970df345ebaf0f8102a70903a",
+      "imports": [
+        "CF235.Block0001"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF235.Block0001": "67c47c9d76a7445f6b2535708368aed9022e9591441892806d61125109ffefe6"
+      }
+    },
+    "CF235.Block0003": {
+      "source": "ca82cacb699af852b07735ac646f340799293040f06387b11a34764dfc81abb2",
+      "compiled_source": "ca82cacb699af852b07735ac646f340799293040f06387b11a34764dfc81abb2",
+      "final_crlf": false,
+      "object": "5f3ce5aceba53a858769a695bfda8980d832d1b62c642f75bd5bc3fcc24f2fbc",
+      "imports": [
+        "CF235.Block0002"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF235.Block0002": "4b0027543d45ee8507e66c7639dc4a043c85f8e970df345ebaf0f8102a70903a"
+      }
+    },
+    "CF235.Block0004": {
+      "source": "d3aeb9943cdfc0cc7fcc331f8c77883fa5f04ad2a5da9283919b6d753e176046",
+      "compiled_source": "d3aeb9943cdfc0cc7fcc331f8c77883fa5f04ad2a5da9283919b6d753e176046",
+      "final_crlf": false,
+      "object": "014015f1fc0605d4b791900dcca2e088db32803f8b23a2393a8ab353fbaaea33",
+      "imports": [
+        "CF235.Block0003"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF235.Block0003": "5f3ce5aceba53a858769a695bfda8980d832d1b62c642f75bd5bc3fcc24f2fbc"
+      }
+    },
+    "CF235.Block0005": {
+      "source": "4a44ecb1c72a08b218f307f6ee400bc367c20e3671c427bc90b8c1fa0809b50d",
+      "compiled_source": "4a44ecb1c72a08b218f307f6ee400bc367c20e3671c427bc90b8c1fa0809b50d",
+      "final_crlf": false,
+      "object": "e710c5e7881025c956aac6d489ad8bbd418a95ccd51ffc30a2bf0a3db379f168",
+      "imports": [
+        "CF235.Block0004"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF235.Block0004": "014015f1fc0605d4b791900dcca2e088db32803f8b23a2393a8ab353fbaaea33"
+      }
+    },
+    "CF235.Block0006": {
+      "source": "fcb5d527709b7d44aee4d9139a0c60453079b8e314cf54952d386657fd3f7a5f",
+      "compiled_source": "fcb5d527709b7d44aee4d9139a0c60453079b8e314cf54952d386657fd3f7a5f",
+      "final_crlf": false,
+      "object": "906fb23168aa51025118f06deb952eab4155458a88faf495f0ef609fb4cc3311",
+      "imports": [
+        "CF235.Block0005"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF235.Block0005": "e710c5e7881025c956aac6d489ad8bbd418a95ccd51ffc30a2bf0a3db379f168"
+      }
+    },
+    "CF235.Block0007": {
+      "source": "8e7824bb3a9d235cf1135ebef7921286f9ab21412305af5206cbf1fa6f4f44e2",
+      "compiled_source": "8e7824bb3a9d235cf1135ebef7921286f9ab21412305af5206cbf1fa6f4f44e2",
+      "final_crlf": false,
+      "object": "e6d474f3f57c96a409a3c3953e9d0cb8b4dc4077139a9ed52553aae28f76d295",
+      "imports": [
+        "CF235.Block0006"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF235.Block0006": "906fb23168aa51025118f06deb952eab4155458a88faf495f0ef609fb4cc3311"
+      }
+    },
+    "CF235.Block0008": {
+      "source": "6eca0cf2f698c0e9c675ee36cec62373a4630a4db4d5910dad9c198a85df473e",
+      "compiled_source": "6eca0cf2f698c0e9c675ee36cec62373a4630a4db4d5910dad9c198a85df473e",
+      "final_crlf": false,
+      "object": "c5f1f4ccec7b9cca940b4f905d583290a173cd2a77d92256d2e5eee68fc03295",
+      "imports": [
+        "CF235.Block0007"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF235.Block0007": "e6d474f3f57c96a409a3c3953e9d0cb8b4dc4077139a9ed52553aae28f76d295"
+      }
+    },
+    "CF235.Block0009": {
+      "source": "5c806d89d780899cec84a208b9fbe1489099f8ba05e56a2fb92ab858213361c7",
+      "compiled_source": "5c806d89d780899cec84a208b9fbe1489099f8ba05e56a2fb92ab858213361c7",
+      "final_crlf": false,
+      "object": "d33493cdc9a366d83ed877e67485ce24fa5d29364238d020a0fd024945cfc817",
+      "imports": [
+        "CF235.Block0008"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF235.Block0008": "c5f1f4ccec7b9cca940b4f905d583290a173cd2a77d92256d2e5eee68fc03295"
+      }
+    },
+    "CF235.Block0010": {
+      "source": "160c88529daf16a64254276aa3ca6cf063cc77ad521720a6d1a109438665783e",
+      "compiled_source": "160c88529daf16a64254276aa3ca6cf063cc77ad521720a6d1a109438665783e",
+      "final_crlf": false,
+      "object": "4189e57c7016e1d6eaeff36d41899c696fec7ce46bea1be1a05447bf426328a1",
+      "imports": [
+        "CF235.Block0009"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF235.Block0009": "d33493cdc9a366d83ed877e67485ce24fa5d29364238d020a0fd024945cfc817"
+      }
+    },
+    "CF235.Block0011": {
+      "source": "ecb6258871e82246fe6f0d432c9f9b2675f474700f04648e64046ef063c0511e",
+      "compiled_source": "ecb6258871e82246fe6f0d432c9f9b2675f474700f04648e64046ef063c0511e",
+      "final_crlf": false,
+      "object": "7c8824213f5e0fbd506e4d20de5a5bcb9614b5264ec0bf4c2fc266a604c2297c",
+      "imports": [
+        "CF235.Block0010"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF235.Block0010": "4189e57c7016e1d6eaeff36d41899c696fec7ce46bea1be1a05447bf426328a1"
+      }
+    },
+    "CF235.Block0012": {
+      "source": "d69e109701436dcf1bdd83d62d256dcfcfaff19d5afc249fe91faf101daad1e8",
+      "compiled_source": "d69e109701436dcf1bdd83d62d256dcfcfaff19d5afc249fe91faf101daad1e8",
+      "final_crlf": false,
+      "object": "5dc3bfbcfb06ea7ef8c6add7faa0c1e347069c4020470ef241ba409b97e9ddc4",
+      "imports": [
+        "CF235.Block0011"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF235.Block0011": "7c8824213f5e0fbd506e4d20de5a5bcb9614b5264ec0bf4c2fc266a604c2297c"
+      }
+    },
+    "CF235.Block0013": {
+      "source": "d891c562dffb2867d8fcbdef548013bd183f198af3ae85ff2664e26450ebd084",
+      "compiled_source": "d891c562dffb2867d8fcbdef548013bd183f198af3ae85ff2664e26450ebd084",
+      "final_crlf": false,
+      "object": "2f83767f0074f77e3e43a369467066ba5c80f6a6c16b1f6973922b6f9f698054",
+      "imports": [
+        "CF235.Block0012"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF235.Block0012": "5dc3bfbcfb06ea7ef8c6add7faa0c1e347069c4020470ef241ba409b97e9ddc4"
+      }
+    },
+    "CF235.Block0014": {
+      "source": "ae4da4fae20237bceb19ae5a7ca20e73bb089f6f3d8b1b913f7eb2a74f7b2b43",
+      "compiled_source": "ae4da4fae20237bceb19ae5a7ca20e73bb089f6f3d8b1b913f7eb2a74f7b2b43",
+      "final_crlf": false,
+      "object": "fe536c16a60402bc9dffc1fb9f225248aad09babffb1e352b73ab958aa9c2695",
+      "imports": [
+        "CF235.Block0013"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF235.Block0013": "2f83767f0074f77e3e43a369467066ba5c80f6a6c16b1f6973922b6f9f698054"
+      }
+    },
+    "CF235.Block0015": {
+      "source": "fa1cff1b5a4c85023f7c3772ca46790de5d954ab92f7a6b403b6a7147a230bb0",
+      "compiled_source": "fa1cff1b5a4c85023f7c3772ca46790de5d954ab92f7a6b403b6a7147a230bb0",
+      "final_crlf": false,
+      "object": "49be16397b1b1860b689f7b1378e10e2afaa40fae7e63689ba515e07e013adf7",
+      "imports": [
+        "CF235.Block0014"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF235.Block0014": "fe536c16a60402bc9dffc1fb9f225248aad09babffb1e352b73ab958aa9c2695"
+      }
+    },
+    "CF235.Block0016": {
+      "source": "ad82032103301397a08555c3f8b967cd351bc9e98943cdbc99ec4af02d0fe02b",
+      "compiled_source": "ad82032103301397a08555c3f8b967cd351bc9e98943cdbc99ec4af02d0fe02b",
+      "final_crlf": false,
+      "object": "de0748c9495a885716fb4fdf6ffcb53ad27583834485ec25182f1f7a70715d95",
+      "imports": [
+        "CF235.Block0015"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF235.Block0015": "49be16397b1b1860b689f7b1378e10e2afaa40fae7e63689ba515e07e013adf7"
+      }
+    },
+    "CF235.Final": {
+      "source": "e54d227c9ec505e685a14069b21b298cfe7e65d8460bf501e6c76efaf52c8b6e",
+      "compiled_source": "e54d227c9ec505e685a14069b21b298cfe7e65d8460bf501e6c76efaf52c8b6e",
+      "final_crlf": false,
+      "object": "237ff2c30f742d6500b9326c68a3f52fe3a14304b60f63630e227a861d183466",
+      "imports": [
+        "CF235.Block0016"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.System235.sys235_reflection_tenth_complete_te0300b_d_unit_ideal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "677eac4c154e1b49aa37877f8bab7a88bf77a5310de5ae9089c0076ad04e43e8",
+      "dependencies": {
+        "CF235.Block0016": "de0748c9495a885716fb4fdf6ffcb53ad27583834485ec25182f1f7a70715d95"
+      }
+    },
+    "CF235.Original": {
+      "source": "7a94e45a75a97b4bf9f9463c92bf6d26af8932dc536c8ca54b09ea125f1fb3cc",
+      "compiled_source": "7a94e45a75a97b4bf9f9463c92bf6d26af8932dc536c8ca54b09ea125f1fb3cc",
+      "final_crlf": false,
+      "object": "e87816e6a3e47b81613eb00925409d8560c159e9cbf2e5e939ff318181ffea3b",
+      "imports": [
+        "BReflection.DenseShift"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "BReflection.DenseShift": "17bd84a59cdd4afdf534f9d858aceff839483718fcfc443525c8631911fe0d6b"
+      }
+    }
+  },
+  "checks": {
+    "TransferCommon": {
+      "log": "61c436e62eca1a9e6f1f8a38e6f7248401f1f54f0e8647299522c0a1c2993d47",
+      "exit": 0,
+      "objects": {
+        "BReflection.TransferSoundness": "e80dc695056f56243f67716c1cdd93ab7f654fc0cfc4b2fe47b08c24c423fa2e",
+        "BReflection.TransferNodeSoundness": "be153009d750f150a1acd901162461ab52b1fa6f517c438892a22cdbc23576b5",
+        "BReflection.TransferChunkSoundness": "5d73db3c507c76a05600142dc200bbf322690b1ee45c41405339e7f8110af123",
+        "BReflection.TransferChunk": "39d88d874fb050935030204f4adf85ec283986581a66578e0be7ca593ed0bd93"
+      }
+    },
+    "Dense": {
+      "log": "b871d0e6146dcb9aa14caeedb6b531fc2bd2b0548c0783041cc4c90175914916",
+      "exit": 0,
+      "objects": {
+        "BReflection.DenseShift": "17bd84a59cdd4afdf534f9d858aceff839483718fcfc443525c8631911fe0d6b",
+        "BReflection.DenseLinear": "aa1d102dec7a92870a89fbd96cfd835215e85466e43752152da9fd69fb5a343b",
+        "BReflection.DenseBridge": "5b4d17c133662a7f64ae2273bfdea0d6c6b3d6a6cb7d08817a57a3a6733ebc0e",
+        "BReflection.DenseArithmetic": "a9331a2b10d3a3b922c95f040a73cff3428e46cb627d1ac36f49a5a8d1e17bf0"
+      }
+    },
+    "CF235": {
+      "log": "ddfd2d4935c803597af12a2398e8d57604532feac65c77c544d2452c25e161d6",
+      "exit": 0,
+      "objects": {
+        "CF235.Original": "e87816e6a3e47b81613eb00925409d8560c159e9cbf2e5e939ff318181ffea3b",
+        "CF235.Final": "237ff2c30f742d6500b9326c68a3f52fe3a14304b60f63630e227a861d183466",
+        "CF235.Block0016": "de0748c9495a885716fb4fdf6ffcb53ad27583834485ec25182f1f7a70715d95",
+        "CF235.Block0015": "49be16397b1b1860b689f7b1378e10e2afaa40fae7e63689ba515e07e013adf7",
+        "CF235.Block0014": "fe536c16a60402bc9dffc1fb9f225248aad09babffb1e352b73ab958aa9c2695",
+        "CF235.Block0013": "2f83767f0074f77e3e43a369467066ba5c80f6a6c16b1f6973922b6f9f698054",
+        "CF235.Block0012": "5dc3bfbcfb06ea7ef8c6add7faa0c1e347069c4020470ef241ba409b97e9ddc4",
+        "CF235.Block0011": "7c8824213f5e0fbd506e4d20de5a5bcb9614b5264ec0bf4c2fc266a604c2297c",
+        "CF235.Block0010": "4189e57c7016e1d6eaeff36d41899c696fec7ce46bea1be1a05447bf426328a1",
+        "CF235.Block0009": "d33493cdc9a366d83ed877e67485ce24fa5d29364238d020a0fd024945cfc817",
+        "CF235.Block0008": "c5f1f4ccec7b9cca940b4f905d583290a173cd2a77d92256d2e5eee68fc03295",
+        "CF235.Block0007": "e6d474f3f57c96a409a3c3953e9d0cb8b4dc4077139a9ed52553aae28f76d295",
+        "CF235.Block0006": "906fb23168aa51025118f06deb952eab4155458a88faf495f0ef609fb4cc3311",
+        "CF235.Block0005": "e710c5e7881025c956aac6d489ad8bbd418a95ccd51ffc30a2bf0a3db379f168",
+        "CF235.Block0004": "014015f1fc0605d4b791900dcca2e088db32803f8b23a2393a8ab353fbaaea33",
+        "CF235.Block0003": "5f3ce5aceba53a858769a695bfda8980d832d1b62c642f75bd5bc3fcc24f2fbc",
+        "CF235.Block0002": "4b0027543d45ee8507e66c7639dc4a043c85f8e970df345ebaf0f8102a70903a",
+        "CF235.Block0001": "67c47c9d76a7445f6b2535708368aed9022e9591441892806d61125109ffefe6",
+        "CF235.Block0000": "453c68b6112a4526ed471cdfd057ca33dbd56c1461b3afa5a2afcf1099b97acb"
+      }
+    }
+  },
+  "audits": {
+    "Dense": {
+      "source": "0331714c25a46d0ed8a719497094e1ad4ea6a9d4239fc6b322ee23c8bcef50d5",
+      "log": "29eb909372b86eddcac95e4e1b48fea32982cd218102399e0fa03890527a0695",
+      "exit": 0,
+      "counts": {
+        "BReflection.TransferSoundness": 223,
+        "BReflection.TransferChunk": 4,
+        "BReflection.TransferChunkSoundness": 8,
+        "BReflection.TransferNodeSoundness": 4,
+        "BReflection.DenseArithmetic": 40,
+        "BReflection.DenseLinear": 59,
+        "BReflection.DenseShift": 21,
+        "BReflection.DenseBridge": 1
+      }
+    },
+    "CF235": {
+      "source": "2fa498725d958ed2c057588902f8f45d479e0cea77c6ccbba2ec745fc8f3b708",
+      "log": "93c70dff70c7b0c782cea2d48b67335b109a448ad5a2382f1b8523fdabdd3fa5",
+      "exit": 0,
+      "counts": {
+        "CF235.Original": 78,
+        "CF235.Block0000": 1191,
+        "CF235.Block0001": 768,
+        "CF235.Block0002": 630,
+        "CF235.Block0003": 669,
+        "CF235.Block0004": 447,
+        "CF235.Block0005": 381,
+        "CF235.Block0006": 291,
+        "CF235.Block0007": 363,
+        "CF235.Block0008": 411,
+        "CF235.Block0009": 240,
+        "CF235.Block0010": 195,
+        "CF235.Block0011": 219,
+        "CF235.Block0012": 252,
+        "CF235.Block0013": 315,
+        "CF235.Block0014": 315,
+        "CF235.Block0015": 315,
+        "CF235.Block0016": 45,
+        "CF235.Final": 5
+      }
+    }
+  }
+}

@@ -2,6 +2,16 @@
 
 This directory contains incremental proof checkpoints for the [first edition](https://doi.org/10.5281/zenodo.25578336). The second edition remains in preparation. These checkpoints share the pinned sources in [Monograph](../Monograph) and [StructureCompetition/Lean](../StructureCompetition/Lean).
 
+## Evidence by chapter
+
+| Chapter | Scope |
+| --- | --- |
+| [3 · Finite fields](Finite/README.md) | System 235 over the field of 31 elements, using the original twelve generators |
+| [4 · Joint density](Chapter04/README.md) | Real chart closures, worst errors on the same unit sphere, the projection comparison and Taylor limits |
+| [6 · Typical costs](Lean/Ch6Upper/TypicalCostActual.lean) | Proposition 6.2 and the general step for Proposition 6.7 |
+
+From the repository root, run `python -B MonographV2/check_all.py --test` to check the saved evidence and the rejection tests. Each chapter describes its separate clean-build command. Module and declaration counts measure the checked implementation. They do not measure the proportion of the book proved.
+
 ## Chapter 6 · Typical costs
 
 The packet follows the target space in the book. A vector belongs to this space exactly when its leading coordinate is nonzero. The cost uses actual real programs, and a gap is the complement of the closure of the entire budget image in that space.
@@ -15,7 +25,7 @@ The packet follows the target space in the book. A vector belongs to this space 
 
 The three applications at degrees 32, 44 and 56 require their own construction and boundary proofs. The indicator of an open gap stays symbolic. No exact value for the gap-free degree at budget 6, 7 or 8 follows from this checkpoint.
 
-## Evidence
+### Evidence for typical costs
 
 The [manifest](Evidence/Typical/manifest.json) covers 113 project sources. The seven modules in this packet have strict elaboration and independent kernel evidence. Four archived replays match both the source and the locally rebuilt main object byte for byte. The other three have local replays. [Inspect.lean](Evidence/Typical/Inspect.lean) checks the axioms of all 199 declarations, including private ones. The 138 theorem constants include generated declarations. Six selected statements also have explicit axiom reports.
 

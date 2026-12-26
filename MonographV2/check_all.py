@@ -1,0 +1,23 @@
+"""Check the saved evidence for all integrated packets from any directory."""
+from pathlib import Path
+import argparse
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parent
+PACKETS = (ROOT / "Finite", ROOT / "Chapter04", ROOT)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--test", action="store_true", help="also exercise rejection of invalid evidence")
+    args = p.parse_args()
+    for path in PACKETS:
+        for script in (["replay.py", "test_replay.py"] if args.test else ["replay.py"]):
+            print(f"Running {(path / script).relative_to(ROOT)}", flush=True)
+            subprocess.run([sys.executable, "-B", str(path / script)], cwd=path, check=True)
+    print("All selected evidence checks passed.")
+
+
+if __name__ == "__main__":
+    main()
