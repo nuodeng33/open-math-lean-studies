@@ -31,6 +31,7 @@ import RankCompetition.NR01.ShadowOneTwelve
 import RankCompetition.TR05.AxisRange
 import RankCompetition.NR01.ShadowComplementary
 import RankCompetition.NR01.TransferOrthogonal
+import RankCompetition.NR01.ShadowLinear
 
 /-!
 Research results for the two problem statements. The exact target
