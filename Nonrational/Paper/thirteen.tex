@@ -1,0 +1,1022 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[left=28mm,right=28mm,top=28mm,bottom=28mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,array}
+\usepackage[expansion=false,protrusion=true]{microtype}
+\usepackage{xcolor,fancyhdr,fancyvrb}
+\definecolor{ink}{RGB}{26,54,78}
+\definecolor{link}{RGB}{20,78,104}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+  bookmarksnumbered=true,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Thirteen vertices suffice for a nonrational four-polytope},
+  pdfauthor={Minrui Xu},pdfsubject={Realization fields, positive supports and minimum rank}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape A nonrational four-polytope with thirteen vertices}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.3em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=8000
+\widowpenalty=8000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\xc}{\operatorname{xc}}
+\newcommand{\pc}{\operatorname{pc}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nnr}{\operatorname{rank}_{+}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\ones}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Id}{\mathrm{id}}
+\newcommand{\hstrut}{\rule{0pt}{2.6ex}}
+\newcommand{\cp}{\mathcal P}
+\newcommand{\cs}{\mathcal S}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\Blocks}{\mathcal B}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\linkdoi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\paperid}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Lean}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\repo}{https://github.com/nuodeng33/open-math-lean-studies/tree/2a292e587def655297daa2bdd963293af6dc81b3/Nonrational}
+\title{\color{ink}\bfseries Thirteen vertices suffice for a\\
+nonrational four-polytope}
+\author{Minrui Xu\\{\small\href{https://orcid.org/0009-0004-9123-7093}{ORCID 0009-0004-9123-7093}}}
+\date{Preprint, version 1, 27 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a four-polytope with thirteen vertices whose
+combinatorial type is realizable over a subfield $K$ of the reals
+exactly when $\sqrt5\in K$. With the known lower bound this leaves
+eleven, twelve and thirteen as the possible minima. A second
+construction has fourteen vertices. Seven implications between
+linear vanishing conditions force a positive ratio $x$ to satisfy
+$x^2+x=1$. One auxiliary label can be identified with an existing
+vertex while preserving all seven implications. For both incidence
+tables the minimum ordinary rank of a nonnegative matrix with
+the prescribed support is five over fields containing $\sqrt5$
+and six otherwise. A rational factorization in dimension five can
+satisfy all but one incidence and make the exceptional entry
+arbitrarily small. For binary supports, two labellings of a single
+rational vertex set suffice to cover every prescribed row.
+The geometric, arithmetic and menu results are formalized in Lean.
+\end{abstract}
+
+
+\section{Realization fields in dimension four}
+
+A four-polytope is \emph{realizable over} a subfield $K\subseteq\R$
+if a polytope in $\R^4$ with the same face poset has vertices in
+$K^4$. This convention also covers realizations in larger ambient
+spaces. The length of a maximal face chain fixes the affine
+dimension at four. By a nonzero minor, four coordinate projections
+restrict jointly to an affine isomorphism on that affine hull,
+preserving membership of the coordinates in $K$. A type is \emph{nonrational} when
+it has no realization over $\Q$. The property concerns the entire
+combinatorial type. There are no prescribed lengths or angles.
+
+\begin{theorem}\label{th:main}
+For $n=13$ and for $n=14$ there is a full-dimensional polytope
+$P_n\subseteq\R^4$ with exactly $n$ vertices such that, simultaneously
+for all subfields $K\subseteq\R$,
+\[
+             P_n\text{ is realizable over }K
+                        \quad\Longleftrightarrow\quad \sqrt5\in K .
+\]
+\end{theorem}
+
+Firsching \cite[Question 4]{Firsching} asks for the least vertex
+count $N$ of a nonrational four-polytope. Earlier work includes the
+construction of Richter-Gebert \cite{RG} with 33 vertices. In two
+recent papers, Folkerts proved rationality through ten vertices
+\cite{Fsmall} and constructed a nonrational example with fifteen
+vertices \cite{Ffifteen}. Together with the former result,
+Theorem~\ref{th:main} gives
+\[
+                            11\le N\le 13 .
+\]
+In the formulation of \cite{FC}, this resolves the upper variant
+asking for at most fourteen vertices. Whether eleven or twelve
+vertices suffice remains open in this work.
+
+Our starting point is the golden-ratio incidence phenomenon of
+Perles \cite{Grunbaum,Solymosi} and its recovery by projection
+in the constructions of Folkerts \cite{Fsmall,Ffifteen}. We
+extract one ratio from the values of two supporting forms on
+two vertices. Seven incidences on two-dimensional faces give
+enough equations to determine it. The key economy is that one
+vanishing relation can be obtained with an auxiliary vertex
+already needed elsewhere. The proof below works directly in five
+homogeneous coordinates. Supporting forms in the field obstruction
+may have arbitrary real coefficients.
+
+
+The last part of the paper examines just the support information
+retained by these arguments. It relates the minimum rank of
+a nonnegative matrix with given support to the minimum number
+of labelled point configurations needed to produce the rows.
+This comparison uses the finite-strategy errors of Xu and Wang
+\cite[Chapter 7]{XW}. It also exhibits a difference between testing
+an exact zero and approximating a real slack.
+
+\section{Two finite incidence tables}\label{sec:tables}
+
+Use the following ordered sets of labels, numbered from zero within
+each list.
+\[
+  \mathcal I_{13}=(X,Y,Z,A,B,C,D,E,F,z,U,V,W),\quad
+  \mathcal I_{14}=(X,Y,Z,A,B,C,D,E,F,z,d,U,V,W).
+\]
+Upper- and lower-case letters denote distinct labels.
+For each $n$, the sets $J_f$ in Table~\ref{tab:faces} prescribe the
+vertices on selected supporting hyperplanes. The other entries must
+lie strictly on the positive side. More precisely a \emph{model}
+consists of vectors $p_i\in\R^5$ and real linear forms $l_f$ on
+$\R^5$ satisfying
+\begin{equation}\label{eq:table}
+ l_f(p_i)=0 \quad (i\in J_f),\qquad
+ l_f(p_i)>0 \quad (i\notin J_f).
+\end{equation}
+Relabelling a realization will always be allowed. The labels record
+the incidences that must be recovered after any such relabelling.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{11pt}
+\begin{tabular}{@{}rll@{\qquad}rll@{}}
+\toprule
+$f$ & $J_f$ at 13 & $J_f$ at 14 & $f$ & $J_f$ at 13 & $J_f$ at 14\\
+\midrule
+0 & $ZEzUVW$ & $XYABEU$ & 11 & $XYADV$ & $YCzdV$\\
+1 & $ZBDzUV$ & $XYACDd$ & 12 & $XYCE$ & $YDEdUV$\\
+2 & $YDEUV$ & $XYCE$ & 13 & $XYCzV$ & $ZADFz$\\
+3 & $ZBFUW$ & $XZAFz$ & 14 & $XZAFz$ & $ZBDF$\\
+4 & $ABDF$ & $XZCFW$ & 15 & $XZCFW$ & $ZBDzdUV$\\
+5 & $CEFUW$ & $XZCzW$ & 16 & $XZCzW$ & $ZBFUW$\\
+6 & $CEzW$ & $XABF$ & 17 & $YABDU$ & $ZEzUVW$\\
+7 & $XABF$ & $XACDzd$ & 18 & $YCEzV$ & $ABDF$\\
+8 & $XADzV$ & $XBCEFU$ & 19 & $ZADFz$ & $CEFUW$\\
+9 & $XBCEFU$ & $YABDU$ & 20 & $ZBDF$ & --\\
+10 & $XYABEU$ & $YCEzVW$ & & & \\
+\bottomrule
+\end{tabular}
+\caption{Zero sets, with a word such as $ZEzUVW$ denoting the set
+of its letters. There are 21 rows at size 13 and 20 at size 14.}
+\label{tab:faces}
+\end{table}
+
+
+\subsection{Three checks on the table}
+
+The following simple tests use only membership in the displayed
+sets.
+\begin{enumerate}
+\item Each row contains some label. For every ordered pair
+$i\ne j$ there is a row containing $i$ but omitting $j$.
+\item On columns $D,E,Z,U,V$ in that order choose the respective
+row lists
+\begin{equation}\label{eq:flag}
+  (0,1,2,18,3)\quad\text{and}\quad (17,15,12,10,16)
+\end{equation}
+for sizes $13$ and $14$. The resulting matrices of evaluations are
+lower triangular with strictly positive diagonals.
+\item In either table, the first two forms in \eqref{eq:flag}
+vanish on all but the first and second column, respectively, among
+these five columns.
+\end{enumerate}
+In particular the five columns are a basis in any model. For the
+first check, a short exhaustive rule is to intersect all the sets
+$J_f$ that contain $i$. The result is $\{i\}$ for each of the
+thirteen or fourteen possible $i$.
+
+\begin{lemma}\label{lem:transfer}
+Suppose \eqref{eq:table} has a model with $p_i=(1,w_i)$,
+$w_i\in\R^4$. Then $P=\conv\{w_i\}$ is full-dimensional and
+the $w_i$ are precisely its $n$ distinct vertices. For any
+polytope $P'\subseteq\R^4$ with isomorphic nonempty face poset one can choose
+vertices $w_i'$ and real forms giving a model on $(1,w_i')$.
+\end{lemma}
+
+\begin{proof}
+The basis test gives full affine dimension. On the chart of first
+coordinate one, $l_f$ gives a nonnegative affine function on $P$.
+Its zero set is a nonempty exposed face $B_f$. For a label $i$ sum
+these functions over the rows containing $i$. This sum vanishes
+at $w_i$ and is strictly positive at every other listed point,
+by the ordered-pair check. Thus the points are distinct and
+$\{w_i\}$ is an exposed singleton. A vertex of a finite hull
+belongs to the generating list, proving the first assertion.
+
+An isomorphism of nonempty face posets takes minimal elements to
+minimal elements. In a polytope these are exactly the vertices,
+viewed as singletons. Let $w'_i$ correspond to $w_i$.
+Order preservation and reflection give
+$\{w'_i\}\subseteq B'_f$ exactly for $i\in J_f$, where $B'_f$
+is the face corresponding to $B_f$. Subtract a linear exposing
+functional from its maximum on $P'$ and homogenize the resulting
+affine function. The forms so obtained satisfy \eqref{eq:table}.
+\end{proof}
+
+The argument needs only the listed faces with their recorded
+incidences. Additional faces do not enter the calculation. In particular, a conclusion excluding every
+model with coordinates in a given field also excludes every
+realization of the type over that field.
+
+\subsection{Real witnesses}
+
+Put $\tau=(\sqrt5-1)/2$. Tables~\ref{tab:real13} and
+\ref{tab:real14} below give five homogeneous coordinates per
+label and five coefficients per form, all in $\mathbb Z[\tau]$.
+For each column divide all five coordinates by the first one,
+which is strictly positive. Discarding that coordinate now gives
+the desired four-dimensional points.
+
+\begin{lemma}\label{lem:real}
+Both tables give models over every real subfield containing $\sqrt5$.
+\end{lemma}
+\begin{proof}
+Reduce each dot product using $\tau^2=1-\tau$. To make the finite
+verification reproducible we give its exact rule. Represent
+$a+b\tau$ by $(a,b)$. Use componentwise addition and the product
+\[
+        (a,b)(c,d)=(ac+bd,\ ad+bc-bd).
+\]
+A sufficient positivity test for $(a,b)$ is
+\[
+                  5a+3b>0,\qquad 8a+5b>0 .
+\]
+Indeed $3/5<\tau<5/8$ and these are the endpoint tests.
+Apply the test first to every first coordinate. For each row
+index $f$ and label $i$ set $(a,b)=(0,0)$ and add the five
+pair products from the two corresponding lines of the table.
+The counts are
+\[
+\begin{array}{c|rrr}
+ n & (0,0)\text{ on } J_f & \text{positive off }J_f & \text{failures}\\
+ \hline
+ 13&104&169&0\\
+ 14&105&175&0
+\end{array}
+\]
+where each result is checked at the prescribed position in
+Table~\ref{tab:faces}. Dividing by the positive first coordinate
+preserves every test. The required field membership follows since
+$\tau\in K$.
+\end{proof}
+
+
+\section{A forced projective ratio}\label{sec:force}
+
+We now work in an arbitrary model. For a linear form $h$ we
+abbreviate $h(p_X)$ to $h(X)$ and similarly for other labels.
+Write $d_*=V$ at size 13 and $d_*=d$ at size 14.
+
+\subsection{Propagation on seven faces}
+
+Use the notation $abc\Rightarrow q$ to mean that every linear form
+vanishing on $p_a,p_b,p_c$ also vanishes on $p_q$. The following
+list is the same for both constructions, with the indicated
+interpretation of $d_*$.
+\begin{equation}\label{eq:seven}
+\begin{array}{llll}
+ BEU\Rightarrow X,& XDd_*\Rightarrow A,& YzV\Rightarrow C,& YBU\Rightarrow A,\\
+ ZzA\Rightarrow F,& EFU\Rightarrow C,& XZW\Rightarrow C.&
+\end{array}
+\end{equation}
+
+\begin{lemma}\label{lem:seven}
+All seven implications in \eqref{eq:seven} follow from the table
+alone.
+\end{lemma}
+\begin{proof}
+Table~\ref{tab:seven} gives short certificates that can be checked
+against Table~\ref{tab:faces} without using coordinates. In each
+line $a,b,c$ are the three premise labels in a convenient order,
+and $q$ is the conclusion. The three forms indexed by $A_1,A_2,A_3$
+give a triangular test on $a,b,c$. Form
+$A_j$ is strictly positive on the $j$th label and vanishes on
+each earlier one. Thus $p_a,p_b,p_c$ are independent.
+The two forms $E_1,E_2$ vanish on $a,b,c,q$. They are independent
+because their zero sets on the labels are distinct and both forms
+are nonzero. Their common kernel has dimension three and so is the
+span of $p_a,p_b,p_c$. It contains $p_q$, as required.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}ccc@{\qquad}ccc@{}}
+\toprule
+\multicolumn{3}{c}{Thirteen vertices}&\multicolumn{3}{c}{Fourteen vertices}\\
+\cmidrule(r){1-3}\cmidrule(l){4-6}
+$abc\Rightarrow q$ & $A_1,A_2,A_3$ & $E_1,E_2$ &
+$abc\Rightarrow q$ & $A_1,A_2,A_3$ & $E_1,E_2$\\
+\midrule
+$BUE\Rightarrow X$ & $0,4,1$ & $9,10$ & $BUE\Rightarrow X$ & $1,6,9$ & $0,8$\\
+$XVD\Rightarrow A$ & $0,7,13$ & $8,11$ & $DdX\Rightarrow A$ & $0,9,12$ & $1,7$\\
+$YVz\Rightarrow C$ & $0,10,2$ & $13,18$ & $YVz\Rightarrow C$ & $3,0,12$ & $10,11$\\
+$YUB\Rightarrow A$ & $0,11,2$ & $10,17$ & $YUB\Rightarrow A$ & $3,1,12$ & $0,9$\\
+$ZzA\Rightarrow F$ & $2,3,0$ & $14,19$ & $ZzA\Rightarrow F$ & $0,4,5$ & $3,13$\\
+$EUF\Rightarrow C$ & $1,6,0$ & $5,9$ & $EUF\Rightarrow C$ & $1,2,0$ & $8,19$\\
+$XZW\Rightarrow C$ & $0,7,14$ & $15,16$ & $XZW\Rightarrow C$ & $9,0,3$ & $4,5$\\
+\bottomrule
+\end{tabular}
+\caption{Linear independence and common-kernel certificates. Row
+numbers refer to Table~\ref{tab:faces}.}
+\label{tab:seven}
+\end{table}
+
+The second line explains the change in size. In the fourteen-point
+model, $D,d$ are killed by the same two coordinate forms used
+below. In the thirteen-point model, $D,V$ already have that
+property. The new supporting sets in rows 8 and 11 put $X,A,D,V$
+in the same three-dimensional linear span. The table also checks
+the six other implications afresh, so the substitution does not
+assume that deleting a vertex preserves the old hull.
+
+
+\subsection{Four supporting forms}
+
+Write $\alpha,\beta,\gamma,\nu$ for the forms with indices
+$(0,1,2,3)$ at size 13 or $(17,15,12,16)$ at size 14.
+We use the following positive rescalings.
+\[
+ a=\alpha,\qquad b=\frac{\alpha(Y)}{\beta(Y)}\beta,\qquad
+ c=\frac{\alpha(B)}{\gamma(B)}\gamma,\qquad
+ v=\frac{b(E)}{\nu(E)}\nu .
+\]
+The table gives strict positivity of the denominators and
+numerators. Set
+\begin{equation}\label{eq:ratio}
+ x=\frac{b(X)}{a(X)}=
+ \frac{\alpha(Y)\beta(X)}{\beta(Y)\alpha(X)}>0 .
+\end{equation}
+This is unaffected by positive rescaling of the individual
+vectors and forms.
+
+\begin{proposition}\label{prop:forced}
+In every model $x^2+x=1$, so $x=\tau$.
+\end{proposition}
+\begin{proof}
+We give all seven uses of Lemma~\ref{lem:seven} explicitly.
+
+\begin{enumerate}
+\item Both $a-c$ and $v-b$ vanish on $B,E,U$. Thus
+$a(X)=c(X)$ and $v(X)=b(X)=x a(X)$.
+
+\item The preceding equalities imply $(b-xc)(X)=0$.
+Both $b,c$ vanish on $D,d_*$. Hence
+$b(A)=xc(A)$.
+
+\item The form $a-b$ vanishes on $Y,z,V$, giving
+$a(C)=b(C)$.
+
+\item On $Y,B,U$ the form $a-b-c$ vanishes. We obtain
+$a(A)=b(A)+c(A)$. Together with the second step this gives
+$(1+x)b(A)=x a(A)$.
+
+\item The form $(1+x)b-xa$ therefore vanishes on $Z,z,A$,
+so $(1+x)b(F)=x a(F)$.
+
+\item On $E,U,F$ the form $(1+x)(b-v)-xa$ vanishes, using
+$v(E)=b(E)$, $v(F)=0$ and the preceding step. It follows that
+\[
+                 (1+x)(b(C)-v(C))=x a(C).
+\]
+\item On $X,Z,W$ the form $v-xa$ vanishes, whence
+$v(C)=x a(C)$.
+\end{enumerate}
+
+Substituting $b(C)=a(C)$ and $v(C)=x a(C)$ gives
+$(1+x)(1-x)a(C)=x a(C)$. Since $a(C)>0$, this proves
+the proposition.
+\end{proof}
+
+
+\subsection{Descent to the field of the points}
+
+\begin{lemma}\label{lem:descent}
+If all coordinates of the vectors $p_i$ of a model lie in a
+subfield $K\subseteq\R$, then $\sqrt5\in K$.
+\end{lemma}
+\begin{proof}
+Write $p_i$ in the basis $p_D,p_E,p_Z,p_U,p_V$ with coordinates
+$c_{iD},c_{iE},c_{iZ},c_{iU},c_{iV}$. These coordinates lie in $K$
+by inversion of a nonsingular matrix over $K$. Equivalently,
+choose one $K$-linear map $r:\R\to K$ with $r(1)=1$ and apply
+it to every coordinate of the expansion. This leaves $p_i$ and
+the basis vectors fixed and replaces each coefficient $c_{ij}$
+by $r(c_{ij})$. Use uniqueness of the expansion.
+
+By the third check in Section~\ref{sec:tables},
+$\alpha(i)=c_{iD}\alpha(D)$ and $\beta(i)=c_{iE}\beta(E)$.
+Consequently
+\[
+                  x=\frac{c_{YD}c_{XE}}{c_{YE}c_{XD}}\in K.
+\]
+Proposition~\ref{prop:forced} gives $\sqrt5=2x+1\in K$.
+This explains why allowing the supporting forms to have arbitrary
+real coefficients leaves the obstruction intact.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Use the explicit normalized model of Lemma~\ref{lem:real} and its
+convex hull. Lemma~\ref{lem:transfer} proves the dimension and
+vertex count. The displayed coordinates work over every subfield
+containing $\sqrt5$. Conversely, any realization over $K$ transfers
+to a model with all vectors in $K^5$ by
+Lemma~\ref{lem:transfer}. Apply Lemma~\ref{lem:descent}.
+\end{proof}
+
+The two $f$-vectors are $(13,46,54,21)$ and $(14,48,54,20)$, respectively. In the homogeneous model one
+can enumerate every independent quadruple, form its annihilator by
+signed minors, and keep the zero set when all evaluations have the
+same weak sign. This enumerates all facets because each facet
+contains four independent rays. Intersections give the remaining
+faces. These additional counts are checked by the companion
+arithmetic program. The proof of nonrationality needs no enumeration
+of all faces.
+
+
+\section{Ordinary rank of the two support patterns}\label{sec:rank}
+
+Fix either table. A matrix $M$, with rows $f$ and columns $i$,
+\emph{fits} if $M_{fi}=0$ for $i\in J_f$ and $M_{fi}>0$ otherwise.
+Let $\mu_n(K)$ be the least ordinary real rank among fitting
+matrices with entries in $K$. For such matrices the rank is the
+same over $K$ by the characterization using minors. The factors
+in an ordinary rank factorization may have mixed signs.
+
+\begin{theorem}\label{th:rank}
+For $n=13,14$,
+\[
+            \mu_n(K)=
+            \begin{cases}
+              5&\sqrt5\in K,\\
+              6&\sqrt5\notin K .
+            \end{cases}
+\]
+In each case there is a rank-five integer product differing in
+support from the required pattern at exactly one entry.
+\end{theorem}
+
+\begin{proof}
+The submatrix from \eqref{eq:flag} forces rank at least five.
+When $\sqrt5\in K$, use the product of the two real model tables,
+with forms as rows and homogeneous vectors as columns. Its entries
+are in $K$ and its rank is at most five.
+
+Conversely suppose $M$ fits and has rank five. A real rank
+factorization $M=LP$ provides a model satisfying
+\eqref{eq:table}. The ratio in \eqref{eq:ratio} is a quotient
+of products of four entries of $M$, so belongs to $K$ even if
+we used real factors. Hence $\sqrt5\in K$ by
+Proposition~\ref{prop:forced}.
+
+For the upper bound of six use the integer vectors $p_i^{\rm int}$
+and forms $l_f^{\rm int}$ in Tables~\ref{tab:real13} and
+\ref{tab:real14}. Put $B_{fi}=l_f^{\rm int}(p_i^{\rm int})$.
+The same finite dot-product test, now with ordinary integers,
+gives the prescribed signs except for a single entry,
+\[
+                   B_{3,W}=1 \quad(n=13),\qquad
+                   B_{16,W}=2 \quad(n=14).
+\]
+Both entries are prescribed zeros. In particular the minor in
+\eqref{eq:flag} is unchanged in sign and forces rank at least five.
+By construction $\rank B\le5$. Replacing the exceptional entry by
+zero is a rank-one correction, yielding a fitting integer matrix of
+rank at most six.
+\end{proof}
+
+
+\section{Rational approximation with one exceptional zero}\label{sec:limit}
+
+The integer repair locates a single change of support. There is
+also a family of rank-five products in which this change can be
+made arbitrarily small without any other positive entry tending
+to zero.
+
+\begin{proposition}\label{prop:limit}
+For each of the two patterns there is a sequence of rational
+five-dimensional column vectors and rational linear forms with
+the following properties.
+\begin{enumerate}
+\item All prescribed zeros except the single position in
+Theorem~\ref{th:rank} are zero throughout. All prescribed
+positive entries are at least one.
+\item The exceptional entry is strictly positive and tends to zero.
+Both factors converge and their limits give a model of
+\eqref{eq:table}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For clarity we describe the polynomial arithmetic giving the
+certificate. The independent parameter tables in the appendix
+give $p_i(t)$ of degree at most two and $l_f(t)$ of degree at
+most four. They use their own homogeneous coordinates. For $u\ge0$
+put
+\[
+            t=\frac{4+5u}{8+8u},\qquad u_*=8+4\sqrt5 .
+\]
+Then $t$ increases from $1/2$ towards $5/8$ and $t(u_*)=\tau$.
+Multiply each vector by $(8+8u)^2$ and each form by $(8+8u)^4$
+after substitution. Divide each resulting polynomial vector by
+the positive greatest common divisor of all its integer
+coefficients. Do this independently for each vector and form.
+Denote the resulting products by $A_{fi}(u)$.
+
+Here is the exact coefficient test, with coefficients in increasing
+degree order. For an entry $\sum_{k=0}^d c_kt^k$ of either table,
+before taking its content, the polynomial is
+\[
+             \sum_{k=0}^d c_k(4+5u)^k(8+8u)^{d-k},
+              \qquad d=2\text{ or }4.
+\]
+For each pair $(f,i)$ convolve the five pairs of coefficient
+vectors of lengths five and three and add the resulting five
+vectors of length seven. The outcomes of this finite check are
+\[
+\begin{array}{c|rrl}
+ n&\text{identically zero}&\text{all coefficients positive}
+        &\text{single remaining entry}\\ \hline
+ 13&103&169&(1+u)^4(16+16u-u^2)\\
+ 14&104&175&2(4+5u)(4+u)(1+u)^2(16+16u-u^2).
+\end{array}
+\]
+
+The identically zero and positive cases agree position by
+position with Table~\ref{tab:faces} after omitting the one
+exception. Since the coefficients are integers, a positive
+constant term with nonnegative higher coefficients gives a
+uniform lower bound of one. The last column is positive on
+$[0,u_*)$ and zero at $u_*$. Take any sequence of rational
+numbers in this interval tending to $u_*$. The factors have
+integer polynomial entries in $u$, so converge to the required
+limits. The triangular minor in \eqref{eq:flag} avoids the
+exceptional entry, giving rank five at every stage.
+\end{proof}
+
+Thus a numerical tolerance for the zero entries is a substantive
+relaxation even when all genuinely positive entries are bounded
+away from zero. The obstruction in Theorem~\ref{th:rank} concerns
+simultaneous exact incidence.
+
+
+\section{One configuration or two}\label{sec:menu}
+
+We now use Chapter 7 of Xu and Wang \cite{XW} to compare fixed
+and adaptive representations of the rows. This section measures
+the positive support of a test, so its output metric differs from
+the metric on slack values in Section~\ref{sec:limit}.
+
+Fix $n=13$ or $14$ and a subfield $K\subseteq\R$. A strategy
+$w$ is any labelled list of $n$ points of $K^4$, without a
+convexity or genericity constraint. Allow a real affine function
+$h$ with $h(w_i)\ge0$ for every $i$. Its output is the vector of
+bits recording $h(w_i)>0$. Thus
+\[
+ S_w=\{(\mathbf 1_{h(w_i)>0})_i:h\text{ affine},\
+          h(w_i)\ge0\text{ for all }i\}\subseteq\{0,1\}^n .
+\]
+Use as target set $T$ the vectors
+$(\mathbf 1_{i\notin J_f})_i$ from Table~\ref{tab:faces}. The
+ambient space is $\R^n$ with its sup norm. For positive integer
+$j$ define
+\begin{align*}
+ W_j&=\inf_{1\le |H|\le j}\ \max_{t\in T}\min_{w\in H}\dist(t,S_w),\\
+ W_\infty&=\max_{t\in T}\dist\left(t,\overline{\bigcup_w S_w}\right),
+ &\Gamma&=W_1-W_\infty .
+\end{align*}
+Each $S_w$ is nonempty and closed since it is a nonempty subset
+of a finite cube. In a menu $H$, the same strategies must be
+available for the entire table. One may choose the strategy and
+the affine function after seeing the target row.
+
+\begin{theorem}\label{th:menu}
+For both tables,
+\[
+ W_1=\Gamma=
+ \begin{cases}0&\sqrt5\in K,\\1&\sqrt5\notin K,\end{cases}
+ \qquad W_\infty=0,\qquad W_j=0\quad(j\ge2).
+\]
+Two distinct labellings of the same rational vertex set of a
+full-dimensional four-polytope suffice for the last equality.
+\end{theorem}
+
+\begin{proof}
+The distance between any two distinct binary vectors is one.
+Consequently a menu has error zero precisely if it covers $T$,
+and otherwise its error is one. The same alternatives hold for
+the infimum at a given budget. A single list covers all the rows
+exactly when there is a model on homogeneous vectors $(1,w_i)$
+over the allowed point field. Indeed any nonnegative affine
+test on this list is a homogeneous linear evaluation, and the
+bits recover its zero set. Lemmas~\ref{lem:real} and
+\ref{lem:descent} give the claimed fixed error.
+
+For the two-strategy construction use the integer data of
+Theorem~\ref{th:rank}. On each point vector $(x,y,z,r,s)$ the
+linear function
+\[
+                     H=100(x+y+z)+r+s
+\]
+is positive, by the table. Replace the vector by $(H,x,y,z,r)$
+and divide by $H$. This is an invertible linear change followed
+by positive normalization. Applying the inverse change to the
+arguments of the forms yields affine tests on the resulting
+rational list. Every target except possibly the one with zero
+set $ZBFUW$ is represented.
+
+These lists are genuine vertex sets in full dimension. The
+ordered-pair separation check of Section~\ref{sec:tables} still
+holds with the exceptional row omitted. At size 13 use rows
+$0,1,2,18,4$ against columns $D,E,Z,U,V$ for the triangular test.
+At size 14 use rows $9,1,0,2,3$ against $X,B,D,A,Y$.
+The first part of Lemma~\ref{lem:transfer} therefore applies to
+the retained rows.
+
+Use a second copy of the same vertex set with the permutation
+$\sigma=(Z\ C)(B\ E)$ of its labels. The zero set $CEFUW$ is
+available on the first copy, from row 5 or row 19 respectively.
+The very same affine test gives zero set
+$\sigma^{-1}(CEFUW)=ZBFUW$ on the second copy. Thus two
+labellings cover $T$, and the adaptive error vanishes as well.
+\end{proof}
+
+Here the counted choice is a labelled assignment, with the positions
+in each target fixed. If a fresh permutation were allowed as part
+of each response, the two labellings would already be available
+from the first configuration. The distinction is also sensitive
+to the metric, as Proposition~\ref{prop:limit} illustrates.
+
+
+\section{Verification and reproducibility}\label{sec:verification}
+
+The \href{\repo/Lean}{Lean project} follows the original
+definitions in \cite{FC}, with direct Mathlib imports and the
+database annotations omitted. The definitions of
+\Lean{IsVertexSet}, \Lean{Faces} and \Lean{vertexCounts} use
+the convex hull, full affine span, the exact set of extreme
+points, and the order of all nonempty exposed faces including the
+polytope itself. The field conclusion in each size holds for
+one fixed face type over all subfields.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.36\linewidth}p{.60\linewidth}@{}}
+\toprule
+Statement & Checked entry points\\
+\midrule
+Upper variant & \Lean{firsching_four.variants.upper}\\
+Vertex counts & \Lean{thirteen}, \Lean{fourteen}\\
+\midrule
+Fields of realization & \Lean{Thirteen.exact_field}, \Lean{Fourteen.exact_field}\\
+Geometric transfer & \Lean{Fourteen.Transfer.Certificate.pattern_transfer}\\
+Forced equation & \Lean{Fourteen.Chart.quadratic}\\
+Field descent & \Lean{Fourteen.Anchors.ratio_mem}\\
+Ordinary minimum ranks & \Lean{Fourteen.Support.minimum13}, \Lean{minimum14}\\
+Rational limits & \Lean{Thirteen.approximants}, \Lean{Fourteen.approximants}\\
+Support errors & \Lean{Fourteen.Menu.scores13}, \Lean{scores14}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two rows are under \Lean{NonrationalFourPolytopes}.
+Within a row an abbreviated second name uses the same namespace.
+The \Lean{Fourteen} library is named after the upper bound in the
+question. The proof of the upper variant uses thirteen vertices.
+
+The menu theorems import the formal framework of Xu and Wang
+\cite{XW}, including \Lean{W_le_menuErr}, \Lean{menuErr_le_iff},
+\Lean{W_inf_le_W} and \Lean{W_antitone} in
+\Lean{StructureCompetition}. These results relate exact cover
+to the fixed and adaptive errors. The field obstruction is already
+proved before that comparison.
+
+With the pinned toolchain installed, keep the two source directories
+together. From \Lean{Nonrational} run
+\begin{Verbatim}[fontsize=\small]
+python3 -B Certificate/tables.py
+python3 -B Verification/compare_target.py
+cd Lean
+lake exe cache get
+lake build Fourteen
+python3 -B verify.py --fresh
+\end{Verbatim}
+
+The \href{https://github.com/nuodeng33/open-math-lean-studies/blob/2a292e587def655297daa2bdd963293af6dc81b3/Nonrational/Verification/verify.log}{recorded kernel check}
+used Lean 4.37.1 and Mathlib revision \Lean{58f6e1abecd1}. It
+compiled 47 project modules in a clean directory at
+\Lean{--trust=0}, audited 667 declarations including 442 theorem
+constants, and checked 99 specified proof dependencies.
+Only \Lean{propext}, \Lean{Classical.choice} and \Lean{Quot.sound}
+were permitted. The check replayed the local modules and then
+ran \Lean{leanchecker --fresh} on the root with its imports,
+starting from an empty kernel environment. The independent
+Python checks use only the standard library. They are supplementary
+and supply no axioms to the Lean development.
+
+\section*{AI assistance}
+OpenAI models assisted with searching for incidence configurations,
+deriving the field obstruction and the additional results, writing
+the arithmetic programs and Lean code, checking arguments, and
+preparing this manuscript. Separate source and mathematical checks
+by OpenAI models are distinct from external human peer review.
+No such peer review is claimed.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\raggedright\setlength{\itemsep}{2pt}
+
+\bibitem{FC}
+The Formal Conjectures Authors,
+\emph{The smallest nonrational four-polytope},
+\href{https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Arxiv/1803.05205/NonrationalFourPolytopes.lean}{Formal Conjectures, revision \Lean{685248b9d6c7}} (2026).
+
+\bibitem{Firsching}
+M.~Firsching, \emph{The complete enumeration of 4-polytopes and
+3-spheres with nine vertices}, Israel J. Math. \textbf{240} (2020),
+417--441. \paperid{1803.05205}.
+
+\bibitem{Fsmall}
+C.~Folkerts, \emph{Small nonrational four-polytopes}, preprint
+(2026). \linkdoi{10.5281/zenodo.24366475}.
+
+\bibitem{Ffifteen}
+C.~Folkerts, \emph{A nonrational four-polytope with fifteen vertices},
+preprint (2026). \linkdoi{10.5281/zenodo.25210808}.
+
+\bibitem{Grunbaum}
+B.~Gr\"unbaum, \emph{Convex Polytopes}, 2nd edition, prepared
+by V.~Kaibel, V.~Klee and G.~M.~Ziegler, Graduate Texts in
+Mathematics 221, Springer, 2003.
+
+\bibitem{RG}
+J.~Richter-Gebert, \emph{Realization Spaces of Polytopes},
+Lecture Notes in Mathematics 1643, Springer, 1996.
+
+\bibitem{Solymosi}
+J.~Solymosi, \emph{On Perles' configuration}, SIAM J.
+Discrete Math. \textbf{39} (2025), 912--920.
+
+\bibitem{XW}
+M.~Xu and Z.~Wang,
+\emph{Structural Competition in Computation: Multiplicative Complexity,
+Real Algebraic Geometry, and Adaptive Approximation}, version 1 (2026).
+\linkdoi{10.5281/zenodo.25578336}.
+
+\end{thebibliography}
+\endgroup
+\clearpage
+\appendix
+\section{Exact coordinates and integer repairs}\label{sec:coordinates}
+
+Each block in the next two tables lists point vectors first and
+form coefficients below the horizontal rule. The left block is the
+exact witness, in coordinates with its positive affine denominator
+first. The independent integer block on the right uses the chart
+$H$ of Section~\ref{sec:menu}. Each form acts on the point vectors
+in its own block by the usual dot product. Row indices and label
+order are those of Table~\ref{tab:faces}.
+
+
+\begin{table}[!ht]
+\centering
+\small\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{@{}crrrrr@{\hspace{16pt}}rrrrr@{}}
+\toprule
+& \multicolumn{5}{c}{Exact model, $\tau=(\sqrt5-1)/2$} &
+\multicolumn{5}{c}{Integer model}\\
+\cmidrule(r){2-6}\cmidrule(l){7-11}
+$X$ & $3\tau$ & $1$ & $\tau$ & $1$ & $\tau$ & $2$ & $1$ & $2$ & $1$ & $-6$ \\
+$Y$ & $5\tau$ & $1$ & $1$ & $0$ & $2$ & $2$ & $2$ & $0$ & $4$ & $-5$ \\
+$Z$ & $1$ & $0$ & $0$ & $\tau$ & $0$ & $0$ & $0$ & $1$ & $0$ & $0$ \\
+$A$ & $1+4\tau$ & $1+\tau$ & $\tau$ & $1$ & $2\tau$ & $3$ & $1$ & $2$ & $2$ & $-6$ \\
+$B$ & $1+\tau$ & $1-\tau$ & $0$ & $1-\tau$ & $0$ & $1$ & $0$ & $1$ & $0$ & $1$ \\
+$C$ & $6-2\tau$ & $1+\tau$ & $1+\tau$ & $2+2\tau$ & $1$ & $6$ & $6$ & $12$ & $4$ & $-27$ \\
+$D$ & $1+3\tau$ & $\tau$ & $0$ & $0$ & $3\tau$ & $1$ & $0$ & $0$ & $3$ & $0$ \\
+$E$ & $1+\tau$ & $0$ & $\tau$ & $0$ & $\tau$ & $0$ & $1$ & $0$ & $1$ & $0$ \\
+$F$ & $1+6\tau$ & $2\tau$ & $-2+4\tau$ & $4\tau$ & $0$ & $6$ & $2$ & $12$ & $0$ & $-11$ \\
+$z$ & $1+3\tau$ & $0$ & $0$ & $\tau$ & $4\tau$ & $0$ & $0$ & $1$ & $4$ & $-1$ \\
+$U$ & $1$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $1$ \\
+$V$ & $1$ & $0$ & $0$ & $0$ & $1$ & $0$ & $0$ & $0$ & $1$ & $0$ \\
+$W$ & $2+5\tau$ & $0$ & $1$ & $4$ & $0$ & $0$ & $3$ & $12$ & $1$ & $-9$ \\
+\midrule
+$0$ & $0$ & $1$ & $0$ & $0$ & $0$ & $1$ & $0$ & $0$ & $0$ & $0$ \\
+$1$ & $0$ & $0$ & $1$ & $0$ & $0$ & $0$ & $1$ & $0$ & $0$ & $0$ \\
+$2$ & $0$ & $0$ & $0$ & $1$ & $0$ & $0$ & $0$ & $1$ & $0$ & $0$ \\
+$3$ & $0$ & $0$ & $0$ & $0$ & $1$ & $0$ & $0$ & $0$ & $1$ & $0$ \\
+$4$ & $-2+10\tau$ & $-5-10\tau$ & $23-2\tau$ & $-9+4\tau$ & $1-6\tau$ & $-21$ & $167$ & $1$ & $7$ & $20$ \\
+$5$ & $0$ & $2-4\tau$ & $-4$ & $1$ & $4$ & $0$ & $-6$ & $1$ & $6$ & $0$ \\
+$6$ & $34+17\tau$ & $51-9\tau$ & $-53-35\tau$ & $-25-21\tau$ & $-32-16\tau$ & $150$ & $-3$ & $38$ & $3$ & $50$ \\
+$7$ & $2\tau$ & $-5+\tau$ & $3+\tau$ & $1-3\tau$ & $3-3\tau$ & $-7$ & $25$ & $3$ & $7$ & $4$ \\
+$8$ & $\tau$ & $-1$ & $1$ & $-1+\tau$ & $-\tau$ & $0$ & $4$ & $1$ & $0$ & $1$ \\
+$9$ & $0$ & $-\tau$ & $-1-\tau$ & $\tau$ & $1+\tau$ & $-1$ & $-3$ & $1$ & $3$ & $0$ \\
+$10$ & $0$ & $-1$ & $-1$ & $1$ & $1$ & $-1$ & $-1$ & $1$ & $1$ & $0$ \\
+$11$ & $2+\tau$ & $-3-2\tau$ & $2-\tau$ & $2-3\tau$ & $-2-\tau$ & $0$ & $10$ & $7$ & $0$ & $4$ \\
+$12$ & $2+\tau$ & $2-3\tau$ & $-3-4\tau$ & $-2+2\tau$ & $-2+\tau$ & $2$ & $-3$ & $4$ & $3$ & $2$ \\
+$13$ & $1+\tau$ & $-1+2\tau$ & $-2$ & $-1$ & $-1-\tau$ & $3$ & $2$ & $2$ & $0$ & $2$ \\
+$14$ & $4\tau$ & $-4-\tau$ & $9-\tau$ & $-4$ & $-3\tau$ & $-1$ & $25$ & $0$ & $1$ & $4$ \\
+$15$ & $4+2\tau$ & $-7+2\tau$ & $6+2\tau$ & $-6-4\tau$ & $-3+5\tau$ & $2$ & $5$ & $0$ & $3$ & $2$ \\
+$16$ & $4+4\tau$ & $-9+8\tau$ & $4+8\tau$ & $-8-4\tau$ & $-3-3\tau$ & $17$ & $35$ & $0$ & $3$ & $12$ \\
+$17$ & $0$ & $-3$ & $1$ & $3$ & $1$ & $-3$ & $1$ & $3$ & $1$ & $0$ \\
+$18$ & $1+\tau$ & $-1+3\tau$ & $-2-\tau$ & $-1$ & $-1-\tau$ & $5$ & $0$ & $2$ & $0$ & $2$ \\
+$19$ & $4-4\tau$ & $-3-\tau$ & $1+10\tau$ & $-4\tau$ & $-3+3\tau$ & $-3$ & $31$ & $0$ & $1$ & $4$ \\
+$20$ & $6-6\tau$ & $-6$ & $3+15\tau$ & $-6\tau$ & $-4+4\tau$ & $-6$ & $51$ & $0$ & $2$ & $6$ \\
+\bottomrule
+\end{tabular}
+\caption{13 points followed by 21 forms. In the integer model the
+exceptional entry is at $(f,i)=(3,W)$.}
+\label{tab:real13}
+\end{table}
+\clearpage
+\noindent For the fourteen-point model the additional label $d$
+is placed between $z$ and $U$. All row numbers refer to the
+fourteen-vertex column of Table~\ref{tab:faces}.
+
+\begin{table}[!ht]
+\centering
+\small\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{@{}crrrrr@{\hspace{16pt}}rrrrr@{}}
+\toprule
+& \multicolumn{5}{c}{Exact model, $\tau=(\sqrt5-1)/2$} &
+\multicolumn{5}{c}{Integer model}\\
+\cmidrule(r){2-6}\cmidrule(l){7-11}
+$X$ & $1$ & $1$ & $\tau$ & $1$ & $-2+\tau$ & $2$ & $1$ & $2$ & $-6$ & $-14$ \\
+$Y$ & $\tau$ & $1$ & $1$ & $0$ & $-2$ & $1$ & $1$ & $0$ & $-3$ & $-1$ \\
+$Z$ & $1$ & $0$ & $0$ & $\tau$ & $0$ & $0$ & $0$ & $1$ & $0$ & $0$ \\
+$A$ & $3+\tau$ & $2+2\tau$ & $2\tau$ & $2$ & $-3+\tau$ & $3$ & $1$ & $2$ & $-5$ & $-15$ \\
+$B$ & $4+5\tau$ & $2$ & $0$ & $2$ & $7\tau$ & $1$ & $0$ & $1$ & $14$ & $-7$ \\
+$C$ & $\tau$ & $\tau$ & $\tau$ & $1$ & $-1-\tau$ & $1$ & $1$ & $2$ & $-11$ & $-9$ \\
+$D$ & $1$ & $\tau$ & $0$ & $0$ & $0$ & $1$ & $0$ & $0$ & $0$ & $0$ \\
+$E$ & $1$ & $0$ & $\tau$ & $0$ & $0$ & $0$ & $1$ & $0$ & $0$ & $0$ \\
+$F$ & $3+4\tau$ & $2$ & $2-2\tau$ & $2+2\tau$ & $-1+2\tau$ & $3$ & $1$ & $6$ & $11$ & $-27$ \\
+$z$ & $1+\tau$ & $0$ & $0$ & $1$ & $-1+\tau$ & $0$ & $0$ & $1$ & $-4$ & $3$ \\
+$d$ & $1+\tau$ & $\tau$ & $0$ & $0$ & $-\tau$ & $1$ & $0$ & $0$ & $-1$ & $1$ \\
+$U$ & $1$ & $0$ & $0$ & $0$ & $1$ & $0$ & $0$ & $0$ & $1$ & $0$ \\
+$V$ & $1$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $1$ \\
+$W$ & $2+\tau$ & $0$ & $-1+2\tau$ & $2$ & $-2+2\tau$ & $0$ & $1$ & $4$ & $-16$ & $-4$ \\
+\midrule
+$0$ & $1$ & $-1$ & $-1-\tau$ & $-1+\tau$ & $-1$ & $1$ & $0$ & $6$ & $0$ & $1$ \\
+$1$ & $1$ & $-1-\tau$ & $3$ & $2-3\tau$ & $1$ & $0$ & $4$ & $8$ & $1$ & $1$ \\
+$2$ & $1+\tau$ & $1-3\tau$ & $-2-\tau$ & $1-3\tau$ & $-2\tau$ & $5$ & $0$ & $12$ & $1$ & $2$ \\
+$3$ & $2\tau$ & $-1-\tau$ & $2+3\tau$ & $-2$ & $0$ & $1$ & $72$ & $0$ & $3$ & $4$ \\
+$4$ & $3-\tau$ & $-4+3\tau$ & $5$ & $-2-3\tau$ & $-1+\tau$ & $5$ & $44$ & $0$ & $2$ & $3$ \\
+$5$ & $\tau$ & $-\tau$ & $1+\tau$ & $-1$ & $0$ & $5$ & $64$ & $0$ & $3$ & $4$ \\
+$6$ & $2+2\tau$ & $-3-\tau$ & $3\tau$ & $-6+4\tau$ & $-2$ & $2$ & $34$ & $5$ & $1$ & $3$ \\
+$7$ & $\tau$ & $-1$ & $2+2\tau$ & $-2+2\tau$ & $\tau$ & $0$ & $18$ & $1$ & $1$ & $1$ \\
+$8$ & $1$ & $-1+\tau$ & $-1-\tau$ & $-1$ & $-1$ & $5$ & $0$ & $2$ & $0$ & $1$ \\
+$9$ & $1$ & $-1-\tau$ & $-1$ & $-1+2\tau$ & $-1$ & $0$ & $1$ & $7$ & $0$ & $1$ \\
+$10$ & $0$ & $2$ & $0$ & $1-\tau$ & $1$ & $3$ & $0$ & $4$ & $1$ & $0$ \\
+$11$ & $0$ & $1$ & $1$ & $1-\tau$ & $1$ & $1$ & $2$ & $4$ & $1$ & $0$ \\
+$12$ & $0$ & $0$ & $0$ & $1$ & $0$ & $0$ & $0$ & $1$ & $0$ & $0$ \\
+$13$ & $2-2\tau$ & $-2\tau$ & $3$ & $-2\tau$ & $0$ & $0$ & $75$ & $0$ & $3$ & $4$ \\
+$14$ & $7-7\tau$ & $-7\tau$ & $10+\tau$ & $-7\tau$ & $-1+\tau$ & $0$ & $43$ & $0$ & $1$ & $2$ \\
+$15$ & $0$ & $0$ & $1$ & $0$ & $0$ & $0$ & $1$ & $0$ & $0$ & $0$ \\
+$16$ & $1$ & $-1+2\tau$ & $-\tau$ & $-1-\tau$ & $-1$ & $7$ & $6$ & $0$ & $0$ & $1$ \\
+$17$ & $0$ & $1$ & $0$ & $0$ & $0$ & $1$ & $0$ & $0$ & $0$ & $0$ \\
+$18$ & $1+\tau$ & $-2-\tau$ & $2+5\tau$ & $-6+6\tau$ & $-1+\tau$ & $0$ & $71$ & $7$ & $2$ & $5$ \\
+$19$ & $2$ & $-1+3\tau$ & $-2-2\tau$ & $-3$ & $-2$ & $7$ & $0$ & $1$ & $0$ & $1$ \\
+\bottomrule
+\end{tabular}
+\caption{14 points followed by 20 forms. In the integer model the
+exceptional entry is at $(f,i)=(16,W)$.}
+\label{tab:real14}
+\end{table}
+\clearpage
+\section{Polynomial data for the rational limits}\label{sec:polynomials}
+
+Each entry $[a_0,\ldots,a_d]$ represents $\sum_{k=0}^d a_k t^k$.
+Constants are printed without brackets. The upper and lower parts
+give the points and forms used in Section~\ref{sec:limit}.
+No algebraic relation on $t$ is imposed in these tables. The
+rational substitution in the proof produces the integer coefficient
+tables of the formal certificate.
+
+\begin{table}[!ht]
+\centering
+\footnotesize\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+ & 1 & 2 & 3 & 4 & 5\\
+\midrule
+$X$ & $1$ & $[0,1]$ & $1$ & $[0,1]$ & $-3$ \\
+$Y$ & $1$ & $1$ & $0$ & $2$ & $[-4,3]$ \\
+$Z$ & $0$ & $0$ & $1$ & $0$ & $0$ \\
+$A$ & $[1,1]$ & $[0,1]$ & $1$ & $[0,2]$ & $-3$ \\
+$B$ & $1$ & $0$ & $1$ & $0$ & $1$ \\
+$C$ & $[1,1]$ & $[1,1]$ & $[2,2]$ & $1$ & $[-6,-3,3]$ \\
+$D$ & $1$ & $0$ & $0$ & $3$ & $0$ \\
+$E$ & $0$ & $1$ & $0$ & $1$ & $0$ \\
+$F$ & $[2,2]$ & $[0,2]$ & $[4,4]$ & $0$ & $[-6,1]$ \\
+$z$ & $0$ & $0$ & $1$ & $4$ & $-1$ \\
+$U$ & $0$ & $0$ & $0$ & $0$ & $1$ \\
+$V$ & $0$ & $0$ & $0$ & $1$ & $0$ \\
+$W$ & $0$ & $[1,0,-1]$ & $[4,0,-4]$ & $[1,-1,-1]$ & $[-3,0,3]$ \\
+\midrule
+$0$ & $1$ & $0$ & $0$ & $0$ & $0$ \\
+$1$ & $0$ & $1$ & $0$ & $0$ & $0$ \\
+$2$ & $0$ & $0$ & $1$ & $0$ & $0$ \\
+$3$ & $0$ & $0$ & $0$ & $1$ & $0$ \\
+$4$ & $[0,-6,-9]$ & $[24,34,3]$ & $[0,0,1]$ & $[0,2,3]$ & $[0,6,8]$ \\
+$5$ & $[0,2,-4]$ & $[-4,0,4]$ & $[0,1]$ & $[4,0,-4]$ & $0$ \\
+$6$ & $[72,-43,-76,48]$ & $[-1,0,1]$ & $[12,1,-12]$ & $[1,0,-1]$ & $[16,1,-16]$ \\
+$7$ & $[0,-2,-3]$ & $[8,-2,-3]$ & $[0,0,3]$ & $[0,2,3]$ & $[0,2]$ \\
+$8$ & $0$ & $2$ & $[0,1]$ & $0$ & $[0,1]$ \\
+$9$ & $[0,-1]$ & $[-1,-1]$ & $[0,1]$ & $[1,1]$ & $0$ \\
+$10$ & $-1$ & $-1$ & $1$ & $1$ & $0$ \\
+$11$ & $0$ & $[4,-3]$ & $[3,-4,3]$ & $0$ & $1$ \\
+$12$ & $[0,-1,6]$ & $[-4,2,6]$ & $[3,1,-6]$ & $[4,-2,-6]$ & $1$ \\
+$13$ & $[2,-4,3]$ & $[2,-3]$ & $[1,-1]$ & $0$ & $[1,-1]$ \\
+$14$ & $[0,-1]$ & $[13,-1]$ & $0$ & $[0,1]$ & $[0,4]$ \\
+$15$ & $[6,-6,-7,6]$ & $[-1,13,1,-6]$ & $0$ & $[7,-6,-7,6]$ & $2$ \\
+$16$ & $[12,-12,-13,12]$ & $[11,1,-11]$ & $0$ & $[1,0,-1]$ & $[4,0,-4]$ \\
+$17$ & $-3$ & $1$ & $3$ & $1$ & $0$ \\
+$18$ & $[4,-3]$ & $0$ & $1$ & $0$ & $1$ \\
+$19$ & $[0,-3]$ & $[15,1]$ & $0$ & $[0,1]$ & $[0,4]$ \\
+$20$ & $[0,-6]$ & $[24,3]$ & $0$ & $[0,2]$ & $[0,6]$ \\
+\bottomrule
+\end{tabular}
+\caption{Polynomial factors for 13 labels. Coefficients are in
+ascending order.}
+\label{tab:poly13}
+\end{table}
+\clearpage
+\noindent The second parametrization has the same zero pattern
+at its endpoint as the fourteen-point model. Its coordinates may
+differ from those in Table~\ref{tab:real14}.
+
+\begin{table}[!ht]
+\centering
+\footnotesize\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+ & 1 & 2 & 3 & 4 & 5\\
+\midrule
+$X$ & $1$ & $[0,1]$ & $1$ & $-2$ & $-4$ \\
+$Y$ & $1$ & $1$ & $0$ & $-2$ & $-1$ \\
+$Z$ & $0$ & $0$ & $1$ & $0$ & $0$ \\
+$A$ & $[1,1]$ & $[0,1]$ & $1$ & $[-2,1]$ & $[-4,-1]$ \\
+$B$ & $1$ & $0$ & $1$ & $9$ & $-4$ \\
+$C$ & $[0,1]$ & $[0,1]$ & $1$ & $[-2,-2]$ & $[-4,2]$ \\
+$D$ & $1$ & $0$ & $0$ & $0$ & $0$ \\
+$E$ & $0$ & $1$ & $0$ & $0$ & $0$ \\
+$F$ & $[0,1,1]$ & $[0,0,1]$ & $[1,1]$ & $[8,-6,-5]$ & $[-4,-2,2]$ \\
+$z$ & $0$ & $0$ & $1$ & $-2$ & $1$ \\
+$d$ & $1$ & $0$ & $0$ & $-1$ & $1$ \\
+$U$ & $0$ & $0$ & $0$ & $1$ & $0$ \\
+$V$ & $0$ & $0$ & $0$ & $0$ & $1$ \\
+$W$ & $0$ & $[0,1,-1]$ & $1$ & $-2$ & $[-4,6]$ \\
+\midrule
+$0$ & $1$ & $0$ & $3$ & $0$ & $1$ \\
+$1$ & $0$ & $3$ & $[6,-3]$ & $1$ & $1$ \\
+$2$ & $[0,6]$ & $0$ & $6$ & $[-1,3]$ & $2$ \\
+$3$ & $[0,1]$ & $9$ & $0$ & $[0,1]$ & $[0,2]$ \\
+$4$ & $[0,0,8,-4,-6]$ & $[40,-68,0,18]$ & $0$ & $[0,4,-6]$ & $[0,8,-12,-1,3]$ \\
+$5$ & $[0,0,2]$ & $[10,-12]$ & $0$ & $[0,1,-1]$ & $[0,2,-2]$ \\
+$6$ & $[0,1,2,3]$ & $[-11,22,33]$ & $[0,8,-4,-6]$ & $[0,-1,2,3]$ & $[0,0,4,6]$ \\
+$7$ & $0$ & $5$ & $[0,1]$ & $[0,1]$ & $[0,1]$ \\
+$8$ & $[0,2]$ & $0$ & $[4,-6]$ & $0$ & $[1,-1]$ \\
+$9$ & $0$ & $1$ & $4$ & $0$ & $1$ \\
+$10$ & $2$ & $0$ & $2$ & $1$ & $0$ \\
+$11$ & $1$ & $1$ & $2$ & $1$ & $0$ \\
+$12$ & $0$ & $0$ & $1$ & $0$ & $0$ \\
+$13$ & $0$ & $[10,1]$ & $0$ & $[0,1]$ & $[0,2]$ \\
+$14$ & $0$ & $[4,42,2]$ & $0$ & $[0,0,4]$ & $[0,0,9]$ \\
+$15$ & $0$ & $1$ & $0$ & $0$ & $0$ \\
+$16$ & $[0,0,4]$ & $[4,-2,-6]$ & $0$ & $0$ & $[0,0,1]$ \\
+$17$ & $1$ & $0$ & $0$ & $0$ & $0$ \\
+$18$ & $0$ & $[23,35,3]$ & $[4,-2,-3]$ & $[0,2,3]$ & $[1,4,6]$ \\
+$19$ & $4$ & $0$ & $[4,-6]$ & $0$ & $1$ \\
+\bottomrule
+\end{tabular}
+\caption{Polynomial factors for 14 labels. Coefficients are in
+ascending order.}
+\label{tab:poly14}
+\end{table}
+\end{document}
