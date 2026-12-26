@@ -143,6 +143,7 @@ def load_packet(root):
             else:
                 require(count == item["reports"], f"{m} axiom reports")
     inspected = set()
+    audited = set()
     for name, item in pack["audits"].items():
         src = data(evidence / (name + ".lean"))
         require(digest(src) == item["source"], f"{name} inspection source")
@@ -157,8 +158,28 @@ def load_packet(root):
         raw = data(evidence / checker["file"])
         require(checker["sha256"] == digest(raw), f"{name} audit kernel hash")
         require(raw.decode().splitlines() == ["replaying " + expected_name], f"{name} audit kernel")
+        for raw_row in re.findall(r"^DECL (.*)$", text.decode("utf8"), re.M):
+            entry = json.loads(raw_row)
+            audited.add((entry["module"], entry["name"]))
         inspected.update(item["targets"])
     require(set(pack["local_replays"]) <= inspected, "missing declaration audit")
+    require(digest(data(HERE / "STATEMENTS.md")) == pack["guide"], "statement guide")
+    index_raw = data(evidence / "statements.json")
+    require(digest(index_raw) == pack["statements"], "statement index")
+    index = json.loads(index_raw)
+    require(index["edition"] == "10.5281/zenodo.25578336", "book edition")
+    require(re.fullmatch("[a-f0-9]{64}", index["chapter04_tex"]), "book source digest")
+    for claim in index["rows"]:
+        first, last = claim["lines"]
+        require(1 <= first <= last <= 488 and claim["declarations"], claim["claim"])
+        for declaration in claim["declarations"]:
+            m, full, short = declaration["module"], declaration["name"], declaration["declaration"]
+            require((m, full) in audited and full.endswith("." + short), full)
+            lines = sources[m].decode("utf8").splitlines()
+            pos = declaration["line"]
+            require(1 <= pos <= len(lines), full)
+            pat = r"^(?:noncomputable )?(?:lemma|theorem|def|abbrev) " + re.escape(short) + r"(?=[ :{(]|$)"
+            require(re.match(pat, lines[pos - 1]), full)
     return pack, order, sources
 
 
@@ -246,3 +267,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

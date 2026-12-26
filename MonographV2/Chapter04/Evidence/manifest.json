@@ -31,7 +31,11 @@
     "Ch4.Regular",
     "Ch4.Sharp",
     "Ch4.Uniform",
-    "Ch4.ShortFactor"
+    "Ch4.ShortFactor",
+    "Ch4.CutB",
+    "Ch4.CutC",
+    "Ch4.LowProducts",
+    "Ch4.QuotientBasis"
   ],
   "sources": {
     "MatrixCertificates.MultiplicationDegree": {
@@ -3162,6 +3166,75 @@
       "imports": [
         "Ch4.Triple"
       ]
+    },
+    "Ch4.Samples": {
+      "base": "local",
+      "sha256": "689d2d81f7c1dade868b19d1a29dbfeb8c513c7203f2ee318e53320e2e056bb8",
+      "imports": [
+        "PairRows.Main"
+      ]
+    },
+    "Ch4.CutLaws": {
+      "base": "local",
+      "sha256": "97e047373d52e3762d68df2277fbec0679ed541aec50ea8f0048acc93c93391e",
+      "imports": [
+        "Ch4.Samples"
+      ]
+    },
+    "Ch4.CutB": {
+      "base": "local",
+      "sha256": "c55199d2c3f25632bc71aa11c04b945642d54bd5c7c04be55bae643c4a15dfdc",
+      "imports": [
+        "Ch4.CutLaws",
+        "PairLaurent.Main"
+      ]
+    },
+    "Ch4.Quadratic": {
+      "base": "local",
+      "sha256": "27aaddf089ae9dc91d09b2b4f6b8be252202e7c602d8fcfa57eb72ef58d1bd77",
+      "imports": [
+        "PairC.Main"
+      ]
+    },
+    "Ch4.QuadCuts": {
+      "base": "local",
+      "sha256": "cf8d6cba70a329ba328657775587738c26e405d5057764ca746e36669629d5a2",
+      "imports": [
+        "Ch4.CutLaws",
+        "Ch4.Quadratic"
+      ]
+    },
+    "Ch4.FiniteTrials": {
+      "base": "local",
+      "sha256": "4621f51e2d6bfaf628eb20840f151e0b717d1e3805cf2d625fc0d2b463602eca",
+      "imports": [
+        "Ch4.Quadratic",
+        "PairCReal.Main"
+      ]
+    },
+    "Ch4.CutC": {
+      "base": "local",
+      "sha256": "a9fcea51d85338a3470fd2a2ca68196f804c0bf6d2ceea7eb52ba82b683e82b8",
+      "imports": [
+        "Ch4.QuadCuts",
+        "Ch4.FiniteTrials",
+        "PairLaurent.Main"
+      ]
+    },
+    "Ch4.LowProducts": {
+      "base": "local",
+      "sha256": "75902f729d18b36a3efd9badae6b8aee970230cdc239295dd0c21f3d2c499b73",
+      "imports": [
+        "Ch4.SixRows",
+        "PairPrefix.Omega"
+      ]
+    },
+    "Ch4.QuotientBasis": {
+      "base": "local",
+      "sha256": "f603705a8479dd36747d838bd752b492f300454833b1303c0aebfc56973de330",
+      "imports": [
+        "Ch4.SixRows"
+      ]
     }
   },
   "local_replays": {
@@ -4537,6 +4610,201 @@
       },
       "replay_group": [
         "Ch4.ShortFactor"
+      ]
+    },
+    "Ch4.Samples": {
+      "source": "689d2d81f7c1dade868b19d1a29dbfeb8c513c7203f2ee318e53320e2e056bb8",
+      "object": "43832dd87daabaf4c495e6a8dcceef37b0eccf265267f1e61f79a9965b3aa61f",
+      "deps": {
+        "PairRows.Main": "f3fc592c7f28923bc19a43b29fd2b68fe72e673b146f76edd913ab6957509a91"
+      },
+      "reports": 9,
+      "elaboration": {
+        "file": "Ch4.Samples.strict.txt",
+        "sha256": "407017a5ca58e71caf1124a0b26d625247e3cc5e903d657e7d63006eb64ebd38",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Ch4.Samples.kernel.txt",
+        "sha256": "42cbb53b5f32e629a57b33e60c92455fbeeb69c1811f1148a5e420c8c9ed6612",
+        "exit": 0
+      },
+      "replay_group": [
+        "Ch4.Samples"
+      ]
+    },
+    "Ch4.CutLaws": {
+      "source": "97e047373d52e3762d68df2277fbec0679ed541aec50ea8f0048acc93c93391e",
+      "object": "02d302effa5c75f80261ecbf9ef9d0deb43e52ccf47e0abbe03db2f3816cc494",
+      "deps": {
+        "Ch4.Samples": "43832dd87daabaf4c495e6a8dcceef37b0eccf265267f1e61f79a9965b3aa61f"
+      },
+      "reports": 18,
+      "elaboration": {
+        "file": "Ch4.CutLaws.strict.txt",
+        "sha256": "844e91a8a5457e0825b4d08104a294500a3436e26a3e9e1be8b0da22a93b10ed",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Ch4.CutLaws.kernel.txt",
+        "sha256": "efdcb3bd4044be03671de2d2a1547275e67980530ca51bdcba1f62b5c11c2ca4",
+        "exit": 0
+      },
+      "replay_group": [
+        "Ch4.CutLaws"
+      ]
+    },
+    "Ch4.CutB": {
+      "source": "c55199d2c3f25632bc71aa11c04b945642d54bd5c7c04be55bae643c4a15dfdc",
+      "object": "9ab9053228fb3839ea8fd6034c83fb149cce9169330d6ff9954ea1ea914e010c",
+      "deps": {
+        "Ch4.CutLaws": "02d302effa5c75f80261ecbf9ef9d0deb43e52ccf47e0abbe03db2f3816cc494",
+        "PairLaurent.Main": "ebce96c826f438e5e809b508013c81961078e5b5c86ee719defb10693221b435"
+      },
+      "reports": 14,
+      "elaboration": {
+        "file": "Ch4.CutB.strict.txt",
+        "sha256": "4de35a4e5a1fced454051bf6130d9f909f1f2db75fee12d98d5c073869d3a9e8",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Ch4.CutB.kernel.txt",
+        "sha256": "42e1c901c2dea4cc6b3efebf0841b9006fbd021573c281c6269a6345bf866908",
+        "exit": 0
+      },
+      "replay_group": [
+        "Ch4.CutB"
+      ]
+    },
+    "Ch4.Quadratic": {
+      "source": "27aaddf089ae9dc91d09b2b4f6b8be252202e7c602d8fcfa57eb72ef58d1bd77",
+      "object": "1da633003de812e484d1d5cf6f6c93015e8eaffbb26ada1836585d3c15884f2c",
+      "deps": {
+        "PairC.Main": "63291dd09a8d040af872bcfc0d4d7e50d7caf218de198bbd17e95fb5a6849e7f"
+      },
+      "reports": 17,
+      "elaboration": {
+        "file": "Ch4.Quadratic.strict.txt",
+        "sha256": "7c8dc9a5475a6005bb52a0a4f8c9b95773052835200b08379c429e6023b9d179",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Ch4.Quadratic.kernel.txt",
+        "sha256": "ea6f4c369e6bf21a6f9f217f105196c3f4421c991213cb39d6d1ed76cbca2ddd",
+        "exit": 0
+      },
+      "replay_group": [
+        "Ch4.Quadratic"
+      ]
+    },
+    "Ch4.QuadCuts": {
+      "source": "cf8d6cba70a329ba328657775587738c26e405d5057764ca746e36669629d5a2",
+      "object": "7c6488ee8e8786fa8b6c5e3c172dc95fcbcde012d9e9674ad62e10929cef998d",
+      "deps": {
+        "Ch4.CutLaws": "02d302effa5c75f80261ecbf9ef9d0deb43e52ccf47e0abbe03db2f3816cc494",
+        "Ch4.Quadratic": "1da633003de812e484d1d5cf6f6c93015e8eaffbb26ada1836585d3c15884f2c"
+      },
+      "reports": 9,
+      "elaboration": {
+        "file": "Ch4.QuadCuts.strict.txt",
+        "sha256": "533793947944af63faf43a975195c6a54ae7a1fad0d7bd5955631007e05be745",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Ch4.QuadCuts.kernel.txt",
+        "sha256": "7fe650586388736ae89aa7a700d6537beeb3878d09669a6d3302521652ad1255",
+        "exit": 0
+      },
+      "replay_group": [
+        "Ch4.QuadCuts"
+      ]
+    },
+    "Ch4.FiniteTrials": {
+      "source": "4621f51e2d6bfaf628eb20840f151e0b717d1e3805cf2d625fc0d2b463602eca",
+      "object": "3cad1c330083d8532a1a6027ae7b57af2271f35e2d284f0d4a769f1ab1d7b905",
+      "deps": {
+        "Ch4.Quadratic": "1da633003de812e484d1d5cf6f6c93015e8eaffbb26ada1836585d3c15884f2c",
+        "PairCReal.Main": "45780e4298519a8285adcc670c89171425036f9e2f9fe0553c82b6f8cd16ae75"
+      },
+      "reports": 10,
+      "elaboration": {
+        "file": "Ch4.FiniteTrials.strict.txt",
+        "sha256": "a157afb619c39312b4f0027d439a33d246f48a04b5008a70d5229cc598803ac6",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Ch4.FiniteTrials.kernel.txt",
+        "sha256": "73b74666819d2a41756faf9174813b7abbcc7ddbc78507ddade6c2cb0301484e",
+        "exit": 0
+      },
+      "replay_group": [
+        "Ch4.FiniteTrials"
+      ]
+    },
+    "Ch4.CutC": {
+      "source": "a9fcea51d85338a3470fd2a2ca68196f804c0bf6d2ceea7eb52ba82b683e82b8",
+      "object": "36ac1ef04731bb0df52996e0041fa13b3848fd78f356eb4bd1cae6349883c6e9",
+      "deps": {
+        "Ch4.QuadCuts": "7c6488ee8e8786fa8b6c5e3c172dc95fcbcde012d9e9674ad62e10929cef998d",
+        "Ch4.FiniteTrials": "3cad1c330083d8532a1a6027ae7b57af2271f35e2d284f0d4a769f1ab1d7b905",
+        "PairLaurent.Main": "ebce96c826f438e5e809b508013c81961078e5b5c86ee719defb10693221b435"
+      },
+      "reports": 10,
+      "elaboration": {
+        "file": "Ch4.CutC.strict.txt",
+        "sha256": "90a394ff58c0f0a11db815c6763b492357e61b583a2c69cd708644c503ec619f",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Ch4.CutC.kernel.txt",
+        "sha256": "5cd7cef848a41b07ae34004ed4f1eaa575792d8367d7eec5ca3a134cfa08a21d",
+        "exit": 0
+      },
+      "replay_group": [
+        "Ch4.CutC"
+      ]
+    },
+    "Ch4.LowProducts": {
+      "source": "75902f729d18b36a3efd9badae6b8aee970230cdc239295dd0c21f3d2c499b73",
+      "object": "8418e0a42f256d242176dc34c1969cb9b54e05cc0b462e4df3ed1fef5938142f",
+      "deps": {
+        "Ch4.SixRows": "75049eb0e952997eba679e06e17c2bd4845f27a02cd869b2cd5288e90bdc3189",
+        "PairPrefix.Omega": "47d8346b7727856a3343c457562b6198cbd45e19cdb59571db1141b571e1ebc6"
+      },
+      "reports": 11,
+      "elaboration": {
+        "file": "Ch4.LowProducts.strict.txt",
+        "sha256": "ad245113578378185cf7c1e736ade480dd17b60cc7794dcb59d20ab9de2211d3",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Ch4.LowProducts.kernel.txt",
+        "sha256": "e60d725306738d94e4146a3af34a9b0eff70ff98cabe9876377cac6da1b50b09",
+        "exit": 0
+      },
+      "replay_group": [
+        "Ch4.LowProducts"
+      ]
+    },
+    "Ch4.QuotientBasis": {
+      "source": "f603705a8479dd36747d838bd752b492f300454833b1303c0aebfc56973de330",
+      "object": "ec2c21dfefffcba3670a9d57632269dff27549c4ac3adaa398a42611efdfe32f",
+      "deps": {
+        "Ch4.SixRows": "75049eb0e952997eba679e06e17c2bd4845f27a02cd869b2cd5288e90bdc3189"
+      },
+      "reports": 12,
+      "elaboration": {
+        "file": "Ch4.QuotientBasis.strict.txt",
+        "sha256": "47f3f4f633c0b7aecebedb9942d4a985bfaf2fdab261d68877acd82353a5294e",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Ch4.QuotientBasis.kernel.txt",
+        "sha256": "0740065851f421211cc31990ee5baee142b03008ba695e5e686d789e66d5f70e",
+        "exit": 0
+      },
+      "replay_group": [
+        "Ch4.QuotientBasis"
       ]
     }
   },
@@ -6956,7 +7224,16 @@
     "PairBSmooth.Visible": "d11e1d930fa48e7565fd1ab96c4e56e84d11c92472d67e160b98db89d26d1de5",
     "PairBSmooth.Upper": "fdc76af8791f8896ebfc943bbaea7edc9a1483ef236ce7f95449adc5b85d75b4",
     "Ch4.Uniform": "ea9f43b1b602d54fc68d023d3edabb950981e73af1dc68aef59c74eb1bc8baa2",
-    "Ch4.ShortFactor": "1a15e99ddc006e2508173887e9da7d26af3a196199d9c24a6fc631f9e9efd0ee"
+    "Ch4.ShortFactor": "1a15e99ddc006e2508173887e9da7d26af3a196199d9c24a6fc631f9e9efd0ee",
+    "Ch4.Samples": "43832dd87daabaf4c495e6a8dcceef37b0eccf265267f1e61f79a9965b3aa61f",
+    "Ch4.CutLaws": "02d302effa5c75f80261ecbf9ef9d0deb43e52ccf47e0abbe03db2f3816cc494",
+    "Ch4.CutB": "9ab9053228fb3839ea8fd6034c83fb149cce9169330d6ff9954ea1ea914e010c",
+    "Ch4.Quadratic": "1da633003de812e484d1d5cf6f6c93015e8eaffbb26ada1836585d3c15884f2c",
+    "Ch4.QuadCuts": "7c6488ee8e8786fa8b6c5e3c172dc95fcbcde012d9e9674ad62e10929cef998d",
+    "Ch4.FiniteTrials": "3cad1c330083d8532a1a6027ae7b57af2271f35e2d284f0d4a769f1ab1d7b905",
+    "Ch4.CutC": "36ac1ef04731bb0df52996e0041fa13b3848fd78f356eb4bd1cae6349883c6e9",
+    "Ch4.LowProducts": "8418e0a42f256d242176dc34c1969cb9b54e05cc0b462e4df3ed1fef5938142f",
+    "Ch4.QuotientBasis": "ec2c21dfefffcba3670a9d57632269dff27549c4ac3adaa398a42611efdfe32f"
   },
   "audits": {
     "Joint": {
@@ -7304,6 +7581,315 @@
         "sha256": "5c90c2a946cd9515af9de8e0690b47e32bb6563671e5b2fcc93cbb8cb3efa42c",
         "exit": 0
       }
+    },
+    "RealTests": {
+      "source": "c557ac611cf4f9a07f095a26a4150989577a07655d7836d01c156b7a9f978b0b",
+      "log": "a4611300a4e7238c7022f949bb6cca37bdd4c1066dc5c96f07480169e2d747ee",
+      "exit": 0,
+      "targets": [
+        "Ch4.Samples",
+        "Ch4.CutLaws",
+        "Ch4.CutB",
+        "Ch4.Quadratic",
+        "Ch4.QuadCuts",
+        "Ch4.FiniteTrials",
+        "Ch4.CutC",
+        "Ch4.LowProducts"
+      ],
+      "counts": {
+        "Ch4.Samples": [
+          11,
+          8
+        ],
+        "Ch4.CutLaws": [
+          20,
+          19
+        ],
+        "Ch4.CutB": [
+          17,
+          16
+        ],
+        "Ch4.Quadratic": [
+          36,
+          13
+        ],
+        "Ch4.QuadCuts": [
+          9,
+          7
+        ],
+        "Ch4.FiniteTrials": [
+          23,
+          18
+        ],
+        "Ch4.CutC": [
+          10,
+          9
+        ],
+        "Ch4.LowProducts": [
+          16,
+          13
+        ]
+      },
+      "kernel": {
+        "file": "Ch4Audit.RealTests.kernel.txt",
+        "sha256": "f6a6eb8349ad2045b618f351c03418f804900e362edd2fb33b38e46a22188c42",
+        "exit": 0
+      }
+    },
+    "Links": {
+      "source": "b9fd68a2512ea4d11c56e257c69b9f86501b0c7bc05bad0adc3d739cb8d21033",
+      "log": "b75091153734119ef12fdd9ebb62797ce6934463b0cddb3f65d5d0c3c6143dbc",
+      "exit": 0,
+      "targets": [
+        "ABCCommon.Model",
+        "ABCCommon.Data",
+        "ABCCommon.Quotient",
+        "ABCCommon.Actual",
+        "ABCCommon.History",
+        "PairPrefix.Pivots",
+        "PairPrefix.Canonical",
+        "PairPrefix.Main",
+        "PairRows.Matrix",
+        "PairRows.Unique",
+        "PairRows.Main",
+        "PairBReal.Definitions",
+        "PairBReal.Recovery",
+        "PairBReal.Main",
+        "PairCReal.Definitions",
+        "PairCReal.Recovery",
+        "PairCReal.Main",
+        "PairB.Trials",
+        "PairB.Circle",
+        "PairB.Homogeneous",
+        "PairB.Main",
+        "PairC.Square",
+        "PairC.SquareClosure",
+        "PairC.Data",
+        "PairC.Main",
+        "BCScalar.Candidate",
+        "BCScalar.Route",
+        "BCScalar.Terminal",
+        "BCScalar.Fiber",
+        "BCScalar.Main",
+        "BCWire.Images",
+        "PairPrefix.Tilt",
+        "PairPrefix.CenterPair",
+        "PairPrefix.ClosedHead",
+        "PairCReal.Inverse",
+        "PairCReal.Forward",
+        "PairCReal.Render",
+        "PairBReal.Range",
+        "PairBReal.Product",
+        "PairC.ArcExact",
+        "PairC.Escape",
+        "PairB.Finite",
+        "PairB.Zero",
+        "PairB.Nonzero"
+      ],
+      "counts": {
+        "ABCCommon.Model": [
+          27,
+          8
+        ],
+        "ABCCommon.Data": [
+          18,
+          4
+        ],
+        "ABCCommon.Quotient": [
+          24,
+          24
+        ],
+        "ABCCommon.Actual": [
+          14,
+          13
+        ],
+        "ABCCommon.History": [
+          11,
+          10
+        ],
+        "PairPrefix.Tilt": [
+          7,
+          7
+        ],
+        "PairPrefix.Canonical": [
+          6,
+          6
+        ],
+        "PairPrefix.Pivots": [
+          15,
+          15
+        ],
+        "PairPrefix.CenterPair": [
+          3,
+          2
+        ],
+        "PairPrefix.ClosedHead": [
+          4,
+          3
+        ],
+        "PairPrefix.Main": [
+          3,
+          3
+        ],
+        "PairRows.Matrix": [
+          14,
+          10
+        ],
+        "PairRows.Unique": [
+          6,
+          6
+        ],
+        "PairRows.Main": [
+          8,
+          7
+        ],
+        "PairB.Trials": [
+          27,
+          7
+        ],
+        "PairB.Finite": [
+          9,
+          8
+        ],
+        "PairB.Homogeneous": [
+          24,
+          18
+        ],
+        "PairB.Circle": [
+          16,
+          14
+        ],
+        "PairB.Nonzero": [
+          16,
+          12
+        ],
+        "PairB.Zero": [
+          16,
+          12
+        ],
+        "PairB.Main": [
+          7,
+          6
+        ],
+        "PairBReal.Definitions": [
+          15,
+          6
+        ],
+        "PairBReal.Product": [
+          6,
+          6
+        ],
+        "PairBReal.Range": [
+          11,
+          11
+        ],
+        "PairBReal.Recovery": [
+          12,
+          9
+        ],
+        "PairBReal.Main": [
+          10,
+          9
+        ],
+        "PairC.Square": [
+          12,
+          5
+        ],
+        "PairC.SquareClosure": [
+          3,
+          3
+        ],
+        "PairC.Data": [
+          24,
+          11
+        ],
+        "PairC.ArcExact": [
+          23,
+          23
+        ],
+        "PairC.Escape": [
+          10,
+          10
+        ],
+        "PairC.Main": [
+          4,
+          4
+        ],
+        "PairCReal.Definitions": [
+          17,
+          9
+        ],
+        "PairCReal.Render": [
+          14,
+          12
+        ],
+        "PairCReal.Recovery": [
+          29,
+          15
+        ],
+        "PairCReal.Inverse": [
+          9,
+          9
+        ],
+        "PairCReal.Forward": [
+          4,
+          4
+        ],
+        "PairCReal.Main": [
+          9,
+          8
+        ],
+        "BCScalar.Route": [
+          49,
+          19
+        ],
+        "BCScalar.Terminal": [
+          9,
+          8
+        ],
+        "BCScalar.Candidate": [
+          32,
+          9
+        ],
+        "BCScalar.Fiber": [
+          30,
+          12
+        ],
+        "BCScalar.Main": [
+          5,
+          5
+        ],
+        "BCWire.Images": [
+          9,
+          5
+        ]
+      },
+      "kernel": {
+        "file": "Ch4Audit.Links.kernel.txt",
+        "sha256": "dba85a3014e2001d4ceee1da75ea5ac88322376e58a443b8d1646ca4917bf439",
+        "exit": 0
+      }
+    },
+    "Basis": {
+      "source": "64b7f14232ccbaa78f23d4c31a6022ddc9c0883b7bead29b51049b03e055fb7e",
+      "log": "e2593b6b840618f76441a813989d3a4f75de8b328b9fb3b912715170be7526b8",
+      "exit": 0,
+      "targets": [
+        "Ch4.QuotientBasis"
+      ],
+      "counts": {
+        "Ch4.QuotientBasis": [
+          15,
+          8
+        ]
+      },
+      "kernel": {
+        "file": "Ch4Audit.Basis.kernel.txt",
+        "sha256": "195ac9a5ddb158d87dbda541130a858ddf0eae521e09bf9926aa82527b952146",
+        "exit": 0
+      }
     }
-  }
+  },
+  "guide": "d4b64e18517a6e6b871fe7574be0ac46fb2959149e1a52823a53166ac7becf60",
+  "statements": "7fe725bd873e24ed565a705464d0b6b71b20ce0de794691aec66cf726bf9afe9"
 }

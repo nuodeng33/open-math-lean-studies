@@ -54,8 +54,11 @@ def main():
     reject("incorrect declaration reference", lambda: replay.audit(damaged, manifest["audits"]["Joint"]["targets"]))
     damaged = joint.replace("[propext, Classical.choice, Quot.sound]", "[propext]", 1)
     reject("incorrect axiom list", lambda: replay.audit(damaged, manifest["audits"]["Joint"]["targets"]))
+    alter("changed proposition index", lambda p: p.update(statements="1" * 64))
+    alter("changed reading guide", lambda p: p.update(guide="1" * 64))
     print("All negative tests passed.")
 
 
 if __name__ == "__main__":
     main()
+
