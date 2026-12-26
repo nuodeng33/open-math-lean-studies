@@ -217,6 +217,10 @@ open Lean
 #print axioms RankCompetition.NR01.Transfer.OddPower.disconnected
 #print axioms RankCompetition.NR01.Transfer.Scale.shorter
 #print axioms RankCompetition.NR01.Transfer.Scale.Entries.two
+#print axioms RankCompetition.NR01.Transfer.Scale.necessary
+#print axioms RankCompetition.NR01.Transfer.Scale.split
+#print axioms RankCompetition.NR01.Transfer.Scale.Hit.prime
+#print axioms RankCompetition.NR01.Transfer.Arc.fresh
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -1041,7 +1045,13 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Transfer.Scale.disconnected,
     ``RankCompetition.NR01.Transfer.Scale.entry]),
   (``RankCompetition.NR01.Transfer.Scale.Entries.two, [
-    ``RankCompetition.NR01.Transfer.Scale.Defined.total])]
+    ``RankCompetition.NR01.Transfer.Scale.Defined.total]),
+  (``RankCompetition.NR01.Transfer.Scale.necessary, [
+    ``RankCompetition.NR01.Transfer.Scale.private_row,
+    ``RankCompetition.NR01.Transfer.Scale.automorphism,
+    ``RankCompetition.NR01.Transfer.Scale.linear_field,
+    ``RankCompetition.NR01.Transfer.Incidence.count,
+    ``RankCompetition.NR01.Transfer.Scale.Compatible.signable])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

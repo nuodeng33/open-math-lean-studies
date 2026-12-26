@@ -63,6 +63,7 @@ import RankCompetition.NR01.TransferArcTransitions
 import RankCompetition.NR01.TransferOddAntipodes
 import RankCompetition.NR01.TransferScaleKernel
 import RankCompetition.NR01.TransferScaleLinks
+import RankCompetition.NR01.TransferScaleNecessary
 
 /-!
 Research results for the two problem statements. The exact target
