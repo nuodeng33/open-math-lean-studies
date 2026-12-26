@@ -70,7 +70,10 @@
     "FirstPoleParameter",
     "FirstPoleFiber",
     "SecondPoleLinkCoordinates",
-    "SecondPoleLinkMiddleRange"
+    "SecondPoleLinkMiddleRange",
+    "FirstResidue235",
+    "FirstSliceDirect019",
+    "FirstSliceRoute019C"
   ],
   "claims": {
     "MF25.ReflectionSixthPacket.RatJet.secondIdealCheck_preserve": {
@@ -4992,6 +4995,140 @@
         "propext",
         "Classical.choice",
         "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.rawIdeal_unit_no_solution": {
+      "module": "BReflection.TransferResidueConsumer",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.rawIdeal_eval_zero": {
+      "module": "BReflection.TransferResidueConsumer",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.residue_equation_eval_zero": {
+      "module": "BReflection.TransferResidueConsumer",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Residue.no_root": {
+      "module": "FirstResidue",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Residue.extend_rows": {
+      "module": "FirstResidue",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Residue.map_row": {
+      "module": "FirstResidue",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.System235.inverse_vanishes": {
+      "module": "FirstResidue235",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.System235.unchanged": {
+      "module": "FirstResidue235",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "MultiplicationBudget.BReflection.System235.te0300b_d_zero": {
+      "module": "FirstResidue235",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.System235.te0300b_d_reduces": {
+      "module": "FirstResidue235",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.ExactPrefix.fixedCells2_eq": {
+      "module": "FirstSliceCached019",
+      "axioms": [
+        "propext",
+        "Classical.choice"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.ExactPrefix.fixedCells0_eq": {
+      "module": "FirstSliceCached019",
+      "axioms": [
+        "propext",
+        "Classical.choice"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.ExactPrefix.fixedCells1_eq": {
+      "module": "FirstSliceCached019",
+      "axioms": [
+        "propext",
+        "Classical.choice"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.ExactPrefix.fixedCells3_eq": {
+      "module": "FirstSliceCached019",
+      "axioms": [
+        "propext",
+        "Classical.choice"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.ExactPrefix.reduced_input": {
+      "module": "FirstSliceDirect019",
+      "axioms": [
+        "propext",
+        "Classical.choice"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.ExactPrefix.restored_input": {
+      "module": "FirstSliceDirect019",
+      "axioms": [
+        "propext",
+        "Classical.choice"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.ExactPrefix.directPush": {
+      "module": "FirstSliceDirect019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.ExactPrefix.initial_size": {
+      "module": "FirstSliceDirect019",
+      "axioms": [
+        "propext",
+        "Classical.choice"
       ]
     }
   },
@@ -13182,6 +13319,506 @@
       "imports_checked": {
         "SecondPoleLinkBase": "1e16bd5dc4d54ab37c5b85f08ca817d8d7b7f494750e2c6725994c092d839f80"
       }
+    },
+    "BReflection.TransferFamily": {
+      "source": "5caab6b90e711b3912a9a93ad5e40a38a25ccac351eb2a025be62827a8b245fb",
+      "root": "here",
+      "compiled_source": "5caab6b90e711b3912a9a93ad5e40a38a25ccac351eb2a025be62827a8b245fb",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "23b93b9dce3621ba96aa5cd97b8b79cfaa18d5b24f92a981b8b30b67518ba591",
+      "imports": [
+        "BReflection.TransferChunkSoundness"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.family_inverse_unit' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "c3805c7381528ff2384930166f2548b2bd2747cadb4d7aa966a9e02a0f53026a",
+      "imports_checked": {
+        "BReflection.TransferChunkSoundness": "5d73db3c507c76a05600142dc200bbf322690b1ee45c41405339e7f8110af123"
+      }
+    },
+    "BReflection.TransferResidueConsumer": {
+      "source": "3cb7e5d43f5c6c395f14a0256d8b4ba92784ca249c0a737827a5ce7158db0ddf",
+      "root": "here",
+      "compiled_source": "3cb7e5d43f5c6c395f14a0256d8b4ba92784ca249c0a737827a5ce7158db0ddf",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "ab149d8650cb4ab6214b3150eb680e434c1311a1acec540ecd717b6b423a320d",
+      "imports": [
+        "BReflection.TransferFamily",
+        "Mathlib.Algebra.MvPolynomial.Eval"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.rawIdeal_eval_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.rawIdeal_unit_no_solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.residue_equation_eval_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "cbbc23702be4dc20821c43a5d0e1a3a6343a4395feb787f77943f9ab9ecd5345",
+      "imports_checked": {
+        "BReflection.TransferFamily": "23b93b9dce3621ba96aa5cd97b8b79cfaa18d5b24f92a981b8b30b67518ba591"
+      }
+    },
+    "FirstResidue": {
+      "source": "6069be7ef0df8795d1cc0034f282ca2bee50935e6fdc8ff8dffe473c1d24891c",
+      "root": "here",
+      "compiled_source": "6069be7ef0df8795d1cc0034f282ca2bee50935e6fdc8ff8dffe473c1d24891c",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "7fb994b3caff76c8cb577e4e298e88360baa9f6b2ce3833bc7f4aa736576012b",
+      "imports": [
+        "BReflection.TransferResidueConsumer",
+        "Mathlib.Tactic.Ring"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.Residue.map_row' depends on axioms: [propext, Quot.sound]\n'MultiplicationBudget.BReflection.Residue.extend_rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.Residue.no_root' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "c2f15137ed2c09a45879334ebaec84ba72d103d94be2a50b0125f7bec2a8447a",
+      "imports_checked": {
+        "BReflection.TransferResidueConsumer": "ab149d8650cb4ab6214b3150eb680e434c1311a1acec540ecd717b6b423a320d"
+      }
+    },
+    "CF235.Original": {
+      "source": "7a94e45a75a97b4bf9f9463c92bf6d26af8932dc536c8ca54b09ea125f1fb3cc",
+      "root": "finite",
+      "compiled_source": "7a94e45a75a97b4bf9f9463c92bf6d26af8932dc536c8ca54b09ea125f1fb3cc",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "e87816e6a3e47b81613eb00925409d8560c159e9cbf2e5e939ff318181ffea3b",
+      "imports": [
+        "BReflection.DenseShift"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "BReflection.DenseShift": "17bd84a59cdd4afdf534f9d858aceff839483718fcfc443525c8631911fe0d6b"
+      }
+    },
+    "CF235.Block0000": {
+      "source": "1a6015e5417f3bcc6db9a5be6083f04a76ccb52a692db7f3e0d2767996b68883",
+      "root": "finite",
+      "compiled_source": "1a6015e5417f3bcc6db9a5be6083f04a76ccb52a692db7f3e0d2767996b68883",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "453c68b6112a4526ed471cdfd057ca33dbd56c1461b3afa5a2afcf1099b97acb",
+      "imports": [
+        "CF235.Original"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "CF235.Original": "e87816e6a3e47b81613eb00925409d8560c159e9cbf2e5e939ff318181ffea3b"
+      }
+    },
+    "CF235.Block0001": {
+      "source": "24b4fa1ba636e7597373ec875068970a9f1b07449a5a39ae9fba5fd7e6fd8171",
+      "root": "finite",
+      "compiled_source": "24b4fa1ba636e7597373ec875068970a9f1b07449a5a39ae9fba5fd7e6fd8171",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "67c47c9d76a7445f6b2535708368aed9022e9591441892806d61125109ffefe6",
+      "imports": [
+        "CF235.Block0000"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "CF235.Block0000": "453c68b6112a4526ed471cdfd057ca33dbd56c1461b3afa5a2afcf1099b97acb"
+      }
+    },
+    "CF235.Block0002": {
+      "source": "88582667ee6c37ae7fe3e1a7b7338efcf26b8186af9902b0905d3f779f196445",
+      "root": "finite",
+      "compiled_source": "88582667ee6c37ae7fe3e1a7b7338efcf26b8186af9902b0905d3f779f196445",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "4b0027543d45ee8507e66c7639dc4a043c85f8e970df345ebaf0f8102a70903a",
+      "imports": [
+        "CF235.Block0001"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "CF235.Block0001": "67c47c9d76a7445f6b2535708368aed9022e9591441892806d61125109ffefe6"
+      }
+    },
+    "CF235.Block0003": {
+      "source": "ca82cacb699af852b07735ac646f340799293040f06387b11a34764dfc81abb2",
+      "root": "finite",
+      "compiled_source": "ca82cacb699af852b07735ac646f340799293040f06387b11a34764dfc81abb2",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "5f3ce5aceba53a858769a695bfda8980d832d1b62c642f75bd5bc3fcc24f2fbc",
+      "imports": [
+        "CF235.Block0002"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "CF235.Block0002": "4b0027543d45ee8507e66c7639dc4a043c85f8e970df345ebaf0f8102a70903a"
+      }
+    },
+    "CF235.Block0004": {
+      "source": "d3aeb9943cdfc0cc7fcc331f8c77883fa5f04ad2a5da9283919b6d753e176046",
+      "root": "finite",
+      "compiled_source": "d3aeb9943cdfc0cc7fcc331f8c77883fa5f04ad2a5da9283919b6d753e176046",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "014015f1fc0605d4b791900dcca2e088db32803f8b23a2393a8ab353fbaaea33",
+      "imports": [
+        "CF235.Block0003"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "CF235.Block0003": "5f3ce5aceba53a858769a695bfda8980d832d1b62c642f75bd5bc3fcc24f2fbc"
+      }
+    },
+    "CF235.Block0005": {
+      "source": "4a44ecb1c72a08b218f307f6ee400bc367c20e3671c427bc90b8c1fa0809b50d",
+      "root": "finite",
+      "compiled_source": "4a44ecb1c72a08b218f307f6ee400bc367c20e3671c427bc90b8c1fa0809b50d",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "e710c5e7881025c956aac6d489ad8bbd418a95ccd51ffc30a2bf0a3db379f168",
+      "imports": [
+        "CF235.Block0004"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "CF235.Block0004": "014015f1fc0605d4b791900dcca2e088db32803f8b23a2393a8ab353fbaaea33"
+      }
+    },
+    "CF235.Block0006": {
+      "source": "fcb5d527709b7d44aee4d9139a0c60453079b8e314cf54952d386657fd3f7a5f",
+      "root": "finite",
+      "compiled_source": "fcb5d527709b7d44aee4d9139a0c60453079b8e314cf54952d386657fd3f7a5f",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "906fb23168aa51025118f06deb952eab4155458a88faf495f0ef609fb4cc3311",
+      "imports": [
+        "CF235.Block0005"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "CF235.Block0005": "e710c5e7881025c956aac6d489ad8bbd418a95ccd51ffc30a2bf0a3db379f168"
+      }
+    },
+    "CF235.Block0007": {
+      "source": "8e7824bb3a9d235cf1135ebef7921286f9ab21412305af5206cbf1fa6f4f44e2",
+      "root": "finite",
+      "compiled_source": "8e7824bb3a9d235cf1135ebef7921286f9ab21412305af5206cbf1fa6f4f44e2",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "e6d474f3f57c96a409a3c3953e9d0cb8b4dc4077139a9ed52553aae28f76d295",
+      "imports": [
+        "CF235.Block0006"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "CF235.Block0006": "906fb23168aa51025118f06deb952eab4155458a88faf495f0ef609fb4cc3311"
+      }
+    },
+    "CF235.Block0008": {
+      "source": "6eca0cf2f698c0e9c675ee36cec62373a4630a4db4d5910dad9c198a85df473e",
+      "root": "finite",
+      "compiled_source": "6eca0cf2f698c0e9c675ee36cec62373a4630a4db4d5910dad9c198a85df473e",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "c5f1f4ccec7b9cca940b4f905d583290a173cd2a77d92256d2e5eee68fc03295",
+      "imports": [
+        "CF235.Block0007"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "CF235.Block0007": "e6d474f3f57c96a409a3c3953e9d0cb8b4dc4077139a9ed52553aae28f76d295"
+      }
+    },
+    "CF235.Block0009": {
+      "source": "5c806d89d780899cec84a208b9fbe1489099f8ba05e56a2fb92ab858213361c7",
+      "root": "finite",
+      "compiled_source": "5c806d89d780899cec84a208b9fbe1489099f8ba05e56a2fb92ab858213361c7",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "d33493cdc9a366d83ed877e67485ce24fa5d29364238d020a0fd024945cfc817",
+      "imports": [
+        "CF235.Block0008"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "CF235.Block0008": "c5f1f4ccec7b9cca940b4f905d583290a173cd2a77d92256d2e5eee68fc03295"
+      }
+    },
+    "CF235.Block0010": {
+      "source": "160c88529daf16a64254276aa3ca6cf063cc77ad521720a6d1a109438665783e",
+      "root": "finite",
+      "compiled_source": "160c88529daf16a64254276aa3ca6cf063cc77ad521720a6d1a109438665783e",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "4189e57c7016e1d6eaeff36d41899c696fec7ce46bea1be1a05447bf426328a1",
+      "imports": [
+        "CF235.Block0009"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "CF235.Block0009": "d33493cdc9a366d83ed877e67485ce24fa5d29364238d020a0fd024945cfc817"
+      }
+    },
+    "CF235.Block0011": {
+      "source": "ecb6258871e82246fe6f0d432c9f9b2675f474700f04648e64046ef063c0511e",
+      "root": "finite",
+      "compiled_source": "ecb6258871e82246fe6f0d432c9f9b2675f474700f04648e64046ef063c0511e",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "7c8824213f5e0fbd506e4d20de5a5bcb9614b5264ec0bf4c2fc266a604c2297c",
+      "imports": [
+        "CF235.Block0010"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "CF235.Block0010": "4189e57c7016e1d6eaeff36d41899c696fec7ce46bea1be1a05447bf426328a1"
+      }
+    },
+    "CF235.Block0012": {
+      "source": "d69e109701436dcf1bdd83d62d256dcfcfaff19d5afc249fe91faf101daad1e8",
+      "root": "finite",
+      "compiled_source": "d69e109701436dcf1bdd83d62d256dcfcfaff19d5afc249fe91faf101daad1e8",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "5dc3bfbcfb06ea7ef8c6add7faa0c1e347069c4020470ef241ba409b97e9ddc4",
+      "imports": [
+        "CF235.Block0011"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "CF235.Block0011": "7c8824213f5e0fbd506e4d20de5a5bcb9614b5264ec0bf4c2fc266a604c2297c"
+      }
+    },
+    "CF235.Block0013": {
+      "source": "d891c562dffb2867d8fcbdef548013bd183f198af3ae85ff2664e26450ebd084",
+      "root": "finite",
+      "compiled_source": "d891c562dffb2867d8fcbdef548013bd183f198af3ae85ff2664e26450ebd084",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "2f83767f0074f77e3e43a369467066ba5c80f6a6c16b1f6973922b6f9f698054",
+      "imports": [
+        "CF235.Block0012"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "CF235.Block0012": "5dc3bfbcfb06ea7ef8c6add7faa0c1e347069c4020470ef241ba409b97e9ddc4"
+      }
+    },
+    "CF235.Block0014": {
+      "source": "ae4da4fae20237bceb19ae5a7ca20e73bb089f6f3d8b1b913f7eb2a74f7b2b43",
+      "root": "finite",
+      "compiled_source": "ae4da4fae20237bceb19ae5a7ca20e73bb089f6f3d8b1b913f7eb2a74f7b2b43",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "fe536c16a60402bc9dffc1fb9f225248aad09babffb1e352b73ab958aa9c2695",
+      "imports": [
+        "CF235.Block0013"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "CF235.Block0013": "2f83767f0074f77e3e43a369467066ba5c80f6a6c16b1f6973922b6f9f698054"
+      }
+    },
+    "CF235.Block0015": {
+      "source": "fa1cff1b5a4c85023f7c3772ca46790de5d954ab92f7a6b403b6a7147a230bb0",
+      "root": "finite",
+      "compiled_source": "fa1cff1b5a4c85023f7c3772ca46790de5d954ab92f7a6b403b6a7147a230bb0",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "49be16397b1b1860b689f7b1378e10e2afaa40fae7e63689ba515e07e013adf7",
+      "imports": [
+        "CF235.Block0014"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "CF235.Block0014": "fe536c16a60402bc9dffc1fb9f225248aad09babffb1e352b73ab958aa9c2695"
+      }
+    },
+    "CF235.Block0016": {
+      "source": "ad82032103301397a08555c3f8b967cd351bc9e98943cdbc99ec4af02d0fe02b",
+      "root": "finite",
+      "compiled_source": "ad82032103301397a08555c3f8b967cd351bc9e98943cdbc99ec4af02d0fe02b",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "de0748c9495a885716fb4fdf6ffcb53ad27583834485ec25182f1f7a70715d95",
+      "imports": [
+        "CF235.Block0015"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "CF235.Block0015": "49be16397b1b1860b689f7b1378e10e2afaa40fae7e63689ba515e07e013adf7"
+      }
+    },
+    "CF235.Final": {
+      "source": "e54d227c9ec505e685a14069b21b298cfe7e65d8460bf501e6c76efaf52c8b6e",
+      "root": "finite",
+      "compiled_source": "e54d227c9ec505e685a14069b21b298cfe7e65d8460bf501e6c76efaf52c8b6e",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "237ff2c30f742d6500b9326c68a3f52fe3a14304b60f63630e227a861d183466",
+      "imports": [
+        "CF235.Block0016"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.System235.sys235_reflection_tenth_complete_te0300b_d_unit_ideal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "677eac4c154e1b49aa37877f8bab7a88bf77a5310de5ae9089c0076ad04e43e8",
+      "imports_checked": {
+        "CF235.Block0016": "de0748c9495a885716fb4fdf6ffcb53ad27583834485ec25182f1f7a70715d95"
+      }
+    },
+    "FirstResidue235": {
+      "source": "eacc23b33199fff73c1d8ca3ea584987db7ca784852f3a4911df44bfa101884d",
+      "root": "here",
+      "compiled_source": "eacc23b33199fff73c1d8ca3ea584987db7ca784852f3a4911df44bfa101884d",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "e4192091c3343dd012e51a84e837fdf0473d1fb8f9dfb829a3bf6365729d5f91",
+      "imports": [
+        "FirstResidue",
+        "CF235.Final",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.LinearCombination"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.System235.unchanged' depends on axioms: [propext]\n'MultiplicationBudget.BReflection.System235.inverse_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.System235.te0300b_d_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.System235.te0300b_d_reduces' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "2e547d4c739480965a285901983f4ff38ea7111538ac3203af14618b525687c5",
+      "imports_checked": {
+        "FirstResidue": "7fb994b3caff76c8cb577e4e298e88360baa9f6b2ce3833bc7f4aa736576012b",
+        "CF235.Final": "237ff2c30f742d6500b9326c68a3f52fe3a14304b60f63630e227a861d183466"
+      }
+    },
+    "FirstSliceCached019": {
+      "source": "860b13e2555094a2f59c16715b877418bbb2b854d40d43eda4109a2fc7923d8b",
+      "root": "here",
+      "compiled_source": "860b13e2555094a2f59c16715b877418bbb2b854d40d43eda4109a2fc7923d8b",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "b61938bda8819878d0ccdc79f6328158bbe61e230a541cfe62d358ced949b46d",
+      "imports": [
+        "FirstSliceStream019P00002",
+        "Lean"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.TransferWide.System019.ExactPrefix.fixedCells0_eq' depends on axioms: [propext,\n Classical.choice]\n'MultiplicationBudget.BReflection.TransferWide.System019.ExactPrefix.fixedCells1_eq' depends on axioms: [propext,\n Classical.choice]\n'MultiplicationBudget.BReflection.TransferWide.System019.ExactPrefix.fixedCells2_eq' depends on axioms: [propext,\n Classical.choice]\n'MultiplicationBudget.BReflection.TransferWide.System019.ExactPrefix.fixedCells3_eq' depends on axioms: [propext,\n Classical.choice]\n",
+      "elaboration": "d6e68f2785a0feb0e559f38364ace2b13041cbd5b272dc4b81572cea5f2a6160",
+      "imports_checked": {
+        "FirstSliceStream019P00002": "f25b751237fbe1d83653dfb1a5f10ef630e61cbe65bc1200c6c52f685a348e6e"
+      }
+    },
+    "FirstSliceDirect019": {
+      "source": "5213c33a23104303bdc2196deaafbe56828608096e34beab77a9c5a8fec3da61",
+      "root": "here",
+      "compiled_source": "5213c33a23104303bdc2196deaafbe56828608096e34beab77a9c5a8fec3da61",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "fe22e4929490c2c1cf3c29d660e8aa320f58724a5997af48238a36c6cd99cd32",
+      "imports": [
+        "FirstSliceCached019"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.TransferWide.System019.ExactPrefix.initial_size' depends on axioms: [propext,\n Classical.choice]\n'MultiplicationBudget.BReflection.TransferWide.System019.ExactPrefix.restored_input' depends on axioms: [propext,\n Classical.choice]\n'MultiplicationBudget.BReflection.TransferWide.System019.ExactPrefix.reduced_input' depends on axioms: [propext,\n Classical.choice]\n'MultiplicationBudget.BReflection.TransferWide.System019.ExactPrefix.directPush' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "f25a7145a8a7264b0553afc343f9212d253c7462bbd0205e27b097a1c160ce4b",
+      "imports_checked": {
+        "FirstSliceCached019": "b61938bda8819878d0ccdc79f6328158bbe61e230a541cfe62d358ced949b46d"
+      }
+    },
+    "NW019S.Routes000": {
+      "source": "e1178ecdbbbf4f26688afdc9fa327a6729b74dc43d5eb6cac4a4565697bf08f1",
+      "root": "here",
+      "compiled_source": "e1178ecdbbbf4f26688afdc9fa327a6729b74dc43d5eb6cac4a4565697bf08f1",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "224507a5cd55cf3bb0b96bee28c8992cd6a06d06f51c41de51c0825faa59307c",
+      "imports": [
+        "NW019S.Original"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "NW019S.Original": "2cc126225d936f506307fd2a084e939e8983f2b84276945f8e8d383ff3ae56da"
+      }
+    },
+    "FirstSliceRoute019A": {
+      "source": "6e44e7b97dc1a5e9b9377f6406f0eb4b1ba961bec1af00a361caae065a7e6429",
+      "root": "here",
+      "compiled_source": "6e44e7b97dc1a5e9b9377f6406f0eb4b1ba961bec1af00a361caae065a7e6429",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "8f7cd2b67e596ee5176b4195a4a93f35416ea213cfd0d00a2eda6e93378172f9",
+      "imports": [
+        "NW019S.Routes000"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "NW019S.Routes000": "224507a5cd55cf3bb0b96bee28c8992cd6a06d06f51c41de51c0825faa59307c"
+      }
+    },
+    "FirstSliceRoute019B": {
+      "source": "dcb8b8485d5b6d537b996384516df6d62d69d41b6a29218890c828da2d3d519b",
+      "root": "here",
+      "compiled_source": "dcb8b8485d5b6d537b996384516df6d62d69d41b6a29218890c828da2d3d519b",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "dee1e23a11fccd14b33ee8948deb896f988c462f0645b6ffbae915fbc715babf",
+      "imports": [
+        "FirstSliceRoute019A"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstSliceRoute019A": "8f7cd2b67e596ee5176b4195a4a93f35416ea213cfd0d00a2eda6e93378172f9"
+      }
+    },
+    "FirstSliceRoute019C": {
+      "source": "7aaab4f9dbf1a8b70f1b227a72a5d2918f0253f8cea205f5fc631af9d438d5e4",
+      "root": "here",
+      "compiled_source": "7aaab4f9dbf1a8b70f1b227a72a5d2918f0253f8cea205f5fc631af9d438d5e4",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "b97d9971e68e1033864537bb67bec1d262dd7137903b79f9d3c878014159f502",
+      "imports": [
+        "FirstSliceRoute019B"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstSliceRoute019B": "dee1e23a11fccd14b33ee8948deb896f988c462f0645b6ffbae915fbc715babf"
+      }
     }
   },
   "checks": {
@@ -14295,6 +14932,89 @@
       },
       "method": "LeanChecker.replayFromImports",
       "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
+    },
+    "Sequential_ea3535300613aae5d0b462cf": {
+      "exit": 0,
+      "log": "7323cbf30953126129e2ea30ea2889cc286267fcfe8a693e92afc535131b9d17",
+      "objects": {
+        "BReflection.TransferFamily": "23b93b9dce3621ba96aa5cd97b8b79cfaa18d5b24f92a981b8b30b67518ba591",
+        "BReflection.TransferResidueConsumer": "ab149d8650cb4ab6214b3150eb680e434c1311a1acec540ecd717b6b423a320d",
+        "FirstResidue": "7fb994b3caff76c8cb577e4e298e88360baa9f6b2ce3833bc7f4aa736576012b"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "BReflection.TransferFamily",
+        "BReflection.TransferResidueConsumer",
+        "FirstResidue"
+      ]
+    },
+    "CF235": {
+      "exit": 0,
+      "log": "ddfd2d4935c803597af12a2398e8d57604532feac65c77c544d2452c25e161d6",
+      "objects": {
+        "CF235.Original": "e87816e6a3e47b81613eb00925409d8560c159e9cbf2e5e939ff318181ffea3b",
+        "CF235.Final": "237ff2c30f742d6500b9326c68a3f52fe3a14304b60f63630e227a861d183466",
+        "CF235.Block0016": "de0748c9495a885716fb4fdf6ffcb53ad27583834485ec25182f1f7a70715d95",
+        "CF235.Block0015": "49be16397b1b1860b689f7b1378e10e2afaa40fae7e63689ba515e07e013adf7",
+        "CF235.Block0014": "fe536c16a60402bc9dffc1fb9f225248aad09babffb1e352b73ab958aa9c2695",
+        "CF235.Block0013": "2f83767f0074f77e3e43a369467066ba5c80f6a6c16b1f6973922b6f9f698054",
+        "CF235.Block0012": "5dc3bfbcfb06ea7ef8c6add7faa0c1e347069c4020470ef241ba409b97e9ddc4",
+        "CF235.Block0011": "7c8824213f5e0fbd506e4d20de5a5bcb9614b5264ec0bf4c2fc266a604c2297c",
+        "CF235.Block0010": "4189e57c7016e1d6eaeff36d41899c696fec7ce46bea1be1a05447bf426328a1",
+        "CF235.Block0009": "d33493cdc9a366d83ed877e67485ce24fa5d29364238d020a0fd024945cfc817",
+        "CF235.Block0008": "c5f1f4ccec7b9cca940b4f905d583290a173cd2a77d92256d2e5eee68fc03295",
+        "CF235.Block0007": "e6d474f3f57c96a409a3c3953e9d0cb8b4dc4077139a9ed52553aae28f76d295",
+        "CF235.Block0006": "906fb23168aa51025118f06deb952eab4155458a88faf495f0ef609fb4cc3311",
+        "CF235.Block0005": "e710c5e7881025c956aac6d489ad8bbd418a95ccd51ffc30a2bf0a3db379f168",
+        "CF235.Block0004": "014015f1fc0605d4b791900dcca2e088db32803f8b23a2393a8ab353fbaaea33",
+        "CF235.Block0003": "5f3ce5aceba53a858769a695bfda8980d832d1b62c642f75bd5bc3fcc24f2fbc",
+        "CF235.Block0002": "4b0027543d45ee8507e66c7639dc4a043c85f8e970df345ebaf0f8102a70903a",
+        "CF235.Block0001": "67c47c9d76a7445f6b2535708368aed9022e9591441892806d61125109ffefe6",
+        "CF235.Block0000": "453c68b6112a4526ed471cdfd057ca33dbd56c1461b3afa5a2afcf1099b97acb"
+      },
+      "method": "leanchecker -v"
+    },
+    "Imports_FirstResidue235": {
+      "exit": 0,
+      "log": "7fddb29688c9d482b58ac26a8101530fe02d4dbe90dc69f959fc14d65b80ac5c",
+      "objects": {
+        "FirstResidue235": "e4192091c3343dd012e51a84e837fdf0473d1fb8f9dfb829a3bf6365729d5f91"
+      },
+      "method": "LeanChecker.replayFromImports",
+      "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
+    },
+    "Sequential_aa766e1801c7324538efd8bc": {
+      "exit": 0,
+      "log": "05fc6b15e4cb2fbd429f055ddbe77ea5459676336b864eaf151c1692997c74b1",
+      "objects": {
+        "FirstSliceCached019": "b61938bda8819878d0ccdc79f6328158bbe61e230a541cfe62d358ced949b46d",
+        "FirstSliceDirect019": "fe22e4929490c2c1cf3c29d660e8aa320f58724a5997af48238a36c6cd99cd32"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "FirstSliceCached019",
+        "FirstSliceDirect019"
+      ]
+    },
+    "Sequential_bc08dd53f39be195f7d4557d": {
+      "exit": 0,
+      "log": "e4bf412ed6938ad0f734bd82fc6b20b1ab274ef66580598b3c12cd17be27f301",
+      "objects": {
+        "NW019S.Routes000": "224507a5cd55cf3bb0b96bee28c8992cd6a06d06f51c41de51c0825faa59307c",
+        "FirstSliceRoute019A": "8f7cd2b67e596ee5176b4195a4a93f35416ea213cfd0d00a2eda6e93378172f9",
+        "FirstSliceRoute019B": "dee1e23a11fccd14b33ee8948deb896f988c462f0645b6ffbae915fbc715babf",
+        "FirstSliceRoute019C": "b97d9971e68e1033864537bb67bec1d262dd7137903b79f9d3c878014159f502"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "NW019S.Routes000",
+        "FirstSliceRoute019A",
+        "FirstSliceRoute019B",
+        "FirstSliceRoute019C"
+      ]
     }
   },
   "audits": {
@@ -15097,6 +15817,63 @@
       "source": "c85275d11ce7a079c9425e0e55b1d5d4d69c08b7bd7689a944c1d10f685742f3",
       "counts": {
         "SecondPoleLinkMiddleRange": 32
+      }
+    },
+    "Residue235Module": {
+      "exit": 0,
+      "log": "e3f7753dce90296aed997af7ef4682e71a033f8df2826068236772c30895fe02",
+      "source": "1c55b0a2c1854f116293eb60cfddc47a57123425ccd698c67c479461347bf9c4",
+      "counts": {
+        "BReflection.TransferFamily": 5,
+        "BReflection.TransferResidueConsumer": 3,
+        "FirstResidue": 18,
+        "FirstResidue235": 12
+      }
+    },
+    "CF235": {
+      "exit": 0,
+      "log": "93c70dff70c7b0c782cea2d48b67335b109a448ad5a2382f1b8523fdabdd3fa5",
+      "source": "2fa498725d958ed2c057588902f8f45d479e0cea77c6ccbba2ec745fc8f3b708",
+      "counts": {
+        "CF235.Original": 78,
+        "CF235.Block0000": 1191,
+        "CF235.Block0001": 768,
+        "CF235.Block0002": 630,
+        "CF235.Block0003": 669,
+        "CF235.Block0004": 447,
+        "CF235.Block0005": 381,
+        "CF235.Block0006": 291,
+        "CF235.Block0007": 363,
+        "CF235.Block0008": 411,
+        "CF235.Block0009": 240,
+        "CF235.Block0010": 195,
+        "CF235.Block0011": 219,
+        "CF235.Block0012": 252,
+        "CF235.Block0013": 315,
+        "CF235.Block0014": 315,
+        "CF235.Block0015": 315,
+        "CF235.Block0016": 45,
+        "CF235.Final": 5
+      }
+    },
+    "FirstSliceCached019Group": {
+      "exit": 0,
+      "log": "a4546fae6fd99f1b56305fb865e969de52a69b36b84cfff01e33219c4caa42a5",
+      "source": "16e9f5383bfc1801e3466b79c1367cd66a20f919b000c28bb06cb796bd1aa496",
+      "counts": {
+        "FirstSliceCached019": 28,
+        "FirstSliceDirect019": 13
+      }
+    },
+    "FirstSliceRoutes019Group": {
+      "exit": 0,
+      "log": "f1324b8272c7726eb591b9c5d3eebe29d4f7e8a0835e9480d7a24a968e2ca14d",
+      "source": "fc7d4106f8ef017596091e4765c9363c6ba366323753992f217b412fc57ee09d",
+      "counts": {
+        "NW019S.Routes000": 5,
+        "FirstSliceRoute019A": 15,
+        "FirstSliceRoute019B": 15,
+        "FirstSliceRoute019C": 15
       }
     }
   },
@@ -16516,7 +17293,7 @@
       "verbose": false
     }
   },
-  "declarations": 20044,
+  "declarations": 27303,
   "input019": {
     "archive": "cca8df5b76532e71f2e042c1260a9d079fba1942805f36d10daa663f7c41a425",
     "original": "3d9d76f0c22854efd9f13b9361a724bb47fc8b5ae032acf3f13b9f7ec8c1accb",
