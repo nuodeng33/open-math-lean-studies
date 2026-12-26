@@ -49,7 +49,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [5 · Printed source determinants](Chapter05/PrintedShort/README.md) | Eight exact residues for the seed 1234 recurrence in the first edition |
 | [5 · Printed Jacobians](Chapter05/PrintedJ/README.md) | The seed-1234 Jacobians in rows 1 and 6 have determinants 659 and 390 modulo 1009. Both 119-module dependency closures passed kernel replay. They share 108 modules. |
 | [5 · Complete printed table](Chapter05/PrintedTable/README.md) | The 302-module input set covers all eight printed pairs and the original variations. Only cases with returned verification records count as checked. |
-| [5 · Segmented construction](Chapter05/Transfer/README.md) | Source packages and verification instructions for eight templates, analytic selection and the lower limit. The input inventory alone gives no credit for the endpoints. |
+| [5 · Segmented construction](Chapter05/Transfer/README.md) | The [wiring replay](Chapter05/RemoteEvidence/README.md) verifies eight circuit templates, the 0.612 construction and analytic selection for sufficiently large budgets. The three-model 0.613 limit needs the separate converse and limit calculation. |
 | [5–6 · Prefix ranks and quartic geometry](Chapter05/PrefixBase/README.md) | Rank and reconstruction lemmas, horizontal cylinders, tilted closures and the projection test for a chamber |
 | [6 · Eight-product histories](Chapter06/Eight/sources.json) | The actual finite sieve, generic flag finiteness, all 32 open images and 31 archived inverse checks |
 | [6 · Canonical coordinates](Chapter06/History/manifest.json) | All 32 words, the split into nine deeper drops and 23 other words, and a lift with zero constant slots for every multiplication |

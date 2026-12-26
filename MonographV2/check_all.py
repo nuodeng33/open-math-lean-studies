@@ -42,6 +42,9 @@ def main():
     subprocess.run([sys.executable, "-B", str(printed / "verify_closure.py")], cwd=ROOT, check=True)
     if args.test:
         subprocess.run([sys.executable, "-B", str(printed / "test_baseline.py")], cwd=ROOT, check=True)
+    print("Checking Chapter 5 returned kernel transcripts", flush=True)
+    remote = ROOT / "Chapter05/RemoteEvidence"
+    subprocess.run([sys.executable, "-B", str(remote / "replay.py")], cwd=remote, check=True)
     index = ROOT / "Chapter05/Published"
     print("Checking Chapter 5 first edition index", flush=True)
     subprocess.run([sys.executable, "-B", str(index / "verify.py"), str(ROOT.parent / "Monograph")],
