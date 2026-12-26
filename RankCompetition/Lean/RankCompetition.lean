@@ -23,6 +23,7 @@ import RankCompetition.NR01.ShadowNoHex
 import RankCompetition.NR01.TransferExactDistance
 import RankCompetition.NR01.TransferSmallSide
 import RankCompetition.NR01.ShadowFortyTwo
+import RankCompetition.TR05.BinaryAll
 
 /-!
 Research results for the two problem statements. The exact target
