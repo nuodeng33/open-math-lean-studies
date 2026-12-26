@@ -6,6 +6,10 @@ The [inspection record](Evidence/Inspect.log) checks the declarations in the new
 - [The section polynomial](src/Ch6Upper/Plane56LargeReadout.lean) places the 50 high coefficients, the cubic and the varying quartic in their actual positions. The low rows are set to zero. The large-quartic estimate supplies a scale bound for the tilted chart.
 - [The error comparison](src/Ch6Upper/Plane56Thin.lean) uses the full Euclidean coefficient sphere. Given an exceptional polynomial, deleting its zero set outside a retained cone changes the worst distance by at most a factor controlled by dimension and degree. The final lemma obtains such a polynomial from the stated thinness assumption.
 
+## Changes of variable
+
+The [axis estimate](src/Ch6Upper/Plane56AxisScale.lean) tracks the factor $2^{-132}$ through monic normalization and translation by $-3/112$. Every affected row of index 3 through 54 lies within $2^{-92}$ of its reference value. The [translation estimate](src/Ch6Upper/Plane56AxisTranslate.lean) bounds a row using only rows at or above it. [Translating a physical history](src/Ch6Upper/Plane56DominantTranslate.lean) preserves every recorded degree, even when the new pivot is obtained by cancellation.
+
 Use Python 3.11 or later, from the repository root.
 
 ~~~sh

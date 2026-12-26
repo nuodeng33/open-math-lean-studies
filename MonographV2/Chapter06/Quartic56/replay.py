@@ -12,13 +12,19 @@ SIX = HERE.parent
 ROOT = SIX.parent
 CONE = "Ch4.PolynomialAvoid"
 PREFIX = "Ch6Upper.Plane56"
-PIN = "4aad17a22f29ded96062413ae6ae65f292fcad70a2bc05cab7930cbdea698dea"
+PIN = "deadd51bfea9ee8b05aa1176369f1db4dece3196785ef47b283761e7d08c77ee"
 PLAN = {
     "Readouts":["Record","LargeReadout"],
     "Avoidance":["Thin"],
     "Histories":["Cone","Comparison"],
     "Closure":["Horizontal","BaseData","SemiDistances","SemiErrors"],
-    "Transfer":["CanonicalLift","ExteriorWord","Tips"]
+    "Transforms":["AxisScale","AxisTranslate","DominantTranslate"],
+    "Programs":["AxisAccess","RestoreRows","AxisSeed","AxisRatio"],
+    "Metrics":["MetricRows","JointValue","Conditional","FullDensity"],
+    "Bounds":["AxisNormalize","ScaleEstimate","RowLipschitz","BoxCoordinates","AxisDecode","LowerCompare"],
+    "Axis":["AxisBoundary"],
+    "Transfer":["CanonicalLift","ExteriorWord","Tips"],
+    "Comparison":["DominantError","UpperCompare","JointEstimate"]
 }
 
 
@@ -61,12 +67,19 @@ def catalogue(names):
         tags.append("Pivots56")
     if "ExteriorWord" in names:
         tags.append("Regular56")
+    if "AxisAccess" in names:
+        tags.append("Upper")
+    if "AxisBoundary" in names:
+        tags.append("Axis56")
     for tag in tags:
         row,_,contents,_ = c.read_packet(tag)
         for m,b in contents.items():
             check(src.setdefault(m,b)==b, m+" different parent sources")
         for m,v in row["objects"].items():
             check(objects.setdefault(m,v["object"])==v["object"],m+" parent object")
+        if tag=="Upper":
+            check("parents" not in row and "linked" not in row, "base packet")
+            continue
         for m,obj in row["linked"].items():
             check(objects.setdefault(m,obj)==obj,m+" earlier object")
     return src,objects
@@ -77,6 +90,16 @@ def modules(labels):
     names = [s for part,group in PLAN.items() if part in labels for s in group]
     check("Comparison" not in names or "Thin" in names,"missing avoidance argument")
     check("ExteriorWord" not in names or "Record" in names,"missing reconstruction")
+    require = {
+        "Transforms":{"Avoidance"},
+        "Programs":{"Transforms"},
+        "Metrics":{"Programs","Histories"},
+        "Bounds":{"Metrics","Readouts"},
+        "Axis":{"Programs"},
+        "Comparison":{"Axis","Bounds","Transfer"}
+    }
+    for tag, earlier in require.items():
+        check(tag not in labels or earlier<=set(labels), "dependency of "+tag)
     return names
 
 
