@@ -1,5 +1,6 @@
 module
 
+public import O45StatementCore
 public import MAISParametricElimination
 public import Mathlib.Algebra.MvPolynomial.Rename
 public import Mathlib.Algebra.MvPolynomial.Equiv
@@ -23,9 +24,6 @@ namespace MAIS.RealQuantifierElimination
 
 noncomputable section
 
-def tests {ι : Type*} : SignTree ι Bool → List (MvPolynomial ι ℚ)
-  | .leaf _ => []
-  | .test p next => p :: (tests (next (-1)) ++ tests (next 0) ++ tests (next 1))
 
 private theorem mem_tests_branch {ι : Type*} (p : MvPolynomial ι ℚ) (next : SignType → SignTree ι Bool)
     (s : SignType) {q : MvPolynomial ι ℚ}
@@ -36,9 +34,6 @@ private theorem mem_tests_branch {ι : Type*} (p : MvPolynomial ι ℚ) (next : 
   | zero => exact Or.inr (Or.inl (Or.inr h))
   | pos => exact Or.inr (Or.inr h)
 
-def runWithSigns {ι : Type*} (s : MvPolynomial ι ℚ → SignType) : SignTree ι Bool → Bool
-  | .leaf b => b
-  | .test p next => runWithSigns s (next (s p))
 
 private theorem runWithSigns_agrees {ι : Type*} (t : SignTree ι Bool)
     (s : MvPolynomial ι ℚ → SignType) (x : ι → ℝ)
@@ -51,10 +46,6 @@ private theorem runWithSigns_agrees {ι : Type*} (t : SignTree ι Bool)
     rw [runWithSigns, SignTree.run_test, hp]
     exact ih _ (fun q hq => hs q (mem_tests_branch p next _ hq))
 
-def indexedSigns {ι : Type*} (l : List (MvPolynomial ι ℚ))
-    (s : Fin l.length → SignType) (p : MvPolynomial ι ℚ) : SignType := by
-  classical
-  exact if h : p ∈ l then s ⟨l.idxOf p, List.idxOf_lt_length_iff.mpr h⟩ else 0
 
 private theorem indexedSigns_agrees {ι : Type*} (l : List (MvPolynomial ι ℚ))
     (s : MvPolynomial ι ℚ → SignType) (p : MvPolynomial ι ℚ) (h : p ∈ l) :
@@ -62,9 +53,6 @@ private theorem indexedSigns_agrees {ι : Type*} (l : List (MvPolynomial ι ℚ)
   classical
   simp only [indexedSigns, dite_eq_left h, List.idxOf_get]
 
-def splitPolynomial {ι : Type*} (p : MvPolynomial (Option ι) ℚ) : Coefficients ι :=
-  let q := MvPolynomial.optionEquivLeft ℚ ι p
-  List.ofFn fun i : Fin (q.natDegree + 1) => Expr.polynomial (q.coeff i.val)
 
 private theorem specialize_splitPolynomial {ι : Type*} (x : ι → ℝ)
     (p : MvPolynomial (Option ι) ℚ) :
@@ -101,10 +89,6 @@ private theorem eval_splitPolynomial {ι : Type*} (x : ι → ℝ) (t : ℝ)
       cases i <;> simp [f, g, MvPolynomial.optionEquivLeft_X_none, MvPolynomial.optionEquivLeft_X_some]
   rw [hs]
 
-/-- Project the accepted set along one real coordinate. -/
-def project {ι : Type*} (t : SignTree (Option ι) Bool) : SignTree ι Bool :=
-  compileExists (fun i : Fin (tests t).length => splitPolynomial ((tests t).get i))
-    (fun s => runWithSigns (indexedSigns (tests t) s) t)
 
 theorem project_correct {ι : Type*} (t : SignTree (Option ι) Bool) (x : ι → ℝ) :
     (project t).run x = true ↔ ∃ y : ℝ, t.run (fun i => Option.elim i y x) = true := by
@@ -183,14 +167,6 @@ theorem mem_finiteValues_iff {ι : Type*} (t : SignTree (Option ι) Bool) (x : �
   rw [finiteValues, Finset.mem_filter]
   exact ⟨And.right, fun hz => ⟨mem_testRoots_of_finite t x hf hz, hz⟩⟩
 
-/-- Formulas of ordered rings with rational coefficients. The parameters
-are indexed by `ι`; a bound variable extends this type with `none`. -/
-inductive Formula : Type u → Type (u + 1)
-  | constant {ι : Type u} (b : Bool) : Formula ι
-  | atom {ι : Type u} (p : MvPolynomial ι ℚ) (s : SignType) : Formula ι
-  | not {ι : Type u} (body : Formula ι) : Formula ι
-  | and {ι : Type u} (left right : Formula ι) : Formula ι
-  | exists_ {ι : Type u} (body : Formula (Option ι)) : Formula ι
 
 namespace Formula
 
@@ -201,15 +177,7 @@ def Holds {ι : Type u} : Formula ι → (ι → ℝ) → Prop
   | .and p q, x => p.Holds x ∧ q.Holds x
   | .exists_ f, x => ∃ y : ℝ, f.Holds (fun i => Option.elim i y x)
 
-def forall_ {ι : Type u} (body : Formula (Option ι)) : Formula ι := .not (.exists_ (.not body))
 
-/-- Substitute free variable names, preserving every bound coordinate. -/
-def rename {ι κ : Type u} (substitute : ι → κ) : Formula ι → Formula κ
-  | .constant b => .constant b
-  | .atom p s => .atom (MvPolynomial.rename substitute p) s
-  | .not f => .not (f.rename substitute)
-  | .and f g => .and (f.rename substitute) (g.rename substitute)
-  | .exists_ f => .exists_ (f.rename (Option.map substitute))
 
 @[simp] theorem holds_rename {ι κ : Type u} (f : Formula ι) (substitute : ι → κ) (x : κ → ℝ) :
     (f.rename substitute).Holds x ↔ f.Holds (x ∘ substitute) := by
@@ -228,9 +196,6 @@ def rename {ι κ : Type u} (substitute : ι → κ) : Formula ι → Formula κ
       cases i <;> rfl
     rw [h]
 
-/-- Conjoin one formula per element of a finite type. -/
-def allFinite {ι : Type u} {α : Type*} [Fintype α] (f : α → Formula ι) : Formula ι :=
-  (Finset.univ : Finset α).toList.foldr (fun a acc => .and (f a) acc) (.constant true)
 
 @[simp] theorem holds_allFinite {ι : Type u} {α : Type*} [Fintype α]
     (f : α → Formula ι) (x : ι → ℝ) : (allFinite f).Holds x ↔ ∀ a, (f a).Holds x := by
@@ -242,23 +207,13 @@ def allFinite {ι : Type u} {α : Type*} [Fintype α] (f : α → Formula ι) : 
     | cons a l ih => simp [Holds, ih]
   simp [allFinite, h]
 
-/-- Disjoin one formula per element of a finite type. -/
-def anyFinite {ι : Type u} {α : Type*} [Fintype α] (f : α → Formula ι) : Formula ι :=
-  .not (allFinite fun a => .not (f a))
 
 @[simp] theorem holds_anyFinite {ι : Type u} {α : Type*} [Fintype α]
     (f : α → Formula ι) (x : ι → ℝ) : (anyFinite f).Holds x ↔ ∃ a, (f a).Holds x := by
   classical
   simp only [anyFinite, Holds, holds_allFinite, not_forall, not_not]
 
-/-- Reindex a leading real variable so it can be bound by `Formula.exists_`. -/
-def leadingVariable {ι : Type u} {n : ℕ} : Fin (n + 1) ⊕ ι → Option (Fin n ⊕ ι) :=
-  Sum.elim (Fin.cases none (some ∘ Sum.inl)) (some ∘ Sum.inr)
 
-/-- Quantify a finite vector of reals, retaining the other coordinates. -/
-def existsFin {ι : Type u} : {n : ℕ} → Formula (Fin n ⊕ ι) → Formula ι
-  | 0, f => f.rename (Sum.elim Fin.elim0 id)
-  | _ + 1, f => existsFin (.exists_ (f.rename leadingVariable))
 
 @[simp] theorem holds_existsFin {ι : Type u} {n : ℕ}
     (f : Formula (Fin n ⊕ ι)) (x : ι → ℝ) :
@@ -286,10 +241,6 @@ def existsFin {ι : Type u} : {n : ℕ} → Formula (Fin n ⊕ ι) → Formula �
     exact ⟨fun ⟨v, a, ha⟩ => ⟨Fin.cons a v, ha⟩,
       fun ⟨v, hv⟩ => ⟨Fin.tail v, v 0, by rwa [Fin.cons_self_tail]⟩⟩
 
-/-- Expand a finite sign computation into an equivalent formula. -/
-def ofSignTree {ι : Type u} : SignTree ι Bool → Formula ι
-  | .leaf b => .constant b
-  | .test p next => anyFinite fun s : SignType => .and (.atom p s) (ofSignTree (next s))
 
 @[simp] theorem holds_ofSignTree {ι : Type u} (t : SignTree ι Bool) (x : ι → ℝ) :
     (ofSignTree t).Holds x ↔ t.run x = true := by
@@ -303,13 +254,6 @@ def ofSignTree {ι : Type u} : SignTree ι Bool → Formula ι
     · intro h
       exact ⟨_, rfl, h⟩
 
-/-- Compile a real formula into a quantifier-free tree of polynomial signs. -/
-def eliminate {ι : Type u} : Formula ι → SignTree ι Bool
-  | .constant b => .leaf b
-  | .atom p s => .test p fun actual => .leaf (actual == s)
-  | .not f => f.eliminate.bind fun v => .leaf (!v)
-  | .and f g => f.eliminate.bind fun v => g.eliminate.bind fun w => .leaf (v && w)
-  | .exists_ f => project f.eliminate
 
 /-- A finite polynomial-sign tree is equivalent to the original formula
 at every real assignment of the free parameters. -/

@@ -1,5 +1,6 @@
 module
 
+public import O45StatementCore
 public import O45CosineBridge
 public import MAISO45
 public import MAISO51Global
@@ -417,10 +418,6 @@ private theorem signedAlignment_spec {ι : Type*} [Fintype ι] (D : ι → ℝ) 
     · obtain ⟨i, _, hi⟩ := mem_image.mp h
       exact Or.inr ⟨i, hi⟩
 
-/-- The optimal gain is the largest reduction of penalized squared error over
-nonnegative codes. The scalar formula below proves attainment as well. -/
-def scalarDictionaryGain {ι : Type*} [Fintype ι] (τ : ℝ) (D : ι → ℝ) (h : ℝ) : ℝ :=
-  sSup {g | ∃ z : ι → ℝ, (∀ i, 0 ≤ z i) ∧ O45.scalarCodeGain τ D h z = g}
 
 private def oneSidedGain (τ r x : ℝ) : ℝ :=
   if r = 0 then 0 else (max 0 (x - τ / r)) ^ 2
@@ -962,16 +959,7 @@ private theorem scalarDictionaryGain_eq_oracle {ι : Type*} [Fintype ι] {τ h s
   rintro g ⟨w, hw, rfl⟩
   exact O45.scalarCodeGain_le_oracle hτ hD hw
 
-/-- Population scalar interpreter gain for the tied training weights. -/
-def scalarInterpreterObjective {ι : Type*} [Fintype ι] (S τ w₁ w₂ : ℝ)
-    (D : ι → ℝ) : ℝ :=
-  ∫ p : ℝ × ℝ, scalarDictionaryGain τ D (w₁ * p.1 + w₂ * p.2) ∂featureLaw S
 
-/-- A feasible scalar dictionary maximizing population gain. -/
-def OptimalScalarInterpreter {ι : Type*} [Fintype ι] (S τ w₁ w₂ : ℝ)
-    (D : ι → ℝ) : Prop :=
-  (∀ i, |D i| ≤ 1) ∧ ∀ E : ι → ℝ, (∀ i, |E i| ≤ 1) →
-    scalarInterpreterObjective S τ w₁ w₂ E ≤ scalarInterpreterObjective S τ w₁ w₂ D
 
 def trainedColumn (w₁ w₂ : ℝ) (i : Fin 2) : ℝ :=
   if i = 0 then w₁ else w₂

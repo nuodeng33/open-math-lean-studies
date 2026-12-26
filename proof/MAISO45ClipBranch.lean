@@ -1,5 +1,6 @@
 module
 
+public import O45StatementCore
 public import MAISO45ClippedArea
 public import MAISO45StripArithmetic
 public import MAISO45SymbolicCuts
@@ -15,11 +16,6 @@ namespace MAIS.O45ClipBranch
 
 noncomputable section
 
-structure Guard (ι : Type*) where
-  a : Expr ι
-  b : Expr ι
-  c : Expr ι
-  strict : Bool
 
 def Guard.real {ι : Type*} (env : ι → ℝ) (g : Guard ι) : Constraint :=
   ⟨g.a.eval env, g.b.eval env, g.c.eval env, g.strict⟩
@@ -28,7 +24,6 @@ def guardsAt {ι : Type*} (env : ι → ℝ) (guards : List (Guard ι)) : Finset
   classical
   exact (guards.map (Guard.real env)).toFinset
 
-def admissibleSign (lower : Bool) : SignType := if lower then 1 else -1
 
 private def orders (lower : Bool) (a b : ℝ) : Prop := if lower then a ≤ b else b ≤ a
 
@@ -57,8 +52,6 @@ private theorem order_of_not_sign {lower : Bool} {a b : ℝ} (h : sign (b-a) ≠
   · simp only [admissibleSign, ite_true, ne_eq, sign_eq_one_iff, sub_pos, not_lt] at h
     exact h
 
-def Guard.bound {ι : Type*} (g : Guard ι) : Expr ι × Expr ι :=
-  (-g.a / g.b, -g.c / g.b)
 
 private def evalLine {ι : Type*} (env : ι → ℝ) (L : Expr ι × Expr ι) : Line :=
   (L.1.eval env, L.2.eval env)
@@ -67,21 +60,11 @@ private def evalLine {ι : Type*} (env : ι → ℝ) (L : Expr ι × Expr ι) : 
     evalLine env g.bound = (g.real env).bound := by
   simp [evalLine, Guard.bound, Guard.real, Constraint.bound]
 
-def lineAt {ι : Type*} (L : Expr ι × Expr ι) (mid : Expr ι) : Expr ι :=
-  L.1 * mid + L.2
 
 @[simp] private theorem eval_lineAt {ι : Type*} (env : ι → ℝ) (L : Expr ι × Expr ι) (mid : Expr ι) :
     (lineAt L mid).eval env = lineValue (evalLine env L) (mid.eval env) := by
   simp [lineAt, evalLine, lineValue]
 
-def selectBound {ι : Type*} (lower : Bool) (mid : Expr ι) :
-    List (Guard ι) → (Expr ι × Expr ι) → SignTree ι (Expr ι × Expr ι)
-  | [], best => .leaf best
-  | g :: gs, best => g.b.signTree.bind fun slope =>
-    if slope = admissibleSign lower then
-      (lineAt g.bound mid - lineAt best mid).signTree.bind fun comparison =>
-        selectBound lower mid gs (if comparison = admissibleSign lower then g.bound else best)
-    else selectBound lower mid gs best
 
 private def acceptableBounds {ι : Type*} (lower : Bool) (env : ι → ℝ) (guards : List (Guard ι)) : Set Line :=
   { L | ∃ g ∈ guards, sign (g.b.eval env) = admissibleSign lower ∧ L = (g.real env).bound }
@@ -181,13 +164,6 @@ private theorem upper_spec {ι : Type*} (env : ι → ℝ) (mid : Expr ι) (gs :
   simpa only [← Finset.mem_coe, upperLines_eq, evalLine, Expr.eval_zero, Expr.eval_one, orders,
     Bool.false_eq_true, ite_false] using selectBound_spec env false mid gs (0,1)
 
-def checkVertical {ι : Type*} (mid : Expr ι) : List (Guard ι) → SignTree ι Bool
-  | [] => .leaf true
-  | g :: gs => g.b.signTree.bind fun slope =>
-    if slope = 0 then
-      (g.a * mid + g.c).signTree.bind fun s =>
-        if (if g.strict then s = 1 else s ≠ -1) then checkVertical mid gs else .leaf false
-    else checkVertical mid gs
 
 private theorem checkVertical_spec {ι : Type*} (env : ι → ℝ) (mid : Expr ι) (gs : List (Guard ι)) :
     (checkVertical mid gs).run env = true ↔ verticalOK (guardsAt env gs) (mid.eval env) := by
@@ -219,16 +195,6 @@ private theorem checkVertical_spec {ι : Type*} (env : ι → ℝ) (mid : Expr �
       split_ifs with hp <;> simp [hp, ih]
     · simp [hb, ih]
 
-def stripTree {ι : Type*} (gs : List (Guard ι)) (terms : List (Term ι))
-    (left right : Expr ι) : SignTree ι (Expr ι) :=
-  let mid := (left + right) / (1 + 1)
-  (selectBound true mid gs (0,0)).bind fun L =>
-    (selectBound false mid gs (0,1)).bind fun U =>
-      (checkVertical mid gs).bind fun vertical =>
-        if vertical then
-          (lineAt U mid - lineAt L mid).signTree.bind fun height =>
-            if height = -1 then .leaf 0 else .leaf (integrateTerms terms L U left right)
-        else .leaf 0
 
 private theorem stripTree_correct {ι : Type*} (env : ι → ℝ) (gs : List (Guard ι)) (terms : List (Term ι))
     (left right : Expr ι) (hlr : left.eval env < right.eval env)
@@ -293,8 +259,6 @@ private theorem eval_candidateAbscissae {ι : Type*} (env : ι → ℝ) (cs : Li
   rw [List.map_append, ← hlines]
   simp [List.map_flatMap, List.flatMap_map, List.map_map, evalLine, evalCoefficients, Function.comp_def]
 
-def cuts {ι : Type*} (gs : List (Guard ι)) : SignTree ι (List (Expr ι)) :=
-  sortInterior (candidateAbscissae (gs.map fun g => (g.a,g.b,g.c)))
 
 private theorem cuts_spec {ι : Type*} (env : ι → ℝ) (gs : List (Guard ι)) :
     let xs := ((cuts gs).run env).map (Expr.eval env)
@@ -313,11 +277,6 @@ private theorem cuts_spec {ι : Type*} (env : ι → ℝ) (gs : List (Guard ι))
   rw [eval_candidateAbscissae]
   exact ⟨criticalCuts_mem_candidateAbscissae (guardsAt env gs) _ hcoeff ht, hI⟩
 
-def strips {ι : Type*} (gs : List (Guard ι)) (terms : List (Term ι))
-    (left right : Expr ι) : List (Expr ι) → SignTree ι (Expr ι)
-  | [] => stripTree gs terms left right
-  | a :: xs => (stripTree gs terms left a).bind fun first =>
-    (strips gs terms a right xs).bind fun more => .leaf (first + more)
 
 private theorem strips_correct {ι : Type*} (env : ι → ℝ) (gs : List (Guard ι)) (terms : List (Term ι))
     (left right : Expr ι) (xs : List (Expr ι))
@@ -351,10 +310,6 @@ private theorem strips_correct {ι : Type*} (env : ι → ℝ) (gs : List (Guard
     simp only [strips, SignTree.run_bind, SignTree.run_leaf, Expr.eval_add, sumStrips]
     rw [stripTree_correct env gs terms left a ha.1 hfirst, ih a ha.2 htail hins hc]
 
-/-- Symbolic integration of a polynomial restricted by finitely many affine
-guards on the unit square. All decisions use polynomial signs. -/
-def squareTree {ι : Type*} (gs : List (Guard ι)) (terms : List (Term ι)) : SignTree ι (Expr ι) :=
-  (cuts gs).bind (strips gs terms 0 1)
 
 theorem squareTree_correct {ι : Type*} (env : ι → ℝ) (gs : List (Guard ι)) (terms : List (Term ι)) :
     ((squareTree gs terms).run env).eval env =
@@ -367,16 +322,11 @@ theorem squareTree_correct {ι : Type*} (env : ι → ℝ) (gs : List (Guard ι)
     (by simpa only [h0,h1] using hc), h0, h1, ← squareIntegral_eq]
   exact (sumStrips_eq _ _ le_rfl le_rfl zero_lt_one _ hs hin hc).symm
 
-/-- Flip an affine predicate, swapping its open and closed boundaries. -/
-def Guard.complement {ι : Type*} (g : Guard ι) : Guard ι := ⟨-g.a, -g.b, -g.c, !g.strict⟩
 
 @[simp] theorem Guard.real_complement {ι : Type*} (env : ι → ℝ) (g : Guard ι) :
     g.complement.real env = (g.real env).complement := by
   simp [Guard.real, Guard.complement, Constraint.complement]
 
-def maskedGuards {ι α : Type*} [Fintype α] (guards : α → Guard ι)
-    (mask : α → Bool) : List (Guard ι) :=
-  (Finset.univ : Finset α).toList.map fun i => if mask i then guards i else (guards i).complement
 
 private theorem guardsAt_masked {ι α : Type*} [Fintype α] (env : ι → ℝ) (guards : α → Guard ι)
     (mask : α → Bool) :
@@ -389,12 +339,6 @@ private theorem guardsAt_masked {ι α : Type*} [Fintype α] (env : ι → ℝ) 
   intro i
   cases mask i <;> simp
 
-/-- Evaluate the finite case distinction of the masked kernel integral in
-the same arithmetic as the square subroutine. -/
-def maskedSquareTree {ι α : Type*} [Fintype α] [DecidableEq α] (guards : α → Guard ι)
-    (terms : (α → Bool) → List (Term ι)) : SignTree ι (Expr ι) :=
-  (SignTree.sequenceFinite fun mask => squareTree (maskedGuards guards mask) (terms mask)).bind
-    fun values => .leaf (sumList ((Finset.univ : Finset (α → Bool)).toList.map values))
 
 theorem maskedSquareTree_correct {ι α : Type*} [Fintype α] [DecidableEq α] (env : ι → ℝ)
     (guards : α → Guard ι) (terms : (α → Bool) → List (Term ι)) :

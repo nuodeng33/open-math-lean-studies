@@ -1,5 +1,6 @@
 module
 
+public import O45StatementCore
 public import MAISPlanarCoding
 public import Mathlib.Combinatorics.Hall.Finite
 
@@ -19,9 +20,7 @@ namespace MAIS.O45
 
 noncomputable section
 
-abbrev Plane := ℝ × ℝ
 
-def dot (u v : Plane) : ℝ := u.1 * v.1 + u.2 * v.2
 
 def cross (u v : Plane) : ℝ := u.1 * v.2 - u.2 * v.1
 
@@ -31,13 +30,7 @@ private def scale (a : ℝ) (u : Plane) : Plane := (a * u.1, a * u.2)
 
 private def blend (a b : ℝ) (u v : Plane) : Plane := scale a u + scale b v
 
-def reconstruction {ι : Type*} [Fintype ι] (D : ι → Plane) (z : ι → ℝ) : Plane :=
-  (∑ i, z i * (D i).1, ∑ i, z i * (D i).2)
 
-def codeGain {ι : Type*} [Fintype ι] (τ : ℝ) (D : ι → Plane)
-    (h : Plane) (z : ι → ℝ) : ℝ :=
-  let p := reconstruction D z
-  2 * dot h p - dot p p - 2 * τ * ∑ i, z i
 
 def signedAxes : Fin 4 → Plane := ![(1, 0), (-1, 0), (0, 1), (0, -1)]
 
@@ -699,11 +692,6 @@ theorem adjacentSector_exact {ι : Type*} [Fintype ι] {τ : ℝ} {D : ι → Pl
   exact ⟨_, hz, hsupport, he, fun w hw => (hmax w hw).trans_eq he⟩
 
 
-/-- The largest gain is the supremum over finite nonnegative codes. The
-adjacent-sector and large-penalty theorems supply maximizing witnesses. -/
-def dictionaryGain {ι : Type*} [Fintype ι] (τ : ℝ) (D : ι → Plane)
-    (h : Plane) : ℝ :=
-  sSup {g | ∃ z : ι → ℝ, (∀ i, 0 ≤ z i) ∧ codeGain τ D h z = g}
 
 theorem dictionaryGain_eq_twoRayGain {ι : Type*} [Fintype ι] {τ : ℝ} {D : ι → Plane}
     {h : Plane} {i j : ι} (hτ : 0 < τ) (hD : ∀ k, unit (D k))
@@ -714,11 +702,6 @@ theorem dictionaryGain_eq_twoRayGain {ι : Type*} [Fintype ι] {τ : ℝ} {D : �
   apply IsGreatest.csSup_eq
   exact ⟨⟨z, hz, he⟩, fun g ⟨w, hw, hgw⟩ => hgw ▸ hmax w hw⟩
 
-/-- Expected gain under the four-feature antipodal source, using the
-difference distribution already formalized in MAIS.Planar. -/
-def populationGain {ι : Type*} [Fintype ι] (s τ : ℝ) (D : ι → Plane) : ℝ :=
-  MAIS.Planar.differenceExpectation s fun x =>
-    MAIS.Planar.differenceExpectation s fun y => dictionaryGain τ D (x, y)
 
 /-- The pointwise local formula can be substituted into the population
 objective using any assignment of inputs to adjacent sectors. -/
@@ -746,7 +729,6 @@ theorem eligible_biUnion_eq_filter {ι : Type*} [Fintype ι] [DecidableEq ι]
   ext i
   simp [eligible]
 
-def admissible {ι : Type*} (D : ι → Plane) : Prop := ∀ i, dot (D i) (D i) ≤ 1
 
 /-- Recovery of every population optimizer is a test for the actual
 attainment of the best value by a dictionary with a Hall obstruction. -/
@@ -842,11 +824,6 @@ theorem largePenalty_nonrecovering_optimum {ι : Type*} [Fintype ι] {s τ ε : 
     linarith
 
 
-/-- The gain of a scalar interpreter with nonnegative coefficients. -/
-def scalarCodeGain {ι : Type*} [Fintype ι] (τ : ℝ) (D : ι → ℝ) (h : ℝ)
-    (z : ι → ℝ) : ℝ :=
-  let p := ∑ i, z i * D i
-  2 * h * p - p ^ 2 - 2 * τ * ∑ i, z i
 
 /-- The scalar oracle bound for every width and every unit-ball dictionary. -/
 theorem scalarCodeGain_le_oracle {ι : Type*} [Fintype ι] {τ h : ℝ} {D z : ι → ℝ}

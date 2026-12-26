@@ -1,5 +1,6 @@
 module
 
+public import O45StatementCore
 public import MAISAlignmentFrontier
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Analysis.Calculus.ParametricIntegral
@@ -22,9 +23,6 @@ noncomputable section
 
 open AlignmentFrontier (coordinateLaw)
 
-/-- Independent sparse-uniform inputs for the two coordinates. -/
-def featureLaw (S : ℝ) : Measure (ℝ × ℝ) :=
-  (coordinateLaw S).prod (coordinateLaw S)
 
 instance coordinateLawFinite (S : ℝ) : IsFiniteMeasure (coordinateLaw S) := by
   unfold coordinateLaw
@@ -69,20 +67,10 @@ private theorem continuous_integrable {S : ℝ} {f : ℝ × ℝ → ℝ} (hf : C
       (isCompact_Icc : IsCompact (Icc (0 : ℝ) 1)))
   rwa [IntegrableOn, Measure.restrict_eq_self_of_ae_mem (feature_ae_unit S)] at h
 
-def preactivation (a c b : ℝ) (p : ℝ × ℝ) : ℝ := a * p.1 + c * p.2 + b
 
-def output (a c b : ℝ) (p : ℝ × ℝ) : ℝ := relu (preactivation a c b p)
 
-def rowError (a c b : ℝ) (p : ℝ × ℝ) : ℝ := output a c b p - p.1
 
-/-- The unweighted risk of a row, with its target coordinate written first. -/
-def rowRisk (S a c b : ℝ) : ℝ := ∫ p, rowError a c b p ^ 2 ∂featureLaw S
 
-/-- Tied one-hidden-unit risk with two freely varying biases and off-diagonal penalty.
-The second risk writes the coordinates in reverse order, using exchange of the identical laws. -/
-def objective (S I penalty w₁ w₂ b₁ b₂ : ℝ) : ℝ :=
-  rowRisk S (w₁ ^ 2) (w₁ * w₂) b₁ + I * rowRisk S (w₂ ^ 2) (w₁ * w₂) b₂ +
-    2 * penalty * (w₁ * w₂) ^ 2
 
 /-- The reordering in the second row has exactly its physical integrated loss. -/
 theorem rowRisk_exchange (S a c b : ℝ) :
@@ -245,10 +233,6 @@ private theorem hasDerivAt_rowRisk {S a c b : ℝ} (ha : a ≠ 0) :
   · filter_upwards [ae_ownSlope_switch ha S c b] with p hp
     exact hasDerivAt_ownSlope_point hp
 
-/-- The global inequality allows all real tied weights and both biases. -/
-def GloballyMinimizes (S I penalty w₁ w₂ b₁ b₂ : ℝ) : Prop :=
-  ∀ v₁ v₂ d₁ d₂ : ℝ,
-    objective S I penalty w₁ w₂ b₁ b₂ ≤ objective S I penalty v₁ v₂ d₁ d₂
 
 /-- A balanced minimizer can use a shared bias because the exchanged row risks coincide. -/
 theorem shared_bias_minimizes {S I penalty w b₁ b₂ : ℝ} (hI : 0 < I)

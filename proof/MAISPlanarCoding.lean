@@ -1,5 +1,6 @@
 module
 
+public import O45StatementCore
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -83,18 +84,7 @@ theorem rayGain_zero_of_nonpos_coordinate {τ a b x y : ℝ}
     have hz : a * x + b * y - τ ≤ 0 := by linarith [ha.2]
     simp [rayGain, max_eq_left hz]
 
-/-- The positive-half density of one sparse coordinate difference, evaluated
-at a nonnegative displacement. -/
-def halfDensity (s x : ℝ) : ℝ :=
-  (1 - s) * (1 - (1 - s) * x)
 
-/-- Integrating one coordinate against the atom and the two half-densities of
-a sparse coordinate difference. The parameter `s` is the inactive mass of
-one original coordinate. -/
-def differenceExpectation (s : ℝ) (f : ℝ → ℝ) : ℝ :=
-  s ^ 2 * f 0 +
-  (∫ x in 0..1, halfDensity s x * f x) +
-  (∫ x in 0..1, halfDensity s x * f (-x))
 
 /-- Integrating one original sparse-uniform coordinate. -/
 def sparseExpectation (s : ℝ) (f : ℝ → ℝ) : ℝ :=

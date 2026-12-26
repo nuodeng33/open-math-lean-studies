@@ -1,5 +1,6 @@
 module
 
+public import O45StatementCore
 public import MAISPolynomialBranches
 public import Mathlib.Data.List.Sort
 
@@ -13,12 +14,6 @@ namespace MAIS.O45SymbolicCuts
 
 noncomputable section
 
-def insertCut {ι : Type*} (z : Expr ι) : List (Expr ι) → SignTree ι (List (Expr ι))
-  | [] => .leaf [z]
-  | a :: xs => (z - a).signTree.bind fun s =>
-    if s = -1 then .leaf (z :: a :: xs)
-    else if s = 0 then .leaf (a :: xs)
-    else (insertCut z xs).bind fun inserted => .leaf (a :: inserted)
 
 private def realInsert (z : ℝ) : List ℝ → List ℝ
   | [] => [z]
@@ -63,13 +58,6 @@ private theorem pairwise_realInsert (z : ℝ) {xs : List ℝ} (h : xs.Pairwise (
       · exact lt_of_le_of_ne (not_lt.mp hz) (Ne.symm he)
       · exact ha b hb
 
-/-- Sort and deduplicate the interior cuts after specialization. -/
-def sortInterior {ι : Type*} : List (Expr ι) → SignTree ι (List (Expr ι))
-  | [] => .leaf []
-  | a :: xs => (sortInterior xs).bind fun sorted =>
-    a.signTree.bind fun lo =>
-      (1-a).signTree.bind fun hi =>
-        if lo = 1 ∧ hi = 1 then insertCut a sorted else .leaf sorted
 
 theorem sortInterior_correct {ι : Type*} (env : ι → ℝ) (xs : List (Expr ι)) :
     let ys := ((sortInterior xs).run env).map (Expr.eval env)

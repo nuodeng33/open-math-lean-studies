@@ -1,5 +1,6 @@
 module
 
+public import O45StatementCore
 public import MAISO45OptimalDictionaries
 public import MAISRealQuantifierElimination
 
@@ -56,12 +57,6 @@ theorem recovery_iff_greatest_and_no_obstruction {d : ℕ} {S τ ε : ℝ}
     obtain ⟨hu, hi⟩ := optimalDictionary_distinct_unit hS hS' hτ hτ' E hE hEMax
     exact hgood ⟨E, hu, hi, hval, (not_recovers_iff_hall ε E).mp hbad⟩
 
-/-- The outer comparison in the O45 recovery test. The formulas supplied
-for the two lists each use one free coordinate for their queried gain. -/
-noncomputable def recoveryFormula {ι : Type*} (A B : Formula (Option ι)) : Formula ι :=
-  .exists_ (.and A (.and (.not (.exists_
-    (.and (A.rename fun j => j.elim none (fun i => some (some i)))
-      (.atom (X none - X (some none)) 1)))) (.not B)))
 
 theorem recoveryFormula_iff {ι : Type*} (A B : Formula (Option ι)) (p : ι → ℝ)
     (G H : Set ℝ)
@@ -97,34 +92,20 @@ section DictionaryFormulas
 
 noncomputable section
 
-/-- The original sparsity, coding penalty and cosine tolerance, in order. -/
-abbrev Parameters := Fin 3
 
-/-- Free coordinates for both rows of a dictionary and the four real
-parameters, including the gain in the first option coordinate. -/
-abbrev DictionaryVariables (d : ℕ) := Fin d ⊕ (Fin d ⊕ Option Parameters)
 
-def recoveryParameters (S τ ε : ℝ) : Parameters → ℝ := ![S, τ, ε]
 
 def dictionaryAssignment {d : ℕ} (D : Fin d → Plane) (S τ ε z : ℝ) :
     DictionaryVariables d → ℝ :=
   Sum.elim (fun i => (D i).1) (Sum.elim (fun i => (D i).2) (fun i => i.elim z (recoveryParameters S τ ε)))
 
-abbrev ParameterPolynomial (d : ℕ) := MvPolynomial (DictionaryVariables d) ℚ
 
-def coordX {d : ℕ} (i : Fin d) : ParameterPolynomial d := X (.inl i)
-def coordY {d : ℕ} (i : Fin d) : ParameterPolynomial d := X (.inr (.inl i))
 
-def unitFormula {d : ℕ} (i : Fin d) : Formula (DictionaryVariables d) :=
-  .atom (coordX i ^ 2 + coordY i ^ 2 - 1) 0
 
 private theorem holds_unitFormula {d : ℕ} (i : Fin d) (D : Fin d → Plane) (S τ ε z : ℝ) :
     (unitFormula i).Holds (dictionaryAssignment D S τ ε z) ↔ unit (D i) := by
   simp [unitFormula, Formula.Holds, coordX, coordY, dictionaryAssignment, unit, dot, pow_two, sub_eq_zero]
 
-def separateFormula {d : ℕ} (i j : Fin d) : Formula (DictionaryVariables d) :=
-  if i = j then .constant true
-  else .not (.and (.atom (coordX i - coordX j) 0) (.atom (coordY i - coordY j) 0))
 
 private theorem holds_separateFormula {d : ℕ} (i j : Fin d) (D : Fin d → Plane) (S τ ε z : ℝ) :
     (separateFormula i j).Holds (dictionaryAssignment D S τ ε z) ↔ (D i = D j → i = j) := by
@@ -132,23 +113,17 @@ private theorem holds_separateFormula {d : ℕ} (i j : Fin d) (D : Fin d → Pla
   · simp [separateFormula, Formula.Holds, h]
   · simp [separateFormula, Formula.Holds, h, coordX, coordY, dictionaryAssignment, Prod.ext_iff, sub_eq_zero]
 
-def dictionaryFormula (d : ℕ) : Formula (DictionaryVariables d) :=
-  .and (.allFinite unitFormula) (.allFinite fun i => .allFinite fun j => separateFormula i j)
 
 private theorem holds_dictionaryFormula {d : ℕ} (D : Fin d → Plane) (S τ ε z : ℝ) :
     (dictionaryFormula d).Holds (dictionaryAssignment D S τ ε z) ↔
       (∀ i, unit (D i)) ∧ Function.Injective D := by
   simp [dictionaryFormula, Formula.Holds, holds_unitFormula, holds_separateFormula, Function.Injective]
 
-def axisProjection {d : ℕ} (e : Fin 4) (i : Fin d) : ParameterPolynomial d :=
-  ![coordX i, -coordX i, coordY i, -coordY i] e
 
 private theorem eval_axisProjection {d : ℕ} (D : Fin d → Plane) (S τ ε z : ℝ) (e : Fin 4) (i : Fin d) :
     aeval (dictionaryAssignment D S τ ε z) (axisProjection e i) = dot (signedAxes e) (D i) := by
   fin_cases e <;> simp [axisProjection, coordX, coordY, dictionaryAssignment, signedAxes, dot]
 
-def edgeFormula {d : ℕ} (e : Fin 4) (i : Fin d) : Formula (DictionaryVariables d) :=
-  .not (.atom (axisProjection e i - (1 - X (.inr (.inr (some 2))))) (-1))
 
 private theorem holds_edgeFormula {d : ℕ} (D : Fin d → Plane) (S τ ε z : ℝ) (e : Fin 4) (i : Fin d) :
     (edgeFormula e i).Holds (dictionaryAssignment D S τ ε z) ↔ 1 - ε ≤ dot (signedAxes e) (D i) := by
@@ -156,9 +131,6 @@ private theorem holds_edgeFormula {d : ℕ} (D : Fin d → Plane) (S τ ε z : �
   simp only [edgeFormula, Formula.Holds, map_sub, aeval_X, map_one, eval_axisProjection, hε,
     sign_eq_neg_one_iff, not_lt, sub_nonneg]
 
-def matchingFormula (d : ℕ) : Formula (DictionaryVariables d) :=
-  .anyFinite fun f : Fin 4 → Fin d =>
-    if Function.Injective f then .allFinite fun e => edgeFormula e (f e) else .constant false
 
 private theorem holds_matchingFormula {d : ℕ} (D : Fin d → Plane) (S τ ε z : ℝ) :
     (matchingFormula d).Holds (dictionaryAssignment D S τ ε z) ↔ recovers ε D := by
@@ -167,15 +139,7 @@ private theorem holds_matchingFormula {d : ℕ} (D : Fin d → Plane) (S τ ε z
   intro f
   split_ifs with h <;> simp [h, Formula.Holds, holds_edgeFormula]
 
-/-- The attainable gain predicate, supplied with a formula for population
-gain on dictionaries of distinct unit atoms. -/
-def attainableFormula {d : ℕ} (graph : Formula (DictionaryVariables d)) : Formula (Option Parameters) :=
-  .existsFin (.existsFin (.and (dictionaryFormula d) graph))
 
-/-- The obstructed gain predicate uses the same graph and keeps only the
-dictionaries without a recovery matching. -/
-def obstructedFormula {d : ℕ} (graph : Formula (DictionaryVariables d)) : Formula (Option Parameters) :=
-  attainableFormula (.and graph (.not (matchingFormula d)))
 
 theorem attainableFormula_correct {d : ℕ} (graph : Formula (DictionaryVariables d))
     (S τ ε z : ℝ)
@@ -224,12 +188,6 @@ theorem dictionaryRecovery_eliminate_correct {d : ℕ} {S τ ε : ℝ}
     (fun z => attainableFormula_correct graph S τ ε z (hg z))
     (fun z => obstructedFormula_correct graph S τ ε z (hg z))
 
-/-- Turn finite rational arithmetic for the gain into a polynomial graph. -/
-def gainGraph {d : ℕ} (tree : SignTree (DictionaryVariables d) (Expr (DictionaryVariables d))) :
-    Formula (DictionaryVariables d) :=
-  .ofSignTree (tree.bind fun value =>
-    ((value - .polynomial (X (.inr (.inr none)))).signTree).bind fun s =>
-      .leaf (s == 0))
 
 theorem holds_gainGraph {d : ℕ} (tree : SignTree (DictionaryVariables d) (Expr (DictionaryVariables d)))
     (D : Fin d → Plane) (S τ ε z : ℝ) :
@@ -244,9 +202,6 @@ theorem holds_gainGraph {d : ℕ} (tree : SignTree (DictionaryVariables d) (Expr
     exact hz
   rw [he]
 
-/-- The polynomial test rejects at and above the gain cutoff. -/
-def dictionaryRecoveryFormula {d : ℕ} (graph : Formula (DictionaryVariables d)) : Formula Parameters :=
-  .and (.atom (2 - X 1 ^ 2) 1) (recoveryFormula (attainableFormula graph) (obstructedFormula graph))
 
 /-- For positive coding penalty and the paper's tolerance range, the test
 is equivalent to recovery by every physical population optimizer. The

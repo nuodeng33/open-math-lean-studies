@@ -1,5 +1,6 @@
 module
 
+public import O45StatementCore
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Linarith
@@ -8,14 +9,8 @@ public import Mathlib.Tactic.Linarith
 
 namespace Palomar.O45
 noncomputable section
-abbrev Plane := ℝ × ℝ
-def dot (u v : Plane) := u.1*v.1+u.2*v.2
-def axes : Fin 4 → Plane := ![(1,0),(-1,0),(0,1),(0,-1)]
 def Raw {ι : Type} (ε : ℝ) (D : ι → Plane) : Prop :=
  ∃ f : Fin 4 → ι, Function.Injective f ∧ ∀ i, 1-ε ≤ dot (axes i) (D (f i))
-def Cos {ι : Type} (ε : ℝ) (D : ι → Plane) : Prop :=
- ∃ f : Fin 4 → ι, Function.Injective f ∧ ∀ i, D (f i) ≠ 0 ∧
-   1-ε ≤ dot (axes i) (D (f i)) / Real.sqrt (dot (D (f i)) (D (f i)))
 theorem unit_cos {ι : Type} (ε : ℝ) (D : ι → Plane) (hu : ∀ j, dot (D j) (D j)=1) :
  Raw ε D ↔ Cos ε D := by
  have nz (j:ι) : D j ≠ 0 := by
@@ -31,10 +26,6 @@ theorem unit_cos {ι : Type} (ε : ℝ) (D : ι → Plane) (hu : ∀ j, dot (D j
 theorem zero_not_cos {ι : Type} (ε : ℝ) : ¬ Cos ε (fun _:ι=>(0:Plane)) := by
  rintro ⟨f,_,h⟩
  exact (h 0).1 rfl
-abbrev Wcol (w₁ w₂:ℝ) (i:Fin 2) := if i=0 then w₁ else w₂
-def ScalarCos {ι : Type} (ε w₁ w₂:ℝ) (D:ι→ℝ) : Prop :=
- ∃ f : {i:Fin 2 // Wcol w₁ w₂ i ≠ 0} → ι, Function.Injective f ∧
- ∀ i, D (f i) ≠ 0 ∧ 1-ε ≤ ((Wcol w₁ w₂ i)/|Wcol w₁ w₂ i|)*(D (f i)/|D (f i)|)
 theorem raw_to_scalar_cos {ι:Type} {ε w₁ w₂:ℝ} (hε:ε<1) (D:ι→ℝ)
  (hD:∀ j, |D j|≤1)
  (h:∃ f:{i:Fin 2 // Wcol w₁ w₂ i ≠ 0}→ι, Function.Injective f ∧

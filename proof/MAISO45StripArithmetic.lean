@@ -1,5 +1,6 @@
 module
 
+public import O45StatementCore
 public import MAISO45ClippedArea
 public import MAISPolynomialBranches
 public import Mathlib.Data.Nat.Choose.Sum
@@ -15,15 +16,11 @@ namespace MAIS.O45StripArithmetic
 
 noncomputable section
 
-def rational {ι : Type*} (r : ℚ) : Expr ι := .polynomial (C r)
 
 @[simp] private theorem eval_rational {ι : Type*} (x : ι → ℝ) (r : ℚ) :
     (rational r).eval x = r := by
   simp [rational, Expr.eval]
 
-def power {ι : Type*} (v : Expr ι) : ℕ → Expr ι
-  | 0 => 1
-  | n + 1 => power v n * v
 
 @[simp] private theorem eval_power {ι : Type*} (x : ι → ℝ) (v : Expr ι) (n : ℕ) :
     (power v n).eval x = v.eval x ^ n := by
@@ -31,8 +28,6 @@ def power {ι : Type*} (v : Expr ι) : ℕ → Expr ι
   | zero => simp [power]
   | succ n ih => simp [power, ih, pow_succ]
 
-def sumList {ι : Type*} (terms : List (Expr ι)) : Expr ι :=
-  terms.foldr (· + ·) 0
 
 @[simp] theorem eval_sumList {ι : Type*} (x : ι → ℝ) (terms : List (Expr ι)) :
     (sumList terms).eval x = (terms.map (Expr.eval x)).sum := by
@@ -40,19 +35,12 @@ def sumList {ι : Type*} (terms : List (Expr ι)) : Expr ι :=
   | nil => simp [sumList]
   | cons t ts ih => simpa [sumList] using congrArg (t.eval x + ·) ih
 
-/-- Integrate a monomial over a signed interval. -/
-def powerIntegral {ι : Type*} (i : ℕ) (left right : Expr ι) : Expr ι :=
-  (power right (i+1) - power left (i+1)) / rational (i+1)
 
 @[simp] theorem eval_powerIntegral {ι : Type*} (x : ι → ℝ) (i : ℕ) (left right : Expr ι) :
     (powerIntegral i left right).eval x = ∫ t in left.eval x..right.eval x, t ^ i := by
   rw [integral_pow]
   simp [powerIntegral]
 
-/-- Integrate `x^i (a x + b)^n` by the binomial theorem. -/
-def affinePowerIntegral {ι : Type*} (i n : ℕ) (a b left right : Expr ι) : Expr ι :=
-  sumList (List.ofFn fun k : Fin (n + 1) =>
-    rational (Nat.choose n k) * power a k * power b (n - k) * powerIntegral (i+k) left right)
 
 theorem eval_affinePowerIntegral {ι : Type*} (x : ι → ℝ) (i n : ℕ)
     (a b left right : Expr ι) :
@@ -76,12 +64,6 @@ theorem eval_affinePowerIntegral {ι : Type*} (x : ι → ℝ) (i n : ℕ)
   · intro k hk
     exact Continuous.intervalIntegrable (by fun_prop) _ _
 
-/-- The contribution of one bivariate monomial between affine lower and
-upper bounds. Reversing either pair of bounds gives signed integration. -/
-def stripMonomial {ι : Type*} (i j : ℕ) (lower upper : Expr ι × Expr ι)
-    (left right : Expr ι) : Expr ι :=
-  (affinePowerIntegral i (j+1) upper.1 upper.2 left right -
-    affinePowerIntegral i (j+1) lower.1 lower.2 left right) / rational (j+1)
 
 theorem eval_stripMonomial {ι : Type*} (x : ι → ℝ) (i j : ℕ)
     (lower upper : Expr ι × Expr ι) (left right : Expr ι) :
@@ -100,11 +82,6 @@ theorem eval_stripMonomial {ι : Type*} (x : ι → ℝ) (i j : ℕ)
   · exact Continuous.intervalIntegrable (by fun_prop) _ _
   · exact Continuous.intervalIntegrable (by fun_prop) _ _
 
-/-- A bivariate monomial with a coefficient specialized by sign branching. -/
-structure Term (ι : Type*) where
-  xDegree : ℕ
-  yDegree : ℕ
-  coefficient : Expr ι
 
 def Term.polynomial {ι : Type*} (m : Term ι) (env : ι → ℝ) :
     MAIS.O45ClippedArea.PlanePolynomial :=
@@ -123,24 +100,13 @@ def polynomial {ι : Type*} (terms : List (Term ι)) (env : ι → ℝ) :
 as expressions while leaving their real interpretation in Mathlib. -/
 namespace Terms
 
-def constant {ι : Type*} (v : Expr ι) : List (Term ι) := [⟨0,0,v⟩]
 
-def first {ι : Type*} : List (Term ι) := [⟨1,0,1⟩]
 
-def second {ι : Type*} : List (Term ι) := [⟨0,1,1⟩]
 
-def neg {ι : Type*} (ts : List (Term ι)) : List (Term ι) :=
-  ts.map fun t => {t with coefficient := -t.coefficient}
 
-def times {ι : Type*} (p q : Term ι) : Term ι :=
-  ⟨p.xDegree + q.xDegree, p.yDegree + q.yDegree, p.coefficient * q.coefficient⟩
 
-def mul {ι : Type*} (p q : List (Term ι)) : List (Term ι) :=
-  p.flatMap fun t => q.map (times t)
 
-def sub {ι : Type*} (p q : List (Term ι)) : List (Term ι) := p ++ neg q
 
-def square {ι : Type*} (p : List (Term ι)) : List (Term ι) := mul p p
 
 @[simp] theorem polynomial_constant {ι : Type*} (env : ι → ℝ) (v : Expr ι) :
     polynomial (constant v) env = Polynomial.C (Polynomial.C (v.eval env)) := by
@@ -212,10 +178,6 @@ private theorem slice_integrable (p : MAIS.O45ClippedArea.PlanePolynomial) (L U 
   simp_rw [MAIS.O45ClippedArea.integral_polynomial_slice_eq]
   exact (Polynomial.continuous _).intervalIntegrable _ _
 
-/-- Integrate a polynomial over a single strip with two affine bounds. -/
-def integrateTerms {ι : Type*} (terms : List (Term ι)) (lower upper : Expr ι × Expr ι)
-    (left right : Expr ι) : Expr ι :=
-  sumList (terms.map fun m => m.coefficient * stripMonomial m.xDegree m.yDegree lower upper left right)
 
 theorem eval_integrateTerms {ι : Type*} (env : ι → ℝ) (terms : List (Term ι))
     (lower upper : Expr ι × Expr ι) (left right : Expr ι) :

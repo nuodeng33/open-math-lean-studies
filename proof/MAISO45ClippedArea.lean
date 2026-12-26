@@ -1,5 +1,6 @@
 module
 
+public import O45StatementCore
 public import MAISO45Integrals
 public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 public import Mathlib.Topology.Algebra.Polynomial
@@ -196,15 +197,6 @@ def criticalCuts (guards : Finset Constraint) : Finset ℝ := by
   let pairs := (allLines guards ×ˢ allLines guards).filter (fun q => q.1.1 ≠ q.2.1)
   exact vertical ∪ pairs.image (fun q => -(q.2.2-q.1.2)/(q.2.1-q.1.1))
 
-/-- Enumerate possible abscissae using just arithmetic. The list can
-contain extra cuts, and includes zero from total division by zero. The
-vertical-slice proof permits any interior refinement of the true cuts. -/
-def candidateAbscissae {R : Type*} [Zero R] [One R] [Neg R] [Sub R] [Div R]
-    (coefficients : List (R × R × R)) : List R :=
-  let lines : List (R × R) := (0,0) :: (0,1) ::
-    coefficients.map (fun g => (-g.1 / g.2.1, -g.2.2 / g.2.1))
-  coefficients.map (fun g => -g.2.2 / g.1) ++
-    lines.flatMap (fun F => lines.map (fun G => -(G.2 - F.2) / (G.1 - F.1)))
 
 theorem criticalCuts_mem_candidateAbscissae (guards : Finset Constraint)
     (coefficients : List (ℝ × ℝ × ℝ))

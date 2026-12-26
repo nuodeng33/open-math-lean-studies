@@ -1,5 +1,6 @@
 module
 
+public import O45StatementCore
 public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 public import Mathlib.Analysis.Calculus.LocalExtr.Rolle
 public import Mathlib.Analysis.Polynomial.Basic
@@ -190,12 +191,6 @@ theorem exists_satisfying_iff {ι : Type*} [Fintype ι] (p : ι → ℝ[X])
     · exact ⟨rightEnd, (hright rightEnd le_rfl).symm ▸ hr⟩
     · exact ⟨x, hx⟩
 
-/-- Coefficients of the degree-two Lagrange indicator for one of the three
-signs, in increasing degree order. -/
-def indicatorCoeff : SignType → Fin 3 → ℚ
-  | .zero => ![1, 0, -1]
-  | .neg => ![0, -1 / 2, 1 / 2]
-  | .pos => ![0, 1 / 2, 1 / 2]
 
 private theorem sum_indicatorCoeff (target actual : SignType) :
     (∑ j : Fin 3, indicatorCoeff target j * (actual : ℚ) ^ j.val) =

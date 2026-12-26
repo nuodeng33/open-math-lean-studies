@@ -1,5 +1,6 @@
 module
 
+public import O45StatementCore
 public import MAISRealSignature
 public import Mathlib.LinearAlgebra.Matrix.Transvection
 public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
@@ -20,18 +21,11 @@ open MAIS.RealSignature
 
 namespace MAIS.SymmetricElimination
 
-/-- The ordered entry search used when every diagonal entry vanishes. -/
-def indices (n : ℕ) : List (Fin n × Fin n) :=
-  (List.finRange n).flatMap fun i => (List.finRange n).map (i, ·)
 
 private theorem mem_indices {n : ℕ} (i j : Fin n) : (i, j) ∈ indices n := by
   apply List.mem_flatMap.mpr
   exact ⟨i, List.mem_finRange _, List.mem_map.mpr ⟨j, List.mem_finRange _, rfl⟩⟩
 
-/-- Move the chosen pivot index to the head of both dimensions. -/
-def movePivot {K : Type*} {n : ℕ} (A : Matrix (Fin (n + 1)) (Fin (n + 1)) K)
-    (i : Fin (n + 1)) : Matrix (Fin (n + 1)) (Fin (n + 1)) K :=
-  A.submatrix (Equiv.swap 0 i) (Equiv.swap 0 i)
 
 /-- Add basis vector `j` to basis vector `i` in a quadratic form. -/
 def addCoordinate {K : Type*} [CommRing K] {n : ℕ} (A : Matrix (Fin n) (Fin n) K)
@@ -47,10 +41,6 @@ def pivotMatrix {K : Type*} [CommRing K] [DecidableEq K] {n : ℕ}
   | none => ((indices (n + 1)).find? (fun ij => decide (A ij.1 ij.2 ≠ 0))).map
       fun (i, j) => movePivot (addCoordinate A i j) i
 
-/-- The remaining matrix after eliminating a nonzero first diagonal entry. -/
-def schurComplement {K : Type*} [Sub K] [Mul K] [Div K] {n : ℕ}
-    (A : Matrix (Fin (n + 1)) (Fin (n + 1)) K) : Matrix (Fin n) (Fin n) K :=
-  fun i j => A i.succ j.succ - A i.succ 0 * A 0 j.succ / A 0 0
 
 /-- Positive pivots contribute one, negative pivots contribute minus one.
 The recursion and all numerical operations are executable over the rationals. -/

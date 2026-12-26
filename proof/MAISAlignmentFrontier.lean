@@ -1,5 +1,6 @@
 module
 
+public import O45StatementCore
 public import MAISTiltedPair
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.Integral.Prod
@@ -17,10 +18,6 @@ namespace MAIS.AlignmentFrontier
 
 noncomputable section
 
-/-- The sparse-uniform law, with Lebesgue mass one on the closed unit interval. -/
-def coordinateLaw (s : ℝ) : Measure ℝ :=
-  ENNReal.ofReal s • Measure.dirac 0 +
-    ENNReal.ofReal (1 - s) • (volume.restrict (Icc 0 1))
 
 private theorem coordinateLaw_probability {s : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 1) :
     IsProbabilityMeasure (coordinateLaw s) := by

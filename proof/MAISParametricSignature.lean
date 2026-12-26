@@ -1,5 +1,6 @@
 module
 
+public import O45StatementCore
 public import MAISPolynomialBranches
 public import MAISSymmetricElimination
 
@@ -20,10 +21,6 @@ namespace MAIS.ParametricSignature
 
 noncomputable section
 
-def firstNonzero {ι α : Type*} (entry : α → Expr ι) : List α → SignTree ι (Option α)
-  | [] => .leaf none
-  | i :: rest => (entry i).signTree.bind fun s =>
-      if s = 0 then firstNonzero entry rest else .leaf (some i)
 
 private theorem run_firstNonzero {ι α : Type*} (x : ι → ℝ) (entry : α → Expr ι)
     (values : List α) :
@@ -36,10 +33,6 @@ private theorem run_firstNonzero {ι α : Type*} (x : ι → ℝ) (entry : α �
     · simp [hi, ih]
     · simp [hi, sign_ne_zero.mpr hi]
 
-def addBasisVector {ι : Type*} {n : ℕ} (A : Matrix (Fin n) (Fin n) (Expr ι))
-    (i j : Fin n) : Matrix (Fin n) (Fin n) (Expr ι) :=
-  fun k l => A k l + (if k = i then A j l else 0) + (if l = i then A k j else 0) +
-    (if k = i ∧ l = i then A j j else 0)
 
 private theorem map_addBasisVector {ι : Type*} {n : ℕ} (A : Matrix (Fin n) (Fin n) (Expr ι))
     (x : ι → ℝ) (i j : Fin n) :
@@ -48,14 +41,6 @@ private theorem map_addBasisVector {ι : Type*} {n : ℕ} (A : Matrix (Fin n) (F
   rw [addCoordinate_apply]
   simp [addBasisVector, apply_ite (Expr.eval x)]
 
-def choosePivot {ι : Type*} {n : ℕ} (A : Matrix (Fin (n + 1)) (Fin (n + 1)) (Expr ι)) :
-    SignTree ι (Option (Matrix (Fin (n + 1)) (Fin (n + 1)) (Expr ι))) :=
-  (firstNonzero (fun i => A i i) (List.finRange (n + 1))).bind fun diagonal =>
-    match diagonal with
-    | some i => .leaf (some (movePivot A i))
-    | none =>
-      (firstNonzero (fun ij => A ij.1 ij.2) (indices (n + 1))).bind fun entry =>
-        .leaf (entry.map fun (i, j) => movePivot (addBasisVector A i j) i)
 
 private theorem run_choosePivot {ι : Type*} {n : ℕ} (A : Matrix (Fin (n + 1)) (Fin (n + 1)) (Expr ι))
     (x : ι → ℝ) :
@@ -88,14 +73,6 @@ private theorem map_schurComplement {ι : Type*} {n : ℕ} (A : Matrix (Fin (n +
   ext i j
   simp [schurComplement]
 
-/-- Compile the signature algorithm of a parameter-dependent matrix.
-Every test in the output tree is a polynomial in the parameters. -/
-def compileSignature {ι : Type*} : {n : ℕ} → Matrix (Fin n) (Fin n) (Expr ι) → SignTree ι ℤ
-  | 0, _ => .leaf 0
-  | _ + 1, A => (choosePivot A).bind fun
-    | none => .leaf 0
-    | some B => (B 0 0).signTree.bind fun s =>
-      (compileSignature (schurComplement B)).bind fun t => .leaf ((s : ℤ) + t)
 
 /-- The symbolic tree and direct numerical elimination agree pointwise.
 No generic position assumption is imposed on the inputs. -/

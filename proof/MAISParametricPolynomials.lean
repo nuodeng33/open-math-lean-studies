@@ -1,5 +1,6 @@
 module
 
+public import O45StatementCore
 public import MAISPolynomialBranches
 public import Mathlib.Algebra.Polynomial.FieldDivision
 public import Mathlib.Tactic.LinearCombination
@@ -23,7 +24,6 @@ namespace MAIS.ParametricPolynomials
 
 noncomputable section
 
-abbrev Coefficients (ι : Type*) := List (Expr ι)
 
 def specialize {ι : Type*} (x : ι → ℝ) : Coefficients ι → ℝ[X]
   | [] => 0
@@ -35,25 +35,11 @@ def specialize {ι : Type*} (x : ι → ℝ) : Coefficients ι → ℝ[X]
 @[simp] theorem specialize_cons {ι : Type*} (x : ι → ℝ) (h : Expr ι) (t : Coefficients ι) :
     specialize x (h :: t) = C (h.eval x) + X * specialize x t := rfl
 
-def add {ι : Type*} : Coefficients ι → Coefficients ι → Coefficients ι
-  | [], q => q
-  | p, [] => p
-  | a :: p, b :: q => (a + b) :: add p q
 
-def neg {ι : Type*} (p : Coefficients ι) : Coefficients ι := p.map (-·)
 
-def scale {ι : Type*} (a : Expr ι) (p : Coefficients ι) : Coefficients ι := p.map (a * ·)
 
-def mul {ι : Type*} : Coefficients ι → Coefficients ι → Coefficients ι
-  | [], _ => []
-  | a :: p, q => add (scale a q) (0 :: mul p q)
 
-def derivative {ι : Type*} : Coefficients ι → Coefficients ι
-  | [] => []
-  | _ :: p => add p (0 :: derivative p)
 
-def monomial {ι : Type*} (n : ℕ) (a : Expr ι) : Coefficients ι :=
-  List.replicate n 0 ++ [a]
 
 @[simp] theorem specialize_add {ι : Type*} (x : ι → ℝ) (p q : Coefficients ι) :
     specialize x (add p q) = specialize x p + specialize x q := by
@@ -125,13 +111,6 @@ theorem degree_specialize_lt_length {ι : Type*} (x : ι → ℝ) (p : Coefficie
   rw [coeff_specialize, List.getElem?_eq_none (by omega)]
   exact Expr.eval_zero x
 
-/-- Inspect the leading nonzero coefficient at the given specialization. -/
-def leading {ι : Type*} : Coefficients ι → SignTree ι (Option (ℕ × Expr ι))
-  | [] => .leaf none
-  | a :: p => (leading p).bind fun
-    | some (n, c) => .leaf (some (n + 1, c))
-    | none => a.signTree.bind fun s =>
-      if s = 0 then .leaf none else .leaf (some (0, a))
 
 theorem leading_correct {ι : Type*} (x : ι → ℝ) (p : Coefficients ι) :
     match (leading p).run x with
@@ -163,25 +142,7 @@ theorem leading_correct {ι : Type*} (x : ι → ℝ) (p : Coefficients ι) :
         by rw [leadingCoeff_add_of_degree_lt hlt, leadingCoeff_mul, leadingCoeff_X,
           one_mul, ih.2]⟩
 
-def divModFuel {ι : Type*} : ℕ → Coefficients ι → Coefficients ι →
-    SignTree ι (Coefficients ι × Coefficients ι)
-  | 0, p, _ => .leaf ([], p)
-  | fuel + 1, p, q => (leading q).bind fun
-    | none => .leaf ([], p)
-    | some (m, b) => (leading p).bind fun
-      | none => .leaf ([], p)
-      | some (n, a) =>
-        if n < m then .leaf ([], p)
-        else
-          let term := monomial (n - m) (a / b)
-          let residual := add p (neg (mul q term))
-          (divModFuel fuel residual q).bind fun result =>
-            .leaf (add term result.1, result.2)
 
-/-- Long division after specialization, including a zero divisor. -/
-def divMod {ι : Type*} (p q : Coefficients ι) :
-    SignTree ι (Coefficients ι × Coefficients ι) :=
-  divModFuel p.length p q
 
 private theorem divModFuel_zero_right {ι : Type*} (x : ι → ℝ) (fuel : ℕ) (p q : Coefficients ι)
     (hq : specialize x q = 0) :
@@ -295,14 +256,7 @@ theorem divMod_correct {ι : Type*} (x : ι → ℝ) (p q : Coefficients ι) :
   · have h := divModFuel_spec x p.length p q (degree_specialize_lt_length x p) hq
     exact quotient_of_decomposition hq h.1 h.2
 
-def gcdFuel {ι : Type*} : ℕ → Coefficients ι → Coefficients ι → SignTree ι (Coefficients ι)
-  | 0, _, q => .leaf q
-  | fuel + 1, p, q => (leading p).bind fun
-    | none => .leaf q
-    | some _ => (divMod q p).bind fun result => gcdFuel fuel result.2 p
 
-def gcd {ι : Type*} (p q : Coefficients ι) : SignTree ι (Coefficients ι) :=
-  gcdFuel p.length p q
 
 private theorem gcdFuel_correct {ι : Type*} (x : ι → ℝ) (fuel : ℕ) (p q : Coefficients ι)
     (hp : (specialize x p).degree < (fuel : WithBot ℕ)) :
@@ -346,10 +300,6 @@ theorem gcd_correct {ι : Type*} (x : ι → ℝ) (p q : Coefficients ι) :
     specialize x ((gcd p q).run x) = EuclideanDomain.gcd (specialize x p) (specialize x q) :=
   gcdFuel_correct x p.length p q (degree_specialize_lt_length x p)
 
-def makeMonic {ι : Type*} (p : Coefficients ι) : SignTree ι (Coefficients ι) :=
-  (leading p).bind fun
-    | none => .leaf []
-    | some (_, c) => .leaf (scale c⁻¹ p)
 
 theorem makeMonic_correct {ι : Type*} (x : ι → ℝ) (p : Coefficients ι) :
     specialize x ((makeMonic p).run x) = normalize (specialize x p) := by
