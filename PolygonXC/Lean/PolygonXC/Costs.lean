@@ -19,6 +19,10 @@ theorem end_mem {i : K} {a : I} (h : q.EndAt i a) : q.Has i a := by
   · exact q.low i
   · exact q.high i
 
+def Scaled : Prop :=
+  ∃ α : K → ℝ, (∀ i, 0 < α i) ∧
+    ∀ i j a, q.EndAt i a → α i * p.d (v i) a ≤ α j * p.d (v j) a
+
 structure Costs (C : K → K → ℝ) : Prop where
   inside : ∀ i, q.Has i (v i)
   valid : ∀ i j a, q.EndAt i a → C i j * p.d (v i) a ≤ p.d (v j) a

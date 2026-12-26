@@ -1,6 +1,6 @@
 module
 
-public import PolygonXC.Patch
+public import PolygonXC.Frame
 public import Mathlib.Data.Fin.VecNotation
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.FinCases

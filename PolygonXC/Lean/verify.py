@@ -2,6 +2,8 @@
 """Rebuild in an empty directory, check the axiom inventory, and replay in Lean."""
 
 import argparse
+import datetime
+import hashlib
 import json
 import os
 import re
@@ -141,8 +143,18 @@ def replay(env, checker, modules):
     require(set(checked) == set(modules), f"replay mismatch: {set(checked) ^ set(modules)}")
 
 
+def event(msg):
+    print(datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), msg, flush=True)
+
+
+def snapshot(root, modules):
+    return {name: hashlib.sha256((root / Path(*name.split(".")).with_suffix(".olean")).read_bytes()).hexdigest()
+            for name in modules}
+
+
 def verify(work, packages, fresh):
     modules = graph()
+    event("Compiling " + " ".join(FLAGS))
     lean, checker, sysroot = toolchain()
     deps = dependencies(packages)
     lib = work / "lib"
@@ -153,16 +165,22 @@ def verify(work, packages, fresh):
         LEAN_NUM_THREADS="1",
     )
     for i, name in enumerate(modules, 1):
-        print(f"[{i}/{len(modules)}] {name}", flush=True)
+        print(f"[{i}/{len(modules)}] {name} {hashlib.sha256(source(name).read_bytes()).hexdigest()}", flush=True)
         path = source(name)
         wd = ROOTS[name.partition(".")[0]]
         target = lib / Path(*name.split(".")).with_suffix(".olean")
         target.parent.mkdir(parents=True, exist_ok=True)
         run(lean, *FLAGS, "-o", target, path.relative_to(wd), cwd=wd, env=env, echo=True)
+    hashes = snapshot(lib, modules)
+    event("Checking declarations and dependencies")
     audit(env, lean, modules)
+    event("Replaying local modules with leanchecker -v")
     replay(env, checker, modules)
     if fresh:
+        event("Replaying all imports with leanchecker -v --fresh " + ROOT)
         run(checker, "-v", "--fresh", ROOT, env=env, echo=True)
+    require(hashes == snapshot(lib, modules), "module objects changed during replay")
+    event("Replay complete. Local object hashes unchanged.")
     print(f"Verified {len(modules)} modules and their proof dependencies.", flush=True)
 
 

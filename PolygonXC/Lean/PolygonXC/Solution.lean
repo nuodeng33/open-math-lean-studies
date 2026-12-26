@@ -15,7 +15,7 @@ limitations under the License.
 -/
 module
 
-public import PolygonXC.Comparison
+public import PolygonXC.Chain
 public import PolygonXC.Global
 public import Mathlib.Geometry.Euclidean.Angle.Oriented.Affine
 
@@ -64,9 +64,9 @@ namespace PolygonExtensionComplexity
 /-- An actual bounded linear extension, valid for any nonempty planar list. -/
 theorem planar_hull_formulation {n : ℕ} (hn : 0 < n) (p : Fin n → ℝ²) :
     ∃ m : ℕ, HasExtendedFormulation (convexHull ℝ (Set.range p)) m ∧
-      (m : ℝ) ≤ 8388928 * Real.sqrt (n : ℝ) + 6 := by
-  simpa only [show (2 : ℝ) * 4194464 = 8388928 by norm_num] using
-    PolygonXC.formulation_of_chainBound 4194464 (by norm_num) PolygonXC.chain_bound n hn p
+      (m : ℝ) ≤ 168 * Real.sqrt (n : ℝ) + 6 := by
+  simpa only [show (2 : ℝ) * 84 = 168 by norm_num] using
+    PolygonXC.formulation_of_chainBound 84 (by norm_num) PolygonXC.Blocks.chain_bound n hn p
 
 /-- Planar case of the conjecture stated immediately after Theorem 1.3 in Kwan, Sauermann, and
 Zhao (2022, arXiv:2006.08836): there exists an absolute constant $C > 0$ such that every convex
@@ -77,10 +77,10 @@ theorem polygon_extension_complexity_sqrt :
       IsConvexPolygon p →
       (extensionComplexity (convexHull ℝ (Set.range p)) : ℝ) ≤
         C * Real.sqrt (n : ℝ) := by
-  refine ⟨8388934, by norm_num, ?_⟩
+  refine ⟨174, by norm_num, ?_⟩
   intro n hn p _
-  simpa only [show (2 : ℝ) * 4194464 + 6 = 8388934 by norm_num] using
-    PolygonXC.extensionComplexity_le_of_chainBound 4194464 (by norm_num)
-      PolygonXC.chain_bound n hn p
+  simpa only [show (2 : ℝ) * 84 + 6 = 174 by norm_num] using
+    PolygonXC.extensionComplexity_le_of_chainBound 84 (by norm_num)
+      PolygonXC.Blocks.chain_bound n hn p
 
 end PolygonExtensionComplexity

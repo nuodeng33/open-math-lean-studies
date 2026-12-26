@@ -1,0 +1,66 @@
+{
+  "revision": "685248b9d6c7d694d8f07fa39723ebd7d4c32768",
+  "source": "https://github.com/google-deepmind/formal-conjectures",
+  "files": [
+    {
+      "path": "FormalConjecturesForMathlib/Geometry/2d.lean",
+      "sha256": "25fc40c6b50c96fc8ea8bf8496ea9034344645ca00520a2b45fa0ba4bb87935c",
+      "sections": [
+        {
+          "first": 31,
+          "last": 31,
+          "destination": "GlobalDefs.lean",
+          "excerpt": "scoped[EuclideanGeometry] notation \"ℝ²\" => EuclideanSpace ℝ (Fin 2)"
+        },
+        {
+          "first": 39,
+          "last": 56,
+          "destination": "Solution.lean",
+          "excerpt": "noncomputable instance Module.orientedEuclideanSpaceFinTwo : Module.Oriented ℝ ℝ² (Fin 2) :=\n  ⟨Basis.orientation <| PiLp.basisFun 2 _ _⟩\n\n/-- Two dimensional euclidean space is two-dimensional. -/\ninstance fact_finrank_euclideanSpace_fin_two : Fact (Module.finrank ℝ ℝ² = 2) :=\n  ⟨finrank_euclideanSpace_fin⟩\n\nopen scoped EuclideanGeometry\n\nopen scoped Real\n\nnamespace EuclideanGeometry\n\nvariable {V P : Type*} {n : ℕ}\n\nvariable [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P]\n\nvariable [Module.Oriented ℝ V (Fin 2)] [Fact (Module.finrank ℝ V = 2)] {p : Fin n → P}"
+        },
+        {
+          "first": 98,
+          "last": 99,
+          "destination": "Solution.lean",
+          "excerpt": "def IsCcwConvexPolygon (p : Fin n → P) : Prop :=\n  ∀ ⦃i j k⦄, i < j → j < k → (∡ (p i) (p j) (p k)).sign = 1"
+        },
+        {
+          "first": 165,
+          "last": 166,
+          "destination": "Solution.lean",
+          "excerpt": "def IsConvexPolygon {n : ℕ} (p : Fin n → P) : Prop :=\n  IsCcwConvexPolygon p ∨ IsCcwConvexPolygon fun i => p (-i)"
+        }
+      ]
+    },
+    {
+      "path": "FormalConjectures/Paper/PolygonExtensionComplexity.lean",
+      "sha256": "14522f3b526fe53e170fe606bd9caae2cef66c99d64a0ed021d286d3763b31b8",
+      "sections": [
+        {
+          "first": 69,
+          "last": 74,
+          "destination": "GlobalDefs.lean",
+          "excerpt": "def HasExtendedFormulation (P : Set ℝ²) (m : ℕ) : Prop :=\n  ∃ (d k : ℕ) (A : Matrix (Fin m) (Fin d) ℝ) (b : Fin m → ℝ)\n    (E : Matrix (Fin k) (Fin d) ℝ) (c : Fin k → ℝ)\n    (π : (Fin d → ℝ) →ₗ[ℝ] ℝ²),\n    let Q : Set (Fin d → ℝ) := {z | A *ᵥ z ≤ b ∧ E *ᵥ z = c}\n    Q.Nonempty ∧ Bornology.IsBounded Q ∧ π '' Q = P"
+        },
+        {
+          "first": 79,
+          "last": 80,
+          "destination": "GlobalDefs.lean",
+          "excerpt": "noncomputable def extensionComplexity (P : Set ℝ²) : ℕ :=\n  sInf {m : ℕ | HasExtendedFormulation P m}"
+        },
+        {
+          "first": 85,
+          "last": 87,
+          "destination": "GlobalDefs.lean",
+          "excerpt": "theorem extensionComplexity_le {P : Set ℝ²} {m : ℕ} (h : HasExtendedFormulation P m) :\n    extensionComplexity P ≤ m :=\n  Nat.sInf_le h"
+        },
+        {
+          "first": 148,
+          "last": 152,
+          "destination": "Solution.lean",
+          "excerpt": "theorem polygon_extension_complexity_sqrt :\n    ∃ C : ℝ, 0 < C ∧ ∀ (n : ℕ), 3 ≤ n → ∀ (p : Fin n → ℝ²),\n      IsConvexPolygon p →\n      (extensionComplexity (convexHull ℝ (Set.range p)) : ℝ) ≤\n        C * Real.sqrt (n : ℝ) := by"
+        }
+      ]
+    }
+  ]
+}

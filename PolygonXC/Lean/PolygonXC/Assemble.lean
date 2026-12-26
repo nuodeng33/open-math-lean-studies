@@ -1,6 +1,6 @@
 module
 
-public import PolygonXC.SelectBlocks
+public import PolygonXC.Extraction
 import Mathlib.Data.Finset.Sort
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fin.VecNotation
@@ -11,7 +11,7 @@ import Mathlib.Data.Fin.VecNotation
 set_option autoImplicit false
 noncomputable section
 
-namespace PolygonXC.Selection
+namespace PolygonXC.Blocks
 
 private lemma append_nonneg {r s : ℕ} {u : Fin r → ℝ} {v : Fin s → ℝ}
     (hu : ∀ k, 0 ≤ u k) (hv : ∀ k, 0 ≤ v k) :
@@ -50,12 +50,6 @@ private lemma join {A B I J : Type} {M : I → J → ℝ} {r s : ℕ} (f : A →
   refine ⟨Fin.append c d, append_nonneg hc hd, fun i => ?_⟩
   exact (congrArg (fun t => M t j) (hsrc i).symm).trans (rep (src i))
 
-theorem trivial_width {n : ℕ} (x y : Fin n → ℝ) : Width (lowerSlack x y) n := by
-  refine ⟨fun i k => if k = i then 1 else 0, ?_, fun l => ?_⟩
-  · intro i k
-    by_cases hki : k = i <;> simp [hki]
-  · exact ⟨fun k => lowerSlack x y k l, l.2, fun i => by simp⟩
-
 private lemma subchain {n q : ℕ} {x y : Fin n → ℝ} (h : Chain x y) (g : Fin q ↪o Fin n) :
     Chain (x ∘ g) (y ∘ g) :=
   ⟨h.mono.comp g.strictMono, fun i j k hij hjk =>
@@ -71,11 +65,11 @@ private lemma restrict_columns {n q r : ℕ} {x y : Fin n → ℝ} (g : Fin q �
 
 /-- Remove exactly the middle blocks, keeping the original order on all other rows.
 Any width bound on the smaller chain can then be extended to the original chain. -/
-theorem step (hb : BlockBound) {n m k : ℕ} {x y s : Fin n → ℝ} {b : Samples n m k}
-    (h : Chain x y) (hs : Supports x y s) (hB : Spread x s b) :
+theorem step {n m k : ℕ} {x y s : Fin n → ℝ} {b : Samples n m k}
+    (h : Chain x y) (hs : Supports x y s) (hB : Separated x s b) :
     ∃ (q : ℕ) (X Y : Fin q → ℝ), q + k * (m + 2) = n ∧ Chain X Y ∧
       ∀ r : ℕ, Width (lowerSlack X Y) r →
-        Width (lowerSlack x y) (m + 2 + 12 * k + 12 + r) := by
+        Width (lowerSlack x y) (m + 2 + 5 * k + 1 + r) := by
   classical
   let f (u : Fin k × Fin (m + 2)) := b u.1 2 u.2
   let A := Finset.univ.image f
@@ -95,6 +89,6 @@ theorem step (hb : BlockBound) {n m k : ℕ} {x y s : Fin n → ℝ} {b : Sample
       change i ∈ Set.range g
       rw [Finset.range_orderEmbOfFin]
       exact Finset.mem_compl.mpr hi
-  exact join f g hc (hb n m k x y s b h hs hB) (restrict_columns g hw)
+  exact join f g hc (bounded_rows h hs hB) (restrict_columns g hw)
 
-end PolygonXC.Selection
+end PolygonXC.Blocks

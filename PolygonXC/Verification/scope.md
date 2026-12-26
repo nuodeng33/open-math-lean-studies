@@ -1,0 +1,21 @@
+# PolygonXC scope audit
+
+**AI-assisted source review only. No peer review or fresh Lean run was performed.** I traced 61 project modules from the entry point, comprising the root, 58 modules under `PolygonXC` and the two imported `StructureCompetition` modules `Basic` and `MenuError`. I found no weakened target, omitted input class or unproved assumption in the source path to the stated upper bound. This assessment does not establish priority or publication status.
+
+## Frozen target
+
+I compared the declarations against `frozen/FormalConjectures/Paper/PolygonExtensionComplexity.lean` (lines 69, 79, 148) and `frozen/FormalConjecturesForMathlib/Geometry/2d.lean` (lines 39, 43, 98, 165). After whitespace normalization, the theorem statement, defining expressions, orientation and dimension instances match the local copies in `GlobalDefs.lean` and `Solution.lean`. The polygon predicate tests every increasing triple and permits cyclic reversal by index negation. The project redeclares these names locally. Integration into the upstream namespace would need to reuse the existing definitions.
+
+The quantified conclusion has one positive constant for every \(n\ge3\) and every qualifying list of \(n\) points. `Solution.lean` supplies \(C=174\). Its stronger formulation theorem covers every nonempty planar list, including repetitions and collinearities, with at most \(168\sqrt n+6\) inequalities.
+
+## Checks on the argument
+
+- The generator matrix in `Width` precedes the quantifier over all valid lines. Only the nonnegative coefficients vary with the line. The guard and cycle hypotheses are derived internally. With \(t=\lfloor\sqrt n\rfloor\ge84\), the recursion selects \(k=\lfloor t/16\rfloor\) disjoint middle blocks of length \(M=\lfloor t/4\rfloor\). It removes exactly \(kM\) rows at cost \(M+5k+1\). Smaller inputs use the identity. The sorted complement inherits the chain property and the original valid lines restrict to it.
+- The global argument restores deleted rows, handles both signs and vertical tests, and constructs a linear projection. The nonnegative affine slice contains the lifted rows. Separation excludes projected points outside the hull. One sum bound makes the slice bounded. Equations are finite and free under the frozen definition. Existence prevents an empty-set infimum from supplying the upper bound.
+- `Worst.lean` takes the supremum over the same polygon predicate. For \(n\ge3\) it proves \(\sqrt{8n}-3\le\mathrm{worst}(n)\le168\sqrt n+6\). The field argument retains two projected coordinates, one constant and one slack per inequality. A two-sided perturbation fixes every extreme point under the retraction without assuming that it preserves order. The lower witness has all \(2n\) coordinates algebraically independent and all points extreme. The lower estimate is existential at each size. It gives no exact extremal value or optimal constant.
+
+## Separate dictionary results
+
+`Competition.lean` uses positive column count \(m\) and budget \(j\), all positive row counts, entries in \([0,1]\), and ordinary real rank at most three. Each input may have its own menu of at most \(j\) dictionaries with entries in \([0,1]\). Each column chooses one dictionary and coefficients in \([0,2]\). Compactness converts zero error to exact representation. For natural \(k\), \(m\le jk\) and \(r\ge168\sqrt k+5\) suffice. Universality requires \(8m\le j(r+3)^2\). The bounds leave a gap.
+
+`LowerMenu*.lean` uses one \(2m\times m\) witness per \(m\) for every width and positive budget. The two distinct supporting slopes fix both coordinates of each served sample under a common field retraction per dictionary. The square tangent family gives the separate factor four. Positive-error neighborhoods may depend on both budgets. Perturbed matrices need not preserve rank, entry bounds or zero adaptive error. For each \(n\ge2\) the constructed compact curve has zero adaptive error and convergence to zero for each positive width. Its strict finite obstruction uses \(j(r+3)^2<4n\). Its sufficient condition uses \(n\le jk\) and \(r\ge84\sqrt k+6\). Strict positivity at **every** finite positive budget is proved for width one. No convergence rate or general finite nonattainment claim follows.
