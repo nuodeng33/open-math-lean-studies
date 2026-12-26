@@ -200,6 +200,8 @@ open Lean
 #print axioms RankCompetition.NR01.Transfer.exact_signed
 #print axioms RankCompetition.NR01.Transfer.signed_transition
 #print axioms RankCompetition.NR01.Transfer.necessary_joint
+#print axioms RankCompetition.NR01.Transfer.OddPower.minor_ne
+#print axioms RankCompetition.NR01.Transfer.OddPower.product_transfer
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -950,7 +952,14 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Transfer.pair_hollow]),
   (``RankCompetition.NR01.Transfer.necessary_joint, [
     ``RankCompetition.NR01.Transfer.Hollow.lower,
-    ``RankCompetition.NR01.Transfer.pair_hollow])]
+    ``RankCompetition.NR01.Transfer.pair_hollow]),
+  (``RankCompetition.NR01.Transfer.OddPower.minor_ne, [
+    ``RankCompetition.NR01.Transfer.OddPower.product_transfer,
+    ``RankCompetition.NR01.Transfer.OddPower.alternatives,
+    ``RankCompetition.NR01.Transfer.OddPower.unique_phase]),
+  (``RankCompetition.NR01.Transfer.OddPower.product_transfer, [
+    ``RankCompetition.NR01.Transfer.OddPower.conjugate,
+    ``RankCompetition.NR01.Transfer.OddPower.slack_polynomial])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

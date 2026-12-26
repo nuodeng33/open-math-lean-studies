@@ -52,6 +52,7 @@ import RankCompetition.NR01.ShadowOneEight
 import RankCompetition.NR01.TransferWedgePressure
 import RankCompetition.NR01.RefinedDistinct
 import RankCompetition.NR01.TransferCubeSharp
+import RankCompetition.NR01.TransferOddRigidity
 
 /-!
 Research results for the two problem statements. The exact target
