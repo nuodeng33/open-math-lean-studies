@@ -50,6 +50,7 @@ import RankCompetition.NR01.RefinedScale
 import RankCompetition.NR01.RefinedLimit
 import RankCompetition.NR01.ShadowOneEight
 import RankCompetition.NR01.TransferWedgePressure
+import RankCompetition.NR01.RefinedDistinct
 
 /-!
 Research results for the two problem statements. The exact target

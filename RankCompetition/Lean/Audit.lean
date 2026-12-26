@@ -194,6 +194,8 @@ open Lean
 #print axioms RankCompetition.NR01.Transfer.Wedge.pressure
 #print axioms RankCompetition.NR01.Transfer.Wedge.two_slots
 #print axioms RankCompetition.NR01.Transfer.Wedge.forced_overlap
+#print axioms RankCompetition.NR01.Refined.distinct_gap
+#print axioms RankCompetition.NR01.Refined.distinct
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -924,7 +926,14 @@ private def expected : List (Name × List Name) := [
   (``RankCompetition.NR01.Transfer.Wedge.two_slots, [
     ``RankCompetition.NR01.Transfer.Wedge.agreement_iff,
     ``RankCompetition.NR01.Transfer.Wedge.reproduce,
-    ``RankCompetition.NR01.Transfer.Wedge.incident_products])]
+    ``RankCompetition.NR01.Transfer.Wedge.incident_products]),
+  (``RankCompetition.NR01.Refined.distinct_gap, [
+    ``RankCompetition.NR01.Refined.distinct,
+    ``RankCompetition.NR01.Refined.wide_gap,
+    ``RankCompetition.NR01.Refined.cut_valid,
+    ``RankCompetition.NR01.Refined.cut_lt,
+    ``RankCompetition.NR01.Refined.active,
+    ``RankCompetition.NR01.Refined.shrink])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
