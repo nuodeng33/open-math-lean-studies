@@ -1,5 +1,5 @@
 CONTROL verify.py 9387e41a14b1a572bbc9ad59b2400ddedd7a7a3ba9cec997ca203f9bda551cc9
-CONTROL Audit.lean 40825cb403af2a2468b7baf5b7ba5318cf4c08073d8fae0061f50fe9c10d9015
+CONTROL Audit.lean c419df6054a13695618f80eeb6df91e024d2de3188b4896c69a1b308d9111853
 CONTROL lean-toolchain 8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205
 CONTROL lakefile.toml 62152660c2b7fe96aed6a76ffb31936a5389485e201a24a8da7055a3cf977cc7
 CONTROL lake-manifest.json f7c3d2c71046039d75136a5281de3657b1915ade5dbb214aaaf495b2279964b9
@@ -13,27 +13,40 @@ aesop ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2
 Qq 18f91fdfbd847b5caa9f53cab0431d61a070bb7e
 batteries 18769424d1fbdc9c879be31a1c59d2f3aa5622b1
 Cli 34f029c3662d55f9d83b8231c636030769aaa555
-[1/21] TR03.Moments e5c05ed5d3d2cdb43dbd7e46f8f62734308f93f984e8df8cb27fe5ded51916f8
-[2/21] TR03.Schur bb540342c4b38b464df86dcd41cc2ba43fcde920a5283cefcfe049b34624edd4
-[3/21] TR03.Projection 17833100b6b5b0c61859c7554bc31e75d0a9073e54c9cf260ac6c7b84b22ea93
-[4/21] TR03.Contract 0a84b4a819c065b05eae82385a2d0095dfe6ee661feb5b523ceaa509ffa0f806
-[5/21] TR03.Border bf22e3eea4ab68eec538ce5bdc965caa111f411e212567f3b8409675e3539810
-[6/21] TR03.Model 43b61f2cd5c68ab9c51d8df85bb71c676eb752c318fe515094d478236d444877
-[7/21] TR03.Spectrum 2b7590a2b5fdd49cf3e2f5edce3454a54125ae216fdc01ba32d5db9c0b68edfe
-[8/21] TR03.Minors 1ba2d5febd2d7fdfe6c59e3b3ddcb83c647e1d0d01d5ef0c6f82376b32825af6
-[9/21] TR03.Layers 3ff7dffd3f674637eb413cc6aa101c439cb23556edb4fbbd8f4ec9f922f4fb36
-[10/21] TR03.Weighted a0cf8f8c9a9a3fa07f6d7b6f6bcc1698406653106a2f9a83db916d80aa15769f
-[11/21] TR03.Comparison 1acbf2e161673b2874ef37c0b65b606e77a1f672089d6ff760b61b9d5f7ab0b6
-[12/21] TR03.Spike 565757deb1b4edfdc200f4cc114673668dab9357a935e56ef75526e36f061e95
-[13/21] TR03.Volume d1443d838c5990e1f3a155c85001f30f7f354cefa8a9105a6de192b583637777
-[14/21] StructureCompetition.Basic 5d0abfccfe525bd4b71f803a1290c63ebabdfedfc89e3aeb92d8ce13fe36bd45
-[15/21] StructureCompetition.MenuError a3c8fc7388612d906ace0689cbd32d18a5903388c0cc4bf48c40a7949dd7a4ff
-[16/21] StructureCompetition.FiniteCover 4a3578ec3eef06393d98019de752792ad0c710966ad0f30ef9d6270972a10960
-[17/21] TR03.Competition 7805e02c07cd189ef4d0b709c36cd6b67b3fa7c99c91a130b9cce9a6182e6fe8
-[18/21] TR03.Tail b1a705d17f2746cdb1d6b9a41f544dd8a5061b5153b2302dd86bcb51b57045ff
-[19/21] TR03.Lower ad807ee6cd0f64cd80ac6fb88f643451b516e5f9fd8c56b2dd10c95904a5ebde
-[20/21] TR03.Private 6fc3a888e52d9e541c00e9bc46f14012cd358b524edd28a258f43364e78bc453
-[21/21] TR03 93ddb5a515969504eb1a466b57da97dd3ba45b4ff09d66ff2215710dcc87f7ec
+[1/34] TR03.Moments e5c05ed5d3d2cdb43dbd7e46f8f62734308f93f984e8df8cb27fe5ded51916f8
+[2/34] TR03.Schur bb540342c4b38b464df86dcd41cc2ba43fcde920a5283cefcfe049b34624edd4
+[3/34] TR03.Projection 17833100b6b5b0c61859c7554bc31e75d0a9073e54c9cf260ac6c7b84b22ea93
+[4/34] TR03.Contract 0a84b4a819c065b05eae82385a2d0095dfe6ee661feb5b523ceaa509ffa0f806
+[5/34] TR03.Border bf22e3eea4ab68eec538ce5bdc965caa111f411e212567f3b8409675e3539810
+[6/34] TR03.Model 43b61f2cd5c68ab9c51d8df85bb71c676eb752c318fe515094d478236d444877
+[7/34] TR03.Spectrum 2b7590a2b5fdd49cf3e2f5edce3454a54125ae216fdc01ba32d5db9c0b68edfe
+[8/34] TR03.Minors 1ba2d5febd2d7fdfe6c59e3b3ddcb83c647e1d0d01d5ef0c6f82376b32825af6
+[9/34] TR03.Layers 3ff7dffd3f674637eb413cc6aa101c439cb23556edb4fbbd8f4ec9f922f4fb36
+[10/34] TR03.Weighted a0cf8f8c9a9a3fa07f6d7b6f6bcc1698406653106a2f9a83db916d80aa15769f
+[11/34] TR03.Comparison 1acbf2e161673b2874ef37c0b65b606e77a1f672089d6ff760b61b9d5f7ab0b6
+[12/34] TR03.Spike 565757deb1b4edfdc200f4cc114673668dab9357a935e56ef75526e36f061e95
+[13/34] TR03.Volume d1443d838c5990e1f3a155c85001f30f7f354cefa8a9105a6de192b583637777
+[14/34] StructureCompetition.Basic 5d0abfccfe525bd4b71f803a1290c63ebabdfedfc89e3aeb92d8ce13fe36bd45
+[15/34] StructureCompetition.MenuError a3c8fc7388612d906ace0689cbd32d18a5903388c0cc4bf48c40a7949dd7a4ff
+[16/34] StructureCompetition.FiniteCover 4a3578ec3eef06393d98019de752792ad0c710966ad0f30ef9d6270972a10960
+[17/34] TR03.Competition 7805e02c07cd189ef4d0b709c36cd6b67b3fa7c99c91a130b9cce9a6182e6fe8
+[18/34] TR03.Tail b1a705d17f2746cdb1d6b9a41f544dd8a5061b5153b2302dd86bcb51b57045ff
+[19/34] TR03.Lower ad807ee6cd0f64cd80ac6fb88f643451b516e5f9fd8c56b2dd10c95904a5ebde
+[20/34] TR03.Private 6fc3a888e52d9e541c00e9bc46f14012cd358b524edd28a258f43364e78bc453
+[21/34] TR03.Flat 0e5b2cf1fcdc118d514b085b3ca7d285887287ab4aaaa7a9feca46d193bc44fe
+[22/34] TR03.Deletion 9884f19f53fe5e053089c487fa9a8245d1eeb5884b22be5e88fc48eb9148da66
+[23/34] TR03.Repeated 4e50f02b8ced0b99e7fe865d1c329289a16ccf0693fa3570f0437bbfba4fd0f2
+[24/34] TR03.Groups 6e4a2f79ea20c4513d57a6d3369f71cd42424a427575da706a716f516de13321
+[25/34] TR03.Lift 24078ff9346ee346390e1c54721cf36d664285f88a9809d840fa21daaf4d78fc
+[26/34] TR03.Rotation 5b319aa2b558405a7aecc377e43cba173cf4b6f5e08908e57e4d4fb97a9354c2
+[27/34] TR03.Exact ce1bceac610d6da071e87ba4208b452645c73fe9ed8c037c4ea62d576d92437d
+[28/34] TR03.Symmetric dcfed9dc2324ed61b94df076f5934acff46a83f2ddbe269384f7f9f0e9bcb7df
+[29/34] TR03.Merging a335f4d896992e825c7a2da68ad0a373ad54c1c4c64f600c0e67d8a4e3999c58
+[30/34] TR03.Packed 721879fb103db2d81ddf01c374743681d4dd5ab75d7b2d18fa461745f6f52beb
+[31/34] TR03.Arrangement fab392d3785fb2c4466b0e2b97dda8fa4238f3727dae2e8e4d8bc7b819fd334f
+[32/34] TR03.Transfer cd3e2e8faaf89125c99a06ce97ec1178455529972b34af5693004c6757f40c1f
+[33/34] TR03.Balanced f98a0ff654ba92a3d1a41b08d4770f62415d6533be2a7207d5368b49a2b365f6
+[34/34] TR03 a823ea786ff0d3a715fb327f566d72a3ba5ed7dc2b9c1bc3564517d3ea5cffe5
 Compiled using --trust=0 -j1 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false
 'TR03.schur' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TR03.x_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -51,6 +64,15 @@ Compiled using --trust=0 -j1 -DwarningAsError=true -DautoImplicit=false -Drelaxe
 'TR03.strict_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TR03.proper_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TR03.simultaneous_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TR03.rho_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TR03.grouped_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TR03.Flat.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TR03.delete_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TR03.group_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TR03.spectrum_to_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TR03.precision_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TR03.sqrt_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TR03.menu_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
 MODULE TR03.Moments
 MODULE TR03.Schur
 MODULE TR03.Projection
@@ -71,6 +93,19 @@ MODULE TR03.Competition
 MODULE TR03.Tail
 MODULE TR03.Lower
 MODULE TR03.Private
+MODULE TR03.Flat
+MODULE TR03.Deletion
+MODULE TR03.Repeated
+MODULE TR03.Groups
+MODULE TR03.Lift
+MODULE TR03.Rotation
+MODULE TR03.Exact
+MODULE TR03.Symmetric
+MODULE TR03.Merging
+MODULE TR03.Packed
+MODULE TR03.Arrangement
+MODULE TR03.Transfer
+MODULE TR03.Balanced
 MODULE TR03
 PROOF TR03.ratio_lower -> TR03.dominated_mixed
 PROOF TR03.ratio_lower -> TR03.projection_estimate
@@ -98,28 +133,64 @@ PROOF TR03.simultaneous_gap -> TR03.permute_sets
 PROOF TR03.equality_iff -> TR03.equal_on_all
 PROOF TR03.equality_iff -> TR03.x_le_y
 PROOF TR03.equality_iff -> TR03.inverse_trace_det
-PASS 21 modules, 302 declarations, 256 theorem constants
+PROOF TR03.precision_reduction -> TR03.spectrum_to_balanced
+PROOF TR03.precision_reduction -> TR03.transfer_ratio
+PROOF TR03.precision_reduction -> TR03.lifted_x
+PROOF TR03.precision_reduction -> TR03.grouped_x
+PROOF TR03.precision_reduction -> TR03.grouped_ratio
+PROOF TR03.precision_reduction -> TR03.rho_groups
+PROOF TR03.precision_reduction -> TR03.rho_fold
+PROOF TR03.precision_reduction -> TR03.rho_merge_pair
+PROOF TR03.precision_reduction -> TR03.elem_log
+PROOF TR03.precision_reduction -> TR03.arrangement
+PROOF TR03.precision_reduction -> TR03.flat_exists
+PROOF TR03.precision_reduction -> TR03.Flat.lift
+PROOF TR03.precision_reduction -> TR03.realize_rotation
+PROOF TR03.precision_reduction -> TR03.Flat.grouped_raw
+PROOF TR03.precision_reduction -> TR03.group_transfer
+PROOF TR03.precision_reduction -> TR03.delete_cost
+PROOF TR03.precision_reduction -> TR03.duplicate
+PROOF TR03.precision_reduction -> TR03.many_costs
+PROOF TR03.precision_reduction -> TR03.le_x_compl
+PROOF TR03.sqrt_transfer -> TR03.precision_reduction
+PROOF TR03.menu_comparison -> TR03.menu_all
+PROOF TR03.menu_comparison -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF TR03.menu_comparison -> TR03.spectrum_to_balanced
+PASS 34 modules, 482 declarations, 397 theorem constants
 replaying StructureCompetition.MenuError
 replaying StructureCompetition.FiniteCover
 replaying StructureCompetition.Basic
 replaying TR03
 replaying TR03.Weighted
 replaying TR03.Volume
+replaying TR03.Transfer
 replaying TR03.Tail
+replaying TR03.Symmetric
 replaying TR03.Spike
 replaying TR03.Spectrum
 replaying TR03.Schur
+replaying TR03.Rotation
+replaying TR03.Repeated
 replaying TR03.Projection
 replaying TR03.Private
+replaying TR03.Packed
 replaying TR03.Moments
 replaying TR03.Model
 replaying TR03.Minors
+replaying TR03.Merging
 replaying TR03.Lower
+replaying TR03.Lift
 replaying TR03.Layers
+replaying TR03.Groups
+replaying TR03.Flat
+replaying TR03.Exact
+replaying TR03.Deletion
 replaying TR03.Contract
 replaying TR03.Competition
 replaying TR03.Comparison
 replaying TR03.Border
+replaying TR03.Balanced
+replaying TR03.Arrangement
 replaying TR03 with --fresh
-Verified 21 modules and their proof dependencies.
-End 2026-12-26T16:46:59Z
+Verified 34 modules and their proof dependencies.
+End 2026-12-26T17:11:38Z

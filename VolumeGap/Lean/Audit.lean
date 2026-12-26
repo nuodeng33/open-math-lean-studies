@@ -18,6 +18,15 @@ open Lean
 #print axioms TR03.strict_spectrum
 #print axioms TR03.proper_penalty
 #print axioms TR03.simultaneous_gap
+#print axioms TR03.rho_fold
+#print axioms TR03.grouped_x
+#print axioms TR03.Flat.lift
+#print axioms TR03.delete_cost
+#print axioms TR03.group_transfer
+#print axioms TR03.spectrum_to_balanced
+#print axioms TR03.precision_reduction
+#print axioms TR03.sqrt_transfer
+#print axioms TR03.menu_comparison
 
 private def expected : List (Name × List Name) := [
   (``TR03.ratio_lower, [``TR03.dominated_mixed,
@@ -45,7 +54,30 @@ private def expected : List (Name × List Name) := [
     ``TR03.permute_sets]),
   (``TR03.equality_iff, [``TR03.equal_on_all,
     ``TR03.x_le_y,
-    ``TR03.inverse_trace_det])]
+    ``TR03.inverse_trace_det]),
+  (``TR03.precision_reduction, [``TR03.spectrum_to_balanced,
+    ``TR03.transfer_ratio,
+    ``TR03.lifted_x,
+    ``TR03.grouped_x,
+    ``TR03.grouped_ratio,
+    ``TR03.rho_groups,
+    ``TR03.rho_fold,
+    ``TR03.rho_merge_pair,
+    ``TR03.elem_log,
+    ``TR03.arrangement,
+    ``TR03.flat_exists,
+    ``TR03.Flat.lift,
+    ``TR03.realize_rotation,
+    ``TR03.Flat.grouped_raw,
+    ``TR03.group_transfer,
+    ``TR03.delete_cost,
+    ``TR03.duplicate,
+    ``TR03.many_costs,
+    ``TR03.le_x_compl]),
+  (``TR03.sqrt_transfer, [``TR03.precision_reduction]),
+  (``TR03.menu_comparison, [``TR03.menu_all,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover,
+    ``TR03.spectrum_to_balanced])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

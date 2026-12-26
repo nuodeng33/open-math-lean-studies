@@ -1,6 +1,6 @@
 # TR-03 · A uniform strict gap over positive spectra
 
-**Partial result.** The joint order requested in [TR-03](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/8fe53be9731b46f63a1484d7f9d60aeb95dd962a/randomized-and-low-rank-approximation/TR-03/README.md) remains open in this development. The lower bound proved in this directory stays bounded as the dimensions increase.
+**Partial result.** The joint order requested in [TR-03](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/8fe53be9731b46f63a1484d7f9d60aeb95dd962a/randomized-and-low-rank-approximation/TR-03/README.md) remains open in this development. This branch proves a strict lower bound and a reduction of the complementary upper bound to equal dimensions. A gap remains between the two estimates.
 
 For $2\le k\le n-2$ the formalized lower bound is
 
@@ -19,6 +19,23 @@ For example, the right side is $9/8$ at $k=2$, $5/4$ at $k=4$, and approaches $3
 * Put $s=n-k$ and let $L_j(P)$ be the sum of squares of all principal minors of order $j$ of a real orthogonal projection $P$ of trace $s$. [Contract](Lean/TR03/Contract.lean), [Border](Lean/TR03/Border.lean) and [Layers](Lean/TR03/Layers.lean) condition on $s-2$ coordinates and count the ordered extensions to prove $3L_{s-1}(P)\le2(k+2)sL_s(P)$. A singular pivot has only singular principal extensions.
 * [Weighted](Lean/TR03/Weighted.lean) identifies $L_{s-1}$ with a polynomial expression for the determinant-squared weighted inverse trace. [Comparison](Lean/TR03/Comparison.lean) and [Spike](Lean/TR03/Spike.lean) then give $3x_k\le 2(k+2)s$ for every positive precision spectrum dominating an $s$-coordinate mask. The comparison only uses inverses on nonsingular blocks.
 * [Lower](Lean/TR03/Lower.lean) takes precision eigenvalues $1+t$ on the mask and $t$ off the mask, for $t>0$. A scalar polynomial inequality extends to zero. It involves no exchange of a limit with the maximum or minimum. See `TR03.ratio_lower` and `TR03.strict_spectrum`.
+
+## An unconditional reduction at fixed complementary size
+
+For $m=n-k$ and $k\ge m\ge1$, [Balanced.lean](Lean/TR03/Balanced.lean) proves
+
+$
+R_{n,k}\le 40 R_{2m,m}.
+$
+
+The stronger per-spectrum statement `TR03.spectrum_to_balanced` produces a positive comparison spectrum in dimension $2m$. The following steps explain where the dimension-free constant comes from.
+
+1. Sort the precision eigenvalues and choose the largest power of two $s$ with $2ms\le n$. Put the first $2ms$ entries in $s$ successive rows of length $2m$, in decreasing order. Let $a$ be the total of the last column. Each column has mass at least $a$. Its mass below the first row is at most $a$, by comparison with the last column one row earlier. Each leftover has size at most $a/s$. See [Arrangement](Lean/TR03/Arrangement.lean).
+2. Add $a$ to each top entry to create the smaller precision spectrum. It is bounded coordinatewise by twice the column sums. [Symmetric](Lean/TR03/Symmetric.lean), [Merging](Lean/TR03/Merging.lean) and [Packed](Lean/TR03/Packed.lean) prove that merging positive entries cannot raise $e_m/e_{m-1}$. Consequently the original $y$ is at most $8s$ times the smaller $y$.
+3. Choose an optimal orientation for this shifted spectrum. [Flat](Lean/TR03/Flat.lean), [Lift](Lean/TR03/Lift.lean), [Rotation](Lean/TR03/Rotation.lean) and [Exact](Lean/TR03/Exact.lean) use a real orthogonal system on each group of size $s$. The full matrix has exactly the input spectrum. The shift is only used for choosing and comparing the smaller orientation.
+4. For any $m$-set retain one representative from each touched group. Losing $h$ representatives costs at most $h/a$ in the shifted core by [Deletion](Lean/TR03/Deletion.lean). Each repeated or leftover coordinate costs at least $1/(4a)$ in the inverse trace of the selected precision scaled by $s$. [Repeated](Lean/TR03/Repeated.lean), [Groups](Lean/TR03/Groups.lean) and [Transfer](Lean/TR03/Transfer.lean) give $5x_{\rm full}\ge s x_{\rm core}$. The factor $40$ follows.
+
+**What depends on the literature.** Applying [Holden, Theorem 1.1](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/8fe53be9731b46f63a1484d7f9d60aeb95dd962a/references/holden-further-2026-09-14/TR-03/manuscript.tex) with $C_H=2^{34}e^{2560}$ gives $R_{n,k}\le 40 C_H\sqrt{\min(k,n-k)}$ for $2\le k\le n-2$. Lean proves the implication `TR03.sqrt_transfer` with the external estimate as a displayed hypothesis. The unconditional reduction `TR03.precision_reduction` and the positive-spectrum lower bound use no such hypothesis. The source theorem itself has not been formalized in this package.
 
 ## How much does a missing selection cost?
 
@@ -44,8 +61,6 @@ lake exe cache get
 python verify.py --fresh
 ```
 
-Alternatively, supply an existing clean cache of the pinned packages with `--packages PATH`. The verifier uses an empty output directory, `--trust=0`, warning-as-error, an axiom audit, proof dependency checks and kernel replay. The extra `--fresh` step replays the root with all imports from an empty kernel environment. [Machine log](verification.txt) · [Independent AI review of the lower bound](review.md).
-
-For prior all-spectrum upper bounds see [Holden's TR-03 note](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/8fe53be9731b46f63a1484d7f9d60aeb95dd962a/references/holden-further-2026-09-14/TR-03/manuscript.tex). The lower-bound proof does not assume those estimates.
+Alternatively, supply an existing clean cache of the pinned packages with `--packages PATH`. The verifier uses an empty output directory, `--trust=0`, warning-as-error, an axiom audit, proof dependency checks and kernel replay. The extra `--fresh` step replays the root with all imports from an empty kernel environment. [Machine log](verification.txt) · [AI review of the lower bound](review.md) · [AI review of the reduction](review-balanced.md).
 
 Research lead · Minrui Xu. OpenAI Codex assisted in the mathematics, Lean proofs, writing and automated review. No external human peer review or historical priority is claimed.
