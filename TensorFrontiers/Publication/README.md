@@ -12,6 +12,8 @@ The [public record](https://zenodo.org/records/25659580) contains the PDF, a sta
 
 With all three files in one directory, save [SHA256SUMS](SHA256SUMS) there and run `sha256sum --check SHA256SUMS`. For independent verification, see the [pinned source](https://github.com/nuodeng33/open-math-lean-studies/tree/5426d63df8a6c18c9a47e2b3f93296ef161102e6/TensorFrontiers) and [Lean 4.37.1 verification record](https://github.com/nuodeng33/open-math-lean-studies/tree/5426d63df8a6c18c9a47e2b3f93296ef161102e6/TensorFrontiers/Verification).
 
+[Lean 4.32.0 compatibility package](Clopen/README.md) · [OP-00127](https://clopen.solutions/OP-00127/)
+
 ## Scope
 
 Theorem 1.1 gives a negative answer for concise complex symmetric cubics of every dimension at least 9215. The ordinary border rank equals the first flattening rank. The paper leaves the precise symmetric border rank and the smallest counterexample dimension open. It discusses [earlier work on the nonminimal case](https://doi.org/10.5281/zenodo.25287230).

@@ -1,0 +1,18 @@
+[submission]
+problems = ["OP-00127"]
+
+[lean]
+toolchain = "leanprover/lean4:v4.32.0"
+entry_modules = ["TensorFrontiers"]
+
+[[statements]]
+label = "Consequence of Theorem 1.1 (TR-10)"
+lean = "TensorFrontiers.TR10.answer"
+latex = '''The assertion
+\[
+ \forall d\ge 3,\ n\ge 2,\ T\in\operatorname{Sym}^d(\mathbb C^n),\qquad
+ \underline R(T)=\underline R_{\mathrm{sym}}(T)
+\]
+is false. Both ranks are the least natural numbers of summands in sequences converging to $T$ entrywise over $\mathbb C$. Ordinary summands are products of independently chosen factors. Symmetric summands are scalar multiples of $d$th tensor powers.'''
+problem = "OP-00127"
+claim = "disproof"
