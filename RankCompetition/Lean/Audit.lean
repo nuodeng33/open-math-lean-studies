@@ -226,6 +226,9 @@ open Lean
 #print axioms RankCompetition.TR05.fan_split
 #print axioms RankCompetition.TR05.fan_binary
 #print axioms RankCompetition.TR05.fan_height
+#print axioms RankCompetition.NR01.Odd.exact_29
+#print axioms RankCompetition.NR01.Odd.lower_29
+#print axioms RankCompetition.NR01.Odd.lower_odd_nine
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -1072,7 +1075,13 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.TR05.Pair.Block.test_fan,
     ``RankCompetition.TR05.Fan.Possible.detect,
     ``RankCompetition.TR05.Fan.spark,
-    ``RankCompetition.TR05.Fan.Vertices.tie])]
+    ``RankCompetition.TR05.Fan.Vertices.tie]),
+  (``RankCompetition.NR01.Odd.exact_29, [
+    ``RankCompetition.NR01.Odd.Pair.nine_two,
+    ``RankCompetition.NR01.Odd.Pair.nine_normal,
+    ``RankCompetition.NR01.Odd.Slice.NineSlice.no_block,
+    ``RankCompetition.NR01.Odd.Slice.Packet.nineFrame,
+    ``RankCompetition.NR01.upper])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
