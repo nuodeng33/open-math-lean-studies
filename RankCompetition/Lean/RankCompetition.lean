@@ -48,6 +48,7 @@ import RankCompetition.NR01.ShadowOneNine
 import RankCompetition.NR01.RefinedGap
 import RankCompetition.NR01.RefinedScale
 import RankCompetition.NR01.RefinedLimit
+import RankCompetition.NR01.ShadowOneEight
 
 /-!
 Research results for the two problem statements. The exact target

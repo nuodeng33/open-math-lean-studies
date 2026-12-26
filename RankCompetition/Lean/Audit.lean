@@ -186,6 +186,10 @@ open Lean
 #print axioms RankCompetition.NR01.Refined.Guard.far
 #print axioms RankCompetition.NR01.Refined.Guard.chart_double
 #print axioms RankCompetition.NR01.Refined.ratio_one
+#print axioms RankCompetition.NR01.Odd.lower_from_108
+#print axioms RankCompetition.NR01.Odd.lower_108
+#print axioms RankCompetition.NR01.Odd.bounds_108
+#print axioms RankCompetition.NR01.Odd.Cubic.impossible_108
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -893,7 +897,18 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Refined.ratio_ceil,
     ``RankCompetition.NR01.Refined.lower,
     ``RankCompetition.NR01.Refined.Guard.cost,
-    ``RankCompetition.NR01.Refined.Guard.chart_double])]
+    ``RankCompetition.NR01.Refined.Guard.chart_double]),
+  (``RankCompetition.NR01.Odd.lower_from_108, [
+    ``RankCompetition.NR01.Odd.lower_from_109,
+    ``RankCompetition.NR01.Odd.lower_108]),
+  (``RankCompetition.NR01.Odd.lower_108, [
+    ``RankCompetition.NR01.Odd.Cubic.impossible_108,
+    ``RankCompetition.NR01.Odd.Cubic.combined_cost,
+    ``RankCompetition.NR01.Odd.Cubic.Capacity.supply,
+    ``RankCompetition.NR01.Odd.Cubic.Perimeter.patch_count]),
+  (``RankCompetition.NR01.Odd.bounds_108, [
+    ``RankCompetition.NR01.Odd.lower_108,
+    ``RankCompetition.NR01.upper])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
