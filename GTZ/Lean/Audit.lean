@@ -14,6 +14,14 @@ open Lean
 #print axioms RA18.incomplete
 #print axioms RA18.zero_iff
 #print axioms RA18.last_value
+#print axioms RA18.Weight.uniform
+#print axioms RA18.Weight.weighted_of_original
+#print axioms RA18.Weight.original_iff_weighted
+#print axioms RA18.Weight.independent_support
+#print axioms RA18.Weight.support_card
+#print axioms RA18.Weight.original_iff_sparse
+#print axioms RA18.Weight.original_iff_unit
+#print axioms RA18.Weight.original_iff_strict
 
 private def expected : List (Name × List Name) := [
   (``RA18.basic_product, [``RA18.one_direction,
@@ -30,7 +38,30 @@ private def expected : List (Name × List Name) := [
     ``RA18.threshold_iff,
     ``RA18.inverse_iff,
     ``RA18.op_bound_iff,
-    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``RA18.Weight.original_iff_weighted, [``RA18.Weight.weighted_of_original,
+    ``RA18.Weight.original_of_weighted,
+    ``RA18.Weight.lower_cut,
+    ``RA18.Weight.strict,
+    ``RA18.Weight.uniform,
+    ``RA18.Weight.whiten,
+    ``RA18.inverse_iff,
+    ``RA18.valid_iff]),
+  (``RA18.Weight.original_iff_sparse, [``RA18.Weight.original_iff_weighted,
+    ``RA18.Weight.weighted_iff_sparse,
+    ``RA18.Weight.weighted_of_sparse,
+    ``RA18.Weight.independent_support,
+    ``RA18.Weight.cut_injective,
+    ``RA18.Weight.support_card,
+    ``RA18.Weight.moment_transfer,
+    ``RA18.Weight.lift_selection]),
+  (``RA18.Weight.original_iff_strict, [``RA18.Weight.original_iff_sparse,
+    ``RA18.Weight.sparse_iff_strict,
+    ``RA18.Weight.sparse_of_strict,
+    ``RA18.Weight.strict_of_unit,
+    ``RA18.Weight.lower_cut]),
+  (``RA18.Weight.original_iff_unit, [``RA18.Weight.original_iff_sparse,
+    ``RA18.Weight.sparse_iff_unit])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

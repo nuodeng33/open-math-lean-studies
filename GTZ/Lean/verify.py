@@ -144,6 +144,16 @@ def replay(env, checker, modules):
 
 def verify(work, packages, fresh):
     modules = graph()
+    controls = ["verify.py", "Audit.lean", "lean-toolchain", "lakefile.toml", "lake-manifest.json"]
+    def snapshot():
+        paths = [source(n) for n in modules] + [HERE / name for name in controls]
+        return {
+            file: hashlib.sha256(file.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+            for file in paths
+        }
+    start = snapshot()
+    for name in controls:
+        print("CONTROL", name, start[HERE / name], flush=True)
     lean, checker, sysroot = toolchain()
     deps = dependencies(packages)
     lib = work / "lib"
@@ -165,7 +175,9 @@ def verify(work, packages, fresh):
     audit(env, lean, modules)
     replay(env, checker, modules)
     if fresh:
-        run(checker, "-v", "--fresh", ROOT, env=env, echo=True)
+        log = run(checker, "-v", "--fresh", ROOT, env=env, echo=True)
+        require(f"replaying {ROOT} with --fresh" in log, "fresh replay marker absent")
+    require(snapshot() == start, "changed sources or controls during verification")
     print(f"Verified {len(modules)} modules and their proof dependencies.", flush=True)
 
 

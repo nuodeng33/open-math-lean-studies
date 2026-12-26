@@ -2,6 +2,23 @@
 
 **Partial results.** The unrestricted real [GTZ conjecture](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/8fe53be9731b46f63a1484d7f9d60aeb95dd962a/randomized-and-low-rank-approximation/RA-18/README.md) remains unresolved here. [Model.lean](Lean/RA18/Model.lean) defines the target as `RA18.Original`. It uses real isometries, exactly $r$ distinct rows, nonzero determinant and the Euclidean operator norm of the inverse.
 
+## How large would a weighted obstruction have to be?
+
+For each $r\ge1$, consider real row vectors $a_i\in\mathbb R^r$ spanning the space, with positive weights adding to one. Require one $r$-set $I$ for which
+
+$$
+\forall x\in\mathbb R^r,\qquad
+\sum_i w_i(a_i^\top x)^2\le\sum_{i\in I}(a_i^\top x)^2 .
+$$
+
+The unrestricted real conjecture is equivalent to this test at every rank, even when the test is restricted to $r<N\le r(r+1)/2$ rows with linearly independent outer products $a_i a_i^\top$. One can instead use weights of total mass strictly below one and ask for strict inequality at every nonzero $x$. The row set stays fixed across directions in both formulations.
+
+* [WeightModel](Lean/RA18/WeightModel.lean) recovers the original threshold with uniform weights. In the other direction, [WeightCopies](Lean/RA18/WeightCopies.lean) dominates strict budgets by integer repetitions. Whitening preserves repeated rows, so nonsingularity forces distinct labels in the original system. [WeightEquiv](Lean/RA18/WeightEquiv.lean) uses the finite collection of losing witnesses to close the endpoint.
+* [SparseSupport](Lean/RA18/SparseSupport.lean) eliminates linear dependences while preserving the full covariance and never increasing total weight. [SparseModel](Lean/RA18/SparseModel.lean) counts its independent entries, including the diagonal. [SparseEquiv](Lean/RA18/SparseEquiv.lean) lifts the selection to the original labels.
+* [SparseStrict](Lean/RA18/SparseStrict.lean) proves `RA18.Weight.original_iff_unit` and `RA18.Weight.original_iff_strict`. The case $r=3$ leaves four, five or six weighted rows. The reduction puts no uniform bound on the number of copies used to recover an unweighted instance. The remaining systems still depend on real parameters.
+
+[Independent AI review of this reduction](review-sparse.md)
+
 ## Which choices are indispensable?
 
 For every $r$-set $I$ let $S_I(d)$ contain the real $n\times r$ matrices for which the selected square block has least singular value at least $d$. Targets are isometries. The distance to $S_I(d)$ uses the operator norm in the **ambient matrix space**, so a repair need not remain an isometry.
