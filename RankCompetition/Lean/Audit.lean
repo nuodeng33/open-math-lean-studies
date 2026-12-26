@@ -185,6 +185,7 @@ open Lean
 #print axioms RankCompetition.NR01.Refined.wide_gap
 #print axioms RankCompetition.NR01.Refined.Guard.far
 #print axioms RankCompetition.NR01.Refined.Guard.chart_double
+#print axioms RankCompetition.NR01.Refined.ratio_one
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -884,7 +885,15 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Refined.central,
     ``RankCompetition.NR01.Refined.symbols,
     ``RankCompetition.NR01.Refined.separated,
-    ``RankCompetition.NR01.Refined.Double.covers])]
+    ``RankCompetition.NR01.Refined.Double.covers]),
+  (``RankCompetition.NR01.Refined.ratio_one, [
+    ``RankCompetition.NR01.Refined.sharp_scale,
+    ``RankCompetition.NR01.Refined.second_order,
+    ``RankCompetition.NR01.Refined.ratio_small,
+    ``RankCompetition.NR01.Refined.ratio_ceil,
+    ``RankCompetition.NR01.Refined.lower,
+    ``RankCompetition.NR01.Refined.Guard.cost,
+    ``RankCompetition.NR01.Refined.Guard.chart_double])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
