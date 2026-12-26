@@ -49,6 +49,15 @@ class JointEvidence(unittest.TestCase):
         for m in ("Ch6Upper.Plane56AxisInverse", "Ch6Upper.Plane56LiftAll"):
             self.assertIn(m, self.pack["linked"])
 
+    def test_two_sided_comparison(self):
+        for name in ("Dominant.raw_compare", "Dominant.listed_compare", "Dominant.upper_estimate",
+                     "ThinError.comparison_with_entire_image", "ThinError.reduced_gap",
+                     "ThinError.conditional_exponent", "ThinError.conditional_gap"):
+            self.assertIn("Ch6Upper.Plane56." + name, self.pack["endpoints"])
+        for part in ("Axis", "Transfer", "Bounds"):
+            with self.subTest(part=part), self.assertRaises(ValueError):
+                q.modules([p for p in self.pack["parts"] if p != part])
+
     def test_plan(self):
         for labels in [[], ["Readouts", "Readouts"], ["Histories"], ["Transfer"], ["unknown"]]:
             with self.subTest(labels=labels), self.assertRaises(ValueError):

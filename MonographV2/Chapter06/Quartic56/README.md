@@ -36,6 +36,14 @@ The [endpoint argument](src/Ch6Upper/Plane56SectionEndpoints.lean) proves attain
 
 The [exterior realization](src/Ch6Upper/Plane56ExteriorWord.lean) uses both certified sign ranges. It bounds the part of each line on which the tilted program can miss a value. [The end intervals](src/Ch6Upper/Plane56Tips.lean) have the same bound in the original high-coefficient variables.
 
+### Comparison with the entire image
+
+The [upper estimate](src/Ch6Upper/Plane56UpperCompare.lean) uses one Lipschitz bound on the common compact interval. Combining it with the certified boundary estimate gives the [two inequalities of Section 6.8](src/Ch6Upper/Plane56JointEstimate.lean). If $J$ is the maximum of the smaller of the two section errors on the closed unit box, and $e_8$ is the worst distance to the full eight-product image on the Euclidean unit sphere, then
+
+$$c e_8^{53/2} \le J \le C e_8$$
+
+for positive constants $c,C$. In particular $J>0$ is equivalent to a nonempty open gap at degree 56. The transfer of a gap to degree 44 for seven products still needs the [dense-set control hypothesis](src/Ch6Upper/Plane56Conditional.lean).
+
 Use Python 3.11 or later, from the repository root.
 
 ~~~sh
