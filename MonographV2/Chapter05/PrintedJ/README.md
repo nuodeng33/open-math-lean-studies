@@ -38,7 +38,7 @@ A receiving host can concatenate the fragments with or without newlines. Compare
 
 ## Recorded runs
 
-Row 6 passed the determinant check in a fresh Linux build. Its 1,123 by 1,123 Jacobian has determinant 390 in the field of 1,009 elements. The [receipt index](Receipts/index.json) identifies both the canonical record and the compressed archive. Run these checks from this directory to verify the 119 compiled modules, 24 dedicated kernel replays and the audit of 900 declarations, including 641 theorems.
+The two rows passed in independent Linux builds. Modulo 1,009, the determinant is 659 at dimension 1,072 in row 1 and 390 at dimension 1,123 in row 6. The [receipt index](Receipts/index.json) identifies both the canonical record and the compressed archive. Run these checks from this directory to verify the 119 compiled modules, 24 dedicated kernel replays for each row and their declaration audits. Row 1 covers 891 declarations including 633 theorems. Row 6 covers 900 declarations including 641 theorems. The two builds agree on every shared artifact digest.
 
 ```sh
 python3 -B baseline.py
