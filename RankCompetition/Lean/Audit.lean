@@ -158,6 +158,9 @@ open Lean
 #print axioms RankCompetition.NR01.Transfer.necessary_cuts
 #print axioms RankCompetition.NR01.Transfer.lower_sweep
 #print axioms RankCompetition.NR01.Transfer.Fibers.shifted_two
+#print axioms RankCompetition.NR01.Odd.lower_from_110
+#print axioms RankCompetition.NR01.Odd.bounds_110
+#print axioms RankCompetition.NR01.Odd.Cubic.hidden_pair_count
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -725,7 +728,19 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Transfer.Fibers.golden_space,
     ``RankCompetition.NR01.Transfer.Fibers.third_capacity,
     ``RankCompetition.NR01.Transfer.Fibers.generic_bound,
-    ``RankCompetition.NR01.Transfer.Fibers.six_small])]
+    ``RankCompetition.NR01.Transfer.Fibers.six_small]),
+  (``RankCompetition.NR01.Odd.lower_from_110, [
+    ``RankCompetition.NR01.Odd.Cubic.twelve_snap,
+    ``RankCompetition.NR01.Odd.Cubic.twelve_dimensions,
+    ``RankCompetition.NR01.Odd.Cubic.Snap.combined,
+    ``RankCompetition.NR01.Odd.Cubic.hidden_pair_count,
+    ``RankCompetition.NR01.Odd.Cubic.pair_wide,
+    ``RankCompetition.NR01.Odd.Cubic.Restricted.four_clean,
+    ``RankCompetition.NR01.Odd.Cubic.Restricted.front_gain,
+    ``RankCompetition.NR01.Odd.Cubic.Restricted.rear_gain]),
+  (``RankCompetition.NR01.Odd.bounds_110, [
+    ``RankCompetition.NR01.Odd.lower_110,
+    ``RankCompetition.NR01.upper])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
