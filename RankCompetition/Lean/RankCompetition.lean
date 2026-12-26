@@ -28,6 +28,7 @@ import RankCompetition.NR01.TransferLongCount
 import RankCompetition.NR01.Eleven
 import RankCompetition.NR01.TransferFaceDensity
 import RankCompetition.NR01.ShadowOneTwelve
+import RankCompetition.TR05.AxisRange
 
 /-!
 Research results for the two problem statements. The exact target
