@@ -93,6 +93,11 @@ open Lean
 #print axioms RankCompetition.TR05.binary_range
 #print axioms RankCompetition.TR05.Binary.top
 #print axioms RankCompetition.NR01.Transfer.SimpleLift.lower_count
+#print axioms RankCompetition.NR01.stable_nine_vs_ten
+#print axioms RankCompetition.NR01.minimum_menu_ten
+#print axioms RankCompetition.NR01.eleven
+#print axioms RankCompetition.NR01.two_iff_exact
+#print axioms RankCompetition.NR01.robust_switch
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -427,7 +432,25 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Transfer.SimpleLift.long,
     ``RankCompetition.NR01.Transfer.LocalRays.big,
     ``RankCompetition.NR01.Transfer.LocalRays.lower_fourth,
-    ``RankCompetition.NR01.Transfer.lower_distance])]
+    ``RankCompetition.NR01.Transfer.lower_distance]),
+  (``RankCompetition.NR01.stable_nine_vs_ten, [
+    ``RankCompetition.NR01.eleven_prediction,
+    ``RankCompetition.NR01.eleven,
+    ``RankCompetition.NR01.Odd.exact_41,
+    ``RankCompetition.NR01.Odd.exact_42,
+    ``RankCompetition.NR01.Odd.exact_43_48,
+    ``RankCompetition.NR01.robust_switch,
+    ``RankCompetition.NR01.unrestricted_error,
+    ``RankCompetition.NR01.cover_two_less,
+    ``RankCompetition.NR01.buffer_positive,
+    ``RankCompetition.NR01.exact_iff_gap,
+    ``RankCompetition.NR01.moving_columns,
+    ``StructureCompetition.W_perturbation_bound]),
+  (``RankCompetition.NR01.minimum_menu_ten, [
+    ``RankCompetition.NR01.two_iff_exact,
+    ``RankCompetition.NR01.cover_predecessor,
+    ``RankCompetition.NR01.eleven_prediction,
+    ``RankCompetition.NR01.Restriction.cover])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
