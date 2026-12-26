@@ -1,0 +1,223 @@
+MODULE QuadraticFloor 8
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"QuadraticFloor","name":"MultiplicationBudget.BudgetAsymptotics.Circuit.floor_block_size._proof_1_4","theorem":true,"uses":[]}
+'MultiplicationBudget.BudgetAsymptotics.Circuit.floor_block_size._proof_1_4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"QuadraticFloor","name":"MultiplicationBudget.BudgetAsymptotics.Circuit.floor_block_size._proof_1_5","theorem":true,"uses":[]}
+'MultiplicationBudget.BudgetAsymptotics.Circuit.floor_block_size._proof_1_5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"QuadraticFloor","name":"MultiplicationBudget.BudgetAsymptotics.Circuit.floor_block_size._proof_1_2","theorem":true,"uses":[]}
+'MultiplicationBudget.BudgetAsymptotics.Circuit.floor_block_size._proof_1_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"QuadraticFloor","name":"MultiplicationBudget.BudgetAsymptotics.Circuit.floor_block_size._proof_1_3","theorem":true,"uses":[]}
+'MultiplicationBudget.BudgetAsymptotics.Circuit.floor_block_size._proof_1_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"QuadraticFloor","name":"MultiplicationBudget.BudgetAsymptotics.Circuit.floor_block_size._proof_1_6","theorem":true,"uses":[]}
+'MultiplicationBudget.BudgetAsymptotics.Circuit.floor_block_size._proof_1_6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"QuadraticFloor","name":"MultiplicationBudget.BudgetAsymptotics.Circuit.floor_block_size._proof_1_1","theorem":true,"uses":[]}
+'MultiplicationBudget.BudgetAsymptotics.Circuit.floor_block_size._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":24,"module":"QuadraticFloor","name":"MultiplicationBudget.BudgetAsymptotics.Circuit.rectangular_floor","theorem":true,"uses":["MultiplicationBudget.BudgetAsymptotics.Circuit.Through","MultiplicationBudget.BudgetAsymptotics.Circuit.floor_block_size","MultiplicationBudget.BudgetAsymptotics.Circuit.quadratic_through"]}
+'MultiplicationBudget.BudgetAsymptotics.Circuit.rectangular_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":6,"module":"QuadraticFloor","name":"MultiplicationBudget.BudgetAsymptotics.Circuit.floor_block_size","theorem":true,"uses":["MultiplicationBudget.BudgetAsymptotics.Circuit.floor_block_size._proof_1_1","MultiplicationBudget.BudgetAsymptotics.Circuit.floor_block_size._proof_1_2","MultiplicationBudget.BudgetAsymptotics.Circuit.floor_block_size._proof_1_3","MultiplicationBudget.BudgetAsymptotics.Circuit.floor_block_size._proof_1_4","MultiplicationBudget.BudgetAsymptotics.Circuit.floor_block_size._proof_1_5","MultiplicationBudget.BudgetAsymptotics.Circuit.floor_block_size._proof_1_6"]}
+'MultiplicationBudget.BudgetAsymptotics.Circuit.floor_block_size' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MODULE SlotResponse 31
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":95,"module":"SlotResponse","name":"MultiplicationBudget.SlotResponse.Trace.variations","theorem":true,"uses":["MultiplicationBudget.Space","MultiplicationBudget.SlotResponse.Trace","MultiplicationBudget.BudgetAsymptotics.Circuit.adjoin","MultiplicationBudget.SlotResponse.Trace.rec","MultiplicationBudget.SlotResponse.Trace.variations._abel_1_1"]}
+'MultiplicationBudget.SlotResponse.Trace.variations' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":18,"module":"SlotResponse","name":"MultiplicationBudget.SlotResponse.Trace.casesOn","theorem":false,"uses":["MultiplicationBudget.Space","MultiplicationBudget.SlotResponse.Trace","MultiplicationBudget.BudgetAsymptotics.Circuit.adjoin","MultiplicationBudget.SlotResponse.Trace.finish","MultiplicationBudget.SlotResponse.Trace.gate","MultiplicationBudget.SlotResponse.Trace.rec"]}
+'MultiplicationBudget.SlotResponse.Trace.casesOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"SlotResponse","name":"MultiplicationBudget.SlotResponse.Trace.below.finish","theorem":false,"uses":["MultiplicationBudget.Space","MultiplicationBudget.SlotResponse.Trace","MultiplicationBudget.SlotResponse.Trace.below","MultiplicationBudget.SlotResponse.Trace.finish","MultiplicationBudget.SlotResponse.Trace.below.finish"]}
+'MultiplicationBudget.SlotResponse.Trace.below.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":21,"module":"SlotResponse","name":"MultiplicationBudget.SlotResponse.Trace.gate","theorem":false,"uses":["MultiplicationBudget.Space","MultiplicationBudget.SlotResponse.Trace","MultiplicationBudget.BudgetAsymptotics.Circuit.adjoin","MultiplicationBudget.SlotResponse.Trace.gate"]}
+'MultiplicationBudget.SlotResponse.Trace.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":83,"module":"SlotResponse","name":"MultiplicationBudget.SlotResponse.trace_exists","theorem":true,"uses":["MultiplicationBudget.Space","MultiplicationBudget.SlotResponse.Trace","MultiplicationBudget.BudgetAsymptotics.Circuit.Register","MultiplicationBudget.BudgetAsymptotics.Circuit.adjoin","MultiplicationBudget.BudgetAsymptotics.Circuit.split_mem","MultiplicationBudget.SlotResponse.Trace.finish","MultiplicationBudget.SlotResponse.Trace.gate","MultiplicationBudget.SlotResponse.Trace.slots","MultiplicationBudget.SlotResponse.trace_exists._proof_1_1","MultiplicationBudget.SlotResponse.trace_exists._proof_1_2"]}
+'MultiplicationBudget.SlotResponse.trace_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":20,"module":"SlotResponse","name":"MultiplicationBudget.SlotResponse.Trace.finish","theorem":false,"uses":["MultiplicationBudget.Space","MultiplicationBudget.SlotResponse.Trace","MultiplicationBudget.SlotResponse.Trace.finish"]}
+'MultiplicationBudget.SlotResponse.Trace.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":50,"module":"SlotResponse","name":"MultiplicationBudget.SlotResponse.readout_one","theorem":true,"uses":["MultiplicationBudget.Space","MultiplicationBudget.SlotResponse.slots"]}
+'MultiplicationBudget.SlotResponse.readout_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":18,"module":"SlotResponse","name":"MultiplicationBudget.SlotResponse.Trace","theorem":false,"uses":["MultiplicationBudget.Space","MultiplicationBudget.SlotResponse.Trace.finish","MultiplicationBudget.SlotResponse.Trace.gate"]}
+'MultiplicationBudget.SlotResponse.Trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":30,"module":"SlotResponse","name":"MultiplicationBudget.SlotResponse.Trace.slots","theorem":true,"uses":["MultiplicationBudget.Space","MultiplicationBudget.SlotResponse.Trace","MultiplicationBudget.BudgetAsymptotics.Circuit.adjoin","MultiplicationBudget.SlotResponse.Trace.casesOn","MultiplicationBudget.SlotResponse.Trace.finish","MultiplicationBudget.SlotResponse.Trace.gate"]}
+'MultiplicationBudget.SlotResponse.Trace.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":144,"module":"SlotResponse","name":"MultiplicationBudget.SlotResponse.input_slot_rank","theorem":true,"uses":["MultiplicationBudget.Space","MultiplicationBudget.SlotResponse.Trace","MultiplicationBudget.SlotResponse.actual_cut","MultiplicationBudget.SlotResponse.highQuotient","MultiplicationBudget.SlotResponse.readout_one","MultiplicationBudget.SlotResponse.slots","MultiplicationBudget.SlotResponse.slots_le","_private.SlotResponse.0.MultiplicationBudget.SlotResponse.projected","MultiplicationBudget.SlotResponse.highQuotient._proof_1","MultiplicationBudget.SlotResponse.input_slot_rank._proof_1_1"]}
+'MultiplicationBudget.SlotResponse.input_slot_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":45,"module":"SlotResponse","name":"MultiplicationBudget.SlotResponse.slots_le","theorem":true,"uses":["MultiplicationBudget.Space","MultiplicationBudget.SlotResponse.slots"]}
+'MultiplicationBudget.SlotResponse.slots_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"SlotResponse","name":"MultiplicationBudget.SlotResponse.actual_cut._proof_1_1","theorem":true,"uses":[]}
+'MultiplicationBudget.SlotResponse.actual_cut._proof_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"SlotResponse","name":"_private.SlotResponse.0.MultiplicationBudget.SlotResponse.projected._proof_1_1","theorem":true,"uses":["MultiplicationBudget.Space","MultiplicationBudget.SlotResponse.highQuotient","MultiplicationBudget.SlotResponse.slots","MultiplicationBudget.SlotResponse.highQuotient._proof_1"]}
+'_private.SlotResponse.0.MultiplicationBudget.SlotResponse.projected._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":18,"module":"SlotResponse","name":"MultiplicationBudget.SlotResponse.Trace.rec","theorem":false,"uses":["MultiplicationBudget.Space","MultiplicationBudget.SlotResponse.Trace","MultiplicationBudget.BudgetAsymptotics.Circuit.adjoin","MultiplicationBudget.SlotResponse.Trace.finish","MultiplicationBudget.SlotResponse.Trace.gate"]}
+'MultiplicationBudget.SlotResponse.Trace.rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"SlotResponse","name":"MultiplicationBudget.SlotResponse.Trace.variations._abel_1_1","theorem":true,"uses":[]}
+'MultiplicationBudget.SlotResponse.Trace.variations._abel_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"SlotResponse","name":"MultiplicationBudget.SlotResponse.actual_cut._proof_1_2","theorem":true,"uses":["MultiplicationBudget.Space"]}
+'MultiplicationBudget.SlotResponse.actual_cut._proof_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":116,"module":"SlotResponse","name":"MultiplicationBudget.SlotResponse.actual_cut","theorem":true,"uses":["MultiplicationBudget.Space","MultiplicationBudget.SlotResponse.Trace","MultiplicationBudget.SlotResponse.Trace.slots","MultiplicationBudget.SlotResponse.Trace.variations","MultiplicationBudget.SlotResponse.actual_cut._abel_1_3","MultiplicationBudget.SlotResponse.actual_cut._proof_1_1","MultiplicationBudget.SlotResponse.actual_cut._proof_1_2"]}
+'MultiplicationBudget.SlotResponse.actual_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"SlotResponse","name":"MultiplicationBudget.SlotResponse.Trace.below.gate","theorem":false,"uses":["MultiplicationBudget.Space","MultiplicationBudget.SlotResponse.Trace","MultiplicationBudget.BudgetAsymptotics.Circuit.adjoin","MultiplicationBudget.SlotResponse.Trace.below","MultiplicationBudget.SlotResponse.Trace.gate","MultiplicationBudget.SlotResponse.Trace.below.gate"]}
+'MultiplicationBudget.SlotResponse.Trace.below.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":64,"module":"SlotResponse","name":"_private.SlotResponse.0.MultiplicationBudget.SlotResponse.projected","theorem":true,"uses":["MultiplicationBudget.Space","MultiplicationBudget.SlotResponse.highQuotient","MultiplicationBudget.SlotResponse.slots","MultiplicationBudget.SlotResponse.highQuotient._proof_1","_private.SlotResponse.0.MultiplicationBudget.SlotResponse.projected._proof_1_1"]}
+'_private.SlotResponse.0.MultiplicationBudget.SlotResponse.projected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":18,"module":"SlotResponse","name":"MultiplicationBudget.SlotResponse.Trace.recOn","theorem":false,"uses":["MultiplicationBudget.Space","MultiplicationBudget.SlotResponse.Trace","MultiplicationBudget.BudgetAsymptotics.Circuit.adjoin","MultiplicationBudget.SlotResponse.Trace.finish","MultiplicationBudget.SlotResponse.Trace.gate","MultiplicationBudget.SlotResponse.Trace.rec"]}
+'MultiplicationBudget.SlotResponse.Trace.recOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":61,"module":"SlotResponse","name":"MultiplicationBudget.SlotResponse.highQuotient","theorem":false,"uses":["MultiplicationBudget.Space","MultiplicationBudget.SlotResponse.highQuotient._proof_1"]}
+'MultiplicationBudget.SlotResponse.highQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"SlotResponse","name":"MultiplicationBudget.SlotResponse.actual_cut._abel_1_3","theorem":true,"uses":[]}
+'MultiplicationBudget.SlotResponse.actual_cut._abel_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"SlotResponse","name":"MultiplicationBudget.SlotResponse.Trace.below.rec","theorem":false,"uses":["MultiplicationBudget.Space","MultiplicationBudget.SlotResponse.Trace","MultiplicationBudget.BudgetAsymptotics.Circuit.adjoin","MultiplicationBudget.SlotResponse.Trace.below","MultiplicationBudget.SlotResponse.Trace.finish","MultiplicationBudget.SlotResponse.Trace.gate","MultiplicationBudget.SlotResponse.Trace.below.finish","MultiplicationBudget.SlotResponse.Trace.below.gate"]}
+'MultiplicationBudget.SlotResponse.Trace.below.rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":42,"module":"SlotResponse","name":"MultiplicationBudget.SlotResponse.slots","theorem":false,"uses":["MultiplicationBudget.Space"]}
+'MultiplicationBudget.SlotResponse.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"SlotResponse","name":"MultiplicationBudget.SlotResponse.highQuotient._proof_1","theorem":true,"uses":[]}
+'MultiplicationBudget.SlotResponse.highQuotient._proof_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"SlotResponse","name":"MultiplicationBudget.SlotResponse.trace_exists._proof_1_1","theorem":true,"uses":[]}
+'MultiplicationBudget.SlotResponse.trace_exists._proof_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"SlotResponse","name":"MultiplicationBudget.SlotResponse.Trace.below","theorem":false,"uses":["MultiplicationBudget.Space","MultiplicationBudget.SlotResponse.Trace","MultiplicationBudget.SlotResponse.Trace.below.finish","MultiplicationBudget.SlotResponse.Trace.below.gate"]}
+'MultiplicationBudget.SlotResponse.Trace.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"SlotResponse","name":"MultiplicationBudget.SlotResponse.Trace.brecOn","theorem":true,"uses":["MultiplicationBudget.Space","MultiplicationBudget.SlotResponse.Trace","MultiplicationBudget.BudgetAsymptotics.Circuit.adjoin","MultiplicationBudget.SlotResponse.Trace.below","MultiplicationBudget.SlotResponse.Trace.rec","MultiplicationBudget.SlotResponse.Trace.below.finish","MultiplicationBudget.SlotResponse.Trace.below.gate"]}
+'MultiplicationBudget.SlotResponse.Trace.brecOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"SlotResponse","name":"MultiplicationBudget.SlotResponse.input_slot_rank._proof_1_1","theorem":true,"uses":["MultiplicationBudget.Space","MultiplicationBudget.SlotResponse.highQuotient","MultiplicationBudget.SlotResponse.slots","MultiplicationBudget.SlotResponse.highQuotient._proof_1"]}
+'MultiplicationBudget.SlotResponse.input_slot_rank._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"SlotResponse","name":"MultiplicationBudget.SlotResponse.trace_exists._proof_1_2","theorem":true,"uses":[]}
+'MultiplicationBudget.SlotResponse.trace_exists._proof_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"SlotResponse","name":"MultiplicationBudget.SlotResponse.Trace.below.casesOn","theorem":false,"uses":["MultiplicationBudget.Space","MultiplicationBudget.SlotResponse.Trace","MultiplicationBudget.BudgetAsymptotics.Circuit.adjoin","MultiplicationBudget.SlotResponse.Trace.below","MultiplicationBudget.SlotResponse.Trace.finish","MultiplicationBudget.SlotResponse.Trace.gate","MultiplicationBudget.SlotResponse.Trace.below.finish","MultiplicationBudget.SlotResponse.Trace.below.gate","MultiplicationBudget.SlotResponse.Trace.below.rec"]}
+'MultiplicationBudget.SlotResponse.Trace.below.casesOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE ChapterFiveRefinements 1
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":15,"module":"ChapterFiveRefinements","name":"MultiplicationBudget.SlotResponse.slot_rank_of_route","theorem":true,"uses":["MultiplicationBudget.Space","MultiplicationBudget.SlotResponse.Trace","MultiplicationBudget.SlotResponse.highQuotient","MultiplicationBudget.SlotResponse.input_slot_rank","MultiplicationBudget.SlotResponse.slots","MultiplicationBudget.SlotResponse.trace_exists","MultiplicationBudget.SlotResponse.highQuotient._proof_1"]}
+'MultiplicationBudget.SlotResponse.slot_rank_of_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE ObservedRank 6
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":42,"module":"ObservedRank","name":"MultiplicationBudget.SlotResponse.observed_rank","theorem":true,"uses":["MultiplicationBudget.SlotResponse.observe_kernel","MultiplicationBudget.SlotResponse.transcendenceRank","_private.ObservedRank.0.MultiplicationBudget.SlotResponse.fixed_algebraic","MultiplicationBudget.SlotResponse.transcendenceRank._proof_1","MultiplicationBudget.SlotResponse.transcendenceRank._proof_2"]}
+'MultiplicationBudget.SlotResponse.observed_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":37,"module":"ObservedRank","name":"MultiplicationBudget.SlotResponse.observe_kernel","theorem":true,"uses":[]}
+'MultiplicationBudget.SlotResponse.observe_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"ObservedRank","name":"MultiplicationBudget.SlotResponse.transcendenceRank._proof_1","theorem":true,"uses":[]}
+'MultiplicationBudget.SlotResponse.transcendenceRank._proof_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":18,"module":"ObservedRank","name":"_private.ObservedRank.0.MultiplicationBudget.SlotResponse.fixed_algebraic","theorem":true,"uses":[]}
+'_private.ObservedRank.0.MultiplicationBudget.SlotResponse.fixed_algebraic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"ObservedRank","name":"MultiplicationBudget.SlotResponse.transcendenceRank._proof_2","theorem":true,"uses":[]}
+'MultiplicationBudget.SlotResponse.transcendenceRank._proof_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":34,"module":"ObservedRank","name":"MultiplicationBudget.SlotResponse.transcendenceRank","theorem":false,"uses":["MultiplicationBudget.SlotResponse.transcendenceRank._proof_1","MultiplicationBudget.SlotResponse.transcendenceRank._proof_2"]}
+'MultiplicationBudget.SlotResponse.transcendenceRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE WeightFields 42
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.WeightList.below.casesOn","theorem":false,"uses":["MultiplicationBudget.SlotResponse.Coordinates","MultiplicationBudget.SlotResponse.WeightList","MultiplicationBudget.SlotResponse.WeightList.below","MultiplicationBudget.SlotResponse.WeightList.start","MultiplicationBudget.SlotResponse.WeightList.step","MultiplicationBudget.SlotResponse.WeightList.below.rec","MultiplicationBudget.SlotResponse.WeightList.below.start","MultiplicationBudget.SlotResponse.WeightList.below.step"]}
+'MultiplicationBudget.SlotResponse.WeightList.below.casesOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.Coordinates.below.append","theorem":false,"uses":["MultiplicationBudget.SlotResponse.Coordinates","MultiplicationBudget.SlotResponse.Coordinates.append","MultiplicationBudget.SlotResponse.Coordinates.below","MultiplicationBudget.SlotResponse.Coordinates.below.append"]}
+'MultiplicationBudget.SlotResponse.Coordinates.below.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":16,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.Coordinates.rec","theorem":false,"uses":["MultiplicationBudget.SlotResponse.Coordinates","MultiplicationBudget.SlotResponse.Coordinates.append","MultiplicationBudget.SlotResponse.Coordinates.start"]}
+'MultiplicationBudget.SlotResponse.Coordinates.rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":142,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.raw_cut_rank","theorem":true,"uses":["MultiplicationBudget.Space","MultiplicationBudget.SlotResponse.Trace","MultiplicationBudget.SlotResponse.WeightList","MultiplicationBudget.SlotResponse.charges_eq_raw","MultiplicationBudget.SlotResponse.get_weights","MultiplicationBudget.SlotResponse.highQuotient","MultiplicationBudget.SlotResponse.rawLoss","MultiplicationBudget.SlotResponse.slot_rank_of_route","MultiplicationBudget.SlotResponse.slots","MultiplicationBudget.SlotResponse.highQuotient._proof_1","MultiplicationBudget.SlotResponse.raw_cut_rank._proof_1_1","MultiplicationBudget.SlotResponse.raw_cut_rank._proof_1_2"]}
+'MultiplicationBudget.SlotResponse.raw_cut_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":16,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.Coordinates.recOn","theorem":false,"uses":["MultiplicationBudget.SlotResponse.Coordinates","MultiplicationBudget.SlotResponse.Coordinates.append","MultiplicationBudget.SlotResponse.Coordinates.rec","MultiplicationBudget.SlotResponse.Coordinates.start"]}
+'MultiplicationBudget.SlotResponse.Coordinates.recOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":27,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.get_coordinates","theorem":true,"uses":["MultiplicationBudget.Space","MultiplicationBudget.inputs","MultiplicationBudget.SlotResponse.Coordinates","MultiplicationBudget.BudgetAsymptotics.Circuit.Register","MultiplicationBudget.BudgetAsymptotics.Circuit.adjoin","MultiplicationBudget.BudgetAsymptotics.Circuit.split_mem","MultiplicationBudget.SlotResponse.Coordinates.append","MultiplicationBudget.SlotResponse.Coordinates.start","MultiplicationBudget.SlotResponse.get_coordinates._proof_1_1"]}
+'MultiplicationBudget.SlotResponse.get_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":21,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.WeightList.recOn","theorem":false,"uses":["MultiplicationBudget.SlotResponse.Coordinates","MultiplicationBudget.SlotResponse.WeightList","MultiplicationBudget.SlotResponse.WeightList.rec","MultiplicationBudget.SlotResponse.WeightList.start","MultiplicationBudget.SlotResponse.WeightList.step"]}
+'MultiplicationBudget.SlotResponse.WeightList.recOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"WeightFields","name":"_private.WeightFields.0.MultiplicationBudget.SlotResponse.coordinates_freeze._proof_1_1","theorem":true,"uses":[]}
+'_private.WeightFields.0.MultiplicationBudget.SlotResponse.coordinates_freeze._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":40,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.get_weights","theorem":true,"uses":["MultiplicationBudget.SlotResponse.Coordinates","MultiplicationBudget.SlotResponse.WeightList","MultiplicationBudget.SlotResponse.get_coordinates","MultiplicationBudget.SlotResponse.WeightList.start","MultiplicationBudget.SlotResponse.WeightList.step","MultiplicationBudget.SlotResponse.get_weights._proof_1_1"]}
+'MultiplicationBudget.SlotResponse.get_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.raw_cut_rank._proof_1_1","theorem":true,"uses":[]}
+'MultiplicationBudget.SlotResponse.raw_cut_rank._proof_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":21,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.WeightList","theorem":false,"uses":["MultiplicationBudget.SlotResponse.WeightList.start","MultiplicationBudget.SlotResponse.WeightList.step"]}
+'MultiplicationBudget.SlotResponse.WeightList' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.WeightList.below.step","theorem":false,"uses":["MultiplicationBudget.SlotResponse.Coordinates","MultiplicationBudget.SlotResponse.WeightList","MultiplicationBudget.SlotResponse.WeightList.below","MultiplicationBudget.SlotResponse.WeightList.step","MultiplicationBudget.SlotResponse.WeightList.below.step"]}
+'MultiplicationBudget.SlotResponse.WeightList.below.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.raw_cut_of_trace._proof_1_1","theorem":true,"uses":[]}
+'MultiplicationBudget.SlotResponse.raw_cut_of_trace._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":16,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.Coordinates","theorem":false,"uses":["MultiplicationBudget.SlotResponse.Coordinates.append","MultiplicationBudget.SlotResponse.Coordinates.start"]}
+'MultiplicationBudget.SlotResponse.Coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.freeze_weight_kernel._proof_1_1","theorem":true,"uses":[]}
+'MultiplicationBudget.SlotResponse.freeze_weight_kernel._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":21,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.WeightList.rec","theorem":false,"uses":["MultiplicationBudget.SlotResponse.Coordinates","MultiplicationBudget.SlotResponse.WeightList","MultiplicationBudget.SlotResponse.WeightList.start","MultiplicationBudget.SlotResponse.WeightList.step"]}
+'MultiplicationBudget.SlotResponse.WeightList.rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":16,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.Coordinates.casesOn","theorem":false,"uses":["MultiplicationBudget.SlotResponse.Coordinates","MultiplicationBudget.SlotResponse.Coordinates.append","MultiplicationBudget.SlotResponse.Coordinates.rec","MultiplicationBudget.SlotResponse.Coordinates.start"]}
+'MultiplicationBudget.SlotResponse.Coordinates.casesOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":22,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.WeightList.start","theorem":false,"uses":["MultiplicationBudget.SlotResponse.WeightList","MultiplicationBudget.SlotResponse.WeightList.start"]}
+'MultiplicationBudget.SlotResponse.WeightList.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":131,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.raw_cut_of_trace","theorem":true,"uses":["MultiplicationBudget.Space","MultiplicationBudget.SlotResponse.Trace","MultiplicationBudget.SlotResponse.WeightList","MultiplicationBudget.SlotResponse.charges_eq_raw","MultiplicationBudget.SlotResponse.highQuotient","MultiplicationBudget.SlotResponse.input_slot_rank","MultiplicationBudget.SlotResponse.rawLoss","MultiplicationBudget.SlotResponse.slots","MultiplicationBudget.SlotResponse.highQuotient._proof_1","MultiplicationBudget.SlotResponse.raw_cut_of_trace._proof_1_1"]}
+'MultiplicationBudget.SlotResponse.raw_cut_of_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":23,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.WeightList.step","theorem":false,"uses":["MultiplicationBudget.SlotResponse.Coordinates","MultiplicationBudget.SlotResponse.WeightList","MultiplicationBudget.SlotResponse.WeightList.step"]}
+'MultiplicationBudget.SlotResponse.WeightList.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":91,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.freeze_weight_kernel","theorem":true,"uses":["MultiplicationBudget.Space","MultiplicationBudget.SlotResponse.Coordinates","MultiplicationBudget.SlotResponse.WeightList","MultiplicationBudget.SlotResponse.observe_kernel","_private.WeightFields.0.MultiplicationBudget.SlotResponse.coordinates_freeze","MultiplicationBudget.SlotResponse.WeightList.rec","MultiplicationBudget.SlotResponse.freeze_weight_kernel._proof_1_1"]}
+'MultiplicationBudget.SlotResponse.freeze_weight_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.Coordinates.below","theorem":false,"uses":["MultiplicationBudget.SlotResponse.Coordinates","MultiplicationBudget.SlotResponse.Coordinates.below.append","MultiplicationBudget.SlotResponse.Coordinates.below.start"]}
+'MultiplicationBudget.SlotResponse.Coordinates.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.Coordinates.brecOn","theorem":true,"uses":["MultiplicationBudget.SlotResponse.Coordinates","MultiplicationBudget.SlotResponse.Coordinates.below","MultiplicationBudget.SlotResponse.Coordinates.rec","MultiplicationBudget.SlotResponse.Coordinates.below.append","MultiplicationBudget.SlotResponse.Coordinates.below.start"]}
+'MultiplicationBudget.SlotResponse.Coordinates.brecOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.get_weights._proof_1_1","theorem":true,"uses":[]}
+'MultiplicationBudget.SlotResponse.get_weights._proof_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":125,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.raw_increment","theorem":true,"uses":["MultiplicationBudget.SlotResponse.WeightList","MultiplicationBudget.SlotResponse.freeze_weight_kernel","MultiplicationBudget.SlotResponse.observed_rank","MultiplicationBudget.SlotResponse.transcendenceRank"]}
+'MultiplicationBudget.SlotResponse.raw_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":18,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.Coordinates.append","theorem":false,"uses":["MultiplicationBudget.SlotResponse.Coordinates","MultiplicationBudget.SlotResponse.Coordinates.append"]}
+'MultiplicationBudget.SlotResponse.Coordinates.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":114,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.rawLoss","theorem":false,"uses":["MultiplicationBudget.SlotResponse.transcendenceRank"]}
+'MultiplicationBudget.SlotResponse.rawLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.raw_cut_rank._proof_1_2","theorem":true,"uses":["MultiplicationBudget.Space","MultiplicationBudget.SlotResponse.highQuotient","MultiplicationBudget.SlotResponse.slots","MultiplicationBudget.SlotResponse.highQuotient._proof_1"]}
+'MultiplicationBudget.SlotResponse.raw_cut_rank._proof_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":51,"module":"WeightFields","name":"_private.WeightFields.0.MultiplicationBudget.SlotResponse.coordinates_freeze","theorem":true,"uses":["MultiplicationBudget.Space","MultiplicationBudget.inputs","MultiplicationBudget.SlotResponse.Coordinates","MultiplicationBudget.BudgetAsymptotics.Circuit.adjoin","MultiplicationBudget.BudgetAsymptotics.Circuit.new_mem","MultiplicationBudget.BudgetAsymptotics.Circuit.old_mem","MultiplicationBudget.SlotResponse.Coordinates.rec","_private.WeightFields.0.MultiplicationBudget.SlotResponse.coordinates_freeze._proof_1_1","_private.WeightFields.0.MultiplicationBudget.SlotResponse.coordinates_freeze._simp_1_2"]}
+'_private.WeightFields.0.MultiplicationBudget.SlotResponse.coordinates_freeze' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":17,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.Coordinates.start","theorem":false,"uses":["MultiplicationBudget.SlotResponse.Coordinates","MultiplicationBudget.SlotResponse.Coordinates.start"]}
+'MultiplicationBudget.SlotResponse.Coordinates.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":21,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.WeightList.casesOn","theorem":false,"uses":["MultiplicationBudget.SlotResponse.Coordinates","MultiplicationBudget.SlotResponse.WeightList","MultiplicationBudget.SlotResponse.WeightList.rec","MultiplicationBudget.SlotResponse.WeightList.start","MultiplicationBudget.SlotResponse.WeightList.step"]}
+'MultiplicationBudget.SlotResponse.WeightList.casesOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.charges_eq_raw._proof_1_1","theorem":true,"uses":["MultiplicationBudget.SlotResponse.transcendenceRank"]}
+'MultiplicationBudget.SlotResponse.charges_eq_raw._proof_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.Coordinates.below.casesOn","theorem":false,"uses":["MultiplicationBudget.SlotResponse.Coordinates","MultiplicationBudget.SlotResponse.Coordinates.append","MultiplicationBudget.SlotResponse.Coordinates.below","MultiplicationBudget.SlotResponse.Coordinates.start","MultiplicationBudget.SlotResponse.Coordinates.below.append","MultiplicationBudget.SlotResponse.Coordinates.below.rec","MultiplicationBudget.SlotResponse.Coordinates.below.start"]}
+'MultiplicationBudget.SlotResponse.Coordinates.below.casesOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.get_coordinates._proof_1_1","theorem":true,"uses":[]}
+'MultiplicationBudget.SlotResponse.get_coordinates._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"WeightFields","name":"_private.WeightFields.0.MultiplicationBudget.SlotResponse.coordinates_freeze._simp_1_2","theorem":true,"uses":[]}
+'_private.WeightFields.0.MultiplicationBudget.SlotResponse.coordinates_freeze._simp_1_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.Coordinates.below.start","theorem":false,"uses":["MultiplicationBudget.SlotResponse.Coordinates","MultiplicationBudget.SlotResponse.Coordinates.below","MultiplicationBudget.SlotResponse.Coordinates.start","MultiplicationBudget.SlotResponse.Coordinates.below.start"]}
+'MultiplicationBudget.SlotResponse.Coordinates.below.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.WeightList.below.rec","theorem":false,"uses":["MultiplicationBudget.SlotResponse.Coordinates","MultiplicationBudget.SlotResponse.WeightList","MultiplicationBudget.SlotResponse.WeightList.below","MultiplicationBudget.SlotResponse.WeightList.start","MultiplicationBudget.SlotResponse.WeightList.step","MultiplicationBudget.SlotResponse.WeightList.below.start","MultiplicationBudget.SlotResponse.WeightList.below.step"]}
+'MultiplicationBudget.SlotResponse.WeightList.below.rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.WeightList.below","theorem":false,"uses":["MultiplicationBudget.SlotResponse.WeightList","MultiplicationBudget.SlotResponse.WeightList.below.start","MultiplicationBudget.SlotResponse.WeightList.below.step"]}
+'MultiplicationBudget.SlotResponse.WeightList.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.WeightList.brecOn","theorem":true,"uses":["MultiplicationBudget.SlotResponse.Coordinates","MultiplicationBudget.SlotResponse.WeightList","MultiplicationBudget.SlotResponse.WeightList.below","MultiplicationBudget.SlotResponse.WeightList.rec","MultiplicationBudget.SlotResponse.WeightList.below.start","MultiplicationBudget.SlotResponse.WeightList.below.step"]}
+'MultiplicationBudget.SlotResponse.WeightList.brecOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":116,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.charges_eq_raw","theorem":true,"uses":["MultiplicationBudget.SlotResponse.WeightList","MultiplicationBudget.SlotResponse.freeze_weight_kernel","MultiplicationBudget.SlotResponse.observed_rank","MultiplicationBudget.SlotResponse.rawLoss","MultiplicationBudget.SlotResponse.transcendenceRank","MultiplicationBudget.SlotResponse.charges_eq_raw._proof_1_1"]}
+'MultiplicationBudget.SlotResponse.charges_eq_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.Coordinates.below.rec","theorem":false,"uses":["MultiplicationBudget.SlotResponse.Coordinates","MultiplicationBudget.SlotResponse.Coordinates.append","MultiplicationBudget.SlotResponse.Coordinates.below","MultiplicationBudget.SlotResponse.Coordinates.start","MultiplicationBudget.SlotResponse.Coordinates.below.append","MultiplicationBudget.SlotResponse.Coordinates.below.start"]}
+'MultiplicationBudget.SlotResponse.Coordinates.below.rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"WeightFields","name":"MultiplicationBudget.SlotResponse.WeightList.below.start","theorem":false,"uses":["MultiplicationBudget.SlotResponse.WeightList","MultiplicationBudget.SlotResponse.WeightList.below","MultiplicationBudget.SlotResponse.WeightList.start","MultiplicationBudget.SlotResponse.WeightList.below.start"]}
+'MultiplicationBudget.SlotResponse.WeightList.below.start' depends on axioms: [propext, Classical.choice, Quot.sound]

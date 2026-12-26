@@ -29,7 +29,8 @@
     "StagesB.Reduce",
     "PencilTwist.Conclude",
     "PencilTwist.Mixed",
-    "SecondOriginalValuation"
+    "SecondOriginalValuation",
+    "OrderedSample"
   ],
   "claims": {
     "MF25.ReflectionSixthPacket.RatJet.secondIdealCheck_preserve": {
@@ -730,6 +731,30 @@
     },
     "MultiplicationBudget.BRowBridge.corrected_shift_bounds": {
       "module": "SecondOriginalValuation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.OrderedB.sample_regular_open": {
+      "module": "OrderedSample",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.OrderedB.two_sample_slots": {
+      "module": "OrderedSample",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.OrderedB.generic_ordered_degree": {
+      "module": "OrderedSample",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -4522,6 +4547,42 @@
       "stdout": "'MultiplicationBudget.BRowBridge.corrected_shift_slope' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BRowBridge.corrected_shift_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
       "elaboration": "a4a0c6eafec48f585fd2a30b1445ab7b8851c9958625a8b9199a7ed12f437d2f",
       "imports_checked": {}
+    },
+    "OrderedB.Witness": {
+      "source": "982cdcbd4c6171b98387a1469730b9a01579e39433d68634fdb3839163beef29",
+      "root": "here",
+      "compiled_source": "982cdcbd4c6171b98387a1469730b9a01579e39433d68634fdb3839163beef29",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "93a9c7ce7ffcd05ec03e9d80455eb435f291ddfded92ae939dd908a2c8115acf",
+      "imports": [
+        "OrderedB.Dominance"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "OrderedB.Dominance": "9549dd40a7b3a02dba0d0d09f3e18e99ec046dbee7aa8f796a318631e6c13ce1"
+      }
+    },
+    "OrderedSample": {
+      "source": "083a8da7f0b79e12f7220231c29960206fd28b3b9649e0625f41a96adc5b32d7",
+      "root": "here",
+      "compiled_source": "083a8da7f0b79e12f7220231c29960206fd28b3b9649e0625f41a96adc5b32d7",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "ce1a9d8acf9a8a0f491527745a6d6d8f8b311fc4ba512cbf293d8c733f84a5c4",
+      "imports": [
+        "OrderedB.Witness",
+        "ReflectionB.GenericParity"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.OrderedB.two_sample_slots' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.OrderedB.sample_regular_open' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.OrderedB.generic_ordered_degree' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "59b25c6d2eeebe72c395fb6ebde8ae2f374fa81de573bd779bafd131dd4215c9",
+      "imports_checked": {
+        "OrderedB.Witness": "93a9c7ce7ffcd05ec03e9d80455eb435f291ddfded92ae939dd908a2c8115acf",
+        "ReflectionB.GenericParity": "bc2ae7233e5a819fc574e7fac02973c207fc325eb13352c683113a240810df74"
+      }
     }
   },
   "checks": {
@@ -4627,6 +4688,24 @@
       "log": "269f5949317d56df0d3f52b1db6198c46745c0c287f9b85a992d747e78a1605f",
       "objects": {
         "SecondOriginalValuation": "3339d2d16edadd2ef009b88741e366390207bbac55b0e526f59ebdf6620c9e40"
+      },
+      "method": "LeanChecker.replayFromImports",
+      "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
+    },
+    "Imports_OrderedB_Witness": {
+      "exit": 0,
+      "log": "91e7a22139914b245ffb0868f28cf528d1f1c1b5c0880c05c7793a519816af69",
+      "objects": {
+        "OrderedB.Witness": "93a9c7ce7ffcd05ec03e9d80455eb435f291ddfded92ae939dd908a2c8115acf"
+      },
+      "method": "LeanChecker.replayFromImports",
+      "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
+    },
+    "Imports_OrderedSample": {
+      "exit": 0,
+      "log": "d2313d9cc544715acb01bfc496d5834eb08d11f3f4923b6a8d858b02d04543ed",
+      "objects": {
+        "OrderedSample": "ce1a9d8acf9a8a0f491527745a6d6d8f8b311fc4ba512cbf293d8c733f84a5c4"
       },
       "method": "LeanChecker.replayFromImports",
       "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
@@ -4826,6 +4905,15 @@
       "source": "1e10933e0c5bb573e283679ff686f083e98d1e1508d75c21f4455e9cd8bbdbdc",
       "counts": {
         "SecondOriginalValuation": 3
+      }
+    },
+    "OrderedSampleModule": {
+      "exit": 0,
+      "log": "49fc92561e0ecfe76495c38833e22c0a2c1fd7839160a77290fd8be7577787ed",
+      "source": "c1c2ddf59edfc7b026417b5ac4a7c5ca7a050939d48716a8e260ffab98a35e83",
+      "counts": {
+        "OrderedB.Witness": 56,
+        "OrderedSample": 3
       }
     }
   },
@@ -5731,5 +5819,5 @@
       "verbose": false
     }
   },
-  "declarations": 4262
+  "declarations": 4321
 }
