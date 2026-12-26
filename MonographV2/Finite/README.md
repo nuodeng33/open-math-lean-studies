@@ -9,11 +9,14 @@ System numbers are zero-based indices in [ReviewB](../../Monograph/ABC/ReviewB/b
 | System | Original row | Field | Ordered variables | Equations | Goal |
 |---|---|---|---|---:|---|
 | [0](Lean/CF000/Final.lean) | reflection_balanced_complete/ab10 | F₃₁ | b, d, f, g, x, t, c, s, r | 11 | 1 belongs to the ideal |
+| [10](Lean/CF010/Final.lean) | reflection_balanced_complete/bsc | F₃₁ | b, d, f, g, x, t, u | 9 | 1 belongs to the ideal |
 | [220](Lean/CF220/Final.lean) | reflection_tenth_complete/te0010w | F₃₁ | d, f, x, t, c, s, b, g, r | 11 | 1 belongs to the ideal |
 | [235](Lean/CF235/Final.lean) | reflection_tenth_complete/te0300b_d | F₃₁ | d, f, t, u, c, s, g, r, j | 12, including jd − 1 | 1 belongs to the ideal |
 | [272](Lean/CF272/Final.lean) | reflection_tenth_complete/te1000w_b | F₃₁ | d, x, t, u, c, s, b, g, r, j | 12, including j(b + 24) − 1 | 1 belongs to the ideal |
 
 System 0 ends at `MultiplicationBudget.BReflection.System000.sys000_reflection_balanced_complete_ab10_unit_ideal`. Its import closure contains 25 project modules and 8,377 declarations.
+
+System 10 ends at `MultiplicationBudget.BReflection.System010.sys010_reflection_balanced_complete_bsc_unit_ideal`. Its import closure contains 29 project modules and 9,037 declarations.
 
 System 220 ends at `MultiplicationBudget.BReflection.System220.sys220_reflection_tenth_complete_te0010w_unit_ideal`. Its import closure contains 24 project modules and 7,186 declarations.
 
@@ -21,7 +24,7 @@ System 235 ends at `MultiplicationBudget.BReflection.System235.sys235_reflection
 
 System 272 ends at `MultiplicationBudget.BReflection.System272.sys272_reflection_tenth_complete_te1000w_b_unit_ideal`. Its import closure contains 48 project modules and 15,825 declarations.
 
-Counting shared dependencies once, the packet contains 102 modules and 37,800 declarations.
+Counting shared dependencies once, the packet contains 124 modules and 46,478 declarations.
 
 ## Arithmetic
 

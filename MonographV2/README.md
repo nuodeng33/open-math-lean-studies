@@ -6,14 +6,16 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 
 | Chapter | Scope |
 | --- | --- |
-| [3 · Finite fields](Finite/README.md) | Systems 000, 220, 235 and 272 over the field of 31 elements, each using its original generators |
+| [3 · Finite fields](Finite/README.md) | Systems 000, 010, 220, 235 and 272 over the field of 31 elements, each using its original generators |
 | [3 · Quadratic displacement](Shift/README.md) | The two implications from the eleven normalized residue equations in Section 3.7 |
 | [4 · Joint density](Chapter04/STATEMENTS.md) | Real chart closures and worst errors, quotient bases, B and C degeneracies, Euclidean bounds, Taylor limits and the projective double cover |
 | [5 · Joint rank](Chapter05/JointRank/README.md) | Transfer from the schedule certificate to the full derivative rank of the corresponding circuit |
+| [5 · Unrestricted real boundary](Chapter05/Rolling/README.md) | The second term, its reciprocal remainder and sequential preparation, with the original verification records |
 | [6 · Typical costs](Lean/Ch6Upper/TypicalCostActual.lean) | Proposition 6.2 and the exact endpoints in Proposition 6.7 |
 | [6 · Seven-product sieve](Lean/Ch6Upper/SevenFlagPublished.lean) | Rational exclusions at 43 and above 44, and one exceptional polynomial for all discarded paths at 44 |
 | [6 · Degree tables](Lean/Ch6Upper/PublishedSpectra.lean) | Exact constructions, open images and the density costs at degrees 29, 30 and 31 |
 | [6 · Local convexity](Lean/Ch6Upper/LocalClassification.lean) | First equivalence for the full program image and the remaining upper bound for the second test |
+| [6 · Volume at degree 32](Lean/SixFreeProbability.lean) | Probability of the explicit sufficient region in the 31-coordinate cube, with the circuit inclusion still to prove |
 | [6 · Weighted boxes](Lean/WeightedBoxes.lean) | Exact invariance of the proportion of computable centered monic polynomials under positive weighted dilation |
 | [6 · Simultaneous constraints](Lean/JointBoxResidual.lean) | Rectangular fixed points, a simultaneous residual equation and the normalized six-product consumer |
 
@@ -87,3 +89,9 @@ The [monomial neighborhood](Lean/Ch6Upper/MonicNeighborhood.lean) and [fixed inv
 The [local classification](Lean/Ch6Upper/LocalClassification.lean) verifies four of the five geometric inputs in the [first edition bridge](../Monograph/Legacy4371/Connections/LocalConvexityBridge.lean). It proves the first equivalence unconditionally. The common hypotheses are now equivalent to gaps at budget eight throughout degrees 57–61, or equivalently to `d 8 ≤ 56`. Under this bound both tests and the list of triples follow. No triple is selected.
 
 The [Upper manifest](Evidence/Upper/manifest.json) pins 411 sources, including the shared dependencies of the preceding packets. The audit covers 7,489 declarations in 130 chapter modules, including 5,312 theorem constants. There are three more import bridges. The 133 module records include 59 local replays and 56 prior pairs of logs matched by source and object. The same 18 historical entries as in the sieve retain the four digests and a local elaboration log. Counts include shared modules and should not be added across packets. Run `python -B MonographV2/replay.py Upper --build` for an independent build.
+
+## Chapter 6 · The six-product volume integral
+
+[SixMomentAssembly](Lean/SixMomentAssembly.lean) integrates the distribution of the maximum over the 24 retained coordinates. It bounds the probability of the exceptional event by a number strictly below 25,961 / 1,000,000,000. [SixFreeProbability](Lean/SixFreeProbability.lean) accounts for the null hyperplane and restores the four free coefficients. The exact region `sixOriginalGood` occupies more than 99.997403% of the unit cube for coefficients of degrees 0 through 30. Converting that measure into coverage by programs still requires `sixOriginalGood ∩ sixOriginalCube ⊆ sixOriginalCovered`. This hypothesis is explicit in `sixOriginalCovered_volume_of_chart`.
+
+The [evidence](Evidence/SixProbability/manifest.json) contains the strict elaboration and fresh kernel logs for all 16 modules, an audit of 263 declarations and 33 named reports. Run `python -B MonographV2/replay.py SixProbability --build` to rebuild the dependency closure.

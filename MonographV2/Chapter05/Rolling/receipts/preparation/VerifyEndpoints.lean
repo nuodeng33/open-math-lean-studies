@@ -1,0 +1,12 @@
+import OriginalInputs
+import GlobalOriginalOne
+#check @MultiplicationBudget.RollingFourier.original_rolling_pools_one
+#check @MultiplicationBudget.RollingFourier.RawSourcePolicy
+#check @MultiplicationBudget.RollingFourier.OriginalOneConclusions
+#check @MultiplicationBudget.RollingFourier.original_eta_uniform
+#check @MultiplicationBudget.RollingFourier.global_original_one_v4
+#print axioms MultiplicationBudget.RollingFourier.original_rolling_pools_one
+#print axioms MultiplicationBudget.RollingFourier.original_eta_uniform
+#print axioms MultiplicationBudget.RollingFourier.global_original_one_v4
+#print MultiplicationBudget.RollingFourier.RawSourcePolicy
+#print MultiplicationBudget.RollingFourier.OriginalOneConclusions

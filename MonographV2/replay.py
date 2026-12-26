@@ -25,7 +25,11 @@ IMPORT_BRIDGES = {"KhanBounds.NormalizeCore": "KhanBounds.Normalize",
                   "KhanBounds.TrackCore": "KhanBounds.Track",
                   "KhanSieve.RepeatBoundActualCore": "KhanSieve.RepeatBound"}
 LOCAL = {"Ch6Upper", "WeightedDilation", "WeightedCoverage", "WeightedBoxes",
-         "BoxFixedPoint", "JointBoxResidual", "SixNormalizedJoint", "SevenRectangles"}
+         "BoxFixedPoint", "JointBoxResidual", "SixNormalizedJoint", "SevenRectangles",
+         "VolumeSections", "VolumeCDF", "SixRadius", "SixGammaLaw", "SixLayercake",
+         "SixMomentPieces", "SixBadSection", "SixSmallMoment", "SixMomentIntegral",
+         "SixOuterIntegral", "SixBadRegion", "SixLayercakeSplit", "SixOuterTotal",
+         "SixTailSwap", "SixMomentAssembly", "SixFreeProbability"}
 THIRD_PARTY = {"FixedPointTheorems"}
 EXTERNAL = {"Mathlib", "Lean", "Init", "Std", "Batteries", "Qq", "Aesop"}
 
@@ -217,7 +221,7 @@ def rebuild(tag, packages, target):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("packet", choices=["Typical", "Scales", "Joint", "Sieve", "Upper"], default="Typical", nargs="?")
+    parser.add_argument("packet", choices=["Typical", "Scales", "Joint", "Sieve", "Upper", "SixProbability"], default="Typical", nargs="?")
     parser.add_argument("--build", action="store_true", help="rebuild sources and replay modules")
     parser.add_argument("--packages", type=Path, default=LOCK / ".lake/packages")
     opts = parser.parse_args()

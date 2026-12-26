@@ -1,0 +1,13 @@
+# Chapter 5 · The unrestricted real boundary and sequential preparation
+
+The theorem `MultiplicationBudget.RollingFourier.chapter5_formula_one_all_forms` in `src/SecondTermExactConsumer.lean` gives the two equivalent second-term expansions, the bounded reciprocal remainder and eventual positive deficit. It uses the real same-degree boundary `AlgebraicBoundary.d` without an intermediate degree cap. The reverse argument starts from the absence of a rational identity on the exact-degree outputs. The forward direction uses the original tapered construction.
+
+For the separate sequential preparation estimate, `src/RestrictedInputs.lean` contains `original_rolling_pools_actual_prefix` and `src/RestrictedEnd.lean` contains `original_rolling_restricted_one`. The first theorem exhibits success or a reached prefix missing the next legal source. The second proves success under the operational continuation condition at actual prefixes. The estimates share one retained law. A valid alternative choice of windows uses denominator 64. This condition belongs to the separate preparation lemma. It does not occur as an extra hypothesis in the real boundary theorem.
+
+## Evidence and replay
+
+This package preserves the checked source bytes and historical audit records from the Git handoff. It combines the 648-file second-term package with 23 additional files for sequential preparation. Of the 648 files, 586 retain their prior exact source and import-object record. There are 61 further successful kernel summaries and the separately verified explicit formula consumer. The preparation supplement supplies its own 23 strict and kernel logs and identifies 626 shared upstream modules. The historical reports record 43 axiom checks in the main archive, one in the explicit consumer and 39 in the supplement. All recorded checks use only the standard three Lean axioms or a subset. The archived reports contain selected declarations. They do not certify an exhaustive new declaration scan.
+
+Run `python -B verify.py --check-only` to verify this source package, the direct local dependency links, the historical ledgers, the supplement logs and the reported axiom sets. A separate fresh rebuild can be requested with `python -B verify.py --mathlib PATH_TO_MATHLIB --lean-bin PATH_TO_LEAN_BIN --build-dir NEW_DIRECTORY`. Lean 4.37.1 and the indicated Mathlib revision and its built dependencies must be present locally. The build path must be outside this directory. The verifier's flags describe the new replay requested by that command. The original records retain their own scope. Historical object digests may differ across systems.
+
+The segment construction and the cut-space minima have their own source packages.

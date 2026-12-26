@@ -1,0 +1,106 @@
+module
+public import RollingFourier.EndToEnd
+public import RollingFourier.Main
+public import RollingFourier.SequentialExist
+public import RollingFourier.SecondOrderConverse
+
+@[expose] public section
+namespace MultiplicationBudget.RollingFourier.Audit
+
+-- v4 Full Chapter 5 Unconditional End-to-End Theorems (Gap 1 + Gap 2 Closed)
+#check @MultiplicationBudget.RollingFourier.chapter5_rational_obstructions
+#check @MultiplicationBudget.RollingFourier.chapter5_reverse_bound
+#check @MultiplicationBudget.RollingFourier.chapter5_second_term_unconditional
+#check @MultiplicationBudget.RollingFourier.global_rolling_fourier_v4
+#check @MultiplicationBudget.RollingFourier.interleaved_replay_prefix_v4
+#check @MultiplicationBudget.RollingFourier.block_schedule_exists
+#check @MultiplicationBudget.RollingFourier.doubling_cut_exists
+#check @MultiplicationBudget.RollingFourier.asymp_terminal_params
+
+-- v3 Unconditional End-to-End Main Theorem & 0-argument Universal Constants
+#check @MultiplicationBudget.RollingFourier.canonCExp
+#check @MultiplicationBudget.RollingFourier.canonCExp_pos
+#check @MultiplicationBudget.RollingFourier.absCJ
+#check @MultiplicationBudget.RollingFourier.absCJ_nonneg
+#check @MultiplicationBudget.RollingFourier.rolling_pools_lemma_one_unconditional
+#check @MultiplicationBudget.RollingFourier.prep_trace_unconditional
+#check @MultiplicationBudget.RollingFourier.sum_trace_unconditional
+#check @MultiplicationBudget.RollingFourier.canonical_step
+#check @MultiplicationBudget.RollingFourier.adaptive_step_exists_full
+#check @MultiplicationBudget.RollingFourier.canonical_prob_ok
+#check @MultiplicationBudget.RollingFourier.auto_prob_T3_T4
+#check @MultiplicationBudget.RollingFourier.auto_pair_slack
+#check @MultiplicationBudget.RollingFourier.poolSize_merge_cushion
+#check @MultiplicationBudget.RollingFourier.merge_proposal_cap_upgrade
+#check @MultiplicationBudget.RollingFourier.replayPrefix_append_val
+#check @MultiplicationBudget.RollingFourier.routeOrdinaryLoss_append_split
+#check @MultiplicationBudget.RollingFourier.actual_total_sampling_charge_bound_abs
+#check @MultiplicationBudget.RollingFourier.row_count_le_n4
+#check @MultiplicationBudget.RollingFourier.global_exponent_from_tagged_charges
+
+-- v2 & v1 Theorems Preserved Intact
+#check @MultiplicationBudget.RollingFourier.rolling_pools_lemma_one_existential
+#check @MultiplicationBudget.RollingFourier.preparation_trace_exists
+#check @MultiplicationBudget.RollingFourier.sum_trace_exists
+#check @MultiplicationBudget.RollingFourier.adaptive_step_exists
+#check @MultiplicationBudget.RollingFourier.actual_warmup_blocks
+#check @MultiplicationBudget.RollingFourier.rolling_pools_lemma_one
+#check @MultiplicationBudget.RollingFourier.rolling_fourier_H_convolution
+#check @MultiplicationBudget.RollingFourier.rolling_eta_vanishes
+#check @MultiplicationBudget.RollingFourier.retained_final_small_set
+#check @MultiplicationBudget.RollingFourier.retained_final_selfconv
+#check @MultiplicationBudget.RollingFourier.total_sampling_charge_bound
+#check @MultiplicationBudget.RollingFourier.prep_sampling_gates_total
+#check @MultiplicationBudget.RollingFourier.nondeficient_level_charge_ge_two
+#check @MultiplicationBudget.RollingFourier.nondeficient_level_charge_one
+#check @MultiplicationBudget.RollingFourier.preparation_fourier_endpoint
+#check @MultiplicationBudget.RollingFourier.local_flag_warmup
+#check @MultiplicationBudget.RollingFourier.adaptive_level_complete
+#check @MultiplicationBudget.RollingFourier.rolling_terminal_obstruction
+
+-- Axiom Audits (v4 + v3 + v2 + v1)
+#print axioms MultiplicationBudget.RollingFourier.chapter5_rational_obstructions
+#print axioms MultiplicationBudget.RollingFourier.chapter5_reverse_bound
+#print axioms MultiplicationBudget.RollingFourier.chapter5_second_term_unconditional
+#print axioms MultiplicationBudget.RollingFourier.global_rolling_fourier_v4
+#print axioms MultiplicationBudget.RollingFourier.interleaved_replay_prefix_v4
+#print axioms MultiplicationBudget.RollingFourier.block_schedule_exists
+#print axioms MultiplicationBudget.RollingFourier.doubling_cut_exists
+#print axioms MultiplicationBudget.RollingFourier.asymp_terminal_params
+#print axioms MultiplicationBudget.RollingFourier.canonCExp
+#print axioms MultiplicationBudget.RollingFourier.canonCExp_pos
+#print axioms MultiplicationBudget.RollingFourier.absCJ
+#print axioms MultiplicationBudget.RollingFourier.absCJ_nonneg
+#print axioms MultiplicationBudget.RollingFourier.rolling_pools_lemma_one_unconditional
+#print axioms MultiplicationBudget.RollingFourier.prep_trace_unconditional
+#print axioms MultiplicationBudget.RollingFourier.sum_trace_unconditional
+#print axioms MultiplicationBudget.RollingFourier.canonical_step
+#print axioms MultiplicationBudget.RollingFourier.adaptive_step_exists_full
+#print axioms MultiplicationBudget.RollingFourier.canonical_prob_ok
+#print axioms MultiplicationBudget.RollingFourier.auto_prob_T3_T4
+#print axioms MultiplicationBudget.RollingFourier.auto_pair_slack
+#print axioms MultiplicationBudget.RollingFourier.poolSize_merge_cushion
+#print axioms MultiplicationBudget.RollingFourier.merge_proposal_cap_upgrade
+#print axioms MultiplicationBudget.RollingFourier.replayPrefix_append_val
+#print axioms MultiplicationBudget.RollingFourier.routeOrdinaryLoss_append_split
+#print axioms MultiplicationBudget.RollingFourier.actual_total_sampling_charge_bound_abs
+#print axioms MultiplicationBudget.RollingFourier.row_count_le_n4
+#print axioms MultiplicationBudget.RollingFourier.global_exponent_from_tagged_charges
+#print axioms MultiplicationBudget.RollingFourier.rolling_pools_lemma_one_existential
+#print axioms MultiplicationBudget.RollingFourier.preparation_trace_exists
+#print axioms MultiplicationBudget.RollingFourier.sum_trace_exists
+#print axioms MultiplicationBudget.RollingFourier.adaptive_step_exists
+#print axioms MultiplicationBudget.RollingFourier.actual_warmup_blocks
+#print axioms MultiplicationBudget.RollingFourier.rolling_pools_lemma_one
+#print axioms MultiplicationBudget.RollingFourier.rolling_fourier_H_convolution
+#print axioms MultiplicationBudget.RollingFourier.rolling_eta_vanishes
+#print axioms MultiplicationBudget.RollingFourier.retained_final_small_set
+#print axioms MultiplicationBudget.RollingFourier.retained_final_selfconv
+#print axioms MultiplicationBudget.RollingFourier.total_sampling_charge_bound
+#print axioms MultiplicationBudget.RollingFourier.prep_sampling_gates_total
+#print axioms MultiplicationBudget.RollingFourier.preparation_fourier_endpoint
+#print axioms MultiplicationBudget.RollingFourier.local_flag_warmup
+#print axioms MultiplicationBudget.RollingFourier.adaptive_level_complete
+#print axioms MultiplicationBudget.RollingFourier.rolling_terminal_obstruction
+
+end MultiplicationBudget.RollingFourier.Audit

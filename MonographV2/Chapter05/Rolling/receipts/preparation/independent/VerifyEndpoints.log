@@ -1,0 +1,212 @@
+@MultiplicationBudget.RollingFourier.original_rolling_pools_one : ∀ {K : Type} [inst : Field K] [inst_1 : CharZero K]
+  {P : MultiplicationBudget.Variations.Route K} {n bound p_cut : ℕ} (valid : P.Valid bound n) (hp_cut : p_cut ≤ n),
+  MultiplicationBudget.RollingFourier.N₀_sched ≤ ↑n →
+    ∀ (g : ℕ),
+      1 ≤ g →
+        ∀ (L : ℕ → ℝ),
+          2 ^ 2 ^ 22 ≤ L g →
+            L 1 ≤ MultiplicationBudget.ActivationBudget.logTwo ↑n →
+              (∀ (p : ℕ), 1 ≤ p → p < g → 3 / 2 * L (p + 1) ≤ L p) →
+                ∀ (b_start b_end : ℕ → ℕ),
+                  (∀ p ∈ Finset.Icc 1 (g + 1), b_start p < b_end p ∧ b_end p ≤ p_cut) →
+                    (∀ (p : ℕ), 1 ≤ p → p < g → b_end (p + 1) ≤ b_start (p + 2)) →
+                      (∀ p ∈ Finset.Icc 1 g,
+                          L p * (↑n / MultiplicationBudget.ActivationBudget.logTwo ↑n) / 4 ≤
+                            ↑(MultiplicationBudget.RollingFourier.availGates P
+                                  (↑n / MultiplicationBudget.ActivationBudget.logTwo ↑n) (b_start (p + 1))
+                                  (b_end (p + 1))).card) →
+                        ∀ (first : MultiplicationBudget.RollingFourier.Reach P (b_start 2)),
+                          (∃ M,
+                              0 < M ∧
+                                {a ∈ ↑first | M < a}.card <
+                                    ⌈128 * (↑n / MultiplicationBudget.ActivationBudget.logTwo ↑n)⌉₊ + 1 ∧
+                                  ⌈128 * (↑n / MultiplicationBudget.ActivationBudget.logTwo ↑n)⌉₊ + 1 ≤
+                                    {a ∈ ↑first | M ≤ a}.card) →
+                            MultiplicationBudget.RollingFourier.RawSourcePolicy g L b_start →
+                              ∃ sched,
+                                sched.g = g ∧
+                                  sched.L = L ∧
+                                    sched.b_start = b_start ∧
+                                      sched.b_end = b_end ∧
+                                        ∃ (chron' :
+                                          ∀ (p : ℕ), 1 ≤ p → p < sched.g → sched.b_end (p + 1) ≤ sched.b_start (p + 2)),
+                                          ∃ first',
+                                            ↑first' = ↑first ∧
+                                              ∃ pref,
+                                                MultiplicationBudget.RollingFourier.OriginalOneConclusions valid hp_cut
+                                                  sched chron' first' pref
+@MultiplicationBudget.RollingFourier.RawSourcePolicy : {K : Type} →
+  [inst : Field K] →
+    [CharZero K] → {P : MultiplicationBudget.Variations.Route K} → {n : ℕ} → ℕ → (ℕ → ℝ) → (ℕ → ℕ) → Prop
+@MultiplicationBudget.RollingFourier.OriginalOneConclusions : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : CharZero K] →
+      {P : MultiplicationBudget.Variations.Route K} →
+        {n bound p_cut : ℕ} →
+          {s_real : ℝ} →
+            (valid : P.Valid bound n) →
+              (hp_cut : p_cut ≤ n) →
+                (sched : MultiplicationBudget.RollingFourier.OriginalPrepSchedule P n p_cut s_real) →
+                  (chron : ∀ (p : ℕ), 1 ≤ p → p < sched.g → sched.b_end (p + 1) ≤ sched.b_start (p + 2)) →
+                    (first : MultiplicationBudget.RollingFourier.Reach P (sched.b_start 2)) →
+                      MultiplicationBudget.RollingFourier.AdaptivePrefix valid hp_cut sched chron first sched.g → Prop
+MultiplicationBudget.RollingFourier.original_eta_uniform : ∀ (ε : ℝ),
+  0 < ε →
+    ∃ L₀,
+      16 ≤ L₀ ∧
+        ∀ (Lg L1 n : ℝ),
+          L₀ ≤ Lg →
+            Lg ≤ L1 →
+              L1 ≤ MultiplicationBudget.ActivationBudget.logTwo n →
+                2 ^ 10000 ≤ n →
+                  MultiplicationBudget.RollingFourier.canonCExp *
+                      (1 / (Real.log Lg / Real.log 2) ^ 3 + Real.log Lg / Real.log 2 / Lg +
+                        L1 * (Real.log L1 / Real.log 2) * n ^ (-1 / 10)) ≤
+                    ε
+@MultiplicationBudget.RollingFourier.global_original_one_v4 : ∀ {K : Type} [inst : Field K] [inst_1 : CharZero K]
+  {P : MultiplicationBudget.Variations.Route K} {n bound r p_cut : ℕ} {s_real : ℝ} (valid : P.Valid bound n),
+  p_cut ≤ n →
+    MultiplicationBudget.RollingFourier.N₀_global ≤ ↑n →
+      MultiplicationBudget.RollingFourier.S₀_global ≤ s_real →
+        s_real ≤ MultiplicationBudget.ActivationBudget.logTwo ↑n / 8 →
+          r + ∑ j ∈ Finset.range n, P.loss ⊤ j ≤ MultiplicationBudget.CutRanks.totalCost n →
+            p_cut = n - ⌊s_real * (↑n / MultiplicationBudget.ActivationBudget.logTwo ↑n)⌋₊ →
+              8 * s_real ≤
+                  MultiplicationBudget.ActivationBudget.logTwo ↑n -
+                        MultiplicationBudget.ActivationBudget.logTwo (MultiplicationBudget.ActivationBudget.logTwo ↑n) -
+                      ↑(MultiplicationBudget.CutRanks.totalCost n - r) /
+                        (↑n / MultiplicationBudget.ActivationBudget.logTwo ↑n) ^ 2 +
+                    ↑(MultiplicationBudget.CutRanks.totalCost n - r - ∑ j ∈ Finset.range p_cut, P.loss ⊤ j) /
+                      (↑n / MultiplicationBudget.ActivationBudget.logTwo ↑n) ^ 2 →
+                ∀ (sched : MultiplicationBudget.RollingFourier.BlockSchedule P n p_cut s_real)
+                  (s₀ : MultiplicationBudget.RollingFourier.Reach P 0),
+                  have t := MultiplicationBudget.ActivationBudget.logTwo ↑n;
+                  have K_real := ↑n / t;
+                  ∃ act G posSets M r_g s_end,
+                    have end_pos := sched.b_end (sched.g + 1);
+                    have R :=
+                      (∑ u ∈ Finset.range end_pos with act u = none,
+                          MultiplicationBudget.RollingFourier.routeOrdinaryLoss valid s₀ act u) /
+                        K_real ^ 2;
+                    have B := fun p =>
+                      ∃ j0 < MultiplicationBudget.RollingFourier.prepLevels sched.d p,
+                        MultiplicationBudget.RollingFourier.isDeficient P
+                          (MultiplicationBudget.RollingFourier.availGates P K_real (sched.w_start p j0)
+                            (sched.w_end p j0))
+                          K_real
+                          (MultiplicationBudget.RollingFourier.thetaLevel K_real (sched.L p)
+                            (MultiplicationBudget.RollingFourier.canonWold K_real sched.L sched.d p (j0 + 1)) (j0 + 1));
+                    have η :=
+                      MultiplicationBudget.RollingFourier.canonCExp *
+                        (1 / (Real.log (sched.L sched.g) / Real.log 2) ^ 3 +
+                            Real.log (sched.L sched.g) / Real.log 2 / sched.L sched.g +
+                          sched.L 1 * (Real.log (sched.L 1) / Real.log 2) * ↑n ^ (-1 / 10));
+                    (∀ u < end_pos,
+                        (act u).isSome = true ↔
+                          u ∈ MultiplicationBudget.RollingFourier.actualSampling sched.g sched.d posSets) ∧
+                      (∀ (a : r_g.out.A), ∃ x, r_g.out.x a = ↑x ∧ x ∈ ↑s_end ∧ 0 < x) ∧
+                        (↑(MultiplicationBudget.OriginalIndex.indices sched.g)).PairwiseDisjoint G ∧
+                          ↑n / 2 ≤ ↑(MultiplicationBudget.OriginalIndex.sourceUnionOne sched.g G).card ∧
+                            (∀ (a : ℤ),
+                                MultiplicationBudget.OriginalOuter.atom
+                                    (MultiplicationBudget.WeightedSinc.sampleWeight r_g.out.w (2 ^ 16))
+                                    (MultiplicationBudget.DiscreteFourier.samples r_g.out.x (2 ^ 16)) a ≤
+                                  2 ^ (η * (R + 1)) *
+                                    (2 ^ 62 *
+                                          (t / ↑(MultiplicationBudget.OriginalIndex.sourceUnionOne sched.g G).card) *
+                                        2 ^
+                                          (-MultiplicationBudget.ActivationBudget.target
+                                              (MultiplicationBudget.OriginalIndex.sourceUnionOne sched.g G) t) +
+                                      ↑n ^ (-8))) ∧
+                              (∀ (U : Finset ℤ),
+                                  ↑U.card ≤ 128 * K_real →
+                                    MultiplicationBudget.RollingFourier.setMass r_g.out.w r_g.out.x U ≤ 1 / 1000) ∧
+                                (∀ (z : ℤ),
+                                    MultiplicationBudget.OriginalOuter.atom (r_g.out.combine r_g.out).w
+                                        (r_g.out.combine r_g.out).x z ≤
+                                      1 / (K_real * sched.L sched.g ^ (9 / 10))) ∧
+                                  MultiplicationBudget.RollingFourier.samplingCharge
+                                        (MultiplicationBudget.RollingFourier.actualSampling sched.g sched.d posSets)
+                                        (fun u => ↑(P.loss ⊤ u)) K_real ≤
+                                      MultiplicationBudget.RollingFourier.absCJ *
+                                        (1 +
+                                          MultiplicationBudget.RollingFourier.originalDefScale sched.g sched.L B ^
+                                            (1 / 20)) ∧
+                                    ∀ p ∈ Finset.Icc 1 sched.g,
+                                      ↑((Finset.Icc 1
+                                                  (MultiplicationBudget.RollingFourier.prepLevels sched.d p)).biUnion
+                                              (posSets p)).card ≤
+                                        644 * K_real * sched.L p ^ (1 / 20)
+'MultiplicationBudget.RollingFourier.original_rolling_pools_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MultiplicationBudget.RollingFourier.original_eta_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiplicationBudget.RollingFourier.global_original_one_v4' depends on axioms: [propext, Classical.choice, Quot.sound]
+def MultiplicationBudget.RollingFourier.RawSourcePolicy : {K : Type} →
+  [inst : Field K] →
+    [CharZero K] → {P : MultiplicationBudget.Variations.Route K} → {n : ℕ} → ℕ → (ℕ → ℝ) → (ℕ → ℕ) → Prop :=
+fun {K} [Field K] [CharZero K] {P} {n} g L b_start =>
+  have D := ⌈128 * (↑n / MultiplicationBudget.ActivationBudget.logTwo ↑n)⌉₊ + 1;
+  have Kreal := ↑n / MultiplicationBudget.ActivationBudget.logTwo ↑n;
+  ∀ p ∈ Finset.Icc 1 g,
+    ∀ (before : MultiplicationBudget.RollingFourier.Reach P (b_start (p + 1))) (M : ℕ) (G : ℕ → Finset ℕ),
+      0 < M ∧ {a ∈ ↑before | M < a}.card < D ∧ D ≤ {a ∈ ↑before | M ≤ a}.card →
+        (∀ i ∈ Finset.Icc 1 (p - 1),
+            (L i * Kreal / 2 ≤ ↑(G i).card ∧ ↑(G i).card ≤ 2 * L i * Kreal) ∧
+              G i ⊆ ↑before ∧ ∀ z ∈ G i, 0 < z ∧ z ≤ M) →
+          (↑(Finset.Icc 1 (p - 1))).PairwiseDisjoint G →
+            ∃ A,
+              0 < A.card ∧
+                (L p * Kreal / 2 ≤ ↑A.card ∧ ↑A.card ≤ 2 * L p * Kreal) ∧
+                  (A ⊆ ↑before ∧ ∀ z ∈ A, 0 < z ∧ z ≤ M) ∧
+                    (∀ i ∈ Finset.Icc 1 (p - 1), Disjoint (G i) A) ∧
+                      (p = g → ↑n / 2 ≤ ↑(MultiplicationBudget.OriginalIndex.sourceUnionOne (p - 1) G ∪ A).card)
+def MultiplicationBudget.RollingFourier.OriginalOneConclusions : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : CharZero K] →
+      {P : MultiplicationBudget.Variations.Route K} →
+        {n bound p_cut : ℕ} →
+          {s_real : ℝ} →
+            (valid : P.Valid bound n) →
+              (hp_cut : p_cut ≤ n) →
+                (sched : MultiplicationBudget.RollingFourier.OriginalPrepSchedule P n p_cut s_real) →
+                  (chron : ∀ (p : ℕ), 1 ≤ p → p < sched.g → sched.b_end (p + 1) ≤ sched.b_start (p + 2)) →
+                    (first : MultiplicationBudget.RollingFourier.Reach P (sched.b_start 2)) →
+                      MultiplicationBudget.RollingFourier.AdaptivePrefix valid hp_cut sched chron first sched.g →
+                        Prop :=
+fun {K} [Field K] [CharZero K] {P} {n bound p_cut} {s_real} valid hp_cut sched chron first pref =>
+  have K_1 := MultiplicationBudget.RollingFourier.origK;
+  have R := MultiplicationBudget.RollingFourier.prefixOrdinaryR valid hp_cut sched chron first pref;
+  have η :=
+    MultiplicationBudget.RollingFourier.canonCExp *
+      (1 / (Real.log (sched.L sched.g) / Real.log 2) ^ 3 + Real.log (sched.L sched.g) / Real.log 2 / sched.L sched.g +
+        sched.L 1 * (Real.log (sched.L 1) / Real.log 2) * ↑n ^ (-1 / 10));
+  have G := pref.G;
+  have pos := MultiplicationBudget.RollingFourier.StageTable.pos valid sched pref.tbl;
+  have r := pref.r;
+  (∀ (a : ℤ),
+      MultiplicationBudget.OriginalOuter.atom (MultiplicationBudget.WeightedSinc.sampleWeight r.out.w (2 ^ 16))
+          (MultiplicationBudget.DiscreteFourier.samples r.out.x (2 ^ 16)) a ≤
+        2 ^ (η * (R + 1)) *
+          (2 ^ 62 *
+                (MultiplicationBudget.ActivationBudget.logTwo ↑n /
+                  ↑(MultiplicationBudget.OriginalIndex.sourceUnionOne sched.g G).card) *
+              2 ^
+                (-MultiplicationBudget.ActivationBudget.target
+                    (MultiplicationBudget.OriginalIndex.sourceUnionOne sched.g G)
+                    (MultiplicationBudget.ActivationBudget.logTwo ↑n)) +
+            ↑n ^ (-8))) ∧
+    (∀ (U : Finset ℤ), ↑U.card ≤ 128 * K_1 → MultiplicationBudget.RollingFourier.setMass r.out.w r.out.x U ≤ 1 / 1000) ∧
+      (∀ (z : ℤ),
+          MultiplicationBudget.OriginalOuter.atom (r.out.combine r.out).w (r.out.combine r.out).x z ≤
+            1 / (K_1 * sched.L sched.g ^ (9 / 10))) ∧
+        MultiplicationBudget.RollingFourier.samplingCharge
+              (MultiplicationBudget.RollingFourier.actualSampling sched.g sched.d pos) (fun u => ↑(P.loss ⊤ u)) K_1 ≤
+            MultiplicationBudget.RollingFourier.absCJ *
+              (1 +
+                MultiplicationBudget.RollingFourier.originalDefScale sched.g sched.L
+                    (MultiplicationBudget.RollingFourier.originalDeficient sched) ^
+                  (1 / 20)) ∧
+          ∀ p ∈ Finset.Icc 1 sched.g,
+            ↑((Finset.Icc 1 (MultiplicationBudget.RollingFourier.prepLevels sched.d p)).biUnion (pos p)).card ≤
+              644 * K_1 * sched.L p ^ (1 / 20)

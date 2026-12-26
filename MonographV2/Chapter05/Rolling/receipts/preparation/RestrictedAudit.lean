@@ -1,0 +1,7 @@
+import RestrictedInputs
+#print axioms MultiplicationBudget.RollingFourier.original_rolling_pools_actual_prefix
+#print axioms MultiplicationBudget.RollingFourier.original_rolling_restricted_one
+#print axioms MultiplicationBudget.RollingFourier.original_success_or_missing_source
+#print axioms MultiplicationBudget.RollingFourier.original_eta_uniform
+#print MultiplicationBudget.RollingFourier.ActualPrefixSourcePolicy
+#print MultiplicationBudget.RollingFourier.OriginalOneConclusions
