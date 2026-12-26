@@ -8,6 +8,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | --- | --- |
 | [1 · Normalization and elimination](EditionOne/Chapter01/sources.json) | Three final modules on products, echelon degrees and finite rational families |
 | [2 · Stationary points](EditionOne/Chapter02/sources.json) | Original signed rational samples, the affine count and audit entries |
+| [3 · Original finite equations](TransferIndex/README.md) | Coefficient-by-coefficient comparison for 265 historical systems and 61 uses in the ninth- and tenth-coefficient arguments |
 | [3 · Finite fields](Finite/README.md) | Systems 000, 010, 151, 220, 235 and 272 over the field of 31 elements, each using its original generators |
 | [3 · Quadratic displacement](Shift/README.md) | The two implications from the eleven normalized residue equations in Section 3.7 |
 | [3 · Ordered samples](Chapter03/Lean/OrderedSample.lean) | Original remainders, signed errors and Jacobian residues, with the parity implication kept conditional |

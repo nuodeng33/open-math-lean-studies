@@ -25,3 +25,7 @@ The [history archive](Eight/sources.json) resolves 587 modules, including all 14
 * [AllStrictWords](Eight/src/AllStrictWords.lean) identifies the words for the open images. The [nine constrained inversions](Eight/src/ReverseAllNine.lean) and [22 more saved inverse checks](Eight/Evidence/Reverse) cover 31 distinct labels. The inherited inverse records do not include Path25. This archive alone does not supply an exhaustive canonical inverse theorem.
 
 Use `python -B replay.py --build Eight --packages PATH` for a fresh build and replay of this graph. The default check verifies both archives and repeats the exact finite arithmetic. It does not rerun Lean.
+
+## Third-party source
+
+[ForwardDiffOriginal.lean](Open32/src/ForwardDiffOriginal.lean) is an unchanged copy of [Mathlib.Algebra.Group.ForwardDiff](https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/Algebra/Group/ForwardDiff.lean) at the pinned revision. The original author notice is preserved. This file is distributed under the [Apache License 2.0](Mathlib-LICENSE).

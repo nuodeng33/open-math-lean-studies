@@ -1,0 +1,234 @@
+import BReflection.NinthPackedChart
+namespace MultiplicationBudget.BReflection.Ninth
+noncomputable section
+set_option maxRecDepth 48000
+set_option maxHeartbeats 12000000
+def mode_a146 : Mode := ⟨true,true,false⟩
+def slot_a146 : Fin 10→Fin (6+2) := ![0,2,0,3,1,4,0,5,1,6]
+def orig_a146 : List ℕ := [0x80001,0x400000002,0x20000002000000000000c004,0x420000002000000040000c004000000000208001e000000000108801d000000000100c0090000000000090017000000000001401e,0x108001d000000000008801d000000000000c009,0x2000401b000000000200001c0000000001008019000000000001001e,0x42000401b000000040200001c0000000401008019000000040001001e000000002108001d000000002008801d000000002000c009000000000300001700000000020840190000000002008005000000000108c01200000000010100190000000000094014000000000001800c,0x40100001b0000000400008006000000002008000900000000200040010000000001084019000000000100801b000000000008c00f0000000000010006,0x8020000001000000000000001e]
+theorem kills_a146 {K : Type*} [Field K] [CharP K 31] (x : ℕ→K) (hi : x 5 * x 3=1)
+    (hz : ∀ j,evalTerms (chartTerms mode_a146 j) (chartVal x ∘ slot_a146)=0) :
+    ∀ raw∈orig_a146,evalSPoly 6 x (unpackSPoly 512 raw)=0 := by
+  intro raw hr
+  simp only [orig_a146,List.mem_cons,List.mem_nil_iff,or_false] at hr
+  rcases hr with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+  · exact packed_archive_zero slot_a146 (chartTerms mode_a146 2) x (unpackSPoly 512 0x80001) (by decide +kernel) (by decide +kernel) (hz 2)
+  · exact packed_archive_zero slot_a146 (chartTerms mode_a146 4) x (unpackSPoly 512 0x400000002) (by decide +kernel) (by decide +kernel) (hz 4)
+  · exact packed_archive_zero slot_a146 (chartTerms mode_a146 5) x (unpackSPoly 512 0x20000002000000000000c004) (by decide +kernel) (by decide +kernel) (hz 5)
+  · exact packed_archive_zero slot_a146 (chartTerms mode_a146 6) x (unpackSPoly 512 0x420000002000000040000c004000000000208001e000000000108801d000000000100c0090000000000090017000000000001401e) (by decide +kernel) (by decide +kernel) (hz 6)
+  · exact packed_archive_zero slot_a146 (chartTerms mode_a146 7) x (unpackSPoly 512 0x108001d000000000008801d000000000000c009) (by decide +kernel) (by decide +kernel) (hz 7)
+  · exact packed_archive_zero slot_a146 (chartTerms mode_a146 8) x (unpackSPoly 512 0x2000401b000000000200001c0000000001008019000000000001001e) (by decide +kernel) (by decide +kernel) (hz 8)
+  · exact packed_archive_zero slot_a146 (chartTerms mode_a146 9) x (unpackSPoly 512 0x42000401b000000040200001c0000000401008019000000040001001e000000002108001d000000002008801d000000002000c009000000000300001700000000020840190000000002008005000000000108c01200000000010100190000000000094014000000000001800c) (by decide +kernel) (by decide +kernel) (hz 9)
+  · exact packed_archive_zero slot_a146 (chartTerms mode_a146 10) x (unpackSPoly 512 0x40100001b0000000400008006000000002008000900000000200040010000000001084019000000000100801b000000000008c00f0000000000010006) (by decide +kernel) (by decide +kernel) (hz 10)
+  · have hp : (31:K)=0 := CharP.cast_eq_zero K 31
+    norm_num [unpackSPoly,strictPair,evalSPoly,evalMKey]
+    linear_combination hi + hp
+#print axioms kills_a146
+
+def mode_a148 : Mode := ⟨true,true,false⟩
+def slot_a148 : Fin 10→Fin (6+2) := ![0,2,0,3,1,4,0,5,1,6]
+def orig_a148 : List ℕ := [0x80001,0x400000002,0x20000002000000000000c004,0x420000002000000040000c004000000000208001e000000000108801d000000000100c0090000000000090017000000000001401e,0x108001d000000000008801d000000000000c009,0x2000401b000000000200001c0000000001008019000000000001001e,0x42000401b000000040200001c0000000401008019000000040001001e000000002108001d000000002008801d000000002000c009000000000300001700000000020840190000000002008005000000000108c01200000000010100190000000000094014000000000001800c,0x40100001b0000000400008006000000002008000900000000200040010000000001084019000000000100801b000000000008c00f0000000000010006,0x8400000001000000000000001e]
+theorem kills_a148 {K : Type*} [Field K] [CharP K 31] (x : ℕ→K) (hi : x 5 * x 4=1)
+    (hz : ∀ j,evalTerms (chartTerms mode_a148 j) (chartVal x ∘ slot_a148)=0) :
+    ∀ raw∈orig_a148,evalSPoly 6 x (unpackSPoly 512 raw)=0 := by
+  intro raw hr
+  simp only [orig_a148,List.mem_cons,List.mem_nil_iff,or_false] at hr
+  rcases hr with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+  · exact packed_archive_zero slot_a148 (chartTerms mode_a148 2) x (unpackSPoly 512 0x80001) (by decide +kernel) (by decide +kernel) (hz 2)
+  · exact packed_archive_zero slot_a148 (chartTerms mode_a148 4) x (unpackSPoly 512 0x400000002) (by decide +kernel) (by decide +kernel) (hz 4)
+  · exact packed_archive_zero slot_a148 (chartTerms mode_a148 5) x (unpackSPoly 512 0x20000002000000000000c004) (by decide +kernel) (by decide +kernel) (hz 5)
+  · exact packed_archive_zero slot_a148 (chartTerms mode_a148 6) x (unpackSPoly 512 0x420000002000000040000c004000000000208001e000000000108801d000000000100c0090000000000090017000000000001401e) (by decide +kernel) (by decide +kernel) (hz 6)
+  · exact packed_archive_zero slot_a148 (chartTerms mode_a148 7) x (unpackSPoly 512 0x108001d000000000008801d000000000000c009) (by decide +kernel) (by decide +kernel) (hz 7)
+  · exact packed_archive_zero slot_a148 (chartTerms mode_a148 8) x (unpackSPoly 512 0x2000401b000000000200001c0000000001008019000000000001001e) (by decide +kernel) (by decide +kernel) (hz 8)
+  · exact packed_archive_zero slot_a148 (chartTerms mode_a148 9) x (unpackSPoly 512 0x42000401b000000040200001c0000000401008019000000040001001e000000002108001d000000002008801d000000002000c009000000000300001700000000020840190000000002008005000000000108c01200000000010100190000000000094014000000000001800c) (by decide +kernel) (by decide +kernel) (hz 9)
+  · exact packed_archive_zero slot_a148 (chartTerms mode_a148 10) x (unpackSPoly 512 0x40100001b0000000400008006000000002008000900000000200040010000000001084019000000000100801b000000000008c00f0000000000010006) (by decide +kernel) (by decide +kernel) (hz 10)
+  · have hp : (31:K)=0 := CharP.cast_eq_zero K 31
+    norm_num [unpackSPoly,strictPair,evalSPoly,evalMKey]
+    linear_combination hi + hp
+#print axioms kills_a148
+
+def mode_a137 : Mode := ⟨true,false,false⟩
+def slot_a137 : Fin 10→Fin (7+2) := ![0,2,0,1,3,4,5,6,1,7]
+def orig_a137 : List ℕ := [0x8001e,0x800008001e000000002000000100000000001800170000000000104016000000000010000c00000000000880020000000000084005000000000000c0160000000000008002,0x80005,0x8000000002,0x400000002000000000000c004,0x8400000002000000800000c004000000000200001e000000000100c009000000000100801d000000000001401e0000000000010017,0x100001d000000000000c009000000000000801d,0x40000401b000000000200001c0000000001008019000000000001001e,0x840000401b000000800200001c0000008001008019000000800001001e000000040100001d000000040000c009000000040000801d0000000003000017000000000200800500000000020040190000000001010019000000000100c012000000000001800c0000000000014014,0x800100001b000000800000800600000004000040010000000400000009000000000100801b00000000010040190000000000010006000000000000c00f,0x100000004001000000000000001e]
+theorem kills_a137 {K : Type*} [Field K] [CharP K 31] (x : ℕ→K) (hi : x 6 * x 0=1)
+    (hz : ∀ j,evalTerms (chartTerms mode_a137 j) (chartVal x ∘ slot_a137)=0) :
+    ∀ raw∈orig_a137,evalSPoly 7 x (unpackSPoly 512 raw)=0 := by
+  intro raw hr
+  simp only [orig_a137,List.mem_cons,List.mem_nil_iff,or_false] at hr
+  rcases hr with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+  · exact packed_archive_zero slot_a137 (chartTerms mode_a137 1) x (unpackSPoly 512 0x8001e) (by decide +kernel) (by decide +kernel) (hz 1)
+  · exact packed_archive_zero slot_a137 (chartTerms mode_a137 2) x (unpackSPoly 512 0x800008001e000000002000000100000000001800170000000000104016000000000010000c00000000000880020000000000084005000000000000c0160000000000008002) (by decide +kernel) (by decide +kernel) (hz 2)
+  · exact packed_archive_zero slot_a137 (chartTerms mode_a137 3) x (unpackSPoly 512 0x80005) (by decide +kernel) (by decide +kernel) (hz 3)
+  · exact packed_archive_zero slot_a137 (chartTerms mode_a137 4) x (unpackSPoly 512 0x8000000002) (by decide +kernel) (by decide +kernel) (hz 4)
+  · exact packed_archive_zero slot_a137 (chartTerms mode_a137 5) x (unpackSPoly 512 0x400000002000000000000c004) (by decide +kernel) (by decide +kernel) (hz 5)
+  · exact packed_archive_zero slot_a137 (chartTerms mode_a137 6) x (unpackSPoly 512 0x8400000002000000800000c004000000000200001e000000000100c009000000000100801d000000000001401e0000000000010017) (by decide +kernel) (by decide +kernel) (hz 6)
+  · exact packed_archive_zero slot_a137 (chartTerms mode_a137 7) x (unpackSPoly 512 0x100001d000000000000c009000000000000801d) (by decide +kernel) (by decide +kernel) (hz 7)
+  · exact packed_archive_zero slot_a137 (chartTerms mode_a137 8) x (unpackSPoly 512 0x40000401b000000000200001c0000000001008019000000000001001e) (by decide +kernel) (by decide +kernel) (hz 8)
+  · exact packed_archive_zero slot_a137 (chartTerms mode_a137 9) x (unpackSPoly 512 0x840000401b000000800200001c0000008001008019000000800001001e000000040100001d000000040000c009000000040000801d0000000003000017000000000200800500000000020040190000000001010019000000000100c012000000000001800c0000000000014014) (by decide +kernel) (by decide +kernel) (hz 9)
+  · exact packed_archive_zero slot_a137 (chartTerms mode_a137 10) x (unpackSPoly 512 0x800100001b000000800000800600000004000040010000000400000009000000000100801b00000000010040190000000000010006000000000000c00f) (by decide +kernel) (by decide +kernel) (hz 10)
+  · have hp : (31:K)=0 := CharP.cast_eq_zero K 31
+    norm_num [unpackSPoly,strictPair,evalSPoly,evalMKey]
+    linear_combination hi + hp
+#print axioms kills_a137
+
+def mode_a141 : Mode := ⟨true,false,false⟩
+def slot_a141 : Fin 10→Fin (7+2) := ![0,2,0,1,3,4,5,6,1,7]
+def orig_a141 : List ℕ := [0x8001e,0x800008001e000000002000000100000000001800170000000000104016000000000010000c00000000000880020000000000084005000000000000c0160000000000008002,0x80005,0x8000000002,0x400000002000000000000c004,0x8400000002000000800000c004000000000200001e000000000100c009000000000100801d000000000001401e0000000000010017,0x100001d000000000000c009000000000000801d,0x40000401b000000000200001c0000000001008019000000000001001e,0x840000401b000000800200001c0000008001008019000000800001001e000000040100001d000000040000c009000000040000801d0000000003000017000000000200800500000000020040190000000001010019000000000100c012000000000001800c0000000000014014,0x800100001b000000800000800600000004000040010000000400000009000000000100801b00000000010040190000000000010006000000000000c00f,0x100000080001000000000000001e]
+theorem kills_a141 {K : Type*} [Field K] [CharP K 31] (x : ℕ→K) (hi : x 6 * x 1=1)
+    (hz : ∀ j,evalTerms (chartTerms mode_a141 j) (chartVal x ∘ slot_a141)=0) :
+    ∀ raw∈orig_a141,evalSPoly 7 x (unpackSPoly 512 raw)=0 := by
+  intro raw hr
+  simp only [orig_a141,List.mem_cons,List.mem_nil_iff,or_false] at hr
+  rcases hr with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+  · exact packed_archive_zero slot_a141 (chartTerms mode_a141 1) x (unpackSPoly 512 0x8001e) (by decide +kernel) (by decide +kernel) (hz 1)
+  · exact packed_archive_zero slot_a141 (chartTerms mode_a141 2) x (unpackSPoly 512 0x800008001e000000002000000100000000001800170000000000104016000000000010000c00000000000880020000000000084005000000000000c0160000000000008002) (by decide +kernel) (by decide +kernel) (hz 2)
+  · exact packed_archive_zero slot_a141 (chartTerms mode_a141 3) x (unpackSPoly 512 0x80005) (by decide +kernel) (by decide +kernel) (hz 3)
+  · exact packed_archive_zero slot_a141 (chartTerms mode_a141 4) x (unpackSPoly 512 0x8000000002) (by decide +kernel) (by decide +kernel) (hz 4)
+  · exact packed_archive_zero slot_a141 (chartTerms mode_a141 5) x (unpackSPoly 512 0x400000002000000000000c004) (by decide +kernel) (by decide +kernel) (hz 5)
+  · exact packed_archive_zero slot_a141 (chartTerms mode_a141 6) x (unpackSPoly 512 0x8400000002000000800000c004000000000200001e000000000100c009000000000100801d000000000001401e0000000000010017) (by decide +kernel) (by decide +kernel) (hz 6)
+  · exact packed_archive_zero slot_a141 (chartTerms mode_a141 7) x (unpackSPoly 512 0x100001d000000000000c009000000000000801d) (by decide +kernel) (by decide +kernel) (hz 7)
+  · exact packed_archive_zero slot_a141 (chartTerms mode_a141 8) x (unpackSPoly 512 0x40000401b000000000200001c0000000001008019000000000001001e) (by decide +kernel) (by decide +kernel) (hz 8)
+  · exact packed_archive_zero slot_a141 (chartTerms mode_a141 9) x (unpackSPoly 512 0x840000401b000000800200001c0000008001008019000000800001001e000000040100001d000000040000c009000000040000801d0000000003000017000000000200800500000000020040190000000001010019000000000100c012000000000001800c0000000000014014) (by decide +kernel) (by decide +kernel) (hz 9)
+  · exact packed_archive_zero slot_a141 (chartTerms mode_a141 10) x (unpackSPoly 512 0x800100001b000000800000800600000004000040010000000400000009000000000100801b00000000010040190000000000010006000000000000c00f) (by decide +kernel) (by decide +kernel) (hz 10)
+  · have hp : (31:K)=0 := CharP.cast_eq_zero K 31
+    norm_num [unpackSPoly,strictPair,evalSPoly,evalMKey]
+    linear_combination hi + hp
+#print axioms kills_a141
+
+def mode_a139 : Mode := ⟨true,false,false⟩
+def slot_a139 : Fin 10→Fin (7+2) := ![0,2,0,1,3,4,5,6,1,7]
+def orig_a139 : List ℕ := [0x8001e,0x800008001e000000002000000100000000001800170000000000104016000000000010000c00000000000880020000000000084005000000000000c0160000000000008002,0x80005,0x8000000002,0x400000002000000000000c004,0x8400000002000000800000c004000000000200001e000000000100c009000000000100801d000000000001401e0000000000010017,0x100001d000000000000c009000000000000801d,0x40000401b000000000200001c0000000001008019000000000001001e,0x840000401b000000800200001c0000008001008019000000800001001e000000040100001d000000040000c009000000040000801d0000000003000017000000000200800500000000020040190000000001010019000000000100c012000000000001800c0000000000014014,0x800100001b000000800000800600000004000040010000000400000009000000000100801b00000000010040190000000000010006000000000000c00f,0x100001000001000000000000001e]
+theorem kills_a139 {K : Type*} [Field K] [CharP K 31] (x : ℕ→K) (hi : x 6 * x 2=1)
+    (hz : ∀ j,evalTerms (chartTerms mode_a139 j) (chartVal x ∘ slot_a139)=0) :
+    ∀ raw∈orig_a139,evalSPoly 7 x (unpackSPoly 512 raw)=0 := by
+  intro raw hr
+  simp only [orig_a139,List.mem_cons,List.mem_nil_iff,or_false] at hr
+  rcases hr with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+  · exact packed_archive_zero slot_a139 (chartTerms mode_a139 1) x (unpackSPoly 512 0x8001e) (by decide +kernel) (by decide +kernel) (hz 1)
+  · exact packed_archive_zero slot_a139 (chartTerms mode_a139 2) x (unpackSPoly 512 0x800008001e000000002000000100000000001800170000000000104016000000000010000c00000000000880020000000000084005000000000000c0160000000000008002) (by decide +kernel) (by decide +kernel) (hz 2)
+  · exact packed_archive_zero slot_a139 (chartTerms mode_a139 3) x (unpackSPoly 512 0x80005) (by decide +kernel) (by decide +kernel) (hz 3)
+  · exact packed_archive_zero slot_a139 (chartTerms mode_a139 4) x (unpackSPoly 512 0x8000000002) (by decide +kernel) (by decide +kernel) (hz 4)
+  · exact packed_archive_zero slot_a139 (chartTerms mode_a139 5) x (unpackSPoly 512 0x400000002000000000000c004) (by decide +kernel) (by decide +kernel) (hz 5)
+  · exact packed_archive_zero slot_a139 (chartTerms mode_a139 6) x (unpackSPoly 512 0x8400000002000000800000c004000000000200001e000000000100c009000000000100801d000000000001401e0000000000010017) (by decide +kernel) (by decide +kernel) (hz 6)
+  · exact packed_archive_zero slot_a139 (chartTerms mode_a139 7) x (unpackSPoly 512 0x100001d000000000000c009000000000000801d) (by decide +kernel) (by decide +kernel) (hz 7)
+  · exact packed_archive_zero slot_a139 (chartTerms mode_a139 8) x (unpackSPoly 512 0x40000401b000000000200001c0000000001008019000000000001001e) (by decide +kernel) (by decide +kernel) (hz 8)
+  · exact packed_archive_zero slot_a139 (chartTerms mode_a139 9) x (unpackSPoly 512 0x840000401b000000800200001c0000008001008019000000800001001e000000040100001d000000040000c009000000040000801d0000000003000017000000000200800500000000020040190000000001010019000000000100c012000000000001800c0000000000014014) (by decide +kernel) (by decide +kernel) (hz 9)
+  · exact packed_archive_zero slot_a139 (chartTerms mode_a139 10) x (unpackSPoly 512 0x800100001b000000800000800600000004000040010000000400000009000000000100801b00000000010040190000000000010006000000000000c00f) (by decide +kernel) (by decide +kernel) (hz 10)
+  · have hp : (31:K)=0 := CharP.cast_eq_zero K 31
+    norm_num [unpackSPoly,strictPair,evalSPoly,evalMKey]
+    linear_combination hi + hp
+#print axioms kills_a139
+
+def mode_a140 : Mode := ⟨true,false,false⟩
+def slot_a140 : Fin 10→Fin (7+2) := ![0,2,0,1,3,4,5,6,1,7]
+def orig_a140 : List ℕ := [0x8001e,0x800008001e000000002000000100000000001800170000000000104016000000000010000c00000000000880020000000000084005000000000000c0160000000000008002,0x80005,0x8000000002,0x400000002000000000000c004,0x8400000002000000800000c004000000000200001e000000000100c009000000000100801d000000000001401e0000000000010017,0x100001d000000000000c009000000000000801d,0x40000401b000000000200001c0000000001008019000000000001001e,0x840000401b000000800200001c0000008001008019000000800001001e000000040100001d000000040000c009000000040000801d0000000003000017000000000200800500000000020040190000000001010019000000000100c012000000000001800c0000000000014014,0x800100001b000000800000800600000004000040010000000400000009000000000100801b00000000010040190000000000010006000000000000c00f,0x100020000001000000000000001e]
+theorem kills_a140 {K : Type*} [Field K] [CharP K 31] (x : ℕ→K) (hi : x 6 * x 3=1)
+    (hz : ∀ j,evalTerms (chartTerms mode_a140 j) (chartVal x ∘ slot_a140)=0) :
+    ∀ raw∈orig_a140,evalSPoly 7 x (unpackSPoly 512 raw)=0 := by
+  intro raw hr
+  simp only [orig_a140,List.mem_cons,List.mem_nil_iff,or_false] at hr
+  rcases hr with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+  · exact packed_archive_zero slot_a140 (chartTerms mode_a140 1) x (unpackSPoly 512 0x8001e) (by decide +kernel) (by decide +kernel) (hz 1)
+  · exact packed_archive_zero slot_a140 (chartTerms mode_a140 2) x (unpackSPoly 512 0x800008001e000000002000000100000000001800170000000000104016000000000010000c00000000000880020000000000084005000000000000c0160000000000008002) (by decide +kernel) (by decide +kernel) (hz 2)
+  · exact packed_archive_zero slot_a140 (chartTerms mode_a140 3) x (unpackSPoly 512 0x80005) (by decide +kernel) (by decide +kernel) (hz 3)
+  · exact packed_archive_zero slot_a140 (chartTerms mode_a140 4) x (unpackSPoly 512 0x8000000002) (by decide +kernel) (by decide +kernel) (hz 4)
+  · exact packed_archive_zero slot_a140 (chartTerms mode_a140 5) x (unpackSPoly 512 0x400000002000000000000c004) (by decide +kernel) (by decide +kernel) (hz 5)
+  · exact packed_archive_zero slot_a140 (chartTerms mode_a140 6) x (unpackSPoly 512 0x8400000002000000800000c004000000000200001e000000000100c009000000000100801d000000000001401e0000000000010017) (by decide +kernel) (by decide +kernel) (hz 6)
+  · exact packed_archive_zero slot_a140 (chartTerms mode_a140 7) x (unpackSPoly 512 0x100001d000000000000c009000000000000801d) (by decide +kernel) (by decide +kernel) (hz 7)
+  · exact packed_archive_zero slot_a140 (chartTerms mode_a140 8) x (unpackSPoly 512 0x40000401b000000000200001c0000000001008019000000000001001e) (by decide +kernel) (by decide +kernel) (hz 8)
+  · exact packed_archive_zero slot_a140 (chartTerms mode_a140 9) x (unpackSPoly 512 0x840000401b000000800200001c0000008001008019000000800001001e000000040100001d000000040000c009000000040000801d0000000003000017000000000200800500000000020040190000000001010019000000000100c012000000000001800c0000000000014014) (by decide +kernel) (by decide +kernel) (hz 9)
+  · exact packed_archive_zero slot_a140 (chartTerms mode_a140 10) x (unpackSPoly 512 0x800100001b000000800000800600000004000040010000000400000009000000000100801b00000000010040190000000000010006000000000000c00f) (by decide +kernel) (by decide +kernel) (hz 10)
+  · have hp : (31:K)=0 := CharP.cast_eq_zero K 31
+    norm_num [unpackSPoly,strictPair,evalSPoly,evalMKey]
+    linear_combination hi + hp
+#print axioms kills_a140
+
+def mode_a136 : Mode := ⟨true,false,false⟩
+def slot_a136 : Fin 10→Fin (7+2) := ![0,2,0,1,3,4,5,6,1,7]
+def orig_a136 : List ℕ := [0x8001e,0x800008001e000000002000000100000000001800170000000000104016000000000010000c00000000000880020000000000084005000000000000c0160000000000008002,0x80005,0x8000000002,0x400000002000000000000c004,0x8400000002000000800000c004000000000200001e000000000100c009000000000100801d000000000001401e0000000000010017,0x100001d000000000000c009000000000000801d,0x40000401b000000000200001c0000000001008019000000000001001e,0x840000401b000000800200001c0000008001008019000000800001001e000000040100001d000000040000c009000000040000801d0000000003000017000000000200800500000000020040190000000001010019000000000100c012000000000001800c0000000000014014,0x800100001b000000800000800600000004000040010000000400000009000000000100801b00000000010040190000000000010006000000000000c00f,0x100400000001000000000000001e]
+theorem kills_a136 {K : Type*} [Field K] [CharP K 31] (x : ℕ→K) (hi : x 6 * x 4=1)
+    (hz : ∀ j,evalTerms (chartTerms mode_a136 j) (chartVal x ∘ slot_a136)=0) :
+    ∀ raw∈orig_a136,evalSPoly 7 x (unpackSPoly 512 raw)=0 := by
+  intro raw hr
+  simp only [orig_a136,List.mem_cons,List.mem_nil_iff,or_false] at hr
+  rcases hr with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+  · exact packed_archive_zero slot_a136 (chartTerms mode_a136 1) x (unpackSPoly 512 0x8001e) (by decide +kernel) (by decide +kernel) (hz 1)
+  · exact packed_archive_zero slot_a136 (chartTerms mode_a136 2) x (unpackSPoly 512 0x800008001e000000002000000100000000001800170000000000104016000000000010000c00000000000880020000000000084005000000000000c0160000000000008002) (by decide +kernel) (by decide +kernel) (hz 2)
+  · exact packed_archive_zero slot_a136 (chartTerms mode_a136 3) x (unpackSPoly 512 0x80005) (by decide +kernel) (by decide +kernel) (hz 3)
+  · exact packed_archive_zero slot_a136 (chartTerms mode_a136 4) x (unpackSPoly 512 0x8000000002) (by decide +kernel) (by decide +kernel) (hz 4)
+  · exact packed_archive_zero slot_a136 (chartTerms mode_a136 5) x (unpackSPoly 512 0x400000002000000000000c004) (by decide +kernel) (by decide +kernel) (hz 5)
+  · exact packed_archive_zero slot_a136 (chartTerms mode_a136 6) x (unpackSPoly 512 0x8400000002000000800000c004000000000200001e000000000100c009000000000100801d000000000001401e0000000000010017) (by decide +kernel) (by decide +kernel) (hz 6)
+  · exact packed_archive_zero slot_a136 (chartTerms mode_a136 7) x (unpackSPoly 512 0x100001d000000000000c009000000000000801d) (by decide +kernel) (by decide +kernel) (hz 7)
+  · exact packed_archive_zero slot_a136 (chartTerms mode_a136 8) x (unpackSPoly 512 0x40000401b000000000200001c0000000001008019000000000001001e) (by decide +kernel) (by decide +kernel) (hz 8)
+  · exact packed_archive_zero slot_a136 (chartTerms mode_a136 9) x (unpackSPoly 512 0x840000401b000000800200001c0000008001008019000000800001001e000000040100001d000000040000c009000000040000801d0000000003000017000000000200800500000000020040190000000001010019000000000100c012000000000001800c0000000000014014) (by decide +kernel) (by decide +kernel) (hz 9)
+  · exact packed_archive_zero slot_a136 (chartTerms mode_a136 10) x (unpackSPoly 512 0x800100001b000000800000800600000004000040010000000400000009000000000100801b00000000010040190000000000010006000000000000c00f) (by decide +kernel) (by decide +kernel) (hz 10)
+  · have hp : (31:K)=0 := CharP.cast_eq_zero K 31
+    norm_num [unpackSPoly,strictPair,evalSPoly,evalMKey]
+    linear_combination hi + hp
+#print axioms kills_a136
+
+def mode_a138 : Mode := ⟨true,false,false⟩
+def slot_a138 : Fin 10→Fin (7+2) := ![0,2,0,1,3,4,5,6,1,7]
+def orig_a138 : List ℕ := [0x8001e,0x800008001e000000002000000100000000001800170000000000104016000000000010000c00000000000880020000000000084005000000000000c0160000000000008002,0x80005,0x8000000002,0x400000002000000000000c004,0x8400000002000000800000c004000000000200001e000000000100c009000000000100801d000000000001401e0000000000010017,0x100001d000000000000c009000000000000801d,0x40000401b000000000200001c0000000001008019000000000001001e,0x840000401b000000800200001c0000008001008019000000800001001e000000040100001d000000040000c009000000040000801d0000000003000017000000000200800500000000020040190000000001010019000000000100c012000000000001800c0000000000014014,0x800100001b000000800000800600000004000040010000000400000009000000000100801b00000000010040190000000000010006000000000000c00f,0x108000000001000000000000001e]
+theorem kills_a138 {K : Type*} [Field K] [CharP K 31] (x : ℕ→K) (hi : x 6 * x 5=1)
+    (hz : ∀ j,evalTerms (chartTerms mode_a138 j) (chartVal x ∘ slot_a138)=0) :
+    ∀ raw∈orig_a138,evalSPoly 7 x (unpackSPoly 512 raw)=0 := by
+  intro raw hr
+  simp only [orig_a138,List.mem_cons,List.mem_nil_iff,or_false] at hr
+  rcases hr with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+  · exact packed_archive_zero slot_a138 (chartTerms mode_a138 1) x (unpackSPoly 512 0x8001e) (by decide +kernel) (by decide +kernel) (hz 1)
+  · exact packed_archive_zero slot_a138 (chartTerms mode_a138 2) x (unpackSPoly 512 0x800008001e000000002000000100000000001800170000000000104016000000000010000c00000000000880020000000000084005000000000000c0160000000000008002) (by decide +kernel) (by decide +kernel) (hz 2)
+  · exact packed_archive_zero slot_a138 (chartTerms mode_a138 3) x (unpackSPoly 512 0x80005) (by decide +kernel) (by decide +kernel) (hz 3)
+  · exact packed_archive_zero slot_a138 (chartTerms mode_a138 4) x (unpackSPoly 512 0x8000000002) (by decide +kernel) (by decide +kernel) (hz 4)
+  · exact packed_archive_zero slot_a138 (chartTerms mode_a138 5) x (unpackSPoly 512 0x400000002000000000000c004) (by decide +kernel) (by decide +kernel) (hz 5)
+  · exact packed_archive_zero slot_a138 (chartTerms mode_a138 6) x (unpackSPoly 512 0x8400000002000000800000c004000000000200001e000000000100c009000000000100801d000000000001401e0000000000010017) (by decide +kernel) (by decide +kernel) (hz 6)
+  · exact packed_archive_zero slot_a138 (chartTerms mode_a138 7) x (unpackSPoly 512 0x100001d000000000000c009000000000000801d) (by decide +kernel) (by decide +kernel) (hz 7)
+  · exact packed_archive_zero slot_a138 (chartTerms mode_a138 8) x (unpackSPoly 512 0x40000401b000000000200001c0000000001008019000000000001001e) (by decide +kernel) (by decide +kernel) (hz 8)
+  · exact packed_archive_zero slot_a138 (chartTerms mode_a138 9) x (unpackSPoly 512 0x840000401b000000800200001c0000008001008019000000800001001e000000040100001d000000040000c009000000040000801d0000000003000017000000000200800500000000020040190000000001010019000000000100c012000000000001800c0000000000014014) (by decide +kernel) (by decide +kernel) (hz 9)
+  · exact packed_archive_zero slot_a138 (chartTerms mode_a138 10) x (unpackSPoly 512 0x800100001b000000800000800600000004000040010000000400000009000000000100801b00000000010040190000000000010006000000000000c00f) (by decide +kernel) (by decide +kernel) (hz 10)
+  · have hp : (31:K)=0 := CharP.cast_eq_zero K 31
+    norm_num [unpackSPoly,strictPair,evalSPoly,evalMKey]
+    linear_combination hi + hp
+#print axioms kills_a138
+
+def mode_a132 : Mode := ⟨true,false,false⟩
+def slot_a132 : Fin 10→Fin (6+2) := ![0,2,0,3,4,1,5,6,1,7]
+def orig_a132 : List ℕ := [0x100001e,0x800100001e00000000200800010000000003000017000000000208000c0000000002004016000000000108400500000000010080020000000000088002000000000000c016,0x1000005,0x8000000002,0x400000002000000000000c004,0x8400000002000000800000c0040000000000090017000000000008801d000000000008001e000000000001401e000000000000c009,0x8801d000000000008001d000000000000c009,0x40000401b000000000001001e0000000000008019000000000000001c,0x840000401b000000800001001e0000008000008019000000800000001c000000040008801d000000040008001d000000040000c0090000000000094014000000000008c0120000000000084019000000000001800c000000000001001900000000000080050000000000000017,0x8000008006000000800000001b00000004000800090000000400004001000000000008c00f00000000000840190000000000010006000000000000801b]
+theorem kills_a132 {K : Type*} [Field K] [CharP K 31] (x : ℕ→K)
+    (hz : ∀ j,evalTerms (chartTerms mode_a132 j) (chartVal x ∘ slot_a132)=0) :
+    ∀ raw∈orig_a132,evalSPoly 6 x (unpackSPoly 512 raw)=0 := by
+  intro raw hr
+  simp only [orig_a132,List.mem_cons,List.mem_nil_iff,or_false] at hr
+  rcases hr with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+  · exact packed_archive_zero slot_a132 (chartTerms mode_a132 1) x (unpackSPoly 512 0x100001e) (by decide +kernel) (by decide +kernel) (hz 1)
+  · exact packed_archive_zero slot_a132 (chartTerms mode_a132 2) x (unpackSPoly 512 0x800100001e00000000200800010000000003000017000000000208000c0000000002004016000000000108400500000000010080020000000000088002000000000000c016) (by decide +kernel) (by decide +kernel) (hz 2)
+  · exact packed_archive_zero slot_a132 (chartTerms mode_a132 3) x (unpackSPoly 512 0x1000005) (by decide +kernel) (by decide +kernel) (hz 3)
+  · exact packed_archive_zero slot_a132 (chartTerms mode_a132 4) x (unpackSPoly 512 0x8000000002) (by decide +kernel) (by decide +kernel) (hz 4)
+  · exact packed_archive_zero slot_a132 (chartTerms mode_a132 5) x (unpackSPoly 512 0x400000002000000000000c004) (by decide +kernel) (by decide +kernel) (hz 5)
+  · exact packed_archive_zero slot_a132 (chartTerms mode_a132 6) x (unpackSPoly 512 0x8400000002000000800000c0040000000000090017000000000008801d000000000008001e000000000001401e000000000000c009) (by decide +kernel) (by decide +kernel) (hz 6)
+  · exact packed_archive_zero slot_a132 (chartTerms mode_a132 7) x (unpackSPoly 512 0x8801d000000000008001d000000000000c009) (by decide +kernel) (by decide +kernel) (hz 7)
+  · exact packed_archive_zero slot_a132 (chartTerms mode_a132 8) x (unpackSPoly 512 0x40000401b000000000001001e0000000000008019000000000000001c) (by decide +kernel) (by decide +kernel) (hz 8)
+  · exact packed_archive_zero slot_a132 (chartTerms mode_a132 9) x (unpackSPoly 512 0x840000401b000000800001001e0000008000008019000000800000001c000000040008801d000000040008001d000000040000c0090000000000094014000000000008c0120000000000084019000000000001800c000000000001001900000000000080050000000000000017) (by decide +kernel) (by decide +kernel) (hz 9)
+  · exact packed_archive_zero slot_a132 (chartTerms mode_a132 10) x (unpackSPoly 512 0x8000008006000000800000001b00000004000800090000000400004001000000000008c00f00000000000840190000000000010006000000000000801b) (by decide +kernel) (by decide +kernel) (hz 10)
+#print axioms kills_a132
+
+def mode_a133 : Mode := ⟨true,true,false⟩
+def slot_a133 : Fin 10→Fin (5+2) := ![0,2,0,3,4,1,0,5,1,6]
+def orig_a133 : List ℕ := [0x80001,0x400000002,0x20000002000000000000c004,0x420000002000000040000c0040000000000090017000000000008801d000000000008001e000000000001401e000000000000c009,0x8801d000000000008001d000000000000c009,0x2000401b000000000001001e0000000000008019000000000000001c,0x42000401b000000040001001e0000000400008019000000040000001c000000002008801d000000002008001d000000002000c0090000000000094014000000000008c0120000000000084019000000000001800c000000000001001900000000000080050000000000000017,0x400008006000000040000001b00000000200800090000000020004001000000000008c00f00000000000840190000000000010006000000000000801b]
+theorem kills_a133 {K : Type*} [Field K] [CharP K 31] (x : ℕ→K)
+    (hz : ∀ j,evalTerms (chartTerms mode_a133 j) (chartVal x ∘ slot_a133)=0) :
+    ∀ raw∈orig_a133,evalSPoly 5 x (unpackSPoly 512 raw)=0 := by
+  intro raw hr
+  simp only [orig_a133,List.mem_cons,List.mem_nil_iff,or_false] at hr
+  rcases hr with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+  · exact packed_archive_zero slot_a133 (chartTerms mode_a133 2) x (unpackSPoly 512 0x80001) (by decide +kernel) (by decide +kernel) (hz 2)
+  · exact packed_archive_zero slot_a133 (chartTerms mode_a133 4) x (unpackSPoly 512 0x400000002) (by decide +kernel) (by decide +kernel) (hz 4)
+  · exact packed_archive_zero slot_a133 (chartTerms mode_a133 5) x (unpackSPoly 512 0x20000002000000000000c004) (by decide +kernel) (by decide +kernel) (hz 5)
+  · exact packed_archive_zero slot_a133 (chartTerms mode_a133 6) x (unpackSPoly 512 0x420000002000000040000c0040000000000090017000000000008801d000000000008001e000000000001401e000000000000c009) (by decide +kernel) (by decide +kernel) (hz 6)
+  · exact packed_archive_zero slot_a133 (chartTerms mode_a133 7) x (unpackSPoly 512 0x8801d000000000008001d000000000000c009) (by decide +kernel) (by decide +kernel) (hz 7)
+  · exact packed_archive_zero slot_a133 (chartTerms mode_a133 8) x (unpackSPoly 512 0x2000401b000000000001001e0000000000008019000000000000001c) (by decide +kernel) (by decide +kernel) (hz 8)
+  · exact packed_archive_zero slot_a133 (chartTerms mode_a133 9) x (unpackSPoly 512 0x42000401b000000040001001e0000000400008019000000040000001c000000002008801d000000002008001d000000002000c0090000000000094014000000000008c0120000000000084019000000000001800c000000000001001900000000000080050000000000000017) (by decide +kernel) (by decide +kernel) (hz 9)
+  · exact packed_archive_zero slot_a133 (chartTerms mode_a133 10) x (unpackSPoly 512 0x400008006000000040000001b00000000200800090000000020004001000000000008c00f00000000000840190000000000010006000000000000801b) (by decide +kernel) (by decide +kernel) (hz 10)
+#print axioms kills_a133
+end
+end MultiplicationBudget.BReflection.Ninth

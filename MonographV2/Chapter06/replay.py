@@ -78,6 +78,10 @@ def load_open():
         data[m] = raw(src)
         check(original["src/" + f.as_posix()] == digest(data[m]), m)
     check(len(data) == 147 and shares == 11, "147 sources")
+    check(digest(data["ForwardDiffOriginal"]) == "c6070a7ecc18994584575238fce9476f5762be5bbaf21fba8918c951cd6e3a96",
+          "original Mathlib source")
+    check(digest(raw(HERE / "Mathlib-LICENSE")) ==
+          "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1", "Mathlib license")
     closure(order, data, ["Sec5All32"])
     return e, original, independent, order, data
 
