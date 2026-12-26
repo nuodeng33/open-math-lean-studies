@@ -14,6 +14,7 @@ The [two-direction degree theorem](Lean/PencilTwist/Conclude.lean) proves that t
 | [Anisotropy](Lean/PencilTwist/Parameters.lean) | The form 10D − 3q and both binary subforms remain anisotropic over purely transcendental fields and all finite extensions of odd degree. The proof uses a [norm identity](Lean/PencilTwist/NormPair.lean) to transfer the obstruction. |
 | [Specialization at infinity](Lean/PencilTwist/Descent.lean) | For any chosen independent label in a field of odd degree, an [actual place](Lean/PencilTwist/Place.lean) gives odd pole order. The other labels retain their independence and odd residual degree. |
 | [Three comparisons](Lean/PencilTwist/Conclude.lean) | The comparisons at A and b in the residue field exclude cancellation at [the pole of C](Lean/PencilTwist/FinalPole.lean). The conclusion is `Even (Module.finrank (K MF25.BQuarterTwist.actualHFamily) (L 31))`. |
+| [Excluding a pole of x](Lean/SecondOriginalPoleBounds.lean) | Under the three row estimates, the corrected sum bounds the absolute value of u by max(1, &#124;x&#124;)³. At a pole of x, the second row would have a unique largest term. The conclusion includes integrality of x and u and the bound on xs. |
 | [Quadratic displacement](Lean/SecondOriginalValuation.lean) | Assuming the exceptional scale bounds of Section 3.7, the coefficient J + 5bf has the same absolute value as f. Adding 5b times the first row to the third gives &#124;u&#124; ≤ 1 and &#124;xs&#124; ≤ &#124;f&#124;. |
 | [Original samples](Lean/OrderedSample.lean) | The two centered slot pairs give the listed division coefficients, the errors −2 and 3 and the regular Jacobian residues 99 and 50 modulo 101. The unrestricted image contains an open set on which both errors are nonzero for every inverse. The implication for d(6) assumes an odd ordered degree. |
 | [Constant chart 18](Lean/SecondFiniteConstantChart18.lean) | At this chart normalization, the pivot equations permit coordinate recovery. With the additional residual constraint, the original label family cannot be algebraically independent. |
@@ -25,11 +26,11 @@ The last four results use the chart hypotheses stated in the Lean files. The exa
 
 ## Records and reproduction
 
-The [manifest](Evidence/manifest.json) names 91 endpoints and links 225 project modules to their import graphs, source hashes and object hashes. The [declaration audits](Evidence/Audits) check 4,321 declarations across 151 local modules and 4 shared evaluators from [Shift](../Shift). Dependencies on axioms are confined to `propext`, `Classical.choice` and `Quot.sound`.
+The [manifest](Evidence/manifest.json) names 93 endpoints and links 226 project modules to their import graphs, source hashes and object hashes. The [declaration audits](Evidence/Audits) check 4,324 declarations across 152 local modules and 4 shared evaluators from [Shift](../Shift). Dependencies on axioms are confined to `propext`, `Classical.choice` and `Quot.sound`.
 
-The [new independent replays](Evidence/Kernels) cover 79 modules. Earlier records cover 12 modules with [prior transcripts](Evidence/Prior), 4 checked Shift modules, 60 earlier project modules and 70 shared library modules. The receipts identify exact sources and objects. The optional clean rebuild checks the entire closure independently.
+The [new independent replays](Evidence/Kernels) cover 80 modules. Earlier records cover 12 modules with [prior transcripts](Evidence/Prior), 4 checked Shift modules, 60 earlier project modules and 70 shared library modules. The receipts identify exact sources and objects. The optional clean rebuild checks the entire closure independently.
 
-3 modules use [the single-module driver](Evidence/ExactReplay.lean). It checks the resolved object path before invoking LeanChecker.replayFromImports. The other 76 new replays use the leanchecker executable with its verbose flag.
+4 modules use [the single-module driver](Evidence/ExactReplay.lean). It checks the resolved object path before invoking LeanChecker.replayFromImports. The other 76 new replays use the leanchecker executable with its verbose flag.
 
 Run these commands from the repository root with Python 3.10 or later. The first two require only the standard library.
 

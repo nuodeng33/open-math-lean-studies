@@ -34,7 +34,16 @@ def main(repo):
     out = r.normalized(r.HERE / "Evidence/Kernels/SecondFirst.txt").decode()
     reject(r.validate_kernel, out + out, check["objects"])
     reject(r.validate_kernel, "", check["objects"])
-    print("All 10 negative tests passed.")
+    name = next(k for k, v in meta["checks"].items()
+                if v["method"] == "LeanChecker.replayFromImports")
+    single = meta["checks"][name]
+    evidence = r.HERE / "Evidence"
+    raw = r.normalized(evidence / "Kernels" / (name + ".txt"))
+    reject(r.validate_method, evidence, name, dict(single, method="unknown"), raw)
+    reject(r.validate_method, evidence, name, dict(single, checker="0"*64), raw)
+    reject(r.validate_method, evidence, name, single, raw + b"replaying Extra\n")
+    reject(r.validate_method, evidence, name, dict(single, objects={"Extra": "0"*64}), raw)
+    print("All 14 negative tests passed.")
 
 
 if __name__ == "__main__":

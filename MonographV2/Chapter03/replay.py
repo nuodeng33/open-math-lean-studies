@@ -90,6 +90,16 @@ def validate_kernel(text, modules):
     require(sorted(names) == sorted(modules), "kernel target list")
 
 
+def validate_method(evidence, name, info, raw):
+    if info.get("method") == "LeanChecker.replayFromImports":
+        require(len(info["objects"]) == 1, name + " independent target")
+        require(raw.decode().splitlines() == ["replaying " + next(iter(info["objects"]))], name)
+        require(info["checker"] == digest(normalized(evidence / "ExactReplay.lean")) ==
+                "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70", name)
+    else:
+        require(info["method"] == "leanchecker -v", name + " checker method")
+
+
 def verify_history(repo, info, name, row):
     for k in ("receipt", "object", "source"):
         require(re.fullmatch(r"[0-9a-f]{64}", row[k]), name + " receipt")
@@ -153,13 +163,7 @@ def inspect(repo):
         raw = normalized(evidence / "Kernels" / (name + ".txt"))
         require(digest(raw) == info["log"] and info["exit"] == 0, name)
         validate_kernel(raw.decode(), info["objects"])
-        if info.get("method") == "LeanChecker.replayFromImports":
-            require(len(info["objects"]) == 1, name + " independent target")
-            require(raw.decode().splitlines() == ["replaying " + next(iter(info["objects"]))], name)
-            require(info["checker"] == digest(normalized(evidence / "ExactReplay.lean")) ==
-                    "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70", name)
-        else:
-            require(info["method"] == "leanchecker -v", name + " checker method")
+        validate_method(evidence, name, info, raw)
         for m, h in info["objects"].items():
             require(m not in verified and modules[m]["object"] == h, m + " replayed object")
             verified.add(m)
@@ -191,6 +195,12 @@ def inspect(repo):
         require(re.search(r"\b(?:lemma|theorem)\s+"+label+r"(?:\s|\(|:)", sources[info["module"]]),
                 name + " source")
     require(len(data["claims"]) > 0, "empty theorem map")
+    if "SecondOriginalTerminalChart" in modules:
+        columns = data["terminal_columns"]
+        require(columns["terms"] == 34 and columns["tests"] == 4, "terminal coefficient scope")
+        require(columns["checker"] == digest(normalized(HERE / "terminal_columns.py")), "terminal script")
+        require(columns["generator"] == digest(normalized(repo / "MonographV2/Shift/derive_rows.py")),
+                "division generator")
     return data, order
 
 

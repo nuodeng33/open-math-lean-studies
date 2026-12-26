@@ -30,7 +30,8 @@
     "PencilTwist.Conclude",
     "PencilTwist.Mixed",
     "SecondOriginalValuation",
-    "OrderedSample"
+    "OrderedSample",
+    "SecondOriginalPoleBounds"
   ],
   "claims": {
     "MF25.ReflectionSixthPacket.RatJet.secondIdealCheck_preserve": {
@@ -755,6 +756,22 @@
     },
     "MultiplicationBudget.OrderedB.generic_ordered_degree": {
       "module": "OrderedSample",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BRowBridge.shift_cubic_pole": {
+      "module": "SecondOriginalPoleBounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BRowBridge.shift_pole_or_finite": {
+      "module": "SecondOriginalPoleBounds",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -4583,6 +4600,23 @@
         "OrderedB.Witness": "93a9c7ce7ffcd05ec03e9d80455eb435f291ddfded92ae939dd908a2c8115acf",
         "ReflectionB.GenericParity": "bc2ae7233e5a819fc574e7fac02973c207fc325eb13352c683113a240810df74"
       }
+    },
+    "SecondOriginalPoleBounds": {
+      "source": "4cf13160ae178c7e2c7afac16f164dbf4ffbeb9f290b883f0c5f7599000b74a2",
+      "root": "here",
+      "compiled_source": "10e12c9e8b8a4790b3a6ef7d8621ae58f53214340406d04c9e3724f76ed4bf1b",
+      "final_crlf": true,
+      "all_crlf": false,
+      "object": "04bcfb2a69eca1b0870785f3dfeb264be6cd4d75d0592e356be5f24e6ad1e0ac",
+      "imports": [
+        "SecondOriginalValuation"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BRowBridge.shift_cubic_pole' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BRowBridge.shift_pole_or_finite' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "ecb1bec54036a3d5a3505e9e2ce8c212f42b4fe17c2ded4890c5bdcaa011d7ef",
+      "imports_checked": {
+        "SecondOriginalValuation": "3339d2d16edadd2ef009b88741e366390207bbac55b0e526f59ebdf6620c9e40"
+      }
     }
   },
   "checks": {
@@ -4706,6 +4740,15 @@
       "log": "d2313d9cc544715acb01bfc496d5834eb08d11f3f4923b6a8d858b02d04543ed",
       "objects": {
         "OrderedSample": "ce1a9d8acf9a8a0f491527745a6d6d8f8b311fc4ba512cbf293d8c733f84a5c4"
+      },
+      "method": "LeanChecker.replayFromImports",
+      "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
+    },
+    "Imports_SecondOriginalPoleBounds": {
+      "exit": 0,
+      "log": "0424ab8d9abae4d5a76de88a35a900187b520672f8bd8933160c731b68851ce9",
+      "objects": {
+        "SecondOriginalPoleBounds": "04bcfb2a69eca1b0870785f3dfeb264be6cd4d75d0592e356be5f24e6ad1e0ac"
       },
       "method": "LeanChecker.replayFromImports",
       "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
@@ -4914,6 +4957,14 @@
       "counts": {
         "OrderedB.Witness": 56,
         "OrderedSample": 3
+      }
+    },
+    "PoleScalePlain": {
+      "exit": 0,
+      "log": "41bc267768bece1cda358ed6b5b5f07557a90365caa82d2b6d8b03a93e426224",
+      "source": "c9242c5a90cf2bbaec5d96d5e891b8fb1be6ef566a39a9e0fe5e4bcb8bcf1bf1",
+      "counts": {
+        "SecondOriginalPoleBounds": 3
       }
     }
   },
@@ -5819,5 +5870,5 @@
       "verbose": false
     }
   },
-  "declarations": 4321
+  "declarations": 4324
 }
