@@ -147,6 +147,11 @@ open Lean
 #print axioms RankCompetition.NR01.Odd.Cubic.hidden_count
 #print axioms RankCompetition.NR01.Odd.Cubic.Restricted.quantitative
 #print axioms RankCompetition.NR01.Odd.Cubic.Restricted.central_conflict
+#print axioms RankCompetition.TR05.four_all
+#print axioms RankCompetition.TR05.from_mixed
+#print axioms RankCompetition.TR05.Radix.Doubles.visit_sound
+#print axioms RankCompetition.TR05.Radix.Doubles.test
+#print axioms RankCompetition.TR05.Radix.Doubles.ready
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -660,7 +665,38 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Odd.Cubic.hidden_count,
     ``RankCompetition.NR01.Odd.Cubic.restricted_pair,
     ``RankCompetition.NR01.Odd.Cubic.Restricted.quantitative,
-    ``RankCompetition.NR01.Odd.Cubic.Restricted.central_conflict])]
+    ``RankCompetition.NR01.Odd.Cubic.Restricted.central_conflict]),
+  (``RankCompetition.TR05.four_all, [
+    ``RankCompetition.TR05.five_range,
+    ``RankCompetition.TR05.from_checked,
+    ``RankCompetition.TR05.from_mixed,
+    ``RankCompetition.TR05.Pair.integral_top,
+    ``RankCompetition.TR05.Pair.angular,
+    ``RankCompetition.TR05.Confluence.one_pair,
+    ``RankCompetition.TR05.Confluence.Band.balanced,
+    ``RankCompetition.TR05.certified,
+    ``RankCompetition.TR05.Radix.Doubles.resolve,
+    ``RankCompetition.TR05.Radix.Doubles.visit_sound,
+    ``RankCompetition.TR05.Radix.Doubles.works,
+    ``RankCompetition.TR05.Radix.Doubles.ready,
+    ``RankCompetition.TR05.Radix.Doubles.clean,
+    ``RankCompetition.TR05.Radix.Doubles.test,
+    ``RankCompetition.TR05.Radix.Doubles.spells,
+    ``RankCompetition.TR05.Radix.Doubles.columns,
+    ``RankCompetition.TR05.Radix.Doubles.enumerate_coords,
+    ``RankCompetition.TR05.Radix.Doubles.Double334.rank,
+    ``RankCompetition.TR05.Radix.Doubles.Double344.rank,
+    ``RankCompetition.TR05.Radix.Doubles.Double444.rank,
+    ``RankCompetition.TR05.Radix.Doubles.Double4444.rank,
+    ``RankCompetition.TR05.Radix.Doubles.Double33334.rank,
+    ``RankCompetition.TR05.Radix.Mod3_3_4_4_13.rank,
+    ``RankCompetition.TR05.Radix.Mod2_2_4_4_4_21.rank,
+    ``RankCompetition.TR05.Radix.Mod3_3_3_4_4_33.rank,
+    ``RankCompetition.TR05.Radix.Mod3_4_4_4_4_51.rank,
+    ``RankCompetition.TR05.Radix.Mod2_2_2_3_3_4_26.rank,
+    ``RankCompetition.TR05.Radix.Mod2_2_2_2_2_2_4_25.rank,
+    ``RankCompetition.TR05.Radix.Residue.lift,
+    ``RankCompetition.TR05.Radix.Residue.close])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
