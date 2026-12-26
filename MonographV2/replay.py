@@ -29,7 +29,11 @@ LOCAL = {"Ch6Upper", "WeightedDilation", "WeightedCoverage", "WeightedBoxes",
          "VolumeSections", "VolumeCDF", "SixRadius", "SixGammaLaw", "SixLayercake",
          "SixMomentPieces", "SixBadSection", "SixSmallMoment", "SixMomentIntegral",
          "SixOuterIntegral", "SixBadRegion", "SixLayercakeSplit", "SixOuterTotal",
-         "SixTailSwap", "SixMomentAssembly", "SixFreeProbability"}
+         "SixTailSwap", "SixMomentAssembly", "SixFreeProbability",
+         "SevenVolumeArithmetic", "SevenVolumeWeightedAbstract", "SevenVolumeSum24",
+         "SevenVolumeLossBridge", "SevenVolumeWeightedGroup1", "SevenVolumeWeightedGroup2",
+         "SevenVolumeWeightedGroup3", "SevenVolumeWeightedGroup4", "SevenVolumeTotalSplit",
+         "VolumeGrid"}
 THIRD_PARTY = {"FixedPointTheorems"}
 EXTERNAL = {"Mathlib", "Lean", "Init", "Std", "Batteries", "Qq", "Aesop"}
 
@@ -115,6 +119,13 @@ def verify_prior_receipt(base, module, record):
         f"logs/{stem}.log": record["archived_elaboration"],
         f"logs/{stem}.kernel.log": record["replay"],
     }
+    if module == "SevenVolumeWeightedAbstract":
+        expected = {
+            f"{stem}.lean": record["source"],
+            f"objects/{stem}.olean": record["object"],
+            f"logs/{stem}.log": record["archived_elaboration"],
+            f"logs/{stem}.kernel.log": record["replay"],
+        }
     require({p: h for h, p in pairs} == expected, module + " four recorded hashes")
     require(all(re.fullmatch(r"[0-9a-f]{64}", h) for h, _ in pairs), module + " digest")
 
@@ -145,7 +156,8 @@ def read_packet(tag):
             require(re.fullmatch(r"[0-9a-f]{64}", item[key]), m + " " + key)
         for label, code in [("elaboration", "LEAN_EXIT=0"), ("replay", "CHECKER_EXIT=0")]:
             if label == "replay" and "receipt_sha256" in item:
-                require(tag in {"Sieve", "Upper"} and m.startswith("Ch6Upper."), m)
+                require((tag in {"Sieve", "Upper"} and m.startswith("Ch6Upper.")) or
+                        (tag == "Grid" and m == "SevenVolumeWeightedAbstract"), m)
                 verify_prior_receipt(base, m, item)
                 continue
             buf = contents(base / (m + "." + label + ".log"))
@@ -154,7 +166,16 @@ def read_packet(tag):
             require(text.strip().endswith(code), m + " " + code)
             require(not re.search(r"\b(?:warning|error|PANIC|sorryAx)\b", text), m)
             if label == "replay":
-                require(re.findall(r"^replaying (\S+)", text, re.M) == [m], m)
+                group = re.fullmatch(r"VolumeGrid\.(?:Row|Slice)([0-9]{2})", m)
+                want = [m]
+                if group:
+                    k = group[1]
+                    want = ["VolumeGrid.Row" + k, "VolumeGrid.Slice" + k]
+                    require(tag == "Grid" and 1 <= int(k) <= 24, m)
+                    require(all(pack["objects"][n]["replay"] == item["replay"] for n in want),
+                            "grid log pairing " + m)
+                require(sorted(re.findall(r"^replaying (\S+)", text, re.M)) == want,
+                        "kernel coverage " + m)
     probe = contents(base / "Inspect.lean")
     require(sha(probe) == pack["inspection"], "inspection source")
     evidence = contents(base / "Inspect.log")
@@ -221,7 +242,7 @@ def rebuild(tag, packages, target):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("packet", choices=["Typical", "Scales", "Joint", "Sieve", "Upper", "SixProbability"], default="Typical", nargs="?")
+    parser.add_argument("packet", choices=["Typical", "Scales", "Joint", "Sieve", "Upper", "SixProbability", "Grid"], default="Typical", nargs="?")
     parser.add_argument("--build", action="store_true", help="rebuild sources and replay modules")
     parser.add_argument("--packages", type=Path, default=LOCK / ".lake/packages")
     opts = parser.parse_args()

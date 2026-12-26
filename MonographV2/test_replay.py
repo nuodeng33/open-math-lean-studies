@@ -110,5 +110,42 @@ class SievePacket(unittest.TestCase):
                 replay.read_packet("Sieve")
 
 
+class UpperAndVolume(unittest.TestCase):
+    def test_upper_scope(self):
+        data = replay.read_packet("Upper")[0]
+        for endpoint in (
+            "MF25.LocalConvexity.Circuits.inputs_iff_window",
+            "MF25.LocalConvexity.Circuits.first_actual",
+            "Ch6Upper.density_budgets_29_30_31",
+            "Ch6Upper.TypicalCost.published_extra_product",
+        ):
+            self.assertIn(endpoint, data["endpoints"])
+
+    def test_six_probability(self):
+        data = replay.read_packet("SixProbability")[0]
+        for name in ("sixOriginalGood_volume", "sixOriginalCovered_volume_of_chart"):
+            self.assertIn("ChapterSixVolume." + name, data["endpoints"])
+
+    def test_grid_kernels(self):
+        data = replay.read_packet("Grid")[0]
+        self.assertIn("ChapterSixVolume.finalUncovered_strict", data["endpoints"])
+        for k in range(1, 25):
+            rows = data["objects"][f"VolumeGrid.Row{k:02}"]
+            slices = data["objects"][f"VolumeGrid.Slice{k:02}"]
+            self.assertEqual(rows["replay"], slices["replay"])
+
+    def test_unpaired_grid_logs(self):
+        before = replay.read
+        data = replay.read_packet("Grid")[0]
+        data["objects"]["VolumeGrid.Slice07"]["replay"] = data["objects"]["VolumeGrid.Slice06"]["replay"]
+
+        def swapped(p):
+            return data if p == replay.HERE / "Evidence/Grid/manifest.json" else before(p)
+
+        with patch.object(replay, "read", swapped):
+            with self.assertRaisesRegex(ValueError, "grid log pairing|Slice07 replay"):
+                replay.read_packet("Grid")
+
+
 if __name__ == "__main__":
     unittest.main()

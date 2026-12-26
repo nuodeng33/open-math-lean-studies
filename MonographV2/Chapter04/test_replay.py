@@ -54,6 +54,12 @@ def main():
     reject("incorrect declaration reference", lambda: replay.audit(damaged, manifest["audits"]["Joint"]["targets"]))
     damaged = joint.replace("[propext, Classical.choice, Quot.sound]", "[propext]", 1)
     reject("incorrect axiom list", lambda: replay.audit(damaged, manifest["audits"]["Joint"]["targets"]))
+    tau = manifest["upstream"]
+    mod = next(iter(tau["modified"]))
+    alter("changed upstream commit", lambda p: p["upstream"].update(commit="0"*40))
+    alter("changed historical record", lambda p: p["historical"].update(digest="0"*64))
+    alter("changed source adaptation", lambda p: p["sources"][mod]["tau"].update(blob="0"*40))
+    alter("changed adaptation notice", lambda p: p["sources"][mod]["tau"].update(distributed="0"*64))
     alter("changed proposition index", lambda p: p.update(statements="1" * 64))
     alter("changed reading guide", lambda p: p.update(guide="1" * 64))
     print("All negative tests passed.")

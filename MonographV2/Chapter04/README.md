@@ -16,9 +16,13 @@ The [statement guide](STATEMENTS.md) links each covered claim to its checked dec
 | §4.7 | [TaylorSphereLimits](Lean/DropUnion/TaylorSphereLimits.lean) uses the three verified local inverses and the low Taylor determinants to put the sphere in each of the three degree-drop loci and their frame families. |
 | §4.7 | [DropSphere](Lean/Ch4/DropSphere.lean), [Projective](Lean/Ch4/Projective.lean) and [DropPlanes](Lean/Ch4/DropPlanes.lean) identify the family with real projective 24-space, prove that its sphere map is a covering with exactly two points in each fiber and recover every plane Π₆ + span P for P in Π₃₁ outside Π₆. |
 
-The [coverage equivalences](Lean/Ch4/Dense.lean) identify coverage by the actual limiting planes with zero joint worst error and the degree-32 boundary. The filling implications, the parity of the B degree and the exact value of the same-degree boundary remain open in this packet.
+The [fixed-target criterion](Lean/Ch4/GapCriterion.lean) characterizes a positive worst error by one exact-degree unit vector with a uniform projection deficit over all three actual limiting families. The [coverage equivalences](Lean/Ch4/Dense.lean) identify coverage by the actual limiting planes with zero joint worst error and the degree-32 boundary. The filling implications, the parity of the B degree and the exact value of the same-degree boundary remain open in this packet.
 
 The finite-sampling statements work over the mathematical real numbers. They give an existence proof for a finite partition using polynomial roots. They make no computability assumption on arbitrary real inputs.
+
+## Coefficients for the filling test
+
+The [prime-field coefficient sequence](Lean/TauCeti/AlgebraicTopology/Singular/Coefficients/PrimeField.lean) identifies the kernel of reduction in singular homology. [Primitive](Lean/Ch4/Primitive.lean) shows that a degree-24 integral class detected by an additive map to the integers with value one survives reduction modulo two. [GenericB](Lean/Ch4/GenericB.lean) identifies odd generic degree with odd cardinality of the actual complex and real ordered fibers off one rational hypersurface. The application to the particular Stiefel fiber and the final compact-space implication are separate steps.
 
 ## What the two B estimates measure
 
@@ -28,11 +32,17 @@ For the uniform estimate, the residual first corrects row 15 of the degree-20 po
 
 ## Sources and evidence
 
-The [manifest](Evidence/manifest.json) records 434 sources. The packet includes 275 local sources. The other 159 come from the repository, with 89 under [Monograph/Legacy4371](../../Monograph/Legacy4371) and 70 under [StructureCompetition/Lean](../../StructureCompetition/Lean).
+The [manifest](Evidence/manifest.json) records 527 sources. The packet includes 364 local sources. The other 163 come from the repository, with 93 under [Monograph/Legacy4371](../../Monograph/Legacy4371) and 70 under [StructureCompetition/Lean](../../StructureCompetition/Lean).
 
-64 modules carry new strict elaboration and independent kernel records. The other 370 entries identify reused dependencies and exact source restorations. Following the refactor of the smooth matrix inverse, six already checked modules retained identical sources, objects and direct dependency artifacts. The combined audit checks their declarations in the updated environment. A reused binary is linked to its source through the recorded hash. Binary identity across platforms is not required for a clean rebuild. Empty elaboration transcripts indicate successful silent Lean invocations. The corresponding exit codes and the separate kernel transcripts are recorded in the manifest.
+96 modules carry new strict elaboration and independent kernel records. The other 431 entries identify reused dependencies and exact source restorations. Following the refactor of the smooth matrix inverse, six already checked modules retained identical sources, objects and direct dependency artifacts. The combined audit checks their declarations in the updated environment. A reused binary is linked to its source through the recorded hash. Binary identity across platforms is not required for a clean rebuild. Empty elaboration transcripts indicate successful silent Lean invocations. The corresponding exit codes and the separate kernel transcripts are recorded in the manifest.
 
-The declaration audits include [the quotient basis](Evidence/Basis.lean), [the joint-closure lemmas](Evidence/Links.lean), [the finite tests](Evidence/RealTests.lean), [joint density](Evidence/Joint.lean), [Laurent coefficients and Taylor limits](Evidence/LaurentTaylor.lean), [B data and recovery](Evidence/BData.lean) and [the coefficient estimates and coverage](Evidence/Affine.lean). They cover 1741 declarations across 110 modules, with 1273 theorem constants including generated declarations. A separate import-only module is audited to have zero declarations. Each dependency list is compared with the matching printed axiom report. Permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+The declaration audits include [the quotient basis](Evidence/Basis.lean), [the joint-closure lemmas](Evidence/Links.lean), [the finite tests](Evidence/RealTests.lean), [joint density](Evidence/Joint.lean), [Laurent coefficients and Taylor limits](Evidence/LaurentTaylor.lean), [B data and recovery](Evidence/BData.lean) and [the coefficient estimates and coverage](Evidence/Affine.lean). They cover 2906 declarations across 148 modules, with 2330 theorem constants including generated declarations. A separate import-only module is audited to have zero declarations. Each dependency list is compared with the matching printed axiom report. Permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
+The supporting audits cover [the coefficient modules](Evidence/TauCoefficient.lean), [the primitive-class argument](Evidence/Primitive.lean), [the ordinary B count](Evidence/Generic.lean) and [the fixed-target criterion](Evidence/Gap.lean).
+
+## Historical and third-party inputs
+
+The packet includes 60 modules from [Tau Ceti](Lean/TauCeti/NOTICE.md). The license, upstream source identities and compatibility changes are checked by the reproduction script. For 40 restored modules the [prior records](Evidence/historical.json) include both saved transcripts and matching SHA-256 records for source, object, elaboration and replay. These checks preserve the original four-line records or the paired elaboration and replay receipts. The remaining reused entries are indexed by source and object, with separate links for the repository dependencies. A clean rebuild needs no binary artifacts from this packet.
 
 ## Verification
 
@@ -52,3 +62,5 @@ python -B replay.py --build
 Use `--packages` for another directory containing the same dependency checkouts. When this packet is kept separately, pass `--repository` with the root of a matching repository. The build stages the source graph in a temporary directory, checks the strict Lean options, runs the declaration audits and replays project modules individually using `leanchecker -v`.
 
 The rebuild verifies the declaration-free import file during the audit. Each remaining module is replayed by its full name. This avoids submitting entire large libraries to one checker process.
+
+If you have the first-edition TeX source, add `--chapter-source path/to/chapter-04.tex` to verify the exact chapter used for the line references. The check normalizes line endings.

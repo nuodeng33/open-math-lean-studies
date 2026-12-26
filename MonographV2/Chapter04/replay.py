@@ -11,6 +11,7 @@ import re
 import subprocess
 import tempfile
 from graphlib import TopologicalSorter
+from proof_history import proof_input, check_history
 
 HERE = Path(__file__).resolve().parent
 LEAN = "6be762c4573d467cf3159beda61a8e74cc269a36"
@@ -95,6 +96,7 @@ def load_packet(root):
             return
         row = pack["sources"][m]
         src = data(bases[row["base"]] / module_path(m))
+        src = proof_input(m, src, row)
         require(digest(src) == row["sha256"], f"{m} source hash")
         imports = list(dict.fromkeys(IMPORT.findall(src.decode("utf8"))))
         deps[m] = [d for d in imports if d.split(".")[0] not in EXTERNAL]
@@ -163,12 +165,13 @@ def load_packet(root):
             audited.add((entry["module"], entry["name"]))
         inspected.update(item["targets"])
     require(set(pack["local_replays"]) <= inspected, "missing declaration audit")
+    check_history(HERE, pack, validate_output)
     require(digest(data(HERE / "STATEMENTS.md")) == pack["guide"], "statement guide")
     index_raw = data(evidence / "statements.json")
     require(digest(index_raw) == pack["statements"], "statement index")
     index = json.loads(index_raw)
     require(index["edition"] == "10.5281/zenodo.25578336", "book edition")
-    require(re.fullmatch("[a-f0-9]{64}", index["chapter04_tex"]), "book source digest")
+    require(index["chapter04_tex"] == "e6534982389a7d7216a826bd47c714dd56e9fe3bda334c24cff76499ad6a898c", "book source digest")
     for claim in index["rows"]:
         first, last = claim["lines"]
         require(1 <= first <= last <= 488 and claim["declarations"], claim["claim"])
@@ -251,6 +254,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repository", type=Path, default=HERE.parent.parent)
     parser.add_argument("--build", action="store_true")
+    parser.add_argument("--chapter-source", type=Path, help="compare the first edition chapter-04.tex")
     parser.add_argument("--packages", type=Path)
     args = parser.parse_args()
     root = args.repository.resolve()
@@ -258,6 +262,10 @@ def main():
     total = sum(c[0] for v in pack["audits"].values() for c in v["counts"].values())
     print(f"Verified {len(order)} sources, {len(pack['local_replays'])} local kernel records "
           f"and {total} declaration reports.")
+    if args.chapter_source:
+        edition = read(HERE / "Evidence" / "statements.json")
+        require(digest(data(args.chapter_source)) == edition["chapter04_tex"], "book source mismatch")
+        print("Verified the published Chapter 4 source used for the line references.")
     if args.build:
         packages = args.packages or root / "StructureCompetition/Lean/.lake/packages"
         with tempfile.TemporaryDirectory(prefix="chapter04-") as td:

@@ -8,7 +8,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | --- | --- |
 | [3 · Finite fields](Finite/README.md) | Systems 000, 010, 220, 235 and 272 over the field of 31 elements, each using its original generators |
 | [3 · Quadratic displacement](Shift/README.md) | The two implications from the eleven normalized residue equations in Section 3.7 |
-| [4 · Joint density](Chapter04/STATEMENTS.md) | Real chart closures and worst errors, quotient bases, B and C degeneracies, Euclidean bounds, Taylor limits and the projective double cover |
+| [4 · Joint density](Chapter04/STATEMENTS.md) | Real chart closures and worst errors, quotient bases, B and C degeneracies, Euclidean bounds, Taylor limits, the projective double cover and the generic parity criterion |
 | [5 · Joint rank](Chapter05/JointRank/README.md) | Transfer from the schedule certificate to the full derivative rank of the corresponding circuit |
 | [5 · Unrestricted real boundary](Chapter05/Rolling/README.md) | The second term, its reciprocal remainder and sequential preparation, with the original verification records |
 | [6 · Typical costs](Lean/Ch6Upper/TypicalCostActual.lean) | Proposition 6.2 and the exact endpoints in Proposition 6.7 |
@@ -16,6 +16,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [6 · Degree tables](Lean/Ch6Upper/PublishedSpectra.lean) | Exact constructions, open images and the density costs at degrees 29, 30 and 31 |
 | [6 · Local convexity](Lean/Ch6Upper/LocalClassification.lean) | First equivalence for the full program image and the remaining upper bound for the second test |
 | [6 · Volume at degree 32](Lean/SixFreeProbability.lean) | Probability of the explicit sufficient region in the 31-coordinate cube, with the circuit inclusion still to prove |
+| [6 · Volume at degree 44](Lean/SevenVolumeTotalSplit.lean) | The full grid of integer loss terms and their weighted rational sum |
 | [6 · Weighted boxes](Lean/WeightedBoxes.lean) | Exact invariance of the proportion of computable centered monic polynomials under positive weighted dilation |
 | [6 · Simultaneous constraints](Lean/JointBoxResidual.lean) | Rectangular fixed points, a simultaneous residual equation and the normalized six-product consumer |
 
@@ -95,3 +96,9 @@ The [Upper manifest](Evidence/Upper/manifest.json) pins 411 sources, including t
 [SixMomentAssembly](Lean/SixMomentAssembly.lean) integrates the distribution of the maximum over the 24 retained coordinates. It bounds the probability of the exceptional event by a number strictly below 25,961 / 1,000,000,000. [SixFreeProbability](Lean/SixFreeProbability.lean) accounts for the null hyperplane and restores the four free coefficients. The exact region `sixOriginalGood` occupies more than 99.997403% of the unit cube for coefficients of degrees 0 through 30. Converting that measure into coverage by programs still requires `sixOriginalGood ∩ sixOriginalCube ⊆ sixOriginalCovered`. This hypothesis is explicit in `sixOriginalCovered_volume_of_chart`.
 
 The [evidence](Evidence/SixProbability/manifest.json) contains the strict elaboration and fresh kernel logs for all 16 modules, an audit of 263 declarations and 33 named reports. Run `python -B MonographV2/replay.py SixProbability --build` to rebuild the dependency closure.
+
+## Chapter 6 · The seven-product loss grid
+
+The [individual entries](Lean/VolumeGrid) evaluate the integer integration in Section 6.4 with 24 intervals in each of the first two coordinates, 288 in the third and denominator 2^36 for the rounded lower bounds. For each pair of indices the computation includes all 288 cells. The 24 slice totals give the [weighted loss](Lean/SevenVolumeTotalSplit.lean) of 3,946,762,319,226,112,845,519. After the prescribed normalization, the rational expression is strictly below 17,278 / 1,000,000. The geometric interpretation still needs the conditional measure estimates and all eleven chart certificates.
+
+The [audit](Evidence/Grid/manifest.json) covers 1,312 declarations in 57 modules. Each pair of row and slice files has one independent kernel log naming both modules. Eight other modules have individual kernel logs. For `SevenVolumeWeightedAbstract`, the local source and main object match the archived four-digest receipt and the local elaboration log is included. The original kernel log is known by digest. Run `python -B MonographV2/replay.py Grid --build` for a fresh build.
