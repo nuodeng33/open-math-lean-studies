@@ -5,6 +5,7 @@ The [index](Index.json) identifies each build and its precise theorem statements
 | Run | Total modules | New audit scope | Declarations | Theorems | Endpoints |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [wiring](Receipts/wiring.b64) | 226 | 124 | 4001 | 2978 | 4 |
+| [limits](Receipts/limits.b64) | 756 | 126 | 4008 | 2984 | 9 |
 
 Run from the repository root. The extraction command writes the original Lean probes, logs and digests to a new directory.
 

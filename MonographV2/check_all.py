@@ -16,6 +16,13 @@ def main():
         for script in (["replay.py", "test_replay.py"] if args.test else ["replay.py"]):
             print(f"Running {(path / script).relative_to(ROOT)}", flush=True)
             subprocess.run([sys.executable, "-B", str(path / script)], cwd=path, check=True)
+    links = ROOT / "LinkedEnds"
+    print("Checking original-equation input maps for systems 177 and 193", flush=True)
+    for case in ("177", "193"):
+        subprocess.run([sys.executable, "-B", str(links / "jobs.py"), "--case", case],
+                       cwd=links, check=True)
+    if args.test:
+        subprocess.run([sys.executable, "-B", str(links / "test_jobs.py")], cwd=links, check=True)
     finitejobs = ROOT / "FiniteJobs"
     print("Checking Chapter 3 candidate inputs", flush=True)
     subprocess.run([sys.executable, "-B", str(finitejobs / "jobs.py")], cwd=ROOT, check=True)
