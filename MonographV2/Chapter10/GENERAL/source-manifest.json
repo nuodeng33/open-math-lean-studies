@@ -1,0 +1,3476 @@
+{
+  "lean": "leanprover/lean4:v4.37.1",
+  "lean_commit": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "mathlib_commit": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "roots": [
+    "GeneralRawFinal",
+    "GeneralRawRobustFinal",
+    "GeneralSectionEight"
+  ],
+  "author_environment_object_hashes_only": true,
+  "project_sources": 147,
+  "external_direct_imports": 26,
+  "build_order": [
+    "SignBudget.Model",
+    "Component",
+    "ErrorConsumer",
+    "FinalConsumer",
+    "Additional",
+    "SignBudget.CompilerCore",
+    "RawCompiler",
+    "RawMain",
+    "FullDegree",
+    "GateDegree",
+    "ScaleGauge",
+    "RawGauge",
+    "GaugeHomeo",
+    "FreeNormalized",
+    "OperandSwap",
+    "DifferenceCoord",
+    "SignSheet",
+    "FiniteChart",
+    "ActualSheet",
+    "FiniteCells",
+    "GoodCellConsumer",
+    "SheetNonempty",
+    "SheetTransfer",
+    "GeneralQuadratic",
+    "GeneralFlag",
+    "GeneralSlice",
+    "QuadraticJacobian",
+    "PerturbedJacobian",
+    "ActualPerturbation",
+    "ThinComplement",
+    "RegularLevelCover",
+    "RealPolynomialDerivative",
+    "RankBridge",
+    "RegularCollinearity",
+    "GraphCover",
+    "ScalarGraph",
+    "PairScalarCover",
+    "AffineFamily",
+    "ZeroCover",
+    "TrueFlagFamily",
+    "DependenceCover",
+    "FlagSmooth",
+    "ActualDependence",
+    "FourthExclusion",
+    "GateUnion",
+    "ExcludedSheetConsumer",
+    "RecursiveFlag",
+    "RecursiveFlagDegree",
+    "RecursiveFlagPivot",
+    "RawCanonicalBasis",
+    "ActualCanonical",
+    "RawBasisSpan",
+    "ActualCanonicalRows",
+    "ActualFormulaThree",
+    "ActualCentering",
+    "ActualCenterFinal",
+    "ActualCanonicalFlags",
+    "CenterQuartic",
+    "TriangularRowInverse",
+    "ActualRowInverse",
+    "CenteredData",
+    "CenteredRegister",
+    "CenteredCompiler",
+    "CenteredExtract",
+    "CenteredRoundtrip",
+    "CenteredSmooth",
+    "PackedCentered",
+    "CenteredAgree",
+    "SlotSplit",
+    "CenteredAmbient",
+    "AmbientExtract",
+    "GateSlotSplit",
+    "FourthTransport",
+    "RecursiveDependence",
+    "HigherTransport",
+    "HigherRecovery",
+    "CanonicalSpace",
+    "EquationSeven",
+    "DivisionRec",
+    "SquareRootRec",
+    "DescentStep",
+    "GlobalDescent",
+    "RecoverFlags",
+    "RecoveredU",
+    "HigherGate",
+    "HigherData",
+    "HigherContinuity",
+    "LowGate3",
+    "LowGate4",
+    "FourBinomial",
+    "FourQuadratic",
+    "FourChartProduct",
+    "FourChartRoot",
+    "FourChartOpen",
+    "LowSections",
+    "LowReplacement",
+    "ReplaceFlag",
+    "HigherAlternative",
+    "FourRootNear",
+    "FourChartNear",
+    "LowOpen",
+    "LowCandidate",
+    "CommonCandidates",
+    "RecoveredTables",
+    "CenteredOn",
+    "CenteredLocal",
+    "CenteredSection",
+    "RawOutputNorm",
+    "RelativeSection",
+    "RawLocalSection",
+    "ActualBadCells",
+    "OneGate",
+    "OneGateSection",
+    "LowGateAlgebra",
+    "TwoGateSection",
+    "LowGateMain",
+    "AllBudgetConsumer",
+    "ActualGoodGuard",
+    "GateVector",
+    "ActualExclusionBridge",
+    "ActualSignGuards",
+    "RawGuardFinal",
+    "GeneralRawFinal",
+    "GeneralRawRobustFinal",
+    "FixedComponent",
+    "SignBudget.AsymRoots",
+    "SignBudget.Composition",
+    "SignBudget.AsymCircuit",
+    "SignBudget.Asymmetric",
+    "SignBudget.AsymExplicit",
+    "SignBudget.Amplifier",
+    "SignBudget.Gap",
+    "SignBudget.LagState",
+    "SignBudget.LagTrigger",
+    "SignBudget.LagDecay",
+    "SignBudget.LagRead",
+    "SignBudget.LagCircuit",
+    "SignBudget.LagInverse",
+    "SignBudget.LagNormalize",
+    "SignBudget.LaggedGap",
+    "SignBudget.Concrete",
+    "SignCompetition.CircuitCore",
+    "SignCompetition.Routes",
+    "SignCompetition.Margins",
+    "Certificates",
+    "StrictBudget",
+    "GeneralSectionEight"
+  ],
+  "modules": [
+    {
+      "module": "SignBudget.Model",
+      "source": "SignBudget/Model.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "2024e20ddfa26f42bd23732e0f179161b12ee7408e99b2b8bdce12d33ab38b29",
+      "source_bytes": 4383,
+      "object_sha256": "2f4a6f9d03ec94d1fa5415ca5fda8ec217f602a22993a0fd9ec260a48c2954b6",
+      "object_bytes": 68456,
+      "imports": [
+        "Init",
+        "Mathlib.Algebra.Polynomial.Taylor",
+        "Mathlib.Algebra.Polynomial.RingDivision",
+        "Mathlib.RingTheory.Polynomial.Basic",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Tactic"
+      ],
+      "objects": {
+        "Model.olean.server": {
+          "sha256": "e94dbe3dd63ea1aca2f8f1f987d726604164c25854ed4ca385c1d9019f4cc7f8",
+          "bytes": 7096
+        },
+        "Model.olean.private": {
+          "sha256": "c754c4d773ec153d6d1e52c43413a5961beb78bfd0817ed894da65c8c9f1f6c4",
+          "bytes": 108752
+        },
+        "Model.ir": {
+          "sha256": "548299984ce81b11581f914d8f447c317d0b50bf2eac8e0b8fa3191c9859af34",
+          "bytes": 4576
+        },
+        "Model.olean": {
+          "sha256": "2f4a6f9d03ec94d1fa5415ca5fda8ec217f602a22993a0fd9ec260a48c2954b6",
+          "bytes": 68456
+        }
+      }
+    },
+    {
+      "module": "Component",
+      "source": "Component.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "67d3de71a50dabe2bb36feeb239cdbd82eb6d64f6cabc48d8ed1b63cc9813fa9",
+      "source_bytes": 6049,
+      "object_sha256": "5b9a1873ce7310bf459ad2b71ac69784261d7ee66a7ca1599fbb304c3ad2c171",
+      "object_bytes": 250576,
+      "imports": [
+        "Init",
+        "SignBudget.Model",
+        "Mathlib.Topology.Connected.Basic",
+        "Mathlib.Topology.MetricSpace.Pseudo.Pi"
+      ],
+      "objects": {
+        "Component.olean": {
+          "sha256": "5b9a1873ce7310bf459ad2b71ac69784261d7ee66a7ca1599fbb304c3ad2c171",
+          "bytes": 250576
+        }
+      }
+    },
+    {
+      "module": "ErrorConsumer",
+      "source": "ErrorConsumer.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "366ec3c608cd3c75e2f1457b2144b016f908ada3621f292847defc37d3280924",
+      "source_bytes": 8836,
+      "object_sha256": "9712a3b085d6764adbbf85571895ab7dff74c3ef47056808b9217f65393327c7",
+      "object_bytes": 396576,
+      "imports": [
+        "Init",
+        "Component"
+      ],
+      "objects": {
+        "ErrorConsumer.olean": {
+          "sha256": "9712a3b085d6764adbbf85571895ab7dff74c3ef47056808b9217f65393327c7",
+          "bytes": 396576
+        }
+      }
+    },
+    {
+      "module": "FinalConsumer",
+      "source": "FinalConsumer.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "1465dd414509b7cccac08d27fad36df505c0bfa42863df25d2267a7680370280",
+      "source_bytes": 5661,
+      "object_sha256": "66bc1a10ae1aae7bfec9200bfa899ecc4c1a461af5cf7351a5d1bf94079ff487",
+      "object_bytes": 295576,
+      "imports": [
+        "Init",
+        "ErrorConsumer",
+        "Mathlib.Topology.Connected.PathConnected"
+      ],
+      "objects": {
+        "FinalConsumer.olean": {
+          "sha256": "66bc1a10ae1aae7bfec9200bfa899ecc4c1a461af5cf7351a5d1bf94079ff487",
+          "bytes": 295576
+        }
+      }
+    },
+    {
+      "module": "Additional",
+      "source": "Additional.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "fe523ab388a8036988f61bc9dd94bc4a331547511243d01c97c6faa591946935",
+      "source_bytes": 4185,
+      "object_sha256": "7c6d3b644b0d84bcfa8580d5bdd29efbfbb2d361481f31fa5d8687c85c6e649d",
+      "object_bytes": 146496,
+      "imports": [
+        "Init",
+        "FinalConsumer"
+      ],
+      "objects": {
+        "Additional.olean": {
+          "sha256": "7c6d3b644b0d84bcfa8580d5bdd29efbfbb2d361481f31fa5d8687c85c6e649d",
+          "bytes": 146496
+        }
+      }
+    },
+    {
+      "module": "SignBudget.CompilerCore",
+      "source": "SignBudget/CompilerCore.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "33430ae29bbd09810ee0d9bf121de1f3c2d04b0fd726ffc59b753aabcc60281d",
+      "source_bytes": 6977,
+      "object_sha256": "7152a33efdce11ccc31d2152c8378a48b3a493fc51dd659d093ff4ed36d89a77",
+      "object_bytes": 130632,
+      "imports": [
+        "Init",
+        "SignBudget.Model"
+      ],
+      "objects": {
+        "CompilerCore.olean.private": {
+          "sha256": "bb5e7760e331f165b365ca9b1f66149ff731509c990bad7b4b7cf49596e37e75",
+          "bytes": 301616
+        },
+        "CompilerCore.olean.server": {
+          "sha256": "2018f9419c90ee77d6d09ce4e99105dfdfb99d2de820ee8818ae41bd42a4b81e",
+          "bytes": 6416
+        },
+        "CompilerCore.olean": {
+          "sha256": "7152a33efdce11ccc31d2152c8378a48b3a493fc51dd659d093ff4ed36d89a77",
+          "bytes": 130632
+        },
+        "CompilerCore.ir": {
+          "sha256": "28ebb8cd449e86ab916efd31fd562a50c9937638c842a4931ae25438d1f7ef41",
+          "bytes": 23816
+        }
+      }
+    },
+    {
+      "module": "RawCompiler",
+      "source": "RawCompiler.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "115945a420f43f116c9cba2732c5e1b5c77e813bd83aab6cd7a55027b5ef7293",
+      "source_bytes": 7667,
+      "object_sha256": "f6b922a0357ec90afc4783b1234bf784ff9c48eda74ce3bdbae8cd1d3618a0bf",
+      "object_bytes": 351816,
+      "imports": [
+        "Init",
+        "Additional",
+        "SignBudget.CompilerCore"
+      ],
+      "objects": {
+        "RawCompiler.olean": {
+          "sha256": "f6b922a0357ec90afc4783b1234bf784ff9c48eda74ce3bdbae8cd1d3618a0bf",
+          "bytes": 351816
+        }
+      }
+    },
+    {
+      "module": "RawMain",
+      "source": "RawMain.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "a6b1fad0290ccdd0837167af5a2c6bf017ad8805d917d499205a9d83239a94ca",
+      "source_bytes": 3331,
+      "object_sha256": "b6ab3e9304d76192e2fd08313d5e13e818a2daa0720077e14157a5fc86d40669",
+      "object_bytes": 64904,
+      "imports": [
+        "Init",
+        "RawCompiler"
+      ],
+      "objects": {
+        "RawMain.olean": {
+          "sha256": "b6ab3e9304d76192e2fd08313d5e13e818a2daa0720077e14157a5fc86d40669",
+          "bytes": 64904
+        }
+      }
+    },
+    {
+      "module": "FullDegree",
+      "source": "FullDegree.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "be9ba4b04e20d42f97062cbe2e5eb1e8b903d1d3aa0a10a6f80de5e0d4252f43",
+      "source_bytes": 4719,
+      "object_sha256": "7cf3e60afa6da2dd835cf80a0c1c545570b296423911e4d34076f847a174b5d7",
+      "object_bytes": 249544,
+      "imports": [
+        "Init",
+        "RawMain",
+        "Mathlib.Order.Interval.Set.Infinite"
+      ],
+      "objects": {
+        "FullDegree.olean": {
+          "sha256": "7cf3e60afa6da2dd835cf80a0c1c545570b296423911e4d34076f847a174b5d7",
+          "bytes": 249544
+        }
+      }
+    },
+    {
+      "module": "GateDegree",
+      "source": "GateDegree.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "9572e8bfdccbfd45087cb962481ecd2cb6bdc2de01588333ca8a23be750ec1e6",
+      "source_bytes": 5760,
+      "object_sha256": "83c3ae5347b4be335c7bedc72e4aea973ea16bf0ae90bb1cdcb288c3912c54fb",
+      "object_bytes": 272920,
+      "imports": [
+        "Init",
+        "FullDegree"
+      ],
+      "objects": {
+        "GateDegree.olean": {
+          "sha256": "83c3ae5347b4be335c7bedc72e4aea973ea16bf0ae90bb1cdcb288c3912c54fb",
+          "bytes": 272920
+        }
+      }
+    },
+    {
+      "module": "ScaleGauge",
+      "source": "ScaleGauge.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "46ace4dd46a7e86a997636176c893a0a3dee3ce1987ca9e3b0c5df8182e3e759",
+      "source_bytes": 6183,
+      "object_sha256": "6a329ad46718e639c3ab8486a360d47b4621775a98cae6f51d1bc5692c211056",
+      "object_bytes": 570904,
+      "imports": [
+        "Init",
+        "GateDegree"
+      ],
+      "objects": {
+        "ScaleGauge.olean": {
+          "sha256": "6a329ad46718e639c3ab8486a360d47b4621775a98cae6f51d1bc5692c211056",
+          "bytes": 570904
+        }
+      }
+    },
+    {
+      "module": "RawGauge",
+      "source": "RawGauge.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "5819ebeb82571aac0a1b1f4d852ca1a717f7f1eee8098692640420e377dbd9b6",
+      "source_bytes": 6154,
+      "object_sha256": "85f65f8216a1df475530fe9f440b4efe1c1c017d88447a28f09365f425dd4b5c",
+      "object_bytes": 285704,
+      "imports": [
+        "Init",
+        "ScaleGauge"
+      ],
+      "objects": {
+        "RawGauge.olean": {
+          "sha256": "85f65f8216a1df475530fe9f440b4efe1c1c017d88447a28f09365f425dd4b5c",
+          "bytes": 285704
+        }
+      }
+    },
+    {
+      "module": "GaugeHomeo",
+      "source": "GaugeHomeo.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "47f679ea4fb65e1db89238f7ed3a949a627fe9d02e1cd3bffe396168d6a486d3",
+      "source_bytes": 5971,
+      "object_sha256": "c5f6ffbfcb0d0160af1dccd19d659f317690513f43b3ef850f3a66862334e0bc",
+      "object_bytes": 274840,
+      "imports": [
+        "Init",
+        "RawGauge"
+      ],
+      "objects": {
+        "GaugeHomeo.olean": {
+          "sha256": "c5f6ffbfcb0d0160af1dccd19d659f317690513f43b3ef850f3a66862334e0bc",
+          "bytes": 274840
+        }
+      }
+    },
+    {
+      "module": "FreeNormalized",
+      "source": "FreeNormalized.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "5e220f59871141bb96ef93f30c55beabf8c667d4a28fc2542a243b64a4a730d9",
+      "source_bytes": 5765,
+      "object_sha256": "a78ff65c36362bfa5ef978be300552f9bd0c6393fed20be33b8ec5ede3962a09",
+      "object_bytes": 399072,
+      "imports": [
+        "Init",
+        "GaugeHomeo"
+      ],
+      "objects": {
+        "FreeNormalized.olean": {
+          "sha256": "a78ff65c36362bfa5ef978be300552f9bd0c6393fed20be33b8ec5ede3962a09",
+          "bytes": 399072
+        }
+      }
+    },
+    {
+      "module": "OperandSwap",
+      "source": "OperandSwap.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "bd4cc3fbedd393d0116cb5cafd1c51203654812c7cc9b1457456b5d97eec3a58",
+      "source_bytes": 6203,
+      "object_sha256": "3c8f072f070424e3ed93407f81c69322aa98e58ff4cc69556c6e749490ab2ae3",
+      "object_bytes": 458816,
+      "imports": [
+        "Init",
+        "FreeNormalized"
+      ],
+      "objects": {
+        "OperandSwap.olean": {
+          "sha256": "3c8f072f070424e3ed93407f81c69322aa98e58ff4cc69556c6e749490ab2ae3",
+          "bytes": 458816
+        }
+      }
+    },
+    {
+      "module": "DifferenceCoord",
+      "source": "DifferenceCoord.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "281f326452becd957e3b69aef341cb97ef0dfa7b444b87fe1b7cc908e5a539fd",
+      "source_bytes": 2847,
+      "object_sha256": "c582201a056e6cefb4f3906306e3a6d135d56b3317ae713a9f9345e34ea1138a",
+      "object_bytes": 192624,
+      "imports": [
+        "Init",
+        "OperandSwap"
+      ],
+      "objects": {
+        "DifferenceCoord.olean": {
+          "sha256": "c582201a056e6cefb4f3906306e3a6d135d56b3317ae713a9f9345e34ea1138a",
+          "bytes": 192624
+        }
+      }
+    },
+    {
+      "module": "SignSheet",
+      "source": "SignSheet.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "74e8bc2a70a9dc8e5941d49b9801e8d6ccd591b16f635a625d9e683ab5d7f134",
+      "source_bytes": 6028,
+      "object_sha256": "63a437a6029848de3af34611e537f6aaa89e45f38bfab0cf8b9ecb00822c8781",
+      "object_bytes": 292696,
+      "imports": [
+        "Init",
+        "DifferenceCoord"
+      ],
+      "objects": {
+        "SignSheet.olean": {
+          "sha256": "63a437a6029848de3af34611e537f6aaa89e45f38bfab0cf8b9ecb00822c8781",
+          "bytes": 292696
+        }
+      }
+    },
+    {
+      "module": "FiniteChart",
+      "source": "FiniteChart.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "6fcf6db8a235a8b9cc21c1c443b9ffd9af70d86eeda17ae86f6a1eafc6a26f0a",
+      "source_bytes": 6988,
+      "object_sha256": "533a0a5587a9a508bd16555e74873c13ceb44b58a61538f5f3dc1106d7a19dbc",
+      "object_bytes": 348136,
+      "imports": [
+        "Init",
+        "SignSheet"
+      ],
+      "objects": {
+        "FiniteChart.olean": {
+          "sha256": "533a0a5587a9a508bd16555e74873c13ceb44b58a61538f5f3dc1106d7a19dbc",
+          "bytes": 348136
+        }
+      }
+    },
+    {
+      "module": "ActualSheet",
+      "source": "ActualSheet.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "ebc02f1db04b06a5b6efcfa6274888436163b3968fd5b737ebf42cec84c41251",
+      "source_bytes": 3892,
+      "object_sha256": "2a25494d23f0b50c1b32ac3b4993bff335c2d0c8ab3d49fad964e970a5a3e37e",
+      "object_bytes": 193544,
+      "imports": [
+        "Init",
+        "FiniteChart"
+      ],
+      "objects": {
+        "ActualSheet.olean": {
+          "sha256": "2a25494d23f0b50c1b32ac3b4993bff335c2d0c8ab3d49fad964e970a5a3e37e",
+          "bytes": 193544
+        }
+      }
+    },
+    {
+      "module": "FiniteCells",
+      "source": "FiniteCells.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "06b5099b0ec6decbab61b8544920723ed7c9450fc0221336455a263d6e9eea4e",
+      "source_bytes": 2826,
+      "object_sha256": "b120b2b51659c3312da572ffd42cc167f7f165938a82567c74941da95078df16",
+      "object_bytes": 162464,
+      "imports": [
+        "Init",
+        "ActualSheet"
+      ],
+      "objects": {
+        "FiniteCells.olean": {
+          "sha256": "b120b2b51659c3312da572ffd42cc167f7f165938a82567c74941da95078df16",
+          "bytes": 162464
+        }
+      }
+    },
+    {
+      "module": "GoodCellConsumer",
+      "source": "GoodCellConsumer.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "3e2240d6ea6b7e740f7096a54d0f37c90651874788ddeb94cdbd3ae2cf980ad5",
+      "source_bytes": 2728,
+      "object_sha256": "116f2e47bac096a07eb243d2a04aa043fc117a01eb31b6ef80819ec77e88a3d0",
+      "object_bytes": 53976,
+      "imports": [
+        "Init",
+        "FiniteCells",
+        "RawMain"
+      ],
+      "objects": {
+        "GoodCellConsumer.olean": {
+          "sha256": "116f2e47bac096a07eb243d2a04aa043fc117a01eb31b6ef80819ec77e88a3d0",
+          "bytes": 53976
+        }
+      }
+    },
+    {
+      "module": "SheetNonempty",
+      "source": "SheetNonempty.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "d3a0c85b80ed13907675b8d87a09a1568c084b1d96116892d75aee0616ce013d",
+      "source_bytes": 1368,
+      "object_sha256": "d0fc69773970ec5aafa8b907c452aed98e905b4331bbb8a489d77c7393186e3a",
+      "object_bytes": 49824,
+      "imports": [
+        "Init",
+        "GoodCellConsumer"
+      ],
+      "objects": {
+        "SheetNonempty.olean": {
+          "sha256": "d0fc69773970ec5aafa8b907c452aed98e905b4331bbb8a489d77c7393186e3a",
+          "bytes": 49824
+        }
+      }
+    },
+    {
+      "module": "SheetTransfer",
+      "source": "SheetTransfer.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "f3681a81ee6e0aae9b017d823af2745fd0b45883966c23c6279072cc88543c0c",
+      "source_bytes": 3230,
+      "object_sha256": "b7b6b1aeb63e2e9b843f93c4ba3b129cc3a616a0602ef30656d66cc4864d044b",
+      "object_bytes": 99384,
+      "imports": [
+        "Init",
+        "SheetNonempty"
+      ],
+      "objects": {
+        "SheetTransfer.olean": {
+          "sha256": "b7b6b1aeb63e2e9b843f93c4ba3b129cc3a616a0602ef30656d66cc4864d044b",
+          "bytes": 99384
+        }
+      }
+    },
+    {
+      "module": "GeneralQuadratic",
+      "source": "GeneralQuadratic.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "e493d42c5831963dc86efa6bede53b257ae44da801f1644350e3757a10cc4681",
+      "source_bytes": 4559,
+      "object_sha256": "ccd3938a1f508396918df1bff2d6b0b6f5841e1669bf11c7667c0727b779ca1a",
+      "object_bytes": 537048,
+      "imports": [
+        "Init",
+        "Mathlib.Algebra.Polynomial.Coeff",
+        "Mathlib.Algebra.Polynomial.Degree.Operations",
+        "Mathlib.Algebra.Polynomial.Degree.Lemmas",
+        "Mathlib.Tactic"
+      ],
+      "objects": {
+        "GeneralQuadratic.olean": {
+          "sha256": "ccd3938a1f508396918df1bff2d6b0b6f5841e1669bf11c7667c0727b779ca1a",
+          "bytes": 537048
+        }
+      }
+    },
+    {
+      "module": "GeneralFlag",
+      "source": "GeneralFlag.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "fd5a08a499ab42dc2121438b710f954541165df6079fd2cf594b8bc2f86c5017",
+      "source_bytes": 4811,
+      "object_sha256": "592ff1feaed8b2763ffc5cc85c00e6e651dd0c1b310e5ab63fe71495d78a73c2",
+      "object_bytes": 350824,
+      "imports": [
+        "Init",
+        "GeneralQuadratic"
+      ],
+      "objects": {
+        "GeneralFlag.olean": {
+          "sha256": "592ff1feaed8b2763ffc5cc85c00e6e651dd0c1b310e5ab63fe71495d78a73c2",
+          "bytes": 350824
+        }
+      }
+    },
+    {
+      "module": "GeneralSlice",
+      "source": "GeneralSlice.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "2388e0d09c665d456bd96762d9ce85a9a0c292849dff669f1a97c1e691c82caf",
+      "source_bytes": 2579,
+      "object_sha256": "41e7b8ea718536cbd74c3075071533aabcee5f56c819fdb16b16c0b55db7630e",
+      "object_bytes": 462832,
+      "imports": [
+        "Init",
+        "GeneralFlag"
+      ],
+      "objects": {
+        "GeneralSlice.olean": {
+          "sha256": "41e7b8ea718536cbd74c3075071533aabcee5f56c819fdb16b16c0b55db7630e",
+          "bytes": 462832
+        }
+      }
+    },
+    {
+      "module": "QuadraticJacobian",
+      "source": "QuadraticJacobian.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "8300885a7cd804b44572d173091fec30977f5c0e0b495f9a5133487a52168623",
+      "source_bytes": 3214,
+      "object_sha256": "4f7b11b28fd197eba12eee9870f44f52e00f9ecf0b230b4b8ec6f81175f14e7f",
+      "object_bytes": 505920,
+      "imports": [
+        "Init",
+        "GeneralSlice",
+        "Mathlib.Algebra.MvPolynomial.PDeriv",
+        "Mathlib.LinearAlgebra.Matrix.Determinant.Basic"
+      ],
+      "objects": {
+        "QuadraticJacobian.olean": {
+          "sha256": "4f7b11b28fd197eba12eee9870f44f52e00f9ecf0b230b4b8ec6f81175f14e7f",
+          "bytes": 505920
+        }
+      }
+    },
+    {
+      "module": "PerturbedJacobian",
+      "source": "PerturbedJacobian.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "d33c4f049002ab94313f04765166285bb4692e25cda4dbd54f6f9b3f25001837",
+      "source_bytes": 1481,
+      "object_sha256": "3bc0fead84533f88463fcdc15c5b6fa1db6b3fc53491bde56d03daae9c5dd87e",
+      "object_bytes": 327584,
+      "imports": [
+        "Init",
+        "QuadraticJacobian"
+      ],
+      "objects": {
+        "PerturbedJacobian.olean": {
+          "sha256": "3bc0fead84533f88463fcdc15c5b6fa1db6b3fc53491bde56d03daae9c5dd87e",
+          "bytes": 327584
+        }
+      }
+    },
+    {
+      "module": "ActualPerturbation",
+      "source": "ActualPerturbation.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "658c76f21eb8b6ec23df1d4f3ad3c070f95e0227a4d8eb9c2ee4b7104de64e17",
+      "source_bytes": 2768,
+      "object_sha256": "c1c8a1f31db8b138a6371ac74831bb1a3f7b20fc25e22761633dde58972a2163",
+      "object_bytes": 636872,
+      "imports": [
+        "Init",
+        "PerturbedJacobian"
+      ],
+      "objects": {
+        "ActualPerturbation.olean": {
+          "sha256": "c1c8a1f31db8b138a6371ac74831bb1a3f7b20fc25e22761633dde58972a2163",
+          "bytes": 636872
+        }
+      }
+    },
+    {
+      "module": "ThinComplement",
+      "source": "ThinComplement.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "520f7f3d477e7a7a29c9d8c021fc70ad98c6b89de9fa5e2f889fb055c85f17c6",
+      "source_bytes": 4219,
+      "object_sha256": "2d4910ea0ad45c7a86cb177a2583f017922032e1b93b75bbef9769085db38450",
+      "object_bytes": 298808,
+      "imports": [
+        "Init",
+        "Mathlib.Topology.MetricSpace.HausdorffDimension",
+        "Mathlib.Analysis.Convex.PathConnected",
+        "Mathlib.Tactic"
+      ],
+      "objects": {
+        "ThinComplement.olean": {
+          "sha256": "2d4910ea0ad45c7a86cb177a2583f017922032e1b93b75bbef9769085db38450",
+          "bytes": 298808
+        }
+      }
+    },
+    {
+      "module": "RegularLevelCover",
+      "source": "RegularLevelCover.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "9de10c36b5b9be8cae9a4014bfee2df76db7dcc737a038d6ca0079aacc3dcae5",
+      "source_bytes": 3206,
+      "object_sha256": "a22256989db6c53348072acc2faac416d48d1724a7c4f9acde02b24946a7c7b0",
+      "object_bytes": 203608,
+      "imports": [
+        "Init",
+        "ThinComplement",
+        "Mathlib.Analysis.Calculus.ImplicitContDiff"
+      ],
+      "objects": {
+        "RegularLevelCover.olean": {
+          "sha256": "a22256989db6c53348072acc2faac416d48d1724a7c4f9acde02b24946a7c7b0",
+          "bytes": 203608
+        }
+      }
+    },
+    {
+      "module": "RealPolynomialDerivative",
+      "source": "RealPolynomialDerivative.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "584e761144476833b6074e289d32ce26d9a43599e9b232c50ab45cf7714160ca",
+      "source_bytes": 2890,
+      "object_sha256": "2f4cc08a6815e3d97994ae39a7f7650b088c4ef3c6ac63d3a27c78b4b79a22b3",
+      "object_bytes": 182360,
+      "imports": [
+        "Init",
+        "ActualPerturbation",
+        "RegularLevelCover"
+      ],
+      "objects": {
+        "RealPolynomialDerivative.olean": {
+          "sha256": "2f4cc08a6815e3d97994ae39a7f7650b088c4ef3c6ac63d3a27c78b4b79a22b3",
+          "bytes": 182360
+        }
+      }
+    },
+    {
+      "module": "RankBridge",
+      "source": "RankBridge.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "688af8022ec445cb00f76c16cc80ad06d95cac5ba0ec78de130928fd810ea082",
+      "source_bytes": 2477,
+      "object_sha256": "f6a74d99715649ebd7ac5c69cb3f43e5277e0740bbf81be5fefa0ad700970ad9",
+      "object_bytes": 155960,
+      "imports": [
+        "Init",
+        "RealPolynomialDerivative",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.LinearAlgebra.Matrix.ToLin"
+      ],
+      "objects": {
+        "RankBridge.olean": {
+          "sha256": "f6a74d99715649ebd7ac5c69cb3f43e5277e0740bbf81be5fefa0ad700970ad9",
+          "bytes": 155960
+        }
+      }
+    },
+    {
+      "module": "RegularCollinearity",
+      "source": "RegularCollinearity.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "28cb0726111b064e5c6ba12872968f696c582572558b1eb0daf7c8e731226be2",
+      "source_bytes": 2696,
+      "object_sha256": "e2cb0755699aeee4e91178341126944c76b5ec1d1d3c3330fec2768ad5abe121",
+      "object_bytes": 350424,
+      "imports": [
+        "Init",
+        "RankBridge"
+      ],
+      "objects": {
+        "RegularCollinearity.olean": {
+          "sha256": "e2cb0755699aeee4e91178341126944c76b5ec1d1d3c3330fec2768ad5abe121",
+          "bytes": 350424
+        }
+      }
+    },
+    {
+      "module": "GraphCover",
+      "source": "GraphCover.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "7347a1f90d9a416e028a476401a3d45eb8b6399214eb906115264bbd82b0ee90",
+      "source_bytes": 2511,
+      "object_sha256": "e72e3bbb41eca534bc6e88caa0e6eac393f1072f4113d2591012d110884fb10d",
+      "object_bytes": 132272,
+      "imports": [
+        "Init",
+        "RegularCollinearity"
+      ],
+      "objects": {
+        "GraphCover.olean": {
+          "sha256": "e72e3bbb41eca534bc6e88caa0e6eac393f1072f4113d2591012d110884fb10d",
+          "bytes": 132272
+        }
+      }
+    },
+    {
+      "module": "ScalarGraph",
+      "source": "ScalarGraph.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "117c357a68c35866ffcec6c454736cf92e5f6d2073f3bb54b7b681ab102c68ba",
+      "source_bytes": 4443,
+      "object_sha256": "fdd92c079fe646fe801c95d51da699ef97ba25452c13f82042d4fccbb8c926a0",
+      "object_bytes": 378544,
+      "imports": [
+        "Init",
+        "GraphCover"
+      ],
+      "objects": {
+        "ScalarGraph.olean": {
+          "sha256": "fdd92c079fe646fe801c95d51da699ef97ba25452c13f82042d4fccbb8c926a0",
+          "bytes": 378544
+        }
+      }
+    },
+    {
+      "module": "PairScalarCover",
+      "source": "PairScalarCover.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "4fce346e8f835e7baf8f0ae5302f63ba0d82c1aea14160d8dfe06db6599b4cbd",
+      "source_bytes": 3643,
+      "object_sha256": "736423a196aeefbf01fbc51d4af5f2a844e012c2efd0c3afc2c31d51d9a7f322",
+      "object_bytes": 268952,
+      "imports": [
+        "Init",
+        "ScalarGraph",
+        "Mathlib.Data.Nat.Pairing"
+      ],
+      "objects": {
+        "PairScalarCover.olean": {
+          "sha256": "736423a196aeefbf01fbc51d4af5f2a844e012c2efd0c3afc2c31d51d9a7f322",
+          "bytes": 268952
+        }
+      }
+    },
+    {
+      "module": "AffineFamily",
+      "source": "AffineFamily.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "e3a45335de86a4c5fe9059fb68388f2a2b7386dc76d920b29b331e2f8bb1dfcf",
+      "source_bytes": 3151,
+      "object_sha256": "ff6efebe2c6171d301ede45be6b2560df6cad7ba77b78603b73f61a9d2e3bc03",
+      "object_bytes": 818224,
+      "imports": [
+        "Init",
+        "PairScalarCover"
+      ],
+      "objects": {
+        "AffineFamily.olean": {
+          "sha256": "ff6efebe2c6171d301ede45be6b2560df6cad7ba77b78603b73f61a9d2e3bc03",
+          "bytes": 818224
+        }
+      }
+    },
+    {
+      "module": "ZeroCover",
+      "source": "ZeroCover.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "4f6545a51766a120a5e517c8bcfdc2e380dbcd91e1aaaad5ddeeb18ded608c3b",
+      "source_bytes": 4092,
+      "object_sha256": "c0a26f7ff305b785c171e7a96d5c7a5faf0d2d83262c9ada5e9ee67d69ca25e8",
+      "object_bytes": 853624,
+      "imports": [
+        "Init",
+        "AffineFamily"
+      ],
+      "objects": {
+        "ZeroCover.olean": {
+          "sha256": "c0a26f7ff305b785c171e7a96d5c7a5faf0d2d83262c9ada5e9ee67d69ca25e8",
+          "bytes": 853624
+        }
+      }
+    },
+    {
+      "module": "TrueFlagFamily",
+      "source": "TrueFlagFamily.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "189f9836e48f70503ebd57d2c70dd37a513d04e88bcf43e5d98efd711898f2c9",
+      "source_bytes": 3887,
+      "object_sha256": "ecd474ad005e23e926cafb092889c9808b028e76c4b5fa4a8357deba8b2e09ac",
+      "object_bytes": 359608,
+      "imports": [
+        "Init",
+        "ZeroCover"
+      ],
+      "objects": {
+        "TrueFlagFamily.olean": {
+          "sha256": "ecd474ad005e23e926cafb092889c9808b028e76c4b5fa4a8357deba8b2e09ac",
+          "bytes": 359608
+        }
+      }
+    },
+    {
+      "module": "DependenceCover",
+      "source": "DependenceCover.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "498a686c62cbcb564fa8b9058463915ac8dcdf0b1af0b6687f005242d32bf615",
+      "source_bytes": 5532,
+      "object_sha256": "44b3d918885e262df2b1b2aef684a2211237d1141d5dabcf424ede3a69f5cc1e",
+      "object_bytes": 475080,
+      "imports": [
+        "Init",
+        "TrueFlagFamily"
+      ],
+      "objects": {
+        "DependenceCover.olean": {
+          "sha256": "44b3d918885e262df2b1b2aef684a2211237d1141d5dabcf424ede3a69f5cc1e",
+          "bytes": 475080
+        }
+      }
+    },
+    {
+      "module": "FlagSmooth",
+      "source": "FlagSmooth.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "a3e57023ea68f77388f65abd15551a594378f3a7d68f59f29175d9fa2c5d2e30",
+      "source_bytes": 4490,
+      "object_sha256": "1fdb8c262c516d6fe332e056e1bf1ab846931d275a50169d392ab5351dd34247",
+      "object_bytes": 221784,
+      "imports": [
+        "Init",
+        "DependenceCover"
+      ],
+      "objects": {
+        "FlagSmooth.olean": {
+          "sha256": "1fdb8c262c516d6fe332e056e1bf1ab846931d275a50169d392ab5351dd34247",
+          "bytes": 221784
+        }
+      }
+    },
+    {
+      "module": "ActualDependence",
+      "source": "ActualDependence.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "3ff75d70e3c71f023ff6ff255848fa14a9a9e94cd86216947f7b1a1bafd01467",
+      "source_bytes": 4112,
+      "object_sha256": "7d51d7ec4e82d9dac707ae7797c1884441b1b4de063ad15f7e60a9a01578bc46",
+      "object_bytes": 304216,
+      "imports": [
+        "Init",
+        "FlagSmooth"
+      ],
+      "objects": {
+        "ActualDependence.olean": {
+          "sha256": "7d51d7ec4e82d9dac707ae7797c1884441b1b4de063ad15f7e60a9a01578bc46",
+          "bytes": 304216
+        }
+      }
+    },
+    {
+      "module": "FourthExclusion",
+      "source": "FourthExclusion.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "967d1d89ce30571beb9f6d4651246b6a87fea44d9a3210766d8637e6766162b5",
+      "source_bytes": 2495,
+      "object_sha256": "aeb25cd659fbaef3e438184b2aa37f32a488fd794c46d4cae86532cfaa717abf",
+      "object_bytes": 554360,
+      "imports": [
+        "Init",
+        "ActualDependence"
+      ],
+      "objects": {
+        "FourthExclusion.olean": {
+          "sha256": "aeb25cd659fbaef3e438184b2aa37f32a488fd794c46d4cae86532cfaa717abf",
+          "bytes": 554360
+        }
+      }
+    },
+    {
+      "module": "GateUnion",
+      "source": "GateUnion.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "f98b5aa8a5d30caaf9dba53888400b0d7f60953b1a72f9a3adf96d38c57acdbc",
+      "source_bytes": 4962,
+      "object_sha256": "09feb4dbc396e527e994ccd1ca867930667c448b30adcaa6984d3a7e2fb5ed0f",
+      "object_bytes": 250712,
+      "imports": [
+        "Init",
+        "FourthExclusion"
+      ],
+      "objects": {
+        "GateUnion.olean": {
+          "sha256": "09feb4dbc396e527e994ccd1ca867930667c448b30adcaa6984d3a7e2fb5ed0f",
+          "bytes": 250712
+        }
+      }
+    },
+    {
+      "module": "ExcludedSheetConsumer",
+      "source": "ExcludedSheetConsumer.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "a481735432da4ed0c8424a71e0895424d1a1fbc21f41069cd63535ecffafc9b3",
+      "source_bytes": 2320,
+      "object_sha256": "d5ca2ad2811ecb0374e1b6b49199438156bdf2264df66e16262611beff175c4d",
+      "object_bytes": 104320,
+      "imports": [
+        "Init",
+        "SheetTransfer",
+        "GateUnion"
+      ],
+      "objects": {
+        "ExcludedSheetConsumer.olean": {
+          "sha256": "d5ca2ad2811ecb0374e1b6b49199438156bdf2264df66e16262611beff175c4d",
+          "bytes": 104320
+        }
+      }
+    },
+    {
+      "module": "RecursiveFlag",
+      "source": "RecursiveFlag.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "201495d59f4c72ff7d9e6cbb57cd2bf5aa0e2add171c8e4b39af7f67ce64a6a2",
+      "source_bytes": 2540,
+      "object_sha256": "2a8e597ebe5d2af56ce575bad32bef3f23ec865f3bbebc244439562049314be9",
+      "object_bytes": 203072,
+      "imports": [
+        "Init",
+        "GateUnion"
+      ],
+      "objects": {
+        "RecursiveFlag.olean": {
+          "sha256": "2a8e597ebe5d2af56ce575bad32bef3f23ec865f3bbebc244439562049314be9",
+          "bytes": 203072
+        }
+      }
+    },
+    {
+      "module": "RecursiveFlagDegree",
+      "source": "RecursiveFlagDegree.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "9bc127125411c9fa27f38d066492ce43e67fc2d904732e51f145136368a25f65",
+      "source_bytes": 3160,
+      "object_sha256": "975f020867e5b22b955c6f6b7699e800e801c1c6b388e9a8ee84c2aced8afc45",
+      "object_bytes": 192368,
+      "imports": [
+        "Init",
+        "RecursiveFlag"
+      ],
+      "objects": {
+        "RecursiveFlagDegree.olean": {
+          "sha256": "975f020867e5b22b955c6f6b7699e800e801c1c6b388e9a8ee84c2aced8afc45",
+          "bytes": 192368
+        }
+      }
+    },
+    {
+      "module": "RecursiveFlagPivot",
+      "source": "RecursiveFlagPivot.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "76ad958735f1da83b54e6839fc883ba3a3d834d51afc1ffa679de0145d4a1128",
+      "source_bytes": 3063,
+      "object_sha256": "5875ef03c6a658182b26100e4c39c0f65d14c8f7cd0edfeff65118ec3a919770",
+      "object_bytes": 201456,
+      "imports": [
+        "Init",
+        "RecursiveFlagDegree"
+      ],
+      "objects": {
+        "RecursiveFlagPivot.olean": {
+          "sha256": "5875ef03c6a658182b26100e4c39c0f65d14c8f7cd0edfeff65118ec3a919770",
+          "bytes": 201456
+        }
+      }
+    },
+    {
+      "module": "RawCanonicalBasis",
+      "source": "RawCanonicalBasis.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "367fa36aa89f3b7ade8a5185e7a0d3cb679923e3d2281489c3f3c8af402b2ff3",
+      "source_bytes": 3772,
+      "object_sha256": "7f44c3398c68c7154fa7a6cfaf5394bb66591adb8cd977c46d12dd39cd9a1275",
+      "object_bytes": 195480,
+      "imports": [
+        "Init",
+        "ExcludedSheetConsumer",
+        "RecursiveFlagPivot"
+      ],
+      "objects": {
+        "RawCanonicalBasis.olean": {
+          "sha256": "7f44c3398c68c7154fa7a6cfaf5394bb66591adb8cd977c46d12dd39cd9a1275",
+          "bytes": 195480
+        }
+      }
+    },
+    {
+      "module": "ActualCanonical",
+      "source": "ActualCanonical.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "8a8f080dce9b965b1fc5df548f5605a6c596b350f98efbab842250d2f2739083",
+      "source_bytes": 2907,
+      "object_sha256": "f17556912bb7d54627337452cd9037ce6d5aa211d39dfb4f284cd6a196ea63d1",
+      "object_bytes": 146136,
+      "imports": [
+        "Init",
+        "RawCanonicalBasis"
+      ],
+      "objects": {
+        "ActualCanonical.olean": {
+          "sha256": "f17556912bb7d54627337452cd9037ce6d5aa211d39dfb4f284cd6a196ea63d1",
+          "bytes": 146136
+        }
+      }
+    },
+    {
+      "module": "RawBasisSpan",
+      "source": "RawBasisSpan.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "b3769d6a9964cead8bc50860f14834906aaaed7edb58413c69ef6200c34ba064",
+      "source_bytes": 4083,
+      "object_sha256": "b5f9191cd5a93a8331e95096272cabed21ebb7ae9c19adfab9c1782463a1f930",
+      "object_bytes": 177144,
+      "imports": [
+        "Init",
+        "ActualCanonical"
+      ],
+      "objects": {
+        "RawBasisSpan.olean": {
+          "sha256": "b5f9191cd5a93a8331e95096272cabed21ebb7ae9c19adfab9c1782463a1f930",
+          "bytes": 177144
+        }
+      }
+    },
+    {
+      "module": "ActualCanonicalRows",
+      "source": "ActualCanonicalRows.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "5a3d14209adcb28e1bb9de2e352acbd29157dd914e038901849aa20db429b817",
+      "source_bytes": 4065,
+      "object_sha256": "efa446cbc470355a69d9b8f9cd0466168df2f0007aba910a7b9805409c2d7611",
+      "object_bytes": 189704,
+      "imports": [
+        "Init",
+        "RawBasisSpan"
+      ],
+      "objects": {
+        "ActualCanonicalRows.olean": {
+          "sha256": "efa446cbc470355a69d9b8f9cd0466168df2f0007aba910a7b9805409c2d7611",
+          "bytes": 189704
+        }
+      }
+    },
+    {
+      "module": "ActualFormulaThree",
+      "source": "ActualFormulaThree.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "d28f262a547c7d7013148618a17d0d57fed5bc174a1d34b8f1d3500ccca136cf",
+      "source_bytes": 5816,
+      "object_sha256": "467d69f38310d22e5dde613728ea25c54094d495afdd1449d377ad75c84eacbd",
+      "object_bytes": 465424,
+      "imports": [
+        "Init",
+        "ActualCanonicalRows"
+      ],
+      "objects": {
+        "ActualFormulaThree.olean": {
+          "sha256": "467d69f38310d22e5dde613728ea25c54094d495afdd1449d377ad75c84eacbd",
+          "bytes": 465424
+        }
+      }
+    },
+    {
+      "module": "ActualCentering",
+      "source": "ActualCentering.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "ab7cd0c367e1d3e8604bc80ab006226a1cc0b640727346afca8d2fc7782f4b9c",
+      "source_bytes": 5125,
+      "object_sha256": "9ffc735d2576bec8bdd460235c3e0fbb217d51a63e8dd372d4d6101b751640e1",
+      "object_bytes": 387376,
+      "imports": [
+        "Init",
+        "ActualFormulaThree",
+        "Mathlib.Algebra.Polynomial.Taylor"
+      ],
+      "objects": {
+        "ActualCentering.olean": {
+          "sha256": "9ffc735d2576bec8bdd460235c3e0fbb217d51a63e8dd372d4d6101b751640e1",
+          "bytes": 387376
+        }
+      }
+    },
+    {
+      "module": "ActualCenterFinal",
+      "source": "ActualCenterFinal.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "e372c5f0720a8a3c8f075ffe062a17bff12f614768772f0623130296bf7f9ebf",
+      "source_bytes": 3922,
+      "object_sha256": "20cbb92af976c6f9772d9c7243336b3f6f8c11d71a227667787e754f5daaa9ed",
+      "object_bytes": 255384,
+      "imports": [
+        "Init",
+        "ActualCentering"
+      ],
+      "objects": {
+        "ActualCenterFinal.olean": {
+          "sha256": "20cbb92af976c6f9772d9c7243336b3f6f8c11d71a227667787e754f5daaa9ed",
+          "bytes": 255384
+        }
+      }
+    },
+    {
+      "module": "ActualCanonicalFlags",
+      "source": "ActualCanonicalFlags.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "3d87bdde6e53674dcc7835039e875be5d0d7fc20bdc024b466e920b16e298213",
+      "source_bytes": 3175,
+      "object_sha256": "8a6adf4ff83040c1b97c210ddc0b0bddac427ad5989d71853fdd03ab478099d1",
+      "object_bytes": 176296,
+      "imports": [
+        "Init",
+        "ActualCenterFinal"
+      ],
+      "objects": {
+        "ActualCanonicalFlags.olean": {
+          "sha256": "8a6adf4ff83040c1b97c210ddc0b0bddac427ad5989d71853fdd03ab478099d1",
+          "bytes": 176296
+        }
+      }
+    },
+    {
+      "module": "CenterQuartic",
+      "source": "CenterQuartic.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "63f6d03fd8b9689f57656d47cdeb0e915e4588fd55a72996c2b74f12149a6040",
+      "source_bytes": 1058,
+      "object_sha256": "c4e48ee3a6c2df22eeba30b53d7274ec62875bb8fb05994b16a0225102643bfe",
+      "object_bytes": 105928,
+      "imports": [
+        "Init",
+        "ActualCanonicalFlags"
+      ],
+      "objects": {
+        "CenterQuartic.olean": {
+          "sha256": "c4e48ee3a6c2df22eeba30b53d7274ec62875bb8fb05994b16a0225102643bfe",
+          "bytes": 105928
+        }
+      }
+    },
+    {
+      "module": "TriangularRowInverse",
+      "source": "TriangularRowInverse.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "d0e8c55629ac2bb12dbe82b4d1409096ab2f35064a754d7aa18db8e9bb9a7185",
+      "source_bytes": 4471,
+      "object_sha256": "cda5d2563ca6211383b86d40b69d39a19b628c7d6eefe367b04ca4619a3098be",
+      "object_bytes": 312808,
+      "imports": [
+        "Init",
+        "CenterQuartic"
+      ],
+      "objects": {
+        "TriangularRowInverse.olean": {
+          "sha256": "cda5d2563ca6211383b86d40b69d39a19b628c7d6eefe367b04ca4619a3098be",
+          "bytes": 312808
+        }
+      }
+    },
+    {
+      "module": "ActualRowInverse",
+      "source": "ActualRowInverse.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "8f0b01c20dd5aea53e4b64f1b9c2ce7faf8fe858a6afdc52b418423440f27083",
+      "source_bytes": 1918,
+      "object_sha256": "23fdbea93273dad8437a2b9477587011e9cadedb5d5276ebf997e7db4d0604c6",
+      "object_bytes": 125080,
+      "imports": [
+        "Init",
+        "TriangularRowInverse"
+      ],
+      "objects": {
+        "ActualRowInverse.olean": {
+          "sha256": "23fdbea93273dad8437a2b9477587011e9cadedb5d5276ebf997e7db4d0604c6",
+          "bytes": 125080
+        }
+      }
+    },
+    {
+      "module": "CenteredData",
+      "source": "CenteredData.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "ed56540fb359dcf1ed65ce53cbf31d74020390d9ed08d281eb2b4f3275616b66",
+      "source_bytes": 4868,
+      "object_sha256": "6976a869a65e92bb6677023317411904e5914d4bd402d042a7c19ce3354b18cb",
+      "object_bytes": 239648,
+      "imports": [
+        "Init",
+        "ActualRowInverse"
+      ],
+      "objects": {
+        "CenteredData.olean": {
+          "sha256": "6976a869a65e92bb6677023317411904e5914d4bd402d042a7c19ce3354b18cb",
+          "bytes": 239648
+        }
+      }
+    },
+    {
+      "module": "CenteredRegister",
+      "source": "CenteredRegister.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "cce81cdc89779bf6eac7b84f1e0220c647fd9311058c254eb7c7387e59b19752",
+      "source_bytes": 4808,
+      "object_sha256": "bcc82d170d2e0feae6e6c31fe45b6c5f4145fc6153e33166eb0f1619b90f3e6a",
+      "object_bytes": 392280,
+      "imports": [
+        "Init",
+        "CenteredData"
+      ],
+      "objects": {
+        "CenteredRegister.olean": {
+          "sha256": "bcc82d170d2e0feae6e6c31fe45b6c5f4145fc6153e33166eb0f1619b90f3e6a",
+          "bytes": 392280
+        }
+      }
+    },
+    {
+      "module": "CenteredCompiler",
+      "source": "CenteredCompiler.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "cc6d6c64989e58823dd66fe129e562ba7f78cbef1dde063fec4b5da2a6cd41a1",
+      "source_bytes": 4494,
+      "object_sha256": "3207ac6c686ed093df4374e9d137c76199338c286422f5b36157ed7836170de5",
+      "object_bytes": 282528,
+      "imports": [
+        "Init",
+        "CenteredRegister"
+      ],
+      "objects": {
+        "CenteredCompiler.olean": {
+          "sha256": "3207ac6c686ed093df4374e9d137c76199338c286422f5b36157ed7836170de5",
+          "bytes": 282528
+        }
+      }
+    },
+    {
+      "module": "CenteredExtract",
+      "source": "CenteredExtract.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "ed1ff5869f884a192604d04cde5484943b50ea9e86323e848f7e953cb7a48883",
+      "source_bytes": 6107,
+      "object_sha256": "34cb1a62674015bb5342ab079d4617ca57e10494b5f5a71cc8de7be4e2e64ed8",
+      "object_bytes": 443584,
+      "imports": [
+        "Init",
+        "CenteredCompiler"
+      ],
+      "objects": {
+        "CenteredExtract.olean": {
+          "sha256": "34cb1a62674015bb5342ab079d4617ca57e10494b5f5a71cc8de7be4e2e64ed8",
+          "bytes": 443584
+        }
+      }
+    },
+    {
+      "module": "CenteredRoundtrip",
+      "source": "CenteredRoundtrip.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "d9dffb422ff7d125936b9d5e663e8ab422bb759b71640c3b7cff06bc56228e43",
+      "source_bytes": 2522,
+      "object_sha256": "f0013d6a3085b8c0089a3d842a25e030ff33076c49d7cac1aa36e125c829e07e",
+      "object_bytes": 216288,
+      "imports": [
+        "Init",
+        "CenteredExtract"
+      ],
+      "objects": {
+        "CenteredRoundtrip.olean": {
+          "sha256": "f0013d6a3085b8c0089a3d842a25e030ff33076c49d7cac1aa36e125c829e07e",
+          "bytes": 216288
+        }
+      }
+    },
+    {
+      "module": "CenteredSmooth",
+      "source": "CenteredSmooth.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "626973a40003104dffb11f00e39d452e3aba89c5e553edcd28e5aae49277c5be",
+      "source_bytes": 3037,
+      "object_sha256": "1fbc6913163fed3896e963827be78fa8436a14b96937a8e6d85490fb1c6f01f0",
+      "object_bytes": 121856,
+      "imports": [
+        "Init",
+        "CenteredRoundtrip"
+      ],
+      "objects": {
+        "CenteredSmooth.olean": {
+          "sha256": "1fbc6913163fed3896e963827be78fa8436a14b96937a8e6d85490fb1c6f01f0",
+          "bytes": 121856
+        }
+      }
+    },
+    {
+      "module": "PackedCentered",
+      "source": "PackedCentered.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "f75b2dcf38855568fb0b683569cf0aeb4eac610aa2f9551821c7761a4a785316",
+      "source_bytes": 4334,
+      "object_sha256": "e0cd6aa6adee94e8dc2e7e828eb76c489a1b60faf0e085c45058215a8b76baec",
+      "object_bytes": 444568,
+      "imports": [
+        "Init",
+        "CenteredSmooth"
+      ],
+      "objects": {
+        "PackedCentered.olean": {
+          "sha256": "e0cd6aa6adee94e8dc2e7e828eb76c489a1b60faf0e085c45058215a8b76baec",
+          "bytes": 444568
+        }
+      }
+    },
+    {
+      "module": "CenteredAgree",
+      "source": "CenteredAgree.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "4e83059b8a9211c7acd5ead62c3e4b43bc8371f3859093f87609fc0d6f21749f",
+      "source_bytes": 3691,
+      "object_sha256": "d884e84819ec12172121126836bd8ee875e5621766270ff486e441ce07fd9d7d",
+      "object_bytes": 430568,
+      "imports": [
+        "Init",
+        "PackedCentered"
+      ],
+      "objects": {
+        "CenteredAgree.olean": {
+          "sha256": "d884e84819ec12172121126836bd8ee875e5621766270ff486e441ce07fd9d7d",
+          "bytes": 430568
+        }
+      }
+    },
+    {
+      "module": "SlotSplit",
+      "source": "SlotSplit.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "c7f484b8e503cf5fc7d364740b596eb43021485f8214376b1562cc1dc8d0fdbb",
+      "source_bytes": 3837,
+      "object_sha256": "1a36c65bacb8c9a3702cc7b4d9d8959cc345783dab2b82e420b9061b65bf0021",
+      "object_bytes": 158864,
+      "imports": [
+        "Init",
+        "CenteredSmooth"
+      ],
+      "objects": {
+        "SlotSplit.olean": {
+          "sha256": "1a36c65bacb8c9a3702cc7b4d9d8959cc345783dab2b82e420b9061b65bf0021",
+          "bytes": 158864
+        }
+      }
+    },
+    {
+      "module": "CenteredAmbient",
+      "source": "CenteredAmbient.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "28093036fd7085e0e921d612edda256a4273c5d97b544ed1324e7fec38760ec5",
+      "source_bytes": 1234,
+      "object_sha256": "b21b0e25954a53076893ebb6925b33f2b472758092d391488016ae0b0409a937",
+      "object_bytes": 53760,
+      "imports": [
+        "Init",
+        "CenteredAgree",
+        "SlotSplit"
+      ],
+      "objects": {
+        "CenteredAmbient.olean": {
+          "sha256": "b21b0e25954a53076893ebb6925b33f2b472758092d391488016ae0b0409a937",
+          "bytes": 53760
+        }
+      }
+    },
+    {
+      "module": "AmbientExtract",
+      "source": "AmbientExtract.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "731ce89c012dc59e4e8dc7d4a8e631d17c9b9fe1c5d167f3e2a0da55b675cbc8",
+      "source_bytes": 6237,
+      "object_sha256": "3f876881fb2daabf2254d32255957c9b3969bba1d6fa26ce0a2d709661397175",
+      "object_bytes": 220312,
+      "imports": [
+        "Init",
+        "CenteredAmbient"
+      ],
+      "objects": {
+        "AmbientExtract.olean": {
+          "sha256": "3f876881fb2daabf2254d32255957c9b3969bba1d6fa26ce0a2d709661397175",
+          "bytes": 220312
+        }
+      }
+    },
+    {
+      "module": "GateSlotSplit",
+      "source": "GateSlotSplit.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "8b77046917e846d9739f60fab12a0b905ea73697bd097999dcbd210a999cb07b",
+      "source_bytes": 2347,
+      "object_sha256": "8151d927b075943934168fcb0e18c927b0c203ec5a97327518700a0e7816dbf7",
+      "object_bytes": 1249440,
+      "imports": [
+        "Init",
+        "SlotSplit"
+      ],
+      "objects": {
+        "GateSlotSplit.olean": {
+          "sha256": "8151d927b075943934168fcb0e18c927b0c203ec5a97327518700a0e7816dbf7",
+          "bytes": 1249440
+        }
+      }
+    },
+    {
+      "module": "FourthTransport",
+      "source": "FourthTransport.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "54087207f19f257496be8a770fd88a69a09e589ba4707f7d70954860d1ab4fce",
+      "source_bytes": 7064,
+      "object_sha256": "5475083fce8d31c6db47612ef460f6e34a57c452d0d0a3cac899610c5f98f2e3",
+      "object_bytes": 711024,
+      "imports": [
+        "Init",
+        "AmbientExtract",
+        "GateSlotSplit"
+      ],
+      "objects": {
+        "FourthTransport.olean": {
+          "sha256": "5475083fce8d31c6db47612ef460f6e34a57c452d0d0a3cac899610c5f98f2e3",
+          "bytes": 711024
+        }
+      }
+    },
+    {
+      "module": "RecursiveDependence",
+      "source": "RecursiveDependence.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "26c81c9dccbaa14bef4e327d53240fccbdfd97d6f4f7e6e5b79d3e42ffbf1055",
+      "source_bytes": 3456,
+      "object_sha256": "a3b1e499eb816fa8e19793e0ce9904c8ecda21a921ca8df28ab86cf39513c2e1",
+      "object_bytes": 92680,
+      "imports": [
+        "Init",
+        "RecursiveFlagPivot"
+      ],
+      "objects": {
+        "RecursiveDependence.olean": {
+          "sha256": "a3b1e499eb816fa8e19793e0ce9904c8ecda21a921ca8df28ab86cf39513c2e1",
+          "bytes": 92680
+        }
+      }
+    },
+    {
+      "module": "HigherTransport",
+      "source": "HigherTransport.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "a7279995cb5e952fdda6a2fd7e6925e50851b2f20e9e0a0c05545d3b2824e248",
+      "source_bytes": 10962,
+      "object_sha256": "53e850a3b5837ba862ac587fa87619765cf253a81537b8db47380b2e7c19a506",
+      "object_bytes": 1511816,
+      "imports": [
+        "Init",
+        "FourthTransport",
+        "RecursiveDependence"
+      ],
+      "objects": {
+        "HigherTransport.olean": {
+          "sha256": "53e850a3b5837ba862ac587fa87619765cf253a81537b8db47380b2e7c19a506",
+          "bytes": 1511816
+        }
+      }
+    },
+    {
+      "module": "HigherRecovery",
+      "source": "HigherRecovery.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "472977ed115e78142dc9009e30cccc96c5710f5b3ef13c02e69d415083810061",
+      "source_bytes": 3823,
+      "object_sha256": "b01dccb8f6628e2a4b9e11210e27830fb28489da8f1e569359409bbc77e5477c",
+      "object_bytes": 240608,
+      "imports": [
+        "Init",
+        "RecursiveDependence",
+        "Mathlib.Algebra.Polynomial.Div",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+      ],
+      "objects": {
+        "HigherRecovery.olean": {
+          "sha256": "b01dccb8f6628e2a4b9e11210e27830fb28489da8f1e569359409bbc77e5477c",
+          "bytes": 240608
+        }
+      }
+    },
+    {
+      "module": "CanonicalSpace",
+      "source": "CanonicalSpace.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "287f84ca7945394624084c1c1bfaecba912ea458cff162254a57ef43439bcc8c",
+      "source_bytes": 5207,
+      "object_sha256": "f4bb7b9eb65a3d9c7d8c397be4447e75bec62e54f54d3a041399ee3602c5dbcb",
+      "object_bytes": 408672,
+      "imports": [
+        "Init",
+        "HigherRecovery"
+      ],
+      "objects": {
+        "CanonicalSpace.olean": {
+          "sha256": "f4bb7b9eb65a3d9c7d8c397be4447e75bec62e54f54d3a041399ee3602c5dbcb",
+          "bytes": 408672
+        }
+      }
+    },
+    {
+      "module": "EquationSeven",
+      "source": "EquationSeven.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "8fb45bf82761aa13e26e10b892bc05362e8826ca1e3ffed805736963410e4070",
+      "source_bytes": 3906,
+      "object_sha256": "2e7f25f87d3484e8b0d183ff1fd9aaca3348ee355b2534af45dd8f3da3699b69",
+      "object_bytes": 296056,
+      "imports": [
+        "Init",
+        "CanonicalSpace"
+      ],
+      "objects": {
+        "EquationSeven.olean": {
+          "sha256": "2e7f25f87d3484e8b0d183ff1fd9aaca3348ee355b2534af45dd8f3da3699b69",
+          "bytes": 296056
+        }
+      }
+    },
+    {
+      "module": "DivisionRec",
+      "source": "DivisionRec.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "980a6c1e71f5b00b4d3071c74d52138ad372ff92814557a963c50bb8463f1911",
+      "source_bytes": 3463,
+      "object_sha256": "c43906509f0782df78bb273c65534ff26ec9e04e1a556b0650b3bce2524adb04",
+      "object_bytes": 219616,
+      "imports": [
+        "Init",
+        "EquationSeven"
+      ],
+      "objects": {
+        "DivisionRec.olean": {
+          "sha256": "c43906509f0782df78bb273c65534ff26ec9e04e1a556b0650b3bce2524adb04",
+          "bytes": 219616
+        }
+      }
+    },
+    {
+      "module": "SquareRootRec",
+      "source": "SquareRootRec.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "ff4f4594d483a404d0540c5eecb8ca743acff83abe40dd09008174c8ab6d185b",
+      "source_bytes": 3581,
+      "object_sha256": "6b732e239eb1e18df2f8e44865f51384f12bbabbfe0a5be945bb2ebb677caf30",
+      "object_bytes": 352824,
+      "imports": [
+        "Init",
+        "DivisionRec"
+      ],
+      "objects": {
+        "SquareRootRec.olean": {
+          "sha256": "6b732e239eb1e18df2f8e44865f51384f12bbabbfe0a5be945bb2ebb677caf30",
+          "bytes": 352824
+        }
+      }
+    },
+    {
+      "module": "DescentStep",
+      "source": "DescentStep.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "fca99270fc4988fc0007304bbb2483512d8a09dda4f100f3b94a20f2256096a4",
+      "source_bytes": 5121,
+      "object_sha256": "e0cb7ed298c7db2a0285381c56ed62237ba16b9bdff801838b51ad45b1edb203",
+      "object_bytes": 377208,
+      "imports": [
+        "Init",
+        "SquareRootRec"
+      ],
+      "objects": {
+        "DescentStep.olean": {
+          "sha256": "e0cb7ed298c7db2a0285381c56ed62237ba16b9bdff801838b51ad45b1edb203",
+          "bytes": 377208
+        }
+      }
+    },
+    {
+      "module": "GlobalDescent",
+      "source": "GlobalDescent.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "e71906c067fa8e725d037004de891a2d55bb75f33907f6df699365fad68eee93",
+      "source_bytes": 3328,
+      "object_sha256": "93f32d5dbb5c1f52f5611923310b08a48cca95fbf339144f00cac0808148fe83",
+      "object_bytes": 245208,
+      "imports": [
+        "Init",
+        "DescentStep"
+      ],
+      "objects": {
+        "GlobalDescent.olean": {
+          "sha256": "93f32d5dbb5c1f52f5611923310b08a48cca95fbf339144f00cac0808148fe83",
+          "bytes": 245208
+        }
+      }
+    },
+    {
+      "module": "RecoverFlags",
+      "source": "RecoverFlags.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "33959c87fcc0e617d394c603831a6b23b16f633a25b2c015e846dd3a0d6fadec",
+      "source_bytes": 5039,
+      "object_sha256": "f98668e85e20c5ccb4f0aeee924d60b7c1b1b0cf6ef752a13988bdb4ba633f3f",
+      "object_bytes": 369120,
+      "imports": [
+        "Init",
+        "GlobalDescent"
+      ],
+      "objects": {
+        "RecoverFlags.olean": {
+          "sha256": "f98668e85e20c5ccb4f0aeee924d60b7c1b1b0cf6ef752a13988bdb4ba633f3f",
+          "bytes": 369120
+        }
+      }
+    },
+    {
+      "module": "RecoveredU",
+      "source": "RecoveredU.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "f3290f2a70e269fac204e10404ff8d8350f6349033ff3b56265ccb64ac6ae77b",
+      "source_bytes": 4099,
+      "object_sha256": "69d3c523ee9584bb600ce8b603811bbd3e35b8792b2c40186f010b0f5418ab02",
+      "object_bytes": 306072,
+      "imports": [
+        "Init",
+        "RecoverFlags"
+      ],
+      "objects": {
+        "RecoveredU.olean": {
+          "sha256": "69d3c523ee9584bb600ce8b603811bbd3e35b8792b2c40186f010b0f5418ab02",
+          "bytes": 306072
+        }
+      }
+    },
+    {
+      "module": "HigherGate",
+      "source": "HigherGate.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "8d148e5a49cfe08002460df5a4f95c2e50413dd6121ed8422e09e60644d4c12d",
+      "source_bytes": 3110,
+      "object_sha256": "d1b3ace8bbfc63ac9b66eaf6fbd19233a48785139a70a1e28a39be90a2ff9cc6",
+      "object_bytes": 254840,
+      "imports": [
+        "Init",
+        "RecoveredU"
+      ],
+      "objects": {
+        "HigherGate.olean": {
+          "sha256": "d1b3ace8bbfc63ac9b66eaf6fbd19233a48785139a70a1e28a39be90a2ff9cc6",
+          "bytes": 254840
+        }
+      }
+    },
+    {
+      "module": "HigherData",
+      "source": "HigherData.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "fa6a6447be5027c56d33d5c9a51b03564eed6701ec819e0c5b17397cf8e41be8",
+      "source_bytes": 5577,
+      "object_sha256": "788654279c4d64f827dd3f48d43f80c280a1f0bdea1f367a08b123dc6f4cb852",
+      "object_bytes": 409056,
+      "imports": [
+        "Init",
+        "HigherGate"
+      ],
+      "objects": {
+        "HigherData.olean": {
+          "sha256": "788654279c4d64f827dd3f48d43f80c280a1f0bdea1f367a08b123dc6f4cb852",
+          "bytes": 409056
+        }
+      }
+    },
+    {
+      "module": "HigherContinuity",
+      "source": "HigherContinuity.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "adc21678f8e135c16eb55455d5ac799b585a5504944d9a631b5011b08d0aaec2",
+      "source_bytes": 3408,
+      "object_sha256": "6579372622b1fa1f297bf8579407c26cde3857fa23da028b9c4491e7a91a4794",
+      "object_bytes": 152368,
+      "imports": [
+        "Init",
+        "HigherData"
+      ],
+      "objects": {
+        "HigherContinuity.olean": {
+          "sha256": "6579372622b1fa1f297bf8579407c26cde3857fa23da028b9c4491e7a91a4794",
+          "bytes": 152368
+        }
+      }
+    },
+    {
+      "module": "LowGate3",
+      "source": "LowGate3.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "9a3c3f9047d139888220f21e29be3badb558eee77370cd9d4bd263f23be081ba",
+      "source_bytes": 3333,
+      "object_sha256": "ec7fe6943443fbaed110057208327ecea0f3645407425d19fffd8d887a7b8817",
+      "object_bytes": 433728,
+      "imports": [
+        "Init",
+        "HigherContinuity"
+      ],
+      "objects": {
+        "LowGate3.olean": {
+          "sha256": "ec7fe6943443fbaed110057208327ecea0f3645407425d19fffd8d887a7b8817",
+          "bytes": 433728
+        }
+      }
+    },
+    {
+      "module": "LowGate4",
+      "source": "LowGate4.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "b3a60aaf73719f06d3be5ecd122825b9abc5c48835cfd59c1dd32c58e5f7e008",
+      "source_bytes": 5045,
+      "object_sha256": "4bc2d430af7b17adf18a361f9722adc7cc700667eb40d57fa0bb33c3be83ae33",
+      "object_bytes": 626888,
+      "imports": [
+        "Init",
+        "LowGate3"
+      ],
+      "objects": {
+        "LowGate4.olean": {
+          "sha256": "4bc2d430af7b17adf18a361f9722adc7cc700667eb40d57fa0bb33c3be83ae33",
+          "bytes": 626888
+        }
+      }
+    },
+    {
+      "module": "FourBinomial",
+      "source": "FourBinomial.lean",
+      "origin_group": "mf01-four-review",
+      "source_sha256": "59c9ca1da82689c6078b239712fb4e8ea4b6dcc0668280df77d781f0c513e7d1",
+      "source_bytes": 1371,
+      "object_sha256": "3b342b6908e165d1b2b7f1e52e46e81fe4687e11d8bae2b0b7b2fa9d45be7e3f",
+      "object_bytes": 235816,
+      "imports": [
+        "Init",
+        "Mathlib.Algebra.Polynomial.Coeff",
+        "Mathlib.Analysis.Real.Sqrt",
+        "Mathlib.Tactic"
+      ],
+      "objects": {
+        "FourBinomial.olean": {
+          "sha256": "3b342b6908e165d1b2b7f1e52e46e81fe4687e11d8bae2b0b7b2fa9d45be7e3f",
+          "bytes": 235816
+        }
+      }
+    },
+    {
+      "module": "FourQuadratic",
+      "source": "FourQuadratic.lean",
+      "origin_group": "mf01-four-review",
+      "source_sha256": "6009af3b4d7e7439ab934c42254ee8441612789ddbefce360116744fc4713445",
+      "source_bytes": 1058,
+      "object_sha256": "fc94c5c5798d9a25f8f75eeead713bd2a4fd73a9a429e41c3811f2d012ded58d",
+      "object_bytes": 287936,
+      "imports": [
+        "Init",
+        "FourBinomial"
+      ],
+      "objects": {
+        "FourQuadratic.olean": {
+          "sha256": "fc94c5c5798d9a25f8f75eeead713bd2a4fd73a9a429e41c3811f2d012ded58d",
+          "bytes": 287936
+        }
+      }
+    },
+    {
+      "module": "FourChartProduct",
+      "source": "FourChartProduct.lean",
+      "origin_group": "mf01-four-review",
+      "source_sha256": "302ffeb9de1c53e84d6d574ed4e00885be0f6e0be3417ed4f2e070e169971f79",
+      "source_bytes": 2946,
+      "object_sha256": "8d35473edcf0f9637922989eb5d809775d9436e725aed4d81828d415a51acd98",
+      "object_bytes": 339376,
+      "imports": [
+        "Init",
+        "FourQuadratic",
+        "Mathlib.Analysis.Convex.PathConnected"
+      ],
+      "objects": {
+        "FourChartProduct.olean": {
+          "sha256": "8d35473edcf0f9637922989eb5d809775d9436e725aed4d81828d415a51acd98",
+          "bytes": 339376
+        }
+      }
+    },
+    {
+      "module": "FourChartRoot",
+      "source": "FourChartRoot.lean",
+      "origin_group": "mf01-four-review",
+      "source_sha256": "bf1e77144dbbf3e9752663852a3f23ac6648d21a74c33c460381e438817f92e2",
+      "source_bytes": 4259,
+      "object_sha256": "65b54a8da8eb8b857149fd3bee82f1e77b3a279e0ad9519310b66c0337fbca00",
+      "object_bytes": 537912,
+      "imports": [
+        "Init",
+        "FourChartProduct"
+      ],
+      "objects": {
+        "FourChartRoot.olean": {
+          "sha256": "65b54a8da8eb8b857149fd3bee82f1e77b3a279e0ad9519310b66c0337fbca00",
+          "bytes": 537912
+        }
+      }
+    },
+    {
+      "module": "FourChartOpen",
+      "source": "FourChartOpen.lean",
+      "origin_group": "mf01-four-review",
+      "source_sha256": "6e9a6f86a1e3846ab7cdd66b8ca4680458e8638f9bf5db1bdb0813214daafc0e",
+      "source_bytes": 4184,
+      "object_sha256": "071f119689876306fee3b80d301dc13c5ad8874d951beabc5cce1285a2759b36",
+      "object_bytes": 385304,
+      "imports": [
+        "Init",
+        "FourChartRoot"
+      ],
+      "objects": {
+        "FourChartOpen.olean": {
+          "sha256": "071f119689876306fee3b80d301dc13c5ad8874d951beabc5cce1285a2759b36",
+          "bytes": 385304
+        }
+      }
+    },
+    {
+      "module": "LowSections",
+      "source": "LowSections.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "cd0026a0f549a17746cbc43d04e715dd337ccc8772f75e853cd27fd3c8ce3c1f",
+      "source_bytes": 3628,
+      "object_sha256": "70984914ee3250a0f54ca4042ecbaeeb1bf0ab688e8cfa99c2d3dab5a43c2167",
+      "object_bytes": 152928,
+      "imports": [
+        "Init",
+        "LowGate4",
+        "FourChartOpen"
+      ],
+      "objects": {
+        "LowSections.olean": {
+          "sha256": "70984914ee3250a0f54ca4042ecbaeeb1bf0ab688e8cfa99c2d3dab5a43c2167",
+          "bytes": 152928
+        }
+      }
+    },
+    {
+      "module": "LowReplacement",
+      "source": "LowReplacement.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "2c0b04b5cd18f8fef5ad5e780cf70a7e8b1903fbc22092b30a16f2fe58c8d7c6",
+      "source_bytes": 5421,
+      "object_sha256": "1eb0eb4f14bb1bbe719a13a65b5c147b615897086e787f93cf0493534199067f",
+      "object_bytes": 1235888,
+      "imports": [
+        "Init",
+        "LowSections"
+      ],
+      "objects": {
+        "LowReplacement.olean": {
+          "sha256": "1eb0eb4f14bb1bbe719a13a65b5c147b615897086e787f93cf0493534199067f",
+          "bytes": 1235888
+        }
+      }
+    },
+    {
+      "module": "ReplaceFlag",
+      "source": "ReplaceFlag.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "82565aea0080ac2bc18fc05cf22cde33fb269c73bb7478d7a1c33f32d9dad162",
+      "source_bytes": 4763,
+      "object_sha256": "3f55eb1bd4513b6e85894c68f18e811228ef7bcd0f9a826d6a74749b10858790",
+      "object_bytes": 267080,
+      "imports": [
+        "Init",
+        "LowReplacement"
+      ],
+      "objects": {
+        "ReplaceFlag.olean": {
+          "sha256": "3f55eb1bd4513b6e85894c68f18e811228ef7bcd0f9a826d6a74749b10858790",
+          "bytes": 267080
+        }
+      }
+    },
+    {
+      "module": "HigherAlternative",
+      "source": "HigherAlternative.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "029413548520ba6afbd9d4aab9e0a9c6c059f406f1e10a81a1a6b8eb2b39ba4a",
+      "source_bytes": 4390,
+      "object_sha256": "ff6bf190320fbc8894a40baafc2564a79629f888100c837f4bcd3e5ee1af933c",
+      "object_bytes": 230096,
+      "imports": [
+        "Init",
+        "ReplaceFlag"
+      ],
+      "objects": {
+        "HigherAlternative.olean": {
+          "sha256": "ff6bf190320fbc8894a40baafc2564a79629f888100c837f4bcd3e5ee1af933c",
+          "bytes": 230096
+        }
+      }
+    },
+    {
+      "module": "FourRootNear",
+      "source": "FourRootNear.lean",
+      "origin_group": "mf01-four-review",
+      "source_sha256": "99e1432c359e4ea004a9c53aad6553c3b766f5a8817751f0d397f8e1f7cb97f3",
+      "source_bytes": 4480,
+      "object_sha256": "65346288ba29943f03c38c568c7e5fc1301fac99f26410bd84b1de81eed4feab",
+      "object_bytes": 510400,
+      "imports": [
+        "Init",
+        "FourChartRoot"
+      ],
+      "objects": {
+        "FourRootNear.olean": {
+          "sha256": "65346288ba29943f03c38c568c7e5fc1301fac99f26410bd84b1de81eed4feab",
+          "bytes": 510400
+        }
+      }
+    },
+    {
+      "module": "FourChartNear",
+      "source": "FourChartNear.lean",
+      "origin_group": "mf01-four-review",
+      "source_sha256": "88de79a9d01fa55a53b07097b6e5f501c7d5018feff22b677f4d44554a4b71fe",
+      "source_bytes": 4789,
+      "object_sha256": "04f013bc577063937e807cfd2bca47984110907c5671e8911a3fcf0b69c56e23",
+      "object_bytes": 377352,
+      "imports": [
+        "Init",
+        "FourChartOpen",
+        "FourRootNear"
+      ],
+      "objects": {
+        "FourChartNear.olean": {
+          "sha256": "04f013bc577063937e807cfd2bca47984110907c5671e8911a3fcf0b69c56e23",
+          "bytes": 377352
+        }
+      }
+    },
+    {
+      "module": "LowOpen",
+      "source": "LowOpen.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "431217369efac715bc166a0d12c97b512cfb352214e457e005c03e84150a4c6e",
+      "source_bytes": 1698,
+      "object_sha256": "561b8d501e4bb1ca12b01908022a41e9e9d4e54985972a8bd3d1505a14bec5a1",
+      "object_bytes": 87856,
+      "imports": [
+        "Init",
+        "HigherAlternative",
+        "FourChartNear"
+      ],
+      "objects": {
+        "LowOpen.olean": {
+          "sha256": "561b8d501e4bb1ca12b01908022a41e9e9d4e54985972a8bd3d1505a14bec5a1",
+          "bytes": 87856
+        }
+      }
+    },
+    {
+      "module": "LowCandidate",
+      "source": "LowCandidate.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "c16227138d92f7f7e433c37b851c7401f284f4170cdb289c050c68bd4fac4dfe",
+      "source_bytes": 3493,
+      "object_sha256": "0ad3904264cb4e3a0cba305dd1a231e939c167bfb8a6985044578071c161b019",
+      "object_bytes": 306696,
+      "imports": [
+        "Init",
+        "LowOpen"
+      ],
+      "objects": {
+        "LowCandidate.olean": {
+          "sha256": "0ad3904264cb4e3a0cba305dd1a231e939c167bfb8a6985044578071c161b019",
+          "bytes": 306696
+        }
+      }
+    },
+    {
+      "module": "CommonCandidates",
+      "source": "CommonCandidates.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "0ff31a36fc04eead2793261d758b750a6ae45f706519d084865e2ccfcecc31a0",
+      "source_bytes": 4947,
+      "object_sha256": "a70360775ec2ca13064a8a1a82ccfa7d90b2d41c061362054bbf0d734e7a2b3c",
+      "object_bytes": 325896,
+      "imports": [
+        "Init",
+        "LowCandidate"
+      ],
+      "objects": {
+        "CommonCandidates.olean": {
+          "sha256": "a70360775ec2ca13064a8a1a82ccfa7d90b2d41c061362054bbf0d734e7a2b3c",
+          "bytes": 325896
+        }
+      }
+    },
+    {
+      "module": "RecoveredTables",
+      "source": "RecoveredTables.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "40f34f1b031c996f7e1430c6df7213aa378564f452226f8137d2cb0fcc57b46d",
+      "source_bytes": 4040,
+      "object_sha256": "d25c0acf6997bd7e1e93e649bedcd2916c5122be9393962d5795ad2c97566a57",
+      "object_bytes": 208680,
+      "imports": [
+        "Init",
+        "CommonCandidates"
+      ],
+      "objects": {
+        "RecoveredTables.olean": {
+          "sha256": "d25c0acf6997bd7e1e93e649bedcd2916c5122be9393962d5795ad2c97566a57",
+          "bytes": 208680
+        }
+      }
+    },
+    {
+      "module": "CenteredOn",
+      "source": "CenteredOn.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "707cd49ee62048ffcbc9a08c8a3dbd24ba8ed43f46bddc28064f67b672b3547c",
+      "source_bytes": 6463,
+      "object_sha256": "1e30c7af49b15d4a3eab0e659dda963adfcd8637238c107e9661afc5b6cd9ee2",
+      "object_bytes": 245224,
+      "imports": [
+        "Init",
+        "RecoveredTables",
+        "CenteredSmooth"
+      ],
+      "objects": {
+        "CenteredOn.olean": {
+          "sha256": "1e30c7af49b15d4a3eab0e659dda963adfcd8637238c107e9661afc5b6cd9ee2",
+          "bytes": 245224
+        }
+      }
+    },
+    {
+      "module": "CenteredLocal",
+      "source": "CenteredLocal.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "df11d30e0af38427898eb392d58f41c1f34d61b4194a7ea6f9be647e4693afc3",
+      "source_bytes": 4973,
+      "object_sha256": "0c80453691faf68c186d1f3acbe403513598ddf4e730ed6f2bc1930d7aba52ea",
+      "object_bytes": 374600,
+      "imports": [
+        "Init",
+        "CenteredOn",
+        "CenteredAgree"
+      ],
+      "objects": {
+        "CenteredLocal.olean": {
+          "sha256": "0c80453691faf68c186d1f3acbe403513598ddf4e730ed6f2bc1930d7aba52ea",
+          "bytes": 374600
+        }
+      }
+    },
+    {
+      "module": "CenteredSection",
+      "source": "CenteredSection.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "6f2d218fbb77f7775e3c159ebfd26a9432e303e49cac90f57edc74f04cf4208e",
+      "source_bytes": 2730,
+      "object_sha256": "d41996caff3752917b4ebe2474a51874a7fc27eee3047571236e8ec0769a3775",
+      "object_bytes": 160272,
+      "imports": [
+        "Init",
+        "CenteredLocal"
+      ],
+      "objects": {
+        "CenteredSection.olean": {
+          "sha256": "d41996caff3752917b4ebe2474a51874a7fc27eee3047571236e8ec0769a3775",
+          "bytes": 160272
+        }
+      }
+    },
+    {
+      "module": "RawOutputNorm",
+      "source": "RawOutputNorm.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "e4446664cf5031b4e76db383e79f9213b9d697ec14f5f075ca8e3c8b6b11d82a",
+      "source_bytes": 3552,
+      "object_sha256": "803854526f00047b04fdaefd9a5fbd5b2f4cfb41cd885cad709407d5177d23ea",
+      "object_bytes": 187792,
+      "imports": [
+        "Init",
+        "CenteredSection"
+      ],
+      "objects": {
+        "RawOutputNorm.olean": {
+          "sha256": "803854526f00047b04fdaefd9a5fbd5b2f4cfb41cd885cad709407d5177d23ea",
+          "bytes": 187792
+        }
+      }
+    },
+    {
+      "module": "RelativeSection",
+      "source": "RelativeSection.lean",
+      "origin_group": "mf01-four-review",
+      "source_sha256": "524dc6569b2e81b9fbf1d4eef475de7200929f3c5ce767d1fe652bd7716c26fd",
+      "source_bytes": 1877,
+      "object_sha256": "7843fb773abf979583d72c3a3fafc7d17fae5d0b5bf8425a602c9f7f5b995ce5",
+      "object_bytes": 67784,
+      "imports": [
+        "Init",
+        "Component"
+      ],
+      "objects": {
+        "RelativeSection.olean": {
+          "sha256": "7843fb773abf979583d72c3a3fafc7d17fae5d0b5bf8425a602c9f7f5b995ce5",
+          "bytes": 67784
+        }
+      }
+    },
+    {
+      "module": "RawLocalSection",
+      "source": "RawLocalSection.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "afb295bd58e4d2c743571ed2933cc0f5bad4d5b6dd3e35485d7617c8d0b6e156",
+      "source_bytes": 3662,
+      "object_sha256": "6d77832dc122b0bff0469b098d63642ec4763af022bc180193853ca61f2bb4b3",
+      "object_bytes": 214416,
+      "imports": [
+        "Init",
+        "RawOutputNorm",
+        "RelativeSection"
+      ],
+      "objects": {
+        "RawLocalSection.olean": {
+          "sha256": "6d77832dc122b0bff0469b098d63642ec4763af022bc180193853ca61f2bb4b3",
+          "bytes": 214416
+        }
+      }
+    },
+    {
+      "module": "ActualBadCells",
+      "source": "ActualBadCells.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "52272eb6598cb00112e63b1e8ccae91b964366ce857b3df512c683b3fec1af7a",
+      "source_bytes": 7525,
+      "object_sha256": "ab08d2e3990bb82a6ecec0e94cbc88a3647547620744a6e84a29b81e4450ece3",
+      "object_bytes": 455728,
+      "imports": [
+        "Init",
+        "HigherTransport",
+        "RawLocalSection"
+      ],
+      "objects": {
+        "ActualBadCells.olean": {
+          "sha256": "ab08d2e3990bb82a6ecec0e94cbc88a3647547620744a6e84a29b81e4450ece3",
+          "bytes": 455728
+        }
+      }
+    },
+    {
+      "module": "OneGate",
+      "source": "OneGate.lean",
+      "origin_group": "mf01-lowgate-section",
+      "source_sha256": "e99e834bb0f6382bbaacc7909f6df7daef1722faa4448bcdcaed2aa45a2b7508",
+      "source_bytes": 1301,
+      "object_sha256": "b0c3e19e6a303dc5c8c933cc89bb6ddce5343ddc419f7a2b25a7038e4c6f45aa",
+      "object_bytes": 244144,
+      "imports": [
+        "Init",
+        "SheetTransfer"
+      ],
+      "objects": {
+        "OneGate.olean": {
+          "sha256": "b0c3e19e6a303dc5c8c933cc89bb6ddce5343ddc419f7a2b25a7038e4c6f45aa",
+          "bytes": 244144
+        }
+      }
+    },
+    {
+      "module": "OneGateSection",
+      "source": "OneGateSection.lean",
+      "origin_group": "mf01-lowgate-section",
+      "source_sha256": "5344deedc4628206b9f39bd10815c4ac31c4dd648c6db45d1fac7d092824ae0b",
+      "source_bytes": 3753,
+      "object_sha256": "5ac37056b9aeac0d389562ae8d58c65d24f342cb14d8bffc1ccbcbd29208f320",
+      "object_bytes": 198760,
+      "imports": [
+        "Init",
+        "OneGate"
+      ],
+      "objects": {
+        "OneGateSection.olean": {
+          "sha256": "5ac37056b9aeac0d389562ae8d58c65d24f342cb14d8bffc1ccbcbd29208f320",
+          "bytes": 198760
+        }
+      }
+    },
+    {
+      "module": "LowGateAlgebra",
+      "source": "LowGateAlgebra.lean",
+      "origin_group": "mf01-lowgate-section",
+      "source_sha256": "15bb38099607295702613017e7239bc9e41a1d7da15a7f7041fa8eff3afc5328",
+      "source_bytes": 2588,
+      "object_sha256": "020c7ee9d377b7ec95094ab8aa6fc2742e73f034f7d3c34a5e5625be836d9d33",
+      "object_bytes": 594424,
+      "imports": [
+        "Init",
+        "FullDegree"
+      ],
+      "objects": {
+        "LowGateAlgebra.olean": {
+          "sha256": "020c7ee9d377b7ec95094ab8aa6fc2742e73f034f7d3c34a5e5625be836d9d33",
+          "bytes": 594424
+        }
+      }
+    },
+    {
+      "module": "TwoGateSection",
+      "source": "TwoGateSection.lean",
+      "origin_group": "mf01-lowgate-section",
+      "source_sha256": "6c27144468339970d0e16d98a808cfac9b770fde36682c6dd235cedd7ed74c1c",
+      "source_bytes": 7026,
+      "object_sha256": "44546083bf73b54e87ab318f07053facce2c49cb0ba379543efe72becfc1cb79",
+      "object_bytes": 716176,
+      "imports": [
+        "Init",
+        "LowGateAlgebra"
+      ],
+      "objects": {
+        "TwoGateSection.olean": {
+          "sha256": "44546083bf73b54e87ab318f07053facce2c49cb0ba379543efe72becfc1cb79",
+          "bytes": 716176
+        }
+      }
+    },
+    {
+      "module": "LowGateMain",
+      "source": "LowGateMain.lean",
+      "origin_group": "mf01-lowgate-section",
+      "source_sha256": "36bf190a284e43d0c0f3bd077f93d2536ce64e9a681019b724369e102e27824c",
+      "source_bytes": 2460,
+      "object_sha256": "63c123eb57f387c4ee3e847bca0979795316c7dfc47c7acdc5d12bb714279f75",
+      "object_bytes": 69944,
+      "imports": [
+        "Init",
+        "OneGateSection",
+        "TwoGateSection",
+        "SheetNonempty"
+      ],
+      "objects": {
+        "LowGateMain.olean": {
+          "sha256": "63c123eb57f387c4ee3e847bca0979795316c7dfc47c7acdc5d12bb714279f75",
+          "bytes": 69944
+        }
+      }
+    },
+    {
+      "module": "AllBudgetConsumer",
+      "source": "AllBudgetConsumer.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "02ef87e45d88e378bc607c9c1444ff30aaae8850e0819480c079a75426da52c1",
+      "source_bytes": 4010,
+      "object_sha256": "ad1d76ec3a3f3131006c6701d6cf6e246fa630bc4af89439ce965b82ab598580",
+      "object_bytes": 270992,
+      "imports": [
+        "Init",
+        "ActualBadCells",
+        "LowGateMain"
+      ],
+      "objects": {
+        "AllBudgetConsumer.olean": {
+          "sha256": "ad1d76ec3a3f3131006c6701d6cf6e246fa630bc4af89439ce965b82ab598580",
+          "bytes": 270992
+        }
+      }
+    },
+    {
+      "module": "ActualGoodGuard",
+      "source": "ActualGoodGuard.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "f9ff8f812ef1ad6cee12d060b2a2770d74b1ba4e8bfb58be3937b03d0a0a8b7d",
+      "source_bytes": 1689,
+      "object_sha256": "1f7420bd8e6f127f32bdb5ae98ac294771ed25354d1bfa3f9efea2905ba57a69",
+      "object_bytes": 136736,
+      "imports": [
+        "Init",
+        "RawLocalSection"
+      ],
+      "objects": {
+        "ActualGoodGuard.olean": {
+          "sha256": "1f7420bd8e6f127f32bdb5ae98ac294771ed25354d1bfa3f9efea2905ba57a69",
+          "bytes": 136736
+        }
+      }
+    },
+    {
+      "module": "GateVector",
+      "source": "GateVector.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "910841f46b65da771360e341086f8e42c28bf0058265909578627108fdc6a2b3",
+      "source_bytes": 2813,
+      "object_sha256": "75a5f0831a23713c3c1525619d31452bd5d6a50311e9fbdbbbb88ea909b1beaf",
+      "object_bytes": 292456,
+      "imports": [
+        "Init",
+        "ActualGoodGuard"
+      ],
+      "objects": {
+        "GateVector.olean": {
+          "sha256": "75a5f0831a23713c3c1525619d31452bd5d6a50311e9fbdbbbb88ea909b1beaf",
+          "bytes": 292456
+        }
+      }
+    },
+    {
+      "module": "ActualExclusionBridge",
+      "source": "ActualExclusionBridge.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "c3294560065e92316568ecf0f128492a44cf0664ef65e51040f9ebcf63e3256f",
+      "source_bytes": 4262,
+      "object_sha256": "ae83cc370e1f77ce83349cae87b78c3470287a615bffb4b72fe91ff1fd00109c",
+      "object_bytes": 677024,
+      "imports": [
+        "Init",
+        "GateVector",
+        "HigherTransport"
+      ],
+      "objects": {
+        "ActualExclusionBridge.olean": {
+          "sha256": "ae83cc370e1f77ce83349cae87b78c3470287a615bffb4b72fe91ff1fd00109c",
+          "bytes": 677024
+        }
+      }
+    },
+    {
+      "module": "ActualSignGuards",
+      "source": "ActualSignGuards.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "d9555e0f76021ba89dd3e966be1e2fe8a0cb450f51969d6291a578775827fda8",
+      "source_bytes": 1689,
+      "object_sha256": "cf1ee31657f7c903ecd601234dedbbadd8f2a46222f0f71174ac40ffc23b957a",
+      "object_bytes": 237856,
+      "imports": [
+        "Init",
+        "AmbientExtract"
+      ],
+      "objects": {
+        "ActualSignGuards.olean": {
+          "sha256": "cf1ee31657f7c903ecd601234dedbbadd8f2a46222f0f71174ac40ffc23b957a",
+          "bytes": 237856
+        }
+      }
+    },
+    {
+      "module": "RawGuardFinal",
+      "source": "RawGuardFinal.lean",
+      "origin_group": "mf01-general-quadratic",
+      "source_sha256": "27fd9da1960c17f0f2a2409b17c10f88224c197a9f6442bf702c244d931de8ac",
+      "source_bytes": 1944,
+      "object_sha256": "9fe027251c649c2484c37c11caacbc0217182528158bbda504faef6a84d3e8c8",
+      "object_bytes": 157680,
+      "imports": [
+        "Init",
+        "ActualExclusionBridge",
+        "ActualBadCells",
+        "ActualSignGuards"
+      ],
+      "objects": {
+        "RawGuardFinal.olean": {
+          "sha256": "9fe027251c649c2484c37c11caacbc0217182528158bbda504faef6a84d3e8c8",
+          "bytes": 157680
+        }
+      }
+    },
+    {
+      "module": "GeneralRawFinal",
+      "source": "GeneralRawFinal.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "bf7746afce9dd4d18d0ca1dc9198646ffa5865580d21fee9e2045f8bb7ff50ac",
+      "source_bytes": 1682,
+      "object_sha256": "2be807fa5613a172873679280571e8d4278e79be6350ed328a85afed6e274d32",
+      "object_bytes": 61464,
+      "imports": [
+        "Init",
+        "AllBudgetConsumer",
+        "RawGuardFinal"
+      ],
+      "objects": {
+        "GeneralRawFinal.olean": {
+          "sha256": "2be807fa5613a172873679280571e8d4278e79be6350ed328a85afed6e274d32",
+          "bytes": 61464
+        }
+      }
+    },
+    {
+      "module": "GeneralRawRobustFinal",
+      "source": "GeneralRawRobustFinal.lean",
+      "origin_group": "integration-v1",
+      "source_sha256": "1e4d62ac076702b81d14fc486ab1fdf95fed0e9e2937ba58d5331b6649912f24",
+      "source_bytes": 1359,
+      "object_sha256": "4f8c56c13af4b2ae10558ea3c43be06f5b01b5c8aea9273cb62611031d7970e0",
+      "object_bytes": 79496,
+      "imports": [
+        "Init",
+        "GeneralRawFinal"
+      ],
+      "objects": {
+        "GeneralRawRobustFinal.olean": {
+          "sha256": "4f8c56c13af4b2ae10558ea3c43be06f5b01b5c8aea9273cb62611031d7970e0",
+          "bytes": 79496
+        }
+      }
+    },
+    {
+      "module": "FixedComponent",
+      "source": "FixedComponent.lean",
+      "origin_group": "mf01-section8",
+      "source_sha256": "d58478e84b93eb8d920b592710acafcc1c59d38b2cc188f5a8df83de88f2d3ef",
+      "source_bytes": 2082,
+      "object_sha256": "c47f21466dfa8d6f603c2d83a81e24635dee3f14b12e22e7d17c910e41a97884",
+      "object_bytes": 70632,
+      "imports": [
+        "Init",
+        "RawCompiler"
+      ],
+      "objects": {
+        "FixedComponent.olean": {
+          "sha256": "c47f21466dfa8d6f603c2d83a81e24635dee3f14b12e22e7d17c910e41a97884",
+          "bytes": 70632
+        }
+      }
+    },
+    {
+      "module": "SignBudget.AsymRoots",
+      "source": "SignBudget/AsymRoots.lean",
+      "origin_group": "mf01-section8",
+      "source_sha256": "3392e8b181b6deee8f167e908c38a84ab6e7f6ce8a153df0f624c7133e3d1e77",
+      "source_bytes": 3748,
+      "object_sha256": "9e9c74bb3666ae23cee26e0e266e4939eeec902a2149f4ee99b7ad8bd4b34ec6",
+      "object_bytes": 74224,
+      "imports": [
+        "Init",
+        "SignBudget.Model"
+      ],
+      "objects": {
+        "AsymRoots.olean.server": {
+          "sha256": "1152e056943d139c1d57d787f7e01552ac529ad0b1c5a8975f2a85a7d4166987",
+          "bytes": 6280
+        },
+        "AsymRoots.ir": {
+          "sha256": "f70d593f211a9fc59a329775fe459a3c521ca4d142bbf83e51f78190561cb70d",
+          "bytes": 25240
+        },
+        "AsymRoots.olean": {
+          "sha256": "9e9c74bb3666ae23cee26e0e266e4939eeec902a2149f4ee99b7ad8bd4b34ec6",
+          "bytes": 74224
+        },
+        "AsymRoots.olean.private": {
+          "sha256": "2f47bf3f2f1236a9d0882aaeb7bb9d34094a323f47cf8b709de9a29f3349591f",
+          "bytes": 13049688
+        }
+      }
+    },
+    {
+      "module": "SignBudget.Composition",
+      "source": "SignBudget/Composition.lean",
+      "origin_group": "mf01-section8",
+      "source_sha256": "f40621e715009dc93172dd4804c55507d9ab763e8c39cec0e154ea089b0af490",
+      "source_bytes": 2348,
+      "object_sha256": "502d67271cac5371e67f085e654541d67371bbcead55331dd6db99c42a9bf857",
+      "object_bytes": 16912,
+      "imports": [
+        "Init",
+        "SignBudget.Model"
+      ],
+      "objects": {
+        "Composition.olean.private": {
+          "sha256": "2f06f1c1c21981d7d25cb3f7abeabc52ed93d97440f145569da5fd6994c8f00b",
+          "bytes": 137216
+        },
+        "Composition.ir": {
+          "sha256": "4fd65e6ad386a019d640572c6d670e7acfa86f4d43312307bbd8e63069d3ba4b",
+          "bytes": 1400
+        },
+        "Composition.olean": {
+          "sha256": "502d67271cac5371e67f085e654541d67371bbcead55331dd6db99c42a9bf857",
+          "bytes": 16912
+        },
+        "Composition.olean.server": {
+          "sha256": "8698f0f67a4d268ca4c5c618dc81d62d944745e834152dc11deeefc654c2cf7a",
+          "bytes": 2336
+        }
+      }
+    },
+    {
+      "module": "SignBudget.AsymCircuit",
+      "source": "SignBudget/AsymCircuit.lean",
+      "origin_group": "mf01-section8",
+      "source_sha256": "acdb55052afa43bb1552e9a587944e7a1d16917178b41632ecf00b25284bc79f",
+      "source_bytes": 5599,
+      "object_sha256": "ae389dabad408bb54a0da2a294ff7abaa10cb20c31fbc8e04371b151b4d35b52",
+      "object_bytes": 66864,
+      "imports": [
+        "Init",
+        "SignBudget.AsymRoots",
+        "SignBudget.Composition"
+      ],
+      "objects": {
+        "AsymCircuit.olean.private": {
+          "sha256": "4278d75df2b16ec5b17a092846b20e9e13c395736f1cffeb288cc5972be8f260",
+          "bytes": 14018920
+        },
+        "AsymCircuit.ir": {
+          "sha256": "7960c8e2b2434577755cff354eef8588f5f7430148a36641824c40c8d8981041",
+          "bytes": 26968
+        },
+        "AsymCircuit.olean": {
+          "sha256": "ae389dabad408bb54a0da2a294ff7abaa10cb20c31fbc8e04371b151b4d35b52",
+          "bytes": 66864
+        },
+        "AsymCircuit.olean.server": {
+          "sha256": "a0281a3cd03198d440883cc5ffbddacbc873bf8828a2cebc6da52b831b4f5bdc",
+          "bytes": 5672
+        }
+      }
+    },
+    {
+      "module": "SignBudget.Asymmetric",
+      "source": "SignBudget/Asymmetric.lean",
+      "origin_group": "mf01-section8",
+      "source_sha256": "f008ac5e868f385825c867b83ef812ec58bc61bc2e082b7588466ff97845cb63",
+      "source_bytes": 4946,
+      "object_sha256": "fa9f91363da61001d36bb7333203a43369d6a7e16012b5ab81b6ffad47771f94",
+      "object_bytes": 24544,
+      "imports": [
+        "Init",
+        "Mathlib.Topology.Algebra.Polynomial",
+        "SignBudget.AsymCircuit"
+      ],
+      "objects": {
+        "Asymmetric.olean.private": {
+          "sha256": "b235c1a6b8f325c1d1534b6bf00f8acaba37d677082820749d19aa40cc0f10bf",
+          "bytes": 13156464
+        },
+        "Asymmetric.olean.server": {
+          "sha256": "270aba4de3e7bba12bf34951444fc7dab3120791920279275d77dcce0586c85f",
+          "bytes": 3168
+        },
+        "Asymmetric.ir": {
+          "sha256": "d20df89b3e744748ee431377376c236bf0282a62779eef5a7fca9850e6f3381d",
+          "bytes": 1744
+        },
+        "Asymmetric.olean": {
+          "sha256": "fa9f91363da61001d36bb7333203a43369d6a7e16012b5ab81b6ffad47771f94",
+          "bytes": 24544
+        }
+      }
+    },
+    {
+      "module": "SignBudget.AsymExplicit",
+      "source": "SignBudget/AsymExplicit.lean",
+      "origin_group": "mf01-section8",
+      "source_sha256": "9054b6b51e0e2653f28ee557b27fa643174a8ef77ec8dc5ec845347d814f011a",
+      "source_bytes": 8823,
+      "object_sha256": "5614cba72354ae78051f163b63b53761a48000df72ff1fb138f473e36396a762",
+      "object_bytes": 50952,
+      "imports": [
+        "Init",
+        "SignBudget.Asymmetric"
+      ],
+      "objects": {
+        "AsymExplicit.olean": {
+          "sha256": "5614cba72354ae78051f163b63b53761a48000df72ff1fb138f473e36396a762",
+          "bytes": 50952
+        },
+        "AsymExplicit.olean.server": {
+          "sha256": "bba1cc52e9dab22eac8bb03daacd0adc8eab3b05b829380ad843a820ca6fe5cf",
+          "bytes": 6440
+        },
+        "AsymExplicit.olean.private": {
+          "sha256": "4faf6584dd57da1fc4867f15e723a102885df8e9b0d918553793cd0646c71135",
+          "bytes": 8866256
+        },
+        "AsymExplicit.ir": {
+          "sha256": "d50ec7ad6ef9d5cf7537a431791267f376860a921806eaa71a68ab7aa7268732",
+          "bytes": 28880
+        }
+      }
+    },
+    {
+      "module": "SignBudget.Amplifier",
+      "source": "SignBudget/Amplifier.lean",
+      "origin_group": "mf01-section8",
+      "source_sha256": "8b512bdbbe47a7df6762ac52330117a8869e5c3ae3617e43ef1194b6d3c3b673",
+      "source_bytes": 15389,
+      "object_sha256": "02bd73de6e66ce48fd3b90c71786171fe137e08883abf879bc343e01b03fb8e1",
+      "object_bytes": 117320,
+      "imports": [
+        "Init",
+        "SignBudget.Model"
+      ],
+      "objects": {
+        "Amplifier.olean.private": {
+          "sha256": "3e8e8e4a0f983aa97043324825eb743076fbf40bd5e023029b749afe05a0aaad",
+          "bytes": 1897848
+        },
+        "Amplifier.olean.server": {
+          "sha256": "95ad41ec7e983a6dd46b75bc3029b33cee9cf47e5867476fbcaea290fcb4c43f",
+          "bytes": 8208
+        },
+        "Amplifier.ir": {
+          "sha256": "51b6b55f53a887c115666614b0d87eeb291fe6bef0a6bd2befea6629c99ea70d",
+          "bytes": 23072
+        },
+        "Amplifier.olean": {
+          "sha256": "02bd73de6e66ce48fd3b90c71786171fe137e08883abf879bc343e01b03fb8e1",
+          "bytes": 117320
+        }
+      }
+    },
+    {
+      "module": "SignBudget.Gap",
+      "source": "SignBudget/Gap.lean",
+      "origin_group": "mf01-section8",
+      "source_sha256": "59737c179a3ce165088fc2e022f53d3df703d2cf02510c862c8f6d2a669e28b4",
+      "source_bytes": 7854,
+      "object_sha256": "127ec5121243c350252446d5ee6e9c15baaec84157633089d7d2ae2133e03ac1",
+      "object_bytes": 43424,
+      "imports": [
+        "Init",
+        "SignBudget.Amplifier",
+        "SignBudget.Composition"
+      ],
+      "objects": {
+        "Gap.olean.server": {
+          "sha256": "41aaf78ec75523f1d8c8775b2107d262e0f9fedca4940a731abc16a2c76f2d7a",
+          "bytes": 7032
+        },
+        "Gap.olean": {
+          "sha256": "127ec5121243c350252446d5ee6e9c15baaec84157633089d7d2ae2133e03ac1",
+          "bytes": 43424
+        },
+        "Gap.olean.private": {
+          "sha256": "5df97f7ee593bc170ddff585c87728d59aee03193502726cf3d8e523884ae2b5",
+          "bytes": 1212320
+        },
+        "Gap.ir": {
+          "sha256": "74a4d431fdafb8428bacd2b026e06292c51ff5ed56bdeac7261afd81ae41b836",
+          "bytes": 1520
+        }
+      }
+    },
+    {
+      "module": "SignBudget.LagState",
+      "source": "SignBudget/LagState.lean",
+      "origin_group": "mf01-section8",
+      "source_sha256": "c89da958df4cfdef3bfcc6818280960668b7ae9ef8dd17cc8424da8565d248f5",
+      "source_bytes": 8867,
+      "object_sha256": "99914407bb2a26dd48f3d8430c387da6b3bbc1b5b1e5ef382bce7de73d6001d2",
+      "object_bytes": 127432,
+      "imports": [
+        "Init",
+        "SignBudget.Model"
+      ],
+      "objects": {
+        "LagState.olean.private": {
+          "sha256": "3615de5b62ab83e17f526c22d687b138a00ae3af5df43f9f766f173d2628b025",
+          "bytes": 1324256
+        },
+        "LagState.olean": {
+          "sha256": "99914407bb2a26dd48f3d8430c387da6b3bbc1b5b1e5ef382bce7de73d6001d2",
+          "bytes": 127432
+        },
+        "LagState.ir": {
+          "sha256": "38f18fa238b22325653e01f356c55c891c1ed645476b6eb4977097006046e0a4",
+          "bytes": 6520
+        },
+        "LagState.olean.server": {
+          "sha256": "43c6e362b4d87d95ad8f517e69c3c703f8fe8fa7078a2d69ddbff3059e45cf7f",
+          "bytes": 13704
+        }
+      }
+    },
+    {
+      "module": "SignBudget.LagTrigger",
+      "source": "SignBudget/LagTrigger.lean",
+      "origin_group": "mf01-section8",
+      "source_sha256": "ccf98269d9e07d9d62117cd29778d440ff0c83a163371c9d2411ba8cd540ee91",
+      "source_bytes": 5376,
+      "object_sha256": "2a7bf0cb33f429f7fc008c626c2b004c214f0443fe7445e81e2c4b19485498fc",
+      "object_bytes": 45048,
+      "imports": [
+        "Init",
+        "SignBudget.LagState"
+      ],
+      "objects": {
+        "LagTrigger.olean.server": {
+          "sha256": "7f91df14bf9197a00e38abdbea6e6bb14359af38a2295ac07ab53883bd401cbf",
+          "bytes": 4752
+        },
+        "LagTrigger.ir": {
+          "sha256": "6c110979a24c677dbae1982e38afbb27b0cb6aa569e5b713b719b23d4a630037",
+          "bytes": 1408
+        },
+        "LagTrigger.olean.private": {
+          "sha256": "0cfee016efed13477a9943b74e13183c235fb442b356dc4274180923c633ec1a",
+          "bytes": 1138576
+        },
+        "LagTrigger.olean": {
+          "sha256": "2a7bf0cb33f429f7fc008c626c2b004c214f0443fe7445e81e2c4b19485498fc",
+          "bytes": 45048
+        }
+      }
+    },
+    {
+      "module": "SignBudget.LagDecay",
+      "source": "SignBudget/LagDecay.lean",
+      "origin_group": "mf01-section8",
+      "source_sha256": "465db3f62e4c9d7a4f33cbf912153bda1e290c222821af03dbc5448b3e71132b",
+      "source_bytes": 7600,
+      "object_sha256": "69bae84e8c03b987df05b167e0444da0c81a3a4f6c5dc90736e90f2c1eaab4ac",
+      "object_bytes": 36712,
+      "imports": [
+        "Init",
+        "SignBudget.LagTrigger"
+      ],
+      "objects": {
+        "LagDecay.olean": {
+          "sha256": "69bae84e8c03b987df05b167e0444da0c81a3a4f6c5dc90736e90f2c1eaab4ac",
+          "bytes": 36712
+        },
+        "LagDecay.olean.private": {
+          "sha256": "30bd0e549280753d10e43684cd09a56fa3ff42d14a04f930672e6195e78da0c5",
+          "bytes": 1186152
+        },
+        "LagDecay.ir": {
+          "sha256": "96eda45a73e7a7458b0432bde265fc21905d87bf03078c8456505ea391d8f022",
+          "bytes": 1408
+        },
+        "LagDecay.olean.server": {
+          "sha256": "a546f3454930220b301958ba95462883902b623c8e81372e6d76e6127f150418",
+          "bytes": 4352
+        }
+      }
+    },
+    {
+      "module": "SignBudget.LagRead",
+      "source": "SignBudget/LagRead.lean",
+      "origin_group": "mf01-section8",
+      "source_sha256": "b1a51199e4c7652006dc996f8c8ac81cf04ce931346ae3528b400753c4720986",
+      "source_bytes": 8436,
+      "object_sha256": "bffdc0e2bdcdc2a9286268b462d6fa4cb74f6c94eb2543d000b7652c84773cac",
+      "object_bytes": 53072,
+      "imports": [
+        "Init",
+        "SignBudget.LagDecay"
+      ],
+      "objects": {
+        "LagRead.ir": {
+          "sha256": "6f89f314149a12bfd9acea4d0cd628d374032b79b57d55d0014dc49cb96eb713",
+          "bytes": 6520
+        },
+        "LagRead.olean.private": {
+          "sha256": "7f217feda5f4b99cf10b8d3abf4967d5cdbf35ee5a7b8078ac0932cbd424754f",
+          "bytes": 649448
+        },
+        "LagRead.olean.server": {
+          "sha256": "132f9bca16bed849e476d4487a301b04d10cfc6c0a4a918e25ad84a339cfd49d",
+          "bytes": 4144
+        },
+        "LagRead.olean": {
+          "sha256": "bffdc0e2bdcdc2a9286268b462d6fa4cb74f6c94eb2543d000b7652c84773cac",
+          "bytes": 53072
+        }
+      }
+    },
+    {
+      "module": "SignBudget.LagCircuit",
+      "source": "SignBudget/LagCircuit.lean",
+      "origin_group": "mf01-section8",
+      "source_sha256": "6a9d4e0a08a467a9a192c533aba87c54c94427ac47ff4f6101c078e843972041",
+      "source_bytes": 3840,
+      "object_sha256": "c4ff6beabbb700ccb58dc935248f741848a7988b81ec7071d343364d329cd159",
+      "object_bytes": 91312,
+      "imports": [
+        "Init",
+        "SignBudget.LagRead"
+      ],
+      "objects": {
+        "LagCircuit.olean.server": {
+          "sha256": "8dc3f82c980d04c542d073839e069ed19fb17e671b533c9d1a00a1cc4774dc71",
+          "bytes": 4392
+        },
+        "LagCircuit.ir": {
+          "sha256": "2c8137f2a0ee622236cb0fd17322a5ff1b3418eaa8023a364aa2ff7a7c527035",
+          "bytes": 6520
+        },
+        "LagCircuit.olean.private": {
+          "sha256": "a8617c5c7219711e409ea9bcc273fe29dde920507c81d9799701a589a218753e",
+          "bytes": 303992
+        },
+        "LagCircuit.olean": {
+          "sha256": "c4ff6beabbb700ccb58dc935248f741848a7988b81ec7071d343364d329cd159",
+          "bytes": 91312
+        }
+      }
+    },
+    {
+      "module": "SignBudget.LagInverse",
+      "source": "SignBudget/LagInverse.lean",
+      "origin_group": "mf01-section8",
+      "source_sha256": "dde1f5e934b310fbe52cab51b100081c54e8f9b3dfd1314a610e172edfc2854f",
+      "source_bytes": 3222,
+      "object_sha256": "152f0ffa18906134837f9abdefe6dfdd21a9324537191d1143f85eb4474e2c9c",
+      "object_bytes": 60208,
+      "imports": [
+        "Init",
+        "SignBudget.LagCircuit"
+      ],
+      "objects": {
+        "LagInverse.olean.private": {
+          "sha256": "6cccb8430f25c83de02222a679b2451825bc4dd91a4efed34e42c9891201e165",
+          "bytes": 294072
+        },
+        "LagInverse.olean.server": {
+          "sha256": "4fd327433c0b5dab7444a41951bc5f91b2579eaef806d7bb160bf72021583d73",
+          "bytes": 2592
+        },
+        "LagInverse.olean": {
+          "sha256": "152f0ffa18906134837f9abdefe6dfdd21a9324537191d1143f85eb4474e2c9c",
+          "bytes": 60208
+        },
+        "LagInverse.ir": {
+          "sha256": "6cb7ce8b6f9da8ee489722845115809b61a841d31a718ffcd335482e8cf8d3dd",
+          "bytes": 6528
+        }
+      }
+    },
+    {
+      "module": "SignBudget.LagNormalize",
+      "source": "SignBudget/LagNormalize.lean",
+      "origin_group": "mf01-section8",
+      "source_sha256": "93c3a105c163e4e966dc6c133c711e35079dd575cd2993a76393d454364783cd",
+      "source_bytes": 3641,
+      "object_sha256": "88c747539851365f6f532505466551b740052cb62c5ee4e65931a548e6b65b23",
+      "object_bytes": 27160,
+      "imports": [
+        "Init",
+        "SignBudget.LagInverse"
+      ],
+      "objects": {
+        "LagNormalize.olean.private": {
+          "sha256": "dd85c7b5899038b6f960f89e9c9593fbf6d9eca329b0ed54b48873b1039c06a5",
+          "bytes": 432784
+        },
+        "LagNormalize.olean": {
+          "sha256": "88c747539851365f6f532505466551b740052cb62c5ee4e65931a548e6b65b23",
+          "bytes": 27160
+        },
+        "LagNormalize.ir": {
+          "sha256": "57493abde308534c6cc7423fd0e6f8501ba1cfc8823569ff482bb97f61306e22",
+          "bytes": 3104
+        },
+        "LagNormalize.olean.server": {
+          "sha256": "0a2f5137a6aeca4d14b1d12ce137154dca103c8bdadfdc6ba17785bafefb4cf4",
+          "bytes": 2848
+        }
+      }
+    },
+    {
+      "module": "SignBudget.LaggedGap",
+      "source": "SignBudget/LaggedGap.lean",
+      "origin_group": "mf01-section8",
+      "source_sha256": "3f0bad79c5d142f775190914fe395aec8e374e961b3bec2d54c5e1fe819914df",
+      "source_bytes": 4541,
+      "object_sha256": "41be55051380d3a4e5613373b7556cf4e9ff6ff70b958ef9fbbf8c5031d0cc0c",
+      "object_bytes": 35120,
+      "imports": [
+        "Init",
+        "SignBudget.LagNormalize"
+      ],
+      "objects": {
+        "LaggedGap.ir": {
+          "sha256": "f841298f7ab7a36fb16c2876706dedfecfcba3aa95594ecc53b70ad7ef17b5bd",
+          "bytes": 1408
+        },
+        "LaggedGap.olean": {
+          "sha256": "41be55051380d3a4e5613373b7556cf4e9ff6ff70b958ef9fbbf8c5031d0cc0c",
+          "bytes": 35120
+        },
+        "LaggedGap.olean.private": {
+          "sha256": "b970d9905320252ac5684051c885a908e65c448012f5e6f04b54f22a2edda6ad",
+          "bytes": 286016
+        },
+        "LaggedGap.olean.server": {
+          "sha256": "add98072ae29bbc6878de379f7a5a6251b44b72cfa484e84b87438ee741668d6",
+          "bytes": 3448
+        }
+      }
+    },
+    {
+      "module": "SignBudget.Concrete",
+      "source": "SignBudget/Concrete.lean",
+      "origin_group": "mf01-section8",
+      "source_sha256": "c77dbee660c205042d3f2327b6e83ee6c136dccc65ed2629cb8866faeddd6e5d",
+      "source_bytes": 7970,
+      "object_sha256": "d64ac0a9991f26371467b9840afd6a99ea399858308e05ec0c6e5dbc66e6b01c",
+      "object_bytes": 49016,
+      "imports": [
+        "Init",
+        "SignBudget.AsymExplicit",
+        "SignBudget.Gap",
+        "SignBudget.LaggedGap"
+      ],
+      "objects": {
+        "Concrete.ir": {
+          "sha256": "c50208888fa36cc0607ca80703a27feb1cd8c3a9953d7cafea32c3ada1cf1f74",
+          "bytes": 10392
+        },
+        "Concrete.olean.private": {
+          "sha256": "8ff709ea3c18d152ea9ecdfd2cd5b680b4d7d88f9464a31ac2a90e0c5526197b",
+          "bytes": 734952
+        },
+        "Concrete.olean": {
+          "sha256": "d64ac0a9991f26371467b9840afd6a99ea399858308e05ec0c6e5dbc66e6b01c",
+          "bytes": 49016
+        },
+        "Concrete.olean.server": {
+          "sha256": "4131e3dd8300a176cc6d4c62d0ae8a5eff06e820247205a196a1cf52610c1e17",
+          "bytes": 8176
+        }
+      }
+    },
+    {
+      "module": "SignCompetition.CircuitCore",
+      "source": "SignCompetition/CircuitCore.lean",
+      "origin_group": "mf01-section8",
+      "source_sha256": "2da739c33ea65ee89a619859143a24f5b5ebf3ed5cc2937d8b0c80f33004fc35",
+      "source_bytes": 2231,
+      "object_sha256": "272984c99f8b333866df62f93ecbfb46330f8b6fde2dab423f5382d33f1837b5",
+      "object_bytes": 15048,
+      "imports": [
+        "Init",
+        "SignBudget.CompilerCore",
+        "SignBudget.Concrete",
+        "Mathlib.Topology.ContinuousMap.Compact"
+      ],
+      "objects": {
+        "CircuitCore.ir": {
+          "sha256": "8bbe0bc55f7227fa3c4bc77d7b68a211583e8ad5bbdf0190c6ff526556ec0f3c",
+          "bytes": 1856
+        },
+        "CircuitCore.olean.server": {
+          "sha256": "26909c8140203bb3a6e4e844868e88df98e0162c835ec55fc2290507d32f2c2c",
+          "bytes": 3472
+        },
+        "CircuitCore.olean": {
+          "sha256": "272984c99f8b333866df62f93ecbfb46330f8b6fde2dab423f5382d33f1837b5",
+          "bytes": 15048
+        },
+        "CircuitCore.olean.private": {
+          "sha256": "9e4541e257592fcdf45a3ef3a65e4a032bbc9dd4688945d1f574c7769d6186fc",
+          "bytes": 43768
+        }
+      }
+    },
+    {
+      "module": "SignCompetition.Routes",
+      "source": "SignCompetition/Routes.lean",
+      "origin_group": "mf01-section8",
+      "source_sha256": "64195360102994a6b14a49373040ec008e9971524119e5b5c623e5fad8dc8d9c",
+      "source_bytes": 9009,
+      "object_sha256": "51514b65644d746eaf29997e378804f39ced2dae7b2fa886ab45e56f4c9e6779",
+      "object_bytes": 38248,
+      "imports": [
+        "Init",
+        "SignCompetition.CircuitCore"
+      ],
+      "objects": {
+        "Routes.olean.private": {
+          "sha256": "515b5ab50b9306bb2881b5afb3a5dc8fbd74abf62bb7441870268a956e5e8847",
+          "bytes": 702784
+        },
+        "Routes.olean.server": {
+          "sha256": "b06c254bc5eac226ab0df137e9f16a94573e64c4d9741df6bff9a78ce43f3d9b",
+          "bytes": 7688
+        },
+        "Routes.olean": {
+          "sha256": "51514b65644d746eaf29997e378804f39ced2dae7b2fa886ab45e56f4c9e6779",
+          "bytes": 38248
+        },
+        "Routes.ir": {
+          "sha256": "c23eefefb5c283b8c63cbff6276627ad542a370115b2a8251d4986352d1ddbd5",
+          "bytes": 1408
+        }
+      }
+    },
+    {
+      "module": "SignCompetition.Margins",
+      "source": "SignCompetition/Margins.lean",
+      "origin_group": "mf01-section8",
+      "source_sha256": "75f8e46603d59ae7cf6d5699928199c7b668c157653009089de7fa8d54d665ff",
+      "source_bytes": 4339,
+      "object_sha256": "97df388d6df21702dd6304f92659455fe2d37085e558c445a0cb6eeea067d5d4",
+      "object_bytes": 22544,
+      "imports": [
+        "Init",
+        "SignCompetition.Routes"
+      ],
+      "objects": {
+        "Margins.olean": {
+          "sha256": "97df388d6df21702dd6304f92659455fe2d37085e558c445a0cb6eeea067d5d4",
+          "bytes": 22544
+        },
+        "Margins.olean.private": {
+          "sha256": "04fc8d276d90dda803a9c69da99ca46b3623c75e9da7fc7d55eab306a5c7776d",
+          "bytes": 361904
+        },
+        "Margins.olean.server": {
+          "sha256": "f76b27902f6daf0721d1002b75ca30662af41163a613a2ecb8f05772b5e47f83",
+          "bytes": 3368
+        },
+        "Margins.ir": {
+          "sha256": "43e13c91f211e546a4c26e6e7a569eb8456ff61a8312dee517751966c1e70748",
+          "bytes": 1400
+        }
+      }
+    },
+    {
+      "module": "Certificates",
+      "source": "Certificates.lean",
+      "origin_group": "mf01-section8",
+      "source_sha256": "4caaa03169421998f177a787ad8c68f03fe8295f860346cf3f6a159323815aab",
+      "source_bytes": 5270,
+      "object_sha256": "0c31107f888488182b8a10dbd2399096a5fc22a891df63017fb3e6b62fb4f2ba",
+      "object_bytes": 182632,
+      "imports": [
+        "Init",
+        "FixedComponent",
+        "SignCompetition.Margins"
+      ],
+      "objects": {
+        "Certificates.olean": {
+          "sha256": "0c31107f888488182b8a10dbd2399096a5fc22a891df63017fb3e6b62fb4f2ba",
+          "bytes": 182632
+        }
+      }
+    },
+    {
+      "module": "StrictBudget",
+      "source": "StrictBudget.lean",
+      "origin_group": "mf01-section8",
+      "source_sha256": "a5fbdb75dd46c55785ec1365edf2d112cc275367a05533597c651913b711c63a",
+      "source_bytes": 1730,
+      "object_sha256": "db547cbe712dc6af3ca408ed931b6d6d1a99b38d644c894cd080a0faf71ae19b",
+      "object_bytes": 46952,
+      "imports": [
+        "Init",
+        "FixedComponent"
+      ],
+      "objects": {
+        "StrictBudget.olean": {
+          "sha256": "db547cbe712dc6af3ca408ed931b6d6d1a99b38d644c894cd080a0faf71ae19b",
+          "bytes": 46952
+        }
+      }
+    },
+    {
+      "module": "GeneralSectionEight",
+      "source": "GeneralSectionEight.lean",
+      "origin_group": "mf01-section8",
+      "source_sha256": "7a503270dcba340f652225bdfdb8a2c6c61af027ca84adee7ed605314eddbc3a",
+      "source_bytes": 4297,
+      "object_sha256": "4be8b272ab522745f2d2eb4d7bd08447af5dd9558fe037211d66be98e7b651c5",
+      "object_bytes": 76272,
+      "imports": [
+        "Init",
+        "GeneralRawFinal",
+        "Certificates",
+        "StrictBudget"
+      ],
+      "objects": {
+        "GeneralSectionEight.olean": {
+          "sha256": "4be8b272ab522745f2d2eb4d7bd08447af5dd9558fe037211d66be98e7b651c5",
+          "bytes": 76272
+        }
+      }
+    }
+  ],
+  "external_import_objects": [
+    {
+      "module": "Init",
+      "object_sha256": "762f86f7f4e90b7fc2e9840d1be8daa788b9059d75e2654f9561ecffab2df85e",
+      "object_bytes": 5704,
+      "provenance": "Lean 4.37.1 distribution"
+    },
+    {
+      "module": "Mathlib.Algebra.MvPolynomial.PDeriv",
+      "object_sha256": "34a4a02bf847dedfd202203795eab510433688a0a8ca6be511596be5ba2718fd",
+      "object_bytes": 140008,
+      "provenance": "pinned dependency cache",
+      "source_sha256": "d7146927b89998ca5e8a302c78433fbb6d2036e23aaf50a7ff6ff58d4f65d0c4"
+    },
+    {
+      "module": "Mathlib.Algebra.Polynomial.Coeff",
+      "object_sha256": "aec9a00d852a5a1bb3ca311ad4e7a0e49b096b91378da49e9243969433b2267e",
+      "object_bytes": 231400,
+      "provenance": "pinned dependency cache",
+      "source_sha256": "bbe6ac8ada0814f59971c748bbe4e9355a86077f25845930fea6db65ab8eef60"
+    },
+    {
+      "module": "Mathlib.Algebra.Polynomial.Degree.Lemmas",
+      "object_sha256": "74cf0bbd29cbbd659166dde940a81542e75d11a69b3e052631222feb2aae7d65",
+      "object_bytes": 159976,
+      "provenance": "pinned dependency cache",
+      "source_sha256": "1f65a7c011f1ba0b46824f396f9a86dff95242ec6db06aeb2008e3237fb0f50e"
+    },
+    {
+      "module": "Mathlib.Algebra.Polynomial.Degree.Operations",
+      "object_sha256": "004230dcc04ce639de45d13e892362ce13086f74679d85dfcc58bc86efb72a32",
+      "object_bytes": 256024,
+      "provenance": "pinned dependency cache",
+      "source_sha256": "fca06a586fac6a9ba921cdba91a4f48ea51ab13fed187f067e06bcd1bbd57847"
+    },
+    {
+      "module": "Mathlib.Algebra.Polynomial.Div",
+      "object_sha256": "decb7257cb3511b4555652bfe57bdc49c900c3515693d99ace7a1192bd6169f5",
+      "object_bytes": 305312,
+      "provenance": "pinned dependency cache",
+      "source_sha256": "c0765b5bd270f5a433b1a6d977274454f563564743e5bc18103d72ce552f0573"
+    },
+    {
+      "module": "Mathlib.Algebra.Polynomial.RingDivision",
+      "object_sha256": "cd1c87b1d14d979c76a0b582ffde25c8d7b1ee9d8e770364be0878c63642c798",
+      "object_bytes": 125464,
+      "provenance": "pinned dependency cache",
+      "source_sha256": "a2a8310330c77837eb200361c6b3545bfd4dcd595a6371545f0a8e3a505e3bf7"
+    },
+    {
+      "module": "Mathlib.Algebra.Polynomial.Taylor",
+      "object_sha256": "af1ac0d756645b2f7ba834ad7c7a1bb89b58f5fcecdb2ea1ef90e0f62ea0ebf4",
+      "object_bytes": 148768,
+      "provenance": "pinned dependency cache",
+      "source_sha256": "3ede7a1d95ee41666d3668b30762a167c52cc845ff7d8709ebc8bee29d2f2d55"
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.ImplicitContDiff",
+      "object_sha256": "959b2ff38a7d05a50c6abe276cfe3c347be21f860dd1aa6680025efb9ebd33a7",
+      "object_bytes": 58752,
+      "provenance": "pinned dependency cache",
+      "source_sha256": "b8776e519493e73e90fa7dd725e5d7c9269e232569a33d86a36c2d1b25e57c75"
+    },
+    {
+      "module": "Mathlib.Analysis.Convex.PathConnected",
+      "object_sha256": "da167a4ffc1523b0b249672ddb9fe275c129734607520bc73098a917512d9dd4",
+      "object_bytes": 91136,
+      "provenance": "pinned dependency cache",
+      "source_sha256": "5391ad20e11b38ff19004247d2b57a41e6990f995a48714226d76550a99a31a8"
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Module.FiniteDimension",
+      "object_sha256": "bf1fc1d3305e1505cf73ba5920b99522d0166d722ec34a12023c23b9f71ffc7b",
+      "object_bytes": 510016,
+      "provenance": "pinned dependency cache",
+      "source_sha256": "9d885c06cd29582bc54206b3386d2242006aee31455476b08b967789cfccca12"
+    },
+    {
+      "module": "Mathlib.Analysis.Real.Sqrt",
+      "object_sha256": "44452bfe299a29b598d5dbd2288d0b4998746bd1a2a00db7ca28e1a604ef0986",
+      "object_bytes": 299280,
+      "provenance": "pinned dependency cache",
+      "source_sha256": "74f7cf522552f4544b74db611b274e528ed799735544f2e20ea33449a42e7ae5"
+    },
+    {
+      "module": "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "object_sha256": "e9886515d8b5966cce0fad45275b72548f7f8ad8137a4529bdf059828fe05c39",
+      "object_bytes": 432232,
+      "provenance": "pinned dependency cache",
+      "source_sha256": "85617cebf936742927ce5a878a0060d6ac7455f4e14e18526323c55286c8c52c"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Pairing",
+      "object_sha256": "f881a1fe5a44b472556293bc43b99a0d7f04247af511359b97c9a7e59f79bdb7",
+      "object_bytes": 50472,
+      "provenance": "pinned dependency cache",
+      "source_sha256": "b8f8256d0ae6a34e4f526aba3119647f6ec5d850d3a3fac1689fd0fbee62e082"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+      "object_sha256": "f2aafc30231a2547a7f01b24cc167031c5e32e1f9f32fd829d2a85f6ab63f645",
+      "object_bytes": 343200,
+      "provenance": "pinned dependency cache",
+      "source_sha256": "277685b714319d668eb786e76610c1b603c671bdae022820170ee151a39cb474"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+      "object_sha256": "79505a85515271c5d2e6454a382adc54f515bbbd59e2b66ff926c2433ebbaf17",
+      "object_bytes": 443440,
+      "provenance": "pinned dependency cache",
+      "source_sha256": "0b3a11d8207d24f575db338c0a5086c480305041926f373194e8ec395ca0dad3"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.ToLin",
+      "object_sha256": "b9e7ed6038388c1e63b95aa36cb7338eb4b31845edad4cd42af90b24658321c3",
+      "object_bytes": 2146584,
+      "provenance": "pinned dependency cache",
+      "source_sha256": "07e8a64f2e01f97063dfdb7a820ad70bbd5995cc5d6d56927f318b2917aefbed"
+    },
+    {
+      "module": "Mathlib.Order.Interval.Set.Infinite",
+      "object_sha256": "d43bdc0f92919b8e8c003af87c90f37d80a35e66879045958a581ad58a9c9a8e",
+      "object_bytes": 24072,
+      "provenance": "pinned dependency cache",
+      "source_sha256": "e3a6596eb3d60647b92b4d7cd76a8e7e353a4b7de6e30fd11d8f57840a1e9ef7"
+    },
+    {
+      "module": "Mathlib.RingTheory.Polynomial.Basic",
+      "object_sha256": "f2973a1106ee4513f385b6e4ee0bc8584fdcb4f8eb17277de3911de30dbbe519",
+      "object_bytes": 347584,
+      "provenance": "pinned dependency cache",
+      "source_sha256": "5fd9575dfcd6998d37540729ecb507914375b9c79ad5a8bbbc881991b378bd1d"
+    },
+    {
+      "module": "Mathlib.Tactic",
+      "object_sha256": "bbb7e3371d519cc9f5e5f1133076ed136ab6c5cc627ec739a2323319f1ff6c29",
+      "object_bytes": 46688,
+      "provenance": "pinned dependency cache",
+      "source_sha256": "b566f074d6f18525193978eef31237c8c1d2cc0757a6a2774437a9ef245b671a"
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Polynomial",
+      "object_sha256": "263ced707c99703a16d950cb4046c66af30144a1b25aa96d38d3d7c4528a0219",
+      "object_bytes": 87576,
+      "provenance": "pinned dependency cache",
+      "source_sha256": "74def60ab3507d5c46f253d0cc2261037c17fb7adb8ec388149ed28baeae8a1c"
+    },
+    {
+      "module": "Mathlib.Topology.Connected.Basic",
+      "object_sha256": "7b511fa8dffaae7fc008b386baa499aa8b82f27809b1220cac9b351f52c51400",
+      "object_bytes": 179152,
+      "provenance": "pinned dependency cache",
+      "source_sha256": "9d528315375770acd7a81ba8b45c5ad35296d11cb82821b98c9473095aae516c"
+    },
+    {
+      "module": "Mathlib.Topology.Connected.PathConnected",
+      "object_sha256": "13dcebfe6537ba1a7c607b20572fd4364b690c6a184bd908a3759a61caeb7f43",
+      "object_bytes": 283848,
+      "provenance": "pinned dependency cache",
+      "source_sha256": "40f3d92f578f581134dee87db12ec52dd9f035b60a9fb32802940a7ebc106d5d"
+    },
+    {
+      "module": "Mathlib.Topology.ContinuousMap.Compact",
+      "object_sha256": "005f7b11af7ef53f48255a1f7ba519bcf47dd9f6d047944a51d76e68660b6776",
+      "object_bytes": 533176,
+      "provenance": "pinned dependency cache",
+      "source_sha256": "709141564bd90685d8865013cfdacab899085362f27118c7647eb63c0c90ba4d"
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.HausdorffDimension",
+      "object_sha256": "658fa55ee0695e9bf777050c78ec77743555779c910a031c94eb389ce75ee3a1",
+      "object_bytes": 183008,
+      "provenance": "official pinned Mathlib local restored object",
+      "source_sha256": "78b9a3e041bb051f0fe1ea5fef9e983b5e3559808a4ef04b7e131cf1dc70c7f8"
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.Pseudo.Pi",
+      "object_sha256": "a210c14757ebb4fe470a7a7d68ca42f2cb51067e48f6c5e64c1c7e0fa891ae8d",
+      "object_bytes": 96824,
+      "provenance": "pinned dependency cache",
+      "source_sha256": "fac1bbf77e95f3fcdbc8499ef138620b1ddbb52e9d45a16f9ae2c4139e3bed39"
+    }
+  ],
+  "audit": {
+    "source": "FinalScopeAudit.lean",
+    "sha256": "6b7f72025cb3864fa678041046b0bf6f443c6a67c1145384944ba955acf88473",
+    "author_declaration_log_sha256": "2f97c6e2e27c03adef1ba66d2ec0d3673a0b175c72604402eb1ceb785f2cec0b",
+    "expected_final_axiom_checks": 9
+  },
+  "provenance": {
+    "provenance/Compiler-original.lean.txt": "d1fd64917c4704e3e738d44068919236f7afd91ce79d7404c545fe3ba0379f27",
+    "provenance/GENERAL-original.md": "2573659eb2a31f24179ed839abe0284fa8a0728b0b2de010931b89953f063086",
+    "provenance/GeneralRawFinal.leanchecker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "provenance/GeneralRawFinal.strict.log": "6180236f10b734db4b31035b752aa96f7d7474fd5d3a14ddc476a52df994185a",
+    "provenance/GeneralRawRobustFinal.leanchecker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "provenance/GeneralRawRobustFinal.strict.log": "80c30d6a7a7f0018e28d42474c2df4367d2ad350d4651713fc70642a97c825c0",
+    "provenance/GeneralSectionEight.leanchecker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "provenance/GeneralSectionEight.strict.log": "9e109fccf42d7dbdccf94a7a64c06908dd36eada9349c206a6eeceab329903e9",
+    "provenance/author-final-declaration-audit.log": "2f97c6e2e27c03adef1ba66d2ec0d3673a0b175c72604402eb1ceb785f2cec0b",
+    "provenance/mathlib-pinned-lake-manifest.json": "9b9a15f25da3271e750132480ff2d3e7edcee3570b13cb7ef60e907bb5e55527",
+    "provenance/scalar-name-collision.patch": "dcc1fa238defc6fcee8574294633c3939c41e42b1a076d975a4295cfaeeacff0"
+  },
+  "source_groups": {
+    "integration-v1": 54,
+    "mf01-general-quadratic": 57,
+    "mf01-four-review": 8,
+    "mf01-lowgate-section": 5,
+    "mf01-section8": 23
+  }
+}

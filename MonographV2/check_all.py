@@ -5,7 +5,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-PACKETS = (ROOT / "Finite", ROOT / "Shift", ROOT / "Chapter03", ROOT / "Chapter04", ROOT)
+PACKETS = (ROOT / "Finite", ROOT / "Shift", ROOT / "Chapter03", ROOT / "Chapter04", ROOT / "Chapter10", ROOT)
 
 
 def main():
@@ -20,7 +20,7 @@ def main():
     print("Checking Chapter 5 first edition index", flush=True)
     subprocess.run([sys.executable, "-B", str(index / "verify.py"), str(ROOT.parent / "Monograph")],
                    cwd=index, check=True)
-    for folder in ("JointRank", "Rolling"):
+    for folder in ("JointRank", "Rolling", "PrintedShort"):
         chapter = ROOT / "Chapter05" / folder
         print(f"Checking Chapter 5 {folder}", flush=True)
         subprocess.run([sys.executable, "-B", str(chapter / "verify.py"), "--check-only"],

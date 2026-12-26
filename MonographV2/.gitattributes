@@ -1,3 +1,7 @@
 # Preserve the bytes of the independently supplied Chapter 3 packet.
 Chapter03/README.md -text !eol whitespace=cr-at-eol
 Chapter03/test_replay.py -text !eol whitespace=cr-at-eol
+# Preserve release manifests and original source bytes.
+Chapter10/FOUR/** -text !eol
+Chapter10/GENERAL/** -text !eol
+Chapter05/PrintedShort/** -text !eol whitespace=cr-at-eol
