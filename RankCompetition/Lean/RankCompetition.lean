@@ -68,6 +68,9 @@ import RankCompetition.TR05.FanRange
 import RankCompetition.NR01.TransferNineOdd
 import RankCompetition.TR05.FanAspect
 import RankCompetition.NR01.TransferThirty
+import RankCompetition.NR01.GaleGeometry
+import RankCompetition.NR01.GaleForest
+import RankCompetition.NR01.GaleRules
 
 /-!
 Research results for the two problem statements. The exact target

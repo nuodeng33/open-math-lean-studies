@@ -238,6 +238,10 @@ open Lean
 #print axioms RankCompetition.NR01.Odd.exact_30
 #print axioms RankCompetition.NR01.Odd.lower_30
 #print axioms RankCompetition.NR01.Odd.Thirty.no_width_nine
+#print axioms RankCompetition.NR01.Gale.of_four
+#print axioms RankCompetition.NR01.Gale.finish_roots
+#print axioms RankCompetition.NR01.Gale.valid_cut
+#print axioms RankCompetition.NR01.Gale.last_tape
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -1111,7 +1115,32 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Odd.Thirty.Block.no_touch,
     ``RankCompetition.NR01.Odd.Thirty.Block.no_tail,
     ``RankCompetition.NR01.Odd.Thirty.no_joint,
-    ``RankCompetition.NR01.upper])]
+    ``RankCompetition.NR01.upper]),
+  (``RankCompetition.NR01.Gale.of_four, [
+    ``RankCompetition.NR01.Gale.Chart.report,
+    ``RankCompetition.NR01.Gale.Chart.spoke,
+    ``RankCompetition.NR01.Gale.chart_exists,
+    ``RankCompetition.NR01.Gale.Chart.cut_separates,
+    ``RankCompetition.NR01.Gale.Descends.mem,
+    ``RankCompetition.NR01.Gale.coordinate_live,
+    ``RankCompetition.NR01.Gale.signal_ne,
+    ``RankCompetition.NR01.Transfer.AffineWave.no_alternate,
+    ``RankCompetition.NR01.Transfer.Incidence.room_bound]),
+  (``RankCompetition.NR01.Gale.finish_roots, [
+    ``RankCompetition.NR01.Gale.exclude,
+    ``RankCompetition.NR01.Gale.tree_sound,
+    ``RankCompetition.NR01.Gale.Ready.solved,
+    ``RankCompetition.NR01.Gale.Follows.trimmed,
+    ``RankCompetition.NR01.Gale.Follows.survives,
+    ``RankCompetition.NR01.Gale.Follows.next,
+    ``RankCompetition.NR01.Gale.grid_eq,
+    ``RankCompetition.NR01.Gale.Bits.includes]),
+  (``RankCompetition.NR01.Gale.valid_cut, [
+    ``RankCompetition.NR01.Gale.check_ok,
+    ``RankCompetition.NR01.Gale.belongs_sound]),
+  (``RankCompetition.NR01.Gale.last_tape, [
+    ``RankCompetition.NR01.Gale.reading_iff,
+    ``RankCompetition.NR01.Gale.forbidden_clear])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
