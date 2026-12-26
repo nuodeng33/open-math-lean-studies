@@ -20,6 +20,8 @@ import RankCompetition.TR05.Smoothing
 import RankCompetition.TR05.HighFormats
 import RankCompetition.NR01.TransferStar
 import RankCompetition.NR01.ShadowNoHex
+import RankCompetition.NR01.TransferExactDistance
+import RankCompetition.NR01.TransferSmallSide
 
 /-!
 Research results for the two problem statements. The exact target
