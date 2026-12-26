@@ -183,6 +183,7 @@ The [case records](Evidence/RowChecks) cover cases 02, 03, 07, 08, 09 and 10. Ea
 
 Use `python -B MonographV2/row_receipts.py` to inspect these records offline. The six cases share dependencies. Their declaration counts overlap.
 
+The [combined index](Evidence/RowChecks/manifest.json) has 42 distinct modules with 2,147 declarations including 834 theorem entries. The verifier derives the transitive import graph from all six roots and checks every duplicate against the other build. The six common modules and the data for case 07 agree with their Windows counterparts in [Central](Evidence/Central/manifest.json). Linking these objects to a volume theorem also requires the regional and measure arguments.
 ## Chapter 6 · The seven-product loss grid
 
 The [individual entries](Lean/VolumeGrid) evaluate the integer integration in Section 6.4 with 24 intervals in each of the first two coordinates, 288 in the third and denominator 2^36 for the rounded lower bounds. For each pair of indices the computation includes all 288 cells. The 24 slice totals give the [weighted loss](Lean/SevenVolumeTotalSplit.lean) of 3,946,762,319,226,112,845,519. After the prescribed normalization, the rational expression is strictly below 17,278 / 1,000,000. The geometric interpretation still needs the conditional measure estimates and all eleven chart certificates.

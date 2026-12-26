@@ -55,5 +55,46 @@ class Reports(unittest.TestCase):
         self.reject("endpoints", lambda r, l: r["endpoints"].clear())
 
 
+class UnionIndex(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.plan = rows.inventory()
+        cls.reports = {k: json.loads(data(check.FOLDER / k / "verified.json")) for k in check.PINS}
+        cls.common = replay.read_packet("Central")[0]["objects"]
+
+    def joined(self, reports):
+        return check.union_index(reports, self.plan, self.common)
+
+    def test_union(self):
+        manifest = self.joined(self.reports)
+        self.assertEqual(len(manifest["objects"]), 42)
+        self.assertEqual(len(manifest["roots"]), 6)
+        self.assertEqual(manifest, replay.read(check.FOLDER / "manifest.json"))
+
+    def test_lost_case(self):
+        reports = dict(self.reports)
+        reports.pop("03")
+        with self.assertRaisesRegex(ValueError, "case coverage"):
+            self.joined(reports)
+
+    def test_shared_import(self):
+        reports = copy.deepcopy(self.reports)
+        reports["10"]["objects"]["JetWords.Slim.Core"]["object"] = "e" * 64
+        with self.assertRaisesRegex(ValueError, "conflicting import"):
+            self.joined(reports)
+
+    def test_data_import(self):
+        reports = copy.deepcopy(self.reports)
+        reports["07"]["objects"]["JetWords.Slim.V07.Data"]["object"] = "e" * 64
+        with self.assertRaisesRegex(ValueError, "cross-platform mismatch"):
+            self.joined(reports)
+
+    def test_inconsistent_counts(self):
+        reports = copy.deepcopy(self.reports)
+        reports["10"]["modules"]["JetWords.Place"][0] += 1
+        with self.assertRaisesRegex(ValueError, "inconsistent declaration counts"):
+            self.joined(reports)
+
+
 if __name__ == "__main__":
     unittest.main()

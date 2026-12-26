@@ -65,13 +65,50 @@ def verify(tag, plan, common):
     return report
 
 
-def main():
+def union_index(reports, plan, common):
+    """Merge only authenticated case records with the exact same imports."""
+    check(set(reports) == set(PINS), "case coverage")
+    objects, sources, modules = {}, {}, {}
+    roots = []
+    for tag, report in sorted(reports.items()):
+        order = [*rows.BASE, *plan["targets"][tag]]
+        check(tag == report["case"] and set(order) == set(report["objects"]), "case closure")
+        roots.append(order[-1])
+        for m in order:
+            item = report["objects"][m]
+            check(item["source"] == plan["sources"][m], m + " plan mismatch")
+            check(item["object"] == objects.setdefault(m, {"object": item["object"]})["object"],
+                  m + " conflicting import")
+            check(report["modules"][m] == modules.setdefault(m, report["modules"][m]),
+                  m + " inconsistent declaration counts")
+            sources[m] = item["source"]
+            if m in common:
+                check(common[m]["source"] == item["source"] and common[m]["object"] == item["object"],
+                      m + " cross-platform mismatch")
+    order, files = replay.closure(roots)
+    check(set(order) == set(objects), "unreachable module")
+    check(sources == {n: digest(buf) for n, buf in files.items()}, "transitive sources")
+    return dict(lean=replay.LEAN, mathlib=replay.MATHLIB, plan=rows.PIN, receipts=PINS,
+                flags=rows.STRICT, roots=roots, objects=objects, sources=sources, modules=modules)
+
+
+def assemble():
     plan = rows.inventory()
-    base = replay.read_packet("Central")[0]
-    common = {m: base["objects"][m] for m in rows.BASE}
+    common = replay.read_packet("Central")[0]["objects"]
     check({d.name for d in FOLDER.iterdir() if d.is_dir()} == set(PINS), "case inventory")
-    for tag in sorted(PINS):
-        verify(tag, plan, common)
+    reports = {tag: verify(tag, plan, common) for tag in sorted(PINS)}
+    return union_index(reports, plan, common)
+
+
+def checked_index():
+    expected = assemble()
+    check(replay.read(FOLDER / "manifest.json") == expected, "case union")
+    return expected
+
+
+def main():
+    index = checked_index()
+    print(f"Verified {len(index['roots'])} cases with {len(index['objects'])} distinct modules.")
     print("Checked the saved logs and source identities. No Lean invocation.")
 
 

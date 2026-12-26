@@ -167,7 +167,7 @@ PARENTS = {"Central": (),
            "LowPlane": ("Scales",),
            "RowBounds": ("Upper", "Sieve"),
            "Coverage32": ("SixProbability", "Scales", "Joint"),
-           "Coverage44": ("Grid", "Scales", "Joint", "SixProbability", "Coverage32", "Central", "Central06")}
+           "Coverage44": ("Grid", "Scales", "Joint", "SixProbability", "Coverage32", "Central", "Central06", "RowChecks")}
 EXACT_REPLAY = "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
 
 
@@ -202,7 +202,12 @@ def check_extension(tag, pack, order, buffers):
     inherited = set()
     for parent in PARENTS[tag]:
         base = HERE / "Evidence" / parent
-        previous, _, _, _ = read_packet(parent)
+        if parent == "RowChecks":
+            import row_receipts
+            previous = row_receipts.checked_index()
+            require(set(previous["objects"]) <= set(order), "unused case in closure")
+        else:
+            previous, _, _, _ = read_packet(parent)
         require(pack["parents"][parent] == sha(contents(base / "manifest.json")), parent + " manifest")
         for m, digest in previous["sources"].items():
             if m not in buffers:
