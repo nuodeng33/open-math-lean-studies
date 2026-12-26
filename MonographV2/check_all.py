@@ -66,6 +66,11 @@ def main():
     for name in ("Scales", "Joint", "Sieve", "Upper", "RowBounds", "Central", "Central06", "SixProbability", "Coverage32", "LowPlane", "Plane56", "Inverse56", "Positive56", "Pivots56", "Grid", "Classification", "Planar"):
         print(f"Checking {name}", flush=True)
         subprocess.run([sys.executable, "-B", str(ROOT / "replay.py"), name], cwd=ROOT, check=True)
+    print("Checking degree 56 histories in ordinary Euclidean coefficients", flush=True)
+    quartic = ROOT / "Chapter06/Quartic56"
+    subprocess.run([sys.executable, "-B", str(quartic / "replay.py")], cwd=quartic, check=True)
+    if args.test:
+        subprocess.run([sys.executable, "-B", str(quartic / "test_replay.py")], cwd=quartic, check=True)
     print("Checking the integer certificate source inventory", flush=True)
     subprocess.run([sys.executable, "-B", str(ROOT / "central_rows.py")], cwd=ROOT, check=True)
     print("Checking independent case receipts", flush=True)

@@ -54,6 +54,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [5 · Segmented construction](Chapter05/Transfer/README.md) | The [wiring replay](Chapter05/RemoteEvidence/README.md) verifies eight circuit templates, the 0.612 construction and analytic selection for sufficiently large budgets. The three-model 0.613 limit needs the separate converse and limit calculation. |
 | [5–6 · Prefix ranks and quartic geometry](Chapter05/PrefixBase/README.md) | Rank and reconstruction lemmas, horizontal cylinders, tilted closures and the projection test for a chamber |
 | [6 · Eight-product histories](Chapter06/Eight/sources.json) | The actual finite sieve, generic flag finiteness, all 32 open images and 31 archived inverse checks |
+| [6 · Euclidean error](Chapter06/Quartic56/README.md) | Recover an ordered history, embed the quartic line in the original coefficient space and compare worst errors under a thin exceptional set. |
 | [6 · Canonical coordinates](Chapter06/History/manifest.json) | All 32 words, the split into nine deeper drops and 23 other words, and a lift with zero constant slots for every multiplication |
 | [6 · Real open images](Chapter06/README.md) | All 21 horizontal and 11 tilted programs, with 57×57 derivatives and nine exact degrees per program |
 | [6 · Typical costs](Lean/Ch6Upper/TypicalCostActual.lean) | Proposition 6.2 and the exact endpoints in Proposition 6.7 |
