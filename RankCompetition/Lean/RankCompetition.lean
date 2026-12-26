@@ -14,6 +14,8 @@ import RankCompetition.NR01.TransferNonfaces
 import RankCompetition.TR05.Stationary
 import RankCompetition.TR05.Layers
 import RankCompetition.TR05.Absorption
+import RankCompetition.NR01.TransferProduct
+import RankCompetition.NR01.TransferOddTiles
 
 /-!
 Research results for the two problem statements. The exact target
