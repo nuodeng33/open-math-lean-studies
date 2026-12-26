@@ -21,6 +21,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [5 · Block evaluation and cuts](Chapter05/RawCut/README.md) | Integer rounding in §5.1 and the cut inequality for the original gate weights in §5.4 |
 | [5 · Printed source determinants](Chapter05/PrintedShort/README.md) | Eight exact residues for the seed 1234 recurrence in the first edition |
 | [5–6 · Prefix ranks and quartic geometry](Chapter05/PrefixBase/README.md) | Rank and reconstruction lemmas, horizontal cylinders, tilted closures and the projection test for a chamber |
+| [6 · Eight-product histories](Chapter06/Eight/sources.json) | The actual finite sieve, generic flag finiteness, all 32 open images and 31 archived inverse checks |
 | [6 · Real open images](Chapter06/README.md) | All 21 horizontal and 11 tilted programs, with 57×57 derivatives and nine exact degrees per program |
 | [6 · Typical costs](Lean/Ch6Upper/TypicalCostActual.lean) | Proposition 6.2 and the exact endpoints in Proposition 6.7 |
 | [6 · Seven-product sieve](Lean/Ch6Upper/SevenFlagPublished.lean) | Rational exclusions at 43 and above 44, and one exceptional polynomial for all discarded paths at 44 |

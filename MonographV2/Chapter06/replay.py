@@ -1,4 +1,5 @@
 """Verify exact-degree, real-open images in Chapter 6."""
+from graphlib import TopologicalSorter
 from pathlib import Path
 import argparse
 import ast
@@ -37,7 +38,8 @@ def closure(order, data, roots):
     graph = {}
     for m in order:
         code = data[m].decode()
-        check(not ed.UNSUPPORTED.search(code), m + " unsupported proof")
+        clean = re.sub(r"(?m)--[^\n]*", "", re.sub(r"(?s)/-.*?-/", "", code))
+        check(not ed.UNSUPPORTED.search(clean), m + " unsupported proof")
         graph[m] = {d for d in ed.IMPORT.findall(code) if d.split(".")[0] not in ed.EXTERNAL}
         check(m not in seen and graph[m] <= seen, m + " dependency order")
         seen.add(m)
@@ -149,13 +151,155 @@ def open32():
     return data, order
 
 
+EIGHT = HERE / "Eight"
+EIGHT_PIN = "3ba3cdf345508f262b545147410f5fbd3b0a12bf157ebc961abfde6ae6d11a75"
+
+
+def eight_sources(earlier):
+    inventory(EIGHT, 384, EIGHT_PIN)
+    table = ed.read(EIGHT / "sources.json")
+    data, graph = {}, {}
+    for m, h in table["sources"].items():
+        fn = ed.filename(m)
+        if m in earlier:
+            b = earlier[m]
+        elif m.startswith("StructureCompetition."):
+            b = raw(ed.SC / fn)
+        else:
+            b = raw(EIGHT / "src" / fn)
+        check(digest(b) == h, m + " source")
+        data[m] = b
+        graph[m] = [d for d in ed.IMPORT.findall(b.decode()) if d.split(".")[0] not in ed.EXTERNAL]
+    check(len(data) == 587 and len(table["roots"]) == 28 and len(data.keys() & earlier.keys()) == 147,
+          "history source inventory")
+    order = list(TopologicalSorter(graph).static_order())
+    closure(order, data, table["roots"])
+    return data, order
+
+
+def pairs(directory, data, count, ledger=None):
+    exits = {p.stem for p in directory.glob("*.exit")}
+    check(len(exits) == count and {p.stem for p in directory.glob("*.log")} == exits, directory)
+    names = []
+    for m in sorted(exits):
+        check(m in data, m)
+        for ext in ("exit", "log"):
+            p = directory / (m + "." + ext)
+            b = raw(p)
+            if ledger is not None:
+                check(ledger["receipts/" + p.name] == digest(b), p.name)
+            if ext == "exit":
+                check(b == b"0\n", m + " exit")
+            else:
+                names.extend(ed.reports(b))
+    return names
+
+
+def roster(data, e):
+    r = e / "Roster"
+    ledger = ed.hashes(r / "SHA256SUMS")
+    check(len(ledger) == 520, "roster ledger")
+    for name in ("mathlib-pin.txt", "order.txt", "kernel-object-hashes.json"):
+        check(digest(raw(r / name)) == ledger[name], name)
+    check(raw(r / "mathlib-pin.txt").decode().strip() == ed.MATHLIB, "Mathlib pin")
+    seq = raw(r / "order.txt").decode().splitlines()
+    check(len(seq) == sum(n.startswith("src/") and n.endswith(".lean") for n in ledger) == 384,
+          "roster import count")
+    for m in seq:
+        check(ledger["src/" + ed.filename(m).as_posix()] == digest(data[m]), m)
+    closure(seq, {m: data[m] for m in seq}, ["FinalSieve"])
+    records = ed.read(r / "kernel-object-hashes.json")
+    check(len(records) == 51 and "FinalSieve" in records, "roster object list")
+    for m, h in records.items():
+        check(m in seq and re.fullmatch(r"[0-9a-f]{64}", h) and
+              (r / "receipts" / (m + ".exit")).is_file(), m)
+    for i in range(22, 32):
+        n = f"receipts/SieveRow{i:03}.batch-covered"
+        b = raw(r / n)
+        check(ledger[n] == digest(b) and b.decode().split() ==
+              ["SieveRow021", digest(data["SieveRow021"]), records["SieveRow021"]], n)
+    names = pairs(r / "receipts", data, 51, ledger)
+    for leaf in ("row0_0", "all_actual_generic_eight_programs"):
+        check("MF25.ChapterSix.Table56." + leaf in names, leaf)
+
+
+def flag_evidence(data, e):
+    r = e / "General"
+    original = ed.hashes(r / "LEAN.SHA256SUMS")
+    check(len(original) == 25, "general flags")
+    expected, prior = [], []
+    for n, h in original.items():
+        m = Path(n).stem
+        check(n == f"source/{m}.lean" and digest(data[m]) == h, n)
+        if m == "OriginalHistory56":
+            continue
+        rows = ed.hashes(r / "logs" / (m + ".sha"))
+        log = f"logs/{m}.log"
+        obj = f"objects/{m}.olean"
+        check(rows[n] == h and re.fullmatch(r"[0-9a-f]{64}", rows[obj]), n)
+        check(rows[log] == digest(raw(r / log)), log)
+        expected.extend([q + ": OK" for q in [n, obj, log]])
+        prior.extend(ed.reports(raw(r / log)))
+    check(sorted(expected) == sorted(raw(r / "compiled-manifest.log").decode().splitlines()), "flag objects")
+    replay = raw(r / "replay.log")
+    names = ed.reports(replay)
+    check(ed.LEAN.encode() in replay and sorted(prior) == sorted(names) and len(names) == 49, "flag reports")
+    for endpoint in ("FlagFiber.thirty_two_finite", "UpperComplete.unlisted_word_thin",
+                     "UpperComplete.original_density_iff_words"):
+        check("MF25.ChapterSix." + endpoint in names, endpoint)
+
+
+def reverse_evidence(data, e):
+    r = e / "Nine"
+    hashes = ed.hashes(r / "SHA256SUMS")
+    check(len(hashes) == 89, "inverse list")
+    count = 0
+    for n, h in hashes.items():
+        if not n.endswith(".lean"):
+            continue
+        m = ("StructureCompetition." + n.split("StructureCompetition/")[-1][:-5].replace("/", ".")
+             if "StructureCompetition/" in n else Path(n).stem)
+        check(digest(data[m]) == h, n)
+        count += 1
+    check(count == 56, "inverse graph")
+    pairs(r / "receipts", data, 13, hashes)
+    probes = ed.reports(raw(r / "receipts/ReverseAllNine.log"))
+    check(len(set(probes)) == 18, "nine paired targets")
+    remaining = pairs(e / "Reverse", data, 22)
+    check(len(set(remaining)) == 22, "further inverse targets")
+    suffix = ".any_realization_exact"
+    solved = [s.removeprefix("MF25.ChapterSix.HistoryJets.").removesuffix(suffix)
+              for s in probes + remaining if s.endswith(suffix)]
+    full = {m.removeprefix("End") for m in data if re.fullmatch(r"End(?:Path|Tilt)\d+", m)}
+    check(len(solved) == 31 and set(solved) == full - {"Path25"}, "inverse coverage")
+    names = []
+    for f in sorted((e / "Words").glob("*.log")):
+        check(f.stem in data, f)
+        names.extend(ed.reports(raw(f)))
+    check("MF25.ChapterSix.PhysicalWord.all_strict_open" in names and
+          "MF25.ChapterSix.UpperComplete.dense_iff_fixed_word_approximation" in names, "exact words")
+    check(sum(s.endswith(".exact_gate_history") for s in names) == 32, "strict histories")
+
+
+def eight(data32):
+    data, order = eight_sources(data32)
+    e = EIGHT / "Evidence"
+    roster(data, e)
+    flag_evidence(data, e)
+    reverse_evidence(data, e)
+    print("Eight verified 587 source identities and the finite sieve, flags and 31 saved inverse reports.")
+    return data, order
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--build", choices=["Open32"])
+    parser.add_argument("--build", choices=["Open32", "Eight"])
     parser.add_argument("--packages", type=Path, default=ed.SC / ".lake/packages")
     args = parser.parse_args()
-    data, order = open32()
+    opened = open32()
+    packets = {"Open32": opened, "Eight": eight(opened[0])}
     if args.build:
+        data, order = packets[args.build]
         with tempfile.TemporaryDirectory(prefix="chapter-six-") as directory:
             ed.build_graph(args.build, args.packages.resolve(), Path(directory).resolve(), data, order)
         print("Fresh compilation and kernel replay passed.")
