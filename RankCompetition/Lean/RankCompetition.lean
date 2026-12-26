@@ -8,6 +8,7 @@ import RankCompetition.NR01.Flux
 import RankCompetition.TR05.Grouped
 import RankCompetition.NR01.TransferCell
 import RankCompetition.NR01.ShadowFortyOne
+import RankCompetition.NR01.TransferRate
 
 /-!
 Research results for the two problem statements. The exact target
