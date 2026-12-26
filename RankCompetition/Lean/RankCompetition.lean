@@ -24,6 +24,7 @@ import RankCompetition.NR01.TransferExactDistance
 import RankCompetition.NR01.TransferSmallSide
 import RankCompetition.NR01.ShadowFortyTwo
 import RankCompetition.TR05.BinaryAll
+import RankCompetition.NR01.TransferLongCount
 
 /-!
 Research results for the two problem statements. The exact target
