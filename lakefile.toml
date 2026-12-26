@@ -1,0 +1,140 @@
+name = "MAISO45Palomar"
+version = "0.1.0"
+defaultTargets = ["O45PalomarSolution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+
+[[lean_lib]]
+name = "O45CosineBridge"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISPlanarCoding"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO45"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO45Kernel"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO45CyclicCover"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO45OptimalDictionaries"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO45Integrals"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO45ClippedArea"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISPolynomialBranches"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO45StripArithmetic"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO45SymbolicCuts"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO45ClipBranch"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO45AreaKernel"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISParametricPolynomials"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISRealSignature"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISSymmetricElimination"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISParametricSignature"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISPolynomialSigns"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISHermiteQuery"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISParametricElimination"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISRealQuantifierElimination"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO45RecoveryDecision"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO45GainGraph"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISClipping"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISTiltedPair"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISAlignmentFrontier"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISPhaseSymmetry"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO51LocalBoundary"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO51Global"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO45Transfer"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O45NormalizedDecision"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O45PalomarSolution"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O45PalomarChallenge"
+srcDir = "statement"

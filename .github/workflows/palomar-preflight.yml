@@ -1,0 +1,19 @@
+name: O45 Palomar mechanical preflight
+on:
+  push:
+    branches:
+      - "palomar/o45-20261226"
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    if: github.event.created == true && github.ref == 'refs/heads/palomar/o45-20261226'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@66628c5302b279ce0f5c9ddc56ff5b31221f7fcc
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 66628c5302b279ce0f5c9ddc56ff5b31221f7fcc
+      request_id: o45pre261226
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

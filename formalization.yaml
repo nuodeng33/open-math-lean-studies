@@ -1,0 +1,50 @@
+version: "v0.4"
+project:
+  name: "Antipodal dictionary recovery and interference-penalty transfer"
+  description: >-
+    Formalization of the original O45 normalized-column recovery decision and the original fixed numerical overcomplete transfer witness, retaining the sparse-uniform laws, true global optima, finite polynomial-sign elimination compiler, and nonzero injective cosine matching.
+  authors:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  responsible_maintainers:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  license: "Apache-2.0"
+repository:
+  role: "substantive-development"
+classification:
+  arxiv: ["cs.LG"]
+  msc2020: ["68T07", "13P10"]
+sources:
+  - title: "Antipodal dictionary recovery and interference-penalty transfer"
+    authors: ["Minrui Xu"]
+    id: "https://doi.org/10.5281/zenodo.25077103"
+    type: "preprint"
+    relationship: "formalizes"
+  - title: "MAIS-O45 candidate solution and formalization update"
+    id: "https://github.com/Math-for-AI-Safety/MAIS/issues/62#issuecomment-7606462849"
+    type: "web discussion"
+    relationship: "background"
+related_formalizations:
+  - id: "https://github.com/nuodeng33/open-math-lean-studies/tree/942a443e9148528cafe9153993db879b139eb929/NeuralNetworkResearch/Formal"
+    relationship: "adapts"
+    note: "Original fixed source; Lean 4.37.1 migration and literal normalized-column paper consumers."
+status:
+  scope: >-
+    Both selected paper theorem endpoints, with no additional mathematical hypotheses. Part 1 includes the high-penalty zero dictionary and all optimum quantifiers. Part 2 is the concrete d=3, m=2, n=1 witness with the original parameters, existence on both sides, all penalized minimizers and a nonrecovering optimum for each unpenalized minimizer.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex and Dot"
+      tool_setup: "Pinned Lean and Mathlib, trust=0 source replay"
+  notes: "AI-assisted research, implementation, migration and verification under author direction."
+fidelity:
+  divergences: >-
+    True normalized-column cosine predicates explicitly replace no assumptions: separate verified equalities on optimum unit columns, the actual zero dictionary at supercritical penalties, and the actual one-nonzero-column witness. The finite sign compiler uses exact univariate Hermite/symmetric elimination; no claim about running the prose triangulation or literal CAD algorithm is made. The two main endpoints cover the published decision and numerical consequence, not later supplemental articles. The Challenge has precisely two endpoint placeholders; Solution imports no statement-side placeholder.
+review:
+  status: "author-verified"
+  notes: >-
+    All 32 proof modules have passed local Lean 4.37.1 trust=0, warning-as-error elaboration and independent leanchecker replay. Both original normalized theorem exports use only the three standard axioms. The independent statement project has exactly two deliberate theorem placeholders; for each selected theorem its actual type agrees byte-for-byte with the proof type after binder alpha normalization. A direct source comparison preserves the original mathematical definitions and proof bodies with module-system visibility and explicit-import adjustments only. AI contributed mathematical proof development, formal implementation and independent semantic audit; the separate mechanical kernel check is not human peer review. No official online Palomar preflight or submission has been run. A bounded local stock-tool export attempt completed the Challenge export, but Solution export reached its configured 192MiB file-size limit and stopped incomplete; the local Comparator itself did not execute and has no verdict. The responsible author has authorized Apache-2.0 release of this Lean source bundle; the original article retains its CC BY 4.0 license. No registry submission has been made.
