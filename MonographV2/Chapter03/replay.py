@@ -91,8 +91,40 @@ def validate_kernel(text, modules):
     require(sorted(names) == sorted(modules), "kernel target list")
 
 
+def graph_order(graph, targets):
+    indeps = set(targets)
+    done = set()
+    outside = set()
+    for mod in targets:
+        require(mod in graph and mod not in done, "graph module")
+        for dep in graph[mod]:
+            if dep in indeps:
+                require(dep in done, "import order")
+            else:
+                outside.add(dep)
+        done.add(mod)
+    visited = set()
+    while outside:
+        mod = outside.pop()
+        require(mod not in indeps, "graph target in exterior closure")
+        if mod not in visited:
+            visited.add(mod)
+            outside.update(graph[mod])
+
+
 def validate_method(evidence, name, info, raw):
-    if info.get("method") == "LeanChecker.replayFromImports sequential":
+    if info.get("method") == "Lean.Kernel.Environment.replay graph":
+        order = info["modules"]
+        require(2 <= len(order) <= 64 and len(order) == len(set(order)) and
+                set(order) == set(info["objects"]), name + " graph targets")
+        require(name == "Graph_" + digest("|".join(order).encode())[:24], name)
+        require(raw.decode().splitlines() == ["replaying " + m for m in order], name)
+        require(info["checker"] == digest(normalized(evidence / "GraphReplay.lean")) ==
+                "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a", name)
+        require(info["lean"] == "9f17e82cc15a9b041196ed12899cee65db0791847a3777fbe1953d1aebaf7c9c", name + " checker runtime")
+        require(info["checker_object"] == "76ce36adce4033272a401fc6e316826b2ae1d7e48ea0d6213e85acf07b316118",
+                name + " checker module")
+    elif info.get("method") == "LeanChecker.replayFromImports sequential":
         order = info["modules"]
         require(2 <= len(order) <= 4 and len(order) == len(set(order)) and
                 set(order) == set(info["objects"]), name + " independent group")
@@ -192,6 +224,63 @@ def check_019(repo, text):
     return dict(archive=archive, original=original, lengths=lengths, id=19, variables=names, prime=31)
 
 
+def check_boundary019(repo, upper, lower):
+    def unpack(text, width, count):
+        matches = re.findall(r"(?m)^def orig : List ℕ := \[([^\]]+)\]$", text)
+        require(len(matches) == 1, "designated generator list")
+        words = matches[0].split(",")
+        require(len(words) == 11, "eleven boundary generators")
+        out = []
+        for word in words:
+            word = word.strip()
+            require(re.fullmatch(r"0x[0-9a-f]+", word), "packed boundary input")
+            row = {}
+            n = int(word, 16)
+            prev = -1
+            while n:
+                n, term = divmod(n, 1 << width)
+                key, coeff = divmod(term, 1 << 14)
+                require(prev < key < (1 << (5*count)) and 0 < coeff < 31, "canonical boundary term")
+                row[tuple((key >> (5*j)) & 31 for j in range(count))] = coeff
+                prev = key
+            out.append(row)
+        return out
+
+    data = loads(repo / "MonographV2/Finite/Evidence/manifest.json")
+    cases = [row for row in data["cases"] if row["index"] == 0]
+    require(len(cases) == 1, "source system 000")
+    case = cases[0]
+    require(case["row_sha256"] == "1835e16aebd6b3b02ed39cb06e9d1ae874e42481fb0e4fb58381d2776b49fc26",
+            "system 000 source")
+    require(case["variables"] == list("bdfgxtcsr") and case["word_bits"] == 64 and case["prime"] == 31
+            and case["endpoint_module"] == "CF000.Final" and set(case["goals"]) == {"1"}, "boundary target")
+    main = unpack(upper, 80, 10)
+    old = unpack(lower, 64, 9)
+    indices = [3, 0, 2, 4, 1, 6, 9, 7, 8]
+    wide = []
+    for row in old:
+        temp = {}
+        for exps, val in row.items():
+            key = [0]*10
+            for src, dst in enumerate(indices):
+                key[dst] = exps[src]
+            temp[tuple(key)] = val
+        wide.append(temp)
+    expected = [dict(p) for p in main]
+    for i in (1, 2, 3):
+        require(all(key[5] in (0, 1) for key in main[i]), "u must enter linearly")
+        expected[i] = {key[:5]+(0,)+key[6:]: val for key, val in main[i].items() if key[5]}
+    for i, j, factor, shift in [(7, 0, -1, 1), (10, 8, 3, 0), (10, 9, 3, 0)]:
+        for expo, coeff in main[j].items():
+            key = expo[:-1]+(expo[-1]+shift,)
+            expected[i][key] = (expected[i].get(key, 0)+factor*coeff) % 31
+            if not expected[i][key]:
+                del expected[i][key]
+    require(expected == wide, "boundary substitutions and row operations")
+    require(sum(map(len, wide)) == 1220, "system 000 term count")
+    return dict(system=0, rows=list(map(len, wide)), order=indices, source=case["row_sha256"])
+
+
 def inspect(repo):
     evidence = HERE / "Evidence"
     data = loads(evidence / "manifest.json")
@@ -234,6 +323,10 @@ def inspect(repo):
         require(digest(raw) == info["log"] and info["exit"] == 0, name)
         validate_kernel(raw.decode(), info["objects"])
         validate_method(evidence, name, info, raw)
+        if info["method"] == "Lean.Kernel.Environment.replay graph":
+            graph_order(graph, info["modules"])
+            for m in info["modules"]:
+                require(not source(repo, m, modules[m]).lstrip().startswith(b"module"), "multipart target")
         for m, h in info["objects"].items():
             require(m not in verified and modules[m]["object"] == h, m + " replayed object")
             verified.add(m)
@@ -277,6 +370,10 @@ def inspect(repo):
     if "NW019S.Prepare" in modules:
         key = "NW019S.Prepare"
         require(check_019(repo, source(repo, key, modules[key]).decode()) == data["input019"], "exact inputs")
+    if "FirstBoundary019" in modules:
+        require("CF000.Final" in modules and "CF000.Original" in modules, "old unit certificate")
+        values = [source(repo, k, modules[k]).decode() for k in ("NW019S.Prepare", "CF000.Original")]
+        require(check_boundary019(repo, *values) == data["boundary019"], "boundary reduction")
     if "FirstResidueAxes" in modules:
         row = data["axes"]
         require(row["rows"] == 37 and row["systems"] == list(range(211, 217)), "six projective systems")
@@ -293,7 +390,7 @@ def inspect(repo):
             row = columns["charts"][kind]
             require(row["terms"] == count and row["stdout"].endswith(
                 f"initial terms {count}\nTwo altered inputs rejected.\n"), kind)
-    if "SecondOriginalTerminalChart" in modules:
+    if "SecondOriginalTerminalLabels" in modules:
         columns = data["terminal_columns"]
         require(columns["terms"] == 34 and columns["tests"] == 4, "terminal coefficient scope")
         require(columns["checker"] == digest(normalized(HERE / "terminal_columns.py")), "terminal script")

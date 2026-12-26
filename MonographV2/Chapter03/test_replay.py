@@ -53,6 +53,13 @@ def main(repo):
         reject(r.check_019, repo, re.sub(r"0x[0-9a-f]+", "0x0", encoded, count=1))
         reject(r.check_019, repo, re.sub(r"0x[0-9a-f]+", lambda h:hex(int(h.group(), 16)^1), encoded, count=1))
         count += 4
+        if "FirstBoundary019" in meta["modules"]:
+            key = "CF000.Original"
+            base = r.source(repo, key, meta["modules"][key]).decode()
+            reject(r.check_boundary019, repo, encoded, re.sub(r"0x[0-9a-f]+", "0x0", base, count=1))
+            reject(r.check_boundary019, repo, re.sub(r"0x[0-9a-f]+", "0x0", encoded, count=1), base)
+            reject(r.check_boundary019, repo, base, encoded)
+            count += 3
     for key, group in meta["checks"].items():
         if group["method"] == "LeanChecker.replayFromImports sequential":
             buf = r.normalized(evidence / "Kernels" / (key + ".txt"))
@@ -63,6 +70,21 @@ def main(repo):
             reject(r.validate_method, evidence, key, group, buf.splitlines(keepends=True)[0])
             reject(r.validate_method, evidence, key, group, buf + b"replaying Extra\n")
             count += 5
+            break
+    for key, group in meta["checks"].items():
+        if group["method"] == "Lean.Kernel.Environment.replay graph":
+            buf = r.normalized(evidence / "Kernels" / (key + ".txt"))
+            order = group["modules"]
+            reject(r.validate_method, evidence, key, dict(group, checker="0"*64), buf)
+            reject(r.validate_method, evidence, key, dict(group, modules=order[::-1]), buf)
+            reject(r.validate_method, evidence, key, dict(group, modules=[order[0]]*2), buf)
+            reject(r.validate_method, evidence, key, group, buf.splitlines(keepends=True)[0])
+            reject(r.validate_method, evidence, key, group, buf + b"replaying Extra\n")
+            reject(r.graph_order, {"A": [], "B": ["A"]}, ["B", "A"])
+            reject(r.graph_order, {"A": [], "B": ["A"], "C": ["B"]}, ["A", "C"])
+            reject(r.validate_method, evidence, key, dict(group, lean="0"*64), buf)
+            reject(r.validate_method, evidence, key, dict(group, checker_object="0"*64), buf)
+            count += 9
             break
     print(f"All {count} negative tests passed.")
 
