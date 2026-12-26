@@ -44,7 +44,7 @@ def module_path(name):
     return Path(*name.split(".")).with_suffix(".lean")
 
 
-def validate_output(output):
+def print_reports(output):
     require(not BAD.search(output), output[-1500:])
     reports = re.findall(
         r"^'(.+?)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)$",
@@ -52,7 +52,11 @@ def validate_output(output):
     )
     for name, axioms in reports:
         require({a.strip() for a in axioms.split(",") if a.strip()} <= ALLOW, name)
-    return len(reports)
+    return [(name, sorted(a.strip() for a in axioms.split(",") if a.strip())) for name, axioms in reports]
+
+
+def validate_output(output):
+    return len(print_reports(output))
 
 
 def audit(output, wanted):
@@ -63,6 +67,9 @@ def audit(output, wanted):
     require(len(decls) == len({(d["module"], d["name"]) for d in decls}), "duplicate declaration")
     require(count == len(decls), "missing #print axioms output")
     require(all(set(d["axioms"]) <= ALLOW for d in decls), "unexpected axiom")
+    actual = sorted(print_reports(output))
+    expected = sorted((row["name"], sorted(row["axioms"])) for row in decls)
+    require(actual == expected, "inconsistent printed axiom report")
     table = {}
     for m, total in modules:
         rows = [d for d in decls if d["module"] == m]
@@ -132,6 +139,7 @@ def load_packet(root):
             if key == "replay":
                 replayed = re.findall(r"^replaying (\S+)$", text, re.M)
                 require(m in replayed and sorted(replayed) == item["replay_group"], f"{m} kernel")
+                require(all(pack["local_replays"][t]["replay"] == log for t in replayed), f"{m} group")
             else:
                 require(count == item["reports"], f"{m} axiom reports")
     inspected = set()
@@ -143,6 +151,12 @@ def load_packet(root):
         text = data(evidence / (name + ".txt"))
         require(digest(text) == item["log"] and item["exit"] == 0, name)
         require(audit(text.decode("utf8"), item["targets"]) == item["counts"], f"{name} audit")
+        checker = item["kernel"]
+        expected_name = "Ch4Audit." + name
+        require(checker["file"] == expected_name + ".kernel.txt" and checker["exit"] == 0, name)
+        raw = data(evidence / checker["file"])
+        require(checker["sha256"] == digest(raw), f"{name} audit kernel hash")
+        require(raw.decode().splitlines() == ["replaying " + expected_name], f"{name} audit kernel")
         inspected.update(item["targets"])
     require(set(pack["local_replays"]) <= inspected, "missing declaration audit")
     return pack, order, sources
@@ -154,6 +168,20 @@ def execute(command, cwd, env):
     require(p.returncode == 0, f"{command} exited {p.returncode}\n{text[-3000:]}")
     validate_output(text)
     return text
+
+
+def kernel_plan(pack, order):
+    census = {k: counts for a in pack["audits"].values() for k, counts in a["counts"].items()}
+    # A broad prefix gives leanchecker many simultaneous imports. Use exact
+    # module names and skip only audited declaration-free import files.
+    checked = set()
+    for mod in sorted(order, key=lambda m: m.count(".")):
+        if mod in checked or census.get(mod) == [0, 0]:
+            continue
+        group = [m for m in order if m == mod or m.startswith(mod + ".")]
+        yield mod, group
+        checked.update(group)
+    require(all(m in checked or census.get(m) == [0, 0] for m in order), "missing independent replay")
 
 
 def rebuild(root, pack, order, sources, packages, target):
@@ -183,16 +211,19 @@ def rebuild(root, pack, order, sources, packages, target):
         if mod in pack["local_replays"]:
             require(validate_output(text) == pack["local_replays"][mod]["reports"], f"{mod} report count")
     for name, item in pack["audits"].items():
-        path = Path(name + ".lean")
-        (target / path).write_bytes(data(HERE / "Evidence" / path))
-        text = execute([binary / "lean", *FLAGS, path], target, env)
+        module = "Ch4Audit." + name
+        path = module_path(module)
+        (target / path).parent.mkdir(exist_ok=True, parents=True)
+        (target / path).write_bytes(data(HERE / "Evidence" / path.name))
+        text = execute([binary / "lean", *FLAGS, "-o", path.with_suffix(".olean"), path], target, env)
+        checked = execute([binary / "leanchecker", "-v", module], target, env)
+        require(checked.splitlines() == ["replaying " + module], f"{name} audit replay")
         require(audit(text, item["targets"]) == item["counts"], f"{name} new inspection")
-    for family in sorted({n.split(".")[0] for n in order}):
-        print(f"Independent kernel replay of {family}", flush=True)
-        text = execute([binary / "leanchecker", "-v", family], target, env)
+    for mod, expected in kernel_plan(pack, order):
+        print(f"Independent kernel replay of {mod}", flush=True)
+        text = execute([binary / "leanchecker", "-v", mod], target, env)
         actual = re.findall(r"^replaying (\S+)$", text, re.M)
-        expected = [m for m in order if m.split(".")[0] == family]
-        require(sorted(actual) == sorted(expected), f"{family} incomplete independent replay")
+        require(sorted(actual) == sorted(expected), f"{mod} incomplete independent replay")
 
 
 def main():

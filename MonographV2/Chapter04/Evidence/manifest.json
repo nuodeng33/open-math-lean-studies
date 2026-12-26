@@ -24,7 +24,14 @@
     "Ch4.Comparison",
     "Ch4.Projection",
     "PairLaurent.Main",
-    "DropUnion.TaylorSphereLimits"
+    "DropUnion.TaylorSphereLimits",
+    "Ch4.SixRows",
+    "Ch4.Dense",
+    "Ch4.DropPlanes",
+    "Ch4.Regular",
+    "Ch4.Sharp",
+    "Ch4.Uniform",
+    "Ch4.ShortFactor"
   ],
   "sources": {
     "MatrixCertificates.MultiplicationDegree": {
@@ -2855,6 +2862,306 @@
         "DropUnion.TaylorDropCerts",
         "DropUnion.Prop47SphereProjectorCore"
       ]
+    },
+    "Ch4.SixRows": {
+      "sha256": "bf8d28189bf457a4665ac9592e85a86e4db54afecac3b32a037ef23dd15da874",
+      "base": "local",
+      "imports": [
+        "PairRows.Main"
+      ]
+    },
+    "Ch4.Dense": {
+      "sha256": "bdc58935fc490082e86895159de632bf1a5a4b9ee80370e0cf01cc073765d109",
+      "base": "local",
+      "imports": [
+        "Ch4.Projection",
+        "Ch4.Maximum"
+      ]
+    },
+    "Ch4.DropSphere": {
+      "sha256": "2467ca0cd49886d780e82b03c5c32bc4d28ec9e42ed8b98fee3a5af55e44ab20",
+      "base": "local",
+      "imports": [
+        "DropUnion.TaylorSphereLimits"
+      ]
+    },
+    "Ch4.Projective": {
+      "sha256": "2bcf3c9f75d11c74aa9c41f5ce0cbcdeeb47844e9171d38db145a018e346b528",
+      "base": "local",
+      "imports": [
+        "Ch4.DropSphere"
+      ]
+    },
+    "Ch4.DropPlanes": {
+      "sha256": "0c8572b8d76cc432bfc10db14cb77c7332d171a2b2437fbbd54756ba2b7e374c",
+      "base": "local",
+      "imports": [
+        "Ch4.Projective"
+      ]
+    },
+    "Ch4.Singular": {
+      "sha256": "af1141af9393f97e76f84ca403721ea4f77943b6ccf74ef88b5d30d9add46fb0",
+      "base": "local",
+      "imports": [
+        "BCWire.Images"
+      ]
+    },
+    "Ch4.RegularCoordinates": {
+      "sha256": "bad94672d6b895e822cddf7752af66a54fcc171f4b8bdd585ee1c42b5ad26d62",
+      "base": "local",
+      "imports": [
+        "Ch4.Singular"
+      ]
+    },
+    "PairBSmooth.Rows": {
+      "sha256": "7d485ac5283c9d36cb287f50b1c8601b80d0281a0984d67d078413fc513d8ea7",
+      "base": "local",
+      "imports": [
+        "MeanPair.SmoothRows",
+        "PairRows.Main",
+        "PairPrefix.Main"
+      ]
+    },
+    "PairBSmooth.Matrix": {
+      "sha256": "2e49e0507a3b289f776a08a4676dc740ea9b01d0172afd3785acee6a44a1bafd",
+      "base": "local",
+      "imports": [
+        "PairBSmooth.Rows"
+      ]
+    },
+    "PairBSmooth.Recover": {
+      "sha256": "f65940f544343bbf0c9fd86bef459c1ad83644180d415656b50cac565685010f",
+      "base": "local",
+      "imports": [
+        "PairBSmooth.Matrix",
+        "PairBReal.Main"
+      ]
+    },
+    "Ch4.RegularLower": {
+      "sha256": "e83eda0f5f440c5dd0e2c2e5bbf0b1ec6d38d5a90769668483ab613e043fe23c",
+      "base": "local",
+      "imports": [
+        "Ch4.RegularCoordinates",
+        "PairBSmooth.Recover"
+      ]
+    },
+    "Ch4.Fixed": {
+      "sha256": "35e37506f1c96722324f2506e33e1639beeeb2a3321ebc1762f19f2cf5e16f73",
+      "base": "local",
+      "imports": [
+        "Ch4.RegularLower"
+      ]
+    },
+    "Ch4.Regular": {
+      "sha256": "2040dbedf9b12d124dc8f3b21219e620d2f97423b0bc17baaedf489ac0ebd59c",
+      "base": "local",
+      "imports": [
+        "Ch4.Fixed"
+      ]
+    },
+    "Ch4.Sharp": {
+      "sha256": "281863950bcd0176411f130a0d90676848444d6092c8d238dbc42543009d43f9",
+      "base": "local",
+      "imports": [
+        "Ch4.RegularLower",
+        "PairLaurent.Main"
+      ]
+    },
+    "PairBBound.Wedge": {
+      "sha256": "ac95138943d4b833666b9f3210609d0a3648af814f2602e9199e7301c6172ffd",
+      "base": "local",
+      "imports": []
+    },
+    "PairBBound.Residual": {
+      "sha256": "08c9bcc436a36852a38f8d7dada6f1b9d73671122dc90a7a406e7242aa235729",
+      "base": "local",
+      "imports": [
+        "PairBBound.Wedge",
+        "PairB.Main"
+      ]
+    },
+    "PairBBound.Projection": {
+      "sha256": "7ae1ec65dc8327083344e649882fd60738c637f4fa6b372a3b6705a877f93f23",
+      "base": "local",
+      "imports": [
+        "PairBBound.Residual"
+      ]
+    },
+    "PairBBound.Shear": {
+      "sha256": "dd28b5a92b75c5ed6882d8b80e3bb6f80eb831720774b5271d048ed3b36e9f2d",
+      "base": "local",
+      "imports": []
+    },
+    "PairBBound.Mixed": {
+      "sha256": "a6014e7012f045593697dbf5c2003ff472531c4499f0d6b7f2b5d3a2b36c905c",
+      "base": "local",
+      "imports": [
+        "PairBBound.Shear"
+      ]
+    },
+    "PairBBound.Change": {
+      "sha256": "77f6204281c788280765e9a63b09a4b020516b310ff6bc780f975cd72a8943c4",
+      "base": "local",
+      "imports": [
+        "PairBBound.Mixed"
+      ]
+    },
+    "PairBBound.Scaled": {
+      "sha256": "fe8fff47a1c42da4c7567a377e304d42f1f1a900b1b78f3ad60ad37a4655b155",
+      "base": "local",
+      "imports": [
+        "PairBBound.Change"
+      ]
+    },
+    "PairBBound.Small": {
+      "sha256": "5bb9fd44cbd53d6a492decd2c43e3d422f8bd5408d32e74ec78f51abf142e708",
+      "base": "local",
+      "imports": [
+        "PairBBound.Scaled"
+      ]
+    },
+    "PairBBound.Linear": {
+      "sha256": "8120d4ae67edca4d67a53512018783e90d19ba1edfc8a1a0388acaa8fb7b67b3",
+      "base": "local",
+      "imports": [
+        "PairBBound.Mixed"
+      ]
+    },
+    "PairBBound.Large": {
+      "sha256": "079ff9535d973160d10f77e7bd6fbdffd4045239702d985f27c0e3a3cd52c88d",
+      "base": "local",
+      "imports": [
+        "PairBBound.Linear"
+      ]
+    },
+    "PairBBound.LargeSolve": {
+      "sha256": "fa8bd890043d434ad33fdaba220b9a2e7209c9b5cbc4f532d6424d8012a7d6c5",
+      "base": "local",
+      "imports": [
+        "PairBBound.Large"
+      ]
+    },
+    "PairBBound.Reciprocal": {
+      "sha256": "cdb10ed6b670dd54959ee44e7fd644a244750c2148d4668b02bc6c3f970b625f",
+      "base": "local",
+      "imports": [
+        "PairBBound.Small",
+        "PairBBound.LargeSolve",
+        "PairBBound.Wedge",
+        "PairB.Main"
+      ]
+    },
+    "PairBBound.Charts": {
+      "sha256": "d4146ec57d751a1e1dd3ececa577109beb20ed6d705a915c40a127b6c57a4d5f",
+      "base": "local",
+      "imports": [
+        "PairBBound.Projection",
+        "PairBBound.Reciprocal"
+      ]
+    },
+    "PairBBound.Displacement": {
+      "sha256": "a448b46975e1b4f4ed41dd1d927a4d4af92400cc675829a7ec8b80433f84a890",
+      "base": "local",
+      "imports": [
+        "PairBBound.Charts"
+      ]
+    },
+    "Ch4.BFinite": {
+      "sha256": "9eab3c5c5656e46b9d920f9c0f7dbbd2c780bf02620faf542d7235b9d497db2c",
+      "base": "local",
+      "imports": [
+        "PairBBound.Displacement"
+      ]
+    },
+    "Ch4.Reciprocal": {
+      "sha256": "8d903c87aac7f3a5f3f245ff4d0db4d8d27849c6bdaca7324f8133be32557ca8",
+      "base": "local",
+      "imports": [
+        "Ch4.BFinite"
+      ]
+    },
+    "Ch4.Bounds": {
+      "sha256": "f60938aea8d6d2fe459c735881b650b4a7c9c542ba33848a62e9c6914f09ca6d",
+      "base": "local",
+      "imports": [
+        "Ch4.Reciprocal"
+      ]
+    },
+    "PairBSmooth.Distance": {
+      "sha256": "7ac2763f2a313763b696779aee1c5e74a0f9802821ed744af1143201bfa56ae2",
+      "base": "local",
+      "imports": [
+        "PairBSmooth.Recover",
+        "PairBBound.Residual",
+        "PairLaurent.Main"
+      ]
+    },
+    "PairBSmooth.Obstruction": {
+      "sha256": "b9d979dd7af409964b14ed063d7dc3520f0341c3d2f02236ef3a7c4988eba883",
+      "base": "local",
+      "imports": [
+        "PairBSmooth.Distance"
+      ]
+    },
+    "Ch4.Projected": {
+      "sha256": "14790fd3ac0059a321972bc0c54409c953b47e0bfcccefa6ecddb481c32610d1",
+      "base": "local",
+      "imports": [
+        "Ch4.Bounds",
+        "PairBSmooth.Obstruction"
+      ]
+    },
+    "PairBSmooth.Lower": {
+      "sha256": "a25e891f37fd433df65e956b4fa831ca9107c4ca5b81e006f24662361d714d3f",
+      "base": "local",
+      "imports": [
+        "PairBSmooth.Obstruction",
+        "MeanPair.Metric"
+      ]
+    },
+    "PairBSmooth.Render": {
+      "sha256": "c35459e00691bcf68ca16bf562574aa3c78e18f50d227fabe598b6af7ec36756",
+      "base": "local",
+      "imports": [
+        "PairBSmooth.Lower"
+      ]
+    },
+    "PairBSmooth.Control": {
+      "sha256": "cc0c8577096a97598ef48d109091a8ae42d1c9759a958cecdcf51356102247cb",
+      "base": "local",
+      "imports": [
+        "PairBSmooth.Render"
+      ]
+    },
+    "PairBSmooth.Visible": {
+      "sha256": "ea5140c418738aa8fd31f23ad9cb16f5ea05924cd4117f1c86650214e6743b8e",
+      "base": "local",
+      "imports": [
+        "PairBSmooth.Control"
+      ]
+    },
+    "PairBSmooth.Upper": {
+      "sha256": "ab81d24dbd5a3afa8d77b68ac79c8cca1d1591cdbea9468ac64ccc4830df8687",
+      "base": "local",
+      "imports": [
+        "PairBSmooth.Visible"
+      ]
+    },
+    "Ch4.Uniform": {
+      "sha256": "71c8082727a554351f80b7d70049eb0cdf3b3e9757704877725ffa320deaaf35",
+      "base": "local",
+      "imports": [
+        "Ch4.Projected",
+        "Ch4.Sharp",
+        "PairBSmooth.Upper"
+      ]
+    },
+    "Ch4.ShortFactor": {
+      "sha256": "d960d1244f29b5c551cd74193c3a4454bc8d7b847e71946551fd4e9b5033b58e",
+      "base": "local",
+      "imports": [
+        "Ch4.Triple"
+      ]
     }
   },
   "local_replays": {
@@ -3174,6 +3481,1062 @@
       },
       "replay_group": [
         "DropUnion.TaylorSphereLimits"
+      ]
+    },
+    "Ch4.SixRows": {
+      "source": "bf8d28189bf457a4665ac9592e85a86e4db54afecac3b32a037ef23dd15da874",
+      "object": "75049eb0e952997eba679e06e17c2bd4845f27a02cd869b2cd5288e90bdc3189",
+      "deps": {
+        "PairRows.Main": "f3fc592c7f28923bc19a43b29fd2b68fe72e673b146f76edd913ab6957509a91"
+      },
+      "reports": 17,
+      "elaboration": {
+        "file": "Ch4.SixRows.strict.txt",
+        "sha256": "9bf0c53c082f409cfc6352f59913f37252f3bc6b0ce91a06f1f4df331d91e9b2",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Ch4.SixRows.kernel.txt",
+        "sha256": "36fd43e44cb26f724f1719bc790374a324cf3c612217baa625dc90c12c576de4",
+        "exit": 0
+      },
+      "replay_group": [
+        "Ch4.SixRows"
+      ]
+    },
+    "Ch4.Dense": {
+      "source": "bdc58935fc490082e86895159de632bf1a5a4b9ee80370e0cf01cc073765d109",
+      "object": "a0774677a86cb85791f0656da5866d0ef172a0db71817bbca5e99b3636f0351d",
+      "deps": {
+        "Ch4.Projection": "791aa77e994855aae72830b7044416ba75e1f2f52c54e93bba62ebd1421a0867",
+        "Ch4.Maximum": "bbba6dbbe3315dc479be301301f39ee2f5f9f34455b728d3c23c8065a65c9e36"
+      },
+      "reports": 4,
+      "elaboration": {
+        "file": "Ch4.Dense.strict.txt",
+        "sha256": "6f2a5700e25ce46bb3ecfc5775e51d517557f3fc79366a8746ae0329d34820f1",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Ch4.Dense.kernel.txt",
+        "sha256": "136bb7695b95f88b019525eba47191a692142e76c34ae9002e846bb5ab185f70",
+        "exit": 0
+      },
+      "replay_group": [
+        "Ch4.Dense"
+      ]
+    },
+    "Ch4.DropSphere": {
+      "source": "2467ca0cd49886d780e82b03c5c32bc4d28ec9e42ed8b98fee3a5af55e44ab20",
+      "object": "240e394e3091eacd3fb17fcccb9ab713b8381af3ba7084f6659172d3919a8986",
+      "deps": {
+        "DropUnion.TaylorSphereLimits": "516759ddf63c87b95510ff21098591ef6f8f9ae85e7bad5782764db74e53c2f3"
+      },
+      "reports": 28,
+      "elaboration": {
+        "file": "Ch4.DropSphere.strict.txt",
+        "sha256": "056933eacec74d1b487dd10c006d4d959de1089a48757cb9855a06b04c69ee5c",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Ch4.DropSphere.kernel.txt",
+        "sha256": "464f6bb24720eaf9df02943eff8230a6e90874562a2423ca77dce8c2d9d7fcda",
+        "exit": 0
+      },
+      "replay_group": [
+        "Ch4.DropSphere"
+      ]
+    },
+    "Ch4.Projective": {
+      "source": "2bcf3c9f75d11c74aa9c41f5ce0cbcdeeb47844e9171d38db145a018e346b528",
+      "object": "677e7e3ec57cd402f22c76ca2ba6ca0a10bb52879629561a84c0c58e16e4478d",
+      "deps": {
+        "Ch4.DropSphere": "240e394e3091eacd3fb17fcccb9ab713b8381af3ba7084f6659172d3919a8986"
+      },
+      "reports": 22,
+      "elaboration": {
+        "file": "Ch4.Projective.strict.txt",
+        "sha256": "168c240407fb565307fe447cfbcbb4b3472cb69b31ebbbbd963b992ce5c628cb",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Ch4.Projective.kernel.txt",
+        "sha256": "796c74584c8f1ac6b2e68da9fcfdd7a3773163cd2df4b8714778b5e0fe3686cb",
+        "exit": 0
+      },
+      "replay_group": [
+        "Ch4.Projective"
+      ]
+    },
+    "Ch4.DropPlanes": {
+      "source": "0c8572b8d76cc432bfc10db14cb77c7332d171a2b2437fbbd54756ba2b7e374c",
+      "object": "568137aea67f763bbfe7afa9efadf1e9aca0e363011b29c91c2b31d94f6f3c70",
+      "deps": {
+        "Ch4.Projective": "677e7e3ec57cd402f22c76ca2ba6ca0a10bb52879629561a84c0c58e16e4478d"
+      },
+      "reports": 15,
+      "elaboration": {
+        "file": "Ch4.DropPlanes.strict.txt",
+        "sha256": "8c9966b634e5148753c094370f956d4bfc0d42367df63ea7259d9534f7bc6132",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Ch4.DropPlanes.kernel.txt",
+        "sha256": "c99dc25c131e1a32b6664bd83b2b7e044cbfe1afebe2e1d0a1fe9a19b0930fc0",
+        "exit": 0
+      },
+      "replay_group": [
+        "Ch4.DropPlanes"
+      ]
+    },
+    "Ch4.Singular": {
+      "source": "af1141af9393f97e76f84ca403721ea4f77943b6ccf74ef88b5d30d9add46fb0",
+      "object": "15aa9df5ef8701f74ccb6b9455d87af8f1fdb633a1e8ba67d5e77cdfebb660de",
+      "deps": {
+        "BCWire.Images": "e4e331637213abc12ece4713978f3a1cf93aded08440977f8cd49e05c022c5b5"
+      },
+      "reports": 14,
+      "elaboration": {
+        "file": "Ch4.Singular.strict.txt",
+        "sha256": "dc5c5facdd8478da91fbd379bf868ab37f9990c69b6bdac6466afc82cc3d7f76",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Ch4.Singular.kernel.txt",
+        "sha256": "27ebca73b8e87ed6418c92f444fda921238c984c1d664f87e707f8a19e0d1354",
+        "exit": 0
+      },
+      "replay_group": [
+        "Ch4.Singular"
+      ]
+    },
+    "Ch4.RegularCoordinates": {
+      "source": "bad94672d6b895e822cddf7752af66a54fcc171f4b8bdd585ee1c42b5ad26d62",
+      "object": "102a5a9310cbd69cc9204e3d835cebece4d3b3b846540a5a1773b46c65111ee4",
+      "deps": {
+        "Ch4.Singular": "15aa9df5ef8701f74ccb6b9455d87af8f1fdb633a1e8ba67d5e77cdfebb660de"
+      },
+      "reports": 22,
+      "elaboration": {
+        "file": "Ch4.RegularCoordinates.strict.txt",
+        "sha256": "d67a62408a1298effcde2b283ac06a806cffd710fd0348fbeaace6eba631b66a",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Ch4.RegularCoordinates.kernel.txt",
+        "sha256": "d884db3851628b139ca3f38ae10e3f0a21c59419e6798e6a7339bef8e136082f",
+        "exit": 0
+      },
+      "replay_group": [
+        "Ch4.RegularCoordinates"
+      ]
+    },
+    "PairBSmooth.Rows": {
+      "source": "7d485ac5283c9d36cb287f50b1c8601b80d0281a0984d67d078413fc513d8ea7",
+      "object": "b0eb52735b077a75cf882dc74c6755b7fee2414b0efbeb52746f967858524289",
+      "deps": {
+        "MeanPair.SmoothRows": "f2f6072cac3e99290f4e29005708ddab28a317d772276e8d75f169943e8fab32",
+        "PairRows.Main": "f3fc592c7f28923bc19a43b29fd2b68fe72e673b146f76edd913ab6957509a91",
+        "PairPrefix.Main": "f0445b9e13dd2aec8ef4c35e0a3627b76a0dec56ba1b0e34b77514364b7cc491"
+      },
+      "reports": 0,
+      "elaboration": {
+        "file": "PairBSmooth.Rows.strict.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0
+      },
+      "replay": {
+        "file": "PairBSmooth.Rows.kernel.txt",
+        "sha256": "8bae7580839b508f15f72346deb8aa3bbbf90cfd890783de3952d1d0662c78c4",
+        "exit": 0
+      },
+      "replay_group": [
+        "PairBSmooth.Rows"
+      ]
+    },
+    "PairBSmooth.Matrix": {
+      "source": "2e49e0507a3b289f776a08a4676dc740ea9b01d0172afd3785acee6a44a1bafd",
+      "object": "c2432f8dd210923cff2503c2b570308cabaeb7d3aeae362703cf8a18e1e5cd3a",
+      "deps": {
+        "PairBSmooth.Rows": "b0eb52735b077a75cf882dc74c6755b7fee2414b0efbeb52746f967858524289"
+      },
+      "reports": 0,
+      "elaboration": {
+        "file": "PairBSmooth.Matrix.strict.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0
+      },
+      "replay": {
+        "file": "PairBSmooth.Matrix.kernel.txt",
+        "sha256": "685b7ee553003ab757b695a8ec7d0aeb601da605dd051a3b1eab5263bdd601de",
+        "exit": 0
+      },
+      "replay_group": [
+        "PairBSmooth.Matrix"
+      ]
+    },
+    "PairBSmooth.Recover": {
+      "source": "f65940f544343bbf0c9fd86bef459c1ad83644180d415656b50cac565685010f",
+      "object": "c2eac432460e9b4699cdc80f0792a301bf35e2825d9b4c9e126660b52f21ca6a",
+      "deps": {
+        "PairBSmooth.Matrix": "c2432f8dd210923cff2503c2b570308cabaeb7d3aeae362703cf8a18e1e5cd3a",
+        "PairBReal.Main": "f95172f325a0a05c4f2bfba65f6e25cef8e0f9dcd5359e74b9150b9d453ed366"
+      },
+      "reports": 0,
+      "elaboration": {
+        "file": "PairBSmooth.Recover.strict.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0
+      },
+      "replay": {
+        "file": "PairBSmooth.Recover.kernel.txt",
+        "sha256": "19f017129c10924e9fe634f381bdfb93de3ad5b04edf1d151ec5b4e0c3328b06",
+        "exit": 0
+      },
+      "replay_group": [
+        "PairBSmooth.Recover"
+      ]
+    },
+    "Ch4.RegularLower": {
+      "source": "e83eda0f5f440c5dd0e2c2e5bbf0b1ec6d38d5a90769668483ab613e043fe23c",
+      "object": "87bbd238537c91af8e158e03a7f831b3c0e89de00097846c1d01f2363d9bd266",
+      "deps": {
+        "Ch4.RegularCoordinates": "102a5a9310cbd69cc9204e3d835cebece4d3b3b846540a5a1773b46c65111ee4",
+        "PairBSmooth.Recover": "c2eac432460e9b4699cdc80f0792a301bf35e2825d9b4c9e126660b52f21ca6a"
+      },
+      "reports": 18,
+      "elaboration": {
+        "file": "Ch4.RegularLower.strict.txt",
+        "sha256": "cd10ef19d1ba545fed51e1f4fdcf2b570fa9bf003f7b56c477e7a703519ecd41",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Ch4.RegularLower.kernel.txt",
+        "sha256": "ee1775202ca486046c925582b608925fe7551253e28943cdece0fcb65b13eddc",
+        "exit": 0
+      },
+      "replay_group": [
+        "Ch4.RegularLower"
+      ]
+    },
+    "Ch4.Fixed": {
+      "source": "35e37506f1c96722324f2506e33e1639beeeb2a3321ebc1762f19f2cf5e16f73",
+      "object": "40df2ccb2e76c98add533ac006120332c08c5479435a93c6960c9a21e22bd21c",
+      "deps": {
+        "Ch4.RegularLower": "87bbd238537c91af8e158e03a7f831b3c0e89de00097846c1d01f2363d9bd266"
+      },
+      "reports": 16,
+      "elaboration": {
+        "file": "Ch4.Fixed.strict.txt",
+        "sha256": "4aad08b716126fad7fadd43de35d87c743d9e5524fcfe5280b77beec02319fe7",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Ch4.Fixed.kernel.txt",
+        "sha256": "51238ac2b10c22b0c99137e3e42c46770d96c563d1c818907302e04765416698",
+        "exit": 0
+      },
+      "replay_group": [
+        "Ch4.Fixed"
+      ]
+    },
+    "Ch4.Regular": {
+      "source": "2040dbedf9b12d124dc8f3b21219e620d2f97423b0bc17baaedf489ac0ebd59c",
+      "object": "adcea81e1e17c3dae4f5b3eb0fd9332b7fbbee7ed5bfaa4aefe90fdc6dbd875b",
+      "deps": {
+        "Ch4.Fixed": "40df2ccb2e76c98add533ac006120332c08c5479435a93c6960c9a21e22bd21c"
+      },
+      "reports": 2,
+      "elaboration": {
+        "file": "Ch4.Regular.strict.txt",
+        "sha256": "7d274992eac02b69061458b196dc926e323d03d7b850359c1803075b5a37de5b",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Ch4.Regular.kernel.txt",
+        "sha256": "fad290ce4eca5e6c3a3f471934e6ce26771ba0579df186adfd75e11cd3a2ce2c",
+        "exit": 0
+      },
+      "replay_group": [
+        "Ch4.Regular"
+      ]
+    },
+    "Ch4.Sharp": {
+      "source": "281863950bcd0176411f130a0d90676848444d6092c8d238dbc42543009d43f9",
+      "object": "4b7bb38e0c0fdce31530fff63501cc041c89413ae9df670f698166331526e5a8",
+      "deps": {
+        "Ch4.RegularLower": "87bbd238537c91af8e158e03a7f831b3c0e89de00097846c1d01f2363d9bd266",
+        "PairLaurent.Main": "ebce96c826f438e5e809b508013c81961078e5b5c86ee719defb10693221b435"
+      },
+      "reports": 26,
+      "elaboration": {
+        "file": "Ch4.Sharp.strict.txt",
+        "sha256": "b40d68de171bddf86a18d2db42f2e5e827c6621c6bd5c1625961ea1fd19b0125",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Ch4.Sharp.kernel.txt",
+        "sha256": "326af092aa26dea0d17dabdf94398af9e0e3ea34f434641f2018e2f6967ce203",
+        "exit": 0
+      },
+      "replay_group": [
+        "Ch4.Sharp"
+      ]
+    },
+    "PairBBound.Wedge": {
+      "source": "ac95138943d4b833666b9f3210609d0a3648af814f2602e9199e7301c6172ffd",
+      "object": "61529339b08ce994525212aa25c806667891acd48d83a8ad47d3fb1a918acd1c",
+      "deps": {},
+      "reports": 0,
+      "elaboration": {
+        "file": "PairBBound.Wedge.strict.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0
+      },
+      "replay": {
+        "file": "PairBBound.kernel.txt",
+        "sha256": "bf0ffbc9ca195347d27685e5919e6e36e99b0e15ae2e533fa0bfb832de5cd063",
+        "exit": 0
+      },
+      "replay_group": [
+        "PairBBound.Change",
+        "PairBBound.Charts",
+        "PairBBound.Displacement",
+        "PairBBound.Large",
+        "PairBBound.LargeSolve",
+        "PairBBound.Linear",
+        "PairBBound.Mixed",
+        "PairBBound.Projection",
+        "PairBBound.Reciprocal",
+        "PairBBound.Residual",
+        "PairBBound.Scaled",
+        "PairBBound.Shear",
+        "PairBBound.Small",
+        "PairBBound.Wedge"
+      ]
+    },
+    "PairBBound.Residual": {
+      "source": "08c9bcc436a36852a38f8d7dada6f1b9d73671122dc90a7a406e7242aa235729",
+      "object": "3f3286bddf07e468b255a9b515a61d0cff5513d23f4b28e5a0f36bda557f3579",
+      "deps": {
+        "PairBBound.Wedge": "61529339b08ce994525212aa25c806667891acd48d83a8ad47d3fb1a918acd1c",
+        "PairB.Main": "df44d2071b22b33ab31158e2985a48c8437aea53d926e7c5dc6fc749a463e31d"
+      },
+      "reports": 0,
+      "elaboration": {
+        "file": "PairBBound.Residual.strict.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0
+      },
+      "replay": {
+        "file": "PairBBound.kernel.txt",
+        "sha256": "bf0ffbc9ca195347d27685e5919e6e36e99b0e15ae2e533fa0bfb832de5cd063",
+        "exit": 0
+      },
+      "replay_group": [
+        "PairBBound.Change",
+        "PairBBound.Charts",
+        "PairBBound.Displacement",
+        "PairBBound.Large",
+        "PairBBound.LargeSolve",
+        "PairBBound.Linear",
+        "PairBBound.Mixed",
+        "PairBBound.Projection",
+        "PairBBound.Reciprocal",
+        "PairBBound.Residual",
+        "PairBBound.Scaled",
+        "PairBBound.Shear",
+        "PairBBound.Small",
+        "PairBBound.Wedge"
+      ]
+    },
+    "PairBBound.Projection": {
+      "source": "7ae1ec65dc8327083344e649882fd60738c637f4fa6b372a3b6705a877f93f23",
+      "object": "34e278f7382da8232757287424a3e3a43cf9268e0294a361d3593969cc8fe22b",
+      "deps": {
+        "PairBBound.Residual": "3f3286bddf07e468b255a9b515a61d0cff5513d23f4b28e5a0f36bda557f3579"
+      },
+      "reports": 0,
+      "elaboration": {
+        "file": "PairBBound.Projection.strict.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0
+      },
+      "replay": {
+        "file": "PairBBound.kernel.txt",
+        "sha256": "bf0ffbc9ca195347d27685e5919e6e36e99b0e15ae2e533fa0bfb832de5cd063",
+        "exit": 0
+      },
+      "replay_group": [
+        "PairBBound.Change",
+        "PairBBound.Charts",
+        "PairBBound.Displacement",
+        "PairBBound.Large",
+        "PairBBound.LargeSolve",
+        "PairBBound.Linear",
+        "PairBBound.Mixed",
+        "PairBBound.Projection",
+        "PairBBound.Reciprocal",
+        "PairBBound.Residual",
+        "PairBBound.Scaled",
+        "PairBBound.Shear",
+        "PairBBound.Small",
+        "PairBBound.Wedge"
+      ]
+    },
+    "PairBBound.Shear": {
+      "source": "dd28b5a92b75c5ed6882d8b80e3bb6f80eb831720774b5271d048ed3b36e9f2d",
+      "object": "5018f2740ee257f906151e4b0219ba880fea3908bc87ebd1b4a15b35e92006b1",
+      "deps": {},
+      "reports": 0,
+      "elaboration": {
+        "file": "PairBBound.Shear.strict.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0
+      },
+      "replay": {
+        "file": "PairBBound.kernel.txt",
+        "sha256": "bf0ffbc9ca195347d27685e5919e6e36e99b0e15ae2e533fa0bfb832de5cd063",
+        "exit": 0
+      },
+      "replay_group": [
+        "PairBBound.Change",
+        "PairBBound.Charts",
+        "PairBBound.Displacement",
+        "PairBBound.Large",
+        "PairBBound.LargeSolve",
+        "PairBBound.Linear",
+        "PairBBound.Mixed",
+        "PairBBound.Projection",
+        "PairBBound.Reciprocal",
+        "PairBBound.Residual",
+        "PairBBound.Scaled",
+        "PairBBound.Shear",
+        "PairBBound.Small",
+        "PairBBound.Wedge"
+      ]
+    },
+    "PairBBound.Mixed": {
+      "source": "a6014e7012f045593697dbf5c2003ff472531c4499f0d6b7f2b5d3a2b36c905c",
+      "object": "ba16a05eee7f1ffef5c4899a091ad5a83289bb9b561a5fccda4e767c89509d1e",
+      "deps": {
+        "PairBBound.Shear": "5018f2740ee257f906151e4b0219ba880fea3908bc87ebd1b4a15b35e92006b1"
+      },
+      "reports": 0,
+      "elaboration": {
+        "file": "PairBBound.Mixed.strict.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0
+      },
+      "replay": {
+        "file": "PairBBound.kernel.txt",
+        "sha256": "bf0ffbc9ca195347d27685e5919e6e36e99b0e15ae2e533fa0bfb832de5cd063",
+        "exit": 0
+      },
+      "replay_group": [
+        "PairBBound.Change",
+        "PairBBound.Charts",
+        "PairBBound.Displacement",
+        "PairBBound.Large",
+        "PairBBound.LargeSolve",
+        "PairBBound.Linear",
+        "PairBBound.Mixed",
+        "PairBBound.Projection",
+        "PairBBound.Reciprocal",
+        "PairBBound.Residual",
+        "PairBBound.Scaled",
+        "PairBBound.Shear",
+        "PairBBound.Small",
+        "PairBBound.Wedge"
+      ]
+    },
+    "PairBBound.Change": {
+      "source": "77f6204281c788280765e9a63b09a4b020516b310ff6bc780f975cd72a8943c4",
+      "object": "7ed3f697c6145da81a4cbcc8aa3c7af264b0f8b9f7d1e089b85ff4f02fd19398",
+      "deps": {
+        "PairBBound.Mixed": "ba16a05eee7f1ffef5c4899a091ad5a83289bb9b561a5fccda4e767c89509d1e"
+      },
+      "reports": 0,
+      "elaboration": {
+        "file": "PairBBound.Change.strict.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0
+      },
+      "replay": {
+        "file": "PairBBound.kernel.txt",
+        "sha256": "bf0ffbc9ca195347d27685e5919e6e36e99b0e15ae2e533fa0bfb832de5cd063",
+        "exit": 0
+      },
+      "replay_group": [
+        "PairBBound.Change",
+        "PairBBound.Charts",
+        "PairBBound.Displacement",
+        "PairBBound.Large",
+        "PairBBound.LargeSolve",
+        "PairBBound.Linear",
+        "PairBBound.Mixed",
+        "PairBBound.Projection",
+        "PairBBound.Reciprocal",
+        "PairBBound.Residual",
+        "PairBBound.Scaled",
+        "PairBBound.Shear",
+        "PairBBound.Small",
+        "PairBBound.Wedge"
+      ]
+    },
+    "PairBBound.Scaled": {
+      "source": "fe8fff47a1c42da4c7567a377e304d42f1f1a900b1b78f3ad60ad37a4655b155",
+      "object": "cf5167b8b1b472e4de970805408c3648b2a7dc9d9b9c8bd90cf37c6cb9693656",
+      "deps": {
+        "PairBBound.Change": "7ed3f697c6145da81a4cbcc8aa3c7af264b0f8b9f7d1e089b85ff4f02fd19398"
+      },
+      "reports": 0,
+      "elaboration": {
+        "file": "PairBBound.Scaled.strict.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0
+      },
+      "replay": {
+        "file": "PairBBound.kernel.txt",
+        "sha256": "bf0ffbc9ca195347d27685e5919e6e36e99b0e15ae2e533fa0bfb832de5cd063",
+        "exit": 0
+      },
+      "replay_group": [
+        "PairBBound.Change",
+        "PairBBound.Charts",
+        "PairBBound.Displacement",
+        "PairBBound.Large",
+        "PairBBound.LargeSolve",
+        "PairBBound.Linear",
+        "PairBBound.Mixed",
+        "PairBBound.Projection",
+        "PairBBound.Reciprocal",
+        "PairBBound.Residual",
+        "PairBBound.Scaled",
+        "PairBBound.Shear",
+        "PairBBound.Small",
+        "PairBBound.Wedge"
+      ]
+    },
+    "PairBBound.Small": {
+      "source": "5bb9fd44cbd53d6a492decd2c43e3d422f8bd5408d32e74ec78f51abf142e708",
+      "object": "7ad91bef0afbdf1714a8c90b020d0c468a8815ea7ebae90476002f65bee84024",
+      "deps": {
+        "PairBBound.Scaled": "cf5167b8b1b472e4de970805408c3648b2a7dc9d9b9c8bd90cf37c6cb9693656"
+      },
+      "reports": 0,
+      "elaboration": {
+        "file": "PairBBound.Small.strict.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0
+      },
+      "replay": {
+        "file": "PairBBound.kernel.txt",
+        "sha256": "bf0ffbc9ca195347d27685e5919e6e36e99b0e15ae2e533fa0bfb832de5cd063",
+        "exit": 0
+      },
+      "replay_group": [
+        "PairBBound.Change",
+        "PairBBound.Charts",
+        "PairBBound.Displacement",
+        "PairBBound.Large",
+        "PairBBound.LargeSolve",
+        "PairBBound.Linear",
+        "PairBBound.Mixed",
+        "PairBBound.Projection",
+        "PairBBound.Reciprocal",
+        "PairBBound.Residual",
+        "PairBBound.Scaled",
+        "PairBBound.Shear",
+        "PairBBound.Small",
+        "PairBBound.Wedge"
+      ]
+    },
+    "PairBBound.Linear": {
+      "source": "8120d4ae67edca4d67a53512018783e90d19ba1edfc8a1a0388acaa8fb7b67b3",
+      "object": "d1b3e4da603a45ff369a604ff924ac35d92bf4447a69c59c6013b6662bbb1910",
+      "deps": {
+        "PairBBound.Mixed": "ba16a05eee7f1ffef5c4899a091ad5a83289bb9b561a5fccda4e767c89509d1e"
+      },
+      "reports": 0,
+      "elaboration": {
+        "file": "PairBBound.Linear.strict.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0
+      },
+      "replay": {
+        "file": "PairBBound.kernel.txt",
+        "sha256": "bf0ffbc9ca195347d27685e5919e6e36e99b0e15ae2e533fa0bfb832de5cd063",
+        "exit": 0
+      },
+      "replay_group": [
+        "PairBBound.Change",
+        "PairBBound.Charts",
+        "PairBBound.Displacement",
+        "PairBBound.Large",
+        "PairBBound.LargeSolve",
+        "PairBBound.Linear",
+        "PairBBound.Mixed",
+        "PairBBound.Projection",
+        "PairBBound.Reciprocal",
+        "PairBBound.Residual",
+        "PairBBound.Scaled",
+        "PairBBound.Shear",
+        "PairBBound.Small",
+        "PairBBound.Wedge"
+      ]
+    },
+    "PairBBound.Large": {
+      "source": "079ff9535d973160d10f77e7bd6fbdffd4045239702d985f27c0e3a3cd52c88d",
+      "object": "5a18dc9c44e1066464a3d5a1ad59798bca12a7e1a6e6563ecef48252bd9eed81",
+      "deps": {
+        "PairBBound.Linear": "d1b3e4da603a45ff369a604ff924ac35d92bf4447a69c59c6013b6662bbb1910"
+      },
+      "reports": 0,
+      "elaboration": {
+        "file": "PairBBound.Large.strict.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0
+      },
+      "replay": {
+        "file": "PairBBound.kernel.txt",
+        "sha256": "bf0ffbc9ca195347d27685e5919e6e36e99b0e15ae2e533fa0bfb832de5cd063",
+        "exit": 0
+      },
+      "replay_group": [
+        "PairBBound.Change",
+        "PairBBound.Charts",
+        "PairBBound.Displacement",
+        "PairBBound.Large",
+        "PairBBound.LargeSolve",
+        "PairBBound.Linear",
+        "PairBBound.Mixed",
+        "PairBBound.Projection",
+        "PairBBound.Reciprocal",
+        "PairBBound.Residual",
+        "PairBBound.Scaled",
+        "PairBBound.Shear",
+        "PairBBound.Small",
+        "PairBBound.Wedge"
+      ]
+    },
+    "PairBBound.LargeSolve": {
+      "source": "fa8bd890043d434ad33fdaba220b9a2e7209c9b5cbc4f532d6424d8012a7d6c5",
+      "object": "12dd3fc0212ff40fc9989a15aa71838158fe2c0cb5b724b201ce1717ca56e69d",
+      "deps": {
+        "PairBBound.Large": "5a18dc9c44e1066464a3d5a1ad59798bca12a7e1a6e6563ecef48252bd9eed81"
+      },
+      "reports": 0,
+      "elaboration": {
+        "file": "PairBBound.LargeSolve.strict.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0
+      },
+      "replay": {
+        "file": "PairBBound.kernel.txt",
+        "sha256": "bf0ffbc9ca195347d27685e5919e6e36e99b0e15ae2e533fa0bfb832de5cd063",
+        "exit": 0
+      },
+      "replay_group": [
+        "PairBBound.Change",
+        "PairBBound.Charts",
+        "PairBBound.Displacement",
+        "PairBBound.Large",
+        "PairBBound.LargeSolve",
+        "PairBBound.Linear",
+        "PairBBound.Mixed",
+        "PairBBound.Projection",
+        "PairBBound.Reciprocal",
+        "PairBBound.Residual",
+        "PairBBound.Scaled",
+        "PairBBound.Shear",
+        "PairBBound.Small",
+        "PairBBound.Wedge"
+      ]
+    },
+    "PairBBound.Reciprocal": {
+      "source": "cdb10ed6b670dd54959ee44e7fd644a244750c2148d4668b02bc6c3f970b625f",
+      "object": "c28af8e59edb965a66be3b5de0eeae172f555eb28084849267b12286182e0c04",
+      "deps": {
+        "PairBBound.Small": "7ad91bef0afbdf1714a8c90b020d0c468a8815ea7ebae90476002f65bee84024",
+        "PairBBound.LargeSolve": "12dd3fc0212ff40fc9989a15aa71838158fe2c0cb5b724b201ce1717ca56e69d",
+        "PairBBound.Wedge": "61529339b08ce994525212aa25c806667891acd48d83a8ad47d3fb1a918acd1c",
+        "PairB.Main": "df44d2071b22b33ab31158e2985a48c8437aea53d926e7c5dc6fc749a463e31d"
+      },
+      "reports": 0,
+      "elaboration": {
+        "file": "PairBBound.Reciprocal.strict.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0
+      },
+      "replay": {
+        "file": "PairBBound.kernel.txt",
+        "sha256": "bf0ffbc9ca195347d27685e5919e6e36e99b0e15ae2e533fa0bfb832de5cd063",
+        "exit": 0
+      },
+      "replay_group": [
+        "PairBBound.Change",
+        "PairBBound.Charts",
+        "PairBBound.Displacement",
+        "PairBBound.Large",
+        "PairBBound.LargeSolve",
+        "PairBBound.Linear",
+        "PairBBound.Mixed",
+        "PairBBound.Projection",
+        "PairBBound.Reciprocal",
+        "PairBBound.Residual",
+        "PairBBound.Scaled",
+        "PairBBound.Shear",
+        "PairBBound.Small",
+        "PairBBound.Wedge"
+      ]
+    },
+    "PairBBound.Charts": {
+      "source": "d4146ec57d751a1e1dd3ececa577109beb20ed6d705a915c40a127b6c57a4d5f",
+      "object": "4c25e3a8f4b383b6db79acf75022457e6abca48b111a18ea99ef3635f56d865f",
+      "deps": {
+        "PairBBound.Projection": "34e278f7382da8232757287424a3e3a43cf9268e0294a361d3593969cc8fe22b",
+        "PairBBound.Reciprocal": "c28af8e59edb965a66be3b5de0eeae172f555eb28084849267b12286182e0c04"
+      },
+      "reports": 0,
+      "elaboration": {
+        "file": "PairBBound.Charts.strict.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0
+      },
+      "replay": {
+        "file": "PairBBound.kernel.txt",
+        "sha256": "bf0ffbc9ca195347d27685e5919e6e36e99b0e15ae2e533fa0bfb832de5cd063",
+        "exit": 0
+      },
+      "replay_group": [
+        "PairBBound.Change",
+        "PairBBound.Charts",
+        "PairBBound.Displacement",
+        "PairBBound.Large",
+        "PairBBound.LargeSolve",
+        "PairBBound.Linear",
+        "PairBBound.Mixed",
+        "PairBBound.Projection",
+        "PairBBound.Reciprocal",
+        "PairBBound.Residual",
+        "PairBBound.Scaled",
+        "PairBBound.Shear",
+        "PairBBound.Small",
+        "PairBBound.Wedge"
+      ]
+    },
+    "PairBBound.Displacement": {
+      "source": "a448b46975e1b4f4ed41dd1d927a4d4af92400cc675829a7ec8b80433f84a890",
+      "object": "6eb9c3a8372f8168f795e3b15fe59fa080abd1e6a9e504fcd844ec0f237cd50c",
+      "deps": {
+        "PairBBound.Charts": "4c25e3a8f4b383b6db79acf75022457e6abca48b111a18ea99ef3635f56d865f"
+      },
+      "reports": 0,
+      "elaboration": {
+        "file": "PairBBound.Displacement.strict.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0
+      },
+      "replay": {
+        "file": "PairBBound.kernel.txt",
+        "sha256": "bf0ffbc9ca195347d27685e5919e6e36e99b0e15ae2e533fa0bfb832de5cd063",
+        "exit": 0
+      },
+      "replay_group": [
+        "PairBBound.Change",
+        "PairBBound.Charts",
+        "PairBBound.Displacement",
+        "PairBBound.Large",
+        "PairBBound.LargeSolve",
+        "PairBBound.Linear",
+        "PairBBound.Mixed",
+        "PairBBound.Projection",
+        "PairBBound.Reciprocal",
+        "PairBBound.Residual",
+        "PairBBound.Scaled",
+        "PairBBound.Shear",
+        "PairBBound.Small",
+        "PairBBound.Wedge"
+      ]
+    },
+    "Ch4.BFinite": {
+      "source": "9eab3c5c5656e46b9d920f9c0f7dbbd2c780bf02620faf542d7235b9d497db2c",
+      "object": "48409a06e8ea3a9ed81bad78458ea27430ed8ecc21d69c8bacdddcebed3cb553",
+      "deps": {
+        "PairBBound.Displacement": "6eb9c3a8372f8168f795e3b15fe59fa080abd1e6a9e504fcd844ec0f237cd50c"
+      },
+      "reports": 7,
+      "elaboration": {
+        "file": "Ch4.BFinite.strict.txt",
+        "sha256": "75fb35c5ce4f196f8e31564bbfc1d51fe7455414f506ff5652254cb004f101e0",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Ch4.BFinite.kernel.txt",
+        "sha256": "84d53d4dcc0474b3d55615441f0604025431a89c8670e98e126b6f0b0a631c09",
+        "exit": 0
+      },
+      "replay_group": [
+        "Ch4.BFinite"
+      ]
+    },
+    "Ch4.Reciprocal": {
+      "source": "8d903c87aac7f3a5f3f245ff4d0db4d8d27849c6bdaca7324f8133be32557ca8",
+      "object": "49d2291e9c01a3f36bc8de00f9670ca6b777e78996630a905c8dfaafcb23594c",
+      "deps": {
+        "Ch4.BFinite": "48409a06e8ea3a9ed81bad78458ea27430ed8ecc21d69c8bacdddcebed3cb553"
+      },
+      "reports": 12,
+      "elaboration": {
+        "file": "Ch4.Reciprocal.strict.txt",
+        "sha256": "c83e7b9d4af079c4ae9608d3d66350e44332164502e46b93f0cd350d15a6c8a2",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Ch4.Reciprocal.kernel.txt",
+        "sha256": "ff0484e11ac77ab7236ffa7811c0c9f3a20630a8d989a958d5c9a9733e3474ec",
+        "exit": 0
+      },
+      "replay_group": [
+        "Ch4.Reciprocal"
+      ]
+    },
+    "Ch4.Bounds": {
+      "source": "f60938aea8d6d2fe459c735881b650b4a7c9c542ba33848a62e9c6914f09ca6d",
+      "object": "82c2948fee16d22fbfa3e0e21692aa7ab2b6f73bec04f33b0b5b3b771f4fcc0b",
+      "deps": {
+        "Ch4.Reciprocal": "49d2291e9c01a3f36bc8de00f9670ca6b777e78996630a905c8dfaafcb23594c"
+      },
+      "reports": 10,
+      "elaboration": {
+        "file": "Ch4.Bounds.strict.txt",
+        "sha256": "c84e39ed7fc49a8367ef2bff5f522f2838050d63b98eb00410f36ad8317aa20d",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Ch4.Bounds.kernel.txt",
+        "sha256": "f8a2fd759c4e37d446cbe406cee76dfe706a7d26f16a9cf786d282a45bcf3b6b",
+        "exit": 0
+      },
+      "replay_group": [
+        "Ch4.Bounds"
+      ]
+    },
+    "PairBSmooth.Distance": {
+      "source": "7ac2763f2a313763b696779aee1c5e74a0f9802821ed744af1143201bfa56ae2",
+      "object": "a4c343f0a9a56fa41610aba0405c4f1d0578b6849f439608eb6acc61335b6c99",
+      "deps": {
+        "PairBSmooth.Recover": "c2eac432460e9b4699cdc80f0792a301bf35e2825d9b4c9e126660b52f21ca6a",
+        "PairBBound.Residual": "3f3286bddf07e468b255a9b515a61d0cff5513d23f4b28e5a0f36bda557f3579",
+        "PairLaurent.Main": "ebce96c826f438e5e809b508013c81961078e5b5c86ee719defb10693221b435"
+      },
+      "reports": 0,
+      "elaboration": {
+        "file": "PairBSmooth.Distance.strict.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0
+      },
+      "replay": {
+        "file": "PairBSmooth.Distance.kernel.txt",
+        "sha256": "01f52ed5e08b820c5edf01bee3ba2bd75eadc635ba387751baba0fd9f63df0d3",
+        "exit": 0
+      },
+      "replay_group": [
+        "PairBSmooth.Distance"
+      ]
+    },
+    "PairBSmooth.Obstruction": {
+      "source": "b9d979dd7af409964b14ed063d7dc3520f0341c3d2f02236ef3a7c4988eba883",
+      "object": "5eb1d4575ed9feb4643f37e730e61aa34afa45ce0a943e8e8a5168708401beaa",
+      "deps": {
+        "PairBSmooth.Distance": "a4c343f0a9a56fa41610aba0405c4f1d0578b6849f439608eb6acc61335b6c99"
+      },
+      "reports": 0,
+      "elaboration": {
+        "file": "PairBSmooth.Obstruction.strict.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0
+      },
+      "replay": {
+        "file": "PairBSmooth.Obstruction.kernel.txt",
+        "sha256": "8344aa60585dd433166951aac7ce7953d028393e5ac3965ddf9d7d926d846f08",
+        "exit": 0
+      },
+      "replay_group": [
+        "PairBSmooth.Obstruction"
+      ]
+    },
+    "Ch4.Projected": {
+      "source": "14790fd3ac0059a321972bc0c54409c953b47e0bfcccefa6ecddb481c32610d1",
+      "object": "858119df8813e10c235be2cfd3c778569491003f9243e60f33f17d52258bb2f7",
+      "deps": {
+        "Ch4.Bounds": "82c2948fee16d22fbfa3e0e21692aa7ab2b6f73bec04f33b0b5b3b771f4fcc0b",
+        "PairBSmooth.Obstruction": "5eb1d4575ed9feb4643f37e730e61aa34afa45ce0a943e8e8a5168708401beaa"
+      },
+      "reports": 6,
+      "elaboration": {
+        "file": "Ch4.Projected.strict.txt",
+        "sha256": "e6f24681e6f3c74eb5c0fa36c2a68db33f328f62014fe43362e1bbd8f657ea9b",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Ch4.Projected.kernel.txt",
+        "sha256": "b54aa95de5402283e0bad9ea729caaf79bc8b701455fc34ef773060b200340d8",
+        "exit": 0
+      },
+      "replay_group": [
+        "Ch4.Projected"
+      ]
+    },
+    "PairBSmooth.Lower": {
+      "source": "a25e891f37fd433df65e956b4fa831ca9107c4ca5b81e006f24662361d714d3f",
+      "object": "d20b219a2b00ae71282e20d8219b34ecf0e85831e002b7e911cdea0eb6d51fc9",
+      "deps": {
+        "PairBSmooth.Obstruction": "5eb1d4575ed9feb4643f37e730e61aa34afa45ce0a943e8e8a5168708401beaa",
+        "MeanPair.Metric": "5cb87f2471080394f0bd36865ba7d077836d8feeee5fc8089f151ac0d6109d05"
+      },
+      "reports": 0,
+      "elaboration": {
+        "file": "PairBSmooth.Lower.strict.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0
+      },
+      "replay": {
+        "file": "PairBSmooth.Lower.kernel.txt",
+        "sha256": "efb283b649498a160105a2c9a3ae129e80afab5fa66dfc5b9d116b2e17e5ebc3",
+        "exit": 0
+      },
+      "replay_group": [
+        "PairBSmooth.Lower"
+      ]
+    },
+    "PairBSmooth.Render": {
+      "source": "c35459e00691bcf68ca16bf562574aa3c78e18f50d227fabe598b6af7ec36756",
+      "object": "381cdfd0ef8f4ee9698b2fd6b4e612a0ae40b4d72de7944702bbf1ad4aabbc22",
+      "deps": {
+        "PairBSmooth.Lower": "d20b219a2b00ae71282e20d8219b34ecf0e85831e002b7e911cdea0eb6d51fc9"
+      },
+      "reports": 0,
+      "elaboration": {
+        "file": "PairBSmooth.Render.strict.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0
+      },
+      "replay": {
+        "file": "PairBSmooth.Render.kernel.txt",
+        "sha256": "1abc3ee02a84168f57514f540d0df215a0554db3c394e1ac15d08ae6822b9ff1",
+        "exit": 0
+      },
+      "replay_group": [
+        "PairBSmooth.Render"
+      ]
+    },
+    "PairBSmooth.Control": {
+      "source": "cc0c8577096a97598ef48d109091a8ae42d1c9759a958cecdcf51356102247cb",
+      "object": "ca5fec4b2bccb312e6a78026827ecaee35c37d2c2d9db9faa23b16fcc947f42d",
+      "deps": {
+        "PairBSmooth.Render": "381cdfd0ef8f4ee9698b2fd6b4e612a0ae40b4d72de7944702bbf1ad4aabbc22"
+      },
+      "reports": 0,
+      "elaboration": {
+        "file": "PairBSmooth.Control.strict.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0
+      },
+      "replay": {
+        "file": "PairBSmooth.Control.kernel.txt",
+        "sha256": "de73e8a9012593a725a3a75d79c5bf95f3c3b934c50c4d0ee61225734fe8d9e1",
+        "exit": 0
+      },
+      "replay_group": [
+        "PairBSmooth.Control"
+      ]
+    },
+    "PairBSmooth.Visible": {
+      "source": "ea5140c418738aa8fd31f23ad9cb16f5ea05924cd4117f1c86650214e6743b8e",
+      "object": "d11e1d930fa48e7565fd1ab96c4e56e84d11c92472d67e160b98db89d26d1de5",
+      "deps": {
+        "PairBSmooth.Control": "ca5fec4b2bccb312e6a78026827ecaee35c37d2c2d9db9faa23b16fcc947f42d"
+      },
+      "reports": 0,
+      "elaboration": {
+        "file": "PairBSmooth.Visible.strict.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0
+      },
+      "replay": {
+        "file": "PairBSmooth.Visible.kernel.txt",
+        "sha256": "51fdfdc0c659cb27316610a174a4dfcdb65caf47c1226fa84f527507a803bed1",
+        "exit": 0
+      },
+      "replay_group": [
+        "PairBSmooth.Visible"
+      ]
+    },
+    "PairBSmooth.Upper": {
+      "source": "ab81d24dbd5a3afa8d77b68ac79c8cca1d1591cdbea9468ac64ccc4830df8687",
+      "object": "fdc76af8791f8896ebfc943bbaea7edc9a1483ef236ce7f95449adc5b85d75b4",
+      "deps": {
+        "PairBSmooth.Visible": "d11e1d930fa48e7565fd1ab96c4e56e84d11c92472d67e160b98db89d26d1de5"
+      },
+      "reports": 0,
+      "elaboration": {
+        "file": "PairBSmooth.Upper.strict.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0
+      },
+      "replay": {
+        "file": "PairBSmooth.Upper.kernel.txt",
+        "sha256": "9ce3d9b430493d9331ab1dc2976ba7c465269d01c4ca380c4580910d976006e5",
+        "exit": 0
+      },
+      "replay_group": [
+        "PairBSmooth.Upper"
+      ]
+    },
+    "Ch4.Uniform": {
+      "source": "71c8082727a554351f80b7d70049eb0cdf3b3e9757704877725ffa320deaaf35",
+      "object": "ea9f43b1b602d54fc68d023d3edabb950981e73af1dc68aef59c74eb1bc8baa2",
+      "deps": {
+        "Ch4.Projected": "858119df8813e10c235be2cfd3c778569491003f9243e60f33f17d52258bb2f7",
+        "Ch4.Sharp": "4b7bb38e0c0fdce31530fff63501cc041c89413ae9df670f698166331526e5a8",
+        "PairBSmooth.Upper": "fdc76af8791f8896ebfc943bbaea7edc9a1483ef236ce7f95449adc5b85d75b4"
+      },
+      "reports": 8,
+      "elaboration": {
+        "file": "Ch4.Uniform.strict.txt",
+        "sha256": "f287fcecf8ae88ebfb338a4ce67a79b8ae07618e5aa4b2b448ca331262f56557",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Ch4.Uniform.kernel.txt",
+        "sha256": "1e1ea5b324498a472db665a3d83fb4fc66219032953f938e9a80989285982d5d",
+        "exit": 0
+      },
+      "replay_group": [
+        "Ch4.Uniform"
+      ]
+    },
+    "Ch4.ShortFactor": {
+      "source": "d960d1244f29b5c551cd74193c3a4454bc8d7b847e71946551fd4e9b5033b58e",
+      "object": "1a15e99ddc006e2508173887e9da7d26af3a196199d9c24a6fc631f9e9efd0ee",
+      "deps": {
+        "Ch4.Triple": "eefe821aef9fc6789259c5ce160394efb43828fff5ff6ed8d62babdac57c301e"
+      },
+      "reports": 12,
+      "elaboration": {
+        "file": "Ch4.ShortFactor.strict.txt",
+        "sha256": "525c6ca09561da2f9b144d399ef4ac6a61d813426ad8a6da574062f8f3e33fbc",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Ch4.ShortFactor.kernel.txt",
+        "sha256": "69b391f7f1569c6e6cd80c7598ce56dddd199e7291bdcb1b67fae1e902770b18",
+        "exit": 0
+      },
+      "replay_group": [
+        "Ch4.ShortFactor"
       ]
     }
   },
@@ -5552,7 +6915,48 @@
     "DropUnion.TaylorDropDataC": "471f073a3637f4adf47aee5a3e0ce735bcf2a28f5c0ca616b4221be855e0617c",
     "DropUnion.TaylorDropCerts": "7116a54ea349267f106809415ecba72585d6dec2856b39f01c9b1500baf030d3",
     "DropUnion.Prop47SphereProjectorCore": "e7a5910eeac249aaa804eed21655778aa016b776ab3aa5359074a37cc9089752",
-    "DropUnion.TaylorSphereLimits": "516759ddf63c87b95510ff21098591ef6f8f9ae85e7bad5782764db74e53c2f3"
+    "DropUnion.TaylorSphereLimits": "516759ddf63c87b95510ff21098591ef6f8f9ae85e7bad5782764db74e53c2f3",
+    "Ch4.SixRows": "75049eb0e952997eba679e06e17c2bd4845f27a02cd869b2cd5288e90bdc3189",
+    "Ch4.Dense": "a0774677a86cb85791f0656da5866d0ef172a0db71817bbca5e99b3636f0351d",
+    "Ch4.DropSphere": "240e394e3091eacd3fb17fcccb9ab713b8381af3ba7084f6659172d3919a8986",
+    "Ch4.Projective": "677e7e3ec57cd402f22c76ca2ba6ca0a10bb52879629561a84c0c58e16e4478d",
+    "Ch4.DropPlanes": "568137aea67f763bbfe7afa9efadf1e9aca0e363011b29c91c2b31d94f6f3c70",
+    "Ch4.Singular": "15aa9df5ef8701f74ccb6b9455d87af8f1fdb633a1e8ba67d5e77cdfebb660de",
+    "Ch4.RegularCoordinates": "102a5a9310cbd69cc9204e3d835cebece4d3b3b846540a5a1773b46c65111ee4",
+    "PairBSmooth.Rows": "b0eb52735b077a75cf882dc74c6755b7fee2414b0efbeb52746f967858524289",
+    "PairBSmooth.Matrix": "c2432f8dd210923cff2503c2b570308cabaeb7d3aeae362703cf8a18e1e5cd3a",
+    "PairBSmooth.Recover": "c2eac432460e9b4699cdc80f0792a301bf35e2825d9b4c9e126660b52f21ca6a",
+    "Ch4.RegularLower": "87bbd238537c91af8e158e03a7f831b3c0e89de00097846c1d01f2363d9bd266",
+    "Ch4.Fixed": "40df2ccb2e76c98add533ac006120332c08c5479435a93c6960c9a21e22bd21c",
+    "Ch4.Regular": "adcea81e1e17c3dae4f5b3eb0fd9332b7fbbee7ed5bfaa4aefe90fdc6dbd875b",
+    "Ch4.Sharp": "4b7bb38e0c0fdce31530fff63501cc041c89413ae9df670f698166331526e5a8",
+    "PairBBound.Wedge": "61529339b08ce994525212aa25c806667891acd48d83a8ad47d3fb1a918acd1c",
+    "PairBBound.Residual": "3f3286bddf07e468b255a9b515a61d0cff5513d23f4b28e5a0f36bda557f3579",
+    "PairBBound.Projection": "34e278f7382da8232757287424a3e3a43cf9268e0294a361d3593969cc8fe22b",
+    "PairBBound.Shear": "5018f2740ee257f906151e4b0219ba880fea3908bc87ebd1b4a15b35e92006b1",
+    "PairBBound.Mixed": "ba16a05eee7f1ffef5c4899a091ad5a83289bb9b561a5fccda4e767c89509d1e",
+    "PairBBound.Change": "7ed3f697c6145da81a4cbcc8aa3c7af264b0f8b9f7d1e089b85ff4f02fd19398",
+    "PairBBound.Scaled": "cf5167b8b1b472e4de970805408c3648b2a7dc9d9b9c8bd90cf37c6cb9693656",
+    "PairBBound.Small": "7ad91bef0afbdf1714a8c90b020d0c468a8815ea7ebae90476002f65bee84024",
+    "PairBBound.Linear": "d1b3e4da603a45ff369a604ff924ac35d92bf4447a69c59c6013b6662bbb1910",
+    "PairBBound.Large": "5a18dc9c44e1066464a3d5a1ad59798bca12a7e1a6e6563ecef48252bd9eed81",
+    "PairBBound.LargeSolve": "12dd3fc0212ff40fc9989a15aa71838158fe2c0cb5b724b201ce1717ca56e69d",
+    "PairBBound.Reciprocal": "c28af8e59edb965a66be3b5de0eeae172f555eb28084849267b12286182e0c04",
+    "PairBBound.Charts": "4c25e3a8f4b383b6db79acf75022457e6abca48b111a18ea99ef3635f56d865f",
+    "PairBBound.Displacement": "6eb9c3a8372f8168f795e3b15fe59fa080abd1e6a9e504fcd844ec0f237cd50c",
+    "Ch4.BFinite": "48409a06e8ea3a9ed81bad78458ea27430ed8ecc21d69c8bacdddcebed3cb553",
+    "Ch4.Reciprocal": "49d2291e9c01a3f36bc8de00f9670ca6b777e78996630a905c8dfaafcb23594c",
+    "Ch4.Bounds": "82c2948fee16d22fbfa3e0e21692aa7ab2b6f73bec04f33b0b5b3b771f4fcc0b",
+    "PairBSmooth.Distance": "a4c343f0a9a56fa41610aba0405c4f1d0578b6849f439608eb6acc61335b6c99",
+    "PairBSmooth.Obstruction": "5eb1d4575ed9feb4643f37e730e61aa34afa45ce0a943e8e8a5168708401beaa",
+    "Ch4.Projected": "858119df8813e10c235be2cfd3c778569491003f9243e60f33f17d52258bb2f7",
+    "PairBSmooth.Lower": "d20b219a2b00ae71282e20d8219b34ecf0e85831e002b7e911cdea0eb6d51fc9",
+    "PairBSmooth.Render": "381cdfd0ef8f4ee9698b2fd6b4e612a0ae40b4d72de7944702bbf1ad4aabbc22",
+    "PairBSmooth.Control": "ca5fec4b2bccb312e6a78026827ecaee35c37d2c2d9db9faa23b16fcc947f42d",
+    "PairBSmooth.Visible": "d11e1d930fa48e7565fd1ab96c4e56e84d11c92472d67e160b98db89d26d1de5",
+    "PairBSmooth.Upper": "fdc76af8791f8896ebfc943bbaea7edc9a1483ef236ce7f95449adc5b85d75b4",
+    "Ch4.Uniform": "ea9f43b1b602d54fc68d023d3edabb950981e73af1dc68aef59c74eb1bc8baa2",
+    "Ch4.ShortFactor": "1a15e99ddc006e2508173887e9da7d26af3a196199d9c24a6fc631f9e9efd0ee"
   },
   "audits": {
     "Joint": {
@@ -5612,6 +7016,11 @@
           35,
           32
         ]
+      },
+      "kernel": {
+        "file": "Ch4Audit.Joint.kernel.txt",
+        "sha256": "765a3486eb452bd04b0e7083a7e4bd994086c71654b6cfb91e7f3819bf16b2b8",
+        "exit": 0
       }
     },
     "LaurentTaylor": {
@@ -5651,6 +7060,249 @@
           57,
           52
         ]
+      },
+      "kernel": {
+        "file": "Ch4Audit.LaurentTaylor.kernel.txt",
+        "sha256": "27d4ff35b07e9bdcdabb5e595f6ca6cd1445a5200490a93500cfaa08a11f240e",
+        "exit": 0
+      }
+    },
+    "Affine": {
+      "source": "ce058abbb153d55dbc548eb8b0194bee7a1963b1160a400adfe542807f6dd701",
+      "log": "c3aa4c9bee9cc143a1e6f0c1fbae194ba17ccd58c00ecd5d0aac4867cc2faa0d",
+      "exit": 0,
+      "targets": [
+        "Ch4.Singular",
+        "Ch4.RegularCoordinates",
+        "Ch4.RegularLower",
+        "Ch4.Fixed",
+        "Ch4.Regular",
+        "Ch4.Sharp",
+        "Ch4.BFinite",
+        "Ch4.Reciprocal",
+        "Ch4.Bounds",
+        "Ch4.Projected",
+        "Ch4.Uniform",
+        "Ch4.ShortFactor",
+        "Ch4.SixRows",
+        "Ch4.Dense",
+        "Ch4.DropSphere",
+        "Ch4.Projective",
+        "Ch4.DropPlanes",
+        "StructureCompetition.SemiGeometry"
+      ],
+      "counts": {
+        "Ch4.Singular": [
+          15,
+          8
+        ],
+        "Ch4.RegularCoordinates": [
+          45,
+          37
+        ],
+        "Ch4.RegularLower": [
+          23,
+          14
+        ],
+        "Ch4.Fixed": [
+          19,
+          14
+        ],
+        "Ch4.Regular": [
+          3,
+          3
+        ],
+        "Ch4.Sharp": [
+          42,
+          34
+        ],
+        "Ch4.BFinite": [
+          14,
+          13
+        ],
+        "Ch4.Reciprocal": [
+          34,
+          22
+        ],
+        "Ch4.Bounds": [
+          19,
+          16
+        ],
+        "Ch4.Projected": [
+          6,
+          5
+        ],
+        "Ch4.Uniform": [
+          8,
+          7
+        ],
+        "Ch4.ShortFactor": [
+          16,
+          15
+        ],
+        "Ch4.SixRows": [
+          23,
+          19
+        ],
+        "StructureCompetition.SemiGeometry": [
+          0,
+          0
+        ],
+        "Ch4.Dense": [
+          4,
+          3
+        ],
+        "Ch4.DropSphere": [
+          52,
+          42
+        ],
+        "Ch4.Projective": [
+          31,
+          25
+        ],
+        "Ch4.DropPlanes": [
+          25,
+          23
+        ]
+      },
+      "kernel": {
+        "file": "Ch4Audit.Affine.kernel.txt",
+        "sha256": "24aae8c0cadf6ac7736dccfce0a7f04b44b4978ebcbf423652316522c5bd4005",
+        "exit": 0
+      }
+    },
+    "BData": {
+      "source": "a1e8c908b29fbd4f7ed0ce87c79c403d9a2ad4de49d79d00bc5e0acc1bf74660",
+      "log": "fc4ae080a7d84c952c1d8d9dfdfc4e40b0e26340a1e47737d30bd0822c0f4f0d",
+      "exit": 0,
+      "targets": [
+        "PairBBound.Change",
+        "PairBBound.Charts",
+        "PairBBound.Displacement",
+        "PairBBound.Large",
+        "PairBBound.LargeSolve",
+        "PairBBound.Linear",
+        "PairBBound.Mixed",
+        "PairBBound.Projection",
+        "PairBBound.Reciprocal",
+        "PairBBound.Residual",
+        "PairBBound.Scaled",
+        "PairBBound.Shear",
+        "PairBBound.Small",
+        "PairBBound.Wedge",
+        "PairBSmooth.Control",
+        "PairBSmooth.Distance",
+        "PairBSmooth.Lower",
+        "PairBSmooth.Matrix",
+        "PairBSmooth.Obstruction",
+        "PairBSmooth.Recover",
+        "PairBSmooth.Render",
+        "PairBSmooth.Rows",
+        "PairBSmooth.Upper",
+        "PairBSmooth.Visible"
+      ],
+      "counts": {
+        "PairBBound.Shear": [
+          4,
+          4
+        ],
+        "PairBBound.Mixed": [
+          56,
+          25
+        ],
+        "PairBBound.Change": [
+          21,
+          19
+        ],
+        "PairBBound.Wedge": [
+          19,
+          16
+        ],
+        "PairBBound.Residual": [
+          20,
+          16
+        ],
+        "PairBBound.Projection": [
+          9,
+          7
+        ],
+        "PairBBound.Scaled": [
+          5,
+          5
+        ],
+        "PairBBound.Small": [
+          8,
+          6
+        ],
+        "PairBBound.Linear": [
+          9,
+          3
+        ],
+        "PairBBound.Large": [
+          6,
+          6
+        ],
+        "PairBBound.LargeSolve": [
+          4,
+          4
+        ],
+        "PairBBound.Reciprocal": [
+          19,
+          13
+        ],
+        "PairBBound.Charts": [
+          7,
+          7
+        ],
+        "PairBBound.Displacement": [
+          2,
+          2
+        ],
+        "PairBSmooth.Rows": [
+          9,
+          9
+        ],
+        "PairBSmooth.Matrix": [
+          7,
+          7
+        ],
+        "PairBSmooth.Recover": [
+          7,
+          7
+        ],
+        "PairBSmooth.Distance": [
+          16,
+          8
+        ],
+        "PairBSmooth.Obstruction": [
+          15,
+          14
+        ],
+        "PairBSmooth.Lower": [
+          8,
+          5
+        ],
+        "PairBSmooth.Render": [
+          18,
+          11
+        ],
+        "PairBSmooth.Control": [
+          5,
+          5
+        ],
+        "PairBSmooth.Visible": [
+          12,
+          10
+        ],
+        "PairBSmooth.Upper": [
+          2,
+          2
+        ]
+      },
+      "kernel": {
+        "file": "Ch4Audit.BData.kernel.txt",
+        "sha256": "5c90c2a946cd9515af9de8e0690b47e32bb6563671e5b2fcc93cbb8cb3efa42c",
+        "exit": 0
       }
     }
   }
