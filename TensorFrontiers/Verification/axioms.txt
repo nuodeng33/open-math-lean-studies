@@ -1,0 +1,251 @@
+'TensorFrontiers.TR10.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR10.Concrete.ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR10.least_rank_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR10.rational_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR10.refutes_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR10.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR10.exact_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR10.Cubic.Instance.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR10.symBorder_of_le_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR10.symBorder_of_contractionMinor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR10.passes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR10.exact_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR10.finite_ordinary_advantage' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE TensorFrontiers.TR10.Model
+MODULE TensorFrontiers.TR10.Basic
+MODULE TensorFrontiers.TR10.Cubic.Basic
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Input
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Minor
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Extension
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Blocks
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Rigid
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Tetra
+MODULE TensorFrontiers.TR10.Cubic.Upper.Arc
+MODULE TensorFrontiers.TR10.Cubic.Upper.Scalar
+MODULE TensorFrontiers.TR10.Cubic.Upper.Multi
+MODULE TensorFrontiers.TR10.Cubic.Upper.Frame
+MODULE TensorFrontiers.TR10.Cubic.Upper.Primitive
+MODULE TensorFrontiers.TR10.Cubic.Upper.Stars
+MODULE TensorFrontiers.TR10.Cubic.Upper.Extension
+MODULE TensorFrontiers.TR10.Cubic.Upper.Assemble
+MODULE TensorFrontiers.TR10.Cubic.Upper.Det
+MODULE TensorFrontiers.TR10.Cubic.Upper.Cap
+MODULE TensorFrontiers.TR10.Cubic.Upper.Mixed
+MODULE TensorFrontiers.TR10.Cubic.Upper.Tetra
+MODULE TensorFrontiers.TR10.Cubic.Upper.Period
+MODULE TensorFrontiers.TR10.Cubic.Upper.Tables
+MODULE TensorFrontiers.TR10.Cubic.Upper.Cochain
+MODULE TensorFrontiers.TR10.Cubic.Upper.Cup
+MODULE TensorFrontiers.TR10.Cubic.Upper.Span
+MODULE TensorFrontiers.TR10.Cubic.Upper.Data
+MODULE TensorFrontiers.TR10.Cubic.Upper.Chosen
+MODULE TensorFrontiers.TR10.Cubic.Upper.Ring
+MODULE TensorFrontiers.TR10.Cubic.Upper.Cofactors
+MODULE TensorFrontiers.TR10.Cubic.Upper.Check.Core
+MODULE TensorFrontiers.TR10.Cubic.Verify.Index
+MODULE TensorFrontiers.TR10.Cubic.Verify.Incidence
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Maximal
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Region
+MODULE TensorFrontiers.TR10.Cubic.Normalize.StarRank
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Outside
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Stress
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Localize
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Kernel
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Orientation
+MODULE TensorFrontiers.TR10.Cubic.Local.Chart
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Chart
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Panels
+MODULE TensorFrontiers.TR10.Cubic.Verify.Curve
+MODULE TensorFrontiers.TR10.Cubic.Verify.Flags
+MODULE TensorFrontiers.TR10.Cubic.Verify.Sides
+MODULE TensorFrontiers.TR10.Cubic.Verify.Balance
+MODULE TensorFrontiers.TR10.Cubic.Graph.Bits
+MODULE TensorFrontiers.TR10.Cubic.Graph.Adj
+MODULE TensorFrontiers.TR10.Cubic.Graph.Clique
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Ordering
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Euler
+MODULE TensorFrontiers.TR10.Cubic.Graph.Rows
+MODULE TensorFrontiers.TR10.Cubic.Graph.Zone
+MODULE TensorFrontiers.TR10.Cubic.Graph
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Wheel
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Closed
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Dual
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Exit
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Bypass
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Deletion
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Flatten
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Closure
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Scale
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Collision
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Weights
+MODULE TensorFrontiers.TR10.Cubic.Normalize
+MODULE TensorFrontiers.TR10.Cubic.Upper.Check.Terms
+MODULE TensorFrontiers.TR10.Cubic.Upper.Check.Pair
+MODULE TensorFrontiers.TR10.Cubic.Upper.Check.Build
+MODULE TensorFrontiers.TR10.Cubic.Upper.Check.Cup
+MODULE TensorFrontiers.TR10.Cubic.Upper.Check.Link
+MODULE TensorFrontiers.TR10.Cubic.Upper.Check.Bundle
+MODULE TensorFrontiers.TR10.Cubic.Local.Germs
+MODULE TensorFrontiers.TR10.Cubic.Local.Run
+MODULE TensorFrontiers.TR10.Cubic.Local.Pivot
+MODULE TensorFrontiers.TR10.Cubic.Local.Gauge
+MODULE TensorFrontiers.TR10.Cubic.Local.Star
+MODULE TensorFrontiers.TR10.Cubic.Local.Split
+MODULE TensorFrontiers.TR10.Cubic.Local.Row
+MODULE TensorFrontiers.TR10.Cubic.Local.Leading
+MODULE TensorFrontiers.TR10.Cubic.Local.Active
+MODULE TensorFrontiers.TR10.Cubic.Local.Quiet
+MODULE TensorFrontiers.TR10.Cubic.Local.Restricted
+MODULE TensorFrontiers.TR10.Cubic.Local.Mixed
+MODULE TensorFrontiers.TR10.Cubic.Local.Trace
+MODULE TensorFrontiers.TR10.Cubic.Local.Certificate
+MODULE TensorFrontiers.TR10.Cubic.Verify.Witness
+MODULE TensorFrontiers.TR10.Cubic.Compress.Maps
+MODULE TensorFrontiers.TR10.Cubic.Compress.Slices
+MODULE TensorFrontiers.TR10.Cubic.Compress.Lift
+MODULE TensorFrontiers.TR10.Cubic.Compress
+MODULE TensorFrontiers.TR10.Concrete.Basis
+MODULE TensorFrontiers.TR10.Concrete.Plan
+MODULE TensorFrontiers.TR10.Cubic.Verify.Loop
+MODULE TensorFrontiers.TR10.Cubic.Instance.Faces
+MODULE TensorFrontiers.TR10.Concrete.Pivots
+MODULE TensorFrontiers.TR10.Rational
+MODULE TensorFrontiers.TR10.Cubic.Verify.Obstruction
+MODULE TensorFrontiers.TR10.Cubic.Instance.Stars
+MODULE TensorFrontiers.TR10.Cubic.Instance.Count
+MODULE TensorFrontiers.TR10.Cubic.Instance.Dual
+MODULE TensorFrontiers.TR10.Cubic.Instance.Orientation
+MODULE TensorFrontiers.TR10.Cubic.Instance.Adjacency
+MODULE TensorFrontiers.TR10.Cubic.Instance.Neighborhood
+MODULE TensorFrontiers.TR10.Cubic.Instance.Patches
+MODULE TensorFrontiers.TR10.Cubic.Instance.Cliques
+MODULE TensorFrontiers.TR10.Cubic.Instance.Values
+MODULE TensorFrontiers.TR10.Cubic.Instance.Closed
+MODULE TensorFrontiers.TR10.Cubic.Instance.Pairing
+MODULE TensorFrontiers.TR10.Cubic.Instance.Geometry
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Sparse
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Tree
+MODULE TensorFrontiers.TR10.Cubic.Normalize.SparseDual
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Atlas
+MODULE TensorFrontiers.TR10.Cubic.Normalize.FaceCheck
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Tour
+MODULE TensorFrontiers.TR10.Cubic.Normalize.JoinCheck
+MODULE TensorFrontiers.TR10.Cubic.Normalize.WheelCheck
+MODULE TensorFrontiers.TR10.Cubic.Normalize.Certified
+MODULE TensorFrontiers.TR10.Cubic.Instance.Atlas
+MODULE TensorFrontiers.TR10.Cubic.Instance.CheckedStep
+MODULE TensorFrontiers.TR10.Cubic.Instance.CheckedEdges
+MODULE TensorFrontiers.TR10.Cubic.Instance.CheckedTetra
+MODULE TensorFrontiers.TR10.Cubic.Instance.CheckedVertex
+MODULE TensorFrontiers.TR10.Cubic.Instance.CheckedWheel
+MODULE TensorFrontiers.TR10.Cubic.Instance.DualChecks
+MODULE TensorFrontiers.TR10.Cubic.Counterexample
+MODULE TensorFrontiers.TR10.Cubic.Compress.Ambient
+MODULE TensorFrontiers.TR10.Negative
+MODULE TensorFrontiers.TR10.Polarization
+MODULE TensorFrontiers.TR10.Entrywise
+MODULE TensorFrontiers.TR10.RationalExample
+MODULE TensorFrontiers.TR10.Concrete
+MODULE StructureCompetition.RealProjection.Signs
+MODULE StructureCompetition.RealProjection.Interval
+MODULE StructureCompetition.RealProjection.Cells
+MODULE StructureCompetition.RealProjection.Boundary
+MODULE StructureCompetition.RealProjection.Transfer
+MODULE StructureCompetition.RealProjection.Reduction
+MODULE StructureCompetition.RealProjection.Specialize
+MODULE StructureCompetition.RealProjection.Guards
+MODULE StructureCompetition.RealProjection.Extension
+MODULE StructureCompetition.RealProjection.Layers
+MODULE StructureCompetition.RealProjection.Projection
+MODULE TensorFrontiers.Exact.Remainder
+MODULE TensorFrontiers.Exact.Projection
+MODULE TensorFrontiers.Exact.Samples
+MODULE TensorFrontiers.Exact.Table
+MODULE TensorFrontiers.Exact.Root
+MODULE TensorFrontiers.Exact.Atoms
+MODULE TensorFrontiers.TR10.Terms
+MODULE StructureCompetition.Basic
+MODULE StructureCompetition.MenuError
+MODULE TensorFrontiers.TR10.Menu
+MODULE TensorFrontiers.TR10.Parameters
+MODULE TensorFrontiers.TR10.Degeneration
+MODULE TensorFrontiers.TR10.Formula
+MODULE TensorFrontiers.TR10.Competition
+MODULE TensorFrontiers.TR10.Binding.Contraction
+MODULE TensorFrontiers.TR10.Binding.Operator
+MODULE TensorFrontiers.TR10.Binding.Converter
+MODULE TensorFrontiers.TR10.Binding.Permute
+MODULE TensorFrontiers.TR10.Binding.Fibers
+MODULE TensorFrontiers.TR10.Binding.Small
+MODULE TensorFrontiers.TR10.Binding
+MODULE TensorFrontiers.TR10.HighDegree.Evaluation
+MODULE TensorFrontiers.TR10.HighDegree.Frames
+MODULE TensorFrontiers.TR10.HighDegree.Limits
+MODULE TensorFrontiers.TR10.HighDegree.Directions
+MODULE TensorFrontiers.TR10.HighDegree.Frozen
+MODULE TensorFrontiers.TR10.HighDegree.Action
+MODULE TensorFrontiers.TR10.HighDegree.Session
+MODULE TensorFrontiers.TR10.HighDegree.System
+MODULE TensorFrontiers.TR10.HighDegree.Aligned
+MODULE TensorFrontiers.TR10.HighDegree.Polarize
+MODULE TensorFrontiers.TR10.HighDegree.Readout
+MODULE TensorFrontiers.TR10.HighDegree.Moments
+MODULE TensorFrontiers.TR10.HighDegree.Orbit
+MODULE TensorFrontiers.TR10.HighDegree.Generic
+MODULE TensorFrontiers.TR10.HighDegree.Resolvent
+MODULE TensorFrontiers.TR10.HighDegree.Transport
+MODULE TensorFrontiers.TR10.HighDegree.Costs
+MODULE TensorFrontiers.TR10.HighDegree.Packing
+MODULE TensorFrontiers.TR10.HighDegree.Room
+MODULE TensorFrontiers.TR10.HighDegree.Exchange
+MODULE TensorFrontiers.TR10.HighDegree.Count
+MODULE TensorFrontiers.TR10.HighDegree.Strict
+MODULE TensorFrontiers.TR10.HighDegree.Vandermonde
+MODULE TensorFrontiers.TR10.HighDegree.Projection
+MODULE TensorFrontiers.TR10.HighDegree.Anchor
+MODULE TensorFrontiers.TR10.HighDegree.Lines
+MODULE TensorFrontiers.TR10.HighDegree.Slim
+MODULE TensorFrontiers.TR10.HighDegree.Binary
+MODULE TensorFrontiers.TR10.HighDegree.Boundary
+MODULE TensorFrontiers.TR10.HighDegree
+MODULE TensorFrontiers.TR10.Cubic.Upper
+MODULE TensorFrontiers.TR10.Cubic.Upper.Lanes
+MODULE TensorFrontiers.TR10
+MODULE TensorFrontiers
+PROOF TensorFrontiers.TR10.answer -> TensorFrontiers.TR10.least_rank_gap
+PROOF TensorFrontiers.TR10.answer -> TensorFrontiers.TR10.exact_separation
+PROOF TensorFrontiers.TR10.answer -> TensorFrontiers.TR10.polarize
+PROOF TensorFrontiers.TR10.answer -> TensorFrontiers.TR10.ordinary_iff
+PROOF TensorFrontiers.TR10.answer -> TensorFrontiers.TR10.symmetric_iff
+PROOF TensorFrontiers.TR10.answer -> TensorFrontiers.TR10.Cubic.Rigid.compress
+PROOF TensorFrontiers.TR10.answer -> TensorFrontiers.TR10.Cubic.Verify.Witness.obstruction
+PROOF TensorFrontiers.TR10.answer -> TensorFrontiers.TR10.Cubic.escape_of_symBorder
+PROOF TensorFrontiers.TR10.answer -> TensorFrontiers.TR10.Cubic.Local.Certificate.no_escape
+PROOF TensorFrontiers.TR10.answer -> TensorFrontiers.TR10.Cubic.Upper.Data.upper
+PROOF TensorFrontiers.TR10.answer -> TensorFrontiers.TR10.Cubic.Instance.concrete_dual
+PROOF TensorFrontiers.TR10.answer -> TensorFrontiers.TR10.Cubic.Instance.closed
+PROOF TensorFrontiers.TR10.answer -> TensorFrontiers.TR10.Cubic.Instance.cup
+PROOF TensorFrontiers.TR10.answer -> TensorFrontiers.TR10.Cubic.Instance.cliques
+PROOF TensorFrontiers.TR10.answer -> TensorFrontiers.TR10.Cubic.Instance.opposite
+PROOF TensorFrontiers.TR10.answer -> TensorFrontiers.TR10.Cubic.Instance.dual_wheel
+PROOF TensorFrontiers.TR10.rational_separation -> TensorFrontiers.TR10.arithmetic_witness
+PROOF TensorFrontiers.TR10.rational_separation -> TensorFrontiers.TR10.Cubic.Compress.image
+PROOF TensorFrontiers.TR10.rational_separation -> TensorFrontiers.TR10.Cubic.Instance.counterexample
+PROOF TensorFrontiers.TR10.rational_separation -> TensorFrontiers.TR10.polarize
+PROOF TensorFrontiers.TR10.symBorder_of_le_order -> TensorFrontiers.TR10.HighDegree.boundary_range
+PROOF TensorFrontiers.TR10.symBorder_of_le_order -> TensorFrontiers.TR10.HighDegree.strict_range
+PROOF TensorFrontiers.TR10.finite_ordinary_advantage -> TensorFrontiers.TR10.ordinary_limit
+PROOF TensorFrontiers.TR10.finite_ordinary_advantage -> TensorFrontiers.TR10.positive_menu_limit
+PROOF TensorFrontiers.TR10.finite_ordinary_advantage -> TensorFrontiers.TR10.exact_separation
+PROOF TensorFrontiers.TR10.finite_ordinary_advantage -> TensorFrontiers.TR10.exact_obstruction
+PROOF TensorFrontiers.TR10.finite_ordinary_advantage -> StructureCompetition.tendsto_W_atTop
+PROOF TensorFrontiers.TR10.finite_ordinary_advantage -> StructureCompetition.W_inf_le_W
+PROOF TensorFrontiers.TR10.finite_ordinary_advantage -> StructureCompetition.RealProjection.Control.lift
+PROOF TensorFrontiers.TR10.Concrete.ranks -> TensorFrontiers.TR10.Concrete.basis
+PROOF TensorFrontiers.TR10.Concrete.ranks -> TensorFrontiers.TR10.Concrete.Plan.propagate
+PROOF TensorFrontiers.TR10.Concrete.ranks -> TensorFrontiers.TR10.Concrete.pivots_valid
+PROOF TensorFrontiers.TR10.Concrete.ranks -> TensorFrontiers.TR10.Cubic.Compress.image_of_basis
+PROOF TensorFrontiers.TR10.Concrete.ranks -> TensorFrontiers.TR10.Cubic.Instance.counterexample
+PROOF TensorFrontiers.TR10.Concrete.ranks -> TensorFrontiers.TR10.arithmetic_witness
+PROOF TensorFrontiers.TR10.Concrete.ranks -> TensorFrontiers.TR10.polarize
+PASS 201 modules, 9778 declarations, 8562 theorem constants
