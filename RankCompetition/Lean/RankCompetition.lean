@@ -42,6 +42,7 @@ import RankCompetition.NR01.TransferSweepRank
 import RankCompetition.NR01.ShadowOneTen
 import RankCompetition.NR01.TransferSweepPuncture
 import RankCompetition.TR05.WideSizes
+import RankCompetition.NR01.TransferCutWitness
 
 /-!
 Research results for the two problem statements. The exact target

@@ -168,6 +168,9 @@ open Lean
 #print axioms RankCompetition.TR05.mode_interval
 #print axioms RankCompetition.TR05.Confluence.Band.Envelope.Pack.next
 #print axioms RankCompetition.TR05.all_in_interval
+#print axioms RankCompetition.NR01.Transfer.Cuts.minimal_witness
+#print axioms RankCompetition.NR01.Transfer.Cuts.seven_split
+#print axioms RankCompetition.NR01.Transfer.Cuts.rank_seven
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -794,7 +797,16 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.TR05.Confluence.Band.Envelope.Base.room,
     ``RankCompetition.TR05.Confluence.Band.Envelope.Base.test,
     ``RankCompetition.TR05.Confluence.Band.four,
-    ``RankCompetition.TR05.Confluence.Band.nine])]
+    ``RankCompetition.TR05.Confluence.Band.nine]),
+  (``RankCompetition.NR01.Transfer.Cuts.minimal_witness, [
+    ``RankCompetition.NR01.Transfer.Cuts.restricted,
+    ``RankCompetition.NR01.Transfer.Cuts.seven_split,
+    ``RankCompetition.NR01.Transfer.Cuts.rank_three,
+    ``RankCompetition.NR01.Transfer.Cuts.rank_seven,
+    ``RankCompetition.NR01.Transfer.Cuts.meet_most,
+    ``RankCompetition.NR01.Transfer.Cuts.absent_sum,
+    ``RankCompetition.NR01.Transfer.Cuts.rank_upper,
+    ``RankCompetition.NR01.Transfer.Cuts.rank_formula])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
