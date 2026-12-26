@@ -1,0 +1,36 @@
+{
+  "revision": "685248b9d6c7d694d8f07fa39723ebd7d4c32768",
+  "source": "https://github.com/google-deepmind/formal-conjectures",
+  "files": [
+    {
+      "path": "FormalConjectures/Arxiv/1803.05205/NonrationalFourPolytopes.lean",
+      "sha256": "758b3f6aced8918f92f2889aba65d77a95fdd5ecc70a7e81e499e0d07e4123ef",
+      "sections": [
+        {
+          "first": 45,
+          "last": 47,
+          "destination": "Basic.lean",
+          "excerpt": "def IsVertexSet (V : Finset (Fin 4 → ℝ)) : Prop :=\n  let P := convexHull ℝ (V : Set (Fin 4 → ℝ))\n  affineSpan ℝ P = ⊤ ∧ P.extremePoints ℝ = (V : Set (Fin 4 → ℝ))"
+        },
+        {
+          "first": 50,
+          "last": 51,
+          "destination": "Basic.lean",
+          "excerpt": "abbrev Faces (V : Finset (Fin 4 → ℝ)) :=\n  {F : Set (Fin 4 → ℝ) // IsExposed ℝ (convexHull ℝ (V : Set (Fin 4 → ℝ))) F ∧ F.Nonempty}"
+        },
+        {
+          "first": 54,
+          "last": 57,
+          "destination": "Basic.lean",
+          "excerpt": "def vertexCounts : Set ℕ :=\n  {n | ∃ V : Finset (Fin 4 → ℝ), IsVertexSet V ∧ V.card = n ∧\n    ¬ ∃ W : Finset (Fin 4 → ℝ), IsVertexSet W ∧\n      (∀ w ∈ W, ∀ i, ∃ q : ℚ, (q : ℝ) = w i) ∧ Nonempty (Faces V ≃o Faces W)}"
+        },
+        {
+          "first": 73,
+          "last": 73,
+          "destination": "ThirteenSolution.lean",
+          "excerpt": "theorem firsching_four.variants.upper : ∃ n ≤ 14, n ∈ vertexCounts := by"
+        }
+      ]
+    }
+  ]
+}

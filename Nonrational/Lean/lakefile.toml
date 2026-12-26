@@ -1,0 +1,15 @@
+name = "nonrational_four"
+version = "0.1.0"
+defaultTargets = ["Fourteen"]
+moreLeanArgs = ["--trust=0", "-DwarningAsError=true"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "structure_competition"
+path = "../../StructureCompetition/Lean"
+
+[[lean_lib]]
+name = "Fourteen"
