@@ -163,9 +163,11 @@ def verify_cross_chapter(pack, order, buffers):
 GROUP_DRIVER = "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698"
 GROUP_METHOD = "LeanChecker.replayFromImports sequential"
 PARENTS = {"Central": (),
+           "Central06": ("Central",),
+           "LowPlane": ("Scales",),
            "RowBounds": ("Upper", "Sieve"),
            "Coverage32": ("SixProbability", "Scales", "Joint"),
-           "Coverage44": ("Grid", "Scales", "Joint", "SixProbability", "Coverage32", "Central")}
+           "Coverage44": ("Grid", "Scales", "Joint", "SixProbability", "Coverage32", "Central", "Central06")}
 EXACT_REPLAY = "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
 
 
@@ -380,7 +382,7 @@ def rebuild(tag, packages, target):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("packet", choices=["Typical", "Scales", "Joint", "Sieve", "Upper", "SixProbability", "Grid", "Classification", "Planar", "RowBounds", "Central"], default="Typical", nargs="?")
+    parser.add_argument("packet", choices=["Typical", "Scales", "Joint", "Sieve", "Upper", "SixProbability", "Grid", "Classification", "Planar", "RowBounds", "Central", "Central06"], default="Typical", nargs="?")
     parser.add_argument("--build", action="store_true", help="rebuild sources and replay modules")
     parser.add_argument("--packages", type=Path, default=LOCK / ".lake/packages")
     opts = parser.parse_args()

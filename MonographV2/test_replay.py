@@ -286,5 +286,16 @@ class IntegerRows(unittest.TestCase):
         self.reject(lambda r: r.update(replayed_object="a" * 64), "object mismatch")
 
 
+class CentralSix(unittest.TestCase):
+    def test_final_rows(self):
+        p = replay.read_packet("Central06")[0]
+        self.assertEqual(len(p["objects"]), 5)
+        self.assertEqual(len(p["linked"]), 7)
+        self.assertIn("JetWords.Slim.V06.Checked.passed", p["endpoints"])
+        self.assertIn("JetWords.Slim.V06.Checked.checked2107", p["endpoints"])
+
+
 if __name__ == "__main__":
+    unittest.main()
+
     unittest.main()

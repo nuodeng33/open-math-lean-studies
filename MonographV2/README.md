@@ -153,6 +153,8 @@ The [manifest](Evidence/Central/manifest.json) covers 23 modules, including inpu
 
 Run `python -B MonographV2/replay.py Central` to check the archived records and `--build` for an independent rebuild. [GraphReplay](Evidence/Central/GraphReplay.lean) imports the external dependencies and rejects any target found among them. It sends the declarations of each target to the Lean kernel in dependency order. The [full inspection](Evidence/Central/Inspect.log) covers 1,360 declarations, 482 theorem entries and 15 named reports.
 
+The [case 06 calculation](Lean/JetWords/Slim/V06/CheckedResult.lean) imports seven verified objects from Central. Its [five further modules](Evidence/Central06/manifest.json) close the same row and guard test for this case. The new declaration audit covers 196 entries, including 124 theorem entries. Run `python -B MonographV2/replay.py Central06` to verify the records.
+
 ### Checking another central case
 
 [The input inventory](Evidence/RowInputs/sources.json) pins the source for each arithmetic job from case 02 through 10. It gives the source digests, the ordered stages needed for each case and the package revisions. The files for each job are independent once the graph and the integer lemmas are available. A listed input is not a successful replay record.
@@ -165,6 +167,12 @@ python -B MonographV2/central_rows.py --case 2 --bin /path/to/lean/bin \
 ```
 
 The build checks the declarations against the three permitted axioms, runs `leanchecker -v JetWords` on the isolated case, and compares the sources and objects before and after replay. It writes `verified.json` only after all checks succeed. The separate diagnostic `python -B MonographV2/integer_rows.py 2` needs NumPy. It computes each signed quadratic coordinate as an individual integer and reports the largest row ratio and the guard margin.
+
+### Independent Linux replays
+
+The [case records](Evidence/RowChecks) cover cases 02, 03, 08 and 09. Each isolated run compiled twelve modules on Lean 4.37.1, inspected 597 declarations including 214 theorem entries, and replayed every module with `leanchecker -v`. The six shared objects match the Windows build byte for byte. The [reader](row_receipts.py) checks each receipt, all fourteen logs, every source digest and the exact set of modules and endpoints.
+
+Use `python -B MonographV2/row_receipts.py` to inspect these records offline. The four cases share dependencies. Their declaration counts overlap.
 
 ## Chapter 6 · The seven-product loss grid
 
