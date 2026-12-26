@@ -10,3 +10,5 @@ python3 -B MonographV2/FiniteReceipts/replay.py
 
 - [System 234](Evidence/234/Receipt.json) has 50 modules and 11404 audited declarations.
 - [System 236](Evidence/236/Receipt.json) has 34 modules and 8269 audited declarations.
+- [System 249](Evidence/249/Receipt.json) has 63 modules and 13015 audited declarations.
+- [System 275](Evidence/275/Receipt.json) has 42 modules and 16975 audited declarations.
