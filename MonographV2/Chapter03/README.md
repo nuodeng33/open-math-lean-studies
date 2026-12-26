@@ -16,6 +16,7 @@ The [two-direction degree theorem](Lean/PencilTwist/Conclude.lean) proves that t
 | [Three comparisons](Lean/PencilTwist/Conclude.lean) | The comparisons at A and b in the residue field exclude cancellation at [the pole of C](Lean/PencilTwist/FinalPole.lean). The conclusion is `Even (Module.finrank (K MF25.BQuarterTwist.actualHFamily) (L 31))`. |
 | [Constant chart 24](Lean/SecondFiniteConstantNeitherSplit.lean) | The two original residual equations imply one of two pivot alternatives, retaining the additional polynomial equation on each branch. This only splits the chart. |
 | [Excluding a pole of x](Lean/SecondOriginalPoleBounds.lean) | Under the three row estimates, the corrected sum bounds the absolute value of u by max(1, &#124;x&#124;)³. At a pole of x, the second row would have a unique largest term. The conclusion includes integrality of x and u and the bound on xs. |
+| [Guarded rational specialization](Lean/FirstSpecialize.lean) | A solution over an odd-degree extension of the independent label field can be specialized to an odd-degree number field without losing any of the finite list of nonzero guards. At an auxiliary prime the reduction argument must still justify integrality or choose a scale. |
 | [System 19](Lean/FirstUpper019.lean) | The first five original packed rows of the tied chart in characteristic 31 are equivalent to triangular equations. When xD is nonzero they determine u, s, r and c. The two other cases retain the equations at D = 0 and x = 0. The [input verifier](replay.py) decodes all eleven rows and compares all 1,305 terms to the archive. This does not certify a unit ideal. |
 | [All eleven rows](Lean/FirstReduce019.lean) | Each branch retains the six lower equations and reconstructs the original tuple. A maximal ideal argument identifies the absence of solutions over all extension fields with the original unit-ideal claim. Ruling out the three branches remains open. |
 | [A nonzero pivot](Lean/FirstBoundary019.lean) | If all three lower quadratic coefficients vanish, a permutation of the two packed formats and two changes of generators recover system 000. Its verified unit ideal rules out this locus over every extension field. |
@@ -42,17 +43,17 @@ Each local result keeps its chart hypotheses explicit. The exact finite-field id
 
 An additional 26 source files in this closure come from [Finite](../Finite). Their exact object and source hashes are checked in both packages.
 
-The [manifest](Evidence/manifest.json) names 265 endpoints and links 330 project modules to their import graphs, source hashes and object hashes. The [declaration audits](Evidence/Audits) check 14,967 module entries across 256 modules from this chapter and its finite systems and 4 shared evaluators from [Shift](../Shift). Dependencies on axioms are confined to `propext`, `Classical.choice` and `Quot.sound`.
+The [manifest](Evidence/manifest.json) names 277 endpoints and links 336 project modules to their import graphs, source hashes and object hashes. The [declaration audits](Evidence/Audits) check 15,003 module entries across 262 modules from this chapter and its finite systems and 4 shared evaluators from [Shift](../Shift). Dependencies on axioms are confined to `propext`, `Classical.choice` and `Quot.sound`.
 
 The [first reflection log](Evidence/Audits/FirstDVRPlain.txt) includes 101 entries for fourteen automatically generated row equations. Different importing modules can generate the same name. Each occurrence must match a separate axiom printout. Such repeated names are ineligible as named endpoints.
 
-The [independent replay transcripts](Evidence/Kernels) cover 183 modules. Earlier records cover 12 modules with [prior transcripts](Evidence/Prior), 4 checked Shift modules, 61 earlier project modules and 70 shared library modules. The receipts identify exact sources and objects. The optional clean rebuild checks the entire closure independently.
+The [independent replay transcripts](Evidence/Kernels) cover 186 modules. Earlier records cover 15 modules with [prior transcripts](Evidence/Prior), 4 checked Shift modules, 61 earlier project modules and 70 shared library modules. The receipts identify exact sources and objects. The optional clean rebuild checks the entire closure independently.
 
 The 26 modules linked from [Finite](../Finite) retain their checked sources and objects. Their audit and replay transcripts are included here to document the full dependency chain. These cases contribute no additional completed systems.
 
 34 internal modules use [dependency-ordered kernel replay](Evidence/GraphReplay.lean). The initial environment at trust zero imports only external dependencies. Each named object is matched by path, checked for single-file serialization, and replayed through Lean.Kernel.Environment.replay before any of its dependents. The driver rejects a target hidden in an external dependency.
 
-16 modules use the [sequential driver](Evidence/ExactReplayGroup.lean). For each named object it verifies the resolved path and calls LeanChecker.replayFromImports. A group is accepted only when all two to four checks pass and their ordered transcript matches.
+19 modules use the [sequential driver](Evidence/ExactReplayGroup.lean). For each named object it verifies the resolved path and calls LeanChecker.replayFromImports. A group is accepted only when all two to four checks pass and their ordered transcript matches.
 
 19 modules use [the single-module driver](Evidence/ExactReplay.lean). It checks the resolved object path before invoking LeanChecker.replayFromImports. The remaining 114 replays use the leanchecker executable with its verbose flag.
 

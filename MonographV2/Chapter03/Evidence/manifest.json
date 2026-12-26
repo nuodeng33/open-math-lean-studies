@@ -41,7 +41,8 @@
     "BReflection.DenseBridge",
     "FirstEliminant019",
     "FirstRank.DVR",
-    "FirstSliceGCD019"
+    "FirstSliceGCD019",
+    "FirstSpecialize"
   ],
   "claims": {
     "MF25.ReflectionSixthPacket.RatJet.secondIdealCheck_preserve": {
@@ -2144,6 +2145,101 @@
     },
     "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.exceptional_criterion": {
       "module": "FirstSliceGCD019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.odd_rational_place": {
+      "module": "FirstOddPrime",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.prime_max": {
+      "module": "FirstOddPrime",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.prime_ne": {
+      "module": "FirstOddPrime",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.specialize_independent_labels": {
+      "module": "FirstSpecialize",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.specialize_at_prime": {
+      "module": "FirstSpecialize",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.GeneralQuarter.odd_prime_of_odd_field_degree": {
+      "module": "BGeneralQuarter.OddPlace",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.odd_numberfield_place31": {
+      "module": "BReflection.OddResidue31",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.square_descends_odd_extension": {
+      "module": "BReflection.OddResidue31",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.finite_polynomials_spread": {
+      "module": "BReflection.FinitePolynomialSpread",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.odd_rational_specialization_polynomials": {
+      "module": "BReflection.OddRationalSpecialization",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.odd_rational_specialization": {
+      "module": "BReflection.OddRationalSpecialization",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.odd_rational_specialization_guards": {
+      "module": "BReflection.OddRationalSpecialization",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -7883,6 +7979,129 @@
         "FirstSliceMinors019": "8541280e7ce20ff8ab138740413f244f9673e84c8d6d68f55f229284eb38b77a",
         "FirstFour019": "1ad090a55ebecb95d308a846b7a9ac0fb1b459efa930f93b353cc415b2b81c0f"
       }
+    },
+    "FirstOddPrime": {
+      "source": "d05e09d7a605643796717bffbb15151ccab6fddacb4ae1908cf983ec004b375b",
+      "root": "here",
+      "compiled_source": "d05e09d7a605643796717bffbb15151ccab6fddacb4ae1908cf983ec004b375b",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "19b55cafebfb559a08726d7473a1a666e7152893bce3098723b774e5cc8c1647",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Rat",
+        "PencilTwist.Weights",
+        "Mathlib.Data.ZMod.QuotientRing",
+        "Mathlib.FieldTheory.Perfect",
+        "Mathlib.Algebra.CharP.Algebra"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.prime_max' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.prime_ne' depends on axioms: [propext, Quot.sound]\n'MultiplicationBudget.BReflection.odd_rational_place' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "708275f620d104eec717f1e13f500a379e9bcaab707d8f503ede56a1154a0e52",
+      "imports_checked": {
+        "PencilTwist.Weights": "ccfb872c8b211b39a1fb166e2cf040f49d6e61de4bfc3debd89685a43e9584b4"
+      }
+    },
+    "BGeneralQuarter.OddPlace": {
+      "source": "69b89d69f48c7e9a6b1a93166d197e408bf78018f8aa0b7082a1fefacbbdc74d",
+      "root": "here",
+      "compiled_source": "69b89d69f48c7e9a6b1a93166d197e408bf78018f8aa0b7082a1fefacbbdc74d",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "ae0ad0f5a3cf5f2b99b99e66779c8f2225877a02457c0d9f6a9ec5ac0f06b945",
+      "imports": [
+        "Mathlib.RingTheory.DedekindDomain.IntegralClosure",
+        "Mathlib.RingTheory.RamificationInertia.Basic",
+        "Mathlib.FieldTheory.Perfect",
+        "Mathlib.Algebra.Ring.Parity",
+        "Mathlib.Algebra.Order.Ring.Canonical"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.GeneralQuarter.odd_prime_of_odd_field_degree' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "bf41db22a4b7f0a6a6dd29456a64bec23b22325662679bf81ed7ffe7c61adb9c",
+      "imports_checked": {}
+    },
+    "BReflection.OddResidue31": {
+      "source": "d80d793d27fe491985ea7a15a7931e38edfd89966cf1e310f27bc8855c7218e0",
+      "root": "here",
+      "compiled_source": "d80d793d27fe491985ea7a15a7931e38edfd89966cf1e310f27bc8855c7218e0",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "7268a2c52446a47253ce4d41ef1abebaf277e7c6f0436644818d11eac490d276",
+      "imports": [
+        "BGeneralQuarter.OddPlace",
+        "Mathlib.RingTheory.Norm.Defs",
+        "Mathlib.RingTheory.Ideal.Int",
+        "Mathlib.FieldTheory.Finite.Basic",
+        "Mathlib.Tactic"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.square_descends_odd_extension' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.odd_numberfield_place31' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "b5cc0cff761020618b71d8cb194cde24ec2b14c4596e76d183b768864698c0fb",
+      "imports_checked": {
+        "BGeneralQuarter.OddPlace": "ae0ad0f5a3cf5f2b99b99e66779c8f2225877a02457c0d9f6a9ec5ac0f06b945"
+      }
+    },
+    "BReflection.FinitePolynomialSpread": {
+      "source": "4a711ac8a5bd455e28c4535dae84c65b1bc774d14f90231cec3b2ff2acfe0bb5",
+      "root": "here",
+      "compiled_source": "4a711ac8a5bd455e28c4535dae84c65b1bc774d14f90231cec3b2ff2acfe0bb5",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "b99f66a91dd3ad421c6509651d4a2e850dc2cb684341ae895759ebc2bf658334",
+      "imports": [
+        "BReflection.OddResidue31",
+        "Mathlib.RingTheory.Localization.Integer",
+        "Mathlib.RingTheory.Localization.Away.Basic",
+        "Mathlib.Algebra.Polynomial.FieldDivision"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.finite_polynomials_spread' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "577c74d885c7a4fa66b27c88685d1e9fe49e00faed530bfe7bd705c654339249",
+      "imports_checked": {
+        "BReflection.OddResidue31": "7268a2c52446a47253ce4d41ef1abebaf277e7c6f0436644818d11eac490d276"
+      }
+    },
+    "BReflection.OddRationalSpecialization": {
+      "source": "235a6519b79dadb2b43d3ce11349a5c1629a5f407428fddb5f896b65abbda648",
+      "root": "here",
+      "compiled_source": "235a6519b79dadb2b43d3ce11349a5c1629a5f407428fddb5f896b65abbda648",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "b8ebb21047bd15de881b8e71702d159d4b71ab354d49e5aebb6e8726f8c9a0ae",
+      "imports": [
+        "BReflection.FinitePolynomialSpread",
+        "Mathlib.FieldTheory.PrimitiveElement",
+        "Mathlib.Algebra.MvPolynomial.Funext",
+        "Mathlib.Algebra.Algebra.Hom.Rat",
+        "Mathlib.RingTheory.AdjoinRoot"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.odd_rational_specialization_guards' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.odd_rational_specialization_polynomials' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.odd_rational_specialization' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "c440fe5a146e1261990458c646f08009bda605417662108b947ac14734e32818",
+      "imports_checked": {
+        "BReflection.FinitePolynomialSpread": "b99f66a91dd3ad421c6509651d4a2e850dc2cb684341ae895759ebc2bf658334"
+      }
+    },
+    "FirstSpecialize": {
+      "source": "1f41482595ec660398e6d95000c681574719d7563ed109abc8b590b96193c40d",
+      "root": "here",
+      "compiled_source": "1f41482595ec660398e6d95000c681574719d7563ed109abc8b590b96193c40d",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "b48a7ec57973ed174d3311836d76a33637c513402a131c045b97bf97879a19df",
+      "imports": [
+        "FirstOddPrime",
+        "BReflection.OddRationalSpecialization",
+        "Mathlib.RingTheory.AlgebraicIndependent.Adjoin",
+        "Mathlib.Algebra.Algebra.Rat"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.specialize_independent_labels' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.specialize_at_prime' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "c90ddbe75c678105a4b0165107427f63e4c71be0f4795756b7168e534362117c",
+      "imports_checked": {
+        "FirstOddPrime": "19b55cafebfb559a08726d7473a1a666e7152893bce3098723b774e5cc8c1647",
+        "BReflection.OddRationalSpecialization": "b8ebb21047bd15de881b8e71702d159d4b71ab354d49e5aebb6e8726f8c9a0ae"
+      }
     }
   },
   "checks": {
@@ -8470,6 +8689,22 @@
         "FirstSliceMinors019",
         "FirstSliceGCD019"
       ]
+    },
+    "Sequential_24291cd613c6214e7750dba3": {
+      "exit": 0,
+      "log": "039862fb535fcc79340d616f53d45f2b4456c6c3c558c3f06fc22dfb2e34dbfe",
+      "objects": {
+        "FirstOddPrime": "19b55cafebfb559a08726d7473a1a666e7152893bce3098723b774e5cc8c1647",
+        "BGeneralQuarter.OddPlace": "ae0ad0f5a3cf5f2b99b99e66779c8f2225877a02457c0d9f6a9ec5ac0f06b945",
+        "FirstSpecialize": "b48a7ec57973ed174d3311836d76a33637c513402a131c045b97bf97879a19df"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "FirstOddPrime",
+        "BGeneralQuarter.OddPlace",
+        "FirstSpecialize"
+      ]
     }
   },
   "audits": {
@@ -8899,6 +9134,26 @@
         "FirstSlice019": 120,
         "FirstSliceMinors019": 61,
         "FirstSliceGCD019": 40
+      }
+    },
+    "SpecializationPlain": {
+      "exit": 0,
+      "log": "800c8de0e140c43be0ac9156c2aa06471ff4da43511ca37828caf544688216f2",
+      "source": "e01a8428d5b94fb5e5cef81e7650b4a54cc588953ba0849abaac0aa807aaf470",
+      "counts": {
+        "FirstOddPrime": 5,
+        "FirstSpecialize": 2
+      }
+    },
+    "SpecializationModule": {
+      "exit": 0,
+      "log": "e0814d9e5cd3f46f942952e2fdfdcea46be3c1b8cf6c6f5514db5ea07935eabc",
+      "source": "897162e60fb01b9fc7afc6428eda74a500cb4425189de2c41c86634d48a34733",
+      "counts": {
+        "BGeneralQuarter.OddPlace": 1,
+        "BReflection.OddResidue31": 19,
+        "BReflection.FinitePolynomialSpread": 6,
+        "BReflection.OddRationalSpecialization": 3
       }
     }
   },
@@ -9808,9 +10063,39 @@
       "object": "5edf9ce3c9d72ded54208eb2052e81ec6b7b1e7fdba3e60828a47404d776bc67",
       "kind": "stage",
       "receipt": "d3af4ee102a8eb7f5ecf2204f4d3ba3f59472ff6094228b2547c090f51217d8f"
+    },
+    "BReflection.OddResidue31": {
+      "source": "d80d793d27fe491985ea7a15a7931e38edfd89966cf1e310f27bc8855c7218e0",
+      "object": "7268a2c52446a47253ce4d41ef1abebaf277e7c6f0436644818d11eac490d276",
+      "kind": "prior",
+      "receipt": "c286386109901b2283b6cb699af33ffc62516aca83c561fd9b195853ecd4cab4",
+      "log": "f7083d5190fbcceeabd6463495d1be2f43673d61e12a752cb3433b6bb79df483",
+      "compiler": "b5cc0cff761020618b71d8cb194cde24ec2b14c4596e76d183b768864698c0fb",
+      "paired": true,
+      "verbose": false
+    },
+    "BReflection.FinitePolynomialSpread": {
+      "source": "4a711ac8a5bd455e28c4535dae84c65b1bc774d14f90231cec3b2ff2acfe0bb5",
+      "object": "b99f66a91dd3ad421c6509651d4a2e850dc2cb684341ae895759ebc2bf658334",
+      "kind": "prior",
+      "receipt": "57ef245708f7a2d7ba1be33ac9c8b9dea38f86289937f886a72f324b8899f06d",
+      "log": "d58c824326be614d383620dd4fbf447ba584588adf2451591f15bc7dbd3277a7",
+      "compiler": "577c74d885c7a4fa66b27c88685d1e9fe49e00faed530bfe7bd705c654339249",
+      "paired": true,
+      "verbose": false
+    },
+    "BReflection.OddRationalSpecialization": {
+      "source": "235a6519b79dadb2b43d3ce11349a5c1629a5f407428fddb5f896b65abbda648",
+      "object": "b8ebb21047bd15de881b8e71702d159d4b71ab354d49e5aebb6e8726f8c9a0ae",
+      "kind": "prior",
+      "receipt": "4eee10afca1e14811c1d2001fb93ec4adffed296ab1133395c41c796873e30be",
+      "log": "445459a1fbb64d7ba906b2006d0e64bf4a74e96000d805fbc9be23b958da7c13",
+      "compiler": "c440fe5a146e1261990458c646f08009bda605417662108b947ac14734e32818",
+      "paired": true,
+      "verbose": false
     }
   },
-  "declarations": 14967,
+  "declarations": 15003,
   "input019": {
     "archive": "cca8df5b76532e71f2e042c1260a9d079fba1942805f36d10daa663f7c41a425",
     "original": "3d9d76f0c22854efd9f13b9361a724bb47fc8b5ae032acf3f13b9f7ec8c1accb",
