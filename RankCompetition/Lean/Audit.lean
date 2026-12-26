@@ -41,6 +41,24 @@ open Lean
 #print axioms RankCompetition.TR05.complementary_bound
 #print axioms RankCompetition.TR05.Pair.Block.exists_test
 #print axioms RankCompetition.TR05.Group.general_injective
+#print axioms RankCompetition.TR05.through_nine
+#print axioms RankCompetition.TR05.through_nine_dichotomy
+#print axioms RankCompetition.TR05.ambient
+#print axioms RankCompetition.TR05.certified
+#print axioms RankCompetition.TR05.Radix.complete_sound
+#print axioms RankCompetition.TR05.Radix.Ranked.realize
+#print axioms RankCompetition.NR01.Flux.pointwise
+#print axioms RankCompetition.NR01.Flux.schur_nonneg
+#print axioms RankCompetition.NR01.Flux.Packed.on_disk
+#print axioms RankCompetition.NR01.Transfer.logarithmic_lower
+#print axioms RankCompetition.NR01.Transfer.cell_bound
+#print axioms RankCompetition.NR01.Transfer.finite_lower
+#print axioms RankCompetition.NR01.Transfer.Profile.integral_bound
+#print axioms RankCompetition.NR01.Odd.lower_41
+#print axioms RankCompetition.NR01.Odd.exact_41
+#print axioms RankCompetition.NR01.Transfer.eventual_bits
+#print axioms RankCompetition.NR01.Transfer.exceeds_vertex_rate
+#print axioms RankCompetition.NR01.Transfer.eventual_rate
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -132,7 +150,68 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.TR05.Pair.Block.formula,
     ``RankCompetition.TR05.Group.Chart.packet_line,
     ``RankCompetition.TR05.Pair.integral_top,
-    ``StructureCompetition.RealProjection.finite_table])]
+    ``StructureCompetition.RealProjection.finite_table]),
+  (``RankCompetition.TR05.through_nine_dichotomy, [
+    ``RankCompetition.TR05.through_nine,
+    ``RankCompetition.TR05.many_modes,
+    ``RankCompetition.TR05.ambient,
+    ``RankCompetition.TR05.certified,
+    ``RankCompetition.TR05.Radix.complete_sound,
+    ``RankCompetition.TR05.Radix.eval_bits,
+    ``RankCompetition.TR05.Radix.sound,
+    ``RankCompetition.TR05.Radix.Order3.checked,
+    ``RankCompetition.TR05.Radix.Order4.checked,
+    ``RankCompetition.TR05.Radix.Order5.checked,
+    ``RankCompetition.TR05.Radix.Seed2_2_2_2_2_2_9.rank,
+    ``RankCompetition.TR05.Radix.Ranked.realize,
+    ``RankCompetition.TR05.Radix.kill_high,
+    ``RankCompetition.TR05.Radix.kill_low,
+    ``RankCompetition.TR05.Pair.Block.zero_packet,
+    ``RankCompetition.TR05.Pair.transversal_tagging,
+    ``RankCompetition.TR05.Pair.integral_top,
+    ``NLA.TR06.Area.immersion_lintegral,
+    ``NLA.Proofs.TR06.target,
+    ``StructureCompetition.RealProjection.finite_table]),
+  (``RankCompetition.NR01.Flux.pointwise, [
+    ``RankCompetition.NR01.Flux.Packed.Lam.result,
+    ``RankCompetition.NR01.Flux.Packed.S.result,
+    ``RankCompetition.NR01.Flux.Packed.J.result,
+    ``RankCompetition.NR01.Flux.Packed.H.result,
+    ``RankCompetition.NR01.Flux.Packed.Tree.sound,
+    ``RankCompetition.NR01.Flux.Packed.compare,
+    ``RankCompetition.TR05.Radix.eval_bits,
+    ``RankCompetition.NR01.Flux.form_nonneg,
+    ``RankCompetition.NR01.Flux.of_minors]),
+  (``RankCompetition.NR01.Transfer.logarithmic_lower, [
+    ``RankCompetition.NR01.Transfer.cell_bound,
+    ``RankCompetition.NR01.Transfer.effective_transfer,
+    ``RankCompetition.NR01.Transfer.finite_transfer,
+    ``RankCompetition.NR01.Transfer.Profile.integral_bound,
+    ``RankCompetition.NR01.Transfer.Profile.nonnegative_divergence,
+    ``RankCompetition.NR01.Transfer.Wave.div_current,
+    ``RankCompetition.NR01.Transfer.Wave.div_stress,
+    ``RankCompetition.NR01.Transfer.half_plane,
+    ``RankCompetition.NR01.Transfer.Profile.bottom_at,
+    ``RankCompetition.NR01.Transfer.cost,
+    ``RankCompetition.NR01.Transfer.slack_lower,
+    ``RankCompetition.NR01.Flux.pointwise,
+    ``RankCompetition.NR01.Flux.Packed.compare]),
+  (``RankCompetition.NR01.Odd.exact_41, [
+    ``RankCompetition.NR01.Odd.lower_41,
+    ``RankCompetition.NR01.upper,
+    ``RankCompetition.NR01.Odd.five_dimensional_necessary,
+    ``RankCompetition.NR01.Odd.Pair.circular_picture,
+    ``RankCompetition.NR01.Odd.Slice.FiveSlice.impossible,
+    ``RankCompetition.NR01.Odd.Slice.FiveSlice.clean,
+    ``RankCompetition.NR01.Odd.Slice.FiveSlice.no_block,
+    ``RankCompetition.NR01.Odd.Slice.FiveSlice.facet_propagation,
+    ``RankCompetition.NR01.Odd.Slice.Packet.consecutive]),
+  (``RankCompetition.NR01.Transfer.eventual_bits, [
+    ``RankCompetition.NR01.Transfer.eventual_rate,
+    ``RankCompetition.NR01.Transfer.bits_lower,
+    ``RankCompetition.NR01.Transfer.logarithmic_lower,
+    ``RankCompetition.NR01.Transfer.rate_limit,
+    ``RankCompetition.NR01.Flux.pointwise])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

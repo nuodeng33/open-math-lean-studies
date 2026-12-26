@@ -11,6 +11,7 @@ import RankCompetition.NR01.TransferCell
 import RankCompetition.NR01.ShadowFortyOne
 import RankCompetition.NR01.TransferRate
 import RankCompetition.NR01.TransferNonfaces
+import RankCompetition.TR05.Stationary
 
 /-!
 Research results for the two problem statements. The exact target
