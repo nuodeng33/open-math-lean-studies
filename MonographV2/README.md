@@ -10,8 +10,10 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [3 · Quadratic displacement](Shift/README.md) | The two implications from the eleven normalized residue equations in Section 3.7 |
 | [4 · Joint density](Chapter04/STATEMENTS.md) | Real chart closures and worst errors, quotient bases, B and C degeneracies, Euclidean bounds, Taylor limits and the projective double cover |
 | [5 · Joint rank](Chapter05/JointRank/README.md) | Transfer from the schedule certificate to the full derivative rank of the corresponding circuit |
-| [6 · Typical costs](Lean/Ch6Upper/TypicalCostActual.lean) | Proposition 6.2 and the general step for Proposition 6.7 |
+| [6 · Typical costs](Lean/Ch6Upper/TypicalCostActual.lean) | Proposition 6.2 and the exact endpoints in Proposition 6.7 |
 | [6 · Seven-product sieve](Lean/Ch6Upper/SevenFlagPublished.lean) | Rational exclusions at 43 and above 44, and one exceptional polynomial for all discarded paths at 44 |
+| [6 · Degree tables](Lean/Ch6Upper/PublishedSpectra.lean) | Exact constructions, open images and the density costs at degrees 29, 30 and 31 |
+| [6 · Local convexity](Lean/Ch6Upper/LocalClassification.lean) | First equivalence for the full program image and the remaining upper bound for the second test |
 | [6 · Weighted boxes](Lean/WeightedBoxes.lean) | Exact invariance of the proportion of computable centered monic polynomials under positive weighted dilation |
 | [6 · Simultaneous constraints](Lean/JointBoxResidual.lean) | Rectangular fixed points, a simultaneous residual equation and the normalized six-product consumer |
 
@@ -75,3 +77,13 @@ python -B MonographV2/replay.py Joint --build
 The [manifest](Evidence/Sieve/manifest.json) pins 340 project sources. The declaration audit covers 1,444 declarations in 93 chapter modules, including generated and private constants. Three additional files only re-export existing library modules. Of the 96 records, 47 have local kernel replays and 31 have prior strict and replay logs with matching sources and objects. For the remaining 18, the archive supplies the four original SHA-256 digests. Both the source and main object have been matched, and the local strict log is included. Those 18 historical replay logs are available by digest only. The six new modules leading to `published_seven_sieve` have local kernel logs.
 
 Run `python -B MonographV2/replay.py Sieve` to verify the archived evidence. Add `--build` to rebuild and replay the full dependency closure locally.
+
+## Chapter 6 · Degree tables and local convexity
+
+The [open image table](Lean/Ch6Upper/PublishedSpectra.lean) gives all degrees with nonempty interior. For six products these are the degrees through 28 together with 30 and 32. For seven products they are the degrees through 42 and degree 44. The least budgets for density at degrees 29, 30 and 31 are 7, 6 and 7.
+
+The [monomial neighborhood](Lean/Ch6Upper/MonicNeighborhood.lean) and [fixed inverse](Lean/Ch6Upper/DifferentiableBox.lean) lemmas use arbitrary coefficient neighborhoods and differentiability on a closed box, respectively. The fixed inverse gives a unique preimage in the box and an invertible derivative there. The [typical cost result](Lean/Ch6Upper/TypicalCostSummary.lean) applies to the actual images at degrees 32, 44 and 56. It leaves the three indicators of a gap unevaluated.
+
+The [local classification](Lean/Ch6Upper/LocalClassification.lean) verifies four of the five geometric inputs in the [first edition bridge](../Monograph/Legacy4371/Connections/LocalConvexityBridge.lean). It proves the first equivalence unconditionally. The common hypotheses are now equivalent to gaps at budget eight throughout degrees 57–61, or equivalently to `d 8 ≤ 56`. Under this bound both tests and the list of triples follow. No triple is selected.
+
+The [Upper manifest](Evidence/Upper/manifest.json) pins 411 sources, including the shared dependencies of the preceding packets. The audit covers 7,489 declarations in 130 chapter modules, including 5,312 theorem constants. There are three more import bridges. The 133 module records include 59 local replays and 56 prior pairs of logs matched by source and object. The same 18 historical entries as in the sieve retain the four digests and a local elaboration log. Counts include shared modules and should not be added across packets. Run `python -B MonographV2/replay.py Upper --build` for an independent build.

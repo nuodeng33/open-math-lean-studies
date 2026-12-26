@@ -57,7 +57,7 @@ def source_for(module):
     family = module.split(".", 1)[0]
     if module in IMPORT_BRIDGES or family in LOCAL | THIRD_PARTY:
         return HERE / "Lean" / file_for(module)
-    base = {"StructureCompetition": LOCK,
+    base = {"StructureCompetition": LOCK, "LocalConvexity": ROOT / "Monograph/Lean",
             "MatrixCertificates": VENDOR, "Connections": VENDOR}.get(family, ROOT / "Monograph")
     return base / file_for(module)
 
@@ -217,7 +217,7 @@ def rebuild(tag, packages, target):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("packet", choices=["Typical", "Scales", "Joint", "Sieve"], default="Typical", nargs="?")
+    parser.add_argument("packet", choices=["Typical", "Scales", "Joint", "Sieve", "Upper"], default="Typical", nargs="?")
     parser.add_argument("--build", action="store_true", help="rebuild sources and replay modules")
     parser.add_argument("--packages", type=Path, default=LOCK / ".lake/packages")
     opts = parser.parse_args()
