@@ -320,7 +320,13 @@ def check_boundary019(repo, upper, lower):
 # FirstRank.Point and SecondPoleLinkBase independently generated the
 # equation for StagesB.src₁. It has no axiom dependencies. Require all
 # original records of each client and disallow treating one as a claim.
+# These two clients simplify under the same regularity predicate.
+# The automatically generated congruence has no source declaration.
 EQUATION_CLIENTS = {
+    "FirstPoleEscape": ("PoleEscapeAudit83c82252c970",
+        "1f700a768000207c225701e0465fbb58759ee4704cca8283429e638c5240c736"),
+    "FirstPoleFilter": ("PoleSeriesInspect2725f99f85bd",
+        "aaa93fb82d89e2cd2f75d25c2e9a91d907153f24d3b3ed07679993dc50978d52"),
     "FirstRank.Point": ("FirstDVRPlain",
         "980a1b933663830b84512c889e27dcc0333e3b4488af74303415d7ea0ac9b94f"),
     "SecondPoleLinkBase": ("SecondPoleAudit34e8a3537b52b3",
@@ -334,7 +340,8 @@ CUT_EQUATIONS = {"MultiplicationBudget.BReflection.TransferWide.System019.Cut." 
              for n in ("coeffH", "restE")}
 
 SRC_EQUATIONS = {"MultiplicationBudget.StagesB.src₁.eq_1"}
-EQUATIONS = CUT_EQUATIONS | SRC_EQUATIONS
+REGULAR_CONGRUENCE = {"MultiplicationBudget.BReflection.GeometricMass.regular.congr_simp"}
+EQUATIONS = CUT_EQUATIONS | SRC_EQUATIONS | REGULAR_CONGRUENCE
 
 
 def generated_equations(audit, raw, claims):
@@ -346,7 +353,8 @@ def generated_equations(audit, raw, claims):
     require(len(modules) == 1, "unrecognized equation client")
     m = next(iter(modules))
     src = m in {"FirstRank.Point", "SecondPoleLinkBase"}
-    equations = SRC_EQUATIONS if src else CUT_EQUATIONS
+    congruence = m in {"FirstPoleEscape", "FirstPoleFilter"}
+    equations = REGULAR_CONGRUENCE if congruence else (SRC_EQUATIONS if src else CUT_EQUATIONS)
     allowed = [] if src else ["propext", "Classical.choice", "Quot.sound"]
     require(all(x["module"] == m and x.get("theorem") is True and "line" in x
                 and x["line"] is None and x["axioms"] == allowed
