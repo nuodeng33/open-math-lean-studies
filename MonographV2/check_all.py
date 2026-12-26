@@ -16,6 +16,10 @@ def main():
         for script in (["replay.py", "test_replay.py"] if args.test else ["replay.py"]):
             print(f"Running {(path / script).relative_to(ROOT)}", flush=True)
             subprocess.run([sys.executable, "-B", str(path / script)], cwd=path, check=True)
+    rank = ROOT / "Chapter05/JointRank"
+    print("Checking Chapter 5 joint rank", flush=True)
+    subprocess.run([sys.executable, "-B", str(rank / "verify.py"), "--check-only"],
+                   cwd=rank, check=True)
     for name in ("Scales", "Joint"):
         print(f"Checking {name}", flush=True)
         subprocess.run([sys.executable, "-B", str(ROOT / "replay.py"), name], cwd=ROOT, check=True)

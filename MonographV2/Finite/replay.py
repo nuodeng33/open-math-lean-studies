@@ -63,8 +63,8 @@ def parse_row(row, variables, prime):
     return {k: c for k, c in terms.items() if c}
 
 
-def decode(raw, n, p, fuel):
-    stride = 64 if n <= 10 else 80
+def decode(raw, n, p, fuel, stride=64):
+    require(stride in (64, 80) and 5*n+14 <= stride, "wrong word length")
     last = -1
     terms = {}
     while raw:
@@ -89,7 +89,9 @@ def compare_equations(case, original, source, endpoint):
     expected = [parse_row(s, variables, p) for s in equations.split(",") if s.strip()]
     matches = re.findall(r"^def (?:sys\w+_)?orig : List ℕ := \[([^\]]*)\]", source, re.M)
     require(len(matches) == 1, "original list")
-    actual = [decode(int(s.strip(), 16), n, p, u) for s in matches[0].split(",")]
+    stride = 80 if case["endpoint_module"].startswith("NW") else 64
+    require(stride == case["word_bits"], "decoder selection")
+    actual = [decode(int(s.strip(), 16), n, p, u, stride) for s in matches[0].split(",")]
     require(len(actual) == case["generators"] and expected == actual, "equation mismatch")
     exact = f"Ideal.span {{g | ∃ raw ∈ orig, g = spolyToMvPoly {p} {n} (unpackSPoly {u} raw)}}"
     for variable, theorem in case["goals"].items():
@@ -101,6 +103,12 @@ def compare_equations(case, original, source, endpoint):
             expr = f"(MvPolynomial.X (⟨{pos}, by decide⟩ : Fin {n}) : MvPolynomial (Fin {n}) (ZMod {p}))"
         statement = f"theorem {label} : {expr} ∈ {exact} :="
         require(statement in endpoint and f"#print axioms {label}" in endpoint, label)
+
+
+def check_alias(case, source, bridge):
+    label = f"sys{case['index']:03d}_{case['group']}_{case['name']}_orig"
+    require(f"def {label} : List ℕ := [" in source, "literal source")
+    require(f"def orig : List ℕ := TransferExtra.{label}\n" in bridge, "literal bridge")
 
 
 def validate_audit(text, expected):
@@ -184,6 +192,11 @@ def inspect(repo, here=HERE):
         require(0 <= i < len(records) and i not in indices, "duplicate or wrong index")
         indices.add(i)
         compare_equations(case, records, sources[case["original_module"]], sources[case["endpoint_module"]])
+        if i == 272:
+            require(case["alias_module"] == "CF272.Prefix014", "missing prefix")
+            check_alias(case, sources[case["original_module"]], sources[case["alias_module"]])
+        else:
+            require(case["alias_module"] is None, "unexpected alias")
         for goal in case["goals"].values():
             require(goal in theorems and theorems[goal] == set(case["axioms"][goal]), goal)
     return meta, order

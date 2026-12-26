@@ -10,16 +10,21 @@ System numbers are zero-based indices in [ReviewB](../../Monograph/ABC/ReviewB/b
 |---|---|---|---|---:|---|
 | [220](Lean/CF220/Final.lean) | reflection_tenth_complete/te0010w | F₃₁ | d, f, x, t, c, s, b, g, r | 11 | 1 belongs to the ideal |
 | [235](Lean/CF235/Final.lean) | reflection_tenth_complete/te0300b_d | F₃₁ | d, f, t, u, c, s, g, r, j | 12, including jd − 1 | 1 belongs to the ideal |
+| [272](Lean/CF272/Final.lean) | reflection_tenth_complete/te1000w_b | F₃₁ | d, x, t, u, c, s, b, g, r, j | 12, including j(b + 24) − 1 | 1 belongs to the ideal |
 
 System 220 ends at `MultiplicationBudget.BReflection.System220.sys220_reflection_tenth_complete_te0010w_unit_ideal`. Its import closure contains 24 project modules and 7,186 declarations.
 
 System 235 ends at `MultiplicationBudget.BReflection.System235.sys235_reflection_tenth_complete_te0300b_d_unit_ideal`. Its import closure contains 26 project modules and 7,489 declarations.
 
-After counting the shared modules once and including one reusable bridge from sparse certificates to dense vectors, the packet contains 44 modules and 14,317 declarations.
+System 272 ends at `MultiplicationBudget.BReflection.System272.sys272_reflection_tenth_complete_te1000w_b_unit_ideal`. Its import closure contains 48 project modules and 15,825 declarations.
+
+Counting shared dependencies once, the packet contains 84 modules and 29,782 declarations.
 
 ## Arithmetic
 
 The sparse evaluator records exponents in radix 32. The dense evaluator uses a shared monomial table and packs the coefficients as base-2³⁶ digits. Bounds checked in Lean prevent carries. Each shift checks the old and new coefficient positions, the exponents and both complete vectors. The last step specializes to the polynomial quotient by the original ideal. Certificate discovery runs outside the trusted proof.
+
+In system 272 the first 124 nodes of the earlier sparse computation supply the checked prefix. The [bridge](Lean/CF272/Prefix014.lean) uses the [original input list](Lean/BReflection/TransferExtra/Sys272CompactInit.lean) directly. The last equation in that list inverts b + 24.
 
 ## Reproduction
 

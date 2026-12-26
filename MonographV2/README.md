@@ -6,8 +6,9 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 
 | Chapter | Scope |
 | --- | --- |
-| [3 · Finite fields](Finite/README.md) | Systems 220 and 235 over the field of 31 elements, with 11 and 12 original generators respectively |
+| [3 · Finite fields](Finite/README.md) | Systems 220, 235 and 272 over the field of 31 elements, with 11, 12 and 12 original generators respectively |
 | [4 · Joint density](Chapter04/README.md) | Real chart closures, worst errors on the same unit sphere, the projection comparison and Taylor limits |
+| [5 · Joint rank](Chapter05/JointRank/README.md) | Transfer from the schedule certificate to the full derivative rank of the corresponding circuit |
 | [6 · Typical costs](Lean/Ch6Upper/TypicalCostActual.lean) | Proposition 6.2 and the general step for Proposition 6.7 |
 | [6 · Weighted boxes](Lean/WeightedBoxes.lean) | Exact invariance of the proportion of computable centered monic polynomials under positive weighted dilation |
 | [6 · Simultaneous constraints](Lean/JointBoxResidual.lean) | Rectangular fixed points, a simultaneous residual equation and the normalized six-product consumer |

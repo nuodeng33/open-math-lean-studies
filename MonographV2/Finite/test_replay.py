@@ -41,7 +41,18 @@ def main(repo: Path):
     counts = meta["audits"][job]["counts"]
     reject(r.validate_audit, log.replace("propext", "unexpected_axiom"), counts)
     reject(r.validate_audit, log.replace("DECL ", "OMITTED ", 1), counts)
-    print("All 10 negative tests passed.")
+    reject(r.decode, 1, 11, 31, 2, 64)
+    bad = copy.deepcopy(case)
+    bad["word_bits"] = 80 if bad["word_bits"] == 64 else 64
+    reject(r.compare_equations, bad, equations, src, out)
+    total = 12
+    for row in meta["cases"]:
+        if row["alias_module"]:
+            source = r.normalized(r.HERE / "Lean" / r.file_for(row["original_module"])).decode()
+            alias = r.normalized(r.HERE / "Lean" / r.file_for(row["alias_module"])).decode()
+            reject(r.check_alias, row, source, alias.replace("TransferExtra.", ""))
+            total += 1
+    print(f"All {total} negative tests passed.")
 
 
 if __name__ == "__main__":
