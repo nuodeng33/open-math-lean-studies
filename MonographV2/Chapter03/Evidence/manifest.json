@@ -33,7 +33,8 @@
     "OrderedSample",
     "SecondOriginalPoleBounds",
     "SixthPacketExhaustion",
-    "SecondFiniteConstantNeitherSplit"
+    "SecondFiniteConstantNeitherSplit",
+    "FirstBalancedConic"
   ],
   "claims": {
     "MF25.ReflectionSixthPacket.RatJet.secondIdealCheck_preserve": {
@@ -846,6 +847,69 @@
     },
     "MF25.ReflectionSixthPacket.packet_base_change": {
       "module": "SixthPacketExhaustion",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Balanced.odd_degree": {
+      "module": "FirstBalancedConic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionBalancedConic.no_primitive_solution": {
+      "module": "FirstBalancedConic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Balanced.labels": {
+      "module": "FirstBalancedConic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Balanced.integral": {
+      "module": "FirstBalancedConic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Balanced.parameters": {
+      "module": "FirstBalancedConic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionBalancedConic.completed_square": {
+      "module": "FirstBalancedConic",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Balanced.rational": {
+      "module": "FirstBalancedConic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionBalancedConic.divisible": {
+      "module": "FirstBalancedConic",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -4791,6 +4855,25 @@
         "SecondFinitePivotCertificate": "47ac663461063f6aec3b61f0cf02220252d455636517a719c8faa873c395ae0c",
         "SecondFinitePackedRat": "81967f8478012848500d162b5227db9a4f2eca400e334aefe810893f2fc155cd"
       }
+    },
+    "FirstBalancedConic": {
+      "source": "cde2679c020c9f2f357c601f01a0bc4d3eb11cc1572f8a764fa56a6770aa434b",
+      "root": "here",
+      "compiled_source": "cde2679c020c9f2f357c601f01a0bc4d3eb11cc1572f8a764fa56a6770aa434b",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "a111c6392a8f79e8e388ca7ebd441b925a2ffd1424aa553c287ee43d329a597b",
+      "imports": [
+        "PencilTwist.Parameters",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Data.ZMod.Basic"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionBalancedConic.completed_square' depends on axioms: [propext, Quot.sound]\n'MF25.ReflectionBalancedConic.divisible' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionBalancedConic.no_primitive_solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.Balanced.integral' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.Balanced.rational' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.Balanced.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.Balanced.odd_degree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.Balanced.labels' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "aa53fa8479f0703b1bff7dd72d0297e18262bd698922c7407bc9a3fefefc1309",
+      "imports_checked": {
+        "PencilTwist.Parameters": "cd7a45f3bb83a75902a1a6c81a9db8de7422160f962d1085f773485bfe922c73"
+      }
     }
   },
   "checks": {
@@ -4968,6 +5051,15 @@
       "log": "75bb3748b319d94f4d2bc6452d63e67c0219008ad6e599409cb0ac0e45142984",
       "objects": {
         "SecondFiniteConstantNeitherSplit": "7439f14096beb2b46d6fc70098af7bf89ae89d3ab124970e5cd82a4a4a30277e"
+      },
+      "method": "LeanChecker.replayFromImports",
+      "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
+    },
+    "Imports_FirstBalancedConic": {
+      "exit": 0,
+      "log": "2045b366aedfa6938baf49558e14d84bc6db4fe5c56ce7291ee3f4061f727d18",
+      "objects": {
+        "FirstBalancedConic": "a111c6392a8f79e8e388ca7ebd441b925a2ffd1424aa553c287ee43d329a597b"
       },
       "method": "LeanChecker.replayFromImports",
       "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
@@ -5217,6 +5309,14 @@
         "SixthPacketLength": 4,
         "SixthPacketLift": 2,
         "SixthPacketExhaustion": 4
+      }
+    },
+    "BalancedPlain": {
+      "exit": 0,
+      "log": "769aeea063173f55444dfc43c27f7c9d4402c56f5dcfad7f9c3e2665eb12bf77",
+      "source": "5f77e88b63ed868c0cda3de267475f0b16eb1da757d64b4a695d34959f85c339",
+      "counts": {
+        "FirstBalancedConic": 15
       }
     }
   },
@@ -6122,5 +6222,5 @@
       "verbose": false
     }
   },
-  "declarations": 4363
+  "declarations": 4378
 }

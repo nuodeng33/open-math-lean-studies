@@ -44,6 +44,15 @@ def main(repo):
     reject(r.validate_method, evidence, name, single, raw + b"replaying Extra\n")
     reject(r.validate_method, evidence, name, dict(single, objects={"Extra": "0"*64}), raw)
     count = 14
+    if "NW019S.Prepare" in meta["modules"]:
+        import re
+        key = "NW019S.Prepare"
+        encoded = r.source(repo, key, meta["modules"][key]).decode()
+        reject(r.check_019, repo, encoded.replace("def orig ", "def renamed "))
+        reject(r.check_019, repo, encoded + "\n" + encoded)
+        reject(r.check_019, repo, re.sub(r"0x[0-9a-f]+", "0x0", encoded, count=1))
+        reject(r.check_019, repo, re.sub(r"0x[0-9a-f]+", lambda h:hex(int(h.group(), 16)^1), encoded, count=1))
+        count += 4
     for key, group in meta["checks"].items():
         if group["method"] == "LeanChecker.replayFromImports sequential":
             buf = r.normalized(evidence / "Kernels" / (key + ".txt"))

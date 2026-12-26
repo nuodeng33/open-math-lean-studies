@@ -124,11 +124,72 @@ def verify_history(repo, info, name, row):
         transcript = normalized(HERE / "Evidence/Prior" / (name + ".txt"))
         require(digest(transcript) == row["log"], name + " prior transcript")
         clean(transcript.decode(), name + " prior")
+        if row.get("paired"):
+            header = normalized(HERE / "Evidence/Prior" / (name + ".receipt.txt"))
+            output = normalized(HERE / "Evidence/Prior" / (name + ".compiler.txt"))
+            require(row["receipt"] == digest(header) and row["compiler"] == digest(output),
+                    name + " paired receipt")
+            pairs = [line.split(None, 1) for line in header.decode().splitlines()]
+            hashes = {v[0] for v in pairs if len(v) == 2}
+            require({row[k] for k in ("source", "object", "compiler", "log")} <= hashes,
+                    name + " historical source, object or log")
+            require(transcript.decode().splitlines() in ([], ["replaying "+name]),
+                    name + " original transcript")
+            clean(output.decode(), name + " historical compiler")
         if row["verbose"]:
             validate_kernel(transcript.decode(), [name])
             require("CHECKER_EXIT=0" in transcript.decode(), name + " prior exit")
     else:
         require(row["kind"] in {"stage", "library"}, name + " unknown history")
+
+
+def check_019(repo, text):
+    import lzma
+    blob = (repo / "Monograph/ABC/ReviewB/bases.json.xz").read_bytes()
+    archive = digest(blob)
+    require(archive == "cca8df5b76532e71f2e042c1260a9d079fba1942805f36d10daa663f7c41a425", "ReviewB source")
+    group, name, buf = json.loads(lzma.decompress(blob))[19][:3]
+    original = digest(buf.encode())
+    require(original == "3d9d76f0c22854efd9f13b9361a724bb47fc8b5ae032acf3f13b9f7ec8c1accb", "system 19")
+    require((group, name) == ("reflection_balanced_complete", "main"), "chart 19")
+    names, p, polys = buf.split("\n", 2)
+    require((names, p) == ("d,x,f,h,v,u,t,s,r,c", "31"), "variables 19")
+    names = names.split(",")
+    polys = [word.strip() for word in polys.split(",") if word.strip()]
+    matches = re.findall(r"(?m)^def orig : List ℕ := \[([^\]]+)\]$", text)
+    require(len(matches) == 1, "one designated list of originals")
+    nums = [q.strip() for q in matches[0].split(",")]
+    require(len(nums) == len(polys) == 11, "all eleven rows")
+    lengths = []
+    for literal, poly in zip(nums, polys):
+        require(re.fullmatch(r"0x[0-9a-f]+", literal), "packed input")
+        n = int(literal, 16)
+        decoded = {}
+        last = -1
+        while n:
+            n, term = divmod(n, 2**80)
+            key, coeff = divmod(term, 2**14)
+            require(0 < coeff < 31 and last < key < 2**50, "canonical wide term")
+            last = key
+            decoded[tuple(key >> (5*i) & 31 for i in range(10))] = coeff
+        exact = {}
+        for word in poly.split("+"):
+            coeff = 1
+            powers = [0]*10
+            for atom in word.strip().split("*"):
+                if atom.isdigit():
+                    coeff *= int(atom)
+                else:
+                    var, _, exp = atom.partition("^")
+                    require(var in names and (not exp or exp.isdigit()), "exponents 19")
+                    powers[names.index(var)] += int(exp or 1)
+            exps = tuple(powers)
+            require(exps not in exact and 0 < coeff < 31, "canonical original")
+            exact[exps] = coeff
+        require(decoded == exact, "system 19 polynomial")
+        lengths.append(len(decoded))
+    require(sum(lengths) == 1305, "system 19 term count")
+    return dict(archive=archive, original=original, lengths=lengths, id=19, variables=names, prime=31)
 
 
 def inspect(repo):
@@ -204,6 +265,34 @@ def inspect(repo):
         require(re.search(r"\b(?:lemma|theorem)\s+"+label+r"(?:\s|\(|:)", sources[info["module"]]),
                 name + " source")
     require(len(data["claims"]) > 0, "empty theorem map")
+    if "baseline265" in data:
+        table = repo / "MonographV2/TransferIndex/Evidence/Index.json"
+        require(data["baseline265"] == digest(normalized(table)) ==
+                "8e15f49bb5ebf672fe24c4f887b4ef1c97d4a67868c8aafc4f8d1f06a8725f1d", "transfer index")
+        for row in loads(table)["systems"]:
+            module, name = row["module"], row["theorem"]
+            require(data["claims"][name]["module"] == module, name + " original endpoint")
+            file = repo / "MonographV2/TransferIndex/Inputs/Batches" / (module.split(".")[-1]+".lean.txt")
+            require(digest(normalized(file)) == modules[module]["source"], name + " batch input")
+    if "NW019S.Prepare" in modules:
+        key = "NW019S.Prepare"
+        require(check_019(repo, source(repo, key, modules[key]).decode()) == data["input019"], "exact inputs")
+    if "FirstResidueAxes" in modules:
+        row = data["axes"]
+        require(row["rows"] == 37 and row["systems"] == list(range(211, 217)), "six projective systems")
+        require(row["checker"] == digest(normalized(HERE / "axes_check.py")), "projective comparison")
+        require(row["archive"] == digest((repo / "Monograph/ABC/ReviewB/bases.json.xz").read_bytes()) ==
+                "cca8df5b76532e71f2e042c1260a9d079fba1942805f36d10daa663f7c41a425", "ReviewB archive")
+    if "SixthPacketFirstShape" in modules and "SixthPacketDeepShape" in modules:
+        columns = data["packet_columns"]
+        require(columns["checker"] == digest(normalized(HERE / "packet_columns.py")), "initial rows")
+        require(columns["generator"] == digest(normalized(repo / "MonographV2/Shift/derive_rows.py")),
+                "packet generator")
+        require(columns["tests"] == 4, "packet tests")
+        for kind, count in (("First", 168), ("Deep", 82)):
+            row = columns["charts"][kind]
+            require(row["terms"] == count and row["stdout"].endswith(
+                f"initial terms {count}\nTwo altered inputs rejected.\n"), kind)
     if "SecondOriginalTerminalChart" in modules:
         columns = data["terminal_columns"]
         require(columns["terms"] == 34 and columns["tests"] == 4, "terminal coefficient scope")
