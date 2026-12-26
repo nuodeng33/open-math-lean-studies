@@ -18,6 +18,7 @@ import RankCompetition.NR01.TransferProduct
 import RankCompetition.NR01.TransferOddTiles
 import RankCompetition.TR05.Smoothing
 import RankCompetition.TR05.HighFormats
+import RankCompetition.NR01.TransferStar
 
 /-!
 Research results for the two problem statements. The exact target
