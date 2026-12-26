@@ -1,23 +1,31 @@
 # Chapter 3 · Ordered pencils
 
-This checkpoint concerns the second reflection in Section 3.7. It uses the 31 original target labels in the finite constant case. The full pole analysis and the total parity of the ordered degree are separate questions.
+The [two-direction degree theorem](Lean/PencilTwist/Conclude.lean) proves that the geometric degree d₀₀ of the actual 31-coordinate mixed map H is even. The proof retains both first directions and the mixed column. It leaves the parity of the original ordered degree N open.
 
 ## Checked results
 
 | Source | Verified statement |
 |---|---|
-| [Constant chart 18](Lean/SecondFiniteConstantChart18.lean) | At the indicated chart normalization, the stated pivot equations permit coordinate recovery. With the additional residual constraint, the original label family cannot be algebraically independent. |
+| [Original coordinates](Lean/BQuarterActualLink/OriginalDegree.lean) | The function-field degree of F equals the original ordered degree N. |
+| [Specializations](Lean/PencilJac/Physical.lean) | Expand the 31-input polynomial circuit, then keep the exact terms selected by each direction. The [four-column form](Lean/StagesB/Short.lean) keeps the mixed term. |
+| [Three Jacobians](Lean/BReflection/ThreeMapDominance.lean) | The same integer matrices give the rational partial derivatives and the residues 22, 41 and 71 modulo 101. A [characteristic-zero independence criterion](Lean/PencilJac/Criterion.lean) gives algebraic independence of all three output families. |
+| [Twisted family](Lean/PencilTwist/Degree.lean) | Simultaneous splitting in a quadratic extension gives a bijection on the two geometric fibers, preserving d₀₀. |
+| [Nine target slots](Lean/PencilTwist/Upper.lean) | The equality in Section 3.4 follows in the original mixed map after the two leading coefficients vanish. The [translated identity](Lean/PencilTwist/Equation.lean) supplies it in rational coordinates. |
+| [Anisotropy](Lean/PencilTwist/Parameters.lean) | The form 10D − 3q and both binary subforms remain anisotropic over purely transcendental fields and all finite extensions of odd degree. The proof uses a [norm identity](Lean/PencilTwist/NormPair.lean) to transfer the obstruction. |
+| [Specialization at infinity](Lean/PencilTwist/Descent.lean) | For any chosen independent label in a field of odd degree, an [actual place](Lean/PencilTwist/Place.lean) gives odd pole order. The other labels retain their independence and odd residual degree. |
+| [Three comparisons](Lean/PencilTwist/Conclude.lean) | The comparisons at A and b in the residue field exclude cancellation at [the pole of C](Lean/PencilTwist/FinalPole.lean). The conclusion is `Even (Module.finrank (K MF25.BQuarterTwist.actualHFamily) (L 31))`. |
+| [Constant chart 18](Lean/SecondFiniteConstantChart18.lean) | At this chart normalization, the pivot equations permit coordinate recovery. With the additional residual constraint, the original label family cannot be algebraically independent. |
 | [Projection](Lean/SecondFiniteLostProjection.lean) | For both Boolean choices of each mask the lift recovers the full labels, their masked values and the fields used in the reduction. |
 | [Projected rows](Lean/SecondFiniteLostProjectionRows.lean) | Evaluation agrees when the cut coordinates are removed or the appropriate projected row is used. |
 | [Coordinates](Lean/SecondFiniteLostProjectionCoordinates.lean) | The lifted coordinates agree with the physical normalization. The shift of each leading entry retains its factor 3/8 and the two additional scalar slots. |
 
-These results require the chart hypotheses stated in the Lean files. The exact finite-field ideal certificates in [Finite](../Finite) have a separate scope.
+The last four results use the chart hypotheses stated in the Lean files. The exact finite-field ideal certificates in [Finite](../Finite) and the remaining physical pole analysis have separate scopes.
 
 ## Records and reproduction
 
-The [manifest](Evidence/manifest.json) links 27 project modules to their import graphs, axiom printouts, compiled source hashes and object hashes. The [declaration audit](Evidence/Audits/SecondFirst.lean) checks 1,134 declarations, including the eight named endpoints. All dependencies on axioms belong to the standard set comprising `propext`, `Classical.choice` and `Quot.sound`.
+The [manifest](Evidence/manifest.json) names 56 endpoints and links 222 project modules to their import graphs, source hashes and object hashes. The [declaration audits](Evidence/Audits) check 4,259 declarations across 148 local modules and 4 shared evaluators from [Shift](../Shift). Dependencies on axioms are confined to `propext`, `Classical.choice` and `Quot.sound`.
 
-The closure contains 23 local Lean sources and four shared evaluators from [Shift](../Shift). The [new independent replay](Evidence/Kernels/SecondFirst.txt) covers twelve modules. Four others use the same checked source and object as the shared evaluators. Eleven use exact earlier source and object hashes and [earlier transcripts](Evidence/Prior). The earlier geometry record comes from a verified bundle with a silent kernel invocation. The scalar model's successful elaboration includes a tactic suggestion from an intermediate step.
+The [new independent replays](Evidence/Kernels) cover 76 modules. Earlier records cover 12 modules with [prior transcripts](Evidence/Prior), 4 checked Shift modules, 60 earlier project modules and 70 shared library modules. The receipts identify exact sources and objects. The optional clean rebuild checks the entire closure independently.
 
 Run these commands from the repository root with Python 3.10 or later. The first two require only the standard library.
 

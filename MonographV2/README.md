@@ -8,7 +8,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | --- | --- |
 | [3 · Finite fields](Finite/README.md) | Systems 000, 010, 151, 220, 235 and 272 over the field of 31 elements, each using its original generators |
 | [3 · Quadratic displacement](Shift/README.md) | The two implications from the eleven normalized residue equations in Section 3.7 |
-| [3 · Ordered pencils](Chapter03/README.md) | Coordinate recovery on constant chart 18, the label obstruction and the two projections of the second reflection |
+| [3 · Ordered pencils](Chapter03/README.md) | Three Jacobian residues, even geometric degree of the mixed map H, coordinate recovery and the second reflection |
 | [4 · Joint density](Chapter04/STATEMENTS.md) | Real chart closures and worst errors, quotient bases, B and C degeneracies, Euclidean bounds, Taylor limits, the projective double cover, all six levels of the Taylor flags and the generic parity criterion |
 | [5 · Theorem index](Chapter05/Published/README.md) | Links to 45 named statements in the first edition, with the corresponding historical audits |
 | [5 · Joint rank](Chapter05/JointRank/README.md) | Transfer from the schedule certificate to the full derivative rank of the corresponding circuit |

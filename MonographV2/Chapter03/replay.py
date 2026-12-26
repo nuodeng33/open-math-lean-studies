@@ -52,7 +52,10 @@ def source(repo, name, info):
     require(key in roots, key)
     data = normalized(roots[key] / file_for(name))
     require(digest(data) == info["source"], name + " source")
-    if info.get("final_crlf"):
+    if info.get("all_crlf"):
+        require(info.get("final_crlf") and data.endswith(b"\n"), name + " line endings")
+        data = data.replace(b"\n", b"\r\n")
+    elif info.get("final_crlf"):
         data = data[:-1]+b"\r\n"
     require(digest(data) == info["compiled_source"], name + " compiled source")
     return data
