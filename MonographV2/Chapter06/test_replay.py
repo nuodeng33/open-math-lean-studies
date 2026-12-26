@@ -97,5 +97,58 @@ class Histories(unittest.TestCase):
             replay.reverse_evidence(self.data, self.e)
 
 
+
+class AssembledHistories(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import histories as h
+        cls.reader = h
+        cls.pack = h.ed.read(h.BASE / "manifest.json")
+        cls.sources = {m: h.raw(h.source(m)) for m in cls.pack["sources"] if m not in cls.pack["shared"]}
+
+    def test_shape_and_coordinates(self):
+        names = self.pack["endpoints"]
+        for name in ("EightFlags.literal_profile", "PhysicalWord.representation_clean",
+                     "PhysicalWord.word_lifts_canonical", "FlagFiber.thirty_two_finite"):
+            self.assertIn("MF25.ChapterSix." + name, names)
+
+    def test_changed_body(self):
+        edited = dict(self.sources)
+        original = edited["ShapeOf32"]
+        edited["ShapeOf32"] = original.replace(b" = 23", b" = 22", 1)
+        self.assertNotEqual(edited["ShapeOf32"], original)
+        with self.assertRaisesRegex(ValueError, "assembled source"):
+            self.reader.assemble(self.pack, edited)
+
+    def test_unpaired_block(self):
+        plan = dict(self.pack)
+        plan["order"] = self.pack["order"][1:]
+        with self.assertRaisesRegex(ValueError, "block set"):
+            self.reader.assemble(plan, self.sources)
+
+    def test_swapped_operand_import(self):
+        edited = dict(self.sources)
+        edited["CanonicalZeroRows"] = b"import AnotherLibrary\n" + edited["CanonicalZeroRows"]
+        with self.assertRaisesRegex(ValueError, "ordered imports"):
+            self.reader.assemble(self.pack, edited)
+
+    def test_altered_olean(self):
+        h = self.reader
+        modules = dict(self.pack["blocks"])
+        name = "Hist56.CanonicalSlots"
+        modules[name] = dict(modules[name], replayed="1" * 64)
+        with self.assertRaisesRegex(ValueError, "replay object"):
+            h.verify_replay(name, modules, h.BASE / "Evidence")
+
+    def test_different_peer(self):
+        h = self.reader
+        modules = dict(self.pack["blocks"])
+        name = next(k for k, v in modules.items() if len(v["targets"]) > 1)
+        other = next(m for m in modules[name]["targets"] if m != name)
+        modules[other] = dict(modules[other], targets=[other])
+        with self.assertRaisesRegex(ValueError, "replay group"):
+            h.verify_replay(name, modules, h.BASE / "Evidence")
+
+
 if __name__ == "__main__":
     unittest.main()

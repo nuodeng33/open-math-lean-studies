@@ -296,12 +296,13 @@ def eight(data32):
 
 
 def main():
+    from histories import verify_history
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--build", choices=["Open32", "Eight"])
+    parser.add_argument("--build", choices=["Open32", "Eight", "History"])
     parser.add_argument("--packages", type=Path, default=ed.SC / ".lake/packages")
     args = parser.parse_args()
     opened = open32()
-    packets = {"Open32": opened, "Eight": eight(opened[0])}
+    packets = {"Open32": opened, "Eight": eight(opened[0]), "History": verify_history()}
     if args.build:
         data, order = packets[args.build]
         with tempfile.TemporaryDirectory(prefix="chapter-six-") as directory:

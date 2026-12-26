@@ -24,7 +24,15 @@ The [history archive](Eight/sources.json) resolves 587 modules, including all 14
 * [GeneralFlags56](Eight/src/GeneralFlags56.lean) proves generic finiteness of the flags for the 32 surviving words. These flags are sequences of register subspaces. [OriginalDensity](Eight/src/OriginalDensity.lean) and [UnlistedWord](Eight/src/UnlistedWord.lean) state the density equivalence and the exceptional set result with the table certificate explicit. The [independent record](Eight/Evidence/General/replay.log) covers 49 reports and 24 sets of source, object and log digests.
 * [AllStrictWords](Eight/src/AllStrictWords.lean) identifies the words for the open images. The [nine constrained inversions](Eight/src/ReverseAllNine.lean) and [22 more saved inverse checks](Eight/Evidence/Reverse) cover 31 distinct labels. The inherited inverse records do not include Path25. This archive alone does not supply an exhaustive canonical inverse theorem.
 
-Use `python -B replay.py --build Eight --packages PATH` for a fresh build and replay of this graph. The default check verifies both archives and repeats the exact finite arithmetic. It does not rerun Lean.
+Use `python -B replay.py --build Eight --packages PATH` for a fresh build and replay of this graph. The default check verifies the archives and repeats the exact finite arithmetic. It does not rerun Lean.
+
+## From real histories to coordinates
+
+[The finite profile](History/src/ShapeOf32.lean) checks the actual list by kernel reduction. Each of the 32 distinct words has eight gates, seven distinct ordered input pairs and pivots at most 56. For a repeated pair of leading degrees, replace one of the two degrees by its largest earlier lower pivot. The larger of the two resulting sums is the comparison degree. Exactly nine words have a new pivot strictly below this degree. The other 23 have no such drop.
+
+[Removing constants](History/src/CanonicalZeroRows.lean) preserves the register subspace and its pivot representation. The [coordinate theorem](History/src/CanonicalFreeCoordinates.lean) then lifts any polynomial of the terminal subspace of a listed history. It produces free coefficients with zero constant slots on both sides of each multiplication, and a readout equal to the original polynomial. The separate readout still has its constant term. This step does not require an inverse formula for any individual chart.
+
+The [manifest](History/manifest.json) records the original sources, the grouping into Lean modules, their imported objects and the objects used for independent kernel replay. The [audit](History/Evidence/Inspect.log) covers the full set of declarations in those modules. The default check reconstructs every grouped source in memory and verifies the saved records. For a fresh compilation and replay, use `python -B replay.py --build History --packages PATH`.
 
 ## Third-party source
 
