@@ -2,6 +2,8 @@
 
 **Minrui Xu** · [ORCID 0009-0004-9123-7093](https://orcid.org/0009-0004-9123-7093)
 
+[Zenodo v1](https://doi.org/10.5281/zenodo.25659620) · [Files and checksums](Publication/README.md) · [OpenProblemsInNLA #485](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/485)
+
 [Preprint](TR19/Paper/tr19.pdf) · [LaTeX](TR19/Paper/tr19.tex) · [Lean theorem](Lean/TensorFrontiers/TR19/Answer.lean) · [Verification](Verification/README.md) · [Small formats](Verification/small-table.txt)
 
 ## The all-formats result
