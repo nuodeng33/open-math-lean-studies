@@ -11,6 +11,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [3 · Original finite equations](TransferIndex/README.md) | Coefficient-by-coefficient comparison for 265 historical systems and 61 uses in the ninth- and tenth-coefficient arguments |
 | [3 · Finite fields](Finite/README.md) | Systems 000, 010, 151, 220, 235 and 272 over the field of 31 elements, each using its original generators |
 | [3 · Finite-field candidates](FiniteJobs/README.md) | Reconstruct systems 002, 234, 236, 249 and 275 from the original input. The source inventory alone proves no unit-ideal claim. |
+| [3 · Independent finite-field builds](FiniteReceipts/README.md) | System 236 over the field of 31 elements, with its original equations, 34 proof modules and all compiler, kernel and declaration records. |
 | [3 · Quadratic displacement](Shift/README.md) | The two implications from the eleven normalized residue equations in Section 3.7 |
 | [3 · Ordered samples](Chapter03/Lean/OrderedSample.lean) | Original remainders, signed errors and Jacobian residues, with the parity implication kept conditional |
 | [3 · Constant chart 24](Chapter03/Lean/SecondFiniteConstantNeitherSplit.lean) | Two branches for the printed pair of residual equations in the second reflection |

@@ -21,6 +21,9 @@ def main():
     subprocess.run([sys.executable, "-B", str(finitejobs / "jobs.py")], cwd=ROOT, check=True)
     if args.test:
         subprocess.run([sys.executable, "-B", str(finitejobs / "test_jobs.py")], cwd=ROOT, check=True)
+    print("Checking Chapter 3 independent finite-field receipts", flush=True)
+    subprocess.run([sys.executable, "-B", str(ROOT / "FiniteReceipts/replay.py")],
+                   cwd=ROOT, check=True)
     for k in ("1", "6"):
         print(f"Checking Chapter 5 printed Jacobian input {k}", flush=True)
         subprocess.run([sys.executable, "-B", str(ROOT / "Chapter05/PrintedJ/jobs.py"),
