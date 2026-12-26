@@ -1,0 +1,817 @@
+{
+  "lean": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "flags": [
+    "-j1",
+    "--trust=0",
+    "-DwarningAsError=true",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-R",
+    "."
+  ],
+  "pins": {
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "plausible": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+    "LeanSearchClient": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+    "importGraph": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+    "proofwidgets": "b73b2425e20b658d63cd5ae2ed30be6348834470",
+    "aesop": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+    "Qq": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+    "batteries": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+    "Cli": "34f029c3662d55f9d83b8231c636030769aaa555"
+  },
+  "archive": "cca8df5b76532e71f2e042c1260a9d079fba1942805f36d10daa663f7c41a425",
+  "cases": {
+    "axis": {
+      "order": [
+        "BReflection.TransferWideSoundness",
+        "BReflection.TransferWideChunk",
+        "BReflection.TransferWideChunkSoundness",
+        "BReflection.TransferWideNodeSoundness",
+        "BReflection.WidePacketArithmetic",
+        "BReflection.WordPermutation",
+        "BReflection.WidePacketLinear",
+        "BReflection.WidePacketShift",
+        "BReflection.WidePacketBridge",
+        "BReflection.WidePacketPacked",
+        "BReflection.WordAction",
+        "NW019Axis.Prepare",
+        "NW019Axis.Original",
+        "NW019Axis.Routes",
+        "NW019Axis.Block0000",
+        "NW019Axis.Block0001",
+        "NW019Axis.Block0002",
+        "NW019Axis.Block0003",
+        "NW019Axis.Block0004",
+        "NW019Axis.Block0005",
+        "NW019Axis.Block0006",
+        "NW019Axis.Block0007",
+        "NW019Axis.Block0008",
+        "NW019Axis.Block0009",
+        "NW019Axis.Block0010",
+        "NW019Axis.Block0011",
+        "NW019Axis.Block0012",
+        "NW019Axis.Block0013",
+        "NW019Axis.Block0014",
+        "NW019Axis.Block0015",
+        "NW019Axis.Block0016",
+        "NW019Axis.Block0017",
+        "NW019Axis.Block0018",
+        "NW019Axis.Block0019",
+        "NW019Axis.Block0020",
+        "NW019Axis.Block0021",
+        "NW019Axis.Block0022",
+        "NW019Axis.Block0023",
+        "NW019Axis.Block0024",
+        "NW019Axis.Block0025",
+        "NW019Axis.Block0026",
+        "NW019Axis.Block0027",
+        "NW019Axis.Block0028",
+        "NW019Axis.Block0029",
+        "NW019Axis.Block0030",
+        "NW019Axis.Block0031",
+        "NW019Axis.Block0032",
+        "NW019Axis.Block0033",
+        "NW019Axis.Block0034",
+        "NW019Axis.Block0035",
+        "NW019Axis.Block0036",
+        "NW019Axis.Block0037",
+        "NW019Axis.Final"
+      ],
+      "files": {
+        "NW019Axis.Prepare": [
+          512844,
+          "b3303bf411decd6cc6cb38143999fef76b21fc69807168a7e33aaec3eeff3e9b"
+        ],
+        "NW019Axis.Original": [
+          116706,
+          "b024db6970726b875940492fb1e1b9f00c148eff3236579cfa000d0700bfaaca"
+        ],
+        "NW019Axis.Routes": [
+          963517,
+          "b0373cbca60f60ef3cd7c1a5299593c3e3ce6cfd1898198dcc008fb3ec24fb97"
+        ],
+        "NW019Axis.Block0000": [
+          2203609,
+          "5d10360024c9c7e2e5d1b0ff8bbe5f184c6fea6d9855ff40a3a6511ca45ffb8d"
+        ],
+        "NW019Axis.Block0001": [
+          2210123,
+          "fc1df7ceb7bdeb1f27d98e0c426a769e58ec51a57b0d5305afd1fe3d71b25b79"
+        ],
+        "NW019Axis.Block0002": [
+          2202564,
+          "b0cda7f002cc3ff05b45c3b10cebd48a43016fe506f1e47c6d049b271d3b1b96"
+        ],
+        "NW019Axis.Block0003": [
+          2204189,
+          "20d30b87b3ee32176b3ae226981b98b7599d8d74b55e4e74df3b7f6362fb7ef9"
+        ],
+        "NW019Axis.Block0004": [
+          2214847,
+          "db1d975dabe0e54ccee151affb45cf9da46105a97c91853e3d2d7853cb877446"
+        ],
+        "NW019Axis.Block0005": [
+          2210023,
+          "c67edbf467e4b820fa06969f6aa763ca49a6ce7d16a9452cf01632d5fea2448f"
+        ],
+        "NW019Axis.Block0006": [
+          2105825,
+          "023b6b345d311a2d5beec2bb286af8d1ec088a1048320458506132a7bccedf62"
+        ],
+        "NW019Axis.Block0007": [
+          2055404,
+          "60e19049518d65006c72b56015857e0171336f92d66a5a92d807a3ba7546dd40"
+        ],
+        "NW019Axis.Block0008": [
+          2209110,
+          "1a69050d09e1ed2d0c0bd0496afcd3dd45007c16d37273fb55a3e06e2e0f5daa"
+        ],
+        "NW019Axis.Block0009": [
+          1900672,
+          "a98e82955d5733da3994bad21041aa4c01461500b720d81a7dfd9026f2fd8368"
+        ],
+        "NW019Axis.Block0010": [
+          2213295,
+          "e91793c62e4cce863a723d31ccd3139eff81b0f731435fd022f33590781317fb"
+        ],
+        "NW019Axis.Block0011": [
+          2210809,
+          "f5b36efe1f9b4ad5361745c22eb6dd35a540d3a9d083181f9949eb3b12278eb5"
+        ],
+        "NW019Axis.Block0012": [
+          1940917,
+          "be671d624664e441dc9206ea5d274ead688bc8a907357fafc1b64f81f1a89f31"
+        ],
+        "NW019Axis.Block0013": [
+          1916688,
+          "9017890aa64ff36f5e50ef1d9221958ca6e825976d2b2eab86559ca59b38553c"
+        ],
+        "NW019Axis.Block0014": [
+          1723549,
+          "81ff5d528e2241615f040e0c3f1f36356365c558810f26834410c57575e5c645"
+        ],
+        "NW019Axis.Block0015": [
+          1268186,
+          "1cf7298bc2f4b484c492ce66d083ccdb7e3eda458e0c0476273155761545897c"
+        ],
+        "NW019Axis.Block0016": [
+          1343719,
+          "91bcdaf3184d91aa7bc3f6e5105a7624d14ea0fa748015d21cce00331e7cdf56"
+        ],
+        "NW019Axis.Block0017": [
+          1467413,
+          "68ef6947749a24849a0ad362ec08bc4d9c4d74622271e750397c00ac79b7b4c6"
+        ],
+        "NW019Axis.Block0018": [
+          1406553,
+          "5604308f8944861da393c0e524426abc7e8b5f4e6c1ff8232c048f47ead9a614"
+        ],
+        "NW019Axis.Block0019": [
+          2209426,
+          "56f63bfd4f49aa40a34b7d2b10e22b752672962e0136367da5bbb268489c570c"
+        ],
+        "NW019Axis.Block0020": [
+          1413603,
+          "b71402752fe7d7ef47dc7d4a4c67e7212c5a83e22853e4e60b8ecd6bc65b8e97"
+        ],
+        "NW019Axis.Block0021": [
+          1536503,
+          "85748bd6fbbed74c871869b22ee1abc50bb3bf2f171c4576f36d8f0d959bccc2"
+        ],
+        "NW019Axis.Block0022": [
+          2207905,
+          "edf29a1e947b90a714ed6007233373987d7bee32b6547cb95c0c34415c31ee36"
+        ],
+        "NW019Axis.Block0023": [
+          1348289,
+          "b57ed3d927beabfb0d6d85fb55b944983980ee182bd82f10c010c4d322d522b1"
+        ],
+        "NW019Axis.Block0024": [
+          979132,
+          "84fe5f30f18009c2732c7f92da0c6142e231aba23f3419ef75f155052f727009"
+        ],
+        "NW019Axis.Block0025": [
+          1308638,
+          "3f05659b6b1521444dd4a6ad537b79e2e3c84062ed4506f2c2218114a46f16a0"
+        ],
+        "NW019Axis.Block0026": [
+          1660651,
+          "5a686ea378a3328af6d142988c2d6d101d641e73cd2c136a86ca1966176652d5"
+        ],
+        "NW019Axis.Block0027": [
+          1819761,
+          "4f6c778be15e18563259a2db05b4098ae5521cba04891de45f2aca6e589d901a"
+        ],
+        "NW019Axis.Block0028": [
+          2216295,
+          "878b2ed35060e6597218ddf200658f5bcffcb645f5f04b0ce06ea631e7688174"
+        ],
+        "NW019Axis.Block0029": [
+          2222250,
+          "217bb0f387b861d46f3b25e0063f0ab53de4379d6746c5840fbf07592ba6e10e"
+        ],
+        "NW019Axis.Block0030": [
+          2222132,
+          "54821e18eac0c74413d12ce9da2c425aaad4ea8abe1535b11f6fc0fdd8f114e9"
+        ],
+        "NW019Axis.Block0031": [
+          2216760,
+          "368c122e1f04fb4bbfecbd2c2f4385eddda45507e674129dbc727ccafcc19b40"
+        ],
+        "NW019Axis.Block0032": [
+          2210307,
+          "a45dab00df3654a23878d263a311b43b1f6ca9599d118388bbec776168db06c4"
+        ],
+        "NW019Axis.Block0033": [
+          2210996,
+          "b0df8d1f1c673914dc07247e6b35538d4d87ce03acfa4838baa566f85cd6f6fb"
+        ],
+        "NW019Axis.Block0034": [
+          2213087,
+          "d1206adbbc908957efb7827bd3fd2b8284f92083494f88bf66f552435f2f3f8b"
+        ],
+        "NW019Axis.Block0035": [
+          2211697,
+          "5ecfa0cfe1f791419dd18bb84a13881e024bcd636e1cb8b154500cc916050aab"
+        ],
+        "NW019Axis.Block0036": [
+          2207358,
+          "b65c23ac212aa4be47f476c3b4c7551ba88ad92ffd0c67d09b82afa7cc988b14"
+        ],
+        "NW019Axis.Block0037": [
+          1048175,
+          "82621a24b0e0a6185c32db01f9250e3ffe0c44d88f65a31fbe129225fa1155aa"
+        ],
+        "NW019Axis.Final": [
+          1690,
+          "8a6d0e863f4e445832d7b8b248a7bcd2cebf1c883903bc39a5a589f0c46ac401"
+        ]
+      },
+      "zip": [
+        13523692,
+        "c20ae8812bf0fb4ca41903c7334d13a45e5af8f688a66e6dfb170cb9abe1975f"
+      ]
+    },
+    "singular": {
+      "order": [
+        "BReflection.TransferWideSoundness",
+        "BReflection.TransferWideChunk",
+        "BReflection.TransferWideChunkSoundness",
+        "BReflection.TransferWideNodeSoundness",
+        "BReflection.WidePacketArithmetic",
+        "BReflection.WordPermutation",
+        "BReflection.WidePacketLinear",
+        "BReflection.WidePacketShift",
+        "BReflection.WidePacketBridge",
+        "BReflection.WidePacketPacked",
+        "BReflection.WordAction",
+        "NW019Singular.Prepare",
+        "NW019Singular.Original",
+        "NW019Singular.Routes",
+        "NW019Singular.Block0000",
+        "NW019Singular.Block0001",
+        "NW019Singular.Block0002",
+        "NW019Singular.Block0003",
+        "NW019Singular.Block0004",
+        "NW019Singular.Block0005",
+        "NW019Singular.Block0006",
+        "NW019Singular.Block0007",
+        "NW019Singular.Block0008",
+        "NW019Singular.Block0009",
+        "NW019Singular.Block0010",
+        "NW019Singular.Block0011",
+        "NW019Singular.Block0012",
+        "NW019Singular.Block0013",
+        "NW019Singular.Block0014",
+        "NW019Singular.Block0015",
+        "NW019Singular.Block0016",
+        "NW019Singular.Block0017",
+        "NW019Singular.Block0018",
+        "NW019Singular.Block0019",
+        "NW019Singular.Block0020",
+        "NW019Singular.Block0021",
+        "NW019Singular.Block0022",
+        "NW019Singular.Block0023",
+        "NW019Singular.Block0024",
+        "NW019Singular.Block0025",
+        "NW019Singular.Block0026",
+        "NW019Singular.Block0027",
+        "NW019Singular.Block0028",
+        "NW019Singular.Block0029",
+        "NW019Singular.Block0030",
+        "NW019Singular.Block0031",
+        "NW019Singular.Block0032",
+        "NW019Singular.Block0033",
+        "NW019Singular.Block0034",
+        "NW019Singular.Block0035",
+        "NW019Singular.Block0036",
+        "NW019Singular.Block0037",
+        "NW019Singular.Block0038",
+        "NW019Singular.Block0039",
+        "NW019Singular.Block0040",
+        "NW019Singular.Block0041",
+        "NW019Singular.Block0042",
+        "NW019Singular.Block0043",
+        "NW019Singular.Block0044",
+        "NW019Singular.Block0045",
+        "NW019Singular.Block0046",
+        "NW019Singular.Block0047",
+        "NW019Singular.Block0048",
+        "NW019Singular.Block0049",
+        "NW019Singular.Block0050",
+        "NW019Singular.Block0051",
+        "NW019Singular.Block0052",
+        "NW019Singular.Block0053",
+        "NW019Singular.Block0054",
+        "NW019Singular.Block0055",
+        "NW019Singular.Block0056",
+        "NW019Singular.Block0057",
+        "NW019Singular.Block0058",
+        "NW019Singular.Block0059",
+        "NW019Singular.Block0060",
+        "NW019Singular.Block0061",
+        "NW019Singular.Block0062",
+        "NW019Singular.Block0063",
+        "NW019Singular.Block0064",
+        "NW019Singular.Block0065",
+        "NW019Singular.Block0066",
+        "NW019Singular.Block0067",
+        "NW019Singular.Block0068",
+        "NW019Singular.Block0069",
+        "NW019Singular.Block0070",
+        "NW019Singular.Block0071",
+        "NW019Singular.Block0072",
+        "NW019Singular.Block0073",
+        "NW019Singular.Block0074",
+        "NW019Singular.Block0075",
+        "NW019Singular.Block0076",
+        "NW019Singular.Block0077",
+        "NW019Singular.Block0078",
+        "NW019Singular.Block0079",
+        "NW019Singular.Final"
+      ],
+      "files": {
+        "NW019Singular.Prepare": [
+          547680,
+          "cbd7eca77d3cdd29e5be85c59e6bf7f98e9f0e0f546a015948806580a23b569b"
+        ],
+        "NW019Singular.Original": [
+          150887,
+          "0295bfd7372803a832776e691186cf980e0542f25386121bf4436667ea15478e"
+        ],
+        "NW019Singular.Routes": [
+          1195862,
+          "a293e94f0df0214454583ac92c23ebf07bc665a98858fb7e6e9711c737be8c7e"
+        ],
+        "NW019Singular.Block0000": [
+          2201484,
+          "00d0e6a188af1c40f8d9082a1953da0eedd79245fb68ca2321525cc8b28130da"
+        ],
+        "NW019Singular.Block0001": [
+          2201685,
+          "c437f5c3c9e8eb56a60d1d91551e8fb963513748f3662d25326f9d47b5ae5082"
+        ],
+        "NW019Singular.Block0002": [
+          2211462,
+          "9f7e9d485eed0b34ef89ff05b08f81a7480165c75dca6c8b9c9fe9d7e6d7eb8d"
+        ],
+        "NW019Singular.Block0003": [
+          2202587,
+          "f291449cc6f2d80dd239534d0f38042088e1a99d76b422381b95e1026a2bd83d"
+        ],
+        "NW019Singular.Block0004": [
+          2204172,
+          "082ffe4019f2f7468a74da0ce7fbbc1bd61eaa71166882cba15a792b065fc4f8"
+        ],
+        "NW019Singular.Block0005": [
+          2212051,
+          "053a1e504d742a756f99ee74cab1c38617b39580df93cc53f65dd21293aae26b"
+        ],
+        "NW019Singular.Block0006": [
+          2204119,
+          "388df820c676cb7dd05287b8f1dc339e6804f6e76fda68c8bc34ef4fe67f2808"
+        ],
+        "NW019Singular.Block0007": [
+          2210180,
+          "18862eaaf15b9498f5ae2fca26e7006e33015ff562ee49c6d980a76c21706054"
+        ],
+        "NW019Singular.Block0008": [
+          2208690,
+          "f26fc121c02ec5ed018b5e4c3326c52cb6cc7624a05573a9009e5f00e6d7e00e"
+        ],
+        "NW019Singular.Block0009": [
+          2214587,
+          "1c03fa4ee0b8d352df0447fa3297548ece0d3a6126bc2c3013d5fb39bc5c127f"
+        ],
+        "NW019Singular.Block0010": [
+          2215406,
+          "c5c18743001db28c7287ab49d969206575738e5930bacd156299e5e9368d51be"
+        ],
+        "NW019Singular.Block0011": [
+          2214305,
+          "6a481b09040ac9a3bb26857e78e657b9cce03e61e675f816452a0a79e7d07862"
+        ],
+        "NW019Singular.Block0012": [
+          2208098,
+          "19f7fc578791b0d0ab6c5b34ee3194eedbc1ba974d76891a7969d9acd4f8ccf4"
+        ],
+        "NW019Singular.Block0013": [
+          2206333,
+          "e9baa474f050eca8af5ff2551af75a19187cac3ddbae424aa9333b42e1a20af2"
+        ],
+        "NW019Singular.Block0014": [
+          2214291,
+          "a5283d22f4039d56d6cd507efbd1a6b57b4066f91bac00b66e271fa0e7af4b16"
+        ],
+        "NW019Singular.Block0015": [
+          1354414,
+          "5ae643375f45ee37b9596bdfc3256213e471fe476277466534ec54ee58c205df"
+        ],
+        "NW019Singular.Block0016": [
+          656778,
+          "507a2d5029300b7155a7602e77b61ce30ddc16f5309cd85d6cf328cf4fa2af45"
+        ],
+        "NW019Singular.Block0017": [
+          1061506,
+          "a55ceec33709031d44180350a067c2adb0567f30b810447703140b0ab23bd75d"
+        ],
+        "NW019Singular.Block0018": [
+          804436,
+          "a4718ee571e55fe013e77b9acb3650d182fd36f670d61a2fe328ca20d1fbda14"
+        ],
+        "NW019Singular.Block0019": [
+          629695,
+          "0f2a28c8372b71f412531421af1a20b37c9ef836f16151de4a4ed17916eb1c5a"
+        ],
+        "NW019Singular.Block0020": [
+          743842,
+          "a1da427f983cda5ee7a1fea059119d51829dc5685a9996d66a4e2f5bfedda8dc"
+        ],
+        "NW019Singular.Block0021": [
+          1181011,
+          "a0b2c6202e480f1095578ab95d6788fa0d4fb8d7e99617ec804a43c413c690a8"
+        ],
+        "NW019Singular.Block0022": [
+          2212670,
+          "12c4116ef1ae8ee216742e67f496b5eb3cfb2e0c0a14f12913f86d7471dab4bc"
+        ],
+        "NW019Singular.Block0023": [
+          1398017,
+          "6b54b0f7028b66eca516aa4f8cb702ad70ef0b5f1bfb5bd1723e3c2d5249f4ec"
+        ],
+        "NW019Singular.Block0024": [
+          650547,
+          "b149e3becaf876470cbe3e0e30de95fbc2f0770f627ce544e8a8cf4ba0d42102"
+        ],
+        "NW019Singular.Block0025": [
+          786968,
+          "d74fb87dcc3e70461d0b94c139a0d89920363c9b27efa3b26f3e45c72b664ab2"
+        ],
+        "NW019Singular.Block0026": [
+          681402,
+          "002c2307b9b8e708e859ab80e8f01eded9f13104f0e646cfd74918901fddec15"
+        ],
+        "NW019Singular.Block0027": [
+          1198285,
+          "f4fed95eb4bf2024efebb75eb5f8a2d513e6803e7eeaf002c90fb1042eed41ad"
+        ],
+        "NW019Singular.Block0028": [
+          2212398,
+          "130359762b2cfc0ee273e7ad5927f4c13943aff776b009a56056ef2c529f34f5"
+        ],
+        "NW019Singular.Block0029": [
+          1980978,
+          "f247cf7dc1b1d29bef13d860a408c8fd0c1d5741c152a256f22db8f44caa7823"
+        ],
+        "NW019Singular.Block0030": [
+          939174,
+          "4d93fea2c505f074cc376f85c9ec18934a536096e79d66d132998252b3284426"
+        ],
+        "NW019Singular.Block0031": [
+          1040874,
+          "b2ee3599d52ed9ab57be2dc4a3354f663faffd49c2f77baaf39049fdb86dd71c"
+        ],
+        "NW019Singular.Block0032": [
+          1275789,
+          "1fd272f5be8d01e413f9a81e2e0125ae743f815ff122a0cf522e7ffb455c551f"
+        ],
+        "NW019Singular.Block0033": [
+          2213859,
+          "829506c880faabf0e4a9ea5ed9bcebfde41097c607582f44576164fea33639bc"
+        ],
+        "NW019Singular.Block0034": [
+          1380316,
+          "fc2d1ca0b728b76c1faa3e8c15e1edc05f103b786fabd0c3b413f1f1621362c9"
+        ],
+        "NW019Singular.Block0035": [
+          1946973,
+          "34469ebe537340528cb62fbf78d6961eed3168d35df9a3f7258458a294eff895"
+        ],
+        "NW019Singular.Block0036": [
+          1838256,
+          "04cf4ddb59cbee238cc8e0b83d8a64308e555d38adb19c88fa3db3a404ccef2a"
+        ],
+        "NW019Singular.Block0037": [
+          1253352,
+          "c4fc7e3c0d7966a2e6061b4704d9e850e20356941d407f42bea18ce008b12bc7"
+        ],
+        "NW019Singular.Block0038": [
+          1109850,
+          "653c4d075c5a126666d669e54656b30ad22b932da733882fb7ad9a5ff4dcccf0"
+        ],
+        "NW019Singular.Block0039": [
+          1212691,
+          "7b9e1b9b9c60ef5ef32a00532bc97777ea3924dda79286faa1f55867f6c8e38c"
+        ],
+        "NW019Singular.Block0040": [
+          1342274,
+          "bc8374b457c3fcf1c9a846e4de8fe7e29b26012001ddc926c69772f30749c429"
+        ],
+        "NW019Singular.Block0041": [
+          1532129,
+          "79bd4f92ca8015c984ddccf7f7d7c81e7846e60655698b071b001083f64e9159"
+        ],
+        "NW019Singular.Block0042": [
+          1589841,
+          "bc70e2b10045177bb007f88ea08de4fc0752e02f77eda468b7730e2a85e1e9e6"
+        ],
+        "NW019Singular.Block0043": [
+          1177956,
+          "a8274ac8b5fc8e3a2bb674a7bc14f4ab8c3a0f73b6c525b5741238fe62bab5d7"
+        ],
+        "NW019Singular.Block0044": [
+          1188225,
+          "24e545a901e6645247fa9cabcf2e049267dd790623a516302132bd77fcf1e292"
+        ],
+        "NW019Singular.Block0045": [
+          1238323,
+          "1efa804af5aac7507c1570e80a38399c4b1f7fa463aef42874356d4d410a5391"
+        ],
+        "NW019Singular.Block0046": [
+          1169991,
+          "1108d3a00c5de43f48c9e4f08a006b93ac0fa42f94de984900dd4350411f369f"
+        ],
+        "NW019Singular.Block0047": [
+          1444276,
+          "0fd0cff411224a240acaea37bf7e578ed2851639e4f524ef74802876d712ea75"
+        ],
+        "NW019Singular.Block0048": [
+          1386912,
+          "1cc0687394c9f164794e5cc77d6ace006afdfa6a13b2de85b3cf4e2710a42446"
+        ],
+        "NW019Singular.Block0049": [
+          1038881,
+          "4af7f4775cc32f834d980d89556ac7dd27f9919bf120884fd4cd561865c96b8f"
+        ],
+        "NW019Singular.Block0050": [
+          1137414,
+          "0aa614b1c632cb8ad6e2ff46191381da125e9d76def993143b91eb0f0faa2c43"
+        ],
+        "NW019Singular.Block0051": [
+          1133272,
+          "24d3cbdfbf3a788b48fe1e79b0d3a9c6ee596fbb978205c149920f9d8c9b2c66"
+        ],
+        "NW019Singular.Block0052": [
+          1154543,
+          "944eafc9d5993ca25d4559977ef7033c95f334853c0769bb8063d9eb1b96969e"
+        ],
+        "NW019Singular.Block0053": [
+          1241844,
+          "487cfce15f9145e3039a02d28c872a9f499eda9b3cb9da6e93955ed6d4cb1ac1"
+        ],
+        "NW019Singular.Block0054": [
+          1165178,
+          "b573b28b5ddc3d4a833f35d56894646a4b7f91df170836e0704928bcb8e39f9b"
+        ],
+        "NW019Singular.Block0055": [
+          1170999,
+          "d555b7074e04e2ca15f3d5c37a28580168f28ca4abb455934b6295a7e2d77493"
+        ],
+        "NW019Singular.Block0056": [
+          1249779,
+          "dd869004a7b466078cd1f80eaf4398cf5a19c680eccd36035242fa60d6d3bbe6"
+        ],
+        "NW019Singular.Block0057": [
+          1498878,
+          "65af27156ebcc821895ebe31c0227c00a9654b5ca3d587462a89ea9276bb0549"
+        ],
+        "NW019Singular.Block0058": [
+          2213164,
+          "22137af9b67ecec350f6c94a2627fdab1d71ea85fb12865d8d2b01f4bc8fd493"
+        ],
+        "NW019Singular.Block0059": [
+          2213270,
+          "ac9cae607d4cc0a31ac652b445dc078456cf0fb542f6149ef762d886be0ba46c"
+        ],
+        "NW019Singular.Block0060": [
+          2216819,
+          "039967d495160152308ba8fbc95df351708ac757c827e204cde0ec6821f54379"
+        ],
+        "NW019Singular.Block0061": [
+          2215893,
+          "0a3fa5abc87f1aae1fc55fd8dbaa5cfc018ac07ceec3b708d1d399a9c38f73a1"
+        ],
+        "NW019Singular.Block0062": [
+          2214041,
+          "304db3fd6575d9c00b7127d1a728425fb23e25dcc8d3f522e9c9969eaee474cb"
+        ],
+        "NW019Singular.Block0063": [
+          2226587,
+          "eb96196df0060ee5cf09caae2b216a2cb92259aec75cb1e9f021d101e31c7b58"
+        ],
+        "NW019Singular.Block0064": [
+          2221325,
+          "6258e3b0333454781ee4867f58c6158a0d1f96b05ed8e8de9ec7065ccc1bce74"
+        ],
+        "NW019Singular.Block0065": [
+          2224445,
+          "42a53f0988fa8df94c1dccae9321f93021543b99fdc3794b90efe60f806d6007"
+        ],
+        "NW019Singular.Block0066": [
+          2214167,
+          "f9705a2d5ad2d283d7065b55eb5d7d6b7e0d9c3772877ccbbdbac0e329f91c63"
+        ],
+        "NW019Singular.Block0067": [
+          2211094,
+          "3bc94cd7cacd1b68d9039e5a24a28b188831064b058fdb5e15555897fc67b2f4"
+        ],
+        "NW019Singular.Block0068": [
+          2208800,
+          "197f0c594f3a86830682634822be39a0c19b3a65230a89051b129c6c82330ea0"
+        ],
+        "NW019Singular.Block0069": [
+          2208673,
+          "dbf77f30e1d634522eac3d317700f5ea26d516604a6026bb12587232939940b7"
+        ],
+        "NW019Singular.Block0070": [
+          2208792,
+          "dc4d8e8469045783d5154a4f603a1c0b754885d6722833dee1e03e49cc3c800b"
+        ],
+        "NW019Singular.Block0071": [
+          2208988,
+          "1706c597dc1f894fb77d8535a16cd58ee0fdb56f08e56d1137237ec62e098f8d"
+        ],
+        "NW019Singular.Block0072": [
+          2207327,
+          "8f1a671f3f68a790d4a2a87cb9461e43777829a795ade2eb64a471e54ce63f9a"
+        ],
+        "NW019Singular.Block0073": [
+          2214740,
+          "3237ca1b981301284c87930e1537a9e0db37d943cfc1acd3b500ad17785a32ff"
+        ],
+        "NW019Singular.Block0074": [
+          2216027,
+          "7a62b06e19a1f4828b191b6c6c8d7c4d2e7185ec64605bfdaf89fb2dcf32940f"
+        ],
+        "NW019Singular.Block0075": [
+          2212723,
+          "ddc99545cf2849058989d4631c14ac76f48491435e23b84fa96ff9b816c853f9"
+        ],
+        "NW019Singular.Block0076": [
+          2212374,
+          "efc00e90911bb9a9acd2d386a4a1a51ee16488fe36f1659f255c3c8dcc786284"
+        ],
+        "NW019Singular.Block0077": [
+          2210927,
+          "829c5b75c95fd782236a82a1e75efccee4dbdab76a01d7b65c64d73662c9f577"
+        ],
+        "NW019Singular.Block0078": [
+          2211099,
+          "85bdc2d214f4ceceb4eb0683142d6580336cc31ee3128e869079403fd47eea80"
+        ],
+        "NW019Singular.Block0079": [
+          2000026,
+          "3ffa3a9e5cb2f4812d64f23d818181e3827cc35875c21a220217a19d6e64deb8"
+        ],
+        "NW019Singular.Final": [
+          2120,
+          "c965488694ccf33cd4aa0e6e84edb1c70edd693d89c154e8e05100df2b7d1d34"
+        ]
+      },
+      "zip": [
+        27672959,
+        "26789de3b67681e1261c5dbf349434b8d9934881fac4bc5439168d11b762ca34"
+      ]
+    }
+  },
+  "parents": {
+    "BReflection.TransferWideSoundness": {
+      "source": "bb0dab12fbfcc9f1f81b5979f9254b53bcfb6db3a6b159d48fc39aa8bec6baee",
+      "compiled": "bb0dab12fbfcc9f1f81b5979f9254b53bcfb6db3a6b159d48fc39aa8bec6baee",
+      "last_crlf": false,
+      "imports": [
+        "Mathlib.Algebra.MvPolynomial.Basic",
+        "Mathlib.Algebra.MvPolynomial.Eval",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.RingTheory.Ideal.Quotient.Operations"
+      ],
+      "size": 24615,
+      "root": "Chapter03"
+    },
+    "BReflection.TransferWideChunk": {
+      "source": "b17c39ed250548a14e4f4f1c4b1cd20b711a309db1df9526aa95760c705c6c3e",
+      "compiled": "b17c39ed250548a14e4f4f1c4b1cd20b711a309db1df9526aa95760c705c6c3e",
+      "last_crlf": false,
+      "imports": [
+        "BReflection.TransferWideSoundness"
+      ],
+      "size": 694,
+      "root": "Chapter03"
+    },
+    "BReflection.TransferWideChunkSoundness": {
+      "source": "8276d55c2fa6b7f982fe869b4e4948adf0433076235836d6792e118925592a11",
+      "compiled": "8276d55c2fa6b7f982fe869b4e4948adf0433076235836d6792e118925592a11",
+      "last_crlf": false,
+      "imports": [
+        "BReflection.TransferWideChunk"
+      ],
+      "size": 4942,
+      "root": "Chapter03"
+    },
+    "BReflection.TransferWideNodeSoundness": {
+      "source": "417f3c63e68275e6eff243c3db52b606108c91ba6c85b04c9d63c068693c93be",
+      "compiled": "417f3c63e68275e6eff243c3db52b606108c91ba6c85b04c9d63c068693c93be",
+      "last_crlf": false,
+      "imports": [
+        "BReflection.TransferWideChunkSoundness"
+      ],
+      "size": 1780,
+      "root": "Chapter03"
+    },
+    "BReflection.WidePacketArithmetic": {
+      "source": "c8353d94401d30b94513f3e1f41b7d7857824b71e5aee1a37acf46c8ab86d754",
+      "compiled": "c8353d94401d30b94513f3e1f41b7d7857824b71e5aee1a37acf46c8ab86d754",
+      "last_crlf": false,
+      "imports": [
+        "BReflection.TransferWideNodeSoundness",
+        "Mathlib.Tactic.Ring"
+      ],
+      "size": 5278,
+      "root": "Chapter03"
+    },
+    "BReflection.WordPermutation": {
+      "source": "bd6260a5bd73b7eaa45b7d7e5e2303dcd64cb49b3de29a01612fb1276230acf8",
+      "compiled": "bd6260a5bd73b7eaa45b7d7e5e2303dcd64cb49b3de29a01612fb1276230acf8",
+      "last_crlf": false,
+      "imports": [
+        "BReflection.WidePacketArithmetic",
+        "Mathlib.Algebra.BigOperators.Fin"
+      ],
+      "size": 6535,
+      "root": "Chapter03"
+    },
+    "BReflection.WidePacketLinear": {
+      "source": "854d232841f51d635dfdfb63fe4c29a5e4124c87a3c9b1e84a17ab243d360e72",
+      "compiled": "854d232841f51d635dfdfb63fe4c29a5e4124c87a3c9b1e84a17ab243d360e72",
+      "last_crlf": false,
+      "imports": [
+        "BReflection.WidePacketArithmetic"
+      ],
+      "size": 5467,
+      "root": "Chapter03"
+    },
+    "BReflection.WidePacketShift": {
+      "source": "b2858913cdbb07814d8f27a6dc555a0f2763015ce2baff965958c6581893cd6c",
+      "compiled": "b2858913cdbb07814d8f27a6dc555a0f2763015ce2baff965958c6581893cd6c",
+      "last_crlf": false,
+      "imports": [
+        "BReflection.WidePacketLinear"
+      ],
+      "size": 2725,
+      "root": "Chapter03"
+    },
+    "BReflection.WidePacketBridge": {
+      "source": "2eb9282deea61a59115a607ef6ea73289360caf5cfbc867ac28e393e93be9e0e",
+      "compiled": "2eb9282deea61a59115a607ef6ea73289360caf5cfbc867ac28e393e93be9e0e",
+      "last_crlf": false,
+      "imports": [
+        "BReflection.WidePacketShift"
+      ],
+      "size": 763,
+      "root": "Chapter03"
+    },
+    "BReflection.WidePacketPacked": {
+      "source": "4f8138c4cfc623a1f19fddbf3e83007f6249f6a389e17e54623106513c639f65",
+      "compiled": "4f8138c4cfc623a1f19fddbf3e83007f6249f6a389e17e54623106513c639f65",
+      "last_crlf": false,
+      "imports": [
+        "BReflection.WidePacketBridge"
+      ],
+      "size": 2934,
+      "root": "Chapter03"
+    },
+    "BReflection.WordAction": {
+      "source": "e8883146db30bf8a9acba4ccea002e37298aefa60be3b08191c53847193acf33",
+      "compiled": "e8883146db30bf8a9acba4ccea002e37298aefa60be3b08191c53847193acf33",
+      "last_crlf": false,
+      "imports": [
+        "BReflection.WordPermutation",
+        "BReflection.WidePacketPacked"
+      ],
+      "size": 5811,
+      "root": "Chapter03"
+    }
+  }
+}
