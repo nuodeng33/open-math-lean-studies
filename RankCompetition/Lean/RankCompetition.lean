@@ -2,6 +2,8 @@ import RankCompetition.TR05.TwoLarge
 import RankCompetition.TR05.Components
 import RankCompetition.NR01.Curve
 import RankCompetition.NR01.Balance
+import RankCompetition.NR01.SubsetMenu
+import RankCompetition.NR01.OddLarge
 
 /-!
 Research results for the two problem statements. The exact target

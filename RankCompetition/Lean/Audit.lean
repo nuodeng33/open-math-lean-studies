@@ -21,6 +21,19 @@ open Lean
 #print axioms RankCompetition.NR01.small_menu_exact
 #print axioms RankCompetition.NR01.polygon_adaptive_zero
 #print axioms RankCompetition.NR01.concatenate
+#print axioms RankCompetition.NR01.Restriction.column_bound
+#print axioms RankCompetition.NR01.Restriction.cover
+#print axioms RankCompetition.NR01.Restriction.exact_curve
+#print axioms RankCompetition.NR01.Restriction.positive_curve
+#print axioms RankCompetition.NR01.Restriction.small_cases
+#print axioms RankCompetition.NR01.Odd.bounds_75
+#print axioms RankCompetition.NR01.Odd.bounds_77
+#print axioms RankCompetition.NR01.Odd.bounds_111
+#print axioms RankCompetition.NR01.Odd.odd_lower_twelve
+#print axioms RankCompetition.NR01.Odd.odd_lower_thirteen
+#print axioms RankCompetition.NR01.Odd.lower_thirteen
+#print axioms RankCompetition.NR01.Odd.shadow_42
+#print axioms RankCompetition.NR01.Odd.exact_43_48
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -58,7 +71,36 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.menuValue_eq,
     ``RankCompetition.NR01.by_sperner,
     ``RankCompetition.NR01.by_groups,
-    ``StructureCompetition.W_set_nonempty])]
+    ``StructureCompetition.W_set_nonempty]),
+  (``RankCompetition.NR01.Restriction.exact_curve, [
+    ``RankCompetition.NR01.Restriction.Representation.count_U,
+    ``RankCompetition.NR01.Restriction.Representation.count_H,
+    ``RankCompetition.NR01.Restriction.Representation.balanced,
+    ``RankCompetition.NR01.Restriction.Circular.few,
+    ``RankCompetition.NR01.Odd.Slice.Generic.counts,
+    ``RankCompetition.NR01.Restriction.arc_bound,
+    ``RankCompetition.NR01.menuValue_eq,
+    ``StructureCompetition.W_le_menuErr,
+    ``StructureCompetition.menuErr_le_iff]),
+  (``RankCompetition.NR01.Restriction.small_cases, [
+    ``RankCompetition.NR01.upper,
+    ``RankCompetition.NR01.exact_iff_gap,
+    ``RankCompetition.NR01.Restriction.column_bound,
+    ``RankCompetition.NR01.Restriction.Family.second,
+    ``StructureCompetition.W_set_nonempty]),
+  (``RankCompetition.NR01.Odd.bounds_75, [
+    ``RankCompetition.NR01.Odd.Frame.mass_eq,
+    ``RankCompetition.NR01.Odd.Chord.concurrent,
+    ``RankCompetition.NR01.Odd.Slice.Near.sparse,
+    ``RankCompetition.NR01.Odd.Pair.opposite_vertex,
+    ``RankCompetition.NR01.Odd.primitive_relation_pow,
+    ``RankCompetition.NR01.upper]),
+  (``RankCompetition.NR01.Odd.bounds_111, [
+    ``RankCompetition.NR01.Odd.Pair.odd_impossible,
+    ``RankCompetition.NR01.Odd.Frame.mass_eq,
+    ``RankCompetition.NR01.Odd.Slice.Rich.sparse,
+    ``RankCompetition.NR01.Odd.Chord.concurrent,
+    ``RankCompetition.NR01.upper])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

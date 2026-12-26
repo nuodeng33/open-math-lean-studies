@@ -1,6 +1,9 @@
 name = "rank_competition"
 version = "0.1.0"
 defaultTargets = ["RankCompetition"]
+# TR-06 retains the upstream legacy import mode. Prevent repeated Lake
+# import notices in the large diamond of upstream dependencies.
+allowNonModules = true
 moreLeanArgs = ["--trust=0"]
 
 [leanOptions]
