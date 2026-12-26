@@ -110,6 +110,36 @@ open Lean
 #print axioms RA18.Weight.Side.complement_inertia
 #print axioms RA18.Weight.extremal_tested
 #print axioms RA18.Weight.three_iff_tested
+#print axioms RA18.Weight.Positive.leverage
+#print axioms RA18.Weight.Positive.positive_null
+#print axioms RA18.Weight.Positive.exchange
+#print axioms RA18.Weight.Positive.lower
+#print axioms RA18.Weight.Positive.total_gain
+#print axioms RA18.Weight.Positive.BasisRows.exchange
+#print axioms RA18.Weight.Positive.no_spread
+#print axioms RA18.Weight.Index.mode_of_not_two
+#print axioms RA18.Weight.Index.normal_failure
+#print axioms RA18.Weight.Index.choose_one
+#print axioms RA18.Weight.Index.prices_exist
+#print axioms RA18.Weight.Index.Prices.centered
+#print axioms RA18.Weight.Index.Prices.X_orthogonal_B
+#print axioms RA18.Weight.Index.Prices.TX_sq
+#print axioms RA18.Weight.Index.Prices.TB_sq
+#print axioms RA18.Weight.Index.acute
+#print axioms RA18.Weight.Index.Prices.exterior
+#print axioms RA18.Weight.Index.Prices.interior
+#print axioms RA18.Weight.Index.Normal.single
+#print axioms RA18.Weight.Index.Prices.lower_column
+#print axioms RA18.Weight.Index.Normal.upper_column
+#print axioms RA18.Weight.Index.Normal.nonneg
+#print axioms RA18.Weight.Index.Normal.covers
+#print axioms RA18.Weight.Index.Normal.overlaps
+#print axioms RA18.Weight.Index.Normal.impossible
+#print axioms RA18.Weight.Minimum.exterior_two
+#print axioms RA18.Weight.plane_kernel
+#print axioms RA18.Weight.complement_line
+#print axioms RA18.Weight.both_lines
+#print axioms RA18.Weight.obstruction_iff_planes
 
 private def expected : List (Name × List Name) := [
   (``RA18.basic_product, [``RA18.one_direction,
@@ -282,7 +312,40 @@ private def expected : List (Name × List Name) := [
     ``RA18.Weight.Side.complement_inertia,
     ``RA18.Weight.Side.positive_plane,
     ``StructureCompetition.W_le_iff_closed_nbhd_cover,
-    ``StructureCompetition.exists_attaining_menu])]
+    ``StructureCompetition.exists_attaining_menu]),
+  (``RA18.Weight.obstruction_iff_planes, [``RA18.Weight.failure_iff_unit_rows,
+    ``RA18.Weight.Minimum.exterior_two,
+    ``RA18.Weight.Index.mode_of_not_two,
+    ``RA18.Weight.Index.normal_failure,
+    ``RA18.Weight.Index.Normal.impossible,
+    ``RA18.Weight.Index.Normal.single,
+    ``RA18.Weight.Index.normal_exists,
+    ``RA18.Weight.Index.choose_one,
+    ``RA18.Weight.Index.prices_exist,
+    ``RA18.Weight.Joint.certificate,
+    ``RA18.Weight.Joint.no_descent,
+    ``RA18.Weight.Index.Prices.centered,
+    ``RA18.Weight.Index.Prices.X_orthogonal_B,
+    ``RA18.Weight.Index.Prices.TX_sq,
+    ``RA18.Weight.Index.Prices.TB_sq,
+    ``RA18.Weight.Index.acute,
+    ``RA18.Weight.Index.Prices.exterior,
+    ``RA18.Weight.Index.Prices.interior,
+    ``RA18.Weight.Index.Prices.lower_column,
+    ``RA18.Weight.Index.Normal.upper_column,
+    ``RA18.Weight.Index.Normal.nonneg,
+    ``RA18.Weight.Index.Normal.covers,
+    ``RA18.Weight.Index.Normal.overlaps,
+    ``RA18.Weight.Positive.positive_null,
+    ``RA18.Weight.Positive.exchange,
+    ``RA18.Weight.Positive.lower,
+    ``RA18.Weight.Positive.total_gain,
+    ``RA18.Weight.Positive.BasisRows.exchange,
+    ``RA18.Weight.Positive.no_spread,
+    ``RA18.Weight.Positive.leverage]),
+  (``RA18.Weight.both_lines, [``RA18.Weight.plane_kernel,
+    ``RA18.Weight.complement_line,
+    ``RA18.Weight.Minimum.exterior_two])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

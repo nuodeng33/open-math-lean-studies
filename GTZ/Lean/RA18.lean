@@ -5,3 +5,4 @@ public import RA18.Product
 public import RA18.ContactMenu
 public import RA18.UnitPair
 public import RA18.TripleTests
+public import RA18.ExteriorLine

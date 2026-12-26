@@ -99,6 +99,23 @@ Keep only sets allowing strict inequality for all nonzero inputs at some $b$. Th
 
 AI source reviews cover [the added row and finite exceptions](review-link.md), [the menu and the combined statement](review-link-menu.md) and [the complement calculation](review-index.md).
 
+## What the unselected rows must do
+
+[ExteriorLine](Lean/RA18/ExteriorLine.lean) gives the all-rank obstruction criterion `RA18.Weight.obstruction_iff_planes`. At **any** minimum weighted obstruction of total weight below one, every weakly winning set $I$ of size $r$ has two vectors $x,y$ satisfying
+
+$
+g_{I^c}(ax+by)>0\quad\text{whenever }(a,b)\ne(0,0).
+$
+
+The plane can depend on $I$. The same plane works for all linear combinations in the display. The argument for this restriction uses no assumption of triangular support, equal rank and corank, unit rows or simple null directions. The complement can contain more than $r$ rows. At rank three on six labels, if both complementary triples win, each has a one-dimensional nullspace. This does not require that such a pair of triples exists.
+
+1. [SparseIndexStart](Lean/RA18/SparseIndexStart.lean) changes coordinates using $I$. Under failure of the plane condition, [SparseIndexMode](Lean/RA18/SparseIndexMode.lean) and [SparseIndexNormal](Lean/RA18/SparseIndexNormal.lean) isolate a single expanding singular direction and fix its signs.
+2. [SparseIndexChoice](Lean/RA18/SparseIndexChoice.lean) selects null representatives at multiple exchanges with at most two nonzero coordinates. [SparseIndexPrices](Lean/RA18/SparseIndexPrices.lean) applies the joint certificate to these representatives. [SparseIndexAngles](Lean/RA18/SparseIndexAngles.lean) obtains two families with strictly positive mutual inner products within each family.
+3. [SparseIndexSingle](Lean/RA18/SparseIndexSingle.lean) forces a tight one-row exchange for every prescribed outgoing label under the one-mode assumption. [SparseIndexColumn](Lean/RA18/SparseIndexColumn.lean) and [SparseIndexSupports](Lean/RA18/SparseIndexSupports.lean) exclude a negative entry in the exterior coefficient matrix. Its supports overlap and cover the basis coordinates.
+4. [SparsePositive](Lean/RA18/SparsePositive.lean) and [SparsePositiveSelection](Lean/RA18/SparsePositiveSelection.lean) treat this last situation directly. If every single exchange failed, [the coordinate leverage bound](Lean/RA18/SparsePositiveLeverage.lean) would imply $r-\sum_i w_i\le r-1$. This contradicts the budget. Thus one exchange wins strictly for every nonzero input, contradicting obstruction. [SparseIndexTwo](Lean/RA18/SparseIndexTwo.lean) concludes that the complement must have a positive plane.
+
+[Independent AI review of the positive-plane argument](review-exterior.md)
+
 ## Exact menu threshold for the contact directions
 
 Under the minimum-obstruction hypothesis, fix a label and take its effective null lines as strategies. Choose up to $j$ lines before a unit input is revealed, then use the nearest point on their union. For every norm differentiable away from zero, the optimal worst-case distance drops strictly below one **exactly at** $j=r$.
