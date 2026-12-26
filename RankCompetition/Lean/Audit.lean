@@ -164,6 +164,10 @@ open Lean
 #print axioms RankCompetition.NR01.Transfer.puncture_cap
 #print axioms RankCompetition.NR01.Transfer.necessary_ratios
 #print axioms RankCompetition.NR01.Transfer.punctured_two
+#print axioms RankCompetition.TR05.exponential_sizes
+#print axioms RankCompetition.TR05.mode_interval
+#print axioms RankCompetition.TR05.Confluence.Band.Envelope.Pack.next
+#print axioms RankCompetition.TR05.all_in_interval
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -755,7 +759,42 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Transfer.Spread.magnitude,
     ``RankCompetition.NR01.Transfer.Spread.ratio_count,
     ``RankCompetition.NR01.Transfer.Spread.threshold,
-    ``RankCompetition.NR01.Transfer.common_spread])]
+    ``RankCompetition.NR01.Transfer.common_spread]),
+  (``RankCompetition.TR05.exponential_sizes, [
+    ``RankCompetition.TR05.all_in_interval,
+    ``RankCompetition.TR05.split_axis,
+    ``RankCompetition.TR05.Pair.integral_top,
+    ``RankCompetition.TR05.Pair.angular,
+    ``RankCompetition.TR05.Confluence.Band.Envelope.Pack.enough,
+    ``RankCompetition.TR05.Confluence.Band.Envelope.Pack.next,
+    ``RankCompetition.TR05.Confluence.Band.Envelope.flat,
+    ``RankCompetition.TR05.Confluence.Band.Envelope.fill,
+    ``RankCompetition.TR05.Confluence.Band.Envelope.slope_bound,
+    ``RankCompetition.TR05.Confluence.Band.Envelope.slope_next,
+    ``RankCompetition.TR05.Confluence.Band.Envelope.rows_next,
+    ``RankCompetition.TR05.Confluence.Band.Envelope.Room.start,
+    ``RankCompetition.TR05.Confluence.Band.Envelope.from_base,
+    ``RankCompetition.TR05.Confluence.Band.Envelope.from_two,
+    ``RankCompetition.TR05.Confluence.Band.Envelope.two,
+    ``RankCompetition.TR05.four_all]),
+  (``RankCompetition.TR05.mode_interval, [
+    ``RankCompetition.TR05.all_in_interval,
+    ``RankCompetition.TR05.split_axis,
+    ``RankCompetition.TR05.Pair.integral_top,
+    ``RankCompetition.TR05.Pair.angular,
+    ``RankCompetition.TR05.Confluence.Band.Envelope.Pack.enough,
+    ``RankCompetition.TR05.Confluence.Band.Envelope.Pack.next,
+    ``RankCompetition.TR05.Confluence.Band.Envelope.flat,
+    ``RankCompetition.TR05.Confluence.Band.Envelope.fill,
+    ``RankCompetition.TR05.Confluence.Band.Envelope.slope_bound,
+    ``RankCompetition.TR05.Confluence.Band.Envelope.slope_next,
+    ``RankCompetition.TR05.Confluence.Band.Envelope.rows_next,
+    ``RankCompetition.TR05.Confluence.Band.Envelope.Room.start,
+    ``RankCompetition.TR05.Confluence.Band.Envelope.from_base,
+    ``RankCompetition.TR05.Confluence.Band.Envelope.Base.room,
+    ``RankCompetition.TR05.Confluence.Band.Envelope.Base.test,
+    ``RankCompetition.TR05.Confluence.Band.four,
+    ``RankCompetition.TR05.Confluence.Band.nine])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
