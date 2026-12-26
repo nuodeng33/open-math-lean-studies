@@ -76,6 +76,40 @@ open Lean
 #print axioms RA18.Weight.unit_three_suffices
 #print axioms RA18.Weight.paired_units
 #print axioms RA18.Weight.three_iff_pair
+#print axioms RA18.Weight.Minimum.move_support
+#print axioms RA18.Weight.Minimum.no_drift
+#print axioms RA18.Weight.Minimum.read_all
+#print axioms RA18.Weight.Minimum.read_prices
+#print axioms RA18.Weight.Minimum.label_count
+#print axioms RA18.Weight.nonneg_price
+#print axioms RA18.Weight.Joint.no_descent
+#print axioms RA18.Weight.Joint.certificate
+#print axioms RA18.Weight.Joint.decompose
+#print axioms RA18.Weight.Joint.Certificate.parseval
+#print axioms RA18.Weight.Joint.Certificate.linear
+#print axioms RA18.Weight.Joint.Certificate.direction
+#print axioms RA18.Weight.Joint.Certificate.by_label
+#print axioms RA18.Weight.Joint.Certificate.price_total
+#print axioms RA18.Weight.Link.price_cut
+#print axioms RA18.Weight.Link.outside
+#print axioms RA18.Weight.Link.detected
+#print axioms RA18.Weight.Link.tangent_restrict
+#print axioms RA18.Weight.Link.tangent
+#print axioms RA18.Weight.Link.two_signs
+#print axioms RA18.Weight.Link.same_cap
+#print axioms RA18.Weight.Link.finite_misses
+#print axioms RA18.Weight.Link.hits_at
+#print axioms RA18.Weight.Link.hits_le
+#print axioms RA18.Weight.Link.count
+#print axioms RA18.Weight.Link.weak_cover
+#print axioms RA18.Weight.Link.strict_cover
+#print axioms RA18.Weight.Link.zero_menu
+#print axioms RA18.Weight.Link.threshold
+#print axioms RA18.Weight.Link.rank_three_menu
+#print axioms RA18.Weight.Side.positive_plane
+#print axioms RA18.Weight.Side.complement_inertia
+#print axioms RA18.Weight.extremal_tested
+#print axioms RA18.Weight.three_iff_tested
 
 private def expected : List (Name × List Name) := [
   (``RA18.basic_product, [``RA18.one_direction,
@@ -213,7 +247,42 @@ private def expected : List (Name × List Name) := [
     ``RA18.Weight.minimum_exists,
     ``RA18.Weight.triple_reduction,
     ``RA18.Weight.multiple_exchange,
-    ``RA18.Weight.missing_extension])]
+    ``RA18.Weight.missing_extension]),
+  (``RA18.Weight.three_iff_tested, [``RA18.Weight.paired_units,
+    ``RA18.Weight.extremal_tested,
+    ``RA18.Weight.Minimum.read_all,
+    ``RA18.Weight.Minimum.no_drift,
+    ``RA18.Weight.Minimum.move_support,
+    ``RA18.Weight.drift_translate,
+    ``RA18.Weight.contact_spans,
+    ``RA18.Weight.Minimum.read_prices,
+    ``RA18.Weight.Joint.certificate,
+    ``RA18.Weight.Joint.table_prices,
+    ``RA18.Weight.nonneg_price,
+    ``RA18.Weight.Joint.no_descent,
+    ``RA18.Weight.Joint.Certificate.parseval,
+    ``RA18.Weight.Joint.Certificate.by_label,
+    ``RA18.Weight.Joint.Certificate.price_total,
+    ``RA18.Weight.Link.price_cut,
+    ``RA18.Weight.Link.outside,
+    ``RA18.Weight.Link.finite_misses,
+    ``RA18.Weight.Link.orient_inj,
+    ``RA18.Weight.Link.same_cap,
+    ``RA18.Weight.Link.two_signs,
+    ``RA18.Weight.Link.rank_three_menu,
+    ``RA18.Weight.Link.zero_menu,
+    ``RA18.Weight.Link.strict_cover,
+    ``RA18.Weight.Link.weak_cover,
+    ``RA18.Weight.Link.count,
+    ``RA18.Weight.Link.hits_le,
+    ``RA18.Weight.Link.hits_at,
+    ``RA18.Weight.Link.tangent_restrict,
+    ``RA18.Weight.Link.detected,
+    ``RA18.Weight.missing_extension,
+    ``RA18.Weight.Side.complement_inertia,
+    ``RA18.Weight.Side.positive_plane,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover,
+    ``StructureCompetition.exists_attaining_menu])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

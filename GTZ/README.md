@@ -55,6 +55,50 @@ In any positive-weight obstruction of total mass below one, every set of $r+1$ l
 
 See the AI source reviews of [the deletion and extension tests](review-clique.md) and [unit normalization and pairing](review-unit.md).
 
+## Testing all weight directions and moving the rows
+
+For each tight set $S$, choose **any** nonzero null vector $z_S$. Form the matrix $L_{Si}=(a_i^\top z_S)^2$. At any minimum of positive rank with independent row outer products, [ContactDrift](Lean/RA18/ContactDrift.lean) and [ContactRead](Lean/RA18/ContactRead.lean) give
+
+$
+\sum_i v_i\le0,\qquad Lv\ge0\quad\Longrightarrow\quad v=0 .
+$
+
+In particular $L$ has full column rank and $L^\top p=\mathbf1$ has a strictly positive solution. The argument uses the spanning theorem at the **perturbed** minimum. Each surviving tight set was tight before, and its chosen null test is still zero. Polarization at both weight vectors forces the covariance perturbation to vanish. The number of tight sets need not be minimal.
+
+[JointDrift](Lean/RA18/JointDrift.lean), [JointRate](Lean/RA18/JointRate.lean) and [JointPrices](Lean/RA18/JointPrices.lean) allow simultaneous first-order changes of rows and weights. They give a possibly different solution $p\ge0$ of the price equations satisfying
+
+$
+\sum_S p_S (\mathbf1_{i\in S}-w_i)(a_i^\top z_S)z_S=0
+$
+
+for every label. Some joint coefficients can be zero. When $N=r(r+1)/2$ and the rows are unit with independent outer products, [JointFrame](Lean/RA18/JointFrame.lean) and [JointLocal](Lean/RA18/JointLocal.lean) imply
+
+$
+\sum_S p_S z_S z_S^\top=I,\qquad
+\sum_{S\ni i}p_S z_Sz_S^\top a_i=w_i a_i .
+$
+
+[Independent AI review of the two certificates](review-joint.md)
+
+## Adding a row and choosing its partners
+
+Assume unit rows, independent outer products and $N=r(r+1)/2$ at a positive-rank minimum of total weight below one. For each $(r-1)$-set $T$ let
+
+$
+B_T=\{b\in\mathbb R^r:\ g_T(x)+(b^\top x)^2\ge0\text{ for every }x\}.
+$
+
+Keep only sets allowing strict inequality for all nonzero inputs at some $b$. These $B_T$ are closed, nonempty subsets of the ambient Euclidean space.
+
+* [LinkRow](Lean/RA18/LinkRow.lean) proves that every row $b$ of length greater than one has a strict completion. Expand $bb^\top$ in the outer-product basis. Adding this row at small positive weight and adjusting the existing weights keeps the covariance fixed and lowers total weight. A strict selection must use the new row.
+* [LinkTangent](Lean/RA18/LinkTangent.lean) and [LinkLabels](Lean/RA18/LinkLabels.lean) detect the sign of every nonzero tangent at a unit row without a strict completion. The original rows are among these exceptions. [LinkSeparation](Lean/RA18/LinkSeparation.lean) and [LinkFinite](Lean/RA18/LinkFinite.lean) show that the set of exceptional unit vectors is finite. Each incomplete selection contributes one of three symbols, according to weak feasibility and the sign on a chosen negative test. Two distinct exceptions cannot have identical symbols.
+* [LinkSphere](Lean/RA18/LinkSphere.lean) identifies weak coverage of the unit sphere by a fixed family with strict coverage outside it. By [LinkCount](Lean/RA18/LinkCount.lean) each original row needs at least $r$ incident members of a covering family. A member can serve at most $N-r$ original labels, by the missing extension theorem.
+* [LinkMenu](Lean/RA18/LinkMenu.lean) invokes the finite covering criterion of Minrui Xu and Zemao Wang's [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336). The loss is the distance of the new row to the union of the chosen completion regions. Thus $W_\infty=0$ and $W_j>0$ whenever $1\le j$ and $j(N-r)<Nr$. In the six-label rank-three test **no menu of five pairs suffices**. This formal bound leaves the sufficiency of six open.
+
+[TripleTests](Lean/RA18/TripleTests.lean) packages these conditions on **both** sides with the same weights. [SparseIndexSide](Lean/RA18/SparseIndexSide.lean) also requires a strictly positive plane and a negative direction for a losing complementary triple of a winning triple. The theorem `RA18.Weight.three_iff_tested` is an equivalence for failure of the all-row-count weighted rank-three statement. Feasibility of this obstruction is still undecided.
+
+AI source reviews cover [the added row and finite exceptions](review-link.md), [the menu and the combined statement](review-link-menu.md) and [the complement calculation](review-index.md).
+
 ## Exact menu threshold for the contact directions
 
 Under the minimum-obstruction hypothesis, fix a label and take its effective null lines as strategies. Choose up to $j$ lines before a unit input is revealed, then use the nearest point on their union. For every norm differentiable away from zero, the optimal worst-case distance drops strictly below one **exactly at** $j=r$.

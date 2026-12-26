@@ -81,9 +81,12 @@ theorem pickNull_ok (hm : Minimum A w) (S : ↥(tightSets A w)) :
   exact ⟨hx.1,le_antisymm hx.2 (sub_nonneg.mpr ((mem_tight.mp S.property).2 _))⟩
 
 
-theorem neutral (hm : TightMin A w) (v : ι → ℝ)
-    (ht : ∑ i, v i ≤ 0) (hp : ∀ S, 0 ≤ cost A v (pickNull hm.toMinimum S)) :
-    ∑ i, v i = 0 ∧ ∀ S, cost A v (pickNull hm.toMinimum S) = 0 := by
+theorem Minimum.move_support (hm : Minimum A w)
+    (z : ↥(tightSets A w) → Fin r → ℝ)
+    (hz : ∀ S, z S ≠ 0 ∧ gap A w S.val (z S) = 0) (v : ι → ℝ)
+    (ht : ∑ i, v i ≤ 0) (hp : ∀ S, 0 ≤ cost A v (z S)) :
+    (∑ i, v i) = 0 ∧ ∃ t : ℝ, 0 < t ∧ Minimum A (drift w v t) ∧
+      tightSets A (drift w v t) ⊆ tightSets A w := by
   obtain ⟨t,ht',hpos,hkeep⟩ := (small_positive.and
     ((drift_pos hm.pos v).and (drift_inactive A w v))).exists
   let u := drift w v t
@@ -95,8 +98,8 @@ theorem neutral (hm : TightMin A w) (v : ι → ℝ)
     intro S hc
     by_cases hs : Wins A w S
     · let T : ↥(tightSets A w) := ⟨S,mem_tight.mpr ⟨hc,hs⟩⟩
-      obtain ⟨hz,hg⟩ := pickNull_ok hm.toMinimum T
-      refine ⟨_,hz,?_⟩
+      obtain ⟨hx,hg⟩ := hz T
+      refine ⟨_,hx,?_⟩
       rw [show S = T.val from rfl,drift_eq,hg]
       exact sub_nonpos.mpr (mul_nonneg ht'.le (hp T))
     have hu : ¬ Wins A u S := hkeep S hs
@@ -114,17 +117,34 @@ theorem neutral (hm : TightMin A w) (v : ι → ℝ)
     refine ⟨hm.full,hpos,hlose,?_⟩
     intro κ _ B d hB hd hb
     exact hsum.le.trans (hm.least B d hB hd hb)
+  refine ⟨?_,t,ht',hu,hsub⟩
+  unfold u drift at hsum
+  rw [sum_add_distrib,← mul_sum] at hsum
+  exact (mul_eq_zero.mp (show t * (∑ i, v i) = 0 by linarith)).resolve_left ht'.ne'
+
+theorem TightMin.capture (hm : TightMin A w)
+    (z : ↥(tightSets A w) → Fin r → ℝ)
+    (hz : ∀ S, z S ≠ 0 ∧ gap A w S.val (z S) = 0) (v : ι → ℝ)
+    (ht : ∑ i, v i ≤ 0) (hp : ∀ S, 0 ≤ cost A v (z S)) :
+    (∑ i, v i = 0 ∧ ∀ S, cost A v (z S) = 0) ∧
+      ∃ t : ℝ, 0 < t ∧ ∀ S : ↥(tightSets A w), Wins A (drift w v t) S.val := by
+  obtain ⟨hsum,t,ht',hu,hsub⟩ := hm.toMinimum.move_support z hz v ht hp
+  let u := drift w v t
   have he := eq_of_subset_of_card_le hsub (hm.few _ hu)
+  refine ⟨?_,t,ht',fun S => (mem_tight.mp (show S.val ∈ tightSets A u by rw [he];exact S.property)).2⟩
   constructor
-  · unfold u drift at hsum
-    rw [sum_add_distrib,← mul_sum] at hsum
-    exact (mul_eq_zero.mp (show t * (∑ i, v i) = 0 by linarith)).resolve_left ht'.ne'
+  · exact hsum
   intro S
   have hs : S.val ∈ tightSets A u := he.symm ▸ S.property
-  have hx : 0 ≤ gap A u S.val (pickNull hm.toMinimum S) :=
+  have hx : 0 ≤ gap A u S.val (z S) :=
     sub_nonneg.mpr ((mem_tight.mp hs).2 _)
-  rw [drift_eq,(pickNull_ok hm.toMinimum S).2] at hx
+  rw [drift_eq,(hz S).2] at hx
   exact le_antisymm (le_of_mul_le_mul_left (by linarith) ht') (hp S)
+
+theorem neutral (hm : TightMin A w) (v : ι → ℝ)
+    (ht : ∑ i, v i ≤ 0) (hp : ∀ S, 0 ≤ cost A v (pickNull hm.toMinimum S)) :
+    ∑ i, v i = 0 ∧ ∀ S, cost A v (pickNull hm.toMinimum S) = 0 :=
+  (hm.capture _ (pickNull_ok hm.toMinimum) v ht hp).1
 
 theorem prices (hm : TightMin A w) :
     ∃ p : ↥(tightSets A w) → ℝ, (∀ S, 0 < p S) ∧

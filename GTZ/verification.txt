@@ -1,5 +1,5 @@
 CONTROL verify.py 305712e9955fbf8451619e46ae690bb486cd696d65107f2a4ead91594d4392df
-CONTROL Audit.lean cf1d449a85ff4b991693ed10e46514a3a3967e545127ccbc1b34c8c3f6d83ffd
+CONTROL Audit.lean 704573450051ef5e8204327785db9cd0a38576b775b43cc80cb7e08a15821147
 CONTROL lean-toolchain 8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205
 CONTROL lakefile.toml 97746ce94ef3fea7aebdf0f9ad36cfd0ad7efa1049389858551373616d8e138b
 CONTROL lake-manifest.json 5fc4c4da2ec6f32fa4f551b2506d56c98687c46a3d4a52d13072e6efaa598337
@@ -13,68 +13,89 @@ aesop ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2
 Qq 18f91fdfbd847b5caa9f53cab0431d61a070bb7e
 batteries 18769424d1fbdc9c879be31a1c59d2f3aa5622b1
 Cli 34f029c3662d55f9d83b8231c636030769aaa555
-[1/62] RA18.Model 6f21c48f9c42160bf953e16fd0cd5e2ea79f5edd404f6b9d343eb685b128f317
-[2/62] RA18.Polar 2d90ae2d4c99c965d0cec439aabdc64cefded2d07e7381509875fd828f7ddba6
-[3/62] StructureCompetition.Basic 5d0abfccfe525bd4b71f803a1290c63ebabdfedfc89e3aeb92d8ce13fe36bd45
-[4/62] StructureCompetition.MenuError a3c8fc7388612d906ace0689cbd32d18a5903388c0cc4bf48c40a7949dd7a4ff
-[5/62] StructureCompetition.FiniteCover 4a3578ec3eef06393d98019de752792ad0c710966ad0f30ef9d6270972a10960
-[6/62] RA18.Repair 62ea93b6bbb06004e5fa0dc1cf009b5b603159d4084d5ea6c7650066ed45d370
-[7/62] RA18.Competition 4b7518ce251da532ebeb123cb1664e137eee9d676ccafc04897bac3d34034892
-[8/62] RA18.Vertices 30a2244e656d6ec08ff670222dae509c4b8b5461b94bb78d74910b4e96fe490b
-[9/62] RA18.Dual efbb405c8f9c1d31161690b33367e73f129773476177cf793ad2af21d7dffe03
-[10/62] FixedPointTheorems.cubical_sperner_prep f5b616d8b6c22c4785aada0de45dd1702ae923c511bfa24af05d6be4a0689fb3
-[11/62] FixedPointTheorems.cubical_sperner 043ca4e0d2e0a560789276e3000666f9668cc255f3035609fc6499a91a0d4bf4
-[12/62] FixedPointTheorems.apply_cubical_sperner d1e3d02321557295b85bef35453f6b65b5b1520289f18dae50c443c4e62fa523
-[13/62] FixedPointTheorems.convex_homeos 804c8c0d1687248bbb9e820e61d0e80aba7542ad15896bc846cb5fc702f3bc57
-[14/62] FixedPointTheorems.brouwer 1fd6ee6476ff9efbe69e4c2b82a44ad5b90a1f27621584c6d87a4794a772ef44
-[15/62] RA18.Prices 0e7a6d4b8297f6a9ca36ff4c6c37c319c234f693d7e3fb50b34fcc0933238202
-[16/62] RA18.One 415bab9cc68071f08e45c01282a4ce3823f17ced4d93b2e21e5ff4b2c8279c38
-[17/62] RA18.Product 1ec7dd3b346a0496dba2a6abc60089b7b6f5c67c92b35c3b775ad7603abd7b50
-[18/62] StructureCompetition.NormRobustness 7a412188d455f707e298666fcacd7af01a76c99be9a0b9c2900b8f2df9a3b431
-[19/62] RA18.LineMenu aed9a7067c62e0639347e9e5bec1656d4c45c3212e88b79d80b65a4623b1bd2a
-[20/62] RA18.WeightModel 810f27f23353f6bbe45dedaaae453ea2597bac426d928ec81d57337c62db64fe
-[21/62] RA18.WeightCopies 8dbde9dd469aca33cac59d0b76731179f6e3c6690536acbc068d3dcd305c7380
-[22/62] RA18.WeightEquiv bcf8f8600e1c1927f767747ddf9337f51c8fb325f6512eaf1e2759f01a41541d
-[23/62] RA18.SparseSupport 26f03fb5442b69069342d9a4f6e97219b453f126d713740998b95db5bd3a29e7
-[24/62] RA18.SparseModel 34b6ec72752380d5aed8e48c87c08630f1e3f9b49df81e6460ca0e1b533929b7
-[25/62] RA18.SparseEquiv ace17e8d79649de4973b992550d7a0d7057c8b30e478a2d30d40932291b5d886
-[26/62] RA18.SparseStrict 69a87e8fe922fc03f0944f3f1a8449e9e83a0a318c5a65a186e3a6b476e8abe5
-[27/62] RA18.SparseSplitForm e49bbff5a069b40c31970793f9191e85324e06512ffc70ff29ffa41902d2940b
-[28/62] RA18.SparseSplitScale cb8e8a830da1bd86bcccdd632860a3f7d935ddcd21892f550b554fce2580da76
-[29/62] RA18.SparseSplitMove 432a42ae7d4afd81cd38a6e75c649d86ade783843827100c08bb789c3f4bc3f6
-[30/62] RA18.SparseSplitRows e172054699df4c0b609219a8e758a221bf7c7200aaf0514ad2cfe4a135138f23
-[31/62] RA18.SparseSplitSelection 07270bd645e3e3a96008ca5ce21fd0e375688e681d598326bccaf86233ef47ef
-[32/62] RA18.SparseSplit 66385ec4e5fa5a156a9c0fc2fbd14451636911636845527b2c6614df2a19cec1
-[33/62] RA18.SparseSplitCount 521eac6e4cbfc426d1b0949018527022031a5dbfb8da4b3e236a9c786c6cc883
-[34/62] RA18.SparseBoundary 6dbacff6aa740e13a47c0c4750e8933dd1aa9dad6f2da173bf17d76a776c0e0a
-[35/62] RA18.SparseBoundaryCut 1ea6a869df6c24f9f7e9be583d99c19acf2b98c432669e5b3e3e3935da3ee3bb
-[36/62] RA18.SparseBoundaryDrop af4335825c6eeb1383a377386dbbe4e90f901ab4250b1a6fa5be251a53694777
-[37/62] RA18.SparseBoundaryCompact e214c01df5168b9a40ec377425a7dc000d56e7f9656a05e27c13c4b824a5ea18
-[38/62] RA18.SparseMinimumData 3a1454c7e29a9d4d9bfce0629ace265ccb9261a2c52bcec41ccf68eddf67666c
-[39/62] RA18.SparseMinimum 485286bba140b89497102332cfbda75f23a82cadc47845b0952deefa817b68ab
-[40/62] RA18.SparseContacts 523d96ad84a7b13020ca0ab8b0394efa30709ecfa7ca7519625a4044c4c6d896
-[41/62] RA18.ContactSpan 3fa8c59cd1743a82f7b81c42390756b8db265d69b4c1e12685e61fb2501839ad
-[42/62] RA18.ComplementSpace ca5897cd55df386efd0790883b1615b47ef5d52f16461f3f7bb29d39f03903d3
-[43/62] RA18.ComplementIdentity fd0d63b138b2dd8df388eca0dfc4c6b228352a2ba625b4404824aa3c791e86b3
-[44/62] RA18.ComplementContact 4e95f8074f77ba418bf3eb928420b847e9811bf6b8a6fa1b81e028dbccab5243
-[45/62] RA18.ComplementRank f17bc96e44553748f60a807b87ab4d288016e35aeb3ec6d9bede044245f44eff
-[46/62] RA18.ComplementBalance 95e568fbd44d43e36a49fc3a5ed296e033e193a6f4c467d6d040bd324e362324
-[47/62] RA18.ComplementEnds c3623e0e755e68d5f5f021789692b70c7ec1d584e7d50caa3c0268cde6c52e69
-[48/62] RA18.ContactMenu 117695efa21e4a01465b6d6433914c44ae4aa4655738c85a3c11f98545e3e1d6
-[49/62] RA18.StrictAlternative c6ed6135461911d1c11ab8e178acc683dbc676e1dafc10f69b24e87795a714a4
-[50/62] RA18.TightMin 7c20d428d04aeef8365ba0cfa528ca2c31612a7bb9fba37a9ee82645cdc02846
-[51/62] RA18.UnitRows 68f35ff30ff742dc7944245b832e92d142e481fb272b4c0f4b5d77683ad05a1d
-[52/62] RA18.SparseCliqueEnergy 0aab6942b583815768e66d671885b45b617d6165f78f9284fc10413cf3080478
-[53/62] RA18.SparseCliquePair e688b7b343dcf2385ebb3918774e3dbd9ef0ff0f290613fb7e0e527b5f02278a
-[54/62] RA18.SparseCliqueSigns ea5b5c2b058ea2cf9a92e70ff67304d27b787f14b30af8cc3018b8a7553d1804
-[55/62] RA18.SparseCliqueBound b8ea72d2303db8c9c87f9c3034141c9e886385f7ecda1d6633b90a803520e63c
-[56/62] RA18.SparseCliqueNormalize 7beb5aa2bec5c4540b9677da0b9858760e0a70150d3496faf00fdfebeaebe110
-[57/62] RA18.SparseClique 28db6c8963202781072a964f2b811fc39eaa1334b90e5c2eccdd2a4f178f65cf
-[58/62] RA18.SparseCliqueExchange e9337428c568ec6942f44f82aab795a99a7821ba30fdcfa88f2e5a18a4e5b2ae
-[59/62] RA18.CliqueComplement f1662f71a3cdf7d5c52fd30d8aed32d41ceca33c310b69a30c328dd6e04fc68a
-[60/62] RA18.UnitModel 776141c2ab8bc3e92e92ab3748da7f02f56ce8fda88d8cc401ce0a8359b87b7f
-[61/62] RA18.UnitPair bad8ca8811a3074294fbbbfb6cd12fd892949613116244f721351b0c621b3e7f
-[62/62] RA18 05eea5faa465e1967ea366deadc54a6a4a40bdb49dbd3c04111456b415ba5ddd
+[1/83] RA18.Model 6f21c48f9c42160bf953e16fd0cd5e2ea79f5edd404f6b9d343eb685b128f317
+[2/83] RA18.Polar 2d90ae2d4c99c965d0cec439aabdc64cefded2d07e7381509875fd828f7ddba6
+[3/83] StructureCompetition.Basic 5d0abfccfe525bd4b71f803a1290c63ebabdfedfc89e3aeb92d8ce13fe36bd45
+[4/83] StructureCompetition.MenuError a3c8fc7388612d906ace0689cbd32d18a5903388c0cc4bf48c40a7949dd7a4ff
+[5/83] StructureCompetition.FiniteCover 4a3578ec3eef06393d98019de752792ad0c710966ad0f30ef9d6270972a10960
+[6/83] RA18.Repair 62ea93b6bbb06004e5fa0dc1cf009b5b603159d4084d5ea6c7650066ed45d370
+[7/83] RA18.Competition 4b7518ce251da532ebeb123cb1664e137eee9d676ccafc04897bac3d34034892
+[8/83] RA18.Vertices 30a2244e656d6ec08ff670222dae509c4b8b5461b94bb78d74910b4e96fe490b
+[9/83] RA18.Dual efbb405c8f9c1d31161690b33367e73f129773476177cf793ad2af21d7dffe03
+[10/83] FixedPointTheorems.cubical_sperner_prep f5b616d8b6c22c4785aada0de45dd1702ae923c511bfa24af05d6be4a0689fb3
+[11/83] FixedPointTheorems.cubical_sperner 043ca4e0d2e0a560789276e3000666f9668cc255f3035609fc6499a91a0d4bf4
+[12/83] FixedPointTheorems.apply_cubical_sperner d1e3d02321557295b85bef35453f6b65b5b1520289f18dae50c443c4e62fa523
+[13/83] FixedPointTheorems.convex_homeos 804c8c0d1687248bbb9e820e61d0e80aba7542ad15896bc846cb5fc702f3bc57
+[14/83] FixedPointTheorems.brouwer 1fd6ee6476ff9efbe69e4c2b82a44ad5b90a1f27621584c6d87a4794a772ef44
+[15/83] RA18.Prices 0e7a6d4b8297f6a9ca36ff4c6c37c319c234f693d7e3fb50b34fcc0933238202
+[16/83] RA18.One 415bab9cc68071f08e45c01282a4ce3823f17ced4d93b2e21e5ff4b2c8279c38
+[17/83] RA18.Product 1ec7dd3b346a0496dba2a6abc60089b7b6f5c67c92b35c3b775ad7603abd7b50
+[18/83] StructureCompetition.NormRobustness 7a412188d455f707e298666fcacd7af01a76c99be9a0b9c2900b8f2df9a3b431
+[19/83] RA18.LineMenu aed9a7067c62e0639347e9e5bec1656d4c45c3212e88b79d80b65a4623b1bd2a
+[20/83] RA18.WeightModel 810f27f23353f6bbe45dedaaae453ea2597bac426d928ec81d57337c62db64fe
+[21/83] RA18.WeightCopies 8dbde9dd469aca33cac59d0b76731179f6e3c6690536acbc068d3dcd305c7380
+[22/83] RA18.WeightEquiv bcf8f8600e1c1927f767747ddf9337f51c8fb325f6512eaf1e2759f01a41541d
+[23/83] RA18.SparseSupport 26f03fb5442b69069342d9a4f6e97219b453f126d713740998b95db5bd3a29e7
+[24/83] RA18.SparseModel 34b6ec72752380d5aed8e48c87c08630f1e3f9b49df81e6460ca0e1b533929b7
+[25/83] RA18.SparseEquiv ace17e8d79649de4973b992550d7a0d7057c8b30e478a2d30d40932291b5d886
+[26/83] RA18.SparseStrict 69a87e8fe922fc03f0944f3f1a8449e9e83a0a318c5a65a186e3a6b476e8abe5
+[27/83] RA18.SparseSplitForm e49bbff5a069b40c31970793f9191e85324e06512ffc70ff29ffa41902d2940b
+[28/83] RA18.SparseSplitScale cb8e8a830da1bd86bcccdd632860a3f7d935ddcd21892f550b554fce2580da76
+[29/83] RA18.SparseSplitMove 432a42ae7d4afd81cd38a6e75c649d86ade783843827100c08bb789c3f4bc3f6
+[30/83] RA18.SparseSplitRows e172054699df4c0b609219a8e758a221bf7c7200aaf0514ad2cfe4a135138f23
+[31/83] RA18.SparseSplitSelection 07270bd645e3e3a96008ca5ce21fd0e375688e681d598326bccaf86233ef47ef
+[32/83] RA18.SparseSplit 66385ec4e5fa5a156a9c0fc2fbd14451636911636845527b2c6614df2a19cec1
+[33/83] RA18.SparseSplitCount 521eac6e4cbfc426d1b0949018527022031a5dbfb8da4b3e236a9c786c6cc883
+[34/83] RA18.SparseBoundary 6dbacff6aa740e13a47c0c4750e8933dd1aa9dad6f2da173bf17d76a776c0e0a
+[35/83] RA18.SparseBoundaryCut 1ea6a869df6c24f9f7e9be583d99c19acf2b98c432669e5b3e3e3935da3ee3bb
+[36/83] RA18.SparseBoundaryDrop af4335825c6eeb1383a377386dbbe4e90f901ab4250b1a6fa5be251a53694777
+[37/83] RA18.SparseBoundaryCompact e214c01df5168b9a40ec377425a7dc000d56e7f9656a05e27c13c4b824a5ea18
+[38/83] RA18.SparseMinimumData 3a1454c7e29a9d4d9bfce0629ace265ccb9261a2c52bcec41ccf68eddf67666c
+[39/83] RA18.SparseMinimum 485286bba140b89497102332cfbda75f23a82cadc47845b0952deefa817b68ab
+[40/83] RA18.SparseContacts 523d96ad84a7b13020ca0ab8b0394efa30709ecfa7ca7519625a4044c4c6d896
+[41/83] RA18.ContactSpan 3fa8c59cd1743a82f7b81c42390756b8db265d69b4c1e12685e61fb2501839ad
+[42/83] RA18.ComplementSpace ca5897cd55df386efd0790883b1615b47ef5d52f16461f3f7bb29d39f03903d3
+[43/83] RA18.ComplementIdentity fd0d63b138b2dd8df388eca0dfc4c6b228352a2ba625b4404824aa3c791e86b3
+[44/83] RA18.ComplementContact 4e95f8074f77ba418bf3eb928420b847e9811bf6b8a6fa1b81e028dbccab5243
+[45/83] RA18.ComplementRank f17bc96e44553748f60a807b87ab4d288016e35aeb3ec6d9bede044245f44eff
+[46/83] RA18.ComplementBalance 95e568fbd44d43e36a49fc3a5ed296e033e193a6f4c467d6d040bd324e362324
+[47/83] RA18.ComplementEnds c3623e0e755e68d5f5f021789692b70c7ec1d584e7d50caa3c0268cde6c52e69
+[48/83] RA18.ContactMenu 117695efa21e4a01465b6d6433914c44ae4aa4655738c85a3c11f98545e3e1d6
+[49/83] RA18.StrictAlternative c6ed6135461911d1c11ab8e178acc683dbc676e1dafc10f69b24e87795a714a4
+[50/83] RA18.TightMin 65ac1018e667f9b5703bc17115ff233475732007027470b8eb836e0926a94b31
+[51/83] RA18.UnitRows 68f35ff30ff742dc7944245b832e92d142e481fb272b4c0f4b5d77683ad05a1d
+[52/83] RA18.SparseCliqueEnergy 0aab6942b583815768e66d671885b45b617d6165f78f9284fc10413cf3080478
+[53/83] RA18.SparseCliquePair e688b7b343dcf2385ebb3918774e3dbd9ef0ff0f290613fb7e0e527b5f02278a
+[54/83] RA18.SparseCliqueSigns ea5b5c2b058ea2cf9a92e70ff67304d27b787f14b30af8cc3018b8a7553d1804
+[55/83] RA18.SparseCliqueBound b8ea72d2303db8c9c87f9c3034141c9e886385f7ecda1d6633b90a803520e63c
+[56/83] RA18.SparseCliqueNormalize 7beb5aa2bec5c4540b9677da0b9858760e0a70150d3496faf00fdfebeaebe110
+[57/83] RA18.SparseClique 28db6c8963202781072a964f2b811fc39eaa1334b90e5c2eccdd2a4f178f65cf
+[58/83] RA18.SparseCliqueExchange e9337428c568ec6942f44f82aab795a99a7821ba30fdcfa88f2e5a18a4e5b2ae
+[59/83] RA18.CliqueComplement f1662f71a3cdf7d5c52fd30d8aed32d41ceca33c310b69a30c328dd6e04fc68a
+[60/83] RA18.UnitModel 776141c2ab8bc3e92e92ab3748da7f02f56ce8fda88d8cc401ce0a8359b87b7f
+[61/83] RA18.UnitPair bad8ca8811a3074294fbbbfb6cd12fd892949613116244f721351b0c621b3e7f
+[62/83] RA18.JointDrift 7a599abf5e6a2e19687c503eea32720de84f72f24505d39499a2507a90ca0fae
+[63/83] RA18.ContactAlternative 1ad2ae1b752645d3f5c5ecbc238a7c853af1dd05588a1da0befe56b99256fbce
+[64/83] RA18.JointRate a1dac0fa19b5768f578bc0fd97c8b8e33d3de328f392ccad70ec41635e622d43
+[65/83] RA18.JointPrices 54eca57fae7b6fa9019379c6eebbfb9ef3d4bb7abcf0e145719c433cd788711c
+[66/83] RA18.JointFrame 90d33e8858ffefb758936534f4924b71adfdb1ef89ab068a7797256a326ed114
+[67/83] RA18.LinkRow 957dbc25befda3f37ff97310260313af9b6a1e1453464157aa3bfc4d295efd4b
+[68/83] RA18.LinkContact d2a72c4b685631c2ea2c10953e8f527beac288d334a571079a692ed101159064
+[69/83] RA18.LinkTangent 0558611bc5e4295dd69b31b7c1a5a7b4a769761f1d1e9d659597c3f88ffdb0cb
+[70/83] RA18.LinkLabels 20565657c77084fe7719710e77905cc045d0477539399dee7226b64bf9733794
+[71/83] RA18.LinkCount e0a4845bf13ef707395c3a59a48e243564984a4d7af757e25145cc3c1939f935
+[72/83] RA18.LinkSphere 69fe44139900d35d538f81f09b5db650a334efaa7e857665779447aeb6180345
+[73/83] RA18.LinkMenu e852b614152f05a77e635e0b584ad7d5e98979b592617a9d06030c46ad70f582
+[74/83] RA18.LinkSeparation 7ec3e9788fba4e2187c843bffb1f1fb759224ac4116f87e10d8b09cc8e186948
+[75/83] RA18.LinkFinite bf08a8f98fb6e89195415745d68278f3eaf89fcc41879ebf17aa4423e3342e56
+[76/83] RA18.JointLocal b34db99e4ac3cfad9b504903d2073687d0a28796f223ee8cadbcf891ce8bab4f
+[77/83] RA18.ContactDrift a4ebab7383488e8f6bc8d00ed9e83b78c68e6a845f77b2a4a33b835b53e4ebe8
+[78/83] RA18.ContactRead 5a61df5e3550b738fab967c8bc0d4c6039b9c62de4615f6e680e13f1f5263802
+[79/83] RA18.SparseIndexForm 6f593d3e876051b8ddd4ab76381c5e7ec5393d1600d83aaa2fb367c51bb057b0
+[80/83] RA18.SparseIndexThree 48cdcd4c1b0c59e286f8ed9e1a2d24a6d0ae70d377f1ae87171b6389c4c71856
+[81/83] RA18.SparseIndexSide 7c516b14dd5b5d57745d890c32da00f9124f677a45d55d0ad7894d7bb6928dcd
+[82/83] RA18.TripleTests b695526a348ea09446093ff05660f74d7da414130dc266509c82670a34c07751
+[83/83] RA18 5bc3a21239cc3fc4bb6f71bbd55e4391e43157a4678a3481ab41d04b982c4cd6
 Compiled using --trust=0 -j1 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false
 'RA18.valid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RA18.basic_product' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -150,6 +171,40 @@ Compiled using --trust=0 -j1 -DwarningAsError=true -DautoImplicit=false -Drelaxe
 'RA18.Weight.unit_three_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RA18.Weight.paired_units' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RA18.Weight.three_iff_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Minimum.move_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Minimum.no_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Minimum.read_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Minimum.read_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Minimum.label_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.nonneg_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Joint.no_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Joint.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Joint.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Joint.Certificate.parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Joint.Certificate.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Joint.Certificate.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Joint.Certificate.by_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Joint.Certificate.price_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Link.price_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Link.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Link.detected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Link.tangent_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Link.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Link.two_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Link.same_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Link.finite_misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Link.hits_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Link.hits_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Link.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Link.weak_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Link.strict_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Link.zero_menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Link.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Link.rank_three_menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Side.positive_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.Side.complement_inertia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.extremal_tested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RA18.Weight.three_iff_tested' depends on axioms: [propext, Classical.choice, Quot.sound]
 MODULE RA18.Model
 MODULE RA18.Polar
 MODULE StructureCompetition.Basic
@@ -211,6 +266,27 @@ MODULE RA18.SparseCliqueExchange
 MODULE RA18.CliqueComplement
 MODULE RA18.UnitModel
 MODULE RA18.UnitPair
+MODULE RA18.JointDrift
+MODULE RA18.ContactAlternative
+MODULE RA18.JointRate
+MODULE RA18.JointPrices
+MODULE RA18.JointFrame
+MODULE RA18.LinkRow
+MODULE RA18.LinkContact
+MODULE RA18.LinkTangent
+MODULE RA18.LinkLabels
+MODULE RA18.LinkCount
+MODULE RA18.LinkSphere
+MODULE RA18.LinkMenu
+MODULE RA18.LinkSeparation
+MODULE RA18.LinkFinite
+MODULE RA18.JointLocal
+MODULE RA18.ContactDrift
+MODULE RA18.ContactRead
+MODULE RA18.SparseIndexForm
+MODULE RA18.SparseIndexThree
+MODULE RA18.SparseIndexSide
+MODULE RA18.TripleTests
 MODULE RA18
 PROOF RA18.basic_product -> RA18.one_direction
 PROOF RA18.basic_product -> RA18.Prices.simultaneous
@@ -348,7 +424,42 @@ PROOF RA18.Weight.three_iff_pair -> RA18.Weight.minimum_exists
 PROOF RA18.Weight.three_iff_pair -> RA18.Weight.triple_reduction
 PROOF RA18.Weight.three_iff_pair -> RA18.Weight.multiple_exchange
 PROOF RA18.Weight.three_iff_pair -> RA18.Weight.missing_extension
-PASS 62 modules, 1014 declarations, 822 theorem constants
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.paired_units
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.extremal_tested
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.Minimum.read_all
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.Minimum.no_drift
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.Minimum.move_support
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.drift_translate
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.contact_spans
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.Minimum.read_prices
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.Joint.certificate
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.Joint.table_prices
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.nonneg_price
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.Joint.no_descent
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.Joint.Certificate.parseval
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.Joint.Certificate.by_label
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.Joint.Certificate.price_total
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.Link.price_cut
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.Link.outside
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.Link.finite_misses
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.Link.orient_inj
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.Link.same_cap
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.Link.two_signs
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.Link.rank_three_menu
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.Link.zero_menu
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.Link.strict_cover
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.Link.weak_cover
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.Link.count
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.Link.hits_le
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.Link.hits_at
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.Link.tangent_restrict
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.Link.detected
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.missing_extension
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.Side.complement_inertia
+PROOF RA18.Weight.three_iff_tested -> RA18.Weight.Side.positive_plane
+PROOF RA18.Weight.three_iff_tested -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF RA18.Weight.three_iff_tested -> StructureCompetition.exists_attaining_menu
+PASS 83 modules, 1168 declarations, 936 theorem constants
 replaying FixedPointTheorems.cubical_sperner_prep
 replaying FixedPointTheorems.cubical_sperner
 replaying FixedPointTheorems.convex_homeos
@@ -366,6 +477,7 @@ replaying RA18.Vertices
 replaying RA18.UnitRows
 replaying RA18.UnitPair
 replaying RA18.UnitModel
+replaying RA18.TripleTests
 replaying RA18.TightMin
 replaying RA18.StrictAlternative
 replaying RA18.SparseSupport
@@ -380,6 +492,9 @@ replaying RA18.SparseSplit
 replaying RA18.SparseModel
 replaying RA18.SparseMinimumData
 replaying RA18.SparseMinimum
+replaying RA18.SparseIndexThree
+replaying RA18.SparseIndexSide
+replaying RA18.SparseIndexForm
 replaying RA18.SparseEquiv
 replaying RA18.SparseContacts
 replaying RA18.SparseCliqueSigns
@@ -399,10 +514,27 @@ replaying RA18.Prices
 replaying RA18.Polar
 replaying RA18.One
 replaying RA18.Model
+replaying RA18.LinkTangent
+replaying RA18.LinkSphere
+replaying RA18.LinkSeparation
+replaying RA18.LinkRow
+replaying RA18.LinkMenu
+replaying RA18.LinkLabels
+replaying RA18.LinkFinite
+replaying RA18.LinkCount
+replaying RA18.LinkContact
 replaying RA18.LineMenu
+replaying RA18.JointRate
+replaying RA18.JointPrices
+replaying RA18.JointLocal
+replaying RA18.JointFrame
+replaying RA18.JointDrift
 replaying RA18.Dual
 replaying RA18.ContactSpan
+replaying RA18.ContactRead
 replaying RA18.ContactMenu
+replaying RA18.ContactDrift
+replaying RA18.ContactAlternative
 replaying RA18.ComplementSpace
 replaying RA18.ComplementRank
 replaying RA18.ComplementIdentity
@@ -412,5 +544,5 @@ replaying RA18.ComplementBalance
 replaying RA18.Competition
 replaying RA18.CliqueComplement
 replaying RA18 with --fresh
-Verified 62 modules and their proof dependencies.
-End 2026-12-26T19:10:02Z
+Verified 83 modules and their proof dependencies.
+End 2026-12-26T19:47:53Z
