@@ -54,6 +54,9 @@ import RankCompetition.NR01.RefinedDistinct
 import RankCompetition.NR01.TransferCubeSharp
 import RankCompetition.NR01.TransferOddRigidity
 import RankCompetition.TR05.ThreePlanes
+import RankCompetition.NR01.TransferOddPermutation
+import RankCompetition.NR01.TransferDiagonalBound
+import RankCompetition.NR01.TransferArcCycles
 
 /-!
 Research results for the two problem statements. The exact target

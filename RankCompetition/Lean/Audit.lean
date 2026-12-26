@@ -204,6 +204,10 @@ open Lean
 #print axioms RankCompetition.NR01.Transfer.OddPower.product_transfer
 #print axioms RankCompetition.TR05.three_even
 #print axioms RankCompetition.TR05.three_planes
+#print axioms RankCompetition.NR01.Transfer.OddPower.three_perm
+#print axioms RankCompetition.NR01.Transfer.Diagonals.singles_bound
+#print axioms RankCompetition.NR01.Transfer.Diagonals.odd_no_rectangle
+#print axioms RankCompetition.NR01.Transfer.Arc.tight_cycle
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -979,7 +983,18 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.TR05.Group.general_injective,
     ``StructureCompetition.RealProjection.coordinate_iff,
     ``RankCompetition.TR05.Confluence.one_pair,
-    ``RankCompetition.TR05.Pair.infinite_of_test])]
+    ``RankCompetition.TR05.Pair.infinite_of_test]),
+  (``RankCompetition.NR01.Transfer.OddPower.three_perm, [
+    ``RankCompetition.NR01.Transfer.OddPower.two_perm,
+    ``RankCompetition.NR01.Transfer.OddPower.Triple.match_first]),
+  (``RankCompetition.NR01.Transfer.Diagonals.singles_bound, [
+    ``RankCompetition.NR01.Transfer.Diagonals.tight_bound,
+    ``RankCompetition.NR01.Transfer.Diagonals.covered]),
+  (``RankCompetition.NR01.Transfer.Diagonals.odd_no_rectangle, [
+    ``RankCompetition.NR01.Transfer.OddPower.minor_ne]),
+  (``RankCompetition.NR01.Transfer.Arc.tight_cycle, [
+    ``RankCompetition.NR01.Transfer.OddPower.product_transfer,
+    ``RankCompetition.NR01.Transfer.Arc.closing])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
