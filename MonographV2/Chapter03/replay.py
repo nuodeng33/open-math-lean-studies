@@ -75,14 +75,35 @@ def validate_audit(text, counts):
     entries = [json.loads(s[5:]) for s in text.splitlines() if s.startswith("DECL ")]
     require(Counter(d["module"] for d in entries) == Counter(counts), "declaration count")
     require(all(d["module"] in counts for d in entries), "extra module")
-    declared = {x["name"]: set(x["axioms"]) for x in entries}
-    require(len(declared) == len(entries), "duplicate declaration")
+    named = Counter(x["name"] for x in entries)
+    require(len({(x["module"], x["name"]) for x in entries}) == len(entries),
+            "duplicate declaration in one module")
+    # Some imports synthesize an equation theorem for a common definition
+    # independently. Only unnamed source locations on these rows may recur.
+    repeated = {n for n,c in named.items() if c > 1}
+    for d in entries:
+        if d["name"] in repeated:
+            require(d["module"].startswith("FirstRank.") and d["theorem"] is True
+                    and "line" in d and d["line"] is None and d["axioms"] == ["propext"]
+                    and re.fullmatch(r"MultiplicationBudget\.BReflection\.FirstRank\.row(?:[0-9]|1[0-3])\.eq_1",
+                                     d["name"]), "conflicting declaration")
+    declared = [(x["name"], sorted(x["axioms"])) for x in entries]
     lines = re.findall(r"^'(.+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",
                        text, re.M)
-    printed = {name: {a.strip() for a in axioms.split(",") if a.strip()} for name, axioms in lines}
-    require(len(lines) == len(entries) and printed == declared, "incomplete axiom report")
-    require(all(v <= ALLOWED for v in printed.values()), "unexpected axiom")
-    return {x["name"]: (x["module"], set(x["axioms"])) for x in entries if x["theorem"]}
+    printed = [(name, sorted(a.strip() for a in axioms.split(",") if a.strip())) for name, axioms in lines]
+    require(printed == declared, "incomplete or misordered axiom report")
+    require(all(set(v) <= ALLOWED and len(set(v)) == len(v) for _,v in printed), "unexpected axiom")
+    # Shared generated names are never eligible as named claims.
+    return {x["name"]: (x["module"], set(x["axioms"])) for x in entries
+            if x["theorem"] and x["name"] not in repeated}
+
+
+def spells_claim(text, name):
+    # A namespace prefix may be supplied by the surrounding section.
+    parts = name.split(".")
+    suffixes = {".".join(parts[i:]) for i in range(len(parts))}
+    return any(label in suffixes for label in
+               re.findall(r"\b(?:lemma|theorem)\s+([^\s(:]+)(?=\s|\(|:)", text))
 
 
 def validate_kernel(text, modules):
@@ -354,9 +375,7 @@ def inspect(repo):
     require(sum(audited.values()) == data["declarations"], "declaration total")
     for name, info in data["claims"].items():
         require(theorems.get(name) == (info["module"], set(info["axioms"])), name)
-        label = re.escape(name.split(".")[-1])
-        require(re.search(r"\b(?:lemma|theorem)\s+"+label+r"(?:\s|\(|:)", sources[info["module"]]),
-                name + " source")
+        require(spells_claim(sources[info["module"]], name), name + " source")
     require(len(data["claims"]) > 0, "empty theorem map")
     if "baseline265" in data:
         table = repo / "MonographV2/TransferIndex/Evidence/Index.json"

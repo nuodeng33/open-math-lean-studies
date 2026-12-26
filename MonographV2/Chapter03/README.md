@@ -24,6 +24,10 @@ The [two-direction degree theorem](Lean/PencilTwist/Conclude.lean) proves that t
 | [Local length](Lean/SixthPacketLength.lean) | The two quadratic initial forms force the cube of the maximal ideal to vanish in the stipulated special fiber. Four coefficients suffice, including for a nonreduced algebra. [Adic lifting](Lean/SixthPacketLift.lean) preserves the four generators. Four distinct maps out of the resulting [generic algebra](Lean/SixthPacketExhaustion.lean) exhaust all its field-valued points. |
 | [Quadratic displacement](Lean/SecondOriginalValuation.lean) | Assuming the exceptional scale bounds of Section 3.7, the coefficient J + 5bf has the same absolute value as f. Adding 5b times the first row to the third gives &#124;u&#124; ≤ 1 and &#124;xs&#124; ≤ &#124;f&#124;. |
 | [Original samples](Lean/OrderedSample.lean) | The two centered slot pairs give the listed division coefficients, the errors −2 and 3 and the regular Jacobian residues 99 and 50 modulo 101. The unrestricted image contains an open set on which both errors are nonzero for every inverse. The implication for d(6) assumes an odd ordered degree. |
+| [First reflection](Lean/FirstRank/Physical.lean) | The fifteen original odd outputs give the full homogeneous kernel system. The [smaller](Lean/FirstRank/MiddleRank.lean) and [constant](Lean/FirstRank/LastRank.lean) charts have a nontrivial polynomial relation on their sixteen parameters. |
+| [Largest kernel chart](Lean/FirstRank/WideRank.lean) | Adjoin an independent scalar and retain thirteen slice differences and three free readouts. A valuation subring missing any one of the independent targets would give a nonzero projective solution to the three homogeneous forms. |
+| [Macaulay matrix](Lean/FirstRank/Macaulay.lean) | All 619 degree-29 multiples in 465 monomials are checked including their integer coefficients. A left inverse modulo 101 lifts to injectivity in characteristic zero. The [degree-seven](Lean/FirstRank/Residual7.lean), [degree-eleven](Lean/FirstRank/Residual11.lean) and [degree-thirteen](Lean/FirstRank/Residual13.lean) equations come from the physical rows. |
+| [Division by the first parameter](Lean/FirstRank/DVR.lean) | Over the sixteen independent fixed labels, the true odd coordinates of a finite fixed center are all divisible by the parameter in the given discrete valuation ring. |
 | [Constant chart 18](Lean/SecondFiniteConstantChart18.lean) | At this chart normalization, the pivot equations permit coordinate recovery. With the additional residual constraint, the original label family cannot be algebraically independent. |
 | [Projection](Lean/SecondFiniteLostProjection.lean) | For both Boolean choices of each mask the lift recovers the full labels, their masked values and the fields used in the reduction. |
 | [Projected rows](Lean/SecondFiniteLostProjectionRows.lean) | Evaluation agrees when the cut coordinates are removed or the appropriate projected row is used. |
@@ -35,15 +39,19 @@ Each local result keeps its chart hypotheses explicit. The exact finite-field id
 
 An additional 26 source files in this closure come from [Finite](../Finite). Their exact object and source hashes are checked in both packages.
 
-The [manifest](Evidence/manifest.json) names 147 endpoints and links 279 project modules to their import graphs, source hashes and object hashes. The [declaration audits](Evidence/Audits) check 13,760 declarations across 205 modules from this chapter and its finite systems and 4 shared evaluators from [Shift](../Shift). Dependencies on axioms are confined to `propext`, `Classical.choice` and `Quot.sound`.
+The [manifest](Evidence/manifest.json) names 239 endpoints and links 325 project modules to their import graphs, source hashes and object hashes. The [declaration audits](Evidence/Audits) check 14,681 module entries across 251 modules from this chapter and its finite systems and 4 shared evaluators from [Shift](../Shift). Dependencies on axioms are confined to `propext`, `Classical.choice` and `Quot.sound`.
 
-The [independent replay transcripts](Evidence/Kernels) cover 133 modules. Earlier records cover 12 modules with [prior transcripts](Evidence/Prior), 4 checked Shift modules, 60 earlier project modules and 70 shared library modules. The receipts identify exact sources and objects. The optional clean rebuild checks the entire closure independently.
+The [first reflection log](Evidence/Audits/FirstDVRPlain.txt) includes 101 entries for fourteen automatically generated row equations. Different importing modules can generate the same name. Each occurrence must match a separate axiom printout. Such repeated names are ineligible as named endpoints.
+
+The [independent replay transcripts](Evidence/Kernels) cover 178 modules. Earlier records cover 12 modules with [prior transcripts](Evidence/Prior), 4 checked Shift modules, 61 earlier project modules and 70 shared library modules. The receipts identify exact sources and objects. The optional clean rebuild checks the entire closure independently.
 
 The 26 modules linked from [Finite](../Finite) retain their checked sources and objects. Their audit and replay transcripts are included here to document the full dependency chain. These cases contribute no additional completed systems.
 
-8 modules use the [sequential driver](Evidence/ExactReplayGroup.lean). For each named object it verifies the resolved path and calls LeanChecker.replayFromImports. A group is accepted only when all two to four checks pass and their ordered transcript matches.
+34 internal modules use [dependency-ordered kernel replay](Evidence/GraphReplay.lean). The initial environment at trust zero imports only external dependencies. Each named object is matched by path, checked for single-file serialization, and replayed through Lean.Kernel.Environment.replay before any of its dependents. The driver rejects a target hidden in an external dependency.
 
-12 modules use [the single-module driver](Evidence/ExactReplay.lean). It checks the resolved object path before invoking LeanChecker.replayFromImports. The remaining 113 replays use the leanchecker executable with its verbose flag.
+11 modules use the [sequential driver](Evidence/ExactReplayGroup.lean). For each named object it verifies the resolved path and calls LeanChecker.replayFromImports. A group is accepted only when all two to four checks pass and their ordered transcript matches.
+
+19 modules use [the single-module driver](Evidence/ExactReplay.lean). It checks the resolved object path before invoking LeanChecker.replayFromImports. The remaining 114 replays use the leanchecker executable with its verbose flag.
 
 Run these commands from the repository root with Python 3.10 or later. The first two require only the standard library.
 

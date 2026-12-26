@@ -39,7 +39,8 @@
     "FirstBoundary019",
     "NW019S.Original",
     "BReflection.DenseBridge",
-    "FirstEliminant019"
+    "FirstEliminant019",
+    "FirstRank.DVR"
   ],
   "claims": {
     "MF25.ReflectionSixthPacket.RatJet.secondIdealCheck_preserve": {
@@ -1210,6 +1211,730 @@
     },
     "MultiplicationBudget.BReflection.TransferWide.System019.Cut.minors_iff": {
       "module": "FirstEliminant019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.fixed_mem": {
+      "module": "FirstRank.Point",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.fixed_source": {
+      "module": "FirstRank.Point",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.wide_q": {
+      "module": "FirstRank.WidePivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.wide_rho": {
+      "module": "FirstRank.WidePivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.wide_h": {
+      "module": "FirstRank.WidePivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.wide_t": {
+      "module": "FirstRank.WidePivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.wide_j": {
+      "module": "FirstRank.WidePivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.wide_b": {
+      "module": "FirstRank.WidePivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.wide_r": {
+      "module": "FirstRank.WidePivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.wide_s": {
+      "module": "FirstRank.WidePivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.wide_g": {
+      "module": "FirstRank.WidePivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.wide_w": {
+      "module": "FirstRank.WidePivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.wide_x": {
+      "module": "FirstRank.WidePivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.slice_g": {
+      "module": "FirstRank.Sliced",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.extended": {
+      "module": "FirstRank.Cut",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.scale_triple": {
+      "module": "FirstRank.Cut",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.cut": {
+      "module": "FirstRank.Cut",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.wide_mem": {
+      "module": "FirstRank.WideMem",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.Kernel.rescale": {
+      "module": "FirstRank.Weighted",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.parameters_bounded": {
+      "module": "FirstRank.ParamBound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.scaled_slot12": {
+      "module": "FirstRank.ParamScale",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.parameters_scaled": {
+      "module": "FirstRank.Parameters",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.Kernel.map": {
+      "module": "FirstRank.LiftPoint",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.boundary_sliced": {
+      "module": "FirstRank.Specialize",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.integral_kernel": {
+      "module": "FirstRank.Specialize",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.left_check": {
+      "module": "FirstRank.Packing",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.digit_linear": {
+      "module": "FirstRank.Packing",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.combine_eq": {
+      "module": "FirstRank.Packing",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.matrix_vanish": {
+      "module": "FirstRank.Rows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.matrix_mod": {
+      "module": "FirstRank.Rows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.homogeneous_basis": {
+      "module": "FirstRank.Forms",
+      "axioms": []
+    },
+    "MultiplicationBudget.BReflection.FirstRank.checked_terms": {
+      "module": "FirstRank.Forms",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.residual7": {
+      "module": "FirstRank.Residual7",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.residual11": {
+      "module": "FirstRank.Residual11",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.residual13": {
+      "module": "FirstRank.Residual13",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.strings_small": {
+      "module": "FirstRank.Words",
+      "axioms": [
+        "propext",
+        "Classical.choice"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.strings_eq": {
+      "module": "FirstRank.Words",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.test000_pass": {
+      "module": "FirstRank.Rows0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.test075_pass": {
+      "module": "FirstRank.Rows1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.test150_pass": {
+      "module": "FirstRank.Rows2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.test225_pass": {
+      "module": "FirstRank.Rows3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.test300_pass": {
+      "module": "FirstRank.Rows4",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.test375_pass": {
+      "module": "FirstRank.Rows5",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.test450_pass": {
+      "module": "FirstRank.Rows6",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionRank.lift_left_inverse": {
+      "module": "FirstRank.Lift",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionRank.lift_injective": {
+      "module": "FirstRank.Lift",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionRank.macaulay_obstruction_mod101": {
+      "module": "FirstRank.Lift",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.modular_left_inverse": {
+      "module": "FirstRank.Macaulay",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.full_column_rank": {
+      "module": "FirstRank.Macaulay",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.no_slice_zero": {
+      "module": "FirstRank.Macaulay",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.bounded_triple": {
+      "module": "FirstRank.WideRank",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.wide_impossible": {
+      "module": "FirstRank.WideRank",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.middle_w": {
+      "module": "FirstRank.MiddlePivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.middle_rho": {
+      "module": "FirstRank.MiddlePivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.middle_p": {
+      "module": "FirstRank.MiddlePivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.middle_q": {
+      "module": "FirstRank.MiddlePivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.middle_t": {
+      "module": "FirstRank.MiddlePivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.middle_j": {
+      "module": "FirstRank.MiddlePivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.middle_N": {
+      "module": "FirstRank.MiddlePivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.middle_o": {
+      "module": "FirstRank.MiddlePivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.middle_h": {
+      "module": "FirstRank.MiddlePivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.middle_r": {
+      "module": "FirstRank.MiddlePivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.middle_x": {
+      "module": "FirstRank.MiddlePivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.middle_s": {
+      "module": "FirstRank.MiddlePivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.middle_mem": {
+      "module": "FirstRank.MiddleMem",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.middle_restrict": {
+      "module": "FirstRank.MiddleRank",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.middle_impossible": {
+      "module": "FirstRank.MiddleRank",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.last_w": {
+      "module": "FirstRank.LastPivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.last_o": {
+      "module": "FirstRank.LastPivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.last_s": {
+      "module": "FirstRank.LastPivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.last_rho": {
+      "module": "FirstRank.LastPivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.last_a": {
+      "module": "FirstRank.LastPivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.last_q": {
+      "module": "FirstRank.LastPivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.last_r": {
+      "module": "FirstRank.LastPivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.last_b": {
+      "module": "FirstRank.LastPivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.last_j": {
+      "module": "FirstRank.LastPivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.last_h": {
+      "module": "FirstRank.LastPivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.last_x": {
+      "module": "FirstRank.LastPivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.last_mem": {
+      "module": "FirstRank.LastMem",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.last_impossible": {
+      "module": "FirstRank.LastRank",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.last_restrict": {
+      "module": "FirstRank.LastRank",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.zero_j": {
+      "module": "FirstRank.ZeroPivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.zero_x": {
+      "module": "FirstRank.ZeroPivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.zero_h": {
+      "module": "FirstRank.ZeroPivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.zero_w": {
+      "module": "FirstRank.ZeroPivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.zero_rho": {
+      "module": "FirstRank.ZeroPivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.zero_o": {
+      "module": "FirstRank.ZeroPivots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.Kernel.scale": {
+      "module": "FirstRank.Projective",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.physical_kernel": {
+      "module": "FirstRank.Physical",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.kernel_trivial": {
+      "module": "FirstRank.Core",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.original_G_normal_rank": {
+      "module": "FirstRank.Core",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.FirstRank.first_rank_dvr_division": {
+      "module": "FirstRank.DVR",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -6000,6 +6725,865 @@
         "FirstBoundary019": "03a0a9ce7f6960ccd2a0110aedff78e98d179a35824705e11a9ad56da51f2435",
         "FirstReduce019": "2b09a4c6c5c0a42895850f94b5d4f5e7af4dfcb7235cb17b009ab5aa00e39ecf"
       }
+    },
+    "FirstRank.Point": {
+      "source": "f25256298a77f460471756f82ee529de5f93241635e527ed2e0711f2e6f33348",
+      "root": "here",
+      "compiled_source": "f25256298a77f460471756f82ee529de5f93241635e527ed2e0711f2e6f33348",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "95d6e4bc69b013267c59ee737e726e9f36584327da8390380170a9ddb0335b84",
+      "imports": [
+        "PencilTwist.Upper",
+        "StagesB.Scale",
+        "Mathlib.Tactic.FinCases"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.fixed_source' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.fixed_mem' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "d275c8dee5402fc612e6d767335adb77162838a8cf4d40d62f51e78406b7fcfb",
+      "imports_checked": {
+        "PencilTwist.Upper": "c453d1cc981365d50b293d1b44961ae0b2f7c7e69048cbedc556527087364efa",
+        "StagesB.Scale": "7dafdea406a4d45a32446d041867fa74e32beab1e43ad4734b937a8d96f89d3a"
+      }
+    },
+    "FirstRank.WidePivots": {
+      "source": "84a80fead8512e1fec46eb9e98919579564f5b99397e1dab2292f7ddee32638f",
+      "root": "here",
+      "compiled_source": "84a80fead8512e1fec46eb9e98919579564f5b99397e1dab2292f7ddee32638f",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "0f1532a55f354f6b953848638daafd8d441c07b1fca7723e67bf4622813efa00",
+      "imports": [
+        "FirstRank.Point",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.wide_h' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.wide_j' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.wide_w' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.wide_x' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.wide_q' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.wide_b' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.wide_r' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.wide_s' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.wide_t' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.wide_g' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.wide_rho' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "20f578227b44a9612ba32a861453993eb9af3147d0d3cac49c2edf661ed1319b",
+      "imports_checked": {
+        "FirstRank.Point": "95d6e4bc69b013267c59ee737e726e9f36584327da8390380170a9ddb0335b84"
+      }
+    },
+    "FirstRank.Sliced": {
+      "source": "ef7db853c8b903950299693ae7944d902fe02f0a0709fa05b559c9542c1af3d1",
+      "root": "here",
+      "compiled_source": "ef7db853c8b903950299693ae7944d902fe02f0a0709fa05b559c9542c1af3d1",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "214e2863073a28c9b3ce649e337a3d9b782d2570933cdc70c004cdd29b47115e",
+      "imports": [
+        "FirstRank.WidePivots"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.slice_g' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "3cb0db18fdbf441cf71a34976a46d71bb95abcae00ad3ca0d3e99eae6798fb56",
+      "imports_checked": {
+        "FirstRank.WidePivots": "0f1532a55f354f6b953848638daafd8d441c07b1fca7723e67bf4622813efa00"
+      }
+    },
+    "FirstRank.Cut": {
+      "source": "af1c4613fae0ad95ea83ffb6ef15551d3708751437764f9aaf121f769e80e365",
+      "root": "here",
+      "compiled_source": "af1c4613fae0ad95ea83ffb6ef15551d3708751437764f9aaf121f769e80e365",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "981c4bd70b453d9b01db3cea00154f40d8da6d0210d06ad9578f0d6d8d7db954",
+      "imports": [
+        "QuarterRankGeometry",
+        "Mathlib.RingTheory.Valuation.LocalSubring",
+        "Mathlib.FieldTheory.RatFunc.AsPolynomial"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.cut' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.extended' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.scale_triple' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "491bdb0328d6fb0bc1d3f431839afc187d0560f5546058af4779c0b377da40e9",
+      "imports_checked": {
+        "QuarterRankGeometry": "0792fa22fd4e7d80cd4f40450960b77e953ff98b5645ed562f5713fd5b347586"
+      }
+    },
+    "FirstRank.WideMem": {
+      "source": "9f8fc0ca0265170c741e3bc108b45c66aa7f32335254dc6d2a6fc214fda516ad",
+      "root": "here",
+      "compiled_source": "9f8fc0ca0265170c741e3bc108b45c66aa7f32335254dc6d2a6fc214fda516ad",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "2c7a9a40d6a95b4c37a1edde7c8e9bd5b304f2d5a38075e1de4720363e6cf265",
+      "imports": [
+        "FirstRank.WidePivots",
+        "FirstRank.Cut"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.wide_mem' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "390aa48e2c4e05b9a13303afaf11f0bfe09d5e1556640f4ada1542105bf48b60",
+      "imports_checked": {
+        "FirstRank.WidePivots": "0f1532a55f354f6b953848638daafd8d441c07b1fca7723e67bf4622813efa00",
+        "FirstRank.Cut": "981c4bd70b453d9b01db3cea00154f40d8da6d0210d06ad9578f0d6d8d7db954"
+      }
+    },
+    "FirstRank.Weighted": {
+      "source": "9229d8e4c46f38b8026d394f92a3c7d3b80d072f0bc9010e5b8a7630c18d1e9c",
+      "root": "here",
+      "compiled_source": "9229d8e4c46f38b8026d394f92a3c7d3b80d072f0bc9010e5b8a7630c18d1e9c",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "8c29c6be720cf3bce921d4f53a30a23eef1e1be815962cebd510908054df913a",
+      "imports": [
+        "FirstRank.Point"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.Kernel.rescale' depends on axioms: [propext, Quot.sound]\n",
+      "elaboration": "5d0a461dd4f4b5aaabc157d20e2a542473d4aa43b9aa463f4b69118773bd7211",
+      "imports_checked": {
+        "FirstRank.Point": "95d6e4bc69b013267c59ee737e726e9f36584327da8390380170a9ddb0335b84"
+      }
+    },
+    "FirstRank.ParamDefs": {
+      "source": "fc0ec8ba7856cb02df1cd3ef56fa0215e79d31c8190f241fbf6279f178361f12",
+      "root": "here",
+      "compiled_source": "fc0ec8ba7856cb02df1cd3ef56fa0215e79d31c8190f241fbf6279f178361f12",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "44fc32e379a4b3a305fe3d7f693a72a588ee39150d3aae213bb593638601e378",
+      "imports": [
+        "FirstRank.Sliced",
+        "FirstRank.WideMem",
+        "FirstRank.Weighted"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstRank.Sliced": "214e2863073a28c9b3ce649e337a3d9b782d2570933cdc70c004cdd29b47115e",
+        "FirstRank.WideMem": "2c7a9a40d6a95b4c37a1edde7c8e9bd5b304f2d5a38075e1de4720363e6cf265",
+        "FirstRank.Weighted": "8c29c6be720cf3bce921d4f53a30a23eef1e1be815962cebd510908054df913a"
+      }
+    },
+    "FirstRank.ParamBound": {
+      "source": "f1b798f81cf6dd3e8c7419ad8c0bd306b2d697c0858b2e3beb7a7bfb86afbf29",
+      "root": "here",
+      "compiled_source": "f1b798f81cf6dd3e8c7419ad8c0bd306b2d697c0858b2e3beb7a7bfb86afbf29",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "8f15f96a33835cf7cdf8939bac422884d6642b8b80bdb540ffb04f4569f74515",
+      "imports": [
+        "FirstRank.ParamDefs"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.parameters_bounded' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "421ffeff4d49ca04da29d133c172ca480aee8a31888ff8868a357cca579268f5",
+      "imports_checked": {
+        "FirstRank.ParamDefs": "44fc32e379a4b3a305fe3d7f693a72a588ee39150d3aae213bb593638601e378"
+      }
+    },
+    "FirstRank.ParamScale": {
+      "source": "46559fc5f07ec08ad5c97d16701d2a41f46b10aa1e60a935376c6adca6992d63",
+      "root": "here",
+      "compiled_source": "46559fc5f07ec08ad5c97d16701d2a41f46b10aa1e60a935376c6adca6992d63",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "370d56ad001af3fe6c93bc4f3e2777e2b2594c882b18788c29bf532241550720",
+      "imports": [
+        "FirstRank.ParamDefs"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.scaled_slot12' depends on axioms: [propext, Quot.sound]\n",
+      "elaboration": "65eaa5c2ff41e3d672e455327445c4b1f0158d3fc1654e2c53f9c25ee8cad033",
+      "imports_checked": {
+        "FirstRank.ParamDefs": "44fc32e379a4b3a305fe3d7f693a72a588ee39150d3aae213bb593638601e378"
+      }
+    },
+    "FirstRank.Parameters": {
+      "source": "9a86662c06a4d12c6af0216b169e3afceab36cc8b584850940e79cbb8580cf8e",
+      "root": "here",
+      "compiled_source": "9a86662c06a4d12c6af0216b169e3afceab36cc8b584850940e79cbb8580cf8e",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "54fa8146015a9fbdc15e716d8d005696625ec12edc20aaee98bad8b7662bdf9d",
+      "imports": [
+        "FirstRank.ParamBound",
+        "FirstRank.ParamScale"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.parameters_bounded' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.parameters_scaled' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "b302127bb1c474de612c0de8963d9c9299b0bd71d1eed24c571fb94cc7047440",
+      "imports_checked": {
+        "FirstRank.ParamBound": "8f15f96a33835cf7cdf8939bac422884d6642b8b80bdb540ffb04f4569f74515",
+        "FirstRank.ParamScale": "370d56ad001af3fe6c93bc4f3e2777e2b2594c882b18788c29bf532241550720"
+      }
+    },
+    "FirstRank.LiftPoint": {
+      "source": "e5e06345d1fc003afffe12432f7cb525d86b051a20e64171ef4799ec9b4d9e6f",
+      "root": "here",
+      "compiled_source": "e5e06345d1fc003afffe12432f7cb525d86b051a20e64171ef4799ec9b4d9e6f",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "f8e014d3964b172cb0e000f27d5eca9b218dbcc0918bedb8ee96bfe58a94fcd1",
+      "imports": [
+        "FirstRank.Point"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.Kernel.map' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "db63494fd35d1426bf8b58d92c9490c647913da27a8eb5025f113047fabd4f62",
+      "imports_checked": {
+        "FirstRank.Point": "95d6e4bc69b013267c59ee737e726e9f36584327da8390380170a9ddb0335b84"
+      }
+    },
+    "FirstRank.Specialize": {
+      "source": "bcccb6a77121a50bc0c09df83b92221fcfa7bf3c0bd68d09a2f895a5d931e920",
+      "root": "here",
+      "compiled_source": "bcccb6a77121a50bc0c09df83b92221fcfa7bf3c0bd68d09a2f895a5d931e920",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "bbf4e347ca298b51aee382293a331e1370dca0866830f6a0f85d802f049c2f17",
+      "imports": [
+        "FirstRank.Parameters",
+        "FirstRank.LiftPoint"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.integral_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.boundary_sliced' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "ea00be449f3330654cb7c46d7831b6f8eaffab5a9e8bd42ea1f995d33fed0575",
+      "imports_checked": {
+        "FirstRank.Parameters": "54fa8146015a9fbdc15e716d8d005696625ec12edc20aaee98bad8b7662bdf9d",
+        "FirstRank.LiftPoint": "f8e014d3964b172cb0e000f27d5eca9b218dbcc0918bedb8ee96bfe58a94fcd1"
+      }
+    },
+    "FirstRank.Packing": {
+      "source": "22dade4696d1b3860e4b188087de4f779ff7a5269de3561f20167e6208eb0205",
+      "root": "here",
+      "compiled_source": "22dade4696d1b3860e4b188087de4f779ff7a5269de3561f20167e6208eb0205",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "b4394680bbfad362dae865e4074c70bcd9513b46c53c14212e5820f8c67991d0",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Algebra.Field.ZMod",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.Tactic.Ring"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.digit_linear' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.combine_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.left_check' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "6b384726ffc1de1ac1366980a4dc4f45608e01d6b23c2791e1ff579747a9edac",
+      "imports_checked": {}
+    },
+    "FirstRank.Rows": {
+      "source": "02fe08c244cd0b88894428c67fa2e08fce6ea3a1e5ea574739850505f6bb9b0f",
+      "root": "here",
+      "compiled_source": "02fe08c244cd0b88894428c67fa2e08fce6ea3a1e5ea574739850505f6bb9b0f",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "31324b6773fb7a982f4bf9385162a541f0413d4b87753e95447ac4a01b8d35a5",
+      "imports": [
+        "FirstRank.Packing",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.matrix_mod' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.matrix_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "1b5bf0415a753aea2f87a5e341756667cd04845c977eb099e62b877705acbf91",
+      "imports_checked": {
+        "FirstRank.Packing": "b4394680bbfad362dae865e4074c70bcd9513b46c53c14212e5820f8c67991d0"
+      }
+    },
+    "FirstRank.Forms": {
+      "source": "3ae227813e92a7707f81779681fb092f261f10a7a0b8abf9fbe13d8ba651ed98",
+      "root": "here",
+      "compiled_source": "3ae227813e92a7707f81779681fb092f261f10a7a0b8abf9fbe13d8ba651ed98",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "89685f3ef89f01bc4af30e51ebc7fd06943e30fad14b137b8aeca84b45752d39",
+      "imports": [
+        "FirstRank.Rows"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.homogeneous_basis' does not depend on any axioms\n'MultiplicationBudget.BReflection.FirstRank.checked_terms' depends on axioms: [propext]\n",
+      "elaboration": "149f59587ac59d1c99c35c7ac3896cde0f5eb7d65260a14ade4b7dd8166d6c4e",
+      "imports_checked": {
+        "FirstRank.Rows": "31324b6773fb7a982f4bf9385162a541f0413d4b87753e95447ac4a01b8d35a5"
+      }
+    },
+    "FirstRank.Residual7": {
+      "source": "4853b8b0943a4d97726470dc1a7b3f78374f9af0f09b599f443faacb0e2bec94",
+      "root": "here",
+      "compiled_source": "4853b8b0943a4d97726470dc1a7b3f78374f9af0f09b599f443faacb0e2bec94",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "0005bc2681610b44a27b092144a8733c15d2f00495d3c354fe8333ddd491ef9f",
+      "imports": [
+        "FirstRank.Sliced",
+        "FirstRank.Forms"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.residual7' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "f6c32efc874c29ac66e5a8786389e1c88977b91234413a8918622dcb0f78ac68",
+      "imports_checked": {
+        "FirstRank.Sliced": "214e2863073a28c9b3ce649e337a3d9b782d2570933cdc70c004cdd29b47115e",
+        "FirstRank.Forms": "89685f3ef89f01bc4af30e51ebc7fd06943e30fad14b137b8aeca84b45752d39"
+      }
+    },
+    "FirstRank.Residual11": {
+      "source": "9588c9408873f629b460a04db055a3f2f740a6ddc14a8e1fb13a14447b9f1520",
+      "root": "here",
+      "compiled_source": "9588c9408873f629b460a04db055a3f2f740a6ddc14a8e1fb13a14447b9f1520",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "8100fffc47ea459bdb5a327e45b0df564b80bc2790829a7228f1f04a7ecccb46",
+      "imports": [
+        "FirstRank.Sliced",
+        "FirstRank.Forms"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.residual11' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "1742c4a37763965231c3d16e0464309808bbbb56fb38fc64c4b9884cd24c4a3f",
+      "imports_checked": {
+        "FirstRank.Sliced": "214e2863073a28c9b3ce649e337a3d9b782d2570933cdc70c004cdd29b47115e",
+        "FirstRank.Forms": "89685f3ef89f01bc4af30e51ebc7fd06943e30fad14b137b8aeca84b45752d39"
+      }
+    },
+    "FirstRank.Residual13": {
+      "source": "6ee813301287d0d36de5922b8f2a70328a38090104d642ac8f962bba84f9512d",
+      "root": "here",
+      "compiled_source": "6ee813301287d0d36de5922b8f2a70328a38090104d642ac8f962bba84f9512d",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "10b0e47d57843def9601d9d595aeddf072869ed04099c9aa4fffbe5aab702fe2",
+      "imports": [
+        "FirstRank.Sliced",
+        "FirstRank.Forms"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.residual13' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "fdd5ec4fa80150940e693a03ef31f6709329657a56eb72cf956bf971358239f0",
+      "imports_checked": {
+        "FirstRank.Sliced": "214e2863073a28c9b3ce649e337a3d9b782d2570933cdc70c004cdd29b47115e",
+        "FirstRank.Forms": "89685f3ef89f01bc4af30e51ebc7fd06943e30fad14b137b8aeca84b45752d39"
+      }
+    },
+    "FirstRank.Words": {
+      "source": "ccbe3ffceb9b10458c25275e30f18b8fdcaac7f873c1a9e2e71be063608a6f63",
+      "root": "here",
+      "compiled_source": "ccbe3ffceb9b10458c25275e30f18b8fdcaac7f873c1a9e2e71be063608a6f63",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "cbdf787fb4f524551c22470fa1bfb3587eacdb983adc765fc4668bd5d3534238",
+      "imports": [
+        "FirstRank.Forms"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.strings_eq' depends on axioms: [propext]\n'MultiplicationBudget.BReflection.FirstRank.strings_small' depends on axioms: [propext, Classical.choice]\n",
+      "elaboration": "236f2cce5ffc6d97366e0520304df5848e02665835eb5b8e0d86fcf73060228b",
+      "imports_checked": {
+        "FirstRank.Forms": "89685f3ef89f01bc4af30e51ebc7fd06943e30fad14b137b8aeca84b45752d39"
+      }
+    },
+    "FirstRank.Rows0": {
+      "source": "5206b24c3768168f53988ce7e6d0c65da7ffc74f68530c8104d2a4d6c30c818e",
+      "root": "here",
+      "compiled_source": "5206b24c3768168f53988ce7e6d0c65da7ffc74f68530c8104d2a4d6c30c818e",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "b22703db780aa388a752775ffe29b427c5e95d7ce938a455b33277a37f814d13",
+      "imports": [
+        "FirstRank.Words"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.test000_pass' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "5839941e2960ae7b21c789a767d532e0d30553e9cf934dfa24560da7e2a696e4",
+      "imports_checked": {
+        "FirstRank.Words": "cbdf787fb4f524551c22470fa1bfb3587eacdb983adc765fc4668bd5d3534238"
+      }
+    },
+    "FirstRank.Rows1": {
+      "source": "9b81a794d22293fedd3016a7ee2cdc795b4539e41ad8744f43215be5c3fdf39d",
+      "root": "here",
+      "compiled_source": "9b81a794d22293fedd3016a7ee2cdc795b4539e41ad8744f43215be5c3fdf39d",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "f6e9a84e1b3ea6313f062ec1315601e03fb619c5ca02c9ae91b596b608f95d2d",
+      "imports": [
+        "FirstRank.Words"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.test075_pass' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "6ab943bd1090fd85d66f8a6ddf86925d20491db924f29c30095e9b99f5f1bbd5",
+      "imports_checked": {
+        "FirstRank.Words": "cbdf787fb4f524551c22470fa1bfb3587eacdb983adc765fc4668bd5d3534238"
+      }
+    },
+    "FirstRank.Rows2": {
+      "source": "dd553ed85ca2b0a966a58cbbb6e69a5e60e10680feffdd4d96bae27f746a26e4",
+      "root": "here",
+      "compiled_source": "dd553ed85ca2b0a966a58cbbb6e69a5e60e10680feffdd4d96bae27f746a26e4",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "73255857a0f1896894c13ebebd9bfa5e3ea8e17b83e179a4d8ceca686cba14f2",
+      "imports": [
+        "FirstRank.Words"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.test150_pass' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "4855661e2755e6750ecb5e4431dfee71a7f71d97bf8fb12d269993002f7674bb",
+      "imports_checked": {
+        "FirstRank.Words": "cbdf787fb4f524551c22470fa1bfb3587eacdb983adc765fc4668bd5d3534238"
+      }
+    },
+    "FirstRank.Rows3": {
+      "source": "ccd804242b0a12eeb514d4f79e532700df7968de0921cf19f3917f450d3055ee",
+      "root": "here",
+      "compiled_source": "ccd804242b0a12eeb514d4f79e532700df7968de0921cf19f3917f450d3055ee",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "db8c38f7c9ad7c284535a38af25ba55146ab7cbd6e9db2976d6643fa83c86c3f",
+      "imports": [
+        "FirstRank.Words"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.test225_pass' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "7fcada58f67244ca08f17b569affc6dcafa5eecbc8fa377e68f8208a07e31ab3",
+      "imports_checked": {
+        "FirstRank.Words": "cbdf787fb4f524551c22470fa1bfb3587eacdb983adc765fc4668bd5d3534238"
+      }
+    },
+    "FirstRank.Rows4": {
+      "source": "506eee21528ab5104674887649aaebac970d97e91788cc44c303f567d8cbbbb5",
+      "root": "here",
+      "compiled_source": "506eee21528ab5104674887649aaebac970d97e91788cc44c303f567d8cbbbb5",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "20fc06593262e993f4d31b1a013405bd5405b01cdda8affdabc0620d31b39c87",
+      "imports": [
+        "FirstRank.Words"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.test300_pass' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "625e01f55a3ea6af63459dc365a5d06ac0cb17cd8b93baee64c9d9370650d521",
+      "imports_checked": {
+        "FirstRank.Words": "cbdf787fb4f524551c22470fa1bfb3587eacdb983adc765fc4668bd5d3534238"
+      }
+    },
+    "FirstRank.Rows5": {
+      "source": "26dbc2f0c6f62d6a8d2d7c8179f76f9569d86fd6fe272f49481f7518447d89d0",
+      "root": "here",
+      "compiled_source": "26dbc2f0c6f62d6a8d2d7c8179f76f9569d86fd6fe272f49481f7518447d89d0",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "3b3bf40862a5ef76ba842ff181b3af7d20554693f8fd5899abffbac3fc2897f8",
+      "imports": [
+        "FirstRank.Words"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.test375_pass' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "381f7a898d25ccbed482b8f0b7b436d22c0a91248ef70758dc85b002f5924cef",
+      "imports_checked": {
+        "FirstRank.Words": "cbdf787fb4f524551c22470fa1bfb3587eacdb983adc765fc4668bd5d3534238"
+      }
+    },
+    "FirstRank.Rows6": {
+      "source": "1ce4dec085e4b5af48b2ef1be0e27faac41d0b842557b86b3e09e9bdfe320ddd",
+      "root": "here",
+      "compiled_source": "1ce4dec085e4b5af48b2ef1be0e27faac41d0b842557b86b3e09e9bdfe320ddd",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "ccd862fec17fbe4a191cc172fa2a6fe1452ed6edddea6d51ac6b87559bde3e48",
+      "imports": [
+        "FirstRank.Words"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.test450_pass' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "29bc3f7352a7dd7bc520fbf79b64526d496fa76c2e8bb1708e3a675f8d1c1faa",
+      "imports_checked": {
+        "FirstRank.Words": "cbdf787fb4f524551c22470fa1bfb3587eacdb983adc765fc4668bd5d3534238"
+      }
+    },
+    "FirstRank.Lift": {
+      "source": "9c1b96784b13ee9c9b95af675dec00a6c1edfac656b360e9ed809d56ecb9826a",
+      "root": "here",
+      "compiled_source": "9c1b96784b13ee9c9b95af675dec00a6c1edfac656b360e9ed809d56ecb9826a",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "2ba79e0a0f0c16e4dc13fdab543d6b303d292225bc041f46a69bcce8403630cc",
+      "imports": [
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.Algebra.Field.ZMod",
+        "Mathlib.Tactic.NormNum.Prime"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionRank.lift_left_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionRank.lift_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionRank.macaulay_obstruction_mod101' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "d08647420e3f9139c24a9ca6a0570b657b96a2f29bbba682b7aebb26baa58b8a",
+      "imports_checked": {}
+    },
+    "FirstRank.Macaulay": {
+      "source": "be597077b31f0d9893f06593b925d9e4bc0d95c3332bae891950e007c8c5ee78",
+      "root": "here",
+      "compiled_source": "be597077b31f0d9893f06593b925d9e4bc0d95c3332bae891950e007c8c5ee78",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "1657d31df6113294a4262703473fddeff4032fd1c857d4d5b94af3df78abf005",
+      "imports": [
+        "FirstRank.Rows0",
+        "FirstRank.Rows1",
+        "FirstRank.Rows2",
+        "FirstRank.Rows3",
+        "FirstRank.Rows4",
+        "FirstRank.Rows5",
+        "FirstRank.Rows6",
+        "FirstRank.Lift"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.modular_left_inverse' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.full_column_rank' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.no_slice_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "e165039608c64210f25d1074cf1a30a543e8da065e22a530989150648735c1ca",
+      "imports_checked": {
+        "FirstRank.Rows0": "b22703db780aa388a752775ffe29b427c5e95d7ce938a455b33277a37f814d13",
+        "FirstRank.Rows1": "f6e9a84e1b3ea6313f062ec1315601e03fb619c5ca02c9ae91b596b608f95d2d",
+        "FirstRank.Rows2": "73255857a0f1896894c13ebebd9bfa5e3ea8e17b83e179a4d8ceca686cba14f2",
+        "FirstRank.Rows3": "db8c38f7c9ad7c284535a38af25ba55146ab7cbd6e9db2976d6643fa83c86c3f",
+        "FirstRank.Rows4": "20fc06593262e993f4d31b1a013405bd5405b01cdda8affdabc0620d31b39c87",
+        "FirstRank.Rows5": "3b3bf40862a5ef76ba842ff181b3af7d20554693f8fd5899abffbac3fc2897f8",
+        "FirstRank.Rows6": "ccd862fec17fbe4a191cc172fa2a6fe1452ed6edddea6d51ac6b87559bde3e48",
+        "FirstRank.Lift": "2ba79e0a0f0c16e4dc13fdab543d6b303d292225bc041f46a69bcce8403630cc"
+      }
+    },
+    "FirstRank.WideRank": {
+      "source": "87b4489d4d5b14b60742684de204012b962d9c8189f6fde90d6fe33f96cca4b7",
+      "root": "here",
+      "compiled_source": "87b4489d4d5b14b60742684de204012b962d9c8189f6fde90d6fe33f96cca4b7",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "ea0d89c03d999f512e479487f74244c19fe08ff985e29bc9aadc5bea1f25fdc0",
+      "imports": [
+        "FirstRank.Specialize",
+        "FirstRank.Residual7",
+        "FirstRank.Residual11",
+        "FirstRank.Residual13",
+        "FirstRank.Macaulay"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.bounded_triple' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.wide_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "a3b4499eab0f0288d6513a495312349aad60aa651488630f09dddc31ac024697",
+      "imports_checked": {
+        "FirstRank.Specialize": "bbf4e347ca298b51aee382293a331e1370dca0866830f6a0f85d802f049c2f17",
+        "FirstRank.Residual7": "0005bc2681610b44a27b092144a8733c15d2f00495d3c354fe8333ddd491ef9f",
+        "FirstRank.Residual11": "8100fffc47ea459bdb5a327e45b0df564b80bc2790829a7228f1f04a7ecccb46",
+        "FirstRank.Residual13": "10b0e47d57843def9601d9d595aeddf072869ed04099c9aa4fffbe5aab702fe2",
+        "FirstRank.Macaulay": "1657d31df6113294a4262703473fddeff4032fd1c857d4d5b94af3df78abf005"
+      }
+    },
+    "FirstRank.MiddlePivots": {
+      "source": "138cb2e7e1865238ec216255d454e232a66f7d136a47966607f48214a2d7c20c",
+      "root": "here",
+      "compiled_source": "138cb2e7e1865238ec216255d454e232a66f7d136a47966607f48214a2d7c20c",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "aee20915b99668d154f77997035f2ea6e81e2c8bf248065ec4c94f174bc14d22",
+      "imports": [
+        "FirstRank.Point",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.middle_h' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.middle_j' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.middle_w' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.middle_x' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.middle_N' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.middle_p' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.middle_q' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.middle_o' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.middle_r' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.middle_s' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.middle_t' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.middle_rho' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "000a36c8a432d1a7881c887ad79d7a36b646baf50999f8c7d5a6099b5c5a8f7b",
+      "imports_checked": {
+        "FirstRank.Point": "95d6e4bc69b013267c59ee737e726e9f36584327da8390380170a9ddb0335b84"
+      }
+    },
+    "FirstRank.MiddleMem": {
+      "source": "17e61d76dc98b427df7e372f0561f48c5ad7ff5420161bd872825c175f9eda12",
+      "root": "here",
+      "compiled_source": "17e61d76dc98b427df7e372f0561f48c5ad7ff5420161bd872825c175f9eda12",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "7f8253f9300d4b9fdad4a5db904117d9a30f31f8c621a2138d3d3a98290edb42",
+      "imports": [
+        "FirstRank.MiddlePivots",
+        "FirstRank.Cut"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.middle_mem' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "2a3712ed109674293b1e6ddd56370f73d51c94d0adfb6bafac4e841119cca849",
+      "imports_checked": {
+        "FirstRank.MiddlePivots": "aee20915b99668d154f77997035f2ea6e81e2c8bf248065ec4c94f174bc14d22",
+        "FirstRank.Cut": "981c4bd70b453d9b01db3cea00154f40d8da6d0210d06ad9578f0d6d8d7db954"
+      }
+    },
+    "FirstRank.MiddleRank": {
+      "source": "0057cc4b257151f079982f245c22434b6e0151c98d896beb67ad10a499487364",
+      "root": "here",
+      "compiled_source": "0057cc4b257151f079982f245c22434b6e0151c98d896beb67ad10a499487364",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "2167d0ddd21422ff6e05008baf2bfec6dc7f167bee6cdafb09d2589a21d74753",
+      "imports": [
+        "FirstRank.MiddleMem"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.middle_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.middle_impossible' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "7784207ce451c5a0f75bd18112942fe5367729198d021ef07b78b20ef93df19f",
+      "imports_checked": {
+        "FirstRank.MiddleMem": "7f8253f9300d4b9fdad4a5db904117d9a30f31f8c621a2138d3d3a98290edb42"
+      }
+    },
+    "FirstRank.LastPivots": {
+      "source": "a76d800f425635c7ed8f335c50ad8e9e2b895bacee361b480ca877903cc3371d",
+      "root": "here",
+      "compiled_source": "a76d800f425635c7ed8f335c50ad8e9e2b895bacee361b480ca877903cc3371d",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "9095cad0bd5acdd54b982de902979694b5c27f570a68406520dfd1b5e5f98287",
+      "imports": [
+        "FirstRank.Point",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.last_h' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.last_j' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.last_w' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.last_x' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.last_a' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.last_o' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.last_q' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.last_b' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.last_r' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.last_s' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.last_rho' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "a2d5f839d567486059bb6f7fc0c70cc63a89f3ca803ab90daf34e6febd1e3523",
+      "imports_checked": {
+        "FirstRank.Point": "95d6e4bc69b013267c59ee737e726e9f36584327da8390380170a9ddb0335b84"
+      }
+    },
+    "FirstRank.LastMem": {
+      "source": "b511189b17623334ff1686592a10d50e3735a86bb4185e28cdb96575498c676c",
+      "root": "here",
+      "compiled_source": "b511189b17623334ff1686592a10d50e3735a86bb4185e28cdb96575498c676c",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "8cf31c52b849213396082b2c89180bf50bb12f898d013f2f2965464625e978d2",
+      "imports": [
+        "FirstRank.LastPivots",
+        "FirstRank.Cut"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.last_mem' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "9a77c957c4f635a32941c0a8e778d34cc45a02af680d3a4a7bc7312d86c2deac",
+      "imports_checked": {
+        "FirstRank.LastPivots": "9095cad0bd5acdd54b982de902979694b5c27f570a68406520dfd1b5e5f98287",
+        "FirstRank.Cut": "981c4bd70b453d9b01db3cea00154f40d8da6d0210d06ad9578f0d6d8d7db954"
+      }
+    },
+    "FirstRank.LastRank": {
+      "source": "3d5137cde202fa1bad20317603a9966c19cf08dd4ce8cab451445b77bb950654",
+      "root": "here",
+      "compiled_source": "3d5137cde202fa1bad20317603a9966c19cf08dd4ce8cab451445b77bb950654",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "c9166c96db0366ddadbfb333d53d1867a9583288c81736cd43af55a60dfe1d27",
+      "imports": [
+        "FirstRank.LastMem"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.last_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.last_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "182bc481c731aacf1891752f9e612254241bb64ed825d9490e2c477442249bc7",
+      "imports_checked": {
+        "FirstRank.LastMem": "8cf31c52b849213396082b2c89180bf50bb12f898d013f2f2965464625e978d2"
+      }
+    },
+    "FirstRank.ZeroPivots": {
+      "source": "ab4d69a40730b03b40b1d07636cd441e09990eb8b3ffd60dd710e97a2c98436a",
+      "root": "here",
+      "compiled_source": "ab4d69a40730b03b40b1d07636cd441e09990eb8b3ffd60dd710e97a2c98436a",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "ae558878f5084360432bb2eb840fbf848019d512bbc7b9b31e906778388932b6",
+      "imports": [
+        "FirstRank.Point",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.zero_h' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.zero_j' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.zero_w' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.zero_x' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.zero_o' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.zero_rho' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "13783b22136558597ef054660b13dec58fe2c6d39111933af16d84e547e812ac",
+      "imports_checked": {
+        "FirstRank.Point": "95d6e4bc69b013267c59ee737e726e9f36584327da8390380170a9ddb0335b84"
+      }
+    },
+    "FirstRank.Projective": {
+      "source": "83ffea184c1adab7ef831757138b190078163f556216308e33808531c1df88f6",
+      "root": "here",
+      "compiled_source": "83ffea184c1adab7ef831757138b190078163f556216308e33808531c1df88f6",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "015c72eadf7047f8487b79acefa0b1d50e02aa5461ca3fb76818aa79c9c1a198",
+      "imports": [
+        "FirstRank.Point"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.Kernel.scale' depends on axioms: [propext, Quot.sound]\n",
+      "elaboration": "5ebb8fe9fb2c24a3c8b7d2ea004d1b46fa8417d4294ed2a2d42f3c249a7eef08",
+      "imports_checked": {
+        "FirstRank.Point": "95d6e4bc69b013267c59ee737e726e9f36584327da8390380170a9ddb0335b84"
+      }
+    },
+    "FirstRank.Actual0": {
+      "source": "157a66b8414903e25778c71faa20f16109ad55d6bce08396875300dbdcf776c7",
+      "root": "here",
+      "compiled_source": "157a66b8414903e25778c71faa20f16109ad55d6bce08396875300dbdcf776c7",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "e8bbe6e17e8118a9f2c889a0b2c8055d5c9387334e3d4be12ca7279fd22fd7ed",
+      "imports": [
+        "FirstRank.Point"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstRank.Point": "95d6e4bc69b013267c59ee737e726e9f36584327da8390380170a9ddb0335b84"
+      }
+    },
+    "FirstRank.Actual1": {
+      "source": "d8683a0359d7884403558fac08aa12e91025a15441337075fae893f865910af8",
+      "root": "here",
+      "compiled_source": "d8683a0359d7884403558fac08aa12e91025a15441337075fae893f865910af8",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "6aee5b7bbaabb31516740e8dfd149c97940c0470d9fd663babe7cb8a31ed2821",
+      "imports": [
+        "FirstRank.Point"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstRank.Point": "95d6e4bc69b013267c59ee737e726e9f36584327da8390380170a9ddb0335b84"
+      }
+    },
+    "FirstRank.Actual2": {
+      "source": "28a4342a8f96e353385d796e2ccad4040c4c9400b540c5587cb796147719783e",
+      "root": "here",
+      "compiled_source": "28a4342a8f96e353385d796e2ccad4040c4c9400b540c5587cb796147719783e",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "3cf28a83919d2ae8fa7b4735a519f65b420e1e100affd39856ec1c4da255bc8b",
+      "imports": [
+        "FirstRank.Point"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstRank.Point": "95d6e4bc69b013267c59ee737e726e9f36584327da8390380170a9ddb0335b84"
+      }
+    },
+    "FirstRank.Actual3": {
+      "source": "664cc4707ea8790fe3a584e3a1b9ee977e2a99b85fa326838c05ac1786aaab8f",
+      "root": "here",
+      "compiled_source": "664cc4707ea8790fe3a584e3a1b9ee977e2a99b85fa326838c05ac1786aaab8f",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "803ec29a53333081d3c5ad796f329b6cc2abed7d76d94fe61ad514c1f687db7c",
+      "imports": [
+        "FirstRank.Point"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstRank.Point": "95d6e4bc69b013267c59ee737e726e9f36584327da8390380170a9ddb0335b84"
+      }
+    },
+    "FirstRank.Actual4": {
+      "source": "54e99ce053b8d294c992f42b663fb09bc253dd4e83e22846e1abf9fc7cb894b5",
+      "root": "here",
+      "compiled_source": "54e99ce053b8d294c992f42b663fb09bc253dd4e83e22846e1abf9fc7cb894b5",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "3f94c1c5c3f8a220ed652753a0315a25b4582a08a2367f36698ecbc57aae8909",
+      "imports": [
+        "FirstRank.Point"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstRank.Point": "95d6e4bc69b013267c59ee737e726e9f36584327da8390380170a9ddb0335b84"
+      }
+    },
+    "FirstRank.Physical": {
+      "source": "a74904497b91a2ce42d7a46eef412e31e96240604c17e4fe6304fce754c3008f",
+      "root": "here",
+      "compiled_source": "a74904497b91a2ce42d7a46eef412e31e96240604c17e4fe6304fce754c3008f",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "5abf67eb8f4c7236b85ccf8b4d2687e0f2cd8bd8c94aa79d4c75cfe88c74ef84",
+      "imports": [
+        "FirstRank.Actual0",
+        "FirstRank.Actual1",
+        "FirstRank.Actual2",
+        "FirstRank.Actual3",
+        "FirstRank.Actual4"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.physical_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "ee15764170e0ca6f31725da3927abbd387086daa02d9684ab79d35e9418a5937",
+      "imports_checked": {
+        "FirstRank.Actual0": "e8bbe6e17e8118a9f2c889a0b2c8055d5c9387334e3d4be12ca7279fd22fd7ed",
+        "FirstRank.Actual1": "6aee5b7bbaabb31516740e8dfd149c97940c0470d9fd663babe7cb8a31ed2821",
+        "FirstRank.Actual2": "3cf28a83919d2ae8fa7b4735a519f65b420e1e100affd39856ec1c4da255bc8b",
+        "FirstRank.Actual3": "803ec29a53333081d3c5ad796f329b6cc2abed7d76d94fe61ad514c1f687db7c",
+        "FirstRank.Actual4": "3f94c1c5c3f8a220ed652753a0315a25b4582a08a2367f36698ecbc57aae8909"
+      }
+    },
+    "FirstRank.Core": {
+      "source": "6a66a50028d7c7fd30546158bf84fb42a0ba9ec32e415b0fc6ec4bd762991776",
+      "root": "here",
+      "compiled_source": "c1b4c1c66db58ceebff154ce2cf4c6bae60d6611229ae857fbc58e81341f2c7e",
+      "final_crlf": true,
+      "all_crlf": false,
+      "object": "4688078e9d9bd3aecce2fc23fb11dfc55a0f176af5b748e8e16e863e88667093",
+      "imports": [
+        "FirstRank.WideRank",
+        "FirstRank.MiddleRank",
+        "FirstRank.LastRank",
+        "FirstRank.ZeroPivots",
+        "FirstRank.Projective",
+        "FirstRank.Physical"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.kernel_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.FirstRank.original_G_normal_rank' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "cc5902ff3d368b3ff082576932fb9eb683212728f7135a1e0283d7b45b08b7bb",
+      "imports_checked": {
+        "FirstRank.WideRank": "ea0d89c03d999f512e479487f74244c19fe08ff985e29bc9aadc5bea1f25fdc0",
+        "FirstRank.MiddleRank": "2167d0ddd21422ff6e05008baf2bfec6dc7f167bee6cdafb09d2589a21d74753",
+        "FirstRank.LastRank": "c9166c96db0366ddadbfb333d53d1867a9583288c81736cd43af55a60dfe1d27",
+        "FirstRank.ZeroPivots": "ae558878f5084360432bb2eb840fbf848019d512bbc7b9b31e906778388932b6",
+        "FirstRank.Projective": "015c72eadf7047f8487b79acefa0b1d50e02aa5461ca3fb76818aa79c9c1a198",
+        "FirstRank.Physical": "5abf67eb8f4c7236b85ccf8b4d2687e0f2cd8bd8c94aa79d4c75cfe88c74ef84"
+      }
+    },
+    "DVRMinLeading": {
+      "source": "38de87208fedd16e2b363c2e2ade2551d62df84bc6619c059f5cb89a9b3c0a87",
+      "root": "here",
+      "compiled_source": "38de87208fedd16e2b363c2e2ade2551d62df84bc6619c059f5cb89a9b3c0a87",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "5edf9ce3c9d72ded54208eb2052e81ec6b7b1e7fdba3e60828a47404d776bc67",
+      "imports": [
+        "Mathlib.RingTheory.DiscreteValuationRing.Basic",
+        "Mathlib.RingTheory.LocalRing.ResidueField.Basic"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.Semilinear.leading_tuple' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "f3dbdb7c72743ed8af41cd2528fb11b5fc6e47d6c764c1b8e03f21854825e4aa",
+      "imports_checked": {}
+    },
+    "FirstRank.DVR": {
+      "source": "0ac3b23dd42e43153fe26cbe2f462351a214a8a70d2a6a471dcb3d092f81921c",
+      "root": "here",
+      "compiled_source": "0ac3b23dd42e43153fe26cbe2f462351a214a8a70d2a6a471dcb3d092f81921c",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "6b553e2dabb633abf4ac381abaef5e91bad125ee39ddbc8d314969d727233532",
+      "imports": [
+        "FirstRank.Core",
+        "DVRMinLeading"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.FirstRank.first_rank_dvr_division' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "451cd1a0ff657035ece2be80224f82bfe16ee58a9260d2bcfe81593b053b85c4",
+      "imports_checked": {
+        "FirstRank.Core": "4688078e9d9bd3aecce2fc23fb11dfc55a0f176af5b748e8e16e863e88667093",
+        "DVRMinLeading": "5edf9ce3c9d72ded54208eb2052e81ec6b7b1e7fdba3e60828a47404d776bc67"
+      }
     }
   },
   "checks": {
@@ -6318,6 +7902,245 @@
       },
       "method": "LeanChecker.replayFromImports",
       "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
+    },
+    "Imports_FirstRank_Point": {
+      "exit": 0,
+      "log": "7f450a1c4282729020c8b04e28baa88f9c8d298a255edab4f45499d1ba86d0bd",
+      "objects": {
+        "FirstRank.Point": "95d6e4bc69b013267c59ee737e726e9f36584327da8390380170a9ddb0335b84"
+      },
+      "method": "LeanChecker.replayFromImports",
+      "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
+    },
+    "Imports_FirstRank_WidePivots": {
+      "exit": 0,
+      "log": "8685f1d77f64c747f6112971ab964b4a17a60a09ccac0fec60c1029e7fbaa3eb",
+      "objects": {
+        "FirstRank.WidePivots": "0f1532a55f354f6b953848638daafd8d441c07b1fca7723e67bf4622813efa00"
+      },
+      "method": "LeanChecker.replayFromImports",
+      "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
+    },
+    "Imports_FirstRank_Sliced": {
+      "exit": 0,
+      "log": "3fdbbf0165512fa5b7816cf95d7ade3bef51c7a195c658d8a1fd83c276652770",
+      "objects": {
+        "FirstRank.Sliced": "214e2863073a28c9b3ce649e337a3d9b782d2570933cdc70c004cdd29b47115e"
+      },
+      "method": "LeanChecker.replayFromImports",
+      "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
+    },
+    "Sequential_0f05443f697fe3597ab7a8b2": {
+      "exit": 0,
+      "log": "942f5105b0e6459d96189f5023c3429481306c7d4e7e470a2c7e78edd5d23a18",
+      "objects": {
+        "FirstRank.Cut": "981c4bd70b453d9b01db3cea00154f40d8da6d0210d06ad9578f0d6d8d7db954",
+        "FirstRank.Packing": "b4394680bbfad362dae865e4074c70bcd9513b46c53c14212e5820f8c67991d0",
+        "FirstRank.Rows": "31324b6773fb7a982f4bf9385162a541f0413d4b87753e95447ac4a01b8d35a5"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "FirstRank.Cut",
+        "FirstRank.Packing",
+        "FirstRank.Rows"
+      ]
+    },
+    "Imports_FirstRank_WideMem": {
+      "exit": 0,
+      "log": "a021ecb08e0486a274b59bbaa7f7475d1fe4283a672e88c7447b353a49c8bd95",
+      "objects": {
+        "FirstRank.WideMem": "2c7a9a40d6a95b4c37a1edde7c8e9bd5b304f2d5a38075e1de4720363e6cf265"
+      },
+      "method": "LeanChecker.replayFromImports",
+      "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
+    },
+    "Graph_3f425fef2f73bb42ec7a3347": {
+      "exit": 0,
+      "log": "b7f47607fca07565fdf480f2d34818dc3f037d8d22d9e273ee9278cb9d4a9cb8",
+      "objects": {
+        "FirstRank.Weighted": "8c29c6be720cf3bce921d4f53a30a23eef1e1be815962cebd510908054df913a",
+        "FirstRank.ParamDefs": "44fc32e379a4b3a305fe3d7f693a72a588ee39150d3aae213bb593638601e378",
+        "FirstRank.ParamBound": "8f15f96a33835cf7cdf8939bac422884d6642b8b80bdb540ffb04f4569f74515",
+        "FirstRank.ParamScale": "370d56ad001af3fe6c93bc4f3e2777e2b2594c882b18788c29bf532241550720",
+        "FirstRank.Parameters": "54fa8146015a9fbdc15e716d8d005696625ec12edc20aaee98bad8b7662bdf9d"
+      },
+      "method": "Lean.Kernel.Environment.replay graph",
+      "checker": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "modules": [
+        "FirstRank.Weighted",
+        "FirstRank.ParamDefs",
+        "FirstRank.ParamBound",
+        "FirstRank.ParamScale",
+        "FirstRank.Parameters"
+      ],
+      "lean": "9f17e82cc15a9b041196ed12899cee65db0791847a3777fbe1953d1aebaf7c9c",
+      "checker_object": "76ce36adce4033272a401fc6e316826b2ae1d7e48ea0d6213e85acf07b316118"
+    },
+    "Graph_992f08f6e753a3a3be695e25": {
+      "exit": 0,
+      "log": "43d48a098eb49de9e9fe397ded95574514ec35653e037bc76cf79c3df69e089f",
+      "objects": {
+        "FirstRank.LiftPoint": "f8e014d3964b172cb0e000f27d5eca9b218dbcc0918bedb8ee96bfe58a94fcd1",
+        "FirstRank.Specialize": "bbf4e347ca298b51aee382293a331e1370dca0866830f6a0f85d802f049c2f17"
+      },
+      "method": "Lean.Kernel.Environment.replay graph",
+      "checker": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "modules": [
+        "FirstRank.LiftPoint",
+        "FirstRank.Specialize"
+      ],
+      "lean": "9f17e82cc15a9b041196ed12899cee65db0791847a3777fbe1953d1aebaf7c9c",
+      "checker_object": "76ce36adce4033272a401fc6e316826b2ae1d7e48ea0d6213e85acf07b316118"
+    },
+    "Imports_FirstRank_Forms": {
+      "exit": 0,
+      "log": "224bcea236bc1cf8f18800a7b161d4230797ce0cca715f9b9abe4648a955fc3c",
+      "objects": {
+        "FirstRank.Forms": "89685f3ef89f01bc4af30e51ebc7fd06943e30fad14b137b8aeca84b45752d39"
+      },
+      "method": "LeanChecker.replayFromImports",
+      "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
+    },
+    "Imports_FirstRank_Residual7": {
+      "exit": 0,
+      "log": "e7f56b5891df11ad8c379e252c1a2eec4c0ac008b3d51b757a4c8a138641cd0f",
+      "objects": {
+        "FirstRank.Residual7": "0005bc2681610b44a27b092144a8733c15d2f00495d3c354fe8333ddd491ef9f"
+      },
+      "method": "LeanChecker.replayFromImports",
+      "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
+    },
+    "Imports_FirstRank_Residual11": {
+      "exit": 0,
+      "log": "741791f942de76951436694170a5b642949d3d455bf9b57981f6f1051269fa09",
+      "objects": {
+        "FirstRank.Residual11": "8100fffc47ea459bdb5a327e45b0df564b80bc2790829a7228f1f04a7ecccb46"
+      },
+      "method": "LeanChecker.replayFromImports",
+      "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
+    },
+    "Graph_62ca87dac572589852efc7f5": {
+      "exit": 0,
+      "log": "ed76d0958f7b93638aa26fa7d053f52de80241d92bccde2e8efcae99228f28a7",
+      "objects": {
+        "FirstRank.Residual13": "10b0e47d57843def9601d9d595aeddf072869ed04099c9aa4fffbe5aab702fe2",
+        "FirstRank.Words": "cbdf787fb4f524551c22470fa1bfb3587eacdb983adc765fc4668bd5d3534238",
+        "FirstRank.Rows0": "b22703db780aa388a752775ffe29b427c5e95d7ce938a455b33277a37f814d13",
+        "FirstRank.Rows1": "f6e9a84e1b3ea6313f062ec1315601e03fb619c5ca02c9ae91b596b608f95d2d",
+        "FirstRank.Rows2": "73255857a0f1896894c13ebebd9bfa5e3ea8e17b83e179a4d8ceca686cba14f2",
+        "FirstRank.Rows3": "db8c38f7c9ad7c284535a38af25ba55146ab7cbd6e9db2976d6643fa83c86c3f",
+        "FirstRank.Rows4": "20fc06593262e993f4d31b1a013405bd5405b01cdda8affdabc0620d31b39c87",
+        "FirstRank.Rows5": "3b3bf40862a5ef76ba842ff181b3af7d20554693f8fd5899abffbac3fc2897f8",
+        "FirstRank.Rows6": "ccd862fec17fbe4a191cc172fa2a6fe1452ed6edddea6d51ac6b87559bde3e48",
+        "FirstRank.Lift": "2ba79e0a0f0c16e4dc13fdab543d6b303d292225bc041f46a69bcce8403630cc",
+        "FirstRank.Macaulay": "1657d31df6113294a4262703473fddeff4032fd1c857d4d5b94af3df78abf005",
+        "FirstRank.WideRank": "ea0d89c03d999f512e479487f74244c19fe08ff985e29bc9aadc5bea1f25fdc0"
+      },
+      "method": "Lean.Kernel.Environment.replay graph",
+      "checker": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "modules": [
+        "FirstRank.Residual13",
+        "FirstRank.Words",
+        "FirstRank.Rows0",
+        "FirstRank.Rows1",
+        "FirstRank.Rows2",
+        "FirstRank.Rows3",
+        "FirstRank.Rows4",
+        "FirstRank.Rows5",
+        "FirstRank.Rows6",
+        "FirstRank.Lift",
+        "FirstRank.Macaulay",
+        "FirstRank.WideRank"
+      ],
+      "lean": "9f17e82cc15a9b041196ed12899cee65db0791847a3777fbe1953d1aebaf7c9c",
+      "checker_object": "76ce36adce4033272a401fc6e316826b2ae1d7e48ea0d6213e85acf07b316118"
+    },
+    "Graph_1a761d901dc89e1f68a1e00c": {
+      "exit": 0,
+      "log": "abd689fff506439daeed6dd6e2dc20bdee18d69940a6a90b00e28bf045f33740",
+      "objects": {
+        "FirstRank.MiddlePivots": "aee20915b99668d154f77997035f2ea6e81e2c8bf248065ec4c94f174bc14d22",
+        "FirstRank.MiddleMem": "7f8253f9300d4b9fdad4a5db904117d9a30f31f8c621a2138d3d3a98290edb42",
+        "FirstRank.MiddleRank": "2167d0ddd21422ff6e05008baf2bfec6dc7f167bee6cdafb09d2589a21d74753",
+        "FirstRank.LastPivots": "9095cad0bd5acdd54b982de902979694b5c27f570a68406520dfd1b5e5f98287",
+        "FirstRank.LastMem": "8cf31c52b849213396082b2c89180bf50bb12f898d013f2f2965464625e978d2",
+        "FirstRank.LastRank": "c9166c96db0366ddadbfb333d53d1867a9583288c81736cd43af55a60dfe1d27"
+      },
+      "method": "Lean.Kernel.Environment.replay graph",
+      "checker": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "modules": [
+        "FirstRank.MiddlePivots",
+        "FirstRank.MiddleMem",
+        "FirstRank.MiddleRank",
+        "FirstRank.LastPivots",
+        "FirstRank.LastMem",
+        "FirstRank.LastRank"
+      ],
+      "lean": "9f17e82cc15a9b041196ed12899cee65db0791847a3777fbe1953d1aebaf7c9c",
+      "checker_object": "76ce36adce4033272a401fc6e316826b2ae1d7e48ea0d6213e85acf07b316118"
+    },
+    "Graph_980f6f33d979d3415b2f61cd": {
+      "exit": 0,
+      "log": "8a850d39e4b458ab7121e5f6721b8115936485f4b99012cfeb11dce87b2837f0",
+      "objects": {
+        "FirstRank.ZeroPivots": "ae558878f5084360432bb2eb840fbf848019d512bbc7b9b31e906778388932b6",
+        "FirstRank.Projective": "015c72eadf7047f8487b79acefa0b1d50e02aa5461ca3fb76818aa79c9c1a198",
+        "FirstRank.Actual0": "e8bbe6e17e8118a9f2c889a0b2c8055d5c9387334e3d4be12ca7279fd22fd7ed",
+        "FirstRank.Actual1": "6aee5b7bbaabb31516740e8dfd149c97940c0470d9fd663babe7cb8a31ed2821"
+      },
+      "method": "Lean.Kernel.Environment.replay graph",
+      "checker": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "modules": [
+        "FirstRank.ZeroPivots",
+        "FirstRank.Projective",
+        "FirstRank.Actual0",
+        "FirstRank.Actual1"
+      ],
+      "lean": "9f17e82cc15a9b041196ed12899cee65db0791847a3777fbe1953d1aebaf7c9c",
+      "checker_object": "76ce36adce4033272a401fc6e316826b2ae1d7e48ea0d6213e85acf07b316118"
+    },
+    "Graph_b87a9356dddd697e3537cfdf": {
+      "exit": 0,
+      "log": "0b7b13c450a37945de19d621c19dc7ace8112b8be33118b0bce90e5368e10478",
+      "objects": {
+        "FirstRank.Actual2": "3cf28a83919d2ae8fa7b4735a519f65b420e1e100affd39856ec1c4da255bc8b",
+        "FirstRank.Actual3": "803ec29a53333081d3c5ad796f329b6cc2abed7d76d94fe61ad514c1f687db7c"
+      },
+      "method": "Lean.Kernel.Environment.replay graph",
+      "checker": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "modules": [
+        "FirstRank.Actual2",
+        "FirstRank.Actual3"
+      ],
+      "lean": "9f17e82cc15a9b041196ed12899cee65db0791847a3777fbe1953d1aebaf7c9c",
+      "checker_object": "76ce36adce4033272a401fc6e316826b2ae1d7e48ea0d6213e85acf07b316118"
+    },
+    "Graph_361e80ed5ae0b4301629c981": {
+      "exit": 0,
+      "log": "f2bc88a31c1e2fa55544c3b43c2384b06f95ac60b977ff59148fb3bab27bf242",
+      "objects": {
+        "FirstRank.Actual4": "3f94c1c5c3f8a220ed652753a0315a25b4582a08a2367f36698ecbc57aae8909",
+        "FirstRank.Physical": "5abf67eb8f4c7236b85ccf8b4d2687e0f2cd8bd8c94aa79d4c75cfe88c74ef84",
+        "FirstRank.Core": "4688078e9d9bd3aecce2fc23fb11dfc55a0f176af5b748e8e16e863e88667093"
+      },
+      "method": "Lean.Kernel.Environment.replay graph",
+      "checker": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "modules": [
+        "FirstRank.Actual4",
+        "FirstRank.Physical",
+        "FirstRank.Core"
+      ],
+      "lean": "9f17e82cc15a9b041196ed12899cee65db0791847a3777fbe1953d1aebaf7c9c",
+      "checker_object": "76ce36adce4033272a401fc6e316826b2ae1d7e48ea0d6213e85acf07b316118"
+    },
+    "Stock_FirstRank_DVR": {
+      "exit": 0,
+      "log": "e0b3d00e6741c8eaf80f2f408fae7ab5cf11a1c5b451ba114284be66a2ee50a6",
+      "objects": {
+        "FirstRank.DVR": "6b553e2dabb633abf4ac381abaef5e91bad125ee39ddbc8d314969d727233532"
+      },
+      "method": "leanchecker -v"
     }
   },
   "audits": {
@@ -6675,6 +8498,59 @@
       "source": "007133c725e0d97a8743ea867ff0ce619038005ce2ad84cd80f857228dae9eda",
       "counts": {
         "FirstEliminant019": 111
+      }
+    },
+    "FirstDVRPlain": {
+      "exit": 0,
+      "log": "980a1b933663830b84512c889e27dcc0333e3b4488af74303415d7ea0ac9b94f",
+      "source": "ea57d7d783184e154bd856d5ff33aca7db2c5db81c1512a7e60201d505d3f9fb",
+      "counts": {
+        "FirstRank.Point": 114,
+        "FirstRank.WidePivots": 22,
+        "FirstRank.Sliced": 29,
+        "FirstRank.Cut": 3,
+        "FirstRank.WideMem": 39,
+        "FirstRank.Weighted": 16,
+        "FirstRank.ParamDefs": 15,
+        "FirstRank.ParamBound": 2,
+        "FirstRank.ParamScale": 13,
+        "FirstRank.Parameters": 1,
+        "FirstRank.LiftPoint": 15,
+        "FirstRank.Specialize": 22,
+        "FirstRank.Packing": 94,
+        "FirstRank.Rows": 149,
+        "FirstRank.Forms": 30,
+        "FirstRank.Residual7": 3,
+        "FirstRank.Residual11": 3,
+        "FirstRank.Residual13": 3,
+        "FirstRank.Words": 6,
+        "FirstRank.Rows0": 4,
+        "FirstRank.Rows1": 20,
+        "FirstRank.Rows2": 20,
+        "FirstRank.Rows3": 20,
+        "FirstRank.Rows4": 20,
+        "FirstRank.Rows5": 20,
+        "FirstRank.Rows6": 20,
+        "FirstRank.Lift": 3,
+        "FirstRank.Macaulay": 35,
+        "FirstRank.WideRank": 2,
+        "FirstRank.MiddlePivots": 24,
+        "FirstRank.MiddleMem": 2,
+        "FirstRank.MiddleRank": 18,
+        "FirstRank.LastPivots": 22,
+        "FirstRank.LastMem": 2,
+        "FirstRank.LastRank": 8,
+        "FirstRank.ZeroPivots": 12,
+        "FirstRank.Projective": 16,
+        "FirstRank.Actual0": 14,
+        "FirstRank.Actual1": 6,
+        "FirstRank.Actual2": 6,
+        "FirstRank.Actual3": 6,
+        "FirstRank.Actual4": 12,
+        "FirstRank.Physical": 1,
+        "FirstRank.Core": 5,
+        "DVRMinLeading": 2,
+        "FirstRank.DVR": 22
       }
     }
   },
@@ -7578,9 +9454,15 @@
       "receipt": "b29467ec3db7425d8d330557645168a2703858b65da0480d7a1b60f0a0c86404",
       "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "verbose": false
+    },
+    "DVRMinLeading": {
+      "source": "38de87208fedd16e2b363c2e2ade2551d62df84bc6619c059f5cb89a9b3c0a87",
+      "object": "5edf9ce3c9d72ded54208eb2052e81ec6b7b1e7fdba3e60828a47404d776bc67",
+      "kind": "stage",
+      "receipt": "d3af4ee102a8eb7f5ecf2204f4d3ba3f59472ff6094228b2547c090f51217d8f"
     }
   },
-  "declarations": 13760,
+  "declarations": 14681,
   "input019": {
     "archive": "cca8df5b76532e71f2e042c1260a9d079fba1942805f36d10daa663f7c41a425",
     "original": "3d9d76f0c22854efd9f13b9361a724bb47fc8b5ae032acf3f13b9f7ec8c1accb",

@@ -44,6 +44,28 @@ def main(repo):
     reject(r.validate_method, evidence, name, single, raw + b"replaying Extra\n")
     reject(r.validate_method, evidence, name, dict(single, objects={"Extra": "0"*64}), raw)
     count = 14
+    if "FirstDVRPlain" in meta["audits"]:
+        tag = "FirstDVRPlain"
+        a = r.normalized(evidence / "Audits" / (tag+".txt")).decode()
+        counts = meta["audits"][tag]["counts"]
+        key = "MultiplicationBudget.BReflection.FirstRank.row5.eq_1"
+        assert key not in r.validate_audit(a,counts)
+        line = next(x for x in a.splitlines() if x.startswith("DECL ") and key in x)
+        printed = next(x for x in a.splitlines() if x.startswith("'"+key+"'"))
+        reject(r.validate_audit, a.replace(printed, "", 1), counts)
+        reject(r.validate_audit, a.replace(printed,printed.replace("propext","Quot.sound"),1), counts)
+        reject(r.validate_audit, a.replace(line, line.replace('"line":null','"line":1'), 1), counts)
+        reject(r.validate_audit, a.replace(key,key[:-4]+"named"), counts)
+        changed = a.replace(line,line.replace("FirstRank.WidePivots","FirstRank.Weighted"),1)
+        other = next(x for x in a.splitlines() if x.startswith("DECL ") and
+                     'FirstRank.Weighted"' in x and key not in x and "FirstRank.WidePivots" not in x)
+        reject(r.validate_audit, changed.replace(other,other.replace('FirstRank.Weighted"',
+               'FirstRank.WidePivots"'),1), counts)
+        label = "MultiplicationBudget.BReflection.FirstRank.Kernel.rescale"
+        assert r.spells_claim("theorem Kernel.rescale {x : A} : True", label)
+        if r.spells_claim("theorem Other.rescale {x : A} : True", label):
+            raise RuntimeError("unrelated qualified declaration accepted")
+        count += 6
     if "NW019S.Prepare" in meta["modules"]:
         import re
         key = "NW019S.Prepare"
