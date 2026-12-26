@@ -22,6 +22,39 @@ open Lean
 #print axioms RA18.Weight.original_iff_sparse
 #print axioms RA18.Weight.original_iff_unit
 #print axioms RA18.Weight.original_iff_strict
+#print axioms RA18.Weight.boundary_iff
+#print axioms RA18.Weight.boundary_drop
+#print axioms RA18.Weight.feasible_compact
+#print axioms RA18.Weight.costs_compact
+#print axioms RA18.Weight.failing_iff
+#print axioms RA18.Weight.minimum_exists
+#print axioms RA18.Weight.contact_spans
+#print axioms RA18.Weight.Effective.proportional
+#print axioms RA18.Weight.contact_count
+#print axioms RA18.Weight.total_contacts
+#print axioms RA18.Weight.failure_iff_contacts
+#print axioms RA18.Weight.paired_exists
+#print axioms RA18.Weight.Paired.identity
+#print axioms RA18.Weight.Paired.win_iff
+#print axioms RA18.Weight.Paired.zero
+#print axioms RA18.Weight.Paired.lost
+#print axioms RA18.Weight.obstructed_lower
+#print axioms RA18.Weight.Extremal.size
+#print axioms RA18.Weight.Extremal.rank
+#print axioms RA18.Weight.Extremal.six
+#print axioms RA18.Weight.Extremal.dual
+#print axioms RA18.Weight.obstruction_iff
+#print axioms RA18.Weight.weighted_one
+#print axioms RA18.Weight.weighted_two
+#print axioms RA18.Weight.triple_reduction
+#print axioms RA18.Weight.rank_or_corank_two
+#print axioms RA18.Weight.rank_or_corank_three
+#print axioms RA18.Weight.line_threshold
+#print axioms RA18.Weight.axes_intrinsic
+#print axioms RA18.Weight.axes_span
+#print axioms RA18.Weight.contact_menu
+#print axioms RA18.Weight.contact_euclidean
+#print axioms RA18.Weight.failure_iff_menu
 
 private def expected : List (Name × List Name) := [
   (``RA18.basic_product, [``RA18.one_direction,
@@ -61,7 +94,67 @@ private def expected : List (Name × List Name) := [
     ``RA18.Weight.strict_of_unit,
     ``RA18.Weight.lower_cut]),
   (``RA18.Weight.original_iff_unit, [``RA18.Weight.original_iff_sparse,
-    ``RA18.Weight.sparse_iff_unit])]
+    ``RA18.Weight.sparse_iff_unit]),
+  (``RA18.Weight.minimum_exists, [``RA18.Weight.failing_exists,
+    ``RA18.Weight.costs_compact,
+    ``RA18.Weight.feasible_compact,
+    ``RA18.Weight.threshold_of_cost,
+    ``RA18.Weight.boundary_drop,
+    ``RA18.Weight.drop_zero,
+    ``RA18.Weight.positive_boundary,
+    ``RA18.Weight.compress_threshold,
+    ``RA18.Weight.independent_support,
+    ``RA18.Weight.make_frame]),
+  (``RA18.Weight.contact_spans, [``RA18.Weight.Split.protected_all,
+    ``RA18.Weight.Split.collapsed,
+    ``RA18.Weight.Split.one_copy,
+    ``RA18.Weight.move_detected,
+    ``RA18.Weight.move_missed,
+    ``RA18.Weight.not_minimum_of_protected]),
+  (``RA18.Weight.failure_iff_contacts, [``RA18.Weight.minimum_exists,
+    ``RA18.Weight.total_contacts,
+    ``RA18.Weight.contact_count,
+    ``RA18.Weight.contact_spans]),
+  (``RA18.Weight.Paired.lost, [``RA18.Weight.Paired.zero,
+    ``RA18.Weight.Paired.win,
+    ``RA18.Weight.Paired.matching,
+    ``RA18.Weight.Paired.identity,
+    ``RA18.Weight.Wins.interpolate]),
+  (``RA18.Weight.obstruction_iff, [``RA18.Weight.failure_iff_contacts,
+    ``RA18.Weight.Extremal.size,
+    ``RA18.Weight.Extremal.dual,
+    ``RA18.Weight.balanced_independent,
+    ``RA18.Weight.Paired.win_iff,
+    ``RA18.Weight.paired_exists,
+    ``RA18.Weight.obstructed_lower,
+    ``RA18.Weight.Paired.lost]),
+  (``RA18.Weight.triple_reduction, [``RA18.Weight.compress_threshold,
+    ``RA18.Weight.below_three,
+    ``RA18.Weight.weighted_one,
+    ``RA18.Weight.weighted_two,
+    ``RA18.Weight.obstructed_lower]),
+  (``RA18.Weight.rank_or_corank_two, [``RA18.Weight.uniform_claim,
+    ``RA18.Weight.selects_complement,
+    ``RA18.Weight.Paired.win,
+    ``RA18.Weight.weighted_two,
+    ``RA18.valid_iff,
+    ``RA18.inverse_iff]),
+  (``RA18.Weight.rank_or_corank_three, [``RA18.Weight.triple_reduction,
+    ``RA18.Weight.rank_or_corank_two]),
+  (``RA18.Weight.axes_intrinsic, [``RA18.Weight.Effective.proportional,
+    ``RA18.Weight.gap_translate]),
+  (``RA18.Weight.failure_iff_menu, [``RA18.Weight.obstruction_iff,
+    ``RA18.Weight.minimum_exists,
+    ``RA18.Weight.contact_spans,
+    ``RA18.Weight.axes_span,
+    ``RA18.Weight.contact_menu,
+    ``RA18.Weight.contact_euclidean,
+    ``RA18.Weight.line_threshold,
+    ``RA18.Weight.line_threshold_lower,
+    ``RA18.Weight.line_threshold_upper,
+    ``StructureCompetition.smooth_norm_strict_advantage_of_span,
+    ``StructureCompetition.boundary_smooth_norm_iff_span,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
