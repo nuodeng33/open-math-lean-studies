@@ -46,7 +46,7 @@ def main():
         print(f"Checking Chapter 5 {folder}", flush=True)
         subprocess.run([sys.executable, "-B", str(chapter / "verify.py"), "--check-only"],
                        cwd=chapter, check=True)
-    for name in ("Scales", "Joint", "Sieve", "Upper", "RowBounds", "Central", "Central06", "SixProbability", "Coverage32", "LowPlane", "Plane56", "Grid", "Classification", "Planar"):
+    for name in ("Scales", "Joint", "Sieve", "Upper", "RowBounds", "Central", "Central06", "SixProbability", "Coverage32", "LowPlane", "Plane56", "Inverse56", "Grid", "Classification", "Planar"):
         print(f"Checking {name}", flush=True)
         subprocess.run([sys.executable, "-B", str(ROOT / "replay.py"), name], cwd=ROOT, check=True)
     print("Checking the integer certificate source inventory", flush=True)
@@ -55,6 +55,8 @@ def main():
     subprocess.run([sys.executable, "-B", str(ROOT / "row_receipts.py")], cwd=ROOT, check=True)
     if args.test:
         subprocess.run([sys.executable, "-B", str(ROOT / "test_row_receipts.py")], cwd=ROOT, check=True)
+    print("Reconstructing both centers from the original seed rows", flush=True)
+    subprocess.run([sys.executable, "-B", str(ROOT / "plane_witnesses.py")], cwd=ROOT, check=True)
     print("All selected evidence checks passed.")
 
 

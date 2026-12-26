@@ -217,6 +217,14 @@ The [55-parameter program](Lean/Ch6Upper/Plane56Chart.lean) realizes both active
 
 Run `python -B MonographV2/replay.py Plane56` for the [program and its 14 audit reports](Evidence/Plane56/manifest.json). This packet still needs the numerical inverse estimates for both centers to discharge the local hypotheses of the exterior theorem.
 
+## Chapter 6 · Inverse estimates and motion of a simple zero
+
+The [weighted certificate theorem](Lean/Ch6Upper/Plane56Estimates.lean) keeps the bounds on the preconditioner, the center step and the defect. The [slope estimate](Lean/Ch6Upper/Plane56Slope.lean) transfers these bounds to the two low coefficients. The [implicit function argument](Lean/Ch6Upper/Plane56Implicit.lean) moves a simple zero in all 55 target coordinates with the reference size fixed.
+
+The [positive](Lean/Ch6Upper/Plane56PosBase.lean) and [negative](Lean/Ch6Upper/Plane56NegBase.lean) base cases verify the center residuals and first derivative column for each sign. The [integer calculation](plane_witnesses.py) starts from the [original seed rows](../MultiplicationBudget/general-degree/low-plane-56-seeds.txt), rederives both dyadic centers and compares the stored integers with Lean. The remaining derivative columns and row bounds are required to discharge the inverse hypotheses.
+
+Run `python -B MonographV2/replay.py Inverse56` to verify the [six modules and ten reports](Evidence/Inverse56/manifest.json). Run `python -B MonographV2/plane_witnesses.py` to reproduce the data.
+
 ## Chapter 6 · Two planar tests
 
 [Angles](Lean/JetWords/Angles.lean) uses the real inner-product angle on the complex plane. It takes the infimum over unit directions of each cone, proves a bound at every unit vector and exhibits a vector attaining that bound. The cone of slopes between −1 and 1 has maximum angular distance π/4. Including the vertical line reduces it to π/8. These are the angular quantities in the example on page 141.

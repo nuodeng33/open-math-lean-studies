@@ -384,6 +384,44 @@ class PlaneProgram(unittest.TestCase):
             replay.read_packet("Plane56")
 
 
+class InverseTools(unittest.TestCase):
+    def test_two_centers(self):
+        data = replay.read_packet("Inverse56")[0]
+        self.assertEqual(set(data["parents"]), {"Upper","Plane56"})
+        self.assertEqual(len(data["sources"]),90)
+        self.assertEqual(len(data["linked"]),19)
+        self.assertEqual(len(data["endpoints"]),10)
+        self.assertEqual(len(data["modules"]),6)
+        self.assertIn("Ch6Upper.Dyadic224.inverse_estimates_of_certificate", data["endpoints"])
+        for n in ("inverse_bound_of_rows", "inverse_control", "move_simple_zero",
+                  "rescale_analytic", "equation_analytic", "Pos.step_eval", "Neg.step_eval",
+                  "Pos.column00", "Neg.column00"):
+            self.assertIn("Ch6Upper.Plane56."+n,data["endpoints"])
+
+    def test_reused_chart(self):
+        read = replay.read
+
+        def tamper(path):
+            p = read(path)
+            if path == replay.HERE / "Evidence/Inverse56/manifest.json":
+                p["linked"]["Ch6Upper.Plane56Chart"] = "d" * 64
+            return p
+
+        with patch.object(replay,"read",tamper), self.assertRaisesRegex(ValueError,"linked object"):
+            replay.read_packet("Inverse56")
+
+    def test_residual_link(self):
+        import plane_witnesses as w
+        center = [0,2]
+        residual = [[1,0]]
+        first = [[3,0]]
+        text = "def point : List Int := [0, 2]\ndef res : List B224 := [⟨1,0⟩]\ndef col00 : List B224 := [⟨3,0⟩]"
+        w.check_base(text,center,residual,first)
+        for x,y in (("0, 2","0, 3"),("⟨1,0⟩","⟨1,1⟩"),("⟨3,0⟩","⟨4,0⟩")):
+            with self.assertRaisesRegex(ValueError,"mismatch"):
+                w.check_base(text.replace(x,y),center,residual,first)
+
+
 class CentralSix(unittest.TestCase):
     def test_final_rows(self):
         p = replay.read_packet("Central06")[0]

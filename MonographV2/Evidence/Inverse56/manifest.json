@@ -1,0 +1,286 @@
+{
+  "driver": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70",
+  "endpoints": {
+    "Ch6Upper.Dyadic224.inverse_estimates_of_certificate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ch6Upper.Plane56.Neg.column00": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ch6Upper.Plane56.Neg.step_eval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ch6Upper.Plane56.Pos.column00": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ch6Upper.Plane56.Pos.step_eval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ch6Upper.Plane56.equation_analytic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ch6Upper.Plane56.inverse_bound_of_rows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ch6Upper.Plane56.inverse_control": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ch6Upper.Plane56.move_simple_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ch6Upper.Plane56.rescale_analytic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "flags": [
+    "-j1",
+    "--trust=0",
+    "-DwarningAsError=true",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-R",
+    "."
+  ],
+  "inspection": "94ee82193f237c49bc337f1e331e218c77bc413a9f2bd4b0c88589367576c38c",
+  "lean": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "linked": {
+    "Ch6Upper.BoxAnalyticInverse": "81edba56aeb5886ba7854baff562ee80770ca1a39db18ab97c02c0cd6792a927",
+    "Ch6Upper.DyadicChart224": "7423d69315cd393d3a5cf3006f3b4b9a5487f1762d166c7ca2c538259553445e",
+    "Ch6Upper.Eight55Data": "93b9cb87b8864a7c67ef4bf84de4e3dfb28a2622c5769bbe7642dc077daeac57",
+    "Ch6Upper.Eight55EqualHead": "4e6710e9887c0aefba18cd001334ebf351a3ef7ab64a0e21395139498bea82ce",
+    "Ch6Upper.Eight55Model": "1870297dfad7478872436631f3a2f0a61754378cca677ada6ffec7c00ab67fd8",
+    "Ch6Upper.Plane56Analytic": "0bf36cef2c6e5382c67d70b97ddd15932f9116f289474df4b0f9e558a826996a",
+    "Ch6Upper.Plane56Chart": "563890d830cd8383f8394944528a4ad1cc84327400a83e26e427ba66805daefc",
+    "Ch6Upper.Plane56Circuit": "4dbdb05e8011ce65ec0b2b876dd27fa7035a79f5e5d2fd1368b336de881e1583",
+    "Ch6Upper.Plane56Dual": "ecc38a6b120fa2104d0ee98000f1e1bf5ddb0818ce368f3346c9877a0b33dd64",
+    "Ch6Upper.Plane56Head": "63a3eb6548e837a459a9ed662e70791f387108aba7c573b0283f50e59c266af3",
+    "Ch6Upper.Plane56Readout": "3b8569ff655d69d9fca6f31acaa64df7246dad0ba4a17ef42620c5cb72d1819f",
+    "Ch6Upper.PolyBallBridge": "12494254a5b17869c72e55277090e2ea4c275a87e826c2979c99585a9969d045",
+    "Ch6Upper.PolyBallSoundness": "d810614791dbf4f382b8776ebb3c3ef91326f34f79de816ae7ed27b086b8ef16",
+    "JetWords.HighBlock": "212e3ef3c821e7a78524ebd0a20e50a2d82ff8465b69a72353c3410c935ad015",
+    "JetWords.LowPlane": "3b0786cd84340de0d75981cdcb9e9b114670977e8cb97528b9412d5a5f780057",
+    "JetWords.LowTargets": "fbab52b458e7fee36c600f42387f1c82c973bfb606dddb0c9ce12515e978df08",
+    "JetWords.Monomial56": "aa50bff94d55924a54d2b291e6271b12d9e787e4ff7bd7f1d53dbc5bbc03304d",
+    "JetWords.PhysicalRoot": "1b85a99a50d5c4f872a780188d7caf7cb27c2094f710566be97ca7096dea55bb",
+    "JetWords.ReadoutScale": "13e7da25db38d68458ae50952a3a74ee1d2644c3482025d217485d06ad7567bf"
+  },
+  "log": "df6e630178943debd290c90f3271cfb52ae0c61e3e1ff92d648ca7cdc81e73ca",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "modules": {
+    "Ch6Upper.Plane56Bounds": [
+      4,
+      0
+    ],
+    "Ch6Upper.Plane56Estimates": [
+      24,
+      24
+    ],
+    "Ch6Upper.Plane56Implicit": [
+      19,
+      13
+    ],
+    "Ch6Upper.Plane56NegBase": [
+      9,
+      4
+    ],
+    "Ch6Upper.Plane56PosBase": [
+      9,
+      4
+    ],
+    "Ch6Upper.Plane56Slope": [
+      24,
+      15
+    ]
+  },
+  "objects": {
+    "Ch6Upper.Plane56Bounds": {
+      "elaboration": "3ae5f1d856947374de60b0742c06a8309f841b7283a89d706197ec75d9a1b32c",
+      "object": "b3094e06ea33b0c21a8611f38aba5d07257c72d928bd4713c23b4b5acbc869c6",
+      "origin": "LeanChecker.replayFromImports",
+      "replay": "5b3c9136084f0f6410a6b34a24b2a3abb384aed69b1e8cefccf3463569e8c008",
+      "replayed_object": "b3094e06ea33b0c21a8611f38aba5d07257c72d928bd4713c23b4b5acbc869c6",
+      "script": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70",
+      "source": "c59e5f820753ca9d270170815944f2c1407dc8ce387ccfd19eaf6488deba8897"
+    },
+    "Ch6Upper.Plane56Estimates": {
+      "elaboration": "5768a08d3aa2fddc90735719c5ae87645c5233c9f9b03e9aaac9251fc2869e16",
+      "object": "6a479f516576ef8e24a7dcd9d008e6ee2497f88fc677c84cfac9090677e49d5b",
+      "origin": "LeanChecker.replayFromImports",
+      "replay": "d9e315a4274bdb24769d7e8df000a81c1741bf8a01f32d1dad999451a6d96328",
+      "replayed_object": "6a479f516576ef8e24a7dcd9d008e6ee2497f88fc677c84cfac9090677e49d5b",
+      "script": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70",
+      "source": "3f083581044e80970bb1e7f9c61a925c869e2bc21d61ea01ff344eb376e31ac6"
+    },
+    "Ch6Upper.Plane56Implicit": {
+      "elaboration": "092af65fd96513927238ba1fe483cfe508f4337a9a5c66fe163120c5824d2877",
+      "object": "f8640135c5fe87e98a52dbf71c59f333dfe605730e5bf73fba35ba71bc5d7414",
+      "origin": "LeanChecker.replayFromImports",
+      "replay": "5ede35ec90d85e49008749c2ad7fe0dca3b47a6327576b02f2e471403ea0d83e",
+      "replayed_object": "f8640135c5fe87e98a52dbf71c59f333dfe605730e5bf73fba35ba71bc5d7414",
+      "script": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70",
+      "source": "7f3a5072c11665ef1b1abcee6cc078236ce4c147df2b0c57b934b53629075183"
+    },
+    "Ch6Upper.Plane56NegBase": {
+      "elaboration": "d5b2a258725edb08e7fd9fb1e339ff8ef1961c1f56cb60300e14a70f18ba273a",
+      "object": "5a37a493193af547ed51bed4e56fc756b1db101f1ddf158208675c6a8abc19d2",
+      "origin": "LeanChecker.replayFromImports",
+      "replay": "a55f7a55576a266d994fddf4a1bdf72339ad0be17243a152b9b0ace096d1f5ec",
+      "replayed_object": "5a37a493193af547ed51bed4e56fc756b1db101f1ddf158208675c6a8abc19d2",
+      "script": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70",
+      "source": "21c813d69d38e161129432fa8e2cd784018b4f6c9011a987309165774ca1fbbf"
+    },
+    "Ch6Upper.Plane56PosBase": {
+      "elaboration": "0521d561a90fd9c04d0b5520ff5e288288b0e673918b3c7ec94c84c714bf2913",
+      "object": "edd383c4d9d27fe335e98986b90de3d533ff88756b752386f049972bd1a09232",
+      "origin": "LeanChecker.replayFromImports",
+      "replay": "6c6efa58ae7f2cf63dc55f4294ebf22cb935668be98f2f23133312e6339c2b98",
+      "replayed_object": "edd383c4d9d27fe335e98986b90de3d533ff88756b752386f049972bd1a09232",
+      "script": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70",
+      "source": "70608fb986b608e75c0c625b79db96da3dadecd81cfcfd752d189d1f108c54e6"
+    },
+    "Ch6Upper.Plane56Slope": {
+      "elaboration": "668b242cbcd7cce53f1f7fe1af820f142da29e2de4b9bc8f42e4018357de5ca9",
+      "object": "c8d243915855c237f0df2f57985decda3b5bc19860684363110b58d3efcda8be",
+      "origin": "LeanChecker.replayFromImports",
+      "replay": "6ff3ce67648e754491c02bff69c799a253111877aedc5dff7ac3096919859462",
+      "replayed_object": "c8d243915855c237f0df2f57985decda3b5bc19860684363110b58d3efcda8be",
+      "script": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70",
+      "source": "5f4d717f8d978f336f128499b52e913a5ee71aa7ddebbbccdd7d37703717324f"
+    }
+  },
+  "parents": {
+    "Plane56": "e3cd22ab64ae484938fb67e8cd1c970d8093c12b8b3a4188dfc19189f5aad161",
+    "Upper": "45c95b1203fa8258afa4fdd7276da53cd700626770ec89798c31169db484bfaa"
+  },
+  "pins": {
+    "Cli": "34f029c3662d55f9d83b8231c636030769aaa555",
+    "LeanSearchClient": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+    "Qq": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+    "aesop": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+    "batteries": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+    "importGraph": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "plausible": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+    "proofwidgets": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+  },
+  "roots": [
+    "Ch6Upper.Plane56Bounds",
+    "Ch6Upper.Plane56Estimates",
+    "Ch6Upper.Plane56Slope",
+    "Ch6Upper.Plane56Implicit",
+    "Ch6Upper.Plane56PosBase",
+    "Ch6Upper.Plane56NegBase"
+  ],
+  "sources": {
+    "Ch6Upper.BoxAnalyticInverse": "04a10d0a0d00debce1ad8b57e5f5c67f05171b2c52041626c3a8d1f9b297c16e",
+    "Ch6Upper.DyadicChart224": "7d017386afb95d058ec5a20a716053dea1b656ba58c581dbe4dc300568b92da1",
+    "Ch6Upper.Eight55Data": "6ed4de49a005f0190b3b8a6acb293a36faa27b46742f372c0f1c39ef6e7e857c",
+    "Ch6Upper.Eight55EqualHead": "f38c6ff57ce74bbe83996e3f029a44f1f206b8af1cba0b90c9c79caf4898e8ca",
+    "Ch6Upper.Eight55Model": "71de8ce616d488fed59a00908dd559a50642104ad440242fe71f14fe9bf1c394",
+    "Ch6Upper.Plane56Analytic": "a5b28c0ae6c81bd9f68ed8c8e960d5657ec09d6e9d625b431483a94fcc1e10e0",
+    "Ch6Upper.Plane56Bounds": "c59e5f820753ca9d270170815944f2c1407dc8ce387ccfd19eaf6488deba8897",
+    "Ch6Upper.Plane56Chart": "daf6966a1549df34c1779c2cfbf55a4a8f85959e86d62f900ef2d41108b7a2bb",
+    "Ch6Upper.Plane56Circuit": "aad4073ef337669aec03307bb456b0f666709a7f9cb3834a19e3b5bffd4a901e",
+    "Ch6Upper.Plane56Dual": "51fa49dab561cce57dc3706de1f6368d5f565c61033a4fe463b8c79ef5c42539",
+    "Ch6Upper.Plane56Estimates": "3f083581044e80970bb1e7f9c61a925c869e2bc21d61ea01ff344eb376e31ac6",
+    "Ch6Upper.Plane56Head": "54a5515feca5e3bfe2f7f4f40f7d240629bbf4bd59f11f76f1a8e62409802dc9",
+    "Ch6Upper.Plane56Implicit": "7f3a5072c11665ef1b1abcee6cc078236ce4c147df2b0c57b934b53629075183",
+    "Ch6Upper.Plane56NegBase": "21c813d69d38e161129432fa8e2cd784018b4f6c9011a987309165774ca1fbbf",
+    "Ch6Upper.Plane56PosBase": "70608fb986b608e75c0c625b79db96da3dadecd81cfcfd752d189d1f108c54e6",
+    "Ch6Upper.Plane56Readout": "a4536ad74e81d77f1cdbc4a0ade548b00af8d3dc07de32ac7b83470e13a8827e",
+    "Ch6Upper.Plane56Slope": "5f4d717f8d978f336f128499b52e913a5ee71aa7ddebbbccdd7d37703717324f",
+    "Ch6Upper.PolyBallBridge": "6bdae998ec2c043dd926765c781ad40dfabc0778922aff549806c5b1ff4024e3",
+    "Ch6Upper.PolyBallSoundness": "518898dadf785347f2db1ca06ee364b1c97fe5358353b6365f5e231c48bb24a3",
+    "JetWords.HighBlock": "80c07062ff6a78ee2edc8f5a99f3b5420744a955d5681ddaa48e88860bd57f60",
+    "JetWords.LowPlane": "5bdf6d5e8b51e61f95d68dec2d5aba5bf25626fdd0daf1c3d785414f5782f95e",
+    "JetWords.LowTargets": "8a680dd85dd9b4511b4998422f8630f0bb88d6168f800d73c2e5f901c09dd913",
+    "JetWords.Monomial56": "dc1d93760f18fbf1b516d61aa76825916f3692ea357d76ca212565757b2dc5c8",
+    "JetWords.PhysicalRoot": "227b9745906e96b1faf4a7edb22004370e3642dc8a025d52f1e89ab9cf9c904f",
+    "JetWords.ReadoutScale": "78c26ffc7bce19a68ed995945f1c24e5fa3e169275bde80fe8d189e2595734ab",
+    "MatrixCertificates.Degree30Conclusion": "f9cfa1fc03c9325581901ba7144a18d89006626c461a0eb02f37fd1e715c0cca",
+    "MatrixCertificates.Degree30Membership": "d75ff0a2a93aa0f1980e601cc6b91ccf29949891f0d501969058de53b7060b84",
+    "MatrixCertificates.Degree30Result": "fcb237904f7558b7bc76d233bc1f036b171bd9bbe2c87ee9aa38f463e96e3e86",
+    "MatrixCertificates.Degree30Tools": "12f39785dd2009745ce8318e2436aef3dfb4a193e3f03636d62aa5b9e02ce1e9",
+    "MatrixCertificates.Degree31Result": "7122b55cfe6a16660dbc151a15774635e82667273407246b74abb18cfd444d5e",
+    "MatrixCertificates.Degree32SevenCost": "ae8a00eb64e2bcf83331108213792b67038232bd2268a636e0202e0d6812c97e",
+    "MatrixCertificates.Interval": "0b31218586d495832b9fe56604afa1bff8d3834375caf84c90f918a44af4cd8e",
+    "MatrixCertificates.IntervalBounds": "faa75ef1641d6ab868c8b9527403dab921a341196dde2a1945e5d2649b526efb",
+    "MatrixCertificates.IntervalRoot": "ae487b33ef56c8413030c733bdbe98010ddc3cd570fb17e43af32b54622b5e84",
+    "MatrixCertificates.MultiplicationChartDimension": "cae9ff4f8673d2eb4600a61e638a74c730de68b7bf7b847aafa229f6265413f5",
+    "MatrixCertificates.MultiplicationDegree": "b8e21fdebf1197cfd940c615fddd1a252b14fbb297f2a7c25532e0271717a62d",
+    "MatrixCertificates.MultiplicationDichotomy": "7c27c4a3b293b60428791de13d55500fb8e107b9a60235aee28c6790cc7823fe",
+    "MatrixCertificates.MultiplicationHole": "c7272492be49ce15740dcee841f855e8794b99f431a43db4965d8d23e57ccdc2",
+    "MatrixCertificates.MultiplicationLower": "768a08c085b1d154f3131de459d38b8c8eb0a86a935339c8c505ab675c465df2",
+    "MatrixCertificates.MultiplicationNormalizedFactors": "d33ea180b0c85059f0353974ea9e89deefce6811234fb4ea0fb67d6f0cffd245",
+    "MatrixCertificates.MultiplicationPivotCount": "0d6228d287f16e4717e63bc8f1cbf3d5b2e8b85eece172ae60fdc3f7c7e0fa0f",
+    "MatrixCertificates.MultiplicationScaling": "e711575433ebb460f7e04884824a9fb15019fb76fb8f3e58c214a8d02483344b",
+    "MatrixCertificates.MultiplicationSymbolicCharts": "aca7f3f7802f1251487e15cbe5908a9887167c1c7a3d2a3fe64e2730a37f9889",
+    "MatrixCertificates.MultiplicationThirty": "32ce6a0e4a2b73725560855a6add0a01a27cbea6509fac1dfc196e2f863c05e1",
+    "MatrixCertificates.MultiplicationThirtyBounds": "5d44e8df74901da7ba13729b393beddda0b7dd2e5828eb81b05ea1b01422c3a5",
+    "MatrixCertificates.MultiplicationThirtyBounds0": "9d7ffb8b2ec84f554ebe5a1df5f194d15a04ea3f38a2ef94c5f985ef879f7b8d",
+    "MatrixCertificates.MultiplicationThirtyBounds1": "8bd471aac816d2f720607e471153e3fcf498c309b5dfd364ff649b223e803d00",
+    "MatrixCertificates.MultiplicationThirtyBounds2": "b167f1a1ed93ac108dbb19a47ca97d56176b931609adee0ad054adc37a0145ba",
+    "MatrixCertificates.MultiplicationThirtyBounds3": "8a0d4a892c262e564277508bff391f42308927f0bc11517a1956b5ad889d111d",
+    "MatrixCertificates.MultiplicationThirtyCertified": "8d713a7fe2bbfa484e2c954f9bb6f84768c4e71deff14c10d2959c631a5fae20",
+    "MatrixCertificates.MultiplicationThirtyChecked": "214aec10a62d64e856e64c2a1da1022738739cfc741f94ac6d51be892c888ad6",
+    "MatrixCertificates.MultiplicationThirtyData": "8d5b7f705afdf0dfe05f049d7b1c1f4deba9f7807014c33176d03b350314c6a3",
+    "MatrixCertificates.MultiplicationThirtyModel": "0a0d19e846e71ae62ec0fa23d174971666aedaeb39f98ee00245ad452bcf7c27",
+    "MatrixCertificates.MultiplicationThirtyRel": "9d5c94c5a53ce9a7dcaad80a608db8e9df82b360077a64ac9ba3fd3f1a375e31",
+    "MatrixCertificates.MultiplicationThirtyRoot": "8866540d25d279d97119f034b0064e5a8518787f692619965929ab1c8d69bae8",
+    "MatrixCertificates.MultiplicationThirtyRows.R00": "d7b27685366baa6a245071ff38d335d65f958998d69e927cdcafc0858bc25e09",
+    "MatrixCertificates.MultiplicationThirtyRows.R01": "655fa8016a369c5700b012296c1c07abc8a1c65af259eee7c44cb98bab1f62f8",
+    "MatrixCertificates.MultiplicationThirtyRows.R02": "172f66696e5486b6456970250c8f2224db2073c05a5dd6c8589928b9438ed895",
+    "MatrixCertificates.MultiplicationThirtyRows.R03": "fb7e440286cb8ff9a512b2498b93e6fb4b1c0847ddd6acb5d16df94f6777e949",
+    "MatrixCertificates.MultiplicationThirtyRows.R04": "688929e1d57d61a55036639c997d677f19f0c51dfa7e3fe0d63a062d6802f40b",
+    "MatrixCertificates.MultiplicationThirtyRows.R05": "72d4fad578a1066da50fb9baeee88fb159a2223eeb18d380c077eacea0d1f9a5",
+    "MatrixCertificates.MultiplicationThirtyRows.R06": "360daa39aba5fdaef264fca62c5216dbbbaa8c9d3a78b588e0918ad456b539df",
+    "MatrixCertificates.MultiplicationThirtyRows.R07": "cc225f8fd3511409b9b0906aad3bc452d2713d361084ebd374c19deb73f2ff0d",
+    "MatrixCertificates.MultiplicationThirtyRows.R08": "681d1504e6c86d8a2e3f6600cde7ca86f969aa84a83c6ab4049641107c5b5d89",
+    "MatrixCertificates.MultiplicationThirtyRows.R09": "7d1d82d1ec485a6de3ffbc759335d66d5a06e79b39c58c23b498c7ef3835146a",
+    "MatrixCertificates.MultiplicationThirtyRows.R10": "af729d5afa0f05f0c75f1720fdeeb8228ece32670e666b8f093857ba45d660eb",
+    "MatrixCertificates.MultiplicationThirtyRows.R11": "c763f9b7aee2d14535169396f5aeeab0d5b3c2c4b371463debf9cd14585fe78c",
+    "MatrixCertificates.MultiplicationThirtyRows.R12": "8aa323b7f8aeec0a5271c5792c62eabbef84df9ac6484bec57447487b905ec34",
+    "MatrixCertificates.MultiplicationThirtyRows.R13": "2e89161fb5edfcb67d450c9124b61a27f8c2d53c2f562b724a9d58ba260f2354",
+    "MatrixCertificates.MultiplicationThirtyRows.R14": "1cf8b2a3dff68d465a6dbb83a6b3acef2b4e72cd9a588d4b7c0143ef0f13416a",
+    "MatrixCertificates.MultiplicationThirtyRows.R15": "f4644b687654356f615ba12e72509406ece26e975437f8a2fb60d9f7cdc6dc91",
+    "MatrixCertificates.MultiplicationThirtyRows.R16": "2aa36d6bfb4a09258bd0581d8db17ab8f9cb2e20385d9c811c367a2c903a3f48",
+    "MatrixCertificates.MultiplicationThirtyRows.R17": "888dd814095292d2cde61a282a9fe240556738956d3e4a8116e5cc984a1bd8c9",
+    "MatrixCertificates.MultiplicationThirtyRows.R18": "6a460ff568275f373ec5ce0983094efe9912a2b947f36f6a25f19cddacc8b5d0",
+    "MatrixCertificates.MultiplicationThirtyRows.R19": "75b8e6f5aeef9f484399c77e4941ebc479aa52410083479d83281bc747592b6e",
+    "MatrixCertificates.MultiplicationThirtyRows.R20": "b31dd8e66a6f342a42edff5823ffabda2262fb7ce9603541e4857bc2b8032432",
+    "MatrixCertificates.MultiplicationThirtyRows.R21": "b32e92428021f0ced3fdd55d6949ba90cb1587dbca0868d8b376f9b7e8bdcc7b",
+    "MatrixCertificates.MultiplicationThirtyRows.R22": "d4678f2c449c69cc645ff04d82d89acd7aa8dc8285afefffa136849029435856",
+    "MatrixCertificates.MultiplicationThirtyRows.R23": "dd833bae20dc83df2a8ff519ea4524df16fbebb8be3e5d9d29aed3a7fe8601d7",
+    "MatrixCertificates.MultiplicationThirtyRows.R24": "730956aa41a516151174fe5105f8690bb0e3626c83070dbf5430ee65b0f55892",
+    "MatrixCertificates.MultiplicationThirtyRows.R25": "748cba40857c8edd326f4bfcb7c6e14549e8bcaa39a8cfaf70893873b1ac3fb2",
+    "MatrixCertificates.MultiplicationThirtyRows.R26": "c0dd6645e90d4c0d950555f56eab02bd76fdaf2ab5148ec617bd4b4e28bb4280",
+    "MatrixCertificates.MultiplicationThirtyRows.R27": "b18df5da6081170304d52de40e4a31a4daa3b30b39b370bc95f0fad62395c6a8",
+    "MatrixCertificates.MultiplicationThirtyRows.R28": "2ed4468220d32802f029b7832162c8c83863795bff11a95a6f0e163219295884",
+    "MatrixCertificates.MultiplicationThirtyRows.R29": "cf3f6e8693b4c6135646d61165530c19b0322fd2aed070d95b8617b673758261",
+    "MatrixCertificates.MultiplicationThirtyRows.R30": "bfc1eb66618c4a8dfbcd39da7cb25eb5191d44f18515d73edb5e7934df290401",
+    "MatrixCertificates.MultiplicationUpper": "56351b3f09d72f0503e3424defed2d31e99ee414801c56fb15398d57807e7732",
+    "MatrixCertificates.MultiplicationUpperDegrees": "b1e7e83440630355dee52f45f8457e93da6a6a64e99ef322595b6f9e736e3abd",
+    "Spectra.Extension": "6f9a5cf11e3178973fba8865d88f4e6f977c79e6ccb45302e962be94aa9b7d7b",
+    "Spectra.Possible": "2a514c72ada57f0d578e3f9ad37ad0db0b870f53f8f0d844e1c93b3a6debb6ae"
+  }
+}
