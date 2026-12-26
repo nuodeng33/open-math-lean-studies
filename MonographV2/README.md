@@ -18,6 +18,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [3 · Further finite systems](WideJobs/README.md) | Six additional systems including the five claims for 177. The candidate inventory checks the original equations and restores each exact source. |
 | [3 · Verified eliminations](WideReceipts/README.md) | The [index](WideReceipts/Index.json) lists completed cases among the six additional systems. Only the recorded claims over the original equations are included. |
 | [3 · Larger certificates](LargeReceipts/README.md) | The [receipt index](LargeReceipts/Index.json) includes the original balanced system 003. Its 147 modules have an independent kernel replay. |
+| [3 · Partitioned kernel replays](SplitReceipts/README.md) | System 238 proves the unit ideal for the eleven original equations of te0300w in characteristic 31. Its 37 source modules were verified in 84 parts and seven independent kernel batches. The [index](SplitReceipts/Index.json) links each completed claim to its replay. |
 | [3 · Quadratic displacement](Shift/README.md) | The two implications from the eleven normalized residue equations in Section 3.7 |
 | [3 · Ordered samples](Chapter03/Lean/OrderedSample.lean) | Original remainders, signed errors and Jacobian residues, with the parity implication kept conditional |
 | [3 · Constant chart 24](Chapter03/Lean/SecondFiniteConstantNeitherSplit.lean) | Two branches for the printed pair of residual equations in the second reflection |
