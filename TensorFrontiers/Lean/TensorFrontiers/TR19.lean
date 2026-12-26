@@ -8,6 +8,7 @@ public import TensorFrontiers.TR19.Isolation.Certificate
 public import TensorFrontiers.TR19.Odd
 public import TensorFrontiers.TR19.Reduction
 public import TensorFrontiers.TR19.Selector
+public import TensorFrontiers.TR19.Xor.Table
 
 /-!
 TR-19, sharp real rank-one approximation ratios.
@@ -19,6 +20,8 @@ TR-19, sharp real rank-one approximation ratios.
 * `TensorFrontiers.TR19.Isolation.tr19` provides a second isolating interval
   derived from the actual projected polynomials.
 * `TensorFrontiers.TR19.Small.exact_xor` and `Small.periodic` give direct formulas.
+* `TensorFrontiers.TR19.Xor.table` gives the value in 206 small four-mode formats.
+* `TensorFrontiers.TR19.Hopf.Many.zero_property` proves the finite product parity test.
 * `TensorFrontiers.TR19.competition` gives strict finite dictionary gaps and
   quantitative convergence from the same certificate.
 -/

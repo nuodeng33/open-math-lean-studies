@@ -26,7 +26,7 @@ def quick : (d : ℕ) → (Fin d → ℕ) → Option ℕ
 
 variable {d : ℕ}
 
-private theorem raise {n : Fin (d+1) → ℕ} (hn : ∀ i, 2 ≤ n i)
+theorem extend_reciprocal {n : Fin (d+1) → ℕ} (hn : ∀ i, 2 ≤ n i)
     (i : Fin d) (hi : hrDim (n 0 - 1) ∣ n i.succ)
     {k : ℕ} (hk : reciprocal (fun j : Fin d => n j.succ) k) :
     reciprocal n (n 0 * k) := by
@@ -65,7 +65,7 @@ theorem quick_sound (n : Fin d → ℕ) (hn : ∀ i, 2 ≤ n i) (hm : Monotone n
       · rename_i hit
         obtain ⟨i,hi⟩ := hit
         obtain ⟨k,hk,rfl⟩ := Option.map_eq_some_iff.mp he
-        exact raise hn i hi (ih _ (fun j => hn j.succ)
+        exact extend_reciprocal hn i hi (ih _ (fun j => hn j.succ)
           (fun _ _ h => hm (Fin.succ_le_succ_iff.mpr h)) hk)
       contradiction
 

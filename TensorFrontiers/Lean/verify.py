@@ -2,7 +2,10 @@
 """Rebuild in an empty directory, check the axiom inventory, and replay in Lean."""
 
 import argparse
+import itertools
 import json
+from functools import reduce
+from operator import xor
 import os
 import re
 import subprocess
@@ -118,9 +121,32 @@ def dependencies(base):
 def examples(env, lean):
     result = run(lean, *FLAGS, "--run", "Query.lean", env=env, echo=True)
     found = [int(n) for n in re.findall(r"tau = 1/sqrt\((\d+)\)", result)]
-    expected = [19, 28, 404, 4000000000004, 100, 113, 301, 42, 120]
+    expected = [19, 28, 404, 4000000000004, 100, 113, 301, 42, 120, 258, 168, 76, 29, 41, 43, 46, 50, 134]
     require(found == expected, f"unexpected demonstration results: {found}")
     require("[5, 5, 5, 5]  general certificate branch" in result, "missing general branch")
+
+
+def small_table(env, lean):
+    """Compare the fast path to literal counts of index tuples, independently of Lean's DP."""
+    result = run(lean, *FLAGS, "--run", "Query.lean", "--small", env=env, echo=True)
+    rows = {}
+    for line in result.splitlines():
+        if not line.startswith("["):
+            continue
+        dims, body = line.split("  ", 1)
+        dims = tuple(json.loads(dims))
+        require(dims not in rows, f"duplicate format {dims}")
+        rows[dims] = body
+    skipped = {(5, 5, 5, 5), (5, 5, 5, 6), (5, 5, 5, 7), (5, 5, 6, 6)}
+    cases = {v for d in (3, 4) for v in itertools.combinations_with_replacement(range(2, 9), d)}
+    require(set(rows) == cases, "incorrect list of small formats")
+    for dims, body in rows.items():
+        if dims in skipped:
+            require(body.startswith("general certificate branch"), f"unexpected shortcut {dims}")
+            continue
+        m = sum(reduce(xor, index) == 0 for index in itertools.product(*map(range, dims)))
+        require(body.startswith(f"tau = 1/sqrt({m})  "), f"unexpected result for {dims}")
+    print(f"Verified {len(cases) - len(skipped)} exact outputs and {len(skipped)} fallback selections.")
 
 
 def audit(env, lean, modules):
@@ -168,6 +194,7 @@ def verify(work, packages, fresh):
         run(lean, *FLAGS, "-o", target, path.relative_to(wd), cwd=wd, env=env, echo=True)
     audit(env, lean, modules)
     examples(env, lean)
+    small_table(env, lean)
     replay(env, checker, modules)
     if fresh:
         run(checker, "-v", "--fresh", ROOT, env=env, echo=True)

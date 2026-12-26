@@ -30,6 +30,20 @@ open Lean
 #print axioms TensorFrontiers.TR19.Menu.W_lt_one_iff
 #print axioms TensorFrontiers.TR19.Menu.finite_eq_iff
 #print axioms TensorFrontiers.TR19.Menu.W_sq_error
+#print axioms TensorFrontiers.TR19.Effective.dispatch_sound
+#print axioms TensorFrontiers.TR19.Effective.oddPrefix_sound
+#print axioms TensorFrontiers.TR19.Xor.counts_eq_card
+#print axioms TensorFrontiers.TR19.Xor.available
+#print axioms TensorFrontiers.TR19.Xor.table
+#print axioms TensorFrontiers.TR19.FourMixed.two
+#print axioms TensorFrontiers.TR19.FourMixed.three
+#print axioms TensorFrontiers.TR19.FourMixed.paired_five
+#print axioms TensorFrontiers.TR19.FourMixed.paired_six
+#print axioms TensorFrontiers.TR19.FourMixed.quad
+#print axioms TensorFrontiers.TR19.FourPfaffian.square
+#print axioms TensorFrontiers.TR19.FourPfaffian.rectangle
+#print axioms TensorFrontiers.TR19.Hopf.Many.zero_property
+#print axioms TensorFrontiers.TR19.Examples.arithmetic_branch
 
 private def expected : List (Name × List Name) := [
   (``TensorFrontiers.TR19.entrywise, [
@@ -46,7 +60,18 @@ private def expected : List (Name × List Name) := [
     ``TensorFrontiers.TR19.Effective.separated,
     ``TensorFrontiers.TR19.grid_error,
     ``TensorFrontiers.TR19.Effective.quick_sound,
-    ``StructureCompetition.RealProjection.Control.lift]),
+    ``StructureCompetition.RealProjection.Control.lift,
+    ``TensorFrontiers.TR19.Effective.dispatch_sound,
+    ``TensorFrontiers.TR19.Effective.oddPrefix_sound,
+    ``TensorFrontiers.TR19.Effective.xor_extension,
+    ``TensorFrontiers.TR19.Effective.extra_sound,
+    ``TensorFrontiers.TR19.Xor.available,
+    ``TensorFrontiers.TR19.tau_odd_reduction_iff,
+    ``TensorFrontiers.TR19.FourMixed.quad,
+    ``TensorFrontiers.TR19.FourPfaffian.square,
+    ``TensorFrontiers.TR19.FourMixed.paired_five,
+    ``TensorFrontiers.TR19.FourMixed.two,
+    ``TensorFrontiers.TR19.Hopf.Many.zero_property]),
   (``TensorFrontiers.TR19.solve, [
     ``TensorFrontiers.TR19.Effective.arithmetic,
     ``TensorFrontiers.TR19.Effective.universal,
@@ -54,7 +79,11 @@ private def expected : List (Name × List Name) := [
     ``TensorFrontiers.TR19.Effective.gapStep,
     ``TensorFrontiers.TR19.Effective.quick,
     ``TensorFrontiers.TR19.gK,
-    ``TensorFrontiers.TR19.Effective.linear]),
+    ``TensorFrontiers.TR19.Effective.linear,
+    ``TensorFrontiers.TR19.Effective.dispatch,
+    ``TensorFrontiers.TR19.Effective.oddPrefix,
+    ``TensorFrontiers.TR19.Xor.counts,
+    ``TensorFrontiers.TR19.Effective.fourSpecial]),
   (``TensorFrontiers.TR19.competition, [
     ``TensorFrontiers.TR19.solve_correct,
     ``TensorFrontiers.TR19.Menu.fixed_dictionary,
@@ -81,7 +110,37 @@ private def expected : List (Name × List Name) := [
   (``TensorFrontiers.TR19.Isolation.tr19, [
     ``TensorFrontiers.TR19.Isolation.polynomial_root,
     ``TensorFrontiers.TR19.Isolation.separation_lt,
-    ``TensorFrontiers.TR19.grid_error])]
+    ``TensorFrontiers.TR19.grid_error]),
+  (``TensorFrontiers.TR19.Xor.table, [
+    ``TensorFrontiers.TR19.Xor.count_four,
+    ``TensorFrontiers.TR19.Xor.exact_four,
+    ``TensorFrontiers.TR19.Xor.available,
+    ``TensorFrontiers.TR19.FourMixed.paired_upper,
+    ``TensorFrontiers.TR19.FourMixed.quad_upper,
+    ``TensorFrontiers.TR19.FourMixed.plane_defect,
+    ``TensorFrontiers.TR19.FourPfaffian.selection,
+    ``TensorFrontiers.TR19.FourPfaffian.pair_loss,
+    ``TensorFrontiers.TR19.FourNine.coefficient,
+    ``TensorFrontiers.TR19.Hopf.FiveTest.coefficient,
+    ``TensorFrontiers.TR19.Hopf.Many.count,
+    ``TensorFrontiers.TR19.Hopf.Many.obstruction,
+    ``StructureCompetition.BinaryMode.orthogonal_image_basis]),
+  (``TensorFrontiers.TR19.FourMixed.quad, [
+    ``TensorFrontiers.TR19.FourNine.nine_zero,
+    ``TensorFrontiers.TR19.FourNine.coefficient,
+    ``TensorFrontiers.TR19.FourMixed.frame_defects,
+    ``TensorFrontiers.TR19.Hopf.Many.zero_property]),
+  (``TensorFrontiers.TR19.FourPfaffian.rectangle, [
+    ``TensorFrontiers.TR19.FourPfaffian.selection,
+    ``TensorFrontiers.TR19.FourPfaffian.coefficient,
+    ``TensorFrontiers.TR19.Hopf.Many.zero_property]),
+  (``TensorFrontiers.TR19.FourMixed.paired_six, [
+    ``TensorFrontiers.TR19.Hopf.five_zero,
+    ``TensorFrontiers.TR19.Hopf.FiveTest.coefficient,
+    ``TensorFrontiers.TR19.FourMixed.two_defects]),
+  (``TensorFrontiers.TR19.Xor.counts_eq_card, [
+    ``TensorFrontiers.TR19.Xor.tensor_mass,
+    ``TensorFrontiers.TR19.Xor.coordinate_sq])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

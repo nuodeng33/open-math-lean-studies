@@ -1,7 +1,7 @@
 module
 
 public import TensorFrontiers.TR19.Effective.Arithmetic
-public import TensorFrontiers.TR19.Effective.Quick
+public import TensorFrontiers.TR19.Effective.Dispatch
 
 /-! A total map from mode sizes to an integer polynomial and a rational
 isolating interval. The real-analytic definitions occur only in its proof. -/
@@ -18,18 +18,18 @@ variable {d : ℕ} (n : Fin d → ℕ)
 /-- All branches are executable definitions. The fallback has extraordinarily
 large size bounds and is intended as a finite specification. -/
 def solve : Output :=
-  match quick d n with
+  match dispatch d n with
   | some m => linear m
   | none => arithmetic n
 
 theorem solve_correct (hm : Monotone n) (hn : ∀ i, 2 ≤ n i) :
     (solve n).Identifies (tau n ^ 2) := by
   rw [solve]
-  cases he : quick d n with
+  cases he : dispatch d n with
   | none =>
     exact arithmetic_correct n (fun i => lt_of_lt_of_le (by decide : 0 < 2) (hn i))
   | some m =>
-    obtain ⟨hp,heq⟩ := quick_sound n hn hm he
+    obtain ⟨hp,heq⟩ := dispatch_sound n hn hm he
     rw [heq]
     exact linear_correct hp
 
