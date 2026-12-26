@@ -1,0 +1,70 @@
+version: "v0.4"
+project:
+  name: "Rational concise cubic counterexamples to border rank equality"
+  description: >-
+    Negative answer to TR-10 with original entrywise complex least border-rank budgets,
+    a named fixed rational cubic example of dimension 9215, and the paper's every-dimension theorem.
+  authors:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  responsible_maintainers:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.AG", "math.RA"]
+  msc2020: ["14N07", "15A69"]
+sources:
+  - title: "TR-10 original question: border rank and symmetric border rank"
+    id: "https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/948b4acd40fdc5ff849adb5a64266d2e43eb4f77/tensor-computations/TR-10"
+    type: "web discussion"
+    relationship: "background"
+  - title: "A counterexample to border Comon's conjecture at minimal border rank"
+    authors: ["Minrui Xu"]
+    id: "https://github.com/nuodeng33/open-math-lean-studies/tree/5426d63df8a6c18c9a47e2b3f93296ef161102e6/TensorFrontiers/TR10/Paper"
+    type: "preprint"
+    relationship: "formalizes"
+  - title: "A symmetric trilinear form with border rank 91 and symmetric border rank 92"
+    authors: ["A. R. Pullagurla"]
+    id: "https://doi.org/10.5281/zenodo.25287230"
+    type: "preprint"
+    relationship: "background"
+    note: "Earlier general separation reported by this preprint; present proof addresses minimal ordinary border rank."
+related_formalizations:
+  - id: "https://github.com/nuodeng33/open-math-lean-studies/tree/5426d63df8a6c18c9a47e2b3f93296ef161102e6/TensorFrontiers/Lean"
+    relationship: "adapts"
+    note: "Unchanged exact proof closure from original v1."
+status:
+  scope: >-
+    The original general negative answer and main paper theorem for all m≥9215.
+    First-flattening conciseness, rational entries, ordinary border rank m, symmetric
+    border rank strictly between m and 4m inclusive on the upper side. No minimal
+    counterexample dimension asserted. No broad priority claim.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex and Dot"
+      tool_setup: "Lean 4.37.1 and fixed Mathlib, trust=0"
+  notes: "AI-assisted research, formalization, and independent AI audit under author direction."
+fidelity:
+  divergences: >-
+    Literal entrywise complex budgets, least natural number predicates and symmetry
+    match original question; no extra hypothesis. The fixed example is existentially
+    exported with proof using original named cubic. The main family theorem includes
+    conciseness as the original first-leg linear independence. Not the unrelated
+    positive or dictionary-learning sections.
+review:
+  status: "author-verified"
+  notes: >-
+    Original saved strict build and independent fresh kernel records for the full
+    TensorFrontiers project (206 modules) passed. Every one of 140 original
+    dependency files in this candidate matches the source SHA list. New isolated
+    Challenge elaborates (three deliberate holes), all 141 proof modules passed strict
+    local source replay under trust=0, and an independent full fresh kernel replay exited 0.
+    All three actual endpoint axiom reports contain only the three standard axioms.
+    The isolated actual stock type dependency comparison passed, 13241 constants, zero mismatches.
+    No official full Comparator verdict is yet claimed. No human peer review or online preflight claimed.
+    The responsible author authorized Apache-2.0 publication of this exact source closure.
