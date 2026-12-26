@@ -12,7 +12,7 @@ SIX = HERE.parent
 ROOT = SIX.parent
 CONE = "Ch4.PolynomialAvoid"
 PREFIX = "Ch6Upper.Plane56"
-PIN = "7b3366c3e4be8c71cca386f87c57ac4bfee652c12446c61f536c49476bd99008"
+PIN = "e7448d9af2e015dd8967e6c7ed941399a6087e28c38256f202c5c425b127285b"
 PLAN = {
     "Readouts":["Record","LargeReadout"],
     "Avoidance":["Thin"],
@@ -23,7 +23,7 @@ PLAN = {
     "Metrics":["MetricRows","JointValue","Conditional","FullDensity","FullSphere"],
     "Bounds":["AxisNormalize","ScaleEstimate","RowLipschitz","BoxCoordinates","AxisDecode","LowerCompare","DominantError","CanonicalLift"],
     "Axis":["AxisBoundary"],
-    "Sections":["SectionChart","SectionModel","SectionTails","SectionOriginal"],
+    "Sections":["SectionChart","SectionModel","SectionTails","SectionOriginal","SectionEndpoints","SectionBounds"],
     "Transfer":["ExteriorWord","Tips"],
     "Comparison":["UpperCompare","JointEstimate"]
 }
@@ -66,7 +66,7 @@ def catalogue(names):
     tags = []
     if "Record" in names:
         tags.append("Pivots56")
-    if "ExteriorWord" in names:
+    if "ExteriorWord" in names or "SectionBounds" in names:
         tags.append("Regular56")
     if "AxisAccess" in names:
         tags.append("Upper")

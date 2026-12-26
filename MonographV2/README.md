@@ -38,6 +38,8 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [3 · Polynomial matrix for 019](Chapter03/Lean/FirstSliceSmall019.lean) | The unit ideal criterion reduces to two exceptional restrictions and membership in the column span of a four-by-twenty matrix over a localization. It includes the case $f=0$ without a reducedness assumption. The remaining tests are open. |
 | [3 · Conjugates at a place](Chapter03/Lean/FirstPoleRegular.lean) | The number of embeddings with at least one coordinate unbounded at a chosen place equals the sum of ramification indices times residue degrees at the corresponding primes. |
 | [3 · Second pencil](Chapter03/Lean/SecondPoleLinkElimination.lean) | Elimination lemmas for the second pencil. Its parity calculation still requires the geometric cases. |
+| [3 · Unbounded conjugates](Chapter03/Lean/FirstPoleNormal.lean) | The ramification and residue formula counts unbounded conjugates in any algebraically closed valued overfield with the specified center. The proof constructs its finite normal closure internally. |
+| [3 · Two second-pencil tests](Chapter03/Lean/SecondPoleLinkPlaneRank.lean) | Rank restrictions on two open planes and [bounds on the slope](Chapter03/Lean/SecondPoleLinkSlope.lean) in the constant-pole calculation. |
 | [3 · Three hyperplanes](Branches019/README.md) | These are candidate certificates for the restrictions $x=0$, $D=0$ and $f=0$ in 019. The complement $xfD \ne 0$ still needs a separate proof. |
 | [3 · Ordered pencils](Chapter03/README.md) | Three Jacobian residues, even geometric degree of the mixed map H, coordinate recovery and the second reflection, including the corrected sign in the row combination of Section 3.7 |
 | [4 · Joint density](Chapter04/STATEMENTS.md) | Real chart closures and worst errors, quotient bases, B and C degeneracies, Euclidean bounds, Taylor limits, the projective double cover, all six levels of the Taylor flags and the generic parity criterion |
@@ -62,6 +64,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [5 · Lower limits](Chapter05/RemoteEvidence/Index.json) | For each of $d$, $d_{\mathrm{all}}$ and $d_{\mathrm{capped}}$, the normalized lower limit is at least $613/1000$. The [proof](Chapter05/Transfer/Endpoints/AllLimits.lean) applies the [comparison of the three models](Chapter05/Transfer/Endpoints/AnalyticWiring.lean) and the converse. |
 | [5–6 · Prefix ranks and quartic geometry](Chapter05/PrefixBase/README.md) | Rank and reconstruction lemmas, horizontal cylinders, tilted closures and the projection test for a chamber |
 | [6 · Eight-product histories](Chapter06/Eight/sources.json) | The actual finite sieve, generic flag finiteness, all 32 open images and 31 archived inverse checks |
+| [6 · Contacts and radii](Chapter06/Quartic56/src/Ch6Upper/Plane56SectionBounds.lean) | When two intervals overlap, the projection width and chamber inradius control the inradius of the piece. The contact and connected-component statements are proved for the original chart. |
 | [6 · Interval criterion](Chapter06/Quartic56/src/Ch6Upper/Plane56SectionOriginal.lean) | The open gap at degree 56 for eight products is nonempty exactly when the interval overlap occurs, equivalently when the graph test fails at some rational data and positive rational tolerance. The existence question remains open. |
 | [6 · Euclidean error](Chapter06/Quartic56/README.md) | Recover an ordered history, embed the quartic line in the original coefficient space and compare worst errors under a thin exceptional set. |
 | [6 · Original charts](Chapter06/History/src/CanonicalLiteral32.lean) | For each named word the original register history and the guarded canonical chart have the same output set. |
@@ -77,6 +80,8 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [6 · Weighted boxes](Lean/WeightedBoxes.lean) | Exact invariance of the proportion of computable centered monic polynomials under positive weighted dilation |
 | [6 · Simultaneous constraints](Lean/JointBoxResidual.lean) | Rectangular fixed points, a simultaneous residual equation and the normalized six-product consumer |
 | [6 · Tilted history 56](Lean/Ch6Upper/Plane56History.lean) | The eight steps have pivots 2, 4, 5, 10, 14, 28, 24 and 56. The seventh pivot arises from cancellation. |
+| [6 · Opposite signs](Lean/Ch6Upper/Plane56LiftAll.lean) | Regular realization at the three-coordinate bound and exact eight-product realization of every $X^{56}+q$ for $\deg(q)\le5$. |
+| [6 · Boundary inverse](Lean/Ch6Upper/Plane56AxisInverse.lean) | A closed readout box of radius $2^{-92}$ around the translated reference point, with all coefficients restored on the eight-product circuit. |
 | [6 · First degree-56 inverse](Lean/Ch6Upper/Plane56Positive.lean) | All 55 derivative columns and all rows of the positive chart certify a regular inverse on the closed box of radius $2^{-100}$. |
 | [6 · Two planar tests](Lean/JetWords/Angles.lean) | Sharp angular radii and the [closed-component criterion](Lean/JetWords/Touch.lean) for a projected open interval |
 | [7 · Presentations](EditionOne/Chapter07/sources.json) | Connected images, coverings, the cubic example and artificial components |
@@ -275,6 +280,12 @@ Run `python -B MonographV2/replay.py Box56` to check the [15 new modules](Eviden
 The [original axis point](Lean/Ch6Upper/Plane56AxisReference.lean) gives a centered target in degree 56 after translation. The [local inverse](Lean/Ch6Upper/Plane56AxisInverse.lean) realizes every perturbation of its 55 free coefficients in the closed box of radius $2^{-92}$ using eight products. The parameter box has radius $2^{-68}$ and the parameter at index 23 stays above $1/10$. The certificate subtracts $X^3$ on both sides of the auxiliary equation. The final polynomial has exactly the prescribed coefficients.
 
 Run `python -B MonographV2/axis_witnesses.py` to reconstruct the reference data, 55 columns and 3,025 integer entries of the approximate inverse from the original seed. Run `python -B MonographV2/replay.py Axis56` to check the [eleven Lean modules](Evidence/Axis56/manifest.json) and their dependencies.
+
+## Chapter 6 · Regular realization for the two sign ranges
+
+For a centered polynomial satisfying the [low-coordinate bound](Lean/Ch6Upper/Plane56LiftAll.lean) with positive low size, the prescribed eight gates realize it and all sufficiently close targets. The local parameter selection is differentiable at the target. The derivative of the coefficient map there is surjective. The proof uses the two certified inverse branches and [continues the simple root](Lean/Ch6Upper/Plane56Motion.lean) as all coefficients move.
+
+Run `python -B MonographV2/replay.py Regular56` to inspect the [five modules](Evidence/Regular56/manifest.json), including their links to the signed inverses, the implicit-function argument and the gate history.
 
 ## Chapter 6 · Two planar tests
 

@@ -39,6 +39,16 @@ class JointEvidence(unittest.TestCase):
         with self.assertRaises(ValueError):
             q.modules([p for p in self.pack["parts"] if p != "Closure"])
 
+    def test_interval_bounds_and_program_inputs(self):
+        for name in ("Intervals.degree56_overlap_geometry", "Intervals.projected_contacts",
+                     "Intervals.inradius_bounds", "Intervals.attained_radii",
+                     "Intervals.overlap_contacts", "Intervals.uniform_incidence",
+                     "Intervals.unbounded_vertices", "Axis.axis_seed", "Axis.small_in_full",
+                     "QuarticLine.exterior_image", "QuarticLine.missed_line"):
+            self.assertIn("Ch6Upper.Plane56." + name, self.pack["endpoints"])
+        for m in ("Ch6Upper.Plane56AxisInverse", "Ch6Upper.Plane56LiftAll"):
+            self.assertIn(m, self.pack["linked"])
+
     def test_plan(self):
         for labels in [[], ["Readouts", "Readouts"], ["Histories"], ["Transfer"], ["unknown"]]:
             with self.subTest(labels=labels), self.assertRaises(ValueError):

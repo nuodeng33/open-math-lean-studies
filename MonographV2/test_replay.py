@@ -541,6 +541,23 @@ class BoundaryAxis(unittest.TestCase):
                 axis.data(original)
 
 
+class LiftAtBothSigns(unittest.TestCase):
+    def test_differentiable_lift(self):
+        data = replay.read_packet("Regular56")[0]
+        self.assertEqual(set(data["parents"]), {"Box56", "Pivots56", "Inverse56"})
+        self.assertEqual(len(data["sources"]), 131)
+        self.assertEqual(len(data["linked"]), 61)
+        self.assertEqual(len(data["modules"]), 5)
+        self.assertEqual(data["roots"], ["Ch6Upper.Plane56LiftAll"])
+        for n in ("find_root", "SimpleRoot.lift", "SimpleRoot.regular", "Realized.history",
+                  "regular_from_branches", "regular_three_coordinates"):
+            self.assertIn("Ch6Upper.Plane56." + n, data["endpoints"])
+        for n in ("NegCertificate", "Positive", "Implicit", "Exact", "History"):
+            self.assertIn("Ch6Upper.Plane56" + n, data["linked"])
+        self.assertEqual(set(data["objects"]), {"Ch6Upper.Plane56"+s for s in
+            ("Motion", "LocalProgram", "Regular", "AffineMotion", "LiftAll")})
+
+
 class CentralSix(unittest.TestCase):
     def test_final_rows(self):
         p = replay.read_packet("Central06")[0]
