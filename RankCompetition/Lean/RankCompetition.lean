@@ -5,6 +5,7 @@ import RankCompetition.NR01.Balance
 import RankCompetition.NR01.SubsetMenu
 import RankCompetition.NR01.OddLarge
 import RankCompetition.NR01.Flux
+import RankCompetition.TR05.Grouped
 
 /-!
 Research results for the two problem statements. The exact target

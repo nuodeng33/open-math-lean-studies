@@ -34,6 +34,13 @@ open Lean
 #print axioms RankCompetition.NR01.Odd.lower_thirteen
 #print axioms RankCompetition.NR01.Odd.shadow_42
 #print axioms RankCompetition.NR01.Odd.exact_43_48
+#print axioms RankCompetition.TR05.pencil
+#print axioms RankCompetition.TR05.one_large
+#print axioms RankCompetition.TR05.one_large_dichotomy
+#print axioms RankCompetition.TR05.grouped
+#print axioms RankCompetition.TR05.complementary_bound
+#print axioms RankCompetition.TR05.Pair.Block.exists_test
+#print axioms RankCompetition.TR05.Group.general_injective
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -100,7 +107,32 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Odd.Frame.mass_eq,
     ``RankCompetition.NR01.Odd.Slice.Rich.sparse,
     ``RankCompetition.NR01.Odd.Chord.concurrent,
-    ``RankCompetition.NR01.upper])]
+    ``RankCompetition.NR01.upper]),
+  (``RankCompetition.TR05.one_large_dichotomy, [
+    ``RankCompetition.TR05.grouped,
+    ``RankCompetition.TR05.complementary_bound,
+    ``RankCompetition.TR05.Pair.Block.ordinary_point,
+    ``RankCompetition.TR05.Pair.Block.residual_inj,
+    ``RankCompetition.TR05.Group.Chart.change_line,
+    ``RankCompetition.TR05.Pair.Block.exists_test,
+    ``RankCompetition.TR05.Group.Chart.good,
+    ``RankCompetition.TR05.Group.Chart.main_inj,
+    ``RankCompetition.TR05.Group.Chart.side_inj,
+    ``RankCompetition.TR05.Group.Chart.Silent.collapse,
+    ``RankCompetition.TR05.Group.Chart.rows,
+    ``RankCompetition.TR05.Group.Chart.spans,
+    ``RankCompetition.TR05.Group.general_injective,
+    ``StructureCompetition.RealProjection.coordinate_iff,
+    ``RankCompetition.TR05.Pair.infinite_of_test,
+    ``NLA.Proofs.TR06.Model.regularDecomposition_decoder_iff,
+    ``RankCompetition.TR05.Pair.angular]),
+  (``RankCompetition.TR05.pencil, [
+    ``RankCompetition.TR05.one_large,
+    ``RankCompetition.TR05.Group.Chart.two_high,
+    ``RankCompetition.TR05.Pair.Block.formula,
+    ``RankCompetition.TR05.Group.Chart.packet_line,
+    ``RankCompetition.TR05.Pair.integral_top,
+    ``StructureCompetition.RealProjection.finite_table])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
