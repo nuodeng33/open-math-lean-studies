@@ -28,6 +28,11 @@ def main():
         print(f"Checking Chapter 5 printed Jacobian input {k}", flush=True)
         subprocess.run([sys.executable, "-B", str(ROOT / "Chapter05/PrintedJ/jobs.py"),
                         "--case", k], cwd=ROOT, check=True)
+    print("Checking archived Jacobian builds", flush=True)
+    printed = ROOT / "Chapter05/PrintedJ"
+    subprocess.run([sys.executable, "-B", str(printed / "baseline.py")], cwd=ROOT, check=True)
+    if args.test:
+        subprocess.run([sys.executable, "-B", str(printed / "test_baseline.py")], cwd=ROOT, check=True)
     index = ROOT / "Chapter05/Published"
     print("Checking Chapter 5 first edition index", flush=True)
     subprocess.run([sys.executable, "-B", str(index / "verify.py"), str(ROOT.parent / "Monograph")],

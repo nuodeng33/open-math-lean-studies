@@ -35,3 +35,18 @@ python3 -B jobs.py --case 1 --verify receipt.b64 --save /new/checked1
 ```
 
 A receiving host can concatenate the fragments with or without newlines. Compare the two hashes in the verifier output to the independently returned summary. This check verifies the recorded identities and every log, including the whole declaration table. The driver records each main object digest plus the digest of the mapping from all artifact names to their digests. An independent rebuild on another host can compare its own object hashes to those in the receipt before using them for downstream linkage.
+
+## Recorded runs
+
+Row 6 passed the determinant check in a fresh Linux build. Its 1,123 by 1,123 Jacobian has determinant 390 in the field of 1,009 elements. The [receipt index](Receipts/index.json) identifies both the canonical record and the compressed archive. Run these checks from this directory to verify the 119 compiled modules, 24 dedicated kernel replays and the audit of 900 declarations, including 641 theorems.
+
+```sh
+python3 -B baseline.py
+python3 -B test_baseline.py
+```
+
+Of the 95 source files shared with [PrintedShort](../PrintedShort), the source digests match for all 95 and the object digests match for 21. The 74 remaining modules are MatrixCertificates dependencies. Their earlier object receipts do not verify these Linux artifacts. Use the following command on the build host to replay all 95 dependencies against the existing build. Preserve the new JSON outside the build directory. This is a separate verification step.
+
+```sh
+python3 -B baseline.py --case 6 --bin /lean/bin --packages /project/.lake/packages --output /new/out6 --result /new/base6.json
+```
