@@ -59,6 +59,21 @@ open Lean
 #print axioms RankCompetition.NR01.Transfer.eventual_bits
 #print axioms RankCompetition.NR01.Transfer.exceeds_vertex_rate
 #print axioms RankCompetition.NR01.Transfer.eventual_rate
+#print axioms RankCompetition.TR05.stationary
+#print axioms RankCompetition.TR05.stationary_dichotomy
+#print axioms RankCompetition.TR05.Group.Growth.flat
+#print axioms RankCompetition.TR05.Group.Growth.ample
+#print axioms RankCompetition.TR05.Group.Growth.resolves
+#print axioms RankCompetition.NR01.Transfer.Masks.lower_rainbow
+#print axioms RankCompetition.NR01.Transfer.Masks.lower_triangle
+#print axioms RankCompetition.NR01.Transfer.Masks.capacity_test
+#print axioms RankCompetition.NR01.Transfer.Masks.lower_exceptional
+#print axioms RankCompetition.NR01.Transfer.lower_at_most_one
+#print axioms RankCompetition.NR01.Transfer.necessary_two_sided
+#print axioms RankCompetition.TR05.multi_grouped
+#print axioms RankCompetition.TR05.binary_except_odd_top
+#print axioms RankCompetition.TR05.at_multiple
+#print axioms RankCompetition.TR05.Group.Growth.finish
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -211,7 +226,55 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Transfer.bits_lower,
     ``RankCompetition.NR01.Transfer.logarithmic_lower,
     ``RankCompetition.NR01.Transfer.rate_limit,
-    ``RankCompetition.NR01.Flux.pointwise])]
+    ``RankCompetition.NR01.Flux.pointwise]),
+  (``RankCompetition.TR05.stationary_dichotomy, [
+    ``RankCompetition.TR05.stationary,
+    ``RankCompetition.TR05.Pair.Block.stationary_test,
+    ``RankCompetition.TR05.Group.Growth.resolves,
+    ``RankCompetition.TR05.Group.Growth.exists_free,
+    ``RankCompetition.TR05.Group.Growth.ample,
+    ``RankCompetition.TR05.Group.Growth.avoid,
+    ``RankCompetition.TR05.Group.Growth.flat,
+    ``RankCompetition.TR05.Group.Growth.exchange,
+    ``RankCompetition.TR05.Group.Growth.inf_const,
+    ``RankCompetition.TR05.Group.Growth.independent,
+    ``RankCompetition.TR05.Group.Growth.no_common,
+    ``RankCompetition.TR05.Group.Growth.twist_mem,
+    ``RankCompetition.TR05.Group.Growth.change_mem,
+    ``RankCompetition.TR05.Group.Growth.motion_apply,
+    ``RankCompetition.TR05.Group.Growth.jet_injective,
+    ``RankCompetition.TR05.Pair.integral_top,
+    ``NLA.Proofs.TR06.target,
+    ``StructureCompetition.RealProjection.coordinate_iff]),
+  (``RankCompetition.NR01.Transfer.necessary_two_sided, [
+    ``RankCompetition.NR01.Transfer.two_missing_faces,
+    ``RankCompetition.NR01.Odd.Pair.of_factors,
+    ``RankCompetition.NR01.Transfer.find_missing,
+    ``RankCompetition.NR01.Transfer.Masks.obstruction,
+    ``RankCompetition.NR01.Transfer.Masks.avoid,
+    ``RankCompetition.NR01.Transfer.Masks.lower_graph,
+    ``RankCompetition.NR01.Transfer.Masks.lower_exceptional,
+    ``RankCompetition.NR01.Transfer.prediction_of_capacity]),
+  (``RankCompetition.TR05.binary_except_odd_top, [
+    ``RankCompetition.TR05.ambient,
+    ``RankCompetition.TR05.binary_layers,
+    ``RankCompetition.TR05.multi_grouped,
+    ``RankCompetition.TR05.Pair.Block.exists_multi,
+    ``RankCompetition.TR05.Group.Growth.residual,
+    ``RankCompetition.TR05.Group.Growth.joint_injective,
+    ``RankCompetition.TR05.Group.Growth.flat,
+    ``RankCompetition.TR05.Group.Growth.select,
+    ``RankCompetition.TR05.Group.Growth.finish,
+    ``RankCompetition.TR05.Group.Growth.schedule,
+    ``RankCompetition.TR05.Pair.integral_top,
+    ``RankCompetition.TR05.Pair.angular,
+    ``StructureCompetition.RealProjection.coordinate_iff]),
+  (``RankCompetition.TR05.at_multiple, [
+    ``RankCompetition.TR05.layer_arithmetic,
+    ``RankCompetition.TR05.multi_grouped,
+    ``RankCompetition.TR05.ambient,
+    ``RankCompetition.TR05.Pair.Block.multi_test,
+    ``RankCompetition.TR05.Group.Growth.motions])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
