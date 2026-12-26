@@ -1,0 +1,1280 @@
+\documentclass[11pt,a4paper]{article}
+% Metadata-only setting for deterministic builds with pdfTeX.
+% With the pinned sources use SOURCE_DATE_EPOCH=1798308000, FORCE_SOURCE_DATE=1
+% and run pdflatex -no-shell-escape three times from this directory.
+\ifdefined\pdftrailerid
+  \ifdefined\pdfmdfivesum
+    \IfFileExists{\jobname.tex}{\pdftrailerid{\pdfmdfivesum file {\jobname.tex}}}{}
+  \fi
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[left=28mm,right=28mm,top=28mm,bottom=28mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,array}
+\usepackage[expansion=false,protrusion=true]{microtype}
+\usepackage{xcolor,fancyhdr,fancyvrb}
+\definecolor{ink}{RGB}{26,54,78}
+\definecolor{link}{RGB}{20,78,104}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+  bookmarksnumbered=true,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={The extension complexity of polygons is of square-root order in the worst case},
+  pdfauthor={Minrui Xu},pdfsubject={Convex polygons, nonnegative rank and finite dictionary approximation}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape The extension complexity of polygons}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.3em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=8000
+\widowpenalty=8000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\xc}{\operatorname{xc}}
+\newcommand{\pc}{\operatorname{pc}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nnr}{\operatorname{rank}_{+}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\ones}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Id}{\mathrm{id}}
+\newcommand{\hstrut}{\rule{0pt}{2.6ex}}
+\newcommand{\cp}{\mathcal P}
+\newcommand{\cs}{\mathcal S}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\Blocks}{\mathcal B}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\linkdoi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\paperid}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Lean}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\repo}{https://github.com/nuodeng33/open-math-lean-studies/tree/01ea8168af658a75c1428a696a2fdfe7b0aff5e6/PolygonXC}
+\title{\color{ink}\bfseries The extension complexity of polygons\\
+is of square-root order in the worst case}
+\author{Minrui Xu\\{\small\href{https://orcid.org/0009-0004-9123-7093}{ORCID 0009-0004-9123-7093}}}
+\date{Preprint, version 1, 27 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Every nonempty list of $n$ planar points has a convex hull that is the
+linear image of a bounded polyhedron defined by at most $168\sqrt n+6$
+inequalities and finitely many equations. This settles the planar case of
+a conjecture of Kwan, Sauermann and Zhao. The key step is to rescale
+rows from disjoint parts of a convex chain so that they can share
+nonnegative generators. Horizontal separation alone can fail.
+We use both horizontal spans and changes of supporting slope, and
+control all cycles of the resulting ratio constraints. A selection
+argument needs only ten candidate intervals at a time. We also study
+the effect of allowing a menu of dictionaries in the sense of Xu and
+Wang. For matrices with $m$ columns, entries in $[0,1]$ and real rank
+at most three, the worst-case width needed for exact representation
+by a menu of size at most $j$ has order $\sqrt{m/j}$ for $1\le j\le m$.
+For a compact curve of tangent columns with $n\ge2$ rows, the least
+width permitting zero error at a finite budget is $\min(n,3)$.
+At smaller positive widths the error tends to zero without finite
+attainment. The main results are formalized in Lean.
+\end{abstract}
+
+
+\section{Introduction}
+An extended formulation of a nonempty polytope $P\subseteq\R^2$
+consists of a nonempty bounded polyhedron
+\[
+       Q=\{z\in\R^d:Az\le b,\ Ez=c\}
+\]
+and a linear map $\pi:\R^d\to\R^2$ with $\pi(Q)=P$.
+Its size is the number of rows of $A$. Equations and auxiliary
+variables are free. The linear extension complexity $\xc(P)$ is the
+minimum size. The graph $\{(\pi z,z):z\in Q\}$ gives a coordinate
+projection with the same number of inequalities. For $n\ge3$ write
+$\pc(n)$ for the supremum of $\xc(P)$ over convex $n$-gons.
+
+\begin{theorem}\label{thm:main}
+For any list $p_1,\ldots,p_n$ of planar points, $n\ge1$, the hull
+$\conv\{p_1,\ldots,p_n\}$ has an extended formulation of size at most
+$168\sqrt n+6$. In particular, for $n\ge3$,
+\[
+        \sqrt{8n}-3\ \le\ \pc(n)\ \le\ 168\sqrt n+6 .
+\]
+\end{theorem}
+
+Fiorini, Rothvo\ss{} and Tiwary \cite{FRT} proved a square-root lower
+bound by counting algebraically independent coordinates.
+Padrol \cite[Corollary 20]{Padrol} obtained the stronger lower
+bound $2\sqrt{2n-2}-1$. We give a self-contained lower argument for
+the displayed version so that both estimates can be checked in the
+same formal model.
+
+On the upper side, Shitov proved the general bound $147n^{2/3}$
+\cite[Theorem 5 in the preprint]{Shitov}.
+Kwan, Sauermann and Zhao \cite[Theorem 1.3]{KSZ} obtained
+$24\sqrt n$ when the vertices lie on a common circle. Immediately
+after that theorem they proposed a square-root bound for all
+polytopes in each fixed dimension. Theorem~\ref{thm:main} proves
+the assertion in dimension two. It also rules out the unbounded
+ratio $\pc(n)/\sqrt n$ proposed in Conjecture 61 of the second
+arXiv version of \cite{Shitov}. The higher-dimensional question
+remains outside the scope of this paper. Black, Hertrich, Kober and
+Loho \cite{BHKL} proved square-root order for the related
+\emph{virtual} extension complexity of polygons, where one may
+represent a Minkowski sum $P+Q$ and account separately for $Q$.
+
+\paragraph{Where the difficulty lies.}
+In a nonnegative factorization, a generator used near one group of
+vertices can also help with another. To count it once, the same
+coefficient assigned to a row must work against every relevant
+supporting line. In the method of \cite[Sections 10--12]{KSZ},
+one labels rows within disjoint blocks, rescales rows of equal label
+and subtracts a common template. Geometry on a circle supplies the
+necessary comparisons. We retain the shared labels and replace the
+circular comparison with an ordered system of ratios. The proof uses
+two facts about the system. Interlacing edges in the same direction
+can be uncrossed, and all the steps descending across an ascending
+edge can be controlled together. The second fact depends on the
+choice of blocks.
+
+\paragraph{Results about strategies.}
+Chapter 7 of Xu and Wang \cite[Eq.~(26)]{XW} compares a finite menu of
+strategies with fully adaptive choice. In our application each strategy
+is a nonnegative dictionary of width $r$. The user of a menu sees the
+target column before choosing a dictionary and its coefficient vector.
+The menu itself is fixed in advance. We give lower and upper bounds
+on $r$ that match in order as a function of both the number of
+columns and the menu size. We also prove a perturbation statement
+and an analogue for a compact curve of targets. These applications use
+the menu framework and its finite approximation theorem. The planar
+extension argument is independent of the approximation theorem.
+
+\paragraph{Organization.}
+Section~\ref{sec:reduce} reduces the upper bound to all supporting
+lines of one convex chain. Sections~\ref{sec:ordered}--\ref{sec:patterns}
+establish the common scaling. Section~\ref{sec:dictionary} constructs
+the generators and completes the upper bound. Section~\ref{sec:field}
+develops the field argument for lower bounds. Sections~\ref{sec:menu}
+and~\ref{sec:curve} treat finite matrices and the compact curve.
+Section~\ref{sec:verification} describes the formal checks.
+
+\section{From supporting lines to bounded extensions}\label{sec:reduce}
+
+For a finite row set $I$, let $\cc\subseteq\R_{\ge0}^{I}$ be any
+family of columns, possibly infinite. We say it has \emph{width at most
+$r$} if some fixed matrix $U\in\R_{\ge0}^{I\times r}$ satisfies
+\[
+              \forall v\in\cc\quad \exists c\in\R_{\ge0}^{r}
+              \quad v=Uc.
+\]
+For a finite matrix, the least width of its columns is its nonnegative
+rank $\nnr$. This language is motivated by the factorization
+theorem of Yannakakis \cite{Y}. We may concatenate generating families, pad them with
+zero columns, and extend a generator on a subset of rows by zero on
+the other rows. In particular, if disjoint groups of rows have width
+bounds $r_i$ for the restrictions of the same tests, the full width
+is at most $\sum_i r_i$.
+
+\begin{lemma}[Affine tests]\label{lem:lift}
+Suppose $n\ge1$ and all columns $(f(p_i))_i$, with $f$ affine and
+$f(p_i)\ge0$ for every $i$, have width at most $r$. Then
+$\conv\{p_i\}$ has an extended formulation of size at most $r+1$.
+\end{lemma}
+\begin{proof}
+Write $u_i$ for the rows of a witnessing matrix $U$, regarded as points
+of $\R^r$. Each coordinate on the given finite point set is the
+difference of two nonnegative affine tests, by adding and subtracting
+a sufficiently large constant. Hence some linear map $\pi$ sends
+$u_i$ to $p_i$ for every $i$. Let
+\[
+     Q=\{z\in\aff\{u_i\}: z\ge0,\ \textstyle\sum_l z_l\le R\},
+     \qquad R=\max_i\sum_l (u_i)_l .
+\]
+The affine span is given by finitely many equations. The set $Q$
+contains the $u_i$ and is bounded. For any test $f$, there is a
+$c\ge0$ with $f(\pi u_i)=c^\top u_i$ for all $i$. Affine functions
+agreeing on the $u_i$ agree on their affine span. Thus
+$f(\pi z)=c^\top z\ge0$ on $Q$. Separation from the compact convex
+hull of the $p_i$ gives $\pi(Q)\subseteq\conv\{p_i\}$, and convexity
+gives the reverse inclusion.
+\end{proof}
+
+
+Write $p_i=(x_i,y_i)$. A \emph{lower test} is
+$y_i-sx_i+t$ with all entries nonnegative. A \emph{strict lower chain}
+has strictly increasing $x_i$ and, for $i<j<k$,
+\[
+ \frac{y_j-y_i}{x_j-x_i}<\frac{y_k-y_j}{x_k-x_j}.
+\]
+The following is the principal estimate.
+\begin{theorem}[Chain estimate]\label{thm:chain}
+The lower tests of a strict lower chain with $n$ rows have width
+at most $84\sqrt n$.
+\end{theorem}
+
+\begin{proposition}\label{prop:affine}
+Assuming Theorem~\ref{thm:chain}, the nonnegative affine tests of
+any list of $n\ge1$ planar points have width at most $168\sqrt n+5$.
+\end{proposition}
+\begin{proof}
+For lower tests, discard the higher of two rows with the same
+abscissa, keeping one copy in case of equality. Sort by abscissa.
+Whenever a middle point is on or above a chord between two others,
+discard it. Continue until the remaining rows form a strict lower
+chain. In each removal the discarded row has test value
+\[
+                 \lambda f_i+(1-\lambda)f_k+d
+\]
+where $\lambda\in[0,1]$ and $d\ge0$ depend only on the rows.
+Here the vertical case may use the same row twice. Substitution in
+reverse order writes every test column as $Av+b$, where $v$ is
+the restriction to the final chain and $A,b$ are fixed and
+nonnegative. Therefore one extra generator $b$ suffices for
+\emph{all} discarded rows together.
+
+Negating the ordinates gives the same estimate for upper tests.
+Every affine test with nonzero coefficient of $y$ is a positive
+multiple of a lower or upper test. The vertical tests $ax_i+c$
+use the generators $x_i-\min x$, $\max x-x_i$ and $\ones$, by
+distinguishing the two signs of $a$. Summing the three contributions
+gives $2(84\sqrt n+1)+3$.
+\end{proof}
+
+Lemma~\ref{lem:lift} now gives the claimed size of a bounded
+extension, subject only to the chain estimate.
+
+\section{Ordered costs and positive scales}\label{sec:ordered}
+Here is the combinatorial part of the argument. It is convenient
+to work with products so that no logarithms are needed.
+
+\begin{lemma}[Ordered ratios]\label{lem:ratio}
+Let $C_{ij}>0$ on a finite linearly ordered index set, with
+$C_{ii}=1$. Suppose that for $a<b<c<d$,
+\begin{equation}\label{eq:uncross}
+  C_{ad}C_{bc}\le C_{ac}C_{bd},\qquad
+  C_{cb}C_{da}\le C_{ca}C_{db}.
+\end{equation}
+Suppose there are $w_i>0$ such that
+\begin{align}
+ w_t &\le C_{ij}w_i &&(i\le t<j),\label{eq:up}\\
+ w_t &\le C_{ji}w_j &&(i\le t<j),\label{eq:down}\\
+ w_{\max(i,l)}&\le C_{ij}C_{jl}w_i &&(i<j,\ l<j).\label{eq:join}
+\end{align}
+Then there exist $\alpha_i>0$ satisfying
+\begin{equation}\label{eq:row}
+                \alpha_i\le C_{ij}\alpha_j \qquad\text{for all }i,j .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The cost of a walk is the product of the entries on its directed
+edges. Suppose that a closed walk of cost below one exists and
+choose one with as few edges as possible. It has no repeated
+vertex except its endpoints, since otherwise it splits into two
+shorter closed walks. Let $s,t$ be its smallest and largest vertices.
+Start at $s$ and split the walk at $t$.
+
+\emph{The rising and falling paths.}
+The path from $s$ to $t$ must be strictly increasing. Indeed, consider
+the first edge $s\to a$. If some later vertex before $t$ is less
+than $a$, let $u$ be the last such vertex and $v$ its successor.
+We have $s<u<a<v$. Replace $s\to a$ and $u\to v$ by $s\to v$ and
+$u\to a$. The first inequality in \eqref{eq:uncross} shows that the
+product does not increase. This change splits off the part from $a$
+to $u$ as a closed walk. Both resulting walks are shorter, a
+contradiction. Consequently the remaining part starts at its own
+minimum $a$. Applying the same argument successively proves the
+assertion. Reverse the return path and transpose $C$. The second
+inequality in \eqref{eq:uncross} gives the identical argument, so the
+original return path decreases strictly.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(384,76)
+\linethickness{0.55pt}
+\put(12,19){\line(1,0){141}}
+\put(231,19){\line(1,0){141}}
+\put(170,34){\vector(1,0){44}}
+{\color{ink}\linethickness{0.9pt}
+\qbezier(12,19)(59,95)(106,19)
+\qbezier(59,19)(106,95)(153,19)
+\qbezier(231,19)(301.5,115)(372,19)
+\qbezier(278,19)(301.5,55)(325,19)}
+\multiput(12,19)(47,0){4}{\circle*{3.5}}
+\multiput(231,19)(47,0){4}{\circle*{3.5}}
+\put(12,5){\makebox(0,0){$s$}}\put(59,5){\makebox(0,0){$u$}}
+\put(106,5){\makebox(0,0){$a$}}\put(153,5){\makebox(0,0){$v$}}
+\put(231,5){\makebox(0,0){$s$}}\put(278,5){\makebox(0,0){$u$}}
+\put(325,5){\makebox(0,0){$a$}}\put(372,5){\makebox(0,0){$v$}}
+\end{picture}
+\caption{All arcs run from left to right. Exchanging the destinations
+of the two steps on the left gives the two steps on the right. The
+return path from $a$ to $u$ closes up with the new short arc.}
+\label{fig:cross}
+\end{figure}
+
+
+
+\emph{Accounting for the descending steps.}
+For each step $i\to j$ on the rising path, assign to it the falling
+steps $k\to l$ with $i<k\le j$. These are consecutive on the
+falling path. Write $z=C_{ij}$. Inequality~\eqref{eq:up} at $t=i$
+gives $z\ge1$, so there is nothing to check if the assigned list
+is empty. Otherwise put
+\[
+ f(k)=
+ \begin{cases}
+  1 & k\le i,\\
+  w_i/w_k & i<k<j,\\
+  1/z & k=j .
+ \end{cases}
+\]
+For $i<k\le j$, one has $zf(k)\ge1$ by \eqref{eq:up}. For each
+assigned step,
+\[
+                    f(k)\le C_{kl}f(l).
+\]
+Indeed, put $u=\max(i,l)$. For $k<j$ this is
+$w_u\le C_{kl}w_k$ by \eqref{eq:down}. For $k=j$ it is
+$w_u\le z C_{jl}w_i$ by \eqref{eq:join}. The last step in the
+assigned list ends at or to the left of $i$. Thus the product of
+the step costs in the list, multiplied by $z$, is at least one.
+The intervals $(i,j]$ partition $(s,t]$ as $i\to j$ ranges over
+the rising path. Multiplication proves that the closed walk costs
+at least one, the desired contradiction.
+
+\emph{Extracting scales.}
+For each $i$ take $\alpha_i$ to be the least cost of any walk
+starting at $i$, allowing the empty walk of cost one. Deleting a
+closed subwalk never increases cost, so the minimum is attained
+among finitely many simple paths and is positive. Prefixing an
+optimal walk from $j$ with the step $i\to j$ proves \eqref{eq:row}.
+\end{proof}
+
+\begin{example}
+Checking pairs alone can miss an obstruction. For
+\[
+     C=\begin{pmatrix}
+     1&1/2&1\\ 2&1&1/2\\ 2&2&1
+     \end{pmatrix}
+\]
+every two-step round trip costs at least one, but $1\to2\to3\to1$
+costs $1/2$. This example concerns abstract costs. We will verify
+all the hypotheses of Lemma~\ref{lem:ratio} for the costs arising
+from a suitable selection of intervals.
+\end{example}
+
+\section{Slacks and the choice of intervals}\label{sec:patterns}
+\subsection{Local estimates}
+
+On a strict lower chain choose at each point a supporting slope
+$s_i$ strictly between the slopes of its incident edges, using an
+arbitrary strict outer inequality at the first and last points.
+The $s_i$ are strictly increasing. For a one-point chain use any
+$s_1$. The slack at row $v$ of the line through $a$ is
+\[
+        D(v,a)=y_v-y_a-s_a(x_v-x_a).
+\]
+It vanishes at $v=a$ and is positive elsewhere. Direct expansion gives
+\begin{align}
+ D(v,a)&=D(v,u)+D(u,a)+(x_v-x_u)(s_u-s_a),\label{eq:split}\\
+ D(v,a)+D(a,v)&=(x_v-x_a)(s_v-s_a).\label{eq:sum}
+\end{align}
+Here $u$ is any index. Splitting at an intermediate row
+shows that moving either argument farther away on its own side
+can only increase the slack.
+
+For an interval $B=[L,R]$ of row indices with at least two points,
+write $X(B)=x_R-x_L$ and $S(B)=s_R-s_L$. By
+\eqref{eq:sum} any internal slack is at most $X(B)S(B)$.
+For ordered disjoint intervals $B<C$, the first identity gives
+\begin{align}
+ D(v,a)&\ge S(B)X(C) &&(a\le B<C\le v),\label{eq:rise}\\
+ D(v,a)&\ge X(B)S(C) &&(v\le B<C\le a).\label{eq:fall}
+\end{align}
+Here $a\le B$ means that $a$ is no later than the first
+index of $B$, and similarly at the other end. For example, split
+at the right endpoint of $B$ in \eqref{eq:rise} and at the left
+endpoint of $C$ in \eqref{eq:fall}.
+
+\begin{lemma}\label{lem:cross}
+If $f<g<v<w$ or $v<w<f<g$, then
+\[
+              D(v,f)D(w,g)\ \ge\ D(w,f)D(v,g).
+\]
+\end{lemma}
+\begin{proof}
+For $g<v$, put $\sigma=(y_w-y_v)/(x_w-x_v)$. The difference of
+the two sides divided by $x_w-x_v$ is
+\[
+       (D(v,f)-D(v,g))(\sigma-s_g)-D(v,g)(s_g-s_f).
+\]
+By \eqref{eq:split} the first difference is at least
+$(x_v-x_g)(s_g-s_f)$. Also $\sigma\ge s_g$ and
+$D(v,g)\le(x_v-x_g)(\sigma-s_g)$ by convexity of the chain.
+This proves the assertion. For the other order reflect the
+abscissa, negate the slopes and reverse all indices.
+\end{proof}
+
+
+\subsection{What the scaling must achieve}
+Let $I_1<\cdots<I_k$ be disjoint intervals of length $M\ge2$,
+with endpoints $L_i,R_i$. Fix a label $q\in\{1,\ldots,M\}$ and
+take $v_i$ to be the $q$th row in $I_i$. A scaling for this label
+consists of positive numbers $\alpha_i$ with
+\begin{equation}\label{eq:goal}
+  \alpha_iD(v_i,f)\le\alpha_jD(v_j,f)
+       \quad (1\le i,j\le k,\ f\in\{L_i,R_i\}).
+\end{equation}
+This will allow a single generator for the label to serve all $k$
+intervals. It is enough to use Lemma~\ref{lem:ratio} with costs
+\begin{equation}\label{eq:costs}
+ C_{ij}=\min_{\substack{f\in\{L_i,R_i\}\\D(v_i,f)>0}}
+                    \frac{D(v_j,f)}{D(v_i,f)} .
+\end{equation}
+At least one endpoint is admissible. A zero local slack already
+satisfies \eqref{eq:goal}. Hence the costs are positive, $C_{ii}=1$
+and \eqref{eq:row} is equivalent to \eqref{eq:goal}.
+For $a<b<c<d$, take minimizing endpoints in the two terms
+$C_{ac},C_{bd}$. The same endpoints give upper bounds for
+$C_{ad},C_{bc}$. After cancelling denominators, Lemma~\ref{lem:cross}
+gives the first inequality in \eqref{eq:uncross}. Choosing minimizers
+in $C_{ca},C_{db}$ gives the second in the same way. Different
+destinations can have different minimizing endpoints.
+
+\begin{example}[Horizontal separation]
+Consider the chain with abscissas $0,1,2,20,21,22$, first ordinate
+zero, and successive edge slopes
+$0,1,1+\eps,1+2\eps,3$, where $\eps=1/1000$.
+For this example number vertices from $0$ to $5$ and use the
+actual outgoing edge lines as tests, with slacks denoted by $D_e$.
+The first and last triples of vertices have widths two and gap
+eighteen. Yet
+\begin{align*}
+ D_e(2,0)D_e(5,3)&=1\cdot(2-2\eps),\\
+ D_e(2,3)D_e(5,0)&=18\eps(23+20\eps).
+\end{align*}
+The first product is strictly larger. By continuity the obstruction
+persists for strict supporting slopes at $0$ and $3$ sufficiently
+close to those edge slopes. Thus horizontal spacing by itself does
+not ensure even the round-trip condition for those label and test
+choices.
+\end{example}
+
+\subsection{Six possible arrangements}
+
+Group intervals in disjoint, ordered sets of five. Within group $i$
+number the intervals $0,1,2,3,4$ from left to right, and let
+$X_{ig},S_{ig}$ denote their two spans. We retain only interval
+$2$ as $I_i$. Write $H_i=X_{i2}S_{i2}$. There are three
+conditions in the forward order. Suppressing $i$, they are
+\begin{align*}
+ \textnormal{I}\quad &H\le X_4S_3,\quad H\le X_3S_4,\\
+ \textnormal{II}\quad &X_2\le X_4,\quad S_2\le S_1,\quad H\le X_4S_3,\\
+ \textnormal{III}\quad &S_2\le S_4,\quad X_2\le X_1,\quad H\le S_4X_3.
+\end{align*}
+We also allow the three conditions read in reverse order.
+The five intervals in a group may have gaps between them.
+Only the center must have length $M$. All other intervals need
+at least two rows.
+
+\begin{proposition}[Common scaling]\label{prop:scale}
+If every group has the same one of these six arrangements, then
+\eqref{eq:goal} is feasible for each label.
+\end{proposition}
+\begin{proof}
+Reversing the orders of all rows and groups and replacing
+$(x,s,y)$ by $(-x,-s,y)$ leaves every corresponding slack
+unchanged. Thus the three forward arrangements suffice. In the
+first two cases we prove the following inequalities before taking
+ratios. For $a\in I_i$, $b,c\in I_j$ and $e\in I_l$,
+\begin{align}
+ w_t H_i&\le D(b,a)w_i &&(i\le t<j),\label{eq:raw1}\\
+ w_t H_j&\le D(e,c)w_j &&(l\le t<j),\label{eq:raw2}\\
+ w_t H_i D(b,c)&\le D(b,a)D(e,c)w_i
+                                  &&(\max(i,l)\le t<j).\label{eq:raw3}
+\end{align}
+To deduce \eqref{eq:up} and \eqref{eq:down}, bound the local
+denominator by the appropriate $H$. For \eqref{eq:join}, take
+$b=v_j$, $e=v_l$ and choose $a,c$ minimizing $C_{ij},C_{jl}$,
+respectively. Divide \eqref{eq:raw3} by $D(v_i,a)D(b,c)$
+and use $D(v_i,a)\le H_i$. Keeping the actual intermediate slack
+$D(b,c)$ is essential here.
+
+
+\emph{Arrangement I.}
+Take $w_i=H_i$. Using intervals $3,4$ of group $t$ in
+\eqref{eq:rise} and \eqref{eq:fall} gives
+\[
+ D(b,a)\ge S_{t3}X_{t4}\ge H_t,\qquad
+ D(e,c)\ge X_{t3}S_{t4}\ge H_t
+\]
+in the respective ranges of indices. This proves the first two
+bounds. For the third, if $b\le c$ then $D(e,c)\ge D(b,c)$.
+If $c\le b$ then $D(b,a)\ge D(b,c)$. Use the $H_t$ bound for
+the other factor.
+
+\emph{Arrangement II.}
+Put $w_i=X_{i4}$ and $\beta_i=S_{i3}$. Then
+$H_i\le w_i\beta_i$. From the positions of intervals $3$ of
+group $i$ and $4$ of group $t$ we get $D(b,a)\ge w_t\beta_i$.
+For the opposite direction use interval $4$ of group $t$ and
+interval $1$ of group $j$, giving
+$D(e,c)\ge w_t S_{j1}\ge w_t S_{j2}$. Since $X_{j2}\le w_j$,
+these are sufficient for \eqref{eq:raw1} and \eqref{eq:raw2}.
+
+If $b\le c$, \eqref{eq:raw3} again follows from
+$D(e,c)\ge D(b,c)$. If $c\le b$, put $u=x_b-x_{L_j}$. Then
+\[
+        D(b,c)\le u S_{j2},\qquad D(b,a)\ge u\beta_i .
+\]
+The upper bound uses \eqref{eq:sum}. For the lower bound split at
+$L_j$ in \eqref{eq:split}. It follows that
+\[
+ w_t H_i D(b,c)\le w_t w_i\beta_i uS_{j2}
+                \le D(b,a)D(e,c)w_i ,
+\]
+as required. This estimate includes the case $u=0$.
+
+\emph{Arrangement III.}
+Replace $(x_i,s_i,y_i)$ by
+$(s_i,x_i,x_i s_i-y_i)$. The new slack $D^*(v,f)=D(f,v)$
+has the same positivity properties. The new abscissas and supporting
+slopes are strictly increasing, and the two spans are exchanged. Thus the
+preceding argument proves \eqref{eq:raw1}--\eqref{eq:raw3} for
+$D^*$ with the same $H_i$ and suitable positive weights.
+The cost matrix to use with these estimates is
+\[
+                   T_{ij}=C_{ji} H_j/H_i .
+\]
+It obeys \eqref{eq:uncross} since transposition exchanges the two
+inequalities and the scale factors cancel.
+
+To check the other three inequalities, let $f_j$ attain the
+minimum in $C_{ji}$. Then
+\[
+ T_{ij}=\frac{D^*(f_j,v_i)H_j}{D^*(f_j,v_j)H_i}
+ \ \ge\ \frac{D^*(f_j,v_i)}{H_i}.
+\]
+This gives \eqref{eq:up} and \eqref{eq:down} by the first two raw
+inequalities for $D^*$. For $i,l<j$, choose a minimizer $f_l$
+for $C_{lj}$. In the product keep the denominator in the middle
+group, using only $D^*(f_l,v_l)\le H_l$. This yields
+\[
+ T_{ij}T_{jl}\ge
+ \frac{D^*(f_j,v_i)D^*(f_l,v_j)}{H_iD^*(f_j,v_j)}.
+\]
+Now \eqref{eq:raw3} for $D^*$ with $a=v_i$, $b=f_j$, $c=v_j$,
+$e=f_l$ gives \eqref{eq:join}. By Lemma~\ref{lem:ratio} there
+are $\gamma_i>0$ with $\gamma_i\le T_{ij}\gamma_j$.
+Set $\alpha_i=1/(H_i\gamma_i)$. Interchanging $i$ and $j$ in the
+inequality for $\gamma$ gives \eqref{eq:row} for $C$.
+\end{proof}
+
+\subsection{Choosing a group from ten candidates}
+
+\begin{lemma}\label{lem:ten}
+Take ten successive candidate intervals of length $M\ge2$, and
+place two extra intervals of length two on each side of the ten.
+Five of the fourteen intervals form one of the six arrangements
+with center among the candidates.
+\end{lemma}
+\begin{proof}
+For the ten candidates write $X_b,S_b$ for the spans and
+$H_b=X_bS_b$. An unused position at either end of a proposed group
+can always be filled using the extra intervals.
+
+First suppose $a<b<c<d$ are candidates for which
+$S_a\ge\max(S_b,S_c)$ and $X_d\ge\max(X_b,X_c)$.
+If $H_b\le H_c$, center the group at $b$ with $a,b,c,d$ in
+positions $1,2,3,4$. This gives II, since $H_b\le X_dS_c$.
+If $H_c\le H_b$, reverse the order and exchange the roles of $X$
+and $S$ to apply the same argument at $c$.
+
+Choose an index attaining the maximum of $X$ and one attaining
+the maximum of $S$. If there are two candidates strictly between
+these indices, take them as $b,c$ above, after possibly exchanging
+$X,S$. If there are four candidates before both maxima, consider
+the first four. Suppose $S_1\ge S_b$ for some $b\in\{2,3\}$.
+Take $a=1$, $c=4$, and let $d$ be the index maximizing $X$.
+If $S_c\ge S_b$, arrangement II works at $b$ directly. Otherwise
+the preceding four-index argument applies. A drop in $X$ is
+handled by exchange. In the absence of either drop, candidates
+$2$ and $3$ dominate candidate $1$ in both spans, giving I at $1$.
+The case of four candidates after both maxima follows by reversal.
+These possibilities are exhaustive, since with at most three
+before, at most three after and at most one between, the total
+would be at most $3+2+1+3=9$.
+\end{proof}
+
+Consequently, whenever $6k(10M+8)\le n$, one can extract $k$
+groups of a common arrangement. Partition a prefix into $6k$
+successive sets of $10M+8$ rows, apply Lemma~\ref{lem:ten} to
+each and keep $k$ of the same type. This selects exactly $kM$
+rows in the centers.
+
+
+\section{A common dictionary on the chosen rows}\label{sec:dictionary}
+
+\begin{proposition}\label{prop:block}
+Let the $k\ge1$ selected intervals have length $M\ge2$. Suppose
+that for each of the $M$ labels the scales in \eqref{eq:goal}
+exist. Restricted to the $kM$ selected rows, all lower tests have
+width at most
+\[
+                            M+5k+1 .
+\]
+\end{proposition}
+
+\begin{proof}
+Denote the scale attached to each row $v$ by $\alpha_v$.
+For each label take the generator with entry $1/\alpha_v$ on
+rows of that label and zero elsewhere. Include also a single
+all-ones column. We first give three more generators for each
+interval to handle slopes between its two endpoint slopes.
+
+Fix $I_i=[L,R]$ and a test $y-sx+t$ with $s_L\le s\le s_R$.
+Write $s=(1-z)s_L+zs_R$, where $0\le z\le1$. Its test column
+differs by a constant from $(1-z)D(\cdot,L)+zD(\cdot,R)$.
+If the constant is positive use the all-ones generator to account
+for it. The remaining column is of the form
+\[
+      B(v)=(1-z)D(v,L)+zD(v,R)-c,\qquad c\ge0,\quad B\ge0.
+\]
+Here $c=0$ for a nonnegative constant, and otherwise $c$ is the
+absolute value of the constant. For each label take its row
+$w$ in $I_i$ and assign the label generator coefficient
+$\alpha_w B(w)$. At a row $v$ with this label, put
+\[
+ \delta=\alpha_w/\alpha_v,\qquad
+ T_e=D(v,e)-\delta D(w,e)\quad(e=L,R).
+\]
+Both $T_L,T_R$ are nonnegative by \eqref{eq:goal}. The remaining
+entry to be represented is $B(v)-\delta B(w)$.
+
+If $\delta\ge1$, this difference is
+\[
+                 (1-z)T_L+zT_R+(\delta-1)c.
+\]
+If $\delta<1$, then $v$ is outside $I_i$, since within it $v=w$.
+On the left of $I_i$ the same difference equals
+\[
+ T_L+z(s_R-s_L)\big[(x_L-x_v)+\delta(x_w-x_L)\big]
+                   +(1-\delta)B(L).
+\]
+On the right it equals
+\[
+ T_R+(1-z)(s_R-s_L)\big[(x_v-x_R)+\delta(x_R-x_w)\big]
+                   +(1-\delta)B(R).
+\]
+These identities follow by expanding the slacks about the given
+endpoint. All bracketed factors are nonnegative and depend only
+on the row and the chosen interval.
+
+In all three cases the entry is a nonnegative linear combination
+of $1-z,z,c,B(L),B(R)$ with fixed coefficients, using
+$1=(1-z)+z$ for a constant term. But
+\[
+ z=\frac{B(L)+c}{D(L,R)},\qquad
+ 1-z=\frac{B(R)+c}{D(R,L)}.
+\]
+Both denominators are strictly positive. Substitution leaves a
+nonnegative linear combination of just $c,B(L),B(R)$. Reading the
+coefficients down the rows gives three fixed nonnegative generators
+for $I_i$, simultaneously for all the required slopes and offsets.
+
+\emph{The remaining slopes.}
+Suppose $s$ belongs to none of the closed slope intervals.
+In any selected interval, the test is minimized at its left endpoint
+if $s<s_L$, or at its right endpoint if $s>s_R$. For instance, in
+the first case the difference from the value at $L$ is
+$D(v,L)+(s_L-s)(x_v-x_L)\ge0$ on that interval.
+Take an endpoint $e$ where the global minimum on the selected
+rows occurs and subtract this nonnegative minimum. The remaining
+column, on all selected rows, is
+\[
+   a+\lambda b,\qquad
+   a_v=D(v,e),\quad
+   \lambda=|s-s_e|,\quad
+   b_v=\begin{cases}x_v-x_e&\text{$e$ left},\\
+                     x_e-x_v&\text{$e$ right}.\end{cases}
+\]
+The column $a$ is already represented by the endpoint case.
+For a given endpoint $e$, both $a$ and $b$ are fixed. If $b\ge0$,
+adjoin $b$. Otherwise put
+$\rho=\min_{v:b_v<0}a_v/(-b_v)$. This is positive since the
+diagonal entry of $b$ is zero and all off-diagonal entries of
+$a$ are positive. A nonnegative $a+\lambda b$ must have
+$0\le\lambda\le\rho$, so it lies on the segment from $a$ to
+$a+\rho b$. Adjoin the latter nonnegative endpoint. This costs
+one extra generator for each of the $2k$ endpoints.
+
+We have used $M$ label generators, $3k$ for the residuals, $2k$
+for the remaining slopes and one constant generator. The same
+list works for every test.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:chain}]
+Induct on the number of rows. Write $t=\lfloor\sqrt n\rfloor$.
+For $t<84$, use the identity matrix of width $n\le84\sqrt n$.
+Otherwise put
+\[
+              k=\lfloor t/16\rfloor,\qquad M=\lfloor t/4\rfloor .
+\]
+We have $k\ge5$, $M\ge21$, and
+\[
+   6k(10M+8)\le \tfrac{15}{16}t^2+3t\le t^2\le n .
+\]
+By Lemma~\ref{lem:ten} and Proposition~\ref{prop:scale} we can
+choose $k$ intervals and compatible scales for all the labels.
+Proposition~\ref{prop:block} represents the restrictions to the
+selected rows. The remaining $q=n-kM$ rows, kept in order, still
+form a strict lower chain. Each original test restricts to a
+valid test there. Thus the induction hypothesis gives a total
+width bound $M+5k+1+84\sqrt q$.
+
+The rounding inequalities
+$\sqrt n\le t+1\le16(k+1)\le20k$ and
+$5\sqrt n\le20(M+1)\le21M$ imply
+\[
+ 2\sqrt n(M+5k+1)\le40kM+42kM+2kM=84kM,
+\]
+where $\sqrt n\le kM$ uses $k\ge5$. Since
+$kM=(\sqrt n-\sqrt q)(\sqrt n+\sqrt q)$, this proves
+$M+5k+1\le84(\sqrt n-\sqrt q)$ and closes the induction.
+\end{proof}
+
+Combining this with Proposition~\ref{prop:affine} and
+Lemma~\ref{lem:lift} proves the upper bound of Theorem~\ref{thm:main}.
+
+
+\section{A field argument for lower bounds}\label{sec:field}
+
+The next observation counts the free entries of a subspace in
+coordinate form. It applies to projections with arbitrarily many
+auxiliary variables and to one dictionary serving many targets.
+
+\begin{lemma}\label{lem:retraction}
+For any real subspace $S\subseteq\R^d$ there is a subfield
+$K\subseteq\R$ generated over $\Q$ by at most $\lfloor d^2/4\rfloor$
+elements and a $K$-linear map $T:\R\to K$ fixing $1$ such that
+coordinatewise application of $T$ maps $S$ into $S$.
+\end{lemma}
+\begin{proof}
+Write $h=\dim S$ and choose $h$ pivot coordinates that identify $S$
+with $\R^h$. The basis of $S$ dual to these coordinates has the
+identity matrix on the pivot positions. Adjoin to $\Q$ the
+$h(d-h)\le d^2/4$ remaining entries, obtaining $K$.
+Extend $1$ to a $K$-basis of $\R$ and take its coefficient map
+$T$. In a basis expansion of a vector of $S$, applying $T$ to
+each coordinate replaces every scalar coefficient $a$ by $T(a)$
+because the basis vectors have entries in $K$.
+\end{proof}
+
+We use two elementary facts about algebraic independence.
+First, at most $g$ algebraically independent reals can all be
+algebraic over a field generated by $g$ reals over $\Q$, by the
+transcendence degree bound. Second, every nonempty open subset of
+$\R^d$ contains a point with all $d$ coordinates algebraically
+independent over $\Q$. One may choose these coordinates successively
+outside the countable algebraic closure of the field generated so
+far, then translate the resulting tuple into the open set by a
+rational vector. Such translations preserve algebraic independence.
+
+\begin{proposition}\label{prop:lower}
+If a polygon with $n$ vertices whose $2n$ coordinates are
+algebraically independent has an extension of size $m$, then
+$8n\le(m+3)^2$.
+\end{proposition}
+\begin{proof}
+Use the notation $A,b,E,c,\pi$ from the introduction. In
+$\R^{m+3}$ take the subspace
+\[
+ S=\{(\pi u,\lambda,\lambda b-Au): Eu=\lambda c\}.
+\]
+A point $x$ belongs to the polygon exactly when $(x,1,s)\in S$
+for some $s\ge0$. Choose $T,K$ as in Lemma~\ref{lem:retraction}.
+
+Fix a vertex $x$ and such a vector $z=(x,1,s)$. Put
+$v=Tz-z$ with $T$ acting coordinatewise. We have $v\in S$,
+its homogenizing coordinate is zero, and $v$ vanishes at every
+zero slack of $z$. Consequently $z\pm\eps v$ both represent
+feasible points for sufficiently small $\eps>0$. Only finitely
+many strictly positive slacks need to be protected. The two
+projected points have midpoint $x$ and hence coincide with $x$.
+Thus the two coordinates of $x$ are fixed by $T$ and lie in $K$.
+The same $K$ works at every vertex. The count
+$2n\le (m+3)^2/4$ follows.
+\end{proof}
+
+For every $n\ge3$ the ordered points $(i,i^2)$ are in strict
+convex position. Indeed $y-2ix$ has a strict minimum at the $i$th
+point. The strict minima and the coordinate order persist on a
+nonempty open set. Taking all coordinates algebraically independent
+there gives an $n$-gon to which Proposition~\ref{prop:lower} applies.
+This gives the lower bound of Theorem~\ref{thm:main}. Together the
+bounds yield $\pc(n)=\Theta(\sqrt n)$.
+
+\begin{remark}
+The retraction need not preserve inequalities or multiplication of
+arbitrary real numbers. Passing to two small displacements avoids
+using either property. The field count is a version of the parameter
+count in \cite{FRT,Padrol}. It lets us use the same argument even
+when different parts of the input use different dictionaries.
+\end{remark}
+
+\section{Finite menus of nonnegative dictionaries}\label{sec:menu}
+
+\subsection{Error and exact representation}
+Fix a positive number $n$ of rows. For a width $r\ge1$, a
+dictionary is a matrix $D\in[0,1]^{n\times r}$, with attainable set
+$S_D=\{Da:a\in[0,2]^r\}$. Use the sup norm for columns.
+For a nonempty compact set $K_0\subseteq\R^n$ we write, as in
+Chapter 7 of Xu and Wang \cite{XW},
+\begin{align*}
+ W_j(K_0;r)&=\inf_{1\le |J|\le j}\ \sup_{b\in K_0}
+               \min_{D\in J}\dist(b,S_D),\\
+ W_\infty(K_0;r)&=\sup_{b\in K_0}
+               \dist\left(b,\overline{\bigcup_D S_D}\right),\\
+ \Gamma(K_0;r)&=W_1(K_0;r)-W_\infty(K_0;r).
+\end{align*}
+Here $J$ is a finite set of dictionaries and $j\ge1$. We fix $J$
+after seeing the target set. For each column one may choose both a
+member of $J$ and a coefficient vector. No continuity is imposed on
+these choices. If $K_0\subseteq[0,1]^n$ then $W_\infty(K_0;r)=0$,
+since a column can itself be the first generator. For a matrix $A$
+use the same notation with $A$ in place of its column set.
+
+
+\begin{lemma}\label{lem:compact}
+For a finite matrix $A$ with at least one column, $W_j(A;r)$ equals the entrywise sup-norm
+distance to the set of matrices obtainable by the model. In
+particular it vanishes if and only if a menu represents $A$ exactly.
+For a collection of columns with entries in $[0,1]$, having width
+at most $r$ is equivalent to exact representation by one dictionary.
+\end{lemma}
+\begin{proof}
+For each assignment of columns to $j$ dictionary slots, the set of
+output matrices is the continuous image of a product of compact
+boxes. There are finitely many assignments. The distance to this
+compact union is the menu error since for a fixed menu one may
+minimize independently for each column. Repeated dictionaries
+account for menus of size less than $j$.
+
+For the second assertion, normalize each nonzero generator of a
+nonnegative factorization by dividing by its largest entry.
+Multiply its coefficients by that entry. At a row attaining the
+largest entry, nonnegativity shows that the new coefficient is at
+most one. Zero generators can be discarded, and one may pad by
+zeros. The converse follows from the definition of width.
+\end{proof}
+
+\subsection{The rank-three tradeoff}
+Say $(m,r,j)$ is \emph{universal} if for every positive number of
+rows, each matrix in the unit cube with $m$ columns and ordinary
+real rank at most three has zero menu error at width $r$ and
+budget $j$.
+
+\begin{theorem}\label{thm:menus}
+For positive integers $m,r,j$ the following hold.
+\begin{enumerate}
+\item If $m\le jk$ and $r\ge168\sqrt k+5$ for some integer $k\ge1$,
+then $(m,r,j)$ is universal.
+\item If $(m,r,j)$ is universal, then
+\begin{equation}\label{eq:menu-lower}
+                    8m\le j(r+3)^2 .
+\end{equation}
+One matrix with $2m$ rows witnesses this necessary bound
+simultaneously for all $r,j$.
+\end{enumerate}
+In particular the least universal width has order $\sqrt{m/j}$
+uniformly for $1\le j\le m$.
+\end{theorem}
+
+\begin{proof}[Proof of sufficiency]
+Partition the columns into at most $j$ classes of size at most
+$k$. Fix a nonempty class and first omit its zero columns.
+If it has none left, use the zero dictionary. Otherwise divide
+each remaining column by its coordinate sum. The new columns lie
+in the intersection of a linear subspace of dimension at most three
+with the affine hyperplane of coordinate sum one. This is an
+affine space of dimension at most two.
+
+Choose affine coordinates on that space and regard the normalized
+columns as a list of at most $k$ planar points. Each row of the
+matrix of normalized columns is the evaluation of a nonnegative
+affine test on those points. By Proposition~\ref{prop:affine} the
+transpose of the normalized matrix has nonnegative rank at most
+$168\sqrt k+5$. Transpose the two factors, undo the positive
+column scaling and restore zero columns. This gives the same
+width bound for the original class. Use Lemma~\ref{lem:compact}
+on each class.
+\end{proof}
+
+\begin{proof}[Proof of necessity]
+Choose a strict chain of $m$ points $p_i=(x_i,y_i)$ with all $2m$
+coordinates algebraically independent, as in Section~\ref{sec:field}.
+For each $i$, take two distinct strictly supporting slopes
+$s_{0i},s_{1i}$. Such slopes form a nonempty open interval, possibly
+unbounded. Choose $R>0$ large enough to put the entries of the matrix below in $[0,1]$.
+\[
+       A_{(a,i),v}=
+       \frac{y_v-y_i-s_{ai}(x_v-x_i)}{R},
+          \qquad a\in\{0,1\}.
+\]
+Its real rank is at most three since the rows are combinations of
+$\ones$, $(x_v)_v$ and $(y_v)_v$.
+
+For a single dictionary $D$, let $S\subseteq\R^{r+3}$ consist of all
+$(q,X,Y,z)$ satisfying the simultaneous equations
+\[
+  Y-y_iq-s_{ai}(X-x_iq)=R\sum_{b=1}^r D_{(a,i),b}z_b
+                    \qquad (a=0,1,\ 1\le i\le m).
+\]
+Suppose this dictionary represents column $v$ with coefficients
+$z\ge0$. Then $(1,x_v,y_v,z)\in S$. Apply the retraction from
+Lemma~\ref{lem:retraction} for this $S$ to this vector. In both
+equations with $i=v$ the original right-hand side is zero.
+By nonnegativity each term vanishes separately. For every $b$,
+either $D_{(a,v),b}=0$ or $z_b=0$, so replacing $z_b$ by $T(z_b)$
+leaves the right-hand side zero. The transformed vector belongs
+to $S$ with the same defining equations. Thus
+\[
+          T(y_v)-y_v=s_{av}(T(x_v)-x_v)\qquad(a=0,1).
+\]
+The two slopes differ, forcing both coordinates to lie in the
+field obtained for $D$.
+
+If the dictionary represents $b$ distinct columns, we have
+$2b\le(r+3)^2/4$ by algebraic independence. Assign every column
+to a representing dictionary and sum this bound. The result is
+\eqref{eq:menu-lower}. A single choice of $A$ works for all the
+budgets. Since $r+3\le4r$ for $r\ge1$ and
+$\lceil m/j\rceil\le 2m/j$ for $1\le j\le m$, the asserted uniform
+order follows from the two bounds.
+\end{proof}
+
+Taking $j=1$ also gives a square-root upper bound for the nonnegative
+rank of every nonnegative matrix of real rank at most three. One
+may first scale the entire matrix to the unit cube. Transposing if
+needed shows that for positive dimensions $n,m$ the bound is
+$168\sqrt{\min(n,m)}+5$.
+
+\begin{corollary}[Positive error under perturbation]\label{cor:robust}
+For the single matrix $A$ in the necessity proof, fix $r,j\ge1$
+with $j(r+3)^2<8m$. Then $W_\infty(A;r)=0<W_j(A;r)$.
+There is $\delta>0$ such that whenever
+$\max_{i,l}|A_{il}-B_{il}|\le\delta$ one has
+\[
+  W_\infty(B;r)+\delta\le W_j(B;r),\qquad
+  \Gamma(B;r)\ge\delta .
+\]
+\end{corollary}
+\begin{proof}
+The strict inequality follows from compactness and the impossibility
+of exact representation. Put $\delta=W_j(A;r)/3$. By
+Lemma~\ref{lem:compact}, $W_j$ is a distance to a fixed set and
+changes by at most $\delta$. Each column of $B$ is within $\delta$
+of an adaptively attainable column of $A$, so
+$W_\infty(B;r)\le\delta$. Finally $W_1(B;r)\ge W_j(B;r)$.
+\end{proof}
+
+The radius here can depend on both $r$ and $j$. The perturbed
+matrix may have rank greater than three, and its adaptive error
+can be positive. The gap concerns the stated dictionary class.
+
+
+\section{A compact curve of tangent columns}\label{sec:curve}
+
+The preceding lower bound uses two support rows at each sample.
+A single row per sample suffices for a different example in which
+all targets lie on a compact continuous curve. We first record a
+version of the generic Euclidean distance matrix estimate of
+Shitov \cite{EDM}.
+
+\begin{lemma}\label{lem:distance}
+For algebraically independent reals $t_1,\ldots,t_n$,
+if the nonnegative rank of $((t_i-t_l)^2)_{i,l}$ is at most $r$,
+then $4n\le(r+3)^2$.
+\end{lemma}
+\begin{proof}
+Write $(t_i-t_l)^2=u_i\cdot c_l$ where
+$u_i,c_l\in\R_{\ge0}^r$. Apply Lemma~\ref{lem:retraction} to
+the span in $\R^{r+3}$ of the rows $(1,t_i,t_i^2,u_i)$.
+Every vector $(q,x,y,u)$ of this span satisfies
+\[
+               y-2t_lx+t_l^2 q=u\cdot c_l
+                    \quad(1\le l\le n).
+\]
+After applying $T$ to row $i$, the right side for $l=i$ remains
+zero because each product $(u_i)_b(c_i)_b$ vanishes. Hence
+\[
+                  t_i^2-2T(t_i)t_i+T(t_i^2)=0.
+\]
+Thus each $t_i$ is algebraic over the same field with at most
+$\lfloor(r+3)^2/4\rfloor$ generators. This proves the claim.
+\end{proof}
+
+Choose $t_1<\cdots<t_n$ algebraically independent, $n\ge2$. Set
+\[
+ B_i(u)=\frac{(t_i-u)^2}{(1+t_i^2)(1+u^2)},\qquad
+ \cc_t=\{B(u):u\in[t_1,t_n]\}.
+\]
+The normalization ensures $B_i(u)\le1$, since the denominator
+minus the numerator equals $(1+t_i u)^2$. The numerator is the
+slack of the tangent at $u$ against the point $(t_i,t_i^2)$.
+
+\begin{theorem}\label{thm:curve}
+For each positive width $r$,
+\[
+        W_\infty(\cc_t;r)=0,\qquad
+        \lim_{j\to\infty} W_j(\cc_t;r)=0 .
+\]
+At width one $W_j(\cc_t;1)>0$ for every finite positive $j$.
+For general positive $r,j$,
+\begin{align*}
+ j(r+3)^2<4n &\quad\Longrightarrow\quad W_j(\cc_t;r)>0,\\
+ n\le jk,\quad r\ge84\sqrt k+6
+              &\quad\Longrightarrow\quad W_j(\cc_t;r)=0
+                     \qquad(k\in\N).
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+The curve is the continuous image of a compact interval. Its
+adaptive error is zero as each target belongs to the unit cube.
+The finite approximation theorem \cite[Chapter 7, Proposition 7.1]{XW}
+gives convergence. In this case one can see the argument by
+taking a finite $\eps$-net in the curve and using a dictionary
+for each point of the net.
+
+At width one every dictionary outputs points on a single ray.
+For $t_1<u<t_n$ the ratio of the first to last coordinates is
+\[
+ \frac{1+t_n^2}{1+t_1^2}
+ \left(\frac{u-t_1}{t_n-u}\right)^2,
+\]
+strictly increasing. Pick any $j+1$ distinct interior parameters.
+No $j$ rays cover the resulting columns, so even that finite set
+has positive error by Lemma~\ref{lem:compact}.
+
+For arbitrary $r$ restrict to $u=t_l$ for $1\le l\le n$. If
+the restricted error is zero, an exact representation exists.
+Assign each sample to a representing dictionary. On the indices
+assigned to one dictionary, restrict to the corresponding rows and
+undo the positive row and column scalings. This gives a squared
+distance matrix of nonnegative rank at most $r$. By
+Lemma~\ref{lem:distance} each class has size at most $(r+3)^2/4$.
+Summing proves the first implication.
+
+For the upper bound partition the parameter interval into at
+most $j$ closed intervals with disjoint interiors, each with at
+most $k$ samples strictly inside. For instance one may cut after
+every $k$ successive gaps. Fix one interval $[a,b]$. Ignore the
+positive normalization factors temporarily. On the rows with
+$a<t_i<b$, all columns $(t_i-u)^2$ are lower tests of a strict
+parabolic chain. Their width is at most $84\sqrt k$. On rows
+$t_i\le a$ use
+\[
+          (t_i-u)^2=(a-t_i)^2+2(a-t_i)(u-a)+(u-a)^2 .
+\]
+These three terms give three fixed nonnegative generators for the
+whole interval. Similarly use three generators for $t_i\ge b$ by
+expanding at $b$. Restoring the row and column factors preserves
+width, and normalization as in Lemma~\ref{lem:compact} gives a
+single dictionary of width at most $84\sqrt k+6$. One per
+interval suffices.
+\end{proof}
+
+
+
+\subsection{The least width for finite attainment}
+
+The curve also has a sharp width threshold independent of any
+algebraic independence of its parameters.
+
+\begin{theorem}\label{thm:threshold}
+For $n\ge2$ and arbitrary strictly increasing real parameters
+$t_1,\ldots,t_n$, let $r\ge1$. Then
+\[
+  W_j(\cc_t;r)=0\ \text{for some finite } j\ge1
+          \quad\Longleftrightarrow\quad r\ge\min(n,3).
+\]
+Above and at this threshold $j=n-1$ always suffices. Below it
+the errors are positive for every finite menu and tend to zero.
+\end{theorem}
+
+\begin{proof}
+The argument for width one and the finite-net argument used no
+algebraic independence. For $n\ge3$, any three distinct parameters
+$u_1,u_2,u_3$ give linearly independent columns. Undo the positive
+row and column scalings, and restrict to three distinct rows.
+The resulting matrix factors as the evaluation matrix of
+$1,t,t^2$ at those rows times the matrix whose $l$th column is
+$(u_l^2,-2u_l,1)^\top$. Both matrices are invertible by the
+Vandermonde formula. A width-two dictionary has a span of
+dimension at most two and can serve at most two of these columns.
+Use any $2j+1$ distinct parameters and Lemma~\ref{lem:compact} to
+conclude that the error is strictly positive for budget $j$.
+
+For the upper implication the identity dictionary suffices if
+$r\ge n$. For width three fix two consecutive samples $a=t_l$,
+$b=t_{l+1}$. For $a\le u\le b$ put
+$\lambda=(u-a)/(b-a)$. Then
+\begin{align*}
+ (t_i-u)^2={}&(1-\lambda)^2(t_i-a)^2\\
+ &+2\lambda(1-\lambda)(t_i-a)(t_i-b)
+     +\lambda^2(t_i-b)^2 .
+\end{align*}
+In particular the middle generator has nonnegative entries, since
+there is no $t_i$ in $(a,b)$. Scaling rows and columns back and
+normalizing gives three dictionary columns for this whole interval.
+There are $n-1$ intervals. This proves the assertion, with no claim
+that $n-1$ is the least possible budget.
+\end{proof}
+
+\section{Formal verification and reproducibility}\label{sec:verification}
+
+The \href{\repo/Lean}{formalization} uses the definitions of the
+polygon predicates and linear extended formulations from the
+\href{https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Paper/PolygonExtensionComplexity.lean}{Formal Conjectures question}
+\cite{FC}. It uses direct Mathlib imports without the database
+annotations. The companion comparison script checks eight regions,
+including the dimension and orientation instances, against the frozen
+source. The final declaration
+\Lean{PolygonExtensionComplexity.polygon_extension_complexity_sqrt}
+uses $C=174$. The proof first constructs a bounded linear extension
+for every nonempty list, which also certifies existence in the
+definition by infimum. The lower construction checks the ordering
+predicate of the original question.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.42\linewidth}p{.54\linewidth}@{}}
+\toprule
+Step & Lean declaration or module\\
+\midrule
+Bounded extension & \Lean{planar_hull_formulation}\\
+Two-sided worst-case bounds & \Lean{worst_bounds}, \Lean{square_root_order}\\
+\midrule
+Ordered ratios & \Lean{Cycle.closed_cost}, \Lean{cycle_scaling}\\
+Block geometry & \Lean{Frame.suitable_scale}\\
+Selection and induction & \Lean{Blocks.choose_five}, \Lean{Blocks.chain_bound}\\
+Parameter count & \Lean{Lower.subspace_retraction}\\
+Lower construction & \Lean{generic_polygon_xc_lower_exists}\\
+Rank-three menu theorem & \Lean{Dictionary.rank_three}\\
+Stability & \Lean{Dictionary.generic_obstruction}\\
+Compact family & \Lean{Dictionary.curve_profile}\\
+Finite attainment & \Lean{Dictionary.exact_threshold}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two rows use the namespace
+\Lean{PolygonExtensionComplexity}, and the remaining rows use
+\Lean{PolygonXC}.
+
+The formal versions of the menu definitions and the finite
+approximation theorem in \cite{XW} enter through
+\Lean{StructureCompetition.Basic} and
+\Lean{StructureCompetition.MenuError}. In particular,
+\Lean{Dictionary.curve_convergence} calls
+\Lean{StructureCompetition.tendsto_W_atTop}. The normalized
+finite dictionary interface adapts the earlier
+\href{https://github.com/nuodeng33/open-math-lean-studies/tree/1ccddf82cac7349b1996a7e17377a4bc8d1c8574/RankCompetition}{NR-01 source}
+in the same repository. The proof of the polygon estimate goes
+through the common scaling and the bounded lift.
+
+Starting in \Lean{PolygonXC/Lean} in the source tree, obtain the
+pinned packages and run
+\begin{Verbatim}[fontsize=\small]
+lake exe cache get
+lake build PolygonXC
+python3 -B verify.py --fresh
+python3 -B ../Verification/compare_target.py
+python3 -B ../Verification/examples.py
+\end{Verbatim}
+The \href{https://github.com/nuodeng33/open-math-lean-studies/blob/01ea8168af658a75c1428a696a2fdfe7b0aff5e6/PolygonXC/Verification/verify.log}{recorded check} used
+Lean 4.37.1 and Mathlib revision \Lean{58f6e1abecd1}. It rebuilt
+64 project modules with \Lean{--trust=0}, checked 800 declarations
+including 574 theorem constants, and traced 93 required proof
+dependencies. The audit permits only \Lean{propext},
+\Lean{Classical.choice} and \Lean{Quot.sound}. A separate
+\Lean{leanchecker --fresh} replay started from an empty kernel
+environment and included the imports. The finite checks in
+\Lean{examples.py} illustrate the inequalities independently.
+The theorem proofs do not depend on their output.
+
+\section*{AI assistance}
+OpenAI models assisted with the design and derivation of the proofs,
+search for examples, checking arguments, the Lean implementation,
+computations, and preparation of this manuscript. Separate source
+reviews were performed by OpenAI models. The kernel checks cover the
+formal declarations. No human peer review is claimed.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{BHKL}
+A.~E.~Black, C.~Hertrich, S.~Kober and G.~Loho,
+\emph{Two linear programs are better than one},
+preprint (2026). \paperid{2610.15909v1}.
+
+\bibitem{FC}
+The Formal Conjectures Authors,
+\emph{Worst-case linear extension complexity of convex $n$-gons},
+Formal Conjectures, revision
+\href{https://github.com/google-deepmind/formal-conjectures/tree/685248b9d6c7d694d8f07fa39723ebd7d4c32768}{\Lean{685248b9d6c7}} (2026).
+
+\bibitem{FRT}
+S.~Fiorini, T.~Rothvo\ss{} and H.~R.~Tiwary,
+\emph{Extended formulations for polygons},
+Discrete Comput. Geom. \textbf{48} (2012), 658--668.
+\linkdoi{10.1007/s00454-012-9421-9}.
+
+\bibitem{KSZ}
+M.~Kwan, L.~Sauermann and Y.~Zhao,
+\emph{Extension complexity of low-dimensional polytopes},
+Trans. Amer. Math. Soc. \textbf{375} (2022), 4209--4250.
+\linkdoi{10.1090/tran/8614}.
+
+\bibitem{Padrol}
+A.~Padrol, \emph{Extension complexity of polytopes with few
+vertices or facets}, SIAM J. Discrete Math. \textbf{30} (2016),
+2162--2176. \linkdoi{10.1137/16M1063721}.
+
+
+\bibitem{Shitov}
+Y.~Shitov, \emph{Sublinear extensions of polygons},
+Proc. Lond. Math. Soc. \textbf{132} (2026), e70137.
+\linkdoi{10.1112/plms.70137}. \paperid{1412.0728v2}.
+
+\bibitem{EDM}
+Y.~Shitov, \emph{Euclidean distance matrices and separations in
+communication complexity theory}, Discrete Comput. Geom.
+\textbf{61} (2019), 653--660. \linkdoi{10.1007/s00454-018-9988-x}.
+
+\bibitem{XW}
+M.~Xu and Z.~Wang,
+\emph{Structural Competition in Computation: Multiplicative Complexity,
+Real Algebraic Geometry, and Adaptive Approximation}, version 1 (2026).
+\linkdoi{10.5281/zenodo.25578336}.
+
+\bibitem{Y}
+M.~Yannakakis, \emph{Expressing combinatorial optimization problems
+by linear programs}, J. Comput. System Sci. \textbf{43} (1991),
+441--466. \linkdoi{10.1016/0022-0000(91)90024-Y}.
+
+\end{thebibliography}
+\end{document}
