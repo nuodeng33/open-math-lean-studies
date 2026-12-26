@@ -24,6 +24,8 @@ def main():
     print("Checking Chapter 3 independent finite-field receipts", flush=True)
     subprocess.run([sys.executable, "-B", str(ROOT / "FiniteReceipts/replay.py")],
                    cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "-B", str(ROOT / "WideReceipts/replay.py")],
+                   cwd=ROOT, check=True)
     for k in ("1", "6"):
         print(f"Checking Chapter 5 printed Jacobian input {k}", flush=True)
         subprocess.run([sys.executable, "-B", str(ROOT / "Chapter05/PrintedJ/jobs.py"),
