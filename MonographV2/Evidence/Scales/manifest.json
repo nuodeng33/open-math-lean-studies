@@ -1,0 +1,123 @@
+{
+  "endpoints": {
+    "ChapterSixVolume.all_scales_iff_unit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ChapterSixVolume.centeredRowsBox_fraction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ChapterSixVolume.centeredRowsBox_image": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ChapterSixVolume.coverageFraction_dilate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ChapterSixVolume.coveredRows_dilate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ChapterSixVolume.dilation_outer_volume": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ChapterSixVolume.dilation_volume": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ChapterSixVolume.weightedComputes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ChapterSixVolume.weightedComputes_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "flags": [
+    "-j1",
+    "--trust=0",
+    "-DwarningAsError=true",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-R",
+    "."
+  ],
+  "inspection": "9feab6395abc15fe1e81efc8d6a47bf47f242da8940570e96a728ec0a1f614db",
+  "lean": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "log": "8f80e6ad5e484c94289fed372434c199dc830cb239038027f389e7f79da25b7a",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "modules": {
+    "WeightedBoxes": [
+      6,
+      5
+    ],
+    "WeightedCoverage": [
+      8,
+      6
+    ],
+    "WeightedDilation": [
+      14,
+      11
+    ]
+  },
+  "objects": {
+    "WeightedBoxes": {
+      "elaboration": "b05c4bf7474e6979eb665c6b3039cf2ac05659fdee72f34fd984728923c03114",
+      "object": "6532c3a143d4a9d4f7b406ccffc3e8b73898297ad3dedfc7995f3964299e6718",
+      "origin": "local",
+      "replay": "b1a2432cfb132c90ab7acf209e7e8dd2e5f49826e573399ecc7f026460ea64e0",
+      "replayed_object": "6532c3a143d4a9d4f7b406ccffc3e8b73898297ad3dedfc7995f3964299e6718",
+      "source": "bfd48e941f8ee2daa68bbdf884199ee4059c38a9f76651ffa2619f76c3dcd4de"
+    },
+    "WeightedCoverage": {
+      "elaboration": "a211571fc47f46b6b561d994fa2ffa7c462641b0bbdbd2e46a8f62db1823b40c",
+      "object": "e95ae08058703fd38790c2d0c3fd86162e72198ecec206bbfd77897129007bac",
+      "origin": "local",
+      "replay": "8aa618c05cb1f79808c635a0b53ce2011c4e0b7c8a09f9a98af8a1f5a897bab2",
+      "replayed_object": "e95ae08058703fd38790c2d0c3fd86162e72198ecec206bbfd77897129007bac",
+      "source": "8791db8133d55a2767e55205ebe61c6decbb08614910a89c888e1c695bf40a37"
+    },
+    "WeightedDilation": {
+      "elaboration": "903cc4ea5e8e401575d32c21011de172337f015961db81b095d9a0a8588d8dfc",
+      "object": "bcbd162d91894bf00d43e34a20a755130694eb4695ba3b7398785721ed378647",
+      "origin": "local",
+      "replay": "17c03b02eb354ccd57fa5bf9ae8a3da066801abcdb6958e03be7ad663af9e9bb",
+      "replayed_object": "bcbd162d91894bf00d43e34a20a755130694eb4695ba3b7398785721ed378647",
+      "source": "76e8eacf13ae556ca5d344788c1e9086b64727f5704255e7aa2085075d1b807e"
+    }
+  },
+  "pins": {
+    "Cli": "34f029c3662d55f9d83b8231c636030769aaa555",
+    "LeanSearchClient": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+    "Qq": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+    "aesop": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+    "batteries": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+    "importGraph": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "plausible": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+    "proofwidgets": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+  },
+  "roots": [
+    "WeightedBoxes"
+  ],
+  "sources": {
+    "MatrixCertificates.MultiplicationDegree": "b8e21fdebf1197cfd940c615fddd1a252b14fbb297f2a7c25532e0271717a62d",
+    "MatrixCertificates.MultiplicationScaling": "e711575433ebb460f7e04884824a9fb15019fb76fb8f3e58c214a8d02483344b",
+    "WeightedBoxes": "bfd48e941f8ee2daa68bbdf884199ee4059c38a9f76651ffa2619f76c3dcd4de",
+    "WeightedCoverage": "8791db8133d55a2767e55205ebe61c6decbb08614910a89c888e1c695bf40a37",
+    "WeightedDilation": "76e8eacf13ae556ca5d344788c1e9086b64727f5704255e7aa2085075d1b807e"
+  }
+}

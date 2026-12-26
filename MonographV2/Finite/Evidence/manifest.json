@@ -54,6 +54,38 @@
           "Quot.sound"
         ]
       }
+    },
+    {
+      "index": 220,
+      "group": "reflection_tenth_complete",
+      "name": "te0010w",
+      "row_sha256": "02799a6bcfdbf248be1a9daa722a0870bb2fe444b9f13624b17981c64505cf68",
+      "prime": 31,
+      "variables": [
+        "d",
+        "f",
+        "x",
+        "t",
+        "c",
+        "s",
+        "b",
+        "g",
+        "r"
+      ],
+      "generators": 11,
+      "fuel": 2502,
+      "original_module": "CF220.Original",
+      "endpoint_module": "CF220.Final",
+      "goals": {
+        "1": "MultiplicationBudget.BReflection.System220.sys220_reflection_tenth_complete_te0010w_unit_ideal"
+      },
+      "axioms": {
+        "MultiplicationBudget.BReflection.System220.sys220_reflection_tenth_complete_te0010w_unit_ideal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
     }
   ],
   "modules": {
@@ -178,6 +210,261 @@
       "stdout": "",
       "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "dependencies": {}
+    },
+    "CF220.Block0000": {
+      "source": "8702da4e84855677940a9f72062f7692a7502fcc94cd9397a588e03c187ec8e2",
+      "compiled_source": "8702da4e84855677940a9f72062f7692a7502fcc94cd9397a588e03c187ec8e2",
+      "final_crlf": false,
+      "object": "c9cdefe55ef3a9c973761e3df55e85e03c84fb6743395b40c5ba5d301a179f54",
+      "imports": [
+        "CF220.Original"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF220.Original": "d5cdc95bf1fd4f29f186503e6becdc956ffc4e157c1c321e4435573c01af6914"
+      }
+    },
+    "CF220.Block0001": {
+      "source": "e1d52161a7abc3fdb43ae02417dfd80d1d99c5092524136c1bc0d1d696a3fe84",
+      "compiled_source": "e1d52161a7abc3fdb43ae02417dfd80d1d99c5092524136c1bc0d1d696a3fe84",
+      "final_crlf": false,
+      "object": "a1cd3408ea855b067a31233e1621b5027fc70b328a17e71c6c0911fc15d56f83",
+      "imports": [
+        "CF220.Block0000"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF220.Block0000": "c9cdefe55ef3a9c973761e3df55e85e03c84fb6743395b40c5ba5d301a179f54"
+      }
+    },
+    "CF220.Block0002": {
+      "source": "f17c2bdee7d3181be54755ffcb03ff216a517a4acf46810561fde9462c0673d1",
+      "compiled_source": "f17c2bdee7d3181be54755ffcb03ff216a517a4acf46810561fde9462c0673d1",
+      "final_crlf": false,
+      "object": "5c71de2f1c02d5cfbe50d32e87aaa6e88ddfd8df3ca6ee37319217965b00a3b0",
+      "imports": [
+        "CF220.Block0001"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF220.Block0001": "a1cd3408ea855b067a31233e1621b5027fc70b328a17e71c6c0911fc15d56f83"
+      }
+    },
+    "CF220.Block0003": {
+      "source": "361982063e44d080f71b71a72909ec1510a5c487bdb69d48fc59c675622569b0",
+      "compiled_source": "361982063e44d080f71b71a72909ec1510a5c487bdb69d48fc59c675622569b0",
+      "final_crlf": false,
+      "object": "fe1b1e319d97ea28ed4b4234e09ef149afe095615ce34dd0b97ae5fff3019523",
+      "imports": [
+        "CF220.Block0002"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF220.Block0002": "5c71de2f1c02d5cfbe50d32e87aaa6e88ddfd8df3ca6ee37319217965b00a3b0"
+      }
+    },
+    "CF220.Block0004": {
+      "source": "5771216cc45dafa0ababf253c052d1cacd5824f63ac0f24028a5b93d87898cf2",
+      "compiled_source": "5771216cc45dafa0ababf253c052d1cacd5824f63ac0f24028a5b93d87898cf2",
+      "final_crlf": false,
+      "object": "1fa631c4527a1a29a2410edd2ecd51f758b9384fea56d9373612a1f90ee09d2a",
+      "imports": [
+        "CF220.Block0003"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF220.Block0003": "fe1b1e319d97ea28ed4b4234e09ef149afe095615ce34dd0b97ae5fff3019523"
+      }
+    },
+    "CF220.Block0005": {
+      "source": "b56c71c499b76a4ef12171ab59c75cdcb6ca0df86a22be68ec239c7b6dfeabfe",
+      "compiled_source": "b56c71c499b76a4ef12171ab59c75cdcb6ca0df86a22be68ec239c7b6dfeabfe",
+      "final_crlf": false,
+      "object": "5342105ad6fddc4d1cfb0ca19ea0082386189c3e9b738495f0db623da95e5f56",
+      "imports": [
+        "CF220.Block0004"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF220.Block0004": "1fa631c4527a1a29a2410edd2ecd51f758b9384fea56d9373612a1f90ee09d2a"
+      }
+    },
+    "CF220.Block0006": {
+      "source": "6d72c9560f5fc63b7764832e813084cc42c466f7a4cbf7e17de5e1a2019f880d",
+      "compiled_source": "6d72c9560f5fc63b7764832e813084cc42c466f7a4cbf7e17de5e1a2019f880d",
+      "final_crlf": false,
+      "object": "d56ff7eee927c38d5d0ff8017d0998e51034d27e2a0782b5e5c11a480825b990",
+      "imports": [
+        "CF220.Block0005"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF220.Block0005": "5342105ad6fddc4d1cfb0ca19ea0082386189c3e9b738495f0db623da95e5f56"
+      }
+    },
+    "CF220.Block0007": {
+      "source": "a6d7b9e3c196b9d3ccf66b3de5ca6ea84273478d60676bf0b1dd0cf8ebc4f4a4",
+      "compiled_source": "a6d7b9e3c196b9d3ccf66b3de5ca6ea84273478d60676bf0b1dd0cf8ebc4f4a4",
+      "final_crlf": false,
+      "object": "5a5a9c7d43b12fe90acaab00335b14b1d7bc78972247e7b0de6688d00f66a1a5",
+      "imports": [
+        "CF220.Block0006"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF220.Block0006": "d56ff7eee927c38d5d0ff8017d0998e51034d27e2a0782b5e5c11a480825b990"
+      }
+    },
+    "CF220.Block0008": {
+      "source": "6a9656038ad0398a831cea46e468c306de1d855b173b95b7ef42f43b8bf26357",
+      "compiled_source": "6a9656038ad0398a831cea46e468c306de1d855b173b95b7ef42f43b8bf26357",
+      "final_crlf": false,
+      "object": "6aa73d551af753e299a453b1aa4083a5595c33870157827297134c9c62578458",
+      "imports": [
+        "CF220.Block0007"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF220.Block0007": "5a5a9c7d43b12fe90acaab00335b14b1d7bc78972247e7b0de6688d00f66a1a5"
+      }
+    },
+    "CF220.Block0009": {
+      "source": "1b54929dac240836b02cd180e853c7492b595104287039f4304e61ae82c5b5d6",
+      "compiled_source": "1b54929dac240836b02cd180e853c7492b595104287039f4304e61ae82c5b5d6",
+      "final_crlf": false,
+      "object": "ab7094c547e60652f6edc81632fdcfce5a41bc67364f1ae1ce2e21798d18d637",
+      "imports": [
+        "CF220.Block0008"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF220.Block0008": "6aa73d551af753e299a453b1aa4083a5595c33870157827297134c9c62578458"
+      }
+    },
+    "CF220.Block0010": {
+      "source": "b03cfb156123cddb974e42cf20b6e66ef05cbd1fa16f3dd6463d801f4f80072f",
+      "compiled_source": "b03cfb156123cddb974e42cf20b6e66ef05cbd1fa16f3dd6463d801f4f80072f",
+      "final_crlf": false,
+      "object": "d59d208519b0bf788b858869ef9a8517c15b14942e35f385af25763a64dbdbaf",
+      "imports": [
+        "CF220.Block0009"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF220.Block0009": "ab7094c547e60652f6edc81632fdcfce5a41bc67364f1ae1ce2e21798d18d637"
+      }
+    },
+    "CF220.Block0011": {
+      "source": "095bf8c7d8dadffc9d079d53b2243f801831ac58c33598cb11f07cf34d7345e6",
+      "compiled_source": "095bf8c7d8dadffc9d079d53b2243f801831ac58c33598cb11f07cf34d7345e6",
+      "final_crlf": false,
+      "object": "7477f292fc4ec45568d0bd7d3c11f589f2938eb20d894fe241f4f9ef8f265bd2",
+      "imports": [
+        "CF220.Block0010"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF220.Block0010": "d59d208519b0bf788b858869ef9a8517c15b14942e35f385af25763a64dbdbaf"
+      }
+    },
+    "CF220.Block0012": {
+      "source": "c5bee084fdb47f2237d6dd542aa40a5bdbd9ad47f535f8f71a2c6d131e67c938",
+      "compiled_source": "c5bee084fdb47f2237d6dd542aa40a5bdbd9ad47f535f8f71a2c6d131e67c938",
+      "final_crlf": false,
+      "object": "ca348dc98bae4044554c71ec219d539987765ed18b5e164131f9d68e3f0226a6",
+      "imports": [
+        "CF220.Block0011"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF220.Block0011": "7477f292fc4ec45568d0bd7d3c11f589f2938eb20d894fe241f4f9ef8f265bd2"
+      }
+    },
+    "CF220.Block0013": {
+      "source": "483e924d2bce4834d936c1d820336895f961e4b12bced1857aac3c82e2c07ebf",
+      "compiled_source": "483e924d2bce4834d936c1d820336895f961e4b12bced1857aac3c82e2c07ebf",
+      "final_crlf": false,
+      "object": "5042effbd6ec44f9fe2da6dfb929f2741474a302d01c841b44f598edbf7975e2",
+      "imports": [
+        "CF220.Block0012"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF220.Block0012": "ca348dc98bae4044554c71ec219d539987765ed18b5e164131f9d68e3f0226a6"
+      }
+    },
+    "CF220.Block0014": {
+      "source": "d410ebf38f7dde5900fb2352bbff8ff20759e9b67f17cc007d5c1b092c9dcc12",
+      "compiled_source": "d410ebf38f7dde5900fb2352bbff8ff20759e9b67f17cc007d5c1b092c9dcc12",
+      "final_crlf": false,
+      "object": "426a4f24c99032f859d3373d4005c1397d6b407a20c9199eb35f98820b589c9f",
+      "imports": [
+        "CF220.Block0013"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "CF220.Block0013": "5042effbd6ec44f9fe2da6dfb929f2741474a302d01c841b44f598edbf7975e2"
+      }
+    },
+    "CF220.Final": {
+      "source": "a8f53a91268aee2a468a3aa83ef25b087fd7aa44480b82cb233f9b90d8e3503e",
+      "compiled_source": "a8f53a91268aee2a468a3aa83ef25b087fd7aa44480b82cb233f9b90d8e3503e",
+      "final_crlf": false,
+      "object": "3a6ebff2b033a70b54f39fa00cb0e4a636ee1fbbb557dce210778f122fc4ec50",
+      "imports": [
+        "CF220.Block0014"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.System220.sys220_reflection_tenth_complete_te0010w_unit_ideal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "d0223a8c4df8fea0611ef200704cb2fcb1b6f1e81470acab52924cdee7f2a03e",
+      "dependencies": {
+        "CF220.Block0014": "426a4f24c99032f859d3373d4005c1397d6b407a20c9199eb35f98820b589c9f"
+      }
+    },
+    "CF220.Original": {
+      "source": "a14ee4be6a4fa04385e355d78de6e7819d657fc2388dabd6bd3f3af234878fca",
+      "compiled_source": "a14ee4be6a4fa04385e355d78de6e7819d657fc2388dabd6bd3f3af234878fca",
+      "final_crlf": false,
+      "object": "d5cdc95bf1fd4f29f186503e6becdc956ffc4e157c1c321e4435573c01af6914",
+      "imports": [
+        "BReflection.DenseShift"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": {
+        "BReflection.DenseShift": "17bd84a59cdd4afdf534f9d858aceff839483718fcfc443525c8631911fe0d6b"
+      }
     },
     "CF235.Block0000": {
       "source": "1a6015e5417f3bcc6db9a5be6083f04a76ccb52a692db7f3e0d2767996b68883",
@@ -510,6 +797,29 @@
         "CF235.Block0001": "67c47c9d76a7445f6b2535708368aed9022e9591441892806d61125109ffefe6",
         "CF235.Block0000": "453c68b6112a4526ed471cdfd057ca33dbd56c1461b3afa5a2afcf1099b97acb"
       }
+    },
+    "CF220": {
+      "log": "388b5559e63885a9f6c499f2bebcc8af6bcd6b56f6ad5582cf95a05a1e425549",
+      "exit": 0,
+      "objects": {
+        "CF220.Original": "d5cdc95bf1fd4f29f186503e6becdc956ffc4e157c1c321e4435573c01af6914",
+        "CF220.Final": "3a6ebff2b033a70b54f39fa00cb0e4a636ee1fbbb557dce210778f122fc4ec50",
+        "CF220.Block0014": "426a4f24c99032f859d3373d4005c1397d6b407a20c9199eb35f98820b589c9f",
+        "CF220.Block0013": "5042effbd6ec44f9fe2da6dfb929f2741474a302d01c841b44f598edbf7975e2",
+        "CF220.Block0012": "ca348dc98bae4044554c71ec219d539987765ed18b5e164131f9d68e3f0226a6",
+        "CF220.Block0011": "7477f292fc4ec45568d0bd7d3c11f589f2938eb20d894fe241f4f9ef8f265bd2",
+        "CF220.Block0010": "d59d208519b0bf788b858869ef9a8517c15b14942e35f385af25763a64dbdbaf",
+        "CF220.Block0009": "ab7094c547e60652f6edc81632fdcfce5a41bc67364f1ae1ce2e21798d18d637",
+        "CF220.Block0008": "6aa73d551af753e299a453b1aa4083a5595c33870157827297134c9c62578458",
+        "CF220.Block0007": "5a5a9c7d43b12fe90acaab00335b14b1d7bc78972247e7b0de6688d00f66a1a5",
+        "CF220.Block0006": "d56ff7eee927c38d5d0ff8017d0998e51034d27e2a0782b5e5c11a480825b990",
+        "CF220.Block0005": "5342105ad6fddc4d1cfb0ca19ea0082386189c3e9b738495f0db623da95e5f56",
+        "CF220.Block0004": "1fa631c4527a1a29a2410edd2ecd51f758b9384fea56d9373612a1f90ee09d2a",
+        "CF220.Block0003": "fe1b1e319d97ea28ed4b4234e09ef149afe095615ce34dd0b97ae5fff3019523",
+        "CF220.Block0002": "5c71de2f1c02d5cfbe50d32e87aaa6e88ddfd8df3ca6ee37319217965b00a3b0",
+        "CF220.Block0001": "a1cd3408ea855b067a31233e1621b5027fc70b328a17e71c6c0911fc15d56f83",
+        "CF220.Block0000": "c9cdefe55ef3a9c973761e3df55e85e03c84fb6743395b40c5ba5d301a179f54"
+      }
     }
   },
   "audits": {
@@ -552,6 +862,30 @@
         "CF235.Block0015": 315,
         "CF235.Block0016": 45,
         "CF235.Final": 5
+      }
+    },
+    "CF220": {
+      "source": "cab923e5d9597bc205a925a69dba4b8009fd833c4dfac49349ea90a4ee87af8b",
+      "log": "afa1c467aedcc00a5d31fd3d8f061d939118afaa9c353e8c21177140830ffc52",
+      "exit": 0,
+      "counts": {
+        "CF220.Original": 72,
+        "CF220.Block0000": 2379,
+        "CF220.Block0001": 492,
+        "CF220.Block0002": 591,
+        "CF220.Block0003": 405,
+        "CF220.Block0004": 324,
+        "CF220.Block0005": 246,
+        "CF220.Block0006": 222,
+        "CF220.Block0007": 222,
+        "CF220.Block0008": 234,
+        "CF220.Block0009": 213,
+        "CF220.Block0010": 234,
+        "CF220.Block0011": 288,
+        "CF220.Block0012": 315,
+        "CF220.Block0013": 315,
+        "CF220.Block0014": 270,
+        "CF220.Final": 5
       }
     }
   }

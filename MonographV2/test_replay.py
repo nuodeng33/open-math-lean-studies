@@ -61,5 +61,37 @@ class TypicalPacket(unittest.TestCase):
             replay.validate_audit("\n".join(lines), self.packet["modules"])
 
 
+class VolumePackets(unittest.TestCase):
+    def test_scale_scope(self):
+        pack, _, _, _ = replay.read_packet("Scales")
+        self.assertIn("ChapterSixVolume.centeredRowsBox_fraction", pack["endpoints"])
+        self.assertIn("ChapterSixVolume.all_scales_iff_unit", pack["endpoints"])
+
+    def test_joint_consumer(self):
+        pack, _, _, _ = replay.read_packet("Joint")
+        self.assertIn("ChapterSixVolume.normalized_joint_residual_root", pack["endpoints"])
+        self.assertIn("fixed_point_unit_cube", pack["endpoints"])
+
+    def test_sperner_license(self):
+        before = replay.contents
+
+        def read(p):
+            return b"" if p.name == "LICENSE" else before(p)
+
+        with patch.object(replay, "contents", read):
+            with self.assertRaisesRegex(ValueError, "third-party license"):
+                replay.read_packet("Joint")
+
+    def test_scale_source_change(self):
+        before = replay.contents
+
+        def read(p):
+            return before(p) + b"\n" if p.name == "WeightedCoverage.lean" else before(p)
+
+        with patch.object(replay, "contents", read):
+            with self.assertRaisesRegex(ValueError, "source closure"):
+                replay.read_packet("Scales")
+
+
 if __name__ == "__main__":
     unittest.main()

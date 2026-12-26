@@ -21,6 +21,9 @@ ALLOW = {"propext", "Classical.choice", "Quot.sound"}
 FLAGS = ["-j1", "--trust=0", "-DwarningAsError=true", "-DautoImplicit=false",
          "-DrelaxedAutoImplicit=false", "-R", "."]
 IMPORT = re.compile(r"^(?:public )?(?:meta )?import (?:all )?([\w.]+)[ \t]*(?:--.*)?$", re.M)
+LOCAL = {"Ch6Upper", "WeightedDilation", "WeightedCoverage", "WeightedBoxes",
+         "BoxFixedPoint", "JointBoxResidual", "SixNormalizedJoint", "SevenRectangles"}
+THIRD_PARTY = {"FixedPointTheorems"}
 EXTERNAL = {"Mathlib", "Lean", "Init", "Std", "Batteries", "Qq", "Aesop"}
 
 
@@ -49,7 +52,9 @@ def file_for(mod):
 
 def source_for(module):
     family = module.split(".", 1)[0]
-    base = {"Ch6Upper": HERE / "Lean", "StructureCompetition": LOCK,
+    if family in LOCAL | THIRD_PARTY:
+        return HERE / "Lean" / file_for(module)
+    base = {"StructureCompetition": LOCK,
             "MatrixCertificates": VENDOR, "Connections": VENDOR}.get(family, ROOT / "Monograph")
     return base / file_for(module)
 
@@ -98,7 +103,11 @@ def read_packet(tag):
     require(pins == pack["pins"] and pins["mathlib"] == MATHLIB, "wrong package lock")
     order, buffers = closure(pack["roots"])
     require(pack["sources"] == {m: sha(buf) for m, buf in buffers.items()}, "source closure")
-    targets = {m for m in order if m.startswith("Ch6Upper.")}
+    targets = {m for m in order if m.split(".")[0] in LOCAL}
+    if any(m.split(".")[0] in THIRD_PARTY for m in order):
+        license_file = HERE / "Lean/FixedPointTheorems/LICENSE"
+        license_text = contents(license_file)
+        require(sha(license_text) == pack["license_sha256"], "third-party license")
     require(targets == set(pack["objects"]), "receipt coverage")
     for m, item in pack["objects"].items():
         require(item["source"] == pack["sources"][m], m)
@@ -167,7 +176,7 @@ def rebuild(tag, packages, target):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("packet", choices=["Typical"], default="Typical", nargs="?")
+    parser.add_argument("packet", choices=["Typical", "Scales", "Joint"], default="Typical", nargs="?")
     parser.add_argument("--build", action="store_true", help="rebuild sources and replay modules")
     parser.add_argument("--packages", type=Path, default=LOCK / ".lake/packages")
     opts = parser.parse_args()

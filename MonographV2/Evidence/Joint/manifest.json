@@ -1,0 +1,130 @@
+{
+  "endpoints": {
+    "ChapterSixVolume.clipped_scale_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ChapterSixVolume.interval_box_fixed_point": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ChapterSixVolume.joint_residual_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ChapterSixVolume.normalized_joint_residual_root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ChapterSixVolume.rects_cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fixed_point_unit_cube": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "flags": [
+    "-j1",
+    "--trust=0",
+    "-DwarningAsError=true",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-R",
+    "."
+  ],
+  "inspection": "a2dd0ba2632248d2a370f26fd6c9cf580ca75265040deb3e37cc1c81d701fb77",
+  "lean": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "license_sha256": "4a13a0903dfd7cde7c8558f9cf263c0a13cabc86a34a2a43410cbed517034dbf",
+  "log": "e0b8801cfcaeae8981ffbc9805a6b86bf010d89990c08cd5578a15438785ac32",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "modules": {
+    "BoxFixedPoint": [
+      2,
+      1
+    ],
+    "JointBoxResidual": [
+      12,
+      7
+    ],
+    "SevenRectangles": [
+      58,
+      36
+    ],
+    "SixNormalizedJoint": [
+      6,
+      5
+    ]
+  },
+  "objects": {
+    "BoxFixedPoint": {
+      "elaboration": "d70332ab6fcd3115c21b8c9ecc557ecfae546b835f62a8b4d060f4c3c3d46b95",
+      "object": "082de168f1be165e6962c4cc10b9b344810051acd99a839709e9ee3639ad7131",
+      "origin": "local",
+      "replay": "3027961208ef7e6ef52cf97578b63b2c5e7123b9e5764a83a8a8d36f458f7b4b",
+      "replayed_object": "082de168f1be165e6962c4cc10b9b344810051acd99a839709e9ee3639ad7131",
+      "source": "af92c489eac0d29426f20c4fc19be5674c1083a4a77ca3ea750e606d20baa4b3"
+    },
+    "JointBoxResidual": {
+      "elaboration": "125d125c40de8b5ce58400b03a162f239ba1d4549a152e06e7290b63230b6fe9",
+      "object": "1aec155211c9d310e079165feb4b3e8cd58f8f22b6bc1c322e7daa6b7b8296c9",
+      "origin": "local",
+      "replay": "445fa1a2ff1203835cd96d20cc1d3720b7389b7d7cda40b88aba657eba9d5cd6",
+      "replayed_object": "1aec155211c9d310e079165feb4b3e8cd58f8f22b6bc1c322e7daa6b7b8296c9",
+      "source": "112bb768ed19429e72edf0419f48731c6850f467d016c2580c1323f9f64bd3e3"
+    },
+    "SevenRectangles": {
+      "elaboration": "83cdf3e8cd1a92125178035778f562765c18bceb517ce8da72804694e03a46c7",
+      "object": "87edcdecc05d42820661884d44c676646530e70b4f0a2b59aa8a1705ac98da0d",
+      "origin": "local",
+      "replay": "4d35b353e12fed83cea747c458f06486e681c316527f329010fd099975269b2c",
+      "replayed_object": "87edcdecc05d42820661884d44c676646530e70b4f0a2b59aa8a1705ac98da0d",
+      "source": "286f3ee845c65f25ca9e1a9869a2afe6165109fd66ebff17648ed3961abe6b4c"
+    },
+    "SixNormalizedJoint": {
+      "elaboration": "cc5cf242c1cd39f5fa07b8ae3cc7cc925abb3d46014057d13a154fc07a9917a1",
+      "object": "7ad4562a87b62cea72047b03318cdf9748cdd1e8eff29c8767634d2ba073b4c8",
+      "origin": "local",
+      "replay": "3fc2d73db71fd475bac782ef5c4372daec2b4ce885ea6285975bb1e65b26abe7",
+      "replayed_object": "7ad4562a87b62cea72047b03318cdf9748cdd1e8eff29c8767634d2ba073b4c8",
+      "source": "b63cd2c5c94f9c6a592d21eb4c691838ad323207a86e942511354d5827910544"
+    }
+  },
+  "pins": {
+    "Cli": "34f029c3662d55f9d83b8231c636030769aaa555",
+    "LeanSearchClient": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+    "Qq": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+    "aesop": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+    "batteries": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+    "importGraph": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "plausible": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+    "proofwidgets": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+  },
+  "roots": [
+    "SixNormalizedJoint",
+    "SevenRectangles"
+  ],
+  "sources": {
+    "BoxFixedPoint": "af92c489eac0d29426f20c4fc19be5674c1083a4a77ca3ea750e606d20baa4b3",
+    "FixedPointTheorems.apply_cubical_sperner": "d1e3d02321557295b85bef35453f6b65b5b1520289f18dae50c443c4e62fa523",
+    "FixedPointTheorems.cubical_sperner": "043ca4e0d2e0a560789276e3000666f9668cc255f3035609fc6499a91a0d4bf4",
+    "FixedPointTheorems.cubical_sperner_prep": "f5b616d8b6c22c4785aada0de45dd1702ae923c511bfa24af05d6be4a0689fb3",
+    "JointBoxResidual": "112bb768ed19429e72edf0419f48731c6850f467d016c2580c1323f9f64bd3e3",
+    "SevenRectangles": "286f3ee845c65f25ca9e1a9869a2afe6165109fd66ebff17648ed3961abe6b4c",
+    "SixNormalizedJoint": "b63cd2c5c94f9c6a592d21eb4c691838ad323207a86e942511354d5827910544"
+  },
+  "upstream": "https://github.com/harfe/fixed-point-theorems-lean4/tree/93a3eed3364281a9dbf9652bb52356a8db65057c",
+  "upstream_objects": {
+    "FixedPointTheorems.apply_cubical_sperner": "c7003a0b7e99c73ca033c9f2ad6ff1d48308364b92732512c5115ac00fa156bd",
+    "FixedPointTheorems.cubical_sperner": "7ebb9563d1edcf674205dd2ec334ea792ec3a5ff74eeb13a526b789ed3329b2d",
+    "FixedPointTheorems.cubical_sperner_prep": "829816e126b693ae93463ce87582bd86e9549b1c1c5c66be9bb6262da8597993"
+  }
+}

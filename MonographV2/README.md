@@ -6,9 +6,11 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 
 | Chapter | Scope |
 | --- | --- |
-| [3 · Finite fields](Finite/README.md) | System 235 over the field of 31 elements, using the original twelve generators |
+| [3 · Finite fields](Finite/README.md) | Systems 220 and 235 over the field of 31 elements, with 11 and 12 original generators respectively |
 | [4 · Joint density](Chapter04/README.md) | Real chart closures, worst errors on the same unit sphere, the projection comparison and Taylor limits |
 | [6 · Typical costs](Lean/Ch6Upper/TypicalCostActual.lean) | Proposition 6.2 and the general step for Proposition 6.7 |
+| [6 · Weighted boxes](Lean/WeightedBoxes.lean) | Exact invariance of the proportion of computable centered monic polynomials under positive weighted dilation |
+| [6 · Simultaneous constraints](Lean/JointBoxResidual.lean) | Rectangular fixed points, a simultaneous residual equation and the normalized six-product consumer |
 
 From the repository root, run `python -B MonographV2/check_all.py --test` to check the saved evidence and the rejection tests. Each chapter describes its separate clean-build command. Module and declaration counts measure the checked implementation. They do not measure the proportion of the book proved.
 
@@ -43,3 +45,16 @@ python -B MonographV2/replay.py --build
 ```
 
 The build uses a temporary directory, the pinned sources, strict elaboration with trust level zero, a declaration audit, and `leanchecker -v` on each of the project namespaces. Generated objects are excluded from Git.
+
+## Chapter 6 · Weighted boxes and fixed points
+
+The proof of [coverageFraction_dilate](Lean/WeightedCoverage.lean) applies the transformation to the whole program image in both directions. The volume argument uses an injective measurable map with measurable inverse. It works for an arbitrary subset of the centered coefficient space. The identity [centeredRowsBox_fraction](Lean/WeightedBoxes.lean) specializes the comparison to the bounds `|x i| ≤ L^(r-i)` for every positive scale.
+
+[BoxFixedPoint](Lean/BoxFixedPoint.lean) conjugates a continuous map of a rectangular box to the unit cube. [JointBoxResidual](Lean/JointBoxResidual.lean) combines a zero of the residual with an equality for the auxiliary coordinates. [SixNormalizedJoint](Lean/SixNormalizedJoint.lean) checks the normalized six-product interface. [SevenRectangles](Lean/SevenRectangles.lean) proves the covering of the ten central windows and the clipped scale identity. The application still requires the numerical row and guard certificates and the measure of the successful unit-cube targets.
+
+The `Scales` packet covers three modules and the `Joint` packet covers four. Both have local strict elaboration, kernel replay and declaration audits. The three dependencies from [harfe's fixed-point project](https://github.com/harfe/fixed-point-theorems-lean4/tree/93a3eed3364281a9dbf9652bb52356a8db65057c) keep their [MIT license](Lean/FixedPointTheorems/LICENSE). The original sources of the two Sperner lemmas are unchanged. The application file uses the Lean 4.37.1 names `Finset.ne_empty_iff_nonempty.mp` and `continuous_subtypeVal`. The three source and main object digests agree with the original handoff. A fresh build also replays this dependency namespace.
+
+```sh
+python -B MonographV2/replay.py Scales --build
+python -B MonographV2/replay.py Joint --build
+```
