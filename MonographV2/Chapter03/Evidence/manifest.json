@@ -46,7 +46,10 @@
     "FirstSliceMatrix019",
     "FirstGeometric019",
     "FirstSliceUnit019",
-    "FirstSliceVerify019"
+    "FirstSliceVerify019",
+    "FirstSliceJoint019",
+    "FirstPoleEmbeddings",
+    "FirstPoleClosure"
   ],
   "claims": {
     "MF25.ReflectionSixthPacket.RatJet.secondIdealCheck_preserve": {
@@ -2620,6 +2623,277 @@
     },
     "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.polynomial_criterion": {
       "module": "FirstSliceVerify019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Patch.complete": {
+      "module": "FirstSliceCover019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Patch.criterion": {
+      "module": "FirstSliceCover019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Formal.at_lift": {
+      "module": "FirstSliceCover019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Formal.at_system": {
+      "module": "FirstSliceCover019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Formal.at_rhs": {
+      "module": "FirstSliceCover019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Patch.sound": {
+      "module": "FirstSliceCover019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Patch.generic_solution": {
+      "module": "FirstSliceCover019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Formal.at_checks": {
+      "module": "FirstSliceCover019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Base.branch_iff": {
+      "module": "FirstSliceJoint019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Base.finite_criterion": {
+      "module": "FirstSliceJoint019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Base.axis_value": {
+      "module": "FirstSliceJoint019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Guard.denominator": {
+      "module": "FirstSliceJoint019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Base.sufficiency": {
+      "module": "FirstSliceJoint019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Guard.flat_excluded": {
+      "module": "FirstSliceJoint019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Base.descend": {
+      "module": "FirstSliceJoint019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Guard.shear": {
+      "module": "FirstSliceJoint019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Base.necessity": {
+      "module": "FirstSliceJoint019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Base.zero_value": {
+      "module": "FirstSliceJoint019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Guard.vanishing": {
+      "module": "FirstSliceJoint019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Base.guard_equations": {
+      "module": "FirstSliceJoint019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Base.singular_value": {
+      "module": "FirstSliceJoint019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Guard.power_criterion": {
+      "module": "FirstSliceJoint019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Base.field_point": {
+      "module": "FirstSliceJoint019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Base.joint_criterion": {
+      "module": "FirstSliceJoint019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.embedding_representative": {
+      "module": "FirstPoleEmbeddings",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.embedding_transitive": {
+      "module": "FirstPoleEmbeddings",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.pull_post": {
+      "module": "FirstPoleEmbeddings",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.fiber_weight": {
+      "module": "FirstPoleTower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.forget_bijective": {
+      "module": "FirstPoleTower",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.weighted_tower": {
+      "module": "FirstPoleTower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.count_both": {
+      "module": "FirstPoleCount",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.geometric_count": {
+      "module": "FirstPoleCount",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.sum_conjugates": {
+      "module": "FirstPoleClosure",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.count_places": {
+      "module": "FirstPoleClosure",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -8650,6 +8924,124 @@
         "FirstSliceCertificate019": "d62612c9594c19b1cfd6371206c81c4dec70d892e69b1c36f4f677df6c7342ee",
         "FirstSliceUnit019": "88d18468d645d05676926b8c936f6763e129aca3af5a323626b2ae79b67555a0"
       }
+    },
+    "FirstSliceCover019": {
+      "source": "938e79d0d0e458062aaf728a284103e38f0f01e113f81eb3f5b33b209ede5b44",
+      "root": "here",
+      "compiled_source": "938e79d0d0e458062aaf728a284103e38f0f01e113f81eb3f5b33b209ede5b44",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "332ee1ec401f8f8fadfad8b728fc4a491b1e9050cfb523ac612bd2b6dca2b010",
+      "imports": [
+        "Mathlib.LinearAlgebra.Matrix.ToLin",
+        "Mathlib.Tactic.Choose",
+        "Mathlib.RingTheory.Noetherian.Defs",
+        "Mathlib.RingTheory.Localization.FractionRing",
+        "Mathlib.RingTheory.Localization.Integer",
+        "Mathlib.RingTheory.Ideal.Quotient.Operations",
+        "FirstSliceMatrix019",
+        "Mathlib.Algebra.Polynomial.Eval.Coeff"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Patch.sound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Patch.generic_solution' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Patch.complete' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Patch.criterion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Formal.at_lift' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Formal.at_checks' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Formal.at_system' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Formal.at_rhs' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "8e61f9b9c044b277dda5d87985af4107c4d5057a616eeb817cc7925dc934bb55",
+      "imports_checked": {
+        "FirstSliceMatrix019": "e6411caf02603eb81a81a7d34ade6360abee68e07f59f2b8723dfe87265eceec"
+      }
+    },
+    "FirstSliceJoint019": {
+      "source": "a7033b2f3c4a6fcd244a43066be963579538f44c593f0553d80a3a0b798e80c3",
+      "root": "here",
+      "compiled_source": "a7033b2f3c4a6fcd244a43066be963579538f44c593f0553d80a3a0b798e80c3",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "c43e591f8f2df03c867ca1c0d69daa8c52cda45cfba2b6f5e731a8c8229e5eb4",
+      "imports": [
+        "FirstSliceCover019",
+        "Mathlib.Algebra.Polynomial.RingDivision",
+        "FirstSliceUnit019",
+        "Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure",
+        "Mathlib.RingTheory.Polynomial.Basic",
+        "Mathlib.LinearAlgebra.Basis.VectorSpace"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Base.guard_equations' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Base.descend' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Base.field_point' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Base.necessity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Base.sufficiency' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Base.finite_criterion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Base.axis_value' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Base.singular_value' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Base.zero_value' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Base.branch_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Base.joint_criterion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Guard.shear' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Guard.denominator' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Guard.vanishing' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Guard.power_criterion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Guard.flat_excluded' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "e6ba2ba27090e8ac7c9b65efad302763f1adfd57f9a8132b2a9d0f7e64d44c6f",
+      "imports_checked": {
+        "FirstSliceCover019": "332ee1ec401f8f8fadfad8b728fc4a491b1e9050cfb523ac612bd2b6dca2b010",
+        "FirstSliceUnit019": "88d18468d645d05676926b8c936f6763e129aca3af5a323626b2ae79b67555a0"
+      }
+    },
+    "FirstPoleEmbeddings": {
+      "source": "a6cc6abdf9927ff667d9587f6ddd1e4c3aafa917ee5cbc2aa0d85aea07e60e44",
+      "root": "here",
+      "compiled_source": "a6cc6abdf9927ff667d9587f6ddd1e4c3aafa917ee5cbc2aa0d85aea07e60e44",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "999dcb1f55c98f47c8bbcbc582372dc817e2dd2f9ee77eedc25f3d5612d97284",
+      "imports": [
+        "Mathlib.NumberTheory.RamificationInertia.Galois",
+        "Mathlib.RingTheory.Invariant.Galois",
+        "Mathlib.FieldTheory.PrimitiveElement"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.pull_post' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.embedding_representative' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.embedding_transitive' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "7f05d70614098e4ac8138432b6bf392a12595e01a6609b9e0758e1bdd989f39c",
+      "imports_checked": {}
+    },
+    "FirstPoleTower": {
+      "source": "d3e6cb49da39b5c94cca3f4f2804a752fa5a9f384d17d66aec98b3c0c2d92274",
+      "root": "here",
+      "compiled_source": "d3e6cb49da39b5c94cca3f4f2804a752fa5a9f384d17d66aec98b3c0c2d92274",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "6be1c340bd380a6f89de51b7f7003323b7195bac67caf756e17fecf991c061e9",
+      "imports": [
+        "Mathlib.NumberTheory.RamificationInertia.Galois",
+        "Mathlib.Algebra.BigOperators.Ring.Finset"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.forget_bijective' depends on axioms: [propext, Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.fiber_weight' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.weighted_tower' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "93fe858b58cbad97149158b33937b933c02ffca2dfc744006343a9ed6940cdf2",
+      "imports_checked": {}
+    },
+    "FirstPoleCount": {
+      "source": "b8aa32910e4d495313d3e50005be4ece7e73c1820329744b18931f5e01d9eb28",
+      "root": "here",
+      "compiled_source": "b8aa32910e4d495313d3e50005be4ece7e73c1820329744b18931f5e01d9eb28",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "aff2fa460544bd793815f02c7e3954f07f1685d3a8dee00134810ba3000b6f84",
+      "imports": [
+        "FirstPoleTower",
+        "Mathlib.LinearAlgebra.Dimension.Domain"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.count_both' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.geometric_count' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "ba089e8f587a5bff7434d44638f8087c92654187ded484a469c72c66ad46395d",
+      "imports_checked": {
+        "FirstPoleTower": "6be1c340bd380a6f89de51b7f7003323b7195bac67caf756e17fecf991c061e9"
+      }
+    },
+    "FirstPoleClosure": {
+      "source": "ee8c8120b6a51305ff76895eb8f9ecae31b3f3455231201e0119fd27025d6e99",
+      "root": "here",
+      "compiled_source": "ee8c8120b6a51305ff76895eb8f9ecae31b3f3455231201e0119fd27025d6e99",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "94ab0ba162e1c7263e5cc71d995c1ddb9377169210242e1243ab07c9483fc01a",
+      "imports": [
+        "FirstPoleCount",
+        "FirstPoleEmbeddings",
+        "Mathlib.RingTheory.DedekindDomain.IntegralClosure"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.count_places' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.sum_conjugates' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "74e64a62d601e8aaed9b9ea0ed00dab7403d1d68d2f2fecd93fe0d608fc8dbb1",
+      "imports_checked": {
+        "FirstPoleCount": "aff2fa460544bd793815f02c7e3954f07f1685d3a8dee00134810ba3000b6f84",
+        "FirstPoleEmbeddings": "999dcb1f55c98f47c8bbcbc582372dc817e2dd2f9ee77eedc25f3d5612d97284"
+      }
     }
   },
   "checks": {
@@ -9308,6 +9700,50 @@
         "FirstSliceCertificate019",
         "FirstSliceVerify019"
       ]
+    },
+    "Sequential_b89a27c4e64014df60e54687": {
+      "exit": 0,
+      "log": "96fe9c1fdce5cab871751adf75dc47c26fdd99bf20b4aecdd72681e797ba4f16",
+      "objects": {
+        "FirstSliceCover019": "332ee1ec401f8f8fadfad8b728fc4a491b1e9050cfb523ac612bd2b6dca2b010",
+        "FirstSliceJoint019": "c43e591f8f2df03c867ca1c0d69daa8c52cda45cfba2b6f5e731a8c8229e5eb4"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "FirstSliceCover019",
+        "FirstSliceJoint019"
+      ]
+    },
+    "Stock_FirstPoleEmbeddings": {
+      "exit": 0,
+      "log": "caff7443751de7ffcfe7d3d97b9f73bdcda12be94b32fbd0651435e0d29d7343",
+      "objects": {
+        "FirstPoleEmbeddings": "999dcb1f55c98f47c8bbcbc582372dc817e2dd2f9ee77eedc25f3d5612d97284"
+      },
+      "method": "leanchecker -v"
+    },
+    "Sequential_7d82bab30f46699c8e3cb328": {
+      "exit": 0,
+      "log": "1f5830a08fef066ae4c8cfd4ddb9539bf7eb23ca09392b7988ee7f9adcad321e",
+      "objects": {
+        "FirstPoleTower": "6be1c340bd380a6f89de51b7f7003323b7195bac67caf756e17fecf991c061e9",
+        "FirstPoleCount": "aff2fa460544bd793815f02c7e3954f07f1685d3a8dee00134810ba3000b6f84"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "FirstPoleTower",
+        "FirstPoleCount"
+      ]
+    },
+    "Stock_FirstPoleClosure": {
+      "exit": 0,
+      "log": "365221290d1a403f7379a1f060559b89213e9f36eefab003ffcf6935b0cf126e",
+      "objects": {
+        "FirstPoleClosure": "94ab0ba162e1c7263e5cc71d995c1ddb9377169210242e1243ab07c9483fc01a"
+      },
+      "method": "leanchecker -v"
     }
   },
   "audits": {
@@ -9794,6 +10230,33 @@
       "counts": {
         "FirstSliceCertificate019": 6,
         "FirstSliceVerify019": 6
+      }
+    },
+    "FirstSliceJoint019Group": {
+      "exit": 0,
+      "log": "384df0a02175d920392e5b851f4e6091860d93827bf9950a7993d0df51ea94fc",
+      "source": "ad757573520d1327be2ba4c838673b9b3bbc8333acfeb0c812cd12aab8b78b0d",
+      "counts": {
+        "FirstSliceCover019": 209,
+        "FirstSliceJoint019": 63
+      }
+    },
+    "PoleEmbeddingsAudit29cc0f16baf3": {
+      "exit": 0,
+      "log": "fbd6ad00ed185162b40be78c816d0daf60801bb58e457a81277cbe852506c395",
+      "source": "8156c86456ea71b413f0a4cc3f421286dc47b6de8e804005606c1631ec363244",
+      "counts": {
+        "FirstPoleEmbeddings": 10
+      }
+    },
+    "PoleClosureAuditf55742231178": {
+      "exit": 0,
+      "log": "cfa2d58427c67a86ec6250ef8b90e775ee589e6a5c2c6447d5145408679e3765",
+      "source": "e4b67d915dfb38324a311a9cf4d6ce3ac9ae0d5a28e2c8e0f0773974aaaf5fcd",
+      "counts": {
+        "FirstPoleTower": 9,
+        "FirstPoleCount": 3,
+        "FirstPoleClosure": 2
       }
     }
   },
@@ -10735,7 +11198,7 @@
       "verbose": false
     }
   },
-  "declarations": 15329,
+  "declarations": 15625,
   "input019": {
     "archive": "cca8df5b76532e71f2e042c1260a9d079fba1942805f36d10daa663f7c41a425",
     "original": "3d9d76f0c22854efd9f13b9361a724bb47fc8b5ae032acf3f13b9f7ec8c1accb",

@@ -54,6 +54,13 @@ def main():
     subprocess.run([sys.executable, "-B", str(remote / "replay.py")], cwd=remote, check=True)
     subprocess.run([sys.executable, "-B", str(ROOT / "Chapter05/Transfer/check_endpoints.py")],
                    cwd=ROOT, check=True)
+    printed_table = ROOT / "Chapter05/PrintedTable"
+    print("Checking the full printed table inputs", flush=True)
+    subprocess.run([sys.executable, "-B", str(printed_table / "jobs.py"), "--case", "table"],
+                   cwd=printed_table, check=True)
+    if args.test:
+        subprocess.run([sys.executable, "-B", str(printed_table / "test_inputs.py")],
+                       cwd=printed_table, check=True)
     index = ROOT / "Chapter05/Published"
     print("Checking Chapter 5 first edition index", flush=True)
     subprocess.run([sys.executable, "-B", str(index / "verify.py"), str(ROOT.parent / "Monograph")],

@@ -16,6 +16,20 @@ The [program equivalence](src/Ch6Upper/Plane56AxisAccess.lean) identifies the se
 
 The [axis readout](src/Ch6Upper/Plane56AxisSeed.lean) and [top-coefficient comparison](src/Ch6Upper/Plane56AxisRatio.lean) use an explicit local inclusion around the translated reference polynomial. These results specify the required neighborhood as a hypothesis. Verifying the inclusion for the actual circuit is a separate step.
 
+## The original distance and the interval criterion
+
+The [sphere theorem](src/Ch6Upper/Plane56FullSphere.lean) shows that restricting the supremum to vectors of the prescribed exact degree gives the same value as maximizing on the full coefficient sphere. The [gap theorems](src/Ch6Upper/Plane56FullDensity.lean) identify strict positivity with an actual gap for seven products at degree 44 and eight products at degree 56. The [estimate with exponent 53/2](src/Ch6Upper/Plane56LowerCompare.lean) retains the axis inclusion as a hypothesis.
+
+The [horizontal and tilted sections](src/Ch6Upper/Plane56SectionModel.lean) use a common block of 50 high coefficients. The [tail calculation](src/Ch6Upper/Plane56SectionTails.lean) keeps the original degrees and readout constraints. The [equivalence in original coordinates](src/Ch6Upper/Plane56SectionOriginal.lean) proves that the following conditions are equivalent.
+
+- The open gap for eight products at degree 56 is nonempty.
+- The maximum full error is positive.
+- The typical cost at degree 56 exceeds eight.
+- At one high block, the projection of a component of the tilted complement has a point in common with the vacancy of a horizontal slice.
+- The graph test fails at a rational high block and rational slice parameter for some positive rational tolerance.
+
+No existence claim follows solely from these equivalences.
+
 Use Python 3.11 or later, from the repository root.
 
 ~~~sh

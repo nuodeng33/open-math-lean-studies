@@ -12,7 +12,7 @@ SIX = HERE.parent
 ROOT = SIX.parent
 CONE = "Ch4.PolynomialAvoid"
 PREFIX = "Ch6Upper.Plane56"
-PIN = "ab0a655fa7883560326e8010a54175d0a1d734281fc62d236fd9f64eeedda073"
+PIN = "7b3366c3e4be8c71cca386f87c57ac4bfee652c12446c61f536c49476bd99008"
 PLAN = {
     "Readouts":["Record","LargeReadout"],
     "Avoidance":["Thin"],
@@ -20,11 +20,12 @@ PLAN = {
     "Closure":["Horizontal","BaseData","SemiDistances","SemiErrors"],
     "Transforms":["AxisScale","AxisTranslate","DominantTranslate"],
     "Programs":["AxisAccess","RestoreRows","AxisSeed","AxisRatio"],
-    "Metrics":["MetricRows","JointValue","Conditional","FullDensity"],
-    "Bounds":["AxisNormalize","ScaleEstimate","RowLipschitz","BoxCoordinates","AxisDecode","LowerCompare"],
+    "Metrics":["MetricRows","JointValue","Conditional","FullDensity","FullSphere"],
+    "Bounds":["AxisNormalize","ScaleEstimate","RowLipschitz","BoxCoordinates","AxisDecode","LowerCompare","DominantError","CanonicalLift"],
     "Axis":["AxisBoundary"],
-    "Transfer":["CanonicalLift","ExteriorWord","Tips"],
-    "Comparison":["DominantError","UpperCompare","JointEstimate"]
+    "Sections":["SectionChart","SectionModel","SectionTails","SectionOriginal"],
+    "Transfer":["ExteriorWord","Tips"],
+    "Comparison":["UpperCompare","JointEstimate"]
 }
 
 
@@ -96,6 +97,8 @@ def modules(labels):
         "Metrics":{"Programs","Histories"},
         "Bounds":{"Metrics","Readouts"},
         "Axis":{"Programs"},
+        "Sections":{"Closure","Bounds","Histories"},
+        "Transfer":{"Bounds"},
         "Comparison":{"Axis","Bounds","Transfer"}
     }
     for tag, earlier in require.items():

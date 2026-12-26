@@ -108,6 +108,19 @@ def main(repo):
             reject(r.validate_method, evidence, key, dict(group, checker_object="0"*64), buf)
             count += 9
             break
+    for module,(key,_) in r.EQUATION_CLIENTS.items():
+        if module not in meta["modules"]:
+            continue
+        buf = r.normalized(evidence / "Audits" / (key + ".txt"))
+        if r.generated_equations(key, buf, meta["claims"]) != {module}:
+            raise ValueError("equation client")
+        for bad in (buf + b"\n", buf.replace(b"coeffH.eq_1", b"coeffH.eq_2"),
+                    buf.replace(module.encode(), b"Unknown"), buf.replace(b'"line":null', b'"line":1')):
+            reject(r.generated_equations, key, bad, meta["claims"])
+        reject(r.generated_equations, "Different", buf, meta["claims"])
+        for n in r.EQUATIONS:
+            reject(r.generated_equations, key, buf, {n: {}})
+        count += 7
     print(f"All {count} negative tests passed.")
 
 

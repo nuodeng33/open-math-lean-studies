@@ -6,6 +6,8 @@ The following files include compatibility edits. The manifest records the origin
 
 - [TauCeti.Algebra.Category.ModuleCat.Colimits](Algebra/Category/ModuleCat/Colimits.lean)
 - [TauCeti.Algebra.DirectSum.Internal](Algebra/DirectSum/Internal.lean)
+- [TauCeti.Algebra.Homology.ShortComplex.Biproduct](Algebra/Homology/ShortComplex/Biproduct.lean)
+- [TauCeti.Algebra.Homology.ShortComplex.ShortExact](Algebra/Homology/ShortComplex/ShortExact.lean)
 - [TauCeti.Algebra.Module.Submodule.Map](Algebra/Module/Submodule/Map.lean)
 - [TauCeti.Algebra.Polynomial.Laurent.Basic](Algebra/Polynomial/Laurent/Basic.lean)
 - [TauCeti.Algebra.Ring.Semireal](Algebra/Ring/Semireal.lean)

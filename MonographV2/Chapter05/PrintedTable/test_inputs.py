@@ -52,6 +52,24 @@ def main():
     reject(lambda: j.clean(b'sorryAx','test'))
     reject(lambda: j.inspect(job,b''))
     count += 5
+    expected = {0: (12,1220),3: (14,1334),4: (15,1342),5: (2,547),7: (30,1905)}
+    repaired = {f'PrintedDense.R{i}.Part{k:02d}':n for i,(k,n) in expected.items()}
+    j.require({m:d['balanced_end'] for m,d in job.modules.items() if 'balanced_end' in d} == repaired, 'correction scope')
+    for m,n in repaired.items():
+        source = job.data(m)
+        fixed = (' %d :=\n  block_ok (by rw [entries_len]) (by rfl)' % n).encode()
+        j.require(source.count(fixed)==1, m+' last proof')
+        raw = source.replace(fixed, fixed.replace(b'entries_len]', b'entries_len];decide'))
+        info = job.modules[m]
+        j.require(j.sha(raw)==info['archived'], m+' unchanged numeric data')
+        for key,wrong in [('source','0'*64),('archived','0'*64),('balanced_end',n+1)]:
+            before = info[key]
+            try:
+                info[key] = wrong
+                reject(lambda:job.data(m))
+            finally:
+                info[key] = before
+            count += 1
     print(count,'negative checks passed')
 
 

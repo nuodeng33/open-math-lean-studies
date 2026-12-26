@@ -1,16 +1,15 @@
 import Lean
-import Hist56.WordExclusions
-import Hist56.FiniteFlags
-import Hist56.Cuts
-import Hist56.CanonicalSlots
 import Hist56.Shape
+import Hist56.OpenPath25
+import Hist56.Gap
+import Hist56.Canonical
 
 open Lean
 set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   for m in env.header.moduleNames, data in env.header.moduleData do
-    if #[`Hist56.Pricing, `Hist56.ThreeSquares, `Hist56.Planes, `Hist56.Seventh, `Hist56.Restored, `Hist56.WordExclusions, `Hist56.FiniteFlags, `Hist56.Cuts, `Hist56.RegisterPrefix, `Hist56.BasisData, `Hist56.CanonicalSlots, `Hist56.Shape].contains m then
+    if #[`Hist56.Pricing, `Hist56.ThreeSquares, `Hist56.Planes, `Hist56.Seventh, `Hist56.Restored, `Hist56.WordExclusions, `Hist56.FiniteFlags, `Hist56.Cuts, `Hist56.RegisterPrefix, `Hist56.BasisData, `Hist56.CanonicalSlots, `Hist56.Shape, `Hist56.OpennessBase, `Hist56.OpenPath25, `Hist56.Words0, `Hist56.Words1, `Hist56.Words2, `Hist56.Words3, `Hist56.Words4, `Hist56.Words5, `Hist56.GateTail, `Hist56.Constraints0, `Hist56.Constraints1, `Hist56.Constraints2, `Hist56.Reverse0, `Hist56.Reverse1, `Hist56.Reverse2, `Hist56.Reverse3, `Hist56.Reverse4, `Hist56.Reverse5, `Hist56.JointLines, `Hist56.Threshold, `Hist56.Uniform, `Hist56.PhysicalRows, `Hist56.PhysicalCover, `Hist56.PhysicalChain, `Hist56.Exterior, `Hist56.Gap, `Hist56.Starts00, `Hist56.Starts06, `Hist56.Starts12, `Hist56.GuidedBundle018_0, `Hist56.SieveRow019, `Hist56.SieveRow020, `Hist56.GuidedBundle021_0, `Hist56.SieveRow032, `Hist56.SieveRow033, `Hist56.SieveRow034, `Hist56.GuidedBundle035_0, `Hist56.Guided150, `Hist56.GuidedBundle037_0, `Hist56.SieveRow018, `Hist56.GuidedBundle021_1, `Hist56.SieveRow035, `Hist56.SieveRow037, `Hist56.SieveRow021, `Hist56.Partial36A, `Hist56.Partial36B, `Hist56.SieveRow036, `Hist56.FinalSieve, `Hist56.PhysicalFlags, `Hist56.Declared, `Hist56.Exact, `Hist56.Canonical].contains m then
       let mut proofs : Nat := 0
       let mut total : Nat := 0
       for name in data.constNames do
@@ -151,3 +150,145 @@ run_cmd do
 #print axioms MF25.ChapterSix.PhysicalWord.representation_clean
 #print axioms MF25.ChapterSix.PhysicalWord.word_lifts_canonical
 #print axioms MF25.ChapterSix.EightFlags.literal_profile
+#print axioms MF25.ChapterSix.OpenRanks.guard_nhds
+#print axioms MF25.ChapterSix.OpenRanks.packed_inverse
+#print axioms MF25.ChapterSix.OpenRanks.Path25.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Path25.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Path25.certified_open
+#print axioms MF25.ChapterSix.OpenRanks.Path25.guarded_physical_open
+#print axioms MF25.ChapterSix.HistoryJets.Path17.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Tilt32.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Path18.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Path22.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Path23.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Path24.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Path25.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Path28.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Path29.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Path30.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Path31.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Path35.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Path36.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Path37.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Path38.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Path39.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Path40.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Path41.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Path42.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Path43.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Path44.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Path46.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Tilt45.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Tilt47.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Tilt48.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Tilt49.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Tilt52.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Tilt53.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Tilt54.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Tilt55.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Tilt56.exact_gate_history
+#print axioms MF25.ChapterSix.HistoryJets.Tilt57.exact_gate_history
+#print axioms MF25.ChapterSix.InverseNine.forced_by_caps
+#print axioms MF25.ChapterSix.HistoryJets.Path17.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Path18.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Path22.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Path23.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Path24.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Path36.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Path37.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Tilt45.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Path46.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Path25.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Path28.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Path29.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Path30.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Path31.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Tilt32.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Path35.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Path38.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Path39.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Path40.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Path41.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Path42.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Path43.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Path44.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Tilt47.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Tilt48.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Tilt49.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Tilt52.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Tilt53.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Tilt54.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Tilt55.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Tilt56.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Tilt57.any_realization_exact
+#print axioms MF25.ChapterSix.HistoryJets.Anchor35.endpoint
+#print axioms MF25.ChapterSix.HistoryJets.Anchor32.endpoint
+#print axioms MF25.ChapterSix.HistoryJets.tilted_anchor
+#print axioms MF25.ChapterSix.HistoryJets.normalized_degree56_error
+#print axioms MF25.ChapterSix.HistoryJets.normalized_degree56_missing_component
+#print axioms MF25.ChapterSix.HistoryJets.normalized_degree56_tilt_chamber
+#print axioms MF25.ChapterSix.HistoryJets.actual_tilt_tolerance
+#print axioms MF25.ChapterSix.HistoryJets.actual_interval_tolerance
+#print axioms MF25.ChapterSix.HistoryJets.actual_worst_tilt_iff_cover
+#print axioms MF25.ChapterSix.HistoryJets.Oriented.limit_test
+#print axioms MF25.ChapterSix.HistoryJets.Oriented.interval_of_component
+#print axioms MF25.ChapterSix.HistoryJets.Oriented.closure_iff_joint_direction
+#print axioms MF25.ChapterSix.HistoryJets.Oriented.translate_of_joint_closure
+#print axioms MF25.ChapterSix.HistoryJets.Oriented.closed_tested_component
+#print axioms MF25.ChapterSix.HistoryJets.Oriented.tested_norm_bound
+#print axioms MF25.ChapterSix.HistoryJets.Oriented.source_component_is_closed_interval
+#print axioms MF25.ChapterSix.HistoryJets.Oriented.raw_closed_iff_source_normal
+#print axioms MF25.ChapterSix.HistoryJets.Oriented.source_test_tolerance
+#print axioms MF25.ChapterSix.HistoryJets.Oriented.source_interval_components
+#print axioms MF25.ChapterSix.FiberCount.uniform_fiber_component_bound
+#print axioms MF25.ChapterSix.FiberCount.uniform_path_piece_cover
+#print axioms MF25.ChapterSix.HistoryJets.Oriented.recorded_source_rows
+#print axioms MF25.ChapterSix.HistoryJets.Oriented.mem_source_image
+#print axioms MF25.ChapterSix.HistoryJets.Oriented.sourceNormals_semi
+#print axioms MF25.ChapterSix.HistoryJets.Oriented.source_uniform_finite
+#print axioms MF25.ChapterSix.HistoryJets.Oriented.source_slice_semi
+#print axioms MF25.ChapterSix.HistoryJets.Oriented.uniform_physical_plane_chambers
+#print axioms MF25.ChapterSix.Quartic.finite_interval_chain
+#print axioms MF25.ChapterSix.Quartic.finite_interval_gap
+#print axioms MF25.ChapterSix.HistoryJets.eL56_lipschitz
+#print axioms MF25.ChapterSix.HistoryJets.eH56_lipschitz
+#print axioms MF25.ChapterSix.HistoryJets.actual_J56_attained
+#print axioms MF25.ChapterSix.HistoryJets.eL56_attained_of_exterior
+#print axioms MF25.ChapterSix.HistoryJets.Oriented.source_threshold_graph
+#print axioms MF25.ChapterSix.HistoryJets.actual_miss_iff_uniform_margin
+#print axioms MF25.ChapterSix.HistoryJets.actual_miss_stable_partition
+#print axioms MF25.ChapterSix.HistoryJets.fixed_partition_convex_concave
+#print axioms MF25.ChapterSix.HistoryJets.actual_raw_endpoint_partition
+#print axioms MF25.ChapterSix.HistoryJets.Dilation55.coeff_transform
+#print axioms MF25.ChapterSix.HistoryJets.Dilation55.exterior55_of_two_local_quartics
+#print axioms MF25.ChapterSix.HistoryJets.Dilation55.common_maximum_of_two_local_quartics
+#print axioms MF25.ChapterSix.HistoryJets.Oriented.source_two_sided_gap
+#print axioms MF25.ChapterSix.HistoryJets.Oriented.source_gap_of_55_seeds
+#print axioms MF25.ChapterSix.Table56.row5_141
+#print axioms MF25.ChapterSix.Table56.row5_109
+#print axioms MF25.ChapterSix.Table56.row5_104
+#print axioms MF25.ChapterSix.Table56.row5_77
+#print axioms MF25.ChapterSix.Table56.row5_114
+#print axioms MF25.ChapterSix.Table56.row5_150
+#print axioms MF25.ChapterSix.Table56.row5_119
+#print axioms MF25.ChapterSix.Table56.row5_115
+#print axioms MF25.ChapterSix.Table56.row5_66
+#print axioms MF25.ChapterSix.Table56.row5_79
+#print axioms MF25.ChapterSix.Table56.row0_0
+#print axioms MF25.ChapterSix.Table56.all_actual_generic_eight_programs
+#print axioms MF25.ChapterSix.OriginalEndpoint.same_table
+#print axioms MF25.ChapterSix.OriginalEndpoint.verified_table
+#print axioms MF25.ChapterSix.OriginalEndpoint.outside_thin
+#print axioms MF25.ChapterSix.OriginalEndpoint.complete_density
+#print axioms MF25.ChapterSix.FlagFiber.all_actual_eight_flags_finite
+#print axioms MF25.ChapterSix.UpperComplete.dense_iff_fixed_word_approximation
+#print axioms MF25.ChapterSix.OriginalEndpoint.exact_target_reduction
+#print axioms MF25.ChapterSix.PhysicalWord.in_table
+#print axioms MF25.ChapterSix.PhysicalWord.has_name
+#print axioms MF25.ChapterSix.PhysicalWord.target_to_word
+#print axioms MF25.ChapterSix.PhysicalWord.density_of_literal_inverse
+#print axioms MF25.ChapterSix.PhysicalWord.all32_actual_to_named
+#print axioms MF25.ChapterSix.PhysicalWord.actual_iff_original_chart
+#print axioms MF25.ChapterSix.PhysicalWord.density_iff_32_guarded_charts
+#print axioms MF25.ChapterSix.PhysicalWord.canonical_target_iff
+#print axioms MF25.ChapterSix.PhysicalWord.density_iff_original_canonical_charts

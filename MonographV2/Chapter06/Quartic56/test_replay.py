@@ -27,6 +27,18 @@ class JointEvidence(unittest.TestCase):
                       "ThinError.compare", "ThinError.on_closed_difference"):
             self.assertIn("Ch6Upper.Plane56." + claim, self.pack["endpoints"])
 
+    def test_original_gap_and_exact_degree(self):
+        verified = self.pack["endpoints"]
+        for name in ("ThinError.seven_gap", "ThinError.eight_gap", "ThinError.exact_sphere_lub",
+                     "Intervals.degree56_gap_iff_overlap", "Intervals.positive_error_iff_overlap",
+                     "Intervals.degree56_typical_iff", "Intervals.degree56_gap_iff_rational_graph",
+                     "Axis.lower_estimate"):
+            self.assertIn("Ch6Upper.Plane56." + name, verified)
+        for m in ("Hist56.Canonical", "Hist56.PhysicalFlags", "Ch6Upper.CubicLineCert8"):
+            self.assertIn(m, self.pack["linked"])
+        with self.assertRaises(ValueError):
+            q.modules([p for p in self.pack["parts"] if p != "Closure"])
+
     def test_plan(self):
         for labels in [[], ["Readouts", "Readouts"], ["Histories"], ["Transfer"], ["unknown"]]:
             with self.subTest(labels=labels), self.assertRaises(ValueError):

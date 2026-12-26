@@ -34,6 +34,12 @@ Use `python -B replay.py --build Eight --packages PATH` for a fresh build and re
 
 The [manifest](History/manifest.json) records the original sources, the grouping into Lean modules, their imported objects and the objects used for independent kernel replay. The [audit](History/Evidence/Inspect.log) covers the full set of declarations in those modules. The default check reconstructs every grouped source in memory and verifies the saved records. For a fresh compilation and replay, use `python -B replay.py --build History --packages PATH`.
 
+## Original charts and degree guards
+
+For each of the 32 names the [two implications](History/src/CanonicalLiteral32.lean) identify the outputs of its original degree history with the image in canonical coordinates. The actual leading degree conditions still apply. The [density equivalence](History/src/CanonicalLiteral32.lean) therefore concerns the original real target set. The [exclusion argument](History/src/OriginalEndpoint.lean) controls the targets outside the 32 words. It makes no assertion that the union is dense.
+
+The current [replay](History/manifest.json) groups proof sources into 64 modules and checks 515 files in their dependency graph. It records 32,983 declarations and 265 named reports. The original [chart file](History/src/DeclaredCharts.lean) is preserved. During reconstruction the [driver](histories.py) adds the missing import of `DoubleChartKernel` and rewrites a coefficient identity in the hypothesis so that the degree index in the target stays fixed. Both changes are checked against the original file digest.
+
 ## Third-party source
 
 [ForwardDiffOriginal.lean](Open32/src/ForwardDiffOriginal.lean) is an unchanged copy of [Mathlib.Algebra.Group.ForwardDiff](https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/Algebra/Group/ForwardDiff.lean) at the pinned revision. The original author notice is preserved. This file is distributed under the [Apache License 2.0](Mathlib-LICENSE).

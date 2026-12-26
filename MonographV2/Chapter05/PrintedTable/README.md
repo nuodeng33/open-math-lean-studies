@@ -15,6 +15,8 @@ The source inventory has 302 Lean modules. The proof target is [the original see
 
 The inspection covers 198 modules in `PrintedDense`. It requires the eight individual Jacobian equalities and four statements in `PrintedDense.Table`. The latter combine the residues, nonvanishing over the reals, the layouts and simultaneous realization of all requested blocks by the original variations. This archive provides the inputs and checkers. Running only the inventory check establishes none of the twelve claims.
 
+For rows 0, 3, 4, 5 and 7 the last block ends exactly at the matrix length. At that endpoint the rewrite with `entries_len` closes the bound by reflexivity. The source reader removes the subsequent redundant `decide` from that block only. It checks both the original and compiled SHA-256 digests against the plan. All nine ZIP files, including all integers, block boundaries and theorem statements, remain unchanged.
+
 ## Check the sources
 
 Use Python 3.10 or later. Download the files with their original bytes, including the nine ZIP archives. The plan fixes the full import graph, every source byte, the inspection code and the SHA256 of each archive. The optional comparison against the other two packets needs a full checkout.

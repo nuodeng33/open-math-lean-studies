@@ -23,7 +23,8 @@ audit = module("monograph_checks", MAIN / "replay.py")
 check, raw, digest = ed.check, ed.raw, ed.digest
 SINGLE = "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
 GROUP = "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698"
-PIN = "f44a66690bb4bcaf2e978a727fcdec0d700f9dfef0f378835109ed506ca98b6a"
+GRAPH = "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a"
+PIN = "00467ba7f58c66f888315c07c2822ea7d34326252cf28c801245e2884b2e4ccf"
 
 
 def source(name):
@@ -72,8 +73,18 @@ def check_graph(sources, roots, order=None):
     return topo
 
 
+def adjust_boundary(body):
+    old = "  have all : ∀ l ∈ listed32, total l + ((gatePivots l).filter (fun i => i ≤ 56)).card = 57 := by\n    decide +kernel\n  exact all l hl"
+    replacement = "  refine (budget32 hl).antisymm ?_\n  obtain ⟨U,hU,⟨x,hx⟩,inside⟩ := all_strict_open l hl\n  obtain ⟨y,hy,hm⟩ := ((mem_closure_iff_frequently.mp\n    (Measure.dense_of_ae (independent_vectors 56) x)).and_eventually (hU.mem_nhds hx)).exists\n  obtain ⟨hn,V,hw,hp⟩ := inside hm\n  have hd : (make y).natDegree = 56 :=\n    natDegree_eq_of_le_of_coeff_ne_zero (make_height y) hn\n  have hi : AlgebraicIndependent ℚ (fun i : Fin 57 => (make y).coeff i.val) :=\n    (show (fun i : Fin 57 => (make y).coeff i.val) = y from funext (make_get y)).symm ▸ hy\n  exact (actual_end_test (exact_budget hw).1 hp hd (by decide) hi).2"
+    order = "/- The budget upper bound is elementary. The lower bound uses an\nalgebraically independent point in the open image of the same word. -/\nset_option maxRecDepth 65536\n"
+    start = "set_option maxHeartbeats 0 in"
+    if body.count(old)!=1 or body.count(start)!=1:
+        raise ValueError("unexpected price argument")
+    return body.replace(old,replacement).replace(start,order+start).replace('Directly check the running scalar price of each of the 32 original words.', 'Recover the exact running price using the open image and the finite upper bound.')
+
+
 def assemble(pack, originals):
-    """Recreate sections from the exact text. Only top-level imports move."""
+    """Recreate the ordered sections with explicit compatibility proofs."""
     result = {}
     assigned = {}
     blocks, order = pack["blocks"], pack["order"]
@@ -90,6 +101,18 @@ def assemble(pack, originals):
                       "Mathlib forward difference source")
                 b = (b"import Mathlib.Algebra.Group.ForwardDiff\n"
                      b"-- The source agrees byte for byte with pinned Mathlib.\n")
+            if m == "DeclaredCharts":
+                # In 4.37.1 rewriting 56 backwards also changes the type
+                # of the input vector. Rewrite the known degree forward in
+                # the nonzero-leading-coefficient proof instead.
+                old = "by rw [← deg, coeff_natDegree]; exact leadingCoeff_ne_zero.mpr ne".encode()
+                new = "by have ht := leadingCoeff_ne_zero.mpr ne; rw [← coeff_natDegree, deg] at ht; exact ht".encode()
+                check(digest(b) == "c0346c466d1eb4e6132d3afbcce471805b357b1b11e90b6658a4f68d3e4b0df6" and b.count(old)==1,
+                      "declared chart proof")
+                b = b.replace(old, new)
+            if m == "CanonicalBoundary":
+                check(digest(b) == "4668220da90b72767274ffcba5d00bcb3e0e484d8e66c4b63fb16cb57bfbaeff", "price proof source")
+                b = adjust_boundary(b.decode()).encode()
             for parent in imports(b):
                 origin = assigned.get(parent, parent)
                 if origin != name and origin not in deps:
@@ -97,6 +120,16 @@ def assemble(pack, originals):
             text = re.sub(r"(?m)^import [\w.]+[ \t]*\n", "", b.decode()).rstrip()
             check(not re.search(r"^(?:module|(?:public )?(?:meta )?import)\b", text, re.M), m + " format")
             parts.append("-- " + m + ".lean\nsection\n" + text + "\nend\n")
+        # DeclaredCharts opens MF25.DoubleOrbit.Chart but omits its import.
+        # Make that dependency explicit without changing the archived proof.
+        if "DeclaredCharts" in item["ingredients"]:
+            check(name == "Hist56.Declared" and
+                  digest(originals["DeclaredCharts"]) == "c0346c466d1eb4e6132d3afbcce471805b357b1b11e90b6658a4f68d3e4b0df6",
+                  "unexpected chart dependency")
+            deps.append("DoubleChartKernel")
+        if "CanonicalBoundary" in item["ingredients"]:
+            check(name == "Hist56.Main56", "unexpected price location")
+            deps.append("Hist56.OpenTable")
         check(deps == item["direct"], name + " ordered imports")
         buf = ("".join("import " + m + "\n" for m in deps) + "\n" + "\n".join(parts)).encode()
         check(digest(buf) == item["source"], name + " assembled source")
@@ -117,14 +150,20 @@ def verify_replay(name, blocks, evidence):
             check(buf.rstrip().endswith(b"LEAN_EXIT=0"), name + " elaboration status")
         else:
             group = item["targets"]
-            check(1 <= len(group) <= 4 and len(set(group)) == len(group) and
+            graph = item["driver"] == GRAPH
+            check((2 if graph else 1) <= len(group) <= (64 if graph else 4) and len(set(group)) == len(group) and
                   name in group and set(group) <= blocks.keys(), name + " group")
             for m in group:
-                check(blocks[m]["targets"] == group and blocks[m]["kernel"] == item["kernel"],
+                check(blocks[m]["targets"] == group and blocks[m]["kernel"] == item["kernel"] and
+                      blocks[m]["driver"] == item["driver"],
                       m + " replay group")
-            script = evidence / ("ExactReplay.lean" if len(group) == 1 else "ExactReplayGroup.lean")
-            check(digest(raw(script)) == item["driver"] == (SINGLE if len(group) == 1 else GROUP),
-                  name + " replay driver")
+            if graph:
+                script = evidence / "GraphReplay.lean"
+                expected_driver = GRAPH
+            else:
+                script = evidence / ("ExactReplay.lean" if len(group) == 1 else "ExactReplayGroup.lean")
+                expected_driver = SINGLE if len(group) == 1 else GROUP
+            check(digest(raw(script)) == item["driver"] == expected_driver, name + " replay driver")
             expected = ["replaying " + m for m in group] + ["CHECKER_EXIT=0"]
             check([l for l in buf.decode().splitlines() if l] == expected, name + " ordered replay")
 
@@ -156,6 +195,9 @@ def verify_history():
     e = BASE / "Evidence"
     for m in blocks:
         verify_replay(m, blocks, e)
+        item = blocks[m]
+        if item["driver"] == GRAPH and item["targets"][0] == m:
+            audit.validate_group(item["targets"], active)
     probe, output = raw(e / "Inspect.lean"), raw(e / "Inspect.log")
     check(digest(probe) == pack["inspection"] and digest(output) == pack["log"], "inspection")
     check(imports(probe) == ["Lean", *pack["roots"]], "inspection roots")

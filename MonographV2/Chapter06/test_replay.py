@@ -112,6 +112,28 @@ class AssembledHistories(unittest.TestCase):
                      "PhysicalWord.word_lifts_canonical", "FlagFiber.thirty_two_finite"):
             self.assertIn("MF25.ChapterSix." + name, names)
 
+    def test_exact_named_histories(self):
+        names = self.pack["endpoints"]
+        for label in ("PhysicalWord.canonical_target_iff", "PhysicalWord.has_name",
+                      "PhysicalWord.in_table", "PhysicalWord.density_iff_original_canonical_charts",
+                      "UpperComplete.original_minus_32", "Table56.all_actual_generic_eight_programs"):
+            self.assertIn("MF25.ChapterSix." + label, names)
+        self.assertIn("DoubleChartKernel", self.pack["blocks"]["Hist56.Declared"]["direct"])
+
+    def test_original_chart_digest(self):
+        altered = dict(self.sources)
+        altered["DeclaredCharts"] += b"\n"
+        with self.assertRaises(ValueError):
+            self.reader.assemble(self.pack, altered)
+
+    def test_actual_chart_replay(self):
+        h = self.reader
+        modules = dict(self.pack["blocks"])
+        name = "Hist56.Canonical"
+        modules[name] = dict(modules[name], object="0"*64)
+        with self.assertRaisesRegex(ValueError, "replay object"):
+            h.verify_replay(name, modules, h.BASE / "Evidence")
+
     def test_changed_body(self):
         edited = dict(self.sources)
         original = edited["ShapeOf32"]

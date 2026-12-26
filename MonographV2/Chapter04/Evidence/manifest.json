@@ -46,7 +46,8 @@
     "Ch4.DeletePairs",
     "Prop47FrameCoreCompatibility",
     "DropUnion.ACPolynomialFlags",
-    "Prop47DiskCoverage"
+    "Prop47DiskCoverage",
+    "Ch4.FillingCoverage"
   ],
   "sources": {
     "MatrixCertificates.MultiplicationDegree": {
@@ -10882,6 +10883,357 @@
         "Ch4.LiteralSphere",
         "Ch4.Dense"
       ]
+    },
+    "TauCeti.AlgebraicTopology.Singular.Empty": {
+      "base": "local",
+      "sha256": "4bde0e7e7317d09ee76d088628034cf9ffbc8a4b8db7f5fabbcd8c467c713c60",
+      "imports": [
+        "TauCeti.AlgebraicTopology.Singular.Relative"
+      ],
+      "tau": {
+        "blob": "aa809a8e6f8406b18499dd17956138ca376bca5d"
+      }
+    },
+    "TauCeti.AlgebraicTopology.Singular.DiskSphere": {
+      "base": "local",
+      "sha256": "3c195dfcfe9b3f4f5bff3a1d6b07262a9433ecabe2c5bb609d8ca7edd6ce11f6",
+      "imports": [
+        "TauCeti.AlgebraicTopology.Singular.Empty",
+        "TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance",
+        "TauCeti.AlgebraicTopology.Singular.Sphere",
+        "TauCeti.Topology.Homotopy.Punctured.StarConvex"
+      ],
+      "tau": {
+        "blob": "955e6865f688c7edb1fc201259115661fcd3c2a8"
+      }
+    },
+    "TauCeti.AlgebraicTopology.SimplicialSet.Homology.Excision": {
+      "base": "local",
+      "sha256": "e30c661c5aa06573bd694c80f0bb172af46edc08e0e4061bc31fe129f78d9278",
+      "imports": [
+        "TauCeti.AlgebraicTopology.SimplicialSet.Homology.Relative.Basic"
+      ],
+      "tau": {
+        "blob": "723933f9bff226ee6e82afebf9f6148984b19ee4"
+      }
+    },
+    "TauCeti.AlgebraicTopology.SimplicialSet.Homology.Restrict": {
+      "base": "local",
+      "sha256": "ff68dbe0e2a16ba4a017377d536e6c4e8f6fc078bffb7ed59a526856aeed31b8",
+      "imports": [
+        "TauCeti.AlgebraicTopology.SimplicialSet.Homology.Relative.Basic",
+        "TauCeti.AlgebraicTopology.SimplicialSet.Restrict"
+      ],
+      "tau": {
+        "blob": "3713fa97d3a6d9222183def0f4beb52239c8de45"
+      }
+    },
+    "TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Relative": {
+      "base": "local",
+      "sha256": "2073574541d2c00b4371bb80e8872b3ba425ef45c5966b834e1b3e35ca9f4f86",
+      "imports": [
+        "TauCeti.AlgebraicTopology.SimplicialSet.Homology.Restrict",
+        "TauCeti.AlgebraicTopology.Singular.Relative",
+        "TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Equiv"
+      ],
+      "tau": {
+        "blob": "3c288c4293f04a723afaf578c33c112d46c357b3"
+      }
+    },
+    "TauCeti.CategoryTheory.Limits.Shapes.ZeroMorphisms": {
+      "base": "local",
+      "sha256": "bd982a24c71cf70e203fea58dbd76b34f8c6d01e5e3ecf563d707047f454d254",
+      "imports": [],
+      "tau": {
+        "blob": "6e010f741c2d454e19aa52d932a00e6d50d237c6"
+      }
+    },
+    "TauCeti.CategoryTheory.Abelian.DiagramLemmas.CokernelComp": {
+      "base": "local",
+      "sha256": "f2af205e2612637bcd2b51c4d96a4749c52e8b9c80197ca5fb537925bd5b7e2e",
+      "imports": [
+        "TauCeti.CategoryTheory.Limits.Shapes.ZeroMorphisms"
+      ],
+      "tau": {
+        "blob": "f27cbedcfcd6eba3061275c1f7201cb14575432b"
+      }
+    },
+    "TauCeti.CategoryTheory.ObjectProperty.FiniteProducts": {
+      "base": "local",
+      "sha256": "1d7c8fc714a6253354fad53dfaa55948772548b07c56ed72f50869352ab20815",
+      "imports": [],
+      "tau": {
+        "blob": "3e51ef2c14970122578867d735e4fb46a3baa237"
+      }
+    },
+    "TauCeti.CategoryTheory.Preadditive.Projective.Basic": {
+      "base": "local",
+      "sha256": "8eb139963fcace4a2ab9fed0e5f4980b4df6bd3c8c59906f141caf94e2adbff7",
+      "imports": [
+        "TauCeti.CategoryTheory.ObjectProperty.FiniteProducts"
+      ],
+      "tau": {
+        "blob": "dad6c743f371b1a75d7c5d4d6f60c59c806e0f0f"
+      }
+    },
+    "TauCeti.Algebra.Homology.ShortComplex.Biproduct": {
+      "base": "local",
+      "sha256": "7f6c1561114c9456c1bb3ee131ad3fb637650dd585413411351ce183e4c40f66",
+      "imports": [],
+      "tau": {
+        "blob": "bcfad1ebaab16093336bacfeca26f5788e7d8824",
+        "distributed": "7de36689498bdce5d6cfc9281859eb24bf12583feed41da2d29ae12d2bc0e574",
+        "restore": [
+          [
+            112,
+            114,
+            ""
+          ]
+        ]
+      }
+    },
+    "TauCeti.Algebra.Homology.ShortComplex.Exact": {
+      "base": "local",
+      "sha256": "58727149f94f49dca89aa0206108dace9ab563e94b5cc65109f4c193f1a2ba36",
+      "imports": [],
+      "tau": {
+        "blob": "58e1cf7ad0da825eab58511e10869aacef7f320c"
+      }
+    },
+    "TauCeti.CategoryTheory.Limits.Shapes.Equalizers": {
+      "base": "local",
+      "sha256": "a5bb0eedf1b3cd8f8b7348b820622a241c9308516c01da0daca88befc566bdbd",
+      "imports": [],
+      "tau": {
+        "blob": "7f77de14ac00f0c067ce216bc59175e02e723ee4"
+      }
+    },
+    "TauCeti.CategoryTheory.Limits.Shapes.Kernels": {
+      "base": "local",
+      "sha256": "f05d020a49b4511db41204b4dafea5756b67ccec55f35eab9fd0e36d8a946690",
+      "imports": [
+        "TauCeti.CategoryTheory.Limits.Shapes.Equalizers"
+      ],
+      "tau": {
+        "blob": "c1ee77023a0acfc6934e9cd7741b1a23281c6904"
+      }
+    },
+    "TauCeti.CategoryTheory.Exact.KernelCokernelPair": {
+      "base": "local",
+      "sha256": "832648eb4e1056d421538d350390f780060c3cb830c2351998a77faa34d374e5",
+      "imports": [
+        "TauCeti.Algebra.Homology.ShortComplex.Biproduct",
+        "TauCeti.CategoryTheory.Limits.Shapes.Kernels"
+      ],
+      "tau": {
+        "blob": "ea72545db92bbe5a2fdbdcad751ef6b684b8d5e4"
+      }
+    },
+    "TauCeti.Algebra.Homology.ShortComplex.ShortExact": {
+      "base": "local",
+      "sha256": "f20df79f6fea91704f90b28ee2b54f8155dfd4ae55faead4bf3b7b1d29b0a4b0",
+      "imports": [
+        "TauCeti.Algebra.Homology.ShortComplex.Biproduct",
+        "TauCeti.Algebra.Homology.ShortComplex.Exact",
+        "TauCeti.CategoryTheory.Exact.KernelCokernelPair"
+      ],
+      "tau": {
+        "blob": "d0e355ffb4744a030cb378b3276626360eab9f79",
+        "distributed": "9adf2c09271407ea1020850f0994806e3f1dc12626e68387a165fdea1b45f193",
+        "restore": [
+          [
+            294,
+            296,
+            ""
+          ]
+        ]
+      }
+    },
+    "TauCeti.CategoryTheory.Abelian.Projective.Dimension.Basic": {
+      "base": "local",
+      "sha256": "621581cef6d5a91a276a139e300471046a99f1c3ee0ffe39697326ebdfdc5bee",
+      "imports": [
+        "TauCeti.CategoryTheory.Preadditive.Projective.Basic",
+        "TauCeti.Algebra.Homology.ShortComplex.ShortExact"
+      ],
+      "tau": {
+        "blob": "31a9464309cf93ae308f8a03fa2c983e14ca3cf8"
+      }
+    },
+    "TauCeti.Topology.Category.TopTriple": {
+      "base": "local",
+      "sha256": "0645e4b7715b7df6145a931c24ffba7adfbcd1537b35364ae3273ec960a00426",
+      "imports": [
+        "TauCeti.Topology.Category.TopPair"
+      ],
+      "tau": {
+        "blob": "d43fd65d0ff339a5091cdcf612778d643004d81f"
+      }
+    },
+    "TauCeti.AlgebraicTopology.Singular.Triple": {
+      "base": "local",
+      "sha256": "e4d0ea22a22d3015d338a13930a71d9b1b939a1440c0704e0feb2c0f74549359",
+      "imports": [
+        "TauCeti.AlgebraicTopology.Singular.Relative",
+        "TauCeti.CategoryTheory.Abelian.DiagramLemmas.CokernelComp",
+        "TauCeti.CategoryTheory.Abelian.Projective.Dimension.Basic",
+        "TauCeti.Topology.Category.TopTriple"
+      ],
+      "tau": {
+        "blob": "ac97d7ac6aa973bcd7856430f5a6b9bd10f2fc91"
+      }
+    },
+    "TauCeti.Topology.Closure": {
+      "base": "local",
+      "sha256": "fb5cae9f2ffe7e0dd39994d75e3d486acbdc901d31236f34349b2bd9273c4e5e",
+      "imports": [
+        "TauCeti.Data.Set.Lattice"
+      ],
+      "tau": {
+        "blob": "d410d9f88e6ce022ac44baf8a96b38e4b2560c1d"
+      }
+    },
+    "TauCeti.AlgebraicTopology.Singular.Excision": {
+      "base": "local",
+      "sha256": "a4022cb1c0148eb46a13089796762b9f994bf077482bcbba06710a4a43861c69",
+      "imports": [
+        "TauCeti.AlgebraicTopology.SimplicialSet.Homology.Excision",
+        "TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Relative",
+        "TauCeti.AlgebraicTopology.Singular.Triple",
+        "TauCeti.Topology.Category.TopPair",
+        "TauCeti.Topology.Closure"
+      ],
+      "tau": {
+        "blob": "f7d79e25351adfc7ad2a8bf6c4305335401ad6fb"
+      }
+    },
+    "TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Basic": {
+      "base": "local",
+      "sha256": "ee310a83c9e61e0bb82b160fe321091b72d9b3c489a4b05066cefd13bb1ab2e4",
+      "imports": [
+        "TauCeti.AlgebraicTopology.Singular.Contractible",
+        "TauCeti.AlgebraicTopology.Singular.DiskSphere",
+        "TauCeti.AlgebraicTopology.Singular.Excision",
+        "TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance",
+        "TauCeti.Topology.Category.TopPair",
+        "TauCeti.Topology.Homotopy.HomotopyGroup.Map",
+        "TauCeti.Topology.Homotopy.HomotopyGroup.TransAt"
+      ],
+      "tau": {
+        "blob": "3103ee37b2eae49a9f3f19d2369455e72c5363bf"
+      }
+    },
+    "TauCeti.Analysis.Normed.Module.Ball.Radial.PuncturedBall": {
+      "base": "local",
+      "sha256": "444488ce41c87dd46280938fab7117a40f678c2466c51bf8be989d98b7e63788",
+      "imports": [],
+      "tau": {
+        "blob": "b1153569f277514b9a2e0e7a5387df445bfab5d0"
+      }
+    },
+    "TauCeti.Topology.Homotopy.StarConvexComplement": {
+      "base": "local",
+      "sha256": "a0b240276136ae14ec9cc5e1884ab9f84443cf51ce2b354e6fc72f7bf79ded9c",
+      "imports": [
+        "TauCeti.Analysis.Normed.Module.Ball.Radial.PuncturedBall",
+        "TauCeti.Topology.Category.TopPair",
+        "TauCeti.Topology.Homotopy.Punctured.StarConvex"
+      ],
+      "tau": {
+        "blob": "0dda142d7c640b0cb4288c5bd018bf8275187cec"
+      }
+    },
+    "TauCeti.AlgebraicTopology.Singular.LocalHomology.Basic": {
+      "base": "local",
+      "sha256": "f06af7cfc2eef917789825c9791066681a53d9240587192312d77b0caa43af41",
+      "imports": [
+        "TauCeti.AlgebraicTopology.Singular.Contractible",
+        "TauCeti.AlgebraicTopology.Singular.Empty",
+        "TauCeti.AlgebraicTopology.Singular.Excision",
+        "TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance",
+        "TauCeti.AlgebraicTopology.Singular.Sphere",
+        "TauCeti.Topology.Homotopy.StarConvexComplement"
+      ],
+      "tau": {
+        "blob": "b831170b997bc9889b13651ccfd81a2c50bcc576"
+      }
+    },
+    "TauCeti.Algebra.Group.ZMultiples": {
+      "base": "local",
+      "sha256": "d11fb5a5977d7f98ecbc9ea01196d9a13e846b9e33b499fa5829482c92491fd8",
+      "imports": [],
+      "tau": {
+        "blob": "902ab19669cb4925379de8ebd3fb15aaa0ec8993"
+      }
+    },
+    "TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Sphere": {
+      "base": "local",
+      "sha256": "97cb6d30682c89daeda488769bff643743f691ecfcf70ff91f79953754896387",
+      "imports": [
+        "TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Basic",
+        "TauCeti.AlgebraicTopology.Singular.LocalHomology.Basic",
+        "TauCeti.AlgebraicTopology.Sphere.CubeQuotient",
+        "TauCeti.Algebra.Group.ZMultiples"
+      ],
+      "tau": {
+        "blob": "edbfeddf0091811b44fdff4220cbdacb9286839e"
+      }
+    },
+    "TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Absolute": {
+      "base": "local",
+      "sha256": "d6edf04ed9acb41dc02d25232902f1e385cbf6af70c947c223b2d72466f9a287",
+      "imports": [
+        "TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Sphere",
+        "TauCeti.AlgebraicTopology.Sphere.HomotopyGroup",
+        "TauCeti.Topology.Homotopy.HomotopyGroup.Basic",
+        "TauCeti.Algebra.Group.ZMultiples"
+      ],
+      "tau": {
+        "blob": "397b4cc189b4e38757fc350b87f5e8e7f1b22bec"
+      }
+    },
+    "Prop47NativeStiefelHomology": {
+      "base": "local",
+      "sha256": "9f0338889dfde9ba3883035bf6be50d4cbd09aeffef14af0b097f9da5105c034",
+      "imports": [
+        "Prop47NativeStiefelSphere",
+        "TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Absolute",
+        "Ch4.Primitive",
+        "TauCeti.AlgebraicTopology.Singular.Sphere"
+      ]
+    },
+    "Prop47OriginalFramedNoFill": {
+      "base": "local",
+      "sha256": "78dcfcf87e6eb575321b69d4228bdc5160d96993e4e5a0a6dfbb297924074c42",
+      "imports": [
+        "Prop47NativeStiefelHomology",
+        "Prop47OriginalRawSphereBridge"
+      ]
+    },
+    "Prop47OriginalFramedCoverage": {
+      "base": "local",
+      "sha256": "b961258c5154518451b04521df2c494000b8ecc7c4272f80cba00a9d6f3d5238",
+      "imports": [
+        "Prop47OriginalFramedNoFill",
+        "Ch4.LiteralSphere"
+      ]
+    },
+    "Prop47Dominance": {
+      "base": "local",
+      "sha256": "561403a32186646cba6f15d01ea6fcd960b6d990c89089478e8da93fb8c6e1a0",
+      "imports": [
+        "Prop47DiskCoverage",
+        "Prop47OriginalFramedCoverage"
+      ]
+    },
+    "Ch4.FillingCoverage": {
+      "base": "local",
+      "sha256": "97e011ba6de8b641e81cfcef30fb4a8cc5eb7bbdf43eaa5691e92bb31f5aafcd",
+      "imports": [
+        "Prop47Dominance",
+        "Ch4.Dense",
+        "Ch4.LiteralSphere"
+      ]
     }
   },
   "local_replays": {
@@ -13782,6 +14134,161 @@
       },
       "replay_group": [
         "Prop47DiskCoverage"
+      ]
+    },
+    "TauCeti.Algebra.Homology.ShortComplex.Biproduct": {
+      "source": "7f6c1561114c9456c1bb3ee131ad3fb637650dd585413411351ce183e4c40f66",
+      "object": "1be7b789d32ca9e845c939c43aabe3d94580e62493cd4dc4973993c90d359558",
+      "deps": {},
+      "reports": 0,
+      "elaboration": {
+        "file": "TauCeti.Algebra.Homology.ShortComplex.Biproduct.strict.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0
+      },
+      "replay": {
+        "file": "TauCeti.Algebra.Homology.ShortComplex.Biproduct.kernel.txt",
+        "sha256": "ea1708969c00ddc08fd265339e940eb18febc908d6138a8e41dec00d1640f048",
+        "exit": 0
+      },
+      "replay_group": [
+        "TauCeti.Algebra.Homology.ShortComplex.Biproduct"
+      ]
+    },
+    "TauCeti.Algebra.Homology.ShortComplex.ShortExact": {
+      "source": "f20df79f6fea91704f90b28ee2b54f8155dfd4ae55faead4bf3b7b1d29b0a4b0",
+      "object": "ebe1eb9676ff0c4282414c442f70749c1c408d52daae6fe8e2546e053f1ddf5b",
+      "deps": {
+        "TauCeti.Algebra.Homology.ShortComplex.Biproduct": "1be7b789d32ca9e845c939c43aabe3d94580e62493cd4dc4973993c90d359558",
+        "TauCeti.Algebra.Homology.ShortComplex.Exact": "a1844ead6e1d3d7b2085372e8537ce3331f0222c596783446bd6b6ca8e6f4c43",
+        "TauCeti.CategoryTheory.Exact.KernelCokernelPair": "f4c427dd152e7526edb2b50eff640cbd2270dece7e33e62e0a47c396195a8afe"
+      },
+      "reports": 0,
+      "elaboration": {
+        "file": "TauCeti.Algebra.Homology.ShortComplex.ShortExact.strict.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0
+      },
+      "replay": {
+        "file": "TauCeti.Algebra.Homology.ShortComplex.ShortExact.kernel.txt",
+        "sha256": "3e9ef3ff49db5afdaf31f634ece90ffbfd4c162d69b36d5edec0a03983d63b16",
+        "exit": 0
+      },
+      "replay_group": [
+        "TauCeti.Algebra.Homology.ShortComplex.ShortExact"
+      ]
+    },
+    "Prop47NativeStiefelHomology": {
+      "source": "9f0338889dfde9ba3883035bf6be50d4cbd09aeffef14af0b097f9da5105c034",
+      "object": "1fffc4b85f58598773e721cb61534f794f56b0390d8bd7484d4530d0d072fff0",
+      "deps": {
+        "Prop47NativeStiefelSphere": "ff15ee2f65cad5c395ee3b8f0038914a89b280c3b2d5342bef419875fa87a4a5",
+        "TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Absolute": "f8bee4f99ae4a11e410c464ea9676cd126cd2cd0bf210a382a4a6b73651a7335",
+        "Ch4.Primitive": "0fd929b0cf5920d0c569eaf92709ba7e67bbf5e1cc59559b42d6b9132bddbaf9",
+        "TauCeti.AlgebraicTopology.Singular.Sphere": "aa497d72a517ea20998ac570a7565d9308b719ff122bce054cbb093fd76ae235"
+      },
+      "reports": 2,
+      "elaboration": {
+        "file": "Prop47NativeStiefelHomology.strict.txt",
+        "sha256": "2129ab1fd5cfc6b3361c8c947186869c43d1f6637d071ff118f871144a5271df",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Prop47NativeStiefelHomology.kernel.txt",
+        "sha256": "d38091894d2c8ecb293a1f41a8a52545566d736b573377b9b58ac3b2dadfb26a",
+        "exit": 0
+      },
+      "replay_group": [
+        "Prop47NativeStiefelHomology"
+      ]
+    },
+    "Prop47OriginalFramedNoFill": {
+      "source": "78dcfcf87e6eb575321b69d4228bdc5160d96993e4e5a0a6dfbb297924074c42",
+      "object": "6d729514d3b13c60822e0c58bb258b7067580dab2967aa2413ffffe10abf0638",
+      "deps": {
+        "Prop47NativeStiefelHomology": "1fffc4b85f58598773e721cb61534f794f56b0390d8bd7484d4530d0d072fff0",
+        "Prop47OriginalRawSphereBridge": "005fd61f203380c1d1dc2eff6ad87f409ea3b048f25694ff9f5197e7c24ef9f8"
+      },
+      "reports": 2,
+      "elaboration": {
+        "file": "Prop47OriginalFramedNoFill.strict.txt",
+        "sha256": "ecbede8e36b4f01e959f33e4a953a3ec6aa7d9b6da21ee12b99fcdc06ff8f7d5",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Prop47OriginalFramedNoFill.kernel.txt",
+        "sha256": "e5bd903345da977b3c9457e0724b7ee9e7e1dfb5375e2c2bf89251355d7a3d83",
+        "exit": 0
+      },
+      "replay_group": [
+        "Prop47OriginalFramedNoFill"
+      ]
+    },
+    "Prop47OriginalFramedCoverage": {
+      "source": "b961258c5154518451b04521df2c494000b8ecc7c4272f80cba00a9d6f3d5238",
+      "object": "ba3d0f637a85da0e7eeaa4a7b7b1b88e279a317ac3f0b07769fd93b6c0779724",
+      "deps": {
+        "Prop47OriginalFramedNoFill": "6d729514d3b13c60822e0c58bb258b7067580dab2967aa2413ffffe10abf0638",
+        "Ch4.LiteralSphere": "69ba2fa030d152b429f9bd2ba1e26a2c15ddc743738fe5fd8c0bed7000b259c3"
+      },
+      "reports": 1,
+      "elaboration": {
+        "file": "Prop47OriginalFramedCoverage.strict.txt",
+        "sha256": "a3912d5540affa349d71812ce0fbd5e67b743bdfff2328e80d65b55e5d73c535",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Prop47OriginalFramedCoverage.kernel.txt",
+        "sha256": "59a7f4c6a41ca1a0851ad1bbbb1eedc2c0045164aca51bab3c630463e7580ecf",
+        "exit": 0
+      },
+      "replay_group": [
+        "Prop47OriginalFramedCoverage"
+      ]
+    },
+    "Prop47Dominance": {
+      "source": "561403a32186646cba6f15d01ea6fcd960b6d990c89089478e8da93fb8c6e1a0",
+      "object": "6d2cf092f43af54227380890f687411d2f79d8a9b2ada905e265fb2bec8e7dad",
+      "deps": {
+        "Prop47DiskCoverage": "e05db616c2717c1feee649721ba4897aa5e3cc294989453e45bbdbc8eb1aac8a",
+        "Prop47OriginalFramedCoverage": "ba3d0f637a85da0e7eeaa4a7b7b1b88e279a317ac3f0b07769fd93b6c0779724"
+      },
+      "reports": 2,
+      "elaboration": {
+        "file": "Prop47Dominance.strict.txt",
+        "sha256": "da0dc940a746b4090c8872306b82ccd915f29ee347afa5e8c5c3441b2d0bdf1d",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Prop47Dominance.kernel.txt",
+        "sha256": "c70b329676647ced62652cf2bbfb45793ad4d1d188ccce0a121d669c598f16b8",
+        "exit": 0
+      },
+      "replay_group": [
+        "Prop47Dominance"
+      ]
+    },
+    "Ch4.FillingCoverage": {
+      "source": "97e011ba6de8b641e81cfcef30fb4a8cc5eb7bbdf43eaa5691e92bb31f5aafcd",
+      "object": "43874431e8d4d240d0a11a20f27f53bc4eb0e1c6cfe60a3f00611b5f44c01018",
+      "deps": {
+        "Prop47Dominance": "6d2cf092f43af54227380890f687411d2f79d8a9b2ada905e265fb2bec8e7dad",
+        "Ch4.Dense": "a0774677a86cb85791f0656da5866d0ef172a0db71817bbca5e99b3636f0351d",
+        "Ch4.LiteralSphere": "69ba2fa030d152b429f9bd2ba1e26a2c15ddc743738fe5fd8c0bed7000b259c3"
+      },
+      "reports": 1,
+      "elaboration": {
+        "file": "Ch4.FillingCoverage.strict.txt",
+        "sha256": "6ed3ba856bb084720195171d35f12d8a50263cd25c9ab5f2aafc7f79c5056f15",
+        "exit": 0
+      },
+      "replay": {
+        "file": "Ch4.FillingCoverage.kernel.txt",
+        "sha256": "1e48a79619a2df07d18d9f6c8848cf9199a7e1f684185951bcb99fb8d6913444",
+        "exit": 0
+      },
+      "replay_group": [
+        "Ch4.FillingCoverage"
       ]
     }
   },
@@ -19990,6 +20497,156 @@
       "object": "850d6fd0d562c5c3e18234104a4619e534425c5e5fa070ea7ac9218c6495617c",
       "kind": "matching source and historical main object with both logs",
       "historical_record": "5cb16c4e8ffc92d0d8263bd6de338ffc21334c3c587472a741ef7f96619932a6"
+    },
+    "TauCeti.AlgebraicTopology.Singular.Empty": {
+      "source": "4bde0e7e7317d09ee76d088628034cf9ffbc8a4b8db7f5fabbcd8c467c713c60",
+      "object": "78da1e568b9ae3c59578436c7a245c0402e482c89a8e85b9d058acbc41e02e8e",
+      "kind": "strict restoration matching historical main object",
+      "historical_record": "e97ff57b969fae7115a853e2526227c2e1aa58b8cbd8edcc8f974d9ff510a98a"
+    },
+    "TauCeti.AlgebraicTopology.Singular.DiskSphere": {
+      "source": "3c195dfcfe9b3f4f5bff3a1d6b07262a9433ecabe2c5bb609d8ca7edd6ce11f6",
+      "object": "2611b2bec742650dbf161efcc99dd50051ecec9f12cb5c898bba6907571e7e4d",
+      "kind": "strict restoration matching historical main object",
+      "historical_record": "0b81f473656594811b4005c89b7b75041b087cc8cbed98d6d6b4ee39982b3393"
+    },
+    "TauCeti.AlgebraicTopology.SimplicialSet.Homology.Excision": {
+      "source": "e30c661c5aa06573bd694c80f0bb172af46edc08e0e4061bc31fe129f78d9278",
+      "object": "8e7486fee0cfedf573273316e2281e829ef6ba8cddfed01143d3ff03691c55ee",
+      "kind": "strict restoration matching historical main object",
+      "historical_record": "bfba79a42fbe64e3b43a3ddbefc5afa4f53efc7ed3b8680b64907b133731ac67"
+    },
+    "TauCeti.AlgebraicTopology.SimplicialSet.Homology.Restrict": {
+      "source": "ff68dbe0e2a16ba4a017377d536e6c4e8f6fc078bffb7ed59a526856aeed31b8",
+      "object": "e3bc0aa1aa51ef84b497f55a1c3e8b519b2889cfedc6192e3353f28132a8420b",
+      "kind": "strict restoration matching historical main object",
+      "historical_record": "ca8f93541cc09db67dfb21a171d2c7b98a067ed88291018ed973a965cafcfc46"
+    },
+    "TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Relative": {
+      "source": "2073574541d2c00b4371bb80e8872b3ba425ef45c5966b834e1b3e35ca9f4f86",
+      "object": "0cdec1f42eca04dfb6755430de2de4087443e9287049e6f652919eedf1b6a044",
+      "kind": "strict restoration matching historical main object",
+      "historical_record": "05bf02143ab488601e8a72d57ef3079b0534798cccdb70cad362c272354920e0"
+    },
+    "TauCeti.CategoryTheory.Limits.Shapes.ZeroMorphisms": {
+      "source": "bd982a24c71cf70e203fea58dbd76b34f8c6d01e5e3ecf563d707047f454d254",
+      "object": "0de936a91b7d4ac5784f25eed98301b56355a53104dea12740b77b4885577543",
+      "kind": "strict restoration matching historical main object",
+      "historical_record": "3f57dc2073f60aecfdce2b74daf27b81589c9810beae963752eae9ad7ca612a8"
+    },
+    "TauCeti.CategoryTheory.Abelian.DiagramLemmas.CokernelComp": {
+      "source": "f2af205e2612637bcd2b51c4d96a4749c52e8b9c80197ca5fb537925bd5b7e2e",
+      "object": "68074fb71661cad2a2409bd0cbd47129fd69ec5cd828b9eeeaec9ba7e53a70c8",
+      "kind": "strict restoration matching historical main object",
+      "historical_record": "5cd33d3b0965087fe5bffc1ae99761a2aa49c4918b6ba21fd9a1e5d4e4c45bb6"
+    },
+    "TauCeti.CategoryTheory.ObjectProperty.FiniteProducts": {
+      "source": "1d7c8fc714a6253354fad53dfaa55948772548b07c56ed72f50869352ab20815",
+      "object": "a330904322161586ed92ead09882ff0d96b20c410915b75630257161a4596e11",
+      "kind": "strict restoration matching historical main object",
+      "historical_record": "cee4134ddb34fdf6afb687f111baa763556d08e15dea933f412868bd9d7fa0cc"
+    },
+    "TauCeti.CategoryTheory.Preadditive.Projective.Basic": {
+      "source": "8eb139963fcace4a2ab9fed0e5f4980b4df6bd3c8c59906f141caf94e2adbff7",
+      "object": "f1a7015feb27336f436113ea9456f8392f551b5cc3c52a27758d55989e615d93",
+      "kind": "strict restoration matching historical main object",
+      "historical_record": "02adbd9981e0fcf5a454adb3e4ec45b71a1bb69a59446867c40e1de096e47f7f"
+    },
+    "TauCeti.Algebra.Homology.ShortComplex.Exact": {
+      "source": "58727149f94f49dca89aa0206108dace9ab563e94b5cc65109f4c193f1a2ba36",
+      "object": "a1844ead6e1d3d7b2085372e8537ce3331f0222c596783446bd6b6ca8e6f4c43",
+      "kind": "strict restoration matching historical main object",
+      "historical_record": "4d738236b249261dd472e8304592ce719c21305e33642e4fc324991e14479d75"
+    },
+    "TauCeti.CategoryTheory.Limits.Shapes.Equalizers": {
+      "source": "a5bb0eedf1b3cd8f8b7348b820622a241c9308516c01da0daca88befc566bdbd",
+      "object": "d5af75b2d906d195f1ed63731550de94bcf68d0429f5fc702a4245b4289592bd",
+      "kind": "strict restoration matching historical main object",
+      "historical_record": "6f622c266ca86a6e602ebd5813baddfda9cb082c810d8c2a4ceb5692b3fa011e"
+    },
+    "TauCeti.CategoryTheory.Limits.Shapes.Kernels": {
+      "source": "f05d020a49b4511db41204b4dafea5756b67ccec55f35eab9fd0e36d8a946690",
+      "object": "76522538d05661de1236dbcb47f943a7ec5d36f981965dac6c0b0893be61f41a",
+      "kind": "strict restoration matching historical main object",
+      "historical_record": "1b7214fb16eca54f4fc4598624de98b31bed3c386259aa2d30f465baabd89cd0"
+    },
+    "TauCeti.CategoryTheory.Exact.KernelCokernelPair": {
+      "source": "832648eb4e1056d421538d350390f780060c3cb830c2351998a77faa34d374e5",
+      "object": "f4c427dd152e7526edb2b50eff640cbd2270dece7e33e62e0a47c396195a8afe",
+      "kind": "strict restoration matching historical main object",
+      "historical_record": "da5504908b659c84ac3fd36a5ae05e04a57818c5e832ae8cf3af364ef88847d0"
+    },
+    "TauCeti.CategoryTheory.Abelian.Projective.Dimension.Basic": {
+      "source": "621581cef6d5a91a276a139e300471046a99f1c3ee0ffe39697326ebdfdc5bee",
+      "object": "48323a699761807f51a04eed52f1e2b66557658f2db8a4c715f16f59a6077119",
+      "kind": "strict restoration matching historical main object",
+      "historical_record": "bf5a5114340a4b3f2bf87b0b2c3dcceea4203c676cca4956e17a4fa7a9753a4f"
+    },
+    "TauCeti.Topology.Category.TopTriple": {
+      "source": "0645e4b7715b7df6145a931c24ffba7adfbcd1537b35364ae3273ec960a00426",
+      "object": "5905fac71f1b3301b77a11d2c4e1dc0ea4ece9b208ec9025a33cb5be7b71fafe",
+      "kind": "strict restoration matching historical main object",
+      "historical_record": "9d4ce262d5e4b9594c93f43326d28cef8975c3bbefca60b572d15163a799d9ef"
+    },
+    "TauCeti.AlgebraicTopology.Singular.Triple": {
+      "source": "e4d0ea22a22d3015d338a13930a71d9b1b939a1440c0704e0feb2c0f74549359",
+      "object": "03a1f58cdbd32ef02d327ed0334e3e3fc12e3c2355f75741ee8c34efbefe468e",
+      "kind": "strict restoration matching historical main object",
+      "historical_record": "297d00c0fd24716337a197755d87c2a088a8e09838b9b5fe1d99fd3ef5f153e9"
+    },
+    "TauCeti.Topology.Closure": {
+      "source": "fb5cae9f2ffe7e0dd39994d75e3d486acbdc901d31236f34349b2bd9273c4e5e",
+      "object": "8ca0248bf18ef9270ef514cf4454f055954190eb11161e4d10ffb364e91c675e",
+      "kind": "strict restoration matching historical main object",
+      "historical_record": "c727dfd7b3ec8e043760d16bb578e51e5e7b94baf16df4e3ba5a7a84bf3b5796"
+    },
+    "TauCeti.AlgebraicTopology.Singular.Excision": {
+      "source": "a4022cb1c0148eb46a13089796762b9f994bf077482bcbba06710a4a43861c69",
+      "object": "209be409e826ed31ff8084c823b158efce41341cf35c3b6079c7c827d0a414ba",
+      "kind": "strict restoration matching historical main object",
+      "historical_record": "074ad4d9ff371cd3a0d6dd0839d17d9c43955a42f9eb495033f6b2b542653c8a"
+    },
+    "TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Basic": {
+      "source": "ee310a83c9e61e0bb82b160fe321091b72d9b3c489a4b05066cefd13bb1ab2e4",
+      "object": "73cc927bbb1488b376389dc4474c1281eb051463b0f72be4401266b1fdcff070",
+      "kind": "strict restoration matching historical main object",
+      "historical_record": "67734f82e3ec0f7b28d405bbac9c2734ad969e6fd7bc3715106a57337ce09cbd"
+    },
+    "TauCeti.Analysis.Normed.Module.Ball.Radial.PuncturedBall": {
+      "source": "444488ce41c87dd46280938fab7117a40f678c2466c51bf8be989d98b7e63788",
+      "object": "7d0247683679dc241e4c3c64b14bb3a8ef40e02bb050a6e929c0ca00b20a0ba2",
+      "kind": "strict restoration matching historical main object",
+      "historical_record": "ec2b6ab8db2841123319295e1adf91601408334ac4cae2931a752df726283fce"
+    },
+    "TauCeti.Topology.Homotopy.StarConvexComplement": {
+      "source": "a0b240276136ae14ec9cc5e1884ab9f84443cf51ce2b354e6fc72f7bf79ded9c",
+      "object": "71a41fdec354474a277b894dd5603d15b91a2360f76b7cf735872067dd715ccd",
+      "kind": "strict restoration matching historical main object",
+      "historical_record": "4758fb03ebf8827f005fc1ab798d490d4e09d6d4dc5fe09f561a3c7f826cc471"
+    },
+    "TauCeti.AlgebraicTopology.Singular.LocalHomology.Basic": {
+      "source": "f06af7cfc2eef917789825c9791066681a53d9240587192312d77b0caa43af41",
+      "object": "03b850f101c0735cc216c68c864d18127b5a235e4cd6a576baccdd670295c7d1",
+      "kind": "strict restoration matching historical main object",
+      "historical_record": "5c806c75b3eb8ac843c773e6ee77c9699696c512a07bf452ca3810188d31c66b"
+    },
+    "TauCeti.Algebra.Group.ZMultiples": {
+      "source": "d11fb5a5977d7f98ecbc9ea01196d9a13e846b9e33b499fa5829482c92491fd8",
+      "object": "49000e8142b9ba4e421a5970cbefd0889cfaf2f8bffdc71f891dbcd5731d2921",
+      "kind": "strict restoration matching historical main object",
+      "historical_record": "a4a53162d6d9d45ef01f41bcba3fc996b1a71b2eb7943888492e9ba3436cc40e"
+    },
+    "TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Sphere": {
+      "source": "97cb6d30682c89daeda488769bff643743f691ecfcf70ff91f79953754896387",
+      "object": "256395c6cf4b9d8b4dd2708e528d853b96048e2fd9d439d53a2c02c6c060c959",
+      "kind": "strict restoration matching historical main object",
+      "historical_record": "59eee1d2586e9d4fe38d3e3acdd1e61c33598cd0dc8c1961d843694ca7c14faf"
+    },
+    "TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Absolute": {
+      "source": "d6edf04ed9acb41dc02d25232902f1e385cbf6af70c947c223b2d72466f9a287",
+      "object": "f8bee4f99ae4a11e410c464ea9676cd126cd2cd0bf210a382a4a6b73651a7335",
+      "kind": "strict restoration matching historical main object",
+      "historical_record": "debe701394f9e1edc0917c757fc83b3cb9211579c5af70e78d20da97eb416b33"
     }
   },
   "objects": {
@@ -21164,7 +21821,39 @@
     "Prop47OriginalUnframedTwist": "850d6fd0d562c5c3e18234104a4619e534425c5e5fa070ea7ac9218c6495617c",
     "Prop47OriginalUnframedPi": "a52fea09994ef94a51815f2b2659e13236a1ded5b3d985fe71dbfdbb94af3bf0",
     "Prop47OriginalUnframedNoFill": "10d19dbbde4f2787b1610674ab886d9745f7c83846419d53c69fe04a41b6cd13",
-    "Prop47DiskCoverage": "e05db616c2717c1feee649721ba4897aa5e3cc294989453e45bbdbc8eb1aac8a"
+    "Prop47DiskCoverage": "e05db616c2717c1feee649721ba4897aa5e3cc294989453e45bbdbc8eb1aac8a",
+    "TauCeti.AlgebraicTopology.Singular.Empty": "78da1e568b9ae3c59578436c7a245c0402e482c89a8e85b9d058acbc41e02e8e",
+    "TauCeti.AlgebraicTopology.Singular.DiskSphere": "2611b2bec742650dbf161efcc99dd50051ecec9f12cb5c898bba6907571e7e4d",
+    "TauCeti.AlgebraicTopology.SimplicialSet.Homology.Excision": "8e7486fee0cfedf573273316e2281e829ef6ba8cddfed01143d3ff03691c55ee",
+    "TauCeti.AlgebraicTopology.SimplicialSet.Homology.Restrict": "e3bc0aa1aa51ef84b497f55a1c3e8b519b2889cfedc6192e3353f28132a8420b",
+    "TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Relative": "0cdec1f42eca04dfb6755430de2de4087443e9287049e6f652919eedf1b6a044",
+    "TauCeti.CategoryTheory.Limits.Shapes.ZeroMorphisms": "0de936a91b7d4ac5784f25eed98301b56355a53104dea12740b77b4885577543",
+    "TauCeti.CategoryTheory.Abelian.DiagramLemmas.CokernelComp": "68074fb71661cad2a2409bd0cbd47129fd69ec5cd828b9eeeaec9ba7e53a70c8",
+    "TauCeti.CategoryTheory.ObjectProperty.FiniteProducts": "a330904322161586ed92ead09882ff0d96b20c410915b75630257161a4596e11",
+    "TauCeti.CategoryTheory.Preadditive.Projective.Basic": "f1a7015feb27336f436113ea9456f8392f551b5cc3c52a27758d55989e615d93",
+    "TauCeti.Algebra.Homology.ShortComplex.Biproduct": "1be7b789d32ca9e845c939c43aabe3d94580e62493cd4dc4973993c90d359558",
+    "TauCeti.Algebra.Homology.ShortComplex.Exact": "a1844ead6e1d3d7b2085372e8537ce3331f0222c596783446bd6b6ca8e6f4c43",
+    "TauCeti.CategoryTheory.Limits.Shapes.Equalizers": "d5af75b2d906d195f1ed63731550de94bcf68d0429f5fc702a4245b4289592bd",
+    "TauCeti.CategoryTheory.Limits.Shapes.Kernels": "76522538d05661de1236dbcb47f943a7ec5d36f981965dac6c0b0893be61f41a",
+    "TauCeti.CategoryTheory.Exact.KernelCokernelPair": "f4c427dd152e7526edb2b50eff640cbd2270dece7e33e62e0a47c396195a8afe",
+    "TauCeti.Algebra.Homology.ShortComplex.ShortExact": "ebe1eb9676ff0c4282414c442f70749c1c408d52daae6fe8e2546e053f1ddf5b",
+    "TauCeti.CategoryTheory.Abelian.Projective.Dimension.Basic": "48323a699761807f51a04eed52f1e2b66557658f2db8a4c715f16f59a6077119",
+    "TauCeti.Topology.Category.TopTriple": "5905fac71f1b3301b77a11d2c4e1dc0ea4ece9b208ec9025a33cb5be7b71fafe",
+    "TauCeti.AlgebraicTopology.Singular.Triple": "03a1f58cdbd32ef02d327ed0334e3e3fc12e3c2355f75741ee8c34efbefe468e",
+    "TauCeti.Topology.Closure": "8ca0248bf18ef9270ef514cf4454f055954190eb11161e4d10ffb364e91c675e",
+    "TauCeti.AlgebraicTopology.Singular.Excision": "209be409e826ed31ff8084c823b158efce41341cf35c3b6079c7c827d0a414ba",
+    "TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Basic": "73cc927bbb1488b376389dc4474c1281eb051463b0f72be4401266b1fdcff070",
+    "TauCeti.Analysis.Normed.Module.Ball.Radial.PuncturedBall": "7d0247683679dc241e4c3c64b14bb3a8ef40e02bb050a6e929c0ca00b20a0ba2",
+    "TauCeti.Topology.Homotopy.StarConvexComplement": "71a41fdec354474a277b894dd5603d15b91a2360f76b7cf735872067dd715ccd",
+    "TauCeti.AlgebraicTopology.Singular.LocalHomology.Basic": "03b850f101c0735cc216c68c864d18127b5a235e4cd6a576baccdd670295c7d1",
+    "TauCeti.Algebra.Group.ZMultiples": "49000e8142b9ba4e421a5970cbefd0889cfaf2f8bffdc71f891dbcd5731d2921",
+    "TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Sphere": "256395c6cf4b9d8b4dd2708e528d853b96048e2fd9d439d53a2c02c6c060c959",
+    "TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Absolute": "f8bee4f99ae4a11e410c464ea9676cd126cd2cd0bf210a382a4a6b73651a7335",
+    "Prop47NativeStiefelHomology": "1fffc4b85f58598773e721cb61534f794f56b0390d8bd7484d4530d0d072fff0",
+    "Prop47OriginalFramedNoFill": "6d729514d3b13c60822e0c58bb258b7067580dab2967aa2413ffffe10abf0638",
+    "Prop47OriginalFramedCoverage": "ba3d0f637a85da0e7eeaa4a7b7b1b88e279a317ac3f0b07769fd93b6c0779724",
+    "Prop47Dominance": "6d2cf092f43af54227380890f687411d2f79d8a9b2ada905e265fb2bec8e7dad",
+    "Ch4.FillingCoverage": "43874431e8d4d240d0a11a20f27f53bc4eb0e1c6cfe60a3f00611b5f44c01018"
   },
   "audits": {
     "Joint": {
@@ -22369,6 +23058,69 @@
         "sha256": "7088aeeae932d28293eabe6caa1261be326ca96e025e53efd370778200c80e0d",
         "exit": 0
       }
+    },
+    "Disk": {
+      "source": "ab8e93e369d4f72151874a2b98836beada9c71cd928d3b3ddf877c07fcf5bf0d",
+      "log": "a9e610f5b165ef050ac3c4af1181a5e1c0a39e55a92522e21dc210ead2c4f774",
+      "exit": 0,
+      "targets": [
+        "Prop47NativeStiefelHomology",
+        "Prop47OriginalFramedNoFill",
+        "Prop47OriginalFramedCoverage",
+        "Prop47Dominance",
+        "Ch4.FillingCoverage"
+      ],
+      "counts": {
+        "Prop47NativeStiefelHomology": [
+          2,
+          2
+        ],
+        "Prop47OriginalFramedNoFill": [
+          2,
+          2
+        ],
+        "Prop47OriginalFramedCoverage": [
+          1,
+          1
+        ],
+        "Prop47Dominance": [
+          2,
+          2
+        ],
+        "Ch4.FillingCoverage": [
+          1,
+          1
+        ]
+      },
+      "kernel": {
+        "file": "Ch4Audit.Disk.kernel.txt",
+        "sha256": "ae1ac4870383e8f56a29e56c8dd61a0a174f9459de0e43516f8c32fb88c4bba2",
+        "exit": 0
+      }
+    },
+    "TauAdapted": {
+      "source": "c4ec978c348cb83dfd059aeaeb3615d46e8c80fb38f1df8153559ae22691ae66",
+      "log": "41468d3018f39be9365a8a61c18b22796963270eafc9451c0bc8fb5e1854ff62",
+      "exit": 0,
+      "targets": [
+        "TauCeti.Algebra.Homology.ShortComplex.Biproduct",
+        "TauCeti.Algebra.Homology.ShortComplex.ShortExact"
+      ],
+      "counts": {
+        "TauCeti.Algebra.Homology.ShortComplex.Biproduct": [
+          54,
+          47
+        ],
+        "TauCeti.Algebra.Homology.ShortComplex.ShortExact": [
+          98,
+          91
+        ]
+      },
+      "kernel": {
+        "file": "Ch4Audit.TauAdapted.kernel.txt",
+        "sha256": "1c70d157f9f3dbe3c9d94f529dd9c563fdf315c1ec48a7206fec3bca8f98af46",
+        "exit": 0
+      }
     }
   },
   "previous": {
@@ -22588,8 +23340,8 @@
     "TauCeti.RingTheory.Localization.IntegerMultiple": 65536
   },
   "historical": {
-    "digest": "7a9347e2ee1823a031b6fee35b6152a8fcf50dee82f676b4473f85370f56a4e3",
-    "count": 654
+    "digest": "ca6388e198ddc5c4032e05174bb14431beba1e3207b2ba0f404f35db7a3043eb",
+    "count": 679
   },
   "upstream": {
     "commit": "34fa879e967603321a026f88f7a44de1d8eca45a",
@@ -22689,13 +23441,19 @@
       },
       "TauCeti.Topology.PathSpace.Moore.Comparison.HomotopyGroup": {
         "sha256": "237ec072818b9a6b2183ba51d5e9f0cd92f41b9c0bc9d455b505335e44e55b1f"
+      },
+      "TauCeti.Algebra.Homology.ShortComplex.Biproduct": {
+        "sha256": "7f6c1561114c9456c1bb3ee131ad3fb637650dd585413411351ce183e4c40f66"
+      },
+      "TauCeti.Algebra.Homology.ShortComplex.ShortExact": {
+        "sha256": "f20df79f6fea91704f90b28ee2b54f8155dfd4ae55faead4bf3b7b1d29b0a4b0"
       }
     },
-    "NOTICE.md": "8bbda6f637aa91212d886b2ee78d2a09a79bf39de4529e71380841b5b5c9557d",
+    "NOTICE.md": "f7e22f98dcf63f88dc998b3e41d0795f5ddf7c567d5117cfa580873db9e9d753",
     "LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
   },
-  "guide": "0407fe0212a29c012d1ad2107c29a72af79e0b1de0e50051ed759feb995ee0e2",
-  "statements": "e88af9190cd81b76abba9758a3b1c611607140e998e5dec36491a1ae67347650",
+  "guide": "b5b68091f2847620764f9aa8336bb5a149aad1979146286721c6ccf2ef75f3aa",
+  "statements": "dcdc4b0a89ec3f1016672fb8bbd1baf0d354c9157c7d6c7a9fb8597b6967012b",
   "kernel_methods": {
     "graphs": {},
     "graph_driver": null,
@@ -22841,6 +23599,13 @@
       "Prop47OriginalUnframedPi": "exact",
       "Prop47OriginalUnframedNoFill": "cli",
       "Prop47DiskCoverage": "exact",
+      "TauCeti.Algebra.Homology.ShortComplex.Biproduct": "exact",
+      "TauCeti.Algebra.Homology.ShortComplex.ShortExact": "exact",
+      "Prop47NativeStiefelHomology": "cli",
+      "Prop47OriginalFramedNoFill": "cli",
+      "Prop47OriginalFramedCoverage": "exact",
+      "Prop47Dominance": "exact",
+      "Ch4.FillingCoverage": "cli",
       "Ch4Audit.Joint": "cli",
       "Ch4Audit.LaurentTaylor": "cli",
       "Ch4Audit.Affine": "cli",
@@ -22857,8 +23622,10 @@
       "Ch4Audit.Physical": "exact",
       "Ch4Audit.TauSphere": "exact",
       "Ch4Audit.Unframed": "exact",
-      "Ch4Audit.TauUnframed": "exact"
+      "Ch4Audit.TauUnframed": "exact",
+      "Ch4Audit.Disk": "exact",
+      "Ch4Audit.TauAdapted": "exact"
     },
-    "methods_sha256": "5aef7f3553aaf8bd21df3bd3ef020b2551c375e5f71df014001789356b3f06fe"
+    "methods_sha256": "76406b074b3f434f129b8a964c395bcf25044f98ec59b702a221f8f6e93535ff"
   }
 }

@@ -14,7 +14,7 @@ import zipfile
 import zlib
 
 ROOT = Path(__file__).resolve().parent
-PIN = '55969fe4c25225ebd8c314ffc402110ca2da688eca7c8b63f0fcf8fe731f971f'
+PIN = '0675730945211bc41d5a786fa895b28a0d5697cfde0f234b0a67566edc02671a'
 LEAN = '6be762c4573d467cf3159beda61a8e74cc269a36'
 MATHLIB = '58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf'
 LEGACY = ['-j1','--trust=0']
@@ -104,6 +104,11 @@ class Source:
     def data(self, n):
         info = self.modules[n]
         code = self.archives[info['file']].read('src/'+rel(n).as_posix())
+        if 'balanced_end' in info:
+            require(sha(code)==info['archived'], n+' archived source')
+            old=(' %d :=\n  block_ok (by rw [entries_len];decide) (by rfl)' % info['balanced_end']).encode()
+            require(code.count(old)==1, n+' last row')
+            code=code.replace(old, old.replace(b';decide', b''))
         require(sha(code)==info['source'], n+' source')
         return code
 
