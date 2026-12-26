@@ -1,0 +1,93 @@
+import TR03
+
+open Lean
+
+#print axioms TR03.schur
+#print axioms TR03.x_attained
+#print axioms TR03.le_x_iff
+#print axioms TR03.y_compl
+#print axioms TR03.x_le_y
+#print axioms TR03.equality_iff
+#print axioms TR03.menu_all
+#print axioms TR03.strict_gap
+#print axioms TR03.R_basic
+#print axioms TR03.area_fourth
+#print axioms TR03.projection_estimate
+#print axioms TR03.spike_cap
+#print axioms TR03.ratio_lower
+#print axioms TR03.strict_spectrum
+#print axioms TR03.proper_penalty
+#print axioms TR03.simultaneous_gap
+
+private def expected : List (Name × List Name) := [
+  (``TR03.ratio_lower, [``TR03.dominated_mixed,
+    ``TR03.projection_estimate,
+    ``TR03.Projection.layers_two,
+    ``TR03.area_fourth,
+    ``TR03.moment_bound,
+    ``TR03.close_at_zero,
+    ``TR03.spike_polynomial,
+    ``TR03.ratio_le_R,
+    ``TR03.schur,
+    ``TR03.x_attained,
+    ``TR03.sum_minors,
+    ``TR03.sum_flags,
+    ``TR03.y_compl,
+    ``TR03.contract_trace,
+    ``TR03.minor_two]),
+  (``TR03.simultaneous_gap, [``TR03.area_fourth,
+    ``TR03.spike_cap,
+    ``TR03.proper_penalty,
+    ``TR03.menu_all,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover,
+    ``StructureCompetition.exists_attaining_menu,
+    ``TR03.lower_of_private,
+    ``TR03.permute_sets]),
+  (``TR03.equality_iff, [``TR03.equal_on_all,
+    ``TR03.x_le_y,
+    ``TR03.inverse_trace_det])]
+
+private def inProject (env : Environment) (n : Name) : Bool := Id.run do
+  let some i := env.getModuleIdxFor? n | return false
+  let m := env.header.moduleNames[i]!
+  return (`TR03).isPrefixOf m || (`StructureCompetition).isPrefixOf m
+
+private def checkProof (env : Environment) (root : Name) (deps : List Name) :
+    Elab.Command.CommandElabM Unit := do
+  let mut seen : NameSet := {}
+  let mut work := [root]
+  while let n :: todo := work do
+    work := todo
+    if seen.contains n then continue
+    seen := seen.insert n
+    if !inProject env n then continue
+    let some info := env.find? n | throwError "Missing declaration {n}"
+    if let some e := info.value? true then
+      for d in e.getUsedConstants do
+        if !seen.contains d then work := d :: work
+  for dep in deps do
+    unless seen.contains dep do throwError "Missing proof dependency {root} -> {dep}"
+    logInfo m!"PROOF {root} -> {dep}"
+
+set_option maxHeartbeats 120000000 in
+run_cmd
+  let env := (← getEnv).setExporting false
+  let mut count : Nat := 0
+  let mut mods : Nat := 0
+  let mut thms : Nat := 0
+  for m in env.header.moduleNames, data in env.header.moduleData do
+    if !((`TR03).isPrefixOf m || (`StructureCompetition).isPrefixOf m) then continue
+    mods := mods + 1
+    logInfo m!"MODULE {m}"
+    for n in data.constNames do
+      let some info := env.find? n | throwError "Missing declaration {n}"
+      if info.isTheorem then thms := thms + 1
+      let axs ← collectAxioms n
+      for ax in axs do
+        unless #[`propext, `Classical.choice, `Quot.sound].contains ax do
+          throwError "Unapproved dependency {n} -> {ax}"
+      count := count + 1
+  unless count > 0 ∧ thms > 0 do throwError "Empty project audit"
+  for (n, ds) in expected do
+    checkProof env n ds
+  logInfo m!"PASS {mods} modules, {count} declarations, {thms} theorem constants"

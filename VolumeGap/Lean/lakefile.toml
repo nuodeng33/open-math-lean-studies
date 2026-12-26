@@ -1,0 +1,15 @@
+name = "tr03_volume"
+version = "0.1.0"
+defaultTargets = ["TR03"]
+moreLeanArgs = ["--trust=0", "-DwarningAsError=true"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "structure_competition"
+path = "../../StructureCompetition/Lean"
+
+[[lean_lib]]
+name = "TR03"
