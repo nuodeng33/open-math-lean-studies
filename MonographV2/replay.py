@@ -160,10 +160,38 @@ def verify_cross_chapter(pack, order, buffers):
                     "--check-only"], cwd=prefix, check=True)
 
 
-PARENTS = {"RowBounds": ("Upper", "Sieve"),
+GROUP_DRIVER = "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698"
+GROUP_METHOD = "LeanChecker.replayFromImports sequential"
+PARENTS = {"Central": (),
+           "RowBounds": ("Upper", "Sieve"),
            "Coverage32": ("SixProbability", "Scales", "Joint"),
-           "Coverage44": ("Grid", "Scales", "Joint", "SixProbability", "Coverage32")}
+           "Coverage44": ("Grid", "Scales", "Joint", "SixProbability", "Coverage32", "Central")}
 EXACT_REPLAY = "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
+
+
+GRAPH_DRIVER = "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a"
+GRAPH_METHOD = "Lean.Kernel.Environment.replay graph"
+
+
+def validate_group(group, buffers):
+    chosen = set(group)
+    seen = set()
+    external = set()
+    for n in group:
+        for m in IMPORT.findall(buffers[n].decode()):
+            if m in chosen:
+                require(m in seen, n + " graph order")
+            elif m in buffers:
+                external.add(m)
+        seen.add(n)
+    visited = set()
+    while external:
+        n = external.pop()
+        if n in visited:
+            continue
+        visited.add(n)
+        require(n not in chosen, n + " graph target imported")
+        external.update(m for m in IMPORT.findall(buffers[n].decode()) if m in buffers)
 
 
 def check_extension(tag, pack, order, buffers):
@@ -196,13 +224,29 @@ def check_extension(tag, pack, order, buffers):
     require(set(pack["objects"]) == active == set(pack["modules"]), "audit coverage")
     for m, r in pack["objects"].items():
         require(r["origin"] in {"leanchecker -v", "LeanChecker.replayFromImports",
-                                 "matched four hashes"}, m + " replay method")
+                                 "matched four hashes", GROUP_METHOD, GRAPH_METHOD}, m + " replay method")
         require((r["origin"] == "matched four hashes") == ("receipt_sha256" in r),
                 m + " archived replay")
-        require((r["origin"] == "LeanChecker.replayFromImports") == ("script" in r),
+        require((r["origin"] in {"LeanChecker.replayFromImports", GROUP_METHOD, GRAPH_METHOD}) == ("script" in r),
                 m + " direct replay")
         if r["origin"] == "LeanChecker.replayFromImports":
             require(r["script"] == EXACT_REPLAY, m + " exact replay")
+        require(("group" in r) == (r["origin"] in {GROUP_METHOD, GRAPH_METHOD}), m + " replay group")
+        if r["origin"] in {GROUP_METHOD, GRAPH_METHOD}:
+            graph = r["origin"] == GRAPH_METHOD
+            expected_driver = GRAPH_DRIVER if graph else GROUP_DRIVER
+            program = "GraphReplay.lean" if graph else "ExactReplayGroup.lean"
+            require(sha(contents(HERE / "Evidence" / tag / program)) ==
+                    r["script"] == expected_driver, m + " sequential replay")
+            group = r["group"]
+            require(isinstance(group, list) and 2 <= len(group) <= (64 if graph else 4) and len(set(group)) == len(group)
+                    and m in group and set(group) <= active, m + " invalid replay group")
+            if graph and m == group[0]:
+                validate_group(group, buffers)
+            for n in group:
+                other = pack["objects"][n]
+                require(other.get("group") == group and other["replay"] == r["replay"] and
+                        other["origin"] == r["origin"], m + " inconsistent replay group")
     return shared
 
 
@@ -259,8 +303,13 @@ def read_packet(tag):
                     require(tag == "Grid" and 1 <= int(k) <= 24, m)
                     require(all(pack["objects"][n]["replay"] == item["replay"] for n in want),
                             "grid log pairing " + m)
-                require(sorted(re.findall(r"^replaying (\S+)", text, re.M)) == want,
-                        "kernel coverage " + m)
+                if item.get("origin") in {GROUP_METHOD, GRAPH_METHOD}:
+                    expected = ["replaying " + x for x in item["group"]]
+                    require([l for l in text.splitlines() if l] == expected + ["CHECKER_EXIT=0"],
+                            "ordered kernel coverage " + m)
+                else:
+                    require(sorted(re.findall(r"^replaying (\S+)", text, re.M)) == want,
+                            "kernel coverage " + m)
     probe = contents(base / "Inspect.lean")
     require(sha(probe) == pack["inspection"], "inspection source")
     evidence = contents(base / "Inspect.log")
@@ -331,7 +380,7 @@ def rebuild(tag, packages, target):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("packet", choices=["Typical", "Scales", "Joint", "Sieve", "Upper", "SixProbability", "Grid", "Classification", "Planar", "RowBounds"], default="Typical", nargs="?")
+    parser.add_argument("packet", choices=["Typical", "Scales", "Joint", "Sieve", "Upper", "SixProbability", "Grid", "Classification", "Planar", "RowBounds", "Central"], default="Typical", nargs="?")
     parser.add_argument("--build", action="store_true", help="rebuild sources and replay modules")
     parser.add_argument("--packages", type=Path, default=LOCK / ".lake/packages")
     opts = parser.parse_args()

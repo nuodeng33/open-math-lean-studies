@@ -144,6 +144,14 @@ Run `python -B MonographV2/replay.py RowBounds` to check the saved evidence. The
 
 The [evidence](Evidence/SixProbability/manifest.json) contains the strict elaboration and fresh kernel logs for all 16 modules, an audit of 263 declarations and 33 named reports. Run `python -B MonographV2/replay.py SixProbability --build` to rebuild the dependency closure.
 
+## Chapter 6 · The seven-product integer checks
+
+The two completed checks for [case 04](Lean/JetWords/Slim/V04/CheckedResult.lean) and [case 05](Lean/JetWords/Slim/V05/CheckedResult.lean) use the same [2,107 instructions](Lean/JetWords/Slim/Graph.lean). Each case checks the signed quadratic calculation, all 36 rows and the extra positivity guard. The [integer evaluator](Lean/JetWords/Slim/Core.lean) proposes intermediate values at compilation time. Every block equality, including the validity bit, is proved in the kernel. A value that no later block reads is still the projection of the corresponding evaluated block.
+
+The [manifest](Evidence/Central/manifest.json) covers 23 modules, including input data for cases 06 and 07. The two acceptance theorems concern cases 04 and 05 only. Using them for the volume bound requires the passage to the original real program and the other nine cases.
+
+Run `python -B MonographV2/replay.py Central` to check the archived records and `--build` for an independent rebuild. [GraphReplay](Evidence/Central/GraphReplay.lean) imports the external dependencies and rejects any target found among them. It sends the declarations of each target to the Lean kernel in dependency order. The [full inspection](Evidence/Central/Inspect.log) covers 1,360 declarations, 482 theorem entries and 15 named reports.
+
 ## Chapter 6 · The seven-product loss grid
 
 The [individual entries](Lean/VolumeGrid) evaluate the integer integration in Section 6.4 with 24 intervals in each of the first two coordinates, 288 in the third and denominator 2^36 for the rounded lower bounds. For each pair of indices the computation includes all 288 cells. The 24 slice totals give the [weighted loss](Lean/SevenVolumeTotalSplit.lean) of 3,946,762,319,226,112,845,519. After the prescribed normalization, the rational expression is strictly below 17,278 / 1,000,000. The geometric interpretation still needs the conditional measure estimates and all eleven chart certificates.

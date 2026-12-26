@@ -245,5 +245,46 @@ class RowPacket(unittest.TestCase):
         self.reject(mutate, "archived replay")
 
 
+class IntegerRows(unittest.TestCase):
+    def test_checked_rows(self):
+        data = replay.read_packet("Central")[0]
+        self.assertEqual(len(data["objects"]), 23)
+        for case in ("V04", "V05"):
+            prefix = "JetWords.Slim." + case + ".Checked."
+            self.assertIn(prefix + "checked2107", data["endpoints"])
+            self.assertIn(prefix + "passed", data["endpoints"])
+        self.assertEqual(data["objects"]["JetWords.Slim.Core"]["origin"], replay.GRAPH_METHOD)
+
+    def test_wrong_order(self):
+        with self.assertRaisesRegex(ValueError, "graph order"):
+            replay.validate_group(["B", "A"], {"A": b"", "B": b"import A\n"})
+
+    def test_external_return(self):
+        with self.assertRaisesRegex(ValueError, "graph target imported"):
+            replay.validate_group(["A", "C"], {"A": b"", "B": b"import A\n", "C": b"import B\n"})
+
+    def reject(self, mutate, why):
+        read = replay.read
+        manifest = replay.HERE / "Evidence/Central/manifest.json"
+
+        def edit(path):
+            p = read(path)
+            if path == manifest:
+                mutate(p["objects"]["JetWords.Slim.Core"])
+            return p
+
+        with patch.object(replay, "read", edit), self.assertRaisesRegex(ValueError, why):
+            replay.read_packet("Central")
+
+    def test_different_driver(self):
+        self.reject(lambda r: r.update(script="5" * 64), "sequential replay")
+
+    def test_missing_member(self):
+        self.reject(lambda r: r["group"].pop(), "inconsistent replay group")
+
+    def test_unpaired_object(self):
+        self.reject(lambda r: r.update(replayed_object="a" * 64), "object mismatch")
+
+
 if __name__ == "__main__":
     unittest.main()
