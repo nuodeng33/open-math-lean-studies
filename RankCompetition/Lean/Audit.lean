@@ -171,6 +171,11 @@ open Lean
 #print axioms RankCompetition.NR01.Transfer.Cuts.minimal_witness
 #print axioms RankCompetition.NR01.Transfer.Cuts.seven_split
 #print axioms RankCompetition.NR01.Transfer.Cuts.rank_seven
+#print axioms RankCompetition.NR01.Odd.lower_from_74
+#print axioms RankCompetition.NR01.Odd.bounds_74
+#print axioms RankCompetition.NR01.Odd.lower_from_109
+#print axioms RankCompetition.NR01.Odd.bounds_109
+#print axioms RankCompetition.NR01.Odd.Cubic.margin_bound
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -806,7 +811,25 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Transfer.Cuts.meet_most,
     ``RankCompetition.NR01.Transfer.Cuts.absent_sum,
     ``RankCompetition.NR01.Transfer.Cuts.rank_upper,
-    ``RankCompetition.NR01.Transfer.Cuts.rank_formula])]
+    ``RankCompetition.NR01.Transfer.Cuts.rank_formula]),
+  (``RankCompetition.NR01.Odd.lower_from_74, [
+    ``RankCompetition.NR01.Odd.Cubic.margin_bound,
+    ``RankCompetition.NR01.Odd.Cubic.eleven_margin,
+    ``RankCompetition.NR01.Odd.Cubic.asymmetric,
+    ``RankCompetition.NR01.Odd.Cubic.Perimeter.large,
+    ``RankCompetition.NR01.Odd.Cubic.split_count]),
+  (``RankCompetition.NR01.Odd.bounds_74, [
+    ``RankCompetition.NR01.Odd.lower_74,
+    ``RankCompetition.NR01.upper]),
+  (``RankCompetition.NR01.Odd.lower_from_109, [
+    ``RankCompetition.NR01.Odd.Cubic.margin_bound,
+    ``RankCompetition.NR01.Odd.Cubic.twelve_margin,
+    ``RankCompetition.NR01.Odd.Cubic.asymmetric,
+    ``RankCompetition.NR01.Odd.Cubic.Perimeter.large,
+    ``RankCompetition.NR01.Odd.Cubic.split_count]),
+  (``RankCompetition.NR01.Odd.bounds_109, [
+    ``RankCompetition.NR01.Odd.lower_109,
+    ``RankCompetition.NR01.upper])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
