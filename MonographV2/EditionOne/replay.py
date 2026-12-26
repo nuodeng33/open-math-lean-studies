@@ -288,6 +288,11 @@ def run(cmd, cwd, env):
 
 def rebuild(chapter, packages, directory):
     _, data, order = sources(chapter)
+    build_graph(chapter, packages, directory, data, order)
+
+
+def build_graph(chapter, packages, directory, data, order):
+    """Compile and replay an explicitly validated source closure in the supplied order."""
     env = dict(os.environ, LEAN_NUM_THREADS="1")
     for key in ("LEAN_PATH", "LEAN_SRC_PATH", "LEAN_SYSROOT"):
         env.pop(key, None)
@@ -316,7 +321,7 @@ def rebuild(chapter, packages, directory):
         (target / name).write_bytes(data[m])
         print("Elaborating", m, flush=True)
         log = run([binary / "lean", *flags, "-o", name.with_suffix(".olean"), name], target, env)
-        if chapter == 9 and m in ("Chapter9", "Chapter9New"):
+        if (chapter == 9 and m in ("Chapter9", "Chapter9New")) or m == "AllEndpointAudit":
             expected = re.findall(r"^#print axioms (\S+)\s*$", data[m].decode(), re.M)
             check(reports(log.encode()) == expected, m + " fresh reports")
     if chapter == 8:
