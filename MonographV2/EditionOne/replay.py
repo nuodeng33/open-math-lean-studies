@@ -1,4 +1,4 @@
-"""Verify archived evidence for four chapters. Rebuild only on explicit request."""
+"""Verify archived evidence for five chapters. Rebuild only on explicit request."""
 from __future__ import annotations
 
 import argparse
@@ -18,8 +18,8 @@ SC = ROOT / "StructureCompetition/Lean"
 BASE = ROOT / "Monograph/Legacy4371"
 LEAN = "6be762c4573d467cf3159beda61a8e74cc269a36"
 MATHLIB = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
-PIN = "c32b5c1d05a521c142ce00faac5f22078a8fccc816dede56c2d3f3593dfa62fe"
-COUNTS = {1: 13, 2: 230, 7: 147, 8: 293}
+PIN = "07be03fddfa94f5967086165c2d00e684acc3d8c0988cd8e87ef05738648b99b"
+COUNTS = {1: 13, 2: 230, 7: 147, 8: 293, 9: 566}
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 EXTERNAL = {"Mathlib", "Lean", "Std", "Init", "Batteries", "Qq", "Aesop"}
 IMPORT = re.compile(r"^(?:public )?(?:meta )?import (?:all )?([\w.]+)", re.M)
@@ -47,10 +47,13 @@ def raw(path):
     return path.read_bytes().replace(b"\r\n", b"\n")
 
 
-def hashes(path):
+def hashes(path, dot=False):
     out = {}
     for line in raw(path).decode().splitlines():
         h, n = line.split(maxsplit=1)
+        if dot:
+            check(n.startswith("./"), n)
+            n = n[2:]
         check(re.fullmatch("[a-f0-9]{64}", h) and n not in out, path)
         check("\\" not in n and ":" not in n and all(p not in ("", ".", "..") for p in n.split("/")), n)
         out[n] = h
@@ -63,7 +66,7 @@ def inventory():
     paths = hashes(file)
     actual = {p.relative_to(HERE).as_posix() for chapter in COUNTS
               for p in (HERE / f"Chapter{chapter:02d}").rglob("*") if p.is_file()}
-    check(len(paths) == 670 and set(paths) == actual, "inventory")
+    check(len(paths) == 745 and set(paths) == actual, "inventory")
     for name, h in paths.items():
         p = HERE / name
         check(p.resolve().is_relative_to(HERE) and not p.is_symlink() and digest(raw(p)) == h, name)
@@ -82,6 +85,8 @@ def sources(chapter):
     for m, h in spec["modules"].items():
         path = filename(m)
         directory = {"MatrixCertificates": BASE, "StructureCompetition": SC}.get(path.parts[0], base / "src")
+        if chapter == 9 and (base / "src" / path).is_file():
+            directory = base / "src"
         b = raw(directory / path)
         check(digest(b) == h, m + " source")
         text = b.decode()
@@ -218,6 +223,61 @@ def chapter8(e, data):
     check(sum(read(e / "receipts/upstream-axioms.json").values()) == 1590, "upstream audit counts")
 
 
+def chapter9(e, data):
+    def probes(b):
+        return re.findall(r"^#print axioms (\S+)\s*$", b.decode(), re.M)
+
+    independent = hashes(e / "AUDIT.SHA256SUMS")
+    check(len(independent) == 53 and independent["lake-manifest.json"] == digest(raw(SC / "lake-manifest.json")),
+          "chapter 9 dependency lock")
+    for p in e.rglob("*"):
+        if p.is_file() and p.name != "AUDIT.SHA256SUMS":
+            check(digest(raw(p)) == independent[p.relative_to(e).as_posix()], p.name)
+    papers = hashes(e / "papers.sha256")
+    check(len(papers) == 9 and all(independent["papers/" + n] == h for n, h in papers.items()), "nine texts")
+    full = hashes(e / "full-sources.sha256", dot=True)
+    check({filename(m).as_posix(): digest(b) for m, b in data.items()} == full, "chapter 9 source list")
+    covered, earlier = set(), set()
+    for branch, count, endpoint in (("BinaryForms", 297, "Asymptotic"), ("BinaryMode", 82, "SharpStability")):
+        rows = hashes(e / (branch + "-sources.sha256"))
+        check(len(rows) == count, branch)
+        log = raw(e / (branch.lower() + "-hash-check.log")).decode().splitlines()
+        check(log == [n + ": OK" for n in rows], branch + " prior check")
+        for n, h in rows.items():
+            fn = "StructureCompetition/" + branch + "/" + n
+            check(full[fn] == h, fn)
+            covered.add(fn)
+        earlier.update(probes(raw(e / (branch + "-axiom-probes.txt"))))
+        umbrella = "StructureCompetition." + branch
+        check(IMPORT.findall(data[umbrella].decode()) == [umbrella + "." + endpoint], umbrella)
+    other = set()
+    for row in raw(e / "new-provenance.log").decode().splitlines():
+        name, status, *rest = row.split()
+        check(status == "EXACT" and rest[-1] == full[name] and name not in other, name)
+        other.add(name)
+    extras = {"StructureCompetition/BinaryForms.lean", "StructureCompetition/BinaryMode.lean",
+              "AttainedMenu.lean", "Chapter9New.lean", "Chapter9.lean"}
+    check(len(covered) == 379 and len(other) == 182 and covered | other | extras == full.keys(), "provenance")
+    binary = probes(data["Chapter9"])
+    check(len(set(binary)) == 15 and set(binary) <= earlier, "binary probes")
+    check(IMPORT.findall(data["Chapter9"].decode()) ==
+          ["StructureCompetition.BinaryForms", "StructureCompetition.BinaryMode", "Chapter9New"], "entry")
+    for name in ("AttainedMenu", "Chapter9New"):
+        table = hashes(e / ("logs/" + name + ".sha"))
+        log = "logs/" + name + ".log"
+        src = "source/" + name + ".lean"
+        check(table[src] == independent[src] == digest(data[name]), src)
+        check(table[log] == independent[log] and re.fullmatch("[a-f0-9]{64}", table["objects/" + name + ".olean"]),
+              name + " elaboration")
+        reports(raw(e / log))
+    check(digest(data["Chapter9"]) == independent["source/Chapter9.lean"], "wrapper")
+    output = raw(e / "replay.log")
+    check(LEAN.encode() in output and output.split(b"\n", 1)[1] == raw(e / "logs/Chapter9New.log"), "new record")
+    names = reports(output)
+    check(len(set(names)) == 16 and names == probes(data["Chapter9New"]) and
+          "StructureCompetition.Angular.WeightedCube.attained_menu_loss" in names, "maximum attainment")
+
+
 def run(cmd, cwd, env):
     p = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True)
     text = p.stdout + p.stderr
@@ -255,7 +315,10 @@ def rebuild(chapter, packages, directory):
         (target / name).parent.mkdir(parents=True, exist_ok=True)
         (target / name).write_bytes(data[m])
         print("Elaborating", m, flush=True)
-        run([binary / "lean", *flags, "-o", name.with_suffix(".olean"), name], target, env)
+        log = run([binary / "lean", *flags, "-o", name.with_suffix(".olean"), name], target, env)
+        if chapter == 9 and m in ("Chapter9", "Chapter9New"):
+            expected = re.findall(r"^#print axioms (\S+)\s*$", data[m].decode(), re.M)
+            check(reports(log.encode()) == expected, m + " fresh reports")
     if chapter == 8:
         (target / "Audit.lean").write_bytes(raw(HERE / "Chapter08/Evidence/source/Audit.lean"))
         log = run([binary / "lean", *flags, "Audit.lean"], target, env)
@@ -276,7 +339,7 @@ def main():
     parser.add_argument("--packages", type=Path, default=SC / ".lake/packages")
     opts = parser.parse_args()
     inventory()
-    for chapter, check_graph in [(1, chapter1), (2, chapter2), (7, chapter7), (8, chapter8)]:
+    for chapter, check_graph in [(1, chapter1), (2, chapter2), (7, chapter7), (8, chapter8), (9, chapter9)]:
         folder, data, order = sources(chapter)
         check_graph(folder, data)
         print(f"Chapter {chapter}: {len(order)} reachable sources and saved evidence verified.")

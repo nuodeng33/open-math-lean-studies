@@ -40,6 +40,25 @@ class Records(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "CorrectedChapterEight"):
             replay.chapter8(e, data)
 
+    def test_nonattained_substitute(self):
+        e, data, _ = replay.sources(9)
+        data["AttainedMenu"] = data["FiniteMenus"]
+        with self.assertRaisesRegex(ValueError, "source list"):
+            replay.chapter9(e, data)
+
+    def test_missing_binary_endpoint(self):
+        e, data, _ = replay.sources(9)
+        raw = replay.raw
+
+        def edited(p):
+            buf = raw(p)
+            if p.name == "BinaryMode-axiom-probes.txt":
+                return buf.replace(b"BinaryMode.binary_mode", b"BinaryMode.unknown")
+            return buf
+
+        with patch.object(replay, "raw", edited), self.assertRaisesRegex(ValueError, "BinaryMode-axiom-probes"):
+            replay.chapter9(e, data)
+
     def test_incomplete_coverage(self):
         read = replay.read
 

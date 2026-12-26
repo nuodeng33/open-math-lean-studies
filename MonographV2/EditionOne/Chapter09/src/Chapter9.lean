@@ -1,0 +1,20 @@
+module
+public import StructureCompetition.BinaryForms
+public import StructureCompetition.BinaryMode
+public import Chapter9New
+
+#print axioms StructureCompetition.BinaryMode.binary_mode
+#print axioms StructureCompetition.BinaryMode.odd_orbit_iff
+#print axioms StructureCompetition.BinaryMode.sharp_stability
+#print axioms StructureCompetition.BinaryForms.binary_forms
+#print axioms StructureCompetition.BinaryForms.critical_iff
+#print axioms StructureCompetition.BinaryForms.orbit_bijection
+#print axioms StructureCompetition.BinaryForms.critical_orbits
+#print axioms StructureCompetition.BinaryForms.ratio_classification
+#print axioms StructureCompetition.BinaryForms.local_nonglobal_iff
+#print axioms StructureCompetition.BinaryForms.no_single_inactive
+#print axioms StructureCompetition.BinaryForms.balanced_sqrt_loss
+#print axioms StructureCompetition.BinaryForms.balanced_log_loss
+#print axioms StructureCompetition.BinaryForms.local_log_loss
+#print axioms StructureCompetition.BinaryForms.effective_ratio
+#print axioms StructureCompetition.BinaryForms.asymptotic_ratio

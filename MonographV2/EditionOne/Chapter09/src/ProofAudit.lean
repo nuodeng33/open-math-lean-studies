@@ -1,0 +1,113 @@
+import HammingCover
+import Support
+import Hull
+import Encoder
+import MenuNumber
+import ShellVolume
+import Minimax
+import BinomialLogs
+import EntropyLower
+import ShellLaw
+import FourthKernel
+import ShellTail
+import InclusionLaw
+import ShellDepth
+import SampleSplit
+import ShellNumerics
+import ShellCertificate
+import ActiveNormals
+import ActiveBasis
+import ShellGeometry
+import ShellFailure
+import HitChernoff
+import HitFibers
+import ConditionalTest
+import CommonTest
+import CommonMenu
+import FiniteMenus
+#print axioms StructureCompetition.Angular.WeightedCube.flip_diffs
+#print axioms StructureCompetition.Angular.WeightedCube.diffs_flip
+#print axioms StructureCompetition.Angular.WeightedCube.uniform_disagreement
+#print axioms StructureCompetition.Angular.WeightedCube.exists_near_word
+#print axioms StructureCompetition.Angular.WeightedCube.subsetsThrough_card
+#print axioms StructureCompetition.Angular.WeightedCube.mem_subsetsThrough
+#print axioms StructureCompetition.Angular.WeightedCube.mem_ball
+#print axioms StructureCompetition.Angular.WeightedCube.ball_volume
+#print axioms StructureCompetition.Angular.WeightedCube.sphere_cover_bound
+#print axioms StructureCompetition.Angular.WeightedCube.loss_complement
+#print axioms StructureCompetition.Angular.WeightedCube.exists_good_word_iff
+#print axioms StructureCompetition.Angular.WeightedCube.support_criterion
+#print axioms StructureCompetition.Angular.WeightedCube.zero_radius_forces_univ
+#print axioms StructureCompetition.Angular.WeightedCube.univ_loss_zero
+#print axioms StructureCompetition.Angular.WeightedCube.zero_radius_exact
+#print axioms StructureCompetition.Angular.WeightedCube.support_unnormalized
+#print axioms StructureCompetition.Angular.WeightedCube.dotLin_apply
+#print axioms StructureCompetition.Angular.WeightedCube.dual_sum
+#print axioms StructureCompetition.Angular.WeightedCube.convex_hull_criterion
+#print axioms StructureCompetition.Angular.WeightedCube.vertex_injective
+#print axioms StructureCompetition.Angular.WeightedCube.word_hull_mixture
+#print axioms StructureCompetition.Angular.WeightedCube.bit_error_complement
+#print axioms StructureCompetition.Angular.WeightedCube.exact_bit_mixture
+#print axioms StructureCompetition.Angular.WeightedCube.double_average
+#print axioms StructureCompetition.Angular.WeightedCube.loss_of_encoder
+#print axioms StructureCompetition.Angular.WeightedCube.encoder_threshold_iff
+#print axioms StructureCompetition.Angular.WeightedCube.feasible_all
+#print axioms StructureCompetition.Angular.WeightedCube.K_attained
+#print axioms StructureCompetition.Angular.WeightedCube.K_min
+#print axioms StructureCompetition.Angular.WeightedCube.K_positive
+#print axioms StructureCompetition.Angular.WeightedCube.K_finite_bounds
+#print axioms StructureCompetition.Angular.WeightedCube.K_zero_radius
+#print axioms StructureCompetition.Angular.WeightedCube.shell_volume_window
+#print axioms StructureCompetition.Angular.WeightedCube.encoder_all_thresholds
+#print axioms StructureCompetition.Angular.WeightedCube.row_min_attained
+#print axioms StructureCompetition.Angular.WeightedCube.minimax_value
+#print axioms StructureCompetition.Angular.WeightedCube.logCorrection_bounds
+#print axioms StructureCompetition.Angular.WeightedCube.factorial_log_exact
+#print axioms StructureCompetition.Angular.WeightedCube.mass_entropy_split
+#print axioms StructureCompetition.Angular.WeightedCube.binomial_log_exact
+#print axioms StructureCompetition.Angular.WeightedCube.log_shell_upper
+#print axioms StructureCompetition.Angular.WeightedCube.K_entropy_lower_nats
+#print axioms StructureCompetition.Angular.WeightedCube.K_entropy_lower_bits
+#print axioms StructureCompetition.Angular.WeightedCube.shellValue_eq
+#print axioms StructureCompetition.Angular.WeightedCube.picks_average
+#print axioms StructureCompetition.Angular.WeightedCube.shellValue_mean
+#print axioms StructureCompetition.Angular.WeightedCube.shellValue_second
+#print axioms StructureCompetition.Angular.WeightedCube.shellValue_fourth
+#print axioms StructureCompetition.Angular.WeightedCube.centered_fourth_tail
+#print axioms StructureCompetition.Angular.WeightedCube.inclusion_step_half
+#print axioms StructureCompetition.Angular.WeightedCube.inclusion_one
+#print axioms StructureCompetition.Angular.WeightedCube.shell_depth_both
+#print axioms StructureCompetition.Angular.WeightedCube.splitEvent_count
+#print axioms StructureCompetition.Angular.WeightedCube.splitEvent_probability
+#print axioms StructureCompetition.Angular.WeightedCube.shell_failure_constant
+#print axioms StructureCompetition.Angular.WeightedCube.shellAccepts_card
+#print axioms StructureCompetition.Angular.WeightedCube.namedRows_le
+#print axioms StructureCompetition.Angular.WeightedCube.shell_certificate_union
+#print axioms StructureCompetition.Angular.WeightedCube.activeNormals_separate
+#print axioms StructureCompetition.Angular.WeightedCube.exists_separating_active_normal
+#print axioms StructureCompetition.Angular.WeightedCube.active_basis
+#print axioms StructureCompetition.Angular.WeightedCube.shellPoly_criteria
+#print axioms StructureCompetition.Angular.WeightedCube.shellPoly_compact
+#print axioms StructureCompetition.Angular.WeightedCube.hullFailure_strict
+#print axioms StructureCompetition.Angular.WeightedCube.hullFailure_active
+#print axioms StructureCompetition.Angular.WeightedCube.localRow_of_sample
+#print axioms StructureCompetition.Angular.WeightedCube.fail_covered
+#print axioms StructureCompetition.Angular.WeightedCube.simultaneous_shell_bound
+#print axioms StructureCompetition.Angular.WeightedCube.hit_exp_moment
+#print axioms StructureCompetition.Angular.WeightedCube.few_hits_chernoff
+#print axioms StructureCompetition.Angular.WeightedCube.fiber_mem_iff
+#print axioms StructureCompetition.Angular.WeightedCube.selectedHit_is_sample
+#print axioms StructureCompetition.Angular.WeightedCube.product_fiber_bound
+#print axioms StructureCompetition.Angular.WeightedCube.manyBad_count
+#print axioms StructureCompetition.Angular.WeightedCube.fullTest_count
+#print axioms StructureCompetition.Angular.WeightedCube.hits_fail_probability
+#print axioms StructureCompetition.Angular.WeightedCube.strict_union_budget
+#print axioms StructureCompetition.Angular.WeightedCube.rotated_apply
+#print axioms StructureCompetition.Angular.WeightedCube.exists_common_sample
+#print axioms StructureCompetition.Angular.WeightedCube.dot_errors
+#print axioms StructureCompetition.Angular.WeightedCube.K_common_upper
+#print axioms StructureCompetition.Angular.WeightedCube.opposite_sum
+#print axioms StructureCompetition.Angular.WeightedCube.opposite_pair_loss
+#print axioms StructureCompetition.Angular.WeightedCube.square_strict_forces_all
+#print axioms StructureCompetition.Angular.WeightedCube.signed_support_minimum
+#print axioms StructureCompetition.Angular.WeightedCube.least_fixed_bits
