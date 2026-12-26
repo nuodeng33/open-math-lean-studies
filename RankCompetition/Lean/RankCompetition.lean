@@ -46,6 +46,7 @@ import RankCompetition.NR01.TransferCutWitness
 import RankCompetition.NR01.ShadowSeventyFour
 import RankCompetition.NR01.ShadowOneNine
 import RankCompetition.NR01.RefinedGap
+import RankCompetition.NR01.RefinedScale
 
 /-!
 Research results for the two problem statements. The exact target

@@ -181,6 +181,10 @@ open Lean
 #print axioms RankCompetition.NR01.Refined.explicit_upper
 #print axioms RankCompetition.NR01.Refined.power_bound
 #print axioms RankCompetition.NR01.Refined.grid_double
+#print axioms RankCompetition.NR01.Refined.sharp_scale
+#print axioms RankCompetition.NR01.Refined.wide_gap
+#print axioms RankCompetition.NR01.Refined.Guard.far
+#print axioms RankCompetition.NR01.Refined.Guard.chart_double
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -862,7 +866,25 @@ private def expected : List (Name × List Name) := [
   (``RankCompetition.NR01.Refined.lower, [
     ``RankCompetition.NR01.Refined.attained,
     ``RankCompetition.NR01.Refined.singleton_cover,
-    ``RankCompetition.NR01.sepRow])]
+    ``RankCompetition.NR01.sepRow]),
+  (``RankCompetition.NR01.Refined.wide_gap, [
+    ``RankCompetition.NR01.Refined.ordinary_lower,
+    ``RankCompetition.NR01.Refined.sharp_scale,
+    ``RankCompetition.NR01.Refined.Guard.tail,
+    ``RankCompetition.NR01.Refined.Guard.cost,
+    ``RankCompetition.NR01.Refined.Guard.alternative,
+    ``RankCompetition.NR01.Refined.Guard.recover,
+    ``RankCompetition.NR01.Refined.Guard.one_step,
+    ``RankCompetition.NR01.Refined.Guard.chart_valid,
+    ``RankCompetition.NR01.Refined.Guard.chart_double,
+    ``RankCompetition.NR01.Refined.Guard.far,
+    ``RankCompetition.NR01.Refined.Guard.number,
+    ``RankCompetition.NR01.Refined.Guard.size_control,
+    ``RankCompetition.NR01.Refined.Guard.square,
+    ``RankCompetition.NR01.Refined.central,
+    ``RankCompetition.NR01.Refined.symbols,
+    ``RankCompetition.NR01.Refined.separated,
+    ``RankCompetition.NR01.Refined.Double.covers])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
