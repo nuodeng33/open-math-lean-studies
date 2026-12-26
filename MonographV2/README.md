@@ -152,6 +152,19 @@ The [manifest](Evidence/Central/manifest.json) covers 23 modules, including inpu
 
 Run `python -B MonographV2/replay.py Central` to check the archived records and `--build` for an independent rebuild. [GraphReplay](Evidence/Central/GraphReplay.lean) imports the external dependencies and rejects any target found among them. It sends the declarations of each target to the Lean kernel in dependency order. The [full inspection](Evidence/Central/Inspect.log) covers 1,360 declarations, 482 theorem entries and 15 named reports.
 
+### Checking another central case
+
+[The input inventory](Evidence/RowInputs/sources.json) pins the source for each arithmetic job from case 02 through 10. It gives the source digests, the ordered stages needed for each case and the package revisions. The files for each job are independent once the graph and the integer lemmas are available. A listed input is not a successful replay record.
+
+Use `python -B MonographV2/central_rows.py` to check the source digests and the partition of the 2,107 instructions. To build an individual case, give the path to the Lean 4.37.1 executables, the packages in the [Lake manifest](../StructureCompetition/Lean/lake-manifest.json) and a new output directory.
+
+```sh
+python -B MonographV2/central_rows.py --case 2 --bin /path/to/lean/bin \
+  --packages StructureCompetition/Lean/.lake/packages --output /path/to/fresh-output
+```
+
+The build checks the declarations against the three permitted axioms, runs `leanchecker -v JetWords` on the isolated case, and compares the sources and objects before and after replay. It writes `verified.json` only after all checks succeed. The separate diagnostic `python -B MonographV2/integer_rows.py 2` needs NumPy. It computes each signed quadratic coordinate as an individual integer and reports the largest row ratio and the guard margin.
+
 ## Chapter 6 · The seven-product loss grid
 
 The [individual entries](Lean/VolumeGrid) evaluate the integer integration in Section 6.4 with 24 intervals in each of the first two coordinates, 288 in the third and denominator 2^36 for the rounded lower bounds. For each pair of indices the computation includes all 288 cells. The 24 slice totals give the [weighted loss](Lean/SevenVolumeTotalSplit.lean) of 3,946,762,319,226,112,845,519. After the prescribed normalization, the rational expression is strictly below 17,278 / 1,000,000. The geometric interpretation still needs the conditional measure estimates and all eleven chart certificates.

@@ -28,6 +28,8 @@ def main():
     for name in ("Scales", "Joint", "Sieve", "Upper", "RowBounds", "Central", "SixProbability", "Grid", "Classification", "Planar"):
         print(f"Checking {name}", flush=True)
         subprocess.run([sys.executable, "-B", str(ROOT / "replay.py"), name], cwd=ROOT, check=True)
+    print("Checking the integer certificate source inventory", flush=True)
+    subprocess.run([sys.executable, "-B", str(ROOT / "central_rows.py")], cwd=ROOT, check=True)
     print("All selected evidence checks passed.")
 
 
