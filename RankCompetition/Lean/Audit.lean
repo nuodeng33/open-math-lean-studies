@@ -121,6 +121,17 @@ open Lean
 #print axioms RankCompetition.NR01.Transfer.Feedback.spectrum_iff
 #print axioms RankCompetition.NR01.Transfer.Feedback.table_rule
 #print axioms RankCompetition.NR01.Transfer.Feedback.table_height
+#print axioms RankCompetition.NR01.Odd.Cubic.hidden_or_nonsimple
+#print axioms RankCompetition.NR01.Odd.Cubic.projected_lower
+#print axioms RankCompetition.NR01.Odd.Cubic.full_projection_linear
+#print axioms RankCompetition.NR01.Odd.Cubic.Joint.joint_impossible
+#print axioms RankCompetition.TR05.ternary_all
+#print axioms RankCompetition.TR05.five_range
+#print axioms RankCompetition.TR05.order_range
+#print axioms RankCompetition.TR05.Radix.Residue.lift
+#print axioms RankCompetition.TR05.Radix.Residue.ranked
+#print axioms RankCompetition.TR05.Radix.Residue.mod_of_mask
+#print axioms RankCompetition.TR05.Radix.Mod3_3_3_3_3_3_56.rank
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -560,7 +571,46 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Transfer.Feedback.Spectrum.range]),
   (``RankCompetition.NR01.Transfer.Feedback.table_chain, [
     ``RankCompetition.NR01.Transfer.Feedback.LinearOut.length,
-    ``RankCompetition.NR01.Transfer.Feedback.table_spec])]
+    ``RankCompetition.NR01.Transfer.Feedback.table_spec]),
+  (``RankCompetition.NR01.Odd.Cubic.hidden_or_nonsimple, [
+    ``RankCompetition.NR01.Odd.Cubic.projected_lower,
+    ``RankCompetition.NR01.Odd.Cubic.full_projection_linear,
+    ``RankCompetition.NR01.Odd.Cubic.complementary_linear,
+    ``RankCompetition.NR01.Odd.Cubic.Joint.joint_linear,
+    ``RankCompetition.NR01.Odd.Cubic.Joint.overlap_one,
+    ``RankCompetition.NR01.Odd.Cubic.Joint.joint_impossible]),
+  (``RankCompetition.TR05.ternary_all, [
+    ``RankCompetition.TR05.five_range,
+    ``RankCompetition.TR05.order_range,
+    ``RankCompetition.TR05.reached,
+    ``RankCompetition.TR05.routed,
+    ``RankCompetition.TR05.ambient,
+    ``RankCompetition.TR05.through_nine_dichotomy,
+    ``RankCompetition.TR05.certified,
+    ``RankCompetition.TR05.Pair.angular,
+    ``RankCompetition.TR05.high_formats,
+    ``RankCompetition.TR05.Confluence.Band.Search.large,
+    ``RankCompetition.TR05.Confluence.Band.Search.spread,
+    ``RankCompetition.TR05.Confluence.Band.Search.alternatives,
+    ``RankCompetition.TR05.Confluence.Band.Search.scan_sound,
+    ``RankCompetition.TR05.Confluence.Band.one,
+    ``RankCompetition.TR05.Confluence.Band.Route.sound,
+    ``RankCompetition.TR05.Radix.Mod2_3_3_3_3_16.rank,
+    ``RankCompetition.TR05.Radix.Mod3_3_3_3_3_22.rank,
+    ``RankCompetition.TR05.Radix.Mod2_2_2_3_3_3_21.rank,
+    ``RankCompetition.TR05.Radix.Mod3_3_3_3_3_3_56.rank,
+    ``RankCompetition.TR05.Radix.Mod2_2_2_2_2_2_3_21.rank,
+    ``RankCompetition.TR05.Radix.Residue.ranked,
+    ``RankCompetition.TR05.Radix.Residue.independent,
+    ``RankCompetition.TR05.Radix.Residue.sound,
+    ``RankCompetition.TR05.Radix.Residue.lift,
+    ``RankCompetition.TR05.Radix.Residue.expand,
+    ``RankCompetition.TR05.Radix.Residue.mod_of_mask,
+    ``RankCompetition.TR05.Radix.Residue.bound,
+    ``RankCompetition.TR05.Radix.Residue.mix_sound,
+    ``RankCompetition.TR05.Radix.Residue.close,
+    ``RankCompetition.TR05.Radix.Residue.glue,
+    ``RankCompetition.TR05.Radix.Residue.same])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
