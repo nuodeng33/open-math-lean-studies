@@ -132,6 +132,21 @@ open Lean
 #print axioms RankCompetition.TR05.Radix.Residue.ranked
 #print axioms RankCompetition.TR05.Radix.Residue.mod_of_mask
 #print axioms RankCompetition.TR05.Radix.Mod3_3_3_3_3_3_56.rank
+#print axioms RankCompetition.NR01.Odd.lower_from_75
+#print axioms RankCompetition.NR01.Odd.bounds_76
+#print axioms RankCompetition.NR01.Odd.Cubic.hidden_lower
+#print axioms RankCompetition.NR01.Odd.lower_76
+#print axioms RankCompetition.NR01.Transfer.big_direction_block
+#print axioms RankCompetition.NR01.Transfer.big_component
+#print axioms RankCompetition.NR01.Transfer.Reversible.golden
+#print axioms RankCompetition.NR01.Transfer.lower_split
+#print axioms RankCompetition.NR01.Transfer.lower_blocks
+#print axioms RankCompetition.NR01.Transfer.Direct.lower
+#print axioms RankCompetition.NR01.Transfer.DirectionBlocks.lower
+#print axioms RankCompetition.NR01.Odd.Cubic.hidden_density
+#print axioms RankCompetition.NR01.Odd.Cubic.hidden_count
+#print axioms RankCompetition.NR01.Odd.Cubic.Restricted.quantitative
+#print axioms RankCompetition.NR01.Odd.Cubic.Restricted.central_conflict
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -610,7 +625,42 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.TR05.Radix.Residue.mix_sound,
     ``RankCompetition.TR05.Radix.Residue.close,
     ``RankCompetition.TR05.Radix.Residue.glue,
-    ``RankCompetition.TR05.Radix.Residue.same])]
+    ``RankCompetition.TR05.Radix.Residue.same]),
+  (``RankCompetition.NR01.Odd.lower_from_75, [
+    ``RankCompetition.NR01.Odd.lower_75,
+    ``RankCompetition.NR01.Odd.lower_76,
+    ``RankCompetition.NR01.Odd.lower_77,
+    ``RankCompetition.NR01.Odd.lower_twelve,
+    ``RankCompetition.NR01.Odd.Cubic.eleven_impossible,
+    ``RankCompetition.NR01.Odd.Cubic.near_visible,
+    ``RankCompetition.NR01.Odd.Cubic.near_full,
+    ``RankCompetition.NR01.Odd.Cubic.hidden_lower,
+    ``RankCompetition.NR01.Odd.Cubic.complementary_linear,
+    ``RankCompetition.NR01.Odd.Slice.saturation]),
+  (``RankCompetition.NR01.Odd.bounds_76, [
+    ``RankCompetition.NR01.Odd.lower_76,
+    ``RankCompetition.NR01.upper]),
+  (``RankCompetition.NR01.Transfer.big_direction_block, [
+    ``RankCompetition.NR01.Transfer.DirectionBlocks.lower,
+    ``RankCompetition.NR01.Transfer.Keeps.lower,
+    ``RankCompetition.NR01.Transfer.Keeps.harmonic,
+    ``RankCompetition.NR01.Transfer.lower_split,
+    ``RankCompetition.NR01.Transfer.split_width,
+    ``RankCompetition.NR01.Transfer.letters_sperner,
+    ``RankCompetition.NR01.Transfer.two_bound,
+    ``RankCompetition.NR01.Transfer.SmallGroups.split,
+    ``RankCompetition.NR01.Transfer.LinearPart.total_changes]),
+  (``RankCompetition.NR01.Transfer.big_component, [
+    ``RankCompetition.NR01.Transfer.Direct.lower,
+    ``RankCompetition.NR01.Transfer.Pieces.lower,
+    ``RankCompetition.NR01.Transfer.lower_representation,
+    ``RankCompetition.NR01.Transfer.representations_places,
+    ``RankCompetition.NR01.Transfer.two_groups_lower]),
+  (``RankCompetition.NR01.Odd.Cubic.hidden_density, [
+    ``RankCompetition.NR01.Odd.Cubic.hidden_count,
+    ``RankCompetition.NR01.Odd.Cubic.restricted_pair,
+    ``RankCompetition.NR01.Odd.Cubic.Restricted.quantitative,
+    ``RankCompetition.NR01.Odd.Cubic.Restricted.central_conflict])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
