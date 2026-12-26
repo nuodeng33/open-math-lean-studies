@@ -176,6 +176,11 @@ open Lean
 #print axioms RankCompetition.NR01.Odd.lower_from_109
 #print axioms RankCompetition.NR01.Odd.bounds_109
 #print axioms RankCompetition.NR01.Odd.Cubic.margin_bound
+#print axioms RankCompetition.NR01.Refined.separation
+#print axioms RankCompetition.NR01.Refined.lower
+#print axioms RankCompetition.NR01.Refined.explicit_upper
+#print axioms RankCompetition.NR01.Refined.power_bound
+#print axioms RankCompetition.NR01.Refined.grid_double
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -829,7 +834,35 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Odd.Cubic.split_count]),
   (``RankCompetition.NR01.Odd.bounds_109, [
     ``RankCompetition.NR01.Odd.lower_109,
-    ``RankCompetition.NR01.upper])]
+    ``RankCompetition.NR01.upper]),
+  (``RankCompetition.NR01.Refined.separation, [
+    ``RankCompetition.NR01.Refined.eventual_gap,
+    ``RankCompetition.NR01.Refined.gap,
+    ``RankCompetition.NR01.Refined.ordinary_lower,
+    ``RankCompetition.NR01.Refined.power_bound,
+    ``RankCompetition.NR01.Refined.explicit_upper,
+    ``RankCompetition.NR01.Refined.block_48,
+    ``RankCompetition.NR01.Refined.binary_bound,
+    ``RankCompetition.NR01.Refined.bound,
+    ``RankCompetition.NR01.Refined.upper_of_double,
+    ``RankCompetition.NR01.Refined.Double.covers,
+    ``RankCompetition.NR01.Refined.grid_double,
+    ``RankCompetition.NR01.Refined.grid_valid,
+    ``RankCompetition.NR01.Refined.Gray.stationary,
+    ``RankCompetition.NR01.Refined.Gray.recover,
+    ``RankCompetition.NR01.Refined.gray,
+    ``RankCompetition.NR01.Refined.move,
+    ``RankCompetition.NR01.Refined.symbols,
+    ``RankCompetition.NR01.Refined.separated,
+    ``RankCompetition.NR01.Refined.screen,
+    ``RankCompetition.NR01.Transfer.Fibers.golden_space,
+    ``RankCompetition.NR01.Odd.Pair.count_le,
+    ``RankCompetition.NR01.upper,
+    ``RankCompetition.NR01.zero_iff]),
+  (``RankCompetition.NR01.Refined.lower, [
+    ``RankCompetition.NR01.Refined.attained,
+    ``RankCompetition.NR01.Refined.singleton_cover,
+    ``RankCompetition.NR01.sepRow])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
