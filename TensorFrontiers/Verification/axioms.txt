@@ -1,0 +1,390 @@
+'TensorFrontiers.TR19.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.entrywise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.solve_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.Effective.arithmetic_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.Effective.enumerate_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.Effective.project_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.Effective.universal_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.Effective.quick_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.Effective.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.Isolation.tr19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.selectors_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.Small.exact_xor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.Small.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.Small.arithmetic_xor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.Small.five_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.Small.six_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.Small.double_loss_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.tau_odd_sharp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.tau_odd_pair_min_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.tau_odd_reduction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.tau_extension_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.tau_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.competition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.Menu.W_lt_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.Menu.finite_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.Menu.W_sq_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.Effective.dispatch_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.Effective.oddPrefix_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.Xor.counts_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.Xor.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.Xor.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.FourMixed.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.FourMixed.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.FourMixed.paired_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.FourMixed.paired_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.FourMixed.quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.FourPfaffian.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.FourPfaffian.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.Hopf.Many.zero_property' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorFrontiers.TR19.Examples.arithmetic_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE StructureCompetition.RealProjection.Signs
+MODULE StructureCompetition.RealProjection.Interval
+MODULE StructureCompetition.RealProjection.Cells
+MODULE StructureCompetition.RealProjection.Boundary
+MODULE StructureCompetition.RealProjection.Transfer
+MODULE StructureCompetition.RealProjection.Reduction
+MODULE StructureCompetition.RealProjection.Specialize
+MODULE StructureCompetition.RealProjection.Guards
+MODULE StructureCompetition.RealProjection.Extension
+MODULE StructureCompetition.RealProjection.Layers
+MODULE StructureCompetition.RealProjection.Projection
+MODULE TensorFrontiers.Exact.Remainder
+MODULE TensorFrontiers.Exact.Projection
+MODULE TensorFrontiers.Exact.Samples
+MODULE TensorFrontiers.Exact.Table
+MODULE TensorFrontiers.Exact.Root
+MODULE TensorFrontiers.Exact.Atoms
+MODULE TensorFrontiers.TR19.Isolation.Bound
+MODULE TensorFrontiers.TR19.Isolation.Gap
+MODULE TensorFrontiers.TR19.Effective.Cost
+MODULE TensorFrontiers.TR19.Effective.Codes
+MODULE TensorFrontiers.TR19.Model
+MODULE TensorFrontiers.TR19.Formula
+MODULE TensorFrontiers.TR19.Effective.Sources
+MODULE TensorFrontiers.TR19.Effective.Isolate
+MODULE TensorFrontiers.TR19.Effective.Parameters
+MODULE TensorFrontiers.TR19.Grid.Finite
+MODULE TensorFrontiers.TR19.Grid.Counting
+MODULE TensorFrontiers.TR19.Grid.Rounding
+MODULE TensorFrontiers.TR19.Grid.Approximation
+MODULE TensorFrontiers.TR19.Grid.Range
+MODULE TensorFrontiers.TR19.Grid.Perturbation
+MODULE TensorFrontiers.TR19.Grid.Resolution
+MODULE TensorFrontiers.TR19.Grid
+MODULE TensorFrontiers.TR19.Effective.Output
+MODULE TensorFrontiers.TR19.Effective.Linear
+MODULE TensorFrontiers.TR19.Effective.Projection.Coefficients
+MODULE TensorFrontiers.TR19.Effective.Projection.Rows
+MODULE TensorFrontiers.TR19.Effective.Projection.Sweep
+MODULE TensorFrontiers.TR19.Effective.Projection
+MODULE TensorFrontiers.TR19.Effective.Arithmetic
+MODULE TensorFrontiers.TR19.Odd.Pencil
+MODULE TensorFrontiers.TR19.Quaternion.Bounds
+MODULE StructureCompetition.BinaryMode.Core
+MODULE StructureCompetition.BinaryMode.Saturation
+MODULE StructureCompetition.BinaryMode.OddBound
+MODULE StructureCompetition.BinaryMode.Defect
+MODULE StructureCompetition.BinaryMode.Contacts
+MODULE StructureCompetition.BinaryMode.Frames
+MODULE TensorFrontiers.TR19.Rigidity.Frames
+MODULE StructureCompetition.BinaryMode.Even
+MODULE StructureCompetition.BinaryMode.OddModel
+MODULE StructureCompetition.BinaryMode.Sharp
+MODULE StructureCompetition.BinaryMode.Global
+MODULE TensorFrontiers.TR19.Rigidity.Planes
+MODULE TensorFrontiers.TR19.Quaternion.Bridge
+MODULE TensorFrontiers.TR19.Small.Table
+MODULE TensorFrontiers.TR19.Small.Blocks
+MODULE TensorFrontiers.TR19.Small.Xor
+MODULE TensorFrontiers.TR19.Small.Bridge
+MODULE StructureCompetition.BinaryMode.SingularFrame
+MODULE TensorFrontiers.TR19.Small.Diagonal
+MODULE TensorFrontiers.TR19.Small.Sieve
+MODULE TensorFrontiers.TR19.Hopf.Center
+MODULE TensorFrontiers.TR19.Borsuk.Deletion
+MODULE TensorFrontiers.TR19.Borsuk.Subdivision
+MODULE TensorFrontiers.TR19.Hopf.Mesh
+MODULE TensorFrontiers.TR19.Hopf.Patches
+MODULE TensorFrontiers.TR19.Hopf.Cells
+MODULE TensorFrontiers.TR19.Hopf.Step
+MODULE TensorFrontiers.TR19.Hopf.Reflection
+MODULE TensorFrontiers.TR19.Hopf.Product
+MODULE TensorFrontiers.TR19.Hopf.Hemi
+MODULE TensorFrontiers.TR19.Hopf.Surface
+MODULE TensorFrontiers.TR19.Hopf.Signs
+MODULE TensorFrontiers.TR19.Hopf.Coeff
+MODULE TensorFrontiers.TR19.Hopf.Count
+MODULE TensorFrontiers.TR19.Hopf.Test
+MODULE TensorFrontiers.TR19.Hopf.Mixed
+MODULE TensorFrontiers.TR19.Hopf.Pair
+MODULE TensorFrontiers.TR19.Hopf.Double
+MODULE TensorFrontiers.TR19.Hopf
+MODULE TensorFrontiers.TR19.Small.DoubleGeneral.Coefficient
+MODULE TensorFrontiers.TR19.Small.DoubleGeneral.Zero
+MODULE TensorFrontiers.TR19.Small.HopfLoss
+MODULE TensorFrontiers.TR19.Five.Energy
+MODULE TensorFrontiers.TR19.Five.Hyperplane
+MODULE TensorFrontiers.TR19.Small.Linear
+MODULE TensorFrontiers.TR19.Five.Pfaffian
+MODULE TensorFrontiers.TR19.Five.Kernel
+MODULE TensorFrontiers.TR19.Five.Axis
+MODULE TensorFrontiers.TR19.Five.Orientation
+MODULE TensorFrontiers.TR19.Five.Mirror
+MODULE TensorFrontiers.TR19.Five.Field
+MODULE TensorFrontiers.TR19.Borsuk.Center
+MODULE TensorFrontiers.TR19.Borsuk.Mesh
+MODULE TensorFrontiers.TR19.Borsuk.Patches
+MODULE TensorFrontiers.TR19.Borsuk.Labels
+MODULE TensorFrontiers.TR19.Borsuk.Hemispheres
+MODULE TensorFrontiers.TR19.Borsuk.Fan
+MODULE TensorFrontiers.TR19.Borsuk.Choice
+MODULE TensorFrontiers.TR19.Borsuk
+MODULE TensorFrontiers.TR19.Five.Obstruction
+MODULE TensorFrontiers.TR19.Small.PfaffianPlane
+MODULE TensorFrontiers.TR19.Small.Radical
+MODULE TensorFrontiers.TR19.Small.Sector
+MODULE TensorFrontiers.TR19.Small.Singular
+MODULE TensorFrontiers.TR19.Small.Skew.Lagrangian
+MODULE TensorFrontiers.TR19.Small.Skew.Eigen
+MODULE TensorFrontiers.TR19.Small.Skew
+MODULE TensorFrontiers.TR19.Small.PairLoss
+MODULE TensorFrontiers.TR19.Small.FourBound
+MODULE TensorFrontiers.TR19.Small.Octonion.Signs
+MODULE TensorFrontiers.TR19.Small.Octonion.Norm
+MODULE TensorFrontiers.TR19.Small.Octonion
+MODULE TensorFrontiers.TR19.Small.Tiling
+MODULE TensorFrontiers.TR19.Small.Answer
+MODULE TensorFrontiers.TR19.Small.Unbounded
+MODULE TensorFrontiers.TR19.Small.Residue
+MODULE TensorFrontiers.TR19.Small.Periodic
+MODULE TensorFrontiers.TR19.Hurwitz.Basic
+MODULE TensorFrontiers.TR19.Extension.Slices
+MODULE TensorFrontiers.TR19.Hurwitz.Isometry
+MODULE TensorFrontiers.TR19.Pairing.Bridge
+MODULE TensorFrontiers.TR19.Pairing.Product
+MODULE TensorFrontiers.TR19.Pairing.Adjoin
+MODULE TensorFrontiers.TR19.Pairing.Remove
+MODULE StructureCompetition.BinaryMode.Interpolation
+MODULE StructureCompetition.BinaryMode.LargeOutput
+MODULE StructureCompetition.BinaryMode.Quadratic
+MODULE StructureCompetition.BinaryMode.PolarRow
+MODULE StructureCompetition.BinaryMode.MixedBound
+MODULE StructureCompetition.BinaryMode.Blocks
+MODULE StructureCompetition.BinaryMode.Augment
+MODULE StructureCompetition.BinaryMode.Completion
+MODULE StructureCompetition.BinaryMode.Normalize
+MODULE StructureCompetition.BinaryMode.ThirdOrder
+MODULE StructureCompetition.BinaryMode.ReplaceRow
+MODULE StructureCompetition.BinaryMode.Mix
+MODULE StructureCompetition.BinaryMode.Stationarity
+MODULE StructureCompetition.BinaryMode.Projection
+MODULE StructureCompetition.BinaryMode.Legs
+MODULE StructureCompetition.BinaryMode.Dimension
+MODULE StructureCompetition.BinaryMode.Gram
+MODULE StructureCompetition.BinaryMode.SkewBlock
+MODULE StructureCompetition.BinaryMode.Moment
+MODULE StructureCompetition.BinaryMode.Tangent
+MODULE StructureCompetition.BinaryMode.Squeeze
+MODULE StructureCompetition.BinaryMode.Ties
+MODULE StructureCompetition.BinaryMode.MetricPath
+MODULE StructureCompetition.BinaryMode.Supported
+MODULE StructureCompetition.BinaryMode.TieVariation
+MODULE StructureCompetition.BinaryMode.TieScalar
+MODULE StructureCompetition.BinaryMode.Area
+MODULE StructureCompetition.BinaryMode.Kernel
+MODULE StructureCompetition.BinaryMode.OtherColumn
+MODULE StructureCompetition.BinaryMode.HiddenLine
+MODULE StructureCompetition.BinaryMode.PartialComplex
+MODULE TensorFrontiers.TR19.Rigidity.Axis
+MODULE TensorFrontiers.TR19.Rigidity.Defect
+MODULE TensorFrontiers.TR19.Rigidity.Dichotomy
+MODULE TensorFrontiers.TR19.Rigidity.Profile
+MODULE TensorFrontiers.TR19.Clifford.Halve
+MODULE TensorFrontiers.TR19.Clifford.Four
+MODULE TensorFrontiers.TR19.Clifford.Products
+MODULE TensorFrontiers.TR19.Clifford.Period
+MODULE TensorFrontiers.TR19.Clifford.Polar
+MODULE TensorFrontiers.TR19.Rigidity.Completion
+MODULE TensorFrontiers.TR19.Hurwitz.Numerics
+MODULE TensorFrontiers.TR19.Hurwitz.Periodic
+MODULE TensorFrontiers.TR19.Quaternion.Blocks
+MODULE TensorFrontiers.TR19.Hurwitz.Profiles
+MODULE TensorFrontiers.TR19.Quaternion.Identity
+MODULE TensorFrontiers.TR19.Quaternion.Composition
+MODULE TensorFrontiers.TR19.Quaternion.Octonion
+MODULE TensorFrontiers.TR19.Hurwitz.Existence
+MODULE TensorFrontiers.TR19.Hurwitz.Compression
+MODULE TensorFrontiers.TR19.Quaternion
+MODULE TensorFrontiers.TR19.Hurwitz
+MODULE TensorFrontiers.TR19.OddCriterion
+MODULE TensorFrontiers.TR19.Extension.Lift
+MODULE TensorFrontiers.TR19.Extension.Permutation
+MODULE TensorFrontiers.TR19.Extension.Many
+MODULE TensorFrontiers.TR19.Extension
+MODULE TensorFrontiers.TR19.Pairing
+MODULE TensorFrontiers.TR19.Effective.Shortcut
+MODULE TensorFrontiers.TR19.Effective.Wide
+MODULE TensorFrontiers.TR19.Effective.Quick
+MODULE TensorFrontiers.TR19.Reduction.Forms
+MODULE TensorFrontiers.TR19.Reduction.Line
+MODULE TensorFrontiers.TR19.Reduction.Trace
+MODULE TensorFrontiers.TR19.Reduction.Signs
+MODULE TensorFrontiers.TR19.Reduction.Gain
+MODULE TensorFrontiers.TR19.Reduction.Values
+MODULE TensorFrontiers.TR19.Reduction.Saturate
+MODULE TensorFrontiers.TR19.Reduction.Append
+MODULE TensorFrontiers.TR19.Reduction.Sharp
+MODULE TensorFrontiers.TR19.Reduction.Family
+MODULE TensorFrontiers.TR19.Reduction.Unary
+MODULE TensorFrontiers.TR19.Reduction.Cross
+MODULE TensorFrontiers.TR19.Reduction.Choose
+MODULE TensorFrontiers.TR19.Reduction.Transfer
+MODULE TensorFrontiers.TR19.Reduction
+MODULE TensorFrontiers.TR19.Effective.Prefix
+MODULE TensorFrontiers.TR19.FourMixed.Contraction
+MODULE TensorFrontiers.TR19.FourMixed.Zero
+MODULE TensorFrontiers.TR19.Xor.Witness.Counts
+MODULE TensorFrontiers.TR19.Xor.Witness.Entries
+MODULE TensorFrontiers.TR19.Xor.Witness
+MODULE TensorFrontiers.TR19.FourMixed
+MODULE TensorFrontiers.TR19.FourMixed.Double
+MODULE TensorFrontiers.TR19.Hopf.Many.Statement
+MODULE TensorFrontiers.TR19.Hopf.Many.Cells
+MODULE TensorFrontiers.TR19.Hopf.Many.Step
+MODULE TensorFrontiers.TR19.Hopf.Many.Total
+MODULE TensorFrontiers.TR19.Hopf.Many.Boundary
+MODULE TensorFrontiers.TR19.Hopf.Many.Count
+MODULE TensorFrontiers.TR19.Hopf.Many.Sphere
+MODULE TensorFrontiers.TR19.Hopf.FiveTest.Doubling
+MODULE TensorFrontiers.TR19.Hopf.FiveTest.Coefficient
+MODULE TensorFrontiers.TR19.Hopf.FiveTest
+MODULE TensorFrontiers.TR19.Hopf.FiveZero
+MODULE TensorFrontiers.TR19.FourMixed.Twins
+MODULE TensorFrontiers.TR19.FourMixed.Quad
+MODULE TensorFrontiers.TR19.FourNine.Rules
+MODULE TensorFrontiers.TR19.FourNine.Test
+MODULE TensorFrontiers.TR19.Hopf.NineCoefficient.Force
+MODULE TensorFrontiers.TR19.Hopf.NineCoefficient.Blocks
+MODULE TensorFrontiers.TR19.Hopf.NineCoefficient
+MODULE TensorFrontiers.TR19.FourNine
+MODULE TensorFrontiers.TR19.FourPfaffian.Axes
+MODULE TensorFrontiers.TR19.FourPfaffian.Cubic
+MODULE TensorFrontiers.TR19.FourPfaffian.Matrix
+MODULE TensorFrontiers.TR19.FourPfaffian.Select
+MODULE TensorFrontiers.TR19.FourPfaffian
+MODULE TensorFrontiers.TR19.FourExact
+MODULE TensorFrontiers.TR19.Effective.Special
+MODULE TensorFrontiers.TR19.Effective.Dispatch
+MODULE TensorFrontiers.TR19.Answer
+MODULE StructureCompetition.Basic
+MODULE StructureCompetition.MenuError
+MODULE TensorFrontiers.TR19.Menu.Basic
+MODULE TensorFrontiers.TR19.Menu.Attainment
+MODULE TensorFrontiers.TR19.Menu.Rotation
+MODULE TensorFrontiers.TR19.Menu.Avoidance
+MODULE TensorFrontiers.TR19.Menu.Infinite
+MODULE TensorFrontiers.TR19.Menu.Strict
+MODULE TensorFrontiers.TR19.Menu.Correlation
+MODULE TensorFrontiers.TR19.Menu.Threshold
+MODULE TensorFrontiers.TR19.Menu.Shell
+MODULE TensorFrontiers.TR19.Menu.Quadratic
+MODULE TensorFrontiers.TR19.Menu.Quantitative
+MODULE TensorFrontiers.TR19.Menu
+MODULE TensorFrontiers.TR19.Competition
+MODULE TensorFrontiers.TR19.Examples
+MODULE TensorFrontiers.TR19.Isolation.Family
+MODULE TensorFrontiers.TR19.Isolation.Certificate
+MODULE TensorFrontiers.TR19.Odd.Binary
+MODULE TensorFrontiers.TR19.Odd.Blocks
+MODULE TensorFrontiers.TR19.Odd
+MODULE TensorFrontiers.TR19.Selector
+MODULE TensorFrontiers.TR19.Xor.Four
+MODULE TensorFrontiers.TR19.Xor.Table
+MODULE TensorFrontiers.TR19
+MODULE TensorFrontiers
+PROOF TensorFrontiers.TR19.entrywise -> TensorFrontiers.TR19.answer
+PROOF TensorFrontiers.TR19.entrywise -> TensorFrontiers.TR19.tau_attained
+PROOF TensorFrontiers.TR19.entrywise -> TensorFrontiers.TR19.spectral_attained
+PROOF TensorFrontiers.TR19.entrywise -> TensorFrontiers.TR19.tau_isGreatest
+PROOF TensorFrontiers.TR19.entrywise -> TensorFrontiers.TR19.solve_correct
+PROOF TensorFrontiers.TR19.entrywise -> TensorFrontiers.TR19.Effective.horner
+PROOF TensorFrontiers.TR19.entrywise -> TensorFrontiers.TR19.Effective.enumerate_correct
+PROOF TensorFrontiers.TR19.entrywise -> TensorFrontiers.TR19.Effective.project_bound
+PROOF TensorFrontiers.TR19.entrywise -> TensorFrontiers.TR19.Effective.universal_root
+PROOF TensorFrontiers.TR19.entrywise -> TensorFrontiers.TR19.Effective.ratio_root
+PROOF TensorFrontiers.TR19.entrywise -> TensorFrontiers.TR19.Effective.separated
+PROOF TensorFrontiers.TR19.entrywise -> TensorFrontiers.TR19.grid_error
+PROOF TensorFrontiers.TR19.entrywise -> TensorFrontiers.TR19.Effective.quick_sound
+PROOF TensorFrontiers.TR19.entrywise -> StructureCompetition.RealProjection.Control.lift
+PROOF TensorFrontiers.TR19.entrywise -> TensorFrontiers.TR19.Effective.dispatch_sound
+PROOF TensorFrontiers.TR19.entrywise -> TensorFrontiers.TR19.Effective.oddPrefix_sound
+PROOF TensorFrontiers.TR19.entrywise -> TensorFrontiers.TR19.Effective.xor_extension
+PROOF TensorFrontiers.TR19.entrywise -> TensorFrontiers.TR19.Effective.extra_sound
+PROOF TensorFrontiers.TR19.entrywise -> TensorFrontiers.TR19.Xor.available
+PROOF TensorFrontiers.TR19.entrywise -> TensorFrontiers.TR19.tau_odd_reduction_iff
+PROOF TensorFrontiers.TR19.entrywise -> TensorFrontiers.TR19.FourMixed.quad
+PROOF TensorFrontiers.TR19.entrywise -> TensorFrontiers.TR19.FourPfaffian.square
+PROOF TensorFrontiers.TR19.entrywise -> TensorFrontiers.TR19.FourMixed.paired_five
+PROOF TensorFrontiers.TR19.entrywise -> TensorFrontiers.TR19.FourMixed.two
+PROOF TensorFrontiers.TR19.entrywise -> TensorFrontiers.TR19.Hopf.Many.zero_property
+PASS dimension map independent of the real optimization functions
+PROOF TensorFrontiers.TR19.solve -> TensorFrontiers.TR19.Effective.arithmetic
+PROOF TensorFrontiers.TR19.solve -> TensorFrontiers.TR19.Effective.universal
+PROOF TensorFrontiers.TR19.solve -> TensorFrontiers.TR19.Effective.projectBound
+PROOF TensorFrontiers.TR19.solve -> TensorFrontiers.TR19.Effective.gapStep
+PROOF TensorFrontiers.TR19.solve -> TensorFrontiers.TR19.Effective.quick
+PROOF TensorFrontiers.TR19.solve -> TensorFrontiers.TR19.gK
+PROOF TensorFrontiers.TR19.solve -> TensorFrontiers.TR19.Effective.linear
+PROOF TensorFrontiers.TR19.solve -> TensorFrontiers.TR19.Effective.dispatch
+PROOF TensorFrontiers.TR19.solve -> TensorFrontiers.TR19.Effective.oddPrefix
+PROOF TensorFrontiers.TR19.solve -> TensorFrontiers.TR19.Xor.counts
+PROOF TensorFrontiers.TR19.solve -> TensorFrontiers.TR19.Effective.fourSpecial
+PROOF TensorFrontiers.TR19.competition -> TensorFrontiers.TR19.solve_correct
+PROOF TensorFrontiers.TR19.competition -> TensorFrontiers.TR19.Menu.fixed_dictionary
+PROOF TensorFrontiers.TR19.competition -> TensorFrontiers.TR19.Menu.W_bound
+PROOF TensorFrontiers.TR19.competition -> StructureCompetition.tendsto_W_atTop
+PROOF TensorFrontiers.TR19.tau_odd_sharp_iff -> TensorFrontiers.TR19.Rigidity.sharp_requires_neighbor
+PROOF TensorFrontiers.TR19.tau_odd_sharp_iff -> StructureCompetition.BinaryMode.exceptional_slices
+PROOF TensorFrontiers.TR19.tau_odd_reduction_iff -> TensorFrontiers.TR19.tau_odd_sharp_iff
+PROOF TensorFrontiers.TR19.Small.arithmetic_xor -> TensorFrontiers.TR19.Small.octonion
+PROOF TensorFrontiers.TR19.Small.arithmetic_xor -> TensorFrontiers.TR19.Small.diagonalize
+PROOF TensorFrontiers.TR19.Small.arithmetic_xor -> TensorFrontiers.TR19.Small.pair_loss_five
+PROOF TensorFrontiers.TR19.Small.arithmetic_xor -> TensorFrontiers.TR19.Five.field_obstruction
+PROOF TensorFrontiers.TR19.Small.arithmetic_xor -> TensorFrontiers.TR19.Borsuk.four_three
+PROOF TensorFrontiers.TR19.Small.arithmetic_xor -> TensorFrontiers.TR19.Small.pair_loss_even
+PROOF TensorFrontiers.TR19.Small.arithmetic_xor -> TensorFrontiers.TR19.Small.alternating_singular
+PROOF TensorFrontiers.TR19.Small.arithmetic_xor -> TensorFrontiers.TR19.Small.hopf_loss
+PROOF TensorFrontiers.TR19.Small.arithmetic_xor -> TensorFrontiers.TR19.Hopf.odd_zero
+PROOF TensorFrontiers.TR19.Small.arithmetic_xor -> TensorFrontiers.TR19.Small.double_loss_general
+PROOF TensorFrontiers.TR19.Small.arithmetic_xor -> TensorFrontiers.TR19.Hopf.double_zero_general
+PROOF TensorFrontiers.TR19.Small.arithmetic_xor -> TensorFrontiers.TR19.Hopf.mixed_zero
+PROOF TensorFrontiers.TR19.Isolation.tr19 -> TensorFrontiers.TR19.Isolation.polynomial_root
+PROOF TensorFrontiers.TR19.Isolation.tr19 -> TensorFrontiers.TR19.Isolation.separation_lt
+PROOF TensorFrontiers.TR19.Isolation.tr19 -> TensorFrontiers.TR19.grid_error
+PROOF TensorFrontiers.TR19.Xor.table -> TensorFrontiers.TR19.Xor.count_four
+PROOF TensorFrontiers.TR19.Xor.table -> TensorFrontiers.TR19.Xor.exact_four
+PROOF TensorFrontiers.TR19.Xor.table -> TensorFrontiers.TR19.Xor.available
+PROOF TensorFrontiers.TR19.Xor.table -> TensorFrontiers.TR19.FourMixed.paired_upper
+PROOF TensorFrontiers.TR19.Xor.table -> TensorFrontiers.TR19.FourMixed.quad_upper
+PROOF TensorFrontiers.TR19.Xor.table -> TensorFrontiers.TR19.FourMixed.plane_defect
+PROOF TensorFrontiers.TR19.Xor.table -> TensorFrontiers.TR19.FourPfaffian.selection
+PROOF TensorFrontiers.TR19.Xor.table -> TensorFrontiers.TR19.FourPfaffian.pair_loss
+PROOF TensorFrontiers.TR19.Xor.table -> TensorFrontiers.TR19.FourNine.coefficient
+PROOF TensorFrontiers.TR19.Xor.table -> TensorFrontiers.TR19.Hopf.FiveTest.coefficient
+PROOF TensorFrontiers.TR19.Xor.table -> TensorFrontiers.TR19.Hopf.Many.count
+PROOF TensorFrontiers.TR19.Xor.table -> TensorFrontiers.TR19.Hopf.Many.obstruction
+PROOF TensorFrontiers.TR19.Xor.table -> StructureCompetition.BinaryMode.orthogonal_image_basis
+PROOF TensorFrontiers.TR19.FourMixed.quad -> TensorFrontiers.TR19.FourNine.nine_zero
+PROOF TensorFrontiers.TR19.FourMixed.quad -> TensorFrontiers.TR19.FourNine.coefficient
+PROOF TensorFrontiers.TR19.FourMixed.quad -> TensorFrontiers.TR19.FourMixed.frame_defects
+PROOF TensorFrontiers.TR19.FourMixed.quad -> TensorFrontiers.TR19.Hopf.Many.zero_property
+PROOF TensorFrontiers.TR19.FourPfaffian.rectangle -> TensorFrontiers.TR19.FourPfaffian.selection
+PROOF TensorFrontiers.TR19.FourPfaffian.rectangle -> TensorFrontiers.TR19.FourPfaffian.coefficient
+PROOF TensorFrontiers.TR19.FourPfaffian.rectangle -> TensorFrontiers.TR19.Hopf.Many.zero_property
+PROOF TensorFrontiers.TR19.FourMixed.paired_six -> TensorFrontiers.TR19.Hopf.five_zero
+PROOF TensorFrontiers.TR19.FourMixed.paired_six -> TensorFrontiers.TR19.Hopf.FiveTest.coefficient
+PROOF TensorFrontiers.TR19.FourMixed.paired_six -> TensorFrontiers.TR19.FourMixed.two_defects
+PROOF TensorFrontiers.TR19.Xor.counts_eq_card -> TensorFrontiers.TR19.Xor.tensor_mass
+PROOF TensorFrontiers.TR19.Xor.counts_eq_card -> TensorFrontiers.TR19.Xor.coordinate_sq
+PASS 265 modules, 4374 declarations, 3340 theorem constants
