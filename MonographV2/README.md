@@ -141,9 +141,17 @@ Run `python -B MonographV2/replay.py RowBounds` to check the saved evidence. The
 
 ## Chapter 6 · The six-product volume integral
 
-[SixMomentAssembly](Lean/SixMomentAssembly.lean) integrates the distribution of the maximum over the 24 retained coordinates. It bounds the probability of the exceptional event by a number strictly below 25,961 / 1,000,000,000. [SixFreeProbability](Lean/SixFreeProbability.lean) accounts for the null hyperplane and restores the four free coefficients. The exact region `sixOriginalGood` occupies more than 99.997403% of the unit cube for coefficients of degrees 0 through 30. Converting that measure into coverage by programs still requires `sixOriginalGood ∩ sixOriginalCube ⊆ sixOriginalCovered`. This hypothesis is explicit in `sixOriginalCovered_volume_of_chart`.
+[SixMomentAssembly](Lean/SixMomentAssembly.lean) integrates the distribution of the maximum over the 24 retained coordinates. It bounds the probability of the exceptional event by a number strictly below 25,961 / 1,000,000,000. [SixFreeProbability](Lean/SixFreeProbability.lean) accounts for the null hyperplane and restores the four free coefficients. The exact region `sixOriginalGood` occupies more than 99.997403% of the unit cube for coefficients of degrees 0 through 30. The conditional measure theorem `sixOriginalCovered_volume_of_chart` takes the inclusion of this good region in the set of outputs as a hypothesis.
 
 The [evidence](Evidence/SixProbability/manifest.json) contains the strict elaboration and fresh kernel logs for all 16 modules, an audit of 263 declarations and 33 named reports. Run `python -B MonographV2/replay.py SixProbability --build` to rebuild the dependency closure.
+
+## Chapter 6 · Exact coverage in degree 32
+
+For every positive scale, six products suffice on more than **99.997403%** of the 31-dimensional box of centered monic degree-32 polynomials. [The final theorem](Lean/JetWords/SixCoverage.lean) uses the original coefficient coordinates. It gives a strict lower bound for the volume fraction. It leaves the density question open.
+
+The [source choice](Lean/SixSourceVolumeFinalBridge.lean) splits the good region according to which entry realizes the maximum. All three implications to actual programs are proved. The [central case](Lean/JetWords/Gamma.lean) uses six charts, the [cone case](Lean/JetWords/Omega.lean) verifies its twelve rows, and the [outer case](Lean/JetWords/AllOuter.lean) uses ten more charts. The [dilation theorem](Lean/WeightedBoxes.lean) carries the unit-cube result to every positive scale.
+
+Run `python -B MonographV2/replay.py Coverage32` to check the [saved records](Evidence/Coverage32/manifest.json). The [audit](Evidence/Coverage32/Inspect.log) covers 3,649 declarations in 197 modules, including 2,049 theorem entries and 303 named reports. Another 25 project modules share their source and object digests with earlier packets. [GraphReplay](Evidence/Coverage32/GraphReplay.lean) starts with the external imports and checks for any accidental import of a target. It submits each target in dependency order to Lean's kernel replay. The final module has a separate `leanchecker -v` record. Use `--build` for a fresh rebuild and replay.
 
 ## Chapter 6 · The seven-product integer checks
 

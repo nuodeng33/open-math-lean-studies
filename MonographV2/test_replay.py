@@ -245,6 +245,55 @@ class RowPacket(unittest.TestCase):
         self.reject(mutate, "archived replay")
 
 
+class Coverage32Packet(unittest.TestCase):
+    def reject(self, mutation, expected):
+        read = replay.read
+        target = replay.HERE / "Evidence/Coverage32/manifest.json"
+
+        def edited(path):
+            item = read(path)
+            if path == target:
+                mutation(item)
+            return item
+
+        with patch.object(replay, "read", edited), self.assertRaisesRegex(ValueError, expected):
+            replay.read_packet("Coverage32")
+
+    def test_original_coordinates(self):
+        packet = replay.read_packet("Coverage32")[0]
+        self.assertEqual(packet["roots"], ["JetWords.SixCoverage"])
+        for n in range(16):
+            self.assertIn(f"JetWords.CaseS{n:02}.Chart", packet["objects"])
+        for n in ("six_exact_circuit_volume", "six_all_scales"):
+            self.assertIn("JetWords.Six." + n, packet["endpoints"])
+        self.assertEqual(packet["objects"]["JetWords.SixCoverage"]["origin"], "leanchecker -v")
+
+    def test_different_group_program(self):
+        def change(d):
+            next(t for t in d["objects"].values() if "group" in t)["script"] = "1" * 64
+
+        self.reject(change, "sequential replay")
+
+    def test_lost_group_member(self):
+        def change(d):
+            one = next(t for t in d["objects"].values() if "group" in t)
+            one["group"] = one["group"][:1]
+
+        self.reject(change, "invalid replay group|inconsistent replay group")
+
+    def test_new_group(self):
+        data = replay.read_packet("Coverage32")[0]
+        nodes = data["objects"]
+        self.assertEqual(nodes["SixCone00InputData"]["origin"], replay.GRAPH_METHOD)
+        self.assertIn("SixMissReduction", nodes["SixCone00InputData"]["group"])
+
+    def test_unchecked_chart(self):
+        self.reject(lambda p: p["objects"].pop("JetWords.CaseS15.Chart"), "audit coverage")
+
+    def test_unverified_parent(self):
+        self.reject(lambda p: p["parents"].update(SixProbability="1" * 64), "SixProbability manifest")
+
+
 class IntegerRows(unittest.TestCase):
     def test_checked_rows(self):
         data = replay.read_packet("Central")[0]
@@ -296,6 +345,4 @@ class CentralSix(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main()
-
     unittest.main()
