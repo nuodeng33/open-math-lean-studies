@@ -106,3 +106,39 @@ def check_history(here, pack, validator):
     require(set(tau["modified"]) == {k for k, r in pack["sources"].items() if "distributed" in r.get("tau", {})},
             "adaptation inventory")
 
+
+
+PREVIOUS = {
+    "ABCCommon": "def565e6d472898ec74fc00c757fb3b8cb4ee615f9ccdba63a7f2945978878a5",
+    "AHistory": "a7a73a2ca07793196e45461575dbe39ede92f65bc6fc92ba532171bf630290e6",
+    "MeanPair": "ade3cffe629ab6e5c8b9dfa192814cadc8441b940890e8f45133aee0935937b4",
+    "PairRows": "b6df6a848ab9c57d3d4ed04fe4b3d3d338e98a042e000aa6fc955c6f6b87b54f",
+    "PairPrefix": "016d1b301dbbff9b96b56c1e4712780b268a983d67dcb5b09399845c188fc818",
+    "PairB": "d409767fc0e205dfd3015d544430210c37ac4444d58675ee149ea89d1f4a00f9",
+    "PairC": "52efde7bf12e6d434847224f1395e534438907c9494545af86692495868fd059",
+    "OrderedB": "1d88e5eff3e1bea3bfe82375217d305a1cacf845c7d0ff7b914c15a2114ad54d",
+    "ReflectionB": "be7eff10bfb7e78835b5b4436d7502aa09294e6beee7b182a52e20a0d354b8e7"
+}
+
+
+def check_previous(here, pack):
+    records = pack["previous"]
+    require(set(records) == set(PREVIOUS), "earlier formalization receipts")
+    for group, expected in PREVIOUS.items():
+        link = records[group]
+        raw = (here / "Evidence" / "Previous" / (group + ".json")).read_bytes().replace(b"\r\n", b"\n")
+        require(digest(raw) == expected == link["sha256"], f"{group} earlier audit")
+        require(blob(raw) == link["blob"], f"{group} earlier file")
+        audit = json.loads(raw)
+        require(audit["lean"] == pack["lean"] and audit["mathlib"] == pack["mathlib"],
+                f"{group} earlier toolchain")
+        require(audit["trust"] == 0 and set(audit["axioms"]) <= {"propext", "Classical.choice", "Quot.sound"},
+                f"{group} earlier proof settings")
+        names = sorted(m for m in pack["sources"] if m.startswith(group + "."))
+        require(names == link["used"] and set(names) <= set(audit["replayed"]), f"{group} replay set")
+        require(set(names) <= set(pack["reused"]), f"{group} earlier input")
+        for m in names:
+            require(audit["sha256"][m] == pack["sources"][m]["sha256"], f"{m} earlier input digest")
+        for m, value in audit.get("upstream_sha256", {}).items():
+            if m in pack["sources"]:
+                require(pack["sources"][m]["sha256"] == value, f"{m} earlier imported input")

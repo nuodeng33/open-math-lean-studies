@@ -29,7 +29,9 @@ def main():
     selected = [m for _, names in groups for m in names]
     replay.require(len(selected) == len(set(selected)), "duplicate independent replay")
     replay.require(set(manifest["local_replays"]) <= set(selected), "incomplete local replay plan")
-    replay.require(max(len(group) for _, group in groups) == 1, "non-isolated heavy replay")
+    replay.require(max(len(group) for _, group in groups) <= 8, "unchecked library prefix")
+    replay.require(all(len(g) == 1 or mod.startswith("TauCeti.") for mod, g in groups),
+                   "unexpected joint module group")
     original = replay.read
 
     def alter(label, mutation):
@@ -66,6 +68,15 @@ def main():
     alter("changed adaptation notice", lambda p: p["sources"][mod]["tau"].update(distributed="0"*64))
     alter("changed proposition index", lambda p: p.update(statements="1" * 64))
     alter("changed reading guide", lambda p: p.update(guide="1" * 64))
+    alter("unsupported compiler resource argument",
+          lambda p: p["worker_stack_kib"].update({"Ch4.Cone": -1}))
+    alter("changed earlier package assignment", lambda p: p["previous"]["ABCCommon"]["used"].pop())
+    alter("changed earlier receipt identity", lambda p: p["previous"]["PairB"].update(blob="0"*40))
+    alter("wrong official replay source", lambda p: p["kernel_methods"].update(source="0"*64))
+    alter("wrong exact-name driver", lambda p: p["kernel_methods"].update(driver="0"*64))
+    alter("incomplete method ledger", lambda p: p["kernel_methods"]["methods"].popitem())
+    alter("wrong method for endpoint", lambda p: p["kernel_methods"]["methods"].update({"Ch4.FillingCoverage":"exact"}))
+    alter("missing comparison", lambda p: p["kernel_methods"]["comparison"].popitem())
     print("All negative tests passed.")
 
 

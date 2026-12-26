@@ -877,6 +877,39 @@
     },
     {
       "lines": [
+        418,
+        430
+      ],
+      "claim": "Exact-degree perturbation and the projection formula for a finite list of families of possibly different ranks",
+      "declarations": [
+        {
+          "module": "Ch4.FiniteHistory",
+          "name": "MultiplicationBudget.FiniteHistory.perturb",
+          "declaration": "perturb",
+          "line": 67
+        },
+        {
+          "module": "Ch4.FiniteHistory",
+          "name": "MultiplicationBudget.FiniteHistory.projectors_compact",
+          "declaration": "projectors_compact",
+          "line": 86
+        },
+        {
+          "module": "Ch4.FiniteHistory",
+          "name": "MultiplicationBudget.FiniteHistory.closure_formula",
+          "declaration": "closure_formula",
+          "line": 98
+        },
+        {
+          "module": "Ch4.FiniteHistory",
+          "name": "MultiplicationBudget.FiniteHistory.finite_family",
+          "declaration": "finite_family",
+          "line": 115
+        }
+      ]
+    },
+    {
+      "lines": [
         432,
         434
       ],
@@ -938,6 +971,45 @@
           "name": "MultiplicationBudget.DropUnion.DegreeDrop.family_planes_in_each",
           "declaration": "family_planes_in_each",
           "line": 114
+        }
+      ]
+    },
+    {
+      "lines": [
+        442,
+        456
+      ],
+      "claim": "Physical frame coordinates and the literal degree-drop sphere",
+      "declarations": [
+        {
+          "module": "Prop47FrameCoreCompatibility",
+          "name": "MultiplicationBudget.DropUnion.prop47_frameCore_subspace_compat",
+          "declaration": "prop47_frameCore_subspace_compat",
+          "line": 9
+        },
+        {
+          "module": "Prop47FrameCoreCompatibility",
+          "name": "MultiplicationBudget.DropUnion.prop47_frameCore_lin_compat",
+          "declaration": "prop47_frameCore_lin_compat",
+          "line": 13
+        },
+        {
+          "module": "Prop47FrameCoreCompatibility",
+          "name": "MultiplicationBudget.DropUnion.prop47_closeProjector_inj_original",
+          "declaration": "prop47_closeProjector_inj_original",
+          "line": 18
+        },
+        {
+          "module": "Prop47ActualSphereFiber",
+          "name": "MultiplicationBudget.DropUnion.prop47SphereFiberHomeo",
+          "declaration": "prop47SphereFiberHomeo",
+          "line": 41
+        },
+        {
+          "module": "Prop47ActualDiskBoundary",
+          "name": "MultiplicationBudget.DropUnion.prop47DiskBoundary",
+          "declaration": "prop47DiskBoundary",
+          "line": 56
         }
       ]
     },
@@ -1160,6 +1232,138 @@
           "name": "MultiplicationBudget.DropUnion.prop47_modTwo_of_primitive",
           "declaration": "prop47_modTwo_of_primitive",
           "line": 36
+        }
+      ]
+    },
+    {
+      "lines": [
+        450,
+        456
+      ],
+      "claim": "Unique nonzero mod-two class of the actual degree-drop sphere and equivalent tests for its image",
+      "declarations": [
+        {
+          "module": "TauCeti.AlgebraicTopology.Singular.Sphere",
+          "name": "ContinuousMap.HomotopyEquiv.singularHomologySphereIso",
+          "declaration": "singularHomologySphereIso",
+          "line": 1231
+        },
+        {
+          "module": "Ch4.LiteralSphere",
+          "name": "MultiplicationBudget.DropUnion.H24Sphere",
+          "declaration": "H24Sphere",
+          "line": 20
+        },
+        {
+          "module": "Ch4.LiteralSphere",
+          "name": "MultiplicationBudget.DropUnion.unique_fundamental",
+          "declaration": "unique_fundamental",
+          "line": 22
+        },
+        {
+          "module": "Ch4.LiteralSphere",
+          "name": "MultiplicationBudget.DropUnion.prop47SphereOmegaHat",
+          "declaration": "prop47SphereOmegaHat",
+          "line": 16
+        },
+        {
+          "module": "Ch4.LiteralSphere",
+          "name": "MultiplicationBudget.DropUnion.FramedBounds",
+          "declaration": "FramedBounds",
+          "line": 44
+        },
+        {
+          "module": "Ch4.LiteralSphere",
+          "name": "MultiplicationBudget.DropUnion.framed_iff",
+          "declaration": "framed_iff",
+          "line": 47
+        },
+        {
+          "module": "Ch4.LiteralSphere",
+          "name": "MultiplicationBudget.DropUnion.framed_no_fill_iff",
+          "declaration": "framed_no_fill_iff",
+          "line": 111
+        }
+      ]
+    },
+    {
+      "lines": [
+        450,
+        456
+      ],
+      "claim": "The original unframed covering map on the standard sphere, its disk extension and nullhomotopy",
+      "declarations": [
+        {
+          "module": "Ch4.LiteralSphere",
+          "name": "MultiplicationBudget.DropUnion.UnframedBounds",
+          "declaration": "UnframedBounds",
+          "line": 65
+        },
+        {
+          "module": "Ch4.LiteralSphere",
+          "name": "MultiplicationBudget.DropUnion.unframed_iff_typed",
+          "declaration": "unframed_iff_typed",
+          "line": 78
+        },
+        {
+          "module": "Ch4.LiteralSphere",
+          "name": "MultiplicationBudget.DropUnion.boundary_identification",
+          "declaration": "boundary_identification",
+          "line": 91
+        },
+        {
+          "module": "Ch4.LiteralSphere",
+          "name": "MultiplicationBudget.DropUnion.unframed_iff_standard",
+          "declaration": "unframed_iff_standard",
+          "line": 98
+        },
+        {
+          "module": "Ch4.LiteralSphere",
+          "name": "MultiplicationBudget.DropUnion.dropCoverOmega",
+          "declaration": "dropCoverOmega",
+          "line": 125
+        },
+        {
+          "module": "Ch4.LiteralSphere",
+          "name": "MultiplicationBudget.DropUnion.unframed_nullhomotopic",
+          "declaration": "unframed_nullhomotopic",
+          "line": 129
+        }
+      ]
+    },
+    {
+      "lines": [
+        468,
+        472
+      ],
+      "claim": "Reading the monic flag from its physical polynomial frame",
+      "declarations": [
+        {
+          "module": "DropUnion.ACPolynomialFlags",
+          "name": "MultiplicationBudget.DropUnion.acFlag_diff",
+          "declaration": "acFlag_diff",
+          "line": 65
+        },
+        {
+          "module": "DropUnion.ACPolynomialFlags",
+          "name": "MultiplicationBudget.DropUnion.acFlag_identify",
+          "declaration": "acFlag_identify",
+          "line": 193
+        }
+      ]
+    },
+    {
+      "lines": [
+        481,
+        485
+      ],
+      "claim": "Finite cancellation lemma conditional on the geometric pair-removal step",
+      "declarations": [
+        {
+          "module": "Ch4.DeletePairs",
+          "name": "MultiplicationBudget.DropUnion.keep_prescribed_subset",
+          "declaration": "keep_prescribed_subset",
+          "line": 7
         }
       ]
     },

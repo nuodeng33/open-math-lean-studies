@@ -11,6 +11,8 @@ import re
 import subprocess
 import tempfile
 from graphlib import TopologicalSorter
+from check_exact import verify_exact
+from proof_history import check_previous
 from proof_history import proof_input, check_history
 
 HERE = Path(__file__).resolve().parent
@@ -166,6 +168,10 @@ def load_packet(root):
         inspected.update(item["targets"])
     require(set(pack["local_replays"]) <= inspected, "missing declaration audit")
     check_history(HERE, pack, validate_output)
+    check_previous(HERE, pack)
+    sizes = pack["worker_stack_kib"]
+    require(set(sizes) <= set(order) and all(size == 65536 for size in sizes.values()),
+            "resource settings")
     require(digest(data(HERE / "STATEMENTS.md")) == pack["guide"], "statement guide")
     index_raw = data(evidence / "statements.json")
     require(digest(index_raw) == pack["statements"], "statement index")
@@ -183,6 +189,7 @@ def load_packet(root):
             require(1 <= pos <= len(lines), full)
             pat = r"^(?:noncomputable )?(?:lemma|theorem|def|abbrev) " + re.escape(short) + r"(?=[ :{(]|$)"
             require(re.match(pat, lines[pos - 1]), full)
+    verify_exact(HERE, pack)
     return pack, order, sources
 
 
@@ -231,7 +238,9 @@ def rebuild(root, pack, order, sources, packages, target):
         path = module_path(mod)
         (target / path).parent.mkdir(exist_ok=True, parents=True)
         (target / path).write_bytes(sources[mod])
-        text = execute([binary / "lean", *FLAGS, "-o", path.with_suffix(".olean"), path], target, env)
+        stack = pack["worker_stack_kib"].get(mod)
+        resource = [f"--tstack={stack}"] if stack is not None else []
+        text = execute([binary / "lean", *FLAGS, *resource, "-o", path.with_suffix(".olean"), path], target, env)
         if mod in pack["local_replays"]:
             require(validate_output(text) == pack["local_replays"][mod]["reports"], f"{mod} report count")
     for name, item in pack["audits"].items():
