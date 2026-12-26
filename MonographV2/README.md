@@ -12,6 +12,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [3 · Finite fields](Finite/README.md) | Systems 000, 010, 151, 220, 235 and 272 over the field of 31 elements, each using its original generators |
 | [3 · Finite-field candidates](FiniteJobs/README.md) | Reconstruct systems 002, 234, 236, 249 and 275 from the original input. The source inventory alone proves no unit-ideal claim. |
 | [3 · Independent finite-field builds](FiniteReceipts/README.md) | Systems 234, 236, 249 and 275 over the field of 31 elements, with their original equations, proof sources, compiler transcripts, kernel logs and declaration records. |
+| [3 · Larger finite systems](LargeJobs/README.md) | Candidate programs for 003, 252 and the four claims for 193. The input checks alone do not establish those claims. |
 | [3 · Further finite systems](WideJobs/README.md) | Six additional systems including the five claims for 177. The candidate inventory checks the original equations and restores each exact source. |
 | [3 · Quadratic displacement](Shift/README.md) | The two implications from the eleven normalized residue equations in Section 3.7 |
 | [3 · Ordered samples](Chapter03/Lean/OrderedSample.lean) | Original remainders, signed errors and Jacobian residues, with the parity implication kept conditional |
