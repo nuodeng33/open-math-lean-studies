@@ -11,6 +11,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [3 · Finite fields](Finite/README.md) | Systems 000, 010, 151, 220, 235 and 272 over the field of 31 elements, each using its original generators |
 | [3 · Quadratic displacement](Shift/README.md) | The two implications from the eleven normalized residue equations in Section 3.7 |
 | [3 · Ordered samples](Chapter03/Lean/OrderedSample.lean) | Original remainders, signed errors and Jacobian residues, with the parity implication kept conditional |
+| [3 · Sixth residual packet](Chapter03/Lean/SixthPacketExhaustion.lean) | Length at most four under the local hypotheses, lifting to a complete ring and exhaustion when four distinct branches have been supplied |
 | [3 · Ordered pencils](Chapter03/README.md) | Three Jacobian residues, even geometric degree of the mixed map H, coordinate recovery and the second reflection, including the corrected sign in the row combination of Section 3.7 |
 | [4 · Joint density](Chapter04/STATEMENTS.md) | Real chart closures and worst errors, quotient bases, B and C degeneracies, Euclidean bounds, Taylor limits, the projective double cover, all six levels of the Taylor flags and the generic parity criterion |
 | [5 · Theorem index](Chapter05/Published/README.md) | Links to 45 named statements in the first edition, with the corresponding historical audits |
