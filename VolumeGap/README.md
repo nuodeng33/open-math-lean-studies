@@ -20,7 +20,7 @@ For example, the right side is $9/8$ at $k=2$, $5/4$ at $k=4$, and approaches $3
 * [Weighted](Lean/TR03/Weighted.lean) identifies $L_{s-1}$ with a polynomial expression for the determinant-squared weighted inverse trace. [Comparison](Lean/TR03/Comparison.lean) and [Spike](Lean/TR03/Spike.lean) then give $3x_k\le 2(k+2)s$ for every positive precision spectrum dominating an $s$-coordinate mask. The comparison only uses inverses on nonsingular blocks.
 * [Lower](Lean/TR03/Lower.lean) takes precision eigenvalues $1+t$ on the mask and $t$ off the mask, for $t>0$. A scalar polynomial inequality extends to zero. It involves no exchange of a limit with the maximum or minimum. See `TR03.ratio_lower` and `TR03.strict_spectrum`.
 
-## An unconditional reduction at fixed complementary size
+## Reduction at fixed complementary size
 
 For $m=n-k$ and $k\ge m\ge1$, [Balanced.lean](Lean/TR03/Balanced.lean) proves
 
@@ -36,6 +36,22 @@ The stronger per-spectrum statement `TR03.spectrum_to_balanced` produces a posit
 4. For any $m$-set retain one representative from each touched group. Losing $h$ representatives costs at most $h/a$ in the shifted core by [Deletion](Lean/TR03/Deletion.lean). Each repeated or leftover coordinate costs at least $1/(4a)$ in the inverse trace of the selected precision scaled by $s$. [Repeated](Lean/TR03/Repeated.lean), [Groups](Lean/TR03/Groups.lean) and [Transfer](Lean/TR03/Transfer.lean) give $5x_{\rm full}\ge s x_{\rm core}$. The factor $40$ follows.
 
 **What depends on the literature.** Applying [Holden, Theorem 1.1](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/8fe53be9731b46f63a1484d7f9d60aeb95dd962a/references/holden-further-2026-09-14/TR-03/manuscript.tex) with $C_H=2^{34}e^{2560}$ gives $R_{n,k}\le 40 C_H\sqrt{\min(k,n-k)}$ for $2\le k\le n-2$. Lean proves the implication `TR03.sqrt_transfer` with the external estimate as a displayed hypothesis. The unconditional reduction `TR03.precision_reduction` and the positive-spectrum lower bound use no such hypothesis. The source theorem itself has not been formalized in this package.
+
+## Reduction at fixed selection size
+
+For $2\le k\le n/2$, [Covariance.lean](Lean/TR03/Covariance.lean) proves $R_{n,k}\le(260/3)R_{2k,k}$. Combining both directions, [Universal.lean](Lean/TR03/Universal.lean) gives the following **unconditional** comparison for every $2\le k\le n-2$, with $r=\min(k,n-k)$.
+
+$
+\frac{3(k+1)}{2(k+2)} \le R_{n,k}\le\frac{260}{3}R_{2r,r}.
+$
+
+Moreover the supremum over all size pairs with smaller dimension $r$ lies between $R_{2r,r}$ and $(260/3)R_{2r,r}$. The reverse comparison in this last assertion uses the presence of the balanced instance in the class. There is no pointwise reverse comparison asserted for every individual pair.
+
+* [Shift](Lean/TR03/Shift.lean) compares the two elementary ratios after absorbing the tail into the first $2k$ entries. [Walsh](Lean/TR03/Walsh.lean) controls the common shift using real sign matrices. The volume upper expression for the original spectrum is at most $65/2$ times that for the shifted core.
+* [Signal](Lean/TR03/Signal.lean), [Pair](Lean/TR03/Pair.lean) and [Observation](Lean/TR03/Observation.lean) split off the signal while preserving all original eigenvalues. One or two readings of a group retain a lower bound on noise along the constant direction.
+* [PredictionBridge](Lean/TR03/PredictionBridge.lean) removes at most one direction per group visited three or more times. With $\ell$ touched groups there are at most $(k-\ell)/2$ such directions. [Extension](Lean/TR03/Extension.lean), [Sequential](Lean/TR03/Sequential.lean) and [Remainder](Lean/TR03/Remainder.lean) turn the remaining $k-\ell$ observations into legal distinct choices on the same balanced matrix. This gives $x_{\rm core}\le (8/3)x_{\rm full}$, including a zero shift and a partially filled last block.
+
+Only the family of balanced estimates $R_{2r,r}\le C\sqrt r$ is needed as input in `TR03.balanced_transfer`. The resulting constant is larger than the one in `TR03.sqrt_transfer` above, which uses a wider family of assumptions. Neither implication is an unconditional formalization of the input.
 
 ## How much does a missing selection cost?
 
@@ -61,6 +77,6 @@ lake exe cache get
 python verify.py --fresh
 ```
 
-Alternatively, supply an existing clean cache of the pinned packages with `--packages PATH`. The verifier uses an empty output directory, `--trust=0`, warning-as-error, an axiom audit, proof dependency checks and kernel replay. The extra `--fresh` step replays the root with all imports from an empty kernel environment. [Machine log](verification.txt) · [AI review of the lower bound](review.md) · [AI review of the reduction](review-balanced.md).
+Alternatively, supply an existing clean cache of the pinned packages with `--packages PATH`. The verifier uses an empty output directory, `--trust=0`, warning-as-error, an axiom audit, proof dependency checks and kernel replay. The extra `--fresh` step replays the root with all imports from an empty kernel environment. [Machine log](verification.txt) · [AI review of the lower bound](review.md) · [AI review of precision reduction](review-balanced.md) · [AI review of covariance reduction](review-covariance.md).
 
 Research lead · Minrui Xu. OpenAI Codex assisted in the mathematics, Lean proofs, writing and automated review. No external human peer review or historical priority is claimed.

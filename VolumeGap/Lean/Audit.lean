@@ -27,6 +27,21 @@ open Lean
 #print axioms TR03.precision_reduction
 #print axioms TR03.sqrt_transfer
 #print axioms TR03.menu_comparison
+#print axioms TR03.priced_tail
+#print axioms TR03.annihilator
+#print axioms TR03.extend_balanced
+#print axioms TR03.Reads.discard
+#print axioms TR03.Reads.total
+#print axioms TR03.walsh_comparison
+#print axioms TR03.rho_shift
+#print axioms TR03.noise_proved
+#print axioms TR03.Rotates.reads
+#print axioms TR03.covariance_to_balanced
+#print axioms TR03.covariance_reduction
+#print axioms TR03.balanced_reduction
+#print axioms TR03.envelope
+#print axioms TR03.unconditional_bounds
+#print axioms TR03.balanced_transfer
 
 private def expected : List (Name × List Name) := [
   (``TR03.ratio_lower, [``TR03.dominated_mixed,
@@ -77,7 +92,30 @@ private def expected : List (Name × List Name) := [
   (``TR03.sqrt_transfer, [``TR03.precision_reduction]),
   (``TR03.menu_comparison, [``TR03.menu_all,
     ``StructureCompetition.W_le_iff_closed_nbhd_cover,
-    ``TR03.spectrum_to_balanced])]
+    ``TR03.spectrum_to_balanced]),
+  (``TR03.covariance_reduction, [``TR03.walsh_comparison,
+    ``TR03.Walsh.ordered_double,
+    ``TR03.rho_shift,
+    ``TR03.Flat.PairFloor.noise_bound,
+    ``TR03.noise_proved,
+    ``TR03.Rotates.reads,
+    ``TR03.covariance_x,
+    ``TR03.Reads.total,
+    ``TR03.Reads.estimate,
+    ``TR03.compressed_loss,
+    ``TR03.loss_minimal,
+    ``TR03.annihilator,
+    ``TR03.priced_tail,
+    ``TR03.joint_exact,
+    ``TR03.tail_le_err,
+    ``TR03.x_le_y,
+    ``TR03.label_count]),
+  (``TR03.unconditional_bounds, [``TR03.ratio_lower,
+    ``TR03.covariance_to_balanced,
+    ``TR03.spectrum_to_balanced,
+    ``TR03.balanced_reduction]),
+  (``TR03.envelope, [``TR03.balanced_reduction]),
+  (``TR03.balanced_transfer, [``TR03.all_spectra])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
