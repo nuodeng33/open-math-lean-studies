@@ -98,6 +98,29 @@ open Lean
 #print axioms RankCompetition.NR01.eleven
 #print axioms RankCompetition.NR01.two_iff_exact
 #print axioms RankCompetition.NR01.robust_switch
+#print axioms RankCompetition.NR01.Transfer.SpanCuts.density_lower
+#print axioms RankCompetition.NR01.Transfer.SimpleLift.face_obstruction
+#print axioms RankCompetition.NR01.Transfer.SimpleLift.face_odd
+#print axioms RankCompetition.NR01.Transfer.SpanCuts.balanced_even
+#print axioms RankCompetition.NR01.Transfer.SpanCuts.balanced_odd
+#print axioms RankCompetition.NR01.Odd.lower_from_111
+#print axioms RankCompetition.NR01.Odd.bounds_112
+#print axioms RankCompetition.NR01.Odd.lower_112
+#print axioms RankCompetition.NR01.Odd.Cubic.full_dimension
+#print axioms RankCompetition.TR05.routed
+#print axioms RankCompetition.TR05.split_axis
+#print axioms RankCompetition.TR05.uniform
+#print axioms RankCompetition.TR05.Confluence.Band.Route.sound
+#print axioms RankCompetition.NR01.Odd.Cubic.full_projection_lower
+#print axioms RankCompetition.NR01.Odd.Cubic.Joint.strict_dimension
+#print axioms RankCompetition.NR01.Odd.Cubic.Joint.full_lower
+#print axioms RankCompetition.NR01.Odd.Cubic.complementary_lower
+#print axioms RankCompetition.NR01.Transfer.Feedback.orthogonal_iff
+#print axioms RankCompetition.NR01.Transfer.Feedback.Realizes.count
+#print axioms RankCompetition.NR01.Transfer.Feedback.table_chain
+#print axioms RankCompetition.NR01.Transfer.Feedback.spectrum_iff
+#print axioms RankCompetition.NR01.Transfer.Feedback.table_rule
+#print axioms RankCompetition.NR01.Transfer.Feedback.table_height
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -450,7 +473,94 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.two_iff_exact,
     ``RankCompetition.NR01.cover_predecessor,
     ``RankCompetition.NR01.eleven_prediction,
-    ``RankCompetition.NR01.Restriction.cover])]
+    ``RankCompetition.NR01.Restriction.cover]),
+  (``RankCompetition.NR01.Transfer.SpanCuts.density_lower, [
+    ``RankCompetition.NR01.Transfer.SpanCuts.density,
+    ``RankCompetition.NR01.Transfer.SpanCuts.Abundant.minimize,
+    ``RankCompetition.NR01.Transfer.SpanCuts.Minimal.half,
+    ``RankCompetition.NR01.Transfer.SpanCuts.Minimal.strict,
+    ``RankCompetition.NR01.Transfer.SpanCuts.three_visible,
+    ``RankCompetition.NR01.Transfer.SpanCuts.rank_coordinates]),
+  (``RankCompetition.NR01.Transfer.SimpleLift.face_obstruction, [
+    ``RankCompetition.NR01.Transfer.SpanCuts.balanced_even,
+    ``RankCompetition.NR01.Transfer.SpanCuts.DenseSubset.shared,
+    ``RankCompetition.NR01.Transfer.SpanCuts.living_le,
+    ``RankCompetition.NR01.Transfer.SimpleLift.face_alternative,
+    ``RankCompetition.NR01.Transfer.LocalRays.active_pair,
+    ``RankCompetition.NR01.Transfer.SpanCuts.DenseSubset.negative]),
+  (``RankCompetition.NR01.Transfer.SimpleLift.face_odd, [
+    ``RankCompetition.NR01.Transfer.SpanCuts.balanced_odd,
+    ``RankCompetition.NR01.Transfer.SpanCuts.density,
+    ``RankCompetition.NR01.Transfer.SimpleLift.face_alternative]),
+  (``RankCompetition.NR01.Odd.lower_from_111, [
+    ``RankCompetition.NR01.Odd.lower_111,
+    ``RankCompetition.NR01.Odd.lower_112,
+    ``RankCompetition.NR01.Odd.lower_thirteen,
+    ``RankCompetition.NR01.Odd.Cubic.twelve_impossible,
+    ``RankCompetition.NR01.Odd.Cubic.twelve_small_simple,
+    ``RankCompetition.NR01.Odd.Cubic.regular_of_full,
+    ``RankCompetition.NR01.Odd.Cubic.full_dimension,
+    ``RankCompetition.NR01.Odd.Cubic.Joint.dimension_bound,
+    ``RankCompetition.NR01.Odd.Cubic.third_chord,
+    ``RankCompetition.NR01.Odd.Slice.twelve_seven]),
+  (``RankCompetition.NR01.Odd.bounds_112, [
+    ``RankCompetition.NR01.Odd.lower_112,
+    ``RankCompetition.NR01.upper]),
+  (``RankCompetition.TR05.uniform, [
+    ``RankCompetition.TR05.split_axis,
+    ``RankCompetition.TR05.routed,
+    ``RankCompetition.TR05.ambient,
+    ``RankCompetition.TR05.Pair.Block.unrestricted_tangents,
+    ``RankCompetition.TR05.Group.Mixed.many,
+    ``RankCompetition.TR05.Confluence.one_pair,
+    ``RankCompetition.TR05.Pair.Block.slot_test,
+    ``RankCompetition.TR05.Pair.integral_top,
+    ``RankCompetition.TR05.Pair.angular,
+    ``RankCompetition.TR05.Confluence.Band.Enough.grow,
+    ``RankCompetition.TR05.Confluence.Band.four,
+    ``RankCompetition.TR05.Confluence.Band.nine,
+    ``RankCompetition.TR05.Confluence.Band.Enough.allocate,
+    ``RankCompetition.TR05.Confluence.Band.complete,
+    ``RankCompetition.TR05.Confluence.Band.Route.sound,
+    ``RankCompetition.TR05.Confluence.Band.Fits.good,
+    ``RankCompetition.TR05.Confluence.Band.seed,
+    ``RankCompetition.TR05.Confluence.Band.balanced,
+    ``RankCompetition.TR05.Confluence.Band.Split.divide,
+    ``RankCompetition.TR05.Confluence.Band.Split.recover,
+    ``RankCompetition.TR05.Confluence.Band.Split.project,
+    ``RankCompetition.TR05.Confluence.Band.Split.second,
+    ``RankCompetition.TR05.Confluence.Band.general_room,
+    ``RankCompetition.TR05.Confluence.Band.enlarge,
+    ``RankCompetition.TR05.Confluence.Band.fresh,
+    ``RankCompetition.TR05.Confluence.Band.edge,
+    ``RankCompetition.TR05.Confluence.Band.step,
+    ``RankCompetition.TR05.Confluence.Band.Insert.factor,
+    ``StructureCompetition.RealProjection.coordinate_iff]),
+  (``RankCompetition.NR01.Odd.Cubic.full_projection_lower, [
+    ``RankCompetition.NR01.Odd.Cubic.regular_of_full,
+    ``RankCompetition.NR01.Odd.Cubic.complementary_lower,
+    ``RankCompetition.NR01.Odd.Cubic.larger_system,
+    ``RankCompetition.NR01.Odd.Cubic.Joint.full_lower,
+    ``RankCompetition.NR01.Odd.Cubic.Joint.strict_dimension,
+    ``RankCompetition.NR01.Odd.Cubic.Joint.window_unique,
+    ``RankCompetition.NR01.Odd.Cubic.Joint.crossing_windows,
+    ``RankCompetition.NR01.Odd.Cubic.Joint.overlap_two]),
+  (``RankCompetition.NR01.Transfer.Feedback.orthogonal_iff, [
+    ``RankCompetition.NR01.Transfer.Feedback.spectrum_iff,
+    ``RankCompetition.NR01.Transfer.Feedback.Realizes.spectrum,
+    ``RankCompetition.NR01.Transfer.Feedback.Realizes.classify,
+    ``RankCompetition.NR01.Transfer.Feedback.Vertices.poles,
+    ``RankCompetition.NR01.Transfer.Feedback.realization_iff,
+    ``RankCompetition.NR01.Transfer.Feedback.Responds.cross,
+    ``RankCompetition.NR01.Transfer.Feedback.common_reflection,
+    ``RankCompetition.NR01.Transfer.Feedback.table_solutions,
+    ``RankCompetition.NR01.Transfer.Feedback.signed_exists]),
+  (``RankCompetition.NR01.Transfer.Feedback.Realizes.count, [
+    ``RankCompetition.NR01.Transfer.Feedback.outputs_injective,
+    ``RankCompetition.NR01.Transfer.Feedback.Spectrum.range]),
+  (``RankCompetition.NR01.Transfer.Feedback.table_chain, [
+    ``RankCompetition.NR01.Transfer.Feedback.LinearOut.length,
+    ``RankCompetition.NR01.Transfer.Feedback.table_spec])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
