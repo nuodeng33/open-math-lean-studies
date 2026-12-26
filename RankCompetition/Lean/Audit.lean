@@ -152,6 +152,9 @@ open Lean
 #print axioms RankCompetition.TR05.Radix.Doubles.visit_sound
 #print axioms RankCompetition.TR05.Radix.Doubles.test
 #print axioms RankCompetition.TR05.Radix.Doubles.ready
+#print axioms RankCompetition.NR01.Odd.Cubic.visible_linear
+#print axioms RankCompetition.NR01.Odd.Cubic.hidden_below_prediction
+#print axioms RankCompetition.NR01.Odd.Cubic.Facing.defective_size
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -696,7 +699,17 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.TR05.Radix.Mod2_2_2_3_3_4_26.rank,
     ``RankCompetition.TR05.Radix.Mod2_2_2_2_2_2_4_25.rank,
     ``RankCompetition.TR05.Radix.Residue.lift,
-    ``RankCompetition.TR05.Radix.Residue.close])]
+    ``RankCompetition.TR05.Radix.Residue.close]),
+  (``RankCompetition.NR01.Odd.Cubic.hidden_below_prediction, [
+    ``RankCompetition.NR01.Odd.Cubic.hidden_vertex,
+    ``RankCompetition.NR01.Odd.Cubic.visible_linear,
+    ``RankCompetition.NR01.Odd.Cubic.full_projection_linear,
+    ``RankCompetition.NR01.Odd.Cubic.Facing.simple,
+    ``RankCompetition.NR01.Odd.Cubic.Facing.defective_size,
+    ``RankCompetition.NR01.Odd.Cubic.Facing.corner,
+    ``RankCompetition.NR01.Odd.Cubic.TwoEnds.injective,
+    ``RankCompetition.NR01.Odd.Slice.UniqueWeight.basis,
+    ``RankCompetition.NR01.Odd.Slice.positive_weights])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
