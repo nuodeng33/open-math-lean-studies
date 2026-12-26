@@ -459,6 +459,32 @@ class PositiveChart(unittest.TestCase):
                 w.check_columns(root, "Pos", cols, [[7, 2], [3, 4]])
 
 
+class PhysicalPivots(unittest.TestCase):
+    def test_original_inputs_and_readouts(self):
+        q = replay.read_packet("Pivots56")[0]
+        self.assertEqual(set(q["parents"]), {"Plane56", "Scales"})
+        self.assertEqual(len(q["sources"]), 88)
+        self.assertEqual(len(q["linked"]), 18)
+        self.assertEqual(len(q["modules"]), 5)
+        self.assertEqual(q["roots"], ["Ch6Upper.Plane56History", "Ch6Upper.Plane56Output"])
+        names = ("Word.Trace.computes", "Word.Trace.dilate", "Word.dB", "Word.dF",
+                 "Word.dG", "Word.four_factors", "Word.grow", "Word.history",
+                 "finalImage_diff", "final_exact", "head_rows", "low_rows",
+                 "onto_of_section", "poly_divide", "row_program")
+        self.assertEqual(set(q["endpoints"]), {"Ch6Upper.Plane56."+n for n in names})
+
+    def test_wrong_program(self):
+        original = replay.contents
+        file = replay.HERE / "Lean/Ch6Upper/Plane56Trace.lean"
+
+        def change(p):
+            data = original(p)
+            return data.replace(b"(14,14,24)", b"(14,14,28)") if p == file else data
+
+        with patch.object(replay, "contents", change), self.assertRaises(ValueError):
+            replay.read_packet("Pivots56")
+
+
 class CentralSix(unittest.TestCase):
     def test_final_rows(self):
         p = replay.read_packet("Central06")[0]

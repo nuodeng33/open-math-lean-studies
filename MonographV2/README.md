@@ -55,6 +55,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [6 · Volume at degree 44](Lean/SevenVolumeTotalSplit.lean) | The full grid of integer loss terms and their weighted rational sum |
 | [6 · Weighted boxes](Lean/WeightedBoxes.lean) | Exact invariance of the proportion of computable centered monic polynomials under positive weighted dilation |
 | [6 · Simultaneous constraints](Lean/JointBoxResidual.lean) | Rectangular fixed points, a simultaneous residual equation and the normalized six-product consumer |
+| [6 · Tilted history 56](Lean/Ch6Upper/Plane56History.lean) | The eight steps have pivots 2, 4, 5, 10, 14, 28, 24 and 56. The seventh pivot arises from cancellation. |
 | [6 · First degree-56 inverse](Lean/Ch6Upper/Plane56Positive.lean) | All 55 derivative columns and all rows of the positive chart certify a regular inverse on the closed box of radius $2^{-100}$. |
 | [6 · Two planar tests](Lean/JetWords/Angles.lean) | Sharp angular radii and the [closed-component criterion](Lean/JetWords/Touch.lean) for a projected open interval |
 | [7 · Presentations](EditionOne/Chapter07/sources.json) | Connected images, coverings, the cubic example and artificial components |
@@ -233,6 +234,14 @@ Run `python -B MonographV2/replay.py Inverse56` to verify the [six modules and t
 The [first branch](Lean/Ch6Upper/Plane56Positive.lean) has an analytic inverse on the entire closed target box of radius $2^{-100}$ in the maximum norm. Each chosen inverse point stays within $2^{-72}$ of the positive dyadic center. The derivative is invertible there, and the inverse obeys the bounds needed for perturbing the two low coefficients. The [general argument](Lean/Ch6Upper/Plane56Bridge.lean) applies the row estimates to the actual 55-variable map. The [certificate](Lean/Ch6Upper/Plane56PosCertificate.lean) checks all 55 rows with their interval derivatives.
 
 Run `python -B MonographV2/replay.py Positive56` to check the [15 modules](Evidence/Positive56/manifest.json). Run `python -B MonographV2/plane_witnesses.py --columns Pos` to reconstruct all 55 positive derivative columns and the preconditioner from the seed. The declaration audit includes 320 entries, 247 theorem entries and 19 named reports. The second sign and the transfer to the degree-56 circuit are separate steps.
+
+## Chapter 6 · Pivots of the degree-56 program
+
+The [gate history](Lean/Ch6Upper/Plane56History.lean) verifies each input degree and the successive new pivots $2,4,5,10,14,28,24,56$ for the adjusted program under the sign condition $z_{31}>0$. In the seventh multiplication both inputs have degree 14. Subtracting a multiple of the earlier product exposes the [new degree-24 readout](Lean/Ch6Upper/Plane56Degrees.lean). The [trace](Lean/Ch6Upper/Plane56Trace.lean) proves that no earlier readout has that degree and transports the history through nonzero dilations.
+
+The [reconstruction](Lean/Ch6Upper/Plane56HeadRows.lean) preserves the monic centered head and recovers the full vector from 55 coefficients. The [derivative theorem](Lean/Ch6Upper/Plane56Output.lean) gives surjectivity of the final coefficient derivative when a differentiable local right inverse is supplied.
+
+Run `python -B MonographV2/replay.py Pivots56` for the [five modules](Evidence/Pivots56/manifest.json). Their declaration audit covers 98 entries including 75 theorem entries and 15 named reports.
 
 ## Chapter 6 · Two planar tests
 
