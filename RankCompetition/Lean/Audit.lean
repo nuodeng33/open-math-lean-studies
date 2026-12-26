@@ -161,6 +161,9 @@ open Lean
 #print axioms RankCompetition.NR01.Odd.lower_from_110
 #print axioms RankCompetition.NR01.Odd.bounds_110
 #print axioms RankCompetition.NR01.Odd.Cubic.hidden_pair_count
+#print axioms RankCompetition.NR01.Transfer.puncture_cap
+#print axioms RankCompetition.NR01.Transfer.necessary_ratios
+#print axioms RankCompetition.NR01.Transfer.punctured_two
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -740,7 +743,19 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Odd.Cubic.Restricted.rear_gain]),
   (``RankCompetition.NR01.Odd.bounds_110, [
     ``RankCompetition.NR01.Odd.lower_110,
-    ``RankCompetition.NR01.upper])]
+    ``RankCompetition.NR01.upper]),
+  (``RankCompetition.NR01.Transfer.puncture_cap, [
+    ``RankCompetition.NR01.Transfer.punctured_two,
+    ``RankCompetition.NR01.Transfer.Spread.punctured_dim,
+    ``RankCompetition.NR01.Transfer.common_spread,
+    ``RankCompetition.NR01.Transfer.Fibers.allowance_capacity,
+    ``RankCompetition.NR01.Transfer.Fibers.two_tests,
+    ``RankCompetition.NR01.Transfer.Fibers.on_line]),
+  (``RankCompetition.NR01.Transfer.necessary_ratios, [
+    ``RankCompetition.NR01.Transfer.Spread.magnitude,
+    ``RankCompetition.NR01.Transfer.Spread.ratio_count,
+    ``RankCompetition.NR01.Transfer.Spread.threshold,
+    ``RankCompetition.NR01.Transfer.common_spread])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
