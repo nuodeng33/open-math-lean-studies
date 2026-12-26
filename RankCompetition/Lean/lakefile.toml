@@ -1,0 +1,21 @@
+name = "rank_competition"
+version = "0.1.0"
+defaultTargets = ["RankCompetition"]
+moreLeanArgs = ["--trust=0"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "structure_competition"
+path = "../../StructureCompetition/Lean"
+
+[[lean_lib]]
+name = "NLA"
+srcDir = "deps"
+globs = ["NLA.+"]
+
+[[lean_lib]]
+name = "RankCompetition"
+moreLeanArgs = ["-DwarningAsError=true"]

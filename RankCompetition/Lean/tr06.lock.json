@@ -1,0 +1,956 @@
+{
+ "NLA/Proofs/TR06/AdditionFiniteFibers.lean": [
+  "5e4f44af4104fdaa49ddb07f86f76cb43a819bbff6d9755f75a5122df0a858ae",
+  "e91c6eca7f106eefd70e0f4182da5c121e5241fc22e3475c730b25c0b8be7117",
+  [
+   [
+    7,
+    7,
+    "local instance pinnedCMAdditionFiniteFibers {d : ℕ} {n : Fin d → ℕ} {r : ℕ} :\n    CommMonoid (NLA.TR06.Proposed.AdditionImage d n r) :=\n  (NLA.TR06.Proposed.additionAlgebraHom d n r).range.toCommRing.toCommMonoid\n\n"
+   ]
+  ]
+ ],
+ "NLA/Proofs/TR06/AdditionGoodBase.lean": [
+  "72ba6d0d22e871b5f17708de460f5301db5cbb6453016258305fb7c64988f355",
+  "0b208e5bb459b6b4e02c0b2872c0b359d117d5167ae0f783a2a69757ff37dc36",
+  [
+   [
+    5,
+    5,
+    "local instance pinnedCMAdditionGoodBase {d : ℕ} {n : Fin d → ℕ} {r : ℕ} :\n    CommMonoid (NLA.TR06.Proposed.AdditionImage d n r) :=\n  (NLA.TR06.Proposed.additionAlgebraHom d n r).range.toCommRing.toCommMonoid\n\n"
+   ]
+  ]
+ ],
+ "NLA/Proofs/TR06/AdditionPolynomialValues.lean": [
+  "38421571e0286f8804d06624860dae3c00ebbbe41ea2a00e985756740a9d9bfa",
+  "d0119b538ec056785d39033ef2df69a423fcb16d912c3c91e3d04237f8658abc",
+  [
+   [
+    4,
+    4,
+    "set_option maxHeartbeats 560000\nset_option synthInstance.maxHeartbeats 120000\n"
+   ],
+   [
+    6,
+    6,
+    "local instance pinnedCMAdditionPolynomialValues {d : ℕ} {n : Fin d → ℕ} {r : ℕ} :\n    CommMonoid (NLA.TR06.Proposed.AdditionImage d n r) :=\n  (NLA.TR06.Proposed.additionAlgebraHom d n r).range.toCommRing.toCommMonoid\n\n"
+   ],
+   [
+    59,
+    62,
+    "      awayCoefficientValue (R := AdditionImage d n r) t c (f.toRingHom.comp (algebraMap (AdditionImage d n r) (SegreSource d n r))) := by\n  unfold additionAwayValue awayCoefficientValue\n  rw [additionBaseValue_characterTuple, additionBaseValue_characterTuple]\n  rfl\n"
+   ]
+  ]
+ ],
+ "NLA/Proofs/TR06/AdditionProperness.lean": [
+  "39b19b013b1b1ffee041dbe74bd35906c997048cbc15efd36a70719693401385",
+  "343207231ad2954e84fe33293ab4b9ade1a9101ccbeae35de5965ca9994709da",
+  [
+   [
+    7,
+    7,
+    "set_option maxHeartbeats 2300000\nset_option synthInstance.maxHeartbeats 100000\n"
+   ],
+   [
+    9,
+    9,
+    "local instance pinnedCMAdditionProperness {d : ℕ} {n : Fin d → ℕ} {r : ℕ} :\n    CommMonoid (NLA.TR06.Proposed.AdditionImage d n r) :=\n  (NLA.TR06.Proposed.additionAlgebraHom d n r).range.toCommRing.toCommMonoid\n\n"
+   ]
+  ]
+ ],
+ "NLA/Proofs/TR06/AlgebraicLocusFullMeasure.lean": [
+  "5880f7e0896f725d7ecde4bc3fdad171575adeb89ab54d9f1a285fb972661169",
+  "b84e44c4b2c5939667042f52d577961bf8f0cc903487d18a8862f3145a792d7f",
+  []
+ ],
+ "NLA/Proofs/TR06/AlgebraicLocusNull.lean": [
+  "e55b87592fdecfe60c005e8555818929e96e9797dfe0c7dfd47faa769d351612",
+  "4d1f4189741aca11590a023e21ddcfd5ef6d1ee41779c9b99d64f41c65c08b8c",
+  []
+ ],
+ "NLA/Proofs/TR06/AlgebraicLocusPolynomial.lean": [
+  "5ca929280840241f66b2dd18ffc25f45807b77a232862c17f6e28a51dc861c57",
+  "31f63e948757cf0ff08c799ef379561437c413ac7e77e6d10af8951b44129ab8",
+  []
+ ],
+ "NLA/Proofs/TR06/AlgebraicLocusPositiveVolume.lean": [
+  "b78c24d76248f096b76dd9c29cf24d314ab52cc5be837afd3eb0c39ab2b02a1b",
+  "b27ad439deda0fff957faa9fc4ce5ce97165efc73c86e4ab64decef8ebb65eea",
+  [
+   [
+    82,
+    84,
+    "  have hU : IsOpen U := (isOpen_lt (continuous_const (y := (1 : ℝ))) continuous_norm).inter\n    (isOpen_lt continuous_norm (continuous_const (y := (2 : ℝ))))\n"
+   ]
+  ]
+ ],
+ "NLA/Proofs/TR06/AlgebraicLocusPullback.lean": [
+  "7b588da6ffd5d54b05648df9d16621a8ee70924b92b2a7a666a3195b2d143414",
+  "960804d8336927caf2181784c1fd3205b20634bcc05357ccb61645838c373ef0",
+  []
+ ],
+ "NLA/Proofs/TR06/ControlledProjectionAtlas.lean": [
+  "0359238756d684a2d0f2e92e48ea845858126c3d623b7d6572726921faaabcd2",
+  "d6d408f1f3669a550cc37c6ba75c7be0617ee91ead7b973e9563ffe8e8f6ee4b",
+  []
+ ],
+ "NLA/Proofs/TR06/ControlledProjectionDerivative.lean": [
+  "506a5c5b1f8dd32c33b7d53781b02ad368984ed3bbcb0454e1b6e6bece63d676",
+  "1086717d70b274dc0b93faf57080e02193f7832164c0dea8b1b454a62d7b09ff",
+  []
+ ],
+ "NLA/Proofs/TR06/ControlledProjectionVolume.lean": [
+  "568464fe8352465edfb39bb15843d0e919b1b20dd645069fedb19dd6c123d6b2",
+  "bec4937ca1a436ee2e47dbe51e4c3baa8faf519363590877b20069a989c36efe",
+  []
+ ],
+ "NLA/Proofs/TR06/Final.lean": [
+  "a42dad9a3a8f1e4edace3c7b92b39f8bf5df79c01efdb43c4d7ffa477a563025",
+  "b0b70a9646afb561dfb1935b39e9417c0d236320f799b6c2a410407a0ad7a380",
+  []
+ ],
+ "NLA/Proofs/TR06/FiniteLocalizationRelations.lean": [
+  "871311269c59554addb702eca0812e6a4e378a426abca194f981f50f44c4cf32",
+  "4aa9d2bca40107dfafd9db1035d242786ddefa324a9ba8e6f61ef78905a030ae",
+  []
+ ],
+ "NLA/Proofs/TR06/FiniteLocalizedFibers.lean": [
+  "8e9de914538a14098c7a6edcde8b91a6d7f905f3438e4da961368e9b7e1013f2",
+  "0bc8b0bd520756ca5a750612b726ce9763a8fbee206e0a98b9b25fd13bcd3f4b",
+  []
+ ],
+ "NLA/Proofs/TR06/FiniteMonicProperness.lean": [
+  "1474e70f0d43c36a80ec6ac9330c29341b3543ca92e7e3d1d6767ecce9425513",
+  "8f08ec40726aece943c83350a96424b6a075ea32ed6fa54e21b076eaf8cbfb3f",
+  []
+ ],
+ "NLA/Proofs/TR06/FiniteUnionFiberBounds.lean": [
+  "96d3dd6c4e9a9fff0cd79aa16131f1596792e7d008c7a8488d624b07aba1f6f3",
+  "343cf2d6baa1eed56a43030a774df9f87b55e5b5177a319d24d03b659800475f",
+  []
+ ],
+ "NLA/Proofs/TR06/GraphCharacterAlgebra.lean": [
+  "a8de4409dce4c3a6ba045ab7d83b1fa8327507dfd9cc14e04fc2510a4aa48232",
+  "ef892def412abaada67ebb9c9e22cef3fbea3a3528c470b7722d867cde706d80",
+  []
+ ],
+ "NLA/Proofs/TR06/GraphCharacterOrdered.lean": [
+  "fff4789b79fad9b0b7861a45ac007054f39b9d96f597ed428a83b5b484bbbbf4",
+  "00aa1cc1183eebf3f09ab90d4abbce441434341bbd10856c7cf6abcc41769b1f",
+  []
+ ],
+ "NLA/Proofs/TR06/GraphCharacterReal.lean": [
+  "9893e7cd86cbd00807990c4e448cc9a13208eb42e927e77bf6daff7a6efe3534",
+  "1bb765e8491d086f70617450955d90b8d1a805566d9176e65739998e0ebb8596",
+  []
+ ],
+ "NLA/Proofs/TR06/GraphProjection.lean": [
+  "ea977a7a225a5eb68a1eb9baa3d0dc4c0a71b5ef4e1776ada61a5ac99c780cb0",
+  "0f70dca585da9bbff90098f9bac51f3f8a41a2e4791e362a21c604ef361546ff",
+  []
+ ],
+ "NLA/Proofs/TR06/GraphProjectionCharacterBound.lean": [
+  "60a155829ea4c83cfd4d76c6a952c8e4aa8c7344a191e9b63e0151ea8cd4bfc5",
+  "88663e24ca9ccc59f03836a48ccd5bd049e35feabb2e6f87561d34634d76d9bf",
+  []
+ ],
+ "NLA/Proofs/TR06/GraphProjectionDerivation.lean": [
+  "401009dcad46766a05f0e121cab3d42625ccc61a946e1f72a4ba84d38ade6d64",
+  "fb452d9ebcd9dfe1776d88bf8034d815303ba6fdaf254039e58acfb12ea49ab2",
+  []
+ ],
+ "NLA/Proofs/TR06/GraphProjectionFiniteType.lean": [
+  "b43479c8add8a353784f0e6da4ef545d5a82446ff916ce9b265c28c386098f93",
+  "38e6ac62537a6b5dbeb465038227e732d4ec7257ef496b01f6b7e4f2d51839f2",
+  []
+ ],
+ "NLA/Proofs/TR06/GraphProjectionJet.lean": [
+  "67f086c5081c93094a545adf970a0453e10577ba32090964ecc98aea2564af6b",
+  "73486bdb9f667936e3ace071c597261d8d8e8f16bad17a6e34ceb21d915909b4",
+  []
+ ],
+ "NLA/Proofs/TR06/GraphProjectionLinear.lean": [
+  "5bd2d3a03b8aed6c9591ddfcf1c8b17c0c99553e372ec95a0ab6be2370cba534",
+  "bdd4c73cb91738dd13330b1ae662acc0a238baed4a7d6fdce910939f09167b3f",
+  []
+ ],
+ "NLA/Proofs/TR06/GraphProjectionOrdered.lean": [
+  "026127d1872fc11c4d84aad14fb213c8ed4ed60bd3eedf518fee5053c65e5d60",
+  "a8b368dd5a21cddf361fabcc2ef5971f0e3d02c23fdfbf22cec0ccb36ab15f08",
+  []
+ ],
+ "NLA/Proofs/TR06/GraphProjectionOrderedBound.lean": [
+  "9cb27bec5644f321dfa890907c0179fc933edb9545e619aa7626eb5f3cada531",
+  "b813d1105347e7b4e474f61cf7a5d0206826dca966979bed7a8cd8e58fddfd14",
+  []
+ ],
+ "NLA/Proofs/TR06/GraphProjectionPolynomial.lean": [
+  "d38ed915371d4895a560e052576c1686437374ea225279663f5ad28f91f43ee1",
+  "56846e5ee65077a092c5dbc4af19d991140b4a11860e502fb7d711c0b65aad44",
+  [
+   [
+    8,
+    9,
+    "set_option maxHeartbeats 500000\n\n"
+   ],
+   [
+    40,
+    42,
+    "  | mul_X P c hP => \n    rw [map_mul (MvPolynomial.map _), MvPolynomial.map_X, map_mul φ, map_mul χ,\n        map_mul (MvPolynomial.eval _), MvPolynomial.eval_X,hP,hχ,Complex.ofReal_mul]\n"
+   ],
+   [
+    70,
+    72,
+    "    · rw [map_mul (MvPolynomial.map _), MvPolynomial.map_X, map_mul φ, hmul, map_add L,\n        character_real_polynomial φ χ x hχ,hχ,realLinearMap_ofReal_mul,realLinearMap_ofReal_mul,\n"
+   ]
+  ]
+ ],
+ "NLA/Proofs/TR06/GraphQuasiFinite.lean": [
+  "e20544ae7d674c8161125d000294c6133d8f1e0db6eb9777921b8e091f444970",
+  "148b7efe9d51c99bc3555f4de3d594ba58dc0d77e6bb22baf84966688585e703",
+  []
+ ],
+ "NLA/Proofs/TR06/GraphQuasiFiniteCharacter.lean": [
+  "38ebd4a90146c4ef273723f4e2ed4bc7d74a5d6e70134a2f20ca310a437667de",
+  "94dae0e7cee94929d5f1ced4b2d7e234c609423c64d98e4b153398af5acf8f8a",
+  []
+ ],
+ "NLA/Proofs/TR06/GraphQuasiFiniteCotangent.lean": [
+  "4b20d9de74b6cb928f2acae9200053dce0e8fd6c8df93bb0b8ce46cbc5b2771b",
+  "768aa29d7a65b5d802c18f9562fd75a88c8627b51e51e8200e08ad1deb5dcc76",
+  []
+ ],
+ "NLA/Proofs/TR06/HomogeneousGaussian.lean": [
+  "76e16a0157420f5d60d896076e7875719f9144e4f04cb05a07823306211d15c9",
+  "1cd58ca04f20d951602e68e032fdae37c5e936babd1144b9a4add29b041de0dd",
+  []
+ ],
+ "NLA/Proofs/TR06/HomogeneousGaussianAnnuli.lean": [
+  "74b93c189f78f16bb36c9bc31976fd1bb11b82ea2c6a3b6cd694e1c28e51758d",
+  "772a0788d75816c7c8ec0b80b6fa25b450b3ff6136411df8b7da9e8b3fa84bdf",
+  []
+ ],
+ "NLA/Proofs/TR06/HomogeneousGaussianMean.lean": [
+  "f762fb4d19618622d7ee470a69af92366e9b1bbcc502f114231c3a4c208e658e",
+  "b5df50f867b1501f99d21afcd400fc9f9306f50fc62a9f55a79fdf51c2f1487a",
+  []
+ ],
+ "NLA/Proofs/TR06/HomogeneousGaussianScaling.lean": [
+  "89a8ccf123dcb0050b080356499ad3df03d06ab4bbb01b64a1ab9b61cb7a65c5",
+  "2e6728781c2ed3319f24d2417c7ef963dea562df18a53bd6b7a2dfd4a5a79227",
+  []
+ ],
+ "NLA/Proofs/TR06/HomogeneousGaussianSeries.lean": [
+  "d825e4a2603c53275d92a48d86e04b3c1eb88e0c7251b682e1841056115eda25",
+  "5e5cad1f5c6addfe062b78ff3f04d70b07873f19ee799986719a0ce5a5d03773",
+  []
+ ],
+ "NLA/Proofs/TR06/LocalizedCharacterRelations.lean": [
+  "874357a4437d09a93787226f84f14a9170ce21a57cd10f1c47794d123d2019f3",
+  "c0201b5b12d0cfc450f29d36d56276698abb232158616ebd82d565a30237b602",
+  []
+ ],
+ "NLA/Proofs/TR06/ModelAngular.lean": [
+  "9e8b0d0b6a1327248414ea67869a7405e065f19703f98a651bad11676dfb8408",
+  "d50bcadfb53c35f5f9317c7e67bae032469674c62f5fc51d9a228b07004f377c",
+  []
+ ],
+ "NLA/Proofs/TR06/ModelChartDerivative.lean": [
+  "5b2f540b0f75d93e0b54866e73133323e7459b570e6c34444738088d40a9b21c",
+  "bcc6715a003b9ffc8d9ed8e17a5b9d20fd1e778e65b4091c0a377e9591c9b417",
+  []
+ ],
+ "NLA/Proofs/TR06/ModelCone.lean": [
+  "143425ad51212842cd53096f1a0f91edd185718c6045112866eb42fc7e4bcabe",
+  "5fad63048733c0d013d7abd47dc2e2905d5a2d20015a87e91b9b61953d95df81",
+  []
+ ],
+ "NLA/Proofs/TR06/ModelGaussian.lean": [
+  "c6c10acf64750df05b2fde609a9d80c2d5bdbfd364a2adf7daede8ed624a83b7",
+  "75710e711436f1194546bbceed38666aa86d8e2301f9ce2fb967c1aba8b00913",
+  []
+ ],
+ "NLA/Proofs/TR06/ModelMeasure.lean": [
+  "61383f828de9ab09c1d15b3b6c89d1eefe7a1537579136948e1d1e74271ad027",
+  "24de8c64f04b16d635f6a89c7dfa4d7c434a72c3306c55f5d73a6a40f9415570",
+  []
+ ],
+ "NLA/Proofs/TR06/ModelMeasureRestoration.lean": [
+  "c06519c2f15a764d830b23a3e4817b2e9641f2cc3c82664ad174222faee15e3d",
+  "07fbff2b29650c62aa5779a1d1f962d67022647a92005b11e92643abff233d36",
+  []
+ ],
+ "NLA/Proofs/TR06/ModelNormalization.lean": [
+  "42f5ba292ba389783ab60543bd1390f9d0eaad49b936e63b36c4d72a074a9e2d",
+  "ae3c0ac9b8453ae48f2222c74220412eaa30973f4d9fdcf4e4f0a59fdfac6823",
+  []
+ ],
+ "NLA/Proofs/TR06/ModelOuterDerivative.lean": [
+  "24d2ce6dfbb861084c148a5708ca5cef709d33b943a274ef12d10a966da95807",
+  "b824383201327ebac4e4197734816bd4838c90cf8198f72f99f7f6f65112d136",
+  []
+ ],
+ "NLA/Proofs/TR06/ModelRegularity.lean": [
+  "2871e387b5558722af1493c3518498397668497eab545ec2d6afd93d028c315d",
+  "4335e8672b11b8d4e2f3addc0afdeabb4699ee7c4a051ee5f3a81c243fee7c1b",
+  []
+ ],
+ "NLA/Proofs/TR06/ModelSemantics.lean": [
+  "032a4f7de4d8987b41aab4c99348c7f0d087e5f395434cfa5c4453319ccd721e",
+  "c9e984c53825eb8be8a3d044482e6955dce37d8ec0008d43a92dcef5012817af",
+  []
+ ],
+ "NLA/Proofs/TR06/ModelTangent.lean": [
+  "83d977b6f1efccd59e7d6cb253d783c3ecee00798da1f0f7ae9ea2ef98b20f95",
+  "94899d88e5ac3334ff40ea6e740457854aa2c1279b95f6d91f22c061d0b1f442",
+  []
+ ],
+ "NLA/Proofs/TR06/ModelTupleNormalization.lean": [
+  "bd9ab45451f065b24208a08db7a6dd34cd9b27fc2236f42b546db35c81f3d2fa",
+  "5e090f01ae68723cfd3392cd8828fb23ee55d3bce8b9041535af528ce487da98",
+  []
+ ],
+ "NLA/Proofs/TR06/MonicCoefficientFamily.lean": [
+  "2c00c1b002f86f27ad80079fd98bf44dde481f3e4d71e7d5a3a5687b71f6cc4d",
+  "bacdc0d413cf78232c6020e6171382e8c22252b134a384d1c405a6df7d81edf5",
+  []
+ ],
+ "NLA/Proofs/TR06/NormalizedGraphAlgebra.lean": [
+  "d73dd92ec0ce53704f79225df1dedeceea940b2d6db8c916cea2e608ebf06148",
+  "df31f6de557d0cd63d93b1a6a22d2da7386a798274d4341d9fe09394524f4973",
+  []
+ ],
+ "NLA/Proofs/TR06/NormalizedGraphArea.lean": [
+  "17b0e5cbdfbfb25598330581f35ccc92fd55965753e422a2c975e3f0736354e0",
+  "8387de43462b140b9bfe8698b0b06f126a60eb868a2e708dc65548f02b41247b",
+  []
+ ],
+ "NLA/Proofs/TR06/NormalizedGraphAreaJacobian.lean": [
+  "d3f798535485d5bc3f7c1ffbff1b4fde06acf7167c4eca946a24009c00d699ee",
+  "a9322de787e9832f36e7989c543d517c10468739dffb018c5e72e45b56130c9b",
+  [
+   [
+    14,
+    14,
+    "private theorem aux_paired_derivative {E F G : Type*}\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [NormedAddCommGroup F] [InnerProductSpace ℝ F]\n    [NormedAddCommGroup G] [InnerProductSpace ℝ G]\n    {f : E → F} {g : E → G} {x : E}\n    (hf : DifferentiableAt ℝ f x) (hg : DifferentiableAt ℝ g x) :\n    fderiv ℝ (fun y => WithLp.toLp 2 (f y,g y)) x =\n      pairedL2Map (fderiv ℝ f x) (fderiv ℝ g x) :=\n  ((WithLp.prodContinuousLinearEquiv 2 ℝ F G).symm.hasFDerivAt.comp x\n    (hf.hasFDerivAt.prodMk hg.hasFDerivAt)).fderiv\n\n"
+   ],
+   [
+    26,
+    34,
+    "  exact aux_paired_derivative hinput houtput\n"
+   ]
+  ]
+ ],
+ "NLA/Proofs/TR06/NormalizedGraphAreaPartition.lean": [
+  "32b149e2d652a01fffdab300cdee9a25658606d8d8cb52e715a787a6881e87e9",
+  "6e901e3d004db37c70c92e71a9a68cfc4a736d6b6b23583627bdfcf9b1d61569",
+  []
+ ],
+ "NLA/Proofs/TR06/NormalizedGraphAreaPiece.lean": [
+  "ee4bf7201022bf5e41ee7d370782cccece828412f72d942f5c228ebb91a83b8b",
+  "04d32a613831fab3d4f82f7c77c3a68af67fdc71754e910f217512c284c4ff08",
+  []
+ ],
+ "NLA/Proofs/TR06/NormalizedGraphAreaVolume.lean": [
+  "2f04bb30034dedebb43c351d55b609b05d65361a85214b875b3e59c16e4149b1",
+  "a282fe2c7a5d551764d6254a6c41e6af0246a611ca3a2d64b425b989666df156",
+  []
+ ],
+ "NLA/Proofs/TR06/NormalizedGraphAreaWeighted.lean": [
+  "65865b02ff1fa6c1e75495b5ff52e47917c4fffbfd939770748a3b8459a72c09",
+  "467cf827f9d027b1705d71906855102ba18fe7a71521a0272d314e4366ed0813",
+  []
+ ],
+ "NLA/Proofs/TR06/NormalizedGraphBounded.lean": [
+  "00f48bd57b475a453d62dcb5142211c5cc2ab44706b23c34103d2ffec5fec4fa",
+  "efc351315f828c279718e101e6871db39b12c882b91a63bb7876bffc270a4ede",
+  []
+ ],
+ "NLA/Proofs/TR06/NormalizedGraphCharts.lean": [
+  "9d60fd0251a3e25041225f8f6a4329e08d50bf0d9fcced6f83e4939fe6603c8d",
+  "8c6aaecccbfc91d2a5444723084101a657bb936f8b1bbfa29615d9419c89187a",
+  [
+   [
+    5,
+    5,
+    "set_option maxHeartbeats 720000\nset_option synthInstance.maxHeartbeats 120000\n"
+   ],
+   [
+    11,
+    11,
+    "\nprivate theorem aux_chain {E F G : Type*}\n    [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [NormedAddCommGroup F] [NormedSpace ℝ F]\n    [NormedAddCommGroup G] [NormedSpace ℝ G]\n    (L : F →L[ℝ] G) {f : E → F} {x : E} (h : DifferentiableAt ℝ f x) :\n    fderiv ℝ (fun y => L (f y)) x = L.comp (fderiv ℝ f x) :=\n  (L.hasFDerivAt.comp x h.hasFDerivAt).fderiv\n"
+   ],
+   [
+    33,
+    34,
+    "    ((isOpen_lt (continuous_const (y := (1/2 : ℝ))) continuous_norm).inter (isOpen_lt continuous_norm (continuous_const (y := (3 : ℝ)))))\n"
+   ],
+   [
+    134,
+    135,
+    "  have hchain := aux_chain (inputProjection (d := d) (n := n) (r := r)) hdiff\n"
+   ]
+  ]
+ ],
+ "NLA/Proofs/TR06/NormalizedGraphChartsBasic.lean": [
+  "199cf6d4753ff2486f413caca2a5200ae947eb661cadaf5679cca292ae382f1f",
+  "d6919028d81b9c54909a3506706927b6ea2410a3a506b45e965b540e77c449ef",
+  []
+ ],
+ "NLA/Proofs/TR06/NormalizedGraphChartsRadial.lean": [
+  "f9c897eefad4e07765d9dcdc832cd12866847822e976c4428fd4a4d4c63d3f5b",
+  "527aa2c45f2cc19df613ccf5d876f38b8bc747cbd157b7819860c3a99e75df5b",
+  []
+ ],
+ "NLA/Proofs/TR06/NormalizedGraphChartsSeparation.lean": [
+  "d0281a1fc4d2040495e84d7d3d8b073a9b35739dc0509dbcea55cde5201b34f4",
+  "ed3b69b221533af9e06bf8bb5d86b8470b41ee1ecfacc6caed22107333718132",
+  []
+ ],
+ "NLA/Proofs/TR06/NormalizedGraphDefinitions.lean": [
+  "8ec8da1a0e64535047d0121942ab83820371a8114efe7e9f814001080a107bc6",
+  "8ec8da1a0e64535047d0121942ab83820371a8114efe7e9f814001080a107bc6",
+  []
+ ],
+ "NLA/Proofs/TR06/NormalizedGraphEuclidean.lean": [
+  "359a384a13fecdb93784e1b34fb49879782cd93125dd28e74795162733a41d4f",
+  "e6c2fa9a28fecdf90e8246b4e2ac1bb80f3ee903cc4200df52876828dbb7732d",
+  [
+   [
+    6,
+    6,
+    "private theorem aux_chain {E F G : Type*}\n    [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [NormedAddCommGroup F] [NormedSpace ℝ F]\n    [NormedAddCommGroup G] [NormedSpace ℝ G]\n    (L : F →L[ℝ] G) {f : E → F} {x : E} (h : DifferentiableAt ℝ f x) :\n    fderiv ℝ (fun y => L (f y)) x = L.comp (fderiv ℝ f x) :=\n  (L.hasFDerivAt.comp x h.hasFDerivAt).fderiv\n\n\n"
+   ],
+   [
+    50,
+    52,
+    "    have hchain := aux_chain (graphEuclideanEquiv d n r).toContinuousLinearEquiv.toContinuousLinearMap hdif\n"
+   ]
+  ]
+ ],
+ "NLA/Proofs/TR06/NormalizedGraphFiniteFibers.lean": [
+  "8aa79dd58fd71e06321bb0130b5c30088c5f21c303aed2a0f64e0b64001008b0",
+  "f253afd0b4c9be10cef15cfd480f5518065f258d77fa77feda6ed71080adaf5b",
+  []
+ ],
+ "NLA/Proofs/TR06/NormalizedGraphFiniteVolume.lean": [
+  "72e3f7921a8790324a88c7761f1d7793e4376af912c40b77e319ae1a0d1289e2",
+  "7f121d5add13f1a2201a379df64a4de553959c33de6458751de289de61de0301",
+  []
+ ],
+ "NLA/Proofs/TR06/NormalizedGraphParameter.lean": [
+  "b4ba1753db665fae0d14f7ea2bf0df5fcd0a1a2ec768c9caaea2289d4e2cd1db",
+  "21094379c351883b85a591bc95889b6ff738d2f1209d330c83efc4896905597d",
+  []
+ ],
+ "NLA/Proofs/TR06/NormalizedGraphQuasiFiniteControlled.lean": [
+  "2e83bc87782fd5354d128fb81febb9d5d24cbedd7d37628138d26a86bfe099ed",
+  "3f636fb57a52fed1d14756554d0bef49aaa23af286b1892b72cfca5f5e9a3576",
+  [
+   [
+    12,
+    12,
+    "private theorem aux_chain {E F G : Type*}\n    [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [NormedAddCommGroup F] [NormedSpace ℝ F]\n    [NormedAddCommGroup G] [NormedSpace ℝ G]\n    (L : F →L[ℝ] G) {f : E → F} {x : E} (h : DifferentiableAt ℝ f x) :\n    fderiv ℝ (fun y => L (f y)) x = L.comp (fderiv ℝ f x) :=\n  (L.hasFDerivAt.comp x h.hasFDerivAt).fderiv\n\nprivate theorem aux_after {E F G : Type*}\n    [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [NormedAddCommGroup F] [NormedSpace ℝ F]\n    [NormedAddCommGroup G] [NormedSpace ℝ G]\n    (L : F →L[ℝ] G) {f : E → F} {x : E} (h : DifferentiableAt ℝ f x) :\n    DifferentiableAt ℝ (fun y => L (f y)) x :=\n  L.differentiableAt.comp x h\n\n"
+   ],
+   [
+    28,
+    29,
+    "    aux_after (graphEuclideanEquiv d n r).toContinuousLinearEquiv.toContinuousLinearMap hsm\n"
+   ],
+   [
+    30,
+    32,
+    "    have hchain := aux_chain (graphEuclideanEquiv d n r).toContinuousLinearEquiv.toContinuousLinearMap hsm\n"
+   ]
+  ]
+ ],
+ "NLA/Proofs/TR06/NormalizedGraphQuasiFiniteRows.lean": [
+  "0d4d5c3e0709b06d17e4e8f44a4b9c93cd320791d1b94a44f69f51c4e9fc98ce",
+  "4f66bc3e992f3af5e98b1cf86f8f5a992e1907017724a1ee0d2ca891a43c3f96",
+  [
+   [
+    6,
+    6,
+    "set_option maxHeartbeats 1200000\nset_option synthInstance.maxHeartbeats 160000\n"
+   ],
+   [
+    24,
+    24,
+    "private theorem aux_after {E F G : Type*}\n    [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [NormedAddCommGroup F] [NormedSpace ℝ F]\n    [NormedAddCommGroup G] [NormedSpace ℝ G]\n    (L : F →L[ℝ] G) {f : E → F} {x : E} (h : DifferentiableAt ℝ f x) :\n    DifferentiableAt ℝ (fun y => L (f y)) x :=\n  L.differentiableAt.comp x h\n\n"
+   ],
+   [
+    40,
+    41,
+    "      (aux_after (graphEuclideanEquiv d n r).toContinuousLinearEquiv.toContinuousLinearMap hbranch)\n"
+   ]
+  ]
+ ],
+ "NLA/Proofs/TR06/NormalizedGraphRows.lean": [
+  "dd6fd668d4727adeb2ac202227c8e3b9c26b1bbb9b19d5e76d5d0db781a8d0b9",
+  "a62e76e5d1f5a1c153872a779f8bd60907e4240512e92ed5c6eb29b916e9df20",
+  []
+ ],
+ "NLA/Proofs/TR06/RealAdditionProperness.lean": [
+  "8fc3e57704e1797cb0e42cc195be9e082f57c9cdf5c38d83e3d84bf5987fb8b0",
+  "80f1f1dedb3b9a15f914ff25c60c1d175e0dc903f8d8a033ab0d3c08d9c6418c",
+  [
+   [
+    8,
+    8,
+    "local instance pinnedCMRealAdditionProperness {d : ℕ} {n : Fin d → ℕ} {r : ℕ} :\n    CommMonoid (NLA.TR06.Proposed.AdditionImage d n r) :=\n  (NLA.TR06.Proposed.additionAlgebraHom d n r).range.toCommRing.toCommMonoid\n\n"
+   ]
+  ]
+ ],
+ "NLA/Proofs/TR06/RetainedBoundaryLocus.lean": [
+  "5dc8a5ba2a4174d99e802b2ed973b975e28c37870d9518bd599d69fc45bd00bf",
+  "25c76f26544e302c6341de227850829ac431f8a285e6d9d8ce508281086be8b6",
+  []
+ ],
+ "NLA/Proofs/TR06/RetainedBoundaryMean.lean": [
+  "6c72f03e34e73a217ace09895fdd53fbd8724ba4e6ad6a708cf4f411bb771e80",
+  "1f1429ec7541ae64c4c263de61fb2954d4b17ac0a6fb395eaa7caac6ee91a02c",
+  []
+ ],
+ "NLA/Proofs/TR06/UnramifiedDifferentialAlgebra.lean": [
+  "1ecb84f3f472b58789cfa22b62671d3c8676bca1c4912ca61c02bae25e68fdb2",
+  "49a60d77f1fa5c5a75a4e9e20acf7c197ea98083544cc5cd181d963591a55c25",
+  [
+   [
+    67,
+    68,
+    "    apply AlgHom.toRingHom_injective\n"
+   ]
+  ]
+ ],
+ "NLA/Proofs/TR06/UnramifiedDifferentialCoordinates.lean": [
+  "e8f5489c8266cc7b58ed581b3e813e1a719b57b6afb3e503e023814253663155",
+  "ca1fff85cc82f719af5bdb037a628de4afe7a917084f8256f5aaa1ad0928b38a",
+  []
+ ],
+ "NLA/Proofs/TR06/UnramifiedDifferentialGoodLocus.lean": [
+  "eb4b0162d636a84ea3b49899d01b2a9bcfa2ec398ee14fa71a8d17089b60da14",
+  "709350b02b288f7ab98b071573cbc2f2685d08eca1544c57e708758ef0e36d97",
+  [
+   [
+    10,
+    10,
+    "set_option maxHeartbeats 900000\nset_option synthInstance.maxHeartbeats 120000\n"
+   ],
+   [
+    12,
+    12,
+    "local instance pinnedCMUnramifiedDifferentialGoodLocus {d : ℕ} {n : Fin d → ℕ} {r : ℕ} :\n    CommMonoid (NLA.TR06.Proposed.AdditionImage d n r) :=\n  (NLA.TR06.Proposed.additionAlgebraHom d n r).range.toCommRing.toCommMonoid\n\n"
+   ]
+  ]
+ ],
+ "NLA/Proofs/TR06/UnramifiedDifferentialJet.lean": [
+  "3a8cd24545e245e6fc6f06aad2261e74b82ff0f6869387eb3fc41a3d494b6399",
+  "76468fa57579dc0a5c577e9d9391339a9255d23acef33b5a27cc6b2d471b578c",
+  [
+   [
+    7,
+    7,
+    "set_option maxHeartbeats 2400000\nset_option synthInstance.maxHeartbeats 160000\n"
+   ],
+   [
+    71,
+    72,
+    "  have hs := hf.comp_hasDerivAt (0 : ℂ) hl\n"
+   ],
+   [
+    74,
+    75,
+    "  have hq := (PiLp.proj (𝕜 := ℂ) (p := 2) (β := fun _ : TensorIndex d n => ℂ) q).hasFDerivAt.comp_hasDerivAt (0 : ℂ) hs\n"
+   ]
+  ]
+ ],
+ "NLA/Proofs/TR06/UnramifiedDifferentialReal.lean": [
+  "7f727d6887eef2b702703346cc6c1b839e05e952f991fcf2d2b18497316b9c3f",
+  "9ba78a67f0baff8022654dfa53bb3762ec09875a982537ce57c2ce0f559e59ad",
+  [
+   [
+    10,
+    10,
+    "set_option maxHeartbeats 1800000\nset_option synthInstance.maxHeartbeats 160000\n"
+   ],
+   [
+    13,
+    13,
+    "local instance pinnedCMUnramifiedDifferentialReal {d : ℕ} {n : Fin d → ℕ} {r : ℕ} :\n    CommMonoid (NLA.TR06.Proposed.AdditionImage d n r) :=\n  (NLA.TR06.Proposed.additionAlgebraHom d n r).range.toCommRing.toCommMonoid\n\n"
+   ]
+  ]
+ ],
+ "NLA/Proofs/TR06/UnramifiedDifferentialRealJet.lean": [
+  "3f69735b4c4fa3d4277902f1be1bef8a1782c9c754fb92806105989835244b7d",
+  "d73eec144451c3e184fb407e7441d9f0acc2cb53874c57550468d60d9f57dd6c",
+  [
+   [
+    8,
+    8,
+    "set_option maxHeartbeats 900000\nset_option synthInstance.maxHeartbeats 120000\n"
+   ],
+   [
+    51,
+    52,
+    "  have hs := hf.comp_hasDerivAt (0 : ℝ) hl\n"
+   ],
+   [
+    54,
+    55,
+    "  have hq := (PiLp.proj (𝕜 := ℝ) (p := 2) (β := fun _ : TensorIndex d n => ℝ) q).hasFDerivAt.comp_hasDerivAt (0 : ℝ) hs\n"
+   ]
+  ]
+ ],
+ "NLA/Statements/Infrastructure.lean": [
+  "8e019f11ea18ec66b50563648c39af76e41881912a3fb5f56002adf1850fcc37",
+  "8e019f11ea18ec66b50563648c39af76e41881912a3fb5f56002adf1850fcc37",
+  []
+ ],
+ "NLA/Statements/TR06.lean": [
+  "9e4a03e91c3b095ba9c47e6532e95a51ce012db55ab0b4d8621e7c13a50e0034",
+  "7663e72b30d43c026693d7a167ebb59f60627d0121bc340de77cc207238df34e",
+  [
+   [
+    0,
+    1,
+    "import NLA.TR06.Definitions\nimport Mathlib.Analysis.SpecialFunctions.Exp\nimport Mathlib.Tactic\n"
+   ]
+  ]
+ ],
+ "NLA/TR06/AdditionLocalization.lean": [
+  "cdc5f6b1ba6536bc6e0dda6eed0d68e2bdd5de32536f8d3d2207616da620d0bd",
+  "b85530e2ce020f9f3bdc6a14da4def12091f71fb6791a2d70b9778a67db38527",
+  []
+ ],
+ "NLA/TR06/AdditionLocalizationDefinitions.lean": [
+  "6de5a4f5d5a0b6198c53f2833bcb722ebd927d29474c5ebd6691abf18e9507fa",
+  "6de5a4f5d5a0b6198c53f2833bcb722ebd927d29474c5ebd6691abf18e9507fa",
+  []
+ ],
+ "NLA/TR06/AdditionNoEscape.lean": [
+  "8315cc9532e99a9d25e27ea7dd04964a9e06ecb79063b22acba32d9ffeb891a1",
+  "4e45631ec10bddd30e81a1b08d2be8986c7883682c1f7e463ac4d10bfff33877",
+  []
+ ],
+ "NLA/TR06/AdditionOpen.lean": [
+  "46c3cae15976bcb4f526b8570a5a3addb5c9210917fd006c778b6dcd27b3ab32",
+  "7037e51e4cae963b3433a6b6b0cd9270843cba3d16df1c6f19401a30ecc67390",
+  []
+ ],
+ "NLA/TR06/AlgebraFiber.lean": [
+  "a8cc251e23993c897b8a7d936334b55afac4a66d22393b9148af7a0c4fae9122",
+  "c0b13c3effe9a399d2cf384cfdc91411caef3817e8f7defd227ff8cf024df579",
+  []
+ ],
+ "NLA/TR06/AngularMeasurability.lean": [
+  "a93ab24637efeb22108f9fdd05732d1e0371e1184ade76590f9f21e4718a41d9",
+  "84b95d478462f11b01b3bd109f3850230a55da0b9b75210a6b341c55d28c1277",
+  []
+ ],
+ "NLA/TR06/Area.lean": [
+  "7c5ceb92698488553164d58ad0d2febb0f8b1b86c6c933a14c0f1d7fe2c74516",
+  "e092bdd7a4e83cc558cab6f1affbd2a912d3f6311b7d1584de311711a3904dde",
+  []
+ ],
+ "NLA/TR06/ClosedCone.lean": [
+  "93d73cb7925cc1a1a66624ad59d28ba185e9b968c42766086cf5fb9de24806b7",
+  "12aea0d9639467a8c9b82a34a3701c2b857a803efe11dd646c147f545ce4545f",
+  []
+ ],
+ "NLA/TR06/ClosedFibers.lean": [
+  "d811691726c5f8851b9a8d3ff8016cbba5794ac5e1e90b2d7e80507489383663",
+  "5532c9a09028f01c46be7fa3f664d46df2e27234479033a40023ddab4d15cb99",
+  []
+ ],
+ "NLA/TR06/Complexification.lean": [
+  "450fab69ba73e4dbfa5b1ec9667d76cf1ebf1670caa1ec9e6edaec5d43a8c164",
+  "300c3ab91f19ecd71cabccbd895a98262ee70f0579131104a6e40f04623bddd3",
+  []
+ ],
+ "NLA/TR06/Definitions.lean": [
+  "e5fe5314f4c17df41b5bec54f2c407b2d1eba8ba59be5d85525de13e262f8898",
+  "e5fe5314f4c17df41b5bec54f2c407b2d1eba8ba59be5d85525de13e262f8898",
+  []
+ ],
+ "NLA/TR06/Density.lean": [
+  "422a5b4b0e3d887eaa3a0f7f2be4340b6ce7f4e8a68922ab47be6e350bd5c460",
+  "9c65be3432d4d20922f4f0bc68376afbc75f54f4cf659dac4b0957823b9e77c8",
+  []
+ ],
+ "NLA/TR06/FiniteCharacterFiber.lean": [
+  "704c590297c82d6bfa71e4a653aebcf1a8c67ca0ae958ed4353d7a70635a7f4d",
+  "b390b0a3986a97238e8d111e3e8c1890544552a0176e8b613e406be60c9e202c",
+  []
+ ],
+ "NLA/TR06/FiniteCharacterFiberDefinitions.lean": [
+  "b67e6771906fcd9baf8b0fdbadf79782ab09173931397808b6ba86c733de5410",
+  "d37af2d4d16b77628a9018e1d1536ed9fa1bd80c1bcc11442e53bfc6edf1fe39",
+  []
+ ],
+ "NLA/TR06/FiniteCharacters.lean": [
+  "a49619e948848c7dbd9a8dd698e9ee0a0afe33e9e44ea7d801ca70c12438c0d4",
+  "c1ad5edc379171a78efbf3684eefaf8d79c4e9ce02a72733f8457a40867281ad",
+  []
+ ],
+ "NLA/TR06/FiniteCharactersDefinitions.lean": [
+  "b9499d16fae846b19fc71d3da224f5eae60cd904cc04e921a5eb9d1dd2ca2a1b",
+  "b9499d16fae846b19fc71d3da224f5eae60cd904cc04e921a5eb9d1dd2ca2a1b",
+  []
+ ],
+ "NLA/TR06/FiniteFiberExactness.lean": [
+  "eeae8de29b1390c7ee63f9b43913a3e489bd3934ceeeb0cb78deb6ce9f834a9a",
+  "7e46c9711a105606bc9bc3811d9ed6b4471c5a25af571bb43677c3490e051e46",
+  []
+ ],
+ "NLA/TR06/FiniteFiberExactnessBoundary.lean": [
+  "96b4045af8b02e01d235849609f523437ee84f30cfb0e2dc5f6614b2b5babc51",
+  "96b4045af8b02e01d235849609f523437ee84f30cfb0e2dc5f6614b2b5babc51",
+  []
+ ],
+ "NLA/TR06/FiniteVolume.lean": [
+  "bbfa07bf3d01bb9d724dd1640f85c2d619c25df2a8f74d9595d06231826b924d",
+  "4c0550246f1b1a402c0f60e0eda0d7dc53252f55e6d89c6cbfad61912bd33659",
+  []
+ ],
+ "NLA/TR06/Generic.lean": [
+  "692c0409eae986845fbab4b033c130c6784fddb5a41f7aae120874e2fb4261b9",
+  "71b30183219b8deb66846c7fcc87a77e9eec121b109d90926e000e8fa5b316d3",
+  []
+ ],
+ "NLA/TR06/GenericFiniteLocalization.lean": [
+  "cba7e0fff9fc38daa33d225ccecadec3859690125308b8ba1f553acd3f34a8bc",
+  "ae7d4756623bc86b7b98a3c7edb43ad24eac8ec3106d51e974991bdc94736c14",
+  []
+ ],
+ "NLA/TR06/GenericFiniteLocalizationDefinitions.lean": [
+  "5378e0471acee8034e93d21b56482d093eb0de2c0f470781ee6c5c102a6c59be",
+  "beb43d1ee343e7ff2ccf616f178b09c1aaf7dab8d1e45a8cab6637606e5d79cd",
+  []
+ ],
+ "NLA/TR06/GenericUnramified.lean": [
+  "3a696638c3fc0ab4216f4114712308485143137a5c2fef3011da7e52bd792dbf",
+  "8f3538bca065e397358ed3f00efc85a7c3627fd00a7f468e9057f7bd3fe81241",
+  []
+ ],
+ "NLA/TR06/GenericUnramifiedDefinitions.lean": [
+  "ff8317d3fcb8ec4c29a5be165f02bd8dd3c8fc794133f90dca6e8ec4888de97f",
+  "37f4a159317c1e69a847fe591ec3b24990ead85ec36e1c67af2e1d7ac99d7764",
+  []
+ ],
+ "NLA/TR06/GraphJacobian.lean": [
+  "c1d34a779cbd1d99987cdcf28090298c7e2745745a32be12b2787f1d02f6173c",
+  "d46f442282cbb106e7baad7cacd572a5b4f01b9624435b199b2941b84ea97536",
+  [
+   [
+    82,
+    83,
+    "      Finset.prod_le_prod_of_subset_of_one_le₀ (Finset.subset_univ {i})\n"
+   ]
+  ]
+ ],
+ "NLA/TR06/Homogeneity.lean": [
+  "689a6a46677c322b0070426f07a66c651ac55154927c9a6080f46d27ddd23ff1",
+  "329976ebf4dd55573b152fa1810bafdef53a174425994e8008a1a935e19c7f5f",
+  []
+ ],
+ "NLA/TR06/ImmersionPatch.lean": [
+  "db80fa4f6e5d3360a595ecc48b8cb0bf946589a162df61f7ff87c68b387ea887",
+  "70ae7b2a24ed2821125a8a732aab88956b5cd980fb00036b5774e7332b4e4d37",
+  []
+ ],
+ "NLA/TR06/LinearNorm.lean": [
+  "9d876d5d9c96fbbe2ca224a90f976a65a6274bd876cb1d005fd22cc79bebde48",
+  "af79460d39a9e231321c48129551164fd3f87089b8099fe32d5490abcce6fd0a",
+  []
+ ],
+ "NLA/TR06/LocalVolume.lean": [
+  "420610ff5afe6dbee87163a57fff594a21c96f41db7a6c552b1b6140a635d8fd",
+  "48d6367fa902444f8bf552fbc6d44c3c1633f891585340f492a277756d9aa815",
+  []
+ ],
+ "NLA/TR06/LocusMeasurability.lean": [
+  "f58190fde65b4c1e0d5465e75e86c23c34b8ccc6f46c972f2bba7391fe95b034",
+  "1434ea5faefa37b028c08e90416b4549cb57e2d1974fd6ec5edb6e26e12421d6",
+  []
+ ],
+ "NLA/TR06/Measurability.lean": [
+  "f190029361743ded166300e47794424956bd55542aab744c50bc4ccd1b51a2a6",
+  "b20cdb2ddeb79a8e383e4656ed6fec945d0fe315b0d32e523dbd887d5d2ce1c8",
+  []
+ ],
+ "NLA/TR06/MetricSlope.lean": [
+  "5d144c6001b88851d3915ed581ed3d7b5ca50c6b3526f54db0b81a47272791a6",
+  "616360a8bbcd654846d8bbea237cb6f1d99d473f3281f225efd5f38369066cac",
+  []
+ ],
+ "NLA/TR06/NormDet.lean": [
+  "011d8e3aad6fc3fb3ba7e0c61441c7b0dc18e7a14380b6fa4e9a872e99b1be2a",
+  "56143008253725f91a6b12d45613adfaafb21512fa87bfe6ee60b5c466d10c94",
+  []
+ ],
+ "NLA/TR06/NullImage.lean": [
+  "e35fd011d6e56bed64b472ce1240f3db38743a241f2e27d8e4c4befa66b96265",
+  "1519de73c03f13c1977952283e03c15b035d22fd2c7fdc18fb8aaefdf6c382d1",
+  []
+ ],
+ "NLA/TR06/PivotChart.lean": [
+  "43cbbcdb24ad6bf2d7dbbff062b420e5153a9eb4cbda2416af4dea4ec9f2b92e",
+  "998aff441fc6d2604d1be5c4747e9c7bad4d87456b0240449a1d4a3a3d2dc240",
+  []
+ ],
+ "NLA/TR06/PolynomialNull.lean": [
+  "7dd68dd61f60bafea549cee25cb39bcd3595f70f327f01d8fc13801d406dc56f",
+  "b284cffce2a81170718f126e125dd6e94351767e685b18836ea03ccdbf6baba0",
+  [
+   [
+    52,
+    53,
+    "    have hc : p.coeff 0 ≠ 0 := by\n"
+   ]
+  ]
+ ],
+ "NLA/TR06/ProjectionAtlas.lean": [
+  "0ba7af681082fb8ed6617865db33246490fb8ab9c932915d4f5786ffac7fc5a9",
+  "a894b4ba2dc9135cdc07af2af18d93cd5000b2f4d69a11e956cd8d1a0c44ab98",
+  []
+ ],
+ "NLA/TR06/ProjectionAtlasDefinitions.lean": [
+  "481f8b0d1ee4b287c211f40732426ae02aade21c6c45cdcf8b0f530c7763607c",
+  "9df4649e8d364aa055c0596f6834e5f26e342daa7de395213d703bc16513c02e",
+  []
+ ],
+ "NLA/TR06/ProjectionCompact.lean": [
+  "734f393a019910ae16ef118eb5b0210e5318033dfaf51d01eddd621734c9c5dc",
+  "7dc2776002980b45568bea1bd4642bf8c4c1d04528a66aa8e1401018dc6a306f",
+  []
+ ],
+ "NLA/TR06/ProjectionLinear.lean": [
+  "1ae22bcc80dece8bdf062271f0aa069f317b968867e4401b8905eddae73ab1c3",
+  "22e2a110a40c3f6d96a8d6dad489baf6599611c2d9489c3580ac72c819e7de01",
+  [
+   [
+    10,
+    10,
+    "set_option maxHeartbeats 2400000\n"
+   ],
+   [
+    25,
+    27,
+    "    rw [A.finrank_span_range_row, ← A.finrank_range_mulVecLin]\n    exact LinearMap.finrank_range_of_inj (f := A.mulVecLin) hA\n"
+   ]
+  ]
+ ],
+ "NLA/TR06/ProjectionLocal.lean": [
+  "6d49880d1d4cb0e780bd20ba044a2f9aa8b855fef7f3c3df158543c1c2d0fa2d",
+  "897f30c4ff7e6ec184897e2e9532055afc3f859290c48ed849762d9f85b8cca2",
+  [
+   [
+    56,
+    57,
+    "    (hcsmooth.contDiffAt (c.open_source.mem_nhds hu)).hasStrictFDerivAt_fderiv one_ne_zero\n"
+   ]
+  ]
+ ],
+ "NLA/TR06/ProjectionTangent.lean": [
+  "a0011efb7391841bada86e76836b1996e4f57378b496cf748cf681efa2a10cdd",
+  "6e64256a96bd55ab2a366428eec44e63c752fcf336afaf1c9279f5f8c9839648",
+  []
+ ],
+ "NLA/TR06/QuasiFiniteCharacters.lean": [
+  "5883a702181173166ee476b9f0694e338003e858158ad8c5a00f674918a158f1",
+  "513a45b6ae021ce1afba9f4ea18562641bc6273c7a96abeaaae596f1c345438d",
+  []
+ ],
+ "NLA/TR06/QuasiFiniteCharactersDefinitions.lean": [
+  "90fbd3a5d72f961aa31b5e3198c851e3e81aa1034141bdfaca05ea49e995457a",
+  "a8cd73a1ca96471897fb8e79d71c7a6c3d914a516684d362d84d40ae87fa8456",
+  []
+ ],
+ "NLA/TR06/Radial.lean": [
+  "7d3a60f22f8e0ea6f7e51a0968503b2271a1578115d8d9fedb9d4ebb90c288ef",
+  "104e5a7ae2da602d1d3e80c4a69e6674ae654fbfacc7b66cbcb0f52cddc3412e",
+  []
+ ],
+ "NLA/TR06/Radius.lean": [
+  "b223f5ddd8530190164d8e14df7ec3f7304b31158265d41130b3e7631093462c",
+  "d8aa25c798ccb229569ed1e1b19251d3e67e993ae77637ef1b59029a4723d1b6",
+  [
+   [
+    36,
+    37,
+    "    exact ((A.toLinearMap.normDet_ne_zero_tfae).out 2 1).mp (LinearMap.ker_eq_bot.mpr hA)\n"
+   ]
+  ]
+ ],
+ "NLA/TR06/RankOneCharts.lean": [
+  "5f79efa56be8bc3d945773d30c847aebf607a702993ed69c5d12fa56259ba5e9",
+  "c732888c526aa0c26af86740987a9d95a87713cf63e3a6b9948ed1c6b28d225b",
+  [
+   [
+    177,
+    178,
+    "  apply continuous_finsetProd (f := fun j (p : PivotData q₀) => expandedPivotFactors q₀ p.2 j (q j)) Finset.univ\n"
+   ],
+   [
+    340,
+    341,
+    "    (contDiff_apply ℝ (fun _ : Fin r => Tensor ℝ d n) i).contDiffOn\n"
+   ]
+  ]
+ ],
+ "NLA/TR06/Rectangular.lean": [
+  "ddea787637f1fc440d0f15bd3ad2c3432c2dde7697dafd54c439773a529ab717",
+  "517469ccfc7862e49a07ce6c4f3a951a1fae45e44433b8360a28cdd8f306231b",
+  []
+ ],
+ "NLA/TR06/RegularChart.lean": [
+  "b425a6a64b9d6e52bc8272d02c8978fd1b6ff03f97683dc0dd91f810eba3710a",
+  "3de4ccdfcc3861171336c9f1e07ca5e40f04b19cd81cf69942d813ada58f1818",
+  []
+ ],
+ "NLA/TR06/RegularChartAudit.lean": [
+  "d14343e921cfa5fec300675d4177022782c15336920a8f06f2101ac66c318c66",
+  "2bab77a03a84356fc7f912a3f8abcf837f7f1b488c227c56d282049876e5a99e",
+  []
+ ],
+ "NLA/TR06/RegularChartDefinitions.lean": [
+  "c26acc35698f1178aafc068b9da7c8d25f28fba50eabd2d51714267ee4ad93b7",
+  "c26acc35698f1178aafc068b9da7c8d25f28fba50eabd2d51714267ee4ad93b7",
+  []
+ ],
+ "NLA/TR06/SegreAlgebra.lean": [
+  "d7703bcf20a263b6201c39af05587fe93d76a8cb0ec1d223402c9b2c2d9ed68f",
+  "ba7d34521d856c1a0a0d137fefdce83bbe22b1793f2107f8902ddd9aa73716c9",
+  []
+ ],
+ "NLA/TR06/SegreAlgebraDefinitions.lean": [
+  "a2e0c9330c241c2585344585a4ab8b9d92cc0c7b659d2cdeaca5a7e41b605ba6",
+  "a2e0c9330c241c2585344585a4ab8b9d92cc0c7b659d2cdeaca5a7e41b605ba6",
+  []
+ ],
+ "NLA/TR06/SegreBoundary.lean": [
+  "792666bb6115b2353738ec54b3a6577e580639945dcb28e4f3ee12443eadefe7",
+  "792666bb6115b2353738ec54b3a6577e580639945dcb28e4f3ee12443eadefe7",
+  []
+ ],
+ "NLA/TR06/SegreCoordinates.lean": [
+  "32a7e743d22711ac45d649b104faaf99417ac039389e8455049dc47e794ad04a",
+  "55c34e31d5f1e363278ec8878f7ff3bad5a907ac93507a4bb2ead4fef092e548",
+  []
+ ],
+ "NLA/TR06/SegreNonzero.lean": [
+  "b20f7cf0653882416e84c87b669766a66f2d89bc8fad585c6b5b7e8ccad83412",
+  "b969a511d1f61f748806bc9b1871964cda391ba67ef4d7b10b8dffc1aa66eb64",
+  []
+ ],
+ "NLA/TR06/SourceBridge.lean": [
+  "d280828bfa820e3c5e8908c9d2b6c67c6ceb710fe5a941f824690cea5fb291ff",
+  "49b46f91a2f81053aea126cd1cb26a63ab5df50b59e962495f9645c85df8e47f",
+  []
+ ],
+ "NLA/TR06/WeightedArea.lean": [
+  "0c99df40f565920ffd0d3d3f205f090c956e63001b95bd9a8c661ff0b7cfbde6",
+  "aa55f9ef3f41780afe8b34d38e87f5a4115b667d760a88849124ae2c7232955c",
+  []
+ ]
+}
