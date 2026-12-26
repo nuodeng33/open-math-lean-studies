@@ -25,7 +25,7 @@ IMPORT = re.compile(r"^(?:public )?(?:meta )?import (?:all )?([\w.]+)[ \t]*(?:--
 IMPORT_BRIDGES = {"KhanBounds.NormalizeCore": "KhanBounds.Normalize",
                   "KhanBounds.TrackCore": "KhanBounds.Track",
                   "KhanSieve.RepeatBoundActualCore": "KhanSieve.RepeatBound"}
-LOCAL = {"ActualClassification", "Ch6Upper", "WeightedDilation", "WeightedCoverage", "WeightedBoxes",
+LOCAL = {"JetWords", "ActualClassification", "Ch6Upper", "WeightedDilation", "WeightedCoverage", "WeightedBoxes",
          "BoxFixedPoint", "JointBoxResidual", "SixNormalizedJoint", "SevenRectangles",
          "VolumeSections", "VolumeCDF", "SixRadius", "SixGammaLaw", "SixLayercake",
          "SixMomentPieces", "SixBadSection", "SixSmallMoment", "SixMomentIntegral",
@@ -275,7 +275,7 @@ def rebuild(tag, packages, target):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("packet", choices=["Typical", "Scales", "Joint", "Sieve", "Upper", "SixProbability", "Grid", "Classification"], default="Typical", nargs="?")
+    parser.add_argument("packet", choices=["Typical", "Scales", "Joint", "Sieve", "Upper", "SixProbability", "Grid", "Classification", "Planar"], default="Typical", nargs="?")
     parser.add_argument("--build", action="store_true", help="rebuild sources and replay modules")
     parser.add_argument("--packages", type=Path, default=LOCK / ".lake/packages")
     opts = parser.parse_args()

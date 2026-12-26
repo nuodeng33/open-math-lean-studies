@@ -8,7 +8,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | --- | --- |
 | [3 · Finite fields](Finite/README.md) | Systems 000, 010, 151, 220, 235 and 272 over the field of 31 elements, each using its original generators |
 | [3 · Quadratic displacement](Shift/README.md) | The two implications from the eleven normalized residue equations in Section 3.7 |
-| [3 · Ordered pencils](Chapter03/README.md) | Three Jacobian residues, even geometric degree of the mixed map H, coordinate recovery and the second reflection |
+| [3 · Ordered pencils](Chapter03/README.md) | Three Jacobian residues, even geometric degree of the mixed map H, coordinate recovery and the second reflection, including the corrected sign in the row combination of Section 3.7 |
 | [4 · Joint density](Chapter04/STATEMENTS.md) | Real chart closures and worst errors, quotient bases, B and C degeneracies, Euclidean bounds, Taylor limits, the projective double cover, all six levels of the Taylor flags and the generic parity criterion |
 | [5 · Theorem index](Chapter05/Published/README.md) | Links to 45 named statements in the first edition, with the corresponding historical audits |
 | [5 · Joint rank](Chapter05/JointRank/README.md) | Transfer from the schedule certificate to the full derivative rank of the corresponding circuit |
@@ -24,6 +24,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [6 · Volume at degree 44](Lean/SevenVolumeTotalSplit.lean) | The full grid of integer loss terms and their weighted rational sum |
 | [6 · Weighted boxes](Lean/WeightedBoxes.lean) | Exact invariance of the proportion of computable centered monic polynomials under positive weighted dilation |
 | [6 · Simultaneous constraints](Lean/JointBoxResidual.lean) | Rectangular fixed points, a simultaneous residual equation and the normalized six-product consumer |
+| [6 · Two planar tests](Lean/JetWords/Angles.lean) | Sharp angular radii and the [closed-component criterion](Lean/JetWords/Touch.lean) for a projected open interval |
 | [10 · Sign approximation](Chapter10/README.md) | The component theorems for four products and arbitrary budgets, with separate source trees and original independent receipts |
 
 From the repository root, run `python -B MonographV2/check_all.py --test` to check the saved evidence and the rejection tests. Each chapter describes its separate clean-build command. Module and declaration counts measure the checked implementation. They do not measure the proportion of the book proved.
@@ -112,3 +113,11 @@ The [evidence](Evidence/SixProbability/manifest.json) contains the strict elabor
 The [individual entries](Lean/VolumeGrid) evaluate the integer integration in Section 6.4 with 24 intervals in each of the first two coordinates, 288 in the third and denominator 2^36 for the rounded lower bounds. For each pair of indices the computation includes all 288 cells. The 24 slice totals give the [weighted loss](Lean/SevenVolumeTotalSplit.lean) of 3,946,762,319,226,112,845,519. After the prescribed normalization, the rational expression is strictly below 17,278 / 1,000,000. The geometric interpretation still needs the conditional measure estimates and all eleven chart certificates.
 
 The [audit](Evidence/Grid/manifest.json) covers 1,312 declarations in 57 modules. Each pair of row and slice files has one independent kernel log naming both modules. Eight other modules have individual kernel logs. For `SevenVolumeWeightedAbstract`, the local source and main object match the archived four-digest receipt and the local elaboration log is included. The original kernel log is known by digest. Run `python -B MonographV2/replay.py Grid --build` for a fresh build.
+
+## Chapter 6 · Two planar tests
+
+[Angles](Lean/JetWords/Angles.lean) uses the real inner-product angle on the complex plane. It takes the infimum over unit directions of each cone, proves a bound at every unit vector and exhibits a vector attaining that bound. The cone of slopes between −1 and 1 has maximum angular distance π/4. Including the vertical line reduces it to π/8. These are the angular quantities in the example on page 141.
+
+[Touch](Lean/JetWords/Touch.lean) proves the criterion on page 144 for any nonempty projected open interval. It is disjoint from every component of the complement of a closed set H exactly when one component of H contains the whole closed interval. The theorem also applies directly to a planar chamber with that projection. A two-point example verifies why testing endpoint membership separately can fail. No section of the inverse program map is assumed.
+
+Run `python -B MonographV2/replay.py Planar` for the saved evidence, or add `--build` for a fresh elaboration and kernel replay.

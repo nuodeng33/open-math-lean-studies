@@ -28,9 +28,250 @@
     "BQuarterActualLink.HDegreeBridge",
     "StagesB.Reduce",
     "PencilTwist.Conclude",
-    "PencilTwist.Mixed"
+    "PencilTwist.Mixed",
+    "SecondOriginalValuation"
   ],
   "claims": {
+    "MF25.ReflectionSixthPacket.RatJet.secondIdealCheck_preserve": {
+      "module": "SecondFiniteIdealCertificate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.secondIdealCheck_sound": {
+      "module": "SecondFiniteIdealCertificate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.chart22Edge0_sound": {
+      "module": "SecondFiniteChart22Checks0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.chart22Edge12_sound": {
+      "module": "SecondFiniteChart22Checks1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.chart22Edge24_sound": {
+      "module": "SecondFiniteChart22Checks2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.chart22Edge36_sound": {
+      "module": "SecondFiniteChart22Checks3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.secondIdealBatch_preserve": {
+      "module": "SecondFiniteIdealBatch",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.secondIdealBatch_sound": {
+      "module": "SecondFiniteIdealBatch",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.decodeRatTerms_single": {
+      "module": "SecondFinitePackedRat",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.chartPacked031_sound": {
+      "module": "SecondFiniteChartPacked031",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.chartPacked046_sound": {
+      "module": "SecondFiniteChartPacked046",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.chartPacked054_sound": {
+      "module": "SecondFiniteChartPacked054",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.secondChartDivisorCheck_sound": {
+      "module": "SecondFinitePivotCertificate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.secondChartVar_eval": {
+      "module": "SecondFinitePivotCertificate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.secondChartPivotCheck_sound": {
+      "module": "SecondFinitePivotCertificate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.QuarterRank.secondPivot_preserves": {
+      "module": "SecondFiniteChartRank",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.QuarterRank.secondSparseRow_mem": {
+      "module": "SecondFiniteChartRank",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.QuarterRank.secondChart_rank_contradiction": {
+      "module": "SecondFiniteChartRank",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.QuarterRank.secondChart_relation_contradiction": {
+      "module": "SecondFiniteChartRank",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.QuarterRank.secondExpandedSolution_mem": {
+      "module": "SecondFiniteChartSupport",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.QuarterRank.secondRowSupport_mem": {
+      "module": "SecondFiniteChartSupport",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.QuarterRank.secondKeySupport_mem": {
+      "module": "SecondFiniteChartSupport",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.QuarterRank.secondResidual_rank_excluded": {
+      "module": "SecondFiniteChartResidual",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.QuarterRank.secondResidual_coeff": {
+      "module": "SecondFiniteChartResidual",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.QuarterRank.secondResidual_eval": {
+      "module": "SecondFiniteChartResidual",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.QuarterRank.secondResidualCoeffDigits_eq": {
+      "module": "SecondFiniteChartResidualDigits",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.QuarterRank.secondKeyDigits_eq_iff": {
+      "module": "SecondFiniteChartResidualDigits",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.QuarterRank.secondResidual_rank_excluded_digits": {
+      "module": "SecondFiniteChartResidualDigits",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.biChartAssignment_labels": {
+      "module": "SecondFiniteBiChartScalarModel",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.biChartAssignment_fields": {
+      "module": "SecondFiniteBiChartScalarModel",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
     "MultiplicationBudget.BReflection.QuarterRank.constantChart18_rank_excluded": {
       "module": "SecondFiniteConstantChart18",
       "axioms": [
@@ -473,6 +714,22 @@
     },
     "MultiplicationBudget.PencilTwist.A_ne": {
       "module": "PencilTwist.Conclude",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BRowBridge.corrected_shift_slope": {
+      "module": "SecondOriginalValuation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BRowBridge.corrected_shift_bounds": {
+      "module": "SecondOriginalValuation",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -4248,6 +4505,23 @@
       "stdout": "'MF25.QuarterTwist.Jet.mixed_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.QuarterTwist.twist_norm' depends on axioms: [propext, Quot.sound]\n",
       "elaboration": "89f606ed90f70669b798433daa28e1a964af7677da94463bd1dfe496fdceb83a",
       "imports_checked": {}
+    },
+    "SecondOriginalValuation": {
+      "source": "e183696700e2f9bc11fc090183b99cd73a75870da34a604a58a62cbb12b60c1f",
+      "root": "here",
+      "compiled_source": "d3b29344ede0c3080ad8cad6a9af666476eab47cac39663ab08f2507f96bf9c0",
+      "final_crlf": true,
+      "all_crlf": false,
+      "object": "3339d2d16edadd2ef009b88741e366390207bbac55b0e526f59ebdf6620c9e40",
+      "imports": [
+        "Mathlib.RingTheory.Valuation.Basic",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.LinearCombination"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BRowBridge.corrected_shift_slope' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BRowBridge.corrected_shift_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "a4a0c6eafec48f585fd2a30b1445ab7b8851c9958625a8b9199a7ed12f437d2f",
+      "imports_checked": {}
     }
   },
   "checks": {
@@ -4267,7 +4541,8 @@
         "SecondFiniteChartResidual": "2cf9a8a7cad4f60912708e236afdc8c5cb6a915cdab413bf45dac64bc40adc0a",
         "SecondFiniteChartRank": "317bb00a1b6aefbf1fe8febaf63ae0199409631b5a2f9057972eb8724001c7b1",
         "SecondFiniteChart22Data": "f43976bb8e260382b61beda114c63b4d3dd859d8f3f498efd046a0f1994c62a8"
-      }
+      },
+      "method": "leanchecker -v"
     },
     "Jac": {
       "exit": 0,
@@ -4316,7 +4591,8 @@
         "BQuarterActualLink.HDegreeBridge": "795eabd0916287b3f81295a856c54677f301d2a2d12558c407377247278771ce",
         "BGenericSquare.Geometry": "787b5570fd7a86582350cf94d7893db187f4630b72f04fbf0d42fcc0fe8c10f2",
         "BGenericSquare.Fields": "d4bfeae006118e8a264a0b7b9a712808abf5f4e428fc2d3b6892d178bdb78d24"
-      }
+      },
+      "method": "leanchecker -v"
     },
     "Twist": {
       "exit": 0,
@@ -4343,7 +4619,17 @@
         "PencilTwist.Degree": "c686ec56e5408d1ee1008724d716a1331e5b44f67cdf63362bb0a5ea44aca13c",
         "PencilTwist.Conclude": "8db6003b8c2382358a7eb3e7be2b1c6a3314583986700ea6541e2eddfef11a7c",
         "PencilTwist.Comparisons": "25aa88f8e5622e93e9e5214c72a0de4650d4351e2a528c49dece24f1521da0d3"
-      }
+      },
+      "method": "leanchecker -v"
+    },
+    "Imports_SecondOriginalValuation": {
+      "exit": 0,
+      "log": "269f5949317d56df0d3f52b1db6198c46745c0c287f9b85a992d747e78a1605f",
+      "objects": {
+        "SecondOriginalValuation": "3339d2d16edadd2ef009b88741e366390207bbac55b0e526f59ebdf6620c9e40"
+      },
+      "method": "LeanChecker.replayFromImports",
+      "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
     }
   },
   "audits": {
@@ -4532,6 +4818,14 @@
         "PencilTwist.Descent": 2,
         "PencilTwist.Conclude": 9,
         "PencilTwist.Mixed": 62
+      }
+    },
+    "ScalePlain": {
+      "exit": 0,
+      "log": "ac3be1119ff6da97598fc48127d5c54fc2580123dfc56e5c53567166d3935a57",
+      "source": "1e10933e0c5bb573e283679ff686f083e98d1e1508d75c21f4455e9cd8bbdbdc",
+      "counts": {
+        "SecondOriginalValuation": 3
       }
     }
   },
@@ -5437,5 +5731,5 @@
       "verbose": false
     }
   },
-  "declarations": 4259
+  "declarations": 4262
 }

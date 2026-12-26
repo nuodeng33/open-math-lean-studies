@@ -153,6 +153,13 @@ def inspect(repo):
         raw = normalized(evidence / "Kernels" / (name + ".txt"))
         require(digest(raw) == info["log"] and info["exit"] == 0, name)
         validate_kernel(raw.decode(), info["objects"])
+        if info.get("method") == "LeanChecker.replayFromImports":
+            require(len(info["objects"]) == 1, name + " independent target")
+            require(raw.decode().splitlines() == ["replaying " + next(iter(info["objects"]))], name)
+            require(info["checker"] == digest(normalized(evidence / "ExactReplay.lean")) ==
+                    "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70", name)
+        else:
+            require(info["method"] == "leanchecker -v", name + " checker method")
         for m, h in info["objects"].items():
             require(m not in verified and modules[m]["object"] == h, m + " replayed object")
             verified.add(m)

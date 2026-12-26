@@ -61,6 +61,32 @@ class TypicalPacket(unittest.TestCase):
             replay.validate_audit("\n".join(lines), self.packet["modules"])
 
 
+class PlanarResults(unittest.TestCase):
+    def test_genuine_angular_and_component_endpoints(self):
+        p, _, _, _ = replay.read_packet("Planar")
+        self.assertEqual(set(p["objects"]), {"JetWords.Angles", "JetWords.Touch"})
+        self.assertEqual(set(p["endpoints"]), {
+            "JetWords.Planar.slope_radius", "JetWords.Planar.augmented_radius",
+            "JetWords.Gap.overlap_iff", "JetWords.Gap.no_overlap_iff_closed_component",
+            "JetWords.Gap.no_overlap_iff_same_component",
+            "JetWords.Gap.strip_miss_iff_component", "JetWords.Gap.endpoints_insufficient",
+        })
+
+    def test_changed_scope(self):
+        p, _, _, _ = replay.read_packet("Planar")
+        p["roots"] = ["JetWords.Angles"]
+        original = replay.read
+
+        def read(path):
+            if path == replay.HERE / "Evidence/Planar/manifest.json":
+                return p
+            return original(path)
+
+        with patch.object(replay, "read", read):
+            with self.assertRaisesRegex(ValueError, "source closure"):
+                replay.read_packet("Planar")
+
+
 class VolumePackets(unittest.TestCase):
     def test_scale_scope(self):
         pack, _, _, _ = replay.read_packet("Scales")
