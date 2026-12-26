@@ -55,6 +55,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [6 · Volume at degree 44](Lean/SevenVolumeTotalSplit.lean) | The full grid of integer loss terms and their weighted rational sum |
 | [6 · Weighted boxes](Lean/WeightedBoxes.lean) | Exact invariance of the proportion of computable centered monic polynomials under positive weighted dilation |
 | [6 · Simultaneous constraints](Lean/JointBoxResidual.lean) | Rectangular fixed points, a simultaneous residual equation and the normalized six-product consumer |
+| [6 · First degree-56 inverse](Lean/Ch6Upper/Plane56Positive.lean) | All 55 derivative columns and all rows of the positive chart certify a regular inverse on the closed box of radius $2^{-100}$. |
 | [6 · Two planar tests](Lean/JetWords/Angles.lean) | Sharp angular radii and the [closed-component criterion](Lean/JetWords/Touch.lean) for a projected open interval |
 | [7 · Presentations](EditionOne/Chapter07/sources.json) | Connected images, coverings, the cubic example and artificial components |
 | [8 · Matrix strategies](EditionOne/Chapter08/sources.json) | The corrected entry point with all 293 source identities and 15 final audit reports |
@@ -223,9 +224,15 @@ Run `python -B MonographV2/replay.py Plane56` for the [program and its 14 audit 
 
 The [weighted certificate theorem](Lean/Ch6Upper/Plane56Estimates.lean) keeps the bounds on the preconditioner, the center step and the defect. The [slope estimate](Lean/Ch6Upper/Plane56Slope.lean) transfers these bounds to the two low coefficients. The [implicit function argument](Lean/Ch6Upper/Plane56Implicit.lean) moves a simple zero in all 55 target coordinates with the reference size fixed.
 
-The [positive](Lean/Ch6Upper/Plane56PosBase.lean) and [negative](Lean/Ch6Upper/Plane56NegBase.lean) base cases verify the center residuals and first derivative column for each sign. The [integer calculation](plane_witnesses.py) starts from the [original seed rows](../MultiplicationBudget/general-degree/low-plane-56-seeds.txt), rederives both dyadic centers and compares the stored integers with Lean. The remaining derivative columns and row bounds are required to discharge the inverse hypotheses.
+The [positive](Lean/Ch6Upper/Plane56PosBase.lean) and [negative](Lean/Ch6Upper/Plane56NegBase.lean) base cases verify the center residuals and first derivative column for each sign. The [integer calculation](plane_witnesses.py) starts from the [original seed rows](../MultiplicationBudget/general-degree/low-plane-56-seeds.txt), rederives both dyadic centers and compares the stored integers with Lean. The complete positive calculation follows below.
 
 Run `python -B MonographV2/replay.py Inverse56` to verify the [six modules and ten reports](Evidence/Inverse56/manifest.json). Run `python -B MonographV2/plane_witnesses.py` to reproduce the data.
+
+## Chapter 6 · Positive inverse on the closed box
+
+The [first branch](Lean/Ch6Upper/Plane56Positive.lean) has an analytic inverse on the entire closed target box of radius $2^{-100}$ in the maximum norm. Each chosen inverse point stays within $2^{-72}$ of the positive dyadic center. The derivative is invertible there, and the inverse obeys the bounds needed for perturbing the two low coefficients. The [general argument](Lean/Ch6Upper/Plane56Bridge.lean) applies the row estimates to the actual 55-variable map. The [certificate](Lean/Ch6Upper/Plane56PosCertificate.lean) checks all 55 rows with their interval derivatives.
+
+Run `python -B MonographV2/replay.py Positive56` to check the [15 modules](Evidence/Positive56/manifest.json). Run `python -B MonographV2/plane_witnesses.py --columns Pos` to reconstruct all 55 positive derivative columns and the preconditioner from the seed. The declaration audit includes 320 entries, 247 theorem entries and 19 named reports. The second sign and the transfer to the degree-56 circuit are separate steps.
 
 ## Chapter 6 · Two planar tests
 

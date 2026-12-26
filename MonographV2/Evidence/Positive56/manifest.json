@@ -1,0 +1,448 @@
+{
+  "driver": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70",
+  "endpoints": {
+    "Ch6Upper.Plane56.Pos.all_columns": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ch6Upper.Plane56.Pos.bounds10": [
+      "propext"
+    ],
+    "Ch6Upper.Plane56.Pos.bounds21": [
+      "propext"
+    ],
+    "Ch6Upper.Plane56.Pos.bounds32": [
+      "propext"
+    ],
+    "Ch6Upper.Plane56.Pos.bounds43": [
+      "propext"
+    ],
+    "Ch6Upper.Plane56.Pos.bounds54": [
+      "propext"
+    ],
+    "Ch6Upper.Plane56.Pos.closed_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ch6Upper.Plane56.Pos.column09": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ch6Upper.Plane56.Pos.column18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ch6Upper.Plane56.Pos.column27": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ch6Upper.Plane56.Pos.column36": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ch6Upper.Plane56.Pos.column45": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ch6Upper.Plane56.Pos.column54": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ch6Upper.Plane56.Pos.errors_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ch6Upper.Plane56.Pos.inverse_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ch6Upper.Plane56.Pos.verified": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Ch6Upper.Plane56.at_center": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ch6Upper.Plane56.inverse_branch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ch6Upper.Plane56.on_ball": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "flags": [
+    "-j1",
+    "--trust=0",
+    "-DwarningAsError=true",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-R",
+    "."
+  ],
+  "inspection": "a590120a5b2d40891feaa7ca1548b05f4009466490943ce75611d2a2f78a850a",
+  "lean": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "linked": {
+    "Ch6Upper.BoxAnalyticInverse": "81edba56aeb5886ba7854baff562ee80770ca1a39db18ab97c02c0cd6792a927",
+    "Ch6Upper.DyadicChart224": "7423d69315cd393d3a5cf3006f3b4b9a5487f1762d166c7ca2c538259553445e",
+    "Ch6Upper.Eight55Data": "93b9cb87b8864a7c67ef4bf84de4e3dfb28a2622c5769bbe7642dc077daeac57",
+    "Ch6Upper.Eight55EqualHead": "4e6710e9887c0aefba18cd001334ebf351a3ef7ab64a0e21395139498bea82ce",
+    "Ch6Upper.Eight55Model": "1870297dfad7478872436631f3a2f0a61754378cca677ada6ffec7c00ab67fd8",
+    "Ch6Upper.Plane56Analytic": "0bf36cef2c6e5382c67d70b97ddd15932f9116f289474df4b0f9e558a826996a",
+    "Ch6Upper.Plane56Bounds": "b3094e06ea33b0c21a8611f38aba5d07257c72d928bd4713c23b4b5acbc869c6",
+    "Ch6Upper.Plane56Chart": "563890d830cd8383f8394944528a4ad1cc84327400a83e26e427ba66805daefc",
+    "Ch6Upper.Plane56Circuit": "4dbdb05e8011ce65ec0b2b876dd27fa7035a79f5e5d2fd1368b336de881e1583",
+    "Ch6Upper.Plane56Dual": "ecc38a6b120fa2104d0ee98000f1e1bf5ddb0818ce368f3346c9877a0b33dd64",
+    "Ch6Upper.Plane56Estimates": "6a479f516576ef8e24a7dcd9d008e6ee2497f88fc677c84cfac9090677e49d5b",
+    "Ch6Upper.Plane56Head": "63a3eb6548e837a459a9ed662e70791f387108aba7c573b0283f50e59c266af3",
+    "Ch6Upper.Plane56PosBase": "edd383c4d9d27fe335e98986b90de3d533ff88756b752386f049972bd1a09232",
+    "Ch6Upper.Plane56Readout": "3b8569ff655d69d9fca6f31acaa64df7246dad0ba4a17ef42620c5cb72d1819f",
+    "Ch6Upper.Plane56Slope": "c8d243915855c237f0df2f57985decda3b5bc19860684363110b58d3efcda8be",
+    "Ch6Upper.PolyBallBridge": "12494254a5b17869c72e55277090e2ea4c275a87e826c2979c99585a9969d045",
+    "Ch6Upper.PolyBallSoundness": "d810614791dbf4f382b8776ebb3c3ef91326f34f79de816ae7ed27b086b8ef16",
+    "JetWords.HighBlock": "212e3ef3c821e7a78524ebd0a20e50a2d82ff8465b69a72353c3410c935ad015",
+    "JetWords.LowPlane": "3b0786cd84340de0d75981cdcb9e9b114670977e8cb97528b9412d5a5f780057",
+    "JetWords.LowTargets": "fbab52b458e7fee36c600f42387f1c82c973bfb606dddb0c9ce12515e978df08",
+    "JetWords.Monomial56": "aa50bff94d55924a54d2b291e6271b12d9e787e4ff7bd7f1d53dbc5bbc03304d",
+    "JetWords.PhysicalRoot": "1b85a99a50d5c4f872a780188d7caf7cb27c2094f710566be97ca7096dea55bb",
+    "JetWords.ReadoutScale": "13e7da25db38d68458ae50952a3a74ee1d2644c3482025d217485d06ad7567bf"
+  },
+  "log": "07724819cf11e5d0af77261c65c644a3061c0e3b1903e2397c3dfeeceed1c17b",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "modules": {
+    "Ch6Upper.Plane56Bridge": [
+      36,
+      20
+    ],
+    "Ch6Upper.Plane56PosCertificate": [
+      4,
+      4
+    ],
+    "Ch6Upper.Plane56PosColumns0": [
+      27,
+      18
+    ],
+    "Ch6Upper.Plane56PosColumns1": [
+      27,
+      18
+    ],
+    "Ch6Upper.Plane56PosColumns2": [
+      27,
+      18
+    ],
+    "Ch6Upper.Plane56PosColumns3": [
+      27,
+      18
+    ],
+    "Ch6Upper.Plane56PosColumns4": [
+      27,
+      18
+    ],
+    "Ch6Upper.Plane56PosColumns5": [
+      27,
+      18
+    ],
+    "Ch6Upper.Plane56PosDefect0": [
+      22,
+      22
+    ],
+    "Ch6Upper.Plane56PosDefect1": [
+      22,
+      22
+    ],
+    "Ch6Upper.Plane56PosDefect2": [
+      22,
+      22
+    ],
+    "Ch6Upper.Plane56PosDefect3": [
+      22,
+      22
+    ],
+    "Ch6Upper.Plane56PosDefect4": [
+      22,
+      22
+    ],
+    "Ch6Upper.Plane56PosMatrix": [
+      6,
+      3
+    ],
+    "Ch6Upper.Plane56Positive": [
+      2,
+      2
+    ]
+  },
+  "objects": {
+    "Ch6Upper.Plane56Bridge": {
+      "elaboration": "a184c7d67a585a5e93a69b02f13d672dd16a42708407d1a70d9abe3e516e6d36",
+      "object": "747034d2ca45cccb9ea8839dc298f3b4754653ac9a7367020cf534cd0ad5fb6b",
+      "origin": "LeanChecker.replayFromImports",
+      "replay": "f3b9306b9c6b210e8ea1aa1beee26e8f6473fb461ac8cf8bb2104cc62517c56a",
+      "replayed_object": "747034d2ca45cccb9ea8839dc298f3b4754653ac9a7367020cf534cd0ad5fb6b",
+      "script": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70",
+      "source": "b92a54f9498fac741d752464ef566d4dd62d9099771953ad2771378b472d3e3d"
+    },
+    "Ch6Upper.Plane56PosCertificate": {
+      "elaboration": "39d0eeb6ed916ad6ef38138d1228f8634f6b79814e5c7f937263ba77eb26b000",
+      "object": "b36f468d3955f799f9b636fa872d62c4dd4f2fb6cae1b43fe7a3476cd27f5a13",
+      "origin": "LeanChecker.replayFromImports",
+      "replay": "8d2ae86f936493ad57649326af3c141db8060ca451d65bac6e519edcde1d3e25",
+      "replayed_object": "b36f468d3955f799f9b636fa872d62c4dd4f2fb6cae1b43fe7a3476cd27f5a13",
+      "script": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70",
+      "source": "0c72683e76a9540dc2850c343ef523d332d2bb2216ef138497825424af38ef01"
+    },
+    "Ch6Upper.Plane56PosColumns0": {
+      "elaboration": "3f2973c83b14c58e4ea5e8fd5a17b0effcbf0166686a338f5f50de7eb62586cf",
+      "object": "248bd4c3b7d9cfb4d2c502eb0a6890d9165f35f307fa8b65759d0627bc5a2c80",
+      "origin": "LeanChecker.replayFromImports",
+      "replay": "334376aeeddf95bb30336095a7ef415e31be2fc769c59a7557c7a395c1a490a6",
+      "replayed_object": "248bd4c3b7d9cfb4d2c502eb0a6890d9165f35f307fa8b65759d0627bc5a2c80",
+      "script": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70",
+      "source": "2abc36cd838652f4d77d6249b66838031dadcca4bf50f551f7f5f60faeb915d2"
+    },
+    "Ch6Upper.Plane56PosColumns1": {
+      "elaboration": "41304a019b75511b23d7d9faaad44325c29a4311a18fa99cdd1fefaf66eb2c6e",
+      "object": "b63da3c58657d96756df4adc10ceb624d6465bdfa391322a573fdc9103b9dbbe",
+      "origin": "LeanChecker.replayFromImports",
+      "replay": "2bb2d828ed2631be9e8582f7f9428dcbd94698bfe8d1689e3ee4bf9dfc057bf2",
+      "replayed_object": "b63da3c58657d96756df4adc10ceb624d6465bdfa391322a573fdc9103b9dbbe",
+      "script": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70",
+      "source": "a0eff46d2c914e4e6c5fbbc4237d65479fda75373b5f2fc330f31ce293e134e4"
+    },
+    "Ch6Upper.Plane56PosColumns2": {
+      "elaboration": "98a735573bb5ead1945a6ff412436c3699c00d270a50876640d394d575e3c07d",
+      "object": "fd6dc637d6d61170a4ce6c99a3e42daad861eeeec49edefa003f87b489a2d454",
+      "origin": "LeanChecker.replayFromImports",
+      "replay": "f411b86181efdc16343566b0eb80fe102f1181caadfda0059bcb2ba6fe465010",
+      "replayed_object": "fd6dc637d6d61170a4ce6c99a3e42daad861eeeec49edefa003f87b489a2d454",
+      "script": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70",
+      "source": "5dbe1dac25b41cbc49222d789690bc3773edbdcc3b58db62ce8056ea71c84e21"
+    },
+    "Ch6Upper.Plane56PosColumns3": {
+      "elaboration": "a62072337c9b954382cee86fcc47aa55c8d8554a42d09c44e8dc7742e4510f01",
+      "object": "003fb7eba669613fdabbee078d7d7f1e95c2cf3a6b46d2a91e4a25973a45e50d",
+      "origin": "LeanChecker.replayFromImports",
+      "replay": "52832dd0e0b1bbfa79375687e4cfd9ccad600f869d3ac611ba44ac74184222ca",
+      "replayed_object": "003fb7eba669613fdabbee078d7d7f1e95c2cf3a6b46d2a91e4a25973a45e50d",
+      "script": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70",
+      "source": "a073e461baf5841d6604c53065369db03aefecb12b041e5a48a2752f58f069c8"
+    },
+    "Ch6Upper.Plane56PosColumns4": {
+      "elaboration": "4bb5bfb0d92913d688677adfe264e7f2cfe5b47fd9f091d7dce2eab726672c24",
+      "object": "5ff5520811ae23c901c07d01d398c189c0e34d1092488827af1e4bfa09522feb",
+      "origin": "LeanChecker.replayFromImports",
+      "replay": "78eaffed81cef9e2ef62a2fae106e855aa8a8adac56c8ba196e8d67f27463ae4",
+      "replayed_object": "5ff5520811ae23c901c07d01d398c189c0e34d1092488827af1e4bfa09522feb",
+      "script": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70",
+      "source": "e6ccf0ec18fb3bd4050e8e598fd6df6c6eddd46a2750318b9cde135a9a97d0bc"
+    },
+    "Ch6Upper.Plane56PosColumns5": {
+      "elaboration": "ea323d53551bad871bfdd89fe2acead92e0940cf4877774c40f9fa30ad9dd782",
+      "object": "403dc958e0ce0d2424e030611de7d68f509a51aeb93456e71434eca1ffcb49cc",
+      "origin": "LeanChecker.replayFromImports",
+      "replay": "f017111a73f98f3ecdc0d10cf898ce4e4fd2d3d952fd09d4fa33187fa71cf951",
+      "replayed_object": "403dc958e0ce0d2424e030611de7d68f509a51aeb93456e71434eca1ffcb49cc",
+      "script": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70",
+      "source": "c10671040eaa503105e335a530ff60ec89b1f8159bda1f2d87e7043c3c3afe66"
+    },
+    "Ch6Upper.Plane56PosDefect0": {
+      "elaboration": "067ead756653b747a35a1fbe5347051a71a7ffa03ca5fd23341e5e6a24735bc2",
+      "object": "6d8bf3ee54a9c99176e282750e27488edeb1cd21bc63982a24e0ba33c169fda4",
+      "origin": "LeanChecker.replayFromImports",
+      "replay": "f1129d6ef8d4e5a2e1df70ff845e9fa76b1f96b65738eb5d1855b17da75d30bc",
+      "replayed_object": "6d8bf3ee54a9c99176e282750e27488edeb1cd21bc63982a24e0ba33c169fda4",
+      "script": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70",
+      "source": "e3ce409d4181bd3e2b4d2c139a90478b61acd2f7de1fcb4cb0ca599c634e76e7"
+    },
+    "Ch6Upper.Plane56PosDefect1": {
+      "elaboration": "d611c94053e7b45455c7c53bca019ee682bf5bcf028d457118874456661e0438",
+      "object": "cc94035247e7b889359d836cb7182fd11f4df1a82c9baf08d29644eeee97981d",
+      "origin": "LeanChecker.replayFromImports",
+      "replay": "8fffcdee722b51169908761734535bc791936bd2d000de83e716c23bc506f4fc",
+      "replayed_object": "cc94035247e7b889359d836cb7182fd11f4df1a82c9baf08d29644eeee97981d",
+      "script": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70",
+      "source": "00c9e33ec1112fb142a535089a19592affe00c3f2c79c4ae13ca6606f0118181"
+    },
+    "Ch6Upper.Plane56PosDefect2": {
+      "elaboration": "c941b55f4e767b649f02c5b86e7290a2fa0a3956f2937f27eda6472c19f95436",
+      "object": "4481bcca23188b7e94614914188f8f97a0aa8be2ce8ba4140409870f0ef73d96",
+      "origin": "LeanChecker.replayFromImports",
+      "replay": "d28f113f1337b7345ced7b319b11eeaa2c27fa9949f086eefd4cc5b2c5d3b79d",
+      "replayed_object": "4481bcca23188b7e94614914188f8f97a0aa8be2ce8ba4140409870f0ef73d96",
+      "script": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70",
+      "source": "e443344d9a395f47ed3af7816d5c603d08f7b433559776dba2188cc07c20aab2"
+    },
+    "Ch6Upper.Plane56PosDefect3": {
+      "elaboration": "3646054f760683774ce99b1d59eea391156e12328f3456a9e76009810bf756b3",
+      "object": "51a644e2b67b7a8f3bc4bb9e1cac4b50d12a11b8cc1e2f538928989ff53c13e6",
+      "origin": "LeanChecker.replayFromImports",
+      "replay": "c04f063cdf5dd918f927524321c9dc87f5fab9c3e90d0e69f78a8a813db83f6d",
+      "replayed_object": "51a644e2b67b7a8f3bc4bb9e1cac4b50d12a11b8cc1e2f538928989ff53c13e6",
+      "script": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70",
+      "source": "dab9d1369254c1686e7f5bcb6b17c94fda13e829ad41a0848fc9b81da0d2b317"
+    },
+    "Ch6Upper.Plane56PosDefect4": {
+      "elaboration": "e2a37ca2fb2d75eb7498dd9ee6590f29f3c6ddb4654895f1625bbb33cf70c179",
+      "object": "a1b5db5386b2341d3816da197701a888ba244bedd8fac7943d65abb0ff2de21b",
+      "origin": "LeanChecker.replayFromImports",
+      "replay": "348602e854ca654d3253b6a032c6c24406fb6465ddcddf6177876a15fcb893f9",
+      "replayed_object": "a1b5db5386b2341d3816da197701a888ba244bedd8fac7943d65abb0ff2de21b",
+      "script": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70",
+      "source": "f2f1cd97a27459d37a4b9fe55ae35a104bae95d45220799be22e07d30ace922e"
+    },
+    "Ch6Upper.Plane56PosMatrix": {
+      "elaboration": "a82915e6494ab96c336ca6e392831bcb734a0b9407babb00b940b69bc7a02632",
+      "object": "a30dd59ffc783a2e4ed4085265b04ee6db8166b703d6c197ffa802d1ac6aca09",
+      "origin": "LeanChecker.replayFromImports",
+      "replay": "0b2cd7f4bddd4760f572a56e677385c486cfbc849b8f485ccb4aee7f55e048cc",
+      "replayed_object": "a30dd59ffc783a2e4ed4085265b04ee6db8166b703d6c197ffa802d1ac6aca09",
+      "script": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70",
+      "source": "5e69b2f9fea8f3d73d120972dae1309dbd119e3219840410f8f75b1149892d6f"
+    },
+    "Ch6Upper.Plane56Positive": {
+      "elaboration": "f1b3c4b096522c9a68d7cb623f7a625634bc590fe3802b1b7212c18fb6b1fbd4",
+      "object": "8393df62b6a403779078f7bbb7e180851171709eedb07612d459d7b9acfb5ac1",
+      "origin": "LeanChecker.replayFromImports",
+      "replay": "f16725274749fe334854be7292fb3f6e6b83880c3885720a3aab71bf40d8c045",
+      "replayed_object": "8393df62b6a403779078f7bbb7e180851171709eedb07612d459d7b9acfb5ac1",
+      "script": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70",
+      "source": "c0b6ea7901fa706bd3bb7e7554f6a10e13479575b9927e7823cd28e9b8dd3510"
+    }
+  },
+  "parents": {
+    "Inverse56": "263dcffe3a69d4cb1627ea453f9c0fe5c19ba9ad3241a7b3e62c381258e81bcd"
+  },
+  "pins": {
+    "Cli": "34f029c3662d55f9d83b8231c636030769aaa555",
+    "LeanSearchClient": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+    "Qq": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+    "aesop": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+    "batteries": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+    "importGraph": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "plausible": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+    "proofwidgets": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+  },
+  "roots": [
+    "Ch6Upper.Plane56Positive"
+  ],
+  "sources": {
+    "Ch6Upper.BoxAnalyticInverse": "04a10d0a0d00debce1ad8b57e5f5c67f05171b2c52041626c3a8d1f9b297c16e",
+    "Ch6Upper.DyadicChart224": "7d017386afb95d058ec5a20a716053dea1b656ba58c581dbe4dc300568b92da1",
+    "Ch6Upper.Eight55Data": "6ed4de49a005f0190b3b8a6acb293a36faa27b46742f372c0f1c39ef6e7e857c",
+    "Ch6Upper.Eight55EqualHead": "f38c6ff57ce74bbe83996e3f029a44f1f206b8af1cba0b90c9c79caf4898e8ca",
+    "Ch6Upper.Eight55Model": "71de8ce616d488fed59a00908dd559a50642104ad440242fe71f14fe9bf1c394",
+    "Ch6Upper.Plane56Analytic": "a5b28c0ae6c81bd9f68ed8c8e960d5657ec09d6e9d625b431483a94fcc1e10e0",
+    "Ch6Upper.Plane56Bounds": "c59e5f820753ca9d270170815944f2c1407dc8ce387ccfd19eaf6488deba8897",
+    "Ch6Upper.Plane56Bridge": "b92a54f9498fac741d752464ef566d4dd62d9099771953ad2771378b472d3e3d",
+    "Ch6Upper.Plane56Chart": "daf6966a1549df34c1779c2cfbf55a4a8f85959e86d62f900ef2d41108b7a2bb",
+    "Ch6Upper.Plane56Circuit": "aad4073ef337669aec03307bb456b0f666709a7f9cb3834a19e3b5bffd4a901e",
+    "Ch6Upper.Plane56Dual": "51fa49dab561cce57dc3706de1f6368d5f565c61033a4fe463b8c79ef5c42539",
+    "Ch6Upper.Plane56Estimates": "3f083581044e80970bb1e7f9c61a925c869e2bc21d61ea01ff344eb376e31ac6",
+    "Ch6Upper.Plane56Head": "54a5515feca5e3bfe2f7f4f40f7d240629bbf4bd59f11f76f1a8e62409802dc9",
+    "Ch6Upper.Plane56PosBase": "70608fb986b608e75c0c625b79db96da3dadecd81cfcfd752d189d1f108c54e6",
+    "Ch6Upper.Plane56PosCertificate": "0c72683e76a9540dc2850c343ef523d332d2bb2216ef138497825424af38ef01",
+    "Ch6Upper.Plane56PosColumns0": "2abc36cd838652f4d77d6249b66838031dadcca4bf50f551f7f5f60faeb915d2",
+    "Ch6Upper.Plane56PosColumns1": "a0eff46d2c914e4e6c5fbbc4237d65479fda75373b5f2fc330f31ce293e134e4",
+    "Ch6Upper.Plane56PosColumns2": "5dbe1dac25b41cbc49222d789690bc3773edbdcc3b58db62ce8056ea71c84e21",
+    "Ch6Upper.Plane56PosColumns3": "a073e461baf5841d6604c53065369db03aefecb12b041e5a48a2752f58f069c8",
+    "Ch6Upper.Plane56PosColumns4": "e6ccf0ec18fb3bd4050e8e598fd6df6c6eddd46a2750318b9cde135a9a97d0bc",
+    "Ch6Upper.Plane56PosColumns5": "c10671040eaa503105e335a530ff60ec89b1f8159bda1f2d87e7043c3c3afe66",
+    "Ch6Upper.Plane56PosDefect0": "e3ce409d4181bd3e2b4d2c139a90478b61acd2f7de1fcb4cb0ca599c634e76e7",
+    "Ch6Upper.Plane56PosDefect1": "00c9e33ec1112fb142a535089a19592affe00c3f2c79c4ae13ca6606f0118181",
+    "Ch6Upper.Plane56PosDefect2": "e443344d9a395f47ed3af7816d5c603d08f7b433559776dba2188cc07c20aab2",
+    "Ch6Upper.Plane56PosDefect3": "dab9d1369254c1686e7f5bcb6b17c94fda13e829ad41a0848fc9b81da0d2b317",
+    "Ch6Upper.Plane56PosDefect4": "f2f1cd97a27459d37a4b9fe55ae35a104bae95d45220799be22e07d30ace922e",
+    "Ch6Upper.Plane56PosMatrix": "5e69b2f9fea8f3d73d120972dae1309dbd119e3219840410f8f75b1149892d6f",
+    "Ch6Upper.Plane56Positive": "c0b6ea7901fa706bd3bb7e7554f6a10e13479575b9927e7823cd28e9b8dd3510",
+    "Ch6Upper.Plane56Readout": "a4536ad74e81d77f1cdbc4a0ade548b00af8d3dc07de32ac7b83470e13a8827e",
+    "Ch6Upper.Plane56Slope": "5f4d717f8d978f336f128499b52e913a5ee71aa7ddebbbccdd7d37703717324f",
+    "Ch6Upper.PolyBallBridge": "6bdae998ec2c043dd926765c781ad40dfabc0778922aff549806c5b1ff4024e3",
+    "Ch6Upper.PolyBallSoundness": "518898dadf785347f2db1ca06ee364b1c97fe5358353b6365f5e231c48bb24a3",
+    "JetWords.HighBlock": "80c07062ff6a78ee2edc8f5a99f3b5420744a955d5681ddaa48e88860bd57f60",
+    "JetWords.LowPlane": "5bdf6d5e8b51e61f95d68dec2d5aba5bf25626fdd0daf1c3d785414f5782f95e",
+    "JetWords.LowTargets": "8a680dd85dd9b4511b4998422f8630f0bb88d6168f800d73c2e5f901c09dd913",
+    "JetWords.Monomial56": "dc1d93760f18fbf1b516d61aa76825916f3692ea357d76ca212565757b2dc5c8",
+    "JetWords.PhysicalRoot": "227b9745906e96b1faf4a7edb22004370e3642dc8a025d52f1e89ab9cf9c904f",
+    "JetWords.ReadoutScale": "78c26ffc7bce19a68ed995945f1c24e5fa3e169275bde80fe8d189e2595734ab",
+    "MatrixCertificates.Degree30Conclusion": "f9cfa1fc03c9325581901ba7144a18d89006626c461a0eb02f37fd1e715c0cca",
+    "MatrixCertificates.Degree30Membership": "d75ff0a2a93aa0f1980e601cc6b91ccf29949891f0d501969058de53b7060b84",
+    "MatrixCertificates.Degree30Result": "fcb237904f7558b7bc76d233bc1f036b171bd9bbe2c87ee9aa38f463e96e3e86",
+    "MatrixCertificates.Degree30Tools": "12f39785dd2009745ce8318e2436aef3dfb4a193e3f03636d62aa5b9e02ce1e9",
+    "MatrixCertificates.Degree31Result": "7122b55cfe6a16660dbc151a15774635e82667273407246b74abb18cfd444d5e",
+    "MatrixCertificates.Degree32SevenCost": "ae8a00eb64e2bcf83331108213792b67038232bd2268a636e0202e0d6812c97e",
+    "MatrixCertificates.Interval": "0b31218586d495832b9fe56604afa1bff8d3834375caf84c90f918a44af4cd8e",
+    "MatrixCertificates.IntervalBounds": "faa75ef1641d6ab868c8b9527403dab921a341196dde2a1945e5d2649b526efb",
+    "MatrixCertificates.IntervalRoot": "ae487b33ef56c8413030c733bdbe98010ddc3cd570fb17e43af32b54622b5e84",
+    "MatrixCertificates.MultiplicationChartDimension": "cae9ff4f8673d2eb4600a61e638a74c730de68b7bf7b847aafa229f6265413f5",
+    "MatrixCertificates.MultiplicationDegree": "b8e21fdebf1197cfd940c615fddd1a252b14fbb297f2a7c25532e0271717a62d",
+    "MatrixCertificates.MultiplicationDichotomy": "7c27c4a3b293b60428791de13d55500fb8e107b9a60235aee28c6790cc7823fe",
+    "MatrixCertificates.MultiplicationHole": "c7272492be49ce15740dcee841f855e8794b99f431a43db4965d8d23e57ccdc2",
+    "MatrixCertificates.MultiplicationLower": "768a08c085b1d154f3131de459d38b8c8eb0a86a935339c8c505ab675c465df2",
+    "MatrixCertificates.MultiplicationNormalizedFactors": "d33ea180b0c85059f0353974ea9e89deefce6811234fb4ea0fb67d6f0cffd245",
+    "MatrixCertificates.MultiplicationPivotCount": "0d6228d287f16e4717e63bc8f1cbf3d5b2e8b85eece172ae60fdc3f7c7e0fa0f",
+    "MatrixCertificates.MultiplicationScaling": "e711575433ebb460f7e04884824a9fb15019fb76fb8f3e58c214a8d02483344b",
+    "MatrixCertificates.MultiplicationSymbolicCharts": "aca7f3f7802f1251487e15cbe5908a9887167c1c7a3d2a3fe64e2730a37f9889",
+    "MatrixCertificates.MultiplicationThirty": "32ce6a0e4a2b73725560855a6add0a01a27cbea6509fac1dfc196e2f863c05e1",
+    "MatrixCertificates.MultiplicationThirtyBounds": "5d44e8df74901da7ba13729b393beddda0b7dd2e5828eb81b05ea1b01422c3a5",
+    "MatrixCertificates.MultiplicationThirtyBounds0": "9d7ffb8b2ec84f554ebe5a1df5f194d15a04ea3f38a2ef94c5f985ef879f7b8d",
+    "MatrixCertificates.MultiplicationThirtyBounds1": "8bd471aac816d2f720607e471153e3fcf498c309b5dfd364ff649b223e803d00",
+    "MatrixCertificates.MultiplicationThirtyBounds2": "b167f1a1ed93ac108dbb19a47ca97d56176b931609adee0ad054adc37a0145ba",
+    "MatrixCertificates.MultiplicationThirtyBounds3": "8a0d4a892c262e564277508bff391f42308927f0bc11517a1956b5ad889d111d",
+    "MatrixCertificates.MultiplicationThirtyCertified": "8d713a7fe2bbfa484e2c954f9bb6f84768c4e71deff14c10d2959c631a5fae20",
+    "MatrixCertificates.MultiplicationThirtyChecked": "214aec10a62d64e856e64c2a1da1022738739cfc741f94ac6d51be892c888ad6",
+    "MatrixCertificates.MultiplicationThirtyData": "8d5b7f705afdf0dfe05f049d7b1c1f4deba9f7807014c33176d03b350314c6a3",
+    "MatrixCertificates.MultiplicationThirtyModel": "0a0d19e846e71ae62ec0fa23d174971666aedaeb39f98ee00245ad452bcf7c27",
+    "MatrixCertificates.MultiplicationThirtyRel": "9d5c94c5a53ce9a7dcaad80a608db8e9df82b360077a64ac9ba3fd3f1a375e31",
+    "MatrixCertificates.MultiplicationThirtyRoot": "8866540d25d279d97119f034b0064e5a8518787f692619965929ab1c8d69bae8",
+    "MatrixCertificates.MultiplicationThirtyRows.R00": "d7b27685366baa6a245071ff38d335d65f958998d69e927cdcafc0858bc25e09",
+    "MatrixCertificates.MultiplicationThirtyRows.R01": "655fa8016a369c5700b012296c1c07abc8a1c65af259eee7c44cb98bab1f62f8",
+    "MatrixCertificates.MultiplicationThirtyRows.R02": "172f66696e5486b6456970250c8f2224db2073c05a5dd6c8589928b9438ed895",
+    "MatrixCertificates.MultiplicationThirtyRows.R03": "fb7e440286cb8ff9a512b2498b93e6fb4b1c0847ddd6acb5d16df94f6777e949",
+    "MatrixCertificates.MultiplicationThirtyRows.R04": "688929e1d57d61a55036639c997d677f19f0c51dfa7e3fe0d63a062d6802f40b",
+    "MatrixCertificates.MultiplicationThirtyRows.R05": "72d4fad578a1066da50fb9baeee88fb159a2223eeb18d380c077eacea0d1f9a5",
+    "MatrixCertificates.MultiplicationThirtyRows.R06": "360daa39aba5fdaef264fca62c5216dbbbaa8c9d3a78b588e0918ad456b539df",
+    "MatrixCertificates.MultiplicationThirtyRows.R07": "cc225f8fd3511409b9b0906aad3bc452d2713d361084ebd374c19deb73f2ff0d",
+    "MatrixCertificates.MultiplicationThirtyRows.R08": "681d1504e6c86d8a2e3f6600cde7ca86f969aa84a83c6ab4049641107c5b5d89",
+    "MatrixCertificates.MultiplicationThirtyRows.R09": "7d1d82d1ec485a6de3ffbc759335d66d5a06e79b39c58c23b498c7ef3835146a",
+    "MatrixCertificates.MultiplicationThirtyRows.R10": "af729d5afa0f05f0c75f1720fdeeb8228ece32670e666b8f093857ba45d660eb",
+    "MatrixCertificates.MultiplicationThirtyRows.R11": "c763f9b7aee2d14535169396f5aeeab0d5b3c2c4b371463debf9cd14585fe78c",
+    "MatrixCertificates.MultiplicationThirtyRows.R12": "8aa323b7f8aeec0a5271c5792c62eabbef84df9ac6484bec57447487b905ec34",
+    "MatrixCertificates.MultiplicationThirtyRows.R13": "2e89161fb5edfcb67d450c9124b61a27f8c2d53c2f562b724a9d58ba260f2354",
+    "MatrixCertificates.MultiplicationThirtyRows.R14": "1cf8b2a3dff68d465a6dbb83a6b3acef2b4e72cd9a588d4b7c0143ef0f13416a",
+    "MatrixCertificates.MultiplicationThirtyRows.R15": "f4644b687654356f615ba12e72509406ece26e975437f8a2fb60d9f7cdc6dc91",
+    "MatrixCertificates.MultiplicationThirtyRows.R16": "2aa36d6bfb4a09258bd0581d8db17ab8f9cb2e20385d9c811c367a2c903a3f48",
+    "MatrixCertificates.MultiplicationThirtyRows.R17": "888dd814095292d2cde61a282a9fe240556738956d3e4a8116e5cc984a1bd8c9",
+    "MatrixCertificates.MultiplicationThirtyRows.R18": "6a460ff568275f373ec5ce0983094efe9912a2b947f36f6a25f19cddacc8b5d0",
+    "MatrixCertificates.MultiplicationThirtyRows.R19": "75b8e6f5aeef9f484399c77e4941ebc479aa52410083479d83281bc747592b6e",
+    "MatrixCertificates.MultiplicationThirtyRows.R20": "b31dd8e66a6f342a42edff5823ffabda2262fb7ce9603541e4857bc2b8032432",
+    "MatrixCertificates.MultiplicationThirtyRows.R21": "b32e92428021f0ced3fdd55d6949ba90cb1587dbca0868d8b376f9b7e8bdcc7b",
+    "MatrixCertificates.MultiplicationThirtyRows.R22": "d4678f2c449c69cc645ff04d82d89acd7aa8dc8285afefffa136849029435856",
+    "MatrixCertificates.MultiplicationThirtyRows.R23": "dd833bae20dc83df2a8ff519ea4524df16fbebb8be3e5d9d29aed3a7fe8601d7",
+    "MatrixCertificates.MultiplicationThirtyRows.R24": "730956aa41a516151174fe5105f8690bb0e3626c83070dbf5430ee65b0f55892",
+    "MatrixCertificates.MultiplicationThirtyRows.R25": "748cba40857c8edd326f4bfcb7c6e14549e8bcaa39a8cfaf70893873b1ac3fb2",
+    "MatrixCertificates.MultiplicationThirtyRows.R26": "c0dd6645e90d4c0d950555f56eab02bd76fdaf2ab5148ec617bd4b4e28bb4280",
+    "MatrixCertificates.MultiplicationThirtyRows.R27": "b18df5da6081170304d52de40e4a31a4daa3b30b39b370bc95f0fad62395c6a8",
+    "MatrixCertificates.MultiplicationThirtyRows.R28": "2ed4468220d32802f029b7832162c8c83863795bff11a95a6f0e163219295884",
+    "MatrixCertificates.MultiplicationThirtyRows.R29": "cf3f6e8693b4c6135646d61165530c19b0322fd2aed070d95b8617b673758261",
+    "MatrixCertificates.MultiplicationThirtyRows.R30": "bfc1eb66618c4a8dfbcd39da7cb25eb5191d44f18515d73edb5e7934df290401",
+    "MatrixCertificates.MultiplicationUpper": "56351b3f09d72f0503e3424defed2d31e99ee414801c56fb15398d57807e7732",
+    "MatrixCertificates.MultiplicationUpperDegrees": "b1e7e83440630355dee52f45f8457e93da6a6a64e99ef322595b6f9e736e3abd",
+    "Spectra.Extension": "6f9a5cf11e3178973fba8865d88f4e6f977c79e6ccb45302e962be94aa9b7d7b",
+    "Spectra.Possible": "2a514c72ada57f0d578e3f9ad37ad0db0b870f53f8f0d844e1c93b3a6debb6ae"
+  }
+}

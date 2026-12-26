@@ -422,6 +422,43 @@ class InverseTools(unittest.TestCase):
                 w.check_base(text.replace(x,y),center,residual,first)
 
 
+class PositiveChart(unittest.TestCase):
+    def test_complete_box(self):
+        data = replay.read_packet("Positive56")[0]
+        self.assertEqual(set(data["parents"]), {"Inverse56"})
+        self.assertEqual(len(data["sources"]), 103)
+        self.assertEqual(len(data["linked"]), 23)
+        self.assertEqual(len(data["endpoints"]), 19)
+        self.assertEqual(len(data["modules"]), 15)
+        self.assertEqual(set(data["roots"]), {"Ch6Upper.Plane56Positive"})
+        for n in ("at_center", "on_ball", "inverse_branch", "Pos.all_columns",
+                  "Pos.errors_eq", "Pos.verified", "Pos.inverse_exists", "Pos.closed_inverse"):
+            self.assertIn("Ch6Upper.Plane56." + n, data["endpoints"])
+        for name in ("Matrix", "Certificate", *["Columns"+str(i) for i in range(6)],
+                     *["Defect"+str(i) for i in range(5)]):
+            self.assertIn("Ch6Upper.Plane56Pos" + name, data["objects"])
+
+    def test_signed_columns_and_preconditioner(self):
+        import plane_witnesses as w
+        import tempfile
+        from pathlib import Path
+        cols = [[[i, 1]] for i in range(55)]
+        matrix = [[-7, 2], [3, 4]]
+        with tempfile.TemporaryDirectory() as path:
+            root = Path(path)
+            for k in range(6):
+                raw = "".join(f"def col{j:02d} : List B224 := " + w.balls(cols[j]) + "\n"
+                              for j in range(9*k+1, 9*k+10))
+                (root / ("Plane56PosColumns"+str(k)+".lean")).write_text(raw, encoding="utf8")
+            (root / "Plane56PosMatrix.lean").write_text(
+                "def rawInverse : List (List Int) := [\n  [-7, 2],\n  [3, 4]]\n", encoding="utf8")
+            w.check_columns(root, "Pos", cols, matrix)
+            with self.assertRaisesRegex(ValueError, "column 54"):
+                w.check_columns(root, "Pos", cols[:-1]+[[[54, 0]]], matrix)
+            with self.assertRaisesRegex(ValueError, "preconditioner"):
+                w.check_columns(root, "Pos", cols, [[7, 2], [3, 4]])
+
+
 class CentralSix(unittest.TestCase):
     def test_final_rows(self):
         p = replay.read_packet("Central06")[0]

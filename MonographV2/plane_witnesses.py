@@ -215,6 +215,7 @@ def main():
         raise ValueError("run with assertions enabled")
     here = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--columns", choices=["Pos", "Neg"], nargs="+", default=[], help="compare a complete derivative matrix for each selected sign")
     parser.add_argument("--all-columns", action="store_true", help="also compare both full derivative matrices")
     parser.add_argument("--output", type=Path, help="create a fresh directory of integer data")
     args = parser.parse_args()
@@ -234,7 +235,7 @@ def main():
         assert sha256(blob).hexdigest() == expected[tag]
         file = folder/("Plane56"+tag+"Base.lean")
         check_base(file.read_text(encoding="utf8"),result["center"],result["residual"],result["cols"][0])
-        if args.all_columns:
+        if args.all_columns or tag in args.columns:
             check_columns(folder,tag,result["cols"],result["matrix"])
         if args.output:
             (args.output/(tag+".json")).write_bytes(blob)
