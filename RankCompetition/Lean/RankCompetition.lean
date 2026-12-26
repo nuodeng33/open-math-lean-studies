@@ -10,6 +10,7 @@ import RankCompetition.TR05.Nine
 import RankCompetition.NR01.TransferCell
 import RankCompetition.NR01.ShadowFortyOne
 import RankCompetition.NR01.TransferRate
+import RankCompetition.NR01.TransferNonfaces
 
 /-!
 Research results for the two problem statements. The exact target
