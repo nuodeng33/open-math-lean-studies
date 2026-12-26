@@ -45,7 +45,8 @@
     "FirstSpecialize",
     "FirstSliceMatrix019",
     "FirstGeometric019",
-    "FirstSliceUnit019"
+    "FirstSliceUnit019",
+    "FirstSliceVerify019"
   ],
   "claims": {
     "MF25.ReflectionSixthPacket.RatJet.secondIdealCheck_preserve": {
@@ -2555,6 +2556,70 @@
     },
     "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.exceptional_forces_zero": {
       "module": "FirstSliceUnit019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Smith.check": {
+      "module": "FirstSliceCertificate019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Smith.certificate_iff": {
+      "module": "FirstSliceCertificate019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Smith.denominator": {
+      "module": "FirstSliceCertificate019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Smith.complete": {
+      "module": "FirstSliceCertificate019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Smith.specialize_patch": {
+      "module": "FirstSliceCertificate019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.verify_at": {
+      "module": "FirstSliceVerify019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.unit_polynomial": {
+      "module": "FirstSliceVerify019",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.polynomial_criterion": {
+      "module": "FirstSliceVerify019",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -8548,6 +8613,43 @@
         "FirstSlicePair019": "1446c07efcb02e278c32c1fae27dffa1d4b6f58a93bed55ded36d9d66c4f4476",
         "FirstGeometric019": "151c1235eca7700527093aae7f070d46fd4a552bedb12b777596006ddbff115f"
       }
+    },
+    "FirstSliceCertificate019": {
+      "source": "70ec514f90a53e719e62c76da920b77f1f18602e65c6792590ed8985feb3d8b6",
+      "root": "here",
+      "compiled_source": "70ec514f90a53e719e62c76da920b77f1f18602e65c6792590ed8985feb3d8b6",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "d62612c9594c19b1cfd6371206c81c4dec70d892e69b1c36f4f677df6c7342ee",
+      "imports": [
+        "FirstSliceSmith019",
+        "Mathlib.LinearAlgebra.Lagrange"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Smith.denominator' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Smith.specialize_patch' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Smith.check' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Smith.complete' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.Smith.certificate_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "8d2f6f0d61207c6ce354d107378d5732d1ee5152f5873f0af256b64f18213c1a",
+      "imports_checked": {
+        "FirstSliceSmith019": "7ba353005433fa218b8c623840dc2b9e79671e0ac59f12038dd2f660bbf49bb9"
+      }
+    },
+    "FirstSliceVerify019": {
+      "source": "0266774cc76544f754fed6824504f619d99d417a3677fbed8faede0141a00278",
+      "root": "here",
+      "compiled_source": "0266774cc76544f754fed6824504f619d99d417a3677fbed8faede0141a00278",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "93fc5da15feb00f4350a6fc9a13a8afa81f26d3bc88688583361f623e8bebf49",
+      "imports": [
+        "FirstSliceCertificate019",
+        "FirstSliceUnit019"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.verify_at' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.polynomial_criterion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.TransferWide.System019.Cut.Slice.unit_polynomial' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "a8dcd9f2a57d67443d90e7b624c4b4ef8ced798508c9b397e77aa22cc6033b5c",
+      "imports_checked": {
+        "FirstSliceCertificate019": "d62612c9594c19b1cfd6371206c81c4dec70d892e69b1c36f4f677df6c7342ee",
+        "FirstSliceUnit019": "88d18468d645d05676926b8c936f6763e129aca3af5a323626b2ae79b67555a0"
+      }
     }
   },
   "checks": {
@@ -9192,6 +9294,20 @@
         "FirstSlicePair019",
         "FirstSliceUnit019"
       ]
+    },
+    "Sequential_0a3fcba9cc92fd6d1745e235": {
+      "exit": 0,
+      "log": "fd8a5a220a1a1ab37372828745cf0456e5b49b01d082df05025bb56e30a56f29",
+      "objects": {
+        "FirstSliceCertificate019": "d62612c9594c19b1cfd6371206c81c4dec70d892e69b1c36f4f677df6c7342ee",
+        "FirstSliceVerify019": "93fc5da15feb00f4350a6fc9a13a8afa81f26d3bc88688583361f623e8bebf49"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "FirstSliceCertificate019",
+        "FirstSliceVerify019"
+      ]
     }
   },
   "audits": {
@@ -9669,6 +9785,15 @@
         "FirstSliceSmith019": 14,
         "FirstSlicePair019": 154,
         "FirstSliceUnit019": 5
+      }
+    },
+    "FirstSliceVerify019Group": {
+      "exit": 0,
+      "log": "104428fb59b9d18a4514b54d0e913320317ad40eb6a23eeb0e909bd37045e6cd",
+      "source": "d0d487b14fbf5e151522ec08d771615e3a6227a8ae92a5a13d11f6f9d6eef627",
+      "counts": {
+        "FirstSliceCertificate019": 6,
+        "FirstSliceVerify019": 6
       }
     }
   },
@@ -10610,7 +10735,7 @@
       "verbose": false
     }
   },
-  "declarations": 15317,
+  "declarations": 15329,
   "input019": {
     "archive": "cca8df5b76532e71f2e042c1260a9d079fba1942805f36d10daa663f7c41a425",
     "original": "3d9d76f0c22854efd9f13b9361a724bb47fc8b5ae032acf3f13b9f7ec8c1accb",
