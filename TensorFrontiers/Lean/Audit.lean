@@ -5,6 +5,9 @@ import TensorFrontiers
 open Lean
 
 #print axioms TensorFrontiers.TR10.answer
+#print axioms TensorFrontiers.TR10.Stability.every_dimension
+#print axioms TensorFrontiers.TR10.Stability.rigid_add
+#print axioms TensorFrontiers.TR10.Stability.cancel
 #print axioms TensorFrontiers.TR10.Concrete.ranks
 #print axioms TensorFrontiers.TR10.least_rank_gap
 #print axioms TensorFrontiers.TR10.rational_separation
@@ -19,6 +22,19 @@ open Lean
 #print axioms TensorFrontiers.TR10.finite_ordinary_advantage
 
 private def expected : List (Name × List Name) := [
+  (``TensorFrontiers.TR10.Stability.every_dimension, [
+    ``TensorFrontiers.TR10.Stability.first,
+    ``TensorFrontiers.TR10.Stability.Witness.next,
+    ``TensorFrontiers.TR10.Stability.rigid_add,
+    ``TensorFrontiers.TR10.Stability.cancel,
+    ``TensorFrontiers.TR10.Cubic.Normalize.matched,
+    ``TensorFrontiers.TR10.Cubic.Normalize.exclude_collision,
+    ``TensorFrontiers.TR10.Stability.ordinary_add,
+    ``TensorFrontiers.TR10.Stability.concise_of_witness,
+    ``TensorFrontiers.TR10.Cubic.Local.Certificate.no_escape,
+    ``TensorFrontiers.TR10.Cubic.Compress.image,
+    ``TensorFrontiers.TR10.Cubic.Upper.Data.upper,
+    ``TensorFrontiers.TR10.polarize]),
   (``TensorFrontiers.TR10.answer, [
     ``TensorFrontiers.TR10.least_rank_gap,
     ``TensorFrontiers.TR10.exact_separation,
