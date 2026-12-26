@@ -61,10 +61,14 @@ def main():
     subprocess.run([sys.executable, "-B", str(index / "verify.py"), str(ROOT.parent / "Monograph")],
                    cwd=index, check=True)
     quota = ROOT / "Chapter05/RollingQuota"
-    print("Checking Section 5.8 input inventory", flush=True)
+    print("Checking Section 5.8 source counts and adaptive preparation", flush=True)
     subprocess.run([sys.executable, "-B", str(quota / "jobs.py")], cwd=quota, check=True)
     if args.test:
         subprocess.run([sys.executable, "-B", str(quota / "test_inputs.py")], cwd=quota, check=True)
+    trace = ROOT / "Chapter05/QuotaEvidence"
+    subprocess.run([sys.executable, "-B", str(trace / "replay.py")], cwd=trace, check=True)
+    if args.test:
+        subprocess.run([sys.executable, "-B", str(trace / "test_replay.py")], cwd=trace, check=True)
     for folder in ("JointRank", "Rolling", "PrintedShort", "PrefixBase", "RawCut", "SourceCapacity", "CutMultiplicity", "PrefixLower", "PrefixFull"):
         chapter = ROOT / "Chapter05" / folder
         print(f"Checking Chapter 5 {folder}", flush=True)

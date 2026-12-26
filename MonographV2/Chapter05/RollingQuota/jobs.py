@@ -4,7 +4,7 @@ from hashlib import sha256
 import argparse, base64, json, os, re, subprocess, sys, time, zipfile, zlib
 
 ROOT = Path(__file__).resolve().parent
-PIN = '85e3df16f98fefdd6440af9b358aaa2f373a5bd85ddad3cd19d1ff1b6f597fe2'
+PIN = '8618aef167308c7f5ffd36cbbe25d5c77ac30643a5143a0be10f0a9a0a5570b5'
 LEAN = '6be762c4573d467cf3159beda61a8e74cc269a36'
 MATHLIB = '58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf'
 STRICT = ['-j1','--trust=0','-DwarningAsError=true','-DautoImplicit=false','-DrelaxedAutoImplicit=false']

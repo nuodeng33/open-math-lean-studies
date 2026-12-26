@@ -40,7 +40,7 @@ theorem quota_choice (q:ℕ→ℕ) (plan:QuotaPlan sched q) (k:ℕ) (hk:k<sched.
     ∃ M,ActualDth sched before.val M ∧
       SizedSource sched (k+1) before.val M G (q (k+1)) := by
   have hs := sched.hb_range (k+2) (mem_Icc.mpr ⟨by omega,by omega⟩)
-  have hi : sched.b_start (k+1+1) ≤ n := by omega
+  have hi : sched.b_start (k+1+1) ≤ n := hs.2.1.le.trans (hs.2.2.trans hp_cut)
   have count := before.property.reached.card valid hi
   have room : SourceCapacity.total q (k+1) + sched.D ≤ before.val.card := by
     rw [count]
