@@ -1,0 +1,81 @@
+version: "v0.4"
+project:
+  name: "Exact best rank-one approximation ratios for real tensors"
+  description: >-
+    A uniform executable finite arithmetic rule determines the sharp ratio of spectral
+    norm to Frobenius norm in every real tensor format of order at least three. Its
+    integer polynomial and positive rational isolating interval determine the exact
+    squared ratio, and an attained extremizer proves sharpness in both formulations.
+    Direct counting formulas cover every ordered triple and 206 of 210 ordered
+    quadruples with sides from two to eight, and a periodic family extends the triple
+    formulas. The four other quadruples have the general exact rule; its enumeration
+    is not run, and its worst-case complexity is enormous.
+  authors:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  responsible_maintainers:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  license: "Apache-2.0"
+repository:
+  role: "substantive-development"
+classification:
+  arxiv: ["math.NA"]
+  msc2020: ["15A69", "65F55"]
+sources:
+  - title: "Exact best rank-one approximation ratios for real tensors"
+    authors: ["Minrui Xu"]
+    id: "https://doi.org/10.5281/zenodo.25659620"
+    type: "preprint"
+    relationship: "formalizes"
+  - title: "TR-19 — Exact best-rank-one approximation ratios for general tensor formats"
+    id: "https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/948b4acd40fdc5ff849adb5a64266d2e43eb4f77/tensor-computations/TR-19/README.md"
+    type: "web discussion"
+    relationship: "background"
+related_formalizations:
+  - id: "https://github.com/nuodeng33/open-math-lean-studies/tree/5a64c8609e4ea1d3e6c877152539b670daa7e941/TensorFrontiers"
+    relationship: "adapts"
+    note: "Original pinned Lean 4.37.1 and exact proof-library sources."
+status:
+  scope: >-
+    Original all-format answer and entrywise statement, exact triple formula,
+    periodic triple formula, exact four-mode formula except the explicitly excluded
+    four formats. No claim that the general enumeration was evaluated, that the
+    ratio is always a reciprocal square root of an integer, or that the result is
+    a practical closed formula for every format. Other article lemmas are not
+    individually registered in this selected statement bundle.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI models"
+      tool_setup: "Pinned Lean and Mathlib; original source replay by author"
+  notes: "AI-assisted mathematical research, writing, source checks and adaptation."
+fidelity:
+  divergences: >-
+    The independent statement reproduces the original executable solve, including
+    all certified shortcut branches and exact arithmetic fallback, under an independent matching namespace with formal equalities for all original
+    executable definitions and the real tensor norms. No extra hypotheses or alternative
+    norm model.
+    The proof wrapper consumes the exact original five proofs through the full
+    original-to-independent algorithm equivalence (including output fields and unique
+    root interval). Only Challenge has deliberate
+    theorem placeholders; no placeholder is imported by Solution.
+review:
+  status: "author-verified"
+  notes: >-
+    The original published author verification reports 265 project modules built
+    with trust=0, transitive standard-three axiom audit and two successful kernel
+    replays. Candidate local strict proof rebuild retained all 241 original exact sources,
+    verified a new concrete shared core and full algorithm-equivalence bridge,
+    all five final wrappers (standard-three axioms), and stock compareAt
+    checked 13563 theorem-type/concrete-definition dependencies without mismatch.
+    Actual independent fresh kernel replay of the repaired solution exited 0;
+    all 244 project object hashes matched before and after, and all 59 bridge
+    theorem axiom reports use only the standard three or fewer. The locked Lake
+    configuration check exited 0. No official online
+    Palomar preflight or registration result is yet claimed. Independent human peer
+    review is not claimed. The responsible author authorized Apache-2.0
+    publication of this exact isolated Lean source closure and adapter.
