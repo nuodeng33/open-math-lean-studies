@@ -39,6 +39,7 @@ import RankCompetition.NR01.ShadowDensity
 import RankCompetition.TR05.FourAll
 import RankCompetition.NR01.ShadowInvisible
 import RankCompetition.NR01.TransferSweepRank
+import RankCompetition.NR01.ShadowOneTen
 
 /-!
 Research results for the two problem statements. The exact target
