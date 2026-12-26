@@ -1,0 +1,59 @@
+MODULE SourceCapacity 24
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":110,"module":"SourceCapacity","name":"MultiplicationBudget.SourceCapacity.next_choice_iff","theorem":true,"uses":["MultiplicationBudget.SourceCapacity.Prefix","MultiplicationBudget.SourceCapacity.Threshold","MultiplicationBudget.SourceCapacity.available_iff","MultiplicationBudget.SourceCapacity.still_usable","MultiplicationBudget.SourceCapacity.usable","MultiplicationBudget.SourceCapacity.used","MultiplicationBudget.SourceCapacity.used_card"]}
+'MultiplicationBudget.SourceCapacity.next_choice_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"SourceCapacity","name":"MultiplicationBudget.SourceCapacity.source_counts_iff._proof_1_2","theorem":true,"uses":[]}
+'MultiplicationBudget.SourceCapacity.source_counts_iff._proof_1_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"SourceCapacity","name":"MultiplicationBudget.SourceCapacity.source_counts_iff._proof_1_3","theorem":true,"uses":[]}
+'MultiplicationBudget.SourceCapacity.source_counts_iff._proof_1_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"SourceCapacity","name":"MultiplicationBudget.SourceCapacity.available_iff._proof_1_2","theorem":true,"uses":["MultiplicationBudget.SourceCapacity.usable"]}
+'MultiplicationBudget.SourceCapacity.available_iff._proof_1_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"SourceCapacity","name":"MultiplicationBudget.SourceCapacity.usable_card._simp_1_3","theorem":true,"uses":[]}
+'MultiplicationBudget.SourceCapacity.usable_card._simp_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":80,"module":"SourceCapacity","name":"MultiplicationBudget.SourceCapacity.used","theorem":false,"uses":[]}
+'MultiplicationBudget.SourceCapacity.used' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Quot.sound"],"line":null,"module":"SourceCapacity","name":"MultiplicationBudget.SourceCapacity.usable.eq_1","theorem":true,"uses":["MultiplicationBudget.SourceCapacity.usable"]}
+'MultiplicationBudget.SourceCapacity.usable.eq_1' depends on axioms: [propext, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"SourceCapacity","name":"MultiplicationBudget.SourceCapacity.usable_card._proof_1_5","theorem":true,"uses":["MultiplicationBudget.SourceCapacity.usable"]}
+'MultiplicationBudget.SourceCapacity.usable_card._proof_1_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":89,"module":"SourceCapacity","name":"MultiplicationBudget.SourceCapacity.used_card","theorem":true,"uses":["MultiplicationBudget.SourceCapacity.Prefix","MultiplicationBudget.SourceCapacity.usable","MultiplicationBudget.SourceCapacity.used","MultiplicationBudget.SourceCapacity.used.eq_1","MultiplicationBudget.SourceCapacity.used_card._proof_1_2","MultiplicationBudget.SourceCapacity.used_card._proof_1_3"]}
+'MultiplicationBudget.SourceCapacity.used_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"SourceCapacity","name":"MultiplicationBudget.SourceCapacity.used.eq_1","theorem":true,"uses":["MultiplicationBudget.SourceCapacity.used"]}
+'MultiplicationBudget.SourceCapacity.used.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Quot.sound"],"line":13,"module":"SourceCapacity","name":"MultiplicationBudget.SourceCapacity.Threshold","theorem":false,"uses":[]}
+'MultiplicationBudget.SourceCapacity.Threshold' depends on axioms: [propext, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":119,"module":"SourceCapacity","name":"MultiplicationBudget.SourceCapacity.source_counts_iff","theorem":true,"uses":["MultiplicationBudget.SourceCapacity.Prefix","MultiplicationBudget.SourceCapacity.Threshold","MultiplicationBudget.SourceCapacity.next_choice_iff","MultiplicationBudget.SourceCapacity.usable","MultiplicationBudget.SourceCapacity.used","MultiplicationBudget.SourceCapacity.source_counts_iff._proof_1_1","MultiplicationBudget.SourceCapacity.source_counts_iff._proof_1_2","MultiplicationBudget.SourceCapacity.source_counts_iff._proof_1_3"]}
+'MultiplicationBudget.SourceCapacity.source_counts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"SourceCapacity","name":"MultiplicationBudget.SourceCapacity.usable_card._simp_1_2","theorem":true,"uses":[]}
+'MultiplicationBudget.SourceCapacity.usable_card._simp_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"SourceCapacity","name":"MultiplicationBudget.SourceCapacity.usable_card._simp_1_4","theorem":true,"uses":[]}
+'MultiplicationBudget.SourceCapacity.usable_card._simp_1_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":21,"module":"SourceCapacity","name":"MultiplicationBudget.SourceCapacity.usable_card","theorem":true,"uses":["MultiplicationBudget.SourceCapacity.Threshold","MultiplicationBudget.SourceCapacity.usable","MultiplicationBudget.SourceCapacity.usable_card._proof_1_5","MultiplicationBudget.SourceCapacity.usable_card._simp_1_2","MultiplicationBudget.SourceCapacity.usable_card._simp_1_3","MultiplicationBudget.SourceCapacity.usable_card._simp_1_4"]}
+'MultiplicationBudget.SourceCapacity.usable_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"SourceCapacity","name":"MultiplicationBudget.SourceCapacity.available_iff._proof_1_1","theorem":true,"uses":["MultiplicationBudget.SourceCapacity.usable"]}
+'MultiplicationBudget.SourceCapacity.available_iff._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":65,"module":"SourceCapacity","name":"MultiplicationBudget.SourceCapacity.available_iff","theorem":true,"uses":["MultiplicationBudget.SourceCapacity.Threshold","MultiplicationBudget.SourceCapacity.usable","MultiplicationBudget.SourceCapacity.usable_card","MultiplicationBudget.SourceCapacity.available_iff._proof_1_1","MultiplicationBudget.SourceCapacity.available_iff._proof_1_2"]}
+'MultiplicationBudget.SourceCapacity.available_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":100,"module":"SourceCapacity","name":"MultiplicationBudget.SourceCapacity.still_usable","theorem":true,"uses":["MultiplicationBudget.SourceCapacity.Prefix","MultiplicationBudget.SourceCapacity.Threshold","MultiplicationBudget.SourceCapacity.usable","MultiplicationBudget.SourceCapacity.usable_mono","MultiplicationBudget.SourceCapacity.used"]}
+'MultiplicationBudget.SourceCapacity.still_usable' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"SourceCapacity","name":"MultiplicationBudget.SourceCapacity.source_counts_iff._proof_1_1","theorem":true,"uses":[]}
+'MultiplicationBudget.SourceCapacity.source_counts_iff._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DECL {"axioms":["propext","Quot.sound"],"line":17,"module":"SourceCapacity","name":"MultiplicationBudget.SourceCapacity.usable","theorem":false,"uses":[]}
+'MultiplicationBudget.SourceCapacity.usable' depends on axioms: [propext, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":82,"module":"SourceCapacity","name":"MultiplicationBudget.SourceCapacity.Prefix","theorem":false,"uses":["MultiplicationBudget.SourceCapacity.usable","MultiplicationBudget.SourceCapacity.used"]}
+'MultiplicationBudget.SourceCapacity.Prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"SourceCapacity","name":"MultiplicationBudget.SourceCapacity.used_card._proof_1_2","theorem":true,"uses":[]}
+'MultiplicationBudget.SourceCapacity.used_card._proof_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":null,"module":"SourceCapacity","name":"MultiplicationBudget.SourceCapacity.used_card._proof_1_3","theorem":true,"uses":[]}
+'MultiplicationBudget.SourceCapacity.used_card._proof_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+DECL {"axioms":["propext","Classical.choice","Quot.sound"],"line":51,"module":"SourceCapacity","name":"MultiplicationBudget.SourceCapacity.usable_mono","theorem":true,"uses":["MultiplicationBudget.SourceCapacity.Threshold","MultiplicationBudget.SourceCapacity.usable"]}
+'MultiplicationBudget.SourceCapacity.usable_mono' depends on axioms: [propext, Classical.choice, Quot.sound]

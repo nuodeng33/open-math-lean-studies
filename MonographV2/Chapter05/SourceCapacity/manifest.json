@@ -1,0 +1,62 @@
+{
+ "scope": "SourceCapacity",
+ "lean_commit": "6be762c4573d467cf3159beda61a8e74cc269a36",
+ "mathlib_commit": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+ "audit_module": "AuditSourceCapacity",
+ "audited": {
+  "SourceCapacity": 24
+ },
+ "audit_log": "logs/AuditSourceCapacity-1798310069333326600.log",
+ "modules": {
+  "SourceCapacity": {
+   "source": "src/SourceCapacity.lean",
+   "source_sha256": "6593705c522cb6ab20da0e9aafe729b3d12e1f041f3b4066cec02f403a870d2b",
+   "object_sha256": "51d17a1ab12119c6c0bfb25fb0c802d084deb34a19021a935944518f01ed3b5d",
+   "local_import_sha256": {},
+   "flags": [
+    "-j1",
+    "--trust=0",
+    "-DwarningAsError=true",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false"
+   ],
+   "strict": {
+    "log": "logs/SourceCapacity-1798310028772614400.log",
+    "log_sha256": "24af4a42a39f222e47491d777c7b55acbc60bb26d975be2e3d870bf68b2c3ba2",
+    "exit": 0,
+    "seconds": 3.089
+   },
+   "kernel": {
+    "log": "logs/replay-SourceCapacity-1798310031893247100.log",
+    "log_sha256": "b6253c17e71824f8bc281c3e36d647559009c1b71820b4cf040130e02d02452b",
+    "exit": 0,
+    "seconds": 37.401,
+    "method": "leanchecker -v",
+    "explicit_targets": [
+     "SourceCapacity"
+    ]
+   }
+  },
+  "AuditSourceCapacity": {
+   "source": "src/AuditSourceCapacity.lean",
+   "source_sha256": "22aaa2511c1e1f5c3a71dc2eb3b743941328314f94cd3579bb4d372266f6e503",
+   "object_sha256": "5baef40d7cccac61ee139397181c94e8154b1b1bdc8ed49d0ae25faeca271279",
+   "local_import_sha256": {
+    "SourceCapacity": "6593705c522cb6ab20da0e9aafe729b3d12e1f041f3b4066cec02f403a870d2b"
+   },
+   "flags": [
+    "-j1",
+    "--trust=0",
+    "-DwarningAsError=true",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false"
+   ],
+   "strict": {
+    "log": "logs/AuditSourceCapacity-1798310069333326600.log",
+    "log_sha256": "4f921dfd856bcd0d8f9340c2853796db3c4a3002abc287fed9bd33b9fb4009e0",
+    "exit": 0,
+    "seconds": 15.486
+   }
+  }
+ }
+}
