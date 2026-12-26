@@ -7,6 +7,7 @@ import RankCompetition.NR01.OddLarge
 import RankCompetition.NR01.Flux
 import RankCompetition.TR05.Grouped
 import RankCompetition.NR01.TransferCell
+import RankCompetition.NR01.ShadowFortyOne
 
 /-!
 Research results for the two problem statements. The exact target
