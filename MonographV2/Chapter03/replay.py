@@ -847,6 +847,65 @@ POLE_REPORTS = {
                 "MultiplicationBudget.BReflection.unpackSPoly.match_1.congr_eq_2": 0,
             },
         }),
+    "SecondPoleAudit114c7c92ddc103": (
+        "3c9cf6bf04f06bf7581ca602d043dabffdd6fc00fb78f23cb83fde13d41f6a41", {
+            "SecondPoleLinkPeakExtraOcticCast0": {
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.Sector.sample.eq_1": 3,
+            },
+            "SecondPoleLinkPeakExtraOcticCast2": {
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.Sector.sample.eq_1": 3,
+            },
+        }),
+    "SecondPoleAudit9b3efe27c5207e": (
+        "bf3132ae25cc1041880b2dd75f6601eaaba872304c5872a1b0b7b42f07d921cf", {
+            "SecondPoleLinkPeakExtraOcticCast1": {
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.Sector.sample.eq_1": 3,
+            },
+            "SecondPoleLinkPeakExtraOcticFactorsB": {
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.Sector.sample.eq_1": 3,
+            },
+            "SecondPoleLinkPeakDirectionRead": {
+                "MultiplicationBudget.BRowBridge.secBeta.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.secC.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.secD.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.secQuot.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.secR.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.secRsub.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.secS.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.secV.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.secW.eq_1": 3,
+            },
+        }),
+    "SecondPoleAuditd64cc1a0464cab": (
+        "91c4119dcd2db33f35732569d06d93cad0e27c4e8319965c8f5eb7f315f95e5b", {
+            "SecondPoleLinkJetMath": {
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.cubicR.eq_1": 0,
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.cubicS.eq_1": 1,
+            },
+        }),
+    "SecondPoleAudit16923bbdd22f87": (
+        "f1abe8512c809bb5334538d18d8d3f2d48dab37a2f627fa0edb43234ced2b537", {
+            "SecondPoleLinkPeakUpperSecond": {
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.cubicR.eq_1": 0,
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.cubicS.eq_1": 1,
+            },
+        }),
+    "RowSpecializationAudite82f5dcd53fa": (
+        "95f2e58c56ad053b1d0f5d991bf676b646faacc13112cfb2613f327c62516e40", {
+            "BRowScheme": {
+                "MultiplicationBudget.BRowBridge.secBeta.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.secRsub.eq_1": 3,
+            },
+        }),
+    "RowSpecializationAudit32733435ba7c": (
+        "7e6fe15ebafebe8557bb2794fd561b13e6dbe245b0abcf9a23b204a3d5d88413", {
+            "BRowPack": {
+                "MultiplicationBudget.BRowBridge.secC.eq_1": 3,
+            },
+            "BRowReadInputs": {
+                "MultiplicationBudget.BRowBridge.secW.eq_1": 3,
+            },
+        }),
 }
 POLE_NAMES = {name for _,signature in POLE_REPORTS.values()
               for row in signature.values() for name in row}
@@ -1233,6 +1292,20 @@ def extra_replay(evidence, data):
     validate_method(evidence, ORIGINAL_RUN, saved, text)
 
 
+def inventory(data):
+    paths = {"Lean/" + file_for(m).as_posix() for m, row in data["modules"].items()
+             if row["root"] == "here"}
+    paths.update("Evidence/Audits/" + key + ext for key in data["audits"]
+                 for ext in (".lean", ".txt"))
+    paths.update("Evidence/Kernels/" + key + ".txt"
+                 for key in set(data["checks"]) | set(data.get("supplementary", {})))
+    return paths
+
+
+def verify_inventory(data, paths):
+    require(inventory(data) == paths, "source and transcript inventory")
+
+
 def inspect(repo):
     evidence = HERE / "Evidence"
     data = loads(evidence / "manifest.json")
@@ -1242,6 +1315,10 @@ def inspect(repo):
             "Lean release")
     pins = {x["name"]: x["rev"] for x in loads(repo / LOCK / "lake-manifest.json")["packages"]}
     require(pins == data["pins"] and pins["mathlib"] == MATHLIB, "Lake lock")
+    files = {p.relative_to(HERE).as_posix()
+             for area in ("Lean", "Evidence/Audits", "Evidence/Kernels")
+             for p in (HERE / area).rglob("*") if p.is_file() and p.suffix in {".lean", ".txt"}}
+    verify_inventory(data, files)
     modules, graph, sources = data["modules"], {}, {}
     for name, info in modules.items():
         text = source(repo, name, info).decode()

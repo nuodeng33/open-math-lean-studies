@@ -43,7 +43,11 @@ def main(repo):
     reject(r.validate_method, evidence, name, dict(single, checker="0"*64), raw)
     reject(r.validate_method, evidence, name, single, raw + b"replaying Extra\n")
     reject(r.validate_method, evidence, name, dict(single, objects={"Extra": "0"*64}), raw)
-    count = 14
+    paths = r.inventory(meta)
+    for extra in ("Lean/Stale.lean", "Evidence/Audits/Orphan.txt", "Evidence/Kernels/Discarded.txt"):
+        reject(r.verify_inventory, meta, paths | {extra})
+    reject(r.verify_inventory, meta, paths - {min(paths)})
+    count = 18
     if "FirstDVRPlain" in meta["audits"]:
         tag = "FirstDVRPlain"
         a = r.normalized(evidence / "Audits" / (tag+".txt")).decode()
