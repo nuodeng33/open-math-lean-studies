@@ -32,7 +32,7 @@ theorem solve {z : State K} (r : Region z) {n : K} (rel : Relations z n)
   obtain ⟨i,hi⟩ := nondegenerate r rel.base van
   have u : z.w 7=2*z.w 6 := by
     have h := split_row z i
-    simp only [van,rel.quo,x,s,t,zero_mul,zero_add,add_zero] at h
+    simp only [van,rel.quo,x,s,t,zero_mul,add_zero] at h
     exact sub_eq_zero.mp ((mul_eq_zero.mp h.symm).resolve_left hi)
   let β := n/3240
   let ℓ := (-z.comp n i/z.ev (colM i))/3240

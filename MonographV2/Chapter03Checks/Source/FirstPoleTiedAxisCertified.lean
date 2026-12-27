@@ -34,8 +34,10 @@ omit [CharP K 31] in
 theorem initial_row (w : Fin 11 → K) (fix : initialX.valid (vec 1 1 w))
     (h : ∀ j,evalTerms (topTable j) w=0) (i : Fin 11) :
     read (vec 1 1 w) (initialX.result (topData i))=0 := by
-  have hb : (topData i).all (fun a => decide (a.1<64^11))=true :=
-    (Bool.and_eq_true.mp (topKnown i)).2
+  have hb : (topData i).all (fun a => decide (a.1<64^11))=true := by
+    have k := topKnown i
+    rw [same,Bool.and_eq_true] at k
+    exact k.2
   rw [Fix.result_value fix,decode_value _ _ hb]
   exact h i
 

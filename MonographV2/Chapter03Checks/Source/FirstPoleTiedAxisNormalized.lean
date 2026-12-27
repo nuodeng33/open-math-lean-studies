@@ -52,7 +52,7 @@ theorem limited [CharP (ResidueField V.valuationSubring) 31] (p : Chart V true t
     at_origin _ (ground_small V p.t) (ground_small V p.r) (ground_small V d)
       (ground_small V t) (ground_small V c) hx
   let f : V.valuationSubring := ⟨z 3,p.bound 3 (by decide) (by decide)⟩
-  have hr : (f:K)=z 3/(z 0*z 5) := by rw [a,x,one_mul,div_one]; rfl
+  have hr : (f:K)=z 3/(z 0*z 5) := by rw [a,x,one_mul,div_one]
   apply initial_cases _ hb he
   change (2*ground V (f:K)+8)^2≠6
   rw [ground_lift]
