@@ -69,6 +69,11 @@ open Lean
 #print axioms LogRank.Stable.greedy_rigidity
 #print axioms LogRank.Sparse.Rule.greedy_stable
 #print axioms LogRank.Sparse.Rule.greedy_protocol
+#print axioms LogRank.ZeroBlock.weighted
+#print axioms LogRank.ZeroBlock.half
+#print axioms LogRank.ZeroBlock.agreement
+#print axioms LogRank.Sparse.Edits.zero_menu
+#print axioms LogRank.Sparse.Rule.zero_protocol
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -298,7 +303,34 @@ private def expected : List (Name × List Name) := [
     ``LogRank.StripStep.compute,
     ``LogRank.finite_reduction,
     ``LogRank.sendLeft,
-    ``LogRank.Greedy.rate_step])]
+    ``LogRank.Greedy.rate_step]),
+  (``LogRank.ZeroBlock.weighted, [
+    ``LogRank.ZeroBlock.finish,
+    ``LogRank.ZeroBlock.advance,
+    ``LogRank.ZeroBlock.survival_weight,
+    ``LogRank.Greedy.rrank_insert]),
+  (``LogRank.ZeroBlock.half, [
+    ``LogRank.ZeroBlock.uniform,
+    ``LogRank.ZeroBlock.of_density,
+    ``LogRank.ZeroBlock.weighted]),
+  (``LogRank.ZeroBlock.agreement, [
+    ``LogRank.ZeroBlock.eighth_cost,
+    ``LogRank.ZeroBlock.uniform,
+    ``LogRank.rank_sub]),
+  (``LogRank.Sparse.Edits.zero_menu, [
+    ``LogRank.Sparse.exact_block,
+    ``LogRank.ZeroBlock.agreement,
+    ``LogRank.realMenuMin_zero_iff,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Sparse.Rule.zero_protocol, [
+    ``LogRank.Sparse.fractional_protocol,
+    ``LogRank.Sparse.Rule.hereditary,
+    ``LogRank.ZeroBlock.agreement,
+    ``LogRank.Sparse.Edits.zero_extract,
+    ``LogRank.rank_cross,
+    ``LogRank.finite_reduction,
+    ``LogRank.StripStep.compute,
+    ``LogRank.sendLeft])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

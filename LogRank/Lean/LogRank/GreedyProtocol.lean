@@ -87,20 +87,23 @@ theorem transport_edits (f : X → Y → Bool) (U : Finset ↥S) (V : Finset ↥
   rfl
 
 /-- The hypotheses automatically pass to all large-rank submatrices. -/
+theorem Rule.hereditary (h : Rule R a b g) (hr : r ≤ R) (hc : 2 < r)
+    [Fintype X] [Fintype Y] (f : X → Y → Bool) (hf : (bitMatrix f).rank ≤ r) :
+    Edits f r a b g := by
+  intro S T u hu
+  have hr' : (bitMatrix (block f S T)).rank ≤ R :=
+    (rank_pullInputs f (Subtype.val : ↥S → X) (Subtype.val : ↥T → Y)).trans (hf.trans hr)
+  obtain ⟨U,V,hU,hV,L,hL,he⟩ := h _ _ (block f S T) (show 2 ≤ u by omega) hr'
+  rw [Fintype.card_coe] at hU hV
+  refine ⟨ambient U,ambient_subset U,ambient V,ambient_subset V,?_,?_,?_⟩
+  · simpa only [stable_ambient_card] using hU
+  · simpa only [stable_ambient_card] using hV
+  exact transport_edits f U V L hL he
+
 theorem Rule.strip_step (h : Rule R a b g) (hg : 2 ≤ g) (hr : r ≤ R) (hc : 8*b+2 < r) :
     StripStep r (retain (2*g) r) (2^(a+(8*b+1))) := by
   intro X Y _ _ f hf
-  have h' : Edits f r a b g := by
-    intro S T u hu
-    have hr' : (bitMatrix (block f S T)).rank ≤ R :=
-      (rank_pullInputs f (Subtype.val : ↥S → X) (Subtype.val : ↥T → Y)).trans (hf.trans hr)
-    obtain ⟨U,V,hU,hV,L,hL,he⟩ := h _ _ (block f S T) (show 2 ≤ u by omega) hr'
-    rw [Fintype.card_coe] at hU hV
-    refine ⟨ambient U,ambient_subset U,ambient V,ambient_subset V,?_,?_,?_⟩
-    · simpa only [stable_ambient_card] using hU
-    · simpa only [stable_ambient_card] using hV
-    exact transport_edits f U V L hL he
-  exact h'.greedy hg (by omega) hf
+  exact (h.hereditary hr (by omega) f hf).greedy hg (by omega) hf
 
 /-- Explicit bit cost with the linear dependence on g and the
 logarithmic cost of transmitting a strip index. -/

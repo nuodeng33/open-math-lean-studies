@@ -84,6 +84,26 @@ $$
 
 [Sparse.Edits.greedy_menu](Lean/LogRank/GreedyRigidity.lean) gives the corresponding one-step zero-error subspace menu, choosing the sending side before the inputs. [Stable.greedy_rigidity](Lean/LogRank/GreedyRigidity.lean) rules out the stated fit for rank $r\ge2$ when $4b\le r$ and the stability exponent is at least $2g(a+4b+2)$. These results give no universal choice of the three parameters with polylogarithmic growth.
 
+### Exact zero rectangles and agreement
+
+For a real matrix $E$ of rank $t$, take arbitrary row and column probability laws and let $\delta$ be the probability of a nonzero entry under their product. For $0<\theta<1$ and $\delta\le 1-\theta$, [ZeroBlock.of_density](Lean/LogRank/ZeroWeight.lean) yields an all-zero rectangle with row mass at least $\theta$ and column mass at least
+
+$$
+\left(1-\frac{\delta}{1-\theta}\right)^t.
+$$
+
+The proof stops when the span of the selected rows contains enough of the original row mass. The [weighted version](Lean/LogRank/ZeroWeight.lean) uses each column's own nonzero mass before taking the power. For uniform weights with $\theta=1/2$, the bound is $(1-2\delta)^t$. This is an **asymmetric** guarantee. It does not give the balanced square-root exponent in [Hunter, Milojević, Sudakov and Tomon, Conjecture 1.8](https://arxiv.org/abs/2411.13510).
+
+Apply this to $E=M-L$, with both ranks at most $u$ and at most a $b/u\le 1/4$ fraction of disagreements, $b$ a nonnegative integer. [ZeroBlock.agreement](Lean/LogRank/ZeroUniform.lean) retains at least $2^{-4b}$ on each side with **exact** agreement and no bound on the changed entries. It uses $\theta=1/8$ when $b>0$.
+
+This improves the preceding protocol under exactly the same uniform hypothesis. [Sparse.Rule.zero_protocol](Lean/LogRank/ZeroProtocol.lean) gives
+
+$$
+2g H(R)\big(a+4b+H(R)\big)+8b+3.
+$$
+
+The corresponding [Sparse.Edits.zero_menu](Lean/LogRank/ZeroProtocol.lean) invokes the finite-cover theorem through the real subspace formulation.
+
 ### Clipped loss
 
 Separately, [clipped_block](Lean/LogRank/Clipped.lean) accepts arbitrary real fits $L$ of rank $q$ with mean $\min(1,|M_{xy}-L_{xy}|^2)$ at most $b/(4r)$ over a Boolean matrix $M$ of rank at most $r$, for positive integers $r,b$. It yields an exact submatrix of relative area at least $2^{-256b-2}$ and rank at most the tube bound above with $e=r$. Selecting the lightest half (or more) of the columns before choosing an actual basis ensures that enough rows have bounded total clipped loss. On a bucket of total clipped loss at most $1/16$, no clipping was active. [Stable.clipped_barrier](Lean/LogRank/Clipped.lean) applies this to every sufficiently large submatrix.
