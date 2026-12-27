@@ -57,7 +57,7 @@ theorem quotient (hy : Centered y 32) (w : RowInput K) (j : ℕ)
 theorem high (m : Model v y w) (i : Fin 11) (hi : i.val<4) :
     rows y (shift w 0) i=0 := by
   have z : rows y w i=0 := congrFun m.solve i
-  rw [←z]
+  refine Eq.trans ?_ z
   fin_cases i
   · exact (quotient m.center w 7 (by decide)).symm
   · exact (quotient m.center w 6 (by decide)).symm
@@ -131,12 +131,12 @@ theorem triangular (y w k : K) (a b : Fin 11 → K)
   · exact e 5 (by decide)
   · exact e 6 (by decide)
   · norm_num [adjusted]
-    linear_combination e 7 (by decide)-(algebraMap ℚ K (1/4))*
+    linear_combination e 7 (by decide)-(1/4:K)*
       (w*e 5 (by decide)+y*e 6 (by decide))
   · exact e 8 (by decide)
   · exact e 9 (by decide)
   · norm_num [adjusted]
-    linear_combination e 10 (by decide)-(algebraMap ℚ K (1/8))*
+    linear_combination e 10 (by decide)-(1/8:K)*
       (w*e 8 (by decide)+y*e 9 (by decide))
 
 theorem change_low (m : Model v y w) (p : w.c≠0) (i : Fin 11) (hi : 4≤ i.val) :

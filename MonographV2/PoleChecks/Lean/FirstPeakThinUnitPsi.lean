@@ -33,8 +33,8 @@ theorem physical_size (hc : CenteredAtZero A.valuation)
       show (29:Fin 31).val%2=1 by decide,pow_one]
     rfl
   have eq (i : Fin 31) : Y.coeff i.val=
-      (if i.val%2=0 then ρ^(32-i.val) else Y.coeff 29*ρ^(29-i.val))*label K i := by
-    rw [target,GeometricMass.target,StagesB.scale,dst₁,label]
+      (if i.val%2=0 then ρ^(32-i.val) else Y.coeff 29*ρ^(29-i.val))*FiniteLayer.label K i := by
+    rw [target,GeometricMass.target,StagesB.scale,dst₁,FiniteLayer.label]
     rcases Nat.mod_two_eq_zero_or_one i.val with a|a
     · simp only [a,ite_true,pow_zero,mul_one]
     have nz : constants K 29≠0 :=
@@ -42,22 +42,22 @@ theorem physical_size (hc : CenteredAtZero A.valuation)
     rw [t,a,pow_one,ite_eq_right one_ne_zero,ite_eq_right one_ne_zero,
       show 32-i.val=3+(29-i.val) by omega,pow_add]
     field_simp
-  have e : Y.coeff 27=Y.coeff 29*ρ^2*label K 27 := by
+  have e : Y.coeff 27=Y.coeff 29*ρ^2*FiniteLayer.label K 27 := by
     have f := eq 27
     rw [ite_eq_right (by decide : (27:Fin 31).val%2≠0)] at f
     exact f
-  have f : Y.coeff 30=ρ^2*label K 30 := by
+  have f : Y.coeff 30=ρ^2*FiniteLayer.label K 30 := by
     have a := eq 30
     rw [ite_eq_left (by decide : (30:Fin 31).val%2=0)] at a
     exact a
-  have p : reads A (8*label K 27) (8*red A (label K 27)) := by
+  have p : reads A (8*FiniteLayer.label K 27) (8*red A (FiniteLayer.label K 27)) := by
     convert (reads.of_le (label_bound hc 27).le).twice.twice.twice using 1 <;> ring
-  have q : reads A (7*label K 30) (7*red A (label K 30)) := by
+  have q : reads A (7*FiniteLayer.label K 30) (7*red A (FiniteLayer.label K 30)) := by
     have a := reads.of_le (label_bound hc 30).le
     convert a.twice.twice.twice.sub a using 1 <;> ring
   have u := unit_read (p.sub q) (label_form hc)
   refine ⟨?_,?_,?_⟩
-  · rw [show obstruction Y=Y.coeff 29*ρ^2*(8*label K 27-7*label K 30) by
+  · rw [show obstruction Y=Y.coeff 29*ρ^2*(8*FiniteLayer.label K 27-7*FiniteLayer.label K 30) by
       rw [obstruction,e,f];ring,map_mul,u,mul_one,map_mul,map_pow]
   · rw [t,map_mul,map_pow,map_mul,unit_coeff hc,one_mul]
     exact mul_le_of_le_one_right zero_le hc.small.le

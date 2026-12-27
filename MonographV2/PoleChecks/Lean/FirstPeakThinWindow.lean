@@ -15,6 +15,7 @@ open FiniteLayer
 variable {K : Type} [Field K] [CharZero K] [Algebra PencilField K]
     {A : ValuationSubring K} {ρ : K} {Y : K[X]} {w : RowInput K}
 
+omit [CharZero K] in
 theorem label_form [CharZero (ResidueField A)] (hc : CenteredAtZero A.valuation) :
     8*red A (FiniteLayer.label K 27)-7*red A (FiniteLayer.label K 30)≠0 := by
   let y : Fin 31 → ResidueField A := fun i => red A (constants K i)
@@ -39,6 +40,7 @@ theorem label_form [CharZero (ResidueField A)] (hc : CenteredAtZero A.valuation)
   rw [even] at m
   linear_combination y 29*m-8*odd
 
+omit [CharZero K] in
 theorem observe [CharZero (ResidueField A)] (hc : CenteredAtZero A.valuation)
     (x : Fin 8 → A) (y : Fin 31 → A)
     (hy : ∀ i, A.subtype (y i)=(A.subtype (x 5))^FiniteLayer.weight i.val*FiniteLayer.label K i)
