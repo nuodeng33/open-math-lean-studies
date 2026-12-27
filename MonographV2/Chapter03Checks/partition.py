@@ -13,6 +13,28 @@ def inputs(lane):
     if lane in ("short", "places"):
         return cc.inputs(lane)
     plan, pins, source, graph, libs, flags = cc.inputs("peaks")
+    projections = {"primary" + str(n): "FirstPeakOcticMidPrimary" + str(n) for n in range(5, 11)}
+    projections.update({"refined" + str(n): "FirstPeakOcticMidRefined" + str(n) for n in [5, 7, 8]})
+    if lane in {"front", *projections}:
+        if lane == "front":
+            roots = [n for n in plan["roots"] if n not in projections.values()]
+        else:
+            roots = [projections[lane]]
+        keep = set(roots)
+        for n in reversed(list(TopologicalSorter(graph).static_order())):
+            if n in keep:
+                keep.update(graph[n])
+        cc.require(keep.intersection(projections.values()) == (set() if lane == "front" else set(roots)),
+                   "unexpected projection dependencies")
+        for n in SEPARATE.values():
+            flags[n] = [*flags[n], "-M10240"]
+        if lane != "front":
+            flags[roots[0]] = [*flags[roots[0]], "-DElab.async=false", "-M11264"]
+        plan = dict(plan, roots=roots, files={n: h for n, h in plan["files"].items() if n in keep},
+                    library={n: v for n, v in plan["library"].items() if n in keep})
+        graph = {n: v for n, v in graph.items() if n in keep}
+        source = {n: s for n, s in source.items() if n in keep}
+        return plan, pins, source, graph, libs, flags
     if lane == "peaks":
         for goal in SEPARATE.values():
             flags[goal] = [*flags[goal], "-M10240"]
@@ -44,7 +66,9 @@ def inputs(lane):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--group", required=True, choices=["short", "places", "peaks", "regular", *SEPARATE])
+    parser.add_argument("--group", required=True, choices=["short", "places", "peaks", "regular", *SEPARATE,
+                        "front", "primary5", "primary6", "primary7", "primary8", "primary9", "primary10",
+                        "refined5", "refined7", "refined8"])
     parser.add_argument("--imports", action="store_true")
     parser.add_argument("--work", type=Path)
     parser.add_argument("--bin", type=Path)
