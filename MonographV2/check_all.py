@@ -36,6 +36,11 @@ def main():
     subprocess.run([sys.executable, "-B", str(direct / "replay.py")], cwd=ROOT, check=True)
     if args.test:
         subprocess.run([sys.executable, "-B", str(direct / "test_replay.py")], cwd=ROOT, check=True)
+    compact = ROOT / "Compact019"
+    print("Checking the compact candidate sources for 019", flush=True)
+    subprocess.run([sys.executable, "-B", str(compact / "replay.py")], cwd=ROOT, check=True)
+    if args.test:
+        subprocess.run([sys.executable, "-B", str(compact / "test_replay.py")], cwd=ROOT, check=True)
     chart019 = ROOT / "Branches019"
     print("Checking the three restricted systems of 019 and verified cases", flush=True)
     for case in ("axis", "singular", "zerof"):
