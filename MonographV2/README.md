@@ -218,6 +218,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [6 · Opposite signs](Lean/Ch6Upper/Plane56LiftAll.lean) | Regular realization at the three-coordinate bound and exact eight-product realization of every $X^{56}+q$ for $\deg(q)\le5$. |
 | [6 · Boundary inverse](Lean/Ch6Upper/Plane56AxisInverse.lean) | A closed readout box of radius $2^{-92}$ around the translated reference point, with all coefficients restored on the eight-product circuit. |
 | [6 · First degree-56 inverse](Lean/Ch6Upper/Plane56Positive.lean) | All 55 derivative columns and all rows of the positive chart certify a regular inverse on the closed box of radius $2^{-100}$. |
+| [6 · Cubic lines at degrees 32, 44 and 56](Chapter06/CubicFree/README.md) | The four coefficients in degrees 0, 1, 2 and 4 are unrestricted. The [two tails](Chapter06/CubicFree/CubicFreeLine.lean#L331) have analytic choices of parameters and a common threshold for both signs. |
 | [6 · Two planar tests](Lean/JetWords/Angles.lean) | Sharp angular radii and the [closed-component criterion](Lean/JetWords/Touch.lean) for a projected open interval |
 | [7 · Presentations](EditionOne/Chapter07/sources.json) | Connected images, coverings, the cubic example and artificial components |
 | [8 · Matrix strategies](EditionOne/Chapter08/sources.json) | The corrected entry point with all 293 source identities and 15 final audit reports |
