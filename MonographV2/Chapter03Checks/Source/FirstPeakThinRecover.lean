@@ -185,12 +185,12 @@ theorem recover_label (i : Fin 31) :
   rw [h.target,GeometricMass.target,StagesB.scale,dst₁]
   rcases Nat.mod_two_eq_zero_or_one i.val with a0|a0
   · rw [ite_eq_left a0]
-    rw [FiniteLayer.weight,if_pos a0,FiniteLayer.label,if_pos a0] at q
+    rw [FiniteLayer.weight,ite_eq_left a0,FiniteLayer.label,ite_eq_left a0] at q
     simpa only [a0,pow_zero,mul_one] using q
   have nz : constants K 29≠0 :=
     A.valuation.ne_zero_iff.mp ((unit_coeff hc _).trans_ne one_ne_zero)
   rw [ite_eq_right (by omega)]
-  rw [FiniteLayer.weight,if_neg (by omega),FiniteLayer.label,if_neg (by omega)] at q
+  rw [FiniteLayer.weight,ite_eq_right (by omega),FiniteLayer.label,ite_eq_right (by omega)] at q
   rw [q,p0,a0,pow_one,show 32-i.val=3+(29-i.val) by omega,pow_add]
   field_simp
 
@@ -252,8 +252,7 @@ theorem actual_link (td : A.subtype t=w.d) : Calc.Link (words u v x j t n b y) Y
     have a0 : 1/8*(3*Y.coeff 30-(3*Y.coeff 30-8*w.a))=w.a := by ring
     have b0 : O*(1/8)*(3*1-(3*O-8*w.b)/O)=w.b := by field_simp;ring
     have r0 : w.t⁻¹*w.s*(O*r 9)=w.t⁻¹*w.r := by rw [←dd];ring
-    rw [a0,b0,g,r0]
-    rfl
+    rw [a0,b0,g,r0,stub,h.f]
   · rw [qq,qc,zz]
   rw [tt,dd]
 

@@ -50,18 +50,22 @@ theorem labels_zero (v : ℕ → K) (z : v 19=0) : Direction.labels (labels v) 0
   split
   · rfl
   next p =>
-    rw [zero_mul,labels,Yst]
+    rw [zero_mul,labels]
     by_cases q : i.val<23
-    · rw [ite_eq_left q,ite_eq_right p,Expr.read_mul,factor_value,z,zero_mul]
-    rw [ite_eq_right q]
-    rcases (show i.val=23 ∨ i.val=25 ∨ i.val=27 ∨ i.val=29 by omega) with l|l|l|l <;>
-      rw [l] <;> simp only [letter,Expr.read_mul,Expr.read_add,factor_value,z,zero_mul,mul_zero,add_zero]
+    · rw [Yst,ite_eq_left q,ite_eq_right p,Expr.read_mul,factor_value,z,zero_mul]
+    rcases (show i.val=23 ∨ i.val=25 ∨ i.val=27 ∨ i.val=29 by omega) with l|l|l|l <;> rw [l]
+    · exact (odd_letter v z (i:=17) (by decide)).symm
+    · exact (odd_letter v z (i:=15) (by decide)).symm
+    · change 0=(letter 13+num (7/8)*letter 11*letter 12).read v
+      rw [Expr.read_add,odd_letter v z (i:=13) (by decide),Expr.read_mul,
+        odd_letter v z (i:=12) (by decide),mul_zero,add_zero]
+    · exact (odd_letter v z (i:=12) (by decide)).symm
 
 theorem data_zero (v : ℕ → K) (z : v 19=0) : FiniteLayer.vary (data v) 0=data v := by
   have k (i : ℕ) (h : i∈oddList) := odd_letter v z h
   simp only [FiniteLayer.vary,data,Bst,Gst,Rst,Expr.read_add,Expr.read_mul,
     k 2 (by decide),k 4 (by decide),k 10 (by decide),k 12 (by decide),
-    zero_mul,mul_zero,add_zero]
+    mul_zero,add_zero]
 
 theorem exact_zero (v : ℕ → K) (z : v 19=0) (i : Fin 11) (hi : ¬FiniteLayer.evenSlot i) :
     exactRow v i=0 := by
@@ -75,7 +79,7 @@ theorem exact_zero (v : ℕ → K) (z : v 19=0) (i : Fin 11) (hi : ¬FiniteLayer
   change adjusted (inputAt v 11) (inputAt v 12) r i.val=0
   fin_cases i <;> first
     | exact False.elim (hi (by decide))
-    | simp only [Fin.val_mk,adjusted,e 0 (by decide),e 2 (by decide),e 3 (by decide),
+    | simp only [adjusted,e 0 (by decide),e 2 (by decide),e 3 (by decide),
         e 4 (by decide),e 6 (by decide),e 7 (by decide),e 9 (by decide),e 10 (by decide),
         b,zero_mul,mul_zero,add_zero,sub_zero]
 
@@ -161,7 +165,7 @@ theorem error_lt (f : Frame u b y w) (z : Normed φ v x u b y w)
     rw [h,map_zero,map_zero] at l
     exact lt_irrefl _ (f.up.trans_le ((le_max_left _ _).trans_eq l.symm))
   obtain ⟨r,hr⟩ := precision_odd φ inj x hn a p q hc
-  rw [hr,map_mul,map_mul,map_pow,map_mul,map_mul,map_pow,
+  rw [hr,map_mul φ,map_mul φ,map_pow φ,map_mul v,map_mul v,map_pow v,
     show v (φ (x 0))^5=v (φ (x 0))^4*v (φ (x 0)) from pow_succ _ 4,
     mul_assoc _ (v (φ (x 0))) _,z.ratio,z.top]
   refine (mul_le_of_le_one_right zero_le (bd r)).trans_lt ?_
@@ -183,7 +187,8 @@ noncomputable section
 set_option maxHeartbeats 15500000
 set_option maxRecDepth 62000
 
-open Rates FiniteLayer (expr_map)
+open Rates
+open FiniteLayer (expr_map)
 variable {K A : Type} [Field K] [CharZero K] [CommRing A] [IsDomain A] [Algebra ℚ A]
     (φ : A →ₐ[ℚ] K) (inj : Function.Injective φ)
     {Γ : Type} [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ)
@@ -216,7 +221,7 @@ theorem single (f : Frame u b y w) (z : Normed φ v x u b y w) (bd : ∀ a, v (�
   have q := small_terms x φ.toRingHom v f bd z.letter_le k rest hr
   change v (φ ((sumTerms rest).read x))<_ at q
   have s := v.map_add_lt e q
-  rw [error,Expr.read_add,map_sub,map_add,←sub_sub,sub_add_cancel,natural,expr_map] at s
+  rw [error,Expr.read_add,map_sub φ,map_add φ,←sub_sub,sub_add_cancel,natural,expr_map φ] at s
   exact s
 
 theorem expansion (f : Frame u b y w) (z : Normed φ v x u b y w)
