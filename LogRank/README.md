@@ -331,6 +331,25 @@ A more general [aggregate criterion](Lean/LogRank/ScoreMenus.lean) uses two real
 
 The benefit of allowing cancellation is a concrete intermediate goal. Ordinary rank alone supplies no variation bound of the required size in these arguments.
 
+## Relative balance under a joint law
+
+The [symmetric obstruction](Lean/LogRank/SymmetricBalance.lean) is an exact alternative. Fix any $t\ge0$. The conjecture fails if and only if for every $A,p\in\mathbb N$ one can find a nonempty symmetric table $G$ of rank $s\ge3$ satisfying the **common-list** hypothesis above and a symmetric probability array $\mu$ on its input pairs with both of the following properties. Here $S=2G-1$, $H=(A+1)\ell(s)^{p+1}$, $r=\max(4,s)$, $u=H(\ell(2r)+1)$ and $L=8\cdot 2^H H$, with $\ell$ denoting bit length.
+
+* The density relative to uniform on all pairs is at most $32r L^u(1+2^H(H+1))^2$ at every entry.
+* **Every** rectangle $Q$ satisfies
+  $$
+    \left|\sum_{(x,y)\in Q} S(x,y)\mu(x,y)\right|
+      <\frac{\mu(Q)+2^{1-H}}{2H+1}.
+  $$
+
+The law need not be a product or have uniform marginals. [RelativeBalance.lean](Lean/LogRank/RelativeBalance.lean) takes both colors into account, including the empty rectangle. Symmetrization adds the law to its transpose before normalization. No assertion of the earlier Stable or Joint properties for this same witness is needed in the proof.
+
+**How weak bias suffices.** At a given rank, let $B,h$ be positive integers. Under any tested joint probability, a vote for color $b$ on a rectangle receives $B$ on correct cells, $-(B+1)$ on incorrect cells and zero outside. [EdgeCriterion.lean](Lean/LogRank/EdgeCriterion.lean) uses $B=h=H$. If some vote always has expectation at least $2^{-h}$, it suffices to find such a vote for weights up to the density cap. The reverse implication from a protocol uses the [finite menu for each color](Lean/LogRank/MenuEdge.lean).
+
+After $n$ votes $v_i$, use the shortfall $[n-2^h\sum_i v_i]_+$ as the next weight function. If it is too concentrated, use the empty rectangle and charge the error explicitly. [VoteEnergy.lean](Lean/LogRank/VoteEnergy.lean) bounds the sum of squared shortfalls at the cap number $n$ of steps by $2N(1+2^h(B+1))^2n$ with $N$ the number of cells. [VoteScale.lean](Lean/LogRank/VoteScale.lean) rescales both counts together. [VotePenalty.lean](Lean/LogRank/VotePenalty.lean) retains the cost of every exceptional cell, and [EdgeScores.lean](Lean/LogRank/EdgeScores.lean) obtains the aggregate power test and a large half-rank strip. The argument is finite and does not bound the running time of finding a vote.
+
+The unresolved issue is whether ordinary real rank and the exact Boolean constraints exclude this family of weighted tables at some uniform scale.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.

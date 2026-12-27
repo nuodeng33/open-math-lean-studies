@@ -155,6 +155,12 @@ open Lean
 #print axioms LogRank.Positive.claim_iff_scores
 #print axioms LogRank.Positive.signed_drop
 #print axioms LogRank.Positive.claim_iff_signed
+#print axioms LogRank.Positive.Edge.average
+#print axioms LogRank.Positive.edge_scores
+#print axioms LogRank.Positive.Edge.drop
+#print axioms LogRank.Positive.claim_iff_edge
+#print axioms LogRank.Positive.symmetric_dual
+#print axioms LogRank.Positive.failure_iff_balance
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -744,7 +750,34 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Positive.signed_of_computes,
     ``LogRank.Positive.power_price,
     ``LogRank.Positive.Margin.wins,
-    ``LogRank.protocol_width])]
+    ``LogRank.protocol_width]),
+  (``LogRank.Positive.Edge.average, [
+    ``LogRank.Positive.Edge.iterate,
+    ``LogRank.Positive.Edge.relax,
+    ``LogRank.Positive.loss_step]),
+  (``LogRank.Positive.edge_scores, [
+    ``LogRank.Positive.Edge.average,
+    ``LogRank.Positive.total_penalty,
+    ``LogRank.Positive.good_point,
+    ``LogRank.Positive.Margin.wins]),
+  (``LogRank.Positive.Edge.drop, [
+    ``LogRank.Positive.edge_scores,
+    ``LogRank.Positive.Wins.drop]),
+  (``LogRank.Positive.claim_iff_edge, [
+    ``LogRank.Paired.claim_iff_list,
+    ``LogRank.Positive.Edge.drop,
+    ``LogRank.Positive.edge_of_menus,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Positive.symmetric_dual, [
+    ``LogRank.Positive.Quiet.symm,
+    ``LogRank.Positive.quiet_iff_balanced,
+    ``LogRank.Positive.Quiet.normalize]),
+  (``LogRank.Positive.failure_iff_balance, [
+    ``LogRank.Positive.symmetric_dual,
+    ``LogRank.Positive.claim_iff_edge,
+    ``LogRank.Positive.Edge.average,
+    ``LogRank.Dilute.many_mirrors,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
