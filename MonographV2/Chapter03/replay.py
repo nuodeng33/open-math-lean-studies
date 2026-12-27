@@ -404,6 +404,36 @@ POLE_REPORTS = {
                 "MultiplicationBudget.BReflection.unpackSPoly.match_1.congr_eq_2": 0,
             },
         }),
+    "ActualShiftPlain": (
+        "390a4f62dd1cbf75d49762ab92c9584974500369191de4418e979d1ab114cf9d", {
+            "SecondActualShiftNormalized": {
+                "MultiplicationBudget.BReflection.Semilinear.secondFiniteShiftedB.eq_1": 3,
+            },
+            "SecondActualCorrectedShift": {
+                "MultiplicationBudget.BReflection.Semilinear.secondOriginalDualTarget.eq_1": 3,
+            },
+            "SecondFiniteActualLeading": {
+                "MultiplicationBudget.BReflection.Semilinear.secondOriginalDualTarget.eq_1": 3,
+                "MultiplicationBudget.BReflection.Semilinear.secondOriginalOddRow.eq_1": 3,
+            },
+            "SecondFiniteActualCubicRows": {
+                "MultiplicationBudget.BReflection.Semilinear.secondOriginalOddRow.eq_1": 3,
+            },
+            "SecondFiniteLowProgram": {
+                "MultiplicationBudget.BRowBridge.secV.eq_1": 3,
+            },
+        }),
+    "PeakFiniteExitsAudit8f38f886172a": (
+        "9ed86d4621f8f193aa99e203189b824ffcb3a03db348b14652b0c9c1f0857ed2", {
+            "FirstPeakPoleTen": {
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.formula_p3.eq_1": 3,
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.formula_p5.eq_1": 3,
+            },
+            "FirstPeakNinthLow": {
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.formula_p3.eq_1": 3,
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.formula_p5.eq_1": 3,
+            },
+        }),
 }
 POLE_NAMES = {name for _,signature in POLE_REPORTS.values()
               for row in signature.values() for name in row}
