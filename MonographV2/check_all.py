@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-PACKETS = (ROOT / "EditionOne", ROOT / "EditionReplayReceipts", ROOT / "FirstChapter", ROOT / "FixedAReceipts", ROOT / "TransferIndex", ROOT / "ExtraIndex", ROOT / "Extra13Receipts", ROOT / "FiniteRegister", ROOT / "Finite", ROOT / "Shift", ROOT / "Chapter03", ROOT / "Short193Receipts", ROOT / "TiedBigReceipts", ROOT / "Compact019Receipts", ROOT / "Octic185Receipts", ROOT / "Octic185BridgeReceipts", ROOT / "TiedConclusionReceipts", ROOT / "Chapter04", ROOT / "PlaneKernelReceipts", ROOT / "SectionKernelReceipts", ROOT / "OrderedAssemblyReceipts", ROOT / "FirstKernelReceipts", ROOT / "SecondMassReceipts", ROOT / "Chapter06", ROOT / "Chapter06" / "CubicFree", ROOT / "Chapter10", ROOT)
+PACKETS = (ROOT / "EditionOne", ROOT / "EditionReplayReceipts", ROOT / "SevenRecord", ROOT / "FirstChapter", ROOT / "FixedAReceipts", ROOT / "TransferIndex", ROOT / "ExtraIndex", ROOT / "Extra13Receipts", ROOT / "FiniteRegister", ROOT / "Finite", ROOT / "Shift", ROOT / "Chapter03", ROOT / "Short193Receipts", ROOT / "TiedBigReceipts", ROOT / "Compact019Receipts", ROOT / "Octic185Receipts", ROOT / "Octic185BridgeReceipts", ROOT / "TiedConclusionReceipts", ROOT / "Chapter04", ROOT / "PlaneKernelReceipts", ROOT / "SectionKernelReceipts", ROOT / "OrderedAssemblyReceipts", ROOT / "FirstKernelReceipts", ROOT / "SecondMassReceipts", ROOT / "Chapter06", ROOT / "Chapter06" / "CubicFree", ROOT / "Chapter10", ROOT)
 
 
 def verify_printed_sources(folder):
