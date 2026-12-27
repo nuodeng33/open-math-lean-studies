@@ -1,0 +1,24 @@
+module
+public import StructureCompetition.Physical45.FiveTables.CacheL151M1549Done
+public import StructureCompetition.Physical45.FiveTables.CacheR151M1085Done
+public import StructureCompetition.Physical45.FiveTables.Fast9
+@[expose] public section
+namespace StructureCompetition.Physical45.Radial.FiveReduction.Fast9
+open Marks45 Transition45 RawPolynomial
+noncomputable section
+theorem exactJ : Jmod 151 1549 1085 = J := by
+ ext i j
+ rw [←jacobian_entry, lit151_1549_1085_ok]
+ unfold lit151_1549_1085
+ rw [split_literal]
+ unfold J
+ congr 1
+ apply fromSides_congr
+ · intro n hn;apply L151M1549.exact_table
+   have bound : ∀ i : Fin 39, address (slot i)<48 := by decide +kernel
+   exact lt_of_le_of_lt hn (bound i)
+ · intro n hn;apply R151M1085.exact_table
+   have bound : ∀ i : Fin 39, address (slot i)<48 := by decide +kernel
+   exact lt_of_le_of_lt hn (bound i)
+end
+end StructureCompetition.Physical45.Radial.FiveReduction.Fast9

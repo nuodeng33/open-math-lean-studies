@@ -1,0 +1,24 @@
+module
+public import StructureCompetition.Physical45.FiveTables.CacheL473M2022Done
+public import StructureCompetition.Physical45.FiveTables.CacheR473M1549Done
+public import StructureCompetition.Physical45.FiveTables.Fast34
+@[expose] public section
+namespace StructureCompetition.Physical45.Radial.FiveReduction.Fast34
+open Marks45 Transition45 RawPolynomial
+noncomputable section
+theorem exactJ : Jmod 473 2022 1549 = J := by
+ ext i j
+ rw [←jacobian_entry, lit473_2022_1549_ok]
+ unfold lit473_2022_1549
+ rw [split_literal]
+ unfold J
+ congr 1
+ apply fromSides_congr
+ · intro n hn;apply L473M2022.exact_table
+   have bound : ∀ i : Fin 39, address (slot i)<48 := by decide +kernel
+   exact lt_of_le_of_lt hn (bound i)
+ · intro n hn;apply R473M1549.exact_table
+   have bound : ∀ i : Fin 39, address (slot i)<48 := by decide +kernel
+   exact lt_of_le_of_lt hn (bound i)
+end
+end StructureCompetition.Physical45.Radial.FiveReduction.Fast34
