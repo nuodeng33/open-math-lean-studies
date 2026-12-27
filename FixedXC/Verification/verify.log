@@ -1,0 +1,862 @@
+2026-12-27T07:37:16+00:00 Compiling --trust=0 -j1 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+plausible a8bf4891aaf66ddc65658bd750547a9bf92d24e9
+LeanSearchClient bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c
+importGraph f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4
+proofwidgets b73b2425e20b658d63cd5ae2ed30be6348834470
+aesop ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2
+Qq 18f91fdfbd847b5caa9f53cab0431d61a070bb7e
+batteries 18769424d1fbdc9c879be31a1c59d2f3aa5622b1
+Cli 34f029c3662d55f9d83b8231c636030769aaa555
+[1/166] PolygonXC.GlobalDefs f5927200f0d1732d4fcb74a4d68a0a18d1bc9d939c54f2c8cb7b0b2948a215eb
+[2/166] FixedXC.Slice 443f59a31e13188934c7bd88f29d03a5733c9ca718a974d7818e46bb464edf4e
+[3/166] FixedXC.FacetTests a27a496eb882a137efb12928c5cbe1b8388b1a507ab5ff0cb6abbfa39ba0e351
+[4/166] FixedXC.FacetSeparation cd3a18e2450e3320caf2bdd14c3ec918d4ea150a87c4fe5afac48a2ed31b0ae4
+[5/166] FixedXC.BoundedGraph 9e8491478c505c25a5c590ec8b9aac2f5ee9fd3cbd3041a996d1dcfd5c61ec92
+[6/166] PolygonXC.Basic a1683c602e9edb288e76106b71351beda16d2c6659e648ebb1e06917033a0d32
+[7/166] FixedXC.SlackBalance b4d720df4070849c23495ab73dc200b0a674c8b7006368f168d5c3b51fb721f9
+[8/166] FixedXC.SlackLift 11015ac07651d5df927fe99202a57f8b267748cae526fe312e7bb85cb183f98e
+[9/166] FixedXC.FacetList 250b955ed3b8b494a1dcf9a0f846471df42f5370ded355fdce7d684078846f05
+[10/166] FixedXC.FinitePresentation d7f5bc4b7539eeb1836d87e15102309ec7e54a3f60b5d2a88b9d204f46c3e43f
+[11/166] FixedXC.FacetCount 204b63dfd29c0671a7d6189c38c382621aa750b7fc3af5d4d6d6cb7c2e103989
+[12/166] PolygonXC.LowerBasis be459c9b8ff083aa394d1efeb62013f8db6d612503bb3535fe281ba259e2481f
+[13/166] PolygonXC.LowerProjection 01085a98809d759ad73e0a69e1bbf3f77389e2a281d73cda0952dcc9f9dc0db4
+[14/166] FixedXC.VertexField 0b705c7efc87e3d0bdb2621c0e7bb3326721964840d70794b53c0d10d4aa2b68
+[15/166] PolygonXC.LowerField 4952c045150ba6b6238f5993a8cba9eb7988ec03b42d985078fd57f5941ab632
+[16/166] PolygonXC.LowerDense ee03becb5a14040bb6fde3f93c0b0f1bf8ebf73cd6ed56809f7de328734cd812
+[17/166] FixedXC.Generic 8481e543aff6ced6dcace065c3d948efe0f48f90122e1df70b8687ff90ea1ee7
+[18/166] FixedXC.Balance db7bd403a5b4593806e0619ef1b116580c3dd642d21b5b5c5895f547f5e947e3
+[19/166] FixedXC.Economy aac14dd025904aab279512ce05e2e2cc8de72e338ea0dd4b2130be124f0b13e9
+[20/166] FixedXC.Lift b436b52de80542bf4aec580c66e37e6e37e8bff1d3a8481b847b0bbb4ee6c488
+[21/166] FixedXC.RankReduction 7aacaad47d3f8a912ac5726496f15a3db894542ac51360e06fd2d1da34f6991b
+[22/166] FixedXC.Growth 90b488d0e14f8bc437be097b902bd3a01dade0aaf7bca85658c31aeed2a006fe
+[23/166] FixedXC.DimensionBounds 22473e4bf94854511196fcb54c2c0a65d25675c954d566bda40053034afec334
+[24/166] FixedXC.Defs b87ebb2cb22588fc5cbbd58bf3fa3384039f94137781b7475e6f725646fe507b
+[25/166] FixedXC.Bands 34cf380f9d6b0d6f69dea28e367d163b132d9151c90e3d12334efd6f549af914
+[26/166] FixedXC.Envelope 57fa608e7e1626385c4b7e035bea1de8aaf5d80da44a54447dd31efc2a31cf60
+[27/166] FixedXC.Scale 63a36935f14572ed4270770702b1c87c6dde2711c45fdbc7af9fb483bb2eca03
+[28/166] FixedXC.Label b0183fd6aece3453ba2dfc64cca6f84d825eda6cd16813eaeea742d78c7ce16a
+[29/166] PolygonXC.ShareDictionary 09af56bc712094fb3f8f375b0d3ece3543589d08cebfebcd3ecfcccb2cb427d7
+[30/166] FixedXC.Stable 88948d0994bf562fd4a1f5cef8a797a08bb0f24e73f6937372dca25d59fc77ea
+[31/166] FixedXC.Combine 05313a7cb253e0deac30c9b0deb2ffc212e5879a9cef36ffb45abec15cada5d4
+[32/166] FixedXC.Signal 96b1c801be0a90ccaa531fb64e74f349d5b0d0c3a28e9e6623878a961e3d58de
+[33/166] FixedXC.Packet f0be3dfc8d687a9643a2939c9ccb70ea7978d01d392faca56336d2219f5d5b2d
+[34/166] FixedXC.Masks 5d7ca4bc65e6268b4692d303eb70de51b59d61da1fb36a5c03c7051cdd0833dc
+[35/166] FixedXC.Reserve d83cb4cc1b2a702ee3aa80470a6d7fd64f58855df229f241681ba01e26487c3d
+[36/166] FixedXC.Compression 6fd9a0f025885b5a097b004aa21b7f745101a371934debb4f35dd1ca55cbbaeb
+[37/166] FixedXC.Parameters 05d9593a09d1c30f0449d7957ad616c23dc1f9a5c6c733998f7194a1a4e445f1
+[38/166] FixedXC.Peeling ef3e7e4f45d01120542cb3f54ddf0e7b36c89cd24d47260af41cc142cecca700
+[39/166] FixedXC.AnchorDefs c1b8c75e7352fc89d1dcf3019070485769312136ed3fdaf81d019028c78dc84b
+[40/166] FixedXC.RamseyBound 597d97fccca3ec17178c51aa934313b759062e1a18b1fb8a6e25b2b6cbd3ad3e
+[41/166] FixedXC.Ramsey 4dee48a95c55bd048236dac5f29757fbeb366e90d54f131518d370c8cf6495b0
+[42/166] FixedXC.Window a23ad987676b646ab8c95ef17d502b265d180ba66dda111871926a6a6c087541
+[43/166] FixedXC.Plucker 1aad8d9d0460eff8ec8f9fc9f687c6fd913dc61a61fec335cde0cbe0ee658b10
+[44/166] FixedXC.Anchor 2d9332dcf320b37d63240b7d69b6f03ebf76cb783ccfabe564834df8e35cef1b
+[45/166] FixedXC.AnchorRatio f0fabdfd320da2e56ba9173e290735f1fc57e2b4163c0b39152ffab92a811b20
+[46/166] FixedXC.Thin 61b9b429b42980fb0f5be4d75993379d84ead456eeb4b5fdb644091f92718308
+[47/166] FixedXC.Palette 70ebd154223e1a5119503b66b67cbf97cc6f169cd1b910d2ce9be0b4327a9ad7
+[48/166] FixedXC.ThinRank c2c1bf53f29a0387fd86b6154bdb51e505a37b01bd29c6c5bef0ef876df26c01
+[49/166] FixedXC.FixedRank 00bebd6b60c2f671e79fad2cbc9ea7d37309c22442a6a9570df2e827cf59ab24
+[50/166] FixedXC.Sublinear e5e63fe99bf2acb225511e1fab094208256c85a1710e3754f34e9c9be1f62375
+[51/166] FixedXC.Facets 76225f3df8d9c81bff32d57df23b2b27b94f13603f3315c77c934c66a71c87ac
+[52/166] FixedXC.GeometricLift 2fe4fde0c9d5a9eabafdacc4c0c1e7a51a3615c5f7183ad02b6bab3dcc48d28a
+[53/166] FixedXC.UniversalScale 69b81c12ebd39612c48d041c5949252325a92f3348379361c4c54dd33489d847
+[54/166] FixedXC.WideLabel f85d9889e372999f3a577bc9467d4cdfe31bde0dc61f6033f8a3fb76d65227d2
+[55/166] FixedXC.Region 51a1f27aae57dfdb9a7bd26ce25ee7dfe76d9e742fce9480803ee661531f9d3d
+[56/166] FixedXC.Steady 3b45c90382286768d4cea2802522dc79710f7888dfc165e494be8571870ea381
+[57/166] FixedXC.Layout b78e7e4ff4594f0eae91f517dfa9ae035d9c4e3048c77cada854c7895e1801fb
+[58/166] FixedXC.Peak c3ea4a7877faf92641c565802c021705a31b3bd72ee5e9d0189ef7fde34387f9
+[59/166] FixedXC.Receiver 99d3bb6e8b6475bc14883e54bfbf331f0d9a0a7933ce0908956e1d009e35b588
+[60/166] FixedXC.Routing 3a2cb08c5555ae45a40d346c01ce8a21af082542f41827a197c8119b389b013d
+[61/166] FixedXC.Choice c8aee2edc0f19c528924bef9f73c4019d236da2b13bf58f1cfc4a96add063390
+[62/166] FixedXC.Branch 8782845058b6f0f3b9f70822169ec92d0bf5570b1bf3fd1719fd491d59c489ea
+[63/166] FixedXC.BufferedBands b61ea939e806e7c4c9939a77bd04e37e1efef9e0e71009ee59d7516cc9020ec9
+[64/166] FixedXC.GuardBuckets e1f481a608392c920e1f134c7c752ba9c73703430ee3a0aeff864da6415a24d4
+[65/166] FixedXC.BucketStar 5f13cea0c40b6ea95048144646f7442103a0861e0834c5a03a72c08835c283d0
+[66/166] FixedXC.BucketChart acb7d1b4aa35ca5642cc5e574f4926df149c4b97b063f38296bbefa333c502b5
+[67/166] FixedXC.BucketRows 97a8d6ffe49ce0f4d96123c8c86d2b3e56d9785ad556cb1608696f74673a5aa0
+[68/166] FixedXC.Buckets d3a2f5326f05928c43d161e0eeedce4cb93c9ee7e25237731d79bda5203ef4ac
+[69/166] FixedXC.GuardedSplit 3684afd5ddd7d9a2d9d9ee945e88e55407ef57d1b2b49a86d682c26664ff39b9
+[70/166] FixedXC.Recursion ce5993b0a3d4a35ad933cadffb03e928a419302aad85d06f44792846fdd7491e
+[71/166] FixedXC.LinearHash 23aa3bbd710edfa51f9f1086e3bc6ae40225508de20ec54fd2ba59bd9aab5202
+[72/166] FixedXC.Saving 64a1661a3d7511bd9fed4a5c1b6c2d63baa83af7b32b6c9044c774463b7db31c
+[73/166] FixedXC.Exponent 640bfd7a426815571c6068591d1deac18a54cbe4899f7c8239a5f86eb8fb554e
+[74/166] FixedXC.PowerBounds 38b86dd36deddbd2826bc18fffea2b535bda542f192f13eceb434d1c45591803
+[75/166] FixedXC.SupportFrame 88fd0606c27af05724829c256159eabf4b6eb81e81d514c94935fc61a3acacb0
+[76/166] StructureCompetition.Basic 5d0abfccfe525bd4b71f803a1290c63ebabdfedfc89e3aeb92d8ce13fe36bd45
+[77/166] StructureCompetition.MenuError a3c8fc7388612d906ace0689cbd32d18a5903388c0cc4bf48c40a7949dd7a4ff
+[78/166] PolygonXC.Strategies 4a69319b4fcbbc55f977cb253c05be6e8f1b924dacb097f0823c5e6d7b4df667
+[79/166] PolygonXC.GlobalRows 74f0d339654466e037b018ea3669438e84271270d8229e093245454449df1410
+[80/166] PolygonXC.GlobalColumns caed2c45224aa180a1b6caae3a652d199335e1b0734684ad97d5ca5bf48659b9
+[81/166] PolygonXC.Planar afe41330bb9908efbad3015c96781f845e4f75284961519d43605b52bbcf3456
+[82/166] PolygonXC.Rank 19234695463d042a5bf2ff86e017c68b8e94e0285683bb66faf84de39e04542a
+[83/166] PolygonXC.Lower b54ac931914c3c7427fe791327f1a8afd22179a0cb5eab024d273fc33bc28160
+[84/166] PolygonXC.Tangent c27626e5b86123fd1e8819c09905fa9ed9709e4e18620ab20dbb6a2d0ade2796
+[85/166] PolygonXC.Capacity 1cbdf08d6f4c280d483383e0582af9a591aa662d57d193d045fad351236e6f66
+[86/166] PolygonXC.Stability 32a92d5b43ad61308e79af9d3ecd0a53069a2ad004e92fb4951ba1db951d4546
+[87/166] FixedXC.SupportField eba91961b0063c6843deb2989b80805acea2a13eb1dcca9ae40940a4078b4932
+[88/166] FixedXC.MenuLower 36d722a9b0b87a0ecc5383ba251ddb8891a938b3c1a8b3918f381cec5f98a8e0
+[89/166] FixedXC.MenuUpper 7bdc71df892f89aa62f470167892a84854b047e32b503a446d3f0e6648de3869
+[90/166] FixedXC.Threshold ac35523a1920a7fb798a0885283ae8f0ffa8f22afa98f0311fbc60655d906a8f
+[91/166] FixedXC.Gap 086e2e31c5cd8668de4b46ebf45122b6f6ed09097765355069d340980e02b4fe
+[92/166] FixedXC.Power 06675d4f5b510b553bca0c98d96033fbaf99d016c9971b0138543937c6e56b26
+[93/166] FixedXC.GeometricFacets a7ed6c6a675a8c0de7232db1d9e8f2292c805f10d25ff54b185148518db71d49
+[94/166] FixedXC.Questions ca658de13446cb3b1f2548c4163fb6829e9370862e1a9252139d8688066e32fc
+[95/166] FixedXC.SpatialOrder 3a1aa9eebd02569a96db51f9ef685acf1fa7154ed43bac02db467b8a979e07ae
+[96/166] PolygonXC.Samples 2bed84d2e6d20efb2e21b128f3e594916b4b9445f9d2a18eba440d1a8c8134cd
+[97/166] PolygonXC.Axis 4945c05f87fbc5fc088c1aff61b31394d1468647f616ea3e5fefae4f40891c0a
+[98/166] PolygonXC.Cross 9293f9d920f6f00d059288186eeefbb43a5e1897dd927b7ea756465eebffa8b0
+[99/166] PolygonXC.Ledger 5dadf962c9bc9285ab9398d17f5da250805ffae30f5b6825df30b31ad882fe27
+[100/166] PolygonXC.Frame 229db5006d491160018c5434332a0c7c30662a76450a098f3ef4a5eb35ff7bde
+[101/166] PolygonXC.Costs acb3040161eb891f8f1836ae8f3c9c2f2b9df33d7479c385b702adb55f529681
+[102/166] PolygonXC.Transfer 2c247b4dec0a229932c03e3ef1c98e0a305a5c38ff5ab1bcbc34efb7777247aa
+[103/166] PolygonXC.CyclePath 760b66fe3190b7b75a982afd7773c87fa288ba0ac0331a5c456885a217d61084
+[104/166] PolygonXC.CyclePay 2624a3ed25ba0bd26c8f6072b37d2588c7c6a3a6b93372501bea281b61e09367
+[105/166] PolygonXC.CycleScale 6a31cc8a42e8f4a5dda30a2647564f5b4fc0f6656d8f5fbbf772d59a3f11777d
+[106/166] PolygonXC.Cycle 0b719f401e99a2d431ea644defa17d6583dd151921769488adc6a1c9a48d08c0
+[107/166] PolygonXC.CycleLaw 8020d8960380c0b048daddbdbfdb148c23433745eea7c340965b6ef2e8994112
+[108/166] PolygonXC.Guard 91cd24a1545aca0f3811018821bde032c602fc03137158e68c93f2a7d993b133
+[109/166] PolygonXC.Choose 7d5a0027c411872277274b4a18cef24ea26de7e7403904443f20583864976dcb
+[110/166] PolygonXC.Normalize 7ca3bd384a57421039c40ac88b0779b77362529c471a4743712ddf168f001fe7
+[111/166] PolygonXC.ShareResidual 25086a42cd6020cfd48dd8d1f97069f8a9a906bdb83e218740338fcc37367ed2
+[112/166] PolygonXC.ShareBlock 16fec28ff21ec75136d152daae5c45dba50373963d02fe1936866c022963c346
+[113/166] PolygonXC.Residual 469679a86fb560f60e0b97434eaba9411ddf805f000f6f41b705a4ae0af8f889
+[114/166] PolygonXC.Ray c066fbf8a6821ef28aee9823481c5ff15f507a161b5c484133e7926e1ea3a207
+[115/166] PolygonXC.Gap 3c6b73eafd8085658e1f12847c03f17d5a188f4cdcca5cb72dc121fcb0ae64eb
+[116/166] PolygonXC.Extraction 48cb52ac0de7cd14e69aac41b8cb468b663a8644d9dcbe81696dfdb4787014f5
+[117/166] PolygonXC.Assemble c1835ea15c69c4482e12dd5e869f43b010f5e403fe9069fd260fb141a7166979
+[118/166] PolygonXC.Chain 7d8be2a2ba27e4952379fec0328de395a82d39ae8fa2be3ac29782143dac8489
+[119/166] FixedXC.SpatialSection b5610ae61a3586622ba075522a04d1dbf1ee4a2a6b44afe2434ed5bc97b51867
+[120/166] FixedXC.SpatialCover fdfc5a69e7af022c1fecba8e83a33163c0c36540ba2e49ccd843363b7075f438
+[121/166] FixedXC.Spatial c95e73f4953b365353d50c7ebf310d55f1812d1e642d310c986549e96efc1606
+[122/166] FixedXC.SpatialMoment 1f8ec6f269e5548245e8a8a05c8d3ec52f3d45a1efed42cca00dc2b8b1acd697
+[123/166] FixedXC.SpatialCentres dacea43b14843551bafb0d88f7f74852f1712c96321b5bd7e638dc73944b76cb
+[124/166] FixedXC.SpatialWeakCone f5b3b1c61c23c9aeefa99eb4261b421ef907755ae0fb47a91279a6a39de081d7
+[125/166] FixedXC.SpatialWeakSign 02fd9c77aebdbd8376f2d2cd10d2780cd1e2b2200301e4a08bb647017732b037
+[126/166] FixedXC.SpatialWeakRank 16d3dc7814051762068005603eb37454d5bb74f3654cb5dbcd1d695f059c641f
+[127/166] FixedXC.SpatialWeak 7fc8089303f6d1577cf8cbc2d66b4422346453e7bd565c89aa480e387dae3586
+[128/166] FixedXC.SpatialWeakPower db4a4b3de9cbadb2c0a50b375d2b036d366c5d8b502c1acf2011efd9471e3fbf
+[129/166] FixedXC.GridFold d2743c5ee11c089ca2cf4bbfe7ee2ffbc95e673f641892d42a30c8e9d8416801
+[130/166] FixedXC.GridQuad 011929b0e698cfe3a95b6c68a800771087ace8e5666044666e5013d035f51a61
+[131/166] FixedXC.SpatialWeakLimit 47dc835e06c0ca2a5a77a3cfae09a6cc048ef5cad58433b1b91f1d8353b47db5
+[132/166] FixedXC.SpatialWeakIff c7115554c2087c679f9bfc9cd0e2e911f8dd27bdccae7a3374f0ab490d67b61a
+[133/166] FixedXC.SpatialWeakCharts 8029130eced2c079315f28da8aaf712506a27be7ca48b287cd201769972f842d
+[134/166] FixedXC.SpatialWeakGrid 38234d9cdadaf4bd69039b1514486d62e8a5cd81649d49d8280d90e7e0dce4f4
+[135/166] FixedXC.GridUpper 5e8baf9d150bc73bd4334d67b41750feac6f74ebd9f7e22dba58441bb0609dcb
+[136/166] FixedXC.GridLower d1b441bc516771955b680615c297c38c8e764e4b2eaf7d70ca9dde4964f9aea9
+[137/166] FixedXC.SpatialWeakGridCount 489823bd3f1fcd59b4ae01151a89c916fa5fa0d2db67835a9405ca3cfdf641e7
+[138/166] FixedXC.SpatialWeakGridCover 76a45e5656c429dfb9931e0e2a05f28c8ebf2685821a8aa07c7a59d79a55da5d
+[139/166] FixedXC.SpatialWeakGridHull 8376019f53578115e8effd2f926b67be2f34c2bdf2381825c300249f8a91725f
+[140/166] FixedXC.GridSeparation 0cd757ca9748696fd604562bd506447a6616e8b781a9a1b6c3d426e6c321f0ba
+[141/166] FixedXC.SpatialWeakRectangle 3a58e4ee5a8c7d6dd32a42371a7788b1ee9830ea3946f1e1fc2c985f1de83052
+[142/166] FixedXC.RapidDirectMasks bb429e8ec4eb87b4cbfe5d108b7d41dbd21ed074eaf96ec70e58d6703d3e9fcb
+[143/166] FixedXC.RapidDirectWidth e29382f2e7503c56694e77d4e3f0cb804886b658435fa6be4db795b074f4fb12
+[144/166] FixedXC.RapidDirectCost e997a5c53c79e1936093b92f887c099f8fb739a664b1993820e39ecc0739bfdc
+[145/166] FixedXC.RapidDirectStride 824428bf9356e59223a0d2bcfda296887343a8eed479256430aff6c7608885da
+[146/166] FixedXC.RapidDirect 3c1f286a09530050b1210b2622b663dd025a040e7d1830f0c2db7be184155979
+[147/166] FixedXC.RapidDirectLower 44ffa72e186c111047c010d291240213b413dcb32127f737037f971f963f9eca
+[148/166] FixedXC.Attainment 800b4df5881b79d8737ad8667016171bce4c08144901a387ab363fb00b288e7f
+[149/166] FixedXC.MenuHull 32ae150618dbc4edd69690e644c8c1ebd79cb34089e27c02c4fc0005332e884e
+[150/166] FixedXC.ConicMenuStep 26ddd85f345969174f53d50bf9411fa9fc954a3d18f55df95c7dc6f34717791b
+[151/166] FixedXC.ConicMenu 97e43dbcfea5c6f80f6b0c7a867937f14885394c3c1d5e05650f72407e3967d1
+[152/166] FixedXC.MenuThreshold 503de1d8638b6b06535b15d0436d7d9b042074ff858f2958dcca9a6d150f48f2
+[153/166] FixedXC.MenuSample e0a90c73a92b9377df51988810c15372edaccb99b3adddb75dbc3b7454692122
+[154/166] FixedXC.FiniteWitness fd5187ca008deede28c77d1f771c4a15b053f13e556e380d4c2809e0d1b4d8ed
+[155/166] FixedXC.MenuProfile 9f91732038514728915267e349844f30f8d351b6321fca8a15a2c83b982aa933
+[156/166] FixedXC.LibraryGrid 2e79c4f31c1200d5f8380d5398078d82a38566bab61abdd283d320b2e979f87c
+[157/166] FixedXC.LibraryRay a46555057159baa0a94fae4b409a4fac6d748425a1fa6414f5faa200415a1330
+[158/166] FixedXC.LibraryNet 3a949ff5edb9cee3d081fc5645eaaf86b61b66a61e045a12a75f125e30ce8e63
+[159/166] FixedXC.LibraryPackingGrid bcfaafdf8a2a337682353bc0386494cb66fbed929ceacf680cbbc5e7bceab811
+[160/166] FixedXC.LibraryPackingCode 7f435cedeab4bb78d4875f0560fc477e1e8a4825c6de050ca874221f721b0bb1
+[161/166] FixedXC.LibraryPackingCount 73a370ea9645b76f44c152e1642388f0731490eb9f77f1a2037bcacd9ce7585b
+[162/166] FixedXC.LibraryPacking 7f859e8e16dabf9470ebb9a4cd9ef2fd778c0a246a4b5025c8ed2862a928b1c1
+[163/166] FixedXC.LibraryRate 7c5acaf17fd947189027833f4b4755cd88609d948ef30ba5d0af14e13f0fc6bf
+[164/166] FixedXC.PaddedHull 01c8a72763a44f6a35bc8af522b10c76ab109bcdd38890f634afb875bf6fa2ef
+[165/166] FixedXC.LongMenus abc116e83e384c71784c7757d36010200ab5f6cbc64155007a460056b33b2a7a
+[166/166] FixedXC 4d456afbf584cb0a5d1da50ddbc1a800443ef41ffa59a265fb890565b7224933
+2026-12-27T07:41:06+00:00 Checking declarations and dependencies
+'FixedXC.sublinear_extensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.bounded_extensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.sublinear_facets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.bounded_extensions_of_inequalities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.fixed_dimension_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.sublinear_factorizations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.exact_nonnegative_factorizations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.worstRank_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.generic_menu_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.generic_menu_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.menu_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.sublinear_menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.adjacent_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.long_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.fixed_dimension_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.power_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.power_facets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.power_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.power_menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.fixed_dimension_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.Spatial.ordered_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.Spatial.moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.Spatial.centre_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.Spatial.cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.geometric_extension_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.facetCosts_eq_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.power_geometric_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.power_vertex_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.Spatial.weak_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.Spatial.weak_odd_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.Spatial.split_iff_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.Spatial.charts_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.Spatial.Prism.exact_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.Spatial.Prism.no_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.Direct.moment_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.Direct.moment_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.Direct.moment_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.Library.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.Library.sharp_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.Library.long_at_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.sublinear_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.Spatial.Grid.separation_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.Spatial.Grid.grid_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.Spatial.Grid.root_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedXC.Spatial.rectangle_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE PolygonXC.GlobalDefs
+MODULE FixedXC.Slice
+MODULE FixedXC.FacetTests
+MODULE FixedXC.FacetSeparation
+MODULE FixedXC.BoundedGraph
+MODULE PolygonXC.Basic
+MODULE FixedXC.SlackBalance
+MODULE FixedXC.SlackLift
+MODULE FixedXC.FacetList
+MODULE FixedXC.FinitePresentation
+MODULE FixedXC.FacetCount
+MODULE PolygonXC.LowerBasis
+MODULE PolygonXC.LowerProjection
+MODULE FixedXC.VertexField
+MODULE PolygonXC.LowerField
+MODULE PolygonXC.LowerDense
+MODULE FixedXC.Generic
+MODULE FixedXC.Balance
+MODULE FixedXC.Economy
+MODULE FixedXC.Lift
+MODULE FixedXC.RankReduction
+MODULE FixedXC.Growth
+MODULE FixedXC.DimensionBounds
+MODULE FixedXC.Defs
+MODULE FixedXC.Bands
+MODULE FixedXC.Envelope
+MODULE FixedXC.Scale
+MODULE FixedXC.Label
+MODULE PolygonXC.ShareDictionary
+MODULE FixedXC.Stable
+MODULE FixedXC.Combine
+MODULE FixedXC.Signal
+MODULE FixedXC.Packet
+MODULE FixedXC.Masks
+MODULE FixedXC.Reserve
+MODULE FixedXC.Compression
+MODULE FixedXC.Parameters
+MODULE FixedXC.Peeling
+MODULE FixedXC.AnchorDefs
+MODULE FixedXC.RamseyBound
+MODULE FixedXC.Ramsey
+MODULE FixedXC.Window
+MODULE FixedXC.Plucker
+MODULE FixedXC.Anchor
+MODULE FixedXC.AnchorRatio
+MODULE FixedXC.Thin
+MODULE FixedXC.Palette
+MODULE FixedXC.ThinRank
+MODULE FixedXC.FixedRank
+MODULE FixedXC.Sublinear
+MODULE FixedXC.Facets
+MODULE FixedXC.GeometricLift
+MODULE FixedXC.UniversalScale
+MODULE FixedXC.WideLabel
+MODULE FixedXC.Region
+MODULE FixedXC.Steady
+MODULE FixedXC.Layout
+MODULE FixedXC.Peak
+MODULE FixedXC.Receiver
+MODULE FixedXC.Routing
+MODULE FixedXC.Choice
+MODULE FixedXC.Branch
+MODULE FixedXC.BufferedBands
+MODULE FixedXC.GuardBuckets
+MODULE FixedXC.BucketStar
+MODULE FixedXC.BucketChart
+MODULE FixedXC.BucketRows
+MODULE FixedXC.Buckets
+MODULE FixedXC.GuardedSplit
+MODULE FixedXC.Recursion
+MODULE FixedXC.LinearHash
+MODULE FixedXC.Saving
+MODULE FixedXC.Exponent
+MODULE FixedXC.PowerBounds
+MODULE FixedXC.SupportFrame
+MODULE StructureCompetition.Basic
+MODULE StructureCompetition.MenuError
+MODULE PolygonXC.Strategies
+MODULE PolygonXC.GlobalRows
+MODULE PolygonXC.GlobalColumns
+MODULE PolygonXC.Planar
+MODULE PolygonXC.Rank
+MODULE PolygonXC.Lower
+MODULE PolygonXC.Tangent
+MODULE PolygonXC.Capacity
+MODULE PolygonXC.Stability
+MODULE FixedXC.SupportField
+MODULE FixedXC.MenuLower
+MODULE FixedXC.MenuUpper
+MODULE FixedXC.Threshold
+MODULE FixedXC.Gap
+MODULE FixedXC.Power
+MODULE FixedXC.GeometricFacets
+MODULE FixedXC.Questions
+MODULE FixedXC.SpatialOrder
+MODULE PolygonXC.Samples
+MODULE PolygonXC.Axis
+MODULE PolygonXC.Cross
+MODULE PolygonXC.Ledger
+MODULE PolygonXC.Frame
+MODULE PolygonXC.Costs
+MODULE PolygonXC.Transfer
+MODULE PolygonXC.CyclePath
+MODULE PolygonXC.CyclePay
+MODULE PolygonXC.CycleScale
+MODULE PolygonXC.Cycle
+MODULE PolygonXC.CycleLaw
+MODULE PolygonXC.Guard
+MODULE PolygonXC.Choose
+MODULE PolygonXC.Normalize
+MODULE PolygonXC.ShareResidual
+MODULE PolygonXC.ShareBlock
+MODULE PolygonXC.Residual
+MODULE PolygonXC.Ray
+MODULE PolygonXC.Gap
+MODULE PolygonXC.Extraction
+MODULE PolygonXC.Assemble
+MODULE PolygonXC.Chain
+MODULE FixedXC.SpatialSection
+MODULE FixedXC.SpatialCover
+MODULE FixedXC.Spatial
+MODULE FixedXC.SpatialMoment
+MODULE FixedXC.SpatialCentres
+MODULE FixedXC.SpatialWeakCone
+MODULE FixedXC.SpatialWeakSign
+MODULE FixedXC.SpatialWeakRank
+MODULE FixedXC.SpatialWeak
+MODULE FixedXC.SpatialWeakPower
+MODULE FixedXC.GridFold
+MODULE FixedXC.GridQuad
+MODULE FixedXC.SpatialWeakLimit
+MODULE FixedXC.SpatialWeakIff
+MODULE FixedXC.SpatialWeakCharts
+MODULE FixedXC.SpatialWeakGrid
+MODULE FixedXC.GridUpper
+MODULE FixedXC.GridLower
+MODULE FixedXC.SpatialWeakGridCount
+MODULE FixedXC.SpatialWeakGridCover
+MODULE FixedXC.SpatialWeakGridHull
+MODULE FixedXC.GridSeparation
+MODULE FixedXC.SpatialWeakRectangle
+MODULE FixedXC.RapidDirectMasks
+MODULE FixedXC.RapidDirectWidth
+MODULE FixedXC.RapidDirectCost
+MODULE FixedXC.RapidDirectStride
+MODULE FixedXC.RapidDirect
+MODULE FixedXC.RapidDirectLower
+MODULE FixedXC.Attainment
+MODULE FixedXC.MenuHull
+MODULE FixedXC.ConicMenuStep
+MODULE FixedXC.ConicMenu
+MODULE FixedXC.MenuThreshold
+MODULE FixedXC.MenuSample
+MODULE FixedXC.FiniteWitness
+MODULE FixedXC.MenuProfile
+MODULE FixedXC.LibraryGrid
+MODULE FixedXC.LibraryRay
+MODULE FixedXC.LibraryNet
+MODULE FixedXC.LibraryPackingGrid
+MODULE FixedXC.LibraryPackingCode
+MODULE FixedXC.LibraryPackingCount
+MODULE FixedXC.LibraryPacking
+MODULE FixedXC.LibraryRate
+MODULE FixedXC.PaddedHull
+MODULE FixedXC.LongMenus
+MODULE FixedXC
+PROOF FixedXC.sublinear_extensions -> FixedXC.Economy.worst_littleO
+PROOF FixedXC.sublinear_extensions -> FixedXC.Economy.extensions
+PROOF FixedXC.sublinear_extensions -> FixedXC.formulation_of_test_width
+PROOF FixedXC.sublinear_extensions -> FixedXC.balance_width
+PROOF FixedXC.sublinear_extensions -> FixedXC.formulation_of_balanced_lift
+PROOF FixedXC.sublinear_extensions -> FixedXC.economy
+PROOF FixedXC.sublinear_extensions -> FixedXC.fixed_rank
+PROOF FixedXC.sublinear_extensions -> FixedXC.uniform_of_piece
+PROOF FixedXC.sublinear_extensions -> FixedXC.peel
+PROOF FixedXC.sublinear_extensions -> FixedXC.stitch
+PROOF FixedXC.sublinear_extensions -> FixedXC.piece_of_rank
+PROOF FixedXC.sublinear_extensions -> FixedXC.rapid_piece
+PROOF FixedXC.sublinear_extensions -> FixedXC.thin_rank
+PROOF FixedXC.sublinear_extensions -> FixedXC.Thinning.all_ranks
+PROOF FixedXC.sublinear_extensions -> FixedXC.Thinning.ranked
+PROOF FixedXC.sublinear_extensions -> FixedXC.Thinning.rapid_scaled
+PROOF FixedXC.sublinear_extensions -> FixedXC.Thinning.span_scaled
+PROOF FixedXC.sublinear_extensions -> FixedXC.Thinning.column_basis
+PROOF FixedXC.sublinear_extensions -> FixedXC.Ramsey.explicit
+PROOF FixedXC.sublinear_extensions -> FixedXC.plucker
+PROOF FixedXC.sublinear_extensions -> FixedXC.anchor_span
+PROOF FixedXC.sublinear_extensions -> FixedXC.ordered_minor_of_full_rank
+PROOF FixedXC.sublinear_extensions -> FixedXC.Masks.words
+PROOF FixedXC.sublinear_extensions -> FixedXC.Masks.changes
+PROOF FixedXC.sublinear_extensions -> FixedXC.compress_width
+PROOF FixedXC.sublinear_extensions -> FixedXC.compressed
+PROOF FixedXC.sublinear_extensions -> FixedXC.pool
+PROOF FixedXC.sublinear_extensions -> FixedXC.Label.outside
+PROOF FixedXC.sublinear_extensions -> FixedXC.correction
+PROOF FixedXC.sublinear_extensions -> FixedXC.Label.copied
+PROOF FixedXC.sublinear_extensions -> FixedXC.base
+PROOF FixedXC.sublinear_extensions -> FixedXC.Bands.stable_at
+PROOF FixedXC.sublinear_extensions -> FixedXC.pay_nonneg
+PROOF FixedXC.sublinear_extensions -> FixedXC.stable_identity
+PROOF FixedXC.sublinear_extensions -> FixedXC.major_nonneg
+PROOF FixedXC.sublinear_extensions -> FixedXC.Rapid.majors
+PROOF FixedXC.sublinear_extensions -> FixedXC.exists_label
+PROOF FixedXC.sublinear_extensions -> FixedXC.staircase
+PROOF FixedXC.sublinear_extensions -> FixedXC.Rapid.amplify
+PROOF FixedXC.sublinear_extensions -> FixedXC.budget_le
+PROOF FixedXC.sublinear_extensions -> PolygonXC.Share.Dictionary.width
+PROOF FixedXC.bounded_extensions -> FixedXC.test_coordinates
+PROOF FixedXC.bounded_extensions -> FixedXC.formulation_of_test_width
+PROOF FixedXC.bounded_extensions -> FixedXC.fixed_rank
+PROOF FixedXC.bounded_extensions -> FixedXC.thin_rank
+PROOF FixedXC.bounded_extensions -> FixedXC.compressed
+PROOF FixedXC.sublinear_facets -> FixedXC.worstFacets_bound
+PROOF FixedXC.sublinear_facets -> FixedXC.bounded_extensions_of_inequalities
+PROOF FixedXC.sublinear_facets -> FixedXC.slack_coordinates
+PROOF FixedXC.sublinear_facets -> FixedXC.formulation_of_slack_width
+PROOF FixedXC.sublinear_facets -> FixedXC.balance_coefficients
+PROOF FixedXC.sublinear_facets -> FixedXC.Graph.extension
+PROOF FixedXC.sublinear_facets -> FixedXC.fixed_rank
+PROOF FixedXC.sublinear_facets -> FixedXC.thin_rank
+PROOF FixedXC.sublinear_facets -> FixedXC.compressed
+PROOF FixedXC.bounded_extensions_of_inequalities -> FixedXC.formulation_of_slack_width
+PROOF FixedXC.bounded_extensions_of_inequalities -> FixedXC.fixed_rank
+PROOF FixedXC.fixed_dimension_bounds -> FixedXC.full_dimensional_lower
+PROOF FixedXC.fixed_dimension_bounds -> FixedXC.generic_lower
+PROOF FixedXC.fixed_dimension_bounds -> FixedXC.Lower.vertex_field
+PROOF FixedXC.fixed_dimension_bounds -> FixedXC.Lower.generic_vertices
+PROOF FixedXC.fixed_dimension_bounds -> PolygonXC.Lower.subspace_retraction
+PROOF FixedXC.fixed_dimension_bounds -> PolygonXC.Lower.card_le_generators
+PROOF FixedXC.fixed_dimension_bounds -> FixedXC.Economy.worst_littleO
+PROOF FixedXC.sublinear_factorizations -> FixedXC.Economy.worstRank_littleO
+PROOF FixedXC.sublinear_factorizations -> FixedXC.Economy.matrix
+PROOF FixedXC.sublinear_factorizations -> FixedXC.rank_coordinates
+PROOF FixedXC.sublinear_factorizations -> FixedXC.fixed_rank
+PROOF FixedXC.exact_nonnegative_factorizations -> FixedXC.Economy.factor
+PROOF FixedXC.exact_nonnegative_factorizations -> FixedXC.rank_coordinates
+PROOF FixedXC.exact_nonnegative_factorizations -> FixedXC.fixed_rank
+PROOF FixedXC.worstRank_lower -> FixedXC.SupportFrame.rank_lower
+PROOF FixedXC.worstRank_lower -> FixedXC.SupportFrame.class_bound
+PROOF FixedXC.worstRank_lower -> PolygonXC.Dictionary.normalized
+PROOF FixedXC.generic_menu_lower -> FixedXC.SupportFrame.menu_lower
+PROOF FixedXC.generic_menu_lower -> FixedXC.SupportFrame.dictionary_field
+PROOF FixedXC.generic_menu_lower -> FixedXC.SupportFrame.exists_of_size
+PROOF FixedXC.generic_menu_lower -> PolygonXC.Lower.subspace_retraction
+PROOF FixedXC.generic_menu_obstruction -> FixedXC.generic_menu_lower
+PROOF FixedXC.generic_menu_obstruction -> PolygonXC.Dictionary.adaptive_zero
+PROOF FixedXC.generic_menu_obstruction -> PolygonXC.Dictionary.robust
+PROOF FixedXC.generic_menu_obstruction -> StructureCompetition.W_inf_le_W
+PROOF FixedXC.generic_menu_obstruction -> StructureCompetition.W_antitone
+PROOF FixedXC.menu_bounds -> FixedXC.generic_menu_lower
+PROOF FixedXC.menu_bounds -> FixedXC.menu_upper
+PROOF FixedXC.menu_bounds -> PolygonXC.Dictionary.normalized
+PROOF FixedXC.menu_bounds -> PolygonXC.Dictionary.menuValue_zero_iff
+PROOF FixedXC.menu_bounds -> StructureCompetition.W_le_menuErr
+PROOF FixedXC.menu_bounds -> StructureCompetition.menuErr_le_iff
+PROOF FixedXC.sublinear_menu -> FixedXC.menu_upper
+PROOF FixedXC.sublinear_menu -> FixedXC.economy
+PROOF FixedXC.sublinear_menu -> StructureCompetition.W_le_menuErr
+PROOF FixedXC.adjacent_gap -> FixedXC.stable_adjacent
+PROOF FixedXC.adjacent_gap -> FixedXC.menu_critical
+PROOF FixedXC.adjacent_gap -> FixedXC.Feasible.add
+PROOF FixedXC.adjacent_gap -> FixedXC.generic_menu_lower
+PROOF FixedXC.adjacent_gap -> StructureCompetition.W_antitone
+PROOF FixedXC.adjacent_gap -> StructureCompetition.W_inf_le_W
+PROOF FixedXC.adjacent_gap -> PolygonXC.Dictionary.menu_close
+PROOF FixedXC.long_coverage -> FixedXC.menu_upper
+PROOF FixedXC.long_coverage -> FixedXC.economy
+PROOF FixedXC.long_coverage -> FixedXC.fixed_rank
+PROOF FixedXC.long_coverage -> StructureCompetition.W_le_menuErr
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.worst_vertices
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.worst_facets
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.worst_matrices
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.geometric
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.uniform_power
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.tree_piece
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.hash_linear
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.tree
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.Fits.step
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.split_guarded_at
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.bucket_rows_at
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.raw_rows
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.star
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.Chart.select
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.Chart.Valid.transfer
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.buffered_buckets
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.select_buffered
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.combine
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.Conditions.combine
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.Conditions.tables
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.partition_next
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.WideLabel.transmit
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.WideLabel.receiver
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.WideLabel.reduce
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.Guarded.steady
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.Guarded.majors
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.Guarded.wide
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.universal_staircase
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.peak
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.Peak.replace
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.Plan.width
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.interpolate
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.real_power
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Power.denom_covers
+PROOF FixedXC.fixed_dimension_power -> FixedXC.staircase
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Thinning.all_ranks
+PROOF FixedXC.fixed_dimension_power -> FixedXC.Thinning.rapid_scaled
+PROOF FixedXC.fixed_dimension_power -> FixedXC.anchor_span
+PROOF FixedXC.fixed_dimension_power -> FixedXC.plucker
+PROOF FixedXC.power_vertices -> FixedXC.Power.geometric
+PROOF FixedXC.power_vertices -> FixedXC.Power.vertices
+PROOF FixedXC.power_vertices -> FixedXC.formulation_of_test_width
+PROOF FixedXC.power_vertices -> FixedXC.Power.Conditions.combine
+PROOF FixedXC.power_facets -> FixedXC.Power.geometric
+PROOF FixedXC.power_facets -> FixedXC.Power.facets
+PROOF FixedXC.power_facets -> FixedXC.formulation_of_slack_width
+PROOF FixedXC.power_factorization -> FixedXC.Power.factor
+PROOF FixedXC.power_factorization -> FixedXC.Power.geometric
+PROOF FixedXC.power_factorization -> FixedXC.factor_of_rank_le
+PROOF FixedXC.power_factorization -> FixedXC.Power.tree
+PROOF FixedXC.power_menu -> FixedXC.Power.geometric
+PROOF FixedXC.power_menu -> FixedXC.Power.worst_matrices
+PROOF FixedXC.power_menu -> FixedXC.menu_upper
+PROOF FixedXC.power_menu -> StructureCompetition.W_le_menuErr
+PROOF FixedXC.power_menu -> StructureCompetition.menuErr_le_iff
+PROOF FixedXC.fixed_dimension_range -> FixedXC.worst_lower
+PROOF FixedXC.fixed_dimension_range -> FixedXC.Power.geometric
+PROOF FixedXC.Spatial.ordered_bound -> FixedXC.Spatial.ordered_extension
+PROOF FixedXC.Spatial.ordered_bound -> FixedXC.Spatial.split_ends
+PROOF FixedXC.Spatial.ordered_bound -> FixedXC.Spatial.quotient_width
+PROOF FixedXC.Spatial.ordered_bound -> FixedXC.Spatial.three_width
+PROOF FixedXC.Spatial.ordered_bound -> PolygonXC.Blocks.chain_bound
+PROOF FixedXC.Spatial.ordered_bound -> FixedXC.formulation_of_test_width
+PROOF FixedXC.Spatial.moment_bound -> FixedXC.Spatial.moment_ordered
+PROOF FixedXC.Spatial.moment_bound -> FixedXC.Spatial.ordered_bound
+PROOF FixedXC.Spatial.centre_bound -> FixedXC.Spatial.quotient_width
+PROOF FixedXC.Spatial.centre_bound -> FixedXC.Spatial.from_vertices
+PROOF FixedXC.Spatial.centre_bound -> PolygonXC.Blocks.chain_bound
+PROOF FixedXC.Spatial.cover_bound -> FixedXC.Spatial.quotient_width
+PROOF FixedXC.Spatial.cover_bound -> FixedXC.Spatial.width_sum
+PROOF FixedXC.Spatial.cover_bound -> FixedXC.formulation_of_test_width
+PROOF FixedXC.geometric_extension_iff -> FixedXC.HasExtendedFormulation.geometric
+PROOF FixedXC.geometric_extension_iff -> FixedXC.HasGeometricExtension.formulation
+PROOF FixedXC.geometric_extension_iff -> FixedXC.Presented.facetCount_le
+PROOF FixedXC.geometric_extension_iff -> FixedXC.presented_of_facet_count
+PROOF FixedXC.facetCosts_eq_geometric -> FixedXC.presented_of_facet_list
+PROOF FixedXC.facetCosts_eq_geometric -> FixedXC.facetSet_finite
+PROOF FixedXC.facetCosts_eq_geometric -> FixedXC.Presented.vertices
+PROOF FixedXC.facetCosts_eq_geometric -> FixedXC.Presented.facetCount_le
+PROOF FixedXC.power_geometric_projection -> FixedXC.power_geometric_facets
+PROOF FixedXC.power_geometric_projection -> FixedXC.presented_of_facet_count
+PROOF FixedXC.power_geometric_projection -> FixedXC.Facet.separating_facet
+PROOF FixedXC.power_geometric_projection -> FixedXC.Facet.Saturated.isFacet
+PROOF FixedXC.power_geometric_projection -> FixedXC.power_facets
+PROOF FixedXC.power_geometric_projection -> FixedXC.HasExtendedFormulation.geometric
+PROOF FixedXC.power_geometric_projection -> FixedXC.Presented.vertices
+PROOF FixedXC.power_geometric_projection -> FixedXC.Presented.facet_is_row
+PROOF FixedXC.power_geometric_projection -> FixedXC.Power.hash_linear
+PROOF FixedXC.power_vertex_projection -> FixedXC.power_vertices
+PROOF FixedXC.power_vertex_projection -> FixedXC.HasExtendedFormulation.geometric
+PROOF FixedXC.power_vertex_projection -> FixedXC.Presented.hull_extremePoints
+PROOF FixedXC.power_vertex_projection -> FixedXC.Power.hash_linear
+PROOF FixedXC.Spatial.weak_bound -> FixedXC.Spatial.weak_extension
+PROOF FixedXC.Spatial.weak_bound -> FixedXC.Spatial.EndSigns.spatial_width
+PROOF FixedXC.Spatial.weak_bound -> FixedXC.Spatial.EndSigns.width
+PROOF FixedXC.Spatial.weak_bound -> FixedXC.Spatial.WeakOrder.endSigns
+PROOF FixedXC.Spatial.weak_bound -> FixedXC.Spatial.EndSigns.split
+PROOF FixedXC.Spatial.weak_bound -> FixedXC.Spatial.split_of_pinned
+PROOF FixedXC.Spatial.weak_bound -> FixedXC.Spatial.slide
+PROOF FixedXC.Spatial.weak_bound -> PolygonXC.Blocks.chain_bound
+PROOF FixedXC.Spatial.weak_odd_bound -> FixedXC.Spatial.weak_odd_extension
+PROOF FixedXC.Spatial.weak_odd_bound -> FixedXC.Spatial.WeakOrder.endSigns
+PROOF FixedXC.Spatial.weak_odd_bound -> FixedXC.Power.geometric
+PROOF FixedXC.Spatial.weak_odd_bound -> FixedXC.Spatial.EndSigns.split
+PROOF FixedXC.Spatial.split_iff_signs -> FixedXC.Spatial.SplitsAt.signs
+PROOF FixedXC.Spatial.split_iff_signs -> FixedXC.Spatial.EndSigns.split
+PROOF FixedXC.Spatial.charts_extension -> FixedXC.Spatial.WeakCharts.width
+PROOF FixedXC.Spatial.charts_extension -> FixedXC.Spatial.weak_matrix
+PROOF FixedXC.Spatial.charts_extension -> FixedXC.formulation_of_test_width
+PROOF FixedXC.Spatial.Prism.exact_two -> FixedXC.Spatial.Prism.min_charts
+PROOF FixedXC.Spatial.Prism.exact_two -> FixedXC.Spatial.Prism.two_charts
+PROOF FixedXC.Spatial.Prism.exact_two -> FixedXC.Spatial.weakCharts_iff
+PROOF FixedXC.Spatial.Prism.exact_two -> FixedXC.Spatial.WeakOrder.of_submodel
+PROOF FixedXC.Spatial.Prism.exact_two -> FixedXC.Spatial.Prism.missed_side
+PROOF FixedXC.Spatial.Prism.no_split -> FixedXC.Spatial.Prism.no_ends
+PROOF FixedXC.Spatial.Prism.no_split -> FixedXC.Spatial.SplitsAt.signs
+PROOF FixedXC.Direct.moment_adjacent -> FixedXC.Direct.all_gaps
+PROOF FixedXC.Direct.moment_adjacent -> FixedXC.Direct.moment_fixed_gap
+PROOF FixedXC.Direct.moment_adjacent -> FixedXC.Direct.powers_rapid
+PROOF FixedXC.Direct.moment_adjacent -> FixedXC.Direct.width_stride
+PROOF FixedXC.Direct.moment_adjacent -> FixedXC.Direct.width
+PROOF FixedXC.Direct.moment_adjacent -> FixedXC.Direct.cost_bound
+PROOF FixedXC.Direct.moment_adjacent -> FixedXC.Direct.masks
+PROOF FixedXC.Direct.moment_adjacent -> FixedXC.Direct.table_exists
+PROOF FixedXC.Direct.moment_adjacent -> FixedXC.compress_width
+PROOF FixedXC.Direct.moment_adjacent -> FixedXC.formulation_of_test_width
+PROOF FixedXC.Direct.moment_range -> FixedXC.Direct.moment_lower
+PROOF FixedXC.Direct.moment_range -> FixedXC.Direct.independent_sample
+PROOF FixedXC.Direct.moment_range -> FixedXC.Lower.vertex_field
+PROOF FixedXC.Direct.moment_range -> FixedXC.Direct.moment_fixed_gap
+PROOF FixedXC.Direct.moment_geometric -> FixedXC.Direct.moment_fixed_gap
+PROOF FixedXC.Direct.moment_geometric -> FixedXC.HasExtendedFormulation.geometric
+PROOF FixedXC.Library.profile -> FixedXC.Library.one_hull
+PROOF FixedXC.Library.profile -> FixedXC.Library.attain
+PROOF FixedXC.Library.profile -> FixedXC.Library.closed_covers
+PROOF FixedXC.Library.profile -> FixedXC.Library.avoid
+PROOF FixedXC.Library.profile -> FixedXC.Library.threshold
+PROOF FixedXC.Library.profile -> FixedXC.finite_conic_menu
+PROOF FixedXC.Library.profile -> FixedXC.Conic.subtract
+PROOF FixedXC.Library.profile -> FixedXC.Library.only_in_the_limit
+PROOF FixedXC.Library.profile -> FixedXC.Library.smallest_witness
+PROOF FixedXC.Library.profile -> FixedXC.Library.sample
+PROOF FixedXC.Library.profile -> FixedXC.Library.Sparse.capacity
+PROOF FixedXC.Library.profile -> FixedXC.Library.finite_groups
+PROOF FixedXC.Library.profile -> StructureCompetition.tendsto_W_atTop
+PROOF FixedXC.Library.profile -> StructureCompetition.W_le_menuErr
+PROOF FixedXC.Library.sharp_decay -> FixedXC.Library.packing_lower
+PROOF FixedXC.Library.sharp_decay -> FixedXC.Library.Packing.capacity
+PROOF FixedXC.Library.sharp_decay -> FixedXC.Library.Packing.grid
+PROOF FixedXC.Library.sharp_decay -> FixedXC.Library.Packing.encode
+PROOF FixedXC.Library.sharp_decay -> FixedXC.Library.packing_upper
+PROOF FixedXC.Library.sharp_decay -> FixedXC.Library.Rounding.dictionary_bound
+PROOF FixedXC.Library.sharp_decay -> FixedXC.Library.Rounding.approx
+PROOF FixedXC.Library.sharp_decay -> FixedXC.Library.Rounding.rounded
+PROOF FixedXC.Library.sharp_decay -> FixedXC.Library.Rounding.normalize
+PROOF FixedXC.Library.sharp_decay -> FixedXC.finite_conic_menu
+PROOF FixedXC.Library.sharp_decay -> FixedXC.Library.attain
+PROOF FixedXC.Library.sharp_decay -> StructureCompetition.W_le_menuErr
+PROOF FixedXC.Library.long_at_threshold -> FixedXC.Library.threshold
+PROOF FixedXC.Library.long_at_threshold -> FixedXC.Library.padded_hull
+PROOF FixedXC.Library.long_at_threshold -> FixedXC.Library.error_mono
+PROOF FixedXC.Library.long_at_threshold -> FixedXC.generic_menu_lower
+PROOF FixedXC.Library.long_at_threshold -> FixedXC.SupportFrame.class_bound
+PROOF FixedXC.sublinear_projection -> FixedXC.bounded_extensions
+PROOF FixedXC.sublinear_projection -> FixedXC.bounded_extensions_of_inequalities
+PROOF FixedXC.sublinear_projection -> FixedXC.Presented.pad
+PROOF FixedXC.sublinear_projection -> FixedXC.presented_of_facet_count
+PROOF FixedXC.sublinear_projection -> FixedXC.HasExtendedFormulation.geometric
+PROOF FixedXC.sublinear_projection -> FixedXC.fixed_rank
+PROOF FixedXC.sublinear_projection -> FixedXC.thin_rank
+PROOF FixedXC.sublinear_projection -> FixedXC.compressed
+PROOF FixedXC.Spatial.Grid.separation_full -> FixedXC.Spatial.Grid.full
+PROOF FixedXC.Spatial.Grid.separation_full -> FixedXC.Spatial.Grid.vertex_count
+PROOF FixedXC.Spatial.Grid.separation_full -> FixedXC.Spatial.Grid.separation
+PROOF FixedXC.Spatial.Grid.separation_full -> FixedXC.Spatial.Grid.vertex_lower
+PROOF FixedXC.Spatial.Grid.separation_full -> FixedXC.HasExtendedFormulation.exposed_list_bound
+PROOF FixedXC.Spatial.Grid.separation_full -> FixedXC.Spatial.Grid.grid_width
+PROOF FixedXC.Spatial.Grid.separation_full -> FixedXC.Spatial.Grid.quad_width
+PROOF FixedXC.Spatial.Grid.separation_full -> FixedXC.Spatial.Grid.fold_data
+PROOF FixedXC.Spatial.Grid.separation_full -> FixedXC.Spatial.Grid.end_lower
+PROOF FixedXC.Spatial.Grid.separation_full -> FixedXC.Spatial.Grid.model_card
+PROOF FixedXC.Spatial.Grid.separation_full -> FixedXC.Spatial.recover_rows
+PROOF FixedXC.Spatial.Grid.separation_full -> FixedXC.Spatial.Grid.hidden_pair_of_large
+PROOF FixedXC.Spatial.Grid.separation_full -> FixedXC.Spatial.Grid.no_split
+PROOF FixedXC.Spatial.Grid.separation_full -> FixedXC.Spatial.Grid.Hidden.nonpos
+PROOF FixedXC.Spatial.Grid.separation_full -> FixedXC.Spatial.Grid.weak_upper
+PROOF FixedXC.Spatial.Grid.separation_full -> FixedXC.geometric_extension_iff
+PROOF FixedXC.Spatial.Grid.grid_upper -> FixedXC.Spatial.Grid.grid_width
+PROOF FixedXC.Spatial.Grid.grid_upper -> FixedXC.Spatial.Grid.fold_step
+PROOF FixedXC.Spatial.Grid.grid_upper -> FixedXC.Spatial.Grid.fold_data
+PROOF FixedXC.Spatial.Grid.grid_upper -> FixedXC.formulation_of_test_width
+PROOF FixedXC.Spatial.Grid.root_cost -> FixedXC.Spatial.Grid.model_card
+PROOF FixedXC.Spatial.Grid.root_cost -> FixedXC.Spatial.Grid.card_ends
+PROOF FixedXC.Spatial.rectangle_extension -> FixedXC.Spatial.rectangle_width
+PROOF FixedXC.Spatial.rectangle_extension -> FixedXC.Spatial.piece_sum
+PROOF FixedXC.Spatial.rectangle_extension -> FixedXC.Spatial.WeakPiece.width
+PROOF FixedXC.Spatial.rectangle_extension -> FixedXC.Spatial.weak_matrix
+PROOF FixedXC.Spatial.rectangle_extension -> FixedXC.Spatial.from_vertices
+PASS 166 modules, 2135 declarations, 1570 theorem constants
+2026-12-27T07:41:09+00:00 Replaying local modules with leanchecker -v
+replaying StructureCompetition.MenuError
+replaying StructureCompetition.Basic
+replaying PolygonXC.Ray
+replaying PolygonXC.Strategies
+replaying PolygonXC.CycleLaw
+replaying PolygonXC.Residual
+replaying PolygonXC.Assemble
+replaying PolygonXC.Gap
+replaying PolygonXC.Transfer
+replaying PolygonXC.Costs
+replaying PolygonXC.Ledger
+replaying PolygonXC.GlobalDefs
+replaying PolygonXC.Normalize
+replaying PolygonXC.CyclePay
+replaying PolygonXC.Tangent
+replaying PolygonXC.Planar
+replaying PolygonXC.ShareResidual
+replaying PolygonXC.ShareBlock
+replaying PolygonXC.LowerBasis
+replaying PolygonXC.Basic
+replaying PolygonXC.Capacity
+replaying PolygonXC.Cycle
+replaying PolygonXC.Lower
+replaying PolygonXC.Cross
+replaying PolygonXC.ShareDictionary
+replaying PolygonXC.Frame
+replaying PolygonXC.Stability
+replaying PolygonXC.Axis
+replaying PolygonXC.Samples
+replaying PolygonXC.LowerDense
+replaying PolygonXC.Extraction
+replaying PolygonXC.Rank
+replaying PolygonXC.CycleScale
+replaying PolygonXC.Guard
+replaying PolygonXC.CyclePath
+replaying PolygonXC.Choose
+replaying PolygonXC.LowerField
+replaying PolygonXC.GlobalRows
+replaying PolygonXC.GlobalColumns
+replaying PolygonXC.Chain
+replaying PolygonXC.LowerProjection
+replaying FixedXC
+replaying FixedXC.Stable
+replaying FixedXC.RapidDirectWidth
+replaying FixedXC.MenuSample
+replaying FixedXC.ThinRank
+replaying FixedXC.UniversalScale
+replaying FixedXC.SpatialSection
+replaying FixedXC.Reserve
+replaying FixedXC.Steady
+replaying FixedXC.MenuProfile
+replaying FixedXC.Packet
+replaying FixedXC.MenuThreshold
+replaying FixedXC.Scale
+replaying FixedXC.Ramsey
+replaying FixedXC.RapidDirectCost
+replaying FixedXC.Balance
+replaying FixedXC.LibraryNet
+replaying FixedXC.Sublinear
+replaying FixedXC.SpatialWeakCone
+replaying FixedXC.Gap
+replaying FixedXC.SpatialWeakLimit
+replaying FixedXC.LongMenus
+replaying FixedXC.Region
+replaying FixedXC.RapidDirectMasks
+replaying FixedXC.SpatialWeakRectangle
+replaying FixedXC.Lift
+replaying FixedXC.FinitePresentation
+replaying FixedXC.Exponent
+replaying FixedXC.FacetCount
+replaying FixedXC.SpatialWeakPower
+replaying FixedXC.FacetSeparation
+replaying FixedXC.RamseyBound
+replaying FixedXC.SlackLift
+replaying FixedXC.Peeling
+replaying FixedXC.Questions
+replaying FixedXC.SpatialCover
+replaying FixedXC.SpatialWeakIff
+replaying FixedXC.Branch
+replaying FixedXC.BoundedGraph
+replaying FixedXC.GridFold
+replaying FixedXC.FixedRank
+replaying FixedXC.LibraryPacking
+replaying FixedXC.SpatialWeakCharts
+replaying FixedXC.Layout
+replaying FixedXC.LibraryPackingGrid
+replaying FixedXC.GuardBuckets
+replaying FixedXC.AnchorRatio
+replaying FixedXC.RapidDirectLower
+replaying FixedXC.LibraryRate
+replaying FixedXC.Threshold
+replaying FixedXC.BucketStar
+replaying FixedXC.DimensionBounds
+replaying FixedXC.Window
+replaying FixedXC.GeometricFacets
+replaying FixedXC.SpatialCentres
+replaying FixedXC.Plucker
+replaying FixedXC.Label
+replaying FixedXC.LinearHash
+replaying FixedXC.LibraryGrid
+replaying FixedXC.Saving
+replaying FixedXC.Thin
+replaying FixedXC.GridLower
+replaying FixedXC.Buckets
+replaying FixedXC.GridUpper
+replaying FixedXC.SlackBalance
+replaying FixedXC.AnchorDefs
+replaying FixedXC.GridSeparation
+replaying FixedXC.SupportField
+replaying FixedXC.GeometricLift
+replaying FixedXC.BufferedBands
+replaying FixedXC.Routing
+replaying FixedXC.Growth
+replaying FixedXC.PowerBounds
+replaying FixedXC.SpatialWeakSign
+replaying FixedXC.SpatialWeakGridHull
+replaying FixedXC.LibraryRay
+replaying FixedXC.PaddedHull
+replaying FixedXC.Combine
+replaying FixedXC.Parameters
+replaying FixedXC.Compression
+replaying FixedXC.SpatialWeakGridCover
+replaying FixedXC.Peak
+replaying FixedXC.Choice
+replaying FixedXC.Economy
+replaying FixedXC.SupportFrame
+replaying FixedXC.GridQuad
+replaying FixedXC.SpatialOrder
+replaying FixedXC.BucketChart
+replaying FixedXC.Recursion
+replaying FixedXC.GuardedSplit
+replaying FixedXC.RapidDirect
+replaying FixedXC.FiniteWitness
+replaying FixedXC.ConicMenuStep
+replaying FixedXC.Receiver
+replaying FixedXC.SpatialWeakRank
+replaying FixedXC.Facets
+replaying FixedXC.Power
+replaying FixedXC.MenuLower
+replaying FixedXC.Slice
+replaying FixedXC.Envelope
+replaying FixedXC.FacetTests
+replaying FixedXC.BucketRows
+replaying FixedXC.SpatialMoment
+replaying FixedXC.SpatialWeak
+replaying FixedXC.LibraryPackingCode
+replaying FixedXC.RankReduction
+replaying FixedXC.Signal
+replaying FixedXC.Generic
+replaying FixedXC.LibraryPackingCount
+replaying FixedXC.Masks
+replaying FixedXC.Attainment
+replaying FixedXC.FacetList
+replaying FixedXC.Palette
+replaying FixedXC.SpatialWeakGrid
+replaying FixedXC.RapidDirectStride
+replaying FixedXC.VertexField
+replaying FixedXC.MenuHull
+replaying FixedXC.Anchor
+replaying FixedXC.Defs
+replaying FixedXC.Spatial
+replaying FixedXC.MenuUpper
+replaying FixedXC.SpatialWeakGridCount
+replaying FixedXC.Bands
+replaying FixedXC.WideLabel
+replaying FixedXC.ConicMenu
+2026-12-27T07:43:03+00:00 Replaying all imports with leanchecker -v --fresh FixedXC
+replaying FixedXC with --fresh
+2026-12-27T07:53:36+00:00 Replay complete. Local object hashes unchanged.
+Verified 166 modules and their proof dependencies.
