@@ -242,6 +242,11 @@ open Lean
 #print axioms RankCompetition.NR01.Gale.finish_roots
 #print axioms RankCompetition.NR01.Gale.valid_cut
 #print axioms RankCompetition.NR01.Gale.last_tape
+#print axioms RankCompetition.NR01.Gale.real_factors
+#print axioms RankCompetition.NR01.Gale.impossible
+#print axioms RankCompetition.NR01.Gale.classify
+#print axioms RankCompetition.NR01.Gale.balanced
+#print axioms RankCompetition.NR01.Gale.Pattern.chain
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -1140,7 +1145,52 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Gale.belongs_sound]),
   (``RankCompetition.NR01.Gale.last_tape, [
     ``RankCompetition.NR01.Gale.reading_iff,
-    ``RankCompetition.NR01.Gale.forbidden_clear])]
+    ``RankCompetition.NR01.Gale.forbidden_clear]),
+  (``RankCompetition.NR01.Gale.real_factors, [
+    ``RankCompetition.NR01.Gale.balanced,
+    ``RankCompetition.NR01.Gale.of_four,
+    ``RankCompetition.NR01.Gale.impossible,
+    ``RankCompetition.NR01.Odd.Pair.dimension_sum,
+    ``RankCompetition.NR01.Odd.Pair.of_factors]),
+  (``RankCompetition.NR01.Gale.impossible, [
+    ``RankCompetition.NR01.Gale.classify,
+    ``RankCompetition.NR01.Gale.Classify.verified,
+    ``RankCompetition.NR01.Gale.Classify.enough_spokes,
+    ``RankCompetition.NR01.Gale.excluded,
+    ``RankCompetition.NR01.Gale.Pattern.chain,
+    ``RankCompetition.NR01.Gale.finish_roots,
+    ``RankCompetition.NR01.Gale.Run00.closed,
+    ``RankCompetition.NR01.Gale.Run01.closed,
+    ``RankCompetition.NR01.Gale.Run02.closed,
+    ``RankCompetition.NR01.Gale.Run03.closed,
+    ``RankCompetition.NR01.Gale.Run04.closed,
+    ``RankCompetition.NR01.Gale.Run05.closed,
+    ``RankCompetition.NR01.Gale.Run06.closed,
+    ``RankCompetition.NR01.Gale.Run07.closed,
+    ``RankCompetition.NR01.Gale.Run08.closed,
+    ``RankCompetition.NR01.Gale.Run09.closed,
+    ``RankCompetition.NR01.Gale.Run10.closed,
+    ``RankCompetition.NR01.Gale.Run11.closed,
+    ``RankCompetition.NR01.Gale.Run12.closed,
+    ``RankCompetition.NR01.Gale.Run13.closed,
+    ``RankCompetition.NR01.Gale.Run14.closed,
+    ``RankCompetition.NR01.Gale.Run15.closed,
+    ``RankCompetition.NR01.Gale.Run16.closed,
+    ``RankCompetition.NR01.Gale.Run17.closed,
+    ``RankCompetition.NR01.Gale.Run18.closed,
+    ``RankCompetition.NR01.Gale.Run19.closed,
+    ``RankCompetition.NR01.Gale.Run20.closed,
+    ``RankCompetition.NR01.Gale.Run21.closed,
+    ``RankCompetition.NR01.Gale.Run22.closed,
+    ``RankCompetition.NR01.Gale.Run23.closed,
+    ``RankCompetition.NR01.Gale.Run24.closed,
+    ``RankCompetition.NR01.Gale.Run25.closed,
+    ``RankCompetition.NR01.Gale.Run26.closed,
+    ``RankCompetition.NR01.Gale.Run27.closed,
+    ``RankCompetition.NR01.Gale.Run28.closed,
+    ``RankCompetition.NR01.Gale.Run29.closed,
+    ``RankCompetition.NR01.Gale.Run30.closed,
+    ``RankCompetition.NR01.Gale.Run31.closed])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

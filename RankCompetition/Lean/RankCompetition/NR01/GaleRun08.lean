@@ -1,0 +1,29 @@
+module
+
+public import RankCompetition.NR01.GaleForest
+public import RankCompetition.NR01.GaleRaw
+
+/-!
+Elimination for support list 8 with 25 entries.
+The bits of q describe the tests. They are checked separately
+against the signs and the roster. No computation outside the kernel
+is used to prove that every branch closes.
+-/
+
+@[expose] public section
+set_option autoImplicit false
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 8192
+noncomputable section
+
+namespace RankCompetition.NR01.Gale.Run08
+
+def q : ℕ :=
+  0x1fe0000000068a1050a10408141000504001000000094520a0520804282000a080020000001fe000000924848448410221040084100040000006184848848201120800482000800000001fe000045141281410408a010028040010000008a2821428208045020014080020001c1c1c00000150150201501000804802012004000002a02a0102a0200040840102100800038383800000056a01000560004012010048010000000a9502000a900080210200840200121212100000000055000005402a5000a940004000000000aa00000a8015a0005680008000606077fff000000056aa9540000500001400100000000000a9556a80000a000028002009494947fff00000000000001555a5000002a59000000000000000002aaa5a0000015a6004a4a4a000000000000000000000005556955a67fff0000000000000000000aaa96aa59
+
+def table := tape (catalogue 8) q
+
+theorem closed : NoChain table 25 :=
+  finish_roots (ts := []) (by intro t ht; simp at ht) (by decide +kernel)
+
+end RankCompetition.NR01.Gale.Run08
