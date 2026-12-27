@@ -40,6 +40,8 @@ def main():
     if args.test:
         subprocess.run([sys.executable, "-B", str(ROOT / "SplitReceipts/test_replay.py")],
                        cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "-B", str(ROOT / "LinkedReceipts/replay.py"),
+                    *(["--test"] if args.test else [])], cwd=ROOT, check=True)
     for k in ("1", "6"):
         print(f"Checking Chapter 5 printed Jacobian input {k}", flush=True)
         subprocess.run([sys.executable, "-B", str(ROOT / "Chapter05/PrintedJ/jobs.py"),
