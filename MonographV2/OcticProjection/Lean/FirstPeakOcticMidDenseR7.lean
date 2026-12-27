@@ -6443,10 +6443,12 @@ def row7 : IP := [
     (14474011154664524427946373126085988481658748083205089852467678317925581717504,-1459166279268040704)]
 
 theorem equation7 : Code (4*dr) (corrected 7) row7 := by
+  intro K _ _ x hx
   have h := lift_joint code_premix7 code_row5 code_row6
     safe_row5 safe_row6 4 (by decide)
-    (by decide +kernel : joint 4 premix7 row5 row6 = row7)
-  simpa only [Int.cast_ofNat] using h
+    (by decide +kernel : joint 4 premix7 row5 row6 = row7) x hx
+  rw [show ((4:ℤ):ℚ)=4 by norm_num] at h
+  exact h
 
 #print axioms equation7
 end

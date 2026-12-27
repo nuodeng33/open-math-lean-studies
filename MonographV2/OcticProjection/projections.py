@@ -12,7 +12,7 @@ import poles
 cc = poles.cc
 need = cc.require
 ch = cc.chapter
-PIN = "a436b0bd1531d832c4468d2c3dca6cbb52adedfcacaee887b47976232123f483"
+PIN = "019e6c9e68f3f20b435415690620282c570f392f77ce8bce7c26798f59c67f31"
 
 
 def closure(graph, roots):

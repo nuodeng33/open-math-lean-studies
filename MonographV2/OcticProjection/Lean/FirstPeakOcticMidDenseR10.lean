@@ -18869,10 +18869,12 @@ def row10 : IP := [
     (21711016731996786641919559689128982722488122124807605757472083977778550013952,-972777519512027136)]
 
 theorem equation10 : Code (8*dr) (corrected 10) row10 := by
+  intro K _ _ x hx
   have h := lift_joint code_premix10 code_row8 code_row9
     safe_row8 safe_row9 8 (by decide)
-    (by decide +kernel : joint 8 premix10 row8 row9 = row10)
-  simpa only [Int.cast_ofNat] using h
+    (by decide +kernel : joint 8 premix10 row8 row9 = row10) x hx
+  rw [show ((8:ℤ):ℚ)=8 by norm_num] at h
+  exact h
 
 #print axioms equation10
 end
