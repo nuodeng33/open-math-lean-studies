@@ -72,6 +72,10 @@ def clean(text, name):
 # Both shape proofs use the same Laurent coefficient function.
 ELL = "MF25.ReflectionSixthPacket.RatJet.Sixth.ell.eq_1"
 ELL_DIGEST = "bbf33471c92568114081453cf467e324094468bf3ab94d06eee28b1e017ec39a"
+DIVISION_FIELDS = ({"MF25.ReflectionSixthPacket.Source.Division." + field + ".eq_1"
+                    for field in ("k", "N", "projected", "l", "J", "Q", "D", "Remainder")} |
+                   {"MultiplicationBudget.BRowBridge.shiftR" + str(i) + ".eq_1" for i in (1, 2, 3)})
+DIVISION_DIGEST = "4fbccacca4d73f480d53c3f5e3a50bbe60152ffb2bd9e3ad4d2be3d7445fdc8f"
 SEVENTH = "MultiplicationBudget.BReflection.QuarterRank.seventh.eq_1"
 SEVENTH_DIGEST = "81e760207d13092a8bd7b229750545f617e85ce127e813abaf3d0711a5b1e923"
 
@@ -102,8 +106,18 @@ def validate_audit(text, counts):
                 {x["module"] for x in pair} == {"SixthPacketFirstShape", "SixthPacketDeepShape"} and
                 all(x.get("theorem") is True and "line" in x and x["line"] is None
                     and x["axioms"] == ["propext", "Classical.choice", "Quot.sound"] for x in pair), "shared jet equation")
+    divisions = {"SixthBranchTransform", "SixthBranchNatural"}
+    if not DIVISION_FIELDS.isdisjoint(named) or divisions <= counts.keys():
+        require(digest(text.encode()) == DIVISION_DIGEST, "division transcript")
+        for field in DIVISION_FIELDS:
+            pair = [x for x in entries if x["name"] == field]
+            require(len(pair) == 2 and {x["module"] for x in pair} == divisions and
+                    all(x.get("theorem") is True and "line" in x and x["line"] is None and
+                        x["axioms"] == ["propext", "Classical.choice", "Quot.sound"] for x in pair),
+                    "shared division equation")
+    others = repeated - DIVISION_FIELDS - {SEVENTH, ELL}
     for d in entries:
-        if d["name"] in repeated and d["name"] not in (SEVENTH, ELL):
+        if d["name"] in others:
             require(d["module"].startswith("FirstRank.") and d["theorem"] is True
                     and "line" in d and d["line"] is None and d["axioms"] == ["propext"]
                     and re.fullmatch(r"MultiplicationBudget\.BReflection\.FirstRank\.row(?:[0-9]|1[0-3])\.eq_1",

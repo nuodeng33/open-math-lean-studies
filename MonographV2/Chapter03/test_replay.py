@@ -130,6 +130,20 @@ def main(repo):
                     buf.replace('"line":null', '"line":50')):
             reject(r.validate_audit, bad, counts)
             count += 1
+    if "SixthBranchTransform" in meta["modules"]:
+        key = "SixthEquationsAudit8d4f7b10d899"
+        buf = r.normalized(evidence / "Audits" / (key + ".txt")).decode()
+        counts = meta["audits"][key]["counts"]
+        names = r.validate_audit(buf, counts)
+        if not r.DIVISION_FIELDS.isdisjoint(names) or not r.DIVISION_FIELDS.isdisjoint(meta["claims"]):
+            raise ValueError("shared division equation attributed to one client")
+        for field in sorted(r.DIVISION_FIELDS):
+            reject(r.validate_audit, buf.replace(field, field + "0"), counts)
+            count += 1
+        for bad in (buf + "\n", buf.replace("SixthBranchTransform", "Unknown"),
+                    buf.replace('"line":null', '"line":23')):
+            reject(r.validate_audit, bad, counts)
+            count += 1
     for module,(key,_) in r.EQUATION_CLIENTS.items():
         if module not in meta["modules"]:
             continue
