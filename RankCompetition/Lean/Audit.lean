@@ -249,6 +249,8 @@ open Lean
 #print axioms RankCompetition.NR01.Gale.Pattern.chain
 #print axioms RankCompetition.NR01.Odd.Nine.full_roster
 #print axioms RankCompetition.NR01.Odd.Nine.limited
+#print axioms RankCompetition.NR01.Odd.Nine.generic_relabel
+#print axioms RankCompetition.NR01.Odd.Nine.generic_roster
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -1199,7 +1201,16 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Odd.Nine.Regular.recover,
     ``RankCompetition.NR01.Odd.Nine.Regular.top_parity,
     ``RankCompetition.NR01.Odd.Nine.Run0.done,
-    ``RankCompetition.NR01.Odd.Nine.Run1.done])]
+    ``RankCompetition.NR01.Odd.Nine.Run1.done]),
+  (``RankCompetition.NR01.Odd.Nine.generic_relabel, [
+    ``RankCompetition.NR01.Odd.Nine.generic_roster,
+    ``RankCompetition.NR01.Odd.Nine.full_roster,
+    ``RankCompetition.NR01.Odd.Nine.short_sweep,
+    ``RankCompetition.NR01.Odd.Nine.short_ranked,
+    ``RankCompetition.NR01.Odd.Nine.short_projected,
+    ``RankCompetition.NR01.Odd.Nine.all_short,
+    ``RankCompetition.NR01.Odd.Nine.Short42.done,
+    ``RankCompetition.NR01.Odd.Nine.limited])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
