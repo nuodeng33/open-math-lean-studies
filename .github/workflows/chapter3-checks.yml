@@ -71,7 +71,7 @@ jobs:
             ${{ runner.temp }}/check-work/Records
           key: chapter3-4371-${{ matrix.part }}-${{ hashFiles('StructureCompetition/Lean/lake-manifest.json', 'MonographV2/Chapter03Checks/check.py') }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            ${{ (matrix.part == 'front' || startsWith(matrix.part, 'primary') || startsWith(matrix.part, 'refined')) && 'chapter3-4371-peaks-44b9caae1bf78c1880609c0b702130628527e2f3dc9d1c9e6e63cb409f66f6c6-52149088623-1' || 'unused-4371-' }}
+            ${{ (matrix.part == 'front' || startsWith(matrix.part, 'primary') || startsWith(matrix.part, 'refined')) && 'chapter3-4371-front-44b9caae1bf78c1880609c0b702130628527e2f3dc9d1c9e6e63cb409f66f6c6-52156028596-1' || 'unused-4371-' }}
             chapter3-4371-${{ matrix.part }}-${{ hashFiles('StructureCompetition/Lean/lake-manifest.json', 'MonographV2/Chapter03Checks/check.py') }}-
             chapter3-4371-${{ matrix.part }}-f707901ef40d0748a66a428f1bd996c2b589edf9a657e8233c1c4659ea1cb6a6-
             chapter3-4371-peaks-44b9caae1bf78c1880609c0b702130628527e2f3dc9d1c9e6e63cb409f66f6c6-52137818013-1
