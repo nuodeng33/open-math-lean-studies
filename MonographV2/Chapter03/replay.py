@@ -156,6 +156,7 @@ POLE_REPORTS = {
         "596aa06d098d282ea62717765bb5686d9cb6547a4b01bf46b1a205f1de375876", {
             "SecondFiniteActualHighBounds": {
                 "MultiplicationBudget.BReflection.Semilinear.secondOriginalDualTarget.eq_1": 3,
+                "MultiplicationBudget.BReflection.Semilinear.secondDualTargetLabels.eq_1": 0,
             },
         }),
     "SixthCellsAudit91f51a04b73b": (
@@ -180,6 +181,7 @@ POLE_REPORTS = {
         "7816b8af9a5aa185c18a5e2911264b930ec18d41c63afa1da8deb4cf57f93ba9", {
             "SecondPoleLinkOpenRows": {
                 "MultiplicationBudget.StagesB.exchange.eq_1": 3,
+                "MultiplicationBudget.StagesB.srcSwap.eq_1": 3,
             },
         }),
     "SecondPoleAuditfc4da6d879f39e": (
@@ -418,6 +420,7 @@ POLE_REPORTS = {
             },
             "SecondFiniteActualCubicRows": {
                 "MultiplicationBudget.BReflection.Semilinear.secondOriginalOddRow.eq_1": 3,
+                "MultiplicationBudget.BReflection.Semilinear.secondOriginalEvenRow.eq_1": 3,
             },
             "SecondFiniteLowProgram": {
                 "MultiplicationBudget.BRowBridge.secV.eq_1": 3,
@@ -462,6 +465,91 @@ POLE_REPORTS = {
         "d34ec87e32b0de16251533502b686ca9a970d7ff430e780e76bf47b8aae80fbe", {
             "FirstPeakSixReciprocal": {
                 "MF25.ReflectionSixthPacket.Source.Division.rev.eq_1": 3,
+            },
+        }),
+    "SecondPoleAuditd1850dc9f55d08": (
+        "5b8bfb1888a6744e197cbdd9956a595d891f203e3780590561f5f73a3d3d4171", {
+            "SecondPoleLinkPeakExtraAlphaValuesBQ": {
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Alpha.word.eq_1": 3,
+            },
+            "SecondPoleLinkPeakExtraAlphaCertQOne": {
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Alpha.word.eq_1": 3,
+            },
+            "SecondPoleLinkPeakExtraAlphaValuesP": {
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Alpha.word.eq_1": 3,
+            },
+        }),
+    "SecondPoleAudit80083f91e3303b": (
+        "3f1f5af9aa9cc0a356525e67c94d9a02b659e2df1ec9fc1a28cb499cf55ebbcf", {
+            "SecondPoleLinkShiftScales": {
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.ShiftForm.row.eq_1": 1,
+            },
+        }),
+    "SecondPoleAuditf9e4334baf9811": (
+        "68ba1a5e941ad873dd71be06115c9378d2674a29c1e79e07c74d679085d3c4b3", {
+            "SecondPoleLinkShiftDifference": {
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.ShiftForm.row.eq_1": 1,
+            },
+            "SecondPoleLinkJetPairCore": {
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.modelLow.eq_1": 3,
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.modelY.eq_1": 3,
+            },
+            "SecondPoleLinkShiftCuts": {
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.modelLow.eq_1": 3,
+            },
+            "SecondPoleLinkJetPair": {
+                "MultiplicationBudget.BRowBridge.finiteConstantProgram.eq_1": 3,
+            },
+        }),
+    "SecondPoleAudit0852700a2f9f73": (
+        "b050bd09e3adf9f479bed275251de7dd8d943e87a804615d1e8438e16fb12792", {
+            "SecondPoleLinkJetLayer": {
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.modelLow.eq_1": 3,
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.modelY.eq_1": 3,
+            },
+        }),
+    "SecondPoleAudit13dac01d1fb081": (
+        "467bfe2b78c3ffc1566d6d86f1d1568f4ec75d53347e095fe025003d5780fa73", {
+            "SecondPoleLinkSourceRank": {
+                "MultiplicationBudget.BReflection.Semilinear.secondDualTargetLabels.eq_1": 0,
+            },
+            "SecondPoleLinkCubicInput": {
+                "MultiplicationBudget.BReflection.Semilinear.secondOriginalEvenRow.eq_1": 3,
+                "MultiplicationBudget.BReflection.Semilinear.secondOriginalOddRow.eq_1": 3,
+            },
+            "SecondPoleLinkVert": {
+                "MultiplicationBudget.StagesB.srcSwap.eq_1": 3,
+            },
+        }),
+    "SecondOrdinaryParts8584496baa21": (
+        "985d2b3187637bebf24576601d6634cf146ecee02cea4d34c426070f7ad0b2b6", {
+            "SecondFiniteActualMixedScalar": {
+                "MultiplicationBudget.BReflection.Semilinear.secondOriginalDualTarget.eq_1": 3,
+            },
+        }),
+    "SecondChartJoinPartsdac0e8acb69d": (
+        "ab80479d165cf97858be48fcaa7159584ea950357fe35260a313ef995188f694", {
+            "SecondFiniteConstantProjection": {
+                "MultiplicationBudget.BRowBridge.finiteConstantProgram.eq_1": 3,
+            },
+        }),
+    "RowSpecializationAuditadcf91777e7a": (
+        "dd4ac580a1ca49d8f7d7147e0304ff16290d2c2cdd5bb9fe4020223953cefd0e", {
+            "BRowNatural": {
+                "MultiplicationBudget.BRowBridge.half.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.third.eq_1": 3,
+            },
+        }),
+    "SecondOrdinaryParts3f9570863b0b": (
+        "9ce6bc22fea5b5efcc383db79c15124de10525f7e179bb75927ab17718079217", {
+            "SecondFiniteBiJetActualT4": {
+                "MultiplicationBudget.BRowBridge.half.eq_1": 3,
+            },
+        }),
+    "SecondOrdinaryPartsb07a8c1548af": (
+        "ea14e46493d758235e7482ab801afd4fc2765bc6348da5b5eabc9da051da1343", {
+            "SecondFiniteBiJetActualT1": {
+                "MultiplicationBudget.BRowBridge.third.eq_1": 3,
             },
         }),
 }
@@ -619,9 +707,16 @@ def verify_history(repo, info, name, row):
     require(row["object"] == info["object"] and row["source"] == info["compiled_source"], name)
     if row["kind"] == "shift":
         shared = repo / "MonographV2/Shift/Evidence"
-        group = loads(shared / "manifest.json")["checks"]["Shift"]
-        old = normalized(shared / "Kernels/Shift.txt")
-        require(digest(old) == row["receipt"] == group["log"], name + " shared replay")
+        checks = loads(shared / "manifest.json")["checks"]
+        target = "Sextic" if name.startswith("Ch3Shift.") else "Shift"
+        expected = {
+            "Shift": "e0820ae1908a1720db638fdb6969e33fcf423f1d7c5d8ef864f4e7bf5cae9df7",
+            "Sextic": "8643ca61a076fd71379f4fd3bca2deb0328666ac479d682d936bc65bd4190a15",
+        }
+        require([k for k, g in checks.items() if name in g["objects"]] == [target], name + " replay group")
+        group = checks[target]
+        old = normalized(shared / "Kernels" / (target + ".txt"))
+        require(digest(old) == row["receipt"] == group["log"] == expected[target], name + " shared replay")
         require(group["exit"] == 0 and group["objects"][name] == row["object"], name + " replay")
         validate_kernel(old.decode(), group["objects"])
     elif row["kind"] == "prior":
