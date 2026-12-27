@@ -54,6 +54,7 @@ jobs:
           key: octic-185-v1-${{ hashFiles('MonographV2/Octic185/**/*.py', 'MonographV2/Octic185/**/*.lean', 'MonographV2/Octic185/Packages.json', 'MonographV2/Octic185/Cofactors/*.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             octic-185-v1-${{ hashFiles('MonographV2/Octic185/**/*.py', 'MonographV2/Octic185/**/*.lean', 'MonographV2/Octic185/Packages.json', 'MonographV2/Octic185/Cofactors/*.json') }}-
+            octic-185-v1-61ef2aeaccd57b55bb8208c313b715ae65ae3e8e60d1d6ac0790b729ca244a2f-52134438813-1
       - name: Reconstruct the five directions and check all Lean proofs
         id: runproof
         run: |

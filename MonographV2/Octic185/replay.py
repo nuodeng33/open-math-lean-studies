@@ -56,7 +56,18 @@ def build(m,src,out,packages,bin_dir,resume,jobs,budget):
  need(out.resolve()==out and not out.is_relative_to(src),"separate output")
  env,v=read_env(out,bin_dir,packages)
  key=c.identity(m,v)
- output(out/"Identity.json",key)
+ if resume and read(out/"Identity.json")!=key:
+  # Run 52134438813 completed all 198 stock replays. Its report reader
+  # then rejected shared equation lemmas. The original build identity is
+  # kept and only these two Python files may differ on resumption.
+  old=dict(key["programs"])
+  old.update({"checks185.py":"7cf67bc84fc967dd904d1636b4b485bab305a0a28d09bf181d56a41ccae4da23",
+              "replay.py":"795fd45951103afcf83cbbb82607e7ad81a4b8ac805b48c29ba2b06ad020faa2"})
+  need(key["manifest"]=="08d1d4088bd526667b47fa005b3f2a2879d5de8fad7d503ca4b6b2f7ef23473c","previous source inventory")
+  need(read(out/"Identity.json")==dict(key,programs=old),"previous compiler and inputs")
+  output(out/"ReportIdentity.json",key)
+ else:
+  output(out/"Identity.json",key)
  b=out/"Checkpoints";bad=out/"Attempts"
  b.mkdir(exist_ok=True);bad.mkdir(exist_ok=True)
  lean,checker=bin_dir/"lean",bin_dir/"leanchecker"

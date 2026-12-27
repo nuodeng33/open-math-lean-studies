@@ -117,6 +117,28 @@ def objects_for(manifest,objects):
   needed={".olean",".olean.private",".olean.server"} if n in base else {".olean"}
   need(needed<=ext<=needed|{".ir",".ir.sig"} and all(map(valid_sha,row["parts"].values())),n+" companions")
   need(row["deps"]=={d:objects[d]["obj"]for d in meta["imports"]if d in objects},n+" dependencies")
+def named_theorems(entries):
+ # Lean emits rewrite rules for the shared data and its evaluation in
+ # each of the five independent consumers of each target. They are not
+ # additional coefficient checks or available as user-facing conclusions.
+ generated={PREFIX+f"qDT{t}W{kind}.eq_1":
+            {full(f"OcticDirectT{t}C{j}Consume"):
+             (["propext"] if kind=="Data" else ["propext","Classical.choice","Quot.sound"])
+             for j in range(5)}
+            for t in range(5)for kind in ("Data","Val")}
+ seen={key:{}for key in generated}
+ records={}
+ for n,rows in entries.items():
+  for k,entry in rows.items():
+   if k in generated:
+    need(entry["theorem"] is True and n not in seen[k],k+" equation")
+    seen[k][n]=entry["axioms"]
+   elif entry["theorem"] and k.startswith(PREFIX):
+    need(k not in records,"duplicate theorem "+k)
+    records[k]=(n,sorted(entry["axioms"]))
+ need(seen==generated,"consumer equation coverage")
+ return records
+
 def verify(manifest,r):
  need(set(r)=={"identity","objects","order","probes","logs","exit","sha256","seconds","rss_mib","counts","claims"},"receipt fields")
  need(r["identity"]==identity(manifest,r["identity"]["lean"]),"worker identity")
@@ -133,12 +155,7 @@ def verify(manifest,r):
   entries.update(rows);claims.update(axs)
  need(r["probes"]==probes and set(entries)==set(order),"probe hashes")
  need(r["counts"]=={m:len(es)for m,es in entries.items()} and r["claims"]==claims,"audit totals")
- records={}
- for n,rows in entries.items():
-  for k,entry in rows.items():
-   if entry["theorem"] and k.startswith(PREFIX):
-    need(k not in records,"duplicate theorem "+k)
-    records[k]=(n,sorted(entry["axioms"]))
+ records=named_theorems(entries)
  for name in GOALS:
   owner=LABEL if name==GOALS[-1]else full("OcticDirectFinal")
   need(records.get(name)==(owner,claims[name]),name+" theorem")
