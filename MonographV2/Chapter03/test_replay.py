@@ -130,6 +130,24 @@ def main(repo):
                     buf.replace('"line":null', '"line":50')):
             reject(r.validate_audit, bad, counts)
             count += 1
+    for key, (_, clients) in r.POLE_REPORTS.items():
+        if key not in meta["audits"]:
+            continue
+        buf = r.normalized(evidence / "Audits" / (key + ".txt")).decode()
+        counts = meta["audits"][key]["counts"]
+        eq = next(iter(next(iter(clients.values()))))
+        reject(r.validate_audit, buf + "\n", counts, key)
+        reject(r.validate_audit, buf.replace(eq, eq + "_renamed"), counts, key)
+        reject(r.validate_audit, buf, counts, key + "_renamed")
+        count += 3
+    if r.NUMERATOR_GRAPH in meta["checks"]:
+        original = meta["supplementary"][r.ORIGINAL_RUN]
+        reject(r.extra_replay, evidence, dict(meta, supplementary={}))
+        count += 1
+        for ref in (dict(original, exit=1), dict(original, log="0"*64),
+                    dict(original, objects={r.NUMERATOR: "0"*64})):
+            reject(r.extra_replay, evidence, dict(meta, supplementary={r.ORIGINAL_RUN: ref}))
+            count += 1
     if "SixthBranchSpecialize" in meta["modules"]:
         key = "SixthInputsAuditae2f7298e273"
         buf = r.normalized(evidence / "Audits" / (key + ".txt")).decode()

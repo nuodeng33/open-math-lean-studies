@@ -21,6 +21,8 @@ The [two-direction degree theorem](Lean/PencilTwist/Conclude.lean) proves that t
 | [The two pure columns](Lean/SecondOriginalTerminalLabels.lean) | The retained slots are 30, 26, 22, 18 on one chart and 29, 25, 21, 17 on the exchanged chart. The leading coefficient is nonzero on both. [Rational reconstruction](terminal_columns.py) compares all 34 input terms with the two ascending monic divisions. |
 | [Weights of actual primes](Lean/SecondOriginalTerminalValuation.lean) | The parameter ideal is computed inside the localization. A unit times a square forces even ramification. The image of the other labels gives the coefficient field for the quadratic test. |
 | [Last intermediate range](Lean/SecondOriginalTerminalPrime.lean) | The final eight equations determine β and force a nonzero h under the maximum condition. At β = 0 an odd pole at the omitted label gives a contradiction in every extension of odd degree. The other case uses the integer order of c/t² in the original field. The proof assumes the stated local equations, coefficient shape and exchanged-chart order relation. |
+| [First-pencil weights](Lean/FirstPoleDegree.lean) | The formula uses the original escaping coordinates and the separately identified packet. |
+| [Odd places](Lean/FirstPoleOdd.lean) | Modulo two the ordered degree equals the normalized packet count plus the numbers of odd-inertia poles on the two pencils. The formula leaves those counts to be evaluated. |
 | [Excluding a pole of x](Lean/SecondOriginalPoleBounds.lean) | Under the three row estimates, the corrected sum bounds the absolute value of u by max(1, &#124;x&#124;)³. At a pole of x, the second row would have a unique largest term. The conclusion includes integrality of x and u and the bound on xs. |
 | [Specialization of the eleven original rows](Lean/FirstRowSpecialize.lean) | Functoriality of both actual monic divisions identifies the universal polynomials. Over an odd extension of the independent label field, a solution at X³² with specified zero and nonzero slots descends to an odd-degree number field with the same conditions. |
 | [The remaining g000 chart](Lean/FirstTenth151.lean) | The seven-variable, nine-row input of system 151 agrees with the actual coordinate table, with both decoding limits checked. The unit-ideal theorem rules out this chart, including the cases where one of the auxiliary pivots vanishes. |
@@ -60,19 +62,21 @@ Each local result keeps its chart hypotheses explicit. The exact finite-field id
 
 An additional 69 source files in this closure come from [Finite](../Finite). Their exact object and source hashes are checked in both packages.
 
-The [manifest](Evidence/manifest.json) names 1,087 endpoints and links 738 project modules to their import graphs, source hashes and object hashes. The [declaration audits](Evidence/Audits) check 94,102 module entries across 664 modules from this chapter and its finite systems and 4 shared evaluators from [Shift](../Shift). Dependencies on axioms are confined to `propext`, `Classical.choice` and `Quot.sound`.
+The [manifest](Evidence/manifest.json) names 1,461 endpoints and links 959 project modules to their import graphs, source hashes and object hashes. The [declaration audits](Evidence/Audits) check 109,236 module entries across 885 modules from this chapter and its finite systems and 4 shared evaluators from [Shift](../Shift). Dependencies on axioms are confined to `propext`, `Classical.choice` and `Quot.sound`.
 
 The [first reflection log](Evidence/Audits/FirstDVRPlain.txt) includes 101 entries for fourteen automatically generated row equations. Different importing modules can generate the same name. Each occurrence must match a separate axiom printout. Such repeated names are ineligible as named endpoints.
 
-The [independent replay transcripts](Evidence/Kernels) cover 511 modules. Earlier records cover 87 modules with [prior transcripts](Evidence/Prior), 4 checked Shift modules, 66 earlier project modules and 70 shared library modules. The receipts identify exact sources and objects. The optional clean rebuild checks the entire closure independently.
+The [independent replay transcripts](Evidence/Kernels) cover 698 modules. Earlier records cover 101 modules with [prior transcripts](Evidence/Prior), 4 checked Shift modules, 86 earlier project modules and 70 shared library modules. The receipts identify exact sources and objects. The optional clean rebuild checks the entire closure independently.
 
 The 69 modules linked from [Finite](../Finite) retain their checked sources and objects. Their audit and replay transcripts are included here to document the full dependency chain. These cases contribute no additional completed systems.
 
-34 internal modules use [dependency-ordered kernel replay](Evidence/GraphReplay.lean). The initial environment at trust zero imports only external dependencies. Each named object is matched by path, checked for single-file serialization, and replayed through Lean.Kernel.Environment.replay before any of its dependents. The driver rejects a target hidden in an external dependency.
+The [earlier numerator replay](Evidence/Kernels/Imports_SixthActualNumeratorSource.txt) checks the same object as the later graph. Both records are validated. The totals count its module once.
 
-233 modules use the [sequential driver](Evidence/ExactReplayGroup.lean). For each named object it verifies the resolved path and calls LeanChecker.replayFromImports. A group is accepted only when all two to four checks pass and their ordered transcript matches.
+120 internal modules use [dependency-ordered kernel replay](Evidence/GraphReplay.lean). The initial environment at trust zero imports only external dependencies. Each named object is matched by path, checked for single-file serialization, and replayed through Lean.Kernel.Environment.replay before any of its dependents. The driver rejects a target hidden in an external dependency.
 
-66 modules use [the single-module driver](Evidence/ExactReplay.lean). It checks the resolved object path before invoking LeanChecker.replayFromImports. The remaining 178 replays use the leanchecker executable with its verbose flag.
+297 modules use the [sequential driver](Evidence/ExactReplayGroup.lean). For each named object it verifies the resolved path and calls LeanChecker.replayFromImports. A group is accepted only when all two to four checks pass and their ordered transcript matches.
+
+97 modules use [the single-module driver](Evidence/ExactReplay.lean). It checks the resolved object path before invoking LeanChecker.replayFromImports. The remaining 184 replays use the leanchecker executable with its verbose flag.
 
 Run these commands from the repository root with Python 3.10 or later. The first two require only the standard library.
 

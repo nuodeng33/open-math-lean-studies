@@ -82,7 +82,139 @@ SEVENTH = "MultiplicationBudget.BReflection.QuarterRank.seventh.eq_1"
 SEVENTH_DIGEST = "81e760207d13092a8bd7b229750545f617e85ce127e813abaf3d0711a5b1e923"
 
 
-def validate_audit(text, counts):
+# Distinct imports can generate equations for the same definition. These
+# complete audit digests pin the module, exact equation set and axiom list.
+RANK_LABEL = "MultiplicationBudget.BReflection.QuarterRank.rankB."
+RANK_EQUATIONS = {RANK_LABEL + "eq_" + str(i) for i in range(1, 16)}
+RANK_MATCH = {RANK_LABEL + "match_1.congr_eq_" + str(i) for i in range(1, 16)}
+POLE_REPORTS = {
+    "PoleDegreeAudita260587468c2": (
+        "97e85787703b901870d1f627b0508ac5aa1d5ce1e0bea5a84c1cf6f3ebc3c68e", {
+            "QuarterRankMatrixMap": {
+                **{name: 3 for name in RANK_EQUATIONS},
+                **{name: 1 for name in RANK_MATCH},
+            },
+            "QuarterRankMatrixLinear": {
+                **{name: 3 for name in RANK_EQUATIONS},
+                **{name: 1 for name in RANK_MATCH},
+            },
+            "QuarterRankMatrixStructure": {
+                **{name: 3 for name in RANK_EQUATIONS},
+                **{name: 1 for name in RANK_MATCH},
+            },
+        }),
+    "PoleEscapeAudit83c82252c970": (
+        "1f700a768000207c225701e0465fbb58759ee4704cca8283429e638c5240c736", {
+            "FirstPoleEscape": {
+                "MultiplicationBudget.BReflection.Semilinear.fixedResidueAuto.congr_simp": 3,
+                "MultiplicationBudget.BReflection.Semilinear.restrictInvolution.congr_simp": 3,
+            },
+        }),
+    "PoleDegreeAudit0abe4dd803d9": (
+        "e5ec8abdeeda8e03792d1b79e8f0ac85b28843052236a41280255f65a07da46b", {
+            "ActualPencilMassSplit": {
+                "MultiplicationBudget.BReflection.Semilinear.fixedResidueAuto.congr_simp": 3,
+                "MultiplicationBudget.BReflection.Semilinear.fractionSign.congr_simp": 3,
+                "MultiplicationBudget.BReflection.Semilinear.restrictInvolution.congr_simp": 3,
+            },
+        }),
+    "PoleDegreeAuditdbaee52e934f": (
+        "719fe8b4e2d6a758f86206ceb77d94b3aba7e63fbdf3792911554f1fbe198d20", {
+            "FirstPoleCoordinates": {
+                "MultiplicationBudget.BReflection.Semilinear.fractionSign.congr_simp": 3,
+            },
+        }),
+    "PoleDegreeAudit026b3d30421a": (
+        "0ad1d8514d5c01b86f4c25132dffb66a5635fe8a9e0c2098840670cc7a0699a3", {
+            "FirstRank.Transport": {
+                "MultiplicationBudget.BReflection.Semilinear.fractionSign.congr_simp": 3,
+            },
+        }),
+    "PoleDegreeAudit95e971eb046a": (
+        "5909983be58fc0cd5046a4d0e93f62935fcee3ded89f6ca630498fdb7764b162", {
+            "SecondRankPhysical": {
+                "MultiplicationBudget.BReflection.Semilinear.fractionSign.congr_simp": 3,
+            },
+            "QuarterRankDVR": {
+                "MultiplicationBudget.StagesB.color.eq_1": 0,
+                "MultiplicationBudget.StagesB.src₂.eq_1": 0,
+            },
+        }),
+    "PlaceBothba08005580913": (
+        "25336de7434a9c5bdb00823c9d3e414c7424beca5795a203dd3dbb53acb5549d", {
+            "SecondActualDualGrade": {
+                "MultiplicationBudget.BReflection.Semilinear.fractionSign.congr_simp": 3,
+            },
+            "SecondFiniteActualConstantScalar": {
+                "MultiplicationBudget.BReflection.Semilinear.secondOriginalDualTarget.eq_1": 3,
+            },
+        }),
+    "SplitNumeratorBounds": (
+        "596aa06d098d282ea62717765bb5686d9cb6547a4b01bf46b1a205f1de375876", {
+            "SecondFiniteActualHighBounds": {
+                "MultiplicationBudget.BReflection.Semilinear.secondOriginalDualTarget.eq_1": 3,
+            },
+        }),
+    "SixthCellsAudit91f51a04b73b": (
+        "8574af4f0fc34b36cc14ea4ae5b5bf5474349763e8184510339be02720488dd2", {
+            "SixthBranchQuotients": {
+                "MultiplicationBudget.BRowBridge.secS.eq_1": 3,
+            },
+        }),
+    "PlacePivot42f18976eff3f": (
+        "a6073cb8530990e46d7862e2698e70a229876224790bac9ce00112c74d6f9822", {
+            "FirstPoleQTerms": {
+                "MultiplicationBudget.BRowBridge.secS.eq_1": 3,
+            },
+        }),
+    "FirstDVRPlain": (
+        "980a1b933663830b84512c889e27dcc0333e3b4488af74303415d7ea0ac9b94f", {
+            "FirstRank.Point": {
+                "MultiplicationBudget.StagesB.color.eq_1": 0,
+            },
+        }),
+    "SecondPoleAudit07efb395a4a325": (
+        "7816b8af9a5aa185c18a5e2911264b930ec18d41c63afa1da8deb4cf57f93ba9", {
+            "SecondPoleLinkOpenRows": {
+                "MultiplicationBudget.StagesB.exchange.eq_1": 3,
+            },
+        }),
+    "SecondPoleAuditfc4da6d879f39e": (
+        "92f44f245c245ed35ecf0f361b192fdba13caf62307ec3096b17c5b8105a53d5", {
+            "SecondPoleLinkHead": {
+                "MultiplicationBudget.StagesB.exchange.eq_1": 3,
+            },
+        }),
+    "SecondPoleAudit34e8a3537b52b3": (
+        "767c5e492d9dd9bd74fb5cdf80e3c8e3cc4d130d478f8e231843693bb9b730b2", {
+            "SecondPoleLinkBase": {
+                "MultiplicationBudget.StagesB.src₂.eq_1": 0,
+            },
+        }),
+}
+POLE_NAMES = {name for _,signature in POLE_REPORTS.values()
+              for row in signature.values() for name in row}
+POLE_HASHES = {h: tag for tag, (h, _) in POLE_REPORTS.items()}
+
+
+def check_pole_signatures(entries, raw, tag=None):
+    found = [d for d in entries if d["name"] in POLE_NAMES]
+    h = digest(raw)
+    if not found and tag not in POLE_REPORTS and h not in POLE_HASHES:
+        return
+    if tag is None:
+        tag = POLE_HASHES.get(h)
+    require(tag in POLE_REPORTS and POLE_REPORTS[tag][0] == h, "pole audit location")
+    signature = POLE_REPORTS[tag][1]
+    required = {(m, eq): ["propext", "Classical.choice", "Quot.sound"][:count]
+                for m, names in signature.items() for eq, count in names.items()}
+    require(len(found) == len(required) and
+            {(d["module"], d["name"]): d["axioms"] for d in found} == required and
+            all(d.get("theorem") is True and "line" in d and d["line"] is None for d in found),
+            "pole equation signature")
+
+
+def validate_audit(text, counts, client=None):
     clean(text, "audit")
     labels = re.findall(r"^MODULE (\S+) (\d+)$", text, re.M)
     require(len(labels) == len(counts) and {k: int(v) for k, v in labels} == counts,
@@ -90,6 +222,7 @@ def validate_audit(text, counts):
     entries = [json.loads(s[5:]) for s in text.splitlines() if s.startswith("DECL ")]
     require(Counter(d["module"] for d in entries) == Counter(counts), "declaration count")
     require(all(d["module"] in counts for d in entries), "extra module")
+    check_pole_signatures(entries, text.encode(), client)
     named = Counter(x["name"] for x in entries)
     require(len({(x["module"], x["name"]) for x in entries}) == len(entries),
             "duplicate declaration in one module")
@@ -125,7 +258,7 @@ def validate_audit(text, counts):
                 all(x.get("theorem") is True and "line" in x and x["line"] is None and
                     x["axioms"] == ["propext", "Classical.choice", "Quot.sound"] for x in pair),
                 "shared evaluation equation")
-    others = repeated - DIVISION_FIELDS - {SEVENTH, ELL, ACTUAL}
+    others = repeated - POLE_NAMES - DIVISION_FIELDS - {SEVENTH, ELL, ACTUAL}
     for d in entries:
         if d["name"] in others:
             require(d["module"].startswith("FirstRank.") and d["theorem"] is True
@@ -407,6 +540,36 @@ def generated_equations(audit, raw, claims):
     return modules
 
 
+# The numerator was checked independently before the later dependency graph.
+# Retain the earlier transcript while counting the object in the graph only.
+NUMERATOR = "SixthActualNumeratorSource"
+ORIGINAL_RUN = "Imports_" + NUMERATOR
+NUMERATOR_GRAPH = "Graph_4d90b250aa4baff56a68fdce"
+
+
+def extra_replay(evidence, data):
+    prior = data.get("supplementary", {})
+    if NUMERATOR_GRAPH not in data["checks"]:
+        require(not prior, "unexpected supplementary replay")
+        return
+    require(set(prior) == {ORIGINAL_RUN} and ORIGINAL_RUN not in data["checks"],
+            "numerator replay history")
+    obj = data["modules"][NUMERATOR]["object"]
+    require(data["checks"][NUMERATOR_GRAPH]["objects"].get(NUMERATOR) == obj and
+            obj == "5774405c6edac675a85d6d812053e9e4b8d2489997973f05f8fb635b099da774",
+            "numerator object")
+    saved = prior[ORIGINAL_RUN]
+    require(saved["method"] == "LeanChecker.replayFromImports" and
+            saved["exit"] == 0 and saved["objects"] == {NUMERATOR: obj},
+            "numerator single replay")
+    text = normalized(evidence / "Kernels" / (ORIGINAL_RUN + ".txt"))
+    require(digest(text) == saved["log"] ==
+            "61ac8e6e6e139d44bbe6387e6f516c827b6d138e629126f98dded5985b6b9cd7",
+            "numerator transcript")
+    validate_kernel(text.decode(), saved["objects"])
+    validate_method(evidence, ORIGINAL_RUN, saved, text)
+
+
 def inspect(repo):
     evidence = HERE / "Evidence"
     data = loads(evidence / "manifest.json")
@@ -461,6 +624,7 @@ def inspect(repo):
         verify_history(repo, modules[m], m, info)
         verified.add(m)
     require(verified == set(modules), "unverified module")
+    extra_replay(evidence, data)
     clients = set()
     for name, info in data["audits"].items():
         require(name.isidentifier(), name)
@@ -469,16 +633,20 @@ def inspect(repo):
         require(info["source"] == digest(raw) and info["log"] == digest(out) and info["exit"] == 0,
                 name + " audit hashes")
         require(b"#print axioms" in raw, name + " print command")
-        thms = validate_audit(out.decode(), info["counts"])
+        thms = validate_audit(out.decode(), info["counts"], name)
         for m, count in info["counts"].items():
             require(m not in audited or audited[m] == count, m + " conflicting audit")
             audited[m] = count
         clients.update(generated_equations(name, out, data["claims"]))
         for t, value in thms.items():
-            if t in EQUATIONS:
+            if t in EQUATIONS or t in POLE_NAMES:
                 continue
             require(t not in theorems or theorems[t] == value, t + " conflicting axiom report")
             theorems[t] = value
+    require(POLE_NAMES.isdisjoint(data["claims"]), "equation attributed to a pole client")
+    for key, (_, fields) in POLE_REPORTS.items():
+        if not set(fields).isdisjoint(modules):
+            require(key in data["audits"], "missing pole equation client")
     require(clients == set(modules).intersection(EQUATION_CLIENTS), "client equation coverage")
     require(set(audited) == {m for m, d in modules.items() if d["root"] in {"here", "finite", "shift"}},
             "uninspected module")
