@@ -78,6 +78,7 @@ import RankCompetition.NR01.GalePicture
 import RankCompetition.NR01.GaleFlagOrder
 import RankCompetition.NR01.GaleFlagTimeline
 import RankCompetition.NR01.TransferNineTable
+import RankCompetition.NR01.GaleForbid
 
 /-!
 Research results for the two problem statements. The exact target

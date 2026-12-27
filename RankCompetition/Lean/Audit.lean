@@ -255,6 +255,7 @@ open Lean
 #print axioms RankCompetition.NR01.Gale.Flag.cycle
 #print axioms RankCompetition.NR01.Odd.Nine.generic_index
 #print axioms RankCompetition.NR01.Odd.Nine.pair_index
+#print axioms RankCompetition.NR01.Gale.Flag.Cycle.forbids
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -1233,7 +1234,14 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Odd.Nine.Represents.index]),
   (``RankCompetition.NR01.Odd.Nine.pair_index, [
     ``RankCompetition.NR01.Odd.Nine.generic_index,
-    ``RankCompetition.NR01.Odd.Nine.support_move])]
+    ``RankCompetition.NR01.Odd.Nine.support_move]),
+  (``RankCompetition.NR01.Gale.Flag.Cycle.forbids, [
+    ``RankCompetition.NR01.Gale.Flag.Cycle.chord_four,
+    ``RankCompetition.NR01.Gale.Flag.Cycle.chord_side,
+    ``RankCompetition.NR01.Gale.Flag.Stripe.no_alternation,
+    ``RankCompetition.NR01.Gale.Flag.Stripe.exhausts,
+    ``RankCompetition.NR01.Gale.Flag.plane_rank,
+    ``RankCompetition.NR01.Gale.Flag.small_annihilator])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
