@@ -662,6 +662,9 @@ POLE_REPORTS = {
                 "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.h8.eq_1": 3,
                 "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.h9.eq_1": 3,
             },
+            "FirstPeakOcticParity": {
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.inputAt.congr_simp": 3,
+            },
         }),
     "PeakTieSpecializeAudit6346483cf380": (
         "d2c6c9f2201e0a5f69fdd20b811c2a3f9131c6970789c59d43c95b90f3c27570", {
@@ -688,6 +691,61 @@ POLE_REPORTS = {
         "6d8a07b6cd3c6cd5c9a5640fe76f0d7878b6e5f1a1bbae1b837ad75825a5ffa8", {
             "SecondPoleLinkPeakForce": {
                 "MultiplicationBudget.BReflection.GeometricMass.rat.eq_1": 3,
+            },
+        }),
+    "PeakTiedScaleAudita48d001bb9cd": (
+        "d35e72ae2967f0c3371e793ef7aa73111be8de40f85df187ecffdd40367875d3", {
+            "FirstPeakTenthPhysical": {
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.inputAt.congr_simp": 3,
+            },
+        }),
+    "SecondPoleAudit93f88d42fdd236": (
+        "52b1986fbd6f2ea03185a2fb4623e12902065110ce8362245de4ed383a471360", {
+            "SecondPoleLinkPeakDirectionFHeads": {
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Chart31.clearVec.eq_1": 1,
+            },
+            "SecondPoleLinkPeakDirectionSElim": {
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Chart31.clearVec.eq_1": 1,
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Chart31.uDeg.eq_1": 0,
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Chart31.useU.eq_1": 0,
+            },
+            "SecondPoleLinkPeakDirectionTDescent": {
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Chart31.uDeg.eq_1": 0,
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Chart31.useU.eq_1": 0,
+            },
+        }),
+    "SecondPoleAudit1200a9e182832e": (
+        "4b83d792d44566bc9ef8bf53cbb2904c55072019a1c038abc09d9829ea00f869", {
+            "SecondPoleLinkPeakDirectionDeterminant": {
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Chart31.liftTerm.eq_1": 3,
+            },
+            "SecondPoleLinkPeakDirectionLayer": {
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Chart31.liftTerm.eq_1": 3,
+            },
+            "SecondPoleLinkPeakDirectionAxisR": {
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Chart31.readPoly.eq_1": 1,
+            },
+            "SecondPoleLinkPeakDirectionAxisS": {
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Chart31.readPoly.eq_1": 1,
+            },
+        }),
+    "SecondPoleAuditee05f6b8be5f89": (
+        "72d83869f3768cfe5bd3dc7aad6bcb765c05aaa15a0893a75e876f47c7da3252", {
+            "SecondPoleLinkPeakDirectionCParts": {
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Chart31.readPoly.eq_1": 1,
+            },
+            "SecondPoleLinkPeakDirectionRPrior": {
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Chart31.readPoly.eq_1": 1,
+            },
+            "SecondPoleLinkPeakDirectionRDone": {
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Chart31.uDeg.eq_1": 0,
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Chart31.useU.eq_1": 0,
+            },
+            "SecondPoleLinkPeakDirectionSection": {
+                "MultiplicationBudget.BRowBridge.lOf.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.pOf.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.vOf.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.wOf.eq_1": 3,
             },
         }),
 }
@@ -1210,6 +1268,26 @@ def execute(args, cwd, env):
     return text
 
 
+def legacy_flags(repo, module, info):
+    """Use the declaration syntax of the exact pinned dependency, with kernel trust zero."""
+    if info["root"] != "legacy":
+        return FLAGS
+    home = repo / "Monograph/Legacy4371"
+    require(module.startswith("MatrixCertificates."), "unrecognized legacy module")
+    require(digest(normalized(home / "lakefile.toml")) ==
+            "5bad4b9888452e6d9d671e1ea7a928d256b19f33acd3d37642004c2d85faf0bf",
+            "legacy compiler configuration")
+    raw = normalized(home / "AUDIT.json")
+    require(digest(raw) == "5b6e4fc8b182ed4b970b6568aefeae8a5ea7a50f28c3a9eb2ab0e1c4036d3e89",
+            "legacy audit")
+    audit = json.loads(raw)
+    require(audit["lean"] == LEAN and audit["mathlib"] == MATHLIB and audit["trust"] == 0
+            and set(audit["axioms"]) <= ALLOWED and module in audit["replayed"]
+            and audit["sha256"][file_for(module).as_posix()] == info["compiled_source"],
+            "legacy source or proof configuration " + module)
+    return ["-j1", "--trust=0", "-DwarningAsError=true", "-R", "."]
+
+
 def build(repo, packages, data, order):
     env = dict(os.environ, LEAN_NUM_THREADS="1")
     for name in ("LEAN_PATH", "LEAN_SRC_PATH", "LEAN_SYSROOT"):
@@ -1234,7 +1312,8 @@ def build(repo, packages, data, order):
             src = file_for(m)
             (dest / src).parent.mkdir(exist_ok=True, parents=True)
             (dest / src).write_bytes(source(repo, m, data["modules"][m]))
-            execute([binaries / "lean", *FLAGS, "-o", src.with_suffix(".olean"), src], dest, env)
+            options = legacy_flags(repo, m, data["modules"][m])
+            execute([binaries / "lean", *options, "-o", src.with_suffix(".olean"), src], dest, env)
         for name, info in data["audits"].items():
             probe = Path(name + "Inspection.lean")
             (dest / probe).write_bytes(normalized(HERE / "Evidence/Audits" / (name + ".lean")))
