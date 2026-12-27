@@ -230,7 +230,8 @@ theorem small_P6 (h : Model A.valuation Y w) (hc : CenteredAtZero A.valuation)
   rw [d,g] at v
   simp only [ne_eq,OfNat.ofNat_ne_zero,not_false_eq_true,zero_pow,mul_zero,zero_mul,add_zero] at v
   have r := (h.read_columns hc).2.2.2 6
-  rw [(red_vanish (h.p11 hc)).mpr (h.prefix_small hc ha hb)] at r
+  have p0 : red A (entry Y w)=0 := (red_vanish (h.p11 hc)).mpr (h.prefix_small hc ha hb)
+  rw [p0] at r
   apply (red_vanish r.1).mp
   have e := r.2
   rw [trial,prefix_zero _ _ rfl] at e

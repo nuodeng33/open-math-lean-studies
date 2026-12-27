@@ -54,7 +54,7 @@ def adjust (j : ℕ) : A := if j=0 then 0 else v j
 theorem higher : ∀ n j m : ℕ, 1≤j → evalMKey (adjust v) n j m=evalMKey v n j m
   | 0,_,_,_ => rfl
   | n+1,j,m,_ => by
-    rw [evalMKey,evalMKey,adjust,ite_eq_right (by omega),higher v n _ _ (by omega)]
+    rw [evalMKey,evalMKey,adjust,ite_eq_right (by omega),higher n _ _ (by omega)]
 
 theorem clean [Algebra ℚ A] (unit : v 0=1) :
     ∀ p : RP, value v p=value (adjust v) (clear p)
@@ -62,7 +62,9 @@ theorem clean [Algebra ℚ A] (unit : v 0=1) :
   | (m,c)::p => by
     have e := clean unit p
     have q : evalMKey (adjust v) 43 0 (m/64*64)=evalMKey v 43 0 m := by
-      rw [evalMKey,evalMKey,unit,one_pow,Nat.mul_mod_left,pow_zero,
+      change adjust v 0^(m/64*64%64)*evalMKey (adjust v) 42 1 (m/64*64/64)=
+        v 0^(m%64)*evalMKey v 42 1 (m/64)
+      rw [unit,one_pow,Nat.mul_mod_left,pow_zero,
         Nat.mul_div_cancel _ (by decide : 0<64),higher v 42 1 _ le_rfl]
     unfold value clear at e ⊢
     rw [List.map_cons,evalR,evalR,q,e]

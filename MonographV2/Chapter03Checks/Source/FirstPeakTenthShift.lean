@@ -60,7 +60,9 @@ theorem differentiated (mode : Bool) (u : Fin 31 → A) (v : RowInput A) (p z : 
     rw [Source.sign,ite_eq_right (by omega),neg_zero,neg_one_mul] at s
     rw [up]
     have n : family mode Y w 0 (p:K) 0 i=0 := by linear_combination s/2
-    simpa only [map_zero] using n
+    change family mode Y w 0 (p:K) (A.subtype 0) i=A.subtype 0
+    rw [map_zero]
+    exact n
   have q : residue A z=0 := by rw [residue_eq_zero_iff,A.valuation_lt_one_iff];exact hz
   obtain ⟨b,f,k⟩ := odd_divide F z q zero
   unfold F at k
