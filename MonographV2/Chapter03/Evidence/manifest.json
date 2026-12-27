@@ -97,7 +97,8 @@
     "SixthBranchPolynomial",
     "SixthBranchCells",
     "SixthBranchForce",
-    "SixthBranchQuotients"
+    "SixthBranchQuotients",
+    "FirstNinthPK103.Final"
   ],
   "claims": {
     "MF25.ReflectionSixthPacket.RatJet.secondIdealCheck_preserve": {
@@ -6927,6 +6928,14 @@
     },
     "MF25.ReflectionSixthPacket.Chart.genuine_decode": {
       "module": "SixthBranchQuotients",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Ninth.Direct103.sys103_reflection_free_ninth_dh00_unit_ideal": {
+      "module": "FirstNinthPK103.Final",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -16858,6 +16867,346 @@
         "SixthPacketCenter": "bddbf23918d5b2ae8368f8bc895024982b1ae89eba335fc7e8073bdd43f943e1",
         "SixthReciprocalTruncation": "97a270b1044bcf64baa540d5878fc2f967be9d241672e4272dbb4fae4d1a7998"
       }
+    },
+    "BReflection.DensePacked": {
+      "source": "a7ec79a3efe04e13d43be13252f1d2996b434666fe5303a77022e36e0ff21761",
+      "root": "here",
+      "compiled_source": "ae8b599fec99741e1b2441b9705efaed503ce9811a443e7389609135b13bc600",
+      "final_crlf": true,
+      "all_crlf": false,
+      "object": "6dfbde05dad00c6c179af2ffb04be6fbe04f15e6a16cf0296561541f0384a152",
+      "imports": [
+        "BReflection.DenseBridge"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.Dense.block' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.Dense.join' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "9a0af74d6e300431ce3c9d1067e5e3badfbdcabf8b9b189a807a90e0e3aa5edc",
+      "imports_checked": {
+        "BReflection.DenseBridge": "5b4d17c133662a7f64ae2273bfdea0d6c6b3d6a6cb7d08817a57a3a6733ebc0e"
+      }
+    },
+    "FirstNinthPK103.Original": {
+      "source": "e1aa91ca740156b5cca306abe172a35b7a6e2e6757fc8c13f3d48812d3eb743a",
+      "root": "here",
+      "compiled_source": "e1aa91ca740156b5cca306abe172a35b7a6e2e6757fc8c13f3d48812d3eb743a",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "3c0929ac37a201ba8f68ff1397fbc47841f1e77aee9a7bfeec8964e0bcd16bfd",
+      "imports": [
+        "BReflection.DensePacked"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "BReflection.DensePacked": "6dfbde05dad00c6c179af2ffb04be6fbe04f15e6a16cf0296561541f0384a152"
+      }
+    },
+    "FirstNinthPK103.Block0000": {
+      "source": "2482962cb8a14becd58f9d4b0667bda943c13935d3fd01e7ba2379067ea3f7b5",
+      "root": "here",
+      "compiled_source": "2482962cb8a14becd58f9d4b0667bda943c13935d3fd01e7ba2379067ea3f7b5",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "51e85632da29c8fcdcc7f3314b11a3f49dccb243adbc11f3aff5665ac3ee3841",
+      "imports": [
+        "FirstNinthPK103.Original"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstNinthPK103.Original": "3c0929ac37a201ba8f68ff1397fbc47841f1e77aee9a7bfeec8964e0bcd16bfd"
+      }
+    },
+    "FirstNinthPK103.Block0001": {
+      "source": "78cdd3b649a8156659078894cac9f9fa65d9ec2ee006d800e0069c91b3c9df25",
+      "root": "here",
+      "compiled_source": "78cdd3b649a8156659078894cac9f9fa65d9ec2ee006d800e0069c91b3c9df25",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "65051e7b028411f26f73d11ef0500745544f443d2ace0ff5fa5ddaf3245177d1",
+      "imports": [
+        "FirstNinthPK103.Block0000"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstNinthPK103.Block0000": "51e85632da29c8fcdcc7f3314b11a3f49dccb243adbc11f3aff5665ac3ee3841"
+      }
+    },
+    "FirstNinthPK103.Block0002": {
+      "source": "a105cb2b4802b00d307577167cb2d61ddbbc2da162b08362fcdbd7cfdef8738f",
+      "root": "here",
+      "compiled_source": "a105cb2b4802b00d307577167cb2d61ddbbc2da162b08362fcdbd7cfdef8738f",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "fe4da50eb0081d76ac11c119a24641b44fdc78f5d484e9e26bff6ea6fe461622",
+      "imports": [
+        "FirstNinthPK103.Block0001"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstNinthPK103.Block0001": "65051e7b028411f26f73d11ef0500745544f443d2ace0ff5fa5ddaf3245177d1"
+      }
+    },
+    "FirstNinthPK103.Block0003": {
+      "source": "404e080c37f9f67d5eb0bdef9e58651002a97d0f430545ee875faa4114ca349a",
+      "root": "here",
+      "compiled_source": "404e080c37f9f67d5eb0bdef9e58651002a97d0f430545ee875faa4114ca349a",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "2c52c19d0e5884db22de32769240213a1b5ec327afc9ba806f6181bc70c1ae4a",
+      "imports": [
+        "FirstNinthPK103.Block0002"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstNinthPK103.Block0002": "fe4da50eb0081d76ac11c119a24641b44fdc78f5d484e9e26bff6ea6fe461622"
+      }
+    },
+    "FirstNinthPK103.Block0004": {
+      "source": "749de71f8d40eeb443ab925efdf531495bf7d3640f12ab8edb3a00fa42e8dd8b",
+      "root": "here",
+      "compiled_source": "749de71f8d40eeb443ab925efdf531495bf7d3640f12ab8edb3a00fa42e8dd8b",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "a4a4c6a46c010e23f6951d23c7a3cd3236d05994fb8a3a000bbd2805ffcbbfd7",
+      "imports": [
+        "FirstNinthPK103.Block0003"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstNinthPK103.Block0003": "2c52c19d0e5884db22de32769240213a1b5ec327afc9ba806f6181bc70c1ae4a"
+      }
+    },
+    "FirstNinthPK103.Block0005": {
+      "source": "463a8fe17e39f6c0c0a64acf04d8b69f30b6b87a3069a65ca0ef82e20f1828db",
+      "root": "here",
+      "compiled_source": "463a8fe17e39f6c0c0a64acf04d8b69f30b6b87a3069a65ca0ef82e20f1828db",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "6f35471410a53318547a4f697a93d696cbf729cdec9ec64b6d5a0fc51f88f19b",
+      "imports": [
+        "FirstNinthPK103.Block0004"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstNinthPK103.Block0004": "a4a4c6a46c010e23f6951d23c7a3cd3236d05994fb8a3a000bbd2805ffcbbfd7"
+      }
+    },
+    "FirstNinthPK103.Block0006": {
+      "source": "53688aadda40fd0dedc14c264478ab1fd5a78752e002b5b40983432edc6e06de",
+      "root": "here",
+      "compiled_source": "53688aadda40fd0dedc14c264478ab1fd5a78752e002b5b40983432edc6e06de",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "27a0aa6296c4efe5a8a854ffb05970775b0535e41be80cfdbe53dec28ee9f0e7",
+      "imports": [
+        "FirstNinthPK103.Block0005"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstNinthPK103.Block0005": "6f35471410a53318547a4f697a93d696cbf729cdec9ec64b6d5a0fc51f88f19b"
+      }
+    },
+    "FirstNinthPK103.Block0007": {
+      "source": "47a3e00198e3b753eb4e9fd927167fff0f6f900b3e890d41e4a7339598fd6710",
+      "root": "here",
+      "compiled_source": "47a3e00198e3b753eb4e9fd927167fff0f6f900b3e890d41e4a7339598fd6710",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "e9aaf8b1ec7fcc6137d984b87e27a468d695b3990a13f0680fa7d4a88fe38dc4",
+      "imports": [
+        "FirstNinthPK103.Block0006"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstNinthPK103.Block0006": "27a0aa6296c4efe5a8a854ffb05970775b0535e41be80cfdbe53dec28ee9f0e7"
+      }
+    },
+    "FirstNinthPK103.Block0008": {
+      "source": "1217126554e556b589bbd85a565ca9e5a75606b539d9e16815e78205e9a07df4",
+      "root": "here",
+      "compiled_source": "1217126554e556b589bbd85a565ca9e5a75606b539d9e16815e78205e9a07df4",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "6dc9e180f3154a04175765de53b062c28713eb42de573b9dde7bb9f4a1c1336e",
+      "imports": [
+        "FirstNinthPK103.Block0007"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstNinthPK103.Block0007": "e9aaf8b1ec7fcc6137d984b87e27a468d695b3990a13f0680fa7d4a88fe38dc4"
+      }
+    },
+    "FirstNinthPK103.Block0009": {
+      "source": "57dece648a01afc0eb2ef2bd293ab455aa374f92bb4e2a622fb36df649ca78bd",
+      "root": "here",
+      "compiled_source": "57dece648a01afc0eb2ef2bd293ab455aa374f92bb4e2a622fb36df649ca78bd",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "f657cc0694984f1ffea9fce52a96394dbe04740b751a36d38e8ed852af4f22be",
+      "imports": [
+        "FirstNinthPK103.Block0008"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstNinthPK103.Block0008": "6dc9e180f3154a04175765de53b062c28713eb42de573b9dde7bb9f4a1c1336e"
+      }
+    },
+    "FirstNinthPK103.Block0010": {
+      "source": "2191c201e4ff163c8d811a765802530bfe0205aa6b7c7bd5d88a3c765d1aacd7",
+      "root": "here",
+      "compiled_source": "2191c201e4ff163c8d811a765802530bfe0205aa6b7c7bd5d88a3c765d1aacd7",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "1c96d3ff1e100f302b50f85376d3f47d87087c1d2e0f543042e1507bde24f769",
+      "imports": [
+        "FirstNinthPK103.Block0009"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstNinthPK103.Block0009": "f657cc0694984f1ffea9fce52a96394dbe04740b751a36d38e8ed852af4f22be"
+      }
+    },
+    "FirstNinthPK103.Block0011": {
+      "source": "fee8aa2823c33be33d9130e342a546b7af8020c4c4e281b89848dc7301900ec6",
+      "root": "here",
+      "compiled_source": "fee8aa2823c33be33d9130e342a546b7af8020c4c4e281b89848dc7301900ec6",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "6b50f9eb642c3d7d0f34c0116808cd22eb10b99dc865e171185ea1fa4cd0a98c",
+      "imports": [
+        "FirstNinthPK103.Block0010"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstNinthPK103.Block0010": "1c96d3ff1e100f302b50f85376d3f47d87087c1d2e0f543042e1507bde24f769"
+      }
+    },
+    "FirstNinthPK103.Block0012": {
+      "source": "b6187568e20ad616db9e767b6b242086fa069b0b4c22a2ecce6f33144ca6a3db",
+      "root": "here",
+      "compiled_source": "b6187568e20ad616db9e767b6b242086fa069b0b4c22a2ecce6f33144ca6a3db",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "3d6f150969d47f9e25f5635bae16196631919e2b96851bf5f237caefd59b616e",
+      "imports": [
+        "FirstNinthPK103.Block0011"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstNinthPK103.Block0011": "6b50f9eb642c3d7d0f34c0116808cd22eb10b99dc865e171185ea1fa4cd0a98c"
+      }
+    },
+    "FirstNinthPK103.Block0013": {
+      "source": "a515700c47f9b9f53fdd0b5e3aa7f55ce413f7a94b2ca3109b59b54c773a7f97",
+      "root": "here",
+      "compiled_source": "a515700c47f9b9f53fdd0b5e3aa7f55ce413f7a94b2ca3109b59b54c773a7f97",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "7d97fdf1c2a88f60be495868e5c208e74ffd1b5c9413e75506513aca217b031a",
+      "imports": [
+        "FirstNinthPK103.Block0012"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstNinthPK103.Block0012": "3d6f150969d47f9e25f5635bae16196631919e2b96851bf5f237caefd59b616e"
+      }
+    },
+    "FirstNinthPK103.Block0014": {
+      "source": "33adcbb997701ea3bcbb5ba60b6cc56f55a77f251581eacda4e88ab8c43ebc99",
+      "root": "here",
+      "compiled_source": "33adcbb997701ea3bcbb5ba60b6cc56f55a77f251581eacda4e88ab8c43ebc99",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "6914347a3dd0191039734fbb31bfe0361829f4f00ec8e7cf8590e686245bd8dc",
+      "imports": [
+        "FirstNinthPK103.Block0013"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstNinthPK103.Block0013": "7d97fdf1c2a88f60be495868e5c208e74ffd1b5c9413e75506513aca217b031a"
+      }
+    },
+    "FirstNinthPK103.Block0015": {
+      "source": "6f0349eda642166a72a57f61957d313cd63591a6237febe1e65b52c800e4cdf4",
+      "root": "here",
+      "compiled_source": "6f0349eda642166a72a57f61957d313cd63591a6237febe1e65b52c800e4cdf4",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "bc2cb6b1258e5b55fdf80144979211f5bf4fd1aef06e77b18b1a5cb286d6ee7f",
+      "imports": [
+        "FirstNinthPK103.Block0014"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstNinthPK103.Block0014": "6914347a3dd0191039734fbb31bfe0361829f4f00ec8e7cf8590e686245bd8dc"
+      }
+    },
+    "FirstNinthPK103.Block0016": {
+      "source": "43a2ab8be4ffb7b958773cc670e02db473a7d0a5de249b0bd154aff99af4e699",
+      "root": "here",
+      "compiled_source": "43a2ab8be4ffb7b958773cc670e02db473a7d0a5de249b0bd154aff99af4e699",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "a7e637eb9529e58b53ff15d2059791d5f25661af835af8165990fa10a5e4c9f0",
+      "imports": [
+        "FirstNinthPK103.Block0015"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstNinthPK103.Block0015": "bc2cb6b1258e5b55fdf80144979211f5bf4fd1aef06e77b18b1a5cb286d6ee7f"
+      }
+    },
+    "FirstNinthPK103.Final": {
+      "source": "20963280df0eb1658f024e7e1a9e8bfb8d65ce7b4387ccc616ff965dc774112a",
+      "root": "here",
+      "compiled_source": "20963280df0eb1658f024e7e1a9e8bfb8d65ce7b4387ccc616ff965dc774112a",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "3402ac650fa7985503ba3ff9e36c4f37d8def1202ba045cd8a29310b7b0d76d7",
+      "imports": [
+        "FirstNinthPK103.Block0016"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.Ninth.Direct103.sys103_reflection_free_ninth_dh00_unit_ideal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "b82d4d6de14c0323fe04e0ee6d66cec2a870875e23244bac7deaf07332ebb603",
+      "imports_checked": {
+        "FirstNinthPK103.Block0016": "a7e637eb9529e58b53ff15d2059791d5f25661af835af8165990fa10a5e4c9f0"
+      }
     }
   },
   "checks": {
@@ -18425,6 +18774,119 @@
         "SixthBranchForce",
         "SixthBranchQuotients"
       ]
+    },
+    "Sequential_23baa6319f4a755bae737ab3": {
+      "exit": 0,
+      "log": "92b8c7820bee7296e13c19b6d9444656c7da6be6c7e8635c08f8a7d2b85c0b77",
+      "objects": {
+        "BReflection.DensePacked": "6dfbde05dad00c6c179af2ffb04be6fbe04f15e6a16cf0296561541f0384a152",
+        "FirstNinthPK103.Original": "3c0929ac37a201ba8f68ff1397fbc47841f1e77aee9a7bfeec8964e0bcd16bfd",
+        "FirstNinthPK103.Block0000": "51e85632da29c8fcdcc7f3314b11a3f49dccb243adbc11f3aff5665ac3ee3841"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "BReflection.DensePacked",
+        "FirstNinthPK103.Original",
+        "FirstNinthPK103.Block0000"
+      ]
+    },
+    "Sequential_2bcdcba2f3af4ab55ea3b457": {
+      "exit": 0,
+      "log": "190121b6990747bb73e8562d64ddfc4b21842395b33ed762b8821079ffd7f916",
+      "objects": {
+        "FirstNinthPK103.Block0001": "65051e7b028411f26f73d11ef0500745544f443d2ace0ff5fa5ddaf3245177d1",
+        "FirstNinthPK103.Block0002": "fe4da50eb0081d76ac11c119a24641b44fdc78f5d484e9e26bff6ea6fe461622",
+        "FirstNinthPK103.Block0003": "2c52c19d0e5884db22de32769240213a1b5ec327afc9ba806f6181bc70c1ae4a"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "FirstNinthPK103.Block0001",
+        "FirstNinthPK103.Block0002",
+        "FirstNinthPK103.Block0003"
+      ]
+    },
+    "Sequential_c6c534c0cb95630c56d77cc6": {
+      "exit": 0,
+      "log": "eec1cb2946dc862352091e67ce70f5ae46a773c2249a5d741fb2f12d524f3322",
+      "objects": {
+        "FirstNinthPK103.Block0004": "a4a4c6a46c010e23f6951d23c7a3cd3236d05994fb8a3a000bbd2805ffcbbfd7",
+        "FirstNinthPK103.Block0005": "6f35471410a53318547a4f697a93d696cbf729cdec9ec64b6d5a0fc51f88f19b",
+        "FirstNinthPK103.Block0006": "27a0aa6296c4efe5a8a854ffb05970775b0535e41be80cfdbe53dec28ee9f0e7"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "FirstNinthPK103.Block0004",
+        "FirstNinthPK103.Block0005",
+        "FirstNinthPK103.Block0006"
+      ]
+    },
+    "Sequential_4447703c8f0e4755fb6fffd8": {
+      "exit": 0,
+      "log": "cecda1d41c742a15045d5f81daa8403f132238021781fc72d9343e7380c0fbcd",
+      "objects": {
+        "FirstNinthPK103.Block0007": "e9aaf8b1ec7fcc6137d984b87e27a468d695b3990a13f0680fa7d4a88fe38dc4",
+        "FirstNinthPK103.Block0008": "6dc9e180f3154a04175765de53b062c28713eb42de573b9dde7bb9f4a1c1336e",
+        "FirstNinthPK103.Block0009": "f657cc0694984f1ffea9fce52a96394dbe04740b751a36d38e8ed852af4f22be"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "FirstNinthPK103.Block0007",
+        "FirstNinthPK103.Block0008",
+        "FirstNinthPK103.Block0009"
+      ]
+    },
+    "Sequential_1a252851288641f9883e3965": {
+      "exit": 0,
+      "log": "5d42473b4750b034cfc3d74c66426a4656c37dfc30a2e703c86cc595831debbb",
+      "objects": {
+        "FirstNinthPK103.Block0010": "1c96d3ff1e100f302b50f85376d3f47d87087c1d2e0f543042e1507bde24f769",
+        "FirstNinthPK103.Block0011": "6b50f9eb642c3d7d0f34c0116808cd22eb10b99dc865e171185ea1fa4cd0a98c",
+        "FirstNinthPK103.Block0012": "3d6f150969d47f9e25f5635bae16196631919e2b96851bf5f237caefd59b616e"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "FirstNinthPK103.Block0010",
+        "FirstNinthPK103.Block0011",
+        "FirstNinthPK103.Block0012"
+      ]
+    },
+    "Sequential_6223eb8b14e5d1c6828f48bd": {
+      "exit": 0,
+      "log": "aa17c054e14b454598a07a3425eed6cfee37061a3780fe07ac017e2dc63c5e1d",
+      "objects": {
+        "FirstNinthPK103.Block0013": "7d97fdf1c2a88f60be495868e5c208e74ffd1b5c9413e75506513aca217b031a",
+        "FirstNinthPK103.Block0014": "6914347a3dd0191039734fbb31bfe0361829f4f00ec8e7cf8590e686245bd8dc",
+        "FirstNinthPK103.Block0015": "bc2cb6b1258e5b55fdf80144979211f5bf4fd1aef06e77b18b1a5cb286d6ee7f"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "FirstNinthPK103.Block0013",
+        "FirstNinthPK103.Block0014",
+        "FirstNinthPK103.Block0015"
+      ]
+    },
+    "Imports_FirstNinthPK103_Block0016": {
+      "exit": 0,
+      "log": "b9acb86126e01e3f20fd6f5c01848f6d5c1255152a96161e9e26eaf9630c357f",
+      "objects": {
+        "FirstNinthPK103.Block0016": "a7e637eb9529e58b53ff15d2059791d5f25661af835af8165990fa10a5e4c9f0"
+      },
+      "method": "LeanChecker.replayFromImports",
+      "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
+    },
+    "Stock_FirstNinthPK103_Final": {
+      "exit": 0,
+      "log": "91a37caa80ce2c6aadba07fae45f1749ac4da7f38652f3c154258e2d53795d7b",
+      "objects": {
+        "FirstNinthPK103.Final": "3402ac650fa7985503ba3ff9e36c4f37d8def1202ba045cd8a29310b7b0d76d7"
+      },
+      "method": "leanchecker -v"
     }
   },
   "audits": {
@@ -19430,6 +19892,40 @@
         "SixthBranchCells": 51,
         "SixthBranchForce": 15,
         "SixthBranchQuotients": 71
+      }
+    },
+    "NinthProof103Audit3b76bfcc5687": {
+      "exit": 0,
+      "log": "64ab522101cbd3f06bb26cfbf157f3a56701035a5a370fc427c495b9451ec543",
+      "source": "deafe4e28eb9a877ccdf63545103da24be76e4de0eb800c5a82b0d2c49fabcb2",
+      "counts": {
+        "BReflection.DensePacked": 20,
+        "FirstNinthPK103.Original": 73,
+        "FirstNinthPK103.Block0000": 603,
+        "FirstNinthPK103.Block0001": 590,
+        "FirstNinthPK103.Block0002": 378,
+        "FirstNinthPK103.Block0003": 269,
+        "FirstNinthPK103.Block0004": 244,
+        "FirstNinthPK103.Block0005": 314,
+        "FirstNinthPK103.Block0006": 232,
+        "FirstNinthPK103.Block0007": 164,
+        "FirstNinthPK103.Block0008": 140,
+        "FirstNinthPK103.Block0009": 146,
+        "FirstNinthPK103.Block0010": 134,
+        "FirstNinthPK103.Block0011": 134
+      }
+    },
+    "NinthProof103Audit39a2449446a7": {
+      "exit": 0,
+      "log": "fb59a5806916c3671ca48da1687b45eded8e16054c8c17781bd8e20e2b6cb590",
+      "source": "2dbd8d770ab200b4417f2b0e6ecd1a4d1f822a884fa80674575d0837b00c7b36",
+      "counts": {
+        "FirstNinthPK103.Block0012": 155,
+        "FirstNinthPK103.Block0013": 182,
+        "FirstNinthPK103.Block0014": 223,
+        "FirstNinthPK103.Block0015": 307,
+        "FirstNinthPK103.Block0016": 385,
+        "FirstNinthPK103.Final": 5
       }
     }
   },
@@ -20909,7 +21405,7 @@
       "verbose": false
     }
   },
-  "declarations": 38880,
+  "declarations": 43578,
   "input019": {
     "archive": "cca8df5b76532e71f2e042c1260a9d079fba1942805f36d10daa663f7c41a425",
     "original": "3d9d76f0c22854efd9f13b9361a724bb47fc8b5ae032acf3f13b9f7ec8c1accb",
