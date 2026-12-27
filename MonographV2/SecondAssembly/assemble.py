@@ -40,7 +40,8 @@ def sources():
     libs = set(data[3]) | set(ch.loads(MONO / "Compact019/Plan.json")["imports"])
     parts = {"plane": pl.planes.inputs(), "direction": directions.inputs()}
     second = pencil.inputs("second")
-    parts["second"] = (dict(roots=["SecondPoleLinkPeakDirectionParity"]), *second[1:])
+    selected_flags = {n: second[5][n] for n in second[3]}
+    parts["second"] = (dict(roots=["SecondPoleLinkPeakDirectionParity"]), *second[1:5], selected_flags)
     known = endpoint["sources"].copy()
     need(set(parts) == set(RULES), "project names")
     for project, (plan, pins, src, graph, external, flags) in parts.items():
