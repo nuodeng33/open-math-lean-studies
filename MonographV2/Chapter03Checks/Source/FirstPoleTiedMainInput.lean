@@ -1,4 +1,7 @@
-import FirstPoleTiedMainTop
+import FirstPoleTiedMainRow7
+import FirstPoleTiedMainRow8
+import FirstPoleTiedMainRow9
+import FirstPoleTiedMainRow10
 
 /-! Comparison with all original coordinates of main. The raw words are taken directly from the proof input. -/
 namespace MultiplicationBudget.BReflection.Balanced.Central
@@ -7,20 +10,6 @@ set_option maxRecDepth 130000
 set_option maxHeartbeats 90000000
 
 open Ninth (chartVal)
-
-theorem mainCheck7 : compareRows mainSlot (mainPolys 7) (mainOriginal 7)=true := by
-  decide +kernel
-theorem mainCheck8 : compareRows mainSlot (mainPolys 8) (mainOriginal 8)=true := by
-  decide +kernel
-theorem mainCheck9 : compareRows mainSlot (mainPolys 9) (mainOriginal 9)=true := by
-  decide +kernel
-theorem mainCheck10 : compareRows mainSlot (mainPolys 10) (mainOriginal 10)=true := by
-  decide +kernel
-
-#print axioms mainCheck7
-#print axioms mainCheck8
-#print axioms mainCheck9
-#print axioms mainCheck10
 
 theorem mainCheck (j : Fin 11) : compareRows mainSlot (mainPolys j) (mainOriginal j)=true := by
   fin_cases j

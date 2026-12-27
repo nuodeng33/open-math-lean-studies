@@ -72,7 +72,7 @@ theorem row3 : selected 3=plus A3 (shift uKey 1 C3) := by decide +kernel
 theorem cancel : check [(Q0,P0),(Q2,C2),(Q3,C3)]=true := by decide +kernel
 
 def elim {F : Type} [CommRing F] (v : ℕ → F) : F :=
-  read v Q2*read v A2 + read v Q3*read v A3
+  Sparse.read v Q2*Sparse.read v A2 + Sparse.read v Q3*Sparse.read v A3
 
 theorem map_elim {F G : Type} [CommRing F] [CommRing G] (φ : F →+* G) (v : ℕ → F) :
     φ (elim v) = elim (φ ∘ v) := by
@@ -81,7 +81,7 @@ theorem map_elim {F G : Type} [CommRing F] [CommRing G] (φ : F →+* G) (v : �
 variable {K : Type} [Field K]
 
 theorem row (R S : K) (z : Fin 11 → K) (a : z 0=1) (x : z 5=1) (r : z 10=1)
-    (j : Fin 11) : read (vec R S z) (selected j) = liftRow R S z j := by
+    (j : Fin 11) : Sparse.read (vec R S z) (selected j) = liftRow R S z j := by
   have hd : fixed.valid (vec R S z) := by
     constructor
     · simp [fixed]
@@ -99,7 +99,7 @@ theorem row (R S : K) (z : Fin 11 → K) (a : z 0=1) (x : z 5=1) (r : z 10=1)
   induction l with
   | nil => rfl
   | cons t l ih =>
-    rw [List.map_cons,List.map_cons,List.sum_cons,packed,read,
+    rw [List.map_cons,List.map_cons,List.sum_cons,packed,Sparse.read,
       representation R S z j t (sub t List.mem_cons_self)]
     exact congrArg (liftTerm R S z t + ·) (ih (fun t h => sub t (List.mem_cons_of_mem _ h)))
 
@@ -144,13 +144,13 @@ theorem same {v w : ℕ → K} (n i k : ℕ)
 
 theorem forget {v w : ℕ → K} (e : ∀ i < 15, i≠7 → v i=w i) (l : IP)
     (h : l.all (fun t => decide (t.1 / 64^7 % 64=0))=true) :
-    read v l = read w l := by
+    Sparse.read v l = Sparse.read w l := by
   induction l with
   | nil => rfl
   | cons t l ih =>
     obtain ⟨k,c⟩ := t
     simp only [List.all_cons,Bool.and_eq_true,decide_eq_true_eq] at h
-    rw [read,read,ih h.2]
+    rw [Sparse.read,Sparse.read,ih h.2]
     have m : TransferBase64.evalMKey v 15 0 k = TransferBase64.evalMKey w 15 0 k := by
       apply same
       intro j hj nz
@@ -182,13 +182,13 @@ theorem specialize (R S : K) (w : Fin 11 → K)
     show ground V S=residue A b from ground_lift V b,←vec_map,←map_elim,e,map_zero]
 
 theorem constant {F : Type} [Field F] (v : ℕ → F) (h : center.valid v)
-    (p : IP) (c : ℤ) (e : center.result p=[(0,c)]) : read v p=(c:F) := by
+    (p : IP) (c : ℤ) (e : center.result p=[(0,c)]) : Sparse.read v p=(c:F) := by
   have hz : ∀ n i,TransferBase64.evalMKey v n i 0=1 := by
     intro n
     induction n with
     | zero => intro i; rfl
     | succ n ih => intro i; simp [TransferBase64.evalMKey,ih]
-  rw [Fix.prove h e,read,hz,read,mul_one,add_zero]
+  rw [Fix.prove h e,Sparse.read,hz,Sparse.read,mul_one,add_zero]
 
 theorem specialized {F : Type} [Field F] (v : ℕ → F) (h : center.valid v) :
     elim v=((-38880:ℤ):F) := by
@@ -202,6 +202,44 @@ theorem impossible {F : Type} [Field F] [CharP F 31] (v : ℕ → F) (h : center
   rw [specialized v h] at e
   have bad := (CharP.intCast_eq_zero_iff F 31 (-38880)).mp e
   exact (by decide : ¬(31:ℤ) ∣ -38880) bad
+
+theorem equal_vec (R S : K) (w z : Fin 11 → K)
+    (e : ∀ i : Fin 11, i≠7 → w i=z i) (i : ℕ) (hi : i<15) (hne : i≠7) :
+    vec R S w i=vec R S z i := by
+  have h : i=0 ∨ i=1 ∨ i=2 ∨ i=3 ∨ i=4 ∨ i=5 ∨ i=6 ∨ i=8 ∨ i=9 ∨ i=10 ∨ i=11 ∨ i=12 ∨ i=13 ∨ i=14 := by omega
+  rcases h with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+  · exact e 0 (by decide)
+  · exact e 1 (by decide)
+  · exact e 2 (by decide)
+  · exact e 3 (by decide)
+  · exact e 4 (by decide)
+  · exact e 5 (by decide)
+  · exact e 6 (by decide)
+  · exact e 8 (by decide)
+  · exact e 9 (by decide)
+  · exact e 10 (by decide)
+  · exact Eq.trans (show vec R S w 11=R from rfl) (show R=vec R S z 11 from rfl)
+  · exact Eq.trans (show vec R S w 12=S from rfl) (show S=vec R S z 12 from rfl)
+  · exact Eq.trans (show vec R S w 13=0 from rfl) (show 0=vec R S z 13 from rfl)
+  · exact Eq.trans (show vec R S w 14=0 from rfl) (show 0=vec R S z 14 from rfl)
+
+theorem center_valid {F : Type} [Field F] (R S : F) (y : Fin 11 → F)
+    (b : y 1=0) (d : y 2=0) (f : y 3=0) (g : y 4=0) (t : y 6=0)
+    (c : y 8=0) (s : y 9=0) (hR : R=0) (hS : S=0) : center.valid (vec R S y) := by
+  constructor
+  · intro i hi
+    simp only [center,List.mem_cons,List.not_mem_nil,or_false] at hi
+    rcases hi with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+    · exact b
+    · exact d
+    · exact f
+    · exact g
+    · exact t
+    · exact c
+    · exact s
+    · exact hR
+    · exact hS
+  · simp [center]
 end Qxar
 
 theorem exclude_qxar {K Γ : Type} [Field K] [CharZero K] [LinearOrderedCommGroupWithZero Γ]
@@ -211,37 +249,30 @@ theorem exclude_qxar {K Γ : Type} [Field K] [CharZero K] [LinearOrderedCommGrou
     (d : V (z 2)<1) (b : V (z 1)<1) (g : V (z 4)<1) (u : 1<V (z 7))
     (f : V (z 3)<1) (t : V (z 6)<1) (c : V (z 8)<1) (s : V (z 9)<1) : False := by
   let w : Fin 11 → K := fun i => if i=7 then (z 7)⁻¹ else z i
-  have agree (i : Fin 11) (hi : i≠7) : w i=z i := if_neg hi
+  have agree (i : Fin 11) (hi : i≠7) : w i=z i := ite_eq_right hi
   have hw (i : Fin 11) : V (w i)≤1 := by
     by_cases e : i=7
     · subst i
-      rw [show w 7=(z 7)⁻¹ from if_pos rfl,map_inv₀]
+      rw [show w 7=(z 7)⁻¹ from rfl,map_inv₀]
       exact (inv_lt_one_of_one_lt₀ u).le
     rw [agree i e]
     by_cases e' : i=8
     · subst i; exact c.le
     exact p.bound i e e'
-  have ho (i : Fin 15) (e : i.val≠7) : vec R S w i.val=vec R S z i.val := by
-    fin_cases i <;> first | rfl | exact (e rfl).elim
+  have ho := Qxar.equal_vec R S w z agree
   have hv : Qxar.elim (vec R S w)=0 :=
-    (Qxar.absent (v:=vec R S w) (w:=vec R S z) (fun i hi => ho ⟨i,hi⟩)).trans
+    (Qxar.absent (v:=vec R S w) (w:=vec R S z) ho).trans
       (Qxar.relation R S z a x r p.eq)
-  have ht := Qxar.specialize R S w p.r.le p.t.le hw hv
-  refine Qxar.impossible _ ?_ ht
-  constructor
-  · intro i hi
-    simp only [Qxar.center,List.mem_cons,List.not_mem_nil,or_false] at hi
-    rcases hi with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
-    · exact ground_small V b
-    · exact ground_small V d
-    · exact ground_small V f
-    · exact ground_small V g
-    · exact ground_small V t
-    · exact ground_small V c
-    · exact ground_small V s
-    · exact ground_small V p.r
-    · exact ground_small V p.t
-  · simp [Qxar.center]
+  have ht := Qxar.specialize (V:=V) R S w p.r.le p.t.le hw hv
+  have sm (i : Fin 11) (e : i≠7) (h : V (z i)<1) : (ground V ∘ w) i=0 := by
+    rw [Function.comp_apply,agree i e]
+    exact ground_small V h
+  have center := Qxar.center_valid (F:=IsLocalRing.ResidueField V.valuationSubring) (ground V R) (ground V S) (ground V ∘ w)
+    (sm 1 (by decide) b) (sm 2 (by decide) d) (sm 3 (by decide) f)
+    (sm 4 (by decide) g) (sm 6 (by decide) t) (sm 8 (by decide) c)
+    (sm 9 (by decide) s) (ground_small V p.r) (ground_small V p.t)
+  exact Qxar.impossible (F:=IsLocalRing.ResidueField V.valuationSubring)
+    (vec (ground V R) (ground V S) (ground V ∘ w)) center ht
 
 #print axioms Qxar.relation
 #print axioms Qxar.absent

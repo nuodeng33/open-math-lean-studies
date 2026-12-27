@@ -49,18 +49,39 @@ def archived(name, spec):
     return raw
 
 
+def legacy_flags(repo, module, info):
+    """Use the declaration syntax of the exact pinned dependency, with kernel trust zero."""
+    if info["root"] != "legacy":
+        return FLAGS
+    home = repo / "Monograph/Legacy4371"
+    require(module.startswith("MatrixCertificates."), "unrecognized legacy module")
+    require(chapter.digest(chapter.normalized(home / "lakefile.toml")) ==
+            "5bad4b9888452e6d9d671e1ea7a928d256b19f33acd3d37642004c2d85faf0bf",
+            "legacy compiler configuration")
+    raw = chapter.normalized(home / "AUDIT.json")
+    require(chapter.digest(raw) == "5b6e4fc8b182ed4b970b6568aefeae8a5ea7a50f28c3a9eb2ab0e1c4036d3e89",
+            "legacy audit")
+    audit = json.loads(raw)
+    require(audit["lean"] == chapter.LEAN and audit["mathlib"] == chapter.MATHLIB and audit["trust"] == 0
+            and set(audit["axioms"]) <= chapter.ALLOWED and module in audit["replayed"]
+            and audit["sha256"][chapter.file_for(module).as_posix()] == info["compiled_source"],
+            "legacy source or proof configuration " + module)
+    return ["-j1", "--trust=0", "-DwarningAsError=true", "-R", "."]
+
+
 def inputs(group):
     plan = chapter.loads(HERE / (group + ".json"))
     index = chapter.loads(HERE.parent / "Chapter03/Evidence/manifest.json")
     require(index["lean"] == chapter.LEAN and index["mathlib"] == chapter.MATHLIB, "chapter pins")
     require(index["flags"] == FLAGS and not set(plan["files"]).intersection(plan["library"]),
             "inconsistent plan")
-    source, graph, external = {}, {}, set()
+    source, graph, external, settings = {}, {}, set(), {}
 
     def visit(m):
         if m in source:
             return
         rel = chapter.file_for(m)
+        settings[m] = FLAGS
         if m in plan["files"]:
             raw = (HERE / "Source" / rel).read_bytes()
             require(chapter.digest(raw) == plan["files"][m], "candidate " + m)
@@ -68,6 +89,7 @@ def inputs(group):
             raw = archived(m, plan["library"][m])
         else:
             raw = chapter.source(ROOT, m, index["modules"][m])
+            settings[m] = legacy_flags(ROOT, m, index["modules"][m])
         text = raw.decode("utf8")
         require(not re.search(r"(?m)^\s*(?:axiom|sorry|admit|unsafe)\b|\b(?:native_decide|sorryAx)\b",
                               text), "unsupported input " + m)
@@ -85,7 +107,7 @@ def inputs(group):
         visit(root)
     list(TopologicalSorter(graph).static_order())
     require(set(plan["files"]).union(plan["library"]) <= set(graph), "unused source")
-    return plan, index["pins"], source, graph, sorted(external)
+    return plan, index["pins"], source, graph, sorted(external), settings
 
 
 def environment(bin_dir, packages, obj, pins):
@@ -112,7 +134,7 @@ def products(file):
     return {e: file_hash(file.with_suffix(e)) for e in FILETYPES if file.with_suffix(e).is_file()}
 
 
-def build(args, plan, pins, source, graph):
+def build(args, plan, pins, source, graph, settings):
     work = args.work.resolve()
     require(not work.is_relative_to(ROOT), "keep output outside the checkout")
     obj, logs = work / "Objects", work / "Records"
@@ -134,6 +156,9 @@ def build(args, plan, pins, source, graph):
         log, meta = logs / (m + ".log"), logs / (m + ".json")
         goal = dict(input=chapter.digest(source[m]), environment=chapter.digest(canon(identity)),
                     imports={n: result[n] for n in graph[m]})
+        flags = settings[m]
+        if flags != FLAGS:
+            goal["legacy_flags"] = flags
         if meta.is_file() and log.is_file():
             old = chapter.loads(meta)
             if (old["goal"] == goal and old["exit"] == 0 and old["log"] == file_hash(log)
@@ -142,7 +167,7 @@ def build(args, plan, pins, source, graph):
         for e in FILETYPES:
             p.with_suffix(e).unlink(missing_ok=True)
         start = time.monotonic()
-        cmd = [str(args.bin / "lean"), *FLAGS, "-o", str(relative.with_suffix(".olean")), str(relative)]
+        cmd = [str(args.bin / "lean"), *flags, "-o", str(relative.with_suffix(".olean")), str(relative)]
         print("checking", m, flush=True)
         try:
             run = subprocess.run(cmd, cwd=obj, env=env, stdin=subprocess.DEVNULL, timeout=1200,
@@ -218,7 +243,7 @@ def main():
     parser.add_argument("--packages", type=Path)
     parser.add_argument("--jobs", type=int, choices=(1, 2), default=2)
     args = parser.parse_args()
-    plan, pins, sources, graph, external = inputs(args.group)
+    plan, pins, sources, graph, external, settings = inputs(args.group)
     if args.imports:
         for name in external:
             if name.partition(".")[0] == "Mathlib":
@@ -228,7 +253,7 @@ def main():
     if args.work:
         require(all(p and p.is_absolute() for p in [args.bin, args.packages, args.work]),
                 "pass absolute paths")
-        build(args, plan, pins, sources, graph)
+        build(args, plan, pins, sources, graph, settings)
 
 
 if __name__ == "__main__":

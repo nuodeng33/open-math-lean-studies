@@ -40,7 +40,7 @@ theorem meet_absurd [IsAlgClosed K] [CharP (ResidueField V.valuationSubring) 31]
   have ne : auxIdx k≠0 := by fin_cases k <;> first | exact (lt_irrefl _ pos).elim | decide
   have live : y (auxIdx k)=1 := by
     change residue V.valuationSubring (inner s t (auxIdx k))=1
-    rw [inner,if_neg ne]
+    rw [inner,ite_eq_right ne]
     exact t.at_one
   have z : y (auxIdx k)=0 := by
     fin_cases k

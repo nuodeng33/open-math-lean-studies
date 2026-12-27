@@ -1,5 +1,134 @@
 import FirstPeakOddPlace31
-import FirstPeakTenthFiniteTest
+import FirstPeakTenthLift
+import FirstPeakCompact
+
+/-! The square-zero system and transport across field embeddings use only algebra, independently of the valuation estimates needed to produce its input. -/
+namespace MultiplicationBudget.BReflection.GeometricMass.Peak
+open Polynomial OrderedB BRowBridge Semilinear StagesB MF25.BGenericSquare
+open Tail
+noncomputable section
+set_option maxHeartbeats 2500000
+set_option maxRecDepth 33000
+open IsLocalRing PencilTwist
+namespace Tenth
+open MF25.ReflectionSixthPacket Source Direction
+variable {R S : Type} [CommRing R] [CommRing S]
+def twist (w : RowInput R) (z : R) : RowInput R :=
+  ⟨w.a,z*w.b,w.d,w.f,z*w.g,w.x,w.t,w.u,w.c,w.s,z*w.r⟩
+
+theorem twist_map [Algebra ℚ R] [Algebra ℚ S] (φ : R →ₐ[ℚ] S) (w : RowInput R) (z : R) :
+    mapInput φ (twist w z)=twist (mapInput φ w) (φ z) := by simp [twist,mapInput]
+
+def system [Algebra ℚ R] (y : Fin 31 → R) (w : RowInput R) (z : R) :=
+  rows (NormalB.target (labels y z)) (twist w z)
+
+variable [Algebra ℚ R] [Algebra ℚ S]
+
+theorem system_map [Nontrivial R] (φ : R →ₐ[ℚ] S) (y : Fin 31 → R)
+    (w : RowInput R) (z : R) :
+    φ ∘ system y w z=system (φ ∘ y) (mapInput φ w) (φ z) := by
+  have h := rows_map φ (NormalB.target_top (labels y z)) (twist w z)
+  rw [labels_map,twist_map] at h
+  exact h
+
+def familyPoly (y : Fin 31 → R) (w : RowInput R) : Fin 11 → R[X] :=
+  system (C ∘ y) (mapInput (rat C) w) X
+
+theorem specialize [Nontrivial R] (φ : R[X] →+* S) (ψ : R →+* S)
+    (e : ∀ t, φ (C t)=ψ t) (y : Fin 31 → R) (w : RowInput R) (i : Fin 11) :
+    φ (familyPoly y w i)=system (ψ ∘ y) (mapInput (rat ψ) w) (φ X) i := by
+  let f := rat φ
+  have a : mapInput f (mapInput (rat C) w)=mapInput (rat ψ) w := by
+    simp only [mapInput,f,rat,AlgHom.coe_mk,e]
+  have b : f ∘ (C ∘ y)=ψ ∘ y := funext fun i => e (y i)
+  have z := system_map f (C ∘ y) (mapInput (rat C) w) X
+  rw [a,b] at z
+  exact congrFun z i
+
+variable {K : Type} [Field K] [CharZero K] {A : ValuationSubring K}
+local instance : Algebra ℚ (DualNumber K) := secondDualRatAlgebra _
+
+def Witness (u : K) (w : RowInput K) :=
+  let φ := algebraMap K (DualNumber K)
+  system (φ ∘ single u) (mapInput (rat φ) w) (DualNumber.eps : DualNumber K)=0
+
+#print axioms system_map
+end Tenth
+end
+end MultiplicationBudget.BReflection.GeometricMass.Peak
+
+namespace MultiplicationBudget.BReflection.GeometricMass.Peak
+open Polynomial OrderedB BRowBridge Semilinear StagesB MF25.BGenericSquare
+open Tail
+noncomputable section
+set_option maxHeartbeats 2500000
+set_option maxRecDepth 33000
+open IsLocalRing PencilTwist
+namespace Tenth
+open MF25.ReflectionSixthPacket Source Direction
+variable {F E : Type} [Field F] [Field E]
+
+def extension (φ : F →+* E) : DualNumber F →+* DualNumber E where
+  toFun z := ⟨φ z.fst,φ z.snd⟩
+  map_zero' := by ext <;> simp
+  map_one' := by ext <;> simp
+  map_add' u v := by
+    ext
+    · exact map_add φ u.fst v.fst
+    exact map_add φ u.snd v.snd
+  map_mul' u v := by
+    ext
+    · change φ (u.fst*v.fst)=φ u.fst*φ v.fst
+      rw [map_mul]
+    change φ (u.fst*v.snd+u.snd*v.fst)=φ u.fst*φ v.snd+φ u.snd*φ v.fst
+    rw [map_add,map_mul,map_mul]
+
+theorem extension_injective (φ : F →+* E) : Function.Injective (extension φ) := by
+  intro x y h
+  ext
+  · exact φ.injective (congrArg (fun z : DualNumber E => z.fst) h)
+  exact φ.injective (congrArg (fun z : DualNumber E => z.snd) h)
+
+variable [CharZero F] [CharZero E]
+local instance extRat (D : Type) [Field D] [CharZero D] :
+    Algebra ℚ (DualNumber D) := secondDualRatAlgebra _
+
+theorem pullback (φ : F →+* E) (u : F) (w : RowInput F)
+    (h : Witness (φ u) (mapInput (rat φ) w)) : Witness u w := by
+  let j := algebraMap F (DualNumber F)
+  let k := algebraMap E (DualNumber E)
+  let ψ := rat (extension φ)
+  have e (x : F) : ψ (j x)=k (φ x) := by
+    change (⟨φ x,φ 0⟩ : DualNumber E)=⟨φ x,0⟩
+    rw [map_zero]
+  have t : ψ (DualNumber.eps : DualNumber F)=DualNumber.eps := by
+    change (⟨φ 0,φ 1⟩ : DualNumber E)=⟨0,1⟩
+    rw [map_zero,map_one]
+  have x : mapInput ψ (mapInput (rat j) w)=mapInput (rat k) (mapInput (rat φ) w) := by
+    apply vec_inj
+    rw [natural_vec,natural_vec,natural_vec,natural_vec]
+    funext i
+    exact e _
+  have y : ψ ∘ (j ∘ single u)=k ∘ single (φ u) := by
+    funext i
+    simp only [Function.comp_apply,e]
+    by_cases a : i.val=29 <;> simp [single,a]
+  have b := system_map ψ (j ∘ single u) (mapInput (rat j) w) (DualNumber.eps : DualNumber F)
+  change system (k ∘ single (φ u)) (mapInput (rat k) (mapInput (rat φ) w))
+    (DualNumber.eps : DualNumber E)=0 at h
+  rw [t,x,y,h] at b
+  unfold Witness
+  funext i
+  apply extension_injective φ
+  change ψ (system (j ∘ single u) (mapInput (rat j) w) DualNumber.eps i)=ψ 0
+  rw [map_zero]
+  exact congrFun b i
+
+#print axioms extension_injective
+#print axioms pullback
+end Tenth
+end
+end MultiplicationBudget.BReflection.GeometricMass.Peak
 
 /-! Specialization of the full square-zero system to an odd number field, including a nonzero direction and the normalized leading even coefficient. -/
 namespace MultiplicationBudget.BReflection.GeometricMass.Peak

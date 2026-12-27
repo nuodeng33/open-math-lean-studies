@@ -30,3 +30,11 @@ files and log still match. Never use an untrusted work directory.
 A failure blocks the affected descendants. Other independent branches
 continue. The diagnostic artifact includes the status of each module and the
 output of failed checks. The build cache stays outside the repository.
+
+The older `MatrixCertificates` modules use the implicit parameter convention
+of their [pinned Lean project](../../Monograph/Legacy4371/lakefile.toml).
+The resolver checks each of these source hashes against its original replay
+audit before selecting that convention. All other modules, including every
+candidate, disable both implicit parameter options. Trust is zero and warnings
+are errors in both groups. A changed option invalidates the affected cache
+entry and its descendants.

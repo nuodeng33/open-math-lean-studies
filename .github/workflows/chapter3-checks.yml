@@ -19,6 +19,7 @@ jobs:
             startsWith(github.event.head_commit.message, 'Check short candidates ') && '["short"]' ||
             startsWith(github.event.head_commit.message, 'Check places candidates ') && '["places"]' ||
             startsWith(github.event.head_commit.message, 'Check peaks candidates ') && '["peaks"]' ||
+            startsWith(github.event.head_commit.message, 'Check main candidates ') && '["places","peaks"]' ||
             '["short","places","peaks"]') }}
     concurrency:
       group: check-chapter3-${{ matrix.part }}-${{ github.ref }}
@@ -66,6 +67,7 @@ jobs:
           key: chapter3-4371-${{ matrix.part }}-${{ hashFiles('StructureCompetition/Lean/lake-manifest.json', 'MonographV2/Chapter03Checks/check.py') }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             chapter3-4371-${{ matrix.part }}-${{ hashFiles('StructureCompetition/Lean/lake-manifest.json', 'MonographV2/Chapter03Checks/check.py') }}-
+            chapter3-4371-${{ matrix.part }}-f707901ef40d0748a66a428f1bd996c2b589edf9a657e8233c1c4659ea1cb6a6-
       - name: Compile independent chains and report errors
         id: candidate
         run: |

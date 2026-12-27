@@ -38,7 +38,7 @@ theorem select_auxiliary [IsAlgClosed K] (s : AxisScale V esW w esIdx 5 ρ) :
     · exact s.prior 4 (by decide)
   · intro i hi
     have ne : i≠0 := fun h => by subst i; contradiction
-    rw [auxiliary,if_neg ne]
+    rw [auxiliary,ite_eq_right ne]
     exact (s.coord i).property
   · exact ⟨0,pow_ne_zero 2 s.nonzero⟩
 
@@ -50,11 +50,11 @@ theorem inner_at_zero (s : AxisScale V esW w esIdx 5 ρ)
     (t : AxisScale V auxW (auxiliary s) auxIdx k μ) (i : Fin 11) (h : shiftW i=0) :
     inner s t i=s.coord i := by
   by_cases hi : i=0
-  · exact if_pos hi
-  rw [inner,if_neg hi]
+  · exact ite_eq_left hi
+  rw [inner,ite_eq_right hi]
   apply Subtype.ext
   change auxiliary s i/μ^(auxW i)=(s.coord i:K)
-  rw [auxiliary,auxW,if_neg hi,if_neg hi,h,pow_zero,div_one]
+  rw [auxiliary,auxW,ite_eq_right hi,ite_eq_right hi,h,pow_zero,div_one]
 
 theorem inner_factor (s : AxisScale V esW w esIdx 5 ρ)
     (t : AxisScale V auxW (auxiliary s) auxIdx k μ) (i : Fin 11) :
@@ -64,8 +64,8 @@ theorem inner_factor (s : AxisScale V esW w esIdx 5 ρ)
   · subst i
     rw [inner_at_zero s t 0 rfl,show shiftW 0=0 from rfl,pow_zero,one_mul]
   have ht := t.unscale i
-  rw [auxiliary,auxW,if_neg hi,if_neg hi] at ht
-  rw [inner,if_neg hi]
+  rw [auxiliary,auxW,ite_eq_right hi,ite_eq_right hi] at ht
+  rw [inner,ite_eq_right hi]
   exact congrArg (ρ^(esW i)*·) ht
 
 #print axioms degrees
