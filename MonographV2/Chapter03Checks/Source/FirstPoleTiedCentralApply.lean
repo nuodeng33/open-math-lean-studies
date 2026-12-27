@@ -36,7 +36,7 @@ theorem Limit.recovered {z : State K} {β ℓ : K} (h : Limit z β ℓ) :
     rw [short4 z ht,extra4 z,v,mul_zero,add_zero]
     linear_combination h.fourth
   · change z.ev outA5+β*z.ev outB5+ℓ*z.ev []=0
-    rw [short5 z ht,extra5 z,v,mul_zero,add_zero]
+    rw [short5 z ht,extra5 z h.x,v,mul_zero,add_zero]
     linear_combination h.seventh
   · change z.ev outA6+β*z.ev outB6+ℓ*z.ev outC6=0
     rw [matchRow6 z β ℓ ht]

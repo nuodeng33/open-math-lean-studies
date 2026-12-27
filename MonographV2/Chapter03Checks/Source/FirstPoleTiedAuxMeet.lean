@@ -61,10 +61,11 @@ theorem shared_zero (w : Fin 11 → K) (g : w 4=1) (x : w 5=1)
     constructor
     · simp
     intro i hi
-    simp only [List.mem_cons,List.mem_singleton] at hi
-    rcases hi with rfl | rfl
+    simp only [List.mem_cons] at hi
+    rcases hi with rfl | rfl | bad
     · exact g
     · exact x
+    · simp at bad
   have e0 := read_special _ w _ hm (h 0) (q:=[(1152921504606846976,162)])
     (by decide +kernel) (by decide +kernel)
   rw [read_cross0] at e0
@@ -86,7 +87,9 @@ theorem shared_zero (w : Fin 11 → K) (g : w 4=1) (x : w 5=1)
   have c : w 8+2*w 2^3=0 := by linear_combination 9*e1-47*(w 8+2*w 2^3)*hp
   have t : w 2^2+w 6=0 := by linear_combination -9*e3-47*(w 2^2+w 6)*hp
   have d3 : w 2^3=0 := by linear_combination 6*e6+2916*w 2*t+648*c-209*w 2^3*hp
-  have d : w 2=0 := (pow_eq_zero d3)
+  have d : w 2=0 := by
+    by_contra ne
+    exact pow_ne_zero 3 ne d3
   have s : w 9=0 := by linear_combination -18*e5-47*w 9*hp
   exact ⟨d,by simpa [d] using t,by simpa [d] using c,s,r⟩
 

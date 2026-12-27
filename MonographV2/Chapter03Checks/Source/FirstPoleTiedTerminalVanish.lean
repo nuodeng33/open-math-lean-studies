@@ -18,7 +18,9 @@ theorem Nine.vanish {w : Fin 11 → K} (s : Nine w) (a : w 0=0) :
   have u : w 1+6*w 2=0 := by linear_combination 14*l-(9*w 1+12*w 2)*hp
   have d2 : w 2^2=0 := by
     linear_combination -8*p+176*w 2*u-33*w 2^2*hp
-  have d : w 2=0 := pow_eq_zero d2
+  have d : w 2=0 := by
+    by_contra ne
+    exact pow_ne_zero 2 ne d2
   have h : w 1=0 := by simpa [d] using u
   have p5 := s.e5
   have p6 := s.e6

@@ -32,7 +32,9 @@ theorem force_g {k : Fin 10} {y : Fin 11 → K}
   have zero : 5<k → y 0=0 ∧ y 1=0 ∧ y 3=0 ∧ y 7=0 := by
     intro hlt
     have z : y 4=0 := h.before 5 hlt
-    have z7 : y 7=0 := (mul_eq_zero.mp (g.symm.trans z)).resolve_left (by norm_num)
+    have hp : (31:K)=0 := CharP.cast_eq_zero K 31
+    have e : 8*y 7=0 := g.symm.trans z
+    have z7 : y 7=0 := by linear_combination 4*e-y 7*hp
     simp [a,b,f,z,z7]
   fin_cases k
   · exact (reject_esd (clearEarly y) rfl rfl h.chosen rfl e5 rfl tail).elim

@@ -68,7 +68,7 @@ theorem move_list (z : State K) (β ℓ : K) (p : IP) (h : clean p=true) :
     obtain ⟨m,v⟩ := a
     rw [clean,List.all_cons,Bool.and_eq_true] at h
     rw [List.map_cons,List.map_cons,List.sum_cons,move_key z β ℓ m v (of_decide_eq_true h.1),
-      ih h.2,read]
+      ih h.2,Sparse.read]
 
 #print axioms bounded_digit
 #print axioms letters_small

@@ -44,7 +44,7 @@ theorem force_te2000w_b (h : Marked k_te2000w x) : x 8=9 := by
   have e : TransferCerts.sys305_reflection_tenth_complete_te2000w_b_orig=TransferCerts.sys305_reflection_tenth_complete_te2000w_b_orig.take 10 ++ [0x400080000000010040000000000016000000000000001e] := by decide +kernel
   have eq : Pending.excludes 9 19 TransferCerts.sys305_reflection_tenth_complete_te2000w_b_orig := Pending.from_unit TransferCerts.sys305_reflection_tenth_complete_te2000w_b_unit_ideal
   rw [e] at eq
-  refine Wiring.guarded (p:=p_te2000w) (k:=k_te2000w) (rows:=[1,2,3,4,5,6,7,8,9,10])
+  refine Wiring.guarded (p:=p_te2000w) (d:=k_te2000w) (rows:=[1,2,3,4,5,6,7,8,9,10])
     (raw:=TransferCerts.sys305_reflection_tenth_complete_te2000w_b_orig.take 10) (fuel:=19) prefix_te2000w eq h 8 9 ?_
   intro t ht
   rw [show unpackSPoly 19 0x400080000000010040000000000016000000000000001e=[(0,30),(32^8,22),(32^5+32^8,1)] by decide +kernel]
@@ -59,7 +59,7 @@ theorem force_te2000w_c (h : Marked k_te2000w x) : x 6=0 := by
   have e : TransferCerts.sys306_reflection_tenth_complete_te2000w_c_orig=TransferCerts.sys306_reflection_tenth_complete_te2000w_c_orig.take 10 ++ [0x40000400000001000000000000001e] := by decide +kernel
   have eq : Pending.excludes 9 19 TransferCerts.sys306_reflection_tenth_complete_te2000w_c_orig := Pending.from_unit TransferCerts.sys306_reflection_tenth_complete_te2000w_c_unit_ideal
   rw [e] at eq
-  refine Wiring.guarded (p:=p_te2000w) (k:=k_te2000w) (rows:=[1,2,3,4,5,6,7,8,9,10])
+  refine Wiring.guarded (p:=p_te2000w) (d:=k_te2000w) (rows:=[1,2,3,4,5,6,7,8,9,10])
     (raw:=TransferCerts.sys306_reflection_tenth_complete_te2000w_c_orig.take 10) (fuel:=19) (Wiring.same_rows prefix_te2000w (by decide +kernel)) eq h 6 0 ?_
   intro t ht
   rw [show unpackSPoly 19 0x40000400000001000000000000001e=[(0,30),(32^4+32^8,1)] by decide +kernel]
@@ -74,7 +74,7 @@ theorem force_te2000w_d (h : Marked k_te2000w x) : x 0=0 := by
   have e : TransferCerts.sys307_reflection_tenth_complete_te2000w_d_orig=TransferCerts.sys307_reflection_tenth_complete_te2000w_d_orig.take 10 ++ [0x40000000004001000000000000001e] := by decide +kernel
   have eq : Pending.excludes 9 19 TransferCerts.sys307_reflection_tenth_complete_te2000w_d_orig := Pending.from_unit TransferCerts.sys307_reflection_tenth_complete_te2000w_d_unit_ideal
   rw [e] at eq
-  refine Wiring.guarded (p:=p_te2000w) (k:=k_te2000w) (rows:=[1,2,3,4,5,6,7,8,9,10])
+  refine Wiring.guarded (p:=p_te2000w) (d:=k_te2000w) (rows:=[1,2,3,4,5,6,7,8,9,10])
     (raw:=TransferCerts.sys307_reflection_tenth_complete_te2000w_d_orig.take 10) (fuel:=19) (Wiring.same_rows prefix_te2000w (by decide +kernel)) eq h 0 0 ?_
   intro t ht
   rw [show unpackSPoly 19 0x40000000004001000000000000001e=[(0,30),(32^0+32^8,1)] by decide +kernel]
@@ -89,7 +89,7 @@ theorem force_te2000w_g (h : Marked k_te2000w x) : x 9=0 := by
   have e : TransferCerts.sys308_reflection_tenth_complete_te2000w_g_orig=TransferCerts.sys308_reflection_tenth_complete_te2000w_g_orig.take 10 ++ [0x40100000000001000000000000001e] := by decide +kernel
   have eq : Pending.excludes 9 19 TransferCerts.sys308_reflection_tenth_complete_te2000w_g_orig := Pending.from_unit TransferCerts.sys308_reflection_tenth_complete_te2000w_g_unit_ideal
   rw [e] at eq
-  refine Wiring.guarded (p:=p_te2000w) (k:=k_te2000w) (rows:=[1,2,3,4,5,6,7,8,9,10])
+  refine Wiring.guarded (p:=p_te2000w) (d:=k_te2000w) (rows:=[1,2,3,4,5,6,7,8,9,10])
     (raw:=TransferCerts.sys308_reflection_tenth_complete_te2000w_g_orig.take 10) (fuel:=19) (Wiring.same_rows prefix_te2000w (by decide +kernel)) eq h 9 0 ?_
   intro t ht
   rw [show unpackSPoly 19 0x40100000000001000000000000001e=[(0,30),(32^6+32^8,1)] by decide +kernel]
@@ -104,7 +104,7 @@ theorem force_te2000w_r (h : Marked k_te2000w x) : x 10=0 := by
   have e : TransferCerts.sys309_reflection_tenth_complete_te2000w_r_orig=TransferCerts.sys309_reflection_tenth_complete_te2000w_r_orig.take 10 ++ [0x42000000000001000000000000001e] := by decide +kernel
   have eq : Pending.excludes 9 19 TransferCerts.sys309_reflection_tenth_complete_te2000w_r_orig := Pending.from_unit TransferCerts.sys309_reflection_tenth_complete_te2000w_r_unit_ideal
   rw [e] at eq
-  refine Wiring.guarded (p:=p_te2000w) (k:=k_te2000w) (rows:=[1,2,3,4,5,6,7,8,9,10])
+  refine Wiring.guarded (p:=p_te2000w) (d:=k_te2000w) (rows:=[1,2,3,4,5,6,7,8,9,10])
     (raw:=TransferCerts.sys309_reflection_tenth_complete_te2000w_r_orig.take 10) (fuel:=19) (Wiring.same_rows prefix_te2000w (by decide +kernel)) eq h 10 0 ?_
   intro t ht
   rw [show unpackSPoly 19 0x42000000000001000000000000001e=[(0,30),(32^7+32^8,1)] by decide +kernel]
@@ -119,7 +119,7 @@ theorem force_te2000w_t (h : Marked k_te2000w x) : x 3=0 := by
   have e : TransferCerts.sys310_reflection_tenth_complete_te2000w_t_orig=TransferCerts.sys310_reflection_tenth_complete_te2000w_t_orig.take 10 ++ [0x40000001000001000000000000001e] := by decide +kernel
   have eq : Pending.excludes 9 19 TransferCerts.sys310_reflection_tenth_complete_te2000w_t_orig := Pending.from_unit TransferCerts.sys310_reflection_tenth_complete_te2000w_t_unit_ideal
   rw [e] at eq
-  refine Wiring.guarded (p:=p_te2000w) (k:=k_te2000w) (rows:=[1,2,3,4,5,6,7,8,9,10])
+  refine Wiring.guarded (p:=p_te2000w) (d:=k_te2000w) (rows:=[1,2,3,4,5,6,7,8,9,10])
     (raw:=TransferCerts.sys310_reflection_tenth_complete_te2000w_t_orig.take 10) (fuel:=19) (Wiring.same_rows prefix_te2000w (by decide +kernel)) eq h 3 0 ?_
   intro t ht
   rw [show unpackSPoly 19 0x40000001000001000000000000001e=[(0,30),(32^2+32^8,1)] by decide +kernel]
@@ -134,7 +134,7 @@ theorem force_te2000w_x (h : Marked k_te2000w x) : x 1=0 := by
   have e : TransferCerts.sys311_reflection_tenth_complete_te2000w_x_orig=TransferCerts.sys311_reflection_tenth_complete_te2000w_x_orig.take 10 ++ [0x40000000080001000000000000001e] := by decide +kernel
   have eq : Pending.excludes 9 19 TransferCerts.sys311_reflection_tenth_complete_te2000w_x_orig := Pending.from_unit TransferCerts.sys311_reflection_tenth_complete_te2000w_x_unit_ideal
   rw [e] at eq
-  refine Wiring.guarded (p:=p_te2000w) (k:=k_te2000w) (rows:=[1,2,3,4,5,6,7,8,9,10])
+  refine Wiring.guarded (p:=p_te2000w) (d:=k_te2000w) (rows:=[1,2,3,4,5,6,7,8,9,10])
     (raw:=TransferCerts.sys311_reflection_tenth_complete_te2000w_x_orig.take 10) (fuel:=19) (Wiring.same_rows prefix_te2000w (by decide +kernel)) eq h 1 0 ?_
   intro t ht
   rw [show unpackSPoly 19 0x40000000080001000000000000001e=[(0,30),(32^1+32^8,1)] by decide +kernel]
@@ -181,7 +181,7 @@ theorem force_te2010w_b (h : Marked k_te2010w x) : x 8=9 := by
   have e : TransferCerts.sys313_reflection_tenth_complete_te2010w_b_orig=TransferCerts.sys313_reflection_tenth_complete_te2010w_b_orig.take 8 ++ [0x20004000000010002000000000016000000000000001e] := by decide +kernel
   have eq : Pending.excludes 8 19 TransferCerts.sys313_reflection_tenth_complete_te2010w_b_orig := Pending.from_unit TransferCerts.sys313_reflection_tenth_complete_te2010w_b_unit_ideal
   rw [e] at eq
-  refine Wiring.guarded (p:=p_te2010w) (k:=k_te2010w) (rows:=[2,4,5,6,7,8,9,10])
+  refine Wiring.guarded (p:=p_te2010w) (d:=k_te2010w) (rows:=[2,4,5,6,7,8,9,10])
     (raw:=TransferCerts.sys313_reflection_tenth_complete_te2010w_b_orig.take 8) (fuel:=19) prefix_te2010w eq h 8 9 ?_
   intro t ht
   rw [show unpackSPoly 19 0x20004000000010002000000000016000000000000001e=[(0,30),(32^7,22),(32^4+32^7,1)] by decide +kernel]
@@ -196,7 +196,7 @@ theorem force_te2010w_c (h : Marked k_te2010w x) : x 6=0 := by
   have e : TransferCerts.sys314_reflection_tenth_complete_te2010w_c_orig=TransferCerts.sys314_reflection_tenth_complete_te2010w_c_orig.take 8 ++ [0x2000020000001000000000000001e] := by decide +kernel
   have eq : Pending.excludes 8 19 TransferCerts.sys314_reflection_tenth_complete_te2010w_c_orig := Pending.from_unit TransferCerts.sys314_reflection_tenth_complete_te2010w_c_unit_ideal
   rw [e] at eq
-  refine Wiring.guarded (p:=p_te2010w) (k:=k_te2010w) (rows:=[2,4,5,6,7,8,9,10])
+  refine Wiring.guarded (p:=p_te2010w) (d:=k_te2010w) (rows:=[2,4,5,6,7,8,9,10])
     (raw:=TransferCerts.sys314_reflection_tenth_complete_te2010w_c_orig.take 8) (fuel:=19) (Wiring.same_rows prefix_te2010w (by decide +kernel)) eq h 6 0 ?_
   intro t ht
   rw [show unpackSPoly 19 0x2000020000001000000000000001e=[(0,30),(32^3+32^7,1)] by decide +kernel]
@@ -211,7 +211,7 @@ theorem force_te2010w_d (h : Marked k_te2010w x) : x 0=0 := by
   have e : TransferCerts.sys315_reflection_tenth_complete_te2010w_d_orig=TransferCerts.sys315_reflection_tenth_complete_te2010w_d_orig.take 8 ++ [0x2000000004001000000000000001e] := by decide +kernel
   have eq : Pending.excludes 8 19 TransferCerts.sys315_reflection_tenth_complete_te2010w_d_orig := Pending.from_unit TransferCerts.sys315_reflection_tenth_complete_te2010w_d_unit_ideal
   rw [e] at eq
-  refine Wiring.guarded (p:=p_te2010w) (k:=k_te2010w) (rows:=[2,4,5,6,7,8,9,10])
+  refine Wiring.guarded (p:=p_te2010w) (d:=k_te2010w) (rows:=[2,4,5,6,7,8,9,10])
     (raw:=TransferCerts.sys315_reflection_tenth_complete_te2010w_d_orig.take 8) (fuel:=19) (Wiring.same_rows prefix_te2010w (by decide +kernel)) eq h 0 0 ?_
   intro t ht
   rw [show unpackSPoly 19 0x2000000004001000000000000001e=[(0,30),(32^0+32^7,1)] by decide +kernel]
@@ -226,7 +226,7 @@ theorem force_te2010w_g (h : Marked k_te2010w x) : x 9=0 := by
   have e : TransferCerts.sys316_reflection_tenth_complete_te2010w_g_orig=TransferCerts.sys316_reflection_tenth_complete_te2010w_g_orig.take 8 ++ [0x2008000000001000000000000001e] := by decide +kernel
   have eq : Pending.excludes 8 19 TransferCerts.sys316_reflection_tenth_complete_te2010w_g_orig := Pending.from_unit TransferCerts.sys316_reflection_tenth_complete_te2010w_g_unit_ideal
   rw [e] at eq
-  refine Wiring.guarded (p:=p_te2010w) (k:=k_te2010w) (rows:=[2,4,5,6,7,8,9,10])
+  refine Wiring.guarded (p:=p_te2010w) (d:=k_te2010w) (rows:=[2,4,5,6,7,8,9,10])
     (raw:=TransferCerts.sys316_reflection_tenth_complete_te2010w_g_orig.take 8) (fuel:=19) (Wiring.same_rows prefix_te2010w (by decide +kernel)) eq h 9 0 ?_
   intro t ht
   rw [show unpackSPoly 19 0x2008000000001000000000000001e=[(0,30),(32^5+32^7,1)] by decide +kernel]
@@ -241,7 +241,7 @@ theorem force_te2010w_r (h : Marked k_te2010w x) : x 10=0 := by
   have e : TransferCerts.sys317_reflection_tenth_complete_te2010w_r_orig=TransferCerts.sys317_reflection_tenth_complete_te2010w_r_orig.take 8 ++ [0x2100000000001000000000000001e] := by decide +kernel
   have eq : Pending.excludes 8 19 TransferCerts.sys317_reflection_tenth_complete_te2010w_r_orig := Pending.from_unit TransferCerts.sys317_reflection_tenth_complete_te2010w_r_unit_ideal
   rw [e] at eq
-  refine Wiring.guarded (p:=p_te2010w) (k:=k_te2010w) (rows:=[2,4,5,6,7,8,9,10])
+  refine Wiring.guarded (p:=p_te2010w) (d:=k_te2010w) (rows:=[2,4,5,6,7,8,9,10])
     (raw:=TransferCerts.sys317_reflection_tenth_complete_te2010w_r_orig.take 8) (fuel:=19) (Wiring.same_rows prefix_te2010w (by decide +kernel)) eq h 10 0 ?_
   intro t ht
   rw [show unpackSPoly 19 0x2100000000001000000000000001e=[(0,30),(32^6+32^7,1)] by decide +kernel]
@@ -256,7 +256,7 @@ theorem force_te2010w_t (h : Marked k_te2010w x) : x 3=0 := by
   have e : TransferCerts.sys318_reflection_tenth_complete_te2010w_t_orig=TransferCerts.sys318_reflection_tenth_complete_te2010w_t_orig.take 8 ++ [0x2000001000001000000000000001e] := by decide +kernel
   have eq : Pending.excludes 8 19 TransferCerts.sys318_reflection_tenth_complete_te2010w_t_orig := Pending.from_unit TransferCerts.sys318_reflection_tenth_complete_te2010w_t_unit_ideal
   rw [e] at eq
-  refine Wiring.guarded (p:=p_te2010w) (k:=k_te2010w) (rows:=[2,4,5,6,7,8,9,10])
+  refine Wiring.guarded (p:=p_te2010w) (d:=k_te2010w) (rows:=[2,4,5,6,7,8,9,10])
     (raw:=TransferCerts.sys318_reflection_tenth_complete_te2010w_t_orig.take 8) (fuel:=19) (Wiring.same_rows prefix_te2010w (by decide +kernel)) eq h 3 0 ?_
   intro t ht
   rw [show unpackSPoly 19 0x2000001000001000000000000001e=[(0,30),(32^2+32^7,1)] by decide +kernel]
@@ -301,7 +301,7 @@ theorem force_te2310b_c (h : Marked k_te2310b x) : x 6=0 := by
   have e : TransferCerts.sys324_reflection_tenth_complete_te2310b_c_orig=TransferCerts.sys324_reflection_tenth_complete_te2310b_c_orig.take 8 ++ [0x8001000001000000000000001e] := by decide +kernel
   have eq : Pending.excludes 6 16 TransferCerts.sys324_reflection_tenth_complete_te2310b_c_orig := Pending.from_unit TransferCerts.sys324_reflection_tenth_complete_te2310b_c_unit_ideal
   rw [e] at eq
-  refine Wiring.guarded (p:=p_te2310b) (k:=k_te2310b) (rows:=[2,4,5,6,7,8,9,10])
+  refine Wiring.guarded (p:=p_te2310b) (d:=k_te2310b) (rows:=[2,4,5,6,7,8,9,10])
     (raw:=TransferCerts.sys324_reflection_tenth_complete_te2310b_c_orig.take 8) (fuel:=16) prefix_te2310b eq h 6 0 ?_
   intro t ht
   rw [show unpackSPoly 16 0x8001000001000000000000001e=[(0,30),(32^2+32^5,1)] by decide +kernel]
@@ -316,7 +316,7 @@ theorem force_te2310b_d (h : Marked k_te2310b x) : x 0=0 := by
   have e : TransferCerts.sys325_reflection_tenth_complete_te2310b_d_orig=TransferCerts.sys325_reflection_tenth_complete_te2310b_d_orig.take 8 ++ [0x8000004001000000000000001e] := by decide +kernel
   have eq : Pending.excludes 6 16 TransferCerts.sys325_reflection_tenth_complete_te2310b_d_orig := Pending.from_unit TransferCerts.sys325_reflection_tenth_complete_te2310b_d_unit_ideal
   rw [e] at eq
-  refine Wiring.guarded (p:=p_te2310b) (k:=k_te2310b) (rows:=[2,4,5,6,7,8,9,10])
+  refine Wiring.guarded (p:=p_te2310b) (d:=k_te2310b) (rows:=[2,4,5,6,7,8,9,10])
     (raw:=TransferCerts.sys325_reflection_tenth_complete_te2310b_d_orig.take 8) (fuel:=16) (Wiring.same_rows prefix_te2310b (by decide +kernel)) eq h 0 0 ?_
   intro t ht
   rw [show unpackSPoly 16 0x8000004001000000000000001e=[(0,30),(32^0+32^5,1)] by decide +kernel]
@@ -331,7 +331,7 @@ theorem force_te2310b_g (h : Marked k_te2310b x) : x 9=0 := by
   have e : TransferCerts.sys326_reflection_tenth_complete_te2310b_g_orig=TransferCerts.sys326_reflection_tenth_complete_te2310b_g_orig.take 8 ++ [0x8020000001000000000000001e] := by decide +kernel
   have eq : Pending.excludes 6 16 TransferCerts.sys326_reflection_tenth_complete_te2310b_g_orig := Pending.from_unit TransferCerts.sys326_reflection_tenth_complete_te2310b_g_unit_ideal
   rw [e] at eq
-  refine Wiring.guarded (p:=p_te2310b) (k:=k_te2310b) (rows:=[2,4,5,6,7,8,9,10])
+  refine Wiring.guarded (p:=p_te2310b) (d:=k_te2310b) (rows:=[2,4,5,6,7,8,9,10])
     (raw:=TransferCerts.sys326_reflection_tenth_complete_te2310b_g_orig.take 8) (fuel:=16) (Wiring.same_rows prefix_te2310b (by decide +kernel)) eq h 9 0 ?_
   intro t ht
   rw [show unpackSPoly 16 0x8020000001000000000000001e=[(0,30),(32^3+32^5,1)] by decide +kernel]
@@ -346,7 +346,7 @@ theorem force_te2310b_r (h : Marked k_te2310b x) : x 10=0 := by
   have e : TransferCerts.sys327_reflection_tenth_complete_te2310b_r_orig=TransferCerts.sys327_reflection_tenth_complete_te2310b_r_orig.take 8 ++ [0x8400000001000000000000001e] := by decide +kernel
   have eq : Pending.excludes 6 16 TransferCerts.sys327_reflection_tenth_complete_te2310b_r_orig := Pending.from_unit TransferCerts.sys327_reflection_tenth_complete_te2310b_r_unit_ideal
   rw [e] at eq
-  refine Wiring.guarded (p:=p_te2310b) (k:=k_te2310b) (rows:=[2,4,5,6,7,8,9,10])
+  refine Wiring.guarded (p:=p_te2310b) (d:=k_te2310b) (rows:=[2,4,5,6,7,8,9,10])
     (raw:=TransferCerts.sys327_reflection_tenth_complete_te2310b_r_orig.take 8) (fuel:=16) (Wiring.same_rows prefix_te2310b (by decide +kernel)) eq h 10 0 ?_
   intro t ht
   rw [show unpackSPoly 16 0x8400000001000000000000001e=[(0,30),(32^4+32^5,1)] by decide +kernel]
@@ -361,7 +361,7 @@ theorem force_te2310b_t (h : Marked k_te2310b x) : x 3=0 := by
   have e : TransferCerts.sys328_reflection_tenth_complete_te2310b_t_orig=TransferCerts.sys328_reflection_tenth_complete_te2310b_t_orig.take 8 ++ [0x8000080001000000000000001e] := by decide +kernel
   have eq : Pending.excludes 6 16 TransferCerts.sys328_reflection_tenth_complete_te2310b_t_orig := Pending.from_unit TransferCerts.sys328_reflection_tenth_complete_te2310b_t_unit_ideal
   rw [e] at eq
-  refine Wiring.guarded (p:=p_te2310b) (k:=k_te2310b) (rows:=[2,4,5,6,7,8,9,10])
+  refine Wiring.guarded (p:=p_te2310b) (d:=k_te2310b) (rows:=[2,4,5,6,7,8,9,10])
     (raw:=TransferCerts.sys328_reflection_tenth_complete_te2310b_t_orig.take 8) (fuel:=16) (Wiring.same_rows prefix_te2310b (by decide +kernel)) eq h 3 0 ?_
   intro t ht
   rw [show unpackSPoly 16 0x8000080001000000000000001e=[(0,30),(32^1+32^5,1)] by decide +kernel]

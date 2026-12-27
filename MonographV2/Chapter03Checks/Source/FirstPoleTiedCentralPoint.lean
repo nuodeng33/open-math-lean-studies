@@ -56,11 +56,15 @@ theorem eval_x5 (R S : K) (w : Fin 11 → K) :
 
 theorem extra4 (z : State K) : z.ev outB4= -3240*z.w 0 := eval_x4 z.H z.S z.w
 
-theorem extra5 (z : State K) : z.ev outB5= -1620*z.N := by
+theorem extra5_full (z : State K) : z.ev outB5= -1620*z.N+1620*z.w 0*z.w 5 := by
   unfold State.ev outB5 State.N State.L
   rw [eval_x5]
   ring
 
+theorem extra5 (z : State K) (hx : z.w 5=0) : z.ev outB5= -1620*z.N := by
+  rw [extra5_full z,hx,mul_zero,add_zero]
+
+#print axioms extra5_full
 #print axioms short0
 #print axioms short1
 #print axioms short2
