@@ -130,7 +130,8 @@
     "SixthBranchJetSides",
     "FirstOddPrime",
     "FirstResidue0300",
-    "FirstResidueAxes"
+    "FirstResidueAxes",
+    "FirstSliceBulk019M00031"
   ],
   "claims": {
     "MF25.ReflectionSixthPacket.RatJet.secondIdealCheck_preserve": {
@@ -20745,6 +20746,66 @@
       "stdout": "'MultiplicationBudget.BReflection.TenthAxes.shared_axis' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.TenthAxes.s_axis' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
       "elaboration": "28a1f1703bf4cbb4b26529139c94b0e9723c3b5fbc4f688e2041860f4892be18",
       "imports_checked": {}
+    },
+    "FirstSliceBulk019M00029": {
+      "source": "f5f9ad43898bbc9b42caf8bb401284c1bdce2442e7a2f5ad270142517beefefe",
+      "root": "here",
+      "compiled_source": "f5f9ad43898bbc9b42caf8bb401284c1bdce2442e7a2f5ad270142517beefefe",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "a54188c1e1a75da471a147dad800b9acf50cb9b75ebf5a183238b5af29e8f318",
+      "imports": [
+        "FirstSliceBulk019M00028",
+        "FirstSliceSwitch019D",
+        "Lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstSliceBulk019M00028": "d9b66a2fe93ec250d9dd7236f4679f49caa788763dd2a3b37d067cc1568e47e7",
+        "FirstSliceSwitch019D": "9e3c9d7423a016c6c1b9668118dd45e4f57ab6a587533eb5002b5867c28e7ebb"
+      }
+    },
+    "FirstSliceBulk019M00030": {
+      "source": "3aa276b35d1ab3074b062e53bfe83c5347c70af93fe323705348c60bc3064a89",
+      "root": "here",
+      "compiled_source": "3aa276b35d1ab3074b062e53bfe83c5347c70af93fe323705348c60bc3064a89",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "db36b0c70591612a49e6247ca654dea7263b70310e1029d1d1240cbb3977c6b0",
+      "imports": [
+        "FirstSliceBulk019M00029",
+        "FirstSliceSwitch019D",
+        "Lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstSliceBulk019M00029": "a54188c1e1a75da471a147dad800b9acf50cb9b75ebf5a183238b5af29e8f318",
+        "FirstSliceSwitch019D": "9e3c9d7423a016c6c1b9668118dd45e4f57ab6a587533eb5002b5867c28e7ebb"
+      }
+    },
+    "FirstSliceBulk019M00031": {
+      "source": "1b1b41786c299d0d7f9838135373c0bec7752949cd57c14337c365e822b0f00b",
+      "root": "here",
+      "compiled_source": "1b1b41786c299d0d7f9838135373c0bec7752949cd57c14337c365e822b0f00b",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "bc55a3929e6e2860f2efa88a506dd2f8e93bb132fca93585ef11f61c95a91120",
+      "imports": [
+        "FirstSliceBulk019M00030",
+        "FirstSliceSwitch019D",
+        "Lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstSliceBulk019M00030": "db36b0c70591612a49e6247ca654dea7263b70310e1029d1d1240cbb3977c6b0",
+        "FirstSliceSwitch019D": "9e3c9d7423a016c6c1b9668118dd45e4f57ab6a587533eb5002b5867c28e7ebb"
+      }
     }
   },
   "checks": {
@@ -23004,6 +23065,22 @@
         "FirstResidue0300",
         "FirstResidueAxes"
       ]
+    },
+    "Sequential_a05724565064c9ada104769f": {
+      "exit": 0,
+      "log": "e3a218689f07c69e76c5022eb70527b13b14ace5346384e940741248a8d18dff",
+      "objects": {
+        "FirstSliceBulk019M00029": "a54188c1e1a75da471a147dad800b9acf50cb9b75ebf5a183238b5af29e8f318",
+        "FirstSliceBulk019M00030": "db36b0c70591612a49e6247ca654dea7263b70310e1029d1d1240cbb3977c6b0",
+        "FirstSliceBulk019M00031": "bc55a3929e6e2860f2efa88a506dd2f8e93bb132fca93585ef11f61c95a91120"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "FirstSliceBulk019M00029",
+        "FirstSliceBulk019M00030",
+        "FirstSliceBulk019M00031"
+      ]
     }
   },
   "audits": {
@@ -24302,6 +24379,16 @@
         "ReflectionTenthCorner31": 3,
         "FirstResidue0300": 17,
         "FirstResidueAxes": 2
+      }
+    },
+    "FirstSliceGroup019M00029To00031": {
+      "exit": 0,
+      "log": "28d370ec827c02937682e0b54a90033bf9136a6b9ea249a0164393b9ccd8014e",
+      "source": "fe3e0cc9557631e0e4f053ee4def854172a87e483e1e244c99f4b0c263fbf7d4",
+      "counts": {
+        "FirstSliceBulk019M00029": 831,
+        "FirstSliceBulk019M00030": 1022,
+        "FirstSliceBulk019M00031": 1238
       }
     }
   },
@@ -25881,7 +25968,7 @@
       "verbose": false
     }
   },
-  "declarations": 88128,
+  "declarations": 91219,
   "input019": {
     "archive": "cca8df5b76532e71f2e042c1260a9d079fba1942805f36d10daa663f7c41a425",
     "original": "3d9d76f0c22854efd9f13b9361a724bb47fc8b5ae032acf3f13b9f7ec8c1accb",
