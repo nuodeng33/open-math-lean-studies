@@ -89,6 +89,57 @@ open Lean
 #print axioms TR03.Angle.telescoping
 #print axioms TR03.Angle.meanSwap_two
 #print axioms TR03.Angle.all_swaps
+#print axioms TR03.Gauss.trace_upper
+#print axioms TR03.Gauss.trace_lower
+#print axioms TR03.Gauss.upper
+#print axioms TR03.Gauss.lower
+#print axioms TR03.Gauss.iid_upper
+#print axioms TR03.Gauss.iid_lower
+#print axioms TR03.Gauss.splitRows
+#print axioms TR03.Gauss.left
+#print axioms TR03.Gauss.right
+#print axioms TR03.Gauss.mix
+#print axioms TR03.Gauss.det_ne_ae
+#print axioms TR03.Gauss.injective_ae
+#print axioms TR03.Clip.clip
+#print axioms TR03.Clip.harmonic
+#print axioms TR03.Clip.inverse_diagonal
+#print axioms TR03.Clip.balance
+#print axioms TR03.Clip.equalize
+#print axioms TR03.Clip.miss_balance
+#print axioms TR03.Clip.missed_count
+#print axioms TR03.Clip.cap_control
+#print axioms TR03.Clip.mass
+#print axioms TR03.Clip.y_le
+#print axioms TR03.Hard.balanced
+#print axioms TR03.Hard.balanced_spectrum
+#print axioms TR03.Hard.balanced_cost
+#print axioms TR03.Hard.simultaneous
+#print axioms TR03.Hard.one_selector
+#print axioms TR03.Hard.invariant
+#print axioms TR03.Hard.transfer
+#print axioms TR03.Hard.orient
+#print axioms TR03.Hard.probability
+#print axioms TR03.Hard.cost_bound
+#print axioms TR03.Hard.small_ridge
+#print axioms TR03.Hard.surge_witness
+#print axioms TR03.Hard.surge_bound
+#print axioms TR03.Hard.inverse_block
+#print axioms TR03.Hard.cheap
+#print axioms TR03.Hard.conditional_bound
+#print axioms TR03.Hard.mixed_bound
+#print axioms TR03.Hard.poor_test
+#print axioms TR03.Hard.clip
+#print axioms TR03.Hard.test_trace
+#print axioms TR03.Hard.test_cap
+#print axioms TR03.Hard.noise_fit
+#print axioms TR03.Hard.noise_test
+#print axioms TR03.Hard.read_head
+#print axioms TR03.Hard.read_tail
+#print axioms TR03.Hard.read_poor
+#print axioms TR03.Hard.read
+#print axioms TR03.Hard.joint
+#print axioms TR03.Hard.spectrum
 
 private def expected : List (Name × List Name) := [
   (``TR03.ratio_lower, [``TR03.dominated_mixed,
@@ -257,7 +308,63 @@ private def expected : List (Name × List Name) := [
     ``TR03.Angle.off_carry,
     ``TR03.Angle.drop_rule_layer,
     ``TR03.Angle.rule_quad,
-    ``TR03.Cof.mass_positive])]
+    ``TR03.Cof.mass_positive]),
+  (``TR03.Hard.joint, [``TR03.Gauss.trace_upper,
+    ``TR03.Gauss.trace_lower,
+    ``TR03.Gauss.upper,
+    ``TR03.Gauss.lower,
+    ``TR03.Gauss.iid_upper,
+    ``TR03.Gauss.iid_lower,
+    ``TR03.Gauss.splitRows,
+    ``TR03.Gauss.left,
+    ``TR03.Gauss.right,
+    ``TR03.Gauss.mix,
+    ``TR03.Gauss.det_ne_ae,
+    ``TR03.Gauss.injective_ae,
+    ``TR03.Clip.clip,
+    ``TR03.Clip.harmonic,
+    ``TR03.Clip.inverse_diagonal,
+    ``TR03.Clip.balance,
+    ``TR03.Clip.equalize,
+    ``TR03.Clip.miss_balance,
+    ``TR03.Clip.missed_count,
+    ``TR03.Clip.cap_control,
+    ``TR03.Clip.mass,
+    ``TR03.Clip.y_le,
+    ``TR03.Hard.balanced,
+    ``TR03.Hard.balanced_spectrum,
+    ``TR03.Hard.balanced_cost,
+    ``TR03.Hard.simultaneous,
+    ``TR03.Hard.one_selector,
+    ``TR03.Hard.invariant,
+    ``TR03.Hard.transfer,
+    ``TR03.Hard.orient,
+    ``TR03.Hard.probability,
+    ``TR03.Hard.cost_bound,
+    ``TR03.Hard.small_ridge,
+    ``TR03.Hard.surge_witness,
+    ``TR03.Hard.surge_bound,
+    ``TR03.Hard.inverse_block,
+    ``TR03.Hard.cheap,
+    ``TR03.Hard.conditional_bound,
+    ``TR03.Hard.mixed_bound,
+    ``TR03.Hard.poor_test,
+    ``TR03.Hard.clip,
+    ``TR03.Hard.test_trace,
+    ``TR03.Hard.test_cap,
+    ``TR03.Hard.noise_fit,
+    ``TR03.Hard.noise_test,
+    ``TR03.Hard.read_head,
+    ``TR03.Hard.read_tail,
+    ``TR03.Hard.read_poor,
+    ``TR03.Hard.read,
+    ``TR03.balanced_transfer,
+    ``TR03.balanced_reduction,
+    ``TR03.covariance_to_balanced,
+    ``TR03.spectrum_to_balanced]),
+  (``TR03.Hard.spectrum, [``TR03.Hard.joint,
+    ``TR03.ratio_le_R,
+    ``TR03.Hard.simultaneous])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

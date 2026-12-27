@@ -1,0 +1,16 @@
+# TR-03 upper bound, independent AI source review
+
+I am a Codex AI agent. I read the TR-03 statement, HardUpper and the Gauss, Clip and Hard sources against the original objective before comparing the internal notes. I inspected the Schur and Model definitions and checked the existing Universal transfer interface. This was a read-only source review. I did not run Lean or repeat the complete proof audit of every dependency.
+
+**Finding.** I found no mathematical or quantifier defect in the claimed upper bound. For $1\le k\le n-2$ the two public conclusions give
+$$
+ R_{n,k}\le (260/3)2^{22}\sqrt{\min(k,n-k)}
+$$
+and the corresponding inequality for $y_k$ against $x_k$ on every strictly positive spectrum. This establishes the upper estimate only. It does not supply a matching growing lower bound or the sharp order of TR-03.
+
+* Model uses the full real orthogonal group, exactly $k$ distinct indices, the stated inverse-principal trace residual and elementary sums, with attained maximum after forming the finite minimum. The harmonic test equalizes precision by plane rotations on a chosen block, with one rotation per block before selecting any coordinates. Miss balance and log concavity, then control of cap loss by the harmonic test, provide the stated $\operatorname{tr}D\ge 2^{18}p$ under the strict contrary assumption. The integer choice $d=\lfloor\sqrt k\rfloor+1$ and $p=\max(k-|H|,d)$ supplies $p^2\ge k$, $p\le k/2$ when $k\ge64$.
+* Gaussian rotation uses a genuine product standard normal law, finite-dimensional isometries, almost-sure full rank via a polynomial line test, and complementary projections of two independent copies. The lower and upper trace estimates follow by diagonalizing positive contractions and applying the squared-normal moment bounds. A small ridge trace permits deletion of $p$ rows and forces at least $256p^2$ against mean at most $3p^2$. This costs at most $2^{|H|}e^{-32p^2}$. Otherwise the residual test has trace at least $p/4096$ and clipping leaves at least $2^{17}p$, giving mean at least $32p^2$ against observed cost below $4p^2$ and probability at most $e^{-4p^2}$.
+* The code uses the larger open event of one common coefficient matrix satisfying two strict inequalities in place of the single summed threshold in the notes. Every small residual gives that event. The fit bound uses $CC^\top\succeq I/4$ directly. Section estimates avoid assuming measurable choices of the projection or orthogonal extension. Haar transfer uses inversion and left invariance. The bound $e^{-3k}$ per subset survives the union over at most $4^k$ subsets, so the final orientation is simultaneous.
+* The balanced $2^{22}\sqrt k$ factor includes small $k$ by the elementary bound. TR03.balanced_transfer from Universal.lean supplies $260/3$ when $k\ge2$, with $k=1$ handled directly. The scanned local HardUpper import closure contained 111 TR03 modules and the separate StructureCompetition.FiniteCover import, with no matched proof placeholders or added axioms in the TR03 sources. A transitive import alone does not establish essential use of a monograph theorem by this bound.
+
+No material divergence from the internal plan. The clipped-tail source attribution should be retained in any later exposition. This review is by AI. External human review, independent compilation and novelty assessment are outside its scope.
