@@ -641,6 +641,26 @@ $$
 
 The unresolved step is a uniform polylogarithmic upper bound for $B(f)$, or a family violating every such bound.
 
+## A separating score is enough
+
+[Signal.Separates](Lean/LogRank/SeparationCost.lean) strengthens the approximation result. At every positive product prior, for either bit $b$, choose **both** a real score $S$ and an approximant $A$. They only have to satisfy
+$$
+ S(x,y)\ge1\ \text{if }f(x,y)=b,\qquad S(x,y)\le0\ \text{otherwise},
+$$
+$$
+ \mathrm{Pays}_{P,Q}(A,L),\qquad
+ \operatorname{rank}(S-A)\mathbb E_{PQ}(S-A)^2\le L^2 .
+$$
+There is no upper bound on the correct scores or lower bound on the incorrect scores. This implies the exact [deterministic protocol](Lean/LogRank/SeparationProtocol.lean)
+$$
+ D(f)\le T(r,4L+2(h+15)).
+$$
+The quantification over full-support priors is essential in this proof. The two certificates for the two bits may differ.
+
+A centered residual for a general input law need not have the right sign everywhere. The proof first finds a submatrix where the sign is correct. At the optimizing priors each [squared likelihood](Lean/LogRank/GibbsSquare.lean) has uniform mean at most $\exp(5/2)$. Discarding the points with $|\ln p|$ or $|\ln q|$ exceeding $h+12$ removes at most $e/128$ on either side, using the [rank floor](Lean/LogRank/ChargeFloor.lean) $re\ge1$. The Gibbs identities then control every [conditional error](Lean/LogRank/RegularError.lean) on the retained product. A quarter of each change of law there can be [moved back](Lean/LogRank/MoveEntropy.lean) to the original table for at most a quarter of the divergence. The mixed gain scales by $1/16$. Thus a single [aligned witness](Lean/LogRank/AlignedBlock.lean) tests all separating scores at once, even if their finite entries have arbitrarily large magnitude.
+
+This argument needs a bound on charge and residual error for a separating score. A small sign rank alone does not supply the required error bound.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.

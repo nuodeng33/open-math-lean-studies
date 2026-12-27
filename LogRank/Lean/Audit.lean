@@ -247,6 +247,11 @@ open Lean
 #print axioms LogRank.Signal.minimal_menu
 #print axioms LogRank.Signal.budget_menu
 #print axioms LogRank.Signal.claim_iff_budget
+#print axioms LogRank.Signal.Quiet.transfer
+#print axioms LogRank.Signal.Opt.squared_likelihood
+#print axioms LogRank.Signal.Quiet.floor
+#print axioms LogRank.Signal.aligned_block
+#print axioms LogRank.Signal.Separates.protocol
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -1297,7 +1302,36 @@ private def expected : List (Name × List Name) := [
   (``LogRank.Signal.claim_iff_budget, [
     ``LogRank.Signal.Fits.protocol,
     ``LogRank.Signal.fits_of_computes,
-    ``LogRank.Signal.Restrained.rigidity])]
+    ``LogRank.Signal.Restrained.rigidity]),
+  (``LogRank.Signal.Quiet.transfer, [
+    ``LogRank.Signal.Lifted.move_relative,
+    ``LogRank.Signal.difference_move,
+    ``LogRank.Signal.mean_log_le,
+    ``LogRank.Signal.transform_le_iff]),
+  (``LogRank.Signal.Opt.squared_likelihood, [
+    ``LogRank.Signal.transform_le_iff,
+    ``LogRank.Signal.tilted,
+    ``LogRank.Signal.Opt.line]),
+  (``LogRank.Signal.Quiet.floor, [
+    ``LogRank.Signal.Restrained.rank_energy,
+    ``LogRank.Signal.Quiet.energy_le]),
+  (``LogRank.Signal.aligned_block, [
+    ``LogRank.Signal.Quiet.floor,
+    ``LogRank.Signal.Opt.squared_likelihood,
+    ``LogRank.Signal.choose_core,
+    ``LogRank.Signal.retain_set,
+    ``LogRank.Signal.Quiet.regular,
+    ``LogRank.Signal.Quiet.restrict_ratio,
+    ``LogRank.Signal.Quiet.transfer,
+    ``LogRank.Signal.Regular.signed,
+    ``LogRank.Signal.Regular.backed]),
+  (``LogRank.Signal.Separates.protocol, [
+    ``LogRank.Signal.UniformTest.levels,
+    ``LogRank.Signal.Separates.transfer,
+    ``LogRank.Signal.Separates.excludes,
+    ``LogRank.Signal.aligned_block,
+    ``LogRank.Signal.Aligned.rigidity,
+    ``LogRank.Signal.Restrained.proxy_bound])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

@@ -40,3 +40,4 @@ public import LogRank.EntropyCriterion
 public import LogRank.ReverseCriterion
 public import LogRank.ChargeCriterion
 public import LogRank.ApproximationBudget
+public import LogRank.SeparationProtocol
