@@ -472,6 +472,23 @@ Fix the less frequent output and write $E$ for its 0/1 incidence matrix. At scal
 
 [Raising the score](Lean/LogRank/ErrorPenalty.lean) to $768B$ leaves the majority entries at one and the other entries at most $1/64$. [SparseRound.lean](Lean/LogRank/SparseRound.lean) selects a subrectangle of relative area at least $2^{-1536B-3}$ with error fraction at most $1/(8d)$. Thus $d$ quadruples. [The next value of $B$ can be halved](Lean/LogRank/SparseIteration.lean). The area costs sum geometrically before the low-error rectangle is converted to an actual rank drop. A second geometric sum covers the successive rank ranges. The number of transmitted bits includes the final output.
 
+## Powers of the column space
+
+Write $H_\ell=\dim(1+\operatorname{col}M)^\ell$ for the dimension of the span of pointwise products of up to $\ell$ columns, including the empty product. For any positive integers $\ell,B$ and nonnegative integers $j,t$, [Correlation.power_protocol](Lean/LogRank/HilbertProtocol.lean) gives
+
+$$
+H_\ell\le B^{2\ell},\quad B\ell\le 2^j,\quad r\le 4^{j+t}+1
+\quad\Longrightarrow\quad
+D(f)\le 200032(t+1)^2\,2^j.
+$$
+
+This is useful at a scale $B\ell$ below $\sqrt r$. [Correlation.All.protocol](Lean/LogRank/HilbertProtocol.lean) permits every nonempty finite pullback, including repetitions, to keep a rectangle of relative area at least $2^{-2^j}$ and choose its own orientation, $\ell$ and $B$ there, under the same budget $2^j$. No claim that every table satisfies this test at a polylogarithmic scale is made.
+
+* [HilbertSparse](Lean/LogRank/HilbertSparse.lean) fixes a majority value. For $d\ge1$ it finds a rectangle of relative area at least $(4d)^{-2048 B\ell}$ with error rate at most $1/(2d)$. It maximizes area divided by the $2048 B\ell$-th power of the error rate with floor $1/(4d)$.
+* If the maximizing rectangle still has error density $e>1/(2d)$, measure the deficit of errors on a column set $T$ in row $x$ by $z_T(x)=256B\,(|T|-\#\text{errors in }T/e)/n$ using the current column count $n$. [CalibratedTail](Lean/LogRank/CalibratedTail.lean) bounds every positive-part moment through order $2\ell$ by two under the uniform row law. [WeakMoment](Lean/LogRank/WeakMoment.lean) handles the finite tail by induction with ties.
+* [DeficitCap](Lean/LogRank/DeficitCap.lean) uses the complementary set to bound both signs on a common half of the rows. For each such row take its own agreement set $T$. The matrix of these deficits raised to power $\ell$ has diagonal at least $(64B)^\ell$, mean square at most $32^{2\ell}$, and rank at most $H_\ell$. The [trace test](Lean/LogRank/TraceMoment.lean) gives a contradiction.
+* [HilbertPatch](Lean/LogRank/HilbertPatch.lean) takes $d=4^t$ and finishes by the finite sign argument at the smaller scale. Two rank halvings decrease $t$ by one before using the unconditional terminal protocol. The protocols are exact on all cells.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.

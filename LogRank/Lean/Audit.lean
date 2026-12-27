@@ -208,6 +208,11 @@ open Lean
 #print axioms LogRank.SparsePhase.finish
 #print axioms LogRank.SparsePhase.half
 #print axioms LogRank.SparsePhase.root
+#print axioms LogRank.Correlation.Calibrated.moment
+#print axioms LogRank.Correlation.Calibrated.exceeds
+#print axioms LogRank.Correlation.start
+#print axioms LogRank.Correlation.All.protocol
+#print axioms LogRank.Correlation.power_protocol
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -1040,7 +1045,33 @@ private def expected : List (Name × List Name) := [
     ``LogRank.SignTest.fourth,
     ``LogRank.OrthogonalBound.make,
     ``LogRank.OrthogonalBound.scale,
-    ``LogRank.Extracts.compute])]
+    ``LogRank.Extracts.compute]),
+  (``LogRank.Correlation.Calibrated.moment, [
+    ``LogRank.Correlation.weak,
+    ``LogRank.Correlation.cutoff]),
+  (``LogRank.Correlation.Calibrated.exceeds, [
+    ``LogRank.Correlation.force,
+    ``LogRank.OrthogonalBound.make,
+    ``LogRank.Correlation.Calibrated.many,
+    ``LogRank.Correlation.Calibrated.bound,
+    ``LogRank.Correlation.gap_mem]),
+  (``LogRank.Correlation.start, [
+    ``LogRank.Correlation.Best.calibrated,
+    ``LogRank.Correlation.Best.large,
+    ``LogRank.Correlation.Calibrated.exceeds,
+    ``LogRank.Correlation.hilbert_pull]),
+  (``LogRank.Correlation.All.protocol, [
+    ``LogRank.Correlation.Local.patch,
+    ``LogRank.Correlation.start,
+    ``LogRank.SparsePhase.finish,
+    ``LogRank.SparsePhase.levels,
+    ``LogRank.SignTest.split_sides,
+    ``LogRank.Greedy.strip_of_edits,
+    ``LogRank.Extracts.compute]),
+  (``LogRank.Correlation.power_protocol, [
+    ``LogRank.Correlation.All.protocol,
+    ``LogRank.Correlation.Power.all,
+    ``LogRank.Correlation.Calibrated.exceeds])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
