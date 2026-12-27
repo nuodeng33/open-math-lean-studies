@@ -20,3 +20,5 @@ For a source check from the repository root run
 is distinct from a kernel replay.
 
 The `--before-projections` option checks the closed set of modules independent of the nine large coefficient projections. It includes the second pencil argument. The complete graph is still verified for reachability from `OrderedParityInput` when this option is used. No conclusion depending on a deferred projection is counted by the smaller run.
+
+The full graph includes the [integer products](../OcticProjection/Plan.json) and the proofs of all nine projections. The [workflow](../../.github/workflows/pole-checks.yml) checks the complete graph. Its endpoint is an implication with the point and direction hypotheses described above.

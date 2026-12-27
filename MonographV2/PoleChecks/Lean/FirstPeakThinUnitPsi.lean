@@ -20,6 +20,7 @@ variable {K : Type} [Field K] [CharZero K] [Algebra PencilField K]
 
 def obstruction (Y : K[X]) := 8*Y.coeff 27-7*Y.coeff 29*Y.coeff 30
 
+omit [CharZero K] in
 theorem physical_size (hc : CenteredAtZero A.valuation)
     (target : ∀ i : Fin 31, Y.coeff i.val=ρ^(32-i.val)*GeometricMass.target K dst₁ i) :
     let v := A.valuation

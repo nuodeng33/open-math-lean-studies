@@ -34,6 +34,8 @@ def inputs():
         require(ch.digest(b) == h, "source " + n)
         if n in ("FirstPeakOcticMidSectionDataCheck", "FirstPeakOcticMidDivideDataCheck"):
             flags[n] = [*flags[n], "-M10240"]
+        if re.fullmatch("FirstPeakOcticMid(Dense[A-Za-z0-9]*|(?:Primary|Refined)[0-9]+)", n):
+            flags[n] = [*flags[n], "-DElab.async=false", "-M11264"]
         text = b.decode("utf8")
         require(not re.search(r"(?m)^\s*(?:axiom|sorry|admit|unsafe)\b|\b(?:native_decide|sorryAx)\b",
                               text), n + " unsupported proof")
@@ -51,7 +53,7 @@ def inputs():
         if m in plan["roots"] or m in seen:
             seen.add(m)
             seen.update(graph[m])
-    require(seen == set(graph) and len(seen) == 2372, "coverage")
+    require(seen == set(graph) and len(seen) == 2473, "coverage")
     extra = {ch.file_for(n) for n, x in plan["modules"].items() if x[0] == "source"}
     require({p.relative_to((HERE / "Lean")) for p in (HERE / "Lean").rglob("*.lean")} == extra,
             "source folder")

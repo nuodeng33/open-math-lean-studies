@@ -81,7 +81,7 @@ theorem specialize (y : Fin 31 → A) (w : RowInput A) (p z q o : A)
     norm_num [scaledInputs,vary]
   obtain ⟨b,f,k⟩ := odd_divide (P i) o hz zero
   unfold P at k
-  rw [map_polynomial (jet (residue A)) (toDual A) (jet_const _),jet_X] at k
+  rw [map_polynomial (jet (residue A)) (toDual A) (jet_const _),Direction.jet_X] at k
   refine ⟨residue A b,?_,k⟩
   have nonzero : A.subtype o≠0 := (map_ne_zero_iff _ A.subtype_injective).mpr nz
   change reads A (family Y v (p:K) (z:K) (q:K) (o:K) i/A.subtype o) _
@@ -133,11 +133,11 @@ theorem first_order (u : F) (w : RowInput F) (a : w.a=0) (f : w.f=1)
   have ls : d.l^2=0 := by rw [l,mul_pow,show x 0^2=0 from nilx,zero_mul]
   obtain ⟨h,j,n⟩ := recover w u 0
   change d.H=ε*ι (-5*w.a*(3*u-8*w.b)) at h
-  change d.J=ε*ι (J w.a u w.b w.d 0) at j
-  change d.N=ε*ι (N w.a u w.b w.d w.f w.g) at n
+  change d.J=ε*ι (Tenth.J w.a u w.b w.d 0) at j
+  change d.N=ε*ι (Tenth.N w.a u w.b w.d w.f w.g) at n
   rw [a] at h j n
   rw [f] at n
-  simp only [J,mul_zero,zero_mul,sub_zero,zero_div,map_zero] at j h
+  simp only [Tenth.J,mul_zero,zero_mul,sub_zero,zero_div,map_zero] at j h
   have f' : d.F=1 := by change ι w.f=1;rw [f,map_one]
   have p : d.P=0 := by change ε*ι 0=0;rw [map_zero,mul_zero]
   have yc : Centered (yTop u) 32 := by
@@ -148,7 +148,7 @@ theorem first_order (u : F) (w : RowInput F) (a : w.a=0) (f : w.f=1)
   change 3*(d.V.coeff 1-d.l*d.V.coeff 4+d.G*d.V.coeff 2)= -2*d.G + -2*d.F*d.G at r
   rw [←v,f',show d.G=ε*ι w.g from rfl] at r
   constructor
-  · rw [n,show N (0:F) u w.b w.d 1 w.g= -2*w.g/3 by unfold N;ring]
+  · rw [n,show Tenth.N (0:F) u w.b w.d 1 w.g= -2*w.g/3 by unfold Tenth.N;ring]
   have t : 3*(-4*w.g/3)= -4*w.g := by ring
   apply ((isUnit_iff_ne_zero.mpr (by norm_num : (3:F)≠0)).map ι).mul_left_cancel
   rw [mul_left_comm (ι 3) ε,←map_mul,t,map_mul,map_neg,map_ofNat,map_ofNat]
@@ -242,8 +242,8 @@ theorem extract [CharZero (ResidueField A)] (hc : CenteredAtZero A.valuation)
   obtain ⟨_,r₂,_⟩ := e.2 2 (by decide)
   obtain ⟨a₃,r₃,e₃⟩ := e.2 3 (by decide)
   have rj := read_j m h.model hc
-  change reads A _ (J x.a σ x.b x.d (red A (entry Y w/o))) at rj
-  rw [a',(reads.of_lt (lt h.p)).2,J] at rj
+  change reads A _ (Tenth.J x.a σ x.b x.d (red A (entry Y w/o))) at rj
+  rw [a',(reads.of_lt (lt h.p)).2,Tenth.J] at rj
   simp only [zero_mul,mul_zero,sub_zero,zero_div] at rj
   rw [show a₀= -2*x.g/3 from match_eq (e₀.symm.trans n)] at r₀
   rw [show a₃= -4*x.g/3 from match_eq (e₃.symm.trans t)] at r₃

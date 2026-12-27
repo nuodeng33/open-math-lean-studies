@@ -55,10 +55,22 @@ jobs:
             ${{ runner.temp }}/check-work/Objects
             ${{ runner.temp }}/check-work/Records
           key: poles-4371-52157271199-1
-      - name: Check both pencils through the inputs to the nine projection tables
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ runner.temp }}/check-work/Objects/FirstPeakOcticMidDense*
+            ${{ runner.temp }}/check-work/Records/FirstPeakOcticMidDense*
+          key: dense-4371-low-52161453080-1
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ runner.temp }}/check-work/Objects/FirstPeakOcticMidDense*
+            ${{ runner.temp }}/check-work/Records/FirstPeakOcticMidDense*
+          key: dense-4371-high-52161453080-1
+      - name: Check both pencils and every projection in one environment
         id: conclusion
         run: |
-          timeout --kill-after=30s 308m python3 -B -u "$PROGRAM" --before-projections --jobs 2 \
+          timeout --kill-after=30s 308m python3 -B -u "$PROGRAM" --jobs 1 \
             --work "$RUNNER_TEMP/check-work" --bin "$LEAN_BIN" \
             --packages "$PWD/StructureCompetition/Lean/.lake/packages"
       - uses: actions/upload-artifact@v4
@@ -68,3 +80,10 @@ jobs:
           path: ${{ runner.temp }}/check-work/Report
           retention-days: 7
           if-no-files-found: warn
+      - uses: actions/cache/save@v4
+        if: success()
+        with:
+          path: |
+            ${{ runner.temp }}/check-work/Objects
+            ${{ runner.temp }}/check-work/Records
+          key: complete-pencils-4371-${{ github.run_id }}-${{ github.run_attempt }}

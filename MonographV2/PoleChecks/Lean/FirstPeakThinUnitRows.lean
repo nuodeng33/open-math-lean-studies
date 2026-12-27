@@ -93,7 +93,7 @@ theorem low_rows {d : Division K} {q : K} (g : Rescaled.Good d) (f : d.F=1)
     clear_zero eq _ 3 (congrFun eq 7)
   have p : d.H=d.V.coeff 3-d.A*d.l-d.B*d.k+2*d.k*d.l := rfl
   simp only [six,five,clear,g.hf,g.hg,f,ite_eq_right (by decide : (5:ℕ)≠3),
-    ite_eq_right (by decide : (6:ℕ)≠3),ite_eq_left rfl] at s r t
+    ite_eq_right (by decide : (6:ℕ)≠3),ite_true] at s r t
   simp only [p,Division.J,f,mix,beta]
   refine ⟨by linear_combination s,by linear_combination r,?_⟩
   linear_combination t-d.k*r-d.l*s
@@ -210,4 +210,3 @@ end UnitPhase
 end Thin
 end
 end MultiplicationBudget.BReflection.GeometricMass.Peak
-

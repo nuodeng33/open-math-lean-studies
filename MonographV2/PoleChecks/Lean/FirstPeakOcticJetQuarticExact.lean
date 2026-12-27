@@ -102,7 +102,7 @@ theorem scale (T L P O : K[X]) (s r k d c : K) (e : k*c*z*l^2=d)
     (i : ℕ) (hi : i=3 ∨ 4< i) :
     k*(z*l)^3*cut V i (main T V W L P O (z*l)⁻¹ c (s/z) (r/z))=
       third T V W L P O s r z l k d i := by
-  have j := Wide.scale_cut L P O (z*l) (z*l)⁻¹ c (s/z) (r/z) i hi hv hw
+  have j := Wide.scale_cut (T:=T) L P O (z*l) (z*l)⁻¹ c (s/z) (r/z) i hi hv hw
   rw [mul_inv_cancel₀ (mul_ne_zero nz nl),show z*l*(s/z)=l*s by field_simp,
     show z*l*(r/z)=l*r by field_simp] at j
   rw [mul_assoc,j,third,←e]
