@@ -72,6 +72,7 @@ import RankCompetition.NR01.GaleGeometry
 import RankCompetition.NR01.GaleForest
 import RankCompetition.NR01.GaleRules
 import RankCompetition.NR01.GaleBalance
+import RankCompetition.NR01.TransferNineFullRoster
 
 /-!
 Research results for the two problem statements. The exact target

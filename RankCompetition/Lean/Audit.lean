@@ -247,6 +247,8 @@ open Lean
 #print axioms RankCompetition.NR01.Gale.classify
 #print axioms RankCompetition.NR01.Gale.balanced
 #print axioms RankCompetition.NR01.Gale.Pattern.chain
+#print axioms RankCompetition.NR01.Odd.Nine.full_roster
+#print axioms RankCompetition.NR01.Odd.Nine.limited
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -1190,7 +1192,14 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Gale.Run28.closed,
     ``RankCompetition.NR01.Gale.Run29.closed,
     ``RankCompetition.NR01.Gale.Run30.closed,
-    ``RankCompetition.NR01.Gale.Run31.closed])]
+    ``RankCompetition.NR01.Gale.Run31.closed]),
+  (``RankCompetition.NR01.Odd.Nine.full_roster, [
+    ``RankCompetition.NR01.Odd.Nine.listed_of_sweep,
+    ``RankCompetition.NR01.Odd.Nine.ranked,
+    ``RankCompetition.NR01.Odd.Nine.Regular.recover,
+    ``RankCompetition.NR01.Odd.Nine.Regular.top_parity,
+    ``RankCompetition.NR01.Odd.Nine.Run0.done,
+    ``RankCompetition.NR01.Odd.Nine.Run1.done])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
