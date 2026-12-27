@@ -1,6 +1,6 @@
 # Chapter 3 · Three exceptional hyperplanes in system 019
 
-These candidate inputs address three restrictions of the balanced system. Each proof must rule out a common zero in every extension of the field with 31 elements. The system on the open set where all three factors are nonzero is a separate obligation. Even three successful branch replays would not settle system 019.
+The [independently checked cases](../Branches019Receipts/README.md) rule out common zeros on the listed hyperplanes over every extension of the field of 31 elements. This directory gives the inputs for all three tests. The open set where all three factors are nonzero requires a separate proof.
 
 The variables in order are $d,x,f,h,v,u,t,s,r,c$. The [plan](Plan.json) fixes eleven generators from the original ReviewB archive and one additional generator in each case. The verifier unpacks all twelve and compares the exponent vectors and coefficients in the stated order.
 

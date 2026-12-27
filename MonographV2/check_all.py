@@ -31,6 +31,16 @@ def main():
         for script in (["replay.py", "test_replay.py"] if args.test else ["replay.py"]):
             print(f"Running {(path / script).relative_to(ROOT)}", flush=True)
             subprocess.run([sys.executable, "-B", str(path / script)], cwd=path, check=True)
+    chart019 = ROOT / "Branches019"
+    print("Checking the three restricted systems of 019 and verified cases", flush=True)
+    for case in ("axis", "singular", "zerof"):
+        subprocess.run([sys.executable, "-B", str(chart019 / "replay.py"), "--case", case],
+                       cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "-B", str(ROOT / "Branches019Receipts/replay.py")],
+                   cwd=ROOT, check=True)
+    if args.test:
+        subprocess.run([sys.executable, "-B", str(chart019 / "test_replay.py")],
+                       cwd=ROOT, check=True)
     links = ROOT / "LinkedEnds"
     print("Checking original-equation input maps for systems 177 and 193", flush=True)
     for case in ("177", "193"):
