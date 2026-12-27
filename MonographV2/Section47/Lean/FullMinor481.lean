@@ -1,5 +1,5 @@
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 
 /-! A full minor of an orthonormal family. The argument expands a determinant
 in the rows, with no enumeration of minors in the proof term. -/

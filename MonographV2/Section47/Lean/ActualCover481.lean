@@ -24,17 +24,15 @@ theorem frameToSheet_continuous : Continuous frameToSheet := by
   exact (hv.prodMk (continuous_wedge.comp continuous_subtypeVal)).subtype_mk _
 
 theorem frameToSheet_surjective : Surjective frameToSheet := by
-  intro z
-  obtain ⟨F, hF, hp, hw⟩ := z.property
-  have hm : projOfFrame F ∈ OmegaUnion := hp.symm ▸ z.val.1.property
-  refine ⟨⟨F, hF, hm⟩, Subtype.ext (Prod.ext (Subtype.ext ?_) ?_)⟩
-  · exact hp
-  · exact hw
+  rintro ⟨⟨⟨P, hP⟩, v⟩, hv⟩
+  change ∃ F : Fin 8 → E32, IsFrame8 F ∧ projOfFrame F = P ∧ wedge F = v at hv
+  obtain ⟨F, hF, rfl, rfl⟩ := hv
+  exact ⟨⟨F, hF, hP⟩, rfl⟩
 
 theorem compact_sheetSpace : CompactSpace SheetSpace := by
   have h : IsCompact OmegaHatUnion :=
     isCompact_stiefel8.inter_right (isCompact_OmegaUnion.isClosed.preimage cont_projOfFrame)
-  letI : CompactSpace ↥OmegaHatUnion := isCompact_iff_compactSpace.mp h
+  have : CompactSpace ↥OmegaHatUnion := isCompact_iff_compactSpace.mp h
   have hu : IsCompact (range frameToSheet) := isCompact_range frameToSheet_continuous
   rw [frameToSheet_surjective.range_eq] at hu
   exact ⟨hu⟩
@@ -47,7 +45,7 @@ theorem basePlane_continuous : Continuous basePlane :=
 theorem basePlane_surjective : Surjective basePlane := sheet_exists
 
 theorem basePlane_isCoveringMap : IsCoveringMap basePlane := by
-  letI : CompactSpace SheetSpace := compact_sheetSpace
+  have : CompactSpace SheetSpace := compact_sheetSpace
   exact covering_of_free_swap basePlane basePlane_continuous basePlane_surjective
     otherSheet otherSheet_continuous otherSheet_ne (fun _ => rfl)
     (fun _ _ h => sheet_fiber h)

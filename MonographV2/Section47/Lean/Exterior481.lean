@@ -40,7 +40,8 @@ theorem frame_reverse (F : Fin 8 → E32) (hF : IsFrame8 F) :
   refine ⟨F ∘ σ, ?_, ?_, ?_⟩
   · intro i j
     change dot33 (F (σ i)) (F (σ j)) = _
-    rw [hF, σ.injective.eq_iff]
+    rw [hF]
+    simp only [σ.injective.eq_iff]
   · funext i j
     exact Equiv.sum_comp σ (fun k => F k i * F k j)
   · funext J

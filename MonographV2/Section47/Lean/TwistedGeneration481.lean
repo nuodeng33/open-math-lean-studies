@@ -35,7 +35,7 @@ theorem signed_generator_quotient (a : I → G)
       exact hg
     · rw [h]
       exact f.range.neg_mem hg
-  have hle : AddSubgroup.closure (range a) ≤ f.range := AddSubgroup.closure_le.mpr hs
+  have hle : AddSubgroup.closure (range a) ≤ f.range := (AddSubgroup.closure_le _).mpr hs
   rw [gen] at hle
   exact ⟨f, fun y => hle (show y ∈ (⊤ : AddSubgroup G) from trivial)⟩
 
