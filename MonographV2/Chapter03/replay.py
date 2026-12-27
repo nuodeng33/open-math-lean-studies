@@ -148,6 +148,9 @@ POLE_REPORTS = {
             "SecondFiniteActualConstantScalar": {
                 "MultiplicationBudget.BReflection.Semilinear.secondOriginalDualTarget.eq_1": 3,
             },
+            "SecondOriginalHighQuadratic": {
+                "MultiplicationBudget.BRowBridge.secV.eq_1": 3,
+            },
         }),
     "SplitNumeratorBounds": (
         "596aa06d098d282ea62717765bb5686d9cb6547a4b01bf46b1a205f1de375876", {
@@ -214,6 +217,47 @@ POLE_REPORTS = {
             "SecondPoleLinkLostTop": {
                 "MultiplicationBudget.BReflection.Semilinear.actualSecondShiftedA.eq_1": 3,
                 "MultiplicationBudget.BReflection.Semilinear.secondFiniteShiftedB.eq_1": 3,
+            },
+        }),
+    "SixthBridgeAuditdb25de486bbc": (
+        "a93c94545c1696019e9498218dd18d9cd6884d79a44532a7aaa8813f38fc666b", {
+            "SixthBranchWeighted": {
+                "MultiplicationBudget.BRowBridge.lOf.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.pOf.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.vOf.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.wOf.eq_1": 3,
+            },
+        }),
+    "PeakFifthAuditb2c89944c5de": (
+        "ca7979c351333907e61c54e620dda66896b2b4945081d147ccc26b21dda3c3ab", {
+            "FirstPeakSmall": {
+                "MultiplicationBudget.BRowBridge.lOf.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.pOf.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.vOf.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.wOf.eq_1": 3,
+            },
+            "FirstPeakSeven": {
+                "MultiplicationBudget.BRowBridge.secD.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.secR.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.secV.eq_1": 3,
+            },
+            "FirstPeakDilate": {
+                "MultiplicationBudget.BRowBridge.secD.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.secQuot.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.secR.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.secV.eq_1": 3,
+            },
+        }),
+    "PlacePivotd0b85919f2e87": (
+        "afa6b140d602cf3c029248c7c87ad29d77ed87ef93e07a6e49fcd8c33858970e", {
+            "SecondOriginalShiftRows": {
+                "MultiplicationBudget.BRowBridge.secQuot.eq_1": 3,
+            },
+        }),
+    "SecondPoleRowsAuditcff348d77494": (
+        "cb60734b3d175d3b626c8978583fc6970df28497501ff65c432fd6e0941af1e5", {
+            "SecondOriginalConstantShift": {
+                "MultiplicationBudget.BRowBridge.secR.eq_1": 3,
             },
         }),
 }
