@@ -8,6 +8,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | --- | --- |
 | [1 · Normalization and elimination](EditionOne/Chapter01/sources.json) | Three final modules on products, echelon degrees and finite rational families |
 | [2 · Stationary points](EditionOne/Chapter02/sources.json) | Original signed rational samples, the affine count and audit entries |
+| [3 · All 335 ReviewB systems](FiniteRegister/Register.md) | The [source index](FiniteRegister/Index.json) matches 3,739 generator rows to 328 unit ideals and seven coordinate lists. Each entry links the original system to its named Lean result and the corresponding audit and replay. |
 | [3 · Original finite equations](TransferIndex/README.md) | Coefficient-by-coefficient comparison for 265 historical systems and 61 uses in the ninth- and tenth-coefficient arguments |
 | [3 · Additional residue equations](ExtraIndex/README.md) | In 36 further historical systems, the 544 rows agree with the original generators. The shared family duplicates two individual targets. The [ledger](ExtraIndex/Index.json) records both proofs of each. |
 | [3 · Thirteen rebuilt systems](Extra13Receipts/README.md) | The [15 named proofs](Extra13Receipts/Report.json) for these thirteen systems have a full replay of 176 modules. The two coordinate cases are 178 and 186. |
