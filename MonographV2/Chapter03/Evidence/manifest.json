@@ -140,7 +140,10 @@
     "SixthBranchTrim",
     "SixthBranchConvolution",
     "SixthBranchFrontFactors",
-    "SixthBranchExpressions"
+    "SixthBranchExpressions",
+    "SixthBranchInitial",
+    "SixthBranchPencil",
+    "SixthBranchSeriesContext"
   ],
   "claims": {
     "MF25.ReflectionSixthPacket.RatJet.secondIdealCheck_preserve": {
@@ -8574,6 +8577,86 @@
     },
     "MF25.ReflectionSixthPacket.Source.Calc.Expr.correct": {
       "module": "SixthBranchExpressions",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Poly.Weighted.below_translation": {
+      "module": "SixthBranchInitial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Poly.Weighted.InitialJets.degree": {
+      "module": "SixthBranchInitial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Poly.Weighted.translated_jet": {
+      "module": "SixthBranchInitial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Poly.Weighted.InitialJets.checks": {
+      "module": "SixthBranchInitial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Labels.normalized": {
+      "module": "SixthBranchPencil",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Labels.degree": {
+      "module": "SixthBranchPencil",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Labels.units": {
+      "module": "SixthBranchPencil",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Labels.direction": {
+      "module": "SixthBranchPencil",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.SeriesContext.packet_at": {
+      "module": "SixthBranchSeriesContext",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.SeriesContext.packet_centered": {
+      "module": "SixthBranchSeriesContext",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -21617,6 +21700,65 @@
       "imports_checked": {
         "SixthBranchConvolution": "7dd33fa2be0167284abdb09a9f0405f7d59d0504a12d8a87f63649aa24be70bf"
       }
+    },
+    "SixthBranchInitial": {
+      "source": "b1a03c88038a436643ea3de25c2d684303f16c982feabd2114a1d2ae9e75bf94",
+      "root": "here",
+      "compiled_source": "b1a03c88038a436643ea3de25c2d684303f16c982feabd2114a1d2ae9e75bf94",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "41ca914e4c4501502a8f5de1f01a2ebe6aa053e2c902e39ffaa5bb79257ede2f",
+      "imports": [
+        "SixthBranchSides",
+        "SixthBranchResolved"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionSixthPacket.Lift.Poly.Weighted.translated_jet' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Poly.Weighted.below_translation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Poly.Weighted.InitialJets.checks' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Poly.Weighted.InitialJets.degree' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "d1d10d1eddb4017b0679d70fcfa9050bf940270c7b5d8ad4b8d753e1c26a7db3",
+      "imports_checked": {
+        "SixthBranchSides": "4b02b6d012aff92139dc0c3e99d22eef788abea270f543fb551130e3bb919b16",
+        "SixthBranchResolved": "47503eb112ee1197192c74425dacfab8313221d3b26bdd53f45eda24d3df9e57"
+      }
+    },
+    "SixthBranchPencil": {
+      "source": "9cd55e788c6c136c6f94f43adb7329b4ec9dcd8f3cc9b3c45c99bcb9e18ea350",
+      "root": "here",
+      "compiled_source": "9cd55e788c6c136c6f94f43adb7329b4ec9dcd8f3cc9b3c45c99bcb9e18ea350",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "6abea19e5d1050408378a790e961eb92bf10b8dea1e5676b4fe6041c34cf30d1",
+      "imports": [
+        "SixthBranchLabels",
+        "SixthBranchInitial"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionSixthPacket.Labels.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Labels.direction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Labels.units' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Labels.degree' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "e73a3206eaf94c6e1e4002adc0b5ed4040ffcf8d7be575e5101f3d2d4668dbc9",
+      "imports_checked": {
+        "SixthBranchLabels": "02a0f88203f0aac334f9b0b149e002c95d4d7b823fb6781201f39c9e30e7fceb",
+        "SixthBranchInitial": "41ca914e4c4501502a8f5de1f01a2ebe6aa053e2c902e39ffaa5bb79257ede2f"
+      }
+    },
+    "SixthBranchSeriesContext": {
+      "source": "cb5ac2b12a42a492cbad2e444e1a30aa4fd1d3110c793cbd4418536394cf8607",
+      "root": "here",
+      "compiled_source": "cb5ac2b12a42a492cbad2e444e1a30aa4fd1d3110c793cbd4418536394cf8607",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "48165a95cc0a24d111731dbe7b863c3a37698c2557f8988ea09486863e010867",
+      "imports": [
+        "SixthBranchPencil",
+        "FirstPoleGerm",
+        "FirstPoleUnit"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.SeriesContext.packet_at' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.SeriesContext.packet_centered' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "146e75a37abea1a3c7217af8588757ee0576587152528616c5c7b4530cdc8e1f",
+      "imports_checked": {
+        "SixthBranchPencil": "6abea19e5d1050408378a790e961eb92bf10b8dea1e5676b4fe6041c34cf30d1",
+        "FirstPoleGerm": "7c102c0bdc59649a7709ba5157b053351ef93837f95626f956b0e775854acbaa",
+        "FirstPoleUnit": "631b2c7dd32a508793bf0f28bd61541efdf9bd759ae232fdfdf67dae7026ac9e"
+      }
     }
   },
   "checks": {
@@ -23989,6 +24131,22 @@
         "SixthBranchFrontFactors",
         "SixthBranchExpressions"
       ]
+    },
+    "Sequential_3365d716f1b9dc842ab1ac3b": {
+      "exit": 0,
+      "log": "db9a846961eaf82616b7caf9d72011ca691fa18f594972afeb923cef4ed2ddca",
+      "objects": {
+        "SixthBranchInitial": "41ca914e4c4501502a8f5de1f01a2ebe6aa053e2c902e39ffaa5bb79257ede2f",
+        "SixthBranchPencil": "6abea19e5d1050408378a790e961eb92bf10b8dea1e5676b4fe6041c34cf30d1",
+        "SixthBranchSeriesContext": "48165a95cc0a24d111731dbe7b863c3a37698c2557f8988ea09486863e010867"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "SixthBranchInitial",
+        "SixthBranchPencil",
+        "SixthBranchSeriesContext"
+      ]
     }
   },
   "audits": {
@@ -25334,6 +25492,16 @@
         "SixthBranchConvolution": 40,
         "SixthBranchFrontFactors": 25,
         "SixthBranchExpressions": 98
+      }
+    },
+    "SixthSeriesContextAudit3365d716f1b9": {
+      "exit": 0,
+      "log": "379422cdb8d1ed15c17b658774c97d6f73fa21fdb33df787aac6f273c294ba6f",
+      "source": "b3d9c56f39021124c1a15d7677b42eaa209b4b77569e33d663c4cfa66f19cccd",
+      "counts": {
+        "SixthBranchInitial": 18,
+        "SixthBranchPencil": 8,
+        "SixthBranchSeriesContext": 3
       }
     }
   },
@@ -26913,7 +27081,7 @@
       "verbose": false
     }
   },
-  "declarations": 91845,
+  "declarations": 91874,
   "input019": {
     "archive": "cca8df5b76532e71f2e042c1260a9d079fba1942805f36d10daa663f7c41a425",
     "original": "3d9d76f0c22854efd9f13b9361a724bb47fc8b5ae032acf3f13b9f7ec8c1accb",
