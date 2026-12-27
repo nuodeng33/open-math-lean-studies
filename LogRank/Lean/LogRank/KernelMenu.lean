@@ -62,6 +62,29 @@ theorem thin_kernel (hg : 0 < g) (c : Fin r → Y)
 def kernelCost (r g k d p : ℕ) :=
   (kernelPower r g k * (r * (2*d)) + 1)^p
 
+omit [Fintype X] [Fintype Y] [Fintype Z] in
+theorem menu_of_net {D : ℕ} (hg : 0 < g) (c : Fin r → Y)
+    (hc : Submodule.span ℝ (Set.range ((bitMatrix f).col ∘ c)) =
+      Submodule.span ℝ (Set.range (bitMatrix f).col))
+    (A : Z → Matrix (Fin r) J ℝ)
+    (hr : ∀ z, r ≤ g*(A z).rank)
+    (S : Finset X) (hh : ∀ y ∈ S, ∃ z, (A z)ᵀ *ᵥ rowCode f c y = 0)
+    (hn : ∃ U : Finset Z, U.card ≤ D ∧
+      ∀ y, (∃ z, (A z)ᵀ *ᵥ rowCode f c y = 0) →
+        ∃ z ∈ U, ∃ w : Fin r → ℝ, (A z)ᵀ *ᵥ w = 0 ∧
+          ∀ i, |rowCode f c y i - w i| < rankRadius r g) :
+    Library (Thin f (retain (2*g) r)) S D := by
+  classical
+  obtain ⟨U,hU,h⟩ := hn
+  let V (z : Z) := S.filter fun y => ∃ w : Fin r → ℝ, (A z)ᵀ *ᵥ w = 0 ∧
+    ∀ i, |rowCode f c y i - w i| < rankRadius r g
+  refine ⟨U.image V,card_image_le.trans hU,?_,fun y hy => ?_⟩
+  · intro T hT
+    obtain ⟨z,_,rfl⟩ := mem_image.mp hT
+    exact thin_kernel hg c hc _ (hr z) _ fun y hy => (mem_filter.mp hy).2
+  obtain ⟨z,hz,hw⟩ := h y (hh y hy)
+  exact ⟨V z,mem_image_of_mem _ hz,mem_filter.mpr ⟨hy,hw⟩⟩
+
 omit [Fintype Y] in
 theorem kernel_menu (hg : 0 < g) (c : Fin r → Y)
     (hc : Submodule.span ℝ (Set.range ((bitMatrix f).col ∘ c)) =
@@ -77,13 +100,6 @@ theorem kernel_menu (hg : 0 < g) (c : Fin r → Y)
     (rowCode_energy _ _) (rankRadius_pos r g) (kernel_precision r g k)
     (by rw [Fintype.card_fin]; exact hk)
   rw [Fintype.card_fin] at hU
-  let V (z : Z) := S.filter fun y => ∃ w : Fin r → ℝ, (dictionary B (x z))ᵀ *ᵥ w = 0 ∧
-    ∀ i, |rowCode f c y i - w i| < rankRadius r g
-  refine ⟨U.image V,card_image_le.trans hU,?_,fun y hy => ?_⟩
-  · intro T hT
-    obtain ⟨z,_,rfl⟩ := mem_image.mp hT
-    exact thin_kernel hg c hc _ (hr z) _ fun y hy => (mem_filter.mp hy).2
-  obtain ⟨z,hz,hw⟩ := h y (hh y hy)
-  exact ⟨V z,mem_image_of_mem _ hz,mem_filter.mpr ⟨hy,hw⟩⟩
+  exact menu_of_net hg c hc (fun z => dictionary B (x z)) hr S hh ⟨U,hU,h⟩
 
 end LogRank

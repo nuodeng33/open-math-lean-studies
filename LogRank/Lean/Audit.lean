@@ -113,6 +113,15 @@ open Lean
 #print axioms LogRank.Exceptional.outside_of_stable
 #print axioms LogRank.Exceptional.pad_thin
 #print axioms LogRank.Exceptional.claim_iff_exceptional
+#print axioms LogRank.ProductGrowth.maximal_pencil
+#print axioms LogRank.ProductGrowth.short_saturation
+#print axioms LogRank.ProductGrowth.all_orders
+#print axioms LogRank.power_kernel_menu
+#print axioms LogRank.measured_menu
+#print axioms LogRank.projection_menu
+#print axioms LogRank.Stable.projected_expansion
+#print axioms LogRank.Expanding.mixed
+#print axioms LogRank.not_claim_iff_joint
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -546,7 +555,39 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Exceptional.Locked.outside,
     ``LogRank.Exceptional.Locked.transfer,
     ``LogRank.claim_iff_real_menu,
-    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.ProductGrowth.maximal_pencil, [
+    ``LogRank.ProductGrowth.independent_perturb]),
+  (``LogRank.ProductGrowth.short_saturation, [
+    ``LogRank.ProductGrowth.maximal_pencil,
+    ``LogRank.ProductGrowth.Minimal.steps,
+    ``LogRank.ProductGrowth.same_powers]),
+  (``LogRank.ProductGrowth.all_orders, [
+    ``LogRank.ProductGrowth.short_saturation,
+    ``LogRank.ProductGrowth.power_size]),
+  (``LogRank.power_kernel_menu, [
+    ``LogRank.Ridge.kerScore_expression,
+    ``LogRank.net_of_rank,
+    ``LogRank.rank_round_fraction]),
+  (``LogRank.measured_menu, [
+    ``LogRank.Measurement.equations_rank,
+    ``LogRank.power_kernel_menu]),
+  (``LogRank.projection_menu, [
+    ``LogRank.ProductGrowth.all_orders,
+    ``LogRank.measured_menu,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Stable.projected_expansion, [
+    ``LogRank.ProductGrowth.all_orders,
+    ``LogRank.measured_menu,
+    ``LogRank.Exceptional.locked_of_stable]),
+  (``LogRank.Expanding.mixed, [
+    ``LogRank.filtered_prod]),
+  (``LogRank.not_claim_iff_joint, [
+    ``LogRank.Stable.projected_expansion,
+    ``LogRank.Exceptional.Locked.outside,
+    ``LogRank.claim_iff_product_choice,
+    ``LogRank.ProductGrowth.maximal_pencil,
+    ``LogRank.claim_iff_real_menu])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

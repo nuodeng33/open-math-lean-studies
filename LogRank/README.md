@@ -192,6 +192,30 @@ for **all** nonzero encoded $U\subseteq V$ with $U\cap B=0$. The space $B$ may d
 
 **Equivalent target.** [claim_iff_exceptional](Lean/LogRank/ExceptionalExact.lean) asks for uniform natural $A,p$. Put $h=(A+3)H(r)^{p+1}$. For each table with $r\ge64h^2$, it must be possible to choose a side and retain at least a $2^{-h}$ fraction of it, **still of rank $r$**, on which some encoded $P$ containing $1$ violates Outside. Explicitly, for each proposed exceptional space, an offending disjoint block may be chosen afresh. The reverse implication uses the strip bound, and handles smaller ranks by the elementary protocol. For the forward implication, [pad_thin](Lean/LogRank/ExceptionalPad.lean) augments a large half-rank strip by an information set for the missing directions. Those directions are then closed under multiplication by the columns, so constant controls already suffice. Existence of such restrictions and witnesses on all tables has not been proved.
 
+## Simultaneous growth on the two sides
+
+[not_claim_iff_joint](Lean/LogRank/JointGrowth.lean) keeps the same table for both orientations. The conjecture fails if and only if for every pair of natural numbers $A,p$ there are a nonempty finite Boolean table of rank $r\ge2$ and an integer $h$ with
+$$
+ h\ge \max(H(r), A H(r)^p),\qquad h^8\le r,
+$$
+having **all** the following properties on both sides.
+
+1. Every subspace $U\subseteq V$ of dimension at least $1+\lceil r/h\rceil$ satisfies $\dim(US)>h\dim S$ for every nonzero space $S$ in the span of the degree-at-most-$h$ row features. These are arbitrary real subspaces. Neither needs a basis of labels.
+2. No restriction at density $2^{-h}$ or greater retaining rank $r$ admits a control space violating Outside at $h$.
+3. Neither the parameterized deficit test nor the small-product test in [ProductChoice](Lean/LogRank/RelationCriterion.lean) succeeds at budget $h$.
+
+The first property implies strict [mixed growth](Lean/LogRank/MixedProducts.lean). For a nonempty list of allowed spaces $U_i$ and a nonzero starting space $S$ in degree at most $d$, if $d+t\le h+1$ then
+$$
+ \dim(U_1\cdots U_t S)>h^t\dim S .
+$$
+Each factor is freely chosen and repetitions are allowed. The last multiplication only needs its input to be in degree at most $h$. The reverse direction of the equivalence already follows from item 3. The extra restrictions in items 1 and 2 are obtained in the forward direction by passing to one stable table.
+
+**Why projection works.** If $S\ne0$, $\dim(US)\le K\dim S$ with $K\ge1$ and $\dim(US)<2^n$, then [short_saturation](Lean/LogRank/Saturation.lean) selects $0\ne T\subseteq S$ and $W\subseteq U$ of dimension at most $Kn$ with $W^jT=U^jT$ simultaneously for every $j\ge0$. A [maximal-rank pencil](Lean/LogRank/MaxPencil.lean) controls the remaining dimension after each new direction. Multiplication by one nonzero element of $T$ gives a bound of $(j+1)^{Kn}\dim S$ on the dimension of the $j$th power of $U$ on its support.
+
+[ProjectedExpansion.lean](Lean/LogRank/ProjectedExpansion.lean) applies saturation after adjoining constants. The [measurement equations](Lean/LogRank/MeasuredEquations.lean) fix ratios of real linear measurements and have a separate case for the all-zero profile. [HilbertKernel.lean](Lean/LogRank/HilbertKernel.lean) charges the score rank to the actual power dimension. For $H(r)\le h$, $1\le g\le h$, $U\subseteq V$, $\dim U\ge1+\lceil r/g\rceil$, $0<\dim S\le2^{h^2}$ and $\dim(US)\le h\dim S$, some nonzero member of $S$ has a support with zero fixed-menu error at dimension $r-\lceil r/(2g)\rceil$ and budget $2^{256h^5+h}$. Turning this into a large strip requires control on the size of the support. A stable table of feature degree $h$ and exponent at least $518h^6$ supplies that control for seeds in those features.
+
+This places joint restrictions on a hypothetical counterexample. It does not determine whether such tables exist at unbounded scales.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.

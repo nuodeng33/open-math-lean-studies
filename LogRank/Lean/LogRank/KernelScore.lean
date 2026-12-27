@@ -133,13 +133,14 @@ theorem kerScore_scale (B : Z → Matrix I J ℝ) (u : T → I → ℝ)
 
 variable {ι : Type} [Fintype ι] {d : ℕ}
 
-omit [Fintype T] in
-/-- The degree uses the ambient dimension, independently of the number
-of equations. The determinant denominator is common to all targets. -/
-theorem kerScore_rank (B : Matrix I J (MvPolynomial ι ℝ)) (x : Z → ι → ℝ)
+omit [Fintype T] [Fintype Z] [Fintype ι] in
+/-- There is a single scaling per parameter setting, independent
+of the target. No rank assumption is made on the equations. -/
+theorem kerScore_expression (B : Matrix I J (MvPolynomial ι ℝ)) (x : Z → ι → ℝ)
     (u : T → I → ℝ) (R : ℝ) (m : ℕ) (hd : ∀ i j, (B i j).totalDegree ≤ d) :
-    (Matrix.of fun z y => kerScore (dictionary B (x z)) (u y) R m).rank ≤
-      (m*(Fintype.card I*(2*d))+1)^Fintype.card ι := by
+    ∃ (c : Z → ℝ) (L : T → MvPolynomial ι ℝ),
+      (∀ y, (L y).totalDegree ≤ m*(Fintype.card I*(2*d))) ∧
+      ∀ z y, kerScore (dictionary B (x z)) (u y) R m = c z * eval (x z) (L y) := by
   let D := (gram B).det
   let P (y : T) := C (2 - (u y ⬝ᵥ u y)/R) * D - numerator B (u y) R
   have hp (y : T) : (P y).totalDegree ≤ Fintype.card I * (2*d) := by
@@ -152,20 +153,28 @@ theorem kerScore_rank (B : Matrix I J (MvPolynomial ι ℝ)) (x : Z → ι → �
         (by rw [totalDegree_C,zero_add]; exact numerator_degree _ _ _ hd)
     exact (totalDegree_mul _ _).trans
       (by rw [totalDegree_C,zero_add]; exact degree_det _ (gram_degree _ hd))
-  apply Scores.rank_evaluation _ x
-    (fun z => (gram (dictionary B (x z))).det⁻¹ ^ m) (fun y => (P y)^m)
-  · intro y i
-    exact (degreeOf_le_totalDegree _ _).trans
-      ((totalDegree_pow _ _).trans (Nat.mul_le_mul_left _ (hp y)))
+  refine ⟨fun z => (gram (dictionary B (x z))).det⁻¹ ^ m,fun y => (P y)^m,
+    fun y => (totalDegree_pow _ _).trans (Nat.mul_le_mul_left _ (hp y)),?_⟩
   intro z y
   have hh : (gram (dictionary B (x z))).det⁻¹ * eval (x z) D = 1 := by
     unfold D
     rw [RingHom.map_det,eval_gram]
     exact inv_mul_cancel₀ (gram_pos _).ne'
-  rw [Matrix.of_apply,kerScore,gapLoss,map_pow,← mul_pow]
+  rw [kerScore,gapLoss,map_pow,← mul_pow]
   congr 1
   unfold P
   rw [map_sub,map_mul,MvPolynomial.eval_C,mul_sub,eval_numerator,mul_left_comm,hh]
   ring
+
+omit [Fintype T] in
+/-- The degree uses the ambient dimension, independently of the number
+of equations. The determinant denominator is common to all targets. -/
+theorem kerScore_rank (B : Matrix I J (MvPolynomial ι ℝ)) (x : Z → ι → ℝ)
+    (u : T → I → ℝ) (R : ℝ) (m : ℕ) (hd : ∀ i j, (B i j).totalDegree ≤ d) :
+    (Matrix.of fun z y => kerScore (dictionary B (x z)) (u y) R m).rank ≤
+      (m*(Fintype.card I*(2*d))+1)^Fintype.card ι := by
+  obtain ⟨c,L,hp,he⟩ := kerScore_expression B x u R m hd
+  exact Scores.rank_evaluation _ x c L (fun y i =>
+    (degreeOf_le_totalDegree _ i).trans (hp y)) he
 
 end LogRank.Ridge

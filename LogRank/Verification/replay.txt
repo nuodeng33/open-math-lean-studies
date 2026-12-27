@@ -1,4 +1,4 @@
-2026-12-27T13:56:52+00:00 Compiling --trust=0 -j1 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false
+2026-12-27T14:24:57+00:00 Compiling --trust=0 -j1 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false
 Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
 mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
 plausible a8bf4891aaf66ddc65658bd750547a9bf92d24e9
@@ -9,149 +9,159 @@ aesop ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2
 Qq 18f91fdfbd847b5caa9f53cab0431d61a070bb7e
 batteries 18769424d1fbdc9c879be31a1c59d2f3aa5622b1
 Cli 34f029c3662d55f9d83b8231c636030769aaa555
-[1/142] LogRank.Basic 90e7acb1afc851f1972dd9403efa1b7610259167b287c94effa53af2e4ad2de4
-[2/142] LogRank.Protocol 7e8556af7093c7b8a6ad7e39499deadd3c3e66d2c3b3c7b2cc0119e143f6cf37
-[3/142] LogRank.Messages a8916cba6bd39420326d22c770bb7b95c86235da7fed3d9834c92861040b7067
-[4/142] LogRank.RowCodes ed9734b25ecea4da2ebf9d7b7c3ac56910fde4485f9e3061fd074407390cfadc
-[5/142] LogRank.RowCodesReduced c2245302df77c54deb296466827377392c70a82821eee8aa23c249b54da451a3
-[6/142] LogRank.Features 43b728ed9a5c2b6b3aec1dfe6237c7194c8778bfc90706c0e26530da57c766b7
-[7/142] LogRank.FeaturesSeparation a31b1e031b25bd52b988b9b4f3f32ce2b5f08f1a81c12b1147e13fb47b9b21b2
-[8/142] LogRank.FeaturesSquarefree 1d66781ae6aa6c6b2ae2e4973457e97c1dfcd0d4a6a4d64578578008cdf9727d
-[9/142] LogRank.Extraction 66d343c963b2235b56a2a294ff695c031e45f68dee699a5bf5a34bdc5318c885
-[10/142] LogRank.RankDrop a9d003083f97df0d9c0a27a7e85c737cefdd73517028d1c53336de6f0ff5a911
-[11/142] LogRank.Exposure b016a70756d26782dc9419251383b743036d74698014d1bb7f749db3c5793700
-[12/142] LogRank.FeaturesExposure e76fdf5e0808bc09e546287feb8dd07e5491f666fd0d4b9f58669dd381abdefe
-[13/142] PolygonXC.Basic a1683c602e9edb288e76106b71351beda16d2c6659e648ebb1e06917033a0d32
-[14/142] LogRank.Width 76fdcb9becdc8b8339e087046b57a70a4a33c2b8816eb6e35929bc8fea646054
-[15/142] LogRank.Growth 3555eb84f465d5e9ada4559f920e57210eec8db49c11e04450cb747d8e35a44f
-[16/142] LogRank.Halving d311f71baf832346b01bc80926f18f03e598271e6f47d4e86f3df0e284fa6172
-[17/142] StructureCompetition.Basic 5d0abfccfe525bd4b71f803a1290c63ebabdfedfc89e3aeb92d8ce13fe36bd45
-[18/142] StructureCompetition.MenuError a3c8fc7388612d906ace0689cbd32d18a5903388c0cc4bf48c40a7949dd7a4ff
-[19/142] StructureCompetition.FiniteCover 4a3578ec3eef06393d98019de752792ad0c710966ad0f30ef9d6270972a10960
-[20/142] LogRank.Menu 629b8c68e0720b4cecf675443e0b768512f5de43f55b15aa0aa4a9d856142607
-[21/142] LogRank.MenuStable b5e130ffef1d26a4663b963cda8a11dc56b318f9e842c66fd949bb513f401e62
-[22/142] LogRank.Criteria b04dbbb669de0efa8dbf992b4865dba115e1ef7894a3a8ba5f34d5802d0e478d
-[23/142] LogRank.Strips c8d7b4c3ce0fc435a9e431e1b1a6842f4a4545ca32708143a7000ab8d18aca90
-[24/142] LogRank.RankDropBalanced 829e50d62a1686220a237f47a3517a940685329b885950554a18433c3089577f
-[25/142] LogRank.LargeBlock 3520b420fdde0e7aaf43ccf613c754a621d89b33b21a22b28e4380430ad9cd93
-[26/142] LogRank.LargeBlockLibrary 4a88bb15cafbcda163d033da44aeebcbddacb89a14431c712f081f9cc5b5e5aa
-[27/142] LogRank.Patch a4d499a0f634d54ecc5246f5d2d113933512aefda411a6f208009003b24aa582
-[28/142] LogRank.StripLibrary 6c939815aa9f6ccbbfcdf7be1b6490c50be47fef286e333a72dd3ecf6519f90a
-[29/142] LogRank.Recursion 4885220fe96a3bd68008a25d1891b120c65a2adf3a0f02e3db9567b77a92e980
-[30/142] LogRank.CriterionHalf 8e1e7667e595c2525fbb74dd4c82b4d116cbadd2a8868a9f74a2f65bf992925e
-[31/142] LogRank.Masks 2827ae2e99972fcfda43e17bccd4c776dc12655db1a042cc5c7138093d26caba
-[32/142] LogRank.Stable a19ea20fd3f22b78e074cec393c94bf33453ea7a8f1e49e2bf5d1d0bdb269539
-[33/142] LogRank.StableSelection 6dbaa18b442f176d6ef4b0c60e9761884a0021d97b3d3c1560c5814bc5f28f59
-[34/142] LogRank.StableSupport 6ba4c0ce7aca9c33a15dfd95c073bbce1f8e939b3c707a728252a2217965d68f
-[35/142] LogRank.StableTiles d1d3f656747580d4855e3b5975e79f0c9cd8158688f956da27d8fb32632bc127
-[36/142] LogRank.StableCriterion 0fa75ad5f68ab7d711b9b5d80b6e6a05c93ee91c69e63a6d8f9f67a988bf81a8
-[37/142] LogRank.StableDrop 2c47027a43124f5cbc2398bcac80ee07cebba63509f0ac8f67c71265fb8aa4f7
-[38/142] LogRank.StripLibraryIndex ddeb826ee9dcc30bfb808e5989539e649668ecafcb7fe8a354fa96e4942b1938
-[39/142] LogRank.TwinMinor 18100c105ba5c34c77d036448153b983efc0ee7af76abef56252d97ac7b2f4a5
-[40/142] LogRank.Energy c4c7623c6af64041b24b4fd8914a9dd097a2a92b652ab7b172bcdd6058827213
-[41/142] LogRank.CubeEnergy 0b19050cf994af9478cd2577998acc691e6a043143aca6c1ceb12cb23d6f84aa
-[42/142] LogRank.CubeSlices aa0378579a37e08197312de78824c3d9495cbe3593e763ebf2a3221b0026589c
-[43/142] LogRank.CubeDensity 4859d5ccbc93ce08f6ba800a6846a1e77ecea8d381cb07982773043038c4d2cb
-[44/142] LogRank.TwinMinorExtend c6f0dd74af6f2a6840b122cf9a8f1b910848046e2cf9d6227a4108a0d03352f4
-[45/142] LogRank.TwinMinorSpan a95adc01dd13dc15a6862c9919d0f61a67061dc7fece805a3c4b2ec00730fe1b
-[46/142] LogRank.TwinMinorCost 46ec77738075018e9054341f5a4c8470b76cd1fb0edcb2aa0ce869f7a59d626f
-[47/142] LogRank.TwinMinorStrips 7f5ad39c7c3509677f4df346dcc7eeecbfdafe0f8fc83c5bec3cce0e0fc9e062
-[48/142] LogRank.Tradeoff bd10f445070efd66a9724ca4421314033d0bc1bf45b1cf9667d3707e3e44c147
-[49/142] LogRank.TwinMinorHalf 5d125e14c8d01b600a2a9a8e68036b771bddb2fb0834fbf065af626e890d257c
-[50/142] LogRank.TileMass 219387793ea07d88b8c9a15f451121c85bcc4a456a883801c7aea40e309900fe
-[51/142] LogRank.PatchPower cf54e413cefc99837b5a5a740c30b291826896f969a8c9d6381da4380b1f592d
-[52/142] LogRank.RealMenuDet 739d0d31a193551c7022da7db5dbd255bbe6d9461d7eac72d9719e5801b4cb8b
-[53/142] LogRank.Splice 132132b6f3e80b265fdb112c2852e6186fe5186c68b0e4b9e6ac947bb540198c
-[54/142] LogRank.RealMenuRows 63edea3124935d3f539048bd6d782699aa7dc8c7479072a5b7b3fb28bc26104e
-[55/142] LogRank.RealMenu dc296a9c0967e2c5709a22bf52b7e159711faf62d61da8351a5e1e3ea3270faa
-[56/142] LogRank.RealMenuApprox 9f2c07129942b2f0251be8de1cdb1237e4f9afb2ef6fb334f6ffa48cdf0b2375
-[57/142] LogRank.RealMenuCriterion 2c3f3df0c4b8fbb80ab59b5c5f2a64b8603d76787da0d57eb8cd36bb0f3326f8
-[58/142] LogRank.RealMenuFree d64d9e24e2108f291b81305cf4e9556b2b1c9da5297182edc2df6971fd23853e
-[59/142] LogRank.Round 2e3fd8f5e57c992a83342fe0c6a7848e6991e9a715bfccb60da2ba91af738a00
-[60/142] LogRank.Quarter ef65fd3145b8df1a424d19ae5f82ab31683eb4e4e7d89aab3413878065fa1824
-[61/142] LogRank.LinearThreshold 479a33edb1a24572ff40b3138203bbfee67f4083d15d6f6384f9607a3aabdddd
-[62/142] LogRank.Hadamard e2e296b631a75e5f787efab914f20a8dcc5fa5b3cfb737facb632bf86f459069
-[63/142] LogRank.SparseRows c15597365ee3f322057cb7a9ab19fccfd11fceb269752ebf63d7e2e09d771b87
-[64/142] LogRank.SparseBuckets 1e71ef539815c58cba024b8f485b8d5d6dee977254ca514622c93b42aca13823
-[65/142] LogRank.SparseRank 969cc0556061ad23b9c2d135a4fb4e003f0ee4da70d02a1b62a2ce81f6f105d8
-[66/142] LogRank.SparseEdit e1009df56f93c7a0eaed7be1df483e88d94bb8994bf9c2dd55772a649feb1669
-[67/142] LogRank.SparseDirection 77e22cdae12aaba72075f490b784cb0377483499abe0f1f1d60bb517e891754f
-[68/142] LogRank.SparseStable 35b8a7efe20b4c0eeae9d2f27d9e3f312b0f56b77046083065edf435d96aec0c
-[69/142] LogRank.LinearApprox a9274f88baa5c77809ee60da7a97fd2e1fdcc2e8b0648f30a38dc691b264d5e5
-[70/142] LogRank.SparseCriterion bcc3491032eeca1f6428213c9d294379a024d55fde611c7521e3b5b382c54ee5
-[71/142] LogRank.TubeBucketsBase 5df923aee4cf3bac7af0067743420666180d13202362b98ed8ff9e5814fe5e1c
-[72/142] LogRank.TubeBuckets d58a2f99d6a11493a094cb1972bbdd037ef949c22399247f5665cf3b45906333
-[73/142] LogRank.TubeRank 55e950af95a94a7dee3b0a14584324890788a84889504adecc2ab62202d1a378
-[74/142] LogRank.EnergyBasisProjection 8c1eca0aa61d2150e6fa5f5fc8fa6eef2a6c2cc14f995a725a88d489ee56fb8d
-[75/142] LogRank.EnergyBasisGreedy 2775527dea7d8384a5db334cfe7ff9678ff43b54e4e3d3e20ea768afdc5fe64e
-[76/142] LogRank.EnergyBasis 51a8adaf4628a8cba6c1d449a406d5ff9259c7b121700915e98b7a8be9b15fba
-[77/142] LogRank.Tubes 7bfc41b371203343b1956248fd6c5edd056c9df542b4e66d900e46aaaa491279
-[78/142] LogRank.BasisApprox 1be3028028f2b601e8e5b21667bf838060fc355aecfc4fe3c58e6cf935795b9d
-[79/142] LogRank.LocalApprox 54cf2c8d0b274bbddbccd671764cedd8ee79d422db59e246e66a4a24c568f201
-[80/142] LogRank.TubeCriterion 3e2264c1c986de980023c0c96a895ef54e47abf58a7df496a55a69308131c072
-[81/142] LogRank.Clipped bd5fc299986977564515e48a110269a15ccbe78c70e0001ebc85b608e1b1c147
-[82/142] LogRank.GreedyRate 9f9771324337bc97c9bca74c3f81cb8a22b2ed98b427be1f02d014b2df6902f4
-[83/142] LogRank.GreedyBasis 50d7b0ec2dd9fdd478bdfe6cac0ad5f63ab3aa051d728909a7629daa00965e42
-[84/142] LogRank.GreedyClean 3d87b99ef5986c6d4c96e2a21924ae5df0e100bb108d56fbd6143c2a1b43bcea
-[85/142] LogRank.GreedyDirection a06b3df2f8fb3f5e14c12f2d7e3822c918f108bc4ff63949bd639de103fc5876
-[86/142] LogRank.GreedyRigidity 1ce7cc8f8d8baf364fc494644352c2609a2b29ec953ef18c832ff18f366df4f7
-[87/142] LogRank.GreedyProtocol 5115b677cb5004261c3851be689750e87f3e71fedbca9bdef62678dc293617ec
-[88/142] LogRank.ZeroWeight 59d28c39746391e12349160cda0b865f0631e43a998c484784436c160519af83
-[89/142] LogRank.ZeroUniform 4b6434a233dc06857d5bb9030aa2de5ca7b56307b53d8f02e6b4e8f155558686
-[90/142] LogRank.ZeroProtocol 1ee66105d9498ff8f5edec697e144542bbd3392c63a54210fb62466ba12c0471
-[91/142] LogRank.RidgeGram 71872c5f1c5b4bd4c530faefbabad11e29c9bf58c50559549622a2c82ea1b765
-[92/142] LogRank.RidgeScore 7efcd6cfaf511f3493df8c93800b3aea6bb8aa55552b4e34e56904e925dc69b5
-[93/142] LogRank.ScoreSpan 6ee7606c08d36e4bda6813a873f5376ab998cd47d521c67e609b83977d90d62e
-[94/142] LogRank.ScoreBatch c4ef9d8a565f7b47dbc1429420ecb816389a7d1b3e1cf9b04b8ccd0f8950ae85
-[95/142] LogRank.ScorePolynomial 261bdaa4d22d5e7962f455e4094048f592d356cddbaa34ba103348aad19f5b4b
-[96/142] LogRank.RidgePolynomial 18f0e9cf72cdd0c928ef66af95f8d28c65198617afb937ea72162cac51227bc2
-[97/142] LogRank.RidgeBatch d7530296e60b219b712d31f30dac74e83be148c4f1040a3e1a3609d03bbd0f4b
-[98/142] LogRank.BatchBasis 3adbc72ff51c0ea578262ce7c91147c986bd4fd83c58fe9d139dde67f17daa30
-[99/142] LogRank.BatchCriterion c2b5b7924b00f4f5574f376532e931e6b7e4cc2bf521e6ca0c1ed8626a8e7bdd
-[100/142] LogRank.BatchMenu 7918cc212babfbf78a3196a4626800723fed2c5095b182bc446be0f25183c242
-[101/142] LogRank.SampleFreeze bd60c61fe9f3764a91f08541fb1c4da6cdb0b4cbd71957468740cb3237f1e39c
-[102/142] LogRank.SampleSections 8594a5ebf2814f6483944785488c01c3d4932bf2138910eb6178ff74d3e00f19
-[103/142] LogRank.SampleRank e200f58f4633c0edda6f6b8aa836bad52e8691dc1eb24a4975869a5454e0fd7b
-[104/142] LogRank.SampleMask f981ce65da5c7282dcaaff6a3320de7eac4442564d93a5e0ea9ee8e5e76dcd0f
-[105/142] LogRank.SampleDescription 687f460d8150e9fcea67740699e432e7fc19b94e6c51dbe15ad76867cbbf2582
-[106/142] LogRank.SampleEncode 2ce2e55e0eff49fa241ef933985435bd0b30a1e9d2627b83ae81fecb7d6e6da1
-[107/142] LogRank.SampleFrequent 15847c48e707023d04eb713cc7d50ab41ef9e3707bcd6edf135a6ae82cb9824a
-[108/142] LogRank.SampleCost 684473acc939ad2aebf92f501520fafc22647e65677d2f52d0aeaf1cc3f07b57
-[109/142] LogRank.SampleHost 31deb445406ad427dbf87b48459843ab45be55bca20c0b0bea9b50c3e23307b1
-[110/142] LogRank.SquareCriterion 70585ba0e2cfb391cba7348dbd1d7a99c1eb419908d8afebca6133a04b7071b7
-[111/142] LogRank.SquareToggle 5be5d1f84eafa8e74acc941f9f7bfcb8c4a75ce243f257f42c36d85c1064e4db
-[112/142] LogRank.SquareExact 486ea943148edbbafe1318003b4ffc4f8b2f20d1e150f799bf181dc7d1510175
-[113/142] LogRank.CapStep 654d91879ffa38830ef646d09b32f0d6d5d914460243de3c133c3476cd842d50
-[114/142] LogRank.CapRefine 9ef8151f3a8cc2487ca6a754f29fd1e0eb6ea3a20b6a6b081904f7b4dfddd7fd
-[115/142] LogRank.CapExtract 28158f742dc03a30fa4939fe047144b1cde4abb02ec79a0b5fa778fc433c1132
-[116/142] LogRank.ProductGrowth 11aa7a55777f6c9040064e75eea01ea40dec5c0ff06c6c06eeaf1d767648ed29
-[117/142] LogRank.ProductMoment 688c582173400a234954fc809912a29e6da913f844fda370c35c4904aed2b88d
-[118/142] LogRank.ProductMenu 20bc73ee4579813c19d0b86c9d8593d5dd6a6e174cf0de312ebff589e70d5e43
-[119/142] LogRank.ProductCriterion 838152b91f9c945f0b567994c54d5c5a796de67292282ed1d38e56f943505421
-[120/142] LogRank.RelationSpace 23699ccdd3abfc43837889245d8e6cb935749e9ba979e17f9727b4bd433bda5d
-[121/142] LogRank.KernelScore 63d5c24158ddf25e6cdf8579fbfcbbaf8fd186fb7922c4f309738975ec177e48
-[122/142] LogRank.KernelNet 0e3ac620970326238df233cec26563740a3022349d5a43b5c2040cdc366ac42d
-[123/142] LogRank.FractionalRound d756aacd75bb11e26fc660fbad58706bb1c0e8bc193b86d368fed03abbc8a8ab
-[124/142] LogRank.KernelMenu 5141de6de0616eea3427e3e5362ad485f5c2d1d5819c088568fe96806a8c8411
-[125/142] LogRank.KernelBudget 59fcb2bb134d6968768efd464f31995a9af2d3783d8da832435c08eaccbd05d2
-[126/142] LogRank.RelationPencil 154a2379b62e1a0fb8405982fb29e7fee75318b9906084fc1d5d7000079bace7
-[127/142] LogRank.RelationMenu 9638e03bb999d57055742baa438f55cb9b5a9ca6aae1bc2c8a68d23512dd22d7
-[128/142] LogRank.RelationStable 135d42ed1d61798aeffc5ba74d268d2e968cafda8bf77444739e597fe5803270
-[129/142] LogRank.RelationSeed d113f1d2bbca01e69f534bed5b23d74879bf6f943fcc5aa7d00ff4705f3f54d2
-[130/142] LogRank.RelationCriterion 9ae716f1b9a680b6bf20ae018564d8f34fb92dd3e9c0a17ea06892815962d8e6
-[131/142] LogRank.SpaceCalculus cd454ed243cd8b06b1d9e35e429d027cc84534bdcc7a35a947226dea549a3e41
-[132/142] LogRank.ExceptionalSpace 91d2d56b97c2ebbd59ad6ff9acb055db98a6749ba0fedc3285624e2c5f2e5291
-[133/142] LogRank.ExceptionalCount e40ac7c3c6fb7f20612ee799274d74de306800955304d3d3910c0e5bf3400c0b
-[134/142] LogRank.EncodedGrowth 8f78f95cce1a00dc2fb8874a6525259334cac96cea65d8d31e67d96aff5e587c
-[135/142] LogRank.ThickRestriction 330c9755844a319d8689ca68b518654049aec3ea9467b0635cd53c99a6045fd7
-[136/142] LogRank.UniformExpansion de3d79be70ce4d05589d543b3c958359ceba5cf5193adcf46180689ff212a73d
-[137/142] LogRank.SlowPower d86d853b523d01d2e9bceb55c50572be44474c24121b8ec41f101d5e8a8b6228
-[138/142] LogRank.ProductIncrement 521a6a53a450d80fa29f336de0a7aeee7ed45dc2675a584e3f592a546bf53a83
-[139/142] LogRank.ExceptionalCriterion d00740f23305dc03a69a122c1d42091819f2fedd1c5d97a44c48e695c1b3a3bf
-[140/142] LogRank.ExceptionalPad 7ce1680ab0cf2e73991ff8815e43645731c464af8a5a0be1efe0fa41eb77606c
-[141/142] LogRank.ExceptionalExact 6b433a661d3a15f13877bcbc8357d069e8788d1f05470e0b6e230a24d874f510
-[142/142] LogRank 25035bd73f493273898a31ae8ce3ff2b864704469a37db89e75127e0022c6490
-2026-12-27T13:59:03+00:00 Checking declarations and dependencies
+[1/152] LogRank.Basic 90e7acb1afc851f1972dd9403efa1b7610259167b287c94effa53af2e4ad2de4
+[2/152] LogRank.Protocol 7e8556af7093c7b8a6ad7e39499deadd3c3e66d2c3b3c7b2cc0119e143f6cf37
+[3/152] LogRank.Messages a8916cba6bd39420326d22c770bb7b95c86235da7fed3d9834c92861040b7067
+[4/152] LogRank.RowCodes ed9734b25ecea4da2ebf9d7b7c3ac56910fde4485f9e3061fd074407390cfadc
+[5/152] LogRank.RowCodesReduced c2245302df77c54deb296466827377392c70a82821eee8aa23c249b54da451a3
+[6/152] LogRank.Features 43b728ed9a5c2b6b3aec1dfe6237c7194c8778bfc90706c0e26530da57c766b7
+[7/152] LogRank.FeaturesSeparation a31b1e031b25bd52b988b9b4f3f32ce2b5f08f1a81c12b1147e13fb47b9b21b2
+[8/152] LogRank.FeaturesSquarefree 1d66781ae6aa6c6b2ae2e4973457e97c1dfcd0d4a6a4d64578578008cdf9727d
+[9/152] LogRank.Extraction 66d343c963b2235b56a2a294ff695c031e45f68dee699a5bf5a34bdc5318c885
+[10/152] LogRank.RankDrop a9d003083f97df0d9c0a27a7e85c737cefdd73517028d1c53336de6f0ff5a911
+[11/152] LogRank.Exposure b016a70756d26782dc9419251383b743036d74698014d1bb7f749db3c5793700
+[12/152] LogRank.FeaturesExposure e76fdf5e0808bc09e546287feb8dd07e5491f666fd0d4b9f58669dd381abdefe
+[13/152] PolygonXC.Basic a1683c602e9edb288e76106b71351beda16d2c6659e648ebb1e06917033a0d32
+[14/152] LogRank.Width 76fdcb9becdc8b8339e087046b57a70a4a33c2b8816eb6e35929bc8fea646054
+[15/152] LogRank.Growth 3555eb84f465d5e9ada4559f920e57210eec8db49c11e04450cb747d8e35a44f
+[16/152] LogRank.Halving d311f71baf832346b01bc80926f18f03e598271e6f47d4e86f3df0e284fa6172
+[17/152] StructureCompetition.Basic 5d0abfccfe525bd4b71f803a1290c63ebabdfedfc89e3aeb92d8ce13fe36bd45
+[18/152] StructureCompetition.MenuError a3c8fc7388612d906ace0689cbd32d18a5903388c0cc4bf48c40a7949dd7a4ff
+[19/152] StructureCompetition.FiniteCover 4a3578ec3eef06393d98019de752792ad0c710966ad0f30ef9d6270972a10960
+[20/152] LogRank.Menu 629b8c68e0720b4cecf675443e0b768512f5de43f55b15aa0aa4a9d856142607
+[21/152] LogRank.MenuStable b5e130ffef1d26a4663b963cda8a11dc56b318f9e842c66fd949bb513f401e62
+[22/152] LogRank.Criteria b04dbbb669de0efa8dbf992b4865dba115e1ef7894a3a8ba5f34d5802d0e478d
+[23/152] LogRank.Strips c8d7b4c3ce0fc435a9e431e1b1a6842f4a4545ca32708143a7000ab8d18aca90
+[24/152] LogRank.RankDropBalanced 829e50d62a1686220a237f47a3517a940685329b885950554a18433c3089577f
+[25/152] LogRank.LargeBlock 3520b420fdde0e7aaf43ccf613c754a621d89b33b21a22b28e4380430ad9cd93
+[26/152] LogRank.LargeBlockLibrary 4a88bb15cafbcda163d033da44aeebcbddacb89a14431c712f081f9cc5b5e5aa
+[27/152] LogRank.Patch a4d499a0f634d54ecc5246f5d2d113933512aefda411a6f208009003b24aa582
+[28/152] LogRank.StripLibrary 6c939815aa9f6ccbbfcdf7be1b6490c50be47fef286e333a72dd3ecf6519f90a
+[29/152] LogRank.Recursion 4885220fe96a3bd68008a25d1891b120c65a2adf3a0f02e3db9567b77a92e980
+[30/152] LogRank.CriterionHalf 8e1e7667e595c2525fbb74dd4c82b4d116cbadd2a8868a9f74a2f65bf992925e
+[31/152] LogRank.Masks 2827ae2e99972fcfda43e17bccd4c776dc12655db1a042cc5c7138093d26caba
+[32/152] LogRank.Stable a19ea20fd3f22b78e074cec393c94bf33453ea7a8f1e49e2bf5d1d0bdb269539
+[33/152] LogRank.StableSelection 6dbaa18b442f176d6ef4b0c60e9761884a0021d97b3d3c1560c5814bc5f28f59
+[34/152] LogRank.StableSupport 6ba4c0ce7aca9c33a15dfd95c073bbce1f8e939b3c707a728252a2217965d68f
+[35/152] LogRank.StableTiles d1d3f656747580d4855e3b5975e79f0c9cd8158688f956da27d8fb32632bc127
+[36/152] LogRank.StableCriterion 0fa75ad5f68ab7d711b9b5d80b6e6a05c93ee91c69e63a6d8f9f67a988bf81a8
+[37/152] LogRank.StableDrop 2c47027a43124f5cbc2398bcac80ee07cebba63509f0ac8f67c71265fb8aa4f7
+[38/152] LogRank.StripLibraryIndex ddeb826ee9dcc30bfb808e5989539e649668ecafcb7fe8a354fa96e4942b1938
+[39/152] LogRank.TwinMinor 18100c105ba5c34c77d036448153b983efc0ee7af76abef56252d97ac7b2f4a5
+[40/152] LogRank.Energy c4c7623c6af64041b24b4fd8914a9dd097a2a92b652ab7b172bcdd6058827213
+[41/152] LogRank.CubeEnergy 0b19050cf994af9478cd2577998acc691e6a043143aca6c1ceb12cb23d6f84aa
+[42/152] LogRank.CubeSlices aa0378579a37e08197312de78824c3d9495cbe3593e763ebf2a3221b0026589c
+[43/152] LogRank.CubeDensity 4859d5ccbc93ce08f6ba800a6846a1e77ecea8d381cb07982773043038c4d2cb
+[44/152] LogRank.TwinMinorExtend c6f0dd74af6f2a6840b122cf9a8f1b910848046e2cf9d6227a4108a0d03352f4
+[45/152] LogRank.TwinMinorSpan a95adc01dd13dc15a6862c9919d0f61a67061dc7fece805a3c4b2ec00730fe1b
+[46/152] LogRank.TwinMinorCost 46ec77738075018e9054341f5a4c8470b76cd1fb0edcb2aa0ce869f7a59d626f
+[47/152] LogRank.TwinMinorStrips 7f5ad39c7c3509677f4df346dcc7eeecbfdafe0f8fc83c5bec3cce0e0fc9e062
+[48/152] LogRank.Tradeoff bd10f445070efd66a9724ca4421314033d0bc1bf45b1cf9667d3707e3e44c147
+[49/152] LogRank.TwinMinorHalf 5d125e14c8d01b600a2a9a8e68036b771bddb2fb0834fbf065af626e890d257c
+[50/152] LogRank.TileMass 219387793ea07d88b8c9a15f451121c85bcc4a456a883801c7aea40e309900fe
+[51/152] LogRank.PatchPower cf54e413cefc99837b5a5a740c30b291826896f969a8c9d6381da4380b1f592d
+[52/152] LogRank.RealMenuDet 739d0d31a193551c7022da7db5dbd255bbe6d9461d7eac72d9719e5801b4cb8b
+[53/152] LogRank.Splice 132132b6f3e80b265fdb112c2852e6186fe5186c68b0e4b9e6ac947bb540198c
+[54/152] LogRank.RealMenuRows 63edea3124935d3f539048bd6d782699aa7dc8c7479072a5b7b3fb28bc26104e
+[55/152] LogRank.RealMenu dc296a9c0967e2c5709a22bf52b7e159711faf62d61da8351a5e1e3ea3270faa
+[56/152] LogRank.RealMenuApprox 9f2c07129942b2f0251be8de1cdb1237e4f9afb2ef6fb334f6ffa48cdf0b2375
+[57/152] LogRank.RealMenuCriterion 2c3f3df0c4b8fbb80ab59b5c5f2a64b8603d76787da0d57eb8cd36bb0f3326f8
+[58/152] LogRank.RealMenuFree d64d9e24e2108f291b81305cf4e9556b2b1c9da5297182edc2df6971fd23853e
+[59/152] LogRank.Round 2e3fd8f5e57c992a83342fe0c6a7848e6991e9a715bfccb60da2ba91af738a00
+[60/152] LogRank.Quarter ef65fd3145b8df1a424d19ae5f82ab31683eb4e4e7d89aab3413878065fa1824
+[61/152] LogRank.LinearThreshold 479a33edb1a24572ff40b3138203bbfee67f4083d15d6f6384f9607a3aabdddd
+[62/152] LogRank.Hadamard e2e296b631a75e5f787efab914f20a8dcc5fa5b3cfb737facb632bf86f459069
+[63/152] LogRank.SparseRows c15597365ee3f322057cb7a9ab19fccfd11fceb269752ebf63d7e2e09d771b87
+[64/152] LogRank.SparseBuckets 1e71ef539815c58cba024b8f485b8d5d6dee977254ca514622c93b42aca13823
+[65/152] LogRank.SparseRank 969cc0556061ad23b9c2d135a4fb4e003f0ee4da70d02a1b62a2ce81f6f105d8
+[66/152] LogRank.SparseEdit e1009df56f93c7a0eaed7be1df483e88d94bb8994bf9c2dd55772a649feb1669
+[67/152] LogRank.SparseDirection 77e22cdae12aaba72075f490b784cb0377483499abe0f1f1d60bb517e891754f
+[68/152] LogRank.SparseStable 35b8a7efe20b4c0eeae9d2f27d9e3f312b0f56b77046083065edf435d96aec0c
+[69/152] LogRank.LinearApprox a9274f88baa5c77809ee60da7a97fd2e1fdcc2e8b0648f30a38dc691b264d5e5
+[70/152] LogRank.SparseCriterion bcc3491032eeca1f6428213c9d294379a024d55fde611c7521e3b5b382c54ee5
+[71/152] LogRank.TubeBucketsBase 5df923aee4cf3bac7af0067743420666180d13202362b98ed8ff9e5814fe5e1c
+[72/152] LogRank.TubeBuckets d58a2f99d6a11493a094cb1972bbdd037ef949c22399247f5665cf3b45906333
+[73/152] LogRank.TubeRank 55e950af95a94a7dee3b0a14584324890788a84889504adecc2ab62202d1a378
+[74/152] LogRank.EnergyBasisProjection 8c1eca0aa61d2150e6fa5f5fc8fa6eef2a6c2cc14f995a725a88d489ee56fb8d
+[75/152] LogRank.EnergyBasisGreedy 2775527dea7d8384a5db334cfe7ff9678ff43b54e4e3d3e20ea768afdc5fe64e
+[76/152] LogRank.EnergyBasis 51a8adaf4628a8cba6c1d449a406d5ff9259c7b121700915e98b7a8be9b15fba
+[77/152] LogRank.Tubes 7bfc41b371203343b1956248fd6c5edd056c9df542b4e66d900e46aaaa491279
+[78/152] LogRank.BasisApprox 1be3028028f2b601e8e5b21667bf838060fc355aecfc4fe3c58e6cf935795b9d
+[79/152] LogRank.LocalApprox 54cf2c8d0b274bbddbccd671764cedd8ee79d422db59e246e66a4a24c568f201
+[80/152] LogRank.TubeCriterion 3e2264c1c986de980023c0c96a895ef54e47abf58a7df496a55a69308131c072
+[81/152] LogRank.Clipped bd5fc299986977564515e48a110269a15ccbe78c70e0001ebc85b608e1b1c147
+[82/152] LogRank.GreedyRate 9f9771324337bc97c9bca74c3f81cb8a22b2ed98b427be1f02d014b2df6902f4
+[83/152] LogRank.GreedyBasis 50d7b0ec2dd9fdd478bdfe6cac0ad5f63ab3aa051d728909a7629daa00965e42
+[84/152] LogRank.GreedyClean 3d87b99ef5986c6d4c96e2a21924ae5df0e100bb108d56fbd6143c2a1b43bcea
+[85/152] LogRank.GreedyDirection a06b3df2f8fb3f5e14c12f2d7e3822c918f108bc4ff63949bd639de103fc5876
+[86/152] LogRank.GreedyRigidity 1ce7cc8f8d8baf364fc494644352c2609a2b29ec953ef18c832ff18f366df4f7
+[87/152] LogRank.GreedyProtocol 5115b677cb5004261c3851be689750e87f3e71fedbca9bdef62678dc293617ec
+[88/152] LogRank.ZeroWeight 59d28c39746391e12349160cda0b865f0631e43a998c484784436c160519af83
+[89/152] LogRank.ZeroUniform 4b6434a233dc06857d5bb9030aa2de5ca7b56307b53d8f02e6b4e8f155558686
+[90/152] LogRank.ZeroProtocol 1ee66105d9498ff8f5edec697e144542bbd3392c63a54210fb62466ba12c0471
+[91/152] LogRank.RidgeGram 71872c5f1c5b4bd4c530faefbabad11e29c9bf58c50559549622a2c82ea1b765
+[92/152] LogRank.RidgeScore 7efcd6cfaf511f3493df8c93800b3aea6bb8aa55552b4e34e56904e925dc69b5
+[93/152] LogRank.ScoreSpan 6ee7606c08d36e4bda6813a873f5376ab998cd47d521c67e609b83977d90d62e
+[94/152] LogRank.ScoreBatch c4ef9d8a565f7b47dbc1429420ecb816389a7d1b3e1cf9b04b8ccd0f8950ae85
+[95/152] LogRank.ScorePolynomial 261bdaa4d22d5e7962f455e4094048f592d356cddbaa34ba103348aad19f5b4b
+[96/152] LogRank.RidgePolynomial 18f0e9cf72cdd0c928ef66af95f8d28c65198617afb937ea72162cac51227bc2
+[97/152] LogRank.RidgeBatch d7530296e60b219b712d31f30dac74e83be148c4f1040a3e1a3609d03bbd0f4b
+[98/152] LogRank.BatchBasis 3adbc72ff51c0ea578262ce7c91147c986bd4fd83c58fe9d139dde67f17daa30
+[99/152] LogRank.BatchCriterion c2b5b7924b00f4f5574f376532e931e6b7e4cc2bf521e6ca0c1ed8626a8e7bdd
+[100/152] LogRank.BatchMenu 7918cc212babfbf78a3196a4626800723fed2c5095b182bc446be0f25183c242
+[101/152] LogRank.SampleFreeze bd60c61fe9f3764a91f08541fb1c4da6cdb0b4cbd71957468740cb3237f1e39c
+[102/152] LogRank.SampleSections 8594a5ebf2814f6483944785488c01c3d4932bf2138910eb6178ff74d3e00f19
+[103/152] LogRank.SampleRank e200f58f4633c0edda6f6b8aa836bad52e8691dc1eb24a4975869a5454e0fd7b
+[104/152] LogRank.SampleMask f981ce65da5c7282dcaaff6a3320de7eac4442564d93a5e0ea9ee8e5e76dcd0f
+[105/152] LogRank.SampleDescription 687f460d8150e9fcea67740699e432e7fc19b94e6c51dbe15ad76867cbbf2582
+[106/152] LogRank.SampleEncode 2ce2e55e0eff49fa241ef933985435bd0b30a1e9d2627b83ae81fecb7d6e6da1
+[107/152] LogRank.SampleFrequent 15847c48e707023d04eb713cc7d50ab41ef9e3707bcd6edf135a6ae82cb9824a
+[108/152] LogRank.SampleCost 684473acc939ad2aebf92f501520fafc22647e65677d2f52d0aeaf1cc3f07b57
+[109/152] LogRank.SampleHost 31deb445406ad427dbf87b48459843ab45be55bca20c0b0bea9b50c3e23307b1
+[110/152] LogRank.SquareCriterion 70585ba0e2cfb391cba7348dbd1d7a99c1eb419908d8afebca6133a04b7071b7
+[111/152] LogRank.SquareToggle 5be5d1f84eafa8e74acc941f9f7bfcb8c4a75ce243f257f42c36d85c1064e4db
+[112/152] LogRank.SquareExact 486ea943148edbbafe1318003b4ffc4f8b2f20d1e150f799bf181dc7d1510175
+[113/152] LogRank.CapStep 654d91879ffa38830ef646d09b32f0d6d5d914460243de3c133c3476cd842d50
+[114/152] LogRank.CapRefine 9ef8151f3a8cc2487ca6a754f29fd1e0eb6ea3a20b6a6b081904f7b4dfddd7fd
+[115/152] LogRank.CapExtract 28158f742dc03a30fa4939fe047144b1cde4abb02ec79a0b5fa778fc433c1132
+[116/152] LogRank.ProductGrowth 11aa7a55777f6c9040064e75eea01ea40dec5c0ff06c6c06eeaf1d767648ed29
+[117/152] LogRank.ProductMoment 688c582173400a234954fc809912a29e6da913f844fda370c35c4904aed2b88d
+[118/152] LogRank.ProductMenu 20bc73ee4579813c19d0b86c9d8593d5dd6a6e174cf0de312ebff589e70d5e43
+[119/152] LogRank.ProductCriterion 838152b91f9c945f0b567994c54d5c5a796de67292282ed1d38e56f943505421
+[120/152] LogRank.RelationSpace 23699ccdd3abfc43837889245d8e6cb935749e9ba979e17f9727b4bd433bda5d
+[121/152] LogRank.KernelScore fc75887025c6ba1c101f7aa414dd1c81da23d6c5c68c6004c9ed1dca1253acaf
+[122/152] LogRank.KernelNet 7118a4debbbddf3d7a4f76eabc71a2e697047072886371f4e2b813b55c828b79
+[123/152] LogRank.FractionalRound d756aacd75bb11e26fc660fbad58706bb1c0e8bc193b86d368fed03abbc8a8ab
+[124/152] LogRank.KernelMenu 876068f73ac8d41dd25275e6fccb843433a342aae50d34af15cbc01aff7abcfe
+[125/152] LogRank.KernelBudget 59fcb2bb134d6968768efd464f31995a9af2d3783d8da832435c08eaccbd05d2
+[126/152] LogRank.RelationPencil 154a2379b62e1a0fb8405982fb29e7fee75318b9906084fc1d5d7000079bace7
+[127/152] LogRank.RelationMenu 9638e03bb999d57055742baa438f55cb9b5a9ca6aae1bc2c8a68d23512dd22d7
+[128/152] LogRank.RelationStable 135d42ed1d61798aeffc5ba74d268d2e968cafda8bf77444739e597fe5803270
+[129/152] LogRank.RelationSeed d113f1d2bbca01e69f534bed5b23d74879bf6f943fcc5aa7d00ff4705f3f54d2
+[130/152] LogRank.RelationCriterion 9ae716f1b9a680b6bf20ae018564d8f34fb92dd3e9c0a17ea06892815962d8e6
+[131/152] LogRank.SpaceCalculus cd454ed243cd8b06b1d9e35e429d027cc84534bdcc7a35a947226dea549a3e41
+[132/152] LogRank.ExceptionalSpace 91d2d56b97c2ebbd59ad6ff9acb055db98a6749ba0fedc3285624e2c5f2e5291
+[133/152] LogRank.ExceptionalCount e40ac7c3c6fb7f20612ee799274d74de306800955304d3d3910c0e5bf3400c0b
+[134/152] LogRank.EncodedGrowth 8f78f95cce1a00dc2fb8874a6525259334cac96cea65d8d31e67d96aff5e587c
+[135/152] LogRank.ThickRestriction 330c9755844a319d8689ca68b518654049aec3ea9467b0635cd53c99a6045fd7
+[136/152] LogRank.UniformExpansion de3d79be70ce4d05589d543b3c958359ceba5cf5193adcf46180689ff212a73d
+[137/152] LogRank.SlowPower d86d853b523d01d2e9bceb55c50572be44474c24121b8ec41f101d5e8a8b6228
+[138/152] LogRank.ProductIncrement 521a6a53a450d80fa29f336de0a7aeee7ed45dc2675a584e3f592a546bf53a83
+[139/152] LogRank.ExceptionalCriterion d00740f23305dc03a69a122c1d42091819f2fedd1c5d97a44c48e695c1b3a3bf
+[140/152] LogRank.ExceptionalPad 7ce1680ab0cf2e73991ff8815e43645731c464af8a5a0be1efe0fa41eb77606c
+[141/152] LogRank.ExceptionalExact 6b433a661d3a15f13877bcbc8357d069e8788d1f05470e0b6e230a24d874f510
+[142/152] LogRank.MaxPencil 8dce4497516108d3f90bccd90bf280b471379d23af090141c0a9ae6030a5f0b0
+[143/152] LogRank.Saturation 3df3e9ff68d5438d1e4ecf49c74a62de76342a5ce8178a935ade4197a0084c78
+[144/152] LogRank.HilbertGrowth d8dd59617feba1ef8970af783df7ffbaaa58e477c5a7a077d9985485a97688c1
+[145/152] LogRank.HilbertKernel 255f72003e473ea84b62d489baa21312d872b5ab0eee298479cc9e8179c3abb6
+[146/152] LogRank.MeasuredEquations d943d17c0f307ee2bdf376b903553bf91cfda95c13f0bc4c8abcab6c4bc148da
+[147/152] LogRank.MeasuredMenu 6e9560650334170eca68aabeb9f65fc190ff4386f7bb613e87c476e68f2c225a
+[148/152] LogRank.MeasuredCost 814ea023253ab4180ea5f17031b582538bb02bf51986071dfaf2bdf95a9078ff
+[149/152] LogRank.ProjectedExpansion 1160422652f000366c15d75a304d8e1d9a62d0d07db1ad5975bfd59db86c9b29
+[150/152] LogRank.MixedProducts ed456f9c3de3fccf9613269a85016951644ed4037ce2ac6de3f08481e407d140
+[151/152] LogRank.JointGrowth abcf227d45fb1c103a972ce5a212994b8a7255dcadc43caa93017440d2dae097
+[152/152] LogRank 4432961b37b8e4b33abde39bf715a080445306badb509f52a79707dbc843d58d
+2026-12-27T14:27:25+00:00 Checking declarations and dependencies
 'LogRankConjecture.log_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.computes_rank_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.finite_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -261,6 +271,15 @@ Cli 34f029c3662d55f9d83b8231c636030769aaa555
 'LogRank.Exceptional.outside_of_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.Exceptional.pad_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LogRank.Exceptional.claim_iff_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.ProductGrowth.maximal_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.ProductGrowth.short_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.ProductGrowth.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.power_kernel_menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.measured_menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.projection_menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Stable.projected_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.Expanding.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.not_claim_iff_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
 MODULE LogRank.Basic
 MODULE LogRank.Protocol
 MODULE LogRank.Messages
@@ -402,6 +421,16 @@ MODULE LogRank.ProductIncrement
 MODULE LogRank.ExceptionalCriterion
 MODULE LogRank.ExceptionalPad
 MODULE LogRank.ExceptionalExact
+MODULE LogRank.MaxPencil
+MODULE LogRank.Saturation
+MODULE LogRank.HilbertGrowth
+MODULE LogRank.HilbertKernel
+MODULE LogRank.MeasuredEquations
+MODULE LogRank.MeasuredMenu
+MODULE LogRank.MeasuredCost
+MODULE LogRank.ProjectedExpansion
+MODULE LogRank.MixedProducts
+MODULE LogRank.JointGrowth
 MODULE LogRank
 PROOF LogRankConjecture.log_lower_bound -> LogRank.Computes.rank_le
 PROOF LogRankConjecture.log_lower_bound -> LogRank.width_rank
@@ -727,8 +756,31 @@ PROOF LogRank.Exceptional.claim_iff_exceptional -> LogRank.Exceptional.Locked.ou
 PROOF LogRank.Exceptional.claim_iff_exceptional -> LogRank.Exceptional.Locked.transfer
 PROOF LogRank.Exceptional.claim_iff_exceptional -> LogRank.claim_iff_real_menu
 PROOF LogRank.Exceptional.claim_iff_exceptional -> StructureCompetition.W_le_iff_closed_nbhd_cover
-PASS 142 modules, 1729 declarations, 1418 theorem constants
-2026-12-27T13:59:09+00:00 Replaying local modules with leanchecker -v
+PROOF LogRank.ProductGrowth.maximal_pencil -> LogRank.ProductGrowth.independent_perturb
+PROOF LogRank.ProductGrowth.short_saturation -> LogRank.ProductGrowth.maximal_pencil
+PROOF LogRank.ProductGrowth.short_saturation -> LogRank.ProductGrowth.Minimal.steps
+PROOF LogRank.ProductGrowth.short_saturation -> LogRank.ProductGrowth.same_powers
+PROOF LogRank.ProductGrowth.all_orders -> LogRank.ProductGrowth.short_saturation
+PROOF LogRank.ProductGrowth.all_orders -> LogRank.ProductGrowth.power_size
+PROOF LogRank.power_kernel_menu -> LogRank.Ridge.kerScore_expression
+PROOF LogRank.power_kernel_menu -> LogRank.net_of_rank
+PROOF LogRank.power_kernel_menu -> LogRank.rank_round_fraction
+PROOF LogRank.measured_menu -> LogRank.Measurement.equations_rank
+PROOF LogRank.measured_menu -> LogRank.power_kernel_menu
+PROOF LogRank.projection_menu -> LogRank.ProductGrowth.all_orders
+PROOF LogRank.projection_menu -> LogRank.measured_menu
+PROOF LogRank.projection_menu -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.Stable.projected_expansion -> LogRank.ProductGrowth.all_orders
+PROOF LogRank.Stable.projected_expansion -> LogRank.measured_menu
+PROOF LogRank.Stable.projected_expansion -> LogRank.Exceptional.locked_of_stable
+PROOF LogRank.Expanding.mixed -> LogRank.filtered_prod
+PROOF LogRank.not_claim_iff_joint -> LogRank.Stable.projected_expansion
+PROOF LogRank.not_claim_iff_joint -> LogRank.Exceptional.Locked.outside
+PROOF LogRank.not_claim_iff_joint -> LogRank.claim_iff_product_choice
+PROOF LogRank.not_claim_iff_joint -> LogRank.ProductGrowth.maximal_pencil
+PROOF LogRank.not_claim_iff_joint -> LogRank.claim_iff_real_menu
+PASS 152 modules, 1814 declarations, 1490 theorem constants
+2026-12-27T14:27:32+00:00 Replaying local modules with leanchecker -v
 replaying StructureCompetition.FiniteCover
 replaying StructureCompetition.MenuError
 replaying StructureCompetition.Basic
@@ -748,10 +800,12 @@ replaying LogRank.RealMenu
 replaying LogRank.SquareCriterion
 replaying LogRank.LargeBlock
 replaying LogRank.KernelMenu
+replaying LogRank.Saturation
 replaying LogRank.MenuStable
 replaying LogRank.RelationStable
 replaying LogRank.SampleSections
 replaying LogRank.Tubes
+replaying LogRank.MeasuredEquations
 replaying LogRank.Menu
 replaying LogRank.Protocol
 replaying LogRank.StableCriterion
@@ -760,6 +814,7 @@ replaying LogRank.RowCodes
 replaying LogRank.LargeBlockLibrary
 replaying LogRank.RealMenuDet
 replaying LogRank.GreedyClean
+replaying LogRank.JointGrowth
 replaying LogRank.ProductGrowth
 replaying LogRank.SampleMask
 replaying LogRank.SparseStable
@@ -774,11 +829,13 @@ replaying LogRank.SparseRows
 replaying LogRank.Messages
 replaying LogRank.FeaturesSquarefree
 replaying LogRank.Clipped
+replaying LogRank.MixedProducts
 replaying LogRank.ZeroWeight
 replaying LogRank.Criteria
 replaying LogRank.SquareExact
 replaying LogRank.StableSelection
 replaying LogRank.RankDrop
+replaying LogRank.MeasuredCost
 replaying LogRank.TwinMinorCost
 replaying LogRank.TubeCriterion
 replaying LogRank.RealMenuRows
@@ -799,9 +856,11 @@ replaying LogRank.CubeSlices
 replaying LogRank.CapRefine
 replaying LogRank.BatchMenu
 replaying LogRank.GreedyDirection
+replaying LogRank.MeasuredMenu
 replaying LogRank.FeaturesExposure
 replaying LogRank.ZeroUniform
 replaying LogRank.BatchBasis
+replaying LogRank.MaxPencil
 replaying LogRank.Hadamard
 replaying LogRank.SampleFrequent
 replaying LogRank.Basic
@@ -810,15 +869,18 @@ replaying LogRank.RealMenuFree
 replaying LogRank.RelationSeed
 replaying LogRank.RelationCriterion
 replaying LogRank.StripLibraryIndex
+replaying LogRank.HilbertGrowth
 replaying LogRank.ProductCriterion
 replaying LogRank.CubeDensity
 replaying LogRank.Growth
 replaying LogRank.ScoreSpan
 replaying LogRank.SparseEdit
 replaying LogRank.Features
+replaying LogRank.HilbertKernel
 replaying LogRank.SampleRank
 replaying LogRank.RealMenuApprox
 replaying LogRank.TubeBuckets
+replaying LogRank.ProjectedExpansion
 replaying LogRank.GreedyRate
 replaying LogRank.ExceptionalPad
 replaying LogRank.Tradeoff
@@ -871,7 +933,7 @@ replaying LogRank.BasisApprox
 replaying LogRank.SlowPower
 replaying LogRank.RelationSpace
 replaying LogRank.PatchPower
-2026-12-27T14:00:24+00:00 Replaying all imports with leanchecker -v --fresh LogRank
+2026-12-27T14:29:03+00:00 Replaying all imports with leanchecker -v --fresh LogRank
 replaying LogRank with --fresh
-2026-12-27T14:06:01+00:00 Replay complete. Local object hashes unchanged.
-Verified 142 modules and their proof dependencies.
+2026-12-27T14:35:31+00:00 Replay complete. Local object hashes unchanged.
+Verified 152 modules and their proof dependencies.

@@ -32,6 +32,33 @@ theorem Scores.threshold (M : Matrix Z T ℝ) (hk : M.rank < 2^k) :
   exact hk.not_ge (by exact_mod_cast hh)
 
 open Ridge in
+/-- Only a rank bound for the score matrix is needed to select
+representative systems. The bound must survive common rescaling. -/
+theorem net_of_rank {D : ℕ} (A : Z → Matrix I J ℝ) (u : T → I → ℝ)
+    (hR : 0 < R) (hu : ∀ y, u y ⬝ᵥ u y ≤ R) (he : 0 < ε)
+    (hm : 2*(k:ℝ)*R ≤ (m:ℝ)*ε^2) (hk : D < 2^k)
+    [DecidableEq I]
+    (hr : ∀ t : ℝ, (Matrix.of fun z y => kerScore (t • A z) (u y) R m).rank ≤ D) :
+    ∃ U : Finset Z, U.card ≤ D ∧
+      ∀ y, (∃ z, (A z)ᵀ *ᵥ u y = 0) →
+        ∃ z ∈ U, ∃ w : I → ℝ, (A z)ᵀ *ᵥ w = 0 ∧ ∀ i, |u y i - w i| < ε := by
+  classical
+  obtain ⟨t,_,ht⟩ := kerScore_scale A u hR hu he hm
+  let M := Matrix.of fun z y => kerScore (t • A z) (u y) R m
+  have hb : M.rank ≤ D := hr t
+  obtain ⟨U,hU,h⟩ := Scores.threshold M (hb.trans_lt hk)
+  refine ⟨U,hU.trans hb,fun y hy => ?_⟩
+  obtain ⟨z,hz⟩ := hy
+  have hh : M z y = 1 := by
+    apply kerScore_hit
+    rw [transpose_smul,smul_mulVec]
+    rw [hz,smul_zero]
+  obtain ⟨z',hz',he'⟩ := h y ⟨z,hh⟩
+  change _ < |kerScore (t • A z') (u y) R m| at he'
+  rw [abs_of_nonneg (kerScore_nonneg (t • A z') (u y) hR (hu y) m)] at he'
+  exact ⟨z',hz',ht z' y he'⟩
+
+open Ridge in
 /-- The chosen indices need not have a prescribed parameter distribution,
 and the bound does not charge for the number of tests or equations. -/
 theorem kernel_net (B : Matrix I J (MvPolynomial ι ℝ)) (x : Z → ι → ℝ)
@@ -45,23 +72,10 @@ theorem kernel_net (B : Matrix I J (MvPolynomial ι ℝ)) (x : Z → ι → ℝ)
           ∀ i, |u y i - w i| < ε := by
   classical
   let A (z : Z) := dictionary B (x z)
-  obtain ⟨t,_,ht⟩ := kerScore_scale A u hR hu he hm
-  let M := Matrix.of fun z y => kerScore (t • A z) (u y) R m
-  have hr : M.rank ≤ (m*(Fintype.card I*(2*d))+1)^Fintype.card ι := by
-    have hh := kerScore_rank _ x u R m (scaled_degree B t hd)
-    simp only [scaled_dictionary] at hh
-    exact hh
-  obtain ⟨U,hU,h⟩ := Scores.threshold M (hr.trans_lt hk)
-  refine ⟨U,hU.trans hr,fun y hy => ?_⟩
-  obtain ⟨z,hz⟩ := hy
-  have hh : M z y = 1 := by
-    apply kerScore_hit
-    rw [transpose_smul,smul_mulVec]
-    change (A z)ᵀ *ᵥ u y = 0 at hz
-    rw [hz,smul_zero]
-  obtain ⟨z',hz',he'⟩ := h y ⟨z,hh⟩
-  change _ < |kerScore (t • A z') (u y) R m| at he'
-  rw [abs_of_nonneg (kerScore_nonneg (t • A z') (u y) hR (hu y) m)] at he'
-  exact ⟨z',hz',ht z' y he'⟩
+  apply net_of_rank A u hR hu he hm hk
+  intro t
+  have hh := kerScore_rank _ x u R m (scaled_degree B t hd)
+  simp only [scaled_dictionary] at hh
+  exact hh
 
 end LogRank
