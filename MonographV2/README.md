@@ -6,6 +6,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 
 | Chapter | Scope |
 | --- | --- |
+| [1, 2, 7, 8 and 9 · Independent Linux builds](EditionReplayReceipts/README.md) | The five original graphs have 1,112 distinct modules. Every repeated source has identical compiled products across the independent runs. |
 | [1 · Normalization and elimination](EditionOne/Chapter01/sources.json) | Three final modules on products, echelon degrees and finite rational families |
 | [2 · Stationary points](EditionOne/Chapter02/sources.json) | Original signed rational samples, the affine count and audit entries |
 | [3 · All 335 ReviewB systems](FiniteRegister/Register.md) | The [source index](FiniteRegister/Index.json) matches 3,739 generator rows to 328 unit ideals and seven coordinate lists. Each entry links the original system to its named Lean result and the corresponding audit and replay. |
