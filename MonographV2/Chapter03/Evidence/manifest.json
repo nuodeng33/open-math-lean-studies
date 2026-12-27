@@ -311,7 +311,7 @@
     "FirstSliceBulk019M00073",
     "FirstSliceBulk019M00076",
     "FirstNinthFinal",
-    "FirstSliceBulk019M00099",
+    "FirstSliceBulk019M00102",
     "FirstTenthG",
     "FirstPeakRatios",
     "FirstPeakBaseCoeffs",
@@ -427,7 +427,24 @@
     "SecondPoleLinkPeakExtraOcticSeeds",
     "SecondPoleLinkPeakExtraOcticShape",
     "SecondPoleLinkPeakExtraOcticSum",
-    "SecondPoleLinkPeakExtraShiftMinor"
+    "SecondPoleLinkPeakExtraShiftMinor",
+    "FirstPeakOcticSampling",
+    "FirstPeakOcticPairedFlip",
+    "FirstPeakOcticRankAffine",
+    "SecondPoleLinkJetResidue",
+    "SecondPoleLinkJetCert",
+    "SecondPoleLinkJetThird",
+    "SecondPoleLinkJetRank",
+    "SecondPoleLinkJetSwap",
+    "SecondPoleLinkJetNeither",
+    "SecondPoleLinkShiftThird",
+    "SecondPoleLinkShiftBounds",
+    "SecondPoleLinkShiftDual",
+    "SecondPoleLinkShiftHeads",
+    "SecondPoleLinkShiftLead",
+    "SecondPoleLinkJetDataHeads",
+    "SecondPoleLinkJetHeadPark",
+    "SecondPoleLinkPeakDirectionRequirements"
   ],
   "claims": {
     "MF25.ReflectionSixthPacket.RatJet.secondIdealCheck_preserve": {
@@ -33537,6 +33554,996 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.sampling": {
+      "module": "FirstPeakOcticSampling",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.sample_step": {
+      "module": "FirstPeakOcticSampling",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.reflected": {
+      "module": "FirstPeakOcticPairedFlip",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.direct": {
+      "module": "FirstPeakOcticPairedFlip",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Axes.unit_odd": {
+      "module": "FirstPeakOcticRankNormal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Matrix.affine": {
+      "module": "FirstPeakOcticRankNormal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Matrix.unit_odd": {
+      "module": "FirstPeakOcticRankNormal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Matrix.dilate": {
+      "module": "FirstPeakOcticRankNormal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Matrix.scale_even": {
+      "module": "FirstPeakOcticRankNormal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.R.erase": {
+      "module": "FirstPeakOcticRankR",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.R.identity_s": {
+      "module": "FirstPeakOcticRankR",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.R.checkS": {
+      "module": "FirstPeakOcticRankR",
+      "axioms": []
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.R.checkF": {
+      "module": "FirstPeakOcticRankR",
+      "axioms": []
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.R.identity_f": {
+      "module": "FirstPeakOcticRankR",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.R.identity_h": {
+      "module": "FirstPeakOcticRankR",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.R.identity_a": {
+      "module": "FirstPeakOcticRankR",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.R.checkA": {
+      "module": "FirstPeakOcticRankR",
+      "axioms": []
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.R.checkH": {
+      "module": "FirstPeakOcticRankR",
+      "axioms": []
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.C.identity_f": {
+      "module": "FirstPeakOcticRankC",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.C.checkH": {
+      "module": "FirstPeakOcticRankC",
+      "axioms": []
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.C.erase": {
+      "module": "FirstPeakOcticRankC",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.C.checkF": {
+      "module": "FirstPeakOcticRankC",
+      "axioms": []
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.C.identity_h": {
+      "module": "FirstPeakOcticRankC",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Matrix.no_unit": {
+      "module": "FirstPeakOcticRankMixed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Matrix.erase_aux": {
+      "module": "FirstPeakOcticRankMixed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Matrix.no_zero_fifth": {
+      "module": "FirstPeakOcticRankMixed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.parallel": {
+      "module": "FirstPeakOcticRankMixed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Matrix.no_mixed": {
+      "module": "FirstPeakOcticRankMixed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.cut_down": {
+      "module": "FirstPeakOcticRankMixed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Matrix.parallel_zero": {
+      "module": "FirstPeakOcticRankMixed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZP.erase": {
+      "module": "FirstPeakOcticRankZP",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZP.identity_s": {
+      "module": "FirstPeakOcticRankZP",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZP.checkS": {
+      "module": "FirstPeakOcticRankZP",
+      "axioms": []
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZP.checkF": {
+      "module": "FirstPeakOcticRankZP",
+      "axioms": []
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZP.identity_f": {
+      "module": "FirstPeakOcticRankZP",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZP.identity_h": {
+      "module": "FirstPeakOcticRankZP",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZP.checkA": {
+      "module": "FirstPeakOcticRankZP",
+      "axioms": []
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZP.identity_a": {
+      "module": "FirstPeakOcticRankZP",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZP.checkE": {
+      "module": "FirstPeakOcticRankZP",
+      "axioms": []
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZP.checkH": {
+      "module": "FirstPeakOcticRankZP",
+      "axioms": []
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZP.identity_e": {
+      "module": "FirstPeakOcticRankZP",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZQ.erase": {
+      "module": "FirstPeakOcticRankZQ",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZQ.identity_s": {
+      "module": "FirstPeakOcticRankZQ",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZQ.checkS": {
+      "module": "FirstPeakOcticRankZQ",
+      "axioms": []
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZQ.checkF": {
+      "module": "FirstPeakOcticRankZQ",
+      "axioms": []
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZQ.identity_f": {
+      "module": "FirstPeakOcticRankZQ",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZQ.identity_h": {
+      "module": "FirstPeakOcticRankZQ",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZQ.checkA": {
+      "module": "FirstPeakOcticRankZQ",
+      "axioms": []
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZQ.identity_a": {
+      "module": "FirstPeakOcticRankZQ",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZQ.checkE": {
+      "module": "FirstPeakOcticRankZQ",
+      "axioms": []
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZQ.checkH": {
+      "module": "FirstPeakOcticRankZQ",
+      "axioms": []
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZQ.identity_e": {
+      "module": "FirstPeakOcticRankZQ",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Matrix.reduced": {
+      "module": "FirstPeakOcticRankAffine",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Matrix.zero_ninth": {
+      "module": "FirstPeakOcticRankAffine",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.eval_cut_digit": {
+      "module": "SecondPoleLinkJetResidue",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.layer_actual": {
+      "module": "SecondPoleLinkJetResidue",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_drop_mul": {
+      "module": "SecondPoleLinkJetResidue",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.layer_step": {
+      "module": "SecondPoleLinkJetResidue",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_high_reduced": {
+      "module": "SecondPoleLinkJetResidue",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.layer_marked": {
+      "module": "SecondPoleLinkJetResidue",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_tangent_residue": {
+      "module": "SecondPoleLinkJetResidue",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.chartByIndex": {
+      "module": "SecondPoleLinkJetResidue",
+      "axioms": []
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_key_drop": {
+      "module": "SecondPoleLinkJetResidue",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.marked_scalar": {
+      "module": "SecondPoleLinkJetResidue",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_drop_6": {
+      "module": "SecondPoleLinkJetResidue",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_drop_4": {
+      "module": "SecondPoleLinkJetResidue",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_pair_square_zero": {
+      "module": "SecondPoleLinkJetResidue",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.eval_markAt": {
+      "module": "SecondPoleLinkJetResidue",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_assign_map": {
+      "module": "SecondPoleLinkJetResidue",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_assignment_change": {
+      "module": "SecondPoleLinkJetResidue",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_values_map": {
+      "module": "SecondPoleLinkJetResidue",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_tangent_check": {
+      "module": "SecondPoleLinkJetCert",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_lower_eval": {
+      "module": "SecondPoleLinkJetCert",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_vars": {
+      "module": "SecondPoleLinkJetCert",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_tangent_eval": {
+      "module": "SecondPoleLinkJetCert",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_upper_eval": {
+      "module": "SecondPoleLinkJetCert",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_tail_eval": {
+      "module": "SecondPoleLinkJetCert",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.const_key": {
+      "module": "SecondPoleLinkJetThird",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_third_small": {
+      "module": "SecondPoleLinkJetThird",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_fourth_result": {
+      "module": "SecondPoleLinkJetThird",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.const_agree": {
+      "module": "SecondPoleLinkJetThird",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_zero_tail": {
+      "module": "SecondPoleLinkJetThird",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_heads_same": {
+      "module": "SecondPoleLinkJetThird",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_third_unit": {
+      "module": "SecondPoleLinkJetThird",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.const_eval": {
+      "module": "SecondPoleLinkJetThird",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_lost_tangent": {
+      "module": "SecondPoleLinkJetThird",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_rank21": {
+      "module": "SecondPoleLinkJetRank",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_rank18": {
+      "module": "SecondPoleLinkJetRank",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_rank20": {
+      "module": "SecondPoleLinkJetRank",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_rank16": {
+      "module": "SecondPoleLinkJetRank",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_rank13": {
+      "module": "SecondPoleLinkJetRank",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_rank24": {
+      "module": "SecondPoleLinkJetRank",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_one_lost": {
+      "module": "SecondPoleLinkJetSwap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_mask_fourth_swap": {
+      "module": "SecondPoleLinkJetSwap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_second_lost": {
+      "module": "SecondPoleLinkJetSwap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_mask_third_swap": {
+      "module": "SecondPoleLinkJetSwap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_mask_heads_swap": {
+      "module": "SecondPoleLinkJetSwap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_mask_row_swap": {
+      "module": "SecondPoleLinkJetSwap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_neither": {
+      "module": "SecondPoleLinkJetNeither",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.sparse_key_eq": {
+      "module": "SecondPoleLinkJetNeither",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_sparse_eq": {
+      "module": "SecondPoleLinkJetNeither",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_zero_a": {
+      "module": "SecondPoleLinkJetNeither",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_sparse_cut": {
+      "module": "SecondPoleLinkJetNeither",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.shift_third_tail": {
+      "module": "SecondPoleLinkShiftThird",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.shift_third_identity": {
+      "module": "SecondPoleLinkShiftThird",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.shift_cut_third": {
+      "module": "SecondPoleLinkShiftThird",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.disp_read": {
+      "module": "SecondPoleLinkShiftBounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.disp_bound": {
+      "module": "SecondPoleLinkShiftBounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.second_shift_third": {
+      "module": "SecondPoleLinkShiftDual",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.disp_dual_third": {
+      "module": "SecondPoleLinkShiftDual",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.second_shift_read_heads": {
+      "module": "SecondPoleLinkShiftHeads",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.second_shift_corrected": {
+      "module": "SecondPoleLinkShiftLead",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.second_shift_J_estimate": {
+      "module": "SecondPoleLinkShiftLead",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.second_shift_J_polar": {
+      "module": "SecondPoleLinkShiftLead",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.prefix_cons": {
+      "module": "SecondPoleLinkJetDataHeads",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.finite_head_prefix": {
+      "module": "SecondPoleLinkJetDataHeads",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.finite_scale_determined": {
+      "module": "SecondPoleLinkJetDataHeads",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.finite_head_park": {
+      "module": "SecondPoleLinkJetHeadPark",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.transfer_constant_heads": {
+      "module": "SecondPoleLinkJetHeadPark",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.chartPacked047_sound": {
+      "module": "SecondFiniteChartPacked047",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.chartPacked045_sound": {
+      "module": "SecondFiniteChartPacked045",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.QuarterRank.constantChart13_rank_excluded": {
+      "module": "SecondFiniteConstantChart13",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.QuarterRank.constantChart13_recover": {
+      "module": "SecondFiniteConstantChart13",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.chartPacked048_sound": {
+      "module": "SecondFiniteChartPacked048",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.chartPacked049_sound": {
+      "module": "SecondFiniteChartPacked049",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.chartPacked050_sound": {
+      "module": "SecondFiniteChartPacked050",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.chartPacked051_sound": {
+      "module": "SecondFiniteChartPacked051",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.chartPacked052_sound": {
+      "module": "SecondFiniteChartPacked052",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.chartPacked053_sound": {
+      "module": "SecondFiniteChartPacked053",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.QuarterRank.constantChart16_rank_excluded": {
+      "module": "SecondFiniteConstantChart16",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.QuarterRank.constantChart16_recover": {
+      "module": "SecondFiniteConstantChart16",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.second_constant_neither_zero_a_obstruction": {
+      "module": "SecondFiniteConstantNeitherZeroA",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.from_unit": {
+      "module": "SecondPoleLinkPeakDirectionRequirements",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   },
   "modules": {
@@ -58603,6 +59610,66 @@
         "FirstSliceSwitch019D": "9e3c9d7423a016c6c1b9668118dd45e4f57ab6a587533eb5002b5867c28e7ebb"
       }
     },
+    "FirstSliceBulk019M00100": {
+      "source": "f20d1bd9e9cde3229c526a896a24aca008b54e961e9e377011f2d49e16a989d0",
+      "root": "here",
+      "compiled_source": "f20d1bd9e9cde3229c526a896a24aca008b54e961e9e377011f2d49e16a989d0",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "b2df5a985c506c86a1fc738ea23ba3b81a5b0eec67ee6dddf9f164a8b52a4b1b",
+      "imports": [
+        "FirstSliceBulk019M00099",
+        "FirstSliceSwitch019D",
+        "Lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstSliceBulk019M00099": "62e62a23ee89b15292bb98210fa2d7b0eeae8402f981dfac0abe7de201f7df9e",
+        "FirstSliceSwitch019D": "9e3c9d7423a016c6c1b9668118dd45e4f57ab6a587533eb5002b5867c28e7ebb"
+      }
+    },
+    "FirstSliceBulk019M00101": {
+      "source": "2a502458a045d74d9e1e20b1964800c12f286784a05a8cd2d4393a825e6e8c5a",
+      "root": "here",
+      "compiled_source": "2a502458a045d74d9e1e20b1964800c12f286784a05a8cd2d4393a825e6e8c5a",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "f474252b573572e7ae527d3798e3079d1c17ed81a84620f9978e0914842e3641",
+      "imports": [
+        "FirstSliceBulk019M00100",
+        "FirstSliceSwitch019D",
+        "Lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstSliceBulk019M00100": "b2df5a985c506c86a1fc738ea23ba3b81a5b0eec67ee6dddf9f164a8b52a4b1b",
+        "FirstSliceSwitch019D": "9e3c9d7423a016c6c1b9668118dd45e4f57ab6a587533eb5002b5867c28e7ebb"
+      }
+    },
+    "FirstSliceBulk019M00102": {
+      "source": "f5b6bdbbb02037784d79c194a671fc2b2747a94b0b7cc7b7bd27715b30fc3369",
+      "root": "here",
+      "compiled_source": "f5b6bdbbb02037784d79c194a671fc2b2747a94b0b7cc7b7bd27715b30fc3369",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "9ea26a96f3147c37a1810b17607f1401caeef286d8a4af5fa84192c9fd6395a4",
+      "imports": [
+        "FirstSliceBulk019M00101",
+        "FirstSliceSwitch019D",
+        "Lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstSliceBulk019M00101": "f474252b573572e7ae527d3798e3079d1c17ed81a84620f9978e0914842e3641",
+        "FirstSliceSwitch019D": "9e3c9d7423a016c6c1b9668118dd45e4f57ab6a587533eb5002b5867c28e7ebb"
+      }
+    },
     "BReflection.TenthGSecondAxisData": {
       "source": "d6de96363f5dfae68b39e1038df87bd23587d84ab8d786ca055f0aef6eed4523",
       "root": "here",
@@ -72821,6 +73888,675 @@
       "imports_checked": {
         "SecondPoleLinkPeakExtraTerms": "fce648b232030b535403263fe88d5a7d600085b600831d2f46d09bf37d1eceaa"
       }
+    },
+    "FirstPeakOcticSampling": {
+      "source": "d80bfd5b633432338ea2b20566bba213c1419ffc2d05fa9f1cf00bfe5b428a5e",
+      "root": "here",
+      "compiled_source": "d80bfd5b633432338ea2b20566bba213c1419ffc2d05fa9f1cf00bfe5b428a5e",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "f011e7866d6c3f2cf4457b57fa492fe02a902e74a4e3450caea3541a005b8042",
+      "imports": [
+        "Mathlib.RingTheory.Valuation.Basic",
+        "Mathlib.Algebra.Polynomial.Div",
+        "Mathlib.Tactic.Ring"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.sample_step' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.sampling' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "e5ca5812332d5e92137227a98a8dbf893435feef6d85bf9a7e6d75cc704f9c0e",
+      "imports_checked": {}
+    },
+    "FirstPeakOcticPairedFlip": {
+      "source": "14608d52cfee825d8aadfb82dd183a831d3669e070082ffb7a2f578d83e54504",
+      "root": "here",
+      "compiled_source": "14608d52cfee825d8aadfb82dd183a831d3669e070082ffb7a2f578d83e54504",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "741cea5ebcf602eb4b43dbe326483f121a7100ec64fc817d884fa9832c34bacc",
+      "imports": [
+        "FirstPeakOcticMatrix"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.Point' does not depend on any axioms\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.Zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.direct' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.reflected' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "68774385ba842c1065172080b61f7248b061d45832f353944c9cd1a214540bd4",
+      "imports_checked": {
+        "FirstPeakOcticMatrix": "bcd332a5bb7aa6ba780bc7499ef1ac6f52a5b5bc489b18a093880d675567e932"
+      }
+    },
+    "FirstPeakOcticRankNormal": {
+      "source": "5f797a6b68f1ea224f56187999e9e6036879ba2037a73947243d34c7d3a38b16",
+      "root": "here",
+      "compiled_source": "5f797a6b68f1ea224f56187999e9e6036879ba2037a73947243d34c7d3a38b16",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "b2b744f87a8a3521e3fead7eb4a57f61beb44fedfd8a316ddb22f6ec9d18c595",
+      "imports": [
+        "FirstPeakOcticMatrix"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Matrix.dilate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Matrix.unit_odd' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Axes.unit_odd' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Matrix.scale_even' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Matrix.affine' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "70fde305f129b62c9f3de506a37b72980cb1cdefef65688c4d63e646c12a61ef",
+      "imports_checked": {
+        "FirstPeakOcticMatrix": "bcd332a5bb7aa6ba780bc7499ef1ac6f52a5b5bc489b18a093880d675567e932"
+      }
+    },
+    "FirstPeakOcticRankR": {
+      "source": "43b37ea289ea32dc9a234e33b13336a4cc21207f538709cdef28cc44c26a0648",
+      "root": "here",
+      "compiled_source": "43b37ea289ea32dc9a234e33b13336a4cc21207f538709cdef28cc44c26a0648",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "26fbe6e8fa2e2cf7d9b1fa95306bb277eb40b75375a3a7cf23815e50285a39a4",
+      "imports": [
+        "FirstPeakOcticRankFive",
+        "FirstPeakOcticRankGerm"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.R.checkF' does not depend on any axioms\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.R.checkS' does not depend on any axioms\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.R.checkH' does not depend on any axioms\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.R.checkA' does not depend on any axioms\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.R.identity_f' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.R.identity_s' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.R.identity_h' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.R.identity_a' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.R.erase' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "49112d2476ec4ac032dbcf454a492e599940fe7340d54e7b5f1dc8f334193f46",
+      "imports_checked": {
+        "FirstPeakOcticRankFive": "5ce648ab7add765a7a2fe7e0c8cf584c0f5a923f13eb31369e32053dbb5c92c2",
+        "FirstPeakOcticRankGerm": "6b1bd6c57b35e5e1052bfd775f4d6cb6aeee48593336384b2b93ae313d0c1294"
+      }
+    },
+    "FirstPeakOcticRankC": {
+      "source": "599ba47762707a4f7b096b8a0f0c8155857ddfb173961cb21b2ce97ab95510f2",
+      "root": "here",
+      "compiled_source": "599ba47762707a4f7b096b8a0f0c8155857ddfb173961cb21b2ce97ab95510f2",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "3728a524468970e59ff180283fc1cb3453e59c95a815990a522a97daddc1a1c5",
+      "imports": [
+        "FirstPeakOcticRankFive",
+        "FirstPeakOcticRankGerm"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.C.checkF' does not depend on any axioms\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.C.checkH' does not depend on any axioms\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.C.identity_f' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.C.identity_h' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.C.erase' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "ab6cdf64ed525b4ddaaeff5fa8cf3275f1aa0c6c2617489a30b272cd838df959",
+      "imports_checked": {
+        "FirstPeakOcticRankFive": "5ce648ab7add765a7a2fe7e0c8cf584c0f5a923f13eb31369e32053dbb5c92c2",
+        "FirstPeakOcticRankGerm": "6b1bd6c57b35e5e1052bfd775f4d6cb6aeee48593336384b2b93ae313d0c1294"
+      }
+    },
+    "FirstPeakOcticRankMixed": {
+      "source": "bca581a67af14f55f4ee7edb4aa3fa14500ab4d4d1f2645eab6003ffe2d90283",
+      "root": "here",
+      "compiled_source": "bca581a67af14f55f4ee7edb4aa3fa14500ab4d4d1f2645eab6003ffe2d90283",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "c67fac0b81274634fe4dce610f2a2739cbde7f700a1279666f180bbe41c17f2b",
+      "imports": [
+        "FirstPeakOcticRankNull",
+        "FirstPeakOcticRankBQ",
+        "FirstPeakOcticRankBP",
+        "FirstPeakOcticRankNormal",
+        "FirstPeakOcticRankR",
+        "FirstPeakOcticRankC"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Matrix.erase_aux' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Matrix.no_unit' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Matrix.no_zero_fifth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.parallel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.cut_down' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Matrix.parallel_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Matrix.no_mixed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "bc91c19f0b55cf324b440327247d6a351a341098e84ed4a1efce67a120fac1fb",
+      "imports_checked": {
+        "FirstPeakOcticRankNull": "5bd971e02b0cdfc469866c52d24f09f86181b43ec5ed81c4391d841421b49bff",
+        "FirstPeakOcticRankBQ": "55286156a8c7bd22483161a1a78078703f1286a0575521790bbcfceae668945c",
+        "FirstPeakOcticRankBP": "a6246542deaacab7ae9e86065d00b049227ea8d1536082d6b0b50cb5e28be4ef",
+        "FirstPeakOcticRankNormal": "b2b744f87a8a3521e3fead7eb4a57f61beb44fedfd8a316ddb22f6ec9d18c595",
+        "FirstPeakOcticRankR": "26fbe6e8fa2e2cf7d9b1fa95306bb277eb40b75375a3a7cf23815e50285a39a4",
+        "FirstPeakOcticRankC": "3728a524468970e59ff180283fc1cb3453e59c95a815990a522a97daddc1a1c5"
+      }
+    },
+    "FirstPeakOcticRankZP": {
+      "source": "40d55f25ce808c90a43fb5ed23d67b1c0f071cb27841be911bcac31b5eeb5061",
+      "root": "here",
+      "compiled_source": "40d55f25ce808c90a43fb5ed23d67b1c0f071cb27841be911bcac31b5eeb5061",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "d11d6619d4bf0aac566764acb1b37c16c69731440be62d84ef630e9303016b0b",
+      "imports": [
+        "FirstPeakOcticRankCore",
+        "FirstPeakOcticMatrix"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZP.checkA' does not depend on any axioms\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZP.checkF' does not depend on any axioms\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZP.checkS' does not depend on any axioms\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZP.checkH' does not depend on any axioms\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZP.checkE' does not depend on any axioms\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZP.identity_a' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZP.identity_f' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZP.identity_s' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZP.identity_h' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZP.identity_e' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZP.erase' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "e0250dc80ab712e841a941cb9a4d2620e81f2cf2db21d5610c29530bf18874ed",
+      "imports_checked": {
+        "FirstPeakOcticRankCore": "8778f2a45cb037b1fff8fa410e805745384483c4ba3316e75b30f7a90d542779",
+        "FirstPeakOcticMatrix": "bcd332a5bb7aa6ba780bc7499ef1ac6f52a5b5bc489b18a093880d675567e932"
+      }
+    },
+    "FirstPeakOcticRankZQ": {
+      "source": "db3a27d1f4ec59595f738de478406d90dc65b0aaa3ead118c3126f330203d85d",
+      "root": "here",
+      "compiled_source": "db3a27d1f4ec59595f738de478406d90dc65b0aaa3ead118c3126f330203d85d",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "077d9ed6d73d768065525627e11037a9d47635ac33308e676bf797065245a298",
+      "imports": [
+        "FirstPeakOcticRankCore",
+        "FirstPeakOcticMatrix"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZQ.checkA' does not depend on any axioms\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZQ.checkF' does not depend on any axioms\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZQ.checkS' does not depend on any axioms\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZQ.checkH' does not depend on any axioms\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZQ.checkE' does not depend on any axioms\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZQ.identity_a' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZQ.identity_f' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZQ.identity_s' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZQ.identity_h' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZQ.identity_e' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Rank.ZQ.erase' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "69897a623c22c453fa63f703cfb1c42bdeb8c1751f5d6f5ee055f77567640f7a",
+      "imports_checked": {
+        "FirstPeakOcticRankCore": "8778f2a45cb037b1fff8fa410e805745384483c4ba3316e75b30f7a90d542779",
+        "FirstPeakOcticMatrix": "bcd332a5bb7aa6ba780bc7499ef1ac6f52a5b5bc489b18a093880d675567e932"
+      }
+    },
+    "FirstPeakOcticRankAffine": {
+      "source": "93d1c13eca81b8ed7609c0e361d8c191ad8a6e2496136efab1cd717e47affa14",
+      "root": "here",
+      "compiled_source": "93d1c13eca81b8ed7609c0e361d8c191ad8a6e2496136efab1cd717e47affa14",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "85e0fb0df19e99175041314f09b9ca0338acd7e149bd23d0ae1d849b420b094c",
+      "imports": [
+        "FirstPeakOcticRankMixed",
+        "FirstPeakOcticRankNormal",
+        "FirstPeakOcticRankZP",
+        "FirstPeakOcticRankZQ"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Matrix.zero_ninth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Matrix.reduced' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "c8ab8e1f12bfb6f6c51f0e500461c90d0a1eeaf69e6fc3b8b2fd3218beebe94d",
+      "imports_checked": {
+        "FirstPeakOcticRankMixed": "c67fac0b81274634fe4dce610f2a2739cbde7f700a1279666f180bbe41c17f2b",
+        "FirstPeakOcticRankNormal": "b2b744f87a8a3521e3fead7eb4a57f61beb44fedfd8a316ddb22f6ec9d18c595",
+        "FirstPeakOcticRankZP": "d11d6619d4bf0aac566764acb1b37c16c69731440be62d84ef630e9303016b0b",
+        "FirstPeakOcticRankZQ": "077d9ed6d73d768065525627e11037a9d47635ac33308e676bf797065245a298"
+      }
+    },
+    "SecondPoleLinkJetResidue": {
+      "source": "007b656aadf42b0d61d8c9d4732175086c55a12fa9384d02db51723bb00a6509",
+      "root": "here",
+      "compiled_source": "007b656aadf42b0d61d8c9d4732175086c55a12fa9384d02db51723bb00a6509",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "b503095d0f7709eda591c9506291ba2cba612e9c3bb50d9b6480d38b81668ea5",
+      "imports": [
+        "SecondFiniteBiJetProjectedRows",
+        "SecondPoleLinkJetPair",
+        "SecondPoleLinkJetTower",
+        "SixthRatJetNaturality"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.Semilinear.SecondPole.chartByIndex' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.cutKey' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.markOrder' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.markAt' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.eval_cut_digit' depends on axioms: [propext]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.eval_markAt' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.pickLayer' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.marked_scalar' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.layer_step' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.layer_marked' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_assignment_change' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jetLowValue' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.layer_actual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jetDrop' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_key_drop' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_drop_mul' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_drop_4' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_drop_6' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jetTail' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jetHighValue' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_high_reduced' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jetValues' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_pair_square_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_assign_map' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_values_map' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jetFst' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_tangent_residue' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "06f53f1d85bc440f24fd897a1b871443d66fa19f3bd90c8a9f75d40ee0ac6f18",
+      "imports_checked": {
+        "SecondFiniteBiJetProjectedRows": "3de6281409e79abce943b9113ffdce13e18b5ede84e39b5d3f9e0694ecdf3bed",
+        "SecondPoleLinkJetPair": "6ac24105078dffb8f74757099cc49227ee7897a76ee6686787cfb7d8fefeb90f",
+        "SecondPoleLinkJetTower": "981761aef8e640d867703db846440918c270087a0b3ddf8a0661260b8f84868c",
+        "SixthRatJetNaturality": "b5db6ae9814c800ea430cabff2303982226ae44c4813c7ba4057d3338f6726c5"
+      }
+    },
+    "SecondFiniteChartPacked047": {
+      "source": "fa3c5fa6434583cdb185f4b4631c026678e2123cd05c9315d7ab1ca62c30071a",
+      "root": "here",
+      "compiled_source": "fa3c5fa6434583cdb185f4b4631c026678e2123cd05c9315d7ab1ca62c30071a",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "a5b561aa52e917fa66784c97820bb0e90813d12f1756edb45a8adca0533b2552",
+      "imports": [
+        "SecondFinitePackedRat"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionSixthPacket.RatJet.chartPacked047_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "091d2cbbeb47136455e7f5525afa3e0d25dd6f960716017698dc331da773e87b",
+      "imports_checked": {
+        "SecondFinitePackedRat": "81967f8478012848500d162b5227db9a4f2eca400e334aefe810893f2fc155cd"
+      }
+    },
+    "SecondPoleLinkJetCert": {
+      "source": "1bda40e7514695b67dcbe69fb0a212f2d12b3ebc4381af9d341828b20e725d85",
+      "root": "here",
+      "compiled_source": "1bda40e7514695b67dcbe69fb0a212f2d12b3ebc4381af9d341828b20e725d85",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "35f72f42d8e2cc37963c92dbcc94fa4769fc4878d467a5a9ac47e3742008ed4f",
+      "imports": [
+        "SecondPoleLinkJetResidue",
+        "SecondFiniteChartPacked046",
+        "SecondFiniteChartPacked047"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_x' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_t' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_d' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_high_tail' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_high_rp' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_low_rp' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_tangent_rp' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_vars' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_tail_eval' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_upper_eval' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_lower_eval' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_tangent_check' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_tangent_eval' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "1a2603861f0307d05355449ac76e3f382b621d047453e19f8fca507a67001cac",
+      "imports_checked": {
+        "SecondPoleLinkJetResidue": "b503095d0f7709eda591c9506291ba2cba612e9c3bb50d9b6480d38b81668ea5",
+        "SecondFiniteChartPacked046": "6de7220b76ef0210861be8953b3d40a2300b0aa78fabb96e067a81d9a7840362",
+        "SecondFiniteChartPacked047": "a5b561aa52e917fa66784c97820bb0e90813d12f1756edb45a8adca0533b2552"
+      }
+    },
+    "SecondPoleLinkJetThird": {
+      "source": "7b47755d5e87ae49a6fa3aa87d77c5f132a2c5217510506a53a84b1f1041bb8c",
+      "root": "here",
+      "compiled_source": "7b47755d5e87ae49a6fa3aa87d77c5f132a2c5217510506a53a84b1f1041bb8c",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "fd44332b82a8c1fcf1df4042633ddbfd4efc51de6bf26a21efd2c978604fadb0",
+      "imports": [
+        "SecondPoleLinkJetHeads",
+        "SecondPoleLinkJetCert",
+        "SecondFiniteLostProjectionRows"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.Semilinear.SecondPole.constantTrack' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.fixedKey' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.const_key' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.const_eval' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.const_agree' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_heads_same' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.JetFourth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.JetThird' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_fourth_result' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_lost_tangent' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_zero_tail' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_third_small' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_third_unit' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "e0ebadb616b2a17883a96b73cb557dd47b2c23294544f7c597ec5bb259be3cb0",
+      "imports_checked": {
+        "SecondPoleLinkJetHeads": "73b1179b71bb78c82b1684965ad56988a7eb7c98137dabca2adc4c778c504e92",
+        "SecondPoleLinkJetCert": "35f72f42d8e2cc37963c92dbcc94fa4769fc4878d467a5a9ac47e3742008ed4f",
+        "SecondFiniteLostProjectionRows": "0171a6c06fd070f98e01cfd28cd9d9126b487c4184cda836b463fc0449578ef9"
+      }
+    },
+    "SecondFiniteChartPacked045": {
+      "source": "520fff9b172ef02cd65409fbe334906c34bb8e144bf4bcdd1e9536c743d6c5cd",
+      "root": "here",
+      "compiled_source": "520fff9b172ef02cd65409fbe334906c34bb8e144bf4bcdd1e9536c743d6c5cd",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "22655ad328078c30408b7ac0a97227d6524167b2b08853b2faee132345f481fc",
+      "imports": [
+        "SecondFinitePackedRat"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionSixthPacket.RatJet.chartPacked045_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "dce11bfb6c42cc8183d30e6d87287bf4451b530658d8f2266b29c977028ae1fb",
+      "imports_checked": {
+        "SecondFinitePackedRat": "81967f8478012848500d162b5227db9a4f2eca400e334aefe810893f2fc155cd"
+      }
+    },
+    "SecondFiniteConstantChart13": {
+      "source": "0da80538fa27cf7235678f09b38afa49704b065a7bb9437173ae8f2e61086cb1",
+      "root": "here",
+      "compiled_source": "0da80538fa27cf7235678f09b38afa49704b065a7bb9437173ae8f2e61086cb1",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "5c680409d0cb493b188b4e78fbabcb702a3550720c056138a474df7e278142f3",
+      "imports": [
+        "SecondFiniteChartPacked004",
+        "SecondFiniteChartPacked044",
+        "SecondFiniteChartPacked045",
+        "SecondFinitePivotCertificate",
+        "SecondFiniteChartResidualDigits",
+        "SecondFiniteBiChartScalarModel"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.QuarterRank.constantChart13_recover' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.QuarterRank.constantChart13_rank_excluded' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "f4af790547234c11a9286de1c9097da6079b799d8af53dfcb489968a495fe967",
+      "imports_checked": {
+        "SecondFiniteChartPacked004": "e493a476eb51d2e7061343d7bcf55dcfdb450e93a8e57d547dca2251820e34b2",
+        "SecondFiniteChartPacked044": "a677b87f7a63da58454b1d93e1659a065241a4e29d9abb60f5a0ebebb6099a03",
+        "SecondFiniteChartPacked045": "22655ad328078c30408b7ac0a97227d6524167b2b08853b2faee132345f481fc",
+        "SecondFinitePivotCertificate": "47ac663461063f6aec3b61f0cf02220252d455636517a719c8faa873c395ae0c",
+        "SecondFiniteChartResidualDigits": "6550a822e6c3ff3e8f8f86951d91450985ae58e997c6ab6ffcf48084389389c4",
+        "SecondFiniteBiChartScalarModel": "69b9868fc5b7c370d056342f715cf7c6af7db3b1dcbbad39c5277eb7a78e2474"
+      }
+    },
+    "SecondFiniteChartPacked048": {
+      "source": "a0feee2612446ffbc3ca6b2a5cf3d7c870990c331071166fd7b833f34557b955",
+      "root": "here",
+      "compiled_source": "a0feee2612446ffbc3ca6b2a5cf3d7c870990c331071166fd7b833f34557b955",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "aacd64148660915da8a4d4e517acbd9e8918a1f97806dd9b94071dc0cb83d606",
+      "imports": [
+        "SecondFinitePackedRat"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionSixthPacket.RatJet.chartPacked048_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "be76011ca42dadfb0cef84d6b5f6adfff3808029299c18bec05c8325c9bf537d",
+      "imports_checked": {
+        "SecondFinitePackedRat": "81967f8478012848500d162b5227db9a4f2eca400e334aefe810893f2fc155cd"
+      }
+    },
+    "SecondFiniteChartPacked049": {
+      "source": "721effff20ca1220319e495af639be55af5d90b983ddd8560975891bcc6ab2da",
+      "root": "here",
+      "compiled_source": "721effff20ca1220319e495af639be55af5d90b983ddd8560975891bcc6ab2da",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "7a0473752876b0151d9219e09d4175d02e1779b6af4880942dbea3c4683c74ad",
+      "imports": [
+        "SecondFinitePackedRat"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionSixthPacket.RatJet.chartPacked049_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "cd3ed814094e45733940360c6060af804b8410c6dd950de9728055d737761b84",
+      "imports_checked": {
+        "SecondFinitePackedRat": "81967f8478012848500d162b5227db9a4f2eca400e334aefe810893f2fc155cd"
+      }
+    },
+    "SecondFiniteChartPacked050": {
+      "source": "428d68aac20b6cf64ca205de07a62354e0f1f62eacfb54f4e1859640659d0fe9",
+      "root": "here",
+      "compiled_source": "428d68aac20b6cf64ca205de07a62354e0f1f62eacfb54f4e1859640659d0fe9",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "537e99c535e5779ec5e5151f49fca0d5a71f9e2cd8d58322f743f1b475795577",
+      "imports": [
+        "SecondFinitePackedRat"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionSixthPacket.RatJet.chartPacked050_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "dcfafafcb49f22c0ee7f518b0a80e4d3705a492da53e1be387e9fcb13b79a946",
+      "imports_checked": {
+        "SecondFinitePackedRat": "81967f8478012848500d162b5227db9a4f2eca400e334aefe810893f2fc155cd"
+      }
+    },
+    "SecondFiniteChartPacked051": {
+      "source": "c4e39f906c57abaaf27727df276c87d15a0f1fb8550d9e9a55f04355d5671dc2",
+      "root": "here",
+      "compiled_source": "c4e39f906c57abaaf27727df276c87d15a0f1fb8550d9e9a55f04355d5671dc2",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "d8def1a4feade1a5cf808c005dcbd2fccb991a1ad8dcc344ab28239d0b0786fb",
+      "imports": [
+        "SecondFinitePackedRat"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionSixthPacket.RatJet.chartPacked051_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "04cfdb2485a4dfcea6bd1c0a662ed4d2f02da0c6b69300dce028d51843311574",
+      "imports_checked": {
+        "SecondFinitePackedRat": "81967f8478012848500d162b5227db9a4f2eca400e334aefe810893f2fc155cd"
+      }
+    },
+    "SecondFiniteChartPacked052": {
+      "source": "935c84b47e3a0ff04e024374db73204cec604211464a6d877162c23f3c19c0b7",
+      "root": "here",
+      "compiled_source": "935c84b47e3a0ff04e024374db73204cec604211464a6d877162c23f3c19c0b7",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "bafcf953552658d3826c9e080c0c87579514900d055693bb6a604309d000382b",
+      "imports": [
+        "SecondFinitePackedRat"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionSixthPacket.RatJet.chartPacked052_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "3c2e9c5e13692b407f6e0da335d2f025759cb9aec35e98abb8c19babad2b3fd7",
+      "imports_checked": {
+        "SecondFinitePackedRat": "81967f8478012848500d162b5227db9a4f2eca400e334aefe810893f2fc155cd"
+      }
+    },
+    "SecondFiniteChartPacked053": {
+      "source": "ea1d5809497846ff07aed20f050c2aa51bf9c9f334581324665e8f728973dba3",
+      "root": "here",
+      "compiled_source": "ea1d5809497846ff07aed20f050c2aa51bf9c9f334581324665e8f728973dba3",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "e05b02f96dd08921335c09a3c0555414ccd8448cd762ea1726e8ff0ff2799cbd",
+      "imports": [
+        "SecondFinitePackedRat"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionSixthPacket.RatJet.chartPacked053_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "1ea111cfea501fc329a7ce3d984bd9de3a7bf965b2006bcd4735a985d40d114e",
+      "imports_checked": {
+        "SecondFinitePackedRat": "81967f8478012848500d162b5227db9a4f2eca400e334aefe810893f2fc155cd"
+      }
+    },
+    "SecondFiniteConstantChart16": {
+      "source": "7e90f8e01f4fd77498eb7eb5e66b051abe60e970199dc74133e82ab61946d469",
+      "root": "here",
+      "compiled_source": "7e90f8e01f4fd77498eb7eb5e66b051abe60e970199dc74133e82ab61946d469",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "b9fe09bbec5e869fb7528407322e208171ecceddba136bf1774e3de01a1b11bf",
+      "imports": [
+        "SecondFiniteChartPacked045",
+        "SecondFiniteChartPacked046",
+        "SecondFiniteChartPacked047",
+        "SecondFiniteChartPacked048",
+        "SecondFiniteChartPacked049",
+        "SecondFiniteChartPacked050",
+        "SecondFiniteChartPacked051",
+        "SecondFiniteChartPacked052",
+        "SecondFiniteChartPacked053",
+        "SecondFiniteChartPacked054",
+        "SecondFinitePivotCertificate",
+        "SecondFiniteChartResidualDigits",
+        "SecondFiniteBiChartScalarModel"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.QuarterRank.constantChart16_recover' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.QuarterRank.constantChart16_rank_excluded' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "a245040633b7eb5800958f881569bce07b5df816616b79f707d87d85aec9d7d3",
+      "imports_checked": {
+        "SecondFiniteChartPacked045": "22655ad328078c30408b7ac0a97227d6524167b2b08853b2faee132345f481fc",
+        "SecondFiniteChartPacked046": "6de7220b76ef0210861be8953b3d40a2300b0aa78fabb96e067a81d9a7840362",
+        "SecondFiniteChartPacked047": "a5b561aa52e917fa66784c97820bb0e90813d12f1756edb45a8adca0533b2552",
+        "SecondFiniteChartPacked048": "aacd64148660915da8a4d4e517acbd9e8918a1f97806dd9b94071dc0cb83d606",
+        "SecondFiniteChartPacked049": "7a0473752876b0151d9219e09d4175d02e1779b6af4880942dbea3c4683c74ad",
+        "SecondFiniteChartPacked050": "537e99c535e5779ec5e5151f49fca0d5a71f9e2cd8d58322f743f1b475795577",
+        "SecondFiniteChartPacked051": "d8def1a4feade1a5cf808c005dcbd2fccb991a1ad8dcc344ab28239d0b0786fb",
+        "SecondFiniteChartPacked052": "bafcf953552658d3826c9e080c0c87579514900d055693bb6a604309d000382b",
+        "SecondFiniteChartPacked053": "e05b02f96dd08921335c09a3c0555414ccd8448cd762ea1726e8ff0ff2799cbd",
+        "SecondFiniteChartPacked054": "c2d9b50bfd30ddf313588202b0d54e1f5f0d6a5dce449a2549324b0fe23b33ca",
+        "SecondFinitePivotCertificate": "47ac663461063f6aec3b61f0cf02220252d455636517a719c8faa873c395ae0c",
+        "SecondFiniteChartResidualDigits": "6550a822e6c3ff3e8f8f86951d91450985ae58e997c6ab6ffcf48084389389c4",
+        "SecondFiniteBiChartScalarModel": "69b9868fc5b7c370d056342f715cf7c6af7db3b1dcbbad39c5277eb7a78e2474"
+      }
+    },
+    "SecondPoleLinkJetRank": {
+      "source": "250760b2f7fcf3b12ba14d33967144dc15a0b2f29c6b8c3d80167c9461838399",
+      "root": "here",
+      "compiled_source": "250760b2f7fcf3b12ba14d33967144dc15a0b2f29c6b8c3d80167c9461838399",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "fb86263274f38ad6af07d12992743263792059d0056809c9742c292ac0e39723",
+      "imports": [
+        "SecondFiniteConstantChart13",
+        "SecondFiniteConstantChart16",
+        "SecondFiniteConstantChart18",
+        "SecondFiniteConstantChart20",
+        "SecondFiniteConstantChart21",
+        "SecondFiniteConstantNeitherBase24",
+        "SecondPoleLinkJetThird"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_rank13' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_rank16' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_rank18' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_rank20' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_rank21' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_rank24' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "e43deaff78e9ec27e8b4a62a4195699656c0ac432c7aa10da092098fa7ce5a2b",
+      "imports_checked": {
+        "SecondFiniteConstantChart13": "5c680409d0cb493b188b4e78fbabcb702a3550720c056138a474df7e278142f3",
+        "SecondFiniteConstantChart16": "b9fe09bbec5e869fb7528407322e208171ecceddba136bf1774e3de01a1b11bf",
+        "SecondFiniteConstantChart18": "e46906bc0c2228221f9f7efb1f049d01a271e359e75fefb19c755fe66bfc7e7c",
+        "SecondFiniteConstantChart20": "e257b07e162b2c06de7182614e9c1299792816ed27bf0d6cabc3e886eeba6511",
+        "SecondFiniteConstantChart21": "c7d0bf49422a65a00b45d278d71f61cdbe42a6f56c1de84bfd3da3974668c5ef",
+        "SecondFiniteConstantNeitherBase24": "ad3d81ffae7ec720fe9f5c54317b5b9659ae38e97a04a7d0e1e063ba9261aa6b",
+        "SecondPoleLinkJetThird": "fd44332b82a8c1fcf1df4042633ddbfd4efc51de6bf26a21efd2c978604fadb0"
+      }
+    },
+    "SecondPoleLinkJetSwap": {
+      "source": "6f371276b727bcbfee62a39916718d3cd212acbb9c19129a14831ee6dea395be",
+      "root": "here",
+      "compiled_source": "6f371276b727bcbfee62a39916718d3cd212acbb9c19129a14831ee6dea395be",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "b871ddc5367728c92ee5fa550fd5e35aa93adc473b9e1d41476aba26bf169b1b",
+      "imports": [
+        "SecondPoleLinkJetRank",
+        "SecondFiniteSwapConsumer"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_mask_row_swap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_mask_heads_swap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_mask_third_swap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_mask_fourth_swap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.JetPriority' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_one_lost' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_second_lost' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "8789deb3fc39c677a506072b6ddd47dba5a2be89bfbb7de3c407401e50b34865",
+      "imports_checked": {
+        "SecondPoleLinkJetRank": "fb86263274f38ad6af07d12992743263792059d0056809c9742c292ac0e39723",
+        "SecondFiniteSwapConsumer": "1b9c85d4d54c0f5e0cc813b8600d5fc7c8262c19a4990d682c1df1cd9a466bde"
+      }
+    },
+    "SecondFiniteConstantNeitherZeroA": {
+      "source": "debb7a3c5df288b4881e9ae8c3a4ad8339a62eec2fa5c8182080eaae7061cbc6",
+      "root": "here",
+      "compiled_source": "debb7a3c5df288b4881e9ae8c3a4ad8339a62eec2fa5c8182080eaae7061cbc6",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "ff28a928cc7b348f889c47dd31f7dec8c972f8b129790ed4374d976bb711d4b1",
+      "imports": [
+        "SecondFiniteChartRank",
+        "Mathlib.Tactic"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.Semilinear.second_constant_neither_zero_a_obstruction' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "550c69a97795c75252d6999e3af0d74e69bf7be39d9f0a4d8b9387380999974f",
+      "imports_checked": {
+        "SecondFiniteChartRank": "317bb00a1b6aefbf1fe8febaf63ae0199409631b5a2f9057972eb8724001c7b1"
+      }
+    },
+    "SecondPoleLinkJetNeither": {
+      "source": "dd1407a5e7b0039a1b291fdac79327720ffc26c0bef295e0e708802def6d3084",
+      "root": "here",
+      "compiled_source": "dd1407a5e7b0039a1b291fdac79327720ffc26c0bef295e0e708802def6d3084",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "a83a50f423d151ac64017c953ecaec3b88313f67b287d30ef1251329054de2e0",
+      "imports": [
+        "SecondPoleLinkJetSwap",
+        "SecondFiniteConstantNeitherZeroA"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.Semilinear.SecondPole.sparseSlots' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.sparseValue' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.sparse_key_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jetSparse' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jetSparseValue' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_sparse_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_sparse_cut' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_zero_a' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.jet_neither' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "92b85680fcc6a2ecb833aeaecc68fe49032fa898f0ebbe1946346881d06fcfc3",
+      "imports_checked": {
+        "SecondPoleLinkJetSwap": "b871ddc5367728c92ee5fa550fd5e35aa93adc473b9e1d41476aba26bf169b1b",
+        "SecondFiniteConstantNeitherZeroA": "ff28a928cc7b348f889c47dd31f7dec8c972f8b129790ed4374d976bb711d4b1"
+      }
+    },
+    "SecondPoleLinkShiftThird": {
+      "source": "04d7e0ab7ba910482b7b25b0b27beec895a470735103fac5927a4993e511f463",
+      "root": "here",
+      "compiled_source": "04d7e0ab7ba910482b7b25b0b27beec895a470735103fac5927a4993e511f463",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "5d52922e2ba0fe740425ac9830ca17859ca3a621ff34ee0b279556b6f5dfbc28",
+      "imports": [
+        "SecondPoleLinkShiftGrade"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.Semilinear.SecondPole.shift_third_tail' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.shift_cut_third' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.shift_third_identity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "b1511f4ab3dcc8c4ae7d86da4aea2d6f23a8f2e1c5ca9641cc1cc58912946db1",
+      "imports_checked": {
+        "SecondPoleLinkShiftGrade": "e5f84161ae243e4abd4c9da3c82a21ff4df47be033e0782d4ce5e966d0578682"
+      }
+    },
+    "SecondPoleLinkShiftBounds": {
+      "source": "82cdc5d68051d0dc0b46610d6993a3d6277b68b7c376d86d48aff001abcd3fc4",
+      "root": "here",
+      "compiled_source": "82cdc5d68051d0dc0b46610d6993a3d6277b68b7c376d86d48aff001abcd3fc4",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "f0db93a12c0ce0be18b1f4c389275dd125b962289c623bde990af947603dfe0d",
+      "imports": [
+        "SecondPoleLinkShiftThird",
+        "SecondPoleLinkShiftScales"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.Semilinear.SecondPole.disp_read' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.disp_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "08428bf2426a4a124c774bea43caa717e795ef317bd00904928097f58efc1238",
+      "imports_checked": {
+        "SecondPoleLinkShiftThird": "5d52922e2ba0fe740425ac9830ca17859ca3a621ff34ee0b279556b6f5dfbc28",
+        "SecondPoleLinkShiftScales": "7feb8753809e096413c1d1fc9ec48a24762a3651300157f591514bf5e0763bdf"
+      }
+    },
+    "SecondPoleLinkShiftDual": {
+      "source": "56014ebed3f284c3026d00aea4842f1939a2e2c6ee7aa77451b4d5a342e135bb",
+      "root": "here",
+      "compiled_source": "56014ebed3f284c3026d00aea4842f1939a2e2c6ee7aa77451b4d5a342e135bb",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "a874680f1abd9df5b20c3fa523a1c1a75b339ac0165bb2cbda39e6062222e360",
+      "imports": [
+        "SecondPoleLinkShiftBounds"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.Semilinear.SecondPole.disp_dual_third' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.second_shift_third' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "c587df2e89a3b53471a312c6f271df7f44c380cbf8a3f49296830d2256a33936",
+      "imports_checked": {
+        "SecondPoleLinkShiftBounds": "f0db93a12c0ce0be18b1f4c389275dd125b962289c623bde990af947603dfe0d"
+      }
+    },
+    "SecondPoleLinkShiftHeads": {
+      "source": "a528ee2a7423e9a566bf099c43935df3b42fdd6cd79fea2f421a9b0b819f5f1d",
+      "root": "here",
+      "compiled_source": "a528ee2a7423e9a566bf099c43935df3b42fdd6cd79fea2f421a9b0b819f5f1d",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "235a62f9f807b042db29b409e2ad3672c363c4fe8eb99feb48f60f9135dd0a01",
+      "imports": [
+        "SecondPoleLinkShiftDual"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.Semilinear.second_shift_read_heads' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "0e4e10f0db080c20a73b3399d6f7e2289f3e68207818b3d3a584a382224688db",
+      "imports_checked": {
+        "SecondPoleLinkShiftDual": "a874680f1abd9df5b20c3fa523a1c1a75b339ac0165bb2cbda39e6062222e360"
+      }
+    },
+    "SecondPoleLinkShiftLead": {
+      "source": "b761cfeaad99697102c13185eafaa9ba9c355cbd70df311539a50afafc5726d6",
+      "root": "here",
+      "compiled_source": "b761cfeaad99697102c13185eafaa9ba9c355cbd70df311539a50afafc5726d6",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "959ea4a1a157f502dfa1cdece7b98f0af74e00e030cc8eea09b08d62b6aa85b4",
+      "imports": [
+        "SecondPoleLinkShiftHeads"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.Semilinear.secondShiftFormAt' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.secondShiftLeadJ' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.second_shift_corrected' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.second_shift_J_estimate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.second_shift_J_polar' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "d1b5d2dd403d465fd16db05ace8e1af6ab54b771d55b68230d621d1773a8e684",
+      "imports_checked": {
+        "SecondPoleLinkShiftHeads": "235a62f9f807b042db29b409e2ad3672c363c4fe8eb99feb48f60f9135dd0a01"
+      }
+    },
+    "SecondPoleLinkJetDataHeads": {
+      "source": "9e81a1ac3e2e059132d574b22831662cb1dabff033780622d13cde1d14d05726",
+      "root": "here",
+      "compiled_source": "9e81a1ac3e2e059132d574b22831662cb1dabff033780622d13cde1d14d05726",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "044436a254a07201accbba1e8d3bacdbad9c611509bb59b421a67377fe84e480",
+      "imports": [
+        "SecondFiniteActualConstantProjection"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.Semilinear.prefix_cons' depends on axioms: [propext]\n'MultiplicationBudget.BReflection.Semilinear.finite_scale_determined' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.finite_head_prefix' depends on axioms: [propext]\n",
+      "elaboration": "0468584ffc5a180e5879660488e0dbf2cba086c527fddef310ee2659d925a537",
+      "imports_checked": {
+        "SecondFiniteActualConstantProjection": "00cc6b7b08c05caa31f036277b74df802fd315ee538aa88020c1c07879ef2b28"
+      }
+    },
+    "SecondPoleLinkJetHeadPark": {
+      "source": "b15fd632555cb8e0dd6c5840ea105bcb571df3c8579ec0d0696710b842ce02f8",
+      "root": "here",
+      "compiled_source": "b15fd632555cb8e0dd6c5840ea105bcb571df3c8579ec0d0696710b842ce02f8",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "0f6700d082a40711619d44fadbc45d69dc7d6e82d00630f914a68aa71a5d0213",
+      "imports": [
+        "SecondPoleLinkJetLayer"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.Semilinear.finite_head_park' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.transfer_constant_heads' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.constant_base' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "a7c6ca558e388d3f9649a92b9ee9495a3342400638aeb643cb390a36b8e583a9",
+      "imports_checked": {
+        "SecondPoleLinkJetLayer": "c140be6217c3d19f070acc89eb59b79c80dd479373fb8d9acba074015af74e0c"
+      }
+    },
+    "SecondPoleLinkPeakDirectionRequirements": {
+      "source": "02f7e761151697bf595fb873701ccc811c23a31b63053048fac2d429d598dd97",
+      "root": "here",
+      "compiled_source": "02f7e761151697bf595fb873701ccc811c23a31b63053048fac2d429d598dd97",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "781ee6e89da6a54207934699000157f3707be55f5c984296065288730a1d5851",
+      "imports": [
+        "FirstResidue"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.excludes' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.from_unit' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.orig194' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Need194' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.orig195' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Need195' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.orig211' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Need211' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.orig213' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Need213' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.orig215' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Need215' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.orig218' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Need218' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.orig220' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Need220' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.orig223' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Need223' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.orig226' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Need226' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.orig231' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Need231' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.orig234' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Need234' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.orig235' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Need235' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.orig236' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Need236' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.orig238' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Need238' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.orig247' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Need247' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.orig249' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Need249' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.orig252' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Need252' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.orig260' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Need260' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.orig262' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Need262' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.orig270' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Need270' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.orig272' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Need272' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.orig273' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Need273' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.orig275' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Need275' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.orig276' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Need276' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.orig277' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Need277' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.orig278' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Need278' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.orig279' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Need279' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.orig295' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Need295' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.orig300' does not depend on any axioms\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Need300' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.Boundary' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "9cd4f875937a5e53d7c10ffeaa8a60a859297be9e5e544261933136ca63670f6",
+      "imports_checked": {
+        "FirstResidue": "7fb994b3caff76c8cb577e4e298e88360baa9f6b2ce3833bc7f4aa736576012b"
+      }
     }
   },
   "checks": {
@@ -78362,6 +80098,22 @@
         "FirstSliceBulk019M00099"
       ]
     },
+    "Sequential_1c640ec355149e3f0be80fe0": {
+      "exit": 0,
+      "log": "697bd20f01c76e0d06d06f18d72e667a1910d67646948c3d92c9983d89a7e3d0",
+      "objects": {
+        "FirstSliceBulk019M00100": "b2df5a985c506c86a1fc738ea23ba3b81a5b0eec67ee6dddf9f164a8b52a4b1b",
+        "FirstSliceBulk019M00101": "f474252b573572e7ae527d3798e3079d1c17ed81a84620f9978e0914842e3641",
+        "FirstSliceBulk019M00102": "9ea26a96f3147c37a1810b17607f1401caeef286d8a4af5fa84192c9fd6395a4"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "FirstSliceBulk019M00100",
+        "FirstSliceBulk019M00101",
+        "FirstSliceBulk019M00102"
+      ]
+    },
     "Sequential_48eda9e5707008fabf760c1d": {
       "exit": 0,
       "log": "0dd66729d46c5c26ac2932c6eed6c564dad62aa42c9a7b5f542be1c1aefa1e5b",
@@ -81277,6 +83029,154 @@
       ],
       "lean": "9f17e82cc15a9b041196ed12899cee65db0791847a3777fbe1953d1aebaf7c9c",
       "checker_object": "76ce36adce4033272a401fc6e316826b2ae1d7e48ea0d6213e85acf07b316118"
+    },
+    "Graph_b0063d82235e8754153e29c2": {
+      "exit": 0,
+      "log": "fd3aef0b2af0f5ead76a81d037329f9ac8666244b1352227ee58fc9088f8b035",
+      "objects": {
+        "FirstPeakOcticSampling": "f011e7866d6c3f2cf4457b57fa492fe02a902e74a4e3450caea3541a005b8042",
+        "FirstPeakOcticPairedFlip": "741cea5ebcf602eb4b43dbe326483f121a7100ec64fc817d884fa9832c34bacc"
+      },
+      "method": "Lean.Kernel.Environment.replay graph",
+      "checker": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "modules": [
+        "FirstPeakOcticSampling",
+        "FirstPeakOcticPairedFlip"
+      ],
+      "lean": "9f17e82cc15a9b041196ed12899cee65db0791847a3777fbe1953d1aebaf7c9c",
+      "checker_object": "76ce36adce4033272a401fc6e316826b2ae1d7e48ea0d6213e85acf07b316118"
+    },
+    "Graph_41563f2b928b418007e42bb8": {
+      "exit": 0,
+      "log": "a56f68ce632b4df9c0023846988e6216e552097daf1615c59a0c5a2fc3045621",
+      "objects": {
+        "FirstPeakOcticRankNormal": "b2b744f87a8a3521e3fead7eb4a57f61beb44fedfd8a316ddb22f6ec9d18c595",
+        "FirstPeakOcticRankMixed": "c67fac0b81274634fe4dce610f2a2739cbde7f700a1279666f180bbe41c17f2b"
+      },
+      "method": "Lean.Kernel.Environment.replay graph",
+      "checker": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "modules": [
+        "FirstPeakOcticRankNormal",
+        "FirstPeakOcticRankMixed"
+      ],
+      "lean": "9f17e82cc15a9b041196ed12899cee65db0791847a3777fbe1953d1aebaf7c9c",
+      "checker_object": "76ce36adce4033272a401fc6e316826b2ae1d7e48ea0d6213e85acf07b316118"
+    },
+    "Imports_FirstPeakOcticRankR": {
+      "exit": 0,
+      "log": "8eb4dec4b1ca7b690c2b88a6492ff5577a77cf6ae9fe9c8662f4678a421dd547",
+      "objects": {
+        "FirstPeakOcticRankR": "26fbe6e8fa2e2cf7d9b1fa95306bb277eb40b75375a3a7cf23815e50285a39a4"
+      },
+      "method": "LeanChecker.replayFromImports",
+      "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
+    },
+    "Imports_FirstPeakOcticRankC": {
+      "exit": 0,
+      "log": "b9dba31a5a0704c239ac9a2b5f8a2c30933295eccec91ea0d28bb9de8bf53015",
+      "objects": {
+        "FirstPeakOcticRankC": "3728a524468970e59ff180283fc1cb3453e59c95a815990a522a97daddc1a1c5"
+      },
+      "method": "LeanChecker.replayFromImports",
+      "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
+    },
+    "Graph_d3bb47955e0da3ae2f747322": {
+      "exit": 0,
+      "log": "d36c639c4e1b2660789f41f68826ebbb5ad6680f696a30aedd228f107683dd24",
+      "objects": {
+        "FirstPeakOcticRankZP": "d11d6619d4bf0aac566764acb1b37c16c69731440be62d84ef630e9303016b0b",
+        "FirstPeakOcticRankZQ": "077d9ed6d73d768065525627e11037a9d47635ac33308e676bf797065245a298",
+        "FirstPeakOcticRankAffine": "85e0fb0df19e99175041314f09b9ca0338acd7e149bd23d0ae1d849b420b094c"
+      },
+      "method": "Lean.Kernel.Environment.replay graph",
+      "checker": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "modules": [
+        "FirstPeakOcticRankZP",
+        "FirstPeakOcticRankZQ",
+        "FirstPeakOcticRankAffine"
+      ],
+      "lean": "9f17e82cc15a9b041196ed12899cee65db0791847a3777fbe1953d1aebaf7c9c",
+      "checker_object": "76ce36adce4033272a401fc6e316826b2ae1d7e48ea0d6213e85acf07b316118"
+    },
+    "Graph_8384434c5cfb37dcf27bf611": {
+      "exit": 0,
+      "log": "ba16dd6845fd5ffdd571a6ef9c31724c60740f4f0b444e786aace819ecd08b1b",
+      "objects": {
+        "SecondPoleLinkJetResidue": "b503095d0f7709eda591c9506291ba2cba612e9c3bb50d9b6480d38b81668ea5",
+        "SecondPoleLinkJetCert": "35f72f42d8e2cc37963c92dbcc94fa4769fc4878d467a5a9ac47e3742008ed4f",
+        "SecondPoleLinkJetThird": "fd44332b82a8c1fcf1df4042633ddbfd4efc51de6bf26a21efd2c978604fadb0",
+        "SecondPoleLinkJetRank": "fb86263274f38ad6af07d12992743263792059d0056809c9742c292ac0e39723",
+        "SecondPoleLinkJetSwap": "b871ddc5367728c92ee5fa550fd5e35aa93adc473b9e1d41476aba26bf169b1b",
+        "SecondPoleLinkJetNeither": "a83a50f423d151ac64017c953ecaec3b88313f67b287d30ef1251329054de2e0",
+        "SecondPoleLinkShiftThird": "5d52922e2ba0fe740425ac9830ca17859ca3a621ff34ee0b279556b6f5dfbc28",
+        "SecondPoleLinkShiftBounds": "f0db93a12c0ce0be18b1f4c389275dd125b962289c623bde990af947603dfe0d",
+        "SecondPoleLinkShiftDual": "a874680f1abd9df5b20c3fa523a1c1a75b339ac0165bb2cbda39e6062222e360",
+        "SecondPoleLinkShiftHeads": "235a62f9f807b042db29b409e2ad3672c363c4fe8eb99feb48f60f9135dd0a01",
+        "SecondPoleLinkShiftLead": "959ea4a1a157f502dfa1cdece7b98f0af74e00e030cc8eea09b08d62b6aa85b4",
+        "SecondPoleLinkJetDataHeads": "044436a254a07201accbba1e8d3bacdbad9c611509bb59b421a67377fe84e480",
+        "SecondPoleLinkJetHeadPark": "0f6700d082a40711619d44fadbc45d69dc7d6e82d00630f914a68aa71a5d0213"
+      },
+      "method": "Lean.Kernel.Environment.replay graph",
+      "checker": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "modules": [
+        "SecondPoleLinkJetResidue",
+        "SecondPoleLinkJetCert",
+        "SecondPoleLinkJetThird",
+        "SecondPoleLinkJetRank",
+        "SecondPoleLinkJetSwap",
+        "SecondPoleLinkJetNeither",
+        "SecondPoleLinkShiftThird",
+        "SecondPoleLinkShiftBounds",
+        "SecondPoleLinkShiftDual",
+        "SecondPoleLinkShiftHeads",
+        "SecondPoleLinkShiftLead",
+        "SecondPoleLinkJetDataHeads",
+        "SecondPoleLinkJetHeadPark"
+      ],
+      "lean": "9f17e82cc15a9b041196ed12899cee65db0791847a3777fbe1953d1aebaf7c9c",
+      "checker_object": "76ce36adce4033272a401fc6e316826b2ae1d7e48ea0d6213e85acf07b316118"
+    },
+    "Graph_0dc94842f91e80a8c9a9a9c7": {
+      "exit": 0,
+      "log": "99af2ac775fc389d7f9b6680c8f34fc5eafecc017f566fd4e7ca1c47b15e6c19",
+      "objects": {
+        "SecondFiniteChartPacked047": "a5b561aa52e917fa66784c97820bb0e90813d12f1756edb45a8adca0533b2552",
+        "SecondFiniteChartPacked045": "22655ad328078c30408b7ac0a97227d6524167b2b08853b2faee132345f481fc",
+        "SecondFiniteConstantChart13": "5c680409d0cb493b188b4e78fbabcb702a3550720c056138a474df7e278142f3",
+        "SecondFiniteChartPacked048": "aacd64148660915da8a4d4e517acbd9e8918a1f97806dd9b94071dc0cb83d606",
+        "SecondFiniteChartPacked049": "7a0473752876b0151d9219e09d4175d02e1779b6af4880942dbea3c4683c74ad",
+        "SecondFiniteChartPacked050": "537e99c535e5779ec5e5151f49fca0d5a71f9e2cd8d58322f743f1b475795577",
+        "SecondFiniteChartPacked051": "d8def1a4feade1a5cf808c005dcbd2fccb991a1ad8dcc344ab28239d0b0786fb",
+        "SecondFiniteChartPacked052": "bafcf953552658d3826c9e080c0c87579514900d055693bb6a604309d000382b",
+        "SecondFiniteChartPacked053": "e05b02f96dd08921335c09a3c0555414ccd8448cd762ea1726e8ff0ff2799cbd",
+        "SecondFiniteConstantChart16": "b9fe09bbec5e869fb7528407322e208171ecceddba136bf1774e3de01a1b11bf",
+        "SecondFiniteConstantNeitherZeroA": "ff28a928cc7b348f889c47dd31f7dec8c972f8b129790ed4374d976bb711d4b1"
+      },
+      "method": "Lean.Kernel.Environment.replay graph",
+      "checker": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "modules": [
+        "SecondFiniteChartPacked047",
+        "SecondFiniteChartPacked045",
+        "SecondFiniteConstantChart13",
+        "SecondFiniteChartPacked048",
+        "SecondFiniteChartPacked049",
+        "SecondFiniteChartPacked050",
+        "SecondFiniteChartPacked051",
+        "SecondFiniteChartPacked052",
+        "SecondFiniteChartPacked053",
+        "SecondFiniteConstantChart16",
+        "SecondFiniteConstantNeitherZeroA"
+      ],
+      "lean": "9f17e82cc15a9b041196ed12899cee65db0791847a3777fbe1953d1aebaf7c9c",
+      "checker_object": "76ce36adce4033272a401fc6e316826b2ae1d7e48ea0d6213e85acf07b316118"
+    },
+    "Stock_SecondPoleLinkPeakDirectionRequirements": {
+      "exit": 0,
+      "log": "0ea12f0d7ba497035c040e85b5cbbbef156e0f0d8366a90d234a4763c249469c",
+      "objects": {
+        "SecondPoleLinkPeakDirectionRequirements": "781ee6e89da6a54207934699000157f3707be55f5c984296065288730a1d5851"
+      },
+      "method": "leanchecker -v"
     }
   },
   "audits": {
@@ -83961,6 +85861,16 @@
         "FirstSliceBulk019M00099": 1243
       }
     },
+    "FirstSliceGroup019M00100To00102": {
+      "exit": 0,
+      "log": "be18fdce959221eb81843f0540371faf586561b40da189c8a5cea8f09ebc98b4",
+      "source": "d6901cb94655bfc7631c0edf797edf92f4812f75404539ea3fed32dfbc627192",
+      "counts": {
+        "FirstSliceBulk019M00100": 1237,
+        "FirstSliceBulk019M00101": 1151,
+        "FirstSliceBulk019M00102": 1138
+      }
+    },
     "TenthActualPartsdd0d730a7967": {
       "exit": 0,
       "log": "5bdd2a02d274143f7e0c5ce624a94ee04de1907f4583529d1ceb4446244d3498",
@@ -85110,6 +87020,68 @@
         "SecondPoleLinkPeakExtraOcticShape": 18,
         "SecondPoleLinkPeakExtraOcticSum": 97,
         "SecondPoleLinkPeakExtraShiftMinor": 30
+      }
+    },
+    "PeakOcticAffineAudit9d596fd7e7a6": {
+      "exit": 0,
+      "log": "acfbb50144623bd856c674664d853ac65443951f4ca41f89cfc911a062d1cd7e",
+      "source": "edbf4fa6b630b56f7598e0069fd7fd39a73e71a48075be9f96ddfe7c0be9ceb3",
+      "counts": {
+        "FirstPeakOcticSampling": 7,
+        "FirstPeakOcticPairedFlip": 107,
+        "FirstPeakOcticRankNormal": 20,
+        "FirstPeakOcticRankR": 158,
+        "FirstPeakOcticRankC": 60,
+        "FirstPeakOcticRankMixed": 7,
+        "FirstPeakOcticRankZP": 147,
+        "FirstPeakOcticRankZQ": 150,
+        "FirstPeakOcticRankAffine": 9
+      }
+    },
+    "SecondPoleAudit8384434c5cfb37": {
+      "exit": 0,
+      "log": "b498c24894982f5e6b1454a8cae80ddaa2272c9e975c936fa67dc4a3e8a94203",
+      "source": "4b311d86d439a7bffe41e521611e4a13785eca8ab487d05ce79345d2e7ed022e",
+      "counts": {
+        "SecondPoleLinkJetResidue": 150,
+        "SecondPoleLinkJetCert": 37,
+        "SecondPoleLinkJetThird": 56,
+        "SecondPoleLinkJetRank": 54,
+        "SecondPoleLinkJetSwap": 33,
+        "SecondPoleLinkJetNeither": 54,
+        "SecondPoleLinkShiftThird": 5,
+        "SecondPoleLinkShiftBounds": 2,
+        "SecondPoleLinkShiftDual": 14,
+        "SecondPoleLinkShiftHeads": 13,
+        "SecondPoleLinkShiftLead": 22,
+        "SecondPoleLinkJetDataHeads": 9,
+        "SecondPoleLinkJetHeadPark": 5
+      }
+    },
+    "SecondJetShiftParts0dc94842f91e": {
+      "exit": 0,
+      "log": "264892cb7e003b9dbeaaad2496f6abce13356a974af93c724326092781a07e05",
+      "source": "e907dcce5bc4703c1134983b9d9e5c934b70443c34bb94c0eb978af5c2a05ff5",
+      "counts": {
+        "SecondFiniteChartPacked047": 27,
+        "SecondFiniteChartPacked045": 49,
+        "SecondFiniteConstantChart13": 169,
+        "SecondFiniteChartPacked048": 28,
+        "SecondFiniteChartPacked049": 23,
+        "SecondFiniteChartPacked050": 15,
+        "SecondFiniteChartPacked051": 13,
+        "SecondFiniteChartPacked052": 16,
+        "SecondFiniteChartPacked053": 16,
+        "SecondFiniteConstantChart16": 348,
+        "SecondFiniteConstantNeitherZeroA": 1
+      }
+    },
+    "SecondPoleAuditad9bce4c47c778": {
+      "exit": 0,
+      "log": "68cd5ff8e8dbcad0f094f07b08b3a72ac2ac49bdf923c8d7a49122661e123006",
+      "source": "a37591463b21b418e0b902388040e6139d61a6ee00f4ddc3699f9af1d0e695d7",
+      "counts": {
+        "SecondPoleLinkPeakDirectionRequirements": 95
       }
     }
   },
@@ -87837,7 +89809,7 @@
       "receipt": "e0820ae1908a1720db638fdb6969e33fcf423f1d7c5d8ef864f4e7bf5cae9df7"
     }
   },
-  "declarations": 259367,
+  "declarations": 264812,
   "supplementary": {
     "Imports_SixthActualNumeratorSource": {
       "exit": 0,
