@@ -1,6 +1,7 @@
 module
 
 public import RankCompetition.NR01.TransferNineCode
+public import RankCompetition.NR01.CapRaw
 
 /-!
 Many 30-bit choices are tested simultaneously. Place one column from each 32-bit field on a separate rail. The interpretation lemma covers every word, including the last one in a short input block.
@@ -13,11 +14,6 @@ open Module Finset
 open scoped Classical
 namespace RankCompetition.NR01.Odd.Ten.Verify
 
-/-- One bit in each of the first m words. -/
-def rail : ℕ → ℕ
-  | 0 => 0
-  | m+1 => (rail m <<< 32) ||| 1
-
 theorem rail_test (m i : ℕ) :
     (rail m).testBit i = true ↔ i % 32 = 0 ∧ i / 32 < m := by
   induction m generalizing i with
@@ -26,19 +22,6 @@ theorem rail_test (m i : ℕ) :
     rw [rail,Nat.testBit_or,Bool.or_eq_true,Nat.testBit_shiftLeft,Bool.and_eq_true,
       decide_eq_true_eq,ih,Nat.testBit_one_eq_true_iff_self_eq_zero]
     omega
-
-abbrev Chunk := ℕ × ℕ
-
-def words (b : Chunk) :=
-  (List.range b.1).map fun i => (b.2 >>> (32*i)) % 2^32
-
-def lanes (f : Chunk → ℕ) : List Chunk → ℕ
-  | [] => 0
-  | b :: bs => (f b &&& rail b.1) ||| (lanes f bs <<< 1)
-
-def full (bs : List Chunk) := lanes (fun b => rail b.1) bs
-
-def plane (bs : List Chunk) (i : ℕ) := lanes (fun b => b.2 >>> i) bs
 
 theorem lanes_clear (f : Chunk → ℕ) (bs : List Chunk) (i : ℕ)
     (h : bs.length ≤ i % 32) : (lanes f bs).testBit i = false := by

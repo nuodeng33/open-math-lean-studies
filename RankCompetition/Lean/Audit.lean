@@ -291,6 +291,16 @@ open Lean
 #print axioms RankCompetition.NR01.Odd.Ten.capped
 #print axioms RankCompetition.NR01.Odd.Ten.large
 #print axioms RankCompetition.NR01.Odd.Ten.Verify.bitrow_of_mem
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.reduce40_angles
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.reduce40
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.from39
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.from40
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.Gone.of_checks
+#print axioms RankCompetition.NR01.Odd.Ten.Peel.canonical
+#print axioms RankCompetition.NR01.Odd.Ten.Peel.pair_close
+#print axioms RankCompetition.NR01.Odd.Ten.Forty.valid_triple
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.Covered.join
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.from_bits
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -1556,7 +1566,42 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Odd.Ten.CapGeometry.Deletion.swept,
     ``RankCompetition.NR01.Odd.Ten.CapGeometry.Deletion.Roster.reconstruction,
     ``RankCompetition.NR01.Odd.Ten.CapGeometry.Input.delete,
-    ``RankCompetition.NR01.Odd.Ten.counts])]
+    ``RankCompetition.NR01.Odd.Ten.counts]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.reduce40_angles, [
+    ``RankCompetition.NR01.Odd.Ten.capped,
+    ``RankCompetition.NR01.Odd.Ten.scene,
+    ``RankCompetition.NR01.Odd.Ten.large,
+    ``RankCompetition.NR01.Odd.Ten.Scene.rules40,
+    ``RankCompetition.NR01.Odd.Ten.Scene.evidence,
+    ``RankCompetition.NR01.Odd.Ten.Scene.partial_cell,
+    ``RankCompetition.NR01.Odd.Ten.Scene.layout_triple,
+    ``RankCompetition.NR01.Odd.Ten.Scene.closed_chart,
+    ``RankCompetition.NR01.Odd.Ten.Scene.open_chart]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.reduce40, [
+    ``RankCompetition.NR01.Odd.Ten.capped,
+    ``RankCompetition.NR01.Odd.Ten.scene,
+    ``RankCompetition.NR01.Odd.Ten.large,
+    ``RankCompetition.NR01.Odd.Ten.Scene.basic40,
+    ``RankCompetition.NR01.Odd.Ten.Scene.contact_four,
+    ``RankCompetition.NR01.Odd.Ten.Scene.fortieth_tetra,
+    ``RankCompetition.NR01.Odd.Ten.Scene.no_overlap]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.from39, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.bit_witness,
+    ``RankCompetition.NR01.Odd.Ten.Verify.joint_excludes,
+    ``RankCompetition.NR01.Odd.Ten.Verify.danger,
+    ``RankCompetition.NR01.Odd.Ten.Verify.same_bit,
+    ``RankCompetition.NR01.Odd.Ten.Verify.flat_exit,
+    ``RankCompetition.NR01.Odd.Ten.Verify.see_iff,
+    ``RankCompetition.NR01.Odd.Ten.Verify.unsafe_pair,
+    ``RankCompetition.NR01.Odd.Ten.Verify.bitrow_of_mem]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.from40, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.bit_witness,
+    ``RankCompetition.NR01.Odd.Ten.Verify.conflict_excludes,
+    ``RankCompetition.NR01.Odd.Ten.Verify.meeting,
+    ``RankCompetition.NR01.Odd.Ten.Verify.see_iff]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.Gone.of_checks, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.from39,
+    ``RankCompetition.NR01.Odd.Ten.Verify.from40])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
