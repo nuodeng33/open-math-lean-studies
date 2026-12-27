@@ -2,6 +2,41 @@
 
 **Partial results.** The unrestricted real [GTZ conjecture](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/8fe53be9731b46f63a1484d7f9d60aeb95dd962a/randomized-and-low-rank-approximation/RA-18/README.md) remains unresolved here. [Model.lean](Lean/RA18/Model.lean) defines the target as `RA18.Original`. It uses real isometries, exactly $r$ distinct rows, nonzero determinant and the Euclidean operator norm of the inverse.
 
+## A rational test for all real rank-three instances
+
+[CubicCounts](Lean/RA18/CubicCounts.lean) gives a strict determinant criterion for **every row count**. Some real rank-three isometry with $n>3$ violates the conjecture if and only if there are $A\in\mathbb Q^{6\times3}$ and $w\in\mathbb Q^6$ satisfying
+
+$$
+w_i>0,\qquad \sum_i w_i<1,\qquad
+\det\!\left(A^\top\operatorname{diag}(\mathbf1_I-w)A\right)<0
+\quad\text{for each of the 20 triples }I.
+$$
+
+The six rows of $A$ represent weighted labels. There are no extra constraints on $A$. A passing input to `RA18.Weight.Cubic.check` would yield a counterexample at the explicit row count
+
+$$
+D=\prod_i\operatorname{den}(w_i),\qquad
+6\le N=\sum_i Dw_i < D .
+$$
+
+The proof uses $Dw_i$ copies of label $i$, then whitens the columns. Each row is tested with normalized weight $Dw_i/N\ge w_i$. Invertibility of a selected square block forces three distinct source labels. This is a finite rational check for a **given** input. The quantifier over rational inputs is unbounded. No passing input or universal exclusion is established here.
+
+* [CubicSign](Lean/RA18/CubicSign.lean) combines a positive plane and a negative test by congruence. [CubicOpen](Lean/RA18/CubicOpen.lean) applies the universal plane theorem below to a minimum obstruction. One small increase of all weights preserves a positive plane for each triple while making every losing witness strictly negative. The determinant must then be negative. Conversely, a single negative determinant forces full column rank and negativity on every triple rules out any positive semidefinite slack.
+* [CubicRat](Lean/RA18/CubicRat.lean) proves openness in all 24 real variables together and transfers feasibility to rational data. The theorem `original_rank_three` in [CubicCounts](Lean/RA18/CubicCounts.lean) establishes the equivalence with the original inverse norm statement. `through_three` extends the universal test to all cases of rank or corank at most three.
+* For related determinant methods in the six-row and seven-row unweighted cases see [Acevedo, Blekherman, Debus, Lee and Riener, §3.3](https://arxiv.org/html/2612.26932v1#S3.Thmtheorem30). The variable weights in the test above are essential when changing row count.
+
+[Independent AI review of the rational reduction](review-cubic.md)
+
+## Arbitrary deletions and the universal plane
+
+Let the weight sum at a minimum obstruction be $t<1$. [SparseUniversal](Lean/RA18/SparseUniversal.lean) gives a positive plane on the exterior of **every** $r$-set $I$, including sets that fail weak domination. At $n=2r$ this also gives a positive plane on every $r$-set itself. [SparseUniversalThree](Lean/RA18/SparseUniversalThree.lean) therefore forces a unique kernel line on every tight triple in the rank-three six-label problem. At least two selected rows detect the line.
+
+For the failed case, split a joint certificate at $I$ into two matrices $b,q$ using [the centered row evaluations](Lean/RA18/SparseUniversalPrices.lean). Their squared energies differ by $r-t$. Without a positive plane, the [hyperplane argument](Lean/RA18/SparseUniversalPlane.lean) and [orthogonal projection](Lean/RA18/SparseUniversalEnergy.lean) put that difference into one fixed direction on the $I$ side. Adding back the row evaluations can only increase the directional energy. The resulting rows each have squared norm one, and each column is supported on at most $r-1$ labels because $I$ itself fails. [Cauchy–Schwarz](Lean/RA18/SparseUniversalCap.lean) bounds the directional energy by $r-1$, contradicting the strict budget.
+
+For an arbitrary nonempty set of $p$ removed labels, [SparseRequired](Lean/RA18/SparseRequired.lean) supplies an exterior subspace of strict gains with dimension $k$ satisfying $k+p>r$. If the dimension from the spectral split satisfies $k+p=r+1$, one common tight selection is effective at every removed label. In particular, deleting one label leaves strict gains in every nonzero direction. A pair that occurs in no common effective contact also leaves strict gains in every nonzero direction. The exterior here can have more than $r$ rows.
+
+[AI review of the universal plane](review-universal.md) · [AI review of the deletion argument](review-required.md)
+
 ## How large would a weighted obstruction have to be?
 
 For each $r\ge1$, consider real row vectors $a_i\in\mathbb R^r$ spanning the space, with positive weights adding to one. Require one $r$-set $I$ for which
@@ -59,24 +94,24 @@ See the AI source reviews of [the deletion and extension tests](review-clique.md
 
 For each tight set $S$, choose **any** nonzero null vector $z_S$. Form the matrix $L_{Si}=(a_i^\top z_S)^2$. At any minimum of positive rank with independent row outer products, [ContactDrift](Lean/RA18/ContactDrift.lean) and [ContactRead](Lean/RA18/ContactRead.lean) give
 
-$
+$$
 \sum_i v_i\le0,\qquad Lv\ge0\quad\Longrightarrow\quad v=0 .
-$
+$$
 
 In particular $L$ has full column rank and $L^\top p=\mathbf1$ has a strictly positive solution. The argument uses the spanning theorem at the **perturbed** minimum. Each surviving tight set was tight before, and its chosen null test is still zero. Polarization at both weight vectors forces the covariance perturbation to vanish. The number of tight sets need not be minimal.
 
 [JointDrift](Lean/RA18/JointDrift.lean), [JointRate](Lean/RA18/JointRate.lean) and [JointPrices](Lean/RA18/JointPrices.lean) allow simultaneous first-order changes of rows and weights. They give a possibly different solution $p\ge0$ of the price equations satisfying
 
-$
+$$
 \sum_S p_S (\mathbf1_{i\in S}-w_i)(a_i^\top z_S)z_S=0
-$
+$$
 
 for every label. Some joint coefficients can be zero. When $N=r(r+1)/2$ and the rows are unit with independent outer products, [JointFrame](Lean/RA18/JointFrame.lean) and [JointLocal](Lean/RA18/JointLocal.lean) imply
 
-$
+$$
 \sum_S p_S z_S z_S^\top=I,\qquad
 \sum_{S\ni i}p_S z_Sz_S^\top a_i=w_i a_i .
-$
+$$
 
 [Independent AI review of the two certificates](review-joint.md)
 
@@ -84,9 +119,9 @@ $
 
 Assume unit rows, independent outer products and $N=r(r+1)/2$ at a positive-rank minimum of total weight below one. For each $(r-1)$-set $T$ let
 
-$
+$$
 B_T=\{b\in\mathbb R^r:\ g_T(x)+(b^\top x)^2\ge0\text{ for every }x\}.
-$
+$$
 
 Keep only sets allowing strict inequality for all nonzero inputs at some $b$. These $B_T$ are closed, nonempty subsets of the ambient Euclidean space.
 
@@ -103,9 +138,9 @@ AI source reviews cover [the added row and finite exceptions](review-link.md), [
 
 [ExteriorLine](Lean/RA18/ExteriorLine.lean) gives the all-rank obstruction criterion `RA18.Weight.obstruction_iff_planes`. At **any** minimum weighted obstruction of total weight below one, every weakly winning set $I$ of size $r$ has two vectors $x,y$ satisfying
 
-$
+$$
 g_{I^c}(ax+by)>0\quad\text{whenever }(a,b)\ne(0,0).
-$
+$$
 
 The plane can depend on $I$. The same plane works for all linear combinations in the display. The argument for this restriction uses no assumption of triangular support, equal rank and corank, unit rows or simple null directions. The complement can contain more than $r$ rows. At rank three on six labels, if both complementary triples win, each has a one-dimensional nullspace. This does not require that such a pair of triples exists.
 
@@ -120,11 +155,11 @@ The plane can depend on $I$. The same plane works for all linear combinations in
 
 [SparseSaturatedRank](Lean/RA18/SparseSaturatedRank.lean) proves a second necessary condition. For every weak winner $I$ in an extremal obstruction at the least failing rank, let $H_I$ be the matrix of its slack. Then
 
-$
+$$
 \operatorname{rank} H_I+\operatorname{rank} A_{I^c}>r.
-$
+$$
 
-In particular, a rank-one slack requires the exterior rows to span the entire input space. When $r=3$, any weak winner at a subunit minimum either has an effective label or has rank-one slack and full exterior rank. The latter case is still possible under this test alone.
+In particular, a rank-one slack requires the exterior rows to span the entire input space. When $r=3$, any weak winner at a subunit minimum either has an effective label or has rank-one slack and full exterior rank. The universal plane argument above excludes the second alternative at six labels.
 
 Here is the argument checked in [SparseSaturated](Lean/RA18/SparseSaturated.lean). Let $U$ be an $m$-dimensional subspace of zero slack, $m>0$. Assume the weighted selection theorem at rank $m$. Write $D$ and $E$ for the weight sums outside and inside $I$, and define
 $N(x)=\sum_{i\in I}(1-w_i)a_i(x)^2$,
@@ -134,10 +169,10 @@ The gap $g=N-F$ is invariant under translation by $U$. On $U$, $F=N$ is positive
 
 For any $x$, [interpolation](Lean/RA18/SparseSaturatedInside.lean) yields $y\in U$ with $F(y)\le E c$ and $N(x+y)\ge Q_L(x)+c$, where $c=\sum_{i\in L}w_i a_i(x)^2/(1-w_i)$. A nonzero direction losing after the exchange would satisfy $0<N(x)\le g(x)+Q_K(x)\le Q_L(x)$, forcing $c>0$. Invariance of the gap and [Young's inequality](Lean/RA18/SparseSaturatedEnergy.lean) would give
 
-$
+$$
 Q_K(x)+c\ \le\ F(x+y)\ \le\ F(x)/D+F(y)/(1-D)
 \ \le\ Q_K(x)+Ec/(1-D).
-$
+$$
 
 This contradicts $D+E<1$. At the least failing rank, the full null space is nonzero and proper, so its dimension qualifies for the two lower-rank selections.
 

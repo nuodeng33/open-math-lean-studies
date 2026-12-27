@@ -7,3 +7,5 @@ public import RA18.UnitPair
 public import RA18.TripleTests
 public import RA18.ExteriorLine
 public import RA18.SparseSaturatedRank
+public import RA18.CubicCounts
+public import RA18.SparseRequired

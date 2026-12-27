@@ -160,6 +160,62 @@ open Lean
 #print axioms RA18.Weight.Saturated.rank_one_spans
 #print axioms RA18.Weight.Saturated.three
 
+#print axioms RA18.Weight.Minimum.universal_two
+#print axioms RA18.Weight.Minimum.balanced_two
+#print axioms RA18.Weight.Universal.Data.failed
+#print axioms RA18.Weight.Universal.Data.relation
+#print axioms RA18.Weight.Universal.Data.total
+#print axioms RA18.Weight.Universal.contract
+#print axioms RA18.Weight.Universal.projected
+#print axioms RA18.Weight.Universal.Data.cap
+#print axioms RA18.Weight.Universal.Data.domination
+#print axioms RA18.Weight.Universal.Data.cross
+#print axioms RA18.Weight.Universal.Data.pay_sq
+#print axioms RA18.Weight.Universal.Data.variance
+#print axioms RA18.Weight.Universal.exists_data
+#print axioms RA18.Weight.Cubic.symmetric
+#print axioms RA18.Weight.Cubic.plane
+#print axioms RA18.Weight.Cubic.scalar_det
+#print axioms RA18.Weight.Cubic.negative
+#print axioms RA18.Weight.Cubic.neg_at
+#print axioms RA18.Weight.Cubic.strictly_negative
+#print axioms RA18.Weight.Cubic.no_selection
+#print axioms RA18.Weight.Cubic.full
+#print axioms RA18.Weight.Cubic.failure
+#print axioms RA18.Weight.Cubic.good
+#print axioms RA18.Weight.Cubic.isOpen_good
+#print axioms RA18.Weight.Cubic.dense
+#print axioms RA18.Weight.Cubic.check_iff
+#print axioms RA18.Weight.Cubic.failure_iff_rat
+#print axioms RA18.Weight.Cubic.copies_pos
+#print axioms RA18.Weight.Cubic.copies_eq
+#print axioms RA18.Weight.Cubic.size_lt
+#print axioms RA18.Weight.Cubic.size_lower
+#print axioms RA18.Weight.Cubic.from_counts
+#print axioms RA18.Weight.Cubic.original_rank_three
+#print axioms RA18.Weight.Cubic.through_three
+#print axioms RA18.Weight.obstruction_iff_universal
+#print axioms RA18.Weight.Minimum.triple_line
+#print axioms RA18.Weight.Minimum.triple_pair
+#print axioms RA18.Weight.Minimum.all_contacts
+#print axioms RA18.Weight.Universal.single_gain
+#print axioms RA18.Weight.Universal.witness_pair
+#print axioms RA18.Weight.Minimum.nonpositive_bound
+#print axioms RA18.Weight.Minimum.deletion
+#print axioms RA18.Weight.Minimum.drop_one
+#print axioms RA18.Weight.Minimum.drop_pair
+#print axioms RA18.Weight.Universal.required
+#print axioms RA18.Weight.Universal.pair
+#print axioms RA18.Weight.Universal.split
+#print axioms RA18.Weight.Universal.signs
+#print axioms RA18.Weight.Universal.Data.nonpositive_normal
+#print axioms RA18.Weight.Universal.Data.nonpositive_inj
+#print axioms RA18.Weight.Universal.Data.chosen
+#print axioms RA18.Weight.Universal.Data.energy
+#print axioms RA18.Weight.Universal.Data.orientation
+#print axioms RA18.Weight.Universal.Data.nonpositive_bound
+#print axioms RA18.Weight.Universal.Data.beyond
+
 private def expected : List (Name × List Name) := [
   (``RA18.basic_product, [``RA18.one_direction,
     ``RA18.Prices.simultaneous,
@@ -385,7 +441,82 @@ private def expected : List (Name × List Name) := [
     ``RA18.Weight.Saturated.line,
     ``RA18.Weight.weighted_one,
     ``RA18.Weight.weighted_two,
-    ``RA18.Weight.Saturated.rank_lt])]
+    ``RA18.Weight.Saturated.rank_lt]),
+  (``RA18.Weight.obstruction_iff_universal, [``RA18.Weight.Minimum.universal_two,
+    ``RA18.Weight.Minimum.exterior_two,
+    ``RA18.Weight.Universal.Data.failed,
+    ``RA18.Weight.Universal.Data.relation,
+    ``RA18.Weight.Universal.Data.total,
+    ``RA18.Weight.Universal.contract,
+    ``RA18.Weight.Universal.projected,
+    ``RA18.Weight.Universal.Data.cap,
+    ``RA18.Weight.Universal.Data.domination,
+    ``RA18.Weight.Universal.Data.cross,
+    ``RA18.Weight.Universal.Data.pay_sq,
+    ``RA18.Weight.Universal.Data.variance,
+    ``RA18.Weight.Universal.exists_data,
+    ``RA18.Weight.Joint.certificate]),
+  (``RA18.Weight.Minimum.all_contacts, [``RA18.Weight.Minimum.triple_line,
+    ``RA18.Weight.Minimum.triple_pair,
+    ``RA18.Weight.Universal.single_gain,
+    ``RA18.Weight.Universal.witness_pair,
+    ``RA18.Weight.Minimum.balanced_two]),
+  (``RA18.Weight.Cubic.original_rank_three, [``RA18.Weight.Minimum.universal_two,
+    ``RA18.Weight.Minimum.balanced_two,
+    ``RA18.Weight.Minimum.exterior_two,
+    ``RA18.Weight.Universal.Data.failed,
+    ``RA18.Weight.Universal.Data.relation,
+    ``RA18.Weight.Universal.Data.total,
+    ``RA18.Weight.Universal.contract,
+    ``RA18.Weight.Universal.projected,
+    ``RA18.Weight.Universal.Data.cap,
+    ``RA18.Weight.Universal.Data.domination,
+    ``RA18.Weight.Universal.Data.cross,
+    ``RA18.Weight.Universal.Data.pay_sq,
+    ``RA18.Weight.Universal.Data.variance,
+    ``RA18.Weight.Universal.exists_data,
+    ``RA18.Weight.Joint.certificate,
+    ``RA18.Weight.Cubic.symmetric,
+    ``RA18.Weight.Cubic.plane,
+    ``RA18.Weight.Cubic.scalar_det,
+    ``RA18.Weight.Cubic.negative,
+    ``RA18.Weight.Cubic.neg_at,
+    ``RA18.Weight.Cubic.strictly_negative,
+    ``RA18.Weight.Cubic.no_selection,
+    ``RA18.Weight.Cubic.full,
+    ``RA18.Weight.Cubic.failure,
+    ``RA18.Weight.Cubic.isOpen_good,
+    ``RA18.Weight.Cubic.dense,
+    ``RA18.Weight.Cubic.check_iff,
+    ``RA18.Weight.Cubic.failure_iff_rat,
+    ``RA18.Weight.Cubic.copies_pos,
+    ``RA18.Weight.Cubic.copies_eq,
+    ``RA18.Weight.Cubic.size_lt,
+    ``RA18.Weight.Cubic.size_lower,
+    ``RA18.Weight.Cubic.from_counts,
+    ``RA18.Weight.uniform,
+    ``RA18.Weight.uniform_claim,
+    ``RA18.inverse_iff]),
+  (``RA18.Weight.Cubic.through_three, [``RA18.Weight.Cubic.from_counts,
+    ``RA18.Weight.Cubic.failure_iff_rat,
+    ``RA18.Weight.Cubic.strictly_negative,
+    ``RA18.Weight.rank_or_corank_three]),
+  (``RA18.Weight.Minimum.deletion, [``RA18.Weight.Minimum.nonpositive_bound,
+    ``RA18.Weight.Universal.required,
+    ``RA18.Weight.Universal.split,
+    ``RA18.Weight.Universal.signs,
+    ``RA18.Weight.Universal.Data.nonpositive_normal,
+    ``RA18.Weight.Universal.Data.nonpositive_inj,
+    ``RA18.Weight.Universal.Data.chosen,
+    ``RA18.Weight.Universal.Data.energy,
+    ``RA18.Weight.Universal.Data.orientation,
+    ``RA18.Weight.Universal.Data.nonpositive_bound,
+    ``RA18.Weight.Universal.Data.beyond]),
+  (``RA18.Weight.Minimum.drop_pair, [``RA18.Weight.Universal.pair,
+    ``RA18.Weight.Universal.required,
+    ``RA18.Weight.Universal.Data.orientation,
+    ``RA18.Weight.Joint.certificate]),
+  (``RA18.Weight.Minimum.drop_one, [``RA18.Weight.Minimum.nonpositive_bound])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
