@@ -280,6 +280,12 @@ open Lean
 #print axioms RankCompetition.NR01.Shared.adaptive_zero
 #print axioms RankCompetition.NR01.Shared.connected_iff
 #print axioms RankCompetition.NR01.Shared.uniform_of_exact
+#print axioms RankCompetition.NR01.Gale.Sweep.interval156
+#print axioms RankCompetition.NR01.Gale.Sweep.interval168
+#print axioms RankCompetition.NR01.Gale.Sweep.interval180
+#print axioms RankCompetition.NR01.Gale.Sweep.interval192
+#print axioms RankCompetition.NR01.Gale.Sweep.interval204
+#print axioms RankCompetition.NR01.Gale.Sweep.interval216
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -1434,7 +1440,97 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Shared.uniform_two_less,
     ``RankCompetition.NR01.Shared.uniform_of_separated,
     ``RankCompetition.NR01.eleven_prediction,
-    ``RankCompetition.NR01.cover_two_less])]
+    ``RankCompetition.NR01.cover_two_less]),
+  (``RankCompetition.NR01.Gale.Sweep.interval156, [
+    ``RankCompetition.NR01.Gale.Sweep.single,
+    ``RankCompetition.NR01.Gale.Sweep.certified,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case156.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case157.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case158.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case159.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case160.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case161.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case162.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case163.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case164.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case165.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case166.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case167.closed]),
+  (``RankCompetition.NR01.Gale.Sweep.interval168, [
+    ``RankCompetition.NR01.Gale.Sweep.single,
+    ``RankCompetition.NR01.Gale.Sweep.certified,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case168.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case169.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case170.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case171.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case172.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case173.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case174.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case175.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case176.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case177.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case178.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case179.closed]),
+  (``RankCompetition.NR01.Gale.Sweep.interval180, [
+    ``RankCompetition.NR01.Gale.Sweep.single,
+    ``RankCompetition.NR01.Gale.Sweep.certified,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case180.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case181.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case182.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case183.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case184.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case185.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case186.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case187.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case188.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case189.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case190.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case191.closed]),
+  (``RankCompetition.NR01.Gale.Sweep.interval192, [
+    ``RankCompetition.NR01.Gale.Sweep.single,
+    ``RankCompetition.NR01.Gale.Sweep.certified,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case192.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case193.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case194.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case195.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case196.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case197.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case198.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case199.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case200.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case201.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case202.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case203.closed]),
+  (``RankCompetition.NR01.Gale.Sweep.interval204, [
+    ``RankCompetition.NR01.Gale.Sweep.single,
+    ``RankCompetition.NR01.Gale.Sweep.certified,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case204.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case205.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case206.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case207.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case208.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case209.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case210.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case211.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case212.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case213.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case214.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case215.closed]),
+  (``RankCompetition.NR01.Gale.Sweep.interval216, [
+    ``RankCompetition.NR01.Gale.Sweep.single,
+    ``RankCompetition.NR01.Gale.Sweep.certified,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case216.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case217.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case218.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case219.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case220.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case221.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case222.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case223.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case224.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case225.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case226.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case227.closed])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
