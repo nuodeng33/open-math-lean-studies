@@ -1,3 +1,4 @@
+import FirstPoleWideMixedB
 import FirstPeakOcticGrowth
 
 /-! The odd response of the low displacement at a quartic pole. The ninth identity retains its scaled constant product even when the relative constant itself has a pole. -/
@@ -35,7 +36,7 @@ theorem edge {u p a b : K} {w : RowInput K}
     by_cases h : b=0
     · rw [h,map_zero] at eq ⊢
       have e : low d 0 (φ a) 0 (3*d.r-(d.B-2*d.l)) 5=0 := congrFun eq 6
-      simp only [low,zero_mul,add_zero] at e
+      simp only [Tenth.Rescaled.low,zero_mul,add_zero] at e
       linear_combination e
     have two : IsUnit (2:DualNumber K) := by
       simpa only [map_ofNat] using (isUnit_iff_ne_zero.mpr (by norm_num : (2:K)≠0)).map φ
@@ -163,7 +164,7 @@ def Response (A : ValuationSubring K) (Y : K[X]) (w : RowInput K) (o : K) :=
     (v q=1 ∧ r=0 ∧ l=2*red A q*g ∧ v w.r≤v o) ∨
     (1<v q ∧ r=0 ∧ g=0 ∧ v w.r<v o)
 
-omit model hc in
+omit model hc [Algebra PencilField K] in
 theorem reduced_linear :
     let z := w.t⁻¹
     1<A.valuation (z*w.c) → A.valuation (z*w.r)<A.valuation o := by

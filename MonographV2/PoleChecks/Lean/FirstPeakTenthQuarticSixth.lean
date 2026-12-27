@@ -31,6 +31,7 @@ theorem flat {d : Division R} (g : Good d) (sr : d.s=0) (rr : d.r^2=0) :
   simp only [Division.J,Division.A,Division.B,Division.k,Division.l]
   ring
 
+omit [Nontrivial R] in
 theorem flat_head {d : Division R} (g : Good d) (e : assemble d 0 1 0=0) (s : d.s=0)
     (r : d.r^2=0) (f : d.F=1) (j : d.J=0) (p : d.P=0) :
     d.r=0 ∧ d.B-2*d.l=0 := by

@@ -91,6 +91,7 @@ theorem raw (i : ℕ) :
   rw [q,map_zero]
   exact zero_le
 
+omit [CharZero K] in
 include z free s in
 theorem integral (i : ℕ) : A.valuation (packed y w d o i)≤1 := by
   let v := A.valuation

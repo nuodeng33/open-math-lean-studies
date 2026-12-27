@@ -54,7 +54,7 @@ jobs:
           path: |
             ${{ runner.temp }}/check-work/Objects
             ${{ runner.temp }}/check-work/Records
-          key: poles-4371-52155705280-1
+          key: poles-4371-52157271199-1
       - name: Check both pencils through the inputs to the nine projection tables
         id: conclusion
         run: |
@@ -68,10 +68,3 @@ jobs:
           path: ${{ runner.temp }}/check-work/Report
           retention-days: 7
           if-no-files-found: warn
-      - uses: actions/cache/save@v4
-        if: always() && steps.conclusion.outcome != 'skipped' && !cancelled()
-        with:
-          path: |
-            ${{ runner.temp }}/check-work/Objects
-            ${{ runner.temp }}/check-work/Records
-          key: poles-4371-${{ github.run_id }}-${{ github.run_attempt }}
