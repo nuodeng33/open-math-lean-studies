@@ -56,7 +56,7 @@ theorem labels_reflect (v : ℕ → K) :
   rw [←NormalB.centered_series t]
   apply congrArg NormalB.target
   funext j
-  rw [exact_slot n 32 j.val (by omega),Source.coefficients]
+  rw [OrderedB.values,exact_slot n 32 j.val (by omega),Source.coefficients]
   by_cases a : j.val=29
   · norm_num [labels,plug,a]
   have e : targetIndex j.val≠16 := by unfold targetIndex;split_ifs <;> omega
@@ -115,6 +115,7 @@ structure Witness (ι : A →ₐ[ℚ] K) (ψ : A →ₐ[ℚ] F) (ν : Valuation 
   rows : let y := ι ∘ launch s t u v w
          Model ν (NormalB.target (labels y)) (full y c)
 
+omit [IsDomain A] in
 theorem advanced (ι : A →ₐ[ℚ] K) (s t : Side) (u v : A) (w : ℕ → A) :
     ι ∘ launch s t u v w=advance (degree s) (degree t) (ι u) (ι v) (ι ∘ w) := by
   funext j
@@ -135,7 +136,6 @@ theorem Witness.observe (h : Witness ι ψ ν s t u v w c) (q : Bool) (hv : Plac
     exact h.eta
   obtain ⟨p,n⟩ := PolarLayer.Calc.both h.rows
   obtain ⟨z,r,m⟩ := response s t u v w ψ q h.small hv h.unit ι c nu nw p n
-  dsimp only at m
   rw [advanced] at m
   have chart : Chart s t (ι u) (ι v) c (ι ∘ w) (ι ∘ z) :=
     normalized h.a h.b (by rw [Function.comp_apply,h.unit,map_one]) m
