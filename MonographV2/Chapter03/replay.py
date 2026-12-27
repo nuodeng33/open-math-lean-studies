@@ -552,6 +552,19 @@ POLE_REPORTS = {
                 "MultiplicationBudget.BRowBridge.third.eq_1": 3,
             },
         }),
+    "PoleTiedBaseParts7583c9550d94": (
+        "6196437401d35f271e9aa2738d67230ce6ad623d7a86830be05ae5645d2735fc", {
+            "FirstPoleTiedModel": {
+                "MultiplicationBudget.BRowBridge.lOf.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.pOf.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.secD.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.secQuot.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.secR.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.secV.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.vOf.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.wOf.eq_1": 3,
+            },
+        }),
 }
 POLE_NAMES = {name for _,signature in POLE_REPORTS.values()
               for row in signature.values() for name in row}
