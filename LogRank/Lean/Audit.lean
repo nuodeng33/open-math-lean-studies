@@ -217,6 +217,10 @@ open Lean
 #print axioms LogRank.CorrectionPower.structure_protocol
 #print axioms LogRank.CorrectionPower.result
 #print axioms LogRank.CorrectionPower.spectral
+#print axioms LogRank.Correlation.Calibrated.mass
+#print axioms LogRank.Correlation.Calibrated.strong
+#print axioms LogRank.Correlation.alternative
+#print axioms LogRank.Correlation.not_claim_iff_packed
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -1097,7 +1101,31 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Weighted.defect_gram,
     ``LogRank.Weighted.corrected,
     ``LogRank.Correlation.All.protocol,
-    ``LogRank.SignTest.rounded])]
+    ``LogRank.SignTest.rounded]),
+  (``LogRank.Correlation.Calibrated.mass, [
+    ``LogRank.Correlation.Calibrated.full,
+    ``LogRank.Correlation.masked_rank,
+    ``LogRank.Correlation.Calibrated.subrank,
+    ``LogRank.Correlation.Calibrated.moment,
+    ``LogRank.OrthogonalBound.make]),
+  (``LogRank.Correlation.Calibrated.strong, [
+    ``LogRank.Correlation.Calibrated.mass,
+    ``LogRank.Correlation.Calibrated.lower_order,
+    ``LogRank.ProductGrowth.small_growth,
+    ``LogRank.Unified.from_stability]),
+  (``LogRank.Correlation.alternative, [
+    ``LogRank.Correlation.Calibrated.strong,
+    ``LogRank.Correlation.Optimum.stable,
+    ``LogRank.Correlation.Optimum.cal,
+    ``LogRank.Correlation.Optimum.large,
+    ``LogRank.Correlation.maximize,
+    ``LogRank.Stable.large_joint]),
+  (``LogRank.Correlation.not_claim_iff_packed, [
+    ``LogRank.Correlation.alternative,
+    ``LogRank.Correlation.price_bound,
+    ``LogRank.Sparse.PolyEdits.claim,
+    ``LogRank.not_claim_iff_joint,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

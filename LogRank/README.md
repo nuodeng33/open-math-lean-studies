@@ -505,6 +505,26 @@ In particular $bs\le s+\sqrt{ms}+d^{1/4}s^{3/4}$. [CorrectionPower.spectral](Lea
 
 The [dimension estimate](Lean/LogRank/WeightedPower.lean) uses any real function space $V$ containing the constants and columns and satisfying $V^2\subseteq(1+P)V+E$. If $\dim V\le2^s$, $\dim P+1\le b^2s$ and $\dim E+1\le b^4s$, the Hilbert sum at $z=1/(2b^2)$ gives $H_s\le(4b)^{2s}$. This feeds the power protocol directly. The spaces for the real correction are computed on the original rectangle. The defect need not stay small under restrictions.
 
+## Simultaneous control of density and product growth
+
+[Correlation.not_claim_iff_packed](Lean/LogRank/PackedCriterion.lean) characterizes **failure** of the conjecture. For every two natural numbers $A,p$ one would need a finite table $f$ and an integer $h\ge\max(H(r), A H(r)^p)$ with $2\le r$, $h^8\le r$ and **all** the following properties on that table.
+
+1. It is stable at feature degree $h$ and exponent $2^{33}h^8$, and satisfies both earlier [joint obstructions](#simultaneous-growth-on-the-two-sides).
+2. Fix one color to predict on the entire table, with error fraction $0<e\le1/2$. Put $K=256h$, $p_0=2h(h^2+1)$ and $a=4Kp_0$. For every nonempty rectangle $R$ with error rate $e_R$ for this **same** color,
+$$
+   \frac{|R|}{|X||Y|}\le \max(1/2,e_R/e)^a.
+$$
+3. In either orientation, write $V=1+\operatorname{col}M$. For **every** real nonzero subspace $S$ of the degree-at-most-$h$ features, for every $1\le d\le h$,
+$$
+    \dim(V^d S)> h^{2d}\dim S .
+$$
+
+The [selection](Lean/LogRank/JointMaximum.lean) maximizes relative area divided by the product of the floored error to power $a$ and the three-rank cost to power $(a+1)2^{33}h^8$. The color is also optimized. On smaller rectangles the three ranks do not increase. In the other direction, the floored error times the area does not increase for the fixed color. Clearing this factor recovers exactly the desired [stability exponent](Lean/LogRank/PenaltyStability.lean). A small-rank winner or one hitting twice the floor gives a sparse edit witness instead.
+
+The [growth argument](Lean/LogRank/CalibratedGrowth.lean) uses the whole selected table. Deleting one row in the rate comparison bounds its excess without losing any anchor. On the support of each nonzero seed function the [trace bound](Lean/LogRank/SeedMass.lean) can now be applied after division by that function. If growth failed, the linear Plünnecke argument applied to $V^d$ would supply a common seed whose growth remains small for $h^2+1$ iterations. The support lower bound provided by stability contradicts the trace estimate at that order. In the converse direction the earlier joint obstruction suffices and the Chapter 7 cover theorem occurs on that path.
+
+These conditions place the analytic and algebraic estimates on a common restriction. No contradiction between them has been proved.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.
