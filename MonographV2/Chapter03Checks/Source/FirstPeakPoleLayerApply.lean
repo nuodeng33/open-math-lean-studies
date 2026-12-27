@@ -47,7 +47,6 @@ theorem generic_at [CharZero (ResidueField A)] (hc : CenteredAtZero A.valuation)
   have a : AlgebraicIndependent ℚ y := residual_labels hc
   have even (i : Fin 31) (hi : i.val%2=0) : red A (label K i)=y i := by
     rw [FiniteLayer.label,ite_eq_left hi]
-    rfl
   have odd (i : Fin 31) (hi : i.val%2≠0) : red A (label K i)=y i/y 29 := by
     have k : label K i*constants K 29=constants K i := by
       rw [FiniteLayer.label,ite_eq_right hi,div_mul_cancel₀ _

@@ -97,7 +97,8 @@ theorem unpack (hy : Centered Y0 32) (hd : w.d=1) (tn : t≠0) (on' : o≠0) :
   simp only [error,jx,ty,ny,Bool.false_eq_true,ite_true,ite_false,
     leadJ,leadP,Expr.read_add,Expr.read_sub,Expr.read_mul,h,c,num_read,f0,g0]
   unfold z
-  constructor <;> norm_num <;> ring
+  constructor <;> norm_num
+  ring
 
 theorem equation (hy : Centered Y0 32) (hd : w.d=1) (tn : t≠0) (on' : o≠0)
     (hs : (secS Y0 w).coeff 7=0) :
@@ -162,6 +163,7 @@ theorem label_at (h : Powers A Y0 ρ) (ht : A.valuation ρ^2≤A.valuation t)
     map_mul,map_pow]
   exact mul_le_mul ho (re (by omega)) zero_le zero_le
 
+omit [CharZero K] in
 theorem controlled (h : Powers A Y0 ρ)
     (ht : A.valuation ρ^2≤A.valuation t) (ho : A.valuation (Y0.coeff 29)≤A.valuation o)
     (a0 : A.valuation (evenHead Y0 w)≤A.valuation t)

@@ -74,7 +74,7 @@ def HighInput {R : Type} [CommRing R] [Algebra ℚ R] (x : ℕ → R) :=
   (letter 42).read x=(Xst*lead).read x
 
 theorem letter_read {R : Type} [CommRing R] [Algebra ℚ R] (x : ℕ → R) (i : ℕ)
-    (p : 0<i) (h : i≤42) : (letter i).read x=x i := by
+    (p : 0 < i) (h : i ≤ 42) : (letter i).read x=x i := by
   have g := value_atom x (i:=i-1) (d:=0) (by omega) (by decide)
   rw [pow_zero,one_mul,Nat.sub_add_cancel p] at g
   exact g

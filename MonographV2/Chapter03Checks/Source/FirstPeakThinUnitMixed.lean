@@ -105,18 +105,30 @@ theorem at_zero (hy : Centered Y 32) (hY : scale (-1) 32 Y=Y)
       norm_num
     rw [show (-X:K[X])=C (-1)*X by simp,comp_C_mul_X_coeff,p] at t
     linear_combination -t/2
-  have vi : V.comp (-X)=V := by simpa [scale] using V0
-  have wi : W.comp (-X)=W := by simpa [scale] using W0
-  have pi : P.comp (-X)=P := by simpa [scale] using P0
-  have ti : d.T.comp (-X)=d.T := by simpa [scale] using T0
-  have li : d.L.comp (-X)=d.L := by simpa [scale] using L0
-  have ui : U.comp (-X)=U := by simpa [scale] using U0
+  have vi : V.comp (-X)=V := by
+    norm_num [Dilation.scale] at V0
+    exact V0
+  have wi : W.comp (-X)=W := by
+    norm_num [Dilation.scale] at W0
+    exact W0
+  have pi : P.comp (-X)=P := by
+    norm_num [Dilation.scale] at P0
+    exact P0
+  have ti : d.T.comp (-X)=d.T := by
+    norm_num [Dilation.scale] at T0
+    exact T0
+  have li : d.L.comp (-X)=d.L := by
+    norm_num [Dilation.scale] at L0
+    exact L0
+  have ui : U.comp (-X)=U := by
+    norm_num [Dilation.scale] at U0
+    exact U0
 
   let Q := Wide.lower d.T V W d.L P U z 1 d.s d.r
   have qi : Q.comp (-X)=Q := by
     have p0 : P.coeff 11=0 := odd P pi 11 (by decide)
     simp only [Q,Wide.lower,Wide.quad,Wide.lin,Wide.Q,Wide.E,Wide.J,Wide.B,r,p0,
-      mul_zero,neg_zero,map_zero,zero_mul,add_zero,one_mul,add_comp,sub_comp,mul_comp,
+      mul_zero,neg_zero,map_zero,zero_mul,add_zero,zero_comp,add_comp,sub_comp,mul_comp,
       C_comp,pow_comp,X_comp,neg_sq,vi,wi,pi,ti,li,ui]
   have lo (j : ℕ) (hj : j%2=1) : level d z j=0 := by
     change Q.coeff j-Q.coeff 8*V.coeff j=0
@@ -125,7 +137,8 @@ theorem at_zero (hy : Centered Y 32) (hY : scale (-1) 32 Y=Y)
     have q9 : nine d z=0 := by rw [nine,lo 9 (by decide),lo 11 (by decide),mul_zero,sub_zero]
     have v0 (t : ℕ) (l : t%2=1) : d.V.coeff t=0 := odd V vi t l
     have p0 : (pOf d.Y d.T).coeff j=0 := odd P pi j (by omega)
-    rw [beta,lo j (by omega),q9,v0 j (by omega),v0 (j-2) (by omega),p0]
+    simp only [beta]
+    rw [lo j (by omega),q9,v0 j (by omega),v0 (j-2) (by omega),p0]
     ring
   have t : d.N=0 := by
     rw [Division.N,show d.P=0 from rfl,show (pOf d.Y d.T).coeff 7=0 from odd P pi 7 (by decide),
@@ -164,6 +177,7 @@ open Tenth
 variable {R : Type} [CommRing R] [Nontrivial R]
     {d : Division R}
 
+omit [Nontrivial R] in
 theorem mixed_zero (g : Rescaled.Good d)
     (xs : d.s=0) (xr : d.r=0) (a : d.A=0) (b : d.B=2*d.l)
     (f : d.F=1) (k : d.k=0) (j : d.J=0) (h : d.H=0) (p : d.P=0) (l : d.l^2=0) :
@@ -214,7 +228,7 @@ open Source.Calc RatJet Direction
 variable [Algebra ℚ R]
 
 theorem leading (x : ℕ → R) (hx : x 0^(1+1)=0) (ha : x 7=0) (l : 3*x 1-8*x 2=0) :
-    let d := trial (X^32+C (x 0*x 1)*X^29) (Head.raw x) (x 0*x 6)
+    let d := trial (X^32+C (x 0*x 1)*X^29) (Tenth.Head.raw x) (x 0*x 6)
     3*(d.V.coeff 1-d.l*d.V.coeff 4+d.G*d.V.coeff 2)= -4*d.F*d.G ∧
     d.A=0 ∧ d.k=0 := by
   let G := eps*letter 4
@@ -224,26 +238,26 @@ theorem leading (x : ℕ → R) (hx : x 0^(1+1)=0) (ha : x 7=0) (l : 3*x 1-8*x 2
   let σ := letter 0
   let B := letter 1
   have q := Expr.eq_of_agrees x hx (by decide +kernel :
-    Expr.agrees 1 (num 3*(slot Head.V 1-slot Head.W 1*slot Head.V 4+G*slot Head.V 2))
+    Expr.agrees 1 (num 3*(slot Tenth.Head.V 1-slot Tenth.Head.W 1*slot Tenth.Head.V 4+G*slot Tenth.Head.V 2))
       ((zro-num 4)*F*G+(zro-num 6)*eps*(num 3*σ-num 8*B)*D+
         eps*A*A*(num 42*σ-num 117*B)+num 30*G*A*D-num 10*G*A*A*A)=true)
   have u := Expr.eq_of_agrees x hx (by decide +kernel :
-    Expr.agrees 1 (slot Head.V 6) ((zro-num 2)*A)=true)
+    Expr.agrees 1 (slot Tenth.Head.V 6) ((zro-num 2)*A)=true)
   have k := Expr.eq_of_agrees x hx (by decide +kernel :
-    Expr.agrees 1 (slot Head.W 2) (num 3*A)=true)
+    Expr.agrees 1 (slot Tenth.Head.W 2) (num 3*A)=true)
   simp only [G,F,A,D,σ,B,Expr.read_add,Expr.read_mul,Expr.read_sub,slot_read,
-    ←Head.v_eq x hx,←Head.w_eq x hx,num_read,map_ofNat,eps_read,zero_read,zero_sub,
+    ←Tenth.Head.v_eq x hx,←Tenth.Head.w_eq x hx,num_read,map_ofNat,eps_read,zero_read,zero_sub,
     letter_read x (by decide : 0<42),letter_read x (by decide : 1<42),
     letter_read x (by decide : 2<42),letter_read x (by decide : 3<42),
     letter_read x (by decide : 4<42),letter_read x (by decide : 6<42)] at q u k
-  change (vOf (poly x Head.Y) (poly x Head.T)).coeff 6= -2*x 7 at u
-  change (wOf (poly x Head.Y) (poly x Head.T)).coeff 2=3*x 7 at k
+  change (vOf (poly x Tenth.Head.Y) (poly x Tenth.Head.T)).coeff 6= -2*x 7 at u
+  change (wOf (poly x Tenth.Head.Y) (poly x Tenth.Head.T)).coeff 2=3*x 7 at k
   have hh : x (6+1)=0 := ha
   have ll : 3*x (0+1)-8*x (1+1)=0 := l
   simp only [hh,ll,mul_zero,zero_mul,add_zero,sub_zero] at q
   rw [ha,mul_zero] at u k
   dsimp only
-  rw [←Head.target x hx,trial,Head.prefix_eq x hx]
+  rw [←Tenth.Head.target x hx,trial,Tenth.Head.prefix_eq x hx]
   exact ⟨q,u,k⟩
 
 #print axioms mixed_zero

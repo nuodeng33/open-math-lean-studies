@@ -117,17 +117,18 @@ theorem Link.negate (h : Centered Y0 32) (j : Link v Y0 w) :
   · rw [p0,j.hp,entry,entry,section_dilates n h,(big n (section_center _ _)).2,
       exact_slot n 20 11 (by decide)]
     norm_num
-  · rw [z0];simpa [dilate] using j.hz
-  · rw [q0,z0];simpa [dilate] using j.hq
-  · rw [t0];simpa [dilate] using j.hd
+  · rw [z0];norm_num [dilate];exact j.hz
+  · rw [q0,z0];norm_num [dilate];exact j.hq
+  · rw [t0];norm_num [dilate,j.hd]
   · simpa [dilate] using j.hs
-  simpa [dilate] using j.hf
+  norm_num [dilate,j.hf]
 
 theorem both (h : Model ν Y0 w) (j : Link v Y0 w) :
     Constraints v w.x ∧ Constraints (neg v) w.x := by
   refine ⟨realize h j,?_⟩
   have y := realize (PolarLayer.Calc.reflected h) (j.negate h.center)
-  simpa [dilate] using y
+  norm_num [dilate] at y
+  exact y
 
 #print axioms realize
 #print axioms data_values

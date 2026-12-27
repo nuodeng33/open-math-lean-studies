@@ -51,7 +51,7 @@ theorem unbounded_product (h : test u w 0 1 0 0 0) : False := by
   have q : u=0 := by linear_combination -a/5
   have y : w.b=0 := by linear_combination (3*q-l)/8
   have nz : w.g≠0 := fun g => nontrivial active l g rfl j
-  rw [l,q,n] at k
+  rw [l,n,q] at k
   have f0 := (mul_eq_zero.mp (show w.f*w.g=0 by linear_combination k/4)).resolve_right nz
   obtain ⟨_,r1,r2,r3⟩ := read_first f
   exact nz (erase_beta x f0 q y r1 r2 r3)
