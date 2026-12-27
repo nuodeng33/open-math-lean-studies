@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-PACKETS = (ROOT / "EditionOne", ROOT / "TransferIndex", ROOT / "ExtraIndex", ROOT / "Finite", ROOT / "Shift", ROOT / "Chapter03", ROOT / "Chapter04", ROOT / "Chapter06", ROOT / "Chapter10", ROOT)
+PACKETS = (ROOT / "EditionOne", ROOT / "TransferIndex", ROOT / "ExtraIndex", ROOT / "Finite", ROOT / "Shift", ROOT / "Chapter03", ROOT / "Short193Receipts", ROOT / "Chapter04", ROOT / "Chapter06", ROOT / "Chapter10", ROOT)
 
 
 def verify_printed_sources(folder):

@@ -1,8 +1,8 @@
 # Short193
 
-This directory contains a candidate proof of system 193 over the field of 31 elements. The source-only check restores 98 modules, including 16 dependencies from Chapter03, and matches the 21 generators to ReviewB. The first eleven equations have 834 terms. The other ten are quadratic products of direction variables. The four original targets concern `b,w,g,r`. Two more endpoints concern the ideal of the first eleven equations and vanishing in arbitrary commutative algebras.
+The proof of system 193 over the field of 31 elements passed strict compilation and independent kernel replay. See the [accepted transcript](../Short193Receipts/README.md). The source-only check restores 98 modules, including 16 dependencies from Chapter03, and matches the 21 generators to ReviewB. The first eleven equations have 834 terms. The other ten are quadratic products of direction variables. The four original targets concern `b,w,g,r`. Two more endpoints concern the ideal of the first eleven equations and vanishing in arbitrary commutative algebras.
 
-The candidate replaces the tail of an arithmetic derivation with two rounds of linear combinations and shifts. Shifted terms outside the original table must cancel before passing each result back into the table. The checker uses exact integer coefficient identities in Lean. Numerical generation alone gives no receipt.
+The proof replaces the tail of an arithmetic derivation with two rounds of linear combinations and shifts. Shifted terms outside the original table must cancel before passing each result back into the table. The checker uses exact integer coefficient identities in Lean. Numerical generation alone gives no receipt.
 
 ## Check inputs
 
