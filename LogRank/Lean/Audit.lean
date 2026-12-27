@@ -129,6 +129,12 @@ open Lean
 #print axioms LogRank.Paired.light_of_outside
 #print axioms LogRank.Paired.strip_bound
 #print axioms LogRank.Paired.band
+#print axioms LogRank.Paired.pivot_exists
+#print axioms LogRank.Paired.Pivot.product
+#print axioms LogRank.Paired.coupled_fill
+#print axioms LogRank.Paired.paired_powers
+#print axioms LogRank.Paired.rate
+#print axioms LogRank.Paired.paired_rate
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -617,7 +623,32 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Paired.light_of_outside]),
   (``LogRank.Paired.band, [
     ``LogRank.Paired.full_bound,
-    ``LogRank.Paired.lower])]
+    ``LogRank.Paired.lower]),
+  (``LogRank.Paired.pivot_exists, [
+    ``LogRank.Paired.best_partial,
+    ``LogRank.Paired.open_fill,
+    ``LogRank.Paired.square_from_near]),
+  (``LogRank.Paired.Pivot.product, [
+    ``LogRank.Paired.Pivot.tilt_out,
+    ``LogRank.Paired.SquareLaw.coefficient,
+    ``LogRank.Paired.rank_mod,
+    ``LogRank.Paired.Lifts.outside]),
+  (``LogRank.Paired.coupled_fill, [
+    ``LogRank.Paired.pivot_exists,
+    ``LogRank.Paired.Pivot.product,
+    ``LogRank.Paired.residual_law,
+    ``LogRank.Paired.remove_cut]),
+  (``LogRank.Paired.paired_powers, [
+    ``LogRank.Paired.coupled_fill,
+    ``LogRank.ProductGrowth.same_powers]),
+  (``LogRank.Paired.rate, [
+    ``LogRank.Paired.slice_bound,
+    ``LogRank.Paired.Rate.tail,
+    ``LogRank.Paired.Rate.inside]),
+  (``LogRank.Paired.paired_rate, [
+    ``LogRank.Paired.coupled_fill,
+    ``LogRank.Paired.rate,
+    ``LogRank.Paired.Generates.consecutive])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

@@ -246,6 +246,33 @@ $$
 $$
 The proof uses the Outside lower bound on new products after the controls in $S$ have been allowed for free. These tests give additional restrictions on a hypothetical obstruction. The estimates do not establish that a violating direction must exist.
 
+## Simultaneous generation at every degree
+
+For every finite Boolean table there is a choice of $C\subseteq V$ of **minimum dimension** subject to $V^2=V+CV$, such that with $Z=M^\top(C^\perp)$,
+$$
+ \dim C+\dim Z=r,\qquad ZW=W^2.
+$$
+[CoupledFill.lean](Lean/LogRank/CoupledFill.lean) proves the selection, allowing any background space containing $V$ in the left-hand quotient. The choice matters. For the displayed version, adjoining the constants on the left gives $\dim(C+\mathbb R1)+\dim Z\le r+1$. By [PairedPowers.lean](Lean/LogRank/PairedPowers.lean) the same pair works for all real seed spaces $S,T$ and all $i,j\ge0$,
+$$
+ (C+\mathbb R1)^i (VS)=V^{i+1}S,\qquad Z^j(WT)=W^{j+1}T.
+$$
+Generation persists under arbitrary pullback. Minimality and the dimension identity refer to the original table.
+
+**Selection.** The case $C=0$ is immediate. In positive minimum dimension, take a hyperplane $P$ maximizing $\dim(V+PV)$ among those extendible to an optimal space. [SquarePivot.lean](Lean/LogRank/SquarePivot.lean) chooses an extension $C=P+\mathbb Ru$ with $u^2\notin V+PV$. If all nearby extending vectors had squares in $V+PV$, second differences and polarization would put the entire square there. [SpaceLifts.lean](Lean/LogRank/SpaceLifts.lean) supplies the required rank semicontinuity. For each real linear functional $\ell$, move $p\in P$ to $(1+t\ell(u))p-t\ell(p)u$. The same square stays out for all sufficiently small $t$ by [maximality](Lean/LogRank/TiltPivot.lean).
+
+Write $M=D+B$ with columns of $D$ in $C$ and rows of $B$ in $Z$. The entrywise square of $D$ equals $M$ modulo a matrix with rows in $ZW$. If $D_y=p_y+c_yu$ is a column, the distinguished coordinate in the moving presentation of $(1+t\ell(u))D_y$ is $c_y+t\ell(D_y)$. The [quotient rank estimate](Lean/LogRank/CoordinateLaw.lean) forces its square as a function of $y$ into $ZW$. Second differences imply $(\ell(D_y))^2\in ZW$ for every $\ell$. Polarization now puts all products of rows of $D$ into $ZW$, proving the claimed equality.
+
+**Growth rates.** For $a_i=\dim(V^iS)$ and $b_j=\dim(W^jT)$, [paired_rate](Lean/LogRank/JointRate.lean) proves for $i,j\ge1$ and positive denominators
+$$
+ i\left(\frac{a_{i+1}}{a_i}-1\right)+
+ j\left(\frac{b_{j+1}}{b_j}-1\right)\le r-1 .
+$$
+The checked statement is cross-multiplied and also holds at zero dimensions. The [one-sided estimate](Lean/LogRank/GradedRate.lean) holds even in successive quotients. For $UD\subseteq E$,
+$$
+ (n+1)\Delta(E,U^{n+1}S)\le (\dim U+n)\Delta(D,U^nS).
+$$
+The proof filters by the number of factors from a codimension-one subspace. [HilbertSlice.lean](Lean/LogRank/HilbertSlice.lean) bounds the contribution from the additional line at each step. Applying the estimate in the two smaller generating spaces gives the joint bound. This excludes simultaneous growth close to the separate maximal rates. It still allows both rates to be much larger than a power of the logarithm at the degrees tested by the current joint obstruction.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.
