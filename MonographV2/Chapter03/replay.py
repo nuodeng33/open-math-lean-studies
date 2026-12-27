@@ -436,6 +436,9 @@ POLE_REPORTS = {
                 "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.formula_p3.eq_1": 3,
                 "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.formula_p5.eq_1": 3,
             },
+            "FirstPeakFiniteExits": {
+                "MF25.ReflectionSixthPacket.Constant.J.eq_1": 3,
+            },
         }),
     "TenModule": (
         "d309618fb709e816c969e760e758e38c4687c58d2706000bce964df8ee16f1d5", {
@@ -593,6 +596,92 @@ POLE_REPORTS = {
         "c69d3dff4c8d2604e9c3cf6d72b4de43d682344084b92fbd03efe10ffea3a325", {
             "FirstPoleFreeSeven": {
                 "MultiplicationBudget.BReflection.GeometricMass.Tail.Quartic.e7.eq_1": 3,
+            },
+        }),
+    "PeakGrowthAudit4571d20a1139": (
+        "0e144cf8f05778a223d1a03d4e9b0fd5bc22bcd6d27a355b99aa228a912eb651", {
+            "FirstPeakTenthIntegral": {
+                "MF25.ReflectionSixthPacket.Constant.J.eq_1": 3,
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.entry.congr_simp": 3,
+            },
+            "FirstPeakTenthLift": {
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Direction.family.eq_1": 3,
+            },
+            "FirstPeakOcticPairedIntegral": {
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.h0.eq_1": 3,
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.h1.eq_1": 3,
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.h10.eq_1": 3,
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.h2.eq_1": 3,
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.h3.eq_1": 3,
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.h4.eq_1": 3,
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.h5.eq_1": 3,
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.h6.eq_1": 3,
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.h7.eq_1": 3,
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.h8.eq_1": 3,
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.h9.eq_1": 3,
+            },
+            "FirstPeakSixRead": {
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.entry.congr_simp": 3,
+                "MultiplicationBudget.BReflection.GeometricMass.rat.eq_1": 3,
+            },
+            "FirstPeakConic": {
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.restrictResidue.congr_simp": 3,
+            },
+            "FirstPeakLayerInitial": {
+                "MultiplicationBudget.BReflection.GeometricMass.rat.eq_1": 3,
+            },
+            "FirstPeakLayerFactors": {
+                "MultiplicationBudget.BRowBridge.lOf.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.pOf.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.secD.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.secQuot.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.secR.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.secV.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.vOf.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.wOf.eq_1": 3,
+            },
+        }),
+    "PeakGrowthAuditdac78f3959ad": (
+        "067bd2da3b7d4fd707571f0fca0d104e3efefdd88ece02aafe2e733a38820ed4", {
+            "FirstPeakSixMixedLift": {
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Direction.family.eq_1": 3,
+            },
+        }),
+    "PeakGrowthAuditbb2d6b501573": (
+        "06234e20b3d637087f0fa076eb7607978f298d0da26956ff9829e4a678df6099", {
+            "FirstPeakOcticPairedReciprocal": {
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.h0.eq_1": 3,
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.h1.eq_1": 3,
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.h10.eq_1": 3,
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.h2.eq_1": 3,
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.h3.eq_1": 3,
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.h4.eq_1": 3,
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.h5.eq_1": 3,
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.h6.eq_1": 3,
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.h7.eq_1": 3,
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.h8.eq_1": 3,
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Paired.h9.eq_1": 3,
+            },
+        }),
+    "PeakTieSpecializeAudit6346483cf380": (
+        "d2c6c9f2201e0a5f69fdd20b811c2a3f9131c6970789c59d43c95b90f3c27570", {
+            "FirstPeakPoleLayerMap": {
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.PolarLayer.drift.eq_1": 3,
+            },
+            "FirstPeakTenthVerticalProgram": {
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.PolarLayer.drift.eq_1": 3,
+            },
+        }),
+    "PeakFifthPoleAudit3bd393492bb9": (
+        "6d4ff9048c83db91ad37f00f50f7c947c94402e0b2647f6dc48f4eb222e87e13", {
+            "FirstPeakLayerRead": {
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.entry.congr_simp": 3,
+            },
+        }),
+    "PoleRatioRealAudit21253a61d984": (
+        "b02054068e57f4928d0aec46c495e026ff4d29e9fcc4d589466f116a1881a4f2", {
+            "FirstPoleFreeSigns": {
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.restrictResidue.congr_simp": 3,
             },
         }),
 }
