@@ -120,6 +120,15 @@ import RankCompetition.NR01.GaleTenSmall39
 import RankCompetition.NR01.CapAcceptance
 import RankCompetition.NR01.GaleSweepBlock012
 import RankCompetition.NR01.GaleSweepBlock108
+import RankCompetition.NR01.CapSmallGroup050
+import RankCompetition.NR01.TransferTenSpan030
+import RankCompetition.NR01.CapOrders
+import RankCompetition.NR01.CapWideCase003
+import RankCompetition.NR01.CapSwift
+import RankCompetition.NR01.CapSmallGroup060
+import RankCompetition.NR01.GaleSweepBlock024
+import RankCompetition.NR01.GaleSweepBlock084
+import RankCompetition.NR01.GaleSweepBlock096
 
 /-!
 Research results for the two problem statements. The exact target
