@@ -177,7 +177,7 @@ variable [CharZero K] [CharZero (IsLocalRing.ResidueField R)]
 include hi hv in
 theorem row7 (μ A B t c a b f g s r e y w o M D U V H J : K)
     (p q α β F G S T E P W L : R)
-    (am : A≠0) (bm : B≠0) (tn : t≠0) (cn : c≠0) (mn : μ≠0)
+    (am : A≠0) (bm : B≠0) (tn : t≠0) (cn : c≠0) (_mn : μ≠0)
     (ep : i p=t/c/μ) (eq : i q=c/t^2/μ)
     (ea : i α=a/A) (eb : i β=b/B)
     (ef : i F=μ*f/A) (eg : i G=μ*g/B)
@@ -287,8 +287,7 @@ theorem H0_zero (h : d.Valid) (Z : R)
     apply strict_zero v i hi hv
     rw [show i (3*Z-2*d.a 1*d.b 1)=d.μ^2*(3*secondFiniteActualH0.snd-2*f*g)/(d.A*d.B) by
       simp only [map_mul,map_ofNat,map_sub,e,ef,eg]
-      field_simp
-      ring,map_div₀,div_lt_one₀ pos,map_mul v d.A]
+      field_simp,map_div₀,div_lt_one₀ pos,map_mul v d.A]
     exact k
   simp only [map_sub,map_mul,map_ofNat] at t
   linear_combination t/3

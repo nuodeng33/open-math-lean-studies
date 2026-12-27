@@ -51,7 +51,7 @@ def inputs():
         if m in plan["roots"] or m in seen:
             seen.add(m)
             seen.update(graph[m])
-    require(seen == set(graph) and len(seen) == 2362, "coverage")
+    require(seen == set(graph) and len(seen) == 2372, "coverage")
     extra = {ch.file_for(n) for n, x in plan["modules"].items() if x[0] == "source"}
     require({p.relative_to((HERE / "Lean")) for p in (HERE / "Lean").rglob("*.lean")} == extra,
             "source folder")
@@ -66,6 +66,7 @@ def main():
     p.add_argument("--packages", type=Path)
     p.add_argument("--jobs", type=int, choices=[1, 2], default=1)
     p.add_argument("--foundation", action="store_true")
+    p.add_argument("--before-projections", action="store_true")
     args = p.parse_args()
     plan, pins, source, graph, libs, flags = inputs()
     if args.imports:
@@ -73,6 +74,15 @@ def main():
             if name.startswith("Mathlib."):
                 print(name)
         return
+    if args.before_projections:
+        deferred = {n for n in graph if re.fullmatch(r"FirstPeakOcticMid(Primary|Refined)\d+", n)}
+        require(len(deferred) == 9, "projection set")
+        for n in TopologicalSorter(graph).static_order():
+            if deferred.intersection(graph[n]):
+                deferred.add(n)
+        graph = {n: links for n, links in graph.items() if n not in deferred}
+        source = {n: source[n] for n in graph}
+        require("SecondPoleLinkPeakDirectionParity" in graph, "second pencil")
     if args.foundation:
         group = {}
         for n in TopologicalSorter(graph).static_order():
@@ -87,6 +97,9 @@ def main():
         return
     require(all(p and p.is_absolute() for p in [args.work, args.bin, args.packages]), "absolute paths")
     active = [n for n in graph if n in plan["roots"]]
+    if args.before_projections:
+        children = {d for ds in graph.values() for d in ds}
+        active = sorted(set(graph) - children)
     cc.build(args, {"files": list(graph), "roots": active}, pins, source, graph, flags)
 
 

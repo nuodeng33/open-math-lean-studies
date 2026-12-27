@@ -7,6 +7,113 @@ import SecondPoleLinkPeakTenCorners
 import SecondPoleLinkPeakTenQuotient
 import SecondPoleLinkPeakTenOdd
 import FirstPeakPoleRows
+import FirstPeakTenthQuarticExclude
+import FirstPeakTenthVerticalEliminate
+
+namespace MultiplicationBudget.BReflection.Semilinear.SecondPole
+open Polynomial MultiplicationBudget.BRowBridge MultiplicationBudget.OrderedB
+open MultiplicationBudget.StagesB MF25.ReflectionSixthPacket MF25.ReflectionSixthPacket.Dilation
+open MultiplicationBudget.BReflection.GeometricMass
+noncomputable section
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 26000
+open MF25.ReflectionSixthPacket.Source
+open IsLocalRing MultiplicationBudget.BReflection.GeometricMass.Peak
+open MultiplicationBudget.BReflection.GeometricMass.Peak.Direction
+open MultiplicationBudget.BReflection.GeometricMass.Tail
+local instance (T : Type) [CommRing T] [Algebra ℚ T] :
+    Algebra ℚ (DualNumber T) := secondDualRatAlgebra T
+
+variable {K : Type} [Field K] [CharZero K]
+    {A : ValuationSubring K} {y : Fin 31→DualNumber K}
+    {w : RowInput (DualNumber K)} {o : K}
+variable [Algebra PencilField K] [CharZero (ResidueField A)]
+open MultiplicationBudget.BReflection.GeometricMass.Peak.Tenth.Vertical
+  (basis unbounded_product unbounded_shift no_finite)
+
+/-- A quartic pole with both relative shifts bounded is excluded. The
+constant ratio c/t² may specialize to zero, a finite unit or infinity. -/
+theorem PeakData.ten_quartic_impossible (h : PeakData A.valuation y w)
+    (hc : CenteredAtZero A.valuation) (ha : w.a.fst=1)
+    (sg : 15*red A w.d.fst^2-3*red A w.d.fst+4≠0) (t : 1<A.valuation w.t.fst)
+    (s : A.valuation (w.t.fst⁻¹*w.s.fst)≤1)
+    (r : A.valuation (w.t.fst⁻¹*w.r.snd)≤1) : False := by
+  let v := A.valuation
+  let z := w.t.fst⁻¹
+  have n := v.pos_iff.mp (zero_lt_one.trans t)
+  have hz : v z<1 := by rw [show z=w.t.fst⁻¹ from rfl,map_inv₀];exact inv_lt_one_of_one_lt₀ t
+  let x := tenRescaled A w z
+  let u := red A (y 29).snd
+  let p := red A (peakParam y w)
+  let Q := z^2*w.c.fst
+  have unit : x.a=1 := by change red A w.a.fst=1;rw [ha,red_one]
+  have hd : Tenth.Rescaled.signedHead u x p := h.ten_head hc ha
+  have one : v 1≤1 := (map_one v).le
+  have run (j l : K) (dj : v j≤1) (dl : v l≤1) (eq : l=j*Q) :
+      Tenth.Rescaled.test u x p (red A j) (red A l) :=
+    h.ten_rescaled hc (inv_mul_cancel₀ n) hz s r dj dl eq
+  rcases le_or_gt (v Q) 1 with hq|hq
+  · have f := run 1 Q one hq (one_mul _).symm
+    rw [red_one] at f
+    exact Tenth.Rescaled.impossible f rfl rfl rfl rfl unit hd sg (Or.inl rfl)
+  have small : v Q⁻¹<1 := by rw [map_inv₀];exact inv_lt_one_of_one_lt₀ hq
+  have f := run Q⁻¹ 1 small.le one (inv_mul_cancel₀ (v.pos_iff.mp (zero_lt_one.trans hq))).symm
+  rw [red_one,(reads.of_lt small).2] at f
+  exact Tenth.Rescaled.impossible f rfl rfl rfl rfl unit hd sg (Or.inr ⟨rfl,rfl⟩)
+
+/-- At a constant pole first control c*x, then c*(u-2*t) and finally
+specialize the full nine row system without any extra pole hypotheses. -/
+theorem PeakData.ten_vertical_impossible (h : PeakData A.valuation y w)
+    (hc : CenteredAtZero A.valuation) (ha : w.a.fst=1)
+    (sg : 15*red A w.d.fst^2-3*red A w.d.fst+4≠0)
+    (hx : A.valuation w.x.fst≤1) (ht : A.valuation w.t.fst≤1)
+    (hu : A.valuation w.u.fst≤1) (hs : A.valuation w.s.fst<1)
+    (hr : A.valuation w.r.snd<1) (hp : A.valuation (peakParam y w)<1)
+    (hc0 : 1<A.valuation w.c.fst) : False := by
+  let v := A.valuation
+  let q := tenStanding A w
+  let σ := red A (y 29).snd
+  let B := w.c.fst*w.x.fst
+  let D := w.c.fst*(w.u.fst-2*w.t.fst)
+  have nz {x : K} (p : 1<v x) : x≠0 := v.pos_iff.mp (zero_lt_one.trans p)
+  have small {x : K} (p : 1<v x) : v x⁻¹<1 := by rw [map_inv₀];exact inv_lt_one_of_one_lt₀ p
+  have delta := h.ten_head hc ha
+  dsimp only at delta
+  rw [(reads.of_lt hp).2] at delta
+  have head : basis σ q := delta
+  have zero : v 0≤1 := by rw [map_zero];exact zero_le
+  have one : v 1≤1 := (map_one v).le
+  have run (a b l k e : K) := h.ten_standing hc ha hx ht hu hs hr hp hc0
+    (a:=a) (b:=b) (l:=l) (k:=k) (e:=e)
+  have top : v B≤1 := by
+    by_contra! big
+    have p := run B⁻¹ 1 0 0 0 (small big).le one zero zero zero
+      (inv_mul_cancel₀ (nz big)).symm (zero_mul _).symm (zero_mul _).symm
+    rw [(reads.of_lt (small big)).2,red_zero,red_one] at p
+    exact unbounded_product head rfl rfl rfl p
+  have x0 : q.x=0 := by
+    apply (red_vanish hx).mpr
+    by_contra! unit
+    have x := lt_mul_of_one_lt_left (zero_lt_one.trans_le unit) hc0
+    exact top.not_gt ((unit.trans_lt x).trans_eq (map_mul v w.c.fst w.x.fst).symm)
+  have bot : v D≤1 := by
+    by_contra! big
+    have m1 : v (D⁻¹*B)<1 := by
+      rw [map_mul]
+      exact (mul_le_of_le_one_right zero_le top).trans_lt (small big)
+    have p := run 1 B D⁻¹ (D⁻¹*B) 1 one top (small big).le m1.le one
+      (one_mul _).symm rfl (inv_mul_cancel₀ (nz big)).symm
+    rw [red_one,(reads.of_lt (small big)).2,(reads.of_lt m1).2] at p
+    exact unbounded_shift head rfl rfl rfl sg p
+  have p := run 1 B 1 B D one top one top bot
+    (one_mul _).symm (one_mul _).symm (one_mul _).symm
+  rw [red_one] at p
+  exact no_finite head rfl rfl rfl x0 p
+
+#print axioms PeakData.ten_quartic_impossible
+#print axioms PeakData.ten_vertical_impossible
+end
+end MultiplicationBudget.BReflection.Semilinear.SecondPole
 
 namespace MultiplicationBudget.BReflection.Semilinear.SecondPole
 open Polynomial MultiplicationBudget.BRowBridge MultiplicationBudget.OrderedB

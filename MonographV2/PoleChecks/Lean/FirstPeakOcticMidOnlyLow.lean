@@ -89,7 +89,7 @@ set_option maxHeartbeats 16500000
 set_option maxRecDepth 62000
 
 open Polynomial OrderedB BRowBridge IsLocalRing Semilinear StagesB MF25.BGenericSquare
-open Tail Residual Residual.Paired Jet (Integral reduce over)
+open Tail Residual Residual.Paired Jet (Integral reduce integralPoint)
 variable {K : Type} [Field K] {A : ValuationSubring K} {x : ℕ → K}
     {s : PairScale K} {a b : K} {k : Reserve A.ValueGroup}
 
@@ -134,7 +134,7 @@ theorem transfer (g : Integral A (clip (point (s.gauge a b) x)))
     Primary.Low (shadow A s x a b) := by
   intro i hi
   let w := point (s.gauge a b) x
-  have e : residue A (Primary.eval (over (clip w) g) i.val)=0 := by
+  have e : residue A (Primary.eval (integralPoint (clip w) g) i.val)=0 := by
     rw [residue_eq_zero_iff,A.valuation_lt_one_iff]
     change A.valuation (A.subtype _)<1
     rw [Primary.eval_map _ _ i,Jet.up,clip_independent w i hi]

@@ -24,7 +24,7 @@ theorem high_descent {q : Point K} {u d : K} (g : Integral A q)
   let t := Paired.atU q u d
   have fit : Integral A t :=
     ⟨g.ix,g.it,g.ic,hd,hu,g.ia,g.iF,g.iS,g.ib,g.ig,g.ir,g.iN,g.iP,g.iQ,g.iL,g.iZ⟩
-  have e : residue A (wall (over t fit) i)=0 := by
+  have e : residue A (wall (integralPoint t fit) i)=0 := by
     rw [residue_eq_zero_iff,A.valuation_lt_one_iff]
     change A.valuation (A.subtype _)<1
     rw [wall_map,up]

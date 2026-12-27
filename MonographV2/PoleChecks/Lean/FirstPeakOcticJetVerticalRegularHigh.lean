@@ -53,7 +53,7 @@ variable [Algebra PencilField K]
 theorem raw_bound (hc : CenteredAtZero A.valuation) {q : Point K}
     (z : Integral A q) (i : Fin 11) : A.valuation (raw q i)≤1 := by
   have q54 : A.valuation (54:K)=1 := by simpa using hc.integer_unit 54 (by decide)
-  obtain ⟨r,e⟩ := raw_integral A.subtype (over q z) i
+  obtain ⟨r,e⟩ := raw_integral A.subtype (integralPoint q z) i
   have k : A.valuation (A.subtype r)≤1 := (A.valuation_le_one_iff _).mpr r.property
   rw [e,up,map_mul,q54,one_mul] at k
   exact k

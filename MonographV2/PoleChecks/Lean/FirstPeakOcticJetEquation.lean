@@ -115,6 +115,7 @@ theorem read_b (i : ℕ) :
 variable [Nontrivial A] (hx : x 0^(4+1)=0)
 include hx
 
+omit [Nontrivial A] in
 theorem U_eq : poly x U=wbar (poly x V) (poly x W) := by
   have o : value x [(0,1)]=1 := (value_const x 1).trans (map_one _)
   have z : value x []=0 := rfl
@@ -206,17 +207,17 @@ theorem adjust_zero (y w : A) (r : Fin 11 → A) (h : ∀ i, r i=0) (i : Fin 11)
     adjusted y w r i.val=0 := by
   fin_cases i <;> simp [adjusted,h]
 
-variable [Nontrivial A] [Nontrivial F]
+variable [Nontrivial A]
 def exactRow (x : ℕ → A) (i : Fin 11) :=
   adjusted (inputAt x 11) (inputAt x 12)
     (rows (NormalB.target (labels x)) (data x)) i.val
 
 theorem natural (φ : A →ₐ[ℚ] F) (x : ℕ → A) (i : Fin 11) :
     φ (exactRow x i)=exactRow (φ ∘ x) i := by
-  have y : φ ∘ labels x=labels (φ ∘ x) := funext fun _ => expr_map φ x _
+  have y : φ.toRingHom ∘ labels x=labels (φ ∘ x) := funext fun _ => expr_map φ x _
   have w : mapInput φ (data x)=data (φ ∘ x) := by
     simp only [mapInput,data,expr_map,map_one]
-  rw [exactRow,adjust_map,rows_map φ (NormalB.target_top _),y,w]
+  rw [exactRow,adjust_map,rows_map φ (NormalB.target_top _),NormalB.target_map,y,w]
   simp only [inputAt,expr_map]
   rfl
 
@@ -234,7 +235,7 @@ theorem read_row (x : ℕ → A) (hx : x 0^(4+1)=0) (i : Fin 11) :
     (eqn i.val).read x=exactRow x i := by
   rw [exactRow,←label_target x hx]
   fin_cases i <;>
-    simp only [Fin.val_mk,eqn,line,adjusted,Expr.read_sub,Expr.read_mul,
+    simp only [eqn,line,adjusted,Expr.read_sub,Expr.read_mul,
       Expr.read_add,J_eq x hx,R_eq x hx,num_read] <;> rfl
 
 def error (x : ℕ → A) (i : Fin 11) (main rest : Terms) :=

@@ -8,7 +8,7 @@ set_option maxHeartbeats 16500000
 set_option maxRecDepth 62000
 
 open Polynomial OrderedB BRowBridge IsLocalRing Semilinear StagesB MF25.BGenericSquare
-open Tail Residual Residual.Paired Jet (Integral reduce over)
+open Tail Residual Residual.Paired Jet (Integral reduce integralPoint)
 
 namespace Refined
 variable {K : Type} [Field K] {A : ValuationSubring K} {z : Point K}
@@ -18,7 +18,7 @@ def Rows (z : Point K) := ∀ i : Fin 14, selected i → eval z i.val=0
 theorem pass (h : Integral A z) (e : ∀ i : Fin 14, selected i → A.valuation (eval z i.val)<1) :
     Rows (reduce A z) := by
   intro i hi
-  have r : residue A (eval (over z h) i.val)=0 := by
+  have r : residue A (eval (integralPoint z h) i.val)=0 := by
     rw [residue_eq_zero_iff,A.valuation_lt_one_iff]
     change A.valuation (A.subtype _)<1
     rw [eval_map _ _ i,Jet.up]
@@ -92,7 +92,7 @@ set_option maxHeartbeats 16500000
 set_option maxRecDepth 62000
 
 open Polynomial OrderedB BRowBridge IsLocalRing Semilinear StagesB MF25.BGenericSquare
-open Tail Residual Residual.Paired Jet (Integral reduce over)
+open Tail Residual Residual.Paired Jet (Integral reduce integralPoint)
 open PencilTwist
 variable {K : Type} [Field K] [CharZero K] [Algebra PencilField K] [IsAlgClosed K]
     {A : ValuationSubring K} {q : FirstPlaces} {σ : FirstEmb K} {ρ : K}

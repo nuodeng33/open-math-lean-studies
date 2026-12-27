@@ -26,7 +26,7 @@ theorem cubic_bound (hb : A.valuation (oddHead Y0 w)≤A.valuation o)
   unfold valueC
   apply v.map_add_le
   · apply v.map_add_le
-    · rw [map_mul,map_pow,map_neg,n20,one_mul]
+    · rw [map_mul,map_pow,v.map_neg,n20,one_mul]
       exact pow_le_pow_left₀ zero_le hb _
     rw [map_div₀,map_mul,map_mul,n7,n16,div_one,one_mul,map_pow,pow_succ' (v o) 2]
     exact mul_le_mul hb (pow_le_pow_left₀ zero_le hy _) zero_le zero_le
@@ -72,16 +72,20 @@ theorem compare (model : Model A.valuation Y0 w) (hd : w.d=1)
     · apply v.map_add_le
       · exact v.map_add_le (times (n6.trans_le one) (e false))
           (times (by rw [map_mul,n6,one_mul];exact le_max_right _ _) (e true))
-      exact times (by rw [map_mul,n6,one_mul];exact v.map_add_le
-        (n2.trans_le one) (le_max_right _ _)) ((cubic_bound hc b0 ho).trans
-          ((le_max_left _ _).trans (le_max_right _ _)))
+      have lin : v (6*(2+w.x))≤T := by
+        rw [map_mul,n6,one_mul]
+        exact v.map_add_le (n2.trans_le one) (le_max_right _ _)
+      exact times lin ((cubic_bound hc b0 ho).trans
+        ((le_max_left _ _).trans (le_max_right _ _)))
     rw [mul_assoc (4:K)]
-    exact times (n4.trans_le one) (by rw [map_mul];exact
-      (le_max_right _ _).trans (le_max_left _ _))
+    exact times (n4.trans_le one) (by
+      rw [map_mul]
+      exact (le_max_right _ _).trans (le_max_left _ _))
   change v (signal Y0)≤B
   rw [show signal Y0=valueH Y0 w-120*evenHead Y0 w*oddHead Y0 w by unfold valueH;ring]
-  exact v.map_sub_le upper (by rw [map_mul,map_mul,n120,one_mul];exact
-    (le_max_left _ _).trans (le_max_left _ _))
+  exact v.map_sub_le upper (by
+    rw [map_mul,map_mul,n120,one_mul]
+    exact (le_max_left _ _).trans (le_max_left _ _))
 
 #print axioms cubic_bound
 #print axioms compare

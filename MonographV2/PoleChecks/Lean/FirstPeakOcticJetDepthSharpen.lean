@@ -38,7 +38,7 @@ theorem probe_slope {s r : K} (hs : A.valuation s≤A.valuation a)
     have b54 : v 54=1 := by simpa using hc.integer_unit 54 (by decide)
     have k := all_reference hc g D.model.center D.hd h u hl z u i
     rw [reference,ez,zero_div,mul_div_assoc] at k
-    let c := roof (over q j) 1 (liftTo A l hl) 0 1 0 i
+    let c := roof (integralPoint q j) 1 (liftTo A l hl) 0 1 0 i
     have a0 : v (A.subtype c)≤1 := (A.valuation_le_one_iff _).mpr c.property
     unfold c at a0
     rw [roof_map,up,map_one,map_zero] at a0

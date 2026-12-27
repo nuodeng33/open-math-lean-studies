@@ -132,12 +132,9 @@ theorem read_atom (v : ℕ → F) (i : ℕ) (hi : i<42) :
 
 theorem raw_value (v : ℕ → F) (m : Bool) (i : Fin 11) :
     (function m i).read (adjust v)=formula m v i := by
-  have j : (if m then atom0 0 else Expr.lit []).read (adjust v)=innerFactor m v := by
-    cases m
-    · rfl
-    exact read_atom v 0 (by decide)
-  fin_cases i <;>
-    simp [function,formula,highEntry,num_read,j,
+  have j : (Expr.lit []).read (adjust v)=0 := rfl
+  cases m <;> fin_cases i <;>
+    simp [function,formula,highEntry,num_read,innerFactor,j,
       read_atom v 0 (by decide),
       read_atom v 2 (by decide),
       read_atom v 3 (by decide),
@@ -150,7 +147,10 @@ theorem raw_value (v : ℕ → F) (m : Bool) (i : Fin 11) :
       read_atom v 11 (by decide),
       read_atom v 39 (by decide),
       read_atom v 41 (by decide)] <;>
-    norm_num <;> ring
+    norm_num
+  all_goals
+    try apply Or.inl
+    ring
 
 theorem read (v : ℕ → F) (z : v 0=1) (m : Bool) (i : Fin 11) :
     value v (part m i)=formula m v i := by
@@ -222,7 +222,7 @@ theorem primary :
   have c : v 4=0 := by linear_combination h8
   rw [c] at h6
   have d : v 7=0 := by linear_combination 2*h6/3
-  rw [a,b,highEntry,s.fixed] at h9
+  rw [highEntry,a,b,s.fixed] at h9
   have r0 : 8*v 40-7*v 42=0 := by linear_combination 24*h9
   have z0 := s.unit
   unfold Visible at z0
@@ -231,7 +231,7 @@ theorem primary :
 
 theorem impossible : False := by
   have b := primary s
-  rcases Bool.eq_false_or_eq_true m with l|l
+  rcases (show m=false ∨ m=true by cases m <;> simp) with l|l
   · rw [innerFactor,l,ite_eq_right (by decide)] at b
     have d : v 9=v 6 := by simpa only [zero_mul,add_zero] using b.hd
     exact no_outer b ((s.wide l).elim id (fun n h => n (d.trans h)))

@@ -30,7 +30,7 @@ structure Integral (A : ValuationSubring K) (z : Point K) : Prop where
   iL : A.valuation z.L≤1
   iZ : A.valuation z.Z≤1
 
-def over (z : Point K) (h : Integral A z) : Point A :=
+def integralPoint (z : Point K) (h : Integral A z) : Point A :=
   ⟨liftTo A z.x h.ix,
    liftTo A z.t h.it,
    liftTo A z.c h.ic,
@@ -51,17 +51,18 @@ def over (z : Point K) (h : Integral A z) : Point A :=
 def reduce (A : ValuationSubring K) (z : Point K) : Point (ResidueField A) :=
   ⟨red A z.x,red A z.t,red A z.c,red A z.v,red A z.u,red A z.a,red A z.f,red A z.s,red A z.b,red A z.g,red A z.r,red A z.n,red A z.P,red A z.Q,red A z.L,red A z.Z⟩
 
-theorem up (z : Point K) (h : Integral A z) : move A.subtype (over z h)=z := rfl
+theorem up (z : Point K) (h : Integral A z) : Residual.Paired.move A.subtype (integralPoint z h)=z := rfl
 
 theorem down (z : Point K) (h : Integral A z) :
-    move (residue A) (over z h)=reduce A z := by
+    Residual.Paired.move (residue A) (integralPoint z h)=reduce A z := by
   have e (y : K) (hy : A.valuation y≤1) : residue A (liftTo A y hy)=red A y :=
     (red_of (liftTo A y hy)).symm
-  simp only [move,over,reduce,e]
+  simp only [Residual.Paired.move,integralPoint,reduce,e]
 
 variable [CharZero K] [Algebra PencilField K] [CharZero (ResidueField A)]
     (hc : CenteredAtZero A.valuation)
 include hc
+omit [CharZero K] in
 theorem descend {p : A} {u : K} {w : ResidueField A}
     (x : A.subtype p=54*u) (y : residue A p=54*w)
     (h : A.valuation u<1) : w=0 := by
@@ -77,58 +78,58 @@ theorem descend {p : A} {u : K} {w : ResidueField A}
 theorem limit (z : Point K) (h : Integral A z) (e : Near A.valuation z 1 1) :
     Residual.Paired.Zero (reduce A z) := by
   constructor
-  · have hi := link0 A.subtype (over z h)
-    have lo := link0 (residue A) (over z h)
+  · have hi := link0 A.subtype (integralPoint z h)
+    have lo := link0 (residue A) (integralPoint z h)
     rw [up] at hi
     rw [down] at lo
     exact descend hc hi lo (by simpa only [one_mul] using e.e0)
-  · have hi := link1 A.subtype (over z h)
-    have lo := link1 (residue A) (over z h)
+  · have hi := link1 A.subtype (integralPoint z h)
+    have lo := link1 (residue A) (integralPoint z h)
     rw [up] at hi
     rw [down] at lo
     exact descend hc hi lo e.e1
-  · have hi := link2 A.subtype (over z h)
-    have lo := link2 (residue A) (over z h)
+  · have hi := link2 A.subtype (integralPoint z h)
+    have lo := link2 (residue A) (integralPoint z h)
     rw [up] at hi
     rw [down] at lo
     exact descend hc hi lo e.e2
-  · have hi := link3 A.subtype (over z h)
-    have lo := link3 (residue A) (over z h)
+  · have hi := link3 A.subtype (integralPoint z h)
+    have lo := link3 (residue A) (integralPoint z h)
     rw [up] at hi
     rw [down] at lo
     exact descend hc hi lo (by simpa only [one_mul] using e.e3)
-  · have hi := link4 A.subtype (over z h)
-    have lo := link4 (residue A) (over z h)
+  · have hi := link4 A.subtype (integralPoint z h)
+    have lo := link4 (residue A) (integralPoint z h)
     rw [up] at hi
     rw [down] at lo
     exact descend hc hi lo (by simpa only [one_mul] using e.e4)
-  · have hi := link5 A.subtype (over z h)
-    have lo := link5 (residue A) (over z h)
+  · have hi := link5 A.subtype (integralPoint z h)
+    have lo := link5 (residue A) (integralPoint z h)
     rw [up] at hi
     rw [down] at lo
     exact descend hc hi lo e.e5
-  · have hi := link6 A.subtype (over z h)
-    have lo := link6 (residue A) (over z h)
+  · have hi := link6 A.subtype (integralPoint z h)
+    have lo := link6 (residue A) (integralPoint z h)
     rw [up] at hi
     rw [down] at lo
     exact descend hc hi lo e.e6
-  · have hi := link7 A.subtype (over z h)
-    have lo := link7 (residue A) (over z h)
+  · have hi := link7 A.subtype (integralPoint z h)
+    have lo := link7 (residue A) (integralPoint z h)
     rw [up] at hi
     rw [down] at lo
     exact descend hc hi lo (by simpa only [one_mul] using e.e7)
-  · have hi := link8 A.subtype (over z h)
-    have lo := link8 (residue A) (over z h)
+  · have hi := link8 A.subtype (integralPoint z h)
+    have lo := link8 (residue A) (integralPoint z h)
     rw [up] at hi
     rw [down] at lo
     exact descend hc hi lo e.e8
-  · have hi := link9 A.subtype (over z h)
-    have lo := link9 (residue A) (over z h)
+  · have hi := link9 A.subtype (integralPoint z h)
+    have lo := link9 (residue A) (integralPoint z h)
     rw [up] at hi
     rw [down] at lo
     exact descend hc hi lo e.e9
-  · have hi := link10 A.subtype (over z h)
-    have lo := link10 (residue A) (over z h)
+  · have hi := link10 A.subtype (integralPoint z h)
+    have lo := link10 (residue A) (integralPoint z h)
     rw [up] at hi
     rw [down] at lo
     exact descend hc hi lo (by simpa only [one_mul] using e.e10)

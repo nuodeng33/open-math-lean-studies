@@ -31,7 +31,7 @@ theorem reduce_rows {q : Point K} {J : K}
   let B := liftTo A k hk
   let D := liftTo A d hd
   let S := liftTo A J hj
-  have a0 : residue A (roof (over q g) Z L B D S i)=0 := by
+  have a0 : residue A (roof (integralPoint q g) Z L B D S i)=0 := by
     rw [residue_eq_zero_iff,A.valuation_lt_one_iff]
     change A.valuation (A.subtype _)<1
     rw [roof_map,up]
@@ -87,7 +87,7 @@ theorem regular_signal (g : Integral A q) :
     A.valuation (q.x*(120*q.a*q.b+q.n))≤1 ∧
       red A (q.x*(120*q.a*q.b+q.n))=
         (reduce A q).x*(120*(reduce A q).a*(reduce A q).b+(reduce A q).n) := by
-  let p := over q g
+  let p := integralPoint q g
   let z := p.x*(120*p.a*p.b+p.n)
   have h : A.subtype z=q.x*(120*q.a*q.b+q.n) := by
     simp only [z,map_mul,map_ofNat,map_add];rfl
@@ -142,14 +142,14 @@ theorem incoming :
     have t := PoleC.sample_error hc (fb w.x) hy hd hx zer zer zer 0
     change v (InverseX.high y w w.x/Paired.factor a b 0-h0 q)<1 at t
     rw [h,zero_div,zero_sub,v.map_neg] at t
-    have a0 := link0 A.subtype (over q fit)
+    have a0 := link0 A.subtype (integralPoint q fit)
     rw [up] at a0
-    have z0 : residue A (rep0 (over q fit))=0 := by
+    have z0 : residue A (rep0 (integralPoint q fit))=0 := by
       rw [residue_eq_zero_iff,A.valuation_lt_one_iff]
       change v (A.subtype _)<1
       rw [a0,map_mul,show v 54=1 by simpa using hc.integer_unit 54 (by decide),one_mul]
       exact t
-    have h0 : residue A (wall (over q fit) 0)=0 := z0
+    have h0 : residue A (wall (integralPoint q fit) 0)=0 := z0
     rw [wall_map,down] at h0
     exact h0
   let q := view y w a b 0

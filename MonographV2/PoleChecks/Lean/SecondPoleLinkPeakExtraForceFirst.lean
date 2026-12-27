@@ -117,7 +117,7 @@ theorem Direct.boundblockc00 (h : Direct v e x) :
   have q8 : v (45875/393216:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 45875 393216 (by decide) (by decide)
   have q9 : v (23/48:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 23 48 (by decide) (by decide)
   have q10 : v (409/192:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 409 192 (by decide) (by decide)
-  have q11 : v (1/3:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 1 3 (by decide) (by decide)
+  have q11 : v (1/3:K)≤1 := by simpa only [Nat.cast_one,Nat.cast_ofNat] using h.toCommon.rat 1 3 (by decide) (by decide)
   have q12 : v (835/256:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 835 256 (by decide) (by decide)
   have q13 : v (5/16:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 5 16 (by decide) (by decide)
   apply put ((((((((((((((((((p0).right (h.label 20)).add
@@ -157,7 +157,7 @@ theorem Direct.boundblockc01 (h : Direct v e x) :
   have q7 : v (123/4:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 123 4 (by decide) (by decide)
   have q8 : v (965/2048:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 965 2048 (by decide) (by decide)
   have q9 : v (227/96:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 227 96 (by decide) (by decide)
-  have q10 : v (1/3:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 1 3 (by decide) (by decide)
+  have q10 : v (1/3:K)≤1 := by simpa only [Nat.cast_one,Nat.cast_ofNat] using h.toCommon.rat 1 3 (by decide) (by decide)
   have q11 : v (3985/768:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 3985 768 (by decide) (by decide)
   have q12 : v (125/2:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 125 2 (by decide) (by decide)
   have q13 : v (5:K)≤1 := by simpa only [Nat.cast_ofNat] using (h.scalar 5 (by decide)).le
@@ -244,10 +244,10 @@ theorem Direct.boundblockc03 (h : Direct v e x) :
   have q4 : v (21/32:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 21 32 (by decide) (by decide)
   have q5 : v (2:K)≤1 := by simpa only [Nat.cast_ofNat] using (h.scalar 2 (by decide)).le
   have q6 : v (5/8:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 5 8 (by decide) (by decide)
-  have q7 : v (1/2:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 1 2 (by decide) (by decide)
-  have q8 : v (1/3:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 1 3 (by decide) (by decide)
+  have q7 : v (1/2:K)≤1 := by simpa only [Nat.cast_one,Nat.cast_ofNat] using h.toCommon.rat 1 2 (by decide) (by decide)
+  have q8 : v (1/3:K)≤1 := by simpa only [Nat.cast_one,Nat.cast_ofNat] using h.toCommon.rat 1 3 (by decide) (by decide)
   have q9 : v (61/96:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 61 96 (by decide) (by decide)
-  have q10 : v (1/8:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 1 8 (by decide) (by decide)
+  have q10 : v (1/8:K)≤1 := by simpa only [Nat.cast_one,Nat.cast_ofNat] using h.toCommon.rat 1 8 (by decide) (by decide)
   apply put ((((((((((((((((((((((p0).right (h.f.trans h.z).le).right h.z.le).right (h.label 30)).right (h.label 28)).right q0).add
     ((((((((((p1).right h.z.le).right h.z.le).right h.z.le).right h.z.le).right (h.label 30)).right (h.label 30)).right (h.label 30)).right (h.label 30)).right q1)).add
     ((((((p1).right h.z.le).right h.z.le).right (h.label 30)).right (h.label 26)).right q2)).add
@@ -374,11 +374,11 @@ theorem Exchanged.boundblockd01 (h : Exchanged v e x) :
   have p3 := factor h.a h.d h.d
   have q0 : v (167/24:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 167 24 (by decide) (by decide)
   have q1 : v (4/3:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 4 3 (by decide) (by decide)
-  have q2 : v (1/4:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 1 4 (by decide) (by decide)
+  have q2 : v (1/4:K)≤1 := by simpa only [Nat.cast_one,Nat.cast_ofNat] using h.toCommon.rat 1 4 (by decide) (by decide)
   have q3 : v (5/3:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 5 3 (by decide) (by decide)
   have q4 : v (7:K)≤1 := by simpa only [Nat.cast_ofNat] using (h.scalar 7 (by decide)).le
   have q5 : v (15/2:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 15 2 (by decide) (by decide)
-  have q6 : v (1/2:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 1 2 (by decide) (by decide)
+  have q6 : v (1/2:K)≤1 := by simpa only [Nat.cast_one,Nat.cast_ofNat] using h.toCommon.rat 1 2 (by decide) (by decide)
   have q7 : v (35301/65536:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 35301 65536 (by decide) (by decide)
   have q8 : v (73/96:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 73 96 (by decide) (by decide)
   have q9 : v (593/384:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 593 384 (by decide) (by decide)
@@ -417,7 +417,7 @@ theorem Exchanged.boundblockd02 (h : Exchanged v e x) :
   have q2 : v (2/3:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 2 3 (by decide) (by decide)
   have q3 : v (631/768:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 631 768 (by decide) (by decide)
   have q4 : v (493/768:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 493 768 (by decide) (by decide)
-  have q5 : v (1/12:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 1 12 (by decide) (by decide)
+  have q5 : v (1/12:K)≤1 := by simpa only [Nat.cast_one,Nat.cast_ofNat] using h.toCommon.rat 1 12 (by decide) (by decide)
   have q6 : v (21/8:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 21 8 (by decide) (by decide)
   have q7 : v (57/64:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 57 64 (by decide) (by decide)
   have q8 : v (83/96:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 83 96 (by decide) (by decide)
@@ -463,8 +463,8 @@ theorem Exchanged.boundblockd03 (h : Exchanged v e x) :
   have q8 : v (19/2:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 19 2 (by decide) (by decide)
   have q9 : v (2663/1536:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 2663 1536 (by decide) (by decide)
   have q10 : v (2:K)≤1 := by simpa only [Nat.cast_ofNat] using (h.scalar 2 (by decide)).le
-  have q11 : v (1/6:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 1 6 (by decide) (by decide)
-  have q12 : v (1/3:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 1 3 (by decide) (by decide)
+  have q11 : v (1/6:K)≤1 := by simpa only [Nat.cast_one,Nat.cast_ofNat] using h.toCommon.rat 1 6 (by decide) (by decide)
+  have q12 : v (1/3:K)≤1 := by simpa only [Nat.cast_one,Nat.cast_ofNat] using h.toCommon.rat 1 3 (by decide) (by decide)
   have q13 : v (945/256:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 945 256 (by decide) (by decide)
   have q14 : v (7/3:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 7 3 (by decide) (by decide)
   have q15 : v (28/3:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 28 3 (by decide) (by decide)
@@ -508,7 +508,7 @@ theorem Exchanged.boundblockd04 (h : Exchanged v e x) :
   have q8 : v (4:K)≤1 := by simpa only [Nat.cast_ofNat] using (h.scalar 4 (by decide)).le
   have q9 : v (49/8:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 49 8 (by decide) (by decide)
   have q10 : v (133/192:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 133 192 (by decide) (by decide)
-  have q11 : v (1/2:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 1 2 (by decide) (by decide)
+  have q11 : v (1/2:K)≤1 := by simpa only [Nat.cast_one,Nat.cast_ofNat] using h.toCommon.rat 1 2 (by decide) (by decide)
   have q12 : v (36299/393216:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 36299 393216 (by decide) (by decide)
   have q13 : v (103/384:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 103 384 (by decide) (by decide)
   apply put ((((((((((((((((((((p0).right h.z.le).right h.a.le).right (h.label 27)).add
@@ -549,7 +549,7 @@ theorem Exchanged.boundblockd05 (h : Exchanged v e x) :
   have q8 : v (15:K)≤1 := by simpa only [Nat.cast_ofNat] using (h.scalar 15 (by decide)).le
   have q9 : v (16105/2048:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 16105 2048 (by decide) (by decide)
   have q10 : v (409/192:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 409 192 (by decide) (by decide)
-  have q11 : v (1/3:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 1 3 (by decide) (by decide)
+  have q11 : v (1/3:K)≤1 := by simpa only [Nat.cast_one,Nat.cast_ofNat] using h.toCommon.rat 1 3 (by decide) (by decide)
   have q12 : v (4:K)≤1 := by simpa only [Nat.cast_ofNat] using (h.scalar 4 (by decide)).le
   have q13 : v (195/128:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 195 128 (by decide) (by decide)
   have q14 : v (19/16:K)≤1 := by simpa only [Nat.cast_ofNat] using h.toCommon.rat 19 16 (by decide) (by decide)

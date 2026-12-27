@@ -47,7 +47,7 @@ theorem nonzero (h : test u w p a b) (x : w.x=0) (t : w.t=0) (v : w.u=0) (c : w.
   change φ a*(ε*φ (-5*l))=2*φ b*(ε*φ j) at r
   change φ a*(-8*(ε*φ w.g)+ε*φ l*φ w.f-ε*φ j)+φ b*(ε*φ n)=0 at m
   refine ⟨detect _ q,?_,?_,?_,?_⟩
-  · apply φ.injective
+  · apply (embed K).injective
     rw [map_mul,map_mul,map_mul,map_neg,map_ofNat,map_ofNat]
     exact f
   · apply sub_eq_zero.mp
@@ -78,7 +78,7 @@ theorem zero (h : test u w p 1 0) (x : w.x=0) (t : w.t=0) (v : w.u=0) (c : w.c=0
   have s := zero_s eq
   rw [a0] at s
   have sa : 3*w.s= -8 := by
-    apply φ.injective
+    apply (embed K).injective
     rw [map_mul,map_neg,map_ofNat,map_ofNat]
     exact s
   have sn : w.s≠0 := by intro u;rw [u] at sa;norm_num at sa

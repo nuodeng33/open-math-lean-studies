@@ -1,3 +1,4 @@
+import SecondPoleLinkPeakExtraOcticFactorsM
 import SecondPoleLinkPeakEightDepthActual
 import SecondPoleLinkPeakEightDepthHeads
 
@@ -50,12 +51,13 @@ def SecondPole.DeepOctic.origin {R : Type} [CommRing R] : Sector.Point R :=
 theorem DispRed.lift {x : PencilSource} {t : secondK q} (h : DispRed q x t) :
     ∃ a : secondDVR q, ι a=x ∧ ρ a=t := by
   obtain ⟨a,e⟩ := (second_scalar_local_iff q _).mpr h.bound
+  change ι a=x at e
   exact ⟨a,e,(DispRed.fromDVR (q:=q) e).eq h rfl⟩
 
 theorem DepthCalibration.focus (h : DepthCalibration d) :
     ∃ w : Sector.Point (secondDVR q),
       Sector.Point.map ι w=Sector.sample secondUpperRaw μ secondDepthInput.tc secondDepthInput.cc
-        (Z).s (Y₀).r A₀ B₀ ∧ Sector.Point.map ρ w=origin := by
+        (Z).s (Y₀).r A₀ B₀ ∧ Sector.Point.map ρ w=DeepOctic.origin := by
   have k := h.valid
   obtain ⟨_,_,f0,g0,s0,r0,l0,p0,q0,_,e0⟩ := h.face
   have sa {i : Fin 4} (z : d.even i=0) : ν (secondOcticFirst μ μ i/A₀)<1 := by
@@ -95,9 +97,9 @@ theorem DepthCalibration.focus (h : DepthCalibration d) :
     change _=Sector.Point.mk (A₀/A₀) (B₀/B₀) _ _ (μ^2*(Z).s/A₀) (μ^2*(Y₀).r/B₀)
       (μ^2*(μ^2)⁻¹) (μ^3*(μ^3)⁻¹) _ _ _ _ _ (μ*(Z).d)
     rw [div_self na,div_self nb,mul_inv_cancel₀ (pow_ne_zero _ k.scale.nonzero),
-      mul_inv_cancel₀ (pow_ne_zero _ k.scale.nonzero),inv_mul_cancel₀ (OcticScale.pole k.scale.peak).1,sq]
+      mul_inv_cancel₀ (pow_ne_zero _ k.scale.nonzero),inv_mul_cancel₀ (OcticScale.pole k.scale.peak).1,sq μ]
     rfl
-  simp only [Sector.Point.map,origin,map_one,yf,yg,ys,yr,yn,ye,yp,yq,yl]
+  simp only [Sector.Point.map,DeepOctic.origin,map_one,yf,yg,ys,yr,yn,ye,yp,yq,yl]
 
 #print axioms SecondPole.DeepOctic.origin
 #print axioms DispRed.lift
@@ -268,7 +270,7 @@ theorem FitInput.k8 [CharZero K] (h : FitInput v i d p δ I J Q D E F) (hh : v d
   have ha : ρ a=0 := strict_zero v i h.hi h.hv _ (by rwa [ea])
   have z := h.fit8.upper_limit i h.hi h.hv h.data.scale.num a (-24:R) ha (by
     rw [projected8_map,h.center]
-    norm_num [projected8,origin])
+    norm_num [projected8,origin,map_ofNat])
   rw [ea,map_neg,map_ofNat] at z
   exact smaller (h.unit 3) (by unfold Input.chart;ring) (by norm_num) z
 
@@ -280,7 +282,7 @@ theorem FitInput.k9 [CharZero K] (h : FitInput v i d p δ I J Q D E F) (hh : v d
   have ha : ρ a=0 := strict_zero v i h.hi h.hv _ (by rwa [ea])
   have z := h.fit9.upper_limit i h.hi h.hv h.data.scale.num a (-72:R) ha (by
     rw [projected9_map,h.center]
-    norm_num [projected9,origin])
+    norm_num [projected9,origin,map_ofNat])
   rw [ea,map_neg,map_ofNat] at z
   exact smaller (h.unit 9) (by unfold Input.chart;ring) (by norm_num) z
 
@@ -292,7 +294,7 @@ theorem FitInput.k10 [CharZero K] (h : FitInput v i d p δ I J Q D E F) (hh : v 
   have ha : ρ a=0 := strict_zero v i h.hi h.hv _ (by rwa [ea])
   have z := h.fit10.upper_limit i h.hi h.hv h.data.scale.num a (-288:R) ha (by
     rw [projected10_map,h.center]
-    norm_num [projected10,origin])
+    norm_num [projected10,origin,map_ofNat])
   rw [ea,map_neg,map_ofNat] at z
   exact smaller (h.unit 6) (by unfold Input.chart;ring) (by norm_num) z
 
@@ -302,7 +304,7 @@ theorem FitInput.c8 [CharZero K] (h : FitInput v i d p δ I J Q D E F) :
     v (d.chart.c8-(40))<1 := by
   have z := h.fit8.contact_limit i h.hi h.hv (120:R) (by
     rw [projected8_map,h.center]
-    norm_num [Slice.contact,projected8,origin])
+    norm_num [Slice.contact,projected8,origin,map_ofNat])
   rw [map_ofNat] at z
   exact smaller (h.unit 3) (by unfold Input.chart;ring) (by norm_num) z
 
@@ -312,7 +314,7 @@ theorem FitInput.c9 [CharZero K] (h : FitInput v i d p δ I J Q D E F) :
     v (d.chart.c9-(40))<1 := by
   have z := h.fit9.contact_limit i h.hi h.hv (360:R) (by
     rw [projected9_map,h.center]
-    norm_num [Slice.contact,projected9,origin])
+    norm_num [Slice.contact,projected9,origin,map_ofNat])
   rw [map_ofNat] at z
   exact smaller (h.unit 9) (by unfold Input.chart;ring) (by norm_num) z
 
@@ -322,7 +324,7 @@ theorem FitInput.c10 [CharZero K] (h : FitInput v i d p δ I J Q D E F) :
     v (d.chart.c10-(-400))<1 := by
   have z := h.fit10.contact_limit i h.hi h.hv (-2400:R) (by
     rw [projected10_map,h.center]
-    norm_num [Slice.contact,projected10,origin])
+    norm_num [Slice.contact,projected10,origin,map_ofNat])
   rw [map_neg,map_ofNat] at z
   exact smaller (h.unit 6) (by unfold Input.chart;ring) (by norm_num) z
 
@@ -368,7 +370,7 @@ theorem FitInput.a0 [CharZero K] (h : FitInput v i d p δ I J Q D E F) :
   rw [←h.image,←mapA0] at j
   have y := Slice.lift_gap i h.hi h.hv (-120:R) j (by
     rw [mapA0,h.center]
-    norm_num [valueA0,origin])
+    norm_num [valueA0,origin,map_ofNat])
   rw [map_neg,map_ofNat] at y
   have e : v (d.chart.a0-(-40))<1 :=
     smaller (h.unit 3) (by unfold Input.chart;ring) (by norm_num) y
@@ -382,7 +384,7 @@ theorem FitInput.a1 [CharZero K] (h : FitInput v i d p δ I J Q D E F) :
   rw [←h.image,←mapA1] at j
   have y := Slice.lift_gap i h.hi h.hv (-180:R) j (by
     rw [mapA1,h.center]
-    norm_num [valueA1,origin])
+    norm_num [valueA1,origin,map_ofNat])
   rw [map_neg,map_ofNat] at y
   have e : v (d.μ^2*Upper.c1 d.V d.W d.L/d.z.a-(-60))<1 :=
     smaller (h.unit 3) (by ring) (by norm_num) y
@@ -399,7 +401,7 @@ theorem FitInput.a2 [CharZero K] (h : FitInput v i d p δ I J Q D E F) :
   rw [←h.image,←mapA2,pow_one] at j
   have y := Slice.lift_gap i h.hi h.hv (-120:R) j (by
     rw [mapA2,h.center]
-    norm_num [valueA2,origin])
+    norm_num [valueA2,origin,map_ofNat])
   rw [map_neg,map_ofNat] at y
   have e : v (d.chart.a2-(-40))<1 :=
     smaller (h.unit 3) (by unfold Input.chart;ring) (by norm_num) y
@@ -413,7 +415,7 @@ theorem FitInput.b0 [CharZero K] (h : FitInput v i d p δ I J Q D E F) :
   rw [←h.image,←mapM0] at j
   have y := Slice.lift_gap i h.hi h.hv (9600:R) j (by
     rw [mapM0,h.center]
-    norm_num [valueM0,origin])
+    norm_num [valueM0,origin,map_ofNat])
   rw [map_ofNat] at y
   have e : v (d.chart.b0-(400))<1 :=
     smaller (h.unit 24) (by unfold Input.chart;unfold Input.m0;ring) (by norm_num) y
@@ -427,7 +429,7 @@ theorem FitInput.b1 [CharZero K] (h : FitInput v i d p δ I J Q D E F) :
   rw [←h.image,←mapM1] at j
   have y := Slice.lift_gap i h.hi h.hv (14400:R) j (by
     rw [mapM1,h.center]
-    norm_num [valueM1,origin])
+    norm_num [valueM1,origin,map_ofNat])
   rw [map_ofNat] at y
   have e : v (d.μ^2*d.m1/(8*d.z.a*d.z.b)-(600))<1 :=
     smaller (h.unit 24) (by unfold Input.m1;ring) (by norm_num) y
@@ -449,7 +451,7 @@ theorem FitInput.b2 [CharZero K] (h : FitInput v i d p δ I J Q D E F) :
   rw [←h.image,←mapM2,pow_one] at j
   have y := Slice.lift_gap i h.hi h.hv (9600:R) j (by
     rw [mapM2,h.center]
-    norm_num [valueM2,origin])
+    norm_num [valueM2,origin,map_ofNat])
   rw [map_ofNat] at y
   have e : v (d.chart.b2-(400))<1 :=
     smaller (h.unit 24) (by unfold Input.chart;unfold Input.m2;ring) (by norm_num) y

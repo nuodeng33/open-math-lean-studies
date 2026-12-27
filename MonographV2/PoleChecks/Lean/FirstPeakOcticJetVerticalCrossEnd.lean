@@ -21,7 +21,7 @@ theorem high_read (b : Integral A q)
     flux (reduce A q) 0 (red A J) (red A u) (red A d) i=0 := by
   have r (z : K) (hz : A.valuation z≤1) :
       residue A (liftTo A z hz)=red A z := (red_of _).symm
-  have e : residue A (flux (over q b) (liftTo A x t.le) (liftTo A J j)
+  have e : residue A (flux (integralPoint q b) (liftTo A x t.le) (liftTo A J j)
       (liftTo A u k) (liftTo A d l) i)=0 := by
     rw [residue_eq_zero_iff,A.valuation_lt_one_iff]
     change A.valuation (A.subtype _)<1
@@ -36,7 +36,7 @@ theorem low_read (b : Integral A q)
     (h : A.valuation (flux (atC q 1) x J 0 1 i+
       (c-1)*flux (atC q 0) x J 0 1 i)<1) :
     difference (reduce A q) 0 (red A J) i=0 := by
-  let p := over q b
+  let p := integralPoint q b
   let k := liftTo A x t.le
   let a := liftTo A J j
   let r := liftTo A c s.le

@@ -94,7 +94,7 @@ theorem SecondShiftBand.five_coeff {q : SecondActualPrime} (w : SecondShiftBand 
   have h9 : (pOf Y T).coeff 9=(vOf Y T).coeff 6*(pOf Y T).coeff 11 := by
     rw [hT.P9,hT.P11,mul_assoc]
   have hx := disp_xs5 V W P L F.Xs (disp_special_coeff hy hT.cent hT.L7 hT.P10 h9).2.1
-  have hu := disp_u5 (W:=W) (P:=P) (L:=L) (O:=Y%ₘT) hT.z4 (v_top hy hT.cent)
+  have hu := disp_u5 (T:=T) (V:=V) (W:=W) (P:=P) (L:=L) (O:=Y%ₘT) hT.z4 (v_top hy hT.cent)
   obtain ⟨_,hv,hp,hw,_⟩ := w.grade
   have e0 : (P.coeff 11).fst=0 := (hp 11).1
   have h3 : (V.coeff 3).fst=0 := (hv 3).1
@@ -124,6 +124,7 @@ theorem SecondShiftBand.five_coeff {q : SecondActualPrime} (w : SecondShiftBand 
     show (2:DualNumber PencilSource).fst=(2:PencilSource) from rfl,
     show (3:DualNumber PencilSource).fst=(3:PencilSource) from rfl,
     zero_mul,mul_zero,add_zero,zero_add] at h
+  rw [neg_mul]
   exact h
 
 #print axioms second_disp_intercept

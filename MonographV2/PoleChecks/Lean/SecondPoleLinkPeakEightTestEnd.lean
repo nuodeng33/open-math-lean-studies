@@ -30,6 +30,7 @@ structure Test (w : Point K) (X U D S R : K) : Prop where
 variable {a b f g t n P Q X U D S R : K} {w : Point K}
 
 
+omit [CharZero K] in
 theorem Test.normal (h : Test (flip a f (b*g) g t (n*g) P Q) X U D (S*g) R)
     (k : g≠0) : Test (flip a f b 1 t n (P*g^2) Q) X U D S R := by
   obtain ⟨live,h0,h1,h3,h4,h5,h6,h7,h8,h9⟩ := h

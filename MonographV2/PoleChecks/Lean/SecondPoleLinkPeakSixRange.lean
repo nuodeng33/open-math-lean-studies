@@ -31,9 +31,9 @@ theorem regular_degree : degreeOf 28 regularRadical=1 := by
       degreeOf_C,degreeOf_X_pow_of_ne _ (by decide)]
   have mul {p q : FiniteLayer.Polys} (a : degreeOf 28 p=0) (b : degreeOf 28 q=0) :
       degreeOf 28 (p*q)=0 := Nat.eq_zero_of_le_zero
-        ((degreeOf_mul_le _ _ _).trans (by rw [a,b];exact le_rfl))
+        ((degreeOf_mul_le _ _ _).trans (by rw [a,b]))
   have k : degreeOf 28 (C 180*X 25*X 29:FiniteLayer.Polys)=0 :=
-    mul (mul degreeOf_C (degreeOf_X_of_ne (by decide))) (degreeOf_X_of_ne (by decide))
+    mul (mul (degreeOf_C _ _) (degreeOf_X_of_ne (by decide))) (degreeOf_X_of_ne (by decide))
   rw [regularRadical,degreeOf_add_eq_of_degreeOf_lt (k.trans_lt (by rw [n];decide)),n]
 
 theorem regular_nosquare {E : Type} [Field E] [CharZero E] (y : Fin 31→E)
@@ -258,7 +258,7 @@ theorem exact_weight [IsAlgClosed K] :
   obtain ⟨s,d,x,r,a,q,b,g,t⟩ := leading _ (h.heads hc z ge.le lt u hu)
   change IsLocalRing.residue A (u 0)=(2*red A (l 30)-red A (l 27))/3 at a
   rw [sm 30 (by decide),sm 27 (by decide)] at a
-  norm_num at a
+  rw [mul_zero,sub_zero,zero_div] at a
   change IsLocalRing.residue A (u 7)=IsLocalRing.residue A (u 0)/3 at q
   rw [a,zero_div] at q
   have v : IsLocalRing.residue A (u 6)=0 := by
@@ -395,7 +395,7 @@ theorem second_peak_six_compact (q : SecondActualPrime) (ho : Odd (secondInertia
   have labels (j : Fin 31) : v (z j)≤1 := (hu.le_one _).mpr (second_target_integral q j)
   have exactLabel (j : Fin 31) (e : dst₂ j%2=0) : z j=f (secondTrueY j) := by
     change f (secondOriginalTargetLabels j)=_
-    rw [secondOriginalTargetLabels,MultiplicationBudget.StagesB.scale,e,pow_zero,mul_one] <;> rfl
+    rw [secondOriginalTargetLabels,MultiplicationBudget.StagesB.scale,e,pow_zero,mul_one]
   have unit : v (z 29)=1 := by
     rw [exactLabel 29 (by decide)]
     exact (hu.eq_one _).mpr (secondAdic_trueLabels_unit q 29)
@@ -420,7 +420,7 @@ theorem second_peak_six_compact (q : SecondActualPrime) (ho : Odd (secondInertia
   have fromOriginal : w.t.fst/ρ^2=f t := by
     change Z^4*f secondOriginalEvenRow.t/ρ^2=f (secondOriginalEvenRow.t/secondOriginalEvenRow.f)
     rw [hr,map_div₀,div_eq_mul_inv (f _),←root,pow_succ Z 3]
-    field_simp <;> ring
+    field_simp
   have small' := peak_regular_cleared U _ _ _ _ bound (labels 28) (labels 25) unit eq
   rw [fromOriginal] at bound small'
   rw [exactLabel 28 (by decide),exactLabel 25 (by decide),exactLabel 29 (by decide)] at small'

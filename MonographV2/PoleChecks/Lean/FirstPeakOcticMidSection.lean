@@ -122,7 +122,7 @@ variable [Nontrivial A] (hx : x 0^(0+1)=0)
 include hx
 
 theorem v_eq : vOf (poly x Y) (poly x T)=poly x V := by
-  rw [vOf,(division x hx (by decide) topT okT okM div0).1,
+  rw [vOf,(div0 x).1,
     (division x hx (by decide) topT okT okV div1).1]
 
 theorem w_eq : wOf (poly x Y) (poly x T)=poly x W := by
@@ -133,7 +133,7 @@ theorem readL (j : ℕ) : (L j).read x=(lOf (poly x Y) (poly x T)).coeff j := by
   exact value_diff x hx _ okV okW j
 
 theorem readP (j : ℕ) : (P j).read x=(pOf (poly x Y) (poly x T)).coeff j := by
-  rw [pOf,(division x hx (by decide) topT okT okM div0).1,
+  rw [pOf,(div0 x).1,
     (division x hx (by decide) topT okT okV div1).2]
   exact value_diff x hx _ okT okV j
 
@@ -260,12 +260,12 @@ theorem B_eq : secC (poly x Y) (data x)=poly x B := by
     coeff_eq_zero_of_natDegree_lt ((centered x (by decide) topB).degree.trans_lt (by omega))]
 
 theorem J_eq (i : ℕ) : (J i).read x=(secS (poly x Y) (data x)).coeff i := by
-  rw [secS,secQuot,D_eq x hx hz,B_eq x hx hz,(division x hx (by decide) topD okD okQ div3).1,
+  rw [secS,secQuot,D_eq x hx hz,B_eq x hx hz,(div3 x).1,
     (division x hx (by decide) topB okB okH div4).2]
   exact value_diff x hx _ okB okH i
 
 theorem Z_eq (i : ℕ) : (Z i).read x=(secR (poly x Y) (data x)).coeff i := by
-  rw [secR,D_eq x hx hz,(division x hx (by decide) topD okD okQ div3).2]
+  rw [secR,D_eq x hx hz,(div3 x).2]
   exact value_diff x hx _ okD okQ i
 
 theorem R_eq (i : ℕ) : (R i).read x=(secRsub (poly x Y) (data x)).coeff i := by

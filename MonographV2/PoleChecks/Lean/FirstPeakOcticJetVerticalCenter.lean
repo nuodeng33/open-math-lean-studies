@@ -19,7 +19,7 @@ omit [CharZero K] in
 theorem wall_reduce (b : Integral A q)
     (h : ∀ i : Fin 11, A.valuation (wall q i)<1) : Paired.Closed (reduce A q) := by
   intro i
-  have t : residue A (wall (over q b) i)=0 := by
+  have t : residue A (wall (integralPoint q b) i)=0 := by
     rw [residue_eq_zero_iff,A.valuation_lt_one_iff]
     change A.valuation (A.subtype _)<1
     rw [wall_map,up]

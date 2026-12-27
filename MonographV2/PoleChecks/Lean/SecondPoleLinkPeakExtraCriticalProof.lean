@@ -530,7 +530,7 @@ set_option maxRecDepth 19000
 variable {K Γ R : Type} [Field K] [LinearOrderedCommGroupWithZero Γ] [CommRing R]
 open Front Upper
 
-def chart (x : Raw K) (μ t s r X U H H₀ J : K) (T V W P L O : ℕ→K) : Chart K :=
+def chart (x : Raw K) (μ t s r X U H H₀ J : K) (_T V W P L O : ℕ→K) : Chart K :=
   ⟨μ,x,μ*X,μ^2*U,μ*r,μ^2*s,μ^2*t,H,H₀,J,O 11,O 9,V 6,W 2,W 1,V 6*W 2+W 0,
    P 8,c0 V P,c1 V W L,c2 V W L,d0 V P,d1 V W P L,d2 V W L⟩
 
@@ -557,7 +557,7 @@ theorem even_transfer (x : Raw K) (μ s X U a b c : K)
       μ*x.f*(μ^2*U)-μ*X*(μ^2*s)=0 := by
   linear_combination μ^3*m
 
-theorem odd_transfer (x : Raw K) (μ r X U a b c : K) (n : μ≠0)
+theorem odd_transfer (x : Raw K) (μ r X U a b c : K) (_n : μ≠0)
     (m : a+X*b+X^2*c+X^3*(-8*x.b)+x.g*U-X*r=0) :
     μ^2*a+μ*X*(μ*b)+(μ*X)^2*c+(μ*X)^3*(-8*x.b/μ)+
       x.g*(μ^2*U)-μ*X*(μ*r)=0 := by

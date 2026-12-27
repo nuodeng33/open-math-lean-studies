@@ -427,7 +427,7 @@ theorem DepthCalibration.gap (h : DepthCalibration d)
   change ν (μ^2*secondFiniteActualH0.snd/(A₀*B₀)-2*(μ*secondFiniteActualH1.snd/(A₀*B₀))-
     H₀/(A₀*B₀)-2*(μ*(Z).f/A₀)*(μ*(Y₀).g/B₀)/3)<
     ν (μ*secondFiniteActualH1.snd/(A₀*B₀)+H₀/(A₀*B₀))
-  convert e using 2 <;> (field_simp [h.nzA,h.nzB];ring)
+  convert e using 2 <;> field_simp [h.nzA,h.nzB]
 
 #print axioms secondDepthInput
 #print axioms DepthCalibration.source

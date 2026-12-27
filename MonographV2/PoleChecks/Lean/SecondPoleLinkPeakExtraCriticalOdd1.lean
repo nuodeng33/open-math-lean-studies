@@ -475,9 +475,9 @@ theorem Narrow.lower4 (h : Narrow v M A F x) : Tiny v (A*F) (lower4 x) := by
 
 theorem Narrow.mixed [CharZero K] (h : Narrow v M A F x) :
     Tiny v (A*F) (Window.Source.reduced ⟨x.a,x.b,x.d,x.z,x.y⟩) := by
-  have z : Window.Source.reduced ⟨x.a,x.b,x.d,x.z,x.y⟩=lower0 x+lower1 x+lower2 x+lower3 x+lower4 x := by
+  have z : Window.Source.reduced ⟨x.a,x.b,x.d,x.z,x.y⟩=Critical.lower0 x+Critical.lower1 x+Critical.lower2 x+Critical.lower3 x+Critical.lower4 x := by
     unfold Window.Source.reduced
-    unfold lower0 lower1 lower2 lower3 lower4
+    unfold Critical.lower0 Critical.lower1 Critical.lower2 Critical.lower3 Critical.lower4
     ring
   rw [z]
   exact ((((h.lower0).add h.lower1).add h.lower2).add h.lower3).add h.lower4
@@ -760,10 +760,10 @@ theorem Narrow.linear3 (h : Narrow v M A F x) : Tiny v F (linear3 x) := by
 
 theorem Narrow.odd [CharZero K] (h : Narrow v M A F x) {Y T V W P L : ℕ→K} (k : Upper.Source x Y T V W P L) :
     Tiny v F (d1 V W P L) := by
-  have z : d1 V W P L=linear0 x+linear1 x+linear2 x+linear3 x := by
+  have z : d1 V W P L=Critical.linear0 x+Critical.linear1 x+Critical.linear2 x+Critical.linear3 x := by
     unfold d1
     rw [k.solveL11,k.l6,k.l7,k.solveL8,k.solveL9,k.p9,k.solveV2,k.solveV3,k.solveV4,k.solveV5,k.solveW2,k.solveW3]
-    unfold linear0 linear1 linear2 linear3
+    unfold Critical.linear0 Critical.linear1 Critical.linear2 Critical.linear3
     ring
   rw [z]
   exact (((h.linear0).add h.linear1).add h.linear2).add h.linear3

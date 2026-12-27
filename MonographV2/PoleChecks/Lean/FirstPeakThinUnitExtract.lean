@@ -145,7 +145,7 @@ theorem first_order (u : F) (w : RowInput F) (a : w.a=0) (f : w.f=1)
     exact NormalB.target_top _
   have g : Rescaled.Good d := sound yc _ _
   have v := mixed_zero g rfl rfl a0 bs f' k j h p ls
-  change 3*(d.V.coeff 1-d.l*d.V.coeff 4+d.G*d.V.coeff 2)= -4*d.F*d.G at r
+  change 3*(d.V.coeff 1-d.l*d.V.coeff 4+d.G*d.V.coeff 2)= -2*d.G + -2*d.F*d.G at r
   rw [←v,f',show d.G=ε*ι w.g from rfl] at r
   constructor
   · rw [n,show N (0:F) u w.b w.d 1 w.g= -2*w.g/3 by unfold N;ring]

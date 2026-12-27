@@ -157,6 +157,14 @@ theorem SecondShiftBand.third_residue {q : SecondActualPrime} (w : SecondShiftBa
   rw [hx]
   ring
 
+theorem disp_far_scalar {K : Type} [Field K] (r t d g v a b : K)
+    (hb : b≠0) (h : r=8*d-t*g-24*b*v) :
+    3*r/a/b=3*(8*(d/a/b)-t/a*(g/b)-24*(v/a)) := by
+  rw [h]
+  linear_combination -72*(v/a)*(mul_inv_cancel₀ hb)
+
+#print axioms disp_far_scalar
+
 theorem SecondShiftBand.mixed_intercept {q : SecondActualPrime} (w : SecondShiftBand q) :
     let V := dispBaseV
     let W := dispBaseW
@@ -166,7 +174,6 @@ theorem SecondShiftBand.mixed_intercept {q : SecondActualPrime} (w : SecondShift
   let V := dispBaseV
   let W := dispBaseW
   let R := secondPureIntercept
-  let A := secondDispScale
   let B := ratio29
   obtain ⟨_,hv,_,hw,_⟩ := w.grade
   obtain ⟨_,_,_,_,_,_,_,_,h30,h30',h29,h29',_⟩ :=
@@ -189,13 +196,7 @@ theorem SecondShiftBand.mixed_intercept {q : SecondActualPrime} (w : SecondShift
   have h24 : DispRed q 24 24 := DispRed.num q 24
   refine (h3.mul (((h8.mul w.third_residue).sub
     (w.head_entries.1.mul w.fifth_zero)).sub (h24.mul w.sixth))).via ?_ (by ring)
-  dsimp only
-  rw [h]
-  have hA := w.bounds.ha0
-  have hB := w.bounds.hb0
-  unfold A B R
-  field_simp
-  ring
+  exact disp_far_scalar _ _ _ _ _ _ _ w.bounds.hb0 h
 
 #print axioms SecondShiftBand.fifth_zero
 #print axioms SecondShiftBand.third_residue
@@ -214,7 +215,7 @@ set_option maxRecDepth 28000
 variable {K : Type} [Field K]
 
 theorem disp_mix_scaled (s x u f g r a b H J c₀ c₁ c₂ A B : K)
-    (hA : A=s⁻¹) (hs : s≠0) (hb : B≠0)
+    (hA : A=s⁻¹) (_hs : s≠0) (hb : B≠0)
     (h : c₀+c₁*x+c₂*x^2+(1920*a*b-8*H)*x^3+
         (24*J+72*(a*g+b*f)-12*(x*H))*u-x*(-120*(a*r+b*s))=0) :
     c₀/A/B+c₁/A/B*x+c₂/A/B*x^2+(1920*(a/A)*(b/B)-8*(H/(A*B)))*x^3+
@@ -289,13 +290,7 @@ theorem SecondShiftBand.HJ {q : SecondActualPrime} (w : SecondShiftBand q) :
   let h := w.bounds
   have hproj := second_shift_high_project q secondDispScale ratio29 h.ha0 h.hb0 h.small h.param
     h.big h.a h.b h.d h.f h.g
-  have he : evalR 41 (secondDispChart q secondDispScale ratio29) biProjectedRow1=
-      evalR 41 (secondShiftChart q secondDispScale ratio29) biProjectedRow1 := by
-    rw [disp_top_eval1,disp_top_eval1]
-    rfl
-  refine ⟨⟨(hproj 1).1,?_⟩,(hproj 2).1⟩
-  rw [←w.match_values,he]
-  exact (hproj 1).2
+  exact ⟨⟨(hproj 1).1,w.high_values.2.symm⟩,(hproj 2).1⟩
 
 theorem SecondShiftBand.row3 {q : SecondActualPrime} (w : SecondShiftBand q) :
     let x := secondDispArgs q
@@ -316,6 +311,7 @@ theorem SecondShiftBand.row3 {q : SecondActualPrime} (w : SecondShiftBand q) :
   obtain ⟨_,hf,_,hX,_,hu,_⟩ := w.read_norm
   have hc0 := w.mixed_intercept
   dsimp only at hc0
+  change c₀=3*(farCoeff dispBaseV dispBaseW secondPureIntercept).snd at h₀
   rw [←h₀] at hc0
   have hM := mul_pos (pos_iff_ne_zero.mpr ((_root_.map_ne_zero v).mpr w.bounds.ha0))
     (pos_iff_ne_zero.mpr ((_root_.map_ne_zero v).mpr w.bounds.hb0))
@@ -334,6 +330,8 @@ theorem SecondShiftBand.row3 {q : SecondActualPrime} (w : SecondShiftBand q) :
   have t₃ := (DispRed.num q 120).mul (((hx.mul ha).mul hr).add (hX.mul hb))
   have result := (((t₀.add t₁).add (t₂.mul hu)).add t₃).vanish h'
   dsimp only
+  simp only [zero_pow (by decide : (2:ℕ)≠0),zero_pow (by decide : (3:ℕ)≠0),
+    mul_zero,zero_mul,add_zero,zero_add,sub_zero] at result
   linear_combination result/24
 
 #print axioms SecondShiftBand.shifted_small
@@ -368,7 +366,7 @@ theorem disp_odd_row (m m10 m9 a b t s r f d : DualNumber K) (p : ShiftForm (Dua
   simpa only [pow_two] using he
 
 theorem disp_scale_seven (m7 m10 m9 v5 v6 t s r U V Xs Xr Z A B : K)
-    (hA : A=s⁻¹) (hs : s≠0) (hb : B≠0)
+    (hA : A=s⁻¹) (_hs : s≠0) (hb : B≠0)
     (h : m7-v5*m10-v6*m9+s*(U+t*Xs)+r*(V+t*Xr)+s*r*Z=0) :
     m7/A/B-v5/B*(m10/A)-v6/A*(m9/B)+(s^2*U/B+t*(s^2*Xs/B))+
       (s^2*r/B)*A*(V+t*Xr)+(s^2*r/B)*Z=0 := by
@@ -376,7 +374,7 @@ theorem disp_scale_seven (m7 m10 m9 v5 v6 t s r U V Xs Xr Z A B : K)
   linear_combination (norm := (field_simp;ring)) s/B*h
 
 theorem disp_scale_five (m5 m10 m9 v3 v4 v5 v6 t s r g U V Xs Xr Z A B : K)
-    (hA : A=s⁻¹) (hs : s≠0) (hb : B≠0)
+    (hA : A=s⁻¹) (_hs : s≠0) (hb : B≠0)
     (h : m5-(v3-v6*v5)*m10-v4*m9+s*(U+t*Xs)+r*(V+t*Xr)+s*r*Z-s^2*g-3*t^2*r=0) :
     m5/B-(v3/B-v6*(v5/B))*((m10/A)*A)-v4*(m9/B)+(U/A/B+t*(Xs/A/B))+
       r/B*(V+t*Xr)+(s^2*r/B)*A*Z-s^2*g/B-3*t^2*(r/B)=0 := by

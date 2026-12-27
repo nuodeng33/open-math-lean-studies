@@ -110,7 +110,6 @@ theorem SecondShiftBand.head_entries {q : SecondActualPrime} (w : SecondShiftBan
     rw [b]
     unfold B
     field_simp
-    ring
   · refine ((h3.mul w.alpha).add (h30.div h8 (by norm_num))).via ?_ rfl
     rw [c]
     unfold A y
@@ -118,7 +117,6 @@ theorem SecondShiftBand.head_entries {q : SecondActualPrime} (w : SecondShiftBan
   refine (h3.mul hβ).via ?_ rfl
   rw [d]
   field_simp
-  ring
 
 #print axioms second_disp_heads
 #print axioms SecondShiftBand.head_entries
@@ -431,8 +429,8 @@ theorem SecondShiftBand.read_cubic {q : SecondActualPrime} (h : SecondShiftBand 
   constructor
   · rw [neg_mul]
     exact h1.symm
-  simpa only [secondOriginalEvenRow,secondOriginalOddRow,pow_succ,pow_zero,one_mul,neg_mul]
-    using h2.symm
+  simp only [secondOriginalEvenRow,secondOriginalOddRow,pow_succ,pow_zero,one_mul,neg_mul]
+  exact h2.symm
 
 
 #print axioms SecondShiftBand.read_cubic
@@ -450,7 +448,7 @@ set_option maxRecDepth 28000
 variable {K : Type} [Field K]
 
 theorem disp_scale_cubic (s x u f g a b R S P Q H J r A B : K)
-    (hs : s≠0) (hb : B≠0) (hA : A=s⁻¹)
+    (_hs : s≠0) (hb : B≠0) (hA : A=s⁻¹)
     (hp : R+x*P+x^2*Q+x^3*(-8*a)+f*u-x*s=0)
     (hq : S+x*H+x^2*J+x^3*(-8*b)+g*u-x*r=0) :
     let X := s^2*x

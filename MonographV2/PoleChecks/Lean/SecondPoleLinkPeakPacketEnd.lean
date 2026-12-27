@@ -201,10 +201,11 @@ theorem peak_packet_labels (z : Fin 31→K) (hz : z 29≠0) (Z B g : K) (hg : g�
     · change Z^1*0*_=Z^((32-i.val)/2)*0
       rw [mul_zero,zero_mul,mul_zero]
     change Z^1*0*0+(Z^1*z 29/B)*(Z^((29-i.val)/2)*(z i/z 29))=Z^((32-i.val)/2)*z i/B
-    rw [hi,pow_succ,pow_one,mul_zero,zero_mul,zero_add]
-    rw [div_mul_eq_mul_div]
+    rw [hi,pow_one,pow_succ Z ((29-i.val)/2),mul_zero,zero_add,div_mul_eq_mul_div]
     congr 1
-    field_simp <;> ring
+    calc
+      _ = Z^((29-i.val)/2)*Z*((z i/z 29)*z 29) := by ring
+      _ = _ := by rw [div_mul_cancel₀ _ hz]
 
 theorem PeakData.packet_equations (h : PeakData v y w) (z : Fin 31→K)
     (hz : z 29≠0) (Z B : K) (hy : y=peakHalfLabels Z B (secondDualTargetLabels z))
@@ -382,7 +383,7 @@ theorem second_peak_six_polar_excluded (q : SecondActualPrime) (U : ValuationSub
   have labels (j : Fin 31) : v (z j)≤1 := (hu.le_one _).mpr (second_target_integral q j)
   have exactLabel (j : Fin 31) (e : dst₂ j%2=0) : z j=f (secondTrueY j) := by
     change f (secondOriginalTargetLabels j)=_
-    rw [secondOriginalTargetLabels,MultiplicationBudget.StagesB.scale,e,pow_zero,mul_one] <;> rfl
+    rw [secondOriginalTargetLabels,MultiplicationBudget.StagesB.scale,e,pow_zero,mul_one]
   have unit : v (z 29)=1 := by
     rw [exactLabel 29 (by decide)]
     exact (hu.eq_one _).mpr (secondAdic_trueLabels_unit q 29)

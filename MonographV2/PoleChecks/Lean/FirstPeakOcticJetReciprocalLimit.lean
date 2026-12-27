@@ -110,7 +110,7 @@ theorem read_flux (b : Integral A q) (h : Interior A.valuation q z J u d) :
     · exact .inl (fun e => a.ge.not_gt ((red_vanish h.small).mp e))
     exact .inr (fun e => a.ge.not_gt ((red_vanish h.regular).mp e))
   intro i hi
-  let p := over q b
+  let p := integralPoint q b
   let t := liftTo A z h.inv.le
   let j := liftTo A J h.κ
   let k := liftTo A u h.small
@@ -129,7 +129,7 @@ def residueColumn (p : Paired.Point K) := 20*p.b^3*p.P+p.b*p.Q+20*p.a^3*p.L
 
 theorem mixed_head (b : Integral A q) (z : A.valuation (120*q.a*q.b+q.n)<1) :
     120*(reduce A q).a*(reduce A q).b+(reduce A q).n=0 := by
-  let x := over q b
+  let x := integralPoint q b
   have e : residue A (120*x.a*x.b+x.n)=0 := by
     rw [residue_eq_zero_iff,A.valuation_lt_one_iff]
     change A.valuation (A.subtype (120*x.a*x.b+x.n))<1
@@ -142,7 +142,7 @@ theorem mixed_head (b : Integral A q) (z : A.valuation (120*q.a*q.b+q.n)<1) :
 theorem mixed_column (b : Integral A q) (k : A.valuation J≤1)
     (z : A.valuation (J+6*residueColumn q)<1) :
     red A J= -6*residueColumn (reduce A q) := by
-  let x := over q b
+  let x := integralPoint q b
   let j := liftTo A J k
   let a := 20*x.b^3*x.P+x.b*x.Q+20*x.a^3*x.L
   have e : residue A (j+6*a)=0 := by

@@ -4,7 +4,9 @@ import SecondPoleLinkPeakTenTransport
 import SecondPoleLinkPeakEightBounded
 import FirstPeakOcticLift
 import SecondPoleLinkPeakExtraEightProduct
-import FirstPeakOcticGrowth
+import FirstPeakOcticFinite
+import FirstPeakLimits
+import FirstPeakPoleRows
 import SecondPoleLinkPeakTenOdd
 
 namespace MultiplicationBudget.BReflection.Semilinear.SecondPole
@@ -47,7 +49,7 @@ theorem PeakData.octic_probe_up (h : PeakData A.valuation y w) :
     octicProbe (peakJetLabels y 1) (tenJet w 1) (peakParam y w)=P.coeff 5-P.coeff 8*V.coeff 5 := by
   let Y := NormalB.target y
   have z : vary (peakFwd peakPrim (tenJet w 1)) (peakBi 1)=
-      PolarFinite.tenStub w 0 0 0 0 := by
+      peakTenCut w := by
     obtain ⟨a,b,d,f,g,_⟩ := h.pure
     apply rowInput_ext
     · exact peak_read_even _ a
@@ -64,9 +66,13 @@ theorem PeakData.octic_probe_up (h : PeakData A.valuation y w) :
     · rfl
     change peakBi (1:K)*0=0
     rw [mul_zero]
+  have hp : peakBi 1*peakPrim (peakParam y w)=peakEntry Y w := ten_odd _ h.entry_zero
+  have pre : prefixT Y (peakTenCut w) (peakEntry Y w)=sectionT Y w := by
+    rw [peakEntry,section_h (NormalB.target_top y)]
+    exact recovers_section Y w
   dsimp only
-  rw [octicProbe,Octic.family,h.jet_labels 1 one_ne_zero,z,h.ten_entry,
-    trial,PolarFinite.ten_prefix (NormalB.target_top y)]
+  unfold Y at hp pre
+  rw [octicProbe,Octic.family,h.jet_labels 1 one_ne_zero,z,hp,trial,pre]
   rfl
 
 theorem octic_probe_down (a : K) :
@@ -77,11 +83,10 @@ theorem octic_probe_down (a : K) :
   let z := Tenth.headWord 0 (3*a) a 1 0 0 0
   have yl : j ∘ Direction.single (3*a)=Direction.single (j (3*a)) := by
     funext i
-    simp [Direction.single]
+    by_cases h : i.val=29 <;> simp [Direction.single,h]
   have d : vary (peakFwd j (⟨0,a,1,0,0,0,0,0,0,0,0⟩ : RowInput K)) l=
       Tenth.Head.raw z := by
-    simp only [vary,peakFwd,map_zero,mul_zero,map_one]
-    rfl
+    simp [vary,peakFwd,Tenth.Head.raw,Tenth.headWord,z,l,j]
   have rel : z 1=3*z 2 := by change j (3*a)=3*j a;rw [map_mul,map_ofNat]
   have e := Octic.values z (show z 0^(1+1)=0 from nil)
     (show z 7=0 from map_zero j) rel (show z 3=1 from map_one j)
@@ -149,7 +154,8 @@ theorem PeakData.octic_shift [Algebra PencilField K]
     rel,octic_probe_down] at d
   have d' := congrArg TrivSqZeroExt.snd d
   change 1*IsLocalRing.residue A e.snd=0*0+1*(5*b) at d'
-  rw [one_mul,zero_mul,zero_add,one_mul,←red_of,(reads.of_lt u').2] at d'
+  have e0 : IsLocalRing.residue A e.snd=0 := (red_of e.snd).symm.trans (reads.of_lt u').2
+  rw [one_mul,zero_mul,zero_add,one_mul,e0] at d'
   have b0 : b=0 := (mul_eq_zero.mp d'.symm).resolve_left (by norm_num)
   have u0 : red A (y 29).snd=0 := rel.trans (by rw [show red A w.b.snd=0 from b0,mul_zero])
   exact h.ten_live.elim (fun m=>m u0)
@@ -193,7 +199,9 @@ theorem octic_even_growth [CharZero (ResidueField A)] {Y : K[X]} {w : RowInput K
   have y := Wide.upper h hc q
   have hs : v (z*w.s)<1 := by
     rcases le_or_gt (v (z*w.c)) 1 with l|l
-    · have r0 := Six.small_times _ q.small l
+    · have r0 : v (z*(z*w.c))<1 := by
+        rw [map_mul]
+        exact (mul_le_of_le_one_right zero_le l).trans_lt q.small
       rw [←mul_assoc,←sq] at r0
       have m0 := (Wide.thin_direction h hc q z0 r0).1
       rw [(reads.of_lt a).2,mul_zero,zero_div] at m0
@@ -283,9 +291,11 @@ theorem octic_no30_iff (x : K) (hx : A.valuation x≤1) :
   have r : IsLocalRing.residue A ((3*d+3)^2-30)=0 ↔
       A.valuation (A.subtype ((3*d+3)^2-30))<1 := by
     rw [residue_eq_zero_iff,A.valuation_lt_one_iff]
+    rfl
   rw [map_sub,map_pow,map_add,map_mul,map_ofNat,map_ofNat,
     show IsLocalRing.residue A d=red A x from (red_of d).symm,sub_eq_zero] at r
-  simpa only [map_sub,map_pow,map_add,map_mul,map_ofNat] using r
+  simp only [map_sub,map_pow,map_add,map_mul,map_ofNat] at r
+  exact r
 
 #print axioms octic_no30_iff
 end

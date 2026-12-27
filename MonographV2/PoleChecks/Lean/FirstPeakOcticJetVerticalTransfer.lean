@@ -90,7 +90,7 @@ theorem reduce_jump {q : Point K} (hq : Integral A q) (lq : Fits A l)
     rw [residue_eq_zero_iff,A.valuation_lt_one_iff]
     exact hz
   intro i
-  have e : residue A (jump (over q hq) L Z i)=0 := by
+  have e : residue A (jump (integralPoint q hq) L Z i)=0 := by
     rw [residue_eq_zero_iff,A.valuation_lt_one_iff]
     change A.valuation (A.subtype _)<1
     rw [jump_map,up,high]

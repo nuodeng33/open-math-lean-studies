@@ -7,7 +7,7 @@ set_option maxHeartbeats 16500000
 set_option maxRecDepth 62000
 
 open Polynomial OrderedB BRowBridge IsLocalRing Semilinear StagesB MF25.BGenericSquare
-open Tail Residual Residual.Paired Jet (Integral reduce over)
+open Tail Residual Residual.Paired Jet (Integral reduce integralPoint)
 variable {K : Type} [Field K] [CharZero K] {A : ValuationSubring K}
     {F : Frame A.ValueGroup} {y : K[X]} {w : RowInput K} {d : Gauge K}
     {ρ l δ : K}

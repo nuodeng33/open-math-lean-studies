@@ -66,7 +66,7 @@ theorem PeakData.regular_entries (h : PeakData A.valuation y w) (hc : CenteredAt
     have ny := v.ne_zero_iff.mp (u.trans_ne one_ne_zero)
     change v (w.b.snd/(y 29).snd-2/5)<1
     rw [show w.b.snd/(y 29).snd-2/5=(5*w.b.snd-2*(y 29).snd)/(5*(y 29).snd)
-      by field_simp; ring,map_div₀,map_mul v 5 (y 29).snd,h₅,u,one_mul,div_one]
+      by field_simp,map_div₀,map_mul v 5 (y 29).snd,h₅,u,one_mul,div_one]
     exact b
   · exact d
   · exact s
@@ -132,10 +132,10 @@ theorem jet_zero (ι : A→ₐ[ℚ] K) (inj : Function.Injective ι)
     exact h i
   constructor
   · apply inj
-    rw [map_zero]
+    rw [map_zero ι]
     exact congrArg TrivSqZeroExt.fst q
   apply inj
-  rw [map_zero]
+  rw [map_zero ι]
   have a : t*ι ((rowPoly u w i).coeff 1)=0 := congrArg TrivSqZeroExt.snd q
   exact (mul_eq_zero.mp a).resolve_left ht
 
@@ -248,7 +248,9 @@ theorem target_at (m : Fin 31→K) (hm : m 29=1) {ρ z : K} (hz : z≠0)
   by_cases h : i.val=29
   · have e : i=29 := Fin.ext h
     subst i
-    rw [targetWord,ite_eq_left rfl,hm,show weight 29=0 from rfl,pow_zero,mul_one]
+    rw [targetWord,ite_eq_left (by decide),hm]
+    change 1=ρ^0*1
+    rw [pow_zero,mul_one]
   rw [targetWord,ite_eq_right h,pack_slot]
   change z^weight i.val*((ρ/z)^weight i.val*m i)=_
   rw [←mul_assoc,←mul_pow,mul_div_cancel₀ _ hz]
@@ -276,10 +278,10 @@ theorem polar_to_regular (y : Fin 31→K) (h29 : y 29≠0) (Z B ρ z : K)
   rw [Direction.labels,Source.labels,Function.comp_apply,Function.comp_apply,target_at m hm hz]
   split
   next h =>
-    rw [weight,ite_eq_left h,map_mul,map_pow,←hs,map_pow,←pow_mul,
+    rw [FiniteLayer.weight,ite_eq_left h,map_mul,map_pow,←hs,map_pow,←pow_mul,
       show 2*((32-i.val)/2)=32-i.val by omega]
   next h =>
-    rw [weight,ite_eq_right h,map_mul,map_pow,←hs,map_pow,←pow_mul,
+    rw [FiniteLayer.weight,ite_eq_right h,map_mul,map_pow,←hs,map_pow,←pow_mul,
       show 2*((29-i.val)/2)=29-i.val by omega,mul_one,mul_assoc]
 
 theorem row_at (w : RowInput (DualNumber K)) (h : colors w) (r : RowInput K) (t : K)
@@ -364,29 +366,30 @@ theorem peak_cross_high (hy : Centered Y 32) (h : rows Y w=0) (mode : Bool) (a :
     (ha : if mode then a*w.x=1 else a=w.x) (i : Fin 11) (hi : i.val<4) :
     piece mode Y (chosen (peakStub w) 0) a (peakEntry Y w) i=0 := by
   have k := peak_piece hy w h mode a ha i
-  rcases (show i=0 ∨ i=1 ∨ i=2 ∨ i=3 by omega) with rfl|rfl|rfl|rfl
+  let d (c : R) := trial Y (chosen (peakStub w) c) (peakEntry Y w)
+  have fixed (e : a*w.x=1) (j : ℕ) (hj : j=6 ∨ j=5 ∨ j=3) :
+      (d 0).rev a j=(d w.c).rev a j := by
+    change (d 0).rev a j=(trial Y (peakStub w) (peakEntry Y w)).rev a j
+    rw [peak_trial hy w]
+    exact peak_reverse_change hy w e j hj
+  rcases (show i=0 ∨ i=1 ∨ i=2 ∨ i=3 by omega) with rfl|rfl|i2|i3
   · cases mode <;> exact k
   · cases mode <;> exact k
-  · cases mode
+  · subst i
+    cases mode
     · rfl
     change a*w.x=1 at ha
-    let d := trial Y (chosen (peakStub w) 0) (peakEntry Y w)
-    change w.f*d.rev a 5-w.g*d.rev a 6=0
-    rw [peak_reverse_change hy w ha 5 (by decide),peak_reverse_change hy w ha 6 (by decide)]
-    exact congrFun (peak_polar_vector hy h ha) 2
+    change w.f*(d 0).rev a 5-w.g*(d 0).rev a 6=0
+    rw [fixed ha 5 (by decide),fixed ha 6 (by decide)]
+    exact k
+  subst i
   cases mode
   · rfl
   change a*w.x=1 at ha
-  let d := trial Y (chosen (peakStub w) 0) (peakEntry Y w)
-  change w.f*(d.rev a 3-d.k*d.rev a 5-d.l*d.rev a 6)-(d.J-d.P)*d.rev a 6=0
-  rw [peak_reverse_change hy w ha 3 (by decide),peak_reverse_change hy w ha 5 (by decide),
-    peak_reverse_change hy w ha 6 (by decide)]
-  have e := peak_trial hy w
-  have z : d.k=(peakDivision Y w).k ∧ d.l=(peakDivision Y w).l ∧ d.J=(peakDivision Y w).J := by
-    rw [←e]
-    exact ⟨rfl,rfl,rfl⟩
-  rw [z.1,z.2.1,z.2.2]
-  exact congrFun (peak_polar_vector hy h ha) 3
+  change w.f*((d 0).rev a 3-(d 0).k*(d 0).rev a 5-(d 0).l*(d 0).rev a 6)-
+    ((d 0).J-(d 0).P)*(d 0).rev a 6=0
+  rw [fixed ha 3 (by decide),fixed ha 5 (by decide),fixed ha 6 (by decide)]
+  exact k
 
 omit [Nontrivial R] [Algebra ℚ R] in
 theorem peak_cross_scalar (c z p r s : R) (hc : z*c=1) (h : 0=p-c*r) (hs : s=p-1*r) :
@@ -403,7 +406,6 @@ theorem peak_crossing (hy : Centered Y 32) (h : rows Y w=0) (mode : Bool) (a z :
   have l := peak_projected h i hi
   rw [peak_projection_eq _ _ i k] at l
   have b := actual_original_low_c_affine hy w i k
-  dsimp only at b
   rw [l] at b
   have e := actual_original_low_c_affine hy (chosen w 1) i k
   rw [peak_slot_change hy w 1 i k,peak_slot_change hy w 0 i k]
@@ -643,7 +645,7 @@ theorem PeakData.polar_entries (h : PeakData A.valuation y w) (hc : CenteredAtZe
     have no := v.ne_zero_iff.mp (ho.trans_ne one_ne_zero)
     change v (w.b.snd/(y 29).snd-2/5)<1
     rw [show w.b.snd/(y 29).snd-2/5=
-      (5*(w.b.snd/o)-2*((y 29).snd/o))/(5*((y 29).snd/o)) by field_simp; ring,
+      (5*(w.b.snd/o)-2*((y 29).snd/o))/(5*((y 29).snd/o)) by field_simp,
       map_div₀,map_mul v 5 ((y 29).snd/o),h₅,one_mul,map_div₀ v (y 29).snd o,
       hy,ho,div_one,div_one]
     exact n

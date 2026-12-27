@@ -96,7 +96,9 @@ theorem unpack (hy : Centered Y0 32) (hd : w.d=1) (tn : t≠0) (on' : o≠0) :
   have ny : (sample x).Y=Y0 := t0
   simp only [error,jx,ty,ny,Bool.false_eq_true,ite_true,ite_false,
     leadJ,leadP,Expr.read_add,Expr.read_sub,Expr.read_mul,h,c,num_read,f0,g0]
-  norm_num <;> ring
+  unfold z
+  constructor <;> norm_num
+  ring
 
 theorem equation (hy : Centered Y0 32) (hd : w.d=1) (tn : t≠0) (on' : o≠0)
     (hs : (secS Y0 w).coeff 7=0) :
@@ -141,6 +143,7 @@ structure Powers (A : ValuationSubring K) (Y : K[X]) (ρ : K) : Prop where
   small : A.valuation (Y.coeff 29)≤A.valuation ρ^3
   rho : A.valuation ρ<1
 
+omit [CharZero K] in
 theorem label_at (h : Powers A Y0 ρ) (ht : A.valuation ρ^2≤A.valuation t)
     (ho : A.valuation (Y0.coeff 29)≤A.valuation o) (i : Fin 31) :
     A.valuation (Y0.coeff i.val)≤A.valuation (denominator t o i.val) := by
@@ -160,6 +163,7 @@ theorem label_at (h : Powers A Y0 ρ) (ht : A.valuation ρ^2≤A.valuation t)
     map_mul,map_pow]
   exact mul_le_mul ho (re (by omega)) zero_le zero_le
 
+omit [CharZero K] in
 theorem controlled (h : Powers A Y0 ρ)
     (ht : A.valuation ρ^2≤A.valuation t) (ho : A.valuation (Y0.coeff 29)≤A.valuation o)
     (a0 : A.valuation (evenHead Y0 w)≤A.valuation t)

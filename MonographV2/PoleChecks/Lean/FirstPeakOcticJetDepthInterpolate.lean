@@ -73,18 +73,18 @@ theorem point {z : K} (hz : A.valuation z≤1) :
   dsimp only
   rw [←s1,←s3,←m1,←m3]
   refine ⟨?_,?_,?_⟩
-  · have hi := link0 A.subtype (over q j)
-    have low := link0 (residue A) (over q j)
+  · have hi := link0 A.subtype (integralPoint q j)
+    have low := link0 (residue A) (integralPoint q j)
     rw [up] at hi
     rw [down,show Paired.h0 (reduce A q)=0 from lo] at low
     exact compare_slot hc hi low (v 0)
-  · have hi := link1 A.subtype (over q j)
-    have low := link1 (residue A) (over q j)
+  · have hi := link1 A.subtype (integralPoint q j)
+    have low := link1 (residue A) (integralPoint q j)
     rw [up] at hi
     rw [down] at low
     exact compare_slot hc hi low (v 1)
-  have hi := link3 A.subtype (over q j)
-  have low := link3 (residue A) (over q j)
+  have hi := link3 A.subtype (integralPoint q j)
+  have low := link3 (residue A) (integralPoint q j)
   rw [up] at hi
   rw [down] at low
   exact compare_slot hc hi low (v 3)

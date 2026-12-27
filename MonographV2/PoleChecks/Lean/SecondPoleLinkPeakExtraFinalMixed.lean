@@ -119,7 +119,7 @@ theorem six_tiny [CharZero K] (h : Valid v i d) (k : Upper.Source d.x Y T V W P 
   have cn := h.cn
   convert z using 2
   unfold equation6
-  simp only [map_mul,map_pow,map_add,map_sub,map_neg,map_ofNat,h.p,h.q,h.a,h.f,h.s]
+  simp only [map_mul,map_pow,map_sub,map_neg,map_ofNat,h.p,h.q,h.a,h.f,h.s]
   linear_combination (norm := (field_simp;ring)) e/(d.t^3*d.A)
 
 #print axioms Data

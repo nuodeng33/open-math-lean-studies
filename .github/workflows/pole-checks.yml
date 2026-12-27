@@ -54,54 +54,22 @@ jobs:
           path: |
             ${{ runner.temp }}/check-work/Objects
             ${{ runner.temp }}/check-work/Records
-          key: chapter3-4371-places-44b9caae1bf78c1880609c0b702130628527e2f3dc9d1c9e6e63cb409f66f6c6-52138180541-1
-      - uses: actions/cache/restore@v4
-        with:
-          path: |
-            ${{ runner.temp }}/check-work/Objects
-            ${{ runner.temp }}/check-work/Records
-          key: chapter3-4371-regular-44b9caae1bf78c1880609c0b702130628527e2f3dc9d1c9e6e63cb409f66f6c6-52144828831-1
-      - uses: actions/cache/restore@v4
-        with:
-          path: |
-            ${{ runner.temp }}/check-work/Objects
-            ${{ runner.temp }}/check-work/Records
-          key: chapter3-4371-quotient-44b9caae1bf78c1880609c0b702130628527e2f3dc9d1c9e6e63cb409f66f6c6-52144828831-1
-      - uses: actions/cache/restore@v4
-        with:
-          path: |
-            ${{ runner.temp }}/check-work/Objects
-            ${{ runner.temp }}/check-work/Records
-          key: chapter3-4371-section-44b9caae1bf78c1880609c0b702130628527e2f3dc9d1c9e6e63cb409f66f6c6-52144828831-1
-      - uses: actions/cache/restore@v4
-        with:
-          path: |
-            ${{ runner.temp }}/check-work/Objects
-            ${{ runner.temp }}/check-work/Records
-          key: poles-4371-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: |
-            poles-4371-
-      - name: Rebuild the common proof inputs
-        id: common
-        run: |
-          timeout --kill-after=30s 245m python3 -B -u "$PROGRAM" --foundation --jobs 2 \
-            --work "$RUNNER_TEMP/check-work" --bin "$LEAN_BIN" \
-            --packages "$PWD/StructureCompetition/Lean/.lake/packages"
-      - name: Check both place arguments and the conditional degree conclusion
+          key: poles-4371-52146974113-1
+      - name: Check both pencils through the inputs to the nine projection tables
         id: conclusion
         run: |
-          timeout --kill-after=30s 196m python3 -B -u "$PROGRAM" --jobs 2 \
+          timeout --kill-after=30s 308m python3 -B -u "$PROGRAM" --before-projections --jobs 2 \
             --work "$RUNNER_TEMP/check-work" --bin "$LEAN_BIN" \
             --packages "$PWD/StructureCompetition/Lean/.lake/packages"
       - uses: actions/upload-artifact@v4
-        if: always() && steps.common.outcome != 'skipped'
+        if: always() && steps.conclusion.outcome != 'skipped'
         with:
           name: poles-diagnostics-${{ github.run_attempt }}
           path: ${{ runner.temp }}/check-work/Report
           retention-days: 7
           if-no-files-found: warn
       - uses: actions/cache/save@v4
-        if: always() && steps.common.outcome != 'skipped' && !cancelled()
+        if: always() && steps.conclusion.outcome != 'skipped' && !cancelled()
         with:
           path: |
             ${{ runner.temp }}/check-work/Objects

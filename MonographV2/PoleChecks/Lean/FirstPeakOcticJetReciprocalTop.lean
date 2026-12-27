@@ -82,10 +82,10 @@ theorem lead_bound (j : K) (hj : A.valuation j≤1) :
   have zj : Basis A y (base w j) ρ a b := ⟨z.powers,z.sizes,z.ea,z.eb,z.ef,z.eg,z.es,z.er⟩
   have zer : v 0≤1 := by rw [map_zero];exact zero_le
   have fit := chart_bounds hc source zj ⟨hj,zer,zer,zer⟩
-  have l := Paired.link0 A.subtype (over _ fit)
+  have l := Paired.link0 A.subtype (integralPoint _ fit)
   rw [up] at l
-  have e := (A.valuation_le_one_iff _).mpr (Paired.rep0 (over _ fit)).property
-  change v (A.subtype (Paired.rep0 (over _ fit)))≤1 at e
+  have e := (A.valuation_le_one_iff _).mpr (Paired.rep0 (integralPoint _ fit)).property
+  change v (A.subtype (Paired.rep0 (integralPoint _ fit)))≤1 at e
   have n : v (54:K)=1 := by simpa using hc.integer_unit 54 (by decide)
   rw [l,map_mul,n,one_mul] at e
   change v (Paired.h0 t)≤_

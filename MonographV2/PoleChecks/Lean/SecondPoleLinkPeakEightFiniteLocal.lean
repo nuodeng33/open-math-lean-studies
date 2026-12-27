@@ -119,15 +119,15 @@ set_option maxRecDepth 24000
 variable {K : Type} [Field K] [CharZero K] {Y T V W P L O : ℕ→K}
     {z : Upper.Raw K} {x u t c s r H J : K}
     (lo : Derivatives z Y T V W P L O x u t c s r H J)
-    {μ A B τ : K} (m : μ≠0) (a : A≠0) (b : B≠0) (k : τ≠0) (n : c≠0)
+    {μ A B τ : K} (a : A≠0) (b : B≠0) (k : τ≠0) (n : c≠0)
 
-include lo m a b k n
+include lo a b k n
 
 theorem norm4 :
     -9*(μ*x/τ)*(H/(A*B))+((μ^3*c)⁻¹/τ)*(μ^4*(27*raw4 V W P O t 0 s r)/(A*B))=0 := by
   linear_combination (norm := (field_simp;ring)) (μ*27/(τ*A*B*c))*lo.r4
 
-omit b in
+omit b [CharZero K] in
 theorem norm5 :
     6*(μ^2*s/A/τ)+((μ^3*c)⁻¹/τ)*(μ^5*(3*raw5 V W P L O t 0 s)/A)=0 := by
   linear_combination (norm := (field_simp;ring)) (μ^2*3/(τ*A*c))*lo.r5
@@ -144,7 +144,7 @@ theorem norm7 :
       2*((μ^3*c)⁻¹/τ)*(μ^5*(18*raw7 Y T V W P L O t 0 s r)/(A*B))=0 := by
   linear_combination (norm := (field_simp;ring)) (μ^2*36/(τ*A*B*c))*lo.r7
 
-omit b in
+omit b [CharZero K] in
 theorem norm8 :
     μ*x/τ*((μ^2*(3*Upper.c1 V W L)/A)+μ*x*(μ*(3*Upper.c2 V W L)/A)-
       24*(z.a/A)*(μ*x)^2-3*(μ^2*s/A))+
@@ -216,7 +216,6 @@ theorem OcticDirection.For.tangent {p : OcticDirection q} {w : Sector.Point (sec
   have lo := second_octic_derivatives
   have a := h.na
   have b := h.nb
-  have u := h.scale.nonzero
   have z := k.ne
   have d2 := DispRed.digit q 2
   have d3 := DispRed.digit q 3
@@ -226,11 +225,11 @@ theorem OcticDirection.For.tangent {p : OcticDirection q} {w : Sector.Point (sec
   have d24 := DispRed.digit q 24
   refine ⟨k.live,?_,?_,?_,?_,?_,?_⟩
   · have y := (((d9.neg.mul k.x).mul m.H).add (k.c.mul j.r4)).vanish
-      (lo.norm4 u a b z n)
+      (lo.norm4 («μ»:=μ) a b z n)
     exact y
-  · exact ((d6.mul k.s).add (k.c.mul j.r5)).vanish (lo.norm5 u a z n)
+  · exact ((d6.mul k.s).add (k.c.mul j.r5)).vanish (lo.norm5 («μ»:=μ) a z n)
   · have y := (((d6.mul k.r).sub ((m.v6.mul k.x).mul m.H)).add (k.c.mul j.r6)).vanish
-      (lo.norm6 u a b z n)
+      (lo.norm6 («μ»:=μ) a b z n)
     linear_combination y
   · have core := (DispRed.digit q 144).neg.mul ((m.a.mul k.r).add (m.b.mul k.s))
     have y30 := (((d3.mul m.y).mul k.x).mul m.H)
@@ -238,19 +237,19 @@ theorem OcticDirection.For.tangent {p : OcticDirection q} {w : Sector.Point (sec
     have sl := (((DispRed.digit q 36).mul k.x).mul m.J)
     have quad := (((d6.mul x).mul k.x).mul m.H)
     have y := (((((core.add y30).sub v4).add sl).sub quad).add ((d2.mul k.c).mul j.r7)).vanish
-      (lo.norm7 u a b z n)
+      (lo.norm7 («μ»:=μ) a b z n)
     linear_combination y/2
   · have top := ((j.rA1.add (x.mul j.rA2)).sub ((d24.mul m.a).mul (x.pow 2))).sub (d3.mul m.s)
     have first := (k.x.mul top).add ((d3.mul m.f).mul k.u)
     have y := ((first.add ((d6.mul k.s).mul m.m6)).add (k.c.mul j.r8)).vanish
-      (lo.norm8 u a z n)
+      (lo.norm8 («μ»:=μ) a z n)
     rw [l.s] at y
     linear_combination y
   have top := ((j.rB1.add (x.mul j.rB2)).sub ((d24.mul m.b).mul (x.pow 2))).sub (d3.mul m.r)
   have first := ((d3.mul k.x).mul top).add ((d9.mul m.g).mul k.u)
   have pair := (first.add ((d18.mul k.r).mul m.v4)).add ((d18.mul k.s).mul m.m5)
   have err := (((d3.mul k.x).mul m.H).mul m.v2)
-  have y := ((pair.sub err).add (k.c.mul j.r9)).vanish (lo.norm9 u a b z n)
+  have y := ((pair.sub err).add (k.c.mul j.r9)).vanish (lo.norm9 («μ»:=μ) a b z n)
   rw [l.r] at y
   linear_combination y
 

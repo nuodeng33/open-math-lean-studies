@@ -1,4 +1,5 @@
 import SecondPoleLinkPeakEightDepthCubic
+import SecondPoleLinkPeakEightAffine
 import SecondPoleLinkPeakExtraOcticSpeed
 import SecondPoleLinkPeakExtraDepthFast
 import SecondPoleLinkPeakEightRegions
@@ -77,7 +78,7 @@ open Final
 
 def Input.err (d : Input K) := (d.μ^2*(d.Y 30*d.V 2/8-d.V 0))/3
 
-theorem FitInput.err (h : FitInput v i d p δ I J Q D E F) : v d.err≤1 := by
+theorem FitInput.err [CharZero K] (h : FitInput v i d p δ I J Q D E F) : v d.err≤1 := by
   have k := h.data
   have b : v (d.μ*d.V 2)≤I := by
     have e : v (d.μ^1*d.V 2)≤I := k.v6.line.bound k.scale.small.le
@@ -188,8 +189,7 @@ theorem FitInput.constant_small [CharZero K] (h : FitInput v i d p δ I J Q D E 
   rw [map_zero,sub_zero,show n*d.f4.linear= -27*d.chart.D₀ by
       rw [show d.f4.linear= -d.tc*d.k by rw [←h.src.k];simp [Slice.linear,Input.f4,poleSlice4]]
       unfold Input.tc Input.chart n
-      field_simp
-      ring,map_mul,v.map_neg,h.unit 27,one_mul] at y
+      field_simp,map_mul,v.map_neg,h.unit 27,one_mul] at y
   exact y
 
 theorem FitInput.lift8 [CharZero K] (h : FitInput v i d p δ I J Q D E F)
@@ -206,7 +206,7 @@ theorem FitInput.lift8 [CharZero K] (h : FitInput v i d p δ I J Q D E F)
   rw [k,map_mul,map_mul v 2,h.unit 2,one_mul]
   exact (mul_le_of_le_one_right zero_le q).trans (le_max_left _ _)
 
-theorem FitInput.velocity (h : FitInput v i d p δ I J Q D E F)
+theorem FitInput.velocity [CharZero K] (h : FitInput v i d p δ I J Q D E F)
     (ed : d.μ*d.z.d=1) : v d.chart.y6≤1 ∧ v d.chart.y7≤1 := by
   obtain ⟨a,_,y,b,_⟩ := h.data.velocity h.ai ed
   have t := (Near.of_gap (Near.refl (h.unit 2).le).neg.le b).le

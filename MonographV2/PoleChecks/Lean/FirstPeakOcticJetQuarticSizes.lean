@@ -100,7 +100,7 @@ theorem far_sizes (f : Basis A y w ρ a b) (h : Incoming A y w a b x)
   rw [map_div₀,div_eq_one_iff_eq f.sizes.vp.ne'] at oh
   rw [map_div₀,map_mul,div_eq_one_iff_eq pos.ne'] at mh
   refine ⟨eh,oh,mh,?_⟩
-  let p := over q e
+  let p := integralPoint q e
   have l : residue A (120*p.a*p.b+p.n)=0 := by
     rw [map_add,map_mul,map_mul,map_ofNat]
     change 120*(move (residue A) p).a*(move (residue A) p).b+(move (residue A) p).n=0

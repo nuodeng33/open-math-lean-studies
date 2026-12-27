@@ -18,3 +18,5 @@ source, dependency and compiler digests before reusing a compiled object.
 For a source check from the repository root run
 `python3 -B MonographV2/PoleChecks/poles.py`. A successful strict build
 is distinct from a kernel replay.
+
+The `--before-projections` option checks the closed set of modules independent of the nine large coefficient projections. It includes the second pencil argument. The complete graph is still verified for reachability from `OrderedParityInput` when this option is used. No conclusion depending on a deferred projection is counted by the smaller run.

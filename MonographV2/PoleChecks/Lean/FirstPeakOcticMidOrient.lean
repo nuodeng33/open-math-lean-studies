@@ -8,7 +8,7 @@ set_option maxHeartbeats 16500000
 set_option maxRecDepth 62000
 
 open Polynomial OrderedB BRowBridge IsLocalRing Semilinear StagesB MF25.BGenericSquare
-open Tail Residual Residual.Paired Jet (Integral reduce over)
+open Tail Residual Residual.Paired Jet (Integral reduce integralPoint)
 
 variable {K : Type} [Field K] {A : ValuationSubring K} {w : Point K}
 def zeroU (w : Point K) := {w with u:=0}
@@ -22,8 +22,8 @@ theorem read_H (i : Integral A (clip w)) :
 
 theorem read_bound {i : Fin 14} (k : Integral A w) :
     A.valuation (Primary.eval w i.val)≤1 := by
-  have e : A.valuation (A.subtype (Primary.eval (over w k) i.val))≤1 :=
-    (A.valuation_le_one_iff _).mpr (Primary.eval (over w k) i.val).property
+  have e : A.valuation (A.subtype (Primary.eval (integralPoint w k) i.val))≤1 :=
+    (A.valuation_le_one_iff _).mpr (Primary.eval (integralPoint w k) i.val).property
   rw [Primary.eval_map _ _ i,Jet.up] at e
   exact e
 
@@ -31,7 +31,7 @@ theorem read_high (k : Integral A w)
     (u : ∀ i : Fin 14, Primary.highOrder i → A.valuation (Primary.eval w i.val)<1) :
     Primary.High (reduce A w) := by
   intro i hi
-  have e : residue A (Primary.eval (over w k) i.val)=0 := by
+  have e : residue A (Primary.eval (integralPoint w k) i.val)=0 := by
     rw [residue_eq_zero_iff,A.valuation_lt_one_iff]
     change A.valuation (A.subtype _)<1
     rw [Primary.eval_map _ _ i,Jet.up]
@@ -96,7 +96,7 @@ set_option maxHeartbeats 16500000
 set_option maxRecDepth 62000
 
 open Polynomial OrderedB BRowBridge IsLocalRing Semilinear StagesB MF25.BGenericSquare
-open Tail Residual Residual.Paired Jet (Integral reduce over)
+open Tail Residual Residual.Paired Jet (Integral reduce integralPoint)
 variable {K : Type} [Field K] {A : ValuationSubring K} {a b : K}
     {s : PairScale K} {k : Reserve A.ValueGroup} {w : Point K}
 

@@ -202,7 +202,7 @@ theorem read_main (hz : A.valuation z≤1) (hk : A.valuation k≤1)
   rw [reference,mul_div_assoc,qeq] at t
   have u : v 54=1 := by simpa using hc.integer_unit 54 (by decide)
   apply take_row t _ u
-  let p := over q D.bound.fit
+  let p := integralPoint q D.bound.fit
   let Z := liftTo A z hz
   let B := liftTo A k hk
   let T := liftTo A d hd
