@@ -90,6 +90,7 @@ import RankCompetition.NR01.GaleSweepBlock240
 import RankCompetition.NR01.GaleSweepBlock252
 import RankCompetition.NR01.GaleSweepBlock264
 import RankCompetition.TR05.PersistentRanges
+import RankCompetition.NR01.SharedThreshold
 
 /-!
 Research results for the two problem statements. The exact target

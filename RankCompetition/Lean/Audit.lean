@@ -273,6 +273,13 @@ open Lean
 #print axioms RankCompetition.TR05.presentation_iff
 #print axioms RankCompetition.TR05.four_persistent
 #print axioms RankCompetition.TR05.one_free_persistent
+#print axioms RankCompetition.NR01.Shared.batch_equiv
+#print axioms RankCompetition.NR01.Shared.original_iff
+#print axioms RankCompetition.NR01.Shared.uniform_of_separated
+#print axioms RankCompetition.NR01.Shared.eleven_gap
+#print axioms RankCompetition.NR01.Shared.adaptive_zero
+#print axioms RankCompetition.NR01.Shared.connected_iff
+#print axioms RankCompetition.NR01.Shared.uniform_of_exact
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -1396,7 +1403,38 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.TR05.four_all]),
   (``RankCompetition.TR05.one_free_persistent, [
     ``RankCompetition.TR05.persists_of_infinite,
-    ``RankCompetition.TR05.one_free])]
+    ``RankCompetition.TR05.one_free]),
+  (``RankCompetition.NR01.Shared.original_iff, [
+    ``RankCompetition.NR01.Shared.connected_iff,
+    ``RankCompetition.NR01.Shared.one_connected,
+    ``RankCompetition.NR01.Shared.convex_good,
+    ``RankCompetition.NR01.Shared.isolate,
+    ``RankCompetition.NR01.Shared.same_pattern,
+    ``RankCompetition.NR01.Shared.selects,
+    ``RankCompetition.NR01.Shared.one_side,
+    ``RankCompetition.NR01.unrestricted_error,
+    ``RankCompetition.NR01.buffer_positive]),
+  (``RankCompetition.NR01.Shared.uniform_of_separated, [
+    ``RankCompetition.NR01.Shared.uniform_of_exact,
+    ``RankCompetition.NR01.Shared.connected_iff,
+    ``RankCompetition.NR01.Shared.stable_cost,
+    ``RankCompetition.NR01.Shared.one_permutation,
+    ``RankCompetition.NR01.Shared.all_models,
+    ``RankCompetition.NR01.Shared.same_model,
+    ``RankCompetition.NR01.Shared.adaptive_close,
+    ``RankCompetition.NR01.Shared.moved,
+    ``RankCompetition.NR01.Shared.uses_semi,
+    ``RankCompetition.NR01.Shared.reachable,
+    ``StructureCompetition.W_perturbation_bound,
+    ``StructureCompetition.theorem1_simultaneous_minimum,
+    ``StructureCompetition.SemiGeometry.presentation_adaptive,
+    ``StructureCompetition.SemiGeometry.presentation_lower,
+    ``RankCompetition.NR01.cover_predecessor]),
+  (``RankCompetition.NR01.Shared.eleven_gap, [
+    ``RankCompetition.NR01.Shared.uniform_two_less,
+    ``RankCompetition.NR01.Shared.uniform_of_separated,
+    ``RankCompetition.NR01.eleven_prediction,
+    ``RankCompetition.NR01.cover_two_less])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
