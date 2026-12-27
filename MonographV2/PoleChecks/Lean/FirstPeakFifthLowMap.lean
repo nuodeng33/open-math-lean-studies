@@ -26,7 +26,8 @@ theorem upper_map (z : R) :
   have lin0 : Wide.lin (D.T.map φ) (D.V.map φ) (D.W.map φ) ((pOf D.Y D.T).map φ)
       1 (φ D.s) (φ D.r)=(Wide.lin D.T D.V D.W (pOf D.Y D.T) 1 D.s D.r).map φ := by
     simp [Wide.lin,Wide.E,Wide.J,Wide.B,coeff_map]
-  simp only [u7,u10,u9,u11,pi,vi,s0,r0,p0,Division.v φ ht,Division.w φ hy ht,t0,
+  simp only [u7,u10,u9,u11,pi,vi]
+  simp only [s0,r0,p0,Division.v φ ht,Division.w φ hy ht,t0,
     lin0,coeff_map,map_add,map_sub,map_mul,and_self]
 
 theorem natural (z q : R) (i : Fin 15) :
@@ -43,7 +44,7 @@ theorem natural (z q : R) (i : Fin 15) :
   have lo := Thin.UnitPhase.signal_map φ D hy ht z q
   fin_cases i
   · exact top
-  · exact (congrArg (fun H : S[X] => H.coeff 11) b0).trans coeff_map
+  · exact (congrArg (fun H : S[X] => H.coeff 11) b0).trans (coeff_map φ 11)
   · exact lo 2
   · exact Thin.UnitPhase.beta_map φ D hy ht z q 6
   · exact rem
@@ -63,6 +64,7 @@ set_option maxRecDepth 64000
 variable {A : Type} [CommRing A] [Algebra ℚ A] [IsDomain A]
 def levelOf (i : Fin 15) := bound.getD i.val 0
 theorem degree_lt (i : Fin 15) : levelOf i<7 := by fin_cases i <;> decide
+omit [IsDomain A] in
 theorem exact_rhs (v : ℕ → A) (i : Fin 15) :
     (rhs i.val).read v=v 0^levelOf i*((initial.getD i.val nul).read v+
       v 0*(Expr.lit (tails.getD i.val [])).read v) := by

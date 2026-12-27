@@ -59,11 +59,11 @@ theorem answer (mn : M≠0) (sm : A.valuation M<1)
   have mp := v.pos_iff.mpr mn
   have k0 : v k≤v M := by rwa [map_div₀,div_le_one₀ mp] at hk
   have l0 : v l≤v o*v M := by
-    rw [map_div₀,map_div₀,div_le_one₀ mp,div_le_iff₀ op,mul_comm] at hl
+    rw [map_div₀,map_div₀,div_le_one₀ mp,div_le_iff₀ op,mul_comm (v M)] at hl
     exact hl
   have u : v H<v o*v M := by
     have d := (red_vanish hh.1).mp hh.2
-    rw [map_div₀,map_div₀,div_lt_one₀ mp,div_lt_iff₀ op,mul_comm] at d
+    rw [map_div₀,map_div₀,div_lt_one₀ mp,div_lt_iff₀ op,mul_comm (v M)] at d
     exact d
   have le {a b : K} (s : v a≤1) (f : v b<v o*v M) : v (a*b)<v o*v M := by
     rw [map_mul]
@@ -78,11 +78,11 @@ theorem answer (mn : M≠0) (sm : A.valuation M<1)
       exact (mul_le_mul_of_nonneg_left l0 zero_le).trans_lt
         (mul_lt_of_lt_one_left (mul_pos op mp) (k0.trans_lt sm))
     rw [rel]
-    exact v.map_sub_lt (le (by simpa using (hc.integer_unit 24 (by decide)).le) u)
-      (le (by simpa using (hc.integer_unit 15 (by decide)).le) xy)
+    exact v.map_sub_lt (le (by simpa only [Nat.cast_ofNat] using (hc.integer_unit 24 (by decide)).le) u)
+      (le (by simpa only [Nat.cast_ofNat] using (hc.integer_unit 15 (by decide)).le) xy)
   have e0 := psi_small hc labels hr h.size sm mn h.nz k0 l0 yl obs
-  have v2 : v 2≤1 := by simpa using (hc.integer_unit 2 (by decide)).le
-  have v3 : v 3≤1 := by simpa using (hc.integer_unit 3 (by decide)).le
+  have v2 : v 2≤1 := by simpa only [Nat.cast_ofNat] using (hc.integer_unit 2 (by decide)).le
+  have v3 : v 3≤1 := by simpa only [Nat.cast_ofNat] using (hc.integer_unit 3 (by decide)).le
   have r : 2*Constant.J Y w+entry Y w=2*(High.psiTerm Y k l-3*w.d*H) := by
     change Constant.J Y w+entry Y w/2+3*w.d*H=High.psiTerm Y k l at j
     linear_combination 2*j
@@ -150,4 +150,3 @@ end UnitPhase
 end Thin
 end
 end MultiplicationBudget.BReflection.GeometricMass.Peak
-
