@@ -97,6 +97,15 @@ open Lean
 #print axioms LogRank.SmallProduct.menu
 #print axioms LogRank.Stable.product_obstruction
 #print axioms LogRank.PolyProduct.claim
+#print axioms LogRank.Ridge.kerScore_scale
+#print axioms LogRank.kernel_net
+#print axioms LogRank.kernel_menu
+#print axioms LogRank.Relations.specialize
+#print axioms LogRank.Relations.Encoded.of_dim
+#print axioms LogRank.Deficit.menu
+#print axioms LogRank.Stable.expands
+#print axioms LogRank.claim_iff_relations
+#print axioms LogRank.claim_iff_product_choice
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -467,7 +476,44 @@ private def expected : List (Name × List Name) := [
     ``LogRank.StableRule.half,
     ``LogRank.PolyHalf.claim,
     ``LogRank.Caps.cover_step,
-    ``LogRank.ProductGrowth.small_growth])]
+    ``LogRank.ProductGrowth.small_growth]),
+  (``LogRank.Ridge.kerScore_scale, [
+    ``LogRank.Ridge.split_orthogonal,
+    ``LogRank.Ridge.least_squares]),
+  (``LogRank.kernel_net, [
+    ``LogRank.Scores.spanner,
+    ``LogRank.Ridge.kerScore_scale,
+    ``LogRank.Ridge.kerScore_rank]),
+  (``LogRank.kernel_menu, [
+    ``LogRank.kernel_net,
+    ``LogRank.rank_round_fraction,
+    ``LogRank.Energy.basis_rank]),
+  (``LogRank.Relations.specialize, [
+    ``LogRank.Relations.detect,
+    ``LogRank.Relations.joint_bound]),
+  (``LogRank.Relations.Encoded.of_dim, [
+    ``LogRank.Relations.expand]),
+  (``LogRank.Deficit.menu, [
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover,
+    ``LogRank.Deficit.library,
+    ``LogRank.kernel_menu,
+    ``LogRank.Relations.Encoded.pencil,
+    ``LogRank.Relations.specialize]),
+  (``LogRank.Stable.expands, [
+    ``LogRank.Sparse.stable_rank_barrier,
+    ``LogRank.Stable.small_support,
+    ``LogRank.Stable.exposed]),
+  (``LogRank.claim_iff_relations, [
+    ``LogRank.Claim.relations,
+    ``LogRank.PolyChoice.claim,
+    ``LogRank.Stable.expands,
+    ``LogRank.kernel_menu,
+    ``LogRank.flag_product,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.claim_iff_product_choice, [
+    ``LogRank.PolyChoice.claim,
+    ``LogRank.ProductGrowth.small_growth,
+    ``LogRank.Stable.expands])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

@@ -154,6 +154,22 @@ The [linear growth argument](Lean/LogRank/ProductGrowth.lean) uses a Petridis-ty
 
 Take any nonzero $a\in U$. On its support every translated Gram matrix of the residual vectors, raised entrywise to a positive power $d$ with $2^d\ge\dim S$, has rank at most $(2K)^d$. This follows by [multiplying by $a$ and dividing on its support](Lean/LogRank/ProductMoment.lean). The [ball refinement](Lean/LogRank/CapStep.lean) uses a maximum-minor spanning family to shrink the squared radius by a factor $1-1/(4L^2)$ with at most $1+2L^d$ choices per step, where $L=2K$. Iteration gives the precision required for exact rank rounding. [ProductMenu.lean](Lean/LogRank/ProductMenu.lean) obtains an actual rank menu on this support. A lower bound on the support fraction uses stability at the appropriate feature degree. No unconditional support fraction is assumed.
 
+## Linear relations in the product space
+
+[claim_iff_relations](Lean/LogRank/RelationCriterion.lean) gives another equivalent formulation. Let $h$ be a fixed polynomial budget in the bit length of $r$. For each table of rank $r\ge2$, choose the side, let $V$ be the full column space viewed as functions on that side, and choose $1\le g\le h$ and a nonzero space $S$ of real functions. The requirements are
+
+* $\dim(VS)\le(1-1/g)r\dim S$ for the span of pointwise products.
+* All members of $S$ are polynomials of degree at most $2^h$ in at most $h$ common real functions, with arbitrary real coefficients. This holds in particular if $\dim S\le h$. The joint values can all be distinct.
+* Either $S$ lies in the span of degree-at-most-$h$ row features, or every nonzero member of $S$ has support fraction at least $2^{-h}$.
+
+Here $h=A H(r)^p$ with fixed natural $A,p$. In the forward direction one large half-rank strip suffices. Take $S$ to be the line through its indicator and $g=3$. The reverse implication works for the full class. [claim_iff_product_choice](Lean/LogRank/RelationCriterion.lean) allows choosing either this criterion or the preceding small-product test separately on each instance.
+
+**From relations to a fixed menu.** Take $h\ge H(r)$. [RelationSpace.lean](Lean/LogRank/RelationSpace.lean) treats the kernel of multiplication as equations with coefficients in $S$. At the points where the specialized equations have rank below $r/g$, the evaluation functionals cannot span the dual of $S$. Otherwise at most $\dim S$ such points would detect every equation, contradicting the size of the kernel. A nonzero $w\in S$ therefore vanishes on all those points.
+
+On the support of $w$, every row satisfies a homogeneous system of rank at least $r/g$. [KernelScore.lean](Lean/LogRank/KernelScore.lean) gives a rational score equal to one on the kernel. A common regularization scale works for the entire finite list. [KernelNet.lean](Lean/LogRank/KernelNet.lean) selects representatives using the score rank. The number of equations has no effect on the degree bound. [FractionalRound.lean](Lean/LogRank/FractionalRound.lean) uses tolerance $(4r+5)^{-2g}$ to recover Boolean rank. [Deficit.menu](Lean/LogRank/RelationMenu.lean) concludes zero error in the monograph's fixed-menu model, using at most $2^{64h^3}$ subspaces of dimension at most $r-\lceil r/(2g)\rceil$ on this support. The support can be tiny without the third requirement above.
+
+In particular [Stable.expands](Lean/LogRank/RelationStable.lean) proves strict expansion $\dim(VS)>(1-1/g)r\dim S$ simultaneously for every such parameterized space inside the degree-$h$ features on a table stable at that degree with exponent at least $132h^4$. Transposition gives the same statement on the other side. The existence of suitable witnesses for arbitrary tables remains open.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.
