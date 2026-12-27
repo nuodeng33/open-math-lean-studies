@@ -224,6 +224,13 @@ open Lean
 #print axioms LogRank.Signal.Scheme.required
 #print axioms LogRank.Signal.Rule.protocol
 #print axioms LogRank.Signal.claim_iff_signal
+#print axioms LogRank.Signal.tilted
+#print axioms LogRank.Signal.Opt.mixed
+#print axioms LogRank.Signal.Quiet.ratio
+#print axioms LogRank.Signal.product_witness
+#print axioms LogRank.Signal.EntropyTest.claim
+#print axioms LogRank.Signal.Restrained.cost
+#print axioms LogRank.Signal.claim_iff_entropy
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -1148,7 +1155,50 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Signal.Rule.protocol,
     ``LogRank.Signal.price,
     ``LogRank.SignTest.split_sides,
-    ``LogRank.Extracts.compute])]
+    ``LogRank.Extracts.compute]),
+  (``LogRank.Signal.tilted, [
+    ``LogRank.Signal.discounted,
+    ``LogRank.Signal.Discount.multiply,
+    ``LogRank.Signal.Discount.left,
+    ``LogRank.Signal.Discount.right,
+    ``LogRank.Signal.layer,
+    ``LogRank.Signal.price_total]),
+  (``LogRank.Signal.Opt.mixed, [
+    ``LogRank.Signal.gibbs_unique,
+    ``LogRank.Signal.priceAt_eq,
+    ``LogRank.Signal.Law.relative_pos]),
+  (``LogRank.Signal.Quiet.ratio, [
+    ``LogRank.Signal.Quiet.kept,
+    ``LogRank.Signal.Opt.variation_bound,
+    ``LogRank.Signal.Opt.row_identity]),
+  (``LogRank.Signal.product_witness, [
+    ``LogRank.Signal.quiet,
+    ``LogRank.Signal.tilted,
+    ``LogRank.Signal.optimize,
+    ``LogRank.Signal.Quiet.ratio,
+    ``LogRank.Signal.gibbs_unique,
+    ``LogRank.Signal.Opt.budget,
+    ``LogRank.Signal.cross]),
+  (``LogRank.Signal.EntropyTest.claim, [
+    ``LogRank.Signal.product_witness,
+    ``LogRank.Correlation.family_of_failure,
+    ``LogRank.Correlation.Calibrated.strong,
+    ``LogRank.Sparse.PolyEdits.claim]),
+  (``LogRank.Signal.Restrained.cost, [
+    ``LogRank.Signal.condition_relative,
+    ``LogRank.Signal.interaction_eq,
+    ``LogRank.Signal.residual_expect,
+    ``LogRank.Signal.Restrained.discount]),
+  (``LogRank.Signal.claim_iff_entropy, [
+    ``LogRank.Signal.EntropyTest.claim,
+    ``LogRank.Signal.Restrained.protocol,
+    ``LogRank.Signal.Restrained.cost,
+    ``LogRank.Signal.leaf_cost,
+    ``LogRank.Signal.Quiet.ratio,
+    ``LogRank.Signal.product_witness,
+    ``LogRank.Signal.layer,
+    ``LogRank.Signal.tilted,
+    ``LogRank.Correlation.family_of_failure])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

@@ -544,6 +544,45 @@ In particular $L=A H(R)^p$ with uniform natural $A,p$ suffices. In the other dir
 
 The proof uses [a one-rectangle estimate](Lean/LogRank/SignalBox.lean), truncation of marginal likelihoods and the [information lower bound](Lean/LogRank/SignalInformation.lean) on a calibrated subtable. The final protocol computes every cell correctly. A bound on a single table under a single prior does not supply the hypothesis on all restrictions.
 
+## Two marginal perturbations and an exact entropy criterion
+
+[Signal.claim_iff_entropy](Lean/LogRank/EntropyCriterion.lean) is an equivalence with a statement about **two alternative marginal laws**. It does not prove that statement.
+
+Fix any nonempty finite Boolean table $f$ of real bit rank $r$, and either bit $b$. Write $E(x,y)=1[f(x,y)\ne b]$. Take any full-support product law $P Q$ for which
+$$
+ D(P\Vert\mathsf{unif}_X)+D(Q\Vert\mathsf{unif}_Y)\le 5/2,
+$$
+using natural logarithms. Write $e_{UV}=\mathbb E_{U V}E$. Set
+$$
+ R(x,y)=\mathbb E_Q E(x,Y)+\mathbb E_P E(X,y)-e_{PQ}-E(x,y),\qquad
+ s=\mathbb E_{P Q} R^2 .
+$$
+In the code $s$ is written as the Bernoulli variance less the two marginal variances. Since $R$ has zero conditional means, $s=\mathbb E_{PQ}(1-E)R$ as checked in [SignalEnergy](Lean/LogRank/SignalEnergy.lean).
+
+The open target is the existence of uniform natural numbers $A,t$ such that, whenever $s>0$, some probability laws $U,V$ on the respective domains satisfy
+$$
+ A H(r)^t\big(e_{UQ}+e_{PV}-e_{PQ}-e_{UV}\big)
+   > s\big(D(U\Vert P)+D(V\Vert Q)\big).
+$$
+The direction of the inequality matters. The alternatives can depend on the input table, the bit and the priors. They may have zero coordinates. Fixing only one marginal leaves the mixed difference zero. The model does not charge the cardinality of a menu or constrain the sizes of the changes.
+
+* **Necessity.** Suppose every pair satisfies the opposite weak inequality for a coefficient $H$. Conditional priors on a rectangle of probability $w>0$ cost exactly $-\ln w$. Applying the resulting [rectangle bound](Lean/LogRank/EntropyDiscount.lean) to the leaf test gives $H\le 1+D(f)\ln2$. This direction works for all strictly positive priors, with no $5/2$ restriction.
+* **Sufficiency.** If log-rank fails, use the calibrated table from the joint selection above, with uniform error $e$ and exponent $a=2048h^2(h^2+1)$. For likelihoods $u,v$ relative to uniform, optimize the mean of $G=(a/2)(1-E/e)$ less four times their total relative entropy. At the maximizing product the total relative entropy is at most $5/2$. The new error probability is between $e/2$ and $e$. Each marginal is a strictly positive [Gibbs distribution](Lean/LogRank/GibbsSignal.lean). Subtracting its two separate optimality identities gives
+$$
+ a\big(e_{UQ}+e_{PV}-e_{PQ}-e_{UV}\big)
+ \le 8e\big(D(U\Vert P)+D(V\Vert Q)\big)
+$$
+for every pair, with no additive term. The [variance calculation](Lean/LogRank/GibbsInteraction.lean) gives $e\le8s$. These bounds contradict the target at the appropriate polynomial scale.
+
+The finite estimate needed in the optimization also applies to arbitrary bounded positive tests. For $0\le z\le1$ with positive rectangle cost at most $C\ge1$, [Signal.tilted](Lean/LogRank/SignalTilt.lean) proves
+$$
+ \mathbb E_{U V} zG\le 5 +2\big(D(U\Vert\mathsf{unif}_X)+D(V\Vert\mathsf{unif}_Y)\big)
+    +(\mathbb E_{U V}z)\ln C .
+$$
+Its proof uses a finite induction on likelihood levels, with a reciprocal bound on each successive tail. No regularity of the likelihoods is assumed.
+
+The entropy equivalence uses the forward obstruction construction from [PackedCriterion](Lean/LogRank/PackedCriterion.lean). The proof of this equivalence by itself has no dependency on the monograph's finite-cover theorem. The converse direction of the earlier packed-table equivalence and the real menu criteria do have that dependency.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.
