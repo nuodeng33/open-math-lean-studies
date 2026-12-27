@@ -89,6 +89,7 @@ import RankCompetition.NR01.GaleSweepBlock228
 import RankCompetition.NR01.GaleSweepBlock240
 import RankCompetition.NR01.GaleSweepBlock252
 import RankCompetition.NR01.GaleSweepBlock264
+import RankCompetition.TR05.PersistentRanges
 
 /-!
 Research results for the two problem statements. The exact target

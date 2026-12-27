@@ -270,6 +270,9 @@ open Lean
 #print axioms RankCompetition.NR01.Gale.Sweep.interval240
 #print axioms RankCompetition.NR01.Gale.Sweep.interval252
 #print axioms RankCompetition.NR01.Gale.Sweep.interval264
+#print axioms RankCompetition.TR05.presentation_iff
+#print axioms RankCompetition.TR05.four_persistent
+#print axioms RankCompetition.TR05.one_free_persistent
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -1373,7 +1376,27 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Gale.Sweep.Raw.Case272.closed,
     ``RankCompetition.NR01.Gale.Sweep.Raw.Case273.closed,
     ``RankCompetition.NR01.Gale.Sweep.Raw.Case274.closed,
-    ``RankCompetition.NR01.Gale.Sweep.Raw.Case275.closed])]
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case275.closed]),
+  (``RankCompetition.TR05.presentation_iff, [
+    ``RankCompetition.TR05.one_region,
+    ``RankCompetition.Transport.fixed_component,
+    ``RankCompetition.Transport.persists,
+    ``RankCompetition.Transport.trapped,
+    ``RankCompetition.Transport.cover,
+    ``RankCompetition.Transport.passes,
+    ``RankCompetition.Transport.pulls_dense,
+    ``RankCompetition.Transport.some_portion,
+    ``StructureCompetition.robustComponent_maps_into_stableCore,
+    ``StructureCompetition.robustLocus_subset_stableCore,
+    ``StructureCompetition.SemiGeometry.diagram_comp,
+    ``StructureCompetition.SemiGeometry.dense_robust]),
+  (``RankCompetition.TR05.four_persistent, [
+    ``RankCompetition.TR05.persists_of_infinite,
+    ``RankCompetition.TR05.presentation_iff,
+    ``RankCompetition.TR05.four_all]),
+  (``RankCompetition.TR05.one_free_persistent, [
+    ``RankCompetition.TR05.persists_of_infinite,
+    ``RankCompetition.TR05.one_free])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
