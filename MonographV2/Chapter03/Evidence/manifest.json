@@ -127,7 +127,10 @@
     "SixthBranchExpanded",
     "SixthBranchCertificate",
     "SixthBranchResolved",
-    "SixthBranchJetSides"
+    "SixthBranchJetSides",
+    "FirstOddPrime",
+    "FirstResidue0300",
+    "FirstResidueAxes"
   ],
   "claims": {
     "MF25.ReflectionSixthPacket.RatJet.secondIdealCheck_preserve": {
@@ -7993,6 +7996,78 @@
     },
     "MF25.ReflectionSixthPacket.Lift.Poly.Weighted.infinity_jet": {
       "module": "SixthBranchJetSides",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionTenthCorner31.first_corner": {
+      "module": "ReflectionTenthCorner31",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "_private.ReflectionTenthCorner31.0.MF25.ReflectionTenthCorner31.axis": {
+      "module": "ReflectionTenthCorner31",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionTenthCorner31.second_corner": {
+      "module": "ReflectionTenthCorner31",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.System235.three_nonsquare": {
+      "module": "FirstResidue0300",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.System235.six_nonsquare": {
+      "module": "FirstResidue0300",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.System235.nonsquare_odd": {
+      "module": "FirstResidue0300",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.System235.ordinary_corner": {
+      "module": "FirstResidue0300",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TenthAxes.shared_axis": {
+      "module": "FirstResidueAxes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.TenthAxes.s_axis": {
+      "module": "FirstResidueAxes",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -20613,6 +20688,63 @@
         "SixthBranchJet": "edc59adbd7d6371daae66cff6725d3372fad645c7bcf5e86cace91b560db194a",
         "SixthBranchExpanded": "90056af4370774f3b15695fb3575a799b42b64022bda07482a28d594282d7b48"
       }
+    },
+    "ReflectionTenthCorner31": {
+      "source": "38b2eff43ea3deb6d889f92f06895e048adc9fad609079cb329e6da6e82377c8",
+      "root": "here",
+      "compiled_source": "38b2eff43ea3deb6d889f92f06895e048adc9fad609079cb329e6da6e82377c8",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "91128aaa67e9d5e82e34ac3ed732228be6f8904893d7160bfd79dbf5f14d847b",
+      "imports": [
+        "Mathlib.Algebra.CharP.Basic",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionTenthCorner31.first_corner' depends on axioms: [propext, Classical.choice, Quot.sound]\n'_private.ReflectionTenthCorner31.0.MF25.ReflectionTenthCorner31.axis' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MF25.ReflectionTenthCorner31.second_corner' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "250335fc5601fcd211b2bab8dd8499990582cd03ea0b8f39e7468f9f4355f6dd",
+      "imports_checked": {}
+    },
+    "FirstResidue0300": {
+      "source": "1c581cc8538c6e3838e7aed5244613a9cce642c9e6a2ad2f0e97adba16e169cf",
+      "root": "here",
+      "compiled_source": "1c581cc8538c6e3838e7aed5244613a9cce642c9e6a2ad2f0e97adba16e169cf",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "ebdc9c3f7a83a38319e992e60ab1f1fda94948ea6ec323d616cc12d5f1ad1aec",
+      "imports": [
+        "FirstResidue235",
+        "ReflectionTenthCorner31",
+        "PencilTwist.OddTransfer",
+        "Mathlib.Algebra.Field.ZMod"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.System235.nonsquare_odd' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.System235.six_nonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.System235.three_nonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.System235.ordinary_corner' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "1c311f5f234a49a0cbc24c82cc1f9a7a6583c250733134b0bfc77174b9db4363",
+      "imports_checked": {
+        "FirstResidue235": "e4192091c3343dd012e51a84e837fdf0473d1fb8f9dfb829a3bf6365729d5f91",
+        "ReflectionTenthCorner31": "91128aaa67e9d5e82e34ac3ed732228be6f8904893d7160bfd79dbf5f14d847b",
+        "PencilTwist.OddTransfer": "73848daaf435ea287844c9997b7051c2c61542f5ddde94ca8d1190df74bdee46"
+      }
+    },
+    "FirstResidueAxes": {
+      "source": "4a27507df5708cd3c0cb9567b52362f49fc87cc77818bee9a9b810dd50a1ef4d",
+      "root": "here",
+      "compiled_source": "4a27507df5708cd3c0cb9567b52362f49fc87cc77818bee9a9b810dd50a1ef4d",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "e623da8fcf72797bc4e2252ae91a6a8bbfd08e348072817f26148a07fef17b70",
+      "imports": [
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Algebra.CharP.Basic",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.TenthAxes.shared_axis' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.TenthAxes.s_axis' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "28a1f1703bf4cbb4b26529139c94b0e9723c3b5fbc4f688e2041860f4892be18",
+      "imports_checked": {}
     }
   },
   "checks": {
@@ -22856,6 +22988,22 @@
         "SixthBranchResolved",
         "SixthBranchJetSides"
       ]
+    },
+    "Sequential_30a905125eb71bec6132637a": {
+      "exit": 0,
+      "log": "cf35210282617dc3e6d87195dbcfb94167d7f88c01782794558151154a18e6d8",
+      "objects": {
+        "ReflectionTenthCorner31": "91128aaa67e9d5e82e34ac3ed732228be6f8904893d7160bfd79dbf5f14d847b",
+        "FirstResidue0300": "ebdc9c3f7a83a38319e992e60ab1f1fda94948ea6ec323d616cc12d5f1ad1aec",
+        "FirstResidueAxes": "e623da8fcf72797bc4e2252ae91a6a8bbfd08e348072817f26148a07fef17b70"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "ReflectionTenthCorner31",
+        "FirstResidue0300",
+        "FirstResidueAxes"
+      ]
     }
   },
   "audits": {
@@ -24144,6 +24292,16 @@
         "SixthBranchCertificate": 59,
         "SixthBranchResolved": 2,
         "SixthBranchJetSides": 14
+      }
+    },
+    "ResidueCornerPlain": {
+      "exit": 0,
+      "log": "e3b8cd79a1106522527ee939f8a83f369746ba15be0ca19766bde0a0910aa769",
+      "source": "d6c9608f717728b683b87a6565b17d95a19bf7ee2b7e86d215d865477d669d5e",
+      "counts": {
+        "ReflectionTenthCorner31": 3,
+        "FirstResidue0300": 17,
+        "FirstResidueAxes": 2
       }
     }
   },
@@ -25723,7 +25881,7 @@
       "verbose": false
     }
   },
-  "declarations": 88106,
+  "declarations": 88128,
   "input019": {
     "archive": "cca8df5b76532e71f2e042c1260a9d079fba1942805f36d10daa663f7c41a425",
     "original": "3d9d76f0c22854efd9f13b9361a724bb47fc8b5ae032acf3f13b9f7ec8c1accb",
@@ -25782,6 +25940,19 @@
       8
     ],
     "source": "1835e16aebd6b3b02ed39cb06e9d1ae874e42481fb0e4fb58381d2776b49fc26"
+  },
+  "axes": {
+    "rows": 37,
+    "systems": [
+      211,
+      212,
+      213,
+      214,
+      215,
+      216
+    ],
+    "checker": "0bf50b572aa3d1289fd4c628adc28cc4c672aeb87fdef10fbd741089e072ba41",
+    "archive": "cca8df5b76532e71f2e042c1260a9d079fba1942805f36d10daa663f7c41a425"
   },
   "packet_columns": {
     "tests": 4,
