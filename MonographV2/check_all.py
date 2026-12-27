@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-PACKETS = (ROOT / "EditionOne", ROOT / "TransferIndex", ROOT / "ExtraIndex", ROOT / "Finite", ROOT / "Shift", ROOT / "Chapter03", ROOT / "Short193Receipts", ROOT / "TiedBigReceipts", ROOT / "Chapter04", ROOT / "Chapter06", ROOT / "Chapter10", ROOT)
+PACKETS = (ROOT / "EditionOne", ROOT / "TransferIndex", ROOT / "ExtraIndex", ROOT / "Finite", ROOT / "Shift", ROOT / "Chapter03", ROOT / "Short193Receipts", ROOT / "TiedBigReceipts", ROOT / "Compact019Receipts", ROOT / "Chapter04", ROOT / "Chapter06", ROOT / "Chapter10", ROOT)
 
 
 def verify_printed_sources(folder):
@@ -37,7 +37,7 @@ def main():
     if args.test:
         subprocess.run([sys.executable, "-B", str(direct / "test_replay.py")], cwd=ROOT, check=True)
     compact = ROOT / "Compact019"
-    print("Checking the compact candidate sources for 019", flush=True)
+    print("Checking the compact source plan for 019", flush=True)
     subprocess.run([sys.executable, "-B", str(compact / "replay.py")], cwd=ROOT, check=True)
     if args.test:
         subprocess.run([sys.executable, "-B", str(compact / "test_replay.py")], cwd=ROOT, check=True)
