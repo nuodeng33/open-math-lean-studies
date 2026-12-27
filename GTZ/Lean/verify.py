@@ -130,7 +130,7 @@ def audit(env, lean, modules):
     require(expected and set(endpoint) == expected, "entry point list mismatch")
     for name, axioms in endpoint.items():
         require(
-            set(axioms.split(", ")) <= {"propext", "Quot.sound", "Classical.choice"},
+            set(re.split(r",\s*", axioms.strip())) <= {"propext", "Quot.sound", "Classical.choice"},
             f"unapproved dependency of {name}",
         )
 

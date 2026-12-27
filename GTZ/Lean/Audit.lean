@@ -216,6 +216,90 @@ open Lean
 #print axioms RA18.Weight.Universal.Data.nonpositive_bound
 #print axioms RA18.Weight.Universal.Data.beyond
 
+#print axioms RA18.Weight.Excess.Local.excess
+#print axioms RA18.Weight.Excess.choose_few
+#print axioms RA18.Weight.Excess.Chart.impossible
+#print axioms RA18.Weight.Excess.Chart.projection
+#print axioms RA18.Weight.Excess.Chart.unique
+#print axioms RA18.Weight.Excess.Chart.same_support
+#print axioms RA18.Weight.Excess.Chart.equal_card
+#print axioms RA18.Weight.Excess.Chart.reciprocal
+#print axioms RA18.Weight.Excess.Chart.identical
+#print axioms RA18.Weight.Excess.Chart.omission
+#print axioms RA18.Weight.Excess.simultaneous
+#print axioms RA18.Weight.Excess.Chart.aligned
+#print axioms RA18.Weight.Excess.Chart.highest
+#print axioms RA18.Weight.Excess.Chart.bound
+#print axioms RA18.Weight.Excess.Chart.nonneg_coeff
+#print axioms RA18.Weight.Excess.Chart.tilt_bound
+#print axioms RA18.Weight.Excess.Chart.mass_b
+#print axioms RA18.Weight.Excess.Chart.orth_rows
+#print axioms RA18.Weight.Excess.Chart.variation
+#print axioms RA18.Weight.Excess.Chart.bent_test
+#print axioms RA18.Weight.Excess.Chart.orth_bend
+#print axioms RA18.Weight.Excess.Chart.onto
+#print axioms RA18.Weight.Excess.Chart.injective
+#print axioms RA18.Weight.Excess.Chart.normalize
+#print axioms RA18.Weight.Excess.Chart.prices
+#print axioms RA18.Weight.Excess.Chart.no_descent
+#print axioms RA18.Weight.Excess.Chart.cover_column
+#print axioms RA18.Weight.Excess.Few.protected
+#print axioms RA18.Weight.Excess.Zone.near
+#print axioms RA18.Weight.Excess.Test.exact_fit
+#print axioms RA18.Weight.Excess.Local.chart
+#print axioms RA18.Weight.Excess.make_pair
+#print axioms RA18.Weight.Excess.three_minimum
+#print axioms RA18.Weight.Excess.endpoint
+#print axioms RA18.Weight.Excess.at_minimum
+#print axioms RA18.Weight.Excess.minimum_zone
+#print axioms RA18.Weight.Excess.competition
+#print axioms RA18.Weight.Excess.intrinsic
+#print axioms RA18.Weight.Excess.stable_lower
+#print axioms RA18.Weight.Excess.prices_positive
+#print axioms RA18.Weight.Excess.all_zero
+#print axioms RA18.Weight.Excess.transport
+#print axioms RA18.Weight.Excess.exact_core
+#print axioms RA18.Weight.Excess.in_locus
+#print axioms RA18.Weight.Excess.interior_strict
+#print axioms RA18.Weight.Excess.strict_lift
+#print axioms RA18.Weight.Excess.robust_selector
+#print axioms RA18.Weight.Excess.one_label
+#print axioms RA18.Weight.Excess.misses_anywhere
+#print axioms RA18.Weight.Excess.defeat
+#print axioms RA18.Weight.Excess.escape
+#print axioms RA18.Weight.Excess.can_lower
+#print axioms RA18.Weight.Excess.slacken
+#print axioms RA18.Weight.Excess.Simplex.minimum
+#print axioms RA18.Weight.Excess.Simplex.loss_all
+#print axioms RA18.Weight.Excess.Simplex.direction
+#print axioms StructureCompetition.theorem1_simultaneous_minimum
+#print axioms StructureCompetition.theorem2_errors
+#print axioms StructureCompetition.W_M_eq_W_R_of_stableCore_eq_robustLocus
+#print axioms StructureCompetition.W_le_iff_closed_nbhd_cover
+#print axioms StructureCompetition.W_le_of_domination
+#print axioms StructureCompetition.robustLocus_subset_stableCore
+#print axioms RA18.Weight.Minimum.outgoing
+#print axioms RA18.Weight.Minimum.incoming
+#print axioms RA18.Weight.Minimum.detected
+#print axioms RA18.Weight.Universal.outward_pair
+#print axioms RA18.Weight.Universal.inward_pair
+#print axioms RA18.Weight.Universal.Data.exchange
+#print axioms RA18.Weight.Universal.Data.reverse
+#print axioms RA18.Weight.Universal.Data.outward_energy
+#print axioms RA18.Weight.Universal.Data.inward_energy
+#print axioms RA18.Weight.Universal.Data.inward
+#print axioms RA18.Weight.Universal.Data.outward
+#print axioms RA18.Weight.Universal.Data.estimate
+#print axioms RA18.Weight.Universal.Data.energy_exact
+#print axioms RA18.Weight.Universal.Data.products_unit
+#print axioms RA18.Weight.Universal.same_read
+#print axioms RA18.Weight.Excess.rank_two
+#print axioms RA18.Weight.Excess.six_competition
+#print axioms RA18.Weight.Excess.at_simplex
+#print axioms RA18.Weight.Excess.minimum_more
+#print axioms RA18.Weight.Excess.Zone.endpoint
+#print axioms RA18.Weight.Excess.Zone.small
+
 private def expected : List (Name × List Name) := [
   (``RA18.basic_product, [``RA18.one_direction,
     ``RA18.Prices.simultaneous,
@@ -516,7 +600,92 @@ private def expected : List (Name × List Name) := [
     ``RA18.Weight.Universal.required,
     ``RA18.Weight.Universal.Data.orientation,
     ``RA18.Weight.Joint.certificate]),
-  (``RA18.Weight.Minimum.drop_one, [``RA18.Weight.Minimum.nonpositive_bound])]
+  (``RA18.Weight.Minimum.drop_one, [``RA18.Weight.Minimum.nonpositive_bound]),
+  (``RA18.Weight.Excess.Local.excess, [``RA18.Weight.Excess.choose_few,
+    ``RA18.Weight.Excess.Chart.impossible,
+    ``RA18.Weight.Excess.Chart.projection,
+    ``RA18.Weight.Excess.Chart.unique,
+    ``RA18.Weight.Excess.Chart.same_support,
+    ``RA18.Weight.Excess.Chart.equal_card,
+    ``RA18.Weight.Excess.Chart.reciprocal,
+    ``RA18.Weight.Excess.Chart.identical,
+    ``RA18.Weight.Excess.Chart.omission,
+    ``RA18.Weight.Excess.simultaneous,
+    ``RA18.Weight.Excess.Chart.aligned,
+    ``RA18.Weight.Excess.Chart.highest,
+    ``RA18.Weight.Excess.Chart.bound,
+    ``RA18.Weight.Excess.Chart.nonneg_coeff,
+    ``RA18.Weight.Excess.Chart.tilt_bound,
+    ``RA18.Weight.Excess.Chart.mass_b,
+    ``RA18.Weight.Excess.Chart.orth_rows,
+    ``RA18.Weight.Excess.Chart.variation,
+    ``RA18.Weight.Excess.Chart.bent_test,
+    ``RA18.Weight.Excess.Chart.orth_bend,
+    ``RA18.Weight.Excess.Chart.onto,
+    ``RA18.Weight.Excess.Chart.injective,
+    ``RA18.Weight.Excess.Chart.normalize,
+    ``RA18.Weight.Excess.Chart.prices,
+    ``RA18.Weight.Excess.Chart.no_descent,
+    ``RA18.Weight.Excess.Chart.cover_column,
+    ``RA18.Weight.Excess.Few.protected,
+    ``RA18.Weight.Excess.Zone.near,
+    ``RA18.Weight.Excess.Test.exact_fit,
+    ``RA18.Weight.Excess.Local.chart,
+    ``RA18.Weight.Excess.make_pair]),
+  (``RA18.Weight.Excess.six_competition, [``RA18.Weight.Excess.three_minimum,
+    ``RA18.Weight.Excess.endpoint,
+    ``RA18.Weight.Excess.at_minimum,
+    ``RA18.Weight.Excess.minimum_zone,
+    ``RA18.Weight.Excess.competition,
+    ``RA18.Weight.Excess.intrinsic,
+    ``RA18.Weight.Excess.stable_lower,
+    ``RA18.Weight.Excess.prices_positive,
+    ``RA18.Weight.Excess.all_zero,
+    ``RA18.Weight.Excess.transport,
+    ``RA18.Weight.Excess.exact_core,
+    ``RA18.Weight.Excess.in_locus,
+    ``RA18.Weight.Excess.interior_strict,
+    ``RA18.Weight.Excess.strict_lift,
+    ``RA18.Weight.Excess.robust_selector,
+    ``RA18.Weight.Excess.one_label,
+    ``RA18.Weight.Excess.misses_anywhere,
+    ``RA18.Weight.Excess.defeat,
+    ``RA18.Weight.Excess.escape,
+    ``RA18.Weight.Excess.can_lower,
+    ``RA18.Weight.Excess.slacken,
+    ``RA18.Weight.Excess.Local.excess,
+    ``RA18.Weight.Excess.Simplex.minimum,
+    ``RA18.Weight.Excess.Simplex.loss_all,
+    ``RA18.Weight.Excess.Simplex.direction,
+    ``RA18.Weight.Cubic.original_rank_three,
+    ``RA18.Weight.minimum_exists,
+    ``StructureCompetition.theorem1_simultaneous_minimum,
+    ``StructureCompetition.theorem2_errors,
+    ``StructureCompetition.W_M_eq_W_R_of_stableCore_eq_robustLocus,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover,
+    ``StructureCompetition.W_le_of_domination,
+    ``StructureCompetition.robustLocus_subset_stableCore]),
+  (``RA18.Weight.Excess.rank_two, [``RA18.Weight.Excess.Simplex.minimum,
+    ``RA18.Weight.Excess.endpoint,
+    ``RA18.Weight.Excess.intrinsic,
+    ``RA18.Weight.Excess.transport,
+    ``RA18.Weight.weighted_two,
+    ``StructureCompetition.theorem1_simultaneous_minimum,
+    ``StructureCompetition.theorem2_errors]),
+  (``RA18.Weight.Minimum.outgoing, [``RA18.Weight.Minimum.detected,
+    ``RA18.Weight.Universal.outward_pair,
+    ``RA18.Weight.Universal.Data.exchange,
+    ``RA18.Weight.Universal.Data.outward_energy,
+    ``RA18.Weight.Universal.Data.outward,
+    ``RA18.Weight.Universal.Data.estimate,
+    ``RA18.Weight.Joint.certificate]),
+  (``RA18.Weight.Minimum.incoming, [``RA18.Weight.Minimum.detected,
+    ``RA18.Weight.Universal.inward_pair,
+    ``RA18.Weight.Universal.Data.reverse,
+    ``RA18.Weight.Universal.Data.inward_energy,
+    ``RA18.Weight.Universal.Data.inward,
+    ``RA18.Weight.Universal.same_read,
+    ``RA18.Weight.Joint.certificate])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

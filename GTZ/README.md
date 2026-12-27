@@ -2,6 +2,48 @@
 
 **Partial results.** The unrestricted real [GTZ conjecture](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/8fe53be9731b46f63a1484d7f9d60aeb95dd962a/randomized-and-low-rank-approximation/RA-18/README.md) remains unresolved here. [Model.lean](Lean/RA18/Model.lean) defines the target as `RA18.Original`. It uses real isometries, exactly $r$ distinct rows, nonzero determinant and the Euclidean operator norm of the inverse.
 
+## Intrinsic competition near the rank-three threshold
+
+[ExcessInstances](Lean/RA18/ExcessInstances.lean) proves the following unconditional statement, `RA18.Weight.Excess.six_competition`. There is a full-rank real system of six labels in dimension three with positive weights of minimum obstructed total mass $t\le 1$. At least **seven of the twenty triples** weakly dominate its covariance. Each such triple has a null direction. The identity
+$$
+t=1\quad\Longleftrightarrow\quad
+\text{every real isometry of rank three with more than three rows satisfies the GTZ bound}
+$$
+leaves the value of $t$ open. If the rank-three bound holds, a repeated simplex attains the minimum. If it fails, the least failing rank and support reduction provide a minimum on six labels.
+
+There is a stronger local assertion. In **every** neighborhood of this minimum one can choose a compact truncated ball $K$ with nonempty interior, made up of full-rank systems with positive weights of total mass strictly below $t$. Every point of $K$ has a strict winner. Every menu of at most six triples misses some interior point of $K$, even when weak success is enough. The same $K$ works against all menus. The missed point is allowed to depend on the menu.
+
+### Precisely which representation changes are covered?
+
+In [ExcessGraph](Lean/RA18/ExcessGraph.lean) the program space is the disjoint union over actual row choices $S$ of the data $(A,w)$ where $S$ wins weakly, the matrix has full rank, and positive weights sum to less than $t$. The output forgets $S$ and returns the data. Menu errors here measure distance in the **data space**, using the coordinate maximum norm. Inverse operator norm enters through the separate reduction of GTZ to this weighted success test. Changing weights can change the row count in that reduction.
+
+Write $f$ for this output map. When every datum below $t$ admits a strict winner, [ExcessCore](Lean/RA18/ExcessCore.lean) identifies both the robust locus and the stable core with **exactly the strictly successful pairs**. Each component retains one row choice. [ExcessBall](Lean/RA18/ExcessBall.lean) and [ExcessGame](Lean/RA18/ExcessGame.lean) turn the interior misses into a positive distance bound by the finite covering and domination theorems of Minrui Xu and Zemao Wang's [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336), Chapter 7.
+
+For $1\le j\le 6$, [ExcessIntrinsic](Lean/RA18/ExcessIntrinsic.lean) and [ExcessBoundary](Lean/RA18/ExcessBoundary.lean) give
+$$
+ W_{\infty,M}(f,K)=W_{\infty,R}(f,K)=0,\qquad
+ 0<W_{j,M}(f,K)=W_{j,R}(f,K).
+$$
+The Lean proof invokes `StructureCompetition.theorem1_simultaneous_minimum` and `StructureCompetition.theorem2_errors` directly. For any continuous surjection onto the program space the same positive number lower-bounds both finite-menu errors upstairs, for the respective nonempty component families. For an **open** continuous surjection the robust adaptive error is also zero upstairs. Arbitrary maps that forget the actual chosen rows are outside this statement. The audit traces both book theorems from `six_competition` through the proof terms.
+
+[AI source review of the representation and threshold](review-near.md)
+
+## Why more contacts than labels are necessary
+
+Let $N$ denote the number of labels, independent of the original number of rows. Call an $r$-set blocked if some nonzero input has nonpositive gap. In a prescribed family of blocked sets an active member wins weakly and hence has a zero test. At any **local** minimum of total positive weight keeping the family blocked, with full column rank, one has
+$$
+ \#\{\text{active members}\}> N
+$$
+provided total weight is below $r$ and every set of at most $r+1$ labels has weight below one. This includes cost one for $r\ge2$ and $N>r+1$. Rows and weights may both move.
+
+1. [ExcessNear](Lean/RA18/ExcessNear.lean) removes inactive constraints. Among such local systems choose one with fewest active members. A contact test $F_S$ supported on $S$ decomposes as $C_S+B_S$ along and orthogonal to the image of $U=\operatorname{diag}(\sqrt w)A$. Its squared projected norm is $\sum_i w_i F_{Si}^2$. [ExcessTest](Lean/RA18/ExcessTest.lean) shows why the corresponding inequality suffices even when the proposed projected part is only a representative modulo the orthogonal complement.
+2. [ExcessDrift](Lean/RA18/ExcessDrift.lean) varies the weights with $U$ fixed. The matrix $M_{Si}=F_{Si}^2$ is injective. Thus at most $N$ active members would make it square and invertible. [ExcessPrices](Lean/RA18/ExcessPrices.lean) rescales the tests so each column of $F$ has squared norm one.
+3. For $y=Ba$, vary the orthogonal part to $B+yu^\top$. The compensating motion of $U$ is given in [ExcessMotion](Lean/RA18/ExcessMotion.lean). [ExcessLimit](Lean/RA18/ExcessLimit.lean) solves for new prices with the same inverse of $M$. Increase the weight of one test $J$ by $s$ and take $u=s C_J$. The constant and linear terms cancel in the cost difference. [ExcessQuadratic](Lean/RA18/ExcessQuadratic.lean) bounds $2y_J-\|y\|^2$ by a weighted mean of $(1-w_i)F_{Ji}^2$. Each such value is attained by setting $a=F_{Ji}e_i$. Strict concavity forces all the maximizing vectors $y$ to coincide whenever $F_{Ji}\ne0$.
+4. [ExcessJoint](Lean/RA18/ExcessJoint.lean) uses reciprocity to equate sizes of overlapping supports. [ExcessLaw](Lean/RA18/ExcessLaw.lean) shows that labels detected together share one distribution $B_{Si}^2/(1-w_i)$ on contact patterns. The probability of missing coordinate $i$ is exactly $w_i$. As in the common-distribution interpretation of the weighted game in §9.8 of the monograph, a sum of coordinate errors below one forces simultaneous success somewhere. This last step is proved here by a finite sum. [ExcessSupport](Lean/RA18/ExcessSupport.lean) applies it to one support plus one further label. Overlapping supports coincide, and injectivity forces singleton supports. The projection would then have diagonal $w$ and trace strictly less than its rank, a contradiction.
+5. [ExcessLocal](Lean/RA18/ExcessLocal.lean) proves the count. [ExcessEscape](Lean/RA18/ExcessEscape.lean) gives the local alternative for any blocked menu of size at most $N$. There are arbitrarily close full-rank systems of lower total weight on which **every** listed choice fails even weak domination.
+
+[AI source review of the local inequality](review-excess.md)
+
 ## A rational test for all real rank-three instances
 
 [CubicCounts](Lean/RA18/CubicCounts.lean) gives a strict determinant criterion for **every row count**. Some real rank-three isometry with $n>3$ violates the conjecture if and only if there are $A\in\mathbb Q^{6\times3}$ and $w\in\mathbb Q^6$ satisfying
@@ -36,6 +78,16 @@ For the failed case, split a joint certificate at $I$ into two matrices $b,q$ us
 For an arbitrary nonempty set of $p$ removed labels, [SparseRequired](Lean/RA18/SparseRequired.lean) supplies an exterior subspace of strict gains with dimension $k$ satisfying $k+p>r$. If the dimension from the spectral split satisfies $k+p=r+1$, one common tight selection is effective at every removed label. In particular, deleting one label leaves strict gains in every nonzero direction. A pair that occurs in no common effective contact also leaves strict gains in every nonzero direction. The exterior here can have more than $r$ rows.
 
 [AI review of the universal plane](review-universal.md) · [AI review of the deletion argument](review-required.md)
+
+### Opposing readings at one other contact
+
+[The cancellation result](Lean/RA18/SparseCross.lean) applies at any minimum of total weight below one. For any nonzero $x$ with $g_T(x)\le0$, some tight selection $S$ has a nonzero zero-test $y$ and two distinct labels $i,j\in S\setminus T$ for which
+$$
+ (a_i^\top x)(a_i^\top y)(a_j^\top x)(a_j^\top y)<0.
+$$
+If $T$ wins weakly and $g_T(x)=0$, a possibly different contact forces the same sign conflict on two labels of $T\setminus S$. In six-label rank three the two entering labels are effective together on $S$ and the two departing labels are effective together on $T$. [SparseCrossConflict](Lean/RA18/SparseCrossConflict.lean) proves the general selection by comparing a squared sum with a sum of squares using common nonnegative contact prices.
+
+[AI source review of the sign test](review-cross.md)
 
 ## How large would a weighted obstruction have to be?
 

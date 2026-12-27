@@ -9,3 +9,5 @@ public import RA18.ExteriorLine
 public import RA18.SparseSaturatedRank
 public import RA18.CubicCounts
 public import RA18.SparseRequired
+public import RA18.SparseCross
+public import RA18.ExcessInstances
