@@ -14,7 +14,8 @@ set_option maxRecDepth 62000
 namespace PoleC
 open Tail Semilinear StagesB MF25.BGenericSquare IsLocalRing Residual Rates
 
-open Residual.Paired InverseX (row)
+open Residual.Paired
+open InverseX (row)
 variable {K : Type} [Field K] [CharZero K]
     {A : ValuationSubring K} {y : K[X]} {w : RowInput K} {ρ a b : K}
 
@@ -48,6 +49,16 @@ theorem mounted (z : Integral A (pin y w a b)) {c u : K}
     (h : A.valuation c≤1) (k : A.valuation u≤1) :
     Integral A (controlled (pin y w a b) c u) :=
   ⟨z.ix,z.it,h,(map_one _).le,k,z.ia,z.iF,z.iS,z.ib,z.ig,z.ir,z.iN,z.iP,z.iQ,z.iL,z.iZ⟩
+
+omit [CharZero K] in
+theorem high_raw_zero_t (q : Point K) (i : Fin 11) (hi : i.val<4) :
+    raw {q with t:=0} i=raw q i := by
+  fin_cases i
+  · norm_num [Paired.raw,Paired.h0]
+  · norm_num [Paired.raw,Paired.h1]
+  · norm_num [Paired.raw,Paired.h2]
+  · norm_num [Paired.raw,Paired.h3]
+  all_goals exact absurd hi (by decide)
 
 variable [Algebra PencilField K]
 theorem raw_bound (hc : CenteredAtZero A.valuation) {q : Point K}
@@ -108,7 +119,8 @@ set_option maxRecDepth 62000
 namespace PoleC
 open Tail Semilinear StagesB MF25.BGenericSquare IsLocalRing Residual Rates
 
-open Residual.Paired InverseX (row)
+open Residual.Paired
+open InverseX (row)
 variable {K : Type} [Field K] [CharZero K] [Algebra PencilField K]
     {A : ValuationSubring K} {y : K[X]} {w : RowInput K} {ρ a b : K}
     (hc : CenteredAtZero A.valuation) (z : Basis A y w ρ a b)
@@ -153,7 +165,9 @@ theorem high_samples :
       · norm_num [row,adjusted,eq 3 (by decide),eq 1 (by decide),eq 2 (by decide)]
       all_goals exact absurd hi (by decide)
     have a : raw (controlled (pin y {w with t:=0} a b) 0 u) i=raw (controlled q 0 u) i := by
-      fin_cases i <;> first | exact absurd hi (by decide) | rfl
+      have e : controlled (pin y {w with t:=0} a b) 0 u = {controlled q 0 u with t:=0} := rfl
+      rw [e]
+      exact high_raw_zero_t _ _ hi
     dsimp only at e
     rw [r,a] at e
     exact e
@@ -206,6 +220,7 @@ theorem low_samples (pole : 1<A.valuation w.c) (i : Fin 11) (hi : 4≤ i.val) :
       (1-w.c⁻¹)*(row y (slot w 0 0) i.val/Paired.factor a b i) := by
     rw [←mul_div_assoc]
     apply congrArg (· /Paired.factor a b i)
+    change row y (slot w 1 0) i.val + (w.c⁻¹-1)*row y (slot w 0 0) i.val = 0 at eq
     linear_combination eq
   rw [t] at h
   have e := criterion inv (raw_bound hc (mounted fit zer zer) i) l h

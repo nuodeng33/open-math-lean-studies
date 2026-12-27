@@ -43,22 +43,23 @@ theorem low_read (b : Integral A q)
   have e : residue A (flux (atC p 1) k a 0 1 i+
       (r-1)*flux (atC p 0) k a 0 1 i)=0 := by
     rw [residue_eq_zero_iff,A.valuation_lt_one_iff]
-    change A.valuation (A.subtype _)<1
+    change A.valuation (A.subtype (flux (atC p 1) k a 0 1 i+
+      (r-1)*flux (atC p 0) k a 0 1 i))<1
     rw [map_add,map_mul,map_sub,map_one,flux_move,flux_move,map_one,map_zero]
     have c0 : move A.subtype (atC p 0)=atC q 0 := by
-      simp only [move,atC,map_zero]
+      simp only [Paired.move,atC,map_zero]
       rfl
     have c1 : move A.subtype (atC p 1)=atC q 1 := by
-      simp only [move,atC,map_one]
+      simp only [Paired.move,atC,map_one]
       rfl
     rw [c0,c1]
     exact h
   have one : move (residue A) (atC p 1)=atC (reduce A q) 1 := by
     rw [←down q b]
-    simp only [p,move,atC,map_one]
+    simp only [p,Paired.move,atC,map_one]
   have zero : move (residue A) (atC p 0)=atC (reduce A q) 0 := by
     rw [←down q b]
-    simp only [p,move,atC,map_zero]
+    simp only [p,Paired.move,atC,map_zero]
   have k0 : residue A k=0 := (red_of k).symm.trans ((red_vanish t.le).mpr t)
   have r0 : residue A r=0 := (red_of r).symm.trans ((red_vanish s.le).mpr s)
   have aj : residue A a=red A J := (red_of a).symm

@@ -79,14 +79,14 @@ theorem fit (b : FirstCost A.valuation d F ρ l) (k : d.Valid (raw y w))
   · have h6 : x 6=1/(d.p*d.q*d.m^2) := k.t
     apply le_of_eq
     rw [h6]
-    norm_num [primaryLetters,Frame.cost,b.p,b.q,b.m,map_div₀,map_mul,map_pow,
+    norm_num [v,primaryLetters,Frame.cost,b.p,b.q,b.m,map_div₀,map_mul,map_pow,
       div_eq_mul_inv,mul_inv,zpow_neg]
     ac_rfl
   · contradiction
   · have h8 : x 8=1/(d.p^2*d.q*d.m^3) := k.c
     apply le_of_eq
     rw [h8]
-    norm_num [primaryLetters,Frame.cost,b.p,b.q,b.m,map_div₀,map_mul,map_pow,
+    norm_num [v,primaryLetters,Frame.cost,b.p,b.q,b.m,map_div₀,map_mul,map_pow,
       div_eq_mul_inv,mul_inv,zpow_neg]
     ac_rfl
   · have g := residual_bound (v:=v) (x:=x 9) uq ua h.iS
@@ -119,7 +119,8 @@ theorem FirstCost.mass_bound (b : FirstCost v d F ρ l) (i : Fin 14)
   apply le_of_eq
   fin_cases i <;> norm_num [Primary.lowOrder,Primary.highOrder] at h
   all_goals norm_num [mass,Frame.cost,primaryScale,div_eq_mul_inv,map_mul,map_inv₀,map_pow,
-    zpow_neg,b.m,b.a,b.b,b.p,b.q,mul_pow,mul_inv,pow_succ] <;> ac_rfl
+    zpow_neg,b.m,b.a,b.b,b.p,b.q,mul_pow,mul_inv,pow_succ]
+  all_goals ac_rfl
 
 variable [CharZero K] [Algebra PencilField K] {A : ValuationSubring K}
     {y : K[X]} {w : RowInput K}
