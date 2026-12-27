@@ -259,6 +259,10 @@ open Lean
 #print axioms RankCompetition.NR01.Odd.Nine.signed_cuts
 #print axioms RankCompetition.NR01.Odd.Nine.moves_complete
 #print axioms RankCompetition.NR01.Odd.Nine.event_bits
+#print axioms RankCompetition.NR01.Gale.Sweep.certified
+#print axioms RankCompetition.NR01.Gale.Sweep.Raw.finish
+#print axioms RankCompetition.NR01.Gale.Flag.Minor.sound
+#print axioms RankCompetition.NR01.Gale.Flag.Cycle.backwards_gap
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -1258,7 +1262,24 @@ private def expected : List (Name × List Name) := [
   (``RankCompetition.NR01.Odd.Nine.event_bits, [
     ``RankCompetition.NR01.Odd.Nine.CutOps.pair_event,
     ``RankCompetition.NR01.Odd.Nine.CutOps.columns,
-    ``RankCompetition.NR01.Odd.Nine.CutOps.correct])]
+    ``RankCompetition.NR01.Odd.Nine.CutOps.correct]),
+  (``RankCompetition.NR01.Gale.Sweep.certified, [
+    ``RankCompetition.NR01.Gale.Sweep.verified,
+    ``RankCompetition.NR01.Gale.Sweep.sound,
+    ``RankCompetition.NR01.Gale.Sweep.descend,
+    ``RankCompetition.NR01.Gale.Sweep.miss_pivot,
+    ``RankCompetition.NR01.Gale.Sweep.reverse_pair,
+    ``RankCompetition.NR01.Gale.Sweep.AtStep.reject,
+    ``RankCompetition.NR01.Gale.Sweep.AtStep.closing,
+    ``RankCompetition.NR01.Gale.Sweep.AtStep.branch,
+    ``RankCompetition.NR01.Gale.Sweep.live_preserved,
+    ``RankCompetition.NR01.Gale.Sweep.Tracks.keep,
+    ``RankCompetition.NR01.Gale.Sweep.Prefix.finish,
+    ``RankCompetition.NR01.Gale.Sweep.none_listed]),
+  (``RankCompetition.NR01.Gale.Sweep.Raw.finish, [
+    ``RankCompetition.NR01.Gale.Sweep.Raw.chain_mono,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Ready.solved,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.matchesState_eq])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
