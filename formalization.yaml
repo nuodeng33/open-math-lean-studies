@@ -1,0 +1,77 @@
+version: "v0.4"
+project:
+  name: "The extension complexity of polygons is of square-root order in the worst case"
+  description: >-
+    Formalization of the planar polygon extension-complexity upper and lower bounds,
+    rank-three exact-menu bounds, robust obstructions and the compact tangent-curve
+    finite-attainment threshold, under the original bounded-linear-extension model.
+  authors:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  responsible_maintainers:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  license: "Apache-2.0"
+repository:
+  role: "substantive-development"
+classification:
+  arxiv: ["math.MG", "math.CO", "math.OC"]
+  msc2020: ["52B12", "90C05", "15A23"]
+sources:
+  - title: "The extension complexity of polygons is of square-root order in the worst case"
+    authors: ["Minrui Xu"]
+    id: "https://doi.org/10.5281/zenodo.25666351"
+    type: "preprint"
+    relationship: "formalizes"
+  - title: "Extension complexity of low-dimensional polytopes"
+    authors: ["Matthew Kwan", "Lisa Sauermann", "Yufei Zhao"]
+    id: "https://doi.org/10.1090/tran/8614"
+    type: "article"
+    relationship: "background"
+  - title: "Structural Competition in Computation"
+    id: "https://doi.org/10.5281/zenodo.25578336"
+    type: "preprint"
+    relationship: "background"
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/tree/685248b9d6c7d694d8f07fa39723ebd7d4c32768"
+    relationship: "adapts"
+    note: "Original polygon predicates, orientation and dimension instances and original conjecture; preserved Apache-2.0 copyright and attribution."
+  - id: "https://github.com/nuodeng33/open-math-lean-studies/tree/fb39ea540f57f26c4fd22ac386cad83e9af86ec9/PolygonXC"
+    relationship: "adapts"
+    note: "Published exact Lean 4.37.1 original source, all original theorem proof bodies preserved."
+status:
+  scope: >-
+    All original main endpoints of Theorems 1.1, 2.2, 7.2, 8.2, 8.3, polygon
+    conjecture with C=174, named supporting proofs and stability, including
+    exact bounded formulation for every nonempty planar list.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI models and Dot"
+      tool_setup: "Lean 4.37.1, fixed Mathlib 58f6e1ab; kernel replay and source audit"
+  notes: "AI assisted mathematical derivation, proof development, formal implementation, computation, and independent source review under author direction."
+fidelity:
+  divergences: >-
+    Independent Mathlib-only Challenge and proof-side common transparent-definition core
+    retain original mathematical definitions and theorem declarations without
+    adding assumptions; a single Fin-index proof in mark is an explicit proof-irrelevant
+    replacement of the omega-generated private helper, with a verified literal rfl equality.
+    Original theorem proof bodies are retained; 43 target theorem placeholders
+    are present only in the independent Challenge. The result concerns planar polygons only
+    and no optimal constant or higher fixed-dimensional generalization is asserted.
+review:
+  status: "author-verified"
+  notes: >-
+    The original published 64 modules were checked strictly and replayed using leanchecker --fresh.
+    All 66 adapted proof modules passed local strict Lean and independent stock leanchecker;
+    the 43 original theorem roots have only the three standard axioms, and the original
+    93 required proof dependencies are preserved. Both complete untruncated stock
+    exports were hash-verified; actual stock Lake.Check.compareAt and checkAxioms pass
+    on 30,285 and 41,268 parsed declarations. Local exact comparison is not a hosted
+    full preflight or registry decision; the official sandboxed kernels remain pending.
+    No human peer review is claimed. The responsible author confirms authority to publish
+    the new code including the two imported monograph modules under Apache-2.0, retaining
+    original attribution and prior licensing. The original article remains CC BY 4.0.

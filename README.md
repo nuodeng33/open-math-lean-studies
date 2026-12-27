@@ -1,20 +1,33 @@
-# Open mathematics with Lean 4
+# PolygonXC Palomar adaptation
+Original paper DOI 10.5281/zenodo.25666351 (v1); original source snapshot
+fb39ea540f57f26c4fd22ac386cad83e9af86ec9, latest checked revision
+8e6111dbd4739224b71365a942ced66514490c6c. All 64 original module source hashes
+match the DOI archive, latest Git and original strict/fresh verification record.
+Lean 4.37.1 and Mathlib 58f6e1ab are fixed.
 
-[中文成果总览](RESULTS.zh-CN.md) · [Guide to the Lean proofs](MatrixFormal/README.md) · [MF-25 v2 review and verification scope](MF25-V2-REVIEW.md) · [All research targets](FRONTIERS.md)
+The independent Mathlib-only Challenge contains 43 exact original theorem declarations
+with placeholders only in the Challenge. The proof-side statement core relocates the
+65 original transparent definitions/notation, preserving all original proof bodies
+and statements. One Fin-index proof inside mark is written as an equivalent explicit
+Mathlib proof rather than the omega tactic's module-private generated helper;
+a separate literal rfl theorem verified the original mark expression is unchanged.
+No new mathematical premise or implementation hole is introduced.
 
-**How many multiplications does a real polynomial require?** Starting from 1 and x, with real linear combinations free, the minimum number of nonscalar multiplications is **six** for every real polynomial of degree exactly 30 and **seven** for every real polynomial of degree exactly 31. [Degree 30 proof](MatrixFormal/MatrixCertificates/Degree30Result.lean) · [Degree 31 proof](MatrixFormal/MatrixCertificates/Degree31Result.lean)
+All 66 proof modules (64 original + core + solution) have passed strict trust=0,
+warning-as-error compilation and the actual independent stock leanchecker.
+The original full axiom/proof-dependency audit passes, including all 93 original
+required proof-dependency edges, and all 43 original root theorems have only the three
+standard Lean axioms. The complete untruncated stock Challenge and Solution exports
+were re-hash-verified (157699305 and 259807118 bytes); the actual stock LeanExport
+parser reconstructed 30285 and 41268 declarations. The actual stock Lake.Check.compareAt
+and Lake.Check.checkAxioms passed both complete exports. This local comparison is not
+Palomar's entire hosted sandboxed full workflow. The independent per-project kernel checks
+passed; the hosted default kernel, Con-Ron and Nanoda remain to be executed by the official
+preflight. No sandbox requirements were bypassed.
 
-MF-25 asks which degrees admit approximation of every real target by **outputs of the same degree**, using at most six products and Euclidean convergence of coefficients. The largest such degree is 30 or 32. Density at degree 32 remains open. Jarlebring and Lorentzon’s published Conjecture 5.2 instead takes the Zariski closure of **all** six-product outputs before testing degree coverage. The real clause predicts 30, but that closure contains every real polynomial of degree at most 32. [Lean dichotomy](MatrixFormal/MatrixCertificates/MultiplicationDichotomy.lean) · [Ambient closure proof](MatrixFormal/MatrixCertificates/Degree31AmbientClosure.lean) · [Preprint](https://doi.org/10.5281/zenodo.24690891)
-
-| Question | Result and evidence |
-| --- | --- |
-| When would 32 be the answer? | It suffices to show that three explicit families jointly approximate every real degree-32 target. Each family contains a real open set. [Lean classification](MatrixFormal/MatrixCertificates/MultiplicationClassifyResult.lean) |
-| What changes when the closure includes all output degrees? | The full-output real Zariski closure contains every polynomial through degree 32, and its Euclidean closure contains every polynomial through degree 31. These bounds refute the value 30 for the real clause of the published closure conjecture. [Lean proof](MatrixFormal/MatrixCertificates/Degree31AmbientClosure.lean) · [Archived preprint](https://doi.org/10.5281/zenodo.24690891) |
-| What is known for an individual degree-32 example? | The degree-32 Taylor polynomial of the exponential has exact real cost six. [Lean theorem](MatrixFormal/MatrixCertificates/Taylor32Cost.lean) · [Independent preprint](https://doi.org/10.5281/zenodo.24690907) · [Reproduction package](MultiplicationBudget/degree32/taylor_exp/Taylor32-reproduction.zip) |
-
-## Other results
-
-- **Four-stage collocation.** A positive diagonal exists for every geometric grid with nodes $(q^3,q^2,q,1)$ and $1/3\le q\le 1/2$, making the fourth power of the iteration matrix zero. [Lean theorem](MatrixFormal/MatrixCertificates/Result.lean) · [Paper draft](MatrixResearch/manuscript.pdf)
-- **Seven-input ReLU networks.** An exact obstruction applies to a specified comparison-gate architecture. In the larger bias-free integer network class, every finite sample of the seven-input maximum can be matched. Representing twice the maximum everywhere with one unrestricted network remains open. [Proofs and architecture definitions](ReluResearch/README.md)
-
-For build commands and theorem entry points, start with the [Lean guide](MatrixFormal/README.md). The [polynomial results](MultiplicationBudget/README.md), [full-target register](FRONTIERS.md), and [sources and prize rules](RESEARCH.md) give the statements and scope of the other work. This is AI-assisted research. Formal claims refer to the linked Lean theorems..
+Formal Conjectures original definitions and associated notices retain their Apache-2.0
+license and attribution (LICENSE-FormalConjectures). The paper retains CC BY 4.0.
+The responsible author has confirmed authority to publish the new and included code
+under Apache-2.0, retaining the attribution and prior licensing of upstream material
+and the two monograph modules. See LICENSE-SCOPE.md. No registry submission has
+been made.

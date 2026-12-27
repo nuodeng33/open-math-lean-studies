@@ -1,0 +1,49 @@
+module
+
+public import PolygonXC
+
+@[expose] public section
+
+#print axioms PolygonExtensionComplexity.polygon_extension_complexity_sqrt
+#print axioms PolygonExtensionComplexity.planar_hull_formulation
+#print axioms PolygonXC.generic_polygon_xc_lower_exists
+#print axioms PolygonXC.polygon_xc_lower_exists
+#print axioms PolygonXC.Dictionary.rank_three
+#print axioms PolygonXC.Dictionary.obstruction
+#print axioms PolygonXC.Dictionary.curve_profile
+#print axioms PolygonXC.Blocks.chain_bound
+#print axioms PolygonXC.Blocks.bounded_rows
+#print axioms PolygonXC.Blocks.choose_five
+#print axioms PolygonXC.Frame.suitable_scale
+#print axioms PolygonXC.cycle_scaling
+#print axioms PolygonXC.Cycle.closed_cost
+#print axioms PolygonXC.formulation_of_chainBound
+#print axioms PolygonXC.generic_polygon_ef_lower_exists
+#print axioms PolygonXC.chainBound_ge_two
+#print axioms PolygonXC.distance_lower_four
+#print axioms PolygonXC.planar_of_rank
+#print axioms PolygonXC.Dictionary.menuValue_zero_iff
+#print axioms PolygonXC.Dictionary.robust
+#print axioms PolygonXC.Dictionary.curve_adaptive
+#print axioms PolygonXC.Dictionary.width_one_positive
+#print axioms PolygonXC.Dictionary.exact_curve
+#print axioms PolygonExtensionComplexity.square_root_order
+#print axioms PolygonExtensionComplexity.worst_bounds
+#print axioms PolygonXC.Dictionary.generic_obstruction
+#print axioms PolygonXC.Dictionary.generic_menu_lower_exists
+#print axioms PolygonXC.Dictionary.generic_necessary
+#print axioms PolygonXC.Dictionary.tangent_lower
+#print axioms PolygonXC.Dictionary.exact_threshold
+#print axioms PolygonXC.Dictionary.width_two_positive
+#print axioms PolygonXC.Dictionary.width_three_exact
+#print axioms PolygonXC.Dictionary.adjacent_dictionary
+#print axioms PolygonXC.Lower.subspace_retraction
+#print axioms PolygonXC.Dictionary.menuValue_eq
+#print axioms PolygonXC.Dictionary.normalized
+#print axioms PolygonXC.Dictionary.curve_convergence
+#print axioms PolygonXC.Dictionary.curve_positive
+#print axioms PolygonXC.Dictionary.compact_curve
+#print axioms PolygonXC.formulation_of_affineWidth
+#print axioms PolygonXC.affineWidth_of_chainBound
+#print axioms PolygonXC.generic_ef_lower
+#print axioms PolygonXC.Blocks.blocks
