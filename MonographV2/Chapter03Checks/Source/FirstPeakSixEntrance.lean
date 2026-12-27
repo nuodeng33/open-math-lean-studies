@@ -123,7 +123,7 @@ theorem constant_slot (hf : A.valuation w.f=1)
   have r := (red_vanish e.1).mp e.2
   have u : A.valuation (27:K)=1 := by simpa using hc.integer_unit 27 (by decide)
   have nz := A.valuation.ne_zero_iff.mp (hf.trans_ne one_ne_zero)
-  rw [show w.c/w.f^2-2/27=(27*w.c-2*(w.f*w.f))/(27*w.f^2) by field_simp <;> ring,
+  rw [show w.c/w.f^2-2/27=(27*w.c-2*(w.f*w.f))/(27*w.f^2) by field_simp,
     map_div₀,map_mul A.valuation 27 (w.f^2),map_pow,u,hf,one_pow,one_mul,div_one]
   exact r
 

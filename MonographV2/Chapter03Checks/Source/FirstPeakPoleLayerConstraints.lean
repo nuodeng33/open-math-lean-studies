@@ -105,7 +105,7 @@ theorem flipped : ∀ n j m : ℕ, (j≤16 → (m/64^(16-j)%64)%2=0) →
     have k (u : j+1≤16) : (m/64/64^(16-(j+1))%64)%2=0 := by
       rw [Nat.div_div_eq_div_mul,←pow_succ',show 16-(j+1)+1=16-j by omega]
       exact h (by omega)
-    rw [evalMKey,evalMKey,e,flipped v n _ _ k]
+    rw [evalMKey,evalMKey,e,flipped n _ _ k]
 
 variable [Algebra ℚ A]
 theorem flip_value : ∀ p : RP, good p=true →

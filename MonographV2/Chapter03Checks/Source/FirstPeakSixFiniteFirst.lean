@@ -154,13 +154,14 @@ theorem regular_data {o : K} (h : Model A.valuation Y w) (m : Scale A.valuation 
     rw [map_ofNat,map_ofNat] at e
     exact e
   have z := (n.mul (reads.of_le bb)).sub (reads.of_le by29).twice
+  change 5*red A (w.b/o)=2*red A (Y.coeff 29/o) at b
   rw [b,sub_self] at z
   have l := (red_vanish z.1).mp z.2
   have u : A.valuation (5:K)=1 := by simpa using hc.integer_unit 5 (by decide)
   change A.valuation (w.b/y-2/5)<1
   rw [show w.b/y-2/5=(5*(w.b/o)-2*(y/o))/(5*(y/o)) by
-      have := m.nz
-      field_simp <;> ring,map_div₀,map_mul A.valuation 5 (y/o),u,unit,one_mul,div_one]
+      rw [sub_div,mul_div_mul_left _ _ (by norm_num : (5:K)≠0),div_div_div_cancel_right₀ m.nz,
+        mul_div_mul_right _ _ (div_ne_zero nz m.nz)],map_div₀,map_mul A.valuation 5 (y/o),u,unit,one_mul,div_one]
   exact l
 
 #print axioms regular_data

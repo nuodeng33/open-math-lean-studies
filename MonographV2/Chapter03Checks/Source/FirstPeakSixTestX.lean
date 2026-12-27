@@ -93,6 +93,7 @@ variable {R : Type} [CommRing R] [Algebra ℚ R] [Nontrivial R]
     (x : ℕ → R) (hx : x 0^(1+1)=0)
 include hx
 
+omit [Nontrivial R] in
 theorem U_eq : poly x U=wbar (poly x V) (poly x W) := by
   have o : value x [(0,1)]=1 := (value_const x 1).trans (map_one _)
   have z : value x []=0 := rfl
@@ -152,7 +153,7 @@ theorem read_reversed (a : R) :
     exact (division x hx (by decide) topD okD okQ div3).1
   have w : wbar (trial (poly x Y) (raw x) 0).V (trial (poly x Y) (raw x) 0).W=poly x U := by
     rw [v,trial,prefix_eq x hx,U_eq x hx]
-    change wbar _ (wOf _ _)=_
+    change wbar (poly x V) (wOf (poly x Y) (poly x T))=wbar (poly x V) (poly x W)
     rw [w_eq x hx]
   have z (p : RP) (h : Expr.agrees 1 (.lit p) zro=true) : value x p=0 :=
     (Expr.eq_of_agrees x hx h).trans (zero_read _)

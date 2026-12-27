@@ -42,7 +42,7 @@ theorem top_point (h : TopLimit mode u w a p) (t : w.t=0) (c : w.c=0)
     funext i
     by_cases eq29 : i.val=29 <;> simp [single,eq29]
   have data : vary (mapInput (rat j) w) o=Head.raw (headWord w.a u w.b w.d w.f w.g p) := by
-    simp [vary,Head.raw,headWord,mapInput,t,c,s,r,rat,j,o,embed]
+    simp [vary,Head.raw,headWord,mapInput,t,c,s,r,rat,j,o]
   apply (top_iff mode _ _ _ _).mp
   intro i hi
   have x := h i hi
@@ -82,7 +82,7 @@ theorem recover (w : RowInput E) (u p : E) :
     change v.J=z*j (J w.a u w.b w.d p)
     apply nz.mul_left_cancel
     rw [mul_left_comm (j 2) z,←map_mul,t]
-    simp only [map_mul,map_sub,map_ofNat]
+    simp only [map_add,map_mul,map_sub,map_ofNat]
     linear_combination k
   have t : 6*N w.a u w.b w.d w.f w.g= -3*(10*w.d-w.a*w.a)*w.a*w.a*w.a*u-
       3*(30*w.d*w.d-50*w.a*w.a*w.d-3*w.a*w.a*w.a*w.a)*w.a*(3*u-8*w.b)-
@@ -249,10 +249,9 @@ theorem pivot [CharZero (ResidueField A)] (m : Active A Y w o)
       -5*z.a*(3*u-8*z.b)*N z.a u z.b z.d z.f z.g := by
     rcases le_or_gt (v w.x) 1 with r|r
     · obtain ⟨a,b⟩ := s.1 r
-      change N z.a u z.b z.d z.f z.g=_ at a
-      rw [a]
-      change p=_ at b
-      rw [b]
+      change N z.a u z.b z.d z.f z.g=red A w.x*J z.a u z.b z.d p at a
+      change p=red A w.x*(-5*z.a*(3*u-8*z.b)) at b
+      rw [a,b]
       ring
     obtain ⟨a,b⟩ := s.2 r
     rw [a,b,zero_mul,mul_zero]
@@ -266,8 +265,11 @@ theorem pivot [CharZero (ResidueField A)] (m : Active A Y w o)
     intro low
     obtain ⟨l,t,k⟩ := (show v (Y.coeff 29)<v o ∧ v w.b<v o ∧ v w.g<v o by
       simpa only [max_lt_iff] using low)
-    have zero {x : K} (e : v x<v o) : red A (x/o)=0 :=
-      (reads.of_lt (by rw [map_div₀,div_lt_one₀ (v.pos_iff.mpr m.nz)];exact e)).2
+    have zero {x : K} (e : v x<v o) : red A (x/o)=0 := by
+      have t : A.valuation (x/o)<1 := by
+        rw [map_div₀,div_lt_one₀ (v.pos_iff.mpr m.nz)]
+        exact e
+      exact (red_vanish t.le).mpr t
     have a : u=0 := zero l
     have c : z.b=0 := zero t
     have r : z.g=0 := zero k

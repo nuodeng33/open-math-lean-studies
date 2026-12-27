@@ -1,6 +1,7 @@
 import FirstPeakTenthLinearCert
 import FirstPeakTenthLinearTable
 import FirstPeakSixRead
+import FirstPeakSixColumn
 import FirstPeakTenthIntegral
 import FirstPeakTenthLift
 import FirstPeakFinite
@@ -70,7 +71,7 @@ theorem prefix_eq : prefixT (poly x Y) (data x) 0=poly x T := by
     ⟨centered x (by decide) topT,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
   · rw [←slot_read]
     exact (Expr.eq_of_agrees x hx (by decide +kernel : Expr.agrees 0 (slot T 10) (num 1)=true)).trans
-      (by rw [num_read,map_one])
+      (by rw [num_read,map_one];rfl)
   · rw [←slot_read]; exact z (slot T 9) (by decide +kernel)
   · rw [←slot_read]; exact b (slot T 8) 0 (by decide) (by decide +kernel)
   · rw [←slot_read]; exact z (slot T 4) (by decide +kernel)
@@ -273,6 +274,7 @@ theorem first_order [CharZero (ResidueField A)] (a : w.a=1)
   let l : DualNumber (ResidueField A) := DualNumber.eps
   have dd (k : K) (u : v k≤1) : toDual A (liftTo A k u)=j (red A k) :=
     congrArg j (red_of (liftTo A k u)).symm
+  have tiny {k : K} (e : v k<1) : red A k=0 := (red_vanish e.le).mpr e
   have down :
       vary (mapInput (rat (toDual A)) b) l=
         ⟨1,0,j (red A w.d),j (red A w.f),0,0,j (red A w.t),0,j (red A w.c),0,l⟩ := by
@@ -282,16 +284,16 @@ theorem first_order [CharZero (ResidueField A)] (a : w.a=1)
       toDual A (liftTo A w.c c),toDual A (liftTo A w.s s.le),l*toDual A 1⟩ :
         RowInput (DualNumber (ResidueField A)))=_
     have p1 : red A w.a=1 := by rw [a,red_one]
-    simp only [dd,(reads.of_lt (small e2)).2,(reads.of_lt (small e3)).2,
-      (reads.of_lt s).2,p1,map_one,map_zero,mul_zero,mul_one]
+    simp only [dd,(tiny (small e2)),(tiny (small e3)),
+      (tiny s),p1,map_one,map_zero,mul_zero,mul_one]
   have low : toDual A p=0 := by
-    rw [show toDual A p=j (red A (entry Y w/z)) from dd _ _,(reads.of_lt (small e4)).2,
+    rw [show toDual A p=j (red A (entry Y w/z)) from dd _ _,(tiny (small e4)),
       map_zero]
   have y : toDual A ∘ u=single 0 := by
     have e : toDual A ∘ u=j ∘ single (red A (Y.coeff 29/z)) := by
       rw [←Direction.lifted_down sc h]
       rfl
-    rw [e,(reads.of_lt (small e1)).2]
+    rw [e,(tiny (small e1))]
     funext i
     simp [single]
   have nl : l≠0 := by
@@ -304,7 +306,7 @@ theorem first_order [CharZero (ResidueField A)] (a : w.a=1)
   intro i hi
   have score := collapse_single false u b 0 p q un r i (sol i hi)
   change family false (toDual A ∘ u) _ _ (toDual A p) l i=0 at score
-  rw [Direction.family,y,square_label,down,low,mul_zero,map_zero,zero_mul,add_zero,piece,
+  rw [Direction.family,y,Direction.square_label,down,low,mul_zero,map_zero,zero_mul,add_zero,piece,
     ite_eq_right (by decide),ite_eq_right (by omega),ite_eq_left hi] at score
   exact score
 
@@ -320,14 +322,15 @@ theorem pure_linear (a : w.a=1) (r : A.valuation w.r≤1) : False := by
   simp only [max_le_iff] at e1
   obtain ⟨_,b,g,k⟩ := e1
   have a' : red A w.a=1 := by rw [a,red_one]
-  have z : residue A p=0 := (red_of p).symm.trans (reads.of_lt (k.trans_lt m.small)).2
+  have tiny {k : K} (e : A.valuation k<1) : red A k=0 := (red_vanish e.le).mpr e
+  have z : residue A p=0 := (red_of p).symm.trans (tiny (k.trans_lt m.small))
   apply Linear.excluded (red A w.d) (red A w.f) (red A w.t) (red A w.c) (red A w.r)
     (fun x => ((red_vanish r).mp x).ne e)
   intro i hi
   have u := h.reduced_projection p (liftTo A w.t t) (liftTo A w.c c) (liftTo A w.s s)
     (liftTo A w.r r) rfl rfl rfl rfl rfl i hi
-  rw [z,shadow,a',(reads.of_lt (b.trans_lt m.small)).2,(reads.of_lt (g.trans_lt m.small)).2,
-    (reads.of_lt low).2] at u
+  rw [z,shadow,a',(tiny (b.trans_lt m.small)),(tiny (g.trans_lt m.small)),
+    (tiny low)] at u
   exact u
 
 #print axioms forced_shift

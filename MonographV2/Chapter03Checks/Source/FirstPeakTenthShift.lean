@@ -56,8 +56,8 @@ theorem differentiated (mode : Bool) (u : Fin 31 → A) (v : RowInput A) (p z : 
     exact r.symm
   have zero : F.eval 0=0 := by
     apply A.subtype_injective
-    have s := signed mode Y w 0 (p:K) 0 i
-    rw [sign,ite_eq_right (by omega),neg_zero,neg_one_mul] at s
+    have s := Direction.signed mode Y w 0 (p:K) 0 i
+    rw [Source.sign,ite_eq_right (by omega),neg_zero,neg_one_mul] at s
     rw [up]
     have n : family mode Y w 0 (p:K) 0 i=0 := by linear_combination s/2
     simpa only [map_zero] using n
