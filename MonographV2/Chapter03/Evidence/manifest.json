@@ -304,7 +304,12 @@
     "FirstSliceBulk019M00061",
     "FirstSliceBulk019M00064",
     "FirstSliceBulk019M00067",
-    "FirstSliceBulk019M00070"
+    "FirstSliceBulk019M00070",
+    "FirstPeakAxes",
+    "FirstPeakDiscriminant",
+    "FirstPoleFiniteHighDone",
+    "FirstSliceBulk019M00073",
+    "FirstSliceBulk019M00076"
   ],
   "claims": {
     "MF25.ReflectionSixthPacket.RatJet.secondIdealCheck_preserve": {
@@ -14974,6 +14979,150 @@
     },
     "MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.quiet_relation": {
       "module": "FirstPoleAxisRowMid",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.acquire": {
+      "module": "FirstPoleAxisRealized",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.Link.upper_slope": {
+      "module": "FirstPoleAxisSwitch",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.Link.upper_constant": {
+      "module": "FirstPoleAxisSwitch",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.shift_data": {
+      "module": "FirstPoleAxisRowFormula",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.theta_data": {
+      "module": "FirstPoleAxisRowFormula",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.Link.quiet": {
+      "module": "FirstPoleAxisOrdinary",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.Link.constant_dominates": {
+      "module": "FirstPoleAxisSweep",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.shadow_scalar": {
+      "module": "FirstPoleAxisRead",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.shifted_rows": {
+      "module": "FirstPoleAxisRead",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.shadow_frame": {
+      "module": "FirstPoleAxisSlots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.Axis.Aligned.leading": {
+      "module": "FirstPoleAxisRegular",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.Axis.Aligned.next": {
+      "module": "FirstPoleAxisRegular",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.Link.slope_dominates": {
+      "module": "FirstPoleAxisConstraints",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.Axis.Aligned.intercept_zero": {
+      "module": "FirstPoleAxisLowest",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.Axis.Aligned.force": {
+      "module": "FirstPoleAxisLowest",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.Link.exclusion": {
+      "module": "FirstPoleAxisHidden",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.odd_outside_finite_high": {
+      "module": "FirstPoleFiniteHighDone",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.finite_high_closed": {
+      "module": "FirstPoleFiniteHighDone",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -37677,6 +37826,449 @@
         "FirstSliceBulk019M00069": "4f994225d3129a736e269faed6d32b4a59d131bfc0e366cc37e4edc666c13ece",
         "FirstSliceSwitch019D": "9e3c9d7423a016c6c1b9668118dd45e4f57ab6a587533eb5002b5867c28e7ebb"
       }
+    },
+    "FirstPeakRead": {
+      "source": "ded6e6a0b5d15163a29afa79658a7e81f5b2c9d09a9fb66d19ef0518cd2ad307",
+      "root": "here",
+      "compiled_source": "ded6e6a0b5d15163a29afa79658a7e81f5b2c9d09a9fb66d19ef0518cd2ad307",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "0c264b86fc9419773fc878fe05b3e350a4340b6328ef49efa6e7d9e72b7ee308",
+      "imports": [
+        "FirstPeakScalar"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Peak.read_division' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Model.read_columns' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "a94e64068a81dc2149cb00da76326803e9c30a89a0cfb10afb6f12e16ca02a4e",
+      "imports_checked": {
+        "FirstPeakScalar": "7c328c32f5e2dcb05e8e32700707af4e505ee4bd8f4909bfad25deba82b38843"
+      }
+    },
+    "FirstPeakAxes": {
+      "source": "a232a12ebe325a8259fa8a97a80ea8bec53cd0d85c11dac1875af09d891f54f7",
+      "root": "here",
+      "compiled_source": "a232a12ebe325a8259fa8a97a80ea8bec53cd0d85c11dac1875af09d891f54f7",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "2f91ed8d4017d71c36e472813d22e432fed4e6594a229b00269556c7801dc059",
+      "imports": [
+        "FirstPeakCubic",
+        "FirstPeakMinors",
+        "FirstPeakRead",
+        "FirstPeakWeights"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Peak.Model.axes' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Model.tenth_quotient' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Model.ninth_quotient' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "fe597089f266c1397cebffb832407f26b5c3bd1d5c2149775dc0acbc3bd7c268",
+      "imports_checked": {
+        "FirstPeakCubic": "ead07940dd845ff720b98caf03403ea9dc67f676b8f6673a28db15f28e144471",
+        "FirstPeakMinors": "6e1cf74b5c15715bfcfc0824100f4ef76711682d77f96265334e7599958896ca",
+        "FirstPeakRead": "0c264b86fc9419773fc878fe05b3e350a4340b6328ef49efa6e7d9e72b7ee308",
+        "FirstPeakWeights": "ae3da56494878e50211bc7c258a63d1bbe3b89ac3748bffb27d3e9da9eaf25d7"
+      }
+    },
+    "FirstPeakDiscriminant": {
+      "source": "717853b0f61f9e3c833390a2a310cd11c9bcb243b574dbb520e5d5f6c87e3394",
+      "root": "here",
+      "compiled_source": "717853b0f61f9e3c833390a2a310cd11c9bcb243b574dbb520e5d5f6c87e3394",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "34653eba8d33acb5a5712b949cd5c1879244456d6a461b1455903d207064505c",
+      "imports": [
+        "FirstPeakWeights",
+        "FirstPeakPlace",
+        "FirstSpecialize",
+        "BReflection.OddResidue31"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Peak.no_root' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.avoid_discriminant' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "ec7f90d213ad55d769536648bd83ae77fc8fb661c6ec548e73cfa3ea07a66880",
+      "imports_checked": {
+        "FirstPeakWeights": "ae3da56494878e50211bc7c258a63d1bbe3b89ac3748bffb27d3e9da9eaf25d7",
+        "FirstPeakPlace": "2b0652533c4cc17be4d683dae736ed9f863681b0506af66a2af8b4454a8764f4",
+        "FirstSpecialize": "b48a7ec57973ed174d3311836d76a33637c513402a131c045b97bf97879a19df",
+        "BReflection.OddResidue31": "7268a2c52446a47253ce4d41ef1abebaf277e7c6f0436644818d11eac490d276"
+      }
+    },
+    "FirstPoleAxisRealized": {
+      "source": "97aafc0a439538928028e11e13338851ea45cd6fe88a1a21ddfcdfed8d9b76cb",
+      "root": "here",
+      "compiled_source": "97aafc0a439538928028e11e13338851ea45cd6fe88a1a21ddfcdfed8d9b76cb",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "a625f66b9fbb19d15bc340a4abdbd30ca430f82c549b625bd21593fde62bab3e",
+      "imports": [
+        "FirstPoleAxisNormalize",
+        "FirstPoleAxisLength",
+        "FirstPoleAxisRowMid"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.acquire' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "b4192d07793fcc92d121f805e507f8cc25dca8d5e6e3e451c0373392ce76846f",
+      "imports_checked": {
+        "FirstPoleAxisNormalize": "57eec453a01c1caaca9d002c1307e5259563ce5f2b2348b21a10b2227bfaed3b",
+        "FirstPoleAxisLength": "a9ff0101160e4b8f978296bfba57763f2b17540889a90bf07a3b00ccbe8678a4",
+        "FirstPoleAxisRowMid": "7a9ee8a94e7d773d36730cce41df38ab85d71754dfe37a61ab22121cf83fa58f"
+      }
+    },
+    "FirstPoleAxisSwitch": {
+      "source": "87f0f8f7cc79ba4ebf5cdc4dc07b6f054a21580597f874065907a927283b590b",
+      "root": "here",
+      "compiled_source": "87f0f8f7cc79ba4ebf5cdc4dc07b6f054a21580597f874065907a927283b590b",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "7c616051464428b1d52cbd73fb6b154662e67f00015dec1f619c8c54f0b7def4",
+      "imports": [
+        "FirstPoleAxisRealized",
+        "FirstPoleAxisSlope",
+        "FirstPoleAngles",
+        "FirstPoleOffAxis",
+        "FirstPoleTheta",
+        "FirstPoleFinite"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.Link.upper_slope' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.Link.upper_constant' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "409613cd447e84c0d833b56cdbc1b37ab209c6d75f670d50c35215e88be90365",
+      "imports_checked": {
+        "FirstPoleAxisRealized": "a625f66b9fbb19d15bc340a4abdbd30ca430f82c549b625bd21593fde62bab3e",
+        "FirstPoleAxisSlope": "7ea7d31e6aa3af1d0f81c0fa7843a15998eeff3598343c776bf580ad6852d0f5",
+        "FirstPoleAngles": "3f6a0d34e12d45eb8422c002e90c159e8c9d1906b217ac64961cd938f609ff78",
+        "FirstPoleOffAxis": "8135911a6a37d9ef7bd17e430a8c573d980d1e9564d014984762f77a7fef9997",
+        "FirstPoleTheta": "6b77f42129f533d47ebbb666e168b267a2a61ce1b86a6288156d9eed78349bbf",
+        "FirstPoleFinite": "9423d307f433436f3a19f24913feca2694ebb9080f1b41316176a13c61a3d63b"
+      }
+    },
+    "FirstPoleAxisRowFormula": {
+      "source": "3235d3f5ac54271b7362e30a31d3f26471c22f54449413d00c186006d5e397eb",
+      "root": "here",
+      "compiled_source": "3235d3f5ac54271b7362e30a31d3f26471c22f54449413d00c186006d5e397eb",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "63b3d7dbd5ad21a303d66ce0c32c578148136fb3225238527a2d09a14afc405a",
+      "imports": [
+        "FirstPoleJetTrace",
+        "FirstPoleAxisQuiet",
+        "FirstPoleAngles",
+        "FirstPoleTheta"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.shift_data' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.theta_data' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "46096e396af6d70a6db0933630bbec45137ea47de6e32d527af16beab15b5baa",
+      "imports_checked": {
+        "FirstPoleJetTrace": "89e94aa022aa8a003c75fc376f4da79449ed49204d1db3bc8717019e63466b3a",
+        "FirstPoleAxisQuiet": "c3c47a6abd344be5b0069a0a73e1ca4e2b921add66601cd8cc2f1760aa3cbd64",
+        "FirstPoleAngles": "3f6a0d34e12d45eb8422c002e90c159e8c9d1906b217ac64961cd938f609ff78",
+        "FirstPoleTheta": "6b77f42129f533d47ebbb666e168b267a2a61ce1b86a6288156d9eed78349bbf"
+      }
+    },
+    "FirstPoleAxisOrdinary": {
+      "source": "eb61bc5aad080a517feabac5f2d30687dd7448b56187eb633d83265d1327f6ad",
+      "root": "here",
+      "compiled_source": "eb61bc5aad080a517feabac5f2d30687dd7448b56187eb633d83265d1327f6ad",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "b64aee81ed0782bbc696ea1457abc13b8cef4f55ef25f9b67208e111616ff394",
+      "imports": [
+        "FirstPoleAxisRealized",
+        "FirstPoleAxisRowFormula",
+        "FirstPoleAxisElim",
+        "FirstPoleTermPlane"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.Link.quiet' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "e90faa7a1bdca1fd945b20eb39ad9ef04a302ab723635c57d5c4d4da035f8cdf",
+      "imports_checked": {
+        "FirstPoleAxisRealized": "a625f66b9fbb19d15bc340a4abdbd30ca430f82c549b625bd21593fde62bab3e",
+        "FirstPoleAxisRowFormula": "63b3d7dbd5ad21a303d66ce0c32c578148136fb3225238527a2d09a14afc405a",
+        "FirstPoleAxisElim": "6cbbde821447b1d5b9d76f5cba74fb034f6e5a9572c81423491627343ea55a61",
+        "FirstPoleTermPlane": "8495dcf804807c276f7965da5f28f80e484b3110f6160d07820cb4e7fad0ad3e"
+      }
+    },
+    "FirstPoleAxisSweep": {
+      "source": "8af01acf9427ea1ef8972d63cbb12fc05bdb9177e1772a328285e88c258992e3",
+      "root": "here",
+      "compiled_source": "8af01acf9427ea1ef8972d63cbb12fc05bdb9177e1772a328285e88c258992e3",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "f6b3f5edf806a95440f625a304352a9ecfd2bab8fb8b674ff11e2a0bd5614562",
+      "imports": [
+        "FirstPoleAxisRealized",
+        "FirstPoleAxisSlope",
+        "FirstPoleRatioOnly"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.Link.constant_dominates' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "dbbbb22fc36faa7aaa1b16c140e7f110701485b68c3832b33f6b5a796926bcf0",
+      "imports_checked": {
+        "FirstPoleAxisRealized": "a625f66b9fbb19d15bc340a4abdbd30ca430f82c549b625bd21593fde62bab3e",
+        "FirstPoleAxisSlope": "7ea7d31e6aa3af1d0f81c0fa7843a15998eeff3598343c776bf580ad6852d0f5",
+        "FirstPoleRatioOnly": "a86271edd02a8d1025cb06b34118471829b5f43e9a68b442f8123929362b9f27"
+      }
+    },
+    "FirstPoleAxisRead": {
+      "source": "3d83377cb82e1bfbee1ed6d886ad49d37fcaef9c57b2491580c256ba394e115a",
+      "root": "here",
+      "compiled_source": "3d83377cb82e1bfbee1ed6d886ad49d37fcaef9c57b2491580c256ba394e115a",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "2f5be55478e135ea44d197ab7e196d6f34a395f65ebf3c1b14a013a8812a92cd",
+      "imports": [
+        "FirstPoleAxisRowFormula",
+        "FirstPoleLowFactor"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.shadow_scalar' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.shifted_rows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "1789f30436d1e65adc518e89abbcc259bc7b4a5f0c81daa94de6370d82dbc807",
+      "imports_checked": {
+        "FirstPoleAxisRowFormula": "63b3d7dbd5ad21a303d66ce0c32c578148136fb3225238527a2d09a14afc405a",
+        "FirstPoleLowFactor": "73cd298909acdad1366bd7afd96ad9a18aa744dfb19b155e54ecc404de2d395e"
+      }
+    },
+    "FirstPoleAxisSlots": {
+      "source": "51c8ffb0aeeee5ff81dd520eae5152059a949d19087c920484b6440534f1f711",
+      "root": "here",
+      "compiled_source": "51c8ffb0aeeee5ff81dd520eae5152059a949d19087c920484b6440534f1f711",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "d0d34dadabc292f5f1cf3bd77d91ce3572813612ee8b4f95376fa5d5f1f13f49",
+      "imports": [
+        "FirstPoleMidOddPivots",
+        "FirstPoleShadowLaws"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Tail.shadow_frame' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "4ff3def61e2ad4abba17057a0076aebb0f10a82c792eb804fc66b7d9089a8e33",
+      "imports_checked": {
+        "FirstPoleMidOddPivots": "6fc1b1d102c4ebfc5a43f9adc0a45537bfc0656fb2c7db71b7d71e32af5f1599",
+        "FirstPoleShadowLaws": "7cc9ad6552af61c5e01d2ccd971398e6c4077f2642f365279001fa01adf637e6"
+      }
+    },
+    "FirstPoleAxisRegular": {
+      "source": "0e9b29e41f125d1b48256a29914cade58c7d41dd6fbb260dcab175a0b17fa2d0",
+      "root": "here",
+      "compiled_source": "0e9b29e41f125d1b48256a29914cade58c7d41dd6fbb260dcab175a0b17fa2d0",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "6eb13b3ee9a667f2b00ac16c1b75b7fd4485b9cc3f78f501c2d92a75b5971a96",
+      "imports": [
+        "FirstPoleAxisSlope",
+        "FirstPoleMidOddPivots"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.Axis.Aligned.leading' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.Axis.Aligned.next' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "46b444a2ac7fa0fd963ea14d7630fe41351ed8ab2d38c7fc43f38d026715dc53",
+      "imports_checked": {
+        "FirstPoleAxisSlope": "7ea7d31e6aa3af1d0f81c0fa7843a15998eeff3598343c776bf580ad6852d0f5",
+        "FirstPoleMidOddPivots": "6fc1b1d102c4ebfc5a43f9adc0a45537bfc0656fb2c7db71b7d71e32af5f1599"
+      }
+    },
+    "FirstPoleAxisConstraints": {
+      "source": "2e877239e03a4b6608a4ed7486465cb9313915d2a7be27037b713a2e81966ac6",
+      "root": "here",
+      "compiled_source": "2e877239e03a4b6608a4ed7486465cb9313915d2a7be27037b713a2e81966ac6",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "2959c6ff41e402f43b9439a109211cdff7a7f1d190035754eb7c54407176f71d",
+      "imports": [
+        "FirstPoleAxisRead",
+        "FirstPoleAxisSlots",
+        "FirstPoleAxisRegular",
+        "FirstPoleAxisRealized",
+        "FirstPoleUpperCommon"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.Link.slope_dominates' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "987bf520772e3e46b35bf854e91518968f2667577f4ec4df9f46ed79b38bbd4a",
+      "imports_checked": {
+        "FirstPoleAxisRead": "2f5be55478e135ea44d197ab7e196d6f34a395f65ebf3c1b14a013a8812a92cd",
+        "FirstPoleAxisSlots": "d0d34dadabc292f5f1cf3bd77d91ce3572813612ee8b4f95376fa5d5f1f13f49",
+        "FirstPoleAxisRegular": "6eb13b3ee9a667f2b00ac16c1b75b7fd4485b9cc3f78f501c2d92a75b5971a96",
+        "FirstPoleAxisRealized": "a625f66b9fbb19d15bc340a4abdbd30ca430f82c549b625bd21593fde62bab3e",
+        "FirstPoleUpperCommon": "011e22075e096313ffb7b6767905b9990279031a4981f91c41142245aa0616c0"
+      }
+    },
+    "FirstPoleAxisLowest": {
+      "source": "b4e31bf76e2f2e35dde968e2344a237657a1d3a5d1c116855493487c6efa06d8",
+      "root": "here",
+      "compiled_source": "b4e31bf76e2f2e35dde968e2344a237657a1d3a5d1c116855493487c6efa06d8",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "cab3e8d44a10394c824a021c06e86ab758cfd5d7eb6464415100c99a4acd26b7",
+      "imports": [
+        "FirstPoleAxisRegular"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.Axis.Aligned.intercept_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.Axis.Aligned.force' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "7989081330c0ae9111accfd55ce51db9dcefb21f166b131afeeeb537d9a95d09",
+      "imports_checked": {
+        "FirstPoleAxisRegular": "6eb13b3ee9a667f2b00ac16c1b75b7fd4485b9cc3f78f501c2d92a75b5971a96"
+      }
+    },
+    "FirstPoleAxisHidden": {
+      "source": "92d0e6e1e06f01001990e80d9e2930ae9726a6e91b046b39fe829cca6e30de06",
+      "root": "here",
+      "compiled_source": "92d0e6e1e06f01001990e80d9e2930ae9726a6e91b046b39fe829cca6e30de06",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "eba47402724e9a47b5aed0218b9bdf57aaee92bafa24615376d908fa9fbb9f22",
+      "imports": [
+        "FirstPoleAxisSwitch",
+        "FirstPoleAxisOrdinary",
+        "FirstPoleAxisSweep",
+        "FirstPoleAxisConstraints",
+        "FirstPoleAxisLowest"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.Link.exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "ae2e6d1a9f9e6e299090016b533f33666670e9f4500db06a0dacb866c23f626e",
+      "imports_checked": {
+        "FirstPoleAxisSwitch": "7c616051464428b1d52cbd73fb6b154662e67f00015dec1f619c8c54f0b7def4",
+        "FirstPoleAxisOrdinary": "b64aee81ed0782bbc696ea1457abc13b8cef4f55ef25f9b67208e111616ff394",
+        "FirstPoleAxisSweep": "f6b3f5edf806a95440f625a304352a9ecfd2bab8fb8b674ff11e2a0bd5614562",
+        "FirstPoleAxisConstraints": "2959c6ff41e402f43b9439a109211cdff7a7f1d190035754eb7c54407176f71d",
+        "FirstPoleAxisLowest": "cab3e8d44a10394c824a021c06e86ab758cfd5d7eb6464415100c99a4acd26b7"
+      }
+    },
+    "FirstPoleFiniteHighDone": {
+      "source": "8d99a9ccb81e2d6b3e9415107abaaa664885bd6f84c767fba3f657fa23dc254b",
+      "root": "here",
+      "compiled_source": "8d99a9ccb81e2d6b3e9415107abaaa664885bd6f84c767fba3f657fa23dc254b",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "8996ddeba1b97841a8ba78174537e9b41ca3eca1bd4e310b5c08d7412cb8ca34",
+      "imports": [
+        "FirstPoleHiddenChart",
+        "FirstPoleAxisHidden",
+        "FirstPoleAxisFactor"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Tail.finite_high_closed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.odd_outside_finite_high' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "43f32ae548d723eeed1e5c0443e370b654740e3ce333ae72f8e3962f49b2d94d",
+      "imports_checked": {
+        "FirstPoleHiddenChart": "13d19340d1dd262ec29ca740ab04c37381673dd908903fefad787609ed5193db",
+        "FirstPoleAxisHidden": "eba47402724e9a47b5aed0218b9bdf57aaee92bafa24615376d908fa9fbb9f22",
+        "FirstPoleAxisFactor": "b4aeb12bfa29869fffb26a73d17a730853249cce968a399434a766f75753d4db"
+      }
+    },
+    "FirstSliceBulk019M00071": {
+      "source": "b44f7e3766e13e5c68315dcf2c9188c3c87d72f1a7404fe7e584d7321f3ac266",
+      "root": "here",
+      "compiled_source": "b44f7e3766e13e5c68315dcf2c9188c3c87d72f1a7404fe7e584d7321f3ac266",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "86466bfe6f065417ebecf961bde4027a3ba43b34b12c26a3a9242d500b527b9d",
+      "imports": [
+        "FirstSliceBulk019M00070",
+        "FirstSliceSwitch019D",
+        "Lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstSliceBulk019M00070": "36d2871f795863a584dcde7811b5b3b9c8adc37e0cc1deca43c4ecce594706fc",
+        "FirstSliceSwitch019D": "9e3c9d7423a016c6c1b9668118dd45e4f57ab6a587533eb5002b5867c28e7ebb"
+      }
+    },
+    "FirstSliceBulk019M00072": {
+      "source": "73a9e1c890cba18983322d581bf40fa0bfd62eda947019865f8ff6ea55ae4e87",
+      "root": "here",
+      "compiled_source": "73a9e1c890cba18983322d581bf40fa0bfd62eda947019865f8ff6ea55ae4e87",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "dfbe5333bd7e08e55683eb2c373c5906e24c8823af2ee7e8b0ad3fb1b5009219",
+      "imports": [
+        "FirstSliceBulk019M00071",
+        "FirstSliceSwitch019D",
+        "Lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstSliceBulk019M00071": "86466bfe6f065417ebecf961bde4027a3ba43b34b12c26a3a9242d500b527b9d",
+        "FirstSliceSwitch019D": "9e3c9d7423a016c6c1b9668118dd45e4f57ab6a587533eb5002b5867c28e7ebb"
+      }
+    },
+    "FirstSliceBulk019M00073": {
+      "source": "ea8d0d2c0d3c5ab1366f213bb6ca076f7f7f8994140d9b7736117de7ba60ebdd",
+      "root": "here",
+      "compiled_source": "ea8d0d2c0d3c5ab1366f213bb6ca076f7f7f8994140d9b7736117de7ba60ebdd",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "dd422d6092be41e5d935e94269eaf69b8e4aa20aec13da9e1a0ab5a3ee478bdc",
+      "imports": [
+        "FirstSliceBulk019M00072",
+        "FirstSliceSwitch019D",
+        "Lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstSliceBulk019M00072": "dfbe5333bd7e08e55683eb2c373c5906e24c8823af2ee7e8b0ad3fb1b5009219",
+        "FirstSliceSwitch019D": "9e3c9d7423a016c6c1b9668118dd45e4f57ab6a587533eb5002b5867c28e7ebb"
+      }
+    },
+    "FirstSliceBulk019M00074": {
+      "source": "46e89011d32682c2c8b8e7d593ed3e665982a92ca7e01995822c9f4db1203b8a",
+      "root": "here",
+      "compiled_source": "46e89011d32682c2c8b8e7d593ed3e665982a92ca7e01995822c9f4db1203b8a",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "acdd0629a219b26f019d137322bb78c5043aaa8231478e17e188d588824f784b",
+      "imports": [
+        "FirstSliceBulk019M00073",
+        "FirstSliceSwitch019D",
+        "Lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstSliceBulk019M00073": "dd422d6092be41e5d935e94269eaf69b8e4aa20aec13da9e1a0ab5a3ee478bdc",
+        "FirstSliceSwitch019D": "9e3c9d7423a016c6c1b9668118dd45e4f57ab6a587533eb5002b5867c28e7ebb"
+      }
+    },
+    "FirstSliceBulk019M00075": {
+      "source": "560db376eb1a1bb240bad1dc194cf0808cf29102c4170928395774f516aab1b9",
+      "root": "here",
+      "compiled_source": "560db376eb1a1bb240bad1dc194cf0808cf29102c4170928395774f516aab1b9",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "984195b6a1926b000ace59d6bebabbb8c4ade94161f4de2df4f87dae22664d86",
+      "imports": [
+        "FirstSliceBulk019M00074",
+        "FirstSliceSwitch019D",
+        "Lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstSliceBulk019M00074": "acdd0629a219b26f019d137322bb78c5043aaa8231478e17e188d588824f784b",
+        "FirstSliceSwitch019D": "9e3c9d7423a016c6c1b9668118dd45e4f57ab6a587533eb5002b5867c28e7ebb"
+      }
+    },
+    "FirstSliceBulk019M00076": {
+      "source": "1a4911b8dfd14b97538465f6b8a26c255b95ca59da9c3dc212d2c4853d75e21f",
+      "root": "here",
+      "compiled_source": "1a4911b8dfd14b97538465f6b8a26c255b95ca59da9c3dc212d2c4853d75e21f",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "19a27052e4cf75860d2b9544d591fe8e5cd3d5a10e35758af02f7371528a36a1",
+      "imports": [
+        "FirstSliceBulk019M00075",
+        "FirstSliceSwitch019D",
+        "Lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstSliceBulk019M00075": "984195b6a1926b000ace59d6bebabbb8c4ade94161f4de2df4f87dae22664d86",
+        "FirstSliceSwitch019D": "9e3c9d7423a016c6c1b9668118dd45e4f57ab6a587533eb5002b5867c28e7ebb"
+      }
     }
   },
   "checks": {
@@ -42744,6 +43336,96 @@
         "FirstSliceBulk019M00069",
         "FirstSliceBulk019M00070"
       ]
+    },
+    "Sequential_c29a6864225b38317d65ba00": {
+      "exit": 0,
+      "log": "0e1e47fa63ba61993f3a8ef1698dc3da00b9a55d47747e5dd40e5e92dbe4d9cf",
+      "objects": {
+        "FirstPeakRead": "0c264b86fc9419773fc878fe05b3e350a4340b6328ef49efa6e7d9e72b7ee308",
+        "FirstPeakAxes": "2f91ed8d4017d71c36e472813d22e432fed4e6594a229b00269556c7801dc059",
+        "FirstPeakDiscriminant": "34653eba8d33acb5a5712b949cd5c1879244456d6a461b1455903d207064505c"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "FirstPeakRead",
+        "FirstPeakAxes",
+        "FirstPeakDiscriminant"
+      ]
+    },
+    "Graph_ed71bbadff716f92d65d74e5": {
+      "exit": 0,
+      "log": "c6bd8dd16a1e4e1926fc2c4dff0b34a7369b424184fb1e3fec42a151f5b9937a",
+      "objects": {
+        "FirstPoleAxisRealized": "a625f66b9fbb19d15bc340a4abdbd30ca430f82c549b625bd21593fde62bab3e",
+        "FirstPoleAxisSwitch": "7c616051464428b1d52cbd73fb6b154662e67f00015dec1f619c8c54f0b7def4",
+        "FirstPoleAxisRowFormula": "63b3d7dbd5ad21a303d66ce0c32c578148136fb3225238527a2d09a14afc405a",
+        "FirstPoleAxisOrdinary": "b64aee81ed0782bbc696ea1457abc13b8cef4f55ef25f9b67208e111616ff394",
+        "FirstPoleAxisSweep": "f6b3f5edf806a95440f625a304352a9ecfd2bab8fb8b674ff11e2a0bd5614562",
+        "FirstPoleAxisRead": "2f5be55478e135ea44d197ab7e196d6f34a395f65ebf3c1b14a013a8812a92cd",
+        "FirstPoleAxisSlots": "d0d34dadabc292f5f1cf3bd77d91ce3572813612ee8b4f95376fa5d5f1f13f49",
+        "FirstPoleAxisRegular": "6eb13b3ee9a667f2b00ac16c1b75b7fd4485b9cc3f78f501c2d92a75b5971a96",
+        "FirstPoleAxisConstraints": "2959c6ff41e402f43b9439a109211cdff7a7f1d190035754eb7c54407176f71d",
+        "FirstPoleAxisLowest": "cab3e8d44a10394c824a021c06e86ab758cfd5d7eb6464415100c99a4acd26b7",
+        "FirstPoleAxisHidden": "eba47402724e9a47b5aed0218b9bdf57aaee92bafa24615376d908fa9fbb9f22"
+      },
+      "method": "Lean.Kernel.Environment.replay graph",
+      "checker": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "modules": [
+        "FirstPoleAxisRealized",
+        "FirstPoleAxisSwitch",
+        "FirstPoleAxisRowFormula",
+        "FirstPoleAxisOrdinary",
+        "FirstPoleAxisSweep",
+        "FirstPoleAxisRead",
+        "FirstPoleAxisSlots",
+        "FirstPoleAxisRegular",
+        "FirstPoleAxisConstraints",
+        "FirstPoleAxisLowest",
+        "FirstPoleAxisHidden"
+      ],
+      "lean": "9f17e82cc15a9b041196ed12899cee65db0791847a3777fbe1953d1aebaf7c9c",
+      "checker_object": "76ce36adce4033272a401fc6e316826b2ae1d7e48ea0d6213e85acf07b316118"
+    },
+    "Stock_FirstPoleFiniteHighDone": {
+      "exit": 0,
+      "log": "3330f0d8281c6f2c70b12e16b5331996dc9fc9d5b226e3654c5f2d09de9fa63b",
+      "objects": {
+        "FirstPoleFiniteHighDone": "8996ddeba1b97841a8ba78174537e9b41ca3eca1bd4e310b5c08d7412cb8ca34"
+      },
+      "method": "leanchecker -v"
+    },
+    "Sequential_c410f8de53f75d56e22d0b1a": {
+      "exit": 0,
+      "log": "bc73c55f86e76cd06b1fb5fc9531dec6d4419e0db720f731e5c22d3e66e7b4c7",
+      "objects": {
+        "FirstSliceBulk019M00071": "86466bfe6f065417ebecf961bde4027a3ba43b34b12c26a3a9242d500b527b9d",
+        "FirstSliceBulk019M00072": "dfbe5333bd7e08e55683eb2c373c5906e24c8823af2ee7e8b0ad3fb1b5009219",
+        "FirstSliceBulk019M00073": "dd422d6092be41e5d935e94269eaf69b8e4aa20aec13da9e1a0ab5a3ee478bdc"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "FirstSliceBulk019M00071",
+        "FirstSliceBulk019M00072",
+        "FirstSliceBulk019M00073"
+      ]
+    },
+    "Sequential_46ca68442baeb82569e0ab2a": {
+      "exit": 0,
+      "log": "3f52806561e13bdcc335c149bfd6e68bcbcdc1a99ee0d19dfd4cbdf157777eb5",
+      "objects": {
+        "FirstSliceBulk019M00074": "acdd0629a219b26f019d137322bb78c5043aaa8231478e17e188d588824f784b",
+        "FirstSliceBulk019M00075": "984195b6a1926b000ace59d6bebabbb8c4ade94161f4de2df4f87dae22664d86",
+        "FirstSliceBulk019M00076": "19a27052e4cf75860d2b9544d591fe8e5cd3d5a10e35758af02f7371528a36a1"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "FirstSliceBulk019M00074",
+        "FirstSliceBulk019M00075",
+        "FirstSliceBulk019M00076"
+      ]
     }
   },
   "audits": {
@@ -45111,6 +45793,55 @@
         "FirstSliceBulk019M00069": 1380,
         "FirstSliceBulk019M00070": 1159
       }
+    },
+    "PeakAxesAuditc29a6864225b": {
+      "exit": 0,
+      "log": "7893900ff004b59f4bf9ef36bb0601e2a012eb87f59dffac3878d33c4de8fce0",
+      "source": "4d3e05ba40038e606facc157a5da94d6ea6427a887188c557c98315e13504c19",
+      "counts": {
+        "FirstPeakRead": 2,
+        "FirstPeakAxes": 3,
+        "FirstPeakDiscriminant": 6
+      }
+    },
+    "PoleFiniteHighParts5a1eb8eb3681": {
+      "exit": 0,
+      "log": "90abb327852d4d6628ffe6316a7a5b15ca36e880d23e598733c9da62760481d0",
+      "source": "043c6937e9e796df90aebecd8390fe781dc03ca76fa4c810d1741f0b0991873c",
+      "counts": {
+        "FirstPoleAxisRealized": 23,
+        "FirstPoleAxisSwitch": 3,
+        "FirstPoleAxisRowFormula": 5,
+        "FirstPoleAxisOrdinary": 4,
+        "FirstPoleAxisSweep": 3,
+        "FirstPoleAxisRead": 3,
+        "FirstPoleAxisSlots": 7,
+        "FirstPoleAxisRegular": 15,
+        "FirstPoleAxisConstraints": 2,
+        "FirstPoleAxisLowest": 2,
+        "FirstPoleAxisHidden": 1,
+        "FirstPoleFiniteHighDone": 13
+      }
+    },
+    "FirstSliceGroup019M00071To00073": {
+      "exit": 0,
+      "log": "b776598536aceace9a7675e2ad83ff162ebd2494a86b7d2e6af25ce85472ff9d",
+      "source": "422ec732a6998900d8c004f4a2c8a1afc470719cd98350838cd70163875f2aa6",
+      "counts": {
+        "FirstSliceBulk019M00071": 987,
+        "FirstSliceBulk019M00072": 1136,
+        "FirstSliceBulk019M00073": 1303
+      }
+    },
+    "FirstSliceGroup019M00074To00076": {
+      "exit": 0,
+      "log": "b748eeb33ad7683941e16c2448a3889f65a9d9282cb1fa5cebd7dd560b3060a6",
+      "source": "97ac9d78d266c63e06ed2a34e10a7aa7595f8f8574936dff8f66160c730e605f",
+      "counts": {
+        "FirstSliceBulk019M00074": 1162,
+        "FirstSliceBulk019M00075": 1110,
+        "FirstSliceBulk019M00076": 1150
+      }
     }
   },
   "reused": {
@@ -46923,7 +47654,7 @@
       "verbose": false
     }
   },
-  "declarations": 199481,
+  "declarations": 206421,
   "supplementary": {
     "Imports_SixthActualNumeratorSource": {
       "exit": 0,

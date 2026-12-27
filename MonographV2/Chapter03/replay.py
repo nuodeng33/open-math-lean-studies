@@ -260,6 +260,27 @@ POLE_REPORTS = {
                 "MultiplicationBudget.BRowBridge.secR.eq_1": 3,
             },
         }),
+    "PoleRatioParts3ada5b5d0884": (
+        "74f7ff03d6beb1ffbeda2a15bc74aa0e583022ea102cfa563153a4ba6bb58b1c", {
+            "FirstPoleRatioUpper": {
+                "MultiplicationBudget.BReflection.GeometricMass.Tail.beta.congr_simp": 3,
+            },
+        }),
+    "PoleFiniteHighParts5a1eb8eb3681": (
+        "90abb327852d4d6628ffe6316a7a5b15ca36e880d23e598733c9da62760481d0", {
+            "FirstPoleAxisSweep": {
+                "MultiplicationBudget.BReflection.GeometricMass.Tail.beta.congr_simp": 3,
+            },
+            "FirstPoleAxisSwitch": {
+                "MultiplicationBudget.BReflection.GeometricMass.Tail.freeFactor.congr_simp": 3,
+            },
+            "FirstPoleAxisOrdinary": {
+                "MultiplicationBudget.BReflection.GeometricMass.Tail.freeFactor.congr_simp": 3,
+            },
+            "FirstPoleAxisConstraints": {
+                "MultiplicationBudget.BReflection.GeometricMass.Tail.freeFactor.congr_simp": 3,
+            },
+        }),
 }
 POLE_NAMES = {name for _,signature in POLE_REPORTS.values()
               for row in signature.values() for name in row}
