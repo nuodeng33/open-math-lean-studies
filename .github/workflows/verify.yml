@@ -3,7 +3,7 @@ on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 concurrency:
-  group: verify-${{ github.ref }}${{ github.event_name == 'push' && github.ref == 'refs/heads/codex/mf25-monograph-4371' && startsWith(github.event.head_commit.message, 'Replay book system') && (startsWith(github.event.head_commit.message, 'Replay book system 193 shortened ') && '-short193' || '-finite') || '' }}
+  group: verify-${{ github.ref }}${{ github.event_name == 'push' && github.ref == 'refs/heads/codex/mf25-monograph-4371' && startsWith(github.event.head_commit.message, 'Replay book system') && (startsWith(github.event.head_commit.message, 'Replay book systems balanced ') && '-balanced' || startsWith(github.event.head_commit.message, 'Replay book system 193 shortened ') && '-short193' || '-finite') || '' }}
   cancel-in-progress: false
 jobs:
   exact-certificates:
@@ -149,3 +149,104 @@ jobs:
         run: |
           lake env lean ../MultiplicationBudget/degree32/alternative/WeightedFiber.lean
           lake env lean ../MultiplicationBudget/degree32/alternative/CubicLift.lean
+  balanced-base:
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/codex/mf25-monograph-4371' &&
+      startsWith(github.event.head_commit.message, 'Replay book systems balanced ')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl --fail --show-error --silent --location https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check the common input and the equality of the two encodings
+        run: bash MonographV2/tied_linux.sh base "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tied-base
+          path: ${{ runner.temp }}/tied-base
+          if-no-files-found: error
+          retention-days: 2
+          overwrite: true
+  balanced-groups:
+    needs: balanced-base
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [cf, wide, split]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl --fail --show-error --silent --location https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: tied-base
+          path: ${{ runner.temp }}/tied-base
+      - name: Locate an interrupted check of this group
+        id: prior
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/tied-${{ matrix.part }}
+          key: tied-group-v1-${{ github.run_id }}-${{ matrix.part }}-${{ github.run_attempt }}
+          restore-keys: |
+            tied-group-v1-${{ github.run_id }}-${{ matrix.part }}-
+      - name: Prove the selected cases and check their original rows
+        id: build
+        env:
+          PART: ${{ matrix.part }}
+        run: bash MonographV2/tied_linux.sh "$PART" "$RUNNER_TEMP"
+      - name: Keep an interrupted check for retries
+        if: failure() && steps.build.outcome == 'failure'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/tied-${{ matrix.part }}
+          key: ${{ steps.prior.outputs.cache-primary-key }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tied-${{ matrix.part }}
+          path: ${{ runner.temp }}/tied-${{ matrix.part }}
+          if-no-files-found: error
+          retention-days: 2
+          overwrite: true
+  balanced-all:
+    needs: balanced-groups
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl --fail --show-error --silent --location https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: tied-cf
+          path: ${{ runner.temp }}/tied-cf
+      - uses: actions/download-artifact@v4
+        with:
+          name: tied-wide
+          path: ${{ runner.temp }}/tied-wide
+      - uses: actions/download-artifact@v4
+        with:
+          name: tied-split
+          path: ${{ runner.temp }}/tied-split
+      - name: Verify shared objects and prove the joint theorem
+        run: bash MonographV2/tied_linux.sh join "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: receipt-balanced
+          path: ${{ runner.temp }}/tied-join/Receipt.b64
+          if-no-files-found: error
+          retention-days: 3
+          overwrite: true
+      - name: Keep the checked object tree for downstream proofs
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/tied-join
+          key: tied-complete-v1-${{ github.run_id }}-${{ github.run_attempt }}
