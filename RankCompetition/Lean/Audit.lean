@@ -257,6 +257,8 @@ open Lean
 #print axioms RankCompetition.NR01.Odd.Nine.pair_index
 #print axioms RankCompetition.NR01.Gale.Flag.Cycle.forbids
 #print axioms RankCompetition.NR01.Odd.Nine.signed_cuts
+#print axioms RankCompetition.NR01.Odd.Nine.moves_complete
+#print axioms RankCompetition.NR01.Odd.Nine.event_bits
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -1248,7 +1250,15 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Odd.Nine.signed_cuts_of_occurs,
     ``RankCompetition.NR01.Odd.Nine.Signs.witness,
     ``RankCompetition.NR01.Odd.Nine.Signs.Batch.finish,
-    ``RankCompetition.NR01.Odd.Nine.Signs.all_batches])]
+    ``RankCompetition.NR01.Odd.Nine.Signs.all_batches]),
+  (``RankCompetition.NR01.Odd.Nine.moves_complete, [
+    ``RankCompetition.NR01.Odd.Nine.moves_iff,
+    ``RankCompetition.NR01.Odd.Nine.MoveOps.order,
+    ``RankCompetition.NR01.Odd.Nine.MoveOps.correct]),
+  (``RankCompetition.NR01.Odd.Nine.event_bits, [
+    ``RankCompetition.NR01.Odd.Nine.CutOps.pair_event,
+    ``RankCompetition.NR01.Odd.Nine.CutOps.columns,
+    ``RankCompetition.NR01.Odd.Nine.CutOps.correct])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

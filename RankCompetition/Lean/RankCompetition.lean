@@ -80,6 +80,8 @@ import RankCompetition.NR01.GaleFlagTimeline
 import RankCompetition.NR01.TransferNineTable
 import RankCompetition.NR01.GaleForbid
 import RankCompetition.NR01.TransferNineSigned
+import RankCompetition.NR01.TransferNineMoves
+import RankCompetition.NR01.TransferNineEvents
 
 /-!
 Research results for the two problem statements. The exact target
