@@ -311,7 +311,7 @@
     "FirstSliceBulk019M00073",
     "FirstSliceBulk019M00076",
     "FirstNinthFinal",
-    "FirstSliceBulk019M00079",
+    "FirstSliceBulk019M00082",
     "FirstTenthG",
     "FirstPeakRatios",
     "FirstPeakBaseCoeffs",
@@ -324,7 +324,11 @@
     "FirstPeakSixFiniteBlock3",
     "FirstPeakSixFiniteBlock6",
     "FirstPeakOcticUnitEnd",
-    "FirstPeakOcticDeepEnd"
+    "FirstPeakOcticDeepEnd",
+    "FirstPeakOcticMiddleTraceQ",
+    "FirstPeakOcticMiddleTraceP",
+    "FirstPeakOcticMiddleLift",
+    "FirstPoleFreeSigns"
   ],
   "claims": {
     "MF25.ReflectionSixthPacket.RatJet.secondIdealCheck_preserve": {
@@ -17332,6 +17336,118 @@
     },
     "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.fast_pole": {
       "module": "FirstPeakOcticDeepEnd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Middle.ColumnQ.first": {
+      "module": "FirstPeakOcticMiddleTraceQ",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Middle.ColumnQ.poles": {
+      "module": "FirstPeakOcticMiddleTraceQ",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Middle.ColumnQ.second": {
+      "module": "FirstPeakOcticMiddleTraceQ",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Middle.ColumnQ.identity": {
+      "module": "FirstPeakOcticMiddleTraceQ",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Middle.ColumnP.second": {
+      "module": "FirstPeakOcticMiddleTraceP",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Middle.ColumnP.first": {
+      "module": "FirstPeakOcticMiddleTraceP",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Middle.ColumnP.identity": {
+      "module": "FirstPeakOcticMiddleTraceP",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Middle.ColumnP.poles": {
+      "module": "FirstPeakOcticMiddleTraceP",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Middle.lift": {
+      "module": "FirstPeakOcticMiddleLift",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Middle.active_lift": {
+      "module": "FirstPeakOcticMiddleLift",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.ratio_odd_place": {
+      "module": "FirstPoleFreeSigns",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.original_ratio": {
+      "module": "FirstPoleFreeSigns",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.real_odd_place": {
+      "module": "FirstPoleFreeSigns",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.real_pair": {
+      "module": "FirstPoleFreeSigns",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -42003,6 +42119,66 @@
         "FirstSliceSwitch019D": "9e3c9d7423a016c6c1b9668118dd45e4f57ab6a587533eb5002b5867c28e7ebb"
       }
     },
+    "FirstSliceBulk019M00080": {
+      "source": "ae75a06f9fbfb6a3c5231ae9c3c5075936eab40f975aaad951e57a30b3e33094",
+      "root": "here",
+      "compiled_source": "ae75a06f9fbfb6a3c5231ae9c3c5075936eab40f975aaad951e57a30b3e33094",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "28535d21d6b1fe4ca42289737c726d8dc426d3dd501e6d28a50ef42802e000da",
+      "imports": [
+        "FirstSliceBulk019M00079",
+        "FirstSliceSwitch019D",
+        "Lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstSliceBulk019M00079": "0b79edc2c8f2292c97484b56c29689297be9e52ddfe81f91c1ac95f6614b6b33",
+        "FirstSliceSwitch019D": "9e3c9d7423a016c6c1b9668118dd45e4f57ab6a587533eb5002b5867c28e7ebb"
+      }
+    },
+    "FirstSliceBulk019M00081": {
+      "source": "2424693ac2ebbeee8882dbecfd5c59edae3ca5e7a91ab571a9f51adb7b993f3e",
+      "root": "here",
+      "compiled_source": "2424693ac2ebbeee8882dbecfd5c59edae3ca5e7a91ab571a9f51adb7b993f3e",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "27006435ff8fa7639dd4cab6a55f5264ecce0d1cbf7e1216b5cfcae30d05a405",
+      "imports": [
+        "FirstSliceBulk019M00080",
+        "FirstSliceSwitch019D",
+        "Lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstSliceBulk019M00080": "28535d21d6b1fe4ca42289737c726d8dc426d3dd501e6d28a50ef42802e000da",
+        "FirstSliceSwitch019D": "9e3c9d7423a016c6c1b9668118dd45e4f57ab6a587533eb5002b5867c28e7ebb"
+      }
+    },
+    "FirstSliceBulk019M00082": {
+      "source": "ca6685bd682d04a688594fc9c0f2a335c3413a2e5f8285e1b4c4ca3788411ca2",
+      "root": "here",
+      "compiled_source": "ca6685bd682d04a688594fc9c0f2a335c3413a2e5f8285e1b4c4ca3788411ca2",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "68b6c78fb8930948fbe422f2675dcabca36af80c6ac4de52b08bce51db528fe9",
+      "imports": [
+        "FirstSliceBulk019M00081",
+        "FirstSliceSwitch019D",
+        "Lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstSliceBulk019M00081": "27006435ff8fa7639dd4cab6a55f5264ecce0d1cbf7e1216b5cfcae30d05a405",
+        "FirstSliceSwitch019D": "9e3c9d7423a016c6c1b9668118dd45e4f57ab6a587533eb5002b5867c28e7ebb"
+      }
+    },
     "BReflection.TenthGSecondAxisData": {
       "source": "d6de96363f5dfae68b39e1038df87bd23587d84ab8d786ca055f0aef6eed4523",
       "root": "here",
@@ -43326,6 +43502,79 @@
       "elaboration": "7ab066603028e3be490b7e36be6d67a64a3ecd91abbfde382f83188dde1bd680",
       "imports_checked": {
         "FirstPeakOcticSmallEnd": "d3d7f42b572f66c6356f4b48ca06c1cdefdfcadcbff2e6484664a763071a0ed4"
+      }
+    },
+    "FirstPeakOcticMiddleTraceQ": {
+      "source": "198c1d0024cd1f93bd7e5113200b72b812a62e0c9e76803e994ee5752bd253ed",
+      "root": "here",
+      "compiled_source": "198c1d0024cd1f93bd7e5113200b72b812a62e0c9e76803e994ee5752bd253ed",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "6b77abbda4fd96ab53ae93f19377ca343378c57edb7796f53aaec03c91176403",
+      "imports": [
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Middle.ColumnQ.poles' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Middle.ColumnQ.first' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Middle.ColumnQ.second' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Middle.ColumnQ.identity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "9a0830c82be0a9ebe1a6f456b9fc83eaf34d698236da10ea0f6e6738ca53da5c",
+      "imports_checked": {}
+    },
+    "FirstPeakOcticMiddleTraceP": {
+      "source": "f966780680f7284d35b1635a40f5439c554610a47c5ff638575c04fb8a6a162d",
+      "root": "here",
+      "compiled_source": "f966780680f7284d35b1635a40f5439c554610a47c5ff638575c04fb8a6a162d",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "1fa7b05770622993441f89ca2315c962bc76a6a5b24470580fb0dce8a1084a11",
+      "imports": [
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Middle.ColumnP.poles' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Middle.ColumnP.first' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Middle.ColumnP.second' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Middle.ColumnP.identity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "8181a19f10c59c1de656a1ca67f0a361f390694474146ca90b0a7fe5f7482604",
+      "imports_checked": {}
+    },
+    "FirstPeakOcticMiddleLift": {
+      "source": "af94a24bdf8315f40b2b34a024e08600830bcf692e756dde0fdc687eecebf3d0",
+      "root": "here",
+      "compiled_source": "af94a24bdf8315f40b2b34a024e08600830bcf692e756dde0fdc687eecebf3d0",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "77ca7cf9d083caf1f89e3bbf35acaf5fc9167856788a351ffc811aca6ac60941",
+      "imports": [
+        "FirstPeakOcticSmallEnd"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Middle.lift' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Octic.Residual.Middle.active_lift' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "cdfb4ee3729f64b4d2e9182b40896409e55152ce2d00ab3fb3fb1ee29cceed0e",
+      "imports_checked": {
+        "FirstPeakOcticSmallEnd": "d3d7f42b572f66c6356f4b48ca06c1cdefdfcadcbff2e6484664a763071a0ed4"
+      }
+    },
+    "FirstPoleFreeSigns": {
+      "source": "e855b528bf1ea0f508a0b9bebb6882812480093a22f492441d30156a1222e65c",
+      "root": "here",
+      "compiled_source": "e855b528bf1ea0f508a0b9bebb6882812480093a22f492441d30156a1222e65c",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "d11e58cd2451851b1e48a83b95d646216c3bbd2e39464dd37ebe5872cb2cb57a",
+      "imports": [
+        "FirstPeakPlace",
+        "FirstPoleChart",
+        "OrderedB.OddDegree",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Peak.real_odd_place' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.real_pair' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.ratio_odd_place' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.original_ratio' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "7ceda7f1750d32197743c6e9a60f2a128708a8c18b366ec5a6aacdd2c76df789",
+      "imports_checked": {
+        "FirstPeakPlace": "2b0652533c4cc17be4d683dae736ed9f863681b0506af66a2af8b4454a8764f4",
+        "FirstPoleChart": "0afcc74edc1b992d1f0e9e4b07ec135364cc6ffc55fca9d91ca20f5ea8a36ecc",
+        "OrderedB.OddDegree": "f54daf1f18a6358b7ca3e16008a5eaaa1a8decf36a3c5f35991e679b3c49a84a"
       }
     }
   },
@@ -48692,6 +48941,22 @@
         "FirstSliceBulk019M00079"
       ]
     },
+    "Sequential_83ffd685ae4ab803d75390da": {
+      "exit": 0,
+      "log": "acaa4c07e5d9fe043e7a134639edc4b391c448d64dd9b140dcf43231e20484c7",
+      "objects": {
+        "FirstSliceBulk019M00080": "28535d21d6b1fe4ca42289737c726d8dc426d3dd501e6d28a50ef42802e000da",
+        "FirstSliceBulk019M00081": "27006435ff8fa7639dd4cab6a55f5264ecce0d1cbf7e1216b5cfcae30d05a405",
+        "FirstSliceBulk019M00082": "68b6c78fb8930948fbe422f2675dcabca36af80c6ac4de52b08bce51db528fe9"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "FirstSliceBulk019M00080",
+        "FirstSliceBulk019M00081",
+        "FirstSliceBulk019M00082"
+      ]
+    },
     "Sequential_48eda9e5707008fabf760c1d": {
       "exit": 0,
       "log": "0dd66729d46c5c26ac2932c6eed6c564dad62aa42c9a7b5f542be1c1aefa1e5b",
@@ -48860,6 +49125,30 @@
         "FirstPeakOcticUnitEnd",
         "FirstPeakOcticDeepEnd"
       ]
+    },
+    "Sequential_4232a86a728ba269d1338fd4": {
+      "exit": 0,
+      "log": "36d287ce64847d95233f75030f2be686e6618d268a83b323ed696799719e412f",
+      "objects": {
+        "FirstPeakOcticMiddleTraceQ": "6b77abbda4fd96ab53ae93f19377ca343378c57edb7796f53aaec03c91176403",
+        "FirstPeakOcticMiddleTraceP": "1fa7b05770622993441f89ca2315c962bc76a6a5b24470580fb0dce8a1084a11",
+        "FirstPeakOcticMiddleLift": "77ca7cf9d083caf1f89e3bbf35acaf5fc9167856788a351ffc811aca6ac60941"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "FirstPeakOcticMiddleTraceQ",
+        "FirstPeakOcticMiddleTraceP",
+        "FirstPeakOcticMiddleLift"
+      ]
+    },
+    "Stock_FirstPoleFreeSigns": {
+      "exit": 0,
+      "log": "822e4d3809445e634e6ef2d09dd57400b14f0675ca9ef3e2a7749fcd9dfaf37a",
+      "objects": {
+        "FirstPoleFreeSigns": "d11e58cd2451851b1e48a83b95d646216c3bbd2e39464dd37ebe5872cb2cb57a"
+      },
+      "method": "leanchecker -v"
     }
   },
   "audits": {
@@ -51445,6 +51734,16 @@
         "FirstSliceBulk019M00079": 1170
       }
     },
+    "FirstSliceGroup019M00080To00082": {
+      "exit": 0,
+      "log": "4181724837624ec94ce540479f4f6380da3a8020ad492693068b94d0c984d9ae",
+      "source": "bdebc4aae5a57c3a7bee13545da9a375a083baabb854305981a6844dcfd3dfc0",
+      "counts": {
+        "FirstSliceBulk019M00080": 1191,
+        "FirstSliceBulk019M00081": 1304,
+        "FirstSliceBulk019M00082": 1137
+      }
+    },
     "TenthActualPartsdd0d730a7967": {
       "exit": 0,
       "log": "5bdd2a02d274143f7e0c5ce624a94ee04de1907f4583529d1ceb4446244d3498",
@@ -51558,6 +51857,24 @@
         "FirstPeakOcticSmallEnd": 22,
         "FirstPeakOcticUnitEnd": 2,
         "FirstPeakOcticDeepEnd": 4
+      }
+    },
+    "PeakOcticMiddleAudit4232a86a728b": {
+      "exit": 0,
+      "log": "efa1b0b89a57ebc8c6e7edd369dc57a62030eddf0e66130860c5273e139ddb22",
+      "source": "ea21bed161b1edf8829fb43a5deab9778fffc7b5414e59ff35059e5e52f59e0a",
+      "counts": {
+        "FirstPeakOcticMiddleTraceQ": 79,
+        "FirstPeakOcticMiddleTraceP": 138,
+        "FirstPeakOcticMiddleLift": 16
+      }
+    },
+    "PoleRatioRealAudit21253a61d984": {
+      "exit": 0,
+      "log": "b02054068e57f4928d0aec46c495e026ff4d29e9fcc4d589466f116a1881a4f2",
+      "source": "0ded5b958553efe3759bd8442a94741bf1e791873dc6516a82d250f327fb8f64",
+      "counts": {
+        "FirstPoleFreeSigns": 5
       }
     }
   },
@@ -54201,7 +54518,7 @@
       "verbose": false
     }
   },
-  "declarations": 215947,
+  "declarations": 219817,
   "supplementary": {
     "Imports_SixthActualNumeratorSource": {
       "exit": 0,
