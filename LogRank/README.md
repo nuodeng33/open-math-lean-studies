@@ -363,6 +363,20 @@ The proof first constructs a stable base table. [ProductSupport.lean](Lean/LogRa
 
 There is no assertion that the family exists. To prove the conjecture using this version, it suffices to exclude the simultaneous conditions for one fixed triple $t,A,p$.
 
+## Prescribed marginal probabilities
+
+[CouplingCriterion.lean](Lean/LogRank/CouplingCriterion.lean) moves the choice of both marginal laws **after** the choice of table. Write $N$ for the side length, $B=2^{4H}$ and $J=2^{512H^3}$. Under the same negative alternative the table can be chosen to satisfy all the preceding algebraic tests and the following requirement.
+
+For **every pair** of probabilities $p,q$ on its index set with $Np(x),Nq(y)\le B$, there exists a joint probability $w$ with exactly those marginals. It satisfies the same strict relative balance inequality on every rectangle, the same rank conclusion for rectangles of mass at least $2^{-H^2}$, and the new density bound
+$$
+ w(x,y)\le (JB^2+B)p(x)q(y).
+$$
+The weights may depend on both inputs to this choice. They need not form a product or be symmetric. Zero marginal entries are allowed. The density constant is larger than in the previous test and refers to a different reference measure.
+
+Conversely, even if both prescribed laws are just uniform, existence of such tables for all scales already contradicts the conjecture. [The uniform version](Lean/LogRank/CouplingCriterion.lean) only needs the relative balance and density conditions with exact uniform marginals. It requires neither symmetry nor the auxiliary algebraic tests.
+
+For the forward proof, [BlockEdge.lean](Lean/LogRank/BlockEdge.lean) runs the weak-edge argument on each large subrectangle with parameter $2H$. [SupplySteps.lean](Lean/LogRank/SupplySteps.lean) adds $(B-2)J$ unit laws, always on row and column sets with remaining capacity. Their row and column totals never exceed $BJp$ and $BJq$. [CompleteWeights.lean](Lean/LogRank/CompleteWeights.lean) adds the product of the two deficit vectors divided by $2J$. This has total mass $2J$. [FillVotes.lean](Lean/LogRank/FillVotes.lean) charges that mass on every test and proves strict balance at parameter $H$ after normalization. [LawRank.lean](Lean/LogRank/LawRank.lean) uses only the marginal upper bounds to transfer rank retention.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.

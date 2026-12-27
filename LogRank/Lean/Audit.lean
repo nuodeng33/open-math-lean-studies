@@ -168,6 +168,12 @@ open Lean
 #print axioms LogRank.Unified.Guard.lists
 #print axioms LogRank.Unified.Combined.special
 #print axioms LogRank.Unified.failure_iff_family
+#print axioms LogRank.Coupling.supplies
+#print axioms LogRank.Coupling.Supply.matching
+#print axioms LogRank.Coupling.all_priors
+#print axioms LogRank.Coupling.law_heavy
+#print axioms LogRank.Coupling.failure_iff_couplings
+#print axioms LogRank.Coupling.failure_iff_uniform
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -816,6 +822,35 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Positive.symmetric_dual,
     ``LogRank.Positive.Edge.drop,
     ``LogRank.Positive.edge_of_menus,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Coupling.supplies, [
+    ``LogRank.Coupling.no_block,
+    ``LogRank.Coupling.rank_box,
+    ``LogRank.Positive.Edge.drop,
+    ``LogRank.Coupling.extend_quiet]),
+  (``LogRank.Coupling.Supply.matching, [
+    ``LogRank.Coupling.available,
+    ``LogRank.Coupling.Packet.fits,
+    ``LogRank.Coupling.supply_steps,
+    ``LogRank.Coupling.fill,
+    ``LogRank.Coupling.complete,
+    ``LogRank.Coupling.finish_vote]),
+  (``LogRank.Coupling.all_priors, [
+    ``LogRank.Coupling.supplies,
+    ``LogRank.Coupling.Supply.matching]),
+  (``LogRank.Coupling.law_heavy, [
+    ``LogRank.Coupling.rank_box,
+    ``LogRank.Coupling.prior_card]),
+  (``LogRank.Coupling.failure_iff_couplings, [
+    ``LogRank.Unified.failure_iff_family,
+    ``LogRank.Coupling.law_heavy,
+    ``LogRank.Coupling.all_priors,
+    ``LogRank.Coupling.Obstructions.uniform_laws,
+    ``LogRank.Positive.edge_of_menus,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Coupling.failure_iff_uniform, [
+    ``LogRank.Coupling.all_priors,
+    ``LogRank.Coupling.UniformLaws.failure,
     ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
