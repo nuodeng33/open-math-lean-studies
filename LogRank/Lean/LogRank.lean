@@ -7,3 +7,6 @@ public import LogRank.Tradeoff
 public import LogRank.TwinMinorHalf
 public import LogRank.PatchPower
 public import LogRank.Quarter
+public import LogRank.LinearApprox
+public import LogRank.SparseCriterion
+public import LogRank.TubeCriterion

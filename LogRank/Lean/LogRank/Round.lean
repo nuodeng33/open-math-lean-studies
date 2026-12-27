@@ -58,13 +58,16 @@ theorem rank_gap {M B : Matrix (Fin n) (Fin n) ℝ} (hn : 0 < n) (hnr : n ≤ r+
 
 variable [Fintype Y]
 
-theorem rank_round {f : X → Y → Bool} {S : Finset X}
-    (L : Submodule ℝ (Y → ℝ)) (hL : Module.finrank ℝ L ≤ (r+1)/2)
-    (h : ∀ x ∈ S, ∃ z ∈ L, dist ((bitMatrix f).row x) z < cubicRadius r) :
-    Thin f ((3*r+1)/4) S := by
-  let n := (3*r+1)/4+1
+theorem rank_round_of_det {t : ℝ} {q s : ℕ} {f : X → Y → Bool} {S : Finset X}
+    (hd : ∀ (M B : Matrix (Fin (s+1)) (Fin (s+1)) ℝ),
+      (∀ i j, M i j = 0 ∨ M i j = 1) → B.rank ≤ q →
+      (∀ i j, |M i j - B i j| ≤ t) → M.det = 0)
+    (L : Submodule ℝ (Y → ℝ)) (hL : Module.finrank ℝ L ≤ q)
+    (h : ∀ x ∈ S, ∃ z ∈ L, dist ((bitMatrix f).row x) z < t) :
+    Thin f s S := by
+  let n := s+1
   let M := bitMatrix (strip f S)
-  change M.rank ≤ (3*r+1)/4
+  change M.rank ≤ s
   by_contra! hn
   have hk : n ≤ M.transpose.rank := by rw [Matrix.rank_transpose]; exact hn
   obtain ⟨c,hc,_⟩ := code_columns M.transpose
@@ -78,15 +81,22 @@ theorem rank_round {f : X → Y → Bool} {S : Finset X}
     refine Submodule.span_le.mpr ?_
     rintro _ ⟨i,rfl⟩
     exact hz i
-  have hZ : Z.rank ≤ (r+1)/2 := by
+  have hZ : Z.rank ≤ q := by
     rw [← Matrix.finrank_span_range_row]
     exact (Submodule.finrank_mono hsub).trans hL
   have hB := (Z.rank_submatrix_le id j).trans hZ
   apply hj
-  apply rank_gap (r := r) (n := n) (q := (r+1)/2) (by unfold n; omega)
-    (by unfold n; omega) (by unfold n; omega) (fun i m => RealMenu.binary g i (j m)) hB
+  apply hd _ _ (fun i m => RealMenu.binary g i (j m)) hB
   intro i m
   exact (Real.dist_eq _ _ ▸ dist_le_pi_dist ((bitMatrix g).row i) (z i) (j m)).trans (he i).le
+
+theorem rank_round {f : X → Y → Bool} {S : Finset X}
+    (L : Submodule ℝ (Y → ℝ)) (hL : Module.finrank ℝ L ≤ (r+1)/2)
+    (h : ∀ x ∈ S, ∃ z ∈ L, dist ((bitMatrix f).row x) z < cubicRadius r) :
+    Thin f ((3*r+1)/4) S := by
+  apply rank_round_of_det _ L hL h
+  intro M B hm hb he
+  exact rank_gap (by omega) (by omega) (by omega) hm hb he
 
 theorem relaxed_library [Fintype X] (f : X → Y → Bool) {k : ℕ} (hk : 0 < k)
     (h : freeMenuError f ((r+1)/2) k < cubicRadius r) :

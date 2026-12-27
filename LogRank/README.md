@@ -38,6 +38,32 @@ For fixed dimension and menu size this is a form of [Temlyakov's nonlinear Kolmo
 
 For the last rounding step, a hypothetical nonsingular $n$-row Boolean minor has determinant of magnitude at least one. In the [multilinear expansion](Lean/LogRank/Splice.lean) of the approximation plus its error, any nonzero term needs at least $n-q$ error rows. This gives $(4n)^n\varepsilon^{n-q}$ as an upper bound. Taking $n=\lfloor(3r+1)/4\rfloor+1$ makes $n\le 3(n-q)$, leading to the stated radius.
 
+
+### Inverse-linear tolerance
+
+[claim_iff_linear_approx](Lean/LogRank/LinearApprox.lean) further relaxes the free half-dimension menu hypothesis to **strictly less than $1/[4(r+1)]$**. The same constants $A,p$ work across all tables in the hypothesis, and the converse protocol may use different constants. The approximation covers the actual 0/1 rows or columns with all coordinates present.
+
+For an $n$ by $n$ Boolean minor and an approximating matrix of rank at most $q$, a [squared determinant bound](Lean/LogRank/Hadamard.lean) gives $|\det M|^2\le(2n)^n\varepsilon^{2(n-q)}$. For $r\ge4H(r)+2$, selecting $n=r-\lfloor(r-2)/(4H(r))\rfloor$ forces the rank of every assigned set below $n$. The loss of a fraction of order $1/H(r)$ suffices by the [density criterion](Lean/LogRank/StableDrop.lean). The small ranks use a direct protocol. The new bound does not round to exactly half rank.
+
+### Approximation tests on a subtable
+
+These are **equivalences**. None proves that every table admits the required approximation.
+
+| Lemma | What the proposed certificate needs to supply |
+| --- | --- |
+| [claim_iff_sparse_edits](Lean/LogRank/SparseCriterion.lean) | On a sufficiently large subtable, an exact real fit of rank at most $(1-1/g)r$ except on a fraction at most $b/r$ of the entries. The inverse density in bits, $b$ and $g$ have a common polylogarithmic bound. |
+| [claim_iff_local_basis](Lean/LogRank/LocalApprox.lean) | On a subtable of area at least $2^{-D}$ of the original, a list of at most $r$ actual rows spanning the subtable. Only this list needs a fit of rank at most $\lfloor(r+1)/2\rfloor-\lfloor r/4\rfloor$ at the strict cubic tolerance. Up to $b$ entries per column **on average** may be corrected arbitrarily, where $b\le D$ and $16b\le r$. |
+| [claim_iff_tube](Lean/LogRank/TubeCriterion.lean) | For $r\ge32$, a subtable of area at least $2^{-D}$ and $e\le r$ actual columns spanning it. On those coordinates a rank-$q$ fit has squared Euclidean error at most $b$ on every row, where $1\le b\le D$ and the expression below is at most $\lfloor(r+1)/2\rfloor$. |
+
+Here $D=A H(r)^p$ with universal natural constants. For the last test the rank bound is
+
+$$
+256b\left\lfloor\frac{q(H(e)+4)}{3}\right\rfloor+
+16b\left(\left\lfloor\frac{e}{256b}\right\rfloor+1\right).
+$$
+
+The proof groups the $e$ coordinates into $256b$ parts and keeps rows with one common set of parts where squared error exceeds $1/16$. At most $16b$ parts can be exceptional. A [minor estimate](Lean/LogRank/TubeRank.lean) controls the true rank of the remaining parts. [EuclideanFit.menu](Lean/LogRank/TubeCriterion.lean) converts the resulting family to a zero-error menu of actual real subspaces under the sufficient inequality $256b(q(H(e)+4)+1)\le e$. Its budget is $\lfloor e/2\rfloor$, half the length of the chosen list, which is half the rank when the list is a basis. The [energy estimate](Lean/LogRank/EnergyBasis.lean) is a separate projection lemma. Its general upper bound alone does not establish this sufficient inequality.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.

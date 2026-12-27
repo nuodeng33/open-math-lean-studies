@@ -52,6 +52,16 @@ open Lean
 #print axioms LogRank.freeMenu_advantage_iff
 #print axioms LogRank.RealMenu.independent_approx
 #print axioms LogRank.rank_round
+#print axioms LogRank.claim_iff_local_basis
+#print axioms LogRank.claim_iff_sparse_edits
+#print axioms LogRank.claim_iff_linear_approx
+#print axioms LogRank.claim_iff_tube
+#print axioms LogRank.EuclideanFit.menu
+#print axioms LogRank.energy_basis
+#print axioms LogRank.Sparse.Edits.direction
+#print axioms LogRank.sparse_rank_block
+#print axioms LogRank.Stable.no_local_basis
+#print axioms LogRank.SparseBasisApprox.drop
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -205,7 +215,47 @@ private def expected : List (Name × List Name) := [
   (``LogRank.rank_round, [
     ``LogRank.RealMenu.coordinates,
     ``LogRank.RealMenu.boolean_det_ge_one,
-    ``LogRank.splice_estimate])]
+    ``LogRank.splice_estimate]),
+  (``LogRank.claim_iff_local_basis, [
+    ``LogRank.SparseBasisApprox.drop,
+    ``LogRank.few_bad_columns,
+    ``LogRank.rank_round_table,
+    ``LogRank.Sparse.rank_on_basis,
+    ``LogRank.Stable.no_local_basis]),
+  (``LogRank.claim_iff_sparse_edits, [
+    ``LogRank.Sparse.PolyEdits.claim,
+    ``LogRank.Sparse.stable_no_witness,
+    ``LogRank.sparse_edit_drop,
+    ``LogRank.Sparse.bucket_rank]),
+  (``LogRank.claim_iff_linear_approx, [
+    ``LogRank.Stable.linear_barrier,
+    ``LogRank.trim_budget,
+    ``LogRank.squared_det_bound,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.claim_iff_tube, [
+    ``LogRank.Stable.no_tube,
+    ``LogRank.EuclideanFit.extract,
+    ``LogRank.tube_partition_general,
+    ``LogRank.small_tube_rank,
+    ``LogRank.squared_det_bound_small,
+    ``LogRank.Energy.basis_rank]),
+  (``LogRank.EuclideanFit.menu, [
+    ``LogRank.realMenu_zero_iff,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover,
+    ``LogRank.EuclideanFit.extracts,
+    ``LogRank.Tube.rank_glue]),
+  (``LogRank.energy_basis, [
+    ``LogRank.Energy.greedy,
+    ``LogRank.Energy.step]),
+  (``LogRank.Sparse.Edits.direction, [
+    ``LogRank.Sparse.edit_inside]),
+  (``LogRank.sparse_rank_block, [
+    ``LogRank.Sparse.basis,
+    ``LogRank.Sparse.bucket_rank]),
+  (``LogRank.Stable.no_local_basis, [
+    ``LogRank.Stable.no_dense_shrink]),
+  (``LogRank.SparseBasisApprox.drop, [
+    ``LogRank.rank_round_of_det])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
