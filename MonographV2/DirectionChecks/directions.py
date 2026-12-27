@@ -44,6 +44,9 @@ def inputs():
         text = b.decode("utf8")
         require(not re.search(r"(?m)^\s*(?:axiom|sorry|admit|unsafe)\b|\b(?:native_decide|sorryAx)\b",
                               text), n + " unsupported proof")
+        if n.partition(".")[0] in {"S193", "NW193T", "CF234", "CF236", "CF249", "CF275",
+                                    "NW226", "NW238", "NW252"}:
+            flags[n] = [*flags[n], "-DElab.async=false", "-M11264"]
         src[n] = b
         graph[n] = []
         for dep in dict.fromkeys(ch.IMPORT.findall(text)):
@@ -72,7 +75,7 @@ def main():
     p.add_argument("--bin", type=Path)
     p.add_argument("--packages", type=Path)
     p.add_argument("--jobs", type=int, choices=[1, 2], default=1)
-    p.add_argument("--foundation", action="store_true")
+    p.add_argument("--part", choices=["core", "axis", "finite", "wide", "joint"], default="joint")
     args = p.parse_args()
     plan, pins, source, graph, libs, flags = inputs()
     if args.imports:
@@ -80,15 +83,28 @@ def main():
             if name.startswith("Mathlib."):
                 print(name)
         return
-    if args.foundation:
-        group = {}
-        for n in TopologicalSorter(graph).static_order():
-            if n.startswith(("NW252.", "NW238.", "NW226.", "CF234.", "CF236.", "CF249.", "CF275.")):
-                continue
-            if all(m in group for m in graph[n]):
-                group[n] = graph[n]
-        graph = group
-        source = {n: source[n] for n in graph}
+    finite = {"CF234", "CF236", "CF249", "CF275"}
+    wide = {"NW226", "NW238", "NW252"}
+    disabled = {"core": finite | wide, "axis": finite | wide, "finite": wide | {"S193"},
+                "wide": finite | {"S193"}, "joint": set()}
+    group = {}
+    for n in TopologicalSorter(graph).static_order():
+        if n.partition(".")[0] in disabled[args.part]:
+            continue
+        if args.part == "core" and n == "S193.Short3500Rz1P0Step0057":
+            continue
+        if all(m in group for m in graph[n]):
+            group[n] = graph[n]
+    if args.part in ("finite", "wide"):
+        family = finite if args.part == "finite" else wide
+        want = {n for n in group if n.partition(".")[0] in family}
+        for n in reversed(list(group)):
+            if n in want:
+                want.update(group[n])
+        group = {n: links for n, links in group.items() if n in want}
+    graph = group
+    source = {n: source[n] for n in graph}
+    require(graph and (args.part != "joint" or len(graph) == len(plan["modules"])), "stage coverage")
     print("Direction graph", len(graph), "imports", len(libs), flush=True)
     if not args.work:
         return
