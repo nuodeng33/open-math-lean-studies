@@ -131,27 +131,27 @@ def emit_source(argv,A):
   for j in range(8):
    k=3+j;q=mkraw(RR[k])[0]
    L.append(f'''theorem qDV{j}_eval {{K:Type*}} [CommRing K] (x:ℕ→K):
-     (∑ k:Fin 5,qDVVal x {j} k*octDirection x k.val)=evalSPoly 11 x {pairs(q)}:=by
-   norm_num [qDVVal,qDVData,{','.join(f'qDV{j}_{k}'for k in range(5))},
-     outerValue,evalRadixTree,evalRadixFlat,shiftList,qDirectInner,qDirectOuter,
-     octDirection,evalSPoly,evalMKey,Fin.sum_univ_succ,Fin.prod_univ_succ]
-   ring''')
+    (∑ k:Fin 5,qDVVal x {j} k*octDirection x k.val)=evalSPoly 11 x {pairs(q)}:=by
+  norm_num [qDVVal,qDVData,{','.join(f'qDV{j}_{k}'for k in range(5))},
+    outerValue,evalRadixTree,evalRadixFlat,shiftList,qDirectInner,qDirectOuter,
+    octDirection,evalSPoly,evalMKey,Fin.sum_univ_succ,Fin.prod_univ_succ]
+  ring''')
   for i in range(10):
    L.append(f'''theorem qDG{i}_eval {{K:Type*}} [CommRing K] (x:ℕ→K):
-     qDGVal x {i}=baseGB{i+1} (x 2) (x 3) (x 4) (x 5) (x 6) (x 8):=by
-   norm_num [qDGVal,qDGData,qDG{i},outerValue,evalRadixTree,evalRadixFlat,shiftList,
-     qDirectInner,qDirectOuter,baseGB{i+1},Fin.prod_univ_succ]
-   ring''')
+    qDGVal x {i}=baseGB{i+1} (x 2) (x 3) (x 4) (x 5) (x 6) (x 8):=by
+  norm_num [qDGVal,qDGData,qDG{i},outerValue,evalRadixTree,evalRadixFlat,shiftList,
+    qDirectInner,qDirectOuter,baseGB{i+1},Fin.prod_univ_succ]
+  ring''')
   for i in range(3):
    q=mkraw(RR[i])[0]
    L.append(f'''theorem qDB{i}_zero {{K:Type*}} [CommRing K] (x:ℕ→K)
-     (h:∀ raw∈qDirectOrig,evalSPoly 11 x (unpackSPoly 512 raw)=0):
-     baseRow{i+1} (x 2) (x 3) (x 4) (x 5) (x 6) (x 8)=0:=by
-   have hq:=h (qDirectOrig[{i}]!) (by decide +kernel)
-   rw [show unpackSPoly 512 (qDirectOrig[{i}]!)={pairs(q)} by decide +kernel] at hq
-   unfold baseRow{i+1}
-   norm_num [evalSPoly,evalMKey] at hq
-   linear_combination hq''')
+    (h:∀ raw∈qDirectOrig,evalSPoly 11 x (unpackSPoly 512 raw)=0):
+    baseRow{i+1} (x 2) (x 3) (x 4) (x 5) (x 6) (x 8)=0:=by
+  have hq:=h (qDirectOrig[{i}]!) (by decide +kernel)
+  rw [show unpackSPoly 512 (qDirectOrig[{i}]!)={pairs(q)} by decide +kernel] at hq
+  unfold baseRow{i+1}
+  norm_num [evalSPoly,evalMKey] at hq
+  linear_combination hq''')
   L.append('''theorem qDV_zero {K:Type*} [CommRing K] (x:ℕ→K)
     (h:∀ raw∈qDirectOrig,evalSPoly 11 x (unpackSPoly 512 raw)=0):
     ∀ j:Fin 8,∑ k:Fin 5,qDVVal x j k*octDirection x k.val=0:=by
@@ -172,14 +172,14 @@ def emit_source(argv,A):
   fin_cases i''')
   for i in range(10):L.append(f'  · change qDGVal x {i}=0\n    exact (qDG{i}_eval x).trans (hb {i})')
   L.append(f'''theorem qDNeg_eval {{K:Type*}} [CommRing K] (hp:(10007:K)=0) (x:ℕ→K):
-     outerValue 5 {D} (qDirectInner x) (qDirectOuter x) qDNeg = -1:=by
-   norm_num [qDNeg,outerValue,evalRadixTree,evalRadixFlat,shiftList,Fin.prod_univ_succ]
-   linear_combination hp
- theorem qDOne_eval {{K:Type*}} [CommRing K] (x:ℕ→K):
-     outerValue 5 {D} (qDirectInner x) (qDirectOuter x) qDOne = 1:=by
-   norm_num [qDOne,outerValue,evalRadixTree,evalRadixFlat,shiftList,Fin.prod_univ_succ]
- #print axioms qDV_zero
- #print axioms qDG_zero''')
+    outerValue 5 {D} (qDirectInner x) (qDirectOuter x) qDNeg = -1:=by
+  norm_num [qDNeg,outerValue,evalRadixTree,evalRadixFlat,shiftList,Fin.prod_univ_succ]
+  linear_combination hp
+theorem qDOne_eval {{K:Type*}} [CommRing K] (x:ℕ→K):
+    outerValue 5 {D} (qDirectInner x) (qDirectOuter x) qDOne = 1:=by
+  norm_num [qDOne,outerValue,evalRadixTree,evalRadixFlat,shiftList,Fin.prod_univ_succ]
+#print axioms qDV_zero
+#print axioms qDG_zero''')
   emit(L);return
  if args.part=='final':
   L=header([f'{prefix}T{t}Final'for t in range(5)])
@@ -211,12 +211,12 @@ def emit_source(argv,A):
   L=header([f'{cmod(j)}Consume'for j in range(5)])
   L.append(f'def {npre}BVal {{K:Type*}} [CommSemiring K] (x:ℕ→K):Fin 5→Fin 10→K:=!['+','.join(f'{npre}B{j}Val x'for j in range(5))+']')
   L.append(f'''theorem {npre}_zero {{K:Type*}} [CommRing K] (hp:(10007:K)=0) (x:ℕ→K)
-     (h:∀ raw∈qDirectOrig,evalSPoly 11 x (unpackSPoly 512 raw)=0):
-     octDirection x {t}=0:=by
-   apply direction_zero_of_columns (qDVVal x) (qDGVal x) (fun i=>octDirection x i.val)
-     ({npre}WVal x) ({npre}BVal x) {t} (qDV_zero x h) (qDG_zero hp x h)
-   intro i
-   fin_cases i''')
+    (h:∀ raw∈qDirectOrig,evalSPoly 11 x (unpackSPoly 512 raw)=0):
+    octDirection x {t}=0:=by
+  apply direction_zero_of_columns (qDVVal x) (qDGVal x) (fun i=>octDirection x i.val)
+    ({npre}WVal x) ({npre}BVal x) {t} (qDV_zero x h) (qDG_zero hp x h)
+  intro i
+  fin_cases i''')
   for j in range(5):L.append(f'  · exact {npre}C{j}_relation hp x')
   L.append(f'#print axioms {npre}_zero');emit(L);return
  def stats(k):
@@ -240,9 +240,9 @@ def emit_source(argv,A):
  def checkDecl(e):
   assert 0<=e<=d;v=P[e]
   return f'''theorem {npre}C{k}E{e}_check:
-     checkProductListModZero (2^{v['bits']}) 10007 5 {D} {v['k']} {v['M']}
-       (outerProductsAt {e} {pairname(k)})=true:=by decide +kernel
- #print axioms {npre}C{k}E{e}_check'''
+    checkProductListModZero (2^{v['bits']}) 10007 5 {D} {v['k']} {v['M']}
+      (outerProductsAt {e} {pairname(k)})=true:=by decide +kernel
+#print axioms {npre}C{k}E{e}_check'''
  def groupMod(es):
   assert es and es==sorted(set(es))
   return f'{cmod(k)}E{es[0]}' if len(es)==1 else f'{cmod(k)}G'+('_'.join(map(str,es)))
@@ -259,17 +259,17 @@ def emit_source(argv,A):
  for nm,arr in [('B',['2^'+str(q['bits'])for q in P]),('K',[str(q['k'])for q in P]),('M',[str(q['M'])for q in P])]:
   L.append(f'def {npre}C{k}{nm}:Fin {d+1}→ℕ:=!['+','.join(arr)+']')
  L.append(f'''theorem {npre}C{k}_checks:
-     ∀ j:Fin {d+1},checkProductListModZero ({npre}C{k}B j) 10007 5 {D}
-       ({npre}C{k}K j) ({npre}C{k}M j) (outerProductsAt j.val {pairname(k)})=true:=by
-   intro j
-   fin_cases j''')
+    ∀ j:Fin {d+1},checkProductListModZero ({npre}C{k}B j) 10007 5 {D}
+      ({npre}C{k}K j) ({npre}C{k}M j) (outerProductsAt j.val {pairname(k)})=true:=by
+  intro j
+  fin_cases j''')
  for e in range(d+1):L.append(f'  · exact {npre}C{k}E{e}_check')
  L.append(f'''theorem {npre}C{k}_relation {{K:Type*}} [CommRing K] (hp:(10007:K)=0) (x:ℕ→K):
-     (∑ j:Fin 8,{npre}WVal x j*qDVVal x j {k})+
-       (∑ i:Fin 10,{npre}B{k}Val x i*qDGVal x i)={1 if k==t else 0}:=by
-   have h:=outerProducts_value_zero hp 5 {D} (qDirectInner x) (qDirectOuter x) {pairname(k)} {d}
-     {npre}C{k}B {npre}C{k}K {npre}C{k}M {npre}C{k}_bound {npre}C{k}_checks
-   simp only [{pairname(k)},outerProductsValue] at h''')
+    (∑ j:Fin 8,{npre}WVal x j*qDVVal x j {k})+
+      (∑ i:Fin 10,{npre}B{k}Val x i*qDGVal x i)={1 if k==t else 0}:=by
+  have h:=outerProducts_value_zero hp 5 {D} (qDirectInner x) (qDirectOuter x) {pairname(k)} {d}
+    {npre}C{k}B {npre}C{k}K {npre}C{k}M {npre}C{k}_bound {npre}C{k}_checks
+  simp only [{pairname(k)},outerProductsValue] at h''')
  if k==t:L.append('  rw [qDNeg_eval hp x,qDOne_eval x,neg_one_mul] at h')
  L.append(f'  norm_num [{npre}WVal,{npre}WData,qDVVal,qDVData,{npre}B{k}Val,{npre}B{k}Data,qDGVal,qDGData,Fin.sum_univ_succ]\n  linear_combination h')
  L.append(f'#print axioms {npre}C{k}_relation')
