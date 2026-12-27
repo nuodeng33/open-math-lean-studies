@@ -122,6 +122,13 @@ open Lean
 #print axioms LogRank.Stable.projected_expansion
 #print axioms LogRank.Expanding.mixed
 #print axioms LogRank.not_claim_iff_joint
+#print axioms LogRank.Paired.budget_cut
+#print axioms LogRank.Paired.square_cut
+#print axioms LogRank.Paired.small_loss
+#print axioms LogRank.Paired.flag_bound
+#print axioms LogRank.Paired.light_of_outside
+#print axioms LogRank.Paired.strip_bound
+#print axioms LogRank.Paired.band
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -587,7 +594,30 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Exceptional.Locked.outside,
     ``LogRank.claim_iff_product_choice,
     ``LogRank.ProductGrowth.maximal_pencil,
-    ``LogRank.claim_iff_real_menu])]
+    ``LogRank.claim_iff_real_menu]),
+  (``LogRank.Paired.budget_cut, [
+    ``LogRank.Paired.crossing_bound,
+    ``LogRank.Paired.rank_mod]),
+  (``LogRank.Paired.square_cut, [
+    ``LogRank.Paired.paired_slots,
+    ``LogRank.Paired.upper_card]),
+  (``LogRank.Paired.small_loss, [
+    ``LogRank.Paired.square_cut]),
+  (``LogRank.Paired.flag_bound, [
+    ``LogRank.Paired.flag_pieces,
+    ``LogRank.Paired.paired_slots,
+    ``LogRank.Paired.residual_square]),
+  (``LogRank.Paired.light_of_outside, [
+    ``LogRank.Paired.includes_old,
+    ``LogRank.Paired.flag_cost,
+    ``LogRank.Paired.flag_bound]),
+  (``LogRank.Paired.strip_bound, [
+    ``LogRank.Paired.charged_bound,
+    ``LogRank.Paired.light_on_strip,
+    ``LogRank.Paired.light_of_outside]),
+  (``LogRank.Paired.band, [
+    ``LogRank.Paired.full_bound,
+    ``LogRank.Paired.lower])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

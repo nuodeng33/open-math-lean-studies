@@ -216,6 +216,36 @@ Each factor is freely chosen and repetitions are allowed. The last multiplicatio
 
 This places joint restrictions on a hypothetical counterexample. It does not determine whether such tables exist at unbounded scales.
 
+## Coupled quadratic bounds
+
+Let $V$ and $W$ be the column and row spaces of the same $0/1$ matrix $M$, both of dimension $r$. For $P\le V$ define
+$$
+ C(P)=M^\top(P^\perp)\subseteq W,\qquad
+ \Delta(A,B)=\dim(A+B)-\dim A .
+$$
+All products of function spaces below are spans of pointwise products. [DualCut.lean](Lean/LogRank/DualCut.lean) proves $\dim C(P)=r-\dim P$. With $c(V,P)=\Delta(P+P^2,VP)$ it gives
+$$
+ c(V,P)+c(W,C(P))\le\dim P\,\dim C(P).
+$$
+In a split $M=A+B$ adapted to $P$, the identity $2AB=(A-A^2)+(B-B^2)$ makes the two changes compete for the same mixed pairs. [PairedRank.lean](Lean/LogRank/PairedRank.lean) proves the requisite quotient rank estimate with independent error spaces on the two sides. [SquareCut.lean](Lean/LogRank/SquareCut.lean) counts the pure pairs with multiplicities as well.
+
+The [nested bound](Lean/LogRank/FlagBound.lean) holds for any disjoint $P,U\le V$ of dimensions $p,k$ and **any** $L\supseteq V+VP$. It states
+$$
+ \Delta(L,VU)+\dim C(P)^2-\dim C(P+U)^2
+ \le (r-p)k-\binom{k}{2},
+$$
+where $\dim C(P)^2$ denotes the dimension of the square space. The proof removes the contribution of $P$ before squaring the remaining matrix. Its square has columns in $L$, allowing the remaining pure and mixed pairs to be counted directly. Two separate upper bounds on initial segments would not justify the subtraction. Along a nested sequence with minimal $L$, the left sides telescope. Taking the entire space in one step gives $2(\dim V^2+\dim W^2)\le r(r+3)$. The [joint lower bounds](Lean/LogRank/LocalSlots.lean) at $h\ge2$ give $\min(\dim V^2,\dim W^2)>hr$. Both estimates are compatible when $r$ is large compared with $h$.
+
+Here is a test for those same joint obstructions, on either side and on **every** strip of relative size at least $2^{-h}$ retaining the original rank. Recompute $M,V,W,C$ on the strip, and fix an encoded control space $S$ at budget $h$ containing the constants. For each $w\in V$, allow a separate choice of $P\le V\cap S$. Collect all $w$ for which some such $P$ satisfies
+$$
+ h\big(\dim P +\dim C(P)^2-\dim C(P+\mathbb Rw)^2\big)\ge r .
+$$
+[strip_bound](Lean/LogRank/LocalSlots.lean) proves that the span of the entire collection has dimension strictly below $r/h$. The [higher-dimensional statement](Lean/LogRank/LightFlags.lean) puts a single exceptional space before the choices of $U$ and $P$. For any nonzero encoded $U\le V$ disjoint from that space,
+$$
+ h\left(pk+\binom{k}{2}+\dim C(P)^2-\dim C(P+U)^2\right)< rk .
+$$
+The proof uses the Outside lower bound on new products after the controls in $S$ have been allowed for free. These tests give additional restrictions on a hypothetical obstruction. The estimates do not establish that a violating direction must exist.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.
