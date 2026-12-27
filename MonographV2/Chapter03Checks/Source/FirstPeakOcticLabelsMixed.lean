@@ -23,7 +23,7 @@ theorem see_mixed (infield : ∀ i, Sees A φ (v i) (y i))
   have j : A.valuation (8:K)≤1 := (A.valuation_le_one_iff _).mpr (ofNat_mem A 8)
   have e : residue A (960*z+8*r-7*s*t)=0 := by
     rw [residue_eq_zero_iff,A.valuation_lt_one_iff]
-    change A.valuation (A.subtype _)<1
+    change A.valuation (A.subtype (960*z+8*r-7*s*t))<1
     simp only [map_sub,map_add,map_mul,map_ofNat,er,es,et,show A.subtype z=a*b from rfl]
     rw [show 960*(a*b)+8*v 27-7*v 29*v 30=8*(120*a*b+m27 v) by unfold m27;ring,map_mul]
     exact (mul_le_of_le_one_left zero_le j).trans_lt sm

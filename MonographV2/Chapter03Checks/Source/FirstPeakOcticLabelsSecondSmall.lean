@@ -38,11 +38,11 @@ def tail (v : Fin 31 → R) (L z x : R) :=
 
 theorem leading_map (φ : R →+* F) (v : Fin 31 → R) (L z x : R) :
     φ (leading v L z x)=leading (φ ∘ v) (φ L) (φ z) (φ x) := by
-  simp [leading]
+  simp [leading,map_ofNat]
 
 theorem tail_map (φ : R →+* F) (v : Fin 31 → R) (L z x : R) :
     φ (tail v L z x)=tail (φ ∘ v) (φ L) (φ z) (φ x) := by
-  simp [tail]
+  simp [tail,map_ofNat]
 
 variable {K E : Type} [Field K] [CharZero K] [Field E] [CharZero E]
     {A : ValuationSubring K} {φ : E →+* ResidueField A}
@@ -58,6 +58,7 @@ theorem tail_read (v : Fin 31 → K) (L a b μ : K) :
   unfold tail secondPsi m27
   ring
 
+omit [CharZero K] in
 theorem survives (h : Context A φ y v L a b) (u : E) :
     leading y 0 (-(m27 y)/120) u≠0 := by
   intro e

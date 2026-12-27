@@ -38,11 +38,11 @@ def tail (v : Fin 31 → R) (L z x t : R) :=
 
 theorem leading_map (φ : R →+* F) (v : Fin 31 → R) (L z x t : R) :
     φ (leading v L z x t)=leading (φ ∘ v) (φ L) (φ z) (φ x) (φ t) := by
-  simp [leading]
+  simp [leading,map_ofNat]
 
 theorem tail_map (φ : R →+* F) (v : Fin 31 → R) (L z x t : R) :
     φ (tail v L z x t)=tail (φ ∘ v) (φ L) (φ z) (φ x) (φ t) := by
-  simp [tail]
+  simp [tail,map_ofNat]
 
 variable {K E : Type} [Field K] [CharZero K] [Field E] [CharZero E]
     {A : ValuationSubring K} {φ : E →+* ResidueField A}
@@ -60,6 +60,7 @@ theorem tail_read (v : Fin 31 → K) (L a b μ : K) (na : a≠0) :
   field_simp
   ring
 
+omit [CharZero K] in
 theorem survives (h : Context A φ y v L a b) :
     leading y 0 (-(m27 y)/120) 0 0≠0 := by
   intro e
@@ -132,11 +133,11 @@ def tail (v : Fin 31 → R) (L z x t : R) :=
 
 theorem leading_map (φ : R →+* F) (v : Fin 31 → R) (L z x t : R) :
     φ (leading v L z x t)=leading (φ ∘ v) (φ L) (φ z) (φ x) (φ t) := by
-  simp [leading]
+  simp [leading,map_ofNat]
 
 theorem tail_map (φ : R →+* F) (v : Fin 31 → R) (L z x t : R) :
     φ (tail v L z x t)=tail (φ ∘ v) (φ L) (φ z) (φ x) (φ t) := by
-  simp [tail]
+  simp [tail,map_ofNat]
 
 variable {K E : Type} [Field K] [CharZero K] [Field E] [CharZero E]
     {A : ValuationSubring K} {φ : E →+* ResidueField A}
@@ -154,6 +155,7 @@ theorem tail_read (v : Fin 31 → K) (L a b μ : K) (na : a≠0) (nl : L≠0) :
   field_simp
   ring
 
+omit [CharZero K] in
 theorem survives (h : Context A φ y v L a b) :
     leading y 0 (-(m27 y)/120) 0 0≠0 := by
   intro e
