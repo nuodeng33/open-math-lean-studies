@@ -187,6 +187,11 @@ open Lean
 #print axioms LogRank.BinaryGrowth.gram_bits
 #print axioms LogRank.BinaryGrowth.correction
 #print axioms LogRank.BinaryGrowth.inertia_bits
+#print axioms LogRank.Weighted.lower
+#print axioms LogRank.Weighted.bound
+#print axioms LogRank.Weighted.protocol
+#print axioms LogRank.Weighted.rectangular
+#print axioms LogRank.Weighted.inertia
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -920,7 +925,31 @@ private def expected : List (Name × List Name) := [
     ``LogRank.BinaryGrowth.correction,
     ``LogRank.BinaryGrowth.gram_count,
     ``LogRank.BinaryGrowth.point_bound,
-    ``LogRank.computes_row_count])]
+    ``LogRank.computes_row_count]),
+  (``LogRank.Weighted.lower, [
+    ``LogRank.Weighted.combine,
+    ``LogRank.BinaryGrowth.cost_cut,
+    ``LogRank.Weighted.le_split]),
+  (``LogRank.Weighted.bound, [
+    ``LogRank.Weighted.linear,
+    ``LogRank.Weighted.reduce,
+    ``LogRank.BinaryGrowth.new_line]),
+  (``LogRank.Weighted.protocol, [
+    ``LogRank.Weighted.profiles,
+    ``LogRank.Weighted.lower,
+    ``LogRank.Weighted.bound,
+    ``LogRank.Weighted.mixed_powers,
+    ``LogRank.Weighted.tuning,
+    ``LogRank.Weighted.pay,
+    ``LogRank.computes_row_count]),
+  (``LogRank.Weighted.rectangular, [
+    ``LogRank.Weighted.corrected,
+    ``LogRank.Weighted.square_space,
+    ``LogRank.Weighted.protocol]),
+  (``LogRank.Weighted.inertia, [
+    ``LogRank.BinaryGrowth.correction,
+    ``LogRank.Weighted.defect_gram,
+    ``LogRank.Weighted.with_correction])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

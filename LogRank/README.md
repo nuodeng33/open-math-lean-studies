@@ -423,6 +423,21 @@ Here is the counting argument. For a space $U$ containing the constants and sepa
 
 For the spectral application the [smaller spectral part](Lean/LogRank/SpectralCorrection.lean) yields a rank-at-most-$m$ correction $L$ for which $G-L$ or $L-G$ is a Gram matrix. Take $P$ to be the column space of $L$ and $U=1+V+P$. The [column space of the entrywise square](Lean/LogRank/GramSquare.lean) of a real Gram matrix is the full square of its column space. The identity $G\circ G=G$ then yields [the required inclusion](Lean/LogRank/GramGenerate.lean). The same proof applies to any stated Gram correction. No novelty claim for the individual estimates is intended.
 
+## Rectangular correction with a quadratic defect
+
+Let $G$ now be any rectangular Boolean table of rank $r$. For **any** real matrix $L$ of the same shape put $m=\operatorname{rank}L$, $A=G-L$ and
+$$
+ d=\dim((\operatorname{col} A)^2)-\operatorname{rank}(A\circ A).
+$$
+The first square denotes a product space. The second term counts actual independent columns of an entrywise square. It cannot exceed the first. For every integer $b\ge1$, [rectangular](Lean/LogRank/CorrectionCost.lean) gives
+$$
+ D(G)\le m+3+\left\lfloor\frac{m+d+2}{b}\right\rfloor
+             +2b\,\ell(1+r+m).
+$$
+Thus the leading term can be $m$ with an additional cost of order $\sqrt{(m+d+2)\ell(1+r+m)}+\ell(1+r+m)$ by choosing $b$ near the positive square-root optimum or using one. For symmetric $G$, [inertia](Lean/LogRank/CorrectionCost.lean) uses the smaller strict inertia index as $m$ and sets $d=0$. This gives the polylogarithmic target for that case when $m$ is polylogarithmic. The estimate need not be small in general.
+
+The [real correction](Lean/LogRank/RealCorrection.lean) gives $V^2\subseteq(1+P)V+E$ with $V$ spanned by the constants and the columns of $G,L$, $P=\operatorname{col}L$, and $\dim E=d$. At the parameter $z$ satisfying $(1+z)^{2b}=2$, each linear generator contributes a factor $(1-z)^{-1}$ to the weighted sum. [QuadraticSeries.lean](Lean/LogRank/QuadraticSeries.lean) charges the remainder directions at $(1-z^2)^{-1}$. The [variable split](Lean/LogRank/VariableCardinality.lean) and [rate estimates](Lean/LogRank/BinaryRates.lean) give the stated integer count without taking limits.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.
