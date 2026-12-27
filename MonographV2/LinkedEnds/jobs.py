@@ -390,6 +390,17 @@ def dependencies(p, rec, rows, m):
     return result
 
 
+def inspection_print(line, lines, name):
+    """Read a single Lean print, including indented continuations of its axiom list."""
+    if line.startswith("'"+name+"' depends on axioms: ["):
+        while line.endswith((",", "[")):
+            part = next(lines, "")
+            require(re.fullmatch(r" +[A-Za-z.]+(?:, +[A-Za-z.]+)*(?:,|\])", part),
+                    "invalid axiom continuation "+name)
+            line += part
+    return printed(line, name)
+
+
 def check_inspection(p, log, strict):
     """Enforce one named declaration record and one independent print per constant."""
     clean(log)
@@ -417,7 +428,7 @@ def check_inspection(p, log, strict):
             result = results[current]
             result[1] += 1
             result[2] += int(item["theorem"])
-            ax = printed(next(lines, ""), n)
+            ax = inspection_print(next(lines, ""), lines, n)
             require(ax == sorted(axs), "declaration axiom mismatch "+n)
             if n in strict:
                 require(n in p["printed"][current] and item["theorem"] and strict[n] == ax,
@@ -426,7 +437,7 @@ def check_inspection(p, log, strict):
             require(current == p["order"][-1] and p["target"] in seen, "unexpected dependency")
             uses.append(line)
         else:
-            require(printed(line, p["target"]) == strict[p["target"]], "endpoint print")
+            require(inspection_print(line, lines, p["target"]) == strict[p["target"]], "endpoint print")
             final = True
     require(final and set(modules) == set(p["order"]) and set(strict) <= seen, "missing audit or claim")
     require(uses == ["USES "+p["target"]+" "+g for g in p["needed"]], "membership proof linkage")

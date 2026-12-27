@@ -115,6 +115,22 @@ class Inputs(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     j.check_logs(self.inputs, broken)
 
+    def test_wrapped_inspection(self):
+        source = self.logs["Inspect.log"]["text"]
+        def validate(text):
+            return j.check_logs(self.inputs, dict(self.logs, **{"Inspect.log": fake(text)}))
+        wrapped = source.replace("[propext, Quot.sound]", "[propext,\n Quot.sound]")
+        self.assertNotEqual(wrapped, source)
+        self.assertEqual(validate(wrapped), validate(source))
+        for bad in ["", "Quot.sound]", "  untrusted]", " Quot.sound,\n propext]",
+                    " Quot.sound] extra", " MODULE Intruder 0", "  ]", " Quot.sound\n]"]:
+            with self.subTest(line=bad), self.assertRaises(ValueError):
+                validate(wrapped.replace(" Quot.sound]", bad, 1))
+        sample = iter([" Classical.choice,", " Quot.sound]", "NEXT"])
+        self.assertEqual(j.inspection_print("'t' depends on axioms: [propext,", sample, "t"),
+                         sorted(j.ALLOWED))
+        self.assertEqual(next(sample), "NEXT")
+
     def test_transfer(self):
         raw = (registry/"Evidence/177.b64").read_bytes().strip()
         with tempfile.TemporaryDirectory(dir=scratch) as td:
