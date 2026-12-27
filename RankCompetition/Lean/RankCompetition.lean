@@ -102,6 +102,13 @@ import RankCompetition.NR01.CapVector
 import RankCompetition.NR01.CapAccumulate
 import RankCompetition.NR01.GaleTenListed
 import RankCompetition.NR01.TransferTenMarked
+import RankCompetition.NR01.CapSmallGroup000
+import RankCompetition.NR01.TransferTenSpan000
+import RankCompetition.NR01.CapRemaining
+import RankCompetition.NR01.GaleSweepBlock000
+import RankCompetition.NR01.GaleSweepBlock120
+import RankCompetition.NR01.GaleSweepBlock132
+import RankCompetition.NR01.GaleSweepBlock144
 
 /-!
 Research results for the two problem statements. The exact target

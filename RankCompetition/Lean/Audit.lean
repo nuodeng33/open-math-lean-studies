@@ -301,6 +301,15 @@ open Lean
 #print axioms RankCompetition.NR01.Odd.Ten.Forty.valid_triple
 #print axioms RankCompetition.NR01.Odd.Ten.Verify.Covered.join
 #print axioms RankCompetition.NR01.Odd.Ten.Verify.from_bits
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.gone000
+#print axioms RankCompetition.NR01.Odd.Ten.Fast.Span000.checked
+#print axioms RankCompetition.NR01.Odd.Ten.candidates_of_certified
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.remain39
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.remain40
+#print axioms RankCompetition.NR01.Gale.Sweep.interval000
+#print axioms RankCompetition.NR01.Gale.Sweep.interval120
+#print axioms RankCompetition.NR01.Gale.Sweep.interval132
+#print axioms RankCompetition.NR01.Gale.Sweep.interval144
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -1601,7 +1610,120 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Odd.Ten.Verify.see_iff]),
   (``RankCompetition.NR01.Odd.Ten.Verify.Gone.of_checks, [
     ``RankCompetition.NR01.Odd.Ten.Verify.from39,
-    ``RankCompetition.NR01.Odd.Ten.Verify.from40])]
+    ``RankCompetition.NR01.Odd.Ten.Verify.from40]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.gone000, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.Gone.of_checks,
+    ``RankCompetition.NR01.Odd.Ten.Verify.from39,
+    ``RankCompetition.NR01.Odd.Ten.Verify.from40,
+    ``RankCompetition.NR01.Odd.Ten.Verify.check000_39,
+    ``RankCompetition.NR01.Odd.Ten.Verify.check000_40,
+    ``RankCompetition.NR01.Odd.Ten.Verify.check001_39,
+    ``RankCompetition.NR01.Odd.Ten.Verify.check001_40,
+    ``RankCompetition.NR01.Odd.Ten.Verify.check002_39,
+    ``RankCompetition.NR01.Odd.Ten.Verify.check002_40,
+    ``RankCompetition.NR01.Odd.Ten.Verify.check003_39,
+    ``RankCompetition.NR01.Odd.Ten.Verify.check003_40,
+    ``RankCompetition.NR01.Odd.Ten.Verify.check004_39,
+    ``RankCompetition.NR01.Odd.Ten.Verify.check004_40,
+    ``RankCompetition.NR01.Odd.Ten.Verify.check005_39,
+    ``RankCompetition.NR01.Odd.Ten.Verify.check005_40,
+    ``RankCompetition.NR01.Odd.Ten.Verify.check006_39,
+    ``RankCompetition.NR01.Odd.Ten.Verify.check006_40,
+    ``RankCompetition.NR01.Odd.Ten.Verify.check007_39,
+    ``RankCompetition.NR01.Odd.Ten.Verify.check007_40,
+    ``RankCompetition.NR01.Odd.Ten.Verify.check008_39,
+    ``RankCompetition.NR01.Odd.Ten.Verify.check008_40,
+    ``RankCompetition.NR01.Odd.Ten.Verify.check009_39,
+    ``RankCompetition.NR01.Odd.Ten.Verify.check009_40]),
+  (``RankCompetition.NR01.Odd.Ten.Fast.Span000.checked, [
+    ``RankCompetition.NR01.Odd.Ten.Fast.Support000.checked,
+    ``RankCompetition.NR01.Odd.Ten.Fast.Support001.checked,
+    ``RankCompetition.NR01.Odd.Ten.Fast.Support002.checked,
+    ``RankCompetition.NR01.Odd.Ten.Fast.Support003.checked,
+    ``RankCompetition.NR01.Odd.Ten.Fast.Support004.checked,
+    ``RankCompetition.NR01.Odd.Ten.Fast.Support005.checked,
+    ``RankCompetition.NR01.Odd.Ten.Fast.Support006.checked,
+    ``RankCompetition.NR01.Odd.Ten.Fast.Support007.checked,
+    ``RankCompetition.NR01.Odd.Ten.Fast.Support008.checked,
+    ``RankCompetition.NR01.Odd.Ten.Fast.Support009.checked]),
+  (``RankCompetition.NR01.Odd.Ten.candidates_of_certified, [
+    ``RankCompetition.NR01.Odd.Ten.Fast.certified_cap,
+    ``RankCompetition.NR01.Odd.Ten.Fast.Verified.reach,
+    ``RankCompetition.NR01.Odd.Ten.Fast.Verified.peeling,
+    ``RankCompetition.NR01.Odd.Ten.Peel.canonical,
+    ``RankCompetition.NR01.Odd.Ten.Fast.send_mem,
+    ``RankCompetition.NR01.Odd.Ten.Fast.compress_iff,
+    ``RankCompetition.NR01.Odd.Ten.Fast.move_carries]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.remain39, [
+    ``RankCompetition.NR01.Odd.Ten.candidates_of_certified,
+    ``RankCompetition.NR01.Odd.Ten.Scene.rules39,
+    ``RankCompetition.NR01.Odd.Ten.large,
+    ``RankCompetition.NR01.Odd.Ten.Verify.frame]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.remain40, [
+    ``RankCompetition.NR01.Odd.Ten.candidates_of_certified,
+    ``RankCompetition.NR01.Odd.Ten.Scene.rules40,
+    ``RankCompetition.NR01.Odd.Ten.large,
+    ``RankCompetition.NR01.Odd.Ten.Verify.frame]),
+  (``RankCompetition.NR01.Gale.Sweep.interval000, [
+    ``RankCompetition.NR01.Gale.Sweep.single,
+    ``RankCompetition.NR01.Gale.Sweep.certified,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case000.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case001.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case002.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case003.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case004.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case005.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case006.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case007.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case008.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case009.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case010.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case011.closed]),
+  (``RankCompetition.NR01.Gale.Sweep.interval120, [
+    ``RankCompetition.NR01.Gale.Sweep.single,
+    ``RankCompetition.NR01.Gale.Sweep.certified,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case120.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case121.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case122.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case123.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case124.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case125.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case126.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case127.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case128.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case129.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case130.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case131.closed]),
+  (``RankCompetition.NR01.Gale.Sweep.interval132, [
+    ``RankCompetition.NR01.Gale.Sweep.single,
+    ``RankCompetition.NR01.Gale.Sweep.certified,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case132.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case133.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case134.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case135.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case136.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case137.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case138.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case139.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case140.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case141.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case142.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case143.closed]),
+  (``RankCompetition.NR01.Gale.Sweep.interval144, [
+    ``RankCompetition.NR01.Gale.Sweep.single,
+    ``RankCompetition.NR01.Gale.Sweep.certified,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case144.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case145.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case146.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case147.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case148.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case149.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case150.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case151.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case152.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case153.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case154.closed,
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case155.closed])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
