@@ -1,0 +1,95 @@
+name: Octic system 185
+on:
+  push:
+    branches:
+      - codex/mf25-monograph-4371
+    paths:
+      - '.github/workflows/octic-185.yml'
+      - 'MonographV2/Octic185/**'
+permissions:
+  contents: read
+concurrency:
+  group: octic-185-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  directions:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/codex/mf25-monograph-4371'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    env:
+      LEAN_NUM_THREADS: '1'
+      DRIVER: MonographV2/Octic185/replay.py
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            Monograph/ABC/ReviewB
+            StructureCompetition/Lean
+            MonographV2/Octic185
+            MonographV2/Chapter03/Lean/BReflection
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check the original input and install pinned arithmetic
+        run: |
+          python -B -X utf8 "$DRIVER" --check
+          echo "python-flint==0.9.0 --hash=sha256:376b88cacd30612479e839ffdba887599d3f9c8c0e214852bf80bb2b194e4d76" > "$RUNNER_TEMP/flint.txt"
+          python -m pip install --only-binary=:all: --require-hashes --no-deps -r "$RUNNER_TEMP/flint.txt"
+      - name: Install Lean 4.37.1 and check the library revision
+        run: |
+          curl --fail --show-error --silent --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd StructureCompetition/Lean
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.37.1"
+          lean --version
+          echo "LEAN_BIN=$(lean --print-prefix)/bin" >> "$GITHUB_ENV"
+          lake exe cache get Mathlib.Algebra.MvPolynomial.Basic Mathlib.Algebra.MvPolynomial.Eval \
+            Mathlib.Algebra.Polynomial.BigOperators Mathlib.Algebra.Polynomial.Degree.Lemmas \
+            Mathlib.Algebra.Polynomial.Eval.Defs Mathlib.Data.ZMod.Basic Mathlib.Data.Fin.VecNotation \
+            Mathlib.RingTheory.Ideal.Quotient.Operations Mathlib.Tactic.LinearCombination \
+            Mathlib.Tactic.FinCases Mathlib.Tactic.NormNum.Prime Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ runner.temp }}/Q185/cofactors
+            ${{ runner.temp }}/Q185checked
+          key: octic-185-v1-${{ hashFiles('MonographV2/Octic185/**/*.py', 'MonographV2/Octic185/**/*.lean', 'MonographV2/Octic185/Packages.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            octic-185-v1-${{ hashFiles('MonographV2/Octic185/**/*.py', 'MonographV2/Octic185/**/*.lean', 'MonographV2/Octic185/Packages.json') }}-
+      - name: Reconstruct the five directions and check all Lean proofs
+        id: runproof
+        run: |
+          args=()
+          if test -f "$RUNNER_TEMP/Q185checked/Identity.json"; then args+=(--resume); fi
+          timeout --kill-after=30s 301m python -B -u -X utf8 "$DRIVER" \
+            --work "$RUNNER_TEMP/Q185" --repo "$GITHUB_WORKSPACE" --bin "$LEAN_BIN" \
+            --packages "$PWD/StructureCompetition/Lean/.lake/packages" --jobs 2 \
+            --output "$RUNNER_TEMP/Q185checked" "${args[@]}"
+          record="$RUNNER_TEMP/Q185checked/Receipt.b64"
+          test -s "$record"
+          sha256sum "$record"
+          python -B -X utf8 "$DRIVER" --cofactors "$RUNNER_TEMP/Q185/cofactors" \
+            --verify "$record" --sha "$(sha256sum "$record" | cut -d' ' -f1)"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.runproof.outcome != 'skipped'
+        with:
+          name: octic185-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/Q185/cofactors/*.json
+            ${{ runner.temp }}/Q185/*.json
+            ${{ runner.temp }}/Q185/*.log
+            ${{ runner.temp }}/Q185/src/**/*.lean
+            ${{ runner.temp }}/Q185checked/Receipt.b64
+            ${{ runner.temp }}/Q185checked/Accepted.json
+            ${{ runner.temp }}/Q185checked/Attempts/*
+          if-no-files-found: warn
+          retention-days: 3
+      - uses: actions/cache/save@v4
+        if: failure() && steps.runproof.outcome == 'failure'
+        with:
+          path: |
+            ${{ runner.temp }}/Q185/cofactors
+            ${{ runner.temp }}/Q185checked
+          key: octic-185-v1-${{ hashFiles('MonographV2/Octic185/**/*.py', 'MonographV2/Octic185/**/*.lean', 'MonographV2/Octic185/Packages.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
