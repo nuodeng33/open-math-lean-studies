@@ -282,6 +282,18 @@ open Lean
 #print axioms LogRank.FourTree.logarithmic
 #print axioms LogRank.FourTree.power_bound
 #print axioms LogRank.FourTree.limit_example
+#print axioms LogRank.FourTree.graph_rank
+#print axioms LogRank.FourTree.pattern_upper
+#print axioms LogRank.FourTree.two_color_sample
+#print axioms LogRank.FourTree.ramsey_graph
+#print axioms LogRank.FourTree.ramsey_power
+#print axioms LogRank.FourTree.ramsey_example
+#print axioms LogRank.FourTree.near_index
+#print axioms LogRank.FourTree.Combines.defect
+#print axioms LogRank.FourTree.Combines.ranks
+#print axioms LogRank.FourTree.competition
+#print axioms LogRank.Queries.Via.upper
+#print axioms LogRank.Queries.separation
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -1557,7 +1569,86 @@ private def expected : List (Name × List Name) := [
     ``LogRank.FourTree.corners]),
   (``LogRank.FourTree.limit_example, [
     ``LogRank.FourTree.power_bound,
-    ``LogRank.FourTree.construct])]
+    ``LogRank.FourTree.construct]),
+  (``LogRank.FourTree.graph_rank, [
+    ``LogRank.FourTree.agree_rank,
+    ``LogRank.FourTree.directed_rank,
+    ``LogRank.Grid.meet_rank,
+    ``LogRank.FourTree.liftGate_eq]),
+  (``LogRank.FourTree.pattern_upper, [
+    ``LogRank.FourTree.vertex_bound,
+    ``LogRank.FourTree.vertex_step,
+    ``LogRank.FourTree.extend_pattern,
+    ``LogRank.FourTree.old_graph,
+    ``LogRank.FourTree.request_bound,
+    ``LogRank.FourTree.trade_twice,
+    ``LogRank.FourTree.spent_moment,
+    ``LogRank.FourTree.test_price,
+    ``LogRank.FourTree.contraction]),
+  (``LogRank.FourTree.two_color_sample, [
+    ``LogRank.FourTree.embedding_pattern,
+    ``LogRank.FourTree.pattern_upper,
+    ``LogRank.Grid.avg_reindex,
+    ``LogRank.FourTree.detect,
+    ``LogRank.FourTree.pattern_full,
+    ``LogRank.Grid.select_point]),
+  (``LogRank.FourTree.ramsey_graph, [
+    ``LogRank.FourTree.sample_graph,
+    ``LogRank.FourTree.graph_rank,
+    ``LogRank.FourTree.two_color_sample,
+    ``LogRank.FourTree.agree_price,
+    ``LogRank.FourTree.subset_price,
+    ``LogRank.FourTree.factorial_price,
+    ``LogRank.FourTree.halfSize_price]),
+  (``LogRank.FourTree.ramsey_power, [
+    ``LogRank.FourTree.ramsey_gap,
+    ``LogRank.FourTree.ramsey_graph,
+    ``LogRank.FourTree.factor_growth,
+    ``LogRank.FourTree.beats_polynomial,
+    ``LogRank.FourTree.pattern_upper,
+    ``LogRank.FourTree.corners]),
+  (``LogRank.FourTree.ramsey_example, [
+    ``LogRank.FourTree.ramsey_power,
+    ``LogRank.FourTree.two_color_sample]),
+  (``LogRank.FourTree.near_index, [
+    ``LogRank.FourTree.diagonal_cost,
+    ``LogRank.FourTree.diagonal_shortage,
+    ``LogRank.computes_min,
+    ``LogRank.Computes.covers,
+    ``LogRank.computes_direct]),
+  (``LogRank.FourTree.Combines.defect, [
+    ``LogRank.FourTree.Combines.count,
+    ``LogRank.FourTree.cell_index,
+    ``LogRank.Grid.same_class,
+    ``LogRank.MenuObservation.gap,
+    ``LogRank.no_cover_iff_gap,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.FourTree.Combines.ranks, [
+    ``LogRank.FourTree.Combines.messages,
+    ``LogRank.FourTree.Combines.count,
+    ``LogRank.SparsePhase.root]),
+  (``LogRank.FourTree.competition, [
+    ``LogRank.FourTree.ramsey_power,
+    ``LogRank.FourTree.near_index,
+    ``LogRank.FourTree.stable_menus,
+    ``LogRank.rect_adaptive,
+    ``LogRank.FourTree.Combines.defect,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Queries.Via.upper, [
+    ``LogRank.Queries.Via.simulate,
+    ``LogRank.Queries.compose,
+    ``LogRank.Queries.graft_eval,
+    ``LogRank.Queries.graft_depth,
+    ``LogRank.SparsePhase.root]),
+  (``LogRank.Queries.separation, [
+    ``LogRank.Queries.high_rank,
+    ``LogRank.Queries.questions_lower,
+    ``LogRank.Queries.single,
+    ``LogRank.Queries.binary_queries,
+    ``LogRank.Queries.Via.upper,
+    ``LogRank.FourTree.competition,
+    ``LogRank.FourTree.pattern_upper,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

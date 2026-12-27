@@ -741,6 +741,43 @@ $$
 
 The lift and product ideas have precedents in Sections 4 and 5 of the Rank-Ramsey paper above. The calculations here use a recursive four-input gate and row dictionaries. We make no priority claim. The graph upper bounds do not require the monograph's menu theorem. Its role is in the implication from log-rank to the factored tests above.
 
+## Both color classes, arbitrary factors and adaptive questions
+
+Write $h=H(N)$ and $m=2(h+5-H(h))$. For positive $N$ this is $2\log_2 N-2\log_2\log_2 N+O(1)$ as $N$ grows. [FourTree.ramsey_graph](Lean/LogRank/RamseyUpper.lean) gives a graph $G$ on $N$ vertices with **neither a clique nor an independent set of size $m$**. For some $n\ge1$ it satisfies
+$$
+ m\le (n+1)3^n\le 6m,\qquad
+ r(G) \le 2^{17(n+1)2^n}.
+$$
+Here again $r(G)=\operatorname{rank}_{\mathbb R}(A_G+I)$. The diagonal is excluded from both monochromatic tests. The distinction matters because subtracting the identity can change the rank by as much as $N$.
+
+Equivalently for the asymptotic upper estimate, $\log_2 r(G)=O(h^{\log_3 2}(\log h)^{1-\log_3 2})$ follows by eliminating $n$. [FourTree.ramsey_power](Lean/LogRank/RamseyPower.lean) checks an integer version with any fixed $v>0$ and $2^v3^u<3^v$. For every sufficiently large $N$ there are such a graph and an integer $p$ with $h^u\le p^v$ and $r(G)^p\le N$. In particular one may take $u/v=369/1000$. This remains compatible with a polylogarithmic communication bound.
+
+**Pattern calculation.** [AgreementGraph](Lean/LogRank/AgreementGraph.lean) now makes an edge when the two directed answers agree. On adding a vertex, its own dictionary can specify any desired vector of answers for the older rows on the new label. The [exchange of unused bits](Lean/LogRank/PatternExposure.lean) leaves the old pattern fixed. For each $s\le3^n u$ with $q\ge4s\cdot4^u\cdot4^n$, any particular pattern on the unordered pairs of $s$ distinct positions has probability at most
+$$
+ 2^s 2^{-\binom{s}{2}}.
+$$
+[PatternProbability](Lean/LogRank/PatternProbability.lean) gives this upper estimate without a lower estimate for general patterns. For the two constant patterns, one enumeration of each subset suffices. [RamseyCount](Lean/LogRank/RamseyCount.lean) uses $s^s\le4^s s!$ to retain the second logarithmic term in the union bound.
+
+**Cost on the same graph.** Take the full communication table $g=A_G+I$. [FourTree.near_index](Lean/LogRank/RamseyMenu.lean) shows
+$$
+ h-H(h)-4\le D(g)\le h+1.
+$$
+Every all-one rectangle covers fewer than $m$ diagonal entries. At any positive budget $b$ with $bm\le N$, the adaptive rectangle error is zero while the best $b$-element menu has error at least one in the separated cell encoding of this repository. Under [MenuObservation](Lean/LogRank/MenuStable.lean) with tolerance $\delta$, the observed menu error exceeds the adaptive error by at least $1-4\delta$.
+
+For arbitrary component tables $f_i$ on the same labels and any Boolean operation $\Phi$, suppose $g(x,y)=\Phi((f_i(x,y))_i)$. Give each component positive menu budgets $K_{i,0},K_{i,1}$. If
+$$
+ m\prod_i(K_{i,0}+K_{i,1})\le N,
+$$
+some component and some color have the same unit gap and the same observed lower bound. [FactorMenus](Lean/LogRank/FactorMenus.lean) chooses one cover index per component on each diagonal cell and looks at the resulting tuple. [FourTree.competition](Lean/LogRank/FactorPrices.lean) packages the graph and both kinds of menu lower bounds. The dependency check reaches the finite-cover theorem of Chapter 7 through the menu comparison. The sampling estimates are independent of that theorem.
+
+**Adaptive joint tests.** [Queries.Via](Lean/LogRank/RankQuestions.lean) allows a decision tree to ask a total Boolean question of the pair $(x,y)$ at every node. The question can depend on all previous answers. Its rank cap applies to its full table. The depth counts joint questions. A joint question need not be a one-bit communication message. [QueryGraft](Lean/LogRank/QueryGraft.lean) explicitly simulates each question by substituting binary protocols.
+
+For every sufficiently large $k$, [Queries.separation](Lean/LogRank/AdaptiveGap.lean) gives a table of order $2^{k^{12}}$ with the preceding properties. A single question of rank at most $2^{k^8}$ computes it. Questions of rank at most $k^6$ require depth $d$ satisfying
+$$
+ k^9 \le 3200512d .
+$$
+Rank-one questions always suffice at depth $k^{12}+2$ here. The lower bound follows from the checked square-root protocol for the individual questions and the near-index cost of the whole graph. It quantifies a restriction on the rank per question. It does not impose a restriction of this kind on the original conjecture.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.
