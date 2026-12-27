@@ -418,6 +418,87 @@
     },
     {
       "lines": [
+        140,
+        156
+      ],
+      "claim": "Original jointly targeted readout game, exact shell maximum and coverage of all coefficient vectors",
+      "declarations": [
+        {
+          "module": "AScalar.Main",
+          "name": "MultiplicationBudget.AScalar.closure_wire",
+          "declaration": "closure_wire",
+          "line": 49
+        },
+        {
+          "module": "AScalar.Main",
+          "name": "MultiplicationBudget.AScalar.wire_distance",
+          "declaration": "wire_distance",
+          "line": 56
+        },
+        {
+          "module": "BCWire.Competition",
+          "name": "MultiplicationBudget.BCWire.competition",
+          "declaration": "competition",
+          "line": 34
+        },
+        {
+          "module": "BCWire.Competition",
+          "name": "MultiplicationBudget.BCWire.dense_iff",
+          "declaration": "dense_iff",
+          "line": 41
+        },
+        {
+          "module": "BCWire.Cone",
+          "name": "MultiplicationBudget.BCWire.paths_closure",
+          "declaration": "paths_closure",
+          "line": 16
+        },
+        {
+          "module": "BCWire.Cone",
+          "name": "MultiplicationBudget.BCWire.closure_scale",
+          "declaration": "closure_scale",
+          "line": 42
+        },
+        {
+          "module": "BCWire.Main",
+          "name": "MultiplicationBudget.BCWire.unit_dense_iff",
+          "declaration": "unit_dense_iff",
+          "line": 25
+        },
+        {
+          "module": "BCWire.Main",
+          "name": "MultiplicationBudget.BCWire.sphere_maximum",
+          "declaration": "sphere_maximum",
+          "line": 35
+        },
+        {
+          "module": "Ch4.OriginalGame",
+          "name": "MultiplicationBudget.JointDensity.original_targets",
+          "declaration": "original_targets",
+          "line": 10
+        },
+        {
+          "module": "Ch4.OriginalGame",
+          "name": "MultiplicationBudget.JointDensity.original_game",
+          "declaration": "original_game",
+          "line": 14
+        },
+        {
+          "module": "Ch4.OriginalGame",
+          "name": "MultiplicationBudget.JointDensity.original_maximum",
+          "declaration": "original_maximum",
+          "line": 18
+        },
+        {
+          "module": "Ch4.OriginalGame",
+          "name": "MultiplicationBudget.JointDensity.original_coverage_iff",
+          "declaration": "original_coverage_iff",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "lines": [
         148,
         156
       ],
@@ -905,6 +986,21 @@
           "name": "MultiplicationBudget.FiniteHistory.finite_family",
           "declaration": "finite_family",
           "line": 115
+        }
+      ]
+    },
+    {
+      "lines": [
+        419,
+        430
+      ],
+      "claim": "Nearest outputs in the closed three-chart game are precisely projections onto maximizing planes",
+      "declarations": [
+        {
+          "module": "Ch4.OriginalGame",
+          "name": "MultiplicationBudget.JointDensity.original_best_projection",
+          "declaration": "original_best_projection",
+          "line": 42
         }
       ]
     },
@@ -1582,6 +1678,57 @@
     },
     {
       "lines": [
+        462,
+        485
+      ],
+      "claim": "The even-degree section, the two retractions and the odd-degree consequence",
+      "declarations": [
+        {
+          "module": "Ch4Geom.L019",
+          "name": "MultiplicationBudget.DropUnion.actual_nonvanishing_section_if_B_even",
+          "declaration": "actual_nonvanishing_section_if_B_even",
+          "line": 226
+        },
+        {
+          "module": "Ch4Geom.L019",
+          "name": "MultiplicationBudget.DropUnion.actual_grassmann_stiefel_retractions_if_B_even",
+          "declaration": "actual_grassmann_stiefel_retractions_if_B_even",
+          "line": 281
+        },
+        {
+          "module": "Prop47OriginalUnframedCoverage",
+          "name": "MultiplicationBudget.DropUnion.prop47_original_filling_odd_B",
+          "declaration": "prop47_original_filling_odd_B",
+          "line": 10
+        },
+        {
+          "module": "Prop47OriginalConclusion",
+          "name": "MultiplicationBudget.DropUnion.prop47_original_framed_filling_odd_B",
+          "declaration": "prop47_original_framed_filling_odd_B",
+          "line": 9
+        },
+        {
+          "module": "Ch4.Filling",
+          "name": "MultiplicationBudget.DropUnion.conditional_filling",
+          "declaration": "conditional_filling",
+          "line": 76
+        },
+        {
+          "module": "Ch4.Filling",
+          "name": "MultiplicationBudget.DropUnion.filling_forces_actual_counts",
+          "declaration": "filling_forces_actual_counts",
+          "line": 86
+        },
+        {
+          "module": "Ch4.Filling",
+          "name": "MultiplicationBudget.DropUnion.even_obstruction",
+          "declaration": "even_obstruction",
+          "line": 91
+        }
+      ]
+    },
+    {
+      "lines": [
         468,
         472
       ],
@@ -1603,6 +1750,351 @@
     },
     {
       "lines": [
+        468,
+        472
+      ],
+      "claim": "Fourth and fifth space recovery in the actual pivot basis",
+      "declarations": [
+        {
+          "module": "DropUnion.ActualPivotRecovery",
+          "name": "MultiplicationBudget.DropUnion.actual_shape_canonical_basis_limit",
+          "declaration": "actual_shape_canonical_basis_limit",
+          "line": 70
+        },
+        {
+          "module": "DropUnion.PivotPrefixRecovery",
+          "name": "MultiplicationBudget.DropUnion.pivot_prefix_span_recovered",
+          "declaration": "pivot_prefix_span_recovered",
+          "line": 13
+        },
+        {
+          "module": "DropUnion.PivotPrefixRecovery",
+          "name": "MultiplicationBudget.DropUnion.actual_common_prefix_recovery",
+          "declaration": "actual_common_prefix_recovery",
+          "line": 74
+        }
+      ]
+    },
+    {
+      "lines": [
+        468,
+        472
+      ],
+      "claim": "Recovery of the physical flags, separation of the higher pivot and the upper-row exclusion",
+      "declarations": [
+        {
+          "module": "DropUnion.ACPolynomialFlags",
+          "name": "MultiplicationBudget.DropUnion.acFlag_diff",
+          "declaration": "acFlag_diff",
+          "line": 65
+        },
+        {
+          "module": "DropUnion.ACPolynomialFlags",
+          "name": "MultiplicationBudget.DropUnion.acFlag_identify",
+          "declaration": "acFlag_identify",
+          "line": 193
+        },
+        {
+          "module": "Ch4Geom.M062",
+          "name": "MultiplicationBudget.DropUnion.acCenteredFlags_equal",
+          "declaration": "acCenteredFlags_equal",
+          "line": 85
+        },
+        {
+          "module": "DropUnion.PrefixAndExclusion",
+          "name": "MultiplicationBudget.DropUnion.A_upperSix_mul_injective",
+          "declaration": "A_upperSix_mul_injective",
+          "line": 1436
+        },
+        {
+          "module": "DropUnion.PrefixAndExclusion",
+          "name": "MultiplicationBudget.DropUnion.B_upperSix_mul_injective",
+          "declaration": "B_upperSix_mul_injective",
+          "line": 1628
+        },
+        {
+          "module": "DropUnion.PrefixAndExclusion",
+          "name": "MultiplicationBudget.DropUnion.B_seam_mul_mod_V2_injective",
+          "declaration": "B_seam_mul_mod_V2_injective",
+          "line": 1925
+        },
+        {
+          "module": "DropUnion.PrefixAndExclusion",
+          "name": "MultiplicationBudget.DropUnion.lower_pivot_cannot_reach_higher",
+          "declaration": "lower_pivot_cannot_reach_higher",
+          "line": 2332
+        },
+        {
+          "module": "Ch4Geom.M008",
+          "name": "MultiplicationBudget.DropUnion.actual_rank17_no_higher_approach",
+          "declaration": "actual_rank17_no_higher_approach",
+          "line": 455
+        },
+        {
+          "module": "Ch4Geom.M011",
+          "name": "MultiplicationBudget.DropUnion.actual_rank17_no_higher_approach_boundary",
+          "declaration": "actual_rank17_no_higher_approach_boundary",
+          "line": 616
+        }
+      ]
+    },
+    {
+      "lines": [
+        474,
+        479
+      ],
+      "claim": "Local images of the actual half-space charts and their neighborhoods inside the union",
+      "declarations": [
+        {
+          "module": "Ch4Geom.M063",
+          "name": "MultiplicationBudget.DropUnion.aActualRelativeLocalImage",
+          "declaration": "aActualRelativeLocalImage",
+          "line": 217
+        },
+        {
+          "module": "Ch4Geom.M064",
+          "name": "MultiplicationBudget.DropUnion.cActualRelativeLocalImage",
+          "declaration": "cActualRelativeLocalImage",
+          "line": 662
+        },
+        {
+          "module": "Ch4Geom.L012",
+          "name": "MultiplicationBudget.DropUnion.aFiniteActualJointOpenChart",
+          "declaration": "aFiniteActualJointOpenChart",
+          "line": 409
+        },
+        {
+          "module": "Ch4Geom.L016",
+          "name": "MultiplicationBudget.DropUnion.cFiniteActualJointOpenChart",
+          "declaration": "cFiniteActualJointOpenChart",
+          "line": 291
+        },
+        {
+          "module": "Ch4Geom.M065",
+          "name": "MultiplicationBudget.DropUnion.actualA_union_free_half",
+          "declaration": "actualA_union_free_half",
+          "line": 276
+        },
+        {
+          "module": "Ch4Geom.M065",
+          "name": "MultiplicationBudget.DropUnion.actualC_union_free_half",
+          "declaration": "actualC_union_free_half",
+          "line": 320
+        },
+        {
+          "module": "Ch4Geom.L017",
+          "name": "MultiplicationBudget.DropUnion.actualA_incident_half_chart",
+          "declaration": "actualA_incident_half_chart",
+          "line": 489
+        },
+        {
+          "module": "Ch4Geom.L017",
+          "name": "MultiplicationBudget.DropUnion.actualC_incident_half_chart",
+          "declaration": "actualC_incident_half_chart",
+          "line": 555
+        }
+      ]
+    },
+    {
+      "lines": [
+        474,
+        479
+      ],
+      "claim": "The one-sided boundaries and the nonzero derivative at the C edge",
+      "declarations": [
+        {
+          "module": "Ch4Geom.M030",
+          "name": "MultiplicationBudget.DropUnion.aHalfProj_boundary_mem_OmegaA",
+          "declaration": "aHalfProj_boundary_mem_OmegaA",
+          "line": 227
+        },
+        {
+          "module": "Ch4Geom.M032",
+          "name": "MultiplicationBudget.DropUnion.cHalfProj_boundary_mem_OmegaC",
+          "declaration": "cHalfProj_boundary_mem_OmegaC",
+          "line": 272
+        },
+        {
+          "module": "Ch4Geom.L019",
+          "name": "MultiplicationBudget.DropUnion.cReducedSquare_boundary_transverse",
+          "declaration": "cReducedSquare_boundary_transverse",
+          "line": 570
+        },
+        {
+          "module": "Ch4Geom.M063",
+          "name": "MultiplicationBudget.DropUnion.aHalfForward_actual_injOn",
+          "declaration": "aHalfForward_actual_injOn",
+          "line": 86
+        },
+        {
+          "module": "Ch4Geom.M064",
+          "name": "MultiplicationBudget.DropUnion.cHalfForward_injOn",
+          "declaration": "cHalfForward_injOn",
+          "line": 271
+        },
+        {
+          "module": "Ch4Geom.L019",
+          "name": "MultiplicationBudget.DropUnion.actualA_retained_charted_free_path",
+          "declaration": "actualA_retained_charted_free_path",
+          "line": 398
+        },
+        {
+          "module": "Ch4Geom.L019",
+          "name": "MultiplicationBudget.DropUnion.actualC_retained_charted_free_path",
+          "declaration": "actualC_retained_charted_free_path",
+          "line": 426
+        }
+      ]
+    },
+    {
+      "lines": [
+        479,
+        481
+      ],
+      "claim": "The actual signed loop and the full change of coordinates",
+      "declarations": [
+        {
+          "module": "Ch4Geom.M040",
+          "name": "MultiplicationBudget.DropUnion.seam25RelativeHomeo",
+          "declaration": "seam25RelativeHomeo",
+          "line": 155
+        },
+        {
+          "module": "Ch4Geom.M040",
+          "name": "MultiplicationBudget.DropUnion.seam25RelativeHomeo_actual",
+          "declaration": "seam25RelativeHomeo_actual",
+          "line": 162
+        },
+        {
+          "module": "Ch4Geom.M041",
+          "name": "MultiplicationBudget.DropUnion.actualSeamTransition_smoothAt",
+          "declaration": "actualSeamTransition_smoothAt",
+          "line": 673
+        },
+        {
+          "module": "Ch4Geom.M041",
+          "name": "MultiplicationBudget.DropUnion.actualSeamFrechet_orientation",
+          "declaration": "actualSeamFrechet_orientation",
+          "line": 735
+        },
+        {
+          "module": "Ch4Geom.M041",
+          "name": "MultiplicationBudget.DropUnion.actualSeamTransition_physical_eq",
+          "declaration": "actualSeamTransition_physical_eq",
+          "line": 755
+        },
+        {
+          "module": "Ch4Geom.M057",
+          "name": "MultiplicationBudget.DropUnion.bGenericIncident_actual_reversing_loop",
+          "declaration": "bGenericIncident_actual_reversing_loop",
+          "line": 443
+        },
+        {
+          "module": "Ch4Geom.L006",
+          "name": "MultiplicationBudget.DropUnion.finiteFullToLiteral_physical",
+          "declaration": "finiteFullToLiteral_physical",
+          "line": 43
+        },
+        {
+          "module": "Ch4Geom.L006",
+          "name": "MultiplicationBudget.DropUnion.literalFullToFinite_smooth",
+          "declaration": "literalFullToFinite_smooth",
+          "line": 53
+        },
+        {
+          "module": "Ch4Geom.L006",
+          "name": "MultiplicationBudget.DropUnion.finiteFullToLiteral_smooth",
+          "declaration": "finiteFullToLiteral_smooth",
+          "line": 66
+        },
+        {
+          "module": "Ch4Geom.M057",
+          "name": "MultiplicationBudget.DropUnion.bGenericIncident_charted_return",
+          "declaration": "bGenericIncident_charted_return",
+          "line": 379
+        }
+      ]
+    },
+    {
+      "lines": [
+        479,
+        481
+      ],
+      "claim": "Access to the free edges and removal of A and C zeros preserving the other germs",
+      "declarations": [
+        {
+          "module": "Ch4Geom.L012",
+          "name": "MultiplicationBudget.DropUnion.actualA_generic_incident_charted_free_path",
+          "declaration": "actualA_generic_incident_charted_free_path",
+          "line": 490
+        },
+        {
+          "module": "Ch4Geom.L016",
+          "name": "MultiplicationBudget.DropUnion.actualC_generic_incident_charted_free_path",
+          "declaration": "actualC_generic_incident_charted_free_path",
+          "line": 373
+        },
+        {
+          "module": "Ch4Geom.L018",
+          "name": "MultiplicationBudget.DropUnion.erase_actual_A_free_edge_zero_germ",
+          "declaration": "erase_actual_A_free_edge_zero_germ",
+          "line": 408
+        },
+        {
+          "module": "Ch4Geom.L018",
+          "name": "MultiplicationBudget.DropUnion.erase_actual_C_free_edge_zero_germ",
+          "declaration": "erase_actual_C_free_edge_zero_germ",
+          "line": 443
+        },
+        {
+          "module": "Ch4Geom.L018",
+          "name": "MultiplicationBudget.DropUnion.erase_actual_A_generic_interior_germ",
+          "declaration": "erase_actual_A_generic_interior_germ",
+          "line": 259
+        },
+        {
+          "module": "Ch4Geom.L018",
+          "name": "MultiplicationBudget.DropUnion.erase_actual_C_generic_interior_germ",
+          "declaration": "erase_actual_C_generic_interior_germ",
+          "line": 334
+        }
+      ]
+    },
+    {
+      "lines": [
+        479,
+        481
+      ],
+      "claim": "The determinant and opposite orientation signs at the B seam",
+      "declarations": [
+        {
+          "module": "DropUnion.SeamAndCEdge",
+          "name": "MultiplicationBudget.DropUnion.det_seamJacobian",
+          "declaration": "det_seamJacobian",
+          "line": 550
+        },
+        {
+          "module": "DropUnion.SeamAndCEdge",
+          "name": "MultiplicationBudget.DropUnion.seamJacobian_orientation_reversal",
+          "declaration": "seamJacobian_orientation_reversal",
+          "line": 562
+        },
+        {
+          "module": "Ch4Geom.M041",
+          "name": "MultiplicationBudget.DropUnion.seam25Triangular_orientation",
+          "declaration": "seam25Triangular_orientation",
+          "line": 379
+        },
+        {
+          "module": "Ch4Geom.L007",
+          "name": "MultiplicationBudget.DropUnion.bActual_finite_germ_reverse",
+          "declaration": "bActual_finite_germ_reverse",
+          "line": 445
+        }
+      ]
+    },
+    {
+      "lines": [
         481,
         485
       ],
@@ -1613,6 +2105,159 @@
           "name": "MultiplicationBudget.DropUnion.keep_prescribed_subset",
           "declaration": "keep_prescribed_subset",
           "line": 7
+        }
+      ]
+    },
+    {
+      "lines": [
+        481,
+        485
+      ],
+      "claim": "Which B zeros to retain on the compact union and a section with exactly N modulo two zeros",
+      "declarations": [
+        {
+          "module": "Ch4.DeletePairs",
+          "name": "MultiplicationBudget.DropUnion.keep_prescribed_subset",
+          "declaration": "keep_prescribed_subset",
+          "line": 7
+        },
+        {
+          "module": "Ch4.RelativeSection",
+          "name": "MultiplicationBudget.DropUnion.certifiedBZero",
+          "declaration": "certifiedBZero",
+          "line": 11
+        },
+        {
+          "module": "Ch4.RelativeSection",
+          "name": "MultiplicationBudget.DropUnion.prescribedZeros",
+          "declaration": "prescribedZeros",
+          "line": 18
+        },
+        {
+          "module": "Ch4.RelativeSection",
+          "name": "MultiplicationBudget.DropUnion.erase_preserving_germs",
+          "declaration": "erase_preserving_germs",
+          "line": 26
+        },
+        {
+          "module": "Ch4.RelativeSection",
+          "name": "MultiplicationBudget.DropUnion.actual_zero_family",
+          "declaration": "actual_zero_family",
+          "line": 43
+        },
+        {
+          "module": "Ch4.RelativeSection",
+          "name": "MultiplicationBudget.DropUnion.relative_section_reduction",
+          "declaration": "relative_section_reduction",
+          "line": 84
+        }
+      ]
+    },
+    {
+      "lines": [
+        481,
+        485
+      ],
+      "claim": "Dimension at most 25 for the actual compact families and the generic avoidance of lower strata",
+      "declarations": [
+        {
+          "module": "DropUnion.SemiDimensionBound",
+          "name": "MultiplicationBudget.DropUnion.dimension_Omega_le_25",
+          "declaration": "dimension_Omega_le_25",
+          "line": 1318
+        },
+        {
+          "module": "DropUnion.SemiDimensionBound",
+          "name": "MultiplicationBudget.DropUnion.dimension_outputCone_le_add_8",
+          "declaration": "dimension_outputCone_le_add_8",
+          "line": 1480
+        },
+        {
+          "module": "DropUnion.SemiDimensionBound",
+          "name": "MultiplicationBudget.DropUnion.exists_independent_target_avoiding_dim24",
+          "declaration": "exists_independent_target_avoiding_dim24",
+          "line": 1565
+        },
+        {
+          "module": "Ch4Geom.M005",
+          "name": "MultiplicationBudget.DropUnion.actual_frontier_dimensions",
+          "declaration": "actual_frontier_dimensions",
+          "line": 212
+        },
+        {
+          "module": "Ch4Geom.M005",
+          "name": "MultiplicationBudget.DropUnion.actual_frontier_union_dim",
+          "declaration": "actual_frontier_union_dim",
+          "line": 225
+        },
+        {
+          "module": "Ch4Geom.M005",
+          "name": "MultiplicationBudget.DropUnion.actual_frontier_generic_target",
+          "declaration": "actual_frontier_generic_target",
+          "line": 239
+        },
+        {
+          "module": "Ch4Geom.M005",
+          "name": "MultiplicationBudget.DropUnion.actual_generic_compact_zeros",
+          "declaration": "actual_generic_compact_zeros",
+          "line": 276
+        },
+        {
+          "module": "Ch4Geom.M005",
+          "name": "MultiplicationBudget.DropUnion.actual_generic_compact_parity_target",
+          "declaration": "actual_generic_compact_parity_target",
+          "line": 532
+        }
+      ]
+    },
+    {
+      "lines": [
+        481,
+        485
+      ],
+      "claim": "Direct elimination of the transverse zeros on the actual compact union",
+      "declarations": [
+        {
+          "module": "Ch4Geom.M001",
+          "name": "MultiplicationBudget.DropUnion.finite_actual_fixed_projectors",
+          "declaration": "finite_actual_fixed_projectors",
+          "line": 234
+        },
+        {
+          "module": "Ch4Geom.M001",
+          "name": "MultiplicationBudget.DropUnion.finite_actual_collar_zeros",
+          "declaration": "finite_actual_collar_zeros",
+          "line": 241
+        },
+        {
+          "module": "Ch4Geom.L003",
+          "name": "MultiplicationBudget.DropUnion.actual_collar_dual_transverse",
+          "declaration": "actual_collar_dual_transverse",
+          "line": 100
+        },
+        {
+          "module": "Ch4Geom.L019",
+          "name": "MultiplicationBudget.DropUnion.actual_collar_reduce_to_B",
+          "declaration": "actual_collar_reduce_to_B",
+          "line": 94
+        },
+        {
+          "module": "Ch4Geom.M005",
+          "name": "MultiplicationBudget.DropUnion.orderedB_actual_compact_parity",
+          "declaration": "orderedB_actual_compact_parity",
+          "line": 507
+        },
+        {
+          "module": "Ch4Geom.L008",
+          "name": "MultiplicationBudget.DropUnion.erase_actual_B_pair",
+          "declaration": "erase_actual_B_pair",
+          "line": 271
+        },
+        {
+          "module": "Ch4Geom.L019",
+          "name": "MultiplicationBudget.DropUnion.erase_all_actual_B_even",
+          "declaration": "erase_all_actual_B_even",
+          "line": 162
         }
       ]
     },

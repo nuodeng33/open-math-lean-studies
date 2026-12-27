@@ -11,9 +11,11 @@ import re
 import subprocess
 import tempfile
 from graphlib import TopologicalSorter
+from verify_geometry import verify_geometry
 from check_exact import verify_exact
 from proof_history import check_previous
 from proof_history import proof_input, check_history
+from check_shared import check_shared
 
 HERE = Path(__file__).resolve().parent
 LEAN = "6be762c4573d467cf3159beda61a8e74cc269a36"
@@ -189,7 +191,19 @@ def load_packet(root):
             require(1 <= pos <= len(lines), full)
             pat = r"^(?:noncomputable )?(?:lemma|theorem|def|abbrev) " + re.escape(short) + r"(?=[ :{(]|$)"
             require(re.match(pat, lines[pos - 1]), full)
+    check_shared(HERE, pack, inspected, validate_output)
+    extra = pack["supplementary"]
+    for m, row in extra["records"].items():
+        require(m in pack["local_replays"] and m in inspected, f"{m} supplementary replay")
+        require(row["source"] == pack["sources"][m]["sha256"], f"{m} restored source")
+        require(row["expected"] and all(re.fullmatch(r"[a-f0-9]{64}", v)
+                                         for v in row["expected"]), f"{m} earlier object reference")
+    extra_names = [m for k in extra["scans"] for m in pack["audits"][k]["targets"]]
+    required = {m for m, r in extra["records"].items() if not r["prior_audit"]}
+    require(len(extra_names) == len(required) and set(extra_names) == required,
+            "supplementary declaration scans")
     verify_exact(HERE, pack)
+    verify_geometry(HERE, pack, sources)
     return pack, order, sources
 
 

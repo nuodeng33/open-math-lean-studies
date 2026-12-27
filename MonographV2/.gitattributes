@@ -66,3 +66,12 @@ Extra13Receipts/*.json -text !eol
 Chapter06/CubicFree/** -text !eol
 FiniteRegister/Index.json -text !eol
 FiniteRegister/Register.md -text !eol
+# Preserve the text and line endings of the reversible geometry modules.
+Chapter04/Lean/Ch4Geom/** -text !eol
+Chapter04/Lean/Ch4Geom/L002.lean whitespace=-blank-at-eol
+Chapter04/Lean/Ch4Geom/L007.lean whitespace=-blank-at-eol
+Chapter04/Lean/Ch4Geom/M002.lean whitespace=-blank-at-eol
+Chapter04/Lean/Ch4Geom/M008.lean whitespace=-blank-at-eol
+Chapter04/Lean/Ch4Geom/M015.lean whitespace=-blank-at-eol
+Chapter04/Lean/Ch4Geom/M020.lean whitespace=-blank-at-eol
+Chapter04/Lean/Ch4Geom/M035.lean whitespace=-blank-at-eol

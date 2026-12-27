@@ -72,11 +72,29 @@ def main():
           lambda p: p["worker_stack_kib"].update({"Ch4.Cone": -1}))
     alter("changed earlier package assignment", lambda p: p["previous"]["ABCCommon"]["used"].pop())
     alter("changed earlier receipt identity", lambda p: p["previous"]["PairB"].update(blob="0"*40))
+    restored = next(iter(manifest["supplementary"]["records"]))
+    earlier = next(iter(manifest["shared_rechecks"]["records"]))
+    alter("changed strict compiler stamp",
+          lambda p: p["shared_rechecks"]["records"][earlier].update(stamp="0"*64))
+    alter("missing independent shared replay",
+          lambda p: p["shared_rechecks"]["replays"].popitem())
+    alter("missing supplementary declaration scan", lambda p: p["supplementary"]["scans"].pop())
+    alter("incorrect supplementary source link",
+          lambda p: p["supplementary"]["records"][restored].update(source="0"*64))
     alter("wrong official replay source", lambda p: p["kernel_methods"].update(source="0"*64))
     alter("wrong exact-name driver", lambda p: p["kernel_methods"].update(driver="0"*64))
     alter("incomplete method ledger", lambda p: p["kernel_methods"]["methods"].popitem())
     alter("wrong method for endpoint", lambda p: p["kernel_methods"]["methods"].update({"Ch4.FillingCoverage":"exact"}))
     alter("missing comparison", lambda p: p["kernel_methods"]["comparison"].popitem())
+    alter("missing original geometric source", lambda p: p["geometry"]["originals"].popitem())
+    alter("changed physical assembly", lambda p: p["geometry"].update(sha256="0"*64))
+    alter("missing physical audit", lambda p: p["geometry"]["audits"].pop())
+    if manifest["kernel_methods"].get("graphs"):
+        alter("incorrect grouped replay driver", lambda p: p["kernel_methods"].update(graph_driver="0"*64))
+        alter("missing grouped target", lambda p: p["kernel_methods"]["graphs"].popitem())
+    if manifest["kernel_methods"]["series"]:
+        alter("incorrect sequential replay driver", lambda p: p["kernel_methods"].update(series_driver="0"*64))
+        alter("incomplete sequential target group", lambda p: p["kernel_methods"]["series"].popitem())
     print("All negative tests passed.")
 
 
