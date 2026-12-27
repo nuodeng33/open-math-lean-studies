@@ -16,9 +16,16 @@ relates the relative cochain model to a cokernel under a degree 26
 vanishing condition. The [skeleton argument](Lean/SkeletonVanish481.lean)
 treats spaces with a suitable filtration.
 
-The original group bound remains open in this directory. The geometric
-filtration, the local generators and the relations between them must be
-checked on the space of the theorem.
+The [filtration of the actual pair](Lean/Realize481.lean) gives a
+point on each top simplex admitting an algebraically independent
+target. The [comparison on the actual pair](Lean/OriginalComparison481.lean)
+then proves vanishing in degree 26 and identifies the twisted group
+with the cokernel. The [deck transformation](Lean/ActualDeck481.lean)
+acts by negation on that group.
+
+The original group bound remains open in this directory. The
+[remaining relations](Lean/ActualBasis481.lean) concern the local
+classes along the two free edges and the reversing loop.
 
 ~~~sh
 python3 -B MonographV2/Section47/section.py --part algebra
