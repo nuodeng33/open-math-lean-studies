@@ -1,11 +1,26 @@
 """Check the saved evidence for all integrated packets from any directory."""
 from pathlib import Path
 import argparse
+import hashlib
+import json
+import zipfile
 import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
 PACKETS = (ROOT / "EditionOne", ROOT / "TransferIndex", ROOT / "ExtraIndex", ROOT / "Finite", ROOT / "Shift", ROOT / "Chapter03", ROOT / "Chapter04", ROOT / "Chapter06", ROOT / "Chapter10", ROOT)
+
+
+def verify_printed_sources(folder):
+    names = ("src/PrintedDense/Table.lean", "src/SegmentTransfer/PrintedTable.lean")
+    plan = json.loads((folder / "plan.json").read_text(encoding="utf-8"))
+    with zipfile.ZipFile(folder / "support.zip") as archive:
+        for name in names:
+            module = name[4:-5].replace("/", ".")
+            expected = plan["sources"][module]["source"]
+            data = (folder / name).read_bytes()
+            if hashlib.sha256(data).hexdigest() != expected or archive.read(name) != data:
+                raise ValueError("printed proof differs from the audited module " + module)
 
 
 def main():
@@ -58,6 +73,7 @@ def main():
                    cwd=ROOT, check=True)
     printed_table = ROOT / "Chapter05/PrintedTable"
     print("Checking the full printed table inputs", flush=True)
+    verify_printed_sources(printed_table)
     subprocess.run([sys.executable, "-B", str(printed_table / "jobs.py"), "--case", "table"],
                    cwd=printed_table, check=True)
     if args.test:

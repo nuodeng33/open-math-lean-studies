@@ -13,7 +13,7 @@ The source inventory has 302 Lean modules. The proof target is [the original see
 | 6 | 1123 | 552 | 390 |
 | 7 | 1905 | 569 | 366 |
 
-The inspection covers 198 modules in `PrintedDense`. It requires the eight individual Jacobian equalities and four statements in `PrintedDense.Table`. The latter combine the residues, nonvanishing over the reals, the layouts and simultaneous realization of all requested blocks by the original variations. This archive provides the inputs and checkers. Running only the inventory check establishes none of the twelve claims.
+The inspection covers 198 modules in `PrintedDense`. It requires the eight individual Jacobian equalities and four statements in `PrintedDense.Table`. The latter combine the residues, nonvanishing over the reals, the layouts and simultaneous realization of all requested blocks by the original variations. The [complete record](../RemoteEvidence/Index.json) verifies all twelve claims. The [first determinant proof](src/SegmentTransfer/PrintedTable.lean) and [Jacobian and surjectivity proofs](src/PrintedDense/Table.lean) are byte-for-byte copies from the checked support archive. The repository check compares both files with the archive and the recorded source digests.
 
 For rows 0, 3, 4, 5 and 7 the last block ends exactly at the matrix length. At that endpoint the rewrite with `entries_len` closes the bound by reflexivity. The source reader removes the subsequent redundant `decide` from that block only. It checks both the original and compiled SHA-256 digests against the plan. All nine ZIP files, including all integers, block boundaries and theorem statements, remain unchanged.
 
