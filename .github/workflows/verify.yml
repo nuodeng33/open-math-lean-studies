@@ -3,7 +3,7 @@ on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 concurrency:
-  group: verify-${{ github.ref }}
+  group: verify-${{ github.ref }}${{ github.event_name == 'push' && github.ref == 'refs/heads/codex/mf25-monograph-4371' && startsWith(github.event.head_commit.message, 'Replay book system') && '-finite' || '' }}
   cancel-in-progress: false
 jobs:
   exact-certificates:
@@ -39,7 +39,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [MatrixFormal, ReluResearch]
+        project: >-
+          ${{ fromJSON(
+            github.event_name == 'push' && github.ref == 'refs/heads/codex/mf25-monograph-4371' &&
+            (startsWith(github.event.head_commit.message, 'Replay book systems 019 and 193 ') &&
+              '["MatrixFormal","ReluResearch","MonographV2/Compact019","MonographV2/SplitJobs"]' ||
+             startsWith(github.event.head_commit.message, 'Replay book system 019 ') &&
+              '["MatrixFormal","ReluResearch","MonographV2/Compact019"]' ||
+             startsWith(github.event.head_commit.message, 'Replay book system 193 ') &&
+              '["MatrixFormal","ReluResearch","MonographV2/SplitJobs"]') ||
+            '["MatrixFormal","ReluResearch"]') }}
     defaults:
       run:
         working-directory: ${{ matrix.project }}
@@ -50,7 +59,37 @@ jobs:
           curl --fail --show-error --silent --location https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
           sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore a partial Chapter 3 check
+        if: startsWith(matrix.project, 'MonographV2/')
+        id: prior
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/book-check
+          key: book-4371-${{ matrix.project }}-${{ hashFiles('MonographV2/Compact019/Plan.json', 'MonographV2/LargeJobs/Plan.json', 'MonographV2/Compact019/replay.py', 'MonographV2/SplitJobs/replay.py') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            book-4371-${{ matrix.project }}-${{ hashFiles('MonographV2/Compact019/Plan.json', 'MonographV2/LargeJobs/Plan.json', 'MonographV2/Compact019/replay.py', 'MonographV2/SplitJobs/replay.py') }}-
+      - name: Check all original equations and replay the proof
+        if: startsWith(matrix.project, 'MonographV2/')
+        id: finite
+        env:
+          SYSTEM_ID: ${{ matrix.project == 'MonographV2/Compact019' && '019' || '193' }}
+        run: bash ../finite_linux.sh "$SYSTEM_ID" "$RUNNER_TEMP/book-check"
+      - name: Preserve partial results only after an interrupted check
+        if: failure() && steps.finite.outcome == 'failure'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/book-check
+          key: ${{ steps.prior.outputs.cache-primary-key }}
+      - name: Return the checked Chapter 3 receipt
+        if: steps.finite.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: receipt-${{ matrix.project == 'MonographV2/Compact019' && '019' || '193' }}
+          path: ${{ runner.temp }}/book-check/*.b64
+          if-no-files-found: error
+          retention-days: 2
       - name: Fetch pinned Mathlib imports
+        if: ${{ !startsWith(matrix.project, 'MonographV2/') }}
         run: |
           mapfile -t imports < <(git grep -h '^import Mathlib\.' -- '*.lean' | awk '{print $2}' | sort -u)
           lake exe cache get "${imports[@]}"
