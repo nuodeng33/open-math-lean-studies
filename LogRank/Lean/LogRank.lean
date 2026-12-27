@@ -31,3 +31,4 @@ public import LogRank.MaskCriterion
 public import LogRank.InertiaProtocol
 public import LogRank.CorrectionCost
 public import LogRank.MarginProtocol
+public import LogRank.SquareRootProtocol

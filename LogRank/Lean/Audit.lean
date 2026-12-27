@@ -199,6 +199,15 @@ open Lean
 #print axioms LogRank.SignTest.direction
 #print axioms LogRank.SignTest.Available.protocol
 #print axioms LogRank.SignTest.Separates.protocol
+#print axioms LogRank.OrthogonalBound.make
+#print axioms LogRank.OrthogonalBound.piece
+#print axioms LogRank.OrthogonalBound.levels
+#print axioms LogRank.OrthogonalBound.root_rank
+#print axioms LogRank.SparsePhase.cost_piece
+#print axioms LogRank.SparsePhase.step
+#print axioms LogRank.SparsePhase.finish
+#print axioms LogRank.SparsePhase.half
+#print axioms LogRank.SparsePhase.root
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -982,7 +991,56 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Extracts.compute]),
   (``LogRank.SignTest.Separates.protocol, [
     ``LogRank.SignTest.Available.protocol,
-    ``LogRank.SignTest.positive_cost])]
+    ``LogRank.SignTest.positive_cost]),
+  (``LogRank.OrthogonalBound.make, [
+    ``LogRank.Ridge.split_orthogonal,
+    ``LogRank.OrthogonalBound.trace]),
+  (``LogRank.OrthogonalBound.piece, [
+    ``LogRank.OrthogonalBound.make,
+    ``LogRank.OrthogonalBound.good,
+    ``LogRank.OrthogonalBound.table_rank]),
+  (``LogRank.OrthogonalBound.levels, [
+    ``LogRank.OrthogonalBound.piece,
+    ``LogRank.OrthogonalBound.phase,
+    ``LogRank.SignTest.direction,
+    ``LogRank.SignTest.rounded,
+    ``LogRank.SignTest.fourth,
+    ``LogRank.Greedy.strip_of_edits,
+    ``LogRank.StripStep.compute]),
+  (``LogRank.OrthogonalBound.root_rank, [
+    ``LogRank.OrthogonalBound.levels,
+    ``LogRank.OrthogonalBound.scale,
+    ``LogRank.OrthogonalBound.protocol,
+    ``LogRank.SignTest.positive_cost,
+    ``LogRank.Extracts.compute]),
+  (``LogRank.SparsePhase.cost_piece, [
+    ``LogRank.OrthogonalBound.make,
+    ``LogRank.SparsePhase.trim,
+    ``LogRank.SignTest.negative_cost,
+    ``LogRank.SignTest.rounded]),
+  (``LogRank.SparsePhase.step, [
+    ``LogRank.SparsePhase.cost_piece,
+    ``LogRank.SparsePhase.penalty,
+    ``LogRank.SparsePhase.floor_price,
+    ``LogRank.Positive.Cost.extract]),
+  (``LogRank.SparsePhase.finish, [
+    ``LogRank.SparsePhase.step,
+    ``LogRank.SparsePhase.pay]),
+  (``LogRank.SparsePhase.half, [
+    ``LogRank.SparsePhase.finish,
+    ``LogRank.SignTest.split_sides,
+    ``LogRank.Greedy.strip_of_edits,
+    ``LogRank.StripStep.compute]),
+  (``LogRank.SparsePhase.root, [
+    ``LogRank.SparsePhase.protocol,
+    ``LogRank.SparsePhase.levels,
+    ``LogRank.SparsePhase.half,
+    ``LogRank.SparsePhase.step,
+    ``LogRank.SignTest.rounded,
+    ``LogRank.SignTest.fourth,
+    ``LogRank.OrthogonalBound.make,
+    ``LogRank.OrthogonalBound.scale,
+    ``LogRank.Extracts.compute])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

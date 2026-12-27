@@ -450,6 +450,28 @@ The key estimate is an elementary finite form of Grothendieck rounding. Both $1+
 
 [MarginDirection.lean](Lean/LogRank/MarginDirection.lean) uses the aggregate score bounds on all restrictions. If one row set fails extraction, every column set then passes against the full row domain. The protocol can therefore select a speaker before seeing either private input.
 
+## An unconditional calibration at root rank times a logarithm
+
+[RootRankBound.lean](Lean/LogRank/RootRankBound.lean) proves the following bound in the original worst-case model, with $r$ the real rank of the 0/1 communication matrix.
+$$
+ D(G)\le 8192(\lfloor\sqrt r\rfloor+1)(\ell(r)+1).
+$$
+The order of growth is the one established by [Lovett](https://arxiv.org/abs/1306.1877). The displayed constant is coarse. This serves as an end-to-end check of the method and leaves the polylogarithmic goal open.
+
+Project the row coordinate axes onto the column space of $2G-1$. The [total squared length](Lean/LogRank/ProjectionTrace.lean) is its rank, at most $r+1$. On at least half the rows the projection is short enough for a [unit vector representation](Lean/LogRank/ProjectionPiece.lean) with reciprocal margin $B$ whenever $B^2\ge2(r+1)$. This uses all columns. Take a fresh projection inside each current subtable, use the finite sign test, and [charge two halvings at a time](Lean/LogRank/GeometricCharges.lean). No bound on a later subtable is inferred from the behavior of a fixed initial projection.
+
+## Removing the logarithm by tracking an error color
+
+[SquareRootProtocol.lean](Lean/LogRank/SquareRootProtocol.lean) sharpens the previous estimate to
+$$
+ D(G)\le 400064(\lfloor\sqrt r\rfloor+1).
+$$
+This is the known square-root order of Sudakov and Tomon, not the strongest general bound in the literature. The formalization uses no assumed communication theorem.
+
+Fix the less frequent output and write $E$ for its 0/1 incidence matrix. At scale $d$, at most a $1/(2d)$ fraction of cells are errors. Keep the original rank cap $R$ across all rounds of this phase. An [orthogonal projection and two truncations](Lean/LogRank/SparseCost.lean) give positive rectangle cost at most four for $1-E/(128B)$ on a retained block of relative area at least $3/4$, provided $dB^2\ge64(R+1)$.
+
+[Raising the score](Lean/LogRank/ErrorPenalty.lean) to $768B$ leaves the majority entries at one and the other entries at most $1/64$. [SparseRound.lean](Lean/LogRank/SparseRound.lean) selects a subrectangle of relative area at least $2^{-1536B-3}$ with error fraction at most $1/(8d)$. Thus $d$ quadruples. [The next value of $B$ can be halved](Lean/LogRank/SparseIteration.lean). The area costs sum geometrically before the low-error rectangle is converted to an actual rank drop. A second geometric sum covers the successive rank ranges. The number of transmitted bits includes the final output.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.
