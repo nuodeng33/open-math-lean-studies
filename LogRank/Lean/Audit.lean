@@ -213,6 +213,10 @@ open Lean
 #print axioms LogRank.Correlation.start
 #print axioms LogRank.Correlation.All.protocol
 #print axioms LogRank.Correlation.power_protocol
+#print axioms LogRank.CorrectionPower.size
+#print axioms LogRank.CorrectionPower.structure_protocol
+#print axioms LogRank.CorrectionPower.result
+#print axioms LogRank.CorrectionPower.spectral
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -1071,7 +1075,29 @@ private def expected : List (Name × List Name) := [
   (``LogRank.Correlation.power_protocol, [
     ``LogRank.Correlation.All.protocol,
     ``LogRank.Correlation.Power.all,
-    ``LogRank.Correlation.Calibrated.exceeds])]
+    ``LogRank.Correlation.Calibrated.exceeds]),
+  (``LogRank.CorrectionPower.size, [
+    ``LogRank.CorrectionPower.tame,
+    ``LogRank.Weighted.bound,
+    ``LogRank.Weighted.mixed_powers]),
+  (``LogRank.CorrectionPower.structure_protocol, [
+    ``LogRank.CorrectionPower.size,
+    ``LogRank.Correlation.All.protocol,
+    ``LogRank.Correlation.Calibrated.exceeds]),
+  (``LogRank.CorrectionPower.result, [
+    ``LogRank.CorrectionPower.rectangular,
+    ``LogRank.CorrectionPower.knob_price,
+    ``LogRank.CorrectionPower.structure_protocol,
+    ``LogRank.Weighted.corrected,
+    ``LogRank.SparsePhase.step,
+    ``LogRank.SignTest.rounded]),
+  (``LogRank.CorrectionPower.spectral, [
+    ``LogRank.CorrectionPower.signed_gram,
+    ``LogRank.BinaryGrowth.correction,
+    ``LogRank.Weighted.defect_gram,
+    ``LogRank.Weighted.corrected,
+    ``LogRank.Correlation.All.protocol,
+    ``LogRank.SignTest.rounded])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

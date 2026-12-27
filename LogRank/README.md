@@ -489,6 +489,22 @@ This is useful at a scale $B\ell$ below $\sqrt r$. [Correlation.All.protocol](Le
 * [DeficitCap](Lean/LogRank/DeficitCap.lean) uses the complementary set to bound both signs on a common half of the rows. For each such row take its own agreement set $T$. The matrix of these deficits raised to power $\ell$ has diagonal at least $(64B)^\ell$, mean square at most $32^{2\ell}$, and rank at most $H_\ell$. The [trace test](Lean/LogRank/TraceMoment.lean) gives a contradiction.
 * [HilbertPatch](Lean/LogRank/HilbertPatch.lean) takes $d=4^t$ and finishes by the finite sign argument at the smaller scale. Two rank halvings decrease $t$ by one before using the unconditional terminal protocol. The protocols are exact on all cells.
 
+## Sublinear rates for a correction and a quadratic defect
+
+[CorrectionPower.result](Lean/LogRank/CorrectionResult.lean) is an alternative to the earlier row count. With $r,m,d$ defined by the [rectangular correction](#rectangular-correction-with-a-quadratic-defect), put
+$$
+  s=H(1+r+m),\quad
+  b=1+\max\{\lfloor\sqrt{m/s}\rfloor,\lfloor(d/s)^{1/4}\rfloor\},
+  \quad j=H(4bs).
+$$
+The checked bit bound is
+$$
+  1600256\, bs\big(1+\max(0,\lceil H(r)/2\rceil-j)\big)^2.
+$$
+In particular $bs\le s+\sqrt{ms}+d^{1/4}s^{3/4}$. [CorrectionPower.spectral](Lean/LogRank/CorrectionResult.lean) uses $d=0$ and $m$ the smaller count of positive and negative eigenvalues for a real symmetric Boolean matrix. It does not require a nonnegative factorization.
+
+The [dimension estimate](Lean/LogRank/WeightedPower.lean) uses any real function space $V$ containing the constants and columns and satisfying $V^2\subseteq(1+P)V+E$. If $\dim V\le2^s$, $\dim P+1\le b^2s$ and $\dim E+1\le b^4s$, the Hilbert sum at $z=1/(2b^2)$ gives $H_s\le(4b)^{2s}$. This feeds the power protocol directly. The spaces for the real correction are computed on the original rectangle. The defect need not stay small under restrictions.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.
