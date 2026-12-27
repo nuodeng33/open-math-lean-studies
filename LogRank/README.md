@@ -661,6 +661,32 @@ A centered residual for a general input law need not have the right sign everywh
 
 This argument needs a bound on charge and residual error for a separating score. A small sign rank alone does not supply the required error bound.
 
+## A single finite size for each rank cap
+
+Write $h=H(R)$. Each of the following conditions is equivalent to the original conjecture. In each condition one must first choose **fixed** $A,t\in\mathbb N$. Then for every integer $R\ge0$ one may choose one positive integer $n\le A h^t$. It is the same $n$ for all the tables in the corresponding test.
+
+* [Bipartite test](Lean/LogRank/GridCriterion.lean). Every $2^n\times 2^n$ Boolean matrix of real rank at most $R$ has a constant square with $32Rn$ distinct row positions and $32Rn$ distinct column positions. No ordering or contiguity of the positions is required.
+* [Graph test](Lean/LogRank/RankRamseyCriterion.lean). Every simple graph on $2^n$ vertices with $\operatorname{rank}_{\mathbb R}(A_G+I)\le(R+1)^2$ has a clique on $32R(n+1)$ vertices. The code uses a symmetric Boolean table with all diagonal entries true. This is the adjacency-plus-identity convention of [Beniamini, Linial and Shraibman](https://arxiv.org/abs/2405.07337). The clique threshold here depends on the rank cap. It is neither a constant-clique test nor a test solely at clique size proportional to the logarithm of the order.
+
+For a fixed table $f$ of rank at most $R$, it suffices for the bipartite test to hold on lists of $2^n$ inputs per side taken from $f$ with replacement. The [resulting protocol](Lean/LogRank/GridProtocol.lean) has depth at most
+$$
+ h\big(16n(2+h)+4+h\big)+4.
+$$
+The distinction between positions and labels matters. The monochromatic square uses distinct positions in the sampled table, even though their labels may coincide.
+
+**Sampling proof.** [Optimize](Lean/LogRank/GridPatch.lean) the area divided by the $16n$-th power of the error rate floored at $1/(4R)$, comparing both choices of the predicted bit. For positive $R$, either the maximizing block has error rate at most $1/(2R)$, or every rectangle with error rate at most $1/(4R)$ for either color has relative area at most $2^{-16n}$ inside that block. In the second case draw two lists independently and uniformly from the block.
+
+Put $m=32Rn$ and $u=2^{-4n}$. After $k$ sampled rows let $z_k$ be the fraction of columns giving a specified bit on all those rows. If $z_k>u^2$, the proportion of next rows with $z_{k+1}\ge(1-1/(4R))z_k$ is at most $u^2$. The [one-row estimate](Lean/LogRank/GridStep.lean) and [iteration](Lean/LogRank/GridMoment.lean) give
+$$
+ \mathbb E z_{k+1}^m\le u\mathbb E z_k^m+u^{2m},
+ \qquad \mathbb E z_m^m\le 2u^m.
+$$
+The last quantity is the probability of the specified bit on a fixed square of positions. A [union bound](Lean/LogRank/GridSampling.lean) over two colors and at most $2^{2nm}$ pairs of injections leaves a pair of lists with no such square, a contradiction. Thus the first case must hold on every local restriction. A sparse rank-reduction step and recursion give the displayed depth.
+
+**Graph conversion.** In a matrix of side $2^{n+1}$ at least $2^n$ diagonal positions have a common bit $b$. On that many positions keep an entry precisely when both cross entries have color $b$. This [symmetric table](Lean/LogRank/RankRamsey.lean) has rank at most $(R+1)^2$, and every clique supplies a constant square. The square-rank symmetrization is also used in Lemma 2.10(2) of Beniamini, Linial and Shraibman. See their Section 3.2 for the relation to chromatic number. The specific converse proved here uses the uniform choice of a single order per rank cap and the finite sampling lemma above. Conversely a fixed menu covering the diagonal of a reflexive table contains a rectangle whose diagonal class has at least the order divided by the menu size. [DiagonalClique](Lean/LogRank/DiagonalClique.lean) implements this step. The dependency audit traces the implication from log-rank to the two menu tests to Chapter 7. The implication back to a protocol uses the finite sampling calculation.
+
+These are reductions. Neither universal finite-size bound has been established.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.

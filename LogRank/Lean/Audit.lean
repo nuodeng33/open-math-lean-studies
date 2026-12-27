@@ -252,6 +252,12 @@ open Lean
 #print axioms LogRank.Signal.Quiet.floor
 #print axioms LogRank.Signal.aligned_block
 #print axioms LogRank.Signal.Separates.protocol
+#print axioms LogRank.Grid.DenseErrors.bound
+#print axioms LogRank.Grid.sample
+#print axioms LogRank.Grid.Ramsey.protocol
+#print axioms LogRank.Grid.claim_iff_test
+#print axioms LogRank.Grid.GraphAt.atSize
+#print axioms LogRank.Grid.claim_iff_graph
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -1331,7 +1337,49 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Signal.Separates.excludes,
     ``LogRank.Signal.aligned_block,
     ``LogRank.Signal.Aligned.rigidity,
-    ``LogRank.Signal.Restrained.proxy_bound])]
+    ``LogRank.Signal.Restrained.proxy_bound]),
+  (``LogRank.Grid.DenseErrors.bound, [
+    ``LogRank.Grid.DenseErrors.shrink,
+    ``LogRank.Grid.DenseErrors.slow,
+    ``LogRank.Grid.many_hits,
+    ``LogRank.Grid.avg_cons,
+    ``LogRank.Grid.keep_pow]),
+  (``LogRank.Grid.sample, [
+    ``LogRank.Grid.DenseErrors.bound,
+    ``LogRank.Grid.expected,
+    ``LogRank.Grid.avg_reindex,
+    ``LogRank.Grid.avg_list,
+    ``LogRank.Grid.select_lists,
+    ``LogRank.Grid.union_price]),
+  (``LogRank.Grid.Ramsey.protocol, [
+    ``LogRank.Grid.Ramsey.direction,
+    ``LogRank.Grid.Ramsey.patch,
+    ``LogRank.Grid.dense_of_best,
+    ``LogRank.Grid.sample,
+    ``LogRank.Correlation.maximize,
+    ``LogRank.Correlation.Optimum.err,
+    ``LogRank.SignTest.split_sides,
+    ``LogRank.finite_reduction]),
+  (``LogRank.Grid.claim_iff_test, [
+    ``LogRank.Grid.AtSize.protocol,
+    ``LogRank.Grid.Ramsey.protocol,
+    ``LogRank.Grid.menus_test,
+    ``LogRank.Grid.ramsey_of_menus,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover,
+    ``LogRank.Grid.sample]),
+  (``LogRank.Grid.GraphAt.atSize, [
+    ``LogRank.Grid.diagonal_list,
+    ``LogRank.Dilute.rank_mirror,
+    ``LogRank.rank_pullInputs,
+    ``LogRank.color_rank_le]),
+  (``LogRank.Grid.claim_iff_graph, [
+    ``LogRank.Grid.menus_graph,
+    ``LogRank.Grid.diagonal_clique,
+    ``LogRank.Grid.GraphAt.atSize,
+    ``LogRank.Grid.Ramsey.protocol,
+    ``LogRank.Grid.sample,
+    ``LogRank.Grid.Test.claim,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
