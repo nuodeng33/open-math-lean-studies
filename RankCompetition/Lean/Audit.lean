@@ -286,6 +286,11 @@ open Lean
 #print axioms RankCompetition.NR01.Gale.Sweep.interval192
 #print axioms RankCompetition.NR01.Gale.Sweep.interval204
 #print axioms RankCompetition.NR01.Gale.Sweep.interval216
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.reduce39
+#print axioms RankCompetition.NR01.Odd.Ten.Scene.rules39
+#print axioms RankCompetition.NR01.Odd.Ten.capped
+#print axioms RankCompetition.NR01.Odd.Ten.large
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.bitrow_of_mem
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -1530,7 +1535,28 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Gale.Sweep.Raw.Case224.closed,
     ``RankCompetition.NR01.Gale.Sweep.Raw.Case225.closed,
     ``RankCompetition.NR01.Gale.Sweep.Raw.Case226.closed,
-    ``RankCompetition.NR01.Gale.Sweep.Raw.Case227.closed])]
+    ``RankCompetition.NR01.Gale.Sweep.Raw.Case227.closed]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.reduce39, [
+    ``RankCompetition.NR01.Odd.Ten.scene,
+    ``RankCompetition.NR01.Odd.Ten.capped,
+    ``RankCompetition.NR01.Odd.Ten.large,
+    ``RankCompetition.NR01.Odd.Ten.Verify.frame,
+    ``RankCompetition.NR01.Odd.Ten.Scene.rules39]),
+  (``RankCompetition.NR01.Odd.Ten.Scene.rules39, [
+    ``RankCompetition.NR01.Odd.Ten.Scene.clean_rule,
+    ``RankCompetition.NR01.Odd.Ten.Scene.single_rule,
+    ``RankCompetition.NR01.Odd.Ten.Scene.no_odd_tetra,
+    ``RankCompetition.NR01.Odd.Ten.Scene.side_partner,
+    ``RankCompetition.NR01.Odd.Ten.Scene.small_facet,
+    ``RankCompetition.NR01.Odd.Ten.Scene.axis,
+    ``RankCompetition.NR01.Odd.Ten.Scene.pivot_unique]),
+  (``RankCompetition.NR01.Odd.Ten.capped, [
+    ``RankCompetition.NR01.Odd.Ten.cap,
+    ``RankCompetition.NR01.Odd.Ten.CapGeometry.Deletion.sharp,
+    ``RankCompetition.NR01.Odd.Ten.CapGeometry.Deletion.swept,
+    ``RankCompetition.NR01.Odd.Ten.CapGeometry.Deletion.Roster.reconstruction,
+    ``RankCompetition.NR01.Odd.Ten.CapGeometry.Input.delete,
+    ``RankCompetition.NR01.Odd.Ten.counts])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
