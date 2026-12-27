@@ -20,7 +20,8 @@ theorem excluded : Excluded := by
     rw [← q185_read_direction j,original_eq]
     apply sys185_reflection_octic_rank_qsq0_dir_ideal
     fin_cases j <;> decide +kernel
-  exact exclude_of_ideal (h 0) (h 1) (h 2) (h 3) (h 4)
+  intro K _ _ x hx
+  exact exclude_of_ideal (h 0) (h 1) (h 2) (h 3) (h 4) x hx
 
 theorem no_normalized_Q_185 {K : Type} [Field K] [CharP K 10007]
     {x t c u a f s g r n : K} (h : Matrix x t c 1 u a f s 1 g r n 0 1) : False :=
