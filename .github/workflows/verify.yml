@@ -3,7 +3,7 @@ on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 concurrency:
-  group: verify-${{ github.ref }}${{ github.event_name == 'push' && github.ref == 'refs/heads/codex/mf25-monograph-4371' && startsWith(github.event.head_commit.message, 'Replay book system') && '-finite' || '' }}
+  group: verify-${{ github.ref }}${{ github.event_name == 'push' && github.ref == 'refs/heads/codex/mf25-monograph-4371' && startsWith(github.event.head_commit.message, 'Replay book system') && (startsWith(github.event.head_commit.message, 'Replay book system 193 shortened ') && '-short193' || '-finite') || '' }}
   cancel-in-progress: false
 jobs:
   exact-certificates:
@@ -46,6 +46,8 @@ jobs:
               '["MatrixFormal","ReluResearch","MonographV2/Compact019","MonographV2/SplitJobs"]' ||
              startsWith(github.event.head_commit.message, 'Replay book system 019 ') &&
               '["MatrixFormal","ReluResearch","MonographV2/Compact019"]' ||
+             startsWith(github.event.head_commit.message, 'Replay book system 193 shortened ') &&
+              '["MatrixFormal","ReluResearch","MonographV2/Short193"]' ||
              startsWith(github.event.head_commit.message, 'Replay book system 193 ') &&
               '["MatrixFormal","ReluResearch","MonographV2/SplitJobs"]') ||
             '["MatrixFormal","ReluResearch"]') }}
@@ -65,14 +67,14 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/book-check
-          key: book-4371-${{ matrix.project }}-${{ hashFiles('MonographV2/Compact019/Plan.json', 'MonographV2/LargeJobs/Plan.json', 'MonographV2/Compact019/replay.py', 'MonographV2/SplitJobs/replay.py') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: book-4371-${{ matrix.project }}-${{ matrix.project == 'MonographV2/Short193' && hashFiles('MonographV2/Short193/Plan.json', 'MonographV2/Short193/replay.py', 'MonographV2/Short193/inputs193.py') || hashFiles('MonographV2/Compact019/Plan.json', 'MonographV2/LargeJobs/Plan.json', 'MonographV2/Compact019/replay.py', 'MonographV2/SplitJobs/replay.py') }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            book-4371-${{ matrix.project }}-${{ hashFiles('MonographV2/Compact019/Plan.json', 'MonographV2/LargeJobs/Plan.json', 'MonographV2/Compact019/replay.py', 'MonographV2/SplitJobs/replay.py') }}-
+            book-4371-${{ matrix.project }}-${{ matrix.project == 'MonographV2/Short193' && hashFiles('MonographV2/Short193/Plan.json', 'MonographV2/Short193/replay.py', 'MonographV2/Short193/inputs193.py') || hashFiles('MonographV2/Compact019/Plan.json', 'MonographV2/LargeJobs/Plan.json', 'MonographV2/Compact019/replay.py', 'MonographV2/SplitJobs/replay.py') }}-
       - name: Check all original equations and replay the proof
         if: startsWith(matrix.project, 'MonographV2/')
         id: finite
         env:
-          SYSTEM_ID: ${{ matrix.project == 'MonographV2/Compact019' && '019' || '193' }}
+          SYSTEM_ID: ${{ matrix.project == 'MonographV2/Compact019' && '019' || matrix.project == 'MonographV2/Short193' && 'short193' || '193' }}
         run: bash ../finite_linux.sh "$SYSTEM_ID" "$RUNNER_TEMP/book-check"
       - name: Preserve partial results only after an interrupted check
         if: failure() && steps.finite.outcome == 'failure'

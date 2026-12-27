@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
-# Run either existing Chapter 3 checker against its pinned library tree.
+# Run a Chapter 3 checker against its pinned library tree.
 set -euo pipefail
 
 if [[ $# != 2 ]]; then
-  echo "Usage: bash finite_linux.sh {019|193} ABSOLUTE_OUTPUT_DIRECTORY" >&2
+  echo "Usage: bash finite_linux.sh {019|193|short193} ABSOLUTE_OUTPUT_DIRECTORY" >&2
   exit 2
 fi
 case "$1" in
   019) driver=Compact019; flags=(--jobs 2); receipt=all.b64 ;;
   193) driver=SplitJobs; flags=(--case 193); receipt=Receipt.b64 ;;
-  *) echo "Expected system 019 or 193" >&2; exit 2 ;;
+  short193) driver=Short193; flags=(--case 193); receipt=Receipt.b64 ;;
+  *) echo "Expected 019, 193 or short193" >&2; exit 2 ;;
 esac
 case "$2" in
   /*) work=$2 ;;
@@ -30,7 +31,7 @@ test "$(cat lean-toolchain)" = "leanprover/lean4:v4.37.1"
 lean --version
 bin=$(lean --print-prefix)/bin
 packages="$PWD/.lake/packages"
-# Both input graphs use the same six Mathlib imports.
+# All three input graphs use the same six Mathlib imports.
 lake exe cache get Mathlib.Algebra.BigOperators.Fin Mathlib.Algebra.MvPolynomial.Basic \
   Mathlib.Algebra.MvPolynomial.Eval Mathlib.Data.ZMod.Basic \
   Mathlib.RingTheory.Ideal.Quotient.Operations Mathlib.Tactic.Ring
