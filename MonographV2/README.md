@@ -10,6 +10,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [2 · Stationary points](EditionOne/Chapter02/sources.json) | Original signed rational samples, the affine count and audit entries |
 | [3 · Original finite equations](TransferIndex/README.md) | Coefficient-by-coefficient comparison for 265 historical systems and 61 uses in the ninth- and tenth-coefficient arguments |
 | [3 · Additional residue equations](ExtraIndex/README.md) | In 36 further historical systems, the 544 rows agree with the original generators. The shared family duplicates two individual targets. The [ledger](ExtraIndex/Index.json) records both proofs of each. |
+| [3 · Thirteen rebuilt systems](Extra13Receipts/README.md) | The [15 named proofs](Extra13Receipts/Report.json) for these thirteen systems have a full replay of 176 modules. The two coordinate cases are 178 and 186. |
 | [3 · Finite fields](Finite/README.md) | Systems 000, 010, 151, 220, 235 and 272 over the field of 31 elements, each using its original generators |
 | [3 · Finite-field candidates](FiniteJobs/README.md) | Reconstruct systems 002, 234, 236, 249 and 275 from the original input. The source inventory alone proves no unit-ideal claim. |
 | [3 · Independent finite-field builds](FiniteReceipts/README.md) | Systems 002, 234, 236, 249 and 275 over the field of 31 elements, with their original equations, proof sources, compiler transcripts, kernel logs and declaration records. |
