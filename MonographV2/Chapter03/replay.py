@@ -434,6 +434,36 @@ POLE_REPORTS = {
                 "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.formula_p5.eq_1": 3,
             },
         }),
+    "TenModule": (
+        "d309618fb709e816c969e760e758e38c4687c58d2706000bce964df8ee16f1d5", {
+            "BBoxes.Box0": {
+                "MultiplicationBudget.Cubic32.chart.eq_1": 2,
+            },
+            "BBoxes.Box1": {
+                "MultiplicationBudget.Cubic32.chart.eq_1": 2,
+            },
+            "BBoxes.Box3": {
+                "MultiplicationBudget.Cubic32.chart.eq_1": 2,
+            },
+            "BBoxes.Box5": {
+                "MultiplicationBudget.Cubic32.chart.eq_1": 2,
+            },
+            "BBoxes.Box7": {
+                "MultiplicationBudget.Cubic32.chart.eq_1": 2,
+            },
+        }),
+    "SixthCompleteExact": (
+        "59d42c772b74c5b9b6fb29150916c7849adc928e025499222a8d6f85802cd3c6", {
+            "SixthBranchReciprocal": {
+                "MF25.ReflectionSixthPacket.Source.Division.rev.eq_1": 3,
+            },
+        }),
+    "PeakOcticRankAuditf45f9dc69d81": (
+        "d34ec87e32b0de16251533502b686ca9a970d7ff430e780e76bf47b8aae80fbe", {
+            "FirstPeakSixReciprocal": {
+                "MF25.ReflectionSixthPacket.Source.Division.rev.eq_1": 3,
+            },
+        }),
 }
 POLE_NAMES = {name for _,signature in POLE_REPORTS.values()
               for row in signature.values() for name in row}
