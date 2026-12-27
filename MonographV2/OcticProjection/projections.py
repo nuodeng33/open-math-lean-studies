@@ -12,7 +12,7 @@ import poles
 cc = poles.cc
 need = cc.require
 ch = cc.chapter
-PIN = "72ff8ae83812880181f10be749894aa8068c4a06d23a41380923b627b77201b4"
+PIN = "a436b0bd1531d832c4468d2c3dca6cbb52adedfcacaee887b47976232123f483"
 
 
 def closure(graph, roots):
@@ -32,9 +32,9 @@ def inputs(part):
     need({p.relative_to(HERE / "Lean") for p in (HERE / "Lean").rglob("*.lean")} ==
          {ch.file_for(n) for n in names}, "source inventory")
     need({n for n in plan["prerequisites"]} ==
-         {n for n in ["FirstPeakOcticMidOps", "FirstPeakOcticMidCert"]}, "shared inputs")
+         {n for n in ["FirstPeakOcticMidOps", "FirstPeakOcticMidCert", "FirstPeakOcticMidSection"]}, "shared inputs")
     for n, info in plan["files"].items():
-        need(re.fullmatch("FirstPeakOcticMidDense[A-Za-z0-9]*", n) and info["name"] == n, "module")
+        need(re.fullmatch("FirstPeakOcticMid(?:Dense[A-Za-z0-9]*|(?:Primary|Refined)[0-9]+)", n) and info["name"] == n, "module")
         raw = (HERE / "Lean" / ch.file_for(n)).read_bytes()
         need(ch.digest(raw) == info["sha256"] and len(raw) == info["bytes"], n + " bytes")
         text = raw.decode()
@@ -46,9 +46,10 @@ def inputs(part):
         sources[n], graph[n] = raw, parents
         flags[n] = [*cc.FLAGS, "-DElab.async=false", "-M11264"]
     roots = plan["roots"]
-    need(len(roots) == len(set(roots)) == 8 and closure(graph, roots).intersection(names) == names,
+    need(len(roots) == len(set(roots)) == 9 and closure(graph, roots).intersection(names) == names,
          "complete table coverage")
-    groups = {"low": roots[:5], "high": roots[5:], "all": roots}
+    low = [n for n in roots if n.endswith(("5", "6", "7"))]
+    groups = {"low": low, "high": [n for n in roots if n not in low], "all": roots}
     selected = groups[part]
     use = closure(graph, selected)
     return dict(roots=selected, files=sorted(names & use)), pins, {n: sources[n] for n in use}, \
