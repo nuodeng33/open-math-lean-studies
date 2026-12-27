@@ -36,12 +36,12 @@ theorem keep (hy : AlgebraicIndependent ℚ y) :
     let z := except23 y
     m27 z≠0 ∧ full26 z≠0 ∧ short26 z≠0 ∧ short25 z≠0 ∧ z 29≠0 := by
   intro z
-  let f := algebraMap (others y 23) E
   obtain ⟨n,q,r,p,w⟩ := nonzero hy
   refine ⟨fun e => n ?_,fun e => q ?_,fun e => r ?_,fun e => p ?_,fun e => w ?_⟩
   all_goals
-    have g := congrArg f e
-    simpa (disch := decide) [m27,full26,short26,short25,z,f,kept] using g
+    have g := congrArg (algebraMap (others y 23) E) e
+    simpa (disch := decide) only [m27,full26,short26,short25,z,map_sub,map_add,
+      map_div₀,map_mul,map_pow,map_ofNat,map_zero,kept] using g
 
 variable (hy : AlgebraicIndependent ℚ y)
     (ho : Odd (Module.finrank ↥(IntermediateField.adjoin ℚ (Set.range y)) E))
@@ -57,7 +57,9 @@ theorem second_tied (x : E) : eq2 y x≠0 := by
   have h2 : (p2 z).natDegree=2 := by
     apply natDegree_eq_of_le_of_coeff_ne_zero
     · unfold p2;compute_degree!
-    rw [show (p2 z).coeff 2=-2*short25 z by norm_num [p2,coeff_C_mul,coeff_X_pow,coeff_X,coeff_C]]
+    rw [show (p2 z).coeff 2=-2*short25 z by
+      simp only [p2,coeff_add,coeff_C_mul]
+      norm_num [coeff_X_pow,coeff_X,coeff_C]]
     exact mul_ne_zero (by norm_num) p
   apply no_label_root y 23 hy ho (p2 z) h0 (by omega) (by rw [h2];exact even_two) x
   simp (disch := decide) only [p2,linear2,short25,short26,m27,z,map_add,map_sub,
@@ -75,7 +77,9 @@ theorem first_tied (x : E) : eq4 y x≠0 := by
   have h4 : (p4 z).natDegree=4 := by
     apply natDegree_eq_of_le_of_coeff_ne_zero
     · unfold p4;compute_degree!
-    rw [show (p4 z).coeff 4=5*z 29 by norm_num [p4,coeff_C_mul,coeff_X_pow,coeff_X,coeff_C]]
+    rw [show (p4 z).coeff 4=5*z 29 by
+      simp only [p4,coeff_add,coeff_C_mul]
+      norm_num [coeff_X_pow,coeff_X,coeff_C]]
     exact mul_ne_zero (by norm_num) w
   apply no_label_root y 23 hy ho (p4 z) h0 (by omega) (by rw [h4];exact ⟨2,rfl⟩) x
   simp (disch := decide) only [p4,first4,linear4,linear2,m27,full26,z,map_add,map_sub,
