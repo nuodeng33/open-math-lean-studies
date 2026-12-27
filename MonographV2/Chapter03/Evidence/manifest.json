@@ -116,7 +116,10 @@
     "SixthBranchNatural",
     "SixthBranchLink",
     "SixthBranchNormalize",
-    "SixthBranchJet"
+    "SixthBranchJet",
+    "SixthBranchHull",
+    "SixthBranchTables",
+    "SixthBranchParity"
   ],
   "claims": {
     "MF25.ReflectionSixthPacket.RatJet.secondIdealCheck_preserve": {
@@ -7746,6 +7749,102 @@
     },
     "MultiplicationBudget.BRowBridge.actual_w_map": {
       "module": "SixthActualNumeratorSource",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Poly.along_seam": {
+      "module": "SixthBranchHull",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Poly.divide_far": {
+      "module": "SixthBranchHull",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Poly.Hull.residue_zero": {
+      "module": "SixthBranchHull",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Poly.Faces.ordered": {
+      "module": "SixthBranchHull",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Poly.Faces.limits": {
+      "module": "SixthBranchHull",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Poly.Tables.ordered": {
+      "module": "SixthBranchTables",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Poly.Tables.exhaustion": {
+      "module": "SixthBranchTables",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Poly.Tables.identifies": {
+      "module": "SixthBranchTables",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Source.sign_vector": {
+      "module": "SixthBranchParity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Source.flip_labels": {
+      "module": "SixthBranchParity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Source.odd_zero": {
+      "module": "SixthBranchParity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Source.sign_core": {
+      "module": "SixthBranchParity",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -18717,6 +18816,59 @@
       "imports_checked": {
         "SixthBranchCoreScale": "6a58599372e8fb19ba7af102d013407ba3cf29b2238ff9a41ebfd06b27b200ce"
       }
+    },
+    "SixthBranchHull": {
+      "source": "c9d5ab81beb12344fa0d694465e334c4150f6d4f0b50a623c6ab777a0d4b3a80",
+      "root": "here",
+      "compiled_source": "c9d5ab81beb12344fa0d694465e334c4150f6d4f0b50a623c6ab777a0d4b3a80",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "e5a223839d36ed933cb3ad474bfdd2f63d75226b5a768cf66b4d36bb5f8203dc",
+      "imports": [
+        "SixthBranchLink"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionSixthPacket.Lift.Poly.Hull.residue_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Poly.divide_far' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Poly.along_seam' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Poly.Faces.limits' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Poly.Faces.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "4132da9e21dfc7529b1e2e17e5ab210a4dfe8ca5da2241625f893500213f5b95",
+      "imports_checked": {
+        "SixthBranchLink": "29ac5482a893d335e62c07ccbb2ac84cf92cca54d9897481a4e046cc0ac5a727"
+      }
+    },
+    "SixthBranchTables": {
+      "source": "882f702392c7160cdfd24d61d945111a594ae476535c36319875094b6f6bdd6d",
+      "root": "here",
+      "compiled_source": "882f702392c7160cdfd24d61d945111a594ae476535c36319875094b6f6bdd6d",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "a6f90f84ea2e0f3111007b669f44628ff521f0058de904ed9d28e4d502b9560c",
+      "imports": [
+        "SixthBranchNormalize",
+        "SixthBranchHull"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionSixthPacket.Lift.Poly.Tables.identifies' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Poly.Tables.exhaustion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Poly.Tables.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "3b290257b67e9700a9c0277fedec048ebab30fa0da27afd6e27c48919b5959fa",
+      "imports_checked": {
+        "SixthBranchNormalize": "f7a65ad6fd9dd51504a7291783cb9be0d34b2ed87f85c070e2a4f3d72898df91",
+        "SixthBranchHull": "e5a223839d36ed933cb3ad474bfdd2f63d75226b5a768cf66b4d36bb5f8203dc"
+      }
+    },
+    "SixthBranchParity": {
+      "source": "138c1d763d72a3760f795323a4ba9b5aa14b0751f381c55da62203359021cfbc",
+      "root": "here",
+      "compiled_source": "138c1d763d72a3760f795323a4ba9b5aa14b0751f381c55da62203359021cfbc",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "49376c5ee0f270ffc0f014662ff6ec6a4e19e7040c911b88bfd6862f219cc4f3",
+      "imports": [
+        "SixthBranchNormalize"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionSixthPacket.Source.sign_vector' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Source.flip_labels' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Source.sign_core' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Source.odd_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "20fee981c8101b5eaf778e9ea5b0193719a64ac6dd6a19d11f3f49a742678445",
+      "imports_checked": {
+        "SixthBranchNormalize": "f7a65ad6fd9dd51504a7291783cb9be0d34b2ed87f85c070e2a4f3d72898df91"
+      }
     }
   },
   "checks": {
@@ -20600,6 +20752,22 @@
         "SixthBranchNormalize",
         "SixthBranchJet"
       ]
+    },
+    "Sequential_1f5b353e50202e603d7a9b93": {
+      "exit": 0,
+      "log": "d8485d7ffe515513865531e897baae7c835c2afd5596e0c02eff8f8b7837e9c0",
+      "objects": {
+        "SixthBranchHull": "e5a223839d36ed933cb3ad474bfdd2f63d75226b5a768cf66b4d36bb5f8203dc",
+        "SixthBranchTables": "a6f90f84ea2e0f3111007b669f44628ff521f0058de904ed9d28e4d502b9560c",
+        "SixthBranchParity": "49376c5ee0f270ffc0f014662ff6ec6a4e19e7040c911b88bfd6862f219cc4f3"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "SixthBranchHull",
+        "SixthBranchTables",
+        "SixthBranchParity"
+      ]
     }
   },
   "audits": {
@@ -21731,6 +21899,16 @@
       "source": "2146dff5dffbdb9b2318092f41bab56c513f5de104e039fe60dfd7cfcfe03f52",
       "counts": {
         "SixthActualNumeratorSource": 10
+      }
+    },
+    "SixthParityAudit1f5b353e5020": {
+      "exit": 0,
+      "log": "58f72333f6f22abd5571fb9bcb532b972e3049e45e298decd402dfc4b328d98e",
+      "source": "a579b7db61d856433b44380d8f81697c516e895788d2aca52e3465b9777daacc",
+      "counts": {
+        "SixthBranchHull": 48,
+        "SixthBranchTables": 24,
+        "SixthBranchParity": 40
       }
     }
   },
@@ -23210,7 +23388,7 @@
       "verbose": false
     }
   },
-  "declarations": 62998,
+  "declarations": 63110,
   "input019": {
     "archive": "cca8df5b76532e71f2e042c1260a9d079fba1942805f36d10daa663f7c41a425",
     "original": "3d9d76f0c22854efd9f13b9361a724bb47fc8b5ae032acf3f13b9f7ec8c1accb",

@@ -346,6 +346,9 @@ def check_boundary019(repo, upper, lower):
 # These two clients simplify under the same regularity predicate.
 # The automatically generated congruence has no source declaration.
 EQUATION_CLIENTS = {
+    "SixthBranchNatural": ("SixthEquationsAudit8d4f7b10d899", DIVISION_DIGEST),
+    "SixthBranchParity": ("SixthParityAudit1f5b353e5020",
+        "58f72333f6f22abd5571fb9bcb532b972e3049e45e298decd402dfc4b328d98e"),
     "FirstPoleEscape": ("PoleEscapeAudit83c82252c970",
         "1f700a768000207c225701e0465fbb58759ee4704cca8283429e638c5240c736"),
     "FirstPoleFilter": ("PoleSeriesInspect2725f99f85bd",
@@ -364,7 +367,11 @@ CUT_EQUATIONS = {"MultiplicationBudget.BReflection.TransferWide.System019.Cut." 
 
 SRC_EQUATIONS = {"MultiplicationBudget.StagesB.src₁.eq_1"}
 REGULAR_CONGRUENCE = {"MultiplicationBudget.BReflection.GeometricMass.regular.congr_simp"}
-EQUATIONS = CUT_EQUATIONS | SRC_EQUATIONS | REGULAR_CONGRUENCE
+VECTOR_CASES = {"MF25.ReflectionSixthPacket.Source.Division.vector.match_1.congr_eq_" + str(i)
+                for i in range(1, 12)}
+VECTOR_EQUATIONS = VECTOR_CASES | {"MF25.ReflectionSixthPacket.Source.Division." + name + ".eq_1"
+                                   for name in ("A", "B", "vector")}
+EQUATIONS = CUT_EQUATIONS | SRC_EQUATIONS | REGULAR_CONGRUENCE | VECTOR_EQUATIONS
 
 
 def generated_equations(audit, raw, claims):
@@ -378,9 +385,11 @@ def generated_equations(audit, raw, claims):
     src = m in {"FirstRank.Point", "SecondPoleLinkBase"}
     congruence = m in {"FirstPoleEscape", "FirstPoleFilter"}
     equations = REGULAR_CONGRUENCE if congruence else (SRC_EQUATIONS if src else CUT_EQUATIONS)
+    if m in {"SixthBranchNatural", "SixthBranchParity"}:
+        equations = VECTOR_EQUATIONS
     allowed = [] if src else ["propext", "Classical.choice", "Quot.sound"]
     require(all(x["module"] == m and x.get("theorem") is True and "line" in x
-                and x["line"] is None and x["axioms"] == allowed
+                and x["line"] is None and x["axioms"] == ([] if x["name"] in VECTOR_CASES else allowed)
                 for x in selected), "equation signature")
     require(len(selected) == len(equations) and {x["name"] for x in selected} == equations, "missing equation")
     require(EQUATIONS.isdisjoint(claims), "generated equation presented as a claim")
