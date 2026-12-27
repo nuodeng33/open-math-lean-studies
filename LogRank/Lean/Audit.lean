@@ -135,6 +135,13 @@ open Lean
 #print axioms LogRank.Paired.paired_powers
 #print axioms LogRank.Paired.rate
 #print axioms LogRank.Paired.paired_rate
+#print axioms LogRank.Dilute.Bound.product
+#print axioms LogRank.Dilute.fiber_lower
+#print axioms LogRank.Dilute.rank_mirror
+#print axioms LogRank.Dilute.mirror_bound
+#print axioms LogRank.Dilute.Keeps.product
+#print axioms LogRank.Dilute.many_mirrors
+#print axioms LogRank.Dilute.claim_iff_test
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -648,7 +655,31 @@ private def expected : List (Name × List Name) := [
   (``LogRank.Paired.paired_rate, [
     ``LogRank.Paired.coupled_fill,
     ``LogRank.Paired.rate,
-    ``LogRank.Paired.Generates.consecutive])]
+    ``LogRank.Paired.Generates.consecutive]),
+  (``LogRank.Dilute.fiber_lower, [
+    ``LogRank.Dilute.tensor_independent,
+    ``LogRank.Dilute.basis_rows]),
+  (``LogRank.Dilute.rank_mirror, [
+    ``LogRank.Dilute.columns_table,
+    ``LogRank.Dilute.fiber_lower]),
+  (``LogRank.Dilute.mirror_bound, [
+    ``LogRank.Paired.rate,
+    ``LogRank.Dilute.Bound.product]),
+  (``LogRank.Dilute.Keeps.product, [
+    ``LogRank.Dilute.fiber_lower,
+    ``LogRank.Sample.many_sections]),
+  (``LogRank.Dilute.many_mirrors, [
+    ``LogRank.Dilute.mirror_bound,
+    ``LogRank.Dilute.keeps_mirror,
+    ``LogRank.Dilute.Keeps.product,
+    ``LogRank.Dilute.rank_mirror]),
+  (``LogRank.Dilute.claim_iff_test, [
+    ``LogRank.Dilute.Test.claim,
+    ``LogRank.Dilute.test_of_claim,
+    ``LogRank.Dilute.many_mirrors,
+    ``LogRank.claim_iff_stable,
+    ``LogRank.claim_iff_real_menu,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

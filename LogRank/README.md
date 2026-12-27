@@ -273,6 +273,28 @@ $$
 $$
 The proof filters by the number of factors from a codimension-one subspace. [HilbertSlice.lean](Lean/LogRank/HilbertSlice.lean) bounds the contribution from the additional line at each step. Applying the estimate in the two smaller generating spaces gives the joint bound. This excludes simultaneous growth close to the separate maximal rates. It still allows both rates to be much larger than a power of the logarithm at the degrees tested by the current joint obstruction.
 
+## Symmetric tables with restricted growth
+
+For **each fixed** natural number $t$, [claim_iff_test](Lean/LogRank/DiluteCriterion.lean) proves an equivalence with the original conjecture. Write $H(s)=\lfloor\log_2 s\rfloor+1$ for positive ranks. The remaining assertion in this formulation is as follows.
+
+There are natural numbers $A,p$ such that every symmetric Boolean table $G$ of rank $s\ge3$ satisfying the following growth condition has a set of rows of relative size at least $2^{-A H(s)^p}$ and rank at most $\lceil s/2\rceil$ against all columns.
+
+The growth condition asks for an integer $k$ with $H(s)^t\le k^{t+1}$. On **every** pullback of the column space along a map from a finite set, write $U$ for the resulting space. For all real function subspaces $S,D,E$ on that set with $UD\subseteq E$ and every $i\ge1$ it requires
+$$
+ 2^k\Delta(E,U^{i+1}S)\le s\,\Delta(D,U^iS).
+$$
+The right side uses the original rank $s$. Taking zero backgrounds and constant seed already gives $\dim U^2\le s^2/2^k$. For example, $t=9$ gives $k\ge H(s)^{9/10}$. The saving is subpolynomial in rank for each fixed positive $t$. The theorem does not allow the exponent of the test to vary with rank.
+
+**Why this test is enough.** In the forward direction the [real menu](Lean/LogRank/RealMenuCriterion.lean) yields a large strip. Symmetry removes the choice of side. The dependency audit traces this use to Chapter 7. In the reverse direction, start with a stable table $F$ of rank $r\ge3$ and form the [symmetric lift](Lean/LogRank/MirrorRate.lean)
+$$
+ G((x,y),(x',y'))=F(x,y') F(x',y).
+$$
+This has rank $r^2$. The single-factor quotient estimate gives a multiplier at most $2r/3$ for each pulled-back factor above degree one. [ProductRate.lean](Lean/LogRank/ProductRate.lean) multiplies the bounds, using the intermediate quotient by one factor times $D$. A tensor product of $k$ copies of $G$ therefore satisfies the required saving with rank $s=r^{2k}$.
+
+The rows under test may depend on all the coordinates. [TensorFibers.lean](Lean/LogRank/TensorFibers.lean) proves linear independence for varying lists of rows in the fibers of independent first rows. [RankRetention.lean](Lean/LogRank/RankRetention.lean) uses this and dense sections to add the fractional rank losses, spending one bit of density at each step. With losses at most $1/(8k)$ per original factor, every tested row set retains at least $3s/4$ of rank. For $s\ge3$ this contradicts rank at most $\lceil s/2\rceil$. Choosing $k=(2H(R))^t$ for an initial rank bound $R\ge r$ keeps the required stability exponent polynomial in $H(R)$. [SymmetricPower.lean](Lean/LogRank/SymmetricPower.lean) constructs the common table. The proof covers ranks below three separately.
+
+This reduction does not show that restricted growth supplies the desired large row set. Proving that statement for even one fixed $t$ would settle the original conjecture.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.

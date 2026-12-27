@@ -21,3 +21,4 @@ public import LogRank.ExceptionalExact
 public import LogRank.JointGrowth
 public import LogRank.LocalSlots
 public import LogRank.JointRate
+public import LogRank.DiluteCriterion
