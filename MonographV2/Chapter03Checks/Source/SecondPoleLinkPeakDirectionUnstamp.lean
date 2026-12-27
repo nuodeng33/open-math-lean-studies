@@ -16,6 +16,7 @@ set_option exponentiation.threshold 2048
 open MultiplicationBudget.BReflection.TransferBase64
 variable {R : Type} [CommRing R] [Algebra ℚ R] (x : ℕ→R)
 
+omit [Algebra ℚ R] in
 theorem moveDigit : ∀ n i m,
     evalMKey x n (i+1) m=evalMKey (fun k=>x (k+1)) n i m
   | 0,_,_ => rfl

@@ -12,7 +12,7 @@ set_option maxHeartbeats 25000000
 
 open Sparse
 
-variable {K : Type} [Field K] [CharP K 31]
+variable {K : Type} [Field K]
 
 theorem Limit.recovered {z : State K} {β ℓ : K} (h : Limit z β ℓ) :
     Recovered z β ℓ := by

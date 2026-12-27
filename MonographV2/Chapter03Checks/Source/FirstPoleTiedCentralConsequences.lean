@@ -35,12 +35,12 @@ theorem no_pdb (units : TiedBig.Units) (p : Chart V false true R S w)
   exact Compensated.no_d (p.frame b) d p.t u (pdb_pole units p d b u)
 
 theorem only_double (units : TiedBig.Units) (unit : Central.mainInput) {h t : Bool}
-    (p : Chart V h t R S w) (d : Direction V w h t) : h=true ∧ t=true := by
-  cases d.reduce p with
+    (p : Chart V h t R S w) (direction : Direction V w h t) : h=true ∧ t=true := by
+  cases direction.reduce p with
   | main a o => exact (no_main units unit p a o).elim
   | mb a b u => exact (mb_excluded units p a b u).elim
   | nab a b u => exact (no_nab units p a b u).elim
-  | pdb d b u => exact (no_pdb units p d b u).elim
+  | pdb hd hb hu => exact (no_pdb units p hd hb hu).elim
   | qtab => exact ⟨rfl,rfl⟩
   | qxab => exact ⟨rfl,rfl⟩
   | qxar => exact ⟨rfl,rfl⟩
