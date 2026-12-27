@@ -192,6 +192,13 @@ open Lean
 #print axioms LogRank.Weighted.protocol
 #print axioms LogRank.Weighted.rectangular
 #print axioms LogRank.Weighted.inertia
+#print axioms LogRank.SignTest.Feasible.split
+#print axioms LogRank.SignTest.rounded
+#print axioms LogRank.SignTest.positive_cost
+#print axioms LogRank.SignTest.Separates.extract
+#print axioms LogRank.SignTest.direction
+#print axioms LogRank.SignTest.Available.protocol
+#print axioms LogRank.SignTest.Separates.protocol
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -949,7 +956,33 @@ private def expected : List (Name × List Name) := [
   (``LogRank.Weighted.inertia, [
     ``LogRank.BinaryGrowth.correction,
     ``LogRank.Weighted.defect_gram,
-    ``LogRank.Weighted.with_correction])]
+    ``LogRank.Weighted.with_correction]),
+  (``LogRank.SignTest.Feasible.split, [
+    ``LogRank.SignTest.fourth,
+    ``LogRank.SignTest.cross,
+    ``LogRank.SignTest.tail_ball]),
+  (``LogRank.SignTest.rounded, [
+    ``LogRank.SignTest.residual_estimate,
+    ``LogRank.SignTest.Feasible.split,
+    ``LogRank.SignTest.scalar]),
+  (``LogRank.SignTest.positive_cost, [
+    ``LogRank.SignTest.rounded]),
+  (``LogRank.SignTest.Separates.extract, [
+    ``LogRank.SignTest.positive_cost,
+    ``LogRank.SignTest.scores,
+    ``LogRank.Positive.Wins.extract]),
+  (``LogRank.SignTest.direction, [
+    ``LogRank.SignTest.Separates.extract,
+    ``LogRank.Greedy.strip_of_edits,
+    ``LogRank.SignTest.inside]),
+  (``LogRank.SignTest.Available.protocol, [
+    ``LogRank.SignTest.direction,
+    ``LogRank.SignTest.class_levels,
+    ``LogRank.finite_reduction,
+    ``LogRank.Extracts.compute]),
+  (``LogRank.SignTest.Separates.protocol, [
+    ``LogRank.SignTest.Available.protocol,
+    ``LogRank.SignTest.positive_cost])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

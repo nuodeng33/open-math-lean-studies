@@ -438,6 +438,18 @@ Thus the leading term can be $m$ with an additional cost of order $\sqrt{(m+d+2)
 
 The [real correction](Lean/LogRank/RealCorrection.lean) gives $V^2\subseteq(1+P)V+E$ with $V$ spanned by the constants and the columns of $G,L$, $P=\operatorname{col}L$, and $\dim E=d$. At the parameter $z$ satisfying $(1+z)^{2b}=2$, each linear generator contributes a factor $(1-z)^{-1}$ to the weighted sum. [QuadraticSeries.lean](Lean/LogRank/QuadraticSeries.lean) charges the remainder directions at $(1-z^2)^{-1}$. The [variable split](Lean/LogRank/VariableCardinality.lean) and [rate estimates](Lean/LogRank/BinaryRates.lean) give the stated integer count without taking limits.
 
+## A finite sign test for local vector representations
+
+For a Boolean table $G$ suppose there are real vectors $u_x,v_y$ of Euclidean norm at most one with $(2G_{xy}-1)\langle u_x,v_y\rangle\ge1/B$ for a positive integer $B$. The vector dimension is arbitrary. In the local version, allow every nonempty input restriction, including repetitions, to choose its own subrectangle of relative area at least $2^{-a}$ where such a representation exists. For $n=\ell(r)$, [MarginProtocol.lean](Lean/LogRank/MarginProtocol.lean) gives
+$$
+ D(G) \le n(a+128B(n+3)+n+8)+4.
+$$
+One global representation gives the special case $a=0$.
+
+The key estimate is an elementary finite form of Grothendieck rounding. Both $1+\langle u_x,v_y\rangle/128$ and $1-\langle u_x,v_y\rangle/128$ have [positive rectangle cost at most four](Lean/LogRank/GrothendieckCost.lean). Average the projections against all sign vectors, keeping projections of magnitude at most eight. The [fourth moment](Lean/LogRank/SignMoments.lean) controls the two discarded terms, each a scaled feasible vector test. Take a supremum for a fixed linear objective over all finite dimensions. This avoids any dimension cost in repeating the tests.
+
+[MarginDirection.lean](Lean/LogRank/MarginDirection.lean) uses the aggregate score bounds on all restrictions. If one row set fails extraction, every column set then passes against the full row domain. The protocol can therefore select a speaker before seeing either private input.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.
