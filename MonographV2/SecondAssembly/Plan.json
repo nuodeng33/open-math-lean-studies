@@ -1,0 +1,107 @@
+{
+  "modules": 4988,
+  "roots": {
+    "plane": {
+      "OrderedPlaneSection": "a583a8956b5679430866c1e9531b70738da638d8b648e0daa843e38d8cbbea58"
+    },
+    "direction": {
+      "SecondActualBoundaryOriginal": "217119d218d32594e33928e24469229c12a95cb97ab2d14e1ee32e9f1994f735",
+      "SecondActualNoLeading": "97ed63f75948f6ffefda79109172a2b058590a6a8d6408b9246f5db8e1a52c32"
+    },
+    "second": {
+      "SecondPoleLinkPeakDirectionParity": "4026d28f6cdffa417bdcc12c3c9cce80698eb4cefeee414c16589eb156d8489f"
+    }
+  },
+  "endpoints": [
+    {
+      "name": "BothPointsExcluded",
+      "imports": [
+        "FirstPoleTiedCertificate",
+        "SecondActualNoLeading"
+      ],
+      "goals": [
+        "MultiplicationBudget.BReflection.Balanced.both_points_excluded"
+      ],
+      "sha": "c42407205bee6a53fe96f2d4de1f0a5c8330597c108ef7e78b8cd5768e057fc3"
+    },
+    {
+      "name": "OrderedFillingMass",
+      "imports": [
+        "OrderedMassFormula",
+        "OrderedPlaneSection"
+      ],
+      "goals": [
+        "MultiplicationBudget.DropUnion.filling_forces_odd_mass"
+      ],
+      "sha": "753d6dc4aefbe993972b97ec1eb7a470f34d757372b12f8b1ee6aae48bdbc41d"
+    },
+    {
+      "name": "SecondActualEven",
+      "imports": [
+        "SecondActualBoundaryCertified",
+        "SecondPoleLinkPeakDirection193",
+        "SecondPoleLinkPeakDirectionParity"
+      ],
+      "goals": [
+        "MultiplicationBudget.BReflection.Semilinear.second_mass_even",
+        "MultiplicationBudget.BReflection.Semilinear.d0_even"
+      ],
+      "sha": "33972d9caab56ee298f45e4442d88804873a04d4061ebb063ac9ba593f455eaa"
+    },
+    {
+      "name": "FillingForcesFirst",
+      "imports": [
+        "OrderedFillingMass",
+        "SecondActualEven"
+      ],
+      "goals": [
+        "MultiplicationBudget.DropUnion.filling_forces_first"
+      ],
+      "sha": "dedb5015812352634fa8d45c1089130c104fccb3a8e48d2c1e7216ee89b7449a"
+    }
+  ],
+  "inspect": [
+    {
+      "name": "SecondActualBoundaryOriginal",
+      "goals": [
+        "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.true273",
+        "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.sys273_reflection_tenth_complete_te1000w_d_unit_ideal",
+        "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.true276",
+        "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.sys276_reflection_tenth_complete_te1000w_s_unit_ideal",
+        "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.true277",
+        "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.sys277_reflection_tenth_complete_te1000w_t_unit_ideal",
+        "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.true278",
+        "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.sys278_reflection_tenth_complete_te1000w_u_unit_ideal",
+        "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.true279",
+        "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.sys279_reflection_tenth_complete_te1000w_x_unit_ideal"
+      ]
+    },
+    {
+      "name": "SecondActualNoLeading",
+      "goals": [
+        "MultiplicationBudget.BReflection.Balanced.no_leading_actual"
+      ]
+    },
+    {
+      "name": "FirstPoleTiedCertificate",
+      "goals": [
+        "MultiplicationBudget.BReflection.Balanced.main_actual",
+        "MultiplicationBudget.BReflection.Balanced.no_tied"
+      ]
+    },
+    {
+      "name": "OrderedPlaneSection",
+      "goals": [
+        "MultiplicationBudget.DropUnion.generic_B_even_of_degree",
+        "MultiplicationBudget.DropUnion.empty_zeros_of_degree",
+        "MultiplicationBudget.DropUnion.nonvanishing_section_of_degree"
+      ]
+    },
+    {
+      "name": "SecondPoleLinkPeakDirectionParity",
+      "goals": [
+        "MultiplicationBudget.BReflection.Semilinear.I₂_even_of_direction_certificates"
+      ]
+    }
+  ]
+}
