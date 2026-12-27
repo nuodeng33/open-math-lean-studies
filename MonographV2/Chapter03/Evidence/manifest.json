@@ -269,7 +269,10 @@
     "FirstPeakEntry",
     "FirstPeakWeights",
     "FirstPeakHeadTable",
-    "FirstPoleVisible"
+    "FirstPoleVisible",
+    "FirstSliceBulk019M00050",
+    "FirstSliceBulk019M00052",
+    "FirstPoleNullModes"
   ],
   "claims": {
     "MF25.ReflectionSixthPacket.RatJet.secondIdealCheck_preserve": {
@@ -13635,6 +13638,254 @@
     },
     "MultiplicationBudget.BReflection.GeometricMass.Tail.bounded_visible": {
       "module": "FirstPoleVisible",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.freeFactor_minimal": {
+      "module": "FirstPoleRadical",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.freeFactor_good": {
+      "module": "FirstPoleRadical",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.cut_constant_equation": {
+      "module": "FirstPoleColumnShift",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.cut_free_actual": {
+      "module": "FirstPoleColumnShift",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.constant_remainder": {
+      "module": "FirstPoleColumnShift",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.shadow_add": {
+      "module": "FirstPoleGradedPair",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.shadow_sub": {
+      "module": "FirstPoleGradedPair",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.shadow_odd_mul": {
+      "module": "FirstPoleGradedPair",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.shadow_coeff": {
+      "module": "FirstPoleGradedPair",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.shadow_even_mul": {
+      "module": "FirstPoleGradedPair",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.projected_odd": {
+      "module": "FirstPoleJointVanish",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.projected_even": {
+      "module": "FirstPoleJointVanish",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.projected_of_layer": {
+      "module": "FirstPoleJointVanish",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.smaller_when_zero": {
+      "module": "FirstPoleJetTrace",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.shadow_degree": {
+      "module": "FirstPoleJetTrace",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.shadow_center": {
+      "module": "FirstPoleJetTrace",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.freeFactor_divides": {
+      "module": "FirstPoleNonzero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.freeFactor_nonzero": {
+      "module": "FirstPoleNonzero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.freeFactor_grades": {
+      "module": "FirstPoleNonzero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.freeFactor_equations": {
+      "module": "FirstPoleNonzero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.visible_remainder": {
+      "module": "FirstPolePrimal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.target_hidden_division": {
+      "module": "FirstPolePrimal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.pole_quotient": {
+      "module": "FirstPolePrimal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.sixteen": {
+      "module": "FirstPoleEvenLabels",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.written.quadratics": {
+      "module": "FirstPoleEvenLabels",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.even_few": {
+      "module": "FirstPoleEvenLabels",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.written.leading": {
+      "module": "FirstPoleEvenLabels",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.even_fifteen": {
+      "module": "FirstPoleCensus",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.constant_variation": {
+      "module": "FirstPoleDegreeCut",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.degree_six_divisor": {
+      "module": "FirstPoleDegreeCut",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.odd_variation_degree": {
+      "module": "FirstPoleNullModes",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -33214,6 +33465,305 @@
         "FirstPoleBoundLow": "d93588eb7608695dca9674ecf2413936da4644d10f93e50e76c5b1e0a240f5e4",
         "FirstPoleOdd": "66591847525b0957305f233d2900b3d79841c6cc1ef199d191c2c4327d4dbd5a"
       }
+    },
+    "FirstSliceBulk019M00048": {
+      "source": "0491179167ffff15bbc413f82ca4c57fa1111386405535d7be148cda3ff2fd74",
+      "root": "here",
+      "compiled_source": "0491179167ffff15bbc413f82ca4c57fa1111386405535d7be148cda3ff2fd74",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "029ef6fd3a1ae3f4fca228cf8a9fe25c7b3f64741b2e8e65a7b8979532635918",
+      "imports": [
+        "FirstSliceBulk019M00047",
+        "FirstSliceSwitch019D",
+        "Lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstSliceBulk019M00047": "8bc79ef5010452647af2fc7f55e04cead5c04d7a60d26e909b79f49c58ad5672",
+        "FirstSliceSwitch019D": "9e3c9d7423a016c6c1b9668118dd45e4f57ab6a587533eb5002b5867c28e7ebb"
+      }
+    },
+    "FirstSliceBulk019M00049": {
+      "source": "3fb6949b28d6078282afb8bd87e3444ff6666d39f2b88eb98c6e033a5b1c4071",
+      "root": "here",
+      "compiled_source": "3fb6949b28d6078282afb8bd87e3444ff6666d39f2b88eb98c6e033a5b1c4071",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "dd4426a228810a384052a88755d36080d1bc16dc9d58a4f0124c89109818bb6d",
+      "imports": [
+        "FirstSliceBulk019M00048",
+        "FirstSliceSwitch019D",
+        "Lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstSliceBulk019M00048": "029ef6fd3a1ae3f4fca228cf8a9fe25c7b3f64741b2e8e65a7b8979532635918",
+        "FirstSliceSwitch019D": "9e3c9d7423a016c6c1b9668118dd45e4f57ab6a587533eb5002b5867c28e7ebb"
+      }
+    },
+    "FirstSliceBulk019M00050": {
+      "source": "8f6900f0b39c72203ab238e45a66c8b8245823233ecd73262aea1a555df17cb9",
+      "root": "here",
+      "compiled_source": "8f6900f0b39c72203ab238e45a66c8b8245823233ecd73262aea1a555df17cb9",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "13cde1bc3f10d3cafbab7b5af6d6d58ccd0c5205f0b757d51c8a6a2d44120a0e",
+      "imports": [
+        "FirstSliceBulk019M00049",
+        "FirstSliceSwitch019D",
+        "Lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstSliceBulk019M00049": "dd4426a228810a384052a88755d36080d1bc16dc9d58a4f0124c89109818bb6d",
+        "FirstSliceSwitch019D": "9e3c9d7423a016c6c1b9668118dd45e4f57ab6a587533eb5002b5867c28e7ebb"
+      }
+    },
+    "FirstSliceBulk019M00051": {
+      "source": "f7c56bea6d80ff8724ee7aba5f01b5fbafda3137083eb89c0b68cf1158181cec",
+      "root": "here",
+      "compiled_source": "f7c56bea6d80ff8724ee7aba5f01b5fbafda3137083eb89c0b68cf1158181cec",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "ebb55f78732c1882be1a94993ef78ec84ad49f84226209ae42cf3953b47215d1",
+      "imports": [
+        "FirstSliceBulk019M00050",
+        "FirstSliceSwitch019D",
+        "Lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstSliceBulk019M00050": "13cde1bc3f10d3cafbab7b5af6d6d58ccd0c5205f0b757d51c8a6a2d44120a0e",
+        "FirstSliceSwitch019D": "9e3c9d7423a016c6c1b9668118dd45e4f57ab6a587533eb5002b5867c28e7ebb"
+      }
+    },
+    "FirstSliceBulk019M00052": {
+      "source": "6f4265edd2f8d4ff658762142664c5ea0dd948be2cc8a1f74d7a4a858ba12349",
+      "root": "here",
+      "compiled_source": "6f4265edd2f8d4ff658762142664c5ea0dd948be2cc8a1f74d7a4a858ba12349",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "bf460edd9b990dd3acb99eef5298e103dbb7dcf153ff5970ceacfe35cedd149c",
+      "imports": [
+        "FirstSliceBulk019M00051",
+        "FirstSliceSwitch019D",
+        "Lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstSliceBulk019M00051": "ebb55f78732c1882be1a94993ef78ec84ad49f84226209ae42cf3953b47215d1",
+        "FirstSliceSwitch019D": "9e3c9d7423a016c6c1b9668118dd45e4f57ab6a587533eb5002b5867c28e7ebb"
+      }
+    },
+    "FirstPoleRadical": {
+      "source": "54943fbfab804a928dc65aa5fd609e269e3fec706ab79504edc75fc4cc7b9e89",
+      "root": "here",
+      "compiled_source": "54943fbfab804a928dc65aa5fd609e269e3fec706ab79504edc75fc4cc7b9e89",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "8a0d1dcbc83e6fb4c6d6926761556847978e393c113d64291db250ae0596aff9",
+      "imports": [
+        "FirstPoleSpin",
+        "FirstPoleFinite"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Tail.freeFactor_good' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.freeFactor_minimal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "69a5fb8b497442f7468914943daf7eba8d19c3b7ec4097e067d52afd3c40f757",
+      "imports_checked": {
+        "FirstPoleSpin": "b17952516f5d65de929eb176d8b8bf277df26fc287f287d4e3ab4e937b4f8862",
+        "FirstPoleFinite": "9423d307f433436f3a19f24913feca2694ebb9080f1b41316176a13c61a3d63b"
+      }
+    },
+    "FirstPoleColumnShift": {
+      "source": "1f52ffde02dc80b37739e16759d037b9aa069ce1f457ccee9ca4c40f26a855cc",
+      "root": "here",
+      "compiled_source": "1f52ffde02dc80b37739e16759d037b9aa069ce1f457ccee9ca4c40f26a855cc",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "55f123d7b404b48cc60de805c01f08b8b1925136e0ce10fa075528a02af91ee2",
+      "imports": [
+        "FirstPoleRadical"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Tail.constant_remainder' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.cut_free_actual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.cut_constant_equation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "b21c020bf33f811465b764fdfc5fe712999dc1a9d7674a9fcfd0973915736773",
+      "imports_checked": {
+        "FirstPoleRadical": "8a0d1dcbc83e6fb4c6d6926761556847978e393c113d64291db250ae0596aff9"
+      }
+    },
+    "FirstPoleGradedPair": {
+      "source": "9bed8e5428220de31931caae567429f63151860333fc6e984028844270ec89ad",
+      "root": "here",
+      "compiled_source": "9bed8e5428220de31931caae567429f63151860333fc6e984028844270ec89ad",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "eef96b9d8d18fb13e293b888029ec941eb8ee51fe983c48fda7e8e5da2720377",
+      "imports": [
+        "FirstPoleRead"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Tail.shadow_coeff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.shadow_add' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.shadow_sub' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.shadow_even_mul' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.shadow_odd_mul' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "3621fc3258b0e9e6f6eefa96452771d67c1143002f66139bd4d534b71f7028a6",
+      "imports_checked": {
+        "FirstPoleRead": "05e1088a7f9dd31fc82f4d9836783d2949fc4fdae11a4d6b46133f7831343ef6"
+      }
+    },
+    "FirstPoleJointVanish": {
+      "source": "438df32cadfcf58b81607198378a0f8dbaf9a9bc777e708a10f45957c0635a90",
+      "root": "here",
+      "compiled_source": "438df32cadfcf58b81607198378a0f8dbaf9a9bc777e708a10f45957c0635a90",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "e9f0396d0c7d0e5bea95016c0c68d875be3123b43b6d2486bd0e58b001353e42",
+      "imports": [
+        "FirstPoleColumnShift",
+        "FirstPoleGradedPair"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Tail.projected_of_layer' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.projected_odd' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.projected_even' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "78625ea5719c5591865fbdad6bce2cd614606b21e46bd892b807cce6c160e69f",
+      "imports_checked": {
+        "FirstPoleColumnShift": "55f123d7b404b48cc60de805c01f08b8b1925136e0ce10fa075528a02af91ee2",
+        "FirstPoleGradedPair": "eef96b9d8d18fb13e293b888029ec941eb8ee51fe983c48fda7e8e5da2720377"
+      }
+    },
+    "FirstPoleJetTrace": {
+      "source": "26c06b073929c9a84f007d9bec56a46e280a0c30e22c6c62f15e8317763e7fed",
+      "root": "here",
+      "compiled_source": "26c06b073929c9a84f007d9bec56a46e280a0c30e22c6c62f15e8317763e7fed",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "89e94aa022aa8a003c75fc376f4da79449ed49204d1db3bc8717019e63466b3a",
+      "imports": [
+        "FirstPoleGradedPair"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Tail.smaller_when_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.shadow_degree' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.shadow_center' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "e53141a92370386d957420a35497df62aa8472267dbb2a7c1a1b598ac7d17fd8",
+      "imports_checked": {
+        "FirstPoleGradedPair": "eef96b9d8d18fb13e293b888029ec941eb8ee51fe983c48fda7e8e5da2720377"
+      }
+    },
+    "FirstPoleNonzero": {
+      "source": "3da87e6b15ae61c3ff34d746d34e771279546566a16c7f43114ad85b1d85cacf",
+      "root": "here",
+      "compiled_source": "3da87e6b15ae61c3ff34d746d34e771279546566a16c7f43114ad85b1d85cacf",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "af3150f646716b721e78ba7e0b2cf2170c57d269f186260ebbc67f4501a8a9af",
+      "imports": [
+        "FirstPoleJetTrace",
+        "FirstPoleRadical"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Tail.freeFactor_nonzero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.freeFactor_grades' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.freeFactor_equations' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.freeFactor_divides' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "332c2004b02eacee5664403b980efa63be7567f3408e3d8232930cb209b6250d",
+      "imports_checked": {
+        "FirstPoleJetTrace": "89e94aa022aa8a003c75fc376f4da79449ed49204d1db3bc8717019e63466b3a",
+        "FirstPoleRadical": "8a0d1dcbc83e6fb4c6d6926761556847978e393c113d64291db250ae0596aff9"
+      }
+    },
+    "FirstPolePrimal": {
+      "source": "6ff380689277f28121407382ca95f7452748fd12a689865d13a9fab45bfe9824",
+      "root": "here",
+      "compiled_source": "6ff380689277f28121407382ca95f7452748fd12a689865d13a9fab45bfe9824",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "771f0824084dd5b9d7e5c64dda2914cc893450e0621ea295fd0c996bfde4410c",
+      "imports": [
+        "FirstPoleJointVanish",
+        "FirstPoleNonzero"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Tail.visible_remainder' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.pole_quotient' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.target_hidden_division' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "d80af4f145eecca29a4850417ef35e06b451477dd1dac24671c441b59a72da3b",
+      "imports_checked": {
+        "FirstPoleJointVanish": "e9f0396d0c7d0e5bea95016c0c68d875be3123b43b6d2486bd0e58b001353e42",
+        "FirstPoleNonzero": "af3150f646716b721e78ba7e0b2cf2170c57d269f186260ebbc67f4501a8a9af"
+      }
+    },
+    "FirstPoleEvenLabels": {
+      "source": "4acac03469b4a57585d668510a96c18b011414a8fc0151a065e411fb443dd59f",
+      "root": "here",
+      "compiled_source": "4acac03469b4a57585d668510a96c18b011414a8fc0151a065e411fb443dd59f",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "2be0b45c6d8fbc7c7319afbe65c5a721c620a5263896ac136e76f8afbd2bf632",
+      "imports": [
+        "FirstPoleGradedPair"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Tail.written.leading' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.written.quadratics' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.even_few' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "a261863dc2e9cf047f0768dd8cbe1171fa55aa135e2d19ead1bfc89d3c303e62",
+      "imports_checked": {
+        "FirstPoleGradedPair": "eef96b9d8d18fb13e293b888029ec941eb8ee51fe983c48fda7e8e5da2720377"
+      }
+    },
+    "FirstPoleCensus": {
+      "source": "4addd5387b935d760f5d0b894b2f1fdb9e83b7bdf31502af8f9c3b599817ff93",
+      "root": "here",
+      "compiled_source": "4addd5387b935d760f5d0b894b2f1fdb9e83b7bdf31502af8f9c3b599817ff93",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "9f82597b11ffdee498351ec1beaf745103f463b0b4064ed99e2a8bed7d61a69e",
+      "imports": [
+        "FirstPoleEvenLabels"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Tail.even_fifteen' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "38369572876048248dc11e37cfa8ef1244229b504c68c5dbd8c994f7a600e2c8",
+      "imports_checked": {
+        "FirstPoleEvenLabels": "2be0b45c6d8fbc7c7319afbe65c5a721c620a5263896ac136e76f8afbd2bf632"
+      }
+    },
+    "FirstPoleDegreeCut": {
+      "source": "1d6f0363ee5e207839156db50a97357d78d3e8e042e45ceb7b1ed3e762ac3562",
+      "root": "here",
+      "compiled_source": "1d6f0363ee5e207839156db50a97357d78d3e8e042e45ceb7b1ed3e762ac3562",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "642a4292894188202be9eab2e015563d055b53c5a427609f2f56bef49a2486d5",
+      "imports": [
+        "FirstPoleEvenLabels"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Tail.degree_six_divisor' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.constant_variation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "9fa2368e9844a7d33661b52213434df7de11c8b23df473101fb421a71dd99d7d",
+      "imports_checked": {
+        "FirstPoleEvenLabels": "2be0b45c6d8fbc7c7319afbe65c5a721c620a5263896ac136e76f8afbd2bf632"
+      }
+    },
+    "FirstPoleNullModes": {
+      "source": "60d82a0332d26917ad349027fb2a70a89987c805ca127b13e5fb2f7a24aa395d",
+      "root": "here",
+      "compiled_source": "60d82a0332d26917ad349027fb2a70a89987c805ca127b13e5fb2f7a24aa395d",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "89ac240a78ef934707e02fa527ae89faebb83f460a536d37d6a3ab0339ed59fb",
+      "imports": [
+        "FirstPolePrimal",
+        "FirstPoleCensus",
+        "FirstPoleDegreeCut"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Tail.odd_variation_degree' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "02f367a07ac1d7708810bc785fc0a60daf69f086a2338853f834899e3a9a9a9f",
+      "imports_checked": {
+        "FirstPolePrimal": "771f0824084dd5b9d7e5c64dda2914cc893450e0621ea295fd0c996bfde4410c",
+        "FirstPoleCensus": "9f82597b11ffdee498351ec1beaf745103f463b0b4064ed99e2a8bed7d61a69e",
+        "FirstPoleDegreeCut": "642a4292894188202be9eab2e015563d055b53c5a427609f2f56bef49a2486d5"
+      }
     }
   },
   "checks": {
@@ -37296,6 +37846,76 @@
         "FirstPoleVisible": "74f2e9b567ac4bb3821c8b4fa6fd124c17687c7ac4c1df4e8b30ba73d80e798d"
       },
       "method": "leanchecker -v"
+    },
+    "Sequential_27ca495713a5bcc633cc3067": {
+      "exit": 0,
+      "log": "a44f6590ef93f84f6178b94d7abb5fcb3f0bbab3fc82ce15f9eb25ad03649edf",
+      "objects": {
+        "FirstSliceBulk019M00048": "029ef6fd3a1ae3f4fca228cf8a9fe25c7b3f64741b2e8e65a7b8979532635918",
+        "FirstSliceBulk019M00049": "dd4426a228810a384052a88755d36080d1bc16dc9d58a4f0124c89109818bb6d",
+        "FirstSliceBulk019M00050": "13cde1bc3f10d3cafbab7b5af6d6d58ccd0c5205f0b757d51c8a6a2d44120a0e"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "FirstSliceBulk019M00048",
+        "FirstSliceBulk019M00049",
+        "FirstSliceBulk019M00050"
+      ]
+    },
+    "Sequential_ea837ce7720a4634049d08bc": {
+      "exit": 0,
+      "log": "71f60a97173b6a4d9beb30de73b4a03ffbb9b0c4014eac6e0adaaa9221efc90e",
+      "objects": {
+        "FirstSliceBulk019M00051": "ebb55f78732c1882be1a94993ef78ec84ad49f84226209ae42cf3953b47215d1",
+        "FirstSliceBulk019M00052": "bf460edd9b990dd3acb99eef5298e103dbb7dcf153ff5970ceacfe35cedd149c"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "FirstSliceBulk019M00051",
+        "FirstSliceBulk019M00052"
+      ]
+    },
+    "Graph_db40558be5d5e747de81319f": {
+      "exit": 0,
+      "log": "c658bd15ce56a411842b93aa34c2b8d7344cc365d2d9788b0af76d83a68bddc8",
+      "objects": {
+        "FirstPoleRadical": "8a0d1dcbc83e6fb4c6d6926761556847978e393c113d64291db250ae0596aff9",
+        "FirstPoleColumnShift": "55f123d7b404b48cc60de805c01f08b8b1925136e0ce10fa075528a02af91ee2",
+        "FirstPoleGradedPair": "eef96b9d8d18fb13e293b888029ec941eb8ee51fe983c48fda7e8e5da2720377",
+        "FirstPoleJointVanish": "e9f0396d0c7d0e5bea95016c0c68d875be3123b43b6d2486bd0e58b001353e42",
+        "FirstPoleJetTrace": "89e94aa022aa8a003c75fc376f4da79449ed49204d1db3bc8717019e63466b3a",
+        "FirstPoleNonzero": "af3150f646716b721e78ba7e0b2cf2170c57d269f186260ebbc67f4501a8a9af",
+        "FirstPolePrimal": "771f0824084dd5b9d7e5c64dda2914cc893450e0621ea295fd0c996bfde4410c",
+        "FirstPoleEvenLabels": "2be0b45c6d8fbc7c7319afbe65c5a721c620a5263896ac136e76f8afbd2bf632",
+        "FirstPoleCensus": "9f82597b11ffdee498351ec1beaf745103f463b0b4064ed99e2a8bed7d61a69e",
+        "FirstPoleDegreeCut": "642a4292894188202be9eab2e015563d055b53c5a427609f2f56bef49a2486d5"
+      },
+      "method": "Lean.Kernel.Environment.replay graph",
+      "checker": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "modules": [
+        "FirstPoleRadical",
+        "FirstPoleColumnShift",
+        "FirstPoleGradedPair",
+        "FirstPoleJointVanish",
+        "FirstPoleJetTrace",
+        "FirstPoleNonzero",
+        "FirstPolePrimal",
+        "FirstPoleEvenLabels",
+        "FirstPoleCensus",
+        "FirstPoleDegreeCut"
+      ],
+      "lean": "9f17e82cc15a9b041196ed12899cee65db0791847a3777fbe1953d1aebaf7c9c",
+      "checker_object": "76ce36adce4033272a401fc6e316826b2ae1d7e48ea0d6213e85acf07b316118"
+    },
+    "Stock_FirstPoleNullModes": {
+      "exit": 0,
+      "log": "c6608e8c98a03190fc98e2cc071618aaf188c47737d25e684842f8d523312b17",
+      "objects": {
+        "FirstPoleNullModes": "89ac240a78ef934707e02fa527ae89faebb83f460a536d37d6a3ab0339ed59fb"
+      },
+      "method": "leanchecker -v"
     }
   },
   "audits": {
@@ -39339,6 +39959,43 @@
         "FirstPoleSpin": 14,
         "FirstPoleVisible": 15
       }
+    },
+    "FirstSliceGroup019M00048To00050": {
+      "exit": 0,
+      "log": "e1a12588fc91cf2d3cf012adbfb34bc5aadcf55101aa2e7d253cd61c67a6d1b7",
+      "source": "2fb53429af645db749c2265e3ff1309444b5725661c0c0e92335ae52decff856",
+      "counts": {
+        "FirstSliceBulk019M00048": 1045,
+        "FirstSliceBulk019M00049": 518,
+        "FirstSliceBulk019M00050": 782
+      }
+    },
+    "FirstSliceGroup019M00051To00052": {
+      "exit": 0,
+      "log": "96153d95c6e8bb6e37c94e22bae0d414fa87eaea2710abe7b4547f1df0c94ee5",
+      "source": "032a006a58d897469a0f1abb45cc7cd6a13cacfc1293e7ad1044f641ecc56aa4",
+      "counts": {
+        "FirstSliceBulk019M00051": 541,
+        "FirstSliceBulk019M00052": 421
+      }
+    },
+    "PoleOddTraceParts157a8db620b2": {
+      "exit": 0,
+      "log": "a6636a8fd2a43364bc8082b6d4c5e7703f79bf36ed7830bb28fd1a1dcff78776",
+      "source": "f91dc5c039a7491c3627e6778a84743de85c491d297158ee67facef76e9c3d54",
+      "counts": {
+        "FirstPoleRadical": 8,
+        "FirstPoleColumnShift": 4,
+        "FirstPoleGradedPair": 23,
+        "FirstPoleJointVanish": 11,
+        "FirstPoleJetTrace": 15,
+        "FirstPoleNonzero": 5,
+        "FirstPolePrimal": 3,
+        "FirstPoleEvenLabels": 13,
+        "FirstPoleCensus": 1,
+        "FirstPoleDegreeCut": 5,
+        "FirstPoleNullModes": 1
+      }
     }
   },
   "reused": {
@@ -41151,7 +41808,7 @@
       "verbose": false
     }
   },
-  "declarations": 140103,
+  "declarations": 143499,
   "supplementary": {
     "Imports_SixthActualNumeratorSource": {
       "exit": 0,
