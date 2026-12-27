@@ -63,7 +63,7 @@ theorem actual_quotient (h : Model ν Y w) (g : w.g=1) (z : K) :
   have l6 : L.coeff 6=w.f := ok.L6
   have l5 : L.coeff 5=w.g := ok.L5
   simp only [ite_eq_right (by decide : (6:ℕ)≠3),ite_eq_right (by decide : (5:ℕ)≠3),
-    ite_eq_left rfl,shiftLin,ite_eq_right (by decide : (5:ℕ)≠6),
+    if_true,shiftLin,ite_eq_right (by decide : (5:ℕ)≠6),
     ite_eq_right (by decide : (3:ℕ)≠6),ite_eq_right (by decide : (3:ℕ)≠5),
     l6,l5,g,sub_zero,one_mul,s6,s5,s3,b2,b1] at c6 c5 c3
   have md : m=L.coeff 3-W.coeff 2-W.coeff 1*w.f-P.coeff 11 := by
@@ -209,7 +209,7 @@ theorem choose [IsAlgClosed K] (A : ValuationSubring K) (Y : K[X]) (w : RowInput
     rw [he,eq,aa,pow_add,pow_mul] at hi
     refine Or.inr (Or.inr (low.eq_of_not_lt ?_))
     intro t
-    have pk : c k≠0 := by fin_cases k <;> decide
+    have pk : c k≠0 := (show ∀ u : Fin 7, c u ≠ 0 by decide) k
     exact ((major k).trans_lt (mul_lt_mul_of_pos_left (pow_lt_pow_left₀ t zero_le pk)
       (pow_pos (v.pos_iff.mpr un) _))).ne hi
   rcases (show i=7 ∨ i=8 by omega) with rfl|rfl

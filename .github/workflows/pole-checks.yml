@@ -87,3 +87,30 @@ jobs:
             ${{ runner.temp }}/check-work/Objects
             ${{ runner.temp }}/check-work/Records
           key: complete-pencils-4371-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/cache/save@v4
+        if: failure() && steps.conclusion.outcome == 'failure'
+        with:
+          path: |
+            ${{ runner.temp }}/check-work/Objects/FirstPeakFifth*
+            ${{ runner.temp }}/check-work/Records/FirstPeakFifth*
+            ${{ runner.temp }}/check-work/Objects/FirstPeakOcticForce*
+            ${{ runner.temp }}/check-work/Records/FirstPeakOcticForce*
+            ${{ runner.temp }}/check-work/Objects/FirstPeakOcticJet*
+            ${{ runner.temp }}/check-work/Records/FirstPeakOcticJet*
+            ${{ runner.temp }}/check-work/Objects/FirstPeakOcticMidPrimary*
+            ${{ runner.temp }}/check-work/Records/FirstPeakOcticMidPrimary*
+            ${{ runner.temp }}/check-work/Objects/FirstPeakOcticMidRefined*
+            ${{ runner.temp }}/check-work/Records/FirstPeakOcticMidRefined*
+            ${{ runner.temp }}/check-work/Objects/FirstPeakOcticMiddleBridge*
+            ${{ runner.temp }}/check-work/Records/FirstPeakOcticMiddleBridge*
+            ${{ runner.temp }}/check-work/Objects/FirstPeakOcticSectors*
+            ${{ runner.temp }}/check-work/Records/FirstPeakOcticSectors*
+            ${{ runner.temp }}/check-work/Objects/FirstPeakTenthQuarticSixth*
+            ${{ runner.temp }}/check-work/Records/FirstPeakTenthQuarticSixth*
+            ${{ runner.temp }}/check-work/Objects/FirstPeakThinUnit*
+            ${{ runner.temp }}/check-work/Records/FirstPeakThinUnit*
+            ${{ runner.temp }}/check-work/Objects/FirstPeakThinOriginal*
+            ${{ runner.temp }}/check-work/Records/FirstPeakThinOriginal*
+            ${{ runner.temp }}/check-work/Objects/FirstPeakThinWindow*
+            ${{ runner.temp }}/check-work/Records/FirstPeakThinWindow*
+          key: pencil-progress-4371-${{ github.run_id }}-${{ github.run_attempt }}
