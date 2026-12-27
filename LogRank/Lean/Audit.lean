@@ -174,6 +174,12 @@ open Lean
 #print axioms LogRank.Coupling.law_heavy
 #print axioms LogRank.Coupling.failure_iff_couplings
 #print axioms LogRank.Coupling.failure_iff_uniform
+#print axioms LogRank.Masking.joint
+#print axioms LogRank.Masking.reserve
+#print axioms LogRank.Masking.select
+#print axioms LogRank.Masking.avoid
+#print axioms LogRank.Masking.claim_iff_discount
+#print axioms LogRank.Masking.failure_iff_exclusion
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -851,7 +857,35 @@ private def expected : List (Name × List Name) := [
   (``LogRank.Coupling.failure_iff_uniform, [
     ``LogRank.Coupling.all_priors,
     ``LogRank.Coupling.UniformLaws.failure,
-    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Masking.joint, [
+    ``LogRank.Masking.resolution,
+    ``LogRank.Paired.pairs_span,
+    ``LogRank.Paired.rank_mod,
+    ``LogRank.Paired.blend_product]),
+  (``LogRank.Masking.reserve, [
+    ``LogRank.Masking.large_thick,
+    ``LogRank.Exceptional.Locked.expands]),
+  (``LogRank.Masking.select, [
+    ``LogRank.Masking.amplification,
+    ``LogRank.Masking.joint,
+    ``LogRank.Masking.reserve]),
+  (``LogRank.Masking.avoid, [
+    ``LogRank.Masking.blocked,
+    ``LogRank.Masking.Cheap.kill,
+    ``LogRank.Masking.select,
+    ``LogRank.Coupling.all_priors,
+    ``LogRank.Coupling.law_heavy]),
+  (``LogRank.Masking.claim_iff_discount, [
+    ``LogRank.Masking.strip_discount,
+    ``LogRank.Masking.obstruction,
+    ``LogRank.Masking.select,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Masking.failure_iff_exclusion, [
+    ``LogRank.Masking.avoid,
+    ``LogRank.Masking.obstruction,
+    ``LogRank.Masking.test_of_claim,
+    ``LogRank.Masking.of_failure])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

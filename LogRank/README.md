@@ -377,6 +377,31 @@ Conversely, even if both prescribed laws are just uniform, existence of such tab
 
 For the forward proof, [BlockEdge.lean](Lean/LogRank/BlockEdge.lean) runs the weak-edge argument on each large subrectangle with parameter $2H$. [SupplySteps.lean](Lean/LogRank/SupplySteps.lean) adds $(B-2)J$ unit laws, always on row and column sets with remaining capacity. Their row and column totals never exceed $BJp$ and $BJq$. [CompleteWeights.lean](Lean/LogRank/CompleteWeights.lean) adds the product of the two deficit vectors divided by $2J$. This has total mass $2J$. [FillVotes.lean](Lean/LogRank/FillVotes.lean) charges that mass on every test and proves strict balance at parameter $H$ after normalization. [LawRank.lean](Lean/LogRank/LawRank.lean) uses only the marginal upper bounds to transfer rank retention.
 
+## Rank of entrywise products after deletions
+
+Write $K(h)=64h^2$, $T(h)=2048h^3$ and $D(h)=2^{(K(h)+1)K(h)}$. A space is encoded at $K$ when every member is a polynomial of degree at most $2^K$ in at most $K$ common real functions. The parameter functions on opposite sides can differ. In particular a space of dimension at most $K$ qualifies.
+
+[MaskCriterion.lean](Lean/LogRank/MaskCriterion.lean) gives a test equivalent to the original claim. The constants $A,p$ in $h=(A+1)\ell(s)^{p+1}$ must work on every nonempty symmetric table $G$ of real rank $s\ge3$. For each table the required choices, in order, are as follows.
+
+1. Choose an ambient space of functions on each side of dimension at most $D(h)$.
+2. Allow **arbitrary** deletions of at most a $2^{-T(h)}$ fraction of the rows and of the columns. Write $G'$ for the remaining submatrix.
+3. For each such pair of deletions find a real matrix $N$ of rank $m>0$ on the remaining cells. Its column and row spaces must lie in the restrictions of the chosen spaces and be encoded at $K(h)$. Require
+   $$
+   \operatorname{rank}(G'\circ N)\le (1-4/K(h))s m,
+   $$
+   where $\circ$ is entrywise multiplication.
+
+The forward proof uses the earlier real menu to obtain a strip, then a [rank-one mask](Lean/LogRank/TagDiscount.lean). For the reverse implication, failure of the conjecture yields a table with the following stronger property at the larger scale $H\ge h$. For **any** two ambient spaces within the bounds at $H$, [one restriction](Lean/LogRank/MaskAmplification.lean) excludes *all* the indicated savings at once. The proof controls the space of products on each side on a [large restriction](Lean/LogRank/LargeThick.lean), then applies a [paired rank inequality](Lean/LogRank/ProductRankBound.lean). No bound on the magnitudes of entries of $N$ is used.
+
+[MaskAvoidance.lean](Lean/LogRank/MaskAvoidance.lean) connects this conclusion to the coupling test. Choose the two ambient spaces. There is a balanced law with marginals uniform on the surviving sides and with the same heavy-rectangle rank guarantee. Every encoded full-size mask $N$ in those spaces that permits **any** real matrix $L$ with
+$$
+ \operatorname{rank}L+\operatorname{rank}((L-G)\circ N)
+ \le (1-4/K(H))s
+$$
+vanishes on the support of that law. In fact it vanishes on the entire surviving rectangle. This includes agreement of $L$ and $G$ wherever $N$ is nonzero. The choices of exceptional strips and law can depend on the two ambient spaces.
+
+This leaves open the construction of masks meeting the uniform rank saving, or a proof that the full obstruction occurs at every scale.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.
