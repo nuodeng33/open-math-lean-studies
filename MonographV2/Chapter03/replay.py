@@ -191,6 +191,31 @@ POLE_REPORTS = {
                 "MultiplicationBudget.StagesB.src₂.eq_1": 0,
             },
         }),
+    "SecondPoleAudit8f2572469a32fa": (
+        "8b9e1a03ca05f8f28e6b44b96a53a7a6308dcd628d703756fe5604d7a8d1bc57", {
+            "SecondPoleLinkTenQuadratic": {
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.shiftPair.eq_1": 3,
+            },
+            "SecondPoleLinkPairInputs": {
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.shiftPair.eq_1": 3,
+                "MultiplicationBudget.BReflection.Semilinear.actualSecondShiftedA.eq_1": 3,
+                "MultiplicationBudget.BReflection.Semilinear.secondFiniteShiftedB.eq_1": 3,
+            },
+            "SecondPoleLinkSevenInputs": {
+                "MultiplicationBudget.BReflection.Semilinear.actualSecondShiftedA.eq_1": 3,
+                "MultiplicationBudget.BReflection.Semilinear.secondFiniteShiftedB.eq_1": 3,
+            },
+            "SecondPoleLinkCubicOriginal": {
+                "MultiplicationBudget.BRowBridge.secS.eq_1": 3,
+            },
+        }),
+    "SecondPoleAudit7cc28e4ca0686c": (
+        "5a03cb50193ec8368a78acb871645e5ca786d711554b400fe3411b4f27cc0656", {
+            "SecondPoleLinkLostTop": {
+                "MultiplicationBudget.BReflection.Semilinear.actualSecondShiftedA.eq_1": 3,
+                "MultiplicationBudget.BReflection.Semilinear.secondFiniteShiftedB.eq_1": 3,
+            },
+        }),
 }
 POLE_NAMES = {name for _,signature in POLE_REPORTS.values()
               for row in signature.values() for name in row}
