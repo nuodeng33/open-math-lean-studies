@@ -7,3 +7,5 @@ Run `python -B MonographV2/Branches019Receipts/replay.py` from the repository ro
 | Restriction | Original modules | Checked modules | Declaration entries | Named claims |
 | --- | ---: | ---: | ---: | ---: |
 | [$x=0$](Evidence/axis.b64) | 53 | 135 | 37117 | 2 |
+| [$D=0$](Evidence/singular.b64) | 95 | 306 | 50693 | 2 |
+| [$f=0$](Evidence/zerof.b64) | 77 | 203 | 44332 | 2 |
