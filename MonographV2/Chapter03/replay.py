@@ -69,6 +69,9 @@ def clean(text, name):
 
 # Both row files unfold the same definition in QuarterRankModel. The shared
 # client QuarterRankHead imports both. Keep both generated equation records.
+# Both shape proofs use the same Laurent coefficient function.
+ELL = "MF25.ReflectionSixthPacket.RatJet.Sixth.ell.eq_1"
+ELL_DIGEST = "bbf33471c92568114081453cf467e324094468bf3ab94d06eee28b1e017ec39a"
 SEVENTH = "MultiplicationBudget.BReflection.QuarterRank.seventh.eq_1"
 SEVENTH_DIGEST = "81e760207d13092a8bd7b229750545f617e85ce127e813abaf3d0711a5b1e923"
 
@@ -93,8 +96,14 @@ def validate_audit(text, counts):
                 {x["module"] for x in pair} == {"QuarterRankRowsM", "QuarterRankRowsH"} and
                 all(x.get("theorem") is True and "line" in x and x["line"] is None
                     and x["axioms"] == ["propext"] for x in pair), "seventh equation")
+    if ELL in named or {"SixthPacketFirstShape", "SixthPacketDeepShape"} <= counts.keys():
+        pair = [x for x in entries if x["name"] == ELL]
+        require(digest(text.encode()) == ELL_DIGEST and len(pair) == 2 and
+                {x["module"] for x in pair} == {"SixthPacketFirstShape", "SixthPacketDeepShape"} and
+                all(x.get("theorem") is True and "line" in x and x["line"] is None
+                    and x["axioms"] == ["propext", "Classical.choice", "Quot.sound"] for x in pair), "shared jet equation")
     for d in entries:
-        if d["name"] in repeated and d["name"] != SEVENTH:
+        if d["name"] in repeated and d["name"] not in (SEVENTH, ELL):
             require(d["module"].startswith("FirstRank.") and d["theorem"] is True
                     and "line" in d and d["line"] is None and d["axioms"] == ["propext"]
                     and re.fullmatch(r"MultiplicationBudget\.BReflection\.FirstRank\.row(?:[0-9]|1[0-3])\.eq_1",

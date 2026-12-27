@@ -89,7 +89,15 @@
     "FirstSliceBulk019M00005",
     "BReflection.WeightedOriginalResidue",
     "BReflection.Mod31CoeffReduction",
-    "FirstSliceBulk019M00009"
+    "FirstSliceBulk019M00009",
+    "SixthBranchDifferential",
+    "SixthBranchRows",
+    "SixthBranchBoundary",
+    "SixthBranchPairs",
+    "SixthBranchPolynomial",
+    "SixthBranchCells",
+    "SixthBranchForce",
+    "SixthBranchQuotients"
   ],
   "claims": {
     "MF25.ReflectionSixthPacket.RatJet.secondIdealCheck_preserve": {
@@ -5883,6 +5891,1042 @@
     },
     "MultiplicationBudget.BReflection.valuation_int_fraction_lift": {
       "module": "BReflection.Mod31CoeffReduction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.compare_coeff": {
+      "module": "SixthBranchDifferential",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.simple_of_dual": {
+      "module": "SixthBranchDifferential",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.expansion": {
+      "module": "SixthBranchDifferential",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.Sixth.Form.independent_nonzero": {
+      "module": "SixthPacketGeneric",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.Sixth.ell_ne": {
+      "module": "SixthPacketGeneric",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.Sixth.pivot": {
+      "module": "SixthPacketGeneric",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.Sixth.label_nonzero": {
+      "module": "SixthPacketGeneric",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.Sixth.delta_eval": {
+      "module": "SixthPacketGeneric",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.Sixth.correction_zero": {
+      "module": "SixthPacketGeneric",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.Sixth.Form.correct": {
+      "module": "SixthPacketGeneric",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.Sixth.reduction": {
+      "module": "SixthPacketGeneric",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.Sixth.Form.literal": {
+      "module": "SixthPacketGeneric",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.Sixth.Form.map_eval": {
+      "module": "SixthPacketGeneric",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.second_split": {
+      "module": "SixthPacketBranches",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.first_sum": {
+      "module": "SixthPacketBranches",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.second_increment": {
+      "module": "SixthPacketBranches",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.packet_even": {
+      "module": "SixthPacketBranches",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.Sixth.Solution.polynomial_congr": {
+      "module": "SixthPacketBranches",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.second_simple": {
+      "module": "SixthPacketBranches",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.packet_count": {
+      "module": "SixthPacketBranches",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.first_complete": {
+      "module": "SixthPacketBranches",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.first_simple": {
+      "module": "SixthPacketBranches",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.first_increment": {
+      "module": "SixthPacketBranches",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.second_complete": {
+      "module": "SixthPacketBranches",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.first_split": {
+      "module": "SixthPacketBranches",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.second_sum": {
+      "module": "SixthPacketBranches",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Adic.adic_fixed_point": {
+      "module": "SixthPacketSeriesLift",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Adic.linear_close": {
+      "module": "SixthPacketSeriesLift",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Adic.series_implicit": {
+      "module": "SixthPacketSeriesLift",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Adic.unique_implicit": {
+      "module": "SixthPacketSeriesLift",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Adic.remainder_bound": {
+      "module": "SixthPacketSeriesLift",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.initial_eval": {
+      "module": "SixthBranchRows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.test_injective": {
+      "module": "SixthBranchRows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.unique_rows": {
+      "module": "SixthBranchRows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.simple_rows": {
+      "module": "SixthBranchRows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.Sixth.First.solved_value": {
+      "module": "SixthPacketFirstShape",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.Sixth.First.table_valid": {
+      "module": "SixthPacketFirstShape",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.Sixth.First.transverse": {
+      "module": "SixthPacketFirstShape",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.Sixth.First.lastQ": {
+      "module": "SixthPacketFirstShape",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.Sixth.First.lastP": {
+      "module": "SixthPacketFirstShape",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.Sixth.First.all_pivots": {
+      "module": "SixthPacketFirstShape",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.Sixth.First.value_generic": {
+      "module": "SixthPacketFirstShape",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.Sixth.First.test_value": {
+      "module": "SixthPacketFirstShape",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.Sixth.Deep.value_generic": {
+      "module": "SixthPacketDeepShape",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.Sixth.Deep.transverse": {
+      "module": "SixthPacketDeepShape",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.Sixth.Deep.solved_value": {
+      "module": "SixthPacketDeepShape",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.Sixth.Deep.lastP": {
+      "module": "SixthPacketDeepShape",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.Sixth.Deep.lastQ": {
+      "module": "SixthPacketDeepShape",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.Sixth.Deep.test_value": {
+      "module": "SixthPacketDeepShape",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.Sixth.Deep.all_pivots": {
+      "module": "SixthPacketDeepShape",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.Sixth.Deep.table_valid": {
+      "module": "SixthPacketDeepShape",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Boundary.intermediate_zero": {
+      "module": "SixthBranchBoundary",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Boundary.first_infinity": {
+      "module": "SixthBranchBoundary",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Boundary.first_closed": {
+      "module": "SixthBranchBoundary",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.Sixth.deep_leading_count": {
+      "module": "SixthPacketLeading",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.RatJet.Sixth.first_leading_count": {
+      "module": "SixthPacketLeading",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Chart.packet_from_series": {
+      "module": "SixthPacketCompare",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.inverse_subst": {
+      "module": "SixthPacketCompare",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.local_order_count": {
+      "module": "SixthPacketCompare",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.parameter_relation": {
+      "module": "SixthPacketCompare",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.distinct_branch": {
+      "module": "SixthPacketCompare",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.series_solutions": {
+      "module": "SixthPacketCompare",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.local_fiber_equiv": {
+      "module": "SixthPacketCompare",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.scale_roots": {
+      "module": "SixthPacketCompare",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.parameter_nonzero": {
+      "module": "SixthPacketCompare",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Chart.Branches.direction_ne": {
+      "module": "SixthPacketEvaluation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Chart.Branches.coordinate_ne": {
+      "module": "SixthPacketEvaluation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Chart.Branches.same_parameter": {
+      "module": "SixthPacketEvaluation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Chart.Branches.point_nonzero": {
+      "module": "SixthPacketEvaluation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Chart.Branches.evaluate_injective": {
+      "module": "SixthPacketEvaluation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Charts.relation": {
+      "module": "SixthBranchPairs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Charts.distinct": {
+      "module": "SixthBranchPairs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Charts.covers_first": {
+      "module": "SixthBranchPairs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.first_lift": {
+      "module": "SixthBranchPairs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.first_ready": {
+      "module": "SixthBranchPairs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.unique_inner": {
+      "module": "SixthBranchPairs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.two_each": {
+      "module": "SixthBranchPairs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.deep_separated": {
+      "module": "SixthBranchPairs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Charts.centered": {
+      "module": "SixthBranchPairs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.deform_initial": {
+      "module": "SixthBranchPairs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Charts.covers_deep": {
+      "module": "SixthBranchPairs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.deep_lift": {
+      "module": "SixthBranchPairs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.deep_ready": {
+      "module": "SixthBranchPairs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Charts.nonzero": {
+      "module": "SixthBranchPairs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.deep_rigid": {
+      "module": "SixthBranchPairs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.first_separated": {
+      "module": "SixthBranchPairs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.exact_two_pairs": {
+      "module": "SixthBranchPairs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.first_rigid": {
+      "module": "SixthBranchPairs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Specializes.residue_rows": {
+      "module": "SixthBranchPairs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.exact_curves": {
+      "module": "SixthBranchPairs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.unique_shallow": {
+      "module": "SixthBranchPairs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Poly.head_zero": {
+      "module": "SixthBranchPolynomial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Poly.expand_zero": {
+      "module": "SixthBranchPolynomial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Poly.head_eval": {
+      "module": "SixthBranchPolynomial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Poly.expand_eval": {
+      "module": "SixthBranchPolynomial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Poly.initial_map": {
+      "module": "SixthBranchPolynomial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Poly.atPoint_map": {
+      "module": "SixthBranchPolynomial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Poly.Starts.formal": {
+      "module": "SixthBranchPolynomial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.difference": {
+      "module": "SixthBranchCells",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Face.parameter_eq": {
+      "module": "SixthBranchCells",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Face.label_injective": {
+      "module": "SixthBranchCells",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Face.at_most": {
+      "module": "SixthBranchCells",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.unique_local": {
+      "module": "SixthBranchCells",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Face.rigidity": {
+      "module": "SixthBranchCells",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.first_simple_table": {
+      "module": "SixthBranchCells",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Face.separate": {
+      "module": "SixthBranchCells",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.token_count": {
+      "module": "SixthBranchCells",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.unique_by_dual": {
+      "module": "SixthBranchCells",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Face.rows": {
+      "module": "SixthBranchCells",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.deep_simple_table": {
+      "module": "SixthBranchCells",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Reduction.reflect": {
+      "module": "SixthBranchForce",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Reduction.divide_out": {
+      "module": "SixthBranchForce",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Reduction.force": {
+      "module": "SixthBranchForce",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Lift.Reduction.value_one": {
+      "module": "SixthBranchForce",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Constant.sixth_change": {
+      "module": "SixthBranchQuotients",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Constant.seventh_identity": {
+      "module": "SixthBranchQuotients",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Constant.reciprocal_eq": {
+      "module": "SixthBranchQuotients",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Constant.original_iff": {
+      "module": "SixthBranchQuotients",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Constant.seventh_cleared": {
+      "module": "SixthBranchQuotients",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Constant.defect_low": {
+      "module": "SixthBranchQuotients",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Chart.genuine_encode": {
+      "module": "SixthBranchQuotients",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Constant.quotient_slots": {
+      "module": "SixthBranchQuotients",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Constant.elimination": {
+      "module": "SixthBranchQuotients",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Constant.remaining_iff": {
+      "module": "SixthBranchQuotients",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Constant.projected_slots": {
+      "module": "SixthBranchQuotients",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Constant.chart_iff": {
+      "module": "SixthBranchQuotients",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Chart.decode_encode": {
+      "module": "SixthBranchQuotients",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Chart.recovered_unique": {
+      "module": "SixthBranchQuotients",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Chart.encode_decode": {
+      "module": "SixthBranchQuotients",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MF25.ReflectionSixthPacket.Chart.genuine_decode": {
+      "module": "SixthBranchQuotients",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -15445,6 +16489,375 @@
         "FirstSliceBulk019M00008": "c3b3180ecea1058675a3ee0d077371c1fcfd6679f9524d80e7b4b5eac2b0aafb",
         "FirstSliceSwitch019D": "9e3c9d7423a016c6c1b9668118dd45e4f57ab6a587533eb5002b5867c28e7ebb"
       }
+    },
+    "SixthBranchDifferential": {
+      "source": "2f7bf8a7876b5db456094872d81f26bcb325dc3c6399d34ec59a899ca5b795d7",
+      "root": "here",
+      "compiled_source": "2f7bf8a7876b5db456094872d81f26bcb325dc3c6399d34ec59a899ca5b795d7",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "6e3556fc13796a5b2d35a0e6bc3e740faf241a531be474ce70bfed1b7d26a1b6",
+      "imports": [
+        "Mathlib.Algebra.DualNumber",
+        "Mathlib.Algebra.MvPolynomial.PDeriv",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.RingTheory.PowerSeries.Inverse",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.ApplyFun"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionSixthPacket.Lift.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.simple_of_dual' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.compare_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "92c0cc0233dba75486da25193f150ccafc086805d9229bf1826737cb81d8bd81",
+      "imports_checked": {}
+    },
+    "SixthPacketGeneric": {
+      "source": "80753f1e6fde8dd39654eb21bb0011b5e64f01852376705ba2db9862b159e6ac",
+      "root": "here",
+      "compiled_source": "80753f1e6fde8dd39654eb21bb0011b5e64f01852376705ba2db9862b159e6ac",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "f99ada4c06cc44984f389bc7d524d4ab7637dc14306d25da438c0c98cc0f43fc",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Rat",
+        "SixthRatJetLiteral",
+        "Mathlib.RingTheory.AlgebraicIndependent.Basic",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionSixthPacket.RatJet.Sixth.delta_eval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.RatJet.Sixth.correction_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.RatJet.Sixth.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.RatJet.Sixth.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.RatJet.Sixth.Form.correct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.RatJet.Sixth.Form.literal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.RatJet.Sixth.Form.map_eval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.RatJet.Sixth.Form.independent_nonzero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MF25.ReflectionSixthPacket.RatJet.Sixth.label_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.RatJet.Sixth.ell_ne' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "25b41720181a6e518b9de67220913ae876346ea978e117ee40e9f361d5879d75",
+      "imports_checked": {
+        "SixthRatJetLiteral": "821092bd83d1031122e432f75121bead55fbb3187f437362893e55213881beed"
+      }
+    },
+    "SixthPacketBranches": {
+      "source": "8b2e376763638fe824be3f755ee65a7ba584e93ba4ae053f1b93c24d5fe9625e",
+      "root": "here",
+      "compiled_source": "8b2e376763638fe824be3f755ee65a7ba584e93ba4ae053f1b93c24d5fe9625e",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "5a95ca2dceedda37551929b9b8f17e93818f2c12975ac284b03c0b4132b5728d",
+      "imports": [
+        "Mathlib.Algebra.Ring.Parity",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.FieldSimp",
+        "SixthPacketGeneric",
+        "Mathlib.Tactic.FinCases"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionSixthPacket.first_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.first_split' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.second_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.second_split' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.packet_count' depends on axioms: [propext]\n'MF25.ReflectionSixthPacket.packet_even' depends on axioms: [propext]\n'MF25.ReflectionSixthPacket.first_increment' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.second_increment' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.first_complete' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.second_complete' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.first_simple' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.second_simple' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.RatJet.Sixth.Solution.polynomial_congr' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MF25.ReflectionSixthPacket.RatJet.Sixth.Solution.Data.eliminate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "6fff95295fe16e1b38807b8296b735a5831d821e4c4aaaba8107360d1740abc9",
+      "imports_checked": {
+        "SixthPacketGeneric": "f99ada4c06cc44984f389bc7d524d4ab7637dc14306d25da438c0c98cc0f43fc"
+      }
+    },
+    "SixthPacketSeriesLift": {
+      "source": "d07a79cd43e01da4a0a94e78684b100545353dd0d22fe81b431090e154987fda",
+      "root": "here",
+      "compiled_source": "d07a79cd43e01da4a0a94e78684b100545353dd0d22fe81b431090e154987fda",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "4c0ad83c393d61a3eeb24130a3a75298c3bf9352433996dffb0c55d95ad449ed",
+      "imports": [
+        "Mathlib.RingTheory.AdicCompletion.Basic",
+        "Mathlib.LinearAlgebra.SModEq.Basic",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Choose",
+        "Mathlib.Algebra.MvPolynomial.PDeriv",
+        "Mathlib.Tactic.Convert",
+        "Mathlib.RingTheory.AdicCompletion.Completeness",
+        "Mathlib.RingTheory.PowerSeries.Inverse",
+        "Mathlib.LinearAlgebra.Matrix.ToLinearEquiv"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionSixthPacket.Adic.adic_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Adic.remainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Adic.linear_close' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Adic.unique_implicit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Adic.series_implicit' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "d035b40afaac34169a3fb749ba9657b2ccc861577ebc788e42ee23dff58128f6",
+      "imports_checked": {}
+    },
+    "SixthBranchRows": {
+      "source": "1215484d75263361642a787cf6e5c72893764af8ebb838ed5981f0344af207a7",
+      "root": "here",
+      "compiled_source": "1215484d75263361642a787cf6e5c72893764af8ebb838ed5981f0344af207a7",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "4596caaef4cbafefd8fecea3f03dc2a6d59de848c50ef09a9a0430153eee1f71",
+      "imports": [
+        "SixthBranchDifferential",
+        "SixthPacketBranches",
+        "SixthPacketSeriesLift",
+        "SixthRatJetNaturality"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionSixthPacket.Lift.initial_eval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.test_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.simple_rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.unique_rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "9a7b3e53c4f6bd1360a2c598e40d4bd86cbd01836b2abe75e83cb0efa518a818",
+      "imports_checked": {
+        "SixthBranchDifferential": "6e3556fc13796a5b2d35a0e6bc3e740faf241a531be474ce70bfed1b7d26a1b6",
+        "SixthPacketBranches": "5a95ca2dceedda37551929b9b8f17e93818f2c12975ac284b03c0b4132b5728d",
+        "SixthPacketSeriesLift": "4c0ad83c393d61a3eeb24130a3a75298c3bf9352433996dffb0c55d95ad449ed",
+        "SixthRatJetNaturality": "b5db6ae9814c800ea430cabff2303982226ae44c4813c7ba4057d3338f6726c5"
+      }
+    },
+    "SixthPacketFirstData": {
+      "source": "4c2b8e134585a73caf891d58734dcd7fb9be309122967db827f4c8de3c2eb872",
+      "root": "here",
+      "compiled_source": "4c2b8e134585a73caf891d58734dcd7fb9be309122967db827f4c8de3c2eb872",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "f68e2208ef1d153e3cdb3b9b8fe1fa10fe70e19277c10c6fc003e6d2fe632b3e",
+      "imports": [
+        "SixthPacketGeneric"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "SixthPacketGeneric": "f99ada4c06cc44984f389bc7d524d4ab7637dc14306d25da438c0c98cc0f43fc"
+      }
+    },
+    "SixthPacketFirstShape": {
+      "source": "51caa9be3741c76f2b23dbfc569c9265efe82b31a532416b10d95d1a479b71ec",
+      "root": "here",
+      "compiled_source": "51caa9be3741c76f2b23dbfc569c9265efe82b31a532416b10d95d1a479b71ec",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "17e68c921563dce1cc1e7e9ee512d70deab7201bb1dd8c9404326c520cfbfb8e",
+      "imports": [
+        "SixthPacketFirstData",
+        "SixthPacketGeneric",
+        "SixthPacketBranches",
+        "Mathlib.Data.Fin.VecNotation"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionSixthPacket.RatJet.Sixth.First.all_pivots' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.RatJet.Sixth.First.solved_value' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.RatJet.Sixth.First.test_value' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.RatJet.Sixth.First.value_generic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.RatJet.Sixth.First.lastP' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.RatJet.Sixth.First.lastQ' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.RatJet.Sixth.First.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.RatJet.Sixth.First.table_valid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.RatJet.Sixth.First.two_coordinates' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "25e95913f733c05acbf120819408e9c7cf897fef11975ecf10d0588e5e1d70a0",
+      "imports_checked": {
+        "SixthPacketFirstData": "f68e2208ef1d153e3cdb3b9b8fe1fa10fe70e19277c10c6fc003e6d2fe632b3e",
+        "SixthPacketGeneric": "f99ada4c06cc44984f389bc7d524d4ab7637dc14306d25da438c0c98cc0f43fc",
+        "SixthPacketBranches": "5a95ca2dceedda37551929b9b8f17e93818f2c12975ac284b03c0b4132b5728d"
+      }
+    },
+    "SixthPacketDeepData": {
+      "source": "7cd293bdea811574836a95b9895838a666bbad00a5837f07d2d4bbdf69182d65",
+      "root": "here",
+      "compiled_source": "7cd293bdea811574836a95b9895838a666bbad00a5837f07d2d4bbdf69182d65",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "b2220517241275a22d3c0add4fc522450d09bdef41e6af2ac437edc704d78a91",
+      "imports": [
+        "SixthPacketGeneric"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "SixthPacketGeneric": "f99ada4c06cc44984f389bc7d524d4ab7637dc14306d25da438c0c98cc0f43fc"
+      }
+    },
+    "SixthPacketDeepShape": {
+      "source": "0356f4ec74d2d2dd706e2b4f925392817b63db8898718e70bdeea5af9b494b5a",
+      "root": "here",
+      "compiled_source": "0356f4ec74d2d2dd706e2b4f925392817b63db8898718e70bdeea5af9b494b5a",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "53ab540e182ecccb3657d9751505ede845173e6146beb7c691c7af95c80b9ba7",
+      "imports": [
+        "SixthPacketDeepData",
+        "SixthPacketGeneric",
+        "SixthPacketBranches",
+        "Mathlib.Data.Fin.VecNotation"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionSixthPacket.RatJet.Sixth.Deep.all_pivots' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.RatJet.Sixth.Deep.solved_value' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.RatJet.Sixth.Deep.test_value' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.RatJet.Sixth.Deep.value_generic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.RatJet.Sixth.Deep.lastP' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.RatJet.Sixth.Deep.lastQ' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.RatJet.Sixth.Deep.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.RatJet.Sixth.Deep.table_valid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.RatJet.Sixth.Deep.two_coordinates' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "aa2fd44c98eb046cd413d66f1b9f9ac701913612a03ecbacb178744149e3cb5d",
+      "imports_checked": {
+        "SixthPacketDeepData": "b2220517241275a22d3c0add4fc522450d09bdef41e6af2ac437edc704d78a91",
+        "SixthPacketGeneric": "f99ada4c06cc44984f389bc7d524d4ab7637dc14306d25da438c0c98cc0f43fc",
+        "SixthPacketBranches": "5a95ca2dceedda37551929b9b8f17e93818f2c12975ac284b03c0b4132b5728d"
+      }
+    },
+    "SixthBranchBoundary": {
+      "source": "34df124c09125261f5d83b71fbb142eeae8d0d7f6343ff16074432a8a0ced332",
+      "root": "here",
+      "compiled_source": "34df124c09125261f5d83b71fbb142eeae8d0d7f6343ff16074432a8a0ced332",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "4f54c594e9b82baf7c16ec89542d4bbd0162a84bb47254aa0944d0f312c3d1dd",
+      "imports": [
+        "SixthPacketFirstShape",
+        "SixthPacketDeepShape",
+        "SixthRatJetNaturality"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionSixthPacket.Boundary.first_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Boundary.first_closed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Boundary.intermediate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "88fd9d12ae1f0f82c609f01bb18cb3c9bb37247c90675c79395d9202fd2b0848",
+      "imports_checked": {
+        "SixthPacketFirstShape": "17e68c921563dce1cc1e7e9ee512d70deab7201bb1dd8c9404326c520cfbfb8e",
+        "SixthPacketDeepShape": "53ab540e182ecccb3657d9751505ede845173e6146beb7c691c7af95c80b9ba7",
+        "SixthRatJetNaturality": "b5db6ae9814c800ea430cabff2303982226ae44c4813c7ba4057d3338f6726c5"
+      }
+    },
+    "SixthPacketLeading": {
+      "source": "561761443f5f0b320bb00134d2d0a16ee35198dd33f6994d6fd9467e4a2f0c21",
+      "root": "here",
+      "compiled_source": "561761443f5f0b320bb00134d2d0a16ee35198dd33f6994d6fd9467e4a2f0c21",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "26f45a6582944bf44b23e775da7a6da8cd68ed5451899bca2d6e8618783cbde8",
+      "imports": [
+        "SixthPacketFirstShape",
+        "SixthPacketDeepShape",
+        "Mathlib.SetTheory.Cardinal.Finite"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionSixthPacket.RatJet.Sixth.first_leading_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.RatJet.Sixth.deep_leading_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "5e6e56a3d7e8d2c271bfaa93627883a0ab67782eb1170bf940d197fb7917da5b",
+      "imports_checked": {
+        "SixthPacketFirstShape": "17e68c921563dce1cc1e7e9ee512d70deab7201bb1dd8c9404326c520cfbfb8e",
+        "SixthPacketDeepShape": "53ab540e182ecccb3657d9751505ede845173e6146beb7c691c7af95c80b9ba7"
+      }
+    },
+    "SixthPacketCompare": {
+      "source": "28ac83188d1b7e5bdb28d8a84b423750eb7f285e10041041c87dcf45afbe14f9",
+      "root": "here",
+      "compiled_source": "28ac83188d1b7e5bdb28d8a84b423750eb7f285e10041041c87dcf45afbe14f9",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "934388fcbb48f0869d0daaf342f13fe1b77d81224665fda1f7082d196616d4f5",
+      "imports": [
+        "SixthPacketOrders",
+        "SixthPacketDeck"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionSixthPacket.inverse_subst' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.local_fiber_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.scale_roots' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.local_order_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Chart.packet_from_series' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.series_solutions' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.distinct_branch' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.parameter_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.parameter_relation' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "d031b4198fbf26298536794b4975619d1c484f42c8037e3595260a627d76d3cb",
+      "imports_checked": {
+        "SixthPacketOrders": "2f3697575e2b7640e02cd65eac10c225a980ee96b2c6cdc5eee4aa47f2de81ad",
+        "SixthPacketDeck": "4da6553730eeaa19cd79e595689bdd61e46a9d68a029dff97796817e911177d7"
+      }
+    },
+    "SixthPacketEvaluation": {
+      "source": "fc4d7a2708e89298b0542b6b403c949ac4ac48211f67da38cf2bbe9ef0a946e3",
+      "root": "here",
+      "compiled_source": "fc4d7a2708e89298b0542b6b403c949ac4ac48211f67da38cf2bbe9ef0a946e3",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "310e98daf75a619e882160948726dd7070b6359bcdee52131d3d7701c67b06fd",
+      "imports": [
+        "SixthPacketCompare",
+        "SixthPacketCenter"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionSixthPacket.Chart.Branches.direction_ne' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Chart.Branches.coordinate_ne' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Chart.Branches.same_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Chart.Branches.point_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Chart.Branches.evaluate_injective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "40d04934c35e1e9c1618d5880b23c9fb8b2a71569df3471d9ec03a7893b09dbd",
+      "imports_checked": {
+        "SixthPacketCompare": "934388fcbb48f0869d0daaf342f13fe1b77d81224665fda1f7082d196616d4f5",
+        "SixthPacketCenter": "bddbf23918d5b2ae8368f8bc895024982b1ae89eba335fc7e8073bdd43f943e1"
+      }
+    },
+    "SixthBranchPairs": {
+      "source": "da66f5eda52295b0fd7525fb150b4b06c64edf4ada3044d1821658ac48c08932",
+      "root": "here",
+      "compiled_source": "da66f5eda52295b0fd7525fb150b4b06c64edf4ada3044d1821658ac48c08932",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "ecb55d3adc083fb462527d851d34e77a78b4f03ce4806868e8a4215ed11f341c",
+      "imports": [
+        "SixthBranchRows",
+        "SixthPacketFirstShape",
+        "SixthPacketDeepShape",
+        "SixthPacketLeading",
+        "SixthPacketEvaluation",
+        "Mathlib.SetTheory.Cardinal.NatCard"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionSixthPacket.Lift.first_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.deep_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.first_ready' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.deep_ready' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.first_lift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.deep_lift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Specializes.residue_rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.unique_shallow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.unique_inner' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.shallowEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.innerEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.two_each' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.first_separated' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.deep_separated' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Charts.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Charts.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Charts.covers_first' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Charts.covers_deep' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Charts.relation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Charts.packet' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Charts.centered' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.deform_initial' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.exact_two_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.exact_curves' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "031277d7f7ac649fec78bd0de4f4b37fd6c68dcc15844425c80f76228362f0a9",
+      "imports_checked": {
+        "SixthBranchRows": "4596caaef4cbafefd8fecea3f03dc2a6d59de848c50ef09a9a0430153eee1f71",
+        "SixthPacketFirstShape": "17e68c921563dce1cc1e7e9ee512d70deab7201bb1dd8c9404326c520cfbfb8e",
+        "SixthPacketDeepShape": "53ab540e182ecccb3657d9751505ede845173e6146beb7c691c7af95c80b9ba7",
+        "SixthPacketLeading": "26f45a6582944bf44b23e775da7a6da8cd68ed5451899bca2d6e8618783cbde8",
+        "SixthPacketEvaluation": "310e98daf75a619e882160948726dd7070b6359bcdee52131d3d7701c67b06fd"
+      }
+    },
+    "SixthBranchPolynomial": {
+      "source": "1f38bea5c6e022aafa8055ce53d795bf101247fe1fbbef1e41b35cc7758f7051",
+      "root": "here",
+      "compiled_source": "1f38bea5c6e022aafa8055ce53d795bf101247fe1fbbef1e41b35cc7758f7051",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "e71a29c21cd67c50bcbd078c744d030e616ca7899b7b8f7f00bd53f57e4df3a6",
+      "imports": [
+        "SixthBranchRows",
+        "Mathlib.Algebra.MvPolynomial.Rename",
+        "Mathlib.RingTheory.PowerSeries.Substitution"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionSixthPacket.Lift.Poly.atPoint_map' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Poly.expand_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Poly.expand_eval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Poly.head_eval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Poly.head_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Poly.Starts.formal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Poly.initial_map' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "8e1517de9163cb10e519b5c08a623c539e74e46c00d015cce95101545b0a4a9f",
+      "imports_checked": {
+        "SixthBranchRows": "4596caaef4cbafefd8fecea3f03dc2a6d59de848c50ef09a9a0430153eee1f71"
+      }
+    },
+    "SixthBranchCells": {
+      "source": "e24722089fc61c2a7a54d3097f695992b27f3d635408c4f3aa2f3500792f3044",
+      "root": "here",
+      "compiled_source": "e24722089fc61c2a7a54d3097f695992b27f3d635408c4f3aa2f3500792f3044",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "a882d4ce5a3b5806f905c91d0f9e128770c51cd1e6b188c78e31f6bb91ff276f",
+      "imports": [
+        "SixthBranchDifferential",
+        "SixthBranchPairs",
+        "Mathlib.Algebra.MvPolynomial.Rename"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionSixthPacket.Lift.difference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.unique_local' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.unique_by_dual' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Face.rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Face.parameter_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Face.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Face.separate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Face.label_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Face.at_most' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.first_simple_table' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.deep_simple_table' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.token_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "df8fbb7952cb8158e34dab2193d80f46dddfc9f2a278c7ceeded201874c2d068",
+      "imports_checked": {
+        "SixthBranchDifferential": "6e3556fc13796a5b2d35a0e6bc3e740faf241a531be474ce70bfed1b7d26a1b6",
+        "SixthBranchPairs": "ecb55d3adc083fb462527d851d34e77a78b4f03ce4806868e8a4215ed11f341c"
+      }
+    },
+    "SixthBranchForce": {
+      "source": "4d3acbd2ccea6104aa7f32bcb8249e18285e76e7ad5db4d8a080255ba9c00001",
+      "root": "here",
+      "compiled_source": "4d3acbd2ccea6104aa7f32bcb8249e18285e76e7ad5db4d8a080255ba9c00001",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "1c63c6534fcad16bfa28873e23c75d6c82b6c585e38a1608e6202e84fac2b0a3",
+      "imports": [
+        "Mathlib.RingTheory.Valuation.Basic",
+        "Mathlib.FieldTheory.IsAlgClosed.Basic"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionSixthPacket.Lift.Reduction.value_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Reduction.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Reduction.divide_out' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Lift.Reduction.force' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "3127d9d51f33fe156d6b9f8dd443738f9355871bf488770e0ac52af05b70c79e",
+      "imports_checked": {}
+    },
+    "SixthBranchQuotients": {
+      "source": "4659cfb21cb3348662b15f6a58bf58bf5ff7c8301d02b32363def6e246526460",
+      "root": "here",
+      "compiled_source": "4659cfb21cb3348662b15f6a58bf58bf5ff7c8301d02b32363def6e246526460",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "8aba1f73a8a4dd562c3618ed33382bfcf27b6201061f67127ff83ff5c9f42e1e",
+      "imports": [
+        "BRowScheme",
+        "Mathlib.Tactic.FinCases",
+        "SixthPacketCenter",
+        "SixthReciprocalTruncation"
+      ],
+      "exit": 0,
+      "stdout": "'MF25.ReflectionSixthPacket.Constant.defect_low' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Constant.sixth_change' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Constant.quotient_slots' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Constant.projected_slots' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Constant.elimination' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Chart.decode_encode' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Chart.encode_decode' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Chart.genuine_decode' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Chart.genuine_encode' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Chart.recovered_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Constant.seventh_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Constant.seventh_cleared' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Constant.reciprocal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Constant.remaining_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Constant.original_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MF25.ReflectionSixthPacket.Constant.chart_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elaboration": "b26a96bc0cf1d0ed40d067c981292b4520b54c334df3c1573c7cad3cea656586",
+      "imports_checked": {
+        "BRowScheme": "7bf11623586c23c6be98d70c741d3cf37d72d8fd212f0a8802f8f3ff38a44391",
+        "SixthPacketCenter": "bddbf23918d5b2ae8368f8bc895024982b1ae89eba335fc7e8073bdd43f943e1",
+        "SixthReciprocalTruncation": "97a270b1044bcf64baa540d5878fc2f967be9d241672e4272dbb4fae4d1a7998"
+      }
     }
   },
   "checks": {
@@ -16905,6 +18318,113 @@
         "FirstSliceBulk019M00008",
         "FirstSliceBulk019M00009"
       ]
+    },
+    "Imports_SixthBranchDifferential": {
+      "exit": 0,
+      "log": "9226fa7ac24dc59704a21c14a3ddf204ed7b77862d29c2ba7d54bcd8629cfb97",
+      "objects": {
+        "SixthBranchDifferential": "6e3556fc13796a5b2d35a0e6bc3e740faf241a531be474ce70bfed1b7d26a1b6"
+      },
+      "method": "LeanChecker.replayFromImports",
+      "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
+    },
+    "Sequential_e0dfda36f654eedc040287a7": {
+      "exit": 0,
+      "log": "a55f5b8882843e77bcf291b277d44781e4a4e52d98b257a4e4328510524491c2",
+      "objects": {
+        "SixthPacketGeneric": "f99ada4c06cc44984f389bc7d524d4ab7637dc14306d25da438c0c98cc0f43fc",
+        "SixthPacketBranches": "5a95ca2dceedda37551929b9b8f17e93818f2c12975ac284b03c0b4132b5728d",
+        "SixthPacketSeriesLift": "4c0ad83c393d61a3eeb24130a3a75298c3bf9352433996dffb0c55d95ad449ed"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "SixthPacketGeneric",
+        "SixthPacketBranches",
+        "SixthPacketSeriesLift"
+      ]
+    },
+    "Imports_SixthBranchRows": {
+      "exit": 0,
+      "log": "ca1a516fbdcb42874ca4e1dd3e3ddb390d3f2e2e5097f89c18e3ab9f0250c785",
+      "objects": {
+        "SixthBranchRows": "4596caaef4cbafefd8fecea3f03dc2a6d59de848c50ef09a9a0430153eee1f71"
+      },
+      "method": "LeanChecker.replayFromImports",
+      "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
+    },
+    "Sequential_d022c2b0de73eb16ad8bb683": {
+      "exit": 0,
+      "log": "6f4abcf8da5d3a8b9876b7d28ef8737cdc0761d43cefc11a9353ce1248cc24e9",
+      "objects": {
+        "SixthPacketFirstData": "f68e2208ef1d153e3cdb3b9b8fe1fa10fe70e19277c10c6fc003e6d2fe632b3e",
+        "SixthPacketFirstShape": "17e68c921563dce1cc1e7e9ee512d70deab7201bb1dd8c9404326c520cfbfb8e",
+        "SixthPacketDeepData": "b2220517241275a22d3c0add4fc522450d09bdef41e6af2ac437edc704d78a91"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "SixthPacketFirstData",
+        "SixthPacketFirstShape",
+        "SixthPacketDeepData"
+      ]
+    },
+    "Sequential_0e36ff18595382d2dccd072b": {
+      "exit": 0,
+      "log": "394bc3205da48947b6b74f1d503e131cfb2eed361a95bfaa524e3e32777aad19",
+      "objects": {
+        "SixthPacketDeepShape": "53ab540e182ecccb3657d9751505ede845173e6146beb7c691c7af95c80b9ba7",
+        "SixthPacketLeading": "26f45a6582944bf44b23e775da7a6da8cd68ed5451899bca2d6e8618783cbde8",
+        "SixthPacketCompare": "934388fcbb48f0869d0daaf342f13fe1b77d81224665fda1f7082d196616d4f5"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "SixthPacketDeepShape",
+        "SixthPacketLeading",
+        "SixthPacketCompare"
+      ]
+    },
+    "Sequential_392fe6caa81106f794612a27": {
+      "exit": 0,
+      "log": "26b45717bbe07f70b64fa8317778b9f724fe240b3cfd061054cd9cab254613d2",
+      "objects": {
+        "SixthBranchBoundary": "4f54c594e9b82baf7c16ec89542d4bbd0162a84bb47254aa0944d0f312c3d1dd",
+        "SixthBranchPairs": "ecb55d3adc083fb462527d851d34e77a78b4f03ce4806868e8a4215ed11f341c",
+        "SixthBranchPolynomial": "e71a29c21cd67c50bcbd078c744d030e616ca7899b7b8f7f00bd53f57e4df3a6"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "SixthBranchBoundary",
+        "SixthBranchPairs",
+        "SixthBranchPolynomial"
+      ]
+    },
+    "Imports_SixthPacketEvaluation": {
+      "exit": 0,
+      "log": "8bf1419ff0f5e7a6c2aec519420a97447cd987086cd8704e7489ce3ac32cb0bf",
+      "objects": {
+        "SixthPacketEvaluation": "310e98daf75a619e882160948726dd7070b6359bcdee52131d3d7701c67b06fd"
+      },
+      "method": "LeanChecker.replayFromImports",
+      "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
+    },
+    "Sequential_06ed1b30444ffb67448a8fe2": {
+      "exit": 0,
+      "log": "2a33c71735f39bbfcf6b8af6c9d068c5d176e1f97b8ef40b78a694868a20ff47",
+      "objects": {
+        "SixthBranchCells": "a882d4ce5a3b5806f905c91d0f9e128770c51cd1e6b188c78e31f6bb91ff276f",
+        "SixthBranchForce": "1c63c6534fcad16bfa28873e23c75d6c82b6c585e38a1608e6202e84fac2b0a3",
+        "SixthBranchQuotients": "8aba1f73a8a4dd562c3618ed33382bfcf27b6201061f67127ff83ff5c9f42e1e"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "SixthBranchCells",
+        "SixthBranchForce",
+        "SixthBranchQuotients"
+      ]
     }
   },
   "audits": {
@@ -17878,6 +19398,38 @@
         "FirstSliceBulk019M00007": 1211,
         "FirstSliceBulk019M00008": 1370,
         "FirstSliceBulk019M00009": 901
+      }
+    },
+    "SixthCellsAudit48381d0211a6": {
+      "exit": 0,
+      "log": "bbf33471c92568114081453cf467e324094468bf3ab94d06eee28b1e017ec39a",
+      "source": "31fbf19d6d4010bec78e66d060e1975204ea80258fb55e943b12e7d77916ae40",
+      "counts": {
+        "SixthBranchDifferential": 11,
+        "SixthPacketGeneric": 135,
+        "SixthPacketBranches": 122,
+        "SixthPacketSeriesLift": 26,
+        "SixthBranchRows": 31,
+        "SixthPacketFirstData": 63,
+        "SixthPacketFirstShape": 56,
+        "SixthPacketDeepData": 73,
+        "SixthPacketDeepShape": 52,
+        "SixthBranchBoundary": 45,
+        "SixthPacketLeading": 13,
+        "SixthPacketCompare": 15,
+        "SixthPacketEvaluation": 37,
+        "SixthBranchPairs": 112
+      }
+    },
+    "SixthCellsAudit91f51a04b73b": {
+      "exit": 0,
+      "log": "8574af4f0fc34b36cc14ea4ae5b5bf5474349763e8184510339be02720488dd2",
+      "source": "0edf47ae9b23c32dfb631d191880d3039a84284acd2070afc817844933bc641a",
+      "counts": {
+        "SixthBranchPolynomial": 17,
+        "SixthBranchCells": 51,
+        "SixthBranchForce": 15,
+        "SixthBranchQuotients": 71
       }
     }
   },
@@ -19357,7 +20909,7 @@
       "verbose": false
     }
   },
-  "declarations": 37935,
+  "declarations": 38880,
   "input019": {
     "archive": "cca8df5b76532e71f2e042c1260a9d079fba1942805f36d10daa663f7c41a425",
     "original": "3d9d76f0c22854efd9f13b9361a724bb47fc8b5ae032acf3f13b9f7ec8c1accb",
@@ -19416,6 +20968,21 @@
       8
     ],
     "source": "1835e16aebd6b3b02ed39cb06e9d1ae874e42481fb0e4fb58381d2776b49fc26"
+  },
+  "packet_columns": {
+    "tests": 4,
+    "charts": {
+      "First": {
+        "terms": 168,
+        "stdout": "First raw terms 56161 initial terms 168\nTwo altered inputs rejected.\n"
+      },
+      "Deep": {
+        "terms": 82,
+        "stdout": "Deep raw terms 57470 initial terms 82\nTwo altered inputs rejected.\n"
+      }
+    },
+    "checker": "fc2b99b0387f0a17e9e137bb477ebcf65cb9d4a780d1f12daaa60faeda94c119",
+    "generator": "7c5334415843ace4d5a87ed49846ef64df909290fad92c902b3c534cd1385f4c"
   },
   "terminal_columns": {
     "terms": 34,

@@ -119,6 +119,17 @@ def main(repo):
                     buf.replace('"line":null', '"line":50')):
             reject(r.validate_audit, bad, counts)
             count += 1
+    if "SixthPacketDeepShape" in meta["modules"]:
+        key = "SixthCellsAudit48381d0211a6"
+        buf = r.normalized(evidence / "Audits" / (key + ".txt")).decode()
+        counts = meta["audits"][key]["counts"]
+        if r.ELL in r.validate_audit(buf, counts) or r.ELL in meta["claims"]:
+            raise ValueError("shared equation attributed to one client")
+        for bad in (buf + "\n", buf.replace(r.ELL, r.ELL + "0"),
+                    buf.replace("SixthPacketFirstShape", "SixthPacketOtherShape"),
+                    buf.replace('"line":null', '"line":50')):
+            reject(r.validate_audit, bad, counts)
+            count += 1
     for module,(key,_) in r.EQUATION_CLIENTS.items():
         if module not in meta["modules"]:
             continue
