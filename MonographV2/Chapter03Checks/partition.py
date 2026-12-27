@@ -10,9 +10,13 @@ SEPARATE = {"section": "FirstPeakOcticMidSectionDataCheck",
 
 
 def inputs(lane):
-    if lane in ("short", "places", "peaks"):
+    if lane in ("short", "places"):
         return cc.inputs(lane)
     plan, pins, source, graph, libs, flags = cc.inputs("peaks")
+    if lane == "peaks":
+        for goal in SEPARATE.values():
+            flags[goal] = [*flags[goal], "-M10240"]
+        return plan, pins, source, graph, libs, flags
     if lane == "regular":
         dependent = set(SEPARATE.values())
         for n in TopologicalSorter(graph).static_order():

@@ -22,16 +22,18 @@ theorem read_level (i : ℕ) (hi : i=3 ∨ i=5 ∨ i=6 ∨ i=7 ∨ i=9 ∨ i=10 
   let A := Wide.lower d.T d.V d.W d.L (pOf d.Y d.T) (d.Y%ₘd.T) (z.read v) 1 d.s d.r
   have h8 : slot8.read v=A.coeff 8 :=
     (Expr.eq_of_agrees v hv correct8).symm.trans (read_lower v hv 8 (by decide))
-  rw [level,Expr.read_sub,Expr.read_mul,h8,slot_read,colV v hv]
-  apply congrArg (fun a => a-A.coeff 8*d.V.coeff i)
+  have step {j : ℕ} {e : Expr} (eq : e.read v=A.coeff j) (hk : level j=e-slot8*slot V j) :
+      (level j).read v=Tenth.Rescaled.level (point v) (z.read v) j := by
+    rw [hk,Expr.read_sub,Expr.read_mul,h8,slot_read,colV v hv,eq]
+    rfl
   rcases hi with rfl|rfl|rfl|rfl|rfl|rfl|rfl
-  · exact (Expr.eq_of_agrees v hv correct3).symm.trans (read_lower v hv 3 (by decide))
-  · exact (Expr.eq_of_agrees v hv correct5).symm.trans (read_lower v hv 5 (by decide))
-  · exact (Expr.eq_of_agrees v hv correct6).symm.trans (read_lower v hv 6 (by decide))
-  · exact (Expr.eq_of_agrees v hv correct7).symm.trans (read_lower v hv 7 (by decide))
-  · exact (Expr.eq_of_agrees v hv correct9).symm.trans (read_lower v hv 9 (by decide))
-  · exact (Expr.eq_of_agrees v hv correct10).symm.trans (read_lower v hv 10 (by decide))
-  exact (Expr.eq_of_agrees v hv correct11).symm.trans (read_lower v hv 11 (by decide))
+  · exact step ((Expr.eq_of_agrees v hv correct3).symm.trans (read_lower v hv 3 (by decide))) rfl
+  · exact step ((Expr.eq_of_agrees v hv correct5).symm.trans (read_lower v hv 5 (by decide))) rfl
+  · exact step ((Expr.eq_of_agrees v hv correct6).symm.trans (read_lower v hv 6 (by decide))) rfl
+  · exact step ((Expr.eq_of_agrees v hv correct7).symm.trans (read_lower v hv 7 (by decide))) rfl
+  · exact step ((Expr.eq_of_agrees v hv correct9).symm.trans (read_lower v hv 9 (by decide))) rfl
+  · exact step ((Expr.eq_of_agrees v hv correct10).symm.trans (read_lower v hv 10 (by decide))) rfl
+  exact step ((Expr.eq_of_agrees v hv correct11).symm.trans (read_lower v hv 11 (by decide))) rfl
 
 theorem read_nine : nine.read v=Tenth.Rescaled.nine (point v) (z.read v) := by
   rw [nine,Expr.read_sub,Expr.read_mul,read_level v hv 9 (by decide),read_level v hv 11 (by decide),
@@ -187,6 +189,7 @@ theorem projected_target [Nontrivial A] (hv : v 0^(8+1)=0) :
   rw [←NormalB.centered_series (centered v (by decide) topY)]
   apply congrArg NormalB.target
   funext j
+  change (poly v Y).coeff j.val=labels v j
   rw [←slot_read,Expr.eq_of_agrees v hv
       (List.all_eq_true.mp target_check j.val (List.mem_range.mpr j.isLt)),label_eq]
 

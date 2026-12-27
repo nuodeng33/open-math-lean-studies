@@ -72,6 +72,27 @@ jobs:
             chapter3-4371-${{ matrix.part }}-${{ hashFiles('StructureCompetition/Lean/lake-manifest.json', 'MonographV2/Chapter03Checks/check.py') }}-
             chapter3-4371-${{ matrix.part }}-f707901ef40d0748a66a428f1bd996c2b589edf9a657e8233c1c4659ea1cb6a6-
             chapter3-4371-peaks-44b9caae1bf78c1880609c0b702130628527e2f3dc9d1c9e6e63cb409f66f6c6-52137818013-1
+      - uses: actions/cache/restore@v4
+        if: matrix.part == 'peaks' && startsWith(github.event.head_commit.message, 'Check peaks candidates together ')
+        with:
+          path: |
+            ${{ runner.temp }}/check-work/Objects
+            ${{ runner.temp }}/check-work/Records
+          key: chapter3-4371-regular-44b9caae1bf78c1880609c0b702130628527e2f3dc9d1c9e6e63cb409f66f6c6-52144828831-1
+      - uses: actions/cache/restore@v4
+        if: matrix.part == 'peaks' && startsWith(github.event.head_commit.message, 'Check peaks candidates together ')
+        with:
+          path: |
+            ${{ runner.temp }}/check-work/Objects
+            ${{ runner.temp }}/check-work/Records
+          key: chapter3-4371-quotient-44b9caae1bf78c1880609c0b702130628527e2f3dc9d1c9e6e63cb409f66f6c6-52144828831-1
+      - uses: actions/cache/restore@v4
+        if: matrix.part == 'peaks' && startsWith(github.event.head_commit.message, 'Check peaks candidates together ')
+        with:
+          path: |
+            ${{ runner.temp }}/check-work/Objects
+            ${{ runner.temp }}/check-work/Records
+          key: chapter3-4371-section-44b9caae1bf78c1880609c0b702130628527e2f3dc9d1c9e6e63cb409f66f6c6-52144828831-1
       - name: Compile independent chains and report errors
         id: candidate
         run: |

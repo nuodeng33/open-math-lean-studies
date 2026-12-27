@@ -70,8 +70,9 @@ theorem small_terms (d : Rates.Frame U V Y W) (b : ∀ z, v (φ z)≤1)
   | (t,q)::r,h => by
     change (Rates.test (Rates.weight t) k && strict k r)=true at h
     rw [Bool.and_eq_true] at h
-    rw [sumTerms,Expr.read_add,Expr.read_mul,word_read,map_add,map_mul,map_mul]
+    rw [sumTerms,Expr.read_add,Expr.read_mul,word_read,map_add,map_mul]
     refine v.map_add_lt ?_ (small_terms d b w k r h.2)
+    rw [map_mul]
     let f : A →* Γ := v.toMonoidWithZeroHom.toMonoidHom.comp φ.toMonoidHom
     have a := Rates.product_le f (inputAt x) w t
     exact (mul_le_of_le_one_right zero_le (b _)).trans_lt

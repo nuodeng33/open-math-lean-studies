@@ -63,9 +63,9 @@ theorem test_iff (m : Bool) (z : Fin 10 → K) :
       test m z := by
   let p := finiteChart m (MvPolynomial.X (R:=ℚ))
   let φ := (MvPolynomial.aeval z (R:=ℚ)).toRingHom
-  have a : move φ p=finiteChart m z := by
+  have a : Paired.move φ p=finiteChart m z := by
     have e (i : Fin 10) : φ (MvPolynomial.X i)=z i := MvPolynomial.aeval_X _ _
-    cases m <;> simp [move,p,finiteChart,e]
+    cases m <;> simp [Paired.move,p,finiteChart,e]
   have b (i : Fin 11) : φ (rowRep p i)=54*raw (finiteChart m z) i := by
     rw [←a]
     fin_cases i
@@ -133,7 +133,7 @@ theorem charts {x t c : K} (h : Affine x t c) : ∃ m, RankProblem K m := by
   exact ⟨false,z,q,ng⟩
 
 inductive RationalChart (m : Bool) : Prop where
-  | intro (L : Type) [Field L] [CharZero L] [Algebra ℚ L] [FiniteDimensional ℚ L]
+  | intro (L : Type) [Field L] [CharZero L] [FiniteDimensional ℚ L]
       (d : Odd (Module.finrank ℚ L)) (y : RankProblem L m) : RationalChart m
 
 theorem specialize_chart (q : FirstPlaces) (hf : Odd (firstInertia q)) (m : Bool)
@@ -164,7 +164,7 @@ theorem RationalChart.localize {m : Bool} (h : RationalChart m) (p : ℕ) [Fact 
       (∃ π : T, Irreducible π ∧ ∃ n : ℕ, Odd n ∧ ∃ u : Tˣ, (p:T)=↑u * π^n) →
       Odd (Module.finrank (ZMod p) (ResidueField T)) → False) : False := by
   cases h with
-  | intro L d y => exact odd_rational_place p d (contra L d y)
+  | intro L d y => exact odd_rational_place (E:=L) p d (contra L d y)
 
 #print axioms charts
 #print axioms specialize_chart

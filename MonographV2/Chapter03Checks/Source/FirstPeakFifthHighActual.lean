@@ -75,17 +75,18 @@ theorem third_map [Nontrivial A] (φ : A →ₐ[ℚ] B) (v : ℕ → A) :
   let D := sample v
   have hy : Centered D.Y 32 := NormalB.target_top _
   have ht : Centered D.T 12 := prefix_top _ _ _
-  have y0 : φ.toRingHom ∘ labels v=labels (φ ∘ v) := funext fun i => expr_map φ v _
+  have y0 : φ.toRingHom ∘ labels v=labels (φ ∘ v) := funext fun i => FiniteLayer.expr_map φ v (y i.val)
   have w0 : mapInput φ (data v)=data (φ ∘ v) := by
-    simp only [mapInput,data,expr_map,map_zero]
+    simp only [mapInput,data,FiniteLayer.expr_map,map_zero]
   have e : sample (φ ∘ v)=D.transport f := by
     have m := trial_map φ (NormalB.target_top (labels v)) (data v) (p.read v)
-    rw [w0,expr_map,NormalB.target_map,y0] at m
+    rw [w0,FiniteLayer.expr_map,NormalB.target_map,y0] at m
     exact m.symm
   have h0 : (D.transport f).H=φ D.H := (actual_h_map f hy ht).symm
   have u : wbar (D.V.map f) (D.W.map f)=(wbar D.V D.W).map f := by
     simp [wbar,coeff_map]
-  have m := (Division.shift_map f (v_top hy ht) (D.Y/ₘD.T) (wbar D.V D.W)).2.2.1
+  have hv : Centered D.V 8 := v_top hy ht
+  have m := (Division.shift_map f hv (D.Y/ₘD.T) (wbar D.V D.W)).2.2.1
   have r (i : ℕ) : second (D.transport f) i=φ (second D i) := by
     rw [second,show (D.transport f).Y=D.Y.map f from rfl,
       show (D.transport f).T=D.T.map f from rfl,←map_divByMonic _ ht.monic,
@@ -95,7 +96,7 @@ theorem third_map [Nontrivial A] (φ : A →ₐ[ℚ] B) (v : ℕ → A) :
     simp only [third,r,Division.k,Division.l,Division.w f hy ht,coeff_map,map_sub,map_mul]
     rfl
   rw [residueTerm,residueTerm,e,h0,s]
-  simp only [map_add,map_mul,map_sub,map_ofNat,expr_map,D]
+  simp only [map_add,map_mul,map_sub,map_ofNat,FiniteLayer.expr_map,D]
 
 variable {K : Type} [Field K] [CharZero K]
 theorem full_scale (x : ℕ → K) (t : K) :
@@ -107,17 +108,21 @@ theorem full_scale (x : ℕ → K) (t : K) :
     k,l,d,f,g,symbol _ _ 0 2 (by decide) (by decide),symbol _ _ 1 3 (by decide) (by decide),
     symbol _ _ 2 4 (by decide) (by decide),symbol _ _ 3 6 (by decide) (by decide),
     symbol _ _ 4 7 (by decide) (by decide)]
-  norm_num <;> ring
+  norm_num
+  ring
 
 theorem corrected_scale (x : ℕ → K) (t : K) (n : t≠0) :
     residueTerm (put x t)=t^9*residueTerm (put x 1) := by
   let D := sample (put x 1)
   have h : Dilation.Good D := ⟨NormalB.target_top _,prefix_top _ _ _⟩
   have h0 : (stretch t D).H=t^5*D.H := fifth n h.y h.t
-  have u := (shifts n (v_top h.y h.t) (D.Y/ₘD.T) (wbar D.V D.W)).2.2.1
+  have hv : Centered D.V 8 := v_top h.y h.t
+  have divT : scale t 32 D.Y /ₘ scale t 12 D.T = scale t 20 (D.Y /ₘ D.T) :=
+    (Dilation.division n h.t (by decide) 20 D.Y).1
+  have u := (shifts n hv (D.Y/ₘD.T) (wbar D.V D.W)).2.2.1
   have s (i : ℕ) (hi : i≤12) : second (stretch t D) i=t^(12-i)*second D i := by
     rw [second,show (stretch t D).Y=scale t 32 D.Y from rfl,
-      show (stretch t D).T=scale t 12 D.T from rfl,(big n h.t).1,
+      show (stretch t D).T=scale t 12 D.T from rfl,divT,
       v_scale n h,w_scale n h,wbar_scale n,u,exact_slot n 12 i hi]
     rfl
   have m : third (stretch t D)=t^9*third D := by

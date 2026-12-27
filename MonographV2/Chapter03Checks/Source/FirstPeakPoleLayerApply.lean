@@ -7,7 +7,7 @@ namespace MultiplicationBudget.BReflection.GeometricMass.Peak
 open Polynomial OrderedB BRowBridge Semilinear StagesB MF25.BGenericSquare
 open Tail
 noncomputable section
-set_option maxHeartbeats 2500000
+set_option maxHeartbeats 16500000
 set_option maxRecDepth 33000
 open IsLocalRing MF25.ReflectionSixthPacket Source
 namespace PolarLayer
@@ -46,11 +46,11 @@ theorem generic_at [CharZero (ResidueField A)] (hc : CenteredAtZero A.valuation)
   let y : Fin 31 → ResidueField A := fun i => red A (constants K i)
   have a : AlgebraicIndependent ℚ y := residual_labels hc
   have even (i : Fin 31) (hi : i.val%2=0) : red A (label K i)=y i := by
-    rw [label,ite_eq_left hi]
+    rw [FiniteLayer.label,ite_eq_left hi]
     rfl
   have odd (i : Fin 31) (hi : i.val%2≠0) : red A (label K i)=y i/y 29 := by
     have k : label K i*constants K 29=constants K i := by
-      rw [label,ite_eq_right hi,div_mul_cancel₀ _
+      rw [FiniteLayer.label,ite_eq_right hi,div_mul_cancel₀ _
         (A.valuation.ne_zero_iff.mp ((unit_coeff hc 29).trans_ne one_ne_zero))]
     apply (eq_div_iff (a.ne_zero 29)).mpr
     change _ * red A (constants K 29)=red A (constants K i)
@@ -75,7 +75,7 @@ namespace MultiplicationBudget.BReflection.GeometricMass.Peak
 open Polynomial OrderedB BRowBridge Semilinear StagesB MF25.BGenericSquare
 open Tail
 noncomputable section
-set_option maxHeartbeats 2500000
+set_option maxHeartbeats 16500000
 set_option maxRecDepth 33000
 open IsLocalRing MF25.ReflectionSixthPacket Source
 namespace PolarLayer
@@ -127,9 +127,9 @@ theorem band_zero {δ u v : K} {s t : Side} (p : Band A.valuation ρ δ s t u v)
     · exact ⟨second_band r (zero j) l,fun z => (f.not_gt z).elim⟩
     rw [id j] at r
     have eta : (residue A ∘ k) 16=0 := by rw [m];rfl
-    have rel : relation (residue A ∘ k)=0 := final_band r eta l
-    rw [m] at rel
-    exact (gen.excluded _ rel).elim
+    have rel := final_band r eta l
+    have tag : rat (residue A) ∘ k=code (residue A ∘ x) (red A ∘ FiniteLayer.label K) 0 := m
+    exact (gen.excluded (residue A ∘ x) ((congrArg relation tag).symm.trans rel)).elim
 
   change vanishing (residue A ∘ k) ∧
     (A.valuation ρ^2<A.valuation δ → (residue A ∘ k) 2=0) at pair
@@ -154,9 +154,9 @@ theorem no_terminal (x : Fin 9 → A)
   obtain ⟨k,r,l,m⟩ := along h hc hp gen .inner .meeting a 1 h.small (mul_one _) x
     (by change Represents ρ Y w ρ (ρ^4*1^2) (ρ^6*1^6) _;rw [one_pow,one_pow,mul_one,mul_one];exact hx)
   have eta : (residue A ∘ k) 16=0 := by rw [m];rfl
-  have rel : relation (residue A ∘ k)=0 := final_band r eta l
-  rw [m] at rel
-  exact gen.excluded _ rel
+  have rel := final_band r eta l
+  have tag : rat (residue A) ∘ k=code (residue A ∘ x) (red A ∘ FiniteLayer.label K) 0 := m
+  exact gen.excluded (residue A ∘ x) ((congrArg relation tag).symm.trans rel)
 
 #print axioms along
 #print axioms band_zero
@@ -170,7 +170,7 @@ namespace MultiplicationBudget.BReflection.GeometricMass.Peak
 open Polynomial OrderedB BRowBridge Semilinear StagesB MF25.BGenericSquare
 open Tail
 noncomputable section
-set_option maxHeartbeats 2500000
+set_option maxHeartbeats 16500000
 set_option maxRecDepth 33000
 open IsLocalRing MF25.ReflectionSixthPacket Source
 namespace PolarLayer
@@ -245,7 +245,7 @@ namespace MultiplicationBudget.BReflection.GeometricMass.Peak
 open Polynomial OrderedB BRowBridge Semilinear StagesB MF25.BGenericSquare
 open Tail
 noncomputable section
-set_option maxHeartbeats 2500000
+set_option maxHeartbeats 16500000
 set_option maxRecDepth 33000
 open IsLocalRing MF25.ReflectionSixthPacket Source
 namespace PolarLayer
@@ -277,7 +277,7 @@ theorem forbidden [IsAlgClosed K] : False := by
     (pow_ne_zero _ h.scale) (cover (outer_strict h hc hp 4) bound)
   exact no_terminal h hc hp gen y k
 
-omit gen in
+omit gen [CharZero (ResidueField A)] in
 theorem polar_impossible [IsAlgClosed K] : False := by
   let _ : CharZero (ResidueField A) := residual_charZero hc
   exact forbidden h hc hp (generic_at hc)

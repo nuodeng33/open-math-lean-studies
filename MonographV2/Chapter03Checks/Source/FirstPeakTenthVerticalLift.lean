@@ -69,6 +69,7 @@ theorem pair_limit (y : Fin 31 → A) (w : RowInput A) (p z a b l k e o : A)
 open Dilation
 variable {Y : K[X]} {w : RowInput K} {o : K}
 
+omit [Algebra ℚ A] [CharZero (ResidueField A)] in
 theorem pair (h : Model A.valuation Y w)
     {y : Fin 31 → K} {x : RowInput K} {p z a b l k e : K}
     (hy : NormalB.target (labels y o)=Y) (hw : twist x o={w with c:=0}) (hp : o*p=entry Y w)
@@ -87,10 +88,11 @@ theorem pair (h : Model A.valuation Y w)
   have g := PolarLayer.Calc.reflected h
   constructor
   · rw [family,hy,hw,hp]
-    exact actual h nz m n t
+    exact actual (w:=w) h nz m n t
   rw [family,ny,nw,np]
-  exact actual g (by simpa [dilate] using nz) (by simpa [dilate] using m)
-    (by simpa [dilate] using n) (by simpa [dilate] using t)
+  exact actual (w:=dilate (-1) w) g (by norm_num [dilate];exact nz)
+    (by norm_num [dilate];exact m) (by norm_num [dilate];exact n)
+    (by norm_num [dilate];exact t)
 
 def test {F : Type} [Field F] [CharZero F] (u : F) (x : RowInput F) (a b l k e : F) : Prop :=
   let _ : Algebra ℚ (DualNumber F) := secondDualRatAlgebra _
@@ -101,6 +103,7 @@ def snapshot (A : ValuationSubring K) (w : RowInput K) (o : K) : RowInput (Resid
   ⟨1,red A (w.b/o),red A w.d,red A w.f,red A (w.g/o),red A w.x,red A w.t,
     red A w.u,0,0,0⟩
 
+omit [Algebra ℚ A] in
 theorem extract [Algebra PencilField K] (m : Active A Y w o) (h : Model A.valuation Y w)
     (hc : CenteredAtZero A.valuation) (ha : w.a=1) (hx : A.valuation w.x≤1)
     (ht : A.valuation w.t≤1) (hu : A.valuation w.u≤1) (hs : A.valuation w.s<1)
