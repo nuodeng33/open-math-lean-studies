@@ -41,6 +41,7 @@ theorem nonzero_form {F : Type} [Field F] [CharZero F] (y : Fin 31 → F)
   unfold linNum
   linear_combination (norm := (field_simp;ring)) (y 29)^2*e
 
+omit [CharZero K] in
 theorem generic_at [CharZero (ResidueField A)] (hc : CenteredAtZero A.valuation) :
     Generic (red A ∘ label K) := by
   let y : Fin 31 → ResidueField A := fun i => red A (constants K i)

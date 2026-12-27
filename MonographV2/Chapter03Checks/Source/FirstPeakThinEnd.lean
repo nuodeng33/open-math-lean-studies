@@ -147,7 +147,10 @@ theorem raw_value (v : ℕ → F) (m : Bool) (i : Fin 11) :
       read_atom v 11 (by decide),
       read_atom v 39 (by decide),
       read_atom v 41 (by decide)] <;>
-    norm_num <;> ring
+    norm_num
+  all_goals
+    try apply Or.inl
+    first | trivial | ring
 
 theorem read (v : ℕ → F) (z : v 0=1) (m : Bool) (i : Fin 11) :
     value v (part m i)=formula m v i := by

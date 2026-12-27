@@ -35,7 +35,7 @@ theorem unchanged_key (z : ℕ → K) : ∀ n i j m : ℕ, absent m j=true →
       rw [absent,Nat.div_div_eq_div_mul,←pow_succ']
       exact h
     have w : replace z (i+(j+1)) i=z i := ite_eq_right (by omega)
-    rw [evalMKey,evalMKey,w,show i+(j+1)=i+1+j by omega,unchanged_key n (i+1) j (m/64) q]
+    rw [evalMKey,evalMKey,w,show i+(j+1)=i+1+j by omega,unchanged_key z n (i+1) j (m/64) q]
 
 variable [CharZero K]
 theorem unchanged (z : ℕ → K) (j : ℕ) : ∀ p, screened j p=true →

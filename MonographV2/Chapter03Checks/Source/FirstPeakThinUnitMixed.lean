@@ -229,7 +229,7 @@ variable [Algebra ℚ R]
 
 theorem leading (x : ℕ → R) (hx : x 0^(1+1)=0) (ha : x 7=0) (l : 3*x 1-8*x 2=0) :
     let d := trial (X^32+C (x 0*x 1)*X^29) (Tenth.Head.raw x) (x 0*x 6)
-    3*(d.V.coeff 1-d.l*d.V.coeff 4+d.G*d.V.coeff 2)= -4*d.F*d.G ∧
+    3*(d.V.coeff 1-d.l*d.V.coeff 4+d.G*d.V.coeff 2)= -2*d.G + -2*d.F*d.G ∧
     d.A=0 ∧ d.k=0 := by
   let G := eps*letter 4
   let F := letter 3
@@ -239,7 +239,7 @@ theorem leading (x : ℕ → R) (hx : x 0^(1+1)=0) (ha : x 7=0) (l : 3*x 1-8*x 2
   let B := letter 1
   have q := Expr.eq_of_agrees x hx (by decide +kernel :
     Expr.agrees 1 (num 3*(slot Tenth.Head.V 1-slot Tenth.Head.W 1*slot Tenth.Head.V 4+G*slot Tenth.Head.V 2))
-      ((zro-num 4)*F*G+(zro-num 6)*eps*(num 3*σ-num 8*B)*D+
+      ((zro-num 2)*G+(zro-num 2)*F*G+(zro-num 6)*eps*(num 3*σ-num 8*B)*D+
         eps*A*A*(num 42*σ-num 117*B)+num 30*G*A*D-num 10*G*A*A*A)=true)
   have u := Expr.eq_of_agrees x hx (by decide +kernel :
     Expr.agrees 1 (slot Tenth.Head.V 6) ((zro-num 2)*A)=true)

@@ -207,7 +207,7 @@ theorem adjust_zero (y w : A) (r : Fin 11 → A) (h : ∀ i, r i=0) (i : Fin 11)
     adjusted y w r i.val=0 := by
   fin_cases i <;> simp [adjusted,h]
 
-variable [Nontrivial A] [Nontrivial F]
+variable [Nontrivial A]
 def exactRow (x : ℕ → A) (i : Fin 11) :=
   adjusted (inputAt x 11) (inputAt x 12)
     (rows (NormalB.target (labels x)) (data x)) i.val
