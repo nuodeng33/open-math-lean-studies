@@ -23,6 +23,25 @@ open Lean
 #print axioms LogRank.computes_balanced_strip_of_covers
 #print axioms LogRank.computes_cover_rank
 #print axioms LogRank.computes_cover_height
+#print axioms LogRank.claim_iff_patch
+#print axioms LogRank.SinglePatch.claim
+#print axioms LogRank.features_exposes_iff
+#print axioms LogRank.Detectable.binomial
+#print axioms LogRank.claim_iff_stable
+#print axioms LogRank.stable_iff_menus
+#print axioms LogRank.claim_iff_dense_drop
+#print axioms LogRank.Stable.polynomial_support
+#print axioms LogRank.Stable.patch_one_lower
+#print axioms LogRank.index_halving_gap
+#print axioms LogRank.index_half
+#print axioms LogRank.index_half_row_upper
+#print axioms LogRank.twin_tradeoff
+#print axioms LogRank.rich_rows
+#print axioms LogRank.rich_either
+#print axioms LogRank.TwinMinor.rows_bound
+#print axioms LogRank.count_sums
+#print axioms LogRank.TwinMinor.direction_or_large
+#print axioms LogRank.TwinMinor.computes_maxOrder
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -88,7 +107,59 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Covers.pullInputs]),
   (``LogRank.computes_cover_height, [
     ``LogRank.computes_cover_rank,
-    ``LogRank.balancedRank_le])]
+    ``LogRank.balancedRank_le]),
+  (``LogRank.claim_iff_patch, [
+    ``LogRank.PatchRule.half,
+    ``LogRank.detectable_of_patches,
+    ``LogRank.Exposes.decrease,
+    ``LogRank.features_rank,
+    ``LogRank.StripLibrary.direction]),
+  (``LogRank.SinglePatch.claim, [
+    ``LogRank.claim_iff_patch]),
+  (``LogRank.features_exposes_iff, [
+    ``LogRank.features_separates_one]),
+  (``LogRank.Detectable.binomial, [
+    ``LogRank.features_rank_binomial,
+    ``LogRank.Detectable.full]),
+  (``LogRank.claim_iff_stable, [
+    ``LogRank.Stable.rank_le_one_of_patch,
+    ``LogRank.StableRule.half,
+    ``LogRank.stable_block]),
+  (``LogRank.stable_iff_menus, [
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.claim_iff_dense_drop, [
+    ``LogRank.claim_iff_stable]),
+  (``LogRank.Stable.polynomial_support, [
+    ``LogRank.Stable.exposed]),
+  (``LogRank.Stable.patch_one_lower, [
+    ``LogRank.Stable.patch_rank]),
+  (``LogRank.index_halving_gap, [
+    ``LogRank.index_half_strict]),
+  (``LogRank.index_half, [
+    ``LogRank.index_rank]),
+  (``LogRank.index_half_row_upper, [
+    ``LogRank.index_row_prefix]),
+  (``LogRank.twin_tradeoff, [
+    ``LogRank.TwinMinor.rows_bound,
+    ``LogRank.TwinMinor.column_library,
+    ``LogRank.TwinMinor.computes_exterior,
+    ``LogRank.TwinMinor.exterior,
+    ``LogRank.TwinMinor.basis_model]),
+  (``LogRank.rich_rows, [
+    ``LogRank.packing_exponent,
+    ``LogRank.twin_tradeoff]),
+  (``LogRank.rich_either, [
+    ``LogRank.rich_rows]),
+  (``LogRank.TwinMinor.rows_bound, [
+    ``LogRank.linear_cube_energy,
+    ``LogRank.count_sums,
+    ``LogRank.TwinMinor.fixed_bound]),
+  (``LogRank.count_sums, [
+    ``LogRank.cross_energy_sq]),
+  (``LogRank.TwinMinor.direction_or_large, [
+    ``LogRank.TwinMinor.library_or_large]),
+  (``LogRank.TwinMinor.computes_maxOrder, [
+    ``LogRank.TwinMinor.column_count])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

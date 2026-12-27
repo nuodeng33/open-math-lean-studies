@@ -28,6 +28,29 @@ Chapter 7 of [Structural Competition in Computation](https://doi.org/10.5281/zen
 
 The monograph supplies the quantitative language and the finite-cover theorem. A bound on menu size as a function of the ordinary real rank is a further mathematical input. The nonnegative width predicate is imported from [PolygonXC](../PolygonXC/Lean/PolygonXC/Basic.lean).
 
+## Low-degree tests and the remaining obstruction
+
+[features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.
+
+- [claim_iff_patch](Lean/LogRank/Masks.lean) allows both players to select nonempty polynomial supports. For every nonempty table of rank at most $R$, it asks for degree at most $D=A H(R)^p$ and a cover of their product by at most $2^D$ rectangles of ordinary rank at most one. Rank one here permits both bit values. The supports need no specified minimum size. Selecting one rectangle would suffice, but that stronger assertion has not been established.
+- [Detectable.library](Lean/LogRank/Exposure.lean) shows why small supports are useful. Each deletion reduces feature rank, so a list of at most $H_X$ selections covers the whole row side if every nonempty remaining set permits such a selection. [detectable_of_patches](Lean/LogRank/Patch.lean) handles the choice between the two sides.
+- [claim_iff_dense_drop](Lean/LogRank/StableDrop.lean) gives an equivalent inequality without polynomials. For some universal natural $A,p$, every table of rank $r\ge2$ must have a subtable of rank $s$ whose relative area strictly exceeds $(\max(1,s)/r)^{A H(r)^p}$. The existence of such a subtable at a uniform exponent is unresolved.
+- [stable_block](Lean/LogRank/StableSelection.lean) selects a subtable maximizing area divided by a power of $\max(1,r)H_XH_Y$. [Stable.patch_one_lower](Lean/LogRank/StableTiles.lean) gives a lower bound on the number of rank-one blocks any such test must use there. This optimization is separate from topological stable-core refinement.
+
+## A structural tradeoff and a direction test
+
+Let $N$ and $M$ count distinct rows and columns. [twin_tradeoff](Lean/LogRank/Tradeoff.lean) gives one integer $0\le 2k\le r$ such that
+
+$$
+N^2 4^k \le 4^r 3^k,\qquad M\le (r+1)2^{2k+1}.
+$$
+
+For this same $k$, at most $r-2k+1$ subsets of the columns cover the column domain, each of rank at most $2k+1$ against all rows. The parameter is the largest order of two disjoint invertible column minors on the same selected rows of a coefficient matrix in a basis of actual input columns. One part of the proof uses [additive energy](Lean/LogRank/CubeEnergy.lean), the other uses [elimination](Lean/LogRank/TwinMinorExtend.lean).
+
+For $N\ge 2^{r-t}$, [rich_rows](Lean/LogRank/Tradeoff.lean) gives at most $r+1$ subsets of rank at most $10t+1$. The point here is the low-rank structure of the subsets. For bit cost alone the [Kupavskii–Weltge product bound](https://doi.org/10.1016/j.jctb.2022.04.001) $NM\le(r+1)2^r$ already implies the stronger bound $t+H(r)+1$ by transmitting a column index and the answer. That external result is not used in the Lean proofs.
+
+For the index table $f(x,i)=x_i$ with $2q$ bits and $q>0$, the [index lemmas](Lean/LogRank/StripLibraryIndex.lean) prove that the coordinate side needs exactly two rank-$\le q$ sets while the string side needs at least $2^q+1$. This illustrates the effect of choosing the direction. A predetermined choice can lose exponentially.
+
 ## Provenance and checks
 
 The two-cover simulation follows Aho, Ullman and Yannakakis. The rank reduction is related to Nisan and Wigderson, as presented in [Lovett](https://arxiv.org/abs/1306.1877). In particular [Song and Zhang, Lemmas 4.37–4.38](https://www.microsoft.com/en-us/research/wp-content/uploads/2026/12/log_rank_o_1_bound_2026.pdf) already use a choice of one side and a cover by lower-rank strips. The Lean statements here concern 0/1 rank and include a symmetric potential using both colors. The subpolynomial estimates in that work and in [Luo](https://hexagonmath.org/2612.02635v1) are distinct from the polylogarithmic target. The estimates are not assumptions or outputs of this build.

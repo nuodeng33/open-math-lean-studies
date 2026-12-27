@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Data.Matrix.Basic
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.Data.Nat.Log
