@@ -294,6 +294,14 @@ open Lean
 #print axioms LogRank.FourTree.competition
 #print axioms LogRank.Queries.Via.upper
 #print axioms LogRank.Queries.separation
+#print axioms LogRank.Orbit.delta_rank
+#print axioms LogRank.Orbit.sensitivity_rank
+#print axioms LogRank.Address.Rule.compress
+#print axioms LogRank.Address.Free.bound
+#print axioms LogRank.Profile.color_vc
+#print axioms LogRank.Address.Rule.clusters
+#print axioms LogRank.Address.shared
+#print axioms LogRank.Address.claim_iff_addresses
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -1648,6 +1656,57 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Queries.Via.upper,
     ``LogRank.FourTree.competition,
     ``LogRank.FourTree.pattern_upper,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Orbit.delta_rank, [
+    ``LogRank.rank_cross,
+    ``LogRank.Orbit.difference_rank,
+    ``LogRank.Orbit.difference_eval]),
+  (``LogRank.Orbit.sensitivity_rank, [
+    ``LogRank.Orbit.curve_deg,
+    ``LogRank.Orbit.delta_rank,
+    ``LogRank.Orbit.curve_range,
+    ``LogRank.Orbit.endpoint,
+    ``LogRank.Orbit.sensitivity,
+    ``Polynomial.Chebyshev.T_derivative_eq_U,
+    ``Polynomial.Chebyshev.eval_iterate_derivative_le_of_forall_abs_le_one]),
+  (``LogRank.Address.Rule.compress, [
+    ``LogRank.Address.cut_exists,
+    ``LogRank.Address.crossed_iff,
+    ``LogRank.Address.side_test,
+    ``LogRank.Address.crossed_rank,
+    ``LogRank.Address.has_trigger,
+    ``LogRank.Dilute.rank_table,
+    ``LogRank.row_separator]),
+  (``LogRank.Address.Free.bound, [
+    ``LogRank.Address.Free.rank,
+    ``LogRank.Address.probe_hits,
+    ``LogRank.Address.response_flip,
+    ``LogRank.Orbit.sensitivity_rank]),
+  (``LogRank.Profile.color_vc, [
+    ``LogRank.Profile.small_size,
+    ``LogRank.Profile.color,
+    ``LogRank.Profile.choose_side,
+    ``LogRank.Profile.split_count,
+    ``LogRank.Profile.extend,
+    ``LogRank.Profile.same_side]),
+  (``LogRank.Address.Rule.clusters, [
+    ``LogRank.Address.Rule.compress,
+    ``LogRank.Address.free_set,
+    ``LogRank.Address.Free.bound,
+    ``LogRank.Profile.color_vc,
+    ``LogRank.Address.class_price]),
+  (``LogRank.Address.shared, [
+    ``LogRank.Address.Realizes.clusters,
+    ``LogRank.Address.Clusters.common,
+    ``LogRank.Grid.same_class]),
+  (``LogRank.Address.claim_iff_addresses, [
+    ``LogRank.Address.of_menus,
+    ``LogRank.Address.of_cover,
+    ``LogRank.Address.Clusters.realizes,
+    ``LogRank.Address.ModelTest.layers,
+    ``LogRank.Address.shared,
+    ``LogRank.Grid.claim_iff_every_layer,
+    ``LogRank.Grid.Shared.protocol,
     ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do

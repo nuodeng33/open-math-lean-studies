@@ -45,3 +45,4 @@ public import LogRank.RankRamseyCriterion
 public import LogRank.LogClique
 public import LogRank.RankRamseyPower
 public import LogRank.AdaptiveGap
+public import LogRank.AddressCriterion

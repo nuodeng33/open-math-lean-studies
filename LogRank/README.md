@@ -778,6 +778,32 @@ $$
 $$
 Rank-one questions always suffice at depth $k^{12}+2$ here. The lower bound follows from the checked square-root protocol for the individual questions and the near-index cost of the whole graph. It quantifies a restriction on the rank per question. It does not impose a restriction of this kind on the original conjecture.
 
+## Address words and the rank of a full dictionary table
+
+The four-input construction forces a fixed bit at any leaf where the two endpoint addresses agree. Here is an upper bound valid for **arbitrary** gates with that type of forcing, even with correlations among addresses. The rank charged in this bound is important.
+
+Take a finite vertex set $X$, finite coordinate set $I$, finite alphabet $Q$ and address words $a(x)\in Q^I$. Normalize the reference word of bits to all false. A Boolean gate $f$ takes a subset of $I$ as its input, with $f(\varnothing)=1$. The [rule](Lean/LogRank/AddressTrigger.lean) for a directed table $g$ is
+$$
+ g(x,y)=0\ \Longrightarrow\quad
+ \exists S\subseteq\{i:a_i(x)\ne a_i(y)\},\quad f(S)=0 .
+$$
+The sets witnessing nonedges can depend arbitrarily on both endpoints. Define the **full dictionary table**
+$$
+ B(x,D)=f(\{i:D(i,a_i(x))=1\}),\qquad
+ D:I\times Q\longrightarrow\{0,1\}.
+$$
+Every dictionary is present, including all independent choices at different addresses. Write $r=\operatorname{rank}_{\mathbb R}B$.
+
+* [Address.Rule.clusters](Lean/LogRank/AddressClasses.lean) partitions $X$ into at most $2^{30 H(r)^4}$ classes, each all true for $g$ in both directions.
+* [Address.shared](Lean/LogRank/AddressModels.lean) supplies the common clique from the logarithmic test on an arbitrary number of layers satisfying this rule, with possibly different descriptions and full ranks at most $r$.
+* [Address.claim_iff_addresses](Lean/LogRank/AddressCriterion.lean) identifies what is missing. The conjecture is equivalent to the existence of such descriptions with full ranks at most $2^{A H(R)^k}$ for all reflexive symmetric tables of rank at most $(R+1)^2$, with uniform $A,k$. In the forward implication use the Chapter 7 menu correspondence to label the diagonal and take one address coordinate. In the other direction use the partition theorem and the common-clique criterion. No general transfer from the rank of the observed table to a low full rank has been proved.
+
+**Proof checks.** An inclusion-minimal failing input $S$ can be recognized by one column of $1-B$: query the prescribed symbols on $S$ and return false elsewhere. Two disjoint such patterns separate a pair differing throughout $S$. All these tests on pairs come from a tensor of rank at most $(r+1)^2$. A [basis of actual tests](Lean/LogRank/AddressCuts.lean) detects every nonedge by comparison with a diagonal row, which vanishes on all the tests.
+
+Each vertex now has a partial binary word, with an unspecified coordinate if neither pattern holds. If $t$ tests realize all binary assignments without unspecified coordinates, [Address.Free.rank](Lean/LogRank/AddressCube.lean) finds a submatrix of $B^\top$ consisting of all one-bit substitutions of the gate on unions of the selected minimal failing inputs. At the all-false word, flipping any single input changes the value. [Taking one difference](Lean/LogRank/OrbitRank.lean) at least halves the rank under substitutions. The [bias polynomial](Lean/LogRank/OrbitCurve.lean) consequently has degree at most $H(r)$. Its normalization to signs has derivative $t$ at one and absolute value at most one on the interval. [Chebyshev extremality](Lean/LogRank/OrbitSensitivity.lean) gives $t\le H(r)^2$.
+
+Finally [Profile.split_count](Lean/LogRank/ProfileSum.lean) bounds the sum of the numbers of shattered coordinate sets on the two specified sides of a test by the original count. Recursively record one index on the smaller side, if present. Vertices avoiding all smaller sides are compatible. The [resulting code](Lean/LogRank/ProfileColors.lean) and the [subset count](Lean/LogRank/ProfileSize.lean) give the stated partition bound.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.
