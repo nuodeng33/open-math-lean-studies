@@ -17,7 +17,7 @@ theorem SourceData.mul54 (h : SourceData v x) {z : K} (u : v z<1) : v (54*z)<1 :
   exact (mul_le_of_le_one_left zero_le e).trans_lt u
 
 namespace Primary
-def lowOrder (i : Fin 14) := i.val=0 ∨ (4≤i.val ∧ i.val≤10)
+def lowOrder (i : Fin 14) := i.val=0 ∨ (4 ≤ i.val ∧ i.val≤10)
 def highOrder (i : Fin 14) := i.val=1 ∨ i.val=2
 
 structure Applied (v : Valuation K Γ) (x : ℕ → K) (d : Gauge K) : Prop where

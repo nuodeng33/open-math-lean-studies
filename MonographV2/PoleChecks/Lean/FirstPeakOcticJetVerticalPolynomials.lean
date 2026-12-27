@@ -26,12 +26,14 @@ def line (y : R[X]) (w : RowInput R) (c : R) (i : Fin 11) :=
 def coupled (y : R[X]) (w : RowInput R) (h : R) (i : Fin 6) :=
   line y w 1 (lower i)-line y w 0 (lower i)+h*line y w 0 (lower i)+pairedRow (line y w 0) i
 
+omit [Nontrivial S] in
 theorem line_map (φ : R →ₐ[ℚ] S) {y : R[X]} (hy : Centered y 32)
     (w : RowInput R) (c : R) (i : Fin 11) :
     φ (line y w c i)=line (y.map φ.toRingHom) (mapInput φ w) (φ c) i := by
   rw [line,line,adjust_map,rows_map φ hy,coeff_map,coeff_map]
   rfl
 
+omit [Nontrivial S] in
 theorem coupled_map (φ : R →ₐ[ℚ] S) {y : R[X]} (hy : Centered y 32)
     (w : RowInput R) (h : R) (i : Fin 6) :
     φ (coupled y w h i)=coupled (y.map φ.toRingHom) (mapInput φ w) (φ h) i := by
@@ -66,12 +68,13 @@ variable {K Γ : Type} [Field K] [CharZero K] [LinearOrderedCommGroupWithZero Γ
 theorem coupled_solution (m : Model v Y W) (p : W.c≠0) (i : Fin 6) :
     coupled Y W W.c⁻¹ i=0 := by
   have h : line Y W 1 (lower i)+(W.c⁻¹-1)*line Y W 0 (lower i)=0 :=
-    triangular _ _ (rows Y (shift W 1)) (rows Y (shift W 0)) _ (equalities m p)
+    triangular (Y.coeff 30) (Y.coeff 29) (W.c⁻¹-1) (rows Y (shift W 1))
+      (rows Y (shift W 0)) (equalities m p)
       (lower i) (by simp [lower])
   have u : pairedRow (line Y W 0) i=0 := by
     unfold pairedRow
     split
-    · exact high_zero m (upper i) (by unfold upper;simp only [Fin.val_mk];omega)
+    · exact high_zero m (upper i) (by change i.val-3<4; omega)
     rfl
   rw [coupled,u]
   linear_combination h
@@ -133,7 +136,7 @@ theorem main_eval (q : Point K) (l : Velocity K) (i : Fin 6) (z : K) :
   have t : f X=z := eval_X
   change f (jump (InverseX.extendPoint q) ⟨C l.x,C l.u,C l.d,C l.s,C l.r⟩ X i)=_
   rw [jump_map,t]
-  simp only [move,transport,InverseX.extendPoint,e]
+  simp only [Paired.move,Paired.transport,InverseX.extendPoint,e]
 
 theorem exact_zero (hy : Centered y 32) (w : RowInput K) (a b : K)
     (l : Velocity K) (i : Fin 6) : (exactPoly y w a b l i).eval 0=0 := by

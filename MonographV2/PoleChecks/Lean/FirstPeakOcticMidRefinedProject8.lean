@@ -75,42 +75,48 @@ theorem project11 (g : d.Valid x) {δ : K} (r : δ≠0) (q : d.q=1) :
   obtain ⟨hm,hp,hq,ha,hb,ht,hc⟩ := g
   simp only [top11,Expr.read_mul,num_read,letter_read x 3 (by decide) (by decide),letter_read x 4 (by decide) (by decide)]
   norm_num [removed,eval,row11,point,mass,forceQ,ht,hc,bend,refineMass,q]
-  all_goals field_simp <;> ring
+  field_simp
+  ring
 
 theorem project12 (g : d.Valid x) {δ : K} (r : δ≠0) (q : d.q=1) :
     54*(refineMass d δ 12*((top12).read x+removed x 12))=eval (bend (point d x) d.m δ) 12 := by
   obtain ⟨hm,hp,hq,ha,hb,ht,hc⟩ := g
   simp only [top12,Expr.read_mul,num_read,Expr.read_add,letter_read x 3 (by decide) (by decide),letter_read x 4 (by decide) (by decide),letter_read x 5 (by decide) (by decide),letter_read x 7 (by decide) (by decide),letter_read x 9 (by decide) (by decide),letter_read x 11 (by decide) (by decide),letter_read x 14 (by decide) (by decide),letter_read x 16 (by decide) (by decide)]
   norm_num [removed,eval,row12,point,mass,forceQ,ht,hc,bend,refineMass,q]
-  all_goals field_simp <;> ring
+  field_simp
+  ring
 
 theorem project13 (g : d.Valid x) {δ : K} (r : δ≠0) (q : d.q=1) :
     54*(refineMass d δ 13*((top13).read x+removed x 13))=eval (bend (point d x) d.m δ) 13 := by
   obtain ⟨hm,hp,hq,ha,hb,ht,hc⟩ := g
   simp only [top13,Expr.read_mul,num_read,Expr.read_add,letter_read x 4 (by decide) (by decide),letter_read x 5 (by decide) (by decide),letter_read x 7 (by decide) (by decide),letter_read x 10 (by decide) (by decide)]
   norm_num [removed,eval,row13,point,mass,forceQ,ht,hc,bend,refineMass,q]
-  all_goals field_simp <;> ring
+  field_simp
+  ring
 
 theorem project3 (g : d.Valid x) {δ : K} (r : δ≠0) (q : d.q=1) :
     54*(refineMass d δ 3*((top3).read x+removed x 3))=eval (bend (point d x) d.m δ) 3 := by
   obtain ⟨hm,hp,hq,ha,hb,ht,hc⟩ := g
   simp only [top3,Expr.read_mul,num_read,Expr.read_add,letter_read x 4 (by decide) (by decide),letter_read x 5 (by decide) (by decide),letter_read x 11 (by decide) (by decide),letter_read x 14 (by decide) (by decide),letter_read x 16 (by decide) (by decide)]
   norm_num [removed,eval,row3,point,mass,forceQ,ht,hc,bend,refineMass,q]
-  all_goals field_simp <;> ring
+  field_simp
+  ring
 
 theorem project4 (g : d.Valid x) {δ : K} (r : δ≠0) (q : d.q=1) :
     54*(refineMass d δ 4*((top4).read x+removed x 4))=eval (bend (point d x) d.m δ) 4 := by
   obtain ⟨hm,hp,hq,ha,hb,ht,hc⟩ := g
   simp only [top4,Expr.read_mul,num_read,Expr.read_add,letter_read x 3 (by decide) (by decide),letter_read x 4 (by decide) (by decide),letter_read x 6 (by decide) (by decide),letter_read x 8 (by decide) (by decide),letter_read x 9 (by decide) (by decide),letter_read x 10 (by decide) (by decide),letter_read x 42 (by decide) (by decide)]
   norm_num [removed,eval,row4,point,mass,forceQ,ht,hc,bend,refineMass,q]
-  all_goals field_simp <;> ring
+  field_simp
+  ring
 
 theorem project5 (g : d.Valid x) {δ : K} (r : δ≠0) (q : d.q=1) :
     54*(refineMass d δ 5*((top5).read x+removed x 5))=eval (bend (point d x) d.m δ) 5 := by
   obtain ⟨hm,hp,hq,ha,hb,ht,hc⟩ := g
   simp only [top5,Expr.read_mul,num_read,Expr.read_add,letter_read x 3 (by decide) (by decide),letter_read x 6 (by decide) (by decide),letter_read x 8 (by decide) (by decide),letter_read x 9 (by decide) (by decide)]
   norm_num [removed,eval,row5,point,mass,forceQ,ht,hc,bend,refineMass,q]
-  all_goals field_simp <;> ring
+  field_simp
+  ring
 
 #print axioms project11
 #print axioms project12
@@ -139,14 +145,16 @@ theorem project7 (g : d.Valid x) {δ : K} (r : δ≠0) (q : d.q=1) :
   obtain ⟨hm,hp,hq,ha,hb,ht,hc⟩ := g
   simp only [top7,Expr.read_mul,num_read,Expr.read_add,letter_read x 1 (by decide) (by decide),letter_read x 2 (by decide) (by decide),letter_read x 3 (by decide) (by decide),letter_read x 4 (by decide) (by decide),letter_read x 6 (by decide) (by decide),letter_read x 8 (by decide) (by decide),letter_read x 9 (by decide) (by decide),letter_read x 10 (by decide) (by decide),letter_read x 11 (by decide) (by decide),letter_read x 13 (by decide) (by decide),letter_read x 14 (by decide) (by decide),letter_read x 16 (by decide) (by decide),letter_read x 42 (by decide) (by decide)]
   norm_num [removed,eval,row7,point,mass,forceQ,ht,hc,bend,refineMass,q]
-  all_goals field_simp <;> ring
+  field_simp
+  ring
 
 theorem project8 (g : d.Valid x) {δ : K} (r : δ≠0) (q : d.q=1) :
     54*(refineMass d δ 8*((top8).read x+removed x 8))=eval (bend (point d x) d.m δ) 8 := by
   obtain ⟨hm,hp,hq,ha,hb,ht,hc⟩ := g
   simp only [top8,Expr.read_mul,num_read,Expr.read_add,letter_read x 1 (by decide) (by decide),letter_read x 3 (by decide) (by decide),letter_read x 6 (by decide) (by decide),letter_read x 8 (by decide) (by decide),letter_read x 9 (by decide) (by decide),letter_read x 11 (by decide) (by decide),letter_read x 14 (by decide) (by decide),letter_read x 16 (by decide) (by decide)]
   norm_num [removed,eval,row8,point,mass,forceQ,ht,hc,bend,refineMass,q]
-  all_goals field_simp <;> ring
+  field_simp
+  ring
 
 #print axioms project7
 #print axioms project8

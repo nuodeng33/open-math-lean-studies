@@ -62,7 +62,6 @@ theorem readL (j : ℕ) : (L j).read x=(lOf (poly x Y) (poly x T)).coeff j := by
 
 theorem readP (j : ℕ) (hj : 6<j) : (P j).read x=(pOf (poly x Y) (poly x T)).coeff j := by
   have k := congrArg (fun p : R[X] => p.coeff j) (unchanged x hx).2
-  dsimp only at k
   rw [sub_modByMonic,coeff_sub,coeff_eq_zero_above (missing x hx) hj,sub_eq_zero] at k
   rw [pOf,k,(division x hx (by decide) topT okT okV div1).2]
   exact value_diff x hx _ okT okV j

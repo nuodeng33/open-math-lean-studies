@@ -30,14 +30,14 @@ theorem LastCost.fits (b : LastCost A.valuation d F ρ l δ) (k : d.Valid (raw y
   refine ⟨by simp [refined],?_⟩
   intro i
   change v (x i)≤F.cost (refinedLetters i)
-  by_cases n : 43≤i
+  by_cases n : 43 ≤ i
   · obtain ⟨k0,e⟩ := Nat.exists_eq_add_of_le n
     rw [e,Nat.add_comm]
     have y0 : x (k0+43)=0 := by
       change (if k0+43≤41 then y.coeff (k0+43-21) else 0)=0
       exact ite_eq_right (by omega)
     rw [y0,map_zero];exact zero_le
-  by_cases p : 11≤i ∧ i≤41
+  by_cases p : 11 ≤ i ∧ i≤41
   · have z : v (x i)=labelCost (v ρ) (v l) i := read_cost t s _ p.1 p.2
     rw [z,b.r,b.label,last_labels F i p.1 p.2]
   by_cases u : i=42

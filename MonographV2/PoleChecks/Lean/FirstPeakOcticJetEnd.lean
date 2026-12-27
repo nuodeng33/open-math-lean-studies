@@ -98,7 +98,7 @@ theorem projective [CharZero (ResidueField A)] :
     change red A w.u⁻¹=0
     exact (red_vanish inv).mpr (by rw [map_inv₀];exact inv_lt_one_of_one_lt₀ u)
   have sel : Selected A y (atU w 0) ρ a b := e
-  exact active hc source p sel k
+  exact active (w := atU w 0) hc source p sel k
 
 #print axioms dual_near
 #print axioms projective

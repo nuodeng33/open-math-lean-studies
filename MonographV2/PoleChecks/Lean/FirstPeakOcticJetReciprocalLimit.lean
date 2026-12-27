@@ -197,7 +197,6 @@ theorem column_identity (y : K[X]) (w : RowInput K) (ha : a≠0) (hb : b≠0) :
   simp only [residueColumn,point,chart,Paired.normalized,principal,bare,combo,column,
     Force.evenHead,Force.oddHead]
   field_simp
-  ring
 
 variable (hc : CenteredAtZero A.valuation)
     (source : ∀ i : Fin 31, y.coeff i.val=ρ^(32-i.val)*target K dst₁ i)

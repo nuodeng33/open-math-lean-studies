@@ -81,7 +81,7 @@ theorem quotient (l : Low w) (v : w.L=0)
     have z : w.v*(w.v+6*Residual.T w.b w.P w.Q)=0 := by linear_combination -e
     rcases mul_eq_zero.mp z with u|u
     · right;rw [t,u];ring
-    exact .inl ⟨t,eq_neg_of_add_eq_zero_left u⟩
+    exact .inl ⟨t,(eq_neg_of_add_eq_zero_left u).trans (neg_mul _ _).symm⟩
   have a := k h t
   exact .inr (homogeneous a.1 v h a.2)
 
@@ -167,7 +167,7 @@ theorem collapse (l : Low w) (p : w.P=0) (j : w.L=0)
   have t : row7 w=0 := l 7 (by unfold lowOrder;decide)
   have m : row10 w=0 := l 10 (by unfold lowOrder;decide)
   rcases dead with ⟨a,f,s,q,z⟩|⟨b,g,r⟩
-  · simp [row7,row10,p,j,a,f,s,q,z] at t m
+  · simp only [row7,row10,p,j,a,f,s,q,z] at t m
     exact ⟨by linear_combination t/27,by linear_combination m/18-2*w.c*t/27⟩
   simp only [row7,row10,p,j,b,g,r] at t m
   exact ⟨by linear_combination t/27,by linear_combination m/18-2*w.c*t/27⟩

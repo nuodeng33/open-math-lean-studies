@@ -36,7 +36,7 @@ theorem weak_cubic
         c^2*w*(k/u^6/m-l/m*(f/u^6))=
         o*(u₁-(s-f*r))+o^2*p₁+o^3*(k-l*f) := by
       unfold w c
-      field_simp <;> ring
+      field_simp; ring
     linear_combination Q.six-id
   have s0 : v (a₁)=1 := unit_read U (by norm_num)
   have h0 : v (k/u^6/m-l/m*(f/u^6))≤1 := v.map_sub_le K₁ (Six.times_bounded _ L₁ F₁)
@@ -71,7 +71,7 @@ theorem weak_cubic
     have id : c^2*(c⁻¹^2*(a₁+w*(-((s-f*r)/m)))+c⁻¹*(u^3*(u₁/u^6))+
         w*(k/u^6/m-l/m*(f/u^6)))=
         a₁+w*(-((s-f*r)/m))+c*u^3*(u₁/u^6)+c^2*w*(k/u^6/m-l/m*(f/u^6)) := by
-      field_simp <;> ring
+      field_simp
     rw [id]
     linear_combination -six
   rw [eq,Valuation.map_neg] at a
@@ -182,7 +182,7 @@ theorem strong
   have mn := H.mn
   have un := H.un
   have er : reads A (e/m) e₀ := reads.of_le (by
-    rw [show e/m=(o*m)⁻¹ by rw [mul_inv,div_eq_mul_inv];rfl,map_inv₀]
+    rw [show e/m=(o*m)⁻¹ by rw [mul_inv,div_eq_mul_inv],map_inv₀]
     exact inv_le_one_of_one_le₀ ge)
   have a : reads A (k/u^6/m) K₀ := reads.of_le H.vk
   have b : reads A (l/m) L₀ := reads.of_le H.vl
@@ -219,7 +219,7 @@ theorem strong
           (e/m)^2*(2*q*r)*(f/u^6-s/r/u^6)=
           2*q*(a₁+o*(u₁-(s-f*r))+o^2*p₁+o^3*(k-l*f))/u^6/m^2/o^3 := by
         unfold e
-        field_simp <;> ring
+        field_simp; ring
       rw [id,←Q.six,mul_zero,zero_div,zero_div,zero_div]
     rw [eq,red_zero] at r0
     change 2*Q₀*(K₀-L₀*F-e₀*(5*L₀^2*T/16+R)+e₀^3*T/3)+e₀^2*(F-R₀)=0
@@ -242,7 +242,7 @@ theorem strong
         2*q*(b₁-(j-p)*w₁+o*(v₁-(j-p)*y₁-s*l-r*(k-(j-p)))+
           o^2*(t₁-(j-p)*z₁)+o^3*(2*k*l-h-(j-p)*l))/u^6/m^3/o^3 := by
       unfold e
-      field_simp <;> ring
+      field_simp; ring
     rw [id,←Q.three,mul_zero,zero_div,zero_div,zero_div]
   rw [eq,red_zero] at r0
   dsimp only [Q₀,K₀,L₀,P,F,V₀,M,e₀,e,R₀] at r0
