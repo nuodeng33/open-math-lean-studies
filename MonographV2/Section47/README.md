@@ -23,9 +23,17 @@ then proves vanishing in degree 26 and identifies the twisted group
 with the cokernel. The [deck transformation](Lean/ActualDeck481.lean)
 acts by negation on that group.
 
-The original group bound remains open in this directory. The
-[remaining relations](Lean/ActualBasis481.lean) concern the local
-classes along the two free edges and the reversing loop.
+The [local class calculation](Lean/ActualBasis481.lean) reduces
+generation to the selected points. The [seam](Lean/ActualSeam481.lean)
+has two transitions of opposite sign. The [change of charts](Lean/SignChange481.lean)
+computes their action on the local generators. After eliminating
+the two free edges, the [top group theorem](Lean/OriginalBound481.lean)
+gives a surjective additive map from the cyclic group of order two.
+The conclusion allows the zero group.
+
+The local strict build of these 66 modules uses Lean 4.37.1. The full
+closure contains 1,079 modules. Independent kernel replay and declaration
+audit are recorded separately.
 
 ~~~sh
 python3 -B MonographV2/Section47/section.py --part algebra
