@@ -52,7 +52,7 @@ theorem stable (i : Fin 11) (hi : i=0 ∨ 4≤ i.val) : rowU y w 0 i.val=0 := by
   change adjusted _ _ (rows y z) i.val=0
   fin_cases i <;> first
     | (simp at hi;done)
-    | simp only [Fin.val_mk,adjusted,e 0 (by decide),e 4 (by decide),e 5 (by decide),e 6 (by decide),e 7 (by decide),e 8 (by decide),e 9 (by decide),e 10 (by decide),mul_zero,add_zero,sub_zero]
+    | simp only [adjusted,e 0 (by decide),e 4 (by decide),e 5 (by decide),e 6 (by decide),e 7 (by decide),e 8 (by decide),e 9 (by decide),e 10 (by decide),mul_zero,add_zero,sub_zero]
 
 omit m in
 theorem u_linear (hy : Centered y 32) (hu : w.u≠0)
@@ -62,6 +62,10 @@ theorem u_linear (hy : Centered y 32) (hu : w.u≠0)
   let z := atU w 0
   let o := atU w 1
   obtain ⟨p1,p2,p3⟩ := u_displacement_slots hy w
+  change (secS y w).coeff 6=(secS y z).coeff 6+w.f*w.u at p1
+  change (secS y w).coeff 5=(secS y z).coeff 5+w.g*w.u at p2
+  change (secS y w).coeff 3=(secS y z).coeff 3+
+    ((lOf y (sectionT y w)).coeff 3-w.x*hOf y (sectionT y w))*w.u at p3
   obtain ⟨h1,h2,h3⟩ := u_displacement_slots hy o
   have a : (secS y o).coeff 6+(w.u⁻¹-1)*(secS y z).coeff 6=0 := by
     apply mul_left_cancel₀ hu

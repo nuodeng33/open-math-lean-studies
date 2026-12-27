@@ -16,13 +16,13 @@ variable {K : Type} [Field K] [CharZero K] [Algebra PencilField K]
     {A : ValuationSubring K} {ρ : K} {Y : K[X]} {w : RowInput K}
 
 theorem label_form [CharZero (ResidueField A)] (hc : CenteredAtZero A.valuation) :
-    8*red A (label K 27)-7*red A (label K 30)≠0 := by
+    8*red A (FiniteLayer.label K 27)-7*red A (FiniteLayer.label K 30)≠0 := by
   let y : Fin 31 → ResidueField A := fun i => red A (constants K i)
   have a : AlgebraicIndependent ℚ y := residual_labels hc
-  have even : red A (label K 30)=y 30 := rfl
-  have odd : red A (label K 27)*y 29=y 27 := by
-    have k : label K 27*constants K 29=constants K 27 := by
-      rw [label,ite_eq_right (by decide),div_mul_cancel₀ _
+  have even : red A (FiniteLayer.label K 30)=y 30 := rfl
+  have odd : red A (FiniteLayer.label K 27)*y 29=y 27 := by
+    have k : FiniteLayer.label K 27*constants K 29=constants K 27 := by
+      rw [FiniteLayer.label,ite_eq_right (by decide),div_mul_cancel₀ _
         (A.valuation.ne_zero_iff.mp ((unit_coeff hc 29).trans_ne one_ne_zero))]
     change _ * red A (constants K 29)=red A (constants K 27)
     rw [←red_mul (label_bound hc _).le (unit_coeff hc _).le,k]
@@ -41,16 +41,17 @@ theorem label_form [CharZero (ResidueField A)] (hc : CenteredAtZero A.valuation)
 
 theorem observe [CharZero (ResidueField A)] (hc : CenteredAtZero A.valuation)
     (x : Fin 8 → A) (y : Fin 31 → A)
-    (hy : ∀ i, A.subtype (y i)=(A.subtype (x 5))^weight i.val*label K i)
+    (hy : ∀ i, A.subtype (y i)=(A.subtype (x 5))^FiniteLayer.weight i.val*FiniteLayer.label K i)
     (j t n : A) (highest : ∃ i : Fin 8, i.val<6 ∧ residue A (x i)≠0) :
     Visible (residue A ∘ pack x j t n y) := by
   let ψ := residue A
-  have w (i : Fin 31) (h : weight i.val=2) :
-      ψ (y i)=(ψ (x 5))^2*red A (label K i) := by
+  have w (i : Fin 31) (h : FiniteLayer.weight i.val=2) :
+      ψ (y i)=(ψ (x 5))^2*red A (FiniteLayer.label K i) := by
     have e : red A (A.subtype (y i))=ψ (y i) := red_of (y i)
     have k : (A.subtype (x 5))^2=A.subtype (x 5^2) := (map_pow _ _ _).symm
-    rw [←e,hy,h,k,red_mul (A.valuation_le_one _) (label_bound hc _).le,
-      red_of,map_pow]
+    have r : A.valuation (A.subtype (x 5^2))≤1 := A.valuation_le_one (x 5^2)
+    have j : red A (A.subtype (x 5^2))=ψ (x 5^2) := red_of (x 5^2)
+    rw [←e,hy,h,k,red_mul r (label_bound hc i).le,j,map_pow]
   change ψ (x 0)≠0 ∨ ψ (x 1)≠0 ∨ ψ (x 2)≠0 ∨ ψ (x 3)≠0 ∨ ψ (x 4)≠0 ∨
     8*ψ (y 27)-7*ψ (y 30)≠0
   by_contra! h
@@ -64,7 +65,7 @@ theorem observe [CharZero (ResidueField A)] (hc : CenteredAtZero A.valuation)
   · exact ne d
   · exact ne e
   apply mul_ne_zero (pow_ne_zero 2 ne) (label_form hc)
-  change ψ (x 5)^2*(8*red A (label K 27)-7*red A (label K 30))=0
+  change ψ (x 5)^2*(8*red A (FiniteLayer.label K 27)-7*red A (FiniteLayer.label K 30))=0
   linear_combination f
 
 theorem small_excluded [IsAlgClosed K] (hc : CenteredAtZero A.valuation)

@@ -62,6 +62,7 @@ theorem same_raw (y : K[X]) (w : RowInput K) (j : K) (i : ℕ) (hi : i≠13) :
 variable (z : Basis A y w ρ a b) (free : Free A w)
     (j : K) (bound : A.valuation (Force.signal y+j)≤A.valuation a*A.valuation b)
 
+omit [CharZero K] in
 include z free bound in
 theorem integral (s : Scales A y ρ a b d o) (i : ℕ) :
     A.valuation (packed (moved y j) w d o i)≤1 := by
@@ -83,7 +84,7 @@ theorem raw (i : ℕ) :
       (A.valuation ρ^2) (A.valuation (y.coeff 29)) (tag i) := by
   by_cases e : i=13
   · subst i
-    simpa [bare,signal,tag,Weight.value] using bound
+    simpa [bare,signal,show Rates.tag 13=⟨1,1,0,0⟩ from rfl,Weight.value] using bound
   rw [same_raw _ _ _ _ e]
   exact z.raw free i
 
