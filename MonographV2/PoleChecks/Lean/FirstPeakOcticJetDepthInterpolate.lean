@@ -23,7 +23,7 @@ theorem compare_slot {p : A} {u s : K} {q : ResidueField A}
     (hc : CenteredAtZero A.valuation)
     (hu : A.subtype p=54*u) (hq : residue A p=54*q)
     (e : A.valuation (s-u)<1) : reads A s q := by
-  have g : reads A (A.subtype p) (residue A p) := read_scalar _
+  have g : reads A (A.subtype p) (residue A p) := read_scalar (A:=A) p
   rw [hu,hq] at g
   have t : A.valuation 54=1 := by simpa using hc.integer_unit 54 (by decide)
   have l : A.valuation (54*s-54*u)<1 := by

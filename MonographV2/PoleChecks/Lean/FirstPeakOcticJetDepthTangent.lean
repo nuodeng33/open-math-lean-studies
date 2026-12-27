@@ -112,7 +112,7 @@ theorem lift_eq (y : K[X]) (w : RowInput K) (a b : K) :
   funext i
   fin_cases i <;>
     norm_num [lift,face,main,Paired.factor,bottom,actual,term,adjusted,
-      QuarticPole.family,quad,third,correction,firstCoefficient,split_slope] <;> ring
+      QuarticPole.family,QuarticPole.quad,QuarticPole.third,correction,firstCoefficient,split_slope] <;> ring
 
 theorem lift_cancel (hy : Centered y 32) (w : RowInput K) (a b : K) :
     lift y (probe w 0 0) a b 4= -(sixth y w a).c0 ∧

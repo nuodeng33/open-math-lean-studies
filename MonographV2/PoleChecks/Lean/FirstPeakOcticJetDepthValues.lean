@@ -22,7 +22,7 @@ def lift (i : Fin 7) := main y w a b 0 1 1 i-face y w a b i
 theorem split_main (k d z : K) (i : Fin 7) :
     main y w a b k d z i=k*base y w a b z i+d*main y w a b 0 1 z i := by
   have h : actual y w 1 z k d i=k*actual y w 1 z 1 0 i+d*actual y w 1 z 0 1 i := by
-    fin_cases i <;> norm_num [actual,term,adjusted,bottom,QuarticPole.family,quad,third] <;> ring
+    fin_cases i <;> norm_num [actual,term,adjusted,bottom,QuarticPole.family,QuarticPole.quad,QuarticPole.third] <;> ring
   rw [base,main,main,main,h]
   ring
 
@@ -45,13 +45,12 @@ theorem affine (z : K) (i : Fin 7) :
     main y w a b 0 1 z i=face y w a b i+z*lift y w a b i := by
   have h : actual y w 1 z 0 1 i=actual y w 1 0 0 1 i+
       z*(actual y w 1 1 0 1 i-actual y w 1 0 0 1 i) := by
-    fin_cases i <;> norm_num [actual,term,adjusted,bottom,QuarticPole.family,quad,third]
+    fin_cases i <;> norm_num [actual,term,adjusted,bottom,QuarticPole.family,QuarticPole.quad,QuarticPole.third]
     all_goals
       have e (i : ℕ) := slope_linear (secV y w) (lOf y (sectionT y w))
         (pOf y (sectionT y w)) z w.s w.r i
       simp only [one_mul,zero_mul] at e
-      simp only [e]
-      ring
+      first | ring1 | (simp only [e]; ring)
   rw [lift,face,main,main,main,h]
   ring
 

@@ -53,8 +53,8 @@ theorem base_zero :
     base y w a b 0 3=(-h1 y w-6*mix w a b+η y w/2)/(a*b) := by
   let d := seed y w
   have q (i : ℕ) :
-      quad d.T d.V d.W d.L (pOf d.Y d.T) (d.Y%ₘd.T) w.s w.r 1 0 1 0 i=level d 0 i := by
-    simp only [quad,one_mul,zero_mul,add_zero]
+      QuarticPole.quad d.T d.V d.W d.L (pOf d.Y d.T) (d.Y%ₘd.T) w.s w.r 1 0 1 0 i=level d 0 i := by
+    simp only [QuarticPole.quad,one_mul,zero_mul,add_zero]
     rfl
   obtain ⟨z,f,o,k⟩ := g.zero_level
   have u (i : Fin 7) :
@@ -63,7 +63,7 @@ theorem base_zero :
   have f0 : actual y w 1 0 1 0 1= -w.f := (q 10).trans f
   have g0 : actual y w 1 0 1 0 2= -w.g := (q 9).trans o
   have j : actual y w 1 0 1 0 3= -h1 y w-6*mix w a b+η y w/2 := by
-    let p := quad d.T d.V d.W d.L (pOf d.Y d.T) (d.Y%ₘd.T) w.s w.r 1 0 1 0
+    let p := QuarticPole.quad d.T d.V d.W d.L (pOf d.Y d.T) (d.Y%ₘd.T) w.s w.r 1 0 1 0
     change p 7-algebraMap ℚ K (1/4)*(y.coeff 29*p 10+y.coeff 30*p 9)=_
     unfold p
     rw [q,q,q,k,f,o,g.t1,g.t2]

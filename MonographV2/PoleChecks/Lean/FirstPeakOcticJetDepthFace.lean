@@ -180,7 +180,7 @@ theorem face_formula (y : K[X]) (w : RowInput K) (a b : K) (i : Fin 7) :
     face y w a b i=expression y w i/Paired.factor a b (bottom i) := by
   apply congrArg (· /Paired.factor a b (bottom i))
   fin_cases i <;>
-    norm_num [actual,term,adjusted,bottom,QuarticPole.family,quad,third,expression,
+    norm_num [actual,term,adjusted,bottom,QuarticPole.family,QuarticPole.quad,QuarticPole.third,expression,
       firstCoefficient,lastCoefficient] <;> ring
 
 namespace Slots
