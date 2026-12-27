@@ -282,7 +282,7 @@ theorem control : A.valuation ((2*((w.t⁻¹)^2*w.c)*w.r-1)/m^2)≤1 := by
         exact sqr (mul (i 6) h.qBound) pp
       rw [sq,←mul_assoc]
       exact sqr (mul (j 1) xx) xx
-    exact sqr (mul (Six.times_bounded _ (by simpa using (h.hc.integer_unit 2 (by decide)).le)
+    exact sqr (mul (Six.times_bounded _ (by simpa only [Nat.cast_ofNat] using (h.hc.integer_unit 2 (by decide)).le)
         (i 6)) xx) h.dBound
   rw [map_mul]
   exact (mul_le_of_le_one_right zero_le bv).trans h.zBound
@@ -313,7 +313,7 @@ theorem shifted (qmax : A.valuation ((w.t⁻¹)^2*w.c)=A.valuation m) :
     rw [map_div₀,div_le_one₀ zn]
     exact t.trans (mul_le_of_le_one_left zero_le (pow_le_one₀ zero_le h.su.le))
   have a : v (2*q/m)=1 := by
-    rw [map_div₀,map_mul,show v 2=1 by simpa using h.hc.integer_unit 2 (by decide),
+    rw [map_div₀,map_mul,show v 2=1 by simpa only [Nat.cast_ofNat] using h.hc.integer_unit 2 (by decide),
       one_mul,qmax,div_self zn.ne']
   rw [←one_mul (v ((w.s-w.f*w.r)/m)),←a,←map_mul,eq]
   exact v.map_sub_le (v.map_add_le (v.map_sub_le (by

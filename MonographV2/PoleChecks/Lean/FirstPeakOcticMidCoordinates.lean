@@ -40,6 +40,7 @@ def raw (y : K[X]) (w : RowInput K) : ℕ → K
   | 42 => η y w
   | j => if j≤41 then y.coeff (j-21) else 0
 
+omit [CharZero K] in
 theorem zero : (raw y w 0)^(0+1)=0 := by rw [pow_one];rfl
 
 theorem link : HighInput (raw y w) := by
@@ -64,7 +65,7 @@ theorem frame_eq (y : K[X]) (h : w.d=1) : data (raw y w)=w := by
 
 theorem slot_eq (y : K[X]) (w : RowInput K) (i : Fin 31) :
     (Yst i.val).read (raw y w)=y.coeff i.val := by
-  fin_cases i <;> norm_num [Yst,letter_read,raw,Force.signal] <;> ring
+  fin_cases i <;> norm_num [Yst,letter_read,num_read,raw,Force.signal] <;> ring
 
 theorem target_eq (w : RowInput K) (hy : Centered y 32) : poly (raw y w) Y=y := by
   calc
@@ -73,7 +74,7 @@ theorem target_eq (w : RowInput K) (hy : Centered y 32) : poly (raw y w) Y=y := 
       apply congrArg NormalB.target
       funext i
       change (poly (raw y w) Y).coeff i.val=y.coeff i.val
-      rw [←slot_read,Expr.eq_of_agrees _ zero (List.all_eq_true.mp yslots i.val
+      rw [←slot_read,Expr.eq_of_agrees (raw y w) zero (List.all_eq_true.mp yslots i.val
         (List.mem_range.mpr (by omega))),slot_eq]
     _=y := NormalB.centered_series hy
 
@@ -96,7 +97,7 @@ theorem original_data [Algebra PencilField K] {Γ : Type} [LinearOrderedCommGrou
       (rows (poly z Y) (data z)) i.val := by
     have hz : z 0^(0+1)=0 := zero
     have hi : HighInput z := link
-    fin_cases i <;> simp only [Fin.val_mk,eqn,line,Jet.adjusted,Expr.read_sub,Expr.read_mul,
+    fin_cases i <;> simp only [eqn,line,Jet.adjusted,Expr.read_sub,Expr.read_mul,
       Expr.read_add,J_eq z hz hi,R_eq z hz hi,num_read] <;> rfl
   exact a.trans (Jet.adjust_zero _ _ _ (fun j => congrFun e j) i)
 

@@ -54,7 +54,7 @@ theorem residue_fifth (w : RowInput K) (ha : w.a=0) (hb : w.b=0)
   rw [hb] at h j n b l
   rw [hf] at n
   simp only [zero_pow (by decide : 3≠0),zero_pow (by decide : 5≠0),zero_pow (by decide : 2≠0),
-    zero_mul,mul_zero,zero_div,sub_zero,add_zero,zero_add,zero_sub,mul_one] at h j n a b k l
+    zero_mul,mul_zero,zero_div,sub_zero,add_zero,zero_sub,mul_one] at h j n a b k l
   have l0 : d.l=0 := l
   have m := mixed_zero (sound t w 0) hs hr a (show d.B=2*d.l by rw [l0,mul_zero];exact b)
     hf k j h rfl (by rw [l0];norm_num)
@@ -102,7 +102,8 @@ theorem ordinary [CharZero (ResidueField A)] (d : Base A Y w 1) : Limits A Y w 1
     rw [h.overY_down,h.overW_down,←red_of] at k
     have m : shadow A w (0:A) (0:A) s t=v := by
       change shadow A w 0 0 x r=shadow A w 0 0 0 0
-      simp only [shadow,(reads.of_lt d.x).2,(reads.of_lt rr).2,red_zero]
+      have ax : red A x=0 := (reads.of_lt d.x).2
+      simp only [shadow,ax,(reads.of_lt rr).2,red_zero]
     rw [m,show red A (p:K)=0 from p0] at k
     exact k
   have obs (i : Fin 4) : reads A (signal D z q i) (signal T 0 0 i) := by

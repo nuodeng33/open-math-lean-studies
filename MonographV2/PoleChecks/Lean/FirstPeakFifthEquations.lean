@@ -18,6 +18,7 @@ variable {K : Type} [Field K] [CharZero K] [Algebra PencilField K]
     {A : ValuationSubring K} [CharZero (ResidueField A)]
     {Y : K[X]} {w : RowInput K} {ρ u m : K}
 
+omit [CharZero K] in
 theorem nonzero_label (hc : CenteredAtZero A.valuation) :
     linearLabel (red A (constants K 30)) (red A (constants K 28)) (red A (constants K 26))≠0 := by
   let y := fun i => red A (constants K i)
@@ -54,7 +55,7 @@ theorem label_eq :
     have w : A.valuation (ρ/u)≤1 := by
       rw [map_div₀,div_le_one₀ (A.valuation.pos_iff.mpr h.un)];exact h.target
     have t := ((read_pow (reads.of_le w) (32-i.val)).mul
-      (reads.of_le (unit_coeff h.hc i).le)).2
+      (reads.of_le (FiniteLayer.unit_coeff h.hc i).le)).2
     rw [h.labels,target,StagesB.scale,dst₁,a,pow_zero,mul_one,
       show ρ^(32-i.val)*constants K i/u^(32-i.val)=(ρ/u)^(32-i.val)*constants K i by
         rw [div_pow];ring]

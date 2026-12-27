@@ -16,12 +16,13 @@ variable {K : Type} [Field K] [CharZero K] [Algebra PencilField K]
     {A : ValuationSubring K} {y : K[X]} {w : RowInput K} {ρ : K}
     (hc : CenteredAtZero A.valuation)
 
+omit [CharZero K] in
 include hc in
 theorem coefficient_unit :
     A.valuation (128*constants K 26-112*constants K 28*constants K 30+
       35*constants K 30^3)=1 := by
   let _ : CharZero (ResidueField A) := residual_charZero hc
-  let c (j : Fin 31) := liftTo A (constants K j) (unit_coeff hc j).le
+  let c (j : Fin 31) := liftTo A (constants K j) (FiniteLayer.unit_coeff hc j).le
   let p : A := 128*c 26-112*c 28*c 30+35*c 30^3
   have d (j : Fin 31) : residue A (c j)=red A (constants K j) := (red_of (c j)).symm
   have e : residue A p≠0 := by
@@ -53,6 +54,7 @@ theorem label_size (w : RowInput K)
   rw [q,map_div₀,map_mul,map_pow,coefficient_unit hc,n,mul_one,div_one]
 
 include hc in
+omit [CharZero K] in
 theorem correction_size (z : Force.Powers A y ρ) (w : RowInput K) :
     A.valuation (principal (bare y w)).L=A.valuation (y.coeff 29) ∧
     A.valuation (principal (bare y w)).Z=A.valuation ρ^6 := by

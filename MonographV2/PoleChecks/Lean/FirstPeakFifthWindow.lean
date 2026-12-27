@@ -49,9 +49,9 @@ theorem start [IsAlgClosed K] (hc : CenteredAtZero A.valuation)
   have hs := (red_vanish high.1).mp (high.2.trans hz)
   have edge {i : Fin 31} {j : K} (hj : v j<1) :
       v (3*Y.coeff i.val-8*j)<1 :=
-    v.map_sub_lt (by rw [map_mul,show v 3=1 by simpa using hc.integer_unit 3 (by decide),
+    v.map_sub_lt (by rw [map_mul,show v 3=1 by simpa only [Nat.cast_ofNat] using hc.integer_unit 3 (by decide),
       one_mul];exact h.small i)
-      (by rw [map_mul,show v 8=1 by simpa using hc.integer_unit 8 (by decide),one_mul];exact hj)
+      (by rw [map_mul,show v 8=1 by simpa only [Nat.cast_ofNat] using hc.integer_unit 8 (by decide),one_mul];exact hj)
   have small (i : Fin 9) : v (upper ρ Y w i)<1 := by
     fin_cases i
     · exact d
@@ -93,7 +93,7 @@ theorem zBound : A.valuation w.t⁻¹≤A.valuation m^2 := by
   let z := w.t⁻¹
   let q := z^2*w.c
   have val : v (2*q*w.r)=1 := unit_read h.nine one_ne_zero
-  have y : v 2=1 := by simpa using h.hc.integer_unit 2 (by decide)
+  have y : v 2=1 := by simpa only [Nat.cast_ofNat] using h.hc.integer_unit 2 (by decide)
   change v z≤v m^2
   rw [show z=z*(2*q*w.r)/(2*q*w.r) from
       (mul_div_cancel_right₀ _ (v.ne_zero_iff.mp (val.trans_ne one_ne_zero))).symm,
@@ -118,9 +118,9 @@ theorem oddBound :
   have m0 : v (Y.coeff 29)*v ρ^2≤v u^6*v m^2 := by
     rw [←t,k]
     apply v.map_sub_le
-    · rw [map_mul,show v 24=1 by simpa using h.hc.integer_unit 24 (by decide),one_mul]
+    · rw [map_mul,show v 24=1 by simpa only [Nat.cast_ofNat] using h.hc.integer_unit 24 (by decide),one_mul]
       exact large
-    rw [map_mul,show v 15=1 by simpa using h.hc.integer_unit 15 (by decide),one_mul,
+    rw [map_mul,show v 15=1 by simpa only [Nat.cast_ofNat] using h.hc.integer_unit 15 (by decide),one_mul,
       map_mul,sq (v m),←mul_assoc]
     exact mul_le_mul h.kBound h.lBound zero_le zero_le
   have k0 : v (Y.coeff 29)^5≤v u^18*v m^6 := by

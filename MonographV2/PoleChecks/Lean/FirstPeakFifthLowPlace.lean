@@ -135,12 +135,12 @@ theorem models : Models h.vec h.part h.Z0 h.Q0 := by
   have a0 : φ W0.a=a.read v := by
     apply cancel.mul_left_cancel
     rw [a,Expr.read_mul,num_read,sym_eq _ _ _ (by decide) (by decide),←mul_assoc,←scale,←map_mul,
-      show (8:ℚ)*(3/8)=3 by norm_num,map_ofNat]
+      show (8:ℚ)*(3/8)=3 by norm_num,scale,map_ofNat]
     exact (sub_eq_zero.mp k0).symm
   have b1 : φ W0.b=b.read v := by
     apply cancel.mul_left_cancel
     rw [b,Expr.read_mul,num_read,sym_eq _ _ _ (by decide) (by decide),←mul_assoc,←scale,←map_mul,
-      show (8:ℚ)*(-1/8)= -1 by norm_num,map_neg,map_one,neg_one_mul]
+      show (8:ℚ)*(-1/8)= -1 by norm_num,scale,map_neg,map_one,neg_one_mul]
     exact (eq_neg_of_add_eq_zero_left (show (8:S)*φ W0.b+v 0^3*v 9=0 by
       change 8*φ W0.b+φ (h.vec 0)^3*φ (h.vec 9)=0
       linear_combination -b0))
