@@ -98,9 +98,8 @@ theorem natural (φ : R →ₐ[ℚ] S) (d : Division R)
   have h : (d.transport f).H=f d.H := (actual_h_map f hy ht).symm
   have n : (d.transport f).N=f d.N := by
     rw [Division.N,Division.N,p,Division.v f ht,coeff_map,map_sub,map_mul]
-    change _=f _-f ((pOf d.Y d.T).coeff 7)
-    rw [←coeff_map,actual_p_map f ht]
-    rfl
+    rw [show pOf (d.transport f).Y (d.transport f).T=(pOf d.Y d.T).map f from
+      (actual_p_map f ht).symm,coeff_map]
   have u (j : ℕ) : PolarLayer.drift (d.transport f) (mapInput φ w) j=f (PolarLayer.drift d w j) :=
     PolarLayer.drift_map φ d hy ht w j
   change assemble (d.transport f) (mapInput φ w) (f z) (f a) (f b) (f l) (f k) (f e) i=

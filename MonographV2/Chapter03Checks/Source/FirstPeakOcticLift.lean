@@ -71,7 +71,6 @@ theorem zero (y : Fin 31 → K) (w : RowInput K) (p : K) (i : Bool) :
   have odd {P : K[X]} {n i : ℕ} (h : P=scale (-1) n P) (a : i≤n) (s : (-1:K)^(n-i)= -1) :
       P.coeff i=0 := by
     have q := congrArg (fun p : K[X] => p.coeff i) h
-    dsimp only at q
     rw [exact_slot (neg_ne_zero.mpr one_ne_zero) n i a,s] at q
     linear_combination q/2
   rw [family,zero_mul]
@@ -104,6 +103,7 @@ theorem differentiate [Algebra ℚ A] (y : Fin 31 → A) (w : RowInput A) (p z :
   have q : residue A z=0 := by rw [residue_eq_zero_iff,A.valuation_lt_one_iff];exact hz
   obtain ⟨b,f,k⟩ := odd_divide F z q h0
   unfold F at k
+  unfold line at e
   rw [map_polynomial (jet (residue A)) (toDual A) (jet_const _),Direction.jet_X,e] at k
   have a : residue A b=x := by
     apply sub_eq_zero.mp
@@ -180,7 +180,7 @@ theorem probe (m : Active A Y w o) (h : Model A.valuation Y w) (hc : CenteredAtZ
     cases i
     · rw [show goal false=0 from rfl,map_zero,mul_zero]
       exact h7
-    rw [show goal true=5*q.b from rfl,map_mul,map_ofNat]
+    rw [show goal true=5*q.b from rfl,map_mul j (5 : ResidueField A) q.b,map_ofNat]
     exact h5.trans (by change 5*l*j q.b=l*(5*j q.b);ring)
   have take (i : Bool) := differentiate (lifted h m) v u z un m.small i _ (e i)
   have value (i : Bool) :
