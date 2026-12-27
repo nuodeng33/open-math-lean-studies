@@ -583,6 +583,39 @@ Its proof uses a finite induction on likelihood levels, with a reciprocal bound 
 
 The entropy equivalence uses the forward obstruction construction from [PackedCriterion](Lean/LogRank/PackedCriterion.lean). The proof of this equivalence by itself has no dependency on the monograph's finite-cover theorem. The converse direction of the earlier packed-table equivalence and the real menu criteria do have that dependency.
 
+## A single marginal search and simultaneous optimality
+
+[Signal.interaction_square](Lean/LogRank/InteractionSquare.lean) checks the squared residual identity explicitly. Let $H$ be a proposed coefficient, $s>0$ the interaction energy above and $W=HR/s$. For an alternative row law $U$, put
+$$
+ V_U(y)=\frac{Q(y)\exp(\mathbb E_U W(X,y))}
+ {\mathbb E_Q\exp(\mathbb E_U W(X,Y))}.
+$$
+Define $U_V$ in the other direction by interchanging the sides. These formulas here use probabilities. The implementation uses their densities relative to uniform on each side.
+
+There are two ways to test the **same coefficient**.
+
+* [One alternative](Lean/LogRank/ReverseCriterion.lean) suffices. Find $U$ with $D(Q\Vert V_U)>D(U\Vert P)$. The direction of the first divergence is reversed. Indeed $\mathbb E_{UQ} W=0$, so $D(Q\Vert V_U)$ is the logarithm of the denominator. The [finite variational identity](Lean/LogRank/SignalTransform.lean) shows that the best column response pays exactly this amount back after its own entropy cost.
+* One may require $U=U_V$ and $V=V_U$ simultaneously, with $D(Q\Vert V)>D(U\Vert P)$ and $D(P\Vert U)>D(V\Vert Q)$. Both laws then have full support. The [proof](Lean/LogRank/ReciprocalLaws.lean) uses a global maximum of $\mathbb E_{UV}W-D(U\Vert P)-D(V\Vert Q)$. It asserts neither joint concavity nor convergence from a prescribed starting pair. The original pair is always a fixed point with zero gain.
+
+At coefficient $A H(r)^t$ under the prior conditions of the entropy test, these are [two equivalent forms of the conjecture](Lean/LogRank/ReverseCriterion.lean). The existence of uniform constants is open.
+
+## Positive sums charged by their marginal information
+
+[Signal.Pays](Lean/LogRank/EntropyTerms.lean) allows any finite representation
+$$
+ Z(x,y)=a(x)+b(y)+\sum_i c_i\frac{U_i(x)}{P(x)}\frac{V_i(y)}{Q(y)},
+ \qquad c_i\ge0 .
+$$
+The one-input terms may have either sign. The two reference laws have full support. Each $U_i,V_i$ is a probability law. The only charge is
+$$
+ \sum_i c_i\left(D(U_i\Vert P)+D(V_i\Vert Q)\right).
+$$
+There is no bound on the number or the total weight of the terms. Under the reverse weak inequality for every pair at coefficient $H$, [Signal.Restrained.test](Lean/LogRank/EntropyLower.lean) gives $H\mathbb E_{PQ}(ZR)\le s$ times the charge. Thus if $s>0$, every representation of the indicator of the predicted color costs at least $H$.
+
+A deterministic tree of depth $d$ [pays at most](Lean/LogRank/EntropyTree.lean) $d\ln 2$ for each indicator under any such priors. A nonempty rectangle of probability $w$ pays $-w\ln w$. Splitting a rectangle increases the sum of these charges by at most $w\ln 2$. In particular the protocol bound on $H$ above improves to $d\ln 2$.
+
+[Signal.claim_iff_charge](Lean/LogRank/ChargeCriterion.lean) proves that a uniform polylogarithmic charge bound for both color indicators and all positive product priors is equivalent to the original conjecture. The decomposition may change with the priors and with the color. Its existence at this cost has not been established for arbitrary low-rank tables.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.
