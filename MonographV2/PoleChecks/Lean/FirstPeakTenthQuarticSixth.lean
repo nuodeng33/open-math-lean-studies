@@ -16,6 +16,7 @@ set_option maxHeartbeats 7800000
 set_option maxRecDepth 62000
 variable {R : Type} [CommRing R] [Nontrivial R]
 
+omit [Nontrivial R] in
 theorem flat {d : Division R} (g : Good d) (sr : d.s=0) (rr : d.r^2=0) :
     seven d 0= -d.J+(d.A-2*d.k)*d.G+(d.B-2*d.l)*d.F+d.P-2*d.r*d.F := by
   have w : d.W.coeff 3=0 := g.hw.prev (by decide)

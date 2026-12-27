@@ -4,6 +4,7 @@ import FirstPeakGrowth
 import SecondPoleLinkPeakTenRows
 import SecondPoleLinkPeakTenLinear
 import SecondPoleLinkPeakTenCorners
+import SecondPoleLinkPeakCount
 import SecondPoleLinkPeakTenQuotient
 import SecondPoleLinkPeakTenOdd
 import FirstPeakPoleRows

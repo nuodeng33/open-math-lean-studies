@@ -318,8 +318,9 @@ theorem impossible (h : d.Valid) (m : secondSixBand q) : False := by
       change (if u.val%2=0 then _ else _)=_
       unfold secondDualTargetLabels
       by_cases heq : u.val%2=0 <;> simp [heq]
-    rw [r,secondV,secondAdic_target_exact]
-    exact pow_le_one₀ zero_le (secondAdic_trueParam_small q).le
+    rw [r]
+    exact (secondAdic_target_exact q u).trans_le
+      (pow_le_one₀ zero_le (secondAdic_trueParam_small q).le)
   have ec : d.μ*z.t^2=z.c := by rw [eμ,div_mul_cancel₀ _ (pow_ne_zero 2 nt)]
   exact Critical.no_lift v (v d.A) (v z.f) secondUpperRaw d.μ z.t z.s u.r z.x z.u
     secondFiniteActualH.snd H secondFiniteActualH1.snd preY preT preV preW preP preL

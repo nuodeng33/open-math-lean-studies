@@ -1,5 +1,6 @@
 import SecondPoleLinkPeakExtraForceFirst
 import SecondPoleLinkPeakExtraD0Terms3
+import SecondPoleLinkPeakExtraOcticNarrow
 
 namespace MultiplicationBudget.BReflection.Semilinear.SecondPole.Sector
 noncomputable section
@@ -291,7 +292,7 @@ theorem rescale {τ J u : K} (n : τ≠0) (m : μ≠0) (j : J≠0)
   have p : 0<v τ := pos_of_ne_zero ((_root_.map_ne_zero v).mpr n)
   have l : 0<v μ := pos_of_ne_zero ((_root_.map_ne_zero v).mpr m)
   have b : 0<v J := pos_of_ne_zero ((_root_.map_ne_zero v).mpr j)
-  rw [show μ^3*(3*u)/J=3*(τ^2*(μ*((μ/τ)^2*u)))/J by field_simp; ring]
+  rw [show μ^3*(3*u)/J=3*(τ^2*(μ*((μ/τ)^2*u)))/J by field_simp]
   rw [map_div₀,div_lt_iff₀ b,map_mul,t,one_mul,map_mul,map_pow,map_mul v μ,←k]
   exact mul_lt_mul_of_pos_left (mul_lt_mul_of_pos_left h l) (pow_pos p _)
 
@@ -317,8 +318,7 @@ theorem exchanged {A B τ : K} (k : Upper.Source x Y T V W P L) (t c s r : K)
   rwa [show μ^3*(3*d0 V P)/B-μ*(-x.y 29/8)*A^2/B*(μ*x.f/A)^2+
       3*(μ*(x.y 25-7*x.y 29*x.y 28/8)/B)*(μ*x.d)^2=
       μ^3*(3*(d0 V P-(-x.y 29/8)*x.f^2/3+x.d^2*(x.y 25-7*x.y 29*x.y 28/8)))/B by
-        field_simp
-        ring]
+        field_simp]
 
 #print axioms Direct.error
 #print axioms Exchanged.error

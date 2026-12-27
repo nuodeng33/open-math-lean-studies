@@ -53,6 +53,7 @@ theorem labels_zero (v : ℕ → K) (z : v 19=0) : Direction.labels (labels v) 0
     rw [zero_mul,labels]
     by_cases q : i.val<23
     · rw [Yst,ite_eq_left q,ite_eq_right p,Expr.read_mul,factor_value,z,zero_mul]
+      all_goals omega
     rcases (show i.val=23 ∨ i.val=25 ∨ i.val=27 ∨ i.val=29 by omega) with l|l|l|l <;> rw [l]
     · exact (odd_letter v z (i:=17) (by decide)).symm
     · exact (odd_letter v z (i:=15) (by decide)).symm

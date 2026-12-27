@@ -48,8 +48,8 @@ variable {t c D : secondDVR q}
 variable {j : Bool} {τ : PencilSource}
 local notation "p₀" => orient j (d.point t c D)
 variable (k : TurnChart d t c D)
-    (z : Start ν ι j p₀ d.A X₀ U₀)
-    (r : Turn.Range ν ι p₀ d.A X₀ U₀ τ)
+    (z : Start (secondV q) (primeToField (secondIdeal q)) j (orient j (d.point t c D)) d.A X₀ U₀)
+    (r : Turn.Range (secondV q) (primeToField (secondIdeal q)) (orient j (d.point t c D)) d.A X₀ U₀ τ)
 include k z r
 
 
@@ -104,7 +104,7 @@ theorem TurnChart.common : Force.Common ν (μ/τ) secondUpperRaw := by
 
 omit z in
 theorem TurnChart.increase : ν μ<ν (μ/τ) := by
-  rw [map_div₀,lt_div_iff₀ ((ν).pos_iff.mpr r.nz)]
+  rw [map_div₀ (ν) μ τ,lt_div_iff₀ ((ν).pos_iff.mpr r.nz)]
   exact mul_lt_of_lt_one_right ((ν).pos_iff.mpr k.valid.scale.nonzero) r.small
 
 #print axioms TurnChart.models
@@ -162,8 +162,8 @@ variable {t c D : secondDVR q}
 variable {j : Bool} {τ : PencilSource}
 local notation "p₀" => orient j (d.point t c D)
 variable (k : TurnChart d t c D)
-    (z : Start ν ι j p₀ d.A X₀ U₀)
-    (r : Turn.Range ν ι p₀ d.A X₀ U₀ τ)
+    (z : Start (secondV q) (primeToField (secondIdeal q)) j (orient j (d.point t c D)) d.A X₀ U₀)
+    (r : Turn.Range (secondV q) (primeToField (secondIdeal q)) (orient j (d.point t c D)) d.A X₀ U₀ τ)
 include k z r
 
 

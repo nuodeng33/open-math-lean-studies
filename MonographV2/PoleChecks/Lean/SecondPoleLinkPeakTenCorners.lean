@@ -105,6 +105,15 @@ theorem PeakData.ten_quartic (h : PeakData A.valuation y w) {z a b : K}
   change j b=j a*(j z^2*w.c)
   rw [hb,map_mul,map_mul,map_pow,show j w.c.fst=w.c from peak_read_even _ hc]
 
+/-- The vertical output uses the original row only through the cleared
+trial and its x-coordinate. Erase c before substituting a dual ring. -/
+theorem ten_vertical_clear {R : Type} [CommRing R] [Algebra ℚ R] (Y : R[X])
+    (w : RowInput R) (p z a b l k e : R) :
+    Tenth.Vertical.equations Y {w with c:=0} p z a b l k e=
+    Tenth.Vertical.equations Y w p z a b l k e := by
+  simp only [Tenth.Vertical.equations,Tenth.Vertical.assemble,Tenth.Vertical.finish,PolarLayer.drift]
+
+set_option maxHeartbeats 300000 in
 theorem PeakData.ten_vertical (h : PeakData A.valuation y w)
     {z a b l k e : K} (hz : z*w.c.fst=1) (hb : b=a*(w.c.fst*w.x.fst))
     (hk : k=l*(w.c.fst*w.x.fst)) (he : e=l*(w.c.fst*(w.u.fst-2*w.t.fst))) :
@@ -123,11 +132,13 @@ theorem PeakData.ten_vertical (h : PeakData A.valuation y w)
   have r : j k=j l*(w.c*w.x) := by rw [hk,map_mul,map_mul,c,x]
   have s : j e=j l*(w.c*(w.u-2*w.t)) := by
     rw [he,map_mul,map_mul,map_sub,map_mul,map_ofNat,c,u,t]
-  rw [tenVertical,Tenth.Vertical.family,h.jet_labels 1 one_ne_zero,twist,h.ten_entry]
-  exact PolarFinite.ten_vertical (NormalB.target_top y) h.solve p q r s
+  have actual := PolarFinite.ten_vertical (w:=w) (NormalB.target_top y) h.solve p q r s
+  rw [tenVertical,Tenth.Vertical.family,h.jet_labels 1 one_ne_zero,twist,h.ten_entry,ten_vertical_clear]
+  exact actual
 
 #print axioms tenQuartic
 #print axioms tenVertical
+#print axioms ten_vertical_clear
 #print axioms ten_quartic_map
 #print axioms ten_vertical_map
 #print axioms tenQuarticInput

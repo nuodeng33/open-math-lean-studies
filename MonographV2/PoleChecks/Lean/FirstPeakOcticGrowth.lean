@@ -30,7 +30,7 @@ structure Growth (A : ValuationSubring K) (Y : K[X]) (w : RowInput K) (o : K) : 
 
 theorem growth (m : Active A Y w o) (h : Model A.valuation Y w)
     (hc : CenteredAtZero A.valuation)
-    (a : A.valuation w.a<1) (b : A.valuation w.b<1) (d : w.d=1)
+    (a : A.valuation w.a<1) (_b : A.valuation w.b<1) (d : w.d=1)
     (f : A.valuation w.f<1) (t : 1<A.valuation w.t) : Growth A Y w o := by
   let _ : CharZero (ResidueField A) := residual_charZero hc
   let v := A.valuation

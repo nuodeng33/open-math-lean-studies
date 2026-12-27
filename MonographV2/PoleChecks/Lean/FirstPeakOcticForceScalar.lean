@@ -15,6 +15,7 @@ variable {K : Type} [Field K] [CharZero K] [Algebra PencilField K]
     (hc : CenteredAtZero A.valuation)
 include hc
 
+omit [CharZero K] in
 theorem cubic_bound (hb : A.valuation (oddHead Y0 w)≤A.valuation o)
     (hy : A.valuation (Y0.coeff 29)≤A.valuation o) :
     A.valuation (valueC Y0 w)≤A.valuation o^3 := by
@@ -65,7 +66,6 @@ theorem compare (model : Model A.valuation Y0 w) (hd : w.d=1)
   have upper : v (valueH Y0 w)≤B := by
     apply le_of_mul_le_mul_left _ (pow_pos (zero_lt_one.trans_le one) 2)
     rw [mul_comm (T^2) (v (valueH Y0 w))]
-    change v (valueH Y0 w)*T^2≤T^2*B
     have comb : v (valueH Y0 w)*T^2=v (valueH Y0 w*(w.x^2+6*w.x+6)) := by rw [map_mul,sz]
     rw [comb,eq]
     apply v.map_add_le

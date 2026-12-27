@@ -44,7 +44,7 @@ theorem reduced_relation (x : Fin 9→K) (y : Fin 31→K)
     (a : y 30=0) (b : y 27=0) (d : y 26=0) (e : y 23=0) :
     relation (code x y 0)=3888*(4*y 28-5*y 25)*
       (-14*y 28^2+20*y 28*y 25-5*y 25^2+12*y 24-15*y 21) := by
-  simp only [relation,code,a,b,d,e]
+  simp only [relation,PolarLayer.code,a,b,d,e]
   ring
 
 theorem generic (t y : Fin 31→K) (h : AlgebraicIndependent ℚ t)
@@ -367,7 +367,8 @@ theorem I₂_mod_six_fork (ι : Fintype SecondActualPrime) :
     intro q hq
     by_cases h : secondSixPeak q
     · rcases second_six_roots q ((mem_secondOddPoles ι q).mp hq).2 h with m|u
-      · simp [h,m,second_six_separate q m]
+      · have hn : ¬secondSixUpper q := second_six_separate q m
+        simp [h,m,hn]
       have hn : ¬secondSixMiddle q := fun m=>second_six_separate q m u
       simp [h,hn,u]
     have n : ¬secondSixMiddle q := fun m=>h m.1.1

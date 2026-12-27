@@ -98,6 +98,7 @@ theorem unpack_low (dn : d≠0) (on' : o≠0) (i : ℕ) (hi : i<23) :
     change o/d*(d^((32-i)/2)*(y.coeff i/Force.denominator d o i))=_
     rw [←mul_assoc,Force.denominator,ite_eq_right e]
     exact mul_div_cancel₀ _ (mul_ne_zero (div_ne_zero on' dn) (pow_ne_zero _ dn))
+  all_goals omega
 
 theorem unpack_labels (dn : d≠0) (on' : o≠0) (hy : Centered y 32) :
     NormalB.target (labels (packed y w d o))=y := by
