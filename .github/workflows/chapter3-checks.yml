@@ -71,7 +71,12 @@ jobs:
       - name: Compile independent chains and report errors
         id: candidate
         run: |
-          timeout --kill-after=30s 306m python3 -u -B "$PROGRAM" --group "$PART" \
+          jobs=2
+          if [[ "$PART" == peaks ]]; then
+            # The independent monic-division computations peak at the same time.
+            jobs=1
+          fi
+          timeout --kill-after=30s 306m python3 -u -B "$PROGRAM" --group "$PART" --jobs "$jobs" \
             --work "$RUNNER_TEMP/check-work" --bin "$LEAN_BIN" \
             --packages "$PWD/StructureCompetition/Lean/.lake/packages"
       - uses: actions/upload-artifact@v4

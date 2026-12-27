@@ -66,7 +66,7 @@ theorem values [Algebra ℚ R] [Nontrivial R] (x : ℕ → R) (hx : x 0^(1+1)=0)
   have p' : x (5+1)=0 := p
   have f' : x (3+1)=0 := f
   have g' : x (4+1)=0 := g
-  simp only [a',u',d',p',f',g',zero_mul,mul_zero,add_zero,zero_add,mul_one,map_ofNat,
+  simp only [a',u',d',p',f',g',mul_zero,add_zero,zero_add,mul_one,map_ofNat,
     map_neg] at e t
   dsimp only
   rw [←Tenth.Head.target x hx,trial,Tenth.Head.prefix_eq x hx]
