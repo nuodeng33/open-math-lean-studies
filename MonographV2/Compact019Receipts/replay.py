@@ -33,6 +33,9 @@ def open_record(index, receipt):
     require(r.PIN == info["plan"] and r.GOAL == info["goal"] and
             r.ORIGIN == info["original_sha256"], "system identity")
     j, plan, graph, files = r.load(HERE.parent.parent, "all")
+    for n in ("Prepare", "Final"):
+        direct = (HERE / "Lean/NW019T" / (n + ".lean")).read_bytes().replace(b"\r\n", b"\n")
+        require(direct == files["NW019T." + n], "linked source " + n)
     require(plan["root"] == info["endpoint"] and list(files)[-1] == plan["root"], "endpoint")
     require(info["variables"] == list("dxfhvutsrc") and plan["nvars"] == 10 and
             plan["modulus"] == info["characteristic"] == 31 and plan["id"] == 19,
