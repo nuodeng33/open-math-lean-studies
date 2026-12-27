@@ -78,9 +78,9 @@ theorem core :
       (max_le (m.small 29).le ev))
   have c := compare hc m hd z tt ow (max_le_iff.mp tu).1 (max_le_iff.mp ov).1
     (max_le_iff.mp tu).2 (max_le_iff.mp ov).2 to' ts (physical_size hs hf hd)
-  rw [z.lower] at c
+  have c' := z.lower.symm.trans_le c
   apply combine (v.pos_iff.mpr h.nz) h.small eu ev z.small (v.pos_iff.mpr z.positive) eo' et'
-  exact c.trans (max_le_max (max_le
+  exact c'.trans (max_le_max (max_le
     (mul_le_mul (le_max_left _ _) (le_max_left _ _) zero_le zero_le)
     (mul_le_mul (le_max_right _ _) (le_max_right _ _) zero_le zero_le)) le_rfl)
 

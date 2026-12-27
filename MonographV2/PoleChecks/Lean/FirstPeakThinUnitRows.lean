@@ -82,6 +82,7 @@ theorem actual_edges (hy : Centered Y 32) (w : RowInput K) :
   rw [u.2,v.2,q.2,ok.b]
   ring
 
+omit [CharZero K] in
 theorem low_rows {d : Division K} {q : K} (g : Rescaled.Good d) (f : d.F=1)
     (eq : assemble d z 1 q=0) :
     d.A-2*d.k=3*d.s+2*q-z*beta d z q 6 ∧
