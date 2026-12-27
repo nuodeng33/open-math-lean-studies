@@ -251,6 +251,8 @@ open Lean
 #print axioms RankCompetition.NR01.Odd.Nine.limited
 #print axioms RankCompetition.NR01.Odd.Nine.generic_relabel
 #print axioms RankCompetition.NR01.Odd.Nine.generic_roster
+#print axioms RankCompetition.NR01.Gale.Flag.model
+#print axioms RankCompetition.NR01.Gale.Flag.cycle
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -1210,7 +1212,19 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Odd.Nine.short_projected,
     ``RankCompetition.NR01.Odd.Nine.all_short,
     ``RankCompetition.NR01.Odd.Nine.Short42.done,
-    ``RankCompetition.NR01.Odd.Nine.limited])]
+    ``RankCompetition.NR01.Odd.Nine.limited]),
+  (``RankCompetition.NR01.Gale.Flag.model, [
+    ``RankCompetition.NR01.Gale.balanced,
+    ``RankCompetition.NR01.Gale.Flag.eventual_marks,
+    ``RankCompetition.NR01.Gale.Flag.minimize,
+    ``RankCompetition.NR01.Gale.Flag.perturb,
+    ``RankCompetition.NR01.Gale.Flag.frequent_limit,
+    ``RankCompetition.NR01.Gale.Flag.separated,
+    ``RankCompetition.NR01.Gale.Flag.ray_eq]),
+  (``RankCompetition.NR01.Gale.Flag.cycle, [
+    ``RankCompetition.NR01.Gale.Flag.table,
+    ``RankCompetition.NR01.Gale.Flag.Diagram.loops,
+    ``RankCompetition.NR01.Gale.Flag.Diagram.Loop.strict])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
