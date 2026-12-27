@@ -109,7 +109,7 @@ theorem slotE (i : ℕ) :
   have px : (point v).s=x.read v := rfl
   have pr : (point v).r=r.read v := rfl
   simp only [U,Expr.read_add,read_if,zero_read,slot_read,colW v hv,
-    Wide.E,Wide.B,map_one,one_mul,coeff_add,coeff_C_mul_X_pow,coeff_C_mul,coeff_X,
+    Wide.E,Wide.B,map_one,one_mul,coeff_add,coeff_X_pow,coeff_C_mul,coeff_X,
     mul_ite,mul_one,mul_zero,px,pr,add_assoc]
 
 theorem jcolumn (f : ℕ → Expr) (F : R[X]) (hf : ∀ j, (f j).read v=F.coeff j)
@@ -124,7 +124,6 @@ theorem jcolumn (f : ℕ → Expr) (F : R[X]) (hf : ∀ j, (f j).read v=F.coeff 
   have gam : gamma.read v= -(P0.coeff 8-d.V.coeff 5*p.read v)-r.read v*p.read v := by
     rw [gamma,Expr.read_sub,Expr.read_sub,Expr.read_sub,Expr.read_mul,Expr.read_mul,
       zero_read,zero_sub,colP v hv,slot_read,colV v hv]
-    rfl
   have t : F*Wide.J d.V P0 1 d.s d.r=C (-(p.read v))*(X^3*F)+
       C (-(x.read v*p.read v))*(X^1*F)+C (gamma.read v)*F := by
     rw [Wide.J,hp,gam,show d.s=x.read v from rfl,show d.r=r.read v from rfl]
@@ -162,8 +161,10 @@ theorem read_quad (i : ℕ) (hi : 3≤ i) :
   by_cases k0 : 4≤ i
   · rw [ite_eq_left k0,ite_eq_left k0]
     simp only [sq,x0,r0]
+    rfl
   rw [ite_eq_right k0,ite_eq_right k0,mul_zero]
   simp only [sq,x0,r0]
+  rfl
 
 theorem read_linear (i : ℕ) (hi : 3≤ i) :
     let d := point v

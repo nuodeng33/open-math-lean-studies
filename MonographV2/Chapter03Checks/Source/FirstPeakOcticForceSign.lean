@@ -27,7 +27,7 @@ theorem natural (φ : R →ₐ[ℚ] S) (mode : Bool) :
   let D := sample x
   have hy : Centered D.Y 32 := NormalB.target_top _
   have ht : Centered D.T 12 := prefix_top _ _ _
-  have y0 : φ ∘ labels x=labels (φ ∘ x) := funext fun _ => expr_map φ x _
+  have y0 : φ.toRingHom ∘ labels x=labels (φ ∘ x) := funext fun _ => expr_map φ x _
   have w0 : mapInput φ (data x)=data (φ ∘ x) := by
     simp only [mapInput,data,expr_map,map_zero]
   have e : sample (φ ∘ x)=D.transport f := by
@@ -162,11 +162,13 @@ theorem sign_zero (v : ℕ → K) (hv : v 5=0) (mode : Bool) : error v mode=0 :=
   have n : (-1:K)≠0 := neg_ne_zero.mpr one_ne_zero
   have h : Dilation.Good D := ⟨NormalB.target_top _,prefix_top _ _ _⟩
   have ey : scale (-1) 32 z=z := by
-    have h0 := Dilation.centered n h.y (by decide)
+    unfold z
+    have h0 := Dilation.centered n (NormalB.target_top (labels v)) (by decide)
     rw [←NormalB.centered_series h0]
     apply congrArg NormalB.target
     funext i
-    rw [OrderedB.values,exact_slot n 32 i.val (by omega),Source.coefficients,label_formula]
+    rw [OrderedB.values,exact_slot n 32 i.val (by omega),NormalB.target,coeff_add,coeff_X_pow,
+      NormalB.series_get,ite_eq_right (by omega),zero_add,label_formula]
     by_cases hi : i.val%2=0
     · rw [(show Even (32-i.val) by rw [Nat.even_iff];omega).neg_one_pow,one_mul]
     rw [ite_eq_right hi,hv,zero_mul,zero_mul,mul_zero]
@@ -182,7 +184,7 @@ theorem sign_zero (v : ℕ → K) (hv : v 5=0) (mode : Bool) : error v mode=0 :=
     simp only [leading,Expr.read_sub,Expr.read_mul,Expr.read_add,b',y2,y',zero_mul,mul_zero,
       add_zero,sub_zero]
   have c : cubic.read v=0 := by
-    simp only [cubic,Expr.read_mul,Expr.read_add,b',y',zero_mul,mul_zero,add_zero]
+    simp only [cubic,Expr.read_mul,Expr.read_add,b',y',mul_zero,add_zero]
   have z1 : leadJ.read v=0 := by rw [leadJ,Expr.read_sub,c,l,sub_zero]
   have z2 : leadP.read v=0 := by
     simp only [leadP,Expr.read_add,Expr.read_sub,Expr.read_mul,c,l,g',mul_zero,

@@ -49,6 +49,7 @@ theorem coordinates (v : ℕ → K) (c : K) :
     sym_eq v 15 3 (by decide) (by decide)]
   norm_num
 
+omit [CharZero K] in
 theorem labels_reflect (v : ℕ → K) :
     NormalB.target (labels (plug v (-v 16)))=scale (-1) 32 (NormalB.target (labels v)) := by
   have n : (-1:K)≠0 := neg_ne_zero.mpr one_ne_zero

@@ -30,7 +30,7 @@ theorem target : poly x Y=NormalB.target (labels x) := by
   rw [←NormalB.centered_series (centered x (by decide) topY)]
   apply congrArg NormalB.target
   funext i
-  rw [←slot_read,labels]
+  rw [OrderedB.values,←slot_read,labels]
   exact Expr.eq_of_agrees x hx (List.all_eq_true.mp labels_ok i.val (List.mem_range.mpr i.isLt))
 
 theorem v_eq : vOf (poly x Y) (poly x T)=poly x V := by
@@ -114,7 +114,7 @@ theorem natural [Nontrivial A] (φ : A →ₐ[ℚ] B) (v : ℕ → A) (mode : Bo
   let D := sample v
   have hy : Centered D.Y 32 := NormalB.target_top _
   have ht : Centered D.T 12 := prefix_top _ _ _
-  have y0 : φ ∘ labels v=labels (φ ∘ v) := funext fun i => expr_map φ v _
+  have y0 : φ.toRingHom ∘ labels v=labels (φ ∘ v) := funext fun i => expr_map φ v _
   have w0 : mapInput φ (data v)=data (φ ∘ v) := by
     simp only [mapInput,data,expr_map,map_zero]
   have e : sample (φ ∘ v)=D.transport f := by
@@ -149,7 +149,8 @@ theorem target_scale (x : ℕ → K) (t : K) (n : t≠0) :
   rw [←NormalB.centered_series h]
   apply congrArg NormalB.target
   funext i
-  rw [OrderedB.values,exact_slot n 32 i.val (by omega),Source.coefficients,label_value,label_value,one_pow,one_mul]
+  rw [OrderedB.values,exact_slot n 32 i.val (by omega),NormalB.target,coeff_add,coeff_X_pow,
+    NormalB.series_get,ite_eq_right (by omega),zero_add,label_value,label_value,one_pow,one_mul]
 
 theorem input_scale (x : ℕ → K) (t : K) : data (put x t)=scaledInputs t (data (put x 1)) := by
   have a0 (z : K) : data (put x z)=
@@ -160,7 +161,8 @@ theorem input_scale (x : ℕ → K) (t : K) : data (put x t)=scaledInputs t (dat
       symbol x z 4 7 (by decide) (by decide),
       symbol x z (6+30) (32-30) (by decide) (by decide),
       symbol x z (6+29) (32-29) (by decide) (by decide)]
-    norm_num <;> ring
+    norm_num
+    constructor <;> ring
   rw [a0,a0]
   simp [scaledInputs]
 
@@ -177,7 +179,7 @@ theorem forms (x : ℕ → K) (t : K) :
       psiForm.read (put x t)=t^9*psiForm.read (put x 1) := by
   have f (z : K) (i : ℕ) (h : i<31) :
       (y i).read (put x z)=z^(32-i)*x (7+i) := label_value _ _ ⟨i,h⟩
-  simp only [hForm,psiForm,Expr.read_add,Expr.read_sub,Expr.read_mul,
+  simp only [hForm,psiForm,Expr.read_add,Expr.read_sub,Expr.read_mul,num_read,
     f _ 23 (by decide),f _ 25 (by decide),f _ 26 (by decide),f _ 27 (by decide),f _ 28 (by decide),f _ 29 (by decide),f _ 30 (by decide),
     k,l,symbol _ _ 0 2 (by decide) (by decide),symbol _ _ 1 3 (by decide) (by decide)]
   constructor <;> norm_num <;> ring
@@ -224,7 +226,7 @@ theorem identity (x : ℕ → K) (mode : Bool) : error (put x 1) mode=0 := by
   have nz : φ 1≠0 := by
     intro q
     have k := X_pow_dvd_iff.mp ((ker 1).mp q) 0 (by decide)
-    exact one_ne_zero ((coeff_one_zero).symm.trans k)
+    simp at k
   let _ : Nontrivial (K[X] ⧸ I) := ⟨⟨φ 1,0,nz⟩⟩
   have h : φ P=0 := by
     rw [show P=error (variableAt x) mode from rfl,natural]

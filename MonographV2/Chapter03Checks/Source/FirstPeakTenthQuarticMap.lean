@@ -26,7 +26,7 @@ theorem level_map (z : R) (i : ℕ) : level (d.transport f) (f z) i=f (level d z
   have m (T V W L P O : R[X]) (s r : R) :
       Wide.lower (T.map f) (V.map f) (W.map f) (L.map f) (P.map f) (O.map f)
         (f z) 1 (f s) (f r)=(Wide.lower T V W L P O z 1 s r).map f := by
-    simp [Wide.lower,Wide.quad,Wide.lin,Wide.E,Wide.Q,Wide.J,Wide.B,coeff_map]
+    simp [Wide.lower,Wide.quad,Wide.lin,Wide.E,Wide.Q,Wide.J,Wide.B,coeff_map,map_ofNat]
   have t : (d.transport f).T=d.T.map f := rfl
   have s : (d.transport f).s=f d.s := rfl
   have r : (d.transport f).r=f d.r := rfl
@@ -51,12 +51,11 @@ theorem natural (z a b : R) (i : Fin 8) :
   have r : (d.transport f).r=f d.r := rfl
   have n : (d.transport f).N=f d.N := by
     rw [Division.N,Division.N,p,Division.v f ht,coeff_map,map_sub,map_mul]
-    change _=f _-f ((pOf d.Y d.T).coeff 7)
-    rw [←coeff_map,actual_p_map f ht]
-    rfl
+    rw [show pOf (d.transport f).Y (d.transport f).T=(pOf d.Y d.T).map f from
+      (actual_p_map f ht).symm,coeff_map]
   fin_cases i <;>
     simp [assemble,nine,seven,p,s,r,n,Division.k,Division.l,Division.A,Division.B,
-      Division.v f ht,Division.w f hy ht,level_map f d hy ht,←low_map f d hy ht]
+      Division.v f ht,Division.w f hy ht,level_map f d hy ht,←low_map f d hy ht,map_ofNat]
 
 omit hy ht in
 theorem equations_map [Algebra ℚ R] [Algebra ℚ S] (φ : R →ₐ[ℚ] S) (Y : R[X])
