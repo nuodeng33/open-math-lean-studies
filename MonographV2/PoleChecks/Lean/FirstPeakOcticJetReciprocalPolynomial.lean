@@ -163,11 +163,12 @@ theorem eval_gap (hy : Centered y 32) (w : RowInput K) (J k : K) (i : Fin 11) (z
   have eq : f.comp C=RingHom.id K := RingHom.ext fun x => e x
   have a : mapInput g (mapInput (rat C) w)=w := by
     simp only [mapInput,g,rat,AlgHom.coe_mk,e]
-  have b (q : Paired.Point K) : move f (extendPoint q)=q := by
-    simp only [move,extendPoint,e]
+  have b (q : Paired.Point K) : Paired.move f (extendPoint q)=q := by
+    simp only [Paired.move,extendPoint,e]
   have d : s.map f=path y w J z := by
     simp only [s,path,moved,Polynomial.map_add,map_map,eq,map_id,Polynomial.map_mul,
-      map_C,map_sub,map_mul,e,t,Polynomial.map_pow,map_X]
+      map_C,Polynomial.map_pow,map_X]
+    simp only [map_sub,map_mul,e,t]
   have hs : Centered s 32 := center (actual_centered_map C hy) _
   have r := expressed_map g hs (mapInput (rat C) w) (C (J/3)) X (C k) i
   change f (expressed s (mapInput (rat C) w) (C (J/3)) X (C k) i)=

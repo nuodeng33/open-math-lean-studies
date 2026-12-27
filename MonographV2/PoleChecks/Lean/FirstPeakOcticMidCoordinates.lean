@@ -65,7 +65,8 @@ theorem frame_eq (y : K[X]) (h : w.d=1) : data (raw y w)=w := by
 
 theorem slot_eq (y : K[X]) (w : RowInput K) (i : Fin 31) :
     (Yst i.val).read (raw y w)=y.coeff i.val := by
-  fin_cases i <;> norm_num [Yst,letter_read,num_read,raw,Force.signal] <;> ring
+  fin_cases i <;> norm_num [Yst,letter_read,num_read,raw,Force.signal]
+  ring
 
 theorem target_eq (w : RowInput K) (hy : Centered y 32) : poly (raw y w) Y=y := by
   calc
@@ -83,9 +84,9 @@ theorem original_data [Algebra PencilField K] {Γ : Type} [LinearOrderedCommGrou
     SourceData v (raw y w) := by
   refine ⟨?_,zero,link,?_⟩
   · intro t
-    have z := hc.bound (C (algebraMap ℚ (L 31) t))
-    have q : baseMap K (C (algebraMap ℚ (L 31) t))=algebraMap ℚ K t :=
-      DFunLike.congr_fun (Subsingleton.elim ((baseMap K).comp (C.comp (algebraMap ℚ (L 31))))
+    have z := hc.bound (C (algebraMap ℚ (MF25.BGenericSquare.L 31) t))
+    have q : baseMap K (C (algebraMap ℚ (MF25.BGenericSquare.L 31) t))=algebraMap ℚ K t :=
+      DFunLike.congr_fun (Subsingleton.elim ((baseMap K).comp (C.comp (algebraMap ℚ (MF25.BGenericSquare.L 31))))
         (algebraMap ℚ K)) t
     rwa [q] at z
   have e : rows (poly (raw y w) Y) (data (raw y w))=0 := by
@@ -156,8 +157,7 @@ def point (d : Gauge K) (x : ℕ → K) : Point K where
   Z := d.m*(-x 11^3/512)/d.a
 
 def bend (w : Point K) (m δ : K) : Point K :=
-  {w with x:=w.x/δ, v:=w.v/δ, u:=w.u/δ, a:=w.a/δ, b:=w.b/δ, f:=w.f/δ,
-    s:=w.s/δ,P:=w.P/δ^2,L:=m/δ,Z:=0}
+  {w with x:=w.x/δ, v:=w.v/δ, u:=w.u/δ, a:=w.a/δ, b:=w.b/δ, f:=w.f/δ,s:=w.s/δ,P:=w.P/δ^2,L:=m/δ,Z:=0}
 
 def mass (d : Gauge K) : ℕ → K
   | 0 => d.m^2/(d.a*d.b)^2

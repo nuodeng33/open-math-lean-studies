@@ -20,7 +20,7 @@ structure Context (A : ValuationSubring K) (Y : K[X]) (w : RowInput K) (ρ u m :
     [Algebra PencilField K] extends Bounds A Y w ρ u m where
   hc : CenteredAtZero A.valuation
   model : Model A.valuation Y w
-  labels : ∀ i : Fin 31, Y.coeff i.val=ρ^(32-i.val)*target K dst₁ i
+  labels : ∀ i : Fin 31, Y.coeff i.val=ρ^(32-i.val)*GeometricMass.target K dst₁ i
   ng : w.g=1
   nr : ρ≠0
   sep : Separated A.valuation ρ w
@@ -49,9 +49,12 @@ theorem start [IsAlgClosed K] (hc : CenteredAtZero A.valuation)
   have hs := (red_vanish high.1).mp (high.2.trans hz)
   have edge {i : Fin 31} {j : K} (hj : v j<1) :
       v (3*Y.coeff i.val-8*j)<1 :=
-    v.map_sub_lt (by rw [map_mul,show v 3=1 by simpa only [Nat.cast_ofNat] using hc.integer_unit 3 (by decide),
-      one_mul];exact h.small i)
-      (by rw [map_mul,show v 8=1 by simpa only [Nat.cast_ofNat] using hc.integer_unit 8 (by decide),one_mul];exact hj)
+    by
+      apply v.map_sub_lt
+      · rw [map_mul, show v 3=1 by simpa only [Nat.cast_ofNat] using hc.integer_unit 3 (by decide), one_mul]
+        exact h.small i
+      rw [map_mul, show v 8=1 by simpa only [Nat.cast_ofNat] using hc.integer_unit 8 (by decide), one_mul]
+      exact hj
   have small (i : Fin 9) : v (upper ρ Y w i)<1 := by
     fin_cases i
     · exact d

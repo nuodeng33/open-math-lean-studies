@@ -261,8 +261,10 @@ theorem response [CharZero (ResidueField A)] :
     unfold H;ring
   dsimp only
   rw [y0,z0]
-  exact ⟨by simpa only [mul_zero,sub_zero] using p.sub u3,
-    by simpa only [mul_zero,add_zero,sub_zero] using q.sub u5⟩
+  have p' := p.sub u3
+  have q' := q.sub u5
+  simp only [mul_zero,add_zero,sub_zero] at p' q'
+  exact ⟨p',q'⟩
 
 #print axioms map_inputs
 #print axioms reductions

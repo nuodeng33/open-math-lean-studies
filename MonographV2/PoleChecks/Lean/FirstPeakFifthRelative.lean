@@ -1,4 +1,5 @@
 import FirstPeakFifthEquations
+import FirstPeakThinUnitLimit
 
 /-! Normalize the independently controlled shifts, without dividing the seventh or tenth row by an error of unknown order. -/
 namespace MultiplicationBudget.BReflection.GeometricMass.Peak
@@ -49,19 +50,19 @@ theorem Inputs.msmall : A.valuation m<1 := by
 theorem Inputs.zz :
     reads A (z/m^2) (2*Ratio A q m*Ratio A d m) := by
   apply unweight H.nine
-  convert (reads.of_le H.vq).twice.mul (reads.of_le H.vd) using 1
-  rw [←H.norm]
-  ring
+  rw [show 2*q*r*(z/m^2)=2*(q/m)*(d/m) by rw [←H.norm]; ring]
+  exact (reads.of_le H.vq).twice.mul (reads.of_le H.vd)
 
 theorem Inputs.rescale {y : K} {a : ResidueField A} (p : reads A (y/m) a) :
     reads A (y/u^3) (a*Ratio A m (u^3)) := by
-  convert p.mul (reads.of_le H.sm) using 1
-  rw [←mul_div_assoc,div_mul_cancel₀ _ H.mn]
+  rw [show y/u^3=y/m*(m/u^3) by rw [←mul_div_assoc,div_mul_cancel₀ _ H.mn]]
+  exact p.mul (reads.of_le H.sm)
 
 theorem Inputs.compare :
     reads A (z/u^6) (2*Ratio A q m*Ratio A d m*Ratio A m (u^3)^2) := by
-  convert H.zz.mul (read_pow (reads.of_le H.sm) 2) using 1
-  rw [div_pow,←mul_div_assoc,div_mul_cancel₀ _ (pow_ne_zero _ H.mn),←pow_mul]
+  rw [show z/u^6=z/m^2*(m/u^3)^2 by
+    rw [div_pow,←mul_div_assoc,div_mul_cancel₀ _ (pow_ne_zero _ H.mn),←pow_mul]]
+  exact H.zz.mul (read_pow (reads.of_le H.sm) 2)
 
 include E
 
@@ -137,7 +138,7 @@ theorem initial [CharZero K] [CharZero (ResidueField A)] (t : reads A t0 (-1/3))
       (K0+L*F-2*X-2*D*F+Q*(-2*F/3)+Z*T*(L-D)/3) := by
     rw [E.r7]
     convert (((((k1.add (l0.mul f0)).sub x0.twice).sub (d0.twice.mul f0)).add
-      (q0.mul n0)).add ((z0.mul t0').mul v7)) using 1 <;> (try dsimp only [T,F]) <;> field_simp <;> ring
+      (q0.mul n0)).add ((z0.mul t0').mul v7)) using 1 <;> (try dsimp only [T,F]) <;> field_simp
   have j1 : reads A (j/u^6/m) (K0+L*F-2*X-2*D*F+Q*(-2*F/3)+Z*T*(L-D)/3+P) := by
     convert a.add p0 using 1
     ring
@@ -149,20 +150,21 @@ theorem initial [CharZero K] [CharZero (ResidueField A)] (t : reads A t0 (-1/3))
     have y' : reads A (l/m) (3*D+2*Q) := by
       rw [E.r5]
       convert y using 1
-      · field_simp <;> ring
+      · field_simp
       ring
     exact l0.2.symm.trans y'.2
   refine ⟨⟨rfl,i0,rfl,?_,?_,rfl,?_,?_,?_,?_,top⟩,j2⟩
   · have y : reads A (x/u^6/m) (D*(F-D^2*T+Z*T/3)) := by
       rw [E.rx]
       convert d0.mul s0 using 1
-      rw [←E.rd]
+      rw [E.rd]
       field_simp
     exact x0.2.symm.trans y.2
   · have y := ((triple x0).add (q0.twice.mul f0)).sub ((z0.mul t0').mul v6)
     have e : reads A (k/u^6/m) (3*X+2*Q*F+Z*T*(2*D-L+Q/3)) := by
       rw [E.r6]
-      convert y using 1 <;> (try dsimp only [T]) <;> field_simp <;> ring
+      convert y using 1 <;> (try dsimp only [T]) <;> field_simp
+      ring
     exact k1.2.symm.trans e.2
   · have eq := j2.twice.add p0
     rw [show 2*(j/u^6/m)+p/u^6/m=2*((j+p/2)/u^6/m) by ring] at eq
@@ -176,7 +178,8 @@ theorem initial [CharZero K] [CharZero (ResidueField A)] (t : reads A t0 (-1/3))
     have u0 : reads A (q*p/u^6/m^2)
         (2*X*D+Z*(-2*F/3)-Z^2*T/27) := by
       rw [E.r11]
-      convert r0 using 1 <;> (try dsimp only [T,F,Z,D,Q]) <;> field_simp <;> ring
+      convert r0 using 1 <;> (try dsimp only [T,F,Z,D,Q]) <;> field_simp
+      ring
     have m1 : reads A (q*p/u^6/m^2) (Q*P) := by convert q0.mul p0 using 1;ring
     exact m1.2.symm.trans u0.2
   have u0 := ((x0.twice.twice.mul d0).add (q0.mul (j2.twice.sub p0))).sub (z0.mul v3)
@@ -315,7 +318,7 @@ theorem shifted (qmax : A.valuation ((w.t⁻¹)^2*w.c)=A.valuation m) :
   have a : v (2*q/m)=1 := by
     rw [map_div₀,map_mul,show v 2=1 by simpa only [Nat.cast_ofNat] using h.hc.integer_unit 2 (by decide),
       one_mul,qmax,div_self zn.ne']
-  rw [←one_mul (v ((w.s-w.f*w.r)/m)),←a,←map_mul,eq]
+  rw [←one_mul (v ((w.s-w.f*w.r)/m)),←a,←map_mul,eq,a]
   exact v.map_sub_le (v.map_add_le (v.map_sub_le (by
         rw [Valuation.map_neg,map_pow];exact pow_le_one₀ zero_le k.vd)
         (Six.times_bounded _ k.zz.1 e))

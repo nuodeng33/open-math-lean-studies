@@ -135,6 +135,7 @@ structure Exact (f s r z x d q k l p h j n o k0 O₁ O₃ O₄ O₅ O₆ O₇ : 
   hp : p=o*h
   hn : n=o*j
 
+omit [CharZero K] in
 theorem projections {D : Division K} {z q : K} (g : Tenth.Rescaled.Good D) (f : D.G=1)
     (eq : assemble D z 1 q=0) :
     D.A-2*D.k=3*D.s+2*q*D.F-z*beta D z q 6 ∧
@@ -146,7 +147,7 @@ theorem projections {D : Division K} {z q : K} (g : Tenth.Rescaled.Good D) (f : 
     Thin.clear_zero eq _ 3 (congrFun eq 7)
   have p : D.H=D.V.coeff 3-D.A*D.l-D.B*D.k+2*D.k*D.l := rfl
   simp only [Thin.six,Thin.five,Thin.clear,g.hf,g.hg,f,ite_eq_right (by decide : (5:ℕ)≠3),
-    ite_eq_right (by decide : (6:ℕ)≠3),ite_eq_left rfl] at s r t
+    ite_eq_right (by decide : (6:ℕ)≠3),ite_true] at s r t
   simp only [p,Division.J,f,mix,beta]
   refine ⟨by linear_combination s,by linear_combination r,?_⟩
   linear_combination t-D.k*r-D.l*s

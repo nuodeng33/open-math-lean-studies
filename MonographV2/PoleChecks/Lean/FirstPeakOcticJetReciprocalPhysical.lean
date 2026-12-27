@@ -166,7 +166,7 @@ theorem at_solution (m : Model v y w) (nx : w.x≠0) :
     unfold η
     linear_combination -(w.x/3)*r
   rw [read_expressed m.center (inv_mul_cancel₀ nx) h (by rfl) i hi,
-    row,m.solve,adjust_zero _ _ _ (fun _ => rfl),mul_zero]
+    row,m.solve,adjust_zero _ _ (0 : Fin 11 → K) (fun _ => rfl) i,mul_zero]
 
 omit [CharZero K] in
 theorem at_target (y : K[X]) (w : RowInput K) (nx : w.x≠0) :
