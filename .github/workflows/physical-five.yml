@@ -45,6 +45,12 @@ jobs:
           mapfile -t libs < "$RUNNER_TEMP/math-imports"
           lake exe cache get "${libs[@]}"
           df -h "$RUNNER_TEMP"
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ runner.temp }}/check-work/Objects
+            ${{ runner.temp }}/check-work/Records
+          key: physical-five-4371-52173528198-1
       - name: Compile the selected import closure
         id: conclusion
         run: |
