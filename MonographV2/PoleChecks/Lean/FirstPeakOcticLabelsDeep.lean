@@ -92,7 +92,9 @@ theorem labels_exact :
     Exact.entries (targetAt (original K σ) ρ)=Exact.scaled (constants K) (parameter K) ρ := by
   funext i
   rw [Exact.entries,h.coefficient]
-  rfl
+  change ρ^(32-i.val)*(constants K i * (parameter K)^(i.val%2)) =
+    ρ^(32-i.val)*((parameter K)^(i.val%2)*constants K i)
+  rw [mul_comm (constants K i)]
 
 include h hs in
 theorem source_even :

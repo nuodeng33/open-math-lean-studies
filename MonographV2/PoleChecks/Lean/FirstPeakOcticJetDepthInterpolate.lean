@@ -17,6 +17,7 @@ variable {K : Type} [Field K] [CharZero K] [Algebra PencilField K]
     {A : ValuationSubring K} [CharZero (ResidueField A)]
     {y : K[X]} {w : RowInput K} {ρ a b x : K}
 
+omit [CharZero K] in
 theorem compare_slot {p : A} {u s : K} {q : ResidueField A}
     (hc : CenteredAtZero A.valuation)
     (hu : A.subtype p=54*u) (hq : residue A p=54*q)
@@ -119,6 +120,7 @@ theorem reads_difference {u : K} {q : ResidueField A} {p : A}
 variable [CharZero K] [Algebra PencilField K] (hc : CenteredAtZero A.valuation)
 
 include hc in
+omit [CharZero K] in
 theorem recover_cubic (p q : Cubic K)
     (h : ∀ z : K, A.valuation z≤1 → A.valuation (p.eval z-q.eval z)<1) :
     A.valuation (p.c0-q.c0)<1 ∧ A.valuation (p.c1-q.c1)<1 ∧

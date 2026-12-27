@@ -17,7 +17,7 @@ variable {K : Type} [Field K] [CharZero K]
 
 theorem alpha_top {a b f g n P Q u d : K} (nz : u≠0 ∨ d≠0)
     (m : 120*a*b+n=0) (e1 : -8*a*d+f*u=0) (e2 : -8*b*d+g*u=0)
-    (e3 : 80*a*b*d+u*(2*T b P Q+3*(a*g+b*f))=0) :
+    (e3 : 80*a*b*d+u*(2*Residual.T b P Q+3*(a*g+b*f))=0) :
     Alpha.Top a b f g n P Q := by
   refine ⟨m,?_⟩
   by_cases k : d=0
@@ -50,15 +50,33 @@ theorem Boundary.impossible {q : Paired.Point K} {u d : K}
   have e8 := m.rows 8 (by decide)
   have e9 := m.rows 9 (by decide)
   have e10 := m.rows 10 (by decide)
-  simp only [flux,_root_.Matrix.cons_val_zero,_root_.Matrix.cons_val_succ,
-    f1,f2,f3,f4,f5,f6,f7,f8,f9,f10,residueColumn] at e1 e2 e3 e4 e5 e6 e7 e8 e9 e10
+  change f1 q 0 u d=0 at e1
+  unfold f1 at e1
+  change f2 q 0 u d=0 at e2
+  unfold f2 at e2
+  change f3 q 0 (-6*residueColumn q) u d=0 at e3
+  unfold f3 residueColumn at e3
+  change f4 q 0 (-6*residueColumn q)=0 at e4
+  unfold f4 residueColumn at e4
+  change f5 q=0 at e5
+  unfold f5 at e5
+  change f6 q=0 at e6
+  unfold f6 at e6
+  change f7 q 0 (-6*residueColumn q)=0 at e7
+  unfold f7 residueColumn at e7
+  change f8 q=0 at e8
+  unfold f8 at e8
+  change f9 q=0 at e9
+  unfold f9 at e9
+  change f10 q 0 (-6*residueColumn q)=0 at e10
+  unfold f10 residueColumn at e10
   rcases o with ⟨l,a⟩|⟨p,k,l,a⟩
   · rw [l] at e2 e3 e4 e6 e7 e9 e10
     apply Alpha.impossible (t:=q.t) (c:=q.c) a _ _ t0
     · apply alpha_top m.live m.mixed
       · linear_combination e1/54
       · linear_combination e2/54
-      unfold T
+      unfold Residual.T
       linear_combination e3/54
     constructor
     · unfold Alpha.Rows.d4
@@ -81,7 +99,7 @@ theorem Boundary.impossible {q : Paired.Point K} {u d : K}
     · linear_combination m.mixed
     · linear_combination e2/54
     · linear_combination e1/54
-    unfold T
+    unfold Residual.T
     linear_combination e3/54
   constructor
   · unfold Alpha.Rows.d4

@@ -36,7 +36,7 @@ theorem normalized (l : Low w) (v : w.L=0) :
     linear_combination e6/54
   · unfold row7 at e7
     rw [v] at e7
-    unfold T
+    unfold Residual.T
     linear_combination e7/54
   · unfold row8 at e8
     linear_combination e8/54
@@ -46,21 +46,21 @@ theorem normalized (l : Low w) (v : w.L=0) :
   unfold row10 at e10
   unfold row6 at e6
   rw [v] at e10 e6
-  unfold T
+  unfold Residual.T
   linear_combination (e10-w.Z*w.c*w.t*e6)/54
 
 theorem first (l : Low w) (v : w.L=0) :
-    -w.v^2-6*T w.b w.P w.Q*w.v+4*w.f*w.g*H w.a w.b w.n=0 := by
+    -w.v^2-6*Residual.T w.b w.P w.Q*w.v+4*w.f*w.g*Residual.H w.a w.b w.n=0 := by
   have e : row0 w=0 := l 0 (by unfold lowOrder;decide)
   unfold row0 at e
   rw [v] at e
-  unfold T H
+  unfold Residual.T Residual.H
   linear_combination e/9
 
-theorem homogeneous (e : w.v=w.x*H w.a w.b w.n) (v : w.L=0) (q : w.c=1)
+theorem homogeneous (e : w.v=w.x*Residual.H w.a w.b w.n) (v : w.L=0) (q : w.c=1)
     (h : High w) :
-    -8*(w.a*w.g-w.f*w.b)*w.v^3-w.g*(20*w.b^2*w.P+w.Q/3)*w.v^2*H w.a w.b w.n-
-      (w.g*w.s-w.f*w.r)*w.v*H w.a w.b w.n^2+w.P*w.g^3*H w.a w.b w.n^3/3=0 := by
+    -8*(w.a*w.g-w.f*w.b)*w.v^3-w.g*(20*w.b^2*w.P+w.Q/3)*w.v^2*Residual.H w.a w.b w.n-
+      (w.g*w.s-w.f*w.r)*w.v*Residual.H w.a w.b w.n^2+w.P*w.g^3*Residual.H w.a w.b w.n^3/3=0 := by
   have a : row1 w=0 := h 1 (by unfold highOrder;decide)
   have b : row2 w=0 := h 2 (by unfold highOrder;decide)
   unfold row1 at a
@@ -68,17 +68,17 @@ theorem homogeneous (e : w.v=w.x*H w.a w.b w.n) (v : w.L=0) (q : w.c=1)
   rw [v] at b
   rw [q] at a b
   rw [e]
-  linear_combination (H w.a w.b w.n)^3*(w.g*a-w.f*b)/54
+  linear_combination (Residual.H w.a w.b w.n)^3*(w.g*a-w.f*b)/54
 
 theorem quotient (l : Low w) (v : w.L=0)
-    (k : w.c=1 → H w.a w.b w.n≠0 → w.v=w.x*H w.a w.b w.n ∧ High w) :
+    (k : w.c=1 → Residual.H w.a w.b w.n≠0 → w.v=w.x*Residual.H w.a w.b w.n ∧ High w) :
     Middle.Quotient w.c w.P w.Q w.a w.b w.f w.g w.s w.r w.n w.v := by
   have e := first l v
   refine ⟨e,?_⟩
   intro h
-  by_cases t : H w.a w.b w.n=0
+  by_cases t : Residual.H w.a w.b w.n=0
   · rw [t] at e
-    have z : w.v*(w.v+6*T w.b w.P w.Q)=0 := by linear_combination -e
+    have z : w.v*(w.v+6*Residual.T w.b w.P w.Q)=0 := by linear_combination -e
     rcases mul_eq_zero.mp z with u|u
     · right;rw [t,u];ring
     exact .inl ⟨t,eq_neg_of_add_eq_zero_left u⟩

@@ -51,7 +51,7 @@ theorem low_read (b : Integral A q)
     have c1 : move A.subtype (atC p 1)=atC q 1 := by
       simp only [move,atC,map_one]
       rfl
-    simp only [c0,c1,map_zero,map_one]
+    rw [c0,c1]
     exact h
   have one : move (residue A) (atC p 1)=atC (reduce A q) 1 := by
     rw [←down q b]

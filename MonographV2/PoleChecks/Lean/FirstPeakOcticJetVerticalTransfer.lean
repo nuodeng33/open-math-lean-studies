@@ -118,6 +118,7 @@ open Residual.Paired
 variable {K : Type} [Field K] [CharZero K] {A : ValuationSubring K} {w : RowInput K}
     {a b z ρ : K} {y : K[X]} {l : Velocity K}
 
+omit [CharZero K] in
 theorem controlled_slide (y : K[X]) (w : RowInput K) (na : a≠0) (nb : b≠0)
     (l : Velocity K) (z c : K) :
     controlled (pin y (scaled w a b l z) a b) c (2*w.t+z*l.u)=

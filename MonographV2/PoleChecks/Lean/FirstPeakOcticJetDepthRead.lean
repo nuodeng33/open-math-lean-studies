@@ -155,6 +155,7 @@ open Residual.Paired QuarticPole InverseX (h0 h1 η)
 variable {K : Type} [Field K] [CharZero K]
     {A : ValuationSubring K} {y : K[X]} {w : RowInput K} {ρ a b x z k d : K}
 
+omit [CharZero K] in
 theorem take_row [CharZero (ResidueField A)] {s r : K} {q : ResidueField A}
     (h : A.valuation (54*s-r)<1) (p : reads A r q)
     (unit : A.valuation 54=1) : reads A s (q/54) := by

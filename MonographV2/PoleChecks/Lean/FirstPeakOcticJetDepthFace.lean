@@ -59,7 +59,7 @@ theorem slots (hy : Centered y 32) (ha : a=Force.evenHead y w)
   rw [e,core,mix,η,←c,show 3*hOf y (sectionT y w)=_ from h]
   unfold Force.evenHead Force.oddHead
   dsimp only at d
-  unfold h1 InverseX.base
+  unfold InverseX.h1 InverseX.base
   linear_combination d/8
 
 #print axioms slots

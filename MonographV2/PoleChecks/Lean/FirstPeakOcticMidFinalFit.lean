@@ -12,6 +12,7 @@ variable {K : Type} [Field K] [CharZero K] {A : ValuationSubring K}
     {F : Frame A.ValueGroup} {y : K[X]} {w : RowInput K} {d : Gauge K}
     {ρ l δ : K}
 
+omit [CharZero K] in
 theorem LastCost.fits (b : LastCost A.valuation d F ρ l δ) (k : d.Valid (raw y w))
     (t : Force.Powers A y ρ)
     (s : A.valuation (y.coeff 29)=A.valuation ρ^3*A.valuation l)

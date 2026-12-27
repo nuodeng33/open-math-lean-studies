@@ -79,6 +79,7 @@ variable {K : Type} [Field K] [CharZero K]
     {A : ValuationSubring K} [CharZero (ResidueField A)] {y : K[X]} {w : RowInput K}
     {ρ a b x : K}
 
+omit [CharZero K] in
 theorem far_sizes (f : Basis A y w ρ a b) (h : Incoming A y w a b x)
     (g : FarLimit (reduce A (view y w a b x)) (red A (η y w/(a*b)))) :
     let v := A.valuation

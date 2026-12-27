@@ -34,8 +34,8 @@ theorem Center.nz (c : Center z) : z.n≠0 := by
 
 theorem orient_center (l : Primary.Low z) (o : Jet.Oriented z)
     (domain : (z.t=1 ∧ z.c=0) ∨ z.c=1) (nz : Middle.D z.t z.c≠0)
-    (read : z.c=1 → (z.g≠0 ∨ z.f≠0) → H z.a z.b z.n≠0 →
-      z.v=z.x*H z.a z.b z.n ∧ Primary.High z) : Center z := by
+    (read : z.c=1 → (z.g≠0 ∨ z.f≠0) → Residual.H z.a z.b z.n≠0 →
+      z.v=z.x*Residual.H z.a z.b z.n ∧ Primary.High z) : Center z := by
   rcases o with ⟨d,a⟩|⟨p,q,s,a⟩
   · have y := Primary.normalized l d
     have g := Middle.nonzero y a
@@ -45,7 +45,7 @@ theorem orient_center (l : Primary.Low z) (o : Jet.Oriented z)
       intro k
       rw [k,mul_zero] at n
       exact mul_ne_zero (mul_ne_zero (by norm_num) j) g n.symm
-    have m : H z.a z.b z.n≠0 := by simpa [H,u] using hn
+    have m : Residual.H z.a z.b z.n≠0 := by simpa [Residual.H,u] using hn
     have k := read c (.inl g) m
     have x := (mul_eq_zero.mp (k.1.symm.trans e)).resolve_right m
     refine ⟨c,t,p,j,g,u,v,b,s,r,n,e,x,?_⟩
@@ -58,14 +58,14 @@ theorem orient_center (l : Primary.Low z) (o : Jet.Oriented z)
   have y := Primary.flip l p q s
   have r := Primary.normalized y rfl
   have g : z.f≠0 := Middle.nonzero r a
-  have h : H z.b z.a z.n=H z.a z.b z.n := by unfold H;ring
+  have h : Residual.H z.b z.a z.n=Residual.H z.a z.b z.n := by unfold Residual.H;ring
   have i := Primary.quotient y rfl (by
     intro c j
-    change H z.b z.a z.n≠0 at j
+    change Residual.H z.b z.a z.n≠0 at j
     rw [h] at j
     have t := read c (.inr g) j
     refine ⟨?_,Primary.reverse_high t.2 p q⟩
-    change z.v=z.x*H z.b z.a z.n
+    change z.v=z.x*Residual.H z.b z.a z.n
     rw [h];exact t.1)
   have bad : (0:R)≠0 := (Middle.projected r i a domain nz).2.2.2.1
   exact False.elim (bad rfl)
@@ -99,15 +99,15 @@ theorem limit (hc : CenteredAtZero A.valuation) (hs : supports A.valuation q σ)
   have o : Jet.Oriented (reduce A z) := (h.view.vanish p).orientation d e j
   obtain ⟨dom,ns⟩ := t.domain hs hf h.hd
   have v54 : A.valuation 54=1 := by simpa using hc.integer_unit 54 (by decide)
-  have eq : z.v=z.x*H z.a z.b z.n := top_product _ _ _
+  have eq : z.v=z.x*Residual.H z.a z.b z.n := top_product _ _ _
   have high := lift_high i eq u.upper v54
   have c := orient_center (unclip (w:=z) l) o dom ns (by
     intro a f m
     have x := high a f m
     exact ⟨top_visible x.1 eq,x.2⟩)
-  have nz : H (red A z.a) (red A z.b) (red A z.n)≠0 := by
-    change H (reduce A z).a (reduce A z).b (reduce A z).n≠0
-    simpa [H,c.a] using c.nz
+  have nz : Residual.H (red A z.a) (red A z.b) (red A z.n)≠0 := by
+    change Residual.H (reduce A z).a (reduce A z).b (reduce A z).n≠0
+    simpa [Residual.H,c.a] using c.nz
   exact ⟨(high c.q (.inl c.g) nz).1,c⟩
 
 #print axioms Center.nz

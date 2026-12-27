@@ -102,14 +102,14 @@ theorem Initial.nonzero : d≠0 ∨ q≠0 := by
   obtain ⟨d0,q0⟩ := e
   obtain ⟨r0,r1,_,r3,r4,_,r6,r7,_,r9,m⟩ := b
   simp only [d0,q0] at r0 r1 r3 r4 r7 r9 m
-  simp only [zero_mul,mul_zero,zero_add,add_zero,sub_zero] at r0 r1 r3
+  simp only [zero_mul,mul_zero,add_zero] at r0 r1 r3
   simp only [r0,r1,r3] at r4 r7 r9
   rw [r1] at r6
   rw [r4] at r7
   have p0 : p=0 := by linear_combination 2*(r6-r7)/3
   have h0 : h=0 := by linear_combination r9
-  simp only [ne_eq,not_true_eq_false,false_or,r3,r1,r4,p0,h0,r0,
-    zero_mul,zero_add,add_zero,mul_zero] at m
+  simp only [ne_eq,not_true_eq_false,false_or,r3,r1,r4,p0,h0,
+    zero_mul,add_zero,mul_zero] at m
 
 theorem Initial.normalize (c : Extra d q e f r t z l a k p j n h) :
     cone d q e f r t := by
@@ -143,7 +143,7 @@ theorem Initial.weak (p0 : p=0) (n0 : n=0) (top : f≠0 ∨ r≠0 ∨ t≠0) :
     rw [z0,f0,a0] at v
     exact (mul_eq_zero.mp (show d^2*t=0 by linear_combination v)).resolve_left (pow_ne_zero _ d0)
   have k0 : k=0 := by rw [b.hk,x0,q0,z0];ring
-  have j0 : j=0 := by rw [←sub_zero j,←p0,b.hm,x0,k0,q0,f0,z0];ring
+  have j0 : j=0 := by rw [←sub_zero j,←p0,b.hm,x0,k0,q0,f0,z0,p0];ring
   have r0 : r=0 := by
     have v := b.he
     rw [b.hl,j0,p0,q0,t0] at v

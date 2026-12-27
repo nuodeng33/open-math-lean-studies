@@ -119,12 +119,12 @@ theorem letters (i : ℕ) (h : i<42) : (sym i).read x=x (i+1) := by
 def values (x : ℕ → K) (i : Fin 31) := (y i.val).read x
 
 theorem readPH : PH.read x=rawPH (values x) (A.read x) (B.read x) := by
-  simp only [PH,Expr.read_add,Expr.read_mul,num_read,rawPH,values,Fin.val_mk]
-  norm_num
+  simp only [PH,Expr.read_add,Expr.read_mul,num_read,rawPH,values]
+  norm_num [Fin.val_mk]
 
 theorem readPS : PS.read x=rawPS (values x) (A.read x) (B.read x) := by
-  simp only [PS,Expr.read_add,Expr.read_mul,num_read,rawPS,values,Fin.val_mk]
-  norm_num
+  simp only [PS,Expr.read_add,Expr.read_mul,num_read,rawPS,values]
+  norm_num [Fin.val_mk]
 
 theorem pair (hx : x 0^(0+1)=0) :
     (sample x).J+leading.read x=rawPH (values x) (A.read x) (B.read x) ∧

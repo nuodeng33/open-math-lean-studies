@@ -15,7 +15,7 @@ def zeroU (w : Point K) := {w with u:=0}
 
 theorem read_H (i : Integral A (clip w)) :
     let t := reduce A (clip w)
-    reads A (H w.a w.b w.n) (H t.a t.b t.n) := by
+    reads A (Residual.H w.a w.b w.n) (Residual.H t.a t.b t.n) := by
   have x : reads A (A.subtype 120) (residue A 120) := read_scalar _
   rw [map_ofNat,map_ofNat] at x
   exact ((x.mul (reads.of_le i.ia)).mul (reads.of_le i.ib)).add (reads.of_le i.iN)
@@ -39,14 +39,14 @@ theorem read_high (k : Integral A w)
   rwa [Primary.eval_map _ _ i,Jet.down] at e
 
 theorem lift_high (i : Integral A (clip w))
-    (h : w.v=w.x*H w.a w.b w.n)
+    (h : w.v=w.x*Residual.H w.a w.b w.n)
     (u : A.valuation w.x≤1 → ∀ i : Fin 14, Primary.highOrder i →
       A.valuation (Primary.eval w i.val)<1) (v54 : A.valuation 54=1)
     (c : red A w.c=1) (f : red A w.g≠0 ∨ red A w.f≠0)
-    (m : H (red A w.a) (red A w.b) (red A w.n)≠0) :
+    (m : Residual.H (red A w.a) (red A w.b) (red A w.n)≠0) :
     Integral A w ∧ Primary.High (reduce A w) := by
   let v := A.valuation
-  have r : v (H w.a w.b w.n)=1 := unit_read (read_H i) m
+  have r : v (Residual.H w.a w.b w.n)=1 := unit_read (read_H i) m
   have ix : v w.x≤1 := by
     have j : v w.v≤1 := i.iv
     rwa [h,map_mul,r,mul_one] at j
@@ -72,9 +72,10 @@ theorem lift_high (i : Integral A (clip w))
   exact ⟨z,read_high z (u ix)⟩
 
 variable [CharZero K] {d : Gauge K} {y : K[X]} {z : RowInput K}
+omit [CharZero K] in
 theorem top_product (d : Gauge K) (y : K[X]) (z : RowInput K) :
     let w := point d (raw y z)
-    w.v=w.x*H w.a w.b w.n := by
+    w.v=w.x*Residual.H w.a w.b w.n := by
   change d.m*(z.x*Force.valueH y z)/(d.a*d.b)=
     d.m*z.x*(120*(Force.evenHead y z/d.a)*(Force.oddHead y z/d.b)+Force.signal y/(d.a*d.b))
   unfold Force.valueH
@@ -134,9 +135,9 @@ theorem unclip (l : Primary.Low (reduce A (clip w))) : Primary.Low (reduce A w) 
   have e := l i hi
   fin_cases i <;> first | exact e | norm_num [Primary.lowOrder] at hi
 
-theorem top_visible (i : Integral A w) (h : w.v=w.x*H w.a w.b w.n) :
+theorem top_visible (i : Integral A w) (h : w.v=w.x*Residual.H w.a w.b w.n) :
     let z := reduce A w
-    z.v=z.x*H z.a z.b z.n := by
+    z.v=z.x*Residual.H z.a z.b z.n := by
   have t : Integral A (clip w) := ⟨by change A.valuation 0≤1;rw [map_zero];exact zero_le,
     i.it,i.ic,i.iv,by change A.valuation 0≤1;rw [map_zero];exact zero_le,
     i.ia,i.iF,i.iS,i.ib,i.ig,i.ir,i.iN,i.iP,i.iQ,i.iL,i.iZ⟩

@@ -91,7 +91,8 @@ theorem regular_signal (g : Integral A q) :
   let z := p.x*(120*p.a*p.b+p.n)
   have h : A.subtype z=q.x*(120*q.a*q.b+q.n) := by
     simp only [z,map_mul,map_ofNat,map_add];rfl
-  rw [←h,red_of,←down q g]
+  have hz : red A (A.subtype z)=residue A z := red_of z
+  rw [←h,hz,←down q g]
   refine ⟨(A.valuation_le_one_iff _).mpr z.property,?_⟩
   simp only [z,p,map_add,map_mul,map_ofNat,move]
 

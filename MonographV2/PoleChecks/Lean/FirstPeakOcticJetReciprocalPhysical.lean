@@ -21,6 +21,7 @@ def terms (q : Paired.Point K) : Fin 11 → K :=
 def delta (y : K[X]) (w : RowInput K) (i : Fin 11) :=
   row y w i.val-terms (principal (bare y w)) i
 
+omit [CharZero K] in
 theorem placed (y : K[X]) (w : RowInput K) (J k z : K) :
     principal (bare (path y w J z) (vary w z k))=
       changeX (principal (bare y w)) z J k := by
@@ -167,6 +168,7 @@ theorem at_solution (m : Model v y w) (nx : w.x≠0) :
   rw [read_expressed m.center (inv_mul_cancel₀ nx) h (by rfl) i hi,
     row,m.solve,adjust_zero _ _ _ (fun _ => rfl),mul_zero]
 
+omit [CharZero K] in
 theorem at_target (y : K[X]) (w : RowInput K) (nx : w.x≠0) :
     path y w (η y w) w.x⁻¹=y := by
   have e : η y w*w.x⁻¹=Force.valueH y w := by unfold η;field_simp
@@ -179,7 +181,7 @@ theorem line (y : K[X]) (w : RowInput K) (p z k : K) (nk : k≠0) (i : Fin 11)
   apply mul_left_cancel₀ nk
   rw [mul_zero,mul_add,←mul_assoc k (k⁻¹-1),mul_sub,mul_inv_cancel₀ nk]
   rcases hi with rfl|rfl|rfl <;>
-    simp only [expressed,Fin.val_mk,adjusted,vector,Matrix.cons_val_zero,Matrix.cons_val_succ] at h ⊢ <;>
+    norm_num [expressed,adjusted,vector] at h ⊢ <;>
     linear_combination 54*h
 
 omit [CharZero K] in

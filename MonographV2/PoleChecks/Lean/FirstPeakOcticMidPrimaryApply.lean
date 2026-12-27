@@ -26,6 +26,7 @@ structure FirstCost {Γ : Type} [LinearOrderedCommGroupWithZero Γ] (v : Valuati
 namespace FirstCost
 variable {F : Frame A.ValueGroup}
 
+omit [CharZero K] in
 theorem fit (b : FirstCost A.valuation d F ρ l) (k : d.Valid (raw y w))
     (t : Force.Powers A y ρ)
     (s : A.valuation (y.coeff 29)=A.valuation ρ^3*A.valuation l)

@@ -56,6 +56,7 @@ variable {K : Type} [Field K] [CharZero K] {A : ValuationSubring K}
     {y : K[X]} {ρ : K}
 
 
+omit [CharZero K] in
 theorem physical (t : Force.Powers A y ρ) {l : K}
     (s : A.valuation (y.coeff 29)=A.valuation ρ^3*A.valuation l) (i : Fin 31) :
     A.valuation (y.coeff i.val)=A.valuation ρ^(32-i.val)*A.valuation l^(i.val%2) := by
@@ -83,6 +84,7 @@ variable {K : Type} [Field K] [CharZero K] {A : ValuationSubring K}
 def labelCost {Γ : Type} [LinearOrderedCommGroupWithZero Γ] (R W : Γ) (i : ℕ) :=
   R^(primaryLetters i).r*W^(primaryLetters i).w
 
+omit [CharZero K] in
 theorem read_cost (t : Force.Powers A y ρ)
     (s : A.valuation (y.coeff 29)=A.valuation ρ^3*A.valuation l)
     (i : ℕ) (hi : 11≤i) (hj : i≤41) :
