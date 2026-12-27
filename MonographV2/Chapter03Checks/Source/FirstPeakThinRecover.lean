@@ -73,7 +73,7 @@ theorem target29 :
 variable {u v : K} {inner : Bool} {x : Fin 8 → A}
     (rates : Scales A.valuation A.subtype (residue A) (coordinates ρ Y w) u v inner x)
 
-omit h hc in
+omit h hc [Algebra PencilField K] in
 theorem physical_x (s : Scales A.valuation A.subtype (residue A)
     (coordinates ρ Y w) u v inner x) : ρ=u^2*v*A.subtype (x 5) := by
   have e : ρ=u^2*v^1*A.subtype (x 5) := s.repr 5
@@ -83,7 +83,7 @@ include rates
 theorem code_exists :
     ∃ (j n : A) (y : Fin 31 → A), (u^2*v)^3*A.subtype j=Y.coeff 29 ∧
       (u*v)^2*A.subtype n=w.t⁻¹ ∧
-      ∀ i, A.subtype (y i)=(A.subtype (x 5))^weight i.val*label K i := by
+      ∀ i, A.subtype (y i)=(A.subtype (x 5))^FiniteLayer.weight i.val*FiniteLayer.label K i := by
   let Z := u^2*v
   have up := A.valuation.pos_iff.mpr rates.un
   have vp := A.valuation.pos_iff.mpr rates.vn
@@ -94,20 +94,21 @@ theorem code_exists :
   have y0 : A.valuation (Y.coeff 29)≤A.valuation Z^3 :=
     (target29 hc h).2.trans (pow_le_pow_left₀ zero_le z0 _)
   obtain ⟨j,hj⟩ := (reduction A).lifts (Y.coeff 29/Z^3) (by
-    rw [map_div₀,map_pow,div_le_one₀ (pow_pos zp 3)] <;> exact y0)
+    rw [map_div₀,map_pow,div_le_one₀ (pow_pos zp 3)]
+    exact y0)
   have bound (i : Fin 8) (a : i.val<2) :
       A.valuation (coordinates ρ Y w i)≤A.valuation (u*v) := by
     have l : grade i=1 := by rcases (show i=0 ∨ i=1 by omega) with rfl|rfl <;> rfl
     rw [rates.repr i,l,phase,ite_eq_left (by omega),pow_one,pow_one,map_mul]
     exact mul_le_of_le_one_right zero_le (A.valuation_le_one _)
   have n0 : A.valuation w.t⁻¹≤A.valuation (u*v)^2 := by
-    rw [h.scale_eq,sq]
+    rw [h.scale_eq,sq (A.valuation (u*v))]
     exact mul_le_mul (bound 0 (by decide)) (bound 1 (by decide)) zero_le zero_le
   obtain ⟨n,hn⟩ := (reduction A).lifts (w.t⁻¹/(u*v)^2) (by
     rw [map_div₀,map_pow,div_le_one₀ (pow_pos
       (A.valuation.pos_iff.mpr (mul_ne_zero rates.un rates.vn)) _)]
     exact n0)
-  have l (i : Fin 31) : A.valuation ((A.subtype (x 5))^weight i.val*label K i)≤1 := by
+  have l (i : Fin 31) : A.valuation ((A.subtype (x 5))^FiniteLayer.weight i.val*FiniteLayer.label K i)≤1 := by
     rw [map_mul,map_pow,label_bound hc,mul_one]
     exact pow_le_one₀ zero_le (A.valuation_le_one _)
   choose y hy using fun i => (reduction A).lifts _ (l i)
@@ -140,12 +141,13 @@ variable {K : Type} [Field K] [CharZero K] [Algebra PencilField K]
     {j n : A} {y : Fin 31 → A}
     (hj : (u^2*v)^3*A.subtype j=Y.coeff 29)
     (hn : (u*v)^2*A.subtype n=w.t⁻¹)
-    (hy : ∀ i, A.subtype (y i)=(A.subtype (x 5))^weight i.val*label K i)
+    (hy : ∀ i, A.subtype (y i)=(A.subtype (x 5))^FiniteLayer.weight i.val*FiniteLayer.label K i)
 
 def words (u v : K) (x : Fin 8 → A) (j t n b : A) (y : Fin 31 → A) :=
   launch u v (A.subtype ∘ replace (pack x j t n y) b)
 
 variable (b t : A)
+omit [CharZero K] [Algebra PencilField K] in
 include hj in
 theorem odd_entry :
     let r := words u v x j t n b y
@@ -154,6 +156,7 @@ theorem odd_entry :
   have a : r 0=u*v := start _ _ _ (map_one _)
   have k : r 1=u^0*v^0*A.subtype 1 := rfl
   have f : r 2=u^3*v^0*A.subtype j := rfl
+  change r 0=u*v ∧ r 1=1 ∧ r 0^3*r 2=Y.coeff 29
   refine ⟨a,by rw [k,pow_zero,pow_zero,map_one,one_mul,one_mul],?_⟩
   rw [a,f,←hj];ring
 
@@ -161,15 +164,16 @@ include hc h rates hj hy
 theorem recover_label (i : Fin 31) :
     Calc.labels (words u v x j t n b y) i=Y.coeff i.val := by
   let r := words u v x j t n b y
-  obtain ⟨z,a,ω⟩ := odd_entry hj b t (x:=x) (y:=y) (n:=n)
+  obtain ⟨z,a,ω⟩ : r 0=u*v ∧ r 1=1 ∧ r 0^3*r 2=Y.coeff 29 :=
+    odd_entry hj b t (x:=x) (y:=y) (n:=n)
   change Calc.labels r i=_
   by_cases last : i.val=29
   · rw [Calc.labels,ite_eq_left last,ω,a,mul_one,last]
   obtain ⟨p,l,k,d⟩ := pack_letters x j t n y i last
-  have e : r (Calc.targetIndex i.val)=u^weight i.val*A.subtype (y i) := by
+  have e : r (Calc.targetIndex i.val)=u^FiniteLayer.weight i.val*A.subtype (y i) := by
     rw [show r=words u v x j t n b y from rfl,words,launch,advance,l,k,pow_zero,mul_one,
       Function.comp_apply,replace,ite_eq_right d,p]
-  have q : r 0^weight i.val*r (Calc.targetIndex i.val)=ρ^weight i.val*label K i := by
+  have q : r 0^FiniteLayer.weight i.val*r (Calc.targetIndex i.val)=ρ^FiniteLayer.weight i.val*FiniteLayer.label K i := by
     rw [e,z,hy,physical_x rates]
     simp only [mul_pow,←pow_mul]
     ring
@@ -181,23 +185,25 @@ theorem recover_label (i : Fin 31) :
   rw [h.target,GeometricMass.target,StagesB.scale,dst₁]
   rcases Nat.mod_two_eq_zero_or_one i.val with a0|a0
   · rw [ite_eq_left a0]
-    simp only [weight,a0,ite_true,label,pow_zero,mul_one] at q
+    rw [FiniteLayer.weight,if_pos a0,FiniteLayer.label,if_pos a0] at q
     simpa only [a0,pow_zero,mul_one] using q
   have nz : constants K 29≠0 :=
     A.valuation.ne_zero_iff.mp ((unit_coeff hc _).trans_ne one_ne_zero)
   rw [ite_eq_right (by omega)]
-  simp only [weight,label,a0,one_ne_zero,ite_false] at q
+  rw [FiniteLayer.weight,if_neg (by omega),FiniteLayer.label,if_neg (by omega)] at q
   rw [q,p0,a0,pow_one,show 32-i.val=3+(29-i.val) by omega,pow_add]
   field_simp
 
 include hn in
 theorem actual_link (td : A.subtype t=w.d) : Calc.Link (words u v x j t n b y) Y w := by
   let r := words u v x j t n b y
-  obtain ⟨z,a,ω⟩ := odd_entry hj b t (x:=x) (y:=y) (n:=n)
+  obtain ⟨z,a,ω⟩ : r 0=u*v ∧ r 1=1 ∧ r 0^3*r 2=Y.coeff 29 :=
+    odd_entry hj b t (x:=x) (y:=y) (n:=n)
   have m : NormalB.target (Calc.labels r)=Y := by
     rw [funext (recover_label hc h rates hj hy b t (n:=n))]
     exact NormalB.centered_series h.model.center
   let O := Y.coeff 29
+  change r 0^3*r 2=O at ω
   have no : O≠0 := (target29 hc h).1
   have m30 : r 0^2*r 42=Y.coeff 30 := recover_label hc h rates hj hy b t 30 (n:=n)
   have k : r 0*r 3=3*Y.coeff 30-8*w.a := by

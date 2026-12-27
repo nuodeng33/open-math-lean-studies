@@ -218,7 +218,8 @@ theorem natural (φ : A →ₐ[ℚ] F) (x : ℕ → A) (i : Fin 11) :
   have w : mapInput φ (data x)=data (φ ∘ x) := by
     simp only [mapInput,data,expr_map,map_one]
   rw [exactRow,adjust_map,rows_map φ (NormalB.target_top _),NormalB.target_map,y,w]
-  simp only [inputAt,expr_map] <;> rfl
+  simp only [inputAt,expr_map]
+  rfl
 
 theorem label_target (x : ℕ → A) (hx : x 0^(4+1)=0) :
     poly x Y=NormalB.target (labels x) := by
