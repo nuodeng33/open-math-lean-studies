@@ -300,6 +300,128 @@ open Lean
 #print axioms RA18.Weight.Excess.Zone.endpoint
 #print axioms RA18.Weight.Excess.Zone.small
 
+#print axioms RA18.Weight.Decoder.allows
+#print axioms RA18.Weight.Decoder.allows_combo
+#print axioms RA18.Weight.Decoder.equality
+#print axioms RA18.Weight.Decoder.exists_law
+#print axioms RA18.Weight.Decoder.sparse_law
+#print axioms RA18.Weight.Decoder.convex
+#print axioms RA18.Weight.Decoder.small_menu
+#print axioms RA18.Weight.Decoder.allows_principal
+#print axioms RA18.Weight.Decoder.change_basis
+#print axioms RA18.Weight.Decoder.decoded
+#print axioms RA18.Weight.Decoder.describe
+#print axioms RA18.Weight.Decoder.full_menu
+#print axioms RA18.Weight.Decoder.frame
+#print axioms RA18.Weight.Decoder.failure_iff
+#print axioms RA18.Weight.Decoder.original_three
+#print axioms RA18.Weight.Decoder.threshold
+#print axioms RA18.Weight.Decoder.six_threshold
+#print axioms RA18.Weight.Excess.Chart.allowance
+#print axioms RA18.Weight.Excess.Chart.charges
+#print axioms RA18.Weight.Excess.Chart.Barrier.variation
+#print axioms RA18.Weight.Excess.Chart.Barrier.orth_rows
+#print axioms RA18.Weight.Excess.Chart.Barrier.aligned
+#print axioms RA18.Weight.Excess.Chart.Barrier.same_support
+#print axioms RA18.Weight.Excess.Chart.Barrier.projected_bound
+#print axioms RA18.Weight.Excess.Chart.Barrier.impossible
+#print axioms RA18.Weight.Excess.Chart.fall
+#print axioms RA18.Weight.Decoder.sparse_normalized
+#print axioms RA18.Weight.Decoder.Falls.mono
+#print axioms RA18.Weight.Decoder.fall_menu
+#print axioms RA18.Weight.Decoder.fall_all
+#print axioms RA18.Weight.Decoder.six_fall
+#print axioms RA18.Weight.Mixture.at_price
+#print axioms RA18.Weight.Mixture.onto
+#print axioms RA18.Weight.Mixture.weak_test
+#print axioms RA18.Weight.Mixture.sharp_of_weighted
+#print axioms RA18.Weight.Mixture.bad_not_sharp
+#print axioms RA18.Weight.Mixture.sharp_excludes
+#print axioms RA18.Weight.Mixture.distribution
+#print axioms RA18.Weight.Mixture.thin
+#print axioms RA18.Weight.Mixture.sharp_paid
+#print axioms RA18.Weight.Mixture.read_loss
+#print axioms RA18.Weight.Mixture.sharp_of_paid
+#print axioms RA18.Weight.Mixture.short_of_paid
+#print axioms RA18.Weight.Mixture.short
+#print axioms RA18.Weight.Mixture.Short.paid
+#print axioms RA18.Weight.Mixture.spans
+#print axioms RA18.Weight.Mixture.Short.correlation
+#print axioms RA18.Weight.Mixture.separator
+#print axioms RA18.Weight.Mixture.Correlation.paid
+#print axioms RA18.Weight.Mixture.sharp_iff
+#print axioms RA18.Weight.Mixture.select_endpoint
+#print axioms RA18.Weight.Mixture.minimax_lower
+#print axioms RA18.Weight.Mixture.minimax_upper
+#print axioms RA18.Weight.Mixture.reaches_iff
+#print axioms RA18.Weight.Mixture.single
+#print axioms RA18.Weight.Mixture.Cap.blocks
+#print axioms RA18.Weight.Mixture.guarantee
+#print axioms RA18.Weight.Mixture.critical
+#print axioms RA18.Weight.Mixture.level
+#print axioms RA18.Weight.Mixture.original_iff
+#print axioms RA18.Weight.Mixture.three_iff
+#print axioms RA18.Weight.Mixture.six_value
+#print axioms StructureCompetition.MomentComparison.Cone.finite_moments
+#print axioms StructureCompetition.MomentComparison.Cone.moments_add
+#print axioms StructureCompetition.MomentComparison.Cone.atom_mem
+#print axioms StructureCompetition.MomentComparison.Cone.moments_scale
+#print axioms StructureCompetition.MomentComparison.Conic.sum
+#print axioms StructureCompetition.MomentComparison.quad_outer
+#print axioms StructureCompetition.MomentComparison.observe_atom
+#print axioms RA18.Weight.Decoder.bad_fails
+#print axioms RA18.Weight.Decoder.extremal_bad
+#print axioms RA18.Weight.Decoder.recovered
+#print axioms RA18.Weight.Mixture.six_cut
+#print axioms RA18.Weight.Shear.keeps
+#print axioms RA18.Weight.Shear.floor
+#print axioms RA18.Weight.Shear.Split.nearby
+#print axioms RA18.Weight.Shear.Split.fixed
+#print axioms RA18.Weight.Shear.coordinates
+#print axioms RA18.Weight.Shear.Coordinates.solves
+#print axioms RA18.Weight.Shear.Coordinates.covariance
+#print axioms RA18.Weight.Shear.Coordinates.comparison
+#print axioms RA18.Weight.Shear.Coordinates.necessary
+#print axioms RA18.Weight.Shear.partition
+#print axioms RA18.Weight.Shear.seven
+#print axioms RA18.Weight.Mixture.hot
+#print axioms RA18.Weight.Mixture.table_at
+#print axioms RA18.Weight.Mixture.pos_sq
+#print axioms RA18.Weight.Mixture.step_at
+#print axioms RA18.Weight.Mixture.step_bill
+#print axioms RA18.Weight.Mixture.step_sq
+#print axioms RA18.Weight.Mixture.step_grows
+#print axioms RA18.Weight.Mixture.tilt_pos
+#print axioms RA18.Weight.Mixture.off_le
+#print axioms RA18.Weight.Mixture.delta_mass
+#print axioms RA18.Weight.Mixture.on_le
+#print axioms RA18.Weight.Mixture.step_error
+#print axioms RA18.Weight.Mixture.stationary
+#print axioms RA18.Weight.Mixture.room
+#print axioms RA18.Weight.Mixture.slope_raw
+#print axioms RA18.Weight.Mixture.slope
+#print axioms RA18.Weight.Mixture.costs
+#print axioms RA18.Weight.Mixture.add_load
+#print axioms RA18.Weight.Mixture.Works.tight
+#print axioms RA18.Weight.Mixture.Works.detect
+#print axioms RA18.Weight.Mixture.charged
+#print axioms RA18.Weight.Mixture.price_other
+#print axioms RA18.Weight.Mixture.aggreg
+#print axioms RA18.Weight.Mixture.escape_laws
+#print axioms RA18.Weight.Mixture.by_weight
+#print axioms RA18.Weight.Mixture.normalize_work
+#print axioms RA18.Weight.Mixture.able
+#print axioms RA18.Weight.Mixture.start
+#print axioms RA18.Weight.Mixture.curve_continuous
+#print axioms RA18.Weight.Mixture.simplex_compact
+#print axioms RA18.Weight.Mixture.winning_compact
+#print axioms RA18.Weight.Mixture.graph_closed
+#print axioms RA18.Weight.Mixture.avoid
+#print axioms RA18.Weight.Mixture.near_disjoint
+#print axioms RA18.Weight.Mixture.many
+#print axioms RA18.Weight.Mixture.forced
+#print axioms RA18.Weight.Mixture.six_infinite
+
 private def expected : List (Name × List Name) := [
   (``RA18.basic_product, [``RA18.one_direction,
     ``RA18.Prices.simultaneous,
@@ -685,7 +807,144 @@ private def expected : List (Name × List Name) := [
     ``RA18.Weight.Universal.Data.inward_energy,
     ``RA18.Weight.Universal.Data.inward,
     ``RA18.Weight.Universal.same_read,
-    ``RA18.Weight.Joint.certificate])]
+    ``RA18.Weight.Joint.certificate]),
+  (``RA18.Weight.Decoder.failure_iff, [``RA18.Weight.minimum_exists,
+    ``RA18.Weight.Decoder.bad_fails,
+    ``RA18.Weight.Decoder.extremal_bad,
+    ``RA18.Weight.Decoder.frame,
+    ``RA18.Weight.Decoder.full_menu,
+    ``RA18.Weight.Decoder.small_menu,
+    ``RA18.Weight.Decoder.sparse_law,
+    ``RA18.Weight.Decoder.recovered,
+    ``RA18.Weight.Decoder.equality,
+    ``RA18.Weight.Decoder.exists_law,
+    ``RA18.Weight.Decoder.allows,
+    ``RA18.Weight.Joint.certificate]),
+  (``RA18.Weight.Decoder.six_fall, [``RA18.Weight.Excess.six_competition,
+    ``RA18.Weight.Decoder.fall_menu,
+    ``RA18.Weight.Decoder.sparse_normalized,
+    ``RA18.Weight.Decoder.sparse_law,
+    ``RA18.Weight.Excess.Chart.fall,
+    ``RA18.Weight.Excess.Chart.Barrier.impossible,
+    ``RA18.Weight.Excess.Chart.Barrier.projected_bound,
+    ``RA18.Weight.Excess.Chart.Barrier.same_support,
+    ``RA18.Weight.Excess.Chart.Barrier.aligned,
+    ``RA18.Weight.Excess.Chart.Barrier.orth_rows,
+    ``RA18.Weight.Excess.Chart.Barrier.variation,
+    ``RA18.Weight.Excess.Chart.charges,
+    ``RA18.Weight.Excess.Chart.allowance,
+    ``StructureCompetition.theorem2_errors]),
+  (``RA18.Weight.Decoder.threshold, [``RA18.Weight.Excess.escape,
+    ``RA18.Weight.Excess.at_minimum,
+    ``RA18.Weight.Decoder.frame,
+    ``RA18.Weight.Decoder.decoded]),
+  (``RA18.Weight.Mixture.original_iff, [``RA18.Weight.Mixture.sharp_of_weighted,
+    ``RA18.Weight.Mixture.sharp_iff,
+    ``RA18.Weight.Mixture.Short.correlation,
+    ``RA18.Weight.Mixture.Correlation.paid,
+    ``RA18.Weight.Mixture.separator,
+    ``RA18.Weight.Mixture.sharp_of_paid,
+    ``RA18.Weight.Mixture.short_of_paid,
+    ``RA18.Weight.Mixture.thin,
+    ``RA18.Weight.Mixture.distribution,
+    ``RA18.Weight.nonneg_price,
+    ``RA18.Weight.independent_support,
+    ``RA18.Weight.Mixture.spans,
+    ``RA18.Weight.Decoder.failure_iff,
+    ``RA18.Weight.Mixture.weak_test,
+    ``StructureCompetition.MomentComparison.Cone.finite_moments,
+    ``StructureCompetition.MomentComparison.Cone.moments_add,
+    ``StructureCompetition.MomentComparison.Cone.atom_mem,
+    ``StructureCompetition.MomentComparison.Cone.moments_scale,
+    ``StructureCompetition.MomentComparison.Conic.sum,
+    ``StructureCompetition.MomentComparison.quad_outer,
+    ``StructureCompetition.MomentComparison.observe_atom]),
+  (``RA18.Weight.Mixture.three_iff, [``RA18.Weight.Cubic.original_rank_three,
+    ``RA18.Weight.Decoder.original_three,
+    ``RA18.Weight.Mixture.sharp_iff,
+    ``RA18.Weight.Mixture.Correlation.paid,
+    ``RA18.Weight.Mixture.Short.correlation,
+    ``StructureCompetition.MomentComparison.Cone.finite_moments,
+    ``StructureCompetition.MomentComparison.Cone.moments_add,
+    ``StructureCompetition.MomentComparison.Cone.atom_mem,
+    ``StructureCompetition.MomentComparison.Cone.moments_scale,
+    ``StructureCompetition.MomentComparison.Conic.sum,
+    ``StructureCompetition.MomentComparison.quad_outer,
+    ``StructureCompetition.MomentComparison.observe_atom]),
+  (``RA18.Weight.Mixture.single, [``RA18.Weight.Mixture.Correlation.paid,
+    ``RA18.Weight.Mixture.Short.correlation,
+    ``RA18.Weight.Mixture.short_of_paid,
+    ``RA18.Weight.Mixture.thin,
+    ``RA18.Weight.Mixture.reaches_iff,
+    ``StructureCompetition.MomentComparison.Cone.finite_moments,
+    ``StructureCompetition.MomentComparison.Cone.moments_add,
+    ``StructureCompetition.MomentComparison.Cone.atom_mem,
+    ``StructureCompetition.MomentComparison.Cone.moments_scale,
+    ``StructureCompetition.MomentComparison.Conic.sum,
+    ``StructureCompetition.MomentComparison.quad_outer,
+    ``StructureCompetition.MomentComparison.observe_atom]),
+  (``RA18.Weight.Mixture.six_value, [``RA18.Weight.Decoder.six_threshold,
+    ``RA18.Weight.Excess.six_competition,
+    ``RA18.Weight.Mixture.guarantee,
+    ``RA18.Weight.Mixture.critical,
+    ``RA18.Weight.Mixture.minimax_lower,
+    ``RA18.Weight.Mixture.minimax_upper,
+    ``RA18.Weight.Mixture.weak_test,
+    ``RA18.Weight.Mixture.select_endpoint,
+    ``RA18.Weight.Mixture.level,
+    ``StructureCompetition.MomentComparison.Cone.finite_moments,
+    ``StructureCompetition.MomentComparison.Cone.atom_mem]),
+  (``RA18.Weight.Mixture.six_cut, [``RA18.Weight.Mixture.six_value,
+    ``RA18.Weight.Mixture.single,
+    ``RA18.Weight.Mixture.Cap.blocks,
+    ``StructureCompetition.MomentComparison.Cone.finite_moments]),
+  (``RA18.Weight.Mixture.six_infinite, [``RA18.Weight.Mixture.hot,
+    ``RA18.Weight.Mixture.table_at,
+    ``RA18.Weight.Mixture.pos_sq,
+    ``RA18.Weight.Mixture.step_at,
+    ``RA18.Weight.Mixture.step_bill,
+    ``RA18.Weight.Mixture.step_sq,
+    ``RA18.Weight.Mixture.step_grows,
+    ``RA18.Weight.Mixture.tilt_pos,
+    ``RA18.Weight.Mixture.off_le,
+    ``RA18.Weight.Mixture.delta_mass,
+    ``RA18.Weight.Mixture.step_error,
+    ``RA18.Weight.Mixture.stationary,
+    ``RA18.Weight.Mixture.room,
+    ``RA18.Weight.Mixture.slope_raw,
+    ``RA18.Weight.Mixture.slope,
+    ``RA18.Weight.Mixture.costs,
+    ``RA18.Weight.Mixture.add_load,
+    ``RA18.Weight.Mixture.Works.tight,
+    ``RA18.Weight.Mixture.Works.detect,
+    ``RA18.Weight.Mixture.charged,
+    ``RA18.Weight.Mixture.price_other,
+    ``RA18.Weight.Mixture.aggreg,
+    ``RA18.Weight.Mixture.escape_laws,
+    ``RA18.Weight.Mixture.by_weight,
+    ``RA18.Weight.Mixture.normalize_work,
+    ``RA18.Weight.Mixture.able,
+    ``RA18.Weight.Mixture.start,
+    ``RA18.Weight.Mixture.curve_continuous,
+    ``RA18.Weight.Mixture.simplex_compact,
+    ``RA18.Weight.Mixture.winning_compact,
+    ``RA18.Weight.Mixture.graph_closed,
+    ``RA18.Weight.Mixture.avoid,
+    ``RA18.Weight.Mixture.near_disjoint,
+    ``RA18.Weight.Mixture.many,
+    ``RA18.Weight.Mixture.forced,
+    ``RA18.Weight.Mixture.guarantee,
+    ``RA18.Weight.Decoder.six_threshold,
+    ``RA18.Weight.Excess.six_competition]),
+  (``RA18.Weight.Shear.seven, [``RA18.Weight.Shear.keeps,
+    ``RA18.Weight.Shear.floor,
+    ``RA18.Weight.Shear.Split.nearby,
+    ``RA18.Weight.Shear.coordinates,
+    ``RA18.Weight.Shear.Coordinates.solves,
+    ``RA18.Weight.Shear.Coordinates.covariance,
+    ``RA18.Weight.Shear.Coordinates.comparison,
+    ``RA18.Weight.Shear.Coordinates.necessary,
+    ``RA18.Weight.Shear.partition])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

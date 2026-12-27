@@ -11,3 +11,6 @@ public import RA18.CubicCounts
 public import RA18.SparseRequired
 public import RA18.SparseCross
 public import RA18.ExcessInstances
+public import RA18.MixDemand
+public import RA18.SparseFall
+public import RA18.SparseShear

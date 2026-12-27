@@ -2,6 +2,78 @@
 
 **Partial results.** The unrestricted real [GTZ conjecture](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/8fe53be9731b46f63a1484d7f9d60aeb95dd962a/randomized-and-low-rank-approximation/RA-18/README.md) remains unresolved here. [Model.lean](Lean/RA18/Model.lean) defines the target as `RA18.Original`. It uses real isometries, exactly $r$ distinct rows, nonzero determinant and the Euclidean operator norm of the inverse.
 
+## One moment condition for the entire real problem
+
+For an $n\times r$ real isometry $V$, give an adversary one nonzero vector $f_S$ supported in **each** $r$-element subset $S$ of the row labels. Set $e_S=\|V^\top f_S\|^2$. The response chooses coefficients $p_S\ge0$ **after** the entire table is specified. Its score and constraints are
+
+$$
+ \sum_S p_S e_S,\qquad \sum_S p_S f_{S,i}^2\le1\quad(1\le i\le n).
+$$
+
+The response coefficients need not sum to one. The same coefficients have to control every coordinate. Multiplying any test by a nonzero scalar can be offset by rescaling its coefficient.
+
+[MixtureOriginal](Lean/RA18/MixtureOriginal.lean) proves the following.
+
+* **All ranks.** The real conjecture holds if and only if every table admits a response of score one. It suffices to use $3\le r$, $2r\le n\le r(r+1)/2$. One can require at most $n$ positive coefficients. These $n$ labels index a weighted compression. The unweighted instance recovered from a violation may have many more rows.
+* **Rank three.** There is a common threshold $0<t\le1$. For every isometry of rank three of any positive row count and every table, a response with at most as many entries as rows reaches $t$. **One** six-row isometry and **one** table on the twenty triples cap **every** response at $t$, even allowing all twenty coefficients. The bound is attained. The equality $t=1$ is equivalent to the original assertion at rank three for all row counts above three. Its truth is open here.
+
+### How the two book arguments enter
+
+The change in quantifiers uses the idea from §9.8 of Minrui Xu and Zemao Wang's [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336). Fixing the whole table makes coordinate pricing a finite linear game. The proof in [MixtureGame](Lean/RA18/MixtureGame.lean) and [MixtureTable](Lean/RA18/MixtureTable.lean) uses a finite separation theorem and reduces positive coefficients of shifted loss vectors to independent support. In the opposite direction, a price at which every candidate fails gives a separate witness for each subset at that **same** price. The fixed-frame equivalence is with all positive price vectors of total at most one. Neither player must use the same response for different inputs.
+
+There is also an exact application of §10.10. At level $b>0$ use the closed cone of lines through
+
+$$
+ (f_S,\sqrt{e_S/b}) \quad\text{and}\quad (\mathbf e_i,0).
+$$
+
+The extra coordinate is indexed by `none` in Lean. The second group supplies diagonal slack. A score of $b$ is attainable if and only if the book's second-moment cone of these directions contains a matrix with every diagonal entry one. The code requires spanning. If all projected energies vanish, the cone fails to span and both tests fail. [MixtureLift](Lean/RA18/MixtureLift.lean) proves spanning as soon as one energy is positive. [MixtureMoment](Lean/RA18/MixtureMoment.lean) and [MixtureCritical](Lean/RA18/MixtureCritical.lean) prove the equivalence using the book's `Cone.finite_moments`, trace-pairing and moment-construction theorems. The number of book atoms can exceed $n$. The separate game argument recovers the $n$-entry bound on the original table.
+
+[MixtureLevel](Lean/RA18/MixtureLevel.lean) and [MixturePrice](Lean/RA18/MixturePrice.lean) transfer the game back to a minimum weighted obstruction. At its price, any strictly losing family of row choices would still lose after a small price decrease. This gives the lower guarantee, including the endpoint. For the upper certificate, choose one weakly failing test for every subset at the minimizing frame and sum the inequalities against any response. [Independent AI source review](review-mixture.md)
+
+### Infinitely many distinct responses at one fixed isometry
+
+[MixDemand](Lean/RA18/MixDemand.lean) proves `Mixture.six_infinite` unconditionally at the same unknown threshold. Fix one minimizing isometry $V$ of shape $6\times3$. Use **unit directions** $\hat f_S=f_S/\|f_S\|$. A preassigned nonnegative vector $q\ne0$ of relative coefficients succeeds at level $t$ precisely when
+$$
+ t\max_i \sum_S q_S\hat f_{S,i}^2
+ \ \le\ \sum_S q_S \|V^\top\hat f_S\|^2.
+$$
+This allows the best common positive rescaling of the coefficients after the table is seen.
+
+There is a single table and a continuous path starting there, obtained by multiplying one coordinate of every test by $1+s^2$. For **every** $N$ and every $\delta>0$, one can choose $N+1$ parameter values in $(0,\delta)$ whose sets of successful probability vectors are pairwise disjoint and nonempty. Consequently any $N$ preassigned relative vectors miss a table in this list. Each individual table still admits a response using at most six of the twenty entries. A program allowed to change its relative coefficients with the input is outside the lower bound.
+
+To see the mechanism, choose a weakly failing test on each subset at the minimizing price $d$, using a strict failure where possible. Equality of the total score forces all coordinate loads to agree. Since $\operatorname{tr}(VV^\top)=3>t$, pick a coordinate with $(VV^\top)_{ii}>d_i$. No failing direction can be supported on this coordinate alone. The tilt increases its normalized load for each test detecting it and never increases any other load. For a tight test the derivative of the excess over the priced energy vanishes. Thus one sufficiently small deformation defeats **all** previously successful laws. [MixPacking](Lean/RA18/MixPacking.lean) uses compactness of the probability simplex and closedness of the success graph to repeat the exclusion against any finite list of earlier sets.
+
+[Independent AI source review](review-demand.md)
+
+## Which prices do six choices determine?
+
+For a fixed isometry $V$ and menu $T$, maximize the total of a real vector $d$ subject to
+$$
+ (VV^\top)_{SS}\succeq\operatorname{diag}(d_S)\quad(S\in T).
+$$
+At a global minimum obstruction with $n$ labels, a menu of $n$ tight choices uniquely recovers its price vector, even among competitors with negative coordinates. This follows from a nonnegative combination of squared contact readings giving the all-ones vector. Equality of total price forces equality on each retained test. Perturb a test in a coordinate it detects to recover that price. The recovery operation uses mathematical unique choice. It makes no runtime guarantee.
+
+[Decoder.failure_iff](Lean/RA18/SparseDecode.lean) still tests obstruction against the **full** family after price recovery. [Decoder.original_three](Lean/RA18/SparseDecodeThree.lean) needs six labels and six listed triples for recovery. [Decoder.threshold](Lean/RA18/SparseDecodeNear.lean) shows that a menu doing this can miss nearby instances of lower price. [Independent AI source review](review-decoder.md)
+
+[Decoder.six_fall](Lean/RA18/SparseFall.lean) proves a further sensitivity statement. There is a six-triple menu uniquely recovering the minimum price for which arbitrarily small changes of the scaled matrix give a common upper bound strictly below $t$ on the sums of **all** simultaneously feasible prices. This also holds for the whole original contact list. The perturbed matrix has full column rank. The result means that for each price above that bound at least one listed constraint fails. The original obstruction would require a single price defeating every selection. [Independent AI source review](review-fall.md)
+
+### A common change of prices for seven contacts
+
+[Shear.seven](Lean/RA18/SparseShear.lean) is a necessary test when six independent row outer products give a minimum with exactly seven tight triples. Choose any two of the seven contacts. The theorem supplies a nonzero rank-one row motion $A(s)=A+s b h^\top$. On the first two contacts $h$ annihilates the chosen null witnesses. On the other five $b$ annihilates their selected readings. The vectors may depend on the chosen pair.
+
+Write $M=A^\top\operatorname{diag}(d)A$. For any common $k$ such that each of the latter five contacts $S$ admits a vector $v_S$ with
+$$
+ k\le v_S^\top M v_S-\|A_Sv_S-b_S\|^2 ,
+$$
+one can realize $M-s^2 k hh^\top$ with the moved rows and a **single positive price vector** for sufficiently small real $s$. All original selections remain without strict success. Interpolation always permits $k=0$.
+
+In the original outer-product basis write $L,Q$ for the first two coefficients of the moved moment map $I+sL+s^2Q$, and $R$ for the coordinates of $hh^\top$. The first-order coefficient of the new total price vanishes and the quadratic coefficient satisfies
+$$
+ \mathbf1^\top Ld=0,\qquad \mathbf1^\top(L^2d-Qd-kR)\ge0 .
+$$
+This gives one test for each of the 21 choices of a pair. We have no proof that some test must fail. [Independent AI source review](review-shear.md)
+
 ## Intrinsic competition near the rank-three threshold
 
 [ExcessInstances](Lean/RA18/ExcessInstances.lean) proves the following unconditional statement, `RA18.Weight.Excess.six_competition`. There is a full-rank real system of six labels in dimension three with positive weights of minimum obstructed total mass $t\le 1$. At least **seven of the twenty triples** weakly dominate its covariance. Each such triple has a null direction. The identity
