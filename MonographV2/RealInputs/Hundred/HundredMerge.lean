@@ -72,6 +72,7 @@ theorem exact_threshold_100 (sched : OriginalPrepSchedule P n p_cut s)
     have high := (canonD_specs (sched.L p) (orig_sched_L_ge_pow100 sched hs p hp)).2.1
     rw [←sched.hd_eq p hp] at high
     push_cast at high
+    rw [show (65536 : ℝ) = 2^16 by norm_num] at high
     have mn : (1:ℝ) ≤ logTwo (sched.L p) := (show (1:ℝ) ≤ 2^22 by norm_num).trans hlog
     have cmp : (2:ℝ)^16 * sched.L p ≤ (2:ℝ)^71 * sched.L p * logTwo (sched.L p) :=
       (mul_le_mul_of_nonneg_right (by norm_num : (2:ℝ)^16 ≤ 2^71) hL.le).trans

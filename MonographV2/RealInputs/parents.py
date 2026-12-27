@@ -47,7 +47,7 @@ def inputs(part):
         need(sum(n.startswith("MatrixCertificates.") for n in src) == 89, "matrix inputs")
         if part == "printed":
             index = HERE / "Hundred.json"
-            need(cc.file_hash(index) == "7e9c288ad5a8de12db15add735fc9d1652346b4ff35f77f47c8cdb92c1f8ae9a", "printed plan")
+            need(cc.file_hash(index) == "b13606ce16bf97208df8a875904c25220ac6c761feac3b5f3638e6756244f1d8", "printed plan")
             delta = ch.loads(index)
             base = delta["base"]
             need(len(base) == 626 and set(base) <= src.keys(), "shared inputs")
