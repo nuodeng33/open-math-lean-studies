@@ -1,0 +1,46 @@
+version: "v0.4"
+project:
+  name: "Thirteen vertices suffice for a nonrational four-polytope"
+  description: >-
+    Formalization of the published thirteen- and fourteen-vertex examples, exact real-subfield realizability, incidence rigidity, rank-five and rank-six distinctions, rational limit examples, and the finite strategy menu.
+  authors:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  responsible_maintainers:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  license: "Apache-2.0"
+repository:
+  role: "substantive-development"
+classification:
+  arxiv: ["math.MG", "math.CO"]
+  msc2020: ["52B11", "52B05", "52C17"]
+sources:
+  - title: "Thirteen vertices suffice for a nonrational four-polytope"
+    authors: ["Minrui Xu"]
+    id: "https://doi.org/10.5281/zenodo.25666451"
+    type: "preprint"
+    relationship: "formalizes"
+related_formalizations:
+  - id: "https://github.com/nuodeng33/open-math-lean-studies/tree/467164d3384708f5b13c7c861f56a79a92dd2355/Nonrational"
+    relationship: "adapts"
+    note: "Original published source. Lean source identical at f109607034c891556fe1b63909ffb6491aff96a4."
+status:
+  scope: >-
+    The 31 exported theorems cover the original publication's Theorem 1.1, Lemmas 2.1, 2.2 and 3.1, Proposition 3.2, Lemma 3.3, Theorem 4.1, Proposition 5.1, and Theorem 6.1, including the literal physical repair ranks, both rational limits and every stated menu budget. The upper-bound variant is established, not the unknown least number among 11, 12 and 13.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Dot"
+      tool_setup: "Lean 4.37.1 and Mathlib pinned; strict trust=0 local source replay."
+  notes: "AI-assisted implementation and independent semantic audit."
+fidelity:
+  divergences: >-
+    Shared declarations are factored into an ordinary transparent statement core, copied from the actual original sources. The Mathlib-only Challenge has exactly 31 deliberate theorem placeholders; the independent Solution has none. The literal rank arithmetic and menu consumers are kernel-proved, without additional mathematical assumptions. Original minimum-vertex open problem is not claimed solved.
+review:
+  status: "author-verified"
+  notes: >-
+    Original 47 modules and aligned 50 proof modules passed strict local source replay. All 31 theorem axiom reports list only the standard three. Actual full stock comparison passed for 15,622 reachable constants in each environment; complete actual proof-body stock axiom audit passed for 29,434 constants; fresh independent kernel replay exited 0. The responsible author authorized Apache-2.0 publication of this Lean adaptation. The original published source archive and paper retain CC BY 4.0, and reproduced upstream Formal Conjectures declarations retain their Apache-2.0 notices. No official online verdict or human peer review is implied.

@@ -1,0 +1,35 @@
+module
+public import NonrationalPaperEndpoints
+
+@[expose] public section
+#print axioms NonrationalFourPolytopes.firsching_four.variants.upper
+#print axioms NonrationalFourPolytopes.thirteen
+#print axioms NonrationalFourPolytopes.fourteen
+#print axioms Thirteen.exact_field
+#print axioms Fourteen.exact_field
+#print axioms Thirteen.Transfer.vertex_set
+#print axioms Thirteen.Transfer.pattern_transfer
+#print axioms Fourteen.Transfer.vertex_set
+#print axioms Fourteen.Transfer.pattern_transfer
+#print axioms Thirteen.field_model
+#print axioms Fourteen.field_model
+#print axioms Thirteen.Pattern.seven
+#print axioms Fourteen.Pattern.seven
+#print axioms NonrationalPaper.rigidity13
+#print axioms Fourteen.rigidity
+#print axioms Thirteen.forced_value
+#print axioms Fourteen.forced_value
+#print axioms Thirteen.field_of_points
+#print axioms NonrationalPaper.descent14
+#print axioms Fourteen.Support.minimum13
+#print axioms Fourteen.Support.minimum14
+#print axioms NonrationalPaper.integer_repair13
+#print axioms NonrationalPaper.integer_repair14
+#print axioms Thirteen.approximants
+#print axioms Fourteen.approximants
+#print axioms Fourteen.Menu.scores13
+#print axioms Fourteen.Menu.scores14
+#print axioms NonrationalPaper.menu_all_budgets13
+#print axioms NonrationalPaper.menu_all_budgets14
+#print axioms NonrationalPaper.menu_same_vertices13
+#print axioms NonrationalPaper.menu_same_vertices14
