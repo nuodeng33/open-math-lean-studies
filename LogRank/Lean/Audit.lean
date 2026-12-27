@@ -82,6 +82,14 @@ open Lean
 #print axioms LogRank.polynomial_strip
 #print axioms LogRank.AllBatches.menu
 #print axioms LogRank.claim_iff_batch
+#print axioms LogRank.Sample.host_to_pairs
+#print axioms LogRank.Sample.validation
+#print axioms LogRank.Sample.large_strip
+#print axioms LogRank.Sample.rigid_of_stable
+#print axioms LogRank.Sample.Rigid.communication
+#print axioms LogRank.claim_iff_fixed_square
+#print axioms LogRank.claim_iff_exact_square
+#print axioms LogRank.not_claim_iff_rigid
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -375,7 +383,50 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Ridge.batch_descent,
     ``LogRank.claim_iff_real_menu,
     ``LogRank.claim_iff_stable,
-    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Sample.host_to_pairs, [
+    ``LogRank.Sample.fix_code,
+    ``LogRank.Sample.leave_free]),
+  (``LogRank.Sample.validation, [
+    ``LogRank.Sample.design_match,
+    ``LogRank.Sample.describe,
+    ``LogRank.Sample.description_card,
+    ``LogRank.Sample.masked_batch,
+    ``LogRank.Ridge.batch_descent,
+    ``LogRank.Sample.leave]),
+  (``LogRank.Sample.large_strip, [
+    ``LogRank.Sample.host_to_pairs,
+    ``LogRank.Sample.validation,
+    ``LogRank.Sample.frequent_drop,
+    ``LogRank.Sample.cross_unmask]),
+  (``LogRank.Sample.rigid_of_stable, [
+    ``LogRank.Sample.large_strip,
+    ``LogRank.Stable.strip_barrier,
+    ``LogRank.Sample.fee_cost,
+    ``LogRank.Sample.degree_cost]),
+  (``LogRank.Sample.Rigid.communication, [
+    ``LogRank.computes_iff,
+    ``LogRank.Sample.square_of_covers,
+    ``LogRank.Computes.covers]),
+  (``LogRank.claim_iff_fixed_square, [
+    ``LogRank.FixedSquare.claim,
+    ``LogRank.Sample.rigid_of_stable,
+    ``LogRank.Claim.squares,
+    ``LogRank.claim_iff_stable]),
+  (``LogRank.claim_iff_exact_square, [
+    ``LogRank.claim_iff_square,
+    ``LogRank.Sample.Rigid.raise,
+    ``LogRank.Sample.toggle_rank,
+    ``LogRank.Sample.toggle_cost,
+    ``LogRank.Ridge.batch_descent,
+    ``LogRank.rank_round_table,
+    ``LogRank.rank_cross,
+    ``LogRank.Sample.large_strip,
+    ``LogRank.Claim.squares]),
+  (``LogRank.not_claim_iff_rigid, [
+    ``LogRank.claim_iff_exact_square,
+    ``LogRank.Sample.Rigid.communication,
+    ``LogRank.computes_rank_succ])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

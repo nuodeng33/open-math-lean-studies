@@ -128,6 +128,21 @@ The test asks for $B^p\le 2^{hn}$ and a proportion at least $2^{-hn}$ of success
 
 These are quantifier and cost reductions. The missing existence proof must construct the required dictionaries for **every** Boolean table, or prove a different uniform bound.
 
+## A finite square test for the two directions
+
+Fix **any** nonnegative integers $b,j$. Use $L=r b H(r)^j$, and $q=\lceil r/2\rceil$. The theorem [claim_iff_exact_square](Lean/LogRank/SquareExact.lean) proves that the following statement is **equivalent** to the original log-rank conjecture.
+
+There are uniform natural constants $A,p$ such that for every $r\ge 2$ and $N\ge\max(r,2^{A H(r)^p})$, each $N$ by $N$ Boolean table of real rank exactly $r$ contains an $r$ by $r$ submatrix agreeing with some real matrix of rank at most $q$ except at at most $L$ positions.
+
+- Choose $r$ distinct row indices and independently $r$ distinct column indices. Row profiles and column profiles may repeat. The square need not be principal. Replacement values may be **arbitrary reals**. The list of exceptions need not be chosen before seeing the square.
+- The budget is relative to the host rank, regardless of the rank of the selected square. For $b=0$ no changes are permitted.
+- The negation [not_claim_iff_rigid](Lean/LogRank/SquareExact.lean) requires, for every $A,p$ and every starting rank, a larger rank and such a host where **every** selected square disagrees with **every** real rank-$\le q$ fit in **more than** $L$ entries. Finding a single example cannot refute the conjecture. For an individual rigid host [Rigid.communication](Lean/LogRank/SampleHost.lean) proves cost greater than $d$ whenever $2^{d+1} r\le N$.
+- [claim_iff_fixed_square](Lean/LogRank/SquareCriterion.lean) permits the single size $N=2^{A H(r)^p}$ when testing hosts of rank **at most** $r$. Passing from a cap to exact rank at fixed size uses [one Boolean toggle per added rank](Lean/LogRank/SquareToggle.lean), which consumes one unit of the local edit allowance at each step. The proof of the reverse implication for exact rank therefore applies the cap argument with an enlarged budget.
+
+**Why the converse works.** From a putative highly stable table, sample host positions with replacement. [host_to_pairs](Lean/LogRank/SampleFreeze.lean) charges all choices of positions in a successful host. If many sampled row lists have low rank, [frequent_drop](Lean/LogRank/SampleRank.lean) already gives a dense low-rank strip. Otherwise [validation](Lean/LogRank/SampleFrequent.lean) fixes a list of high rank, the pivot positions, masks and observed training columns. [SampleEncode](Lean/LogRank/SampleEncode.lean) represents the unknown edited entries of the training columns by shared real parameters. Each fresh column can have its own mask and readout. The score bound from the preceding section applies. [Unmasking and cross rank](Lean/LogRank/SampleMask.lean) recover a strip measured on the full table. Both alternatives contradict the high stability assumption. The [explicit estimate](Lean/LogRank/SampleHost.lean) then supplies a rigid host. In the forward direction, a sufficiently large monochromatic protocol rectangle gives an unedited witness.
+
+The universal assertion and its negation are both unresolved here. The checked results are the equivalences, the quantitative reductions, and the conditional lower bound.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.
