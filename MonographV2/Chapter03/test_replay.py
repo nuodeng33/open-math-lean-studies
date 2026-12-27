@@ -130,6 +130,18 @@ def main(repo):
                     buf.replace('"line":null', '"line":50')):
             reject(r.validate_audit, bad, counts)
             count += 1
+    if "SixthBranchSpecialize" in meta["modules"]:
+        key = "SixthInputsAuditae2f7298e273"
+        buf = r.normalized(evidence / "Audits" / (key + ".txt")).decode()
+        counts = meta["audits"][key]["counts"]
+        names = r.validate_audit(buf, counts)
+        if r.ACTUAL in names or r.ACTUAL in meta["claims"]:
+            raise ValueError("shared evaluation equation listed as a claim")
+        for bad in (buf + "\n", buf.replace(r.ACTUAL, r.ACTUAL + "0"),
+                    buf.replace("SixthBranchCandidates", "Other"),
+                    buf.replace('"line":null', '"line":23')):
+            reject(r.validate_audit, bad, counts)
+            count += 1
     if "SixthBranchTransform" in meta["modules"]:
         key = "SixthEquationsAudit8d4f7b10d899"
         buf = r.normalized(evidence / "Audits" / (key + ".txt")).decode()

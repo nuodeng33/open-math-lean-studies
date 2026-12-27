@@ -70,6 +70,8 @@ def clean(text, name):
 # Both row files unfold the same definition in QuarterRankModel. The shared
 # client QuarterRankHead imports both. Keep both generated equation records.
 # Both shape proofs use the same Laurent coefficient function.
+ACTUAL = "MF25.ReflectionSixthPacket.Source.Calc.actual.eq_1"
+ACTUAL_DIGEST = "f1caec63586740d162903b967d38e8cbc132b880d2e40d90112f55b906179bfa"
 ELL = "MF25.ReflectionSixthPacket.RatJet.Sixth.ell.eq_1"
 ELL_DIGEST = "bbf33471c92568114081453cf467e324094468bf3ab94d06eee28b1e017ec39a"
 DIVISION_FIELDS = ({"MF25.ReflectionSixthPacket.Source.Division." + field + ".eq_1"
@@ -115,7 +117,15 @@ def validate_audit(text, counts):
                     all(x.get("theorem") is True and "line" in x and x["line"] is None and
                         x["axioms"] == ["propext", "Classical.choice", "Quot.sound"] for x in pair),
                     "shared division equation")
-    others = repeated - DIVISION_FIELDS - {SEVENTH, ELL}
+    inputs = {"SixthBranchSpecialize", "SixthBranchCandidates"}
+    if ACTUAL in repeated or inputs <= counts.keys():
+        pair = [x for x in entries if x["name"] == ACTUAL]
+        require(digest(text.encode()) == ACTUAL_DIGEST and len(pair) == 2 and
+                {x["module"] for x in pair} == inputs and
+                all(x.get("theorem") is True and "line" in x and x["line"] is None and
+                    x["axioms"] == ["propext", "Classical.choice", "Quot.sound"] for x in pair),
+                "shared evaluation equation")
+    others = repeated - DIVISION_FIELDS - {SEVENTH, ELL, ACTUAL}
     for d in entries:
         if d["name"] in others:
             require(d["module"].startswith("FirstRank.") and d["theorem"] is True
