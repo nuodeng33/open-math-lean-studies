@@ -46,18 +46,18 @@ theorem represent (k d : K) (i : Fin 7) :
     ∃ p : K[X], ∀ u, p.eval u=main y w a b k d u i := by
   let q := anchor y w a b
   let B := Paired.factor a b (bottom i)
-  let P := polynomial y w q 0 B k d 1 X i
+  let P := QuarticPole.polynomial y w q 0 B k d 1 X i
   let Q := roof (InverseX.extendPoint q) 1 X (C k) (C d) 0 i
   refine ⟨C ((54:K)⁻¹)*(P+Q),?_⟩
   intro u
   let f := evalRingHom u
   have e (x : K) : f (C x)=x := eval_C
-  have m : move f (InverseX.extendPoint q)=q := by simp only [move,InverseX.extendPoint,e]
+  have m : move f (InverseX.extendPoint q)=q := by simp only [Paired.move,InverseX.extendPoint,e]
   have h : Q.eval u=roof q 1 u k d 0 i := by
     change f (roof (InverseX.extendPoint q) 1 X (C k) (C d) 0 i)=_
     rw [roof_map,m,map_one,show f X=u from eval_X,e,e,map_zero]
   have p : P.eval u=reference y w q 0 B 1 u k d i := by
-    unfold P;rw [sample_poly,eval_one,eval_X]
+    unfold P;rw [QuarticPole.sample_poly,eval_one,eval_X]
   rw [eval_mul,eval_C,eval_add,p,h,reference,sub_add_cancel,main]
   unfold B
   ring
@@ -133,6 +133,7 @@ omit [Algebra PencilField K] in
 theorem units : (view y w a b x).a=1 ∧ (view y w a b x).b=1 := by
   change Force.evenHead y w/a=1 ∧ Force.oddHead y w/b=1
   rw [←d.even,←d.odd,div_self d.nonzero.1,div_self d.nonzero.2.1]
+  exact ⟨rfl,rfl⟩
 end Data
 
 #print axioms rebase
@@ -167,7 +168,7 @@ theorem take_row [CharZero (ResidueField A)] {s r : K} {q : ResidueField A}
   have b := t.1
   rw [map_mul,unit,one_mul] at b
   have m : reads A 54 54 := by
-    have g : reads A (A.subtype 54) (residue A 54) := read_scalar _
+    have g : reads A (A.subtype 54) (residue A 54) := read_scalar (A:=A) 54
     rw [map_ofNat,map_ofNat] at g
     exact g
   have l := m.mul (reads.of_le b)
@@ -212,7 +213,8 @@ theorem read_main (hz : A.valuation z≤1) (hk : A.valuation k≤1)
   let T := liftTo A d hd
   let E := liftTo A J h
   have seen : red A J=0 := D.far.2.2.2.2.2.2.1
-  have r : reads A (A.subtype (roof p 1 Z B T E i)) (residue A (roof p 1 Z B T E i)) := read_scalar _
+  have r : reads A (A.subtype (roof p 1 Z B T E i)) (residue A (roof p 1 Z B T E i)) :=
+    read_scalar (A:=A) (roof p 1 Z B T E i)
   rw [roof_map,roof_map,map_one,map_one] at r
   unfold p at r
   rw [up,down,←red_of,←red_of,←red_of,←red_of] at r
