@@ -394,7 +394,7 @@ def rebuild(tag, packages, target):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("packet", choices=["Typical", "Scales", "Joint", "Sieve", "Upper", "SixProbability", "Grid", "Classification", "Planar", "RowBounds", "Central", "Coverage32", "LowPlane", "Plane56", "Inverse56", "Positive56", "Pivots56", "Box56", "Axis56", "Regular56", "Central06"], default="Typical", nargs="?")
+    parser.add_argument("packet", choices=["Typical", "Scales", "Joint", "Sieve", "Upper", "SixProbability", "Grid", "Classification", "Planar", "RowBounds", "Central", "Coverage32", "LowPlane", "Plane56", "Inverse56", "Positive56", "Pivots56", "Box56", "Axis56", "Regular56", "Central06", "Coverage44"], default="Typical", nargs="?")
     parser.add_argument("--build", action="store_true", help="rebuild sources and replay modules")
     parser.add_argument("--packages", type=Path, default=LOCK / ".lake/packages")
     opts = parser.parse_args()

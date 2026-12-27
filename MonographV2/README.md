@@ -138,7 +138,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [6 · Degree tables](Lean/Ch6Upper/PublishedSpectra.lean) | Exact constructions, open images and the density costs at degrees 29, 30 and 31 |
 | [6 · Local convexity](Lean/Ch6Upper/LocalClassification.lean) | Reduction to one finite window and its [unconditional discharge](Lean/ActualClassification.lean) |
 | [6 · Volume at degree 32](Lean/JetWords/SixCoverage.lean) | Six products suffice for more than 99.997403% of the 31-dimensional box at every positive weighted scale. The [probability bound](Lean/SixFreeProbability.lean) and the circuit inclusion are both verified. |
-| [6 · Volume at degree 44](Lean/SevenVolumeTotalSplit.lean) | The full grid of integer loss terms and their weighted rational sum |
+| [6 · Volume at degree 44](Lean/JetWords/SevenCoverage.lean) | Seven products suffice for more than 98.2722% of the 43-dimensional box at every positive weighted scale. The estimate combines the [loss grid](Lean/SevenVolumeTotalSplit.lean) with all eleven regional certificates. |
 | [6 · Weighted boxes](Lean/WeightedBoxes.lean) | Exact invariance of the proportion of computable centered monic polynomials under positive weighted dilation |
 | [6 · Simultaneous constraints](Lean/JointBoxResidual.lean) | Rectangular fixed points, a simultaneous residual equation and the normalized six-product consumer |
 | [6 · Tilted history 56](Lean/Ch6Upper/Plane56History.lean) | The eight steps have pivots 2, 4, 5, 10, 14, 28, 24 and 56. The seventh pivot arises from cancellation. |
@@ -261,9 +261,9 @@ Run `python -B MonographV2/replay.py Coverage32` to check the [saved records](Ev
 
 ## Chapter 6 · The seven-product integer checks
 
-The two completed checks for [case 04](Lean/JetWords/Slim/V04/CheckedResult.lean) and [case 05](Lean/JetWords/Slim/V05/CheckedResult.lean) use the same [2,107 instructions](Lean/JetWords/Slim/Graph.lean). Each case checks the signed quadratic calculation, all 36 rows and the extra positivity guard. The [integer evaluator](Lean/JetWords/Slim/Core.lean) proposes intermediate values at compilation time. Every block equality, including the validity bit, is proved in the kernel. A value that no later block reads is still the projection of the corresponding evaluated block.
+The checks for [case 04](Lean/JetWords/Slim/V04/CheckedResult.lean) and [case 05](Lean/JetWords/Slim/V05/CheckedResult.lean) use the same [2,107 instructions](Lean/JetWords/Slim/Graph.lean). Each case checks the signed quadratic calculation, all 36 rows and the extra positivity guard. The [integer evaluator](Lean/JetWords/Slim/Core.lean) proposes intermediate values at compilation time. Every block equality, including the validity bit, is proved in the kernel. A value that no later block reads is still the projection of the corresponding evaluated block.
 
-The [manifest](Evidence/Central/manifest.json) covers 23 modules, including input data for cases 06 and 07. The two acceptance theorems concern cases 04 and 05 only. Using them for the volume bound requires the passage to the original real program and the other nine cases.
+The [manifest](Evidence/Central/manifest.json) covers 23 modules, including input data for cases 06 and 07. The two acceptance theorems concern cases 04 and 05 only. The [combined proof](Lean/JetWords/SevenCoverage.lean) uses these cases with the nine others.
 
 Run `python -B MonographV2/replay.py Central` to check the archived records and `--build` for an independent rebuild. [GraphReplay](Evidence/Central/GraphReplay.lean) imports the external dependencies and rejects any target found among them. It sends the declarations of each target to the Lean kernel in dependency order. The [full inspection](Evidence/Central/Inspect.log) covers 1,360 declarations, 482 theorem entries and 15 named reports.
 
@@ -288,12 +288,21 @@ The [case records](Evidence/RowChecks) cover cases 02, 03, 07, 08, 09 and 10. Ea
 
 Use `python -B MonographV2/row_receipts.py` to inspect these records offline. The six cases share dependencies. Their declaration counts overlap.
 
-The [combined index](Evidence/RowChecks/manifest.json) has 42 distinct modules with 2,147 declarations including 834 theorem entries. The verifier derives the transitive import graph from all six roots and checks every duplicate against the other build. The six common modules and the data for case 07 agree with their Windows counterparts in [Central](Evidence/Central/manifest.json). Linking these objects to a volume theorem also requires the regional and measure arguments.
+The [combined index](Evidence/RowChecks/manifest.json) has 42 distinct modules with 2,147 declarations including 834 theorem entries. The verifier derives the transitive import graph from all six roots and checks every duplicate against the other build. The six common modules and the data for case 07 agree with their Windows counterparts in [Central](Evidence/Central/manifest.json). The [regional proofs](Lean/JetWords/Regions) apply these calculations to the real coefficients.
+
 ## Chapter 6 · The seven-product loss grid
 
-The [individual entries](Lean/VolumeGrid) evaluate the integer integration in Section 6.4 with 24 intervals in each of the first two coordinates, 288 in the third and denominator 2^36 for the rounded lower bounds. For each pair of indices the computation includes all 288 cells. The 24 slice totals give the [weighted loss](Lean/SevenVolumeTotalSplit.lean) of 3,946,762,319,226,112,845,519. After the prescribed normalization, the rational expression is strictly below 17,278 / 1,000,000. The geometric interpretation still needs the conditional measure estimates and all eleven chart certificates.
+The [individual entries](Lean/VolumeGrid) evaluate the integer integration in Section 6.4 with 24 intervals in each of the first two coordinates, 288 in the third and denominator 2^36 for the rounded lower bounds. For each pair of indices the computation includes all 288 cells. The 24 slice totals give the [weighted loss](Lean/SevenVolumeTotalSplit.lean) of 3,946,762,319,226,112,845,519. After the prescribed normalization, the rational expression is strictly below 17,278 / 1,000,000. The measure argument uses this bound on the failure probability.
 
 The [audit](Evidence/Grid/manifest.json) covers 1,312 declarations in 57 modules. Each pair of row and slice files has one independent kernel log naming both modules. Eight other modules have individual kernel logs. For `SevenVolumeWeightedAbstract`, the local source and main object match the archived four-digest receipt and the local elaboration log is included. The original kernel log is known by digest. Run `python -B MonographV2/replay.py Grid --build` for a fresh build.
+
+## Chapter 6 · Seven products at degree 44
+
+The [final theorem](Lean/JetWords/SevenCoverage.lean) bounds the volume fraction of centered monic polynomials of degree 44 computable with seven products. For every positive scale, the fraction is strictly greater than **98.2722%**. This lower bound leaves Euclidean density open.
+
+In the original 43 coefficients, `original_cube_measurable` constructs a measurable subset on which every output has the required computation. Its measure exceeds 982,722 / 1,000,000. The proof uses the [rows for mode 0](Lean/JetWords/Regions/Checked00.lean) and the ten central cases. The theorem `seven_all_scales` then passes from the unit cube to every positive weighted scale.
+
+Run `python -B MonographV2/replay.py Coverage44` to verify the [combined record](Evidence/Coverage44/manifest.json). The source graph has 421 modules, including two shared dependencies, `MatrixCertificates.MultiplicationDegree` and `MatrixCertificates.MultiplicationScaling`. Among the other 419 modules, 190 reuse identical parent objects, including all 42 from the independent Linux row checks. The [inspection](Evidence/Coverage44/Inspect.log) covers 13,337 declarations with 11,888 theorem entries and 728 named reports in the remaining 229 modules. Of these 229, 226 have fresh kernel logs and three use archived replay receipts with identical source and compiled object hashes. Adding `--build` checks the proofs again from source.
 
 ## Chapter 6 · Dilation of the three low coefficients
 

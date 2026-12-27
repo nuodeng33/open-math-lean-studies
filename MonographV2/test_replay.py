@@ -567,5 +567,59 @@ class CentralSix(unittest.TestCase):
         self.assertIn("JetWords.Slim.V06.Checked.checked2107", p["endpoints"])
 
 
+class Coverage44Packet(unittest.TestCase):
+    def test_actual_seven(self):
+        p = replay.read_packet("Coverage44")[0]
+        self.assertEqual(p["roots"], ["JetWords.SevenCoverage"])
+        self.assertEqual(len(p["linked"]), 190)
+        self.assertEqual(len(p["objects"]), 229)
+        self.assertEqual(set(p["parents"]), set(replay.PARENTS["Coverage44"]))
+        self.assertEqual({m for m, x in p["objects"].items() if "receipt_sha256" in x},
+                         {"SevenVolumeChunk", "SevenVolumeChunkBridge", "SevenVolumeListFold"})
+        for i in range(11):
+            self.assertIn(f"JetWords.Regions.Checked{i:02}", p["objects"])
+        for n in ("seven_all_scales", "actual_boxes", "original_cube", "original_cube_measurable"):
+            self.assertIn("JetWords.Seven." + n, p["endpoints"])
+        for i in range(2, 11):
+            self.assertIn(f"JetWords.Slim.V{i:02}.CheckedResult", p["linked"])
+
+    def reject(self, mutate, expected):
+        read = replay.read
+        target = replay.HERE / "Evidence/Coverage44/manifest.json"
+
+        def edited(path):
+            data = read(path)
+            if path == target:
+                mutate(data)
+            return data
+
+        with patch.object(replay, "read", edited), self.assertRaisesRegex(ValueError, expected):
+            replay.read_packet("Coverage44")
+
+    def test_switched_case(self):
+        def replace(data):
+            data["linked"]["JetWords.Slim.V07.CheckedResult"] = data["linked"]["JetWords.Slim.V06.CheckedResult"]
+
+        self.reject(replace, "linked object digests")
+
+    def test_lost_region(self):
+        def remove(data):
+            data["objects"].pop("JetWords.Regions.Checked00")
+
+        self.reject(remove, "audit coverage")
+
+    def test_changed_manifest(self):
+        def remove(data):
+            data["parents"].update({"RowChecks": "a" * 64})
+
+        self.reject(remove, "RowChecks manifest")
+
+    def test_replaced_root(self):
+        def replace(data):
+            data["objects"]["JetWords.SevenCoverage"]["replayed_object"] = "f" * 64
+
+        self.reject(replace, "object mismatch")
+
+
 if __name__ == "__main__":
     unittest.main()
