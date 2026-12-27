@@ -6,3 +6,4 @@ public import RA18.ContactMenu
 public import RA18.UnitPair
 public import RA18.TripleTests
 public import RA18.ExteriorLine
+public import RA18.SparseSaturatedRank

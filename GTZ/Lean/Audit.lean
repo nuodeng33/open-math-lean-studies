@@ -140,6 +140,25 @@ open Lean
 #print axioms RA18.Weight.complement_line
 #print axioms RA18.Weight.both_lines
 #print axioms RA18.Weight.obstruction_iff_planes
+#print axioms RA18.Weight.Saturated.witnesses
+#print axioms RA18.Weight.Saturated.not_flat
+#print axioms RA18.Weight.Saturated.rank_lt
+#print axioms RA18.Weight.Saturated.kernel_iff
+#print axioms RA18.Weight.Saturated.coordinates
+#print axioms RA18.Weight.Saturated.slack_eval
+#print axioms RA18.Weight.Saturated.replace
+#print axioms RA18.Weight.Saturated.outside
+#print axioms RA18.Weight.Saturated.inside
+#print axioms RA18.Weight.Saturated.impossible
+#print axioms RA18.Weight.Saturated.young
+#print axioms RA18.Weight.Saturated.credit_pos
+#print axioms RA18.Weight.Saturated.head_pos
+#print axioms RA18.Weight.Saturated.gains
+#print axioms RA18.Weight.Saturated.choose
+#print axioms RA18.Weight.Saturated.extremal
+#print axioms RA18.Weight.Saturated.rank_bound
+#print axioms RA18.Weight.Saturated.rank_one_spans
+#print axioms RA18.Weight.Saturated.three
 
 private def expected : List (Name × List Name) := [
   (``RA18.basic_product, [``RA18.one_direction,
@@ -345,7 +364,28 @@ private def expected : List (Name × List Name) := [
     ``RA18.Weight.Positive.leverage]),
   (``RA18.Weight.both_lines, [``RA18.Weight.plane_kernel,
     ``RA18.Weight.complement_line,
-    ``RA18.Weight.Minimum.exterior_two])]
+    ``RA18.Weight.Minimum.exterior_two]),
+  (``RA18.Weight.Saturated.rank_one_spans, [``RA18.Weight.Saturated.rank_bound,
+    ``RA18.Weight.Saturated.witnesses,
+    ``RA18.Weight.Saturated.not_flat,
+    ``RA18.Weight.Saturated.rank_lt,
+    ``RA18.Weight.Saturated.kernel_iff,
+    ``RA18.Weight.Saturated.coordinates,
+    ``RA18.Weight.Saturated.slack_eval,
+    ``RA18.Weight.Saturated.replace,
+    ``RA18.Weight.Saturated.outside,
+    ``RA18.Weight.Saturated.inside,
+    ``RA18.Weight.Saturated.impossible,
+    ``RA18.Weight.Saturated.young,
+    ``RA18.Weight.Saturated.credit_pos,
+    ``RA18.Weight.Saturated.head_pos,
+    ``RA18.Weight.Saturated.gains,
+    ``RA18.Weight.Saturated.choose]),
+  (``RA18.Weight.Saturated.three, [``RA18.Weight.Saturated.witnesses,
+    ``RA18.Weight.Saturated.line,
+    ``RA18.Weight.weighted_one,
+    ``RA18.Weight.weighted_two,
+    ``RA18.Weight.Saturated.rank_lt])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

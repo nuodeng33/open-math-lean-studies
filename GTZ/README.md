@@ -116,6 +116,33 @@ The plane can depend on $I$. The same plane works for all linear combinations in
 
 [Independent AI review of the positive-plane argument](review-exterior.md)
 
+## Ranks on the two sides of a contact
+
+[SparseSaturatedRank](Lean/RA18/SparseSaturatedRank.lean) proves a second necessary condition. For every weak winner $I$ in an extremal obstruction at the least failing rank, let $H_I$ be the matrix of its slack. Then
+
+$
+\operatorname{rank} H_I+\operatorname{rank} A_{I^c}>r.
+$
+
+In particular, a rank-one slack requires the exterior rows to span the entire input space. When $r=3$, any weak winner at a subunit minimum either has an effective label or has rank-one slack and full exterior rank. The latter case is still possible under this test alone.
+
+Here is the argument checked in [SparseSaturated](Lean/RA18/SparseSaturated.lean). Let $U$ be an $m$-dimensional subspace of zero slack, $m>0$. Assume the weighted selection theorem at rank $m$. Write $D$ and $E$ for the weight sums outside and inside $I$, and define
+$N(x)=\sum_{i\in I}(1-w_i)a_i(x)^2$,
+$F(x)=\sum_{i\notin I}w_i a_i(x)^2$ and
+$Q_K(x)=\sum_{i\in K}a_i(x)^2$.
+The gap $g=N-F$ is invariant under translation by $U$. On $U$, $F=N$ is positive definite. If the exterior rank were at most $m$, its range on $U$ would be its full range. Apply weighted selection on $U$ to choose $m$ exterior rows $K$ with $F(x)\le DQ_K(x)$ for every $x$. A second selection, on the rescaled inside rows, gives $m$ rows $L$ to remove. Both sets are fixed before testing directions.
+
+For any $x$, [interpolation](Lean/RA18/SparseSaturatedInside.lean) yields $y\in U$ with $F(y)\le E c$ and $N(x+y)\ge Q_L(x)+c$, where $c=\sum_{i\in L}w_i a_i(x)^2/(1-w_i)$. A nonzero direction losing after the exchange would satisfy $0<N(x)\le g(x)+Q_K(x)\le Q_L(x)$, forcing $c>0$. Invariance of the gap and [Young's inequality](Lean/RA18/SparseSaturatedEnergy.lean) would give
+
+$
+Q_K(x)+c\ \le\ F(x+y)\ \le\ F(x)/D+F(y)/(1-D)
+\ \le\ Q_K(x)+Ec/(1-D).
+$
+
+This contradicts $D+E<1$. At the least failing rank, the full null space is nonzero and proper, so its dimension qualifies for the two lower-rank selections.
+
+[Independent AI review of the rank argument](review-saturated.md)
+
 ## Exact menu threshold for the contact directions
 
 Under the minimum-obstruction hypothesis, fix a label and take its effective null lines as strategies. Choose up to $j$ lines before a unit input is revealed, then use the nearest point on their union. For every norm differentiable away from zero, the optimal worst-case distance drops strictly below one **exactly at** $j=r$.
