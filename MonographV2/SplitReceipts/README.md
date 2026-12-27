@@ -14,3 +14,4 @@ python3 -B MonographV2/SplitReceipts/replay.py --extract "$OUT"
 | [028](Evidence/028.b64) | 58 | 141 | 36623 | 1 |
 | [177](Evidence/177.b64) | 39 | 84 | 18999 | 5 |
 | [238](Evidence/238.b64) | 37 | 84 | 24374 | 1 |
+| [252](Evidence/252.b64) | 67 | 203 | 44928 | 1 |
