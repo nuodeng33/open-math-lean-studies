@@ -108,6 +108,26 @@ The corresponding [Sparse.Edits.zero_menu](Lean/LogRank/ZeroProtocol.lean) invok
 
 Separately, [clipped_block](Lean/LogRank/Clipped.lean) accepts arbitrary real fits $L$ of rank $q$ with mean $\min(1,|M_{xy}-L_{xy}|^2)$ at most $b/(4r)$ over a Boolean matrix $M$ of rank at most $r$, for positive integers $r,b$. It yields an exact submatrix of relative area at least $2^{-256b-2}$ and rank at most the tube bound above with $e=r$. Selecting the lightest half (or more) of the columns before choosing an actual basis ensures that enough rows have bounded total clipped loss. On a bucket of total clipped loss at most $1/16$, no clipping was active. [Stable.clipped_barrier](Lean/LogRank/Clipped.lean) applies this to every sufficiently large submatrix.
 
+### Sharing real parameters across a sample
+
+Fix a list of $r$ actual columns spanning the table. The coded rows are the vectors $u(x)$ of their $r$ bits. Choose a batch length $n>0$, a dimension $q\le \lceil r/2\rceil$, and one polynomial matrix $B_i(z)$ of shape $r$ by $q$ and degree at most $d$ for each position $i$. The $p$ real parameters $z$ are shared across all positions. The dictionaries are fixed before observing the sample.
+
+[BatchFit](Lean/LogRank/BatchBasis.lean) permits a **new** $z$ for each successful tuple. At each position the equation $B_i(z)a_i=u(x_i)$ uses its own arbitrary real readout $a_i$. The protocol need not transmit any of these real numbers. For a bit budget $h$, set
+
+$$
+m=(2h+2)(r+1)(4r+5)^6,\qquad B=1+2n m r d.
+$$
+
+The test asks for $B^p\le 2^{hn}$ and a proportion at least $2^{-hn}$ of successful ordered tuples, sampled uniformly with replacement. The following are separate conclusions.
+
+- [polynomial_strip](Lean/LogRank/BatchBasis.lean) gives a subset of rows of relative size at least $2^{-2h-2}$ and true rank at most $\lfloor(3r+1)/4\rfloor$ against *every* column. This is one subset, with a relaxed rank bound.
+- [AllBatches.menu](Lean/LogRank/BatchMenu.lean) assumes every tuple succeeds. It gives a fixed zero-error menu of at most $2^{2h+2}(r+1)$ actual row spans at the relaxed dimension, via the Chapter 7 theorem.
+- [claim_iff_batch](Lean/LogRank/BatchCriterion.lean) proves equivalence with the first test for rank $r\ge 2$ in either orientation, with $h=A H(r)^j$ for some uniform natural constants $A,j$. The necessity proof already works with a fixed subspace, batch length one and no real parameters. The converse handles the full stated adaptive test.
+
+[ScoreSpan](Lean/LogRank/ScoreSpan.lean) uses a largest minor on fixed basis columns to dominate all absolute scores by the sum on as many rows as the rank. [ScoreBatch](Lean/LogRank/ScoreBatch.lean) applies this to products, whose row sums factor. [RidgeGram](Lean/LogRank/RidgeGram.lean) controls the residual via the invertible matrix $I+BB^\top$ even if the dictionary loses rank. A common scale exists for the finite set of chosen fits. [RidgePolynomial](Lean/LogRank/RidgePolynomial.lean) clears the determinant denominator and bounds the product-score rank by counting monomials. [Ridge.batch_descent](Lean/LogRank/RidgeBatch.lean) extracts one position and one parameter value. Inverse-cubic rounding on the coded columns and equality of ranks on a spanning list give the claimed strip. No bound on coefficient magnitudes, number of possible settings, or numerical precision is assumed.
+
+These are quantifier and cost reductions. The missing existence proof must construct the required dictionaries for **every** Boolean table, or prove a different uniform bound.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.

@@ -13,3 +13,4 @@ public import LogRank.TubeCriterion
 public import LogRank.Clipped
 public import LogRank.GreedyProtocol
 public import LogRank.ZeroProtocol
+public import LogRank.BatchMenu

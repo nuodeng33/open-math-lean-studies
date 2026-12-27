@@ -74,6 +74,14 @@ open Lean
 #print axioms LogRank.ZeroBlock.agreement
 #print axioms LogRank.Sparse.Edits.zero_menu
 #print axioms LogRank.Sparse.Rule.zero_protocol
+#print axioms LogRank.Scores.covered_sum
+#print axioms LogRank.Scores.extract
+#print axioms LogRank.Ridge.least_squares
+#print axioms LogRank.Ridge.score_rank
+#print axioms LogRank.Ridge.batch_descent
+#print axioms LogRank.polynomial_strip
+#print axioms LogRank.AllBatches.menu
+#print axioms LogRank.claim_iff_batch
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -330,7 +338,44 @@ private def expected : List (Name × List Name) := [
     ``LogRank.rank_cross,
     ``LogRank.finite_reduction,
     ``LogRank.StripStep.compute,
-    ``LogRank.sendLeft])]
+    ``LogRank.sendLeft]),
+  (``LogRank.Scores.covered_sum, [
+    ``LogRank.Scores.largest,
+    ``LogRank.Scores.cramer_sum,
+    ``LogRank.Scores.spanner]),
+  (``LogRank.Scores.extract, [
+    ``LogRank.Scores.covered_sum,
+    ``LogRank.Scores.localize,
+    ``LogRank.Scores.batch_sum]),
+  (``LogRank.Ridge.least_squares, [
+    ``LogRank.Ridge.loss_eq]),
+  (``LogRank.Ridge.score_rank, [
+    ``LogRank.Scores.rank_evaluation,
+    ``LogRank.Ridge.numerator_degree,
+    ``LogRank.Ridge.eval_numerator,
+    ``LogRank.Ridge.degree_det]),
+  (``LogRank.Ridge.batch_descent, [
+    ``LogRank.Scores.extract,
+    ``LogRank.Ridge.common_scale,
+    ``LogRank.Ridge.fit_of_score,
+    ``LogRank.Ridge.score_rank,
+    ``LogRank.Ridge.gram_pos]),
+  (``LogRank.polynomial_strip, [
+    ``LogRank.Ridge.batch_descent,
+    ``LogRank.Energy.basis_rank,
+    ``LogRank.rank_round_table]),
+  (``LogRank.AllBatches.menu, [
+    ``LogRank.polynomial_strip,
+    ``LogRank.realMenu_zero_iff,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover,
+    ``LogRank.AllBatches.extracts]),
+  (``LogRank.claim_iff_batch, [
+    ``LogRank.batch_of_menu,
+    ``LogRank.Stable.no_batch,
+    ``LogRank.Ridge.batch_descent,
+    ``LogRank.claim_iff_real_menu,
+    ``LogRank.claim_iff_stable,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
