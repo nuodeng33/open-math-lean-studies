@@ -716,6 +716,31 @@ Given any $t$ simple graphs on the same $N$ labeled vertices, each satisfying $\
 
 The condition concerns an intersection with a prescribed number of low-rank factors. A bound on the rank of an arbitrary single graph does not assert the existence of such a factorization. Neither direction proves the required uniform common-clique bound.
 
+## A failed strengthening and a Rank-Ramsey upper bound
+
+For a simple graph $G$ put $r(G)=\operatorname{rank}_{\mathbb R}(A_G+I)$. Let $\nu_d(N)$ be its minimum on $N$-vertex graphs of clique number at most $d$, following [Beniamini, Linial and Shraibman](https://arxiv.org/abs/2405.07337). The threshold in the code is the **forbidden** size, one greater than the allowed size. The ranks below are of the actual zero-one matrices. All the constructions here are existential.
+
+**Individual graphs.** Set $t=(n+1)3^n$. For every $n\ge1$ and **every** $N\ge 2^t$,
+$$
+ \nu_{2t-1}(N)^{3^n}\le N^{112\cdot2^n}.
+$$
+[FourTree.rank_ramsey](Lean/LogRank/RankRamseyUpper.lean) gives this integer inequality. In particular, for any fixed rational $u/v\ge0$ with $v>0$ and $2^v3^u<3^v$, for all sufficiently large $d$ and every $N\ge2^d$,
+$$
+ \nu_{d-1}(N)\le N^{d^{-u/v}}.
+$$
+[FourTree.power_bound](Lean/LogRank/RankRamseyPower.lean) exhibits an integer $p$ with $p^v\ge d^u$ and a graph with $r(G)^p\le N$. Its proof [selects a depth](Lean/LogRank/ForbiddenDepth.lean) and [compares the integer powers](Lean/LogRank/GraphExponent.lean). For example $369/1000$ is allowed. The endpoint $\log_3(3/2)$ is excluded. [FourTree.logarithmic](Lean/LogRank/LogCliqueUpper.lean) also treats forbidden size $\lfloor(\log_2 N)/C\rfloor$ for each fixed integer $C\ge1$. At that size the exponent of $N$ in the rank upper bound eventually falls below $1/(a H(\lfloor\log_2 N\rfloor)^k)$ for every fixed $a\ge1,k\ge0$.
+
+**Why this arose.** An attempted simplification of the common-clique test only kept a bound on the [rank of the intersection](Lean/LogRank/GraphMeet.lean). One sufficient condition would be to find fixed $a\ge1,k\ge0$ such that, for every sufficiently large fixed $d$, there are arbitrarily large $N$ on which all graphs with $r(G)^{aH(d)^k}\le N$ contain a clique of size $d$. This would imply log-rank by [FixedClique.claim](Lean/LogRank/FixedClique.lean). Indeed one can take arbitrarily many layers while keeping the required clique size $16Rn$ fixed and restrict to a suitable graph order. [FrequentRank](Lean/LogRank/FrequentRank.lean) and [CliqueWindow](Lean/LogRank/CliqueWindow.lean) quantify these two steps. However, [FourTree.not_fixed](Lean/LogRank/FixedCliqueFailure.lean) disproves that sufficient condition. The construction does not disprove the log-rank conjecture or the equivalent assertion about common cliques. It makes no claim to determine the full growth of $\nu_d(N)$.
+
+### Checks behind the construction
+
+1. The [gate](Lean/LogRank/GateSign.lean) on signs is $F(a,b,c,d)=(ab+bc+cd-da)/2$. On the entire real cube $[-1,1]^4$, [three times its absolute value](Lean/LogRank/GateContraction.lean) is at most $|a|+|b|+|c|+|d|$. Compose on disjoint leaves for $n$ levels. On matrices the [rank recurrence](Lean/LogRank/GateRank.lean) for the ordinary real rank is $r'\le7r^2$. With independent fair bits and $j$ arbitrary fixed leaves the [mean sign](Lean/LogRank/GateInfluence.lean) has absolute value at most $j/3^n$.
+2. Write $u=n+1$, $q=4t\cdot4^u\cdot4^n$. Each vertex draws an independent label in $[q]$ at each leaf, and a private dictionary of independent fair bits indexed by leaf and label. The [directed leaf](Lean/LogRank/LabelGraph.lean) accepts equal labels. Otherwise the row uses its own dictionary at the column's label. There are at most $q$ distinct columns per leaf. At the root require acceptance in both directions for an undirected edge. The auxiliary diagonal is always true.
+3. A $2t$-clique requires a directed all-one panel from the first $t$ positions to the last $t$. Fix the row labels. On a new column let $j$ count leaves whose label occurs among the row labels or earlier column labels at that leaf. The [dictionary exchange](Lean/LogRank/DictionaryExchange.lean) swaps unused entries with independent fair bits and fixes every previous answer. Averaging the new bits bounds the [joint acceptance](Lean/LogRank/ColumnExchange.lean) by $2^{-t}4^{uj}$. The [label moment](Lean/LogRank/LabelMoment.lean) gives $\mathbb E4^{uj}\le2$. Hence [one layer](Lean/LogRank/PanelProbability.lean) costs at most $(2^{1-t})^t$ in probability. Dependencies due to reused entries are included in this calculation.
+4. Intersect $4(\lfloor(\log_2 N)/t\rfloor+1)$ independent layers. A [union bound](Lean/LogRank/LabelSampling.lean) covers at most $N^{2t}$ ordered injections. [LabelLayers](Lean/LogRank/LabelLayers.lean) proves the strict inequality needed for existence. The product rank bound gives the stated power of $N$.
+
+The lift and product ideas have precedents in Sections 4 and 5 of the Rank-Ramsey paper above. The calculations here use a recursive four-input gate and row dictionaries. We make no priority claim. The graph upper bounds do not require the monograph's menu theorem. Its role is in the implication from log-rank to the factored tests above.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.
