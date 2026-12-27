@@ -32,7 +32,6 @@ theorem Setup.vanish (h : Setup A.valuation x s k)
     (p : k.Pair (A.valuation a) (A.valuation b)) :
     Vanish (shadow A s x a b) a b k := by
   let v := A.valuation
-  let w := point (s.gauge a b) x
   have u := h.integral p
   obtain ⟨n,P,Q,Z,L⟩ := h.sizes (a:=a) (b:=b)
   have pos := mul_pos p.a0 p.b0
@@ -41,14 +40,18 @@ theorem Setup.vanish (h : Setup A.valuation x s k)
     exact triple_zero (s:=s) (u:=x 1) (f:=x 3) (z:=x 9) p.a0 (h.u.trans_le p.au)
   · rw [←h.r]
     exact triple_zero (s:=s) (u:=x 2) (f:=x 4) (z:=x 10) p.b0 (h.r.trans_le p.bv)
-  · change red A w.P=0 ↔ _
-    rw [red_vanish u.iP,P,div_lt_one₀ p.a0]
-  · change red A w.Q=0 ↔ _
-    rw [red_vanish u.iQ,Q,div_lt_one₀ p.a0]
-  · change red A w.L=0 ↔ _
-    rw [red_vanish u.iL,L,div_lt_one₀ p.b0]
-  · change red A w.Z=0 ↔ _
-    rw [red_vanish u.iZ,Z,div_lt_one₀ p.a0]
+  · refine (red_vanish u.iP).trans ?_
+    change A.valuation (point (s.gauge a b) x).P < 1 ↔ _
+    rw [P,div_lt_one₀ p.a0]
+  · refine (red_vanish u.iQ).trans ?_
+    change A.valuation (point (s.gauge a b) x).Q < 1 ↔ _
+    rw [Q,div_lt_one₀ p.a0]
+  · refine (red_vanish u.iL).trans ?_
+    change A.valuation (point (s.gauge a b) x).L < 1 ↔ _
+    rw [L,div_lt_one₀ p.b0]
+  · refine (red_vanish u.iZ).trans ?_
+    change A.valuation (point (s.gauge a b) x).Z < 1 ↔ _
+    rw [Z,div_lt_one₀ p.a0]
   intro e j
   have f : v (s.m*x 42/(a*b))<1 := (red_vanish u.iv).mp e
   have g : v (x 13/(a*b))<1 := (red_vanish u.iN).mp j

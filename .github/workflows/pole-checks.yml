@@ -92,7 +92,19 @@ jobs:
             ${{ runner.temp }}/check-work/Records/FirstPeakThinOriginal*
             ${{ runner.temp }}/check-work/Objects/FirstPeakThinWindow*
             ${{ runner.temp }}/check-work/Records/FirstPeakThinWindow*
-          key: pencil-progress-4371-52168234116-1
+            ${{ runner.temp }}/check-work/Objects/FirstPeakOcticLabels*
+            ${{ runner.temp }}/check-work/Records/FirstPeakOcticLabels*
+            ${{ runner.temp }}/check-work/Objects/FirstPeakOcticMidCoordinates*
+            ${{ runner.temp }}/check-work/Records/FirstPeakOcticMidCoordinates*
+            ${{ runner.temp }}/check-work/Objects/FirstPeakOcticMidApplication*
+            ${{ runner.temp }}/check-work/Records/FirstPeakOcticMidApplication*
+            ${{ runner.temp }}/check-work/Objects/FirstPeakOcticMidRead*
+            ${{ runner.temp }}/check-work/Records/FirstPeakOcticMidRead*
+            ${{ runner.temp }}/check-work/Objects/FirstPeakOcticMidTurn*
+            ${{ runner.temp }}/check-work/Records/FirstPeakOcticMidTurn*
+            ${{ runner.temp }}/check-work/Objects/FirstPeakOcticMidOnlyLow*
+            ${{ runner.temp }}/check-work/Records/FirstPeakOcticMidOnlyLow*
+          key: pencil-progress-4371-52176221381-1
       - name: Check both pencils and every projection in one environment
         id: conclusion
         run: |

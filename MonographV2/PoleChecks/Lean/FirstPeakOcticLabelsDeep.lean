@@ -58,7 +58,6 @@ theorem mixed_formula (tn : τ≠0) (rn : ρ≠0) (eq : entries Y₀=scaled v τ
     ring
   rw [Force.valueH,u,even,odd]
   field_simp
-  ring
 
 #print axioms exact_phi
 #print axioms exact_psi
@@ -116,7 +115,6 @@ theorem source_even :
     change (ρ^2*σ (coordinate 0)-3*(ρ^2*constants K 30)/8)/ρ^2=
       σ (coordinate 0)-3*constants K 30/8
     field_simp [h.nz]
-    ring
   obtain ⟨x,k⟩ := captures hs z (e ▸ l)
   rw [e] at l ⊢
   exact ⟨x,seen hs ⟨l,k.symm⟩⟩
@@ -171,8 +169,7 @@ theorem strict_gap
     have u : v (Force.signal Y)=v (Y.coeff 29)*v ρ^2 := p.lower
     rw [←en]
     change v (τ*ρ^5)=v (Force.signal Y)
-    rw [u,t,map_mul,map_pow]
-    ring
+    rw [u,t,map_mul,map_pow,mul_comm (v ρ ^ 3),mul_assoc,←pow_add]
   have m0 : U*V=Force.evenHead Y w*Force.oddHead Y w/(τ*ρ^5) := by
     unfold U V Exact.even Exact.odd
     rw [div_mul_div_comm,show ρ^2*(τ*ρ^3)=τ*ρ^5 by ring]
