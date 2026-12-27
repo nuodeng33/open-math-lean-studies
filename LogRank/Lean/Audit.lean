@@ -221,6 +221,9 @@ open Lean
 #print axioms LogRank.Correlation.Calibrated.strong
 #print axioms LogRank.Correlation.alternative
 #print axioms LogRank.Correlation.not_claim_iff_packed
+#print axioms LogRank.Signal.Scheme.required
+#print axioms LogRank.Signal.Rule.protocol
+#print axioms LogRank.Signal.claim_iff_signal
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -1125,7 +1128,27 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Correlation.price_bound,
     ``LogRank.Sparse.PolyEdits.claim,
     ``LogRank.not_claim_iff_joint,
-    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Signal.Scheme.required, [
+    ``LogRank.Signal.single,
+    ``LogRank.Signal.Law.lower,
+    ``LogRank.Signal.rectangle,
+    ``LogRank.Positive.Cost.separable,
+    ``LogRank.Signal.Accurate.lower]),
+  (``LogRank.Signal.Rule.protocol, [
+    ``LogRank.Signal.Admits.excludes,
+    ``LogRank.Signal.Scheme.required,
+    ``LogRank.Correlation.Best.calibrated,
+    ``LogRank.Signal.extract,
+    ``LogRank.Greedy.strip_of_edits,
+    ``LogRank.StripStep.compute]),
+  (``LogRank.Signal.claim_iff_signal, [
+    ``LogRank.Signal.leaf_cost,
+    ``LogRank.Signal.of_protocol,
+    ``LogRank.Signal.Rule.protocol,
+    ``LogRank.Signal.price,
+    ``LogRank.SignTest.split_sides,
+    ``LogRank.Extracts.compute])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

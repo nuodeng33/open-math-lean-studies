@@ -525,6 +525,25 @@ The [growth argument](Lean/LogRank/CalibratedGrowth.lean) uses the whole selecte
 
 These conditions place the analytic and algebraic estimates on a common restriction. No contradiction between them has been proved.
 
+## Public labels and information under product inputs
+
+[Signal.claim_iff_signal](Lean/LogRank/SignalCriterion.lean) gives a different equivalent test. For a rank cap $R$ and any nonempty total Boolean table of rank at most $R$, start with independent uniform inputs. Let $W$ be an arbitrary finite public label. Require that, conditional on $W=i$, the inputs are still independent. Write $w_i$ for its probability and $u_i,v_i$ for the two marginal likelihood ratios relative to uniform. The exact normalization is
+$$
+ \sum_i w_i u_i(x)v_i(y)=1,\qquad
+ \mathbb E_x u_i(x)=\mathbb E_y v_i(y)=1 .
+$$
+The [information](Lean/LogRank/SignalScheme.lean) is $I(XY;W)=\sum_i w_i(\mathbb E u_i\ln u_i+\mathbb E v_i\ln v_i)$ in nats, with $0\ln0=0$. The label need not be the transcript of an implementable protocol.
+
+After each label, for each proposed output bit $b$, allow a test $z_{ib}(x,y)\in[0,1]$ of [positive rectangle cost](Lean/LogRank/RectangleCost.lean) at most $2^L$. The two tests can be chosen independently. For each bit, the resulting acceptance $A_b(x,y)=\sum_i w_i u_i(x)v_i(y)z_{ib}(x,y)$ must average at least $2/3$ on its color and at most $1/3$ on the other. An empty color contributes no constraint. Require information at most $L$, with no bound on the number of labels.
+
+If **all** such tables satisfy these conditions, [Signal.Rule.protocol](Lean/LogRank/SignalProtocol.lean) gives worst-case deterministic communication at most
+$$
+ H(R)\left[(2+H(R))\,2048(L+2) +4+H(R)\right]+4 .
+$$
+In particular $L=A H(R)^p$ with uniform natural $A,p$ suffices. In the other direction one public label with constant likelihoods and the two acceptance tests of a depth-$L$ deterministic tree suffice. No information is charged for the constant label.
+
+The proof uses [a one-rectangle estimate](Lean/LogRank/SignalBox.lean), truncation of marginal likelihoods and the [information lower bound](Lean/LogRank/SignalInformation.lean) on a calibrated subtable. The final protocol computes every cell correctly. A bound on a single table under a single prior does not supply the hypothesis on all restrictions.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.

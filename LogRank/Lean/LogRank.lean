@@ -35,3 +35,4 @@ public import LogRank.SquareRootProtocol
 public import LogRank.HilbertProtocol
 public import LogRank.CorrectionResult
 public import LogRank.PackedCriterion
+public import LogRank.SignalCriterion
