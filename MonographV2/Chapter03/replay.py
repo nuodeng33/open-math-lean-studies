@@ -684,6 +684,12 @@ POLE_REPORTS = {
                 "MultiplicationBudget.BReflection.GeometricMass.Peak.restrictResidue.congr_simp": 3,
             },
         }),
+    "SecondPoleAuditf7a38c4f3f7c66": (
+        "6d8a07b6cd3c6cd5c9a5640fe76f0d7878b6e5f1a1bbae1b837ad75825a5ffa8", {
+            "SecondPoleLinkPeakForce": {
+                "MultiplicationBudget.BReflection.GeometricMass.rat.eq_1": 3,
+            },
+        }),
 }
 POLE_NAMES = {name for _,signature in POLE_REPORTS.values()
               for row in signature.values() for name in row}
