@@ -8,7 +8,8 @@ set_option maxHeartbeats 16500000
 set_option maxRecDepth 62000
 
 open Polynomial OrderedB BRowBridge IsLocalRing Semilinear StagesB MF25.BGenericSquare
-open Tail Residual Residual.Paired Jet (Integral reduce integralPoint)
+open Tail Residual Residual.Paired
+open Jet (Integral reduce integralPoint)
 
 variable {K : Type} [Field K] {A : ValuationSubring K} {w : Point K}
 def zeroU (w : Point K) := {w with u:=0}
@@ -97,7 +98,8 @@ set_option maxHeartbeats 16500000
 set_option maxRecDepth 62000
 
 open Polynomial OrderedB BRowBridge IsLocalRing Semilinear StagesB MF25.BGenericSquare
-open Tail Residual Residual.Paired Jet (Integral reduce integralPoint)
+open Tail Residual Residual.Paired
+open Jet (Integral reduce integralPoint)
 variable {K : Type} [Field K] {A : ValuationSubring K} {a b : K}
     {s : PairScale K} {k : Reserve A.ValueGroup} {w : Point K}
 

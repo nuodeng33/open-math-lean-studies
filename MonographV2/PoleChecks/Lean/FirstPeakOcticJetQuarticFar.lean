@@ -26,7 +26,7 @@ theorem high_descent {q : Point K} {u d : K} (g : Integral A q)
     ⟨g.ix,g.it,g.ic,hd,hu,g.ia,g.iF,g.iS,g.ib,g.ig,g.ir,g.iN,g.iP,g.iQ,g.iL,g.iZ⟩
   have e : residue A (wall (integralPoint t fit) i)=0 := by
     rw [residue_eq_zero_iff,A.valuation_lt_one_iff]
-    change A.valuation (A.subtype _)<1
+    change A.valuation (A.subtype (wall (integralPoint t fit) i))<1
     rw [wall_map,up]
     exact h _ hi
   rw [wall_map,down] at e
@@ -49,12 +49,15 @@ theorem high_quotient (hc : CenteredAtZero A.valuation) (m : Model A.valuation y
     · exact .inl (fun z => a.ge.not_gt ((red_vanish hv).mp z))
     exact .inr (fun z => a.ge.not_gt ((red_vanish hu).mp z))
   have vs (e : Fin 11) (eh : e.val<4) : v (wall (Paired.atU q u d) e)<1 := by
-    rw [wall_high _ _ eh,map_mul,show v 54=1 by simpa using hc.integer_unit 54 (by decide),
+    rw [wall_high _ _ eh,map_mul,show v 54=1 by simpa only [Nat.cast_ofNat] using hc.integer_unit 54 (by decide),
       one_mul]
     have eq : raw (Paired.atU q u d) e=raw (Paired.atU (PoleC.pin y w a b) u d) e := by
       unfold q
       rw [i.representative hx]
-      fin_cases e <;> first | exact absurd eh (by decide) | rfl
+      have vt : Paired.atU (view y w a b w.x) u d =
+          {Paired.atU (PoleC.pin y w a b) u d with t:=0} := rfl
+      rw [vt]
+      exact PoleC.high_raw_zero_t _ e eh
     rw [eq]
     exact r e eh
   have t := high_descent i.fit hu hv vs

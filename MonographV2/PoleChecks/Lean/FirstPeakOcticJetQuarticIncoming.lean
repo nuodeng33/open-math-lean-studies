@@ -94,7 +94,7 @@ theorem regular_signal (g : Integral A q) :
   have hz : red A (A.subtype z)=residue A z := red_of z
   rw [←h,hz,←down q g]
   refine ⟨(A.valuation_le_one_iff _).mpr z.property,?_⟩
-  simp only [z,p,map_add,map_mul,map_ofNat,move]
+  simp only [z,p,map_add,map_mul,map_ofNat,Paired.move]
 
 structure Incoming (A : ValuationSubring K) (y : K[X]) (w : RowInput K) (a b x : K) : Prop where
   representative : A.valuation w.x≤1 → x=w.x
@@ -147,8 +147,8 @@ theorem incoming :
     rw [up] at a0
     have z0 : residue A (rep0 (integralPoint q fit))=0 := by
       rw [residue_eq_zero_iff,A.valuation_lt_one_iff]
-      change v (A.subtype _)<1
-      rw [a0,map_mul,show v 54=1 by simpa using hc.integer_unit 54 (by decide),one_mul]
+      change v (A.subtype (rep0 (integralPoint q fit)))<1
+      rw [a0,map_mul,show v 54=1 by simpa only [Nat.cast_ofNat] using hc.integer_unit 54 (by decide),one_mul]
       exact t
     have h0 : residue A (wall (integralPoint q fit) 0)=0 := z0
     rw [wall_map,down] at h0

@@ -26,7 +26,7 @@ theorem forbid {q : Point K} {l : Velocity K} (e : Paired.Closed q) (v : q.v=1)
     exact t.exclude_P vis a h v e r
   have j := opposite e p q0 d
   have a := primary j live g rfl
-  exact (t.reflect p q0).exclude_P vis.mirror_visible a rfl v j rfl
+  exact (t.reflect p q0).exclude_P (Velocity.mirror_visible vis) a rfl v j rfl
 
 variable [Algebra PencilField K] {A : ValuationSubring K} {w : RowInput K}
     {ρ a b : K} {y : K[X]}

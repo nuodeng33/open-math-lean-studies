@@ -84,7 +84,7 @@ theorem reduce_jump {q : Point K} (hq : Integral A q) (lq : Fits A l)
   have low : transport (residue A) L=direction A l := by
     have e (x : K) (hx : A.valuation x≤1) : residue A (liftTo A x hx)=red A x :=
       (red_of (liftTo A x hx)).symm
-    simp only [transport,L,direction,e]
+    simp only [Paired.transport,L,direction,e]
   let Z := liftTo A z hz.le
   have j : residue A Z=0 := by
     rw [residue_eq_zero_iff,A.valuation_lt_one_iff]
@@ -123,8 +123,8 @@ theorem controlled_slide (y : K[X]) (w : RowInput K) (na : a≠0) (nb : b≠0)
     (l : Velocity K) (z c : K) :
     controlled (pin y (scaled w a b l z) a b) c (2*w.t+z*l.u)=
       slide (pin y w a b) l z c := by
-  simp only [controlled,Paired.atU,atC,pin,chart,normalized,principal,bare,
-    slot,shift,Jet.atU,scaled,slide,Force.evenHead,Force.oddHead,
+  simp only [controlled,Paired.atU,atC,pin,chart,Paired.normalized,principal,bare,
+    slot,shift,Jet.atU,scaled,Paired.slide,Force.evenHead,Force.oddHead,
     mul_div_cancel_right₀ _ na,mul_div_cancel_right₀ _ nb]
 
 variable [Algebra PencilField K] (hc : CenteredAtZero A.valuation) (f : Basis A y w ρ a b)

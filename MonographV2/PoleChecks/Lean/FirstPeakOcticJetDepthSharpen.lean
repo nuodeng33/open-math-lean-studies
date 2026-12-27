@@ -9,7 +9,8 @@ set_option maxRecDepth 62000
 
 namespace Depth
 open Tail Semilinear StagesB MF25.BGenericSquare IsLocalRing Residual Rates
-open Residual.Paired QuarticPole InverseX (h0 h1 η)
+open Residual.Paired QuarticPole
+open InverseX (h0 h1 η)
 
 variable {K : Type} [Field K] [CharZero K] [Algebra PencilField K]
     {A : ValuationSubring K} {y : K[X]} {w : RowInput K} {ρ a b x : K}
@@ -86,7 +87,8 @@ set_option maxRecDepth 62000
 
 namespace Depth
 open Tail Semilinear StagesB MF25.BGenericSquare IsLocalRing Residual Rates
-open Residual.Paired QuarticPole InverseX (h0 h1 η)
+open Residual.Paired QuarticPole
+open InverseX (h0 h1 η)
 
 variable {K : Type} [Field K] [CharZero K] [Algebra PencilField K]
     {A : ValuationSubring K} {y : K[X]} {w : RowInput K} {ρ a b x : K}

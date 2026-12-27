@@ -175,7 +175,8 @@ set_option maxHeartbeats 16500000
 set_option maxRecDepth 62000
 
 open Polynomial OrderedB BRowBridge IsLocalRing Semilinear StagesB MF25.BGenericSquare
-open Tail Jet.QuarticPole Jet.InverseX (η)
+open Tail Jet.QuarticPole
+open Jet.InverseX (η)
 variable {K : Type} [Field K] [CharZero K] [Algebra PencilField K]
     {A : ValuationSubring K} {q : FirstPlaces} {σ : FirstEmb K}
     {ρ o : K} {s : PairScale K}

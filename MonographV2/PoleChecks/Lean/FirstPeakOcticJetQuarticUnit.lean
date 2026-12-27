@@ -39,7 +39,7 @@ theorem sample_poly (y : K[X]) (w : RowInput K) (q : Point K)
   have t := term_map g (C (y.coeff 30)) (C (y.coeff 29)) (T.map C) ((secV y w).map C)
     ((secW y w).map C) ((lOf y T).map C) ((pOf y T).map C) ((y%ₘT).map C)
     (C w.s) (C w.r) z l (C k) (C d) i
-  have b : move f (InverseX.extendPoint q)=q := by simp only [move,InverseX.extendPoint,e]
+  have b : move f (InverseX.extendPoint q)=q := by simp only [Paired.move,InverseX.extendPoint,e]
   have r : g.toRingHom=f := rfl
   have r' (p : K[X]) : g p=f p := rfl
   simp only [r,r',s,e] at t
@@ -159,14 +159,14 @@ def anchor (y : K[X]) (w : RowInput K) (a b : K) :=
 omit [CharZero K] in
 theorem sampled (y : K[X]) (w : RowInput K) (a b z l d : K) :
     chart y (sample w z l (d/(z*l^2))) a b=strain (anchor y w a b) z l d := by
-  simp only [sample,anchor,chart,normalized,principal,bare,Force.evenHead,Force.oddHead,strain]
+  simp only [sample,anchor,chart,Paired.normalized,principal,bare,Force.evenHead,Force.oddHead,strain]
   congr 1 <;> ring
 
 omit [CharZero K] in
 theorem quotient (y : K[X]) (w : RowInput K) (a b : K) :
     let q := anchor y w a b
     η y w/(a*b)=q.x*(120*q.a*q.b+q.n) := by
-  simp only [anchor,chart,normalized,principal,bare,η,Force.valueH,Force.evenHead,Force.oddHead]
+  simp only [anchor,chart,Paired.normalized,principal,bare,η,Force.valueH,Force.evenHead,Force.oddHead]
   ring
 
 variable [Algebra PencilField K]
