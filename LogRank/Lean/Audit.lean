@@ -238,6 +238,15 @@ open Lean
 #print axioms LogRank.Signal.Pays.scale
 #print axioms LogRank.Signal.Restrained.protocol_log
 #print axioms LogRank.Signal.claim_iff_charge
+#print axioms LogRank.Signal.Restrained.proxy_bound
+#print axioms LogRank.Signal.Restrained.rank_energy
+#print axioms LogRank.Signal.Restrained.rigidity
+#print axioms LogRank.Signal.Fits.protocol
+#print axioms LogRank.Signal.Fits.observed
+#print axioms LogRank.Signal.observed_gap
+#print axioms LogRank.Signal.minimal_menu
+#print axioms LogRank.Signal.budget_menu
+#print axioms LogRank.Signal.claim_iff_budget
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -1239,7 +1248,56 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Signal.atom_value,
     ``LogRank.Signal.offset_right,
     ``LogRank.Signal.interaction_eq,
-    ``LogRank.Signal.EntropyTest.claim])]
+    ``LogRank.Signal.EntropyTest.claim]),
+  (``LogRank.Signal.Restrained.proxy_bound, [
+    ``LogRank.Signal.Restrained.quadratic,
+    ``LogRank.Signal.row_projector,
+    ``LogRank.Signal.Restrained.factor,
+    ``LogRank.Signal.quadratic_fee,
+    ``LogRank.Signal.opposite_entropy,
+    ``LogRank.Signal.centered_fee,
+    ``LogRank.OrthogonalBound.make]),
+  (``LogRank.Signal.Restrained.rank_energy, [
+    ``LogRank.Signal.Restrained.proxy_bound,
+    ``LogRank.Signal.residual_rank,
+    ``LogRank.Signal.interaction_square]),
+  (``LogRank.Signal.Restrained.rigidity, [
+    ``LogRank.Signal.Restrained.proxy_bound,
+    ``LogRank.Signal.Restrained.test]),
+  (``LogRank.Signal.Fits.protocol, [
+    ``LogRank.Signal.UniformTest.levels,
+    ``LogRank.Signal.UniformTest.direction,
+    ``LogRank.Signal.UniformTest.patch,
+    ``LogRank.Signal.Fits.incompatible,
+    ``LogRank.Signal.Fits.transfer,
+    ``LogRank.Signal.Pays.transfer,
+    ``LogRank.Signal.Lifted.remainder_le,
+    ``LogRank.Signal.lift_law,
+    ``LogRank.Signal.normalize_likelihood,
+    ``LogRank.Signal.scaled_loss,
+    ``LogRank.Signal.Restrained.rigidity,
+    ``LogRank.Signal.quiet]),
+  (``LogRank.Signal.Fits.observed, [
+    ``LogRank.Signal.Fits.protocol,
+    ``LogRank.MenuObservation.encode,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Signal.observed_gap, [
+    ``LogRank.Signal.fits_of_colors,
+    ``LogRank.computes_cover_height,
+    ``LogRank.MenuObservation.gap,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Signal.minimal_menu, [
+    ``LogRank.Signal.Fits.menu,
+    ``LogRank.Signal.Fits.protocol,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Signal.budget_menu, [
+    ``LogRank.Signal.fits_of_menus,
+    ``LogRank.computes_cover_height,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Signal.claim_iff_budget, [
+    ``LogRank.Signal.Fits.protocol,
+    ``LogRank.Signal.fits_of_computes,
+    ``LogRank.Signal.Restrained.rigidity])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

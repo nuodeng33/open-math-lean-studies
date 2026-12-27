@@ -616,6 +616,31 @@ A deterministic tree of depth $d$ [pays at most](Lean/LogRank/EntropyTree.lean) 
 
 [Signal.claim_iff_charge](Lean/LogRank/ChargeCriterion.lean) proves that a uniform polylogarithmic charge bound for both color indicators and all positive product priors is equivalent to the original conjecture. The decomposition may change with the priors and with the color. Its existence at this cost has not been established for arbitrary low-rank tables.
 
+## Rank, residual error and a single-table bound
+
+Let $R,s$ be the centered residual and its mean square from the entropy test. If every alternative pair satisfies the reverse weak inequality at coefficient $H$ and $s>0$, [Signal.Restrained.proxy_bound](Lean/LogRank/EntropyRank.lean) gives, for every real matrix $Z$,
+$$
+ (H\mathbb E_{PQ} ZR)^2 \le s^2\operatorname{rank}(Z)\mathbb E_{PQ} Z^2.
+$$
+The [rank](Lean/LogRank/ResidualRank.lean) of $R$ is at most $r$ even for the opposite bit, since centering kills the constant matrix. Taking $Z=R$ gives $H^2\le r s$. The proof uses [two opposite perturbations](Lean/LogRank/EntropyPair.lean) with an arbitrarily small positive slack and a [weighted orthogonal projector](Lean/LogRank/RootProjection.lean). It never assumes attainment at the limiting charge.
+
+If $A$ has charge at most $c\le H$, write $Z=1[f=b]-A$. The same witness [forces](Lean/LogRank/ChargeRigidity.lean)
+$$
+ \operatorname{rank}(Z)\mathbb E_{PQ} Z^2 \ge (H-c)^2 .
+$$
+The residual entries are unrestricted real numbers. The squared error cannot in general be replaced by the fraction of changed entries.
+
+For one nonempty finite table $f$, let $B(f)$ be the [least integer](Lean/LogRank/ApproximationBudget.lean) $L$ with the following property. For each color and every full-support independent prior $P Q$ on **this table**, some $A$ has charge at most $L$ under that prior and the corresponding $Z$ has $\operatorname{rank}(Z)\mathbb E_{PQ} Z^2\le L^2$. Both the expansion and its residual may change with the color and the prior. Write $h=H(r)$. Then
+$$
+ B(f)\le D(f)\le T(r,B(f)),\qquad
+ T(r,L)=h\big(512(h+2)(L+1)+4+h\big)+4 .
+$$
+[Signal.Fits.protocol](Lean/LogRank/AllPriorsProtocol.lean) proves the upper bound. The assumption imposes no condition on other tables. To handle arbitrary local input maps, mix each pushed-forward prior equally with the uniform law. On pulling back a density, its mass can increase by a factor of two. Its mass times its divergence after renormalization can also increase by at most two, by the [perspective identity](Lean/LogRank/ScaledEntropy.lean). The resulting [charge and error estimates](Lean/LogRank/ChargeTransfer.lean) both lose at most four. The loss occurs once, since even repeated restrictions are maps to the original inputs. The proof excludes calibrated errors on those restrictions, chooses a direction at each step and recurses to an exact protocol.
+
+**Chapter 7.** [ChargeMenus](Lean/LogRank/ChargeMenus.lean) and [ApproximationBudget](Lean/LogRank/ApproximationBudget.lean) connect this same $B(f)$ to the finite-menu width of the monograph. For each color a fixed list of $2^{T(r,B(f))}$ legal rectangles has zero menu error. Conversely zero error for both colors with $2^d$ strategies gives $B(f)\le(d+1)(h+1)$. The proof-dependency audit includes `StructureCompetition.W_le_iff_closed_nbhd_cover` for both comparisons. Under the hypotheses of [MenuObservation](Lean/LogRank/MenuStable.lean) with displacement $\delta$, the first bound gives observed width at most $2\delta$. Failure of the latter budget bound gives a color with observed width at least $1-2\delta$ and gap from the adaptive optimum at least $1-4\delta$. The protocol bound and the equivalence with polynomial growth of $B$ have separate proofs independent of the menu theorem.
+
+The unresolved step is a uniform polylogarithmic upper bound for $B(f)$, or a family violating every such bound.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.

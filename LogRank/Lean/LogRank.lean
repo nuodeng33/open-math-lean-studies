@@ -39,3 +39,4 @@ public import LogRank.SignalCriterion
 public import LogRank.EntropyCriterion
 public import LogRank.ReverseCriterion
 public import LogRank.ChargeCriterion
+public import LogRank.ApproximationBudget
