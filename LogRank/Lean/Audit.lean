@@ -149,6 +149,12 @@ open Lean
 #print axioms LogRank.Paired.claim_iff_list
 #print axioms LogRank.Paired.joint_interval
 #print axioms LogRank.Paired.forced_zero
+#print axioms LogRank.Positive.Cost.separable
+#print axioms LogRank.Positive.Wins.extract
+#print axioms LogRank.Positive.Wins.drop
+#print axioms LogRank.Positive.claim_iff_scores
+#print axioms LogRank.Positive.signed_drop
+#print axioms LogRank.Positive.claim_iff_signed
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -711,7 +717,34 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Paired.product_from_residual]),
   (``LogRank.Paired.forced_zero, [
     ``LogRank.Paired.no_column,
-    ``LogRank.Paired.cut_vanishes])]
+    ``LogRank.Paired.cut_vanishes]),
+  (``LogRank.Positive.Cost.separable, [
+    ``LogRank.Positive.positive_selection]),
+  (``LogRank.Positive.Wins.extract, [
+    ``LogRank.Positive.Cost.extract,
+    ``LogRank.Positive.Cost.power,
+    ``LogRank.Positive.win_score,
+    ``LogRank.Positive.score_total]),
+  (``LogRank.Positive.Wins.drop, [
+    ``LogRank.Positive.Wins.extract,
+    ``LogRank.Greedy.strip_of_edits]),
+  (``LogRank.Positive.claim_iff_scores, [
+    ``LogRank.Positive.PolyScores.claim,
+    ``LogRank.Positive.score_of_cover,
+    ``LogRank.claim_iff_menus,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover,
+    ``LogRank.Positive.Wins.drop]),
+  (``LogRank.Positive.signed_drop, [
+    ``LogRank.Positive.Margin.wins,
+    ``LogRank.Positive.matching_margin,
+    ``LogRank.Positive.piece_cost,
+    ``LogRank.Positive.Wins.drop]),
+  (``LogRank.Positive.claim_iff_signed, [
+    ``LogRank.Positive.PolyScores.claim,
+    ``LogRank.Positive.signed_of_computes,
+    ``LogRank.Positive.power_price,
+    ``LogRank.Positive.Margin.wins,
+    ``LogRank.protocol_width])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

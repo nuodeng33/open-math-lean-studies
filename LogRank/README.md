@@ -316,6 +316,21 @@ There are two cautions about these choices.
 * For a [joint obstruction](Lean/LogRank/GeneratorLower.lean) with $h\ge2$ and rank $r\ge2$, the minimum $q$ for the background $L=V$ satisfies $h(h-1)<q<r-h(h-1)-1$. One choice attaining that dimension simultaneously has full quadratic increment and generates the opposite square by its annihilator. This follows by comparing the consecutive bounds to actual expansion at degree $h$.
 * [CoordinateExclusion.lean](Lean/LogRank/CoordinateExclusion.lean) proves that a simultaneous choice cannot contain **any** nonzero actual column. Its opposite cut would vanish on the index of that column. Consequently one cannot in general replace the chosen linear combinations by a subset of the original columns.
 
+## Positive rectangle costs and signed cancellation
+
+[claim_iff_signed](Lean/LogRank/SignedCost.lean) gives a test in terms of the sign table while keeping $r$ equal to the real rank of the original $0/1$ matrix. Suppose
+$$
+ 2F(x,y)-1=\sum_{i=1}^{m} a_i(x)b_i(y),\qquad
+ \sum_i |a_i(x)b_i(y)|\le B
+$$
+for all entries, with $B\ge1$ an integer. Choose $k$ with $4mB\le 2^k$. For $r\ge4$ [signed_drop](Lean/LogRank/SignedCost.lean) gives a strip on one side with relative size at least $2^{-kB(H(r)+1)-6}$ and rank at most $\lceil r/2\rceil$ against **all** the inputs on the other side. The uniform assertion that every table admits such a decomposition with $kB$ bounded by a fixed polynomial in $H(r)$ is equivalent to the conjecture. Each table or restriction may use its own factors. A deterministic protocol gives variation one by subtracting the two nonnegative color factorizations.
+
+A more general [aggregate criterion](Lean/LogRank/ScoreMenus.lean) uses two real scores $G_0,G_1$. A function has [positive rectangle cost](Lean/LogRank/RectangleCost.lean) at most $L$ if for every signed test $w$ whose sum on every rectangle is at most some $D\ge0$, the sum of the function times $w$ on every rectangle is at most $LD$. This definition makes costs subadditive under addition and submultiplicative under pointwise multiplication for nonnegative cost bounds. A nonnegative separable term has cost at most its maximum entry. For each color the cost is bounded by $2^k$. If the sum $Z$ of the correct scores to power $t$ is at least the area, and the sum of incorrect scores to the same power lies in $[0,Z/(2r)]$, the strip bound holds with $kt+6$ in the exponent.
+
+[MomentScore.lean](Lean/LogRank/MomentScore.lean) uses the signed test $1-r\,1_{\text{wrong}}$ for each color. One rectangle of relative area at least $2^{-kt-2}$ has minority fraction at most $1/r$. [MomentDrop.lean](Lean/LogRank/MomentDrop.lean) uses the earlier sparse-edit argument. Counting successful strategies in a Chapter 7 menu supplies one direction of the aggregate equivalence. For the signed version, write $A(x,y)$ for the absolute sum. The correct and incorrect scores are $A+1$ and $A-1$. [PositivePieces.lean](Lean/LogRank/PositivePieces.lean) bounds their costs and [ScoreBoost.lean](Lean/LogRank/ScoreBoost.lean) takes $t=B(H(r)+1)$.
+
+The benefit of allowing cancellation is a concrete intermediate goal. Ordinary rank alone supplies no variation bound of the required size in these arguments.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.

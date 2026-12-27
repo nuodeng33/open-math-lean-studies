@@ -23,3 +23,4 @@ public import LogRank.LocalSlots
 public import LogRank.JointRate
 public import LogRank.DiluteCriterion
 public import LogRank.CoordinateExclusion
+public import LogRank.SignedCost
