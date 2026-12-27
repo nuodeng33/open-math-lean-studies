@@ -14,7 +14,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [short, places, peaks]
+        part: >-
+          ${{ fromJSON(
+            startsWith(github.event.head_commit.message, 'Check short candidates ') && '["short"]' ||
+            startsWith(github.event.head_commit.message, 'Check places candidates ') && '["places"]' ||
+            startsWith(github.event.head_commit.message, 'Check peaks candidates ') && '["peaks"]' ||
+            '["short","places","peaks"]') }}
     concurrency:
       group: check-chapter3-${{ matrix.part }}-${{ github.ref }}
       cancel-in-progress: false

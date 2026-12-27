@@ -25,10 +25,9 @@ def short25 (y : Fin 31 → E) := y 25-7*y 28*y 29/8
 
 theorem nonzero (hy : AlgebraicIndependent ℚ y) :
     m27 y≠0 ∧ full26 y≠0 ∧ short26 y≠0 ∧ short25 y≠0 ∧ y 29≠0 := by
-  have c (i : Fin 31) (n : ℕ) : (n:E)∈others y i := natCast_mem _ _
   have r {i j k : Fin 31} (a : j≠i) (b : k≠i) : 7*y j*y k/8∈others y i :=
-    div_mem (mul_mem (mul_mem (by simpa using c i 7) (belongs a)) (belongs b))
-      (by simpa using c i 8)
+    div_mem (mul_mem (mul_mem (by simp) (belongs a)) (belongs b))
+      (by simp)
   refine ⟨?_,?_,?_,?_,?_⟩
   · intro h
     apply fresh hy 27
@@ -39,8 +38,8 @@ theorem nonzero (hy : AlgebraicIndependent ℚ y) :
     apply fresh hy 26
     rw [show y 26=7*y 28*y 30/8-35*y 30^3/128 by unfold full26 at h;linear_combination h]
     exact sub_mem (r (by decide) (by decide)) (div_mem
-      (mul_mem (by simpa using c 26 35) (pow_mem (belongs (by decide)) _))
-      (by simpa using c 26 128))
+      (mul_mem (by simp) (pow_mem (belongs (by decide)) _))
+      (by simp))
   · intro h
     apply fresh hy 26
     unfold short26 at h
@@ -61,7 +60,7 @@ def except23 (y : Fin 31 → E) (j : Fin 31) : others y 23 :=
 
 theorem kept (y : Fin 31 → E) (j : Fin 31) (h : j≠23) :
     algebraMap (others y 23) E (except23 y j)=y j := by
-  rw [except23,dif_neg h]
+  rw [except23,dite_eq_right h]
   rfl
 
 #print axioms fresh
