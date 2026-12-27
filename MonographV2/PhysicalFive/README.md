@@ -4,7 +4,7 @@ This is the recovered predecessor of the Section 10.7 counting
 argument. Its [endpoint](Lean/StructureCompetition/Physical45/FiveVerifiedFinal.lean)
 concerns the strict fiber over a specified target and the analytic
 continuations of its ten branches. The [plan](Plan.json) identifies the
-1,278 original inputs and 164 additional modules by source hash.
+1,278 original inputs and 178 additional modules by source hash.
 The latter include the [unordered calculation](Lean/StructureCompetition/Physical45/FiveUnorderedGate.lean),
 [transition lemmas](Lean/StructureCompetition/Transition45/ThreeToTen.lean),
 [the square root charts](Lean/PhysicalRadicalSeven.lean), and two proposed
@@ -13,8 +13,13 @@ The [candidate for all eleven counts](Lean/Chapter10RayCounts.lean)
 uses a common direction for the ten branches. Its 1,002-module graph
 shares 963 sources with the preceding work. The [crossing readout](Lean/CrossingReadout.lean)
 and [evaluation program](Lean/GaugeProgram.lean) are separate inputs to
-the 16-region calculation. Strict compilation, the physical interpretation
-and independent replay are checked separately.
+the 16-region calculation. The [ordinary coefficient readout](Lean/Chapter10PrintedBoxes.lean)
+states the joint two-box conclusion. For the four-wall calculation the
+[ordinary reduction](Lean/OrdinaryFirstReduction.lean) separates the
+finite centers from the sixteen ray conditions. The [positions](Lean/SevenPhysicalPositions.lean)
+use the actual roots, contact data and physical readout. These stages do
+not by themselves discharge all the crossing assumptions. Compilation
+and independent kernel replay are separate checks.
 
 The [build driver](five.py) checks the source bytes and the complete
 import graph before running Lean. This source recovery includes no
