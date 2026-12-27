@@ -67,28 +67,7 @@ jobs:
             ${{ runner.temp }}/check-work/Objects/FirstPeakOcticMidDense*
             ${{ runner.temp }}/check-work/Records/FirstPeakOcticMidDense*
           key: dense-4371-high-52161453080-1
-      - name: Check both pencils and every projection in one environment
-        id: conclusion
-        run: |
-          timeout --kill-after=30s 308m python3 -B -u "$PROGRAM" --jobs 1 \
-            --work "$RUNNER_TEMP/check-work" --bin "$LEAN_BIN" \
-            --packages "$PWD/StructureCompetition/Lean/.lake/packages"
-      - uses: actions/upload-artifact@v4
-        if: always() && steps.conclusion.outcome != 'skipped'
-        with:
-          name: poles-diagnostics-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/check-work/Report
-          retention-days: 7
-          if-no-files-found: warn
-      - uses: actions/cache/save@v4
-        if: success()
-        with:
-          path: |
-            ${{ runner.temp }}/check-work/Objects
-            ${{ runner.temp }}/check-work/Records
-          key: complete-pencils-4371-${{ github.run_id }}-${{ github.run_attempt }}
-      - uses: actions/cache/save@v4
-        if: failure() && steps.conclusion.outcome == 'failure'
+      - uses: actions/cache/restore@v4
         with:
           path: |
             ${{ runner.temp }}/check-work/Objects/FirstPeakFifth*
@@ -113,4 +92,24 @@ jobs:
             ${{ runner.temp }}/check-work/Records/FirstPeakThinOriginal*
             ${{ runner.temp }}/check-work/Objects/FirstPeakThinWindow*
             ${{ runner.temp }}/check-work/Records/FirstPeakThinWindow*
-          key: pencil-progress-4371-${{ github.run_id }}-${{ github.run_attempt }}
+          key: pencil-progress-4371-52168234116-1
+      - name: Check both pencils and every projection in one environment
+        id: conclusion
+        run: |
+          timeout --kill-after=30s 308m python3 -B -u "$PROGRAM" --jobs 1 \
+            --work "$RUNNER_TEMP/check-work" --bin "$LEAN_BIN" \
+            --packages "$PWD/StructureCompetition/Lean/.lake/packages"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.conclusion.outcome != 'skipped'
+        with:
+          name: poles-diagnostics-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/check-work/Report
+          retention-days: 7
+          if-no-files-found: warn
+      - uses: actions/cache/save@v4
+        if: success()
+        with:
+          path: |
+            ${{ runner.temp }}/check-work/Objects
+            ${{ runner.temp }}/check-work/Records
+          key: complete-pencils-4371-${{ github.run_id }}-${{ github.run_attempt }}
