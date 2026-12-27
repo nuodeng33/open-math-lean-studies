@@ -87,8 +87,15 @@ The [two-direction degree theorem](Lean/PencilTwist/Conclude.lean) proves that t
 | [The two octic axes](Lean/SecondPoleLinkPeakEightAxes.lean) | The odd-inertia argument excludes two special axis values. The [ten-label lemma](Lean/SecondPoleLinkPeakTenOdd.lean) is stated for the second valuation. |
 | [From the leading point to the equations](Lean/SecondPoleLinkPeakDirectionLink.lean) | Reading the original leading point gives eleven equations. The [classification](Lean/SecondPoleLinkPeakDirectionClassify.lean) separates the possible cases of the direction system. |
 | [Integer multipliers on the P chart](Lean/FirstPeakOcticRankHPTable11.lean) | The kernel checks the sorted lists of integer multipliers indexed by the five exponents. Further steps must combine these lists with the chart equations. |
+| [A shift on the tenth chart](Lean/FirstPeakTenthShift.lean) | The divided row and its differential constrain the shift at an odd place. The [Q identities](Lean/FirstPeakOcticRankHQCheckF2.lean) include two integer polynomial expansions. |
 | [From lower to upper bounds](Lean/SecondPoleLinkPeakUpperExit.lean) | The lower estimates imply the upper and critical conditions used in the classification. |
 | [An obstruction in characteristic 31](Lean/SecondPoleLinkPeakDirection193.lean) | System [193](Lean/NW193T/Final.lean) excludes the indicated axis. A live solution of the eleven direction equations must have a pole in one of the first seven coordinates. |
+| [The terminal equations](Lean/FirstPoleTiedTerminalClosed.lean) | The last group of equations has no compatible point. On the [upright chart](Lean/FirstPoleTiedUpright.lean), the unit ideal controls the normalized cases. |
+| [Four normalizations of the tied point](Lean/FirstPoleTiedFinalReduction.lean) | After the six unit-ideal hypotheses, the four cases for the remaining corner are excluded. The hypotheses appear explicitly in the Lean statement. |
+| [Leading labels and their scale](Lean/FirstPeakLayerApply.lean) | The exact label identities yield the stated scale and rule out the specified pole configuration. |
+| [First mass modulo two](Lean/FirstPeakMass31.lean) | For every enumeration, the parity of the first mass is the parity of the number of retained odd places. |
+| [The direction of a leading point](Lean/SecondPoleLinkPeakDirectionNoLeading.lean) | A leading point would give a [place](Lean/SecondPoleLinkPeakDirectionLeadingPlace.lean) contradicted by the boundary tests and the axis condition. These hypotheses are explicit here. |
+| [The deeper octic region](Lean/SecondPoleLinkPeakEightRegions.lean) | The residue coordinates satisfy equations on the deeper face. The [tenth chart](Lean/SecondPoleLinkPeakTenQuotient.lean) also retains the quotient relation. |
 | [Guarded rational specialization](Lean/FirstSpecialize.lean) | A solution over an odd-degree extension of the independent label field can be specialized to an odd-degree number field without losing any of the finite list of nonzero guards. At an auxiliary prime the reduction argument must still justify integrality or choose a scale. |
 | [The place over 31](Lean/BReflection/OddAdicPlace31.lean) | The chosen place has odd ramification and odd inertia. The nonsquares 3, 6 and −231 remain nonsquares in its residue field. [Normalization](Lean/BReflection/AdicRootExtension.lean) and [return to the original residue field](Lean/BReflection/WeightedOriginalResidue.lean) distinguish scaling extensions from the field used by the obstruction. |
 | [System 19](Lean/FirstUpper019.lean) | The first five original packed rows of the tied chart in characteristic 31 are equivalent to triangular equations. When xD is nonzero they determine u, s, r and c. The two other cases retain the equations at D = 0 and x = 0. The [input verifier](replay.py) decodes all eleven rows and compares all 1,305 terms to the archive. The [completed compact proof](../Compact019Receipts/README.md) derives 1 from the same generators. |
@@ -128,23 +135,23 @@ Each local result keeps its chart hypotheses explicit. The exact finite-field id
 
 ## Records and reproduction
 
-An additional 126 source files in this closure come from [Finite](../Finite). Their exact object and source hashes are checked in both packages.
+An additional 148 source files in this closure come from [Finite](../Finite). Their exact object and source hashes are checked in both packages.
 
-The [manifest](Evidence/manifest.json) names 6,979 endpoints and links 2,647 project modules to their import graphs, source hashes and object hashes. The [declaration audits](Evidence/Audits) check 388,924 module entries across 2,547 modules from this chapter and its finite systems and 28 shared evaluators from [Shift](../Shift). Dependencies on axioms are confined to `propext`, `Classical.choice` and `Quot.sound`.
+The [manifest](Evidence/manifest.json) names 7,808 endpoints and links 2,808 project modules to their import graphs, source hashes and object hashes. The [declaration audits](Evidence/Audits) check 401,051 module entries across 2,708 modules from this chapter and its finite systems and 28 shared evaluators from [Shift](../Shift). Dependencies on axioms are confined to `propext`, `Classical.choice` and `Quot.sound`.
 
 The [first reflection log](Evidence/Audits/FirstDVRPlain.txt) includes 101 entries for fourteen automatically generated row equations. Different importing modules can generate the same name. Each occurrence must match a separate axiom printout. Such repeated names are ineligible as named endpoints.
 
-The [independent replay transcripts](Evidence/Kernels) cover 2,286 modules. Earlier records cover 175 modules with [prior transcripts](Evidence/Prior), 28 checked Shift modules, 86 earlier project modules and 72 shared library modules. The receipts identify exact sources and objects. The optional clean rebuild checks the entire closure independently.
+The [independent replay transcripts](Evidence/Kernels) cover 2,447 modules. Earlier records cover 175 modules with [prior transcripts](Evidence/Prior), 28 checked Shift modules, 86 earlier project modules and 72 shared library modules. The receipts identify exact sources and objects. The optional clean rebuild checks the entire closure independently.
 
-The 126 modules linked from [Finite](../Finite) retain their checked sources and objects. Their audit and replay transcripts are included here to document the full dependency chain. These cases contribute no additional completed systems.
+The 148 modules linked from [Finite](../Finite) retain their checked sources and objects. Their audit and replay transcripts are included here to document the full dependency chain. These cases contribute no additional completed systems.
 
 The [earlier numerator replay](Evidence/Kernels/Imports_SixthActualNumeratorSource.txt) checks the same object as the later graph. Both records are validated. The totals count its module once.
 
-1,057 internal modules use [dependency-ordered kernel replay](Evidence/GraphReplay.lean). The initial environment at trust zero imports only external dependencies. Each named object is matched by path, checked for single-file serialization, and replayed through Lean.Kernel.Environment.replay before any of its dependents. The driver rejects a target hidden in an external dependency.
+1,187 internal modules use [dependency-ordered kernel replay](Evidence/GraphReplay.lean). The initial environment at trust zero imports only external dependencies. Each named object is matched by path, checked for single-file serialization, and replayed through Lean.Kernel.Environment.replay before any of its dependents. The driver rejects a target hidden in an external dependency.
 
 629 modules use the [sequential driver](Evidence/ExactReplayGroup.lean). For each named object it verifies the resolved path and calls LeanChecker.replayFromImports. A group is accepted only when all two to four checks pass and their ordered transcript matches.
 
-299 modules use [the single-module driver](Evidence/ExactReplay.lean). It checks the resolved object path before invoking LeanChecker.replayFromImports. The remaining 301 replays use the leanchecker executable with its verbose flag.
+308 modules use [the single-module driver](Evidence/ExactReplay.lean). It checks the resolved object path before invoking LeanChecker.replayFromImports. The remaining 323 replays use the leanchecker executable with its verbose flag.
 
 Run these commands from the repository root with Python 3.10 or later. The first two require only the standard library.
 

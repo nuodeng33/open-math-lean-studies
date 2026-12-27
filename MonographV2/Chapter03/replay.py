@@ -496,6 +496,8 @@ POLE_REPORTS = {
             "SecondPoleLinkJetPairCore": {
                 "MultiplicationBudget.BReflection.Semilinear.SecondPole.modelLow.eq_1": 3,
                 "MultiplicationBudget.BReflection.Semilinear.SecondPole.modelY.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.finiteHighTriple.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.finiteLowT.eq_1": 3,
             },
             "SecondPoleLinkShiftCuts": {
                 "MultiplicationBudget.BReflection.Semilinear.SecondPole.modelLow.eq_1": 3,
@@ -639,6 +641,9 @@ POLE_REPORTS = {
                 "MultiplicationBudget.BRowBridge.secV.eq_1": 3,
                 "MultiplicationBudget.BRowBridge.vOf.eq_1": 3,
                 "MultiplicationBudget.BRowBridge.wOf.eq_1": 3,
+            },
+            "FirstPeakSixScale": {
+                "MultiplicationBudget.StagesB.dst₁.eq_1": 0,
             },
         }),
     "PeakGrowthAuditdac78f3959ad": (
@@ -904,6 +909,61 @@ POLE_REPORTS = {
             },
             "BRowReadInputs": {
                 "MultiplicationBudget.BRowBridge.secW.eq_1": 3,
+            },
+        }),
+    "PeakLayerApplyAuditebe0a4af6df5": (
+        "732359b09238ac046e9c02f01e8a06d62672be76fe61d2c12d781267e9c3a075", {
+            "FirstPeakLayerApply": {
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.restrictResidue.congr_simp": 3,
+                "MultiplicationBudget.StagesB.dst₁.eq_1": 0,
+            },
+        }),
+    "SecondPoleAudit7795961ee0123d": (
+        "20648b3b0aa5c276565f617de9f051ef9ffa7dcaf6f29d23ce956e04751391a9", {
+            "SecondPoleLinkPeakEightSampling": {
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.Sector.raw4.eq_1": 3,
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.Sector.raw7.eq_1": 3,
+            },
+            "SecondPoleLinkPeakEightSystem": {
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.Sector.raw4.eq_1": 3,
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.Sector.raw7.eq_1": 3,
+            },
+            "SecondPoleLinkPeakFinalOriginal": {
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.shiftColumn.eq_1": 3,
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.shiftCross.eq_1": 3,
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.shiftNext.eq_1": 3,
+            },
+            "SecondPoleLinkShiftTCoeff": {
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.shiftNext.eq_1": 3,
+            },
+            "SecondPoleLinkPeakScaledRows": {
+                "MultiplicationBudget.BRowBridge.finiteHighTriple.eq_1": 3,
+            },
+            "SecondPoleLinkShiftHighRead": {
+                "MultiplicationBudget.BRowBridge.finiteLowT.eq_1": 3,
+            },
+        }),
+    "SecondPoleAudit1727c8883de782": (
+        "adb4e87f52838cbb64b9d9f01aefa2d03f5c029b5b4cae86568ec965c59cbe77", {
+            "SecondPoleLinkShiftSeven": {
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.shiftColumn.eq_1": 3,
+                "MultiplicationBudget.BReflection.Semilinear.SecondPole.shiftCross.eq_1": 3,
+            },
+        }),
+    "PeakTenthShiftAuditdccb64494313": (
+        "111eb2c5702e22c01bfe85e8bd47a713295b333f849c97d301812e6650241433", {
+            "FirstPeakPoleLayerLabels": {
+                "MultiplicationBudget.BRowBridge.lOf.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.pOf.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.secD.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.secQuot.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.secR.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.secV.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.vOf.eq_1": 3,
+                "MultiplicationBudget.BRowBridge.wOf.eq_1": 3,
+            },
+            "FirstPeakOcticMiddleAdic": {
+                "MultiplicationBudget.StagesB.dst₁.eq_1": 0,
             },
         }),
 }
