@@ -1,15 +1,14 @@
 import Lean
-import Hist56.Shape
-import Hist56.OpenPath25
 import Hist56.Gap
-import Hist56.Canonical
+import Hist56.Dominance
+import Hist56.Main56
 
 open Lean
 set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   for m in env.header.moduleNames, data in env.header.moduleData do
-    if #[`Hist56.Pricing, `Hist56.ThreeSquares, `Hist56.Planes, `Hist56.Seventh, `Hist56.Restored, `Hist56.WordExclusions, `Hist56.FiniteFlags, `Hist56.Cuts, `Hist56.RegisterPrefix, `Hist56.BasisData, `Hist56.CanonicalSlots, `Hist56.Shape, `Hist56.OpennessBase, `Hist56.OpenPath25, `Hist56.Words0, `Hist56.Words1, `Hist56.Words2, `Hist56.Words3, `Hist56.Words4, `Hist56.Words5, `Hist56.GateTail, `Hist56.Constraints0, `Hist56.Constraints1, `Hist56.Constraints2, `Hist56.Reverse0, `Hist56.Reverse1, `Hist56.Reverse2, `Hist56.Reverse3, `Hist56.Reverse4, `Hist56.Reverse5, `Hist56.JointLines, `Hist56.Threshold, `Hist56.Uniform, `Hist56.PhysicalRows, `Hist56.PhysicalCover, `Hist56.PhysicalChain, `Hist56.Exterior, `Hist56.Gap, `Hist56.Starts00, `Hist56.Starts06, `Hist56.Starts12, `Hist56.GuidedBundle018_0, `Hist56.SieveRow019, `Hist56.SieveRow020, `Hist56.GuidedBundle021_0, `Hist56.SieveRow032, `Hist56.SieveRow033, `Hist56.SieveRow034, `Hist56.GuidedBundle035_0, `Hist56.Guided150, `Hist56.GuidedBundle037_0, `Hist56.SieveRow018, `Hist56.GuidedBundle021_1, `Hist56.SieveRow035, `Hist56.SieveRow037, `Hist56.SieveRow021, `Hist56.Partial36A, `Hist56.Partial36B, `Hist56.SieveRow036, `Hist56.FinalSieve, `Hist56.PhysicalFlags, `Hist56.Declared, `Hist56.Exact, `Hist56.Canonical].contains m then
+    if #[`Hist56.Pricing, `Hist56.ThreeSquares, `Hist56.Planes, `Hist56.Seventh, `Hist56.Restored, `Hist56.WordExclusions, `Hist56.FiniteFlags, `Hist56.Cuts, `Hist56.RegisterPrefix, `Hist56.BasisData, `Hist56.CanonicalSlots, `Hist56.Shape, `Hist56.OpennessBase, `Hist56.OpenPath25, `Hist56.Words0, `Hist56.Words1, `Hist56.Words2, `Hist56.Words3, `Hist56.Words4, `Hist56.Words5, `Hist56.GateTail, `Hist56.Constraints0, `Hist56.Constraints1, `Hist56.Constraints2, `Hist56.Reverse0, `Hist56.Reverse1, `Hist56.Reverse2, `Hist56.Reverse3, `Hist56.Reverse4, `Hist56.Reverse5, `Hist56.JointLines, `Hist56.Threshold, `Hist56.Uniform, `Hist56.PhysicalRows, `Hist56.PhysicalCover, `Hist56.PhysicalChain, `Hist56.Exterior, `Hist56.Gap, `Hist56.Starts00, `Hist56.Starts06, `Hist56.Starts12, `Hist56.GuidedBundle018_0, `Hist56.SieveRow019, `Hist56.SieveRow020, `Hist56.GuidedBundle021_0, `Hist56.SieveRow032, `Hist56.SieveRow033, `Hist56.SieveRow034, `Hist56.GuidedBundle035_0, `Hist56.Guided150, `Hist56.GuidedBundle037_0, `Hist56.SieveRow018, `Hist56.GuidedBundle021_1, `Hist56.SieveRow035, `Hist56.SieveRow037, `Hist56.SieveRow021, `Hist56.Partial36A, `Hist56.Partial36B, `Hist56.SieveRow036, `Hist56.FinalSieve, `Hist56.PhysicalFlags, `Hist56.Declared, `Hist56.Exact, `Hist56.Canonical, `Hist56.OpenPath17, `Hist56.OpenPath18, `Hist56.OpenPath22, `Hist56.OpenPath23, `Hist56.OpenPath24, `Hist56.OpenPath28, `Hist56.OpenPath29, `Hist56.OpenPath30, `Hist56.OpenPath31, `Hist56.OpenPath35, `Hist56.OpenPath36, `Hist56.OpenPath37, `Hist56.OpenPath38, `Hist56.OpenPath39, `Hist56.OpenPath40, `Hist56.OpenPath41, `Hist56.OpenPath42, `Hist56.OpenPath43, `Hist56.OpenPath44, `Hist56.OpenPath46, `Hist56.OpenTilt32, `Hist56.OpenTilt45, `Hist56.OpenTilt47, `Hist56.OpenTilt48, `Hist56.OpenTilt49, `Hist56.OpenTilt52, `Hist56.OpenTilt53, `Hist56.OpenTilt54, `Hist56.OpenTilt55, `Hist56.OpenTilt56, `Hist56.OpenTilt57, `Hist56.OpenTable, `Hist56.OtherImages, `Hist56.Dominance, `Hist56.Main56].contains m then
       let mut proofs : Nat := 0
       let mut total : Nat := 0
       for name in data.constNames do
@@ -292,3 +291,136 @@ run_cmd do
 #print axioms MF25.ChapterSix.PhysicalWord.density_iff_32_guarded_charts
 #print axioms MF25.ChapterSix.PhysicalWord.canonical_target_iff
 #print axioms MF25.ChapterSix.PhysicalWord.density_iff_original_canonical_charts
+#print axioms MF25.ChapterSix.OpenRanks.Path17.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Path17.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Path17.true_coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Path17.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Path18.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Path18.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Path18.true_coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Path18.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Path22.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Path22.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Path22.true_coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Path22.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Path23.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Path23.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Path23.certified_open
+#print axioms MF25.ChapterSix.OpenRanks.Path23.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Path24.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Path24.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Path24.certified_open
+#print axioms MF25.ChapterSix.OpenRanks.Path24.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Path28.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Path28.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Path28.certified_open
+#print axioms MF25.ChapterSix.OpenRanks.Path28.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Path29.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Path29.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Path29.certified_open
+#print axioms MF25.ChapterSix.OpenRanks.Path29.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Path30.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Path30.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Path30.certified_open
+#print axioms MF25.ChapterSix.OpenRanks.Path30.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Path31.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Path31.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Path31.certified_open
+#print axioms MF25.ChapterSix.OpenRanks.Path31.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Path35.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Path35.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Path35.certified_open
+#print axioms MF25.ChapterSix.OpenRanks.Path35.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Path36.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Path36.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Path36.certified_open
+#print axioms MF25.ChapterSix.OpenRanks.Path36.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Path37.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Path37.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Path37.certified_open
+#print axioms MF25.ChapterSix.OpenRanks.Path37.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Path38.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Path38.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Path38.certified_open
+#print axioms MF25.ChapterSix.OpenRanks.Path38.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Path39.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Path39.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Path39.certified_open
+#print axioms MF25.ChapterSix.OpenRanks.Path39.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Path40.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Path40.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Path40.certified_open
+#print axioms MF25.ChapterSix.OpenRanks.Path40.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Path41.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Path41.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Path41.certified_open
+#print axioms MF25.ChapterSix.OpenRanks.Path41.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Path42.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Path42.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Path42.certified_open
+#print axioms MF25.ChapterSix.OpenRanks.Path42.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Path43.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Path43.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Path43.certified_open
+#print axioms MF25.ChapterSix.OpenRanks.Path43.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Path44.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Path44.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Path44.certified_open
+#print axioms MF25.ChapterSix.OpenRanks.Path44.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Path46.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Path46.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Path46.certified_open
+#print axioms MF25.ChapterSix.OpenRanks.Path46.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt32.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt32.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Tilt32.certified_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt32.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt45.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt45.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Tilt45.certified_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt45.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt47.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt47.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Tilt47.certified_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt47.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt48.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt48.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Tilt48.certified_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt48.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt49.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt49.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Tilt49.certified_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt49.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt52.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt52.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Tilt52.certified_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt52.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt53.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt53.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Tilt53.certified_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt53.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt54.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt54.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Tilt54.certified_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt54.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt55.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt55.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Tilt55.certified_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt55.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt56.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt56.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Tilt56.certified_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt56.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt57.coefficients_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt57.valid_near
+#print axioms MF25.ChapterSix.OpenRanks.Tilt57.certified_open
+#print axioms MF25.ChapterSix.OpenRanks.Tilt57.guarded_physical_open
+#print axioms MF25.ChapterSix.OpenRanks.horizontal_exact_history_open
+#print axioms MF25.ChapterSix.OpenRanks.tilted_exact_history_open
+#print axioms MF25.ChapterSix.PhysicalWord.all_strict_open
+#print axioms MF25.ChapterSix.EightFlags.all_other_images_thin
+#print axioms MF25.ChapterSix.EightFlags.full_dimension_necessary
+#print axioms MF25.ChapterSix.EightFlags.full_dimensional_iff
+#print axioms MF25.ChapterSix.EightFlags.dominant_histories_at_56
+#print axioms MF25.ChapterSix.EightFlags.exact_price
+#print axioms MF25.ChapterSix.EightFlags.general_target_coverage

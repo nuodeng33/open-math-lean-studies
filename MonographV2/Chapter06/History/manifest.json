@@ -224,6 +224,24 @@
         "Hist56.Canonical"
       ]
     },
+    "Hist56.Dominance": {
+      "direct": [
+        "Hist56.OtherImages",
+        "Hist56.OpenTable"
+      ],
+      "driver": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70",
+      "ingredients": [
+        "Dominant32"
+      ],
+      "kernel": "ba34bbd27d6e134a420e236c249126310a99c9a39882c5b346677c1cc81e0759",
+      "object": "189cd2b450eea3457b740956e59b920da41dc25b1902963cac7a5d85ddc5adaf",
+      "replayed": "189cd2b450eea3457b740956e59b920da41dc25b1902963cac7a5d85ddc5adaf",
+      "source": "fad1570f2d0b824b7211edf35c366582631dd7e525131fa737eeaafa97a58d16",
+      "strict": "7e68221232771d1b368fba1ddb0ed2f27585a52837acd398373abf6f87925877",
+      "targets": [
+        "Hist56.Dominance"
+      ]
+    },
     "Hist56.Exact": {
       "direct": [
         "Hist56.Declared",
@@ -623,6 +641,158 @@
         "Hist56.Starts06"
       ]
     },
+    "Hist56.Main56": {
+      "direct": [
+        "Hist56.Canonical",
+        "Hist56.PhysicalFlags",
+        "Hist56.OpenTable"
+      ],
+      "driver": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70",
+      "ingredients": [
+        "CanonicalBoundary"
+      ],
+      "kernel": "5409454caaf87a5167239972b638090c6045635ad5ad89170eeccc93b7478ae8",
+      "object": "34088dec7446c93001b8acbd8fd026cff4699ef335e01b53048359cf736e9abd",
+      "replayed": "34088dec7446c93001b8acbd8fd026cff4699ef335e01b53048359cf736e9abd",
+      "source": "45f7bccb6ae286971a90cf261e0ce426b46dca0aed43d1db6ece769bb15b1d0c",
+      "strict": "1e3cfbf3085621c4b525ebfdd6ada91786cb2938f415d488bccd5e06ab6f5b11",
+      "targets": [
+        "Hist56.Main56"
+      ]
+    },
+    "Hist56.OpenPath17": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankPath17",
+        "MatricesPath17",
+        "GuardPath17",
+        "FullPath17",
+        "EndPath17"
+      ],
+      "kernel": "22bd352d451806809f2b27691b63afda9a4012eaf9545b85aef87111d5036f09",
+      "object": "db84e8aa49e63beb99d5d0ec92dc220ae97b6e9b53ff3ca4232b9e86777d6734",
+      "replayed": "db84e8aa49e63beb99d5d0ec92dc220ae97b6e9b53ff3ca4232b9e86777d6734",
+      "source": "bdf2468f7137b0012969cf17c40c09d79be59fd7ec5dcdcf6ed6205716ab1a8a",
+      "strict": "27d287362fedb214be699ec622491a70fd931d1d68852f78d3bf9bc451a8b87e",
+      "targets": [
+        "Hist56.OpenPath17",
+        "Hist56.OpenPath18",
+        "Hist56.OpenPath22",
+        "Hist56.OpenPath23",
+        "Hist56.OpenPath24"
+      ]
+    },
+    "Hist56.OpenPath18": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankPath18",
+        "MatricesPath18",
+        "GuardPath18",
+        "FullPath18",
+        "EndPath18"
+      ],
+      "kernel": "22bd352d451806809f2b27691b63afda9a4012eaf9545b85aef87111d5036f09",
+      "object": "e4a951df7b012aeba448c1f39b2b608508ca3f238d2b25f654f532f47bbbef28",
+      "replayed": "e4a951df7b012aeba448c1f39b2b608508ca3f238d2b25f654f532f47bbbef28",
+      "source": "2a25a827e2e825cebdb7f191b6be01c6dca459b344f4e8cd78774ff99fc10d94",
+      "strict": "8d7fc016b0288916d965906196e9f8a821da56e9f8e1136d03996481ffbaedd3",
+      "targets": [
+        "Hist56.OpenPath17",
+        "Hist56.OpenPath18",
+        "Hist56.OpenPath22",
+        "Hist56.OpenPath23",
+        "Hist56.OpenPath24"
+      ]
+    },
+    "Hist56.OpenPath22": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankPath22",
+        "MatricesPath22",
+        "GuardPath22",
+        "FullPath22",
+        "EndPath22"
+      ],
+      "kernel": "22bd352d451806809f2b27691b63afda9a4012eaf9545b85aef87111d5036f09",
+      "object": "87e6702cafa6c15806b0697677d7a359ad4e2498e0b3738d086937ef71a6d5d0",
+      "replayed": "87e6702cafa6c15806b0697677d7a359ad4e2498e0b3738d086937ef71a6d5d0",
+      "source": "0339c56737729259cde999696a7c498ab144726bea147c99cdef39adc41ce949",
+      "strict": "70a0254b77c0b8c4b89de427e9e3854653403c0d6396a1c3ec74f0002f260fe5",
+      "targets": [
+        "Hist56.OpenPath17",
+        "Hist56.OpenPath18",
+        "Hist56.OpenPath22",
+        "Hist56.OpenPath23",
+        "Hist56.OpenPath24"
+      ]
+    },
+    "Hist56.OpenPath23": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankPath23",
+        "GuardPath23",
+        "CertPath23",
+        "EndPath23"
+      ],
+      "kernel": "22bd352d451806809f2b27691b63afda9a4012eaf9545b85aef87111d5036f09",
+      "object": "5b21e241f4f8f639086b68299b07df8899be1286d488435865d48a03f8eddf26",
+      "replayed": "5b21e241f4f8f639086b68299b07df8899be1286d488435865d48a03f8eddf26",
+      "source": "0c870198040650bb373d171cd2be6d862e1a0e235b96d1ef497f7515cf9dd4cd",
+      "strict": "bdc90534b00db80fa016744298bdee88ee4c55ff58a2fba6bd1b912937a4416d",
+      "targets": [
+        "Hist56.OpenPath17",
+        "Hist56.OpenPath18",
+        "Hist56.OpenPath22",
+        "Hist56.OpenPath23",
+        "Hist56.OpenPath24"
+      ]
+    },
+    "Hist56.OpenPath24": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankPath24",
+        "GuardPath24",
+        "CertPath24",
+        "EndPath24"
+      ],
+      "kernel": "22bd352d451806809f2b27691b63afda9a4012eaf9545b85aef87111d5036f09",
+      "object": "fdd3c9db710c2473e2ef18f9f3fcc38143deee0ce604c9b89b6d72a6a211b94c",
+      "replayed": "fdd3c9db710c2473e2ef18f9f3fcc38143deee0ce604c9b89b6d72a6a211b94c",
+      "source": "566343275ae2988cadf107fa968b95f1a6495fa4c64dea5536e5a0f77b1d6d1e",
+      "strict": "8354fc3de22006facfb9795fb669d5abda3b804b488ff0dcbe3ce884d02239f9",
+      "targets": [
+        "Hist56.OpenPath17",
+        "Hist56.OpenPath18",
+        "Hist56.OpenPath22",
+        "Hist56.OpenPath23",
+        "Hist56.OpenPath24"
+      ]
+    },
     "Hist56.OpenPath25": {
       "direct": [
         "RankBridge",
@@ -658,6 +828,662 @@
         "Hist56.Reverse1"
       ]
     },
+    "Hist56.OpenPath28": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankPath28",
+        "GuardPath28",
+        "CertPath28",
+        "EndPath28"
+      ],
+      "kernel": "727f510133a88ffed230c189e8547df10b7dff06541c8102e2054b2658d303c2",
+      "object": "3a9a9656d475da4c9b88a32523092e4c8f12dd4e20157bb77caf8295053b1b00",
+      "replayed": "3a9a9656d475da4c9b88a32523092e4c8f12dd4e20157bb77caf8295053b1b00",
+      "source": "31222e7d7d1cbc19155fafadd90fa49eb7736999574cb1919d1aa111891ba899",
+      "strict": "520bf17f7acbddc13a52c5bf636151674d0a1f03b3ed6963e263ba6696a75cac",
+      "targets": [
+        "Hist56.OpenPath28",
+        "Hist56.OpenPath29"
+      ]
+    },
+    "Hist56.OpenPath29": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankPath29",
+        "GuardPath29",
+        "CertPath29",
+        "EndPath29"
+      ],
+      "kernel": "727f510133a88ffed230c189e8547df10b7dff06541c8102e2054b2658d303c2",
+      "object": "6beb1b8949deb07028aed1fadc7a4490e9f84cba8b08777848ce92ef462cb03d",
+      "replayed": "6beb1b8949deb07028aed1fadc7a4490e9f84cba8b08777848ce92ef462cb03d",
+      "source": "1e599f728945c096f32d0b0c8f7df2cb3ff4abde3e64e9103146abf995355643",
+      "strict": "7c583cbcf7c9d2a700f684528aff89307835ce721f8c7610adf64dc7adf0ee19",
+      "targets": [
+        "Hist56.OpenPath28",
+        "Hist56.OpenPath29"
+      ]
+    },
+    "Hist56.OpenPath30": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankPath30",
+        "GuardPath30",
+        "CertPath30",
+        "EndPath30"
+      ],
+      "kernel": "4d9749d889de17a09b8ba8efa6c354617c8cb1cfc2da79d08b96e765e5032ed3",
+      "object": "6d469012e7ff261f0fbec66d392114805530cc271df21c1f0200883b69e04569",
+      "replayed": "6d469012e7ff261f0fbec66d392114805530cc271df21c1f0200883b69e04569",
+      "source": "657eef5fa000d0e5d40a629381e93c249189680e286120579b92df9f4c7c3f74",
+      "strict": "b730bff16d104da3fbd3e3daccef9c5ae0a5545d3f726f8a46b77e07ac82d7c6",
+      "targets": [
+        "Hist56.OpenPath30",
+        "Hist56.OpenPath31"
+      ]
+    },
+    "Hist56.OpenPath31": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankPath31",
+        "GuardPath31",
+        "CertPath31",
+        "EndPath31"
+      ],
+      "kernel": "4d9749d889de17a09b8ba8efa6c354617c8cb1cfc2da79d08b96e765e5032ed3",
+      "object": "538e75dfb7eea13a3c3de299a41b1e0a8600e9f75c9e2e88ff5bef20d65a44e4",
+      "replayed": "538e75dfb7eea13a3c3de299a41b1e0a8600e9f75c9e2e88ff5bef20d65a44e4",
+      "source": "5d7ce5a2798798547beee7df39196de3f02047ffa6c31decb87eb144507d5244",
+      "strict": "d57dd55a36a3487e025f3abaffd304bae34e88e391077bf21c1d7e7724d3cca2",
+      "targets": [
+        "Hist56.OpenPath30",
+        "Hist56.OpenPath31"
+      ]
+    },
+    "Hist56.OpenPath35": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankPath35",
+        "GuardPath35",
+        "CertPath35",
+        "EndPath35"
+      ],
+      "kernel": "5b0de4c409c7c9bdaaaa20211733168ee746d2eb8c39f7c6cf082b585dc9d22f",
+      "object": "6bb9aef091d8942baee7ff1ef4a2656d88ba4c6597cd577093171791543fd4d4",
+      "replayed": "6bb9aef091d8942baee7ff1ef4a2656d88ba4c6597cd577093171791543fd4d4",
+      "source": "13c9cb6d9e5b5c2feb0d82bb4e16e4cd8252c988dea653cd82e597f1d0ac71ae",
+      "strict": "d232d0a7b008b7776eba3210cef52f7fdda2a5f4f0c178cd1ead58e8e6770a04",
+      "targets": [
+        "Hist56.OpenPath35",
+        "Hist56.OpenPath36"
+      ]
+    },
+    "Hist56.OpenPath36": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankPath36",
+        "GuardPath36",
+        "CertPath36",
+        "EndPath36"
+      ],
+      "kernel": "5b0de4c409c7c9bdaaaa20211733168ee746d2eb8c39f7c6cf082b585dc9d22f",
+      "object": "81d9b1dedb54a1030e965acda21fddab7881c14517918997a91b5be1150f08f4",
+      "replayed": "81d9b1dedb54a1030e965acda21fddab7881c14517918997a91b5be1150f08f4",
+      "source": "dbb42108c41f0140d3321c5e3ff672bb3ff7bd95801d6be09679d46150b24fb9",
+      "strict": "35947af0a56cd6792fcdf3dd53fe4160e0e4ea51739bc9bef59b98d894eee80e",
+      "targets": [
+        "Hist56.OpenPath35",
+        "Hist56.OpenPath36"
+      ]
+    },
+    "Hist56.OpenPath37": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankPath37",
+        "GuardPath37",
+        "CertPath37",
+        "EndPath37"
+      ],
+      "kernel": "e38a88cc84d332c6140435657f86aaf617d1c91aad585f10dfe6069e7900d6ad",
+      "object": "59dc10991807b76fd442c3714178b2e025f67fb3520e718d2b5870d9bf71fe71",
+      "replayed": "59dc10991807b76fd442c3714178b2e025f67fb3520e718d2b5870d9bf71fe71",
+      "source": "2ec38ed2b7de7394446f18ff2b855a4eabd4e13ecf0ae722565e0d7a35e32c48",
+      "strict": "3fd4575cc435cefe607450b02526c22e708712f995bb39ad10c0a6c7fe20cf58",
+      "targets": [
+        "Hist56.OpenPath37",
+        "Hist56.OpenPath38"
+      ]
+    },
+    "Hist56.OpenPath38": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankPath38",
+        "GuardPath38",
+        "CertPath38",
+        "EndPath38"
+      ],
+      "kernel": "e38a88cc84d332c6140435657f86aaf617d1c91aad585f10dfe6069e7900d6ad",
+      "object": "43f4dc1f268a01a9bd6a8387295f3c06da5b4dbeefce1c5facfbb1cc0c5bbf67",
+      "replayed": "43f4dc1f268a01a9bd6a8387295f3c06da5b4dbeefce1c5facfbb1cc0c5bbf67",
+      "source": "699477d207319d1584848787abcbcb6c7197340a513b07b67c6bac63438ad394",
+      "strict": "e7a6f3bcb0704c775ae24f34ccb8fa3c8754d6982bf3f5b82cd17541b6d31147",
+      "targets": [
+        "Hist56.OpenPath37",
+        "Hist56.OpenPath38"
+      ]
+    },
+    "Hist56.OpenPath39": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankPath39",
+        "GuardPath39",
+        "CertPath39",
+        "EndPath39"
+      ],
+      "kernel": "7ad380ff187e89c897bdb3a2ec5597972800acd7b1bdef3df98d955253e233b1",
+      "object": "1db0900b8ec5875cc0f50d8bdeaef5005c04117bf95ede583b1bfdf8474995f8",
+      "replayed": "1db0900b8ec5875cc0f50d8bdeaef5005c04117bf95ede583b1bfdf8474995f8",
+      "source": "2c2a912f070d4ea637562c2c62e074624f13acfd83a78acd521f3aa4e8d2671a",
+      "strict": "90bf54aedc9c489eaec872eb3eefcd6eeb4bec7bfd3f9312478ca9b609a0b51e",
+      "targets": [
+        "Hist56.OpenPath39",
+        "Hist56.OpenPath40"
+      ]
+    },
+    "Hist56.OpenPath40": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankPath40",
+        "GuardPath40",
+        "CertPath40",
+        "EndPath40"
+      ],
+      "kernel": "7ad380ff187e89c897bdb3a2ec5597972800acd7b1bdef3df98d955253e233b1",
+      "object": "a0064725d2025a42c814593b6bebedca0d4d833d69e432d095ea46c479930eed",
+      "replayed": "a0064725d2025a42c814593b6bebedca0d4d833d69e432d095ea46c479930eed",
+      "source": "a9aac797aed271d870034315821a7a6695c6ae5fc8c7bf869cd54967349a0324",
+      "strict": "c21ad0409433a55ffa61603adfed550a484b49e5001846ce72139bfa47fa5a5a",
+      "targets": [
+        "Hist56.OpenPath39",
+        "Hist56.OpenPath40"
+      ]
+    },
+    "Hist56.OpenPath41": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankPath41",
+        "GuardPath41",
+        "CertPath41",
+        "EndPath41"
+      ],
+      "kernel": "fcf7664cbdf220d384ef699a7c496e16ac5f47c64884f5ca0a6579fc72c4ad97",
+      "object": "c9c8a8be2d1c8a910c2b68dfe19f4c01e83e1a83cb96e2d1ccf7d887017b0291",
+      "replayed": "c9c8a8be2d1c8a910c2b68dfe19f4c01e83e1a83cb96e2d1ccf7d887017b0291",
+      "source": "1f9e87a143527a16d5b07cc30b38ac442ff30bf4e772b7f5f4acd0fcd6799243",
+      "strict": "93049704fdab2339ed2c3882c7f873f5b7f7ab857d486ab33072df112dc04ba4",
+      "targets": [
+        "Hist56.OpenPath41",
+        "Hist56.OpenPath42"
+      ]
+    },
+    "Hist56.OpenPath42": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankPath42",
+        "GuardPath42",
+        "CertPath42",
+        "EndPath42"
+      ],
+      "kernel": "fcf7664cbdf220d384ef699a7c496e16ac5f47c64884f5ca0a6579fc72c4ad97",
+      "object": "12f2393adedc4ce356206047e79ca80db92dfaf65cd63ea537bbb3abc53aeb33",
+      "replayed": "12f2393adedc4ce356206047e79ca80db92dfaf65cd63ea537bbb3abc53aeb33",
+      "source": "79ab1efd8c1d398e9415f76e583b30bb157508f10498bd8e6ac2bd1b940c1477",
+      "strict": "effea1f83ffccdb03464d788ea33508b7f28ceb2ef4905f64c2180de607af3ae",
+      "targets": [
+        "Hist56.OpenPath41",
+        "Hist56.OpenPath42"
+      ]
+    },
+    "Hist56.OpenPath43": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankPath43",
+        "GuardPath43",
+        "CertPath43",
+        "EndPath43"
+      ],
+      "kernel": "cab6ae7575858164f10f711292f855afcd971c828b899f55a3a62190fa8e2f35",
+      "object": "55362a302b1d84e53125106561080256c22833814ab9c2f133cedfe25b63e67c",
+      "replayed": "55362a302b1d84e53125106561080256c22833814ab9c2f133cedfe25b63e67c",
+      "source": "2542a6c75ea83df3f378bfbab008a7aa10ed367f56423f771e4bf165f9492386",
+      "strict": "6476f3e1deb35ccc076120135460218a9b333737841a7ba38d702e8f54a04d29",
+      "targets": [
+        "Hist56.OpenPath43",
+        "Hist56.OpenPath44"
+      ]
+    },
+    "Hist56.OpenPath44": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankPath44",
+        "GuardPath44",
+        "CertPath44",
+        "EndPath44"
+      ],
+      "kernel": "cab6ae7575858164f10f711292f855afcd971c828b899f55a3a62190fa8e2f35",
+      "object": "d8fe455bbb96c19d93075862fe0e67466f8a17147d770bf8598de493df7d9958",
+      "replayed": "d8fe455bbb96c19d93075862fe0e67466f8a17147d770bf8598de493df7d9958",
+      "source": "e6719bade735af3bcd93436f0f8d68e353b0214d45b1272380d0215778f58bda",
+      "strict": "ac021ed5882d52bedaa8d209d5d90211d19298421881b781b60fd602376e5631",
+      "targets": [
+        "Hist56.OpenPath43",
+        "Hist56.OpenPath44"
+      ]
+    },
+    "Hist56.OpenPath46": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankPath46",
+        "GuardPath46",
+        "CertPath46",
+        "EndPath46"
+      ],
+      "kernel": "c1ba058b5030dba46527c9a0221f6dff8d907516ca6d3fb5afbb773701b6e40c",
+      "object": "17f740e95717343a4da84a7629e5a83049a6b6cfd7564066776de9d4d6be6721",
+      "replayed": "17f740e95717343a4da84a7629e5a83049a6b6cfd7564066776de9d4d6be6721",
+      "source": "8018484583e610f48abf82c25d9b9fb60dbd6dce249b84a76cc186e9d27dcc4b",
+      "strict": "bdcf4597d5792d4eb7a4491ae54785aef61ca8626e94cf304d8c81cc12d78440",
+      "targets": [
+        "Hist56.OpenPath46",
+        "Hist56.OpenTilt32"
+      ]
+    },
+    "Hist56.OpenTable": {
+      "direct": [
+        "HorizontalCylinder",
+        "TiltedClosure",
+        "Hist56.OpenPath17",
+        "Hist56.OpenPath18",
+        "Hist56.OpenPath22",
+        "Hist56.OpenPath23",
+        "Hist56.OpenPath24",
+        "Hist56.OpenPath25",
+        "Hist56.OpenPath28",
+        "Hist56.OpenPath29",
+        "Hist56.OpenPath30",
+        "Hist56.OpenPath31",
+        "Hist56.OpenPath35",
+        "Hist56.OpenPath36",
+        "Hist56.OpenPath37",
+        "Hist56.OpenPath38",
+        "Hist56.OpenPath39",
+        "Hist56.OpenPath40",
+        "Hist56.OpenPath41",
+        "Hist56.OpenPath42",
+        "Hist56.OpenPath43",
+        "Hist56.OpenPath44",
+        "Hist56.OpenPath46",
+        "Hist56.OpenTilt32",
+        "Hist56.OpenTilt45",
+        "Hist56.OpenTilt47",
+        "Hist56.OpenTilt48",
+        "Hist56.OpenTilt49",
+        "Hist56.OpenTilt52",
+        "Hist56.OpenTilt53",
+        "Hist56.OpenTilt54",
+        "Hist56.OpenTilt55",
+        "Hist56.OpenTilt56",
+        "Hist56.OpenTilt57",
+        "Hist56.Restored",
+        "Hist56.Words0",
+        "Hist56.Words1",
+        "Hist56.Words2",
+        "Hist56.Words3",
+        "Hist56.Words4",
+        "Hist56.Words5"
+      ],
+      "driver": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70",
+      "ingredients": [
+        "Sec5All32",
+        "AllStrictWords"
+      ],
+      "kernel": "79220eaba9da0e621302d7d2ede62292175d3dd35c005121965d202ce197837e",
+      "object": "e3a441cce5467c6d66b187c2ea9ba3aa3917c76202ac753b8f4c7b8fdc875ec7",
+      "replayed": "e3a441cce5467c6d66b187c2ea9ba3aa3917c76202ac753b8f4c7b8fdc875ec7",
+      "source": "0e1b964216dc31c82f745f745db083ca26b16228a3724909c42c5887ae692f0a",
+      "strict": "079c031467aaf29d88e1054fb2f781f998f1b868f68ee91a97ad0831403a9c05",
+      "targets": [
+        "Hist56.OpenTable"
+      ]
+    },
+    "Hist56.OpenTilt32": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankTilt32",
+        "GuardTilt32",
+        "CertTilt32",
+        "EndTilt32"
+      ],
+      "kernel": "c1ba058b5030dba46527c9a0221f6dff8d907516ca6d3fb5afbb773701b6e40c",
+      "object": "5c82d5a76dd99dc230a280e3402dcbde120fc2ab259b3472094178955405e1f7",
+      "replayed": "5c82d5a76dd99dc230a280e3402dcbde120fc2ab259b3472094178955405e1f7",
+      "source": "e2b64755002c29b1616390f86460e3ca91bd32bb97b47974a2357e87697291f3",
+      "strict": "55abf09fc25c888b2b340c1dfc1aa97ffe01508a15353f2be3c1977e6af0d6c4",
+      "targets": [
+        "Hist56.OpenPath46",
+        "Hist56.OpenTilt32"
+      ]
+    },
+    "Hist56.OpenTilt45": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankTilt45",
+        "GuardTilt45",
+        "CertTilt45",
+        "EndTilt45"
+      ],
+      "kernel": "fa6235011444ddd0d355de9e43518361dbf7993eada5f64b362e52f020acd820",
+      "object": "652b2e7765d5d5881837821689fc98ced476d7be3e777ccc2441200364bdc2a0",
+      "replayed": "652b2e7765d5d5881837821689fc98ced476d7be3e777ccc2441200364bdc2a0",
+      "source": "3e0074649270d09e56d5ed4fdea0db48a09f8f245a1fc9ebedc445dd9c6c1504",
+      "strict": "a514d1a0ed076b3431e29711aec72912b904985756604b9e656cdcf8d5957dab",
+      "targets": [
+        "Hist56.OpenTilt45",
+        "Hist56.OpenTilt47"
+      ]
+    },
+    "Hist56.OpenTilt47": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankTilt47",
+        "GuardTilt47",
+        "CertTilt47",
+        "EndTilt47"
+      ],
+      "kernel": "fa6235011444ddd0d355de9e43518361dbf7993eada5f64b362e52f020acd820",
+      "object": "c8d75283df34cfe24ee833eccce42a2c62e80de44a602562976e8349f85991a2",
+      "replayed": "c8d75283df34cfe24ee833eccce42a2c62e80de44a602562976e8349f85991a2",
+      "source": "ca16c1234723021512b36cb03f19ae0634a044cd46a0521b8ca4faec6b135cb5",
+      "strict": "e3b37d37e821d58d826f6bd45c42bc7e12064f0afe87966beef04333288db298",
+      "targets": [
+        "Hist56.OpenTilt45",
+        "Hist56.OpenTilt47"
+      ]
+    },
+    "Hist56.OpenTilt48": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankTilt48",
+        "GuardTilt48",
+        "CertTilt48",
+        "EndTilt48"
+      ],
+      "kernel": "013f7242d706e652ed9188a6805d3818bfb5e7a1147b2a0a5a33bd7e2282f01b",
+      "object": "672bf640798a669094a33c7105323525ad0000efa20919b42f6d2f4fc8fc746e",
+      "replayed": "672bf640798a669094a33c7105323525ad0000efa20919b42f6d2f4fc8fc746e",
+      "source": "1208ef7b2a0b21c04b64128b9c7bd79a2a831483bb9edca05729d897b16bcffa",
+      "strict": "f4cb049ec570cc7bffea699283ab5beea53758599ba67d866f41db9ef26b0673",
+      "targets": [
+        "Hist56.OpenTilt48",
+        "Hist56.OpenTilt49"
+      ]
+    },
+    "Hist56.OpenTilt49": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankTilt49",
+        "GuardTilt49",
+        "CertTilt49",
+        "EndTilt49"
+      ],
+      "kernel": "013f7242d706e652ed9188a6805d3818bfb5e7a1147b2a0a5a33bd7e2282f01b",
+      "object": "268d6b919abea4dac0aa215fb46a901f844893ea7f88cad16b39c9e8bc78777e",
+      "replayed": "268d6b919abea4dac0aa215fb46a901f844893ea7f88cad16b39c9e8bc78777e",
+      "source": "a9bb96704965ecdcef698a0b99e76753566bd458d5764bab2770519021a8baf8",
+      "strict": "794875bdf086834f022f0ca9e9e2736dd25b2798f3fbd6eb9e1d22c953ed69c9",
+      "targets": [
+        "Hist56.OpenTilt48",
+        "Hist56.OpenTilt49"
+      ]
+    },
+    "Hist56.OpenTilt52": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankTilt52",
+        "GuardTilt52",
+        "CertTilt52",
+        "EndTilt52"
+      ],
+      "kernel": "3fefde591b1809ba9ab52411b801e6b3188af799ed4df3ec445645b6d22b2dc4",
+      "object": "d00e5874b73f36f8561fb86a38fd27822b9ed9c1484860500fdcc955e97609ee",
+      "replayed": "d00e5874b73f36f8561fb86a38fd27822b9ed9c1484860500fdcc955e97609ee",
+      "source": "9f9a52eab9954f5378f0d7fca8ac068b1628240cafc1f9a8e205a9ace9d60d6f",
+      "strict": "8ff1ba10ccc24e55a96e2c7378062f834d6db43615f900e37404fca0772a2734",
+      "targets": [
+        "Hist56.OpenTilt52",
+        "Hist56.OpenTilt53"
+      ]
+    },
+    "Hist56.OpenTilt53": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankTilt53",
+        "GuardTilt53",
+        "CertTilt53",
+        "EndTilt53"
+      ],
+      "kernel": "3fefde591b1809ba9ab52411b801e6b3188af799ed4df3ec445645b6d22b2dc4",
+      "object": "f5af4ad9aaabf980218f3dbd4ca42c0bbeb940517f7dffc4444f6fccb2a22ae7",
+      "replayed": "f5af4ad9aaabf980218f3dbd4ca42c0bbeb940517f7dffc4444f6fccb2a22ae7",
+      "source": "711f20266a960527429b27c345aadef7f8c39f41252d946543677f76ca26b5a9",
+      "strict": "120126b535a5cb96a9e1112708161e483c8c0c53b6d66b28200a2e7775d13883",
+      "targets": [
+        "Hist56.OpenTilt52",
+        "Hist56.OpenTilt53"
+      ]
+    },
+    "Hist56.OpenTilt54": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankTilt54",
+        "GuardTilt54",
+        "CertTilt54",
+        "EndTilt54"
+      ],
+      "kernel": "bd69be857453d9ee8bcafd197c5292c986f01f21d6940cdbf8040c44d871a764",
+      "object": "256c416e9d2efd00256b10c8784e24864e27ee73c4625ba93e75d1edd0654194",
+      "replayed": "256c416e9d2efd00256b10c8784e24864e27ee73c4625ba93e75d1edd0654194",
+      "source": "bda5bd85f38446e77223cf78a9d1e6897d06eb6ea3463c653dc32acf20006967",
+      "strict": "feb80dae5e6a14becf6f9af66287c7e3727f7604545d17f7f5ea868f8508b3e8",
+      "targets": [
+        "Hist56.OpenTilt54",
+        "Hist56.OpenTilt55"
+      ]
+    },
+    "Hist56.OpenTilt55": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankTilt55",
+        "GuardTilt55",
+        "CertTilt55",
+        "EndTilt55"
+      ],
+      "kernel": "bd69be857453d9ee8bcafd197c5292c986f01f21d6940cdbf8040c44d871a764",
+      "object": "e45dd71c10e805948ae7ac0d69d886fdf0512695ab89d9f2b84a60db5b2e46c7",
+      "replayed": "e45dd71c10e805948ae7ac0d69d886fdf0512695ab89d9f2b84a60db5b2e46c7",
+      "source": "021047e529dd8f9a601bad5c69f4c382f5e96cd3e03fd2448ccc753de723c4c3",
+      "strict": "bdbc1148e54a02793ccc3ecf9ed623bbdeac1188fc3444b5ada3fac3dd11cac4",
+      "targets": [
+        "Hist56.OpenTilt54",
+        "Hist56.OpenTilt55"
+      ]
+    },
+    "Hist56.OpenTilt56": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankTilt56",
+        "GuardTilt56",
+        "CertTilt56",
+        "EndTilt56"
+      ],
+      "kernel": "c5edba8ca178300c40cb8d08abf7db37965d5da2daee6bdec1ae20cb07d18154",
+      "object": "c7142a68732b1310624997246fb2ccd68a3e0181c932fd47f5c826a43d457704",
+      "replayed": "c7142a68732b1310624997246fb2ccd68a3e0181c932fd47f5c826a43d457704",
+      "source": "65a32adf0a7a7a4285c510ee66f1792f36b21b79c64c3f661273ce65447da4d0",
+      "strict": "8d41306008aa89e6dd4e13638dea9f99367869fd54204173d6d242018b7261be",
+      "targets": [
+        "Hist56.OpenTilt56",
+        "Hist56.OpenTilt57"
+      ]
+    },
+    "Hist56.OpenTilt57": {
+      "direct": [
+        "RankBridge",
+        "Hist56.OpennessBase",
+        "Hist56.RegisterPrefix"
+      ],
+      "driver": "8265c8f945773e397f131fb853531340625a6fa8fcc75d06821da30863fb8e8a",
+      "ingredients": [
+        "RankTilt57",
+        "GuardTilt57",
+        "CertTilt57",
+        "EndTilt57"
+      ],
+      "kernel": "c5edba8ca178300c40cb8d08abf7db37965d5da2daee6bdec1ae20cb07d18154",
+      "object": "7ef63c924dda832ded4b86b0274fcd9acb17ab10b25937b21bb6f57533465296",
+      "replayed": "7ef63c924dda832ded4b86b0274fcd9acb17ab10b25937b21bb6f57533465296",
+      "source": "eb1b20a9439903f46a509eed1b59894ab09df159174b7e4f206d1059f339a210",
+      "strict": "56c7d4baeaf85020b7386c9ffdf51f77c28a5095847669ffc9bf72f2830f04df",
+      "targets": [
+        "Hist56.OpenTilt56",
+        "Hist56.OpenTilt57"
+      ]
+    },
     "Hist56.OpennessBase": {
       "direct": [
         "Mathlib.Algebra.Group.ForwardDiff",
@@ -690,6 +1516,24 @@
         "Hist56.Constraints2",
         "Hist56.Reverse0",
         "Hist56.Reverse1"
+      ]
+    },
+    "Hist56.OtherImages": {
+      "direct": [
+        "Hist56.PhysicalFlags",
+        "Hist56.Shape"
+      ],
+      "driver": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70",
+      "ingredients": [
+        "OtherImages56"
+      ],
+      "kernel": "8956519bf45c4cf6ea94ac5d7fa9af5fb3bef144117fc1790323e9d29cdb0211",
+      "object": "21be4234feb122aff000ed5f011b8b76f19ca216a4a28f03255227a4b9943fc9",
+      "replayed": "21be4234feb122aff000ed5f011b8b76f19ca216a4a28f03255227a4b9943fc9",
+      "source": "31a2292b03ea68acacf6e1cfcaeec3b1ceacbfb4ed0748bc7dbea7b7a90ea22b",
+      "strict": "0a45ff182f0a1f6502a77a0d5490cedd452eaa890788ec7b1ae96dc6066f8072",
+      "targets": [
+        "Hist56.OtherImages"
       ]
     },
     "Hist56.Partial36A": {
@@ -1919,6 +2763,10 @@
       67,
       52
     ],
+    "Hist56.Dominance": [
+      3,
+      2
+    ],
     "Hist56.Exact": [
       3,
       3
@@ -1971,13 +2819,149 @@
       118,
       82
     ],
+    "Hist56.Main56": [
+      2,
+      2
+    ],
+    "Hist56.OpenPath17": [
+      235,
+      204
+    ],
+    "Hist56.OpenPath18": [
+      235,
+      204
+    ],
+    "Hist56.OpenPath22": [
+      235,
+      204
+    ],
+    "Hist56.OpenPath23": [
+      179,
+      147
+    ],
+    "Hist56.OpenPath24": [
+      239,
+      205
+    ],
     "Hist56.OpenPath25": [
       243,
       209
     ],
+    "Hist56.OpenPath28": [
+      243,
+      209
+    ],
+    "Hist56.OpenPath29": [
+      243,
+      209
+    ],
+    "Hist56.OpenPath30": [
+      243,
+      209
+    ],
+    "Hist56.OpenPath31": [
+      243,
+      209
+    ],
+    "Hist56.OpenPath35": [
+      243,
+      209
+    ],
+    "Hist56.OpenPath36": [
+      239,
+      205
+    ],
+    "Hist56.OpenPath37": [
+      239,
+      205
+    ],
+    "Hist56.OpenPath38": [
+      243,
+      209
+    ],
+    "Hist56.OpenPath39": [
+      243,
+      209
+    ],
+    "Hist56.OpenPath40": [
+      243,
+      209
+    ],
+    "Hist56.OpenPath41": [
+      243,
+      209
+    ],
+    "Hist56.OpenPath42": [
+      243,
+      209
+    ],
+    "Hist56.OpenPath43": [
+      243,
+      209
+    ],
+    "Hist56.OpenPath44": [
+      243,
+      209
+    ],
+    "Hist56.OpenPath46": [
+      239,
+      205
+    ],
+    "Hist56.OpenTable": [
+      23,
+      14
+    ],
+    "Hist56.OpenTilt32": [
+      195,
+      173
+    ],
+    "Hist56.OpenTilt45": [
+      193,
+      171
+    ],
+    "Hist56.OpenTilt47": [
+      195,
+      173
+    ],
+    "Hist56.OpenTilt48": [
+      195,
+      173
+    ],
+    "Hist56.OpenTilt49": [
+      195,
+      173
+    ],
+    "Hist56.OpenTilt52": [
+      195,
+      173
+    ],
+    "Hist56.OpenTilt53": [
+      195,
+      173
+    ],
+    "Hist56.OpenTilt54": [
+      195,
+      173
+    ],
+    "Hist56.OpenTilt55": [
+      195,
+      173
+    ],
+    "Hist56.OpenTilt56": [
+      195,
+      173
+    ],
+    "Hist56.OpenTilt57": [
+      195,
+      173
+    ],
     "Hist56.OpennessBase": [
       18,
       9
+    ],
+    "Hist56.OtherImages": [
+      3,
+      2
     ],
     "Hist56.Partial36A": [
       1835,
@@ -2145,6 +3129,36 @@
     ]
   },
   "endpoints": {
+    "MF25.ChapterSix.EightFlags.all_other_images_thin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.EightFlags.dominant_histories_at_56": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.EightFlags.exact_price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.EightFlags.full_dimension_necessary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.EightFlags.full_dimensional_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.EightFlags.general_target_coverage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "MF25.ChapterSix.EightFlags.literal_profile": [
       "Classical.choice",
       "Quot.sound",
@@ -2800,6 +3814,106 @@
       "Quot.sound",
       "propext"
     ],
+    "MF25.ChapterSix.OpenRanks.Path17.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path17.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path17.true_coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path17.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path18.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path18.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path18.true_coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path18.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path22.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path22.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path22.true_coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path22.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path23.certified_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path23.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path23.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path23.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path24.certified_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path24.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path24.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path24.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "MF25.ChapterSix.OpenRanks.Path25.certified_open": [
       "Classical.choice",
       "Quot.sound",
@@ -2820,12 +3934,542 @@
       "Quot.sound",
       "propext"
     ],
+    "MF25.ChapterSix.OpenRanks.Path28.certified_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path28.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path28.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path28.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path29.certified_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path29.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path29.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path29.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path30.certified_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path30.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path30.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path30.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path31.certified_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path31.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path31.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path31.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path35.certified_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path35.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path35.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path35.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path36.certified_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path36.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path36.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path36.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path37.certified_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path37.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path37.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path37.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path38.certified_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path38.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path38.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path38.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path39.certified_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path39.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path39.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path39.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path40.certified_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path40.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path40.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path40.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path41.certified_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path41.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path41.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path41.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path42.certified_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path42.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path42.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path42.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path43.certified_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path43.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path43.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path43.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path44.certified_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path44.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path44.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path44.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path46.certified_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path46.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path46.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Path46.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt32.certified_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt32.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt32.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt32.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt45.certified_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt45.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt45.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt45.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt47.certified_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt47.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt47.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt47.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt48.certified_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt48.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt48.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt48.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt49.certified_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt49.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt49.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt49.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt52.certified_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt52.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt52.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt52.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt53.certified_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt53.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt53.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt53.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt54.certified_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt54.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt54.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt54.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt55.certified_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt55.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt55.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt55.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt56.certified_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt56.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt56.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt56.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt57.certified_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt57.coefficients_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt57.guarded_physical_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.Tilt57.valid_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "MF25.ChapterSix.OpenRanks.guard_nhds": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
+    "MF25.ChapterSix.OpenRanks.horizontal_exact_history_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "MF25.ChapterSix.OpenRanks.packed_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.OpenRanks.tilted_exact_history_open": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -2910,6 +4554,11 @@
       "propext"
     ],
     "MF25.ChapterSix.PhysicalWord.all32_actual_to_named": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MF25.ChapterSix.PhysicalWord.all_strict_open": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -3478,9 +5127,9 @@
     "-R",
     "."
   ],
-  "inspection": "cb57117670f54b46a532a4604eefa594838f5cb55c422184f4fa0354123c526b",
+  "inspection": "f9b19c442bd20728c5267e259a76d3f1a96d50f3ca4386968003101d4d73aecb",
   "lean": "6be762c4573d467cf3159beda61a8e74cc269a36",
-  "log": "f78d4b3cc9cff7bb521c0a55de4dad41d58b9e099d0fcaf5a4dd25d57ac50fc1",
+  "log": "d17640528f8e8dbb45e1b27113f45ae7c97df9aade3a85428b2ddbb19ddd4d80",
   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
   "order": [
     "Hist56.Pricing",
@@ -3546,15 +5195,48 @@
     "Hist56.PhysicalFlags",
     "Hist56.Declared",
     "Hist56.Exact",
-    "Hist56.Canonical"
+    "Hist56.Canonical",
+    "Hist56.OpenPath17",
+    "Hist56.OpenPath18",
+    "Hist56.OpenPath22",
+    "Hist56.OpenPath23",
+    "Hist56.OpenPath24",
+    "Hist56.OpenPath28",
+    "Hist56.OpenPath29",
+    "Hist56.OpenPath30",
+    "Hist56.OpenPath31",
+    "Hist56.OpenPath35",
+    "Hist56.OpenPath36",
+    "Hist56.OpenPath37",
+    "Hist56.OpenPath38",
+    "Hist56.OpenPath39",
+    "Hist56.OpenPath40",
+    "Hist56.OpenPath41",
+    "Hist56.OpenPath42",
+    "Hist56.OpenPath43",
+    "Hist56.OpenPath44",
+    "Hist56.OpenPath46",
+    "Hist56.OpenTilt32",
+    "Hist56.OpenTilt45",
+    "Hist56.OpenTilt47",
+    "Hist56.OpenTilt48",
+    "Hist56.OpenTilt49",
+    "Hist56.OpenTilt52",
+    "Hist56.OpenTilt53",
+    "Hist56.OpenTilt54",
+    "Hist56.OpenTilt55",
+    "Hist56.OpenTilt56",
+    "Hist56.OpenTilt57",
+    "Hist56.OpenTable",
+    "Hist56.OtherImages",
+    "Hist56.Dominance",
+    "Hist56.Main56"
   ],
   "original_roots": [
-    "AllFlagFibers",
-    "CanonicalLiteral32",
-    "EndPath25",
+    "CanonicalBoundary",
+    "Dominant32",
     "PhysicalChambers",
-    "PhysicalTails",
-    "ShapeOf32"
+    "PhysicalTails"
   ],
   "pins": {
     "Cli": "34f029c3662d55f9d83b8231c636030769aaa555",
@@ -3568,10 +5250,9 @@
     "proofwidgets": "b73b2425e20b658d63cd5ae2ed30be6348834470"
   },
   "roots": [
-    "Hist56.Shape",
-    "Hist56.OpenPath25",
     "Hist56.Gap",
-    "Hist56.Canonical"
+    "Hist56.Dominance",
+    "Hist56.Main56"
   ],
   "shared": {
     "DoubleChartKernel": "90945ad014f47a1616bf14a48d3305787112277f323e173248f58ab5c9fe5bcc",
@@ -3923,11 +5604,41 @@
     "ActualSourceThreshold": "ca038525b092777e6b56550d632e923b9e1361e6c59ed89b52d3080879729905",
     "AllFlagFibers": "2f8fd2472312d74b2069f3e60c86411526bbd0cf7ede9e1c079011f25067e552",
     "AllSeventhHistories": "e94afde964b668b9054cb0b8621bf034b1dbaa9dbca352d62433892dae0603a9",
+    "AllStrictWords": "78940419bd6d9a9c7412df072f273fcb4cecf5ab9c065c8688516e8d0b3d03b4",
     "BoxExtremum": "3019d8ee604667df28fd672c57eec778952d323ff76ffb921ac3a329687619b2",
+    "CanonicalBoundary": "4668220da90b72767274ffcba5d00bcb3e0e484d8e66c4b63fb16cb57bfbaeff",
     "CanonicalFreeCoordinates": "ba23a1eaa1a5446422197f284ef5baad073f2405a83c151bcafb38121515bf75",
     "CanonicalLiteral32": "1e7ec2988ad7928915adc210f4b43fb64240799131da50af7f5105c0545315d2",
     "CanonicalZeroRows": "76c559d375a8e99b51b56bbd1e4697347e7f0aef301a774a513c218bff290ffc",
+    "CertPath23": "c3701fd0ee76827ed0b417216ee71d58b4268c9922c6462ea6c141afd9e3a327",
+    "CertPath24": "294c8a0e47206f9550445566267d14dd17cdc2639eb0a8ec29f19b8d0ec1de3d",
     "CertPath25": "06d99adbd88840510b0de4584389a939f1d0b7c880562aada22293ea95fe8696",
+    "CertPath28": "42c067f6ee5859cec13cffbbdb7c2d2e0729e9390b6ba4904d791ca089c81d72",
+    "CertPath29": "cec1693f4ef58ced89da146c949ea07b769592ed32d77a344c98a6cde0258517",
+    "CertPath30": "0005b8f827eea5f99d74e11eaeabd6fa0f1069f829640f0c42c9353407019bbb",
+    "CertPath31": "d076f51d7cdb74d3d4a78a35e0754b38b7558ee854ffbf026ffd4d93786ae652",
+    "CertPath35": "3d420fc79bd216be8f3ded51907bceb5a5aafe5f26827cfd1bdc675a4cdb6279",
+    "CertPath36": "91aca5d448efab8df2d37eb361698a0ad8a7fedd32149e36a1bd553d86a5c3aa",
+    "CertPath37": "069095fa5ba0abdd37e5dfd475c0512d463ae329f8241923c2ce61ffdb4fe17e",
+    "CertPath38": "7dff2f118bdc311306aa1549105c0a34c4ab640fe452cb90adb5f22c4c78b3eb",
+    "CertPath39": "f09b0b714a280750750b9be586f2d98025e78ecd84c2fb14e0e2e30d843fb998",
+    "CertPath40": "4152946b21bfd2c9503886cd5a57cac34ad593332c334bf08096fe610401d0d8",
+    "CertPath41": "0ca67e64272e63eeac7e95e04444ce61794d6954dd9a20bb4dc95a7c813ba770",
+    "CertPath42": "76dfb73284b2fc6e557fa4e6b8dd8328971b9c96e1309926f1783754a4381241",
+    "CertPath43": "0ac995766cf8772f4c8ba49c0976058978e2429473afe8942890e115f7fd1d4c",
+    "CertPath44": "1f16af9967d785461940ba803ad06dcc2b673aaa6636c5031fc3bed3fda994e4",
+    "CertPath46": "30f06215a1b0b65c98973bcc29d2dbeb4f3e69e49fc76e7fdf662d79f01add6b",
+    "CertTilt32": "9118a98cc16b097c97514807ce99f619a2c66b96b359d5ac9fe7db0c8e0cbba9",
+    "CertTilt45": "ec5cb43ec92cb83cf0cf88a9154da3c400bdafeefc31ef2008e3d6615274fc35",
+    "CertTilt47": "56a8dce435e46adb9857c37d2f51982a63ce3076b5ff7eca3e4381e5a739fc5d",
+    "CertTilt48": "ad7a1191ba934842c1c7f97467b27ca7b3c3bc0f15a1467d6c51d1127d0e7aac",
+    "CertTilt49": "01fee2495f2a4919b63cb4b5f2d30b1106c671bcd169ae82d643532d1950cd82",
+    "CertTilt52": "2f2ec921f5830763212c1c3f7597eca3dfa3147eaf9d01c8d1338c107ed0e729",
+    "CertTilt53": "35f847cea48171ea43811b7d8d9f292b72247235e68a38cac779dc29cc739430",
+    "CertTilt54": "fbedfa27480087102a618cd8fbc42aa6e753f36ba9545aea4fed9b90c4c4d9a7",
+    "CertTilt55": "6714c674e5065089ad4291fa716de5d91f5844814decf2359ccfbbfc9bcad9f1",
+    "CertTilt56": "d10ff32956e6407ccbc4783764ed5fd3bc3b3bf774643a9210f2b1414d63b5c0",
+    "CertTilt57": "ee653864e2cca96a170599e83a9ffc8b0f3778b9af357b71134fab1a04770187",
     "ClosedSourceComponents": "2f3a777856f52e7b3ae91801f0f1c4eab56acc11784453cba3a1af6fb74b518c",
     "CompetitionEndpoint": "4d9840d8553c57692d3ba96ee6588bf9e8b8e6ab0527b7a65e60c2ecd1cce362",
     "ComponentEnds": "c1ec65d900fe0b1b8cec4f30219c326cb4b0d05d029aab8dd1e3d897d7dd907a",
@@ -3936,11 +5647,43 @@
     "DeclaredCharts": "c0346c466d1eb4e6132d3afbcce471805b357b1b11e90b6658a4f68d3e4b0df6",
     "Deficit": "e849a79273a48eac9473101dce198eae46c74a8eda04adc738e346367924c238",
     "Dilation55": "e48ac21be3ec83b58f8191fe4acce96c8025562ae9f741b648226d63e35458f5",
+    "Dominant32": "9a10a9c95581fc1b0ac59506e1644337c391407db969e89d6348bcc53a2fc9ed",
     "DoubleChartKernel": "3ae9ce599a0bf6cd3a63a5ca4e24bf43d8ab3ca13fa42e81725892d36ffbde17",
     "DoubleEval": "c8cc3c835fc4ceb1d4a7f400c2ceb92b7c8401fdfab66a2cf86679743e59a78f",
     "DoubleRecover": "c20c3acae2f157476844eaed6bdd204f57c3c27668dccea771b44ad5ee4e40f1",
     "EightGatePrograms": "78b3274eca0c6630f98b31eb2dd4721ecfea1be4412dddaed95cc6b03ce7a9a2",
+    "EndPath17": "e20b4f2094055f989846005bcd4234434dcda3b89ba9fe50d40c62c3fd6f72f1",
+    "EndPath18": "0e84f3c3cc190f734b3855e565f4bf97d0fb056c98f95d53d42558644562c3b8",
+    "EndPath22": "06547fa6378a67ef272e1d42df58b44c11d31ab11ab719cacdf0e059d5d270eb",
+    "EndPath23": "c45546d0777ada260a255b36ab13287e813f9bd161b105e9a2cfa39b1865a367",
+    "EndPath24": "1b0841fe6354660d4066878792cf33b648c06598a353ed29bcaf0b52741180fb",
     "EndPath25": "8d140f4091521c671228153abacabdf8cd8cbf18a28d0cbae812f56c0494a09b",
+    "EndPath28": "f0c052aa6fd2bb821e89f2d030f5536d6f7b9eb15b55580b01f4f7a8e4417d8e",
+    "EndPath29": "6b6741f6ccdd3dd32436edbcc25cb3c06910ad04184be26705c51825aac22d2a",
+    "EndPath30": "5537b845b9120bf79622656b7151aa207306ec8f43795b816f042b817fa4c576",
+    "EndPath31": "2988b7bd4fbb2d52b5b19d9f6aa7bf5faf0d82881390d84487397232fbf240b3",
+    "EndPath35": "8a3d699dfc58499ecd665908c6518deceed641f1b06c3f4d2aa5187dc579f7f2",
+    "EndPath36": "03f3615c7607ceb7d22e273c17434dd43579ee000304dd79c28bbfab4dcd9b9a",
+    "EndPath37": "fac0dd76732abf8b2c4c3ba200370681217402045b537fddea68b705c0fdf6e2",
+    "EndPath38": "7c24fc8cde08cb09fc90fff9c941657ecbddc53c03f923765ac07eb18412bd39",
+    "EndPath39": "ff35b87967544d30bf71d266bf2980c59439219ad10ca014a7eca87b41f3585f",
+    "EndPath40": "959778e1da47df679d87643d205f0dee1d273cd8cefd0bc9b719efc11acddce4",
+    "EndPath41": "6283d4489b1422cc6f93a53498023c8237c87af8187650f728e396b7bba80b55",
+    "EndPath42": "5b0905b16476274670c2d84acefbb7d96eb9f22eb73e57115cd786c516d0b26f",
+    "EndPath43": "b7953fae3b31379983858d2288cc4817c79be60bad637e892267a8407138ffe8",
+    "EndPath44": "c2ae4e913fc2d45be6e554f6f82bf93c02236ca4c785a361f42ad1b68da962f6",
+    "EndPath46": "8acb648e8db69a7138758c6e959ffef247636b636f53ce900f459eb7745186ed",
+    "EndTilt32": "7c5818920a88b6ca7b42004d6b47e037391b7fa656a9db0f8e38da71ecc33064",
+    "EndTilt45": "80a0d5e75edf74c49b78c1bb615ed4acf7e7e129e2d01c2a84462cf25026c4d5",
+    "EndTilt47": "8ecbca69862ae086b63c398380e9c25a41e344df26336c8a9d07855e889095b1",
+    "EndTilt48": "c8b59ff81bd715d3c02c29338f042faab960d5bffda4fa4b9dd4c123636a9929",
+    "EndTilt49": "19f7f24f0b26a7f6e860192e9ac03358ce12e7aa8596ea78daa0529e0b6f948c",
+    "EndTilt52": "edad2cf597ea95f0357970c54314647091556a071030b5b692ef8c4edc1ce0d8",
+    "EndTilt53": "c3729ca1a5dfd5d9238b5be7f306b8184e179f340e49f5e904ed99a8fb9c997c",
+    "EndTilt54": "ec14173fb191ab6f73d000ffb88d2e5dec2ee129a8b7053521d43780fca76f30",
+    "EndTilt55": "3b8329c7b489cbe7dc874b08085648c9e87627768b45e201d1843eb07b903312",
+    "EndTilt56": "eef9ee138705f7c04e2f81c1658d1ec65663a636bc4c8e6ab734a1a11d4d2b3b",
+    "EndTilt57": "3dff30ecb1576c6f955e850af9bdc8dc880f344e5291f3e1f88d1ee2d71ceb47",
     "ExactClosures": "5bf860438a97de43aa8449e95c91a97085c12067344cd1cf5a89966c9a956f8b",
     "ExactLiteral32": "098163265e6c7562b2b9721a881ca997f46cb22ead56a90690c00d31a6ef9d6b",
     "Exterior55": "1fd3d99594bfff7a2f2bd679036306e11f8aa2d9214ba4198f5c6c03a86ab594",
@@ -3950,12 +5693,46 @@
     "ForwardDiffOriginal": "c6070a7ecc18994584575238fce9476f5762be5bbaf21fba8918c951cd6e3a96",
     "FourPlaneHistories": "cd5f6269679f2e4df9a672866192f76028322a455f8e2c1b5fabb6a0d87e21dd",
     "FourPlaneMeasure": "b01292c803071637e103315d99691c37273e6366d980622f0b41cb70e8f7f1ae",
+    "FullPath17": "bdfa83e0f4ce53d1792a8bd4113c085a947385f98bbe2f9525051da4b4db6570",
+    "FullPath18": "77c10aee9feac4a209bf4cd988ee1abffdabf64a33ee1185486096cb42f38417",
+    "FullPath22": "4a481dd6217c4078dc14830419636e82f9acafd8f7da9305f3c85cc16fac3ae6",
     "GateTailTools": "c5f42f73bb286ef4ca03cd8e32e14036db83eed22b91fa7fec7e7b731f7e2c09",
     "GateWordPrefix": "92466d7d304cb64f8899834dfa96d3904c753c28239b6866cb6fc67e2a9b78be",
     "GeneralFlags56": "7b50beb7e9374a04db5a3285af12909ddc392a842883584139fd57421d595048",
     "GramCharge": "0342a7051194afc9fc117b13db1fe99d889a6920d016be05101230b53fea24cc",
     "GramTail": "16fd39cfc7aeddea235aea89badbaffa28f9fbd365e09c09b568da92441b3f67",
+    "GuardPath17": "c317c31658caa26392d3dda5c2c4ef14ee02169b7a4d3539c6fc56df54d9b6a6",
+    "GuardPath18": "1123fa8024182a8e0bc99c7cd893aa319f85d1f67ccbaedcec82c062dbbb8cf4",
+    "GuardPath22": "7365a32ce34cb17275f90bb78a713d01e7ef0957dbcf9173e6b3a44f072b4465",
+    "GuardPath23": "7e26446c027acb647485ec91b92a3bbe3415920677465a0ed87d74159813d68e",
+    "GuardPath24": "a34f2da5c639d4f7a62c806f4aee65703b05f20bdc17a974697fe7f98aefecae",
     "GuardPath25": "d46d2f36a99cb10df3252488fd7482f1a7119549c941f25e495614716e1ff810",
+    "GuardPath28": "e09fe2be3c682d2b908ed6ae611f098ea898bc0c61761750549464cb8960ef15",
+    "GuardPath29": "3f59e93116aa7928848940fe4e68fd018be327cddcc18cb8504fc0a7c95be7ec",
+    "GuardPath30": "db18feef92f7af75296ee752e2e8b2fe373e853acdb254e3592ce5eb45ffe096",
+    "GuardPath31": "bddbc8c650331712d5756f1b3b2c910f790a7c56fb784819dee7f7d407b2d478",
+    "GuardPath35": "0a216e1ba5b76907578f7f534c97df9b7a1fa801183634013ca34d4e7abce9a6",
+    "GuardPath36": "8e3823cc3ed3a88320301c0fa65e97e9e7823aa624dae6610e6edfdc8c05c9e5",
+    "GuardPath37": "55b9d164737cde285a058e2dcf32755debb26b3fa528330a1627d3ff077d3278",
+    "GuardPath38": "4d7f78dc922c8cae7ad1e62aea0716dd548d48dfe37e20570fec4e8b5df46921",
+    "GuardPath39": "26a8251cec327a05b0590a9e1b70ad18a0a00d31f800ea006663b37ac0e3c451",
+    "GuardPath40": "2a4b4dfe8c983d5b6b46e5ba0fafe7d9877a2fe9124451a42da0d34047cf9427",
+    "GuardPath41": "8daa97063b2832a29c8273ef9231859cd844b0386861ca235b1d2b652a4613a9",
+    "GuardPath42": "dc5dbdf24d1fd8d9e981ecd49127040eb2698273970aeb7db4c7879d60382b10",
+    "GuardPath43": "f860e80565588cc0a2d91c08803662c65d636ac27bf87c766e1e4d2c3fdf567b",
+    "GuardPath44": "f7010eb294480c54f7ba70018ac810d083d10635f220091c8494e946860cb40e",
+    "GuardPath46": "d30454da065768fc2a9f78027960bf30d101bdacefd88bb5d1e0aecdd8f196d1",
+    "GuardTilt32": "debdbfe9015de6c7e05228e42974dd5a900b9032f276271025c501dc6a805836",
+    "GuardTilt45": "8498ef7b9b5451ef43ceceaa9622a890de9bbabcc06ebc72da9ce75189e80aef",
+    "GuardTilt47": "2ef23bbe30ff96ff99ed525e81e8acea08885ef740529e3f46c3823db2121bd4",
+    "GuardTilt48": "5a0097ce69dc763c042966eecbbeedadbb003b8d6c0473292cc15f8d8123f964",
+    "GuardTilt49": "a60f4e3a3047e03927051c1cf3e981ebe903a1f4a324652bc9e6b6cd57210563",
+    "GuardTilt52": "2268712ba1a4520418c988f8d80c466b8ebce67f7aa3b621aa478f263befd8d3",
+    "GuardTilt53": "049966db52863910ad33ff1a0defc854a647ccae094d9137554a9bb102e0b61b",
+    "GuardTilt54": "125a6a844e7c9dad1a5823a45ea5e302797d115a416d043306549b726bc0fb02",
+    "GuardTilt55": "0bf723f90721587a4d832f7255bb0db2ccb78e8e895c7ea0f8b561a6f1b0ccba",
+    "GuardTilt56": "634162737d0f8352d702e89e1d0c96d3b70d335fe28296f3aabdf5621c8b5e0f",
+    "GuardTilt57": "6a179817e2168086cc50ccb2be80464650adf6f0f0c9abb7c3f20c6f5600b3d6",
     "Guided150": "af1763b506386c9983b6baf2428e93cc882d7656f6a8777610967e33f49084f1",
     "GuidedBundle018_0": "f5fd6ceb0ff68ce11455f6922eac935029e62c287656e515c0e57d69ed0244f0",
     "GuidedBundle021_0": "936d1605dec23b092986d9515b7803eb0d1d2d822cc51e1dd15ed96c34704d78",
@@ -3983,10 +5760,14 @@
     "MainBudget": "61dd1665c1da5e8be84605dc812674c0bddc668be4ed3abbd1b22dca9358ad30",
     "MarkedHistory": "f98d0ad284b66629d227f8fd3f7b2675f318bd9b5d9caed051b192512b3ecb8b",
     "MarkedIncidence": "78e4217a4796b5508e61b1804e0d4372d651c183e408e06446f59f6dd44c805f",
+    "MatricesPath17": "fb113c74c424b8a1462500b1e32fb1e2e17e7fafe64c8efb3476baca7ffc776b",
+    "MatricesPath18": "f1a5eab7a7680ccb909a019345a7e92694aab5104ba779e109546e080896198f",
+    "MatricesPath22": "bbb973a28e7530a697e4b35e13a21f37214bc330e93fad8c1822bef13d8f0b69",
     "MovingLineTolerance": "b51b246ae6e6d318b4849b84a9ca322e831c5f2cde687a55156186ef38308de8",
     "OriginalDensity": "fe8af1aa5ac1b90c46f0488250fa9a8e962fb0170ff2c8eb95df8034b33cf692",
     "OriginalEndpoint": "81d8c45f9162aab2f035d66f0559370f3fbe5577e76d2f358bd9eff5da17d18e",
     "OriginalHistory56": "b3342d80427719364c0331b7b9287555588725d757f414590b86970d6141e135",
+    "OtherImages56": "5ca1b8c05d646d738b7c29750e515845fa6ac5f6a7005560f50ba501908e6f06",
     "PackedBudget": "588e6462f44cc467491953f7e48b7acf9d27d89be83a4eb45ee318e92e8e6174",
     "PackedCert": "e82449d0aa4ddca153604b3cb58238ce86be36b6c58506d5d37da84631e43e85",
     "PackedRank": "168a856c05aecb9955d0ec7e3c4b73aa069ede07dd6188155993969832de26e8",
@@ -4003,7 +5784,38 @@
     "QuarticCompetition": "cca3078bc76f39694c19a936d18f8da7fc75083308e1e92aff2a3c359e4182d4",
     "QuickCut": "c0739b2dfa93b30a4868e1a0ea946ca511e9a775ba39531723c55d4004979486",
     "RankBridge": "bb297ef18a0ec0e2a386ab19ee0f67f604a84052f0a536092cad04a3e55538a6",
+    "RankPath17": "b0fab1aecd93e94fbd8e5c1ab3afc607267ba2f260097da9367caa4c0c5210a2",
+    "RankPath18": "1a7785ea47621f06180c3966695e15cfd06bb0bd36f087fdbf971acda9aceb3c",
+    "RankPath22": "685d953a5c1fd8c111e8ec9f052d8b712e20b937c8155e091acbd201fd3c5429",
+    "RankPath23": "6c7f81cf13637664829a16e127b2ff23cbe33e07595620b5db2f5086f665fd85",
+    "RankPath24": "b6ac00c51e60d0ca4d6c45870c69e12843337c67b51ff8b1f1e3a1bd66e38acb",
     "RankPath25": "7e8f319107e9d570f672d93b65519308378cbd2f03b062a989cea6e894676a47",
+    "RankPath28": "5a4bccc0bbfc009a93d075df222b374389961d1bffb40401a6e509f06777b35b",
+    "RankPath29": "82478faafe6d9fd4931b021831fe8eb39f515c78ff40d24cd1d51a0aefa119f3",
+    "RankPath30": "08effc5e3fb44ba580e1e92a2b44caf390a2173d71a732153725ea095e809cec",
+    "RankPath31": "50bc34a722e25ffdb82be248f9ad7d38f7943042729abb95a1ec9f3da3c91aa7",
+    "RankPath35": "f79f62541ce1014ad04123758985cdd51743dedf2880cec6ea847723652471ad",
+    "RankPath36": "0fa5b553a20197077e15a0e74822a6c0eb03ba4534cfcb664dab7dc1ef743b14",
+    "RankPath37": "c379d3e060013e9eb7854636572be5cc4d9c0eeb9b2692f939100ffab1ae937e",
+    "RankPath38": "2b7e60c9cf9ee5df13ea281f01c1f98e0f1c7df425d1f1a602d379bc10fe8eb5",
+    "RankPath39": "5050a677b7206b1633ec8340466885062b57c9a8d3e17680eca34bbe33593421",
+    "RankPath40": "073f99923b36dc2a35460a5687638f8829c7ad8bf4918d4446d82dbabaa34dbc",
+    "RankPath41": "8a1ba7ee0affcfd27b89c629bd0cd507598e84925cf4f98ce49710e5c4bad544",
+    "RankPath42": "a77901b34a39df6203a12389f2e6214c5f6db3c6ac5b0a9bf8fac33a4faaad40",
+    "RankPath43": "f5abf1751bf0458465532ee8089a6eecc328e0f3848d09b7bf2839bba98b70ef",
+    "RankPath44": "e968c8e05e09599010d1bf789a0570890b6f2cab5abb66577f0d25f82d20896b",
+    "RankPath46": "253706286ed76abe561059e742079eeb0393fdbdc1d9d69d665ae46b928ec73d",
+    "RankTilt32": "888df74c6aad97fce502f8848fb09113cc7b71db95a0c38341b8cf9f7416f120",
+    "RankTilt45": "be953beca9035e478950b3133279e0673d58b1c015212f1c1f2d21b21e8759b2",
+    "RankTilt47": "2ed3a37430aa7a106a31119493b914147611b22cd181849288b059a327cb4af7",
+    "RankTilt48": "35e23603e42eb02788de139b65d5e4aec6979aba19880df42e3ba8cd41d2b91f",
+    "RankTilt49": "c7bd7eed7d8244170389b4abdeb41eb8467dbed79586d3d39813d7af0cfa4744",
+    "RankTilt52": "6a80f41012066015e3f68af0c16115507c3389d9533392dbb49097d1dab7c440",
+    "RankTilt53": "3aefaf44488c5571090201d111e880f8fc69eaefbfcc749999bc9622b52d1fa3",
+    "RankTilt54": "8f47266d2002e1ded14e515684edb8e69bd2cb3738c69b931a00dda54f133dda",
+    "RankTilt55": "fc9cd334597c6504e37ef7352d15acfe2e265031a8d30f0c81abadd31c6e25fd",
+    "RankTilt56": "3151b7e0708687aa5a06e2ce4b2313c4a249480dd7d73f9cbcc5347c8e8a5cb5",
+    "RankTilt57": "96e7f577c8cb8f3da32470cf62b13dfa823b11ef04c6c0dcd20f089ef6489c86",
     "RestoredHistories56": "f3126f032a608438df1f0d19538779a209b4342f0b7599eac8ccf7e42e853e7d",
     "ReverseComplete25": "32b1f38624f6653f362b75d6f1ae96286b7fac43357f744671a9854ce89f6713",
     "ReverseComplete28": "c82cfde58e835f13ab8a027946474cca795b15c13373524edb080cf4ba9d89c1",
@@ -4043,6 +5855,7 @@
     "ReverseSumList": "db61ec6e3fa36e7753b14c9746a6d9f2e48d591096eb00ca1a2f93da2b5fff6b",
     "Roster": "9132b21d2584489f2a1e8e0cc22aa50284b800538b7d7c97c0ea1e73a1099ac8",
     "ScalarFiber": "b7953470b8fdfa36e4f647b18c2bd7d96a4fbac9c49a255c8ce51df025381005",
+    "Sec5All32": "e12c34ec367c13d3007a7b5813269889f0705b99c99684fb26aa98c32d98b63e",
     "SeventhRootGap": "2150b99fb8330f10f15b28a6b5dc5c9afa31a7e03ad5b86ee3626a479a8220de",
     "ShapeOf32": "cdda8f31c305cea39702aa25e6fb20cafd2445d9848ef4a8a64175bb518ec97e",
     "SieveRow000": "44f1c91f4b991204c7f6a1b2c2346b4d102c9a41a08ae9e82e06b065911b7586",
@@ -4434,5 +6247,5 @@
     "ZeroSlack": "872dda14eb6dcafe590cd2133cc30bdf42c3418a4d636f27f8ae67f85cd5e635",
     "ZeroSlackFlags": "7d1d644206cc5e9ce3470b1a974f708966b6e35583463e77dbf10ef78360a88b"
   },
-  "stage": "CanonicalImages"
+  "stage": "ThirtyTwo"
 }

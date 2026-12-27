@@ -2,7 +2,7 @@
 
 For every one of the 21 horizontal and 11 tilted labels, there is a nonempty ordinary open set in the space of 57 real coefficients. Every point of that set is produced by an eight-product program with the prescribed degrees. The two quantified results are [`horizontal_exact_history_open` and `tilted_exact_history_open`](Open32/src/Sec5All32.lean).
 
-Each label has its own open set. This result does not decide whether the union is dense, or whether the maximum degree for density with eight products is 56. The list of all possible histories requires a separate sieve.
+Each label has its own open set. This result does not decide whether the union is dense, or whether the maximum degree for density with eight products is 56. The finite sieve and the open sets together identify exactly which histories have full dimension.
 
 ## Reading the proof
 
@@ -39,6 +39,14 @@ The [manifest](History/manifest.json) records the original sources, the grouping
 For each of the 32 names the [two implications](History/src/CanonicalLiteral32.lean) identify the outputs of its original degree history with the image in canonical coordinates. The actual leading degree conditions still apply. The [density equivalence](History/src/CanonicalLiteral32.lean) therefore concerns the original real target set. The [exclusion argument](History/src/OriginalEndpoint.lean) controls the targets outside the 32 words. It makes no assertion that the union is dense.
 
 The current [replay](History/manifest.json) groups proof sources into 64 modules and checks 515 files in their dependency graph. It records 32,983 declarations and 265 named reports. The original [chart file](History/src/DeclaredCharts.lean) is preserved. During reconstruction the [driver](histories.py) adds the missing import of `DoubleChartKernel` and rewrites a coefficient identity in the hypothesis so that the degree index in the target stays fixed. Both changes are checked against the original file digest.
+
+## Which histories have full dimension
+
+[The classification](History/src/Dominant32.lean) gives both directions. Among histories with at most eight products, exactly the 32 listed words have a nonempty interior in the 57-dimensional real coefficient space. The [union of all other images](History/src/OtherImages56.lean) lies in a polynomial zero set of measure zero.
+
+[The coverage theorem](History/src/CanonicalBoundary.lean) identifies membership in the eight-product output set with membership in one of the named charts outside a polynomial zero set of measure zero. Both sides concern actual outputs. This equivalence leaves the density of the chart union open.
+
+The assembled proof of `exact_price` uses the upper bound for each word and an algebraically independent point in its open image for the reverse bound. It proves that the sum of the scalar count and the number of pivots at most 56 is 57. The [assembly checker](histories.py) verifies this substitution against the archived source. All 99 grouped modules passed strict compilation and kernel replay. The audit records 39,913 declarations and 398 named reports.
 
 ## Third-party source
 
