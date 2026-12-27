@@ -161,6 +161,13 @@ open Lean
 #print axioms LogRank.Positive.claim_iff_edge
 #print axioms LogRank.Positive.symmetric_dual
 #print axioms LogRank.Positive.failure_iff_balance
+#print axioms LogRank.Unified.Spread.product
+#print axioms LogRank.Unified.guarded_power
+#print axioms LogRank.Unified.Guard.joint
+#print axioms LogRank.Unified.Guard.heavy
+#print axioms LogRank.Unified.Guard.lists
+#print axioms LogRank.Unified.Combined.special
+#print axioms LogRank.Unified.failure_iff_family
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -777,6 +784,38 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Positive.claim_iff_edge,
     ``LogRank.Positive.Edge.average,
     ``LogRank.Dilute.many_mirrors,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Unified.Spread.product, [
+    ``LogRank.Unified.restriction,
+    ``LogRank.Sample.sum_sections]),
+  (``LogRank.Unified.guarded_power, [
+    ``LogRank.Unified.from_stability,
+    ``LogRank.Unified.mirrors_with_support,
+    ``LogRank.Unified.Spread.product,
+    ``LogRank.Dilute.keeps_of_stable]),
+  (``LogRank.Unified.Guard.joint, [
+    ``LogRank.Unified.Guard.no_witness,
+    ``LogRank.Unified.Guard.expands,
+    ``LogRank.Unified.Guard.no_seed,
+    ``LogRank.Unified.no_product,
+    ``LogRank.Exceptional.Locked.outside,
+    ``LogRank.projection_library]),
+  (``LogRank.Unified.Guard.heavy, [
+    ``LogRank.rank_cross,
+    ``LogRank.Unified.weighted_area,
+    ``LogRank.Unified.cap_small]),
+  (``LogRank.Unified.Guard.lists, [
+    ``LogRank.Paired.joint_interval,
+    ``LogRank.Paired.no_column,
+    ``LogRank.Paired.small_list]),
+  (``LogRank.Unified.failure_iff_family, [
+    ``LogRank.Unified.guarded_power,
+    ``LogRank.Unified.Guard.joint,
+    ``LogRank.Unified.Guard.lists,
+    ``LogRank.Unified.Guard.heavy,
+    ``LogRank.Positive.symmetric_dual,
+    ``LogRank.Positive.Edge.drop,
+    ``LogRank.Positive.edge_of_menus,
     ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do

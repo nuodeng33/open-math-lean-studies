@@ -25,3 +25,4 @@ public import LogRank.DiluteCriterion
 public import LogRank.CoordinateExclusion
 public import LogRank.SignedCost
 public import LogRank.SymmetricBalance
+public import LogRank.CombinedCriterion

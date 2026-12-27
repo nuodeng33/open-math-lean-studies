@@ -350,6 +350,19 @@ After $n$ votes $v_i$, use the shortfall $[n-2^h\sum_i v_i]_+$ as the next weigh
 
 The unresolved issue is whether ordinary real rank and the exact Boolean constraints exclude this family of weighted tables at some uniform scale.
 
+## Simultaneous constraints on a single table
+
+[CombinedCriterion.lean](Lean/LogRank/CombinedCriterion.lean) gives a stronger version of the alternative. Fix $t\ge0$. Failure of the conjecture is equivalent to existence, **for each** $A,p$, of one symmetric table of rank $s$, one symmetric joint probability and integers $H\ge(A+1)\ell(s)^{p+1}$ and $k$ with all the [following properties](Lean/LogRank/CombinedTable.lean) at once.
+
+* $H^8\le s$, $\ell(s)^t\le k^{t+1}$, and the universal product bound with factor $2^k$ holds. The table satisfies the earlier joint growth tests in both orientations by symmetry.
+* For $V$ the column space, there is a common list $D\le V$ as in the previous test. There is also a least-dimensional $C\le V$ giving $V^2=V+CV$. It satisfies $H(H-1)<\dim C\le\dim D$, $\dim C+H(H-1)+1<s$ and the quadratic independence test modulo $V$. Its annihilator generates the opposite square. It contains no nonzero individual column.
+* Every nonzero function in the full degree-at-most-$H$ column feature space has support fraction at least $2^{-H^2}$ under the uniform row law. The same holds on the column side.
+* Each strip of uniform density at least $2^{-2^{26}H^6}$ retains at least $1-1/(256H^2)$ of rank $s$. Every rectangle of **joint probability** at least $2^{-H^2}$ has rank at least $(1-1/(128H^2))s$. The probability has the preceding density bound with $r=s$, and the preceding balance inequality holds at this $H$ on **all** rectangles. At very small mass the additive error in that inequality can dominate.
+
+The proof first constructs a stable base table. [ProductSupport.lean](Lean/LogRank/ProductSupport.lean) transfers minimum support by taking two kinds of fibers of an arbitrary feature combination. [GuardedPower.lean](Lean/LogRank/GuardedPower.lean) tracks this bound together with strip ranks under repeated products. [GuardGrowth.lean](Lean/LogRank/GuardGrowth.lean) derives the growth conditions from these two bounds. It does not presume that stability itself survives taking powers. Finally [WeightedRank.lean](Lean/LogRank/WeightedRank.lean) converts mass into uniform area and combines the two strip bounds with the cross-rank inequality.
+
+There is no assertion that the family exists. To prove the conjecture using this version, it suffices to exclude the simultaneous conditions for one fixed triple $t,A,p$.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.
