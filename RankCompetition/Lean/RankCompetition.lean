@@ -109,6 +109,17 @@ import RankCompetition.NR01.GaleSweepBlock000
 import RankCompetition.NR01.GaleSweepBlock120
 import RankCompetition.NR01.GaleSweepBlock132
 import RankCompetition.NR01.GaleSweepBlock144
+import RankCompetition.NR01.CapSmallGroup010
+import RankCompetition.NR01.TransferTenSpan010
+import RankCompetition.NR01.CapSmallGroup020
+import RankCompetition.NR01.TransferTenSpan020
+import RankCompetition.NR01.CapSmallGroup030
+import RankCompetition.NR01.CapSmallGroup040
+import RankCompetition.NR01.GaleTenWide
+import RankCompetition.NR01.GaleTenSmall39
+import RankCompetition.NR01.CapAcceptance
+import RankCompetition.NR01.GaleSweepBlock012
+import RankCompetition.NR01.GaleSweepBlock108
 
 /-!
 Research results for the two problem statements. The exact target
