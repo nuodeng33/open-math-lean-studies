@@ -1,0 +1,175 @@
+version: "v0.4"
+project:
+  name: "Power savings for nonnegative rank and extension complexity in fixed dimension"
+  description: >-
+    For each fixed rank bound r there is an explicit positive exponent eta(r)
+    at most one half. Every nonnegative real matrix with n >= 1 rows and
+    ordinary rank at most r factors exactly through at most 2 n^(1-eta(r))
+    nonnegative generators, even for an arbitrary column index set. In fixed
+    dimension d the same bound with r = d+1 gives a bounded extension
+    projecting linearly onto a polytope, with n counting input vertices or
+    relative facets separately. This proves uniform sublinearity. An
+    existential square-root lower bound leaves the general higher-dimensional
+    square-root upper bound open. Further results concern endpoint criteria
+    for splitting nonnegative tests, spatial lifts, separation of chart counts
+    from extension size on paraboloid grids, and moment-curve samples. For
+    finite menus of normalized dictionaries the results include uniform width
+    bounds, stable gaps between adjacent budgets, an exact threshold for
+    compact convex targets, minimal witnesses and sharp error decay below
+    that threshold.
+  authors:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  responsible_maintainers:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  license: "CC-BY-4.0"
+classification:
+  arxiv: ["math.MG", "math.CO", "math.OC"]
+  msc2020: ["52B12", "90C05", "15A23"]
+sources:
+  - title: "Power savings for nonnegative rank and extension complexity in fixed dimension"
+    authors: ["Minrui Xu"]
+    type: "paper"
+    id: "https://doi.org/10.5281/zenodo.25680563"
+    relationship: "formalizes"
+    note: >-
+      Version 1. The proof development preceded the written article. This
+      submission adapts the accompanying Lean code. Section 17 gives the
+      correspondence between the paper and its formal statements.
+  - title: "Extension complexity of low-dimensional polytopes"
+    authors: ["Matthew Kwan", "Lisa Sauermann", "Yufei Zhao"]
+    type: "paper"
+    id: "https://doi.org/10.1090/tran/8614"
+    relationship: "background"
+    note: >-
+      The final paragraph of Section 13 asks about the vertex count in fixed
+      dimension. The sublinear bound addresses the weaker question there.
+  - title: "Tropical lower bound for extended formulations. II. Deficiency graphs of matrices"
+    authors: ["Yuri Shitov"]
+    type: "paper"
+    id: "https://doi.org/10.1070/IM8698"
+    relationship: "background"
+    note: "Conjecture 6.3 motivates the separate result counting facets over the reals."
+  - title: "The extension complexity of polygons is of square-root order in the worst case"
+    authors: ["Minrui Xu"]
+    type: "paper"
+    id: "https://doi.org/10.5281/zenodo.25666351"
+    relationship: "adapts"
+    note: >-
+      The earlier planar development supplies rank-three factorization for
+      spatial applications, a field-of-definition method and the normalized
+      dictionary model. Its planar square-root theorem is a separate result.
+  - title: "Structural Competition in Computation: Multiplicative Complexity, Real Algebraic Geometry, and Adaptive Approximation"
+    authors: ["Minrui Xu", "Zemao Wang"]
+    type: "book"
+    id: "https://doi.org/10.5281/zenodo.25578336"
+    relationship: "adapts"
+    note: >-
+      Chapter 7 provides the strategy model and finite approximation result
+      used for dictionary menus. Section 10.9 motivates a rate question for a
+      different family of attainable sets.
+  - title: "Expressing combinatorial optimization problems by linear programs"
+    authors: ["Mihalis Yannakakis"]
+    type: "paper"
+    id: "https://doi.org/10.1016/0022-0000(91)90024-Y"
+    relationship: "background"
+    note: "Factorization principle. The bounded lifts are proved explicitly here."
+  - title: "Extension complexity of polytopes with few vertices or facets"
+    authors: ["Arnau Padrol"]
+    type: "paper"
+    id: "https://doi.org/10.1137/16M1063721"
+    relationship: "background"
+    note: "Corollary 18 is a comparison for the generic lower bound. The present parameter count is weaker."
+  - title: "Small extended formulations for cyclic polytopes"
+    authors: ["Y. Bogomolov", "S. Fiorini", "A. Maksimenko", "K. Pashkovich"]
+    type: "paper"
+    id: "https://doi.org/10.1007/s00454-015-9682-1"
+    relationship: "adapts"
+    note: "The grid construction adapts the interval reflection of Lemma 1 to a dictionary of quadratic tests."
+  - title: "Constructing extended formulations from reflection relations"
+    authors: ["V. Kaibel", "K. Pashkovich"]
+    type: "paper"
+    id: "https://arxiv.org/abs/1011.3597"
+    relationship: "background"
+    note: "Background on the reflection method used for the interval recurrence."
+  - title: "Universality of vector sequences and universality of Tverberg partitions"
+    authors: ["A. Pór"]
+    type: "paper"
+    id: "https://arxiv.org/abs/1805.07197"
+    relationship: "background"
+    note: "Theorem 1.3 gives context for row selection. The source supplies its own finite argument."
+  - title: "Nonlinear methods of approximation"
+    authors: ["V. N. Temlyakov"]
+    type: "paper"
+    id: "https://doi.org/10.1007/s102080010029"
+    relationship: "background"
+    note: "Section 9 provides context for approximation by a finite library of subspaces."
+  - title: "Sublinear extensions of polygons"
+    authors: ["Yuri Shitov"]
+    type: "paper"
+    id: "https://doi.org/10.1112/plms.70137"
+    relationship: "background"
+    note: "Earlier work on sublinearity for arbitrary polygons."
+related_formalizations:
+  - id: "https://github.com/nuodeng33/open-math-lean-studies/tree/9e373dbd5c6b44b3d4686c328edf38ee426fd5c4/FixedXC"
+    relationship: "adapts"
+    note: >-
+      The source snapshot accompanying version 1 includes the FixedXC proofs,
+      import audit and manuscript. This repository carries the proof modules
+      themselves and separates the target statements for Comparator.
+  - id: "https://github.com/nuodeng33/open-math-lean-studies/tree/9e373dbd5c6b44b3d4686c328edf38ee426fd5c4/PolygonXC"
+    relationship: "builds-on"
+    note: "The source imports 39 modules from the earlier planar project, including the factorization and dictionary infrastructure."
+  - id: "https://github.com/nuodeng33/open-math-lean-studies/tree/9e373dbd5c6b44b3d4686c328edf38ee426fd5c4/StructureCompetition"
+    relationship: "builds-on"
+    note: "Basic and MenuError implement the book's strategy framework. The profile result uses tendsto_W_atTop through the normalized dictionary model."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Paper/PolygonExtensionComplexity.lean"
+    relationship: "adapts"
+    note: "The bounded formulation generalizes the planar definition of the Formal Conjectures Authors. The original development checks agreement at dimension two by plane_iff. The upstream Apache-2.0 notices are retained."
+status:
+  scope: >-
+    The comparison covers 51 named FixedXC theorems in the real model,
+    including the 45 endpoints of the published audit and six supporting
+    results on the exponent, lower example, threshold and witnesses.
+    The README specifies the hypotheses of each result. The selected list
+    does not include every intermediate lemma or every corollary in the paper.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI models"
+      tool_setup: "Proof design and derivation, example search, mathematical checks, Lean implementation, verification and manuscript preparation."
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: "Palomar packaging, comparison statements and documentation for Lean 4.37.1 and pinned Mathlib."
+  notes: >-
+    Minrui Xu is the responsible human author. The article and the published
+    proof record disclose substantial AI assistance, including separate
+    AI-assisted reviews. The illustrative computation scripts supply no
+    hypotheses to the proofs.
+fidelity:
+  divergences: >-
+    The comparison separates the mathematical statements from their proofs.
+    The zero unfinished-proof count concerns the Solution. Only the Challenge
+    uses a proof placeholder for each target theorem. The real power
+    inequality is selected directly. Four numeral proofs in the Challenge
+    are explicit so that Lean preserves the original module-specific names.
+    The 166 imported project modules match the published archive byte for byte.
+    No polynomial-time construction, bit
+    bound, rational factorization or general higher-dimensional square-root
+    bound is claimed. Lower examples are existential. The grid obstruction is
+    specific to endpoint charts and the menu results fix the admissible
+    dictionaries and coefficient boxes. Bibliographic comparisons, novelty
+    and historical priority are outside the formal claims.
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The v1 verification record reports 166 imported project modules,
+    trust-zero compilation and a fresh replay. Its audit checked the axioms
+    of 45 endpoints and traced 301 dependencies. The published review notes
+    cover the power argument, geometry, menus, grid and manuscript alignment.
+    Those checks concern the original release. No external human peer review
+    or endorsement by the source authors of other works is claimed.

@@ -1,0 +1,57 @@
+module
+
+public import FixedXC
+
+@[expose] public section
+
+#print axioms FixedXC.sublinear_projection
+#print axioms FixedXC.geometric_extension_iff
+#print axioms FixedXC.facetCosts_eq_geometric
+#print axioms FixedXC.full_dimensional_lower
+#print axioms FixedXC.gain_pos
+#print axioms FixedXC.gain_le_half
+#print axioms FixedXC.power_factorization
+#print axioms FixedXC.power_vertices
+#print axioms FixedXC.power_facets
+#print axioms FixedXC.fixed_dimension_power
+#print axioms FixedXC.power_vertex_projection
+#print axioms FixedXC.power_geometric_projection
+#print axioms FixedXC.bounded_extensions
+#print axioms FixedXC.bounded_extensions_of_inequalities
+#print axioms FixedXC.exact_nonnegative_factorizations
+#print axioms FixedXC.sublinear_extensions
+#print axioms FixedXC.sublinear_facets
+#print axioms FixedXC.sublinear_factorizations
+#print axioms FixedXC.fixed_dimension_bounds
+#print axioms FixedXC.fixed_dimension_range
+#print axioms FixedXC.worstRank_lower
+#print axioms FixedXC.Spatial.cover_bound
+#print axioms FixedXC.Spatial.centre_bound
+#print axioms FixedXC.Spatial.ordered_bound
+#print axioms FixedXC.Spatial.moment_bound
+#print axioms FixedXC.Spatial.weak_bound
+#print axioms FixedXC.Spatial.weak_odd_bound
+#print axioms FixedXC.Spatial.split_iff_signs
+#print axioms FixedXC.Spatial.charts_extension
+#print axioms FixedXC.Spatial.rectangle_extension
+#print axioms FixedXC.Spatial.Prism.exact_two
+#print axioms FixedXC.Spatial.Prism.no_split
+#print axioms FixedXC.Spatial.Grid.grid_upper
+#print axioms FixedXC.Spatial.Grid.separation_full
+#print axioms FixedXC.Spatial.Grid.root_cost
+#print axioms FixedXC.Direct.moment_adjacent
+#print axioms FixedXC.Direct.moment_geometric
+#print axioms FixedXC.Direct.moment_range
+#print axioms FixedXC.power_menu
+#print axioms FixedXC.sublinear_menu
+#print axioms FixedXC.long_coverage
+#print axioms FixedXC.menu_bounds
+#print axioms FixedXC.generic_menu_lower
+#print axioms FixedXC.generic_menu_obstruction
+#print axioms FixedXC.adjacent_gap
+#print axioms FixedXC.Library.threshold
+#print axioms FixedXC.Library.only_in_the_limit
+#print axioms FixedXC.Library.smallest_witness
+#print axioms FixedXC.Library.profile
+#print axioms FixedXC.Library.long_at_threshold
+#print axioms FixedXC.Library.sharp_decay
