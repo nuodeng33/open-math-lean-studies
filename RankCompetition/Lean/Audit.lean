@@ -263,6 +263,9 @@ open Lean
 #print axioms RankCompetition.NR01.Gale.Sweep.Raw.finish
 #print axioms RankCompetition.NR01.Gale.Flag.Minor.sound
 #print axioms RankCompetition.NR01.Gale.Flag.Cycle.backwards_gap
+#print axioms RankCompetition.NR01.Gale.Sweep.ten_exact
+#print axioms RankCompetition.NR01.Gale.Sweep.routes
+#print axioms RankCompetition.NR01.Gale.Flag.Picture.row_index
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -1279,7 +1282,34 @@ private def expected : List (Name × List Name) := [
   (``RankCompetition.NR01.Gale.Sweep.Raw.finish, [
     ``RankCompetition.NR01.Gale.Sweep.Raw.chain_mono,
     ``RankCompetition.NR01.Gale.Sweep.Raw.Ready.solved,
-    ``RankCompetition.NR01.Gale.Sweep.Raw.matchesState_eq])]
+    ``RankCompetition.NR01.Gale.Sweep.Raw.matchesState_eq]),
+  (``RankCompetition.NR01.Gale.Sweep.ten_exact, [
+    ``RankCompetition.NR01.Gale.Sweep.ten_lower,
+    ``RankCompetition.NR01.Gale.Sweep.ten_prediction,
+    ``RankCompetition.NR01.upper,
+    ``RankCompetition.NR01.Gale.Sweep.no_nine,
+    ``RankCompetition.NR01.Gale.Sweep.routes]),
+  (``RankCompetition.NR01.Gale.Sweep.routes, [
+    ``RankCompetition.NR01.Gale.Flag.model,
+    ``RankCompetition.NR01.Gale.Flag.cycle,
+    ``RankCompetition.NR01.Gale.Sweep.Geometry.Chart.route,
+    ``RankCompetition.NR01.Gale.Sweep.Geometry.Chart.path_rotate,
+    ``RankCompetition.NR01.Gale.Sweep.Geometry.Chart.path_reverse,
+    ``RankCompetition.NR01.Gale.Sweep.Geometry.chart_exists,
+    ``RankCompetition.NR01.Gale.Sweep.Geometry.Chart.no_four,
+    ``RankCompetition.NR01.Gale.Sweep.Geometry.Chart.step,
+    ``RankCompetition.NR01.Gale.Sweep.Geometry.Chart.terminal_word,
+    ``RankCompetition.NR01.Odd.Nine.generic_index,
+    ``RankCompetition.NR01.Odd.Nine.moves_complete,
+    ``RankCompetition.NR01.Odd.Nine.event_bits,
+    ``RankCompetition.NR01.Odd.Nine.signed_cuts,
+    ``RankCompetition.NR01.Gale.Flag.Cycle.forbids,
+    ``RankCompetition.NR01.Gale.Flag.terminal,
+    ``RankCompetition.NR01.Gale.Flag.terminal_marks,
+    ``RankCompetition.NR01.Gale.Flag.Minor.sound]),
+  (``RankCompetition.NR01.Gale.Flag.Picture.row_index, [
+    ``RankCompetition.NR01.Gale.Flag.Picture.dual_code,
+    ``RankCompetition.NR01.Odd.Nine.generic_index])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

@@ -84,6 +84,7 @@ import RankCompetition.NR01.TransferNineMoves
 import RankCompetition.NR01.TransferNineEvents
 import RankCompetition.NR01.GaleSweepSound
 import RankCompetition.NR01.GaleTurns
+import RankCompetition.NR01.GaleSweepFull
 
 /-!
 Research results for the two problem statements. The exact target
