@@ -42,6 +42,16 @@ open Lean
 #print axioms LogRank.count_sums
 #print axioms LogRank.TwinMinor.direction_or_large
 #print axioms LogRank.TwinMinor.computes_maxOrder
+#print axioms LogRank.Stable.patch_no_loss
+#print axioms LogRank.Stable.all_degree_obstruction
+#print axioms LogRank.claim_iff_cubic
+#print axioms LogRank.claim_iff_free_approx
+#print axioms LogRank.claim_iff_real_menu
+#print axioms LogRank.claim_iff_real_approx
+#print axioms LogRank.claim_iff_quarter
+#print axioms LogRank.freeMenu_advantage_iff
+#print axioms LogRank.RealMenu.independent_approx
+#print axioms LogRank.rank_round
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -159,7 +169,43 @@ private def expected : List (Name × List Name) := [
   (``LogRank.TwinMinor.direction_or_large, [
     ``LogRank.TwinMinor.library_or_large]),
   (``LogRank.TwinMinor.computes_maxOrder, [
-    ``LogRank.TwinMinor.column_count])]
+    ``LogRank.TwinMinor.column_count]),
+  (``LogRank.Stable.patch_no_loss, [
+    ``LogRank.Stable.tile_sum,
+    ``LogRank.Stable.patch_power,
+    ``LogRank.rank_le_features]),
+  (``LogRank.Stable.all_degree_obstruction, [
+    ``LogRank.Stable.patch_no_loss]),
+  (``LogRank.claim_iff_cubic, [
+    ``LogRank.Claim.cubic,
+    ``LogRank.PolyCubic.quarter,
+    ``LogRank.PolyQuarter.claim,
+    ``LogRank.rank_round,
+    ``LogRank.determinant_error_bound,
+    ``LogRank.library_of_freeMenu_lt,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover,
+    ``LogRank.QuarterRule.messages]),
+  (``LogRank.claim_iff_free_approx, [
+    ``LogRank.freeMenuMin_lt_iff,
+    ``LogRank.RealMenu.thin_of_approx,
+    ``LogRank.realMenu_zero_iff]),
+  (``LogRank.claim_iff_real_menu, [
+    ``LogRank.StripLibrary.direction,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.claim_iff_real_approx, [
+    ``LogRank.claim_iff_real_menu,
+    ``LogRank.RealMenu.separation]),
+  (``LogRank.claim_iff_quarter, [
+    ``LogRank.PolyQuarter.claim]),
+  (``LogRank.freeMenu_advantage_iff, [
+    ``LogRank.freeMenu_adaptive,
+    ``LogRank.RealMenu.separation]),
+  (``LogRank.RealMenu.independent_approx, [
+    ``LogRank.RealMenu.separation]),
+  (``LogRank.rank_round, [
+    ``LogRank.RealMenu.coordinates,
+    ``LogRank.RealMenu.boolean_det_ge_one,
+    ``LogRank.splice_estimate])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
