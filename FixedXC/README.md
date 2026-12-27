@@ -2,6 +2,8 @@
 
 [Minrui Xu](https://orcid.org/0009-0004-9123-7093) · Lean 4.37.1
 
+[Paper](Paper/fixed-dimension.pdf) · [LaTeX source](Paper/fixed-dimension.tex) · [Manuscript review](Verification/paper-review.md)
+
 For each fixed ordinary rank bound $r$, there is a number $0<\eta_r\le 1/2$ such that **every** nonnegative real matrix with $n\ge 1$ rows and rank at most $r$ has a nonnegative factorization of width at most $2n^{1-\eta_r}$. The columns may be indexed by an arbitrary set. There is one dictionary shared by all columns.
 
 For $r=d+1$, the same estimate bounds the number of relative facets of a bounded polytope projecting exactly and linearly onto a given real polytope in dimension $d$. One may take $n$ to count vertices or facets of the input, separately. The saving is positive and extremely small. The general $O_d(\sqrt n)$ upper bound is left open. The argument gives no efficient factorization algorithm or bit bound.
@@ -43,6 +45,8 @@ This part applies Chapter 7 of Xu and Wang, [*Structural Competition in Computat
 The proof of the unrestricted power bound counts a single fixed dictionary. Its internal choices do not by themselves imply a strict menu advantage. The menu theorems use `StructureCompetition.Basic` and `StructureCompetition.MenuError` through the normalized dictionary model of PolygonXC. The [proof dependency audit](Lean/Audit.lean) checks the paths to the book's inequalities and to `tendsto_W_atTop`.
 
 ## Reproduction
+
+To reproduce the article, change to `Paper`, set `SOURCE_DATE_EPOCH=1798354800` and `FORCE_SOURCE_DATE=1` in the environment, then run `pdflatex -no-shell-escape fixed-dimension.tex` three times. The vector figure is embedded in the source. Identical PDF bytes may require the same TeX distribution and fonts.
 
 Keep the three project directories `FixedXC`, `PolygonXC` and `StructureCompetition` side by side. Starting in `FixedXC`, use Python 3.10 or later and the pinned Lean toolchain.
 
