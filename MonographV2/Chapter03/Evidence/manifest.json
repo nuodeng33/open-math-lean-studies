@@ -121,7 +121,8 @@
     "SixthBranchTables",
     "SixthBranchParity",
     "FirstTenth151",
-    "FirstNinthPK144.Final"
+    "FirstNinthPK144.Final",
+    "FirstSliceBulk019M00028"
   ],
   "claims": {
     "MF25.ReflectionSixthPacket.RatJet.secondIdealCheck_preserve": {
@@ -20315,6 +20316,86 @@
       "imports_checked": {
         "FirstNinthPK144.Block0043": "c078a6553447c0e3622bc2f885f9053eb00e4680fca6853481d6105494c8c670"
       }
+    },
+    "FirstSliceBulk019M00025": {
+      "source": "9408073632d3a3e62627b739412528abb050be6140c8a0af27d7728d80013a3e",
+      "root": "here",
+      "compiled_source": "9408073632d3a3e62627b739412528abb050be6140c8a0af27d7728d80013a3e",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "2a6bf8fcc36bed382652bbb1bcb39d098317fbcff9c176afdf7f78071ac30ec8",
+      "imports": [
+        "FirstSliceBulk019M00024",
+        "FirstSliceSwitch019D",
+        "Lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstSliceBulk019M00024": "95a68f32eebf963293c4dd25d61ca30d333d0c94e02893942067f72abc910c86",
+        "FirstSliceSwitch019D": "9e3c9d7423a016c6c1b9668118dd45e4f57ab6a587533eb5002b5867c28e7ebb"
+      }
+    },
+    "FirstSliceBulk019M00026": {
+      "source": "8bc33bc0442f562f06d1e4df5814258ffc94ad315dad34e856c8771bd89a1bf9",
+      "root": "here",
+      "compiled_source": "8bc33bc0442f562f06d1e4df5814258ffc94ad315dad34e856c8771bd89a1bf9",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "ff44c274e0958b5e359f8fab7c3478a0c3a49bf79bd94a6f9127290a0af748c7",
+      "imports": [
+        "FirstSliceBulk019M00025",
+        "FirstSliceSwitch019D",
+        "Lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstSliceBulk019M00025": "2a6bf8fcc36bed382652bbb1bcb39d098317fbcff9c176afdf7f78071ac30ec8",
+        "FirstSliceSwitch019D": "9e3c9d7423a016c6c1b9668118dd45e4f57ab6a587533eb5002b5867c28e7ebb"
+      }
+    },
+    "FirstSliceBulk019M00027": {
+      "source": "2d73f43c836b030c305f3b6c8dc0e162d1a7c78cc3b5612e59c7c3b64fd7e06b",
+      "root": "here",
+      "compiled_source": "2d73f43c836b030c305f3b6c8dc0e162d1a7c78cc3b5612e59c7c3b64fd7e06b",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "a82ee5f62f21981ee9a59b54a33a0b7f32c4077a2b8ff8c0a4c1857e39d195e7",
+      "imports": [
+        "FirstSliceBulk019M00026",
+        "FirstSliceSwitch019D",
+        "Lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstSliceBulk019M00026": "ff44c274e0958b5e359f8fab7c3478a0c3a49bf79bd94a6f9127290a0af748c7",
+        "FirstSliceSwitch019D": "9e3c9d7423a016c6c1b9668118dd45e4f57ab6a587533eb5002b5867c28e7ebb"
+      }
+    },
+    "FirstSliceBulk019M00028": {
+      "source": "c3ce9b6fd5c03b1e197a7eb0f4b7f84ff5fbfd8943e9738f28c4084708c79e56",
+      "root": "here",
+      "compiled_source": "c3ce9b6fd5c03b1e197a7eb0f4b7f84ff5fbfd8943e9738f28c4084708c79e56",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "d9b66a2fe93ec250d9dd7236f4679f49caa788763dd2a3b37d067cc1568e47e7",
+      "imports": [
+        "FirstSliceBulk019M00027",
+        "FirstSliceSwitch019D",
+        "Lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "elaboration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "imports_checked": {
+        "FirstSliceBulk019M00027": "a82ee5f62f21981ee9a59b54a33a0b7f32c4077a2b8ff8c0a4c1857e39d195e7",
+        "FirstSliceSwitch019D": "9e3c9d7423a016c6c1b9668118dd45e4f57ab6a587533eb5002b5867c28e7ebb"
+      }
     }
   },
   "checks": {
@@ -22510,6 +22591,24 @@
         "FirstNinthPK144.Final": "6d96f1d5aeab27245764630dc8e183da462bf885594442cd72688998ef683470"
       },
       "method": "leanchecker -v"
+    },
+    "Sequential_7b12b1dae3efa737f106d680": {
+      "exit": 0,
+      "log": "e4071a0622a1822c39020965631ed40de60d6b1681b695cbf95c82bd32783168",
+      "objects": {
+        "FirstSliceBulk019M00025": "2a6bf8fcc36bed382652bbb1bcb39d098317fbcff9c176afdf7f78071ac30ec8",
+        "FirstSliceBulk019M00026": "ff44c274e0958b5e359f8fab7c3478a0c3a49bf79bd94a6f9127290a0af748c7",
+        "FirstSliceBulk019M00027": "a82ee5f62f21981ee9a59b54a33a0b7f32c4077a2b8ff8c0a4c1857e39d195e7",
+        "FirstSliceBulk019M00028": "d9b66a2fe93ec250d9dd7236f4679f49caa788763dd2a3b37d067cc1568e47e7"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "FirstSliceBulk019M00025",
+        "FirstSliceBulk019M00026",
+        "FirstSliceBulk019M00027",
+        "FirstSliceBulk019M00028"
+      ]
     }
   },
   "audits": {
@@ -23775,6 +23874,17 @@
         "FirstNinthPK144.Block0042": 405,
         "FirstNinthPK144.Block0043": 200,
         "FirstNinthPK144.Final": 5
+      }
+    },
+    "FirstSliceGroup019M00025To00028": {
+      "exit": 0,
+      "log": "cff809600f2b9883a7464a91c06672450e82fecb0a1581dcbf37e481d2074020",
+      "source": "6d2729d51d3c4bb875c04ef8f0dd0cb9c8ff61606b1cd609b7e5c162a320bf36",
+      "counts": {
+        "FirstSliceBulk019M00025": 1363,
+        "FirstSliceBulk019M00026": 1392,
+        "FirstSliceBulk019M00027": 1431,
+        "FirstSliceBulk019M00028": 1287
       }
     }
   },
@@ -25354,7 +25464,7 @@
       "verbose": false
     }
   },
-  "declarations": 82472,
+  "declarations": 87945,
   "input019": {
     "archive": "cca8df5b76532e71f2e042c1260a9d079fba1942805f36d10daa663f7c41a425",
     "original": "3d9d76f0c22854efd9f13b9361a724bb47fc8b5ae032acf3f13b9f7ec8c1accb",
