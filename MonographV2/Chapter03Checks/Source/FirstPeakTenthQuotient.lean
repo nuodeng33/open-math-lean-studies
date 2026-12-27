@@ -209,7 +209,8 @@ theorem no_alpha [CharZero (ResidueField A)] : A.valuation w.x≤1 := by
   have one : z.a=1 := by change red A w.a=1;rw [a,red_one]
   rw [one] at j0
   have j1 : j=p := by
-    rw [←j0.2,red_congr j0.1 p0,←sub_div]
+    refine j0.2.symm.trans ((red_congr j0.1 p0).mpr ?_)
+    rw [←sub_div]
     exact strict
   exact nontrivial y rel' g (j1.symm.trans zero) zero
 

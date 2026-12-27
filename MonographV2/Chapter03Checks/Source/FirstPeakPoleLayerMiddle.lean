@@ -364,6 +364,7 @@ theorem last_read (one : w 0=1)
 
 def linearForm (m n p q : F) := 40*m^2-40*m*n-5*n^2-48*p+60*q
 
+omit [CharZero F] in
 theorem index_nonzero (h : Common w z) (e : z 0=0)
     (k : linearForm (w 11) (w 12) (w 13) (w 14)≠0) : z 9≠0 := by
   intro t

@@ -19,6 +19,7 @@ noncomputable def launch (s t : Side) (u v : A) (x : ℕ → A) :=
   advance (degree s) (degree t) u v x
 
 variable (s t : Side) (u v : A) (x : ℕ → A)
+omit [IsDomain A] [Algebra ℚ A] in
 theorem start (h : x 0=1) : launch s t u v x 0=u*v := by
   rw [launch,advance,h,show degree s 0=1 from rfl,show degree t 0=1 from rfl,
     pow_one,pow_one,mul_one]
