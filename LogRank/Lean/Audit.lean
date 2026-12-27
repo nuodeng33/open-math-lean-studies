@@ -142,6 +142,13 @@ open Lean
 #print axioms LogRank.Dilute.Keeps.product
 #print axioms LogRank.Dilute.many_mirrors
 #print axioms LogRank.Dilute.claim_iff_test
+#print axioms LogRank.Paired.Pivot.free
+#print axioms LogRank.Paired.Least.size
+#print axioms LogRank.Paired.universal_of_generators
+#print axioms LogRank.Paired.common_of_bound
+#print axioms LogRank.Paired.claim_iff_list
+#print axioms LogRank.Paired.joint_interval
+#print axioms LogRank.Paired.forced_zero
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -679,7 +686,32 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Dilute.many_mirrors,
     ``LogRank.claim_iff_stable,
     ``LogRank.claim_iff_real_menu,
-    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Paired.Pivot.free, [
+    ``LogRank.Paired.Pivot.recover,
+    ``LogRank.Paired.Pivot.product,
+    ``LogRank.Paired.pair_total,
+    ``LogRank.Paired.upper_card]),
+  (``LogRank.Paired.Least.size, [
+    ``LogRank.Paired.free_generators]),
+  (``LogRank.Paired.universal_of_generators, [
+    ``LogRank.Paired.Generates.bound]),
+  (``LogRank.Paired.common_of_bound, [
+    ``LogRank.Paired.bound_minimal,
+    ``LogRank.ProductGrowth.Minimal.fill]),
+  (``LogRank.Paired.claim_iff_list, [
+    ``LogRank.Paired.free_generators,
+    ``LogRank.Paired.common_of_bound,
+    ``LogRank.Dilute.claim_iff_test,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Paired.joint_interval, [
+    ``LogRank.Paired.generator_lower,
+    ``LogRank.Paired.Generates.consecutive,
+    ``LogRank.Paired.Pivot.free,
+    ``LogRank.Paired.product_from_residual]),
+  (``LogRank.Paired.forced_zero, [
+    ``LogRank.Paired.no_column,
+    ``LogRank.Paired.cut_vanishes])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

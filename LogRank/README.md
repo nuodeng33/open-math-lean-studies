@@ -295,6 +295,27 @@ The rows under test may depend on all the coordinates. [TensorFibers.lean](Lean/
 
 This reduction does not show that restricted growth supplies the desired large row set. Proving that statement for even one fixed $t$ would settle the original conjecture.
 
+## A common generating space
+
+There is also a formulation of the symmetric test involving only degree two. For any finite real function space $V$, [common](Lean/LogRank/CommonGenerators.lean) selects $C\subseteq V$ of minimum dimension $q$ with $CV=V^2$. One can require
+$$
+ 2\dim C^2=q(q+1)\le2\dim V^2 .
+$$
+More generally, minimizing subject to $V^2\subseteq L+CV$ for a fixed background $L$, one can arrange $2\Delta(L,C^2)=q(q+1)$. [PivotRecovery.lean](Lean/LogRank/PivotRecovery.lean) and [PivotSquare.lean](Lean/LogRank/PivotSquare.lean) use the moving hyperplane argument on the sums of all pairs of basis vectors, including diagonal pairs. In the resulting table the row products isolate every unordered pair. The quotient must retain all of these directions.
+
+A common list of $q$ directions satisfying $CV=V^2$ bounds the growth in every pullback and every compatible quotient above degree one by $q$. Conversely the quotient bound at degree one and seed $1$ gives the [minimality inequality](Lean/LogRank/CommonGenerators.lean) without shrinking the seed. The earlier maximal-rank iteration then gives a common list of length at most $2K H(s)$ for integer growth bound $K\ge1$ and $s=\dim V$.
+
+For each fixed $t$, [claim_iff_list](Lean/LogRank/GeneratorCriterion.lean) shows that the original conjecture is equivalent to the preceding symmetric strip assertion with this alternative hypothesis. For some $k$ with $H(s)^t\le k^{t+1}$ there exists $C\subseteq V$ such that
+$$
+ CV=V^2,\qquad 2\dim C^2=q(q+1),\qquad 2^k q\le 4 H(s)s,\qquad q=\dim C.
+$$
+The proof of sufficiency passes through the uniform quotient test. Necessity uses the real menu theorem. The two growth hypotheses are not asserted equivalent at the same constants on a single table.
+
+There are two cautions about these choices.
+
+* For a [joint obstruction](Lean/LogRank/GeneratorLower.lean) with $h\ge2$ and rank $r\ge2$, the minimum $q$ for the background $L=V$ satisfies $h(h-1)<q<r-h(h-1)-1$. One choice attaining that dimension simultaneously has full quadratic increment and generates the opposite square by its annihilator. This follows by comparing the consecutive bounds to actual expansion at degree $h$.
+* [CoordinateExclusion.lean](Lean/LogRank/CoordinateExclusion.lean) proves that a simultaneous choice cannot contain **any** nonzero actual column. Its opposite cut would vanish on the index of that column. Consequently one cannot in general replace the chosen linear combinations by a subset of the original columns.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.
