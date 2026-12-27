@@ -258,6 +258,14 @@ open Lean
 #print axioms LogRank.Grid.claim_iff_test
 #print axioms LogRank.Grid.GraphAt.atSize
 #print axioms LogRank.Grid.claim_iff_graph
+#print axioms LogRank.Grid.GraphAt.direct
+#print axioms LogRank.Grid.SquareAt.sharp
+#print axioms LogRank.Grid.claim_iff_scale
+#print axioms LogRank.Grid.DenseErrors.sample_many
+#print axioms LogRank.Grid.Shared.protocol
+#print axioms LogRank.Grid.all_layers
+#print axioms LogRank.Grid.claim_iff_log_clique
+#print axioms LogRank.Grid.claim_iff_every_layer
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -1379,6 +1387,65 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Grid.Ramsey.protocol,
     ``LogRank.Grid.sample,
     ``LogRank.Grid.Test.claim,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Grid.GraphAt.direct, [
+    ``LogRank.Grid.SquareAt.direct_protocol,
+    ``LogRank.Grid.AtCap.protocol,
+    ``LogRank.Grid.SquareAt.extract,
+    ``LogRank.Grid.sample,
+    ``LogRank.SignTest.split_sides,
+    ``LogRank.StripStep.compute]),
+  (``LogRank.Grid.SquareAt.sharp, [
+    ``LogRank.Grid.SquareAt.levels,
+    ``LogRank.Grid.SquareAt.step,
+    ``LogRank.Grid.SquareAt.extract,
+    ``LogRank.Grid.SquareAt.patch,
+    ``LogRank.SparsePhase.finish,
+    ``LogRank.CorrectionPower.height_dyadic,
+    ``LogRank.Grid.AtCap.direction]),
+  (``LogRank.Grid.claim_iff_scale, [
+    ``LogRank.Grid.GraphTest.scale_test,
+    ``LogRank.Grid.ScaleTest.claim,
+    ``LogRank.Grid.CliqueAt.sharp,
+    ``LogRank.Grid.CliqueAt.square,
+    ``LogRank.Grid.target_price,
+    ``LogRank.Grid.SquareAt.sharp,
+    ``LogRank.Grid.scale_bound,
+    ``LogRank.Grid.sample,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Grid.DenseErrors.sample_many, [
+    ``LogRank.Grid.DenseErrors.parallel,
+    ``LogRank.Grid.avg_power,
+    ``LogRank.Grid.DenseErrors.bound,
+    ``LogRank.Grid.expected,
+    ``LogRank.Grid.many_price,
+    ``LogRank.Grid.select_point,
+    ``LogRank.Grid.hit_one]),
+  (``LogRank.Grid.Shared.protocol, [
+    ``LogRank.Grid.Shared.forces,
+    ``LogRank.Grid.same_word,
+    ``LogRank.Grid.DenseErrors.sample_many,
+    ``LogRank.Dilute.rank_mirror,
+    ``LogRank.Grid.AtCap.protocol,
+    ``LogRank.Grid.Shared.extract]),
+  (``LogRank.Grid.all_layers, [
+    ``LogRank.Grid.clique_from_menus,
+    ``LogRank.Grid.same_class,
+    ``LogRank.covers_iff_menu,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Grid.claim_iff_log_clique, [
+    ``LogRank.Grid.all_layers,
+    ``LogRank.Grid.EveryLayer.restrict,
+    ``LogRank.Grid.LogClique.claim,
+    ``LogRank.Grid.depth_poly,
+    ``LogRank.Grid.at_log,
+    ``LogRank.Grid.log_side,
+    ``LogRank.Grid.Shared.protocol,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Grid.claim_iff_every_layer, [
+    ``LogRank.Grid.all_layers,
+    ``LogRank.Grid.LogClique.claim,
+    ``LogRank.Grid.DenseErrors.sample_many,
     ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do

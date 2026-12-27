@@ -687,6 +687,35 @@ The last quantity is the probability of the specified bit on a fixed square of p
 
 These are reductions. Neither universal finite-size bound has been established.
 
+## Smaller clique targets
+
+The [refined criterion](Lean/LogRank/GraphScale.lean) allows **any fixed** integer $k\ge0$. For this $k$, the original conjecture is equivalent to the following test. There exist fixed $A,t\in\mathbb N$ such that, for each $R\ge1$, some $1\le n\le A H(R)^t$ works for all graphs of order $2^n$ and adjacency-plus-identity rank at most $(R+1)^2$. The required clique size is
+$$
+ 16(n+1)\left(1+\left\lfloor\frac{R}{(n+1)^{2k}}\right\rfloor\right).
+$$
+In particular $k=1$ gives a size at most $16(R/(n+1)+n+1)$. The statement for each fixed $k$ gives no uniformity in a growing $k$.
+
+**Quantitative bound.** For any $L\ge1$, suppose the same graph hypothesis at $R,n$ holds with $L^2$ replacing $(n+1)^{2k}$ in the denominator. [CliqueAt.sharp](Lean/LogRank/GridSharp.lean) gives every Boolean table of rank at most $R$ a protocol of depth at most
+$$
+ 5H(R)(16(n+1)+4+H(R)) + 400000L+4.
+$$
+The proof [inverts sampling directly](Lean/LogRank/GridInversion.lean). Set $D=1+\lfloor R/L^2\rfloor$. Every subtable has a rectangle of relative area at least $2^{-16(n+1)}$ with error fraction at most $1/(2D)$. Sparse cleanup costs $O(1+\sqrt{s/D})$ at current rank cap $s$. [Two successive halvings](Lean/LogRank/GridSchedule.lean) reduce the excess geometrically. This puts $L$ outside the factor $H(R)$ in the final bound. With the earlier threshold $32R(n+1)$ no cleanup is needed and [GraphAt.direct](Lean/LogRank/CliqueTrade.lean) gives depth $H(R)(16(n+1)+4+H(R))+4$ for positive $R$.
+
+This calculation leaves open whether a fixed logarithmic clique threshold suffices in the Boolean graph formulation. A choice $L$ of order $\sqrt R$ would incur a term of that order in this estimate.
+
+## A logarithmic common clique
+
+[LogClique.lean](Lean/LogRank/LogClique.lean) proves the following equivalence for **each fixed positive integer** $C$. There exist uniform $A,p\in\mathbb N$ such that, for every $R\ge1$, one can choose $1\le n\le A H(R)^p$ with the following property. Put
+$$
+ t=16CR,\qquad N=2^{tn}.
+$$
+Given any $t$ simple graphs on the same $N$ labeled vertices, each satisfying $\operatorname{rank}_{\mathbb R}(A_i+I)\le(R+1)^2$, some **one set** of $(\log_2 N)/C$ vertices is a clique in every graph. The graphs can depend on one another in arbitrary ways. The rank cap applies separately to each layer.
+
+* **Menus to a common clique.** [SharedMenus](Lean/LogRank/SharedMenus.lean) converts a true-color menu in each layer to a diagonal cover and assigns a tuple of cover indices to every vertex. If the menu size is at most $2^d$, the largest class has at least $N/2^{td}$ vertices. Taking $n=2(d+1)$ works for every layer count $t$ simultaneously and gives a common clique of size $tn$. This direction uses the finite-cover theorem from Chapter 7.
+* **A common clique to a protocol.** If both colors pass the dense-error obstruction on a table of rank at most $R$, sample $t$ independent pairs of lists, each of length $2^{t(n+1)}$. On any fixed injection of $m=16Rn$ positions, the probability of a constant principal square in every coordinate, with possibly different colors, is at most $(4\cdot2^{-4nm})^t$. The [union estimate](Lean/LogRank/ParallelSampling.lean) over all injections is strictly below one. On the other hand at least $2^{tn}$ positions have the same tuple of diagonal colors. The [mirror construction](Lean/LogRank/SharedClique.lean) on those positions gives $t$ graphs meeting the individual rank cap. Any common clique supplies just such an injection. This contradiction yields the [protocol](Lean/LogRank/SharedProtocol.lean) of depth at most $H(R)(16n+4+H(R))+4$.
+
+The condition concerns an intersection with a prescribed number of low-rank factors. A bound on the rank of an arbitrary single graph does not assert the existence of such a factorization. Neither direction proves the required uniform common-clique bound.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.

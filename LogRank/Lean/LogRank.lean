@@ -42,3 +42,4 @@ public import LogRank.ChargeCriterion
 public import LogRank.ApproximationBudget
 public import LogRank.SeparationProtocol
 public import LogRank.RankRamseyCriterion
+public import LogRank.LogClique
