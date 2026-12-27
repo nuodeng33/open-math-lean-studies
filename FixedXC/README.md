@@ -4,6 +4,8 @@
 
 [Paper](Paper/fixed-dimension.pdf) · [LaTeX source](Paper/fixed-dimension.tex) · [Manuscript review](Verification/paper-review.md)
 
+[Preprint v1 · DOI 10.5281/zenodo.25680563](https://doi.org/10.5281/zenodo.25680563) · [Lean and source ZIP](https://zenodo.org/records/25680563/files/FixedXC-source-v1.zip?download=1) · [Public record](Publication/README.md) · [Follow-up on the planar issue](https://github.com/google-deepmind/formal-conjectures/issues/12315#issuecomment-8116238964)
+
 For each fixed ordinary rank bound $r$, there is a number $0<\eta_r\le 1/2$ such that **every** nonnegative real matrix with $n\ge 1$ rows and rank at most $r$ has a nonnegative factorization of width at most $2n^{1-\eta_r}$. The columns may be indexed by an arbitrary set. There is one dictionary shared by all columns.
 
 For $r=d+1$, the same estimate bounds the number of relative facets of a bounded polytope projecting exactly and linearly onto a given real polytope in dimension $d$. One may take $n$ to count vertices or facets of the input, separately. The saving is positive and extremely small. The general $O_d(\sqrt n)$ upper bound is left open. The argument gives no efficient factorization algorithm or bit bound.

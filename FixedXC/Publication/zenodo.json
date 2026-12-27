@@ -1,0 +1,40 @@
+{
+  "doi": "10.5281/zenodo.25680563",
+  "url": "https://zenodo.org/records/25680563",
+  "title": "Power savings for nonnegative rank and extension complexity in fixed dimension",
+  "version": "v1",
+  "date": "2026-12-27",
+  "creator": "Minrui Xu",
+  "orcid": "0009-0004-9123-7093",
+  "license": "CC BY 4.0",
+  "type": "Preprint",
+  "source": "https://github.com/nuodeng33/open-math-lean-studies/tree/9e373dbd5c6b44b3d4686c328edf38ee426fd5c4/FixedXC",
+  "files": [
+    {
+      "name": "fixed-dimension.pdf",
+      "size": 480798,
+      "md5": "6a72ede86d72f93852fd7c1e3595f565",
+      "sha256": "a21de97c1c97c895ea3edb8fe00dc8deacb529b824a05005f8d5abb772c94efc"
+    },
+    {
+      "name": "fixed-dimension.tex",
+      "size": 116505,
+      "md5": "3153f4badd51509e99a0703f001e4ebc",
+      "sha256": "5653a0352e336abcebf3b36850d620ea9eb9c1a4fc442e9777f6e0cbcd1dab74"
+    },
+    {
+      "name": "FixedXC-source-v1.zip",
+      "size": 890957,
+      "md5": "3923f5bcd153d523d7b8a443fdbc1c83",
+      "sha256": "4b29c7b534915388ccb987d7daee0f6c4017d7827acb6a04c6668b0b0b875d58"
+    }
+  ],
+  "descriptions": [
+    {
+      "description": "For each fixed rank bound r there is a positive exponent saving η(r). Every nonnegative real matrix of ordinary rank at most r with n rows has a common nonnegative factorization of width at most 2 n^(1−η(r)), even for an arbitrary column index set. For a real polytope in fixed dimension d this gives a bounded linear extension with at most 2 n^(1−η(d+1)) relative facets. The input count n can be its vertex count or its facet count.\n\nThis answers the sublinear part of the question in §13 of Kwan, Sauermann and Zhao (https://doi.org/10.1090/tran/8614) and proves Shitov’s Conjecture 6.3 (https://doi.org/10.1070/IM8698). The exponent saving is very small. A general square-root upper bound in higher dimensions remains outside the result. The earlier planar paper is at https://doi.org/10.5281/zenodo.25666351.\n\nThe paper also gives square-root bounds for weakly oriented spatial samples and separates the cost of an endpoint chart cover from actual extension complexity on a paraboloid grid. A separate application uses Chapter 7 of Xu and Wang, Structural Competition in Computation (https://doi.org/10.5281/zenodo.25578336), and develops the rate question of §10.9 for bounded nonnegative dictionaries. On a nonempty compact convex target in the unit cube with linear span dimension s, the optimal uniform error using j dictionaries of width 1 ≤ w < s has order j^(−1/(s−w)). Finite exact coverage begins at width s.\n\nThe archive includes the LaTeX source, Lean 4.37.1 proofs, exact arithmetic examples and verification records. The check compiled 166 local modules with --trust=0 and ran a fresh kernel replay including the imports. OpenAI models assisted with proof design and derivation, implementation, verification, mathematical reviews and manuscript preparation. This preprint has not undergone external human peer review.\n\nSource and audit trail at https://github.com/nuodeng33/open-math-lean-studies/tree/9e373dbd5c6b44b3d4686c328edf38ee426fd5c4/FixedXC",
+      "descriptionType": "Abstract"
+    }
+  ],
+  "datacite": "findable",
+  "verified": "The three public downloads were compared byte for byte with the release files."
+}
