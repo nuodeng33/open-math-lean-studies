@@ -28,3 +28,4 @@ public import LogRank.SymmetricBalance
 public import LogRank.CombinedCriterion
 public import LogRank.CouplingCriterion
 public import LogRank.MaskCriterion
+public import LogRank.InertiaProtocol

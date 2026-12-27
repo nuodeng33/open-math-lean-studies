@@ -402,6 +402,27 @@ vanishes on the support of that law. In fact it vanishes on the entire surviving
 
 This leaves open the construction of masks meeting the uniform rank saving, or a proof that the full obstruction occurs at every scale.
 
+## A bit bound from generators and from inertia
+
+These estimates apply directly to a given table. They do not assume the conjecture or its failure.
+
+For a rectangular Boolean table $G$ of rank $r$, let $V$ be its column space. If $V^2\subseteq V+PV$ for a real space $P$ of dimension $m$, then [generated_bits](Lean/LogRank/GramProtocol.lean) gives a protocol costing at most
+$$
+ 2(1+m+\ell(1+r))+1
+$$
+bits. The products in the hypothesis are pointwise products of functions. The generators may be arbitrary real directions.
+
+For a real symmetric Boolean table let $m$ be the smaller of the numbers of positive and negative eigenvalues, counted with multiplicity. Zero eigenvalues do not enter either count. [InertiaProtocol.lean](Lean/LogRank/InertiaProtocol.lean) proves
+$$
+ \#\{\text{distinct rows}\}\le [2^{1+m}(1+r+m)]^2,\qquad
+ D(G)\le 2(1+m+\ell(1+r+m))+1 .
+$$
+In particular this yields a polylogarithmic protocol when the smaller index is polylogarithmic. The bound can be weak for nearly equal positive and negative counts.
+
+Here is the counting argument. For a space $U$ containing the constants and separating $n$ row profiles by binary functions, put $a_i=\dim U^i$. The integer sum $W_k=\sum_{i=0}^k 2^{k-i}a_i$ satisfies $W_k^2\ge4^k n$ when $n\le k+1$. [The split](Lean/LogRank/BooleanDimension.lean) restricts to a larger half first. Multiplication by its complementary indicator supplies an independent contribution from the other half one degree later. [BinaryCardinality.lean](Lean/LogRank/BinaryCardinality.lean) iterates this inequality. If $U^2\subseteq(1+P)U$, every degree is bounded by the corresponding layer of $(1+P)^iU$. [Adjoining one line](Lean/LogRank/MultiplierLine.lean) at most doubles the estimate on the weighted sum. [FiniteGrowth.lean](Lean/LogRank/FiniteGrowth.lean) gives $n\le (2^{1+m}\dim U)^2$.
+
+For the spectral application the [smaller spectral part](Lean/LogRank/SpectralCorrection.lean) yields a rank-at-most-$m$ correction $L$ for which $G-L$ or $L-G$ is a Gram matrix. Take $P$ to be the column space of $L$ and $U=1+V+P$. The [column space of the entrywise square](Lean/LogRank/GramSquare.lean) of a real Gram matrix is the full square of its column space. The identity $G\circ G=G$ then yields [the required inclusion](Lean/LogRank/GramGenerate.lean). The same proof applies to any stated Gram correction. No novelty claim for the individual estimates is intended.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.

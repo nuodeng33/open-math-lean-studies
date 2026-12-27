@@ -180,6 +180,13 @@ open Lean
 #print axioms LogRank.Masking.avoid
 #print axioms LogRank.Masking.claim_iff_discount
 #print axioms LogRank.Masking.failure_iff_exclusion
+#print axioms LogRank.BinaryGrowth.lower
+#print axioms LogRank.BinaryGrowth.point_bound
+#print axioms LogRank.BinaryGrowth.generated_bits
+#print axioms LogRank.BinaryGrowth.gram_fills
+#print axioms LogRank.BinaryGrowth.gram_bits
+#print axioms LogRank.BinaryGrowth.correction
+#print axioms LogRank.BinaryGrowth.inertia_bits
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -885,7 +892,35 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Masking.avoid,
     ``LogRank.Masking.obstruction,
     ``LogRank.Masking.test_of_claim,
-    ``LogRank.Masking.of_failure])]
+    ``LogRank.Masking.of_failure]),
+  (``LogRank.BinaryGrowth.lower, [
+    ``LogRank.BinaryGrowth.cost_cut,
+    ``LogRank.BinaryGrowth.split_lower,
+    ``LogRank.BinaryGrowth.two_sons]),
+  (``LogRank.BinaryGrowth.point_bound, [
+    ``LogRank.BinaryGrowth.lower,
+    ``LogRank.BinaryGrowth.upper,
+    ``LogRank.BinaryGrowth.new_line]),
+  (``LogRank.BinaryGrowth.generated_bits, [
+    ``LogRank.BinaryGrowth.point_bound,
+    ``LogRank.BinaryGrowth.unital_fills,
+    ``LogRank.computes_row_count]),
+  (``LogRank.BinaryGrowth.gram_fills, [
+    ``LogRank.BinaryGrowth.gram_square,
+    ``LogRank.BinaryGrowth.gram_defect]),
+  (``LogRank.BinaryGrowth.gram_bits, [
+    ``LogRank.BinaryGrowth.gram_fills,
+    ``LogRank.BinaryGrowth.count,
+    ``LogRank.computes_row_count]),
+  (``LogRank.BinaryGrowth.correction, [
+    ``LogRank.BinaryGrowth.rebuilt,
+    ``LogRank.BinaryGrowth.rebuild_gram,
+    ``LogRank.BinaryGrowth.rebuild_rank]),
+  (``LogRank.BinaryGrowth.inertia_bits, [
+    ``LogRank.BinaryGrowth.correction,
+    ``LogRank.BinaryGrowth.gram_count,
+    ``LogRank.BinaryGrowth.point_bound,
+    ``LogRank.computes_row_count])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
