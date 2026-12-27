@@ -31,10 +31,10 @@ test "$(cat lean-toolchain)" = "leanprover/lean4:v4.37.1"
 lean --version
 bin=$(lean --print-prefix)/bin
 packages="$PWD/.lake/packages"
-# All three input graphs use the same six Mathlib imports.
+# Include the dual-number model for the four original direction variables.
 lake exe cache get Mathlib.Algebra.BigOperators.Fin Mathlib.Algebra.MvPolynomial.Basic \
   Mathlib.Algebra.MvPolynomial.Eval Mathlib.Data.ZMod.Basic \
-  Mathlib.RingTheory.Ideal.Quotient.Operations Mathlib.Tactic.Ring
+  Mathlib.RingTheory.Ideal.Quotient.Operations Mathlib.Tactic.Ring Mathlib.Algebra.DualNumber
 cd "$root"
 if [[ -f $work/Identity.json ]]; then
   flags+=(--resume)
