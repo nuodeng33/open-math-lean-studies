@@ -565,6 +565,36 @@ POLE_REPORTS = {
                 "MultiplicationBudget.BRowBridge.wOf.eq_1": 3,
             },
         }),
+    "PoleUpperJoinedPartseb7739a9aceb": (
+        "1e35fe2972dde2be2df0472698292bc61220797836b0137464295061c6454ba7", {
+            "FirstPoleWideSystem": {
+                "MultiplicationBudget.BReflection.GeometricMass.Tail.Quartic.adjustedJ.eq_1": 3,
+            },
+        }),
+    "PoleUpperSystemsParts3413af3b3d3d": (
+        "bdfd0a15a0812eb06898b99a74f271e9306b31a58b2b08e974f529b9a50661d3", {
+            "FirstPoleWideLocal": {
+                "MultiplicationBudget.BReflection.GeometricMass.Tail.Quartic.adjustedJ.eq_1": 3,
+            },
+        }),
+    "PoleUpperJoinedParts5f35f5a05d08": (
+        "95b28b3bfd2c580b35fb540f87a78743524099398f74c14f69371c48474f4064", {
+            "FirstPoleWideRowUpper": {
+                "MultiplicationBudget.BReflection.GeometricMass.Tail.Quartic.directionN.eq_1": 3,
+            },
+            "FirstPoleWideSupport": {
+                "MultiplicationBudget.BReflection.GeometricMass.Tail.Quartic.directionN.eq_1": 3,
+            },
+            "FirstPoleWideData": {
+                "MultiplicationBudget.BReflection.GeometricMass.Tail.Quartic.e7.eq_1": 3,
+            },
+        }),
+    "PoleUpperJoinedParts60adb7a4a415": (
+        "c69d3dff4c8d2604e9c3cf6d72b4de43d682344084b92fbd03efe10ffea3a325", {
+            "FirstPoleFreeSeven": {
+                "MultiplicationBudget.BReflection.GeometricMass.Tail.Quartic.e7.eq_1": 3,
+            },
+        }),
 }
 POLE_NAMES = {name for _,signature in POLE_REPORTS.values()
               for row in signature.values() for name in row}
