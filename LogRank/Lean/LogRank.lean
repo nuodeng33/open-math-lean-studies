@@ -10,3 +10,5 @@ public import LogRank.Quarter
 public import LogRank.LinearApprox
 public import LogRank.SparseCriterion
 public import LogRank.TubeCriterion
+public import LogRank.Clipped
+public import LogRank.GreedyProtocol

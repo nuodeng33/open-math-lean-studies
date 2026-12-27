@@ -62,6 +62,13 @@ open Lean
 #print axioms LogRank.sparse_rank_block
 #print axioms LogRank.Stable.no_local_basis
 #print axioms LogRank.SparseBasisApprox.drop
+#print axioms LogRank.Stable.clipped_barrier
+#print axioms LogRank.Greedy.select
+#print axioms LogRank.Greedy.strip_of_edits
+#print axioms LogRank.Sparse.Edits.greedy_menu
+#print axioms LogRank.Stable.greedy_rigidity
+#print axioms LogRank.Sparse.Rule.greedy_stable
+#print axioms LogRank.Sparse.Rule.greedy_protocol
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -255,7 +262,43 @@ private def expected : List (Name × List Name) := [
   (``LogRank.Stable.no_local_basis, [
     ``LogRank.Stable.no_dense_shrink]),
   (``LogRank.SparseBasisApprox.drop, [
-    ``LogRank.rank_round_of_det])]
+    ``LogRank.rank_round_of_det]),
+  (``LogRank.Stable.clipped_barrier, [
+    ``LogRank.clipped_block,
+    ``LogRank.clipped_basis,
+    ``LogRank.clipped_tube,
+    ``LogRank.small_tube_rank,
+    ``LogRank.tube_partition_general,
+    ``LogRank.Energy.basis_rank]),
+  (``LogRank.Greedy.select, [
+    ``LogRank.Greedy.cost_of_mean,
+    ``LogRank.Greedy.rate_step,
+    ``LogRank.Greedy.rate_total,
+    ``LogRank.Greedy.grow,
+    ``LogRank.Greedy.rrank_insert]),
+  (``LogRank.Greedy.strip_of_edits, [
+    ``LogRank.Greedy.clean,
+    ``LogRank.Greedy.select,
+    ``LogRank.rank_cross]),
+  (``LogRank.Sparse.Edits.greedy_menu, [
+    ``LogRank.Sparse.Edits.greedy,
+    ``LogRank.Greedy.strip_of_edits,
+    ``LogRank.realMenuMin_zero_iff,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Stable.greedy_rigidity, [
+    ``LogRank.Sparse.stable_rank_barrier,
+    ``LogRank.Greedy.strip_of_edits]),
+  (``LogRank.Sparse.Rule.greedy_stable, [
+    ``LogRank.Stable.greedy_rigidity]),
+  (``LogRank.Sparse.Rule.greedy_protocol, [
+    ``LogRank.Sparse.fractional_protocol,
+    ``LogRank.Sparse.Edits.greedy,
+    ``LogRank.Greedy.strip_of_edits,
+    ``LogRank.Sparse.transport_edits,
+    ``LogRank.StripStep.compute,
+    ``LogRank.finite_reduction,
+    ``LogRank.sendLeft,
+    ``LogRank.Greedy.rate_step])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

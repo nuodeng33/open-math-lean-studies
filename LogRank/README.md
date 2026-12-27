@@ -64,6 +64,30 @@ $$
 
 The proof groups the $e$ coordinates into $256b$ parts and keeps rows with one common set of parts where squared error exceeds $1/16$. At most $16b$ parts can be exceptional. A [minor estimate](Lean/LogRank/TubeRank.lean) controls the true rank of the remaining parts. [EuclideanFit.menu](Lean/LogRank/TubeCriterion.lean) converts the resulting family to a zero-error menu of actual real subspaces under the sufficient inequality $256b(q(H(e)+4)+1)\le e$. Its budget is $\lfloor e/2\rfloor$, half the length of the chosen list, which is half the rank when the list is a basis. The [energy estimate](Lean/LogRank/EnergyBasis.lean) is a separate projection lemma. Its general upper bound alone does not establish this sufficient inequality.
 
+### Counting surviving columns
+
+[Greedy.select](Lean/LogRank/GreedyBasis.lean) uses per-entry acceptance weights $0\le w_{xy}\le1$ on $S\times T$ with average loss $\mathbb E(1-w)\le b/r\le1/4$, for positive $r$. If every subset of at least half of $S$ has rank at least $k$ against all original columns, where $k\le r$, one can choose a subset $I$ of rank at least $k$ with
+
+$$
+\sum_{y\in T}\prod_{x\in I} w_{xy}\ \ge\ 2^{-4b}|T|.
+$$
+
+At each step at least half of $S$ lies outside the current span. The score of column $y$ is multiplied by its acceptance weight on the next selected row. Its guaranteed rate, averaged over the available choices, is at least $\max(0,1-2\mathbb E_{x\in S}(1-w_{xy}))$. The potential incorporates the remaining powers of the individual rates. Jensen's inequality gives the starting bound.
+
+For exact agreement with an arbitrary real matrix $L$, [Greedy.strip_of_edits](Lean/LogRank/GreedyClean.lean) yields one of two full strips, with at least half of $S$ or at least $2^{-4b}$ of $T$. Each alternative has rank at most $\lfloor(r+\operatorname{rank} L)/2\rfloor$ in the ambient table of rank at most $r$.
+
+For the uniform [Sparse.Rule](Lean/LogRank/SparseCriterion.lean), fix integers $R,a,b,g$ with $g\ge2$. For **every** table of rank $2\le u\le R$ suppose some submatrix retains at least a $2^{-a}$ fraction on each side and agrees, up to a $b/u$ fraction of the submatrix entries, with a real matrix of rank at most $(1-1/g)u$. Then [Sparse.Rule.greedy_protocol](Lean/LogRank/GreedyProtocol.lean) gives an actual deterministic binary protocol for every table of rank at most $R$, at cost at most
+
+$$
+2g H(R)\big(a+8b+1+H(R)\big)+8b+3.
+$$
+
+[Sparse.Edits.greedy_menu](Lean/LogRank/GreedyRigidity.lean) gives the corresponding one-step zero-error subspace menu, choosing the sending side before the inputs. [Stable.greedy_rigidity](Lean/LogRank/GreedyRigidity.lean) rules out the stated fit for rank $r\ge2$ when $4b\le r$ and the stability exponent is at least $2g(a+4b+2)$. These results give no universal choice of the three parameters with polylogarithmic growth.
+
+### Clipped loss
+
+Separately, [clipped_block](Lean/LogRank/Clipped.lean) accepts arbitrary real fits $L$ of rank $q$ with mean $\min(1,|M_{xy}-L_{xy}|^2)$ at most $b/(4r)$ over a Boolean matrix $M$ of rank at most $r$, for positive integers $r,b$. It yields an exact submatrix of relative area at least $2^{-256b-2}$ and rank at most the tube bound above with $e=r$. Selecting the lightest half (or more) of the columns before choosing an actual basis ensures that enough rows have bounded total clipped loss. On a bucket of total clipped loss at most $1/16$, no clipping was active. [Stable.clipped_barrier](Lean/LogRank/Clipped.lean) applies this to every sufficiently large submatrix.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.

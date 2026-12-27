@@ -34,7 +34,8 @@ theorem tubeBound_half (hb : 0 < b)
 
 variable [Fintype X] [Fintype Y]
 
-/-- A direct cover by real row spaces of half the original dimension. -/
+/-- A direct cover by real row spaces of dimension at most half the list length.
+For a basis, the list length equals the original rank. -/
 theorem EuclideanFit.half_library (hf : EuclideanFit f r q b) (hb : 0 < b)
     (hc : 256*b*(q*(height r+4)+1) ≤ r) :
     Library (Thin f (r/2)) Finset.univ (2^(256*b)*((bitMatrix f).rank+1)) :=
