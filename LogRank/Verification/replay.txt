@@ -1,0 +1,159 @@
+2026-12-27T10:02:21+00:00 Compiling --trust=0 -j1 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+plausible a8bf4891aaf66ddc65658bd750547a9bf92d24e9
+LeanSearchClient bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c
+importGraph f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4
+proofwidgets b73b2425e20b658d63cd5ae2ed30be6348834470
+aesop ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2
+Qq 18f91fdfbd847b5caa9f53cab0431d61a070bb7e
+batteries 18769424d1fbdc9c879be31a1c59d2f3aa5622b1
+Cli 34f029c3662d55f9d83b8231c636030769aaa555
+[1/24] LogRank.Basic 248f7b3e3dedef1d48c766b250a32d65673746cec024da2b719aff1357510c1a
+LogRank/Basic.lean:4:0: warning:
+'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+[2/24] LogRank.Extraction 66d343c963b2235b56a2a294ff695c031e45f68dee699a5bf5a34bdc5318c885
+[3/24] LogRank.Protocol 7e8556af7093c7b8a6ad7e39499deadd3c3e66d2c3b3c7b2cc0119e143f6cf37
+[4/24] LogRank.Messages a8916cba6bd39420326d22c770bb7b95c86235da7fed3d9834c92861040b7067
+[5/24] LogRank.RowCodes ed9734b25ecea4da2ebf9d7b7c3ac56910fde4485f9e3061fd074407390cfadc
+[6/24] LogRank.RowCodesReduced c2245302df77c54deb296466827377392c70a82821eee8aa23c249b54da451a3
+[7/24] PolygonXC.Basic a1683c602e9edb288e76106b71351beda16d2c6659e648ebb1e06917033a0d32
+[8/24] LogRank.Width 76fdcb9becdc8b8339e087046b57a70a4a33c2b8816eb6e35929bc8fea646054
+[9/24] LogRank.Growth 3555eb84f465d5e9ada4559f920e57210eec8db49c11e04450cb747d8e35a44f
+[10/24] LogRank.Halving d311f71baf832346b01bc80926f18f03e598271e6f47d4e86f3df0e284fa6172
+[11/24] StructureCompetition.Basic 5d0abfccfe525bd4b71f803a1290c63ebabdfedfc89e3aeb92d8ce13fe36bd45
+[12/24] StructureCompetition.MenuError a3c8fc7388612d906ace0689cbd32d18a5903388c0cc4bf48c40a7949dd7a4ff
+[13/24] StructureCompetition.FiniteCover 4a3578ec3eef06393d98019de752792ad0c710966ad0f30ef9d6270972a10960
+[14/24] LogRank.Menu 629b8c68e0720b4cecf675443e0b768512f5de43f55b15aa0aa4a9d856142607
+[15/24] LogRank.MenuStable b5e130ffef1d26a4663b963cda8a11dc56b318f9e842c66fd949bb513f401e62
+[16/24] LogRank.Criteria b04dbbb669de0efa8dbf992b4865dba115e1ef7894a3a8ba5f34d5802d0e478d
+[17/24] LogRank.Strips c8d7b4c3ce0fc435a9e431e1b1a6842f4a4545ca32708143a7000ab8d18aca90
+[18/24] LogRank.Recursion 4885220fe96a3bd68008a25d1891b120c65a2adf3a0f02e3db9567b77a92e980
+[19/24] LogRank.RankDrop a9d003083f97df0d9c0a27a7e85c737cefdd73517028d1c53336de6f0ff5a911
+[20/24] LogRank.RankDropBalanced 829e50d62a1686220a237f47a3517a940685329b885950554a18433c3089577f
+[21/24] LogRank.LargeBlock 3520b420fdde0e7aaf43ccf613c754a621d89b33b21a22b28e4380430ad9cd93
+[22/24] LogRank.CriterionHalf 8e1e7667e595c2525fbb74dd4c82b4d116cbadd2a8868a9f74a2f65bf992925e
+[23/24] LogRank.LargeBlockLibrary 4a88bb15cafbcda163d033da44aeebcbddacb89a14431c712f081f9cc5b5e5aa
+[24/24] LogRank e09a5aecd7b6bf1efa561d2c7bcf7c61b4a4a4a4dd75811dc4acfcaf13ae6e43
+2026-12-27T10:03:00+00:00 Checking declarations and dependencies
+'LogRankConjecture.log_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.computes_rank_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.finite_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.computes_of_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.claim_iff_polyCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.claim_iff_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.claim_iff_menus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.claim_iff_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.claim_iff_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.menus_iff_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.menu_gap_of_failed_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.MenuObservation.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.MenuObservation.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.balancedRank_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.balancedRank_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.balanced_direction_of_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.computes_balanced_strip_of_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.computes_cover_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogRank.computes_cover_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE LogRank.Basic
+MODULE LogRank.Extraction
+MODULE LogRank.Protocol
+MODULE LogRank.Messages
+MODULE LogRank.RowCodes
+MODULE LogRank.RowCodesReduced
+MODULE PolygonXC.Basic
+MODULE LogRank.Width
+MODULE LogRank.Growth
+MODULE LogRank.Halving
+MODULE StructureCompetition.Basic
+MODULE StructureCompetition.MenuError
+MODULE StructureCompetition.FiniteCover
+MODULE LogRank.Menu
+MODULE LogRank.MenuStable
+MODULE LogRank.Criteria
+MODULE LogRank.Strips
+MODULE LogRank.Recursion
+MODULE LogRank.RankDrop
+MODULE LogRank.RankDropBalanced
+MODULE LogRank.LargeBlock
+MODULE LogRank.CriterionHalf
+MODULE LogRank.LargeBlockLibrary
+MODULE LogRank
+PROOF LogRankConjecture.log_lower_bound -> LogRank.Computes.rank_le
+PROOF LogRankConjecture.log_lower_bound -> LogRank.width_rank
+PROOF LogRankConjecture.log_lower_bound -> LogRank.computes_min
+PROOF LogRank.computes_rank_succ -> LogRank.row_separator
+PROOF LogRank.computes_rank_succ -> LogRank.sendLeft
+PROOF LogRank.finite_reduction -> LogRank.row_card
+PROOF LogRank.finite_reduction -> LogRank.column_card
+PROOF LogRank.finite_reduction -> LogRank.pull_protocol
+PROOF LogRank.computes_of_covers -> LogRank.sendLeft
+PROOF LogRank.computes_of_covers -> LogRank.sendRight
+PROOF LogRank.claim_iff_polyCost -> LogRank.computes_iff
+PROOF LogRank.claim_iff_polyCost -> LogRank.log_height
+PROOF LogRank.claim_iff_covers -> LogRank.protocol_width
+PROOF LogRank.claim_iff_covers -> LogRank.width_covers
+PROOF LogRank.claim_iff_covers -> LogRank.computes_of_covers
+PROOF LogRank.claim_iff_menus -> LogRank.claim_iff_covers
+PROOF LogRank.claim_iff_menus -> LogRank.covers_iff_menu
+PROOF LogRank.claim_iff_menus -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.claim_iff_width -> LogRank.claim_iff_covers
+PROOF LogRank.claim_iff_width -> LogRank.color_rank_le
+PROOF LogRank.claim_iff_width -> LogRank.protocol_width
+PROOF LogRank.claim_iff_half -> LogRank.direction_of_covers
+PROOF LogRank.claim_iff_half -> LogRank.rank_cross
+PROOF LogRank.claim_iff_half -> LogRank.HalfRule.compute
+PROOF LogRank.claim_iff_half -> LogRank.Extracts.library
+PROOF LogRank.claim_iff_half -> LogRank.sendLeft
+PROOF LogRank.claim_iff_half -> LogRank.finite_reduction
+PROOF LogRank.menus_iff_half -> LogRank.claim_iff_menus
+PROOF LogRank.menus_iff_half -> LogRank.claim_iff_half
+PROOF LogRank.menus_iff_half -> StructureCompetition.W_le_iff_closed_nbhd_cover
+PROOF LogRank.menu_gap_of_failed_direction -> LogRank.no_cover_iff_gap
+PROOF LogRank.menu_gap_of_failed_direction -> LogRank.direction_of_covers
+PROOF LogRank.MenuObservation.half -> LogRank.MenuObservation.encode
+PROOF LogRank.MenuObservation.half -> LogRank.MenuObservation.decode
+PROOF LogRank.MenuObservation.gap -> LogRank.MenuObservation.adaptive
+PROOF LogRank.balancedRank_drop -> LogRank.rank_cross
+PROOF LogRank.balanced_direction_of_covers -> LogRank.balancedRank_drop
+PROOF LogRank.balanced_direction_of_covers -> LogRank.large_block_of_covers
+PROOF LogRank.computes_balanced_strip_of_covers -> LogRank.balanced_library_of_covers
+PROOF LogRank.computes_balanced_strip_of_covers -> LogRank.Library.compute
+PROOF LogRank.computes_cover_rank -> LogRank.balanced_library_of_covers
+PROOF LogRank.computes_cover_rank -> LogRank.Library.compute
+PROOF LogRank.computes_cover_rank -> LogRank.balancedRank_zero
+PROOF LogRank.computes_cover_rank -> LogRank.Covers.pullInputs
+PROOF LogRank.computes_cover_height -> LogRank.computes_cover_rank
+PROOF LogRank.computes_cover_height -> LogRank.balancedRank_le
+PASS 24 modules, 385 declarations, 287 theorem constants
+2026-12-27T10:03:02+00:00 Replaying local modules with leanchecker -v
+replaying StructureCompetition.FiniteCover
+replaying StructureCompetition.MenuError
+replaying StructureCompetition.Basic
+replaying PolygonXC.Basic
+replaying LogRank
+replaying LogRank.LargeBlock
+replaying LogRank.MenuStable
+replaying LogRank.Menu
+replaying LogRank.Protocol
+replaying LogRank.RowCodes
+replaying LogRank.LargeBlockLibrary
+replaying LogRank.Width
+replaying LogRank.Messages
+replaying LogRank.Criteria
+replaying LogRank.RankDrop
+replaying LogRank.RowCodesReduced
+replaying LogRank.Basic
+replaying LogRank.CriterionHalf
+replaying LogRank.Growth
+replaying LogRank.Recursion
+replaying LogRank.Extraction
+replaying LogRank.RankDropBalanced
+replaying LogRank.Strips
+replaying LogRank.Halving
+2026-12-27T10:03:26+00:00 Replaying all imports with leanchecker -v --fresh LogRank
+replaying LogRank with --fresh
+2026-12-27T10:10:02+00:00 Replay complete. Local object hashes unchanged.
+Verified 24 modules and their proof dependencies.
