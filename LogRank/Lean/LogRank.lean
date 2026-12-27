@@ -17,3 +17,4 @@ public import LogRank.BatchMenu
 public import LogRank.SquareExact
 public import LogRank.ProductCriterion
 public import LogRank.RelationCriterion
+public import LogRank.ExceptionalExact

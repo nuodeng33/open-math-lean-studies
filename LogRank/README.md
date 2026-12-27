@@ -170,6 +170,28 @@ On the support of $w$, every row satisfies a homogeneous system of rank at least
 
 In particular [Stable.expands](Lean/LogRank/RelationStable.lean) proves strict expansion $\dim(VS)>(1-1/g)r\dim S$ simultaneously for every such parameterized space inside the degree-$h$ features on a table stable at that degree with exponent at least $132h^4$. Transposition gives the same statement on the other side. The existence of suitable witnesses for arbitrary tables remains open.
 
+## Product increments after a choice of control functions
+
+This test keeps the full original rank on the side under study. Write $V$ for the column space on the row domain, $r=\dim V$, and $h$ for a positive integer parameter. Call a function space encoded at $h$ if it has a common polynomial description by at most $h$ real functions and total degree at most $2^h$, as above. In particular **every** space of dimension at most $h$ is encoded.
+
+Fix any encoded control space $P$ containing $1$. Put $O=(V+\mathbb R1)P$ and
+$$
+z(U)=\dim(O+VU)-\dim O.
+$$
+[Outside](Lean/LogRank/ExceptionalCriterion.lean) means there exists a single $B\subseteq V$ of dimension strictly less than $r/h$ such that
+$$
+ z(U)>(1-1/h)r\dim U
+$$
+for **all** nonzero encoded $U\subseteq V$ with $U\cap B=0$. The space $B$ may depend on $P$. The bound applies to a whole block of directions at once.
+
+[Locked.outside](Lean/LogRank/ExceptionalCriterion.lean) proves this for every such $P$ if $H(r)\le h$, $K=64h^2\le r$, and every row strip of relative size at least $2^{-(64K^3+512h^2)}$ has rank strictly above $r-\lceil r/(2K)\rceil$. The hypothesis concerns just one orientation.
+
+* First make [one common restriction](Lean/LogRank/ThickRestriction.lean) for the space $(V+\mathbb R1)P^{2^{20h}}$. Every nonzero restricted member then has an absolute support fraction at least the reciprocal of the unrestricted space dimension. This gives [simultaneous expansion](Lean/LogRank/UniformExpansion.lean).
+* On this restriction choose $S=P^j$ with $\dim(PS)\le(1+1/K)\dim S$ by [comparing consecutive powers](Lean/LogRank/SlowPower.lean). All the spaces $S+US$ stay in the specified ambient space.
+* Maximize $\dim B$ subject to $\dim(S+BS)\le\dim S+(1-1/(4h))\dim B\dim S$. [Accounting modulo the common space](Lean/LogRank/ExceptionalSpace.lean) bounds $\dim B$ and rules out the same saving for any nonzero disjoint block. Finally $V(S+US)$ has dimension at most $(r+1)\dim(PS)+z(U)\dim S$ by [lifting the quotient](Lean/LogRank/ProductIncrement.lean). Comparison with uniform expansion proves the displayed strict bound. Dimensions of $B,U$ in this step are taken before the common restriction.
+
+**Equivalent target.** [claim_iff_exceptional](Lean/LogRank/ExceptionalExact.lean) asks for uniform natural $A,p$. Put $h=(A+3)H(r)^{p+1}$. For each table with $r\ge64h^2$, it must be possible to choose a side and retain at least a $2^{-h}$ fraction of it, **still of rank $r$**, on which some encoded $P$ containing $1$ violates Outside. Explicitly, for each proposed exceptional space, an offending disjoint block may be chosen afresh. The reverse implication uses the strip bound, and handles smaller ranks by the elementary protocol. For the forward implication, [pad_thin](Lean/LogRank/ExceptionalPad.lean) augments a large half-rank strip by an information set for the missing directions. Those directions are then closed under multiplication by the columns, so constant controls already suffice. Existence of such restrictions and witnesses on all tables has not been proved.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.

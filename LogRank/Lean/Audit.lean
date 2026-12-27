@@ -106,6 +106,13 @@ open Lean
 #print axioms LogRank.Stable.expands
 #print axioms LogRank.claim_iff_relations
 #print axioms LogRank.claim_iff_product_choice
+#print axioms LogRank.ProductGrowth.thick_set
+#print axioms LogRank.Relations.Encoded.size
+#print axioms LogRank.Exceptional.Locked.expands
+#print axioms LogRank.Exceptional.Locked.outside
+#print axioms LogRank.Exceptional.outside_of_stable
+#print axioms LogRank.Exceptional.pad_thin
+#print axioms LogRank.Exceptional.claim_iff_exceptional
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -513,7 +520,33 @@ private def expected : List (Name × List Name) := [
   (``LogRank.claim_iff_product_choice, [
     ``LogRank.PolyChoice.claim,
     ``LogRank.ProductGrowth.small_growth,
-    ``LogRank.Stable.expands])]
+    ``LogRank.Stable.expands]),
+  (``LogRank.ProductGrowth.thick_set, [
+    ``LogRank.Exposes.decrease]),
+  (``LogRank.Relations.Encoded.size, [
+    ``LogRank.Scores.rank_evaluation]),
+  (``LogRank.Exceptional.Locked.expands, [
+    ``LogRank.Deficit.library,
+    ``LogRank.kernel_menu]),
+  (``LogRank.Exceptional.Locked.outside, [
+    ``LogRank.Exceptional.maximum,
+    ``LogRank.Exceptional.saves.account,
+    ``LogRank.Exceptional.Locked.expands,
+    ``LogRank.ProductGrowth.thick_set,
+    ``LogRank.Exceptional.layer_upper,
+    ``LogRank.Relations.Encoded.size]),
+  (``LogRank.Exceptional.outside_of_stable, [
+    ``LogRank.Exceptional.Locked.outside,
+    ``LogRank.Sparse.stable_rank_barrier]),
+  (``LogRank.Exceptional.pad_thin, [
+    ``LogRank.Exceptional.pad,
+    ``LogRank.rank_restrict_rows]),
+  (``LogRank.Exceptional.claim_iff_exceptional, [
+    ``LogRank.Exceptional.pad_thin,
+    ``LogRank.Exceptional.Locked.outside,
+    ``LogRank.Exceptional.Locked.transfer,
+    ``LogRank.claim_iff_real_menu,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
