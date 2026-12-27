@@ -90,6 +90,13 @@ open Lean
 #print axioms LogRank.claim_iff_fixed_square
 #print axioms LogRank.claim_iff_exact_square
 #print axioms LogRank.not_claim_iff_rigid
+#print axioms LogRank.Caps.cover_step
+#print axioms LogRank.Caps.Certificate.menu
+#print axioms LogRank.ProductGrowth.small_growth
+#print axioms LogRank.ProductGrowth.control_on_support
+#print axioms LogRank.SmallProduct.menu
+#print axioms LogRank.Stable.product_obstruction
+#print axioms LogRank.PolyProduct.claim
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -426,7 +433,41 @@ private def expected : List (Name × List Name) := [
   (``LogRank.not_claim_iff_rigid, [
     ``LogRank.claim_iff_exact_square,
     ``LogRank.Sample.Rigid.communication,
-    ``LogRank.computes_rank_succ])]
+    ``LogRank.computes_rank_succ]),
+  (``LogRank.Caps.cover_step, [
+    ``LogRank.Caps.shifted,
+    ``LogRank.Caps.detected,
+    ``LogRank.Scores.spanner]),
+  (``LogRank.Caps.Certificate.menu, [
+    ``LogRank.Caps.cover_step,
+    ``LogRank.Caps.accuracy,
+    ``LogRank.Caps.Control.refine_many,
+    ``LogRank.realMenu_zero_iff,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.ProductGrowth.small_growth, [
+    ``LogRank.ProductGrowth.minimize,
+    ``LogRank.ProductGrowth.petridis,
+    ``LogRank.ProductGrowth.extend,
+    ``LogRank.ProductGrowth.increment]),
+  (``LogRank.ProductGrowth.control_on_support, [
+    ``LogRank.ProductGrowth.small_growth,
+    ``LogRank.ProductGrowth.moment_le]),
+  (``LogRank.SmallProduct.menu, [
+    ``LogRank.ProductGrowth.petridis,
+    ``LogRank.Caps.Certificate.menu,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Stable.product_obstruction, [
+    ``LogRank.Stable.exposed,
+    ``LogRank.Caps.Certificate.extracts,
+    ``LogRank.ProductGrowth.control_on_support,
+    ``LogRank.rank_round_table]),
+  (``LogRank.PolyProduct.claim, [
+    ``LogRank.Stable.product_obstruction,
+    ``LogRank.Caps.size_cost,
+    ``LogRank.StableRule.half,
+    ``LogRank.PolyHalf.claim,
+    ``LogRank.Caps.cover_step,
+    ``LogRank.ProductGrowth.small_growth])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

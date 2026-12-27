@@ -143,6 +143,17 @@ There are uniform natural constants $A,p$ such that for every $r\ge 2$ and $N\ge
 
 The universal assertion and its negation are both unresolved here. The checked results are the equivalences, the quantitative reductions, and the conditional lower bound.
 
+## A product-space sufficient condition
+
+[ProductCriterion.lean](Lean/LogRank/ProductCriterion.lean) proves $ \mathrm{PolyProduct}\Rightarrow\mathrm{Claim} $. The following condition is still unproved in general.
+
+* For each table of rank $r\ge2$, choose an orientation and $r$ spanning columns. Subtract a real matrix $B$ of rank at most $\lceil r/2\rceil-1$ on those columns, with squared residual row norms at most $r+1$.
+* Choose a function space $V$ containing the residual columns and $1$, and a nonzero space $S$ in the span of degree-at-most-$m$ row features. The pointwise product span must satisfy $\dim(VS)\le K\dim S$, with $K\ge1$ and both $m,K$ bounded by a common polynomial in $H(r)$.
+
+The [linear growth argument](Lean/LogRank/ProductGrowth.lean) uses a Petridis-type minimization with a shifted dimension. It produces one nonzero $U\subseteq S$ with $\dim(V^jU)\le K^j\dim S$ simultaneously for every $j$. Functions may vanish. The proof accounts for the kernel of multiplication by each function.
+
+Take any nonzero $a\in U$. On its support every translated Gram matrix of the residual vectors, raised entrywise to a positive power $d$ with $2^d\ge\dim S$, has rank at most $(2K)^d$. This follows by [multiplying by $a$ and dividing on its support](Lean/LogRank/ProductMoment.lean). The [ball refinement](Lean/LogRank/CapStep.lean) uses a maximum-minor spanning family to shrink the squared radius by a factor $1-1/(4L^2)$ with at most $1+2L^d$ choices per step, where $L=2K$. Iteration gives the precision required for exact rank rounding. [ProductMenu.lean](Lean/LogRank/ProductMenu.lean) obtains an actual rank menu on this support. A lower bound on the support fraction uses stability at the appropriate feature degree. No unconditional support fraction is assumed.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.
