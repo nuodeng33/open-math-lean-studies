@@ -31,11 +31,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Check the original input and install pinned arithmetic
-        run: |
-          python -B -X utf8 "$DRIVER" --check
-          echo "python-flint==0.9.0 --hash=sha256:376b88cacd30612479e839ffdba887599d3f9c8c0e214852bf80bb2b194e4d76" > "$RUNNER_TEMP/flint.txt"
-          python -m pip install --only-binary=:all: --require-hashes --no-deps -r "$RUNNER_TEMP/flint.txt"
+      - name: Check original equations
+        run: python -B -X utf8 "$DRIVER" --check
       - name: Install Lean 4.37.1 and check the library revision
         run: |
           curl --fail --show-error --silent --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
@@ -53,31 +50,30 @@ jobs:
       - uses: actions/cache/restore@v4
         with:
           path: |
-            ${{ runner.temp }}/Q185/cofactors
             ${{ runner.temp }}/Q185checked
-          key: octic-185-v1-${{ hashFiles('MonographV2/Octic185/**/*.py', 'MonographV2/Octic185/**/*.lean', 'MonographV2/Octic185/Packages.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: octic-185-v1-${{ hashFiles('MonographV2/Octic185/**/*.py', 'MonographV2/Octic185/**/*.lean', 'MonographV2/Octic185/Packages.json', 'MonographV2/Octic185/Cofactors/*.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            octic-185-v1-${{ hashFiles('MonographV2/Octic185/**/*.py', 'MonographV2/Octic185/**/*.lean', 'MonographV2/Octic185/Packages.json') }}-
+            octic-185-v1-${{ hashFiles('MonographV2/Octic185/**/*.py', 'MonographV2/Octic185/**/*.lean', 'MonographV2/Octic185/Packages.json', 'MonographV2/Octic185/Cofactors/*.json') }}-
       - name: Reconstruct the five directions and check all Lean proofs
         id: runproof
         run: |
           args=()
           if test -f "$RUNNER_TEMP/Q185checked/Identity.json"; then args+=(--resume); fi
           timeout --kill-after=30s 301m python -B -u -X utf8 "$DRIVER" \
+            --cofactors "$GITHUB_WORKSPACE/MonographV2/Octic185/Cofactors" \
             --work "$RUNNER_TEMP/Q185" --repo "$GITHUB_WORKSPACE" --bin "$LEAN_BIN" \
             --packages "$PWD/StructureCompetition/Lean/.lake/packages" --jobs 2 \
             --output "$RUNNER_TEMP/Q185checked" "${args[@]}"
           record="$RUNNER_TEMP/Q185checked/Receipt.b64"
           test -s "$record"
           sha256sum "$record"
-          python -B -X utf8 "$DRIVER" --cofactors "$RUNNER_TEMP/Q185/cofactors" \
+          python -B -X utf8 "$DRIVER" --cofactors "$GITHUB_WORKSPACE/MonographV2/Octic185/Cofactors" \
             --verify "$record" --sha "$(sha256sum "$record" | cut -d' ' -f1)"
       - uses: actions/upload-artifact@v4
         if: always() && steps.runproof.outcome != 'skipped'
         with:
           name: octic185-${{ github.run_attempt }}
           path: |
-            ${{ runner.temp }}/Q185/cofactors/*.json
             ${{ runner.temp }}/Q185/*.json
             ${{ runner.temp }}/Q185/*.log
             ${{ runner.temp }}/Q185/src/**/*.lean
@@ -90,6 +86,5 @@ jobs:
         if: failure() && steps.runproof.outcome == 'failure'
         with:
           path: |
-            ${{ runner.temp }}/Q185/cofactors
             ${{ runner.temp }}/Q185checked
-          key: octic-185-v1-${{ hashFiles('MonographV2/Octic185/**/*.py', 'MonographV2/Octic185/**/*.lean', 'MonographV2/Octic185/Packages.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: octic-185-v1-${{ hashFiles('MonographV2/Octic185/**/*.py', 'MonographV2/Octic185/**/*.lean', 'MonographV2/Octic185/Packages.json', 'MonographV2/Octic185/Cofactors/*.json') }}-${{ github.run_id }}-${{ github.run_attempt }}

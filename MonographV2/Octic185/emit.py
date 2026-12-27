@@ -160,9 +160,9 @@ def emit_source(argv,A):
   for j in range(8):
    k=3+j;q=mkraw(RR[k])[0]
    L.append(f'''  · have hq:=h (qDirectOrig[{k}]!) (by decide +kernel)
-     rw [show unpackSPoly 512 (qDirectOrig[{k}]!)={pairs(q)} by decide +kernel] at hq
-     change (∑ k:Fin 5,qDVVal x {j} k*octDirection x k.val)=0
-     exact (qDV{j}_eval x).trans hq''')
+    rw [show unpackSPoly 512 (qDirectOrig[{k}]!)={pairs(q)} by decide +kernel] at hq
+    change (∑ k:Fin 5,qDVVal x {j} k*octDirection x k.val)=0
+    exact (qDV{j}_eval x).trans hq''')
   L.append('''theorem qDG_zero {K:Type*} [CommRing K] (hp:(10007:K)=0) (x:ℕ→K)
     (h:∀ raw∈qDirectOrig,evalSPoly 11 x (unpackSPoly 512 raw)=0):
     ∀ i:Fin 10,qDGVal x i=0:=by
