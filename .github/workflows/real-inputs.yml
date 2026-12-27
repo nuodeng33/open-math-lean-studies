@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [axis, rolling]
+        part: [printed]
     runs-on: ubuntu-24.04
     timeout-minutes: 345
     env:
@@ -54,6 +54,12 @@ jobs:
           mapfile -t libs < "$RUNNER_TEMP/math-imports"
           lake exe cache get "${libs[@]}"
           df -h "$RUNNER_TEMP"
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ runner.temp }}/check-work/Objects
+            ${{ runner.temp }}/check-work/Records
+          key: real-input-4371-rolling-52172420287-1
       - name: Compile the selected import closure
         id: conclusion
         run: |

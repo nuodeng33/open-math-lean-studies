@@ -28,7 +28,7 @@ def inputs(part):
     need(archive["lean"] == ch.LEAN and archive["mathlib"] == ch.MATHLIB, "compiler versions")
     pins = archive["pins"]
     graph, settings, external = {}, {}, set()
-    if part == "rolling":
+    if part in ("rolling", "printed"):
         root = MONO / "Chapter05/Rolling"
         plan = ch.loads(root / "manifest.json")
         need(plan["lean_commit"] == ch.LEAN and plan["mathlib_commit"] == ch.MATHLIB, "rolling pins")
@@ -41,6 +41,22 @@ def inputs(part):
             need(sha(src[n]) == item["source_sha256"], n + " archived source")
             settings[n] = cc.FLAGS
         need(len(src) == 671, "rolling graph")
+        for n in src:
+            if n.startswith("MatrixCertificates."):
+                settings[n] = cc.legacy_flags(MONO.parent, n, dict(root="legacy", compiled_source=sha(src[n])))
+        need(sum(n.startswith("MatrixCertificates.") for n in src) == 89, "matrix inputs")
+        if part == "printed":
+            index = HERE / "Hundred.json"
+            need(cc.file_hash(index) == "7e9c288ad5a8de12db15add735fc9d1652346b4ff35f77f47c8cdb92c1f8ae9a", "printed plan")
+            delta = ch.loads(index)
+            base = delta["base"]
+            need(len(base) == 626 and set(base) <= src.keys(), "shared inputs")
+            for n, digest in delta["extensions"].items():
+                if n not in src:
+                    src[n] = (HERE / "Hundred" / ch.file_for(n)).read_bytes()
+                    settings[n] = cc.FLAGS
+                need(sha(src[n]) == digest, "printed diagram " + n)
+            need(len(src) == 691, "combined graphs")
     else:
         need(part == "axis", "input selection")
         names, src = upper.closure(["Ch6Upper.CubicLineCharts"])
@@ -69,10 +85,17 @@ def inputs(part):
                 need(k in src, "import " + n + " -> " + k)
                 links.append(k)
         graph[n] = links
-        if part == "rolling":
+        if part in ("rolling", "printed") and n in plan["modules"]:
             old = plan["modules"][n]["local_import_sha256"]
             need({k: sha(src[k]) for k in links} == old, n + " imports")
     order = list(TopologicalSorter(graph).static_order())
+    if part == "printed":
+        required = {"HundredSameTrace", "HundredMerge"}
+        for n in reversed(order):
+            if n in required:
+                required.update(graph[n])
+        need(required == set(base) | set(delta["extensions"]) and len(required) == 652,
+             "printed import closure")
     roots = sorted(set(order) - {n for links in graph.values() for n in links})
     if part == "axis":
         need(roots == ["AllAxes56.J06P"], "axis root")
@@ -81,7 +104,7 @@ def inputs(part):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--part", choices=["rolling", "axis"], required=True)
+    p.add_argument("--part", choices=["rolling", "printed", "axis"], required=True)
     p.add_argument("--imports", action="store_true")
     for arg in ("work", "bin", "packages"):
         p.add_argument("--" + arg, type=Path)
