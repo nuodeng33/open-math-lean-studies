@@ -631,6 +631,7 @@ POLE_REPORTS = {
             },
             "FirstPeakLayerInitial": {
                 "MultiplicationBudget.BReflection.GeometricMass.rat.eq_1": 3,
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.dilate.eq_1": 3,
             },
             "FirstPeakLayerFactors": {
                 "MultiplicationBudget.BRowBridge.lOf.eq_1": 3,
@@ -650,6 +651,9 @@ POLE_REPORTS = {
         "067bd2da3b7d4fd707571f0fca0d104e3efefdd88ece02aafe2e733a38820ed4", {
             "FirstPeakSixMixedLift": {
                 "MultiplicationBudget.BReflection.GeometricMass.Peak.Direction.family.eq_1": 3,
+            },
+            "FirstPeakPoleLayerTable1": {
+                "MF25.ReflectionSixthPacket.Source.Calc.check.eq_1": 3,
             },
         }),
     "PeakGrowthAuditbb2d6b501573": (
@@ -942,6 +946,9 @@ POLE_REPORTS = {
             "SecondPoleLinkShiftHighRead": {
                 "MultiplicationBudget.BRowBridge.finiteLowT.eq_1": 3,
             },
+            "SecondPoleLinkPeakTenTransport": {
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Tenth.system.eq_1": 3,
+            },
         }),
     "SecondPoleAudit1727c8883de782": (
         "adb4e87f52838cbb64b9d9f01aefa2d03f5c029b5b4cae86568ec965c59cbe77", {
@@ -964,6 +971,46 @@ POLE_REPORTS = {
             },
             "FirstPeakOcticMiddleAdic": {
                 "MultiplicationBudget.StagesB.dst₁.eq_1": 0,
+            },
+            "FirstPeakTenthQuarticRelations": {
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Tenth.Rescaled.low.eq_1": 3,
+            },
+        }),
+    "PeakThinTableAudit799a4ad4bf19": (
+        "1dc8aa5c2972f0518a73c0f36658ba3d885f579c6b6882bc800f3ca2cab39cf3", {
+            "FirstPeakThinTable": {
+                "MF25.ReflectionSixthPacket.Source.Calc.check.eq_1": 3,
+            },
+        }),
+    "PeakHighTenthAudit18ff22f0ff41": (
+        "1acc2f206b5ff8e1c7a3f7bda13805a2ff9748141ba772183edbf884fef16b21", {
+            "FirstPeakTenthQuarticMap": {
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Tenth.Rescaled.low.eq_1": 3,
+            },
+            "FirstPeakTenthFiniteTest": {
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.Tenth.system.eq_1": 3,
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.dilate.eq_1": 3,
+            },
+        }),
+    "PeakHighTenthAuditab66d46f7486": (
+        "fad29847ab59ee32cdf40b5d1f08afc90d91de0dfb0d2caf855e43c4a01dc587", {
+            "FirstPeakPoleLayerObservation": {
+                "MultiplicationBudget.BReflection.GeometricMass.Peak.dilate.eq_1": 3,
+            },
+        }),
+    "SecondPoleAuditf5f92182904f75": (
+        "ade3c2381efc6c17a5e9136b84d9e92898bc48072aae32bf5df2f98bc727f952", {
+            "SecondPoleLinkPeakEightRegions": {
+                "MultiplicationBudget.BReflection.Semilinear.OcticFrame.point.eq_1": 3,
+            },
+        }),
+    "SecondPoleAudit5490b1e6f28ef1": (
+        "f691d6082f9a500d8506c666a4248216f0a372ad88ddf0882604256854c502d8", {
+            "SecondPoleLinkPeakEightTangent": {
+                "MultiplicationBudget.BReflection.Semilinear.OcticFrame.point.eq_1": 3,
+            },
+            "SecondPoleLinkPeakEightPoleLong": {
+                "MultiplicationBudget.BReflection.Semilinear.OcticFrame.point.eq_1": 3,
             },
         }),
 }
