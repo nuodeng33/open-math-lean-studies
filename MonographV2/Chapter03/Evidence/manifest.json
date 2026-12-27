@@ -314,7 +314,13 @@
     "FirstSliceBulk019M00079",
     "FirstTenthG",
     "FirstPeakRatios",
-    "FirstPeakBaseCoeffs"
+    "FirstPeakBaseCoeffs",
+    "FirstPeakSixPoleRows",
+    "FirstPeakSixFiniteRows",
+    "FirstPeakSixPoleStep03",
+    "FirstPoleFreeBalance",
+    "FirstPoleFreeLinearLimit",
+    "FirstPoleFreeOuter"
   ],
   "claims": {
     "MF25.ReflectionSixthPacket.RatJet.secondIdealCheck_preserve": {
@@ -13574,6 +13580,796 @@
         "Quot.sound"
       ]
     },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Small.okM": {
+      "module": "FirstPeakTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Small.okW": {
+      "module": "FirstPeakTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Small.div1": {
+      "module": "FirstPeakTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Small.topD": {
+      "module": "FirstPeakTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Small.div0": {
+      "module": "FirstPeakTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Small.okV": {
+      "module": "FirstPeakTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Small.okQ": {
+      "module": "FirstPeakTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Small.topV": {
+      "module": "FirstPeakTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Small.okD": {
+      "module": "FirstPeakTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Small.topT": {
+      "module": "FirstPeakTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Small.okT": {
+      "module": "FirstPeakTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Small.div3": {
+      "module": "FirstPeakTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Small.topY": {
+      "module": "FirstPeakTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Small.div2": {
+      "module": "FirstPeakTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Small.target": {
+      "module": "FirstPeakSmall",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Small.read_leaders": {
+      "module": "FirstPeakSmall",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Small.w_eq": {
+      "module": "FirstPeakSmall",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Small.v_eq": {
+      "module": "FirstPeakSmall",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Small.section_eq": {
+      "module": "FirstPeakSmall",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Small.row_eq": {
+      "module": "FirstPeakSeven",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Small.D_eq": {
+      "module": "FirstPeakSeven",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Small.agreesD": {
+      "module": "FirstPeakSeven",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Small.row_values": {
+      "module": "FirstPeakSeven",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Integer.read_products": {
+      "module": "FirstPeakInteger",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Integer.read_rat": {
+      "module": "FirstPeakInteger",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Integer.read_aux": {
+      "module": "FirstPeakInteger",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Integer.read_collect": {
+      "module": "FirstPeakInteger",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Integer.ideal": {
+      "module": "FirstPeakInteger",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Integer.vanishing": {
+      "module": "FirstPeakInteger",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Integer.safe11": {
+      "module": "FirstPeakWitness",
+      "axioms": []
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Integer.safe3": {
+      "module": "FirstPeakWitness",
+      "axioms": []
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Integer.excluded": {
+      "module": "FirstPeakIdentity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Integer.identity": {
+      "module": "FirstPeakIdentity",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Small.no_fifth": {
+      "module": "FirstPeakFifthIdeal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.lift_value": {
+      "module": "FirstPeakPlace",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.lift_local": {
+      "module": "FirstPeakPlace",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.captures": {
+      "module": "FirstPeakPlace",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.odd_labels": {
+      "module": "FirstPeakPlace",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Small.recorded": {
+      "module": "FirstPeakLeaders",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Small.leaders": {
+      "module": "FirstPeakLeaders",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.odd_chart": {
+      "module": "FirstPeakPartition",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.extract": {
+      "module": "FirstPeakPartition",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.refine_chart": {
+      "module": "FirstPeakPartition",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.C_dilates": {
+      "module": "FirstPeakDilate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.S_dilates": {
+      "module": "FirstPeakDilate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.rows_dilate": {
+      "module": "FirstPeakDilate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.D_dilates": {
+      "module": "FirstPeakDilate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.VW_dilate": {
+      "module": "FirstPeakDilate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.section_dilates": {
+      "module": "FirstPeakDilate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Q_dilates": {
+      "module": "FirstPeakDilate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Rsub_dilates": {
+      "module": "FirstPeakDilate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Passage.coefficient": {
+      "module": "FirstPeakModel",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Passage.high": {
+      "module": "FirstPeakModel",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Passage.factor": {
+      "module": "FirstPeakModel",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Passage.model": {
+      "module": "FirstPeakModel",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.all_integral": {
+      "module": "FirstPeakNeutral",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.p11": {
+      "module": "FirstPeakNeutral",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.neutral": {
+      "module": "FirstPeakNeutral",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.change_eq": {
+      "module": "FirstPeakNeutral",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.gradeY": {
+      "module": "FirstPeakNeutral",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.low_integral": {
+      "module": "FirstPeakLow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.pivots": {
+      "module": "FirstPeakLow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.forced_small": {
+      "module": "FirstPeakLow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.projected_bound": {
+      "module": "FirstPeakLow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.projected": {
+      "module": "FirstPeakLow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.original_prefix": {
+      "module": "FirstPeakTransport",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.actual_slope": {
+      "module": "FirstPeakTransport",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.projection_map": {
+      "module": "FirstPeakTransport",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.trial_map": {
+      "module": "FirstPeakTransport",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.slope_map": {
+      "module": "FirstPeakTransport",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.actual_projection": {
+      "module": "FirstPeakTransport",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Passage.packet_of_entrance": {
+      "module": "FirstPeakEntry",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.entrance_center": {
+      "module": "FirstPeakEntry",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Passage.attachment": {
+      "module": "FirstPeakEntry",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.cubic_invariant": {
+      "module": "FirstPeakEntry",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.weight": {
+      "module": "FirstPeakWeights",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.natural_vec": {
+      "module": "FirstPeakWeights",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.lower_weights": {
+      "module": "FirstPeakWeights",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.source_grade": {
+      "module": "FirstPeakWeights",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.compact_iff": {
+      "module": "FirstPeakWeights",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.cert_w0": {
+      "module": "FirstPeakHeadTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.cert_p5": {
+      "module": "FirstPeakHeadTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.topV": {
+      "module": "FirstPeakHeadTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.cert_p3": {
+      "module": "FirstPeakHeadTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.okV": {
+      "module": "FirstPeakHeadTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.div0": {
+      "module": "FirstPeakHeadTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.cert_n": {
+      "module": "FirstPeakHeadTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.cert_p6": {
+      "module": "FirstPeakHeadTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.cert_v3": {
+      "module": "FirstPeakHeadTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.div1": {
+      "module": "FirstPeakHeadTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.cert_v4": {
+      "module": "FirstPeakHeadTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.okW": {
+      "module": "FirstPeakHeadTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.okM": {
+      "module": "FirstPeakHeadTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.cert_p8": {
+      "module": "FirstPeakHeadTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.topY": {
+      "module": "FirstPeakHeadTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.div2": {
+      "module": "FirstPeakHeadTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.okT": {
+      "module": "FirstPeakHeadTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.cert_j": {
+      "module": "FirstPeakHeadTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.cert_h": {
+      "module": "FirstPeakHeadTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.topT": {
+      "module": "FirstPeakHeadTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
     "MultiplicationBudget.BReflection.GeometricMass.Tail.CubicRow.pole_limits": {
       "module": "FirstPoleCollinear",
       "axioms": [
@@ -13928,6 +14724,358 @@
     },
     "MultiplicationBudget.BReflection.GeometricMass.Tail.odd_variation_degree": {
       "module": "FirstPoleNullModes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.prefix_small": {
+      "module": "FirstPeakReduction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.overY_down": {
+      "module": "FirstPeakReduction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.overY_up": {
+      "module": "FirstPeakReduction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.overW_down": {
+      "module": "FirstPeakReduction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.reduced_slope": {
+      "module": "FirstPeakReduction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.reduced_projection": {
+      "module": "FirstPeakFinite",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.low_specialization": {
+      "module": "FirstPeakFinite",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.change_aux": {
+      "module": "FirstPeakConstant",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.delta_cut": {
+      "module": "FirstPeakConstant",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.delta_coeff": {
+      "module": "FirstPeakConstant",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.main_cut": {
+      "module": "FirstPeakConstant",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.main_value": {
+      "module": "FirstPeakAsymptotic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.constant_zero": {
+      "module": "FirstPeakAsymptotic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.slope_small": {
+      "module": "FirstPeakAsymptotic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.section_coefficient": {
+      "module": "FirstPeakTrace",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.coefficient_map": {
+      "module": "FirstPeakTrace",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.slope_specialization": {
+      "module": "FirstPeakTrace",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.coefficient_small": {
+      "module": "FirstPeakTrace",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.fifth_no_constant": {
+      "module": "FirstPeakFifthConstant",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.small_slope_forces": {
+      "module": "FirstPeakFifthConstant",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Correction.revised_ten": {
+      "module": "FirstPeakNinthCorrection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Correction.actual_ten": {
+      "module": "FirstPeakNinthCorrection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Correction.contradiction": {
+      "module": "FirstPeakNinthCorrection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Correction.revised_seven": {
+      "module": "FirstPeakNinthCorrection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.slope_three": {
+      "module": "FirstPeakSlopeThird",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.main_cut_three": {
+      "module": "FirstPeakSlopeThird",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.slope_p": {
+      "module": "FirstPeakSlopeThird",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.actual_W": {
+      "module": "FirstPeakHeadSection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.actual_P": {
+      "module": "FirstPeakHeadSection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.matching": {
+      "module": "FirstPeakHeadSection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.actual_L": {
+      "module": "FirstPeakHeadSection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.actual_V": {
+      "module": "FirstPeakHeadSection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.actual_O": {
+      "module": "FirstPeakCorner",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.ninth_corner": {
+      "module": "FirstPeakCorner",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.cert_o11": {
+      "module": "FirstPeakCorner",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.choose_phase": {
+      "module": "FirstPeakDescent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.original_scale": {
+      "module": "FirstPeakDescent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.subsidiary": {
+      "module": "FirstPeakHead",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.main": {
+      "module": "FirstPeakHead",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.edges": {
+      "module": "FirstPeakEdges",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.alternatives": {
+      "module": "FirstPeakEdges",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.unit_read": {
+      "module": "FirstPeakScalar",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.read_polynomial": {
+      "module": "FirstPeakScalar",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.read_scalar": {
+      "module": "FirstPeakScalar",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -14638,6 +15786,262 @@
         "Quot.sound"
       ]
     },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.capture_chart": {
+      "module": "FirstPeakPhase",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.capture_slot": {
+      "module": "FirstPeakPhase",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Passage.descend": {
+      "module": "FirstPeakCompact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.monomial": {
+      "module": "FirstPeakCompact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.product_N": {
+      "module": "FirstPeakPoleProduct",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.slope_product": {
+      "module": "FirstPeakPoleProduct",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.nine_bezout": {
+      "module": "FirstPeakNineBezout",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.fifth_constant_pole": {
+      "module": "FirstPeakFifthFinite",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.fifth": {
+      "module": "FirstPeakFifth",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Passage.fifth": {
+      "module": "FirstPeakFifth",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Line.bound": {
+      "module": "FirstPeakCramer",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.make_line": {
+      "module": "FirstPeakCramer",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.cubic_line": {
+      "module": "FirstPeakCubic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.cubic_row": {
+      "module": "FirstPeakCubic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.lines": {
+      "module": "FirstPeakCubic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.tenth": {
+      "module": "FirstPeakMinors",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Head.ninth": {
+      "module": "FirstPeakMinors",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.slope_all": {
+      "module": "FirstPeakSlopes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.slope_all_small": {
+      "module": "FirstPeakSlopes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.remove_displacements": {
+      "module": "FirstPeakPoleRows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.pole_rows": {
+      "module": "FirstPeakPoleRows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Wide.decomposition": {
+      "module": "FirstPeakWide",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Wide.scale_cut": {
+      "module": "FirstPeakWide",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Wide.dilation": {
+      "module": "FirstPeakWide",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Wide.lift_slope": {
+      "module": "FirstPeakWide",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Wide.cube_slots": {
+      "module": "FirstPeakCubeSlots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Wide.square_slots": {
+      "module": "FirstPeakCubeSlots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Wide.bottom_map": {
+      "module": "FirstPeakLayerMap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Wide.lift_rows": {
+      "module": "FirstPeakLayerMap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Wide.column_map": {
+      "module": "FirstPeakLayerMap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Wide.cube_map": {
+      "module": "FirstPeakLayerMap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Wide.read_rows": {
+      "module": "FirstPeakLayerRead",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
     "MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.Axis.low_constant": {
       "module": "FirstPoleAxisChart",
       "axioms": [
@@ -14990,6 +16394,62 @@
         "Quot.sound"
       ]
     },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.read_division": {
+      "module": "FirstPeakRead",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.read_columns": {
+      "module": "FirstPeakRead",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.axes": {
+      "module": "FirstPeakAxes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.ninth_quotient": {
+      "module": "FirstPeakAxes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Model.tenth_quotient": {
+      "module": "FirstPeakAxes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.avoid_discriminant": {
+      "module": "FirstPeakDiscriminant",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.no_root": {
+      "module": "FirstPeakDiscriminant",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
     "MultiplicationBudget.BReflection.GeometricMass.Tail.Tangent.acquire": {
       "module": "FirstPoleAxisRealized",
       "axioms": [
@@ -15288,6 +16748,240 @@
     },
     "MultiplicationBudget.BReflection.TenthG.independent_free_tenthg": {
       "module": "FirstTenthG",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Wide.upper": {
+      "module": "FirstPeakHigh",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Wide.first_limit": {
+      "module": "FirstPeakRatios",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Wide.low_constant": {
+      "module": "FirstPeakRatios",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Wide.active": {
+      "module": "FirstPeakRatios",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Wide.high_constant": {
+      "module": "FirstPeakRatios",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Wide.zone": {
+      "module": "FirstPeakBaseCoeffs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Wide.fifth_link": {
+      "module": "FirstPeakBaseCoeffs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Wide.product_J": {
+      "module": "FirstPeakBaseCoeffs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Wide.plain": {
+      "module": "FirstPeakBaseCoeffs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Wide.product_L": {
+      "module": "FirstPeakBaseCoeffs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Integer.read_uses": {
+      "module": "FirstPeakSteps",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Integer.check": {
+      "module": "FirstPeakSteps",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Integer.single_step": {
+      "module": "FirstPeakSteps",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.Integer.fetched": {
+      "module": "FirstPeakSteps",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.SixPole.seeds": {
+      "module": "FirstPeakSixPoleRows",
+      "axioms": []
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.SixFinite.seeds": {
+      "module": "FirstPeakSixFiniteRows",
+      "axioms": []
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.SixPole.run1": {
+      "module": "FirstPeakSixPoleStep01",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.SixPole.pass1": {
+      "module": "FirstPeakSixPoleStep01",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.SixPole.pass2": {
+      "module": "FirstPeakSixPoleStep02",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.SixPole.run2": {
+      "module": "FirstPeakSixPoleStep02",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.SixPole.pass3": {
+      "module": "FirstPeakSixPoleStep03",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.SixPole.run3": {
+      "module": "FirstPeakSixPoleStep03",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Peak.SixPole.conclude": {
+      "module": "FirstPeakSixPoleStep03",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.Quartic.Balanced.no_common_zero": {
+      "module": "FirstPoleFreePolynomial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.Quartic.Balanced.incompatible": {
+      "module": "FirstPoleFreeBalance",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.Quartic.Linear.refined": {
+      "module": "FirstPoleFreeLinearLimit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.Quartic.Linear.recover": {
+      "module": "FirstPoleFreeLinearLimit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.Quartic.Horizontal.quadratic": {
+      "module": "FirstPoleFreeOuter",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.Quartic.Horizontal.last_ratio": {
+      "module": "FirstPoleFreeOuter",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.Quartic.Horizontal.last_obstruction": {
+      "module": "FirstPoleFreeOuter",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MultiplicationBudget.BReflection.GeometricMass.Tail.Quartic.Horizontal.quartic": {
+      "module": "FirstPoleFreeOuter",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -40961,6 +42655,175 @@
         "FirstPeakLayerMap": "bdb50aa6ea6e2461cef2e9e289239231779e2727a4a35f63c89a801bdb24fafa",
         "FirstPeakHead": "e46330e8d8e002579b093eebe9c3ec18a3828cac4a8eede424b75f8a37e59df8"
       }
+    },
+    "FirstPeakSteps": {
+      "source": "b6c95c14521cf3679ebf0aaee241eb1484d2e7cddfd9efac889acc59162043cd",
+      "root": "here",
+      "compiled_source": "b6c95c14521cf3679ebf0aaee241eb1484d2e7cddfd9efac889acc59162043cd",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "7ff83626fc364ae4d7baec9d4c3ebf9c5183cb083723f47fccc226c3f5f4af3c",
+      "imports": [
+        "FirstPeakInteger",
+        "SixthRatJetLiteral"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Peak.Integer.fetched' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Integer.read_uses' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Integer.single_step' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.Integer.check' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "ba73b80ef67c0c246cccd013db781f0160378438ecd2a194f0ece7b3bea8aaf9",
+      "imports_checked": {
+        "FirstPeakInteger": "3f2da4cf600f9eab7b59ade563e160c16ed3ba617f601a7cfbe958d0cd8d60b7",
+        "SixthRatJetLiteral": "821092bd83d1031122e432f75121bead55fbb3187f437362893e55213881beed"
+      }
+    },
+    "FirstPeakSixPoleRows": {
+      "source": "5836de38f26e04d154ded50ad241093ea703b05d31384529aecc6fd4c1aef6ac",
+      "root": "here",
+      "compiled_source": "5836de38f26e04d154ded50ad241093ea703b05d31384529aecc6fd4c1aef6ac",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "fc4fb337fb1640f031c5e17e1a069c884527d6584950061306f34d2260ef819f",
+      "imports": [
+        "FirstPeakSteps"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Peak.SixPole.seeds' does not depend on any axioms\n",
+      "elaboration": "2f67b5653c6dcab46209b2f3d59bc4469ce02a39e95edf325d6865d5211466b0",
+      "imports_checked": {
+        "FirstPeakSteps": "7ff83626fc364ae4d7baec9d4c3ebf9c5183cb083723f47fccc226c3f5f4af3c"
+      }
+    },
+    "FirstPeakSixFiniteRows": {
+      "source": "c9b4c0c7f69ea6d2d337d28efae55b4fab6aa74f4e0287e91e9a2b266d182afc",
+      "root": "here",
+      "compiled_source": "c9b4c0c7f69ea6d2d337d28efae55b4fab6aa74f4e0287e91e9a2b266d182afc",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "df67500efdf41436c54a5d167594014975dc2e555664b21e8def992ce94bcbff",
+      "imports": [
+        "FirstPeakSteps"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Peak.SixFinite.seeds' does not depend on any axioms\n",
+      "elaboration": "3cf6a2d539f8533040d8b3ed19b63d1911aa060542160c0724e3004837d67b3c",
+      "imports_checked": {
+        "FirstPeakSteps": "7ff83626fc364ae4d7baec9d4c3ebf9c5183cb083723f47fccc226c3f5f4af3c"
+      }
+    },
+    "FirstPeakSixPoleStep01": {
+      "source": "094b0504fd62b58628ead704be301fb50adb47d1ee84531de4729311ad00c8d2",
+      "root": "here",
+      "compiled_source": "094b0504fd62b58628ead704be301fb50adb47d1ee84531de4729311ad00c8d2",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "f4287084c7b7864fa5a7c9e2ac25b0e28a4e260866bf6637d27bc1f2dfe0f56b",
+      "imports": [
+        "FirstPeakSixPoleRows"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Peak.SixPole.pass1' depends on axioms: [propext]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.SixPole.run1' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "51e7dea8763c2382cfd5ea1fccd021989a1d187a0b261900d0970e6919c0ef39",
+      "imports_checked": {
+        "FirstPeakSixPoleRows": "fc4fb337fb1640f031c5e17e1a069c884527d6584950061306f34d2260ef819f"
+      }
+    },
+    "FirstPeakSixPoleStep02": {
+      "source": "228a8c6a1537f24b2da797b92f7fbca54d5e074753450595640eb165a7dafb88",
+      "root": "here",
+      "compiled_source": "228a8c6a1537f24b2da797b92f7fbca54d5e074753450595640eb165a7dafb88",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "fc47190caf854e9fcd7e6a1378491d83d6f136608d62c95d176db1e85409ba62",
+      "imports": [
+        "FirstPeakSixPoleStep01"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Peak.SixPole.pass2' depends on axioms: [propext]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.SixPole.run2' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "c00dc1683a6adf2bda30d892286dae86191b22ff2547e934910c49a20b23ce8e",
+      "imports_checked": {
+        "FirstPeakSixPoleStep01": "f4287084c7b7864fa5a7c9e2ac25b0e28a4e260866bf6637d27bc1f2dfe0f56b"
+      }
+    },
+    "FirstPeakSixPoleStep03": {
+      "source": "d2b68b9c6ca9844f69d646b7862f332c647edf098b05f81ee80a85b6fc4b8ad9",
+      "root": "here",
+      "compiled_source": "d2b68b9c6ca9844f69d646b7862f332c647edf098b05f81ee80a85b6fc4b8ad9",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "0f5e7a55de499d2cb078058967f6841b9d491bc746b21b65fdb77bb0908c5559",
+      "imports": [
+        "FirstPeakSixPoleStep02"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Peak.SixPole.pass3' depends on axioms: [propext]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.SixPole.run3' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Peak.SixPole.conclude' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "e1d94a75236256b6f28b07914c5bcfc1db7bae0902ae81ea115cf63d8d71f2fa",
+      "imports_checked": {
+        "FirstPeakSixPoleStep02": "fc47190caf854e9fcd7e6a1378491d83d6f136608d62c95d176db1e85409ba62"
+      }
+    },
+    "FirstPoleFreePolynomial": {
+      "source": "d19aab6b24f57ad52292bcbc772cd0bea4980e2ad4dfd737a19b8a7914694462",
+      "root": "here",
+      "compiled_source": "d19aab6b24f57ad52292bcbc772cd0bea4980e2ad4dfd737a19b8a7914694462",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "9da35bb867930d564981cec455b201a06ce39b54196ee03e1aae7d1fe7eb12e7",
+      "imports": [
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Tail.Quartic.Balanced.no_common_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "8617b92822e6b06b20132588e97c04dc3f74a9ce0c6ab0c663892d085ff8c397",
+      "imports_checked": {}
+    },
+    "FirstPoleFreeBalance": {
+      "source": "721efc4601a689b64eaf8381fdb04c1489d8b09947347ed6a94f4b18d87f5880",
+      "root": "here",
+      "compiled_source": "721efc4601a689b64eaf8381fdb04c1489d8b09947347ed6a94f4b18d87f5880",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "6db627f9a7dbbe592a34492c39fea14ad4f7e095c9c3ecc1b4ded152d617dade",
+      "imports": [
+        "FirstPoleFreePolynomial"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Tail.Quartic.Balanced.incompatible' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "5538fc887e9913b9d611cf29a55865fae2eabc81c065f9c51f5ff12eac0ec0ca",
+      "imports_checked": {
+        "FirstPoleFreePolynomial": "9da35bb867930d564981cec455b201a06ce39b54196ee03e1aae7d1fe7eb12e7"
+      }
+    },
+    "FirstPoleFreeLinearLimit": {
+      "source": "da915c78d6120e9747db8d9db7475c42f24933306f061c45755bcc580d7626b9",
+      "root": "here",
+      "compiled_source": "da915c78d6120e9747db8d9db7475c42f24933306f061c45755bcc580d7626b9",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "f123dc1f62b2b484caea94e5f76672ab58f5c548471e4f9b513f2a283de754b2",
+      "imports": [
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Tail.Quartic.Linear.recover' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.Quartic.Linear.refined' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "86e5e741ebd79d5f6ef751a464860134fabbd4331dc1d64b8f63348c3d772112",
+      "imports_checked": {}
+    },
+    "FirstPoleFreeOuter": {
+      "source": "85f84618371635ca9977d5ad7f5059d938748c7b52323b3b4ddaa59b4c2d4e26",
+      "root": "here",
+      "compiled_source": "85f84618371635ca9977d5ad7f5059d938748c7b52323b3b4ddaa59b4c2d4e26",
+      "final_crlf": false,
+      "all_crlf": false,
+      "object": "9e002b32500fe8a82c7bf67f84be1ddeb9ee6f5427df16b40e083ba00668e4d8",
+      "imports": [
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "exit": 0,
+      "stdout": "'MultiplicationBudget.BReflection.GeometricMass.Tail.Quartic.Horizontal.quadratic' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.Quartic.Horizontal.quartic' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.Quartic.Horizontal.last_ratio' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MultiplicationBudget.BReflection.GeometricMass.Tail.Quartic.Horizontal.last_obstruction' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "elaboration": "ad0813b371dba43493408360dee40819cd851cf4eb7cbd25539785100cf9d5a2",
+      "imports_checked": {}
     }
   },
   "checks": {
@@ -46381,6 +48244,71 @@
         "FirstPeakRatios",
         "FirstPeakBaseCoeffs"
       ]
+    },
+    "Sequential_27391acfbf27255403aaf9b5": {
+      "exit": 0,
+      "log": "97943e4ef72c3d48fe04aa3a4850c9e2b9a6988cbe650f97ecce6351cecd3f9d",
+      "objects": {
+        "FirstPeakSteps": "7ff83626fc364ae4d7baec9d4c3ebf9c5183cb083723f47fccc226c3f5f4af3c",
+        "FirstPeakSixPoleRows": "fc4fb337fb1640f031c5e17e1a069c884527d6584950061306f34d2260ef819f",
+        "FirstPeakSixFiniteRows": "df67500efdf41436c54a5d167594014975dc2e555664b21e8def992ce94bcbff"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "FirstPeakSteps",
+        "FirstPeakSixPoleRows",
+        "FirstPeakSixFiniteRows"
+      ]
+    },
+    "Sequential_72f9211713ca57710a4ae7a9": {
+      "exit": 0,
+      "log": "8c359884e01913846ff0f46574c0499fab65d16d7dfa6c0d86c7bedb8fb174c8",
+      "objects": {
+        "FirstPeakSixPoleStep01": "f4287084c7b7864fa5a7c9e2ac25b0e28a4e260866bf6637d27bc1f2dfe0f56b",
+        "FirstPeakSixPoleStep02": "fc47190caf854e9fcd7e6a1378491d83d6f136608d62c95d176db1e85409ba62",
+        "FirstPeakSixPoleStep03": "0f5e7a55de499d2cb078058967f6841b9d491bc746b21b65fdb77bb0908c5559"
+      },
+      "method": "LeanChecker.replayFromImports sequential",
+      "checker": "3375f089aa5bb53147b3b254486a0e07ddfd42040f5517e25f3dc0b875fc7698",
+      "modules": [
+        "FirstPeakSixPoleStep01",
+        "FirstPeakSixPoleStep02",
+        "FirstPeakSixPoleStep03"
+      ]
+    },
+    "Imports_FirstPoleFreePolynomial": {
+      "exit": 0,
+      "log": "3f7422ae7dae800b46c996fa6558d4983bae770c33f6c61eee903d21117bba71",
+      "objects": {
+        "FirstPoleFreePolynomial": "9da35bb867930d564981cec455b201a06ce39b54196ee03e1aae7d1fe7eb12e7"
+      },
+      "method": "LeanChecker.replayFromImports",
+      "checker": "75211b0b77a953167cb25da51c23599995954ba08a9ffceee1fc7d10fe7e6a70"
+    },
+    "Stock_FirstPoleFreeBalance": {
+      "exit": 0,
+      "log": "48e86cb407baf37f0dc2ef43da23e2857b32f5ddc4d9ab3d22d6bee57462b86f",
+      "objects": {
+        "FirstPoleFreeBalance": "6db627f9a7dbbe592a34492c39fea14ad4f7e095c9c3ecc1b4ded152d617dade"
+      },
+      "method": "leanchecker -v"
+    },
+    "Stock_FirstPoleFreeLinearLimit": {
+      "exit": 0,
+      "log": "ae59cfb7436188733feef117db61a6fd3acf9b3efdde57f194d52e421aee7723",
+      "objects": {
+        "FirstPoleFreeLinearLimit": "f123dc1f62b2b484caea94e5f76672ab58f5c548471e4f9b513f2a283de754b2"
+      },
+      "method": "leanchecker -v"
+    },
+    "Stock_FirstPoleFreeOuter": {
+      "exit": 0,
+      "log": "24bdf0d2a45c32e501e8735c311f28ce30423e7b49c411dee7c15c0c7c693b8b",
+      "objects": {
+        "FirstPoleFreeOuter": "9e002b32500fe8a82c7bf67f84be1ddeb9ee6f5427df16b40e083ba00668e4d8"
+      },
+      "method": "leanchecker -v"
     }
   },
   "audits": {
@@ -49011,6 +50939,44 @@
         "FirstPeakHigh": 24,
         "FirstPeakRatios": 4,
         "FirstPeakBaseCoeffs": 20
+      }
+    },
+    "PeakSixRowsAudit27391acfbf27": {
+      "exit": 0,
+      "log": "c6abd9972d9a4e4d2d2494b6619993954b132eb26f3b9b5242b85a5d457f3472",
+      "source": "32083756434f0f8f9572ae02a9a3fe9b639394280e3598a0c0ba7bd7ad3d4e06",
+      "counts": {
+        "FirstPeakSteps": 88,
+        "FirstPeakSixPoleRows": 14,
+        "FirstPeakSixFiniteRows": 14
+      }
+    },
+    "PeakSixPoleAudit72f9211713ca": {
+      "exit": 0,
+      "log": "b785bd2ee1611fe2030303587e720fd4d0fd7326bf831a1ceae446dcd7fc6bbb",
+      "source": "7a82908c08d9ca6c64699b4a6d7c08675b1e97964bc105b33ea8c8eb5ed39bb0",
+      "counts": {
+        "FirstPeakSixPoleStep01": 133,
+        "FirstPeakSixPoleStep02": 133,
+        "FirstPeakSixPoleStep03": 78
+      }
+    },
+    "PoleComparableAudit3dd4224c85dc": {
+      "exit": 0,
+      "log": "b21a72fe57813eea52c857e587d506bc0ea71f335d306dfee688543261631d3c",
+      "source": "d415d5bc0c5828e0f164be82ef6c710eff9913f2c1ba042812ffed7d31c97f04",
+      "counts": {
+        "FirstPoleFreePolynomial": 1,
+        "FirstPoleFreeBalance": 1
+      }
+    },
+    "PoleOuterAudit6246a92f8d17": {
+      "exit": 0,
+      "log": "7079fd126ced3a603deccf6f309199ef79a6c293634b6de088598ae50bfb4f4c",
+      "source": "c2eec773c6fd2b983b6259dea82081ba0719653845232959d57c05f74eca9120",
+      "counts": {
+        "FirstPoleFreeLinearLimit": 2,
+        "FirstPoleFreeOuter": 4
       }
     }
   },
@@ -51654,7 +53620,7 @@
       "verbose": false
     }
   },
-  "declarations": 214749,
+  "declarations": 215217,
   "supplementary": {
     "Imports_SixthActualNumeratorSource": {
       "exit": 0,
