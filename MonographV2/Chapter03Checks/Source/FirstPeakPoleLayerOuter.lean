@@ -56,6 +56,7 @@ theorem code_labels (h : Prepared A ρ Y w) (hc : CenteredAtZero A.valuation) (h
   unfold FiniteLayer.weight
   split <;> rfl
 
+omit [CharZero K] in
 theorem code_shift (hz : u*v≠0) :
     let L := launch s t u v (code x (labelsAt ρ (u*v)) η)
     2*(L 0^2*L 11)-L 0^2*L 12=shift ρ := by

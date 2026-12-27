@@ -77,6 +77,7 @@ theorem scalar_values (v : ℕ → K) :
   norm_num
 
 def neg (v : ℕ → K) := plug v (-v 2)
+omit [CharZero K] in
 theorem opposite (v : ℕ → K) :
     NormalB.target (labels (neg v))=scale (-1) 32 (NormalB.target (labels v)) := by
   have n : (-1:K)≠0 := neg_ne_zero.mpr one_ne_zero

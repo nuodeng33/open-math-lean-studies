@@ -56,7 +56,7 @@ theorem system_map [Algebra ℚ R] [Algebra ℚ S] (φ : R →ₐ[ℚ] S)
   fin_cases i <;>
     simp [system,a,b,j,n,s,t,p,u0,Division.N,Division.J,nine,seven,Division.A,Division.B,
       Division.k,Division.l,Division.v r k,Division.w r h k,Division.l' r h k,level_map r d h k,
-      three,six,five,←clear_map r d h k,extra,turn_map r d h k,coeff_map]
+      three,six,five,←clear_map r d h k,extra,turn_map r d h k,coeff_map,map_ofNat]
 
 #print axioms turn_map
 #print axioms clear_map
