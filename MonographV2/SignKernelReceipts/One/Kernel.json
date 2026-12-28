@@ -1,0 +1,36 @@
+[
+ {
+  "command": [
+   "leanchecker",
+   "-v",
+   "ExactMirror",
+   "SignBudget.AsymCircuit",
+   "SignBudget.Balance",
+   "SignBudget.Continuity",
+   "SignBudget.CyclicEval",
+   "SignBudget.EndpointLaw",
+   "SignBudget.FourUpper",
+   "SignBudget.GrowthThreshold",
+   "SignBudget.LagDecay",
+   "SignBudget.LagState"
+  ],
+  "exit": 0,
+  "seconds": 12.049,
+  "text": "replaying SignBudget.LagState\nreplaying SignBudget.LagDecay\nreplaying SignBudget.GrowthThreshold\nreplaying SignBudget.FourUpper\nreplaying SignBudget.EndpointLaw\nreplaying SignBudget.CyclicEval\nreplaying SignBudget.Continuity\nreplaying SignBudget.Balance\nreplaying SignBudget.AsymCircuit\nreplaying ExactMirror\n"
+ },
+ {
+  "command": [
+   "leanchecker",
+   "-v",
+   "SignBudget.Leading",
+   "SignBudget.Model",
+   "SignBudget.Obstruction",
+   "SignBudget.Rate",
+   "SignBudget.Separation",
+   "SignBudget.Subthreshold"
+  ],
+  "exit": 0,
+  "seconds": 6.441,
+  "text": "replaying SignBudget.Subthreshold\nreplaying SignBudget.Separation\nreplaying SignBudget.Rate\nreplaying SignBudget.Obstruction\nreplaying SignBudget.Model\nreplaying SignBudget.Leading\n"
+ }
+]
