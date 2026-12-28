@@ -4,7 +4,7 @@ This is the recovered predecessor of the Section 10.7 counting
 argument. Its [endpoint](Lean/StructureCompetition/Physical45/FiveVerifiedFinal.lean)
 concerns the strict fiber over a specified target and the analytic
 continuations of its ten branches. The [plan](Plan.json) identifies the
-1,278 original modules and 222 additional modules by source hash.
+1,278 original modules and 242 additional modules by source hash.
 The latter include the [unordered calculation](Lean/StructureCompetition/Physical45/FiveUnorderedGate.lean),
 [transition lemmas](Lean/StructureCompetition/Transition45/ThreeToTen.lean),
 [the square root charts](Lean/PhysicalRadicalSeven.lean), and two proposed
@@ -34,3 +34,5 @@ The six blocks for each entry in the 30 cached tables originally generated the s
 The [seven physical centers](Lean/SevenCenters39.lean) use the actual roots and 39 equations. This step verifies the common limiting data. The subsequent reduction still calls for differential tests and separation along the rays. The [two lifted branches](Lean/RadicalPairTangent.lean) and the [observable calculation](Lean/SquareTrueObservables.lean) address the mixed folds.
 
 The [choice of a cluster](Lean/Chapter10SelectCluster.lean) uses independent responses at three marked roots. The [lift](Lean/Chapter10SelectLift.lean) transfers these choices to the original equations. The [local counts](Lean/Chapter10SelectCounts.lean) state their packet and separation hypotheses. The [physical jet theorem](Lean/PhysicalJetFinal.lean) reduces the remaining crossing argument to the differential and matrix tests. The 60 exact Jacobian comparisons use the larger elaboration budget of their surrounding table proofs.
+
+The [actual center reductions](Lean/SevenResidueCenters.lean) take place over one residue field. The [matrix implication](Lean/PhysicalJetCertified.lean) shows which four finite conditions suffice for the crossing result. The [position theorem](Lean/Chapter10SelectProjective.lean) quantifies over all nonzero homogeneous position coordinates, including the point at infinity. The [kernel direction](Lean/Chapter10SelectDirection.lean) is computed at each retained mixed center.
