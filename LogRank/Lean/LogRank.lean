@@ -59,3 +59,4 @@ public import LogRank.MaskedProtocol
 public import LogRank.LocalMaskCriterion
 public import LogRank.MixingCriterion
 public import LogRank.DetectorDescent
+public import LogRank.LogLogRate

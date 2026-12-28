@@ -312,6 +312,21 @@ open Lean
 #print axioms LogRank.Contexts.Probes.tradeoff
 #print axioms LogRank.Contexts.Probes.barrier
 
+#print axioms LogRank.Compression.crossed_contraction
+#print axioms LogRank.Jet.advance
+#print axioms LogRank.Square.advance_price
+#print axioms LogRank.Square.refit_double
+#print axioms LogRank.Rounds.passes
+#print axioms LogRank.Rounds.reduce_cost
+#print axioms LogRank.Rounds.uniform_protocol
+#print axioms LogRank.Rounds.all_caps
+#print axioms LogRank.Rounds.subpolynomial
+#print axioms LogRank.Jet.crossed_contraction_rank
+#print axioms LogRank.Jet.advance_rank
+#print axioms LogRank.Rounds.explicit_protocol
+#print axioms LogRank.Rounds.power_inequality
+#print axioms LogRank.Rounds.rate
+
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -2837,7 +2852,200 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Match.amplifier_complete,
     ``LogRank.Match.amplifier_sound,
     ``LogRank.Compression.Sketch.double,
-    ``LogRank.Compression.shrink_exists])]
+    ``LogRank.Compression.shrink_exists]),
+  (``LogRank.Jet.eval_cut, [
+    ``LogRank.Jet.cut_eval]),
+  (``LogRank.Jet.mix_bound, [
+    ``LogRank.Jet.cut_transpose_bound]),
+  (``LogRank.Jet.concat_bound, [
+    ``LogRank.Jet.merge_bound]),
+  (``LogRank.Jet.append_probe_loss, [
+    ``LogRank.Jet.bill_loss,
+    ``LogRank.Jet.J_loss]),
+  (``LogRank.Square.refit_double, [
+    ``LogRank.Square.refit_exists,
+    ``LogRank.Square.refit_size,
+    ``LogRank.Square.inversion_actual,
+    ``LogRank.Square.inversion_moments,
+    ``LogRank.Square.windowConstant_bound,
+    ``LogRank.Square.refit_eval,
+    ``LogRank.Square.en_pairing_bound]),
+  (``LogRank.Square.refit_short, [
+    ``LogRank.Square.refit_double,
+    ``LogRank.Square.ShortColumns.monitored]),
+  (``LogRank.Jet.advance, [
+    ``LogRank.Compression.crossed_contraction,
+    ``LogRank.Jet.adv_base_probe,
+    ``LogRank.Jet.append_probe,
+    ``LogRank.Jet.adv_fit,
+    ``LogRank.Jet.adv_sample_mass,
+    ``LogRank.Jet.adv_retain,
+    ``LogRank.Jet.adv_block_short]),
+  (``LogRank.Square.advance_price, [
+    ``LogRank.Square.measure_transition_price,
+    ``LogRank.Square.measure_advance,
+    ``LogRank.Square.restrict_probe]),
+  (``LogRank.Square.advance_scaled, [
+    ``LogRank.Square.advance_price,
+    ``LogRank.Square.measure_old]),
+  (``LogRank.Rounds.below_powers, [
+    ``LogRank.Rounds.cap_exists,
+    ``LogRank.Computes.cost_le,
+    ``LogRank.matrix_eq]),
+  (``LogRank.Rounds.height_to_cap, [
+    ``LogRank.Rounds.width_to_cap,
+    ``LogRank.Rounds.budget_log,
+    ``LogRank.Rounds.log_base_floor]),
+  (``LogRank.Rounds.Radius.next, [
+    ``LogRank.Rounds.boost_power,
+    ``LogRank.Rounds.radius_power]),
+  (``LogRank.Rounds.lower_energy, [
+    ``LogRank.Rounds.price_real,
+    ``LogRank.Rounds.p_pos]),
+  (``LogRank.Rounds.Counts.fraction, [
+    ``LogRank.Rounds.Counts.cover,
+    ``LogRank.Rounds.to_cell_count]),
+  (``LogRank.Rounds.eventually_ready, [
+    ``LogRank.Rounds.eventually_wide]),
+  (``LogRank.Rounds.start_price, [
+    ``LogRank.Rounds.initial_size]),
+  (``LogRank.Rounds.wide.room, [
+    ``LogRank.Rounds.wide.new_dims,
+    ``LogRank.Rounds.room_numeric,
+    ``LogRank.Rounds.stage_volume,
+    ``LogRank.Rounds.wide.keys_card]),
+  (``LogRank.Rounds.passes, [
+    ``LogRank.Rounds.next_lists,
+    ``LogRank.Rounds.tested_succ,
+    ``LogRank.Square.advance_price,
+    ``LogRank.Square.nextResidual_zero,
+    ``LogRank.Square.nextResidual_mass,
+    ``LogRank.Jet.widen_bound,
+    ``LogRank.Jet.advance]),
+  (``LogRank.Rounds.lift_test, [
+    ``LogRank.Square.monitored_of_scalar,
+    ``LogRank.Rounds.metric_charge]),
+  (``LogRank.Rounds.normalize, [
+    ``LogRank.Rounds.two_values,
+    ``LogRank.Rounds.prolong_en,
+    ``LogRank.Rounds.prolong_eval]),
+  (``LogRank.Rounds.reduce_cost, [
+    ``LogRank.Rounds.normalize,
+    ``LogRank.Rounds.lift_test,
+    ``LogRank.Rounds.run_tests,
+    ``LogRank.Rounds.refit_lift,
+    ``LogRank.Rounds.Radius.next,
+    ``LogRank.Square.quadratic_vanishes,
+    ``LogRank.Square.normalize_quadratic,
+    ``LogRank.Square.refit_double,
+    ``LogRank.Rounds.lower_energy,
+    ``LogRank.Rounds.unscale_energy]),
+  (``LogRank.Rounds.finish_charts, [
+    ``LogRank.Rounds.iterate,
+    ``LogRank.Rounds.reduce_cost,
+    ``LogRank.Rounds.first_chart,
+    ``LogRank.Rounds.first_rep,
+    ``LogRank.Rounds.first_radius,
+    ``LogRank.Angle.bit_chart,
+    ``LogRank.Paths.signed_rank]),
+  (``LogRank.Rounds.exact_feature, [
+    ``LogRank.Rounds.code_feature,
+    ``LogRank.Rounds.dot_place,
+    ``LogRank.Rounds.recover_weight]),
+  (``LogRank.Rounds.subpolynomial, [
+    ``LogRank.Rounds.below_powers,
+    ``LogRank.Rounds.all_caps,
+    ``LogRank.Rounds.uniform_protocol,
+    ``LogRank.Rounds.uniform_rich,
+    ``LogRank.Rounds.eventually_room,
+    ``LogRank.Rounds.finish_charts,
+    ``LogRank.Rounds.rich,
+    ``LogRank.Rounds.Counts.fraction,
+    ``LogRank.Rounds.population_lower,
+    ``LogRank.Rounds.Represents.cheap,
+    ``LogRank.Rounds.exact_feature,
+    ``LogRank.Rounds.pay_cost,
+    ``LogRank.Rounds.mask_value,
+    ``LogRank.Rounds.reduce_cost,
+    ``LogRank.Jet.advance,
+    ``LogRank.Square.advance_price,
+    ``LogRank.Compression.crossed_contraction,
+    ``LogRank.Square.refit_double,
+    ``LogRank.rank_pullInputs,
+    ``LogRank.Angle.rich_lists_protocol,
+    ``LogRank.Angle.sparse_protocol,
+    ``LogRank.Grid.Ramsey.protocol,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Jet.advance_rank, [
+    ``LogRank.Jet.crossed_contraction_rank,
+    ``LogRank.Jet.listRank_sample,
+    ``LogRank.Jet.adv_probe,
+    ``LogRank.Jet.adv_fit]),
+  (``LogRank.Jet.crossed_contraction_rank, [
+    ``LogRank.Jet.rank_preimage,
+    ``LogRank.Jet.rank_regular,
+    ``LogRank.Jet.rank_good_half,
+    ``LogRank.Jet.rank_project,
+    ``LogRank.Jet.no_witness_rank,
+    ``LogRank.Jet.missing_of_sketch,
+    ``LogRank.Jet.witness_sketch,
+    ``LogRank.Compression.detector_stage,
+    ``LogRank.Moment.Prepared.cross,
+    ``LogRank.Moment.sample_regular]),
+  (``LogRank.Rounds.alphabet_room, [
+    ``LogRank.Rounds.bound_alphabet,
+    ``LogRank.Rounds.rounds_jump,
+    ``LogRank.Rounds.letter_jump,
+    ``LogRank.Rounds.power_price]),
+  (``LogRank.Rounds.rank_charge, [
+    ``LogRank.Rounds.quadratic_width,
+    ``LogRank.Rounds.log_polynomial,
+    ``LogRank.Rounds.length_price]),
+  (``LogRank.Rounds.controls, [
+    ``LogRank.Rounds.fee_limit,
+    ``LogRank.Rounds.size_limit,
+    ``LogRank.Rounds.accum_price,
+    ``LogRank.Rounds.cutFee_exact]),
+  (``LogRank.Rounds.passes_rank, [
+    ``LogRank.Rounds.rank_lists,
+    ``LogRank.Jet.advance_rank,
+    ``LogRank.Jet.crossed_contraction_rank,
+    ``LogRank.Jet.listRank_residual,
+    ``LogRank.Jet.rankRoom_quadratic,
+    ``LogRank.Rounds.rank_charge]),
+  (``LogRank.Rounds.rank_normalize, [
+    ``LogRank.Jet.trim_refit,
+    ``LogRank.Jet.trim_fit,
+    ``LogRank.Jet.listRank_measure,
+    ``LogRank.Rounds.normalize_fit]),
+  (``LogRank.Rounds.explicit_protocol, [
+    ``LogRank.Rounds.explicit_rich,
+    ``LogRank.Rounds.first_chart,
+    ``LogRank.Rounds.many_rounds,
+    ``LogRank.Rounds.reduce_sign,
+    ``LogRank.Rounds.controls,
+    ``LogRank.Rounds.passes_rank,
+    ``LogRank.Rounds.rank_normalize,
+    ``LogRank.Rounds.close_round,
+    ``LogRank.Rounds.alphabet_room,
+    ``LogRank.Rounds.factorial_room,
+    ``LogRank.Rounds.test_rank,
+    ``LogRank.Jet.listRank_single_square,
+    ``LogRank.Rounds.rich,
+    ``LogRank.Angle.rich_lists_protocol]),
+  (``LogRank.Rounds.rate, [
+    ``LogRank.Rounds.power_inequality,
+    ``LogRank.Rounds.near_root,
+    ``LogRank.Rounds.threshold_size,
+    ``LogRank.Rounds.explicit_protocol,
+    ``LogRank.Jet.crossed_contraction_rank,
+    ``LogRank.Jet.rank_preimage,
+    ``LogRank.Jet.no_witness_rank,
+    ``LogRank.Square.refit_double,
+    ``LogRank.Square.advance_price,
+    ``LogRank.Rounds.Represents.cheap,
+    ``LogRank.Angle.sparse_protocol,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

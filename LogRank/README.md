@@ -4,6 +4,30 @@
 
 [Minrui Xu](https://orcid.org/0009-0004-9123-7093). The investigation, code and tests were developed with substantial AI assistance in Codex, including separate AI reviews. Such reviews are not independent human peer review.
 
+## General communication bounds from exact sign differences
+
+Let $D$ be the minimum deterministic communication cost and $r$ the real rank of the 0/1 matrix. Write $L(a)=\lfloor\log_2 a\rfloor$ for positive integers and $L(0)=0$. These statements quantify over all finite input types, with no constraints on the distribution or the number of distinct rows.
+
+| Lean result | Bound |
+| --- | --- |
+| [Rounds.subpolynomial](Lean/LogRank/AllPowers.lean) | For every real $\epsilon>0$ there exists $C_\epsilon>0$ such that $D\le C_\epsilon(1+r)^\epsilon$ |
+| [Rounds.explicit_protocol](Lean/LogRank/ExactThreshold.lean) | If $r\le b^m$ and $b\ge 2^{1024(4^{m+1}+1)^3}$ for natural $m,b$, a protocol of cost at most $b^{8500}$ exists |
+| [Rounds.power_inequality](Lean/LogRank/LogLogRate.lean) | If $m\ge1$ and $r\ge 2^{2^{26m}}$, then $D^m\le r^{17000}$ |
+| [Rounds.rate](Lean/LogRank/LogLogRate.lean) | For all $r$, $D^{\lfloor L(L(r))/26\rfloor}\le(1+r)^{17000}$ |
+
+The rate is vacuous at small ranks where the exponent is zero. Asymptotically it is $\exp(O(\log r/\log\log r))$. A proof of the conjecture would have to give $(1+\log r)^{O(1)}$ with a fixed exponent. The constants in the table are chosen for verification.
+
+The proof builds on the interpolation and independent-pair ideas of [Song and Zhang](https://www.microsoft.com/en-us/research/wp-content/uploads/2026/12/log_rank_o_1_bound_2026.pdf) and [Luo](https://hexagonmath.org/pdf/2612.02635v1). Subpolynomial communication was previously established in those works. Luo gives the stronger quantitative upper bound $\exp(O(\sqrt{\log r\log\log r}))$. The present verification derives its own bounds from the protocol definitions. It does not assume either paper's estimates.
+
+### Where the bound comes from
+
+* [StartCharts](Lean/LogRank/StartCharts.lean) takes a real factorization of the sign table of rank $s\le r+1$. At an anchor $x$ and a column $y$, it fits $S_{iy}-S_{xy}$ on all rows $i$ by a linear polynomial on differences of common points.
+* After division by a budget $A$, the normalized polynomial $f$ has squared coefficient norm at most one. Its values are $0$ and $-a$, where $a=2S_{xy}/A$. The [quadratic test](Lean/LogRank/SquareAdvVanish.lean) $f^2+a f$ therefore vanishes at every input. The split into ordered subsequences includes all repeated-letter multiplicities.
+* [IterateProbes](Lean/LogRank/IterateProbes.lean) enlarges the shared coordinate system and charges the logarithm of the fraction of columns discarded at each anchor. [Square.advance_price](Lean/LogRank/SquareAdvance.lean) propagates the estimates for simultaneous probes to a vanishing residual. [Square.refit_double](Lean/LogRank/SquareSlotFit.lean) inverts those estimates by a finite sequence of moment tests. [JointRound](Lean/LogRank/JointRound.lean) recovers the original sign differences on **every** row at each retained cell. One round decreases the budget from $A$ to $A/b$ and increases the degree bound from $k$ to $4k$.
+* The first proof [iterates](Lean/LogRank/IterateCharts.lean) a fixed number of times for each exponent. The quantitative proof [projects the fitted coefficients](Lean/LogRank/ProjectedLabels.lean) at each anchor onto the span of the actual evaluations. Here $s$ denotes the ordinary real rank of the given sign matrix. The sign differences have column rank at most $s$, even when discarded columns are set to zero. The quadratic list has rank at most $s^2+s$, and [taking a residual](Lean/LogRank/JetRankResidual.lean) cannot increase this rank.
+* [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
+* [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows both final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
+
 ## Scope
 
 [The upstream problem](https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/LogRankConjecture.lean) uses a total Boolean function, the real rank of its 0/1 table, and a deterministic binary protocol tree. [Protocol.lean](Lean/LogRank/Protocol.lean) reproduces the upstream definitions under their original namespace and license. The compilation does not import upstream conjecture declarations. [Growth.lean](Lean/LogRank/Growth.lean) defines `LogRank.Claim` with both positive real constants outside all the finite domains. The additive constant also covers ranks zero and one.
@@ -1177,7 +1201,7 @@ For the index table $f(x,i)=x_i$ with $2q$ bits and $q>0$, the [index lemmas](Le
 
 The collision estimate also has an interpretation via the anti-concentration results of [Ferber, Jain and Zhao](https://doi.org/10.1017/S0963548321000377). The Lean proof uses direct counting and Cauchy–Schwarz.
 
-The two-cover simulation follows Aho, Ullman and Yannakakis. The rank reduction is related to Nisan and Wigderson, as presented in [Lovett](https://arxiv.org/abs/1306.1877). In particular [Song and Zhang, Lemmas 4.37–4.38](https://www.microsoft.com/en-us/research/wp-content/uploads/2026/12/log_rank_o_1_bound_2026.pdf) already use a choice of one side and a cover by lower-rank strips. The Lean statements here concern 0/1 rank and include a symmetric potential using both colors. The subpolynomial estimates in that work and in [Luo](https://hexagonmath.org/2612.02635v1) are distinct from the polylogarithmic target. The estimates are not assumptions or outputs of this build.
+The two-cover simulation follows Aho, Ullman and Yannakakis. The rank reduction is related to Nisan and Wigderson, as presented in [Lovett](https://arxiv.org/abs/1306.1877). In particular [Song and Zhang, Lemmas 4.37–4.38](https://www.microsoft.com/en-us/research/wp-content/uploads/2026/12/log_rank_o_1_bound_2026.pdf) already use a choice of one side and a cover by lower-rank strips. The Lean statements here concern 0/1 rank and include a symmetric potential using both colors. The subpolynomial estimates in that work and in [Luo](https://hexagonmath.org/2612.02635v1) are distinct from the polylogarithmic target. The formal results above include the qualitative subpolynomial conclusion with a separate quantitative estimate.
 
 The [pinned toolchain](Lean/lean-toolchain) is Lean 4.37.1. Run the commands from `LogRank/Lean` with the relative paths of the sibling projects preserved.
 
