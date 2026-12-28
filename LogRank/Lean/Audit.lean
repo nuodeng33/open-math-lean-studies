@@ -408,6 +408,11 @@ open Lean
 #print axioms LogRank.NilTest.CoversMin.two_mem
 #print axioms LogRank.NilTest.min_range
 
+#print axioms LogRank.PairTest.from_two
+#print axioms LogRank.PairTest.minimum_to_eleven
+#print axioms LogRank.PairTest.one_order_iff
+#print axioms LogRank.PairTest.only_two_iff
+
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -3529,7 +3534,33 @@ private def expected : List (Name × List Name) := [
     ``LogRank.NilTest.CoversMin.fits]),
   (``LogRank.NilTest.min_range, [
     ``LogRank.Grade.recover,
-    ``LogRank.NilTest.CoversFits.minimal])]
+    ``LogRank.NilTest.CoversFits.minimal]),
+  (``LogRank.PairTest.from_two, [
+    ``LogRank.PairTest.triple,
+    ``LogRank.PairTest.price_step,
+    ``LogRank.PairTest.scale_root,
+    ``LogRank.PairTest.moment_slice,
+    ``LogRank.PairTest.expand_two,
+    ``LogRank.PairTest.interior_energy,
+    ``LogRank.PairTest.one_probe,
+    ``LogRank.PairTest.close_ball,
+    ``LogRank.PairTest.both_bound,
+    ``LogRank.NilTest.square_probe]),
+  (``LogRank.PairTest.minimum_to_eleven, [
+    ``LogRank.PairTest.from_two,
+    ``LogRank.NilTest.minimum_iff,
+    ``LogRank.NilTest.linear_obstruction]),
+  (``LogRank.PairTest.one_order_iff, [
+    ``LogRank.PairTest.forced_third_or_fourth,
+    ``LogRank.PairTest.two_through_eleven,
+    ``LogRank.PairTest.from_two,
+    ``LogRank.NilTest.minimum_iff,
+    ``LogRank.NilTest.linear_obstruction,
+    ``LogRank.NilTest.covers_empty]),
+  (``LogRank.PairTest.only_two_iff, [
+    ``LogRank.PairTest.triple,
+    ``LogRank.NilTest.CoversFits.band,
+    ``LogRank.NilTest.linear_obstruction])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

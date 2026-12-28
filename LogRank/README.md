@@ -98,6 +98,30 @@ A small exact threshold follows from [TagShort](Lean/LogRank/TagShort.lean) and 
 
 The argument allows unbounded point radii and changes the alphabet and row set. It neither preserves a prescribed sequence of data enlargements nor imposes optimality across different choices of coordinates. The threshold is for these two uniform refitting statements only. It gives no threshold in the communication cost of Boolean tables.
 
+### Exact classification of lists up to degree eleven
+
+Let $1\le k$ and $2k\le d$. The following table characterizes lists in the uniform Boolean refitting problem above. It applies to arbitrary input fits and to the unique minimum-norm input. The positive statements through eleven hold with $C=1$, independently of the alphabet, precision and point set.
+
+| Degree budget $k$ | Condition on the list $T$ |
+|---|---|
+| $1$ through $5$ | Every list works, including the empty list. |
+| $6$ through $11$ | A list works for some finite price exactly when $2\in T$. |
+| $12$ and above | Every sufficient list contains $2$ and at least one of $3,4$. This is only a necessary condition. |
+
+See [from_two and minimum_to_eleven](Lean/LogRank/TwiceCover.lean) and [the singleton threshold](Lean/LogRank/TwiceResult.lean).
+
+Put $\delta=1/(LR)$ and pair the scaled polynomial $u$ against a unit positive moment $w$ on the enlarged data. Write $A$ for the joined matrix of $w$ on short words and $B$ for the interior part of the two-way split of $u$. With short restrictions indicated by subscripts, the [two-slot identity](Lean/LogRank/TwiceExpand.lean) is
+$$
+ \langle u^2,\operatorname{mix}(w,w)\rangle
+ =2\langle u,w\rangle^2+4u_{\le k}^{\mathsf T}ABw_{\le k}
+ +\langle B,ABA^{\mathsf T}\rangle_F .
+$$
+The [slice lemma](Lean/LogRank/TwiceSlice.lean) retains a genuine positive moment after reducing the word bound $m$ to $m-k$. If $Y$ bounds all the shorter pairings and $X$ denotes the current one, the [resulting estimate](Lean/LogRank/TwiceStep.lean) is
+$$
+ 2X^2\le 3\varepsilon+80\delta^2 Y+400\delta^4 .
+$$
+For $6\le k\le11$, put $\varepsilon=\rho^{300}$. Then $\delta\le\rho^{40}/12$. For small precision the [three steps](Lean/LogRank/TwiceRise.lean) from $m=2d-3k$ to $2d$ raise the guaranteed exponent of $\rho$ from $40$ to $60,70,75$. At larger precision the norm estimate suffices directly. The negative statements use the earlier necessary conditions on orders. These thresholds concern measurement schedules only. They give no lower bounds on the communication cost of a table.
+
 ## Quadratic communication and low-rank changes of the output
 
 [BlockLift.necessary_two](Lean/LogRank/BlockExponent.lean) proves that every positive real exponent in a valid uniform log-rank bound must be at least $2$. The constant $C>0$ can be arbitrary, and the assertion includes the additive $+C$. The existence of *any* fixed exponent is still unresolved here.
