@@ -1,0 +1,108 @@
+version: v0.4
+project:
+  name: Tensor ratio minima, binary forms and weighted coverings from homogeneous planar maps
+  description: Every local minimum of the spectral-to-Frobenius ratio for a full real tensor of format
+    m by n by 2, m ≥ n ≥ 2, is global. The comparison includes stability estimates and a separate classification
+    for real symmetric binary forms, where an even-degree radial exception occurs. For homogeneous planar
+    maps, positive stable one-component error first occurs in degree six and is possible exactly in even
+    degrees from six onward. Products of a sextic reduce finite menu errors to a weighted Hamming covering
+    problem, with sharp small-menu tests, attainment and entropy bounds.
+  authors:
+  - name: Minrui Xu
+    orcid: 0009-0004-9123-7093
+  - name: Zemao Wang
+    orcid: 0009-0005-3548-9891
+  responsible_maintainers:
+  - name: Minrui Xu
+    orcid: 0009-0004-9123-7093
+  license: CC-BY-4.0
+classification:
+  arxiv:
+  - math.FA
+  - math.CO
+  - math.AG
+  msc2020:
+  - 15A69
+  - 41A46
+  - 05B40
+  - 14P10
+  - 94B65
+sources:
+- title: 'Structural Competition in Computation: Multiplicative Complexity, Real Algebraic Geometry, and
+    Adaptive Approximation'
+  type: book
+  id: https://doi.org/10.5281/zenodo.25709230
+  relationship: formalizes
+  note: Second edition, Chapter 9, Real tensors, binary forms and weighted coverings. The selection follows
+    the mathematical statements and qualifications in this edition. The verification index and PROOFS.md
+    identify the original checks.
+  authors:
+  - Minrui Xu
+  - Zemao Wang
+- title: 'Structural Competition in Computation: Multiplicative Complexity, Real Algebraic Geometry, and
+    Adaptive Approximation'
+  type: book
+  id: https://doi.org/10.5281/zenodo.25578336
+  relationship: background
+  note: First edition. The stable reference for the selection here is the second edition and its verification
+    index.
+  authors:
+  - Minrui Xu
+  - Zemao Wang
+- title: Exact best rank-one approximation ratios for real tensors
+  type: paper
+  id: https://doi.org/10.5281/zenodo.25659620
+  relationship: background
+  note: Separate all-format work on the sharp ratio. Its overlap is in the global numerical value for
+    the indicated tensor formats.
+  authors:
+  - Minrui Xu
+related_formalizations:
+- id: https://github.com/nuodeng33/open-math-lean-studies/tree/842df5cff43432a86a1e0f46f400ace4af3f8989/MonographV2
+  relationship: adapts
+  note: The second-edition directory contains Lean sources and records for multiple chapters. This comparison
+    repackages only the stated mathematical selection and its dependencies.
+- id: https://github.com/nuodeng33/open-math-lean-studies/tree/fe18309ba63388af480aa1ebd3190139ce9bdd05/StructureCompetition/Lean/StructureCompetition
+  relationship: adapts
+  note: The binary mode, binary forms, stable components and angular output models use this proof library.
+- id: https://github.com/nuodeng33/open-math-lean-studies/tree/842df5cff43432a86a1e0f46f400ace4af3f8989/MonographV2/EditionOne/Chapter09/src
+  relationship: adapts
+  note: The chapter-specific modules supply the degree threshold, sextic products and weighted finite
+    bounds.
+- id: https://github.com/nuodeng33/open-math-lean-studies/tree/a8ec52a0d42ed8bda7b0fa39b8e06d9fa4fe8112/proof
+  relationship: other
+  note: Separate TR-19 comparison, which addresses global values for general real tensor formats.
+status:
+  scope: Chapter 9 of the second edition. 36 selected theorems in comparator.book09.json. The selected
+    results concern a full tensor space, a symmetric subspace, an angular criterion and finite weighted
+    menus. Each uses its own admissible perturbations or presentations.
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI ChatGPT and Codex
+    tool_setup: The authors report help with mathematical exploration, proof development and review, Lean
+      and Python programming, drafting and revision. Codex also prepared the scoped Palomar adaptation.
+  notes: Minrui Xu and Zemao Wang take responsibility for the book. Minrui Xu maintains the submitted
+    formalization. The authors also credit Google Gemini with formalization work on Chapters 2 to 5 and
+    with suggesting the book's subtitle.
+fidelity:
+  divergences: The local-to-global result for full tensors is restricted to one binary mode. The symmetric
+    problem permits fewer perturbations. Positive stable error is a property of a chosen map and can disappear
+    under small coefficient changes. The weighted formula uses finite block exponents, while the maximum
+    block norm has its own result. The entropy bounds leave a logarithmic gap in the bit count. The sharp
+    ratio for the full binary-mode format concerns some of the same tensors as the separate TR-19 paper.
+    Here the comparison also addresses local minimizers, stability, symmetric perturbations and a distinct
+    planar covering problem. It does not reproduce the all-format arithmetic procedure of TR-19 or the
+    border-rank problem of TR-10. The Challenge uses placeholders for the theorem statements. The Solution
+    supplies the proof development. The published source guide and mathematical exposition have a broader
+    scope than this comparison.
+review:
+  status: agent-reviewed
+  notes: The second edition records source-specific checks, including strict Lean compilation, proof dependency
+    inspection and kernel replay. The combined GitHub run 52239103168 inspected archived evidence. It
+    does not certify this packaging. The statement descriptions here were checked against the source records
+    with AI assistance. No external human peer review is claimed.
