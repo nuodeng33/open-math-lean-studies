@@ -135,6 +135,27 @@ per descent, with total retention cost counted at $k h(k)$. In particular $h(k)=
 * In [the new descent](Lean/LogRank/HorizonLift.lean) use $L=v^{28}$ and $R=v^4$, keeping $LR=v^{32}$. Relax the tolerance to $b^{-6}$. Since $2k\le v$ and $b=v^k$, any required order satisfies $9n<k$. The [count](Lean/LogRank/HorizonCount.lean) and [price estimates](Lean/LogRank/HorizonCost.lean) keep the same final coefficient and radius bounds.
 * For uniform Boolean refitting, [Horizon.cover](Lean/LogRank/HorizonCover.lean) shows that all $n\ge2$ with $2n<k$ suffice at the previous full-list price. An [even-only variant](Lean/LogRank/HorizonEven.lean) uses $n=2s$ with $s\ge1$ and $4s<k$, at a larger price. Both apply also to minimum-norm inputs. The even-only variant is independent of the shortened all-table protocol.
 
+### An aggregate estimate for shared letters
+
+[Exchange.variable_bound](Lean/LogRank/ExchangeResult.lean) controls a sum of overlapping insertions. Let $A,B$ index $m,n$ positions, respectively, and use real finite-dimensional coordinate spaces $O,J,I$. At each $a\in A$ let $C^a_j:O\to I$ be a family indexed by a basis of $J$. Assume
+$$
+ \sum_j (C^a_j)^\top C^a_j\preceq 1,\qquad
+ \sum_j C^a_j (C^a_j)^\top\preceq \delta_a^2,\qquad \delta_a\ge0,
+$$
+where the right sides are scalar multiples of the respective identities. Let $p$ be a tensor with one $O$ index per $A$ position and one $J$ index per $B$ position. Require symmetry only in the $B$ positions. At site $a$ apply $C^a_j$ to that index and insert $j$ into the $J$ indices. Sum over the $n+1$ possible positions of the new symbol, dividing by $\sqrt{n+1}$. The sum over $a$ of squared norms of the results is at most
+$$
+   \left(m+n\left(1+\sum_a\delta_a\right)\right)\|p\|^2.
+$$
+No assumption about independence of the indices of $p$ enters the estimate.
+
+The [position identity](Lean/LogRank/ExchangeOrbit.lean) leaves diagonal terms and exchanges. Fixing the exchanged symbol gives local blocks $K^a_{jk}=(C^a_k)^\top C^a_j$. The remaining coordinates are carried unchanged. [Rotating the shared index](Lean/LogRank/ExchangeCross.lean) bounds the interaction between two different sites by $\delta_a\delta_b$. A [Gram estimate](Lean/LogRank/ExchangeGram.lean) and [diagonal subtraction](Lean/LogRank/ExchangeBound.lean) give $\|\sum_a K^a\|^2\le1+(\sum_a\delta_a)^2$. Applying this estimate for each retained position proves the stated result.
+
+For [the actual Hankel filters](Lean/LogRank/ExchangeHankel.lean), take at each site the array
+$$
+ \frac{1}{\sqrt{d+1}}\,\mathrm{shared}(H_i)\,((I-H_{i+l})\otimes I)
+$$
+with $H_j$ the regularized map at stage $j$ on words through length $d$. Its normalized slices satisfy the two bounds with $\delta=16^{-l}$ by [moving the residual next to the Hankel matrix](Lean/LogRank/ExchangeLink.lean). Thus $16^l\ge m$ suffices for an aggregate estimate of $(m+2n)\|p\|^2$. The starting stage and gap may also vary by site. The filter estimate concerns one shared letter. The bound on communication displayed above does not use this refinement.
+
 ## Quadratic communication and low-rank changes of the output
 
 [BlockLift.necessary_two](Lean/LogRank/BlockExponent.lean) proves that every positive real exponent in a valid uniform log-rank bound must be at least $2$. The constant $C>0$ can be arbitrary, and the assertion includes the additive $+C$. The existence of *any* fixed exponent is still unresolved here.

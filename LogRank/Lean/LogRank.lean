@@ -73,3 +73,4 @@ public import LogRank.TagResult
 public import LogRank.TwiceResult
 public import LogRank.HorizonResult
 public import LogRank.HorizonCover
+public import LogRank.ExchangeHankel
