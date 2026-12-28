@@ -11,13 +11,13 @@ set_option linter.style.longLine false
 theorem centerU : baseU (X:ℝ[X]) ∈ spaceB := by
   rw [memB]
   norm_num [baseU,OrbitZero.B,coeff_ofNat_mul,coeff_X_pow,coeff_X,coeff_one,coeff_neg]
-  all_goals compute_degree!
+  compute_degree!
 
 theorem directionU (i : Fin 35) : armU (X:ℝ[X]) i ∈ spaceB := by
   rw [memB]
   unfold armU
   split_ifs <;> norm_num [OrbitZero.B,coeff_X_pow,coeff_X,coeff_one]
-  all_goals compute_degree!
+  compute_degree!
 
 theorem limitU : Recipe.Limit 9 (baseU (X:ℝ[X])) (armU X) := by
   constructor
@@ -30,13 +30,12 @@ theorem limitU : Recipe.Limit 9 (baseU (X:ℝ[X])) (armU X) := by
 theorem centerV : baseV (X:ℝ[X]) ∈ spaceB := by
   rw [memB]
   norm_num [baseV,OrbitZero.B,coeff_ofNat_mul,coeff_X_pow,coeff_X,coeff_one,coeff_neg]
-  all_goals compute_degree!
+  compute_degree!
 
 theorem directionV (i : Fin 35) : armV (X:ℝ[X]) i ∈ spaceB := by
   rw [memB]
   unfold armV
   split_ifs <;> norm_num [OrbitZero.B,coeff_X_pow,coeff_X,coeff_one]
-  all_goals compute_degree!
 
 theorem limitV : Recipe.Limit 8 (baseV (X:ℝ[X])) (armV X) := by
   constructor
@@ -49,7 +48,7 @@ theorem limitV : Recipe.Limit 8 (baseV (X:ℝ[X])) (armV X) := by
 theorem centerD : baseD (X:ℝ[X]) ∈ spaceB := by
   rw [memB]
   norm_num [baseD,OrbitZero.B,coeff_ofNat_mul,coeff_X_pow,coeff_X,coeff_one,coeff_neg]
-  all_goals compute_degree!
+  compute_degree!
 
 theorem directionD (i : Fin 35) : armD (X:ℝ[X]) i ∈ spaceB := by
   rw [memB]
@@ -60,7 +59,7 @@ theorem directionD (i : Fin 35) : armD (X:ℝ[X]) i ∈ spaceB := by
 theorem centerE : baseE (X:ℝ[X]) ∈ spaceB := by
   rw [memB]
   norm_num [baseE,OrbitZero.B,coeff_ofNat_mul,coeff_X_pow,coeff_X,coeff_one,coeff_neg]
-  all_goals compute_degree!
+  compute_degree!
 
 theorem directionE (i : Fin 35) : armE (X:ℝ[X]) i ∈ spaceB := by
   rw [memB]
@@ -71,7 +70,7 @@ theorem directionE (i : Fin 35) : armE (X:ℝ[X]) i ∈ spaceB := by
 theorem centerW : baseW (X:ℝ[X]) ∈ spaceB := by
   rw [memB]
   norm_num [baseW,OrbitZero.B,coeff_ofNat_mul,coeff_X_pow,coeff_X,coeff_one,coeff_neg]
-  all_goals compute_degree!
+  compute_degree!
 
 theorem directionW (i : Fin 35) : armW (X:ℝ[X]) i ∈ spaceB := by
   rw [memB]

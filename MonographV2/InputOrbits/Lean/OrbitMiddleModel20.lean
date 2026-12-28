@@ -50,10 +50,10 @@ def slope (z : R) := 20 * z^19
 theorem natural (φ : R →+* S) (z : R) : (pack z).map φ = pack (φ z) := by
   apply Recipe.ext
   all_goals try funext i
-  all_goals simp [Recipe.map,pack,baseU,baseV,baseD,armU,armV,armD,apply_ite (⇑φ)]
+  all_goals simp [Recipe.map,pack,baseU,baseV,baseD,armU,armV,armD,apply_ite (⇑φ),map_ofNat]
 
 theorem slope_map (φ : R →+* S) (z : R) : φ (slope z) = slope (φ z) := by
-  simp [slope]
+  simp [slope,map_ofNat]
 
 theorem power : (pack (X : ℝ[X])).mean = X^20 := by
   unfold Recipe.mean
@@ -62,7 +62,7 @@ theorem power : (pack (X : ℝ[X])).mean = X^20 := by
 
 theorem power_derivative : derivative (pack (X : ℝ[X])).mean = slope X := by
   rw [power]
-  norm_num [slope,derivative_pow]
+  norm_num [slope,derivative_pow,map_ofNat]
 
 def integers : Square 21 ℤ := fun i j =>
   (pack (i.val : ℤ)).middle 19 true (slope (i.val:ℤ)) j

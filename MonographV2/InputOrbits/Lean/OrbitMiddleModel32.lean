@@ -66,7 +66,7 @@ theorem natural (φ : R →+* S) (z : R) : (pack z).map φ = pack (φ z) := by
   all_goals simp [Recipe.map,pack,baseU,baseV,baseD,armU,armV,armD,apply_ite (⇑φ)]
 
 theorem slope_map (φ : R →+* S) (z : R) : φ (slope z) = slope (φ z) := by
-  simp [slope]
+  simp [slope,map_ofNat]
 
 theorem power : (pack (X : ℝ[X])).mean = X^32 := by
   unfold Recipe.mean
@@ -75,7 +75,7 @@ theorem power : (pack (X : ℝ[X])).mean = X^32 := by
 
 theorem power_derivative : derivative (pack (X : ℝ[X])).mean = slope X := by
   rw [power]
-  norm_num [slope,derivative_pow]
+  norm_num [slope,derivative_pow,map_ofNat]
 
 def integers : Square 33 ℤ := fun i j =>
   (pack (i.val : ℤ)).middle 31 false (slope (i.val:ℤ)) j

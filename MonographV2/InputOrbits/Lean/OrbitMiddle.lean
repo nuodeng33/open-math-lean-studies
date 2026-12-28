@@ -23,9 +23,10 @@ def pivot (b : Fin n) (shift : Bool) (v : Dir n) : ℝ[X] :=
 
 theorem pivot_first (b : Fin n) (shift : Bool) :
     first (pivot b shift) (turn b shift) := by
+  unfold first pivot comb turn
   cases shift
-  · simpa [first,pivot,turn,comb] using (Jet.const (E:=Dir n) X)
-  · simpa [first,pivot,turn,comb,mul_ite] using Jet.shift b
+  · simpa using (Jet.const (E:=Dir n) X)
+  · simpa [mul_ite] using Jet.shift b
 
 def middle {R : Type} [CommRing R] (w : Recipe n R)
     (b : Fin n) (shift : Bool) (l : R) (i : Fin n) :=

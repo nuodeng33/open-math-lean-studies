@@ -11,13 +11,11 @@ set_option linter.style.longLine false
 theorem centerU : baseU (X:ℝ[X]) ∈ spaceS := by
   rw [memS]
   norm_num [baseU,OrbitZero.S,coeff_ofNat_mul,coeff_X_pow,coeff_X,coeff_one,coeff_neg]
-  all_goals compute_degree!
 
 theorem directionU (i : Fin 57) : armU (X:ℝ[X]) i ∈ spaceS := by
   rw [memS]
   unfold armU
   split_ifs <;> norm_num [OrbitZero.S,coeff_X_pow,coeff_X,coeff_one]
-  all_goals compute_degree!
 
 theorem limitU : Recipe.Limit 14 (baseU (X:ℝ[X])) (armU X) := by
   constructor
@@ -30,13 +28,12 @@ theorem limitU : Recipe.Limit 14 (baseU (X:ℝ[X])) (armU X) := by
 theorem centerV : baseV (X:ℝ[X]) ∈ spaceS := by
   rw [memS]
   norm_num [baseV,OrbitZero.S,coeff_ofNat_mul,coeff_X_pow,coeff_X,coeff_one,coeff_neg]
-  all_goals compute_degree!
+  compute_degree!
 
 theorem directionV (i : Fin 57) : armV (X:ℝ[X]) i ∈ spaceS := by
   rw [memS]
   unfold armV
   split_ifs <;> norm_num [OrbitZero.S,coeff_X_pow,coeff_X,coeff_one]
-  all_goals compute_degree!
 
 theorem limitV : Recipe.Limit 14 (baseV (X:ℝ[X])) (armV X) := by
   constructor
@@ -49,35 +46,27 @@ theorem limitV : Recipe.Limit 14 (baseV (X:ℝ[X])) (armV X) := by
 theorem centerD : baseD (X:ℝ[X]) ∈ spaceS := by
   rw [memS]
   norm_num [baseD,OrbitZero.S,coeff_ofNat_mul,coeff_X_pow,coeff_X,coeff_one,coeff_neg]
-  all_goals compute_degree!
 
 theorem directionD (i : Fin 57) : armD (X:ℝ[X]) i ∈ spaceS := by
   rw [memS]
-  unfold armD
-  split_ifs <;> norm_num [OrbitZero.S,coeff_X_pow,coeff_X,coeff_one]
-  all_goals compute_degree!
+  fin_cases i <;> norm_num [armD,OrbitZero.S,coeff_X_pow,coeff_X,coeff_one]
 
 theorem centerE : baseE (X:ℝ[X]) ∈ spaceS := by
   rw [memS]
   norm_num [baseE,OrbitZero.S,coeff_ofNat_mul,coeff_X_pow,coeff_X,coeff_one,coeff_neg]
-  all_goals compute_degree!
+  compute_degree!
 
 theorem directionE (i : Fin 57) : armE (X:ℝ[X]) i ∈ spaceS := by
   rw [memS]
-  unfold armE
-  split_ifs <;> norm_num [OrbitZero.S,coeff_X_pow,coeff_X,coeff_one]
-  all_goals compute_degree!
+  fin_cases i <;> norm_num [armE,OrbitZero.S,coeff_X_pow,coeff_X,coeff_one]
 
 theorem centerW : baseW (X:ℝ[X]) ∈ spaceS := by
   rw [memS]
   norm_num [baseW,OrbitZero.S,coeff_ofNat_mul,coeff_X_pow,coeff_X,coeff_one,coeff_neg]
-  all_goals compute_degree!
 
 theorem directionW (i : Fin 57) : armW (X:ℝ[X]) i ∈ spaceS := by
   rw [memS]
-  unfold armW
-  split_ifs <;> norm_num [OrbitZero.S,coeff_X_pow,coeff_X,coeff_one]
-  all_goals compute_degree!
+  fin_cases i <;> norm_num [armW,OrbitZero.S,coeff_X_pow,coeff_X,coeff_one]
 
 theorem permitted : (pack (X:ℝ[X])).Allowed spaceS 14 14 :=
   ⟨⟨centerU,directionU⟩,⟨centerV,directionV⟩,⟨centerD,directionD⟩,
