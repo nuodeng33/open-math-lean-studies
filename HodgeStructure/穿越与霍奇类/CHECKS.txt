@@ -1,3 +1,15 @@
+$ python -B verify_budget_table.py
+sha256 eba274eb06e6d75d6142b0175a75040fc834c35133ceb82e6373191df03e4c56
+grid size, height, all, proper, nonproper, neither 3 8 2640 1300 1254 975
+grid size, height, all, proper, nonproper, neither 4 5 2772 1757 2100 430
+grid size, height, all, proper, nonproper, neither 5 4 4224 3063 3762 270
+grid size, height, all, proper, nonproper, neither 6 3 1716 1430 1652 31
+118: exact node identities and dominance samples PASS
+122: modulus, number of probes, primitive pairs 2 2 3
+122: modulus, number of probes, primitive pairs 6 3 24
+122: modulus, number of probes, primitive pairs 105 4 9216
+PASS
+Exit 0
 $ python -B verify_central_menu.py
 sha256 9207d969765ee6dbbf14d6631aa88ee65be6cae1c149446247d9dc4b8cafdf67
 Symplectic parity tests 990 including singular cases

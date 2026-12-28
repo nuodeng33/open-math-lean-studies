@@ -15,6 +15,8 @@ import ExactCube
 import Cubical
 import Relaxed
 import ParitySupport
+import RootPassage
+import BudgetTable
 
 #print axioms SignedLoop.detect_not_hidden
 #print axioms SignedLoop.balanced_exact
@@ -229,3 +231,31 @@ import ParitySupport
 #print axioms ParitySupport.trial_card
 #print axioms ParitySupport.count
 #print axioms ParitySupport.twenty_one
+#print axioms RootPassage.Stable.comp
+#print axioms RootPassage.singleton_stable
+#print axioms RootPassage.roots_stable
+#print axioms RootPassage.roots_card
+#print axioms RootPassage.label_locally
+#print axioms RootPassage.label_constant
+#print axioms RootPassage.good_slit
+#print axioms RootPassage.corrected_pow
+#print axioms RootPassage.corrected_cont
+#print axioms RootPassage.occupied_constant
+#print axioms RootPassage.orbit_bound
+#print axioms RootPassage.loop_bound
+#print axioms RootPassage.retain
+#print axioms RootPassage.same_slices
+#print axioms RootPassage.flat_one
+#print axioms RootPassage.turn_upper
+#print axioms RootPassage.circle_orbit
+#print axioms RootPassage.turn_exact
+#print axioms RootPassage.stable_iff_hausdorff
+#print axioms RootPassage.loop_then_retain
+#print axioms RootPassage.fits_iff
+#print axioms RootPassage.four_coordinates
+#print axioms BudgetTable.cost_le
+#print axioms BudgetTable.antitone
+#print axioms BudgetTable.necessary
+#print axioms BudgetTable.corner_mem
+#print axioms BudgetTable.realize
+#print axioms BudgetTable.minimum

@@ -34,7 +34,11 @@ Relaxed d06079b7c06fa0cb271871b77383e0089a628e75166e5b5fffc4c63f1eb64284
 $ lean -j1 --trust=0 -DwarningAsError=true -o Relaxed.olean Relaxed.lean
 ParitySupport 5fe43b3089ba34d696b660ab1ba9e394c78d64517585ce3a05745b770e9d66e0
 $ lean -j1 --trust=0 -DwarningAsError=true -o ParitySupport.olean ParitySupport.lean
-Audit 6ab11a596c6720663377da1dbb4ea869e3e258aca5d941782eaee517b32bff92
+RootPassage b5e4f9f45c79d8fd7638c8b40a95dea35ca2ad16c1229e743cd90751cda129d5
+$ lean -j1 --trust=0 -DwarningAsError=true -o RootPassage.olean RootPassage.lean
+BudgetTable d4e3b8bd02f415c31658cdc50a91cb54ccb919c48737e190a691507cde010e7a
+$ lean -j1 --trust=0 -DwarningAsError=true -o BudgetTable.olean BudgetTable.lean
+Audit 17677c433845b504ef64ae9fec1689f45151866a5b6f3d19946f3f11e0188688
 $ lean -j1 --trust=0 -DwarningAsError=true -o Audit.olean Audit.lean
 'SignedLoop.detect_not_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SignedLoop.balanced_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -249,7 +253,35 @@ $ lean -j1 --trust=0 -DwarningAsError=true -o Audit.olean Audit.lean
 'ParitySupport.trial_card' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ParitySupport.count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ParitySupport.twenty_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-Axiom audit PASS: 213 declarations
+'RootPassage.Stable.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPassage.singleton_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPassage.roots_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPassage.roots_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPassage.label_locally' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPassage.label_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPassage.good_slit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPassage.corrected_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPassage.corrected_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPassage.occupied_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPassage.orbit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPassage.loop_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPassage.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPassage.same_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPassage.flat_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPassage.turn_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPassage.circle_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPassage.turn_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPassage.stable_iff_hausdorff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPassage.loop_then_retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPassage.fits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootPassage.four_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BudgetTable.cost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BudgetTable.antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BudgetTable.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BudgetTable.corner_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BudgetTable.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BudgetTable.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 241 declarations
 $ leanchecker --verbose SignedLoop
 replaying SignedLoop
 $ leanchecker --verbose WindingCost
@@ -284,6 +316,10 @@ $ leanchecker --verbose Relaxed
 replaying Relaxed
 $ leanchecker --verbose ParitySupport
 replaying ParitySupport
+$ leanchecker --verbose RootPassage
+replaying RootPassage
+$ leanchecker --verbose BudgetTable
+replaying BudgetTable
 $ leanchecker --verbose --fresh Audit
 replaying Audit with --fresh
 Kernel replay PASS
