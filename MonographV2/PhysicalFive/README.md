@@ -4,7 +4,7 @@ This is the recovered predecessor of the Section 10.7 counting
 argument. Its [endpoint](Lean/StructureCompetition/Physical45/FiveVerifiedFinal.lean)
 concerns the strict fiber over a specified target and the analytic
 continuations of its ten branches. The [plan](Plan.json) identifies the
-1,278 original modules and 242 additional modules by source hash.
+1,278 original modules and 277 additional modules by source hash.
 The latter include the [unordered calculation](Lean/StructureCompetition/Physical45/FiveUnorderedGate.lean),
 [transition lemmas](Lean/StructureCompetition/Transition45/ThreeToTen.lean),
 [the square root charts](Lean/PhysicalRadicalSeven.lean), and two proposed
@@ -36,3 +36,5 @@ The [seven physical centers](Lean/SevenCenters39.lean) use the actual roots and 
 The [choice of a cluster](Lean/Chapter10SelectCluster.lean) uses independent responses at three marked roots. The [lift](Lean/Chapter10SelectLift.lean) transfers these choices to the original equations. The [local counts](Lean/Chapter10SelectCounts.lean) state their packet and separation hypotheses. The [physical jet theorem](Lean/PhysicalJetFinal.lean) reduces the remaining crossing argument to the differential and matrix tests. The 60 exact Jacobian comparisons use the larger elaboration budget of their surrounding table proofs.
 
 The [actual center reductions](Lean/SevenResidueCenters.lean) take place over one residue field. The [matrix implication](Lean/PhysicalJetCertified.lean) shows which four finite conditions suffice for the crossing result. The [position theorem](Lean/Chapter10SelectProjective.lean) quantifies over all nonzero homogeneous position coordinates, including the point at infinity. The [kernel direction](Lean/Chapter10SelectDirection.lean) is computed at each retained mixed center.
+
+The [21 inverse checks](Lean/Blocks421.lean) use the three possible scale residues and all seven centers. Each [row of B and column of C](Lean/Blocks421Data.lean) has 39 nine-bit entries. The 819 row theorems test 31,941 entries of the products in the kernel. The [signal checks](Lean/Signals421Values.lean) compare speeds and the cubic terms. The [transfer theorem](Lean/RayMatricesFinal.lean) specifies how these finite tests imply the real matrix conditions once the entries have been identified with the actual derivatives.
