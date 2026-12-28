@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>末项为零，极点还在吗？ · 穿越与霍奇类</title>
+<style>
+:root{--paper:#f8f7f1;--card:#fffefa;--ink:#17363a;--teal:#00685e;--green:#e0eee8;--rust:#a64019;--peach:#f9e5d9;--line:#c8d8d2;--dim:#50676b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.67 system-ui,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:806px;margin:auto;padding:24px clamp(14px,4vw,34px) 32px}
+main:before{content:"";display:block;width:48px;height:4px;background:var(--teal);margin-bottom:14px}
+header,.row,legend,.legend{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+header,.note,small,footer,.legend{color:var(--dim);font-size:13.5px}
+header b{color:var(--teal);letter-spacing:.06em}
+h1,h2{font-family:"Songti SC",SimSun,serif;line-height:1.38;margin:8px 0 12px;font-weight:700}
+h1{font-size:clamp(22px,4.2vw,34px)}h2{font-size:clamp(20px,3.2vw,24px);margin-top:24px}
+p{margin:9px 0}sub,sup{line-height:0;font-size:.72em}i,.math{font-family:Georgia,"Times New Roman",serif}
+button,select{font:inherit;color:var(--teal);background:var(--card);border:1px solid #95b8b0;min-height:42px;border-radius:6px;padding:6px 10px;cursor:pointer}
+button:hover,select:hover{border-color:var(--teal)}button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+button:disabled{opacity:.48;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c95e25;outline-offset:2px}
+nav,.choices{display:flex;gap:7px;font-size:15px}
+nav{padding:9px 0;border-block:1px solid var(--line);margin:12px 0 16px}
+nav button,.choices button{flex:1;padding-inline:4px}
+.choices{margin:12px 0}
+.params{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:13px 0 7px}
+.params label{display:flex;align-items:center;gap:8px;justify-content:space-between}
+select{min-width:0;flex:1;font-weight:650}
+.controls{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:6px 0 12px}
+.controls label{font-weight:600;white-space:nowrap}
+.controls button{font:22px/1 Georgia;min-width:40px}
+input{accent-color:var(--teal)}
+input[type=range]{min-width:0;width:100%;flex:1;cursor:pointer;min-height:38px;margin:0}
+input[type=checkbox]{width:18px;height:18px;margin:0 7px 0 0;vertical-align:-3px}
+output{font-size:20px;color:var(--teal);display:inline-block;min-width:2ch;text-align:center}
+.numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;border-bottom:1px solid var(--line);background:var(--card)}
+.numbers>div{padding:10px 2px}
+.numbers>div+div{border-left:1px solid var(--line)}
+.numbers strong{display:block;color:var(--teal);font-size:29px;line-height:1.25;margin:4px 0}
+.numbers>div:last-child{background:var(--green)}
+.numbers small{display:block;line-height:1.4}
+#plot{display:block;width:100%;height:184px;touch-action:pan-y;cursor:crosshair}
+#plot text{font-family:system-ui,"Microsoft YaHei",sans-serif;font-size:12.5px;fill:var(--dim)}
+#plot .cursor{fill:var(--rust);font-weight:bold}
+.legend{justify-content:flex-start;gap:6px 16px;padding-top:10px}
+.legend span:before{content:"";display:inline-block;margin-right:6px;vertical-align:3px;width:21px;border-top:3px solid var(--teal)}
+.legend .dot:before{width:9px;height:9px;border-radius:50%;border:1px solid var(--teal);background:var(--card);vertical-align:0}
+.legend .next:before{border-top:2px dashed #829c97}
+.msg{padding:11px 14px;border-left:4px solid var(--teal);background:var(--green);margin:8px 0 12px}
+.msg b,.teal{color:var(--teal)}
+.msg.warn{border-color:var(--rust);background:var(--peach)}
+.msg.warn b,.rust{color:var(--rust)}
+.msg p{margin:4px 0}
+.eq{font:20px/1.6 Georgia,"Times New Roman",serif;text-align:center;overflow-wrap:anywhere}
+#boundRule{font-size:14px;color:var(--dim)}
+.panel{border-block:1px solid var(--line);padding:11px 0;margin:16px 0}
+.panel label{cursor:pointer;font-size:15px}
+#queries{display:grid;gap:4px;margin:12px 0 5px}
+#queries div{text-align:center;background:#e8ebe6;padding:4px 0;border-radius:4px;font-size:14px;line-height:1.4}
+#queries div.yes{background:var(--teal);color:white}
+#queries div.skip{color:var(--rust);background:var(--peach)}
+#queries div.no{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--dim)}
+#queries strong{display:block;font-size:16px}
+details,footer{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+details{font-size:15px}
+summary{cursor:pointer;color:var(--teal);font-weight:650}
+footer{margin-top:24px}
+#gram h2:first-child{margin-top:0}
+.powers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 8px}
+.powers>div{background:var(--card);text-align:center;border-block:1px solid var(--line);padding:10px 0}
+.powers>div:first-child{background:var(--green)}
+.powers small,.powers b{display:block}
+.powers b{font-size:18px;color:var(--teal)}
+.matrix{display:inline-grid;grid-template-columns:1fr 1fr;gap:0 12px;position:relative;margin:12px 4px;padding:2px 10px;font:19px/1.5 Georgia,serif;font-variant-numeric:tabular-nums}
+.matrix:before,.matrix:after{content:"";width:6px;position:absolute;inset:0 auto 0 0;border:1.5px solid var(--ink);border-right:none}
+.matrix:after{inset:0 0 0 auto;border:1.5px solid var(--ink);border-left:none}
+#orders{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+#orders button{padding:5px 0 7px;font-size:13px;line-height:1.4}
+#orders strong{display:block;font-size:17px}
+#orders button:not([aria-pressed=true]) strong{color:var(--ink)}
+.words{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
+.words span{background:var(--green);color:var(--teal);padding:6px 8px;font:15px/1.4 Consolas,monospace;border-radius:4px}
+.words .cancel{background:#ecece6;color:#555e60}
+[hidden]{display:none!important}
+@media(max-width:540px){
+ main{padding-top:16px}header{font-size:12px}nav,.choices{font-size:14px;gap:5px}
+ .params{gap:8px;font-size:14px}.params label{display:block}.params select{display:block;width:100%;margin-top:4px;font-size:16px}
+ .controls{gap:6px}.controls button{min-width:37px}.controls label{font-size:15px}
+ .numbers small{font-size:12px}.numbers strong{font-size:24px}
+ #orders{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .legend{font-size:12px;gap:5px 10px}.legend span:before{width:14px;margin-right:4px}
+ .msg{padding:10px 11px;font-size:15px}.eq{font-size:18px}.matrix{font-size:17px;gap:0 8px}.powers b{font-size:16px}.powers small{font-size:13px}
+ .panel label{font-size:14px}#queries{gap:3px}#queries div{font-size:12px}#queries strong{font-size:14px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><b>穿越与霍奇类</b><span>Minrui Xu　/　交互实验</span></header>
+<h1>末项为零，极点还在吗？</h1>
+<nav aria-label="切换实验"><button id="toTrace" aria-controls="trace" aria-pressed="true">矩阵幂迹与极点</button><button id="toGram" aria-controls="gram" aria-pressed="false">有序词与 Gram</button></nav>
+<noscript>启用本地 JavaScript 后可操作。三周期例中，第 3、4、5 阶的幂迹是 3、0、0，整段极点都是 5。</noscript>
+<section id="trace">
+<p>让置换矩阵 <i>K</i> 沿一个环每次走一步。走满一圈时，所有位置同时回到原处。幂迹 tr(<i>K</i><sup>j</sup>) 就是走了 <i>j</i> 步后回到原处的位置数。</p>
+<div class="choices" aria-label="预设"><button id="three">三周期</button><button id="slow">延迟两阶</button><button id="large">42 周期</button></div>
+<div class="params">
+<label for="d">周期 <i>d</i><select id="d"></select></label>
+<label for="D">次数 <i>D</i><select id="D"></select></label>
+<label for="m">延迟 <i>m</i><select id="m"></select></label>
+</div>
+<div class="controls">
+<label for="q">截断 <i>q</i> = <output id="qnum" for="q">5</output></label>
+<button id="prev" aria-label="截断减少一阶">−</button><input type="range" id="q" min="1" max="12" value="5" step="1"><button id="next" aria-label="截断增加一阶">+</button>
+</div>
+<div class="numbers" aria-live="polite" aria-atomic="true">
+<div><small>最近可读幂迹</small><strong id="trVal">0</strong><small id="trLabel">j = 5</small></div>
+<div><small>对应的 <i>t</i> 次数</small><strong id="tVal">5</strong><small>m × j</small></div>
+<div><small>整段极点阶</small><strong id="bVal">5</strong><small>b<sub>q</sub><sup>τ</sup></small></div>
+</div>
+<div class="legend"><span>整段极点阶</span><span class="dot">非零项</span><span class="next">截断之后</span></div>
+<svg id="plot" role="img" aria-label="横轴为 t 的次数，纵轴为整段最高极点"></svg>
+<p class="note" style="margin-top:0">横轴是 <i>t</i> 的次数，纵轴是极点阶。点按图中位置可改变截断。</p>
+<div class="msg" aria-live="polite" aria-atomic="true"><b id="now"></b><p id="why"></p></div>
+<div id="bounds"><div id="boundExpr" class="eq"></div><p id="boundRule"></p></div>
+<section class="panel">
+<h2 style="margin-top:0">只查二的幂会怎样？</h2>
+<label><input type="checkbox" id="dyadic">只查 j = 1、2、4、8、…</label>
+<div id="queries" aria-label="查询过的幂次和幂迹"></div>
+<p class="note" id="queryKey"></p>
+<p id="miss" aria-live="polite"></p>
+</section>
+<details><summary>怎样从一次幂迹算出整段极点？</summary>
+<p>在第 305 份的矩阵族中，保留到 <i>t</i><sup>q</sup>。最近可读的正幂次为 ⌊<i>q</i>/<i>m</i>⌋，不足一时尚无正幂次。第 <i>j</i> 次幂迹落在 <i>t</i><sup>mj</sup>，只有 <i>d</i> 整除 <i>j</i> 时才非零。这一项给出的极点阶为 (2<i>j</i> − 1)<i>D</i>。</p>
+<p>截断中最后一次非零幂迹的位置为</p>
+<div class="eq">j<sub>∗</sub> = d ⌊q / (md)⌋</div>
+<p>若 <i>j</i><sub>∗</sub> = 0，整段极点为零。否则 <i>b</i><sub>q</sub><sup>τ</sup> = (2<i>j</i><sub>∗</sub> − 1)<i>D</i>。这里读的是谱迹截面 <i>τ</i>，除以 <i>u</i><sup>D</sup> 后的函数有不同的极点阶。</p>
+</details>
+</section>
+<section id="gram" hidden>
+<h2>同一对数值，为什么会交替消失？</h2>
+<p>取两行 <i>x</i> = 1、<i>y</i> = −1，行权重 <i>c</i> = (1, 1)。选 θ = 1 时，两行各添一位固定的 1。内积表 <i>G</i><sub>θ</sub> 的每个格子因此都增加 1。</p>
+<div class="choices" aria-label="选择公共坐标"><button id="theta0" aria-pressed="true">θ = 0　原两行</button><button id="theta1" aria-pressed="false">θ = 1　添一位</button></div>
+<div class="row"><b>选词长 <i>n</i></b><span class="note">按钮内下排为该阶读数</span></div>
+<div id="orders" aria-label="一至八阶读数"></div>
+<p class="row note"><span>同一词长 <i>n</i> = <b id="wordN"></b></span><span>θ = 0 时 <b class="teal" id="cmp0"></b></span><span>θ = 1 时 <b class="teal" id="cmp1"></b></span></p>
+<div class="msg" aria-live="polite">
+<div class="eq">M<sub>n</sub> = 2(θ + 1)<sup>n</sup> + 2(θ − 1)<sup>n</sup></div>
+<div class="eq" id="gramSum"></div>
+<p id="gramText"></p>
+</div>
+<p>原表对角两格为 θ + 1，交叉两格为 θ − 1。每格取 <i>n</i> 次幂，再乘上对应的两个行权重并求和，得到 <i>M</i><sub>n</sub> = <i>c</i><sup>ᵀ</sup><i>G</i><sub>θ</sub><sup>∘n</sup><i>c</i>。</p>
+<div class="powers">
+<div><small>逐项幂 <i>G</i><sub>θ</sub><sup>∘<span id="n1"></span></sup></small><div class="matrix" id="entry"></div><b>加总为 <span id="entryTotal"></span></b></div>
+<div><small>矩阵幂 <i>G</i><sub>θ</sub><sup id="n2"></sup></small><div class="matrix" id="product"></div><b>加总为 <span id="productTotal"></span></b></div>
+</div>
+<p class="note" id="powerNote"></p>
+<h2>把读数拆成有序词</h2>
+<p id="wordIntro"></p>
+<div class="words" id="words"></div>
+<p id="wordTotal"></p>
+<details><summary>这里与上一页共用了什么？</summary>
+<p>两页都能把读数写成有限个非零数的加权幂和。上一页取矩阵 <i>K</i> 的特征值及其重数。这一页取内积表的非零格值，把相同格值的权重合并。第 <i>n</i> 阶读数对应长度为 <i>n</i> 的全部有序词。</p>
+<p>θ = 0 时，非零值为 1、−1，任意连续两阶中都有一项非零。θ = 1 时，只剩非零值 2，读数每阶加倍。在这两例中，行权重都取 1，负号只来自内积。</p>
+</details>
+</section>
+<footer>Minrui Xu　·　数学工作记录　·　OpenAI Codex 辅助<br>第一项实验见第 304、305 份。第二项采用第 310 份的有序词内积。演示限于给定实例，尚未解决一般霍奇猜想或对数秩猜想。此页离线运行，不保存输入。</footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const put=(id,s)=>{el(id).textContent=String(s)};
+const pressed=(id,on)=>el(id).setAttribute("aria-pressed",String(on));
+function options(id,max){
+  for(let i=1;i<=max;i++)el(id).add(new Option(i,i));
+}
+options("d",42);options("D",12);options("m",6);
+const inp=el("q");
+const isPow2=j=>j>0&&(j&(j-1))===0;
+const num=id=>Number(el(id).value);
+function config(){
+  const d=num("d"),D=num("D"),m=num("m");
+  const end=Math.max(12,3*d*m);
+  inp.max=end;
+  const q=num("q"),j=Math.floor(q/m),t=m*j,trace=j&&j%d===0?d:0;
+  const last=d*Math.floor(q/(d*m)),b=last?(2*last-1)*D:0;
+  return {d,D,m,q,j,t,trace,last,b,end};
+}
+let diagram;
+function draw(s){
+  const {d,D,m,q,b,end}=s;
+  const svg=el("plot"),width=Math.round(svg.getBoundingClientRect().width);
+  if(!width)return;
+  const l=35,r=width-14,base=150,top=23,period=m*d;
+  const steps=Math.floor(end/period),peak=(2*steps*d-1)*D;
+  const X=h=>l+(r-l)*h/end;
+  const Y=value=>base-(base-top)*value/peak;
+  function add(tag,attrs,label){
+    const o=document.createElementNS("http://www.w3.org/2000/svg",tag);
+    for (const [a,value] of Object.entries(attrs))o.setAttribute(a,String(value));
+    if(label!==undefined)o.textContent=String(label);
+    svg.append(o);
+  }
+  svg.setAttribute("viewBox","0 0 "+width+" 184");
+  svg.setAttribute("aria-label","t 次数从 0 到 "+end+"，每隔 "+period+" 阶有一次非零项。截断 q 为 "+q+"，整段最高极点为 "+b+"。");
+  svg.replaceChildren();
+  const line=(a,c,e,f,color,rest={})=>add("line",{x1:a,y1:c,x2:e,y2:f,stroke:color,...rest});
+  const text=(x,y,msg,anchor="middle",cls="")=>add("text",{x,y,"text-anchor":anchor,class:cls},msg);
+  const ticks=steps<=4?Array.from({length:steps+1},(_,i)=>i):[0,Math.floor(steps/3),Math.floor(2*steps/3),steps];
+  for(const h of ticks){
+    const val=h?(2*h*d-1)*D:0,y=Y(val),x=X(h*period);
+    line(l,y,r,y,"#d6e0dc");
+    text(l-6,y+4,val,"end");text(x,170,h*period);
+  }
+  text(l-13,170,"t","end");
+  let solid="M "+l+" "+base,future="M "+X(q)+" "+Y(b);
+  const dots=[];
+  for(let a=1;a<=steps;a++){
+    const n=a*period,x=X(n),y=Y((2*a*d-1)*D),piece=" H "+x+" V "+y;
+    if(n<=q)solid+=piece;else future+=piece;
+    dots.push([x,y,n]);
+  }
+  solid+=" H "+X(q);future+=" H "+r;
+  add("path",{d:solid+" V "+base+" H "+l+" Z",fill:"#c8e6db",opacity:.72});
+  add("path",{d:future,fill:"none",stroke:"#789994","stroke-width":2,"stroke-dasharray":"5 4"});
+  add("path",{d:solid,fill:"none",stroke:"#00685e","stroke-width":3,"stroke-linejoin":"round"});
+  const cx=X(q);
+  line(cx,19,cx,base+4,"#a64019",{"stroke-width":1.6,"stroke-dasharray":"3 3"});
+  for(const [x,y,n] of dots)add("circle",{cx:x,cy:y,r:3.8,fill:"#fffefa",stroke:n<=q?"#00685e":"#789994","stroke-width":2});
+  add("circle",{cx,cy:Y(b),r:5.1,fill:"#a64019",stroke:"#fffefa","stroke-width":1.6});
+  text(Math.min(r-14,Math.max(l+7,cx)),13,"q = "+q,"middle","cursor");
+  diagram={l,r,end};
+}
+function query(s){
+  const {d,m,j}=s,filter=el("dyadic").checked;
+  const box=el("queries");
+  let hits=0,asked=0;
+  const head=Math.max(1,j-7);
+  box.replaceChildren();
+  box.style.gridTemplateColumns="repeat("+Math.max(1,j-head+1)+",minmax(0,1fr))";
+  for(let h=1;h<=j;h++){
+    const checked=!filter||isPow2(h),nonzero=h%d===0;
+    if(checked){asked++;if(nonzero)hits++}
+    if(h<head)continue;
+    const cell=document.createElement("div"),v=document.createElement("strong");
+    cell.className=checked?(nonzero?"yes":""):(nonzero?"skip":"no");
+    cell.append(String(h));v.textContent=checked?(nonzero?d:0):(nonzero?"漏":"·");cell.append(v);
+    cell.setAttribute("aria-label","j 等于 "+h+"，幂迹 "+(nonzero?d:0)+(checked?"，已查":"，未查"));
+    box.append(cell);
+  }
+  const total=Math.floor(j/d);
+  put("queryKey",j?(head===1?"":"只展示最近八项。")+"上行为 j，下行为"+(filter?"查到的幂迹。点号表示未查，橙色「漏」标出跳过的非零项。":"幂迹。绿色标出非零项。"):"尚无正幂次可查。");
+  box.hidden=!j;
+  let msg="截至当前截断，查了 "+asked+" 项，命中 "+hits+" 个非零项，共有 "+total+" 个。";
+  if(filter&&!isPow2(d))msg+=" 周期 "+d+" 含有奇因子，任何二的幂都不会被它整除。继续查也会漏掉每个非零项。";
+  else if(filter)msg+=" 周期 "+d+" 本身就是二的幂，第 "+d+" 次幂迹在 t 的 "+m*d+" 次处出现。";
+  else if(d===3)msg+=" 试着只查二的幂。";
+  put("miss",msg);
+}
+function render(){
+  const s=config(),{d,D,m,q,j,t,trace,last,b,end}=s;
+  put("qnum",q);el("prev").disabled=q===1;el("next").disabled=q===end;
+  put("trVal",j?trace:"—");put("trLabel",j?"j = "+j:"尚无正幂");
+  put("tVal",j?t:"—");put("bVal",b);
+  const hit=last*m===q;
+  put("now",hit?"第 "+q+" 阶出现非零项，极点升到 "+b+"。":"第 "+q+" 阶为零，整段极点为 "+b+"。");
+  const reason=t<q?"本阶不是 "+m+" 的倍数。":trace?"走了 "+j+" 步，全部位置复位。":"走了 "+j+" 步，还没回到原处。";
+  put("why",reason+(last?"最近的非零幂迹在 j = "+last+"，对应 t 的 "+m*last+" 次。":"第一个非零项要到 t 的 "+d*m+" 次。"));
+  if(m===1&&q>=d){
+    const lo=(2*(q-d)+1)*D,hi=(2*q-1)*D;
+    put("boundExpr",lo+" ≤ "+b+" ≤ "+hi);
+    put("boundRule","第 304 份双界　(2(q − d) + 1)D ≤ 整段极点 ≤ (2q − 1)D。"+(lo===hi?"上下界重合。":lo===b?"此时达到下界。":hi===b?"此时达到上界。":""));
+  }else{
+    put("boundExpr","");
+    put("boundRule",m>1?"延迟 m > 1，原参数的一阶边界算子为零。按第 305 份的延迟公式计算，第 304 份的非幂零下界不适用。":"当前 q < d，还未到第 304 份双界的起点。");
+  }
+  draw(s);query(s);
+}
+function preset(d,D,m,q){
+  el("d").value=d;el("D").value=D;el("m").value=m;inp.max=Math.max(12,3*d*m);
+  inp.value=q;el("dyadic").checked=false;render();
+}
+for(const id of ["d","D","m"])el(id).addEventListener("change",render);
+inp.addEventListener("input",render);
+el("dyadic").addEventListener("change",()=>query(config()));
+el("prev").onclick=()=>{inp.stepDown();render()};
+el("next").onclick=()=>{inp.stepUp();render()};
+el("three").onclick=()=>preset(3,1,1,5);
+el("slow").onclick=()=>preset(1,1,2,5);
+el("large").onclick=()=>preset(42,1,1,83);
+el("plot").addEventListener("click",ev=>{
+  if(!diagram)return;
+  const {l,r,end}=diagram;
+  inp.value=Math.round((ev.clientX-el("plot").getBoundingClientRect().left-l)*end/(r-l));
+  render();
+});
+window.addEventListener("resize",()=>{if(!el("trace").hidden)draw(config())});
+let theta=0,n=4;
+const moment=(theta,n)=>2*(theta+1)**n+2*(theta-1)**n;
+const sign=x=>x<0?"−"+(-x):String(x);
+function showMatrix(id,a,b){
+  const group=el(id);
+  group.replaceChildren();
+  for(const x of [a,b,b,a]){
+    const item=document.createElement("span");
+    item.textContent=sign(x);if(x<0)item.className="rust";
+    group.append(item);
+  }
+}
+function gram(){
+  pressed("theta0",theta===0);pressed("theta1",theta===1);
+  for(let j=1;j<=8;j++){
+    pressed("o"+j,n===j);
+    put("v"+j,moment(theta,j));
+  }
+  put("wordN",n);put("cmp0",moment(0,n));put("cmp1",moment(1,n));
+  const a=(theta+1)**n,b=(theta-1)**n,h=2**(n-1),sum=moment(theta,n);
+  put("gramSum","M"+String.fromCharCode(8320+n)+" = "+2*a+(b<0?" − ":" + ")+2*Math.abs(b)+" = "+sum);
+  put("gramText",theta?"两项交叉读数始终为零。只剩对角线上两个 2 的 "+n+" 次幂。":b<0?"两个交叉项各为 −1，恰好抵消两个对角项。下一阶读数会回到 4。":"偶次幂把 −1 变为 1。四个格子各贡献 1，下一阶读数又会消失。");
+  put("n1",n);put("n2",n);showMatrix("entry",a,b);
+  showMatrix("product",theta?2**n:h,theta?0:-h);
+  put("entryTotal",sum);put("productTotal",theta?sum:0);
+  put("powerNote",theta?"添上固定坐标后，内积表恰好是两倍单位矩阵，两种幂在这里相同。":n===1?"一次幂就是原表。选二阶，比较两个加总结果。":b>0?"普通矩阵幂仍有正负相消，加总为零。逐项幂在这里给出 4。":"两张表加总都为零，格子里的数却不同。改看偶数阶，连加总也不同。");
+  put("wordIntro",theta?"字母 A 取新添的固定坐标，B 取原坐标。每个词都先把两行上的值相加，再平方。B 出现偶数次的词贡献 4，出现奇数次的贡献 0。":"只有原坐标 B，因此每个长度恰好有一个词。把两行上的词值相加，再平方。");
+  const words=el("words"),count=theta?2**n:1;
+  words.replaceChildren();
+  let byWords=0,kept=0;
+  for(let i=0;i<count;i++){
+    const word=theta?i.toString(2).padStart(n,"0").replaceAll("0","A").replaceAll("1","B"):"B".repeat(n);
+    const score=(1+(-1)**(word.split("B").length-1))**2;
+    byWords+=score;if(score)kept++;
+    if(i>=8)continue;
+    const item=document.createElement("span");
+    item.textContent=word+" → "+score;
+    if(!score)item.className="cancel";
+    words.append(item);
+  }
+  put("wordTotal",(count>8?"上面只列前 8 个词。":"")+"全部 "+count+" 个词中，"+kept+" 个贡献 4，平方和为 "+byWords+"。");
+}
+for(let i=1;i<=8;i++){
+  const btn=document.createElement("button"),val=document.createElement("strong");
+  btn.id="o"+i;val.id="v"+i;btn.append("n = "+i,val);
+  btn.onclick=()=>{n=i;gram()};
+  el("orders").append(btn);
+}
+el("theta0").onclick=()=>{theta=0;gram()};
+el("theta1").onclick=()=>{theta=1;gram()};
+function switchTo(isGram){
+  pressed("toGram",isGram);pressed("toTrace",!isGram);
+  el("trace").hidden=isGram;el("gram").hidden=!isGram;
+  if(isGram)gram();else render();
+}
+el("toTrace").onclick=()=>switchTo(false);
+el("toGram").onclick=()=>switchTo(true);
+preset(3,1,1,5);gram();
+</script>
+</body>
+</html>

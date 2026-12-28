@@ -416,3 +416,10 @@ Max |row coordinate|, max |normal coordinate|: 12 216
 Signed vertices, arcs, chambers: 840 1820 982
 PASS: all signs, dependencies, labelled vertices, stars, arcs and chambers agree.
 Exit 0
+$ python -B verify_window.py
+sha256 1ba999bf3e8a110b8c1ef9ac8941439844c1205d2d0d394454eba2816a25cae5
+Hermite orders 1..22 and 630 delayed cycle families OK
+Ordered words and four exact Vandermonde windows on 82 weighted tables OK
+Equal even powers, unequal minimum squared norms 213853/5943920343040 391/10842112000
+Fourth-power thresholds at k=6 and cutoffs for k=6..200, d=2k OK
+Exit 0
