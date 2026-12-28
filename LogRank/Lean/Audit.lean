@@ -443,6 +443,18 @@ open Lean
 #print axioms LogRank.Translates.binary_power
 #print axioms LogRank.Translates.comparison
 
+#print axioms LogRank.Spread.inverse
+#print axioms LogRank.Spread.coset
+#print axioms LogRank.Spread.density
+#print axioms LogRank.Spread.protocol_bound
+#print axioms LogRank.Spread.derivative_protocol
+#print axioms LogRank.Spread.characterization
+#print axioms LogRank.Spread.Extended.protocol
+#print axioms LogRank.Spread.barrier
+#print axioms LogRank.Spread.two_sides
+#print axioms LogRank.Spread.lookup_menus
+#print axioms LogRank.Spread.coupled_extensions
+
 private def checkList0 : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -3946,7 +3958,108 @@ private def checkList18 : List (Name × List Name) := [
     ``LogRank.Translates.exact_profiles,
     ``LogRank.Translates.example_price,
     ``LogRank.computes_row_count,
-    ``LogRank.computes_column_count])]
+    ``LogRank.computes_column_count]),
+  (``LogRank.Spread.inverse, [
+    ``LogRank.Spread.Stable.zero,
+    ``LogRank.Spread.Stable.small,
+    ``LogRank.Spread.Stable.terminal,
+    ``LogRank.Spread.Stable.fibers_bound,
+    ``LogRank.Spread.fibers,
+    ``LogRank.Spread.bsg,
+    ``LogRank.Spread.glued,
+    ``LogRank.Spread.trip_bound,
+    ``LogRank.Spread.copy_entropy,
+    ``LogRank.Spread.two_descriptions,
+    ``LogRank.Spread.triangle,
+    ``LogRank.Spread.sum_drop,
+    ``LogRank.Spread.minimum,
+    ``LogRank.Spread.penalty_min,
+    ``LogRank.Spread.compact_laws,
+    ``LogRank.Spread.mix_ge]),
+  (``LogRank.Spread.coset, [
+    ``LogRank.Spread.inverse,
+    ``LogRank.Spread.large_atom,
+    ``LogRank.Spread.slice_mass,
+    ``LogRank.Spread.uniform_zero,
+    ``LogRank.Spread.translates_equal,
+    ``LogRank.Spread.mix_eq,
+    ``LogRank.Spread.cross_eq]),
+  (``LogRank.Spread.density, [
+    ``LogRank.Spread.coset,
+    ``LogRank.Spread.uniform_bill]),
+  (``LogRank.Spread.protocol_bound, [
+    ``LogRank.Spread.divide_by_key,
+    ``LogRank.Spread.divided,
+    ``LogRank.Spread.Divided.protocol,
+    ``LogRank.Spread.key_count,
+    ``LogRank.Spread.orthogonal_price,
+    ``LogRank.Spread.orthogonal,
+    ``LogRank.Spread.density,
+    ``LogRank.Spread.color_count,
+    ``LogRank.Angle.frameOfSpace,
+    ``LogRank.sendLeft,
+    ``LogRank.sendRight]),
+  (``LogRank.Spread.derivative_protocol, [
+    ``LogRank.Spread.derivative_divided,
+    ``LogRank.Spread.transfer,
+    ``LogRank.Spread.option_le,
+    ``LogRank.Spread.uniform_resets,
+    ``LogRank.Spread.entropy_gain,
+    ``LogRank.Spread.gain_bound,
+    ``LogRank.Spread.matches_pair,
+    ``LogRank.Spread.coset,
+    ``LogRank.Spread.return_count,
+    ``LogRank.Spread.key_count,
+    ``LogRank.Spread.Divided.protocol,
+    ``LogRank.Paths.signed_rank,
+    ``LogRank.sendLeft,
+    ``LogRank.sendRight]),
+  (``LogRank.Spread.characterization, [
+    ``LogRank.Spread.Divided.enlarge,
+    ``LogRank.Spread.Extended.split,
+    ``LogRank.Spread.Divided.expand,
+    ``LogRank.Spread.Completed.split,
+    ``LogRank.Spread.envelope_width,
+    ``LogRank.Spread.envelope_sum,
+    ``LogRank.Spread.rebase_count,
+    ``LogRank.Spread.uniform_rebase,
+    ``LogRank.Spread.transfer,
+    ``LogRank.Spread.divided]),
+  (``LogRank.Spread.Extended.protocol, [
+    ``LogRank.Spread.Extended.split,
+    ``LogRank.Spread.Divided.protocol]),
+  (``LogRank.Spread.barrier, [
+    ``LogRank.Spread.lookup_cost,
+    ``LogRank.Spread.lookup_rank,
+    ``LogRank.Spread.lookup_lower,
+    ``LogRank.Spread.witnesses,
+    ``LogRank.Spread.label_pair,
+    ``LogRank.Spread.Extended.split,
+    ``LogRank.Spread.Completed.split]),
+  (``LogRank.Spread.two_sides, [
+    ``LogRank.Spread.Divided.flip,
+    ``LogRank.Spread.lookup_lower,
+    ``LogRank.Spread.witnesses,
+    ``LogRank.Spread.Completed.split,
+    ``LogRank.Spread.Extended.split]),
+  (``LogRank.Spread.lookup_menus, [
+    ``LogRank.Spread.lookup_lower,
+    ``LogRank.Spread.lookup_cost,
+    ``LogRank.Spread.split_compatible,
+    ``LogRank.Spread.decode,
+    ``LogRank.Spread.available,
+    ``LogRank.covers_iff_menu,
+    ``LogRank.Computes.covers,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover,
+    ``StructureCompetition.exists_max_infDist_globalClosure]),
+  (``LogRank.Spread.coupled_extensions, [
+    ``LogRank.Spread.coupled_iff,
+    ``LogRank.Spread.encode,
+    ``LogRank.Spread.decode,
+    ``LogRank.Spread.compatible,
+    ``LogRank.Spread.split_compatible,
+    ``LogRank.Spread.characterization,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
 
 private def expected : List (Name × List Name) :=
   [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18].flatten

@@ -34,6 +34,43 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### Independent labels, column extensions and two coupled menus
+
+Let $f$ be a finite Boolean table with nonempty sides. A [division of cost $m$](Lean/LogRank/SpreadDivide.lean) consists of maps $p:X\to P$, $q:Y\to Q$, $|P||Q|\le m$, and local replies
+$$
+  f(x,y)=u(x,q(y))\oplus v(p(x),y).
+$$
+Both labels are chosen independently of the other label. Equivalently each block of the two partitions has rank one after sign encoding. The [bit protocol](Lean/LogRank/SpreadProtocol.lean) costs at most $t+4$ if $m\le2^t$.
+
+[Spread.characterization](Lean/LogRank/SpreadApplications.lean) relates this model to two ways of adjoining columns. A division of cost $m$ realizes **both** conditions below at $N=m$. Each condition at $N\ge1$ yields a division of cost at most $N^{516}$.
+
+1. [Set extension](Lean/LogRank/SpreadEquivalence.lean). Adjoin arbitrary binary columns to the set of distinct columns, obtaining $S\subseteq\mathbb F_2^X$. The sign vectors of $S$ have real span dimension at most $N$, and $|S+S|\le N|S|$.
+2. [Random maps](Lean/LogRank/SpreadApplications.lean). Extend the domain on the column side, allowing repeats, with ordinary real rank of its sign matrix at most $N$. There are random maps $T$ of this domain into itself such that $Ty$ has one common law for every fixed $y$. The **arithmetic mean** of the numbers of distinct columns of $f(x,y)\oplus f(x,Ty)$ is at most $N$ for the extended table. The maps need not be invertible. The count for each map uses all columns, including labels outside the support of the common law.
+
+In the forward direction [adjoin all independent flips](Lean/LogRank/SpreadInflate.lean) of the $P$ classes to the $Q$ base columns. The resulting sign matrix has rank at most $|P||Q|$. An input in this enlarged domain is a base label and a vector of flips. [Overwrite the base label and translate the flips](Lean/LogRank/SpreadExpand.lean) to obtain the required family of maps.
+
+#### Bounds before taking logarithms
+
+Write $R$ for the **ordinary real rank of the sign matrix** of the extension. If the set doubling ratio or the mean number of derivative columns is at most the positive integer $K$, the corresponding [set](Lean/LogRank/SpreadDivide.lean) and [random-map](Lean/LogRank/SpreadTransfer.lean) bounds are $RK^{515}$ for the product of the label counts. In particular, without adjoining any columns, for a pointwise-uniform family and mean count at most $2^b$, [Spread.derivative_protocol](Lean/LogRank/SpreadChange.lean) gives
+$$
+   D(f)\le H(r)+515b+4,
+$$
+where $r$ is the ordinary real rank of the original 0/1 table and $H(r)=1+L(r)$. This hypothesis concerns distinct derivative columns. The general problem of allowing arbitrary interactive protocols for the derivatives is separate.
+
+The [finite-law inverse theorem](Lean/LogRank/SpreadInverse.lean) is a self-contained formalization of a weaker-constant form of the entropic theorem of [Gowers, Green, Manners and Tao](https://arxiv.org/abs/2311.05762). The proof follows [Tao's symmetric reduction](https://terrytao.wordpress.com/2024/06/22/an-abridged-proof-of-martons-conjecture/) with a finite-dimensional minimum and a [conditional entropic BSG estimate](Lean/LogRank/SpreadBSG.lean), compare [Green, Appendix B](https://people.maths.ox.ac.uk/greenbj/papers/C3.10-Oxford-2025.pdf#page=47). Entropies use natural logs. The proof uses twice the usual entropic distance. See also the separate [PFR formalization](https://teorth.github.io/pfr/). The exponent here was chosen for a short verification.
+
+* For the column law $\nu$, the entropy gain of the sum of independent copies is at most $\ln K$. In the random-map case the endpoints are independent without conditioning on the map. [Submodularity](Lean/LogRank/SpreadGain.lean) bounds this gain by the conditional entropy of the difference given the map.
+* [Extract a set](Lean/LogRank/SpreadCoset.lean) $C$ of actual profiles of this law in an affine set $L$ with $|L|\le K^{514}\nu(C)|C|$. Normalize the rows by one column in $C$. Distinct normalized restrictions to $C$ are [orthogonal on $L$](Lean/LogRank/SpreadFlatRows.lean). The squared lengths after restriction bound the number of row labels by $R|L|/|C|$.
+* Color a column by its differences from the representative row in each row class. All of $C$ has one color. For uniform mass on $S$, one representative per color gives [disjoint translates](Lean/LogRank/SpreadColor.lean) of $C$ inside $S+S$. For random maps, count the representatives landing in $C$ after one step. For each fixed map they give distinct derivative columns. [Averaging](Lean/LogRank/SpreadReturn.lean) gives at most $K/\nu(C)$ colors in either case, which cancels the mass in the preceding estimate.
+
+#### Where independent choices fail
+
+The [coupled formulation](Lean/LogRank/SpreadBook.lean) uses two instances of the finite-cover theorem from [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336). Choose any relation on rows. A row strategy is a set whose ordered pairs belong to the relation. A column strategy is a set on which every related pair of rows has constant XOR. Both sides use the same relation and may use overlapping covers. Their targets are the individual input labels with unit separation. For every $0\le t<1$, both menu errors can be brought to at most $t$ at product budget $m$ exactly when a division of cost $m$ exists. This step calls the monograph through [the finite menu construction](Lean/LogRank/SpreadFamily.lean). The additive inverse argument has its own proof.
+
+For the [lookup example](Lean/LogRank/SpreadLookup.lean) Alice has an address $i$ and a word $x$ of length $n$. Bob's pointer at $i$ is either missing, giving zero, or selects one bit of $x$. For all $n\ge1$ the ordinary 0/1 rank is exactly $n^2$ and the cost is at most $H(n)+H(n+1)+1$. Yet [every division](Lean/LogRank/SpreadBarrier.lean) costs at least $2^n$. If Alice has fewer labels, at each address pick two words sharing a label and differing in a chosen bit. Independently setting each pointer to that bit or to missing forces $2^n$ different labels for Bob.
+
+[Spread.lookup_menus](Lean/LogRank/SpreadSeparation.lean) shows a unit gap from the adaptive optimum on at least one of the two coupled menus at every product budget below $2^n$, for every reflexive relation. Both ordinary color rectangle menus already attain zero error at the stated protocol leaf bound. On **either orientation** of lookup, either kind of extension must have $N^{516}\ge 2^n$. The example rules out a universal small-cost extension of these types. It is consistent with the original log-rank conjecture.
+
 ### Full binary cubes and simultaneous differences
 
 [Translates.binary](Lean/LogRank/ShiftCost.lean) concerns an arbitrary family of rows on the **full** cube $\mathbb F_2^\sigma$. Each row is given by an ordinary [polynomial over the binary field](Lean/LogRank/ShiftPolynomial.lean) of total degree at most $d$. The rank $r$ is the real rank of the original 0/1 table. Put $h=1+\lfloor\log_2 r\rfloor$ with $h=1$ at zero. Then

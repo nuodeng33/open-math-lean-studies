@@ -78,3 +78,4 @@ public import LogRank.GapResult
 public import LogRank.BandsResult
 public import LogRank.ShiftOptimal
 public import LogRank.ShiftScale
+public import LogRank.SpreadSeparation
