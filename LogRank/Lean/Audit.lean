@@ -2754,7 +2754,90 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Angle.charge_outside,
     ``LogRank.Angle.nuclear_twist,
     ``LogRank.Angle.sparse_protocol,
-    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Compression.Shrink.output, [
+    ``LogRank.Compression.Shrink.minimal,
+    ``LogRank.Compression.Shrink.basic]),
+  (``LogRank.Compression.Shrink.approx, [
+    ``LogRank.Compression.Shrink.basic,
+    ``LogRank.Compression.Shrink.positive]),
+  (``LogRank.Compression.Shrink.pair_charge, [
+    ``LogRank.Compression.Shrink.product,
+    ``LogRank.Compression.test_plane,
+    ``LogRank.Compression.Shrink.left_mass]),
+  (``LogRank.Compression.Sketch.double, [
+    ``LogRank.Compression.Shrink.compare,
+    ``LogRank.Compression.Shrink.pair_charge,
+    ``LogRank.Compression.square_dist,
+    ``LogRank.Compression.Shrink.approx,
+    ``LogRank.Compression.pair_loss,
+    ``LogRank.Compression.sketch_cost,
+    ``LogRank.Compression.shrink_exists]),
+  (``LogRank.Compression.Sketch.lower, [
+    ``LogRank.Compression.en_tri,
+    ``LogRank.Compression.times_en]),
+  (``LogRank.Compression.cross_recovery, [
+    ``LogRank.Compression.travel_error,
+    ``LogRank.Compression.travel_back,
+    ``LogRank.Compression.crossed,
+    ``LogRank.Compression.apply_pair,
+    ``LogRank.Compression.travel]),
+  (``LogRank.Compression.Sketch.rename, [
+    ``LogRank.Compression.mass_relabel,
+    ``LogRank.Compression.en_comp]),
+  (``LogRank.Compression.Sketch.next, [
+    ``LogRank.Compression.Sketch.rename,
+    ``LogRank.Compression.Sketch.double,
+    ``LogRank.Compression.pair_unit,
+    ``LogRank.Compression.en_mono,
+    ``LogRank.Compression.join_powers]),
+  (``LogRank.Compression.missing_scale, [
+    ``LogRank.Compression.descent,
+    ``LogRank.Compression.Sketch.next,
+    ``LogRank.Compression.Sketch.lower,
+    ``LogRank.Compression.quota_final,
+    ``LogRank.Compression.tolerance_final,
+    ``LogRank.Compression.quota_change,
+    ``LogRank.Compression.tolerance_step]),
+  (``LogRank.Moment.prepare_cross, [
+    ``LogRank.Moment.sample_regular,
+    ``LogRank.Moment.best_exists,
+    ``LogRank.Moment.sqrt_bill,
+    ``LogRank.Moment.frame_for]),
+  (``LogRank.Moment.Prepared.cross, [
+    ``LogRank.Moment.Regular.cross,
+    ``LogRank.Moment.Regular.cross_tail,
+    ``LogRank.Moment.ProbeFrame.measured,
+    ``LogRank.Moment.top_direction,
+    ``LogRank.Moment.Principal.gain]),
+  (``LogRank.Moment.Regular.pair_exp, [
+    ``LogRank.Moment.Regular.pair_tail]),
+  (``LogRank.Match.amplifier_complete, [
+    ``LogRank.Match.detector_complete,
+    ``LogRank.Match.sym_residual_le,
+    ``LogRank.Match.mass_witness_le,
+    ``LogRank.Match.remainder_mass_le,
+    ``LogRank.Match.sym_full]),
+  (``LogRank.Match.amplifier_sound, [
+    ``LogRank.Match.detector_pure_le]),
+  (``LogRank.Compression.crossed_contraction, [
+    ``LogRank.Compression.good_half,
+    ``LogRank.Moment.Prepared.cross,
+    ``LogRank.Moment.prepare_cross,
+    ``LogRank.Compression.no_witness,
+    ``LogRank.Compression.missing_scale,
+    ``LogRank.Compression.detector_stage,
+    ``LogRank.Compression.cross_recovery,
+    ``LogRank.Compression.match_error,
+    ``LogRank.Compression.match_budget,
+    ``LogRank.Compression.cross_factor,
+    ``LogRank.Compression.crossing_threshold,
+    ``LogRank.Compression.rare_crossing,
+    ``LogRank.Compression.powers_range,
+    ``LogRank.Match.amplifier_complete,
+    ``LogRank.Match.amplifier_sound,
+    ``LogRank.Compression.Sketch.double,
+    ``LogRank.Compression.shrink_exists])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

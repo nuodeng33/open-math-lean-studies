@@ -1131,6 +1131,25 @@ $$
 $$
 If the conjecture fails, at every proposed polynomial scale there is a **single** grid on which this holds on both sides for every sequence of pools. [The rowwise result](Lean/LogRank/GrowthRows.lean) applies even to larger spaces closed under the indicated restrictions. Outside a fraction $mk/2^u$ of the rows the final diagonal of the orthogonal projection is at least $u^{2m}/|X|$. At one step the old projection column cut to an agreeing bit supplies a cheap witness unless the diagonal grows by a factor exceeding $u^2$. The small exceptional set can change at every step.
 
+## Comparing independent and repeated labels
+
+[Compression.crossed_contraction](Lean/LogRank/DetectorDescent.lean) is a finite real estimate for use on a list of coefficient matrices. This part of the investigation targets a general upper bound. The estimate by itself gives no new bound on communication.
+
+Let $n\ge8$ be an integer. Put $K=n^{64}$. Given a nonempty finite set $T$ of labels with matrices $A_i:H\leftarrow I$ of squared Frobenius norm at most one, there are a nonempty subset $U$ and a matrix $R:H\leftarrow H$ satisfying
+$$
+ \log(|T|/|U|)\le K\log(1+|H||I|),\quad \|R\|_F^2\le1 .
+$$
+The [preparation](Lean/LogRank/CrossPreparation.lean) uses $RR^\mathsf T=\mathbb E_U A_i A_i^\mathsf T$. After both choices one may choose any further spaces $L,Z$ with $(|H||L|)^{256}\le n^{9k}$ for **some** positive integer $k$ with $2^k\le n$. Choose any two operator contractions $S:L\leftarrow I$, $Q:Z\leftarrow H\otimes L$. Suppose
+
+* $A_i S^\mathsf T$ flattened as a vector equals $Q^\mathsf T b_i$ with $\|b_i\|\le1$ for all $i\in U$,
+* for every unit $w\in L$, $\sum_j\|Q(R_{:j}\otimes w)\|^2\le 1/K$.
+
+Then $\|A_i S^\mathsf T\|_{\rm op}\le1/n$ on at least half of $U$. This version charges ambient dimensions. A bound only on the span of the original list is not assumed to control these dimensions.
+
+**Proof structure and sources.** The [entropy restriction](Lean/LogRank/SampleRegular.lean) and [independent-pair tail](Lean/LogRank/SampleTail.lean) specialize [Luo §5.1](https://hexagonmath.org/pdf/2612.02635v1) to finite uniform samples. The crossed test and many-copy idea draw on [Song and Zhang §§4.2–4.9](https://www.microsoft.com/en-us/research/wp-content/uploads/2026/12/log_rank_o_1_bound_2026.pdf) and Luo §5.2–5.5. [CrossChoice](Lean/LogRank/CrossChoice.lean) extracts singular directions if more than half the labels fail. On the resulting list, independent labels have a small crossed response. For identical labels the [symmetrized test](Lean/LogRank/MatchEqual.lean) uses $2p$ potential matches among $256p$ positions. Its adjoint reconstructs a pure tensor with squared error at most $4^{-2p}\exp(n^2)$ and coefficient cost at most $(2n^2)^{2p}$ in squared norm. [MatchOrbit](Lean/LogRank/MatchOrbit.lean) bounds the remainder by counting residual positions.
+
+[Dimension descent](Lean/LogRank/DyadicDescent.lean) uses real-valued squared Frobenius costs. A linear approximation of cost $d$ and mean squared error $e$ can be [doubled](Lean/LogRank/ShrinkPair.lean) to cost $(d/a)^2 r'$ and error $2\epsilon+8(e+a)$ when the test satisfies [Recovery](Lean/LogRank/PairRecovery.lean) with parameters $r',\epsilon$. The proof solves two quadratic minimization problems. At $p=n^3 2^j$ use $a=n^{-p}$, $r'=n^{-22p}$ and $\epsilon=2^{1-p}$. At the last scale the cost and error would both be at most $1/8$, which is impossible for unit vectors.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.
