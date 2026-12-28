@@ -1,0 +1,5 @@
+# Analytic weights and both historical Jacobian tables
+
+The [source scope](Scope.json) comprises 1658 modules with 19 roots at [this revision](https://github.com/nuodeng33/open-math-lean-studies/commit/9f3097ec7dde95602896b0ba323d380c699ed4a7). The scope is closed under the original imports. Later extensions can add files to [PhysicalFive](../PhysicalFive/README.md) without changing this set.
+
+The [checker](extra.py) verifies every proof object in the dependency graph, including the source, imported proofs, flags and compiler. It matches 1,617 modules against the [two earlier kernel replays](../PhysicalConclusion/README.md) and transfers the verified files to a clean object tree. Four workers replay the remaining 41 modules in disjoint groups with the stock kernel checker, audit each declaration for new axioms and check 102 named results from 41 files. See the [build settings](../../.github/workflows/physical-supplement.yml). Each batch must cover every requested module exactly once. The scope includes only statements present in the successful compilation record. Run `python -B extra.py` to verify the source inventory and the partition before a fresh build.
