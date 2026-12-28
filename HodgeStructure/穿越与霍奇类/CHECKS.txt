@@ -128,6 +128,18 @@ nonedges 285 signed quotient edges 150 odd cycle True
 rational shifts: sample lattice membership tests passed
 PASS
 Exit 0
+$ python -B verify_phases.py
+sha256 8e71700358e8ca104a09610f052a300902383bbcb76155d5c857b6319a7ab2b3
+Exact angular grid and equator, including sector endpoints: 1962
+Phases, pair interpolation and triple coboundaries PASS
+k 3 degree factor 6
+k 5 degree factor 60
+k 43 degree factor 1182504383268695069054356684800000
+k 85 degree factor 200504757864409373198888386584112005357207816652488100221094251724800000000000
+Difference cancellations through 21, rational shape tests PASS
+Trefoil matrix image, Euler counts for d=1..23 and genus 0..23 PASS
+PASS
+Exit 0
 $ python -B verify_picard_lifts.py
 sha256 a07e4ab4a087a45707ea39f938100f930b268c056081e31bafabf8b587daaf86
 p=  7  h=4  j= 50  A= 866

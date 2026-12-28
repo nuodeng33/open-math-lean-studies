@@ -1,6 +1,6 @@
 name = "nodal_response"
 version = "0.1.0"
-defaultTargets = ["SignedLoop","WindingCost","SamplesGraph","PeriodTest","ProjectionCount","CentralBlocks","SexticPencil","PencilTransport","PicardLifts","BlockPenalty","Audit"]
+defaultTargets = ["SignedLoop","WindingCost","SamplesGraph","PeriodTest","ProjectionCount","CentralBlocks","SexticPencil","PencilTransport","PicardLifts","BlockPenalty","Fusion","Audit"]
 
 [leanOptions]
 autoImplicit = false
@@ -39,6 +39,9 @@ name = "PicardLifts"
 
 [[lean_lib]]
 name = "BlockPenalty"
+
+[[lean_lib]]
+name = "Fusion"
 
 [[lean_lib]]
 name = "Audit"

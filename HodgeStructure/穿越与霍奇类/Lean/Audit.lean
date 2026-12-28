@@ -8,6 +8,7 @@ import SexticPencil
 import PencilTransport
 import PicardLifts
 import BlockPenalty
+import Fusion
 
 #print axioms SignedLoop.detect_not_hidden
 #print axioms SignedLoop.balanced_exact
@@ -86,3 +87,18 @@ import BlockPenalty
 #print axioms PicardLifts.prime_twenty_three
 #print axioms BlockPenalty.column_bound
 #print axioms BlockPenalty.capacity_bound
+#print axioms Fusion.barrier
+#print axioms Fusion.at_barrier
+#print axioms Fusion.radial
+#print axioms Fusion.crossing
+#print axioms Fusion.meets_axis
+#print axioms Fusion.forced_at_optimum
+#print axioms Fusion.minimum
+#print axioms Fusion.variation
+#print axioms Fusion.fixed_move
+#print axioms Fusion.handle_move
+#print axioms Fusion.displacement
+#print axioms Fusion.count_points
+#print axioms Fusion.sphere_three
+#print axioms Fusion.trefoil
+#print axioms Fusion.merge_two

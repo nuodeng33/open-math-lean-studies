@@ -20,7 +20,9 @@ PicardLifts 963b8263396385aa8d2a88385016b5d3296948c4de3d4611072a6da822bfe4da
 $ lean -j1 --trust=0 -DwarningAsError=true -o PicardLifts.olean PicardLifts.lean
 BlockPenalty 1f6b59548671f783fbf839e5e818b44f0bfb9ac3602f0d33eea7323f9be438b4
 $ lean -j1 --trust=0 -DwarningAsError=true -o BlockPenalty.olean BlockPenalty.lean
-Audit b4ac41830342a44126ba127ffb03b54730f7776f05b6abfbc4c300476e21ed0e
+Fusion 6c67bfa9a806d1a4342c7cbe6e3e2d642c023d14e02e5d06dc1bd8bdcfc61d5c
+$ lean -j1 --trust=0 -DwarningAsError=true -o Fusion.olean Fusion.lean
+Audit 7259e13bb8e8bb26534267ef0b4d7c68a39ab80eaad2f2b05d33bba883e4a2d1
 $ lean -j1 --trust=0 -DwarningAsError=true -o Audit.olean Audit.lean
 'SignedLoop.detect_not_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SignedLoop.balanced_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -99,7 +101,22 @@ $ lean -j1 --trust=0 -DwarningAsError=true -o Audit.olean Audit.lean
 'PicardLifts.prime_twenty_three' depends on axioms: [propext]
 'BlockPenalty.column_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BlockPenalty.capacity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-Axiom audit PASS: 77 declarations
+'Fusion.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fusion.at_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fusion.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fusion.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fusion.meets_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fusion.forced_at_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fusion.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fusion.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fusion.fixed_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fusion.handle_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fusion.displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fusion.count_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fusion.sphere_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fusion.trefoil' depends on axioms: [propext]
+'Fusion.merge_two' depends on axioms: [propext]
+Axiom audit PASS: 92 declarations
 $ leanchecker --verbose SignedLoop
 replaying SignedLoop
 $ leanchecker --verbose WindingCost
@@ -120,6 +137,8 @@ $ leanchecker --verbose PicardLifts
 replaying PicardLifts
 $ leanchecker --verbose BlockPenalty
 replaying BlockPenalty
+$ leanchecker --verbose Fusion
+replaying Fusion
 $ leanchecker --verbose --fresh Audit
 replaying Audit with --fresh
 Kernel replay PASS
