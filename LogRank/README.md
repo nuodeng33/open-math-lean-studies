@@ -868,6 +868,30 @@ For every $t>0$ there is a table with $2^t$ columns having the assignment proper
 * [Literals.every_signed](Lean/LogRank/SignedObstruction.lean) applies to **every** choice of the signed column representation above. The first party's individual tests have one-column certificates.
 * [Literals.not_pinned](Lean/LogRank/NoPinnedCriterion.lean) rules out every uniform polylogarithmic bound for the restricted tests, even on a single fixed color. Only the first party is restricted. This is not a lower bound on unrestricted communication.
 
+## Approximate affine tests and one-color protocols
+
+An [auxiliary Boolean query](Lean/LogRank/AffinePins.lean) may be within strictly less than $1/4$ at every row of an arbitrary affine combination of all the actual column functions. Each first-party test can use its own list of such queries as a certificate. The list may vary with the input as well as the test. No restriction is placed on the other party.
+
+[Literals.scale](Lean/LogRank/AffineBarrier.lean) strengthens the earlier negative result. For every $t\ge1$ there is one table with $2^t$ columns, rank at most $16t^5$, and depth
+$$
+ H((t^2+1)(t+1))+H(4t^2)+1 .
+$$
+On this same table, for either chosen color, valid tests with $\log_2 m$, certificate length and simultaneous dimension all at most $k$ must satisfy $t\le2(k+2)^3+2$. [Literals.not_affine](Lean/LogRank/AffineBarrier.lean) excludes every fixed polynomial in the bit length of rank in this restricted model. Taking the sign of an arbitrary affine score does not imply uniform approximation of its Boolean output within the stated tolerance.
+
+**Construction and rigidity.** Columns are binary words of length $t$. A [family of subset sums](Lean/LogRank/LookupCounting.lean) modulo $2t^2$ separates any list of $t$ words at one of the $t^2+1$ indices. To count failed families, record the colliding pair at each index and overwrite a summand where its words differ. The [collision equation](Lean/LogRank/LookupSums.lean) recovers that summand without division. Each row now asks for a [running sum and the next bit](Lean/LogRank/SymbolSteps.lean) at an index and a time of its choice, then applies an arbitrary binary dictionary. The [last time](Lean/LogRank/SymbolGlue.lean) gives the required assignment property. The [protocol](Lean/LogRank/SymbolCost.lean) sends the index and time, the symbol, and one final answer bit.
+
+A query of the indicated accuracy [preserves row parallelograms](Lean/LogRank/AffineTests.lean), since an integer difference of two sums of two bits has absolute value less than one. On each full dictionary cube the query is [constant or reads one symbol](Lean/LogRank/CubeDictator.lean), up to bit reversal. The two constant dictionaries synchronize the orientation across all indices. Agreement on identical rows forces the [selected symbols to agree](Lean/LogRank/ConsistentSymbols.lean) on every shared coordinate. Checking the start and the transitions of the running sums yields one actual word explaining all these choices. Consequently every such query needs at most one actual column. The proof of rigidity even works directly for queries preserving all row parallelograms.
+
+### Recovering both colors from one
+
+For a prescribed color let $2^h$ rectangles cover its cells. Allow the rectangles to include other cells and require only that each restricted matrix have real rank at most $k$. If $r<k+2^n$, [Panels.Family.rounds](Lean/LogRank/PanelProtocol.lean) gives the original table an exact protocol of depth at most
+$$
+ (h+2)n+k+1 .
+$$
+The [rank cross inequality](Lean/LogRank/RankDrop.lean) puts the full row strip or full column strip through each rectangle at rank at most $\lfloor(r+k)/2\rfloor$. The [speakers](Lean/LogRank/PanelFlags.lean) can send two flags and just one rectangle index. If neither has a qualifying strip, the answer is the opposite color. The same family restricts to each continuation. The rank excess over $k$ halves at every step.
+
+The familiar one-color monochromatic version is a Lovász–Saks bound, see [Buhrman and de Wolf, Theorem 5 and Appendix B](https://arxiv.org/abs/cs/9910010). [Panels.claim_iff_either](Lean/LogRank/EitherMenu.lean) permits choosing the cheaper color separately on each table. A zero-error fixed menu of $2^h$ legal rectangles for that color gives depth at most $B=(h+2)H(r)+2$, hence a possibly different fixed menu of size $2^B$ for the other color. In [MenuObservation](Lean/LogRank/MenuStable.lean), a single observed menu with error $e$ and $e+2\delta<1$ suffices. If $D(f)>B$, **each** color has observed width at least $1-2\delta$ and gap at least $1-4\delta$ from the adaptive optimum. On nonempty domains a zero-error menu of either color also suffices for the earlier all-priors approximation budget at $B$. The menu arguments call the Chapter 7 cover theorem. The mixed-rank rectangle recursion is independent of it.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.

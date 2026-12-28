@@ -1836,7 +1836,72 @@ private def expected : List (Name × List Name) := [
   (``LogRank.Literals.examples_gap, [
     ``LogRank.Literals.obstruction,
     ``LogRank.Literals.of_protocol,
-    ``LogRank.Literals.examples])]
+    ``LogRank.Literals.examples]),
+  (``LogRank.Literals.represent, [
+    ``LogRank.Literals.constant_law,
+    ``LogRank.Literals.local_pin,
+    ``LogRank.Literals.detect,
+    ``LogRank.Literals.slice,
+    ``LogRank.Literals.Preserves.row]),
+  (``LogRank.Literals.Rigid.restrict, [
+    ``LogRank.Literals.to_pins,
+    ``LogRank.Literals.NearAffine.preserves,
+    ``LogRank.Literals.small_quad]),
+  (``LogRank.Literals.obtain_hash, [
+    ``LogRank.Literals.size_limit,
+    ``LogRank.Literals.pivot,
+    ``LogRank.Literals.recover,
+    ``LogRank.Literals.firstDiff_ne]),
+  (``LogRank.Literals.rigid_full, [
+    ``LogRank.Literals.lookup_rank,
+    ``LogRank.Literals.lookup_protocol,
+    ``LogRank.Literals.Hashes.full,
+    ``LogRank.Literals.index_final,
+    ``LogRank.Literals.glue_records,
+    ``LogRank.Literals.share,
+    ``LogRank.Literals.index_advance,
+    ``LogRank.Literals.obtain_hash,
+    ``LogRank.Literals.represent,
+    ``LogRank.sendLeft,
+    ``LogRank.sendRight]),
+  (``LogRank.Literals.not_affine, [
+    ``LogRank.Literals.scale,
+    ``LogRank.Literals.cubic_small,
+    ``LogRank.Literals.rigid_full,
+    ``LogRank.Literals.Rigid.restrict,
+    ``LogRank.Literals.NearAffine.preserves,
+    ``LogRank.Literals.obstruction,
+    ``LogRank.Literals.column_bound]),
+  (``LogRank.Literals.scale, [
+    ``LogRank.Literals.of_protocol,
+    ``LogRank.Literals.rigid_full,
+    ``LogRank.Literals.obstruction]),
+  (``LogRank.Panels.claim_iff_either, [
+    ``LogRank.Panels.one_menu,
+    ``LogRank.Panels.one_cover,
+    ``LogRank.Panels.of_cover,
+    ``LogRank.Panels.Family.protocol,
+    ``LogRank.Panels.Family.rounds,
+    ``LogRank.Panels.Switches.step,
+    ``LogRank.Panels.Family.split,
+    ``LogRank.rank_cross,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Panels.change_color, [
+    ``LogRank.Panels.one_cover,
+    ``LogRank.covers_iff_menu,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Panels.charge_each, [
+    ``LogRank.Panels.one_menu,
+    ``LogRank.Signal.fits_of_computes,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Panels.gap_of_charge, [
+    ``LogRank.Panels.one_cover,
+    ``LogRank.MenuObservation.gap,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Panels.one_observation, [
+    ``LogRank.Panels.one_cover,
+    ``LogRank.MenuObservation.decode,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
