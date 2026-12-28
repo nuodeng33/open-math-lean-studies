@@ -1100,6 +1100,37 @@ Choose universal integers $A\ge32$ and $p\ge1$. At every rank cap $r$ put $u=A H
 2. On $g$ positions a total prediction word covers every row agreeing with it on the specified entries. The [finite menu calculation](Lean/LogRank/WordMenu.lean) uses the closed-neighborhood theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336). It gives zero error with at most $(g+1)^{H(g+1)D+1}$ words. If a specified zero and a marked one conflict in a coordinate, [Angle.competing_words](Lean/LogRank/WordCompetition.lean) gives adaptive error zero and single-word error at least one for the integer encoding of the rows. This separation concerns the family of fixed total words. The dimension estimate uses the coupling argument and a partial-word counting bound.
 3. [Select](Lean/LogRank/HeavyReadouts.lean) $g=2^{8u}$ distinct column positions without losing density. There are many rows with at least $32rh$ marked ones. A large class covered by a single word agrees on every marked one of any member. This gives the [square](Lean/LogRank/SparseMaskSquare.lean) required by the grid protocol. The size inequalities are in [MaskScale](Lean/LogRank/MaskScale.lean).
 
+## A trace norm test for the full conjecture
+
+[Angle.claim_iff_no_expansion](Lean/LogRank/MixingCriterion.lean) uses the same $r,u,N$ and outer quantifiers as the sparse witness criterion. On every such square table, in **at least one** orientation, find
+
+* a probability law $\nu$ on columns and a positive semidefinite matrix $A$ on rows with $d=\operatorname{tr} A>0$,
+* $(1+\operatorname{rank}_{\mathbb R} f)\operatorname{rank}_{\mathbb R}A\le 2^u$, using the actual bit rank of the oriented table, and $2|X||Y|A_{xx}\nu_y\le 2^u d$ for every cell,
+* the strict inequality
+$$
+    2\operatorname{tr}\sqrt{\sum_y \nu_y D_y A^2 D_y}<u d,\qquad D_y=\operatorname{diag}_x((-1)^{f(x,y)}).
+$$
+
+This is equivalent to the original conjecture. The unknown step is uniform existence of $A,\nu$ with these properties. [Mixes](Lean/LogRank/MixingProtocol.lean) is the opposite inequality for all admissible inputs, including the harmless zero input. Lean uses real amplitudes $q_y$ with $\sum q_y^2=1$ and the nuclear norm of the horizontal concatenation $[q_y D_y A D_y]_y$. Squaring each amplitude gives $\nu_y$. The [Gram formula](Lean/LogRank/TwistNorm.lean) gives the displayed square root. Each individual conjugation preserves trace norm. The test concerns all blocks together.
+
+Here is the quantitative obstruction. For any real matrix $A$ meeting the rank condition, there is a set $E$ of fewer than $2^{-u}|X||Y|$ cells such that
+$$
+    u\sum_{(x,y)\notin E}|A_{xx}|\nu_y\ \le\ \big\|[q_y D_y A D_y]_y\big\|_*
+$$
+whenever $u>0$ and the oriented table fails the sparse witness test. Form the restricted blocks $M_y=q_y(A+D_y A D_y)/2$. Their concatenation costs at most the right side and has rank at most $(1+\operatorname{rank} f)\operatorname{rank} A$. Each column indexed by $(x,y)$ vanishes at every row opposite to $x$ in column $y$.
+
+* [Angle.charge_outside](Lean/LogRank/DiagonalCharge.lean) applies to **any** concatenation with these zeros of rank at most $2^u$. Factor it as $BC$ in true rank with $\|B\|_F^2,\|C\|_F^2\le\|M\|_*$. Normalize the rows of $B$ to length $\sqrt u$, keeping zero rows zero. Take $E$ to be the cells with cheap witnesses for that dictionary. Elsewhere $u|M_{x,(x,y)}|\le\|B_{x,:}\|_2\|C_{:,(x,y)}\|_2$. Weighting by any array of row norms at most one and summing gives the bound. The same exceptional set works for all those weights once the factorization is chosen.
+* [Angle.twist_obstruction](Lean/LogRank/TwistCharge.lean) uses the weights $|q_y|$. The pointwise diffuseness condition loses at most half the diagonal mass on $E$. [Angle.subspace_progress](Lean/LogRank/TwistExpansion.lean) gives a separate version for every matrix whose rows lie in a fixed subspace of sufficiently small dimension and maximum leverage, using $\sum_y\nu_y^2$.
+* In the other direction a short protocol supplies a monochromatic rectangle $U\times V$. The [rank-one input](Lean/LogRank/FixedPanel.lean) $\mathbf 1_U\mathbf 1_U^\mathsf T$ and the uniform law on $V$ have ratio exactly one. The exponent and coefficient slack in the theorem allow for its area.
+
+## Growth at every step
+
+[Angle.two_sided_growth](Lean/LogRank/GrowthProtocol.lean) gives another necessary condition on a hard grid. Start with constants. At step $j$ choose an arbitrary pool $S_j$ of at least $|Y|/k$ columns, keep the current span, and adjoin its pointwise products with any one bit from this pool. Let $d_m$ be the resulting dimension after $m$ steps. For $d_m\le 2^u$ one must have
+$$
+    (2^u-mk)u^{2m}\le 2^u d_m .
+$$
+If the conjecture fails, at every proposed polynomial scale there is a **single** grid on which this holds on both sides for every sequence of pools. [The rowwise result](Lean/LogRank/GrowthRows.lean) applies even to larger spaces closed under the indicated restrictions. Outside a fraction $mk/2^u$ of the rows the final diagonal of the orthogonal projection is at least $u^{2m}/|X|$. At one step the old projection column cut to an agreeing bit supplies a cheap witness unless the diagonal grows by a factor exceeding $u^2$. The small exceptional set can change at every step.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.
