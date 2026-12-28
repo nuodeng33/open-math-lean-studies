@@ -17,7 +17,7 @@ open Tenth.Rescaled
 variable {K : Type} [Field K] [CharZero K] {y : K[X]} {w : RowInput K}
     {a b : K}
 
-def seed (y : K[X]) (w : RowInput K) := input y (sectionT y w) (stub w 0 0 0 0) (entry y w)
+def seed (y : K[X]) (w : RowInput K) := Source.input y (sectionT y w) (stub w 0 0 0 0) (entry y w)
 def mix (w : RowInput K) (a b : K) := a*w.g+b*w.f
 def core (y : K[X]) (w : RowInput K) (a b : K) := h1 y w+3*mix w a b
 def shift7 (y : K[X]) (w : RowInput K) :=
@@ -57,10 +57,13 @@ theorem slots (hy : Centered y 32) (ha : a=Force.evenHead y w)
   · rw [e,η];linear_combination w.x*c/3
   · rw [e,eq.1,secV,eq.2.1]
     exact eq.2.2.2.2
-  rw [e,core,mix,η,←c,show 3*hOf y (sectionT y w)=_ from h]
+  rw [←h,c] at d
+  change 8*((lOf y (sectionT y w)).coeff 3-w.x*hOf y (sectionT y w))-
+    y.coeff 29*w.f-y.coeff 30*w.g =
+      8*h1 y w+3*((8*w.a-3*y.coeff 30)*w.g+(8*w.b-3*y.coeff 29)*w.f)-
+      4*w.x*Force.valueH y w at d
+  rw [e,core,mix,η]
   unfold Force.evenHead Force.oddHead
-  dsimp only at d
-  unfold InverseX.h1 InverseX.base
   linear_combination d/8
 
 #print axioms slots
@@ -116,10 +119,10 @@ theorem last_eq (i : ℕ) :
   let L := lOf y (sectionT y w)
   let P := pOf y (sectionT y w)
   have s : Wide.slope V L P 0 1 0 0= -(C 2*L)+C (entry y w)*X^3 := by
-    simp [Wide.slope,Wide.B,entry]
+    simp [Wide.slope,Wide.B,entry,P]
   change project V i (Wide.slope V L P 0 1 0 0)=_
-  rw [s,project,coeff_add,coeff_add,coeff_neg,coeff_neg,coeff_C_mul,coeff_C_mul,
-    coeff_C_mul_X_pow,coeff_C_mul_X_pow,ite_eq_right (by decide : (8:ℕ)≠3)]
+  rw [s,project,coeff_add,coeff_add,coeff_neg,coeff_neg,coeff_C_mul_X_pow,coeff_C_mul_X_pow,
+    coeff_C_mul,coeff_C_mul,ite_eq_right (by decide : (8:ℕ)≠3)]
   have zero : L.coeff 8=0 := coeff_eq_zero_above g.low (by decide)
   rw [zero,mul_zero,neg_zero,add_zero,zero_mul,sub_zero,neg_mul]
 
@@ -200,7 +203,8 @@ theorem formulas : expression y w=
   · change -entry y w= -η y w/3
     rw [g.p11];ring
   · rfl
-  · rw [g.p11]
+  · change 2*w.r-(secV y w).coeff 6*entry y w=2*w.r-(secV y w).coeff 6*(η y w/3)
+    rw [g.p11]
   · norm_num [shift7,g.p11,g.u6,g.u5]
     ring
   · rfl
