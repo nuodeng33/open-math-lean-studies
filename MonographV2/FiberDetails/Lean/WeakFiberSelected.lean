@@ -8,14 +8,20 @@ open Polynomial Module Filter Topology
 open scoped ContDiff Polynomial
 noncomputable section
 
+set_option maxRecDepth 12000 in
+set_option maxHeartbeats 1800000 in
 theorem chosen_patch {Y : ℝ[X]} {d : ℝ} (hy : centered44 Y) (h : TailData Y d) :
     let x := liftSeed (tailSeed Y d)
     let r := tailScale d
     dataAt r x = (chosenPrefix Y d,chosenFirst Y d,chosenSecond Y d,chosenOld Y d) ∧
     PhysicalPatch Y r x := by
-  refine ⟨?_,patch_on_level hy (tailScale_pos h.negative).ne' _
-    (seed_residue (Metric.ball_subset_closedBall h.box)).ne
-    (seed_analytic.differentiable (by simp) _) h.regular h.value⟩
+  have inside : tailSeed Y d ∈ jetBox seedCenter := Metric.ball_subset_closedBall h.box
+  have sign : (seedPrefix (tailSeed Y d)).h ≠ 0 := (seed_residue inside).ne
+  have smooth : DifferentiableAt ℝ seedMap (tailSeed Y d) :=
+    seed_analytic.differentiable (by simp) _
+  have patch := patch_on_level hy (tailScale_pos h.negative).ne' (tailSeed Y d)
+    sign smooth h.regular h.value
+  refine ⟨?_,patch⟩
   simp only [dataAt,prefixAt,firstAt,secondAt,oldAt,head_lift,high_lift,low_lift,residue_lift,
     chosenPrefix,chosenFirst,chosenSecond,chosenOld]
 
