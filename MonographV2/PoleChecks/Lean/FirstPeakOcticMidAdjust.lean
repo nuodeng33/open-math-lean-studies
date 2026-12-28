@@ -154,7 +154,7 @@ theorem adjust (h : Setup A.valuation x s k)
   have q := unit_read (reads.of_le i.iQ) c.Q
   have g : v (s.m*x 4/b)=1 := unit_read (reads.of_le i.ig) c.g
   have p := (red_vanish i.iP).mp c.P
-  have u : v s.p=1 := unit_read (reads.of_le i.it) (by rw [c.p];norm_num)
+  have u : v s.p=1 := unit_read (reads.of_le i.it) (ne_of_eq_of_ne c.p (by norm_num))
   obtain ⟨n,P,Q,_,_⟩ := h.sizes (a:=a) (b:=b)
   have z : k.r^5*k.w/(v a*v b)=1 := n.symm.trans vn
   have f : k.m*k.r^6/v a=1 := Q.symm.trans q

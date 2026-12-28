@@ -211,7 +211,6 @@ theorem Data.gap (D : Data A y w ρ a b x) (p q r : K)
       2*(w.f/a)*(w.g/b)/3=
       (InverseX.h0 y w-2*InverseX.h1 y w-Force.valueH y w-2*w.f*w.g/3)/(a*b) := by
     field_simp
-    ring
   dsimp only [DeepOctic.Gap,state]
   rw [u,←add_div]
   exact t

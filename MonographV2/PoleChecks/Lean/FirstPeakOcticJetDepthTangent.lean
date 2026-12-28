@@ -119,17 +119,17 @@ theorem lift_cancel (hy : Centered y 32) (w : RowInput K) (a b : K) :
     lift y (probe w 0 0) a b 6= -(thirdLine y w a b).c0 := by
   let h := probe w 0 0
   obtain ⟨s,t⟩ := Depth.sampled hy h a b 0
-  change (secS y h).coeff 6/a=(sixth y w a).eval 0 at s
+  simp only [Cubic.eval,zero_mul,add_zero] at s t
+  change (secS y h).coeff 6/a=(sixth y w a).c0 at s
   change ((secS y h).coeff 3-algebraMap ℚ K (1/8)*
     (y.coeff 29*(secS y h).coeff 6+y.coeff 30*(secS y h).coeff 5))/(a*b)=
-    (thirdLine y w a b).eval 0 at t
-  simp only [Cubic.eval,zero_mul,add_zero] at s t
+    (thirdLine y w a b).c0 at t
   have f (i : ℕ) (hi : 2 ≤ i) :
       firstCoefficient y h i= -(secS y h).coeff i := eq_neg_of_add_eq_zero_left (at_origin hy w i hi)
   change lift y h a b 4= _ ∧ lift y h a b 6= _
   rw [lift_eq,←s,←t]
   norm_num [correction,f 6 (by decide),f 3 (by decide),f 5 (by decide)]
-  all_goals ring
+  constructor <;> ring
 
 #print axioms split_slope
 #print axioms lift_eq
