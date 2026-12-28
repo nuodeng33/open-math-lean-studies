@@ -1,0 +1,184 @@
+module
+public import Nine0RowsA
+public import Nine0RowsB
+public import Nine0RowsC
+public import Nine0RowsD
+
+@[expose] public section
+namespace MultiplicationBudget.Nine.Witness0
+open _root_.MultiplicationBudget.Nine.Dyadic
+set_option maxRecDepth 36000
+set_option maxHeartbeats 18000000
+set_option exponentiation.threshold 1024
+
+theorem checked : Checks centre preconditioner secants valuesAtCentre := by
+  constructor
+  · intro i
+    fin_cases i
+    · exact slope0
+    · exact slope1
+    · exact slope2
+    · exact slope3
+    · exact slope4
+    · exact slope5
+    · exact slope6
+    · exact slope7
+    · exact slope8
+    · exact slope9
+    · exact slope10
+    · exact slope11
+    · exact slope12
+    · exact slope13
+    · exact slope14
+    · exact slope15
+    · exact slope16
+    · exact slope17
+    · exact slope18
+    · exact slope19
+    · exact slope20
+    · exact slope21
+    · exact slope22
+    · exact slope23
+    · exact slope24
+    · exact slope25
+    · exact slope26
+    · exact slope27
+    · exact slope28
+    · exact slope29
+    · exact slope30
+  · intro i
+    fin_cases i
+    · exact centre0
+    · exact centre1
+    · exact centre2
+    · exact centre3
+    · exact centre4
+    · exact centre5
+    · exact centre6
+    · exact centre7
+    · exact centre8
+    · exact centre9
+    · exact centre10
+    · exact centre11
+    · exact centre12
+    · exact centre13
+    · exact centre14
+    · exact centre15
+    · exact centre16
+    · exact centre17
+    · exact centre18
+    · exact centre19
+    · exact centre20
+    · exact centre21
+    · exact centre22
+    · exact centre23
+    · exact centre24
+    · exact centre25
+    · exact centre26
+    · exact centre27
+    · exact centre28
+    · exact centre29
+    · exact centre30
+  · intro i
+    fin_cases i
+    · exact err0
+    · exact err1
+    · exact err2
+    · exact err3
+    · exact err4
+    · exact err5
+    · exact err6
+    · exact err7
+    · exact err8
+    · exact err9
+    · exact err10
+    · exact err11
+    · exact err12
+    · exact err13
+    · exact err14
+    · exact err15
+    · exact err16
+    · exact err17
+    · exact err18
+    · exact err19
+    · exact err20
+    · exact err21
+    · exact err22
+    · exact err23
+    · exact err24
+    · exact err25
+    · exact err26
+    · exact err27
+    · exact err28
+    · exact err29
+    · exact err30
+  · intro i
+    fin_cases i
+    · exact disp0
+    · exact disp1
+    · exact disp2
+    · exact disp3
+    · exact disp4
+    · exact disp5
+    · exact disp6
+    · exact disp7
+    · exact disp8
+    · exact disp9
+    · exact disp10
+    · exact disp11
+    · exact disp12
+    · exact disp13
+    · exact disp14
+    · exact disp15
+    · exact disp16
+    · exact disp17
+    · exact disp18
+    · exact disp19
+    · exact disp20
+    · exact disp21
+    · exact disp22
+    · exact disp23
+    · exact disp24
+    · exact disp25
+    · exact disp26
+    · exact disp27
+    · exact disp28
+    · exact disp29
+    · exact disp30
+  · intro i
+    fin_cases i
+    · exact prec0
+    · exact prec1
+    · exact prec2
+    · exact prec3
+    · exact prec4
+    · exact prec5
+    · exact prec6
+    · exact prec7
+    · exact prec8
+    · exact prec9
+    · exact prec10
+    · exact prec11
+    · exact prec12
+    · exact prec13
+    · exact prec14
+    · exact prec15
+    · exact prec16
+    · exact prec17
+    · exact prec18
+    · exact prec19
+    · exact prec20
+    · exact prec21
+    · exact prec22
+    · exact prec23
+    · exact prec24
+    · exact prec25
+    · exact prec26
+    · exact prec27
+    · exact prec28
+    · exact prec29
+    · exact prec30
+  · decide +kernel
+
+#print axioms checked
+end MultiplicationBudget.Nine.Witness0
