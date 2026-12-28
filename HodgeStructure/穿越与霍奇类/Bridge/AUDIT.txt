@@ -1,0 +1,130 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+monograph fe18309ba63388af480aa1ebd3190139ce9bdd05
+StructureCompetition/Basic 5d0abfccfe525bd4b71f803a1290c63ebabdfedfc89e3aeb92d8ce13fe36bd45
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o StructureCompetition/Basic.olean StructureCompetition/Basic.lean
+StructureCompetition/MenuError a3c8fc7388612d906ace0689cbd32d18a5903388c0cc4bf48c40a7949dd7a4ff
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o StructureCompetition/MenuError.olean StructureCompetition/MenuError.lean
+StructureCompetition/FiniteCover 4a3578ec3eef06393d98019de752792ad0c710966ad0f30ef9d6270972a10960
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o StructureCompetition/FiniteCover.olean StructureCompetition/FiniteCover.lean
+StructureCompetition/OpenLocus 7609f8592badef30cae2996fd39af9324e20502356bdfb4821caf40fbe28ac7d
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o StructureCompetition/OpenLocus.olean StructureCompetition/OpenLocus.lean
+StructureCompetition/Components c303585c15dbb53a002849f7ccb8975d955dfcbded5c27df7cb6316bf7a1075f
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o StructureCompetition/Components.olean StructureCompetition/Components.lean
+StructureCompetition/Presentation 69d1c3bedb2beda034d02c8e643580bc55837ad5825f0c4dec20a591278d829e
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o StructureCompetition/Presentation.olean StructureCompetition/Presentation.lean
+StructureCompetition/StableCore/Glaeser 332cd6ecb1bc2f7206b6133653e0939457dcaac3bed1f4bc522d2895ed33291e
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o StructureCompetition/StableCore/Glaeser.olean StructureCompetition/StableCore/Glaeser.lean
+StructureCompetition/NormRobustness 7a412188d455f707e298666fcacd7af01a76c99be9a0b9c2900b8f2df9a3b431
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o StructureCompetition/NormRobustness.olean StructureCompetition/NormRobustness.lean
+StructureCompetition/StableCore/CoreEquivalence f42252be05b3429e119769e7d6b70456bd76908261a5e2c1cbf033ac013e8adf
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o StructureCompetition/StableCore/CoreEquivalence.olean StructureCompetition/StableCore/CoreEquivalence.lean
+PairProduct 58e5dd062eb67a89f79623c0ee5a4f6bd011ffc011e45876cb7be9b826487022
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o PairProduct.olean PairProduct.lean
+PairSpace a049cb09d0740c8895be6d01a146318a390ddf67438a90faa640af3a191e91a3
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o PairSpace.olean PairSpace.lean
+PairScore 4dc30b58194a08fa9d0a6743a9992bb48bc2ad5beed60e38c87ba7f6e6c947b3
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o PairScore.olean PairScore.lean
+PairChoices 39969659b94da7c12413001ec26aabdcec7e6d5aa092b2f1831c2ce68b644a42
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o PairChoices.olean PairChoices.lean
+PairPath 24a85b69307f1c9fce1cbf0c3b3fba317cd11877f16bb9ddab2dcae675508aa8
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o PairPath.olean PairPath.lean
+AllPairs 2c41c5e55284077b07bc02fb6c91711f2637edbdb1732cd9e4cb246b988ff0b4
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o AllPairs.olean AllPairs.lean
+PairAudit 72b04bea84cd90f869a70d13d0e0c2e955ab4c339d3c4f3c6e35512862f5f57a
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o PairAudit.olean PairAudit.lean
+'PairExtension.idempotent_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.zero_product_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.sharp_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.output_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.mark_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.level_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.rank_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.range_retraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.sq_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.dim_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.level_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.gram_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.lift_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.gram_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.lift_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.lift_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.open_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.robust_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.exact_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.subspace_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.finite_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.dim_spaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.p_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.component_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.stable_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.robust_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.target_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.target_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.adaptive_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.same_future' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.contracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.after_forgetting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.penc_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.penc_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.reg_conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.proj_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.change_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.gram_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.twist_idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.move_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.walk_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.end_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.same_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.test_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.compact_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.value_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.covers_same_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.all_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.all_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.all_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairExtension.all_simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StructureCompetition.theorem1_simultaneous_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StructureCompetition.coarsening_id_single_strategy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 60 declarations
+Clean build PASS
+$ leanchecker.exe --verbose StructureCompetition.Basic
+replaying StructureCompetition.Basic
+$ leanchecker.exe --verbose StructureCompetition.MenuError
+replaying StructureCompetition.MenuError
+$ leanchecker.exe --verbose StructureCompetition.FiniteCover
+replaying StructureCompetition.FiniteCover
+$ leanchecker.exe --verbose StructureCompetition.OpenLocus
+replaying StructureCompetition.OpenLocus
+$ leanchecker.exe --verbose StructureCompetition.Components
+replaying StructureCompetition.Components
+$ leanchecker.exe --verbose StructureCompetition.Presentation
+replaying StructureCompetition.Presentation
+$ leanchecker.exe --verbose StructureCompetition.StableCore.Glaeser
+replaying StructureCompetition.StableCore.Glaeser
+$ leanchecker.exe --verbose StructureCompetition.NormRobustness
+replaying StructureCompetition.NormRobustness
+$ leanchecker.exe --verbose StructureCompetition.StableCore.CoreEquivalence
+replaying StructureCompetition.StableCore.CoreEquivalence
+$ leanchecker.exe --verbose PairProduct
+replaying PairProduct
+$ leanchecker.exe --verbose PairSpace
+replaying PairSpace
+$ leanchecker.exe --verbose PairScore
+replaying PairScore
+$ leanchecker.exe --verbose PairChoices
+replaying PairChoices
+$ leanchecker.exe --verbose PairPath
+replaying PairPath
+$ leanchecker.exe --verbose AllPairs
+replaying AllPairs
+$ leanchecker.exe --verbose --fresh PairAudit
+replaying PairAudit with --fresh
+Kernel replay PASS

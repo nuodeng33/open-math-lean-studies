@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同一份答案还能走多远？</title>
+<style>
+:root{--teal:#006860;--ink:#17363a;--rust:#aa4019;--sand:#f8f7f1;--line:#c9d9d3;--mint:#e0eee8;--muted:#50676b;--peach:#f7e4d9}
+*{box-sizing:border-box}body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.68 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:780px;margin:auto;padding:24px clamp(14px,4vw,34px)}
+main:before{content:"";display:block;width:48px;height:4px;background:var(--teal);margin-bottom:16px}
+h1,h2{font-family:"Songti SC",SimSun,serif;line-height:1.38;margin:8px 0 15px}h1{font-size:clamp(22px,4.1vw,34px)}h2{font-size:clamp(21px,3.7vw,26px)}
+small,.small,footer{color:var(--muted);font-size:13.5px}p{margin:10px 0}b{font-weight:680}.tag{font-size:13px;color:var(--teal);letter-spacing:.09em}
+button,select{font:inherit;color:var(--teal);background:#fffefa;border:1px solid #9dbfb8;min-height:42px;padding:7px 12px;cursor:pointer;border-radius:6px}
+select{max-width:100%}button:hover,select:hover{border-color:var(--teal)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d27847;outline-offset:2px}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+input{accent-color:var(--teal)}input[type=range]{width:100%;margin:0;min-height:29px}input[type=checkbox]{width:17px;height:17px;vertical-align:-2px}
+.tabs{display:flex;border-block:1px solid var(--line);padding-block:9px;gap:6px;margin:16px 0 22px}
+.tabs button,.rowbtn button{flex:1;padding-inline:5px;white-space:nowrap;font-size:15px}
+.rowbtn{display:flex;gap:6px;flex-wrap:wrap}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+fieldset{border:0;padding:0;margin:0;min-width:0}.call{margin:18px 0 14px;border-left:4px solid var(--teal);background:var(--mint);padding:13px 15px}
+.call.fail{background:var(--peach);border-color:var(--rust)}.call strong{display:block;color:var(--teal);font-size:20px}.fail strong{color:var(--rust)}
+.formula{font:20px/1.55 Georgia,"Times New Roman",serif;letter-spacing:.01em;color:var(--ink);font-variant-numeric:tabular-nums}
+.plot{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;margin:8px 0}
+#circle{display:block;width:100%;max-width:300px;margin:auto}.a,.b{font-weight:650}.a{color:var(--teal)}.b{color:var(--rust)}#beta{accent-color:var(--rust)}
+.flex{display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.actions>*{flex:1}
+.budget{background:white;border-block:1px solid var(--line);padding:15px 14px;margin-bottom:12px}
+.hops{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;margin:12px 0}
+.hops div{font-size:14px;text-align:center;border-radius:3px;color:var(--muted);background:#efefe9;padding:6px 0}
+.hops div.sure{background:var(--teal);color:white}.hops div.cut{background:var(--rust);color:white;font-weight:650}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);margin:15px 0;border-block:1px solid var(--line)}
+.nums div{padding:9px 0;text-align:center}.nums strong{display:block;font-size:26px;line-height:1.4;color:var(--teal)}.nums span{font-size:13px;color:var(--muted)}
+#offer{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}#offer button{flex:1;min-width:36px;padding-inline:6px}
+.offmode #offer button{background:#eee;color:#616866;border-color:#ccc}
+#grid{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;max-width:438px;margin:10px auto 15px;text-align:center;font:14px/1.2 Consolas,monospace}#grid div,#grid span{aspect-ratio:1;display:grid;place-items:center;min-width:0;border-radius:3px}
+#grid span{font-size:12px;color:var(--muted)}#grid div{background:#e7ebe5;color:#708581}
+#grid div.on{background:#c7e4d9;color:#084e47}#grid div.two{background:#006860;color:white}
+#grid div.hi{box-shadow:inset 0 0 0 2px var(--teal);font-weight:700}#grid div.gap{box-shadow:inset 0 0 0 2px var(--rust);color:var(--rust);background:var(--peach)}
+.panel{border-block:1px solid var(--line);margin:16px 0;padding:14px 0}
+details{padding:10px 0;border-top:1px solid var(--line);font-size:15px}summary{cursor:pointer;color:var(--teal);font-weight:600}
+footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}[hidden]{display:none!important}
+@media(max-width:530px){main{padding-top:15px}.plot{grid-template-columns:1fr;gap:0}#circle{width:198px}.tabs{margin:13px 0 16px}.tabs button,.rowbtn button{font-size:14px}.call{margin:12px 0}button,select{padding-inline:8px}.actions{gap:5px;font-size:14px}#grid{gap:2px}#grid span{font-size:11px}}
+</style></head>
+<body><main><div class="tag">穿越与霍奇类　/　交互实验</div><h1>同一份答案还能走多远？</h1>
+<nav class="tabs" aria-label="选择实验"><button data-pane="0" aria-pressed="true">能否合用</button><button data-pane="1" aria-pressed="false">几份够用</button><button data-pane="2" aria-pressed="false">四项补偿</button></nav>
+<section id="exp0">
+<h2>分别能做，合起来呢？</h2>
+<p>只看平面中的两条直线。<span class="a">绿线</span>是 P 能消去的方向，<span class="b">橙线</span>是 Q 送来的方向。两条线重合时，PQ 才等于零。</p>
+<div class="plot"><svg id="circle" viewBox="-124 -124 248 248" role="img" aria-label="绿色核方向和橙色像方向">
+<circle r="99" fill="#fffefa" stroke="#c1d3cd" stroke-width="1.4"/>
+<g stroke="#cad6d1"><path d="M-109 0H109M0 -109V109"/><path d="M-70-70L70 70M-70 70L70-70" stroke-dasharray="3 4"/></g>
+<g id="lineA"><line x1="-101" x2="101" stroke="#00766a" stroke-width="6" stroke-linecap="round"/></g>
+<g id="lineB"><line x1="-100" x2="100" stroke="#ab4218" stroke-width="3" stroke-dasharray="9 3"/><circle cx="99" r="5.5" fill="#ab4218"/></g>
+<path id="resi" stroke="#a5421e" stroke-width="2.3" stroke-dasharray="2.5 2.5" fill="none"/><circle id="pt" r="3" fill="#006860"/><circle r="3.5" fill="#17363a"/></svg>
+<div><label for="alpha" class="flex a">核方向 <output id="av"></output></label><input type="range" min="0" max="180" step="5" value="30" id="alpha">
+<label for="beta" class="flex b">像方向 <output id="bv"></output></label><input type="range" min="0" max="180" step="5" value="70" id="beta">
+<div class="rowbtn"><button id="align">对齐两条线</button><button id="turn">错开 90°</button></div>
+<div class="row" style="margin-top:10px"><label><input type="checkbox" id="pOn" checked> 保留 P</label><label><input type="checkbox" id="qOn" checked> 保留 Q</label></div></div></div>
+<div class="call" id="result" aria-live="polite"><strong id="outcome"></strong><div class="formula" id="size"></div><span id="why"></span></div>
+<details><summary>为什么这是固定空间里的乘法？</summary><p>令 a、b 是两条线的单位向量。P = I − aaᵀ，Q = bbᵀ。两者都取非零时，‖PQ‖ 等于夹角正弦的绝对值，图中从橙点到绿线的虚线段给出这个长度。此处的实投影也是复矩阵。单独关闭 P 或 Q，乘积立即为零。</p><p>第 198 份在一个固定丛的自扩张代数中构造 u、v 和单射 w，使 (u(P)+v(Q))² = w(PQ)。本页演示它的矩阵部分。几何实现为手写证明。</p></details>
+<div class="panel"><div class="flex"><b>第几阶才换答案</b><output id="nv"></output></div><input type="range" aria-label="在第几阶加入第二种改动" id="order" min="1" max="7" value="4">
+<div class="hops" id="hops"></div><div id="stepNote"></div></div>
+<p class="small">把第一种改动放在 t 项，第二种放在 t 的第 j 次项。最早的交叉项为 t 的第 j+1 次项乘 PQ。第 194 份允许先固定任意有限深度，这里选择 8。若先给 j=1，两项就是同时进入。</p>
+</section>
+<section id="exp1" hidden>
+<h2>要预先留几种选择？</h2>
+<p>一对矩阵要相容，Q 送来的空间必须装进 P 的核。还要承诺双方可以怎样独立替换时，可选一个中间子空间 V，记住哪些方向必须被消去。</p>
+<div class="budget"><div class="flex"><label for="dim">空间维数 m</label><output id="dimVal"></output></div>
+<input id="dim" type="range" min="1" max="8" value="4"><label><input type="checkbox" id="keep" checked> 同时交付最大的独立替换范围</label>
+<p class="small">每个数字代表可以连续调节的一种维数。点按按钮，加入或撤回这一档。</p>
+<div id="offer"></div><div class="rowbtn"><button id="all">选齐</button><button id="miss">漏掉中间一档</button></div>
+</div>
+<div class="nums"><div><strong id="held"></strong><span>已选份数</span></div><div><strong id="need"></strong><span>零误差最少</span></div><div><strong id="worst"></strong><span>最坏误差</span></div></div>
+<div class="call" id="choice" aria-live="polite"><strong id="verdict"></strong><div id="witness"></div></div>
+<p>测试所有互补正交投影对 (I−Π,Π)。如果 Π 的像有 j 维，这个目标强迫中间空间恰好等于该像。选错维数，至少一边的秩不够，算子范数误差就是 1。</p>
+<details><summary>为什么忘掉范围后只要一份？</summary><p>只看 PQ=0 的合法矩阵对，沿缩放都能回到原点，恒等表示只有一个稳定分量。承诺了替换范围时，投影的迹给出一个连续整数，沿同一个分量不能改变。第 199、200 份给出证明与 Lean 核验。这里计的是事先选择的策略份数，矩阵的具体方向可以在看到目标后再调。</p></details>
+</section>
+<section id="exp2" hidden>
+<h2>每行都能延续，整表却不行</h2>
+<p>十行十列分别标为 (x,e) 和 (y,d)，例如 31 表示 x=3、e=1。任一边都可固定第一位或第二位，任选两边各一组，就得到一种合法矩形。一个矩形必须整块加入。</p>
+<div class="rowbtn" id="modes"><button data-mode="0" aria-pressed="true">原表 M</button><button data-mode="1" aria-pressed="false">补入 D</button><button data-mode="2" aria-pressed="false">合计 M+D</button></div>
+<div id="grid" role="img" aria-label="十行十列的整数重数表"></div>
+<div class="actions"><label>行 <select aria-label="矩形的行" id="rs"></select></label><label>列 <select aria-label="矩形的列" id="cs"></select></label><button id="boxNext">下一块</button></div>
+<div class="call" id="rect" aria-live="polite"><strong id="rectTitle"></strong><span id="rectDesc"></span></div>
+<p>橙框里的零表示这块矩形放不进去。原表有 41 个单位项，49 种矩形无一能避开零。补上左上角的 2×2 方块后，45 项可以恰好分成三块，允许按重数重叠。</p>
+<div class="rowbtn"><button id="part1">第一块</button><button id="part2">第二块</button><button id="part3">第三块</button></div>
+<div class="panel"><div class="flex"><label for="copies">重复份数 k</label><output id="nkv"></output></div><input id="copies" type="range" min="1" max="5" step="1" value="1">
+<div id="price" class="formula"></div><p id="receipt"></p></div>
+<details><summary>四项已经最少的证据</summary><p>只在左上角 4×4 的核心内按原表赋权，一格为一就给 2，为零就给 −2。其余格都给 1。原表权重 49，任何一种允许的矩形，权重的绝对值都不超过它的格数。</p><p>补入部分与新整体都要能拆分，故 49 ≤ 41 + 2|D|。多份时将权重相乘，最低补入项数是 (49ᵏ−41ᵏ)/2。第 172、173 份给出几何条件与证明。此项只针对指定的中心图积，带号有理组合不受同样的限制。</p></details>
+</section>
+<footer>Minrui Xu　·　数学研究笔记　/　可离线使用<br>本页演示指定的代数模型。几何结论待同行复核，一般有理霍奇猜想未解。OpenAI Codex 辅助研究和实现。</footer>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id),els=s=>[...document.querySelectorAll(s)],fmt=x=>x.toLocaleString("en-US");
+function pane(n){els('[data-pane]').forEach((bt,i)=>{bt.setAttribute("aria-pressed",i===n);$("exp"+i).hidden=i!==n})}
+els('[data-pane]').forEach((bt,i)=>bt.onclick=()=>pane(i));
+function line(){
+ const a=+$("alpha").value,b=+$("beta").value,on=$("pOn").checked,bn=$("qOn").checked,full=on&&bn,gap=Math.abs(a-b)%180,pass=!full||gap===0;
+ const u=a*Math.PI/180,v=b*Math.PI/180,foot=99*Math.cos(v-u);
+ $("av").value=on?a+"°":"P = 0";$("bv").value=bn?b+"°":"Q = 0";
+ $("lineA").setAttribute("transform","rotate("+(-a)+")");$("lineB").setAttribute("transform","rotate("+(-b)+")");
+ $("lineA").style.opacity=on?"1":"0";$("lineB").style.opacity=bn?"1":"0";
+ $("resi").setAttribute("d","M "+[99*Math.cos(v),-99*Math.sin(v)].join(" ")+" L "+[foot*Math.cos(u),-foot*Math.sin(u)].join(" "));
+ $("pt").setAttribute("cx",foot*Math.cos(u));$("pt").setAttribute("cy",-foot*Math.sin(u));
+ for(let e of ["resi","pt"])$(e).style.opacity=full?"1":"0";
+ $("result").classList.toggle("fail",!pass); $("outcome").textContent=pass?"可以合用":"合用时会停住";
+ $("size").textContent=pass?"PQ = 0":"‖PQ‖ ≈ "+Math.abs(Math.sin(u-v)).toFixed(4);
+ $("why").textContent=!full?(!on?"P 是零算子，任何输入都能被消去。":"Q 是零算子，没有需消去的方向。"):pass?"Q 的像在 P 的核中。两种改动联合起来仍能延续。":"试试关闭任意一项，再把它打开。单独可行并不足以保证合用。";
+ let j=+$("order").value;$("nv").value="第 "+j+" 阶";
+ $("hops").innerHTML=Array.from({length:9},(_,n)=>'<div class="'+(pass||n<=j?'sure':n===j+1?'cut':'')+'">'+(pass||n<=j?n:n===j+1?'×':'·')+'</div>').join("");
+ $("stepNote").textContent=pass?"按这组选择可以一直延到第 8 阶。":"到第 "+j+" 阶一切相容。第 "+(j+1)+" 阶首次出现非零乘积，换任意补法都无法继续。";
+}
+for(let e of ["alpha","beta","order","pOn","qOn"])$(e).oninput=line;
+function setB(ang){$("pOn").checked=$("qOn").checked=true;$("beta").value=ang;line()}
+$("align").onclick=()=>setB($("alpha").value);$("turn").onclick=()=>setB((+$("alpha").value+90)%180);
+let chosen=new Set();
+function plots(){
+ const m=+$("dim").value,keep=$("keep").checked;
+ const js=Array.from({length:m+1},(_,i)=>i),first=js.find(i=>!chosen.has(i));
+ $("dimVal").value=m;$("exp1").classList.toggle("offmode",!keep);
+ $("offer").innerHTML=js.map(i=>'<button aria-pressed="'+chosen.has(i)+'" aria-label="维数 '+i+'" data-j="'+i+'" '+(!keep?'disabled':'')+'>'+i+'</button>').join("");
+ els("[data-j]").forEach((b,i)=>{b.disabled=!keep||(chosen.size===1&&chosen.has(i));b.onclick=()=>{if(chosen.has(i)){if(chosen.size>1)chosen.delete(i)}else chosen.add(i);plots();$("offer").children[i].focus()}});
+ $("all").disabled=$("miss").disabled=!keep;
+ $("held").textContent=keep?chosen.size:1;$("need").textContent=keep?m+1:1;
+ let ok=!keep||first===undefined;$("worst").textContent=ok?"0":"1";$("choice").classList.toggle("fail",!ok);
+ $("verdict").textContent=!keep?"一份选择就能覆盖":ok?"全部维数都能覆盖":"维数 "+first+" 的目标没有被覆盖";
+ $("witness").textContent=!keep?"此时只交付一对矩阵，允许忘掉中间子空间。":ok?"在看到目标后选择对应的维数，再连续调整子空间。":"例如让 Q 投到前 "+first+" 维，P 投到余下 "+(m-first)+" 维，所有已选档都相差至少 1。";
+}
+function preset(miss){let m=+$("dim").value; chosen=new Set(Array.from({length:m+1},(_,i)=>i));if(miss)chosen.delete(Math.floor(m/2));plots()}
+$("all").onclick=()=>preset(false);$("miss").onclick=()=>preset(true);$("keep").oninput=plots;$("dim").oninput=()=>preset(true);
+let mode=0;
+const seq=Array.from({length:10},(_,i)=>i),tag=i=>""+Math.floor(i/2)+i%2,bl=(i,l)=>l<5?Math.floor(i/2)===l:i%2===l-5;
+function block(x,y){
+ const i=Math.floor(x/2),j=Math.floor(y/2),a=+(i===0),b=+(j===0),e=x%2,d=y%2;
+ const M=a*(1-d)+(1-e)*b+e*d-a*b;
+ return [M,a*b,M+a*b,x<4&&y<4?(M?2:-2):1]
+}
+for(let id of ["rs","cs"]){
+ let left=id==="rs";
+ $(id).innerHTML=Array.from({length:7},(_,i)=>'<option value="'+i+'">'+(i<5?(left?"x":"y")+"="+i:(left?"e":"d")+"="+(i-5))+'</option>').join("");
+ $(id).oninput=grid
+}
+function grid(){
+ const x=+$("rs").value,y=+$("cs").value;
+ els("[data-mode]").forEach((b,i)=>b.setAttribute("aria-pressed",i===mode));
+ const head='<span></span>'+seq.map(i=>'<span>'+tag(i)+'</span>').join("");
+ let h=head,total=0,hit=0,gaps=0,score=0;
+ for(let r of seq){
+    h+='<span>'+tag(r)+'</span>';
+    for(let c of seq){
+      let v=block(r,c),e=v[mode],z=bl(r,x)&&bl(c,y);total+=e;
+      if(z){hit++;score+=v[3];if(!e)gaps++}
+      h+='<div class="'+(e?e===2?"two":"on":"")+(z?(e?" hi":" gap"):"")+'">'+e+'</div>'
+    }
+ }
+ $("grid").innerHTML=h;$("rect").classList.toggle("fail",gaps>0);
+ $("rectTitle").textContent=["M","D","M+D"][mode]+" 共 "+total+" 项，所选块"+(gaps?"放不下":"放得下");
+ $("rectDesc").textContent="这块矩形有 "+hit+" 格，其中 "+gaps+" 格是零。按原表的固定权重，这一块得 "+score+" 分。";
+ $("grid").setAttribute("aria-label",$("rectTitle").textContent+"。"+$("rectDesc").textContent)
+}
+function choose(m,x,y){mode=m;$("rs").value=x;$("cs").value=y;grid()}
+els("[data-mode]").forEach((b,i)=>b.onclick=()=>{mode=i;grid()});
+$("boxNext").onclick=()=>{let n=(7*(+$("rs").value)+ +$("cs").value+1)%49;choose(mode,Math.floor(n/7),n%7)};
+$("part1").onclick=()=>choose(2,0,5);$("part2").onclick=()=>choose(2,5,0);$("part3").onclick=()=>choose(2,6,6);
+function price(){const k=+$("copies").value,fee=(49**k-41**k)/2;
+ $("nkv").value=k;$("price").textContent="("+fmt(49**k)+" − "+fmt(41**k)+") / 2";
+ $("receipt").textContent="原表共 "+fmt(41**k)+" 项，最少补入 "+fmt(fee)+" 项。计数包含重数。"}
+$("copies").oninput=price;
+line();preset(true);choose(0,0,0);price();
+</script></body></html>
