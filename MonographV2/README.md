@@ -1,6 +1,6 @@
 # Structural Competition in Computation · Lean 4.37.1
 
-This directory accompanies the second edition of *Structural Competition in Computation*. The [first edition](https://doi.org/10.5281/zenodo.25578336) fixes the starting point. For each result, the original hypotheses and the distinction between exact attainment and closure are part of the statement.
+This directory accompanies the [second edition](https://doi.org/10.5281/zenodo.25709230) of *Structural Competition in Computation*. The [book and source archive](Publication/README.md) include a guide to the proofs and the changes since the [first edition](https://doi.org/10.5281/zenodo.25578336). For each result, the original hypotheses and the distinction between exact attainment and closure are part of the statement.
 
 ## Where to begin
 

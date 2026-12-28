@@ -2,7 +2,9 @@
 
 *Multiplicative Complexity, Real Algebraic Geometry, and Adaptive Approximation*
 
-Minrui Xu and Zemao Wang · Second edition · 28 December 2026 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+[Minrui Xu](https://orcid.org/0009-0004-9123-7093) and [Zemao Wang](https://orcid.org/0009-0005-3548-9891) · Second edition · 28 December 2026 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Cite this edition with DOI [10.5281/zenodo.25709230](https://doi.org/10.5281/zenodo.25709230). The [Zenodo record](https://zenodo.org/records/25709230) contains the same PDF and source archive as this directory.
 
 [Read the book (PDF, 310 pages)](Structural-Competition-in-Computation-v2.pdf) · [Download the sources and proof guide](Structural-Competition-in-Computation-v2-source.zip) · [File checksums](SHA256SUMS.txt)
 
