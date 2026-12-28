@@ -17,7 +17,7 @@ def zeroU (w : Point K) := {w with u:=0}
 theorem read_H (i : Integral A (clip w)) :
     let t := reduce A (clip w)
     reads A (Residual.H w.a w.b w.n) (Residual.H t.a t.b t.n) := by
-  have x : reads A (A.subtype 120) (residue A 120) := read_scalar _
+  have x : reads A (A.subtype 120) (residue A 120) := read_scalar (A:=A) 120
   rw [map_ofNat,map_ofNat] at x
   exact ((x.mul (reads.of_le i.ia)).mul (reads.of_le i.ib)).add (reads.of_le i.iN)
 
@@ -53,7 +53,7 @@ theorem lift_high (i : Integral A (clip w))
     rwa [h,map_mul,r,mul_one] at j
   have b : Integral A (zeroU w) := ⟨ix,i.it,i.ic,i.iv,
     by change v 0≤1;rw [map_zero];exact zero_le,i.ia,i.iF,i.iS,i.ib,i.ig,i.ir,i.iN,i.iP,i.iQ,i.iL,i.iZ⟩
-  have ic : v w.c=1 := unit_read (reads.of_le i.ic) (by change red A w.c≠0;rw [c];exact one_ne_zero)
+  have ic : v w.c=1 := unit_read (reads.of_le i.ic) (ne_of_eq_of_ne c one_ne_zero)
   have iu : v w.u≤1 := by
     rcases f with g|f
     · have j : v w.g=1 := unit_read (reads.of_le i.ig) g

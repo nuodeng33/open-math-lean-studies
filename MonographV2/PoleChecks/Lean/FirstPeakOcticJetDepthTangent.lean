@@ -18,7 +18,7 @@ variable {K : Type} [Field K] [CharZero K] {y : K[X]} {w : RowInput K} {a b : K}
 def probe (w : RowInput K) (s r : K) :=
   {w with x:=0,u:=0,t:=0,c:=0,s:=s,r:=r}
 
-theorem at_origin (hy : Centered y 32) (w : RowInput K) (i : ℕ) (hi : 2≤i) :
+theorem at_origin (hy : Centered y 32) (w : RowInput K) (i : ℕ) (hi : 2 ≤ i) :
     firstCoefficient y (probe w 0 0) i+(secS y (probe w 0 0)).coeff i=0 := by
   let h := probe w 0 0
   have s := slots (w:=h) hy rfl rfl
@@ -32,7 +32,7 @@ theorem at_origin (hy : Centered y 32) (w : RowInput K) (i : ℕ) (hi : 2≤i) :
   rw [show h.s=0 from rfl,show h.r=0 from rfl]
   ring
 
-theorem displacement (hy : Centered y 32) (w : RowInput K) (i : ℕ) (hi : 3≤i) :
+theorem displacement (hy : Centered y 32) (w : RowInput K) (i : ℕ) (hi : 3 ≤ i) :
     (pOf y (sectionT y w)).coeff i=
       (pOf y (section0 y w)).coeff i+entry y w*(secV y w).coeff (i-3) := by
   let Z := section0 y w
@@ -50,7 +50,7 @@ theorem displacement (hy : Centered y 32) (w : RowInput K) (i : ℕ) (hi : 3≤i
 def offset (V : K[X]) (i : ℕ) := (V.coeff (i-3)-V.coeff 5*V.coeff i)/3
 
 theorem decompose (hy : Centered y 32) (ha : a=Force.evenHead y w)
-    (hb : b=Force.oddHead y w) (na : a≠0) (nb : b≠0) (i : ℕ) (hi : 3≤i) :
+    (hb : b=Force.oddHead y w) (na : a≠0) (nb : b≠0) (i : ℕ) (hi : 3 ≤ i) :
     let p := fun s r => firstCoefficient y (probe w s r) i
     firstCoefficient y w i=p 0 0+(w.s/a)*(p a 0-p 0 0)+(w.r/b)*(p 0 b-p 0 0)-
       η y w*offset (secV y w) i := by
@@ -101,7 +101,7 @@ theorem split_slope (V L P : K[X]) (s r : K) (i : ℕ) :
       project V i (Wide.slope V L P 1 0 s r)+project V i (Wide.slope V L P 0 1 0 0) := by
   have k : Wide.slope V L P 1 1 s r=
       Wide.slope V L P 1 0 s r+Wide.slope V L P 0 1 0 0 := by
-    simp only [Wide.slope,Wide.B,map_one,map_zero]
+    simp only [Wide.slope,Wide.B,map_one,map_zero,mul_zero,zero_mul]
     ring
   rw [k,project,coeff_add,coeff_add,project,project]
   ring
@@ -124,7 +124,7 @@ theorem lift_cancel (hy : Centered y 32) (w : RowInput K) (a b : K) :
     (y.coeff 29*(secS y h).coeff 6+y.coeff 30*(secS y h).coeff 5))/(a*b)=
     (thirdLine y w a b).eval 0 at t
   simp only [Cubic.eval,zero_mul,add_zero] at s t
-  have f (i : ℕ) (hi : 2≤i) :
+  have f (i : ℕ) (hi : 2 ≤ i) :
       firstCoefficient y h i= -(secS y h).coeff i := eq_neg_of_add_eq_zero_left (at_origin hy w i hi)
   change lift y h a b 4= _ ∧ lift y h a b 6= _
   rw [lift_eq,←s,←t]
