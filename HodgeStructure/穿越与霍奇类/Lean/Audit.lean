@@ -22,6 +22,11 @@ import DoublePlane
 import PlaneLoop
 import PlaneUpper
 import PlaneAnswer
+import SignEnergy
+import FourBlocks
+import OddBudget
+import SignInput
+import MomentTest
 
 #print axioms SignedLoop.detect_not_hidden
 #print axioms SignedLoop.balanced_exact
@@ -300,3 +305,43 @@ import PlaneAnswer
 #print axioms DoublePlane.reset
 #print axioms DoublePlane.at_saddle
 #print axioms DoublePlane.at_merge
+#print axioms SignEnergy.toggle_twice
+#print axioms SignEnergy.toggle_value
+#print axioms SignEnergy.square_one
+#print axioms SignEnergy.orthogonal
+#print axioms SignEnergy.parseval
+#print axioms SignEnergy.support_ball
+#print axioms SignEnergy.energy
+#print axioms SignEnergy.flipCell_twice
+#print axioms SignEnergy.mem_parities
+#print axioms SignEnergy.flip_parity
+#print axioms SignEnergy.flip_bucket
+#print axioms SignEnergy.bucket_size
+#print axioms SignEnergy.row_total
+#print axioms SignEnergy.even_size
+#print axioms SignEnergy.two_count
+#print axioms SignEnergy.weighted_shift
+#print axioms SignEnergy.base_count
+#print axioms SignEnergy.empty_par
+#print axioms SignEnergy.erase_par
+#print axioms SignEnergy.count_charge
+#print axioms SignEnergy.excess_nil
+#print axioms SignEnergy.excessV_nil
+#print axioms SignEnergy.excess_ge
+#print axioms SignEnergy.excessV_ge
+#print axioms SignEnergy.shift_bound
+#print axioms SignEnergy.pair_budget
+#print axioms SignEnergy.some_pair
+#print axioms SignEnergy.mass_bound
+#print axioms SignEnergy.bound_sq
+#print axioms SignEnergy.odd_budget
+#print axioms SignEnergy.degree_two
+#print axioms SignEnergy.permute_slot
+#print axioms SignEnergy.exchange_formula
+#print axioms SignEnergy.separate_injective
+#print axioms SignEnergy.pair_formula
+#print axioms SignEnergy.from_local
+#print axioms CenterCheck.majorant
+#print axioms CenterCheck.six_moments
+#print axioms CenterCheck.excludes_five
+#print axioms CenterCheck.balance

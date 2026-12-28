@@ -123,6 +123,35 @@ forced five 0x3b249b3c6 16 1296
 491 pairs Counter({17: 214, 18: 167, 16: 88, 19: 22}) Counter({1: 395, 3: 91, 5: 5}) Counter({2: 388, 1: 98, 4: 5}) 12 8295526
 PASS
 Exit 0
+$ python -B verify_fifty.py
+sha256 070f9ef61c033bd88dfc3326eebb3be00d09eff2d87fa5ae64697790f0913392
+Formal multisets by number of distinct graph types
+1 12 12 0
+2 594 524 70
+3 7920 7240 680
+4 41580 39485 2095
+5 99792 96202 3590
+6 116424 113614 2810
+7 66528 65428 1100
+8 17820 17540 280
+9 1980 1950 30
+10 66 66 0
+Total, nonzero, zero 352716 342061 10655
+Largest unnormalised absolute value 453600000 [0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0]
+Two graph types 5
+zeros () pairs 26 example (1, 3, [1, 10, 35, 40, -35, -99, -20, 55, 20, -5, -1])
+zeros (1,) pairs 5 example (1, 4, [1, 0, -20, 10, 95, -98, -50, 80, -15, -5, 1])
+zeros (1, 3) pairs 15 example (1, 2, [1, 0, -10, 0, 35, 1, -50, -5, 25, 5, -1])
+zeros (7, 9) pairs 15 example (1, 5, [1, 10, 25, -25, -125, 15, 200, 0, -125, 0, 25])
+zeros (9,) pairs 5 example (1, 6, [1, 5, -15, -80, -50, 98, 95, -10, -20, 0, 1])
+Residue counts forcing zero [(0, 1), (0, 3), (1, 0), (1, 1), (3, 0)] 885
+Additional zeros invisible to these counts 9770
+Visible components: (multisets, ordered words) [(11, 1024), (342050, 60722397700)]
+Zero components of the multiset graph: [(1, 1325), (2, 160), (3, 50), (4, 60), (6, 10), (1275, 1), (7285, 1)]
+Zeros on a shortest path and optimal number with one extra step [((0, 0), 26), ((1, 0), 10), ((2, 0), 10), ((2, 1), 20)]
+Minimal menus 3 number 70 first (1, 3, 5)
+Minimal menus 8 number 150 first (1, 2, 3, 4, 5, 6, 9, 12)
+Exit 0
 $ python -B verify_finite_profiles.py
 sha256 2326984fb148e46fe6f1cb9537b1a162e2eeb13e011a67b5f9e03a71cff6899d
 d=1 zero fibers 1 pole fibers 1 product lengths [0, 2, 4]
@@ -280,6 +309,51 @@ square class 87969 extra prime 67 u 4693016100
 square class 21 extra prime 83 u 2118236616
 ten support checks, projective endpoint orders [(21, 25), (21, 85), (25, 30), (25, 85), (25, 180), (25, 390), (30, 204)]
 PASS
+Exit 0
+$ python -B verify_stages.py
+sha256 5478e4a06668c8659d07ef15a909caacc91fdc8778e1e5ad8f9cc59f55c0c698
+Polynomial gap: [168960, 0, 0, 30720, 0, 0, 491520, 2534400, 8064000, 20213760, 43683840] upper: 225/56
+Unbalanced rows tested: 168
+Extra triple test: False
+3 1 2 2 orthogonality -> 2 0
+4 2 4 2 keep -> 2 2
+5 2 2 2 keep -> 2 2
+6 2 4 4 Rao -> 3 0
+7 2 3 4 Rao -> 3 0
+8 3 4 2 even length -> 4 0
+9 3 4 2 6 vs 3 -> 4 0
+10 4 6 2 keep -> 4 2
+11 4 4 2 keep -> 4 2
+12 4 8 4 keep -> 4 4
+13 4 4 4 keep -> 4 4
+14 4 8 6 Rao -> 5 0
+15 4 5 6 adjacency -> 5 0
+16 5 8 2 even length -> 6 0
+17 5 6 2 keep -> 5 2
+18 6 10 2 keep -> 6 2
+19 5 6 4 keep -> 5 4
+20 6 10 4 keep -> 6 4
+21 5 6 6 sixth moment -> 6 0
+Extra triple test: True
+3 1 2 2 orthogonality -> 2 0
+4 2 4 2 keep -> 2 2
+5 2 2 2 keep -> 2 2
+6 2 4 4 Rao -> 3 0
+7 2 3 4 Rao -> 3 0
+8 3 4 2 even length -> 4 0
+9 3 4 2 6 vs 3 -> 4 0
+10 4 6 2 keep -> 4 2
+11 4 4 2 keep -> 4 2
+12 4 8 4 keep -> 4 4
+13 4 4 4 keep -> 4 4
+14 4 8 6 Rao -> 5 0
+15 4 5 6 adjacency -> 5 0
+16 5 8 2 even length -> 6 0
+17 5 6 2 keep -> 5 2
+18 6 10 2 keep -> 6 2
+19 5 6 4 triple count -> 6 0
+20 6 12 4 keep -> 6 4
+21 6 6 2 keep -> 6 2
 Exit 0
 $ python -B verify_support.py
 sha256 44e5eee5486e9a65b3030ba8d19f7984ed885c76ff827b80fbd801fdb18d64ba

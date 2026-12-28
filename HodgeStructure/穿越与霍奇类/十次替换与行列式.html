@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>十次替换，哪里会暗下来？ · K3 行列式实验</title>
+<style>
+:root{--ink:#142f35;--a:#006b63;--pos:#08766a;--q:#64438c;--f:#993911;--line:#d8dedb;--pale:#e4f3ee;--cream:#faf8f1;--note:#445d61;}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.7 system-ui,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:842px;margin:auto;padding:28px 26px 46px}h1,h2,p{margin:0}header{border-top:3px solid var(--ink);padding-top:13px}
+header span{font-weight:650;font-size:.78rem;letter-spacing:.06em;color:var(--a)}
+h1{font:650 clamp(1.58rem,5vw,2.25rem)/1.34 Georgia,"Songti SC",SimSun,serif;margin:8px 0}
+p{margin:7px 0;color:var(--note)}strong{color:var(--ink)}h2{font-size:1.14rem;line-height:1.45}
+button,select{border:1px solid #becac9;color:var(--ink);background:#fff;line-height:1.28;min-height:44px;border-radius:6px;font:inherit;cursor:pointer;padding:4px 11px}
+button:not(:disabled):hover,select:hover{border-color:var(--a)}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #da8c1c;outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}button[aria-pressed=true],.primary{background:var(--ink);border-color:var(--ink);color:white;font-weight:650}
+.top{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.top select{background:#fffcf5;padding:5px 12px;min-width:10rem}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0 10px}
+.modes button{font-size:.96rem;line-height:1.4}section{background:#fff;padding:21px 23px;border:1px solid var(--line);border-radius:10px;margin-top:15px}
+#explain{font-size:.95rem;margin-bottom:21px}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.stat span,.hint,small{display:block;font-size:.82rem;color:var(--note)}.stat b{display:block;font-size:1.5rem;font-weight:620}
+#strip{display:grid;gap:3px;position:relative;margin:20px 0 6px}
+#strip button{padding:0;line-height:1.45;font-size:.85rem;display:grid;place-items:center;gap:4px;border:1px solid transparent;min-height:58px;font-variant-numeric:tabular-nums}
+#strip button[aria-current=true]{border-color:var(--ink);background:#eef0eb;box-shadow:0 2px 0 var(--ink)}
+#strip i{font-style:normal;width:24px;height:24px;border-radius:50%;color:white;line-height:23px;font-size:1.06rem;font-weight:650}
+i.pos{background:var(--pos)}i.neg{background:var(--q)}#strip i.zero{color:var(--f);border:2px solid var(--f);border-radius:3px;line-height:19px}
+#strip:before{content:"";position:absolute;top:15px;left:3%;right:3%;height:2px;background:var(--line)}
+#strip button{z-index:1} .legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.83rem;color:var(--note);margin:12px 0}
+.legend em{font-style:normal;font-weight:640}
+.slide{display:flex;align-items:center;gap:12px}.slide input{width:100%;min-width:60px;accent-color:var(--a);height:36px;cursor:pointer}
+.slide button{min-width:68px;padding:0 5px;font-size:.92rem}
+.readout{padding:14px 15px;background:var(--pale);border-left:4px solid var(--a);margin-top:14px;border-radius:0 6px 6px 0}
+.readout.off{border-color:var(--f);background:#fff0e5}.readout.flip{border-color:var(--q);background:#f1ecf6}
+.readout b{display:block;font-size:1.12rem;line-height:1.48;overflow-wrap:anywhere}.readout p{font-size:.92rem;margin:4px 0 0}
+#words{display:grid;grid-template-columns:repeat(10,1fr);margin:15px 0 6px;gap:5px}#words span{font:600 1.1rem/2.45 Georgia,serif;background:#f3f5f3;border:1px solid #e4eae5;text-align:center;border-radius:4px}
+#words .new{background:var(--pale);color:#005951}#words .extra{background:#f6e8cc;color:#744910}#words .changed{border-bottom:3px solid var(--ink)}
+table{width:100%;border-collapse:collapse;margin:11px 0;font-size:.94rem}th,td{text-align:right;padding:8px 4px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{font-size:.84rem}tr.chosen{background:var(--pale)} #how{font-size:.94rem}
+details{margin-top:14px}summary{font-weight:630;cursor:pointer;min-height:36px}details p{font-size:.9rem}#custom{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}#custom label{font-size:.79rem;text-align:center;color:var(--note)}
+#custom select{width:100%;display:block;font-size:1rem;color:var(--ink);font-weight:560;padding:1px 2px}#result{font-weight:650;padding:7px 0;line-height:1.6}
+footer{margin:19px 1px;text-align:left;font-size:.81rem;color:var(--note)}
+@media(max-width:610px){main{padding:16px 12px 25px}section{padding:15px 12px}body{font-size:15px}#words{grid-template-columns:repeat(5,1fr)}#strip{gap:1px}#strip i{width:19px;height:19px;font-size:.87rem;line-height:18px}#strip i.zero{line-height:15px}.top{margin-top:14px}#strip button{font-size:.74rem;min-width:0}.modes button{font-size:.85rem;padding:3px}.legend{gap:8px;font-size:.77rem}.stat b{font-size:1.26rem}.readout{padding:11px}.readout b{font-size:1.02rem}.slide{gap:7px}table{font-size:.84rem}th{font-size:.77rem}.top select{min-width:9.4rem;font-size:.88rem}}
+@media(max-width:355px){main{padding:12px 8px}section{padding:13px 8px}#strip i{width:17px;height:17px;line-height:16px}#strip i.zero{line-height:13px}.stat span,.hint{font-size:.75rem}}
+</style>
+<main>
+<header><span>数学实验　·　K3 曲面　/　21 个位置</span>
+<h1>十次替换，哪里会暗下来？</h1>
+<p>同一条曲线配十张自同构的图。每次换一张，看它们合在一起能否检出本原行列式。正负两种读数都有效，<strong>只有零表示失效</strong>。</p></header>
+<section>
+<div class="top" style="margin-top:0"><h2>选择两端的图</h2>
+<select id="to" aria-label="选择终点"><option value="5">全用 Γ₁ → 全用 Γ₅</option><option value="2">全用 Γ₁ → 全用 Γ₂</option></select></div>
+<div class="modes" aria-label="替换规则"><button data-mode="0">直接换</button><button data-mode="1">多走一步</button><button data-mode="2">同时保留</button></div>
+<p id="explain"></p>
+<div class="stat"><div><span>总步数</span><b id="steps"></b></div><div><span>途中失效</span><b id="loss"></b></div><div><span>峰值中心</span><b id="peak"></b></div></div>
+<div id="strip" aria-label="每步的符号，点按可切换"></div>
+<div class="legend"><em style="color:var(--pos)">＋ 正向</em><em style="color:var(--q)">− 反向</em><em style="color:var(--f)">× 失效</em> <span>数字为步数，0 是起点</span></div>
+<div class="slide"><button id="prev">上一步</button><input type="range" id="seek" aria-label="第几步" min="0" value="7"><button id="next">下一步</button></div>
+<div id="words" aria-label="十份图的指数"></div>
+<div class="hint">每格是 σ 的幂次。下划线标出刚换的那一格。</div>
+<div id="now" role="status" aria-live="polite" class="readout"><b id="signal"></b><p id="meaning"></p></div>
+</section>
+<section><h2>同一对端点，三种代价</h2><div id="comp"></div><p id="how"></p>
+<details><summary>为什么所有绕路都躲不开那一步？</summary><p>从全用 Γ₁ 到全用 Γ₅，数一数十个指数里有几个不是 5 的倍数。这个数从 10 走到 0，每次最多减少一，所以一定有一刻恰好剩一个。此时从实圆分域到二次子域的迹是零，整个交替配对必为零。只有这一步是这样被强制的。</p><p>“同时保留”允许一处换为两张图的有效和。此时那里不再只有一个指数。十份中其余各处照常换，两种贡献中总有一个能检出。每张图的中心为 2，和的中心为 4，整份中心从 2¹⁰ 增至 2¹¹。</p></details>
+</section>
+<section><h2>自己挑十份，现场算一次</h2><p>可自由选择 1 到 12。这里不允许两张相加。第一处的分裂线始终不变。</p>
+<div id="custom"></div><div id="result" aria-live="polite"></div>
+<button id="use">载入上面的单图组合</button>
+<details><summary>怎样算出读数？</summary>
+<p>在曲面 U² + X⁵Y + Y⁵Z + Z⁶ = 0 上，Γⱼ 是 50 阶自同构 σ 的 j 次幂的图。读数 I 是 21 个本原整基向量全部代入次序按奇偶取正负号后的和。挑选相反的整基定向只会颠倒正负，不影响亮暗。</p>
+<p>程序用大整数在圆分多项式 Φ₅₀(16) 的模环里计算十阶矩阵的积和式，每种排列恰计一次。结果是整数，绝对值界远小于模数的一半。因此程序可以从余数精确取回它，没有浮点近似或人为设定的零阈值。代数推导见研究记录第 153 至 156 份。</p>
+</details></section>
+<footer>Minrui Xu　·　工作记录　·　OpenAI Codex 辅助<br>这里改变的是指定的代数对应。一次替换是离散操作。结果限于这张有额外除子的特殊 K3 和约定的组合规则，未解决一般霍奇猜想。</footer>
+</main>
+<script>
+"use strict";
+const M=16n**20n-16n**15n+16n**10n-16n**5n+1n;
+function unit(t){let x=1n,y=0n,b=M;t=(t%M+M)%M;while(b){let q=t/b;[x,y]=[y,x-q*y];[t,b]=[b,t-q*b]}if(t!==1n)throw Error('nonunit');return (x%M+M)%M}
+const roots=[1,3,7,9,11,13,17,19,21,23].map(a=>{
+ const z=16n**BigInt(a)%M,w=unit(z),u=unit(z-w);
+ return Array.from({length:13},(_,j)=>(z**BigInt(j)-w**BigInt(j))*u%M)
+});
+const ones=Array.from({length:1024},(_,i)=>Array.from({length:10},(_,j)=>!!(i&(1<<j))).filter(Boolean).length);
+const cache=new Map();
+function exact(word){
+ const k=word.slice().sort().join('/');
+ if(cache.has(k)) return cache.get(k);
+ const lines=word.map(a=>String(a).split('+').map(Number));
+ const vals=lines.map(row=>roots.map(arr=>row.reduce((x,u)=>x+arr[u],0n)));
+ const t=Array(1024).fill(0n); t[0]=1n;
+ for(let i=1;i<1024;i++){
+    let j=ones[i]-1,u=i,v=0n;
+    while(u){const z=u&-u;v+=t[i-z]*vals[j][31-Math.clz32(z)];u-=z}
+    t[i]=v%M;
+ }
+ let r=(5n*t[1023]%M+M)%M;if(2n*r>M)r-=M;cache.set(k,r);return r;
+}
+const $=s=>document.getElementById(s), num=x=>x.toLocaleString('en-US'), items=(n,k)=>Array(n).fill(k);
+function build(t,m){
+ const words=[];
+ function pure(r){return items(r,t).concat(items(10-r,1))}
+ if(m===0){for(let r=0;r<=10;r++)words.push(pure(r))}
+ else{
+   let offset=m===2&&t===5?6:0;
+   let limit=m===1&&t===5?7:9;
+   const middle=m===2?'1+'+t:t===5?3:5;
+   for(let r=0;r<=offset;r++)words.push(pure(r));
+   for(let r=offset;r<=limit;r++)words.push(items(offset,t).concat([middle],items(r-offset,t),items(9-r,1)));
+   for(let r=limit+1;r<=10;r++)words.push(pure(r))
+ }
+ return words.map(w=>({w,I:exact(w),cost:w.some(x=>typeof x==='string')?2048:1024}));
+}
+const names=['直接换','多走一步','同时保留'];
+let mode=0,target=5,states=[],idx=7;
+function setMode(m,focus){
+ mode=m;target=Number($('to').value);const all=names.map((_,j)=>build(target,j));
+ states=all[m];const stats=all.map(a=>[a.length-1,a.filter(x=>!x.I).length,Math.max(...a.map(x=>x.cost))]);
+ const [n,l,p]=stats[m];$('steps').textContent=n;$('loss').textContent=l+' 次';$('peak').textContent=num(p);
+ $('comp').innerHTML='<table><thead><tr><th>规则</th><th>总步数</th><th>失效次数</th><th>峰值中心</th></tr></thead><tbody>'+names.map((w,j)=>'<tr class="'+(j===m?'chosen':'')+'"><th>'+w+'</th>'+stats[j].map(x=>'<td>'+num(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ document.querySelectorAll('[data-mode]').forEach((b,j)=>b.setAttribute('aria-pressed',String(m===j)));
+ $('explain').textContent=m===0?'逐个位置换成最终的图。十步已经最短，先换哪一个都不影响下方的符号。':m===1?(target===5?'先借用一份 Γ₃，换好其余七份之后撤下。它能避开第一次失效。':'暂借一份 Γ₅，其他位置全换好再撤下。原来的两次失效都可以回避。'):'一个位置暂时给出两张图的和。逐项相加得到确切的配对，中心费用会跟着改变。';
+ $('how').textContent=target===5?'十步的所有顺序都暗两次。多走一步能少一次。若要全程都亮，每次只动一个因子，允许所有有效整双槽对应时，峰值中心恰须 2,048。':'同样是直接换时暗两次，这一对端点用一份额外的图绕一下就能全程检出，峰值中心仍是 1,024。';
+ const s=$('strip');s.style.gridTemplateColumns='repeat('+states.length+',minmax(0,1fr))';s.replaceChildren();
+ states.forEach(({I},j)=>{const x=document.createElement('button');x.type='button';x.setAttribute('aria-label','第 '+j+' 步，'+(I?(I>0?'正向':'反向'):'失效'));x.innerHTML='<i class="'+(I?(I>0?'pos':'neg'):'zero')+'">'+(I?(I>0?'+':'−'):'×')+'</i>'+j;x.onclick=()=>show(j);s.appendChild(x)});
+ $('seek').max=n;show(focus ?? idx)
+}
+function show(j){
+ idx=Math.max(0,Math.min(j,states.length-1));$('seek').value=idx;
+ $('prev').disabled=!idx;$('next').disabled=idx===states.length-1;
+ Array.from($('strip').children).forEach((b,k)=>b.setAttribute('aria-current',String(k===idx)));
+ const {w,I,cost}=states[idx],last=idx?states[idx-1].w:w;
+ $('words').innerHTML=w.map((a,k)=>'<span class="'+(a===1?'':a===target?'new':'extra')+(a!==last[k]?' changed':'')+'">'+a+'</span>').join('');
+ $('now').className='readout'+(I?(I>0?'':' flip'):' off');
+ $('signal').textContent='第 '+idx+' 步　'+(I?'检出':'失效')+'　I = '+num(I);
+ const n=w.filter(x=>typeof x==='number'&&x%5).length;
+ const added=w.findIndex(x=>typeof x==='string');
+ let desc='';
+ if(added!==-1){
+   const alt=a=>exact(w.map((x,i)=>i===added?a:x));
+   desc='两份各自贡献 '+num(alt(1))+' 和 '+num(alt(target))+'，要看相加后的值。';
+ }else if(n===1)desc='恰好一份指数不是 5 的倍数。所有单图路线去全五之前都得经过这一层。';
+ else if(!I)desc='这一次可以用其他图绕过去。试试“多走一步”。';
+ else if(n===0)desc='所有指数都能被 5 整除，已进入较小的可检出分量。';
+ else desc='有 '+n+' 份指数不是 5 的倍数。正负号只区分方向。';
+ $('meaning').textContent='本步中心 '+num(cost)+'。'+desc;$('use').disabled=added!==-1;
+}
+function fresh(){
+ const w=Array.from($('custom').querySelectorAll('select'),x=>Number(x.value)),I=exact(w);
+ $('result').textContent=(I?'检出':'失效')+'　I = '+num(I)+'　中心 1,024';$('result').style.color=I?'var(--a)':'var(--f)'
+}
+for(let i=0;i<10;i++){
+ const label=document.createElement('label');label.textContent='位置 '+(i+1);
+ const select=document.createElement('select');
+ for(let k=1;k<=12;k++)select.add(new Option('Γ'+k,k));
+ select.addEventListener('change',fresh);label.appendChild(select);$('custom').appendChild(label)
+}
+$('use').onclick=()=>{Array.from($('custom').querySelectorAll('select')).forEach((e,j)=>e.value=states[idx].w[j]);fresh()};
+$('seek').oninput=()=>show(Number($('seek').value));$('prev').onclick=()=>show(idx-1);$('next').onclick=()=>show(idx+1);
+$('to').onchange=()=>setMode(mode,$('to').value==='5'?7:1);
+document.querySelectorAll('[data-mode]').forEach((b,j)=>b.onclick=()=>setMode(j));
+setMode(0,7);fresh();
+</script></html>

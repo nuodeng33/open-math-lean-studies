@@ -1,6 +1,6 @@
 name = "nodal_response"
 version = "0.1.0"
-defaultTargets = ["SignedLoop","WindingCost","SamplesGraph","PeriodTest","ProjectionCount","CentralBlocks","SexticPencil","PencilTransport","PicardLifts","BlockPenalty","Fusion","MenuBounds","Passage","ExactCube","Cubical","Relaxed","ParitySupport","RootPassage","BudgetTable","ConeTest","DoublePlane","PlaneLoop","PlaneUpper","PlaneAnswer","Audit"]
+defaultTargets = ["SignedLoop","WindingCost","SamplesGraph","PeriodTest","ProjectionCount","CentralBlocks","SexticPencil","PencilTransport","PicardLifts","BlockPenalty","Fusion","MenuBounds","Passage","ExactCube","Cubical","Relaxed","ParitySupport","RootPassage","BudgetTable","ConeTest","DoublePlane","PlaneLoop","PlaneUpper","PlaneAnswer","SignEnergy","FourBlocks","OddBudget","SignInput","MomentTest","Audit"]
 
 [leanOptions]
 autoImplicit = false
@@ -81,6 +81,21 @@ name = "PlaneUpper"
 
 [[lean_lib]]
 name = "PlaneAnswer"
+
+[[lean_lib]]
+name = "SignEnergy"
+
+[[lean_lib]]
+name = "FourBlocks"
+
+[[lean_lib]]
+name = "OddBudget"
+
+[[lean_lib]]
+name = "SignInput"
+
+[[lean_lib]]
+name = "MomentTest"
 
 [[lean_lib]]
 name = "Audit"

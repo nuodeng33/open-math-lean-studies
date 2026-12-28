@@ -48,7 +48,17 @@ PlaneUpper a9d3802d9ad325f428ee07097d37662e421b94562dc40dcd333469d6457a7d43
 $ lean -j1 --trust=0 -DwarningAsError=true -o PlaneUpper.olean PlaneUpper.lean
 PlaneAnswer 4dbec60bc79477124314516cfde8bf78cddbd8212512b9ee6b2d682d558a192b
 $ lean -j1 --trust=0 -DwarningAsError=true -o PlaneAnswer.olean PlaneAnswer.lean
-Audit 07e46e24482d733b9d2fa4d3dfa4cf9a2eb7d9bef5b84beb6dd676c407d1b7a3
+SignEnergy c815d907b4d165417d34e52d2ffff3479658cd3da1e5db18617db123f744bdb7
+$ lean -j1 --trust=0 -DwarningAsError=true -o SignEnergy.olean SignEnergy.lean
+FourBlocks e6b2a0a16b5fb3fa8b0acb0ce951dfa9fee806075378106f8ac1ff81ce38ede5
+$ lean -j1 --trust=0 -DwarningAsError=true -o FourBlocks.olean FourBlocks.lean
+OddBudget 19ba155a78e1f5d96a1d0a28fd42ebda36d1c1c2f5acff34c310e0ff24c320a1
+$ lean -j1 --trust=0 -DwarningAsError=true -o OddBudget.olean OddBudget.lean
+SignInput 28b0d36b5ef1fda0e4d267f433ba552ee013010c24b7827209b3e730a9ba376a
+$ lean -j1 --trust=0 -DwarningAsError=true -o SignInput.olean SignInput.lean
+MomentTest 5fa69e8e8f3802f05276e22379a4a6e4605a506b066cc3c745e8c5d9ae626d28
+$ lean -j1 --trust=0 -DwarningAsError=true -o MomentTest.olean MomentTest.lean
+Audit 12ad866a5b476eb6e07ef809826f100b03d981f14e444f39154458235d190b53
 $ lean -j1 --trust=0 -DwarningAsError=true -o Audit.olean Audit.lean
 'SignedLoop.detect_not_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SignedLoop.balanced_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -327,7 +337,47 @@ $ lean -j1 --trust=0 -DwarningAsError=true -o Audit.olean Audit.lean
 'DoublePlane.reset' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DoublePlane.at_saddle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DoublePlane.at_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
-Axiom audit PASS: 277 declarations
+'SignEnergy.toggle_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.toggle_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.square_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.support_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.flipCell_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.mem_parities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.flip_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.flip_bucket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.bucket_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.row_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.even_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.two_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.weighted_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.base_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.empty_par' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.erase_par' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.count_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.excess_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.excessV_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.excess_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.excessV_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.pair_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.some_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.bound_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.odd_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.degree_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.permute_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.exchange_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.separate_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.pair_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.from_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenterCheck.majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenterCheck.six_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenterCheck.excludes_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenterCheck.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 317 declarations
 $ leanchecker --verbose SignedLoop
 replaying SignedLoop
 $ leanchecker --verbose WindingCost
@@ -376,6 +426,16 @@ $ leanchecker --verbose PlaneUpper
 replaying PlaneUpper
 $ leanchecker --verbose PlaneAnswer
 replaying PlaneAnswer
+$ leanchecker --verbose SignEnergy
+replaying SignEnergy
+$ leanchecker --verbose FourBlocks
+replaying FourBlocks
+$ leanchecker --verbose OddBudget
+replaying OddBudget
+$ leanchecker --verbose SignInput
+replaying SignInput
+$ leanchecker --verbose MomentTest
+replaying MomentTest
 $ leanchecker --verbose --fresh Audit
 replaying Audit with --fresh
 Kernel replay PASS
