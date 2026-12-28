@@ -137,9 +137,10 @@ theorem lin_eleven (s r : K) :
       C (-(P.coeff 8-V.coeff 5*P.coeff 11)-r*P.coeff 11)*T := by
     simp only [Wide.lin,Wide.E,Wide.B,Wide.J,one_mul,map_one]
     ring
-  change (Wide.lin T V W P 1 s r).coeff 11=_
+  change (Wide.lin T V W P 1 s r).coeff 11=h0 y w-s*W.coeff 2*entry y w
   rw [lin]
-  norm_num [coeff_add,coeff_C_mul,coeff_X_pow_mul',Six.coeff_window hw.degree.le pl 11
+  simp only [coeff_add,coeff_C_mul,coeff_X_pow_mul']
+  norm_num [Six.coeff_window hw.degree.le pl 11
     (by decide),Six.divWindow,t11,t10,f,p7,p9,p10,p11,hw.top,ww]
   ring
 
@@ -154,7 +155,7 @@ theorem first_base (z : K) :
   have zero : V.coeff 11=0 := coeff_eq_zero_above g.oct.degree.le (by decide)
   have val (h : K) : (Wide.quad T V W L P 1 (h*w.s) (h*w.r)).coeff 11=
       2*(h*w.s)*(h*w.r) := by
-    let d := input y T (stub w 0 0 (h*w.s) (h*w.r)) (entry y w)
+    let d := Source.input y T (stub w 0 0 (h*w.s) (h*w.r)) (entry y w)
     have eq : Tenth.Rescaled.level d 0 11=2*(h*w.s)*(h*w.r) :=
       Tenth.Rescaled.eleven d g.oct g.fourth g.ok.cent g.low rfl
     change project V 11 (Wide.lower T V W L P O 0 1 (h*w.s) (h*w.r))=_ at eq

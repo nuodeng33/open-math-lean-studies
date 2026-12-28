@@ -81,6 +81,7 @@ theorem projected_change (hy : Centered y 32) (w : RowInput K) (i : ℕ)
     have e : E.natDegree≤3 := monomial_bound _ _
     have u := hu.degree.le
     compute_degree!
+    exact Nat.add_le_add e u
   have dr : r %ₘ D=r := (modByMonic_eq_self_iff hd.monic).mpr
     (degree_lt_of_bound b hd.monic hd.degree (by decide))
   have de : (E*C w.x*U) %ₘ D=E*C w.x*U := (modByMonic_eq_self_iff hd.monic).mpr

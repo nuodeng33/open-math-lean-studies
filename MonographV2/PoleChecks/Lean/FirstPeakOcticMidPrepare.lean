@@ -131,7 +131,7 @@ theorem ratios (ht : 1<A.valuation w.t) (m : Middle A w) :
   have cn := v.pos_iff.mp (tp.trans e)
   have t : v w.c<v w.t^2 := by
     have z : v ((w.t⁻¹)^2*w.c)<1 := m.2
-    rw [←inv_pow,←div_eq_inv_mul,map_div₀,div_lt_one₀ (v.pos_iff.mpr (pow_ne_zero _ tn)),map_pow] at z
+    rw [inv_pow,←div_eq_inv_mul,map_div₀,div_lt_one₀ (v.pos_iff.mpr (pow_ne_zero _ tn)),map_pow] at z
     exact z
   let π := w.t/w.c
   let δ := w.c/w.t^2
@@ -216,7 +216,7 @@ theorem prepare (hc : CenteredAtZero A.valuation) (hs : supports A.valuation q �
     exact m.small i
   have a0 : v (x 1)<1 := v.map_sub_lt e.a (small 30)
   have b0 : v (x 2)<1 := v.map_sub_lt e.b (small 29)
-  have z : w.c/w.t^2=(w.t⁻¹)^2*w.c := by rw [←inv_pow,div_eq_inv_mul]
+  have z : w.c/w.t^2=(w.t⁻¹)^2*w.c := by rw [inv_pow,div_eq_inv_mul]
   have U1 : U<1 := by
     apply max_lt a0
     apply max_lt (Six.small_times v t.small e.f.le)
