@@ -128,6 +128,24 @@ nonedges 285 signed quotient edges 150 odd cycle True
 rational shifts: sample lattice membership tests passed
 PASS
 Exit 0
+$ python -B verify_picard_lifts.py
+sha256 a07e4ab4a087a45707ea39f938100f930b268c056081e31bafabf8b587daaf86
+p=  7  h=4  j= 50  A= 866
+p= 11  h=2  j= 20  A=  44
+p= 13  h=2  j= 13  A=  61
+p= 17  h=2  j= 33  A= 105
+p= 19  h=2  j= 10  A= 130
+p= 23  h=1  j=  2  A=   8
+p= 29  h=2  j= 15  A= 303
+p= 41  h=2  j=  5  A= 605
+p= 43  h=2  j= 18  A= 666
+p= 47  h=2  j=  3  A= 795
+p= 71  h=2  j=215  A=1823
+p= 79  h=2  j= 15  A=2247
+p=107  h=2  j= 18  A=4122
+finite prime cases: 31 maximum exponent residue 24
+PASS
+Exit 0
 $ python -B verify_sextic_data.py
 sha256 24708dfad50ad1c4353ebaccf9cd4e75517f0321c9ef73e0d65a69bca964d184
 place 23 symbols [-1, 1, 1, -1] permutation -1 determinant -1 line 1

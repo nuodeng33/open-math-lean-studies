@@ -16,7 +16,11 @@ SexticPencil 5e7e04a74df06aeb5b9146b0328fb008414a7432678b2e173bc1fa24049d0a2d
 $ lean -j1 --trust=0 -DwarningAsError=true -o SexticPencil.olean SexticPencil.lean
 PencilTransport 146ebf098423492223b4c45e798dd86404a6957a49c342c8527f739b55f033ae
 $ lean -j1 --trust=0 -DwarningAsError=true -o PencilTransport.olean PencilTransport.lean
-Audit 3c696cadcf1dc3aa3911e5467859344395c5b659a96a88cd6bf61e53307ea029
+PicardLifts 963b8263396385aa8d2a88385016b5d3296948c4de3d4611072a6da822bfe4da
+$ lean -j1 --trust=0 -DwarningAsError=true -o PicardLifts.olean PicardLifts.lean
+BlockPenalty 1f6b59548671f783fbf839e5e818b44f0bfb9ac3602f0d33eea7323f9be438b4
+$ lean -j1 --trust=0 -DwarningAsError=true -o BlockPenalty.olean BlockPenalty.lean
+Audit b4ac41830342a44126ba127ffb03b54730f7776f05b6abfbc4c300476e21ed0e
 $ lean -j1 --trust=0 -DwarningAsError=true -o Audit.olean Audit.lean
 'SignedLoop.detect_not_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SignedLoop.balanced_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -85,7 +89,17 @@ $ lean -j1 --trust=0 -DwarningAsError=true -o Audit.olean Audit.lean
 'PencilTransport.neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PencilTransport.killed_by_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PencilTransport.lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
-Axiom audit PASS: 67 declarations
+'PicardLifts.residual' depends on axioms: [propext, Quot.sound]
+'PicardLifts.mod_nine' depends on axioms: [propext, Quot.sound]
+'PicardLifts.fifth' depends on axioms: [propext, Quot.sound]
+'PicardLifts.vanishing' depends on axioms: [propext]
+'PicardLifts.order_nine' depends on axioms: [propext, Quot.sound]
+'PicardLifts.no_lift' depends on axioms: [propext, Quot.sound]
+'PicardLifts.layers' depends on axioms: [propext]
+'PicardLifts.prime_twenty_three' depends on axioms: [propext]
+'BlockPenalty.column_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockPenalty.capacity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 77 declarations
 $ leanchecker --verbose SignedLoop
 replaying SignedLoop
 $ leanchecker --verbose WindingCost
@@ -102,6 +116,10 @@ $ leanchecker --verbose SexticPencil
 replaying SexticPencil
 $ leanchecker --verbose PencilTransport
 replaying PencilTransport
+$ leanchecker --verbose PicardLifts
+replaying PicardLifts
+$ leanchecker --verbose BlockPenalty
+replaying BlockPenalty
 $ leanchecker --verbose --fresh Audit
 replaying Audit with --fresh
 Kernel replay PASS

@@ -6,6 +6,8 @@ import ProjectionCount
 import CentralBlocks
 import SexticPencil
 import PencilTransport
+import PicardLifts
+import BlockPenalty
 
 #print axioms SignedLoop.detect_not_hidden
 #print axioms SignedLoop.balanced_exact
@@ -74,3 +76,13 @@ import PencilTransport
 #print axioms PencilTransport.neighbors
 #print axioms PencilTransport.killed_by_two
 #print axioms PencilTransport.lifts
+#print axioms PicardLifts.residual
+#print axioms PicardLifts.mod_nine
+#print axioms PicardLifts.fifth
+#print axioms PicardLifts.vanishing
+#print axioms PicardLifts.order_nine
+#print axioms PicardLifts.no_lift
+#print axioms PicardLifts.layers
+#print axioms PicardLifts.prime_twenty_three
+#print axioms BlockPenalty.column_bound
+#print axioms BlockPenalty.capacity_bound
