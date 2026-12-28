@@ -1,0 +1,201 @@
+{
+  "endpoints": [
+    {
+      "goals": [
+        "MultiplicationBudget.BReflection.Balanced.both_points_excluded"
+      ],
+      "imports": [
+        "FirstPoleTiedCertificate",
+        "SecondActualNoLeading"
+      ],
+      "name": "BothPointsExcluded",
+      "sha": "c42407205bee6a53fe96f2d4de1f0a5c8330597c108ef7e78b8cd5768e057fc3"
+    },
+    {
+      "goals": [
+        "MultiplicationBudget.DropUnion.filling_forces_odd_mass"
+      ],
+      "imports": [
+        "OrderedMassFormula",
+        "OrderedPlaneSection"
+      ],
+      "name": "OrderedFillingMass",
+      "sha": "753d6dc4aefbe993972b97ec1eb7a470f34d757372b12f8b1ee6aae48bdbc41d"
+    },
+    {
+      "goals": [
+        "MultiplicationBudget.BReflection.Semilinear.second_mass_even",
+        "MultiplicationBudget.BReflection.Semilinear.d0_even"
+      ],
+      "imports": [
+        "SecondActualBoundaryCertified",
+        "SecondPoleLinkPeakDirection193",
+        "SecondPoleLinkPeakDirectionParity"
+      ],
+      "name": "SecondActualEven",
+      "sha": "33972d9caab56ee298f45e4442d88804873a04d4061ebb063ac9ba593f455eaa"
+    },
+    {
+      "goals": [
+        "MultiplicationBudget.DropUnion.filling_forces_first"
+      ],
+      "imports": [
+        "OrderedFillingMass",
+        "SecondActualEven"
+      ],
+      "name": "FillingForcesFirst",
+      "sha": "dedb5015812352634fa8d45c1089130c104fccb3a8e48d2c1e7216ee89b7449a"
+    },
+    {
+      "goals": [
+        "MultiplicationBudget.BReflection.Semilinear.first_mass_even"
+      ],
+      "imports": [
+        "FirstPeakPoleParity",
+        "BothPointsExcluded"
+      ],
+      "name": "FirstPeakActualEven",
+      "sha": "1d67a9d0237e7222a597ecc7f3b7a148ed38852252cff4d51b91dcb774f6639c"
+    },
+    {
+      "goals": [
+        "MultiplicationBudget.BReflection.Semilinear.ordered_chart_parity",
+        "MultiplicationBudget.BReflection.Semilinear.ordered_B_degree_even",
+        "MultiplicationBudget.BReflection.Semilinear.ordered_B_real_even"
+      ],
+      "imports": [
+        "FirstPeakActualEven",
+        "SecondActualEven",
+        "OrderedParityInput"
+      ],
+      "name": "OrderedDegreeEven",
+      "sha": "de7de659022e9a7e49b791c9974ab5e0e1a78c655eb135ba14655edab27cb991"
+    },
+    {
+      "goals": [
+        "MultiplicationBudget.DropUnion.common_even_counts_of_degree",
+        "MultiplicationBudget.DropUnion.no_common_odd_counts_of_degree",
+        "MultiplicationBudget.DropUnion.framed_injective_of_degree",
+        "MultiplicationBudget.DropUnion.no_standard_extension_of_degree"
+      ],
+      "imports": [
+        "Ch4.Filling",
+        "Ch4.LiteralSphere",
+        "Ch4.GenericB"
+      ],
+      "name": "EvenConsequences",
+      "sha": "7312c785354e95b4392731333664bbf1e075c19010237e3f7c085b07939cb982"
+    },
+    {
+      "goals": [
+        "MultiplicationBudget.DropUnion.common_even_counts",
+        "MultiplicationBudget.DropUnion.no_generic_odd_counts",
+        "MultiplicationBudget.DropUnion.actual_frame_injection",
+        "MultiplicationBudget.DropUnion.actual_no_extension",
+        "MultiplicationBudget.DropUnion.no_actual_fillings",
+        "MultiplicationBudget.DropUnion.generic_B_plane_count_even",
+        "MultiplicationBudget.DropUnion.actual_relative_section",
+        "MultiplicationBudget.DropUnion.actual_compatible_rotation"
+      ],
+      "imports": [
+        "OrderedDegreeEven",
+        "OrderedPlaneSection",
+        "EvenConsequences"
+      ],
+      "name": "ClosedBConsequences",
+      "sha": "4105f212a36ab76f6613b449ff21f2d332ad029be8fa3d1c06545dba689856be"
+    },
+    {
+      "goals": [
+        "MultiplicationBudget.DropUnion.Twisted481.Euler.actual_index_and_pullback",
+        "MultiplicationBudget.DropUnion.Twisted481.Euler.actual_pullback"
+      ],
+      "imports": [
+        "OrderedDegreeEven",
+        "EulerIndex481"
+      ],
+      "name": "ClosedEulerConsequences",
+      "sha": "3f1376076425adc9e4523f1d6db44b76d788cecd4c61378abcd498da5785652e"
+    }
+  ],
+  "inspect": [
+    {
+      "goals": [
+        "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.true273",
+        "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.sys273_reflection_tenth_complete_te1000w_d_unit_ideal",
+        "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.true276",
+        "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.sys276_reflection_tenth_complete_te1000w_s_unit_ideal",
+        "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.true277",
+        "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.sys277_reflection_tenth_complete_te1000w_t_unit_ideal",
+        "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.true278",
+        "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.sys278_reflection_tenth_complete_te1000w_u_unit_ideal",
+        "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.true279",
+        "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Pending.sys279_reflection_tenth_complete_te1000w_x_unit_ideal"
+      ],
+      "name": "SecondActualBoundaryOriginal"
+    },
+    {
+      "goals": [
+        "MultiplicationBudget.BReflection.Balanced.no_leading_actual"
+      ],
+      "name": "SecondActualNoLeading"
+    },
+    {
+      "goals": [
+        "MultiplicationBudget.BReflection.Balanced.main_actual",
+        "MultiplicationBudget.BReflection.Balanced.no_tied"
+      ],
+      "name": "FirstPoleTiedCertificate"
+    },
+    {
+      "goals": [
+        "MultiplicationBudget.DropUnion.generic_B_even_of_degree",
+        "MultiplicationBudget.DropUnion.empty_zeros_of_degree",
+        "MultiplicationBudget.DropUnion.nonvanishing_section_of_degree"
+      ],
+      "name": "OrderedPlaneSection"
+    },
+    {
+      "goals": [
+        "MultiplicationBudget.BReflection.Semilinear.I₂_even_of_direction_certificates"
+      ],
+      "name": "SecondPoleLinkPeakDirectionParity"
+    },
+    {
+      "goals": [
+        "MultiplicationBudget.BReflection.GeometricMass.Peak.high_alternatives",
+        "MultiplicationBudget.BReflection.GeometricMass.Peak.odd_pole31",
+        "MultiplicationBudget.BReflection.GeometricMass.Peak.first_even"
+      ],
+      "name": "FirstPeakPoleParity"
+    },
+    {
+      "goals": [
+        "MultiplicationBudget.BReflection.Semilinear.parity_of_chart_inputs"
+      ],
+      "name": "OrderedParityInput"
+    },
+    {
+      "goals": [
+        "MultiplicationBudget.BReflection.Semilinear.SecondPole.Directional.Chart31.axis193"
+      ],
+      "name": "SecondPoleLinkPeakDirection193"
+    }
+  ],
+  "modules": 5946,
+  "roots": {
+    "direction": {
+      "SecondActualBoundaryOriginal": "217119d218d32594e33928e24469229c12a95cb97ab2d14e1ee32e9f1994f735",
+      "SecondActualNoLeading": "97ed63f75948f6ffefda79109172a2b058590a6a8d6408b9246f5db8e1a52c32"
+    },
+    "euler": {
+      "EulerIndex481": "0746b9afd11c80b673d86aef48fa835425d4e710df9dd503d3a830dc74bbd804"
+    },
+    "plane": {
+      "OrderedPlaneSection": "a583a8956b5679430866c1e9531b70738da638d8b648e0daa843e38d8cbbea58"
+    },
+    "poles": {
+      "OrderedParityInput": "4dafa8d4f5dc5c6f79aa01d4747df06e4def4c2d8783d7c0efdd45c69e6aae23"
+    }
+  }
+}
