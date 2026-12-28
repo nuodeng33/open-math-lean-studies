@@ -892,6 +892,54 @@ The [rank cross inequality](Lean/LogRank/RankDrop.lean) puts the full row strip 
 
 The familiar one-color monochromatic version is a Lovász–Saks bound, see [Buhrman and de Wolf, Theorem 5 and Appendix B](https://arxiv.org/abs/cs/9910010). [Panels.claim_iff_either](Lean/LogRank/EitherMenu.lean) permits choosing the cheaper color separately on each table. A zero-error fixed menu of $2^h$ legal rectangles for that color gives depth at most $B=(h+2)H(r)+2$, hence a possibly different fixed menu of size $2^B$ for the other color. In [MenuObservation](Lean/LogRank/MenuStable.lean), a single observed menu with error $e$ and $e+2\delta<1$ suffices. If $D(f)>B$, **each** color has observed width at least $1-2\delta$ and gap at least $1-4\delta$ from the adaptive optimum. On nonempty domains a zero-error menu of either color also suffices for the earlier all-priors approximation budget at $B$. The menu arguments call the Chapter 7 cover theorem. The mixed-rank rectangle recursion is independent of it.
 
+## Orthogonal paths and binary prediction
+
+At step $i$ replace letter $y_i$ of an input word by letter $x_i$ of an output word. The context is the strict prefix $x_{<i}$ and strict suffix $y_{>i}$. Use an arbitrary real orthogonal matrix at each step and context. [Paths.isometry](Lean/LogRank/CausalIsometry.lean) proves orthonormality of the columns of the resulting matrix, whose entries are the products of the local entries along each path. This holds for any finite common alphabet.
+
+For binary labels $x,y$ let $\chi(x,y)=(-1)^{\sum_i x_i y_i}$. Let $\mu$ be **any** joint law on pairs of binary words of equal length and write $P,Q$ for its marginals. Map the two words into row and column inputs of a Boolean table $f$. Assume $1-2f=\chi$ on the product of the two marginal supports under these maps. With natural logarithms and $r=\operatorname{rank} f$ for the original bit table, [Paths.transfer](Lean/LogRank/PredictionTransfer.lean) proves
+$$
+ H(X\mid Y)+H(Y\mid X)-
+ \sum_i H(X_i\oplus Y_i\mid X_{<i},Y_{>i})\le \ln(r+1).
+$$
+Here $H$ with a conditioning bar denotes Shannon entropy in nats. The code writes the left side as an expected log score minus the loss of the actual [conditional predictor](Lean/LogRank/PathConditioning.lean). The labels need not be injective. The product-of-supports assumption is stronger than agreement on just the positive cells of the joint law.
+
+At a context of equal-bit probability $p$, the [local matrix](Lean/LogRank/PredictorCoin.lean) is
+$$
+ \begin{pmatrix}\sqrt p & \sqrt{1-p}\\ \sqrt{1-p} & -\sqrt p\end{pmatrix}.
+$$
+Its signs align the whole path with the target character. [IsometricProbe](Lean/LogRank/IsometricProbe.lean) applies the trace inequality after weighting by the two square roots of the marginal masses. [PathEntropy](Lean/LogRank/PathEntropy.lean) uses the log-sum inequality on the actual support. [BinaryTransfer](Lean/LogRank/BinaryTransfer.lean) masks zero-marginal inputs without charging rank for any missing labels.
+
+## A uniform function controlling correlated changes of priors
+
+The next result applies to any finite real matrix $F$ with $|F_{xy}|\le1$. Set $r=\operatorname{rank} F$ and $D=H(r)$, the binary height. [Saddle.controls](Lean/LogRank/EqualBarycenters.lean) produces a **single** function $U$ with $0\le U\le16D^2$ on pairs of probability laws. For any finite joint list $(p_i,q_i)$ with weights $w_i\ge0$ summing to one, let $p=\sum_i w_i p_i$ and $q=\sum_i w_i q_i$. Then
+$$
+ \left|\sum_i w_i p_i^\top F q_i-p^\top Fq\right|
+ \le\sum_i w_i U(p_i,q)-\sum_i w_i U(p,q_i).
+$$
+The absolute value is taken **after** summing. Taking one update constant gives convexity in the first argument and concavity in the second. Moreover $U(p,q)$ depends only on $p^\top F$ and $Fq$. Priors inducing the same two vectors of expected answers are interchangeable.
+
+In the [finite flow bound](Lean/LogRank/BarycenterFlow.lean), each such list is a move. Its starting states are $(p_i,q)$ and its ending states are $(p,q_i)$ with their respective weights. Assign any nonnegative total weight to each move and route all states to a finite list of representatives having the two required vectors. If $b_z$ is the outgoing weight **from** representative $z$ minus the weight arriving there, the weighted sum of the absolute changes on the left is at most
+$$
+ 16D^2\sum_z\max(b_z,0).
+$$
+The statement does not require a common time order, irreducibility or acyclicity. Matching just the scalar mean $p^\top Fq$ is insufficient for the stated rule.
+
+### Proof ingredients
+
+* A [coordinate representation](Lean/LogRank/BarycentricFactor.lean) of width exactly $r$ uses a maximum-determinant row basis. Both factors have all coordinates in $[-1,1]$. On this representation the two vectors of expected answers determine both coordinate means. The [proof of injectivity](Lean/LogRank/EqualBarycenters.lean) uses full column rank of each factor.
+* In the coordinates of [Saddle.shift_bound](Lean/LogRank/SaddleShift.lean), fix an allowable set $L$ of dual vectors. For row mean $a$ take any polynomial curve $g$ with $g(0)=a$ whose pairing with every member of $L$ stays in $[-1,1]$ for $0\le t\le1/2$. The energy $E(g)$ is the sum of the squares of **all** coefficients of all coordinates. At a column mean $v\in L$ with $|v_j|\le1$, take the [supremum](Lean/LogRank/CurvePotential.lean) of
+$$
+ \sigma\langle g_1,v\rangle-2D^2 2^{-D} E(g),\qquad \sigma\in\{-1,1\},
+$$
+where $g_j$ denotes a coefficient, not an evaluation. There is no degree cap. Each coefficient of $\langle g,v\rangle$ has absolute value at most $(E(g)+r)/2$. After [truncation](Lean/LogRank/TruncatedFit.lean) at $D$, the [endpoint derivative estimate](Lean/LogRank/SlopeBound.lean) gives an upper bound $6D^2$ for the penalized expression. The constant curve gives at least $-2D^2$.
+* Select near-optimal curves $g_i$ for the incoming states and let $\bar g$ be their weighted mean. At outgoing index $i$ use
+$$
+ h_i(t)=\bar g(t)+t(g_i(t)-\bar g(t)).
+$$
+These curves are admissible by convexity. [Saddle.conserve](Lean/LogRank/TransportEnergy.lean) proves exact equality of the **averaged** energies, since every mean-zero component shifts one degree to the right. The [first coefficient](Lean/LogRank/CurveProfit.lean) earns the signed change in the inequality. Choosing the same mean curve at every output instead guarantees no loss for either sign. Taking both suprema off $12D^2$ gives $U$ and the absolute value. This proof requires no optimizer and uses no entropy inequality about labels.
+
+This is a necessary estimate on all controlled moves. There is no proof here that a hard Boolean table must supply a family exceeding the bound. In particular a general communication protocol need not match states in the required direction.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.

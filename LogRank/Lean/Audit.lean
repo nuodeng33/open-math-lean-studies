@@ -1901,7 +1901,86 @@ private def expected : List (Name × List Name) := [
   (``LogRank.Panels.one_observation, [
     ``LogRank.Panels.one_cover,
     ``LogRank.MenuObservation.decode,
-    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Paths.Iso.scaled, [
+    ``LogRank.Paths.Iso.probe,
+    ``LogRank.Paths.Iso.preserve,
+    ``LogRank.Correlation.trace_bound]),
+  (``LogRank.Paths.isometry, [
+    ``LogRank.Paths.Causal.after_step,
+    ``LogRank.Paths.Causal.first,
+    ``LogRank.Paths.words_sum]),
+  (``LogRank.Paths.path_rate, [
+    ``LogRank.Paths.isometry,
+    ``LogRank.Paths.Iso.log_bound,
+    ``LogRank.Paths.Iso.scaled,
+    ``LogRank.Paths.jensen2]),
+  (``LogRank.Paths.compare, [
+    ``LogRank.Paths.path_rate,
+    ``LogRank.Paths.coin_iso,
+    ``LogRank.Paths.mask_rank,
+    ``LogRank.Paths.same_sign,
+    ``LogRank.Paths.Valid.causal]),
+  (``LogRank.Paths.transfer, [
+    ``LogRank.Paths.compare,
+    ``LogRank.Paths.realized,
+    ``LogRank.Paths.valid_prediction,
+    ``LogRank.Paths.marginal,
+    ``LogRank.Paths.signed_rank,
+    ``LogRank.Paths.Iso.scaled,
+    ``LogRank.Correlation.trace_bound]),
+  (``LogRank.Saddle.bounded_slope, [
+    ``LogRank.Saddle.initial_degree,
+    ``LogRank.Saddle.initial_bound,
+    ``LogRank.Saddle.remainder,
+    ``LogRank.Saddle.end_upper,
+    ``LogRank.Saddle.arg_derivative,
+    ``Polynomial.Chebyshev.eval_iterate_derivative_le_of_forall_abs_le_one]),
+  (``LogRank.Saddle.interval, [
+    ``LogRank.Saddle.max_value,
+    ``LogRank.Saddle.probe_bound,
+    ``LogRank.Saddle.bounded_slope,
+    ``LogRank.Saddle.charge_rank,
+    ``LogRank.Saddle.flat_energy]),
+  (``LogRank.Saddle.turn_profit, [
+    ``LogRank.Saddle.advance,
+    ``LogRank.Saddle.conserve,
+    ``LogRank.Saddle.telescopes,
+    ``LogRank.Saddle.turn_level,
+    ``LogRank.Saddle.square_avg]),
+  (``LogRank.Saddle.shift_bound, [
+    ``LogRank.Saddle.no_loss,
+    ``LogRank.Saddle.reward,
+    ``LogRank.Saddle.upper,
+    ``LogRank.Saddle.mean_energy,
+    ``LogRank.Saddle.admissible,
+    ``LogRank.Saddle.turn_profit,
+    ``LogRank.Saddle.le_potential,
+    ``LogRank.Saddle.bounded_slope]),
+  (``LogRank.Saddle.factor_controls, [
+    ``LogRank.Saddle.interval,
+    ``LogRank.Saddle.shift_bound,
+    ``LogRank.Saddle.dot_pair,
+    ``LogRank.Saddle.regroup]),
+  (``LogRank.Saddle.controls, [
+    ``LogRank.Saddle.factor,
+    ``LogRank.Scores.largest,
+    ``LogRank.Saddle.factor_controls,
+    ``LogRank.Saddle.row_same,
+    ``LogRank.Saddle.col_same,
+    ``LogRank.Saddle.full_injective,
+    ``LogRank.Saddle.mean_energy,
+    ``LogRank.Saddle.conserve]),
+  (``LogRank.Saddle.flow, [
+    ``LogRank.Saddle.controls,
+    ``LogRank.Saddle.Controls.move,
+    ``LogRank.Saddle.account,
+    ``LogRank.Saddle.interval,
+    ``LogRank.Saddle.shift_bound,
+    ``LogRank.Saddle.admissible,
+    ``LogRank.Saddle.conserve,
+    ``LogRank.Saddle.bounded_slope,
+    ``Polynomial.Chebyshev.eval_iterate_derivative_le_of_forall_abs_le_one])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
