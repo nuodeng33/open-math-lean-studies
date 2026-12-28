@@ -1,6 +1,8 @@
 # Chapter 3 · Ordered pencils
 
-The [two-direction degree theorem](Lean/PencilTwist/Conclude.lean) proves that the geometric degree d₀₀ of the actual 31-coordinate mixed map H is even. The proof retains both first directions and the mixed column. It leaves the parity of the original ordered degree N open.
+The [two-direction degree theorem](Lean/PencilTwist/Conclude.lean) proves that the geometric degree d₀₀ of the actual 31-coordinate mixed map H is even. The proof retains both first directions and the mixed column. The [two completed mass calculations](../OrderedConclusionReceipts/README.md) give [even degree for the original ordered map](../OrderedConclusion/Lean/OrderedDegreeEven.lean). The conditional odd-degree implication in this directory therefore does not settle the exact real threshold at six products.
+
+Read the entries below as a record of individual steps. Their stated hypotheses describe the proof in the linked file. Later arguments combine the steps, including the [full system 019](../Compact019Receipts/README.md), the [second mass](../SecondAssemblyReceipts/README.md), the [nine regular preimages and dimension bounds](../NineKernelReceipts/README.md) and the joint conclusion linked above.
 
 ## Checked results
 
