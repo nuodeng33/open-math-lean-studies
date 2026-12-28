@@ -1,5 +1,0 @@
-# Independent replay of the sign formulas and moving gaps
-
-The [source scope](Scope.json) comprises 63 modules with 4 roots at [this revision](https://github.com/nuodeng33/open-math-lean-studies/commit/b5c20a40d464cfc03fec513de0209a092f99b36f). The scope is closed under the original imports. The [four new proofs](../SignDetails/README.md) use the original SignBudget sources. Each audit imports the complete declarations of the selected modules. The proofs include the zero leading coefficient case and the exact endpoint orders.
-
-The [checker](independent.py) verifies all input and output hashes recursively, including the Lean flags and compiler pins. It transfers precisely the verified files to a clean object tree. Four workers replay disjoint groups with the stock kernel checker, audit each declaration for new axioms and check 15 named results from 4 files. See the [build settings](../../.github/workflows/sign-kernel.yml). Each batch must cover every requested module exactly once. The scope includes only statements present in the successful compilation record. Run `python -B independent.py` to verify the source inventory and the partition before a fresh build.

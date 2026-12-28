@@ -1,0 +1,157 @@
+version: v0.4
+project:
+  name: Six-product polynomial evaluation, exact costs and coefficient closures
+  description: Every real univariate polynomial of degree 31 costs exactly seven nonscalar multiplications.
+    Yet every sufficiently small nonzero perturbation in the degree-32 coefficient alone makes a degree-31
+    target computable in six products. The full six-product image has Euclidean closure containing all
+    degrees through 31 and real Zariski closure containing all degrees through 32. With approximants constrained
+    to the target degree, the maximal dense degree is 30 or 32, and the exact-degree algebraic threshold
+    is 32. The selection includes lower-degree coverage and individual costs. At degree 32, both tails
+    of every line obtained by varying the cubic coefficient are covered. Each of the three prescribed
+    charts has image with nonempty real interior. Over the complex numbers there is also same-degree approximation
+    at 32 with one specified weight fixed. Auxiliary results give a quantitative inverse criterion and
+    a polynomial obstruction for finite covers.
+  authors:
+  - name: Minrui Xu
+    orcid: 0009-0004-9123-7093
+  - name: Zemao Wang
+    orcid: 0009-0005-3548-9891
+  responsible_maintainers:
+  - name: Minrui Xu
+    orcid: 0009-0004-9123-7093
+  license: CC-BY-4.0
+classification:
+  arxiv:
+  - math.NA
+  - math.AG
+  - cs.CC
+  msc2020:
+  - 68W30
+  - 68Q25
+  - 14P05
+  - 41A10
+sources:
+- title: 'Structural Competition in Computation: Multiplicative Complexity, Real Algebraic Geometry, and
+    Adaptive Approximation'
+  type: book
+  id: https://doi.org/10.5281/zenodo.25709230
+  relationship: formalizes
+  note: Second edition, Chapter 1, Exact evaluation and coefficient closure. The selection follows the
+    mathematical statements and qualifications in this edition. The verification index and PROOFS.md identify
+    the original checks.
+  authors:
+  - Minrui Xu
+  - Zemao Wang
+- title: 'Real Polynomial Evaluation with Six Products: Exact Costs and Euclidean Closure'
+  type: paper
+  id: https://doi.org/10.5281/zenodo.24690891
+  relationship: formalizes
+  note: The exact-cost, border, ambient-closure and six-product boundary statements overlap this earlier
+    paper by Minrui Xu. The chapter reuses its proof development.
+  authors:
+  - Minrui Xu
+- title: Open Problems in Numerical Linear Algebra, MF-25
+  type: web discussion
+  id: https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/d93f90a789551c66ebfce8d54400ab2f7377f55d/matrix-functions-and-stability/MF-25/README.md
+  relationship: background
+  note: Source of the same-degree, real coefficient approximation question.
+- title: On the number of nonscalar multiplications necessary to evaluate polynomials
+  type: paper
+  id: https://doi.org/10.1137/0202007
+  relationship: background
+  note: The nonscalar cost model allows real scalar linear combinations at no cost.
+  authors:
+  - Michael S. Paterson
+  - Larry J. Stockmeyer
+- title: The polynomial set associated with a fixed number of matrix-matrix multiplications
+  type: paper
+  id: https://doi.org/10.1137/25M1779036
+  relationship: background
+  note: Equations (1.1) and (1.2), §2.2 and Conjecture 5.2 concern closure of the full output set. Restricting
+    approximants to the target degree changes the question.
+  authors:
+  - Elias Jarlebring
+  - Gustaf Lorentzon
+- title: The complex polynomial closure degree for six products is 34
+  type: paper
+  id: https://github.com/QwersykBot/six-product-closure/tree/61426df9115228e69820a5d218fd729c11cbc859
+  relationship: background
+  note: Identified in the degree-30 paper as prior work implying the ambient Zariski inclusion. The selected
+    proof of that inclusion uses a real open image.
+  authors:
+  - QwersykBot
+- title: Six real products for the degree-32 Taylor polynomial of the exponential
+  type: paper
+  id: https://doi.org/10.5281/zenodo.24690907
+  relationship: background
+  note: The Taylor polynomial in §1.6 has its own verification. It is outside this selection.
+  authors:
+  - Minrui Xu
+- title: 'Structural Competition in Computation: Multiplicative Complexity, Real Algebraic Geometry, and
+    Adaptive Approximation'
+  type: book
+  id: https://doi.org/10.5281/zenodo.25578336
+  relationship: background
+  note: First edition. The stable reference for the selection here is the second edition and its verification
+    index.
+  authors:
+  - Minrui Xu
+  - Zemao Wang
+related_formalizations:
+- id: https://github.com/nuodeng33/open-math-lean-studies/tree/842df5cff43432a86a1e0f46f400ace4af3f8989/MonographV2
+  relationship: adapts
+  note: The second-edition directory contains Lean sources and records for multiple chapters. This comparison
+    repackages only the stated mathematical selection and its dependencies.
+- id: https://github.com/nuodeng33/open-math-lean-studies/tree/842df5cff43432a86a1e0f46f400ace4af3f8989/Monograph/Legacy4371/MatrixCertificates
+  relationship: adapts
+  note: The original polynomial evaluation library supplies the gate model, exact evaluation results and
+    coefficient-closure proofs.
+- id: https://github.com/nuodeng33/open-math-lean-studies/tree/842df5cff43432a86a1e0f46f400ace4af3f8989/MonographV2/FirstChapter
+  relationship: adapts
+  note: The second-edition sources include the uniform secant criterion and the elimination lemma for
+    real polynomial images.
+- id: https://github.com/nuodeng33/open-math-lean-studies/tree/fe18309ba63388af480aa1ebd3190139ce9bdd05/Monograph
+  relationship: builds-on
+  note: The edition index also links the earlier proof libraries, including the degree spectra and complex
+    coefficient charts.
+- id: https://github.com/nuodeng33/polynomial-cost-independent-verification/tree/fb84723a157506c7f761922de6ea0f5bfda2e7da/Degree30Result
+  relationship: builds-on
+  note: The previously registered degree-30 minimum is used by the surrounding development. This comparison
+    omits that target.
+status:
+  scope: Chapter 1 of the second edition. 27 selected theorems in comparator.book01.json. The targets
+    distinguish individual cost, full-image closure and closure within a degree stratum. The three image
+    statements in Book01.Rank32 and Book01.ComplexChart reuse the corresponding MultiplicationBudget.Rank32
+    and MultiplicationBudget.ComplexChart theorems with the same names. The adapted definitions give explicit
+    index bounds in Chart.active and Rank32.chosen.
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI ChatGPT and Codex
+    tool_setup: The authors report help with mathematical exploration, proof development and review, Lean
+      and Python programming, drafting and revision. Codex also prepared the scoped Palomar adaptation.
+  notes: Minrui Xu and Zemao Wang take responsibility for the book. Minrui Xu maintains the submitted
+    formalization. The authors also credit Google Gemini with formalization work on Chapters 2 to 5 and
+    with suggesting the book's subtitle.
+fidelity:
+  divergences: The six-product question in the MF-25 catalogue uses real approximants of the same degree.
+    Whether degree 32 passes that test remains undecided. Ambient limits through a higher degree, local
+    open images and complex approximations do not establish it. These are exact arithmetic results with
+    no floating-point stability guarantee. The degree-31 result and several six-product closure statements
+    overlap Minrui Xu's earlier paper on exact costs and Euclidean closure. The minimum cost in degree
+    30 is already registered as PALOMAR-2026-12-04-000007. Its proof is a dependency of the degree spectrum
+    and is excluded from the comparison targets. Section 1.6 on the Taylor polynomial was separately registered
+    as PALOMAR-2026-12-19-000154 and is also excluded. This chapter uses the same three degree-32 charts
+    studied separately in Chapters 2 to 4. The Challenge uses placeholders for the theorem statements.
+    The Solution supplies the proof development. The published source guide and mathematical exposition
+    have a broader scope than this comparison.
+review:
+  status: agent-reviewed
+  notes: The second edition records source-specific checks, including strict Lean compilation, proof dependency
+    inspection and kernel replay. The combined GitHub run 52239103168 inspected archived evidence. It
+    does not certify this packaging. The statement descriptions here were checked against the source records
+    with AI assistance. No external human peer review is claimed.
