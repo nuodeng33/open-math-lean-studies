@@ -1,0 +1,5 @@
+# Independent replay of the first factor and isolated gap calculations
+
+The [source scope](Scope.json) comprises 101 modules with 4 roots at [this revision](https://github.com/nuodeng33/open-math-lean-studies/commit/bf3463a75b517a46e7298d0853d614f5595744bf). The scope is closed under the original imports. The [source plan](../ClosingSections/Plan.json) includes the exact first factor, real integral, pair test and original isolated gap estimates.
+
+The [checker](independent.py) verifies all input and output hashes recursively, including the Lean flags and compiler pins. It transfers precisely the verified files to a clean object tree. Four workers replay disjoint groups with the stock kernel checker, audit each declaration for new axioms and check 124 named results from 79 files. See the [build settings](../../.github/workflows/closing-kernel.yml). Each batch must cover every requested module exactly once. The scope includes only statements present in the successful compilation record. Run `python -B independent.py` to verify the source inventory and the partition before a fresh build.
