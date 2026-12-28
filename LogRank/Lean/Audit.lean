@@ -2380,7 +2380,105 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Walsh.unpaid,
     ``LogRank.Saddle.row_lower,
     ``LogRank.Walsh.bias_rank,
-    ``LogRank.Walsh.translate_rank])]
+    ``LogRank.Walsh.translate_rank]),
+  (``LogRank.Angle.charge, [
+    ``LogRank.Angle.trace_cauchy,
+    ``LogRank.Angle.mass_drop,
+    ``LogRank.Angle.inverse_range,
+    ``LogRank.Angle.inherits,
+    ``LogRank.Angle.decompose]),
+  (``LogRank.Angle.split_axes, [
+    ``LogRank.Angle.balanced,
+    ``LogRank.Angle.on_range,
+    ``LogRank.Angle.decompose,
+    ``LogRank.Angle.inverse_range,
+    ``LogRank.Angle.root_exists]),
+  (``LogRank.Angle.mismatch, [
+    ``LogRank.Angle.root_variance,
+    ``LogRank.Angle.monotone_root,
+    ``LogRank.Angle.test_cs,
+    ``LogRank.Angle.variance]),
+  (``LogRank.Angle.factor_gap, [
+    ``LogRank.Angle.charge,
+    ``LogRank.Angle.trace_gap,
+    ``LogRank.Angle.mismatch,
+    ``LogRank.Angle.split_axes,
+    ``LogRank.Angle.wedge,
+    ``LogRank.Angle.root_exists]),
+  (``LogRank.Angle.coupled, [
+    ``LogRank.Angle.factor_gap,
+    ``LogRank.Angle.block_pos,
+    ``LogRank.Angle.lift_pos,
+    ``LogRank.Angle.block_short,
+    ``LogRank.Angle.diagonal_cost,
+    ``LogRank.Angle.middle_entry,
+    ``LogRank.Angle.right_trace]),
+  (``LogRank.Angle.Match.test, [
+    ``LogRank.Angle.coupled,
+    ``LogRank.Angle.Match.blocks,
+    ``LogRank.Angle.mass_collect]),
+  (``LogRank.Angle.kernel_pos, [
+    ``LogRank.Angle.outer,
+    ``LogRank.Angle.powers,
+    ``LogRank.Angle.g_split,
+    ``LogRank.Angle.exp_pos]),
+  (``LogRank.Angle.fit, [
+    ``LogRank.Angle.solve,
+    ``LogRank.Angle.kills,
+    ``LogRank.Angle.initial,
+    ``LogRank.Angle.term_initial,
+    ``LogRank.Angle.reanchor,
+    ``LogRank.Angle.kernel_pos]),
+  (``LogRank.Angle.transport, [
+    ``LogRank.Angle.frames,
+    ``LogRank.Angle.left_frame,
+    ``LogRank.Angle.g_cross,
+    ``LogRank.Angle.g_pair,
+    ``LogRank.Angle.rep_pos,
+    ``LogRank.Angle.Match.test,
+    ``LogRank.Angle.factor_gap]),
+  (``LogRank.Angle.Bridge.test, [
+    ``LogRank.Angle.Match.view,
+    ``LogRank.Angle.k_power,
+    ``LogRank.Angle.frames,
+    ``LogRank.Angle.Match.test,
+    ``LogRank.Angle.copies_mul,
+    ``LogRank.Angle.factor_gap]),
+  (``LogRank.Angle.bridge, [
+    ``LogRank.Angle.square_positive,
+    ``LogRank.Angle.root_exists,
+    ``LogRank.Angle.kernel_pos]),
+  (``LogRank.Angle.Bridge.labels, [
+    ``LogRank.Angle.read_shift,
+    ``LogRank.Angle.orient_short,
+    ``LogRank.Angle.ports_apply,
+    ``LogRank.Angle.Bridge.test,
+    ``LogRank.Angle.avg_price]),
+  (``LogRank.Angle.Fit.cost_cap, [
+    ``LogRank.Angle.Fit.at_anchor,
+    ``LogRank.Angle.pair_target,
+    ``LogRank.Angle.initial,
+    ``LogRank.Angle.variance]),
+  (``LogRank.Angle.Fit.compare, [
+    ``LogRank.Angle.Match.compare,
+    ``LogRank.Angle.frames]),
+  (``LogRank.Angle.sign_transport, [
+    ``LogRank.Angle.bit_chart,
+    ``LogRank.Paths.signed_rank,
+    ``LogRank.Charts.chart,
+    ``LogRank.Angle.fit,
+    ``LogRank.Angle.Fit.cost_floor,
+    ``LogRank.Angle.Fit.cost_cap,
+    ``LogRank.Angle.Fit.compare,
+    ``LogRank.Angle.mean_bounds,
+    ``LogRank.Angle.Bridge.rows,
+    ``LogRank.Angle.Bridge.cols,
+    ``LogRank.Angle.bridge,
+    ``LogRank.Angle.mesh_delta,
+    ``LogRank.Angle.some_step,
+    ``LogRank.Angle.stable_step,
+    ``LogRank.Angle.Bridge.labels,
+    ``LogRank.Angle.factor_gap])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

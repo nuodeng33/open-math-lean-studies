@@ -1037,6 +1037,34 @@ Use zero on the right for the empty set. Fixing any $d$ coordinate bits attains 
 
 In particular the uniform score of $h(u(x)\oplus y)$ is at most its density times $\lfloor\log_2 r\rfloor$ for [any row preprocessing](Lean/LogRank/WalshScores.lean) $u$. For a sampler of the quadratic example with pointwise relative error at most $1/4$, [Walsh.xor_sampler](Lean/LogRank/XorSampler.lean) forces a positive-weight branch with $4\lfloor\log_2 r\rfloor>m$ if every branch has that form. The ranks here are of the full translate tables before preprocessing. In arbitrary samplers the bound holds for the translate family of some branch row at each fixed input row. These results do not bound the complexity of a deterministic protocol, even for XOR.
 
+## Moment estimates for arbitrary Boolean tables
+
+[Angle.sign_transport](Lean/LogRank/GaussianTable.lean) starts with the actual $0/1$ table of real rank $r$. Write $s$ for the ordinary real rank of its $\{\pm1\}$ encoding, so $s\le r+1$. There are fixed row vectors $z_i$ and column vectors $v_y$ in $\mathbb R^s$ with squared lengths at most $r+1$ and $\langle z_i,v_y\rangle=(-1)^{f(i,y)}$. These vectors precede all choices of priors and scales. For $t>0$ set
+$$
+K_t(i,j)=\exp(-t\|z_i-z_j\|^2/2),\qquad
+K_t A_{t,x}=\operatorname{diag}(K_t(\cdot,x))Z,\qquad
+M_{t,x}=A_{t,x}^{\mathsf T}K_t A_{t,x},
+$$
+where $Z$ has rows $z_i$. The [fit exists](Lean/LogRank/GaussianReadout.lean) and the [cost matrix is unique](Lean/LogRank/GaussianMatch.lean) even for repeated data. Put $U_t(x,y)=(v_y^{\mathsf T}M_{t,x}v_y)^d$ and $m_t=\mathbb E_{p\times q} U_t$.
+
+For any row and column priors $p,q$, moment order $d\in\mathbb N$, $u>0$ and $e\ge0$, take $n\in\mathbb N$ such that
+$$
+(1+(r+1)/u)^d < (1+e)^n.
+$$
+There are adjacent points $b<a$ on the $n$ equal subdivisions of $[u,2u]$ with $1\le U_a\le U_b$ entrywise and $m_b\le(1+e)m_a$. At $\lambda=dab/(a-b)\le4dnu$ use
+$$
+L=\sqrt{\operatorname{diag}(\sqrt p)K_\lambda\operatorname{diag}(\sqrt p)}.
+$$
+The weights $L_{xj}^2$ have both marginals $p$. The following absolute errors are summed before squaring.
+$$
+\left(\sum_{x,y}q_y\left|p_x U_a(x,y)-\sum_j L_{xj}^2 U_a(j,y)\right|\right)^2
+\le 9 e\,m_a^2.
+$$
+
+The matrix version [Angle.Bridge.test](Lean/LogRank/GaussianBridge.lean) works at any two positive scales with arbitrary common compression $B_{t,x}=T^{\mathsf T}M_{t,x}^{\otimes d}T$. It replaces the absolute errors by traces against any family of operator contractions, and the right side by $9f_a(f_b-f_a)$ where $f_t=\mathbb E_p\operatorname{tr} B_{t,x}$. The proof uses the Gaussian change of scale and adapts the rank-one decomposition in [Jason Luo, §6, (6.4)–(6.5)](https://hexagonmath.org/pdf/2612.02635v1). The intermediate [trace estimate](Lean/LogRank/TraceVariation.lean) controls $\operatorname{tr}(D(BH-CBC))$ for positive semidefinite $B,H=C^2,C$ using any factorization of $HB$ and any operator contraction $D$. No positive lower bound on nonzero eigenvalues is imposed.
+
+This controls change under a specified coupling. It does not bound the distance to the unconditional mean, guarantee a small absolute cost $m_a$, or yield a polylogarithmic protocol.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.
