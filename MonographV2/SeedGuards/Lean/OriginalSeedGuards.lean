@@ -47,10 +47,39 @@ def rootTests (z : Printed) (a : rootWindow lowerProposal) (b : rootWindow upper
     (D.last P x).positive && (D.last P y).negative &&
     ((D.rho P x-D.rho P y)*1000-13).positive
 
+/- The Boolean acceptance tests read only the integer enclosures. Split
+the closed computation from the equality of the interval inputs so that
+the real coordinates never have to be unfolded during the decision. -/
+private theorem closed_check : rootTests reference (rootMid lowerProposal) (rootMid upperProposal) = true := by
+  decide +kernel
+
+private lemma plus_box (a b : CheckedScalar) : (a+b).box = a.box.plus b.box := rfl
+private lemma times_box (a b : CheckedScalar) : (a*b).box = a.box.times b.box := rfl
+private lemma minus_box (a b : CheckedScalar) : (a-b).box = a.box.plus b.box.negate := rfl
+private lemma div_box (a b : CheckedScalar) : (a/b).box = a.box.times b.box.reciprocal := rfl
+private lemma neg_box (a : CheckedScalar) : (-a).box = a.box.negate := rfl
+private lemma sq_box (a : CheckedScalar) : a.sq.box = a.box.times a.box := rfl
+
 theorem all_tests (z : Printed) (a : rootWindow lowerProposal) (b : rootWindow upperProposal) :
     rootTests z a b = true := by
-  change rootTests reference (rootMid lowerProposal) (rootMid upperProposal) = true
-  decide +kernel
+  refine Eq.trans ?_ closed_check
+  have hx : (rootScalar a).box = (rootScalar (rootMid lowerProposal)).box := rfl
+  have hy : (rootScalar b).box = (rootScalar (rootMid upperProposal)).box := rfl
+  have d0 : (chart z).i.box = (chart reference).i.box := rfl
+  have d1 : (chart z).j.box = (chart reference).j.box := rfl
+  have d2 : (chart z).r.box = (chart reference).r.box := rfl
+  have d3 : (chart z).linear.p.box = (chart reference).linear.p.box := rfl
+  have d4 : (chart z).linear.i.box = (chart reference).linear.i.box := rfl
+  have d5 : (chart z).linear.j.box = (chart reference).linear.j.box := rfl
+  have d6 : (chart z).base.i.box = (chart reference).base.i.box := rfl
+  have d7 : (chart z).base.j.box = (chart reference).base.j.box := rfl
+  have p0 : (frame z).h.box = (frame reference).h.box := rfl
+  have p1 : (frame z).u.box = (frame reference).u.box := rfl
+  have p2 : (frame z).v.box = (frame reference).v.box := rfl
+  simp only [rootTests,endTests,CheckedChart.rho,CheckedChart.last,CheckedChart.alpha,
+    CheckedChart.nu,CheckedChart.mass,CheckedChart.det,CheckedChart.bx,CheckedChart.byCoord,
+    CheckedScalar.nonzero,CheckedScalar.negative,CheckedScalar.positive,plus_box,times_box,
+    minus_box,div_box,neg_box,sq_box,hx,hy,d0,d1,d2,d3,d4,d5,d6,d7,p0,p1,p2]
 
 theorem printed_roots (z : Printed) :
     ∃ x y, RootPair (seedChart z.val) (seedPrefix z.val) x y := by
