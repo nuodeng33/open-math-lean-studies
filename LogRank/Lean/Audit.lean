@@ -371,6 +371,14 @@ open Lean
 #print axioms LogRank.BlockLift.switch_profile
 #print axioms LogRank.BlockLift.hard_of_resists
 
+#print axioms LogRank.Jet.damp_advance_rank
+#print axioms LogRank.Rounds.scaled_passes
+#print axioms LogRank.Square.refit_deep
+#print axioms LogRank.Rounds.deep_round
+#print axioms LogRank.Rounds.deep_protocol
+#print axioms LogRank.Rounds.deep_power
+#print axioms LogRank.Rounds.deep_uniform
+
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -3293,6 +3301,42 @@ private def expected : List (Name × List Name) := [
     ``LogRank.BlockLift.tapes,
     ``LogRank.BlockLift.Large.price,
     ``LogRank.Panels.one_cover,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Rounds.deep_power, [
+    ``LogRank.Rounds.long_power,
+    ``LogRank.Rounds.deep_protocol,
+    ``LogRank.Rounds.deep_rich,
+    ``LogRank.Rounds.deep_many,
+    ``LogRank.Rounds.deep_round,
+    ``LogRank.Rounds.scaled_passes,
+    ``LogRank.Rounds.safe_succ,
+    ``LogRank.Jet.damp_advance_rank,
+    ``LogRank.Jet.crossed_contraction_rank,
+    ``LogRank.Rounds.deep_monitor_all,
+    ``LogRank.Square.refit_deep,
+    ``LogRank.Square.deep_inversion,
+    ``LogRank.Rounds.long_size_bound,
+    ``LogRank.Rounds.rich_long,
+    ``LogRank.Angle.rich_lists_protocol,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Rounds.deep_uniform, [
+    ``LogRank.Rounds.long_real,
+    ``LogRank.Rounds.long_index,
+    ``LogRank.Rounds.long_root_log,
+    ``LogRank.Rounds.deep_protocol,
+    ``LogRank.Rounds.deep_rich,
+    ``LogRank.Rounds.deep_many,
+    ``LogRank.Rounds.deep_round,
+    ``LogRank.Rounds.scaled_passes,
+    ``LogRank.Rounds.safe_succ,
+    ``LogRank.Jet.damp_advance_rank,
+    ``LogRank.Jet.crossed_contraction_rank,
+    ``LogRank.Rounds.deep_monitor_all,
+    ``LogRank.Square.refit_deep,
+    ``LogRank.Square.deep_inversion,
+    ``LogRank.Rounds.long_size_bound,
+    ``LogRank.Rounds.rich_long,
+    ``LogRank.Angle.rich_lists_protocol,
     ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do

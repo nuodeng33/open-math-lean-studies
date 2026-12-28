@@ -65,3 +65,4 @@ public import LogRank.ExponentFloor
 public import LogRank.BlockExponent
 public import LogRank.BlockCompetition
 public import LogRank.PanelRobust
+public import LogRank.DeepResult
