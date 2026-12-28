@@ -391,6 +391,10 @@ open Lean
 #print axioms LogRank.Grade.power_bound
 #print axioms LogRank.Grade.uniform
 
+#print axioms LogRank.NilTest.blind_projection
+#print axioms LogRank.NilTest.failure_at
+#print axioms LogRank.NilTest.late_boolean
+
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -3410,7 +3414,30 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Jet.crossed_contraction_rank,
     ``LogRank.Jet.no_witness_rank,
     ``LogRank.Angle.rich_lists_protocol,
-    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.NilTest.blind_projection, [
+    ``LogRank.NilTest.panel,
+    ``LogRank.NilTest.generate,
+    ``LogRank.NilTest.root,
+    ``LogRank.NilTest.join_vanishes,
+    ``LogRank.NilTest.moment_span,
+    ``LogRank.NilTest.dot_zero,
+    ``LogRank.NilTest.bounded_mixChain,
+    ``LogRank.NilTest.detector_dot]),
+  (``LogRank.NilTest.late_boolean, [
+    ``LogRank.NilTest.failure_at,
+    ``LogRank.NilTest.Failure.sign,
+    ``LogRank.NilTest.Failure.vanish,
+    ``LogRank.NilTest.Failure.late,
+    ``LogRank.NilTest.scales,
+    ``LogRank.NilTest.generate_path,
+    ``LogRank.NilTest.root,
+    ``LogRank.NilTest.cube_lower,
+    ``LogRank.NilTest.tube,
+    ``LogRank.NilTest.bounded_mixChain,
+    ``LogRank.NilTest.dot_zero,
+    ``LogRank.Square.refit_deep_fast,
+    ``LogRank.Square.Fast.inverse])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

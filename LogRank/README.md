@@ -52,6 +52,18 @@ For [Grade.uniform](Lean/LogRank/GradeResult.lean), a word carries its ordinary 
 * [GradeWatch](Lean/LogRank/GradeWatch.lean) tests every order from $1$ to $2k$. The [finite moment computation](Lean/LogRank/FastInvWick.lean) and [series identity](Lean/LogRank/FastInvIdentity.lean) feed the [inversion bound](Lean/LogRank/FastInvInverse.lean). The price in [GradeRecover](Lean/LogRank/GradeRecover.lean) is now $[2(2k+1)]^{128k}(2K+1)b^{-8}$ for the fourth power of the recovered norm before rescaling. The coefficient support bound follows by comparing the [two word lengths](Lean/LogRank/GradeRecoverSnap.lean) only on the required columns of the moment matrix.
 * [GradeMany](Lean/LogRank/GradeMany.lean) iterates on a single sequence of enlarged data sets. The final restriction to active letters preserves every evaluation. [CoupledAsym](Lean/LogRank/CoupledAsym.lean) optimizes the integer parameter and handles small ranks. The audit traces the final bound to these steps and the monograph's finite-cover theorem.
 
+### Why a fixed initial segment of measurements can fail
+
+[NilTest.late_boolean](Lean/LogRank/NilResult.lean) concerns the uniform refitting step. It gives an example for every $j\ge 0$, $k>8\cdot 2^j$ and $d\ge 2k$. There are $n=2^j$ variables. The rows are all subsets of these variables and the sole Boolean column distinguishes the full subset. Its communication cost is at most one bit.
+
+Let $z_X=\tau 1_X$ with $\tau>0$ and use the empty subset as the anchor. After damping by $L$, a coefficient vector $p$ of squared norm at most one gives $u$ with values $0$ and $a\tau^n$. The [quadratic](Lean/LogRank/NilBoolean.lean) $q=u^2-a\tau^n u$ vanishes at every vertex. For a measurement of order $t$, each of its $t$ slots uses a column of a contraction $H$ into the actual positive moment span. The squared norm of the readout sums over all choices of slots.
+
+* For **every** such $H$ and every $t\le j+1$, the squared norm is less than $\epsilon^2$.
+* Given any fixed $B$, the scales can be chosen to satisfy the [tail and normalization conditions](Lean/LogRank/NilFailure.lean) while every exact refit on $R z_X$ through degree $2d$ has fourth power of its coefficient norm greater than $B\epsilon$.
+* On this same instance, [Square.refit_deep_fast](Lean/LogRank/FastInvDeep.lean) forces some $j+1<t\le 2k$ and an admissible $H$ for which the squared norm exceeds $\epsilon^2(1+\operatorname{tr}(HH^\top))$.
+
+The [algebraic version](Lean/LogRank/NilProjection.lean) gives exact zero measurements with an orthogonal projection onto the range of the truncated Hankel matrix after deleting its constant row. The projection need not be a moment projection of any finite point set. Its [recursion](Lean/LogRank/NilGenerate.lean) uses a real zero of $\sum_{i=0}^p\binom pi^2(-t)^i$ to kill the remaining cross term in a quotient by powers of individual variables. A [deformation](Lean/LogRank/NilDeform.lean) preserves the prescribed two values on finite cubes. [Compactness](Lean/LogRank/NilTube.lean) makes the bounds uniform over scale-dependent probes, and [alternating sums](Lean/LogRank/NilCube.lean) give the lower bound on every refit. The initial coefficients need not be minimum norm. This obstruction applies to shortening the uniform lemma. It puts no lower bound on the communication of a general table.
+
 ## Quadratic communication and low-rank changes of the output
 
 [BlockLift.necessary_two](Lean/LogRank/BlockExponent.lean) proves that every positive real exponent in a valid uniform log-rank bound must be at least $2$. The constant $C>0$ can be arbitrary, and the assertion includes the additive $+C$. The existence of *any* fixed exponent is still unresolved here.
