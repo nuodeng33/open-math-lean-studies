@@ -1,0 +1,5 @@
+# Independent replay of the regular readout in ordinary coordinates
+
+The [source scope](Scope.json) comprises 409 modules with 1 roots at [this revision](https://github.com/nuodeng33/open-math-lean-studies/commit/938d6ba1fc2bf908401ad64d7caa2c759ee90fa1). The scope is closed under the original imports. The [original readout](../OrdinaryFold/Lean/RestoredFold.lean) restores leading coefficient, translation and scale to the [normalized chart](../FiberDetails/Lean/FoldRegular.lean).
+
+The [checker](independent.py) verifies all input and output hashes recursively, including the Lean flags and compiler pins. It transfers precisely the verified files to a clean object tree. Eight workers replay disjoint groups with the stock kernel checker, audit each declaration for new axioms and check 14 named results from 3 files. See the [build settings](../../.github/workflows/ordinary-kernel.yml). Each batch must cover every requested module exactly once. The scope includes only statements present in the successful compilation record. Run `python -B independent.py` to verify the source inventory and the partition before a fresh build.
