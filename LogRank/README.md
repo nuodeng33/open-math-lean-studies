@@ -1082,6 +1082,24 @@ for every $v$ supported on answers opposite to $s(x)$. Zero is always admissible
 
 The last two claims are sufficient conditions. A uniform low-cost family of witnesses has not been established for general tables.
 
+## Sparse one-sided polynomial witnesses
+
+[Angle.claim_iff_masks](Lean/LogRank/LocalMaskCriterion.lean) is an equivalence with the original conjecture. The hard direction of the new criterion remains open. Here is the exact target.
+
+Choose universal integers $A\ge32$ and $p\ge1$. At every rank cap $r$ put $u=A H(r)^p$, $h=32768u^5$ and $N=2^h$. On **every** $N$ by $N$ Boolean table of real bit rank at most $r$, one orientation must have the following property, called [Rich](Lean/LogRank/LocalMaskCost.lean).
+
+* Give each row $i$ a shared point $z_i$ in dimension $a\le2^u$, with $\|z_i\|^2\le u$.
+* On at least the fraction $2^{-u}$ of the cells $(x,y)$ there must be some finite polynomial $P$ with $P(0)=1$ and $P(z_i-z_x)=0$ whenever $f(i,y)\ne f(x,y)$. There is no condition at any other row. Different cells can use different columns, degrees and coefficient arrays. Only the row data are common.
+* Use ordered coefficients $P(w)=\sum_{\ell<D}\langle v_\ell,w^{\otimes\ell}\rangle/\sqrt{\ell!}$ with $\sum_\ell\|v_\ell\|_2^2\le1+u$. The degree budget $D$ can depend on the cell. No constant success probability, common successful column set or bound on an unmasked full-column interpolant is assumed.
+
+[Angle.rich_lists_protocol](Lean/LogRank/LocalMaskCost.lean) applies whenever this holds on all pairs of lists of length $N$ pulled back from a single table and $u\ge\max(32,H(r))$. It gives a deterministic protocol of at most $2^{21}u^7$ bits on the original table, including the leaf-output bit. In the converse direction a protocol of depth $<u$ gives a large monochromatic rectangle. A single linear polynomial on the membership coordinate of its row set works everywhere on that rectangle.
+
+### Why sparse coverage suffices
+
+1. Choose the more frequent certified bit and call it one. In each row specify every actual zero and every marked one. Leave all other positions unspecified. If the partial words shatter $8m$ columns, restrict to the rows realizing the cube. A certificate for a one is tested against **all** zeros of that column. The square-root coupling on this cube makes fewer than $m$ mistakes with probability at least one half at the stated parameters. A large fibre would violate the [Hamming ball count](Lean/LogRank/RowPacking.lean). [Angle.partial_vc](Lean/LogRank/PartialReadout.lean) bounds the dimension by $D=8(dH(a+1)+3)$ with $d=40u^2$.
+2. On $g$ positions a total prediction word covers every row agreeing with it on the specified entries. The [finite menu calculation](Lean/LogRank/WordMenu.lean) uses the closed-neighborhood theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336). It gives zero error with at most $(g+1)^{H(g+1)D+1}$ words. If a specified zero and a marked one conflict in a coordinate, [Angle.competing_words](Lean/LogRank/WordCompetition.lean) gives adaptive error zero and single-word error at least one for the integer encoding of the rows. This separation concerns the family of fixed total words. The dimension estimate uses the coupling argument and a partial-word counting bound.
+3. [Select](Lean/LogRank/HeavyReadouts.lean) $g=2^{8u}$ distinct column positions without losing density. There are many rows with at least $32rh$ marked ones. A large class covered by a single word agrees on every marked one of any member. This gives the [square](Lean/LogRank/SparseMaskSquare.lean) required by the grid protocol. The size inequalities are in [MaskScale](Lean/LogRank/MaskScale.lean).
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.

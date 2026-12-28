@@ -56,3 +56,4 @@ public import LogRank.LookupContrast
 public import LogRank.XorSampler
 public import LogRank.GaussianTable
 public import LogRank.MaskedProtocol
+public import LogRank.LocalMaskCriterion
