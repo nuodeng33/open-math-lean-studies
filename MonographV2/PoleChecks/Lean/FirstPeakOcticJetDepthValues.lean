@@ -50,8 +50,8 @@ theorem affine (z : K) (i : Fin 7) :
       have e (i : ℕ) := slope_linear (secV y w) (lOf y (sectionT y w))
         (pOf y (sectionT y w)) z w.s w.r i
       simp only [one_mul,zero_mul] at e
-      first | ring1 | simp only [e]
-    all_goals ring
+      simp only [e]
+    ring
   rw [lift,face,main,main,main,h]
   ring
 
