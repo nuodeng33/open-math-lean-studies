@@ -40,7 +40,9 @@ noncomputable section
  theorem f8Cols_actual (k:Nat) (ik a:F8Ring) : (f8RawCols k ik a).map toPoly=actualF8Cols k ik a := by
    unfold f8RawCols actualF8Cols
    simp only [List.map_append,List.map_cons,List.map_nil,toPoly_listMul,f8H_actual,f8T_actual,f8Q_actual]
-   by_cases hk:k=4 <;> simp [hk,toPoly]
+   by_cases hk:k=4 <;> simp [hk,toPoly,toPoly_listMul,f8T_actual]
+   all_goals repeat' apply And.intro
+   all_goals ring
  theorem f8RemEmpty (d:List F8Ring) : listRemMod1009 [] d=[] := by
    simp [listRemMod1009,listRemStep,listTrim]
 
@@ -66,7 +68,9 @@ noncomputable section
   rw [f8Cols_actual] at hp
   have hp' : toPoly ((f8RawCols k ik a).getD j.val [])=(actualF8Cols k ik a).getD j.val 0 := by
     simpa only [toPoly] using hp.symm
-  rw [hp'] <;> rfl
+  rw [hp']; rfl
+set_option maxRecDepth 60000
+set_option maxHeartbeats 8000000
  theorem f8_actual3_a1 : (actualF8Matrix 11 3 673 1).det=532 := by
   have hh : f8Matrix3 1=actualF8Matrix 11 3 673 1 :=
     f8_matrix_aligned 11 3 673 1 (by decide +kernel) (by decide +kernel) (by intro j;fin_cases j <;> decide +kernel)

@@ -4,6 +4,7 @@ import Ch10Closure.ODBoxFinal
 namespace Ch10Closure.OneDirection
 open Polynomial Ch10Closure.PromotionFullRank Ch10Closure.PairGuardsExact
 noncomputable section
+set_option maxRecDepth 60000
  def realCenter : List ℝ:=center.map (Rat.castHom ℝ)
  def realTarget (x:List ℝ) : ℝ[X]:=toPoly (odY x (1/2))
  def realF (x:List ℝ) : ℝ[X]:=toPoly (odF x (1/2))
@@ -28,7 +29,7 @@ noncomputable section
  theorem original_head_coeff (x:List ℝ) (i:Nat) (hi:i<12) :
    (rFH x).getD i 0=(realF x).coeff (24-i) ∧
    (rGHead x).getD i 0=(realG x).coeff (20-i) := by
-  simp [rFH,rGHead,rHead,realF,realG,toPoly_listCoeff,listCoeff,List.getD_eq_getElem?,hi]
+  simp [rFH,rGHead,rHead,realF,realG,toPoly_listCoeff,listCoeff,hi]
  theorem published_seed_literal_extensions : OriginalBox realCenter ∧
   (∀ i:Fin 43, |∑ j:Fin 43, (((BQ i).getD j.val 0:ℚ):ℝ)*(realTarget realCenter).coeff j.val| < (1:ℝ)/2^180) ∧
   (∀ x:List ℝ, OriginalBox x →

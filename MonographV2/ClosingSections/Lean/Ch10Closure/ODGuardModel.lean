@@ -25,7 +25,7 @@ def rThird (l:List ℝ):ℝ:=thirdGuard (rAt l 0) (rAt l 1) (rAt l 2) (rAt l 3) 
  theorem iThird_sound {l:List Ivl} {r:List ℝ} (h:LH l r):SH (iThird l) (rThird r):=by
   have u:=iAt_sound h 0;have v:=iAt_sound h 1;have w:=iAt_sound h 2;have d:=iAt_sound h 3;have e:=iAt_sound h 4
   have hh:=iSub_sound (DyadicIvl.add_holds (DyadicIvl.add_holds w w) (DyadicIvl.add_holds (iSub_sound (iSub_sound w (im_sound u e)) (im_sound v d)) (DyadicIvl.add_holds (im_sound d e) (im_sound d e)))) (im_sound u v)
-  simpa [iThird,rThird,thirdGuard,headH,two_mul] using hh
+  simpa [iThird,rThird,thirdGuard,headH,two_mul,add_mul] using hh
 def iDen (l:List Ivl):Ivl:=((iAt l 8).add (im (iAt l 3) (iAt l 6))).add (im (iAt l 4) (iAt l 5))
 def rDen (l:List ℝ):ℝ:=rAt l 8+rAt l 3*rAt l 6+rAt l 4*rAt l 5
  theorem iDen_sound {l:List Ivl} {r:List ℝ} (h:LH l r):SH (iDen l) (rDen r):=DyadicIvl.add_holds (DyadicIvl.add_holds (iAt_sound h 8) (im_sound (iAt_sound h 3) (iAt_sound h 6))) (im_sound (iAt_sound h 4) (iAt_sound h 5))
@@ -68,15 +68,15 @@ def rDet (l:List ℝ) (α β k m:ℝ):ℝ:=(matrixD6 (rAt l 0) (rAt l 1) (rAt l 
   have v2:=DyadicIvl.add_holds (DyadicIvl.add_holds (iAt_sound h 10) (im_sound ha (iAt_sound h 8))) (im_sound hb (iAt_sound h 7))
   have hd:=iSub_sound (iSub_sound (im_sound (im_sound (iAt_sound h 5) yy) hk) (im_sound xx (iSub_sound (im_sound (iAt_sound h 6) hk) (im_sound v2 hm)))) (im_sound (im_sound v1 yy) hm)
   convert hd using 1 <;> try rfl
-  simp [rDet,matrixD6,Matrix.det_fin_three] <;> ring
+  simp [rDet,matrixD6,Matrix.det_fin_three]; ring
  def iAbsLower (x:Ivl):ℤ:=max x.lo (-x.hi)
  theorem iAbsLower_sound {I:Ivl} {x:ℝ} (h:SH I x): (iAbsLower I:ℝ)≤(scaleI:ℝ)*|x|:=by
   have hs:0≤(scaleI:ℝ):=(by exact_mod_cast scaleI_pos.le)
   unfold iAbsLower;push_cast;apply max_le
   · exact h.1.trans (mul_le_mul_of_nonneg_left (le_abs_self x) hs)
   · calc - (I.hi:ℝ)≤ -(scaleI:ℝ)*x:=by linarith [h.2]
-         _ ≤ (scaleI:ℝ)*|x|:=by simpa only [neg_mul] using mul_le_mul_of_nonneg_left (neg_le_abs x) hs
- theorem abs_margin {I:Ivl} {x:ℝ} {a b:ℤ} (h:SH I x) (hb:0<b) (hcheck:a*scaleI<b*iAbsLower I): (a:ℝ)/(b:ℝ)<|x|:=by
+         _ ≤ (scaleI:ℝ)*|x|:=by simpa only [neg_mul,mul_neg] using mul_le_mul_of_nonneg_left (neg_le_abs x) hs
+ theorem abs_margin {I:Ivl} {x:ℝ} {a b:ℤ} (h:SH I x) (hb:0<b) (hcheck:a*scaleI<b*iAbsLower I): (a:ℝ)/(b:ℝ) < |x|:=by
   have hs:0<(scaleI:ℝ):=by exact_mod_cast scaleI_pos
   have hb':0<(b:ℝ):=by exact_mod_cast hb
   have h1:(a:ℝ)*(scaleI:ℝ)<(b:ℝ)*(iAbsLower I:ℝ):=by exact_mod_cast hcheck

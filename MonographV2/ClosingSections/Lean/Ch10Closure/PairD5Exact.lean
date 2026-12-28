@@ -13,10 +13,14 @@ theorem d5_Q_reciprocal : Polynomial.reflect 4 d5Qactual=d5Qhat := by
   ext i
   by_cases hi:i≤4
   · rw [coeff_reflect,revAt_le hi]
-    interval_cases i <;> norm_num [d5Qactual,d5Qhat,alphaD4,betaD4,Polynomial.coeff_C_mul,Polynomial.coeff_X_pow]
+    interval_cases i <;> norm_num [d5Qactual,d5Qhat,alphaD4,betaD4,Polynomial.coeff_C_mul,Polynomial.coeff_X_pow,Polynomial.coeff_one,Polynomial.coeff_X]
   · rw [coeff_reflect,revAt_eq_self_of_lt (by omega)]
-    have h0:i≠0:=by omega;have h1:i≠1:=by omega;have h2:i≠2:=by omega;have h3:i≠3:=by omega;have h4:i≠4:=by omega
-    simp [d5Qactual,d5Qhat,Polynomial.coeff_C_mul,Polynomial.coeff_X_pow,h0,h1,h2,h3,h4]
+    have h0:i≠0:=by omega
+    have h1:i≠1:=by omega
+    have h2:i≠2:=by omega
+    have h3:i≠3:=by omega
+    have h4:i≠4:=by omega
+    simp [d5Qactual,d5Qhat,Polynomial.coeff_C_mul,Polynomial.coeff_X_pow,Polynomial.coeff_one,Polynomial.coeff_X,h0,h1,h2,h3,h4]
 theorem d5_G_reciprocal : Polynomial.reflect 20 witnessG=d5Ghat := by
   have hg : witnessG=X^20+X^16+C (2:ℝ)*X^15+X^14+X^13+X^11+X^10+X^9+X^8 := by
     unfold witnessG witnessT witnessH witnessL
@@ -25,10 +29,10 @@ theorem d5_G_reciprocal : Polynomial.reflect 20 witnessG=d5Ghat := by
   ext i
   by_cases hi:i≤20
   · rw [coeff_reflect,revAt_le hi]
-    interval_cases i <;> norm_num [d5Ghat,Polynomial.coeff_C_mul,Polynomial.coeff_X_pow]
+    interval_cases i <;> norm_num [d5Ghat,Polynomial.coeff_C_mul,Polynomial.coeff_X_pow,Polynomial.coeff_one]
   · rw [coeff_reflect,revAt_eq_self_of_lt (by omega)]
     have hn (j:Nat) (hj:j≤20):i≠j:=by omega
-    simp [d5Ghat,Polynomial.coeff_C_mul,Polynomial.coeff_X_pow,hn 0 (by decide),hn 4 (by decide),hn 5 (by decide),hn 6 (by decide),hn 7 (by decide),hn 8 (by decide),hn 9 (by decide),hn 10 (by decide),hn 11 (by decide),hn 12 (by decide),hn 13 (by decide),hn 14 (by decide),hn 15 (by decide),hn 16 (by decide),hn 20 (by decide)]
+    simp [d5Ghat,Polynomial.coeff_C_mul,Polynomial.coeff_X_pow,Polynomial.coeff_one,hn 0 (by decide),hn 4 (by decide),hn 5 (by decide),hn 6 (by decide),hn 7 (by decide),hn 8 (by decide),hn 9 (by decide),hn 10 (by decide),hn 11 (by decide),hn 12 (by decide),hn 13 (by decide),hn 14 (by decide),hn 15 (by decide),hn 16 (by decide),hn 20 (by decide)]
 def d5S : Polynomial ℝ := 1+C (-1/4:ℝ)*X^2+C (-1/4:ℝ)*X^3+C (19/32:ℝ)*X^4+C (19/16:ℝ)*X^5+C (55/128:ℝ)*X^6+C (1/128:ℝ)*X^7+C (-1133/2048:ℝ)*X^8+C (-17/512:ℝ)*X^9
 def d5R : Polynomial ℝ := 1+C (-3/4:ℝ)*X^2+C (-3/4:ℝ)*X^3+C (31/32:ℝ)*X^4+C (31/16:ℝ)*X^5
 theorem d5Qhat_coeff (i:Nat) : d5Qhat.coeff i = (1:ℝ)*(if i=0 then 1 else 0) + (1/2:ℝ)*(if i=2 then 1 else 0) + (1/2:ℝ)*(if i=3 then 1 else 0) := by

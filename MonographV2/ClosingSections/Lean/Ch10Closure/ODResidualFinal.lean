@@ -1,3 +1,4 @@
+import Mathlib.Data.Rat.BigOperators
 import Ch10Closure.ODRow00
 import Ch10Closure.ODRow01
 import Ch10Closure.ODRow02
@@ -145,6 +146,8 @@ def BQ (i:Fin 43) : List ℚ := match i.val with
   have h:=original_residual_rat i
   have hc (q : ℚ) : (Rat.castHom ℝ) q = (q:ℝ) := rfl
   simp only [Polynomial.coeff_map,hc]
-  exact_mod_cast h
+  have e := (Rat.cast_lt (K:=ℝ)).mpr h
+  simp only [Rat.cast_abs,Rat.cast_sum,Rat.cast_mul,Rat.cast_div,Rat.cast_one,Rat.cast_pow,Rat.cast_ofNat] at e
+  exact e
 #print axioms original_residual_real
 end Ch10Closure.OneDirection
