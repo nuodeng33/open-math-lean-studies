@@ -804,6 +804,41 @@ Each vertex now has a partial binary word, with an unspecified coordinate if nei
 
 Finally [Profile.split_count](Lean/LogRank/ProfileSum.lean) bounds the sum of the numbers of shattered coordinate sets on the two specified sides of a test by the original count. Recursively record one index on the smaller side, if present. Vertices avoiding all smaller sides are compatible. The [resulting code](Lean/LogRank/ProfileColors.lean) and the [subset count](Lean/LogRank/ProfileSize.lean) give the stated partition bound.
 
+## Variable reference words and the price of separate tests
+
+Let $g$ be a Boolean table on one vertex set. A [local gate](Lean/LogRank/VariableGates.lean) $F_x$ has $F_x(\varnothing)=1$. Use one family of sets $H_k$ of coordinates. For every $g(x,y)=0$ at least one endpoint, say $x$, must have $F_x(H_k)=0$ for some $k$ such that $a_i(x)\ne a_i(y)$ throughout $H_k$. The other endpoint may use a different rule. The two auxiliary tables are
+$$
+ W(x,k)=1-F_x(H_k),\qquad
+ B(x,(k,z))=\mathbf 1[a(x)|_{H_k}=a(z)|_{H_k}].
+$$
+Write $d,s$ for their respective real ranks. Let $r$ bound the full dictionary rank of each individual gate on **all** the address words. With $M=ds^2$ and $c=H(M+1)$, [Contexts.Describes.clusters](Lean/LogRank/ContextDimension.lean) gives at most
+$$
+  2^{c(c H(r)^2+1)}
+$$
+all-true classes. A [product space](Lean/LogRank/ContextCompression.lean) selects at most $M$ two-sided tests, each carrying a failure check on its first side only. In any shattered list the all-first word supplies one vertex whose gate fails on **every** selected set in the list. Shrink those sets to minimal failures for this one gate. All the prescribed address agreements and differences survive. The preceding orbit bound and partial-word coloring apply.
+
+For [shifted gates](Lean/LogRank/AddressShift.lean) $F_x(S)=f(\theta_x\oplus\mathbf 1_S)$ the full rank $r$ of $f$ suffices. With all inclusion-minimal failures from all references, [Contexts.match_rank](Lean/LogRank/ReferenceColumns.lean) gives $s\le r+1$. The same dictionary, toggled by **the reference where a test is minimal**, computes a column on the entire vertex set. If each vertex can select its own reference by reading its own addresses through one of $p$ public dictionaries, [Contexts.Supplied.response_bound](Lean/LogRank/PublicReferences.lean) gives $d\le p(r+1)$ by splitting the rows by that selection. Neither argument bounds the cost of an arbitrary private reference by the rank of the observed table.
+
+### A selector that realizes every reflexive table
+
+[Contexts.Selector.selector](Lean/LogRank/SelectorRank.lean) uses fixed false addresses on the control bits and addresses $a_i(v)=g(i,v)$ on the data bits. The control word encodes a vertex and the gate reads its data bit. At vertex $x$ take the private control for $x$ and set all data reference bits to true. A nonedge out of $x$ can be certified by changing data bit $x$. The observed rows of $g$ occur as columns of the full table. Each full column is a unary Boolean function of just one row, so the rank is between $\operatorname{rank}g$ and $\operatorname{rank}g+1$.
+
+* The response table on the minimal tests contains an identity of order $|X|$. Even if **any** subfamily of minimal tests is used, [Selector.unavoidable](Lean/LogRank/SelectorCover.lean) gives $|X|\le d+\omega$, where $\omega$ is the largest principal all-true square side length. A test detecting an actual nonedge cannot contain control bits, so a usable minimal test must be a data singleton. The uncovered vertices are a clique.
+* [Selector.gap](Lean/LogRank/MinimalGap.lean) fixes the very same addresses, controls and gate on two disjoint cliques of size $n$ each. The observed rank is at most two, the full rank at most three, and all adequate minimal families have $d\ge n$. Testing all data bits together gives $d\le1,s\le2$.
+* For arbitrary families of tests on this selector, [Selector.prices](Lean/LogRank/SelectorClasses.lean) improves the partition bound to $1+ds$. For a pure data test the response column is the membership vector. A [basis](Lean/LogRank/SelectorBill.lean) of at most $d$ such columns preserves their union. Its complement induces an all-true square. On each selected set the [pattern count](Lean/LogRank/SelectorPatterns.lean) is at most $s$, since representatives of distinct patterns distinguish an identity submatrix in $B$. Members with the same pattern are adjacent by reflexivity.
+
+### An obstruction even with nonminimal tests
+
+For every $n\ge1$, [Probes.barrier](Lean/LogRank/SelectorBarrier.lean) gives a symmetric reflexive graph of rank at most $8n^2+3$ that splits into two cliques. Its [ordinary interactive protocol](Lean/LogRank/ProbeProtocol.lean) has depth at most $2H(2(n+1))+H(2n)+1$. The selector has full rank at most $8n^2+4$, yet **every** valid finite test family in this representation satisfies
+$$
+  d\ge2^n\quad\text{or}\quad s\ge 2^{n+1}.
+$$
+In particular the restriction to this selector can lose exponentially even with full freedom to choose the tests. This is a limitation of the representation. The graph itself has the short protocol just described.
+
+Each clique contains a copy of the words $[q]^n$ and all probes $(i,z)$ with $z:[q]\to\{0,1\}$. Across the two cliques, pairs of words are nonedges, pairs of probes are edges, and a word $w$ and a probe have value $z(w_i)$. The [rank bound](Lean/LogRank/ProbeRank.lean) factors the missing edges by side, index and symbol. In the protocol both parties send their side and an optional probe index, then the word holder can return the symbol and the probe holder can output the bit.
+
+One of the two copies of the words must be covered completely by the basis tests. If a selected test contains words realizing $h$ symbols at one coordinate, opposite probes realize all $2^h$ patterns there. By [Probes.capacity](Lean/LogRank/ProbePatterns.lean), if $s<2^{u+1}$ then each test contains at most $u^n$ words on each side. Hence [Probes.tradeoff](Lean/LogRank/ProbeVolume.lean) gives $q^n\le d u^n$. Taking $q=2n$ and $u=n$ proves the stated alternative.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.

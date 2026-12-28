@@ -302,6 +302,15 @@ open Lean
 #print axioms LogRank.Address.Rule.clusters
 #print axioms LogRank.Address.shared
 #print axioms LogRank.Address.claim_iff_addresses
+#print axioms LogRank.Contexts.Describes.clusters
+#print axioms LogRank.Contexts.Supplied.clusters
+#print axioms LogRank.Contexts.Selector.selector
+#print axioms LogRank.Contexts.Selector.unavoidable
+#print axioms LogRank.Contexts.Selector.gap
+#print axioms LogRank.Contexts.Selector.prices
+#print axioms LogRank.Contexts.Probes.rank_graph
+#print axioms LogRank.Contexts.Probes.tradeoff
+#print axioms LogRank.Contexts.Probes.barrier
 
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
@@ -1707,7 +1716,72 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Address.shared,
     ``LogRank.Grid.claim_iff_every_layer,
     ``LogRank.Grid.Shared.protocol,
-    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Contexts.Describes.clusters, [
+    ``LogRank.Contexts.compress,
+    ``LogRank.Contexts.common_gate,
+    ``LogRank.Contexts.dimension,
+    ``LogRank.Address.Free.bound,
+    ``LogRank.Profile.color_vc,
+    ``LogRank.Orbit.sensitivity_rank,
+    ``LogRank.Dilute.rank_table]),
+  (``LogRank.Contexts.Supplied.clusters, [
+    ``LogRank.Contexts.combine,
+    ``LogRank.Contexts.Supplied.response_bound,
+    ``LogRank.Contexts.supply_entry,
+    ``LogRank.Contexts.Changes.clusters,
+    ``LogRank.Contexts.match_rank,
+    ``LogRank.Contexts.match_trigger,
+    ``LogRank.Contexts.shift_rank,
+    ``LogRank.Contexts.Describes.clusters]),
+  (``LogRank.Contexts.Selector.selector, [
+    ``LogRank.Contexts.Selector.response_lower,
+    ``LogRank.Contexts.Selector.describes,
+    ``LogRank.Contexts.Selector.lower,
+    ``LogRank.Contexts.Selector.upper,
+    ``LogRank.Contexts.Selector.single_query]),
+  (``LogRank.Contexts.Selector.unavoidable, [
+    ``LogRank.Contexts.Selector.forced,
+    ``LogRank.Contexts.Selector.uses_data,
+    ``LogRank.Contexts.Selector.read_control]),
+  (``LogRank.Contexts.Selector.gap, [
+    ``LogRank.Contexts.Selector.unavoidable,
+    ``LogRank.Contexts.Selector.costly,
+    ``LogRank.Contexts.Selector.upper,
+    ``LogRank.Contexts.Selector.joint_matches,
+    ``LogRank.Contexts.Selector.joint_describes,
+    ``LogRank.Contexts.Selector.joint_cost]),
+  (``LogRank.Contexts.Selector.prices, [
+    ``LogRank.Contexts.Selector.bill,
+    ``LogRank.Contexts.Selector.column_hits,
+    ``LogRank.Contexts.Selector.encode_test,
+    ``LogRank.Contexts.Selector.patterns,
+    ``LogRank.Contexts.Selector.label_classes,
+    ``LogRank.code_columns]),
+  (``LogRank.Contexts.Probes.rank_graph, [
+    ``LogRank.Contexts.Probes.miss_rank,
+    ``LogRank.Contexts.Probes.blocked_rank,
+    ``LogRank.rank_sub]),
+  (``LogRank.Contexts.Probes.tradeoff, [
+    ``LogRank.Contexts.Selector.bill,
+    ``LogRank.Contexts.Probes.one_side,
+    ``LogRank.Contexts.Probes.volume,
+    ``LogRank.Contexts.Probes.capacity,
+    ``LogRank.Contexts.Probes.box,
+    ``LogRank.Contexts.Probes.projected,
+    ``LogRank.Contexts.Selector.patterns]),
+  (``LogRank.Contexts.Probes.barrier, [
+    ``LogRank.Contexts.Probes.two,
+    ``LogRank.Contexts.Probes.rank_graph,
+    ``LogRank.Contexts.Probes.short,
+    ``LogRank.Contexts.Probes.finish,
+    ``LogRank.Contexts.Probes.final_read,
+    ``LogRank.Contexts.Probes.dichotomy,
+    ``LogRank.Contexts.Probes.tradeoff,
+    ``LogRank.Contexts.Selector.upper,
+    ``LogRank.Contexts.Selector.describes,
+    ``LogRank.sendLeft,
+    ``LogRank.sendRight])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
