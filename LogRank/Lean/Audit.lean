@@ -1781,7 +1781,62 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Contexts.Selector.upper,
     ``LogRank.Contexts.Selector.describes,
     ``LogRank.sendLeft,
-    ``LogRank.sendRight])]
+    ``LogRank.sendRight]),
+  (``LogRank.Literals.claim_iff_paired, [
+    ``LogRank.Literals.of_protocol,
+    ``LogRank.Literals.units,
+    ``LogRank.Literals.UnitFit.paired,
+    ``LogRank.Literals.SmallFit.cover,
+    ``LogRank.Literals.Fit.guards,
+    ``LogRank.Literals.increase,
+    ``LogRank.Literals.hull,
+    ``LogRank.Profile.color_vc,
+    ``LogRank.claim_iff_covers]),
+  (``LogRank.Literals.short_signed, [
+    ``LogRank.Literals.maximal,
+    ``LogRank.Literals.Free.card,
+    ``LogRank.Literals.length_bound,
+    ``LogRank.Literals.read_sums,
+    ``LogRank.Literals.encode_sums,
+    ``LogRank.Literals.signed,
+    ``LogRank.Literals.swap_member,
+    ``LogRank.Literals.split_signs,
+    ``LogRank.Scores.column_read]),
+  (``LogRank.Literals.column_bound, [
+    ``LogRank.Literals.shrink,
+    ``LogRank.Literals.descend,
+    ``LogRank.Literals.lost,
+    ``LogRank.Literals.separate,
+    ``LogRank.Literals.Full.extend_two,
+    ``LogRank.Profile.choose_side,
+    ``LogRank.Profile.small_size]),
+  (``LogRank.Literals.examples, [
+    ``LogRank.Literals.table_rank,
+    ``LogRank.Literals.cheap,
+    ``LogRank.Literals.Separates.full,
+    ``LogRank.Literals.exists_family,
+    ``LogRank.Literals.project_count,
+    ``LogRank.Literals.overwrite,
+    ``LogRank.sendLeft,
+    ``LogRank.sendRight]),
+  (``LogRank.Literals.every_signed, [
+    ``LogRank.Literals.split_signs,
+    ``LogRank.Literals.Fit.guards,
+    ``LogRank.Literals.Free.card,
+    ``LogRank.Literals.direct,
+    ``LogRank.Literals.actual,
+    ``LogRank.Literals.column_bound]),
+  (``LogRank.Literals.not_pinned, [
+    ``LogRank.Literals.examples_gap,
+    ``LogRank.Literals.examples,
+    ``LogRank.Literals.obstruction,
+    ``LogRank.Literals.cubic_small,
+    ``LogRank.Literals.example_height,
+    ``LogRank.Literals.column_bound]),
+  (``LogRank.Literals.examples_gap, [
+    ``LogRank.Literals.obstruction,
+    ``LogRank.Literals.of_protocol,
+    ``LogRank.Literals.examples])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

@@ -839,6 +839,35 @@ Each clique contains a copy of the words $[q]^n$ and all probes $(i,z)$ with $z:
 
 One of the two copies of the words must be covered completely by the basis tests. If a selected test contains words realizing $h$ symbols at one coordinate, opposite probes realize all $2^h$ patterns there. By [Probes.capacity](Lean/LogRank/ProbePatterns.lean), if $s<2^{u+1}$ then each test contains at most $u^n$ words on each side. Hence [Probes.tradeoff](Lean/LogRank/ProbeVolume.lean) gives $q^n\le d u^n$. Taking $q=2n$ and $u=n$ proves the stated alternative.
 
+## Paired tests on cells of one color
+
+For $f:X\times Y\to\{0,1\}$ and a chosen bit $b$, assign $m$ binary tests $U_i$ to the row party and $m$ binary tests $V_i$ to the column party. At a cell $(x,y)$ of color $b$, write a **partial word**. Position $i$ specifies $t$ precisely when $U_i(x)=V_i(y)=t$. The dimension $d$ bounds the number of positions on which these partial words realize every binary pattern with all selected positions specified. The ordinary dimension of either party alone can be much larger.
+
+Call the tests valid for color $b$ if any two compatible words from cells $(x,y),(x',y')$ force $f(x,y')=b$. Compatibility means no position is specified with opposite values. [Literals.covers](Lean/LogRank/CellTests.lean) and [Literals.Fit.guards](Lean/LogRank/PairedTests.lean) give the following implications.
+
+1. Valid tests of dimension at most $d$ yield a monochromatic cover of the chosen color with at most $2^{H(m+1)(H(m+1)d+1)}$ rectangles. Color the partial words by the earlier lemma and take Cartesian hulls.
+2. A sufficient condition for validity is that $a(x)+c(y)+\sum_i w_i U_i(x)V_i(y)$ approximate the indicator of color $b$ entrywise with error **strictly** less than $1/4$, with real $w_i\ge0$ and unrestricted real offsets. For compatible cells each product term has nonpositive mixed difference. One wrong cross entry would make the mixed difference of the approximating score positive.
+3. A [protocol of depth $h$](Lean/LogRank/UnitPartition.lean) gives exact unit-weight tests of length at most $2^h$ with dimension at most one. The rectangles of the desired leaves partition the color. The all-ones assignment already rules out any two shattered positions.
+
+Thus [Literals.claim_iff_paired](Lean/LogRank/PairedCriterion.lean) gives an equivalence with finding such approximate representations for the two colors separately with $H(m),d$ bounded by a fixed polynomial in $H(r)$. It leaves the unrestricted existence question open.
+
+### Short signed decompositions and a restriction on one party
+
+We implemented the argument of [Hambardzumyan, Lovett and Shirley, Section 2](https://arxiv.org/abs/2510.02583) in [FreeSums](Lean/LogRank/FreeSums.lean), [FreeCounting](Lean/LogRank/FreeCounting.lean) and [SignedColumns](Lean/LogRank/SignedColumns.lean). For an indicator matrix of rank $r_b$, select a maximal set $S$ of columns with distinct subset sums. Its size $s$ satisfies $2^s\le(s+1)^{r_b}$, hence $s\le(2H(r_b)+4)r_b$. Every column is a difference of two subset sums from $S$. Reversing bits and adding offsets gives exact paired tests of length $2s$. This controls length alone.
+
+Suppose any assignment on any at most $t$ distinct columns can be realized by a row. Require each $U_i(x)$ to have a certificate of at most $k$ actual column values at $x$, chosen freely for each $x,i$. The $V_i$ may be entirely arbitrary. Under just validity, [Literals.column_bound](Lean/LogRank/ColumnBound.lean) proves
+$$
+ k(H(m+1)d+1)+2\le t\quad\Longrightarrow\quad
+ |Y|\le t\,2^{H(m+1)(H(m+1)d+1)}.
+$$
+On the current row restriction keep the tests still taking both values. For each such test choose the specified side halving the number of shattered sets. At most one column outside the pinned list avoids all those choices. Two such columns would be indistinguishable on every live test, contradicting [two-column separation](Lean/LogRank/ColumnPins.lean). Split the remaining columns by those choices and [pin the corresponding bit](Lean/LogRank/ColumnBuckets.lean) on the row side. Recurring for the indicated number of steps gives the count.
+
+For every $t>0$ there is a table with $2^t$ columns having the assignment property, rank at most $(t^2+1)2t^2$ and an ordinary protocol of cost $O(\log(2t))$. A row consists of a projection index and an arbitrary binary dictionary on $2t^2$ symbols. A [counting argument](Lean/LogRank/ColumnProjections.lean) produces $t^2+1$ projections such that any length-$t$ list of columns can be separated by some projection. Repeated column names are allowed. The [protocol](Lean/LogRank/ProjectionCost.lean) sends the index, one symbol and one bit.
+
+* [Literals.examples_gap](Lean/LogRank/ProbeObstruction.lean) shows that imposing $\log_2 m,k,d\le h$ forces $t\le2(h+2)^3+2$. It includes the short unrestricted protocol and the resulting unrestricted paired representations for the same table.
+* [Literals.every_signed](Lean/LogRank/SignedObstruction.lean) applies to **every** choice of the signed column representation above. The first party's individual tests have one-column certificates.
+* [Literals.not_pinned](Lean/LogRank/NoPinnedCriterion.lean) rules out every uniform polylogarithmic bound for the restricted tests, even on a single fixed color. Only the first party is restricted. This is not a lower bound on unrestricted communication.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.
