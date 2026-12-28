@@ -10,6 +10,8 @@ import PicardLifts
 import BlockPenalty
 import Fusion
 import MenuBounds
+import Passage
+import ExactCube
 
 #print axioms SignedLoop.detect_not_hidden
 #print axioms SignedLoop.balanced_exact
@@ -118,3 +120,55 @@ import MenuBounds
 #print axioms MenuBounds.optimal_profiles
 #print axioms MenuBounds.face_index
 #print axioms MenuBounds.integer_capacity
+#print axioms Passage.same_log
+#print axioms Passage.log_end
+#print axioms Passage.must_meet_zero
+#print axioms Passage.neg_interval
+#print axioms Passage.reflection
+#print axioms Passage.critical
+#print axioms Passage.bounds
+#print axioms Passage.positive_axis
+#print axioms Passage.axis
+#print axioms Passage.monotone_term
+#print axioms Passage.semicircle_cost
+#print axioms Passage.end_lo
+#print axioms Passage.end_hi
+#print axioms Passage.ordered
+#print axioms Passage.extreme
+#print axioms Passage.middle
+#print axioms Passage.tilt_range
+#print axioms Passage.tilt_zero
+#print axioms Passage.tilt_one
+#print axioms Passage.endpoints
+#print axioms Passage.arc_cost
+#print axioms Passage.high_arc
+#print axioms Passage.low_arc
+#print axioms Passage.any_slice
+#print axioms Passage.lower_slice
+#print axioms Passage.two_suffice
+#print axioms Passage.best_of_two
+#print axioms Passage.switch_point
+#print axioms Passage.uniform_lower
+#print axioms Passage.uniform_minimum
+#print axioms Passage.additive_error
+#print axioms Passage.no_continuous_winner
+#print axioms Passage.change_bound
+#print axioms Passage.change_at_zero
+#print axioms Passage.change_at_one
+#print axioms Passage.budget_pair
+#print axioms ExactCube.cone_continuous
+#print axioms ExactCube.line_continuous
+#print axioms ExactCube.line_cone
+#print axioms ExactCube.line_left
+#print axioms ExactCube.line_right
+#print axioms ExactCube.same_origin
+#print axioms ExactCube.forced_up
+#print axioms ExactCube.forced_down
+#print axioms ExactCube.through_origin
+#print axioms ExactCube.opposite
+#print axioms ExactCube.closed_hits
+#print axioms ExactCube.closed_cost
+#print axioms ExactCube.separate
+#print axioms ExactCube.exponential
+#print axioms ExactCube.covers
+#print axioms ExactCube.exact_size

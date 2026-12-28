@@ -24,7 +24,11 @@ Fusion 6c67bfa9a806d1a4342c7cbe6e3e2d642c023d14e02e5d06dc1bd8bdcfc61d5c
 $ lean -j1 --trust=0 -DwarningAsError=true -o Fusion.olean Fusion.lean
 MenuBounds 84216258a3ac1a22188aebda160b5a79e6672a27dd6ed38afccfe84d5590af00
 $ lean -j1 --trust=0 -DwarningAsError=true -o MenuBounds.olean MenuBounds.lean
-Audit 9433ba64e2e1ec01ecefbd85520eb3c866c8b56ff252d63bfc764930bbe6aeee
+Passage 6bfd75b84ae56d9aac4be49413670763dc9801880c70d50a5630b95321c5decc
+$ lean -j1 --trust=0 -DwarningAsError=true -o Passage.olean Passage.lean
+ExactCube e6737d87f9691b645d160f561e1019c28f23523bccf6cee345f0a7c63b09c500
+$ lean -j1 --trust=0 -DwarningAsError=true -o ExactCube.olean ExactCube.lean
+Audit 78679bc81f66f27f3138d985eee1b1861ea44e0be57df258ffa1bf5013c68dde
 $ lean -j1 --trust=0 -DwarningAsError=true -o Audit.olean Audit.lean
 'SignedLoop.detect_not_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SignedLoop.balanced_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -133,7 +137,59 @@ $ lean -j1 --trust=0 -DwarningAsError=true -o Audit.olean Audit.lean
 'MenuBounds.optimal_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MenuBounds.face_index' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MenuBounds.integer_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
-Axiom audit PASS: 107 declarations
+'Passage.same_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.log_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.must_meet_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.neg_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.positive_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.monotone_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.semicircle_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.end_lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.end_hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.tilt_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.tilt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.tilt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.arc_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.high_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.low_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.any_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.lower_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.two_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.best_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.switch_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.uniform_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.uniform_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.additive_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.no_continuous_winner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.change_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.change_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.change_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.budget_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactCube.cone_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactCube.line_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactCube.line_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactCube.line_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactCube.line_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactCube.same_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactCube.forced_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactCube.forced_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactCube.through_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactCube.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactCube.closed_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactCube.closed_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactCube.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactCube.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactCube.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactCube.exact_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 159 declarations
 $ leanchecker --verbose SignedLoop
 replaying SignedLoop
 $ leanchecker --verbose WindingCost
@@ -158,6 +214,10 @@ $ leanchecker --verbose Fusion
 replaying Fusion
 $ leanchecker --verbose MenuBounds
 replaying MenuBounds
+$ leanchecker --verbose Passage
+replaying Passage
+$ leanchecker --verbose ExactCube
+replaying ExactCube
 $ leanchecker --verbose --fresh Audit
 replaying Audit with --fresh
 Kernel replay PASS

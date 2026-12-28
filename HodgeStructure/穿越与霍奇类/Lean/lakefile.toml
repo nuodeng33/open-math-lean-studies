@@ -1,6 +1,6 @@
 name = "nodal_response"
 version = "0.1.0"
-defaultTargets = ["SignedLoop","WindingCost","SamplesGraph","PeriodTest","ProjectionCount","CentralBlocks","SexticPencil","PencilTransport","PicardLifts","BlockPenalty","Fusion","MenuBounds","Audit"]
+defaultTargets = ["SignedLoop","WindingCost","SamplesGraph","PeriodTest","ProjectionCount","CentralBlocks","SexticPencil","PencilTransport","PicardLifts","BlockPenalty","Fusion","MenuBounds","Passage","ExactCube","Audit"]
 
 [leanOptions]
 autoImplicit = false
@@ -45,6 +45,12 @@ name = "Fusion"
 
 [[lean_lib]]
 name = "MenuBounds"
+
+[[lean_lib]]
+name = "Passage"
+
+[[lean_lib]]
+name = "ExactCube"
 
 [[lean_lib]]
 name = "Audit"
