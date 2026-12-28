@@ -1065,6 +1065,23 @@ The matrix version [Angle.Bridge.test](Lean/LogRank/GaussianBridge.lean) works a
 
 This controls change under a specified coupling. It does not bound the distance to the unconditional mean, guarantee a small absolute cost $m_a$, or yield a polylogarithmic protocol.
 
+## Opposite answers and finite protocols
+
+For a kernel $K=K_t$ on row points, a sign column $s$ and an anchor $x$, let $k=K(\cdot,x)$. In [Angle.Separates](Lean/LogRank/OppositeSpan.lean) a number $c\ge0$ is admissible when
+$$
+ (1+4c)(v^\mathsf T k)^2\le v^\mathsf T K v
+$$
+for every $v$ supported on answers opposite to $s(x)$. Zero is always admissible. For $c>0$ this is [equivalent](Lean/LogRank/OppositeWitness.lean) to a readout worth one at $x$, zero on opposite answers and of squared kernel norm at most $1+1/(4c)$. All other values are unrestricted. A full-column Gaussian fit of squared cost $1+E$ suffices when $c E\le1$. The more general condition can also be checked by a [polynomial on differences](Lean/LogRank/WitnessWords.lean) with ordered coefficients in the basis $\sqrt{t^\ell/\ell!}\,(z_i-z_x)^{\otimes\ell}$.
+
+* The entrywise product of two kernels on the same labels admits $c+c'+4cc'$. In particular $1+4c$ compounds multiplicatively. This statement allows singular kernels.
+* Let $L$ be the positive square root of the Gaussian Gram matrix at scale $nt$ weighted by $\sqrt p$ on both sides. Under the probability weights $L_{ij}^2$ the [disagreement probability](Lean/LogRank/PartialPrediction.lean) is at most $\sum_x p_x(1+4c_x)^{-n}$. Twice the sum over just one side of the cut is also a bound, for either side. These probabilities for different labels refer to the same coupling. The proof compares a symmetric projection to a diagonal prediction. A separate [commutator estimate](Lean/LogRank/CreditMeter.lean) gives a second bound for full fits.
+
+* If $d\ge1$ and $8nt\,\mathbb E_p\|z_x\|^2\le d$, Taylor truncation through degree $d-1$ omits trace at most $1/8$ and uses rank at most $(a+1)^d$ in $a$ coordinates. For uniform $p$, [any event](Lean/LogRank/CoupledEvent.lean) of coupling probability at least $1/2$ has a fibre containing at least $1/(8(a+1)^d)$ of the rows. This uses the truncation idea of [Luo §6.1](https://hexagonmath.org/pdf/2612.02635v1).
+* [Angle.fit_messages](Lean/LogRank/CreditProtocol.lean) gives a one-way row description followed by one answer bit under a total-error condition on a separating column list. This criterion alone is too strong for the conjecture.
+* [Angle.masked_protocol](Lean/LogRank/MaskedProtocol.lean) allows either orientation independently on every pair of sampled lists of length $2^h$. Set $m=32Rh$ for rank cap $R>0$ and $h>0$. Take a subtable of $r'$ row positions and at least $4m$ column positions. It suffices that the sum of the disagreement bounds is at most $(k+1)/2$, with $2k\le m$ and $8(a+1)^d16^k m\le r'$. The row mean in the condition on $d$ uses this subtable. The proof finds a Hamming ball, keeps a monochromatic square of side $m$ and calls the existing rank recursion. The resulting cost is at most $H(R)((2+H(R))16h+4+H(R))+4$ bits.
+
+The last two claims are sufficient conditions. A uniform low-cost family of witnesses has not been established for general tables.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.

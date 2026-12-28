@@ -2478,7 +2478,111 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Angle.some_step,
     ``LogRank.Angle.stable_step,
     ``LogRank.Angle.Bridge.labels,
-    ``LogRank.Angle.factor_gap])]
+    ``LogRank.Angle.factor_gap]),
+  (``LogRank.Angle.Bridge.meter, [
+    ``LogRank.Angle.at_form,
+    ``LogRank.Angle.right_meter,
+    ``LogRank.Angle.represent_bound,
+    ``LogRank.Angle.skew_root,
+    ``LogRank.Angle.two_entries]),
+  (``LogRank.Angle.Fit.credit_spec, [
+    ``LogRank.Angle.credit_iff,
+    ``LogRank.Angle.off_anchor,
+    ``LogRank.Angle.form_cs,
+    ``LogRank.Angle.center_pos,
+    ``LogRank.Angle.Fit.center]),
+  (``LogRank.Angle.Bridge.sign_bound, [
+    ``LogRank.Angle.Bridge.price_bound,
+    ``LogRank.Angle.Bridge.meter,
+    ``LogRank.Angle.credit.bound,
+    ``LogRank.Angle.credit.times,
+    ``LogRank.Angle.credit.product,
+    ``LogRank.Angle.delta_sq]),
+  (``LogRank.Angle.Bridge.compound, [
+    ``LogRank.Angle.Bridge.both_sides,
+    ``LogRank.Angle.Bridge.one_side,
+    ``LogRank.Angle.Bridge.projected,
+    ``LogRank.Angle.symmetric_prediction,
+    ``LogRank.Angle.projection,
+    ``LogRank.Angle.Separates.times,
+    ``LogRank.Angle.Separates.product,
+    ``LogRank.Angle.joint_form]),
+  (``LogRank.Angle.Bridge.simultaneous, [
+    ``LogRank.Angle.error_sum,
+    ``LogRank.Angle.Bridge.compound]),
+  (``LogRank.Angle.Bridge.oriented, [
+    ``LogRank.Angle.error_sum,
+    ``LogRank.Angle.Bridge.one_side]),
+  (``LogRank.Angle.Bridge.compression, [
+    ``LogRank.Angle.mass_project,
+    ``LogRank.Angle.success_low,
+    ``LogRank.OrthogonalBound.trace,
+    ``LogRank.Angle.trace_mixed]),
+  (``LogRank.Angle.Bridge.estimate, [
+    ``LogRank.Angle.Bridge.compression,
+    ``LogRank.Angle.projector_tail,
+    ``LogRank.Angle.projector_lower,
+    ``LogRank.Angle.projector_rank,
+    ``LogRank.Angle.exp_first,
+    ``LogRank.Angle.price_rank]),
+  (``LogRank.Angle.fit_messages, [
+    ``LogRank.Angle.Fit.credit_spec,
+    ``LogRank.Angle.messages,
+    ``LogRank.computes_row_count,
+    ``LogRank.Angle.Bridge.simultaneous,
+    ``LogRank.Angle.Bridge.oriented,
+    ``LogRank.Angle.Bridge.estimate]),
+  (``LogRank.Angle.common_price, [
+    ``LogRank.Angle.questions_exist,
+    ``LogRank.row_separator,
+    ``LogRank.Angle.messages,
+    ``LogRank.Angle.uniform_safe]),
+  (``LogRank.Angle.credit.separates, [
+    ``LogRank.Angle.credit.opposite,
+    ``LogRank.Angle.credit.slice_le]),
+  (``LogRank.Angle.cluster, [
+    ``LogRank.Angle.Bridge.large_event,
+    ``LogRank.Angle.Bridge.event_bound,
+    ``LogRank.Angle.event_low,
+    ``LogRank.Angle.projector_tail,
+    ``LogRank.Angle.Bridge.expected_loss,
+    ``LogRank.Angle.close_sum]),
+  (``LogRank.Angle.local_square, [
+    ``LogRank.Angle.majority,
+    ``LogRank.Angle.close_error,
+    ``LogRank.Angle.rectangle,
+    ``LogRank.Angle.iterate,
+    ``LogRank.Angle.little_loss,
+    ``LogRank.Angle.slight_loss,
+    ``LogRank.Angle.cluster]),
+  (``LogRank.Angle.obstruction, [
+    ``LogRank.Angle.protocol,
+    ``LogRank.Angle.Subtest.square,
+    ``LogRank.Angle.local_square,
+    ``LogRank.Angle.Bridge.event_bound,
+    ``LogRank.Grid.Ramsey.protocol,
+    ``LogRank.Angle.Separates.times]),
+  (``LogRank.Angle.separates_iff, [
+    ``LogRank.Angle.Witness.separates,
+    ``LogRank.Angle.cancel_opposites,
+    ``LogRank.Ridge.split_orthogonal]),
+  (``LogRank.Angle.words_separate, [
+    ``LogRank.Angle.Germ.separates,
+    ``LogRank.Angle.Germ.of_features,
+    ``LogRank.Angle.features_prod,
+    ``LogRank.Angle.Witness.separates]),
+  (``LogRank.Angle.masked_protocol, [
+    ``LogRank.Angle.words_separate,
+    ``LogRank.Angle.Separates.times,
+    ``LogRank.Angle.Separates.joint,
+    ``LogRank.Angle.Bridge.projected,
+    ``LogRank.Angle.projector_tail,
+    ``LogRank.Angle.close_sum,
+    ``LogRank.Angle.iterate,
+    ``LogRank.Angle.local_square,
+    ``LogRank.Grid.Ramsey.protocol,
+    ``LogRank.Angle.protocol,
+    ``LogRank.Angle.Enough.test])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
