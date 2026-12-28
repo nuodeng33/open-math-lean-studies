@@ -16,12 +16,9 @@ def background (d : Data) : Background :=
 def splice (b d : Data) : Data :=
   ⟨d.P,(d.a.1,b.a.2.1,d.a.2.2),d.W,b.N,d.oldG,d.oldY⟩
 
-private theorem translate {A : Type} [AddCommGroup A] (x y : A) : x+(y-x)=y := by
-  rw [add_comm,sub_add_cancel]
-
 theorem move_to (b d : Data) :
     b.move (background d - background b) = splice b d := by
-  simp [Data.move,background,splice,perturb,translate]
+  simp [Data.move,background,splice,perturb]
 
 theorem rows_to (A : Rows) (u : ℝ) (x z : Six) :
     x + (1/4:ℝ) • (rowsVector (A.combine (readRows x) u (-4)) -
