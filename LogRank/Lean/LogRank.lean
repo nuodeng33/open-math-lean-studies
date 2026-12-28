@@ -74,3 +74,7 @@ public import LogRank.TwiceResult
 public import LogRank.HorizonResult
 public import LogRank.HorizonCover
 public import LogRank.ExchangeHankel
+public import LogRank.GapResult
+public import LogRank.BandsResult
+public import LogRank.ShiftOptimal
+public import LogRank.ShiftScale

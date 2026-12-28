@@ -423,7 +423,27 @@ open Lean
 #print axioms LogRank.Exchange.uniform_bound
 #print axioms LogRank.Exchange.variable_bound
 
-private def expected : List (Name × List Name) := [
+#print axioms LogRank.Gap.linear_iff_clog
+#print axioms LogRank.Gap.unbounded
+#print axioms LogRank.Gap.logarithmic
+
+#print axioms LogRank.Bands.test_iff
+#print axioms LogRank.Bands.moments_iff
+#print axioms LogRank.Bands.sharp
+#print axioms LogRank.Bands.filtered
+#print axioms LogRank.Exchange.square_bound
+
+#print axioms LogRank.Translates.binary
+#print axioms LogRank.Translates.optimal
+#print axioms LogRank.Translates.price
+
+#print axioms LogRank.Translates.sparse_difference
+#print axioms LogRank.Translates.sampled_protocol
+#print axioms LogRank.Translates.binary_binomial
+#print axioms LogRank.Translates.binary_power
+#print axioms LogRank.Translates.comparison
+
+private def checkList0 : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
     ``LogRank.width_rank,
@@ -527,7 +547,9 @@ private def expected : List (Name × List Name) := [
     ``LogRank.TwinMinor.basis_model]),
   (``LogRank.rich_rows, [
     ``LogRank.packing_exponent,
-    ``LogRank.twin_tradeoff]),
+    ``LogRank.twin_tradeoff])]
+
+private def checkList1 : List (Name × List Name) := [
   (``LogRank.rich_either, [
     ``LogRank.rich_rows]),
   (``LogRank.TwinMinor.rows_bound, [
@@ -651,7 +673,9 @@ private def expected : List (Name × List Name) := [
     ``LogRank.StripStep.compute,
     ``LogRank.finite_reduction,
     ``LogRank.sendLeft,
-    ``LogRank.Greedy.rate_step]),
+    ``LogRank.Greedy.rate_step])]
+
+private def checkList2 : List (Name × List Name) := [
   (``LogRank.ZeroBlock.weighted, [
     ``LogRank.ZeroBlock.finish,
     ``LogRank.ZeroBlock.advance,
@@ -806,7 +830,9 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Energy.basis_rank]),
   (``LogRank.Relations.specialize, [
     ``LogRank.Relations.detect,
-    ``LogRank.Relations.joint_bound]),
+    ``LogRank.Relations.joint_bound])]
+
+private def checkList3 : List (Name × List Name) := [
   (``LogRank.Relations.Encoded.of_dim, [
     ``LogRank.Relations.expand]),
   (``LogRank.Deficit.menu, [
@@ -927,7 +953,9 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Paired.remove_cut]),
   (``LogRank.Paired.paired_powers, [
     ``LogRank.Paired.coupled_fill,
-    ``LogRank.ProductGrowth.same_powers]),
+    ``LogRank.ProductGrowth.same_powers])]
+
+private def checkList4 : List (Name × List Name) := [
   (``LogRank.Paired.rate, [
     ``LogRank.Paired.slice_bound,
     ``LogRank.Paired.Rate.tail,
@@ -1061,7 +1089,9 @@ private def expected : List (Name × List Name) := [
   (``LogRank.Unified.Guard.lists, [
     ``LogRank.Paired.joint_interval,
     ``LogRank.Paired.no_column,
-    ``LogRank.Paired.small_list]),
+    ``LogRank.Paired.small_list])]
+
+private def checkList5 : List (Name × List Name) := [
   (``LogRank.Unified.failure_iff_family, [
     ``LogRank.Unified.guarded_power,
     ``LogRank.Unified.Guard.joint,
@@ -1205,7 +1235,9 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Extracts.compute]),
   (``LogRank.SignTest.Separates.protocol, [
     ``LogRank.SignTest.Available.protocol,
-    ``LogRank.SignTest.positive_cost]),
+    ``LogRank.SignTest.positive_cost])]
+
+private def checkList6 : List (Name × List Name) := [
   (``LogRank.OrthogonalBound.make, [
     ``LogRank.Ridge.split_orthogonal,
     ``LogRank.OrthogonalBound.trace]),
@@ -1389,7 +1421,9 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Signal.product_witness,
     ``LogRank.Signal.layer,
     ``LogRank.Signal.tilted,
-    ``LogRank.Correlation.family_of_failure]),
+    ``LogRank.Correlation.family_of_failure])]
+
+private def checkList7 : List (Name × List Name) := [
   (``LogRank.Signal.interaction_square, [
     ``LogRank.Signal.offset_left,
     ``LogRank.Signal.offset_right,
@@ -1588,7 +1622,9 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Grid.clique_from_menus,
     ``LogRank.Grid.same_class,
     ``LogRank.covers_iff_menu,
-    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
+
+private def checkList8 : List (Name × List Name) := [
   (``LogRank.Grid.claim_iff_log_clique, [
     ``LogRank.Grid.all_layers,
     ``LogRank.Grid.EveryLayer.restrict,
@@ -1788,7 +1824,9 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Orbit.endpoint,
     ``LogRank.Orbit.sensitivity,
     ``Polynomial.Chebyshev.T_derivative_eq_U,
-    ``Polynomial.Chebyshev.eval_iterate_derivative_le_of_forall_abs_le_one]),
+    ``Polynomial.Chebyshev.eval_iterate_derivative_le_of_forall_abs_le_one])]
+
+private def checkList9 : List (Name × List Name) := [
   (``LogRank.Address.Rule.compress, [
     ``LogRank.Address.cut_exists,
     ``LogRank.Address.crossed_iff,
@@ -2008,7 +2046,9 @@ private def expected : List (Name × List Name) := [
   (``LogRank.Panels.gap_of_charge, [
     ``LogRank.Panels.one_cover,
     ``LogRank.MenuObservation.gap,
-    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
+
+private def checkList10 : List (Name × List Name) := [
   (``LogRank.Panels.one_observation, [
     ``LogRank.Panels.one_cover,
     ``LogRank.MenuObservation.decode,
@@ -2192,7 +2232,9 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Saddle.test_large,
     ``LogRank.Saddle.test_bound,
     ``LogRank.Saddle.relative,
-    ``LogRank.Saddle.fee_small]),
+    ``LogRank.Saddle.fee_small])]
+
+private def checkList11 : List (Name × List Name) := [
   (``LogRank.Saddle.robust_width, [
     ``LogRank.Saddle.relative,
     ``LogRank.Saddle.robust_constraint]),
@@ -2349,7 +2391,9 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Corners.energy_lost,
     ``LogRank.Corners.level_loss,
     ``LogRank.Saddle.reward,
-    ``LogRank.Saddle.upper]),
+    ``LogRank.Saddle.upper])]
+
+private def checkList12 : List (Name × List Name) := [
   (``LogRank.Corners.pack, [
     ``LogRank.Corners.select_both,
     ``LogRank.Corners.ball_size,
@@ -2527,7 +2571,9 @@ private def expected : List (Name × List Name) := [
   (``LogRank.Angle.Match.test, [
     ``LogRank.Angle.coupled,
     ``LogRank.Angle.Match.blocks,
-    ``LogRank.Angle.mass_collect]),
+    ``LogRank.Angle.mass_collect])]
+
+private def checkList13 : List (Name × List Name) := [
   (``LogRank.Angle.kernel_pos, [
     ``LogRank.Angle.outer,
     ``LogRank.Angle.powers,
@@ -2741,7 +2787,9 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Angle.task_bits,
     ``LogRank.Angle.compatible_price,
     ``LogRank.Angle.words_separate,
-    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
+
+private def checkList14 : List (Name × List Name) := [
   (``LogRank.Angle.claim_iff_masks, [
     ``LogRank.Angle.rich_lists_protocol,
     ``LogRank.Angle.tiny_mask,
@@ -2948,7 +2996,9 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Match.amplifier_complete,
     ``LogRank.Match.amplifier_sound,
     ``LogRank.Compression.Sketch.double,
-    ``LogRank.Compression.shrink_exists]),
+    ``LogRank.Compression.shrink_exists])]
+
+private def checkList15 : List (Name × List Name) := [
   (``LogRank.Jet.eval_cut, [
     ``LogRank.Jet.cut_eval]),
   (``LogRank.Jet.mix_bound, [
@@ -3128,7 +3178,9 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Rounds.test_rank,
     ``LogRank.Jet.listRank_single_square,
     ``LogRank.Rounds.rich,
-    ``LogRank.Angle.rich_lists_protocol]),
+    ``LogRank.Angle.rich_lists_protocol])]
+
+private def checkList16 : List (Name × List Name) := [
   (``LogRank.Rounds.rate, [
     ``LogRank.Rounds.power_inequality,
     ``LogRank.Rounds.near_root,
@@ -3451,7 +3503,9 @@ private def expected : List (Name × List Name) := [
     ``LogRank.NilTest.moment_span,
     ``LogRank.NilTest.dot_zero,
     ``LogRank.NilTest.bounded_mixChain,
-    ``LogRank.NilTest.detector_dot]),
+    ``LogRank.NilTest.detector_dot])]
+
+private def checkList17 : List (Name × List Name) := [
   (``LogRank.NilTest.late_boolean, [
     ``LogRank.NilTest.failure_at,
     ``LogRank.NilTest.Failure.sign,
@@ -3715,7 +3769,187 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Exchange.local_cross,
     ``LogRank.Exchange.join_product,
     ``LogRank.Exchange.slot_gram,
-    ``LogRank.Exchange.site_commute])]
+    ``LogRank.Exchange.site_commute]),
+  (``LogRank.Gap.linear_iff_clog, [
+    ``LogRank.Gap.linear_iff,
+    ``LogRank.Gap.necessary,
+    ``LogRank.Gap.from_enough,
+    ``LogRank.Gap.upper,
+    ``LogRank.Gap.lower,
+    ``LogRank.Gap.output_mem,
+    ``LogRank.Gap.hit_sq,
+    ``LogRank.Gap.pure_lower,
+    ``LogRank.Gap.leading_ratio,
+    ``LogRank.Gap.residual_column,
+    ``LogRank.Gap.clear,
+    ``LogRank.Gap.shared_top,
+    ``LogRank.Gap.square_cost,
+    ``LogRank.Exchange.normalized_bound,
+    ``LogRank.Exchange.orbit_energy,
+    ``LogRank.Square.hankel_product]),
+  (``LogRank.Gap.unbounded, [
+    ``LogRank.Gap.linear_iff_clog,
+    ``LogRank.Gap.lower]),
+  (``LogRank.Gap.logarithmic, [
+    ``LogRank.Gap.linear_iff_clog,
+    ``LogRank.Gap.upper]),
+  (``LogRank.Bands.test_iff, [
+    ``LogRank.Bands.arrays_iff,
+    ``LogRank.Bands.cube_iff,
+    ``LogRank.Bands.all_arrays,
+    ``LogRank.Bands.all_moments,
+    ``LogRank.Exchange.gap,
+    ``LogRank.Bands.admissible,
+    ``LogRank.Bands.cubic_lower,
+    ``LogRank.Bands.emit_sq,
+    ``LogRank.Bands.entry_sq,
+    ``LogRank.Bands.entry_lower,
+    ``LogRank.Bands.pulse_eigen,
+    ``LogRank.Bands.residual,
+    ``LogRank.Bands.witness_mem,
+    ``LogRank.Bands.triple_space,
+    ``LogRank.Bands.polar,
+    ``LogRank.Bands.witness_small,
+    ``LogRank.Bands.cube_price,
+    ``LogRank.Exchange.square_bound,
+    ``LogRank.Exchange.weighted,
+    ``LogRank.Exchange.total_bound,
+    ``LogRank.Exchange.balance,
+    ``LogRank.Exchange.other_site,
+    ``LogRank.Exchange.second_exchange,
+    ``LogRank.Exchange.twice_cost,
+    ``LogRank.Exchange.after_cost,
+    ``LogRank.Exchange.Separated.stack,
+    ``LogRank.Exchange.join_product,
+    ``LogRank.Exchange.site_commute,
+    ``LogRank.Exchange.orbit_pair]),
+  (``LogRank.Bands.moments_iff, [
+    ``LogRank.Bands.cubic_lower,
+    ``LogRank.Bands.witness_mem,
+    ``LogRank.Bands.entry_formula,
+    ``LogRank.Exchange.square_bound]),
+  (``LogRank.Bands.sharp, [
+    ``LogRank.Bands.reduce_two,
+    ``LogRank.Bands.of_two,
+    ``LogRank.Gap.linear_iff_clog,
+    ``LogRank.Exchange.square_bound]),
+  (``LogRank.Bands.filtered, [
+    ``LogRank.Exchange.gap,
+    ``LogRank.Exchange.normalized_bound,
+    ``LogRank.Exchange.square_bound,
+    ``LogRank.Exchange.weighted,
+    ``LogRank.Exchange.total_bound,
+    ``LogRank.Exchange.balance,
+    ``LogRank.Exchange.other_site,
+    ``LogRank.Exchange.second_exchange,
+    ``LogRank.Exchange.twice_cost,
+    ``LogRank.Exchange.after_cost,
+    ``LogRank.Exchange.Separated.stack,
+    ``LogRank.Exchange.join_product,
+    ``LogRank.Exchange.site_commute,
+    ``LogRank.Exchange.orbit_pair]),
+  (``LogRank.Exchange.square_bound, [
+    ``LogRank.Exchange.ordinary_bound,
+    ``LogRank.Exchange.weighted,
+    ``LogRank.Exchange.balance,
+    ``LogRank.Exchange.Separated.stack,
+    ``LogRank.Exchange.after_cost])]
+
+private def checkList18 : List (Name × List Name) := [
+  (``LogRank.Translates.binary, [
+    ``LogRank.Translates.protocol,
+    ``LogRank.Translates.profiles_bound,
+    ``LogRank.Translates.order_rows,
+    ``LogRank.Translates.limit_bound,
+    ``LogRank.Translates.price,
+    ``LogRank.Translates.pick,
+    ``LogRank.Translates.separate,
+    ``LogRank.Translates.distinguish,
+    ``LogRank.Translates.halve,
+    ``LogRank.Translates.half_average,
+    ``LogRank.Translates.fixed_lev,
+    ``LogRank.Translates.encode,
+    ``LogRank.Translates.change_rank,
+    ``LogRank.Translates.polynomial_order,
+    ``LogRank.Translates.reduce_degree,
+    ``LogRank.Translates.poly_difference,
+    ``LogRank.Paths.signed_rank,
+    ``LogRank.computes_row_count,
+    ``LogRank.ProductGrowth.dim_mul,
+    ``LogRank.Angle.frameOfSpace]),
+  (``LogRank.Translates.optimal, [
+    ``LogRank.Translates.example_price,
+    ``LogRank.Translates.poly_table,
+    ``LogRank.Translates.degree_tensor,
+    ``LogRank.Translates.rank_table,
+    ``LogRank.Translates.exact_profiles,
+    ``LogRank.Translates.separates,
+    ``LogRank.computes_column_count]),
+  (``LogRank.Translates.price, [
+    ``LogRank.Translates.encode,
+    ``LogRank.Translates.fixed_lev,
+    ``LogRank.Translates.half_average,
+    ``LogRank.Translates.constant_pair]),
+  (``LogRank.Translates.sparse_difference, [
+    ``LogRank.Translates.hit,
+    ``LogRank.Translates.quadrature,
+    ``LogRank.Translates.zero_sum,
+    ``LogRank.Translates.energy_zero,
+    ``LogRank.Translates.fluct_norm,
+    ``LogRank.Translates.small_grid,
+    ``LogRank.Translates.double_pick,
+    ``LogRank.Translates.double_mass,
+    ``LogRank.Translates.cross_zero,
+    ``LogRank.Translates.double_center,
+    ``LogRank.Translates.pair_mem,
+    ``LogRank.Translates.dim_rows,
+    ``LogRank.ProductGrowth.dim_mul,
+    ``LogRank.Angle.frameOfSpace]),
+  (``LogRank.Translates.sampled_protocol, [
+    ``LogRank.Translates.sampled_rows,
+    ``LogRank.Translates.count_grid,
+    ``LogRank.Translates.describe,
+    ``LogRank.Translates.lift_agree,
+    ``LogRank.Translates.exact_grid,
+    ``LogRank.Translates.min_distance,
+    ``LogRank.Translates.reaches,
+    ``LogRank.Translates.distance_change,
+    ``LogRank.Translates.sparse_difference,
+    ``LogRank.Translates.bit_step,
+    ``LogRank.Paths.signed_rank,
+    ``LogRank.computes_row_count]),
+  (``LogRank.Translates.binary_binomial, [
+    ``LogRank.Translates.binary_count,
+    ``LogRank.Translates.sampled_rows,
+    ``LogRank.Translates.degree_binary,
+    ``LogRank.Translates.reduce_degree,
+    ``LogRank.Translates.poly_difference,
+    ``LogRank.Translates.exact_grid,
+    ``LogRank.Translates.hit,
+    ``LogRank.Translates.small_grid,
+    ``LogRank.Translates.describe,
+    ``LogRank.computes_row_count]),
+  (``LogRank.Translates.binary_power, [
+    ``LogRank.Translates.binary_binomial,
+    ``LogRank.Translates.bits_le]),
+  (``LogRank.Translates.comparison, [
+    ``LogRank.Translates.scaled_profiles,
+    ``LogRank.Translates.scale_bits,
+    ``LogRank.Translates.entropy_bits,
+    ``LogRank.Translates.weighted_bits,
+    ``LogRank.Translates.binary_count,
+    ``LogRank.Translates.sampled_rows,
+    ``LogRank.Translates.small_grid,
+    ``LogRank.Translates.min_distance,
+    ``LogRank.Translates.poly_table,
+    ``LogRank.Translates.rank_table,
+    ``LogRank.Translates.exact_profiles,
+    ``LogRank.Translates.example_price,
+    ``LogRank.computes_row_count,
+    ``LogRank.computes_column_count])]
+
+private def expected : List (Name × List Name) :=
+  [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18].flatten
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

@@ -34,6 +34,35 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### Full binary cubes and simultaneous differences
+
+[Translates.binary](Lean/LogRank/ShiftCost.lean) concerns an arbitrary family of rows on the **full** cube $\mathbb F_2^\sigma$. Each row is given by an ordinary [polynomial over the binary field](Lean/LogRank/ShiftPolynomial.lean) of total degree at most $d$. The rank $r$ is the real rank of the original 0/1 table. Put $h=1+\lfloor\log_2 r\rfloor$ with $h=1$ at zero. Then
+$$
+ \log_2(\#\text{ distinct rows})\le 2^{d(d+1)/2}(h+1)^d,\qquad
+ D\le 2^{d(d+1)/2}(h+1)^d+1 .
+$$
+The first display uses a nonempty row set. The Lean statement for [profile counting](Lean/LogRank/ShiftCost.lean) uses cardinalities instead of logarithms and covers empty row sets too. The estimate is independent of the cube dimension.
+
+* Write $R$ for the ordinary real rank of the sign matrix $(-1)^f$, so $R\le r+1$. Let $U$ be a centered subspace of functions on the columns. For a finite family of maps $T_i$ with $T_i(y)$ uniform in $i$ for each fixed $y$, the [mean dimension](Lean/LogRank/ShiftAverage.lean) of $\{w\in U:w\circ T_i=w\}$ is at most $\dim(U)/2$. Orthogonal projection of the two evaluation vectors at $y,T_i(y)$ onto this subspace gives the same vector. The [leverage inequality](Lean/LogRank/ShiftFrame.lean) bounds its squared norm by a quarter of the squared norm of their sum before projection. Centering cancels the cross term on averaging.
+* Take the centered part of the span of products of two sign rows. Its dimension is at most $R^2$. If $R\le 2^h$, there is [one list](Lean/LogRank/ShiftChoice.lean) of $2h+1$ maps that works for every row simultaneously. Two rows agreeing on all the corresponding binary differences have constant pointwise sign product. One bit distinguishes the two possibilities.
+* The [recursive row description](Lean/LogRank/ShiftTree.lean) has cost $B(0,h)=1$ and $B(d+1,h)=1+(2h+1)B(d,2h)$. For translations of a full cube, each difference [lowers the degree](Lean/LogRank/ShiftDrop.lean) and has real sign-matrix rank at most $R^2$. Other choices of the maps at successive nodes are allowed if the same uniformity and terminal conditions hold.
+* The power $d$ is [necessary for counting rows](Lean/LogRank/ShiftOptimal.lean). On $dn$ variables, arbitrary coefficient tables of multilinear forms in $d$ blocks of $n$ variables give $2^{n^d}$ distinct rows while the rank is at most $2^{dn}$. On these very examples the opposite party can send the column for $dn$ bits. The example makes no comparable lower bound on two-way communication.
+
+The use of differences is related to the derivative-counting method in [Kaufman, Lovett and Porat](https://conference.iiis.tsinghua.edu.cn/ICS2010/content/paper/Paper_33.pdf). The argument here uses exact common tests on the real row space. The polynomial hypothesis is substantive. The result does not automatically extend to a restriction of the cube with the rank recomputed on that restriction.
+
+### A common sample when the same permutations work throughout
+
+For [fixed difference degree](Lean/LogRank/ShiftFixed.lean), use the same pointwise-uniform family of permutations at every node. They need not commute. Full binary cubes with degree at most $d$ satisfy this condition by translation. Define
+$$
+   B(k,d)=\sum_{j=0}^d\binom{k}{j}.
+$$
+[The binomial bound](Lean/LogRank/ShiftSample.lean) gives at most $2^{B(2h+d,d)}$ distinct rows and $D\le B(2h+d,d)+1$. The preceding tree argument still applies when the maps can change between nodes or need not be permutations.
+
+* [The sampling estimate](Lean/LogRank/ShiftMiss.lean) holds on **every** finite Boolean table with nonempty column domain. Given $k$, choose an origin and a list of $k$ maps. Test the grid of columns obtained by applying each subword in order, including the empty one. One choice works for all pairs. If two distinct rows agree at every tested column then the fraction on which they differ is strictly less than $R^2/2^k$.
+* In the centered part of a real function space $U$, take the columns of its [orthogonal projector](Lean/LogRank/ShiftQuadrature.lean). Their vector sum vanishes. Replacing $w(y)$ by $w(y)+w(T_i y)$ [doubles](Lean/LogRank/ShiftMass.lean) the total squared norm on average and preserves centering. Choose a map doing at most that and iterate. Cauchy–Schwarz for the resulting sum at a suitable origin bounds the relative size of every [missed indicator](Lean/LogRank/ShiftHit.lean) in $U$ by $\dim U/(2^k+\dim U)$ when $U$ contains the constants. For pairwise disagreement take the span of products of two sign rows.
+* At degree $d$ distinct rows disagree on at least a $2^{-d}$ fraction of columns. A map sending an agreement to a disagreement yields [distinct differences](Lean/LogRank/ShiftDistance.lean), supported on a disagreement set at most twice as large. Thus $k=2h+d$ suffices for exact separation. A [recursive encoding](Lean/LogRank/ShiftDescribe.lean) uses the shorter grid and a difference on that grid, giving Pascal's recurrence.
+* [Quantitative comparison](Lean/LogRank/ShiftScale.lean) under the ordinary real rank cap $2^{dn}$, for all integers $d,n\ge 1$. The maximum base-two logarithm of the number of distinct polynomial rows is between $n^d$ and $(15n)^d$. The upper bound uses $d^d B(k,d)\le (3k)^d$ for $d\le k$ from the [weighted binomial expansion](Lean/LogRank/ShiftWeight.lean). The lower examples still have two-way cost at most $dn+1$.
+
 ### A fixed measurement length for long polynomials
 
 The [long-round proof](Lean/LogRank/DeepRound.lean) keeps the measurement horizon $2k$ fixed through $k$ rounds. At the beginning of round $j$, the representation has degree at most $K=4^j k$. Its quadratic test uses words through $2K$. The coefficient bound drops by a factor of $b$ in each round.
@@ -155,6 +184,37 @@ $$
  \frac{1}{\sqrt{d+1}}\,\mathrm{shared}(H_i)\,((I-H_{i+l})\otimes I)
 $$
 with $H_j$ the regularized map at stage $j$ on words through length $d$. Its normalized slices satisfy the two bounds with $\delta=16^{-l}$ by [moving the residual next to the Hankel matrix](Lean/LogRank/ExchangeLink.lean). Thus $16^l\ge m$ suffices for an aggregate estimate of $(m+2n)\|p\|^2$. The starting stage and gap may also vary by site. The filter estimate concerns one shared letter. The bound on communication displayed above does not use this refinement.
+
+### How much separation is needed at degree two?
+
+For a schedule $g(m,n)$ use the same pair of stages $i,i+g(m,n)$ at all $m$ positions. The [linear energy condition](Lean/LogRank/GapSchedule.lean) asks for a constant $C$ such that the sum of squared norms of the insertions is at most $C(m+n)\|p\|^2$ for all finite alphabets, all real point configurations, all admissible unit-ball moments and all inputs symmetric in the $n$ retained positions. Admissible moments here lie in the span of evaluations with zero empty-word coefficient. Signed combinations are allowed.
+
+[Gap.linear_iff_clog](Lean/LogRank/GapResult.lean) proves that this holds exactly when one nonnegative integer $b$ works for all sizes in
+$$
+  \lceil\log_{256}(\min(m,n))\rceil\le b+g(m,n),
+$$
+with the left side taken as zero for $\min(m,n)\le 1$. In particular any schedule bounded on the diagonal fails. The choice with $b=0$ and equality works. The base reflects the scale $16$ used by the filters.
+
+For the [upper bound](Lean/LogRank/GapUpper.lean), the degree-two truncation leaves only the empty column on the shared side. The exchange terms then admit the bound $m(1+n/256^{g(m,n)})\|p\|^2$. For the [converse](Lean/LogRank/GapWitness.lean), the five fixed points $0,\pm e_0,\pm e_1$ give a unit-ball moment supported on the two repeated letters, with respective coefficients $1/2$ and $1/(2\cdot16^{g(m,n)})$. A unit input at stage zero forces at least $m(n+1)/(169\cdot256^{g(m,n)})$ energy. This characterizes a single insertion estimate. It does not impose a necessary cost on general communication protocols.
+
+### A common cubic test for arbitrary gaps and dimensions
+
+Each of the $m$ sites may use its own gap $\ell_a$. Write $S=\sum_a256^{-\ell_a}$, with the list of gaps allowed to depend on $(m,n)$. [Bands.test_iff](Lean/LogRank/BandsResult.lean) and [Bands.moments_iff](Lean/LogRank/BandsResult.lean) give four equivalent conditions.
+
+* $(n+1)S\le K(m+n)$ with one $K$ for all sizes.
+* The normalized insertion energy has a uniform linear bound for all finite arrays satisfying the two operator estimates with $\delta_a=16^{-\ell_a}$.
+* The bound holds on actual moment inputs in every degree with one common moment and one starting stage across the sites.
+* It holds on the [specified test](Lean/LogRank/BandsLower.lean) in degree three. For each size and list of gaps this uses a single moment from the span of evaluations on the Boolean cube, stage $m$ and a single basis input.
+
+For the [upper estimate](Lean/LogRank/ExchangeSquared.lean) the energy is at most
+$$
+   \left(2m+n\left(1+\sum_a\delta_a^2\right)\right)\|p\|^2.
+$$
+To see why the square appears, apply the adjoint operator for one fixed symbol after insertion and sum the resulting pairings over that symbol. For two distinct sites the ordinary actions commute, so the [exchanged pairing](Lean/LogRank/ExchangeOff.lean) involves the two full block images. [Summing off the diagonal](Lean/LogRank/ExchangeBalance.lean) and using the rotated estimate gives the squared charges. Completing the square closes the estimate.
+
+For the converse, [four private letters per site and one shared letter](Lean/LogRank/BandsWitness.lean) support two symmetric cubic terms per site. The two terms have a common marker and coefficients $16^{-m}/2$ and $16^{-m-\ell_a}/2$. [Polarization](Lean/LogRank/BandsPolar.lean) realizes each block by signed differences of Boolean evaluations. The small coordinate retains two thirds of its amplitude in the residual. The [selected matrix entries](Lean/LogRank/BandsEntry.lean) give a total energy at least $(n+1)S/576$ on a unit input.
+
+In particular [Bands.sharp](Lean/LogRank/BandsResult.lean) extends the degree-two criterion for a common gap to all of these arrays. This threshold is for the insertion estimate. No claim about a necessary cost for general protocols follows from it.
 
 ## Quadratic communication and low-rank changes of the output
 
