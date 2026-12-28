@@ -1,0 +1,114 @@
+version: v0.4
+project:
+  name: Intrinsic strategy choice and simultaneous menu minima on the stable core
+  description: For a continuous map with semialgebraic embedded graph, fix the effective data retained
+    by a computation. A presentation may introduce redundant parameters while preserving these data. One
+    proper presentation minimizes the error of both robust and stable menus simultaneously for all positive
+    budgets and all nonempty compact test sets. The stable core in the original parameter space determines
+    these least errors. Three homotopy equivalences relate the realizing presentation to that core. The
+    last refinement can raise the least covering size from one to any prescribed integer at least two
+    in dimensions at least two. A cone-cover criterion characterizes strict advantage in every norm. A
+    sign-approximation example distinguishes a split introduced by parametrization from an intrinsic need
+    for more choices. A cubic family exhibits a jump in the stable error.
+  authors:
+  - name: Minrui Xu
+    orcid: 0009-0004-9123-7093
+  - name: Zemao Wang
+    orcid: 0009-0005-3548-9891
+  responsible_maintainers:
+  - name: Minrui Xu
+    orcid: 0009-0004-9123-7093
+  license: CC-BY-4.0
+classification:
+  arxiv:
+  - math.AG
+  - math.AT
+  - math.OC
+  msc2020:
+  - 14P10
+  - 14P25
+  - 41A65
+sources:
+- title: 'Structural Competition in Computation: Multiplicative Complexity, Real Algebraic Geometry, and
+    Adaptive Approximation'
+  type: book
+  id: https://doi.org/10.5281/zenodo.25709230
+  relationship: formalizes
+  note: Second edition, Chapter 7, Intrinsic strategies and the stable core. The selection follows the
+    mathematical statements and qualifications in this edition. The verification index and PROOFS.md identify
+    the original checks.
+  authors:
+  - Minrui Xu
+  - Zemao Wang
+- title: Open Problems in Numerical Linear Algebra, MF-01. Optimal sign approximation with a multiplication
+    budget
+  type: web discussion
+  id: https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/11de7506a4a093b278f46be418acaf1c35c66e32/matrix-functions-and-stability/MF-01/README.md
+  relationship: background
+  note: Source of the approximation problem on two real intervals with a free-linear product budget.
+- title: Definable continuous selections of set-valued maps in o-minimal expansions of the real field
+  type: paper
+  id: https://doi.org/10.4064/ba8130-10-2017
+  relationship: background
+  note: Context for definable selections in the book. Only the Lean hypotheses in this comparison govern
+    the selected conclusions.
+  authors:
+  - S. Sokantika
+  - A. Thamrongthanyalak
+- title: 'Structural Competition in Computation: Multiplicative Complexity, Real Algebraic Geometry, and
+    Adaptive Approximation'
+  type: book
+  id: https://doi.org/10.5281/zenodo.25578336
+  relationship: background
+  note: First edition. The stable reference for the selection here is the second edition and its verification
+    index.
+  authors:
+  - Minrui Xu
+  - Zemao Wang
+related_formalizations:
+- id: https://github.com/nuodeng33/open-math-lean-studies/tree/842df5cff43432a86a1e0f46f400ace4af3f8989/MonographV2
+  relationship: adapts
+  note: The second-edition directory contains Lean sources and records for multiple chapters. This comparison
+    repackages only the stated mathematical selection and its dependencies.
+- id: https://github.com/nuodeng33/open-math-lean-studies/tree/fe18309ba63388af480aa1ebd3190139ce9bdd05/StructureCompetition/Lean/StructureCompetition
+  relationship: adapts
+  note: The semialgebraic, intrinsic, triangulation and norm-comparison results come from this library.
+- id: https://github.com/nuodeng33/open-math-lean-studies/tree/842df5cff43432a86a1e0f46f400ace4af3f8989/MonographV2/EditionOne/Chapter07/src
+  relationship: adapts
+  note: The chapter-specific proofs give the cubic and presentation examples.
+- id: https://github.com/nuodeng33/open-math-lean-studies/tree/eccec03246546d55c8436fe3e242baeed9691443/SignCompetition
+  relationship: builds-on
+  note: The MF-01 bridge supplies the sign model and the two-component example in §7.4.
+status:
+  scope: Chapter 7 of the second edition. 16 selected theorems in comparator.book07.json. The comparison
+    uses connected components of two specified loci, with separate hypotheses for each change of presentation.
+    The BookSeven statements expand the zero-product compiler as a sum over the constant and linear slots.
+    Their proofs directly use the correspondingly named SignCompetition.Zero theorems.
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI ChatGPT and Codex
+    tool_setup: The authors report help with mathematical exploration, proof development and review, Lean
+      and Python programming, drafting and revision. Codex also prepared the scoped Palomar adaptation.
+  notes: Minrui Xu and Zemao Wang take responsibility for the book. Minrui Xu maintains the submitted
+    formalization. The authors also credit Google Gemini with formalization work on Chapters 2 to 5 and
+    with suggesting the book's subtitle.
+fidelity:
+  divergences: The retained data and class of presentations are part of the hypotheses. Closed outputs
+    allow limiting accuracy even when a minimizer within a particular branch is absent. The conclusions
+    concern the selected statements in Sections 7.1–7.6, subject to the additional hypotheses listed for
+    each one. Chapter 10 treats the fixed-program minimax question in greater generality. The companion
+    developments on planar and higher-dimensional extensions use the basic finite-menu model. Their polytope
+    bounds and their dictionary-specific rates are outside this comparison. The Challenge uses placeholders
+    for the theorem statements. The Solution supplies the proof development. The published source guide
+    and mathematical exposition have a broader scope than this comparison.
+review:
+  status: agent-reviewed
+  notes: The second edition records source-specific checks, including strict Lean compilation, proof dependency
+    inspection and kernel replay. The combined GitHub run 52239103168 inspected archived evidence. It
+    does not certify this packaging. The statement descriptions here were checked against the source records
+    with AI assistance. No external human peer review is claimed.
