@@ -247,6 +247,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [7 · Presentations](EditionOne/Chapter07/sources.json) | Connected images, coverings, the cubic example and artificial components |
 | [8 · Matrix strategies](EditionOne/Chapter08/sources.json) | The corrected entry point with all 293 source identities and 15 final audit reports |
 | [9 · Binary forms, tensors and angular competition](EditionOne/Chapter09/sources.json) | All 566 source hashes, 15 binary probes and 16 reported endpoints including attainment for every nonempty menu |
+| [10 · Physical transition calculations](PhysicalKernelReceipts/README.md) | The [first independent kernel replay](PhysicalKernel/README.md) covers 1,303 modules in 64 batches, with 75 named axiom reports and a census of the declarations. |
 | [10 · Matrix tables](PhysicalTables/README.md) | Over the two residue fields the [arithmetic check](PhysicalTables/replay.py) multiplies all 81 matrix pairs and recovers the two minors, the five real root intervals and the 40 distinct nonzero squared speeds. |
 | [10 · Sign approximation](Chapter10/README.md) | The component theorems for four products and arbitrary budgets, with separate source trees and original independent receipts |
 
