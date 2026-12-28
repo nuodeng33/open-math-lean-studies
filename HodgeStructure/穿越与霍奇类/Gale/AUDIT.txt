@@ -1,0 +1,97 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+GaleLift 8a5b4e13ab1ecb7e8068e517a4cddf7a5eec3098bd23f8b1a4a5a65bda903ce3
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o GaleLift.olean GaleLift.lean
+GaleMeasure 142ea7140c548770cf51b0c5628ba8d68f50a772338e9a3c84442332dd30dafc
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o GaleMeasure.olean GaleMeasure.lean
+GaleBlock 7de4fc4f0a1149ea9d9a2993e8ff0d43a386e04f02c7377ad5ddc1b7d2371012
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o GaleBlock.olean GaleBlock.lean
+GalePlane 750ac5a6714b493329e20a8ed896d0f34b17e949cc7eba24f2a05a7ad43d328f
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o GalePlane.olean GalePlane.lean
+GaleEnergy 1064c2d98fc42b4f17c107d4b1b6b5a00df5d2516b3aa06dc10c4235f4ba3e3f
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o GaleEnergy.olean GaleEnergy.lean
+GaleThree e2b57bdd3673717516324fb2d35f4d3c080828fe8379e4138438490464c1427b
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o GaleThree.olean GaleThree.lean
+GaleLimit 57ad245059a0cdef0183b419f156712c33750db0e06eeb298c7ed82ded9a8f4f
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o GaleLimit.olean GaleLimit.lean
+GaleJump 74121547559b0677e9250e7636d448e1b36631d160a29c488024d98e834f5408
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o GaleJump.olean GaleJump.lean
+GaleTable e7040b53a02f270d0fb7be90da8ef7dde4c9eeccb0651c5c5247580575ab1155
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o GaleTable.olean GaleTable.lean
+GaleCircle 1c39488266beabb2ed14e302d7d2f742420fde74f2fe365b27993ef63cb1ea09
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o GaleCircle.olean GaleCircle.lean
+GaleAudit 0c968b9b2107057cf6bf5cf33c6e70ed993e997f65f8400344f9f8b0229e4b65
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o GaleAudit.olean GaleAudit.lean
+'GaleCharge.center_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.coe_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.center_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.center_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.center_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.center_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.row_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.norm_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.center_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.center_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.ae_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.gap_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.Block.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.Block.meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.Block.bdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.Block.int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.Block.quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.Block.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.Block.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.one_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.pair_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.pair_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.sum_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.three_directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.one_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.two_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.Block.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.Block.from_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.Block.total_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.Block.count_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.Block.after_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.regular_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.reading_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.represents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaleCharge.wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 48 declarations
+Clean build PASS
+$ leanchecker.exe --verbose GaleLift
+replaying GaleLift
+$ leanchecker.exe --verbose GaleMeasure
+replaying GaleMeasure
+$ leanchecker.exe --verbose GaleBlock
+replaying GaleBlock
+$ leanchecker.exe --verbose GalePlane
+replaying GalePlane
+$ leanchecker.exe --verbose GaleEnergy
+replaying GaleEnergy
+$ leanchecker.exe --verbose GaleThree
+replaying GaleThree
+$ leanchecker.exe --verbose GaleLimit
+replaying GaleLimit
+$ leanchecker.exe --verbose GaleJump
+replaying GaleJump
+$ leanchecker.exe --verbose GaleTable
+replaying GaleTable
+$ leanchecker.exe --verbose GaleCircle
+replaying GaleCircle
+$ leanchecker.exe --verbose --fresh GaleAudit
+replaying GaleAudit with --fresh
+Kernel replay PASS
