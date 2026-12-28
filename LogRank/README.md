@@ -940,6 +940,38 @@ These curves are admissible by convexity. [Saddle.conserve](Lean/LogRank/Transpo
 
 This is a necessary estimate on all controlled moves. There is no proof here that a hard Boolean table must supply a family exceeding the bound. In particular a general communication protocol need not match states in the required direction.
 
+## Relative payment, positive matrices and Boolean mixtures
+
+### Estimating a decrease
+
+For a matrix $0\le F\le1$, put $e=p^\top Fq$. In the notation of the preceding section, [Saddle.Relative](Lean/LogRank/RelativePotential.lean) requires a single function $T$ with
+$$
+ |T(p,q)|\le 2e(\ln n-\ln e),\qquad
+ \left[e-\sum_iw_i p_i^\top Fq_i\right]_+
+ \le \sum_iw_i T(p_i,q)-\sum_iw_i T(p,q_i).
+$$
+The right side of the range bound at $e=0$ is zero. This inequality prices only a decrease. The parameter $n$ measures the allowed range and need not count terms in any specific representation.
+
+* [Saddle.relative](Lean/LogRank/RelativePotential.lean) gives this property from any nonnegative factorization of width $n$ on a nonempty row domain. After normalizing the factors into $[0,1]$, take $T=\sum_j2a_jb_j(\ln a_j-\ln b_j)$ where $a_j,b_j$ are their two means. The [one-product calculation](Lean/LogRank/ProductDrop.lean) uses the affine remainders of $u\ln u$ and a [sum of two squares](Lean/LogRank/RelativeAtom.lean). The [entropy estimate](Lean/LogRank/RelativePrice.lean) applies also when some means vanish.
+* [Saddle.width_flow](Lean/LogRank/RelativeFlow.lean) sums these decreases on a finite network. Its endpoint budget is $\sum_z |b_z|\,2e_z(\ln n-\ln e_z)$ for signed net weights $b_z$. Here one matches the actual pairs of probability laws. [RelativeMenus](Lean/LogRank/RelativeMenus.lean) turns a violation into a protocol lower bound and deficits in both menus. The menu implications use the closed-neighborhood cover theorem of Chapter 7.
+* An [arbitrary finite convex combination](Lean/LogRank/SharedMixture.lean) of nonnegative tables satisfying this relative inequality with the same $n$ again satisfies it with that $n$. Average the potentials. Concavity gives the bound on their size and convexity of the positive part gives payment. This also handles [mixtures selected by public randomness](Lean/LogRank/PublicPrice.lean). There is no price for the number of branches in this estimate. No statement about the nonnegative rank of the mixture follows from this argument.
+
+### A linear test and a robust obstruction
+
+Let $x,y$ be independent uniform sign words of length $d$ and put $Z=\sum_i x_i y_i$. For a nonnegative table $G$ on these words admitting a relative potential at $n$, write $e=\mathbf E G$. Then [Saddle.score_bound](Lean/LogRank/UniformWordCriterion.lean) gives
+$$ -\mathbf E[ZG]\le 4e(\ln n-\ln e). $$
+To see how this test arises, start with a fully specified row and an independent random column. Average out one row letter while specifying the corresponding column letter. The [step decomposition](Lean/LogRank/BitTransfer.lean) and [linear score identity](Lean/LogRank/WordScore.lean) sum all contributions without charging an error per letter. The two endpoints cost at most $2e(\ln n-\ln e)$ each by concavity. In particular a Boolean table of deterministic cost $h$ satisfies this inequality at $n=2^h$. Violating the uniform polylogarithmic version in [Saddle.word_criterion](Lean/LogRank/UniformWordCriterion.lean) would refute the conjecture.
+
+For $m\ge1$, take $d=m^2$, $b=1/(4m^2(1+m)^2)$ and
+$$ F_m(x,y)=b\big(m^2+(m-Z)^2\big),\qquad e_m=\frac{3}{4(1+m)^2}. $$
+[PositiveSquare](Lean/LogRank/PositiveSquare.lean) gives $0<F_m\le1/2$ and ordinary rank at most $(m^2+1)^2+1$. All its row and column means are $e_m$. In particular the support is the entire square. Its score is $2bm^3$. Direct [letter transfer](Lean/LogRank/SquareTransfer.lean) forces $m\le6(\ln n-\ln e_m)$ for every relative potential. [Saddle.real_barrier](Lean/LogRank/RealBarrier.lean) verifies that the absolute control theorem applies but no fixed polynomial in the binary rank height can bound the logarithm of the required relative price throughout this family.
+
+All entries may even be perturbed independently within a quarter of their value. For $4|G-F_m|\le F_m$ entrywise, [reflection](Lean/LogRank/ReflectedScore.lean) and the second and fourth moments of $Z$ give [score at least](Lean/LogRank/PerturbedScore.lean) $bm^3$. Thus [Saddle.robust_constraint](Lean/LogRank/RelativeApproximation.lean) gives
+$$ m\le12\big(2(\ln n-\ln e_m)+1\big). $$
+The [uniform consequence](Lean/LogRank/RobustBarrier.lean) prices the approximant using the **original** rank. No low-rank hypothesis is imposed on the approximant.
+
+Finally, suppose a public draw selects one of finitely many Boolean functions and its acceptance probability $G$ meets that relative tolerance on every input. [Saddle.Samples.cost](Lean/LogRank/SamplerBarrier.lean) lower bounds the maximum deterministic branch cost by $m/24+\ln e_m-1/2$. If log-rank holds, then for $m=2^k$ sufficiently large some branch must have rank height larger than any prescribed polynomial in $H(\operatorname{rank}F_m)$, with the threshold allowed to depend on the polynomial. No construction of samplers with uniformly small branch ranks is given here. The positive real family alone is **not a Boolean counterexample**.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.

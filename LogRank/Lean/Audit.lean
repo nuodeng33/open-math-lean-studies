@@ -1980,7 +1980,136 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Saddle.admissible,
     ``LogRank.Saddle.conserve,
     ``LogRank.Saddle.bounded_slope,
-    ``Polynomial.Chebyshev.eval_iterate_derivative_le_of_forall_abs_le_one])]
+    ``Polynomial.Chebyshev.eval_iterate_derivative_le_of_forall_abs_le_one]),
+  (``LogRank.Saddle.drop, [
+    ``LogRank.Saddle.local_diff,
+    ``LogRank.Saddle.local_bill,
+    ``LogRank.Saddle.excess_bound,
+    ``LogRank.Saddle.root_id,
+    ``LogRank.Saddle.avg_void]),
+  (``LogRank.Saddle.Pieces.entropy, [
+    ``LogRank.Saddle.Pieces.tangent,
+    ``LogRank.Saddle.piece_charge,
+    ``LogRank.Saddle.piece_tangent,
+    ``LogRank.Saddle.Pieces.mean,
+    ``LogRank.Signal.portion]),
+  (``LogRank.Saddle.width_flow, [
+    ``LogRank.Saddle.relative,
+    ``LogRank.Saddle.pieces,
+    ``LogRank.Saddle.normalize,
+    ``LogRank.Saddle.Pieces.pay,
+    ``LogRank.Saddle.drop,
+    ``LogRank.Saddle.Relative.move,
+    ``LogRank.Saddle.account]),
+  (``LogRank.Saddle.Violation.both, [
+    ``LogRank.Saddle.Violation.cost,
+    ``LogRank.Saddle.width_flow,
+    ``LogRank.Panels.one_cover,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Saddle.Violation.observed, [
+    ``LogRank.Saddle.width_flow,
+    ``LogRank.Panels.gap_each,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Saddle.menu_budget, [
+    ``LogRank.Saddle.relative,
+    ``LogRank.Saddle.Pieces.entropy,
+    ``LogRank.Panels.one_menu,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Saddle.gap_head, [
+    ``LogRank.Saddle.avg_head,
+    ``LogRank.Saddle.init_mix,
+    ``LogRank.Saddle.suff_mix,
+    ``LogRank.Saddle.avg_swap]),
+  (``LogRank.Saddle.gap_two, [
+    ``LogRank.Saddle.mix_left,
+    ``LogRank.Saddle.mix_right,
+    ``LogRank.Saddle.avg_bit,
+    ``LogRank.Saddle.Relative.pay]),
+  (``LogRank.Saddle.shift_gap, [
+    ``LogRank.Saddle.shift_head_gap,
+    ``LogRank.Saddle.shift_tail_eq,
+    ``LogRank.Saddle.gap_head,
+    ``LogRank.Saddle.gap_two,
+    ``LogRank.Saddle.shift_fair,
+    ``LogRank.Saddle.hits_head]),
+  (``LogRank.Saddle.shift_upper, [
+    ``LogRank.Saddle.shift_fair,
+    ``LogRank.Saddle.shift_fair_left,
+    ``LogRank.Saddle.Relative.bound]),
+  (``LogRank.Saddle.example_rank, [
+    ``LogRank.Saddle.shift_rank,
+    ``LogRank.Contexts.add_rank]),
+  (``LogRank.Saddle.example_range, [
+    ``LogRank.Saddle.hits_bound]),
+  (``LogRank.Saddle.example_width, [
+    ``LogRank.Saddle.relative,
+    ``LogRank.Saddle.shift_gap,
+    ``LogRank.Saddle.shift_upper,
+    ``LogRank.Saddle.example_constraint,
+    ``LogRank.Saddle.pair_point]),
+  (``LogRank.Saddle.real_barrier, [
+    ``LogRank.Saddle.no_relative,
+    ``LogRank.Saddle.example_constraint,
+    ``LogRank.Saddle.example_range,
+    ``LogRank.Saddle.example_rank,
+    ``LogRank.Saddle.controls,
+    ``LogRank.Saddle.relative,
+    ``LogRank.Saddle.fee_small,
+    ``LogRank.FourTree.beats_polynomial]),
+  (``LogRank.Saddle.assess_le, [
+    ``LogRank.Saddle.assess_head,
+    ``LogRank.Saddle.gap_head,
+    ``LogRank.Saddle.assessOne_le,
+    ``LogRank.Saddle.gap_two]),
+  (``LogRank.Saddle.test_bound, [
+    ``LogRank.Saddle.assess_le,
+    ``LogRank.Saddle.price_floor,
+    ``LogRank.Signal.portion]),
+  (``LogRank.Saddle.test_row, [
+    ``LogRank.Saddle.table_reflect,
+    ``LogRank.Saddle.hits_second,
+    ``LogRank.SignTest.second]),
+  (``LogRank.Saddle.test_large, [
+    ``LogRank.Saddle.row_err,
+    ``LogRank.Saddle.cost_poly,
+    ``LogRank.Saddle.mirror,
+    ``LogRank.Saddle.hits_fourth,
+    ``LogRank.SignTest.fourth,
+    ``LogRank.SignTest.second]),
+  (``LogRank.Saddle.robust_barrier, [
+    ``LogRank.Saddle.robust_constraint,
+    ``LogRank.Saddle.test_large,
+    ``LogRank.Saddle.test_bound,
+    ``LogRank.Saddle.relative,
+    ``LogRank.Saddle.fee_small]),
+  (``LogRank.Saddle.robust_width, [
+    ``LogRank.Saddle.relative,
+    ``LogRank.Saddle.robust_constraint]),
+  (``LogRank.Saddle.blend_relative, [
+    ``LogRank.Saddle.avg_tangent,
+    ``LogRank.Saddle.blend_pay,
+    ``LogRank.Saddle.blend_mean,
+    ``LogRank.Signal.portion]),
+  (``LogRank.Saddle.public_menu, [
+    ``LogRank.Saddle.public_depth,
+    ``LogRank.Saddle.blend_relative,
+    ``LogRank.Saddle.relative,
+    ``LogRank.Panels.one_menu,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Saddle.word_criterion, [
+    ``LogRank.Saddle.cheap_words,
+    ``LogRank.Saddle.score_bound,
+    ``LogRank.Saddle.avg_tangent,
+    ``LogRank.Saddle.assess_le,
+    ``LogRank.claim_iff_polyCost]),
+  (``LogRank.Saddle.Samples.cost, [
+    ``LogRank.Saddle.public_depth,
+    ``LogRank.Saddle.robust_constraint]),
+  (``LogRank.Saddle.sampling_barrier, [
+    ``LogRank.Saddle.public_width,
+    ``LogRank.Saddle.blend_relative,
+    ``LogRank.Saddle.robust_barrier,
+    ``LogRank.claim_iff_polyCost])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

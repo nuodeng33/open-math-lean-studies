@@ -50,3 +50,4 @@ public import LogRank.SelectorBarrier
 public import LogRank.NoPinnedCriterion
 public import LogRank.EitherMenu
 public import LogRank.BarycenterFlow
+public import LogRank.SamplerBarrier
