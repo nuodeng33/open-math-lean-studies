@@ -1,0 +1,740 @@
+name = "Book10Palomar"
+version = "1.0.0"
+defaultTargets = ["Book10Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+
+[[lean_lib]]
+name = "ActualWeakBridge"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "ActualWeakSample"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "AllPertColumns"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "AllWeakColumns"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10AllSpeeds"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10FiveCentre"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10FiveOrder"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10PrintedBoxes"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10RayCounts"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10ResidueSolve"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10ShapeNumerator"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10ShapePolynomial"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed0"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed1"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed10"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed11"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed15"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed2"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed20"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed21"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed22"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed23"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed25"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed26"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed27"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed3"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed30"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed31"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed35"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed40"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed41"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed42"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed43"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed45"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed46"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed47"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed5"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed50"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed51"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed55"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed6"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10Speed7"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10SpeedTable"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10VelocityLinear"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10VelocityReduction"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Chapter10VelocityTest"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "CoefficientExpression"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "CoefficientJet"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MovingMarkFullRank"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MovingProgramSection"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MovingScalarDerivative"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MovingStack"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertActualRank"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertBridge"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn0"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn1"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn10"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn11"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn12"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn13"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn14"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn15"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn16"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn17"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn18"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn19"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn2"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn20"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn21"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn22"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn23"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn24"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn25"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn26"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn27"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn28"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn29"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn3"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn30"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn31"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn32"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn33"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn34"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn35"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn36"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn37"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn38"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn39"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn4"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn40"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn41"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn42"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn43"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn44"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn5"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn6"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn7"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn8"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumn9"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertColumnBase"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertMoves"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertMovingRank"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertNormalJet"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertPivot"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertPrograms"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertRealPairs"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertRegular"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertResponse"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertRows"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertSample"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertStack"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PertTop"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PivotLift"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "SepData"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Separator"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "SevenMarkAllRationalPairs"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "SevenMarkPivotCertificate"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "SevenMarkRationalCertificate"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "SevenSectionBackground"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "SevenSectionFinal"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "SevenSectionFirst"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "SevenSectionFrame"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "SevenSectionLift"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "SevenSectionMark"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "SevenSectionPerturbed"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "SevenSectionRank"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "SignBudget"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "SignCompetition"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "StructureCompetition"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn0"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn1"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn10"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn11"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn12"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn13"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn14"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn15"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn16"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn17"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn18"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn19"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn2"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn20"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn21"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn22"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn23"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn24"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn25"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn26"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn27"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn28"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn29"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn3"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn30"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn31"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn32"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn33"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn34"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn35"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn36"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn37"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn38"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn39"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn4"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn40"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn41"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn42"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn43"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn44"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn5"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn6"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn7"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn8"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumn9"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakColumnBase"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakJacobianExpression"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakNormalRows"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakPaperJetModel"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakPaperModel"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakRootBranch"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeakStackFullRank"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Book10Solution"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Book10Challenge"
+srcDir = "statement"
