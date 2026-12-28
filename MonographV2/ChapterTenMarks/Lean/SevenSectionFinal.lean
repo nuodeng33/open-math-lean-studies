@@ -57,7 +57,7 @@ theorem all_regular_pairs (b : Bool) :
   have z := Example.exact_vertical b
   obtain ⟨hm,hp⟩ := every_usable_pair_full b
   refine ⟨(congrArg Set.ncard hm).trans z.1,(congrArg Set.ncard hp).trans z.2,?_⟩
-  letI : Fintype d.partners := (d.full_bounds (Example.h b)).2.2.2.2.1.fintype
+  let : Fintype d.partners := (d.full_bounds (Example.h b)).2.2.2.2.1.fintype
   have picked (i : d.partners) : ∃ m n, d.full m n ∧ i.val = {m,n} := i.property
   choose p q h e using picked
   obtain ⟨G,U,op,mem,valid⟩ := simultaneous p q (Example.h b) h
