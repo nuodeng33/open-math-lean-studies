@@ -6,6 +6,8 @@ public import StructureCompetition.Physical45.FiveTables.Fast2
 namespace StructureCompetition.Physical45.Radial.FiveReduction.Fast2
 open Marks45 Transition45 RawPolynomial
 noncomputable section
+set_option maxRecDepth 16000
+set_option maxHeartbeats 30000000
 theorem exactJ : Jmod 151 1008 2022 = J := by
  ext i j
  rw [←jacobian_entry, lit151_1008_2022_ok]
