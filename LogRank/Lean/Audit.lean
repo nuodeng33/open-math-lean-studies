@@ -413,6 +413,11 @@ open Lean
 #print axioms LogRank.PairTest.one_order_iff
 #print axioms LogRank.PairTest.only_two_iff
 
+#print axioms LogRank.Horizon.uniform
+#print axioms LogRank.Horizon.power_bound
+#print axioms LogRank.Horizon.minimum_cover
+#print axioms LogRank.Horizon.minimum_even
+
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -3560,7 +3565,63 @@ private def expected : List (Name × List Name) := [
   (``LogRank.PairTest.only_two_iff, [
     ``LogRank.PairTest.triple,
     ``LogRank.NilTest.CoversFits.band,
-    ``LogRank.NilTest.linear_obstruction])]
+    ``LogRank.NilTest.linear_obstruction]),
+  (``LogRank.Horizon.uniform, [
+    ``LogRank.Grade.rich_active,
+    ``LogRank.Grade.active_eval,
+    ``LogRank.Grade.normalize,
+    ``LogRank.Grade.broad_close,
+    ``LogRank.Grade.broad_snapshot,
+    ``LogRank.Square.Fast.lift_identity,
+    ``LogRank.Square.Fast.wick_eval,
+    ``LogRank.Grade.advance,
+    ``LogRank.Grade.width_grow,
+    ``LogRank.Grade.clean_next,
+    ``LogRank.Grade.charge_broad,
+    ``LogRank.Grade.transfer_measure,
+    ``LogRank.Jet.skew_cut_contractive,
+    ``LogRank.Jet.crossed_contraction_supported,
+    ``LogRank.Jet.cut_rank_right,
+    ``LogRank.Jet.crossed_contraction_rank,
+    ``LogRank.Jet.no_witness_rank,
+    ``LogRank.Angle.rich_lists_protocol,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover,
+    ``LogRank.Horizon.protocol,
+    ``LogRank.Horizon.rich,
+    ``LogRank.Horizon.iterate,
+    ``LogRank.Horizon.advance,
+    ``LogRank.Horizon.renew,
+    ``LogRank.Horizon.observe,
+    ``LogRank.Horizon.threshold,
+    ``LogRank.Horizon.run,
+    ``LogRank.Horizon.initial_clean,
+    ``LogRank.Horizon.measure_one,
+    ``LogRank.Horizon.shortened_radius,
+    ``LogRank.Horizon.screen_recover,
+    ``LogRank.Horizon.needed_measure,
+    ``LogRank.Horizon.alternative,
+    ``LogRank.Horizon.automatic_read,
+    ``LogRank.Horizon.alternative_window,
+    ``LogRank.Square.Fast.invert_window]),
+  (``LogRank.Horizon.power_bound, [
+    ``LogRank.Horizon.protocol,
+    ``LogRank.Horizon.run,
+    ``LogRank.Horizon.threshold,
+    ``LogRank.Horizon.automatic_read,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Horizon.minimum_cover, [
+    ``LogRank.NilTest.minimum_iff,
+    ``LogRank.Horizon.cover,
+    ``LogRank.Square.measure_one,
+    ``LogRank.Horizon.automatic_read,
+    ``LogRank.Horizon.screen_recover,
+    ``LogRank.Square.Fast.invert_window]),
+  (``LogRank.Horizon.minimum_even, [
+    ``LogRank.NilTest.minimum_iff,
+    ``LogRank.Horizon.even_cover,
+    ``LogRank.Horizon.even_refit,
+    ``LogRank.Horizon.automatic_read,
+    ``LogRank.Square.inversion_window])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

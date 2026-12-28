@@ -122,6 +122,19 @@ $$
 $$
 For $6\le k\le11$, put $\varepsilon=\rho^{300}$. Then $\delta\le\rho^{40}/12$. For small precision the [three steps](Lean/LogRank/TwiceRise.lean) from $m=2d-3k$ to $2d$ raise the guaranteed exponent of $\rho$ from $40$ to $60,70,75$. At larger precision the norm estimate suffices directly. The negative statements use the earlier necessary conditions on orders. These thresholds concern measurement schedules only. They give no lower bounds on the communication cost of a table.
 
+### A shorter schedule inside the all-table protocol
+
+[Horizon.uniform and Horizon.power_bound](Lean/LogRank/HorizonResult.lean) give the same bounds on $D$ as the graded protocol above, with fewer splits during construction of the lists. Set $k=m+1$ as before. In each of $k$ coefficient descents the previous construction used $2k$ splits. The [new iteration](Lean/LogRank/HorizonMany.lean) uses
+$$
+ h(k)=\max(0,\lfloor(k-10)/9\rfloor)
+$$
+per descent, with total retention cost counted at $k h(k)$. In particular $h(k)=0$ through $k=18$. These are auxiliary splits, not bits or communication rounds. The lower bound on the scale $v$ is unchanged.
+
+* The [first slot](Lean/LogRank/HorizonPass.lean) vanishes for every residual before any split, since its columns are orthogonal to the graded evaluation span. Each further split supplies one additional order, including after recoding.
+* At order $n$, positive probes discard words of length below $n$. When $(2k/L)^{2n}\le\varepsilon$, [damping](Lean/LogRank/HorizonTail.lean) alone bounds the squared unprojected read of the shortened square by $(2k+1)\varepsilon$. This is weaker than a bound of order $\varepsilon^2$ on every projected read. The [finite window](Lean/LogRank/HorizonWindow.lean) accepts either estimate independently at each order. [Weighted recovery](Lean/LogRank/HorizonRecover.lean) consequently retains its fourth-power price.
+* In [the new descent](Lean/LogRank/HorizonLift.lean) use $L=v^{28}$ and $R=v^4$, keeping $LR=v^{32}$. Relax the tolerance to $b^{-6}$. Since $2k\le v$ and $b=v^k$, any required order satisfies $9n<k$. The [count](Lean/LogRank/HorizonCount.lean) and [price estimates](Lean/LogRank/HorizonCost.lean) keep the same final coefficient and radius bounds.
+* For uniform Boolean refitting, [Horizon.cover](Lean/LogRank/HorizonCover.lean) shows that all $n\ge2$ with $2n<k$ suffice at the previous full-list price. An [even-only variant](Lean/LogRank/HorizonEven.lean) uses $n=2s$ with $s\ge1$ and $4s<k$, at a larger price. Both apply also to minimum-norm inputs. The even-only variant is independent of the shortened all-table protocol.
+
 ## Quadratic communication and low-rank changes of the output
 
 [BlockLift.necessary_two](Lean/LogRank/BlockExponent.lean) proves that every positive real exponent in a valid uniform log-rank bound must be at least $2$. The constant $C>0$ can be arbitrary, and the assertion includes the additive $+C$. The existence of *any* fixed exponent is still unresolved here.

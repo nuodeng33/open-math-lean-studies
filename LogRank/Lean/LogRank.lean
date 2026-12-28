@@ -71,3 +71,5 @@ public import LogRank.NilResult
 public import LogRank.LiftSchedule
 public import LogRank.TagResult
 public import LogRank.TwiceResult
+public import LogRank.HorizonResult
+public import LogRank.HorizonCover
