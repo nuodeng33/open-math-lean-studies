@@ -46,23 +46,23 @@ theorem red_center {y v V : ℝ} {k a b : K}
     (ha : a = 0 ∨ a ∈ residues) (hb : b = 0 ∨ b ∈ residues)
     (hv : FRed v a) (hV : FRed V b)
     (h : a ≠ b ∨ (a = 0 ∧ b = 0 ∧ v = 0 ∧ V = 0)) :
-    RInput (chart y v V) (centerK k a b) := by
+    RInput (SevenActual.chart y v V) (centerK k a b) := by
   have hs := red_secant hp hc hk ha hb hv hV h
   refine ⟨red_frame hp hc hk,?_,?_,hv.add hV,hv.mul hV⟩
   · intro j
     by_cases hj : j = 0
     · subst j
-      simp only [chart,markedChart,centerK,Function.update_self,ite_true]
+      simp only [SevenActual.chart,markedChart,centerK,Function.update_self,ite_true]
       exact (FRed.of_nat 1).neg.sub (FRed.root hp)
-    simp only [chart,markedChart,centerK,Function.update_of_ne hj,ite_eq_right hj,
+    simp only [SevenActual.chart,markedChart,centerK,Function.update_of_ne hj,ite_eq_right hj,
       Pi.sub_apply,Pi.smul_apply,smul_eq_mul]
     exact (red_mark hv hp ha hc hk j).base.sub (hv.mul (hs j))
   intro j
   by_cases hj : j = 0
   · subst j
-    simp only [chart,markedChart,centerK,Function.update_self,ite_true]
+    simp only [SevenActual.chart,markedChart,centerK,Function.update_self,ite_true]
     exact red_tangentSlope hp
-  simp only [chart,markedChart,centerK,Function.update_of_ne hj,ite_eq_right hj]
+  simp only [SevenActual.chart,markedChart,centerK,Function.update_of_ne hj,ite_eq_right hj]
   exact hs j
 
 open MF25.Crossing44.Reconstructed Transition45
