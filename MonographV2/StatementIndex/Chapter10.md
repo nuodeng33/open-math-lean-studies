@@ -1,11 +1,17 @@
-# Chapter 10, §§10.6–10.11 · Quantifiers and proof locations
+# Chapter 10, §§10.5–10.11 · Quantifiers and proof locations
 
 These notes distinguish the hypotheses of the main conclusions from those of the supporting calculations.
+
+## §10.5 · Prefix families
+
+The [dimension estimate](../FamilyBound/Lean/FamilyBoundMonic.lean) applies before selecting a prefix for a particular target. The image at an exact degree above three times the old maximum degree can be dense or have interior only under [the bound in (B1)](../FamilyBound/Lean/FamilyBound.lean). The [affine-orbit examples](../InputOrbits/Lean/OrbitTable.lean) give the middle targets exactly. They leave the last density maxima within the indicated intervals.
 
 ## §10.6 · Seven marks
 
 - **Corrections to the finite chart.** The reconstruction requires $p>0$ and $auh\ne0$. The missing condition $h\ne0$ is needed in $D=(ab-2pe)/(2h)$. Both degree-twelve operands are monic. The separation $\sqrt p$ concerns their degree-eight coefficients. [SevenRecoverLocal.lean](../../MonographV2/FiberDetails/Lean/SevenRecoverLocal.lean) gives the oriented difference in `local_reconstruction`. The coordinate determinant $977927$ modulo $1000003$ refers to the unscaled coordinates of the second example, as in [SevenPivotValue.lean](../../MonographV2/FiberDetails/Lean/SevenPivotValue.lean), `coordinate_determinant`.
 - In [SevenSectionFinal.lean](../../MonographV2/ChapterTenMarks/Lean/SevenSectionFinal.lean), `all_regular_pairs` gives **one open neighborhood per example** shared by all 21 pairs. For the second example, [SevenChamberJoint.lean](../../MonographV2/ChapterTenMarks/Lean/SevenChamberJoint.lean), `seven_chamber_theorem`, keeps the same branches for the local prefix counts $1,16,17,19,21$ and all sufficiently small positive slice radii. The spheres have 840 vertices, 1820 edges and 982 regions.
+
+The [direct computation at 2,065,961](../MarkAlternate/Lean/MarkAltAll.lean) uses both examples. For each pair it checks the determinant and three columns of the inverse. The [coefficient interpretation](../MarkAlternate/Lean/MarkAltPolynomial.lean) identifies the entries with the ordinary polynomial differential.
 
 ## §10.7 · Ordinary targets
 
@@ -15,7 +21,7 @@ These notes distinguish the hypotheses of the main conclusions from those of the
 ## §10.8 · One decomposition, all real directions
 
 - For each centered monic degree-44 target, fix the weak decomposition **before** choosing any nonzero real pair $(a,b)$. The two added products and their readouts may depend on the direction. Joint obstruction concerns two members independent modulo the prefix, with both approximants capped at degree 24 before taking limits. See [SelectedPlane.lean](../../StructureCompetition/Lean/StructureCompetition/PencilSelection/SelectedPlane.lean), `SelectedPlane.direction` and `SelectedPlane.pairs`.
-- **Correction to the box argument.** The contraction center and original guard center differ by less than $2^{-199}$ per coordinate. The solution lies within $2^{-101}$ of the contraction center and hence inside the original radius $2^{-100}$. See [BothSeed.lean](../../MonographV2/FiberDetails/Lean/BothSeed.lean), `original_box_of_solution`, and [BothSelected.lean](../../MonographV2/FiberDetails/Lean/BothSelected.lean), `linked_bounded_tail`. A common sufficiently negative tail works for all targets with a prescribed bound on their lower coefficients. The numerical margins refer to normalized data.
+- **Correction to the box argument.** The contraction center and original guard center differ by less than $2^{-199}$ per coordinate. The solution lies within $2^{-101}$ of the contraction center and hence inside the original radius $2^{-100}$. See [BothSeed.lean](../../MonographV2/FiberDetails/Lean/BothSeed.lean), `original_box_of_solution`, and [BothSelected.lean](../../MonographV2/FiberDetails/Lean/BothSelected.lean), `linked_bounded_tail`. A common sufficiently negative tail works for all targets with a prescribed bound on their lower coefficients. The numerical margins refer to normalized data. For the two root brackets, signs and ratios, the [interval proof](../SeedGuards/Lean/OriginalSeedGuards.lean) covers the full original box using radius $2^{124}+2^{25}$ in units of $2^{-224}$.
 - [WeakFiberSelected.lean](../../MonographV2/FiberDetails/Lean/WeakFiberSelected.lean), `selected_regular_patch`, gives the same selected pencil a two-dimensional local fiber in the full 45-parameter family. The six-product individual lower bound has the generic-target qualification in [GenericSelection.lean](../../StructureCompetition/Lean/StructureCompetition/PencilSelection/GenericSelection.lean), `generic_selection`.
 
 ## §§10.9–10.10 · Widths, moments and translation

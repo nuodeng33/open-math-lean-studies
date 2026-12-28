@@ -28,10 +28,10 @@ def main():
     reject(lambda: r.book_section("unknown", "a", "b"))
     reject(lambda: r.outputs(base64.b64encode(zlib.compress(b"{}") + b"tail")))
     reject(lambda: r.check_ordered({}, {}, set()))
-    rows = {str(i): [4, 3] for i in range(3160)}
+    rows = {str(i): [4, 3] for i in range(3227)}
     files = {k: "a" * 64 for k in rows}
     objects = {k: {".olean": "b" * 64} for k in rows}
-    axioms = {str(i): ["propext"] for i in range(1498)}
+    axioms = {str(i): ["propext"] for i in range(1626)}
     r.validate(rows, objects, axioms, files)
     reject(lambda: r.validate({**rows, "0": [1, 2]}, objects, axioms, files))
     reject(lambda: r.validate(rows, {**objects, "0": {}}, axioms, files))

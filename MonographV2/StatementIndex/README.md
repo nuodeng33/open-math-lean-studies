@@ -13,6 +13,6 @@
 
 Run `python -B replay.py` to regenerate the tables in memory and compare all bytes. Run `python -B test_replay.py` for 16 rejection checks. The [book-wide procedure](../EvidenceReview/README.md) also runs each underlying checker, including the declaration and kernel log checks.
 
-The twelve groups here cover 3,160 distinct modules. Of these, 2,055 occur in more than one group. They have 1,498 selected axiom lists and 277 kernel batches. All compiled file hashes agree on overlaps. [SharedOrdered.tsv](SharedOrdered.tsv) compares a further 285 common modules to the [5,946-module ordered-degree graph](../OrderedConclusionReceipts/README.md). These counts describe the listed calculations only.
+The fifteen groups here cover 3,227 distinct modules. Of these, 2,064 occur in more than one group. They have 1,626 selected axiom lists and 333 kernel batches. All compiled file hashes agree on overlaps. [SharedOrdered.tsv](SharedOrdered.tsv) compares the 295 common modules to the [5,946-module ordered-degree graph](../OrderedConclusionReceipts/README.md). These counts describe the listed calculations only.
 
 The coefficient targets have their stated exact degrees. The determinant calculations supply nonvanishing and the specified numerical identities. For the real conclusions use the statements on actual programs and their closures. The exact thresholds at budgets 6, 7 and 8 are open.

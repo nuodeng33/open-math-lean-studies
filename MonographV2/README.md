@@ -1,6 +1,15 @@
 # Structural Competition in Computation · Lean 4.37.1
 
-This directory contains incremental proof checkpoints for the [first edition](https://doi.org/10.5281/zenodo.25578336). The second edition remains in preparation. These checkpoints share the pinned sources in [Monograph](../Monograph) and [StructureCompetition/Lean](../StructureCompetition/Lean).
+This directory accompanies the second edition of *Structural Competition in Computation*. The [first edition](https://doi.org/10.5281/zenodo.25578336) fixes the starting point. For each result, the original hypotheses and the distinction between exact attainment and closure are part of the statement.
+
+## Where to begin
+
+- [Reproduce the saved evidence](EvidenceReview/README.md) with `python3 -B MonographV2/check_all.py --test` from the repository root. The command runs the checks below without modifying the research sources.
+- The [statement register](StatementIndex/README.md) connects the latest fifteen groups to source lines, direct imports, proof objects and the observed axioms. The [source guide](SourceGuide/README.md) covers Chapters 1, 2, 7, 8 and 9. The source archive of the book contains the all-chapter declaration index.
+- The [ordered-degree proof](OrderedConclusionReceipts/README.md) gives even degree on the original 33 parameters. The [joint consequences](OrderedConclusion/Lean/ClosedBConsequences.lean) concern two particular fillings. The exact real thresholds at budgets six, seven and eight remain open.
+- For the final statements in Chapter 10, see [the hypotheses and corrections](StatementIndex/Chapter10.md). The local counts in 45 ordinary coefficients, the counterexamples with prescribed prefixes and the sign minimax theorem concern different choices of programs and targets.
+
+The table below preserves the statements of intermediate steps. Their local hypotheses and the stages of their original checks describe the linked files. The combined proofs cited above and the independent replay records give the current conclusions.
 
 ## Evidence by chapter
 
@@ -32,7 +41,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 | [3 · First eleven equations](LinkedEnds/README.md) | Input checks for the reductions of systems 177 and 193 compare the generators with the original coefficients. For 177 the [verified implication](LinkedReceipts/README.md) forces coordinates 0, 1, 7, 9 and 10 to vanish in every commutative algebra over $\mathbb{Z}/10007$. The [short proof of 193](Short193Receipts/Index.json) forces coordinates 10, 9, 8 and 7 to vanish in every commutative algebra over $\mathbb{Z}/31$. |
 | [3 · Partitioned kernel replays](SplitReceipts/README.md) | System 028 proves the unit ideal for nab00 in 141 parts and 12 kernel batches, reconstructed from 58 source modules. All five claims for system 177 pass on 84 parts reconstructed from 39 modules. System 238 proves the unit ideal for the eleven original equations of te0300w in characteristic 31. Its 37 source modules were verified in 84 parts and seven independent kernel batches. For system 252 the eleven original te0400w equations generate the unit ideal in characteristic 31. All 203 parts from 67 original modules passed in 17 kernel batches. The [index](SplitReceipts/Index.json) links each completed claim to its replay. |
 | [3 · Quadratic displacement](Shift/README.md) | The two implications from the eleven normalized residue equations in Section 3.7 |
-| [3, 6 and 10 · Cross-project statement register](StatementIndex/README.md) | The [1,498 named results](StatementIndex/Statements.tsv) point to the statements, checked axioms and kernel runs. The [module list](StatementIndex/Modules.tsv) includes all 3,160 distinct modules of the twelve graphs, with 285 also verified against the ordered-degree graph. |
+| [3, 6 and 10 · Cross-project statement register](StatementIndex/README.md) | The [1,626 named results](StatementIndex/Statements.tsv) point to the statements, checked axioms and kernel runs. The [module list](StatementIndex/Modules.tsv) includes all 3,227 distinct modules of the fifteen graphs, with 295 also verified against the ordered-degree graph. |
 | [3 · Nine regular real preimages](NineKernelReceipts/README.md) | The [weighted deformation](NineCharts/Lean/NinePublished.lean) gives nine distinct regular points for the original program. The [dimension estimates](NineCharts/Lean/DefectDimensions.lean) and the deformation have 327 modules checked in 16 batches. |
 | [3 · Ordered samples](Chapter03/Lean/OrderedSample.lean) | Original remainders, signed errors and Jacobian residues, with the parity implication kept conditional |
 | [3 · Constant chart 24](Chapter03/Lean/SecondFiniteConstantNeitherSplit.lean) | Two branches for the printed pair of residual equations in the second reflection |

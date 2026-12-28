@@ -25,8 +25,13 @@ SOURCES = {
     "PhysicalKernel": "PhysicalFive",
     "PhysicalConclusion": "PhysicalFive",
     "PhysicalSupplement": "PhysicalFive",
+    "FamilyKernel": "FamilyBound",
+    "GuardKernel": "SeedGuards",
+    "AlternateKernel": "MarkAlternate",
 }
 HOMES = {
+    "orbit": MONO / "InputOrbits/Lean",
+    "lower": MONO / "Chapter05/PrefixFull/src",
     "physical": MONO / "PhysicalFive/Lean",
     "prefix": MONO / "AffinePrefix/Lean",
     "old": ROOT / "StructureCompetition/Lean",
@@ -41,7 +46,7 @@ AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 IMPORT = re.compile(
     r"^[ \t]*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([\w.]+)", re.M
 )
-PINS = "13efc1564397daaaac97e00df5761deb62980d34e8a0ecda406b3e8098c73365"
+PINS = "0d99bcad3c6934162ece0aa6edc92b10003f27c9a86d06523784928b163cfd45"
 
 
 def need(ok, msg):
@@ -65,6 +70,12 @@ def agree(d, k, v, label):
 
 
 def book_section(chart, n, q):
+    if chart == "FamilyBound":
+        return "10.5.2"
+    if chart == "SeedGuards":
+        return "10.8.1"
+    if chart == "MarkAlternate":
+        return "10.6.1"
     if chart == "NineCharts":
         return "3.1" if n.startswith("Nine") else "3.5"
     if chart == "AffinePrefix":
@@ -188,7 +199,7 @@ def outputs(blob):
 
 def validate(results, products, goals, files):
     need(set(results) == set(products) == set(files), "module coverage")
-    need(len(files) == 3160 and len(goals) == 1498, "scope totals")
+    need(len(files) == 3227 and len(goals) == 1626, "scope totals")
     for n, (a, b) in results.items():
         need(a >= b >= 0, n + " declaration count")
         need(
@@ -232,7 +243,7 @@ def check_ordered(objects, sources, identities):
         "ordered checker",
     )
     common = sorted(objects.keys() & r["products"].keys())
-    need(len(common) == 285, "intersection")
+    need(len(common) == 295, "intersection")
     for n in common:
         need(sources[n] == r["sources"][n], n + " parent source")
         need(objects[n] == r["products"][n], n + " parent proof objects")
