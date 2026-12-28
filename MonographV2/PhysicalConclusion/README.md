@@ -1,0 +1,5 @@
+# Physical crossings and the two boxes
+
+The [source scope](Scope.json) comprises 1617 modules with 13 roots at [this revision](https://github.com/nuodeng33/open-math-lean-studies/commit/ec8779c872e5bcdf40e9c6d885859c9c86e10f2e). The scope is closed under the original imports. Later extensions can add files to [PhysicalFive](../PhysicalFive/README.md) without changing this set.
+
+The [checker](finish.py) verifies every proof object in the dependency graph, including the source, imported proofs, flags and compiler. It matches 1,303 modules against the [first kernel replay](../PhysicalKernel/README.md) and transfers the verified files to a clean object tree. Eight workers replay the remaining 314 modules in disjoint groups with the stock kernel checker, audit each declaration for new axioms and check 400 named results from 251 files. See the [build settings](../../.github/workflows/physical-conclusion.yml). Each batch must cover every requested module exactly once. The scope includes only statements present in the successful compilation record. Run `python -B finish.py` to verify the source inventory and the partition before a fresh build.
