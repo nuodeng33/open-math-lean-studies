@@ -9,6 +9,7 @@ import PencilTransport
 import PicardLifts
 import BlockPenalty
 import Fusion
+import MenuBounds
 
 #print axioms SignedLoop.detect_not_hidden
 #print axioms SignedLoop.balanced_exact
@@ -102,3 +103,18 @@ import Fusion
 #print axioms Fusion.sphere_three
 #print axioms Fusion.trefoil
 #print axioms Fusion.merge_two
+#print axioms MenuBounds.clip
+#print axioms MenuBounds.clip_unique
+#print axioms MenuBounds.equality_forces_uniform
+#print axioms MenuBounds.fill
+#print axioms MenuBounds.delay_coordinate
+#print axioms MenuBounds.threshold
+#print axioms MenuBounds.sharp_floor
+#print axioms MenuBounds.odd_residue
+#print axioms MenuBounds.exclude_first
+#print axioms MenuBounds.simultaneous
+#print axioms MenuBounds.odd_neighbors
+#print axioms MenuBounds.two_profiles
+#print axioms MenuBounds.optimal_profiles
+#print axioms MenuBounds.face_index
+#print axioms MenuBounds.integer_capacity

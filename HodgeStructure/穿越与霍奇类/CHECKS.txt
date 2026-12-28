@@ -97,6 +97,16 @@ d=1 genus 3 exhausted partitions of all saturated deficits 95
 Two prescribed ordinary shapes in the Hopf case: 10 feasible pairs with both counts at most 6
 Local fold: [Fraction(-1, 3), Fraction(1, 4)] PASS
 Exit 0
+$ python -B verify_flag_covers.py
+sha256 3b1a2a55501940404e6ba993bf7525b212a5c5817b3e2b2b556956165422f3bf
+k 10 manual cases 9, independent closure tests 2002
+k 11 manual cases 9, independent closure tests 2002
+a 1 center 11 normalized degree 206848
+a 2 center 44 normalized degree 2031250000
+a 5 center 275 normalized degree 35291773913344000
+a 11 center 1331 normalized degree 322864708561913968273408
+PASS
+Exit 0
 $ python -B verify_hodge_grid.py
 sha256 31211c56616f33c7280d79a7389bec2cb73a907c8f58c95b0486c248c63f6a7f
 angle 19105375 (13904, 7979, -17064) 0.001225462894175881
@@ -182,8 +192,9 @@ finite prime cases: 31 maximum exponent residue 24
 PASS
 Exit 0
 $ python -B verify_ribbons.py
-sha256 9ff287512003cd35dc9f3b291a46a951bfaea0dd28c123ae286ead98fbd5ab7d
+sha256 5143412c73f153f2e6855fa08809cd142721746d0cdfed733933b87004276848
 PASS 2195 profiles
+PASS 879 mixed profiles
 Exit 0
 $ python -B verify_sextic_data.py
 sha256 24708dfad50ad1c4353ebaccf9cd4e75517f0321c9ef73e0d65a69bca964d184

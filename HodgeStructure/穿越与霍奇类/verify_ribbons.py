@@ -1,8 +1,9 @@
 """复核 第 81 份第 2 至 4 节的取等带状图，仅用 Python 标准库。
 
-运行 py -3 -B verify_ribbons.py。默认检查 k=4..13、C=1..5、
-0<=g<=floor((binom(k-1,2)C+1)/2) 的 2195 组。
-可单独用 py -3 -B verify_ribbons.py k C g 查一张图。
+用可用的 Python 3 解释器执行 -B verify_ribbons.py。默认检查 k=4..13、C=1..5、
+0<=g<=floor((binom(k-1,2)C+1)/2) 的 2195 组及第 94 份的 879 组。
+在脚本文件名后追加 k C g 三个整数可单独查一张图。
+追加 --mixed 检查混合范围的 879 组，--mixed k m C g 单独查一张。
 """
 
 from sys import argv
@@ -156,9 +157,151 @@ def check(k, C, g):
                 exponent_a=exponent_a, exponent_b=exponent_b)
 
 
+def check_mixed(k, m, C, g):
+    """复核 第 94 份 第 5.3 节。角按正序编号 j，端口 j 在角 j 和 j+1 之间。"""
+    if not 2 * m < k < 3 * m or C < 1:
+        raise ValueError((k, m, C, g))
+    d = 3 * m - k
+    M = (m * C + m - d - 1) // (m - d)
+    if not 0 <= g <= (M + 1) // 2:
+        raise ValueError((k, m, C, g))
+    remainder = m * (M - C) - M * d
+    overlap = []
+    for _ in range(M):
+        extra = min(m - 1 - d, remainder)
+        overlap.append(d + extra)
+        remainder -= extra
+    assert remainder == 0
+    assert sum(overlap) == m * (M - C)
+    assert all(d <= t <= m - 1 for t in overlap)
+
+    corners, mate, transport = [], {}, {}
+    twice_total = 0
+
+    def vertex(triple):
+        nonlocal twice_total
+        v = len(corners)
+        assert all(len(block) == m and min(block) >= 0 and max(block) < k
+                   for block in triple)
+        corners.append(triple)
+        for j, first in enumerate(triple):
+            second = triple[(j + 1) % 3]
+            u = hi = lo = 0
+            for x in range(k):
+                u += int(x in first) - int(x in second)
+                hi = max(hi, u)
+                lo = min(lo, u)
+            assert u == 0
+            twice_total += hi + lo
+        return [3 * v + j for j in range(3)]
+
+    def profile(e):
+        v, j = divmod(e, 3)
+        first, second = corners[v][j], corners[v][(j + 1) % 3]
+        return [(x, int(x in first) + 2 * int(x in second))
+                for x in sorted(first | second)]
+
+    def join(e, f):
+        assert e not in mate and f not in mate and e != f
+        left, right = profile(e), profile(f)
+        n = len(left)
+        assert n == len(right) and n < k
+        shifts = []
+        for shift in range(n):
+            if all(right[(i + shift) % n][1] == (3 if mask == 3 else 3 - mask)
+                   for i, (_, mask) in enumerate(left)):
+                shifts.append(shift)
+        assert shifts
+        shift = shifts[0]
+        mate[e], mate[f] = f, e
+        transport[e] = {x: right[(i + shift) % n][0]
+                        for i, (x, _) in enumerate(left)}
+        transport[f] = {y: x for x, y in transport[e].items()}
+
+    final_handle = (2 * g == M + 1)
+    groups = [[0, 1, 2]] if final_handle else []
+    reflected = {2} if final_handle else set()
+    i = 3 if final_handle else 0
+    handles = g - 2 if final_handle else g
+    while i < M:
+        if handles:
+            groups.append([i, i + 1])
+            reflected.add(i + 1)
+            i += 2
+            handles -= 1
+        else:
+            groups.append([i])
+            i += 1
+    assert handles == 0
+
+    xs, ys = [], []
+    for i, t in enumerate(overlap):
+        x = vertex([set(range(m)), set(range(m - t, 2 * m - t)),
+                    set(range(2 * m - t, 3 * m - t))])
+        if i == 0 and final_handle:
+            x[1], x[2] = x[2], x[1]
+        P = set(range(m))
+        Q = set(range(t)) | set(range(m, 2 * m - t))
+        R = {0} | set(range(2 * m - t, 3 * m - t - 1))
+        if i in reflected:
+            y = vertex([{k - 1 - a for a in block} for block in (Q, P, R)])
+            y[1], y[2] = y[2], y[1]
+        else:
+            y = vertex([P, Q, R])
+        xs.append(x)
+        ys.append(y)
+        join(x[0], y[0])
+
+    for i, x in enumerate(xs):
+        join(x[1], xs[(i + 1) % M][2])
+    for group in groups:
+        for j, i in enumerate(group):
+            join(ys[i][1], ys[group[(j + 1) % len(group)]][2])
+    assert len(mate) == 6 * M
+
+    seen, faces = set(), 0
+    for start in range(6 * M):
+        if start in seen:
+            continue
+        e = start
+        initial = sorted(corners[e // 3][e % 3])
+        ordered = initial[:]
+        while e not in seen:
+            seen.add(e)
+            ordered = [transport[e][x] for x in ordered]
+            v, j = divmod(mate[e], 3)
+            e = 3 * v + (j + 1) % 3
+            assert set(ordered) == corners[v][(j + 1) % 3]
+        assert e == start and ordered == initial
+        faces += 1
+    assert twice_total == 2 * m * C
+    assert faces == M + 2 - 2 * g
+    return dict(k=k, m=m, C=C, g=g, M=M, faces=faces,
+                contribution=twice_total // 2)
+
+
+def mixed_suite():
+    count = 0
+    for m in range(2, 11):
+        for k in range(2 * m + 1, 3 * m):
+            for C in range(1, 5):
+                M = (m * C + k - 2 * m - 1) // (k - 2 * m)
+                for g in range((M + 1) // 2 + 1):
+                    check_mixed(k, m, C, g)
+                    count += 1
+    assert count == 879
+    print(f"PASS {count} mixed profiles")
+
+
 def main():
     if not __debug__:
         raise RuntimeError("请在启用断言的解释器中运行，不要加 -O")
+    if argv[1:] == ["--mixed"]:
+        mixed_suite()
+        return
+    if len(argv) == 6 and argv[1] == "--mixed":
+        print(check_mixed(*map(int, argv[2:])))
+        return
     if len(argv) == 4:
         print(check(*map(int, argv[1:])))
         return
@@ -173,6 +316,7 @@ def main():
                 count += 1
     assert count == 2195
     print(f"PASS {count} profiles")
+    mixed_suite()
 
 
 if __name__ == "__main__":

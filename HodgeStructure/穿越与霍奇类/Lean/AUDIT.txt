@@ -22,7 +22,9 @@ BlockPenalty 1f6b59548671f783fbf839e5e818b44f0bfb9ac3602f0d33eea7323f9be438b4
 $ lean -j1 --trust=0 -DwarningAsError=true -o BlockPenalty.olean BlockPenalty.lean
 Fusion 6c67bfa9a806d1a4342c7cbe6e3e2d642c023d14e02e5d06dc1bd8bdcfc61d5c
 $ lean -j1 --trust=0 -DwarningAsError=true -o Fusion.olean Fusion.lean
-Audit 7259e13bb8e8bb26534267ef0b4d7c68a39ab80eaad2f2b05d33bba883e4a2d1
+MenuBounds 84216258a3ac1a22188aebda160b5a79e6672a27dd6ed38afccfe84d5590af00
+$ lean -j1 --trust=0 -DwarningAsError=true -o MenuBounds.olean MenuBounds.lean
+Audit 9433ba64e2e1ec01ecefbd85520eb3c866c8b56ff252d63bfc764930bbe6aeee
 $ lean -j1 --trust=0 -DwarningAsError=true -o Audit.olean Audit.lean
 'SignedLoop.detect_not_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SignedLoop.balanced_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -116,7 +118,22 @@ $ lean -j1 --trust=0 -DwarningAsError=true -o Audit.olean Audit.lean
 'Fusion.sphere_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Fusion.trefoil' depends on axioms: [propext]
 'Fusion.merge_two' depends on axioms: [propext]
-Axiom audit PASS: 92 declarations
+'MenuBounds.clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MenuBounds.clip_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MenuBounds.equality_forces_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MenuBounds.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MenuBounds.delay_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MenuBounds.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MenuBounds.sharp_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MenuBounds.odd_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MenuBounds.exclude_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MenuBounds.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MenuBounds.odd_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MenuBounds.two_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MenuBounds.optimal_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MenuBounds.face_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MenuBounds.integer_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 107 declarations
 $ leanchecker --verbose SignedLoop
 replaying SignedLoop
 $ leanchecker --verbose WindingCost
@@ -139,6 +156,8 @@ $ leanchecker --verbose BlockPenalty
 replaying BlockPenalty
 $ leanchecker --verbose Fusion
 replaying Fusion
+$ leanchecker --verbose MenuBounds
+replaying MenuBounds
 $ leanchecker --verbose --fresh Audit
 replaying Audit with --fresh
 Kernel replay PASS
