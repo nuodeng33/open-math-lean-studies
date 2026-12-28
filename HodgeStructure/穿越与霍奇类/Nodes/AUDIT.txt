@@ -1,0 +1,30 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+NodeBound 7cad9c15394bf5b3590042c0a7ee9b4ab4c6fbf529aedbebae70fb4168057364
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o NodeBound.olean NodeBound.lean
+NodeLayers 2296fa4cd47c9942aa6d382bd29e789ea07e20f3addde7aa3be2e2c8856eb54d
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o NodeLayers.olean NodeLayers.lean
+NodeAudit 832c19a24b20294b5aa0e165e86b7901e533b59600cc0b2e6096340cfefdfe9d
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o NodeAudit.olean NodeAudit.lean
+'NodeBound.six_choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeBound.strict_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeBound.numerical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeBound.step_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeBound.step_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeBound.exhausted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeBound.dim_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeBound.jet_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeBound.double_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeBound.value_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeBound.layer_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeBound.find_element' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeBound.example_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 13 declarations
+Clean build PASS
+$ leanchecker.exe --verbose NodeBound
+replaying NodeBound
+$ leanchecker.exe --verbose NodeLayers
+replaying NodeLayers
+$ leanchecker.exe --verbose --fresh NodeAudit
+replaying NodeAudit with --fresh
+Kernel replay PASS

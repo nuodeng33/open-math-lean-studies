@@ -1,0 +1,128 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+monograph fe18309ba63388af480aa1ebd3190139ce9bdd05
+StructureCompetition/Basic 5d0abfccfe525bd4b71f803a1290c63ebabdfedfc89e3aeb92d8ce13fe36bd45
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o StructureCompetition/Basic.olean StructureCompetition/Basic.lean
+StructureCompetition/MenuError a3c8fc7388612d906ace0689cbd32d18a5903388c0cc4bf48c40a7949dd7a4ff
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o StructureCompetition/MenuError.olean StructureCompetition/MenuError.lean
+StructureCompetition/FiniteCover 4a3578ec3eef06393d98019de752792ad0c710966ad0f30ef9d6270972a10960
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o StructureCompetition/FiniteCover.olean StructureCompetition/FiniteCover.lean
+StructureCompetition/OpenLocus 7609f8592badef30cae2996fd39af9324e20502356bdfb4821caf40fbe28ac7d
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o StructureCompetition/OpenLocus.olean StructureCompetition/OpenLocus.lean
+StructureCompetition/Components c303585c15dbb53a002849f7ccb8975d955dfcbded5c27df7cb6316bf7a1075f
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o StructureCompetition/Components.olean StructureCompetition/Components.lean
+StructureCompetition/Presentation 69d1c3bedb2beda034d02c8e643580bc55837ad5825f0c4dec20a591278d829e
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o StructureCompetition/Presentation.olean StructureCompetition/Presentation.lean
+StructureCompetition/StableCore/Glaeser 332cd6ecb1bc2f7206b6133653e0939457dcaac3bed1f4bc522d2895ed33291e
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o StructureCompetition/StableCore/Glaeser.olean StructureCompetition/StableCore/Glaeser.lean
+StructureCompetition/NormRobustness 7a412188d455f707e298666fcacd7af01a76c99be9a0b9c2900b8f2df9a3b431
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o StructureCompetition/NormRobustness.olean StructureCompetition/NormRobustness.lean
+StructureCompetition/StableCore/CoreEquivalence f42252be05b3429e119769e7d6b70456bd76908261a5e2c1cbf033ac013e8adf
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o StructureCompetition/StableCore/CoreEquivalence.olean StructureCompetition/StableCore/CoreEquivalence.lean
+SupportPlane c4da771cfb953c1341863098be51082a3bd53a3cd5dd4928c336607a2821af91
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o SupportPlane.olean SupportPlane.lean
+SupportLocus ec4025831f6ff0175c1e40fd5b276141ae98233f5fde658cdf4e3056a11e8119
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o SupportLocus.olean SupportLocus.lean
+SupportMenu da07dcfb308c8fef07fb415e97b96330804862438155e171985ed1a06747abd8
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o SupportMenu.olean SupportMenu.lean
+SupportDistance e3aae02bb4a25e4b6628a8c87d8915ccfab5fa3feb9cb7037bb0d1f5eba2099c
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o SupportDistance.olean SupportDistance.lean
+SupportBounds b379956498270b75ac2bbba088a858d6dca64e68fca7f827c41315c7a6222e75
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o SupportBounds.olean SupportBounds.lean
+SupportSix ce213dc913a5e2e82b1c1d22490cf13858fb20cd30625adeec0c998315fea97d
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o SupportSix.olean SupportSix.lean
+SupportTable eaaf254e312528b1c83236ba8d6bb5410941c324556a487cfbe794b6b11cdb40
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o SupportTable.olean SupportTable.lean
+SupportAudit 56a0f11699c92f02dc0536cc2bd7902b2e5a49fb36392cdaf7f8f6ed2e90d33c
+$ lean.exe -j1 --trust=0 -DwarningAsError=true -o SupportAudit.olean SupportAudit.lean
+'SupportChoice.clean_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.clean_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.line_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.clean_preconnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.out_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.par_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.fixed_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.in_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.row_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.open_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.open_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.open_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.others_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.clean_robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.robust_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.stable_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.test_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.lift_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.lift_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.test_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.sum_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.face_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.exact_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.score_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.score_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.miss_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.point_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.no_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.uniform_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.first_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.lower_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.lower_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.upper_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.classify_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.classify_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.touched_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.lower_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.upper_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.price_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.price_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.score_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.score_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.active_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.same_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.exact_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.exact_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.strict_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StructureCompetition.W_le_of_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StructureCompetition.theorem1_simultaneous_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 54 declarations
+Clean build PASS
+$ leanchecker.exe --verbose StructureCompetition.Basic
+replaying StructureCompetition.Basic
+$ leanchecker.exe --verbose StructureCompetition.MenuError
+replaying StructureCompetition.MenuError
+$ leanchecker.exe --verbose StructureCompetition.FiniteCover
+replaying StructureCompetition.FiniteCover
+$ leanchecker.exe --verbose StructureCompetition.OpenLocus
+replaying StructureCompetition.OpenLocus
+$ leanchecker.exe --verbose StructureCompetition.Components
+replaying StructureCompetition.Components
+$ leanchecker.exe --verbose StructureCompetition.Presentation
+replaying StructureCompetition.Presentation
+$ leanchecker.exe --verbose StructureCompetition.StableCore.Glaeser
+replaying StructureCompetition.StableCore.Glaeser
+$ leanchecker.exe --verbose StructureCompetition.NormRobustness
+replaying StructureCompetition.NormRobustness
+$ leanchecker.exe --verbose StructureCompetition.StableCore.CoreEquivalence
+replaying StructureCompetition.StableCore.CoreEquivalence
+$ leanchecker.exe --verbose SupportPlane
+replaying SupportPlane
+$ leanchecker.exe --verbose SupportLocus
+replaying SupportLocus
+$ leanchecker.exe --verbose SupportMenu
+replaying SupportMenu
+$ leanchecker.exe --verbose SupportDistance
+replaying SupportDistance
+$ leanchecker.exe --verbose SupportBounds
+replaying SupportBounds
+$ leanchecker.exe --verbose SupportSix
+replaying SupportSix
+$ leanchecker.exe --verbose SupportTable
+replaying SupportTable
+$ leanchecker.exe --verbose --fresh SupportAudit
+replaying SupportAudit with --fresh
+Kernel replay PASS
