@@ -36,7 +36,10 @@ theorem row_smooth {x : Raw45} {u : Raw45 → ℝ} (hu : DifferentiableAt ℝ u 
     fin_cases k <;> simp_rw [rawCurveRows] <;>
       simp only [rowsVector,squareTest,sqRows,Rows.combine,polar,combined,mixedRows,
         rawPrefix,Prefix.u,Prefix.v,Prefix.h] <;> norm_num <;> fun_prop
-  exact hd.comp x (differentiableAt_id.prodMk hu)
+  have together : DifferentiableAt ℝ (fun z => (z,u z)) x :=
+    differentiableAt_id.prodMk hu
+  have composite := hd.comp (f := fun z => (z,u z)) x together
+  exact composite
 
 theorem prefix_h_smooth (x : Raw45) :
     DifferentiableAt ℝ (fun z => (rawData z).P.h) x := by
@@ -59,7 +62,7 @@ theorem markPoint_smooth {x : Raw45} {u : Raw45 → ℝ} (hu : DifferentiableAt 
   have hd : DifferentiableAt ℝ
       (fun z => D (rawData z).curve.axes ((rawData z).curve.atRow (u z))) x :=
     ((differentiableAt_const (2:ℝ) |>.mul (prefix_h_smooth x)).inv
-      (mul_ne_zero (by norm_num) h.1)).mul
+      (mul_ne_zero (by norm_num : (2:ℝ) ≠ 0) h.1)).mul
         (((hr 1).mul (hr 2)).sub (((differentiableAt_const (2:ℝ)).mul (hr 0)).mul (hr 5)))
   have ha : DifferentiableAt ℝ (fun z => (rawData z).P.u) x := by
     simp only [rawData,rawPrefix,Prefix.u]
@@ -75,9 +78,20 @@ theorem markPoint_smooth {x : Raw45} {u : Raw45 → ℝ} (hu : DifferentiableAt 
   intro i
   fin_cases i
   · exact hs
-  · exact (hl.div (hr 1) h.2.2).div hs hx
-  · exact (hr 1).div hden den
-  · exact (hr 2).div hden den
+  · change DifferentiableAt ℝ
+      (fun z => left (rawData z).curve.axes ((rawData z).curve.atRow (u z)) /
+        r 1 z / Real.sqrt (r 0 z)) x
+    simp only [div_eq_mul_inv]
+    have diff := (hl.mul ((hr 1).inv h.2.2)).mul (hs.inv hx)
+    exact diff
+  · change DifferentiableAt ℝ (fun z => r 1 z / (2 * Real.sqrt (r 0 z))) x
+    simp only [div_eq_mul_inv]
+    have diff := (hr 1).mul (hden.inv den)
+    exact diff
+  · change DifferentiableAt ℝ (fun z => r 2 z / (2 * Real.sqrt (r 0 z))) x
+    simp only [div_eq_mul_inv]
+    have diff := (hr 2).mul (hden.inv den)
+    exact diff
 
 #print axioms selected_mem
 #print axioms markPoint_smooth
