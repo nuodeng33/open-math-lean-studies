@@ -27,6 +27,14 @@ possible [(3, 5), (4, 42), (5, 80), (6, 240), (7, 104), (8, 20)]
 variable 21
 PASS
 Exit 0
+$ python -B verify_cycle_support.py
+sha256 1a95c3368ea3ad105a09c53655376252b034c8c936319046492fff24025813b7
+Cycles n=3..12 and all 112 projection types of the rank counterexample PASS
+Rows by difference size [1, 420, 11970, 108528, 406980, 705432, 587860, 232560, 40698, 2660, 42] total 2097151
+Degree divided by 21! 154453812 degree 7891190777092081564385280000
+Equality case: h^(2,0) and b2-rho floors 5505024 22020075
+PASS
+Exit 0
 $ python -B verify_dag.py
 sha256 f3d1d06eb1f05c121347aa9fbcf40596dcef218b3782dd9ed53a6124df25d6b6
 17 moves, nodes/edges (62, 106) paths 2592

@@ -14,6 +14,7 @@ import Passage
 import ExactCube
 import Cubical
 import Relaxed
+import ParitySupport
 
 #print axioms SignedLoop.detect_not_hidden
 #print axioms SignedLoop.balanced_exact
@@ -217,3 +218,14 @@ import Relaxed
 #print axioms Relaxed.exact_relaxed
 #print axioms Relaxed.one_policy
 #print axioms Relaxed.below
+#print axioms ParitySupport.local_bound
+#print axioms ParitySupport.merge
+#print axioms ParitySupport.cover_cost
+#print axioms ParitySupport.half_remains
+#print axioms ParitySupport.even_card
+#print axioms ParitySupport.recover
+#print axioms ParitySupport.has_member
+#print axioms ParitySupport.is_trial
+#print axioms ParitySupport.trial_card
+#print axioms ParitySupport.count
+#print axioms ParitySupport.twenty_one

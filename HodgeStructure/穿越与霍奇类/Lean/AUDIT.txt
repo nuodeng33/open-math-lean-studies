@@ -32,7 +32,9 @@ Cubical c30d378263cfee073711341a322f4d35df2e1e64aecc44a767c78ea2f3536c2c
 $ lean -j1 --trust=0 -DwarningAsError=true -o Cubical.olean Cubical.lean
 Relaxed d06079b7c06fa0cb271871b77383e0089a628e75166e5b5fffc4c63f1eb64284
 $ lean -j1 --trust=0 -DwarningAsError=true -o Relaxed.olean Relaxed.lean
-Audit 0ee2499b39dbb693c7e7dfa754e538d2fefeb8de07686e4b7d3e5bac97c52ea6
+ParitySupport 5fe43b3089ba34d696b660ab1ba9e394c78d64517585ce3a05745b770e9d66e0
+$ lean -j1 --trust=0 -DwarningAsError=true -o ParitySupport.olean ParitySupport.lean
+Audit 6ab11a596c6720663377da1dbb4ea869e3e258aca5d941782eaee517b32bff92
 $ lean -j1 --trust=0 -DwarningAsError=true -o Audit.olean Audit.lean
 'SignedLoop.detect_not_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SignedLoop.balanced_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -236,7 +238,18 @@ $ lean -j1 --trust=0 -DwarningAsError=true -o Audit.olean Audit.lean
 'Relaxed.exact_relaxed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Relaxed.one_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Relaxed.below' depends on axioms: [propext, Classical.choice, Quot.sound]
-Axiom audit PASS: 202 declarations
+'ParitySupport.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParitySupport.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParitySupport.cover_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParitySupport.half_remains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParitySupport.even_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParitySupport.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParitySupport.has_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParitySupport.is_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParitySupport.trial_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParitySupport.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParitySupport.twenty_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 213 declarations
 $ leanchecker --verbose SignedLoop
 replaying SignedLoop
 $ leanchecker --verbose WindingCost
@@ -269,6 +282,8 @@ $ leanchecker --verbose Cubical
 replaying Cubical
 $ leanchecker --verbose Relaxed
 replaying Relaxed
+$ leanchecker --verbose ParitySupport
+replaying ParitySupport
 $ leanchecker --verbose --fresh Audit
 replaying Audit with --fresh
 Kernel replay PASS
