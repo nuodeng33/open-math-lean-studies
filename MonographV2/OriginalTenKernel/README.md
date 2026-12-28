@@ -1,5 +1,0 @@
-# Independent replay of the five original proof trees in Chapter 10
-
-The [source scope](Scope.json) comprises 646 modules with 4 roots at [this revision](https://github.com/nuodeng33/open-math-lean-studies/commit/dd228295997d69939e4630e5d7cca9b8ecf33661). The scope is closed under the original imports. The [original source inventory](../OriginalTen/README.md) identifies each terminal file and 25 named statements about shared readouts, moments, matrices, generic selection and isolated gaps.
-
-The [checker](independent.py) verifies all input and output hashes recursively, including the Lean flags and compiler pins. It transfers precisely the verified files to a clean object tree. Eight workers replay disjoint groups with the stock kernel checker, audit each declaration for new axioms and check 25 named results from 5 files. See the [build settings](../../.github/workflows/original-ten-kernel.yml). Each batch must cover every requested module exactly once. The scope includes only statements present in the successful compilation record. Run `python -B independent.py` to verify the source inventory and the partition before a fresh build.

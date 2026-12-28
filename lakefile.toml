@@ -1,0 +1,378 @@
+name = "Book03Palomar"
+version = "1.0.0"
+defaultTargets = ["Book03Solution"]
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+
+[[lean_lib]]
+name = "AffineB"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "BBoxes"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "BGenericSquare"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "BQuarterActualLink"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "BQuarterTwist"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "BReflection"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MatrixCertificates"
+srcDir = "proof"
+# Match the published Legacy4371 compiler settings for the original library.
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "Nine0RowsA"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine0RowsB"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine0RowsC"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine0RowsD"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine1RowsA"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine1RowsB"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine1RowsC"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine1RowsD"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine2RowsA"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine2RowsB"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine2RowsC"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine2RowsD"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine3RowsA"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine3RowsB"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine3RowsC"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine3RowsD"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine4RowsA"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine4RowsB"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine4RowsC"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine4RowsD"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine5RowsA"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine5RowsB"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine5RowsC"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine5RowsD"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine6RowsA"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine6RowsB"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine6RowsC"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine6RowsD"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine7RowsA"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine7RowsB"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine7RowsC"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine7RowsD"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine8RowsA"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine8RowsB"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine8RowsC"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Nine8RowsD"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineBranches"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineCheck"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineConsequences"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineContinuation"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineFamily"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineInterval"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineIntervalBounds"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineIntervalRoot"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineJet"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineOrderedLift"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NinePublished"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineRawDerivative"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineRecover"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineRegular"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineResult0"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineResult1"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineResult2"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineResult3"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineResult4"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineResult5"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineResult6"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineResult7"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineResult8"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineRows"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineSliceDerivative"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineSolutions"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineTable0"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineTable1"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineTable2"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineTable3"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineTable4"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineTable5"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineTable6"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineTable7"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineTable8"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineTopDerivative"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NineWire"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "NormalB"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "OrderedB"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PencilJac"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PencilTwist"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "PrimeLocalField"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "ReflectionB"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "StagesB"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "StructureCompetition"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "TenB"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Book03Solution"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Book03Challenge"
+srcDir = "statement"
+moreLeanArgs = ["--trust=0", "-DwarningAsError=false"]
