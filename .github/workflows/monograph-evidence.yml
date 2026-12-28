@@ -1,0 +1,47 @@
+name: Replay the book evidence and negative tests
+on:
+  push:
+    branches:
+      - codex/mf25-monograph-4371
+    paths:
+      - 'MonographV2/EvidenceReview/**'
+      - '.github/workflows/monograph-evidence.yml'
+permissions:
+  contents: read
+concurrency:
+  group: monograph-evidence-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  evidence:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/codex/mf25-monograph-4371'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 190
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            MatrixFormal
+            MultiplicationBudget
+            Monograph
+            MonographV2
+            StructureCompetition/Lean
+      - name: Verify all included reports against the checked out files
+        shell: bash
+        run: |
+          set -eo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          cd "$RUNNER_TEMP"
+          umask 022
+          python3 -B -u "$GITHUB_WORKSPACE/MonographV2/check_all.py" --test 2>&1 | tee evidence.txt
+          test "$(tail -1 evidence.txt)" = 'All selected evidence checks passed.'
+          cd "$GITHUB_WORKSPACE"
+          git diff --exit-code --quiet
+          sha256sum MonographV2/check_all.py "$RUNNER_TEMP/evidence.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: book-evidence-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence.txt
+          retention-days: 7
+          if-no-files-found: warn
