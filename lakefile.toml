@@ -1,0 +1,58 @@
+name = "Book08Palomar"
+version = "1.0.0"
+defaultTargets = ["Book08Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+
+[[lean_lib]]
+name = "AdaptiveComponents"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "ChapterEight"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "CoordinateTransfer"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "CubicPolicies"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "CubicThreshold"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MatrixNormPolicies"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MatrixPolicies"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "SemiPresentation"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "StructureCompetition"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Book08Solution"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Book08Challenge"
+srcDir = "statement"
+moreLeanArgs = ["--trust=0", "-DwarningAsError=false"]

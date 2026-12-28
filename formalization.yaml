@@ -1,0 +1,102 @@
+version: v0.4
+project:
+  name: Matrix decomposition strategies, inverse branches and cubic menu thresholds
+  description: The geometry of continuously adjustable computations depends on which matrix data the parameters
+    retain. For a sum of m effective rank-one slots in order n, with 2 <= m <= n, there are 2^m robust
+    components. The Schatten errors of one fixed component and full adaptation have explicit formulas.
+    Retaining a scalar and vector in each slot gives zero error already with one component when the number
+    of slots reaches the matrix order. For odd polynomials with positive leading coefficient the least
+    global cover by maximal closed matrix outputs is a binomial coefficient in n and the scalar branch
+    cover count. The cubic case admits a sharp integer threshold for zero error. A uniform spacing law
+    controls limiting costs and the distribution of asymptotically optimal menus. A counterexample rules
+    out the converse of a sequential test.
+  authors:
+  - name: Minrui Xu
+    orcid: 0009-0004-9123-7093
+  - name: Zemao Wang
+    orcid: 0009-0005-3548-9891
+  responsible_maintainers:
+  - name: Minrui Xu
+    orcid: 0009-0004-9123-7093
+  license: CC-BY-4.0
+classification:
+  arxiv:
+  - math.FA
+  - math.OC
+  - math.AG
+  msc2020:
+  - 15A18
+  - 15A23
+  - 41A65
+  - 14P10
+sources:
+- title: 'Structural Competition in Computation: Multiplicative Complexity, Real Algebraic Geometry, and
+    Adaptive Approximation'
+  type: book
+  id: https://doi.org/10.5281/zenodo.25709230
+  relationship: formalizes
+  note: Second edition, Chapter 8, Matrix decompositions and inverse branches. The selection follows the
+    mathematical statements and qualifications in this edition. The verification index and PROOFS.md identify
+    the original checks.
+  authors:
+  - Minrui Xu
+  - Zemao Wang
+- title: 'Structural Competition in Computation: Multiplicative Complexity, Real Algebraic Geometry, and
+    Adaptive Approximation'
+  type: book
+  id: https://doi.org/10.5281/zenodo.25578336
+  relationship: background
+  note: First edition. The stable reference for the selection here is the second edition and its verification
+    index.
+  authors:
+  - Minrui Xu
+  - Zemao Wang
+related_formalizations:
+- id: https://github.com/nuodeng33/open-math-lean-studies/tree/842df5cff43432a86a1e0f46f400ace4af3f8989/MonographV2
+  relationship: adapts
+  note: The second-edition directory contains Lean sources and records for multiple chapters. This comparison
+    repackages only the stated mathematical selection and its dependencies.
+- id: https://github.com/nuodeng33/open-math-lean-studies/tree/fe18309ba63388af480aa1ebd3190139ce9bdd05/StructureCompetition/Lean/StructureCompetition
+  relationship: adapts
+  note: The original library contains the effective and raw sum models, polynomial branch counts, cubic
+    menus, spacing and critical laws.
+- id: https://github.com/nuodeng33/open-math-lean-studies/tree/842df5cff43432a86a1e0f46f400ace4af3f8989/MonographV2/EditionOne/Chapter08/src
+  relationship: adapts
+  note: The chapter-specific files address adaptive errors and retained presentations, including the change
+    of norm.
+status:
+  scope: Chapter 8 of the second edition. 18 selected theorems in comparator.book08.json. In three source
+    modules, explicit proofs of natural-number bounds replace tactic-generated proof terms. The formulas
+    and hypotheses are unchanged. The source map records the original and adapted hashes. The BookEight
+    statements expose the raw weighted sum, eigenvalue norm and cubic maps directly and use the corresponding
+    library results. The comparison distinguishes the two input representations, the global inverse problem
+    and the selected finite and asymptotic spacing statements.
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI ChatGPT and Codex
+    tool_setup: The authors report help with mathematical exploration, proof development and review, Lean
+      and Python programming, drafting and revision. Codex also prepared the scoped Palomar adaptation.
+  notes: Minrui Xu and Zemao Wang take responsibility for the book. Minrui Xu maintains the submitted
+    formalization. The authors also credit Google Gemini with formalization work on Chapters 2 to 5 and
+    with suggesting the book's subtitle.
+fidelity:
+  divergences: Full-space, ball and sphere tests have different hypotheses. A covering count refers to
+    closed outputs and does not require an exact inverse at each boundary value. Local cost convergence
+    and the asymptotics of the global optimum have separate hypotheses. The selected endpoints do not
+    assert every rate or every tolerance formula in Chapter 8. Chapter 7 supplies the robust and stable
+    component conventions. Its general presentation theorems and the scalar perturbation example have
+    a separate scope. The matrix results here specify both the retained inputs and the metric used on
+    the targets. The Challenge uses placeholders for the theorem statements. The Solution supplies the
+    proof development. The published source guide and mathematical exposition have a broader scope than
+    this comparison.
+review:
+  status: agent-reviewed
+  notes: The second edition records source-specific checks, including strict Lean compilation, proof dependency
+    inspection and kernel replay. The combined GitHub run 52239103168 inspected archived evidence. It
+    does not certify this packaging. The statement descriptions here were checked against the source records
+    with AI assistance. No external human peer review is claimed.
