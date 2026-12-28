@@ -170,6 +170,37 @@ def residue_test(forms):
     print("Additional zeros invisible to these counts",sum(groups.values())-sum(detected.values())-total)
 
 
+def specialization_tests(forms):
+    # Exact coefficients for the two different Chow representatives and
+    # a bound for arbitrary graph terms, grouped by the number outside 5Z.
+    r1=[forms[index([5]*(10-j)+[1]*j)] for j in range(11)]
+    r10=[forms[index([5]*(10-j)+[10]*j)] for j in range(11)]
+    assert r1[2]==-125 and r10[2]==125
+    assert r10==[25,125,125,-250,-375,275,375,-250,-125,125,-25]
+    orbit=2**10*factorial(21)//(factorial(2)*factorial(8))
+    assert 5*r1[2]*factorial(2)*factorial(8)*orbit==-640000*factorial(21)
+    peak=[0]*11
+    for k,n in forms.items():
+        mu=[(k>>(4*j))&15 for j in range(12)]
+        r=10-mu[4]-mu[9]
+        peak[r]=max(peak[r],5*abs(n)*prod(factorial(t) for t in mu))
+    assert peak==[453600000,0,50400000,6300000,17280000,4680000,10800000,
+                  5400000,10080000,18144000,18144000]
+    assert all(225*(peak[0]-peak[r])>=(196+2*r)*peak[0] for r in range(1,11))
+    cover=[1,2,3,4,5,8]
+    for k in range(6,11):
+        cover.append((5*cover[-1]+3)//4)
+    assert cover[9:]==[22,28]
+    matchings=factorial(21)//(2**10*factorial(10))
+    lhs=225*5*2**10*factorial(10)+((cover[10]-1)*196+2*10*cover[9])*peak[0]
+    unit=225*peak[0]
+    assert 66*unit<lhs<=67*unit
+    assert 67*1024*matchings==943312699929600
+    print("Two degree-two coefficients, orbit size",r1[2],r10[2],orbit)
+    print("Maximum absolute I by number of exponents not divisible by five",peak)
+    print("Matching count, base test, conditional centre",matchings,67,67*1024*matchings)
+
+
 def repair(V):
     units=[1<<(4*i) for i in range(12)]
     chosen=set()
@@ -198,5 +229,6 @@ def repair(V):
 if __name__=='__main__':
     forms=summary()
     residue_test(forms)
+    specialization_tests(forms)
     components(forms)
     repair(forms)
