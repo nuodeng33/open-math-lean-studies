@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>同样的读数，能有两个总分吗？ · 穿越与霍奇类</title>
+<style>
+:root{--paper:#f8f7f1;--card:#fffefa;--ink:#17363a;--text:#28464a;--dim:#50676b;--teal:#00685e;--line:#c6d9d3;--mint:#deeee7;--rust:#9e401b;--peach:#f9e6d9}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:var(--paper);font:16px/1.65 system-ui,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;max-width:810px;padding:24px clamp(14px,4vw,34px) 40px}
+main:before{content:"";display:block;width:48px;height:4px;background:var(--teal);margin-bottom:13px}
+header,.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:space-between}
+header,small,footer,.note{color:var(--dim);font-size:13.5px}
+header b{color:var(--teal);letter-spacing:.05em}
+h1,h2{font-family:"Songti SC",SimSun,serif;line-height:1.38;color:var(--ink)}
+h1{font-size:clamp(21px,4.2vw,34px);margin:8px 0 12px}h2{font-size:clamp(19px,3.4vw,24px);margin:15px 0 9px}
+p{margin:8px 0}i,.formula{font-family:Georgia,"Times New Roman",serif}
+sub,sup{line-height:0;font-size:.74em}
+b,strong{font-weight:670;color:var(--ink)}
+button,select{font:inherit;min-height:42px;min-width:0;background:var(--card);border:1px solid #94bab0;border-radius:6px;color:var(--teal);cursor:pointer;padding:6px 11px}
+button:hover,select:hover{border-color:var(--teal)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ca6829;outline-offset:2px}
+button:disabled{cursor:default;background:#eeefe9;color:#5d6d6c;border-color:#d5deda}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.link{background:transparent;border:0;padding-inline:2px;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+.params{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;border-top:1px solid var(--line);padding:12px 0 2px;margin-top:12px}
+.params label{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+select{flex:1;max-width:100%;font-weight:670;font-size:16px}
+#queries{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+#queries button{line-height:1.3;padding:7px 0 6px;font-size:17px}
+#queries span{display:block;font-size:12px;margin-top:4px}
+#hint{margin:7px 0 11px}
+.verdict{border-left:4px solid var(--rust);background:var(--peach);padding:10px 14px}
+.verdict.same{border-color:var(--teal);background:var(--mint)}
+.verdict b{display:block;color:var(--rust);font-size:19px;line-height:1.45}
+.verdict.same b{color:var(--teal)}
+.verdict p{margin:3px 0 0}
+.scores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--card);border-bottom:1px solid var(--line)}
+.scores>div{padding:12px 13px}
+.scores>div+div{border-left:1px solid var(--line)}
+.scores strong{display:block;font-size:clamp(19px,3.7vw,27px);font-weight:650;line-height:1.4;color:var(--teal);overflow-wrap:anywhere}
+.scores>div+div strong{color:var(--rust)}
+.scores.wide{grid-template-columns:minmax(0,1fr)}
+.scores.wide>div+div{border-left:0;border-top:1px solid var(--line)}
+.scores.wide>div{padding:7px 13px}
+.scores.wide strong{font-size:clamp(16px,3.2vw,23px)}
+.mono{font-family:Consolas,"SFMono-Regular",monospace;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#delta{font-size:15px;overflow-wrap:anywhere;margin:6px 0}
+#compare{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:6px;margin-top:11px}
+#toggleN{font-size:14px}
+#compare span{flex:1;min-width:130px}
+.tableHead,.reading summary{display:grid;grid-template-columns:1.1fr 2fr 2fr 1.15fr 13px;align-items:center;gap:6px;text-align:right;padding:7px 9px}
+.tableHead{font-size:14px;color:var(--dim);border-top:1px solid var(--line)}
+.tableHead span:first-child,.reading summary span:first-child{text-align:left}
+.reading{border-top:1px solid var(--line);background:var(--card)}
+.reading:last-child{border-bottom:1px solid var(--line)}
+.reading.after{background:transparent}
+.reading.selected{background:var(--mint)}
+.reading.missing{background:var(--peach)}
+.reading summary{list-style:none;min-height:43px;cursor:pointer;line-height:1.4}
+.reading summary::-webkit-details-marker{display:none}
+.reading summary:after{content:"+";font-size:18px;color:var(--dim);text-align:center}
+.reading[open] summary:after{content:"−"}
+.reading .num{font-family:Consolas,"SFMono-Regular",monospace;font-size:15px}
+.reading .diff{color:var(--rust);font-weight:650}
+.reading .match{color:var(--teal);font-weight:650}
+.reading .full{padding:3px 10px 11px;font-size:14px}
+.full div{display:grid;grid-template-columns:2.7em minmax(0,1fr);gap:7px;padding:3px 0}
+.full .desc{margin:2px 0 6px}
+.line{font-size:13px;color:var(--dim);padding:6px 8px;border-top:1px solid var(--line);text-align:center}
+#readout-title{margin:18px 0 3px}
+#readout-title h2{margin:0}
+#expand{font-size:13px}
+details.noteBox,footer{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.noteBox{font-size:15px}
+.noteBox>summary{font-size:16px;font-weight:660;color:var(--teal);cursor:pointer}
+.formula{text-align:center;color:var(--ink);font-size:19px;line-height:1.6;overflow-wrap:anywhere;margin:9px 0}
+.block{border-left:3px solid var(--teal);background:var(--mint);padding:10px 12px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;background:var(--card);margin:9px 0;text-align:right;table-layout:fixed;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{color:var(--ink);font-weight:650;background:#e9f0ea}
+th:first-child,td:first-child{width:10%;text-align:center}
+th:nth-child(2){width:40%}
+td.nonzero{color:var(--teal);font-weight:650}
+footer{margin-top:22px}
+@media(max-width:610px){
+ main{padding-top:12px}header{font-size:12.5px}.params{gap:10px;font-size:14px}.params label{display:block}.params select{display:block;width:100%;margin-top:4px}
+ #queries{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ #queries button{padding:6px 0}#queries span{margin-top:1px}
+ .verdict{padding:10px 11px}.verdict p{font-size:15px}.verdict b{font-size:18px}
+ .scores>div{padding:10px 8px}.scores.wide>div{padding:7px 8px}
+ .tableHead,.reading summary{padding-inline:5px;gap:3px;grid-template-columns:1.25fr 2fr 2fr .92fr 11px}
+ .tableHead,.reading summary,.reading .num{font-size:13px}.full div{font-size:13.5px}
+ th,td{padding:6px 3px;font-size:13px}
+ .formula{font-size:18px}
+}
+@media(max-width:354px){h1{font-size:20px}.scores strong{font-size:17px}.tableHead,.reading .num{font-size:12.5px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>穿越与霍奇类　/　交互实验</b><button class="link" id="reset">恢复初始例子</button></header>
+<h1>同样的读数，能有两个总分吗？</h1>
+<p>两张内积表各有至多 <i>s</i> 种不同的非零格值。先选好要看哪几阶，每阶只看一个数 <i>M</i><sub>k</sub>。总分是前 <i>n</i> 阶的和，每一阶都算一遍。</p>
+<div class="formula">Q = M<sub>1</sub> + ⋯ + M<sub>n</sub>　<span class="note">R = 1</span></div>
+<noscript>启用本地 JavaScript 可以换阶。初始两张表的前三阶都读到 5440、25600、348160。算进第四阶，总分分别是 5888320 和 17500480。</noscript>
+<div class="params">
+<label for="s">每表至多 <i>s</i> 种<select id="s"><option>1</option><option selected>2</option><option>3</option></select></label>
+<label for="n">总分算到第 <i>n</i> 阶<select id="n"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+</div>
+<div class="row"><b id="count"></b><button class="link" id="clear">清空选择</button></div>
+<div id="queries" role="group" aria-label="预先选择读数的阶数"></div>
+<p id="hint" class="note"></p>
+<section aria-label="总分比较" aria-live="polite" aria-atomic="true">
+<div id="verdict" class="verdict"><b id="answer"></b><p id="why"></p></div>
+<div class="scores" id="scores">
+<div><small>甲表总分</small><strong id="scoreA" class="mono"></strong></div>
+<div><small>乙表总分</small><strong id="scoreB" class="mono"></strong></div>
+</div>
+<p id="delta">甲 − 乙 = <span id="gap" class="mono"></span></p>
+</section>
+<div id="compare"><span class="note">仅更改总分范围，保留这两张表。</span><button id="toggleN"></button></div>
+<section aria-label="精确读数">
+<div class="row" id="readout-title"><h2>逐阶对照</h2><button id="expand" class="link">展开全部</button></div>
+<p class="note">✓ 是预选读数。点开任一行查看完整整数。橙色标出计分范围内第一个漏选的阶数。</p>
+<div class="tableHead" aria-hidden="true"><span>阶</span><span>甲表</span><span>乙表</span><span>差值</span><span></span></div>
+<div id="readings"></div>
+</section>
+<details class="noteBox" id="construction">
+<summary>这两张表是怎样造出来的？</summary>
+<p>把所选阶数组成的集合记作 <i>T</i>。留出最小的未选阶 <i>h</i>，从 1 起依次补入其余阶，直到得到有 2<i>s</i> − 1 项的集合 <i>U</i>。总分已经能直接读出时，也留着下一处缺项，方便比较。</p>
+<div class="block"><div id="setT"></div><div id="setU"></div><div id="params"></div></div>
+<p>取多项式</p>
+<div class="formula">P(X) = ∏<sub>u∈U</sub> (4<sup>u</sup> + X) = ∑<sub>i</sub> p<sub>i</sub> X<sup>i</sup>.</div>
+<p>两表用同一组行权 <i>c</i><sub>i</sub> = √<i>p</i><sub>i</sub>。第 <i>i</i> 行沿独立坐标轴取长度 2<sup>i+b</sup>，偶数行留在甲表，奇数行留在乙表，另一张表对应的行置零。另添共同零行 ∗，权重取零。</p>
+<table aria-label="共同权重平方与真实 Gram 表的对角元">
+<thead><tr><th>i</th><th>权重平方 p<sub>i</sub></th><th>甲 G<sub>ii</sub></th><th>乙 G<sub>ii</sub></th></tr></thead>
+<tbody id="diag"></tbody></table>
+<p>每张表都是这些行向量的 Gram 矩阵。行与行正交，非对角格子全为零。把每个格子各自取 <i>k</i> 次幂，乘两行的权重，再求和。</p>
+<div class="formula">M<sub>k</sub> = ∑<sub>i,l</sub> c<sub>i</sub> c<sub>l</sub> G<sub>il</sub><sup>k</sup> = ∑<sub>i</sub> p<sub>i</sub> G<sub>ii</sub><sup>k</sup>.</div>
+<p>这是长度为 <i>k</i> 的有序词矩的平方和。实验只比较加权后的标量读数。两张内积表本身可以不同。</p>
+</details>
+<details class="noteBox" id="proof">
+<summary>为什么选中的各阶都恰好相同？</summary>
+<p>甲减乙，偶数次项取正号，奇数次项取负号。因此第 <i>k</i> 阶的差为</p>
+<div class="formula">Δ<sub>k</sub> = 4<sup>bk</sup> P(−4<sup>k</sup>)<br>= 4<sup>bk</sup> ∏<sub>u∈U</sub> (4<sup>u</sup> − 4<sup>k</sup>).</div>
+<p>当 <i>k</i> 属于 <i>U</i>，其中有一个因子恰为零。预选的每一阶都在 <i>U</i> 中。漏选的 <i>h</i> 被特意排除，故 Δ<sub>h</sub> 不为零。</p>
+<div class="block" id="factor"></div>
+<p>只要 <i>h</i> 在计分范围内，就能排除总分差刚好抵消的可能。写</p>
+<div class="formula">F(Y) = ∑<sub>k=1</sub><sup>n</sup> P(−4<sup>k</sup>) Y<sup>k−1</sup>.</div>
+<p>第 <i>h</i> 项系数非零，所以这个次数至多 <i>n</i> − 1 的多项式在 <i>n</i> 个不同点 4<sup>b</sup> 上不可能全为零。依次试 <i>b</i> = 0 到 <i>n</i> − 1，第一组使 4<sup>b</sup> F(4<sup>b</sup>) 非零的就是这里的见证。</p>
+</details>
+<details class="noteBox" id="first">
+<summary>为什么总是第一次就成功？</summary>
+<p>在本页的整数构造中，若总分有缺项，取 <i>b</i> = 0 就够了。对不在 <i>U</i> 中的 <i>k</i>，每个因子 4<sup>u</sup> − 4<sup>k</sup> 恰含 4<sup>min(u,k)</sup>，余下的因子是奇数。于是</p>
+<div class="formula">e(k) = ∑<sub>u∈U</sub> min(u,k).</div>
+<p>若 <i>h</i> 小于 <i>U</i> 的最大值，后面所有非零项的 <i>e</i> 都比 <i>e</i>(<i>h</i>) 大。总分差除以 4<sup>e(h)</sup> 后，第一项为奇数，后面各项是 4 的倍数，无法抵消。若 <i>h</i> 大于 <i>U</i> 的最大值，则所有非零项同号。</p>
+<p class="block" id="certificate"></p>
+</details>
+<details class="noteBox">
+<summary>多读一阶会怎样？</summary>
+<p>本页只做至多 2<i>s</i> − 1 项的实验。若允许正负两种非零格值，每表最多 <i>s</i> 种，预选 2<i>s</i> 个按大小排列后奇偶交替的正阶，就足以恢复全部正阶。连续 2<i>s</i> 阶是一个例子。这里只给充分条件，不判定所有其他清单。</p>
+<p>把两表合起来，至多有 2<i>s</i> 个不同的非零格值。设实际有 <i>m</i> 个。取清单前 <i>m</i> 阶作幂次，若相应求值矩阵不可逆，就有一个非零多项式只用这些幂次，且有 <i>m</i> 个不同的非零实根。</p>
+<p>对这个多项式和把变量取负后的多项式分别看系数变号。相邻非零系数在原清单中相隔 <i>l</i> 位，若 <i>l</i> 奇，两边合计恰有一次变号。若 <i>l</i> 偶，合计至多两次。两种情况都不超过 <i>l</i>，变号总数至多 <i>m</i> − 1。由笛卡尔符号法则，非零实根数不足 <i>m</i>，矛盾。</p>
+</details>
+<footer>穿越与霍奇类　·　数学工作记录　·　AI 辅助整理<br>先固定查询清单，再构造两张表。这个反例针对非自适应的标量查询，不给出一般通信复杂度的下界。此页离线运行，不保存输入。</footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const put=(id,text)=>{el(id).textContent=text};
+const val=id=>Number(el(id).value);
+const node=(tag,cls,text)=>{
+  const z=document.createElement(tag);
+  if(cls)z.className=cls;
+  if(text!==undefined)z.textContent=text;
+  return z;
+};
+const list=S=>S.length?"{"+S.join(", ")+"}":"∅";
+const sign=x=>x.toString().replace("-","−");
+const sub=x=>"₀₁₂₃₄₅₆₇₈"[x];
+const pow4=e=>4n**BigInt(e);
+const all=[1,2,3,4,5,6,7,8];
+const total=(arr,n)=>arr.slice(0,n).reduce((sum,v)=>sum+v,0n);
+const chosen=new Set([1,2,3]);
+let state;
+function construct(s,n,T){
+  const h=all.find(k=>!T.includes(k)),direct=h>n;
+  const U=T.slice();
+  for(const j of all){
+    if(U.length===2*s-1)break;
+    if(j!==h&&!U.includes(j))U.push(j);
+  }
+  U.sort((a,b)=>a-b);
+  let p=[1n];
+  for(const u of U){
+    const next=Array(p.length+1).fill(0n);
+    for(const [i,w] of p.entries()){next[i]+=w*pow4(u);next[i+1]+=w}
+    p=next;
+  }
+  for(let b=0;b<n;b++){
+    const diag=p.map((_,i)=>pow4(i+b));
+    const side=parity=>all.map(k=>p.reduce((sum,w,i)=>
+       sum+(i%2===parity?w*diag[i]**BigInt(k):0n),0n));
+    const A=side(0),B=side(1),a=total(A,n),c=total(B,n);
+    if(direct||a!==c)return {s,n,T,h,direct,U,p,b,diag,A,B,a,c};
+  }
+  throw Error("未找到满足条件的整数构造");
+}
+function paintQueries(x,trimmed){
+  const {s,n,T}=x,cap=2*s-1,full=T.length>=cap;
+  for(const k of all){
+    const active=chosen.has(k),btn=el("pick"+k);
+    btn.setAttribute("aria-pressed",String(active));
+    btn.disabled=!active&&full;
+    btn.lastElementChild.textContent=active?"✓ 已选":"未选";
+  }
+  put("count","已选 "+T.length+" / "+cap+" 阶");
+  put("hint",(trimmed?"上限变小，已保留较低的阶。":"")+"最多选 2s − 1 项。"+(full?"已选满，点已选项可取消。":"换一组读数，会重新构造两张表。"));
+}
+function paintScores(x){
+  const {n,T,h,direct,a,c}=x;
+  el("verdict").classList.toggle("same",direct);
+  put("answer",direct?"不能。计分所需的读数已经齐了。":T.length?"能。选中的 "+T.length+" 阶全部相同。":"能。当前没有指定任何读数。");
+  put("why",direct?"第 1 至 "+n+" 阶都已选中，直接相加就能确定总分。":"第 "+h+" 阶是计分范围内第一个缺项。两张表在这一阶不同，加到第 "+n+" 阶后差值仍然存在。");
+  put("scoreA",a);put("scoreB",c);put("gap",sign(a-c));
+  el("scores").classList.toggle("wide",Math.max(String(a).length,String(c).length)>11);
+  const target=direct?h:h>1?h-1:n===1?2:1;
+  put("toggleN",target>n?"把第 "+target+" 阶计入":"只算到第 "+target+" 阶");
+  el("toggleN").onclick=()=>{el("n").value=target;render()};
+}
+function paintRows(x){
+  const {n,U,h,T,A,B}=x,box=el("readings");
+  const open=new Set(Array.from(box.querySelectorAll("details[open]"),r=>r.id));
+  box.replaceChildren();
+  for(const k of all){
+    const a=A[k-1],b=B[k-1],diff=a-b,active=T.includes(k);
+    const row=node("details","reading"+(active?" selected":"")+(k===h&&k<=n?" missing":"")+(k>n?" after":""));
+    row.id="reading"+k;row.open=open.has(row.id);
+    const top=node("summary");
+    const concise=v=>{
+      const t=String(v);
+      return t.length>8?t.slice(0,3)+"…"+t.slice(-3):t;
+    };
+    top.append(node("span","", (active?"✓ ":"")+"M"+sub(k)),node("span","num",concise(a)),
+      node("span","num",concise(b)),node("span",diff===0n?"match":"diff",diff===0n?"0":"≠0"));
+    const full=node("div","full");
+    const status=active?"预先选中，两表读数完全相同。":U.includes(k)?"构造中补入的阶数，两表也相同。":"没有选中，两表在此阶不同。";
+    full.append(node("p","desc",status+(k<=n?"计入总分。":"超出计分范围。")));
+    for(const [label,v] of [["甲",a],["乙",b],["甲−乙",diff]]){
+      const line=node("div");
+      line.append(node("span","",label),node("span","mono",sign(v)));full.append(line);
+    }
+    row.append(top,full);box.append(row);
+    row.addEventListener("toggle",expandLabel);
+    if(k===n&&k<8)box.append(node("div","line","总分加到这里 · 以下各阶不计分"));
+  }
+  expandLabel();
+}
+function expandLabel(){
+  const expanded=el("readings").querySelectorAll("details[open]").length===8;
+  put("expand",expanded?"折叠全部":"展开全部");
+}
+function paintProof(x){
+  const {T,U,h,b,p,diag,n,a,c,direct}=x;
+  put("setT","预选 T = "+list(T));
+  put("setU","构造 U = "+list(U));
+  put("params","保留的缺项 h = "+h+"，取 b = "+b+"。");
+  const table=el("diag");table.replaceChildren();
+  const add=(i,w,u,v)=>{
+    const row=node("tr");
+    row.append(node("td","",i),node("td","mono",w),
+      node("td",u===0n?"":"nonzero",u),node("td",v===0n?"":"nonzero",v));
+    table.append(row);
+  };
+  for(let i=0;i<p.length;i++)add(i,p[i],i%2?0n:diag[i],i%2?diag[i]:0n);
+  add("∗",0n,0n,0n);
+  const product=U.map(u=>"("+pow4(u)+" − "+pow4(h)+")").join(" × ");
+  put("factor","Δ"+sub(h)+" = "+(b?pow4(b*h)+" × ":"")+product+" = "+sign(x.A[h-1]-x.B[h-1])+"。"+(direct?"这一阶不计入当前总分。":""));
+  if(direct)put("certificate","现在的 h = "+h+" 超出计分范围。前 "+n+" 阶全部读到，因此总分差恰好为零。");
+  else if(h>U[U.length-1])put("certificate","这里 h = "+h+" 大于 U 的最大值 "+U[U.length-1]+"。从第 "+h+" 阶到第 "+n+" 阶，所有差值都是负数。");
+  else{
+    const e=U.reduce((l,k)=>l+BigInt(k<h?k:h),0n);
+    put("certificate","这里 e("+h+") = "+e+"。总分差除以 4 的 "+e+" 次幂得到 "+sign((a-c)/(4n**e))+"，恰为奇数。");
+  }
+}
+function render(trimmed=false){
+  const T=all.filter(k=>chosen.has(k));
+  state=construct(val("s"),val("n"),T);
+  paintQueries(state,trimmed);paintScores(state);paintRows(state);paintProof(state);
+}
+for(const k of all){
+  const btn=node("button","","M"+sub(k));btn.id="pick"+k;btn.append(node("span"));
+  btn.onclick=()=>{
+    if(chosen.has(k))chosen.delete(k);
+    else if(chosen.size<2*val("s")-1)chosen.add(k);
+    render();
+  };
+  el("queries").append(btn);
+}
+el("s").onchange=()=>{
+  let trimmed=false;
+  for(let j=8;chosen.size>2*val("s")-1;j--){
+    chosen.delete(j);trimmed=true;
+  }
+  render(trimmed);
+};
+el("n").onchange=()=>render();
+el("clear").onclick=()=>{chosen.clear();render()};
+el("reset").onclick=()=>{
+  el("s").value=2;el("n").value=4;chosen.clear();[1,2,3].forEach(i=>chosen.add(i));
+  for(const item of document.querySelectorAll("details"))item.open=false;
+  render();
+};
+el("expand").onclick=()=>{
+  const expand=el("readings").querySelectorAll("details[open]").length!==8;
+  for(const row of el("readings").querySelectorAll("details"))row.open=expand;
+  expandLabel();
+};
+render();
+</script>
+</body>
+</html>

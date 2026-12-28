@@ -1,0 +1,54 @@
+import RealCompare
+import RealWord
+import RealOptimal
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["_private.CycleBasis.", "SpectralMenu.", "OrderWindow.", "TraceCost.", "BoundaryGram.",
+          "SupportChoice.", "StructureCompetition.", "Reselection.", "PoleSequence.",
+          "LetterCost.","AffineLift.","LogRank."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``BoundaryGram.covers_samples ``OrderWindow.sign_bound
+  proofChain env ``BoundaryGram.covers_samples ``BoundaryGram.refit_iff
+  proofChain env ``BoundaryGram.covers_blind ``OrderWindow.sign_bound
+  proofChain env ``BoundaryGram.covers_blind ``BoundaryGram.refit_iff
+  proofChain env ``BoundaryGram.covers_blind ``TraceCost.Data.boundary
+  proofChain env ``BoundaryGram.decode_minimum ``OrderWindow.shifted_injective
+  proofChain env ``BoundaryGram.decode_minimum ``BoundaryGram.diagonal_pair_exact
+  proofChain env ``BoundaryGram.decode_minimum ``OrderWindow.atom_test
+  proofChain env ``BoundaryGram.decode_minimum ``OrderWindow.alternating_recover
+  proofChain env ``BoundaryGram.decode_minimum ``OrderWindow.sign_bound
+  proofChain env ``BoundaryGram.decode_minimum ``BoundaryGram.reading_eq
+  proofChain env ``OrderWindow.Word.recover_F_sampled ``OrderWindow.sign_bound
+  proofChain env ``OrderWindow.Word.recover_F_sampled ``OrderWindow.sample_recover
+  proofChain env ``SpectralMenu.Renewal.signed_score ``OrderWindow.sign_bound
+  proofChain env ``SpectralMenu.Renewal.signed_score ``OrderWindow.pick_alternating
+  proofChain env ``SpectralMenu.Renewal.signed_score ``SpectralMenu.Renewal.two_parities
+  proofChain env ``SpectralMenu.Renewal.signed_score ``SpectralMenu.Block.root_eq
+  proofChain env ``SpectralMenu.Renewal.signed_score ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``SpectralMenu.Renewal.positive_score ``OrderWindow.pick_loose
+  proofChain env ``SpectralMenu.Renewal.comparison ``SpectralMenu.Renewal.universal
+  proofChain env ``SpectralMenu.Renewal.comparison ``SpectralMenu.Renewal.signed_score
