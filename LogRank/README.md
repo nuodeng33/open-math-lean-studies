@@ -28,6 +28,54 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows both final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+## Quadratic communication and low-rank changes of the output
+
+[BlockLift.necessary_two](Lean/LogRank/BlockExponent.lean) proves that every positive real exponent in a valid uniform log-rank bound must be at least $2$. The constant $C>0$ can be arbitrary, and the assertion includes the additive $+C$. The existence of *any* fixed exponent is still unresolved here.
+
+The quadratic lower bound is known from [Pabbaraju, Sections 3–4 and Corollary 4.2](https://arxiv.org/abs/2608.02533v2). Our Lean proof follows the unambiguous terms and diagonal counting argument, using a four-letter gadget, a different selection of terms and a different spectral estimate. For $m\ge16$, [family_exists](Lean/LogRank/BlockBounds.lean) supplies a total Boolean table with
+
+$
+4^m\le r\le 2^{131328m},\qquad
+m^2\le D\le8192m^2+1.
+$
+
+* For $n=64m$, the alphabet is a pair of bits. A site is active when both bits differ. A candidate names one block and its complete set of active sites, of size **at least** $m$. It tests inactivity on prefixes of other blocks. The [prefix lists](Lean/LogRank/BlockTape.lean) are chosen once for all subsets by a first-hit exponential moment argument. A [comparison of two hitting times](Lean/LogRank/BlockBoard.lean) rules out simultaneous candidates. One [factorization](Lean/LogRank/BlockFactor.lean) therefore gives the ordinary rank upper bound and a cover of the true cells. An [identity minor](Lean/LogRank/BlockPlant.lean) gives the opposite rank bound.
+* On a single active block the answer must be true for each eligible set when all other blocks are quiet. The two local [Walsh kernels](Lean/LogRank/BlockKernel.lean) have disjoint supports. Summing over the eligible sets gives a [multiplier](Lean/LogRank/BlockSpectrum.lean) at least $1$ at the origin and at least $-2^{-m^2}$ everywhere. [Parseval and diagonal counting](Lean/LogRank/BlockDiagonal.lean) force every false cover to have at least $2^{m^2}$ members.
+* [BlockCompetition](Lean/LogRank/BlockCompetition.lean) compares the errors of the two rectangle menus on this same table. The book's finite-cover theorem is used in converting cover bounds into errors and in the bounds for perturbed menus. The spectral estimate is independent of that theorem.
+
+For every one-colour cover of size $k$, any product probability law admits a [monochromatic rectangle](Lean/LogRank/BlockProductSides.lean) with both side masses at least $1/(k+1)$. The rectangle can have either colour. Thus the grid cost $b_t$ in the next section is [at most](Lean/LogRank/BlockProduct.lean) $2\log_2(k+1)$ even with arbitrary repetitions of rows and columns.
+
+### Two different modifications
+
+1. [BlockSwitch](Lean/LogRank/BlockSwitch.lean) adds one AND bit per side by XOR and allows arbitrary row and column flips, including dependence on the auxiliary bits. The same board works for every pair of local flips. Each colour requires at least $2^{m^2}/8$ rectangles. Product rectangles remain large and $b_t=O(m)$ on all input lists. [A deletion version](Lean/LogRank/BlockTwistDelete.lean) gives the loss as a function of how many rows and columns remain.
+2. [PanelRobust](Lean/LogRank/PanelRobust.lean) instead adds equality of two $m$-bit labels by XOR. Put $L=275421069312$ and $H(r)=1+\lfloor\log_2 r\rfloor$. There are base tables $F$ of arbitrarily large rank $r$ with the following properties.
+
+   * For $F$, any product probability law admits a monochromatic rectangle of mass at least $2^{-262660H(r)}$. The price of every positive even grid on every pair of nonempty finite input lists is at most $262660H(r)$.
+   * Choose **any** total Boolean table $G$ of the same shape with $r(G)^L\le r$. Set $T=F\oplus G$, $s=r(T)$. This includes $G=0$. Then $H(s)^2/L\le D(T)\le8194H(s)^2$.
+   * If $d$ rectangles cover either selected colour of $T$, and the restriction of $T$ to each entire rectangle has rank at most $k$ with $k^L\le s$, then $d^L\ge2^{H(s)^2}$. The rectangles can overlap and contain both colours. Ordinary monochromatic menus below this bound have a unit error gap and the stated [stability under observation](Lean/LogRank/MenuStable.lean).
+
+The [key calculation](Lean/LogRank/PanelLower.lean) fixes both extra labels and uses the rank bound on that slice together with the inherited short cover of the true cells of the original board. This controls the number of original diagonal indices in the slice. The [equality test](Lean/LogRank/LabelMarker.lean) ensures that every diagonal block of the modified table has both colours. The proof imposes no communication bound on $G$. The product-law and grid conclusions in the second construction concern $F$ itself. A fixed but very small positive exponent $1/L$ limits the ranks of the corrections and the local fits. These results are compatible with the log-rank conjecture.
+
+## Even sign grids and the exponent in the original question
+
+For a nonempty finite table let $S$ be $1$ on true cells and $-1$ on false cells. Draw $t$ independent uniform row indices and $t$ independent uniform column indices, with replacement. Define
+
+$
+B_t=\mathbb E\prod_{i,j=1}^t S(X_i,Y_j),\qquad b_t=-\frac{\log_2 B_t}{t}.
+$
+
+[EvenPanel](Lean/LogRank/EvenPanel.lean) and [ParityDebit](Lean/LogRank/ParityDebit.lean) implement this convention. For positive even $t$, any monochromatic rectangle of relative area $a$ gives $B_t\ge a^t$. This [restriction argument](Lean/LogRank/GridBlockPrice.lean) uses the nonnegativity of even powers after averaging one side at a time. In particular $B_t>0$ and $b_t\le D+1$.
+
+For the [address table](Lean/LogRank/ParityPrice.lean) with $4^n$ leaves and $n>0$, take $t=2(n+1)3^n$ and alphabet size $q=4t\,4^{4(n+1)}4^n$. Each leaf reads its own address. The gate is $\Xi_2$ up to a permutation, from [Chiarelli, Hatami and Saks, Section 3](https://arxiv.org/abs/1801.08564). We substitute independent copies at all four inputs. Pinning $u$ leaves bounds the absolute mean by $u/3^n$. The [repeat count](Lean/LogRank/ParityHits.lean) controls the addresses that have to be pinned in each list of columns.
+
+The result is $B_t\le 2^{t-t^2}$, $q^{2^n}\le r\le(7q)^{2^n}$ and $t-2\le D\le 37n3^n$. With $\alpha=\log_2 3$, [matched_scales](Lean/LogRank/ParitySharp.lean) gives, on these same tables and sides,
+
+$
+b_t,\ D=\Theta\left(\frac{(\log r)^\alpha}{(\log\log r)^{\alpha-1}}\right).
+$
+
+[arbitrarily_large](Lean/LogRank/ExponentFloor.lean) rejects every positive real exponent $c<\alpha$ for both $b_t$ and $D$ with the additive constant from the original statement. The examples have $t\le r$. This tests the grid approach. A stronger quadratic lower bound for $D$ is known, see [Pabbaraju, Corollary 4.2](https://arxiv.org/abs/2608.02533v2). No converse from grid moments to protocols is assumed in the communication bounds above.
+
 ## Scope
 
 [The upstream problem](https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/LogRankConjecture.lean) uses a total Boolean function, the real rank of its 0/1 table, and a deterministic binary protocol tree. [Protocol.lean](Lean/LogRank/Protocol.lean) reproduces the upstream definitions under their original namespace and license. The compilation does not import upstream conjecture declarations. [Growth.lean](Lean/LogRank/Growth.lean) defines `LogRank.Claim` with both positive real constants outside all the finite domains. The additive constant also covers ranks zero and one.

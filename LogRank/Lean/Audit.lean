@@ -327,6 +327,50 @@ open Lean
 #print axioms LogRank.Rounds.power_inequality
 #print axioms LogRank.Rounds.rate
 
+#print axioms LogRank.ParityGrid.moment_grid
+#print axioms LogRank.ParityGrid.mean_collision
+#print axioms LogRank.ParityGrid.hits_moment
+#print axioms LogRank.ParityGrid.protocol_price
+#print axioms LogRank.ParityGrid.panel_bound
+#print axioms LogRank.ParityGrid.defeats
+#print axioms LogRank.ParityGrid.tensor_floor
+#print axioms LogRank.ParityGrid.tree_protocol
+#print axioms LogRank.ParityGrid.critical_depth
+#print axioms LogRank.ParityGrid.matched_scales
+#print axioms LogRank.ParityGrid.arbitrarily_large
+#print axioms LogRank.ParityGrid.necessary_exponent
+#print axioms LogRank.ParityGrid.claim_with_floor
+
+#print axioms LogRank.BlockLift.independence
+#print axioms LogRank.BlockLift.spectral_lower
+#print axioms LogRank.BlockLift.tapes
+#print axioms LogRank.BlockLift.depth_lower
+#print axioms LogRank.BlockLift.width_upper
+#print axioms LogRank.BlockLift.cover_debit
+#print axioms LogRank.BlockLift.family_exists
+#print axioms LogRank.BlockLift.claim_with_two
+#print axioms LogRank.BlockLift.first_budget
+#print axioms LogRank.BlockLift.Family.robust_gap
+#print axioms LogRank.BlockLift.Family.quadratic
+#print axioms LogRank.BlockLift.necessary_two
+#print axioms LogRank.BlockLift.beyond_square_price
+#print axioms LogRank.BlockLift.weighted_area
+#print axioms LogRank.BlockLift.cover_card
+#print axioms LogRank.BlockLift.expensive_both
+#print axioms LogRank.BlockLift.cheap_twist
+#print axioms LogRank.BlockLift.patch_size
+#print axioms LogRank.BlockLift.noisy_visible
+#print axioms LogRank.BlockLift.many_panels
+#print axioms LogRank.BlockLift.switch_exists
+#print axioms LogRank.BlockLift.switch_deleted
+#print axioms LogRank.BlockLift.stable_family
+#print axioms LogRank.BlockLift.unbounded_resistance
+#print axioms LogRank.BlockLift.Resistant.gap
+#print axioms LogRank.BlockLift.panel_cost
+#print axioms LogRank.BlockLift.resists
+#print axioms LogRank.BlockLift.switch_profile
+#print axioms LogRank.BlockLift.hard_of_resists
+
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -3045,6 +3089,210 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Square.advance_price,
     ``LogRank.Rounds.Represents.cheap,
     ``LogRank.Angle.sparse_protocol,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.ParityGrid.mean_collision, [
+    ``LogRank.ParityGrid.productMean_bound,
+    ``LogRank.ParityGrid.productMean_pinned,
+    ``LogRank.ParityGrid.swapFresh_twice,
+    ``LogRank.FourTree.influence,
+    ``LogRank.FourTree.contraction]),
+  (``LogRank.ParityGrid.hits_moment, [
+    ``LogRank.ParityGrid.hits_prefix,
+    ``LogRank.ParityGrid.hits_step,
+    ``LogRank.ParityGrid.hits_cons,
+    ``LogRank.FourTree.spent_moment]),
+  (``LogRank.ParityGrid.protocol_price, [
+    ``LogRank.ParityGrid.computed_price,
+    ``LogRank.ParityGrid.block_le,
+    ``LogRank.ParityGrid.cut_power_le,
+    ``LogRank.ParityGrid.cut_power_eq,
+    ``LogRank.large_block_of_two_covers,
+    ``LogRank.Computes.covers,
+    ``LogRank.computes_min]),
+  (``LogRank.ParityGrid.address_rank, [
+    ``LogRank.FourTree.network_rank,
+    ``LogRank.rank_pullInputs,
+    ``LogRank.FourTree.liftGate_rank]),
+  (``LogRank.ParityGrid.defeats, [
+    ``LogRank.ParityGrid.win_at,
+    ``LogRank.ParityGrid.side_dominates,
+    ``LogRank.FourTree.beats_polynomial,
+    ``LogRank.ParityGrid.price_upper,
+    ``LogRank.ParityGrid.cost_lower,
+    ``LogRank.ParityGrid.rank_address_floor,
+    ``LogRank.ParityGrid.panel_ranks,
+    ``LogRank.ParityGrid.address_rank,
+    ``LogRank.ParityGrid.mean_collision,
+    ``LogRank.ParityGrid.hits_moment,
+    ``LogRank.ParityGrid.protocol_price]),
+  (``LogRank.ParityGrid.matched_scales, [
+    ``LogRank.ParityGrid.critical_upper,
+    ``LogRank.ParityGrid.critical_depth,
+    ``LogRank.ParityGrid.critical_debit,
+    ``LogRank.ParityGrid.debit_le,
+    ``LogRank.ParityGrid.debit_ge,
+    ``LogRank.ParityGrid.price_upper,
+    ``LogRank.ParityGrid.protocol_price,
+    ``LogRank.ParityGrid.critical_size,
+    ``LogRank.ParityGrid.tensor_floor,
+    ``LogRank.ParityGrid.address_rank,
+    ``LogRank.ParityGrid.query_gate,
+    ``LogRank.ParityGrid.tree_protocol,
+    ``LogRank.Queries.compose,
+    ``LogRank.FourTree.influence,
+    ``LogRank.FourTree.spent_moment]),
+  (``LogRank.ParityGrid.claim_with_floor, [
+    ``LogRank.ParityGrid.necessary_exponent,
+    ``LogRank.ParityGrid.arbitrarily_large,
+    ``LogRank.ParityGrid.beyond,
+    ``LogRank.ParityGrid.height_growth,
+    ``LogRank.ParityGrid.small_growth,
+    ``LogRank.ParityGrid.debit_ge,
+    ``LogRank.ParityGrid.cost_lower,
+    ``LogRank.ParityGrid.address_rank,
+    ``LogRank.ParityGrid.panel_bound,
+    ``LogRank.ParityGrid.protocol_price]),
+  (``LogRank.BlockLift.independence, [
+    ``LogRank.BlockLift.score_sum,
+    ``LogRank.BlockLift.parseval,
+    ``LogRank.BlockLift.orthogonal,
+    ``LogRank.BlockLift.atom_sum]),
+  (``LogRank.BlockLift.spectral_lower, [
+    ``LogRank.BlockLift.total_large,
+    ``LogRank.BlockLift.total_lower,
+    ``LogRank.BlockLift.weight_small,
+    ``LogRank.BlockLift.budget_total,
+    ``LogRank.BlockLift.retained_lower,
+    ``LogRank.BlockLift.allowed.compare]),
+  (``LogRank.BlockLift.tapes, [
+    ``LogRank.BlockLift.common_tape,
+    ``LogRank.BlockLift.board_moment,
+    ``LogRank.BlockLift.tape_moment,
+    ``LogRank.BlockLift.tape_miss,
+    ``LogRank.BlockLift.tapeDelay_hit]),
+  (``LogRank.BlockLift.depth_lower, [
+    ``LogRank.BlockLift.cover_card,
+    ``LogRank.BlockLift.independent_card,
+    ``LogRank.BlockLift.independence,
+    ``LogRank.BlockLift.freq_support,
+    ``LogRank.BlockLift.kernel_support,
+    ``LogRank.BlockLift.active_kernel,
+    ``LogRank.BlockLift.quiet_kernel,
+    ``LogRank.BlockLift.spectral_lower,
+    ``LogRank.BlockLift.spectral_top,
+    ``LogRank.Computes.covers,
+    ``LogRank.computes_min]),
+  (``LogRank.BlockLift.width_upper, [
+    ``LogRank.BlockLift.message_width,
+    ``LogRank.BlockLift.accepts_unique,
+    ``LogRank.BlockLift.first_hit,
+    ``LogRank.BlockLift.window_card,
+    ``LogRank.BlockLift.same_read]),
+  (``LogRank.BlockLift.cover_debit, [
+    ``LogRank.BlockLift.product_price,
+    ``LogRank.BlockLift.product_sides,
+    ``LogRank.BlockLift.uniform_rectangle,
+    ``LogRank.ParityGrid.block_le,
+    ``LogRank.ParityGrid.moment_pos]),
+  (``LogRank.BlockLift.family_exists, [
+    ``LogRank.BlockLift.board_bounds,
+    ``LogRank.BlockLift.tapes,
+    ``LogRank.BlockLift.rich_relation,
+    ``LogRank.BlockLift.rank_floor,
+    ``LogRank.BlockLift.planted,
+    ``LogRank.BlockLift.rank_ceiling,
+    ``LogRank.BlockLift.thin_ones,
+    ``LogRank.BlockLift.width_upper,
+    ``LogRank.BlockLift.depth_lower,
+    ``LogRank.BlockLift.depth_ceiling,
+    ``LogRank.BlockLift.weighted_area,
+    ``LogRank.BlockLift.cover_debit,
+    ``LogRank.width_rank]),
+  (``LogRank.BlockLift.claim_with_two, [
+    ``LogRank.BlockLift.necessary_two,
+    ``LogRank.BlockLift.beyond_square_price,
+    ``LogRank.BlockLift.choose_scale,
+    ``LogRank.BlockLift.Family.log_shape,
+    ``LogRank.BlockLift.family_exists,
+    ``LogRank.BlockLift.freq_support,
+    ``LogRank.BlockLift.spectral_lower,
+    ``LogRank.BlockLift.independence,
+    ``LogRank.BlockLift.width_upper,
+    ``LogRank.BlockLift.tapes]),
+  (``LogRank.BlockLift.first_budget, [
+    ``LogRank.BlockLift.concurrent_gap,
+    ``LogRank.BlockLift.Family.menu_gap,
+    ``LogRank.BlockLift.family_exists,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.BlockLift.Family.robust_gap, [
+    ``LogRank.MenuObservation.gap,
+    ``LogRank.MenuObservation.encode,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.BlockLift.expensive_both, [
+    ``LogRank.BlockLift.twist_independent,
+    ``LogRank.BlockLift.independent_card,
+    ``LogRank.BlockLift.twist_on_diag]),
+  (``LogRank.BlockLift.cheap_twist, [
+    ``LogRank.BlockLift.Large.light,
+    ``LogRank.BlockLift.twist_large_of_large,
+    ``LogRank.BlockLift.board_bounds,
+    ``LogRank.BlockLift.Large.price]),
+  (``LogRank.BlockLift.patch_size, [
+    ``LogRank.BlockLift.patch_cover_size,
+    ``LogRank.BlockLift.independent_card,
+    ``LogRank.BlockLift.thin_ones,
+    ``LogRank.Panels.one_cover,
+    ``LogRank.Computes.covers]),
+  (``LogRank.BlockLift.noisy_visible, [
+    ``LogRank.BlockLift.diagonal_rank,
+    ``LogRank.BlockLift.visible,
+    ``LogRank.bit_block_rank]),
+  (``LogRank.BlockLift.many_panels, [
+    ``LogRank.BlockLift.panel_cost,
+    ``LogRank.BlockLift.paid_slice,
+    ``LogRank.BlockLift.patch_size,
+    ``LogRank.BlockLift.patch_rank,
+    ``LogRank.BlockLift.change_rank,
+    ``LogRank.BlockLift.noisy_visible,
+    ``LogRank.BlockLift.room]),
+  (``LogRank.BlockLift.switch_exists, [
+    ``LogRank.BlockLift.switch_profile,
+    ``LogRank.BlockLift.twist_depth,
+    ``LogRank.BlockLift.twist_rank,
+    ``LogRank.BlockLift.cheap_twist,
+    ``LogRank.BlockLift.large_twist,
+    ``LogRank.BlockLift.expensive_both,
+    ``LogRank.BlockLift.tapes]),
+  (``LogRank.BlockLift.switch_deleted, [
+    ``LogRank.BlockLift.expensive_density,
+    ``LogRank.BlockLift.expensive_deleted,
+    ``LogRank.BlockLift.twist_independent,
+    ``LogRank.MenuObservation.gap,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.BlockLift.stable_family, [
+    ``LogRank.BlockLift.resists,
+    ``LogRank.BlockLift.noisy_rank,
+    ``LogRank.BlockLift.noisy_depth,
+    ``LogRank.BlockLift.many_panels,
+    ``LogRank.BlockLift.light_mark,
+    ``LogRank.BlockLift.large_mark,
+    ``LogRank.BlockLift.tapes]),
+  (``LogRank.BlockLift.unbounded_resistance, [
+    ``LogRank.BlockLift.stable_family,
+    ``LogRank.BlockLift.stable_to_table,
+    ``LogRank.BlockLift.hard_of_resists,
+    ``LogRank.BlockLift.Resistant.depth_range,
+    ``LogRank.BlockLift.Resistant.gap,
+    ``LogRank.BlockLift.normalized_panels,
+    ``LogRank.BlockLift.noisy_rank,
+    ``LogRank.BlockLift.noisy_depth,
+    ``LogRank.BlockLift.panel_cost,
+    ``LogRank.BlockLift.patch_size,
+    ``LogRank.BlockLift.independence,
+    ``LogRank.BlockLift.spectral_lower,
+    ``LogRank.BlockLift.tapes,
+    ``LogRank.BlockLift.Large.price,
+    ``LogRank.Panels.one_cover,
     ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do

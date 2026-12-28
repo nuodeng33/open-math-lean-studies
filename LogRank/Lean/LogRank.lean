@@ -60,3 +60,8 @@ public import LogRank.LocalMaskCriterion
 public import LogRank.MixingCriterion
 public import LogRank.DetectorDescent
 public import LogRank.LogLogRate
+public import LogRank.ParitySharp
+public import LogRank.ExponentFloor
+public import LogRank.BlockExponent
+public import LogRank.BlockCompetition
+public import LogRank.PanelRobust
