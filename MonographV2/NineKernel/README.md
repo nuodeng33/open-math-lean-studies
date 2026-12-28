@@ -1,0 +1,5 @@
+# Independent replay of the weighted curve and the dimension estimates
+
+The [source scope](Scope.json) comprises 327 modules with 2 roots at [this revision](https://github.com/nuodeng33/open-math-lean-studies/commit/2bf66d22a532a8a27f514f2904d6aa7074316af2). The scope is closed under the original imports. The [two roots](../NineCharts/README.md) are the existence of nine ordinary real preimages near a weighted curve and the dimension estimates on the incidence loci.
+
+The [checker](independent.py) verifies all input and output hashes recursively, including the Lean flags and compiler pins. It transfers precisely the verified files to a clean object tree. Eight workers replay disjoint groups with the stock kernel checker, audit each declaration for new axioms and check 68 named results from 38 files. See the [build settings](../../.github/workflows/nine-kernel.yml). Each batch must cover every requested module exactly once. The scope includes only statements present in the successful compilation record. Run `python -B independent.py` to verify the source inventory and the partition before a fresh build.
