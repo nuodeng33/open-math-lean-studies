@@ -1,0 +1,120 @@
+version: v0.4
+project:
+  name: Joint readout closures and the three-chart distance test at degree 32
+  description: For real polynomial programs with free linear operations, the joint closure of two five-product
+    readouts at degrees 20 and 12 or at degrees 24 and 8 can be tested in recovered coordinates. The latter
+    test constrains the fifth multiplication to two degree-12 operands and includes escaping parameters.
+    A residual for the first pair gives a linear lower estimate and a sharp square-root upper estimate
+    on compact centered monic sets. At six products, same-degree density at 32 is equivalent to the vanishing
+    of a maximum over unit coefficient vectors of the pointwise minimum of three chart distances.
+  authors:
+  - name: Minrui Xu
+    orcid: 0009-0004-9123-7093
+  - name: Zemao Wang
+    orcid: 0009-0005-3548-9891
+  responsible_maintainers:
+  - name: Minrui Xu
+    orcid: 0009-0004-9123-7093
+  license: CC-BY-4.0
+classification:
+  arxiv:
+  - math.AG
+  - math.NA
+  - math.OC
+  msc2020:
+  - 14P05
+  - 14P10
+  - 41A10
+  - 68W30
+sources:
+- title: 'Structural Competition in Computation: Multiplicative Complexity, Real Algebraic Geometry, and
+    Adaptive Approximation'
+  type: book
+  id: https://doi.org/10.5281/zenodo.25709230
+  relationship: formalizes
+  note: Second edition, Chapter 4, Chart C and the union of the three charts. The selection follows the
+    mathematical statements and qualifications in this edition. The verification index and PROOFS.md identify
+    the original checks.
+  authors:
+  - Minrui Xu
+  - Zemao Wang
+- title: On the number of nonscalar multiplications necessary to evaluate polynomials
+  type: paper
+  id: https://doi.org/10.1137/0202007
+  relationship: background
+  note: The nonscalar cost model allows real scalar linear combinations at no cost.
+  authors:
+  - Michael S. Paterson
+  - Larry J. Stockmeyer
+- title: Open Problems in Numerical Linear Algebra, MF-25
+  type: web discussion
+  id: https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/d93f90a789551c66ebfce8d54400ab2f7377f55d/matrix-functions-and-stability/MF-25/README.md
+  relationship: background
+  note: Source of the same-degree, real coefficient approximation question.
+- title: 'Real Polynomial Evaluation with Six Products: Exact Costs and Euclidean Closure'
+  type: paper
+  id: https://doi.org/10.5281/zenodo.24690891
+  relationship: background
+  note: The six-product degree-32 results in that paper give context for the same-degree threshold.
+  authors:
+  - Minrui Xu
+- title: 'Structural Competition in Computation: Multiplicative Complexity, Real Algebraic Geometry, and
+    Adaptive Approximation'
+  type: book
+  id: https://doi.org/10.5281/zenodo.25578336
+  relationship: background
+  note: First edition. The stable reference for the selection here is the second edition and its verification
+    index.
+  authors:
+  - Minrui Xu
+  - Zemao Wang
+related_formalizations:
+- id: https://github.com/nuodeng33/open-math-lean-studies/tree/842df5cff43432a86a1e0f46f400ace4af3f8989/MonographV2
+  relationship: adapts
+  note: The second-edition directory contains Lean sources and records for multiple chapters. This comparison
+    repackages only the stated mathematical selection and its dependencies.
+- id: https://github.com/nuodeng33/open-math-lean-studies/tree/842df5cff43432a86a1e0f46f400ace4af3f8989/MonographV2/Chapter04/Lean
+  relationship: adapts
+  note: The paired program spaces, Laurent criteria, sharp error estimate and scalar joint game use this
+    source graph.
+- id: https://github.com/nuodeng33/open-math-lean-studies/tree/842df5cff43432a86a1e0f46f400ace4af3f8989/Monograph/Legacy4371/MatrixCertificates
+  relationship: builds-on
+  note: The proof uses the original classification of the three dominant product histories.
+status:
+  scope: Chapter 4 of the second edition. 15 selected theorems in comparator.book04.json. The compared
+    results cover selected joint-closure, metric and density criteria of Sections 4.1–4.6, using real
+    ordinary polynomial coefficients. The imported Legacy4371 MatrixCertificates modules retain their
+    original implicit parameter settings. The other proof modules disable automatic implicit parameters.
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI ChatGPT and Codex
+    tool_setup: The authors report help with mathematical exploration, proof development and review, Lean
+      and Python programming, drafting and revision. Codex also prepared the scoped Palomar adaptation.
+  - method: agent
+    framework: Google Gemini
+    tool_setup: The authors credit Gemini with contributions to the formalization work on Chapters 2 to
+      5. They do not assign individual declarations to a model.
+  notes: Minrui Xu and Zemao Wang take responsibility for the book. Minrui Xu maintains the submitted
+    formalization. The authors also credit Google Gemini with formalization work on Chapters 2 to 5 and
+    with suggesting the book's subtitle.
+fidelity:
+  divergences: Readout distance zero is a closure criterion. For C the restriction on the fifth product
+    is essential. The common scalar maximum may be attained at a lower-degree target even though the exact-degree
+    supremum agrees. No sign of that maximum is decided here beyond nonnegativity. The topological filling
+    obstructions from later sections and a global resolution of d(6) are outside the comparison. Chapter
+    1 supplies the three-chart reduction. Chapter 2 treats a different joint pair in A. Chapter 3 concerns
+    fibers of one ordered parametrization of B. These do not by themselves settle the common-target distance
+    problem studied here. The Challenge uses placeholders for the theorem statements. The Solution supplies
+    the proof development. The published source guide and mathematical exposition have a broader scope
+    than this comparison.
+review:
+  status: agent-reviewed
+  notes: The second edition records source-specific checks, including strict Lean compilation, proof dependency
+    inspection and kernel replay. The combined GitHub run 52239103168 inspected archived evidence. It
+    does not certify this packaging. The statement descriptions here were checked against the source records
+    with AI assistance. No external human peer review is claimed.
