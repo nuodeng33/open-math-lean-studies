@@ -1,0 +1,23 @@
+module
+
+public import SecondTermExactConsumer
+public import RollingFourier.SecondOrderConverse
+public import TaperedConstruction.Forward
+public import TaperedConstruction.Main
+public import SharpLimits.Obstruction
+public import SharpLimits.Main
+public import KhanSieve.Closure
+
+@[expose] public section
+
+#print axioms MultiplicationBudget.RollingFourier.chapter5_formula_one_all_forms
+#print axioms MultiplicationBudget.RollingFourier.chapter5_reverse_bound
+#print axioms MultiplicationBudget.TaperedConstruction.real_evaluation
+#print axioms MultiplicationBudget.TaperedConstruction.exact_through
+#print axioms MultiplicationBudget.TaperedConstruction.two_term_iff_reverse
+#print axioms MultiplicationBudget.SharpLimits.sharp_obstruction
+#print axioms MultiplicationBudget.SharpLimits.limit
+#print axioms MultiplicationBudget.SharpLimits.gap_small
+#print axioms MultiplicationBudget.KhanSieve.closed_identity
+#print axioms MultiplicationBudget.KhanSieve.nowhere_dense
+#print axioms MultiplicationBudget.KhanSieve.independent_separation

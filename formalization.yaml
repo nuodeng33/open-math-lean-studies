@@ -1,0 +1,139 @@
+version: v0.4
+project:
+  name: The two-term deficit for real polynomial evaluation with unrestricted intermediate degrees
+  description: For real polynomial evaluation with m nonscalar products, let d(m) be the largest degree
+    at which every target can be approximated by outputs of exactly that degree. The deficit m² − d(m)
+    is eventually positive, with reciprocal form m²/(m² − d(m)) = log₂ m + log₂ log₂ m + O(1). The comparison
+    includes equivalent additive expansions, an exact evaluation range, a uniform obstruction above the
+    upper threshold and a leading limit valid up to the algebraic boundary. For m at least ten, every
+    degree at least m(m − 1) admits a nonzero rational polynomial relation on the entire same-degree closure.
+  authors:
+  - name: Minrui Xu
+    orcid: 0009-0004-9123-7093
+  - name: Zemao Wang
+    orcid: 0009-0005-3548-9891
+  responsible_maintainers:
+  - name: Minrui Xu
+    orcid: 0009-0004-9123-7093
+  license: CC-BY-4.0
+classification:
+  arxiv:
+  - math.NA
+  - math.AG
+  - cs.CC
+  msc2020:
+  - 68Q25
+  - 68W30
+  - 41A10
+  - 14P05
+sources:
+- title: 'Structural Competition in Computation: Multiplicative Complexity, Real Algebraic Geometry, and
+    Adaptive Approximation'
+  type: book
+  id: https://doi.org/10.5281/zenodo.25709230
+  relationship: formalizes
+  note: Second edition, Chapter 5, Asymptotic deficit and the dimension of a prefix family. The selection
+    follows the mathematical statements and qualifications in this edition. The verification index and
+    PROOFS.md identify the original checks.
+  authors:
+  - Minrui Xu
+  - Zemao Wang
+- title: On the number of nonscalar multiplications necessary to evaluate polynomials
+  type: paper
+  id: https://doi.org/10.1137/0202007
+  relationship: background
+  note: The nonscalar cost model allows real scalar linear combinations at no cost.
+  authors:
+  - Michael S. Paterson
+  - Larry J. Stockmeyer
+- title: Open Problems in Numerical Linear Algebra, MF-25
+  type: web discussion
+  id: https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/d93f90a789551c66ebfce8d54400ab2f7377f55d/matrix-functions-and-stability/MF-25/README.md
+  relationship: background
+  note: Source of the same-degree, real coefficient approximation question.
+- title: 'Structural Competition in Computation: Multiplicative Complexity, Real Algebraic Geometry, and
+    Adaptive Approximation'
+  type: book
+  id: https://doi.org/10.5281/zenodo.25578336
+  relationship: background
+  note: First edition. The stable reference for the selection here is the second edition and its verification
+    index.
+  authors:
+  - Minrui Xu
+  - Zemao Wang
+- title: 'MF-25, Conjecture 2: every budget, asymptotically sharp'
+  type: paper
+  id: https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/55a7c3674b36bc4085e370c901544e36548c566d/references/hernandez-mf25-2026-12-01/SOLUTION.md
+  relationship: adapts
+  note: The cited construction gives the first-order ratio d(m)/m² tending to one. Section 5.3 develops
+    a tapered construction for a finer loss estimate.
+  authors:
+  - Danilo Hernandez
+- title: A degree obstruction for polynomial evaluation with a fixed product budget
+  type: paper
+  id: https://github.com/akhan343/Mathematics/blob/1be5447aa3b07a81f5e4d00fcbb6f60aa54524fd/polynomial-evaluation/mf25.pdf
+  relationship: adapts
+  note: Theorem 1.1 treats budgets from nineteen. The chapter builds on the independent-output and normalized-gate
+    methods.
+  authors:
+  - Ashhad Khan
+- title: Two terms of the deficit for the unrestricted MF-25 problem
+  type: other
+  id: https://github.com/nuodeng33/open-math-lean-studies/blob/9cb4492429ef0e7cd4545874d4c7b2ac36c991f2/MultiplicationBudget/general-degree/SECOND-TERM.md
+  relationship: formalizes
+  note: Research note linked in the book, reference [6], including both equivalent expansions.
+related_formalizations:
+- id: https://github.com/nuodeng33/open-math-lean-studies/tree/842df5cff43432a86a1e0f46f400ace4af3f8989/MonographV2
+  relationship: adapts
+  note: The second-edition directory contains Lean sources and records for multiple chapters. This comparison
+    repackages only the stated mathematical selection and its dependencies.
+- id: https://github.com/nuodeng33/open-math-lean-studies/tree/842df5cff43432a86a1e0f46f400ace4af3f8989/MonographV2/Chapter05/Rolling
+  relationship: adapts
+  note: The second-edition proof package supplies the reverse estimate and the unconditional combination
+    of the asymptotic statements.
+- id: https://github.com/nuodeng33/open-math-lean-studies/tree/842df5cff43432a86a1e0f46f400ace4af3f8989/Monograph
+  relationship: adapts
+  note: SharpLimits, TaperedConstruction and KhanSieve supply the related proofs and the underlying exact-degree
+    model.
+- id: https://github.com/akhan343/Mathematics/tree/1be5447aa3b07a81f5e4d00fcbb6f60aa54524fd/polynomial-evaluation/lean
+  relationship: other
+  note: Khan’s earlier formalization proves an obstruction starting at nineteen products. The present
+    code uses the monograph’s own proof libraries.
+status:
+  scope: Chapter 5 of the second edition. 11 selected theorems in comparator.book05.json. The selection
+    concerns the real boundary and related algebraic obstructions in Sections 5.1–5.10. The asymptotic
+    theorems concern sufficiently large budgets, while the last three statements have the explicit threshold
+    ten.
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI ChatGPT and Codex
+    tool_setup: The authors report help with mathematical exploration, proof development and review, Lean
+      and Python programming, drafting and revision. Codex also prepared the scoped Palomar adaptation.
+  - method: agent
+    framework: Google Gemini
+    tool_setup: The authors credit Gemini with contributions to the formalization work on Chapters 2 to
+      5. They do not assign individual declarations to a model.
+  notes: Minrui Xu and Zemao Wang take responsibility for the book. Minrui Xu maintains the submitted
+    formalization. The authors also credit Google Gemini with formalization work on Chapters 2 to 5 and
+    with suggesting the book's subtitle.
+fidelity:
+  divergences: Only the leading term is asserted for arbitrary intermediate sequences between the real
+    and algebraic boundaries. The two-term law is for the real boundary. No value of its bounded remainder
+    or exact fixed-budget formula is determined. The prefix-dimension questions in §5.11 and separate
+    sequential preparation variants are outside this comparison. Chapter 1 uses the same cost and density
+    definitions at six products. The tapered construction develops the approach of Danilo Hernandez. The
+    high-degree obstruction adapts Ashhad Khan’s field-of-definition approach and extends the explicit
+    budget range from nineteen down to ten. The Challenge uses placeholders for the theorem statements.
+    The Solution supplies the proof development. The published source guide and mathematical exposition
+    have a broader scope than this comparison.
+review:
+  status: agent-reviewed
+  notes: The second edition records source-specific checks, including strict Lean compilation, proof dependency
+    inspection and kernel replay. The combined GitHub run 52239103168 inspected archived evidence. It
+    does not certify this packaging. The statement descriptions here were checked against the source records
+    with AI assistance. No external human peer review is claimed.

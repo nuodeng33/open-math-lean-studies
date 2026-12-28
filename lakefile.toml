@@ -1,0 +1,176 @@
+name = "Book05Palomar"
+version = "1.0.0"
+defaultTargets = ["Book05Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+
+[[lean_lib]]
+name = "ActivationBudget"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "ActivationGeometry"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "ActivationGrowth"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "ActivationPartition"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "BudgetAsymptotics"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Connections"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "CostFlatness"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "CostTransport"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "CostWindows"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "CutRanks"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "DiscreteFourier"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "FourierSharing"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "FrequencyPacking"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "KhanBounds"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "KhanSieve"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "LocalFlags"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MatrixCertificates"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "OriginalBlocks"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "OriginalIndex"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "OriginalOuter"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Packing"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Pools"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "ProjectiveSections"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "ReverseBounds"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "RollingFourier"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "SecondTermExactConsumer"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "SharpLimits"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Specialization"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "StableProfiles"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "TaperedConstruction"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "TerminalTests"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "TerminalTree"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Variations"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeightedActivation"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WeightedSinc"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WidePhasePacking"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WideWeightedActivation"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WitnessCodes"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WitnessRows"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "WitnessSampling"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Book05Solution"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Book05Challenge"
+srcDir = "statement"
