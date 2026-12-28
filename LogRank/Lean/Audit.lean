@@ -2109,7 +2109,75 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Saddle.public_width,
     ``LogRank.Saddle.blend_relative,
     ``LogRank.Saddle.robust_barrier,
-    ``LogRank.claim_iff_polyCost])]
+    ``LogRank.claim_iff_polyCost]),
+  (``LogRank.Saddle.retained_mass, [
+    ``LogRank.Saddle.score_cheap,
+    ``LogRank.Saddle.score_trade,
+    ``LogRank.Saddle.quad_bound,
+    ``LogRank.Saddle.test_large,
+    ``LogRank.Saddle.score_bound,
+    ``LogRank.SignTest.fourth]),
+  (``LogRank.Saddle.Samples.high_cost, [
+    ``LogRank.Saddle.Samples.tail,
+    ``LogRank.Saddle.retained_mass,
+    ``LogRank.Saddle.picked_price,
+    ``LogRank.Saddle.public_depth]),
+  (``LogRank.Saddle.high_rank_mass, [
+    ``LogRank.Saddle.Samples.tail,
+    ``LogRank.Saddle.fee_small,
+    ``LogRank.claim_iff_polyCost]),
+  (``LogRank.Corners.Test.square, [
+    ``LogRank.Corners.Test.cross,
+    ``LogRank.Corners.Test.pay]),
+  (``LogRank.Corners.by_relative, [
+    ``LogRank.Corners.bill_identity,
+    ``LogRank.Corners.deficit,
+    ``LogRank.Saddle.Relative.pay]),
+  (``LogRank.Corners.by_controls, [
+    ``LogRank.Corners.bill_identity,
+    ``LogRank.Corners.deficit,
+    ``LogRank.Saddle.Controls.pay]),
+  (``LogRank.Corners.Sparse.total, [
+    ``LogRank.Corners.few_exceptions,
+    ``LogRank.Corners.select_both,
+    ``LogRank.Corners.incoming]),
+  (``LogRank.Corners.Uniform.claim, [
+    ``LogRank.Corners.Fits.square,
+    ``LogRank.Corners.Test.square,
+    ``LogRank.Corners.Sparse.total,
+    ``LogRank.Corners.cut_size,
+    ``LogRank.Grid.Test.claim,
+    ``LogRank.Grid.AtSize.protocol]),
+  (``LogRank.Corners.from_protocol, [
+    ``LogRank.Literals.units]),
+  (``LogRank.Corners.row_loss, [
+    ``LogRank.Corners.pure,
+    ``LogRank.Corners.avg_chord]),
+  (``LogRank.Corners.col_loss, [
+    ``LogRank.Corners.pure,
+    ``LogRank.Corners.avg_chord]),
+  (``LogRank.Corners.from_tree, [
+    ``LogRank.Corners.from_protocol,
+    ``LogRank.Corners.binary_test,
+    ``LogRank.Corners.binary_sparse,
+    ``LogRank.Corners.code_limited,
+    ``LogRank.Corners.loss_off,
+    ``LogRank.Corners.loss_self,
+    ``LogRank.Corners.row_loss,
+    ``LogRank.Corners.col_loss,
+    ``LogRank.Saddle.Pieces.entropy,
+    ``LogRank.Saddle.Pieces.pay]),
+  (``LogRank.Corners.from_menu, [
+    ``LogRank.Corners.from_tree,
+    ``LogRank.Panels.one_menu,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Corners.claim_iff_uniform, [
+    ``LogRank.Corners.from_tree,
+    ``LogRank.Corners.Uniform.claim,
+    ``LogRank.Corners.by_relative,
+    ``LogRank.Corners.Test.cross,
+    ``LogRank.Corners.select_both,
+    ``LogRank.Grid.Test.claim])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

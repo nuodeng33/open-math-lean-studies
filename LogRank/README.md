@@ -972,6 +972,32 @@ The [uniform consequence](Lean/LogRank/RobustBarrier.lean) prices the approximan
 
 Finally, suppose a public draw selects one of finitely many Boolean functions and its acceptance probability $G$ meets that relative tolerance on every input. [Saddle.Samples.cost](Lean/LogRank/SamplerBarrier.lean) lower bounds the maximum deterministic branch cost by $m/24+\ln e_m-1/2$. If log-rank holds, then for $m=2^k$ sufficiently large some branch must have rank height larger than any prescribed polynomial in $H(\operatorname{rank}F_m)$, with the threshold allowed to depend on the polynomial. No construction of samplers with uniformly small branch ranks is given here. The positive real family alone is **not a Boolean counterexample**.
 
+### How much accepting mass must the expensive branches carry?
+
+Let the same perturbed table be $G=L+V$ with both terms entrywise nonnegative. Suppose $L$ has a relative potential with
+$$24\big(2(\ln n-\ln e_m)+1\big)\le m.$$
+[Saddle.retained_mass](Lean/LogRank/RetainedMass.lean) gives $2 e_m\le256\mathbf E V$. Indeed $L$ can contribute at most half the required score. For $V$, use $2c(-Z)\le c^2+Z^2$ with $c=16m$ and a [second-moment bound](Lean/LogRank/ScoreMoment.lean) under the weighted law. For a public lottery, retain in $L$ only the labels whose branches have a protocol of depth at most $h$. If $24(2(h-\ln e_m)+1)\le m$, [Saddle.Samples.high_cost](Lean/LogRank/ExpensiveBranches.lean) shows that branches costing more than $h$ account for at least $1/256$ of all accepting mass under independent uniform inputs. This is a conditional fraction given acceptance. Under the log-rank conjecture the same fraction would have to come from branches above every fixed polynomial threshold in the original rank height for all sufficiently large $k$ in the preceding construction.
+
+## Directional tests at a Boolean corner
+
+Fix the indicator $F$ of one output color. Write $p_t=(1-t)\delta_x+t\delta_{x'}$ and $q_t=(1-t)\delta_y+t\delta_{y'}$. For a real function $T$ on pairs of priors define
+$$
+ J^X_y(x,x')=(1-t)T(\delta_x,\delta_y)+tT(\delta_{x'},\delta_y)-T(p_t,\delta_y),
+$$
+$$
+ J^Y_x(y,y')=T(\delta_x,q_t)-(1-t)T(\delta_x,\delta_y)-tT(\delta_x,\delta_{y'}).
+$$
+For brevity write $J^X_y,J^Y_x$ for these directed quantities. Choose one $0<t<1/2$ and require
+$$
+ t(1-t)(F_{xy'}+F_{x'y}-F_{xy}-F_{x'y'})
+ \le (1-t)(J^X_y+J^Y_x)+t(J^X_{y'}+J^Y_{x'}).
+$$
+[CornerCharge](Lean/LogRank/CornerCharge.lean) obtains this by testing either absolute or relative payment on just two outcomes. Require also that each one-axis difference from a true entry to a false entry is at most $1/8$. [Corners.Test.cross](Lean/LogRank/CornerSquare.lean) then forces $F_{x'y'}=1$ whenever the other three entries are one and $J^X_y,J^Y_x\le t/4$.
+
+In each fixed row and column, take any subset of its true entries on which the corresponding difference exceeds $t/4$ for **every ordered pair of distinct members**. Bound its cardinality by $k$. This requires no partition, symmetry or triangle inequality. By [directed packing](Lean/LogRank/DirectedPacking.lean) and [counting the exceptions](Lean/LogRank/LimitedDirections.lean), if both colors admit such functions, an $N$ by $N$ table with $N>8km$ contains a [constant square](Lean/LogRank/CornerGrid.lean) of side $m$.
+
+[Corners.claim_iff_uniform](Lean/LogRank/CornerMenus.lean) states the equivalence of log-rank with $k=2^{A H(r)^p}$ uniformly over tables. The [sufficiency proof](Lean/LogRank/CornerCriterion.lean) uses the finite grid criterion. For necessity, take the active leaves of a [protocol](Lean/LogRank/BranchMarks.lean). Its binary factors give a single relative potential for each color, valid for all $0<t\le1/16$. [The one-axis differences](Lean/LogRank/JensenMarks.lean) vanish inside a common leaf and are at most $2t$ on an exit. A single-color menu also suffices via Chapter 7 and the one-color protocol. The open step is to obtain short packings uniformly from ordinary real rank.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.
