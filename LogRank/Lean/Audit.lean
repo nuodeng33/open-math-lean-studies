@@ -2177,7 +2177,103 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Corners.by_relative,
     ``LogRank.Corners.Test.cross,
     ``LogRank.Corners.select_both,
-    ``LogRank.Grid.Test.claim])]
+    ``LogRank.Grid.Test.claim]),
+  (``LogRank.Corners.row_convex, [
+    ``LogRank.Saddle.shift_bound,
+    ``LogRank.Corners.center_ends,
+    ``LogRank.Corners.center_fixed]),
+  (``LogRank.Corners.col_concave, [
+    ``LogRank.Saddle.shift_bound,
+    ``LogRank.Corners.polar_ends]),
+  (``LogRank.Corners.row_lipschitz, [
+    ``LogRank.Corners.row_convex,
+    ``LogRank.Corners.beyond_good,
+    ``LogRank.Corners.back_bar,
+    ``LogRank.Saddle.range_U]),
+  (``LogRank.Corners.col_lipschitz, [
+    ``LogRank.Corners.col_concave,
+    ``LogRank.Corners.beyond_polar,
+    ``LogRank.Corners.back_bound]),
+  (``LogRank.Corners.inside_controls, [
+    ``LogRank.Corners.gain_half,
+    ``LogRank.Saddle.shift_bound,
+    ``LogRank.Saddle.dot_pair]),
+  (``LogRank.Corners.interior, [
+    ``LogRank.Corners.by_controls,
+    ``LogRank.Corners.endpoint_bound,
+    ``LogRank.Corners.inside_invariant]),
+  (``LogRank.Corners.ready, [
+    ``LogRank.Corners.row_inside,
+    ``LogRank.Corners.col_inside,
+    ``LogRank.Corners.other,
+    ``LogRank.Corners.inside_invariant,
+    ``LogRank.Corners.inside_controls,
+    ``LogRank.Saddle.factor,
+    ``LogRank.Saddle.shift_bound,
+    ``LogRank.Saddle.full_injective,
+    ``Polynomial.Chebyshev.eval_iterate_derivative_le_of_forall_abs_le_one]),
+  (``LogRank.Corners.combine, [
+    ``LogRank.Corners.relative_range,
+    ``LogRank.Corners.complement,
+    ``LogRank.Saddle.Relative.pay]),
+  (``LogRank.Corners.small_entropy, [
+    ``LogRank.Corners.ent_bound,
+    ``LogRank.Signal.portion,
+    ``LogRank.Corners.scale_pos]),
+  (``LogRank.Corners.claim_iff_together, [
+    ``LogRank.Corners.ready_tree,
+    ``LogRank.Corners.both_sparse,
+    ``LogRank.Corners.small_entropy,
+    ``LogRank.Corners.combine,
+    ``LogRank.Corners.change,
+    ``LogRank.Corners.Uniform.claim]),
+  (``LogRank.Corners.obstruction_iff, [
+    ``LogRank.Corners.claim_iff_uniform,
+    ``LogRank.Corners.ready,
+    ``LogRank.Corners.far_iff,
+    ``LogRank.Saddle.shift_bound]),
+  (``LogRank.Corners.big_gap, [
+    ``LogRank.Corners.strong,
+    ``LogRank.Corners.variance_chord,
+    ``LogRank.Corners.energy_lost,
+    ``LogRank.Corners.level_loss,
+    ``LogRank.Saddle.reward,
+    ``LogRank.Saddle.upper]),
+  (``LogRank.Corners.pack, [
+    ``LogRank.Corners.select_both,
+    ``LogRank.Corners.ball_size,
+    ``LogRank.Corners.weight_id,
+    ``LogRank.Corners.weight_row]),
+  (``LogRank.Corners.no_uniform_raw, [
+    ``LogRank.Corners.scale_pack,
+    ``LogRank.Corners.raw_far,
+    ``LogRank.Corners.raw_gap,
+    ``LogRank.Corners.big_gap,
+    ``LogRank.Corners.pack,
+    ``LogRank.Corners.rate_large,
+    ``LogRank.Corners.lookup_rank,
+    ``LogRank.Corners.raw_ready,
+    ``LogRank.FourTree.beats_polynomial]),
+  (``LogRank.Corners.chosen_ready, [
+    ``LogRank.Corners.packet_bin,
+    ``LogRank.Corners.combine,
+    ``LogRank.Corners.change,
+    ``LogRank.Saddle.Pieces.pay]),
+  (``LogRank.Corners.OnLaws.ready, [
+    ``LogRank.Corners.OnLaws.controls,
+    ``LogRank.Corners.OnLaws.row_eq,
+    ``LogRank.Corners.OnLaws.col_eq]),
+  (``LogRank.Corners.contrast, [
+    ``LogRank.Corners.raw_far,
+    ``LogRank.Corners.raw_invariant,
+    ``LogRank.Corners.raw_ready,
+    ``LogRank.Corners.local_invariant,
+    ``LogRank.Corners.local_ready,
+    ``LogRank.Corners.local_sparse,
+    ``LogRank.Corners.local_agree,
+    ``LogRank.Corners.both_sparse,
+    ``LogRank.Corners.short_lookup,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
