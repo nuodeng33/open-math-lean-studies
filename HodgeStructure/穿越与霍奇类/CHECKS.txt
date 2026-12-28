@@ -118,6 +118,16 @@ Middle equality ('7fbed0398', ('234', '236', '246', '346')) ('7fbfe0398', ('235'
 20 35 35 {}
 PASS
 Exit 0
+$ python -B verify_pencil.py
+sha256 7c384f1737d1bdc85261b03e7b2a74088d7857d256e83ee797565f6764645c27
+torus minors [6, 30, 50, 25] t=1 critical point -81/2000 -243/20000 scale 282429536481/6400000000000000000000
+spectra by primitive order [(1, 1), (5, 4), (15, 8), (30, 8)] [(2, 1), (50, 20)]
+primitive Gram determinant -2, cyclic rank 21, unipotent word OK
+mod 59: critical points [14, 28, 35] values [45, 13, 10] joint entries 1302 half entries 22
+nonedges 285 signed quotient edges 150 odd cycle True
+rational shifts: sample lattice membership tests passed
+PASS
+Exit 0
 $ python -B verify_walls.py
 sha256 fbf96facbec98c074e939c28eed1630c3b44edf2093eb131564009f9fbc0e2e2
 Max |row coordinate|, max |normal coordinate|: 12 216

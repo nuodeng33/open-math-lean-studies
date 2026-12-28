@@ -10,7 +10,13 @@ PeriodTest 474abe4ec19db07f30fdbb3ebedf0ffd64bbc347dc01e36e26fc383790cd115a
 $ lean -j1 --trust=0 -DwarningAsError=true -o PeriodTest.olean PeriodTest.lean
 ProjectionCount d8dec13b1d24ae24983b3b344c54560c1731743a404fdeba04934385247cf80d
 $ lean -j1 --trust=0 -DwarningAsError=true -o ProjectionCount.olean ProjectionCount.lean
-Audit 28efb9fbca1b77767f947887808b8b4658649799430a01de0a0bf52fb7408e6f
+CentralBlocks 030e309a97d0cde0189f0f48075f584ffe3043a6c76a6e4bc379760d065a7429
+$ lean -j1 --trust=0 -DwarningAsError=true -o CentralBlocks.olean CentralBlocks.lean
+SexticPencil 5e7e04a74df06aeb5b9146b0328fb008414a7432678b2e173bc1fa24049d0a2d
+$ lean -j1 --trust=0 -DwarningAsError=true -o SexticPencil.olean SexticPencil.lean
+PencilTransport 146ebf098423492223b4c45e798dd86404a6957a49c342c8527f739b55f033ae
+$ lean -j1 --trust=0 -DwarningAsError=true -o PencilTransport.olean PencilTransport.lean
+Audit 3c696cadcf1dc3aa3911e5467859344395c5b659a96a88cd6bf61e53307ea029
 $ lean -j1 --trust=0 -DwarningAsError=true -o Audit.olean Audit.lean
 'SignedLoop.detect_not_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SignedLoop.balanced_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -58,7 +64,28 @@ $ lean -j1 --trust=0 -DwarningAsError=true -o Audit.olean Audit.lean
 'ProjectionCount.price_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectionCount.double_price_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectionCount.two_slot_price' depends on axioms: [propext, Classical.choice, Quot.sound]
-Axiom audit PASS: 46 declarations
+'CentralBlocks.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralBlocks.cut_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralBlocks.same_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralBlocks.unique_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralBlocks.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralBlocks.rank_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralBlocks.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticPencil.complete_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticPencil.scale_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticPencil.critical_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticPencil.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticPencil.hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticPencil.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticPencil.infinity_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticPencil.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilTransport.word_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilTransport.word_mod_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilTransport.lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilTransport.neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilTransport.killed_by_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilTransport.lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 67 declarations
 $ leanchecker --verbose SignedLoop
 replaying SignedLoop
 $ leanchecker --verbose WindingCost
@@ -69,6 +96,12 @@ $ leanchecker --verbose PeriodTest
 replaying PeriodTest
 $ leanchecker --verbose ProjectionCount
 replaying ProjectionCount
+$ leanchecker --verbose CentralBlocks
+replaying CentralBlocks
+$ leanchecker --verbose SexticPencil
+replaying SexticPencil
+$ leanchecker --verbose PencilTransport
+replaying PencilTransport
 $ leanchecker --verbose --fresh Audit
 replaying Audit with --fresh
 Kernel replay PASS

@@ -3,6 +3,9 @@ import WindingCost
 import SamplesGraph
 import PeriodTest
 import ProjectionCount
+import CentralBlocks
+import SexticPencil
+import PencilTransport
 
 #print axioms SignedLoop.detect_not_hidden
 #print axioms SignedLoop.balanced_exact
@@ -50,3 +53,24 @@ import ProjectionCount
 #print axioms ProjectionCount.price_realized
 #print axioms ProjectionCount.double_price_bound
 #print axioms ProjectionCount.two_slot_price
+#print axioms CentralBlocks.closed
+#print axioms CentralBlocks.cut_step
+#print axioms CentralBlocks.same_block
+#print axioms CentralBlocks.unique_step
+#print axioms CentralBlocks.middle
+#print axioms CentralBlocks.rank_log_bound
+#print axioms CentralBlocks.restore
+#print axioms SexticPencil.complete_square
+#print axioms SexticPencil.scale_gamma
+#print axioms SexticPencil.critical_points
+#print axioms SexticPencil.parameters
+#print axioms SexticPencil.hessian
+#print axioms SexticPencil.boundary
+#print axioms SexticPencil.infinity_gradient
+#print axioms SexticPencil.relation
+#print axioms PencilTransport.word_formula
+#print axioms PencilTransport.word_mod_square
+#print axioms PencilTransport.lengths
+#print axioms PencilTransport.neighbors
+#print axioms PencilTransport.killed_by_two
+#print axioms PencilTransport.lifts
