@@ -1,5 +1,0 @@
-# Independent replay of the root obstruction and affine families
-
-The [source scope](Scope.json) comprises 295 modules with 2 roots at [this revision](https://github.com/nuodeng33/open-math-lean-studies/commit/691f6cc082946a296268e68563d78166ec5c076f). The scope is closed under the original imports. The [two roots](../AffinePrefix/README.md) concern the formal power series obstruction and the four rows for affine changes of the input.
-
-The [checker](independent.py) verifies all input and output hashes recursively, including the Lean flags and compiler pins. It transfers precisely the verified files to a clean object tree. Four workers replay disjoint groups with the stock kernel checker, audit each declaration for new axioms and check 78 named results from 58 files. See the [build settings](../../.github/workflows/prefix-kernel.yml). Each batch must cover every requested module exactly once. The scope includes only statements present in the successful compilation record. Run `python -B independent.py` to verify the source inventory and the partition before a fresh build.

@@ -1,0 +1,224 @@
+name = "Book02Palomar"
+version = "1.0.0"
+defaultTargets = ["Book02Solution"]
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+
+[[lean_lib]]
+name = "ABCCommon"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "AEndWinding"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "AHistory"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "AIndexGeometry"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "AIndexGrid"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "AQuadric"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "AQuadricAxis"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "AQuadricParam"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "AQuadricResultant"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "AQuadricTransfer"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "ARealIndex"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "ARealIndexFrame"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "ARealIndexLocal"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "AResultant"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "AResultantGeneric"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "AResultantGenericBase"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "AResultantRegular"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "AResultantSample"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Ch2AffineStationaryCount"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Ch2Signed3Actual"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Ch2Signed3Algebra"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Ch2Signed3Data"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Ch2Signed3Final"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Ch2Signed3Input"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Ch2Signed3Signs"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Ch2Signed3SignsGaps"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Ch2Signed3SignsGapsA"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Ch2Signed3SignsGapsB"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Ch2Signed3SignsRootsA"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Ch2Signed3SignsRootsB"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Ch2Signed3Trace"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Ch2Signed3TraceF"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Ch2Signed3TraceG"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Ch2Signed3TraceJ"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Ch2Signed4Actual"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Ch2Signed4Algebra"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Ch2Signed4Data"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Ch2Signed4Final"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Ch2Signed4Input"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Ch2Signed4Signs"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Ch2Signed4SignsGaps"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Ch2Signed4Trace"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Ch2Signed4TraceF"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Ch2Signed4TraceG"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Ch2Signed4TraceJ"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Ch2SignedEndToEnd"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "FixedA"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "FixedAPrinciple"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MatrixCertificates"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MeanPair"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MeanPairNorms"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Book02Solution"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "Book02Challenge"
+srcDir = "statement"
+moreLeanArgs = ["--trust=0", "-DwarningAsError=false"]

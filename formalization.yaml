@@ -1,0 +1,124 @@
+version: v0.4
+project:
+  name: Stationary counts and joint readout distances in degree-32 chart A
+  description: In the degree-32 six-product chart with last operand degrees 16 and 16, four high equations
+    have exactly 22 distinct complex solutions for generic labels. One can first fix a general triple
+    with positive first coordinate and then use one dense principal open set in the other 31 labels. The
+    same test gives real nondegeneracy, index sums and saddle bounds. A negative-discriminant example
+    attains the two-saddle bound. Two more rational examples give exact signed counts. A separate joint
+    readout problem at degrees 16 and 12 has a two-locus closure test and quantitative distance estimates
+    for arbitrary fixed coefficient norms.
+  authors:
+  - name: Minrui Xu
+    orcid: 0009-0004-9123-7093
+  - name: Zemao Wang
+    orcid: 0009-0005-3548-9891
+  responsible_maintainers:
+  - name: Minrui Xu
+    orcid: 0009-0004-9123-7093
+  license: CC-BY-4.0
+classification:
+  arxiv:
+  - math.AG
+  - math.NA
+  - math.OC
+  msc2020:
+  - 13P15
+  - 14P05
+  - 14Q30
+  - 41A10
+sources:
+- title: 'Structural Competition in Computation: Multiplicative Complexity, Real Algebraic Geometry, and
+    Adaptive Approximation'
+  type: book
+  id: https://doi.org/10.5281/zenodo.25709230
+  relationship: formalizes
+  note: Second edition, Chapter 2, Stationary points and joint approximation in chart A. The selection
+    follows the mathematical statements and qualifications in this edition. The verification index and
+    PROOFS.md identify the original checks.
+  authors:
+  - Minrui Xu
+  - Zemao Wang
+- title: On the number of nonscalar multiplications necessary to evaluate polynomials
+  type: paper
+  id: https://doi.org/10.1137/0202007
+  relationship: background
+  note: The nonscalar cost model allows real scalar linear combinations at no cost.
+  authors:
+  - Michael S. Paterson
+  - Larry J. Stockmeyer
+- title: Open Problems in Numerical Linear Algebra, MF-25
+  type: web discussion
+  id: https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/d93f90a789551c66ebfce8d54400ab2f7377f55d/matrix-functions-and-stability/MF-25/README.md
+  relationship: background
+  note: Source of the same-degree, real coefficient approximation question.
+- title: 'Real Polynomial Evaluation with Six Products: Exact Costs and Euclidean Closure'
+  type: paper
+  id: https://doi.org/10.5281/zenodo.24690891
+  relationship: background
+  note: The six-product degree-32 results in that paper give context for the same-degree threshold.
+  authors:
+  - Minrui Xu
+- title: 'Structural Competition in Computation: Multiplicative Complexity, Real Algebraic Geometry, and
+    Adaptive Approximation'
+  type: book
+  id: https://doi.org/10.5281/zenodo.25578336
+  relationship: background
+  note: First edition. The stable reference for the selection here is the second edition and its verification
+    index.
+  authors:
+  - Minrui Xu
+  - Zemao Wang
+related_formalizations:
+- id: https://github.com/nuodeng33/open-math-lean-studies/tree/842df5cff43432a86a1e0f46f400ace4af3f8989/MonographV2
+  relationship: adapts
+  note: The second-edition directory contains Lean sources and records for multiple chapters. This comparison
+    repackages only the stated mathematical selection and its dependencies.
+- id: https://github.com/nuodeng33/open-math-lean-studies/tree/842df5cff43432a86a1e0f46f400ace4af3f8989/MonographV2/FixedA
+  relationship: adapts
+  note: The general-triple and slice results give one nonvanishing test for all conclusions.
+- id: https://github.com/nuodeng33/open-math-lean-studies/tree/842df5cff43432a86a1e0f46f400ace4af3f8989/MonographV2/EditionOne/Chapter02/src
+  relationship: adapts
+  note: The system, stationary points, sign calculations and sharp example use the chapter-specific development.
+- id: https://github.com/nuodeng33/open-math-lean-studies/tree/842df5cff43432a86a1e0f46f400ace4af3f8989/MonographV2/PairNorms
+  relationship: adapts
+  note: The paired-readout results transport the residue criteria into fixed coefficient norms.
+status:
+  scope: Chapter 2 of the second edition. 10 selected theorems in comparator.book02.json. The high-equation
+    subsystem and the joint readout problem have distinct input parameters. The uniform_high_equations
+    theorem quantifies over a nonzero rational polynomial. The proof uses AResultant.Generic.actualFullOpen
+    as the witness. The signed_rational_examples theorem quantifies over bijections enumerating the two
+    complete real stationary sets.
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI ChatGPT and Codex
+    tool_setup: The authors report help with mathematical exploration, proof development and review, Lean
+      and Python programming, drafting and revision. Codex also prepared the scoped Palomar adaptation.
+  - method: agent
+    framework: Google Gemini
+    tool_setup: The authors credit Gemini with contributions to the formalization work on Chapters 2 to
+      5. They do not assign individual declarations to a model.
+  notes: Minrui Xu and Zemao Wang take responsibility for the book. Minrui Xu maintains the submitted
+    formalization. The authors also credit Google Gemini with formalization work on Chapters 2 to 5 and
+    with suggesting the book's subtitle.
+fidelity:
+  divergences: The triple is general in the positive half-space. A slice is not asserted for every prescribed
+    positive triple. The four high equations leave three other equations of the inverse problem unresolved.
+    The counts do not count full programs. Joint distance zero refers to a closure and need not give an
+    exact simultaneous program. No result here decides real same-degree density at degree 32. The six-product
+    model is shared with Chapter 1 and the earlier exact-cost paper. The chart-A subsystem and the paired
+    degree-16 and degree-12 outputs are separate from the ordered chart-B count and the simultaneous chart-B
+    and chart-C closure tests. The Challenge uses placeholders for the theorem statements. The Solution
+    supplies the proof development. The published source guide and mathematical exposition have a broader
+    scope than this comparison.
+review:
+  status: agent-reviewed
+  notes: The second edition records source-specific checks, including strict Lean compilation, proof dependency
+    inspection and kernel replay. The combined GitHub run 52239103168 inspected archived evidence. It
+    does not certify this packaging. The statement descriptions here were checked against the source records
+    with AI assistance. No external human peer review is claimed.
