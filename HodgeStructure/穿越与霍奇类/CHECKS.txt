@@ -245,6 +245,12 @@ square class 21 extra prime 83 u 2118236616
 ten support checks, projective endpoint orders [(21, 25), (21, 85), (25, 30), (25, 85), (25, 180), (25, 390), (30, 204)]
 PASS
 Exit 0
+$ python -B verify_support.py
+sha256 44e5eee5486e9a65b3030ba8d19f7984ed885c76ff827b80fbd801fdb18d64ba
+First two bounds 188395 465118
+25958171/32 811193
+All 423 states cross-checked; 358 admissible in the recurrence. PASS
+Exit 0
 $ python -B verify_walls.py
 sha256 fbf96facbec98c074e939c28eed1630c3b44edf2093eb131564009f9fbc0e2e2
 Max |row coordinate|, max |normal coordinate|: 12 216

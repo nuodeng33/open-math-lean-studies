@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同样的切片，不同的全局答案</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#193332;--text:#324746;--teal:#076c5b;--line:#cdd8d2;--bg:#f6f5ef;--orange:#ad491f;--tint:#e0f0e9}
+body{margin:0;font:16px/1.75 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;background:var(--bg);color:var(--text);font-variant-numeric:tabular-nums}
+main{max-width:940px;margin:auto;padding:28px clamp(16px,4vw,48px) 60px}
+h1,h2{color:var(--ink);line-height:1.35;letter-spacing:.02em;font-family:"Songti SC","STSong","SimSun",serif}
+header{display:flex;align-items:center;justify-content:space-between;border-top:3px solid var(--ink);padding:15px 0 8px;font-size:13px;font-weight:600;letter-spacing:.05em}
+small,.minor{font-size:13px;color:#4c6461}
+h1{font-size:clamp(26px,5vw,46px);margin:14px 0 8px}
+h2{font-size:clamp(21px,3vw,28px);margin:2px 0 10px}
+p{margin:8px 0 16px}
+.num{font:bold 15px/1.5 Georgia;color:var(--teal);letter-spacing:.08em;margin-bottom:6px}
+.pair{display:grid;grid-template-columns:1fr 1fr;background:#fffefa;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pane{text-align:center;min-width:0;padding:10px}
+.pane+.pane{border-left:1px solid var(--line)}
+.pane svg{width:min(100%,262px);display:block;margin:auto;overflow:visible}
+.pane p{margin:4px 0 0;color:var(--teal);font-size:14px;font-weight:650}
+fieldset{margin:12px 0;padding:0;border:0;min-width:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+label,legend{font-size:15px;font-weight:600}output{color:var(--teal);font-weight:700}
+section{margin:28px 0 36px}button,input{font:inherit;color:inherit}
+input[type=range]{width:100%;accent-color:var(--teal);height:28px;margin:5px 0;cursor:pointer}
+button{background:white;border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer;font-size:14px;min-height:36px}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+input[type=checkbox]{accent-color:var(--teal);width:18px;height:18px;vertical-align:middle}
+.opts{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.plate{padding:16px clamp(10px,2vw,24px);background:#fffefa;border:1px solid var(--line);border-radius:16px}
+canvas{width:100%;height:auto;display:block;max-width:370px;margin:auto;aspect-ratio:340/240}
+.pane div{font-size:14px;line-height:1.55}
+.pane strong{color:var(--ink)}
+.kicker{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:13px;margin:8px 0}
+.kicker i{display:inline-block;width:18px;vertical-align:middle;border-top:3px solid var(--teal);margin-right:4px}
+.kicker i.bot{border-top:3px dashed var(--orange)}
+.kicker i.fill{border-color:#9bd8c3;border-width:8px}
+.read{padding:12px 16px;border-left:3px solid var(--teal);margin:15px 0;background:#e4f1eb;font-size:15px;line-height:1.65}
+.sumb{display:grid;grid-template-columns:1fr 1fr;margin-top:10px;gap:10px}
+.sumb div{padding:12px;background:#edf1ee;border-radius:8px;overflow-wrap:anywhere}
+.sumb span{display:block;font-size:13px}
+.sumb b{font-size:clamp(20px,4.5vw,34px);color:var(--ink);line-height:1.18}
+.sumb div:first-child{background:#f6e7d9}
+.rot{font-family:Georgia,"Times New Roman",serif;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding-top:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{text-align:left;padding:7px 5px;border-bottom:1px solid var(--line);font-weight:400}
+td:last-child,th:last-child{text-align:right}
+th{font-weight:650;color:var(--ink)}
+.meter{width:100%;height:11px;background:#dfe6e1;overflow:hidden;border-radius:12px;margin:14px 0}
+.meter div{height:100%;background:var(--teal)}
+details{margin:20px 0}summary{cursor:pointer;font-weight:600}
+@media(max-width:590px){.pair{grid-template-columns:1fr}.pane+.pane{border:0;border-top:1px solid var(--line)}main{padding-top:14px}h2{font-size:23px}
+.pane{padding:12px 5px}.kicker{gap:4px 12px}.sumb{gap:7px}.sumb div{padding:10px 8px}.sumb span{font-size:12px}.plate{border-radius:12px}.read{padding:10px}button{padding:5px 9px}td,th{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>数学工作记录　/　95–101</span><span>Minrui Xu</span></header>
+<h1>同样的切片，不同的全局答案</h1>
+<p>从左端到右端，路径允许绕行、折返。移动同一个参数，看看两张图何时可以用同一条连续的选路规则。</p>
+<section>
+<div class="num">01　两条通道</div><h2>合并和生环，相隔多远？</h2>
+<div class="plate">
+<div class="row"><label for="tilt">倾角参数 e</label><output id="es"></output></div>
+<input type="range" id="tilt" min="-100" max="100" value="-100" step="1">
+<div class="row minor"><span>−1/9</span><span>0</span><span>1/9</span></div>
+<div class="row"><label for="limit">允许的最高代价 B</label><output id="ls"></output></div>
+<input type="range" id="limit" min="0" max="1050" step="any" value="750">
+<div class="opts" id="pick"><button data-key="zero">最低点</button><button data-key="low">刚合并</button><button data-key="high">刚生环</button><button data-key="one">填满中心</button></div>
+<div class="kicker"><span><i class="fill"></i>可行区域</span><span><i></i>上路</span><span><i class="bot"></i>下路</span><span>浅线表示超支</span></div>
+<div class="pair">
+<div class="pane"><strong>保留正负号</strong><div class="rot">F = (x² + y² − 1)² + y² + ey³</div>
+<canvas id="chart0" width="680" height="480" aria-label="带符号倾角的可行区域和两条路"></canvas>
+<div id="desc0"></div></div>
+<div class="pane"><strong>只保留绝对值</strong><div class="rot">F = (x² + y² − 1)² + y² + |e|y³</div>
+<canvas id="chart1" width="680" height="480" aria-label="绝对值倾角的可行区域和两条路"></canvas>
+<div id="desc1"></div></div>
+</div>
+<div class="read" id="life" aria-live="polite"></div>
+<div class="opts"><button id="reset">回到对称情形</button><button id="flip">将参数反号</button></div>
+</div>
+<p>左右两个黑点始终原地不动。非对称时较便宜的通道先接通，另一条接通时才有环。把参数调回零，两件事会在 3/4 同时发生。</p>
+<details><summary>为什么每一帧都能重合，仍然有差别</summary>
+<p>参数为负时，只要把其中一帧上下翻转，两幅图便完全重合。参数变正之后，不用翻转也重合。但这个识别方式无法在零处直接接成连续的保端点最优选路。</p>
+<table><tr><th>保留正负号的模型</th><th>最低统一预算</th></tr>
+<tr><td>每个参数单独选择一条路</td><td>3/4</td></tr>
+<tr><td>所有参数共用一份连续规则</td><td>191/243</td></tr>
+<tr><td>再要求两端都严格低于 191/243</td><td>1</td></tr></table>
+<p>在负端和正端分别只准走便宜的一侧，就会把一条路的绕法从上改到下。任何连续改法都要在某处穿过原点，代价恰为 1。没有指定哪一个参数或哪一秒必须发生。</p></details>
+</section>
+<section><div class="num">02　高维选择</div><h2>精确取到，还是可以逼近？</h2>
+<p>让每个方向有独立的输入。每套规则能看见全部输入，但必须一次选出一整套来服务所有方向。预备规则连续，最后可以按输入换编号。</p>
+<div class="plate">
+<div class="row"><label for="dim">独立方向数 d</label><output id="ds"></output></div>
+<input id="dim" type="range" min="1" max="25" value="10">
+<fieldset><legend>被选中时的预算</legend><div class="opts" id="mode"><button data-key="0" aria-pressed="true">恰为 3/4</button><button data-key="1" aria-pressed="false">加十万分之一</button><button data-key="2" aria-pressed="false">191/243</button></div></fieldset>
+<label><input id="inactive" type="checkbox" checked> 未选中的规则允许暂时达到 1</label>
+<div class="sumb" aria-live="polite"><div><span>保留正负号 · 最少</span><b id="need"></b> 份</div><div><span>只保留绝对值 · 最少</span><b>1</b> 份</div></div>
+<p id="explain"></p>
+</div>
+</section>
+<section><div class="num">03　回到七标记</div><h2>两千多条路线，共用几个回答？</h2>
+<p>换回专著第十章的一张带符号面表。不同路线在同一位置共享候选，需要保留所有严格符号，并与所有相遇面留出统一的正距离。每条路线只计其经过的区域序列。</p>
+<div class="plate">
+<div class="row"><label for="cap">可准备的连续回答</label><output id="cs"></output></div>
+<input type="range" id="cap" min="1" max="6" value="5">
+<div class="sumb" aria-live="polite"><div><span>最多可共同服务</span><b id="routes"></b> 条</div><div><span>仍须放弃</span><b id="lost"></b> 条</div></div>
+<div class="meter"><div id="filling"></div></div>
+<p id="coverage"></p>
+</div>
+<p>单条最短路只要两份。全部路线放在一起，四个地点各要同时承接六种相对次序。若保留路线编号，允许同一位置依来路不同作答，又只需两份。这里的份数只适用于这项读出检验。</p></section>
+<footer class="minor">绘图按像素取样，临界值和区域说明使用解析式。第 95、96 份统一预算的代价和份数公式有 Lean 内核验证。第 100 份的七标记读出表由手写论证和整数枚举给出。研究笔记使用 AI 辅助，尚待外部复核。此页离线运行。</footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const fmt=(x,d=5)=>x.toFixed(d);
+const count=x=>x.toLocaleString("en-US");
+function a(e){return (Math.sqrt(9*e*e+32)-3*e)/8}
+function h(e){let r=a(e);return 1-(r*r+r**4)/3}
+function draw(k,e,B){
+ const c=el("chart"+k),p=c.getContext("2d"),w=c.width,g=c.height,s=197;
+ const pixels=p.createImageData(w,g);
+ for(let j=0;j<g;j++){
+  const y=(g/2-j-.5)/s,add=y*y*(1+e*y);
+  for(let i=0;i<w;i++){
+   const x=(i+.5-w/2)/s, r=x*x+y*y-1, f=r*r+add,m=(j*w+i)*4;
+   const ok=f<=B;
+   pixels.data[m]=ok?183:255;pixels.data[m+1]=ok?229:254;pixels.data[m+2]=ok?210:250;pixels.data[m+3]=255;
+  }
+ }
+ p.putImageData(pixels,0,0);p.save();p.translate(w/2,g/2);p.scale(s,-s);
+ p.strokeStyle="#adc2b9";p.lineWidth=1.2/s;p.setLineDash([5/s,5/s]);p.beginPath();p.moveTo(0,-1.16);p.lineTo(0,1.16);p.stroke();p.setLineDash([]);
+ function path(z,color){
+  const good=h(z*e)<=B+1e-10,r=a(z*e);
+  p.save();p.globalAlpha=good?1:.32;p.lineWidth=(good?5.2:3)/s;
+  p.setLineDash(z<0?[12/s,6/s]:[]);p.strokeStyle=color;p.beginPath();p.moveTo(-1,0);p.lineTo(-r,0);
+  p.arc(0,0,r,Math.PI,z===1?0:2*Math.PI,z===1);p.lineTo(1,0);p.stroke();
+  p.fillStyle=color;p.beginPath();p.arc(0,z*r,6/s,0,2*Math.PI);p.fill();p.restore();
+ }
+ path(1,"#076c5b");path(-1,"#ad491f");
+ for(const x of [-1,0,1]){
+   p.beginPath();p.arc(x,0,(x===0?3.5:7)/s,0,2*Math.PI);p.fillStyle=x===0?"#859991":"#193332";p.fill();
+ }
+ p.restore();
+ el("desc"+k).textContent="上路 "+fmt(h(e))+"　下路 "+fmt(h(-e));
+}
+function data(){
+ let e=+el("tilt").value/900;
+ return {e,low:h(-Math.abs(e)),high:h(Math.abs(e)),one:1,zero:0}
+}
+function update(){
+ let {e,low,high}=data(),B=+el("limit").value/1000;
+ el('es').textContent=fmt(e); el("ls").textContent=fmt(B);
+ draw(0,e,B);draw(1,Math.abs(e),B);
+ let msg=B<low-1e-10?"两块仍分开，不能从左走到右。":B<high-1e-10?"两块已由一侧连通，还没有环。":B<1-1e-10?"上下都通，环已经出现。":"原点也可行，环已能缩成一点。";
+ el('life').textContent=msg+" 合并门槛 "+fmt(low)+"，生环门槛 "+fmt(high)+"。相差 "+fmt(high-low)+"。";
+}
+for(let k of ['tilt','limit'])el(k).addEventListener("input",update);
+el("reset").onclick=()=>{el("tilt").value=0;el("limit").value=750;update()};
+el("flip").onclick=()=>{el("tilt").value= -el("tilt").value;update()};
+for(let b of el("pick").children)b.onclick=()=>{el("limit").value=1000*data()[b.dataset.key];update()};
+let mode=0;
+function updateN(){
+ let d=+el("dim").value, ok=el("inactive").checked;
+ let n=mode===2?1:mode===0||!ok?2**d:d+1;
+ el("ds").textContent=d;el("need").textContent=count(n);
+ el("explain").textContent=mode===2?"始终走上路就够用。":mode===0?"往中央输入靠近时，每个象限都需要自己这一侧的回答。共有 2 的 "+d+" 次方种。":ok?"把切换区间错开，每个输入最多让 "+d+" 份暂时失效，因此 "+(d+1)+" 份足够。":"每份都得避开原点，途中不能换侧。即使只差极小一点才到 1，各种侧别仍须分别准备。";
+}
+for(let b of el('mode').children)b.onclick=()=>{mode=+b.dataset.key;for(let a of el("mode").children)a.setAttribute("aria-pressed",String(a===b));updateN()};
+for(let k of ['dim','inactive'])el(k).addEventListener("input",updateN);
+function updateR(){
+ const c=+el("cap").value,ns=[0,0,6,160,924,2048,2592],m=ns[c];
+ el("cs").textContent=c+" 份";el("routes").textContent=count(m);el("lost").textContent=count(2592-m);el("filling").style.width=100*m/2592+"%";
+ el("coverage").textContent="覆盖率 "+fmt(100*m/2592,2)+"%。"+(c>1?"比少一份时多保留 "+count(m-ns[c-1])+" 条。":"换侧时需要同时容纳两种严格符号。");
+}
+el("cap").addEventListener("input",updateR);
+update();updateN();updateR();
+</script>
+</body>
+</html>
