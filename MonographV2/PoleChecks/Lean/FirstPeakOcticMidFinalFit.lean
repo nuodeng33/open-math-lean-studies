@@ -81,6 +81,7 @@ theorem LastCost.fits (b : LastCost A.valuation d F ρ l δ) (k : d.Valid (raw y
     rw [h6]
     norm_num [refinedLetters,Frame.cost,b.p,b.q,b.m,map_div₀,map_mul,map_pow,zpow_neg]
     field_simp [F.hw.ne',F.hp.ne']
+    rw [b.p,div_one,b.m,mul_pow,mul_comm]
   · have g : v (d.m^2*x 7)≤v δ := rate h.iu
     rw [map_mul,map_pow,mul_comm,←le_div_iff₀ (pow_pos um _),b.w,b.m] at g
     apply g.trans_eq
@@ -91,6 +92,7 @@ theorem LastCost.fits (b : LastCost A.valuation d F ρ l δ) (k : d.Valid (raw y
     rw [h8]
     norm_num [refinedLetters,Frame.cost,b.p,b.q,b.m,map_div₀,map_mul,map_pow,zpow_neg]
     field_simp [F.hw.ne',F.hp.ne']
+    rw [b.p,one_pow,div_one,b.m,mul_pow,mul_comm]
   · have g := residual_bound (v:=v) (x:=x 9) uq ua (rate h.iS)
     rw [map_mul,map_pow,b.a,b.m,b.q,map_one,b.w] at g
     apply g.trans_eq
