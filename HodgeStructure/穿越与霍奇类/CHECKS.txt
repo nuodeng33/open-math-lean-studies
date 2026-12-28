@@ -1,3 +1,11 @@
+$ python -B verify_central_menu.py
+sha256 9207d969765ee6dbbf14d6631aa88ee65be6cae1c149446247d9dc4b8cafdf67
+Symplectic parity tests 990 including singular cases
+Central exponents: f=1..30, k=0..10, all partial matching sizes PASS
+Order statistics n=1..8, menu length 1..6 PASS
+Exact clipping, rotations and collapsed edges: 840 PASS
+PASS
+Exit 0
 $ python -B verify_dag.py
 sha256 f3d1d06eb1f05c121347aa9fbcf40596dcef218b3782dd9ed53a6124df25d6b6
 17 moves, nodes/edges (62, 106) paths 2592
@@ -172,6 +180,10 @@ p= 79  h=2  j= 15  A=2247
 p=107  h=2  j= 18  A=4122
 finite prime cases: 31 maximum exponent residue 24
 PASS
+Exit 0
+$ python -B verify_ribbons.py
+sha256 9ff287512003cd35dc9f3b291a46a951bfaea0dd28c123ae286ead98fbd5ab7d
+PASS 2195 profiles
 Exit 0
 $ python -B verify_sextic_data.py
 sha256 24708dfad50ad1c4353ebaccf9cd4e75517f0321c9ef73e0d65a69bca964d184
