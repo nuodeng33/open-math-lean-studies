@@ -303,6 +303,13 @@ sha256 5143412c73f153f2e6855fa08809cd142721746d0cdfed733933b87004276848
 PASS 2195 profiles
 PASS 879 mixed profiles
 Exit 0
+$ python -B verify_sections.py
+sha256 f97ce5ec91fc8c8d67165d3111aee3616573137795d30bbb12574a3e834374eb
+217: 384, 2560 and the three coefficients of the common node polynomial PASS
+224: 63 nonempty families at N = 1..6, support thresholds at N = 1..100 PASS
+225: maximal supports 7 menus 98 squared errors 1, 1, 2/3, 1/2 PASS
+225: maximal supports 20 menus 210 squared errors 1, 1/2 PASS
+Exit 0
 $ python -B verify_sextic_data.py
 sha256 24708dfad50ad1c4353ebaccf9cd4e75517f0321c9ef73e0d65a69bca964d184
 place 23 symbols [-1, 1, 1, -1] permutation -1 determinant -1 line 1
