@@ -30,7 +30,7 @@ theorem full_from_graph (x : Raw45) (g : Target → Raw45) (u v : Raw45 → ℝ)
   refine full_of_section _ _ _ (lift (rawData x) u v ∘ g)
     (selected_mem gu near.2.1) (selected_mem gv near.2.2.1)
     (fun h => near.2.2.2 (Option.some.inj h)) (hsm.comp _ hg) ?_ ?_
-  · simp only [Function.comp_apply,start,lift,sub_self,centerPoint,markPoint]
+  · simp only [Function.comp_apply,start,lift,sub_self,StructureCompetition.SevenMarks.centerPoint,markPoint]
   have ht : Tendsto g (𝓝 (rawData x).ordinary) (𝓝 x) := by
     have t := hg.continuousAt.tendsto
     rw [start] at t
