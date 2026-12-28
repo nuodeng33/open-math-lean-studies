@@ -52,7 +52,7 @@ def inputs():
         if m in plan["roots"] or m in seen:
             seen.add(m)
             seen.update(graph[m])
-    require(seen == set(graph) and len(seen) == 191, "coverage")
+    require(seen == set(graph) and len(seen) == 327, "coverage")
     extra = {ch.file_for(n) for n, x in plan["modules"].items() if x[0] == "source"}
     require({p.relative_to(HOMES["source"]) for p in HOMES["source"].rglob("*.lean")} == extra,
             "source folder")
