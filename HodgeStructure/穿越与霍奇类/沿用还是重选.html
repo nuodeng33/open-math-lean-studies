@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>沿用，还是重选？ · 两个数学实验</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fbf9f3;--ink:#183336;--muted:#546568;--line:#cddad5;--teal:#00665c;--sage:#e1efe9;--warm:#ac401c;--tint:#fce4d0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 "Noto Sans SC","Microsoft YaHei",sans-serif}
+main{max-width:820px;margin:auto;padding:22px clamp(15px,4vw,36px) 60px}
+header,footer,.tools,.row,.tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+header,footer{border-bottom:1px solid var(--line);padding:8px 0 12px;color:var(--muted);font-size:14px}
+footer{border-bottom:0;border-top:1px solid var(--line);margin-top:30px}
+header b,strong,h3{color:var(--teal)}
+h1,h2{font-family:"Songti SC","Noto Serif SC",SimSun,serif;line-height:1.38}
+h1{font-size:clamp(31px,6vw,45px);margin:23px 0 12px}
+h2{margin:.4em 0 .25em;font-size:clamp(23px,4.4vw,31px)}
+h3{font-size:1em;margin:0}
+p{margin:0 0 .8em}
+p.fine,.fine{font-size:14px;color:var(--muted);line-height:1.65}
+small{font-size:.88em}
+.kicker{color:var(--warm);font-size:14px;letter-spacing:.15em;font-weight:bold}
+section{margin-top:26px;padding:22px 0 5px;border-top:1px solid var(--line)}
+a{color:var(--teal);text-underline-offset:4px}
+button,select{background:transparent;border:1px solid #aabcb5;color:var(--ink);font:inherit;line-height:1.4;border-radius:6px;min-height:40px;padding:6px 12px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bd552d;outline-offset:3px}
+button:hover{background:var(--sage)}
+button.primary{background:var(--teal);color:white;border-color:var(--teal)}
+button:disabled{opacity:.47;cursor:default}
+.tabs{justify-content:start;font-size:15px;gap:22px}
+label{font-size:16px}
+#n{margin-left:6px;font-variant-numeric:tabular-nums}
+#angle{width:100%;accent-color:var(--teal);height:32px;margin:6px 0;cursor:pointer}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.box{padding:16px 17px;margin:16px 0;background:#fffdf8;border:1px solid var(--line);border-radius:12px}
+.drawing{width:100%;margin:8px 0 0}
+.drawing svg{width:100%;height:auto;display:block}
+svg text{font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;fill:var(--muted)}
+strong.num,.num{font-variant-numeric:tabular-nums;color:var(--teal)}
+.status{display:flex;gap:12px;justify-content:space-between;font-size:14px;flex-wrap:wrap}
+#angleOut{font-weight:bold;color:var(--warm)}
+.callout{border-left:3px solid var(--teal);padding:13px 16px;background:var(--sage);margin:16px 0;font-size:16px}
+.skin{color:var(--warm)}
+.explain{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+.form{font:1.14em/1.65 Cambria,"Times New Roman",serif;white-space:normal;margin:7px 0}
+.form sup{font-size:.7em}
+summary{cursor:pointer;color:var(--teal);font-weight:600}
+details{margin:16px 0}
+details p{margin:10px 0 0}
+.maps{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,3vw,30px);margin:19px 0}
+.mat{display:grid;grid-template-columns:20px repeat(4,1fr);gap:4px;align-items:center;text-align:center;margin-top:8px}
+.mat span{font-size:14px;color:var(--muted)}
+.mat button{display:grid;place-content:center;font:500 18px/1.2 Consolas,monospace;min-height:43px;padding:0;border-color:transparent;color:#125953;background:#deede7}
+.mat .diag{border:1.5px solid #387e72;font-weight:bold;background:#f2f8f2}
+.mat button:hover{border-color:var(--ink)}
+.mat button.on{background:var(--warm);color:white;border-color:var(--warm);box-shadow:0 0 0 2px #ffddc6}
+.value{font-size:1.2em;font-weight:700;min-width:28px}
+#pair{font-size:16px}
+.legend{display:inline-flex;align-items:center;gap:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#0c796c}
+.dot.red{background:var(--warm)}
+.dot.gray{background:transparent;border:1.6px solid #718888}
+.metrics{display:grid;grid-template-columns:1fr auto 1fr;text-align:center;gap:18px;align-items:center;padding:15px 8px;margin-top:15px;background:var(--sage)}
+.metrics b{display:block;font:600 28px/1.3 Georgia,serif;color:var(--teal)}
+.metrics div:last-child b{color:var(--warm)}
+.metrics small{color:var(--muted)}
+#result,#reading{margin-bottom:0}
+@media(max-width:510px){body{font-size:16px}.box{padding:12px}.tools{gap:5px}.tools button{font-size:14px;padding:6px 9px}.mat{gap:3px;grid-template-columns:15px repeat(4,1fr)}.mat button{min-height:36px;font-size:16px}.maps{gap:11px}.status,.fine,p.fine{font-size:13px}.mat span{font-size:12px}.maps h3{font-size:15px}.callout{padding:12px}.row{gap:6px}section{margin-top:22px;padding-top:19px}.metrics{gap:10px}}
+@media(max-width:370px){.maps{grid-template-columns:1fr}.mat button{min-height:42px}.tabs{gap:12px}.tools button{padding:6px}}
+</style></head>
+<body><main>
+<header><b>穿越与霍奇类</b><span>Minrui Xu　/　研究笔记</span></header>
+<h1>沿用，还是重选？</h1>
+<p>给出全部选项，再让你看完每个预算下的最佳答案。还缺什么信息？</p>
+<nav class="tabs"><a href="#loop">01　绕一圈</a><a href="#start">02　换一个起点</a></nav>
+<section id="loop">
+<div class="kicker">01　回到同一处</div><h2>输入回来了，答案呢？</h2>
+<p>用两个坐标表示输入 <i>w</i>，另两个表示回答 <i>z</i>。输入沿单位圆逆时针走。两份问题每时每刻都有 <span id="twon">6</span> 个等距的正确点，试着追踪其中一枚。</p>
+<div class="box">
+<div class="row"><label>参数 <i>n</i> <select id="n" aria-label="选择 n"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>8</option></select></label><output id="angleOut" for="angle">走完 1 圈</output></div>
+<div class="drawing"><svg id="diagram" aria-label="同一输入与两种费用下的正确点" viewBox="0 0 530 226" role="img"></svg></div>
+<div class="status"><span class="legend"><i class="dot red"></i>追踪的一枚</span><span class="legend"><i class="dot"></i>同一轨道</span><span class="legend"><i class="dot gray"></i>其余可行点</span></div>
+<div class="explain"><label for="angle">拖动输入走过的圈数</label><input id="angle" type="range" min="0" max="300" step="1" value="100"><div class="scale"><span>起点</span><span id="mid"></span><span id="scaleEnd">三圈</span></div></div>
+<div class="tools"><button id="reset">回到起点</button><button id="one">走一整圈</button><button id="next" class="primary">再走一圈</button></div>
+<div class="callout" aria-live="polite"><p id="reading"></p></div>
+<div class="metrics"><div><small>甲，最低点数</small><b>1</b></div><small>同一输入</small><div><small>乙，最低点数</small><b id="orbit">3</b></div></div>
+</div>
+<p>一条行程可以一直跟着橙点。若要求回到同一输入时交出同一组答案，橙点绕行后能到达的所有位置都必须一起保留。图中的空心点也都是合法答案。</p>
+<details><summary>四个实坐标的方程与证据</summary>
+<div class="form">甲　|z<sup>2n</sup> − |w|<sup>2</sup>|<sup>2</sup>　　乙　|z<sup>2n</sup> − w<sup>2</sup>|<sup>2</sup></div>
+<p>图上显示的是零代价的根。在单位圆上，输入角度增加一圈，乙的根跟着转 1/n 圈。即便允许多个点在相遇时合并成一个，这条圆上零代价位置仍彼此分开。整个平面上取 z<sup>n</sup> = w 的全部根给出上界，零输入处全部合并。</p>
+<p>若给定任意固定有限误差，改取足够大的输入圆，仍要同样多的点。这个全平面结论已在 RootPassage.four_coordinates 核验。图上单位圆本身只演示零误差。</p></details></section>
+<section id="start"><div class="kicker">02　两种延续方式</div>
+<h2>看见同一条对角线，还差多少？</h2>
+<p>现在换一对系统。两者每一档重新选择的最低点数都是 <strong>8、4、2、1</strong>。把起点固定在第 1 档，连续放宽到第 3 档，结果会怎样？</p>
+<p class="fine">行表示起始档，列表示结束档。深边框为重新选择的情形。点任一格，两张表会同步突出显示。</p>
+<div class="maps"><div><h3>甲 · 能逐档取优</h3><div id="a" class="mat" role="group" aria-label="甲表"></div></div><div><h3>乙 · 保留更早的约束</h3><div id="b" class="mat" role="group" aria-label="乙表"></div></div></div>
+<div class="row" id="pair"><b id="rangeRead"></b><button id="example">第一档 → 第三档</button></div>
+<div class="metrics"><div><small>甲，需要</small><b id="answerA"></b></div><span>与</span><div><small>乙，需要</small><b id="answerB"></b></div></div>
+<div class="callout" aria-live="polite"><p id="result"></p></div>
+<p>这里只在终点计数。之前的每一档都必须给出合法答案，没有要求先前也达到最少。下界允许所有能分裂、合并和重新组织的连续有限集合。</p>
+<details><summary>什么使上下两格不同？</summary><p>在一片始终不能合并的区域里，绕一圈会让若干答案相互交换。开始时已经需要整组。后来即使某处可以重新选一条路，其他地点的旧答案也未必能立刻合并。判定时要同时看开始那一档的绕圈关系与结束时还不能合并的位置。</p>
+<p>第二个实验展示第 117 至 119 份手写构造允许的一对表。它与上面的单位圆示例分开。有限偏序上恢复整张表的步骤已用 Lean 核验。将一般表实现为多项式费用的证明尚待独立同行复核。</p></details>
+</section><footer>数学工作记录 · OpenAI Codex 辅助 <a href="#loop">返回实验 ↑</a></footer>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id);
+const f=x=>(Math.abs(x)<1e-6?0:x).toFixed(3);
+const xy=(x,y,r,t)=>[x+r*Math.cos(2*Math.PI*t),y-r*Math.sin(2*Math.PI*t)];
+const circ=(p,r,c,stroke="none",width=1.5)=>'<circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="'+r+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="'+width+'"/>';
+const line=(p,q,c,width=1.4)=>'<path d="M'+p.map(f).join(' ')+' L'+q.map(f).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+width+'"/>';
+const title=(x,y,t,size=19)=>'<text text-anchor="middle" font-size="'+size+'" x="'+x+'" y="'+y+'">'+t+'</text>';
+function ring(x,y,r,t,caption,n,move){
+ let html=title(x,23,caption,20)+circ([x,y],r,"none","#9eaeaa",1.3);
+ html+=line([x-r-7,y],[x+r+7,y],"#d9dfdc",1)+line([x,y-r-7],[x,y+r+7],"#d9dfdc",1);
+ const phase=move?t/n:0;
+ if(move&&t>0){
+   let trail=[];
+   for(let i=0;i<=80;i++)trail.push(xy(x,y,r-10,i*phase/80).map(f).join(","));
+   html+='<polyline points="'+trail.join(" ")+'" stroke="#e6a27c" fill="none" stroke-width="3.4"/>';
+ }
+ html+=line([x,y],xy(x,y,r,phase),"#aa4522",2.3);
+ for(let j=1;j<2*n;j++){
+    let orbit=move&&!(j%2);
+    html+=circ(xy(x,y,r,phase+j/(2*n)),6,orbit?"#087568":"#fffdf8",orbit?"#087568":"#829795",2);
+ }
+ html+=circ(xy(x,y,r,phase),8,"#b53f17","#fffdf8",1.3);
+ return html+title(x,216,move?("跟着转 "+(+((phase*360).toFixed(1)))+"°"):"始终在起点",18);
+}
+function draw(){
+ let n=+$("n").value,raw=+$("angle").value,turns=raw/100;
+ $("twon").textContent=2*n;$("orbit").textContent=n;
+ $("angle").max=100*n;
+ $("scaleEnd").textContent=n+" 圈";$("mid").textContent=(n/2)+" 圈";
+ $("angleOut").textContent="已走 "+turns+" 圈";
+ $("angle").setAttribute("aria-valuetext","已走 "+turns+" 圈");
+ const j=raw%100===0,back=raw>0&&raw%(100*n)===0;
+ let d=title(73,23,"输入 w",20)+circ([73,112],52,"none","#9eaeaa",1.5)+line([73,112],xy(73,112,52,turns),"#00665c",2.2)+circ([125,112],8,"none","#8ba59d")+circ(xy(73,112,52,turns),6.5,"#00665c");
+ d+=title(73,216,j?"同一输入":"转动中",18)+ring(241,112,65,turns,"甲的回答",n,false)+ring(432,112,65,turns,"乙的回答",n,true);
+ $("diagram").innerHTML=d;
+ $("next").disabled=turns>=n;
+ let out=raw===0?"此刻甲和乙的正确点完全重合。走一整圈，比较两个橙点。":back?"终于一起回来了。乙走过 "+n+" 个不同位置，转完 "+n+" 圈才回到最初的那一个。":j?"输入回到原处，两边所有正确点再次重合。乙的橙点却从起点向前换了 "+(2*turns)+" 格。":"甲的橙点不动。乙的橙点随输入连续移动，其他合法位置也一起转动。";
+ $("reading").textContent=out;
+}
+$("angle").oninput=draw;
+$("n").onchange=()=>{$("angle").max=100*Number($("n").value);$("angle").value=100;draw()};
+$("one").onclick=()=>{$("angle").value=100;draw()};
+$("reset").onclick=()=>{$("angle").value=0;draw()};
+$("next").onclick=()=>{$("angle").value=Math.min(Math.floor(+$("angle").value/100+1)*100,+$("angle").max);draw()};
+const tables={a:[[8,4,2,1],[0,4,2,1],[0,0,2,1],[0,0,0,1]],b:[[8,8,6,1],[0,4,3,1],[0,0,2,1],[0,0,0,1]]};
+function pick(i,j){
+ const x=tables.a[i][j],y=tables.b[i][j];
+ $("rangeRead").textContent="从第 "+(i+1)+" 档到第 "+(j+1)+" 档";
+ $("answerA").textContent=x;$("answerB").textContent=y;
+ for(const b of document.querySelectorAll(".mat button")){
+   const yes=b.dataset.ij===i+"-"+j;b.classList.toggle("on",yes);b.setAttribute("aria-pressed",String(yes));
+ }
+ $("result").textContent=i===j?"在这一档重新作答，两者都只需 "+x+" 个点。对角线没有告诉你，从更早的预算开始会怎样。":x===y?"这一段的旧要求都来得及消失，两个系统在终点都能取到重新作答的最低数。":"如果在终点重新选择，两边都只需 "+x+" 个点。若要求从起点连续延续过来，乙仍须多保留 "+(y-x)+" 个点。";
+}
+for(const [id,mat] of Object.entries(tables)){
+ const m=$(id);m.innerHTML="<span>↘</span>"+[1,2,3,4].map(x=>"<span>"+x+"</span>").join("");
+ mat.forEach((row,i)=>{
+  let idx=document.createElement("span");idx.textContent=i+1;m.append(idx);
+  row.forEach((n,j)=>{
+    let d=document.createElement(n?"button":"span");
+    if(n){
+      d.textContent=n;d.dataset.ij=i+"-"+j;d.className=i===j?"diag":"";
+      d.setAttribute("aria-label",(id==="a"?"甲":"乙")+" 从第 "+(i+1)+" 档到第 "+(j+1)+" 档要 "+n+" 个点");d.onclick=()=>pick(i,j)
+    }
+    m.append(d)
+  })
+ })
+}
+$("example").onclick=()=>pick(0,2);draw();pick(0,2);
+</script></body></html>
