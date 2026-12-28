@@ -1,4 +1,4 @@
-"""Check the local coordinate recovery and the weak fibers on Lean 4.37.1."""
+"""Check the weak fibers and the regular fold coordinates on Lean 4.37.1."""
 from __future__ import annotations
 import argparse
 from graphlib import TopologicalSorter
@@ -54,7 +54,7 @@ def inputs():
         if m in plan["roots"] or m in seen:
             seen.add(m)
             seen.update(graph[m])
-    require(seen == set(graph) and len(seen) == 527, "coverage")
+    require(seen == set(graph) and len(seen) == 671, "coverage")
     extra = {ch.file_for(n) for n, x in plan["modules"].items() if x[0] == "source"}
     require({p.relative_to(HOMES["source"]) for p in HOMES["source"].rglob("*.lean")} == extra,
             "source folder")
