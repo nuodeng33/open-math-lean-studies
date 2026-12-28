@@ -18,6 +18,10 @@ import ParitySupport
 import RootPassage
 import BudgetTable
 import ConeTest
+import DoublePlane
+import PlaneLoop
+import PlaneUpper
+import PlaneAnswer
 
 #print axioms SignedLoop.detect_not_hidden
 #print axioms SignedLoop.balanced_exact
@@ -272,3 +276,27 @@ import ConeTest
 #print axioms ConeTest.serves_iff
 #print axioms ConeTest.sweep_bound
 #print axioms ConeTest.five_contractible
+#print axioms DoublePlane.at_pole
+#print axioms DoublePlane.cont_X
+#print axioms DoublePlane.cont_Y
+#print axioms DoublePlane.cont_P
+#print axioms DoublePlane.rotates_P
+#print axioms DoublePlane.price_range
+#print axioms DoublePlane.price_zero
+#print axioms DoublePlane.price_one
+#print axioms DoublePlane.lower
+#print axioms DoublePlane.bound
+#print axioms DoublePlane.shorten_norm
+#print axioms DoublePlane.shorten_price
+#print axioms DoublePlane.target_cont
+#print axioms DoublePlane.target_rotate
+#print axioms DoublePlane.full_choice
+#print axioms DoublePlane.pick_pow
+#print axioms DoublePlane.pick_cont
+#print axioms DoublePlane.pick_rotate
+#print axioms DoublePlane.one_choice
+#print axioms DoublePlane.exact_cost
+#print axioms DoublePlane.carry
+#print axioms DoublePlane.reset
+#print axioms DoublePlane.at_saddle
+#print axioms DoublePlane.at_merge

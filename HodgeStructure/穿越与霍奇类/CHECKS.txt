@@ -207,6 +207,13 @@ sha256 aa2bceaaa2fcb5cf512b97e5fdacc2cfdcd7ec7a839c8caca443bd4bd4e64eb5
 Slot and rank counts checked 567416
 PASS
 Exit 0
+$ python -B verify_odd.py
+sha256 bc38caacbe67fad1083fdbecd2835daa67fad2afd3f164a971de494f5ee60df9
+Four-set estimate 2394 1021690/429 net 5336/429
+Four-slot tests: 8 balanced choices, none meets all strict inequalities
+Walsh counts 65536 262144 sixfold 16384
+Coefficients -1, -20, positive weight 196629. D odd => 311, d >= 318464
+Exit 0
 $ python -B verify_pencil.py
 sha256 7c384f1737d1bdc85261b03e7b2a74088d7857d256e83ee797565f6764645c27
 torus minors [6, 30, 50, 25] t=1 critical point -81/2000 -243/20000 scale 282429536481/6400000000000000000000

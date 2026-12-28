@@ -1,4 +1,4 @@
-Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
 mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
 SignedLoop f6bdcbf1e1c0b8fbc3e7ba0afd1762f0be3ddb3248b9010963c198f9a354e15e
 $ lean -j1 --trust=0 -DwarningAsError=true -o SignedLoop.olean SignedLoop.lean
@@ -40,7 +40,15 @@ BudgetTable d4e3b8bd02f415c31658cdc50a91cb54ccb919c48737e190a691507cde010e7a
 $ lean -j1 --trust=0 -DwarningAsError=true -o BudgetTable.olean BudgetTable.lean
 ConeTest f93f31a2a39a0d2a610339974ea807adbf11634965388380160b7feb5379eddb
 $ lean -j1 --trust=0 -DwarningAsError=true -o ConeTest.olean ConeTest.lean
-Audit e2a36b83e66639efe4ebdf50a64363b19cf2d634a30140ce83aa76ba1ebc2950
+DoublePlane bd826dd8555887909c623f8f77c4fd03d6fda664fb39f84d1adcedd054bd1b36
+$ lean -j1 --trust=0 -DwarningAsError=true -o DoublePlane.olean DoublePlane.lean
+PlaneLoop d57f665717dc67c2d3b823e55330e093a066918286c5752a73bcb1f62d242158
+$ lean -j1 --trust=0 -DwarningAsError=true -o PlaneLoop.olean PlaneLoop.lean
+PlaneUpper a9d3802d9ad325f428ee07097d37662e421b94562dc40dcd333469d6457a7d43
+$ lean -j1 --trust=0 -DwarningAsError=true -o PlaneUpper.olean PlaneUpper.lean
+PlaneAnswer 4dbec60bc79477124314516cfde8bf78cddbd8212512b9ee6b2d682d558a192b
+$ lean -j1 --trust=0 -DwarningAsError=true -o PlaneAnswer.olean PlaneAnswer.lean
+Audit 07e46e24482d733b9d2fa4d3dfa4cf9a2eb7d9bef5b84beb6dd676c407d1b7a3
 $ lean -j1 --trust=0 -DwarningAsError=true -o Audit.olean Audit.lean
 'SignedLoop.detect_not_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SignedLoop.balanced_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -295,7 +303,31 @@ $ lean -j1 --trust=0 -DwarningAsError=true -o Audit.olean Audit.lean
 'ConeTest.serves_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConeTest.sweep_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConeTest.five_contractible' depends on axioms: [propext, Classical.choice, Quot.sound]
-Axiom audit PASS: 253 declarations
+'DoublePlane.at_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.cont_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.cont_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.cont_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.rotates_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.price_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.price_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.price_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.shorten_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.shorten_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.target_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.target_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.full_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.pick_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.pick_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.pick_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.one_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.exact_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.at_saddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoublePlane.at_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 277 declarations
 $ leanchecker --verbose SignedLoop
 replaying SignedLoop
 $ leanchecker --verbose WindingCost
@@ -336,6 +368,14 @@ $ leanchecker --verbose BudgetTable
 replaying BudgetTable
 $ leanchecker --verbose ConeTest
 replaying ConeTest
+$ leanchecker --verbose DoublePlane
+replaying DoublePlane
+$ leanchecker --verbose PlaneLoop
+replaying PlaneLoop
+$ leanchecker --verbose PlaneUpper
+replaying PlaneUpper
+$ leanchecker --verbose PlaneAnswer
+replaying PlaneAnswer
 $ leanchecker --verbose --fresh Audit
 replaying Audit with --fresh
 Kernel replay PASS
