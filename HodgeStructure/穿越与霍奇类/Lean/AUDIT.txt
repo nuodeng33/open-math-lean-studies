@@ -38,7 +38,9 @@ RootPassage b5e4f9f45c79d8fd7638c8b40a95dea35ca2ad16c1229e743cd90751cda129d5
 $ lean -j1 --trust=0 -DwarningAsError=true -o RootPassage.olean RootPassage.lean
 BudgetTable d4e3b8bd02f415c31658cdc50a91cb54ccb919c48737e190a691507cde010e7a
 $ lean -j1 --trust=0 -DwarningAsError=true -o BudgetTable.olean BudgetTable.lean
-Audit 17677c433845b504ef64ae9fec1689f45151866a5b6f3d19946f3f11e0188688
+ConeTest f93f31a2a39a0d2a610339974ea807adbf11634965388380160b7feb5379eddb
+$ lean -j1 --trust=0 -DwarningAsError=true -o ConeTest.olean ConeTest.lean
+Audit e2a36b83e66639efe4ebdf50a64363b19cf2d634a30140ce83aa76ba1ebc2950
 $ lean -j1 --trust=0 -DwarningAsError=true -o Audit.olean Audit.lean
 'SignedLoop.detect_not_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SignedLoop.balanced_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -281,7 +283,19 @@ $ lean -j1 --trust=0 -DwarningAsError=true -o Audit.olean Audit.lean
 'BudgetTable.corner_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BudgetTable.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BudgetTable.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
-Axiom audit PASS: 241 declarations
+'ConeTest.turn_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeTest.flat_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeTest.scale_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeTest.keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeTest.shrink_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeTest.contractible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeTest.same_total_different_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeTest.stable_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeTest.radial_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeTest.serves_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeTest.sweep_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeTest.five_contractible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 253 declarations
 $ leanchecker --verbose SignedLoop
 replaying SignedLoop
 $ leanchecker --verbose WindingCost
@@ -320,6 +334,8 @@ $ leanchecker --verbose RootPassage
 replaying RootPassage
 $ leanchecker --verbose BudgetTable
 replaying BudgetTable
+$ leanchecker --verbose ConeTest
+replaying ConeTest
 $ leanchecker --verbose --fresh Audit
 replaying Audit with --fresh
 Kernel replay PASS

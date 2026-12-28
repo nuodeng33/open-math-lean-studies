@@ -17,6 +17,7 @@ import Relaxed
 import ParitySupport
 import RootPassage
 import BudgetTable
+import ConeTest
 
 #print axioms SignedLoop.detect_not_hidden
 #print axioms SignedLoop.balanced_exact
@@ -259,3 +260,15 @@ import BudgetTable
 #print axioms BudgetTable.corner_mem
 #print axioms BudgetTable.realize
 #print axioms BudgetTable.minimum
+#print axioms ConeTest.turn_rule
+#print axioms ConeTest.flat_rule
+#print axioms ConeTest.scale_cost
+#print axioms ConeTest.keeps
+#print axioms ConeTest.shrink_continuous
+#print axioms ConeTest.contractible
+#print axioms ConeTest.same_total_different_choices
+#print axioms ConeTest.stable_transport
+#print axioms ConeTest.radial_price
+#print axioms ConeTest.serves_iff
+#print axioms ConeTest.sweep_bound
+#print axioms ConeTest.five_contractible
