@@ -6,6 +6,7 @@ This directory contains incremental proof checkpoints for the [first edition](ht
 
 | Chapter | Scope |
 | --- | --- |
+| [1, 2, 7, 8 and 9 · Statement guide](SourceGuide/README.md) | The [table](SourceGuide/Claims.tsv) links sections to 222 declared results in 144 source files and verifies the hashes of the earlier Chapter 1 proof inventories. |
 | [1, 2, 7, 8 and 9 · Independent Linux builds](EditionReplayReceipts/README.md) | The five original graphs have 1,112 distinct modules. Every repeated source has identical compiled products across the independent runs. |
 | [1 · Normalization and elimination](EditionOne/Chapter01/sources.json) | Three final modules on products, echelon degrees and finite rational families |
 | [1 · Secants and elimination over the reals](FirstChapter/README.md) | The [inverse lemma](FirstChapter/FirstChapterResults.lean#L22) allows a different matrix for every pair of points. For a [finite cover](FirstChapter/FirstChapterResults.lean#L89), one nonzero real polynomial vanishes on the whole closure. |
