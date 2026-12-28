@@ -1,5 +1,0 @@
-# Chapter 5 independent checks
-
-The input graph contains the [original real boundary theorem](../Chapter05/Rolling/src/SecondTermExactConsumer.lean), the sequential preparation with denominator 64 and the [printed window version](../RealInputs/Hundred/HundredSameTrace.lean) with denominator 100. In the latter, the continuation condition is imposed on the actual prefixes. The [merge calculation](../RealInputs/Hundred/HundredMerge.lean) verifies the threshold for the smaller input pool.
-
-The [Linux job](../../.github/workflows/rolling-kernel.yml) restores the [strict build](../RealInputs/parents.py) at `5dc71fdd8107fd9fcace6c6d165c8c123765adf4`. The digests of all 691 modules include the source, flags, import results and compiler products. The four parts inspect declarations, check 18 named statements and replay disjoint groups of modules through `leanchecker -v`. The earlier candidate model is inspected separately because it defines a different function with the same name. Run `python -B rolling.py` to check the source inventory and batch coverage.
