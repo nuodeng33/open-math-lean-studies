@@ -1,0 +1,147 @@
+Reproduction of finite checks only
+Python 3.12.14
+
+$ python -B verify_book.py
+sha256 630a8c3a1d83f580ec5429912a31f40442cb03afe5f274265a8c63beb870eafd
+four coefficient columns: [98, 333, 625, 796, 668, 365, 116, 18] [1797, 6132, 11101, 12549, 8700, 3467, 677, 46] [2693, 9260, 16837, 19133, 13324, 5323, 1037, 70] [41164, 134716, 216943, 203922, 107744, 27650, 2378]
+det = 96475714950301014586912150176 mod 101 = 71
+ranks of partial observations: [8, 16, 24, 31]
+base rank, each pure block, mixed h,w rank: 8 8 8 2
+det of one pure 8 by 8 block: 66404
+mixed (h,w) first nonzero minor: (0, 1, -420)
+degree of freedom not read by any ordinary total-order test: 7
+PASS: actual 31-coordinate polynomial, specialized four-column calculation.
+Exit 0
+
+$ python -B verify_bridge.py
+sha256 cc96c8f3998f64d0c1f5920fd71fa1af713dd45fdaabd0812c1cd20a46f8bc6e
+d = 3 rank of simultaneous restriction = 14
+d = 7 rank of simultaneous restriction = 30
+Septic partial derivatives, degree 21, rank mod 11 = 2024
+Reverse monomial order check, rank mod 13 = 2024
+k = 2, exact 6 by 6 determinant = -503986704515750846493202455724032/42436756288630437726217805021917028125
+Fixed readout, number of nonzero 4 by 4 minors = 15
+k = 1,...,6: all matrices at h=log(2)/2 are nonsingular
+With biases, columns: 12 det mod 101: 45
+With biases, columns: 10 det mod 101: 54
+PASS: finite checks only
+Exit 0
+
+$ python -B verify_directions.py
+sha256 f052ebe40cb5a4685ed7c4fb225c575c22ee3926a6abc19c87e472d904b96ef3
+Length 16: associative basis table, 3 squares zero, product = -2*x*y^5
+r=1, k=1, size=2, top coefficient=1
+r=2, k=3, size=40, top coefficient=1/2
+r=3, k=5, size=1944, top coefficient=1/4
+r=4, k=7, size=140608, top coefficient=1/8
+r=5, k=9, size=13363360, top coefficient=1/16
+r=20, k=39, size=14620212574902983570754261648810445121781760, top coefficient=1/524288
+PASS: exact box checks for r=1..20, no general lower bounds inferred
+Exit 0
+
+$ python -B verify_five.py
+sha256 0f88c8159a2d7126d3b60ee75de284fa31e740f7ea7853834694a8fd9bed85d2
+c=(342171, -34500, 50692, -141588, 58725): 32 distinct sums, sign changes=[240, 248, 184, 40, 8], nu=5, real V4=4
+c=(2, 4, 8, 16, -15): 32 distinct sums, sign changes=[240, 288, 144, 48, 0], nu=4, real V4=0
+c=(1, 2, 4, 8, 16): 32 distinct sums, sign changes=[240, 480, 0, 0, 0], nu=2, real V4=0
+15: line verified, restricted cubic = -479039400 0 0 -88711/72
+20: repeated augmented weight, real signature (3,1), common axis verified
+24: F_53^12, 24 simple points, 10626 nonzero minors, squared product = 29
+PASS: all three certificates, no floating-point calculations.
+Exit 0
+
+$ python -B verify_geometry.py
+sha256 5b34d2f13747cab76abf07d52179d200b462534b97590d224be41d335cba2325
+Sextic: complete-intersection factors, first variation and Maclean obstruction verified as identities in k,l.
+Quintic: both pole-reduction identities and the mixed cubic coefficient verified symbolically.
+Cubic graph: weights [1, 2] k = 3 restriction and diagonal period monomials verified.
+Cubic graph: weights [27, 12, 1] k = 6 restriction and diagonal period monomials verified.
+Cubic graph: weights [27, -12, 1] k = 6 restriction and diagonal period monomials verified.
+Cubic graph: weights [1, 2, 4, 8] k = 12 restriction and diagonal period monomials verified.
+Cubic graph: weights [1, 2, 4, 8, 16] k = 20 restriction and diagonal period monomials verified.
+Chain pencil: d=3 through 100, all restrictions verified.
+PASS: algebraic checks only.
+Exit 0
+
+$ python -B verify_local.py
+sha256 cadd90fc9bb2087d100b5393ddd8e4c68d1846e1cf83ed5deedf0ed591c5f142
+Sect. 3.3 mixed term: squares zero, product nonzero, seven readings rank 7, full rank 28.
+Identical squared losses and unequal ideals checked exactly for 4 (n,p) pairs.
+Smaller embedding dimension counterexample (n=3,p=2) verified.
+One cubic family in P^9, both moving plane restrictions and all correction terms: PASS.
+Weight tuple [27, 12, 1] nonzero Vandermonde class of degree 3 ring length 6 after adding minors 5
+Weight tuple [27, -12, 1] nonzero Vandermonde class of degree 3 ring length 6 after adding minors 5
+Weight tuple [Fraction(729, 416), Fraction(-27, 32), Fraction(3, 32), Fraction(-1, 416)] nonzero Vandermonde class of degree 6 ring length 24 after adding minors 23
+Line chart: n,T,b 1 1 1 degree 7 all lift ranks at the tight cutoff verified.
+Line chart: n,T,b 1 6 1 degree 12 all lift ranks at the tight cutoff verified.
+Line chart: n,T,b 2 2 2 degree 9 all lift ranks at the tight cutoff verified.
+Line chart: n,T,b 2 3 2 degree 10 all lift ranks at the tight cutoff verified.
+Line chart: n,T,b 3 3 3 degree 11 all lift ranks at the tight cutoff verified.
+PASS: exact finite identities and ranks only.
+Exit 0
+
+$ python -B verify_loss.py
+sha256 7478631baff64fe7c2a7afdf648cafb540ae62150da155e6f68f1bf406117c8d
+m=4  alternating orders=4  real directions=2  complex directions=6
+N=9  m=10  D=4  subset sums=1024  top block=126  min symmetric eigenvalue=315/32768
+  operator perturbation < 2^(-18)  length O/W=209  length O/S >= 335  difference >= 126
+N=11  m=12  D=5  subset sums=4096  top block=462  min symmetric eigenvalue=693/262144
+  operator perturbation < 2^(-22)  length O/W=351  length O/S >= 1143  difference >= 792
+All finite checks passed.
+Exit 0
+
+$ python -B verify_network.py
+sha256 21c355ddfcee60222a4cf12f05e5f88cdc8521acc301ea65beb02c77a058a013
+Exact: tanh derivatives 1 through 32 checked by two recurrences.
+ m 2 real deepest rays 1 complex 1 volume exponent 3/4 log power 0
+ m 3 real deepest rays 2 complex 2 volume exponent 1 log power 1
+ m 4 real deepest rays 2 complex 6 volume exponent 7/6 log power 0
+ m 5 real deepest rays 4 complex 24 volume exponent 4/3 log power 0
+ m 6 real deepest rays 4 complex 120 volume exponent 3/2 log power 1
+ m 7 real deepest rays 8 complex 720 volume exponent 13/8 log power 0
+ m 8 real deepest rays 8 complex 5040 volume exponent 7/4 log power 0
+ m 10 real deepest rays 16 complex 362880 volume exponent 2 log power 1
+ m 12 real deepest rays 32 complex 39916800 volume exponent 11/5 log power 0
+ m 14 real deepest rays 64 complex 6227020800 volume exponent 12/5 log power 0
+Exact: direct permutations through m=7 for signed interpolation; sign variants through m=5.
+ Hilbert layers 2 [1, 1]
+ Hilbert layers 3 [1, 2, 2, 1]
+ Hilbert layers 4 [1, 3, 5, 6, 5, 3, 1]
+moments [27, 12, 1] [0, 1, -12] [0, 156, -1716] volume (Fraction(1, 1), 0)
+ Decimal loss ratio, t=10^-9 versus 10^-10: 9999.9991811257
+moments [27, -12, 1] [1, 3, 9] [0, 0, 432] volume (Fraction(1, 1), 1)
+ Decimal loss ratio, t=10^-9 versus 10^-10: 999999.8733582527
+moments [27, -12, 1] [11, 21, -45] [0, 0, -166320] volume (Fraction(1, 1), 1)
+ Decimal loss ratio, t=10^-9 versus 10^-10: 1000000.1266417338
+PASS: finite checks and decimal illustrations.
+Exit 0
+
+$ python -B verify_radial.py
+sha256 64f45384a8edfffdc26189270d23e9ce875d3f1152871f6eeea7dbfe665c601c
+r=2: 1596 labelled downsets through size 18, minima {1: 1, 2: 3, 3: 6, 4: 10, 5: 15}
+r=3: 5946 labelled downsets through size 13, minima {1: 1, 2: 3, 3: 4, 4: 7, 5: 9, 6: 10}
+r=4: 5817 labelled downsets through size 10, minima {1: 1, 2: 3, 3: 4, 4: 5, 5: 8, 6: 10}
+n=3 r=2: full moment matrix rank 9, block interpolation verified
+n=4 r=3: full moment matrix rank 10, block interpolation verified
+n=5 r=2: full moment matrix rank 25, block interpolation verified
+n=5 r=3: full moment matrix rank 13, block interpolation verified
+n=6 r=3: full moment matrix rank 14, block interpolation verified
+n=7 r=3: full moment matrix rank 21, block interpolation verified
+n=8 r=4: full moment matrix rank 18, block interpolation verified
+n=10 r=3: full moment matrix rank 30, block interpolation verified
+n=5 r=5: full moment matrix rank 7, block interpolation verified
+n = 3 , r = 2,3,4,5,6,n: [9, 5, 5, 5, 5, 5]
+n = 4 , r = 2,3,4,5,6,n: [16, 10, 6, 6, 6, 6]
+n = 5 , r = 2,3,4,5,6,n: [25, 13, 11, 7, 7, 7]
+n = 6 , r = 2,3,4,5,6,n: [36, 14, 14, 12, 8, 8]
+n = 7 , r = 2,3,4,5,6,n: [49, 21, 15, 15, 13, 9]
+n = 8 , r = 2,3,4,5,6,n: [64, 26, 18, 16, 16, 10]
+n = 10 , r = 2,3,4,5,6,n: [100, 30, 20, 20, 20, 12]
+n = 12 , r = 2,3,4,5,6,n: [144, 46, 32, 24, 22, 14]
+n = 20 , r = 2,3,4,5,6,n: [400, 90, 50, 48, 34, 22]
+n = 64 , r = 2,3,4,5,6,n: [4096, 502, 256, 174, 152, 66]
+n = 100 , r = 2,3,4,5,6,n: [10000, 990, 460, 314, 246, 102]
+PASS: two calculations, finite lower-set enumeration, and exact rational ranks
+Exit 0
+
+PASS: 9 scripts. Finite checks only.

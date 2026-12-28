@@ -1,0 +1,159 @@
+Reproduction of finite checks only
+Python 3.12.14
+Node.js v22.23.4
+
+$ python -B marks.py
+sha256 a7f65e1e35c8d4a497608f6c55d85f02d432a896c209555e859439e37d3a67e3
+Seven simple real roots, exact 45x45 Jacobian, pivot and five solve columns verified.
+rank 2 : 29 signed patterns; histogram by zero entries [(0, 14), (1, 14), (7, 1)]
+rank 3 : 171 signed patterns; histogram by zero entries [(0, 44), (1, 84), (2, 42), (7, 1)]
+rank 4 : 589 signed patterns; histogram by zero entries [(0, 84), (1, 224), (2, 210), (3, 70), (7, 1)]
+rank 5 : 1291 signed patterns; histogram by zero entries [(0, 114), (1, 364), (2, 462), (3, 280), (4, 70), (7, 1)]
+35 oriented walls: 982 regions, 1820 edges, 840 vertices
+  forced repeats 0x4167c67 [17, 18, 18, 37, 40, 156] {'247': 3}
+  selection 0x1411fc67 [18, 18, 24, 35, 40, 252756] {}
+  forced repeats 0x3df63c79 [18, 19, 19, 39, 42, 12] {'136': 3, '137': 3}
+  selection 0x9453bc67 [18, 20, 22, 39, 46, 2736] {'234': 3, '247': 3}
+  forced repeats 0xfdf61399 [17, 19, 21, 41, 43, 228] {'146': 3, '147': 3, '367': 3}
+  selection 0x1b649b3c6 [17, 19, 20, 39, 46, 2592] {'367': 5}
+491 opposite pairs, shortest event counts allowing high multiplicity: [(16, 88), (17, 214), (18, 167), (19, 22)]
+  witness 16 ['4361c67', '4763c67', '14763c67', '94f63c67', '196f63c67', '1b6fe3c67', '1beff3c67', '1beffbc6f', '1beffbeef', '1befbbffe', '1bef9bfde', '1fef9bf9e', '1fed9b78c', '1fed9b39c', '3ffc9b39c', '3fbc9b398', '7fbc9e398']
+  witness 17 ['4167c67', '4367c67', '404364c67', '400364c63', '600064c63', '601064863', '601064061', '641064021', '641044001', '641004000', '641004300', '64100c380', '64101c390', '64109c398', '76b09c398', '7eb89c398', '7fb898398', '7fbe98398']
+  witness 18 ['7c67', '27c67', '167c67', '4367c67', '4763c67', '4f63c6f', 'cf63c7f', '1df63c7f', '3df63c7b', '3df63cf9', '3df61db9', '3df63d99', 'fdf63d99', '1fdf63799', '1fdf63398', '1fff61398', '1fffe0398', '3ffff0398', '7ffff8398']
+  witness 19 ['67c67', '27c67', '7c67', '40000fc67', '60001fc67', '60009ec67', '60209cc67', '60209c866', '60209c266', '74209c266', '7c209c246', '7c209c306', '7c209c384', '7e209c380', '7f309c380', '7fb09c390', '7fb89c398', '7fbc98398', '7ffe98398', '7fff98398']
+Among 491 opposite pairs, some specific wall forced to reverse extra times: 96
+free [(16, 88), (17, 214), (18, 167), (19, 22)]
+no repeated flip [(16, 72), (17, 172), (18, 176), (19, 60), (20, 11)]
+no repeated contact [(17, 22), (18, 122), (19, 174), (20, 106), (21, 53), (22, 11), (23, 2), (24, 1)]
+fewest sign changes at optimum [(35, 376), (37, 91), (39, 21), (41, 3)]
+fewest contacts at optimum [(35, 55), (36, 16), (37, 92), (38, 94), (39, 96), (40, 59), (41, 33), (42, 20), (43, 17), (44, 3), (45, 3), (46, 3)]
+Free optimum strictly below no repeated flip: 115
+Free optimum strictly below no repeated contact: 436
+Shortest chamber sequences grouped by 367 (minimum contacts, flips): Counter({(7, 5): 1296, (6, 5): 1296})
+Budget, contacts, flips, 367 contacts, 367 flips: [[17, 46, 39, 6, 5], [18, 42, 37, 1, 1], [19, 37, 35, 1, 1], [20, 35, 35, 1, 1]]
+PASS
+Regenerated chambers.json in scratch: contents match
+Exit 0
+
+$ node routes.js
+sha256 2dde108e639ce658d30eaf8c3cf2d66772cbe9f8a71297e3cbcc1d28096a0001
+PASS: 982 chambers, 4760 undirected moves, 491 profiles and path counts. { '16': 88, '17': 214, '18': 167, '19': 22 }
+Unavoidable repeats: flips 115 contacts 436 a fixed triple 96
+Allowed events 17 contacts / flips / 367 contacts / 367 flips [ 46, 39, 6, 5 ]
+Allowed events 18 contacts / flips / 367 contacts / 367 flips [ 42, 37, 1, 1 ]
+Allowed events 19 contacts / flips / 367 contacts / 367 flips [ 37, 35, 1, 1 ]
+Allowed events 20 contacts / flips / 367 contacts / 367 flips [ 35, 35, 1, 1 ]
+Exit 0
+
+$ node partitions.js
+sha256 7e1087994eaada4f587d8df5c3a6fb1a3fc9271281662a643175461b72d3c354
+n=5 j=3 k=1 vertices=0 components=0 fixedComponents=0 fixedPartitions=0
+n=5 j=3 k=2 vertices=15 components=15 fixedComponents=0 fixedPartitions=0
+n=5 j=3 k=3 vertices=35 components=1 fixedComponents=1 fixedPartitions=0
+thresholds 2 / 3 / 5 / 5
+  1,2,3 | 4,5
+  1,2 | 3 | 4,5
+  1,2 | 3,4,5
+  1,2 | 3,4 | 5
+  1,2,5 | 3,4
+n=10 j=4 k=3 vertices=9100 components=9100 fixedComponents=0 fixedPartitions=0
+n=10 j=4 k=4 vertices=30100 components=1 fixedComponents=1 fixedPartitions=0
+n=10 j=4 k=5 vertices=40306 components=1 fixedComponents=1 fixedPartitions=1
+thresholds 3 / 4 / 5 / 10
+  1,2,3,4 | 5,6,7,8 | 9,10
+  1,2,3,4 | 5,6,7 | 8 | 9,10
+  1,2,3,4 | 5,6,7 | 8,9,10
+  1,2,3 | 4 | 5,6,7 | 8,9,10
+  1,2,3 | 4,5,6,7 | 8,9,10
+  1,2,3 | 4,5,6,7 | 8,9 | 10
+  1,2,3,10 | 4,5,6,7 | 8,9
+PASS: 55 (n,j) profiles, 385 (n,j,k) graphs, 1540 threshold comparisons. Integral model only.
+Exit 0
+
+$ node surfaces.js
+sha256 2bd4d03a2d41a6f7d6871e81c4f193a2e23f10780c345bfda7ffc8dc09e8418c
+{
+  j: 2,
+  k: 5,
+  availableVectors: 227,
+  feasibleSupportSets: 10,
+  labels: 10,
+  refinementTests: 10
+}
+{
+  j: 3,
+  k: 3,
+  availableVectors: 50,
+  feasibleSupportSets: 60,
+  labels: 12,
+  refinementTests: 156
+}
+{
+  j: 4,
+  k: 2,
+  availableVectors: 18,
+  feasibleSupportSets: 38,
+  labels: 14,
+  refinementTests: 62
+}
+PASS: refinement preserves each finite label; no invariant label.
+Exit 0
+
+$ node maclane.js
+sha256 d2982e1d7e468b2aa5d98573d975ee479e8d6b4c280aea77dfc096e2ce5cb9ce
+t = r, where r^2-r+1=0. Eight nonbases verified, frame involution swaps roots.
+t = 1 - r, where r^2-r+1=0. Eight nonbases verified, frame involution swaps roots.
+contract A: 34 allowed patterns (two independent tests)
+contract a: 34 allowed patterns (two independent tests)
+contract B: 34 allowed patterns (two independent tests)
+contract b: 34 allowed patterns (two independent tests)
+contract C: 34 allowed patterns (two independent tests)
+contract c: 34 allowed patterns (two independent tests)
+contract D: 34 allowed patterns (two independent tests)
+contract d: 34 allowed patterns (two independent tests)
+compatible partial assignments including empty stage: 1 34 62 38 18 18 18 18 18
+PASS: 2 constant colourings + 8 deletion/contraction splits in both orders. No others.
+Exit 0
+
+$ node collision.js
+sha256 726c6cfc9eede5f56227277a315c175a70f311ea8f7f8d48273103023cbf3275
+48 bases, 38 exact signed circuit vectors, 28 pair witnesses.
+Ordered level partitions: 545835 normalized phase tests: 10491885
+18 / 19 components before the span check: 72 8 all lower-bound cases excluded: 224
+Witness circuits: ABbC bcD Abd BCd AcDd
+20 actual components, basis counts: 1 1 1 1 1 1 1 1 1 1 1 3 3 3 3 3 3 3 8 8
+PASS: finite lower-bound exclusions and upper-bound graph.
+Exit 0
+
+$ node collision-check.cjs
+sha256 e5fbf48ccf57683c208ad1d0b7e12b2b826d723adbadfff593e5ab4cc26b5588
+non-bases abC ABc aBD ACD bcD Abd BCd acd
+enum: 1.986s
+{
+  tiers: 545835,
+  all: 10491885,
+  checks: 1297053,
+  small: { '18': 72, '19': 8 },
+  smallTypes: { '18-11': 72, '19-25': 8 },
+  min: 18
+}
+component-count, allowed-size, forced-by-single-delete-size, rank, closure, forbidden { '18-11-2-2-2-0': 72, '19-25-7-5-38-13': 8 } DFS nodes 512
+witness [ 'bcD', 'Abd', 'BCd', 'ABbC', 'AcDd' ] 3 [
+  8, 8, 3, 3, 3, 3, 3,
+  3, 3, 1, 1, 1, 1, 1,
+  1, 1, 1, 1, 1, 1
+]
+18s: indispensable size, marginal size, components after deleting any two marginal, rank after keeping any two, forbidden count { '2-3-20-4-9': 216 }
+PASS: independent finite check for 20.
+Exit 0
+
+$ node loops.js
+sha256 a7091fd933f4feeb81cb7bd4fa4de24f80bc0f633faf9907d3f97c34b9e95ad6
+r 3 balanced partitions 462 minimal full cost 8 different stabilizers 15 maximal stabilizers 7
+menus from zero through 3 loops: [ 1, 3, 7, Infinity ]
+r 4 balanced partitions 92378 minimal full cost 16 different stabilizers 38 maximal stabilizers 15
+menus from zero through 4 loops: [ 1, 3, 7, 15, Infinity ]
+PASS: exhaustive support partitions, stabilizers and menus.
+Exit 0
+
+PASS: 8 scripts. Finite checks only.

@@ -1,0 +1,75 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+SignedLoop f6bdcbf1e1c0b8fbc3e7ba0afd1762f0be3ddb3248b9010963c198f9a354e15e
+$ lean -j1 --trust=0 -DwarningAsError=true -o SignedLoop.olean SignedLoop.lean
+WindingCost 46493d0648b2a5a6d2d7875a25fd1b98fe3267d17885eb61aa6645f9077b8e66
+$ lean -j1 --trust=0 -DwarningAsError=true -o WindingCost.olean WindingCost.lean
+SamplesGraph 43359a6f4a0040dc9001565550c042dabd2c09774de398fe729e6de571aa09f4
+$ lean -j1 --trust=0 -DwarningAsError=true -o SamplesGraph.olean SamplesGraph.lean
+PeriodTest 474abe4ec19db07f30fdbb3ebedf0ffd64bbc347dc01e36e26fc383790cd115a
+$ lean -j1 --trust=0 -DwarningAsError=true -o PeriodTest.olean PeriodTest.lean
+ProjectionCount d8dec13b1d24ae24983b3b344c54560c1731743a404fdeba04934385247cf80d
+$ lean -j1 --trust=0 -DwarningAsError=true -o ProjectionCount.olean ProjectionCount.lean
+Audit 28efb9fbca1b77767f947887808b8b4658649799430a01de0a0bf52fb7408e6f
+$ lean -j1 --trust=0 -DwarningAsError=true -o Audit.olean Audit.lean
+'SignedLoop.detect_not_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedLoop.balanced_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedLoop.full_detection_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedLoop.signed_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedLoop.one_loop_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedLoop.missing_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedLoop.line_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedLoop.reciprocal_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedLoop.no_common_reader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedLoop.visible_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedLoop.positive_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedLoop.detect_iff_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedLoop.support_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedLoop.one_sided_invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedLoop.cost_cons' depends on axioms: [propext]
+'SignedLoop.rec_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedLoop.full_cons' depends on axioms: [propext, Quot.sound]
+'SignedLoop.cost_ge_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedLoop.odd_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedLoop.even_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedLoop.odd_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedLoop.forty_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedLoop.list_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedLoop.detected_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedLoop.forty_one_detected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Samples.neuron' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Samples.neuron_opp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Samples.coord_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Samples.plus_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Samples.minus_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Samples.axis_iff' depends on axioms: [propext, Quot.sound]
+'Samples.real_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Samples.pair_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Samples.pair_iff' depends on axioms: [propext, Quot.sound]
+'Samples.graph_test' depends on axioms: [propext, Quot.sound]
+'SpecialForm.period_identity' depends on axioms: [propext]
+'SpecialForm.period_iff' depends on axioms: [propext]
+'SpecialForm.relative_square' depends on axioms: [propext]
+'SpecialForm.surface_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectionCount.extend_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectionCount.projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectionCount.triangle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectionCount.price_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectionCount.price_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectionCount.double_price_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectionCount.two_slot_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 46 declarations
+$ leanchecker --verbose SignedLoop
+replaying SignedLoop
+$ leanchecker --verbose WindingCost
+replaying WindingCost
+$ leanchecker --verbose SamplesGraph
+replaying SamplesGraph
+$ leanchecker --verbose PeriodTest
+replaying PeriodTest
+$ leanchecker --verbose ProjectionCount
+replaying ProjectionCount
+$ leanchecker --verbose --fresh Audit
+replaying Audit with --fresh
+Kernel replay PASS
+Clean build PASS

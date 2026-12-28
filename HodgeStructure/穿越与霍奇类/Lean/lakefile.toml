@@ -1,0 +1,29 @@
+name = "nodal_response"
+version = "0.1.0"
+defaultTargets = ["SignedLoop","WindingCost","SamplesGraph","PeriodTest","ProjectionCount","Audit"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+
+[[lean_lib]]
+name = "SignedLoop"
+
+[[lean_lib]]
+name = "WindingCost"
+
+[[lean_lib]]
+name = "SamplesGraph"
+
+[[lean_lib]]
+name = "PeriodTest"
+
+[[lean_lib]]
+name = "ProjectionCount"
+
+[[lean_lib]]
+name = "Audit"

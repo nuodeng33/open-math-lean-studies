@@ -1,0 +1,121 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+MixedTest ea0062cf4e89af45482d312708af040b30132cf9dc082de11f2f0b8c6a01bfa1
+$ lean -j1 --trust=0 -DwarningAsError=true -o MixedTest.olean MixedTest.lean
+OneLoss 3650ce221adaeae2ef0ac38a64668b73cbcd35c0a8749e839034970efe50d178
+$ lean -j1 --trust=0 -DwarningAsError=true -o OneLoss.olean OneLoss.lean
+Visibility bce8dba42ecfd37fc0fd6a1d858e699a30692683c8e53d65359a67ee75a27694
+$ lean -j1 --trust=0 -DwarningAsError=true -o Visibility.olean Visibility.lean
+RadialFour 340a19d3c09dbc62912a66672bc1c6940731065fc6477a0ba577e6aceecd5ad8
+$ lean -j1 --trust=0 -DwarningAsError=true -o RadialFour.olean RadialFour.lean
+SmoothFactor aded461db47c8d0334c650d82ce1d387bc2f979886434d3626843ccaf1314241
+$ lean -j1 --trust=0 -DwarningAsError=true -o SmoothFactor.olean SmoothFactor.lean
+Audit b53246d4a98bbca3d4501e033b60da6bdb420e772a31b9430491a41202d6d671
+$ lean -j1 --trust=0 -DwarningAsError=true -o Audit.olean Audit.lean
+MixedTest.mixed_lower {K B : Type} [Field K] [CommRing B] [Algebra K B] [Module.Finite K B] {n : ℕ} {ι : Type}
+  [Fintype ι] (u : Fin n → B) (v : ι → B) (sq : ∀ (i : Fin n), u i * u i = 0)
+  (h : LinearIndependent K fun j => (∏ i, u i) * v j) : 2 ^ n * Fintype.card ι ≤ Module.finrank K B
+'MixedTest.mixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedTest.nonzero_product_lower {K B : Type} [Field K] [CommRing B] [Algebra K B] [Module.Finite K B] {n : ℕ}
+  (u : Fin n → B) (sq : ∀ (i : Fin n), u i * u i = 0) (h : ∏ i, u i ≠ 0) : 2 ^ n ≤ Module.finrank K B
+'MixedTest.nonzero_product_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedTest.mixed_upper (K : Type) [Field K] (n m : ℕ) : 2 ^ n * m ∈ MixedTest.sizes K n m
+'MixedTest.mixed_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedTest.exact_cost (K : Type) [Field K] (n m : ℕ) : IsLeast (MixedTest.sizes K n m) (2 ^ n * m)
+'MixedTest.exact_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedTest.book_seven (K : Type) [Field K] : IsLeast (MixedTest.sizes K 2 7) 28
+'MixedTest.book_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedTest.local_exact (K : Type) [Field K] (n : ℕ) : IsLeast (MixedTest.localSizes K n) (2 ^ n)
+'MixedTest.local_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedTest.cut_blind (K : Type) [Field K] {σ : Type} (w : σ → ℕ) (N : ℕ) (x y : MvPowerSeries σ K ⧸ MixedTest.cut K w N)
+  (hx : x * x = 0) (hy : y * y = 0) : x * y = 0
+'MixedTest.cut_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedTest.cut_blind_many (K : Type) [Field K] {σ : Type} (w : σ → ℕ) (N n : ℕ)
+  (u : Fin (n + 2) → MvPowerSeries σ K ⧸ MixedTest.cut K w N) (hu : ∀ (i : Fin (n + 2)), u i * u i = 0) : ∏ i, u i = 0
+'MixedTest.cut_blind_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedTest.separation_exact {ι : Type} {D E : Set (Finset ι)} (hd : MixedTest.Down D) (K : Type) [Field K] (S : Finset ι)
+  (hs : S ∈ D) (he : S ∉ E) (minim : ∀ T ∈ D, T ∉ E → S.card ≤ T.card) :
+  IsLeast (MixedTest.separationCosts K D E) (2 ^ S.card)
+'MixedTest.separation_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedTest.output_injective {B ι : Type} [CommRing B] [LinearOrder B] [IsStrictOrderedRing B] (D : Set (Finset ι)) :
+  Function.Injective (MixedTest.output D)
+'MixedTest.output_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedTest.same_loss {B ι : Type} [CommRing B] [Fintype ι] (D E : Set (Finset ι)) (x : ι → B) :
+  MixedTest.loss D x = MixedTest.loss E x
+'MixedTest.same_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedTest.output_zero_iff {B ι : Type} [CommRing B] (hu : IsUnit 2) {D : Set (Finset ι)} (hD : MixedTest.Vertices D)
+  (x : ι → B) : MixedTest.output D x = 0 ↔ MixedTest.Fits D x
+'MixedTest.output_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedTest.output_cost_exact {ι : Type} {D E : Set (Finset ι)} (hd : MixedTest.Down D) (vd : MixedTest.Vertices D)
+  (ve : MixedTest.Vertices E) (K : Type) [Field K] [CharZero K] (S : Finset ι) (hs : S ∈ D) (he : S ∉ E)
+  (minim : ∀ T ∈ D, T ∉ E → S.card ≤ T.card) : IsLeast (MixedTest.outputCosts K D E) (2 ^ S.card)
+'MixedTest.output_cost_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedTest.cut_output_blind {ι : Type} (K : Type) [Field K] [CharZero K] {σ : Type} (w : σ → ℕ) (N : ℕ)
+  {D E : Set (Finset ι)} (vd : MixedTest.Vertices D) (ve : MixedTest.Vertices E)
+  (x : ι → MvPowerSeries σ K ⧸ MixedTest.cut K w N) : MixedTest.output D x = 0 ↔ MixedTest.output E x = 0
+'MixedTest.cut_output_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedTest.one_test_kernel {K ι : Type} [Field K] [Fintype ι] {D : Set (Finset ι)} (hd : MixedTest.Down D)
+  (a : Finset ι → K) (B : Type) [CommRing B] [Algebra K B] :
+  (∀ (x : ι → B), MixedTest.Fits D x → MixedTest.readout a x = 0) ↔ ∀ S ∈ D, MixedTest.Reaches B S.card → a S = 0
+'MixedTest.one_test_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedTest.length_kernel {K ι : Type} [Field K] [Fintype ι] {D : Set (Finset ι)} (hd : MixedTest.Down D)
+  (a : Finset ι → K) (d : ℕ) : MixedTest.Hidden D d a ↔ ∀ S ∈ D, 2 ^ S.card ≤ d → a S = 0
+'MixedTest.length_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radial.dimension_four : Module.finrank ℝ Radial.D4 = 16
+'Radial.dimension_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radial.definite_vanishes (f : Radial.W →ₗ[ℝ] Radial.D4) (s : Radial.D4) (nil : s * s = 0)
+  (pair : ∀ (x y : Radial.W), f x * f y = Radial.dot x y • s) : s = 0
+'Radial.definite_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radial.channels_injective (m : Radial.Model) : Function.Injective (Radial.channels m)
+'Radial.channels_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radial.only_origin (m : Radial.Model) (x : Radial.W) : Radial.channels m x = 0 ↔ x = 0
+'Radial.only_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radial.radial_loss (m : Radial.Model) (x : Radial.W) : Radial.loss m x = 3 * Radial.radial x ^ 2 + Radial.radial x ^ 3
+'Radial.radial_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radial.weighted_blind {σ : Type} (w : σ → ℕ) (N : ℕ) (ε : Fin 4 → Bool)
+  (x : Fin 4 → MvPowerSeries σ ℝ ⧸ MixedTest.cut ℝ w N) : Radial.channels (some ε) x = 0 ↔ Radial.channels none x = 0
+'Radial.weighted_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radial.definite_vs_comparator (x : Fin 4 → Radial.D4) :
+  Radial.channels (some Radial.pos) x = 0 ↔ Radial.channels none x = 0
+'Radial.definite_vs_comparator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radial.split_detected :
+  Radial.channels (some Radial.splitSigns) Radial.witness = 0 ∧ Radial.channels none Radial.witness ≠ 0
+'Radial.split_detected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radial.radial_separation :
+  (∀ (m : Radial.Model), Function.Injective (Radial.channels m)) ∧
+    (∀ (m : Radial.Model) (x : Radial.W), Radial.channels m x = 0 ↔ x = 0) ∧
+      (∀ (m : Radial.Model) (x : Radial.W), Radial.loss m x = 3 * Radial.radial x ^ 2 + Radial.radial x ^ 3) ∧
+        (∀ {σ : Type} (w : σ → ℕ) (N : ℕ) (ε : Fin 4 → Bool) (x : Fin 4 → MvPowerSeries σ ℝ ⧸ MixedTest.cut ℝ w N),
+            Radial.channels (some ε) x = 0 ↔ Radial.channels none x = 0) ∧
+          Module.finrank ℝ Radial.D4 = 16 ∧
+            (∀ (x : Fin 4 → Radial.D4), Radial.channels (some Radial.pos) x = 0 ↔ Radial.channels none x = 0) ∧
+              ∃ x, Radial.channels (some Radial.splitSigns) x = 0 ∧ Radial.channels none x ≠ 0
+'Radial.radial_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedTest.independent_prefixes {K B : Type} [Field K] [CommRing B] [Algebra K B] {l : ℕ} (p : B →ₐ[K] K)
+  (unit : ∀ (b : B), IsUnit b ↔ p b ≠ 0) (a : B) (v : Fin l → B) (hv : ∀ (i : Fin l), p (v i) = 0)
+  (nz : a * ∏ i, v i ≠ 0) : LinearIndependent K fun j => a * ∏ i with ↑i < ↑j, v i
+'MixedTest.independent_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedTest.smooth_lower {K B : Type} [Field K] [CommRing B] [Algebra K B] [Module.Finite K B] {k l : ℕ} (p : B →ₐ[K] K)
+  (unit : ∀ (b : B), IsUnit b ↔ p b ≠ 0) (u : Fin k → B) (v : Fin l → B) (sq : ∀ (i : Fin k), u i * u i = 0)
+  (hv : ∀ (i : Fin l), p (v i) = 0) (nz : (∏ i, u i) * ∏ i, v i ≠ 0) : 2 ^ k * (l + 1) ≤ Module.finrank K B
+'MixedTest.smooth_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedTest.smooth_exact (K : Type) [Field K] (k l : ℕ) : IsLeast (MixedTest.smoothSizes K k l) (2 ^ k * (l + 1))
+'MixedTest.smooth_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedTest.arbitrary_factors_exact (K : Type) [Field K] (k l : ℕ) :
+  IsLeast (MixedTest.factorSizes K k l) (2 ^ k * (l + 1))
+'MixedTest.arbitrary_factors_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 29 declarations
+$ leanchecker --verbose MixedTest
+replaying MixedTest
+$ leanchecker --verbose OneLoss
+replaying OneLoss
+$ leanchecker --verbose Visibility
+replaying Visibility
+$ leanchecker --verbose RadialFour
+replaying RadialFour
+$ leanchecker --verbose SmoothFactor
+replaying SmoothFactor
+$ leanchecker --verbose --fresh Audit
+replaying Audit with --fresh
+Kernel replay PASS
+Clean build PASS

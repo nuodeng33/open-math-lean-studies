@@ -1,0 +1,127 @@
+$ python -B verify_dag.py
+sha256 f3d1d06eb1f05c121347aa9fbcf40596dcef218b3782dd9ed53a6124df25d6b6
+17 moves, nodes/edges (62, 106) paths 2592
+flip times 367 [((1, 4, 7, 12, 17), 324), ((1, 5, 7, 12, 17), 324), ((1, 6, 11, 13, 16), 324), ((1, 6, 11, 13, 17), 324), ((1, 6, 11, 14, 16), 324), ((1, 6, 11, 14, 17), 324), ((2, 4, 7, 12, 17), 324), ((2, 5, 7, 12, 17), 324)]
+minimal touch times 367 [((1, 2, 4, 5, 7, 12, 17), 648), ((1, 2, 4, 7, 12, 17), 648), ((1, 6, 11, 13, 14, 16, 17), 648), ((1, 6, 11, 14, 16, 17), 648)]
+First channel. Row i lists its chambers and their successor masks in row i+1.
+0 1b649b3c6 [7]
+1 1fe49b3c6 3fa49b3c6 3fe49b3c6 [7, 4, 5]
+2 1fec9b3c6 1fec9b7c6 3fec9b3c6 [3, 3, 1]
+3 1fec9b386 1fec9b786 [3, 3]
+4 1fed9b78c 1fed9b78e [1, 1]
+5 1fef9bf9c [1]
+6 1bfffbf9c [7]
+7 1bfff3f98 1bfff3f9c 1bfff3fdc [7, 7, 7]
+8 1bffe3f98 1bffe3f99 1bffe3fd9 [1, 3, 7]
+9 1bff63f99 1bff63fd9 1bff63ff9 [1, 1, 1]
+10 1bdf63d99 [1]
+11 fdf63d99 [1]
+12 7df61d99 [3]
+13 3df60d99 7df60d99 [1, 1]
+14 40df60d99 [1]
+15 40db60db9 [3]
+16 40db64c39 44db64c39 [1, 1]
+17 649b64c39 []
+0 5 choices 18 costs [((14, 11), 2), ((15, 11), 4), ((15, 13), 4), ((16, 13), 6), ((16, 15), 2)] flip times [(1,)]
+5 6 choices 1 costs [((4, 4), 1)] flip times [(6,)]
+6 10 choices 18 costs [((9, 7), 1), ((10, 7), 1), ((10, 9), 1), ((11, 7), 2), ((11, 9), 5), ((11, 11), 1), ((12, 9), 4), ((12, 11), 3)] flip times [()]
+10 11 choices 1 costs [((2, 2), 1)] flip times [(11,)]
+11 12 choices 1 costs [((2, 2), 1)] flip times [()]
+12 14 choices 2 costs [((5, 5), 1), ((6, 5), 1)] flip times [(13,), (14,)]
+14 15 choices 1 costs [((2, 2), 1)] flip times [()]
+15 17 choices 2 costs [((8, 6), 2)] flip times [(16,), (17,)]
+18 moves, nodes/edges (50, 58) paths 32
+flip times 346 [((1, 9, 17), 8), ((1, 12, 17), 8), ((2, 7, 18), 8), ((2, 10, 18), 8)]
+minimal touch times 346 [((1, 9, 12, 17), 16), ((2, 7, 10, 18), 16)]
+First channel. Row i lists its chambers and their successor masks in row i+1.
+0 1b649b3c6 [1]
+1 1b649b2c6 [3]
+2 1b249b266 1b249b666 [1, 1]
+3 1b249fe66 [1]
+4 1b209fc66 [1]
+5 19209fc67 [1]
+6 9209fc67 [3]
+7 9fc67 409fc67 [1, 2]
+8 1fc67 401fc67 [1, 2]
+9 fc67 400fc67 [1, 1]
+10 4127c67 [1]
+11 4167c67 [1]
+12 4367c67 [3]
+13 404360c67 404364c67 [1, 2]
+14 404360c63 404364c63 [1, 1]
+15 405364c7b [3]
+16 405364c79 405b64c79 [1, 1]
+17 405b64c39 [1]
+18 649b64c39 []
+0 1 choices 1 costs [((1, 1), 1)] flip times [()]
+1 3 choices 2 costs [((8, 6), 2)] flip times [(2,)]
+3 4 choices 1 costs [((2, 2), 1)] flip times [()]
+4 5 choices 1 costs [((2, 2), 1)] flip times [()]
+5 6 choices 1 costs [((1, 1), 1)] flip times [()]
+6 10 choices 2 costs [((10, 9), 2)] flip times [(7,), (10,)]
+10 11 choices 1 costs [((1, 1), 1)] flip times [()]
+11 12 choices 1 costs [((1, 1), 1)] flip times [()]
+12 15 choices 2 costs [((9, 7), 1), ((9, 9), 1)] flip times [()]
+15 17 choices 2 costs [((3, 3), 2)] flip times [()]
+17 18 choices 1 costs [((4, 4), 1)] flip times [(18,)]
+single flips required (346,) (43, 4)
+single flips required (346, 367) (45, 24)
+forced five 0x1b249b3c6 17 3888
+forced five 0x1b649b3c6 17 2592
+forced five 0x1be49b3c6 17 4464
+forced five 0x3b249b2c6 17 4032
+forced five 0x3b249b3c6 16 1296
+491 pairs Counter({17: 214, 18: 167, 16: 88, 19: 22}) Counter({1: 395, 3: 91, 5: 5}) Counter({2: 388, 1: 98, 4: 5}) 12 8295526
+PASS
+Exit 0
+$ python -B verify_hodge_grid.py
+sha256 31211c56616f33c7280d79a7389bec2cb73a907c8f58c95b0486c248c63f6a7f
+angle 19105375 (13904, 7979, -17064) 0.001225462894175881
+K3 gluing and 3-fold alternating square -206976
+Clifford basis and period identities d=2..9 PASS
+N | integer grid: times, labels | half grid: times, labels
+2 (1, 9) (3, 19)
+3 (3, 31) (5, 89)
+5 (9, 349) (17, 813)
+8 (21, 2725) (41, 5889)
+10 (33, 6953) (65, 14769)
+20 (131, 119247) (263, 246211)
+50 (837, 4856065) (1673, 9835717)
+100 (3343, 78710959) (6687, 158419559)
+200 (13357, 1267463045) (26699, 2542947787)
+302 (30461, 6603616601) (60927, 13234866547)
+500 (83487, 49700205819) (166951, 99525967027)
+1000 (333933, 796211781085) (667891, 1593428786515)
+PASS
+Exit 0
+$ python -B verify_intervals.py --full
+sha256 8936c85808538350ea609e01396456e957dfb46da1ad68af4085c2836a7d25e8
+Isolated 17 sequences 2592 minimal repeated sets and their cost {('367',): 46}
+Isolated 18 sequences 1245840 minimal repeated sets and their cost {('146', '147'): 45, ('367',): 43, ('346',): 42}
+Isolated costs unweighted {17: (46, 8), 18: (42, 32), 19: (37, 384), 20: (35, 8)}
+Isolated costs weighted x4 {17: (529, 8), 18: (529, 32), 19: (529, 384), 20: (541, 8)}
+Pins 17 runs 44 chains 96 S histogram [(46, 2), (47, 6), (48, 12), (49, 16), (50, 22), (51, 26), (52, 12)]
+Pins 18 runs 39 chains 162 S histogram [(45, 4), (46, 22), (47, 46), (48, 50), (49, 32), (50, 8)]
+Pins 19 runs 36 chains 2322 S histogram [(38, 192), (39, 536), (40, 656), (41, 462), (42, 226), (43, 116), (44, 76), (45, 42), (46, 14), (47, 2)]
+Pins 20 runs 35 chains 126 S histogram [(35, 8), (36, 4), (37, 16), (38, 40), (39, 24), (40, 12), (41, 4), (43, 4), (44, 10), (45, 4)]
+Middle equality ('00000fc67', ('235', '346')) ('000007c67', ('234', '236', '246', '346')) C 19 21 counts 9 9
+Middle equality ('7fbed0398', ('234', '236', '246', '346')) ('7fbfe0398', ('235', '346')) C 21 19 counts 9 9
+17 44 46 {'367': 2}
+18 39 45 {'346': 1}
+18 40 43 {'346': 1}
+18 41 42 {'346': 1}
+18 41 46 {'367': 1}
+18 42 43 {'367': 1}
+18 43 45 {'146': 1, '147': 1}
+19 36 38 {}
+19 37 37 {}
+20 35 35 {}
+PASS
+Exit 0
+$ python -B verify_walls.py
+sha256 fbf96facbec98c074e939c28eed1630c3b44edf2093eb131564009f9fbc0e2e2
+Max |row coordinate|, max |normal coordinate|: 12 216
+35 choose 3 determinants (negative, zero, positive): 3098 140 3307
+Signed vertices, arcs, chambers: 840 1820 982
+PASS: all signs, dependencies, labelled vertices, stars, arcs and chambers agree.
+Exit 0
