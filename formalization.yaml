@@ -1,0 +1,123 @@
+version: v0.4
+project:
+  name: Fixed programs and robust components for sign approximation over a family of gaps
+  description: In the real polynomial sign-approximation problem MF-01, for any product budget and any
+    nonempty family of gaps in (0,1), the infimum of the worst absolute error of a single fixed program
+    equals the supremum of the gapwise infima. At zero products a different objective, the least uniform
+    excess over each gap’s own optimum, has exact value 1/8. At four products one robust component of
+    the specified universal presentation can approximate the full error profile of any feasible reference
+    program, uniformly in the gap. This property persists under continuous open surjections onto that
+    presentation with connected fibers.
+  authors:
+  - name: Minrui Xu
+    orcid: 0009-0004-9123-7093
+  - name: Zemao Wang
+    orcid: 0009-0005-3548-9891
+  responsible_maintainers:
+  - name: Minrui Xu
+    orcid: 0009-0004-9123-7093
+  license: CC-BY-4.0
+classification:
+  arxiv:
+  - math.NA
+  - math.CA
+  - math.OC
+  msc2020:
+  - 41A10
+  - 41A50
+  - 68W30
+sources:
+- title: 'Structural Competition in Computation: Multiplicative Complexity, Real Algebraic Geometry, and
+    Adaptive Approximation'
+  type: book
+  id: https://doi.org/10.5281/zenodo.25709230
+  relationship: formalizes
+  note: Second edition, Chapter 10, Shared computation, sign approximation and joint error. The selection
+    follows the mathematical statements and qualifications in this edition. The verification index and
+    PROOFS.md identify the original checks.
+  authors:
+  - Minrui Xu
+  - Zemao Wang
+- title: Open Problems in Numerical Linear Algebra, MF-01. Optimal sign approximation with a multiplication
+    budget
+  type: web discussion
+  id: https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/11de7506a4a093b278f46be418acaf1c35c66e32/matrix-functions-and-stability/MF-01/README.md
+  relationship: background
+  note: Source of the approximation problem on two real intervals with a free-linear product budget.
+- title: On the number of nonscalar multiplications necessary to evaluate polynomials
+  type: paper
+  id: https://doi.org/10.1137/0202007
+  relationship: background
+  note: The nonscalar cost model allows real scalar linear combinations at no cost.
+  authors:
+  - Michael S. Paterson
+  - Larry J. Stockmeyer
+- title: 'Structural Competition in Computation: Multiplicative Complexity, Real Algebraic Geometry, and
+    Adaptive Approximation'
+  type: book
+  id: https://doi.org/10.5281/zenodo.25578336
+  relationship: background
+  note: First edition. The stable reference for the selection here is the second edition and its verification
+    index.
+  authors:
+  - Minrui Xu
+  - Zemao Wang
+- title: Endpoint Constants and Moving Gaps in Sign Approximation with a Multiplication Budget
+  type: paper
+  id: https://doi.org/10.5281/zenodo.25578438
+  relationship: background
+  note: The companion account cited as [31] in the second edition treats the sign error and fixed-budget
+    estimates.
+  authors:
+  - Minrui Xu
+related_formalizations:
+- id: https://github.com/nuodeng33/open-math-lean-studies/tree/842df5cff43432a86a1e0f46f400ace4af3f8989/MonographV2
+  relationship: adapts
+  note: The second-edition directory contains Lean sources and records for multiple chapters. This comparison
+    repackages only the stated mathematical selection and its dependencies.
+- id: https://github.com/nuodeng33/open-math-lean-studies/tree/eccec03246546d55c8436fe3e242baeed9691443/SignCompetition
+  relationship: adapts
+  note: The compiler, minimax, zero-budget and four-product component theorems use the library cited in
+    reference [18].
+- id: https://github.com/nuodeng33/open-math-lean-studies/tree/eccec03246546d55c8436fe3e242baeed9691443/SignBudget
+  relationship: builds-on
+  note: Original sign-error model and stretch estimate. The book also indexes the matching SignBudget
+    tree at revision 672fbd9bd4749a4c46a0e2e7419a63cb2ad3377a.
+- id: https://github.com/nuodeng33/open-math-lean-studies/tree/842df5cff43432a86a1e0f46f400ace4af3f8989/StructureCompetition
+  relationship: builds-on
+  note: The intrinsic component notions and the universal presentation come from the same framework as
+    Chapter 7.
+status:
+  scope: Chapter 10 of the second edition. 12 selected theorems in comparator.book10.json. The comparison
+    selects the MF-01 minimax and component results from Sections 10.2 and 10.2.1, including a polynomial
+    stretch estimate and the compiler correspondence.
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI ChatGPT and Codex
+    tool_setup: The authors report help with mathematical exploration, proof development and review, Lean
+      and Python programming, drafting and revision. Codex also prepared the scoped Palomar adaptation.
+  notes: Minrui Xu and Zemao Wang take responsibility for the book. Minrui Xu maintains the submitted
+    formalization. The authors also credit Google Gemini with formalization work on Chapters 2 to 5 and
+    with suggesting the book's subtitle.
+fidelity:
+  divergences: The uniform minimax equality permits approximation to the infimum. It gives no single optimizer
+    for all pointwise optima. The robust statement fixes a component and permits weights to vary. It applies
+    to the specified four-product presentation and the indicated maps onto it. The other applications
+    in Chapter 10, including the seven marked positions, the 45-coordinate local counts and the separate
+    moving-gap asymptotics, are outside this comparison. The zero-budget error is also used for the artificial
+    split of Chapter 7. Here it enters a sharp uniform excess bound. Minrui Xu’s separate sign paper supplies
+    the related fixed-budget error setting. Its endpoint constants and moving-gap results are not submitted
+    as these theorems. The Challenge uses placeholders for the theorem statements. The Solution supplies
+    the proof development. The published source guide and mathematical exposition have a broader scope
+    than this comparison.
+review:
+  status: agent-reviewed
+  notes: The second edition records source-specific checks, including strict Lean compilation, proof dependency
+    inspection and kernel replay. The combined GitHub run 52239103168 inspected archived evidence. It
+    does not certify this packaging. The statement descriptions here were checked against the source records
+    with AI assistance. No external human peer review is claimed.
