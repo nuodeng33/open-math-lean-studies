@@ -82,6 +82,22 @@ The [compression identity](Lean/LogRank/LiftCompress.lean) replaces a word in th
 
 These examples use very large but finite alphabets. The lower bounds on measurements concern the stated uniform guarantees. They do not assert that every input requires a long measurement, or that a particular table from the protocol construction must follow these examples.
 
+### Exact equivalence for minimum-norm inputs
+
+For $1\le k$, $2k\le d$, every finite set of orders $T$ and **the same real constant** $C$, [minimum_iff](Lean/LogRank/TagEquivalence.lean) proves
+$$
+ \mathrm{CoversMin}(T,k,d,C)\ \Longleftrightarrow\ \mathrm{CoversFits}(T,k,d,C).
+$$
+The input polynomial $p$ has degree at most $k$ and zero constant term. Before damping, its interpolation points are $(z_i-z_x)/L$. In [CoversMin](Lean/LogRank/TagMinimum.lean) the data are translated so $z_x=0$ and the polynomial is the unique minimizer of the squared Euclidean norm of the ordered coefficients. [Minimal](Lean/LogRank/TagProjection.lean) requires membership in the span of the truncated evaluation vectors and the exact Pythagorean identity against every fit of that degree. The two values $0,a$ encode the signed difference from a Boolean anchor. The quadratic after damping is $u^2-au$. The allowed new fit may use every word of length at most $2d$.
+
+The quantifiers over alphabets and row sets matter. Given finitely many strict tests on one column, the proof adds rows with one extra real coordinate per interpolation group. A [univariate polynomial](Lean/LogRank/TagPoly.lean) assigns the two allowed values to $k+1$ distinct nonzero positions in each group. [Interpolation](Lean/LogRank/TagAgree.lean) forces every matching degree-$k$ fit to agree with the starting polynomial on the entire old coordinate space, even after minimization. At degree $k+1$ a [separate polynomial](Lean/LogRank/TagSelect.lean) identifies the group, so its contribution can be removed from a moment vector.
+
+As the marker positions grow, the added coefficient energy tends to zero. [Compactness](Lean/LogRank/TagTube.lean) handles probes that vary with those positions. [A square probe](Lean/LogRank/TagRect.lean) realizes all the limiting measurements in the original space, without increasing the mass charge. Scaling the signal by $0<c<1$ gives strict inequalities. [Closing the price inequality](Lean/LogRank/TagLimit.lean) as $c$ tends to one removes the slack.
+
+A small exact threshold follows from [TagShort](Lean/LogRank/TagShort.lean) and [TagResult](Lean/LogRank/TagResult.lean). Under the same degree assumptions an empty list suffices with $C=1$ for $1\le k\le5$. For every $k\ge6$, any uniformly sufficient list must contain order two, regardless of $C$. The doubling intervals and the logarithmic lower bound on the list length also apply to minimum-norm fits.
+
+The argument allows unbounded point radii and changes the alphabet and row set. It neither preserves a prescribed sequence of data enlargements nor imposes optimality across different choices of coordinates. The threshold is for these two uniform refitting statements only. It gives no threshold in the communication cost of Boolean tables.
+
 ## Quadratic communication and low-rank changes of the output
 
 [BlockLift.necessary_two](Lean/LogRank/BlockExponent.lean) proves that every positive real exponent in a valid uniform log-rank bound must be at least $2$. The constant $C>0$ can be arbitrary, and the assertion includes the additive $+C$. The existence of *any* fixed exponent is still unresolved here.

@@ -402,6 +402,12 @@ open Lean
 #print axioms LogRank.NilTest.covers_range
 #print axioms LogRank.NilTest.covers_inverse_range
 
+#print axioms LogRank.NilTest.minimum_iff
+#print axioms LogRank.NilTest.min_empty_iff
+#print axioms LogRank.NilTest.CoversMin.card
+#print axioms LogRank.NilTest.CoversMin.two_mem
+#print axioms LogRank.NilTest.min_range
+
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -3483,7 +3489,47 @@ private def expected : List (Name × List Name) := [
   (``LogRank.NilTest.covers_range, [
     ``LogRank.Grade.recover]),
   (``LogRank.NilTest.covers_inverse_range, [
-    ``LogRank.Square.Fast.inverse])]
+    ``LogRank.Square.Fast.inverse]),
+  (``LogRank.NilTest.minimum_iff, [
+    ``LogRank.NilTest.CoversMin.fits,
+    ``LogRank.NilTest.CoversFits.minimal,
+    ``LogRank.NilTest.CoversMin.strict,
+    ``LogRank.NilTest.fit_price_closed,
+    ``LogRank.NilTest.Observed.strict,
+    ``LogRank.NilTest.markers,
+    ``LogRank.NilTest.tag_poly,
+    ``LogRank.NilTest.tag_detector,
+    ``LogRank.NilTest.tag_interpolate,
+    ``LogRank.NilTest.enough_points,
+    ``LogRank.NilTest.minimize,
+    ``LogRank.NilTest.marked_min,
+    ``LogRank.NilTest.promote,
+    ``LogRank.NilTest.clean_mem,
+    ``LogRank.NilTest.square_probe,
+    ``LogRank.NilTest.transport_sum,
+    ``LogRank.NilTest.stable_limit,
+    ``LogRank.NilTest.tag_tube,
+    ``LogRank.NilTest.stable_closed,
+    ``LogRank.NilTest.up_residual_le,
+    ``LogRank.NilTest.mark_eval]),
+  (``LogRank.NilTest.min_empty_iff, [
+    ``LogRank.NilTest.minimum_iff,
+    ``LogRank.NilTest.covers_empty,
+    ``LogRank.NilTest.covers_empty_iff,
+    ``LogRank.NilTest.CoversFits.two_mem,
+    ``LogRank.NilTest.linear_obstruction]),
+  (``LogRank.NilTest.CoversMin.card, [
+    ``LogRank.NilTest.CoversMin.band,
+    ``LogRank.NilTest.CoversMin.fits,
+    ``LogRank.NilTest.tag_tube,
+    ``LogRank.NilTest.linear_obstruction,
+    ``LogRank.NilTest.hits_many]),
+  (``LogRank.NilTest.CoversMin.two_mem, [
+    ``LogRank.NilTest.CoversFits.two_mem,
+    ``LogRank.NilTest.CoversMin.fits]),
+  (``LogRank.NilTest.min_range, [
+    ``LogRank.Grade.recover,
+    ``LogRank.NilTest.CoversFits.minimal])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
