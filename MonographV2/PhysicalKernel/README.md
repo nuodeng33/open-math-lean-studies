@@ -1,0 +1,5 @@
+# Independent replay of the physical calculation
+
+The [source scope](Scope.json) comprises 1303 modules with 347 roots at [this revision](https://github.com/nuodeng33/open-math-lean-studies/commit/5d8537f1f6e6bab38c446b08b348972a35a8c2b2). The scope is closed under the original imports. Later extensions can add files to [PhysicalFive](../PhysicalFive/README.md) without changing this set.
+
+The [checker](physical.py) verifies all input and output hashes recursively, including the Lean flags and compiler pins. It transfers precisely the verified files to a clean object tree. Eight workers replay disjoint groups with the stock kernel checker, audit each declaration for new axioms and check 75 named results from 28 files. See the [build settings](../../.github/workflows/physical-kernel.yml). Each batch must cover every requested module exactly once. The scope includes only statements present in the successful compilation record. Run `python -B physical.py` to verify the source inventory and the partition before a fresh build.
