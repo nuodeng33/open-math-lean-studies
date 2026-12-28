@@ -128,6 +128,19 @@ nonedges 285 signed quotient edges 150 odd cycle True
 rational shifts: sample lattice membership tests passed
 PASS
 Exit 0
+$ python -B verify_sextic_data.py
+sha256 24708dfad50ad1c4353ebaccf9cd4e75517f0321c9ef73e0d65a69bca964d184
+place 23 symbols [-1, 1, 1, -1] permutation -1 determinant -1 line 1
+place 47 symbols [-1, 1, 1, -1] permutation -1 determinant 1 line -1
+square class 21 extra prime 11 u 8984011
+square class 21 extra prime 13 u 163234063
+square class 1239 extra prime 31 u 421322586
+square class 1491 extra prime 61 u 1797045808
+square class 87969 extra prime 67 u 4693016100
+square class 21 extra prime 83 u 2118236616
+ten support checks, projective endpoint orders [(21, 25), (21, 85), (25, 30), (25, 85), (25, 180), (25, 390), (30, 204)]
+PASS
+Exit 0
 $ python -B verify_walls.py
 sha256 fbf96facbec98c074e939c28eed1630c3b44edf2093eb131564009f9fbc0e2e2
 Max |row coordinate|, max |normal coordinate|: 12 216
