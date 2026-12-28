@@ -4,7 +4,7 @@ This is the recovered predecessor of the Section 10.7 counting
 argument. Its [endpoint](Lean/StructureCompetition/Physical45/FiveVerifiedFinal.lean)
 concerns the strict fiber over a specified target and the analytic
 continuations of its ten branches. The [plan](Plan.json) identifies the
-1,278 original modules and 324 additional modules by source hash.
+1,278 original modules and 339 additional modules by source hash.
 The latter include the [unordered calculation](Lean/StructureCompetition/Physical45/FiveUnorderedGate.lean),
 [transition lemmas](Lean/StructureCompetition/Transition45/ThreeToTen.lean),
 [the square root charts](Lean/PhysicalRadicalSeven.lean), and two proposed
@@ -42,3 +42,5 @@ The [21 inverse checks](Lean/Blocks421.lean) use the three possible scale residu
 The selection argument now includes the two retained clusters, and the assembled real matrices are linked to the modular slot assignments under the stated row conditions. The extended five-column test has modular determinant 178 before permutation. The printed box statement names its coordinate cube explicitly.
 
 The seven-site calculation now includes all twenty-one local derivative rows and the real four- and five-column determinants for a common family of inverses. The final theorem takes a center in the original chart. Its witnesses are constructed from the roots and the signed neighborhoods. This extension is checked by the same full compilation job as the other sources.
+
+The [selection theorem](Lean/Chapter10SelectFinal.lean) keeps the same roots for the real minors and all choices of retained clusters. The [marked rays](Lean/PhysicalMarkedRays.lean) give the two near-zero positions, a column-replacement formula and the simultaneous witnesses in each cone. The positive-spacing argument treats solutions before imposing regularity.
