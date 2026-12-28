@@ -56,10 +56,10 @@ theorem Curve.what_equality_forces (h : y.valid)
   have bounds : y.rA.natDegree ≤ s.card ∧ y.rB.natDegree ≤ s.card ∧
       (if y.infinite then 6 else 7 : ℕ) ≤ s.card := by
     by_cases hi : y.infinite
-    · rw [if_pos hi] at hc ⊢
+    · rw [ite_eq_left hi] at hc ⊢
       obtain ⟨ha,hb,_⟩ := Curve.smaller h hi
       omega
-    rw [if_neg hi] at hc ⊢
+    rw [ite_eq_right hi] at hc ⊢
     obtain ⟨ha,hb,_⟩ := Curve.degrees h
     omega
   have ne : s.Nonempty := Finset.card_pos.mp (by
