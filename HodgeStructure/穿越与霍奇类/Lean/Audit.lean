@@ -12,6 +12,8 @@ import Fusion
 import MenuBounds
 import Passage
 import ExactCube
+import Cubical
+import Relaxed
 
 #print axioms SignedLoop.detect_not_hidden
 #print axioms SignedLoop.balanced_exact
@@ -172,3 +174,46 @@ import ExactCube
 #print axioms ExactCube.exponential
 #print axioms ExactCube.covers
 #print axioms ExactCube.exact_size
+#print axioms Cubical.here
+#print axioms Cubical.away
+#print axioms Cubical.no_step
+#print axioms Cubical.twice
+#print axioms Cubical.commute
+#print axioms Cubical.dd
+#print axioms Cubical.closed
+#print axioms Cubical.extend
+#print axioms Cubical.flat
+#print axioms Cubical.total_shift
+#print axioms Cubical.total_sub
+#print axioms Cubical.total_sum
+#print axioms Cubical.telescope
+#print axioms Cubical.total_on_slice
+#print axioms Cubical.total_null
+#print axioms Cubical.one
+#print axioms Cubical.some_nonzero
+#print axioms Cubical.grid
+#print axioms Cubical.small
+#print axioms Cubical.first
+#print axioms Cubical.last
+#print axioms Cubical.miranda
+#print axioms Relaxed.request
+#print axioms Relaxed.bad
+#print axioms Relaxed.continuous_entry
+#print axioms Relaxed.simultaneous
+#print axioms Relaxed.need_more
+#print axioms Relaxed.too_few
+#print axioms Relaxed.core
+#print axioms Relaxed.rad_limits
+#print axioms Relaxed.common_price
+#print axioms Relaxed.interpolation
+#print axioms Relaxed.positive_width
+#print axioms Relaxed.left_pos
+#print axioms Relaxed.right_bound
+#print axioms Relaxed.separate
+#print axioms Relaxed.clear
+#print axioms Relaxed.off_window
+#print axioms Relaxed.safe
+#print axioms Relaxed.works
+#print axioms Relaxed.exact_relaxed
+#print axioms Relaxed.one_policy
+#print axioms Relaxed.below

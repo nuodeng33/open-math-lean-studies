@@ -6,6 +6,27 @@ Order statistics n=1..8, menu length 1..6 PASS
 Exact clipping, rotations and collapsed edges: 840 PASS
 PASS
 Exit 0
+$ python -B verify_common_place.py
+sha256 0112c8e9beb1fc3f32b28702b8be43410276cb07d4beb3c131c139ac34a25682
+0x1b649b3c6 17 2592 chambers 62 links 106
+canonical incidence [(2, 42), (3, 6), (4, 10), (6, 4)] possible [(2, 14), (3, 22), (4, 10), (6, 4)]
+blocks 2 [0, 3, 3, 3] 2 [0, 1, 1] => 6
+blocks 3 [0, 6, 8, 8] 5 [0, 2, 4] => 160
+blocks 4 [0, 10, 16, 18] 11 [0, 2, 4] => 924
+blocks 5 [0, 10, 16, 18] 16 [0, 2, 4] => 2048
+blocks 6 [0, 10, 16, 18] 18 [0, 2, 4] => 2592
+forced 6 at 2 ['123', '125', '135', '235'] [(9, '0x64001c026'), (9, '0x64001c066'), (9, '0x64001c067'), (10, '0x64000c023'), (10, '0x64000c063'), (10, '0x64000c067')]
+forced 6 at 3 ['123', '125', '135', '235'] [(7, '0x1bfff3f98'), (7, '0x1bfff3f9c'), (7, '0x1bfff3fdc'), (8, '0x1bffe3f98'), (8, '0x1bffe3f99'), (8, '0x1bffe3fd9')]
+forced 6 at 810 ['346', '347', '367', '467'] [(0, '0x1b649b3c6'), (1, '0x1fe49b3c6'), (1, '0x3b249b3c6'), (1, '0x3f249b3c6'), (1, '0x3fa49b3c6'), (1, '0x3fe49b3c6')]
+forced 6 at 811 ['346', '347', '367', '467'] [(16, '0x401b64c39'), (16, '0x405b64c39'), (16, '0x40db64c39'), (16, '0x44db64c39'), (16, '0x601b64c39'), (17, '0x649b64c39')]
+(17, 6, 6, 62, 2592)
+491 [((16, 4, 4), 14), ((16, 5, 5), 19), ((16, 6, 6), 55), ((17, 3, 3), 4), ((17, 4, 4), 20), ((17, 5, 5), 48), ((17, 5, 6), 2), ((17, 6, 6), 122), ((17, 6, 7), 5), ((17, 7, 7), 11), ((17, 8, 8), 2), ((18, 3, 3), 1), ((18, 4, 4), 8), ((18, 5, 5), 13), ((18, 5, 6), 1), ((18, 6, 6), 59), ((18, 6, 7), 5), ((18, 6, 8), 3), ((18, 7, 7), 67), ((18, 7, 8), 4), ((18, 8, 8), 6), ((19, 6, 6), 1), ((19, 7, 7), 16), ((19, 7, 8), 1), ((19, 8, 8), 4)]
+min max 40 514
+forced [(3, 5), (4, 42), (5, 83), (6, 250), (7, 99), (8, 12)]
+possible [(3, 5), (4, 42), (5, 80), (6, 240), (7, 104), (8, 20)]
+variable 21
+PASS
+Exit 0
 $ python -B verify_dag.py
 sha256 f3d1d06eb1f05c121347aa9fbcf40596dcef218b3782dd9ed53a6124df25d6b6
 17 moves, nodes/edges (62, 106) paths 2592
@@ -149,6 +170,21 @@ Middle equality ('7fbed0398', ('234', '236', '246', '346')) ('7fbfe0398', ('235'
 19 36 38 {}
 19 37 37 {}
 20 35 35 {}
+PASS
+Exit 0
+$ python -B verify_margins.py
+sha256 c701f0955e38985566cdb5d176f037f9dca91689337c7881ebb96a01b4e8a429
+rank 2 normalized margin 43/16003 local tests 1785 number of maximizing indices 1
+['234', '235'] 1 (-57, 71) (23, 0, -20) [[27, -71, -42], [22, -57, -34]]
+rank 3 normalized margin 9/1956565 local tests 19215 number of maximizing indices 1
+['125', '127', '156'] 1 (22969, 6552, -6770) -45 [[-18, -77, -110], [91, 179, 180], [27, -88, -199]]
+Full chambers checked 982 binding 2
+Signed local sectors checked 3640 binding 4
+PASS
+Exit 0
+$ python -B verify_menus.py
+sha256 aa2bceaaa2fcb5cf512b97e5fdacc2cfdcd7ec7a839c8caca443bd4bd4e64eb5
+Slot and rank counts checked 567416
 PASS
 Exit 0
 $ python -B verify_pencil.py

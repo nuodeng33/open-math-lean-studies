@@ -28,7 +28,11 @@ Passage 6bfd75b84ae56d9aac4be49413670763dc9801880c70d50a5630b95321c5decc
 $ lean -j1 --trust=0 -DwarningAsError=true -o Passage.olean Passage.lean
 ExactCube e6737d87f9691b645d160f561e1019c28f23523bccf6cee345f0a7c63b09c500
 $ lean -j1 --trust=0 -DwarningAsError=true -o ExactCube.olean ExactCube.lean
-Audit 78679bc81f66f27f3138d985eee1b1861ea44e0be57df258ffa1bf5013c68dde
+Cubical c30d378263cfee073711341a322f4d35df2e1e64aecc44a767c78ea2f3536c2c
+$ lean -j1 --trust=0 -DwarningAsError=true -o Cubical.olean Cubical.lean
+Relaxed d06079b7c06fa0cb271871b77383e0089a628e75166e5b5fffc4c63f1eb64284
+$ lean -j1 --trust=0 -DwarningAsError=true -o Relaxed.olean Relaxed.lean
+Audit 0ee2499b39dbb693c7e7dfa754e538d2fefeb8de07686e4b7d3e5bac97c52ea6
 $ lean -j1 --trust=0 -DwarningAsError=true -o Audit.olean Audit.lean
 'SignedLoop.detect_not_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SignedLoop.balanced_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -189,7 +193,50 @@ $ lean -j1 --trust=0 -DwarningAsError=true -o Audit.olean Audit.lean
 'ExactCube.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ExactCube.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ExactCube.exact_size' depends on axioms: [propext, Classical.choice, Quot.sound]
-Axiom audit PASS: 159 declarations
+'Cubical.here' does not depend on any axioms
+'Cubical.away' does not depend on any axioms
+'Cubical.no_step' depends on axioms: [propext, Quot.sound]
+'Cubical.twice' depends on axioms: [propext, Quot.sound]
+'Cubical.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubical.dd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubical.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubical.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubical.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubical.total_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubical.total_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubical.total_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubical.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubical.total_on_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubical.total_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubical.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubical.some_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubical.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubical.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubical.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubical.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubical.miranda' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relaxed.request' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relaxed.bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relaxed.continuous_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relaxed.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relaxed.need_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relaxed.too_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relaxed.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relaxed.rad_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relaxed.common_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relaxed.interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relaxed.positive_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relaxed.left_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relaxed.right_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relaxed.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relaxed.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relaxed.off_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relaxed.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relaxed.works' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relaxed.exact_relaxed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relaxed.one_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relaxed.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 202 declarations
 $ leanchecker --verbose SignedLoop
 replaying SignedLoop
 $ leanchecker --verbose WindingCost
@@ -218,6 +265,10 @@ $ leanchecker --verbose Passage
 replaying Passage
 $ leanchecker --verbose ExactCube
 replaying ExactCube
+$ leanchecker --verbose Cubical
+replaying Cubical
+$ leanchecker --verbose Relaxed
+replaying Relaxed
 $ leanchecker --verbose --fresh Audit
 replaying Audit with --fresh
 Kernel replay PASS
