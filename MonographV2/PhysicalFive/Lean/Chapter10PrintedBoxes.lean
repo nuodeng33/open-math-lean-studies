@@ -20,7 +20,7 @@ theorem printed_boxes (y : Center) :
     ∃ (a b η L A r₀ : ℝ) (t : Fin 11 → ℝ) (Ω : Fin 11 → Set Ambient),
       0 < a ∧ a < b ∧ 0 < η ∧ η < L ∧ 0 < A ∧ 0 < r₀ ∧
       IsCompact (box a η L) ∧ IsCompact (box b η L) ∧
-      cube a ⊆ interior (cube b) ∧ box a η L ⊆ box b η L ∧
+      Transition45.cube a ⊆ interior (Transition45.cube b) ∧ box a η L ⊆ box b η L ∧
       (∀ i : Fin 11,
         let w := fiveTarget + t i • ray
         0 < t i ∧ w 9 = 4 ∧ y.direction (y.put w) = w ∧ y.limiting (y.put w) = w ∧
