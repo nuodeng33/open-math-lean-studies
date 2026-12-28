@@ -235,6 +235,15 @@ p=107  h=2  j= 18  A=4122
 finite prime cases: 31 maximum exponent residue 24
 PASS
 Exit 0
+$ python -B verify_plane.py
+sha256 5fe7737476a246593eed34b0122650e9d3976146b11da6d225d30eb5941e6645
+110: two critical values in Q(sqrt(7)), orbit counts 6,3,1
+111: merged-orbit checks for divisibility chains 20845
+112: all five-entry nonincreasing lists for each H=1..8 1716
+114: simple loops 15,10,6. Two operations or their difference 30
+115: all nonempty invariant subsets inspected for 78 cyclic actions
+116: exact inequalities, cyclic orbit counts n=2..64. PASS
+Exit 0
 $ python -B verify_ribbons.py
 sha256 5143412c73f153f2e6855fa08809cd142721746d0cdfed733933b87004276848
 PASS 2195 profiles
