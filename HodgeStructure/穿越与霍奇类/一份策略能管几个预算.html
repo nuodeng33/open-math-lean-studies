@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>一份策略能管几个预算？ · 穿越与霍奇类</title>
+<style>
+:root{--ink:#17363a;--text:#29484a;--dim:#52696c;--line:#c7d8d1;--teal:#00685e;--mint:#dcefe6;--pale:#edf5ef;--warm:#a3401a;--peach:#f9e7d9;--paper:#f8f7f1;--card:#fffefa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:16px/1.66 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:804px;margin:auto;padding:24px clamp(14px,4vw,34px) 38px}
+main:before{width:48px;height:4px;background:var(--teal);content:"";display:block;margin-bottom:14px}
+h1,h2{color:var(--ink);font-family:"Songti SC",SimSun,serif;line-height:1.38}
+h1{font-size:clamp(22px,4.2vw,34px);margin:8px 0 12px}h2{font-size:clamp(19px,3.4vw,25px);margin:19px 0 10px}
+header,.row,.line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+header{letter-spacing:.04em}
+header,.small,small,footer{color:var(--dim);font-size:13.5px}
+b,strong{color:var(--ink);font-weight:670}header b,.green{color:var(--teal)}.warm{color:var(--warm)}
+p{margin:9px 0}sub,sup{font-size:.74em;line-height:0}
+i,.math{font-family:Georgia,"Times New Roman",serif}
+.math{text-align:center;font-size:19px;line-height:1.65;overflow-wrap:anywhere;color:var(--ink);margin:7px 0}
+button,select{font:inherit;border-radius:6px;border:1px solid #9abcb4;background:var(--card);color:var(--teal);min-height:42px;padding:6px 9px;cursor:pointer;min-width:0}
+select{font-size:16px;font-weight:600;max-width:100%}
+button:hover,select:hover{border-color:var(--teal)}
+button:disabled{opacity:.48;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d87945;outline-offset:2px}
+[hidden]{display:none!important}
+#reset{padding-inline:2px;background:none;border:none;text-decoration:underline;text-underline-offset:4px;color:var(--teal)}
+.params,.totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.params{gap:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.params label{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:15px}
+.params select{flex:1;width:100%}
+.totals{background:var(--card);border-bottom:1px solid var(--line);text-align:center}
+.totals>div{padding:10px 2px}.totals>div+div{border-left:1px solid var(--line)}
+.totals strong{display:block;font-size:28px;line-height:1.3;color:var(--teal)}
+.totals>div:last-child{background:var(--mint)}
+.totals small{display:block;line-height:1.45}
+#summary{font-size:15px}
+.tools{display:flex;gap:9px;align-items:center;margin:10px 0}
+.tools button{font:21px/1 Georgia,serif;min-width:40px}
+.tools label{font-weight:650;color:var(--ink)}
+input[type=range]{flex:1;min-width:0;width:100%;margin:0;min-height:34px;cursor:pointer;accent-color:var(--teal)}
+output{font-weight:700;color:var(--teal)}
+#budgets{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin:10px 0 6px}
+#budgets button{position:relative;line-height:1.3;padding:8px 1px 6px;border:1px solid #a9cbc0;border-top:4px solid #50867a;color:#184e49;background:#e6f2ec}
+#budgets button.alt{color:#564571;border-color:#c6bfd3;border-top-color:#87729f;background:#f0ecf6}
+#budgets button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+#budgets button span{display:block;font-size:13px;margin-top:3px}
+#budgets button strong{display:block;color:inherit;font-size:16px}
+#rangeText{margin-top:0}
+.pin{display:flex;align-items:center;flex-wrap:wrap;gap:8px;border-block:1px solid var(--line);padding:11px 0;margin:12px 0}
+.pin select{flex:1;min-width:125px;font-size:15px}
+.pin button{font-size:14px}
+.panel{background:var(--card);padding:14px;border-block:1px solid var(--line);margin-top:10px}
+.panel h2{margin:0;font-size:20px}
+#limit{font-size:15px}
+.policy{padding:11px 0;border-top:1px solid var(--line)}
+.policy:last-child{padding-bottom:2px}
+.rowname{font-size:15px;font-weight:680;color:var(--ink)}
+.val{font-size:16px;font-weight:650;color:var(--teal)}
+.val strong{font-size:23px;color:inherit}
+.val.fail{color:var(--warm)}
+.source{font-size:13.5px;color:var(--dim);margin:4px 0 0}
+.strip{display:grid;column-gap:4px;align-items:center;min-height:38px;margin-top:4px;position:relative}
+.strip span{text-align:center;background:#eaece7;min-width:0;border-radius:3px;height:30px;line-height:30px;font-size:15px;font-weight:620;color:#5c6f70}
+.strip span.zero,.zeroMark{background:var(--teal);color:white}
+.strip span.blocked{background:var(--peach);color:var(--warm)}
+.strip span.missing{background:#f6f5f1;color:#b1b7b6}
+.strip .brace{height:5px;position:absolute;inset:auto 0 -3px auto;border:solid var(--warm);border-width:0 1.5px 2px;border-radius:0 0 3px 3px}
+.strip.tight{column-gap:1.5px}
+.strip.tight span{position:relative;font-size:0;border-radius:1px;height:24px}
+.strip.tight span:after{content:"";position:absolute;inset:0;margin:auto;background:#53696b;width:3px;height:3px;border-radius:50%}
+.strip.tight span.zero:after{background:white;top:auto;bottom:5px;width:2px;height:13px;border-radius:1px}
+.strip.tight span.blocked:after{background:var(--warm)}
+.axis{display:grid;column-gap:4px;color:var(--dim);font-size:13px;text-align:center;margin:1px 0 -3px}
+.axis.tight{display:flex;justify-content:space-between;margin-inline:2px}
+.legend{display:flex;gap:5px 15px;flex-wrap:wrap;font-size:13px;color:var(--dim);margin:8px 0 10px}
+.legend span:before{content:"";display:inline-block;vertical-align:-1px;width:11px;height:11px;margin-right:5px;border-radius:2px;background:#d7ded8}
+.legend .z:before{background:var(--teal)}
+.legend .g:before{background:none;border:2px solid var(--warm);border-top:0;height:5px;vertical-align:2px}
+.call{background:var(--mint);border-left:4px solid var(--teal);padding:12px 14px;margin:12px 0 16px}
+.call p{margin:3px 0;font-size:15px}
+details,footer{padding:13px 0 4px;border-top:1px solid var(--line);margin-top:13px}
+details{font-size:15px}summary{font-size:16px;cursor:pointer;font-weight:650;color:var(--teal)}
+#roots{display:grid;grid-template-columns:repeat(auto-fit,minmax(43px,1fr));gap:5px;margin-top:12px}
+#roots button{padding:4px 0}
+#roots button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.edit{display:flex;flex-wrap:wrap;gap:8px}.edit button{flex:1;font-size:14px}
+.formula{display:flex;gap:10px;align-items:center;justify-content:center}
+.block{position:relative;display:grid;grid-template-columns:auto auto;gap:3px 18px;padding:4px 13px;text-align:center;font-size:18px}
+.block:before,.block:after{content:"";width:7px;position:absolute;inset:0 auto 0 0;border:1.5px solid currentColor;border-right:none}
+.block:after{inset:0 0 0 auto;border:1.5px solid currentColor;border-left:none}
+footer{margin-top:22px}
+@media(max-width:600px){
+ main{padding-top:14px}header{font-size:12.5px}.params{gap:8px}.params label{display:block;font-size:14px}.params select{display:block;margin-top:4px}
+ .totals small{font-size:12px}.totals strong{font-size:25px}
+ .tools{gap:6px}.tools label{font-size:15px}.tools button{min-width:38px}
+ #budgets{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .pin{gap:6px}.pin label{font-size:14px}.pin select{min-width:110px;padding-inline:4px}.pin button{padding-inline:6px;font-size:13px}
+ .panel{padding:12px 9px}.legend{font-size:12.5px;gap:5px 10px}
+ .rowname,.val{font-size:14px}.val strong{font-size:20px}
+ .call{padding:10px 12px}.math{font-size:18px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><b>穿越与霍奇类　/　交互实验</b><button id="reset">恢复初始例子</button></header>
+<h1>一份策略能管几个预算？</h1>
+<p>每份策略可以预先让一些读数变成零。要省下 <i>g</i> 阶极点，预算末尾就得有连续 <i>g</i> 个零。相邻预算可以共用其中一部分。</p>
+<noscript>启用本地 JavaScript 可更改参数。默认例中一份策略最多盖住 2 个预算，8 个预算至少需要 4 份。</noscript>
+<div class="params">
+<label for="r">块数 <i>r</i><select id="r"></select></label>
+<label for="g">要省 <i>g</i> 阶<select id="g"></select></label>
+<label for="N">预算数 <i>N</i><select id="N"></select></label>
+</div>
+<div class="totals" aria-live="polite">
+<div><small>每份至多置零</small><strong id="maxZeros">4</strong><small>r − 1 项</small></div>
+<div><small>一份至多覆盖</small><strong id="capacity">2</strong><small>r − g 个预算</small></div>
+<div><small>至少备好</small><strong id="minimum">4</strong><small>份策略</small></div>
+</div>
+<p id="summary"></p>
+<h2>选一个预算，看哪一份够用</h2>
+<p class="small">每个按钮上方是截断阶数 <i>q</i>，下方是预先分配的策略编号。深色标出当前预算。换预算时，固定策略会留在原处。</p>
+<div id="budgets" aria-label="连续预算与分组"></div>
+<p id="rangeText" class="small"></p>
+<div class="tools">
+<label for="which"><i>q</i> = <output id="current" for="which">12</output></label>
+<button id="prev" aria-label="上一个预算">−</button><input id="which" type="range" min="10" max="17" value="12" step="1"><button id="next" aria-label="下一个预算">+</button>
+</div>
+<div class="pin">
+<label for="pin">固定使用</label>
+<select id="pin"></select>
+<button id="follow">固定本组</button>
+</div>
+<section class="panel" aria-label="三种选择的费用比较">
+<h2>同一预算，三种选择</h2>
+<p id="limit"></p>
+<p class="small">从左到右是最近 <i>r</i> 个读数。只从最右端往回数连续的零。</p>
+<div class="legend"><span class="z">读数为零</span><span>非零</span><span class="g">末尾须全零</span></div>
+<div id="rows" aria-live="polite" aria-atomic="true"></div>
+</section>
+<div class="call"><b id="result"></b><p id="reason"></p></div>
+<details id="manual">
+<summary>自己挑零点，能多管一个预算吗？</summary>
+<p>点一个下标 <i>j</i>，就让 <i>A</i><sub>j</sub> 归零。再点一次撤销。这里只列可能用到的下标。</p>
+<div class="edit"><button id="copy">复制固定策略</button><button id="clear">清空零点</button></div>
+<div id="roots" aria-label="手选读数下标"></div>
+<div aria-live="polite"><p id="manualCount"></p><p id="manualResult" class="small"></p></div>
+</details>
+<details id="proof">
+<summary>为什么正好需要这么多份？</summary>
+<p>一份策略是一条次数小于 <i>r</i>、常数项为 1 的多项式 <i>P</i>。第 <i>j</i> 个读数是 <i>A</i><sub>j</sub> = <i>P</i>(2<sup>j</sup>)。这些自变量互不相同，故至多有 <i>r</i> − 1 个零。反过来，只要选出的下标集 <i>J</i> 不超过这个数量，就可取</p>
+<div class="math">P(X) = ∏<sub>j∈J</sub> (1 − X / 2<sup>j</sup>).</div>
+<p>若同一份要覆盖 <i>h</i> 个不同预算，按从小到大排列。第一个预算要 <i>g</i> 个零，往后每个至少再要一个新的末端。因此 <i>g</i> + <i>h</i> − 1 ≤ <i>r</i> − 1，即 <i>h</i> ≤ <i>r</i> − <i>g</i>。</p>
+<p>把连续预算每 <i>r</i> − <i>g</i> 个分成一组，末组可以更短。如果一组的末端下标从 <i>a</i> 到 <i>b</i>，就把 <i>a</i> − <i>g</i> + 1 到 <i>b</i> 全部置零。组内每个预算都能达标。</p>
+<div class="math" id="ceiling"></div>
+<p id="factor"></p>
+<p class="math" id="example"></p>
+<p class="small" id="lastTerm"></p>
+</details>
+<details id="matrix">
+<summary>读数和极点从哪里来？</summary>
+<p>取 <i>p</i> = <i>r</i> + 1，令 <i>i</i> 从 0 到 <i>r</i> − 1，写 <i>P</i>(<i>X</i>) = ∑<sub>i</sub> <i>x</i><sub>i</sub><i>X</i><sup>i</sup>，固定 <i>x</i><sub>0</sub> = 1。第 <i>i</i> 个二阶块为</p>
+<div class="formula math"><div class="block"><span>u − 2<sup>i</sup>t/2</span><span>1</span><span>x<sub>i</sub> t<sup>p</sup></span><span>2<sup>i</sup>t/2</span></div></div>
+<p>每块取 <i>t</i> = 0 时等于 <i>u</i> 的那根，再把所取的根相加。保留到 <i>t</i><sup>q</sup>，其中 <i>q</i> = <i>p</i> + <i>n</i>，<i>n</i> ≥ <i>r</i> − 1。费用 <i>B</i><sub>q</sub> 是整段在 <i>u</i> = 0 的最大极点阶。这里只看从 <i>q</i> = 2<i>r</i> 开始的连续预算。</p>
+<p>把第 <i>i</i> 块的根写成 <i>u</i> − 2<sup>i</sup><i>t</i>/2 + <i>w</i>，便有 <i>w</i>(<i>u</i> − 2<sup>i</sup><i>t</i> + <i>w</i>) = <i>x</i><sub>i</sub><i>t</i><sup>p</sup>。首项 <i>x</i><sub>i</sub><i>t</i><sup>p</sup> / (<i>u</i> − 2<sup>i</sup><i>t</i>) 展开后，在 <i>t</i><sup>p+j</sup> 处，<i>u</i><sup>−j−1</sup> 的系数合计为</p>
+<div class="math">A<sub>j</sub> = ∑<sub>i</sub> x<sub>i</sub> (2<sup>i</sup>)<sup>j</sup> = P(2<sup>j</sup>).</div>
+<p>含 <i>x</i><sub>i</sub><sup>h</sup> 的项正比于 <i>t</i><sup>hp</sup>(<i>u</i> − 2<sup>i</sup><i>t</i>)<sup>1−2h</sup>。当 <i>h</i> ≥ 2 时，截断内的极点阶至多 <i>n</i> − <i>r</i> + 2。最近 <i>r</i> 个读数至少有一个非零，已能达到这个高度。于是末尾恰有 <i>z</i> 个连续零时，</p>
+<div class="math">B<sub>q</sub> = n + 1 − z.</div>
+<p>每次重新选，可以令最后 <i>r</i> − 1 项全零，最低费用是 <i>n</i> − <i>r</i> + 2。固定菜单只保证每个预算至少省 <i>g</i> 阶。</p>
+</details>
+<footer>穿越与霍奇类　·　数学工作记录　·　AI 辅助整理<br>结论限于给定的二阶块矩阵族与指定的读数，不能据此推断一般霍奇猜想。此页离线运行，不保存输入。</footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const set=(id,v)=>{el(id).textContent=v};
+const val=id=>Number(el(id).value);
+const piece=(tag,cl,text)=>{
+  const node=document.createElement(tag);
+  if(cl)node.className=cl;
+  if(text!==undefined)node.textContent=text;
+  return node;
+};
+function choices(id,start,end,num){
+  const target=el(id);
+  target.replaceChildren();
+  for(let j=start;j<=end;j++)target.add(new Option(String(j),String(j)));
+  target.value=Math.min(end,Math.max(start,num));
+}
+const interval=(a,b)=>a===b?String(a):a+"–"+b;
+const sub=n=>Array.from(String(n),x=>"₀₁₂₃₄₅₆₇₈₉"[x]).join("");
+const nameP=id=>"P"+sub(id+1);
+const slider=el("which");
+let conf,manual=new Set(),page=-1;
+function config(reset=false){
+  const r=val("r"),N=val("N");
+  choices("g",1,r-1,reset?3:val("g"));
+  const g=val("g"),cap=r-g,p=r+1,first=2*r,last=first+N-1,count=Math.ceil(N/cap);
+  const cursor=reset?2:val("which")-(conf?conf.first:first);
+  const pin=reset?0:val("pin");
+  const plans=Array.from({length:count},(_,i)=>{
+    const a=first+i*cap,b=Math.min(last,a+cap-1);
+    return {i,a,b,lo:a-p-g+1,hi:b-p};
+  });
+  conf={r,N,g,p,cap,first,last,count,plans};
+  el("pin").replaceChildren();
+  for(const f of plans)el("pin").add(new Option(nameP(f.i)+" · q "+interval(f.a,f.b),String(f.i)));
+  el("pin").value=Math.min(pin,count-1);
+  slider.min=first;slider.max=last;slider.value=first+Math.max(0,Math.min(cursor,N-1));
+  slider.disabled=N===1;
+  set("maxZeros",r-1);set("capacity",cap);set("minimum",count);
+  set("summary","第一个预算要 "+g+" 个零。每多管一个相邻预算，只需再加 1 个零。"+N+" 个预算分成 "+count+" 组，每组预备一份策略。");
+  set("ceiling","⌈N / (r − g)⌉ = ⌈"+N+" / "+cap+"⌉ = "+count);
+  page=-1;
+  render();
+  copyFixed();
+}
+function budgetButtons(q){
+  const {first,last,cap,N}=conf;
+  const start=first+Math.floor((q-first)/8)*8,end=Math.min(start+7,last);
+  if(page!==start){
+    const box=el("budgets");
+    box.replaceChildren();page=start;
+    for(let j=start;j<=end;j++){
+      const plan=Math.floor((j-first)/cap),b=piece("button",plan%2?"alt":"");
+      b.dataset.q=j;
+      b.setAttribute("aria-label","预算 "+j+"，第 "+(plan+1)+" 份");
+      b.append(piece("strong","","q "+j),piece("span","",nameP(plan)));
+      b.onclick=()=>{slider.value=j;render()};
+      box.append(b);
+    }
+    set("rangeText",N<=8?"":"全部 q = "+interval(first,last)+"。当前显示 "+interval(start,end)+"，移动下方滑块可翻页。");
+    el("rangeText").hidden=N<=8;
+  }
+  for(const b of el("budgets").children)b.setAttribute("aria-pressed",String(+b.dataset.q===q));
+}
+function trailing(n,plan){
+  return plan.lo<=n&&n<=plan.hi?n-plan.lo+1:0;
+}
+function reading(j,f){
+  if(f.lo<=j&&j<=f.hi)return " = 0";
+  let top=1n,bot=1n;
+  for(let i=f.lo;i<=f.hi;i++){
+    if(j>i)top*=1n-(1n<<BigInt(j-i));
+    else{
+      const power=1n<<BigInt(i-j);
+      top*=power-1n;bot*=power;
+    }
+  }
+  const written=top+(bot===1n?"":"/"+bot);
+  return written.length<=14?" = "+written.replace("-","−"):top>0n?" > 0":" < 0";
+}
+function render(){
+  const {r,g,p,first,last,cap,plans,count}=conf;
+  const q=val("which"),n=q-p,base=n+1,target=base-g;
+  const fixed=plans[val("pin")],group=plans[Math.floor((q-first)/cap)];
+  const fresh={lo:n-r+2,hi:n};
+  set("current",q);el("prev").disabled=q===first;el("next").disabled=q===last;
+  budgetButtons(q);
+  el("follow").disabled=fixed.i===group.i;
+  set("limit","末端下标 n = q − (r + 1) = "+n+"。从 "+base+" 阶起算，费用降至 "+target+" 阶或更低就达标。");
+  const box=el("rows");
+  box.replaceChildren();
+  const tight=box.getBoundingClientRect().width/r<24;
+  const policy=(id,title,plan)=>{
+    const z=trailing(n,plan),cost=base-z;
+    const item=piece("div","policy");item.id=id;item.dataset.zeros=z;item.dataset.cost=cost;
+    const heading=piece("div","row"),result=piece("span","val"+(cost>target?" fail":""));
+    result.append("费用 ",piece("strong","",cost)," 阶");
+    heading.append(piece("span","rowname",title),result);
+    const axis=piece("div","axis"+(tight?" tight":""));
+    const strip=piece("div","strip"+(tight?" tight":""));
+    strip.style.gridTemplateColumns=axis.style.gridTemplateColumns="repeat("+r+",minmax(0,1fr))";
+    strip.setAttribute("role","img");
+    strip.setAttribute("aria-label","读数下标 "+(n-r+1)+" 至 "+n+"，零点下标 "+interval(plan.lo,plan.hi)+"，末尾连续 "+z+" 个零。");
+    if(tight)axis.append(piece("span","","j = "+(n-r+1)),piece("span","","读数下标"),piece("span","",n));
+    for(let j=n-r+1;j<=n;j++){
+      const zero=plan.lo<=j&&j<=plan.hi;
+      if(!tight)axis.append(piece("span","",j));
+      const tile=piece("span",zero?"zero":j>n-g?"blocked":"",zero?"0":"•");
+      tile.title="A"+sub(j)+(zero?" = 0":" ≠ 0");
+      strip.append(tile);
+    }
+    const brace=piece("i","brace"),gap=tight?1.5:4;
+    brace.style.width="calc("+100*g/r+"% - "+(1-g/r)*gap+"px)";
+    strip.append(brace);
+    const label=piece("p","source","置零下标 "+interval(plan.lo,plan.hi)+"，末尾省 "+z+" 阶。");
+    label.append(piece("b",z>=g?"green":"warm",z>=g?"达标":"还差 "+(g-z)+" 阶"));
+    item.append(heading);
+    if(id==="fixedRow")item.append(axis);
+    item.append(strip,label);
+    box.append(item);
+  };
+  policy("fixedRow","固定 "+nameP(fixed.i),fixed);
+  policy("menuRow","菜单选 "+nameP(group.i),group);
+  policy("freeRow","每次重选",fresh);
+  const sf=trailing(n,fixed),sm=trailing(n,group),diff=r-1-sm;
+  set("result",fixed.i===group.i?"固定的 "+nameP(fixed.i)+" 正好管到这一阶。":"固定的 "+nameP(fixed.i)+" 少省了 "+(g-sf)+" 阶，换到 "+nameP(group.i)+" 就够了。");
+  set("reason","菜单中已备好 "+count+" 份，按预算取用。"+(diff?"若允许为这个预算另写多项式，还能再省 "+diff+" 阶。":"这一阶从菜单取用也能达到重选的最低费用。")+(group.b-group.a+1<cap?"末组只放了刚好覆盖本组的零点。":""));
+  const countZeros=fixed.hi-fixed.lo+1;
+  const j=n-sf;
+  set("example","A"+sub(n)+" = "+nameP(fixed.i)+"(2"+Array.from(String(n),i=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[i]).join("")+")"+reading(n,fixed));
+  set("lastTerm","固定这份策略时，最后一个非零读数为 A"+sub(j)+reading(j,fixed)+"。它出现在 t 的 "+(p+j)+" 次，留下 "+(j+1)+" 阶极点。大分数或大整数只标正负。");
+  set("factor","此时 "+nameP(fixed.i)+" 负责 q = "+interval(fixed.a,fixed.b)+"，末端 n = "+interval(fixed.a-p,fixed.b-p)+"。零点下标从 "+fixed.lo+" 到 "+fixed.hi+"，共 "+countZeros+" 个。");
+}
+function copyFixed(){
+  const f=conf.plans[val("pin")];manual.clear();
+  for(let j=f.lo;j<=f.hi;j++)manual.add(j);
+  paintManual(true);
+}
+function paintManual(rebuild){
+  const {first,last,p,g,r,cap}=conf;
+  if(rebuild){
+    const grid=el("roots");grid.replaceChildren();
+    for(let j=first-p-g+1;j<=last-p;j++){
+      const b=piece("button","",j);
+      b.dataset.j=j;b.setAttribute("aria-label","读数下标 "+j);
+      b.onclick=()=>{
+        if(manual.has(j))manual.delete(j);
+        else if(manual.size<r-1)manual.add(j);
+        paintManual(false);
+      };
+      grid.append(b);
+    }
+  }
+  for(const b of el("roots").children){
+    const active=manual.has(+b.dataset.j);
+    b.setAttribute("aria-pressed",String(active));b.disabled=!active&&manual.size>=r-1;
+  }
+  const hit=[];
+  for(let q=first;q<=last;q++){
+    let j=q-p;
+    while(j>q-p-g&&manual.has(j))j--;
+    if(j===q-p-g)hit.push(q);
+  }
+  const runs=[];
+  for(let i=0;i<hit.length;){
+    let lastI=i;
+    while(lastI+1<hit.length&&hit[lastI+1]===hit[lastI]+1)lastI++;
+    runs.push(interval(hit[i],hit[lastI]));i=lastI+1;
+  }
+  set("manualCount","已用 "+manual.size+" / "+(r-1)+" 个零点，覆盖 "+hit.length+" 个预算。"+(hit.length===Math.min(conf.N,cap)?"已达到本段上限。":""));
+  set("manualResult",(hit.length?"达标的 q 为 "+runs.join("、")+"。":"当前没有预算达标。")+(manual.size===r-1?"零点已用完，先撤销一个才能换位置。":""));
+}
+function reset(){
+  choices("r",2,42,5);choices("N",1,84,8);config(true);
+}
+el("reset").onclick=reset;
+for(const id of ["r","g","N"])el(id).addEventListener("change",()=>config());
+slider.addEventListener("input",render);
+el("prev").onclick=()=>{slider.stepDown();render()};
+el("next").onclick=()=>{slider.stepUp();render()};
+el("pin").onchange=render;
+el("follow").onclick=()=>{el("pin").value=Math.floor((val("which")-conf.first)/conf.cap);render()};
+el("clear").onclick=()=>{manual.clear();paintManual(false)};
+el("copy").onclick=copyFixed;
+window.addEventListener("resize",render);
+reset();
+</script>
+</body>
+</html>

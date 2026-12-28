@@ -409,6 +409,14 @@ First two bounds 188395 465118
 25958171/32 811193
 All 423 states cross-checked; 358 admissible in the recurrence. PASS
 Exit 0
+$ python -B verify_turn.py
+sha256 d6239715e38383d7fa527b916340a264e2ec06a5b07bc86e44f7610f714d5b43
+Common first jet: distinct maxima at 62, equal at 63. Exact cycle test PASS.
+Direct expansions: 300 profiles. Cost, maximal ratios and power readings agree.
+All zero patterns at r=2..6, N=8. Minima by exact cover agree.
+Companion at (42,3): {5165: (5165,), 5166: (5166,), 5207: (5166, 5207), 5208: (5208,)}
+123 companion matrices. All four threshold tests PASS.
+Exit 0
 $ python -B verify_walls.py
 sha256 fbf96facbec98c074e939c28eed1630c3b44edf2093eb131564009f9fbc0e2e2
 Max |row coordinate|, max |normal coordinate|: 12 216
