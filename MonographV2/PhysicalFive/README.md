@@ -4,7 +4,7 @@ This is the recovered predecessor of the Section 10.7 counting
 argument. Its [endpoint](Lean/StructureCompetition/Physical45/FiveVerifiedFinal.lean)
 concerns the strict fiber over a specified target and the analytic
 continuations of its ten branches. The [plan](Plan.json) identifies the
-1,278 original modules and 358 additional modules by source hash.
+1,278 original modules and 376 additional modules by source hash.
 The latter include the [unordered calculation](Lean/StructureCompetition/Physical45/FiveUnorderedGate.lean),
 [transition lemmas](Lean/StructureCompetition/Transition45/ThreeToTen.lean),
 [the square root charts](Lean/PhysicalRadicalSeven.lean), and two proposed
@@ -46,3 +46,5 @@ The seven-site calculation now includes all twenty-one local derivative rows and
 The [selection theorem](Lean/Chapter10SelectFinal.lean) keeps the same roots for the real minors and all choices of retained clusters. The [marked rays](Lean/PhysicalMarkedRays.lean) give the two near-zero positions, a column-replacement formula and the simultaneous witnesses in each cone. The positive-spacing argument treats solutions before imposing regularity.
 
 The [analytic implementation](Lean/SevenAnalyticCrossing.lean) constructs weights for the seven products and the readout on a common ordinary neighborhood. The [target statement](Lean/SevenOrdinaryTargets.lean) exhibits a transverse crossing distinct from the center in every neighborhood. The [historical arithmetic](Lean/Chapter10Legacy101.lean) verifies the additional reduction at 101, including the lift required to cancel the factors in the displayed denominators.
+
+The [historical derivative table](Lean/Chapter10Matrix101Read.lean) compares both sizes of Jacobians at 101. Its arithmetic checks cover the seven reduced matrices and their seven full counterparts, the determinants 20 and 5 and a single direction separating the seven first responses. The independent proof of real transversality above uses 421.
