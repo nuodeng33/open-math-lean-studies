@@ -1,0 +1,56 @@
+import DynamicPolicy
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["ScalarDecision.", "HasStrictFDerivAt.map_nhds_eq_of_surj", "_private.CycleBasis.", "SpectralMenu.", "OrderWindow.", "TraceCost.", "BoundaryGram.",
+          "SupportChoice.", "StructureCompetition.", "Reselection.", "PoleSequence.",
+          "LetterCost.","AffineLift.","LogRank."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``BoundaryGram.optimal_policy ``BoundaryGram.covers_tree
+  proofChain env ``BoundaryGram.optimal_policy ``BoundaryGram.refit_iff
+  proofChain env ``BoundaryGram.optimal_policy ``ScalarDecision.adaptive_minimum
+  proofChain env ``BoundaryGram.optimal_policy ``ScalarDecision.unavoidable
+  proofChain env ``BoundaryGram.optimal_policy ``ScalarDecision.path_reply
+  proofChain env ``BoundaryGram.optimal_policy ``ScalarDecision.all_scales
+  proofChain env ``BoundaryGram.optimal_policy ``ScalarDecision.chart_move_near
+  proofChain env ``BoundaryGram.optimal_policy ``ScalarDecision.waves_full
+  proofChain env ``BoundaryGram.optimal_policy ``OrderWindow.double_zero
+  proofChain env ``BoundaryGram.optimal_policy ``OrderWindow.count_support
+  proofChain env ``BoundaryGram.optimal_policy ``BoundaryGram.positive_realization_exact
+  proofChain env ``BoundaryGram.optimal_policy ``ScalarDecision.recurrence_exact
+  proofChain env ``BoundaryGram.optimal_policy ``ScalarDecision.hankel_any
+  proofChain env ``BoundaryGram.optimal_policy ``OrderWindow.shifted_injective
+  proofChain env ``BoundaryGram.optimal_policy ``OrderWindow.sign_bound
+  proofChain env ``BoundaryGram.optimal_policy ``TraceCost.Data.boundary
+  proofChain env ``ScalarDecision.unavoidable ``ScalarDecision.all_pairs
+  proofChain env ``ScalarDecision.unavoidable ``OrderWindow.positive_multiplicities
+  proofChain env ``ScalarDecision.unavoidable ``OrderWindow.double_unique
+  proofChain env ``ScalarDecision.unavoidable ``HasStrictFDerivAt.map_nhds_eq_of_surj
+  proofChain env ``ScalarDecision.adaptive_minimum ``ScalarDecision.implement
+  proofChain env ``ScalarDecision.adaptive_minimum ``ScalarDecision.explicit_decoder
+  proofChain env ``ScalarDecision.adaptive_minimum ``ScalarDecision.propagate
+  proofChain env ``ScalarDecision.all_pairs ``ScalarDecision.distinct_near
+  proofChain env ``ScalarDecision.generic_scale ``ScalarDecision.all_scales
