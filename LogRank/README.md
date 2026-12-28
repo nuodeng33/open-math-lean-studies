@@ -17,10 +17,13 @@ Let $D$ be the minimum deterministic communication cost and $r$ the real rank of
 | [Rounds.deep_protocol](Lean/LogRank/DeepProtocol.lean) | Let $k=m+1$ and $b=v^k$ for natural $m,v$. If $v\ge 2^{32768k^2}$ and $r\le b^m$, there is a protocol of cost at most $b^{8500}$ |
 | [Rounds.deep_power](Lean/LogRank/DeepResult.lean) | If $m\ge 1$ and $r\ge 2^{262144m^4}$, then $D^m\le r^{17000}$ |
 | [Rounds.deep_uniform](Lean/LogRank/DeepResult.lean) | For every $r$, $D\le\exp(782000(1+\ln(1+r))^{3/4})$ |
+| [Grade.protocol](Lean/LogRank/GradeResult.lean) | For $k=m+1$ and $b=v^k$, it suffices to take $v\ge(2k+2)^{65536}$ and $r\le b^m$ for the same $b^{8500}$ cost |
+| [Grade.power_bound](Lean/LogRank/GradeResult.lean) | If $m\ge1$ and $r\ge(m+1)^{393216m^2}$, then $D^m\le r^{17000}$ |
+| [Grade.uniform](Lean/LogRank/GradeResult.lean) | With $J=1+\ln(1+r)$, one has $D\le\exp(21335000\sqrt{J(1+\ln J)})$ |
 
 The earlier integer bound in `Rounds.rate` is vacuous at small ranks where the exponent is zero. Its asymptotic order is $\exp(O(\log r/\log\log r))$. The last row improves that order for large ranks. A proof of the conjecture would have to give $(1+\log r)^{O(1)}$ with a fixed exponent. The constants in the table are chosen for verification.
 
-The proof builds on the interpolation and independent-pair ideas of [Song and Zhang](https://www.microsoft.com/en-us/research/wp-content/uploads/2026/12/log_rank_o_1_bound_2026.pdf) and [Luo](https://hexagonmath.org/pdf/2612.02635v1). Subpolynomial communication was previously established in those works. Luo gives the stronger quantitative upper bound $\exp(O(\sqrt{\log r\log\log r}))$. The present verification derives its own bounds from the protocol definitions. It does not assume either paper's estimates.
+The proof builds on the interpolation and independent-pair ideas of [Song and Zhang](https://www.microsoft.com/en-us/research/wp-content/uploads/2026/12/log_rank_o_1_bound_2026.pdf) and [Luo](https://hexagonmath.org/pdf/2612.02635v1). Subpolynomial communication was previously established in those works. The last row attains the same asymptotic order as [Luo, Theorem 1.1](https://hexagonmath.org/pdf/2612.02635v1#page=1), namely $\exp(O(\sqrt{\log r\log\log r}))$. The present verification derives its own bounds from the protocol definitions. It does not assume either paper's estimates.
 
 ### Where the bound comes from
 
@@ -38,6 +41,16 @@ The [long-round proof](Lean/LogRank/DeepRound.lean) keeps the measurement horizo
 * [Damping](Lean/LogRank/JetDampCut.lean) a split by $2^{-l}$ on words of actual length $l$ gives a contraction. [ScaledPasses](Lean/LogRank/ScaledPasses.lean) pays for the enlarged coordinates and the retained list at each anchor. [Propagation](Lean/LogRank/ScaledPropagation.lean) permits any admissible later probe. [DeepMonitoring](Lean/LogRank/DeepMonitoring.lean) bounds the measurements of the full quadratic at all orders from $1$ to $2k$.
 * [Square.refit_deep](Lean/LogRank/SquareDeep.lean) uses the even orders. The short moment matrix is compared with a [projection of the longer one](Lean/LogRank/SquareDeepProject.lean). The tail is charged to the additional dilation. The estimate depends exponentially on $k^3$ and only linearly on the full length. A final projection keeps the fitted sign differences exact on all rows.
 * [LongAlphabet](Lean/LogRank/LongAlphabet.lean) bounds the dictionary size. [LongMaskEnergy](Lean/LogRank/LongMaskEnergy.lean) pays the factorial weight of each word separately. [LongAsymptoticPower](Lean/LogRank/LongAsymptoticPower.lean) selects an integer $v$ with $r\le b^m\le r^2$ at the indicated threshold. The [real bound](Lean/LogRank/LongAsymptotic.lean) includes small ranks via $D\le r+1$.
+
+### Graded coordinates and measurements of all orders
+
+For [Grade.uniform](Lean/LogRank/GradeResult.lean), a word carries its ordinary length and the sum of the positive integer weights assigned to its letters. The initial bounds are both $k$. One [round](Lean/LogRank/GradeRound.lean) replaces these two bounds $K,B$ by $4K,8kB$. It uses $2k$ measurements and reduces the coefficient norm bound by a factor of $b$.
+
+* [GradeBroad](Lean/LogRank/GradeBroad.lean) allows moment vectors to take arbitrary values on overweight words. The orthogonal projection fixes all true evaluations. Its residual has support on the allowed words. This lets the proof use ordinary words throughout and still count only [active letters](Lean/LogRank/GradeGrowth.lean).
+* The two sides of a split use factors $\gamma\beta$ and $\beta$, with $\gamma=2k$ and $\beta=1+1/\gamma$. Their reciprocals add to one. The resulting [contraction](Lean/LogRank/SkewCut.lean) charges only $\beta$ to the old coordinates. [GradeSplit](Lean/LogRank/GradeSplit.lean) includes the extra damping on the exposed index before projecting the remaining array.
+* [CutRankSupport](Lean/LogRank/CutRankSupport.lean) bounds the number of probe columns needed by all anchors using a common index set. The discarded part contributes to the operator estimate. Every surviving fit still gives the required sign differences on all rows. [GradePass](Lean/LogRank/GradePass.lean) propagates the bounds to probes chosen after the data have been extended. The weight count in [GradeSize](Lean/LogRank/GradeSize.lean) increases additively in the exponent for each pass.
+* [GradeWatch](Lean/LogRank/GradeWatch.lean) tests every order from $1$ to $2k$. The [finite moment computation](Lean/LogRank/FastInvWick.lean) and [series identity](Lean/LogRank/FastInvIdentity.lean) feed the [inversion bound](Lean/LogRank/FastInvInverse.lean). The price in [GradeRecover](Lean/LogRank/GradeRecover.lean) is now $[2(2k+1)]^{128k}(2K+1)b^{-8}$ for the fourth power of the recovered norm before rescaling. The coefficient support bound follows by comparing the [two word lengths](Lean/LogRank/GradeRecoverSnap.lean) only on the required columns of the moment matrix.
+* [GradeMany](Lean/LogRank/GradeMany.lean) iterates on a single sequence of enlarged data sets. The final restriction to active letters preserves every evaluation. [CoupledAsym](Lean/LogRank/CoupledAsym.lean) optimizes the integer parameter and handles small ranks. The audit traces the final bound to these steps and the monograph's finite-cover theorem.
 
 ## Quadratic communication and low-rank changes of the output
 

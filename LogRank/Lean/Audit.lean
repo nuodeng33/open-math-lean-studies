@@ -379,6 +379,18 @@ open Lean
 #print axioms LogRank.Rounds.deep_power
 #print axioms LogRank.Rounds.deep_uniform
 
+#print axioms LogRank.Jet.crossed_contraction_supported
+#print axioms LogRank.Jet.skew_cut_contractive
+#print axioms LogRank.Square.refit_deep_fast
+#print axioms LogRank.Square.Fast.inverse
+#print axioms LogRank.Grade.advance
+#print axioms LogRank.Grade.passes
+#print axioms LogRank.Grade.recover
+#print axioms LogRank.Grade.advance_fit
+#print axioms LogRank.Grade.protocol
+#print axioms LogRank.Grade.power_bound
+#print axioms LogRank.Grade.uniform
+
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -3336,6 +3348,67 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Square.deep_inversion,
     ``LogRank.Rounds.long_size_bound,
     ``LogRank.Rounds.rich_long,
+    ``LogRank.Angle.rich_lists_protocol,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Grade.power_bound, [
+    ``LogRank.Grade.coupled_power,
+    ``LogRank.Grade.protocol,
+    ``LogRank.Grade.rich,
+    ``LogRank.Grade.rich_active,
+    ``LogRank.Grade.active_eval,
+    ``LogRank.Grade.iterate,
+    ``LogRank.Grade.advance_fit,
+    ``LogRank.Grade.normalize,
+    ``LogRank.Grade.refit,
+    ``LogRank.Grade.recover,
+    ``LogRank.Grade.broad_close,
+    ``LogRank.Grade.broad_snapshot,
+    ``LogRank.Grade.watched_measure,
+    ``LogRank.Square.Fast.inverse,
+    ``LogRank.Square.Fast.lift_identity,
+    ``LogRank.Square.Fast.wick_eval,
+    ``LogRank.Grade.passes,
+    ``LogRank.Grade.advance,
+    ``LogRank.Grade.width_grow,
+    ``LogRank.Grade.clean_next,
+    ``LogRank.Grade.charge_broad,
+    ``LogRank.Grade.transfer_measure,
+    ``LogRank.Jet.skew_cut_contractive,
+    ``LogRank.Jet.crossed_contraction_supported,
+    ``LogRank.Jet.cut_rank_right,
+    ``LogRank.Jet.crossed_contraction_rank,
+    ``LogRank.Jet.no_witness_rank,
+    ``LogRank.Angle.rich_lists_protocol,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Grade.uniform, [
+    ``LogRank.Grade.coupled_real,
+    ``LogRank.Grade.coupled_root_log,
+    ``LogRank.Grade.protocol,
+    ``LogRank.Grade.rich,
+    ``LogRank.Grade.rich_active,
+    ``LogRank.Grade.active_eval,
+    ``LogRank.Grade.iterate,
+    ``LogRank.Grade.advance_fit,
+    ``LogRank.Grade.normalize,
+    ``LogRank.Grade.refit,
+    ``LogRank.Grade.recover,
+    ``LogRank.Grade.broad_close,
+    ``LogRank.Grade.broad_snapshot,
+    ``LogRank.Grade.watched_measure,
+    ``LogRank.Square.Fast.inverse,
+    ``LogRank.Square.Fast.lift_identity,
+    ``LogRank.Square.Fast.wick_eval,
+    ``LogRank.Grade.passes,
+    ``LogRank.Grade.advance,
+    ``LogRank.Grade.width_grow,
+    ``LogRank.Grade.clean_next,
+    ``LogRank.Grade.charge_broad,
+    ``LogRank.Grade.transfer_measure,
+    ``LogRank.Jet.skew_cut_contractive,
+    ``LogRank.Jet.crossed_contraction_supported,
+    ``LogRank.Jet.cut_rank_right,
+    ``LogRank.Jet.crossed_contraction_rank,
+    ``LogRank.Jet.no_witness_rank,
     ``LogRank.Angle.rich_lists_protocol,
     ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
 
