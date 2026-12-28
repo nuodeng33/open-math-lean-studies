@@ -194,6 +194,30 @@ a 5 center 275 normalized degree 35291773913344000
 a 11 center 1331 normalized degree 322864708561913968273408
 PASS
 Exit 0
+$ python -B verify_gale.py
+sha256 79adcffe3c0d1df3b6fe8e5ee70ed42a2271cbe4de2c18f4fb95c4de9e4c2ce0
+correlation 2 2 [(-1, 1), (1, 1)] 1
+correlation 3 9 [(-1, 6), (2, 3)] 2
+correlation 4 64 [(-6, 2), (-2, 30), (2, 30), (6, 2)] 6
+correlation 5 625 [(-6, 200), (-1, 120), (4, 300), (24, 5)] 24
+representatives selected rejected signed unsigned 64 32 32 -32 0
+quartic phase cells ['012 0 0 012', '0 012 0 12', '0 0 012 012', '012 12 012 12']
+quartic minor ['110000', '100000', '001000', '000110', '000011', '000100']
+quartic mod 97 ranks [16, 16, 26]
+squares 2 3 16 1
+squares 3 2 108 2
+squares 3 4 972 2
+squares 4 1 512 6
+squares 4 3 8192 6
+squares 5 2 50000 24
+squares 5 4 1250000 24
+triangular 2 1
+triangular 3 2
+triangular 4 6
+triangular 5 24
+triangular 6 120
+triangular 7 720
+Exit 0
 $ python -B verify_hodge_grid.py
 sha256 31211c56616f33c7280d79a7389bec2cb73a907c8f58c95b0486c248c63f6a7f
 angle 19105375 (13904, 7979, -17064) 0.001225462894175881
