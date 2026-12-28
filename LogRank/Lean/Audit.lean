@@ -395,6 +395,13 @@ open Lean
 #print axioms LogRank.NilTest.failure_at
 #print axioms LogRank.NilTest.late_boolean
 
+#print axioms LogRank.NilTest.linear_obstruction
+#print axioms LogRank.NilTest.linear_inverse_obstruction
+#print axioms LogRank.NilTest.CoversFits.card
+#print axioms LogRank.NilTest.CoversInverse.card
+#print axioms LogRank.NilTest.covers_range
+#print axioms LogRank.NilTest.covers_inverse_range
+
 private def expected : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -3437,6 +3444,45 @@ private def expected : List (Name × List Name) := [
     ``LogRank.NilTest.bounded_mixChain,
     ``LogRank.NilTest.dot_zero,
     ``LogRank.Square.refit_deep_fast,
+    ``LogRank.Square.Fast.inverse]),
+  (``LogRank.NilTest.linear_obstruction, [
+    ``LogRank.NilTest.linear_failure,
+    ``LogRank.NilTest.Miss.band,
+    ``LogRank.NilTest.packed_exists,
+    ``LogRank.NilTest.compress_path,
+    ``LogRank.NilTest.Blocks.distinct_realized,
+    ``LogRank.NilTest.Blocks.distinct_step,
+    ``LogRank.NilTest.generate_path,
+    ``LogRank.NilTest.transport_sum,
+    ``LogRank.NilTest.lift_tube,
+    ``LogRank.NilTest.Packed.pick,
+    ``LogRank.NilTest.linear_scales,
+    ``LogRank.NilTest.lift_cube_lower,
+    ``LogRank.Grade.recover,
+    ``LogRank.Square.Fast.inverse]),
+  (``LogRank.NilTest.linear_inverse_obstruction, [
+    ``LogRank.NilTest.Packed.inverse_gap,
+    ``LogRank.NilTest.Packed.pick,
+    ``LogRank.NilTest.lift_moment,
+    ``LogRank.NilTest.LiftMoment.sample_cost,
+    ``LogRank.NilTest.LiftMoment.alt_bound,
+    ``LogRank.NilTest.inverse_scales,
+    ``LogRank.NilTest.late_read,
+    ``LogRank.Square.Fast.inverse,
+    ``LogRank.NilTest.Blocks.distinct_step,
+    ``LogRank.NilTest.generate_path,
+    ``LogRank.NilTest.lower_eval]),
+  (``LogRank.NilTest.CoversFits.card, [
+    ``LogRank.NilTest.linear_obstruction,
+    ``LogRank.NilTest.CoversFits.band,
+    ``LogRank.NilTest.hits_many]),
+  (``LogRank.NilTest.CoversInverse.card, [
+    ``LogRank.NilTest.linear_inverse_obstruction,
+    ``LogRank.NilTest.CoversInverse.band,
+    ``LogRank.NilTest.hits_many]),
+  (``LogRank.NilTest.covers_range, [
+    ``LogRank.Grade.recover]),
+  (``LogRank.NilTest.covers_inverse_range, [
     ``LogRank.Square.Fast.inverse])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do

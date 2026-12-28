@@ -68,3 +68,4 @@ public import LogRank.PanelRobust
 public import LogRank.DeepResult
 public import LogRank.GradeResult
 public import LogRank.NilResult
+public import LogRank.LiftSchedule

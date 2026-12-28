@@ -64,6 +64,24 @@ Let $z_X=\tau 1_X$ with $\tau>0$ and use the empty subset as the anchor. After d
 
 The [algebraic version](Lean/LogRank/NilProjection.lean) gives exact zero measurements with an orthogonal projection onto the range of the truncated Hankel matrix after deleting its constant row. The projection need not be a moment projection of any finite point set. Its [recursion](Lean/LogRank/NilGenerate.lean) uses a real zero of $\sum_{i=0}^p\binom pi^2(-t)^i$ to kill the remaining cross term in a quotient by powers of individual variables. A [deformation](Lean/LogRank/NilDeform.lean) preserves the prescribed two values on finite cubes. [Compactness](Lean/LogRank/NilTube.lean) makes the bounds uniform over scale-dependent probes, and [alternating sums](Lean/LogRank/NilCube.lean) give the lower bound on every refit. The initial coefficients need not be minimum norm. This obstruction applies to shortening the uniform lemma. It puts no lower bound on the communication of a general table.
 
+### How many orders have to be measured?
+
+The same obstruction can be placed in a specific interval of orders. The [order sets](Lean/LogRank/LiftSchedule.lean) below are chosen before seeing the input. Write $T$ for any finite set of nonnegative integers, with gaps allowed. The prefactor $C$ in a putative bound may depend arbitrarily on the degree parameters and on $T$.
+
+| Guarantee for every input | Necessary measurements | A sufficient set |
+| --- | --- | --- |
+| [CoversFits](Lean/LogRank/LiftOrders.lean), a graded refit through degree $2d$ with price $C\epsilon$ for the fourth power of its norm, even with unit weights and a single signed Boolean column | $T$ meets $(s,2s]$ for every integer $1\le s\le k/6$, for any fixed $d\ge 2k$ | $\{1,\ldots,2k\}$ with the price in [Grade.recover](Lean/LogRank/GradeRecover.lean) |
+| [CoversInverse](Lean/LogRank/LiftSchedule.lean), a fourth-power pairing bound of $C\eta$ with the Hankel error in [Fast.inverse](Lean/LogRank/FastInvInverse.lean), for input degree at most $k$, word cap $2k$, and orthogonal projection onto the positive-degree moment span | $T$ meets $(s,2s]$ for every integer $1\le s\le(k+1)/2$ | $\{1,\ldots,2k\}$ with the price in that theorem |
+
+In both cases $k\ge 1$. The highest required order grows at least linearly with $k$. Taking disjoint intervals with $s=1,2,4,\ldots$ proves a logarithmic lower bound on the **number** of distinct orders. The two conclusions are different. No linear lower bound on that number is claimed.
+
+The [compression identity](Lean/LogRank/LiftCompress.lean) replaces a word in the old letters by a single new letter. For $s\ge 1$, every original polynomial supported on those words and without a constant term admits an expression of physical degree at most $s$ that agrees on sums of up to $s$ lifted points. The proof groups repeated choices of the same point and keeps multiplicities. [Multilinearity](Lean/LogRank/LiftTransport.lean) transfers these identities to probe columns in the span of the corresponding evaluations, and [one scale](Lean/LogRank/LiftPick.lean) works for all admissible probes through order $s$. Above $2s$ the quadratic readout is zero by degree when each probe column has zero constant coordinate.
+
+* [linear_obstruction](Lean/LogRank/LiftResult.lean) uses this construction for a signed Boolean column. The [cost bound](Lean/LogRank/LiftCube.lean) holds for every output fit regardless of support. On that very input a test at an order in $(s,2s]$ exceeds its allowed threshold by [graded recovery](Lean/LogRank/LiftGrade.lean).
+* [linear_inverse_obstruction](Lean/LogRank/LiftInv.lean) uses a [normalized alternating sum](Lean/LogRank/LiftMoment.lean) and the orthogonal projection onto the true positive moment space. Completing the missing long entries gives the required [approximate Hankel estimate](Lean/LogRank/LiftMomentCost.lean). The [large later test](Lean/LogRank/LiftInvLate.lean) uses the same projection and coefficient pair. Its probe is fixed by the projection.
+
+These examples use very large but finite alphabets. The lower bounds on measurements concern the stated uniform guarantees. They do not assert that every input requires a long measurement, or that a particular table from the protocol construction must follow these examples.
+
 ## Quadratic communication and low-rank changes of the output
 
 [BlockLift.necessary_two](Lean/LogRank/BlockExponent.lean) proves that every positive real exponent in a valid uniform log-rank bound must be at least $2$. The constant $C>0$ can be arbitrary, and the assertion includes the additive $+C$. The existence of *any* fixed exponent is still unresolved here.
