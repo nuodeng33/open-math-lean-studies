@@ -123,6 +123,17 @@ forced five 0x3b249b3c6 16 1296
 491 pairs Counter({17: 214, 18: 167, 16: 88, 19: 22}) Counter({1: 395, 3: 91, 5: 5}) Counter({2: 388, 1: 98, 4: 5}) 12 8295526
 PASS
 Exit 0
+$ python -B verify_dwork_groups.py
+sha256 6534b2d458c6be4a7e7b48dea2ab550d77e505b7ef1d3ef697e4a850a934c7f5
+prime-split types at 5 slots: families, total, max degree = (10, 61, 16)
+prime-split types at 7 slots: families, total, max degree = (60, 2425, 64)
+d=30 slots=13 extras=1 fiber=9 characters=34560 prime=31 root=3 grouped=24 raw=7
+d=30 slots=15 extras=3 fiber=9 characters=1935360 prime=31 root=3 grouped=23 raw=8
+d=70 slots=33 extras=9 fiber=23 characters=1115180817760596787200000 prime=71 root=7 grouped=69 raw=69
+d=5 translated minor=24 unit diagonal and strict triangle checked
+d=7 translated minor=720 unit diagonal and strict triangle checked
+PASS: finite tests only. No geometry inferred from modular evaluations.
+Exit 0
 $ python -B verify_fifty.py
 sha256 5adde91fc8fcff80ad35b756502963752ce490d28895d097673f188b4459d418
 Formal multisets by number of distinct graph types
