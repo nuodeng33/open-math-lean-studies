@@ -5,7 +5,7 @@ namespace StructureCompetition.Physical45.Radial.FiveReduction.R151M1085
 noncomputable section
 set_option maxRecDepth 16000
 set_option maxHeartbeats 5000000
-local instance : DecidableEq Dual := inferInstanceAs (DecidableEq (K × K))
+local instance decEqDualBlock2 : DecidableEq Dual := inferInstanceAs (DecidableEq (K × K))
 theorem at16 : ∀ j:Fin 39, actual j 16 = tab j 16 := by decide +kernel
 theorem at17 : ∀ j:Fin 39, actual j 17 = tab j 17 := by decide +kernel
 theorem at18 : ∀ j:Fin 39, actual j 18 = tab j 18 := by decide +kernel
