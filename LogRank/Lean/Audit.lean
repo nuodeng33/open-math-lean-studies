@@ -2273,7 +2273,114 @@ private def expected : List (Name × List Name) := [
     ``LogRank.Corners.local_agree,
     ``LogRank.Corners.both_sparse,
     ``LogRank.Corners.short_lookup,
-    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Charts.minor_of_basis, [
+    ``LogRank.Charts.small_minors]),
+  (``LogRank.Charts.Bounded.cube, [
+    ``LogRank.Charts.Realize.compare,
+    ``LogRank.Charts.Realize.dominate,
+    ``LogRank.Charts.Realize.extreme,
+    ``LogRank.Charts.linear_sum]),
+  (``LogRank.Charts.threshold_code, [
+    ``LogRank.Charts.threshold_size,
+    ``LogRank.Charts.realize_sub,
+    ``LogRank.Charts.different,
+    ``LogRank.Charts.exclude,
+    ``LogRank.Charts.walsh_size,
+    ``LogRank.Charts.walsh_gram,
+    ``LogRank.Charts.Bounded.cube,
+    ``LogRank.Profile.color_vc]),
+  (``LogRank.Charts.chart, [
+    ``LogRank.Charts.minor_of_basis,
+    ``LogRank.Scores.cramer_sum,
+    ``LogRank.Scores.largest]),
+  (``LogRank.Charts.Chart.round, [
+    ``LogRank.Charts.encode,
+    ``LogRank.Charts.threshold_code,
+    ``LogRank.Charts.grid_exists]),
+  (``LogRank.Charts.Chart.classes, [
+    ``LogRank.Charts.bits_small,
+    ``LogRank.Charts.small_payment,
+    ``LogRank.Charts.near_square,
+    ``LogRank.Charts.Chart.round]),
+  (``LogRank.Charts.Chart.keep, [
+    ``LogRank.Charts.Chart.classes,
+    ``LogRank.Charts.select_part,
+    ``LogRank.Charts.row_split,
+    ``LogRank.Charts.col_split]),
+  (``LogRank.Charts.remainder_nonneg, [
+    ``LogRank.Corners.big_gap,
+    ``LogRank.Charts.row_split]),
+  (``LogRank.Charts.Chart.ready, [
+    ``LogRank.Corners.inside_controls,
+    ``LogRank.Saddle.shift_bound,
+    ``LogRank.Corners.endpoint_bound]),
+  (``LogRank.Charts.necessary, [
+    ``LogRank.Corners.obstruction_iff,
+    ``LogRank.Charts.chart,
+    ``LogRank.Charts.Chart.ready,
+    ``LogRank.Charts.Chart.keep,
+    ``LogRank.Charts.pay_extra,
+    ``LogRank.Charts.walsh_gram,
+    ``LogRank.Profile.color_vc]),
+  (``LogRank.Walsh.xor_rank, [
+    ``LogRank.Walsh.diagonalize,
+    ``LogRank.Walsh.square,
+    ``LogRank.Charts.walsh_gram,
+    ``LogRank.Walsh.add_char,
+    ``LogRank.Walsh.cancel]),
+  (``LogRank.Walsh.full, [
+    ``LogRank.Walsh.integer_char,
+    ``LogRank.Walsh.invert]),
+  (``LogRank.Walsh.support_eq, [
+    ``LogRank.Walsh.spectrum]),
+  (``LogRank.Walsh.Multiple.part, [
+    ``LogRank.Walsh.split,
+    ``LogRank.Walsh.char_bit]),
+  (``LogRank.Walsh.depth, [
+    ``LogRank.Walsh.Multiple.large,
+    ``LogRank.Walsh.Multiple.two,
+    ``LogRank.Walsh.Multiple.part,
+    ``LogRank.Walsh.split_size,
+    ``LogRank.Walsh.xor_rank,
+    ``LogRank.Walsh.support_eq,
+    ``LogRank.Walsh.full,
+    ``LogRank.Walsh.lower]),
+  (``LogRank.Walsh.bias_split, [
+    ``LogRank.Walsh.total_add,
+    ``LogRank.Walsh.head_le,
+    ``LogRank.Walsh.tail_eq]),
+  (``LogRank.Walsh.pairing, [
+    ``LogRank.Walsh.Piece.has]),
+  (``LogRank.Walsh.selected, [
+    ``LogRank.Walsh.selected_zero,
+    ``LogRank.Walsh.combine,
+    ``LogRank.Walsh.bias_split,
+    ``LogRank.Walsh.det_step,
+    ``LogRank.Walsh.shear_volume,
+    ``LogRank.Walsh.pairing,
+    ``LogRank.Walsh.triangular,
+    ``LogRank.Walsh.cons_char]),
+  (``LogRank.Walsh.bias_rank, [
+    ``LogRank.Walsh.depth,
+    ``LogRank.Walsh.selected,
+    ``LogRank.Walsh.gram,
+    ``LogRank.Walsh.det_integral,
+    ``LogRank.Walsh.price_bound,
+    ``LogRank.Walsh.bias_bound]),
+  (``LogRank.Walsh.score_rank, [
+    ``LogRank.Walsh.row_rank,
+    ``LogRank.Walsh.translate_rank,
+    ``LogRank.Walsh.bias_rank,
+    ``LogRank.Walsh.row_abs,
+    ``LogRank.Walsh.row_bound]),
+  (``LogRank.Walsh.xor_sampler, [
+    ``LogRank.Walsh.necessary_rank,
+    ``LogRank.Walsh.paid_row,
+    ``LogRank.Walsh.unpaid,
+    ``LogRank.Saddle.row_lower,
+    ``LogRank.Walsh.bias_rank,
+    ``LogRank.Walsh.translate_rank])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

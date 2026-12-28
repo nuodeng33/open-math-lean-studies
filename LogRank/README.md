@@ -1015,6 +1015,28 @@ The rank construction does not automatically minimize the packing. Let $r=8m+1$,
 
 This example rules out deducing short packings just from these uniform inequalities for an arbitrary chosen potential. It does not exclude a better rule for choosing coordinates or constructing potentials. The actual finite strategy menus are small by the Chapter 7 cover correspondence.
 
+## Packing after a change of basis
+
+[Charts.chart](Lean/LogRank/VolumeChart.lean) takes a maximal absolute determinant pivot of full rank $r$. The row coordinates relative to the pivot have all square minors bounded in absolute value by one. A shattered set of $m$ coordinate thresholds with margin $1/k$ allows row replacements realizing any matrix of entry size at most $1/k$ for the determinant comparison. A [Walsh matrix](Lean/LogRank/WalshMinor.lean) of the largest dyadic order at most $m$ gives $m\le2k^2$. Coding the resulting partial threshold words at $k=24H(r)$ yields [classes](Lean/LogRank/EnergyClasses.lean) using at most $100000H(r)^4$ bits. In one class all row coordinates differ by at most $1/(8H(r))$.
+
+In the interior curve construction this makes the [constant coefficient contribution](Lean/LogRank/ChartRemainder.lean) to the first Jensen difference at most $t/16$. Subtracting the constant energy defines the remainder, with nonnegative row differences and unchanged column differences. No payment assertion is made for that remainder alone. If the conjecture fails, [Charts.necessary](Lean/LogRank/VolumeObstruction.lean) forces, for every $h=A H(r)^p$, a single table and color with the following property. For every chart $D$ of the table, chart $E$ of its transpose, and $0<t\le t_r$, at least one of these events occurs on the specified color.
+
+* One column has more than $2^h$ entries with pairwise close row coordinates in $D$ and all ordered distinct row differences for the remainder of $D$ greater than $3t/16$.
+* One row has more than $2^h$ entries with pairwise close column coordinates measured using $E$ and all ordered distinct column differences for the remainder of $D$ greater than $t/4$.
+
+## A logarithmic correlation estimate for XOR tables
+
+For $h:\{0,1\}^n\to\{0,1\}$ let $S=h^{-1}(1)$, and use $r$ for the ordinary real rank of $h(x\oplus y)$. Then [Walsh.bias_rank](Lean/LogRank/WalshBias.lean) proves
+
+$$\sum_{i=1}^n\left|\sum_{x\in S}(-1)^{x_i}\right|\le |S|\lfloor\log_2 r\rfloor.$$
+
+Use zero on the right for the empty set. Fixing any $d$ coordinate bits attains equality for $r=2^d$. The formal upper bound uses two separate facts.
+
+1. [Walsh.xor_rank](Lean/LogRank/XorRank.lean) diagonalizes the $0/1$ matrix. The least common denominator of normalized Walsh coefficients is $2^d$ with $d\le\lfloor\log_2 r\rfloor$. Compare Gopalan, O'Donnell, Servedio, Shpilka and Wimmer, [Theorem 8.1](https://www.cs.columbia.edu/~rocco/Public/4-27-2011-gossw.pdf#page=21), for the sign convention. The [direct proof](Lean/LogRank/DyadicRank.lean) splits two odd coefficients on a separating coordinate, retaining one fewer power of two on each side.
+2. For $b$ the left side and $k=|S|$, [Walsh.selected](Lean/LogRank/SelectedVolume.lean) chooses $k$ characters whose evaluations $M$ on $S$ satisfy $|\det M|=2^s$ with $b+2s\le nk$. Split the first-bit fibers by union and intersection and [subtract paired rows](Lean/LogRank/WalshShear.lean). The matrix $2^{d-n} M^\top M$ has integer entries and nonzero determinant. Hence $nk\le dk+2s$.
+
+In particular the uniform score of $h(u(x)\oplus y)$ is at most its density times $\lfloor\log_2 r\rfloor$ for [any row preprocessing](Lean/LogRank/WalshScores.lean) $u$. For a sampler of the quadratic example with pointwise relative error at most $1/4$, [Walsh.xor_sampler](Lean/LogRank/XorSampler.lean) forces a positive-weight branch with $4\lfloor\log_2 r\rfloor>m$ if every branch has that form. The ranks here are of the full translate tables before preprocessing. In arbitrary samplers the bound holds for the translate family of some branch row at each fixed input row. These results do not bound the complexity of a deterministic protocol, even for XOR.
+
 ## Low-degree tests and the remaining obstruction
 
 [features](Lean/LogRank/Features.lean) evaluates all products of at most $d$ row bits, including the empty product. Its rank $H_X$ is at most $\sum_{j=0}^d \binom{r}{j}$. The transposed construction has rank $H_Y$. By [features_exposes_iff](Lean/LogRank/FeaturesExposure.lean), deleting a set lowers feature rank precisely when a linear combination of those products is nonzero somewhere and zero off that set.

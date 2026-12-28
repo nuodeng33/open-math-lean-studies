@@ -53,3 +53,4 @@ public import LogRank.BarycenterFlow
 public import LogRank.SamplerBarrier
 public import LogRank.CornerMenus
 public import LogRank.LookupContrast
+public import LogRank.XorSampler
