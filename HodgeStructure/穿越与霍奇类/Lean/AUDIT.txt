@@ -58,7 +58,9 @@ SignInput 28b0d36b5ef1fda0e4d267f433ba552ee013010c24b7827209b3e730a9ba376a
 $ lean -j1 --trust=0 -DwarningAsError=true -o SignInput.olean SignInput.lean
 MomentTest 5fa69e8e8f3802f05276e22379a4a6e4605a506b066cc3c745e8c5d9ae626d28
 $ lean -j1 --trust=0 -DwarningAsError=true -o MomentTest.olean MomentTest.lean
-Audit 12ad866a5b476eb6e07ef809826f100b03d981f14e444f39154458235d190b53
+BlockLift 37699e97541423ea0563eacd8bc6f86ef46a272855d71b90598d6cb66fb26917
+$ lean -j1 --trust=0 -DwarningAsError=true -o BlockLift.olean BlockLift.lean
+Audit adcb621aad37ae0bed0e47a59ebfe53ba73015efce43ca38b941aa11c0ad4bce
 $ lean -j1 --trust=0 -DwarningAsError=true -o Audit.olean Audit.lean
 'SignedLoop.detect_not_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SignedLoop.balanced_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -377,7 +379,30 @@ $ lean -j1 --trust=0 -DwarningAsError=true -o Audit.olean Audit.lean
 'CenterCheck.six_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CenterCheck.excludes_five' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CenterCheck.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
-Axiom audit PASS: 317 declarations
+'BlockLift.listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockLift.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockLift.prices' depends on axioms: [propext]
+'BlockLift.block_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockLift.fee_linear' depends on axioms: [propext]
+'BlockLift.score_linear' depends on axioms: [propext, Quot.sound]
+'BlockLift.score_smul' depends on axioms: [propext, Quot.sound]
+'BlockLift.score_add' depends on axioms: [propext, Quot.sound]
+'BlockLift.score_zero' depends on axioms: [propext, Quot.sound]
+'BlockLift.score_prepend' depends on axioms: [propext, Quot.sound]
+'BlockLift.scores' depends on axioms: [propext, Quot.sound]
+'BlockLift.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockLift.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockLift.step_good' depends on axioms: [propext, Quot.sound]
+'BlockLift.step_extra' depends on axioms: [propext]
+'BlockLift.realized' depends on axioms: [propext, Quot.sound]
+'BlockLift.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockLift.positive_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockLift.all_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockLift.first_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockLift.ordinary_total' depends on axioms: [propext, Quot.sound]
+'BlockLift.pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockLift.fifth_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 340 declarations
 $ leanchecker --verbose SignedLoop
 replaying SignedLoop
 $ leanchecker --verbose WindingCost
@@ -436,6 +461,8 @@ $ leanchecker --verbose SignInput
 replaying SignInput
 $ leanchecker --verbose MomentTest
 replaying MomentTest
+$ leanchecker --verbose BlockLift
+replaying BlockLift
 $ leanchecker --verbose --fresh Audit
 replaying Audit with --fresh
 Kernel replay PASS

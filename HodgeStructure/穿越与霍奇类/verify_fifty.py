@@ -201,6 +201,49 @@ def specialization_tests(forms):
     print("Matching count, base test, conditional centre",matchings,67,67*1024*matchings)
 
 
+from functools import cache
+from itertools import product
+
+@cache
+def cost(t, skip):
+    if len(t) == 1:
+        return 0 if skip else (0, 1, 2, 2, 1)[t[0] % 5]
+    n = len(t)//2
+    def add(a, b):
+        return tuple((x+y) % 5 for x, y in zip(a, b))
+    return min(
+        cost(y, skip) + 2*cost(add(y, t[:n]), False)
+                      + 2*cost(add(y, t[n:]), False)
+        for y in product(range(5), repeat=n)
+    )
+
+
+def five_value_tests():
+    rows = []
+    for skip in [False, True]:
+        for k in [1,2]:
+            row=[]
+            t=(k,)
+            for _ in range(3):
+                t = t + tuple(-x % 5 for x in t)
+                row.append(cost(t,skip))
+            rows.append(row)
+    assert rows==[[4,12,28],[4,10,34],[4,12,28],[2,8,32]]
+    H=lambda x,y:2*(x+x**3-3*x*y*y+x*y+2*x*y*(x*x-y*y)) % 5
+    tab=[[H(x,y) for y in range(5)] for x in range(5)]
+    assert tab == [[0,0,0,0,0],[4,0,0,0,1],[0,1,0,4,0],[0,4,0,1,0],[1,0,0,0,4]]
+    for x,y in product(range(5),repeat=2):
+        assert ((x+2*y)**3-(x**3-3*x*y*y)-3*(y**3-3*x*x*y))%5==0
+        avg=sum(H(i*a*c,j*b*c)!=0 for i,j in [(x,y),(y,x)]
+                 for a,b in product([1,-1],repeat=2) for c in [1,2,3,4])
+        assert avg<=8*((x!=0)+(y!=0))
+    assert 223*225*125 < 1024*5*225+(196*194+2*1520)*125 <=224*225*125
+    assert 209*125*9<25*1024*9+8*5*125<=210*125*9
+    print("Costs for dimensions one to three:",rows)
+    print("Reduced two-input test:",tab)
+    print("Conditional lower bound",210*1024*13749310575)
+
+
 def repair(V):
     units=[1<<(4*i) for i in range(12)]
     chosen=set()
@@ -230,5 +273,6 @@ if __name__=='__main__':
     forms=summary()
     residue_test(forms)
     specialization_tests(forms)
+    five_value_tests()
     components(forms)
     repair(forms)

@@ -124,7 +124,7 @@ forced five 0x3b249b3c6 16 1296
 PASS
 Exit 0
 $ python -B verify_fifty.py
-sha256 c40b3c4870212643041621bcfdcb5066b7356954363900f086f9d859b5a32283
+sha256 5adde91fc8fcff80ad35b756502963752ce490d28895d097673f188b4459d418
 Formal multisets by number of distinct graph types
 1 12 12 0
 2 594 524 70
@@ -149,6 +149,9 @@ Additional zeros invisible to these counts 9770
 Two degree-two coefficients, orbit size -125 125 648773868847104000
 Maximum absolute I by number of exponents not divisible by five [453600000, 0, 50400000, 6300000, 17280000, 4680000, 10800000, 5400000, 10080000, 18144000, 18144000]
 Matching count, base test, conditional centre 13749310575 67 943312699929600
+Costs for dimensions one to three: [[4, 12, 28], [4, 10, 34], [4, 12, 28], [2, 8, 32]]
+Reduced two-input test: [[0, 0, 0, 0, 0], [4, 0, 0, 0, 1], [0, 1, 0, 4, 0], [0, 4, 0, 1, 0], [1, 0, 0, 0, 4]]
+Conditional lower bound 2956651746048000
 Visible components: (multisets, ordered words) [(11, 1024), (342050, 60722397700)]
 Zero components of the multiset graph: [(1, 1325), (2, 160), (3, 50), (4, 60), (6, 10), (1275, 1), (7285, 1)]
 Zeros on a shortest path and optimal number with one extra step [((0, 0), 26), ((1, 0), 10), ((2, 0), 10), ((2, 1), 20)]

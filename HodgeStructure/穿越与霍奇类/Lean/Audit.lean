@@ -27,6 +27,7 @@ import FourBlocks
 import OddBudget
 import SignInput
 import MomentTest
+import BlockLift
 
 #print axioms SignedLoop.detect_not_hidden
 #print axioms SignedLoop.balanced_exact
@@ -345,3 +346,26 @@ import MomentTest
 #print axioms CenterCheck.six_moments
 #print axioms CenterCheck.excludes_five
 #print axioms CenterCheck.balance
+#print axioms BlockLift.listed
+#print axioms BlockLift.binary
+#print axioms BlockLift.prices
+#print axioms BlockLift.block_test
+#print axioms BlockLift.fee_linear
+#print axioms BlockLift.score_linear
+#print axioms BlockLift.score_smul
+#print axioms BlockLift.score_add
+#print axioms BlockLift.score_zero
+#print axioms BlockLift.score_prepend
+#print axioms BlockLift.scores
+#print axioms BlockLift.dual
+#print axioms BlockLift.lower
+#print axioms BlockLift.step_good
+#print axioms BlockLift.step_extra
+#print axioms BlockLift.realized
+#print axioms BlockLift.minimum
+#print axioms BlockLift.positive_multiple
+#print axioms BlockLift.all_slices
+#print axioms BlockLift.first_price
+#print axioms BlockLift.ordinary_total
+#print axioms BlockLift.pair_iff
+#print axioms BlockLift.fifth_price
