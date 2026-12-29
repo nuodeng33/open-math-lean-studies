@@ -34,6 +34,156 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### Frequent words and a quadratic tolerance to errors
+
+Use the rank cap $r$, depth $D$, height $H$ and nonempty hard input sets of the [half-unit theorem](#exact-half-unit-errors-on-a-common-restriction) below. Under $D(f)>H(r)(c+H(r))+3$, [Abundant.persistent](Lean/LogRank/AbundantMain.lean) strengthens the conclusion on **one** restriction of rank at most $s$, with $c+1<s\le r$. For $0\le q<c$ let $F$ be the subtable obtained by retaining any fraction at least $2^{-q}$ of each fixed input set. Write $m,n$ for its numbers of rows and columns. Both orientations work for all the following choices.
+
+For any $h+4\le c-q$ take $t=s$. Alternatively choose an integer $j\ge0$ with
+$$
+ 4^j\le s+1,\qquad h+25000\cdot 2^j+4\le c-q,\qquad
+ t=2\big(\lfloor s/4^j\rfloor+1\big).
+$$
+Then [Limits](Lean/LogRank/AbundantLimits.lean) and [Survives](Lean/LogRank/AbundantStable.lean) give the following conclusions.
+
+* **Communication.** For any replacement table $G$ and nonnegative integer $a$ with $D(G)+1+a\le h$, the changed fraction $e$ satisfies $te>1-2^{-a}$. The [signed test](Lean/LogRank/AbundantInteractive.lean) applies more generally to two positive rectangle decompositions. If each colour has positive rectangle cost at most $2^k$ and $k+1+a\le h$, their total score against reward $1$ and error penalty $t$ is strictly below $mn/2^a$.
+* **Many copies.** Erase at most a fraction $1/(128t)$ of the entries. Fix $\ell$ with $8\ell+3\le h$. In **any** colouring of the columns with at most $2^z$ colours, $z+3\le5\ell$, one colour contains all binary words on a common set of $d$ actual rows for $(4+H(t))d\le\ell$. Each word has at least $\lceil n/2^{3\ell+3+z}\rceil$ witnesses. All these [witnesses](Lean/LogRank/AbundantCopies.lean) are distinct columns, and the full rectangle has no erased cells.
+* **A common choice before further deletions.** There are sets $U,V$ of at most $8t\ell$ rows and at least $n/2^{\ell+1}$ columns with no erasures on $U\times V$. For **every** $W\subseteq V$ of size at least $n/2^p$, where $p+2\ell+2\le8\ell$, and every such $d$, some $d$ rows of $U$ realize every word at least $n/2^{p+2\ell+2}$ times in $W$. These $d$ rows may depend on $W$.
+* **Real subspaces.** Complete the erased entries by any bits. For $d\ge1$, $(4+H(t))(d+1)\le\ell$, $1\le J\le2^z$ and $z+3\le5\ell$, the resulting table has $W_J=1/2$, $W_\infty=0$ and $\Gamma=1/2$ at dimension $d$, with the same two-sided perturbation guarantee as below. The single-orientation readout gives the statement for the transpose. Apply the other orientation to the transposed erasures to recover the original orientation.
+
+In the second parameter range, [Square](Lean/LogRank/AbundantSquare.lean) permits an erased fraction $4^j/(512(s+1))$, and $D(G)+2\le h$ implies $e>4^j/(8(s+1))$. Thus a cost linear in $2^j$ allows a quadratic increase in these fractions. The factor $25000$ makes this useful only at large budgets.
+
+The proof [amplifies a sparse minority](Lean/LogRank/AbundantBalance.lean) at the true rank before applying a strip bound. [Successive row choices](Lean/LogRank/AbundantProcess.lean) split all large classes of equal answers while keeping many columns clean. If each possible support missed its required frequency on one word, [removing those words](Lean/LogRank/AbundantPrune.lean) would leave too few traces by Sauer–Shelah. A [weighted count](Lean/LogRank/AbundantShort.lean) for the supports keeps $H(t)$ independent of the length of the process. These implications still require the high-depth hypothesis.
+
+### Interactive predictions and stable determinants on the same inputs
+
+For a nonempty restriction $F$ of the original bits, one may replace $F$ by **any** Boolean matrix $G$ of the same shape. Write $e(F,G)$ for the fraction of entries changed. Set $H(b)=1+\lfloor\log_2 b\rfloor$ for $b>0$, $H(0)=1$, and use nonnegative integer budgets. For a real bit rank cap $r$, define
+$$
+ P(k,b)=k+1+H(b)+4(b+1),\quad
+ E_r(f)=\max_{F}\min_{G,b:\,r e(F,G)\le b}P(D(G),b).
+$$
+Take the value zero for empty input domains. [Spectrum.sandwich](Lean/LogRank/SpectrumEnvelope.lean) proves
+$$
+ E_r(f)\le D(f)+6,\qquad D(f)\le H(r)\big(E_r(f)+H(r)\big)+3.
+$$
+Here $G$ can use an unrestricted interactive protocol. Its real rank need not be bounded by $r$. To prove the upper bound, [weight](Lean/LogRank/SpectrumCredit.lean) each answer by $b+1$ and subtract the rank cap for each error. A [rectangle estimate](Lean/LogRank/SpectrumDensity.lean) finds a block of error at most $(b+1)/r$ for positive $r$ with one answer. Greedy selection excludes it on the hard input sets. The argument extends to two [tests of bounded positive rectangle cost](Lean/LogRank/SpectrumScores.lean).
+
+[Spectrum.joint](Lean/LogRank/SpectrumJoint.lean) proves that the very same two sets used for the half-unit error theorem below can be chosen with these additional properties for **every** permitted submatrix $F$, both orientations and every $q<c$.
+
+* For every $G,b$ with $s e(F,G)\le b$, one has $c-q<P(D(G),b)$.
+* Put $J=1+\ln(s+1)$ and $G_L=1+\ln(2L)$. If $2L\ge1$ and
+  $$
+   2+\left\lfloor\exp(3400017000(\sqrt J+\sqrt{G_L(1+\ln G_L)}))\right\rfloor\le c-q ,
+  $$
+  then the nuclear norm of the sign matrix $S_F$, divided by the square root of its area, exceeds $L$. Let $M$ be **any real matrix**, of any rank, with root mean square error at most $\delta$ relative to $S_F$. Take $B\ge0$ with
+  $$
+       8B H(s+1)+\sqrt{s+1}\,\delta\le L .
+  $$
+  At some order $1\le k\le s+1$ the [mean squared determinant](Lean/LogRank/SpectrumEscape.lean) of $k$ by $k$ submatrices of $M$ exceeds $B^{2k}$. Indices are drawn uniformly and independently **with replacement**. Repeated rows or columns contribute zero. In particular there is an actual minor of magnitude greater than $B^k$.
+* If $|M_{ij}|\le1$, [the order is greater than $B^2$](Lean/LogRank/SpectrumPlenty.lean), and the probability of an actual minor larger than $(B/2)^k$ in absolute value exceeds $(B^2/k)^k/2$. For a changed bit table take $M=S_G$ and $\delta=2\sqrt{e(F,G)}$.
+
+The key [projection](Lean/LogRank/SpectrumFrame.lean) is onto the column space of the **original** sign table. Its nuclear norm is preserved and the squared error cannot increase. The [compressed singular directions](Lean/LogRank/SpectrumMoment.lean) of the proxy pull back to orthonormal frames on the old coordinates, so the ordered sums still refer to minors of $M$ itself. This keeps both the maximum order and the error multiplier [independent of the proxy rank](Lean/LogRank/SpectrumPerturb.lean). The quantitative threshold for the spectral assertion is very large. Neither the threshold nor the envelope inequality bounds general communication by a fixed power of log rank yet.
+
+### Exact half-unit errors on a common restriction
+
+Use $H(t)=1+\lfloor\log_2 t\rfloor$ for $t>0$ and $H(0)=1$. If
+$$
+ D(f)>H(r)(c+H(r))+3
+$$
+for an integer $c\ge1$ and $r$ at least the real bit rank, [Erasure.persistent](Lean/LogRank/ErasureMain.lean) selects an actual restriction, a rank cap $c+1<s\le r$ for it, and nonempty sets of its rows and columns. Fix these sets once. For any $0\le q<c$, keep **any** fraction at least $2^{-q}$ of each. Call this new matrix $F$. Both orientations satisfy the following statements at every allowed budget.
+
+* **Missing cells.** Erase any fraction at most $b/s$ of the entries. If $q+4b+H(s)d\le c$, [more than $d$ coordinates](Lean/LogRank/ErasureForce.lean) realize every binary word on distinct actual labels, with no erased cell in the resulting rectangle. One side supplies the coordinates, the other the labels.
+* **Arbitrary changes.** On changing at most $b/s$ of the entries to any bits, let $G$ denote the changed matrix. For every $d,j\ge1$ with $j\le 2^z$ and $q+4b+z+H(s)d\le c$,
+  $$
+    W_j(G,d)=1/2,\qquad W_\infty(G,d)=0,\qquad\Gamma(G,d)=1/2 .
+  $$
+  The strategies are **all** real linear subspaces of dimension at most $d$. The targets are actual bit vectors in the sup norm. The upper bound uses the line through the constant midpoint. For the [lower bound](Lean/LogRank/ErasureChanged.lean) a strict improvement would allow thresholding readouts at $1/2$ on every unchanged cell. Complementary words on a cube force linear independence even when the coordinate thresholds vary. [Erasure.maximal_of_forbidden](Lean/LogRank/ErasureExact.lean) also gives $W_j-W_\infty\ge1/2-2(\eta+\delta)$ under the [two-sided perturbation hypotheses](Lean/LogRank/VolumeObservation.lean) of the monograph application below.
+* **Randomized prediction.** In the first assertion take $128d$ in place of $d$. On the resulting complete cube, every Boolean prediction matrix of column VC dimension at most $d$ is correct on **strictly fewer than two thirds** of the entries on average. Consequently no mixture of such predictors can reach probability $2/3$ of a correct answer at every unmasked cell. This includes a fresh real rank-$d$ threshold representation at each draw, with no margin bound. Transpose for the other orientation.
+
+The proof starts with [rank descent](Lean/LogRank/ErasureCost.lean). The obstruction gives two input sets where large subsets still have high strip rank measured against **all** opposite inputs. [Greedy selection](Lean/LogRank/ErasureClean.lean) finds high-rank coordinates while retaining a $2^{-4b}$ fraction of labels with no erasures on the selected coordinates. On a basis of at most $s$ coordinates each surviving word determines a whole column of the resulting block. Too few distinct words would force a large class agreeing on the selected coordinates, hence a low-rank strip. A [Sauer–Shelah count](Lean/LogRank/ErasureCube.lean) turns many words into a cube, and [grouping by the menu index](Lean/LogRank/ErasureLibrary.lean) costs only $z$ bits.
+
+### Random sign representations and communication
+
+Suppose a probability distribution of real matrices of rank at most $d$ predicts each entry correctly with probability at least $2/3$. A positive entry predicts true and a nonpositive entry false. [Erasure.RandomSign.protocol](Lean/LogRank/ErasurePublic.lean) gives
+$$
+ D(f)\le128d\,H(r)+1.
+$$
+For success $1/2+x$ with $0<x\le1/2$, the same file gives $D(f)\le H(r)\lfloor 6d\ln(6/x^2)/x^2\rfloor+1$. The first inequality holds even for arbitrary Boolean predictors of column VC dimension at most $d$. See [Lower Bounds for Approximate Sign Rank, Definitions 1.1 and 1.13](https://arxiv.org/abs/2605.01038) for the distinction between approximate and probabilistic sign-rank. The random-matrix assumption here uses the latter quantifiers. The real rank $r$ refers to the original bits.
+
+On $n$ points, [tilting the shatterer count](Lean/LogRank/ErasureSauer.lean) by $t^{|S|}$ gives at most $(1+t)^n t^{-d}$ patterns for $0<t\le1$. For a fixed prediction word, summing $\exp(u\cdot\#\mathrm{correct})$ over all binary targets gives $(1+e^u)^n$. Thus [averaging over the cube](Lean/LogRank/ErasurePressure.lean) bounds accuracy even when one chooses among all patterns separately for each target. Take $u=\ln 2$, $t=1/128$ for the [constant-error estimate](Lean/LogRank/ErasureThird.lean). A basis of actual coordinates then gives the [one-message index plus answer](Lean/LogRank/ErasureDirect.lean).
+
+Two local conditions are equivalent to log-rank. In each, a single orientation suffices on each tested pair of input sets, with all choices allowed to depend on that pair.
+
+1. [Erasure.claim_iff_half](Lean/LogRank/ErasureCriterion.lean) uses [Fit](Lean/LogRank/ErasureHalf.lean). At rank cap $s$ take $h=A H(s)^p$ with fixed integers $A>0,p\ge0$. Inside each nonempty pair of input sets, retain at least $2^{-h}$ of each side and allow arbitrary changes on at most $h/s$ of the retained area for $s>0$. Achieve error **strictly below** $1/2$ with at most $2^h$ spaces of dimension at most $h$. At $s=0$ the edit constraint is vacuous. This changes both the dimension range and the tolerance relative to the half-rank rounding tests below.
+2. [Erasure.claim_iff_test](Lean/LogRank/ErasureIff.lean) uses [Answer](Lean/LogRank/ErasureLocal.lean) with a polynomial budget $c=A H(s)^p$. After paying $q$ for the two retained fractions, each at least $2^{-q}$, and $4b$ for the erasures, require $q<c$ and $q+4b+128d H(s)\le c$. On every completely observed cube there must be a predictor of column VC dimension at most $d$ with average accuracy at least $2/3$. Each cube may use a separate predictor.
+
+The uniform existence assertion in either test is still open here. In the reverse direction a short exact protocol provides a large monochromatic block, so no erasures or changes are needed.
+
+### Separating real rank from factorization cost
+
+Let $S_{xy}=(-1)^{f(x,y)}$. Write $\gamma_2(S)$ for the infimum of $A\ge0$ over exact factorizations $S_{xy}=\langle u_x,v_y\rangle$ in any finite-dimensional real Euclidean space with $\|u_x\|\le1$ and $\|v_y\|\le A$. This quantity differs from the adaptive advantage $\Gamma$ in the monograph. Set
+$$
+ J=1+\ln(r+1),\qquad G=1+\ln(1+\gamma_2(S)),\qquad R(J,G)=\sqrt J+\sqrt{G(1+\ln G)} .
+$$
+For **every** finite Boolean table, [Blend.uniform](Lean/LogRank/BlendNorm.lean) gives
+$$
+ D(f)\le \exp(3400017000\,R(J,G)).
+$$
+When $G(1+\ln J)\le J$, [Blend.improved](Lean/LogRank/BlendNorm.lean) gives $D(f)\le\exp(6800034000\sqrt J)$. The saving concerns the asymptotic order of the exponent in this range. The numerical constants are larger than in the rank-only estimate, and no improvement of the worst-case order is claimed.
+
+[Orthogonal projection](Lean/LogRank/BlendFactors.lean) first reduces the dimension to the rank of $S$ without increasing either radius. [The iteration](Lean/LogRank/BlendIteration.lean) uses independent integer budgets $p,k$: a bound $r+1\le b^p$ for probe selection, and $A\le b^k$ for the number and order of successive refits. For $b=v^k$, $k\ge1$, the [sufficient conditions](Lean/LogRank/BlendCapacity.lean) include
+$$
+ v\ge(2k+2)^{65536}, \qquad 2^{64(2p+4)}(2k+2)^{65536k}\le b .
+$$
+[Blend.Room.protocol](Lean/LogRank/BlendFixed.lean) then costs at most $b^{8500}$. [Rounding the two budgets separately](Lean/LogRank/BlendOptimum.lean) gives the bound with $A=1+\gamma_2(S)$, which avoids assuming the infimum is attained.
+
+### Local nuclear norms, determinants and stable menu errors
+
+For a nonempty restriction $F$ let $\nu(F)=\|S_F\|_*/\sqrt{\#\mathrm{rows}(F)\,\#\mathrm{cols}(F)}$, using the nuclear norm of its sign table. Write $H(t)=1+\lfloor\log_2 t\rfloor$ for $t>0$, $H(0)=1$. Suppose every nonempty restriction contains a further restriction retaining at least $2^{-q}$ of **each** side and satisfying $\nu\le L$, where $2L\ge1$. Then [Volume.bound](Lean/LogRank/VolumeBound.lean) gives
+$$
+ D(f)\le C(r,q,L):=H(r)\left(q+2+\left\lfloor\exp(3400017000\,R(J,1+\ln(2L)))\right\rfloor+H(r)\right)+3.
+$$
+The analogous $\sqrt J$ exponent under $(1+\ln(2L))(1+\ln J)\le J$ holds [locally](Lean/LogRank/VolumeProtocol.lean) as well. The proof [retains at least half](Lean/LogRank/VolumeClip.lean) of each side of the selected restriction at exact factorization cost $2L$, then charges for [choosing a piece](Lean/LogRank/VolumePiece.lean) and [reducing rank](Lean/LogRank/VolumeInduct.lean).
+
+A sufficient test for $q=0$ is $|\det M|\le B^k$ on each actual $k$ by $k$ minor of $S$, with $B\ge1$. Take $L=8B H(r+1)$. Compare the classical determinant and factorization estimates of [Matoušek, Nikolov and Talwar](https://arxiv.org/abs/1408.1376). The Lean argument uses [ordered Cauchy–Binet sums](Lean/LogRank/VolumeOrdered.lean) to bound the [singular value tails](Lean/LogRank/VolumeMoment.lean), then [sums the tails](Lean/LogRank/VolumeTrace.lean) over binary scales. It uses no external estimate as an axiom.
+
+With the same $B,L$, if $D(f)>C(r,q,L)$ then [Volume.robust_family](Lean/LogRank/VolumeMain.lean) finds **one actual nonempty restriction** with the following properties. For every $0\le h\le q$, keep any $2^{-h}$ fraction or more of each of its sides. The resulting table $F$ satisfies all of these conclusions simultaneously.
+
+* Its sign table has [a minor](Lean/LogRank/VolumeLargeMinor.lean) of order $B^2<k\le\operatorname{rank}(S_F)$ with $|\det M|>B^k$.
+* For every $d\ge1$ and $1\le j\le2^{q-h}$, the worst-case sup norm error of any menu of at most $j$ real subspaces of dimension at most $d$ on the **bit rows** is at least
+  $$\frac{L-\sqrt{d+1}}{2\sqrt{r+1}}.$$
+  The same holds independently for the bit columns. Fully adaptive choice has zero error. The lower bound is positive when $d+1<L^2$. A single subspace close to a large set of rows would give a [low nuclear norm estimate](Lean/LogRank/VolumeApprox.lean) on their restriction.
+* Under the [two-sided observation hypotheses](Lean/LogRank/VolumeObservation.lean), the gap between a $j$-element menu and full adaptation decreases from this lower bound by at most $2(\eta+\delta)$. Here $\delta$ bounds target motion and $\eta$ bounds strategy error transfers. This step invokes both perturbation theorems of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) in Lean. The hypotheses allow infinite strategy families.
+
+These implications provide simultaneous necessary conditions for high communication. The existence of a large determinant or a large menu error alone does not give the converse.
+
+### Exact squares up to a leading constant of two
+
+Write $D=D(f)$ for the deterministic cost with an answer at every leaf, $r$ for the ordinary real rank of the 0/1 matrix and $H(n)=1+\lfloor\log_2 n\rfloor$ for $n\ge1$, with $H(0)=1$. The entries and input labels in the next result are those of the original matrix.
+
+[Frontier.witness](Lean/LogRank/FrontierWitness.lean) gives a submatrix of size $2^n$ by $2^n$ with depth **exactly** $n+1$, for each positive $n$ with
+$$
+ n^2+68000n(H(n)+12)<4D .
+$$
+Equivalently, if all squares of that size save the last bit, then $D\le n^2/4+17000n(H(n)+12)$. In particular [Frontier.interval](Lean/LogRank/FrontierRange.lean) applies throughout
+$$
+ 1\le n\le 2\lfloor\sqrt D\rfloor -34000(H(D)+12).
+$$
+The constants are large. For moderate sizes, the earlier [bound from color covers](Lean/LogRank/TallyScale.lean) can give a longer interval. The present assertion is for individual lengths. It does not require that the squares be nested.
+
+**Rank-sensitive version.** Set $h=H(n)+12$, $J=n+1+32768h$, $z=\log_2\max(1,r)$. Under the same saving hypothesis [Frontier.sensitive](Lean/LogRank/FrontierResult.lean) gives
+$$
+ 4D\le 2Jz-z^2 + 800(n+1)h + 8n .
+$$
+This concerns the exact-depth variant of [Mackenzie's question in §7](https://arxiv.org/pdf/2609.28691#page=23). A universal positive multiple of $D$ in place of the square-root scale is still missing. The argument gives no uniform polynomial bound on $D$ in terms of $\log r$ alone.
+
+**Proof outline.**
+
+* For $D>n+1$, [padding](Lean/LogRank/FrontierBudget.lean) lets the hypothesis test arbitrary samples with replacement. [Compression](Lean/LogRank/FrontierCompress.lean) uses the logarithmic-loss result below to reduce both log alphabet sizes to $O(n^2)$ at a one-time cost of at most $2n$ bits.
+* Work at current rank $k$. At each [price](Lean/LogRank/FrontierRoute.lean) $c$ a strip on one side is large if it accounts for at least $2^{-c}$ of that side's current remainder. A greedy cover at several prices can send the price first, then the index within that class and then the answer protocol on its strip. The first two descriptions together cost at most $c+3h$. Each strip is tested against the entire other side. If neither orientation has a sufficiently cheap cover, there are [two nonempty residual sets](Lean/LogRank/FrontierRefusal.lean) on which the respective offers all fail.
+* From each residual set [sample](Lean/LogRank/FrontierSample.lean) $m=2^n$ inputs. For any $a\ge n+1$ selected positions with strip rank $j<a$, the sample guarantees an actual strip of rank at most $j$ and relative size at least $2^{-c}$ whenever $c(a-j)\ge(n-\lfloor\log_2 a\rfloor+5)a$. Count the unordered positions, and guess the pivot set by one bit per selected position. Only $a-j$ free positions have to be tested after holding the others fixed.
+* At a [chosen depth](Lean/LogRank/FrontierLevel.lean) with $b$ bits left, follow larger children of the sample protocol. The [resulting rectangle](Lean/LogRank/FrontierCross.lean) has side lengths $a,u$ with $au\ge m2^b$. The two strip ranks $j,v$ against the full opposite domains obey $j+v\le k+2^{b-1}$. If $n-\lfloor\log_2 k\rfloor\le4h$ use $2^b$ comparable to $k$. Otherwise use $2^b$ between $64kh/S$ and $128kh/S$, where $S=n-\lfloor\log_2 k\rfloor+32768h$.
+* For both sides long compared with $k$, [the sum of the log rank decreases](Lean/LogRank/FrontierJoint.lean) pays for the two index costs. When [one side is short](Lean/LogRank/FrontierUnbalanced.lean), the other side either provides a cheap strip or forces a much larger proportional rank drop on the short side. Thus one strip of rank $j'<k$ suffices with $2(c+3h)\le S\log_2(k/\max(1,j'))$. [Concavity](Lean/LogRank/FrontierPotential.lean) charges this to the change of $2Jz-z^2$ in [rank induction](Lean/LogRank/FrontierInduction.lean). At rank at most $1024(n+1)^2$ use the earlier bound from [Evasive.Avoid.bound](Lean/LogRank/EvasiveWitness.lean).
+
 ### Exact depth after deletions and arbitrary flips by short labels
 
 Write $D$ for depth with a public answer at the leaf, $H(r)=1+\lfloor\log_2 r\rfloor$ for $r>0$, $H(0)=1$, and $C_c$ for the minimum number of monochromatic rectangles covering color $c$. All ranks without an indicated field are real ranks of the 0/1 matrices.

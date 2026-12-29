@@ -90,3 +90,8 @@ public import LogRank.CondenseLinear
 public import LogRank.TallyScale
 public import LogRank.FlipTestCriterion
 public import LogRank.PairedSampleSublists
+public import LogRank.FrontierRange
+public import LogRank.VolumeMain
+public import LogRank.ErasureCriterion
+public import LogRank.SpectrumEnvelope
+public import LogRank.AbundantMain

@@ -578,6 +578,43 @@ open Lean
 #print axioms LogRank.FlipTest.from_observed
 #print axioms LogRank.FlipTest.claim_iff_test
 
+#print axioms LogRank.Frontier.sample
+#print axioms LogRank.Frontier.down
+#print axioms LogRank.Frontier.short_bound
+#print axioms LogRank.Frontier.sensitive
+#print axioms LogRank.Frontier.interval
+
+#print axioms LogRank.Blend.improved
+#print axioms LogRank.Volume.Minors.trace
+#print axioms LogRank.Volume.Minors.protocol
+#print axioms LogRank.Volume.local_improved
+#print axioms LogRank.Volume.Tough.tighten
+#print axioms LogRank.Volume.Tough.competition
+#print axioms LogRank.Volume.robust_family
+
+#print axioms LogRank.Erasure.RandomSign.protocol
+#print axioms LogRank.Erasure.RandomSign.variable_bound
+#print axioms LogRank.Erasure.Cube.refutes
+#print axioms LogRank.Erasure.Core.changed
+#print axioms LogRank.Erasure.persistent
+#print axioms LogRank.Erasure.Core.directions
+#print axioms LogRank.Erasure.Core.traces
+#print axioms LogRank.Erasure.claim_iff_test
+#print axioms LogRank.Erasure.claim_iff_half
+
+#print axioms LogRank.Spectrum.Budget.recover
+#print axioms LogRank.Spectrum.escape
+#print axioms LogRank.Spectrum.frequency
+#print axioms LogRank.Spectrum.changed_depth
+#print axioms LogRank.Spectrum.sandwich
+#print axioms LogRank.Spectrum.joint
+
+#print axioms LogRank.Abundant.Balanced.frequent
+#print axioms LogRank.Abundant.Balanced.survives
+#print axioms LogRank.Abundant.Even.interactive
+#print axioms LogRank.Abundant.Limits.square
+#print axioms LogRank.Abundant.persistent
+
 private def checkList0 : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -5285,10 +5322,338 @@ private def checkList22 : List (Name × List Name) := [
     ``LogRank.FlipTest.pick,
     ``LogRank.FlipTest.Uniform.deletions,
     ``LogRank.Panels.claim_iff_either,
-    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Frontier.sample, [
+    ``LogRank.Frontier.price,
+    ``LogRank.FourTree.choose_price,
+    ``LogRank.Frontier.select,
+    ``LogRank.Frontier.positions,
+    ``LogRank.Frontier.flat,
+    ``LogRank.Sample.fix_code,
+    ``LogRank.Sample.leave,
+    ``LogRank.Sample.product_lower,
+    ``LogRank.Sample.learned_drop]),
+  (``LogRank.Frontier.down, [
+    ``LogRank.Frontier.Window.fits,
+    ``LogRank.Frontier.Window.large,
+    ``LogRank.Frontier.Window.long_fit,
+    ``LogRank.Frontier.Window.short_pay,
+    ``LogRank.Frontier.joint_gain,
+    ``LogRank.Frontier.coarse_pay,
+    ``LogRank.Frontier.level,
+    ``LogRank.Frontier.cross,
+    ``LogRank.Frontier.refusal,
+    ``LogRank.Frontier.sample,
+    ``LogRank.Evasive.prefix_area,
+    ``LogRank.Evasive.get_rows,
+    ``LogRank.Evasive.rank_twice,
+    ``LogRank.Evasive.minor]),
+  (``LogRank.Frontier.short_bound, [
+    ``LogRank.Frontier.descent,
+    ``LogRank.Frontier.down,
+    ``LogRank.Frontier.Far.charge,
+    ``LogRank.Frontier.supporting,
+    ``LogRank.Frontier.WideChoice.bound,
+    ``LogRank.Frontier.Offers.phase,
+    ``LogRank.Frontier.tier,
+    ``LogRank.Panels.lift_strip,
+    ``LogRank.sendLeft,
+    ``LogRank.Evasive.Avoid.bound]),
+  (``LogRank.Frontier.sensitive, [
+    ``LogRank.Frontier.short_bound,
+    ``LogRank.Frontier.of_avoid,
+    ``LogRank.Condense.pad,
+    ``LogRank.Frontier.save_short,
+    ``LogRank.Condense.robust,
+    ``LogRank.Condense.Robust.choose,
+    ``LogRank.Frontier.Fits.fall]),
+  (``LogRank.Frontier.interval, [
+    ``LogRank.Frontier.witness,
+    ``LogRank.Frontier.quarter,
+    ``LogRank.Frontier.sensitive,
+    ``LogRank.Frontier.ceiling,
+    ``LogRank.Evasive.upper,
+    ``LogRank.Frontier.down]),
+  (``LogRank.Blend.improved, [
+    ``LogRank.Blend.uniform,
+    ``LogRank.Blend.Price.uniform,
+    ``LogRank.Blend.price_of_gamma,
+    ``LogRank.Blend.parameters,
+    ``LogRank.Blend.Room.protocol,
+    ``LogRank.Blend.Room.rich,
+    ``LogRank.Blend.Price.short,
+    ``LogRank.Blend.iterate_split,
+    ``LogRank.Blend.advance_split,
+    ``LogRank.Blend.passes_rank,
+    ``LogRank.Blend.select_rank,
+    ``LogRank.Grade.refit,
+    ``LogRank.Jet.crossed_contraction_rank,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Volume.Minors.trace, [
+    ``LogRank.Volume.Minors.moments,
+    ``LogRank.Volume.Moments.trace,
+    ``LogRank.Volume.Moments.weak,
+    ``LogRank.Volume.Weak.sum,
+    ``LogRank.Volume.measure,
+    ``LogRank.Volume.lower,
+    ``LogRank.Volume.binet,
+    ``LogRank.Volume.singular]),
+  (``LogRank.Volume.Minors.protocol, [
+    ``LogRank.Volume.min_access,
+    ``LogRank.Volume.Minors.trace,
+    ``LogRank.Volume.bound,
+    ``LogRank.Volume.Each.cost,
+    ``LogRank.Volume.access_piece,
+    ``LogRank.Volume.clip,
+    ``LogRank.Blend.Room.protocol,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Volume.local_improved, [
+    ``LogRank.Volume.bound,
+    ``LogRank.Volume.shrink,
+    ``LogRank.Volume.half,
+    ``LogRank.Blend.parameters,
+    ``LogRank.Blend.Room.protocol,
+    ``LogRank.Volume.Piece.mono_block]),
+  (``LogRank.Volume.Tough.tighten, [
+    ``LogRank.Volume.Tough.restrict,
+    ``LogRank.Volume.Tough.both,
+    ``LogRank.Volume.Tough.swap,
+    ``LogRank.Volume.Tough.menu,
+    ``LogRank.Volume.many_near,
+    ``LogRank.Volume.close_rows,
+    ``LogRank.Volume.approx,
+    ``LogRank.Volume.approximate]),
+  (``LogRank.Volume.Tough.competition, [
+    ``LogRank.Volume.Tough.advantage,
+    ``LogRank.Volume.Tough.menu,
+    ``LogRank.freeMenu_adaptive,
+    ``StructureCompetition.exists_max_infDist_globalClosure]),
+  (``LogRank.Volume.robust_family, [
+    ``LogRank.Volume.extract,
+    ``LogRank.Volume.Tough.persistent,
+    ``LogRank.Volume.Tough.strong,
+    ``LogRank.Volume.Tough.restrict,
+    ``LogRank.Volume.Tough.minor,
+    ``LogRank.Volume.side,
+    ``LogRank.Volume.Minors.trace,
+    ``LogRank.Volume.Tough.swap,
+    ``LogRank.Volume.Tough.resists,
+    ``LogRank.Volume.Observation.bounds,
+    ``LogRank.Volume.Tough.robust,
+    ``LogRank.Volume.approx,
+    ``LogRank.Volume.approximate,
+    ``LogRank.Volume.bound,
+    ``StructureCompetition.W_perturbation_bound,
+    ``StructureCompetition.W_inf_perturbation_bound,
+    ``StructureCompetition.exists_max_infDist_globalClosure,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Erasure.RandomSign.protocol, [
+    ``LogRank.Erasure.RandomSign.mix,
+    ``LogRank.Erasure.Mix.respond,
+    ``LogRank.Erasure.Respond.small,
+    ``LogRank.Erasure.two_thirds,
+    ``LogRank.Erasure.pressure,
+    ``LogRank.Erasure.Small.tilted,
+    ``LogRank.Erasure.Reads.small,
+    ``LogRank.Erasure.independentAt,
+    ``LogRank.Erasure.Small.direct,
+    ``LogRank.Erasure.Few.direct,
+    ``LogRank.row_separator,
+    ``LogRank.computes_column_count]),
+  (``LogRank.Erasure.RandomSign.variable_bound, [
+    ``LogRank.Erasure.Mix.respond,
+    ``LogRank.Erasure.Respond.bias,
+    ``LogRank.Erasure.bias_bound,
+    ``LogRank.Erasure.log_step,
+    ``LogRank.Erasure.score_bound,
+    ``LogRank.Erasure.library_reward,
+    ``LogRank.Erasure.Small.few]),
+  (``LogRank.Erasure.Cube.refutes, [
+    ``LogRank.Erasure.Reads.small,
+    ``LogRank.Erasure.two_thirds,
+    ``LogRank.Erasure.score_bound,
+    ``LogRank.Erasure.shatter]),
+  (``LogRank.Erasure.Core.changed, [
+    ``LogRank.Erasure.Core.no_menu,
+    ``LogRank.Erasure.Menu.few,
+    ``LogRank.Erasure.readout,
+    ``LogRank.Erasure.threshold_small,
+    ``LogRank.Erasure.Core.few_impossible,
+    ``LogRank.Erasure.clean_side,
+    ``LogRank.Greedy.clean,
+    ``LogRank.Erasure.Few.classify,
+    ``LogRank.Erasure.midpoint,
+    ``LogRank.Erasure.maximal_of_forbidden,
+    ``LogRank.Erasure.nnz_trans,
+    ``StructureCompetition.W_perturbation_bound,
+    ``StructureCompetition.W_inf_perturbation_bound,
+    ``StructureCompetition.exists_max_infDist_globalClosure]),
+  (``LogRank.Erasure.persistent, [
+    ``LogRank.Erasure.core,
+    ``LogRank.Erasure.Each.cost,
+    ``LogRank.Erasure.Core.obstacle,
+    ``LogRank.Erasure.Core.changed,
+    ``LogRank.Erasure.Core.force,
+    ``LogRank.Erasure.Mix.respond,
+    ``LogRank.Erasure.RandomSign.mix,
+    ``LogRank.Erasure.Reads.small,
+    ``LogRank.Erasure.two_thirds,
+    ``LogRank.Erasure.Core.no_menu,
+    ``StructureCompetition.W_perturbation_bound,
+    ``StructureCompetition.W_inf_perturbation_bound]),
+  (``LogRank.Erasure.Core.directions, [
+    ``LogRank.Erasure.Core.force,
+    ``LogRank.Erasure.Small.count,
+    ``LogRank.Erasure.shatter,
+    ``LogRank.Erasure.clean_side]),
+  (``LogRank.Erasure.Core.traces, [
+    ``LogRank.Erasure.Core.few_impossible,
+    ``LogRank.Greedy.clean,
+    ``LogRank.Erasure.Few.classify]),
+  (``LogRank.Erasure.claim_iff_test, [
+    ``LogRank.Erasure.Test.localize,
+    ``LogRank.Erasure.Answer.offer,
+    ``LogRank.Erasure.Respond.small,
+    ``LogRank.Erasure.two_thirds,
+    ``LogRank.Erasure.protocol,
+    ``LogRank.Erasure.Core.forbidden,
+    ``LogRank.Greedy.clean,
+    ``LogRank.Erasure.answer_of_covers,
+    ``LogRank.Erasure.exact_answer,
+    ``LogRank.claim_iff_polyCost]),
+  (``LogRank.Erasure.claim_iff_half, [
+    ``LogRank.Erasure.WidthTest.localize,
+    ``LogRank.Erasure.Fit.offer,
+    ``LogRank.Erasure.fit_of_covers,
+    ``LogRank.Erasure.protocol,
+    ``LogRank.Erasure.Each.cost,
+    ``LogRank.Erasure.clean_side,
+    ``LogRank.Erasure.readout,
+    ``LogRank.Erasure.independentAt,
+    ``LogRank.Erasure.Menu.few,
+    ``LogRank.freeMenu_zero_iff,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Spectrum.Budget.recover, [
+    ``LogRank.Spectrum.frame,
+    ``LogRank.Spectrum.contract,
+    ``LogRank.Spectrum.Budget.trace,
+    ``LogRank.Spectrum.Budget.weak,
+    ``LogRank.Volume.lower,
+    ``LogRank.Volume.measure,
+    ``LogRank.Volume.least,
+    ``LogRank.Volume.rank_mass,
+    ``LogRank.Periods.orthonormal,
+    ``LogRank.Volume.binet]),
+  (``LogRank.Spectrum.escape, [
+    ``LogRank.Spectrum.high,
+    ``LogRank.Spectrum.Budget.recover,
+    ``LogRank.Spectrum.lower_trace,
+    ``LogRank.Spectrum.no_piece,
+    ``LogRank.Spectrum.cheap_piece,
+    ``LogRank.Blend.parameters,
+    ``LogRank.Blend.Room.protocol,
+    ``LogRank.Volume.clip]),
+  (``LogRank.Spectrum.frequency, [
+    ``LogRank.Spectrum.split_energy,
+    ``LogRank.Spectrum.cap,
+    ``LogRank.weighted_squared_det_bound,
+    ``LogRank.Spectrum.size_lower,
+    ``LogRank.Spectrum.physical]),
+  (``LogRank.Spectrum.changed_depth, [
+    ``LogRank.Spectrum.give_credit,
+    ``LogRank.Spectrum.credit,
+    ``LogRank.Signal.leaf_cost,
+    ``LogRank.Spectrum.bound_scores,
+    ``LogRank.Spectrum.validate,
+    ``LogRank.Greedy.strip_of_edits]),
+  (``LogRank.Spectrum.sandwich, [
+    ``LogRank.Spectrum.Affordable.bound,
+    ``LogRank.Spectrum.envelope_le,
+    ``LogRank.Spectrum.changed_depth,
+    ``LogRank.Erasure.core,
+    ``LogRank.Erasure.Each.cost,
+    ``LogRank.Greedy.clean]),
+  (``LogRank.Spectrum.joint, [
+    ``LogRank.Spectrum.tests,
+    ``LogRank.Spectrum.costly,
+    ``LogRank.Spectrum.changed_depth,
+    ``LogRank.Spectrum.barrier,
+    ``LogRank.Spectrum.escape,
+    ``LogRank.Spectrum.High.actual,
+    ``LogRank.Spectrum.Barrier.changed,
+    ``LogRank.Spectrum.frequency,
+    ``LogRank.Spectrum.edit_mass,
+    ``LogRank.Erasure.Core.obstacle,
+    ``LogRank.Erasure.Core.changed,
+    ``LogRank.Erasure.two_thirds,
+    ``LogRank.Erasure.independentAt,
+    ``StructureCompetition.W_perturbation_bound,
+    ``StructureCompetition.W_inf_perturbation_bound,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Abundant.Balanced.frequent, [
+    ``LogRank.Abundant.common,
+    ``LogRank.Abundant.short,
+    ``LogRank.Abundant.tilted,
+    ``LogRank.Abundant.thin,
+    ``LogRank.Abundant.rare,
+    ``LogRank.Abundant.lost,
+    ``LogRank.Abundant.prune,
+    ``LogRank.Abundant.trace_bound,
+    ``LogRank.Abundant.restrict_tag,
+    ``LogRank.Abundant.mass,
+    ``LogRank.Abundant.Balanced.window,
+    ``LogRank.Abundant.Balanced.run,
+    ``LogRank.Abundant.Balanced.split,
+    ``LogRank.Abundant.Balanced.few,
+    ``LogRank.Abundant.Narrow.step,
+    ``LogRank.Abundant.first,
+    ``LogRank.Abundant.half,
+    ``LogRank.Abundant.survival_pow,
+    ``LogRank.Abundant.decay_pow])]
+
+private def checkList23 : List (Name × List Name) := [
+  (``LogRank.Abundant.Balanced.survives, [
+    ``LogRank.Abundant.Balanced.frequent,
+    ``LogRank.Abundant.Balanced.no_menu,
+    ``LogRank.Abundant.Balanced.colour,
+    ``LogRank.Abundant.heavy,
+    ``LogRank.Abundant.Thick.copies,
+    ``LogRank.Erasure.maximal_of_forbidden,
+    ``LogRank.Erasure.independentAt,
+    ``StructureCompetition.W_perturbation_bound,
+    ``StructureCompetition.W_inf_perturbation_bound]),
+  (``LogRank.Abundant.Even.interactive, [
+    ``LogRank.Abundant.Even.score,
+    ``LogRank.Abundant.Even.rect,
+    ``LogRank.Signal.leaf_cost,
+    ``LogRank.Spectrum.credit,
+    ``LogRank.Spectrum.weight_sum]),
+  (``LogRank.Abundant.Limits.square, [
+    ``LogRank.Abundant.scale_upper,
+    ``LogRank.Abundant.edit_rate,
+    ``LogRank.Abundant.lower_error]),
+  (``LogRank.Abundant.persistent, [
+    ``LogRank.Abundant.robust,
+    ``LogRank.Abundant.boosted,
+    ``LogRank.Abundant.budget,
+    ``LogRank.Abundant.amplify,
+    ``LogRank.Abundant.no_patch,
+    ``LogRank.Abundant.floor_error,
+    ``LogRank.SparsePhase.finish,
+    ``LogRank.Greedy.strip_of_edits,
+    ``LogRank.Abundant.Spread.limits,
+    ``LogRank.Abundant.Spread.balance,
+    ``LogRank.Abundant.Spread.even,
+    ``LogRank.Abundant.Limits.square,
+    ``LogRank.Abundant.Even.interactive,
+    ``LogRank.Abundant.Balanced.survives,
+    ``LogRank.Erasure.core,
+    ``LogRank.Spectrum.tests,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover,
+    ``StructureCompetition.W_perturbation_bound])]
 
 private def expected : List (Name × List Name) :=
-  [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21, checkList22].flatten
+  [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21, checkList22, checkList23].flatten
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
