@@ -635,6 +635,12 @@ open Lean
 #print axioms LogRank.ProductRate.protocol
 #print axioms LogRank.ProductRate.persist
 
+#print axioms LogRank.RootTable.claim_iff
+#print axioms LogRank.RootTable.protocol
+#print axioms LogRank.RootPrice.cost_floor
+#print axioms LogRank.RootSelect.select
+#print axioms LogRank.RootTable.Persistent.cost
+
 private def checkList0 : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -5930,7 +5936,63 @@ private def checkList23 : List (Name × List Name) := [
   (``LogRank.ProductRate.persist, [
     ``LogRank.JointPick.force,
     ``LogRank.ProductRate.excludes,
-    ``LogRank.ProductRate.cases_density])]
+    ``LogRank.ProductRate.cases_density]),
+  (``LogRank.RootTable.claim_iff, [
+    ``LogRank.RootTable.of_claim,
+    ``LogRank.RootTable.of_short,
+    ``LogRank.RootTable.monochrome,
+    ``LogRank.RootTable.Realizes.probe,
+    ``LogRank.RootTable.claim_of,
+    ``LogRank.RootTable.threshold_le,
+    ``LogRank.RootTable.persistent,
+    ``LogRank.RootTable.side,
+    ``LogRank.Cascade.witness,
+    ``LogRank.Cascade.uniform,
+    ``LogRank.ColumnCost.excludes,
+    ``LogRank.RootTable.panel,
+    ``LogRank.RootTable.Candidate.barrier,
+    ``LogRank.RootTable.Candidate.blocks,
+    ``LogRank.RootTable.Candidate.rigid,
+    ``LogRank.RootTable.window,
+    ``LogRank.RootTable.Realizes.finish,
+    ``LogRank.RootSelect.move_level,
+    ``LogRank.RootSelect.follow,
+    ``LogRank.RootSelect.rows_recovery,
+    ``LogRank.RootSelect.compare,
+    ``LogRank.RootSelect.Good.compare,
+    ``LogRank.RootSelect.Good.stable,
+    ``LogRank.RootSelect.cut,
+    ``LogRank.RootSelect.weighted,
+    ``LogRank.RootSelect.optimizer,
+    ``LogRank.RootSelect.aligned,
+    ``LogRank.RootPrice.decrease,
+    ``LogRank.RootPrice.shrink,
+    ``LogRank.RootPrice.drops,
+    ``LogRank.RootPrice.transfer,
+    ``LogRank.RootPrice.interpolation,
+    ``LogRank.RootPrice.dual,
+    ``LogRank.RootPrice.Weaker.second_le,
+    ``LogRank.claim_iff_polyCost]),
+  (``LogRank.RootTable.protocol, [
+    ``LogRank.ColumnCost.run,
+    ``LogRank.RootTable.obstruction,
+    ``LogRank.RootTable.panel,
+    ``LogRank.RootTable.Realizes.finish,
+    ``LogRank.RootTable.Candidate.barrier,
+    ``LogRank.RootPrice.decrease]),
+  (``LogRank.RootPrice.cost_floor, [
+    ``LogRank.RootPrice.decrease,
+    ``LogRank.RootPrice.Aligned.test,
+    ``LogRank.RootPrice.slope]),
+  (``LogRank.RootSelect.select, [
+    ``LogRank.RootSelect.choose,
+    ``LogRank.RootSelect.follow,
+    ``LogRank.RootSelect.compare,
+    ``LogRank.RootSelect.project,
+    ``LogRank.RootPrice.decrease]),
+  (``LogRank.RootTable.Persistent.cost, [
+    ``LogRank.RootTable.of_short,
+    ``LogRank.RootTable.monochrome])]
 
 private def expected : List (Name × List Name) :=
   [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21, checkList22, checkList23].flatten

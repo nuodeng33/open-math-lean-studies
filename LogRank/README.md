@@ -36,6 +36,39 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### A two-thirds spectral test with independent choices of columns
+
+The [exact criterion](Lean/LogRank/RootTableExact.lean) uses a common parent rectangle and tests all subsequent subrectangles. Its input is the ordinary real rank bound $r$ on the bit matrix. Fix a natural $k\ge\max(3072,H(r))$ and write $u=16k^2$.
+
+* If $D(f)>(H(r)+1)(k+8\cdot256u^3+7+H(r))+3$, [RootTable.persistent](Lean/LogRank/RootTableSurvive.lean) finds nonempty row and column sets, up to injective relabelling. **Every** subrectangle retaining at least $2^{-k}$ of each of these sets has the obstruction below in both orientations. Each subrectangle and each orientation may have its own witnesses.
+* [RootTable.Persistent.cost](Lean/LogRank/RootTableReverse.lean) gives $D(f)\ge k$ from any such parent rectangle. A shorter protocol would produce a monochromatic subrectangle of the required size. On a constant table a [one-dimensional replacement](Lean/LogRank/RootTableMonochrome.lean) violates the obstruction.
+* [RootTable.claim_iff](Lean/LogRank/RootTableExact.lean) equates the original conjecture with the uniform exclusion of such parents for some $k=A H(r)^p$, where $A\ge3072$ and $p\ge1$ are natural constants. The forward proof uses the same original protocol on all pairs of subsets. The converse gives $D(f)\le16777237 k^7$. Uniform exclusion remains open.
+
+Here is the [obstruction](Lean/LogRank/RootTablePanel.lean) in one orientation of a table on $X\times Y$. There are columns $T$ with $2|Y|\le2^u |T|$, an integer $j$ with $j+k\le u$, and a finite list of real vectors $z_y$. An [exact realization](Lean/LogRank/RootTableSignal.lean) uses unit vectors $b_i$ of span dimension at most $2^j$, vectors $d_i$ in the unit ball, and linear maps $A_x$ such that
+$$
+ \mathbb E_x A_x^\mathsf T A_x\preceq I,\qquad
+ \langle A_xz_y,d_i\rangle=(-1)^{f(i,y)}\langle b_x,b_i\rangle
+ \quad (y\in T,\ i,x\in X).
+$$
+Let $C=\mathbb E_{y\in T}z_yz_y^\mathsf T$, $R=C^{1/3}$ and $L=\operatorname{tr}R^2$. We have $L>k$. The set $T$ maximizes $\ln |T|-k\ln L$ among its own nonempty subsets, recomputing $C$ on each subset. [Low values](Lean/LogRank/RootTableFinish.lean) would supply the two lists of responses in the per-column rank criterion.
+
+Use an eigenbasis of $C$ and write $a_i=R_{ii}$, $w_y=R^\dagger z_y$ in that basis. Take any finite nonempty family indexed by $x$ (the indices can be unrelated to $X$). Put $B_x=P_xP_x^\mathsf T\preceq Q_xQ_x^\mathsf T$. Choose $D$ with $DD^\mathsf T=\mathbb E_x B_x$. Require that $D^\mathsf Tz_y$ have **some** exact realization on $T$ at the increased allowance $j+k$. Suppose that for $s>0$, $c\ge0$, a natural $n$ and a real $\epsilon$,
+$$
+ \mathbb E_x\|Q_x^\mathsf Te_i\|^2\le1,\quad
+ \mathbb E_x\|Q_x^\mathsf T R Q_x\|_F^2\le cL,\quad
+ s\,\mathbb E_x\operatorname{tr}(R B_x)\le L,\quad
+ 6(1+n)\le \epsilon k,\quad 3\epsilon(1+c)\le 2^{-6}.
+$$
+Then **one** $x$ satisfies, for **every** nonempty $S\subseteq T$ with $|S|\ge2^{-n}|T|$ and every family $v_y$,
+$$
+ \mathbb E_{y\in S}\left[
+ s^{-1}\|P_x^\mathsf T R(w_y-v_y)\|^2+\langle v_y,Rv_y\rangle
+ \right]>\epsilon L .
+$$
+The stronger sufficient hypothesis $s\operatorname{tr}R\le L$ is also accepted by the Lean interface. All averages are uniform. Zero eigenvalues contribute zero.
+
+The [subset estimate](Lean/LogRank/RootSelectRows.lean) allows unrelated sets $S_x$ even if they have empty intersection. It transfers small costs on them to full-set average cost at most $(2\epsilon+6(1+n)/k)L$. The proof uses a [weighted square-root distance](Lean/LogRank/RootSelectGap.lean) and [orthogonal projection](Lean/LogRank/RootSelectOptimal.lean). A [single matrix test](Lean/LogRank/RootPriceStep.lean) then bounds the next two-thirds trace by $L/4$. The [choice of $j$](Lean/LogRank/RootTableWindow.lean) and [near-optimality](Lean/LogRank/RootTableRigidity.lean) force a strict lower bound of $L/4$ for every replacement on the same $T$. These estimates require no positive lower bound on the nonzero eigenvalues.
+
 ### Two Gram matrices and a factorization on pairs of cells
 
 Write $S_{iy}=(-1)^{f(i,y)}$ and let $k\ge\max(64,H(r))$. Choose any two lists of real unit vectors $b_i,a_y$ with span dimensions at most $2^k$. For a row pair $(i,j)$ and a column pair $(x,y)$ form the real matrix
