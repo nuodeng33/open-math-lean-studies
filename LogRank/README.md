@@ -17,9 +17,10 @@ Let $D$ be the minimum deterministic communication cost and $r$ the real rank of
 | [Rounds.deep_protocol](Lean/LogRank/DeepProtocol.lean) | Let $k=m+1$ and $b=v^k$ for natural $m,v$. If $v\ge 2^{32768k^2}$ and $r\le b^m$, there is a protocol of cost at most $b^{8500}$ |
 | [Rounds.deep_power](Lean/LogRank/DeepResult.lean) | If $m\ge 1$ and $r\ge 2^{262144m^4}$, then $D^m\le r^{17000}$ |
 | [Rounds.deep_uniform](Lean/LogRank/DeepResult.lean) | For every $r$, $D\le\exp(782000(1+\ln(1+r))^{3/4})$ |
-| [Grade.protocol](Lean/LogRank/GradeResult.lean) | For $k=m+1$ and $b=v^k$, it suffices to take $v\ge(2k+2)^{65536}$ and $r\le b^m$ for the same $b^{8500}$ cost |
+| [Grade.protocol](Lean/LogRank/GradeResult.lean) | For $k=m+1$ and $b=v^k$, it suffices to take $v\ge(2k+2)^{64}$ and $r\le b^m$ for the same $b^{8500}$ cost |
 | [Grade.power_bound](Lean/LogRank/GradeResult.lean) | If $m\ge1$ and $r\ge(m+1)^{393216m^2}$, then $D^m\le r^{17000}$ |
 | [Grade.uniform](Lean/LogRank/GradeResult.lean) | With $J=1+\ln(1+r)$, one has $D\le\exp(21335000\sqrt{J(1+\ln J)})$ |
+| [Tuned.uniform](Lean/LogRank/TunedResult.lean) | With $J=2+\ln(1+r)$, one has $D\le\exp(13100\sqrt{J(1+\ln(J/(1+\ln J)))})$ |
 
 The earlier integer bound in `Rounds.rate` is vacuous at small ranks where the exponent is zero. Its asymptotic order is $\exp(O(\log r/\log\log r))$. The last row improves that order for large ranks. A proof of the conjecture would have to give $(1+\log r)^{O(1)}$ with a fixed exponent. The constants in the table are chosen for verification.
 
@@ -33,6 +34,50 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * The first proof [iterates](Lean/LogRank/IterateCharts.lean) a fixed number of times for each exponent. The quantitative proof [projects the fitted coefficients](Lean/LogRank/ProjectedLabels.lean) at each anchor onto the span of the actual evaluations. Here $s$ denotes the ordinary real rank of the given sign matrix. The sign differences have column rank at most $s$, even when discarded columns are set to zero. The quadratic list has rank at most $s^2+s$, and [taking a residual](Lean/LogRank/JetRankResidual.lean) cannot increase this rank.
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
+
+### A smaller bound for all finite Boolean tables
+
+Put $J=2+\ln(r+1)$, $U=1+\ln(J/(1+\ln J))$ and $M=\sqrt{JU}$. [Tuned.uniform](Lean/LogRank/TunedResult.lean) gives $D\le\exp(13100M)$, including rank zero and empty inputs. This saves a factor in the explicit exponent and subtracts $\ln(1+\ln J)$ inside its logarithmic weight. As $J$ grows, $U/\ln J$ tends to one. A polylogarithmic bound would require an exponent of order $\ln J$.
+
+1. On **every** restriction, the sign matrix has nuclear norm at most the square root of its area times $\sqrt{r+1}$. [Clipping the two sets of vectors](Lean/LogRank/TunedTrace.lean) retains at least half of each side at factorization cost $2\sqrt{r+1}$. This permits an exponent $2k$ for rank and $k$ for coefficient size.
+2. For $b=v^k$ and $v\ge (2k+2)^{64}$ the [inverse estimate](Lean/LogRank/GradeBudget.lean) uses $[2(2k+1)]^{128k}\le b^3$. The length costs at most $b$, so precision $b^{-8}$ leaves $b^{-4}$ for the squared error. This uses $(2(2k+1))^2\le (2k+2)^3$. The [alphabet cost](Lean/LogRank/BlendCapacity.lean) and the probe reserve can each be compared with $b$ separately.
+3. After $k$ rounds, the [logarithm of the loss of retained cells](Lean/LogRank/TunedSeparate.lean) is at most $b^{1029}$ in base two. The exact mask costs at most $b^{22}$. [Sampling](Lean/LogRank/TunedSamples.lean) uses degree $40b^{1174}$ and $2^{2b^{1029}}$ columns. The [count](Lean/LogRank/TunedScreen.lean) fits depth $b^{3240}$. The resulting [protocol](Lean/LogRank/TunedProtocol.lean) costs at most $b^{3250}$ on the retained rectangle, and the [rank recursion](Lean/LogRank/TunedTrace.lean) costs at most $b^{3256}$ on the original table.
+4. Set $x=J/M$. For $x<12000$, use $D\le r+1$. Otherwise [choose](Lean/LogRank/TunedTuning.lean) $k=\lfloor x/8\rfloor+1$ and $v=\lceil\exp(4M/k)\rceil$. The [range estimate](Lean/LogRank/TunedRate.lean) and [rounding bounds](Lean/LogRank/TunedBase.lean) give both reserves, $J\le 2k\ln b$ and $4M\le\ln b\le 241M/60$. Finally $3256\cdot241/60<13100$.
+
+### Paying for prediction errors only once
+
+Let $r$ bound the original real bit rank. Let $H=1+\lfloor\log_2 r\rfloor$ for $r>0$, and put $H=1$ at $r=0$. Suppose that for **each** nonempty restriction $F$ one can replace its entries by a Boolean table $G$ with $D(G)\le k$ and $r\,e(F,G)\le b$, where $e$ is the fraction of changed cells and $k,b$ are nonnegative integers. [Cascade.exact_of_edits](Lean/LogRank/CascadeError.lean) proves
+$$
+ D(f)\le (H+1)(k+6+H)+200000\lfloor\sqrt{32b}\rfloor+3 .
+$$
+This puts the square-root term outside the rank logarithm. The replacement protocol, edited cells, and even the rank of the replacement can depend on $F$. One still needs useful upper bounds on $k,b$ from the rank alone to obtain log-rank this way.
+
+The more general [Cascade.bound](Lean/LogRank/CascadeInteractive.lean) uses integers $a\ge1$, $j\ge0$ with $r\le a4^j+1$. Under error $e\le1/(4a)$ it gives $D(f)\le P(r,k+2,j)$, where
+$$
+ P(r,p,j)=(H+1)(p+4+H)+200000(2^j-1)+3 .
+$$
+The [descent](Lean/LogRank/CascadeGeometric.lean) uses two rank halvings for each reduction of the dyadic scale. At scale zero it continues with no further sparse amplification. If the protocol bound fails, the [witness](Lean/LogRank/CascadeWitness.lean) selects a rank scale at which the [same absolute minority rate](Lean/LogRank/CascadeSpread.lean) applies.
+
+### Two different tolerances on one hard table
+
+If $D(f)>P(r,p,j)$, [Cascade.both](Lean/LogRank/CascadeMain.lean) selects an actual nonempty restriction $F$ working in both orientations. Every replacement of depth at most $p-2$ changes more than $1/(4a)$ of its area. In addition take
+$$
+ 8\ell+3\le p,\qquad d\ge3,\qquad (4+H(2a))(d+1)\le\ell,
+ \qquad z+3\le5\ell .
+$$
+Erase at most $1/(256a)$ of the cells, and colour the columns arbitrarily with at most $2^z$ colours. There are $d+1$ row coordinates on which one colour supplies every word with all its cells intact. Choose those coordinates **before** any completion of the missing entries. Represent the columns as bit vectors. On the selected coordinates [the unrestricted real subspace errors](Lean/LogRank/DualBandTable.lean) at dimension $d$ satisfy
+$$
+ (W_1,W_2,W_3)=(1/2,1/6,0),\qquad W_\infty=0 .
+$$
+On the whole table, $W_1=1/2$ and $W_2\ge1/6$ at dimension $d$, while $W_2\ge1/4$ in every smaller dimension. Projection is essential for the equality at $1/6$.
+
+[DualBand.frontier](Lean/LogRank/DualBandFrontier.lean) gives the **full closed region** for two proper real linear subspaces freely chosen to cover the Boolean cube in at least four coordinates. With sup norm radii $u,v\ge0$ the feasible pairs are exactly
+$$
+ \{u\ge1/4\}\ \cup\ \{v\ge1/4\}\ \cup\ \{u\ge1/6,\ v\ge1/6\}.
+$$
+If one space has codimension at least two, [a single word](Lean/LogRank/DualBandCommon.lean) forces both distances to be at least $1/4$. Choose its normal to annihilate the sign pattern of a normal to the other space. The four sign classes then satisfy an extra linear identity. The endpoint constructions use [two orthogonal directions](Lean/LogRank/DualBandFour.lean) supported on four coordinates.
+
+The four-class method and symmetric $1/6$ construction come from the parallel Hodge project of this repository. Here the real subspaces are free and no algebraic-cycle realization is asserted. The error functional and perturbation control use [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336).
 
 ### Frequent words and a quadratic tolerance to errors
 
@@ -72,7 +117,7 @@ Here $G$ can use an unrestricted interactive protocol. Its real rank need not be
 * For every $G,b$ with $s e(F,G)\le b$, one has $c-q<P(D(G),b)$.
 * Put $J=1+\ln(s+1)$ and $G_L=1+\ln(2L)$. If $2L\ge1$ and
   $$
-   2+\left\lfloor\exp(3400017000(\sqrt J+\sqrt{G_L(1+\ln G_L)}))\right\rfloor\le c-q ,
+   2+\left\lfloor\exp(7633000(\sqrt J+\sqrt{G_L(1+\ln G_L)}))\right\rfloor\le c-q ,
   $$
   then the nuclear norm of the sign matrix $S_F$, divided by the square root of its area, exceeds $L$. Let $M$ be **any real matrix**, of any rank, with root mean square error at most $\delta$ relative to $S_F$. Take $B\ge0$ with
   $$
@@ -126,13 +171,13 @@ $$
 $$
 For **every** finite Boolean table, [Blend.uniform](Lean/LogRank/BlendNorm.lean) gives
 $$
- D(f)\le \exp(3400017000\,R(J,G)).
+ D(f)\le \exp(7633000\,R(J,G)).
 $$
-When $G(1+\ln J)\le J$, [Blend.improved](Lean/LogRank/BlendNorm.lean) gives $D(f)\le\exp(6800034000\sqrt J)$. The saving concerns the asymptotic order of the exponent in this range. The numerical constants are larger than in the rank-only estimate, and no improvement of the worst-case order is claimed.
+When $G(1+\ln J)\le J$, [Blend.improved](Lean/LogRank/BlendNorm.lean) gives $D(f)\le\exp(15266000\sqrt J)$. The saving concerns the asymptotic order of the exponent in this range. The numerical constants are larger than in the rank-only estimate, and no improvement of the worst-case order is claimed.
 
 [Orthogonal projection](Lean/LogRank/BlendFactors.lean) first reduces the dimension to the rank of $S$ without increasing either radius. [The iteration](Lean/LogRank/BlendIteration.lean) uses independent integer budgets $p,k$: a bound $r+1\le b^p$ for probe selection, and $A\le b^k$ for the number and order of successive refits. For $b=v^k$, $k\ge1$, the [sufficient conditions](Lean/LogRank/BlendCapacity.lean) include
 $$
- v\ge(2k+2)^{65536}, \qquad 2^{64(2p+4)}(2k+2)^{65536k}\le b .
+ v\ge(2k+2)^{64}, \qquad \max\{2^{64(2p+4)},2^p(2k+2)^{64k}\}\le b .
 $$
 [Blend.Room.protocol](Lean/LogRank/BlendFixed.lean) then costs at most $b^{8500}$. [Rounding the two budgets separately](Lean/LogRank/BlendOptimum.lean) gives the bound with $A=1+\gamma_2(S)$, which avoids assuming the infimum is attained.
 
@@ -140,7 +185,7 @@ $$
 
 For a nonempty restriction $F$ let $\nu(F)=\|S_F\|_*/\sqrt{\#\mathrm{rows}(F)\,\#\mathrm{cols}(F)}$, using the nuclear norm of its sign table. Write $H(t)=1+\lfloor\log_2 t\rfloor$ for $t>0$, $H(0)=1$. Suppose every nonempty restriction contains a further restriction retaining at least $2^{-q}$ of **each** side and satisfying $\nu\le L$, where $2L\ge1$. Then [Volume.bound](Lean/LogRank/VolumeBound.lean) gives
 $$
- D(f)\le C(r,q,L):=H(r)\left(q+2+\left\lfloor\exp(3400017000\,R(J,1+\ln(2L)))\right\rfloor+H(r)\right)+3.
+ D(f)\le C(r,q,L):=H(r)\left(q+2+\left\lfloor\exp(7633000\,R(J,1+\ln(2L)))\right\rfloor+H(r)\right)+3.
 $$
 The analogous $\sqrt J$ exponent under $(1+\ln(2L))(1+\ln J)\le J$ holds [locally](Lean/LogRank/VolumeProtocol.lean) as well. The proof [retains at least half](Lean/LogRank/VolumeClip.lean) of each side of the selected restriction at exact factorization cost $2L$, then charges for [choosing a piece](Lean/LogRank/VolumePiece.lean) and [reducing rank](Lean/LogRank/VolumeInduct.lean).
 

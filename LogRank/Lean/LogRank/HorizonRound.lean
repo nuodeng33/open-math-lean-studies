@@ -34,7 +34,7 @@ theorem shortened_radius (hk : 1 ≤ k) (hv : (2*k+2)^65536 ≤ v) (hb : b = v^k
     (hl : ∀ x, en (z' x) ≤ ((1+(2*(k:ℝ))⁻¹)^2)^(cap k) *
       (en (z x)+(cap k:ℝ)*(cutScale (b^16))^2)) (x : X) :
     en (raised v z' x) ≤ allowance b v (j+1) := by
-  refine radius_next hk hv hb hv' (fun i => (hl i).trans ?_) x
+  refine radius_next hk (budget_relax hv) hb hv' (fun i => (hl i).trans ?_) x
   have hc : cap k ≤ 2*k := (Nat.le_succ _).trans (cap_le hk)
   have hβ : 1 ≤ 1+(2*(k:ℝ))⁻¹ := le_add_of_nonneg_right (by positivity)
   have he := en_nn (z i)
@@ -48,7 +48,7 @@ theorem advance [Fintype X] (hk : 1 ≤ k) (hkK : k ≤ K)
     ∃ (V : Type) (_inst : Fintype V) (u : V → ℕ) (z' : X → V → ℝ) (U : X → Finset Y),
       Counts b (cap k) T U ∧
       State g z' u U b v (j+1) (a-1) (4*K) (8*k*B) (C+stepCost k*cap k) := by
-  have h₂ : 2 ≤ b := le_trans (by decide) (budget_base hk hv hb)
+  have h₂ : 2 ≤ b := le_trans (by decide) (budget_base hk (budget_relax hv) hb)
   obtain ⟨hg,hw,hz,hT,hrow,hrep⟩ := h
   choose f hh hn using fun x => Grade.normalize h₂ x (hrep x)
   have hγ : 1 ≤ 2*(k:ℝ) := by exact_mod_cast (by omega : 1 ≤ 2*k)

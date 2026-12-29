@@ -32,7 +32,7 @@ theorem local_improved (h : Access f q L) (hr : (commMatrix f).rank ≤ r) (hl :
           let G := 1+log (2*L)
           G*(1+log J) ≤ J) :
     let J := 1+log ((r:ℝ)+1)
-    detCommComplexity f ≤ height r*(q+1+⌊exp (6800034000*√J)⌋₊+1+height r)+3 := by
+    detCommComplexity f ≤ height r*(q+1+⌊exp (15266000*√J)⌋₊+1+height r)+3 := by
   intro J
   let G := 1+log (2*L)
   change G*(1+log J) ≤ J at hc
@@ -42,9 +42,9 @@ theorem local_improved (h : Access f q L) (hr : (commMatrix f).rank ≤ r) (hl :
   have he : G ≤ J := (le_mul_of_one_le_right hp.le (le_add_of_nonneg_right (log_nonneg hj))).trans hc
   have hx : √(G*(1+log G)) ≤ √J :=
     sqrt_le_sqrt ((mul_le_mul_of_nonneg_left (add_le_add le_rfl (log_le_log hp he)) hp.le).trans hc)
-  have hu : charge r L ≤ exp (6800034000*√J) := by
+  have hu : charge r L ≤ exp (15266000*√J) := by
     apply exp_le_exp_of_le
-    change 3400017000 * (√J+√(G*(1+log G))) ≤ _
+    change 7633000 * (√J+√(G*(1+log G))) ≤ _
     linarith only [hx]
   exact (bound h hl hr).trans (Nat.add_le_add_right (Nat.mul_le_mul_left _
     (Nat.add_le_add_right (Nat.add_le_add_right (Nat.add_le_add_left (Nat.floor_mono hu) _) _) _)) _)

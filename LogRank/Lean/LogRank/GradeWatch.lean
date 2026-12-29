@@ -27,7 +27,7 @@ set_option exponentiation.threshold 70000
 
 
 theorem watch {f : X → Y → Key Z d → ℝ} {a : X → Y → ℝ}
-    {e : Morph w G z u z' d} (hk : 1 ≤ k) (hv : (2*k+2)^65536 ≤ v)
+    {e : Morph w G z u z' d} (hk : 1 ≤ k) (hv : (2*k+2)^64 ≤ v)
     (hb : b = v^k) (hd : d+d+1 ≤ b)
     (ht : Clean e (fun x y => testColumn (f x y) (a x y)) U (2*(k:ℝ)) (2*k) b)
     (x : X) (y : Y) (hy : y ∈ U x) :

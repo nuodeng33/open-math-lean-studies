@@ -38,13 +38,13 @@ theorem renew {x : X} {y : Y} {f : Key Z (2*K) → ℝ}
          Screen u (2*B) (((v:ℝ)^28) • z') x (concat p p +
            correction g b m x y • p) k ((v:ℝ)^28) (target b))
     (hy : y ∈ T x) : Fits g (raised v z') u b (m-1) (4*K) (8*k*B) x y := by
-  have h₂ : 2 ≤ b := le_trans (by decide) (budget_base hk hv hb)
+  have h₂ : 2 ≤ b := le_trans (by decide) (budget_base hk (budget_relax hv) hb)
   have hf := (e.energy _).trans hn.energy
   have hz := (e.at_zero f).trans hn.at_zero
   obtain ⟨hl,hp⟩ := Horizon.scale hk hv hb
   have hL : 1 ≤ (v:ℝ)^28 :=
     le_trans (by exact_mod_cast (show 1 ≤ 2*k by omega)) hl
-  have hv' : (1:ℝ) ≤ v := by exact_mod_cast (by have := budget_v hv; omega : 1 ≤ v)
+  have hv' : (1:ℝ) ≤ v := by exact_mod_cast (by have := budget_v (budget_relax hv); omega : 1 ≤ v)
   have hsmall : target b ≤ 1 := div_le_one_of_le₀ (one_le_pow₀ (b_one h₂))
     (by have := b_pos h₂; positivity)
   let z₂ := ((v:ℝ)^28) • z'

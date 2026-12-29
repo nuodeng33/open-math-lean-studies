@@ -30,7 +30,7 @@ variable {M F J A : ℝ}
 
 theorem parameters (ha : 1 ≤ A) (r : ℕ) :
     ∃ p k v b, Room p k v b ∧ r+1 ≤ b^p ∧ A ≤ (b:ℝ)^k ∧
-      log (b:ℝ) ≤ 400002*rate (1+log ((r:ℝ)+1)) (1+log A) := by
+      log (b:ℝ) ≤ 898*rate (1+log ((r:ℝ)+1)) (1+log A) := by
   let J := 1+log ((r:ℝ)+1)
   let F := 1+log A
   let M := rate J F
@@ -44,7 +44,7 @@ theorem parameters (ha : 1 ≤ A) (r : ℕ) :
   obtain ⟨v,hv,hl,hu⟩ := rounded hm (steps_pos M F) (step_bound hm (zero_le_one.trans hf) hf')
   have h₀ := enough hm hj hf hs ht hv hl
   have hp := pow_pos hv k
-  have h₁ : 400000*M ≤ log ((v^k:ℕ):ℝ) := by rw [Nat.cast_pow];exact hl
+  have h₁ : 896*M ≤ log ((v^k:ℕ):ℝ) := by rw [Nat.cast_pow];exact hl
   have hr := below hm hp h₁ (show 0 < (r:ℝ)+1 by positivity)
   refine ⟨p,k,v,v^k,h₀,?_,below hm hp h₁ (zero_lt_one.trans_le ha),?_⟩
   · change (r:ℝ)+1 ≤ ((v^k:ℕ):ℝ)^p at hr
@@ -56,7 +56,7 @@ variable [Fintype X] [Fintype Y] {g : X → Y → Bool}
 
 theorem Price.uniform (ha : 1 ≤ A) (hf : Price (Paths.signed g) A) :
     (detCommComplexity g:ℝ) ≤
-      exp (3400017000 * rate (1+log (((commMatrix g).rank:ℝ)+1)) (1+log A)) := by
+      exp (7633000 * rate (1+log (((commMatrix g).rank:ℝ)+1)) (1+log A)) := by
   obtain ⟨p,k,v,b,h,hr,he,hh⟩ := parameters ha (commMatrix g).rank
   have hp := h.support.big
   have hb : (0:ℝ) < b := by exact_mod_cast (by omega : 0 < b)

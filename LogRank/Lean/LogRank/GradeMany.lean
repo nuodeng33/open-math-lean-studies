@@ -30,7 +30,7 @@ variable {g : X → Y → Bool}
 
 variable [Fintype X]
 
-theorem iterate (hk : 1 ≤ k) (hv : (2*k+2)^65536 ≤ v) (hb : b = v^k)
+theorem iterate (hk : 1 ≤ k) (hv : (2*k+2)^64 ≤ v) (hb : b = v^k)
     (hr : (Paths.signed g).rank ≤ b^k) (hkK : k ≤ K)
     (hd : lastLength j K + lastLength j K + 1 ≤ b)
     (h : State g z w T b v t (j+10) K B C) :
@@ -61,7 +61,7 @@ theorem begin_chart (v : ℕ) (h₂ : 2 ≤ b) (hr : (bitMatrix g).rank ≤ b^m)
   exact ⟨z,by omega,fun _ => ⟨le_rfl,Nat.succ_pos m⟩,width_start z h₂ hz,hT,hrow,
     fun i y hy => fits_start (hfit i y hy)⟩
 
-theorem rich (hv : (2*(m+1)+2)^65536 ≤ v) (hb : b = v^(m+1))
+theorem rich (hv : (2*(m+1)+2)^64 ≤ v) (hb : b = v^(m+1))
     (hr : (bitMatrix g).rank ≤ b^m) : Angle.Rich (b^1201) g := by
   have hk : 1 ≤ m+1 := by omega
   have h₂ : 2 ≤ b := le_trans (by decide) (budget_base hk hv hb)

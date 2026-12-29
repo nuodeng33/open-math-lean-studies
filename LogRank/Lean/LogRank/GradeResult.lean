@@ -19,7 +19,7 @@ open LogRankConjecture Rounds
 variable {m v : ℕ} [Fintype X] [Fintype Y] {g : X → Y → Bool}
 set_option exponentiation.threshold 70000
 
-theorem protocol (hv : (2*(m+1)+2)^65536 ≤ v)
+theorem protocol (hv : (2*(m+1)+2)^64 ≤ v)
     (hb : b = v^(m+1)) (hr : (bitMatrix g).rank ≤ b^m) : Computes g (b^8500) := by
   have hk : 1 ≤ m+1 := by omega
   have h₁ : 32 ≤ b := budget_base hk hv hb
@@ -36,13 +36,13 @@ theorem protocol (hv : (2*(m+1)+2)^65536 ≤ v)
 theorem power_bound (hm : 1 ≤ m) (hr : (m+1)^(393216*m^2) ≤ (commMatrix g).rank) :
     detCommComplexity g ^ m ≤ (commMatrix g).rank ^ 17000 := by
   rw [matrix_eq] at hr ⊢
-  exact coupled_power (fun _ _ _ hv hl => (Grade.protocol hv rfl hl).cost_le) hm hr
+  exact coupled_power (fun _ _ _ hv hl => (Grade.protocol (budget_relax hv) rfl hl).cost_le) hm hr
 
 theorem uniform (g : X → Y → Bool) :
     let J := 1+Real.log (((commMatrix g).rank:ℝ)+1)
     (detCommComplexity g : ℝ) ≤ Real.exp (21335000 * Real.sqrt (J*(1+Real.log J))) := by
   rw [matrix_eq]
-  exact coupled_real (fun _ _ _ hv hl => (Grade.protocol hv rfl hl).cost_le)
+  exact coupled_real (fun _ _ _ hv hl => (Grade.protocol (budget_relax hv) rfl hl).cost_le)
     (computes_rank_succ g).cost_le
 
 end LogRank.Grade

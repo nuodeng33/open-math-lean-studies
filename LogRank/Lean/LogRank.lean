@@ -95,3 +95,5 @@ public import LogRank.VolumeMain
 public import LogRank.ErasureCriterion
 public import LogRank.SpectrumEnvelope
 public import LogRank.AbundantMain
+public import LogRank.CascadeMain
+public import LogRank.TunedResult

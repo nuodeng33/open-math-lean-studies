@@ -23,12 +23,12 @@ set_option exponentiation.threshold 70000
 theorem protocol (hv : (2*(m+1)+2)^65536 ≤ v)
     (hb : b = v^(m+1)) (hr : (bitMatrix g).rank ≤ b^m) : Computes g (b^8500) := by
   have hk : 1 ≤ m+1 := by omega
-  have h₁ : 32 ≤ b := budget_base hk hv hb
+  have h₁ : 32 ≤ b := budget_base hk (budget_relax hv) hb
   have hp : 2 ≤ b := by omega
   have hmin : 32 ≤ b^1201 := h₁.trans (by
     simpa using Nat.pow_le_pow_right (by omega : 0 < b) (by decide : 1 ≤ 1201))
   have hm : m ≤ b := (by omega : m ≤ 2*(m+1)).trans
-    ((budget_horizon hv).trans (budget_param hk hb))
+    ((budget_horizon (budget_relax hv)).trans (budget_param hk hb))
   apply Computes.weaken _ (cost_to_cap hp)
   apply Angle.rich_lists_protocol hmin (height_to_cap hp hm hr)
   intro l r

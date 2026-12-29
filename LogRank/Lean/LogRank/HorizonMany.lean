@@ -58,9 +58,9 @@ variable [Fintype Y] [Nonempty Y]
 theorem rich (hv : (2*(m+1)+2)^65536 ≤ v) (hb : b = v^(m+1))
     (hr : (bitMatrix g).rank ≤ b^m) : Angle.Rich (b^1201) g := by
   have hk : 1 ≤ m+1 := by omega
-  have h₂ : 2 ≤ b := le_trans (by decide) (budget_base hk hv hb)
+  have h₂ : 2 ≤ b := le_trans (by decide) (budget_base hk (budget_relax hv) hb)
   have hsign := (Paths.signed_rank g).trans (initial_size hr h₂)
-  have hd := budget_length hk hv hb
+  have hd := budget_length hk (budget_relax hv) hb
   rw [← length_eq] at hd
   obtain ⟨z,hz⟩ := begin_chart v h₂ hr
   obtain ⟨V,inst,u,z',U,hC,_,hu,hW,_,hen,hrep⟩ :=
@@ -70,8 +70,8 @@ theorem rich (hv : (2*(m+1)+2)^65536 ≤ v) (hb : b = v^(m+1))
     Nat.mul_le_mul_right _ ((Nat.le_succ _).trans (cap_le hk))
   exact rich_active h₂ (last_pos _ hk) (by omega) hu hW (le_trans
     (Nat.mul_le_mul_right _ (Nat.add_le_add_left (Nat.mul_le_mul_left _ hs) _))
-    (budget_grade hk hv hb))
-    (hs.trans (budget_count hk hv hb)) hC (fun x => (hen x).trans (allowance_final hb h₂))
+    (budget_grade hk (budget_relax hv) hb))
+    (hs.trans (budget_count hk (budget_relax hv) hb)) hC (fun x => (hen x).trans (allowance_final hb h₂))
     (fun x y hy => (hrep x y hy).represents)
 
 end LogRank.Horizon

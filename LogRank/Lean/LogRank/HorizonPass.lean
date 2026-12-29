@@ -75,7 +75,7 @@ theorem run (hk : 1 ≤ k) (hv : (2*k+2)^65536 ≤ v) (hb : b = v^k) (hr : r ≤
     exact ⟨Z,inferInstance,w,z,Morph.ident w G z _,T,Counts.self ht _,hw,
       by simpa using hz,by simp,initial_clean he⟩
   | succ t ih =>
-    obtain ⟨R,hR,hZ,U,hU,hg'⟩ := select hk hv hb hr hw hg hz hγ hβ hp ht hu he
+    obtain ⟨R,hR,hZ,U,hU,hg'⟩ := select hk (budget_relax hv) hb hr hw hg hz hγ hβ hp ht hu he
     let z₁ := enlarge w G z γ β R (cutScale (b^16))
     let P₁ := remain w G z γ β R (cutScale (b^16)) P
     have hm (x y) : Angle.mass (P₁ x y) ≤ 1 := (remain_mass hγ hβ x y).trans (hu x y)

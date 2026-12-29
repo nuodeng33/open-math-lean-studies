@@ -28,7 +28,7 @@ set_option exponentiation.threshold 70000
 variable {g : X → Y → Bool}
 
 theorem refit {x : X} {y : Y} {f : Key Z (2*K) → ℝ}
-    (hk : 1 ≤ k) (hkK : k ≤ K) (hv : (2*k+2)^65536 ≤ v) (hb : b = v^k)
+    (hk : 1 ≤ k) (hkK : k ≤ K) (hv : (2*k+2)^64 ≤ v) (hb : b = v^k)
     (hd : 2*K+2*K+1 ≤ b) (hm : 10 ≤ m)
     (hn : Normalized g z T b m K x y f)
     (e : Morph w (2*B) z u z' (2*K)) (hw : RangeOK u (2*B))

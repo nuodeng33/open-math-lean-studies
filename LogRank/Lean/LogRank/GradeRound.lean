@@ -37,7 +37,7 @@ theorem RangeOK.mono (hw : RangeOK w B) (hg : B ≤ G) : RangeOK w G :=
   fun i => ⟨(hw i).1,(hw i).2.trans hg⟩
 
 theorem advance_fit [Fintype X] (hk : 1 ≤ k) (hkK : k ≤ K)
-    (hv : (2*k+2)^65536 ≤ v) (hb : b = v^k) (hr : (Paths.signed g).rank ≤ b^k)
+    (hv : (2*k+2)^64 ≤ v) (hb : b = v^k) (hr : (Paths.signed g).rank ≤ b^k)
     (hd : 2*K+2*K+1 ≤ b) (ha : 10 ≤ a) (h : State g z w T b v j a K B C) :
     ∃ (V : Type) (_inst : Fintype V) (u : V → ℕ) (z' : X → V → ℝ) (U : X → Finset Y),
       Counts b (2*k) T U ∧

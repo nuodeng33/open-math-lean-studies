@@ -53,7 +53,7 @@ theorem steps_charge (hm : 1 ≤ M) (hf : 1 ≤ F) (hs : F*logWeight F ≤ M^2) 
   linarith only [h₁,h₂,h₃]
 
 theorem threshold_bill (hm : 1 ≤ M) (hf : 1 ≤ F) (hs : F*logWeight F ≤ M^2) :
-    log ((threshold (steps M F):ℝ)^steps M F) ≤ 393216*M := by
+    log ((threshold (steps M F):ℝ)^steps M F) ≤ 384*M := by
   have hh := steps_charge hm hf hs
   rw [threshold,Real.log_pow,Nat.cast_pow,Real.log_pow]
   push_cast

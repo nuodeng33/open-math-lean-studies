@@ -32,7 +32,7 @@ def Pass (w : Z → ℕ) (G : ℕ) (z : X → Z → ℝ) (T : X → Finset Y)
     (∀ x, en (z' x) ≤ (β^2)^t * (en (z x)+(t:ℝ)*(cutScale (b^16))^2)) ∧
     Clean e P U γ t b
 
-theorem passes (hk : 1 ≤ k) (hv : (2*k+2)^65536 ≤ v) (hb : b = v^k) (hr : r ≤ b^k)
+theorem passes (hk : 1 ≤ k) (hv : (2*k+2)^64 ≤ v) (hb : b = v^k) (hr : r ≤ b^k)
     (hg : 1 ≤ G) (hγ : 1 ≤ γ) (hβ : β = 1+γ⁻¹)
     (t : ℕ) (hw : RangeOK w G) (hz : Width b C w z)
     (hp : spanBound P (r^2+r)) (ht : ∀ x, (T x).Nonempty)

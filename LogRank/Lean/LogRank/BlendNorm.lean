@@ -32,7 +32,7 @@ factorization norm of the corresponding sign matrix. -/
 theorem uniform [Fintype X] [Fintype Y] (g : X → Y → Bool) :
     let J := 1+log (((commMatrix g).rank:ℝ)+1)
     let G := 1+log (gamma2 (Paths.signed g)+1)
-    (detCommComplexity g:ℝ) ≤ exp (3400017000 * (√J+√(G*(1+log G)))) :=
+    (detCommComplexity g:ℝ) ≤ exp (7633000 * (√J+√(G*(1+log G)))) :=
   Price.uniform (le_add_of_nonneg_left (gamma_nn _)) (price_of_gamma (lt_add_one _))
 
 theorem improved [Fintype X] [Fintype Y] (g : X → Y → Bool)
@@ -40,7 +40,7 @@ theorem improved [Fintype X] [Fintype Y] (g : X → Y → Bool)
          let G := 1+log (gamma2 (Paths.signed g)+1)
          G*(1+log J) ≤ J) :
     let J := 1+log (((commMatrix g).rank:ℝ)+1)
-    (detCommComplexity g:ℝ) ≤ exp (6800034000 * √J) := by
+    (detCommComplexity g:ℝ) ≤ exp (15266000 * √J) := by
   intro J
   let G := 1+log (gamma2 (Paths.signed g)+1)
   change G*(1+log J) ≤ J at h
@@ -52,7 +52,7 @@ theorem improved [Fintype X] [Fintype Y] (g : X → Y → Bool)
     sqrt_le_sqrt ((mul_le_mul_of_nonneg_left (add_le_add le_rfl (log_le_log hp he)) hp.le).trans h)
   apply (uniform g).trans
   apply exp_le_exp_of_le
-  change 3400017000 * (√J+√(G*(1+log G))) ≤ _
+  change 7633000 * (√J+√(G*(1+log G))) ≤ _
   linarith only [hx]
 
 end LogRank.Blend

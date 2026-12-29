@@ -615,6 +615,14 @@ open Lean
 #print axioms LogRank.Abundant.Limits.square
 #print axioms LogRank.Abundant.persistent
 
+#print axioms LogRank.Cascade.exact_of_edits
+#print axioms LogRank.DualBand.frontier
+#print axioms LogRank.DualBand.Complete.quarter
+#print axioms LogRank.DualBand.values
+#print axioms LogRank.Cascade.both
+
+#print axioms LogRank.Tuned.uniform
+
 private def checkList0 : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -5650,7 +5658,84 @@ private def checkList23 : List (Name × List Name) := [
     ``LogRank.Erasure.core,
     ``LogRank.Spectrum.tests,
     ``StructureCompetition.W_le_iff_closed_nbhd_cover,
-    ``StructureCompetition.W_perturbation_bound])]
+    ``StructureCompetition.W_perturbation_bound]),
+  (``LogRank.Cascade.exact_of_edits, [
+    ``LogRank.Cascade.tune,
+    ``LogRank.Cascade.round,
+    ``LogRank.Cascade.bound,
+    ``LogRank.Cascade.fallback,
+    ``LogRank.Cascade.far,
+    ``LogRank.Cascade.persistent,
+    ``LogRank.Cascade.uniform,
+    ``LogRank.Cascade.witness,
+    ``LogRank.Cascade.protocol,
+    ``LogRank.Cascade.steps,
+    ``LogRank.Cascade.accounting,
+    ``LogRank.Cascade.Level.halve,
+    ``LogRank.Abundant.Even.interactive,
+    ``LogRank.SparsePhase.finish]),
+  (``LogRank.DualBand.frontier, [
+    ``LogRank.DualBand.endpoint,
+    ``LogRank.DualBand.middle,
+    ``LogRank.DualBand.Region.lower,
+    ``LogRank.DualBand.asymmetric,
+    ``LogRank.DualBand.pair,
+    ``LogRank.DualBand.mixed,
+    ``LogRank.DualBand.vertices,
+    ``LogRank.DualBand.adjust]),
+  (``LogRank.DualBand.Complete.quarter, [
+    ``LogRank.DualBand.spare,
+    ``LogRank.DualBand.normal_kill,
+    ``LogRank.DualBand.quarter,
+    ``LogRank.DualBand.restrict_lower]),
+  (``LogRank.DualBand.values, [
+    ``LogRank.DualBand.two_le,
+    ``LogRank.DualBand.middle,
+    ``LogRank.DualBand.Complete.sixth,
+    ``LogRank.DualBand.three,
+    ``LogRank.DualBand.Complete.one,
+    ``LogRank.DualBand.Complete.quarter,
+    ``LogRank.freeMenu_adaptive]),
+  (``LogRank.Cascade.both, [
+    ``LogRank.Cascade.persistent,
+    ``LogRank.Cascade.hard,
+    ``LogRank.Cascade.far,
+    ``LogRank.DualBand.common,
+    ``LogRank.DualBand.report,
+    ``LogRank.DualBand.values,
+    ``LogRank.Abundant.Balanced.survives,
+    ``StructureCompetition.W_le_menuErr,
+    ``StructureCompetition.W_perturbation_bound,
+    ``LogRank.Cascade.steps]),
+  (``LogRank.Tuned.uniform, [
+    ``LogRank.Tuned.capacities,
+    ``LogRank.Tuned.discrete,
+    ``LogRank.Tuned.choose,
+    ``LogRank.Tuned.window,
+    ``LogRank.Tuned.room,
+    ``LogRank.Tuned.active,
+    ``LogRank.Tuned.round,
+    ``LogRank.Tuned.reserve,
+    ``LogRank.Tuned.pieces,
+    ``LogRank.Tuned.trace,
+    ``LogRank.Volume.rank_mass,
+    ``LogRank.Volume.clip,
+    ``LogRank.Volume.Each.cost,
+    ``LogRank.Tuned.program,
+    ``LogRank.Tuned.sample_fit,
+    ``LogRank.Tuned.sample,
+    ``LogRank.Tuned.mask_bound,
+    ``LogRank.Tuned.retention,
+    ``LogRank.Tuned.grid_price,
+    ``LogRank.Tuned.screen,
+    ``LogRank.Blend.Room.enough,
+    ``LogRank.Blend.iterate_split,
+    ``LogRank.Blend.advance_split,
+    ``LogRank.Blend.passes_rank,
+    ``LogRank.Grade.recover,
+    ``LogRank.Grade.inverse_cube,
+    ``LogRank.Angle.sparse_protocol,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
 
 private def expected : List (Name × List Name) :=
   [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21, checkList22, checkList23].flatten

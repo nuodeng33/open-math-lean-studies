@@ -34,8 +34,8 @@ theorem relax (h : 2 ≤ b) : precision b ≤ target b := by
 
 theorem threshold (hv : (2*k+2)^65536 ≤ v) (hb : b = v^k)
     (h : Need k ((v:ℝ)^28) (target b) n) : n ≤ cap k+1 := by
-  have h' : 2*(k:ℝ) ≤ v := by exact_mod_cast budget_horizon hv
-  have h₁ : (1:ℝ) ≤ v := by exact_mod_cast (show 1 ≤ v by have := budget_v hv; omega)
+  have h' : 2*(k:ℝ) ≤ v := by exact_mod_cast budget_horizon (budget_relax hv)
+  have h₁ : (1:ℝ) ≤ v := by exact_mod_cast (show 1 ≤ v by have := budget_v (budget_relax hv); omega)
   have h₀ := zero_lt_one.trans_le h₁
   have ht : 2*(k:ℝ)/(v:ℝ)^28 ≤ 1/(v:ℝ)^27 := by
     rw [div_le_div_iff₀ (by positivity) (by positivity),one_mul,pow_succ' _ 27]
@@ -50,8 +50,8 @@ theorem threshold (hv : (2*k+2)^65536 ≤ v) (hb : b = v^k)
 theorem horizon_fee (hk : 1 ≤ k) (hv : (2*k+2)^65536 ≤ v) (hb : b = v^k)
     (hd : d+d+1 ≤ b) :
     normPrice d ^ 2 * slotCost (cap k+1) b ≤ (target b)^2 := by
-  have h₂ : 2 ≤ b := le_trans (by decide) (budget_base hk hv hb)
-  refine le_trans ?_ ((budget_short hk hv hb hd).trans
+  have h₂ : 2 ≤ b := le_trans (by decide) (budget_base hk (budget_relax hv) hb)
+  refine le_trans ?_ ((budget_short hk (budget_relax hv) hb hd).trans
     (pow_le_pow_left₀ (p_pos h₂).le (relax h₂) _))
   apply mul_le_mul_of_nonneg_left _ (sq_nonneg _)
   unfold slotCost

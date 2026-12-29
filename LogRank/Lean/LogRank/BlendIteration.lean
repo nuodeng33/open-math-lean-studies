@@ -27,7 +27,7 @@ set_option exponentiation.threshold 70000
 variable {g : X → Y → Bool}
 
 theorem advance_split [Fintype X] (hk : 1 ≤ k) (hkK : k ≤ K)
-    (hv : (2*k+2)^65536 ≤ v) (hb : b = v^k) (hsu : Support b p) (hr : (Paths.signed g).rank ≤ b^p)
+    (hv : (2*k+2)^64 ≤ v) (hb : b = v^k) (hsu : Support b p) (hr : (Paths.signed g).rank ≤ b^p)
     (hd : 2*K+2*K+1 ≤ b) (ha : 10 ≤ a) (h : State g z w T b v j a K B C) :
     ∃ (V : Type) (_inst : Fintype V) (u : V → ℕ) (z' : X → V → ℝ) (U : X → Finset Y),
       Counts b (2*k) T U ∧
@@ -54,7 +54,7 @@ theorem advance_split [Fintype X] (hk : 1 ≤ k) (hkK : k ≤ K)
 
 variable [Fintype X]
 
-theorem iterate_split (hk : 1 ≤ k) (hv : (2*k+2)^65536 ≤ v) (hb : b = v^k)
+theorem iterate_split (hk : 1 ≤ k) (hv : (2*k+2)^64 ≤ v) (hb : b = v^k)
     (hsu : Support b p) (hr : (Paths.signed g).rank ≤ b^p) (hkK : k ≤ K)
     (hd : lastLength j K + lastLength j K + 1 ≤ b)
     (h : State g z w T b v t (j+10) K B C) :

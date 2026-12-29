@@ -28,16 +28,16 @@ open Real
 variable {M : ℝ}
 
 theorem rounded (hm : 1 ≤ M) (hk : 1 ≤ k) (he : (k:ℝ) ≤ 2*M) :
-    ∃ v : ℕ, 0 < v ∧ 400000*M ≤ log ((v:ℝ)^k) ∧ log ((v:ℝ)^k) ≤ 400002*M := by
+    ∃ v : ℕ, 0 < v ∧ 896*M ≤ log ((v:ℝ)^k) ∧ log ((v:ℝ)^k) ≤ 898*M := by
   have hp : (0:ℝ) < k := by exact_mod_cast (show 0 < k from hk)
   have hM : 0 < M := zero_lt_one.trans_le hm
-  let x := 400000*M/(k:ℝ)
+  let x := 896*M/(k:ℝ)
   let v := ⌈exp x⌉₊
   have hh : 1 ≤ exp x := Real.one_le_exp (by unfold x;positivity)
   have hl : exp x ≤ (v:ℝ) := Nat.le_ceil _
   have hu : (v:ℝ) < exp x+1 := Nat.ceil_lt_add_one (exp_pos _).le
   have hv : (0:ℝ) < v := (exp_pos _).trans_le hl
-  have hx : (k:ℝ)*x=400000*M := mul_div_cancel₀ _ hp.ne'
+  have hx : (k:ℝ)*x=896*M := mul_div_cancel₀ _ hp.ne'
   refine ⟨v,by exact_mod_cast hv,?_,?_⟩
   · have h := log_le_log (exp_pos x) hl
     rw [log_exp] at h

@@ -37,7 +37,7 @@ theorem access_piece (h : Access g q L) (hc : 0 < L)
     (fun i : U => l i.val) (fun j : V => e j.val)) 1).trans hr
 
 def charge (r : ℕ) (L : ℝ) :=
-  exp (3400017000*Blend.rate (1+log ((r:ℝ)+1)) (1+log (2*L)))
+  exp (7633000*Blend.rate (1+log ((r:ℝ)+1)) (1+log (2*L)))
 
 theorem bound (h : Access g q L) (hl : 1 ≤ 2*L) (hr : (commMatrix g).rank ≤ r) :
     detCommComplexity g ≤ height r*(q+1+⌊charge r L⌋₊+1+height r)+3 := by

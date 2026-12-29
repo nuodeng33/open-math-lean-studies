@@ -16,11 +16,11 @@ theorem budget_quadratic (k : ℕ) : 2*k*k ≤ (2*k+2)^2 := by
   rw [sq]
   exact Nat.mul_le_mul (by omega) (by omega)
 
-theorem budget_count (hk : 1 ≤ k) (hv : (2*k+2)^65536 ≤ v) (hb : b = v^k) :
+theorem budget_count (hk : 1 ≤ k) (hv : (2*k+2)^64 ≤ v) (hb : b = v^k) :
     2*k*k ≤ b :=
   (budget_quadratic k).trans (budget_pow hv hb le_rfl (by omega))
 
-theorem budget_length (hk : 1 ≤ k) (hv : (2*k+2)^65536 ≤ v) (hb : b = v^k) :
+theorem budget_length (hk : 1 ≤ k) (hv : (2*k+2)^64 ≤ v) (hb : b = v^k) :
     (4^k*k)+(4^k*k)+1 ≤ b := by
   let A := 2*k+2
   have hA : 4 ≤ A := by unfold A; omega
@@ -28,7 +28,7 @@ theorem budget_length (hk : 1 ≤ k) (hv : (2*k+2)^65536 ≤ v) (hb : b = v^k) :
     rw [pow_succ]
     exact Nat.mul_le_mul (Nat.pow_le_pow_left hA k) (by unfold A; omega)
   have h₁ : 1 ≤ A^(k+1) := Nat.one_le_pow _ _ (by omega)
-  apply le_trans _ (budget_pow hv hb le_rfl (by omega : k+2 ≤ 65536*k))
+  apply le_trans _ (budget_pow hv hb le_rfl (by omega : k+2 ≤ 64*k))
   change _ ≤ A^(k+2)
   rw [pow_succ' A (k+1)]
   exact (by omega : 4^k*k+4^k*k+1 ≤ 4*A^(k+1)).trans (Nat.mul_le_mul_right _ hA)
@@ -61,7 +61,7 @@ private theorem grade_length (hk : 1 ≤ k) : (8*k)^k*k ≤ (2*k+2)^(3*k+1) := b
   rw [pow_succ,pow_mul]
   exact Nat.mul_le_mul (Nat.pow_le_pow_left h₂ _) (by omega)
 
-theorem budget_grade (hk : 1 ≤ k) (hv : (2*k+2)^65536 ≤ v) (hb : b = v^k) :
+theorem budget_grade (hk : 1 ≤ k) (hv : (2*k+2)^64 ≤ v) (hb : b = v^k) :
     (k+1+(2*k+1028+6)*(2*k*k)) * ((8*k)^k*k) ≤ b := by
   apply (Nat.mul_le_mul (grade_coefficient hk) (grade_length hk)).trans
   rw [← pow_add]

@@ -38,7 +38,7 @@ theorem reserve (hm : 1 ≤ M) (hj : 1 ≤ J) (hs : J ≤ M^2) :
 
 theorem enough (hm : 1 ≤ M) (hj : 1 ≤ J) (hf : 1 ≤ F) (hs : J ≤ M^2)
     (ht : F*logWeight F ≤ M^2) (hv : 0 < v)
-    (hl : 400000*M ≤ log ((v:ℝ)^steps M F)) :
+    (hl : 896*M ≤ log ((v:ℝ)^steps M F)) :
     Room (steps M J) (steps M F) v (v^steps M F) := by
   have hb : 2^(64*(2*steps M J+4)) * threshold (steps M F)^steps M F ≤ v^steps M F := by
     suffices h : (2:ℝ)^(64*(2*steps M J+4)) *
@@ -47,13 +47,16 @@ theorem enough (hm : 1 ≤ M) (hj : 1 ≤ J) (hf : 1 ≤ F) (hs : J ≤ M^2)
     apply (log_le_log_iff (by positivity) (by positivity)).mp
     rw [log_mul (by positivity) (by positivity)]
     linarith only [reserve hm hj hs,threshold_bill hm hf ht,hl,hm]
-  refine ⟨steps_pos _ _,?_,rfl,hb⟩
-  by_contra! hh
-  have ha := Nat.pow_lt_pow_left hh (Nat.ne_of_gt (steps_pos M F))
-  exact ha.not_ge (le_trans (Nat.le_mul_of_pos_left _ (Nat.two_pow_pos _)) hb)
+  refine ⟨steps_pos _ _,?_,rfl,?_,?_⟩
+  · by_contra! hh
+    have ha := Nat.pow_lt_pow_left hh (Nat.ne_of_gt (steps_pos M F))
+    exact ha.not_ge (le_trans (Nat.le_mul_of_pos_left _ (Nat.two_pow_pos _)) hb)
+  · exact (Nat.le_mul_of_pos_right _ (by unfold threshold;positivity)).trans hb
+  exact (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide : 0 < 2)
+    (show steps M J ≤ 64*(2*steps M J+4) by omega))).trans hb
 
 theorem below (hm : 1 ≤ M) (hb : 0 < b)
-    (hl : 400000*M ≤ log (b:ℝ)) {x : ℝ} (hx : 0 < x) :
+    (hl : 896*M ≤ log (b:ℝ)) {x : ℝ} (hx : 0 < x) :
     x ≤ (b:ℝ)^steps M (1+log x) := by
   apply (log_le_log_iff hx (by positivity)).mp
   rw [log_pow]
