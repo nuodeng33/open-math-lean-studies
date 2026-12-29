@@ -781,6 +781,18 @@ open Lean
 #print axioms RankCompetition.TR05.Jet.near_limit
 #print axioms RankCompetition.TR05.Jet.cyclic_interval
 #print axioms RankCompetition.TR05.Jet.divisible_interval
+#print axioms RankCompetition.TR05.Jet.Terminal.Net.moved
+#print axioms RankCompetition.TR05.Jet.Terminal.Net.flatSeed
+#print axioms RankCompetition.TR05.Jet.Terminal.Net.many_passive
+#print axioms RankCompetition.TR05.Jet.Terminal.Net.Flexible.complete
+#print axioms RankCompetition.TR05.Jet.Terminal.Net.Flexible.local_trial
+#print axioms RankCompetition.TR05.Jet.Terminal.Net.Streams.aggregate
+#print axioms RankCompetition.TR05.Jet.Terminal.Net.Flexible.witness
+#print axioms RankCompetition.TR05.Jet.Terminal.Net.Flexible.fit
+#print axioms RankCompetition.TR05.Jet.Terminal.four_exact
+#print axioms RankCompetition.TR05.Jet.of_flexible
+#print axioms RankCompetition.TR05.Jet.short_four_long
+#print axioms RankCompetition.TR05.Jet.short_four
 
 private def expected0 : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -4808,6 +4820,68 @@ private def expected : List (Name × List Name) :=
     ``RankCompetition.TR05.Jet.of_network,
     ``RankCompetition.TR05.Jet.Terminal.uniform_strip,
     ``RankCompetition.TR05.Jet.Terminal.Net.Valid.local_trial,
+    ``RankCompetition.TR05.Pair.infinite_of_test,
+    ``RankCompetition.TR05.Pair.angular]),
+  (``RankCompetition.TR05.Jet.Terminal.Net.moved, [
+    ``RankCompetition.TR05.Jet.Terminal.Net.tallRead,
+    ``RankCompetition.TR05.Jet.Terminal.canRead,
+    ``RankCompetition.TR05.Jet.Terminal.measure]),
+  (``RankCompetition.TR05.Jet.Terminal.Net.flatSeed, [
+    ``RankCompetition.TR05.Jet.Terminal.plain,
+    ``RankCompetition.TR05.Jet.Terminal.Hidden.mark_basis]),
+  (``RankCompetition.TR05.Jet.Terminal.Net.many_passive, [
+    ``RankCompetition.TR05.Jet.Terminal.Net.choose_passive,
+    ``RankCompetition.TR05.Jet.Circuit.free_grid]),
+  (``RankCompetition.TR05.Jet.Terminal.Net.Flexible.complete, [
+    ``RankCompetition.TR05.Jet.Terminal.Net.many_passive,
+    ``RankCompetition.TR05.Jet.Terminal.Net.Flexible.select,
+    ``RankCompetition.TR05.Jet.Terminal.Net.LayoutAt.full,
+    ``RankCompetition.TR05.Jet.Terminal.Net.extra_le]),
+  (``RankCompetition.TR05.Jet.Terminal.Net.Flexible.local_trial, [
+    ``RankCompetition.TR05.Jet.Terminal.Net.Flexible.complete,
+    ``RankCompetition.TR05.Jet.Terminal.Net.flatSeed,
+    ``RankCompetition.TR05.Jet.Terminal.Net.moved,
+    ``RankCompetition.TR05.Jet.Terminal.Net.Flexible.shelf,
+    ``RankCompetition.TR05.Jet.Terminal.Net.corner_gain,
+    ``RankCompetition.TR05.Jet.Terminal.Net.LayoutAt.read]),
+  (``RankCompetition.TR05.Jet.Terminal.Net.Streams.aggregate, [
+    ``RankCompetition.TR05.Jet.Terminal.Net.fee,
+    ``RankCompetition.TR05.Jet.Terminal.Net.Streams.compare,
+    ``RankCompetition.TR05.Jet.Terminal.Net.accept_first,
+    ``RankCompetition.TR05.Jet.Terminal.Net.accept_last,
+    ``RankCompetition.TR05.Jet.separate_rows]),
+  (``RankCompetition.TR05.Jet.Terminal.Net.Flexible.witness, [
+    ``RankCompetition.TR05.Jet.Terminal.Net.Streams.aggregate,
+    ``RankCompetition.TR05.Jet.Terminal.Net.simultaneously,
+    ``RankCompetition.TR05.Jet.Terminal.Net.Flexible.local_trial,
+    ``RankCompetition.TR05.Jet.Terminal.Net.Flexible.sum_charge,
+    ``RankCompetition.TR05.Jet.choose_parameter,
+    ``RankCompetition.TR05.Jet.Circuit.supply]),
+  (``RankCompetition.TR05.Jet.Terminal.Net.Flexible.fit, [
+    ``RankCompetition.TR05.Jet.Terminal.Net.Flexible.witness,
+    ``RankCompetition.TR05.Jet.lifted]),
+  (``RankCompetition.TR05.Jet.Terminal.four_exact, [
+    ``RankCompetition.TR05.Jet.Terminal.Four.network,
+    ``RankCompetition.TR05.Jet.Terminal.Four.floor_bounds,
+    ``RankCompetition.TR05.Jet.Terminal.Net.Valid.flexible,
+    ``RankCompetition.TR05.Jet.Terminal.Four.one,
+    ``RankCompetition.TR05.Jet.Terminal.Four.two]),
+  (``RankCompetition.TR05.Jet.of_flexible, [
+    ``RankCompetition.TR05.Jet.Terminal.Net.Flexible.witness,
+    ``RankCompetition.TR05.Jet.below]),
+  (``RankCompetition.TR05.Jet.short_four_long, [
+    ``RankCompetition.TR05.Jet.Terminal.four_exact,
+    ``RankCompetition.TR05.Jet.of_flexible,
+    ``RankCompetition.TR05.Jet.Binomial.Mark4_4_8_9.result,
+    ``RankCompetition.TR05.Jet.Binomial.triple,
+    ``RankCompetition.TR05.Jet.of_frame]),
+  (``RankCompetition.TR05.Jet.short_four, [
+    ``RankCompetition.TR05.Jet.short_four_long,
+    ``RankCompetition.TR05.Jet.short_axis,
+    ``RankCompetition.TR05.Jet.triangle_three,
+    ``RankCompetition.TR05.Jet.Terminal.Net.many_passive,
+    ``RankCompetition.TR05.Jet.Terminal.Net.Flexible.witness,
+    ``RankCompetition.TR05.Jet.Terminal.Net.fee,
     ``RankCompetition.TR05.Pair.infinite_of_test,
     ``RankCompetition.TR05.Pair.angular])]
 
