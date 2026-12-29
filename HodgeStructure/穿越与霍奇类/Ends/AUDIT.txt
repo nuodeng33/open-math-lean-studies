@@ -1,0 +1,132 @@
+monograph fe18309ba63388af480aa1ebd3190139ce9bdd05
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+StructureCompetition.Basic 5d0abfccfe525bd4b71f803a1290c63ebabdfedfc89e3aeb92d8ce13fe36bd45
+StructureCompetition.MenuError a3c8fc7388612d906ace0689cbd32d18a5903388c0cc4bf48c40a7949dd7a4ff
+StructureCompetition.FiniteCover 4a3578ec3eef06393d98019de752792ad0c710966ad0f30ef9d6270972a10960
+StructureCompetition.OpenLocus 7609f8592badef30cae2996fd39af9324e20502356bdfb4821caf40fbe28ac7d
+StructureCompetition.Components c303585c15dbb53a002849f7ccb8975d955dfcbded5c27df7cb6316bf7a1075f
+StructureCompetition.Presentation 69d1c3bedb2beda034d02c8e643580bc55837ad5825f0c4dec20a591278d829e
+StructureCompetition.StableCore.Glaeser 332cd6ecb1bc2f7206b6133653e0939457dcaac3bed1f4bc522d2895ed33291e
+StructureCompetition.NormRobustness 7a412188d455f707e298666fcacd7af01a76c99be9a0b9c2900b8f2df9a3b431
+StructureCompetition.StableCore.CoreEquivalence f42252be05b3429e119769e7d6b70456bd76908261a5e2c1cbf033ac013e8adf
+SupportPlane c4da771cfb953c1341863098be51082a3bd53a3cd5dd4928c336607a2821af91
+SupportLocus ec4025831f6ff0175c1e40fd5b276141ae98233f5fde658cdf4e3056a11e8119
+SupportMenu da07dcfb308c8fef07fb415e97b96330804862438155e171985ed1a06747abd8
+TurnBook 40f189f512a6deb24c2ecf255974abd6011175a7435a56f7b39c6534fc558d54
+EndsMass 6c1ddee293eac1ec5881bf9e6c7ae1bad867711c84d4fba8a1113a6071c419b1
+EndsSlice 1857e3b497313eb4fc9d8b6082c66656aa9a8cab6fa855c1cef316cc97c2be2a
+EndsParity ff9edd1ae0f69c60494ec4571614c14ee079e1e05ea3cb112a69bfc442d48ff8
+EndsLower 8202d215eb6f6c811a20670ee972c428b232d9d1a25af78801f622a4042f00cc
+EndsLift 794760658d4a6525aacc2949506de291b948f5652f2e549d3efaea0e909ef3e7
+EndsSharp d7a0fcbd4805c500b4dd01fe5f5a835d0a84430fca56f71550decea4e2330501
+EndsBlock 5fb8d9008ae8a5ea6be1541adaca5d8d3170007f85a137dca75754de065eaa6e
+EndsTable 0118b538fcc56026dc883f4a0b3207d7fa0f1f8b9296ef5bfc5488103360ebbe
+EndsBook 5f09b64926783598eebaaa5a7bdd43a292167f9576582adc9d2ee525fef70216
+EndsMenu cd1c5308fd3bebf141287c7491920cf64267da13dde74a08976de40a8d2a4f71
+EndsAudit e3bceb0d35781c456d4d312f48cda3708c74783b6d7b2153f9685128c834fb7d
+'EndCosts.pair_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.opposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.live_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.has_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.two_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.count_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.not_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.neg_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.neg_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.opposite_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.travel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.not_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.by_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.zero_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.lower_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.sign_flip' does not depend on any axioms
+'EndCosts.invert_inv' depends on axioms: [propext, Quot.sound]
+'EndCosts.allBut_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.product_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.parity_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.parity_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.head_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.tail_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.unmatched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.one_pass' depends on axioms: [propext, Quot.sound]
+'EndCosts.two_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.one_missing' depends on axioms: [propext]
+'EndCosts.two_missing' depends on axioms: [propext, Quot.sound]
+'EndCosts.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.odd_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.even_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.exact_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.restrict_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.pad_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.pad_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.pad_characterize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.pad_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.table_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.join_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.join_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.no_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.all_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.faces_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.cost_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndCosts.cost_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMenu.intrinsic_of_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMenu.axes_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMenu.axes_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportChoice.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StructureCompetition.theorem1_simultaneous_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 71 declarations
+Clean build PASS (local files)
+Inspector 31b1dd869e2cb9e0b1e4b98e5ced106a28e9140cb901a747147c2faa90f4e9e9
+EndCosts.faces_cost -> EndCosts.construct
+EndCosts.faces_cost -> EndCosts.construct -> EndCosts.realization
+EndCosts.faces_cost -> EndCosts.construct -> EndCosts.realization -> EndCosts.no_cancel
+EndCosts.faces_cost -> EndCosts.construct -> EndCosts.realization -> EndCosts.block
+EndCosts.faces_cost -> EndCosts.construct -> EndCosts.realization -> EndCosts.block -> EndCosts.pad_characterize
+EndCosts.faces_cost -> EndCosts.construct -> EndCosts.realization -> EndCosts.block -> EndCosts.exact_cost
+EndCosts.faces_cost -> EndCosts.construct -> EndCosts.realization -> EndCosts.block -> EndCosts.exact_cost -> EndCosts.odd_exact
+EndCosts.faces_cost -> EndCosts.construct -> EndCosts.realization -> EndCosts.block -> EndCosts.exact_cost -> EndCosts.even_exact
+EndCosts.faces_cost -> EndCosts.construct -> EndCosts.realization -> EndCosts.block -> EndCosts.exact_cost -> EndCosts.odd_exact -> EndCosts.lower
+EndCosts.faces_cost -> EndCosts.construct -> EndCosts.realization -> EndCosts.block -> EndCosts.exact_cost -> EndCosts.even_exact -> EndCosts.lower_even
+EndCosts.faces_cost -> EndCosts.construct -> EndCosts.realization -> EndCosts.block -> EndCosts.exact_cost -> EndCosts.even_exact -> EndCosts.lower_even -> EndCosts.third -> EndCosts.travel
+EndCosts.faces_cost -> EndCosts.construct -> EndCosts.realization -> EndCosts.block -> EndCosts.exact_cost -> EndCosts.even_exact -> EndCosts.lower_even -> EndCosts.across -> EndCosts.marginal
+EndCosts.faces_cost -> EndCosts.construct -> EndCosts.realization -> EndCosts.block -> EndCosts.exact_cost -> EndCosts.even_exact -> EndCosts.lower_even -> EndCosts.across
+EndCosts.faces_cost -> EndCosts.construct -> EndCosts.realization -> EndCosts.block -> EndCosts.exact_cost -> EndCosts.even_exact -> EndCosts.lower_even -> EndCosts.factor
+EndCosts.faces_cost -> EndCosts.construct -> EndCosts.realization -> EndCosts.block -> EndCosts.exact_cost -> EndCosts.even_exact -> EndCosts.build
+EndCosts.faces_cost -> EndCosts.construct -> EndCosts.realization -> EndCosts.block -> EndCosts.exact_cost -> EndCosts.even_exact -> EndCosts.build -> EndCosts.unmatched
+EndCosts.faces_cost -> EndCosts.construct -> EndCosts.realization -> EndCosts.block -> EndCosts.exact_cost -> EndCosts.even_exact -> EndCosts.build -> EndCosts.head_match
+EndCosts.faces_cost -> EndCosts.construct -> EndCosts.realization -> EndCosts.block -> EndCosts.exact_cost -> EndCosts.even_exact -> EndCosts.build -> EndCosts.tail_match
+EndCosts.faces_cost -> EndCosts.construct -> EndCosts.realization -> EndCosts.block -> EndCosts.exact_cost -> EndCosts.even_exact -> EndCosts.two_pass
+EndCosts.faces_cost -> EndCosts.construct -> EndCosts.realization -> EndCosts.block -> EndCosts.exact_cost -> EndCosts.odd_exact -> EndCosts.one_pass
+EndCosts.faces_cost -> EndCosts.construct -> EndCosts.transfer
+EndCosts.faces_cost -> EndCosts.construct -> EndCosts.transfer -> EndCosts.tight
+EndCosts.faces_cost -> EndCosts.construct -> EndCosts.transfer -> SpectralMenu.intrinsic_of_iff
+EndCosts.faces_cost -> EndCosts.construct -> EndCosts.transfer -> SpectralMenu.intrinsic_of_iff -> SupportChoice.minimum
+EndCosts.faces_cost -> EndCosts.construct -> EndCosts.transfer -> SpectralMenu.intrinsic_of_iff -> SupportChoice.minimum -> StructureCompetition.theorem1_simultaneous_minimum
+Proof term paths PASS: 25
+Local module replay PASS 24
+leanchecker --fresh EndsAudit
+replaying EndsAudit with --fresh
+Kernel replay PASS

@@ -1,0 +1,54 @@
+import EndsMenu
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["EndCosts.", "SpectralMenu.", "SupportChoice.", "StructureCompetition."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``EndCosts.faces_cost ``EndCosts.construct
+  proofChain env ``EndCosts.faces_cost ``EndCosts.realization
+  proofChain env ``EndCosts.faces_cost ``EndCosts.no_cancel
+  proofChain env ``EndCosts.faces_cost ``EndCosts.block
+  proofChain env ``EndCosts.faces_cost ``EndCosts.pad_characterize
+  proofChain env ``EndCosts.faces_cost ``EndCosts.exact_cost
+  proofChain env ``EndCosts.faces_cost ``EndCosts.odd_exact
+  proofChain env ``EndCosts.faces_cost ``EndCosts.even_exact
+  proofChain env ``EndCosts.faces_cost ``EndCosts.lower
+  proofChain env ``EndCosts.faces_cost ``EndCosts.lower_even
+  proofChain env ``EndCosts.faces_cost ``EndCosts.travel
+  proofChain env ``EndCosts.faces_cost ``EndCosts.marginal
+  proofChain env ``EndCosts.faces_cost ``EndCosts.across
+  proofChain env ``EndCosts.faces_cost ``EndCosts.factor
+  proofChain env ``EndCosts.faces_cost ``EndCosts.build
+  proofChain env ``EndCosts.faces_cost ``EndCosts.unmatched
+  proofChain env ``EndCosts.faces_cost ``EndCosts.head_match
+  proofChain env ``EndCosts.faces_cost ``EndCosts.tail_match
+  proofChain env ``EndCosts.faces_cost ``EndCosts.two_pass
+  proofChain env ``EndCosts.faces_cost ``EndCosts.one_pass
+  proofChain env ``EndCosts.faces_cost ``EndCosts.transfer
+  proofChain env ``EndCosts.faces_cost ``EndCosts.tight
+  proofChain env ``EndCosts.faces_cost ``SpectralMenu.intrinsic_of_iff
+  proofChain env ``EndCosts.faces_cost ``SupportChoice.minimum
+  proofChain env ``EndCosts.faces_cost ``StructureCompetition.theorem1_simultaneous_minimum
