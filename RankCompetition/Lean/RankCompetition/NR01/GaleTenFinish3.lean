@@ -1,0 +1,51 @@
+module
+
+public import RankCompetition.NR01.GaleTenLPGrid
+public import RankCompetition.NR01.GaleTenBudget3
+
+/-!
+# Remaining cuts of roster row 3
+-/
+
+@[expose] public section
+set_option autoImplicit false
+set_option maxHeartbeats 100000000
+set_option maxRecDepth 150000
+namespace RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan3
+
+private def exceptions0 : List Trial := [
+
+]
+
+private theorem finish0 : Cleaned 3 parcel0 :=
+  ⟨exceptions0,by decide +kernel⟩
+
+private def exceptions1 : List Trial := [
+  ⟨89, [91,94,118,124,143,155,158,182,188,217,230,236,241,248,271,331,334,339,369,370,454,460,482,647,653,659,689,690,713,737,775,781,787,817,818,841,865,902,908,930,968,992], 217340, [535311,395233,410546,198875,287067,592866,36531,213238,535183], [152321]⟩,
+  ⟨618, [91,118,143,155,158,179,182,188,217,230,241,248,271,307,331,339,369,370,391,419,454,481,482,542,572,598,602,628,632,653,684,713,740,744,781,782,838,841,842,901,961,964], 101747, [672444,78670,198875,42233,21663,658374,559734,69091,78572], [131973]⟩,
+  ⟨1083, [91,94,118,124,179,182,188,217,230,241,248,271,307,331,334,339,369,370,391,419,454,457,481,482,527,539,542,620,647,659,662,665,668,684,740,744,781,844,901,905,964,968], 101747, [209644,22047,144269,43134,42233,70991,213238,22167], [144913]⟩
+]
+
+private theorem finish1 : Cleaned 3 parcel1 :=
+  ⟨exceptions1,by decide +kernel⟩
+
+private def exceptions2 : List Trial := [
+  ⟨480, [94,118,124,143,155,158,179,182,188,217,230,236,241,248,271,334,369,370,397,454,457,460,481,482,539,563,601,602,647,675,775,779,817,818,841,842,849,850,901,902,929,930], 217340, [397191,266035,71117,21663,410097,141774,69211], [149259]⟩
+]
+
+private theorem finish2 : Cleaned 3 parcel2 :=
+  ⟨exceptions2,by decide +kernel⟩
+
+private def exceptions3 : List Trial := [
+  ⟨280, [91,143,155,158,188,217,230,236,241,248,271,331,334,339,369,391,397,419,454,457,460,481,482,542,572,590,602,614,620,632,659,662,675,678,689,692,787,803,817,850,866,880], 403855, [591729,51894,43630,198875,287067,42233,721638,86622,141774,664222], [165059]⟩,
+  ⟨360, [91,94,143,155,158,179,182,188,230,236,271,307,331,334,339,369,391,397,419,454,457,460,481,482,566,572,598,601,604,614,620,625,665,689,696,713,737,744,818,850,866,880], 403855, [117618,115324,410035,287067,43198,69091,213721], [161936]⟩
+]
+
+private theorem finish3 : Cleaned 3 parcel3 :=
+  ⟨exceptions3,by decide +kernel⟩
+
+theorem complete : Completed 3 :=
+  ⟨parcels,prepared,
+    (cleaned_cons finish0 (cleaned_cons finish1 (cleaned_cons finish2 (cleaned_cons finish3 (cleaned_nil 3)))))⟩
+
+end RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan3
