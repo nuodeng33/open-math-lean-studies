@@ -51,7 +51,7 @@ theorem small_choice (hn : ∀ j, 2 ≤ n j) (hs : Disjoint T S)
         subst u
         rw [prod_singleton] at hr
         rw [singleton_union]
-        exact Or.inl (single hn (disjoint_singleton_left.mp hs) he hf h₂ (by omega) hb
+        exact Or.inl (single hn (disjoint_singleton_left.mp hs) he hf h₂ (by omega) (by omega)
           (hm _ (mem_singleton_self _)) hr h)
       exact Or.inl (hop (w:=2) (by decide) (by omega) (by omega))
     by_cases h₃ : 3 ≤ T.card
@@ -67,7 +67,7 @@ theorem small_choice (hn : ∀ j, 2 ≤ n j) (hs : Disjoint T S)
     rw [hv,Nat.add_sub_cancel] at hr
     refine Or.inr ⟨ht',Or.inr ?_⟩
     rw [hv,Nat.add_sub_cancel]
-    have hh := Nat.mul_le_mul_right b (tiny hb ht' (by omega) hr)
+    have hh := Nat.mul_le_mul_right b (tiny (by omega : 64 ≤ b) ht' (by omega) hr)
     exact hh.trans (by ring_nf;exact le_rfl)
   have hv := quadratic (T:=T) (g:=n) (fun j _ => hn j) (fun j hj => (hm j hj).trans hz)
   rw [hT] at hv

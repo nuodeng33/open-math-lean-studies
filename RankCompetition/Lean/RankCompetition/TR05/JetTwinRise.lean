@@ -51,7 +51,7 @@ theorem rise (hn : ∀ j, 2 ≤ n j) (hs : Disjoint T S)
 
 theorem single (hn : ∀ j, 2 ≤ n j) (hi : i ∉ S)
     (he : (∑ j ∈ S, (n j-1)) = b+b+a-3) (hf : (∏ j ∈ S, n j) = b*b*a)
-    (ha : 3 ≤ a) (hz : a ≤ 4) (hb : 2048 ≤ b)
+    (ha : 3 ≤ a) (hz : a ≤ 4) (hb : 64 ≤ b)
     (hm : n i ≤ a) (hr : r*(b+b+a-2+(n i-1)) ≤ n i*(b*b*a))
     (h : ExistsAt p S (b*b*a/(b+b+a-2)) a) :
     Reaches p (insert i S) r := by

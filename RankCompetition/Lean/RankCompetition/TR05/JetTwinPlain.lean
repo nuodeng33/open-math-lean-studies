@@ -27,7 +27,8 @@ def plain (a b n r : ℕ) : Bool :=
    (s==0 || (lane a b r q (q+1) && lane a b r (q+1) q &&
     (decide (2*s ≤ n) || lane a b r (q+1) (q+1))))
 
-theorem sound_plain (h : plain a b n r = true) : Scheduled a b n r := by
+theorem rows_plain (h : plain a b n r = true) :
+    ∃ L : Layout (Fin n), L.Valid a b r ∧ ∀ j, L.extra j = false := by
   simp only [plain,Bool.and_eq_true,Bool.or_eq_true,decide_eq_true_eq,beq_iff_eq] at h
   obtain ⟨⟨⟨hn,hr⟩,hq⟩,hs⟩ := h
   let q := r/n
@@ -52,7 +53,7 @@ theorem sound_plain (h : plain a b n r = true) : Scheduled a b n r := by
     · exact hx
     exact hq
   have hv (i) := Bool.and_eq_true_iff.mp (good i)
-  refine ⟨Fin n,inferInstance,L,Fintype.card_fin _,?_⟩
+  refine ⟨L,?_,fun _ => rfl⟩
   constructor
   · intro i; simp [L,routes]; split <;> omega
   · intro i; simp [L,routes]
@@ -68,6 +69,10 @@ theorem sound_plain (h : plain a b n r = true) : Scheduled a b n r := by
     rw [hpr]
     exact of_decide_eq_true (hv i).2
   intro _ i hi;exact (hm i hi).elim
+
+theorem sound_plain (h : plain a b n r = true) : Scheduled a b n r := by
+  obtain ⟨L,hL,_⟩ := rows_plain h
+  exact ⟨Fin n,inferInstance,L,Fintype.card_fin _,hL⟩
 
 end Check
 

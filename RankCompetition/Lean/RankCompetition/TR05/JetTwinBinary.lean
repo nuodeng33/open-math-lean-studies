@@ -16,7 +16,7 @@ namespace RankCompetition.TR05.Jet.Twin
 open Circuit Circuit.EqualRows
 variable {a b c p q s r m n t : ℕ}
 
-theorem tiny (hb : 2048 ≤ b) (hs : 1 ≤ s) (hs' : s ≤ 2)
+theorem tiny (hb : 64 ≤ b) (hs : 1 ≤ s) (hs' : s ≤ 2)
     (hr : r*(b+b+s) ≤ 2^s*(b*b*2)) :
     r + ((r-1)/b+1)*(b+s-1) ≤ 2^s*(b*2) := by
   have hp : 0 < b := by omega
