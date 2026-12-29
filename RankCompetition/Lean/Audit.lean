@@ -640,6 +640,16 @@ open Lean
 #print axioms RankCompetition.TR05.Jet.count_axis
 #print axioms RankCompetition.TR05.Jet.all_axis
 #print axioms RankCompetition.TR05.Jet.uniform_axis
+#print axioms RankCompetition.TR05.Jet.Plane.Coordinates.recover
+#print axioms RankCompetition.TR05.Jet.Plane.Coordinates.trial_full
+#print axioms RankCompetition.TR05.Jet.Plane.Schedule.combined
+#print axioms RankCompetition.TR05.Jet.Plane.Schedule.generic_block
+#print axioms RankCompetition.TR05.Jet.Plane.Three.reduced_inj
+#print axioms RankCompetition.TR05.Jet.Plane.Three.fit
+#print axioms RankCompetition.TR05.Jet.ordinary_step
+#print axioms RankCompetition.TR05.Jet.Plane.ordinary_four
+#print axioms RankCompetition.TR05.Jet.at_limit
+#print axioms RankCompetition.TR05.Jet.equal_sides
 
 private def expected0 : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -3959,6 +3969,58 @@ private def expected : List (Name × List Name) :=
     ``RankCompetition.TR05.Jet.equal_8,
     ``RankCompetition.TR05.Jet.RoomForRows.next,
     ``RankCompetition.TR05.Jet.all_axis,
+    ``RankCompetition.TR05.Pair.infinite_of_test,
+    ``RankCompetition.TR05.Pair.angular]),
+  (``RankCompetition.TR05.Jet.Plane.Coordinates.recover, [
+    ``RankCompetition.TR05.Jet.Plane.Coordinates.slopes,
+    ``RankCompetition.TR05.Jet.Plane.Coordinates.core,
+    ``RankCompetition.TR05.Jet.Plane.Coordinates.strip_x,
+    ``RankCompetition.TR05.Jet.Plane.Coordinates.strip_y]),
+  (``RankCompetition.TR05.Jet.Plane.Coordinates.trial_full, [
+    ``RankCompetition.TR05.Jet.Plane.Coordinates.recover,
+    ``RankCompetition.TR05.Jet.Plane.Coordinates.block_zero,
+    ``RankCompetition.TR05.Jet.Plane.Coordinates.read_offer]),
+  (``RankCompetition.TR05.Jet.Plane.Schedule.combined, [
+    ``RankCompetition.TR05.Jet.Plane.Schedule.restrict,
+    ``RankCompetition.TR05.Jet.Plane.Schedule.radial_test,
+    ``RankCompetition.TR05.Jet.Plane.Schedule.agree]),
+  (``RankCompetition.TR05.Jet.Plane.Schedule.generic_block, [
+    ``RankCompetition.TR05.Jet.Plane.Schedule.combined,
+    ``RankCompetition.TR05.Jet.Plane.Coordinates.general,
+    ``RankCompetition.TR05.Jet.Plane.Coordinates.trial_full]),
+  (``RankCompetition.TR05.Jet.Plane.Three.reduced_inj, [
+    ``RankCompetition.TR05.Jet.Plane.Three.corrected_cell,
+    ``RankCompetition.TR05.Jet.Plane.Three.corrected_kernel,
+    ``RankCompetition.TR05.Jet.Plane.Three.projected_zero]),
+  (``RankCompetition.TR05.Jet.Plane.Three.fit, [
+    ``RankCompetition.TR05.Jet.Plane.Three.full,
+    ``RankCompetition.TR05.Jet.Plane.Schedule.generic_block,
+    ``RankCompetition.TR05.Jet.Plane.Three.reduced_inj,
+    ``RankCompetition.TR05.Jet.Plane.available,
+    ``RankCompetition.TR05.Jet.Plane.choose_coordinates,
+    ``RankCompetition.TR05.Twin.plan]),
+  (``RankCompetition.TR05.Jet.ordinary_step, [
+    ``RankCompetition.TR05.Jet.ones_iff,
+    ``RankCompetition.TR05.Jet.ones_range,
+    ``RankCompetition.TR05.Jet.add_mode,
+    ``RankCompetition.TR05.Confluence.Band.schedule]),
+  (``RankCompetition.TR05.Jet.Plane.ordinary_four, [
+    ``RankCompetition.TR05.Jet.Plane.ordinary_three,
+    ``RankCompetition.TR05.Jet.Plane.Three.fit,
+    ``RankCompetition.TR05.Jet.Plane.choose_three,
+    ``RankCompetition.TR05.Jet.ordinary_step]),
+  (``RankCompetition.TR05.Jet.at_limit, [
+    ``RankCompetition.TR05.Jet.transpose_axis,
+    ``RankCompetition.TR05.Jet.Ordinary.down,
+    ``RankCompetition.TR05.ambient]),
+  (``RankCompetition.TR05.Jet.equal_sides, [
+    ``RankCompetition.TR05.four_all,
+    ``RankCompetition.TR05.Jet.uniform_axis,
+    ``RankCompetition.TR05.Jet.at_limit,
+    ``RankCompetition.TR05.Jet.Plane.ordinary_three,
+    ``RankCompetition.TR05.Jet.Plane.ordinary_four,
+    ``RankCompetition.TR05.Jet.Plane.small_four,
+    ``RankCompetition.TR05.Jet.Plane.small_five,
     ``RankCompetition.TR05.Pair.infinite_of_test,
     ``RankCompetition.TR05.Pair.angular])]
 
