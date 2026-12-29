@@ -331,6 +331,7 @@ import RankCompetition.NR01.SkewInvolution
 import RankCompetition.TR05.JetUnrestricted
 import RankCompetition.TR05.JetBelow
 import RankCompetition.NR01.ContactSparse
+import RankCompetition.TR05.JetLiftMode
 
 /-!
 Research results for the two problem statements. The exact target

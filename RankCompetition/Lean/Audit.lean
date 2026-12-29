@@ -603,6 +603,17 @@ open Lean
 #print axioms RankCompetition.NR01.ContactTrace.quiet_passes
 #print axioms RankCompetition.NR01.ContactTrace.six_rows
 #print axioms RankCompetition.NR01.ContactTrace.sparse_alternative
+#print axioms RankCompetition.TR05.Jet.flat_line
+#print axioms RankCompetition.TR05.Jet.slide_advance
+#print axioms RankCompetition.TR05.Jet.free_block
+#print axioms RankCompetition.TR05.Jet.extend_list
+#print axioms RankCompetition.TR05.Jet.general_row
+#print axioms RankCompetition.TR05.Jet.terms_transport
+#print axioms RankCompetition.TR05.Jet.image_row
+#print axioms RankCompetition.TR05.Jet.by_rows
+#print axioms RankCompetition.TR05.Jet.add_mode
+#print axioms RankCompetition.TR05.Jet.of_frame
+#print axioms RankCompetition.TR05.Jet.of_rows
 
 private def expected0 : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -3744,7 +3755,61 @@ private def expected : List (Name × List Name) :=
     ``RankCompetition.NR01.ContactTrace.form_of_bound,
     ``RankCompetition.NR01.ContactTrace.quiet_passes,
     ``RankCompetition.NR01.ContactTrace.request_ten,
-    ``RankCompetition.NR01.ContactTrace.request_four])]
+    ``RankCompetition.NR01.ContactTrace.request_four]),
+  (``RankCompetition.TR05.Jet.flat_line, [
+    ``RankCompetition.TR05.Confluence.split_near,
+    ``RankCompetition.TR05.Confluence.projection_stationary]),
+  (``RankCompetition.TR05.Jet.slide_advance, [
+    ``RankCompetition.TR05.Jet.flat_line,
+    ``RankCompetition.TR05.Jet.slide_poly,
+    ``RankCompetition.TR05.Jet.slide_flat,
+    ``RankCompetition.TR05.Jet.rolling_deriv,
+    ``RankCompetition.TR05.Jet.slide_mem]),
+  (``RankCompetition.TR05.Jet.free_block, [
+    ``RankCompetition.TR05.Jet.bend,
+    ``RankCompetition.TR05.Jet.turn,
+    ``RankCompetition.TR05.Jet.slide_advance,
+    ``RankCompetition.TR05.Group.Chart.spans]),
+  (``RankCompetition.TR05.Jet.extend_list, [
+    ``RankCompetition.TR05.Jet.free_block,
+    ``RankCompetition.TR05.Jet.circle_in]),
+  (``RankCompetition.TR05.Jet.general_row, [
+    ``RankCompetition.TR05.Jet.one_row,
+    ``RankCompetition.TR05.Jet.extend_list,
+    ``RankCompetition.TR05.Jet.row_poly,
+    ``RankCompetition.TR05.Jet.row_cut,
+    ``RankCompetition.TR05.Jet.row_range,
+    ``RankCompetition.TR05.Group.Growth.lower]),
+  (``RankCompetition.TR05.Jet.terms_transport, [
+    ``RankCompetition.TR05.Jet.ev_transport,
+    ``RankCompetition.TR05.Jet.expand_unit]),
+  (``RankCompetition.TR05.Jet.image_row, [
+    ``RankCompetition.TR05.Jet.color_neighbor,
+    ``RankCompetition.TR05.Jet.color_value,
+    ``RankCompetition.TR05.Jet.color_angular,
+    ``RankCompetition.TR05.Jet.diff_in,
+    ``RankCompetition.TR05.Jet.base_in,
+    ``RankCompetition.TR05.Jet.turn_rate,
+    ``RankCompetition.TR05.Jet.ev_paint,
+    ``RankCompetition.TR05.Jet.color_read]),
+  (``RankCompetition.TR05.Jet.by_rows, [
+    ``RankCompetition.TR05.Jet.general_row,
+    ``RankCompetition.TR05.Jet.image_row,
+    ``RankCompetition.TR05.Jet.separate_rows,
+    ``RankCompetition.TR05.Jet.total_demand,
+    ``RankCompetition.TR05.Jet.weights]),
+  (``RankCompetition.TR05.Jet.add_mode, [
+    ``RankCompetition.TR05.Jet.by_rows,
+    ``RankCompetition.TR05.Confluence.Band.Insert.frame]),
+  (``RankCompetition.TR05.Jet.of_frame, [
+    ``RankCompetition.TR05.Jet.shrink,
+    ``RankCompetition.TR05.Jet.frame_iff,
+    ``RankCompetition.TR05.Jet.of_partition]),
+  (``RankCompetition.TR05.Jet.of_rows, [
+    ``RankCompetition.TR05.Jet.of_frame,
+    ``RankCompetition.TR05.Jet.add_mode,
+    ``RankCompetition.TR05.Pair.infinite_of_test,
+    ``RankCompetition.TR05.Pair.angular])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
