@@ -336,6 +336,7 @@ import RankCompetition.TR05.JetEnrich
 import RankCompetition.TR05.JetEqual
 import RankCompetition.TR05.JetSquares
 import RankCompetition.TR05.JetMaximum
+import RankCompetition.TR05.JetCircuitResult
 
 /-!
 Research results for the two problem statements. The exact target

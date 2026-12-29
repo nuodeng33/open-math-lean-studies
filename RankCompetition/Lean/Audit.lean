@@ -658,6 +658,21 @@ open Lean
 #print axioms RankCompetition.TR05.Jet.largest
 #print axioms RankCompetition.TR05.Jet.largest_range
 #print axioms RankCompetition.TR05.Jet.away_from_limit
+#print axioms RankCompetition.TR05.Jet.Circuit.rich.count
+#print axioms RankCompetition.TR05.Jet.Circuit.rich.stock
+#print axioms RankCompetition.TR05.Jet.Circuit.Layout.Seen.source
+#print axioms RankCompetition.TR05.Jet.Circuit.Layout.Seen.other
+#print axioms RankCompetition.TR05.Jet.Circuit.Layout.fill
+#print axioms RankCompetition.TR05.Jet.Circuit.Layout.two_sources
+#print axioms RankCompetition.TR05.Jet.Circuit.Layout.simultaneous
+#print axioms RankCompetition.TR05.Jet.Circuit.Layout.Sent.visible
+#print axioms RankCompetition.TR05.Jet.Circuit.Layout.actual
+#print axioms RankCompetition.TR05.Jet.Circuit.schedule_witness
+#print axioms RankCompetition.TR05.Jet.Circuit.schedule_fit
+#print axioms RankCompetition.TR05.Jet.Circuit.scheduled_equal
+#print axioms RankCompetition.TR05.Jet.of_schedule
+#print axioms RankCompetition.TR05.Jet.equal_triple
+#print axioms RankCompetition.TR05.Jet.all_equal
 
 private def expected0 : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -4077,6 +4092,89 @@ private def expected : List (Name × List Name) :=
     ``RankCompetition.TR05.Jet.MaxAxis.row_mul]),
   (``RankCompetition.TR05.Jet.away_from_limit, [
     ``RankCompetition.TR05.Jet.largest_range,
+    ``RankCompetition.TR05.Pair.infinite_of_test,
+    ``RankCompetition.TR05.Pair.angular]),
+  (``RankCompetition.TR05.Jet.Circuit.rich.count, [
+    ``RankCompetition.TR05.Jet.Circuit.rich.cover,
+    ``RankCompetition.TR05.Jet.Circuit.rich.run,
+    ``RankCompetition.TR05.Jet.Circuit.rich.zero,
+    ``RankCompetition.TR05.Jet.Circuit.rect_rank]),
+  (``RankCompetition.TR05.Jet.Circuit.rich.stock, [
+    ``RankCompetition.TR05.Jet.Circuit.rich.on_step,
+    ``RankCompetition.TR05.Jet.Circuit.rich.count,
+    ``RankCompetition.TR05.Jet.Circuit.of_grid]),
+  (``RankCompetition.TR05.Jet.Circuit.Layout.Seen.source, [
+    ``RankCompetition.TR05.Jet.Circuit.rich.stock,
+    ``RankCompetition.TR05.Jet.Circuit.diag_stock,
+    ``RankCompetition.TR05.Jet.Circuit.one_stock]),
+  (``RankCompetition.TR05.Jet.Circuit.Layout.Seen.other, [
+    ``RankCompetition.TR05.Jet.Circuit.rich.stock,
+    ``RankCompetition.TR05.Jet.Circuit.diag_stock,
+    ``RankCompetition.TR05.Jet.Circuit.arms]),
+  (``RankCompetition.TR05.Jet.Circuit.Layout.fill, [
+    ``RankCompetition.TR05.Jet.Circuit.Layout.seen_drop,
+    ``RankCompetition.TR05.Jet.Circuit.free_choice,
+    ``RankCompetition.TR05.Jet.Circuit.free_grid,
+    ``RankCompetition.TR05.Jet.Circuit.bend_grid,
+    ``RankCompetition.TR05.Jet.slide_advance]),
+  (``RankCompetition.TR05.Jet.Circuit.Layout.two_sources, [
+    ``RankCompetition.TR05.Jet.Circuit.Layout.start_pair,
+    ``RankCompetition.TR05.Jet.Circuit.Layout.far,
+    ``RankCompetition.TR05.Jet.Circuit.Layout.Seen.other,
+    ``RankCompetition.TR05.Jet.Circuit.Layout.finish_others,
+    ``RankCompetition.TR05.Jet.Circuit.Layout.fill,
+    ``RankCompetition.TR05.Jet.Circuit.Layout.Seen.here,
+    ``RankCompetition.TR05.Jet.Circuit.Layout.Seen.source]),
+  (``RankCompetition.TR05.Jet.Circuit.Layout.simultaneous, [
+    ``RankCompetition.TR05.Jet.Circuit.common,
+    ``RankCompetition.TR05.Jet.Circuit.firm_along,
+    ``RankCompetition.TR05.Jet.Circuit.Layout.all_firm,
+    ``RankCompetition.TR05.Jet.Circuit.Layout.local_stock,
+    ``RankCompetition.TR05.Jet.Circuit.Layout.one_source,
+    ``RankCompetition.TR05.Jet.Circuit.Layout.two_sources]),
+  (``RankCompetition.TR05.Jet.Circuit.Layout.Sent.visible, [
+    ``RankCompetition.TR05.Jet.Circuit.Layout.Sent.displace,
+    ``RankCompetition.TR05.Jet.Circuit.change_two,
+    ``RankCompetition.TR05.Jet.Circuit.change_one,
+    ``RankCompetition.TR05.Jet.Circuit.steady,
+    ``RankCompetition.TR05.Jet.Circuit.Layout.routed_left,
+    ``RankCompetition.TR05.Jet.Circuit.Layout.routed_right]),
+  (``RankCompetition.TR05.Jet.Circuit.Layout.actual, [
+    ``RankCompetition.TR05.Jet.Circuit.supply,
+    ``RankCompetition.TR05.Jet.Circuit.all_three,
+    ``RankCompetition.TR05.Jet.Circuit.grab,
+    ``RankCompetition.TR05.Jet.col_mem]),
+  (``RankCompetition.TR05.Jet.Circuit.schedule_witness, [
+    ``RankCompetition.TR05.Jet.Circuit.Layout.actual,
+    ``RankCompetition.TR05.Jet.Circuit.Layout.simultaneous,
+    ``RankCompetition.TR05.Jet.Circuit.Layout.total,
+    ``RankCompetition.TR05.Jet.Circuit.Layout.Sent.sum_le,
+    ``RankCompetition.TR05.Jet.Circuit.Layout.Sent.visible,
+    ``RankCompetition.TR05.Jet.choose_parameter,
+    ``RankCompetition.TR05.Jet.separate_rows]),
+  (``RankCompetition.TR05.Jet.Circuit.schedule_fit, [
+    ``RankCompetition.TR05.Jet.Circuit.schedule_witness,
+    ``RankCompetition.TR05.Jet.lifted]),
+  (``RankCompetition.TR05.Jet.Circuit.scheduled_equal, [
+    ``RankCompetition.TR05.Jet.Circuit.EqualRows.zero,
+    ``RankCompetition.TR05.Jet.Circuit.EqualRows.one,
+    ``RankCompetition.TR05.Jet.Circuit.EqualRows.two,
+    ``RankCompetition.TR05.Jet.Circuit.EqualRows.zero_high,
+    ``RankCompetition.TR05.Jet.Circuit.EqualRows.one_high,
+    ``RankCompetition.TR05.Jet.Circuit.EqualRows.two_caps]),
+  (``RankCompetition.TR05.Jet.of_schedule, [
+    ``RankCompetition.TR05.Jet.Circuit.schedule_witness,
+    ``RankCompetition.TR05.Jet.Circuit.Layout.Valid.width_add,
+    ``RankCompetition.TR05.Jet.Circuit.Layout.label_count,
+    ``RankCompetition.TR05.Jet.below]),
+  (``RankCompetition.TR05.Jet.equal_triple, [
+    ``RankCompetition.TR05.Jet.of_schedule,
+    ``RankCompetition.TR05.Jet.Circuit.scheduled_equal,
+    ``RankCompetition.TR05.Radix.Mod6_6_6_13.rank,
+    ``RankCompetition.TR05.four_all]),
+  (``RankCompetition.TR05.Jet.all_equal, [
+    ``RankCompetition.TR05.Jet.equal_triple,
+    ``RankCompetition.TR05.Jet.equal_sides,
     ``RankCompetition.TR05.Pair.infinite_of_test,
     ``RankCompetition.TR05.Pair.angular])]
 
