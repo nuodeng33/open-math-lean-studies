@@ -491,6 +491,11 @@ open Lean
 #print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan76.complete
 #print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan77.complete
 #print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan78.complete
+#print axioms RankCompetition.TR05.Jet.probe_eval
+#print axioms RankCompetition.TR05.Jet.two_coefficients
+#print axioms RankCompetition.TR05.Jet.linearize
+#print axioms RankCompetition.TR05.Jet.capture_ray
+#print axioms RankCompetition.TR05.Jet.raise_rank
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -3131,7 +3136,38 @@ private def expected : List (Name × List Name) := [
   (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan77.complete, [
     ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan77.prepared]),
   (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan78.complete, [
-    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan78.prepared])]
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan78.prepared]),
+  (``RankCompetition.TR05.Jet.probe_eval, [
+    ``RankCompetition.TR05.Jet.probe_lead,
+    ``RankCompetition.TR05.Jet.killed,
+    ``RankCompetition.TR05.Jet.shifted_zero,
+    ``RankCompetition.TR05.Jet.residue_power,
+    ``RankCompetition.TR05.Jet.moment_rec]),
+  (``RankCompetition.TR05.Jet.two_coefficients, [
+    ``RankCompetition.TR05.Jet.scale_extract,
+    ``RankCompetition.TR05.Jet.moment_weight,
+    ``RankCompetition.TR05.Jet.separate,
+    ``RankCompetition.TR05.Jet.supported,
+    ``RankCompetition.TR05.Jet.represent,
+    ``RankCompetition.TR05.Jet.killed]),
+  (``RankCompetition.TR05.Jet.linearize, [
+    ``RankCompetition.TR05.Jet.fixed_poly,
+    ``RankCompetition.TR05.Jet.line_value,
+    ``RankCompetition.TR05.Jet.Family.line,
+    ``RankCompetition.TR05.Jet.item_family]),
+  (``RankCompetition.TR05.Jet.capture_ray, [
+    ``RankCompetition.TR05.Jet.capture,
+    ``RankCompetition.TR05.Jet.at_mark,
+    ``RankCompetition.TR05.Jet.probe_eval,
+    ``RankCompetition.TR05.Jet.selected]),
+  (``RankCompetition.TR05.Jet.raise_rank, [
+    ``RankCompetition.TR05.Jet.gain,
+    ``RankCompetition.TR05.Jet.optimal,
+    ``RankCompetition.TR05.Jet.capture_ray,
+    ``RankCompetition.TR05.Jet.deform_center,
+    ``RankCompetition.TR05.Jet.nonzero_time,
+    ``RankCompetition.TR05.Jet.ratio_inj,
+    ``RankCompetition.TR05.Jet.zero_deform])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

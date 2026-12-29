@@ -260,6 +260,7 @@ import RankCompetition.NR01.GaleTenFinish75
 import RankCompetition.NR01.GaleTenFinish76
 import RankCompetition.NR01.GaleTenFinish77
 import RankCompetition.NR01.GaleTenFinish78
+import RankCompetition.TR05.JetRank
 
 /-!
 Research results for the two problem statements. The exact target
