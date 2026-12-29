@@ -1,0 +1,79 @@
+import ProbeBudget
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["ThreeTests.", "StructureCompetition."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``ThreeTests.pairFails ``ThreeTests.pairZero
+  proofChain env ``ThreeTests.thirdKills ``ThreeTests.pairEdge
+  proofChain env ``ThreeTests.thirdKills ``ThreeTests.fromOther
+  proofChain env ``ThreeTests.triple ``ThreeTests.thirdKills
+  proofChain env ``ThreeTests.triple ``ThreeTests.diagonalOnly
+  proofChain env ``ThreeTests.outputOpen ``ThreeTests.homeSlice
+  proofChain env ``ThreeTests.outputOpen ``ThreeTests.exposedOpen
+  proofChain env ``ThreeTests.rangeCover ``ThreeTests.inside
+  proofChain env ``ThreeTests.rangeCover ``ThreeTests.thirdPositive
+  proofChain env ``ThreeTests.rangeCover ``ThreeTests.secondPositive
+  proofChain env ``ThreeTests.rangeCover ``ThreeTests.triple
+  proofChain env ``ThreeTests.spaceConnected ``ThreeTests.coneConnected
+  proofChain env ``ThreeTests.spaceConnected ``ThreeTests.exposedConnected
+  proofChain env ``ThreeTests.fullCore ``ThreeTests.outputOpen
+  proofChain env ``ThreeTests.fullCore ``StructureCompetition.subset_stableCore_of_isOpenMap
+  proofChain env ``ThreeTests.onePart ``ThreeTests.fullCore
+  proofChain env ``ThreeTests.onePart ``ThreeTests.spaceConnected
+  proofChain env ``ThreeTests.onePart ``StructureCompetition.connected_subset_stableCore_subset_component
+  proofChain env ``ThreeTests.zeroError ``ThreeTests.onePart
+  proofChain env ``ThreeTests.zeroError ``ThreeTests.rangeCover
+  proofChain env ``ThreeTests.zeroError ``StructureCompetition.W_inf_le_W
+  proofChain env ``ThreeTests.zeroError ``StructureCompetition.W_le_menuErr
+  proofChain env ``ThreeTests.preserve ``ThreeTests.descend
+  proofChain env ``ThreeTests.preserve ``StructureCompetition.universalProj_comp_section
+  proofChain env ``ThreeTests.samePresentation ``ThreeTests.onePart
+  proofChain env ``ThreeTests.samePresentation ``ThreeTests.zeroError
+  proofChain env ``ThreeTests.samePresentation ``ThreeTests.preserve
+  proofChain env ``ThreeTests.samePresentation ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``ThreeTests.opensOpen ``ThreeTests.exposedOpen
+  proofChain env ``ThreeTests.threeLocal ``ThreeTests.sectionOver
+  proofChain env ``ThreeTests.threeLocal ``ThreeTests.opensOpen
+  proofChain env ``ThreeTests.threeLocal ``ThreeTests.triple
+  proofChain env ``ThreeTests.unitFailure ``ThreeTests.pairFails
+  proofChain env ``ThreeTests.unitFailure ``ThreeTests.blindScale
+  proofChain env ``ThreeTests.exactFixed ``ThreeTests.unitFailure
+  proofChain env ``ThreeTests.exactFixed ``ThreeTests.triple
+  proofChain env ``ThreeTests.exactFixed ``ThreeTests.pairEdge
+  proofChain env ``ThreeTests.exactFixed ``ThreeTests.diagonalOnly
+  proofChain env ``ThreeTests.exactFixed ``ThreeTests.secondPositive
+  proofChain env ``ThreeTests.exactFixed ``ThreeTests.thirdPositive
+  proofChain env ``ThreeTests.together ``ThreeTests.samePresentation
+  proofChain env ``ThreeTests.together ``ThreeTests.threeLocal
+  proofChain env ``ThreeTests.together ``ThreeTests.triple
+  proofChain env ``ThreeTests.together ``ThreeTests.sectionOver
+  proofChain env ``ThreeTests.together ``ThreeTests.exposedConnected
+  proofChain env ``ThreeTests.together ``ThreeTests.coneConnected
+  proofChain env ``ThreeTests.together ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``ThreeTests.together ``StructureCompetition.universalProj_comp_section
+  proofChain env ``ThreeTests.together ``StructureCompetition.subset_stableCore_of_isOpenMap
+  proofChain env ``ThreeTests.together ``StructureCompetition.W_le_menuErr

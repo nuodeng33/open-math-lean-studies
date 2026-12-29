@@ -1,0 +1,113 @@
+monograph fe18309ba63388af480aa1ebd3190139ce9bdd05
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+StructureCompetition.Basic 5d0abfccfe525bd4b71f803a1290c63ebabdfedfc89e3aeb92d8ce13fe36bd45
+StructureCompetition.MenuError a3c8fc7388612d906ace0689cbd32d18a5903388c0cc4bf48c40a7949dd7a4ff
+StructureCompetition.FiniteCover 4a3578ec3eef06393d98019de752792ad0c710966ad0f30ef9d6270972a10960
+StructureCompetition.OpenLocus 7609f8592badef30cae2996fd39af9324e20502356bdfb4821caf40fbe28ac7d
+StructureCompetition.Components c303585c15dbb53a002849f7ccb8975d955dfcbded5c27df7cb6316bf7a1075f
+StructureCompetition.Presentation 69d1c3bedb2beda034d02c8e643580bc55837ad5825f0c4dec20a591278d829e
+StructureCompetition.StableCore.Glaeser 332cd6ecb1bc2f7206b6133653e0939457dcaac3bed1f4bc522d2895ed33291e
+StructureCompetition.NormRobustness 7a412188d455f707e298666fcacd7af01a76c99be9a0b9c2900b8f2df9a3b431
+StructureCompetition.StableCore.CoreEquivalence f42252be05b3429e119769e7d6b70456bd76908261a5e2c1cbf033ac013e8adf
+ProbePair 3f6891c2a0318727251d36f32589e41a64f7ffa884949df03f5ef93357d386c6
+ProbeShape 1aae0f5841098ae66b97d23759e8169358759f955bfad1ba05cc2571aeaefdcb
+ProbeTriple a5f5c2fa894ec2bdf8e24d24e07f7108f3f3cb63f914b89f4c1c39298ab15e14
+ProbeTopology ec99293d3e5a2edb24638e6db6dd39782f6973e650b0631f1e3e10bb6ccb3e5b
+ProbeOpen ebea6470cbb63eeae491cb72f4e106a5781d659a4b1d7690e7790712684bc208
+ProbeCore 6ab0ae9eb5b61b637a8d79b65bf6dcea87019b17a9f9828f41577440cb7b1abb
+ProbeBridge 92ae23786ff84f7ba89354729d9c3d51337ea588b3137e50c2e5df6af8043201
+ProbeLocal 414a4d0607c483a2957d3d7b6e696bce88c285c1d631ae0f17eb68f777ec752b
+ProbeBudget 1c5f6853eede31a2f3f97b5cec30f8b769d476c0af6c935b42288b433e3d09fa
+ProbeAudit 8df67ed3a878ca50c7197a45dce1073d8f2e4cda6b99b9eae340c84f9783afb8
+'ThreeTests.pairZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.pairFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.thirdPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.secondPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.pairEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.fromOther' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.diagonalOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.thirdKills' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.exposedOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.exposedConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.coneConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.homeSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.outputContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.outputOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.rangeCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.spaceConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.fullCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.onePart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.zeroError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.samePresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.opensOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.sectionOver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.threeLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.blindScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.unitFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.exactFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTests.equalPowers' depends on axioms: [propext]
+Axiom audit PASS: 32 declarations
+Clean build PASS (local files)
+Inspector 178be6199b651b81749856213b9c10610818a8a77892c9a6299e71c26306b64b
+ThreeTests.pairFails -> ThreeTests.pairZero
+ThreeTests.thirdKills -> ThreeTests.pairEdge
+ThreeTests.thirdKills -> ThreeTests.fromOther
+ThreeTests.triple -> ThreeTests.thirdKills
+ThreeTests.triple -> ThreeTests.diagonalOnly
+ThreeTests.outputOpen -> ThreeTests.homeSlice
+ThreeTests.outputOpen -> ThreeTests.exposedOpen
+ThreeTests.rangeCover -> ThreeTests.inside
+ThreeTests.rangeCover -> ThreeTests.thirdPositive
+ThreeTests.rangeCover -> ThreeTests.secondPositive
+ThreeTests.rangeCover -> ThreeTests.triple
+ThreeTests.spaceConnected -> ThreeTests.coneConnected
+ThreeTests.spaceConnected -> ThreeTests.exposedConnected
+ThreeTests.fullCore -> ThreeTests.outputOpen
+ThreeTests.fullCore -> StructureCompetition.subset_stableCore_of_isOpenMap
+ThreeTests.onePart -> ThreeTests.fullCore
+ThreeTests.onePart -> ThreeTests.spaceConnected
+ThreeTests.onePart -> StructureCompetition.connected_subset_stableCore_subset_component
+ThreeTests.zeroError -> ThreeTests.onePart
+ThreeTests.zeroError -> ThreeTests.rangeCover
+ThreeTests.zeroError -> StructureCompetition.W_inf_le_W
+ThreeTests.zeroError -> StructureCompetition.W_le_menuErr
+ThreeTests.preserve -> ThreeTests.descend
+ThreeTests.preserve -> StructureCompetition.universalProj_comp_section
+ThreeTests.samePresentation -> ThreeTests.onePart
+ThreeTests.samePresentation -> ThreeTests.zeroError
+ThreeTests.samePresentation -> ThreeTests.preserve
+ThreeTests.samePresentation -> StructureCompetition.theorem1_simultaneous_minimum
+ThreeTests.opensOpen -> ThreeTests.exposedOpen
+ThreeTests.threeLocal -> ThreeTests.sectionOver
+ThreeTests.threeLocal -> ThreeTests.opensOpen
+ThreeTests.threeLocal -> ThreeTests.triple
+ThreeTests.unitFailure -> ThreeTests.pairFails
+ThreeTests.unitFailure -> ThreeTests.blindScale
+ThreeTests.exactFixed -> ThreeTests.unitFailure
+ThreeTests.exactFixed -> ThreeTests.triple
+ThreeTests.exactFixed -> ThreeTests.triple -> ThreeTests.thirdKills -> ThreeTests.pairEdge
+ThreeTests.exactFixed -> ThreeTests.triple -> ThreeTests.diagonalOnly
+ThreeTests.exactFixed -> ThreeTests.secondPositive
+ThreeTests.exactFixed -> ThreeTests.thirdPositive
+ThreeTests.together -> ThreeTests.samePresentation
+ThreeTests.together -> ThreeTests.threeLocal
+ThreeTests.together -> ThreeTests.threeLocal -> ThreeTests.triple
+ThreeTests.together -> ThreeTests.threeLocal -> ThreeTests.sectionOver
+ThreeTests.together -> ThreeTests.threeLocal -> ThreeTests.spaceConnected -> ThreeTests.exposedConnected
+ThreeTests.together -> ThreeTests.threeLocal -> ThreeTests.spaceConnected -> ThreeTests.coneConnected
+ThreeTests.together -> ThreeTests.samePresentation -> StructureCompetition.theorem1_simultaneous_minimum
+ThreeTests.together -> ThreeTests.samePresentation -> StructureCompetition.theorem1_simultaneous_minimum -> StructureCompetition.universalProj_comp_section
+ThreeTests.together -> ThreeTests.samePresentation -> ThreeTests.onePart -> ThreeTests.fullCore -> StructureCompetition.subset_stableCore_of_isOpenMap
+ThreeTests.together -> ThreeTests.samePresentation -> ThreeTests.zeroError -> StructureCompetition.W_le_menuErr
+Proof term paths PASS: 50
+Local module replay PASS 19
+leanchecker --fresh ProbeAudit
+replaying ProbeAudit with --fresh
+Kernel replay PASS

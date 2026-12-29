@@ -1,0 +1,34 @@
+import ProbeBudget
+
+#print axioms ThreeTests.pairZero
+#print axioms ThreeTests.pairFails
+#print axioms ThreeTests.thirdPositive
+#print axioms ThreeTests.secondPositive
+#print axioms ThreeTests.pairEdge
+#print axioms ThreeTests.fromOther
+#print axioms ThreeTests.diagonalOnly
+#print axioms ThreeTests.thirdKills
+#print axioms ThreeTests.triple
+#print axioms ThreeTests.exposedOpen
+#print axioms ThreeTests.exposedConnected
+#print axioms ThreeTests.coneConnected
+#print axioms ThreeTests.homeSlice
+#print axioms ThreeTests.outputContinuous
+#print axioms ThreeTests.outputOpen
+#print axioms ThreeTests.inside
+#print axioms ThreeTests.rangeCover
+#print axioms ThreeTests.spaceConnected
+#print axioms ThreeTests.fullCore
+#print axioms ThreeTests.onePart
+#print axioms ThreeTests.zeroError
+#print axioms ThreeTests.descend
+#print axioms ThreeTests.preserve
+#print axioms ThreeTests.samePresentation
+#print axioms ThreeTests.opensOpen
+#print axioms ThreeTests.sectionOver
+#print axioms ThreeTests.threeLocal
+#print axioms ThreeTests.blindScale
+#print axioms ThreeTests.unitFailure
+#print axioms ThreeTests.exactFixed
+#print axioms ThreeTests.together
+#print axioms ThreeTests.equalPowers
