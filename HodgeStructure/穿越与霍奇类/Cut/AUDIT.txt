@@ -1,0 +1,114 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+DyadRoot 20f7b5cc4058d72a5eeb2c524df9ab3b935f030041f594c59b7c5462261dba12
+DyadGraph d81a58b7e545251c48decac35f9c05725a78216366c4a334ad139f738b959e7f
+DyadExtend 8a82ad0ddca305e123c1029a9ef172515246095bec4c6288dbad54f31e1454e8
+DyadFinite e095da421fc65ec48ebea08061146b3314149e0be2eeb16763a8f2d2cec3265d
+DyadLift 186a3e5b43d3a0cc7d60d147110d3db56335b4922860c26fa3d67aa3317ffe6f
+DyadQuot b67fb6def101aaa5416f246ed2e3cd869e554f127f8ed93e9e1c2d8959114f6e
+DyadUniversal 8643e459d57ba3bd1f12ca8b941c5bd6ffd0cf0d2c361abcc8a53e288a436f50
+DyadRows 4ad699898e090be233f230d24ebc08e96800d9d7388ae8827b4ecf056cc7965d
+DyadReduce 1ae37af6d8467cd69da9846954d8027114d260bce0c16484bc117169625b9dc9
+DyadJoint 410ccd580d5e17dd68612c7a762b253f5de3ff9ea85723f04ea0b124c4150a96
+DyadAll 67cb15721a4cdfc9ef97da50f3d67c60681fe795e849f5b18e916250cd1d1214
+DyadOmit ef0402a82247616bffb2a8cb2aa175b4acca2ac6e84a267e7d2bb1e9044effe2
+DyadPhase 419f2864df128c6c142ddae9065afc4eee27e1dc2dee254ba456dc7285f694dc
+DyadCost c3d6f3c8f9e156472c178576ddb3bd6b427a4c7b56c5fbd87a5533daa5636843
+DyadCircuit 35a1bfc50be23b944f2911f18ca0e4fede6f0b2237096b448d748db8fe9418cb
+DyadMinimum 4055cd9ac49aa7441357ae20e2e1c641f11315bf9cbd29afdb926dc3cd4973f8
+DyadMain ff8437492c907c80b80ea778e537038382555d8adce171d60d934ed4ac9b07b9
+CutBound 3960607451c44563c3e0e9d3a9126f9b69daeaf1bbc08e1bafdfecc5b65b98cc
+CutReduction 2255ef49c6c7a45e4236b78c9eb42a9b6bb15b8f3642284abc700d26795335b7
+CutExtension c406b6ef3cffb0d74c0043e8fe0d51aea51b7d3a21afea8dbc08b6ea1b93f050
+CutPeriod 404ed8120d3a072852836e74bb9b718f4e59b412c62b69b522f12b22387982ac
+CutComparison aafc13420fd2afd068f8659edf0941110940f5e6ab362458949412136bffb422
+CutExact a31eab0451464585163cefd1c961b11ee7bafc422b8815875cfce79e36c45884
+CutDelay a020dc1be7080fa95348990691f6548360913b497cc7eebc2d943209c49b5ec5
+CutMain 5175aa012e6a628e8ad095557e12eb46378c04e1d292ef58df8fe51d487795c8
+CutAudit 832be63b47e9f5f09d563cad1036d5a376f5bf7ef76e335297a04872a79ea05a
+'Dyad.descendRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.odd_or_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.capped_align' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.passRelations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.closedJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.capUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.realizeCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.cap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.omitCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.cancelPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.periodEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.reducedWeighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.reducedEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.forbidAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.compareAtZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.capFromPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.halfEnough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.firstDifferent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.rigidPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.binaryFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.delayPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.sumDelay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.firstDelay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.beforeDelay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.sumBeforeDelay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.delayTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.delayCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.delayAlways' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.allSignalsFromPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.supportChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.degreeTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 32 declarations
+Clean build PASS (local files)
+Inspector 763298f363a1c18946f74ac4edc4b49255fdc27bc90dddac3dead500d54e2c55
+Dyad.degreeTwo -> Dyad.capFromPeriod
+Dyad.degreeTwo -> Dyad.capFromPeriod -> Dyad.forbidAt
+Dyad.degreeTwo -> Dyad.capFromPeriod -> Dyad.forbidAt -> Dyad.periodEven
+Dyad.degreeTwo -> Dyad.capFromPeriod -> Dyad.forbidAt -> Dyad.periodEven -> Dyad.cancelPeriod
+Dyad.degreeTwo -> Dyad.capFromPeriod -> Dyad.compareAtZero
+Dyad.degreeTwo -> Dyad.capFromPeriod -> Dyad.compareAtZero -> Dyad.reducedEq
+Dyad.degreeTwo -> Dyad.capFromPeriod -> Dyad.compareAtZero -> Dyad.reducedEq -> Dyad.reducedWeighted
+Dyad.degreeTwo -> Dyad.delayTest
+Dyad.degreeTwo -> Dyad.delayTest -> Dyad.cap_iff -> Dyad.realizeCap
+Dyad.degreeTwo -> Dyad.delayTest -> Dyad.cap_iff -> Dyad.realizeCap -> Dyad.capUnique -> Dyad.passRelations
+Dyad.degreeTwo -> Dyad.delayTest -> Dyad.cap_iff -> Dyad.realizeCap -> Dyad.capUnique -> Dyad.passRelations -> Dyad.capped_align -> Dyad.odd_or_even
+Dyad.degreeTwo -> Dyad.delayTest -> Dyad.cap_iff -> Dyad.realizeCap -> Dyad.capUnique -> Dyad.passRelations -> Dyad.capped_align -> Dyad.beyond
+Dyad.degreeTwo -> Dyad.delayTest -> Dyad.cap_iff -> Dyad.realizeCap -> Dyad.capUnique -> Dyad.passRelations -> Dyad.capped_align -> Dyad.beyond -> Dyad.descendRow
+Dyad.degreeTwo -> Dyad.delayCost -> Dyad.binaryFit
+Dyad.degreeTwo -> Dyad.delayCost -> Dyad.binaryFit -> Dyad.rigidPath
+Dyad.degreeTwo -> Dyad.delayCost -> Dyad.binaryFit -> Dyad.rigidPath -> Dyad.firstDifferent
+Dyad.degreeTwo -> Dyad.delayTest -> Dyad.sumBeforeDelay -> Dyad.firstDelay
+Dyad.degreeTwo -> Dyad.delayTest -> Dyad.sumBeforeDelay -> Dyad.beforeDelay
+Dyad.allSignalsFromPeriod -> Dyad.capFromPeriod
+Dyad.allSignalsFromPeriod -> Dyad.omitCap
+Dyad.allSignalsFromPeriod -> Dyad.omitCap -> Dyad.realizeCap
+Dyad.allSignalsFromPeriod -> Dyad.omitCap -> Dyad.realizeCap -> Dyad.capUnique
+Dyad.allSignalsFromPeriod -> Dyad.omitCap -> Dyad.realizeCap -> Dyad.capUnique -> Dyad.closedJoint
+Dyad.allSignalsFromPeriod -> Dyad.omitCap -> Dyad.realizeCap -> Dyad.capUnique -> Dyad.passRelations
+Dyad.allSignalsFromPeriod -> Dyad.omitCap -> Dyad.realizeCap -> Dyad.capUnique -> Dyad.passRelations -> Dyad.capped_align
+Dyad.allSignalsFromPeriod -> Dyad.omitCap -> Dyad.realizeCap -> Dyad.capUnique -> Dyad.passRelations -> Dyad.capped_align -> Dyad.beyond
+Dyad.allSignalsFromPeriod -> Dyad.omitCap -> Dyad.realizeCap -> Dyad.capUnique -> Dyad.passRelations -> Dyad.capped_align -> Dyad.beyond -> Dyad.descendRow
+Dyad.allSignalsFromPeriod -> Dyad.capFromPeriod -> Dyad.forbidAt -> Dyad.periodEven -> Dyad.cancelPeriod
+Dyad.allSignalsFromPeriod -> Dyad.cap_iff
+Dyad.allSignalsFromPeriod -> Dyad.binaryFit
+Dyad.allSignalsFromPeriod -> Dyad.binaryFit -> Dyad.halfEnough
+Dyad.allSignalsFromPeriod -> Dyad.binaryFit -> Dyad.rigidPath
+Dyad.allSignalsFromPeriod -> Dyad.binaryFit -> Dyad.rigidPath -> Dyad.firstDifferent
+Dyad.supportChange -> Dyad.capFromPeriod
+Dyad.supportChange -> Dyad.capFromPeriod -> Dyad.forbidAt -> Dyad.periodEven
+Dyad.supportChange -> Dyad.capFromPeriod -> Dyad.forbidAt -> Dyad.periodEven -> Dyad.cancelPeriod
+Dyad.supportChange -> Dyad.delayCost
+Dyad.supportChange -> Dyad.delayCost -> Dyad.delayTest -> Dyad.sumBeforeDelay
+Dyad.supportChange -> Dyad.delayCost -> Dyad.delayTest -> Dyad.cap_iff -> Dyad.realizeCap -> Dyad.capUnique -> Dyad.passRelations
+Dyad.supportChange -> Dyad.delayAlways
+Dyad.supportChange -> Dyad.delayCost -> Dyad.binaryFit -> Dyad.rigidPath
+Dyad.supportChange -> Dyad.delayCost -> Dyad.binaryFit
+Dyad.forbidAt -> Dyad.periodEven -> Dyad.cancelPeriod
+Dyad.forbidAt -> Dyad.reducedEq -> Dyad.reducedWeighted
+Dyad.capUnique -> Dyad.passRelations -> Dyad.capped_align -> Dyad.beyond -> Dyad.descendRow
+Proof term paths PASS: 45
+Local module replay PASS 26
+leanchecker --fresh CutAudit
+replaying CutAudit with --fresh
+Kernel replay PASS

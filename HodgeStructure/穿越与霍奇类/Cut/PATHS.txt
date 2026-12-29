@@ -1,0 +1,74 @@
+import CutMain
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Dyad."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Dyad.degreeTwo ``Dyad.capFromPeriod
+  proofChain env ``Dyad.degreeTwo ``Dyad.forbidAt
+  proofChain env ``Dyad.degreeTwo ``Dyad.periodEven
+  proofChain env ``Dyad.degreeTwo ``Dyad.cancelPeriod
+  proofChain env ``Dyad.degreeTwo ``Dyad.compareAtZero
+  proofChain env ``Dyad.degreeTwo ``Dyad.reducedEq
+  proofChain env ``Dyad.degreeTwo ``Dyad.reducedWeighted
+  proofChain env ``Dyad.degreeTwo ``Dyad.delayTest
+  proofChain env ``Dyad.degreeTwo ``Dyad.realizeCap
+  proofChain env ``Dyad.degreeTwo ``Dyad.passRelations
+  proofChain env ``Dyad.degreeTwo ``Dyad.odd_or_even
+  proofChain env ``Dyad.degreeTwo ``Dyad.beyond
+  proofChain env ``Dyad.degreeTwo ``Dyad.descendRow
+  proofChain env ``Dyad.degreeTwo ``Dyad.binaryFit
+  proofChain env ``Dyad.degreeTwo ``Dyad.rigidPath
+  proofChain env ``Dyad.degreeTwo ``Dyad.firstDifferent
+  proofChain env ``Dyad.degreeTwo ``Dyad.firstDelay
+  proofChain env ``Dyad.degreeTwo ``Dyad.beforeDelay
+  proofChain env ``Dyad.allSignalsFromPeriod ``Dyad.capFromPeriod
+  proofChain env ``Dyad.allSignalsFromPeriod ``Dyad.omitCap
+  proofChain env ``Dyad.allSignalsFromPeriod ``Dyad.realizeCap
+  proofChain env ``Dyad.allSignalsFromPeriod ``Dyad.capUnique
+  proofChain env ``Dyad.allSignalsFromPeriod ``Dyad.closedJoint
+  proofChain env ``Dyad.allSignalsFromPeriod ``Dyad.passRelations
+  proofChain env ``Dyad.allSignalsFromPeriod ``Dyad.capped_align
+  proofChain env ``Dyad.allSignalsFromPeriod ``Dyad.beyond
+  proofChain env ``Dyad.allSignalsFromPeriod ``Dyad.descendRow
+  proofChain env ``Dyad.allSignalsFromPeriod ``Dyad.cancelPeriod
+  proofChain env ``Dyad.allSignalsFromPeriod ``Dyad.cap_iff
+  proofChain env ``Dyad.allSignalsFromPeriod ``Dyad.binaryFit
+  proofChain env ``Dyad.allSignalsFromPeriod ``Dyad.halfEnough
+  proofChain env ``Dyad.allSignalsFromPeriod ``Dyad.rigidPath
+  proofChain env ``Dyad.allSignalsFromPeriod ``Dyad.firstDifferent
+  proofChain env ``Dyad.supportChange ``Dyad.capFromPeriod
+  proofChain env ``Dyad.supportChange ``Dyad.periodEven
+  proofChain env ``Dyad.supportChange ``Dyad.cancelPeriod
+  proofChain env ``Dyad.supportChange ``Dyad.delayCost
+  proofChain env ``Dyad.supportChange ``Dyad.sumBeforeDelay
+  proofChain env ``Dyad.supportChange ``Dyad.passRelations
+  proofChain env ``Dyad.supportChange ``Dyad.delayAlways
+  proofChain env ``Dyad.supportChange ``Dyad.rigidPath
+  proofChain env ``Dyad.supportChange ``Dyad.binaryFit
+  proofChain env ``Dyad.forbidAt ``Dyad.cancelPeriod
+  proofChain env ``Dyad.forbidAt ``Dyad.reducedWeighted
+  proofChain env ``Dyad.capUnique ``Dyad.descendRow

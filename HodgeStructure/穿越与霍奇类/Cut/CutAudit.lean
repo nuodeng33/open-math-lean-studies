@@ -1,0 +1,34 @@
+import CutMain
+
+#print axioms Dyad.descendRow
+#print axioms Dyad.beyond
+#print axioms Dyad.odd_or_even
+#print axioms Dyad.capped_align
+#print axioms Dyad.passRelations
+#print axioms Dyad.closedJoint
+#print axioms Dyad.capUnique
+#print axioms Dyad.realizeCap
+#print axioms Dyad.cap_iff
+#print axioms Dyad.omitCap
+#print axioms Dyad.cancelPeriod
+#print axioms Dyad.periodEven
+#print axioms Dyad.reducedWeighted
+#print axioms Dyad.reducedEq
+#print axioms Dyad.forbidAt
+#print axioms Dyad.compareAtZero
+#print axioms Dyad.capFromPeriod
+#print axioms Dyad.halfEnough
+#print axioms Dyad.firstDifferent
+#print axioms Dyad.rigidPath
+#print axioms Dyad.binaryFit
+#print axioms Dyad.delayPath
+#print axioms Dyad.sumDelay
+#print axioms Dyad.firstDelay
+#print axioms Dyad.beforeDelay
+#print axioms Dyad.sumBeforeDelay
+#print axioms Dyad.delayTest
+#print axioms Dyad.delayCost
+#print axioms Dyad.delayAlways
+#print axioms Dyad.allSignalsFromPeriod
+#print axioms Dyad.supportChange
+#print axioms Dyad.degreeTwo
