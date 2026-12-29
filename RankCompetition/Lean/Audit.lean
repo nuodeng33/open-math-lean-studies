@@ -684,6 +684,15 @@ open Lean
 #print axioms RankCompetition.TR05.Jet.of_allocation
 #print axioms RankCompetition.TR05.Jet.comparable
 #print axioms RankCompetition.TR05.Jet.comparable_scale
+#print axioms RankCompetition.TR05.Jet.Replicate.ExistsAt.more
+#print axioms RankCompetition.TR05.Jet.Replicate.ExistsAt.grid
+#print axioms RankCompetition.TR05.Jet.Replicate.extend
+#print axioms RankCompetition.TR05.Jet.Replicate.big_product
+#print axioms RankCompetition.TR05.Jet.Replicate.core
+#print axioms RankCompetition.TR05.Jet.of_square_bound
+#print axioms RankCompetition.TR05.Jet.of_large_core
+#print axioms RankCompetition.TR05.Jet.comparable_all
+#print axioms RankCompetition.TR05.Jet.three_largest
 
 private def expected0 : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -4237,6 +4246,42 @@ private def expected : List (Name × List Name) :=
     ``RankCompetition.TR05.Pair.angular]),
   (``RankCompetition.TR05.Jet.comparable_scale, [
     ``RankCompetition.TR05.Jet.comparable,
+    ``RankCompetition.TR05.Jet.Duo.range]),
+  (``RankCompetition.TR05.Jet.Replicate.ExistsAt.more, [
+    ``RankCompetition.TR05.Jet.Replicate.copy_sum,
+    ``RankCompetition.TR05.Jet.Replicate.copy_at,
+    ``RankCompetition.TR05.Jet.add_mode]),
+  (``RankCompetition.TR05.Jet.Replicate.ExistsAt.grid, [
+    ``RankCompetition.TR05.Jet.Replicate.ExistsAt.more]),
+  (``RankCompetition.TR05.Jet.Replicate.extend, [
+    ``RankCompetition.TR05.Jet.Replicate.ExistsAt.down,
+    ``RankCompetition.TR05.Jet.Replicate.ExistsAt.grid,
+    ``RankCompetition.TR05.Jet.Replicate.repeat_count]),
+  (``RankCompetition.TR05.Jet.Replicate.big_product, [
+    ``RankCompetition.TR05.Jet.Replicate.extra,
+    ``RankCompetition.TR05.Jet.Replicate.grow,
+    ``RankCompetition.TR05.Jet.Replicate.at_least]),
+  (``RankCompetition.TR05.Jet.Replicate.core, [
+    ``RankCompetition.TR05.Jet.Replicate.forced,
+    ``RankCompetition.TR05.Jet.Duo.automatic,
+    ``RankCompetition.TR05.Jet.Duo.Large.fill,
+    ``RankCompetition.TR05.Jet.Duo.fit]),
+  (``RankCompetition.TR05.Jet.of_square_bound, [
+    ``RankCompetition.TR05.Jet.largest_range]),
+  (``RankCompetition.TR05.Jet.of_large_core, [
+    ``RankCompetition.TR05.Jet.Replicate.big_product,
+    ``RankCompetition.TR05.Jet.Replicate.extend,
+    ``RankCompetition.TR05.Jet.Replicate.room,
+    ``RankCompetition.TR05.Jet.of_square_bound,
+    ``RankCompetition.TR05.Jet.of_frame]),
+  (``RankCompetition.TR05.Jet.comparable_all, [
+    ``RankCompetition.TR05.Jet.of_large_core,
+    ``RankCompetition.TR05.Jet.Replicate.core,
+    ``RankCompetition.TR05.four_all,
+    ``RankCompetition.TR05.Pair.infinite_of_test,
+    ``RankCompetition.TR05.Pair.angular]),
+  (``RankCompetition.TR05.Jet.three_largest, [
+    ``RankCompetition.TR05.Jet.comparable_all,
     ``RankCompetition.TR05.Jet.Duo.range])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
