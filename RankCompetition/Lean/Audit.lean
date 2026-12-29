@@ -616,6 +616,16 @@ open Lean
 #print axioms RankCompetition.TR05.Jet.of_rows
 #print axioms RankCompetition.TR05.Jet.append_step
 #print axioms RankCompetition.TR05.Jet.supports_zero
+#print axioms RankCompetition.TR05.Jet.preserve_window
+#print axioms RankCompetition.TR05.Jet.angle_forced
+#print axioms RankCompetition.TR05.Jet.frozen_window
+#print axioms RankCompetition.TR05.Jet.next_radial
+#print axioms RankCompetition.TR05.Jet.extend_radial
+#print axioms RankCompetition.TR05.Jet.pool_one
+#print axioms RankCompetition.TR05.Jet.joint_gain
+#print axioms RankCompetition.TR05.Jet.generic_pool
+#print axioms RankCompetition.TR05.Jet.active_base
+#print axioms RankCompetition.TR05.Jet.enriched
 
 private def expected0 : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -3820,7 +3830,46 @@ private def expected : List (Name × List Name) :=
     ``RankCompetition.TR05.Group.Apart.add]),
   (``RankCompetition.TR05.Jet.supports_zero, [
     ``RankCompetition.TR05.Group.adjoin_congr,
-    ``RankCompetition.TR05.Jet.slide_mem])]
+    ``RankCompetition.TR05.Jet.slide_mem]),
+  (``RankCompetition.TR05.Jet.preserve_window, [
+    ``RankCompetition.TR05.Jet.perturbCoord_coeff,
+    ``RankCompetition.TR05.Jet.perturbCoord_angle,
+    ``RankCompetition.TR05.Jet.same_angle]),
+  (``RankCompetition.TR05.Jet.angle_forced, [
+    ``RankCompetition.TR05.Jet.preserve_window,
+    ``RankCompetition.TR05.Jet.window_member,
+    ``RankCompetition.TR05.Jet.perturbCoord_coeff]),
+  (``RankCompetition.TR05.Jet.frozen_window, [
+    ``RankCompetition.TR05.Jet.flat_line,
+    ``RankCompetition.TR05.Jet.flat_motion,
+    ``RankCompetition.TR05.Jet.motion_poly,
+    ``RankCompetition.TR05.Jet.translateFrame_range,
+    ``RankCompetition.TR05.Jet.angle_forced,
+    ``RankCompetition.TR05.Jet.window_member]),
+  (``RankCompetition.TR05.Jet.next_radial, [
+    ``RankCompetition.TR05.Jet.frozen_window,
+    ``RankCompetition.TR05.Jet.escape,
+    ``RankCompetition.TR05.Group.Chart.spans]),
+  (``RankCompetition.TR05.Jet.extend_radial, [
+    ``RankCompetition.TR05.Jet.next_radial]),
+  (``RankCompetition.TR05.Jet.pool_one, [
+    ``RankCompetition.TR05.Jet.pool_replace,
+    ``RankCompetition.TR05.Jet.gain_one,
+    ``RankCompetition.TR05.Jet.next_radial]),
+  (``RankCompetition.TR05.Jet.joint_gain, [
+    ``RankCompetition.TR05.Jet.pool_one]),
+  (``RankCompetition.TR05.Jet.generic_pool, [
+    ``RankCompetition.TR05.Jet.listMap_range,
+    ``RankCompetition.TR05.Jet.listMap_poly,
+    ``RankCompetition.TR05.Jet.readColumn_cut,
+    ``RankCompetition.TR05.Group.Growth.lower]),
+  (``RankCompetition.TR05.Jet.active_base, [
+    ``RankCompetition.TR05.Jet.at_center,
+    ``RankCompetition.TR05.Jet.pool_in]),
+  (``RankCompetition.TR05.Jet.enriched, [
+    ``RankCompetition.TR05.Jet.active_base,
+    ``RankCompetition.TR05.Jet.joint_gain,
+    ``RankCompetition.TR05.Jet.generic_pool])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
