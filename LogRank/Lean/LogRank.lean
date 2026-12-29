@@ -97,3 +97,6 @@ public import LogRank.SpectrumEnvelope
 public import LogRank.AbundantMain
 public import LogRank.CascadeMain
 public import LogRank.TunedResult
+public import LogRank.TraceCoverResult
+public import LogRank.StatePickResult
+public import LogRank.ColumnCostCriterion

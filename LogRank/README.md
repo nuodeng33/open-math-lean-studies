@@ -21,6 +21,7 @@ Let $D$ be the minimum deterministic communication cost and $r$ the real rank of
 | [Grade.power_bound](Lean/LogRank/GradeResult.lean) | If $m\ge1$ and $r\ge(m+1)^{393216m^2}$, then $D^m\le r^{17000}$ |
 | [Grade.uniform](Lean/LogRank/GradeResult.lean) | With $J=1+\ln(1+r)$, one has $D\le\exp(21335000\sqrt{J(1+\ln J)})$ |
 | [Tuned.uniform](Lean/LogRank/TunedResult.lean) | With $J=2+\ln(1+r)$, one has $D\le\exp(13100\sqrt{J(1+\ln(J/(1+\ln J)))})$ |
+| [StatePick.uniform](Lean/LogRank/StatePickResult.lean) | With $J=2+\ln(1+r)$, one has $D\le\exp(8922\sqrt{J(1+\ln(J/(1+\ln J)))})$ |
 
 The earlier integer bound in `Rounds.rate` is vacuous at small ranks where the exponent is zero. Its asymptotic order is $\exp(O(\log r/\log\log r))$. The last row improves that order for large ranks. A proof of the conjecture would have to give $(1+\log r)^{O(1)}$ with a fixed exponent. The constants in the table are chosen for verification.
 
@@ -34,6 +35,47 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * The first proof [iterates](Lean/LogRank/IterateCharts.lean) a fixed number of times for each exponent. The quantitative proof [projects the fitted coefficients](Lean/LogRank/ProjectedLabels.lean) at each anchor onto the span of the actual evaluations. Here $s$ denotes the ordinary real rank of the given sign matrix. The sign differences have column rank at most $s$, even when discarded columns are set to zero. The quadratic list has rank at most $s^2+s$, and [taking a residual](Lean/LogRank/JetRankResidual.lean) cannot increase this rank.
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
+
+### Paying for each column's responses
+
+[ColumnCost.run](Lean/LogRank/ColumnCostThreshold.lean) gives an upper bound of $8192u^4$ bits, for $u\ge\max(8,H(r))$, under the following test on **each nonempty restriction**. Either orientation may be used. On the oriented table $f$ with row set $X$ and column set $Y$ use arbitrary finite-dimensional real vectors $z_i$ of norm at most one. Give each column $y$ a matrix of responses
+$$
+      M_y[x,i]=\langle w_{xy},z_i\rangle.
+$$
+On a fraction at least $2^{-u}$ of **all cells** $(x,y)$ require $\|w_{xy}\|^2\le u$, $M_y[x,x]\ge1$, and $M_y[x,i]=0$ whenever $f(i,y)\ne f(x,y)$. Other responses may have either sign. The arithmetic mean over $y$ of $\operatorname{rank}M_y$ must be at most $2^{u+1}$. There is no bound on the dimension of $z$, the rank of the concatenation, or the number of choices of $w_{xy}$ in a column. Unused vectors can be set to zero.
+
+* [Two readouts](Lean/LogRank/ColumnCostRelative.lean) suffice. Suppose $R_y[x,i]=\langle a_{xy},c_i\rangle$ and $V_y[x,i]=\langle b_{xy},v_i\rangle=(-1)^{f(i,y)}R_y[x,i]$. Require $\|c_i\|^2+\|v_i\|^2\le2$ everywhere, with $\|a_{xy}\|^2+\|b_{xy}\|^2\le 2u$ and $R_y[x,x]\ge1$ on the marked cells. The average rank of $R_y$ must be at most $2^u$. This holds, for example, if just one feature space has dimension at most $2^u$. In fact the two ranks coincide. Concatenating the vectors with the sign at the anchor and dividing by $\sqrt 2$ cuts $R_y$ to its two same-answer blocks.
+* [The two equivalences](Lean/LogRank/ColumnCostCriterion.lean) show that taking $u=A H(r)^p$ in either test for all rank caps and tables is equivalent to the original log-rank conjecture. A large monochromatic rectangle supplies the reverse implication with one real coordinate on each side. The missing step is to exhibit such certificates uniformly with polylogarithmic cost.
+* [The quantitative version](Lean/LogRank/ColumnCostProtocol.lean) permits different parameters on every restriction. Replace $2^{-u},u,2^{u+1}$ by $2^{-q},k,2^d$ respectively. Take $r\le a4^j+1$, $a,k\ge1$, $n\ge q+3$, $2^n\ge 2a$. If
+$$
+ q+1+128(n+2)k\big(H(k)+9+q+n+d\big)\le 8p,
+$$
+the cost is at most $(H(r)+1)(8p+7+H(r))+200000(2^j-1)+3$. Above that cost there is one subtable ruling out all such parameters in both orientations.
+
+The [rank reduction](Lean/LogRank/ColumnCostRank.lean) projects each test vector onto the span of the data without changing any response. Let $A_y$ project onto the span of the projected test vectors in column $y$. Its trace is at most $\operatorname{rank} M_y$. [Compression](Lean/LogRank/ColumnCostLoss.lean) takes a spectral cutoff of $\sum_y A_y^\mathsf{T}A_y$. On every individual row, at most a fraction $1/(4\cdot2^{q+1}\cdot2\cdot2^n)$ of columns can have squared projected-away response energy above $1/(16k)$. The same proof allows arbitrary matrices $A_y$ when each test is $A_y^\mathsf{T}v$ with both squared norms at most $k$ and the corresponding trace budget. The [order of choices](Lean/LogRank/ColumnCostBalance.lean) matters. First project, then make the entropy selection on the projected features, then pick one column. [Trimming both answer sets](Lean/LogRank/ColumnCostClash.lean) costs a factor of two. The residual on every surviving opposite answer has [one common factorization](Lean/LogRank/ColumnCostTest.lean) even when all the witnesses vary.
+
+### Selecting rows by the entropy of a covariance matrix
+
+[StatePick.uniform](Lean/LogRank/StatePickResult.lean) applies to all finite Boolean tables. For $J=2+\ln(1+r)$ and $M=\sqrt{J(1+\ln(J/(1+\ln J)))}$ it gives $D\le \exp(8922M)$. This improves the explicit coefficient in the estimate below. The asymptotic order is unchanged.
+
+Here is the general test used in the proof. For data $Z$ with row lengths at most one, put $Z_S=Z[S,:]/\sqrt{|S|}$, $A_S=Z_S^\mathsf{T}Z_S$ and $\mathcal H_S=-\sum_i\lambda_i(A_S)\ln\lambda_i(A_S)$ with $0\ln0=0$. The trace may be less than one. For integers $k\ge1$, $n,h\ge0$ and nonempty $S$ with $\mathcal H_S\le h+1$, [choose_set](Lean/LogRank/StatePickTrial.lean) retains $T\subseteq S$ satisfying
+
+$$
+  |S|\le 2^{128(1+n)k(h+1)} |T|.
+$$
+
+For **all** $A,B\subseteq T$ of relative size at least $2^{-n}$ and **all** real matrices $L$ of compatible width and squared Frobenius norm at most $k$, even chosen after seeing $A,B$,
+$$
+   \big|\|LZ_A^\mathsf{T}\|_*-\|LZ_B^\mathsf{T}\|_*\big|\le 1/4 .
+$$
+[View.lower](Lean/LogRank/StatePickPrice.lean) makes $\operatorname{rank}Z\le 2^h$ sufficient for the entropy condition. The [selection](Lean/LogRank/StatePickChoice.lean) maximizes $\ln |T|-64(1+n)k\,\mathcal H_T$. The [scalar inequality](Lean/LogRank/StatePickScalar.lean), [overlaps of orthogonal bases](Lean/LogRank/StatePickOverlap.lean) and [mixture inequality](Lean/LogRank/StatePickMixture.lean) bound the squared Frobenius distance to $\sqrt{A_T}$ for every [conditional square root](Lean/LogRank/StatePickStability.lean). The [test](Lean/LogRank/StatePickTest.lean) uses the identity $\|LZ_A^\mathsf{T}\|_*=\|L\sqrt{A_A}\|_*$. This is the finite entropy selection method used also in the independent-pair argument. It allows singular covariances.
+
+[StatePick.protocol](Lean/LogRank/StatePickRule.lean) gives a deterministic protocol when every nonempty restriction passes the following test in either orientation. For $a\ge1$, $r\le a4^j+1$, use common outer budgets $p,j,a$.
+* Designate a $2^{-d}$ fraction or more of the rows. Mark a fraction at least $2^{-q}$ of the columns in each designated row. Require $\mathcal H_S\le h+1$ on the designated rows, $q+2\le n$, $2a\le 2^n$, $q\le8p$ and $d+128(1+n)k(h+1)\le 8p$.
+* Given a column and one answer, take any nonempty group of marked rows with this answer and any nonempty group with the opposite answer. Some test $L$ as above must give a strictly larger nuclear norm on the first group, with gap greater than $1/4$. The [error factor](Lean/LogRank/StatePickLeak.lean) on the opposite group may have arbitrary rank.
+* The cost is at most $(H(r)+1)(8p+7+H(r))+200000(2^j-1)+3$ with $H(r)=1+\lfloor\log_2 r\rfloor$ for $r>0$ and $H(0)=1$. The [conflict](Lean/LogRank/StatePickConflict.lean) uses a single balanced restriction from the exact rank descent.
+
+For the unconditional bound, [the Gaussian kernel](Lean/LogRank/StatePickGaussian.lean) at parameter $5u$ amplifies the original witnesses. Only its finite part with diagonal loss at most $1/32$ is used to select rows. The [full identity](Lean/LogRank/StatePickGram.lean) controls the opposite group. Taking $u=b^{22}$, truncation at $160b^{1174}$ and $k=2$ gives $h=320b^{1177}$. This passes directly from [the retained labels on every row](Lean/LogRank/StatePickTerminal.lean) to a [protocol of depth at most $b^{2215}$](Lean/LogRank/StatePickRun.lean). [Clipping and one further rank descent](Lean/LogRank/StatePickDescent.lean) give $b^{2221}$, and $2221\cdot241/60<8922$. A [square-root fallback](Lean/LogRank/StatePickShort.lean) handles the complementary range. The polynomial interpolation and rank estimates are shared with the earlier calculation. This extraction has its own proof and does not require the partial-word menu argument.
 
 ### A smaller bound for all finite Boolean tables
 
@@ -57,6 +99,30 @@ $$
  P(r,p,j)=(H+1)(p+4+H)+200000(2^j-1)+3 .
 $$
 The [descent](Lean/LogRank/CascadeGeometric.lean) uses two rank halvings for each reduction of the dyadic scale. At scale zero it continues with no further sparse amplification. If the protocol bound fails, the [witness](Lean/LogRank/CascadeWitness.lean) selects a rank scale at which the [same absolute minority rate](Lean/LogRank/CascadeSpread.lean) applies.
+
+### Local tests with arbitrarily many finite coordinates
+
+[TraceCover.claim_iff](Lean/LogRank/TraceCoverCriterion.lean) gives an equivalent form of the original conjecture. In the [sparse witness criterion](#sparse-one-sided-polynomial-witnesses) keep all the exact interpolation conditions, the success fraction and the prescribed grid size. Allow the common points $z_i$ to have **any finite dimension**. Replace the original dimension and radius tests by the following local requirement. Set $d=40u^2$, $a=2^u$ and $h=8(dH(a+1)+3)$. For **each** ordered list of $2^h$ rows, repetitions allowed, choose either of the following tests. Averages use the uniform law on positions in that list.
+
+* Choose an origin $v$, a subspace of dimension at most $a$ and approximants $w_i$ in it. The [affine test](Lean/LogRank/TraceCoverAffine.lean) asks for
+  $$\mathbb E_i\left[\|z_i-v\|^2+d\,\|z_i-v-w_i\|^2\right]\le u.$$
+* Alternatively choose an origin $v$ and positive integer lengths $l_j$ with $\sum_j 2^{-l_j}\le1$. The [coding test](Lean/LogRank/TraceCoverTests.lean) asks for
+  $$\mathbb E_i\sum_j l_j(z_{ij}-v_j)^2\le u^2/2.$$
+
+All local choices may change from list to list. Only the trace estimate uses these approximations. A witness still has value one at its anchor and vanishes at every actual opposite entry. For $u\ge\max(32,H(r))$, if every sampled grid passes in some orientation, the [resulting protocol](Lean/LogRank/TraceCoverCriterion.lean) costs at most $2^{21}u^7$ bits. Whether one can always arrange the tests and witnesses together at a polylogarithmic budget remains open here.
+
+The common sufficient condition in [TraceCover.protocol](Lean/LogRank/TraceCoverProtocol.lean) is that the uniform Gaussian matrix with entries $\exp(-5u\|z_i-z_j\|^2/2)/2^h$ on each list dominates a symmetric matrix of rank at most $(a+1)^d$ and trace at least $7/8$. [Orthogonal projection](Lean/LogRank/TraceCoverProjection.lean) gives the first test. For the second, retain orders below $D=20u^3$ and words of total length at most $D$. [Kraft counting](Lean/LogRank/TraceCoverWords.lean) bounds their number by $D2^D$. The [first moment](Lean/LogRank/TraceCoverMoment.lean) of the full series bounds the [lost trace](Lean/LogRank/TraceCoverWeighted.lean) by $5u$ times the mean weighted energy divided by $D$. The [cube argument](Lean/LogRank/TraceCoverCube.lean) uses this trace bound before [word disambiguation](Lean/LogRank/TraceCoverSquare.lean), whose proof uses the closed-neighbourhood theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336).
+
+### Lower bounds surviving erasures and independent choices of representatives
+
+With $a\ge1$, $r\le a4^j+1$ and $P$ as in the prediction bound above, [TraceCover.robust](Lean/LogRank/TraceCoverResult.lean) applies if $D(f)>P(r,p,j)$. A single actual nonempty restriction works in both orientations. Keep any fraction at least $2^{-q}$ of **each** side for $0\le q\le p$. Choose $m\ge3$, $8\ell+3\le p-q$ and $(4+H(2a))\,8m\le\ell$. Erase at most $1/(256a)$ of the remaining cells and colour the remaining column labels with at most $2^b$ colours, $b+3\le5\ell$. For $k\ge1$ with $2^{3\ell+3+b}(k-1)$ below the remaining column count, [one colour](Lean/LogRank/TraceCoverResilient.lean) realizes every word on the same $8m$ rows with $k$ disjoint unaltered copies.
+
+Complete the erased cells arbitrarily and select one copy independently for each word. For any $u\ge1$ and any feature map on the column labels, ask for either bit independently at each coordinate. If at most $1/31$ of the requested cells lack a [cheap exact witness](Lean/LogRank/LocalMaskCost.lean) of budget $u$, the following [conclusions](Lean/LogRank/TraceCoverEscape.lean) hold simultaneously on the selected copies.
+
+* The uniform Gaussian matrix at parameter $5u$ cannot dominate any matrix with trace at least $7/8$ and rank at most $2^{2(m-2)}$.
+* For **every** origin and Kraft code the mean weighted energy exceeds $(m-2)/(40u)$. For any $s\ge1$ and $(b'+1)^s\le2^{2(m-2)}$, every $b'$-dimensional affine approximation has mean squared radius plus $s$ times its mean squared error greater than $s/(40u)$, with radius measured from its chosen origin.
+
+The [loss estimate](Lean/LogRank/TraceCoverFailure.lean) counts misses against just the requested bit in each coordinate. That bit occurs in half of the words.
 
 ### Two different tolerances on one hard table
 
