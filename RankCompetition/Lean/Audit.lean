@@ -538,6 +538,36 @@ open Lean
 #print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan113.complete
 #print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan114.complete
 #print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan115.complete
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan116.complete
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan117.complete
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan118.complete
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan119.complete
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan120.complete
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan121.complete
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan122.complete
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan123.complete
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan124.complete
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan125.complete
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan126.complete
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan127.complete
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan128.complete
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan129.complete
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan130.complete
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan131.complete
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan132.complete
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan133.complete
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan134.complete
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan135.complete
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan136.complete
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan137.complete
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan138.complete
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan0.complete
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan1.complete
+#print axioms RankCompetition.NR01.Odd.Ten.Verify.Triples.all_completed
+#print axioms RankCompetition.NR01.Public.thirty_nine_exact
+#print axioms RankCompetition.NR01.Public.from_thirty_nine
+#print axioms RankCompetition.NR01.Public.rank_thirty_nine_to_forty_eight
+#print axioms RankCompetition.NR01.Public.competition_thirty_nine
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -3309,7 +3339,216 @@ private def expected : List (Name × List Name) := [
   (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan114.complete, [
     ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan114.prepared]),
   (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan115.complete, [
-    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan115.prepared])]
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan115.prepared]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan116.complete, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan116.prepared]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan117.complete, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan117.prepared]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan118.complete, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan118.prepared]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan119.complete, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan119.prepared]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan120.complete, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan120.prepared]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan121.complete, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan121.prepared]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan122.complete, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan122.prepared]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan123.complete, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan123.prepared]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan124.complete, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan124.prepared]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan125.complete, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan125.prepared]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan126.complete, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan126.prepared]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan127.complete, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan127.prepared]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan128.complete, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan128.prepared]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan129.complete, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan129.prepared]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan130.complete, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan130.prepared]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan131.complete, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan131.prepared]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan132.complete, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan132.prepared]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan133.complete, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan133.prepared]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan134.complete, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan134.prepared]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan135.complete, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan135.prepared]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan136.complete, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan136.prepared]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan137.complete, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan137.prepared]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan138.complete, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan138.prepared]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan0.complete, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan0.prepared]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan1.complete, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan1.prepared]),
+  (``RankCompetition.NR01.Odd.Ten.Verify.Triples.all_completed, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan0.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan1.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan2.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan3.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan4.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan5.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan6.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan7.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan8.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan9.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan10.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan11.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan12.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan13.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan14.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan15.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan16.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan17.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan18.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan19.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan20.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan21.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan22.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan23.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan24.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan25.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan26.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan27.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan28.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan29.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan30.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan31.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan32.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan33.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan34.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan35.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan36.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan37.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan38.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan39.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan40.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan41.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan42.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan43.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan44.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan45.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan46.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan47.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan48.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan49.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan50.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan51.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan52.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan53.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan54.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan55.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan56.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan57.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan58.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan59.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan60.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan61.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan62.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan63.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan64.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan65.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan66.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan67.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan68.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan69.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan70.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan71.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan72.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan73.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan74.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan75.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan76.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan77.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan78.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan79.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan80.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan81.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan82.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan83.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan84.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan85.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan86.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan87.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan88.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan89.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan90.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan91.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan92.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan93.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan94.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan95.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan96.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan97.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan98.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan99.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan100.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan101.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan102.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan103.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan104.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan105.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan106.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan107.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan108.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan109.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan110.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan111.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan112.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan113.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan114.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan115.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan116.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan117.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan118.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan119.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan120.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan121.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan122.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan123.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan124.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan125.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan126.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan127.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan128.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan129.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan130.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan131.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan132.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan133.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan134.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan135.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan136.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan137.complete,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan138.complete]),
+  (``RankCompetition.NR01.Public.thirty_nine_exact, [
+    ``RankCompetition.NR01.Odd.Ten.Verify.exact39_of_rows,
+    ``RankCompetition.NR01.Odd.Ten.Fast.certified,
+    ``RankCompetition.NR01.Odd.Ten.Verify.covered40,
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.all_completed,
+    ``RankCompetition.NR01.Odd.Ten.Verify.impossible39,
+    ``RankCompetition.NR01.upper]),
+  (``RankCompetition.NR01.Public.from_thirty_nine, [
+    ``RankCompetition.NR01.Public.thirty_nine_exact,
+    ``RankCompetition.NR01.Public.from_forty]),
+  (``RankCompetition.NR01.Public.rank_thirty_nine_to_forty_eight, [
+    ``RankCompetition.NR01.Public.from_thirty_nine,
+    ``RankCompetition.NR01.Public.exact_iff_cosine]),
+  (``RankCompetition.NR01.Public.competition_thirty_nine, [
+    ``RankCompetition.NR01.Public.from_thirty_nine,
+    ``RankCompetition.NR01.Shared.connected_iff,
+    ``RankCompetition.NR01.Shared.uniform_of_separated,
+    ``StructureCompetition.theorem1_simultaneous_minimum,
+    ``StructureCompetition.W_perturbation_bound])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

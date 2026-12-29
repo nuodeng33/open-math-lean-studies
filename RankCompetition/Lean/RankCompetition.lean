@@ -299,6 +299,33 @@ import RankCompetition.NR01.GaleTenFinish112
 import RankCompetition.NR01.GaleTenFinish113
 import RankCompetition.NR01.GaleTenFinish114
 import RankCompetition.NR01.GaleTenFinish115
+import RankCompetition.NR01.GaleTenFinish116
+import RankCompetition.NR01.GaleTenFinish117
+import RankCompetition.NR01.GaleTenFinish118
+import RankCompetition.NR01.GaleTenFinish119
+import RankCompetition.NR01.GaleTenFinish120
+import RankCompetition.NR01.GaleTenFinish121
+import RankCompetition.NR01.GaleTenFinish122
+import RankCompetition.NR01.GaleTenFinish123
+import RankCompetition.NR01.GaleTenFinish124
+import RankCompetition.NR01.GaleTenFinish125
+import RankCompetition.NR01.GaleTenFinish126
+import RankCompetition.NR01.GaleTenFinish127
+import RankCompetition.NR01.GaleTenFinish128
+import RankCompetition.NR01.GaleTenFinish129
+import RankCompetition.NR01.GaleTenFinish130
+import RankCompetition.NR01.GaleTenFinish131
+import RankCompetition.NR01.GaleTenFinish132
+import RankCompetition.NR01.GaleTenFinish133
+import RankCompetition.NR01.GaleTenFinish134
+import RankCompetition.NR01.GaleTenFinish135
+import RankCompetition.NR01.GaleTenFinish136
+import RankCompetition.NR01.GaleTenFinish137
+import RankCompetition.NR01.GaleTenFinish138
+import RankCompetition.NR01.GaleTenFinish0
+import RankCompetition.NR01.GaleTenLPAll
+import RankCompetition.NR01.GaleTenFull39
+import RankCompetition.NR01.RegularThirtyNine
 
 /-!
 Research results for the two problem statements. The exact target
