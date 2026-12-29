@@ -830,6 +830,17 @@ open Lean
 #print axioms RankCompetition.TR05.Jet.Edge.strict_long
 #print axioms RankCompetition.TR05.Jet.strict_balance
 #print axioms RankCompetition.TR05.Jet.projective_axes
+#print axioms RankCompetition.TR05.Jet.Terminal.odd_half
+#print axioms RankCompetition.TR05.Jet.Edge.Balance.upper_half
+#print axioms RankCompetition.TR05.Jet.Edge.Balance.grow_half
+#print axioms RankCompetition.TR05.Jet.Edge.Balance.full
+#print axioms RankCompetition.TR05.Jet.Edge.Balance.small_range
+#print axioms RankCompetition.TR05.Jet.Edge.Balance.center
+#print axioms RankCompetition.TR05.Jet.at_half
+#print axioms RankCompetition.TR05.Jet.balanced_all
+#print axioms RankCompetition.TR05.Jet.Terminal.six_exact
+#print axioms RankCompetition.TR05.Jet.short_six_long
+#print axioms RankCompetition.TR05.Jet.short_six
 
 private def expected0 : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -4712,8 +4723,7 @@ private def expected9 : List (Name × List Name) := [
     ``RankCompetition.TR05.Jet.Triangle.Lift.over,
     ``RankCompetition.TR05.Jet.Twin.climb])]
 
-private def expected : List (Name × List Name) :=
-  expected0 ++ expected1 ++ expected2 ++ expected3 ++ expected4 ++ expected5 ++ expected6 ++ expected7 ++ expected8 ++ expected9 ++ [
+private def expected10 : List (Name × List Name) := [
   (``RankCompetition.TR05.Jet.Triangle.Lift.finite_range, [
     ``RankCompetition.TR05.Jet.Triangle.Lift.walk,
     ``RankCompetition.TR05.Jet.Triangle.Lift.check_rows,
@@ -5006,7 +5016,10 @@ private def expected : List (Name × List Name) :=
     ``RankCompetition.TR05.Jet.Cluster.Split.small_carry,
     ``RankCompetition.TR05.Jet.Cluster.Split.pay,
     ``RankCompetition.TR05.Jet.Duo.account,
-    ``RankCompetition.TR05.Jet.Duo.step]),
+    ``RankCompetition.TR05.Jet.Duo.step])]
+
+private def expected : List (Name × List Name) :=
+  expected0 ++ expected1 ++ expected2 ++ expected3 ++ expected4 ++ expected5 ++ expected6 ++ expected7 ++ expected8 ++ expected9 ++ expected10 ++ [
   (``RankCompetition.TR05.Jet.Cluster.Split.realize, [
     ``RankCompetition.TR05.Jet.Cluster.Split.room,
     ``RankCompetition.TR05.Jet.Cluster.Split.cyclic]),
@@ -5123,7 +5136,71 @@ private def expected : List (Name × List Name) :=
     ``RankCompetition.TR05.Jet.below_half,
     ``RankCompetition.TR05.Jet.Cluster.Packed.edge_table,
     ``RankCompetition.TR05.Pair.infinite_of_test,
-    ``RankCompetition.TR05.Pair.angular])]
+    ``RankCompetition.TR05.Pair.angular]),
+  (``RankCompetition.TR05.Jet.Terminal.odd_half, [
+    ``RankCompetition.TR05.Jet.Terminal.OddHalf.flexible,
+    ``RankCompetition.TR05.Jet.Terminal.OddHalf.residual]),
+  (``RankCompetition.TR05.Jet.Edge.Balance.upper_half, [
+    ``RankCompetition.TR05.Jet.Terminal.odd_half,
+    ``RankCompetition.TR05.Jet.Terminal.Net.Flexible.fit,
+    ``RankCompetition.TR05.Jet.Edge.half_frame]),
+  (``RankCompetition.TR05.Jet.Edge.Balance.grow_half, [
+    ``RankCompetition.TR05.Jet.Edge.Balance.cost,
+    ``RankCompetition.TR05.Jet.Edge.Balance.spare,
+    ``RankCompetition.TR05.Jet.Replicate.ExistsAt.more,
+    ``RankCompetition.TR05.Jet.Replicate.ExistsAt.down]),
+  (``RankCompetition.TR05.Jet.Edge.Balance.full, [
+    ``RankCompetition.TR05.Jet.Edge.Balance.grow_half,
+    ``RankCompetition.TR05.Jet.Edge.Balance.upper_half,
+    ``RankCompetition.TR05.Jet.Replicate.ExistsAt.grid]),
+  (``RankCompetition.TR05.Jet.Edge.Balance.small_range, [
+    ``RankCompetition.TR05.Jet.Edge.Balance.first,
+    ``RankCompetition.TR05.Jet.Edge.Balance.checked,
+    ``RankCompetition.TR05.Jet.Edge.Balance.walk,
+    ``RankCompetition.TR05.Jet.Edge.Balance.run_ok,
+    ``RankCompetition.TR05.Jet.Edge.Balance.flag_ok,
+    ``RankCompetition.TR05.Jet.Binomial.Mark3_3_6_5.result,
+    ``RankCompetition.TR05.Jet.Binomial.Mark5_5_12_13.result]),
+  (``RankCompetition.TR05.Jet.Edge.Balance.center, [
+    ``RankCompetition.TR05.Jet.Edge.Balance.full,
+    ``RankCompetition.TR05.Jet.Edge.Balance.small_range,
+    ``RankCompetition.TR05.Jet.Twin.use_reach,
+    ``RankCompetition.TR05.Jet.of_square_bound,
+    ``RankCompetition.TR05.Jet.Twin.transpose_cost]),
+  (``RankCompetition.TR05.Jet.at_half, [
+    ``RankCompetition.TR05.Jet.Edge.Balance.center,
+    ``RankCompetition.TR05.Jet.Edge.triangle,
+    ``RankCompetition.TR05.Jet.below_half]),
+  (``RankCompetition.TR05.Jet.balanced_all, [
+    ``RankCompetition.TR05.Jet.at_half,
+    ``RankCompetition.TR05.Jet.Edge.Balance.grow_half,
+    ``RankCompetition.TR05.Jet.Edge.strict_long,
+    ``RankCompetition.TR05.Jet.Terminal.odd_half,
+    ``RankCompetition.TR05.Pair.angular,
+    ``RankCompetition.TR05.Pair.infinite_of_test]),
+  (``RankCompetition.TR05.Jet.Terminal.six_exact, [
+    ``RankCompetition.TR05.Jet.Terminal.Six.network,
+    ``RankCompetition.TR05.Jet.Terminal.Six.residue_zero,
+    ``RankCompetition.TR05.Jet.Terminal.Six.residue_one,
+    ``RankCompetition.TR05.Jet.Terminal.Six.residue_two,
+    ``RankCompetition.TR05.Jet.Terminal.Six.residue_three,
+    ``RankCompetition.TR05.Jet.Terminal.Six.residue_four,
+    ``RankCompetition.TR05.Jet.Terminal.Six.residue_five,
+    ``RankCompetition.TR05.Jet.Terminal.Net.strip]),
+  (``RankCompetition.TR05.Jet.short_six_long, [
+    ``RankCompetition.TR05.Jet.Terminal.six_exact,
+    ``RankCompetition.TR05.Jet.of_flexible,
+    ``RankCompetition.TR05.Jet.Binomial.Mark6_6_23_25.result,
+    ``RankCompetition.TR05.Jet.Binomial.Mark6_6_24_25.result,
+    ``RankCompetition.TR05.Jet.Binomial.triple,
+    ``RankCompetition.TR05.Radix.Residue.sound]),
+  (``RankCompetition.TR05.Jet.short_six, [
+    ``RankCompetition.TR05.Jet.short_six_long,
+    ``RankCompetition.TR05.Jet.short_five,
+    ``RankCompetition.TR05.Jet.Edge.triangle,
+    ``RankCompetition.TR05.Jet.Terminal.Net.Flexible.witness,
+    ``RankCompetition.TR05.Pair.angular,
+    ``RankCompetition.TR05.Pair.infinite_of_test])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

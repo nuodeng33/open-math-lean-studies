@@ -351,6 +351,8 @@ import RankCompetition.TR05.JetTerminalFlexAll
 import RankCompetition.TR05.JetClusterAll
 import RankCompetition.TR05.JetClusterSplitResult
 import RankCompetition.TR05.JetEdgeAxes
+import RankCompetition.TR05.JetParityAll
+import RankCompetition.TR05.JetShortSix
 
 /-!
 Research results for the two problem statements. The exact target
