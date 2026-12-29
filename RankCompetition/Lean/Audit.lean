@@ -626,6 +626,20 @@ open Lean
 #print axioms RankCompetition.TR05.Jet.generic_pool
 #print axioms RankCompetition.TR05.Jet.active_base
 #print axioms RankCompetition.TR05.Jet.enriched
+#print axioms RankCompetition.TR05.Jet.assigned_values
+#print axioms RankCompetition.TR05.Jet.assigned_partials
+#print axioms RankCompetition.TR05.Jet.at_home
+#print axioms RankCompetition.TR05.Jet.spread_partial
+#print axioms RankCompetition.TR05.Jet.partial_row
+#print axioms RankCompetition.TR05.Jet.rowCost_sum
+#print axioms RankCompetition.TR05.Jet.by_placement
+#print axioms RankCompetition.TR05.Jet.places
+#print axioms RankCompetition.TR05.Jet.plan_frame
+#print axioms RankCompetition.TR05.Jet.ordinary_small
+#print axioms RankCompetition.TR05.Jet.transpose_axis
+#print axioms RankCompetition.TR05.Jet.count_axis
+#print axioms RankCompetition.TR05.Jet.all_axis
+#print axioms RankCompetition.TR05.Jet.uniform_axis
 
 private def expected0 : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -3869,7 +3883,84 @@ private def expected : List (Name × List Name) :=
   (``RankCompetition.TR05.Jet.enriched, [
     ``RankCompetition.TR05.Jet.active_base,
     ``RankCompetition.TR05.Jet.joint_gain,
-    ``RankCompetition.TR05.Jet.generic_pool])]
+    ``RankCompetition.TR05.Jet.generic_pool]),
+  (``RankCompetition.TR05.Jet.assigned_values, [
+    ``RankCompetition.TR05.Jet.expansion_eq,
+    ``RankCompetition.TR05.Jet.path_tone,
+    ``RankCompetition.TR05.Jet.path_tail,
+    ``RankCompetition.TR05.Jet.terms_transport]),
+  (``RankCompetition.TR05.Jet.assigned_partials, [
+    ``RankCompetition.TR05.Jet.expansion_eq,
+    ``RankCompetition.TR05.Jet.path_tone,
+    ``RankCompetition.TR05.Jet.path_tail,
+    ``RankCompetition.TR05.Jet.ev_diff,
+    ``RankCompetition.TR05.Jet.difference]),
+  (``RankCompetition.TR05.Jet.at_home, [
+    ``RankCompetition.TR05.Jet.assigned_values,
+    ``RankCompetition.TR05.Jet.assigned_change,
+    ``RankCompetition.TR05.Jet.differences_in,
+    ``RankCompetition.TR05.Jet.base_through]),
+  (``RankCompetition.TR05.Jet.spread_partial, [
+    ``RankCompetition.TR05.Jet.initial_partial,
+    ``RankCompetition.TR05.Jet.extreme,
+    ``RankCompetition.TR05.Jet.isolate_direction,
+    ``RankCompetition.TR05.Jet.reversed_at,
+    ``RankCompetition.TR05.Jet.reversed_zero,
+    ``RankCompetition.TR05.Jet.assigned_partials]),
+  (``RankCompetition.TR05.Jet.partial_row, [
+    ``RankCompetition.TR05.Jet.at_home,
+    ``RankCompetition.TR05.Jet.each_value,
+    ``RankCompetition.TR05.Jet.spread_partial,
+    ``RankCompetition.TR05.Jet.constant_in]),
+  (``RankCompetition.TR05.Jet.rowCost_sum, [
+    ``RankCompetition.TR05.Jet.participant_sum,
+    ``RankCompetition.TR05.Jet.weights]),
+  (``RankCompetition.TR05.Jet.by_placement, [
+    ``RankCompetition.TR05.Jet.choose_parameter,
+    ``RankCompetition.TR05.Jet.partial_row,
+    ``RankCompetition.TR05.Jet.separate_rows,
+    ``RankCompetition.TR05.Jet.enriched,
+    ``RankCompetition.TR05.Jet.rowCost_sum,
+    ``RankCompetition.TR05.Jet.at_least_two]),
+  (``RankCompetition.TR05.Jet.places, [
+    ``RankCompetition.TR05.Jet.assign,
+    ``RankCompetition.TR05.Jet.fixed_participants,
+    ``RankCompetition.TR05.Jet.home_count,
+    ``RankCompetition.TR05.Jet.participant_sum,
+    ``RankCompetition.TR05.Jet.widths_sum]),
+  (``RankCompetition.TR05.Jet.plan_frame, [
+    ``RankCompetition.TR05.Jet.add_by_placement,
+    ``RankCompetition.TR05.Jet.by_placement,
+    ``RankCompetition.TR05.Jet.places,
+    ``RankCompetition.TR05.Jet.Ordinary.down,
+    ``RankCompetition.TR05.Jet.split_count]),
+  (``RankCompetition.TR05.Jet.ordinary_small, [
+    ``RankCompetition.TR05.Group.Growth.ample,
+    ``RankCompetition.TR05.Group.Growth.motion_apply,
+    ``RankCompetition.TR05.Group.Growth.motion_kernel]),
+  (``RankCompetition.TR05.Jet.transpose_axis, [
+    ``RankCompetition.TR05.Jet.plan_frame,
+    ``RankCompetition.TR05.Jet.count_short,
+    ``RankCompetition.TR05.Jet.of_frame,
+    ``RankCompetition.TR05.Jet.count_at,
+    ``RankCompetition.TR05.ambient]),
+  (``RankCompetition.TR05.Jet.count_axis, [
+    ``RankCompetition.TR05.Jet.transpose_axis,
+    ``RankCompetition.TR05.Jet.ordinary_small]),
+  (``RankCompetition.TR05.Jet.all_axis, [
+    ``RankCompetition.TR05.Jet.count_axis,
+    ``RankCompetition.TR05.Jet.RoomForRows.base,
+    ``RankCompetition.TR05.Jet.RoomForRows.row]),
+  (``RankCompetition.TR05.Jet.uniform_axis, [
+    ``RankCompetition.TR05.Jet.equal_4,
+    ``RankCompetition.TR05.Jet.equal_5,
+    ``RankCompetition.TR05.Jet.equal_6,
+    ``RankCompetition.TR05.Jet.equal_7,
+    ``RankCompetition.TR05.Jet.equal_8,
+    ``RankCompetition.TR05.Jet.RoomForRows.next,
+    ``RankCompetition.TR05.Jet.all_axis,
+    ``RankCompetition.TR05.Pair.infinite_of_test,
+    ``RankCompetition.TR05.Pair.angular])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

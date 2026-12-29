@@ -333,6 +333,7 @@ import RankCompetition.TR05.JetBelow
 import RankCompetition.NR01.ContactSparse
 import RankCompetition.TR05.JetLiftMode
 import RankCompetition.TR05.JetEnrich
+import RankCompetition.TR05.JetEqual
 
 /-!
 Research results for the two problem statements. The exact target

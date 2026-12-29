@@ -48,8 +48,8 @@ theorem angle_in (A : Q → Finset K) (p : I → K → ℝ[X]) (b : I → ℕ)
     (i : I) (k : K) {d : ℕ} (hd : d < b i) : term (anglePoly A (p i) k) d ∈ room A p b :=
   Submodule.subset_span ⟨⟨i,some (k,⟨d,hd⟩)⟩,rfl⟩
 
-theorem base_in [Fintype K] (A : Q → Finset K) (p : I → K → ℝ[X]) (b : I → ℕ)
-    (i : I) {d : ℕ} (hd : d < b i) : term (basePoly A (p i)) d ∈ room A p b := by
+theorem base_through [Fintype K] (A : Q → Finset K) (p : I → K → ℝ[X]) (b : I → ℕ)
+    (i : I) {d : ℕ} (hd : d ≤ b i) : term (basePoly A (p i)) d ∈ room A p b := by
   cases d with
   | zero => exact Submodule.subset_span ⟨⟨i,none⟩,rfl⟩
   | succ d =>
@@ -64,5 +64,9 @@ theorem base_in [Fintype K] (A : Q → Finset K) (p : I → K → ℝ[X]) (b : I
     rw [← inv_smul_smul₀ hc (term _ _),he]
     exact (room A p b).smul_mem _ ((room A p b).sum_mem fun k _ =>
       coeff_mix _ _ _ _ (fun _ ha => angle_in A p b i k (by omega)))
+
+theorem base_in [Fintype K] (A : Q → Finset K) (p : I → K → ℝ[X]) (b : I → ℕ)
+    (i : I) {d : ℕ} (hd : d < b i) : term (basePoly A (p i)) d ∈ room A p b :=
+  base_through A p b i hd.le
 
 end RankCompetition.TR05.Jet
