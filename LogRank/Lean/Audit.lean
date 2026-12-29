@@ -631,6 +631,10 @@ open Lean
 #print axioms LogRank.ColumnCost.claim_iff_paired
 #print axioms LogRank.ColumnCost.claim_iff
 
+#print axioms LogRank.ProductRate.claim_iff
+#print axioms LogRank.ProductRate.protocol
+#print axioms LogRank.ProductRate.persist
+
 private def checkList0 : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -5856,7 +5860,77 @@ private def checkList23 : List (Name × List Name) := [
     ``LogRank.ColumnCost.from_pairing,
     ``LogRank.ColumnCost.obstruction_both,
     ``LogRank.ColumnCost.pay,
-    ``LogRank.ColumnCost.bill])]
+    ``LogRank.ColumnCost.bill]),
+  (``LogRank.ProductRate.claim_iff, [
+    ``LogRank.ProductRate.of_claim,
+    ``LogRank.ProductRate.of_short,
+    ``LogRank.ProductRate.of_constant,
+    ``LogRank.ProductRate.claim_of,
+    ``LogRank.ProductRate.estimated,
+    ``LogRank.ProductRate.local_cost,
+    ``LogRank.ProductRate.persist,
+    ``LogRank.ProductRate.Cheap.restrict,
+    ``LogRank.ProductRate.excludes,
+    ``LogRank.JointPick.force,
+    ``LogRank.claim_iff_polyCost]),
+  (``LogRank.ProductRate.protocol, [
+    ``LogRank.ProductRate.Cheap.restrict,
+    ``LogRank.JointPick.adversary,
+    ``LogRank.Cascade.witness,
+    ``LogRank.Cascade.uniform,
+    ``LogRank.JointPick.force,
+    ``LogRank.JointPick.choose_pair,
+    ``LogRank.JointPick.keep,
+    ``LogRank.JointPick.Best.floor,
+    ``LogRank.JointPick.Best.tracks,
+    ``LogRank.JointPick.tangent,
+    ``LogRank.JointPick.Tilts.tracks,
+    ``LogRank.JointPick.Tilts.stable,
+    ``LogRank.StatePick.avg_cut,
+    ``LogRank.StatePick.View.mixture,
+    ``LogRank.JointPick.read_diff,
+    ``LogRank.ProductRate.excludes,
+    ``LogRank.ProductRate.prepared,
+    ``LogRank.ProductRate.cases_density,
+    ``LogRank.ProductRate.too_small,
+    ``LogRank.ProductRate.collision,
+    ``LogRank.ProductRate.strict,
+    ``LogRank.ProductRate.Parameters.sparse,
+    ``LogRank.ProductRate.Parameters.dense,
+    ``LogRank.PairBand.retain,
+    ``LogRank.PairBand.Spectrum.middle,
+    ``LogRank.PairBand.Spectrum.recover,
+    ``LogRank.PairBand.Band.restrict,
+    ``LogRank.PairBand.clip,
+    ``LogRank.PairBlock.Lift.colors,
+    ``LogRank.PairBlock.Lift.estimate,
+    ``LogRank.PairBlock.recover,
+    ``LogRank.PairBlock.cost,
+    ``LogRank.PairBlock.bound,
+    ``LogRank.PairBlock.fourth_eq,
+    ``LogRank.PairBlock.interpolation,
+    ``LogRank.PairCut.lower,
+    ``LogRank.PairCut.after,
+    ``LogRank.PairCut.Cuts.total,
+    ``LogRank.PairLaw.Surface.rare,
+    ``LogRank.PairLaw.Surface.meet,
+    ``LogRank.PairLaw.Surface.correlation,
+    ``LogRank.PairLaw.deviation,
+    ``LogRank.PairEstimate.sparse,
+    ``LogRank.PairEstimate.sparse_cell,
+    ``LogRank.PairEstimate.fee_sum,
+    ``LogRank.PairEstimate.dense,
+    ``LogRank.PairEstimate.centering,
+    ``LogRank.PairMoment.sparse,
+    ``LogRank.PairMoment.exchange,
+    ``LogRank.PairMoment.signed,
+    ``LogRank.PairBand.Band.signed,
+    ``LogRank.PairBand.Band.weighted,
+    ``LogRank.PairLaw.weight]),
+  (``LogRank.ProductRate.persist, [
+    ``LogRank.JointPick.force,
+    ``LogRank.ProductRate.excludes,
+    ``LogRank.ProductRate.cases_density])]
 
 private def expected : List (Name × List Name) :=
   [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21, checkList22, checkList23].flatten

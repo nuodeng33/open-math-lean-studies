@@ -36,6 +36,33 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### Two Gram matrices and a factorization on pairs of cells
+
+Write $S_{iy}=(-1)^{f(i,y)}$ and let $k\ge\max(64,H(r))$. Choose any two lists of real unit vectors $b_i,a_y$ with span dimensions at most $2^k$. For a row pair $(i,j)$ and a column pair $(x,y)$ form the real matrix
+$$
+    C_{(i,j),(x,y)} = S_{iy}\,\langle b_i,b_x\rangle\,\langle a_j,a_y\rangle .
+$$
+The sign uses the **crossed** indices $i,y$. The [test](Lean/LogRank/ProductRateObstruct.lean) asks for such lists and a factorization $C_{(i,j),(x,y)}=\langle P_{ij},Q_{xy}\rangle$ with $\|P_{ij}\|^2,\|Q_{xy}\|^2\le k$. The factor space can have arbitrary finite dimension.
+
+* One instance on the full table implies $D(f)\le20 k^{1411}$ by [ProductRate.protocol](Lean/LogRank/ProductRateProtocol.lean). The hypothesis passes to every restriction, with the same vectors.
+* If each nonempty restriction has a further rectangle retaining at least $2^{-q}$ of each side on which the test passes, then $D(f)\le20 k^{1411}+(H(r)+1)q$ by [local_cost](Lean/LogRank/ProductRateLocal.lean). Above that depth [persist](Lean/LogRank/ProductRateProtocol.lean) rules out the test on **every** such rectangle inside a common hard restriction.
+* [ProductRate.claim_iff](Lean/LogRank/ProductRateCriterion.lean) gives exactly the original log-rank conjecture when the **rectangle** version with $q=k=A H(r)^p$ is required uniformly, for some fixed natural $A\ge64,p\ge1$. A protocol yields a monochromatic rectangle with both factors one-dimensional. The proof leaves open the existence of suitable lists and a factorization with polylogarithmic cost for every input.
+
+#### How the fixed product is used
+
+1. [One optimization](Lean/LogRank/JointPickMax.lean) chooses the sets and the minority color together. It maximizes the log area less a multiple of each covariance entropy and a multiple of the logarithm of the color density plus a positive offset. The tangent to the logarithm gives a linear cost. [This cost cancels](Lean/LogRank/JointPickTilt.lean) in the entropy comparison between a subset and its complement. On the [selected rectangle](Lean/LogRank/JointPickResult.lean) the density $p$ is positive, and on any further rectangle retaining a $2^{-1000k}$ fraction of each side that density is at least $(1-k^{-400})p$. All quadratic measurements of operator norm at most one on either vector list change in mean by at most $k^{-400}$ under the corresponding one-sided restrictions.
+2. [Dyadic spectral selection](Lean/LogRank/PairBandSelect.lean) retains energy at least $1/(2(k+1))$ on each side. Let $u_y,v_i$ be the retained column and row data, with covariance bounds $aI,bI$ respectively. For the minority indicator $F$, use $g=F$ or $g=F-p$. Form blocks $W_{iy}=g_{iy}(Q_i u_y)(P_y v_i)^\mathsf{T}$ with orthogonal projections. Denote by $E$ the mean squared Frobenius norm of a block and by $T$ the mean over $i,x$ of the squared Frobenius norm of $\mathbb E_y W_{iy}W_{xy}^\mathsf{T}$. The [band inverse](Lean/LogRank/PairBandInverse.lean) and the [original factorization](Lean/LogRank/PairBlockLift.lean) give
+$$
+             abE^3\le4(k+1)^2T .
+$$
+3. For $p\ge k^{-30}$ use the [centered moment](Lean/LogRank/PairEstimateDense.lean). For $p\le k^{-30}$ keep the indicator and [cut locally](Lean/LogRank/PairBandLocal.lean) in each neighborhood. The calculation for a rare color uses the following [two-sample inequality](Lean/LogRank/PairMomentExchange.lean). Fix two projected lists $u_y',u_y''$, weights $g_y\ge0$ and real $h_y$. With $L(u)=\mathbb E_{y,z}g_yg_zh_y^2\langle u_y,u_z\rangle^2$ under independent draws,
+$$
+   2\|\mathbb E_y g_y h_y u_y'(u_y'')^\mathsf{T}\|_F^2
+              \le L(u')+L(u'').
+$$
+Here $g_y=F_{iy}F_{xy}$ and $h_y=\langle P_yv_i,P_yv_x\rangle$. The squared coefficient is on one of the two samples, so [averaging the input side](Lean/LogRank/PairEstimateFee.lean) gives $\mathbb E_{i,x,y}g_y h_y^2\le 4bp^2$. The [other side](Lean/LogRank/PairEstimateSparsePower.lean) uses the overlap of two actual neighborhoods. It retains one more factor of $p$.
+4. Both cases give $T\le abp^3 k^{-20}$ and [energy](Lean/LogRank/PairCutFloor.lean) $E\ge p/(256(k+1)^2)$. These are [incompatible](Lean/LogRank/ProductRateSeparate.lean) with the interpolation bound. The proof does not charge the number of distinct inputs. The exponent $1411$ is a verification bound, with no optimality claim.
+
 ### Paying for each column's responses
 
 [ColumnCost.run](Lean/LogRank/ColumnCostThreshold.lean) gives an upper bound of $8192u^4$ bits, for $u\ge\max(8,H(r))$, under the following test on **each nonempty restriction**. Either orientation may be used. On the oriented table $f$ with row set $X$ and column set $Y$ use arbitrary finite-dimensional real vectors $z_i$ of norm at most one. Give each column $y$ a matrix of responses

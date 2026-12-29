@@ -100,3 +100,4 @@ public import LogRank.TunedResult
 public import LogRank.TraceCoverResult
 public import LogRank.StatePickResult
 public import LogRank.ColumnCostCriterion
+public import LogRank.ProductRateCriterion
