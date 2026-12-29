@@ -55,7 +55,7 @@ theorem combined [Fintype I] (H : D.Valid a b r) (ha : 2 ≤ a) (hab : a ≤ b) 
       obtain ⟨z,hz⟩ := local_bound H ha hab i
       exact ⟨z,hz.trans (Submodule.finrank_mono (fun _ h => h _ (D.holds _ z)))⟩)
   refine ⟨z,?_⟩
-  rw [← global_load H ha hab,← Equiv.sum_comp (D.f.trans D.f) (fun j => finrank ℝ (D.least z j))]
+  rw [← global_load H ha hab,← Equiv.sum_comp (D.link.trans D.f) (fun j => finrank ℝ (D.least z j))]
   exact sum_le_sum (fun i _ => hz i)
 
 end Data

@@ -708,6 +708,15 @@ open Lean
 #print axioms RankCompetition.TR05.Jet.Twin.few
 #print axioms RankCompetition.TR05.Jet.Twin.wide
 #print axioms RankCompetition.TR05.Jet.tied_max
+#print axioms RankCompetition.TR05.Jet.Circuit.Layout.beside
+#print axioms RankCompetition.TR05.Jet.Twin.Check.sound_relay
+#print axioms RankCompetition.TR05.Jet.Twin.Check.sound_plain
+#print axioms RankCompetition.TR05.Jet.Twin.Check.sound_test
+#print axioms RankCompetition.TR05.Jet.Twin.Check.known
+#print axioms RankCompetition.TR05.Jet.Twin.at_top
+#print axioms RankCompetition.TR05.Jet.Twin.full_triple
+#print axioms RankCompetition.TR05.Jet.Twin.substantial
+#print axioms RankCompetition.TR05.Jet.two_equal_largest_triple
 
 private def expected0 : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -3975,8 +3984,7 @@ private def expected7 : List (Name × List Name) := [
     ``RankCompetition.TR05.Jet.reversed_zero,
     ``RankCompetition.TR05.Jet.assigned_partials])]
 
-private def expected : List (Name × List Name) :=
-  expected0 ++ expected1 ++ expected2 ++ expected3 ++ expected4 ++ expected5 ++ expected6 ++ expected7 ++ [
+private def expected8 : List (Name × List Name) := [
   (``RankCompetition.TR05.Jet.partial_row, [
     ``RankCompetition.TR05.Jet.at_home,
     ``RankCompetition.TR05.Jet.each_value,
@@ -4282,7 +4290,10 @@ private def expected : List (Name × List Name) :=
     ``RankCompetition.TR05.Jet.Duo.Large.fill,
     ``RankCompetition.TR05.Jet.Duo.fit]),
   (``RankCompetition.TR05.Jet.of_square_bound, [
-    ``RankCompetition.TR05.Jet.largest_range]),
+    ``RankCompetition.TR05.Jet.largest_range])]
+
+private def expected : List (Name × List Name) :=
+  expected0 ++ expected1 ++ expected2 ++ expected3 ++ expected4 ++ expected5 ++ expected6 ++ expected7 ++ expected8 ++ [
   (``RankCompetition.TR05.Jet.of_large_core, [
     ``RankCompetition.TR05.Jet.Replicate.big_product,
     ``RankCompetition.TR05.Jet.Replicate.extend,
@@ -4370,6 +4381,53 @@ private def expected : List (Name × List Name) :=
   (``RankCompetition.TR05.Jet.tied_max, [
     ``RankCompetition.TR05.Jet.Twin.few,
     ``RankCompetition.TR05.Jet.Twin.wide,
+    ``RankCompetition.TR05.Jet.Twin.choose_axes,
+    ``RankCompetition.TR05.Pair.infinite_of_test,
+    ``RankCompetition.TR05.Pair.angular]),
+  (``RankCompetition.TR05.Jet.Circuit.Layout.beside, [
+    ``RankCompetition.TR05.Jet.Circuit.Layout.Seen.rim,
+    ``RankCompetition.TR05.Jet.Circuit.rim_rank,
+    ``RankCompetition.TR05.Jet.Circuit.Layout.gate,
+    ``RankCompetition.TR05.Jet.Circuit.Layout.free,
+    ``RankCompetition.TR05.Jet.Duo.reserve_diag]),
+  (``RankCompetition.TR05.Jet.Twin.Check.sound_relay, [
+    ``RankCompetition.TR05.Jet.Twin.Check.all,
+    ``RankCompetition.TR05.Jet.Twin.Check.mass,
+    ``RankCompetition.TR05.Jet.Circuit.EqualRows.rotate_ne]),
+  (``RankCompetition.TR05.Jet.Twin.Check.sound_plain, [
+    ``RankCompetition.TR05.Jet.Circuit.EqualRows.count,
+    ``RankCompetition.TR05.Jet.Circuit.EqualRows.rotate_cases,
+    ``RankCompetition.TR05.Jet.Circuit.EqualRows.route_size]),
+  (``RankCompetition.TR05.Jet.Twin.Check.sound_test, [
+    ``RankCompetition.TR05.Jet.Twin.Check.sound_plain,
+    ``RankCompetition.TR05.Jet.Twin.Check.sound_relay,
+    ``RankCompetition.TR05.Jet.Twin.Check.sound_slim,
+    ``RankCompetition.TR05.Jet.Twin.Check.sound_listed,
+    ``RankCompetition.TR05.Jet.Twin.Check.solve6_10]),
+  (``RankCompetition.TR05.Jet.Twin.Check.known, [
+    ``RankCompetition.TR05.Jet.Twin.Check.covered,
+    ``RankCompetition.TR05.Jet.Twin.Check.pages_ok,
+    ``RankCompetition.TR05.Jet.Twin.Check.simple,
+    ``RankCompetition.TR05.Jet.Twin.Check.scan_ok,
+    ``RankCompetition.TR05.Jet.Twin.Check.sound_test,
+    ``RankCompetition.TR05.Jet.Twin.all_pairs,
+    ``RankCompetition.TR05.Jet.Twin.equal_tail]),
+  (``RankCompetition.TR05.Jet.Twin.at_top, [
+    ``RankCompetition.TR05.Jet.Twin.Check.known,
+    ``RankCompetition.TR05.Jet.Twin.use_schedule,
+    ``RankCompetition.TR05.Jet.Twin.use_either,
+    ``RankCompetition.TR05.Jet.Duo.fit,
+    ``RankCompetition.TR05.Jet.Circuit.Layout.beside,
+    ``RankCompetition.TR05.Jet.Circuit.scheduled_equal]),
+  (``RankCompetition.TR05.Jet.Twin.full_triple, [
+    ``RankCompetition.TR05.Jet.Twin.at_top,
+    ``RankCompetition.TR05.Jet.equal_triple,
+    ``RankCompetition.TR05.Jet.of_frame]),
+  (``RankCompetition.TR05.Jet.Twin.substantial, [
+    ``RankCompetition.TR05.Jet.Twin.at_top,
+    ``RankCompetition.TR05.Jet.of_large_core]),
+  (``RankCompetition.TR05.Jet.two_equal_largest_triple, [
+    ``RankCompetition.TR05.Jet.Twin.full_triple,
     ``RankCompetition.TR05.Jet.Twin.choose_axes,
     ``RankCompetition.TR05.Pair.infinite_of_test,
     ``RankCompetition.TR05.Pair.angular])]

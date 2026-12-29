@@ -35,7 +35,7 @@ theorem Large.fill (H : Large a b c r q) : Allocated a b c r := by
   let f := turn hc
   let w (i : Fin c) := carry c h q (residue r (f i)) (residue r (f (f i)))
   let l (i : Fin c) := Nat.sqrt (w i)+1
-  let D : Data (Fin c) := ⟨fun i => load q r i - l i,l,f⟩
+  let D : Data (Fin c) := ⟨fun i => load q r i - l i,l,f,f⟩
   have ub (i) : w i ≤ h := carry_bound (by omega) hh (Nat.mod_lt _ (by omega)) (Nat.mod_lt _ (by omega))
   have hl (i) : 0 < l i ∧ l i ≤ q-2 := ⟨Nat.succ_pos _,(allowance h₀ hw (ub i)).2.2⟩
   have hp (i) : 0 < D.p i := by
@@ -53,12 +53,12 @@ theorem Large.fill (H : Large a b c r q) : Allocated a b c r := by
   have htotal : ∑ i, D.size i = r := by simp_rw [eq];exact load_sum hc hr0 hr1
   have hv (i) : D.size i ≤ q+1 := by rw [eq];have := load_cases q r i;omega
   refine ⟨Fin c,inferInstance,D,Fintype.card_fin _,fun i => ⟨hp i,(hl i).1⟩,htotal,?_,
-    distinct hc,period hc,fun i => ?_,fun i => ?_,fun i => ?_⟩
+    distinct hc,distinct hc,period hc,fun i => ?_,fun i => ?_,fun i => ?_⟩
   · rw [Fintype.card_fin]
     exact lt_of_lt_of_le (Nat.mul_lt_mul_of_pos_right (by omega : 2 < q) (by omega)) hr0
   · have := hv i;have := hv (D.f i);omega
   · left
-    have := hv (D.f i);have := hv (D.second i);have : D.l i ≤ q-2 := (hl i).2
+    have := hv (D.link i);have := hv (D.second i);have : D.l i ≤ q-2 := (hl i).2
     omega
   have hz (j) : c*load q r j + residue r j = r+residue r (f j) := step hc hr0 hr1 j
   have h₁ := account (by omega : 1 ≤ q) hh (by omega) hr0 ht (hz (f i)) (hz (f (f i)))
@@ -76,7 +76,7 @@ theorem Large.fill (H : Large a b c r q) : Allocated a b c r := by
   have hy : D.size (D.second i) ≤ r :=
     (hv _).trans (le_trans (by omega : q+1 ≤ q*3) ((Nat.mul_le_mul_left q hc).trans hr0))
   have hg : D.size (D.second i) = load q r (f (f i)) := eq _
-  have hm : D.first (D.f i) + (Nat.sqrt (w (f i)))^2 = (load q r (f i) - 1)^2+1 :=
+  have hm : D.first (D.link i) + (Nat.sqrt (w (f i)))^2 = (load q r (f i) - 1)^2+1 :=
     by rw [← hlast];exact hw' _
   rw [hg,hlast]
   omega

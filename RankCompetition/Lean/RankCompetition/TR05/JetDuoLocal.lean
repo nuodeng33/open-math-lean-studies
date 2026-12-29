@@ -23,7 +23,7 @@ include H ha hab
 
 omit ha in
 theorem active_rank (k : I) {i j : I} {z : Key I → Seed (Fin a) (Fin b)}
-    (ha' : 0 < a) (hb' : 0 < b) (hi : i = D.f k) (hj : j = D.second k)
+    (ha' : 0 < a) (hb' : 0 < b) (hi : i = D.link k) (hj : j = D.second k)
     (hz : D.Chosen z j (early ha' 0) (early hb' 0))
     (hx : D.Chosen z i (early ha' (D.size j)) (early hb' (D.size j)))
     (hy : z (Q k) = sample (late ha') (late hb') (D.l k)) :
@@ -54,11 +54,11 @@ theorem local_bound (k : I) :
       D.charge a b r k ≤ finrank ℝ (D.least z (D.second k)) := by
   have hp : 0 < a := by omega
   have hq : 0 < b := by omega
-  let i := D.f k
+  let i := D.link k
   let j := D.second k
   have hi : i ≠ j := (H.different i).symm
   have hk : k ≠ j := (H.cycle k).symm
-  have hki : k ≠ i := (H.different k).symm
+  have hki : k ≠ i := (H.partners k).symm
   obtain ⟨hz,hx,hy,h₀⟩ := D.setup_mem i j k hp hq hk hi hki
   have h₁ := active_rank H hab k hp hq rfl rfl hz hx hy
   have he := count_active H i j k hk hi hki

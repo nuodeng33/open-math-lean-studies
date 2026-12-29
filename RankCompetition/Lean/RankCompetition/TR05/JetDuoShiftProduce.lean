@@ -30,7 +30,7 @@ theorem Narrow.fill (H : Narrow a b c r q L) : Allocated a b c r := by
   let f := turn hc
   let w (i : Fin c) := shiftBase q L ^ 2 + carry c h q (residue r (f i)) (residue r (f (f i)))
   let l (i : Fin c) := Nat.sqrt (w i)+1
-  let D : Data (Fin c) := ⟨fun i => load q r i - l i,l,f⟩
+  let D : Data (Fin c) := ⟨fun i => load q r i - l i,l,f,f⟩
   have ub (i : Fin c) : shiftBase q L ≤ Nat.sqrt (w i) ∧ Nat.sqrt (w i) ≤ (q-2)/2 ∧
       (Nat.sqrt (w i))^2 ≤ w i ∧ w i ≤ (Nat.sqrt (w i))^2+(q-2) ∧ Nat.sqrt (w i)+1 ≤ q-1 :=
     shifted h₀ hb (lt_of_le_of_lt
@@ -51,17 +51,17 @@ theorem Narrow.fill (H : Narrow a b c r q L) : Allocated a b c r := by
   have htotal : ∑ i, D.size i = r := by simp_rw [eq];exact load_sum hc hr0 hr1
   have hv (i) : D.size i ≤ q+1 := by rw [eq];have := load_cases q r i;omega
   refine ⟨Fin c,inferInstance,D,Fintype.card_fin _,fun i => ⟨hp i,(hl i).1⟩,htotal,?_,
-    distinct hc,period hc,fun i => ?_,fun i => ?_,fun i => ?_⟩
+    distinct hc,distinct hc,period hc,fun i => ?_,fun i => ?_,fun i => ?_⟩
   · rw [Fintype.card_fin]
     exact lt_of_lt_of_le (Nat.mul_lt_mul_of_pos_right (by omega : 2 < q) (by omega)) hr0
   · have := hv i;have := hv (D.f i);omega
   · right
-    have h₁ := hv (D.f i)
+    have h₁ := hv (D.link i)
     have h₂ := hv (D.second i)
-    have h₃ : D.l i ≤ D.l (D.f i) + L := by
-      change Nat.sqrt (w i)+1 ≤ Nat.sqrt (w (D.f i))+1+L
+    have h₃ : D.l i ≤ D.l (D.link i) + L := by
+      change Nat.sqrt (w i)+1 ≤ Nat.sqrt (w (D.link i))+1+L
       have h₄ := (ub i).2.1
-      have h₅ := (ub (D.f i)).1
+      have h₅ := (ub (D.link i)).1
       unfold shiftBase at h₅
       omega
     unfold Data.size at h₁ h₂ ⊢
@@ -84,7 +84,7 @@ theorem Narrow.fill (H : Narrow a b c r q L) : Allocated a b c r := by
   have hy : D.size (D.second i) ≤ r :=
     (hv _).trans (le_trans (by omega : q+1 ≤ q*3) ((Nat.mul_le_mul_left q hc).trans hr0))
   have hg : D.size (D.second i) = load q r (f (f i)) := eq _
-  have hm : D.first (D.f i) + (Nat.sqrt (w (f i)))^2 = (load q r (f i) - 1)^2+1 :=
+  have hm : D.first (D.link i) + (Nat.sqrt (w (f i)))^2 = (load q r (f i) - 1)^2+1 :=
     by rw [← hlast];exact hw' _
   rw [hg,hlast]
   omega

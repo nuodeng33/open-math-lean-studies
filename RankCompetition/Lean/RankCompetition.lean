@@ -341,6 +341,7 @@ import RankCompetition.TR05.JetDuoResult
 import RankCompetition.TR05.JetCopiesResult
 import RankCompetition.TR05.JetCopiesLong
 import RankCompetition.TR05.JetTwinResult
+import RankCompetition.TR05.JetTwinTriples
 
 /-!
 Research results for the two problem statements. The exact target

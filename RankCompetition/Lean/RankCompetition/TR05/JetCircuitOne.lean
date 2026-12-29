@@ -69,7 +69,7 @@ theorem one {n q s r : ℕ} (hq : 2 ≤ q) (hn : n = 3*q+1) (hr : r = n*q+s)
     have h4 : ¬i.val+(n-s)<s := by omega
     rw [hw, hw, hw]
     simp only [h1,h2,h3,↓reduceIte]
-    refine ⟨by omega, Or.inr ⟨by omega,?_⟩,?_⟩
+    refine ⟨by omega, Or.inr (Or.inl ⟨by omega,?_⟩),?_⟩
     · simp [L,routes,h1,h4]
       omega
     · simpa [L,Layout.primary,Layout.second,routes,h1,h2,h4,hk] using hlo

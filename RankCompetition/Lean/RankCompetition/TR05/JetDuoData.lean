@@ -22,6 +22,7 @@ structure Data (I : Type) where
   p : I → ℕ
   l : I → ℕ
   f : Equiv.Perm I
+  link : Equiv.Perm I
 
 namespace Data
 variable {I : Type} (D : Data I)
@@ -29,19 +30,20 @@ variable {I : Type} (D : Data I)
 def size (i : I) := D.p i + D.l i
 def first (i : I) := (D.p i - 1)^2 + 2*D.p i*D.l i
 def last (i : I) := (D.l i - 1)^2
-def second (i : I) := D.f (D.f i)
+def second (i : I) := D.f (D.link i)
 
 structure Valid [Fintype I] (a b r : ℕ) : Prop where
   pos : ∀ i, 0 < D.p i ∧ 0 < D.l i
   count : (∑ i, D.size i) = r
   fewer : 2*Fintype.card I < r
   different : ∀ i, D.f i ≠ i
+  partners : ∀ i, D.link i ≠ i
   cycle : ∀ i, D.second i ≠ i
   widths : ∀ i, D.size i + D.size (D.f i) ≤ a
   fit : ∀ i, (D.l i + D.size (D.second i) ≤ a ∧
-    D.l i + D.size (D.f i) + D.size (D.second i) ≤ b) ∨
-    D.size (D.second i) + D.p (D.f i) + D.l i + 1 ≤ a
-  capacity : ∀ i, r - D.size (D.second i) + D.first (D.f i) + D.last i ≤
+    D.l i + D.size (D.link i) + D.size (D.second i) ≤ b) ∨
+    D.size (D.second i) + D.p (D.link i) + D.l i + 1 ≤ a
+  capacity : ∀ i, r - D.size (D.second i) + D.first (D.link i) + D.last i ≤
     (a - D.size (D.second i))*(b - D.size (D.second i))
 
 end Data

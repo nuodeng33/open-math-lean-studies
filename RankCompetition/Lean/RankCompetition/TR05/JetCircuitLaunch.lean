@@ -46,7 +46,8 @@ structure Valid [Fintype I] (a b r : ℕ) : Prop where
     L.size k + L.size (L.side k) ≤ a ∧
     (L.size i + L.size k + L.size (L.side k) ≤ b ∨
       (L.size i + L.size k + L.size (L.side k) ≤ a+1 ∧
-        L.extra i = false ∧ L.bypass i = false ∧ 2 ≤ L.s i)) ∧
+        L.extra i = false ∧ L.bypass i = false ∧ 2 ≤ L.s i) ∨
+      (L.extra k = true ∧ L.size i + L.size (L.side k) + 2 ≤ a)) ∧
     r - L.size (L.side k) + L.primary i + L.second k ≤
       (a - L.size (L.side k))*(b - L.size (L.side k))
 

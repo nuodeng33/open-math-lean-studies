@@ -24,7 +24,7 @@ variable [Fintype I] {D : Data I} (H : D.Valid a b r) (ha : 2 ≤ a) (hab : a �
 def used (D : Data I) (a b : ℕ) (j : I) := a*b - (a-D.size j)*(b-D.size j)
 
 def charge (D : Data I) (a b r : ℕ) (i : I) :=
-  D.used a b (D.second i) + (r-D.size (D.second i)) + D.first (D.f i) + D.last i
+  D.used a b (D.second i) + (r-D.size (D.second i)) + D.first (D.link i) + D.last i
 
 include H
 
@@ -82,9 +82,9 @@ theorem global_load : (∑ i, D.charge a b r i) =
     sum_add_distrib,sum_const,sum_const,card_univ,← sum_mul,H.count] at he
   have ht : (∑ i, (D.used a b (D.second i) + (r-D.size (D.second i)))) =
       ∑ i, (D.used a b i + (r-D.size i)) :=
-    Equiv.sum_comp (D.f.trans D.f) (fun j => D.used a b j + (r-D.size j))
+    Equiv.sum_comp (D.link.trans D.f) (fun j => D.used a b j + (r-D.size j))
   unfold charge
-  rw [sum_add_distrib,sum_add_distrib,ht,Equiv.sum_comp D.f (D.first),
+  rw [sum_add_distrib,sum_add_distrib,ht,Equiv.sum_comp D.link (D.first),
     sum_add_distrib,he,Fintype.card_prod,Fintype.card_bool,smul_eq_mul,smul_eq_mul]
   ring
 
