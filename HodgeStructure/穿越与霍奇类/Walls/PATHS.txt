@@ -1,0 +1,75 @@
+import WallRaw
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["FourTests."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``FourTests.budget ``FourTests.normal
+  proofChain env ``FourTests.budget ``FourTests.through
+  proofChain env ``FourTests.budget ``FourTests.impossible
+  proofChain env ``FourTests.budget ``FourTests.first_axis
+  proofChain env ``FourTests.budget ``FourTests.no_line
+  proofChain env ``FourTests.budget ``FourTests.lower
+  proofChain env ``FourTests.budget ``FourTests.Pell.first
+  proofChain env ``FourTests.budget ``FourTests.Pell.step
+  proofChain env ``FourTests.budget ``FourTests.Pell.before
+  proofChain env ``FourTests.budget ``FourTests.Pell.cover_nat
+  proofChain env ``FourTests.budget ``FourTests.linear_bounds
+  proofChain env ``FourTests.budget ``FourTests.pick_mark
+  proofChain env ``FourTests.budget ``FourTests.own_mark
+  proofChain env ``FourTests.budget ``FourTests.other_mark
+  proofChain env ``FourTests.budget ``FourTests.gate
+  proofChain env ``FourTests.budget ``FourTests.clipped
+  proofChain env ``FourTests.budget ``FourTests.block_lower
+  proofChain env ``FourTests.budget ``FourTests.block_attained
+  proofChain env ``FourTests.budget ``FourTests.shared_iff
+  proofChain env ``FourTests.budget ``FourTests.t_eval
+  proofChain env ``FourTests.budget ``FourTests.compress
+  proofChain env ``FourTests.budget ``FourTests.realize
+  proofChain env ``FourTests.budget ``FourTests.measured
+  proofChain env ``FourTests.budget ``FourTests.exists_input
+  proofChain env ``FourTests.budget ``FourTests.row_le
+  proofChain env ``FourTests.budget ``FourTests.row_back
+  proofChain env ``FourTests.budget ``FourTests.readout
+  proofChain env ``FourTests.budget ``FourTests.arc_forward
+  proofChain env ``FourTests.budget ``FourTests.along_back
+  proofChain env ``FourTests.budget ``FourTests.arc_iff
+  proofChain env ``FourTests.budget ``FourTests.series_bounds
+  proofChain env ``FourTests.budget ``FourTests.raw_iff
+  proofChain env ``FourTests.budget ``FourTests.all_eq
+  proofChain env ``FourTests.first_miss ``FourTests.Pell.necessary
+  proofChain env ``FourTests.first_miss ``FourTests.Pell.witness
+  proofChain env ``FourTests.first_miss ``FourTests.Pell.first_failure
+  proofChain env ``FourTests.first_miss ``FourTests.series_failure
+  proofChain env ``FourTests.rational_pair_impossible ``FourTests.series_two
+  proofChain env ``FourTests.rational_pair_impossible ``FourTests.no_permanent_pair
+  proofChain env ``FourTests.rational_three ``FourTests.series_three
+  proofChain env ``FourTests.rational_three ``FourTests.permanent_three
+  proofChain env ``FourTests.real_two ``FourTests.series_real
+  proofChain env ``FourTests.real_two ``FourTests.pair_real
+  proofChain env ``FourTests.real_two ``FourTests.square
+  proofChain env ``FourTests.real_one_impossible ``FourTests.realize
+  proofChain env ``FourTests.real_one_impossible ``FourTests.raw_iff

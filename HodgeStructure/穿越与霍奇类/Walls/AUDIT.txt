@@ -1,0 +1,149 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+TestWalls 73a2afd126f1f2e428a683c3e3f3f658cde8a88b04cf629def5062ac5d70a817
+WallLower 2485e988e2721085a14823aabab600e4125ace01978d2048d3fd7aed6a063f7a
+WallPell 435ae61f466afafa5d6ca87e491d38bb2b15e2aad6b8e6c990e14d0b9f663d11
+WallSeries 7563b82a663654420c0a0f22756ce8cf07748b0a303a69f1ffca258ec2d07c55
+WallBudget 48911acd4b15d9636a38cd0e40de083cdee85967dbf0eb50cab0d3bb22ea5674
+WallArc 93045422f743a50304a852a0deaee1688a2c9103d2150e38622901a4176f9a35
+WallCompress f2d71c80865f27467bdc102b8c182edd13342c544a0da65301e557ec93ce42ec
+WallRealize 788a5147804b84b5039fd09e8a9a9525777aaf995398fc37ec8fe2b34784eaf5
+WallExact 8bcdaf0212dbc7a2f2b3786d225e889935c094a0f5f39b0d7df08cd2c50ad651
+WallMixed 57b8917fb13905ed00a748d253d034e86fb6343d7a9227b5e8b475d40eb2ee49
+WallRaw b107ac9bf640e34b8faa6c2ece344b2170e38b812497bf21c1f2e36b4ae6eacf
+WallsAudit 3144b9d1a02cafe8756d9a448ac72b070fc0f62a399200109c0c7c82a7f50f20
+'FourTests.Pass.flip' depends on axioms: [propext]
+'FourTests.Pass.mono' depends on axioms: [propext]
+'FourTests.max_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.first_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.end_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.no_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.one_row_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.Pell.first' depends on axioms: [propext]
+'FourTests.Pell.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.Pell.num_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.Pell.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.Pell.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.Pell.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.Pell.first_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.Pell.cover_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.linear_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.no_permanent_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.permanent_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.num_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.cut_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.mark_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.pick_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.own_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.other_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.pwr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.bounded' depends on axioms: [propext, Classical.choice]
+'FourTests.total_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.single_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.pay_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.difference_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.block_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.block_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.shared_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.block_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.t_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.arc_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.bounded_payoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.exists_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.cap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.middle_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.zero_bad_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.row_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.row_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.arc_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.arc_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.along_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.arc_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.same_on_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.series_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.series_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.series_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.series_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.series_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.Mix.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.atMost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.pair_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.series_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.raw_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.all_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.first_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.rational_pair_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.rational_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.real_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTests.real_one_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 80 declarations
+Clean build PASS (local files)
+Inspector e675af91231cc64a1896d62efe2754b3bd387e8132dab2fdf00356d8b4939572
+FourTests.budget -> FourTests.series_bounds -> FourTests.linear_bounds -> FourTests.lower -> FourTests.no_line -> FourTests.through -> FourTests.normal
+FourTests.budget -> FourTests.series_bounds -> FourTests.linear_bounds -> FourTests.lower -> FourTests.no_line -> FourTests.through
+FourTests.budget -> FourTests.series_bounds -> FourTests.linear_bounds -> FourTests.lower -> FourTests.no_line -> FourTests.impossible
+FourTests.budget -> FourTests.series_bounds -> FourTests.linear_bounds -> FourTests.lower -> FourTests.first_axis
+FourTests.budget -> FourTests.series_bounds -> FourTests.linear_bounds -> FourTests.lower -> FourTests.no_line
+FourTests.budget -> FourTests.series_bounds -> FourTests.linear_bounds -> FourTests.lower
+FourTests.budget -> FourTests.series_bounds -> FourTests.linear_bounds -> FourTests.Pell.cover_nat -> FourTests.Pell.first
+FourTests.budget -> FourTests.series_bounds -> FourTests.linear_bounds -> FourTests.Pell.cover_nat -> FourTests.Pell.step
+FourTests.budget -> FourTests.series_bounds -> FourTests.linear_bounds -> FourTests.Pell.before
+FourTests.budget -> FourTests.series_bounds -> FourTests.linear_bounds -> FourTests.Pell.cover_nat
+FourTests.budget -> FourTests.series_bounds -> FourTests.linear_bounds
+FourTests.budget -> FourTests.series_bounds -> FourTests.series_bounds._simp_1_1 -> FourTests.arc_iff -> FourTests.arc_forward -> FourTests.compress -> FourTests.pick_mark
+FourTests.budget -> FourTests.series_bounds -> FourTests.series_bounds._simp_1_1 -> FourTests.arc_iff -> FourTests.along_back -> FourTests.realize -> FourTests.own_mark
+FourTests.budget -> FourTests.series_bounds -> FourTests.series_bounds._simp_1_1 -> FourTests.arc_iff -> FourTests.along_back -> FourTests.realize -> FourTests.zero_bad_branch -> FourTests.other_mark
+FourTests.budget -> FourTests.series_bounds -> FourTests.series_bounds._simp_1_1 -> FourTests.arc_iff -> FourTests.arc_forward -> FourTests.compress -> FourTests.gate
+FourTests.budget -> FourTests.series_bounds -> FourTests.series_bounds._simp_1_1 -> FourTests.arc_iff -> FourTests.arc_forward -> FourTests.compress -> FourTests.charge -> FourTests.clipped
+FourTests.budget -> FourTests.budget._simp_1_1 -> FourTests.all_eq -> FourTests.all_eq._simp_1_3 -> FourTests.raw_iff -> FourTests.raw_iff._simp_1_4 -> FourTests.shared_iff -> FourTests.block_lower
+FourTests.budget -> FourTests.budget._simp_1_1 -> FourTests.all_eq -> FourTests.all_eq._simp_1_3 -> FourTests.raw_iff -> FourTests.raw_iff._simp_1_4 -> FourTests.shared_iff -> FourTests.block_attained
+FourTests.budget -> FourTests.budget._simp_1_1 -> FourTests.all_eq -> FourTests.all_eq._simp_1_3 -> FourTests.raw_iff -> FourTests.raw_iff._simp_1_4 -> FourTests.shared_iff
+FourTests.budget -> FourTests.series_bounds -> FourTests.series_bounds._simp_1_1 -> FourTests.arc_iff -> FourTests.along_back -> FourTests.realize -> FourTests.middle_value -> FourTests.t_eval
+FourTests.budget -> FourTests.series_bounds -> FourTests.series_bounds._simp_1_1 -> FourTests.arc_iff -> FourTests.arc_forward -> FourTests.compress
+FourTests.budget -> FourTests.series_bounds -> FourTests.series_bounds._simp_1_1 -> FourTests.arc_iff -> FourTests.along_back -> FourTests.realize
+FourTests.budget -> FourTests.series_bounds -> FourTests.series_bounds._simp_1_1 -> FourTests.arc_iff -> FourTests.along_back -> FourTests.realize -> FourTests.measured
+FourTests.budget -> FourTests.series_bounds -> FourTests.series_bounds._simp_1_1 -> FourTests.arc_iff -> FourTests.along_back -> FourTests.realize -> FourTests.exists_input
+FourTests.budget -> FourTests.series_bounds -> FourTests.series_bounds._simp_1_1 -> FourTests.arc_iff -> FourTests.arc_forward -> FourTests.row_le
+FourTests.budget -> FourTests.series_bounds -> FourTests.series_bounds._simp_1_1 -> FourTests.arc_iff -> FourTests.along_back -> FourTests.row_back
+FourTests.budget -> FourTests.series_bounds -> FourTests.series_bounds._simp_1_1 -> FourTests.arc_iff -> FourTests.along_back -> FourTests.row_back -> FourTests.readout
+FourTests.budget -> FourTests.series_bounds -> FourTests.series_bounds._simp_1_1 -> FourTests.arc_iff -> FourTests.arc_forward
+FourTests.budget -> FourTests.series_bounds -> FourTests.series_bounds._simp_1_1 -> FourTests.arc_iff -> FourTests.along_back
+FourTests.budget -> FourTests.series_bounds -> FourTests.series_bounds._simp_1_1 -> FourTests.arc_iff
+FourTests.budget -> FourTests.series_bounds
+FourTests.budget -> FourTests.budget._simp_1_1 -> FourTests.all_eq -> FourTests.all_eq._simp_1_3 -> FourTests.raw_iff
+FourTests.budget -> FourTests.budget._simp_1_1 -> FourTests.all_eq
+FourTests.first_miss -> FourTests.series_failure -> FourTests.Pell.first_failure -> FourTests.Pell.before -> FourTests.Pell.necessary
+FourTests.first_miss -> FourTests.series_failure -> FourTests.Pell.first_failure -> FourTests.Pell.witness
+FourTests.first_miss -> FourTests.series_failure -> FourTests.Pell.first_failure
+FourTests.first_miss -> FourTests.series_failure
+FourTests.rational_pair_impossible -> FourTests.series_two
+FourTests.rational_pair_impossible -> FourTests.series_two -> FourTests.no_permanent_pair
+FourTests.rational_three -> FourTests.series_three
+FourTests.rational_three -> FourTests.series_three -> FourTests.permanent_three
+FourTests.real_two -> FourTests.series_real
+FourTests.real_two -> FourTests.series_real -> FourTests.pair_real
+FourTests.real_two -> FourTests.series_real -> FourTests.pair_real -> FourTests.square
+FourTests.real_one_impossible -> FourTests.realize
+FourTests.real_one_impossible -> FourTests.raw_iff
+Proof term paths PASS: 46
+Local module replay PASS 12
+leanchecker --fresh WallsAudit
+replaying WallsAudit with --fresh
+Kernel replay PASS
