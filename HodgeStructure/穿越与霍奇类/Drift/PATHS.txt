@@ -1,0 +1,74 @@
+import DriftExact
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["MovingPole."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.denominatorPower
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.shiftedPower
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.centralPow
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.smallMultiple
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.smallPower
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.powerRemainder
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.recoverPower
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.liftPolynomial
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.recoverPolynomial
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.compress
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.nilComplete
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.jetLocal
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.jetComplete
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.initialSegment
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.shiftVector
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.vectorPower
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.columnPower
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.shiftedColumn
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.vectorRemainder
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.vectorInitial
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.mapped
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.atZero
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.gap
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.step
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.matchesAt
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.parameterPower
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.parameterNonzero
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.restricted
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.atCentre
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.atTerm
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.atHeight
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.firstTerm
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.basePower
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.fails
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.quadIdentity
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.quadTerm
+  proofChain env ``MovingPole.exactThreshold ``MovingPole.escape
+  proofChain env ``MovingPole.fromEigenvalue ``MovingPole.monicRelation
+  proofChain env ``MovingPole.fromEigenvalue ``MovingPole.eigenRelation
+  proofChain env ``MovingPole.fromEigenvalue ``MovingPole.initialSegment
+  proofChain env ``MovingPole.fromEigenvalue ``MovingPole.compress
+  proofChain env ``MovingPole.fromEigenvalue ``MovingPole.powerRemainder
+  proofChain env ``MovingPole.fromEigenvalue ``MovingPole.smallPower
+  proofChain env ``MovingPole.fromEigenvalue ``MovingPole.denominatorPower
+  proofChain env ``MovingPole.fromEigenvalue ``MovingPole.recoverPower

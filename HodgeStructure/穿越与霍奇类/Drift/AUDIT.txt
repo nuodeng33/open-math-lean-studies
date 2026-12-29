@@ -1,0 +1,112 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+DriftOrder 73fbe0415e9f8334ce8e2d2b9d876c92885c67c0c277867a639cc9d9ec096027
+DriftSeries e950c46f9900ccf78831cbb4a8a9ded18618bddb9cd7106058e82e61d924b53e
+DriftPrime ed6e9d5bec25ab6f0012849013ebd9e8957cf6a977a82fa7f6a142957532928a
+DriftRecover 7d04992eb300144e6e93b9657b52c85c07c0160f02435f81c1b516d1986529c2
+DriftJet f6897ee789abc05017506d929f68c4c26617d34337a9a9de36b2226dc5dde2d7
+DriftMain 356816251cb92a44209338fc6e4bb02ee7e65cfa479bddd0af6e88b30f020786
+DriftEigen 10bd5e8d6cc04deae64faee9bfdbb7d771115f8131ad4a8cbc8dc3d8be0b3466
+DriftVector 2581f4f5a956d5cec32ff2fc612b2e07fa642fc25b021a355e8c5a1e1a95e9a1
+DriftCoordinate ba4f992ff871d5f69974de8f8b23c395b96c62c7ca63f1ef8d928aa30d8baf1c
+DriftTest 07c685ea67d5ee39a175ed8c79216e3095abe67cb93652686269f0d6d3cbfc5a
+DriftPoint e3c715df62a3078b48bc366547988408e4f84cf65ab3b2a3e9f5ef00cb6d9bd1
+DriftFail 902d9da0b76a575c1d38cdb68012c029dd72261863f790977485ce2045051aab
+DriftWitness 8a69bdffcb3a3b9cfb2f0aa8d644ddde727faa604ad6f030d454dd6cc0dcac1e
+DriftExact 3ed5c848546d3cf5455b7677dcec8f2ae79fe859f368d3297bcf7ef3d90b1ff1
+DriftAudit 11b992e924700d94d63bf069a7754dd3b54efea1152cd884226335712da44fdb
+'MovingPole.denominatorPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.shiftedPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.centralPow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.smallMultiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.smallPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.powerRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.recoverPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.liftPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.recoverPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.nilComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.jetLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.jetComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.initialSegment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.monicRelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.eigenRelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.shiftVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.vectorPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.columnPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.shiftedColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.vectorRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.vectorInitial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.mapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.atZero' depends on axioms: [propext]
+'MovingPole.gap' depends on axioms: [propext, Quot.sound]
+'MovingPole.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.matchesAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.parameterPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.parameterNonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.atCentre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.atTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.atHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.firstTerm' depends on axioms: [propext]
+'MovingPole.basePower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.quadIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.quadTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.exactThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPole.fromEigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 41 declarations
+Clean build PASS (local files)
+Inspector b85f166c6ed575256439d26e37a5e8419a406b41300fc31a504036b5a643bfaf
+MovingPole.exactThreshold -> MovingPole.initialSegment -> MovingPole.compress -> MovingPole.powerRemainder -> MovingPole.shiftedPower -> MovingPole.denominatorPower
+MovingPole.exactThreshold -> MovingPole.initialSegment -> MovingPole.compress -> MovingPole.powerRemainder -> MovingPole.shiftedPower
+MovingPole.exactThreshold -> MovingPole.vectorInitial -> MovingPole.vectorRemainder -> MovingPole.smallPower -> MovingPole.centralPow
+MovingPole.exactThreshold -> MovingPole.escape -> MovingPole.fails -> MovingPole.smallMultiple
+MovingPole.exactThreshold -> MovingPole.vectorInitial -> MovingPole.vectorRemainder -> MovingPole.smallPower
+MovingPole.exactThreshold -> MovingPole.initialSegment -> MovingPole.compress -> MovingPole.powerRemainder
+MovingPole.exactThreshold -> MovingPole.vectorInitial -> MovingPole.recoverPolynomial -> MovingPole.recoverPower
+MovingPole.exactThreshold -> MovingPole.vectorInitial -> MovingPole.recoverPolynomial -> MovingPole.liftPolynomial
+MovingPole.exactThreshold -> MovingPole.vectorInitial -> MovingPole.recoverPolynomial
+MovingPole.exactThreshold -> MovingPole.initialSegment -> MovingPole.compress
+MovingPole.exactThreshold -> MovingPole.vectorInitial -> MovingPole.jetComplete -> MovingPole.nilComplete
+MovingPole.exactThreshold -> MovingPole.jetLocal
+MovingPole.exactThreshold -> MovingPole.vectorInitial -> MovingPole.jetComplete
+MovingPole.exactThreshold -> MovingPole.initialSegment
+MovingPole.exactThreshold -> MovingPole.vectorInitial -> MovingPole.vectorRemainder -> MovingPole.shiftedColumn -> MovingPole.shiftVector
+MovingPole.exactThreshold -> MovingPole.vectorInitial -> MovingPole.vectorRemainder -> MovingPole.shiftedColumn -> MovingPole.columnPower -> MovingPole.vectorPower
+MovingPole.exactThreshold -> MovingPole.vectorInitial -> MovingPole.vectorRemainder -> MovingPole.shiftedColumn -> MovingPole.columnPower
+MovingPole.exactThreshold -> MovingPole.vectorInitial -> MovingPole.vectorRemainder -> MovingPole.shiftedColumn
+MovingPole.exactThreshold -> MovingPole.vectorInitial -> MovingPole.vectorRemainder
+MovingPole.exactThreshold -> MovingPole.vectorInitial
+MovingPole.exactThreshold -> MovingPole.escape -> MovingPole.mapped
+MovingPole.exactThreshold -> MovingPole.escape -> MovingPole.basePower -> MovingPole.atTerm -> MovingPole.atZero
+MovingPole.exactThreshold -> MovingPole.escape -> MovingPole.matchesAt -> MovingPole.gap
+MovingPole.exactThreshold -> MovingPole.escape -> MovingPole.step
+MovingPole.exactThreshold -> MovingPole.escape -> MovingPole.matchesAt
+MovingPole.exactThreshold -> MovingPole.escape -> MovingPole.parameterPower
+MovingPole.exactThreshold -> MovingPole.escape -> MovingPole.fails -> MovingPole.parameterNonzero
+MovingPole.exactThreshold -> MovingPole.escape -> MovingPole.restricted
+MovingPole.exactThreshold -> MovingPole.escape -> MovingPole.basePower -> MovingPole.atTerm -> MovingPole.atCentre
+MovingPole.exactThreshold -> MovingPole.escape -> MovingPole.basePower -> MovingPole.atTerm
+MovingPole.exactThreshold -> MovingPole.escape -> MovingPole.atHeight
+MovingPole.exactThreshold -> MovingPole.escape -> MovingPole.fails -> MovingPole.firstTerm
+MovingPole.exactThreshold -> MovingPole.escape -> MovingPole.basePower
+MovingPole.exactThreshold -> MovingPole.escape -> MovingPole.fails
+MovingPole.exactThreshold -> MovingPole.escape -> MovingPole.quadTerm -> MovingPole.quadIdentity
+MovingPole.exactThreshold -> MovingPole.escape -> MovingPole.quadTerm
+MovingPole.exactThreshold -> MovingPole.escape
+MovingPole.fromEigenvalue -> MovingPole.eigenRelation -> MovingPole.monicRelation
+MovingPole.fromEigenvalue -> MovingPole.eigenRelation
+MovingPole.fromEigenvalue -> MovingPole.initialSegment
+MovingPole.fromEigenvalue -> MovingPole.initialSegment -> MovingPole.compress
+MovingPole.fromEigenvalue -> MovingPole.initialSegment -> MovingPole.compress -> MovingPole.powerRemainder
+MovingPole.fromEigenvalue -> MovingPole.initialSegment -> MovingPole.compress -> MovingPole.powerRemainder -> MovingPole.smallPower
+MovingPole.fromEigenvalue -> MovingPole.initialSegment -> MovingPole.compress -> MovingPole.powerRemainder -> MovingPole.shiftedPower -> MovingPole.denominatorPower
+MovingPole.fromEigenvalue -> MovingPole.initialSegment -> MovingPole.compress -> MovingPole.recoverPolynomial -> MovingPole.recoverPower
+Proof term paths PASS: 45
+Local module replay PASS 15
+leanchecker --fresh DriftAudit
+replaying DriftAudit with --fresh
+Kernel replay PASS
