@@ -1,0 +1,143 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+MotionBlock 66cd2ccb04c432d137282a551f483bef4038d4f34cf10fbced0199e6cf497093
+MotionFirst 8c84f76fa32fa14e7bc3608c771f9fe943d2fc47b6924ac7b2fe55ef1b4c384f
+MotionLinear 112c21999abfe23ee5fb4d1200f94acc505eb57106b718d5b78e03a5829af1a5
+MotionRank 7c1755bb874100aad5b1239b52fe9e8e290294eafe82f786e63d62b8d077b8ff
+MotionCover 9073bf7348744478e8fa5d1b0290d84f32dbbd4a447c8b8ddde67c18ccba5a8d
+MotionBin 58df3a99b0a876200f5fa7b13160d7e68ec85f96257d94645d7ef062d4eb74da
+MotionSign a56748f77073ad46c82e00c05491f3ead4dc7a73a38bcf74f783d901dbeef073
+MotionTable b601bd213392418952c11fc8fe2f6a19c6ef2462cea3d7065aa0415957d628df
+MotionFrame a3928776f4a6ad551ffa911a70bc923c7d728b5165010bbb796b07bce7a7e162
+MotionSkew 3c17b0dc47a3735aab0d9d73535b08206187cc43d9e55d896aaf2985f5fbeca1
+MotionLine 06e38011d0c4ae9d1edd1769fc7f93569a70a967a4d7731924302da005b9ae24
+MotionPencil 180476852cafa4e42dbafea4fd34a549a56fd0005c6f2fccad911f91a7b057d8
+MotionHalf 0652997ec61e7c1a0b927a0b1cb944efd1dff0419d73511bd2875d11f3149fa6
+MotionActive b8848fde34edf9925eb2631ecb995872e9260558452bddc25ba4d40d39bb35ac
+MotionExtra f7af03784b0681257af22ff53bc601cf3a2236ac1ec541fe3b1ad77e945ad2f9
+MotionLast 8ebbc9aa62aeb72293a7156dfe7320c90ab6a26c90f2ecc2cf847f77780917eb
+MotionAudit d5da7ca7f26698bd9a840aac410b608d5c0bb1eb03a18c18312a65a7ee9da069
+'PeriodMotion.skewSwitch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.closeSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.quotientBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.first_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.allDirections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.inputSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.chooseInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.embedInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.compressed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.addPairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.pairingCom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.shadeAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.shadeFlip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.shadeSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.doublePoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.shiftCancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.pointSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.signed_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.signedProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.signedSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.signedAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.signedTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.tableSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.tableOff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.squareTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.transposeTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.anticomm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.square0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.square1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.rotate0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.rotate1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.rotateTwice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.skewRot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.rightZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.rightOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.otherRot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.skewForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.generatorPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.eachDirection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.anticommutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.actionSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.diffSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.inversePencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.twoColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.allTables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.halfByHomotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.halfPencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.twoDirections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.halfRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.chosenSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.twoExtra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.probes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.twoReadings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.factorRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodMotion.withCentralForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 61 declarations
+Clean build PASS (local files)
+Inspector 1068c3a5c98737bacba54787b47cf68f2ebecd9a3afa37016784975efabe7c35
+PeriodMotion.withCentralForm -> PeriodMotion.halfRank
+PeriodMotion.withCentralForm -> PeriodMotion.halfRank -> PeriodMotion.anticomm -> PeriodMotion.tableOff
+PeriodMotion.withCentralForm -> PeriodMotion.halfRank -> PeriodMotion.square1 -> PeriodMotion.squareTable -> PeriodMotion.tableSquare
+PeriodMotion.withCentralForm -> PeriodMotion.halfRank -> PeriodMotion.anticomm -> PeriodMotion.signedAnti -> PeriodMotion.signedProduct
+PeriodMotion.withCentralForm -> PeriodMotion.halfRank -> PeriodMotion.anticomm -> PeriodMotion.signedAnti
+PeriodMotion.withCentralForm -> PeriodMotion.halfRank -> PeriodMotion.square1 -> PeriodMotion.squareTable -> PeriodMotion.signedSquare
+PeriodMotion.withCentralForm -> PeriodMotion.factorRank
+PeriodMotion.withCentralForm -> PeriodMotion.twoReadings
+PeriodMotion.withCentralForm -> PeriodMotion.twoReadings -> PeriodMotion.probes
+PeriodMotion.withCentralForm -> PeriodMotion.twoReadings -> PeriodMotion.compressed
+PeriodMotion.withCentralForm -> PeriodMotion.twoReadings -> PeriodMotion.compressed -> PeriodMotion.coverage
+PeriodMotion.withCentralForm -> PeriodMotion.twoReadings -> PeriodMotion.compressed -> PeriodMotion.coverage -> PeriodMotion.attain
+PeriodMotion.withCentralForm -> PeriodMotion.twoReadings -> PeriodMotion.compressed -> PeriodMotion.coverage -> PeriodMotion.attain -> PeriodMotion.embedInputs -> PeriodMotion.chooseInputs
+PeriodMotion.withCentralForm -> PeriodMotion.twoReadings -> PeriodMotion.compressed -> PeriodMotion.coverage -> PeriodMotion.attain -> PeriodMotion.inputSize
+PeriodMotion.withCentralForm -> PeriodMotion.twoReadings -> PeriodMotion.compressed -> PeriodMotion.coverage -> PeriodMotion.simultaneous
+PeriodMotion.withCentralForm -> PeriodMotion.twoReadings -> PeriodMotion.compressed -> PeriodMotion.coverage -> PeriodMotion.exact_iff
+PeriodMotion.withCentralForm -> PeriodMotion.twoReadings -> PeriodMotion.compressed -> PeriodMotion.coverage -> PeriodMotion.exact_iff -> PeriodMotion.period -> PeriodMotion.closeSquare
+PeriodMotion.withCentralForm -> PeriodMotion.twoReadings -> PeriodMotion.compressed -> PeriodMotion.coverage -> PeriodMotion.exact_iff -> PeriodMotion.quotientBlock
+PeriodMotion.withCentralForm -> PeriodMotion.halfRank -> PeriodMotion.halfPencil -> PeriodMotion.halfByHomotopy
+PeriodMotion.allDirections -> PeriodMotion.simultaneous
+PeriodMotion.allDirections -> PeriodMotion.first_iff
+PeriodMotion.allDirections -> PeriodMotion.exact_iff
+PeriodMotion.allDirections -> PeriodMotion.exact_iff -> PeriodMotion.period
+PeriodMotion.allDirections -> PeriodMotion.exact_iff -> PeriodMotion.quotientBlock
+PeriodMotion.allDirections -> PeriodMotion.exact_iff -> PeriodMotion.period -> PeriodMotion.closeSquare
+PeriodMotion.allDirections -> PeriodMotion.exact_iff -> PeriodMotion.period -> PeriodMotion.skewSwitch
+PeriodMotion.allTables -> PeriodMotion.skewForm
+PeriodMotion.allTables -> PeriodMotion.inversePencil
+PeriodMotion.allTables -> PeriodMotion.rotateTwice -> PeriodMotion.square1 -> PeriodMotion.squareTable
+PeriodMotion.allTables -> PeriodMotion.skewRot -> PeriodMotion.transposeTable
+PeriodMotion.allTables -> PeriodMotion.inversePencil -> PeriodMotion.diffSquare -> PeriodMotion.actionSquare -> PeriodMotion.anticommutator
+PeriodMotion.allTables -> PeriodMotion.inversePencil -> PeriodMotion.diffSquare -> PeriodMotion.actionSquare -> PeriodMotion.anticommutator -> PeriodMotion.eachDirection
+PeriodMotion.allTables -> PeriodMotion.rotateTwice
+PeriodMotion.allTables -> PeriodMotion.skewRot
+PeriodMotion.allTables -> PeriodMotion.skewRot -> PeriodMotion.anticomm -> PeriodMotion.signedAnti -> PeriodMotion.signedProduct
+PeriodMotion.allTables -> PeriodMotion.skewRot -> PeriodMotion.anticomm -> PeriodMotion.signedAnti
+PeriodMotion.allTables -> PeriodMotion.rotateTwice -> PeriodMotion.square1 -> PeriodMotion.squareTable -> PeriodMotion.signedSquare
+PeriodMotion.allTables -> PeriodMotion.skewRot -> PeriodMotion.transposeTable -> PeriodMotion.signedTranspose
+PeriodMotion.allTables -> PeriodMotion.skewRot -> PeriodMotion.transposeTable -> PeriodMotion.tableSquare
+PeriodMotion.allTables -> PeriodMotion.skewRot -> PeriodMotion.anticomm -> PeriodMotion.tableOff
+PeriodMotion.allTables -> PeriodMotion.skewRot -> PeriodMotion.transposeTable -> PeriodMotion.signedTranspose -> PeriodMotion.shiftCancel -> PeriodMotion.doublePoint
+PeriodMotion.allTables -> PeriodMotion.pointSize
+PeriodMotion.chosenSide -> PeriodMotion.rotate0
+PeriodMotion.chosenSide -> PeriodMotion.rotate1
+PeriodMotion.chosenSide -> PeriodMotion.twoDirections
+PeriodMotion.chosenSide -> PeriodMotion.twoDirections -> PeriodMotion.rightZero
+PeriodMotion.chosenSide -> PeriodMotion.twoDirections -> PeriodMotion.rightOne
+PeriodMotion.twoExtra -> PeriodMotion.halfRank -> PeriodMotion.halfPencil -> PeriodMotion.halfByHomotopy
+PeriodMotion.twoExtra -> PeriodMotion.halfRank -> PeriodMotion.halfPencil
+PeriodMotion.twoExtra -> PeriodMotion.halfRank -> PeriodMotion.square1 -> PeriodMotion.squareTable -> PeriodMotion.tableSquare
+PeriodMotion.twoExtra -> PeriodMotion.halfRank -> PeriodMotion.anticomm -> PeriodMotion.tableOff
+PeriodMotion.twoExtra -> PeriodMotion.halfRank -> PeriodMotion.anticomm -> PeriodMotion.signedAnti -> PeriodMotion.signedProduct
+PeriodMotion.twoColumns -> PeriodMotion.rightZero
+PeriodMotion.twoColumns -> PeriodMotion.rightOne
+Proof term paths PASS: 54
+Local module replay PASS 17
+leanchecker --fresh MotionAudit
+replaying MotionAudit with --fresh
+Kernel replay PASS

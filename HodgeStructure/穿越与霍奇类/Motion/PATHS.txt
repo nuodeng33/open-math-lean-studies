@@ -1,0 +1,83 @@
+import MotionLast
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["PeriodMotion."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``PeriodMotion.withCentralForm ``PeriodMotion.halfRank
+  proofChain env ``PeriodMotion.withCentralForm ``PeriodMotion.tableOff
+  proofChain env ``PeriodMotion.withCentralForm ``PeriodMotion.tableSquare
+  proofChain env ``PeriodMotion.withCentralForm ``PeriodMotion.signedProduct
+  proofChain env ``PeriodMotion.withCentralForm ``PeriodMotion.signedAnti
+  proofChain env ``PeriodMotion.withCentralForm ``PeriodMotion.signedSquare
+  proofChain env ``PeriodMotion.withCentralForm ``PeriodMotion.factorRank
+  proofChain env ``PeriodMotion.withCentralForm ``PeriodMotion.twoReadings
+  proofChain env ``PeriodMotion.withCentralForm ``PeriodMotion.probes
+  proofChain env ``PeriodMotion.withCentralForm ``PeriodMotion.compressed
+  proofChain env ``PeriodMotion.withCentralForm ``PeriodMotion.coverage
+  proofChain env ``PeriodMotion.withCentralForm ``PeriodMotion.attain
+  proofChain env ``PeriodMotion.withCentralForm ``PeriodMotion.chooseInputs
+  proofChain env ``PeriodMotion.withCentralForm ``PeriodMotion.inputSize
+  proofChain env ``PeriodMotion.withCentralForm ``PeriodMotion.simultaneous
+  proofChain env ``PeriodMotion.withCentralForm ``PeriodMotion.exact_iff
+  proofChain env ``PeriodMotion.withCentralForm ``PeriodMotion.closeSquare
+  proofChain env ``PeriodMotion.withCentralForm ``PeriodMotion.quotientBlock
+  proofChain env ``PeriodMotion.withCentralForm ``PeriodMotion.halfByHomotopy
+  proofChain env ``PeriodMotion.allDirections ``PeriodMotion.simultaneous
+  proofChain env ``PeriodMotion.allDirections ``PeriodMotion.first_iff
+  proofChain env ``PeriodMotion.allDirections ``PeriodMotion.exact_iff
+  proofChain env ``PeriodMotion.allDirections ``PeriodMotion.period
+  proofChain env ``PeriodMotion.allDirections ``PeriodMotion.quotientBlock
+  proofChain env ``PeriodMotion.allDirections ``PeriodMotion.closeSquare
+  proofChain env ``PeriodMotion.allDirections ``PeriodMotion.skewSwitch
+  proofChain env ``PeriodMotion.allTables ``PeriodMotion.skewForm
+  proofChain env ``PeriodMotion.allTables ``PeriodMotion.inversePencil
+  proofChain env ``PeriodMotion.allTables ``PeriodMotion.squareTable
+  proofChain env ``PeriodMotion.allTables ``PeriodMotion.transposeTable
+  proofChain env ``PeriodMotion.allTables ``PeriodMotion.anticommutator
+  proofChain env ``PeriodMotion.allTables ``PeriodMotion.eachDirection
+  proofChain env ``PeriodMotion.allTables ``PeriodMotion.rotateTwice
+  proofChain env ``PeriodMotion.allTables ``PeriodMotion.skewRot
+  proofChain env ``PeriodMotion.allTables ``PeriodMotion.signedProduct
+  proofChain env ``PeriodMotion.allTables ``PeriodMotion.signedAnti
+  proofChain env ``PeriodMotion.allTables ``PeriodMotion.signedSquare
+  proofChain env ``PeriodMotion.allTables ``PeriodMotion.signedTranspose
+  proofChain env ``PeriodMotion.allTables ``PeriodMotion.tableSquare
+  proofChain env ``PeriodMotion.allTables ``PeriodMotion.tableOff
+  proofChain env ``PeriodMotion.allTables ``PeriodMotion.doublePoint
+  proofChain env ``PeriodMotion.allTables ``PeriodMotion.pointSize
+  proofChain env ``PeriodMotion.chosenSide ``PeriodMotion.rotate0
+  proofChain env ``PeriodMotion.chosenSide ``PeriodMotion.rotate1
+  proofChain env ``PeriodMotion.chosenSide ``PeriodMotion.twoDirections
+  proofChain env ``PeriodMotion.chosenSide ``PeriodMotion.rightZero
+  proofChain env ``PeriodMotion.chosenSide ``PeriodMotion.rightOne
+  proofChain env ``PeriodMotion.twoExtra ``PeriodMotion.halfByHomotopy
+  proofChain env ``PeriodMotion.twoExtra ``PeriodMotion.halfPencil
+  proofChain env ``PeriodMotion.twoExtra ``PeriodMotion.tableSquare
+  proofChain env ``PeriodMotion.twoExtra ``PeriodMotion.tableOff
+  proofChain env ``PeriodMotion.twoExtra ``PeriodMotion.signedProduct
+  proofChain env ``PeriodMotion.twoColumns ``PeriodMotion.rightZero
+  proofChain env ``PeriodMotion.twoColumns ``PeriodMotion.rightOne
