@@ -1,0 +1,67 @@
+import AxisNumbers
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Axis."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Axis.sixVsMillion ``Axis.single21
+  proofChain env ``Axis.sixVsMillion ``Axis.union21
+  proofChain env ``Axis.sixVsMillion ``Axis.oneComponent
+  proofChain env ``Axis.sixVsMillion ``Axis.sharpCost
+  proofChain env ``Axis.sixVsMillion ``Axis.starCovers
+  proofChain env ``Axis.sixVsMillion ``Axis.uniformSize
+  proofChain env ``Axis.sixVsMillion ``Axis.reads
+  proofChain env ``Axis.sixVsMillion ``Axis.scoreZero
+  proofChain env ``Axis.sixVsMillion ``Axis.rowZero
+  proofChain env ``Axis.sixVsMillion ``Axis.rowNonneg
+  proofChain env ``Axis.sixVsMillion ``Axis.nonneg
+  proofChain env ``Axis.sixVsMillion ``Axis.tight
+  proofChain env ``Axis.sixVsMillion ``Axis.equality
+  proofChain env ``Axis.sixVsMillion ``Axis.double
+  proofChain env ``Axis.sixVsMillion ``Axis.toTest
+  proofChain env ``Axis.sixVsMillion ``Axis.fromTest
+  proofChain env ``Axis.sixVsMillion ``Axis.probes
+  proofChain env ``Axis.sixVsMillion ``Axis.binaryBound
+  proofChain env ``Axis.sixVsMillion ``Axis.labelWorks
+  proofChain env ``Axis.sixVsMillion ``Axis.cols
+  proofChain env ``Axis.sixVsMillion ``Axis.cancell
+  proofChain env ``Axis.sixVsMillion ``Axis.realizeEdge
+  proofChain env ``Axis.sixVsMillion ``Axis.allCover
+  proofChain env ``Axis.sixVsMillion ``Axis.sameSigns
+  proofChain env ``Axis.sixVsMillion ``Axis.diffFlip
+  proofChain env ``Axis.sixVsMillion ``Axis.rewritten
+  proofChain env ``Axis.sixVsMillion ``Axis.round
+  proofChain env ``Axis.sixVsMillion ``Axis.signFlip
+  proofChain env ``Axis.sixVsMillion ``Axis.moved
+  proofChain env ``Axis.sixVsMillion ``Axis.ray
+  proofChain env ``Axis.sixVsMillion ``Axis.flip_active
+  proofChain env ``Axis.testAll ``Axis.rowRay
+  proofChain env ``Axis.testAll ``Axis.ray
+  proofChain env ``Axis.testAll ``Axis.rowRound
+  proofChain env ``Axis.testAll ``Axis.scoreZero
+  proofChain env ``Axis.testAll ``Axis.round
+  proofChain env ``Axis.testAll ``Axis.nonneg
+  proofChain env ``Axis.sixVsMillion ``Axis.flip_flip

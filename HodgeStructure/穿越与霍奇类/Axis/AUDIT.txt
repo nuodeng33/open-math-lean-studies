@@ -1,0 +1,95 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+AxisBall b46df5070d192056103883200ea642faa292dfbdf8e9655c02537723eb852223
+AxisSign d1150995e3abf822f9918c1cf0e9155c007b1f9ebd365f00b131794ac1fbe790
+AxisScores 71eef62dfeeab50d910636db1f41b06dfe592d8dd35a50a762180885208cd0ef
+AxisProbes f5fe6ce7060fe2de3a43414bde942a92f17530928c789539455d2d3e3f82fa8d
+AxisCode 87a5ec6c7a4bf57d3101a68e1d60fd7a3a85b8e07b7988f908efd3f4cd6818fd
+AxisFull 3d60e4a06446fa77675fc944f363cea0cc3a5116e4e09c0b4580107c47a0f86a
+AxisNumbers 1d23ec9cfdc57ba76f46630fd311b6ccc52c2222429efb27ff43651b2691d555
+AxisAudit fd769d778ecaabade27ba2b1e014a13d420169746aa72d39c92f2eee25cd7c9e
+'Axis.flip_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.flip_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.test' does not depend on any axioms
+'Axis.signFlip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.rowNonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.rowZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.rowRound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.rowRay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.scoreZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.testAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.fromTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.toTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.probes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.cancell' does not depend on any axioms
+'Axis.realizeEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.binaryBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.labelWorks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.oneComponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.relative_anchor' does not depend on any axioms
+'Axis.starCovers' depends on axioms: [propext, Quot.sound]
+'Axis.diffFlip' does not depend on any axioms
+'Axis.rewritten' does not depend on any axioms
+'Axis.sameSigns' depends on axioms: [propext]
+'Axis.allCover' depends on axioms: [propext]
+'Axis.sharpCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.uniformSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.single21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.union21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.sixVsMillion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 38 declarations
+Clean build PASS (local files)
+Inspector 18c2d50f08dff922913daefd0f1cc275bbba3a8044718a5bebaed4db1a6b566d
+Axis.sixVsMillion -> Axis.single21
+Axis.sixVsMillion -> Axis.union21
+Axis.sixVsMillion -> Axis.single21 -> Axis.oneComponent
+Axis.sixVsMillion -> Axis.union21 -> Axis.sharpCost
+Axis.sixVsMillion -> Axis.union21 -> Axis.sharpCost -> Axis.starCovers
+Axis.sixVsMillion -> Axis.uniformSize
+Axis.sixVsMillion -> Axis.reads
+Axis.sixVsMillion -> Axis.reads -> Axis.scoreZero
+Axis.sixVsMillion -> Axis.reads -> Axis.scoreZero -> Axis.rowZero
+Axis.sixVsMillion -> Axis.reads -> Axis.scoreZero -> Axis.rowNonneg
+Axis.sixVsMillion -> Axis.reads -> Axis.scoreZero -> Axis.rowNonneg -> Axis.nonneg
+Axis.sixVsMillion -> Axis.reads -> Axis.scoreZero -> Axis.rowZero -> Axis.rowZero._simp_1_4 -> Axis.tight
+Axis.sixVsMillion -> Axis.reads -> Axis.scoreZero -> Axis.rowZero -> Axis.rowZero._simp_1_4 -> Axis.tight -> Axis.equality
+Axis.sixVsMillion -> Axis.reads -> Axis.scoreZero -> Axis.rowNonneg -> Axis.nonneg -> Axis.double
+Axis.sixVsMillion -> Axis.uniformSize -> Axis.toTest
+Axis.sixVsMillion -> Axis.single21 -> Axis.oneComponent -> Axis.probes -> Axis.fromTest
+Axis.sixVsMillion -> Axis.single21 -> Axis.oneComponent -> Axis.probes
+Axis.sixVsMillion -> Axis.single21 -> Axis.oneComponent -> Axis.binaryBound
+Axis.sixVsMillion -> Axis.single21 -> Axis.oneComponent -> Axis.labelWorks
+Axis.sixVsMillion -> Axis.single21 -> Axis.oneComponent -> Axis.binaryBound -> Axis.cols
+Axis.sixVsMillion -> Axis.single21 -> Axis.oneComponent -> Axis.binaryBound -> Axis.cols -> Axis.cancell
+Axis.sixVsMillion -> Axis.single21 -> Axis.oneComponent -> Axis.binaryBound -> Axis.cols -> Axis.realizeEdge
+Axis.sixVsMillion -> Axis.uniformSize -> Axis.allCover
+Axis.sixVsMillion -> Axis.uniformSize -> Axis.allCover -> Axis.sameSigns
+Axis.sixVsMillion -> Axis.uniformSize -> Axis.allCover -> Axis.sameSigns -> Axis.diffFlip
+Axis.sixVsMillion -> Axis.uniformSize -> Axis.allCover -> Axis.sameSigns -> Axis.rewritten
+Axis.sixVsMillion -> Axis.uniformSize -> Axis.toTest -> Axis.rowRound -> Axis.round
+Axis.sixVsMillion -> Axis.uniformSize -> Axis.toTest -> Axis.rowRound -> Axis.round -> Axis.signFlip
+Axis.sixVsMillion -> Axis.uniformSize -> Axis.toTest -> Axis.ray -> Axis.moved
+Axis.sixVsMillion -> Axis.uniformSize -> Axis.toTest -> Axis.ray
+Axis.sixVsMillion -> Axis.uniformSize -> Axis.toTest -> Axis.ray -> Axis.flip_active
+Axis.testAll -> Axis.rowRay
+Axis.testAll -> Axis.rowRay -> Axis.ray
+Axis.testAll -> Axis.rowRound
+Axis.testAll -> Axis.scoreZero
+Axis.testAll -> Axis.rowRound -> Axis.round
+Axis.testAll -> Axis.scoreZero -> Axis.rowNonneg -> Axis.nonneg
+Axis.sixVsMillion -> Axis.uniformSize -> Axis.toTest -> Axis.ray -> Axis.flip_flip
+Proof term paths PASS: 38
+Local module replay PASS 8
+leanchecker --fresh AxisAudit
+replaying AxisAudit with --fresh
+Kernel replay PASS
