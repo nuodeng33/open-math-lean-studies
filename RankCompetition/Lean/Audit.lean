@@ -614,6 +614,8 @@ open Lean
 #print axioms RankCompetition.TR05.Jet.add_mode
 #print axioms RankCompetition.TR05.Jet.of_frame
 #print axioms RankCompetition.TR05.Jet.of_rows
+#print axioms RankCompetition.TR05.Jet.append_step
+#print axioms RankCompetition.TR05.Jet.supports_zero
 
 private def expected0 : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -3760,6 +3762,10 @@ private def expected : List (Name × List Name) :=
     ``RankCompetition.TR05.Confluence.split_near,
     ``RankCompetition.TR05.Confluence.projection_stationary]),
   (``RankCompetition.TR05.Jet.slide_advance, [
+    ``RankCompetition.TR05.Jet.append_step,
+    ``RankCompetition.TR05.Jet.full_there,
+    ``RankCompetition.TR05.Jet.full_init,
+    ``RankCompetition.TR05.Jet.supports_zero,
     ``RankCompetition.TR05.Jet.flat_line,
     ``RankCompetition.TR05.Jet.slide_poly,
     ``RankCompetition.TR05.Jet.slide_flat,
@@ -3809,7 +3815,12 @@ private def expected : List (Name × List Name) :=
     ``RankCompetition.TR05.Jet.of_frame,
     ``RankCompetition.TR05.Jet.add_mode,
     ``RankCompetition.TR05.Pair.infinite_of_test,
-    ``RankCompetition.TR05.Pair.angular])]
+    ``RankCompetition.TR05.Pair.angular]),
+  (``RankCompetition.TR05.Jet.append_step, [
+    ``RankCompetition.TR05.Group.Apart.add]),
+  (``RankCompetition.TR05.Jet.supports_zero, [
+    ``RankCompetition.TR05.Group.adjoin_congr,
+    ``RankCompetition.TR05.Jet.slide_mem])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

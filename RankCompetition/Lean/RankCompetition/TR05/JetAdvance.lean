@@ -37,43 +37,68 @@ theorem slide_flat {x : ℝ}
   have hh := he.scomp_of_eq 0 (straight x 1) (by simp)
   simpa only [Function.comp_def,smul_eq_mul,mul_one,one_smul] using hh
 
+omit [Fintype Q] in
+theorem append_step {v : ℕ → Q → ℝ} (h : Apart T (range k) v)
+    (he : v k ∉ (adjoin T (range k) v).range) :
+    Apart T (range (k+1)) v := by
+  have hh := h.add (by simp : k ∉ range k) he
+  have eq : @insert ℕ (Finset ℕ) (@instInsert ℕ (fun a b => Classical.propDecidable (a = b))) k (range k) =
+      range (k+1) := by
+    rw [range_add_one,show (fun a b : ℕ => Classical.propDecidable (a = b)) =
+      (instDecidableEqNat : DecidableEq ℕ) from Subsingleton.elim _ _]
+  rw [eq] at hh
+  exact hh
+
 variable [FiniteDimensional ℝ D]
+
+omit [Fintype Q] in
+theorem full_init {B : ℝ → D →ₗ[ℝ] (Q → ℝ)} (h : Function.Injective (B 0)) :
+    Growth.Maximal B 0 := by
+  intro t
+  rw [LinearMap.finrank_range_of_inj h]
+  exact LinearMap.finrank_range_le _
+
+omit [Fintype Q] in
+theorem full_there {B : ℝ → D →ₗ[ℝ] (Q → ℝ)} (h : Function.Injective (B 0))
+    {t : ℝ} (hm : Growth.Maximal B t) : Function.Injective (B t) := by
+  have hd := hm 0
+  rw [LinearMap.finrank_range_of_inj h] at hd
+  apply LinearMap.ker_eq_bot.mp
+  apply Submodule.finrank_eq_zero.mp
+  have he := (B t).finrank_range_add_finrank_ker
+  omega
+
+omit [Fintype Q] [FiniteDimensional ℝ D] in
+theorem supports_zero
+    (h : ∀ t, Growth.Maximal (slide F T k) t → rolling F t k ∈ (slide F T k t).range)
+    (hm : Growth.Maximal (slide F T k) 0) :
+    rolling F 1 0 ∈ (slide F T k 1).range := by
+  by_cases e : 0 < k
+  · exact slide_mem _ _ _ _ e
+  have he : slide F T k 1 = slide F T k 0 :=
+    adjoin_congr T (fun i hi => False.elim (by have := mem_range.mp hi; omega))
+  have h₁ : Growth.Maximal (slide F T k) 1 :=
+    fun t => (hm t).trans_eq (congrArg (fun l : _ →ₗ[ℝ] (Q → ℝ) => finrank ℝ l.range) he.symm)
+  have ht := h 1 h₁
+  exact (congrArg (rolling F 1) (show k = 0 by omega)) ▸ ht
 
 theorem slide_advance (hi : Apart T (range k) (term F))
     (ho : rolling F 1 0 ∉ (adjoin T (range k) (term F)).range) :
     ∃ t : ℝ, Apart T (range (k+1)) (rolling F t) := by
   have h0 : Function.Injective (slide F T k 0) := by
-    unfold slide; rw [rolling_zero]; exact hi
-  have hmax : Growth.Maximal (slide F T k) 0 := by
-    intro t
-    rw [LinearMap.finrank_range_of_inj h0]
-    exact LinearMap.finrank_range_le _
+    unfold slide
+    rw [rolling_zero]
+    exact hi
   by_contra! ht
   have held (t : ℝ) (hm : Growth.Maximal (slide F T k) t) :
       rolling F t k ∈ (slide F T k t).range := by
-    have ha : Apart T (range k) (rolling F t) := by
-      have hd := hm 0
-      rw [LinearMap.finrank_range_of_inj h0] at hd
-      apply LinearMap.ker_eq_bot.mp
-      exact Submodule.finrank_eq_zero.mp (by
-        have he := (slide F T k t).finrank_range_add_finrank_ker; change
-          finrank ℝ (slide F T k t).ker = 0; omega)
     by_contra he
-    apply ht t
-    have hh := ha.add (by simp : k ∉ range k) he
-    have eq : @insert ℕ (Finset ℕ) (@instInsert ℕ (fun a b => Classical.propDecidable (a = b))) k (range k) =
-        range (k+1) := by
-      rw [range_add_one,show (fun a b : ℕ => Classical.propDecidable (a = b)) =
-        (instDecidableEqNat : DecidableEq ℕ) from Subsingleton.elim _ _]
-    rw [eq] at hh; exact hh
-  have hh := flat_line (slide_poly F T k) hmax (fun t h => slide_flat (held t h)) 1
-  apply ho
-  rw [← rolling_zero F]
-  refine hh ?_
-  cases k with
-  | zero =>
-    have he : slide F T 0 1 = slide F T 0 0 := adjoin_congr T (by simp)
-    exact held 1 (fun t => he.symm ▸ hmax t)
-  | succ k => exact slide_mem _ _ _ _ (by omega)
+    exact ht t (append_step (full_there h0 hm) he)
+  have hm := full_init h0
+  have hh := flat_line (slide_poly F T k) hm (fun t h => slide_flat (held t h)) 1
+  have hw := hh (supports_zero held hm)
+  unfold slide at hw
+  rw [rolling_zero] at hw
+  exact ho hw
 
 end RankCompetition.TR05.Jet
