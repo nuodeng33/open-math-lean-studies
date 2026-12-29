@@ -1,0 +1,108 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+MirrorAverage f91ae7b16c63d8df2187c256ed9099e2d2f2f53b28de5cbe8a807cda305cf2c6
+MirrorSigns e67add40b6c49cbbf60600b70f9390790f911e0b865058e19cb4328d816e93db
+MirrorEigen 40dee83d65a09591caa6c0ea01c5ab2fd565290bcb5d928ccd2237fa30d0ab21
+MirrorTable b7ec626e0ec9a73caf047f9ec4bf3fd1afe5f9e97c3f7637ab301baaea3f0870
+MirrorVolume 8524baf7f74cfb482b0d9ac860f6bc34450992771c77a262d482ec0e7ad85d76
+MirrorProjector 4562d95a57633db6a802dc244c8b080f54ff14380d990d6cebdf2f19fd282611
+MirrorReflection 5fb8d1a826f1a71d2bd74885c5fab552a2386cedd78e8275ae263e3023b660af
+MirrorCompare 41b2b864471312c79380d8f003254c8b818b5c3ab6c81559f70180bdb0b3c1ee
+MirrorMain f9ba5905ae984022715da8482d28049e380c9844a830dd8c11cea43c949974a6
+MirrorAudit ae5d66cebbecadb6a6972dc9209e061e70826f7e6b370b28e06f548d0b0749bd
+'ProjectSign.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.avg_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.endomorphismInterface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.signed_ext' depends on axioms: [propext, Quot.sound]
+'ProjectSign.signedSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.range_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.apply_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.pol_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.sgn_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.sgn_polarity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.tableCondition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.valuePerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.valueId' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.valueBad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.volIdent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.zeroOnRepeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.scalarOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.fixesVolume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.volumeNotZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.projectsToLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.spanFromOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.spanFromProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.reflSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.sameWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.commutesProjector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.signOnVolume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.invisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.unchanged_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.invariantSubspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.projectsToZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.commonOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.groupProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.solveOneCoordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.eachSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.twentyOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectSign.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 43 declarations
+Clean build PASS (local files)
+Inspector fddac8d73f690a1f0df57430d75348181f69ab845500976946da6f8bcece83b8
+ProjectSign.twentyOne -> ProjectSign.eachSize
+ProjectSign.twentyOne -> ProjectSign.eachSize -> ProjectSign.groupProjection
+ProjectSign.twentyOne -> ProjectSign.eachSize -> ProjectSign.input
+ProjectSign.twentyOne -> ProjectSign.eachSize -> ProjectSign.input -> ProjectSign.avg_idempotent
+ProjectSign.twentyOne -> ProjectSign.eachSize -> ProjectSign.input -> ProjectSign.avg_idempotent -> ProjectSign.shift
+ProjectSign.twentyOne -> ProjectSign.eachSize -> ProjectSign.signedSquare
+ProjectSign.twentyOne -> ProjectSign.eachSize -> ProjectSign.groupProjection -> ProjectSign.apply_algebra
+ProjectSign.twentyOne -> ProjectSign.eachSize -> ProjectSign.volumeNotZero
+ProjectSign.twentyOne -> ProjectSign.eachSize -> ProjectSign.fixesVolume
+ProjectSign.twentyOne -> ProjectSign.eachSize -> ProjectSign.fixesVolume -> ProjectSign.volIdent
+ProjectSign.twentyOne -> ProjectSign.eachSize -> ProjectSign.projectsToLine
+ProjectSign.twentyOne -> ProjectSign.eachSize -> ProjectSign.projectsToLine -> ProjectSign.scalarOnly
+ProjectSign.twentyOne -> ProjectSign.eachSize -> ProjectSign.projectsToLine -> ProjectSign.scalarOnly -> ProjectSign.valuePerm
+ProjectSign.twentyOne -> ProjectSign.eachSize -> ProjectSign.projectsToLine -> ProjectSign.scalarOnly -> ProjectSign.valueBad
+ProjectSign.twentyOne -> ProjectSign.eachSize -> ProjectSign.projectsToLine -> ProjectSign.scalarOnly -> ProjectSign.zeroOnRepeat
+ProjectSign.twentyOne -> ProjectSign.eachSize -> ProjectSign.projectsToLine -> ProjectSign.tableCondition
+ProjectSign.twentyOne -> ProjectSign.eachSize -> ProjectSign.projectsToZero
+ProjectSign.twentyOne -> ProjectSign.eachSize -> ProjectSign.projectsToZero -> ProjectSign.invisibility
+ProjectSign.twentyOne -> ProjectSign.eachSize -> ProjectSign.projectsToZero -> ProjectSign.invisibility -> ProjectSign.commutesProjector
+ProjectSign.twentyOne -> ProjectSign.eachSize -> ProjectSign.projectsToZero -> ProjectSign.invisibility -> ProjectSign.signOnVolume
+ProjectSign.twentyOne -> ProjectSign.eachSize -> ProjectSign.invariantSubspace
+ProjectSign.split -> ProjectSign.commutes
+ProjectSign.split -> ProjectSign.involution
+ProjectSign.split -> ProjectSign.signOnVolume
+ProjectSign.split -> ProjectSign.projectsToZero
+ProjectSign.split -> ProjectSign.misses
+ProjectSign.split -> ProjectSign.involution -> ProjectSign.reflSq
+ProjectSign.split -> ProjectSign.commutes -> ProjectSign.sameWeight
+ProjectSign.solveOneCoordinate -> ProjectSign.spanFromProjection
+ProjectSign.solveOneCoordinate -> ProjectSign.spanFromProjection -> ProjectSign.spanFromOne
+ProjectSign.solveOneCoordinate -> ProjectSign.spanFromProjection -> ProjectSign.spanFromOne -> ProjectSign.projectsToLine
+ProjectSign.solveOneCoordinate -> ProjectSign.spanFromProjection -> ProjectSign.spanFromOne -> ProjectSign.volumeNotZero
+ProjectSign.solveOneCoordinate -> ProjectSign.spanFromProjection -> ProjectSign.valueId
+ProjectSign.solveOneCoordinate -> ProjectSign.spanFromProjection -> ProjectSign.spanFromOne -> ProjectSign.projectsToLine -> ProjectSign.range_iff
+ProjectSign.commonOperator -> ProjectSign.avg_idempotent
+ProjectSign.commonOperator -> ProjectSign.projectsToZero
+ProjectSign.commonOperator -> ProjectSign.projectsToZero -> ProjectSign.invisibility -> ProjectSign.commutesProjector
+ProjectSign.commonOperator -> ProjectSign.projectsToLine -> ProjectSign.scalarOnly
+ProjectSign.endomorphismInterface -> ProjectSign.input
+ProjectSign.endomorphismInterface -> ProjectSign.input -> ProjectSign.avg_idempotent
+ProjectSign.coefficient -> ProjectSign.tableCondition
+ProjectSign.coefficient -> ProjectSign.eigen
+ProjectSign.coefficient -> ProjectSign.eigen -> ProjectSign.shift
+ProjectSign.coefficient -> ProjectSign.scalarOnly
+Proof term paths PASS: 44
+Local module replay PASS 10
+leanchecker --fresh MirrorAudit
+replaying MirrorAudit with --fresh
+Kernel replay PASS

@@ -1,0 +1,73 @@
+import MirrorMain
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["ProjectSign."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``ProjectSign.twentyOne ``ProjectSign.eachSize
+  proofChain env ``ProjectSign.twentyOne ``ProjectSign.groupProjection
+  proofChain env ``ProjectSign.twentyOne ``ProjectSign.input
+  proofChain env ``ProjectSign.twentyOne ``ProjectSign.avg_idempotent
+  proofChain env ``ProjectSign.twentyOne ``ProjectSign.shift
+  proofChain env ``ProjectSign.twentyOne ``ProjectSign.signedSquare
+  proofChain env ``ProjectSign.twentyOne ``ProjectSign.apply_algebra
+  proofChain env ``ProjectSign.twentyOne ``ProjectSign.volumeNotZero
+  proofChain env ``ProjectSign.twentyOne ``ProjectSign.fixesVolume
+  proofChain env ``ProjectSign.twentyOne ``ProjectSign.volIdent
+  proofChain env ``ProjectSign.twentyOne ``ProjectSign.projectsToLine
+  proofChain env ``ProjectSign.twentyOne ``ProjectSign.scalarOnly
+  proofChain env ``ProjectSign.twentyOne ``ProjectSign.valuePerm
+  proofChain env ``ProjectSign.twentyOne ``ProjectSign.valueBad
+  proofChain env ``ProjectSign.twentyOne ``ProjectSign.zeroOnRepeat
+  proofChain env ``ProjectSign.twentyOne ``ProjectSign.tableCondition
+  proofChain env ``ProjectSign.twentyOne ``ProjectSign.projectsToZero
+  proofChain env ``ProjectSign.twentyOne ``ProjectSign.invisibility
+  proofChain env ``ProjectSign.twentyOne ``ProjectSign.commutesProjector
+  proofChain env ``ProjectSign.twentyOne ``ProjectSign.signOnVolume
+  proofChain env ``ProjectSign.twentyOne ``ProjectSign.invariantSubspace
+  proofChain env ``ProjectSign.split ``ProjectSign.commutes
+  proofChain env ``ProjectSign.split ``ProjectSign.involution
+  proofChain env ``ProjectSign.split ``ProjectSign.signOnVolume
+  proofChain env ``ProjectSign.split ``ProjectSign.projectsToZero
+  proofChain env ``ProjectSign.split ``ProjectSign.misses
+  proofChain env ``ProjectSign.split ``ProjectSign.reflSq
+  proofChain env ``ProjectSign.split ``ProjectSign.sameWeight
+  proofChain env ``ProjectSign.solveOneCoordinate ``ProjectSign.spanFromProjection
+  proofChain env ``ProjectSign.solveOneCoordinate ``ProjectSign.spanFromOne
+  proofChain env ``ProjectSign.solveOneCoordinate ``ProjectSign.projectsToLine
+  proofChain env ``ProjectSign.solveOneCoordinate ``ProjectSign.volumeNotZero
+  proofChain env ``ProjectSign.solveOneCoordinate ``ProjectSign.valueId
+  proofChain env ``ProjectSign.solveOneCoordinate ``ProjectSign.range_iff
+  proofChain env ``ProjectSign.commonOperator ``ProjectSign.avg_idempotent
+  proofChain env ``ProjectSign.commonOperator ``ProjectSign.projectsToZero
+  proofChain env ``ProjectSign.commonOperator ``ProjectSign.commutesProjector
+  proofChain env ``ProjectSign.commonOperator ``ProjectSign.scalarOnly
+  proofChain env ``ProjectSign.endomorphismInterface ``ProjectSign.input
+  proofChain env ``ProjectSign.endomorphismInterface ``ProjectSign.avg_idempotent
+  proofChain env ``ProjectSign.coefficient ``ProjectSign.tableCondition
+  proofChain env ``ProjectSign.coefficient ``ProjectSign.eigen
+  proofChain env ``ProjectSign.coefficient ``ProjectSign.shift
+  proofChain env ``ProjectSign.coefficient ``ProjectSign.scalarOnly
