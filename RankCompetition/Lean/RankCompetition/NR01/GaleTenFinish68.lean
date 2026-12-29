@@ -1,0 +1,36 @@
+module
+
+public import RankCompetition.NR01.GaleTenLPGrid
+public import RankCompetition.NR01.GaleTenBudget68
+
+/-!
+# Remaining cuts of roster row 68
+-/
+
+@[expose] public section
+set_option autoImplicit false
+set_option maxHeartbeats 100000000
+set_option maxRecDepth 150000
+namespace RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan68
+
+private def exceptions0 : List Trial := [
+  ⟨423, [79,94,118,124,158,182,188,199,205,217,227,230,236,241,248,271,331,345,346,369,370,398,410,611,647,653,665,675,689,690,775,781,793,817,818,835,865,866,902,908,914,920], 217340, [298851,395161,332111,535450,38119,20147,283038], [166092]⟩,
+  ⟨713, [79,94,118,124,158,179,182,188,199,205,217,227,230,236,241,248,345,346,369,370,397,398,409,410,527,563,587,611,647,659,781,782,817,818,841,842,865,866,901,902,913,914], 217340, [607089,664462,141519,84211,607090,283038,594511,459225,664461,688819,213238], [111885,111879,115847,111172,102980,111875]⟩,
+  ⟨728, [94,118,124,158,182,188,205,217,227,230,236,241,248,271,331,345,346,355,369,370,397,398,409,410,527,587,589,590,675,689,690,707,709,710,775,803,817,818,901,902,913,914], 217340, [73295,426929,135047,19803,426930,134543,623331], [143744]⟩
+]
+
+private theorem finish0 : Cleaned 68 parcel0 :=
+  ⟨exceptions0,by decide +kernel⟩
+
+private def exceptions1 : List Trial := [
+  ⟨182, [79,94,158,179,182,188,199,205,217,227,230,236,271,307,331,345,346,355,391,397,398,403,409,410,566,572,598,604,614,620,689,696,721,728,737,744,817,818,849,850,865,866], 142735, [660156,528227,534233,38119,43198,535134,19803,426419,141519,660204,459225], [70082,157266]⟩
+]
+
+private theorem finish1 : Cleaned 68 parcel1 :=
+  ⟨exceptions1,by decide +kernel⟩
+
+theorem complete : Completed 68 :=
+  ⟨parcels,prepared,
+    (cleaned_cons finish0 (cleaned_cons finish1 (cleaned_nil 68)))⟩
+
+end RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan68

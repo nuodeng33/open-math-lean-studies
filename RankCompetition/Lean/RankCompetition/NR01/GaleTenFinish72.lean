@@ -1,0 +1,44 @@
+module
+
+public import RankCompetition.NR01.GaleTenLPGrid
+public import RankCompetition.NR01.GaleTenBudget72
+
+/-!
+# Remaining cuts of roster row 72
+-/
+
+@[expose] public section
+set_option autoImplicit false
+set_option maxHeartbeats 100000000
+set_option maxRecDepth 150000
+namespace RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan72
+
+private def exceptions0 : List Trial := [
+
+]
+
+private theorem finish0 : Cleaned 72 parcel0 :=
+  ⟨exceptions0,by decide +kernel⟩
+
+private def exceptions1 : List Trial := [
+  ⟨38, [94,118,124,143,158,182,188,199,205,217,227,230,236,241,248,333,334,345,346,369,370,433,434,527,583,611,651,665,666,675,781,782,793,794,837,838,865,866,913,914,929,930], 217340, [266147,38119,282974,459249,20123,598861,402329,660111,721635,598862], [157186]⟩,
+  ⟨212, [94,118,124,143,155,158,182,188,199,205,217,230,236,241,248,271,283,334,346,370,403,433,434,583,589,601,625,707,737,738,775,781,793,817,838,844,856,866,880,899,929,930], 217340, [535311,329585,459746,21663,75983,36275,543602,672689,43134,660167], [140101]⟩
+]
+
+private theorem finish1 : Cleaned 72 parcel1 :=
+  ⟨exceptions1,by decide +kernel⟩
+
+private def exceptions2 : List Trial := [
+  ⟨74, [94,118,124,143,155,158,182,188,199,227,230,236,241,248,271,327,334,346,355,370,403,419,433,434,539,625,653,665,709,716,721,728,779,781,787,794,817,837,844,856,865,880], 217340, [288539,345969,52659,75087,21663,282974], [140032]⟩,
+  ⟨721, [118,143,155,158,182,188,199,217,227,230,241,248,271,283,327,345,346,355,369,370,403,419,433,434,542,572,598,602,628,632,653,684,709,713,740,744,781,782,837,838,841,842], 52659, [672444,528199,68955,42233,559734,672504,43198,38119,528143,401819,803674], []⟩,
+  ⟨759, [124,143,155,158,182,188,205,217,227,236,241,248,271,283,333,345,346,355,369,370,403,419,433,434,542,566,602,604,626,628,647,678,707,709,738,740,775,782,835,837,842,844], 217340, [52659,534287,558819,68955,672438,534349,803674,401819], [156933,165189]⟩
+]
+
+private theorem finish2 : Cleaned 72 parcel2 :=
+  ⟨exceptions2,by decide +kernel⟩
+
+theorem complete : Completed 72 :=
+  ⟨parcels,prepared,
+    (cleaned_cons finish0 (cleaned_cons finish1 (cleaned_cons finish2 (cleaned_nil 72))))⟩
+
+end RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan72
