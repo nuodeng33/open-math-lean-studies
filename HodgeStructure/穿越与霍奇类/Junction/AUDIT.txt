@@ -1,0 +1,86 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+JunctionBase 30ea0f0f7eb5cb55984cabaff389408d00dbacb6eac7b3e3e6005509956a02ce
+JunctionCycle e44b2bccff95076200ba6a4e6819365298d6d396a1414a0ae05e94b86d10f5e3
+JunctionRows 6cf08019986a5c048e9701ddd16e321743d6fd4ca6c8b6db5278cab3184f5efa
+JunctionSize 66bf374bae5a877741cf98894ed44ef4f64cdab2a0b0d03440ae1cd1ade1fb11
+JunctionTwist 86f3ffe7b6a7fa32579faf8fa9fc890e753ad579b215c1710f21fc306a17de21
+JunctionAudit f198a7a6eb1f574531188d57c665cffd4b20fb4dc9f169a7f247090eafc0a6f3
+'StarGlue.rows_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.cols_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.joint_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.joint_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.zero_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.centre_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.fixed_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.circulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.coeff_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.coeff_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.pin_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.leaf_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.centre_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.return_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.outward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.fill_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.cyclic_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.cyclic_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.change_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.leaf_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.allocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.star_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.forty_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.kill_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.cycles_return_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGlue.full_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 32 declarations
+Clean build PASS (local files)
+Inspector c40cb89c85ffe3be77c9c524fac5566f7f16f0c11e143147f9123b29b17947a0
+StarGlue.full_table -> StarGlue.balanced
+StarGlue.full_table -> StarGlue.cycles_return_nonzero
+StarGlue.full_table -> StarGlue.kill_centre
+StarGlue.full_table -> StarGlue.cycles_return_nonzero -> StarGlue.rows_live
+StarGlue.full_table -> StarGlue.cycles_return_nonzero -> StarGlue.cols_live
+StarGlue.full_table -> StarGlue.kill_centre -> StarGlue.joint_range
+StarGlue.full_table -> StarGlue.balanced -> StarGlue.sufficient -> StarGlue.cyclic_feasible -> StarGlue.cyclic_simple
+StarGlue.full_table -> StarGlue.balanced -> StarGlue.sufficient -> StarGlue.cyclic_feasible -> StarGlue.cyclic_simple -> StarGlue.fill_basis
+StarGlue.full_table -> StarGlue.balanced -> StarGlue.sufficient -> StarGlue.cyclic_feasible -> StarGlue.cyclic_simple -> StarGlue.fill_basis -> StarGlue.forward
+StarGlue.full_table -> StarGlue.balanced -> StarGlue.sufficient -> StarGlue.cyclic_feasible -> StarGlue.cyclic_simple -> StarGlue.outward
+StarGlue.full_table -> StarGlue.balanced -> StarGlue.sufficient -> StarGlue.cyclic_feasible -> StarGlue.cyclic_simple -> StarGlue.fill_basis -> StarGlue.forward -> StarGlue.coeff_ne
+StarGlue.full_table -> StarGlue.balanced -> StarGlue.sufficient -> StarGlue.cyclic_feasible -> StarGlue.cyclic_simple -> StarGlue.pin_basis
+StarGlue.full_table -> StarGlue.balanced -> StarGlue.sufficient -> StarGlue.cyclic_feasible -> StarGlue.cyclic_simple -> StarGlue.fill_basis -> StarGlue.circulate
+StarGlue.full_table -> StarGlue.balanced -> StarGlue.sufficient -> StarGlue.change_leaves
+StarGlue.full_table -> StarGlue.balanced -> StarGlue.sufficient -> StarGlue.allocate
+StarGlue.full_table -> StarGlue.balanced -> StarGlue.sufficient -> StarGlue.allocate -> StarGlue.leaf_count
+StarGlue.full_table -> StarGlue.balanced -> StarGlue.sufficient -> StarGlue.cyclic_feasible -> StarGlue.return_pair -> StarGlue.leaf_return
+StarGlue.full_table -> StarGlue.balanced -> StarGlue.sufficient -> StarGlue.cyclic_feasible -> StarGlue.return_pair -> StarGlue.centre_return
+StarGlue.full_table -> StarGlue.balanced -> StarGlue.sufficient -> StarGlue.cyclic_feasible -> StarGlue.return_pair
+StarGlue.full_table -> StarGlue.balanced -> StarGlue.sufficient -> StarGlue.cyclic_feasible -> StarGlue.return_pair -> StarGlue.leaf_return -> StarGlue.fixed_free
+StarGlue.full_table -> StarGlue.balanced -> StarGlue.sufficient -> StarGlue.cyclic_feasible -> StarGlue.return_pair -> StarGlue.centre_return -> StarGlue.coeff_sum
+StarGlue.star_iff -> StarGlue.sufficient
+StarGlue.star_iff -> StarGlue.required
+StarGlue.star_iff -> StarGlue.required -> StarGlue.centre_size
+StarGlue.star_iff -> StarGlue.required -> StarGlue.size_bound
+StarGlue.star_iff -> StarGlue.required -> StarGlue.size_bound -> StarGlue.joint_ker
+StarGlue.star_iff -> StarGlue.required -> StarGlue.size_bound -> StarGlue.joint_range
+StarGlue.star_iff -> StarGlue.required -> StarGlue.size_bound -> StarGlue.zero_comp
+StarGlue.star_iff -> StarGlue.required -> StarGlue.centre_size -> StarGlue.rows_live
+StarGlue.star_iff -> StarGlue.required -> StarGlue.centre_size -> StarGlue.cols_live
+StarGlue.star_iff -> StarGlue.sufficient -> StarGlue.change_leaves
+StarGlue.star_iff -> StarGlue.sufficient -> StarGlue.cyclic_feasible
+StarGlue.star_iff -> StarGlue.sufficient -> StarGlue.cyclic_feasible -> StarGlue.cyclic_simple
+StarGlue.star_iff -> StarGlue.sufficient -> StarGlue.cyclic_feasible -> StarGlue.return_pair -> StarGlue.centre_return -> StarGlue.coeff_sum
+StarGlue.star_iff -> StarGlue.sufficient -> StarGlue.cyclic_feasible -> StarGlue.cyclic_simple -> StarGlue.fill_basis -> StarGlue.circulate
+StarGlue.first -> StarGlue.star_iff
+StarGlue.forty_eight -> StarGlue.balanced
+Proof term paths PASS: 37
+Local module replay PASS 6
+leanchecker --fresh JunctionAudit
+replaying JunctionAudit with --fresh
+Kernel replay PASS

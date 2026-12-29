@@ -1,0 +1,66 @@
+import JunctionTwist
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["StarGlue."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``StarGlue.full_table ``StarGlue.balanced
+  proofChain env ``StarGlue.full_table ``StarGlue.cycles_return_nonzero
+  proofChain env ``StarGlue.full_table ``StarGlue.kill_centre
+  proofChain env ``StarGlue.full_table ``StarGlue.rows_live
+  proofChain env ``StarGlue.full_table ``StarGlue.cols_live
+  proofChain env ``StarGlue.full_table ``StarGlue.joint_range
+  proofChain env ``StarGlue.full_table ``StarGlue.cyclic_simple
+  proofChain env ``StarGlue.full_table ``StarGlue.fill_basis
+  proofChain env ``StarGlue.full_table ``StarGlue.forward
+  proofChain env ``StarGlue.full_table ``StarGlue.outward
+  proofChain env ``StarGlue.full_table ``StarGlue.coeff_ne
+  proofChain env ``StarGlue.full_table ``StarGlue.pin_basis
+  proofChain env ``StarGlue.full_table ``StarGlue.circulate
+  proofChain env ``StarGlue.full_table ``StarGlue.change_leaves
+  proofChain env ``StarGlue.full_table ``StarGlue.allocate
+  proofChain env ``StarGlue.full_table ``StarGlue.leaf_count
+  proofChain env ``StarGlue.full_table ``StarGlue.leaf_return
+  proofChain env ``StarGlue.full_table ``StarGlue.centre_return
+  proofChain env ``StarGlue.full_table ``StarGlue.return_pair
+  proofChain env ``StarGlue.full_table ``StarGlue.fixed_free
+  proofChain env ``StarGlue.full_table ``StarGlue.coeff_sum
+  proofChain env ``StarGlue.star_iff ``StarGlue.sufficient
+  proofChain env ``StarGlue.star_iff ``StarGlue.required
+  proofChain env ``StarGlue.star_iff ``StarGlue.centre_size
+  proofChain env ``StarGlue.star_iff ``StarGlue.size_bound
+  proofChain env ``StarGlue.star_iff ``StarGlue.joint_ker
+  proofChain env ``StarGlue.star_iff ``StarGlue.joint_range
+  proofChain env ``StarGlue.star_iff ``StarGlue.zero_comp
+  proofChain env ``StarGlue.star_iff ``StarGlue.rows_live
+  proofChain env ``StarGlue.star_iff ``StarGlue.cols_live
+  proofChain env ``StarGlue.star_iff ``StarGlue.change_leaves
+  proofChain env ``StarGlue.star_iff ``StarGlue.cyclic_feasible
+  proofChain env ``StarGlue.star_iff ``StarGlue.cyclic_simple
+  proofChain env ``StarGlue.star_iff ``StarGlue.coeff_sum
+  proofChain env ``StarGlue.star_iff ``StarGlue.circulate
+  proofChain env ``StarGlue.first ``StarGlue.star_iff
+  proofChain env ``StarGlue.forty_eight ``StarGlue.balanced

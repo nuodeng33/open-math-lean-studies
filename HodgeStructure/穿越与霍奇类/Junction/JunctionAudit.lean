@@ -1,0 +1,34 @@
+import JunctionTwist
+
+#print axioms StarGlue.rows_live
+#print axioms StarGlue.cols_live
+#print axioms StarGlue.joint_ker
+#print axioms StarGlue.joint_range
+#print axioms StarGlue.zero_comp
+#print axioms StarGlue.size_bound
+#print axioms StarGlue.centre_size
+#print axioms StarGlue.fixed_free
+#print axioms StarGlue.circulate
+#print axioms StarGlue.coeff_ne
+#print axioms StarGlue.coeff_sum
+#print axioms StarGlue.pin_basis
+#print axioms StarGlue.leaf_return
+#print axioms StarGlue.centre_return
+#print axioms StarGlue.return_pair
+#print axioms StarGlue.forward
+#print axioms StarGlue.outward
+#print axioms StarGlue.fill_basis
+#print axioms StarGlue.cyclic_simple
+#print axioms StarGlue.cyclic_feasible
+#print axioms StarGlue.change_leaves
+#print axioms StarGlue.leaf_count
+#print axioms StarGlue.allocate
+#print axioms StarGlue.required
+#print axioms StarGlue.sufficient
+#print axioms StarGlue.star_iff
+#print axioms StarGlue.first
+#print axioms StarGlue.balanced
+#print axioms StarGlue.forty_eight
+#print axioms StarGlue.kill_centre
+#print axioms StarGlue.cycles_return_nonzero
+#print axioms StarGlue.full_table
