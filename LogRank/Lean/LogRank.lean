@@ -104,3 +104,9 @@ public import LogRank.ProductRateCriterion
 public import LogRank.RootTableExact
 public import LogRank.BlockFourthExact
 public import LogRank.BlockLimitSeparation
+public import LogRank.SwapBasisSlices
+public import LogRank.SwapSignalMixed
+public import LogRank.WeaveBudget
+public import LogRank.PhaseGramRank
+public import LogRank.SlotMixSeparation
+public import LogRank.SlotMenuExponential

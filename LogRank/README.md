@@ -36,6 +36,116 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### Switching masks after the two addresses become known
+
+Here we use the actual $W_j,W_\infty,\Gamma$ of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336). The signed outputs carry the sup norm. The full proof dependencies of [SlotMenu.tradeoff](Lean/LogRank/SlotMenuTrade.lean) and [SlotMenu.exponential](Lean/LogRank/SlotMenuExponential.lean) include the book's closed-neighborhood covering theorem.
+
+**What is fixed.** For $n\ge16$ put $L=2^{4n}$ and $m=2^{20}(\lfloor L/n\rfloor+1)$. In the address table below, reveal the pair of addresses $(p,q)$ and ask for the entire response function on the two remaining words, $F_{p,q}(u,v)=(-1)^{G(u_q,v_p)}$. A [policy](Lean/LogRank/SlotMenuCore.lean) is a pair of real unit-vector masks on the two word spaces, with both ranks at most $2^k$. Its feasible set consists of **all** real tables giving a twisted factorization at price $k$ with these masks. The factors, their dimension and the output may vary with the target. An approximating table may use every coordinate of both words. The menu is chosen before the addresses, its member afterwards. This models the cost of retaining a fixed library of features. It does not restrict a general interactive protocol to a finite library.
+
+For $12n+2\le k\le L/2$ the following hold for the family of **all** such policies, with no assumption that the optimal menu is attained.
+
+| Quantity | Bound |
+| --- | --- |
+| $W_\infty$ | $0$ |
+| $\Gamma=W_1-W_\infty$ | at least $1/2$ |
+| $W_j$ for $j\ge1$, $jk\le L$ | at least $1/2$ |
+| $W_j$ for $jk\ge2^{26}L$ | $0$ |
+
+In particular at $k=12n+2$, the bit count of one letter, $W_{2^{3n}}\ge1/2$ while $W_m=0$. Both the least positive menu size for error strictly below $1/2$ and the least positive menu size for zero error are of order $L/k$ throughout this range. A half unit here refers to **signed output** and corresponds to a quarter unit in 0/1 coordinates. The estimate does not assert an exact transition at the threshold.
+
+* [SlotDual.robust](Lean/LogRank/SlotDualRobust.lean) uses a polar test built separately from the two signal factors and the two masks. [Expanding the test](Lean/LogRank/SlotDualExpand.lean) and [bounding both sets of coefficients](Lean/LogRank/SlotDualRead.lean) limits its sensitivity to a perturbation of sup norm $\epsilon$ by $\epsilon\sqrt d$, independent of the word lengths or factor dimensions. On the [original unsplit table](Lean/LogRank/SlotDualTable.lean), the lower bound below therefore survives arbitrary changes of each signed entry by up to $1/2$, with $2^{70}$ replaced by $2^{78}$.
+* [Joining](Lean/LogRank/SlotMenuJoin.lean) any $j$ candidate policies by tensoring their masks costs at most $jk$ bits on each side. This contains the feasible outputs of each member, with no increase in the price of the final factors. When $jk\le L$ the list has a [common query](Lean/LogRank/SlotMenuWitness.lean) on which every member has error at least $3/4-t/(2L)$ simultaneously for every subsequent choice of factor price $t\ge0$. In particular this bound is at least $1/2$ for $t\le L/2$. [SlotMenu.selected](Lean/LogRank/SlotMenuClosed.lean) applies the finite closed-cover theorem to any proposed finite list. Taking the infimum across such lists proves the lower bound for the unrestricted family, including closure limits.
+* For [exact coverage](Lean/LogRank/SlotMenuUpper.lean), store a group of letters of the first word as one coordinate vector and take a constant mask for the second word. This handles all queries whose selected first-word position lies in that group. The number of policies counts groups of positions.
+
+These are bounds on the specified masks. They do not establish invariance under changes that allow the masks themselves to vary freely within one policy.
+
+### Sharp cost of one pair of masks on the whole table
+
+The product test has a sharp worst-case budget, even on examples with a short deterministic protocol. Write $H(r)=\mathrm{height}(r)$ and $B_r=(r+1)H(r+1)^2$. The common budget $k$ in [ProductRate.Cheap](Lean/LogRank/ProductRateObstruct.lean) limits both mask ranks to $2^k$ and limits each **squared** norm in the [twisted factorization](Lean/LogRank/PairBlockLift.lean) to $k$. Its final dimension can be any finite integer.
+
+[SlotMix.sharp](Lean/LogRank/SlotMixSharp.lean) proves both inequalities below. All ranks of Boolean tables are over the reals with entries 0 and 1.
+
+* Every finite table of rank at most $r$ passes for $k\ge4$ and $k^4\ge4B_r$.
+* For **every** $r\ge\mathrm{SlotMix.limit}(16)$ there is a finite square table of rank $r_0\le r$ with $D\le6H(r_0)$ on which **every** $k$ with $2^{70}k^4\le B_r$ fails. Here the same table works for all these $k$ and all choices of both masks. The [integer interpolation](Lean/LogRank/SlotMixInterval.lean) only needs a first crossing of the rank budget.
+
+Thus the maximum of the least global budget over tables of rank at most $r$ has order $\Theta(r^{1/4}\sqrt{\log r})$. The constants are verification bounds. [SlotMix.separate](Lean/LogRank/SlotMixSeparation.lean) also proves the quantifier distinction directly. For any fixed $A,p$ and any minimum rank, one table of at least that rank has, on **each** nonempty restriction, a rectangle retaining at least $2^{-6H(r_0)-1}$ on both sides where budget **one** suffices. On the whole table every budget through $A H(r_0)^p$ fails. The [criterion equivalent to log-rank](Lean/LogRank/ProductRateCriterion.lean) allows a new rectangle and new masks. This example satisfies that local requirement and leaves the conjecture open.
+
+#### Construction and lower bound
+
+1. [SlotTable](Lean/LogRank/SlotTable.lean) uses $m$ addresses and a small table $G$ on an alphabet. The two inputs are $(p,u)$ and $(q,v)$, where $u,v$ are words of length $m$. The output is $G(u_q,v_p)$. Send the addresses, one letter and the answer. With a Walsh alphabet of size $d$, [SlotMove.bound](Lean/LogRank/SlotMovePair.lean) gives a price of at least $\sqrt d\,(1-4(1+k)/m)$ for mask ranks at most $2^k$. [SlotMove.elementary](Lean/LogRank/SlotMoveExample.lean) gives rank at most $2^{4n+12}$, communication at most $4n+16$ and failure at every $k\le2^n$.
+2. For the sharp order, [SlotBases](Lean/LogRank/SlotBases.lean) constructs two disjoint families of $t$ real mutually unbiased orthonormal bases in dimension $d=4t^2$ using binary fields. A letter is a basis and a vector within it. The [sign kernel](Lean/LogRank/SlotLetters.lean) is $\sqrt d\,\langle a_i,b_y\rangle$. The rank bound on the full Boolean input is $m^2d+1$ even though the alphabet has $td$ letters.
+3. For an arbitrary unit mask of rank at most $2^k$, condition on letters one at a time. [SlotSmooth.bound](Lean/LogRank/SlotSmoothBound.lean) gives, per coordinate, a parent covariance root $R$ and conditional roots $T_z$ admitting approximations $V_zR$ with $V_z^\mathsf T V_z\preceq M I$. The sum over coordinates of the mean squared Frobenius errors is at most $m/M+4(1+k)/\ln M$ for $\ln M\ge4$. The proof uses a [Sylvester equation](Lean/LogRank/SlotSmoothOperator.lean) and a [spectral entropy estimate](Lean/LogRank/SlotSmoothPrice.lean). The chosen restrictions may repeat inputs. All averages count multiplicity under the source law of the pullback.
+4. The centered projections $a_z a_z^\mathsf{T}-I/d$ from distinct bases are orthogonal in the Frobenius inner product. [SlotVariance.price](Lean/LogRank/SlotVariancePrice.lean) bounds the nuclear norm of their mean tensor product with $(V_zR)^\mathsf{T}(V_zR)$ by $M/\sqrt t$. [SlotPerturb.bound](Lean/LogRank/SlotPerturbBound.lean) pays for the change back to the actual roots. [One address pair](Lean/LogRank/SlotMixPick.lean) works on both sides.
+5. On the selected inputs the sign twist, normalized by the number of cells, equals $\sqrt d\,UV^\mathsf{T}$. The rows of $U$ use the first party's signal vector and both masks, and $V$ uses the second party's signal and the same masks. Their [two covariances](Lean/LogRank/SlotMixDistance.lean) are close to the same product with $I/d$ in the signal factor. The [Powers–Størmer inequality](Lean/LogRank/SlotFidelityPowers.lean) and [polar factors](Lean/LogRank/SlotFidelity.lean) give $\|UV^\mathsf{T}\|_*\ge1-\|U^\mathsf{T}U-V^\mathsf{T}V\|_*/2$. This forces [price at least $3\sqrt d/4$](Lean/LogRank/SlotMixLower.lean). The [parameters](Lean/LogRank/SlotMixScale.lean) are $t=2^{4n}$, $M=2^n$ and $m=2^{20}(\lfloor t/n\rfloor+1)$ for $n\ge16$. The saving of a factor of $n$ in the number of addresses supplies the square root of the logarithm in the worst budget.
+
+The lower bound is for this representation only. In particular, it does not bound the number of bits in a deterministic protocol from below by that price.
+
+### Two estimates on the full table from ordinary real rank
+
+Let $S_{iy}=1-2f(i,y)$, $r\ge\operatorname{rank}_{\mathbb R}(f)$ and $\Gamma=\sqrt{r+1}$. There are unit vectors $a_i,b_y$ in dimension at most $r+2$ with
+$\langle a_i,b_y\rangle=S_{iy}/\Gamma$. In [RankDesign.chart_tight](Lean/LogRank/RankDesignChart.lean), maximize a column covariance determinant, use a rank-one perturbation to bound the leverage of **every** column, and complete the shorter side with one spare coordinate. [Weave.pair_chart](Lean/LogRank/WeavePowers.lean) handles the empty table as well. Put $P_{ix}=\langle a_i,a_x\rangle$ and $Q_{jy}=\langle b_j,b_y\rangle$.
+
+**Powers.** For this same choice of $P,Q$, take any nonnegative integers $m,n$. The table on pairs of cells
+$$
+ C_{(i,j),(x,y)}=S_{iy}P_{ix}^{m}Q_{jy}^{n}
+$$
+has an exact inner-product factorization with both squared norms at most
+$$
+ \max\!\left\{4,\frac{2\Gamma}{\sqrt{(m+1)(n+1)}}\right\}.
+$$
+This is [Weave.whole](Lean/LogRank/WeaveWhole.lean). The two masks are generated by tensor powers of the original chart, of ranks at most $(r+2)^m$ and $(r+2)^n$. The factors of $C$ can depend on both degrees and have no dimension bound in this assertion.
+
+For $\rho=(m+1)(n+1)/\Gamma^2\le1/4$, [Weave.UnitPair.low](Lean/LogRank/WeaveBalance.lean) gives the sharper price $(1+4\rho)/\sqrt{\rho}$. The [two sums of tensor words](Lean/LogRank/WeavePacket.lean) have respective multiplicities $(m+1,n)$ and $(m,n+1)$. Their inner product has the requested term and terms with extra crossings. On signs every pair of extra cross factors has known absolute value. The corrections at index $j$ involve the same problem with degrees reduced by $j$ and with the roles exchanged when $j$ is odd. [Strong induction](Lean/LogRank/WeavePeel.lean) pays for all corrections, including the change of norm budgets when swapping. For larger $\rho$, a [change of the cross amplitude](Lean/LogRank/WeaveDilate.lean) preserves both Grams exactly and restores $\rho=1/4$.
+
+Consequently [Weave.uniform](Lean/LogRank/WeaveBudget.lean) gives the existing [ProductRate.Cheap](Lean/LogRank/ProductRateObstruct.lean) property on **every** finite input whenever
+$$
+ k\ge4,\qquad k^4\ge 4(r+1)\,\mathrm{height}(r+1)^2.
+$$
+The same $k$ bounds the two base-two log widths and the common squared-norm price. This is a structural estimate at $k=O((r+1)^{1/4}\sqrt{\log(r+2)})$. Substitution in [ProductRate.protocol](Lean/LogRank/ProductRateProtocol.lean) does not improve the general communication bound above. The sharp examples above rule out a polylogarithmic budget on the whole table.
+
+**Exponential masks.** On the same chart write
+$K_{ij,xy}=\exp(u(P_{ix}-1)+v(Q_{jy}-1))$.
+For $u,v\ge0$ and $\theta^2(r+1)\le uv$, the matrix
+$K_{ij,xy}\exp(\mathrm i\theta(S_{ij}-S_{xy}))$
+and its second partial transpose are separable over the complex numbers, by [PhaseGram.signedWave_sep](Lean/LogRank/PhaseGramSigned.lean) and [PhaseGram.rank_separable](Lean/LogRank/PhaseGramRank.lean). At $\theta=\pi/2$ the two matrices have real entries $K_{ij,xy}S_{ij}S_{xy}$ and $K_{ij,xy}S_{iy}S_{xj}$ respectively. [PhaseGram.signed_finite](Lean/LogRank/PhaseGramSigned.lean) expresses the first as a finite nonnegative sum of outer products of $u_\ell\otimes v_\ell$ with themselves. Conjugating only $v_\ell$ gives the second with the same weights. Each local vector has sup norm at most one. The number of terms is at most one plus the real dimension of the ambient complex matrix space.
+
+The proof starts with [four product vectors](Lean/LogRank/PhaseGramBernoulli.lean), multiplies the corresponding positive combinations entrywise and passes to the [closed separable cone](Lean/LogRank/PhaseGramClosed.lean). [Finite-dimensional convexity](Lean/LogRank/PhaseGramFinite.lean) gives the exact finite decomposition. The term bound depends on the input sizes, and the scale condition for full signs still grows with rank. No short protocol follows from separability alone.
+
+### An exact trace norm test using only column selection
+
+[SwapDual.claim_iff](Lean/LogRank/SwapDualExact.lean) gives the following one-sided formulation of the original conjecture. Write $H=H(r)$ for the bit length of the real rank cap of the bit matrix, with $H(0)=1$. The missing assertion is that some positive integers $K,p$ work uniformly with $h=K H^p$.
+
+In **each** nonempty restriction, keep every row, choose at least a $2^{-h}$ fraction of the columns and write $S_{iy}=(-1)^{f(i,y)}$ on this subtable. Choose unit row vectors $a_i$, column vectors $B_y$ and unit labels $g_i$. The two vector spaces may be different and each has dimension at most $2^h$. Require
+$$
+ \langle B_y,a_i\rangle=S_{iy},\qquad \mathbb E_y B_yB_y^\mathsf T\preceq I.
+$$
+At a fraction at least $2^{-h}$ of the row anchors $x$, require the following inequality for **every** list of real vectors $v_i$ in any common finite dimension. Both norms are sums of singular values.
+$$
+ \left\|\sum_i (a_i-a_x)v_i^\mathsf T\right\|_*
+ \le \sqrt{k}\left\|\sum_i a_i\big(v_i\otimes(g_i-g_x)\big)^\mathsf T\right\|_* .
+$$
+The equivalence fixes $k=2$. More generally, with $k\ge1$, $h\ge H$ and retained column fraction $2^{-b}$, [SwapDual.cost](Lean/LogRank/SwapDualLocal.lean) gives
+$$
+       D(f)\le 65{,}000{,}000\,h^5 k+(H+1)b.
+$$
+For the converse, a short protocol supplies a large rectangle. In its selected columns all rows in the rectangle have one pattern. [One extra coordinate](Lean/LogRank/SwapDualSwitch.lean) suffices to extend the calculation to **all** rows. Use $(1,0)$ on this class and $(0,a_i)$ outside. The two parts each cost one in the squared operator bound.
+
+At fixed data and a fixed anchor, [SwapDual.all_iff](Lean/LogRank/SwapDualCriterion.lean) equates the inequality to existence of matrices $D_j$ satisfying
+$$
+ a_i-a_x=\sum_j(g_i-g_x)_j D_j^\mathsf T a_i,\qquad
+                \sum_j D_jD_j^\mathsf T\preceq kI .
+$$
+The proof first uses scalar trace against vector weights in the signal space. [Hahn–Banach extension](Lean/LogRank/SwapDualExtend.lean) supplies a single linear functional on the whole rectangular matrix space. Its coefficient matrix gives the ordered readout. Conversely, [polar rotation](Lean/LogRank/SwapDualAll.lean) handles arbitrary dimensions without any loss. The [protocol](Lean/LogRank/SwapBasisProtocol.lean) uses a first block for $a$ and subsequent blocks for $g$. Centering $a_i$ produces a term with coordinates $\langle a_x,D_jv\rangle$. The [frame estimate](Lean/LogRank/SwapBasisCore.lean) pays for this term at every step.
+
+Here are two ways to apply the test.
+
+* When $g_i=a_i$, take $E_i v=v\otimes a_i$. It suffices to have a map $R$ with symmetric output and $E_i^\mathsf T R E_i=I$ for every row. [SwapBasis.Paired.solve](Lean/LogRank/SwapBasisSlices.lean) needs only $\|R^\mathsf T E_x\|^2\le k$ at the chosen anchor. The map may be chosen again at another anchor. No symmetry on its input is imposed.
+* Above the depth bound, [persistence](Lean/LogRank/SwapDualSurvive.lean) gives a parent rectangle in which **every** further rectangle retaining at least $2^{-b}$ of each side fails in both orientations. For each permitted pair of data sets there, [SwapSignal.outside](Lean/LogRank/SwapSignalColumn.lean) gives, outside a fraction strictly below $2^{-h}$ of the anchors, weights with positive semidefinite gain $M=\sum_i(a_i-a_x)v_i^\mathsf T$ and test matrix $Z=\sum_i a_i(v_i\otimes(g_i-g_x))^\mathsf T$ such that $\operatorname{tr}M>\sqrt k\|Z\|_*$. Whenever $c,z$ read the same true sign column $y$ from the two lists, $c^\mathsf T Z(v\otimes z)=-S_{xy}c^\mathsf T Mv$ for all $v$. Consequently, for any list of these column readings $c_j,z_j$ with column indices $y_j$, and any $u_j$ with $\sum_j c_j u_j^\mathsf T\succeq I$, the [operator inequality](Lean/LogRank/SwapSignalMixed.lean) is
+$$
+  \left\|\sum_j S_{x y_j} c_j (u_j\otimes z_j)^\mathsf T\right\|_{\mathrm{op}}>\sqrt k .
+$$
+These conclusions still leave open how to meet the test at polylogarithmic cost on a large column set for arbitrary real-rank inputs.
+
 ### Ordered quadratic readouts and a fourth-moment condition
 
 Let $H=H(r)$ be the bit length of the ordinary real rank cap, with $H(0)=1$. With $k\ge1$ and $b\ge0$ natural, [BlockFourth.cost](Lean/LogRank/BlockFourthLocal.lean) proves
