@@ -1,0 +1,82 @@
+import DyadMain
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Dyad."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Dyad.globalCriterion ``Dyad.exactlyHalf
+  proofChain env ``Dyad.globalCriterion ``Dyad.cost_iff
+  proofChain env ``Dyad.globalCriterion ``Dyad.properExact
+  proofChain env ``Dyad.globalCriterion ``Dyad.finiteZero
+  proofChain env ``Dyad.globalCriterion ``Dyad.permitted_iff
+  proofChain env ``Dyad.globalCriterion ``Dyad.firstFit
+  proofChain env ``Dyad.globalCriterion ``Dyad.tightHalf
+  proofChain env ``Dyad.globalCriterion ``Dyad.testOfMinimum
+  proofChain env ``Dyad.globalCriterion ``Dyad.minimalIndep
+  proofChain env ``Dyad.globalCriterion ``Dyad.circuitOfMinimum
+  proofChain env ``Dyad.globalCriterion ``Dyad.ofCircuit
+  proofChain env ``Dyad.globalCriterion ``Dyad.paritySum
+  proofChain env ``Dyad.globalCriterion ``Dyad.parity
+  proofChain env ``Dyad.globalCriterion ``Dyad.omitOne
+  proofChain env ``Dyad.globalCriterion ``Dyad.realizeAll
+  proofChain env ``Dyad.globalCriterion ``Dyad.jointSignal
+  proofChain env ``Dyad.globalCriterion ``Dyad.joint_iff
+  proofChain env ``Dyad.globalCriterion ``Dyad.preserve
+  proofChain env ``Dyad.globalCriterion ``Dyad.align
+  proofChain env ``Dyad.globalCriterion ``Dyad.reduceRow
+  proofChain env ``Dyad.globalCriterion ``Dyad.baseRow
+  proofChain env ``Dyad.globalCriterion ``Dyad.twiceRow
+  proofChain env ``Dyad.globalCriterion ``Dyad.joint_uniqueValue
+  proofChain env ``Dyad.globalCriterion ``Dyad.joint_single
+  proofChain env ``Dyad.globalCriterion ``Dyad.joint_join
+  proofChain env ``Dyad.globalCriterion ``Dyad.finite_all
+  proofChain env ``Dyad.globalCriterion ``Dyad.forced_distinct
+  proofChain env ``Dyad.globalCriterion ``Dyad.exactOrder
+  proofChain env ``Dyad.globalCriterion ``Dyad.killed
+  proofChain env ``Dyad.exactlyHalf ``Dyad.askProper
+  proofChain env ``Dyad.exactlyHalf ``Dyad.totalChain
+  proofChain env ``Dyad.exactlyHalf ``Dyad.minusChain
+  proofChain env ``Dyad.allPaths ``Dyad.all_directions
+  proofChain env ``Dyad.allPaths ``Dyad.propagate
+  proofChain env ``Dyad.allPaths ``Dyad.uniqueValue
+  proofChain env ``Dyad.allPaths ``Dyad.join
+  proofChain env ``Dyad.allPaths ``Dyad.negative
+  proofChain env ``Dyad.allPaths ``Dyad.shift
+  proofChain env ``Dyad.allPaths ``Dyad.single
+  proofChain env ``Dyad.allPaths ``Dyad.exactOrder
+  proofChain env ``Dyad.allPaths ``Dyad.unwind
+  proofChain env ``Dyad.allPaths ``Dyad.quotChain
+  proofChain env ``Dyad.entire ``Dyad.allModuli
+  proofChain env ``Dyad.entire ``Dyad.approximation
+  proofChain env ``Dyad.entire ``Dyad.fail_iff_half
+  proofChain env ``Dyad.entire ``Dyad.initial
+  proofChain env ``Dyad.entire ``Dyad.half_ne
+  proofChain env ``Dyad.entire ``Dyad.noBounded
+  proofChain env ``Dyad.entire ``Dyad.annihilate
+  proofChain env ``Dyad.entire ``Dyad.exactOrder
+  proofChain env ``Dyad.completeTest ``Dyad.fail_iff_half
+  proofChain env ``Dyad.completeTest ``Dyad.initial
+  proofChain env ``Dyad.completeTest ``Dyad.onlyHalf

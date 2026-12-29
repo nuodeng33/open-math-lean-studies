@@ -1,0 +1,153 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+DyadRoot 20f7b5cc4058d72a5eeb2c524df9ab3b935f030041f594c59b7c5462261dba12
+DyadGraph d81a58b7e545251c48decac35f9c05725a78216366c4a334ad139f738b959e7f
+DyadExtend 8a82ad0ddca305e123c1029a9ef172515246095bec4c6288dbad54f31e1454e8
+DyadFinite e095da421fc65ec48ebea08061146b3314149e0be2eeb16763a8f2d2cec3265d
+DyadLift 186a3e5b43d3a0cc7d60d147110d3db56335b4922860c26fa3d67aa3317ffe6f
+DyadQuot b67fb6def101aaa5416f246ed2e3cd869e554f127f8ed93e9e1c2d8959114f6e
+DyadUniversal 8643e459d57ba3bd1f12ca8b941c5bd6ffd0cf0d2c361abcc8a53e288a436f50
+DyadRows 4ad699898e090be233f230d24ebc08e96800d9d7388ae8827b4ecf056cc7965d
+DyadReduce 1ae37af6d8467cd69da9846954d8027114d260bce0c16484bc117169625b9dc9
+DyadJoint 410ccd580d5e17dd68612c7a762b253f5de3ff9ea85723f04ea0b124c4150a96
+DyadAll 67cb15721a4cdfc9ef97da50f3d67c60681fe795e849f5b18e916250cd1d1214
+DyadOmit ef0402a82247616bffb2a8cb2aa175b4acca2ac6e84a267e7d2bb1e9044effe2
+DyadPhase 419f2864df128c6c142ddae9065afc4eee27e1dc2dee254ba456dc7285f694dc
+DyadCost c3d6f3c8f9e156472c178576ddb3bd6b427a4c7b56c5fbd87a5533daa5636843
+DyadCircuit 35a1bfc50be23b944f2911f18ca0e4fede6f0b2237096b448d748db8fe9418cb
+DyadMinimum 4055cd9ac49aa7441357ae20e2e1c641f11315bf9cbd29afdb926dc3cd4973f8
+DyadMain ff8437492c907c80b80ea778e537038382555d8adce171d60d934ed4ac9b07b9
+DyadAudit 7f86941e3f6a31bd95600361fff274ca915f0dabf54c464f2e8515cc900dda8e
+'Dyad.unwind' depends on axioms: [propext]
+'Dyad.killed' depends on axioms: [propext]
+'Dyad.exactOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.shift' depends on axioms: [propext]
+'Dyad.signal' depends on axioms: [propext]
+'Dyad.doubleHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.half_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.onlyHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.join' depends on axioms: [propext]
+'Dyad.negative' depends on axioms: [propext]
+'Dyad.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.uniqueValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.all_directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.first_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.forced_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.finite_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.finite_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.finite_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.finite_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.compat' depends on axioms: [propext]
+'Dyad.approximation' depends on axioms: [propext]
+'Dyad.allModuli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.cut_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.quotChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.fail_iff_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.annihilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.noBounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.allPaths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.completeTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.entire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.addRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.negRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.adjustRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.raiseRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.reduceRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.twiceRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.baseRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.align' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.joint_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.joint_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.joint_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.joint_uniqueValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.oneRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.realizeAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.joint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.jointSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.minusChain' depends on axioms: [propext]
+'Dyad.totalChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.omitOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.askProper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.unitChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.tightHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.fitSame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.finiteZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.requestGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.properExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.permitted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.firstFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.cost_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.paritySum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.ofCircuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.minimalIndep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.circuitOfMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.testOfMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.exactlyHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyad.globalCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 71 declarations
+Clean build PASS (local files)
+Inspector 4240e08d0b09721dc39c37629e7960d8359c6e06acebff52a7622eba56ef8bd9
+Dyad.globalCriterion -> Dyad.exactlyHalf
+Dyad.globalCriterion -> Dyad.exactlyHalf -> Dyad.cost_iff
+Dyad.globalCriterion -> Dyad.exactlyHalf -> Dyad.properExact
+Dyad.globalCriterion -> Dyad.exactlyHalf -> Dyad.finiteZero
+Dyad.globalCriterion -> Dyad.exactlyHalf -> Dyad.permitted_iff
+Dyad.globalCriterion -> Dyad.exactlyHalf -> Dyad.cost_iff -> Dyad.firstFit
+Dyad.globalCriterion -> Dyad.exactlyHalf -> Dyad.cost_iff -> Dyad.tightHalf
+Dyad.globalCriterion -> Dyad.exactlyHalf -> Dyad.testOfMinimum
+Dyad.globalCriterion -> Dyad.exactlyHalf -> Dyad.testOfMinimum -> Dyad.circuitOfMinimum -> Dyad.minimalIndep
+Dyad.globalCriterion -> Dyad.exactlyHalf -> Dyad.testOfMinimum -> Dyad.circuitOfMinimum
+Dyad.globalCriterion -> Dyad.exactlyHalf -> Dyad.testOfMinimum -> Dyad.ofCircuit
+Dyad.globalCriterion -> Dyad.exactlyHalf -> Dyad.testOfMinimum -> Dyad.ofCircuit -> Dyad.paritySum
+Dyad.globalCriterion -> Dyad.exactlyHalf -> Dyad.testOfMinimum -> Dyad.ofCircuit -> Dyad.paritySum -> Dyad.parity
+Dyad.globalCriterion -> Dyad.exactlyHalf -> Dyad.properExact -> Dyad.askProper -> Dyad.omitOne
+Dyad.globalCriterion -> Dyad.exactlyHalf -> Dyad.properExact -> Dyad.askProper -> Dyad.omitOne -> Dyad.realizeAll
+Dyad.globalCriterion -> Dyad.exactlyHalf -> Dyad.permitted_iff -> Dyad.jointSignal
+Dyad.globalCriterion -> Dyad.exactlyHalf -> Dyad.permitted_iff -> Dyad.jointSignal -> Dyad.joint_iff
+Dyad.globalCriterion -> Dyad.exactlyHalf -> Dyad.properExact -> Dyad.askProper -> Dyad.omitOne -> Dyad.realizeAll -> Dyad.joint_uniqueValue -> Dyad.joint_single -> Dyad.preserve
+Dyad.globalCriterion -> Dyad.exactlyHalf -> Dyad.properExact -> Dyad.askProper -> Dyad.omitOne -> Dyad.realizeAll -> Dyad.joint_uniqueValue -> Dyad.joint_single -> Dyad.preserve -> Dyad.align
+Dyad.globalCriterion -> Dyad.exactlyHalf -> Dyad.properExact -> Dyad.askProper -> Dyad.omitOne -> Dyad.realizeAll -> Dyad.joint_uniqueValue -> Dyad.joint_single -> Dyad.preserve -> Dyad.align -> Dyad.reduceRow
+Dyad.globalCriterion -> Dyad.exactlyHalf -> Dyad.properExact -> Dyad.askProper -> Dyad.omitOne -> Dyad.realizeAll -> Dyad.joint_uniqueValue -> Dyad.joint_single -> Dyad.preserve -> Dyad.baseRow
+Dyad.globalCriterion -> Dyad.exactlyHalf -> Dyad.properExact -> Dyad.askProper -> Dyad.omitOne -> Dyad.realizeAll -> Dyad.joint_uniqueValue -> Dyad.joint_single -> Dyad.preserve -> Dyad.twiceRow
+Dyad.globalCriterion -> Dyad.exactlyHalf -> Dyad.properExact -> Dyad.askProper -> Dyad.omitOne -> Dyad.realizeAll -> Dyad.joint_uniqueValue
+Dyad.globalCriterion -> Dyad.exactlyHalf -> Dyad.properExact -> Dyad.askProper -> Dyad.omitOne -> Dyad.realizeAll -> Dyad.joint_uniqueValue -> Dyad.joint_single
+Dyad.globalCriterion -> Dyad.exactlyHalf -> Dyad.properExact -> Dyad.askProper -> Dyad.omitOne -> Dyad.realizeAll -> Dyad.joint_uniqueValue -> Dyad.joint_join
+Dyad.globalCriterion -> Dyad.exactlyHalf -> Dyad.finiteZero -> Dyad.finite_values -> Dyad.finite_target -> Dyad.finite_all
+Dyad.globalCriterion -> Dyad.exactlyHalf -> Dyad.finiteZero -> Dyad.finite_values -> Dyad.finite_target -> Dyad.finite_all -> Dyad.finite_first -> Dyad.forced_distinct
+Dyad.globalCriterion -> Dyad.exactlyHalf -> Dyad.finiteZero -> Dyad.finite_values -> Dyad.finite_target -> Dyad.finite_all -> Dyad.finite_first -> Dyad.forced_distinct -> Dyad.exactOrder
+Dyad.globalCriterion -> Dyad.exactlyHalf -> Dyad.finiteZero -> Dyad.finite_values -> Dyad.finite_target -> Dyad.finite_all -> Dyad.finite_first -> Dyad.forced_distinct -> Dyad.exactOrder -> Dyad.killed
+Dyad.exactlyHalf -> Dyad.properExact -> Dyad.askProper
+Dyad.exactlyHalf -> Dyad.properExact -> Dyad.askProper -> Dyad.omitOne -> Dyad.totalChain
+Dyad.exactlyHalf -> Dyad.properExact -> Dyad.askProper -> Dyad.omitOne -> Dyad.minusChain
+Dyad.allPaths -> Dyad.all_directions
+Dyad.allPaths -> Dyad.all_directions -> Dyad.propagate
+Dyad.allPaths -> Dyad.all_directions -> Dyad.propagate -> Dyad.uniqueValue
+Dyad.allPaths -> Dyad.all_directions -> Dyad.propagate -> Dyad.uniqueValue -> Dyad.join
+Dyad.allPaths -> Dyad.all_directions -> Dyad.propagate -> Dyad.uniqueValue -> Dyad.negative
+Dyad.allPaths -> Dyad.all_directions -> Dyad.propagate -> Dyad.uniqueValue -> Dyad.join -> Dyad.shift
+Dyad.allPaths -> Dyad.all_directions -> Dyad.propagate -> Dyad.uniqueValue -> Dyad.single
+Dyad.allPaths -> Dyad.all_directions -> Dyad.propagate -> Dyad.uniqueValue -> Dyad.single -> Dyad.exactOrder
+Dyad.allPaths -> Dyad.all_directions -> Dyad.propagate -> Dyad.uniqueValue -> Dyad.single -> Dyad.killed -> Dyad.unwind
+Dyad.allPaths -> Dyad.quotChain
+Dyad.entire -> Dyad.allModuli
+Dyad.entire -> Dyad.allModuli -> Dyad.approximation
+Dyad.entire -> Dyad.fail_iff_half
+Dyad.entire -> Dyad.fail_iff_half -> Dyad.initial
+Dyad.entire -> Dyad.half_ne
+Dyad.entire -> Dyad.noBounded
+Dyad.entire -> Dyad.annihilate
+Dyad.entire -> Dyad.exactOrder
+Dyad.completeTest -> Dyad.fail_iff_half
+Dyad.completeTest -> Dyad.fail_iff_half -> Dyad.initial
+Dyad.completeTest -> Dyad.fail_iff_half -> Dyad.initial -> Dyad.onlyHalf
+Proof term paths PASS: 53
+Local module replay PASS 18
+leanchecker --fresh DyadAudit
+replaying DyadAudit with --fresh
+Kernel replay PASS
