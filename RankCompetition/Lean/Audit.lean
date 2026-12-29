@@ -700,6 +700,14 @@ open Lean
 #print axioms RankCompetition.TR05.Jet.Replicate.two_long
 #print axioms RankCompetition.TR05.Jet.of_narrow_core
 #print axioms RankCompetition.TR05.Jet.long_pair
+#print axioms RankCompetition.TR05.Jet.Twin.equal_tail
+#print axioms RankCompetition.TR05.Jet.Twin.tiny_core
+#print axioms RankCompetition.TR05.Jet.Twin.main_core
+#print axioms RankCompetition.TR05.Jet.Twin.climb
+#print axioms RankCompetition.TR05.Jet.Twin.small_choice
+#print axioms RankCompetition.TR05.Jet.Twin.few
+#print axioms RankCompetition.TR05.Jet.Twin.wide
+#print axioms RankCompetition.TR05.Jet.tied_max
 
 private def expected0 : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -4319,6 +4327,50 @@ private def expected : List (Name × List Name) :=
   (``RankCompetition.TR05.Jet.long_pair, [
     ``RankCompetition.TR05.Jet.of_narrow_core,
     ``RankCompetition.TR05.Jet.Replicate.two_long,
+    ``RankCompetition.TR05.Pair.infinite_of_test,
+    ``RankCompetition.TR05.Pair.angular]),
+  (``RankCompetition.TR05.Jet.Twin.equal_tail, [
+    ``RankCompetition.TR05.Jet.Twin.quarters,
+    ``RankCompetition.TR05.Jet.Twin.caps,
+    ``RankCompetition.TR05.Jet.Twin.route,
+    ``RankCompetition.TR05.Jet.Twin.spare_one,
+    ``RankCompetition.TR05.Jet.Twin.spare_three]),
+  (``RankCompetition.TR05.Jet.Twin.tiny_core, [
+    ``RankCompetition.TR05.Jet.Twin.equal_tail,
+    ``RankCompetition.TR05.Jet.Circuit.schedule_fit]),
+  (``RankCompetition.TR05.Jet.Twin.main_core, [
+    ``RankCompetition.TR05.Jet.Twin.all_pairs,
+    ``RankCompetition.TR05.Jet.Twin.equal_wide,
+    ``RankCompetition.TR05.Jet.Replicate.of_pair]),
+  (``RankCompetition.TR05.Jet.Twin.climb, [
+    ``RankCompetition.TR05.Jet.Twin.ceiling,
+    ``RankCompetition.TR05.Jet.Twin.base_cost,
+    ``RankCompetition.TR05.Jet.Twin.next_le,
+    ``RankCompetition.TR05.Jet.Replicate.ExistsAt.more,
+    ``RankCompetition.TR05.Jet.Replicate.ExistsAt.down]),
+  (``RankCompetition.TR05.Jet.Twin.small_choice, [
+    ``RankCompetition.TR05.Jet.Twin.single,
+    ``RankCompetition.TR05.Jet.Twin.fourth,
+    ``RankCompetition.TR05.Jet.Twin.nearest,
+    ``RankCompetition.TR05.Jet.Twin.rise,
+    ``RankCompetition.TR05.Jet.Twin.tiny,
+    ``RankCompetition.TR05.Jet.Twin.many,
+    ``RankCompetition.TR05.Jet.Twin.quadratic,
+    ``RankCompetition.TR05.Jet.Twin.climb]),
+  (``RankCompetition.TR05.Jet.Twin.few, [
+    ``RankCompetition.TR05.Jet.Twin.small_choice,
+    ``RankCompetition.TR05.Jet.Twin.tiny_core,
+    ``RankCompetition.TR05.Jet.largest,
+    ``RankCompetition.TR05.Jet.of_square_bound,
+    ``RankCompetition.TR05.Jet.of_frame]),
+  (``RankCompetition.TR05.Jet.Twin.wide, [
+    ``RankCompetition.TR05.Jet.Twin.main_core,
+    ``RankCompetition.TR05.Jet.of_narrow_core,
+    ``RankCompetition.TR05.Jet.of_large_core]),
+  (``RankCompetition.TR05.Jet.tied_max, [
+    ``RankCompetition.TR05.Jet.Twin.few,
+    ``RankCompetition.TR05.Jet.Twin.wide,
+    ``RankCompetition.TR05.Jet.Twin.choose_axes,
     ``RankCompetition.TR05.Pair.infinite_of_test,
     ``RankCompetition.TR05.Pair.angular])]
 
