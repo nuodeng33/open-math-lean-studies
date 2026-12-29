@@ -1,0 +1,70 @@
+import TurnsAssemble
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["GridTurns."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``GridTurns.complete ``GridTurns.two_directions
+  proofChain env ``GridTurns.complete ``GridTurns.all_paths_zero
+  proofChain env ``GridTurns.complete ``GridTurns.phase_input
+  proofChain env ``GridTurns.complete ``GridTurns.parity_mark
+  proofChain env ``GridTurns.complete ``GridTurns.phase_parity
+  proofChain env ``GridTurns.complete ``GridTurns.both_cuts
+  proofChain env ``GridTurns.complete ``GridTurns.cross_factor
+  proofChain env ``GridTurns.complete ``GridTurns.paired_zero
+  proofChain env ``GridTurns.complete ``GridTurns.sign_pair
+  proofChain env ``GridTurns.complete ``GridTurns.geo_pair
+  proofChain env ``GridTurns.complete ``GridTurns.same_target
+  proofChain env ``GridTurns.complete ``GridTurns.vertex_eq
+  proofChain env ``GridTurns.complete ``GridTurns.same_tilt
+  proofChain env ``GridTurns.complete ``GridTurns.different_rows
+  proofChain env ``GridTurns.complete ``GridTurns.prefix_inj
+  proofChain env ``GridTurns.complete ``GridTurns.mate_distinct
+  proofChain env ``GridTurns.complete ``GridTurns.flip_ne
+  proofChain env ``GridTurns.complete ``GridTurns.undo
+  proofChain env ``GridTurns.complete ``GridTurns.connected
+  proofChain env ``GridTurns.complete ``GridTurns.two_steps
+  proofChain env ``GridTurns.complete ``GridTurns.adjacent_symm
+  proofChain env ``GridTurns.complete ``GridTurns.adjacent_iff
+  proofChain env ``GridTurns.complete ``GridTurns.edge
+  proofChain env ``GridTurns.complete ``GridTurns.fill
+  proofChain env ``GridTurns.complete ``GridTurns.same_row
+  proofChain env ``GridTurns.complete ``GridTurns.bool_access
+  proofChain env ``GridTurns.complete ``GridTurns.flip_tilt
+  proofChain env ``GridTurns.complete ``GridTurns.change_tilt
+  proofChain env ``GridTurns.complete ``GridTurns.bounce_eq
+  proofChain env ``GridTurns.complete ``GridTurns.flip_row
+  proofChain env ``GridTurns.complete ``GridTurns.rank_formula
+  proofChain env ``GridTurns.complete ``GridTurns.tag_count
+  proofChain env ``GridTurns.ranks ``GridTurns.rank_formula
+  proofChain env ``GridTurns.diff_middle ``GridTurns.step_inj
+  proofChain env ``GridTurns.diff_middle ``GridTurns.prefix_inj
+  proofChain env ``GridTurns.both_signs ``GridTurns.both_cuts
+  proofChain env ``GridTurns.both_signs ``GridTurns.cross_factor
+  proofChain env ``GridTurns.both_signs ``GridTurns.parity_mark
+  proofChain env ``GridTurns.off_diag ``GridTurns.bit_relation
+  proofChain env ``GridTurns.all_edges ``GridTurns.step_back
+  proofChain env ``GridTurns.all_edges ``GridTurns.adjacent_symm

@@ -1,0 +1,103 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+TurnsLabels b8d19a350219988561720f20e74a95ab6089f63dd874d3ca09d6c37cd7b07eac
+TurnsReach 4e6d54bb962faf553805372cc3bbca693c2edffeac54bea7620bb68d6b63e1c7
+TurnsConnect f2311a721292f2186dec8f95d35876038332cb4cc757d7bb8db4f0ecb517e56b
+TurnsDiamond a9b02df80ea8714bdef21b35bb98459ed6f615a7e2189539e929a58ee2dd642e
+TurnsZero 0f0ebf118f551bb4360ff0f9833c93422dc90a08ec11912e49f2c5e3e428821c
+TurnsPhase 625e99f315bf00023fd751f208900051e2d363399e49e1bb2cbddc2a1635e52a
+TurnsAssemble 82dc7203449950184bce0bd47669d849f24b58a43204e9b0be0dd025f2f64c03
+TurnsAudit 5aa4ada09f16da4eabdc5a19ae6b8fd65b5ed3700372b6b37787b1bed895089b
+'GridTurns.vertex_eq' does not depend on any axioms
+'GridTurns.tag_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTurns.step_back' depends on axioms: [Quot.sound]
+'GridTurns.prefix_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTurns.step_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTurns.adjacent_iff' depends on axioms: [Quot.sound]
+'GridTurns.adjacent_symm' depends on axioms: [Quot.sound]
+'GridTurns.bool_access' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTurns.bounce_eq' depends on axioms: [Quot.sound]
+'GridTurns.flip_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTurns.flip_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTurns.change_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTurns.same_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTurns.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTurns.edge' depends on axioms: [Quot.sound]
+'GridTurns.two_steps' depends on axioms: [Quot.sound]
+'GridTurns.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTurns.undo' depends on axioms: [propext]
+'GridTurns.flip_ne' does not depend on any axioms
+'GridTurns.same_tilt' does not depend on any axioms
+'GridTurns.same_target' depends on axioms: [Quot.sound]
+'GridTurns.different_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTurns.nonempty_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTurns.diff_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTurns.sign_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTurns.geo_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTurns.paired_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTurns.mate_distinct' depends on axioms: [propext]
+'GridTurns.all_paths_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTurns.parity_mark' does not depend on any axioms
+'GridTurns.phase_parity' does not depend on any axioms
+'GridTurns.cross_factor' depends on axioms: [propext, Quot.sound]
+'GridTurns.both_cuts' depends on axioms: [propext, Quot.sound]
+'GridTurns.both_signs' depends on axioms: [propext, Quot.sound]
+'GridTurns.bit_relation' depends on axioms: [Quot.sound]
+'GridTurns.off_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTurns.even_index' does not depend on any axioms
+'GridTurns.phase_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTurns.rank_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTurns.ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTurns.all_edges' depends on axioms: [Quot.sound]
+'GridTurns.two_directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTurns.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 43 declarations
+Clean build PASS (local files)
+Inspector e809019b805aa68f96b2a0c9cedd156b0de82cc38b1fd9557994801c2cfb4842
+GridTurns.complete -> GridTurns.two_directions
+GridTurns.complete -> GridTurns.two_directions -> GridTurns.all_paths_zero
+GridTurns.complete -> GridTurns.two_directions -> GridTurns.phase_input
+GridTurns.complete -> GridTurns.two_directions -> GridTurns.phase_input -> GridTurns.phase_parity -> GridTurns.parity_mark
+GridTurns.complete -> GridTurns.two_directions -> GridTurns.phase_input -> GridTurns.phase_parity
+GridTurns.complete -> GridTurns.two_directions -> GridTurns.phase_input -> GridTurns.both_cuts
+GridTurns.complete -> GridTurns.two_directions -> GridTurns.phase_input -> GridTurns.both_cuts -> GridTurns.cross_factor
+GridTurns.complete -> GridTurns.two_directions -> GridTurns.all_paths_zero -> GridTurns.paired_zero
+GridTurns.complete -> GridTurns.two_directions -> GridTurns.all_paths_zero -> GridTurns.paired_zero -> GridTurns.sign_pair
+GridTurns.complete -> GridTurns.two_directions -> GridTurns.all_paths_zero -> GridTurns.paired_zero -> GridTurns.geo_pair
+GridTurns.complete -> GridTurns.two_directions -> GridTurns.all_paths_zero -> GridTurns.paired_zero -> GridTurns.same_target
+GridTurns.complete -> GridTurns.connected -> GridTurns.adjacent_symm -> GridTurns.adjacent_iff -> GridTurns.vertex_eq
+GridTurns.complete -> GridTurns.two_directions -> GridTurns.all_paths_zero -> GridTurns.paired_zero -> GridTurns.same_target -> GridTurns.same_tilt
+GridTurns.complete -> GridTurns.two_directions -> GridTurns.phase_input -> GridTurns.different_rows
+GridTurns.complete -> GridTurns.two_directions -> GridTurns.phase_input -> GridTurns.different_rows -> GridTurns.prefix_inj
+GridTurns.complete -> GridTurns.two_directions -> GridTurns.all_paths_zero -> GridTurns.mate_distinct
+GridTurns.complete -> GridTurns.two_directions -> GridTurns.all_paths_zero -> GridTurns.mate_distinct -> GridTurns.flip_ne
+GridTurns.complete -> GridTurns.two_directions -> GridTurns.all_paths_zero -> GridTurns.undo
+GridTurns.complete -> GridTurns.connected
+GridTurns.complete -> GridTurns.connected -> GridTurns.two_steps
+GridTurns.complete -> GridTurns.connected -> GridTurns.adjacent_symm
+GridTurns.complete -> GridTurns.connected -> GridTurns.adjacent_symm -> GridTurns.adjacent_iff
+GridTurns.complete -> GridTurns.connected -> GridTurns.edge
+GridTurns.complete -> GridTurns.connected -> GridTurns.fill
+GridTurns.complete -> GridTurns.connected -> GridTurns.fill -> GridTurns.same_row
+GridTurns.complete -> GridTurns.connected -> GridTurns.fill -> GridTurns.bool_access
+GridTurns.complete -> GridTurns.connected -> GridTurns.fill -> GridTurns.same_row -> GridTurns.change_tilt -> GridTurns.flip_tilt
+GridTurns.complete -> GridTurns.connected -> GridTurns.fill -> GridTurns.same_row -> GridTurns.change_tilt
+GridTurns.complete -> GridTurns.connected -> GridTurns.fill -> GridTurns.same_row -> GridTurns.bounce_eq
+GridTurns.complete -> GridTurns.connected -> GridTurns.fill -> GridTurns.flip_row
+GridTurns.complete -> GridTurns.rank_formula
+GridTurns.complete -> GridTurns.rank_formula -> GridTurns.tag_count
+GridTurns.ranks -> GridTurns.rank_formula
+GridTurns.diff_middle -> GridTurns.step_inj
+GridTurns.diff_middle -> GridTurns.step_inj -> GridTurns.prefix_inj
+GridTurns.both_signs -> GridTurns.both_cuts
+GridTurns.both_signs -> GridTurns.both_cuts -> GridTurns.cross_factor
+GridTurns.both_signs -> GridTurns.parity_mark
+GridTurns.off_diag -> GridTurns.bit_relation
+GridTurns.all_edges -> GridTurns.step_back
+GridTurns.all_edges -> GridTurns.adjacent_symm
+Proof term paths PASS: 41
+Local module replay PASS 8
+leanchecker --fresh TurnsAudit
+replaying TurnsAudit with --fresh
+Kernel replay PASS
