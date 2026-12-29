@@ -768,6 +768,19 @@ open Lean
 #print axioms RankCompetition.TR05.Jet.Terminal.three
 #print axioms RankCompetition.TR05.Jet.three_short_long
 #print axioms RankCompetition.TR05.Jet.short_axis
+#print axioms RankCompetition.TR05.Jet.Terminal.Net.hidden
+#print axioms RankCompetition.TR05.Jet.Terminal.Net.Marked.full
+#print axioms RankCompetition.TR05.Jet.Terminal.Net.Valid.main_trial
+#print axioms RankCompetition.TR05.Jet.Terminal.Net.Valid.local_trial
+#print axioms RankCompetition.TR05.Jet.Terminal.Net.Streams.rank
+#print axioms RankCompetition.TR05.Jet.Terminal.Net.witness
+#print axioms RankCompetition.TR05.Jet.Terminal.Net.fit
+#print axioms RankCompetition.TR05.Jet.Terminal.Net.strip
+#print axioms RankCompetition.TR05.Jet.Terminal.uniform_strip
+#print axioms RankCompetition.TR05.Jet.of_network
+#print axioms RankCompetition.TR05.Jet.near_limit
+#print axioms RankCompetition.TR05.Jet.cyclic_interval
+#print axioms RankCompetition.TR05.Jet.divisible_interval
 
 private def expected0 : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -4343,8 +4356,7 @@ private def expected8 : List (Name × List Name) := [
   (``RankCompetition.TR05.Jet.of_square_bound, [
     ``RankCompetition.TR05.Jet.largest_range])]
 
-private def expected : List (Name × List Name) :=
-  expected0 ++ expected1 ++ expected2 ++ expected3 ++ expected4 ++ expected5 ++ expected6 ++ expected7 ++ expected8 ++ [
+private def expected9 : List (Name × List Name) := [
   (``RankCompetition.TR05.Jet.of_large_core, [
     ``RankCompetition.TR05.Jet.Replicate.big_product,
     ``RankCompetition.TR05.Jet.Replicate.extend,
@@ -4649,7 +4661,10 @@ private def expected : List (Name × List Name) :=
     ``RankCompetition.TR05.Jet.Triangle.Lift.long_margin,
     ``RankCompetition.TR05.Jet.Triangle.Lift.fourth,
     ``RankCompetition.TR05.Jet.Triangle.Lift.over,
-    ``RankCompetition.TR05.Jet.Twin.climb]),
+    ``RankCompetition.TR05.Jet.Twin.climb])]
+
+private def expected : List (Name × List Name) :=
+  expected0 ++ expected1 ++ expected2 ++ expected3 ++ expected4 ++ expected5 ++ expected6 ++ expected7 ++ expected8 ++ expected9 ++ [
   (``RankCompetition.TR05.Jet.Triangle.Lift.finite_range, [
     ``RankCompetition.TR05.Jet.Triangle.Lift.walk,
     ``RankCompetition.TR05.Jet.Triangle.Lift.check_rows,
@@ -4737,6 +4752,62 @@ private def expected : List (Name × List Name) :=
     ``RankCompetition.TR05.Jet.Terminal.hidden,
     ``RankCompetition.TR05.Jet.Terminal.together,
     ``RankCompetition.TR05.Jet.Terminal.Cycle.Streams.rank,
+    ``RankCompetition.TR05.Pair.infinite_of_test,
+    ``RankCompetition.TR05.Pair.angular]),
+  (``RankCompetition.TR05.Jet.Terminal.Net.hidden, [
+    ``RankCompetition.TR05.Jet.Terminal.measure,
+    ``RankCompetition.TR05.Jet.Terminal.canRead]),
+  (``RankCompetition.TR05.Jet.Terminal.Net.Marked.full, [
+    ``RankCompetition.TR05.Jet.Terminal.Net.Marked.all,
+    ``RankCompetition.TR05.Jet.Terminal.Net.Marked.one,
+    ``RankCompetition.TR05.Jet.Terminal.Net.Paid.uniform]),
+  (``RankCompetition.TR05.Jet.Terminal.Net.Valid.main_trial, [
+    ``RankCompetition.TR05.Jet.Terminal.Net.hidden,
+    ``RankCompetition.TR05.Jet.Terminal.Net.allocate,
+    ``RankCompetition.TR05.Jet.Terminal.Net.Marked.full,
+    ``RankCompetition.TR05.Jet.Terminal.Net.View.add_pieces,
+    ``RankCompetition.TR05.Jet.Terminal.Net.Valid.shelf]),
+  (``RankCompetition.TR05.Jet.Terminal.Net.Valid.local_trial, [
+    ``RankCompetition.TR05.Jet.Terminal.Net.Valid.main_trial,
+    ``RankCompetition.TR05.Jet.Terminal.Net.fill]),
+  (``RankCompetition.TR05.Jet.Terminal.Net.Streams.rank, [
+    ``RankCompetition.TR05.Jet.Terminal.Net.Valid.sum_bill,
+    ``RankCompetition.TR05.Jet.Terminal.Net.Streams.deliver,
+    ``RankCompetition.TR05.Jet.Terminal.Net.Streams.receive,
+    ``RankCompetition.TR05.Jet.Terminal.Net.Streams.second,
+    ``RankCompetition.TR05.Jet.Terminal.Net.leading,
+    ``RankCompetition.TR05.Jet.Terminal.Net.trailing]),
+  (``RankCompetition.TR05.Jet.Terminal.Net.witness, [
+    ``RankCompetition.TR05.Jet.Terminal.Net.Streams.rank,
+    ``RankCompetition.TR05.Jet.Terminal.Net.Valid.local_trial,
+    ``RankCompetition.TR05.Jet.Terminal.Net.together,
+    ``RankCompetition.TR05.Jet.Terminal.Net.firm_view,
+    ``RankCompetition.TR05.Jet.choose_parameter,
+    ``RankCompetition.TR05.Jet.Circuit.supply]),
+  (``RankCompetition.TR05.Jet.Terminal.Net.fit, [
+    ``RankCompetition.TR05.Jet.Terminal.Net.witness,
+    ``RankCompetition.TR05.Jet.lifted]),
+  (``RankCompetition.TR05.Jet.Terminal.Net.strip, [
+    ``RankCompetition.TR05.Jet.Terminal.final_strip]),
+  (``RankCompetition.TR05.Jet.Terminal.uniform_strip, [
+    ``RankCompetition.TR05.Jet.Terminal.periodic_strip]),
+  (``RankCompetition.TR05.Jet.of_network, [
+    ``RankCompetition.TR05.Jet.Terminal.Net.witness,
+    ``RankCompetition.TR05.Jet.below]),
+  (``RankCompetition.TR05.Jet.near_limit, [
+    ``RankCompetition.TR05.Jet.of_network,
+    ``RankCompetition.TR05.Jet.Terminal.Net.strip,
+    ``RankCompetition.TR05.Jet.Terminal.Net.View.pieces,
+    ``RankCompetition.TR05.Pair.infinite_of_test,
+    ``RankCompetition.TR05.Pair.angular]),
+  (``RankCompetition.TR05.Jet.cyclic_interval, [
+    ``RankCompetition.TR05.Jet.of_network,
+    ``RankCompetition.TR05.Jet.Terminal.periodic_strip,
+    ``RankCompetition.TR05.Jet.Terminal.Net.together]),
+  (``RankCompetition.TR05.Jet.divisible_interval, [
+    ``RankCompetition.TR05.Jet.of_network,
+    ``RankCompetition.TR05.Jet.Terminal.uniform_strip,
+    ``RankCompetition.TR05.Jet.Terminal.Net.Valid.local_trial,
     ``RankCompetition.TR05.Pair.infinite_of_test,
     ``RankCompetition.TR05.Pair.angular])]
 

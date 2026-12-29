@@ -346,6 +346,7 @@ import RankCompetition.TR05.JetTwinComplete
 import RankCompetition.TR05.JetTriangleResult
 import RankCompetition.TR05.JetTriangleLiftResult
 import RankCompetition.TR05.JetTerminalMain
+import RankCompetition.TR05.JetTerminalNetIntervals
 
 /-!
 Research results for the two problem statements. The exact target
