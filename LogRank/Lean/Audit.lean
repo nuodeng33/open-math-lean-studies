@@ -455,6 +455,39 @@ open Lean
 #print axioms LogRank.Spread.lookup_menus
 #print axioms LogRank.Spread.coupled_extensions
 
+#print axioms LogRank.Periods.increment
+#print axioms LogRank.Periods.prepare
+#print axioms LogRank.Periods.union_increment
+#print axioms LogRank.Periods.large
+#print axioms LogRank.Periods.binary_protocol
+#print axioms LogRank.Periods.public_bound
+#print axioms LogRank.Periods.generated
+#print axioms LogRank.Periods.average
+#print axioms LogRank.Periods.average_converse
+#print axioms LogRank.Periods.seen_iff
+#print axioms LogRank.Periods.visible_protocol
+#print axioms LogRank.Periods.all_but
+#print axioms LogRank.Periods.claim_iff_observed
+
+#print axioms LogRank.Motion.common_list
+#print axioms LogRank.Motion.alternate
+#print axioms LogRank.Motion.binary
+#print axioms LogRank.Motion.private_action
+#print axioms LogRank.Motion.public_gap
+#print axioms LogRank.Motion.navigation
+#print axioms LogRank.Motion.private_set
+#print axioms LogRank.Motion.private_observed
+#print axioms LogRank.Motion.mean_private
+#print axioms LogRank.Motion.mean_full
+#print axioms LogRank.Motion.grows_price
+#print axioms LogRank.Switchboard.rank_board
+#print axioms LogRank.Switchboard.misses
+#print axioms LogRank.Switchboard.Extends.count
+#print axioms LogRank.Switchboard.obstruction
+#print axioms LogRank.Switchboard.inherited
+#print axioms LogRank.Switchboard.Costly.lower
+#print axioms LogRank.Switchboard.examples
+
 private def checkList0 : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -4059,10 +4092,318 @@ private def checkList18 : List (Name × List Name) := [
     ``LogRank.Spread.compatible,
     ``LogRank.Spread.split_compatible,
     ``LogRank.Spread.characterization,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Periods.increment, [
+    ``LogRank.Periods.common_periods,
+    ``LogRank.Periods.periods,
+    ``LogRank.Periods.shared_probe,
+    ``LogRank.Periods.good_test,
+    ``LogRank.Periods.mean_score,
+    ``LogRank.Periods.trace_total,
+    ``LogRank.Periods.lone_trace,
+    ``LogRank.Periods.chain_cancel,
+    ``LogRank.Periods.repeated_count,
+    ``LogRank.Periods.paired_letters,
+    ``LogRank.Periods.walk_compare,
+    ``LogRank.Periods.entry_bill,
+    ``LogRank.Periods.energy_formula,
+    ``LogRank.Periods.balance,
+    ``LogRank.Periods.balanced_slice,
+    ``LogRank.Periods.bias_count,
+    ``LogRank.Periods.flat_response,
+    ``LogRank.Periods.walk_shift]),
+  (``LogRank.Periods.prepare, [
+    ``LogRank.Periods.deficit,
+    ``LogRank.Periods.cooling,
+    ``LogRank.Periods.Stage.next,
+    ``LogRank.Periods.halve_det,
+    ``LogRank.Periods.orthonormal,
+    ``LogRank.Periods.reweight,
+    ``LogRank.Periods.integer_volume,
+    ``LogRank.Periods.selection,
+    ``LogRank.Periods.small_volume,
+    ``LogRank.Periods.sign_size,
+    ``LogRank.Periods.charge_hit]),
+  (``LogRank.Periods.union_increment, [
+    ``LogRank.Periods.increment,
+    ``LogRank.Periods.union_effect,
+    ``LogRank.Periods.effect,
+    ``LogRank.Periods.lift_mean,
+    ``LogRank.Periods.lift_action,
+    ``LogRank.Periods.lift_mul,
+    ``LogRank.Periods.stack_max,
+    ``LogRank.Periods.stack_min,
+    ``LogRank.Periods.frequent_read,
+    ``LogRank.Compression.Shrink.minimal,
+    ``LogRank.Compression.shrink_exists,
+    ``LogRank.Angle.frameOfSpace,
+    ``LogRank.Compression.en_mono]),
+  (``LogRank.Periods.large, [
+    ``LogRank.Periods.descent,
+    ``LogRank.Periods.debit,
+    ``LogRank.Periods.alternatives,
+    ``LogRank.Periods.faithful,
+    ``LogRank.Periods.size_coords,
+    ``LogRank.Periods.many_partners,
+    ``LogRank.Periods.quiet,
+    ``LogRank.Periods.contrast_rank,
+    ``LogRank.Periods.silent_bill,
+    ``LogRank.Periods.leaves,
+    ``LogRank.Periods.projected_spaces,
+    ``LogRank.Periods.double_member,
+    ``LogRank.Periods.prepare,
+    ``LogRank.Periods.test_gain,
+    ``LogRank.Periods.union_increment,
+    ``LogRank.Periods.Signs.restrict]),
+  (``LogRank.Periods.binary_protocol, [
+    ``LogRank.Periods.binary_signs,
+    ``LogRank.Periods.Fast.compute,
+    ``LogRank.Periods.large,
+    ``LogRank.Periods.from_block,
+    ``LogRank.Periods.constant_rows,
+    ``LogRank.Periods.shift_extract,
+    ``LogRank.Periods.translate_strip,
+    ``LogRank.Paths.signed_rank,
+    ``LogRank.sendLeft,
+    ``LogRank.Computes.swap,
+    ``LogRank.Extracts.library,
+    ``LogRank.Computes.covers,
+    ``LogRank.rank_restrict_rows,
+    ``LogRank.rank_cross]),
+  (``LogRank.Periods.public_bound, [
+    ``LogRank.Periods.difference,
+    ``LogRank.Periods.after_protocol,
+    ``LogRank.Periods.public_change]),
+  (``LogRank.Periods.generated, [
+    ``LogRank.Periods.Good.add,
+    ``LogRank.Periods.reachable,
+    ``LogRank.Periods.balance,
+    ``LogRank.Periods.overlap,
+    ``LogRank.Periods.disjoint_squares,
+    ``LogRank.Periods.entry_bill,
+    ``LogRank.Periods.total_mass]),
+  (``LogRank.Periods.average, [
+    ``LogRank.Periods.quantile,
+    ``LogRank.Periods.avg_half,
+    ``LogRank.Periods.from_dense,
+    ``LogRank.Periods.generated,
+    ``LogRank.Periods.compute_cosets,
+    ``LogRank.Periods.Fast.compute]),
+  (``LogRank.Periods.average_converse, [
+    ``LogRank.Periods.public_bound]),
+  (``LogRank.Periods.seen_iff, [
+    ``LogRank.Periods.faithful_menu]),
+  (``LogRank.Periods.visible_protocol, [
+    ``LogRank.Periods.seen_iff,
+    ``LogRank.Periods.from_one,
+    ``LogRank.Periods.change_height,
+    ``LogRank.Periods.from_dense,
+    ``LogRank.Panels.one_cover,
+    ``LogRank.Translates.change_rank,
+    ``LogRank.MenuObservation.decode,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Periods.all_but, [
+    ``LogRank.Periods.unseen,
+    ``LogRank.Periods.visible_protocol,
+    ``LogRank.MenuObservation.gap,
+    ``StructureCompetition.exists_max_infDist_globalClosure,
+    ``StructureCompetition.W_antitone]),
+  (``LogRank.Periods.claim_iff_observed, [
+    ``LogRank.Periods.observed_of_claim,
+    ``LogRank.Periods.claim_of_observed,
+    ``LogRank.Periods.realize,
+    ``LogRank.Periods.Realized.compute,
+    ``LogRank.Periods.Pack.compute,
+    ``LogRank.Periods.visible_protocol,
+    ``LogRank.Periods.grows_total,
+    ``LogRank.Periods.grows_block,
+    ``LogRank.claim_iff_polyCost,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover,
+    ``LogRank.MenuObservation.encode,
+    ``LogRank.Panels.one_cover])]
+
+private def checkList19 : List (Name × List Name) := [
+  (``LogRank.Motion.common_list, [
+    ``LogRank.Motion.dictionary,
+    ``LogRank.Motion.catalog_card,
+    ``LogRank.Motion.coarser,
+    ``LogRank.Motion.heavy_count,
+    ``LogRank.Motion.cut_price,
+    ``LogRank.Motion.discard_estimate,
+    ``LogRank.Motion.read_discard,
+    ``LogRank.Motion.baseline,
+    ``LogRank.Periods.common_periods,
+    ``LogRank.Periods.walk_shift,
+    ``LogRank.Periods.balance,
+    ``LogRank.Periods.bias_count,
+    ``LogRank.Periods.entry_bill]),
+  (``LogRank.Motion.alternate, [
+    ``LogRank.Motion.detect,
+    ``LogRank.Motion.resolve,
+    ``LogRank.Motion.half_good,
+    ``LogRank.Motion.bad_hit,
+    ``LogRank.Motion.bad_count,
+    ``LogRank.Motion.silence_all,
+    ``LogRank.Motion.raise_price,
+    ``LogRank.Motion.gather,
+    ``LogRank.Motion.common_list,
+    ``LogRank.Motion.split_orbits,
+    ``LogRank.Periods.prepare,
+    ``LogRank.Periods.projected_spaces,
+    ``LogRank.Periods.frequent_read,
+    ``LogRank.Motion.fees]),
+  (``LogRank.Motion.binary, [
+    ``LogRank.Motion.Vertical.protocol,
+    ``LogRank.Motion.Vertical.all_blocks,
+    ``LogRank.Motion.Every.protocol,
+    ``LogRank.Motion.Every.limited,
+    ``LogRank.Motion.Every.half,
+    ``LogRank.Motion.Hit.block,
+    ``LogRank.Motion.Hit.sample,
+    ``LogRank.Motion.recover,
+    ``LogRank.Motion.two_queries,
+    ``LogRank.Motion.correct,
+    ``LogRank.Motion.recurse,
+    ``LogRank.Motion.alternate,
+    ``LogRank.Motion.Bundle.keep_part,
+    ``LogRank.Motion.Hit.up,
+    ``LogRank.Motion.pair_injective,
+    ``LogRank.Motion.enter,
+    ``LogRank.Motion.child_size,
+    ``LogRank.Motion.Vertical.along,
+    ``LogRank.Periods.iterations,
+    ``LogRank.direction_of_mono_blocks,
+    ``LogRank.rank_cross,
+    ``LogRank.Computes.swap,
+    ``LogRank.Computes.covers,
+    ``LogRank.Extracts.library,
+    ``LogRank.sendLeft,
+    ``LogRank.Periods.binary_signs]),
+  (``LogRank.Motion.private_action, [
+    ``LogRank.Motion.Acts.base,
+    ``LogRank.Motion.Acts.shared,
+    ``LogRank.Motion.Vertical.protocol,
+    ``LogRank.Motion.move_rank,
+    ``LogRank.Translates.change_rank,
+    ``LogRank.Paths.signed_rank]),
+  (``LogRank.Motion.public_gap, [
+    ``LogRank.Motion.private_menus,
+    ``LogRank.Motion.private_action,
+    ``LogRank.Motion.menus,
+    ``LogRank.Periods.from_one,
+    ``LogRank.Periods.unseen,
+    ``LogRank.MenuObservation.gap,
+    ``StructureCompetition.exists_max_infDist_globalClosure,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Motion.navigation, [
+    ``LogRank.Motion.navigate,
+    ``LogRank.Motion.chain_bits,
+    ``LogRank.Motion.chain,
+    ``LogRank.Motion.finish,
+    ``LogRank.Motion.privately,
+    ``LogRank.Motion.menus,
+    ``LogRank.Periods.difference,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Motion.private_set, [
+    ``LogRank.Motion.cheap_subgroup,
+    ``LogRank.Motion.trace_walk,
+    ``LogRank.Motion.Cheap.join,
+    ``LogRank.Motion.request,
+    ``LogRank.Motion.coset_cost,
+    ``LogRank.Motion.small_quotient,
+    ``LogRank.Motion.private_action,
+    ``LogRank.Motion.Acts.drift,
+    ``LogRank.Periods.Signs.restrict,
+    ``LogRank.Periods.overlap,
+    ``LogRank.sendRight]),
+  (``LogRank.Motion.private_observed, [
+    ``LogRank.Motion.private_set,
+    ``LogRank.MenuObservation.decode,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Motion.mean_private, [
+    ``LogRank.Motion.triangle,
+    ``LogRank.Motion.subadditive,
+    ``LogRank.Motion.private_action]),
+  (``LogRank.Motion.mean_full, [
+    ``LogRank.Motion.triangle,
+    ``LogRank.Periods.Fast.compute]),
+  (``LogRank.Motion.grows_price, [
+    ``LogRank.Motion.grows_charge,
+    ``LogRank.Motion.grows_private,
+    ``LogRank.Motion.grows_stages,
+    ``LogRank.Periods.Grows.pow]),
+  (``LogRank.Switchboard.rank_board, [
+    ``LogRank.Switchboard.rank_total,
+    ``LogRank.Switchboard.rank_block,
+    ``LogRank.rank_sub]),
+  (``LogRank.Switchboard.misses, [
+    ``LogRank.Switchboard.two_rises,
+    ``LogRank.Switchboard.climb,
+    ``LogRank.Switchboard.unit_interval]),
+  (``LogRank.Switchboard.Extends.count, [
+    ``LogRank.Switchboard.excess,
+    ``LogRank.Switchboard.answer_codes,
+    ``LogRank.Switchboard.mixed_values,
+    ``LogRank.Switchboard.kills,
+    ``LogRank.matrix_row_separator]),
+  (``LogRank.Switchboard.obstruction, [
+    ``LogRank.Switchboard.Common.separation,
+    ``LogRank.Switchboard.translations,
+    ``LogRank.Switchboard.Common.reduction,
+    ``LogRank.Switchboard.Common.dominates,
+    ``LogRank.Switchboard.reduce_cost,
+    ``LogRank.Switchboard.recover,
+    ``LogRank.Switchboard.decode,
+    ``LogRank.Switchboard.Extends.count,
+    ``LogRank.Switchboard.predict,
+    ``LogRank.Switchboard.axis_equal,
+    ``LogRank.Switchboard.increments,
+    ``LogRank.Switchboard.reply,
+    ``LogRank.Switchboard.labels,
+    ``LogRank.Switchboard.select,
+    ``LogRank.Switchboard.half,
+    ``LogRank.Switchboard.incidence,
+    ``LogRank.Switchboard.word_loss,
+    ``LogRank.Switchboard.misses,
+    ``LogRank.Extracts.library,
+    ``LogRank.column_card,
+    ``LogRank.sendRight]),
+  (``LogRank.Switchboard.inherited, [
+    ``LogRank.Switchboard.routed,
+    ``LogRank.Switchboard.mask_price,
+    ``LogRank.Switchboard.decode,
+    ``LogRank.Switchboard.Extends.count]),
+  (``LogRank.Switchboard.Costly.lower, [
+    ``LogRank.Panels.of_cover,
+    ``LogRank.Computes.covers]),
+  (``LogRank.Switchboard.examples, [
+    ``LogRank.Switchboard.assigned,
+    ``LogRank.Switchboard.fraction,
+    ``LogRank.Switchboard.room,
+    ``LogRank.Switchboard.cost,
+    ``LogRank.Switchboard.slack,
+    ``LogRank.Switchboard.rank_board,
+    ``LogRank.Switchboard.sub_board,
+    ``LogRank.Switchboard.depth_upper,
+    ``LogRank.Switchboard.board_cost,
+    ``LogRank.Switchboard.rigid,
+    ``LogRank.Switchboard.exceptional,
+    ``LogRank.Switchboard.one_target,
+    ``LogRank.Switchboard.incidence,
+    ``LogRank.Switchboard.misses,
+    ``LogRank.Switchboard.costly,
+    ``LogRank.Switchboard.inherited,
+    ``LogRank.Switchboard.Costly.of_panels,
+    ``LogRank.BlockLift.stable_family,
+    ``LogRank.BlockLift.many_panels,
+    ``LogRank.BlockLift.patch_size,
+    ``LogRank.BlockLift.noisy_visible,
+    ``LogRank.MenuObservation.gap,
+    ``StructureCompetition.exists_max_infDist_globalClosure,
     ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
 
 private def expected : List (Name × List Name) :=
-  [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18].flatten
+  [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19].flatten
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

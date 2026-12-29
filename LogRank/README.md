@@ -34,6 +34,69 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### Private changes and an obstruction for enlarged tables
+
+[Motion.binary](Lean/LogRank/MotionPrivate.lean) permits an arbitrary number of copies of a binary cube $G$. On $F:X\times(Q\times G)\to\{0,1\}$ suppose $F(x,q,0)=0$ and, for each fixed $t$, the table
+$$
+  F(x,q,y)\oplus F(x,q,t+y)
+$$
+has a deterministic protocol of cost at most $c$. It must work jointly for all $q,y$, which are known only on the column side. Then $D(F)\le\operatorname{Motion.charge}(H(r),c)$ where $r$ is the ordinary real 0/1 rank of $F$. This is a polynomial independent of $|Q|$ and $|G|$.
+
+* Let $\rho$ be an action of $G$ on any finite column set. If the change $f(x,y)\oplus f(x,\rho_t y)$ costs at most $c$ for every public $t$, [Motion.private_action](Lean/LogRank/MotionAction.lean) allows Bob to supply **both** $y$ and $t$ privately for cost $P(l,c)=\operatorname{Motion.charge}(2l+2,c)$ with $l=H(\operatorname{rank}_{\mathbb R}f)$. The private table has rank at most $(r+1)^2+1$ when $f$ has rank $r$. No freeness, transitivity or faithful action is needed. [A mean bound](Lean/LogRank/MotionAverage.lean) of $c$ suffices at cost $P(l,2c)$.
+* If the cheap shifts include any $S\subseteq G$ of density at least $2^{-b}$, [Motion.private_set](Lean/LogRank/MotionDense.lean) allows Bob to select any element of $S$ at cost $2b+c+P(l,(4b+6)c)$. The proof uses a [short walk](Lean/LogRank/MotionWalk.lean) and one [occupied coset index](Lean/LogRank/MotionCosets.lean). [Motion.grows_price](Lean/LogRank/MotionPolynomial.lean) checks polynomial growth.
+* [Motion.navigation](Lean/LogRank/MotionObserved.lean) allows different actions at successive steps. Suppose the column input can be reached from a starting point in a public list of size $2^b$ through $k$ such steps. Only Bob needs to know the starting point and the group element at each step. If every public change at each step has a one-color observation with $W(2^c)+2\delta<1$, then $D(f)\le b+1+k P(l,(c+2)(2l+2)+2)$. Conversely [Motion.public_gap](Lean/LogRank/MotionObserved.lean) turns a high cost of private change into a stable gap for both colors on at least one public change.
+
+**Proof map.** The [common list](Lean/LogRank/MotionCommon.lean) retains a bounded selection from the heavy frequencies of one matrix-valued test. [Discarding other frequencies](Lean/LogRank/MotionDiscard.lean) still permits a gain in density. The list works for every fiber. This allows [one subgroup](Lean/LogRank/MotionGather.lean) for a sufficiently large fraction of the fibers, with a different coset in each. The [descent](Lean/LogRank/MotionRecursion.lean) produces many pairs in common fibers whose XOR is constant on a row set. [Two public queries](Lean/LogRank/MotionRectangle.lean) then yield a monochromatic rectangle. An arbitrary pullback can repeat entire fibers and sample them at arbitrary private positions. [Hereditary rectangles](Lean/LogRank/MotionHereditary.lean) suffice for the protocol. The same sampling and Fourier estimates as for one cube enter the common-list argument.
+
+#### A reduction in the opposite direction
+
+For **every** $f:X\times Y\to\{0,1\}$ of rank $r$ and every positive integer $s$, [form the table](Lean/LogRank/BoardRank.lean)
+$$
+  F((j,x),(w,y))=f(x_{w_j},y),\qquad
+  j\in[s],\quad x\in X^4,\quad w\in[4]^s .
+$$
+Its rank lies between $r$ and $4sr$. Let $M$ be any table containing $F$ via row and column maps and with real 0/1 rank at most $\operatorname{rank} F + a$. Choose uniformly from any nonempty finite family of column maps $T_i$ of $M$. Suppose the distribution of $T_i z$ is the same for every $z$. If a fraction at least $2^{1-s}$ of the changes $M(x,z)\oplus M(x,T_i z)$ have cost at most $c$, then
+$$
+  D(f)\le c+H(r)+H(s)+3a+5.
+$$
+See [Common.reduction](Lean/LogRank/BoardBarrier.lean) and its specialization to translations on any finite group in additive notation. Each run calls one change protocol. Bob can select different cheap protocols for different input columns. The family can include noninvertible maps, and the cheap members need not have a common output distribution on their own.
+
+* [Four-entry mixed differences](Lean/LogRank/BoardDefect.lean) vanish on the old columns. The [rank calculation](Lean/LogRank/BoardExcess.lean) bounds the number of new test profiles by $5^a$. Subtract one reference column per profile. Every change of one coordinate now has an effect independent of the other coordinates. The difference takes values in $\{-1,0,1\}$, so [at most two coordinates](Lean/LogRank/BoardClimb.lean) can have a rise of one at each position $j$.
+* For a fixed endpoint at most $2^s$ of $4^s$ words fail everywhere. [Counting the incident pairs](Lean/LogRank/BoardTraffic.lean) shows that for each original column at least half of the cheap maps allow recovery by some word. A [small family of strips](Lean/LogRank/BoardReduction.lean) lets Bob select a public protocol along with a position, a coordinate, a profile and a bit. Alice uses [the reference restriction](Lean/LogRank/BoardRecover.lean) on the chosen axis. The word itself is never transmitted.
+
+#### A stable two-color lower bound on almost every public change
+
+[Switchboard.examples](Lean/LogRank/BoardFamily.lean) gives an unconditional family. For every integer $k\ge128$ set $m=2^{24}k$ and $p=5k$. One table $F$ satisfies
+$$
+  2^{m-1}\le\operatorname{rank}F\le2^{131332m},\qquad
+  m^2/2\le D(F)\le8192m^2+m+k+5.
+$$
+For **every** extension with rank increase at most $k$ and every family of column maps with common endpoint law, there is one exceptional set of fraction at most $2^{-2^k}$. Outside that set the following conclusions hold simultaneously for each change $N$.
+
+1. $D(N)+p\ge\lfloor m^2/2\rfloor$. Any cover of either color by $d$ rectangles with ordinary local rank at most $2^p$ on each full rectangle satisfies $2^p d\ge2^{\lfloor m^2/2\rfloor}$. Such rectangles may overlap and contain both colors.
+2. For each color and every positive budget $d$ with $2^p d<2^{\lfloor m^2/2\rfloor}$, the exact rectangle menu has error at least one and adaptive error zero. Every [valid observation](Lean/LogRank/MenuStable.lean) has $W(d)\ge1-2\delta$ and $W(d)-W_\infty\ge1-4\delta$. The [Lean proof](Lean/LogRank/BoardGap.lean) invokes the finite-cover and closure results of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336).
+
+The [exceptional count](Lean/LogRank/BoardExceptional.lean) uses $s=2^{k+1}$ to make a single map work simultaneously for all original columns. The messages give a correction of rank at most $2^p$. [Pull back the local panels](Lean/LogRank/BoardInheritance.lean) and use the same [resistant family](Lean/LogRank/PanelResistance.lean) as in the quadratic results below, based on the diagonal-count method of [Pabbaraju](https://arxiv.org/abs/2608.02533v2). This excludes a uniform reduction in cost by taking public differences on such extensions. The lower bound is quadratic in the rank bit-length, consistent with log-rank. The hypotheses on the increase in rank matter.
+
+### Interactive protocols for public differences on a binary group
+
+Let $g:X\times G\to\{0,1\}$, where $G$ is a full finite binary cube. Repeated column profiles are allowed. Write $r$ for the real rank of the 0/1 matrix, $l=H(r)=1+\lfloor\log_2 r\rfloor$ with $H(0)=1$, and
+$$
+  \Delta_t g(x,y)=g(x,y)\oplus g(x,t+y).
+$$
+The shift $t$ is public. For each fixed shift the parties may use an arbitrary interactive deterministic bit protocol. All bounds below use exact agreement on all input pairs.
+
+* [Periods.binary_protocol](Lean/LogRank/PeriodProtocol.lean). If every $D(\Delta_t g)\le c$, then $D(g)\le\operatorname{charge}(l,c)=O(((1+c)(1+l)^2)^6)$. In reverse, each derivative costs at most $2D(g)$.
+* [Periods.quantile and Periods.average](Lean/LogRank/PeriodDistribution.lean). It suffices that a fraction at least $2^{-b}$ of shifts have cost at most $c$. The conclusion is $D(g)\le 2b+l+\operatorname{charge}(l,(4b+6)c)$. A mean cost of at most $c$ gives this conclusion with $b=1$ and threshold $2(c+1)$. No bound on the number of distinct columns of a difference is required.
+* [Periods.claim_iff_observed](Lean/LogRank/PeriodCriterion.lean) uses the finite menus of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336). It reduces the original conjecture to the following **unproved** condition. There are fixed natural numbers $A,p$ such that every finite Boolean table $f$ with nonempty column domain, for $k=A H(\operatorname{rank}_{\mathbb R} f)^p$, admits a [completion](Lean/LogRank/PeriodExtension.lean) on a full binary cube. All original columns occur and the real 0/1 rank of the completion is at most $2^k$. On at least a $2^{-k}$ fraction of all shifts, one color of the difference admits a [menu observation](Lean/LogRank/MenuStable.lean) with $W(2^k)+2\delta<1$. The color, target, strategies and tolerance may change with the shift. The forward implication can simply repeat columns. The reverse implication also permits new columns.
+* [Periods.all_but](Lean/LogRank/PeriodObservation.lean). If $D(g)>2b+l+\operatorname{charge}(l,(4b+6)((c+2)(2l+2)+2))$, fewer than a $2^{-b}$ fraction of shifts are exceptional. At every other shift, for **both** colors and every valid observation, $W(2^c)\ge1-2\delta$ and $W(2^c)-W_\infty\ge1-4\delta$. The observed gap has content for $\delta<1/4$. An exact observation always exists. The proof calls the book's finite cover and global closure results through [decoding and gap estimates](Lean/LogRank/MenuStable.lean).
+
+**Proof map.** Choose actual basis rows of a current rank-$h$ sign subtable. [Thinning](Lean/LogRank/PeriodPrepare.lean) either lowers rank on a large strip or controls the fraction of retained directions concentrating on *every* subspace of dimension at most $h/8$. The argument uses repeated halving of a projection and [integral determinant separation](Lean/LogRank/PeriodDeficit.lean). If almost all rows agree up to a sign on many pairs of columns with a common endpoint, a [basis of differences](Lean/LogRank/PeriodQuiet.lean) gives a constant rectangle. Otherwise [two opposite-color leaves](Lean/LogRank/PeriodPairCover.lean) force the selected columns into a direction-dependent union of small subspaces.
+
+Tensor powers and [one positive contraction for the union](Lean/LogRank/PeriodSparse.lean) separate the average test for a fixed shift from that for a shift joining two surviving endpoints. A matrix sampling argument in the spirit of [Croot and Sisask](https://arxiv.org/abs/1003.2978) gives [common approximate periods](Lean/LogRank/PeriodCompare.lean). The verification expands ordered products, cancels singleton indices and uses a dyadic trace bound followed by scalar Fourier estimates. This forces a [coset with more than twice the current column density](Lean/LogRank/PeriodIncrement.lean). The proof charges increases of the log density deficit only to rank drops. The [descent](Lean/LogRank/PeriodDescent.lean) produces a large constant rectangle on every row subset against the whole column group. Two indices and one difference protocol finish the computation. For the quantile version, a [short walk](Lean/LogRank/PeriodDirections.lean) generates a subgroup with cheap differences and the column player selects a coset.
+
+All polynomial prices are natural-number expressions in [PeriodPrices](Lean/LogRank/PeriodPrices.lean), [PeriodProtocol](Lean/LogRank/PeriodProtocol.lean) and [PeriodSubgroup](Lean/LogRank/PeriodSubgroup.lean). There is no inference from low rank alone to the existence of the required cheap differences.
+
 ### Independent labels, column extensions and two coupled menus
 
 Let $f$ be a finite Boolean table with nonempty sides. A [division of cost $m$](Lean/LogRank/SpreadDivide.lean) consists of maps $p:X\to P$, $q:Y\to Q$, $|P||Q|\le m$, and local replies

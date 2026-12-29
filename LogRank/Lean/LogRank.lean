@@ -79,3 +79,5 @@ public import LogRank.BandsResult
 public import LogRank.ShiftOptimal
 public import LogRank.ShiftScale
 public import LogRank.SpreadSeparation
+public import LogRank.PeriodCriterion
+public import LogRank.BoardFamily
