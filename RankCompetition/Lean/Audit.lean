@@ -793,6 +793,17 @@ open Lean
 #print axioms RankCompetition.TR05.Jet.of_flexible
 #print axioms RankCompetition.TR05.Jet.short_four_long
 #print axioms RankCompetition.TR05.Jet.short_four
+#print axioms RankCompetition.TR05.Jet.Cluster.primary
+#print axioms RankCompetition.TR05.Jet.Cluster.secondary
+#print axioms RankCompetition.TR05.Jet.Cluster.Plan.Ready.local_test
+#print axioms RankCompetition.TR05.Jet.Cluster.Plan.Ready.combined
+#print axioms RankCompetition.TR05.Jet.Cluster.witness
+#print axioms RankCompetition.TR05.Jet.Cluster.fit
+#print axioms RankCompetition.TR05.Jet.Cluster.edge_ready
+#print axioms RankCompetition.TR05.Jet.Terminal.five_exact
+#print axioms RankCompetition.TR05.Jet.of_clusters
+#print axioms RankCompetition.TR05.Jet.short_five_long
+#print axioms RankCompetition.TR05.Jet.short_five
 
 private def expected0 : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -4882,6 +4893,61 @@ private def expected : List (Name × List Name) :=
     ``RankCompetition.TR05.Jet.Terminal.Net.many_passive,
     ``RankCompetition.TR05.Jet.Terminal.Net.Flexible.witness,
     ``RankCompetition.TR05.Jet.Terminal.Net.fee,
+    ``RankCompetition.TR05.Pair.infinite_of_test,
+    ``RankCompetition.TR05.Pair.angular]),
+  (``RankCompetition.TR05.Jet.Cluster.primary, [
+    ``RankCompetition.TR05.Jet.Cluster.Primary.together,
+    ``RankCompetition.TR05.Jet.Cluster.Primary.trial_independent,
+    ``RankCompetition.TR05.Jet.Circuit.common]),
+  (``RankCompetition.TR05.Jet.Cluster.secondary, [
+    ``RankCompetition.TR05.Jet.Circuit.rich.stock]),
+  (``RankCompetition.TR05.Jet.Cluster.Plan.Ready.local_test, [
+    ``RankCompetition.TR05.Jet.Cluster.Plan.Ready.left_axes,
+    ``RankCompetition.TR05.Jet.Cluster.Plan.Ready.arrivals,
+    ``RankCompetition.TR05.Jet.Cluster.Plan.Ready.internals,
+    ``RankCompetition.TR05.Jet.Cluster.Plan.fill,
+    ``RankCompetition.TR05.Jet.Cluster.primary,
+    ``RankCompetition.TR05.Jet.Cluster.secondary]),
+  (``RankCompetition.TR05.Jet.Cluster.Plan.Ready.combined, [
+    ``RankCompetition.TR05.Jet.Cluster.Plan.Ready.local_test,
+    ``RankCompetition.TR05.Jet.Cluster.Plan.Ready.total_weight,
+    ``RankCompetition.TR05.Jet.Cluster.Plan.firm_view,
+    ``RankCompetition.TR05.Jet.Circuit.common]),
+  (``RankCompetition.TR05.Jet.Cluster.witness, [
+    ``RankCompetition.TR05.Jet.Cluster.Plan.Ready.combined,
+    ``RankCompetition.TR05.Jet.Cluster.Plan.Carried.visible,
+    ``RankCompetition.TR05.Jet.Cluster.Plan.within,
+    ``RankCompetition.TR05.Jet.Cluster.Plan.between,
+    ``RankCompetition.TR05.Jet.Circuit.supply,
+    ``RankCompetition.TR05.Jet.choose_parameter]),
+  (``RankCompetition.TR05.Jet.Cluster.fit, [
+    ``RankCompetition.TR05.Jet.Cluster.witness,
+    ``RankCompetition.TR05.Jet.lifted]),
+  (``RankCompetition.TR05.Jet.Cluster.edge_ready, [
+    ``RankCompetition.TR05.Jet.Cluster.even_edge,
+    ``RankCompetition.TR05.Jet.Cluster.odd_edge,
+    ``RankCompetition.TR05.Jet.Cluster.Even.build]),
+  (``RankCompetition.TR05.Jet.Terminal.five_exact, [
+    ``RankCompetition.TR05.Jet.Terminal.Five.network,
+    ``RankCompetition.TR05.Jet.Terminal.Net.Valid.flexible]),
+  (``RankCompetition.TR05.Jet.of_clusters, [
+    ``RankCompetition.TR05.Jet.Cluster.witness,
+    ``RankCompetition.TR05.Jet.below]),
+  (``RankCompetition.TR05.Jet.short_five_long, [
+    ``RankCompetition.TR05.Jet.of_clusters,
+    ``RankCompetition.TR05.Jet.Cluster.edge_ready,
+    ``RankCompetition.TR05.Jet.Terminal.five_exact,
+    ``RankCompetition.TR05.Jet.of_flexible,
+    ``RankCompetition.TR05.Jet.Binomial.Mark5_5_15_16.result,
+    ``RankCompetition.TR05.Jet.Binomial.Mark5_7_11_18.result,
+    ``RankCompetition.TR05.Jet.Binomial.triple,
+    ``RankCompetition.TR05.Radix.Residue.sound]),
+  (``RankCompetition.TR05.Jet.short_five, [
+    ``RankCompetition.TR05.Jet.short_five_long,
+    ``RankCompetition.TR05.Jet.short_four,
+    ``RankCompetition.TR05.Jet.triangle_three,
+    ``RankCompetition.TR05.Jet.Cluster.witness,
+    ``RankCompetition.TR05.Jet.Terminal.Net.Flexible.witness,
     ``RankCompetition.TR05.Pair.infinite_of_test,
     ``RankCompetition.TR05.Pair.angular])]
 

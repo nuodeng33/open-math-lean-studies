@@ -348,6 +348,7 @@ import RankCompetition.TR05.JetTriangleLiftResult
 import RankCompetition.TR05.JetTerminalMain
 import RankCompetition.TR05.JetTerminalNetIntervals
 import RankCompetition.TR05.JetTerminalFlexAll
+import RankCompetition.TR05.JetClusterAll
 
 /-!
 Research results for the two problem statements. The exact target
