@@ -1,0 +1,88 @@
+import KumRead
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["KumData."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``KumData.translate ``KumData.center
+  proofChain env ``KumData.allRaw ``KumData.injective
+  proofChain env ``KumData.allRaw ``KumData.idR
+  proofChain env ``KumData.allRaw ``KumData.translate
+  proofChain env ``KumData.allRaw ``KumData.center
+  proofChain env ``KumData.allColumns ``KumData.injective
+  proofChain env ``KumData.allColumns ``KumData.idC
+  proofChain env ``KumData.allColumns ``KumData.recover
+  proofChain env ``KumData.twentyTwo ``KumData.allColumns
+  proofChain env ``KumData.twentyTwo ``KumData.injective
+  proofChain env ``KumData.twentyTwo ``KumData.idC
+  proofChain env ``KumData.twentyTwo ``KumData.recover
+  proofChain env ``KumData.Orbit.foldCast ``KumData.viaSum
+  proofChain env ``KumData.Orbit.ipCast ``KumData.Orbit.foldCast
+  proofChain env ``KumData.Orbit.length ``KumData.Orbit.sizes
+  proofChain env ``KumData.Orbit.length ``KumData.Orbit.ipCast
+  proofChain env ``KumData.Orbit.length ``KumData.Orbit.coords
+  proofChain env ``KumData.Orbit.totalCast ``KumData.viaSum
+  proofChain env ``KumData.Orbit.assemble ``KumData.Orbit.lowSum
+  proofChain env ``KumData.Orbit.assemble ``KumData.Orbit.medSum
+  proofChain env ``KumData.Orbit.assemble ``KumData.Orbit.fineSum
+  proofChain env ``KumData.Orbit.assemble ``KumData.Orbit.pairCast
+  proofChain env ``KumData.Orbit.linrow ``KumData.Orbit.split
+  proofChain env ``KumData.Orbit.linrow ``KumData.Orbit.units
+  proofChain env ``KumData.Orbit.linrow ``KumData.Orbit.foldCast
+  proofChain env ``KumData.Orbit.plan ``KumData.Orbit.assemble
+  proofChain env ``KumData.Orbit.plan ``KumData.Orbit.first
+  proofChain env ``KumData.Orbit.project ``KumData.Orbit.linrow
+  proofChain env ``KumData.Orbit.evalScore ``KumData.Orbit.project
+  proofChain env ``KumData.Orbit.exactScore ``KumData.Orbit.evalScore
+  proofChain env ``KumData.Orbit.exactScore ``KumData.Orbit.plan
+  proofChain env ``KumData.Orbit.exactScore ``KumData.Orbit.assemble
+  proofChain env ``KumData.Orbit.exactScore ``KumData.Orbit.length
+  proofChain env ``KumData.Orbit.individual ``KumData.Orbit.length
+  proofChain env ``KumData.Orbit.sharp ``KumData.Orbit.individual
+  proofChain env ``KumData.Orbit.sharp ``KumData.Orbit.exactScore
+  proofChain env ``KumData.Orbit.sharp ``KumData.Orbit.plan
+  proofChain env ``KumData.Orbit.sharp ``KumData.Orbit.length
+  proofChain env ``KumData.Orbit.commonScale ``KumData.Orbit.sharp
+  proofChain env ``KumData.Orbit.yes23 ``KumData.Orbit.commonScale
+  proofChain env ``KumData.Orbit.yes23 ``KumData.Orbit.sharp
+  proofChain env ``KumData.Orbit.yes23 ``KumData.Orbit.assemble
+  proofChain env ``KumData.Orbit.no22 ``KumData.Orbit.commonScale
+  proofChain env ``KumData.Orbit.no22 ``KumData.Orbit.sharp
+  proofChain env ``KumData.Orbit.no22 ``KumData.Orbit.exactScore
+  proofChain env ``KumData.Orbit.no22 ``KumData.Orbit.linrow
+  proofChain env ``KumData.Orbit.noUnit ``KumData.Orbit.commonScale
+  proofChain env ``KumData.Orbit.many ``KumData.Orbit.contracted
+  proofChain env ``KumData.Orbit.many ``KumData.Orbit.averaged
+  proofChain env ``KumData.Orbit.many ``KumData.Orbit.sharp
+  proofChain env ``KumData.Orbit.splitUnit ``KumData.Orbit.secant
+  proofChain env ``KumData.Orbit.commonLabel ``KumData.Orbit.common
+  proofChain env ``KumData.Orbit.readEquiv ``KumData.Orbit.commonLabel
+  proofChain env ``KumData.Orbit.fromMarks ``KumData.Orbit.sharp
+  proofChain env ``KumData.Orbit.fromMarks ``KumData.Orbit.common
+  proofChain env ``KumData.Orbit.sharpFromMarks ``KumData.Orbit.commonScale
+  proofChain env ``KumData.Orbit.sharpFromMarks ``KumData.Orbit.common
+  proofChain env ``KumData.Orbit.sharpFromMarks ``KumData.Orbit.exactScore
+  proofChain env ``KumData.Orbit.sharpFromMarks ``KumData.Orbit.plan
