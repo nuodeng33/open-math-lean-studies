@@ -36,7 +36,8 @@ theorem sound_relay (h : relay a b n r w k = true) : Allocated a b n r := by
     exact ⟨hx.1.1.1,hx.1.1.2,hx.1.2,hx.2⟩
   refine ⟨Fin n,inferInstance,D,Fintype.card_fin _,fun i => (he i).1,(mass (size w) n).trans ht,
     by simpa using hr,rotate_ne hone Nat.zero_lt_one,rotate_ne hkn hk,fun i => ?_,
-    fun i => (he i).2.1,fun i => (he i).2.2.1,fun i => (he i).2.2.2⟩
+    fun i => (he i).2.1,fun i => (he i).2.2.1.imp_right (fun h => h.trans (Nat.le_add_right ..)),
+    fun i => (he i).2.2.2⟩
   have hh := rotate_cases hkn i
   have hg := rotate_cases hone (rotation n k hkn i)
   intro eq

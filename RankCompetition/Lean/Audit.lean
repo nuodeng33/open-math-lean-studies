@@ -728,6 +728,18 @@ open Lean
 #print axioms RankCompetition.TR05.Jet.Twin.tall
 #print axioms RankCompetition.TR05.Jet.Twin.from_test
 #print axioms RankCompetition.TR05.Jet.equal_maximum
+#print axioms RankCompetition.TR05.Jet.Duo.reserve_end
+#print axioms RankCompetition.TR05.Jet.Triangle.Sizes.pack
+#print axioms RankCompetition.TR05.Jet.Triangle.Sizes.both
+#print axioms RankCompetition.TR05.Jet.Triangle.Sizes.route
+#print axioms RankCompetition.TR05.Jet.Triangle.Sizes.short
+#print axioms RankCompetition.TR05.Jet.Triangle.Sizes.big
+#print axioms RankCompetition.TR05.Jet.Triangle.Sizes.card_ok
+#print axioms RankCompetition.TR05.Jet.Triangle.checked
+#print axioms RankCompetition.TR05.Jet.Triangle.fit
+#print axioms RankCompetition.TR05.Jet.Triangle.triple
+#print axioms RankCompetition.TR05.Jet.triangle_three
+#print axioms RankCompetition.TR05.Jet.triangle_many
 
 private def expected0 : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -4321,10 +4333,10 @@ private def expected : List (Name × List Name) :=
     ``RankCompetition.TR05.Jet.comparable_all,
     ``RankCompetition.TR05.Jet.Duo.range]),
   (``RankCompetition.TR05.Jet.Duo.Data.active_overlap, [
-    ``RankCompetition.TR05.Jet.Duo.reserve_diag,
+    ``RankCompetition.TR05.Jet.Duo.reserve_end,
     ``RankCompetition.TR05.Jet.Duo.Data.View.shell_rank,
     ``RankCompetition.TR05.Jet.Duo.Data.View.small,
-    ``RankCompetition.TR05.Jet.Duo.Data.unused,
+    ``RankCompetition.TR05.Jet.Duo.Data.unused_end,
     ``RankCompetition.TR05.Jet.Duo.Data.avoid]),
   (``RankCompetition.TR05.Jet.Duo.Narrow.fill, [
     ``RankCompetition.TR05.Jet.Duo.shifted,
@@ -4497,6 +4509,71 @@ private def expected : List (Name × List Name) :=
     ``RankCompetition.TR05.Jet.Twin.tall,
     ``RankCompetition.TR05.Jet.Twin.substantial,
     ``RankCompetition.TR05.Jet.two_equal_largest_triple,
+    ``RankCompetition.TR05.Pair.infinite_of_test,
+    ``RankCompetition.TR05.Pair.angular]),
+  (``RankCompetition.TR05.Jet.Duo.reserve_end, [
+    ``RankCompetition.TR05.Jet.Duo.read_end]),
+  (``RankCompetition.TR05.Jet.Triangle.Sizes.pack, [
+    ``RankCompetition.TR05.Jet.Duo.first_cost,
+    ``RankCompetition.TR05.Jet.Duo.load_sum,
+    ``RankCompetition.TR05.Jet.Triangle.Sizes.pair]),
+  (``RankCompetition.TR05.Jet.Triangle.Sizes.both, [
+    ``RankCompetition.TR05.Jet.Triangle.Sizes.pack,
+    ``RankCompetition.TR05.Jet.Triangle.Sizes.digits,
+    ``RankCompetition.TR05.Jet.Triangle.Sizes.pay]),
+  (``RankCompetition.TR05.Jet.Triangle.Sizes.route, [
+    ``RankCompetition.TR05.Jet.Triangle.Sizes.both,
+    ``RankCompetition.TR05.Jet.Triangle.Sizes.steady]),
+  (``RankCompetition.TR05.Jet.Triangle.Sizes.short, [
+    ``RankCompetition.TR05.Jet.Triangle.small_0,
+    ``RankCompetition.TR05.Jet.Triangle.small_1,
+    ``RankCompetition.TR05.Jet.Triangle.small_2,
+    ``RankCompetition.TR05.Jet.Triangle.small_3,
+    ``RankCompetition.TR05.Jet.Triangle.Sizes.bounds,
+    ``RankCompetition.TR05.Jet.Triangle.Sizes.remainder]),
+  (``RankCompetition.TR05.Jet.Triangle.Sizes.big, [
+    ``RankCompetition.TR05.Jet.Triangle.Sizes.short,
+    ``RankCompetition.TR05.Jet.Triangle.Sizes.route,
+    ``RankCompetition.TR05.Jet.Triangle.Sizes.large_y,
+    ``RankCompetition.TR05.Jet.Triangle.Sizes.narrow,
+    ``RankCompetition.TR05.Jet.Duo.Narrow.fill]),
+  (``RankCompetition.TR05.Jet.Triangle.Sizes.card_ok, [
+    ``RankCompetition.TR05.Jet.Triangle.Sizes.smooth_ok,
+    ``RankCompetition.TR05.Jet.Triangle.Sizes.fixed,
+    ``RankCompetition.TR05.Jet.Triangle.Sizes.run,
+    ``RankCompetition.TR05.Jet.Triangle.rare_ok]),
+  (``RankCompetition.TR05.Jet.Triangle.checked, [
+    ``RankCompetition.TR05.Jet.Triangle.swept,
+    ``RankCompetition.TR05.Jet.Triangle.Sizes.limits,
+    ``RankCompetition.TR05.Jet.Triangle.range2,
+    ``RankCompetition.TR05.Jet.Triangle.range23,
+    ``RankCompetition.TR05.Jet.Triangle.range230,
+    ``RankCompetition.TR05.Jet.Triangle.check,
+    ``RankCompetition.TR05.Jet.Triangle.strip,
+    ``RankCompetition.TR05.Jet.Triangle.Sizes.card_ok]),
+  (``RankCompetition.TR05.Jet.Triangle.fit, [
+    ``RankCompetition.TR05.Jet.Twin.use_either,
+    ``RankCompetition.TR05.Jet.Replicate.of_pair,
+    ``RankCompetition.TR05.Jet.Duo.Data.active_overlap]),
+  (``RankCompetition.TR05.Jet.Triangle.triple, [
+    ``RankCompetition.TR05.Jet.Triangle.fit,
+    ``RankCompetition.TR05.Jet.Triangle.from_table,
+    ``RankCompetition.TR05.Jet.Triangle.Sizes.big,
+    ``RankCompetition.TR05.Jet.Triangle.Sizes.medium,
+    ``RankCompetition.TR05.Jet.Triangle.single_exception,
+    ``RankCompetition.TR05.Radix.Mod8_8_9_25.rank,
+    ``RankCompetition.TR05.Jet.of_frame]),
+  (``RankCompetition.TR05.Jet.triangle_three, [
+    ``RankCompetition.TR05.Jet.Triangle.triple,
+    ``RankCompetition.TR05.Jet.Triangle.checked,
+    ``RankCompetition.TR05.Jet.two_equal_largest_triple,
+    ``RankCompetition.TR05.Pair.infinite_of_test,
+    ``RankCompetition.TR05.Pair.angular]),
+  (``RankCompetition.TR05.Jet.triangle_many, [
+    ``RankCompetition.TR05.Jet.Triangle.many,
+    ``RankCompetition.TR05.Jet.Triangle.checked,
+    ``RankCompetition.TR05.Jet.of_large_core,
+    ``RankCompetition.TR05.Jet.equal_maximum,
     ``RankCompetition.TR05.Pair.infinite_of_test,
     ``RankCompetition.TR05.Pair.angular])]
 
