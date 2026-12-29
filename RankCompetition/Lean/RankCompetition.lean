@@ -237,6 +237,7 @@ import RankCompetition.NR01.GaleTenFinish56
 import RankCompetition.NR01.TransferTenComplete
 import RankCompetition.NR01.RegularForty
 import RankCompetition.NR01.ContactTrace
+import RankCompetition.TR05.JetHold
 
 /-!
 Research results for the two problem statements. The exact target

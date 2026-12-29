@@ -467,6 +467,8 @@ open Lean
 #print axioms RankCompetition.NR01.Public.competition_forty
 #print axioms RankCompetition.NR01.ContactTrace.opposite_pressure
 #print axioms RankCompetition.NR01.ContactTrace.consecutive
+#print axioms RankCompetition.TR05.Jet.simultaneous
+#print axioms RankCompetition.TR05.Jet.gain
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -3054,7 +3056,16 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.ContactTrace.tight]),
   (``RankCompetition.NR01.ContactTrace.consecutive, [
     ``RankCompetition.NR01.ContactTrace.floor_ratio,
-    ``RankCompetition.NR01.ContactTrace.ceiling_ratio])]
+    ``RankCompetition.NR01.ContactTrace.ceiling_ratio]),
+  (``RankCompetition.TR05.Jet.simultaneous, [
+    ``RankCompetition.TR05.Jet.correction,
+    ``RankCompetition.TR05.Jet.corrected_image,
+    ``RankCompetition.TR05.Jet.stationary]),
+  (``RankCompetition.TR05.Jet.gain, [
+    ``RankCompetition.TR05.Jet.simultaneous,
+    ``RankCompetition.TR05.Jet.contact_dimension,
+    ``RankCompetition.TR05.Jet.clustered,
+    ``RankCompetition.TR05.Jet.recover_limit])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
