@@ -102,3 +102,5 @@ public import LogRank.StatePickResult
 public import LogRank.ColumnCostCriterion
 public import LogRank.ProductRateCriterion
 public import LogRank.RootTableExact
+public import LogRank.BlockFourthExact
+public import LogRank.BlockLimitSeparation

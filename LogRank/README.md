@@ -36,6 +36,39 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### Ordered quadratic readouts and a fourth-moment condition
+
+Let $H=H(r)$ be the bit length of the ordinary real rank cap, with $H(0)=1$. With $k\ge1$ and $b\ge0$ natural, [BlockFourth.cost](Lean/LogRank/BlockFourthLocal.lean) proves
+$$
+    D(f)\le 65{,}000{,}000\,H^5 k + (H+1)b
+$$
+under the following condition. In every nonempty restriction find a further rectangle retaining at least $2^{-b}$ of **each** side and choose either orientation. The signs $S_{iy}=(-1)^{f(i,y)}$ on it have a representation in a space of dimension $n\le 2^H$ with
+$$
+ S_{iy}=\langle a_i,B_y\rangle,\qquad \mathbb E_y B_y B_y^\mathsf T=I .
+$$
+Such [coordinates exist](Lean/LogRank/BlockMomentWhite.lean) in the real rank of the sign table. In these coordinates require a list of at most $\lfloor\sqrt k\rfloor$ arbitrary real matrices $E_j$ such that
+$$
+ \mathbb E_y(B_y^\mathsf T M B_y)^2\le k\|M\|_F^2
+ \quad\text{whenever}\quad \langle M,E_j\rangle_F=0\quad\text{for all }j.
+$$
+[BlockFourth.claim_iff](Lean/LogRank/BlockFourthExact.lean) proves that the existence of natural constants $K,p\ge1$ allowing $b=k=K H^p$ uniformly is equivalent to the original conjecture. A short protocol gives a constant subrectangle for the easy implication. It is open here how to obtain this condition from rank alone.
+
+The proof also yields two less restrictive tests on a given table.
+
+* [BlockComm.protocol](Lean/LogRank/BlockCommProtocol.lean) and [bound_le](Lean/LogRank/BlockCommScale.lean) give the first term alone when **every** nonempty restriction has, in one orientation, unit $a_i$, $\mathbb E B_y B_y^\mathsf T\preceq I$, the same exact sign equation and dimension bound, and the following identity at at least $2^{-H}$ of the anchors $x$. For all rows $i$ and all input vectors $v$ it reads
+$$
+ \langle v,\Delta_i\rangle=\langle Rv,\Delta_i\rangle+
+      \sum_j(\Delta_i)_j\langle D_jv,\Delta_i\rangle,\qquad
+ \Delta_i=a_i-a_x,\qquad
+ \|R\|_F^2\le k,\quad \sum_j D_jD_j^\mathsf T\preceq k I .
+$$
+The matrices can change with the anchor. Each use of the recursion keeps only the second factor. A joint bound on the indicated **order** of the matrix products controls the next list of inputs.
+* [BlockMoment.protocol](Lean/LogRank/BlockMomentCost.lean) derives the identity from a signed third moment $T_x(v)=\mathbb E_y S_{xy}\langle v,B_y\rangle B_y B_y^\mathsf T$ in isotropic coordinates. For an arbitrary orthogonal projection $P$ it suffices that $\|T_x((I-P)v)\|_F^2\le k\|v\|^2$ and that the linear map $v\mapsto(\Delta_i^\mathsf T P T_x(v)P\Delta_i)_i$ have rank at most $k$. Indeed $\Delta_i^\mathsf T T_x(v)\Delta_i=-2\langle v,\Delta_i\rangle$ by the Boolean identity. Use the orthogonal projection $R$ onto the row space of that linear map. On $(I-R)v$ the ordered product $(I+P)T_x((I-R)v)(I-P)$ recovers the observed quadratic form. The symmetry of the three indices gives the [joint estimate](Lean/LogRank/BlockMomentAxis.lean). The fourth-moment assumption gives this test with $P$ projecting onto the span of $\mathbb E_y S_{xy}(B_y^\mathsf T E_j B_y)B_y$. The resulting [residual factors](Lean/LogRank/BlockFourthResidual.lean) through pairs of exceptional indices.
+
+For the quantitative step use $s=H+1$ and a block of $m+1$ copies of $(\sqrt s,a_i)/\sqrt{s+1}$ with $m=32(s+1)k$. Averaging one tangent vector over the [orthogonal placements](Lean/LogRank/BlockTiltMore.lean) makes its squared cost at most $\|v\|^2/(16k)$ and keeps the same scalar multiplier for every direction. After $H+1$ blocks the [sum estimate](Lean/LogRank/BlockQuadEstimate.lean) bounds the mean squared cost by $1+n/2^H\le2$. Each successful anchor has at least half its columns with [exact witnesses](Lean/LogRank/BlockCommMark.lean) of squared norm at most eight. Their shared alphabet has log size at most $388 H^3 k$. This gives an actual input to the per-column protocol.
+
+[Persistence](Lean/LogRank/BlockFourthSurvive.lean) gives a single nonempty parent rectangle above the displayed depth bound. All its subrectangles retaining $2^{-b}$ of both sides fail the ordered test in **both** orientations. The [fourth-moment violation](Lean/LogRank/BlockFourthObstruct.lean) there holds against every allowed exceptional list. The order of these restrictions matters. [BlockLimit.separation](Lean/LogRank/BlockLimitSeparation.lean) proves that the equality table of order $n$ has real bit rank $n$ and communication cost at most $H(n)+1$, yet even a **single** qualifying anchor on the whole table forces $n\le68k+1$. This rules out a direct whole-table assertion at polylogarithmic price.
+
 ### A two-thirds spectral test with independent choices of columns
 
 The [exact criterion](Lean/LogRank/RootTableExact.lean) uses a common parent rectangle and tests all subsequent subrectangles. Its input is the ordinary real rank bound $r$ on the bit matrix. Fix a natural $k\ge\max(3072,H(r))$ and write $u=16k^2$.
