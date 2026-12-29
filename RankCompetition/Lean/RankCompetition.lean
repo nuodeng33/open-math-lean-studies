@@ -330,6 +330,7 @@ import RankCompetition.NR01.SkewEquivalence
 import RankCompetition.NR01.SkewInvolution
 import RankCompetition.TR05.JetUnrestricted
 import RankCompetition.TR05.JetBelow
+import RankCompetition.NR01.ContactSparse
 
 /-!
 Research results for the two problem statements. The exact target

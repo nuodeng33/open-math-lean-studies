@@ -593,6 +593,16 @@ open Lean
 #print axioms RankCompetition.TR05.Jet.shrink
 #print axioms RankCompetition.TR05.Jet.below
 #print axioms RankCompetition.TR05.Jet.below_single
+#print axioms RankCompetition.NR01.ContactTrace.interval
+#print axioms RankCompetition.NR01.ContactTrace.short_block
+#print axioms RankCompetition.NR01.ContactTrace.Profile.arc
+#print axioms RankCompetition.NR01.ContactTrace.charge_count
+#print axioms RankCompetition.NR01.ContactTrace.request_bound
+#print axioms RankCompetition.NR01.ContactTrace.request_ten
+#print axioms RankCompetition.NR01.ContactTrace.request_four
+#print axioms RankCompetition.NR01.ContactTrace.quiet_passes
+#print axioms RankCompetition.NR01.ContactTrace.six_rows
+#print axioms RankCompetition.NR01.ContactTrace.sparse_alternative
 
 private def expected0 : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -3680,7 +3690,61 @@ private def expected : List (Name × List Name) :=
     ``RankCompetition.TR05.Jet.shrink,
     ``RankCompetition.TR05.Jet.of_partition]),
   (``RankCompetition.TR05.Jet.below_single, [
-    ``RankCompetition.TR05.Jet.below])]
+    ``RankCompetition.TR05.Jet.below]),
+  (``RankCompetition.NR01.ContactTrace.interval, [
+    ``RankCompetition.NR01.ContactTrace.direction,
+    ``RankCompetition.NR01.ContactTrace.travel,
+    ``RankCompetition.NR01.ContactTrace.bounded,
+    ``RankCompetition.NR01.ContactTrace.barrier,
+    ``RankCompetition.NR01.ContactTrace.push]),
+  (``RankCompetition.NR01.ContactTrace.short_block, [
+    ``RankCompetition.NR01.ContactTrace.growth,
+    ``RankCompetition.NR01.ContactTrace.recur,
+    ``RankCompetition.NR01.ContactTrace.weight_nonneg]),
+  (``RankCompetition.NR01.ContactTrace.Profile.arc, [
+    ``RankCompetition.NR01.ContactTrace.Profile.near,
+    ``RankCompetition.NR01.ContactTrace.Profile.four,
+    ``RankCompetition.NR01.ContactTrace.Profile.no_four,
+    ``RankCompetition.NR01.ContactTrace.Profile.chain]),
+  (``RankCompetition.NR01.ContactTrace.charge_count, [
+    ``RankCompetition.NR01.ContactTrace.Profile.arc,
+    ``RankCompetition.NR01.ContactTrace.charge.across,
+    ``RankCompetition.NR01.ContactTrace.charge.next,
+    ``RankCompetition.NR01.ContactTrace.charge.below]),
+  (``RankCompetition.NR01.ContactTrace.request_bound, [
+    ``RankCompetition.NR01.ContactTrace.charged,
+    ``RankCompetition.NR01.ContactTrace.forced_zero,
+    ``RankCompetition.NR01.ContactTrace.charge.hidden,
+    ``RankCompetition.NR01.ContactTrace.small_zero,
+    ``RankCompetition.NR01.ContactTrace.total_charges,
+    ``RankCompetition.NR01.ContactTrace.charge_count]),
+  (``RankCompetition.NR01.ContactTrace.request_ten, [
+    ``RankCompetition.NR01.ContactTrace.request_bound,
+    ``RankCompetition.NR01.ContactTrace.all_singletons,
+    ``RankCompetition.NR01.ContactTrace.singular_cost]),
+  (``RankCompetition.NR01.ContactTrace.request_four, [
+    ``RankCompetition.NR01.ContactTrace.request_bound,
+    ``RankCompetition.NR01.ContactTrace.all_singletons]),
+  (``RankCompetition.NR01.ContactTrace.quiet_passes, [
+    ``RankCompetition.NR01.ContactTrace.smaller,
+    ``RankCompetition.NR01.ContactTrace.persistent,
+    ``RankCompetition.NR01.ContactTrace.pressure_forward,
+    ``RankCompetition.NR01.ContactTrace.grid_forward,
+    ``RankCompetition.NR01.ContactTrace.tight_iff]),
+  (``RankCompetition.NR01.ContactTrace.six_rows, [
+    ``RankCompetition.NR01.ContactTrace.necessary_rows,
+    ``RankCompetition.NR01.ContactTrace.necessary,
+    ``RankCompetition.NR01.ContactTrace.quiet_passes,
+    ``RankCompetition.NR01.ContactTrace.request_ten]),
+  (``RankCompetition.NR01.ContactTrace.sparse_alternative, [
+    ``RankCompetition.NR01.ContactTrace.vertex_support,
+    ``RankCompetition.NR01.ContactTrace.row_live,
+    ``RankCompetition.NR01.ContactTrace.sparse_rows,
+    ``RankCompetition.NR01.ContactTrace.dim_floor,
+    ``RankCompetition.NR01.ContactTrace.form_of_bound,
+    ``RankCompetition.NR01.ContactTrace.quiet_passes,
+    ``RankCompetition.NR01.ContactTrace.request_ten,
+    ``RankCompetition.NR01.ContactTrace.request_four])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
