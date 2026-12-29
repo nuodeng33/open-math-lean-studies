@@ -673,6 +673,17 @@ open Lean
 #print axioms RankCompetition.TR05.Jet.of_schedule
 #print axioms RankCompetition.TR05.Jet.equal_triple
 #print axioms RankCompetition.TR05.Jet.all_equal
+#print axioms RankCompetition.TR05.Jet.Duo.Large.fill
+#print axioms RankCompetition.TR05.Jet.Duo.automatic
+#print axioms RankCompetition.TR05.Jet.Duo.range
+#print axioms RankCompetition.TR05.Jet.Duo.Data.active_rank
+#print axioms RankCompetition.TR05.Jet.Duo.Data.combined
+#print axioms RankCompetition.TR05.Jet.Duo.Data.Carried.visible
+#print axioms RankCompetition.TR05.Jet.Duo.witness
+#print axioms RankCompetition.TR05.Jet.Duo.fit
+#print axioms RankCompetition.TR05.Jet.of_allocation
+#print axioms RankCompetition.TR05.Jet.comparable
+#print axioms RankCompetition.TR05.Jet.comparable_scale
 
 private def expected0 : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -4176,7 +4187,57 @@ private def expected : List (Name × List Name) :=
     ``RankCompetition.TR05.Jet.equal_triple,
     ``RankCompetition.TR05.Jet.equal_sides,
     ``RankCompetition.TR05.Pair.infinite_of_test,
-    ``RankCompetition.TR05.Pair.angular])]
+    ``RankCompetition.TR05.Pair.angular]),
+  (``RankCompetition.TR05.Jet.Duo.Large.fill, [
+    ``RankCompetition.TR05.Jet.Duo.account,
+    ``RankCompetition.TR05.Jet.Duo.pay,
+    ``RankCompetition.TR05.Jet.Duo.load_sum,
+    ``RankCompetition.TR05.Jet.Duo.period,
+    ``RankCompetition.TR05.Jet.Duo.allowance,
+    ``RankCompetition.TR05.Jet.Duo.first_cost]),
+  (``RankCompetition.TR05.Jet.Duo.automatic, [
+    ``RankCompetition.TR05.Jet.Duo.tripled]),
+  (``RankCompetition.TR05.Jet.Duo.range, [
+    ``RankCompetition.TR05.Jet.Duo.scale]),
+  (``RankCompetition.TR05.Jet.Duo.Data.active_rank, [
+    ``RankCompetition.TR05.Jet.Duo.Data.View.received,
+    ``RankCompetition.TR05.Jet.Duo.Data.View.small,
+    ``RankCompetition.TR05.Jet.Circuit.rich.stock]),
+  (``RankCompetition.TR05.Jet.Duo.Data.combined, [
+    ``RankCompetition.TR05.Jet.Duo.Data.active_rank,
+    ``RankCompetition.TR05.Jet.Duo.Data.local_bound,
+    ``RankCompetition.TR05.Jet.Duo.Data.global_load,
+    ``RankCompetition.TR05.Jet.Duo.Data.holds,
+    ``RankCompetition.TR05.Jet.Circuit.common]),
+  (``RankCompetition.TR05.Jet.Duo.Data.Carried.visible, [
+    ``RankCompetition.TR05.Jet.Duo.Data.between,
+    ``RankCompetition.TR05.Jet.Duo.Data.within,
+    ``RankCompetition.TR05.Jet.Duo.Data.constant,
+    ``RankCompetition.TR05.Jet.Duo.Data.sent_x,
+    ``RankCompetition.TR05.Jet.Duo.Data.sent_y]),
+  (``RankCompetition.TR05.Jet.Duo.witness, [
+    ``RankCompetition.TR05.Jet.Duo.Data.combined,
+    ``RankCompetition.TR05.Jet.Duo.Data.Carried.visible,
+    ``RankCompetition.TR05.Jet.Circuit.supply,
+    ``RankCompetition.TR05.Jet.choose_parameter,
+    ``RankCompetition.TR05.Jet.separate_rows]),
+  (``RankCompetition.TR05.Jet.Duo.fit, [
+    ``RankCompetition.TR05.Jet.Duo.witness,
+    ``RankCompetition.TR05.Jet.lifted]),
+  (``RankCompetition.TR05.Jet.of_allocation, [
+    ``RankCompetition.TR05.Jet.Duo.witness,
+    ``RankCompetition.TR05.Jet.Duo.Data.Valid.sum_len,
+    ``RankCompetition.TR05.Jet.Duo.Data.Valid.few,
+    ``RankCompetition.TR05.Jet.below]),
+  (``RankCompetition.TR05.Jet.comparable, [
+    ``RankCompetition.TR05.Jet.of_allocation,
+    ``RankCompetition.TR05.Jet.Duo.automatic,
+    ``RankCompetition.TR05.Jet.Duo.Large.fill,
+    ``RankCompetition.TR05.Pair.infinite_of_test,
+    ``RankCompetition.TR05.Pair.angular]),
+  (``RankCompetition.TR05.Jet.comparable_scale, [
+    ``RankCompetition.TR05.Jet.comparable,
+    ``RankCompetition.TR05.Jet.Duo.range])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
