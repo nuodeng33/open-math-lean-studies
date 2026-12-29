@@ -1,0 +1,92 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+KummerForm af75ce4e6331390ff4b31a176329e61378f5832f5715fef4e31674c6939a4129
+KummerAxis 81daa65e89404b1347b3b8585f01521f38dcfe77f86f6b6e4a6765ceb0300a4b
+KummerSupport 75278bda68e9414ce58a1b5c27d83da14456294229d87f2035e9ec0e56c496b6
+KummerWall 3f70d0a241e48c46ae6d35fe4cc915ea898db2c4c54737f8bf6b3966904fce14
+KummerBranches 733eb94ac1d7b6d6177d2dfbfdd8cfa5548696654280a85a0ee3d7c9386401d7
+KummerTable f25966944db0686af5f2931681553a7450e51a8814ddf094b6c73cc83b803667
+KummerFixed 0d1e4520b4a1e6e9d0ea84d236dd8a7c7b20dfad1e93dcf7d6274a8bc178baa2
+KummerAudit 310cfad28e5250b0faa270709d8bb53c6b630b39d150161312ff74dabb2458fa
+'CurveLift.scaledForm' depends on axioms: [propext, Quot.sound]
+'CurveLift.boundA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.boundU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.boundZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.threeBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.smallSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.tinySquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.findAxis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.sixVectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.energyEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.walshEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.countEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.sixCharacters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.cannotMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.shortRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.sameDir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.avoidOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.crossed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.fewerUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.slopeSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.strictPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.combineTwists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.firstTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.rankIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.firstWeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.finalWeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.pointReadout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.eighthReadout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.fixedWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.exactPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.matchIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.oldPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveLift.atLeastSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 36 declarations
+Clean build PASS (local files)
+Inspector 4bdd838e8283f3c0c6a0987ec28e80dbf4269362a0bafeeeb8fd5b6e2065b17a
+CurveLift.threeBounds -> CurveLift.scaledForm
+CurveLift.threeBounds -> CurveLift.boundA
+CurveLift.threeBounds -> CurveLift.boundU
+CurveLift.threeBounds -> CurveLift.boundZ
+CurveLift.tinySquare -> CurveLift.smallSquare
+CurveLift.findAxis -> CurveLift.threeBounds
+CurveLift.findAxis -> CurveLift.residue
+CurveLift.findAxis -> CurveLift.tinySquare
+CurveLift.findAxis -> CurveLift.smallSquare
+CurveLift.sixVectors -> CurveLift.smallSquare
+CurveLift.walshEnergy -> CurveLift.energyEntry
+CurveLift.sixCharacters -> CurveLift.walshEnergy
+CurveLift.sixCharacters -> CurveLift.countEnergy
+CurveLift.cannotMatch -> CurveLift.sixCharacters
+CurveLift.cannotMatch -> CurveLift.sixCharacters -> CurveLift.walshEnergy -> CurveLift.energyEntry
+CurveLift.shortRoots -> CurveLift.findAxis
+CurveLift.shortRoots -> CurveLift.sixVectors
+CurveLift.sameDir -> CurveLift.shortRoots
+CurveLift.avoidOne -> CurveLift.sameDir
+CurveLift.avoidOne -> CurveLift.sameDir -> CurveLift.shortRoots -> CurveLift.findAxis -> CurveLift.threeBounds -> CurveLift.scaledForm
+CurveLift.inside -> CurveLift.fewerUpper
+CurveLift.inside -> CurveLift.slopeSplit
+CurveLift.centered -> CurveLift.combineTwists
+CurveLift.centered -> CurveLift.firstTwist
+CurveLift.finalWeights -> CurveLift.rankIdentity
+CurveLift.pointReadout -> CurveLift.finalWeights
+CurveLift.pointReadout -> CurveLift.centered
+CurveLift.eighthReadout -> CurveLift.finalWeights
+CurveLift.eighthReadout -> CurveLift.centered
+CurveLift.fixedWeight -> CurveLift.finalWeights
+CurveLift.fixedWeight -> CurveLift.centered
+CurveLift.exactPrice -> CurveLift.finalWeights
+CurveLift.exactPrice -> CurveLift.centered
+CurveLift.matchIff -> CurveLift.exactPrice
+CurveLift.oldPrice -> CurveLift.exactPrice
+CurveLift.atLeastSix -> CurveLift.sameDir
+CurveLift.atLeastSix -> CurveLift.sameDir -> CurveLift.shortRoots -> CurveLift.findAxis
+Proof term paths PASS: 37
+Local module replay PASS 8
+leanchecker --fresh KummerAudit
+replaying KummerAudit with --fresh
+Kernel replay PASS

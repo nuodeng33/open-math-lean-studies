@@ -1,0 +1,66 @@
+import KummerFixed
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["CurveLift."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``CurveLift.threeBounds ``CurveLift.scaledForm
+  proofChain env ``CurveLift.threeBounds ``CurveLift.boundA
+  proofChain env ``CurveLift.threeBounds ``CurveLift.boundU
+  proofChain env ``CurveLift.threeBounds ``CurveLift.boundZ
+  proofChain env ``CurveLift.tinySquare ``CurveLift.smallSquare
+  proofChain env ``CurveLift.findAxis ``CurveLift.threeBounds
+  proofChain env ``CurveLift.findAxis ``CurveLift.residue
+  proofChain env ``CurveLift.findAxis ``CurveLift.tinySquare
+  proofChain env ``CurveLift.findAxis ``CurveLift.smallSquare
+  proofChain env ``CurveLift.sixVectors ``CurveLift.smallSquare
+  proofChain env ``CurveLift.walshEnergy ``CurveLift.energyEntry
+  proofChain env ``CurveLift.sixCharacters ``CurveLift.walshEnergy
+  proofChain env ``CurveLift.sixCharacters ``CurveLift.countEnergy
+  proofChain env ``CurveLift.cannotMatch ``CurveLift.sixCharacters
+  proofChain env ``CurveLift.cannotMatch ``CurveLift.energyEntry
+  proofChain env ``CurveLift.shortRoots ``CurveLift.findAxis
+  proofChain env ``CurveLift.shortRoots ``CurveLift.sixVectors
+  proofChain env ``CurveLift.sameDir ``CurveLift.shortRoots
+  proofChain env ``CurveLift.avoidOne ``CurveLift.sameDir
+  proofChain env ``CurveLift.avoidOne ``CurveLift.scaledForm
+  proofChain env ``CurveLift.inside ``CurveLift.fewerUpper
+  proofChain env ``CurveLift.inside ``CurveLift.slopeSplit
+  proofChain env ``CurveLift.centered ``CurveLift.combineTwists
+  proofChain env ``CurveLift.centered ``CurveLift.firstTwist
+  proofChain env ``CurveLift.finalWeights ``CurveLift.rankIdentity
+  proofChain env ``CurveLift.pointReadout ``CurveLift.finalWeights
+  proofChain env ``CurveLift.pointReadout ``CurveLift.centered
+  proofChain env ``CurveLift.eighthReadout ``CurveLift.finalWeights
+  proofChain env ``CurveLift.eighthReadout ``CurveLift.centered
+  proofChain env ``CurveLift.fixedWeight ``CurveLift.finalWeights
+  proofChain env ``CurveLift.fixedWeight ``CurveLift.centered
+  proofChain env ``CurveLift.exactPrice ``CurveLift.finalWeights
+  proofChain env ``CurveLift.exactPrice ``CurveLift.centered
+  proofChain env ``CurveLift.matchIff ``CurveLift.exactPrice
+  proofChain env ``CurveLift.oldPrice ``CurveLift.exactPrice
+  proofChain env ``CurveLift.atLeastSix ``CurveLift.sameDir
+  proofChain env ``CurveLift.atLeastSix ``CurveLift.findAxis
