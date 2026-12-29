@@ -551,6 +551,33 @@ open Lean
 #print axioms LogRank.Condense.robust
 #print axioms LogRank.Condense.third
 
+#print axioms LogRank.Tally.pin
+#print axioms LogRank.Tally.child
+#print axioms LogRank.Tally.tree
+#print axioms LogRank.Tally.Miss.cover
+#print axioms LogRank.Tally.witness
+#print axioms LogRank.Tally.universal
+#print axioms LogRank.Tally.claim_iff_tests
+#print axioms LogRank.Tally.spectrum
+#print axioms LogRank.Tally.necessary
+#print axioms LogRank.Tally.quadratic
+#print axioms LogRank.Tally.from_observation
+
+#print axioms LogRank.Nested.common
+#print axioms LogRank.Nested.short_rare
+#print axioms LogRank.Nested.choose_list
+#print axioms LogRank.Nested.Good.uniform
+#print axioms LogRank.Nested.main
+#print axioms LogRank.Nested.Certified.transition
+#print axioms LogRank.Nested.successor
+#print axioms LogRank.PairedSample.sublists
+#print axioms LogRank.FlipTest.pick
+#print axioms LogRank.FlipTest.Resistant.signed
+#print axioms LogRank.FlipTest.Resistant.unsigned
+#print axioms LogRank.FlipTest.severe
+#print axioms LogRank.FlipTest.from_observed
+#print axioms LogRank.FlipTest.claim_iff_test
+
 private def checkList0 : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -5034,10 +5061,234 @@ private def checkList21 : List (Name × List Name) := [
     ``LogRank.Condense.robust,
     ``LogRank.Computes.pullInputs,
     ``LogRank.Subtable.outside,
-    ``LogRank.Polar.glue])]
+    ``LogRank.Polar.glue]),
+  (``LogRank.Tally.pin, [
+    ``LogRank.Tally.pin_size,
+    ``LogRank.Tally.bucket,
+    ``LogRank.Tally.expose,
+    ``LogRank.Tally.Trace.trans,
+    ``LogRank.Tally.Deck.record,
+    ``LogRank.Tally.Deck.same,
+    ``LogRank.Sample.fix_code,
+    ``LogRank.Subtable.restrict_pos]),
+  (``LogRank.Tally.child, [
+    ``LogRank.Tally.child_frame,
+    ``LogRank.Tally.extend,
+    ``LogRank.Tally.pin,
+    ``LogRank.Tally.capacity,
+    ``LogRank.Tally.Frame.project,
+    ``LogRank.Tally.replenish,
+    ``LogRank.Tally.hull_dim,
+    ``LogRank.Evasive.rank_twice,
+    ``LogRank.Evasive.total,
+    ``LogRank.Greedy.rrank_insert,
+    ``LogRank.rank_cross]),
+  (``LogRank.Tally.tree, [
+    ``LogRank.Tally.step,
+    ``LogRank.Tally.row,
+    ``LogRank.Tally.start,
+    ``LogRank.Tally.split,
+    ``LogRank.Tally.route,
+    ``LogRank.Tally.child,
+    ``LogRank.Tally.join,
+    ``LogRank.Tally.branch_reads,
+    ``LogRank.Tally.branch_bill,
+    ``LogRank.Polar.glue,
+    ``LogRank.Polar.transpose]),
+  (``LogRank.Tally.Miss.cover, [
+    ``LogRank.Tally.Miss.patch,
+    ``LogRank.Tally.allocation,
+    ``LogRank.Tally.Request.covers,
+    ``LogRank.Tally.extract,
+    ``LogRank.Tally.rectangle,
+    ``LogRank.Tally.leaf,
+    ``LogRank.Tally.paired,
+    ``LogRank.Tally.tree,
+    ``LogRank.Tally.volume,
+    ``LogRank.Tally.bill_le,
+    ``LogRank.Extracts.library,
+    ``LogRank.Literals.hull,
+    ``LogRank.row_card,
+    ``LogRank.column_card,
+    ``LogRank.reduced_covers]),
+  (``LogRank.Tally.witness, [
+    ``LogRank.Tally.Miss.cover,
+    ``LogRank.Tally.through,
+    ``LogRank.Tally.high,
+    ``LogRank.Tally.first,
+    ``LogRank.Tally.rank_square,
+    ``LogRank.Polar.corner,
+    ``LogRank.Evasive.minor,
+    ``LogRank.Evasive.upper]),
+  (``LogRank.Tally.universal, [
+    ``LogRank.Tally.from_cost,
+    ``LogRank.Tally.witness,
+    ``LogRank.Panels.one_cover]),
+  (``LogRank.Tally.claim_iff_tests, [
+    ``LogRank.Tally.tests_bound,
+    ``LogRank.Tally.downward,
+    ``LogRank.Tally.savings,
+    ``LogRank.Tally.interval,
+    ``LogRank.Tally.append_rank,
+    ``LogRank.Tally.witness,
+    ``LogRank.Panels.one_cover,
+    ``LogRank.Evasive.one_of_claim,
+    ``LogRank.claim_iff_polyCost]),
+  (``LogRank.Tally.spectrum, [
+    ``LogRank.Tally.hard_graph,
+    ``LogRank.Tally.partition,
+    ``LogRank.Tally.Unique.model,
+    ``LogRank.Tally.Graph.select,
+    ``LogRank.Tally.through,
+    ``LogRank.Tally.diag_frame,
+    ``LogRank.Tally.exhibit,
+    ``LogRank.Tally.diag_bound,
+    ``LogRank.Tally.separate,
+    ``LogRank.Tally.Unique.width,
+    ``LogRank.BlockLift.accepts_unique,
+    ``LogRank.BlockLift.same_read,
+    ``LogRank.BlockLift.board_bounds,
+    ``LogRank.BlockLift.cover_card,
+    ``LogRank.BlockLift.independence]),
+  (``LogRank.Tally.necessary, [
+    ``LogRank.Tally.exact_rank,
+    ``LogRank.Tally.spectrum]),
+  (``LogRank.Tally.quadratic, [
+    ``LogRank.Tally.within,
+    ``LogRank.Tally.spectrum,
+    ``LogRank.Tally.Exhibit.stable,
+    ``LogRank.Tally.Exhibit.upper,
+    ``LogRank.MenuObservation.half,
+    ``LogRank.MenuObservation.encode,
+    ``LogRank.MenuObservation.gap,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover,
+    ``StructureCompetition.exists_max_infDist_globalClosure]),
+  (``LogRank.Tally.from_observation, [
+    ``LogRank.Tally.witness,
+    ``LogRank.MenuObservation.encode,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Nested.common, [
+    ``LogRank.Nested.patched,
+    ``LogRank.Nested.room,
+    ``LogRank.Nested.start_trace,
+    ``LogRank.Tally.tree,
+    ``LogRank.Tally.diag_frame,
+    ``LogRank.Tally.volume]),
+  (``LogRank.Nested.short_rare, [
+    ``LogRank.Nested.scarce,
+    ``LogRank.Nested.stop,
+    ``LogRank.Nested.common,
+    ``LogRank.Nested.unique,
+    ``LogRank.Nested.old,
+    ``LogRank.Tally.leaf,
+    ``LogRank.Sample.leave,
+    ``LogRank.Sample.fix_code]),
+  (``LogRank.Nested.choose_list, [
+    ``LogRank.Nested.short_rare,
+    ``LogRank.Nested.copies_rare,
+    ``LogRank.Nested.crowded_rare,
+    ``LogRank.Nested.cut_small,
+    ``LogRank.Nested.tiny,
+    ``LogRank.Sample.product_lower]),
+  (``LogRank.Nested.Good.uniform, [
+    ``LogRank.Nested.Good.narrow,
+    ``LogRank.Nested.Good.zeros,
+    ``LogRank.Nested.Good.exact_rank,
+    ``LogRank.Nested.Good.full,
+    ``LogRank.Nested.Good.read,
+    ``LogRank.Nested.Good.distinct_inputs,
+    ``LogRank.Nested.unambiguous,
+    ``LogRank.Nested.ones,
+    ``LogRank.Tally.separate,
+    ``LogRank.Tally.diag_rank]),
+  (``LogRank.Nested.main, [
+    ``LogRank.Nested.exists_uniform,
+    ``LogRank.Nested.board,
+    ``LogRank.Nested.choose_list,
+    ``LogRank.Nested.Good.uniform,
+    ``LogRank.Nested.competition,
+    ``LogRank.Nested.Bounded.weight,
+    ``LogRank.Nested.Bounded.gap,
+    ``LogRank.Tally.partition,
+    ``LogRank.BlockLift.independent_card,
+    ``LogRank.MenuObservation.gap,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover,
+    ``StructureCompetition.exists_max_infDist_globalClosure]),
+  (``LogRank.Nested.Certified.transition, [
+    ``LogRank.MenuObservation.half,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Nested.successor, [
+    ``LogRank.Nested.raise]),
+  (``LogRank.PairedSample.sublists, [
+    ``LogRank.PairedSample.pairs_of_large,
+    ``LogRank.PairedSample.lists,
+    ``LogRank.PairedSample.repeats,
+    ``LogRank.PairedSample.short_rare,
+    ``LogRank.PairedSample.stop,
+    ``LogRank.PairedSample.common,
+    ``LogRank.PairedSample.fees,
+    ``LogRank.PairedSample.prepare,
+    ``LogRank.PairedSample.fixed_frame,
+    ``LogRank.PairedSample.select_rows,
+    ``LogRank.PairedSample.select_cols,
+    ``LogRank.PairedSample.all_lists,
+    ``LogRank.Tally.pin,
+    ``LogRank.Tally.tree]),
+  (``LogRank.FlipTest.pick, [
+    ``LogRank.FlipTest.rare,
+    ``LogRank.FlipTest.stop,
+    ``LogRank.FlipTest.tagged,
+    ``LogRank.FlipTest.fixed_color,
+    ``LogRank.FlipTest.lift_cap,
+    ``LogRank.BlockLift.change_cap,
+    ``LogRank.PairedSample.all_lists,
+    ``LogRank.PairedSample.common,
+    ``LogRank.Tally.tree,
+    ``LogRank.Tally.leaf,
+    ``LogRank.PairedSample.repeats]),
+  (``LogRank.FlipTest.Resistant.signed, [
+    ``LogRank.FlipTest.Resistant.parity_rank,
+    ``LogRank.FlipTest.represent,
+    ``LogRank.FlipTest.code,
+    ``LogRank.FlipTest.cost_change,
+    ``LogRank.FlipTest.reduce_rank,
+    ``LogRank.FlipTest.full_minor,
+    ``LogRank.FlipTest.parity_rows])]
+
+private def checkList22 : List (Name × List Name) := [
+  (``LogRank.FlipTest.Resistant.unsigned, [
+    ``LogRank.FlipTest.Resistant.parity_rank,
+    ``LogRank.FlipTest.parity_bound,
+    ``LogRank.FlipTest.reduce_rank]),
+  (``LogRank.FlipTest.severe, [
+    ``LogRank.FlipTest.existence,
+    ``LogRank.FlipTest.original,
+    ``LogRank.FlipTest.pick,
+    ``LogRank.FlipTest.Uniform.deletions,
+    ``LogRank.FlipTest.Uniform.independent,
+    ``LogRank.FlipTest.Resistant.pull,
+    ``LogRank.FlipTest.Resistant.signed,
+    ``LogRank.Nested.board,
+    ``LogRank.Tally.partition,
+    ``LogRank.Panels.one_cover]),
+  (``LogRank.FlipTest.from_observed, [
+    ``LogRank.FlipTest.from_cover,
+    ``LogRank.FlipTest.pick,
+    ``LogRank.PairedSample.pairs_of_large,
+    ``LogRank.MenuObservation.encode,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.FlipTest.claim_iff_test, [
+    ``LogRank.FlipTest.forward,
+    ``LogRank.FlipTest.backward,
+    ``LogRank.FlipTest.cover_of_test,
+    ``LogRank.FlipTest.from_cover,
+    ``LogRank.FlipTest.pick,
+    ``LogRank.FlipTest.Uniform.deletions,
+    ``LogRank.Panels.claim_iff_either,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
 
 private def expected : List (Name × List Name) :=
-  [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21].flatten
+  [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20, checkList21, checkList22].flatten
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

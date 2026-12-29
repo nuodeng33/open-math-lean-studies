@@ -87,3 +87,6 @@ public import LogRank.PolarShifts
 public import LogRank.EvasiveJoint
 public import LogRank.ResilientSaving
 public import LogRank.CondenseLinear
+public import LogRank.TallyScale
+public import LogRank.FlipTestCriterion
+public import LogRank.PairedSampleSublists

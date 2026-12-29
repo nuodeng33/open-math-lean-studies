@@ -34,6 +34,78 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### Exact depth after deletions and arbitrary flips by short labels
+
+Write $D$ for depth with a public answer at the leaf, $H(r)=1+\lfloor\log_2 r\rfloor$ for $r>0$, $H(0)=1$, and $C_c$ for the minimum number of monochromatic rectangles covering color $c$. All ranks without an indicated field are real ranks of the 0/1 matrices.
+
+**A family at the quadratic scale.** For each integer $a\ge2^{44}$ there exists a Boolean table $F$ of side $2^a$, with zero diagonal, rank $r$ and nonnegative rank at most $2^{B(2a+2)}$, where
+$$
+  B(j)=131328\max(16,4\lfloor\sqrt j\rfloor+6).
+$$
+[FlipTest.existence](Lean/LogRank/FlipTestBoard.lean) and [FlipTest.severe](Lean/LogRank/FlipTestSevere.lean) give $H(r)^2\le2^{44}a$ and $a+1\le (B(2a+2)+2)H(r)+2$. The same table has the following property.
+
+1. Independently delete up to one eighth of the rows and up to one eighth of the columns.
+2. Put $d=\lfloor a/2\rfloor$. Assign any $d$-bit label $u(x)$ to each remaining row and any $d$-bit label $v(y)$ to each remaining column. Choose any Boolean function $Q$ of the two labels.
+3. The modified table $F(x,y)\mathbin{\mathrm{xor}}Q(u(x),v(y))$ has depth **exactly $a+1$**. All choices may depend on the original table and the deletions. The labels are local descriptions of the changes and are not communicated as free messages in the protocol.
+
+This allows dense changes. It includes every Boolean replacement $G$ on the surviving rectangle for which the **real difference** $F-G$ has rank at most $d$. It also includes every change with binary mask of rank at most $d$ over $\mathbb F_2$. [Reduction of an integral minor](Lean/LogRank/FlipTestMinor.lean) bounds the latter rank by the former. [Counting profiles](Lean/LogRank/FlipTestParity.lean) and [tabulating the mask](Lean/LogRank/FlipTestProfile.lean) convert binary rank into two private labels. Only the mask uses the smaller field. In particular this result does not give a superquadratic separation in terms of the original log-rank.
+
+**Transfer to original inputs and smaller scales.** Suppose $r\le2^a$ bounds the rank of a given table. If $C_c>2^{33a+58}$ for **one** color $c$, [FlipTest.from_cover](Lean/LogRank/FlipTestExtract.lean) selects $2^a$ distinct original rows and columns with matching diagonal entries of color $c$. On this same ordered square, take any $4\le n\le a$ and $d\ge0$ with
+$$
+  2d\le n,\qquad 2^{d+6}(r+1)\le2^n .
+$$
+For **every** choice of between $3\cdot 2^{n-2}$ and $2^n$ matched positions, the resulting square retains depth $n+1$ under all changes by $d$-bit labels. [Unmatched rows and columns](Lean/LogRank/FlipTestOverlap.lean) can also be kept so long as the two lists have at least $3\cdot2^{n-2}$ common positions and the row side has at most $2^n$ positions. If an observed rectangle menu has $W(2^{33a+58})>2\delta$, [the same conclusion](Lean/LogRank/FlipTestExtract.lean) follows by the closed-neighborhood covering theorem in [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336).
+
+[PairedSample.sublists](Lean/LogRank/PairedSampleSublists.lean) gives the unchanged-answer version with $C_c>2^{16a+24}(2r+1)$ and $16r\le 2^n$, still for $4\le n\le a$ and $3\cdot2^{n-2}\le m\le 2^n$ matched positions. These claims are strongest when the cover logarithm is much larger than the logarithm of rank. The hypotheses do not ensure that the displayed ranges of smaller scales are nonempty for every parameter choice.
+
+**Counting argument.** A large cover gives a [finite distribution on matched cells](Lean/LogRank/PairedSampleSource.lean) on which every monochromatic rectangle of that color has small mass. For a putative cheap sample, [choose both bases from the sample](Lean/LogRank/PairedSamplePrepare.lean). Exposing the first basis costs at most $r$ positions. The second, of size $k$, is on the other side, so the remaining [tree](Lean/LogRank/TallyTree.lean) requires at most $2^{n-1}-k$ additional reads. This leaves at least $m-r-2^{n-1}$ free positions in a sample of length $m$. For arbitrary flips, [fix the Boolean function once](Lean/LogRank/FlipTestTagged.lean) and enlarge the alphabet of pairs by the two tags. Its truth table costs $2^{2d}$ bits and the tags cost $2dm$. The new rank is at most $2(r+1)(2^d+1)$ by the [exclusive-or rank estimate](Lean/LogRank/LabelChange.lean). Inside a common patch [fix the two tags](Lean/LogRank/FlipTestColor.lean) to get a large monochromatic rectangle in the original table. [One count](Lean/LogRank/FlipTestSample.lean) rules out any short sample in all the tested sublists and both projection collisions. The existence result uses the block construction following [Pabbaraju](https://arxiv.org/abs/2608.02533v2) for its sparse diagonal distribution.
+
+**Remaining target.** [FlipTest.claim_iff_test](Lean/LogRank/FlipTestCriterion.lean) proves that it would suffice to find fixed natural $A,p$ such that, for each rank cap $r$, one can choose a color $c$ and a length $2(H(r)+6)\le a\le A H(r)^p$ for which **every** table of side $2^a$, rank at most $r$ and diagonal $c$ permits a saving of one bit after some deletions and flips of the type in steps 1–3. This is equivalent to the general conjecture. No such choice is established. The examples constrain the usable scale even for zero diagonal.
+
+### One list across a whole interval of exact ranks
+
+In a separate construction, [Nested.main](Lean/LogRank/NestedSuccessor.lean) gives a single pair of lists of $2^a$ sets on $p=2^{B(a)}$ points for $a\ge2^{42}$. The lists are chosen before all of the following parameters.
+
+* Take any $1\le n\le a$, $r\ge p$, $m\ge0$ with $3\cdot2^n\le4(r+m)$ and $r+m\le2^n$. Select any ordered sublist of $m$ matched positions. Enlarge the ground set to $r$ and include all $r$ singletons on both sides.
+* For the [intersection matrix](Lean/LogRank/NestedKit.lean) of size $r+m$, the depth is $n+1$ and the ordinary rank, nonnegative rank and minimum size of a 1-cover are all $r$. All rows and all columns are distinct. The ones have a disjoint partition with $r$ rectangles. One can exchange any selected pair for an extra singleton, changing only its row and column after reindexing. [Nested.successor](Lean/LogRank/NestedSuccessor.lean) proves that the rank rises by one while depth stays fixed.
+* Put $L=\lfloor p/(15a+20)\rfloor$. In [the construction](Lean/LogRank/NestedLoads.lean), every zero rectangle hits at most $L$ of the $m$ matched zero cells. Even [fractional covers](Lean/LogRank/NestedWeight.lean) of the zeros with nonnegative weights of total mass $W$ satisfy $WL\ge m$. If $4r\le2^n$, [Nested.competition](Lean/LogRank/NestedGaps.lean) gives the stable menu gaps for color 0 at budget $2^{n-B(a)-1}$ and for color 1 at every positive budget below $r$. For admissible displacement $\delta<1/4$ and positive budget $k$, [the observed threshold](Lean/LogRank/NestedGaps.lean) satisfies $W\le1/2$ exactly when $r\le k$.
+
+The two constructions have different quantifiers. The shared-list result prescribes exact rank and keeps the singletons. The arbitrary-flip result allows independent deletions and only gives a rank bound.
+
+### Exact depth at prescribed rank
+
+Here $C_a(f)$ is the least number of monochromatic rectangles covering exactly the cells of color $a$, with overlaps allowed. The rank $r$ always refers to the real **0/1** matrix. Sending the answer counts towards the depth.
+
+**Full depth and full available rank on the same original square.** For every $n\ge1$, if
+$$
+   \max(C_0(f),C_1(f))>2^{4n+6},
+$$
+[Tally.witness](Lean/LogRank/TallyFinal.lean) chooses $2^n$ distinct original row indices and $2^n$ distinct original column indices whose restriction $F$ satisfies
+$$
+  D(F)=n+1,\qquad \operatorname{rank} F=\min(r,2^n).
+$$
+When $r\le2^n$ the square can be required to contain **any specified nonsingular corner of size $r$**. [Tally.Miss.cover](Lean/LogRank/TallyFrom.lean) gives the tradeoff for prescribing additional inputs. In particular this gives exact depth at a linear input-length scale whenever the logarithm of either cover number is at least a fixed positive fraction of $D(f)$. For arbitrary tables [Tally.from_cost](Lean/LogRank/TallyScale.lean) proves the same joint conclusion if
+$$
+     D(f)>(4n+8)\min(n,H(r))+2 .
+$$
+Here $H(s)=1+\lfloor\log_2 s\rfloor$ for $s>0$, $H(0)=1$. This strengthens the unconditional square-root extraction below for depth and rank. The restrictions with simultaneous resistance to changes have separate hypotheses. The case where **both** cover logarithms and the log-rank are sublinear in $D(f)$ remains a difficulty for [Mackenzie's exact linear-scale question, §7](https://arxiv.org/abs/2609.28691). No priority claim is intended.
+
+**How the count works.** Suppose all squares through a prescribed rank corner save the answer bit. For $t=n-1$, adding extra labels to that corner shows $r\le2^t$ by the [two color ranks](Lean/LogRank/TallyPatch.lean). Supply the two bases in advance and use $m=2^n-r$ ordered samples from any finite list of pairs. The two labels at a position can be arbitrarily correlated. Repeated labels are allowed in the count. [Padding](Lean/LogRank/TallyAvoid.lean) justifies testing them against the hypothesis on actual distinct indices.
+
+* At a node with budget $t+1$ and corner size $k$, the [tree argument](Lean/LogRank/TallyTree.lean) exposes at most $2^t-k$ new positions and spends at most $t2^t+5(2^t-1)-2t+n(2^t-k)$ bits. One bit fixes the speaker. [Routing](Lean/LogRank/TallyRoute.lean) the $k$ inherited basis labels of that speaker uses $k$ bits. At child ranks $k_0,k_1$ only $k_0+k_1-k$ new labels in total are needed. They [complete the two independent lists](Lean/LogRank/TallyChild.lean). Restrict the opposite basis and choose a subbasis for free. At a node with budget $t+2$, each child adds at most $2^t$ labels, so fixing the number costs at most $t+1$ bits per child. The [bounds telescope](Lean/LogRank/TallyBill.lean). A final rank-one patch is allowed two bits.
+* [Expose just the named positions](Lean/LogRank/TallyPin.lean). The [finite counting inequality](Lean/LogRank/TallyTrace.lean) composes along nested families, including the successive calls on the two children. It requires no conditional independence after adaptive selection. At the root at least $2^{n-1}$ positions remain unexposed. Thus a [common patch](Lean/LogRank/TallyMass.lean) of depth $n+1$ contains both labels of at least a $2^{-(2n+4)}$ fraction of the input pairs.
+* For pairs of the chosen color, a [single rectangle](Lean/LogRank/TallyRect.lean) captures a $2^{-(3n+5)}$ fraction. Apply this on each residual set of uncovered representative cells. There are at most $2^{2r}$ representative cells, so [greedy covering](Lean/LogRank/TallyCells.lean) needs at most $(2r+1)2^{3n+5}\le2^{4n+6}$ rectangles. Restore duplicates by pullback.
+
+**One test rank controls smaller ranks.** Suppose $r\le2^n$ and *every* square of side $2^n$ and exact rank $r$ has depth at most $n$. [Tally.savings and Tally.downward](Lean/LogRank/TallyExactRank.lean) give $C_a(f)\le2^{4n+6}$ for both colors and $D(f)\le(4n+8)H(s)+2$ for all tables of rank $s\le r$, regardless of their dimensions. Indeed [adjoining an identity block](Lean/LogRank/TallyDiag.lean) first raises the rank to $r$ without decreasing either cover number. When $s<r$ the subsequent restriction may use the added inputs. The cover-to-depth step is the one-color protocol discussed below. [Tally.claim_iff_tests](Lean/LogRank/TallyScale.lean) allows a larger test rank chosen separately for each requested cap $s\ge2$. Lengths $n\le A H(s)^p$ for fixed $A,p$ and test ranks in $[s,2^n]$ would imply the original conjecture with cost at most $(4A+10)H(s)^{p+1}$. The existence of these savings has not been proved.
+
+**Where a uniform saving fails.** Put $b(n)=131328\max(16,2\lfloor\sqrt n\rfloor+3)$. For every $n\ge1$ and **every integer** $2^{b(n)}\le r\le 2^n$, [Tally.spectrum](Lean/LogRank/TallySharp.lean) selects $2^n$ distinct cliques and $2^n$ distinct stable sets in a graph on $r$ vertices. Both lists contain all singletons. On the very same intersection matrix $F$, [Tally.Exhibit](Lean/LogRank/TallyIncidence.lean) gives
+$$
+  D(F)=n+1,\qquad \operatorname{rank}_{\mathbb R} F=\operatorname{rank}_+ F=C_1(F)=r .
+$$
+The ones admit a disjoint partition into $r$ rectangles. A copy of the order-$r$ identity survives, and no two rows or two columns are equal. The interval is nonempty in particular for $n\ge2^{38}$. For every positive $n$, taking $r=\min(2^n,2^{b(n)})$ and using the identity when needed gives the same numerical conclusions. The [proof](Lean/LogRank/TallyPartition.lean) uses the block construction below following [Pabbaraju](https://arxiv.org/abs/2608.02533v2). Its unambiguous one-rectangles supply graph vertices, and its large zero-cover number triggers the extraction through the singleton corner. This gives a quadratic lower example at maximum depth, consistent with the conjecture.
+
+**What uses the book.** [Tally.quadratic](Lean/LogRank/TallyBook.lean) gives $H(r)^2\le 2^{44}n$ and $n+1\le(H(r)+2)H(r)+2$ together with an exact stable transition for this same family. For every valid observation of the one-rectangle strategies and every $k>0$, $k\ge r$ implies $W(k)\le2\delta$, while $k<r$ implies $W(k)\ge1-2\delta$ and $W(k)-W_\infty\ge1-4\delta$. Hence for $\delta<1/4$ the test $W(k)\le1/2$ recovers $k\ge r$ exactly. In the opposite direction, on any input table a single observed color with $W(2^{4n+6})>2\delta$ suffices for [full depth with rank preservation](Lean/LogRank/TallyBook.lean). These observation statements use the finite-cover and closure theorems of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336). The paired-sample counting and ordinary rank estimates are independent of those theorems.
+
 ### Logarithmic additive loss at a linear input length
 
 For the same deterministic model, write $D=D(f)$ and $H(n)=1+\lfloor\log_2 n\rfloor$ for $n\ge1$. [Condense.linear](Lean/LogRank/CondenseLinear.lean) proves that for **every** positive $n$ with $3n<D$ there is a submatrix $G$ on $2^n$ distinct original row indices and $2^n$ distinct original column indices such that
