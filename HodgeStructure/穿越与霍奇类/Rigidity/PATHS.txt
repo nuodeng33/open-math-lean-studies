@@ -1,0 +1,49 @@
+import RigidityOrbit
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["ImageRigidity."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``ImageRigidity.twenty_two ``ImageRigidity.Pure.pull
+  proofChain env ``ImageRigidity.twenty_two ``ImageRigidity.Pure.product
+  proofChain env ``ImageRigidity.twenty_two ``ImageRigidity.Pure.no_cancellation
+  proofChain env ``ImageRigidity.twenty_two ``ImageRigidity.Pure.no_flag
+  proofChain env ``ImageRigidity.twenty_two ``ImageRigidity.ClassData.avoid
+  proofChain env ``ImageRigidity.twenty_two ``ImageRigidity.ClassData.complement
+  proofChain env ``ImageRigidity.twenty_two ``ImageRigidity.ClassData.spanning
+  proofChain env ``ImageRigidity.twenty_two ``ImageRigidity.ClassData.small_range
+  proofChain env ``ImageRigidity.twenty_two ``ImageRigidity.ClassData.image_eq
+  proofChain env ``ImageRigidity.twenty_two ``ImageRigidity.ClassData.dichotomy
+  proofChain env ``ImageRigidity.twenty_two ``ImageRigidity.ClassData.scalar
+  proofChain env ``ImageRigidity.twenty_two ``ImageRigidity.ClassData.slope
+  proofChain env ``ImageRigidity.twenty_two ``ImageRigidity.read_left
+  proofChain env ``ImageRigidity.twenty_two ``ImageRigidity.scalar_left
+  proofChain env ``ImageRigidity.twenty_two ``ImageRigidity.param_dimension
+  proofChain env ``ImageRigidity.twenty_two ``ImageRigidity.motion_free
+  proofChain env ``ImageRigidity.twenty_two ``ImageRigidity.motion_rank
+  proofChain env ``ImageRigidity.forty_two ``ImageRigidity.motion_rank
+  proofChain env ``ImageRigidity.ClassData.proportional ``ImageRigidity.ClassData.dichotomy
+  proofChain env ``ImageRigidity.ClassData.proportional ``ImageRigidity.ClassData.scalar

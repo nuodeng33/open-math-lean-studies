@@ -1,0 +1,56 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+RigidityTop b974172016e215ffff6faca84fbe812eea7a48cb3f81b7d819b1fd8333b95667
+RigidityFamily e517f1890c03164d1f377ea2cd9edecba62c41262b70a9a84338b272a91f5f1c
+RigidityEnd 489fab6f998a1ebd29cdcc2e7ec7e86f49d0bc749d80d522d56679dff2d7c374
+RigidityOrbit 065abee62a9fb41d598433c621c106d8dfc38fb98fdf34c5797b2d8d1b5ea5a6
+RigidityAudit 6365a6b21205edc7d301e56f88eeeb44862b62038821e66f3a8a489dc8844119
+'ImageRigidity.Pure.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ImageRigidity.Pure.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ImageRigidity.Pure.no_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ImageRigidity.Pure.no_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ImageRigidity.ClassData.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ImageRigidity.ClassData.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ImageRigidity.ClassData.spanning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ImageRigidity.ClassData.small_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ImageRigidity.ClassData.image_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ImageRigidity.ClassData.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ImageRigidity.ClassData.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ImageRigidity.ClassData.proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ImageRigidity.ClassData.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ImageRigidity.read_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ImageRigidity.scalar_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ImageRigidity.param_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ImageRigidity.motion_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ImageRigidity.motion_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ImageRigidity.forty_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ImageRigidity.twenty_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 20 declarations
+Clean build PASS (local files)
+Inspector a290792862362836f09216575836026d2b1d5c97ad3e7ae860ad0b348049d54b
+ImageRigidity.twenty_two -> ImageRigidity.motion_rank -> ImageRigidity.motion_free -> ImageRigidity.ClassData.slope -> ImageRigidity.ClassData.scalar -> ImageRigidity.ClassData.dichotomy -> ImageRigidity.ClassData.small_range -> ImageRigidity.ClassData.avoid -> ImageRigidity.Pure.no_flag -> ImageRigidity.Pure.pull
+ImageRigidity.twenty_two -> ImageRigidity.motion_rank -> ImageRigidity.motion_free -> ImageRigidity.ClassData.slope -> ImageRigidity.ClassData.scalar -> ImageRigidity.ClassData.dichotomy -> ImageRigidity.ClassData.small_range -> ImageRigidity.ClassData.avoid -> ImageRigidity.Pure.no_flag -> ImageRigidity.Pure.no_cancellation -> ImageRigidity.Pure.product
+ImageRigidity.twenty_two -> ImageRigidity.motion_rank -> ImageRigidity.motion_free -> ImageRigidity.ClassData.slope -> ImageRigidity.ClassData.scalar -> ImageRigidity.ClassData.dichotomy -> ImageRigidity.ClassData.small_range -> ImageRigidity.ClassData.avoid -> ImageRigidity.Pure.no_flag -> ImageRigidity.Pure.no_cancellation
+ImageRigidity.twenty_two -> ImageRigidity.motion_rank -> ImageRigidity.motion_free -> ImageRigidity.ClassData.slope -> ImageRigidity.ClassData.scalar -> ImageRigidity.ClassData.dichotomy -> ImageRigidity.ClassData.small_range -> ImageRigidity.ClassData.avoid -> ImageRigidity.Pure.no_flag
+ImageRigidity.twenty_two -> ImageRigidity.motion_rank -> ImageRigidity.motion_free -> ImageRigidity.ClassData.slope -> ImageRigidity.ClassData.scalar -> ImageRigidity.ClassData.dichotomy -> ImageRigidity.ClassData.small_range -> ImageRigidity.ClassData.avoid
+ImageRigidity.twenty_two -> ImageRigidity.motion_rank -> ImageRigidity.motion_free -> ImageRigidity.ClassData.slope -> ImageRigidity.ClassData.scalar -> ImageRigidity.ClassData.dichotomy -> ImageRigidity.ClassData.spanning -> ImageRigidity.ClassData.complement
+ImageRigidity.twenty_two -> ImageRigidity.motion_rank -> ImageRigidity.motion_free -> ImageRigidity.ClassData.slope -> ImageRigidity.ClassData.scalar -> ImageRigidity.ClassData.dichotomy -> ImageRigidity.ClassData.spanning
+ImageRigidity.twenty_two -> ImageRigidity.motion_rank -> ImageRigidity.motion_free -> ImageRigidity.ClassData.slope -> ImageRigidity.ClassData.scalar -> ImageRigidity.ClassData.dichotomy -> ImageRigidity.ClassData.small_range
+ImageRigidity.twenty_two -> ImageRigidity.motion_rank -> ImageRigidity.motion_free -> ImageRigidity.ClassData.slope -> ImageRigidity.ClassData.scalar -> ImageRigidity.ClassData.dichotomy -> ImageRigidity.ClassData.image_eq
+ImageRigidity.twenty_two -> ImageRigidity.motion_rank -> ImageRigidity.motion_free -> ImageRigidity.ClassData.slope -> ImageRigidity.ClassData.scalar -> ImageRigidity.ClassData.dichotomy
+ImageRigidity.twenty_two -> ImageRigidity.motion_rank -> ImageRigidity.motion_free -> ImageRigidity.ClassData.slope -> ImageRigidity.ClassData.scalar
+ImageRigidity.twenty_two -> ImageRigidity.motion_rank -> ImageRigidity.motion_free -> ImageRigidity.ClassData.slope
+ImageRigidity.twenty_two -> ImageRigidity.motion_rank -> ImageRigidity.motion_free -> ImageRigidity.scalar_left -> ImageRigidity.read_left
+ImageRigidity.twenty_two -> ImageRigidity.motion_rank -> ImageRigidity.motion_free -> ImageRigidity.scalar_left
+ImageRigidity.twenty_two -> ImageRigidity.motion_rank -> ImageRigidity.param_dimension
+ImageRigidity.twenty_two -> ImageRigidity.motion_rank -> ImageRigidity.motion_free
+ImageRigidity.twenty_two -> ImageRigidity.motion_rank
+ImageRigidity.forty_two -> ImageRigidity.motion_rank
+ImageRigidity.ClassData.proportional -> ImageRigidity.ClassData.dichotomy
+ImageRigidity.ClassData.proportional -> ImageRigidity.ClassData.scalar
+Proof term paths PASS: 20
+Local module replay PASS 5
+leanchecker --fresh RigidityAudit
+replaying RigidityAudit with --fresh
+Kernel replay PASS
