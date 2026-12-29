@@ -1,0 +1,100 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+ShellMaps 61160162eca4f21700ef25b577d585e574b6af671d51a2718912bc27356011d5
+ShellSquare c27bd280c5cac3f465b886ddd20a6b8374819ab5eaca0676f69cc9b5be062224
+ShellCore 46eb579f42f323abec6ddcebae2b28e6df2791734a8dc7feb8785b0b0852077a
+ShellStrict fcb0cf4ce0a7b0e222b0b1d8fd78ec378897871684d9b9569652ed43b0df07f8
+ShellProject 5121b8f52c87cd39a28cf21cade3a8c247625305c31743e09be54eaca3ce5438
+ShellBalance 65b21dd34b8beb0a276d1e02ee6c9480bedc4130d235697be363654718eda84f
+ShellCheckA 2c580031fbb6846255d804608a55455c47d07249ef9c639f27f44e7f41cdf6c6
+ShellCheckB 6506d72d288b5555f07d69df4237751ed701b44000e521a575db85d2b4df0ab0
+ShellCheckC c12c81de05e3fa4d16e79849bc85c4df25ef91f97142a1989e950b2fb108b350
+ShellJoint 423e084a5406396ea456a15b270d9f3a5d286665fe50ab4ff6dd4c67f010bde3
+ShellAudit e8de8a76d38201b765b9a608fda9b6c5c3af1584d9f30d0e7a115e5b2bd54039
+'RootShell.grading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootShell.zero' depends on axioms: [propext]
+'RootShell.count' depends on axioms: [propext]
+'RootShell.distribute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootShell.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootShell.squareZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootShell.paths' depends on axioms: [propext]
+'RootShell.distinctEnds' depends on axioms: [propext]
+'RootShell.equationsCount' depends on axioms: [propext]
+'RootShell.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootShell.valid' depends on axioms: [propext]
+'RootShell.normalize' depends on axioms: [propext]
+'RootShell.exactNet' depends on axioms: [propext]
+'RootShell.first' depends on axioms: [propext]
+'RootShell.up' depends on axioms: [propext]
+'RootShell.connected' depends on axioms: [propext]
+'RootShell.netCons' depends on axioms: [propext]
+'RootShell.singleCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootShell.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootShell.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootShell.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootShell.forAllCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootShell.proj' depends on axioms: [propext]
+'RootShell.rank' depends on axioms: [propext]
+'RootShell.traces' depends on axioms: [propext]
+'RootShell.mass' depends on axioms: [propext]
+'RootShell.coreMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootShell.exactTilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootShell.flowSuccess' depends on axioms: [propext]
+'RootShell.flowOrientation' depends on axioms: [propext, Quot.sound]
+'RootShell.batchA' depends on axioms: [propext]
+'RootShell.batchB' depends on axioms: [propext]
+'RootShell.batchC' depends on axioms: [propext]
+'RootShell.everyAxis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootShell.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootShell.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootShell.incidenceCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootShell.noRepeat' depends on axioms: [propext]
+Axiom audit PASS: 38 declarations
+Clean build PASS (local files)
+Inspector 218b7d733bb2562f053a52d0fad85e1f36f656b1eba63aceed46c715d18d7a97
+RootShell.expand -> RootShell.distribute
+RootShell.squareZero -> RootShell.expand
+RootShell.squareZero -> RootShell.distribute
+RootShell.squareZero -> RootShell.zero
+RootShell.equationsCount -> RootShell.paths
+RootShell.equationsCount -> RootShell.distinctEnds
+RootShell.connected -> RootShell.first
+RootShell.connected -> RootShell.up
+RootShell.decompose -> RootShell.singleCharge
+RootShell.decompose -> RootShell.netCons
+RootShell.weak -> RootShell.decompose
+RootShell.strict -> RootShell.weak
+RootShell.strict -> RootShell.valid
+RootShell.strict -> RootShell.connected
+RootShell.forAllCuts -> RootShell.exactNet
+RootShell.forAllCuts -> RootShell.cover
+RootShell.forAllCuts -> RootShell.strict
+RootShell.forAllCuts -> RootShell.strict -> RootShell.weak
+RootShell.forAllCuts -> RootShell.strict -> RootShell.weak -> RootShell.decompose
+RootShell.forAllCuts -> RootShell.strict -> RootShell.connected
+RootShell.exactTilt -> RootShell.traces
+RootShell.exactTilt -> RootShell.coreMatch
+RootShell.flowOrientation -> RootShell.flowSuccess
+RootShell.everyAxis -> RootShell.batchA
+RootShell.everyAxis -> RootShell.batchB
+RootShell.everyAxis -> RootShell.batchC
+RootShell.balance -> RootShell.everyAxis
+RootShell.balance -> RootShell.everyAxis -> RootShell.batchA
+RootShell.balance -> RootShell.everyAxis -> RootShell.batchB
+RootShell.balance -> RootShell.everyAxis -> RootShell.batchC
+RootShell.physical -> RootShell.exactTilt
+RootShell.physical -> RootShell.exactTilt -> RootShell.traces
+RootShell.physical -> RootShell.coreMatch
+RootShell.physical -> RootShell.forAllCuts
+RootShell.physical -> RootShell.forAllCuts -> RootShell.exactNet
+RootShell.physical -> RootShell.forAllCuts -> RootShell.cover
+RootShell.physical -> RootShell.forAllCuts -> RootShell.strict
+RootShell.physical -> RootShell.forAllCuts -> RootShell.strict -> RootShell.weak
+RootShell.physical -> RootShell.forAllCuts -> RootShell.strict -> RootShell.valid
+RootShell.physical -> RootShell.forAllCuts -> RootShell.strict -> RootShell.connected
+Proof term paths PASS: 40
+Local module replay PASS 11
+leanchecker --fresh ShellAudit
+replaying ShellAudit with --fresh
+Kernel replay PASS

@@ -1,0 +1,69 @@
+import ShellJoint
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["RootShell."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``RootShell.expand ``RootShell.distribute
+  proofChain env ``RootShell.squareZero ``RootShell.expand
+  proofChain env ``RootShell.squareZero ``RootShell.distribute
+  proofChain env ``RootShell.squareZero ``RootShell.zero
+  proofChain env ``RootShell.equationsCount ``RootShell.paths
+  proofChain env ``RootShell.equationsCount ``RootShell.distinctEnds
+  proofChain env ``RootShell.connected ``RootShell.first
+  proofChain env ``RootShell.connected ``RootShell.up
+  proofChain env ``RootShell.decompose ``RootShell.singleCharge
+  proofChain env ``RootShell.decompose ``RootShell.netCons
+  proofChain env ``RootShell.weak ``RootShell.decompose
+  proofChain env ``RootShell.strict ``RootShell.weak
+  proofChain env ``RootShell.strict ``RootShell.valid
+  proofChain env ``RootShell.strict ``RootShell.connected
+  proofChain env ``RootShell.forAllCuts ``RootShell.exactNet
+  proofChain env ``RootShell.forAllCuts ``RootShell.cover
+  proofChain env ``RootShell.forAllCuts ``RootShell.strict
+  proofChain env ``RootShell.forAllCuts ``RootShell.weak
+  proofChain env ``RootShell.forAllCuts ``RootShell.decompose
+  proofChain env ``RootShell.forAllCuts ``RootShell.connected
+  proofChain env ``RootShell.exactTilt ``RootShell.traces
+  proofChain env ``RootShell.exactTilt ``RootShell.coreMatch
+  proofChain env ``RootShell.flowOrientation ``RootShell.flowSuccess
+  proofChain env ``RootShell.everyAxis ``RootShell.batchA
+  proofChain env ``RootShell.everyAxis ``RootShell.batchB
+  proofChain env ``RootShell.everyAxis ``RootShell.batchC
+  proofChain env ``RootShell.balance ``RootShell.everyAxis
+  proofChain env ``RootShell.balance ``RootShell.batchA
+  proofChain env ``RootShell.balance ``RootShell.batchB
+  proofChain env ``RootShell.balance ``RootShell.batchC
+  proofChain env ``RootShell.physical ``RootShell.exactTilt
+  proofChain env ``RootShell.physical ``RootShell.traces
+  proofChain env ``RootShell.physical ``RootShell.coreMatch
+  proofChain env ``RootShell.physical ``RootShell.forAllCuts
+  proofChain env ``RootShell.physical ``RootShell.exactNet
+  proofChain env ``RootShell.physical ``RootShell.cover
+  proofChain env ``RootShell.physical ``RootShell.strict
+  proofChain env ``RootShell.physical ``RootShell.weak
+  proofChain env ``RootShell.physical ``RootShell.valid
+  proofChain env ``RootShell.physical ``RootShell.connected
