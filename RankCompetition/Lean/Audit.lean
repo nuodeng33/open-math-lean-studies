@@ -693,6 +693,13 @@ open Lean
 #print axioms RankCompetition.TR05.Jet.of_large_core
 #print axioms RankCompetition.TR05.Jet.comparable_all
 #print axioms RankCompetition.TR05.Jet.three_largest
+#print axioms RankCompetition.TR05.Jet.Duo.Data.active_overlap
+#print axioms RankCompetition.TR05.Jet.Duo.Narrow.fill
+#print axioms RankCompetition.TR05.Jet.Duo.balanced
+#print axioms RankCompetition.TR05.Jet.Replicate.of_pair
+#print axioms RankCompetition.TR05.Jet.Replicate.two_long
+#print axioms RankCompetition.TR05.Jet.of_narrow_core
+#print axioms RankCompetition.TR05.Jet.long_pair
 
 private def expected0 : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -4282,7 +4289,38 @@ private def expected : List (Name × List Name) :=
     ``RankCompetition.TR05.Pair.angular]),
   (``RankCompetition.TR05.Jet.three_largest, [
     ``RankCompetition.TR05.Jet.comparable_all,
-    ``RankCompetition.TR05.Jet.Duo.range])]
+    ``RankCompetition.TR05.Jet.Duo.range]),
+  (``RankCompetition.TR05.Jet.Duo.Data.active_overlap, [
+    ``RankCompetition.TR05.Jet.Duo.reserve_diag,
+    ``RankCompetition.TR05.Jet.Duo.Data.View.shell_rank,
+    ``RankCompetition.TR05.Jet.Duo.Data.View.small,
+    ``RankCompetition.TR05.Jet.Duo.Data.unused,
+    ``RankCompetition.TR05.Jet.Duo.Data.avoid]),
+  (``RankCompetition.TR05.Jet.Duo.Narrow.fill, [
+    ``RankCompetition.TR05.Jet.Duo.shifted,
+    ``RankCompetition.TR05.Jet.Duo.account,
+    ``RankCompetition.TR05.Jet.Duo.pay,
+    ``RankCompetition.TR05.Jet.Duo.load_sum]),
+  (``RankCompetition.TR05.Jet.Duo.balanced, [
+    ``RankCompetition.TR05.Jet.Duo.balanced_floor]),
+  (``RankCompetition.TR05.Jet.Replicate.of_pair, [
+    ``RankCompetition.TR05.Jet.Duo.fit,
+    ``RankCompetition.TR05.Jet.Duo.Data.active_overlap]),
+  (``RankCompetition.TR05.Jet.Replicate.two_long, [
+    ``RankCompetition.TR05.Jet.Replicate.of_pair,
+    ``RankCompetition.TR05.Jet.Replicate.pair_volume,
+    ``RankCompetition.TR05.Jet.Duo.balanced,
+    ``RankCompetition.TR05.Jet.Duo.Narrow.fill]),
+  (``RankCompetition.TR05.Jet.of_narrow_core, [
+    ``RankCompetition.TR05.Jet.Replicate.big_product,
+    ``RankCompetition.TR05.Jet.Replicate.extend,
+    ``RankCompetition.TR05.Jet.of_square_bound,
+    ``RankCompetition.TR05.Jet.of_frame]),
+  (``RankCompetition.TR05.Jet.long_pair, [
+    ``RankCompetition.TR05.Jet.of_narrow_core,
+    ``RankCompetition.TR05.Jet.Replicate.two_long,
+    ``RankCompetition.TR05.Pair.infinite_of_test,
+    ``RankCompetition.TR05.Pair.angular])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

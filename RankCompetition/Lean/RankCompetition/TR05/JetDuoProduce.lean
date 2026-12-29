@@ -57,7 +57,8 @@ theorem Large.fill (H : Large a b c r q) : Allocated a b c r := by
   · rw [Fintype.card_fin]
     exact lt_of_lt_of_le (Nat.mul_lt_mul_of_pos_right (by omega : 2 < q) (by omega)) hr0
   · have := hv i;have := hv (D.f i);omega
-  · have := hv (D.f i);have := hv (D.second i);have : D.l i ≤ q-2 := (hl i).2
+  · left
+    have := hv (D.f i);have := hv (D.second i);have : D.l i ≤ q-2 := (hl i).2
     omega
   have hz (j) : c*load q r j + residue r j = r+residue r (f j) := step hc hr0 hr1 j
   have h₁ := account (by omega : 1 ≤ q) hh (by omega) hr0 ht (hz (f i)) (hz (f (f i)))

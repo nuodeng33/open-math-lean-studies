@@ -1,9 +1,9 @@
 module
 
-public import RankCompetition.TR05.JetDuoInitial
+public import RankCompetition.TR05.JetDuoOverlapRank
 
 /-!
-The two rectangular injections, one at each incoming source, followed by all passive radial lists.
+Both the disjoint placement and the overlapping placement support the remaining radial lists.
 -/
 
 @[expose] public section
@@ -31,7 +31,10 @@ theorem active_rank (k : I) {i j : I} {z : Key I → Seed (Fin a) (Fin b)}
   have h := D.smallest z j
   have hf : D.f i = j := by rw [hi,hj];rfl
   have hw : D.size i + D.size j ≤ a := by rw [← hf];exact H.widths i
-  obtain ⟨hu,hv⟩ := H.fit k
+  rcases H.fit k with ⟨hu,hv⟩ | ho
+  case inr =>
+    rw [← hj,← hi] at ho
+    exact active_overlap hab hf hj (H.pos i).1 (H.pos k).2 (by omega) ho hz hx hy
   rw [← hj] at hu
   rw [← hj,← hi] at hv
   have h₀ := axes_stock (early_distinct (ha:=ha') (o:=0) (p:=D.size j) (by omega))

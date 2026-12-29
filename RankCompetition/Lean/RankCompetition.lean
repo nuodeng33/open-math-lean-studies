@@ -339,6 +339,7 @@ import RankCompetition.TR05.JetMaximum
 import RankCompetition.TR05.JetCircuitResult
 import RankCompetition.TR05.JetDuoResult
 import RankCompetition.TR05.JetCopiesResult
+import RankCompetition.TR05.JetCopiesLong
 
 /-!
 Research results for the two problem statements. The exact target

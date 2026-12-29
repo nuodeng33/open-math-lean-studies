@@ -38,8 +38,9 @@ structure Valid [Fintype I] (a b r : ℕ) : Prop where
   different : ∀ i, D.f i ≠ i
   cycle : ∀ i, D.second i ≠ i
   widths : ∀ i, D.size i + D.size (D.f i) ≤ a
-  fit : ∀ i, D.l i + D.size (D.second i) ≤ a ∧
-    D.l i + D.size (D.f i) + D.size (D.second i) ≤ b
+  fit : ∀ i, (D.l i + D.size (D.second i) ≤ a ∧
+    D.l i + D.size (D.f i) + D.size (D.second i) ≤ b) ∨
+    D.size (D.second i) + D.p (D.f i) + D.l i + 1 ≤ a
   capacity : ∀ i, r - D.size (D.second i) + D.first (D.f i) + D.last i ≤
     (a - D.size (D.second i))*(b - D.size (D.second i))
 
