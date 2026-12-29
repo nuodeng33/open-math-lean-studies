@@ -1,0 +1,365 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+QuadRows 3aeb30749f6d8604b3a73dbd9b55938ff6d54e270f66e8ee7b5011f2463b5deb
+QuadStep 906fbd740a2f2414bcfe9ea96a834fd4440148436165161c28d20c61fbcdf486
+QuadPoly 701820ecc4e0329d5719ae6558d3c0de8cd1e475a1aa4b575808040c8547bee0
+QuadBlock0 8a1cf15c846493f6377b167b2808e2af4472bca8370db3b1885a6d8e1da1927f
+QuadBlock1 b6d270ef05df44618b90bac77387c81f316ea94a7685bae6ac520f574e388b5d
+QuadBlock2 96b0a99a7d8b008d5ba4c360b8b2657205ad2be891fe1d0080479ab4de3ec610
+QuadBlock3 d793e899188085aca474a7a5a34ec70bc6117917581194b4e1814cccf62c82d6
+QuadBlock4 3c37b9a94d4cda651b3761dfb791df0981c7cae164d3564f4207a79be59776fb
+QuadZero 6b4ae3a31fd46c26f3d7b1a1cc0ac6ec7d749db5a5eba8f5a4403a22c70cb51b
+QuadSpan 941a7894f1f96b4196e37e26b16dcebdb894abd23b15caa8aed112f175320893
+QuadJet 5bd27d15f4b70eb061cefaf18431bfa6307dd97d730d99cc13f547b0e416d217
+QuadAudit c49dbb10284d13cfefdaf2306c7378d40400ec34194fc5a736e094efe1ce09ce
+'FourEnds.scale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.left_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.right_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.pure_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.pure_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.exhausted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r8_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r7_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r12_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r6_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r11_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r16_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r0_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r5_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r10_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r9_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r14_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r3_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r8_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r2_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r7_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r12_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r1_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r6_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r0_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r5_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r10_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r4_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r3_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r8_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.test0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r15_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r13_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r11_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r9_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r2_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r7_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.test1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r1_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r6_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.test2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r0_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r5_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.test3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.r4_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.test4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.base0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.base1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.base2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.base3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block0.base4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r8_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r7_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r12_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r1_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r6_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r0_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r5_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r10_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r4_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r3_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r8_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r2_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r1_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r6_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r4_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.test0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r5_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r9_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r13_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r17_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r11_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r15_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r9_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r13_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r7_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r11_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r0_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r5_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r9_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.test1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r16_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r14_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r12_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r10_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r3_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r8_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.test2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r2_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r7_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.test3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r1_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.r6_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.test4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.base0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.base1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.base2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.base3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block1.base4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r5_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r9_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r8_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r13_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r2_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r7_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r1_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r6_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r11_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r0_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r5_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r4_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r9_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r3_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r2_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r7_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r1_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r0_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r5_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.test0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r12_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r10_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r8_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r6_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r4_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.test1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r10_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r14_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r18_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r16_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r14_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r12_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r10_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.test2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r17_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r15_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r13_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r11_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r9_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.test3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r3_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.r8_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.test4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.base0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.base1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.base2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.base3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block2.base4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r6_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r5_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r10_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r9_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r14_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r8_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r2_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r7_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r12_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r1_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r6_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r0_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r5_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r10_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r4_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r3_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r8_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r2_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r1_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r6_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.test0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r13_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r11_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r9_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r7_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r0_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r5_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.test1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r4_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.test2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r7_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r11_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r15_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r19_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r17_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r15_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r13_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r11_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.test3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r18_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r16_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r14_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r12_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.r10_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.test4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.base0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.base1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.base2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.base3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block3.base4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r7_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r6_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r11_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r5_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r10_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r15_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r9_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r3_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r8_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r13_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r2_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r7_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r1_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r6_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r11_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r0_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r5_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r4_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r9_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r3_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r2_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r7_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.test0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r14_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r12_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r10_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r8_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r1_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r6_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.test1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r0_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r5_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.test2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r4_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.test3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r8_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r12_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r16_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r20_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r18_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r16_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r14_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.r12_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.test4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.base0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.base1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.base2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.base3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.Block4.base4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.all_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.form_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.quotient_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.swap_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.degree_twenty_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.direction_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.split_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.product_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.mixed_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEnds.jet_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 269 declarations
+Clean build PASS (local files)
+Inspector 8108fb12f678c436a148c9b0160862afa4d02f42660fcf4df7f2fd1ae13ca7da
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.exhausted -> FourEnds.step -> FourEnds.left_eq -> FourEnds.scale_pos
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.exhausted -> FourEnds.step -> FourEnds.left_eq -> FourEnds.left
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.exhausted -> FourEnds.step -> FourEnds.right_eq -> FourEnds.right
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.exhausted -> FourEnds.step -> FourEnds.left_eq
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.exhausted -> FourEnds.step -> FourEnds.right_eq
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.exhausted -> FourEnds.pure_left
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.exhausted -> FourEnds.pure_right
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.exhausted -> FourEnds.step
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.exhausted
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.vanish -> FourEnds.quotient_rows -> FourEnds.formula
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block0.base4 -> FourEnds.Block0.test0
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block0.base4 -> FourEnds.Block0.test1
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block0.base4 -> FourEnds.Block0.test2
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block0.base4 -> FourEnds.Block0.test3
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block0.base4 -> FourEnds.Block0.test4
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block0.base0
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block0.base1
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block0.base2
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block0.base3
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block0.base4
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block1.base4 -> FourEnds.Block1.test0
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block1.base4 -> FourEnds.Block1.test1
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block1.base4 -> FourEnds.Block1.test2
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block1.base4 -> FourEnds.Block1.test3
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block1.base4 -> FourEnds.Block1.test4
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block1.base0
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block1.base1
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block1.base2
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block1.base3
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block1.base4
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block2.base4 -> FourEnds.Block2.test0
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block2.base4 -> FourEnds.Block2.test1
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block2.base4 -> FourEnds.Block2.test2
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block2.base4 -> FourEnds.Block2.test3
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block2.base4 -> FourEnds.Block2.test4
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block2.base0
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block2.base1
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block2.base2
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block2.base3
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block2.base4
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block3.base4 -> FourEnds.Block3.test0
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block3.base4 -> FourEnds.Block3.test1
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block3.base4 -> FourEnds.Block3.test2
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block3.base4 -> FourEnds.Block3.test3
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block3.base4 -> FourEnds.Block3.test4
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block3.base0
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block3.base1
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block3.base2
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block3.base3
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block3.base4
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block4.base4 -> FourEnds.Block4.test0
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block4.base4 -> FourEnds.Block4.test1
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block4.base4 -> FourEnds.Block4.test2
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block4.base4 -> FourEnds.Block4.test3
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block4.base4 -> FourEnds.Block4.test4
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block4.base0
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block4.base1
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block4.base2
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block4.base3
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small -> FourEnds.Block4.base4
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero -> FourEnds.small
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.all_zero
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.vanish -> FourEnds.basic
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.vanish -> FourEnds.fourth
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.vanish -> FourEnds.quotient_rows
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.vanish -> FourEnds.swap_word
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four -> FourEnds.vanish
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.degree_twenty_four
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.contains -> FourEnds.product_form -> FourEnds.split_one
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.contains -> FourEnds.product_form
+FourEnds.jet_kernel -> FourEnds.mixed_degree -> FourEnds.contains
+FourEnds.jet_kernel -> FourEnds.mixed_degree
+FourEnds.direction_eq -> FourEnds.form_eq
+Proof term paths PASS: 73
+Local module replay PASS 12
+leanchecker --fresh QuadAudit
+replaying QuadAudit with --fresh
+Kernel replay PASS

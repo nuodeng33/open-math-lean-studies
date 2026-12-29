@@ -1,0 +1,102 @@
+import QuadJet
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["FourEnds."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.scale_pos
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.left
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.right
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.left_eq
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.right_eq
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.pure_left
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.pure_right
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.step
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.exhausted
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.formula
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block0.test0
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block0.test1
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block0.test2
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block0.test3
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block0.test4
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block0.base0
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block0.base1
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block0.base2
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block0.base3
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block0.base4
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block1.test0
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block1.test1
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block1.test2
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block1.test3
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block1.test4
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block1.base0
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block1.base1
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block1.base2
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block1.base3
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block1.base4
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block2.test0
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block2.test1
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block2.test2
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block2.test3
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block2.test4
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block2.base0
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block2.base1
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block2.base2
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block2.base3
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block2.base4
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block3.test0
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block3.test1
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block3.test2
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block3.test3
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block3.test4
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block3.base0
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block3.base1
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block3.base2
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block3.base3
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block3.base4
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block4.test0
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block4.test1
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block4.test2
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block4.test3
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block4.test4
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block4.base0
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block4.base1
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block4.base2
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block4.base3
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.Block4.base4
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.small
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.all_zero
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.basic
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.fourth
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.quotient_rows
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.swap_word
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.vanish
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.degree_twenty_four
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.split_one
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.product_form
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.contains
+  proofChain env ``FourEnds.jet_kernel ``FourEnds.mixed_degree
+  proofChain env ``FourEnds.direction_eq ``FourEnds.form_eq
