@@ -1,0 +1,73 @@
+import CubicEnd
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["CubicBlocks."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``CubicBlocks.roundtrip ``CubicBlocks.forceTwo
+  proofChain env ``CubicBlocks.roundtrip ``CubicBlocks.minAll
+  proofChain env ``CubicBlocks.roundtrip ``CubicBlocks.minCost
+  proofChain env ``CubicBlocks.roundtrip ``CubicBlocks.factor
+  proofChain env ``CubicBlocks.roundtrip ``CubicBlocks.rowSq
+  proofChain env ``CubicBlocks.roundtrip ``CubicBlocks.exact_pick
+  proofChain env ``CubicBlocks.roundtrip ``CubicBlocks.diag
+  proofChain env ``CubicBlocks.roundtrip ``CubicBlocks.binary
+  proofChain env ``CubicBlocks.roundtrip ``CubicBlocks.noReturn
+  proofChain env ``CubicBlocks.roundtrip ``CubicBlocks.atMin
+  proofChain env ``CubicBlocks.classification ``CubicBlocks.residue
+  proofChain env ``CubicBlocks.classification ``CubicBlocks.traceEq
+  proofChain env ``CubicBlocks.classification ``CubicBlocks.recover
+  proofChain env ``CubicBlocks.classification ``CubicBlocks.getNorm
+  proofChain env ``CubicBlocks.classification ``CubicBlocks.build
+  proofChain env ``CubicBlocks.classification ``CubicBlocks.constantErr
+  proofChain env ``CubicBlocks.classification ``CubicBlocks.allowed
+  proofChain env ``CubicBlocks.five ``CubicBlocks.firstLarge
+  proofChain env ``CubicBlocks.five ``CubicBlocks.skipped
+  proofChain env ``CubicBlocks.five ``CubicBlocks.gapFour
+  proofChain env ``CubicBlocks.five ``CubicBlocks.equalityTriples
+  proofChain env ``CubicBlocks.sharpFamily ``CubicBlocks.pellStep
+  proofChain env ``CubicBlocks.sharpFamily ``CubicBlocks.unbounded
+  proofChain env ``CubicBlocks.sharpFamily ``CubicBlocks.pellMin
+  proofChain env ``CubicBlocks.sharpFamily ``CubicBlocks.optimal
+  proofChain env ``CubicBlocks.sharpFamily ``CubicBlocks.classification
+  proofChain env ``CubicBlocks.jointSharp ``CubicBlocks.price
+  proofChain env ``CubicBlocks.jointSharp ``CubicBlocks.jointBound
+  proofChain env ``CubicBlocks.jointSharp ``CubicBlocks.scaled
+  proofChain env ``CubicBlocks.jointSharp ``CubicBlocks.aggregate
+  proofChain env ``CubicBlocks.jointSharp ``CubicBlocks.sixProd
+  proofChain env ``CubicBlocks.jointSharp ``CubicBlocks.sixMean
+  proofChain env ``CubicBlocks.jointSharp ``CubicBlocks.triple
+  proofChain env ``CubicBlocks.jointSharp ``CubicBlocks.optimal
+  proofChain env ``CubicBlocks.jointSharp ``CubicBlocks.measured
+  proofChain env ``CubicBlocks.jointSharp ``CubicBlocks.upper
+  proofChain env ``CubicBlocks.jointSharp ``CubicBlocks.pell
+  proofChain env ``CubicBlocks.jointSharp ``CubicBlocks.build
+  proofChain env ``CubicBlocks.jointSharp ``CubicBlocks.pellStep
+  proofChain env ``CubicBlocks.jointSharp ``CubicBlocks.unbounded
+  proofChain env ``CubicBlocks.jointSharp ``CubicBlocks.classification
+  proofChain env ``CubicBlocks.jointSharp ``CubicBlocks.recover
+  proofChain env ``CubicBlocks.jointSharp ``CubicBlocks.traceEq
+  proofChain env ``CubicBlocks.jointSharp ``CubicBlocks.getNorm
