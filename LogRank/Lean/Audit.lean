@@ -488,6 +488,35 @@ open Lean
 #print axioms LogRank.Switchboard.Costly.lower
 #print axioms LogRank.Switchboard.examples
 
+#print axioms LogRank.Axis.Includes.split
+#print axioms LogRank.Axis.Split.quiet
+#print axioms LogRank.Axis.Split.uniform
+#print axioms LogRank.Axis.panels
+#print axioms LogRank.Axis.examples
+#print axioms LogRank.Fibre.two_cubes
+#print axioms LogRank.Fibre.plan
+#print axioms LogRank.Fibre.models
+#print axioms LogRank.Fibre.blocked_rate
+#print axioms LogRank.Fibre.routing
+#print axioms LogRank.Fibre.rare
+#print axioms LogRank.Fibre.signed_recovery
+#print axioms LogRank.Fibre.all_tables
+#print axioms LogRank.Slice.prepare
+#print axioms LogRank.Slice.exception
+#print axioms LogRank.Slice.containment
+#print axioms LogRank.Slice.all_tables
+#print axioms LogRank.Slice.examples
+
+#print axioms LogRank.Relay.Typical.protocol
+#print axioms LogRank.Relay.typical
+#print axioms LogRank.Relay.result
+#print axioms LogRank.Relay.copies
+#print axioms LogRank.Relay.sparse
+#print axioms LogRank.Relay.almost_all
+#print axioms LogRank.Relay.uniform
+#print axioms LogRank.Relay.stable
+#print axioms LogRank.Relay.examples
+
 private def checkList0 : List (Name × List Name) := [
   (``LogRankConjecture.log_lower_bound, [
     ``LogRank.Computes.rank_le,
@@ -4400,10 +4429,280 @@ private def checkList19 : List (Name × List Name) := [
     ``LogRank.BlockLift.noisy_visible,
     ``LogRank.MenuObservation.gap,
     ``StructureCompetition.exists_max_infDist_globalClosure,
-    ``StructureCompetition.W_le_iff_closed_nbhd_cover])]
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Axis.Includes.split, [
+    ``LogRank.Axis.vanish,
+    ``LogRank.Switchboard.excess,
+    ``LogRank.Axis.lift_rank,
+    ``LogRank.Axis.bounded_cols,
+    ``LogRank.Axis.bounded_rows,
+    ``LogRank.Scores.largest,
+    ``LogRank.Scores.cramer_sum]),
+  (``LogRank.Axis.Split.quiet, [
+    ``LogRank.Axis.mark,
+    ``LogRank.Axis.rounded_axis,
+    ``LogRank.Axis.round_low,
+    ``LogRank.linear_thin,
+    ``LogRank.det_linear,
+    ``LogRank.trim_budget,
+    ``LogRank.squared_det_bound]),
+  (``LogRank.Axis.Split.uniform, [
+    ``LogRank.Axis.Split.loss,
+    ``LogRank.Axis.Split.failed,
+    ``LogRank.Axis.Split.card,
+    ``LogRank.Axis.few,
+    ``LogRank.Switchboard.climb,
+    ``LogRank.Axis.common_avg,
+    ``LogRank.Axis.exceptional_bound]),
+  (``LogRank.Axis.panels, [
+    ``LogRank.Axis.Split.mask_rank,
+    ``LogRank.Axis.Split.quiet,
+    ``LogRank.Axis.section_rank,
+    ``LogRank.Axis.by_label,
+    ``LogRank.Switchboard.rank_total,
+    ``LogRank.Switchboard.routed,
+    ``LogRank.Axis.select_axis]),
+  (``LogRank.Axis.examples, [
+    ``LogRank.Axis.resistant,
+    ``LogRank.Axis.Includes.split,
+    ``LogRank.Axis.Split.uniform,
+    ``LogRank.Axis.panels,
+    ``LogRank.Axis.rank_bill,
+    ``LogRank.Axis.size_relation,
+    ``LogRank.Axis.plenty,
+    ``LogRank.Axis.depth_upper,
+    ``LogRank.Switchboard.Costly.of_panels,
+    ``LogRank.BlockLift.stable_family,
+    ``LogRank.BlockLift.many_panels,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Fibre.two_cubes, [
+    ``LogRank.Fibre.Independent.energy,
+    ``LogRank.Fibre.Independent.token,
+    ``LogRank.Fibre.Independent.card,
+    ``LogRank.Fibre.tokens_count,
+    ``LogRank.Fibre.growth,
+    ``LogRank.count_sums,
+    ``LogRank.cross_energy_sq]),
+  (``LogRank.Fibre.plan, [
+    ``LogRank.Fibre.best,
+    ``LogRank.Fibre.Pair.short,
+    ``LogRank.Fibre.Pair.realize,
+    ``LogRank.Fibre.two_cubes,
+    ``LogRank.Fibre.Model.Fits.independent,
+    ``LogRank.Fibre.Model.small,
+    ``LogRank.Fibre.fitted,
+    ``LogRank.Fibre.Pair.add,
+    ``LogRank.Fibre.Model.Fits.extend,
+    ``LogRank.Fibre.same_tally,
+    ``LogRank.Fibre.patch]),
+  (``LogRank.Fibre.models, [
+    ``LogRank.Fibre.integrate,
+    ``LogRank.Fibre.component_zero,
+    ``LogRank.Fibre.remove_response,
+    ``LogRank.Switchboard.excess,
+    ``LogRank.Axis.vanish,
+    ``LogRank.Axis.bounded_cols]),
+  (``LogRank.Fibre.blocked_rate, [
+    ``LogRank.Fibre.projected_count,
+    ``LogRank.Fibre.product_factor,
+    ``LogRank.Fibre.witness]),
+  (``LogRank.Fibre.routing, [
+    ``LogRank.Fibre.one_call,
+    ``LogRank.Fibre.route_of_use,
+    ``LogRank.Fibre.Plan.selected,
+    ``LogRank.Fibre.Plan.entry,
+    ``LogRank.Fibre.Plan.read,
+    ``LogRank.Fibre.by_message,
+    ``LogRank.Fibre.rows,
+    ``LogRank.Fibre.extract_color,
+    ``LogRank.Extracts.library,
+    ``LogRank.sendLeft,
+    ``LogRank.Periods.difference]),
+  (``LogRank.Fibre.rare, [
+    ``LogRank.Fibre.recover,
+    ``LogRank.Fibre.from_rank,
+    ``LogRank.Fibre.from_plans,
+    ``LogRank.Fibre.plan,
+    ``LogRank.Fibre.models,
+    ``LogRank.Fibre.blocked_rate,
+    ``LogRank.Fibre.Plan.bill,
+    ``LogRank.Fibre.routing,
+    ``LogRank.Fibre.directions,
+    ``LogRank.Fibre.majority,
+    ``LogRank.Fibre.word_count,
+    ``LogRank.Axis.exceptional_bound,
+    ``LogRank.Switchboard.many,
+    ``LogRank.row_card,
+    ``LogRank.column_card]),
+  (``LogRank.Fibre.signed_recovery, [
+    ``LogRank.Fibre.recover,
+    ``LogRank.Paths.signed_rank,
+    ``LogRank.Periods.unsigned_rank]),
+  (``LogRank.Fibre.all_tables, [
+    ``LogRank.Fibre.tough,
+    ``LogRank.Fibre.length_cost,
+    ``LogRank.Fibre.fits,
+    ``LogRank.Fibre.bound_rank,
+    ``LogRank.Axis.depth_floor,
+    ``LogRank.Axis.depth_upper,
+    ``LogRank.Fibre.recover]),
+  (``LogRank.Slice.prepare, [
+    ``LogRank.Slice.exposed,
+    ``LogRank.Slice.same_tint,
+    ``LogRank.Slice.rejected_data,
+    ``LogRank.Slice.rejected_size,
+    ``LogRank.Slice.visible_size,
+    ``LogRank.Slice.paint,
+    ``LogRank.Slice.pricing,
+    ``LogRank.Slice.expense_at,
+    ``LogRank.Slice.small_loss])]
+
+private def checkList20 : List (Name × List Name) := [
+  (``LogRank.Slice.exception, [
+    ``LogRank.Slice.paid,
+    ``LogRank.Slice.heavy,
+    ``LogRank.Slice.moment_lower,
+    ``LogRank.Slice.tangent,
+    ``LogRank.Slice.upper,
+    ``LogRank.Slice.moment,
+    ``LogRank.Slice.one_position,
+    ``LogRank.Axis.common_avg]),
+  (``LogRank.Slice.containment, [
+    ``LogRank.Slice.select_tests,
+    ``LogRank.Fibre.plan,
+    ``LogRank.Fibre.models,
+    ``LogRank.Slice.prepare,
+    ``LogRank.Slice.partition,
+    ``LogRank.Slice.exception,
+    ``LogRank.Slice.occur]),
+  (``LogRank.Slice.all_tables, [
+    ``LogRank.Slice.candidate,
+    ``LogRank.Slice.containment,
+    ``LogRank.Slice.fees,
+    ``LogRank.Slice.ceiling,
+    ``LogRank.Slice.power_slack,
+    ``LogRank.Axis.rank_bundle,
+    ``LogRank.Axis.rank_floor,
+    ``LogRank.Axis.depth_floor,
+    ``LogRank.Axis.depth_upper]),
+  (``LogRank.Slice.examples, [
+    ``LogRank.Slice.all_tables,
+    ``LogRank.Slice.severe,
+    ``LogRank.Slice.inherited,
+    ``LogRank.BlockLift.switch_exists,
+    ``LogRank.BlockLift.expensive_density,
+    ``LogRank.BlockLift.expensive_intact,
+    ``LogRank.BlockLift.twist_independent,
+    ``LogRank.BlockLift.independent_card,
+    ``LogRank.BlockLift.twist_on_diag,
+    ``LogRank.MenuObservation.gap,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover,
+    ``StructureCompetition.exists_max_infDist_globalClosure]),
+  (``LogRank.Relay.Typical.protocol, [
+    ``LogRank.Relay.Typical.wide,
+    ``LogRank.Relay.Wide.protocol,
+    ``LogRank.Relay.Wide.patch,
+    ``LogRank.Relay.Wide.amplify,
+    ``LogRank.Relay.Wide.next,
+    ``LogRank.Relay.improve,
+    ``LogRank.Relay.order,
+    ``LogRank.Relay.majority,
+    ``LogRank.Relay.fit_image,
+    ``LogRank.Relay.on_image,
+    ``LogRank.row_card,
+    ``LogRank.column_card]),
+  (``LogRank.Relay.typical, [
+    ``LogRank.Relay.large,
+    ``LogRank.Relay.at_one,
+    ``LogRank.Relay.return_mass,
+    ``LogRank.Relay.joint,
+    ``LogRank.Relay.few_tight,
+    ``LogRank.Relay.price,
+    ``LogRank.Relay.correct,
+    ``LogRank.Relay.Includes.read,
+    ``LogRank.large_block_of_covers]),
+  (``LogRank.Relay.result, [
+    ``LogRank.Relay.full,
+    ``LogRank.Relay.upper,
+    ``LogRank.Relay.sector_rank,
+    ``LogRank.Relay.lower,
+    ``LogRank.Relay.cost_floor,
+    ``LogRank.Relay.overhead,
+    ``LogRank.Relay.polynomial,
+    ``LogRank.Relay.affordable,
+    ``LogRank.Relay.small_table,
+    ``LogRank.Relay.call,
+    ``LogRank.Relay.typical,
+    ``LogRank.Relay.Typical.protocol,
+    ``LogRank.Grade.power_bound,
+    ``LogRank.Angle.rich_lists_protocol,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover,
+    ``LogRank.Relay.completion,
+    ``LogRank.Relay.pad_rank,
+    ``LogRank.Relay.send,
+    ``LogRank.Relay.equal_change,
+    ``LogRank.Relay.same_pair]),
+  (``LogRank.Relay.copies, [
+    ``LogRank.Relay.found,
+    ``LogRank.Relay.select,
+    ``LogRank.Relay.joint,
+    ``LogRank.Relay.tagging,
+    ``LogRank.Relay.reject_budget,
+    ``LogRank.Relay.permits,
+    ``LogRank.Relay.mass_label,
+    ``LogRank.Slice.exception,
+    ``LogRank.Slice.paid,
+    ``LogRank.Axis.common_avg]),
+  (``LogRank.Relay.sparse, [
+    ``LogRank.Relay.sparse_typical,
+    ``LogRank.Relay.Copies.computes,
+    ``LogRank.Relay.copies,
+    ``LogRank.Relay.outside_bad,
+    ``LogRank.Relay.Typical.protocol]),
+  (``LogRank.Relay.almost_all, [
+    ``LogRank.Relay.binary,
+    ``LogRank.Relay.sparse,
+    ``LogRank.Relay.endpoint,
+    ``LogRank.Relay.cost_visible,
+    ``LogRank.Periods.visible_protocol,
+    ``LogRank.Periods.seen_iff,
+    ``LogRank.Periods.from_dense,
+    ``LogRank.Periods.from_one,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover]),
+  (``LogRank.Relay.uniform, [
+    ``LogRank.Relay.almost_all,
+    ``LogRank.Relay.matched,
+    ``LogRank.Relay.completion,
+    ``LogRank.Relay.manageable,
+    ``LogRank.Relay.grows_cap,
+    ``LogRank.Relay.bit_bound,
+    ``LogRank.Periods.grows_total,
+    ``LogRank.FourTree.beats_polynomial,
+    ``LogRank.Relay.test_cost,
+    ``LogRank.Relay.contained,
+    ``LogRank.Relay.outer_rank,
+    ``LogRank.Relay.outer_cost]),
+  (``LogRank.Relay.stable, [
+    ``LogRank.Relay.binary_copies,
+    ``LogRank.Relay.copied,
+    ``LogRank.Relay.severe,
+    ``LogRank.Slice.inherited,
+    ``LogRank.BlockLift.expensive_density,
+    ``LogRank.MenuObservation.gap,
+    ``StructureCompetition.W_le_iff_closed_nbhd_cover,
+    ``StructureCompetition.exists_max_infDist_globalClosure]),
+  (``LogRank.Relay.examples, [
+    ``LogRank.Relay.stable,
+    ``LogRank.Relay.uniform,
+    ``LogRank.Relay.quadratic,
+    ``LogRank.BlockLift.switch_exists,
+    ``LogRank.BlockLift.expensive_intact,
+    ``LogRank.BlockLift.twist_independent,
+    ``LogRank.BlockLift.independent_card,
+    ``LogRank.BlockLift.twist_on_diag])]
 
 private def expected : List (Name × List Name) :=
-  [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19].flatten
+  [checkList0, checkList1, checkList2, checkList3, checkList4, checkList5, checkList6, checkList7, checkList8, checkList9, checkList10, checkList11, checkList12, checkList13, checkList14, checkList15, checkList16, checkList17, checkList18, checkList19, checkList20].flatten
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false

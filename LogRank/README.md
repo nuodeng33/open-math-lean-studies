@@ -34,6 +34,91 @@ The proof builds on the interpolation and independent-pair ideas of [Song and Zh
 * [Jet.crossed_contraction_rank](Lean/LogRank/JetRankFree.lean) imposes its dimension restriction on the original list rank. It works for arbitrary later contraction tests because their adjoint witnesses can be [projected first](Lean/LogRank/JetRankPreimage.lean). The size of the final alphabet still matters in the communication theorem. [TotalAlphabet](Lean/LogRank/TotalAlphabet.lean) and [MeasuredThreshold](Lean/LogRank/MeasuredThreshold.lean) bound this size and the inversion constants in terms of the final length $4^{m+1}$.
 * [AnchorMask](Lean/LogRank/AnchorMask.lean) turns the exact difference into an indicator of agreement with the anchor. [RetainedCells](Lean/LogRank/RetainedCells.lean) counts these certificates, allowing different surviving labels at different anchors. [LocalMaskCost](Lean/LogRank/LocalMaskCost.lean) converts certificates on pullbacks to a deterministic protocol. This step uses the finite cover theorem of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336) through the partial-word construction described below. The dependency audit follows the final bounds back to `StructureCompetition.W_le_iff_closed_nbhd_cover`.
 
+### Public changes on polynomial and exponential enlargements
+
+For a Boolean table $f:X\times Y\to\{0,1\}$, let $r$ be its ordinary real 0/1 rank, $H(r)$ its binary length with $H(0)=1$, and $D(f)$ its deterministic cost. An extension of a test $F$ means any Boolean table $M$ with $M(l(x),e(y))=F(x,y)$ for some input maps. No linearity or injectivity is required. For a public column map $T_i$ write $N_i(a,z)=M(a,z)\oplus M(a,T_i z)$.
+
+#### All binary translations
+
+[Relay.uniform](Lean/LogRank/RelayUniform.lean) gives absolute integers $a,p,C,N$. For each $n\ge N$ and **every** $f$ of rank $r\le n$, its [test](Lean/LogRank/RelaySizes.lean) $F$ satisfies
+$$
+ r\le R=\operatorname{rank}F\le a n^p\le 2^n,\qquad D(f)\le D(F)\le D(f)+C H(n).
+$$
+For every extension on a binary cube of columns $G=\mathbb F_2^B$, with arbitrary finite row set and total rank at most $2^n$, [Relay.almost_all](Lean/LogRank/RelayDensity.lean) gives
+$$
+  2^n\big|\{i\in G:\ D(N_i)+4H(r)<D(f)\}\big|<|G|,\qquad T_i z=i+z .
+$$
+Here $n$ can be the original rank for sufficiently large $r$. The polynomial bound controls rank only. The table and the cube may be very large. A [completion](Lean/LogRank/RelaySharp.lean) of rank **exactly** $R$ has $D(N_i)\le D(f)+C H(n)$ for *every* shift. Put the columns at distinct unit vectors and fill the rest with zero. Bob reports two occupancy bits. One occupied endpoint takes one test call. If both are occupied, the public shift determines their unordered pair unless it is zero, in which case the output is zero.
+
+[Relay.examples](Lean/LogRank/RelayExamples.lean) gives a simultaneous two-color version for all sufficiently large $m$. For some $2^{2m-4}\le r\le 2^{131328m+4}$, a test $F$ has rank in $[r,a r^p]$ and
+$$
+ m^2\le D(F)+3,\qquad D(F)\le 8192m^2+2+C H(r).
+$$
+Every binary completion of rank at most $2^r$ has one exceptional set of fraction strictly less than $2^{-r}$. Outside it $m^2\le D(N_i)+4$ and **either** color requires at least $2^{m^2}/16$ rectangles. At every positive integral budget below that number the exact menu error is at least one, the exact adaptive error is zero, and every valid observation has $W(d)\ge1-2\delta$ and $W(d)-W_\infty\ge1-4\delta$. [Relay.stable](Lean/LogRank/RelayStable.lean) uses the deletion and flip estimate and the [stability proof](Lean/LogRank/RelayGap.lean) uses the finite-cover and closure theorems of [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336). These costs are compared to the bit-length of the original and test ranks. There is no quadratic claim relative to a completion's own rank or a change's own rank. The underlying diagonal bound follows the approach of [Pabbaraju](https://arxiv.org/abs/2608.02533v2).
+
+#### General common endpoint laws
+
+Suppose a nonempty finite list of maps $T_i$ satisfies the same law for $T_i z$ under uniform $i$ for every $z$. [Relay.result](Lean/LogRank/RelaySharp.lean) uses a different test. For each fixed positive integer $k$, when $r\ge\max(2,\mathrm{threshold}(k))$ and the alphabets are nonempty, it has rank $r\le R\le16384r^3$. Every extension of total rank at most $(R+1)^k$ under any such list has **some** $i$ with $D(N_i)+4H(r)\ge D(f)$. The unit-vector completion still has rank $R$ and all its translations cost at most $D(f)+2H(r)+17$. This variant uses the [unconditional subpower bound](Lean/LogRank/RelayPrice.lean). It makes no density claim for a general list.
+
+#### Proof map
+
+1. In the [first test](Lean/LogRank/RelayTable.lean), Alice has a word $\theta=((i_j,y_j))_{j\le t}$ and Bob has $(j,x)$ with $x\in X^q$. Return $f(x_{i_j},y_j)$. For $q=t=128r$ the allowed extension eventually has a protocol of cost at most $r$. On arbitrary repeated inputs find a large constant rectangle of the extension using the endpoint distribution. Its row projection is large at some $j$. The common law gives a single map sending many $x$ tuples into the column set there. [Two projections](Lean/LogRank/RelayReturn.lean) give retained fractions at least $15/16$ on each input alphabet. The public change protocol recovers this rectangle of $f$ after transposition and a constant output flip.
+2. The [second test](Lean/LogRank/RelayOuter.lean) replaces $j$ by $w_h$ with $h\in[n+1]$ on Alice's side and $w\in[t]^{n+1}$ on Bob's. A fraction at least $2^{-n}$ of shifts admitting a $2^n$-rectangle cover of even one color implies an [endpoint protocol](Lean/LogRank/RelayVisible.lean) of polynomial cost $b=\mathrm{Periods.total}(n)$. Choose $t=2^{22}(b+1)$ and $q=64(b+2)+1$. For each endpoint and $h$, select a constant rectangle containing that endpoint and at least $2^{-b-1}$ of the words $\theta$. It [excludes](Lean/LogRank/RelayTags.lean) at most $64(b+1)$ inner positions by projection loss. [Slice.exception](Lean/LogRank/SliceException.lean) leaves at most a $2^{-n-1}$ fraction of unusable shifts for each pair of repeated samples. Among the others one common rectangle label works on at least $2^{-b-2}$ of the tuples at a fixed $w,h$. [Relay.copies](Lean/LogRank/RelayCopies.lean) gives a transposed copy up to a constant flip on at least $15/16$ of each sample. The shift and the copy can depend on the samples. For the stable examples the identity samples suffice.
+3. [Exact amplification](Lean/LogRank/RelayExact.lean) turns these partial protocols into a protocol on the whole input. Give both alphabets arbitrary positive-total integer weights. At uncovered fraction $1/L$, choose three patches in succession, adding $L$ times the original weight of each missed point after each of the first two choices. On either side the new uncovered fraction under a [majority vote](Lean/LogRank/RelayAmplify.lean) is at most $6/L^2$. The parties spend two bits each to agree on one valid child. After $H(r)$ levels this covers all distinct rows and columns and uses one chosen patch protocol per run. This reasoning is deterministic.
+
+These are limitations on reducing communication by public changes. They leave the general log-rank conjecture open.
+
+### Preserving hard subtables under larger extensions
+
+[Slice.all_tables](Lean/LogRank/SliceAll.lean) and [Slice.examples](Lean/LogRank/SliceFamily.lean) quantify over **all extensions and all common endpoint laws** at a larger additive rank budget. Write $H(r)=1+\lfloor\log_2 r\rfloor$, $H(0)=1$. All ranks in the statements are ordinary real ranks of 0/1 tables. For any fixed natural number $n$, the allowed increase in rank is the integer part of $R^{n/(n+3)}$, with $R$ the rank of the table being extended. Thus any fixed power strictly below one is possible. The polynomial bound on its rank depends on this choice. The table itself can be much larger, with $s |X|^q$ rows and $q^s |Y|$ columns for the parameters below.
+
+#### Containment
+
+Given an arbitrary table $f$ on nonempty finite domains of rank $r$, put $s=2^{H(r)+42}$. One finite table $F$ satisfies
+$$
+ r\le R\le s^{n+3},\qquad D(f)\le D(F)\le D(f)+(n+1)(H(r)+42)+44.
+$$
+Take any table $M$ containing $F$ by row and column maps, allowing new rows, new columns and repeated profiles. Assume $(\operatorname{rank} M-R)^{n+3}\le R^n$. Take any nonempty finite list of maps $T_i$ on the column domain of $M$ such that $T_i z$ for uniform $i$ has the same distribution for all $z$. All translations on any finite group are one example.
+
+Except for at most a $2^{-s}$ fraction of the list, each table
+$$
+  N_i(x,z)=M(x,z)\oplus M(x,T_i z)
+$$
+contains, by input maps, a restriction of $f$ to at least **seven eighths of each input set**, up to some flip depending only on the column. The restriction, maps and flips may depend on $i$. The conclusion is simultaneous over every cell of the selected subtable. There is no hypothesis on a protocol for $N_i$.
+
+* The [selector](Lean/LogRank/AxisLayout.lean) has entries $F((j,x),(w,y))=f(x_{w_j},y)$ with $x\in X^q$, $w\in[q]^s$. [Slice.containment](Lean/LogRank/SliceLift.lean) works for all $s$ and every prescribed integer rank increase $a>0$ with $q=2^{42}a$. The power statement takes $a=s^n$. Rank is at most $sqr$.
+* The [mixed-response construction](Lean/LogRank/FibreIntegrate.lean) and [two disjoint interpolation lists](Lean/LogRank/FibreMaximal.lean) yield [Fibre.plan](Lean/LogRank/FibreFreeze.lean), detailed below. At each $j$, freeze the common coordinates and vary just one group of the other coordinates. A single [color class](Lean/LogRank/SlicePaint.lean) projects onto at least seven eighths of the row alphabet except on at most $32a$ axes. The proof counts a Cartesian product containing the class. Use $2^{18}$ equal groups, choosing a color class separately in each group. Excluding frozen axes, the group of an endpoint's one exceptional axis and the short lists of poor projections from all groups [rejects](Lean/LogRank/SliceBuckets.lean) at most $2^{-16}$ of the choices.
+* [Slice.exception](Lean/LogRank/SliceException.lean) keeps **one word** $w$ across the retained columns. Count the rejected positions $L$ of the word at its endpoint. For any fixed endpoint, averaging $2^{16L}$ over the word costs at most $2^s$ by the [product bound](Lean/LogRank/SliceWeight.lean). At a map with no successful word and position, each word loses more than one eighth of the columns at every position. Averaging the same weight over columns now costs at least $2^{2s}$ by an [integer inequality](Lean/LogRank/SliceMass.lean). Sum over maps using the common law. On a successful word, [choose one lift per row](Lean/LogRank/SliceOccurs.lean) in a common fiber. Every retained endpoint is constant on the lifted rows, which gives the column flip.
+
+#### Cost on almost every change
+
+For each $m\ge16$ and $n\ge0$ the [examples](Lean/LogRank/SliceFamily.lean) start from the switched diagonal construction of [BlockSwitch](Lean/LogRank/BlockSwitch.lean) below. Its rank $r$ satisfies $2^{2m-4}\le r\le 2^{131328m+4}$. With $s$ and $R$ as above, $m^2\le D(F)+3$ and $D(F)\le8192m^2+2+(n+1)(H(r)+42)+44$. On every allowed extension the same exceptional fraction $2^{-s}$ suffices simultaneously for both colors. For each remaining change $N$,
+$$
+ m^2\le D(N)+4,\qquad
+ 2^{m^2}\le16d
+$$
+whenever $d$ monochromatic rectangles cover either color. This uses the actual [deletion and flip estimate](Lean/LogRank/BlockTwistDelete.lean). For every $0<d<2^{m^2}/16$ the [stable menu gap](Lean/LogRank/SliceGap.lean) gives error at least one on the exact menu, adaptive error zero on that menu, $W(d)\ge1-2\delta$ and $W(d)-W_\infty\ge1-4\delta$ on every valid observation. The audit tracks the last conclusion to the finite cover and closure theorems in [Structural Competition in Computation](https://doi.org/10.5281/zenodo.25578336). The base lower bound uses the approach of [Pabbaraju](https://arxiv.org/abs/2608.02533v2).
+
+#### Full recovery with one change call per execution
+
+For the same selector with arbitrary $s$ and $q\ge20a+2$, suppose an extension has added at most $a$ to the rank. If a fraction at least $2^{1-s}$ of a family with common endpoint law have protocol cost at most $c$, then [Fibre.recover](Lean/LogRank/FibreObstruction.lean) gives
+$$
+  D(f)\le c+2H(r)+H(s)+2H(q)+3.
+$$
+This recovers every input pair. Bob can choose which cheap change protocol to run using his input column. [Fibre.signed_recovery](Lean/LogRank/FibreObstruction.lean) permits the ordinary real rank of the $\pm1$ encoding for the increase test, replacing $a$ by $a+2$ in the arity requirement. [Fibre.all_tables](Lean/LogRank/FibreRelative.lean) uses $s'=2^{H(r)+5}$, $q'=32(s')^n$ and $L'=(2n+3)(H(r)+5)+6$ on all finite input types, including empty ones. For that test and the same power condition on added rank, the proportion of changes with cost strictly below $D(f)-L'$ is less than $2^{1-s'}$.
+
+At a fixed position $j$, subtract a combination of at most $a$ selected columns from each endpoint to kill its mixed differences. The remainder is additive across axes. Its increments are functions $d_z(i,x)$ with $d_z(i,x_0)=0$ at a fixed basepoint. The label of selected binary outputs costs at most $a$ bits.
+
+1. Choose as many columns as possible, at most $k$ of them for two lists of $k$ tests on $2k$ distinct axes, so that the selected increments interpolate arbitrary real data on **each** list. The [two binary cubes](Lean/LogRank/FibreSumset.lean) obtained by activating subsets of either list have $2^k$ points each and [additive energy](Lean/LogRank/FibreEnergy.lean) at most $6^k$ each. The sumset is read from the label and the selected outputs, hence has size at most $2^{a+k}$. [Cauchy–Schwarz](Lean/LogRank/FibreGrowth.lean) gives $16^k\le2^{a+k}6^k$ and $k\le3a$.
+2. Fit any new column separately on the two lists. If the first fit fails at a fresh axis and the second fails at a different fresh axis, both lists [extend](Lean/LogRank/FibreExtension.lean). Therefore after fixing at most $6a$ common axes, one extra axis per endpoint suffices. The label plus selected outputs costs at most $4a$ bits. The [determination theorem](Lean/LogRank/FibreFreeze.lean) holds on every input.
+3. Freeze also the extra axis. At most $4a$ more axes can admit a nonempty subset whose intersection with **every** projected label class has size below half the subset. Otherwise [take the product](Lean/LogRank/FibreCover.lean) of these subsets to contradict the label count. At most $10a+1$ axes have been excluded. The [common law count](Lean/LogRank/FibreUseful.lean) provides a short list of public directions on compressed column labels. Bob sends a direction index, a position, the chosen axis and the extra axis. Alice sends a fiber index on compressed rows. [One public call and one bit](Lean/LogRank/FibreQuery.lean) finish the computation.
+
+#### A version for low-rank fits on rectangles
+
+[Axis.examples](Lean/LogRank/AxisExamples.lean) keeps the stronger panel conclusion of the four-choice example below. With the same $k,m,p$, the rank increase can reach $2^k$ in place of $k$, using $2^{2k+13}$ choices per position. The upper bound on the test table's cost is $8192m^2+m+3k+17$. The bound is additive. The argument uses a [maximum determinant basis](Lean/LogRank/AxisSpanner.lean) to obtain a bounded low-rank fit to the mixed differences. The additive residual has few axes with [large oscillations](Lean/LogRank/AxisInfluence.lean). At the others [inverse-linear rounding](Lean/LogRank/AxisRounding.lean) bounds the true rank of the axis restrictions. The resulting [low-rank correction](Lean/LogRank/AxisDecoder.lean) permits the resistant panel theorem. This argument and the deletion argument have different conclusions.
+
+None of these bounds exclude changes becoming easier after a rank increase proportional to the tested rank. The quadratic lower bounds are consistent with the original conjecture. No uniform construction of cheap changes is assumed.
+
 ### Private changes and an obstruction for enlarged tables
 
 [Motion.binary](Lean/LogRank/MotionPrivate.lean) permits an arbitrary number of copies of a binary cube $G$. On $F:X\times(Q\times G)\to\{0,1\}$ suppose $F(x,q,0)=0$ and, for each fixed $t$, the table
