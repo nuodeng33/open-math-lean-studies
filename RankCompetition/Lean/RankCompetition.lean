@@ -140,6 +140,13 @@ import RankCompetition.NR01.GaleEightLive
 import RankCompetition.NR01.GaleSevenShort
 import RankCompetition.NR01.GaleSweepBlock060
 import RankCompetition.NR01.GaleSweepBlock072
+import RankCompetition.NR01.GaleSevenCheck
+import RankCompetition.NR01.GaleEightGeometry
+import RankCompetition.NR01.GaleEightClass
+import RankCompetition.NR01.TransferTenSpan050
+import RankCompetition.NR01.CapSmallGroup090
+import RankCompetition.NR01.CapWideGroup010
+import RankCompetition.NR01.GaleSweepBlock048
 
 /-!
 Research results for the two problem statements. The exact target
