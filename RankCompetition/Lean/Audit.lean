@@ -579,6 +579,13 @@ open Lean
 #print axioms RankCompetition.NR01.Skew.original_iff
 #print axioms RankCompetition.NR01.Skew.separation
 #print axioms RankCompetition.NR01.Skew.stable
+#print axioms RankCompetition.TR05.Jet.tangent_columns
+#print axioms RankCompetition.TR05.Jet.free_columns
+#print axioms RankCompetition.TR05.Jet.with_inverses
+#print axioms RankCompetition.TR05.Jet.raw_le
+#print axioms RankCompetition.TR05.Jet.lifted
+#print axioms RankCompetition.TR05.Jet.of_columns
+#print axioms RankCompetition.TR05.Jet.of_combinations
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -3600,7 +3607,33 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Skew.separation,
     ``RankCompetition.NR01.Shared.uniform_of_separated,
     ``StructureCompetition.theorem1_simultaneous_minimum,
-    ``StructureCompetition.W_perturbation_bound])]
+    ``StructureCompetition.W_perturbation_bound]),
+  (``RankCompetition.TR05.Jet.tangent_columns, [
+    ``RankCompetition.TR05.Jet.linearize,
+    ``RankCompetition.TR05.Jet.selected,
+    ``RankCompetition.TR05.Jet.single_raw]),
+  (``RankCompetition.TR05.Jet.free_columns, [
+    ``RankCompetition.TR05.Jet.tangent_columns,
+    ``RankCompetition.TR05.Jet.encode]),
+  (``RankCompetition.TR05.Jet.with_inverses, [
+    ``RankCompetition.TR05.Jet.free_columns,
+    ``RankCompetition.TR05.Jet.unit_constants,
+    ``RankCompetition.TR05.Jet.red_inv,
+    ``RankCompetition.TR05.Jet.optimal]),
+  (``RankCompetition.TR05.Jet.raw_le, [
+    ``RankCompetition.TR05.Jet.stripe_in,
+    ``RankCompetition.TR05.Jet.gauge_grid,
+    ``RankCompetition.TR05.Jet.scaled]),
+  (``RankCompetition.TR05.Jet.lifted, [
+    ``RankCompetition.TR05.Jet.raw_le,
+    ``RankCompetition.TR05.Jet.free_columns,
+    ``RankCompetition.TR05.Jet.with_inverses]),
+  (``RankCompetition.TR05.Jet.of_columns, [
+    ``RankCompetition.TR05.Jet.of_partition,
+    ``RankCompetition.TR05.Jet.lifted,
+    ``RankCompetition.TR05.Jet.descend]),
+  (``RankCompetition.TR05.Jet.of_combinations, [
+    ``RankCompetition.TR05.Jet.of_columns])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
