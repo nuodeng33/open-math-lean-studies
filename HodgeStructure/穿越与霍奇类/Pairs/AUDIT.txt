@@ -1,0 +1,207 @@
+monograph fe18309ba63388af480aa1ebd3190139ce9bdd05
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+StructureCompetition.Basic 5d0abfccfe525bd4b71f803a1290c63ebabdfedfc89e3aeb92d8ce13fe36bd45
+StructureCompetition.MenuError a3c8fc7388612d906ace0689cbd32d18a5903388c0cc4bf48c40a7949dd7a4ff
+StructureCompetition.FiniteCover 4a3578ec3eef06393d98019de752792ad0c710966ad0f30ef9d6270972a10960
+StructureCompetition.OpenLocus 7609f8592badef30cae2996fd39af9324e20502356bdfb4821caf40fbe28ac7d
+StructureCompetition.Components c303585c15dbb53a002849f7ccb8975d955dfcbded5c27df7cb6316bf7a1075f
+StructureCompetition.Presentation 69d1c3bedb2beda034d02c8e643580bc55837ad5825f0c4dec20a591278d829e
+StructureCompetition.StableCore.Glaeser 332cd6ecb1bc2f7206b6133653e0939457dcaac3bed1f4bc522d2895ed33291e
+StructureCompetition.NormRobustness 7a412188d455f707e298666fcacd7af01a76c99be9a0b9c2900b8f2df9a3b431
+StructureCompetition.StableCore.CoreEquivalence f42252be05b3429e119769e7d6b70456bd76908261a5e2c1cbf033ac013e8adf
+SupportPlane c4da771cfb953c1341863098be51082a3bd53a3cd5dd4928c336607a2821af91
+SupportLocus ec4025831f6ff0175c1e40fd5b276141ae98233f5fde658cdf4e3056a11e8119
+SupportMenu da07dcfb308c8fef07fb415e97b96330804862438155e171985ed1a06747abd8
+SupportDistance e3aae02bb4a25e4b6628a8c87d8915ccfab5fa3feb9cb7037bb0d1f5eba2099c
+SupportBounds b379956498270b75ac2bbba088a858d6dca64e68fca7f827c41315c7a6222e75
+PairsOrder 38268db027d5ea332cf62c492ed2b98adf052f228e47b24c088bf77dbd83585b
+PairsTwo 74ddc77afa22ad1dd12e53dd42e1bd1d25eb88ff64752e8e7350319c9d451354
+PairsPade 1a1599657141b4227e3783e9d94b627c969c8c2940775a2d6e9684cbc91e7b36
+PairsBudget 331cf78d2f37bd38f139d5a8b7ea5933dd7d437340548112f5fc4e753bae3179
+PairsDiag 8ae84801defa82c446e7de337073ab0b5debfbfb844a70aeec7f5167b0a8e40d
+PairsJet 3323e2f6b775151eed5a5cc5087b5274ed1d49b905d3b749c30b937fc82e3f90
+PairsLower 91ece13d0ae9dd3fec47c8a88a6fcc55a542ccedb0ecbc0a93c300f2aaffc9f1
+PairsLift 74028802f0a3b747a8377a7d047522b93baf0adc020a94d928f70ff6fde99f41
+PairsFit 7bd3acb5f71cbb8b969634b34ceb9cef866974196ea5fbee30473bdb9cdd72d1
+PairsBoxes 05f5fc94db36eccf0ee857f107e6abad5da736ea46531ed2c5f8cf3366adc04b
+PairsCount 1a0ebad6c8261aefa5d6a5a305ecb4df9ccb76637ba9792fb55911fbc10253f6
+PairsSelect d89b0e66d04486821914c566f266a874c6d0cfb06882e271e9a9036c70a6812c
+PairsMenus f6f8df05982096fd46bd9152132c6e65e67a37f25563a9f03ae807f8f8e14a60
+PairsScore 35fd3a73035ef29429d57e1286f14dea2ef1703a2c3d3272370b5b56126522c2
+PairsWidths 8d1c678874d0a5ee1ddc3cb43e6453e90d6699c9d521e2662a5121cbfd4aab61
+PairsIncidence 08fc6f4de1a808aa384898f6979bc16d8f63f7fbe58f9e4aa4f50e5794ef6ecc
+PairsBridge 302a57b84049d473220af959cd249db8429478f0babd842f671572fd9341f4b3
+PairsCoords 83dfe8c185966273b4e39192ce72947579c2bf5a4ca5277feadfdb177a75f2f8
+PairsLinear 58c509b8952fb2f37ce7711cd46761e22b60d894d978678a6710020ea8ea9c74
+PairsSpace c95034d8401365bfa721099529eae8f91b5e8236f20a415a746c943490bf6ca8
+PairsClosed 425ec3667114cd1563db93533b7f2a9583895a5f50247405764a40a2609e74f8
+PairsMain d9404fc263bc2a8af5ef0ddf57b1302e2deacf7960c2cdd23794f94f0b5111f1
+PairsAudit e63983908f8a949501981d2fbd0c2a7a48958c402121ab13b1bd331404a97e33
+'RootBudget.polyDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.oneX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.noSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.degree_of_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.oneLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.shortEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.bothLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.contact_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.root_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.both_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.topStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.botStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.identityPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.constantPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.boundPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.actualRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.singleCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.sharedCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.stripeCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.stripeZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.stripeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.stripeTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.rootJetExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.noRootFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.rootDivide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.coeffAtZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.recoverRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.recoverTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.topWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.movingLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.sharedLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.radialLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.radialGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.radialJet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.moves_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.shares_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.rightAtZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.fitCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.dualCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.fitOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.fitBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.rich_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.outsideAgree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.wordsCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.perStrategy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.coverLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.coverEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.oneFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.coverUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.noEmptyCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.byOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.even_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.odd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.sameQuota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.allTwentyOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.completeUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.emptyLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.uniformCounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.widthFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.evenWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.oddWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.finiteChoices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.upperClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.intrinsicEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.intrinsicOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.exactAtRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.encCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.enc_repr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.encZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.encAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.encMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.jetZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.jetAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.jetMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.capZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.capAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.capMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.lowerClosedModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.fitTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.package' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.nonemptyParameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.upperClosedModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.oneSlot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.closedAccept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBudget.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 91 declarations
+Clean build PASS (local files)
+Inspector 2ef01cba8914bc69d08942a8313c373454769f7c3fc966e3cc41e4abd8a421c7
+RootBudget.orbit -> RootBudget.optimal
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.rootJetExists
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.even_iff
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.odd_iff
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.upperClosedModel
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.closedAccept
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.upperClosedModel -> RootBudget.package
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.nonemptyParameter -> RootBudget.enc_repr
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.upperClosedModel -> RootBudget.package -> RootBudget.fitTransport
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.odd_iff -> RootBudget.coverUpper
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.even_iff -> RootBudget.coverEven
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.odd_iff -> RootBudget.coverLower
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.odd_iff -> RootBudget.coverLower -> RootBudget.perStrategy
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.odd_iff -> RootBudget.coverLower -> RootBudget.perStrategy -> RootBudget.outsideAgree
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.odd_iff -> RootBudget.coverLower -> RootBudget.perStrategy -> RootBudget.outsideAgree -> RootBudget.dualCost
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.even_iff -> RootBudget.coverEven -> RootBudget.fitBoth -> RootBudget.shares_iff -> RootBudget.sharedLower
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.even_iff -> RootBudget.coverEven -> RootBudget.fitBoth -> RootBudget.shares_iff -> RootBudget.sharedLower -> RootBudget.stripeTransfer
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.even_iff -> RootBudget.coverEven -> RootBudget.fitBoth -> RootBudget.shares_iff -> RootBudget.sharedLower -> RootBudget.stripeTransfer -> RootBudget.stripeCoeff
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.even_iff -> RootBudget.coverEven -> RootBudget.fitBoth -> RootBudget.shares_iff -> RootBudget.sharedLower -> RootBudget.stripeBound
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.even_iff -> RootBudget.coverEven -> RootBudget.fitBoth -> RootBudget.shares_iff -> RootBudget.sharedLower -> RootBudget.recoverTwo
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.even_iff -> RootBudget.coverEven -> RootBudget.fitBoth -> RootBudget.shares_iff -> RootBudget.sharedLower -> RootBudget.bothLimit
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.even_iff -> RootBudget.coverEven -> RootBudget.fitBoth -> RootBudget.shares_iff -> RootBudget.sharedLower -> RootBudget.bothLimit -> RootBudget.shortEquality
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.odd_iff -> RootBudget.coverLower -> RootBudget.perStrategy -> RootBudget.rich_bound -> RootBudget.fitCost
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.odd_iff -> RootBudget.coverLower -> RootBudget.perStrategy -> RootBudget.rich_bound -> RootBudget.fitCost -> RootBudget.movingLower
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.odd_iff -> RootBudget.coverUpper -> RootBudget.oneFace -> RootBudget.fitOne
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.even_iff -> RootBudget.coverEven -> RootBudget.fitBoth
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.even_iff -> RootBudget.coverEven -> RootBudget.fitBoth -> RootBudget.shares_iff -> RootBudget.radialJet
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.odd_iff -> RootBudget.coverUpper -> RootBudget.oneFace -> RootBudget.fitOne -> RootBudget.moves_iff -> RootBudget.singleCost
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.even_iff -> RootBudget.coverEven -> RootBudget.fitBoth -> RootBudget.shares_iff -> RootBudget.sharedCost
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.even_iff -> RootBudget.coverEven -> RootBudget.fitBoth -> RootBudget.shares_iff -> RootBudget.sharedCost -> RootBudget.boundPair
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.even_iff -> RootBudget.coverEven -> RootBudget.fitBoth -> RootBudget.shares_iff -> RootBudget.sharedCost -> RootBudget.turn
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.even_iff -> RootBudget.coverEven -> RootBudget.fitBoth -> RootBudget.shares_iff -> RootBudget.sharedCost -> RootBudget.actualRoot
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.even_iff -> RootBudget.coverEven -> RootBudget.fitBoth -> RootBudget.shares_iff -> RootBudget.sharedCost -> RootBudget.actualRoot -> RootBudget.identityPair
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.even_iff -> RootBudget.coverEven -> RootBudget.fitBoth -> RootBudget.shares_iff -> RootBudget.sharedLower -> RootBudget.bothLimit -> RootBudget.degree_of_contact -> RootBudget.noSquare
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.even_iff -> RootBudget.coverEven -> RootBudget.fitBoth -> RootBudget.shares_iff -> RootBudget.rootDivide
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.even_iff -> RootBudget.coverEven -> RootBudget.fitBoth -> RootBudget.shares_iff -> RootBudget.rootDivide -> RootBudget.noRootFactor
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.intrinsicOdd
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.intrinsicEven
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.intrinsicEven -> RootBudget.bridge
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.intrinsicEven -> RootBudget.bridge -> RootBudget.upperClosed
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.intrinsicEven -> RootBudget.evenWidth
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.intrinsicOdd -> RootBudget.oddWidth
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.intrinsicEven -> RootBudget.evenWidth -> RootBudget.widthFormula -> RootBudget.completeUpper
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.intrinsicEven -> RootBudget.evenWidth -> RootBudget.widthFormula -> RootBudget.uniformCounting
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.intrinsicEven -> RootBudget.bridge -> SupportChoice.minimum
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.intrinsicEven -> RootBudget.bridge -> SupportChoice.minimum -> StructureCompetition.theorem1_simultaneous_minimum
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.intrinsicEven -> RootBudget.bridge -> SupportChoice.minimum -> SupportChoice.robust_score -> SupportChoice.score
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.intrinsicEven -> RootBudget.evenWidth -> RootBudget.widthFormula -> RootBudget.emptyLower -> SupportChoice.no_cover
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.intrinsicEven -> RootBudget.evenWidth -> RootBudget.widthFormula -> RootBudget.completeUpper -> SupportChoice.score_upper
+RootBudget.orbit -> RootBudget.optimal -> RootBudget.intrinsicEven -> RootBudget.evenWidth -> RootBudget.widthFormula -> RootBudget.uniformCounting -> SupportChoice.uniform_lower
+RootBudget.exactAtRoot -> RootBudget.intrinsicEven
+RootBudget.exactAtRoot -> RootBudget.intrinsicOdd
+RootBudget.exactAtRoot -> RootBudget.intrinsicEven -> RootBudget.bridge -> SupportChoice.minimum
+RootBudget.exactAtRoot -> RootBudget.intrinsicEven -> RootBudget.bridge -> SupportChoice.minimum -> StructureCompetition.theorem1_simultaneous_minimum
+RootBudget.allTwentyOne -> RootBudget.sameQuota -> RootBudget.odd_iff
+RootBudget.allTwentyOne -> RootBudget.sameQuota -> RootBudget.even_iff
+RootBudget.allTwentyOne -> RootBudget.sameQuota -> RootBudget.odd_iff -> RootBudget.coverUpper -> RootBudget.oneFace -> RootBudget.fitOne -> RootBudget.moves_iff -> RootBudget.singleCost
+RootBudget.allTwentyOne -> RootBudget.sameQuota -> RootBudget.even_iff -> RootBudget.coverEven -> RootBudget.fitBoth -> RootBudget.shares_iff -> RootBudget.sharedLower -> RootBudget.stripeTransfer
+RootBudget.allTwentyOne -> RootBudget.sameQuota -> RootBudget.even_iff -> RootBudget.coverEven -> RootBudget.fitBoth -> RootBudget.shares_iff -> RootBudget.sharedLower -> RootBudget.bothLimit
+RootBudget.incompatible -> RootBudget.bothLimit
+RootBudget.incompatible -> RootBudget.bothLimit -> RootBudget.shortEquality
+RootBudget.optimal -> RootBudget.intrinsicEven -> RootBudget.evenWidth -> RootBudget.widthFormula -> RootBudget.completeUpper
+RootBudget.optimal -> RootBudget.upperClosedModel
+RootBudget.optimal -> RootBudget.even_iff -> RootBudget.coverEven -> RootBudget.fitBoth -> RootBudget.shares_iff -> RootBudget.sharedLower -> RootBudget.bothLimit -> RootBudget.degree_of_contact -> RootBudget.noSquare
+RootBudget.optimal -> RootBudget.rootJetExists
+RootBudget.optimal -> RootBudget.intrinsicEven -> RootBudget.bridge -> SupportChoice.minimum
+RootBudget.optimal -> RootBudget.intrinsicEven -> RootBudget.bridge -> SupportChoice.minimum -> StructureCompetition.theorem1_simultaneous_minimum
+Proof term paths PASS: 67
+Local module replay PASS 37
+leanchecker --fresh PairsAudit
+replaying PairsAudit with --fresh
+Kernel replay PASS

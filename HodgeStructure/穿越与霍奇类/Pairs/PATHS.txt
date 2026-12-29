@@ -1,0 +1,96 @@
+import PairsMain
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["RootBudget.", "SupportChoice.", "StructureCompetition."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``RootBudget.orbit ``RootBudget.optimal
+  proofChain env ``RootBudget.orbit ``RootBudget.rootJetExists
+  proofChain env ``RootBudget.orbit ``RootBudget.even_iff
+  proofChain env ``RootBudget.orbit ``RootBudget.odd_iff
+  proofChain env ``RootBudget.orbit ``RootBudget.upperClosedModel
+  proofChain env ``RootBudget.orbit ``RootBudget.closedAccept
+  proofChain env ``RootBudget.orbit ``RootBudget.package
+  proofChain env ``RootBudget.orbit ``RootBudget.enc_repr
+  proofChain env ``RootBudget.orbit ``RootBudget.fitTransport
+  proofChain env ``RootBudget.orbit ``RootBudget.coverUpper
+  proofChain env ``RootBudget.orbit ``RootBudget.coverEven
+  proofChain env ``RootBudget.orbit ``RootBudget.coverLower
+  proofChain env ``RootBudget.orbit ``RootBudget.perStrategy
+  proofChain env ``RootBudget.orbit ``RootBudget.outsideAgree
+  proofChain env ``RootBudget.orbit ``RootBudget.dualCost
+  proofChain env ``RootBudget.orbit ``RootBudget.sharedLower
+  proofChain env ``RootBudget.orbit ``RootBudget.stripeTransfer
+  proofChain env ``RootBudget.orbit ``RootBudget.stripeCoeff
+  proofChain env ``RootBudget.orbit ``RootBudget.stripeBound
+  proofChain env ``RootBudget.orbit ``RootBudget.recoverTwo
+  proofChain env ``RootBudget.orbit ``RootBudget.bothLimit
+  proofChain env ``RootBudget.orbit ``RootBudget.shortEquality
+  proofChain env ``RootBudget.orbit ``RootBudget.fitCost
+  proofChain env ``RootBudget.orbit ``RootBudget.movingLower
+  proofChain env ``RootBudget.orbit ``RootBudget.fitOne
+  proofChain env ``RootBudget.orbit ``RootBudget.fitBoth
+  proofChain env ``RootBudget.orbit ``RootBudget.radialJet
+  proofChain env ``RootBudget.orbit ``RootBudget.singleCost
+  proofChain env ``RootBudget.orbit ``RootBudget.sharedCost
+  proofChain env ``RootBudget.orbit ``RootBudget.boundPair
+  proofChain env ``RootBudget.orbit ``RootBudget.turn
+  proofChain env ``RootBudget.orbit ``RootBudget.actualRoot
+  proofChain env ``RootBudget.orbit ``RootBudget.identityPair
+  proofChain env ``RootBudget.orbit ``RootBudget.noSquare
+  proofChain env ``RootBudget.orbit ``RootBudget.rootDivide
+  proofChain env ``RootBudget.orbit ``RootBudget.noRootFactor
+  proofChain env ``RootBudget.orbit ``RootBudget.intrinsicOdd
+  proofChain env ``RootBudget.orbit ``RootBudget.intrinsicEven
+  proofChain env ``RootBudget.orbit ``RootBudget.bridge
+  proofChain env ``RootBudget.orbit ``RootBudget.upperClosed
+  proofChain env ``RootBudget.orbit ``RootBudget.evenWidth
+  proofChain env ``RootBudget.orbit ``RootBudget.oddWidth
+  proofChain env ``RootBudget.orbit ``RootBudget.completeUpper
+  proofChain env ``RootBudget.orbit ``RootBudget.uniformCounting
+  proofChain env ``RootBudget.orbit ``SupportChoice.minimum
+  proofChain env ``RootBudget.orbit ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``RootBudget.orbit ``SupportChoice.score
+  proofChain env ``RootBudget.orbit ``SupportChoice.no_cover
+  proofChain env ``RootBudget.orbit ``SupportChoice.score_upper
+  proofChain env ``RootBudget.orbit ``SupportChoice.uniform_lower
+  proofChain env ``RootBudget.exactAtRoot ``RootBudget.intrinsicEven
+  proofChain env ``RootBudget.exactAtRoot ``RootBudget.intrinsicOdd
+  proofChain env ``RootBudget.exactAtRoot ``SupportChoice.minimum
+  proofChain env ``RootBudget.exactAtRoot ``StructureCompetition.theorem1_simultaneous_minimum
+  proofChain env ``RootBudget.allTwentyOne ``RootBudget.odd_iff
+  proofChain env ``RootBudget.allTwentyOne ``RootBudget.even_iff
+  proofChain env ``RootBudget.allTwentyOne ``RootBudget.singleCost
+  proofChain env ``RootBudget.allTwentyOne ``RootBudget.stripeTransfer
+  proofChain env ``RootBudget.allTwentyOne ``RootBudget.bothLimit
+  proofChain env ``RootBudget.incompatible ``RootBudget.bothLimit
+  proofChain env ``RootBudget.incompatible ``RootBudget.shortEquality
+  proofChain env ``RootBudget.optimal ``RootBudget.completeUpper
+  proofChain env ``RootBudget.optimal ``RootBudget.upperClosedModel
+  proofChain env ``RootBudget.optimal ``RootBudget.noSquare
+  proofChain env ``RootBudget.optimal ``RootBudget.rootJetExists
+  proofChain env ``RootBudget.optimal ``SupportChoice.minimum
+  proofChain env ``RootBudget.optimal ``StructureCompetition.theorem1_simultaneous_minimum
