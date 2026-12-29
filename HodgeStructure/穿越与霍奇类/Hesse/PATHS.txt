@@ -1,0 +1,75 @@
+import HesseResidue
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["CubicChart."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``CubicChart.simultaneous ``CubicChart.inverts
+  proofChain env ``CubicChart.simultaneous ``CubicChart.paramEq
+  proofChain env ``CubicChart.simultaneous ``CubicChart.determinant
+  proofChain env ``CubicChart.simultaneous ``CubicChart.formula
+  proofChain env ``CubicChart.simultaneous ``CubicChart.scaleNe
+  proofChain env ``CubicChart.simultaneous ``CubicChart.columns
+  proofChain env ``CubicChart.simultaneous ``CubicChart.recovers0
+  proofChain env ``CubicChart.simultaneous ``CubicChart.recovers1
+  proofChain env ``CubicChart.simultaneous ``CubicChart.recovers2
+  proofChain env ``CubicChart.simultaneous ``CubicChart.recovers3
+  proofChain env ``CubicChart.simultaneous ``CubicChart.recovers4
+  proofChain env ``CubicChart.simultaneous ``CubicChart.recovers5
+  proofChain env ``CubicChart.simultaneous ``CubicChart.recovers6
+  proofChain env ``CubicChart.simultaneous ``CubicChart.recovers7
+  proofChain env ``CubicChart.simultaneous ``CubicChart.recovers8
+  proofChain env ``CubicChart.simultaneous ``CubicChart.recovers9
+  proofChain env ``CubicChart.simultaneous ``CubicChart.recovers10
+  proofChain env ``CubicChart.simultaneous ``CubicChart.recovers11
+  proofChain env ``CubicChart.simultaneous ``CubicChart.recovers12
+  proofChain env ``CubicChart.simultaneous ``CubicChart.recovers13
+  proofChain env ``CubicChart.simultaneous ``CubicChart.recovers14
+  proofChain env ``CubicChart.simultaneous ``CubicChart.recovers15
+  proofChain env ``CubicChart.simultaneous ``CubicChart.recovers16
+  proofChain env ``CubicChart.simultaneous ``CubicChart.recovers17
+  proofChain env ``CubicChart.simultaneous ``CubicChart.recovers18
+  proofChain env ``CubicChart.simultaneous ``CubicChart.recovers19
+  proofChain env ``CubicChart.simultaneous ``CubicChart.recovers20
+  proofChain env ``CubicChart.simultaneous ``CubicChart.recovers21
+  proofChain env ``CubicChart.simultaneous ``CubicChart.recovers22
+  proofChain env ``CubicChart.simultaneous ``CubicChart.recovers23
+  proofChain env ``CubicChart.simultaneous ``CubicChart.recovers24
+  proofChain env ``CubicChart.simultaneous ``CubicChart.recovers25
+  proofChain env ``CubicChart.simultaneous ``CubicChart.recovers26
+  proofChain env ``CubicChart.simultaneous ``CubicChart.recovers27
+  proofChain env ``CubicChart.universal ``CubicChart.inverts
+  proofChain env ``CubicChart.universal ``CubicChart.scaleNe
+  proofChain env ``CubicChart.universal ``CubicChart.columns
+  proofChain env ``CubicChart.universal ``CubicChart.paramEq
+  proofChain env ``CubicChart.universal ``CubicChart.determinant
+  proofChain env ``CubicChart.universal ``CubicChart.formula
+  proofChain env ``CubicChart.squareConic ``CubicChart.onConic
+  proofChain env ``CubicChart.squareConic ``CubicChart.minor23
+  proofChain env ``CubicChart.squareCubic ``CubicChart.onCubic
+  proofChain env ``CubicChart.squareCubic ``CubicChart.minor34
+  proofChain env ``CubicChart.squareCubic ``CubicChart.determinant
+  proofChain env ``CubicChart.squareLine ``CubicChart.onLine
