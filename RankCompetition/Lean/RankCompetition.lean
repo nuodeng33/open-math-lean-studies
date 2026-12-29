@@ -262,6 +262,43 @@ import RankCompetition.NR01.GaleTenFinish77
 import RankCompetition.NR01.GaleTenFinish78
 import RankCompetition.TR05.JetRank
 import RankCompetition.TR05.JetCriterion
+import RankCompetition.NR01.GaleTenFinish79
+import RankCompetition.NR01.GaleTenFinish80
+import RankCompetition.NR01.GaleTenFinish81
+import RankCompetition.NR01.GaleTenFinish82
+import RankCompetition.NR01.GaleTenFinish83
+import RankCompetition.NR01.GaleTenFinish84
+import RankCompetition.NR01.GaleTenFinish85
+import RankCompetition.NR01.GaleTenFinish86
+import RankCompetition.NR01.GaleTenFinish87
+import RankCompetition.NR01.GaleTenFinish88
+import RankCompetition.NR01.GaleTenFinish89
+import RankCompetition.NR01.GaleTenFinish90
+import RankCompetition.NR01.GaleTenFinish91
+import RankCompetition.NR01.GaleTenFinish92
+import RankCompetition.NR01.GaleTenFinish93
+import RankCompetition.NR01.GaleTenFinish94
+import RankCompetition.NR01.GaleTenFinish95
+import RankCompetition.NR01.GaleTenFinish96
+import RankCompetition.NR01.GaleTenFinish97
+import RankCompetition.NR01.GaleTenFinish98
+import RankCompetition.NR01.GaleTenFinish99
+import RankCompetition.NR01.GaleTenFinish100
+import RankCompetition.NR01.GaleTenFinish101
+import RankCompetition.NR01.GaleTenFinish102
+import RankCompetition.NR01.GaleTenFinish103
+import RankCompetition.NR01.GaleTenFinish104
+import RankCompetition.NR01.GaleTenFinish105
+import RankCompetition.NR01.GaleTenFinish106
+import RankCompetition.NR01.GaleTenFinish107
+import RankCompetition.NR01.GaleTenFinish108
+import RankCompetition.NR01.GaleTenFinish109
+import RankCompetition.NR01.GaleTenFinish110
+import RankCompetition.NR01.GaleTenFinish111
+import RankCompetition.NR01.GaleTenFinish112
+import RankCompetition.NR01.GaleTenFinish113
+import RankCompetition.NR01.GaleTenFinish114
+import RankCompetition.NR01.GaleTenFinish115
 
 /-!
 Research results for the two problem statements. The exact target
