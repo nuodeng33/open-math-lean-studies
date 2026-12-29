@@ -1,0 +1,135 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+SignEnergy c815d907b4d165417d34e52d2ffff3479658cd3da1e5db18617db123f744bdb7
+FourBlocks e6b2a0a16b5fb3fa8b0acb0ce951dfa9fee806075378106f8ac1ff81ce38ede5
+OddBudget 19ba155a78e1f5d96a1d0a28fd42ebda36d1c1c2f5acff34c310e0ff24c320a1
+SignInput 28b0d36b5ef1fda0e4d267f433ba552ee013010c24b7827209b3e730a9ba376a
+QBlock 551a48a71353f858f6e6be5e89fc7c4779112feb736351ed03a9680af8cb67fe
+QSchur 17e8909aa3c8a08df99272e31c00212b3eee7e4ad204a53922321d25caa810fd
+QPositive fcb9486a08b32d217a9d606233e8bba88326c8cc254cd1b2d96cbf196d6abf99
+QProfile 9709ba3751462cca012b7d89b75cf92d051bba8c10b28e7b70e2beb0abd703f8
+QMoment 47363d841847e3b9891bb88b5f9f30c0a2b3015aaa8633fed1c63e46e25de6a6
+QReuse 76829465de3ce5255388edf220d1e45a20d2d5a9bd412c244c9f3fe1be054ba4
+QJoint a327c5590964885e4d74a9f40b36a6a733fd2b87ed9cfba92705944f4eea4ba1
+PeriodAudit aeca223a534bb6f87e3b2fa68e56b9caa40ca4fb6d92230995dd336bf7e2a53d
+'SignEnergy.toggle_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.toggle_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.square_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.support_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.flipCell_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.mem_parities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.flip_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.flip_bucket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.bucket_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.row_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.even_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.two_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.weighted_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.base_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.empty_par' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.erase_par' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.count_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.excess_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.excessV_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.excess_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.excessV_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.pair_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.some_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.bound_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.odd_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.degree_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.permute_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.exchange_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.separate_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.pair_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignEnergy.from_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.rpMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.tileShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.readTile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.shapeSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.shapeMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.shapeDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.tilePos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.tileNZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.shapeInv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.cut_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.step_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.step_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.factorQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.permQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.noTile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.oneMore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.allSizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.normalFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.rotated_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.density_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.table_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.bound_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.psd_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.fits_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.axisNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.groupsOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.shortTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.reuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.pair20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.row20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.improved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.jointSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.odd315' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPeriods.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 73 declarations
+Clean build PASS (local files)
+Inspector e0a6a4941e5a152ce10b958074d7582190d0e6ec82e73c8fd2315d3f055f3c74
+MixedPeriods.center -> MixedPeriods.odd315
+MixedPeriods.center -> MixedPeriods.jointSquare
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.combine
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.improved
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.improved -> MixedPeriods.row20
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.reuse
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.reuse -> MixedPeriods.groupsOk
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.improved -> MixedPeriods.axisNorm
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.reuse -> MixedPeriods.groupsOk -> MixedPeriods.fits_nonneg
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.reuse -> MixedPeriods.groupsOk -> MixedPeriods.fits_nonneg -> MixedPeriods.table_ok
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.reuse -> MixedPeriods.groupsOk -> MixedPeriods.fits_nonneg -> MixedPeriods.table_ok -> MixedPeriods.density_ok
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.reuse -> MixedPeriods.groupsOk -> MixedPeriods.fits_nonneg -> MixedPeriods.table_ok -> MixedPeriods.density_ok -> MixedPeriods.rotated_ok
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.reuse -> MixedPeriods.groupsOk -> MixedPeriods.fits_nonneg -> MixedPeriods.table_ok -> MixedPeriods.density_ok -> MixedPeriods.rotated_ok -> MixedPeriods.normalFrame
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.reuse -> MixedPeriods.groupsOk -> MixedPeriods.fits_nonneg -> MixedPeriods.table_ok -> MixedPeriods.density_ok -> MixedPeriods.determinant
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.reuse -> MixedPeriods.groupsOk -> MixedPeriods.fits_nonneg -> MixedPeriods.table_ok -> MixedPeriods.density_ok -> MixedPeriods.determinant -> MixedPeriods.allSizes
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.reuse -> MixedPeriods.groupsOk -> MixedPeriods.fits_nonneg -> MixedPeriods.table_ok -> MixedPeriods.density_ok -> MixedPeriods.determinant -> MixedPeriods.allSizes -> MixedPeriods.oneMore
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.reuse -> MixedPeriods.groupsOk -> MixedPeriods.fits_nonneg -> MixedPeriods.table_ok -> MixedPeriods.density_ok -> MixedPeriods.determinant -> MixedPeriods.allSizes -> MixedPeriods.oneMore -> MixedPeriods.noTile
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.reuse -> MixedPeriods.groupsOk -> MixedPeriods.fits_nonneg -> MixedPeriods.table_ok -> MixedPeriods.density_ok -> MixedPeriods.determinant -> MixedPeriods.allSizes -> MixedPeriods.oneMore -> MixedPeriods.factorQ
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.reuse -> MixedPeriods.groupsOk -> MixedPeriods.fits_nonneg -> MixedPeriods.table_ok -> MixedPeriods.density_ok -> MixedPeriods.determinant -> MixedPeriods.allSizes -> MixedPeriods.oneMore -> MixedPeriods.permQ
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.reuse -> MixedPeriods.groupsOk -> MixedPeriods.fits_nonneg -> MixedPeriods.table_ok -> MixedPeriods.density_ok -> MixedPeriods.determinant -> MixedPeriods.allSizes -> MixedPeriods.oneMore -> MixedPeriods.factorQ -> MixedPeriods.cut_eq
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.reuse -> MixedPeriods.groupsOk -> MixedPeriods.fits_nonneg -> MixedPeriods.table_ok -> MixedPeriods.density_ok -> MixedPeriods.determinant -> MixedPeriods.allSizes -> MixedPeriods.oneMore -> MixedPeriods.factorQ -> MixedPeriods.step_eq
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.reuse -> MixedPeriods.groupsOk -> MixedPeriods.fits_nonneg -> MixedPeriods.table_ok -> MixedPeriods.density_ok -> MixedPeriods.determinant -> MixedPeriods.allSizes -> MixedPeriods.oneMore -> MixedPeriods.step_shape
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.reuse -> MixedPeriods.groupsOk -> MixedPeriods.fits_nonneg -> MixedPeriods.table_ok -> MixedPeriods.density_ok -> MixedPeriods.determinant -> MixedPeriods.allSizes -> MixedPeriods.oneMore -> MixedPeriods.step_shape -> MixedPeriods.shapeInv
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.reuse -> MixedPeriods.groupsOk -> MixedPeriods.fits_nonneg -> MixedPeriods.table_ok -> MixedPeriods.density_ok -> MixedPeriods.determinant -> MixedPeriods.allSizes -> MixedPeriods.oneMore -> MixedPeriods.step_shape -> MixedPeriods.shapeSub
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.reuse -> MixedPeriods.groupsOk -> MixedPeriods.fits_nonneg -> MixedPeriods.table_ok -> MixedPeriods.density_ok -> MixedPeriods.determinant -> MixedPeriods.allSizes -> MixedPeriods.oneMore -> MixedPeriods.step_shape -> MixedPeriods.shapeMul
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.reuse -> MixedPeriods.groupsOk -> MixedPeriods.fits_nonneg -> MixedPeriods.table_ok -> MixedPeriods.density_ok -> MixedPeriods.determinant -> MixedPeriods.allSizes -> MixedPeriods.oneMore -> MixedPeriods.factorQ -> MixedPeriods.tileNZ
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.reuse -> MixedPeriods.groupsOk -> MixedPeriods.fits_nonneg -> MixedPeriods.table_ok -> MixedPeriods.density_ok -> MixedPeriods.determinant -> MixedPeriods.allSizes -> MixedPeriods.oneMore -> MixedPeriods.tilePos
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.reuse -> MixedPeriods.groupsOk -> MixedPeriods.fits_nonneg -> MixedPeriods.table_ok -> MixedPeriods.density_ok -> MixedPeriods.determinant -> MixedPeriods.allSizes -> MixedPeriods.oneMore -> MixedPeriods.tilePos -> MixedPeriods.shapeDet
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.combine -> SignEnergy.count_charge
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.combine -> SignEnergy.mass_bound
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.combine -> SignEnergy.shift_bound
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.combine -> SignEnergy.shift_bound -> SignEnergy.weighted_shift
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.combine -> SignEnergy.mass_bound -> SignEnergy.energy
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.improved -> MixedPeriods.axisNorm -> SignEnergy.support_ball
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.combine -> SignEnergy.mass_bound -> SignEnergy.energy -> SignEnergy.parseval
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.combine -> SignEnergy.mass_bound -> SignEnergy.energy -> SignEnergy.parseval -> SignEnergy.orthogonal
+MixedPeriods.center -> MixedPeriods.jointSquare -> MixedPeriods.combine -> SignEnergy.mass_bound -> SignEnergy.base_count
+MixedPeriods.bound_moment -> MixedPeriods.table_ok -> MixedPeriods.density_ok -> MixedPeriods.determinant
+MixedPeriods.psd_table -> MixedPeriods.table_ok -> MixedPeriods.density_ok -> MixedPeriods.determinant -> MixedPeriods.allSizes -> MixedPeriods.oneMore -> MixedPeriods.factorQ -> MixedPeriods.tileNZ
+Proof term paths PASS: 39
+Local module replay PASS 12
+leanchecker --fresh PeriodAudit
+replaying PeriodAudit with --fresh
+Kernel replay PASS

@@ -1,0 +1,68 @@
+import QJoint
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["MixedPeriods.", "SignEnergy."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``MixedPeriods.center ``MixedPeriods.odd315
+  proofChain env ``MixedPeriods.center ``MixedPeriods.jointSquare
+  proofChain env ``MixedPeriods.center ``MixedPeriods.combine
+  proofChain env ``MixedPeriods.center ``MixedPeriods.improved
+  proofChain env ``MixedPeriods.center ``MixedPeriods.row20
+  proofChain env ``MixedPeriods.center ``MixedPeriods.reuse
+  proofChain env ``MixedPeriods.center ``MixedPeriods.groupsOk
+  proofChain env ``MixedPeriods.center ``MixedPeriods.axisNorm
+  proofChain env ``MixedPeriods.center ``MixedPeriods.fits_nonneg
+  proofChain env ``MixedPeriods.center ``MixedPeriods.table_ok
+  proofChain env ``MixedPeriods.center ``MixedPeriods.density_ok
+  proofChain env ``MixedPeriods.center ``MixedPeriods.rotated_ok
+  proofChain env ``MixedPeriods.center ``MixedPeriods.normalFrame
+  proofChain env ``MixedPeriods.center ``MixedPeriods.determinant
+  proofChain env ``MixedPeriods.center ``MixedPeriods.allSizes
+  proofChain env ``MixedPeriods.center ``MixedPeriods.oneMore
+  proofChain env ``MixedPeriods.center ``MixedPeriods.noTile
+  proofChain env ``MixedPeriods.center ``MixedPeriods.factorQ
+  proofChain env ``MixedPeriods.center ``MixedPeriods.permQ
+  proofChain env ``MixedPeriods.center ``MixedPeriods.cut_eq
+  proofChain env ``MixedPeriods.center ``MixedPeriods.step_eq
+  proofChain env ``MixedPeriods.center ``MixedPeriods.step_shape
+  proofChain env ``MixedPeriods.center ``MixedPeriods.shapeInv
+  proofChain env ``MixedPeriods.center ``MixedPeriods.shapeSub
+  proofChain env ``MixedPeriods.center ``MixedPeriods.shapeMul
+  proofChain env ``MixedPeriods.center ``MixedPeriods.tileNZ
+  proofChain env ``MixedPeriods.center ``MixedPeriods.tilePos
+  proofChain env ``MixedPeriods.center ``MixedPeriods.shapeDet
+  proofChain env ``MixedPeriods.center ``SignEnergy.count_charge
+  proofChain env ``MixedPeriods.center ``SignEnergy.mass_bound
+  proofChain env ``MixedPeriods.center ``SignEnergy.shift_bound
+  proofChain env ``MixedPeriods.center ``SignEnergy.weighted_shift
+  proofChain env ``MixedPeriods.center ``SignEnergy.energy
+  proofChain env ``MixedPeriods.center ``SignEnergy.support_ball
+  proofChain env ``MixedPeriods.center ``SignEnergy.parseval
+  proofChain env ``MixedPeriods.center ``SignEnergy.orthogonal
+  proofChain env ``MixedPeriods.center ``SignEnergy.base_count
+  proofChain env ``MixedPeriods.bound_moment ``MixedPeriods.determinant
+  proofChain env ``MixedPeriods.psd_table ``MixedPeriods.tileNZ
