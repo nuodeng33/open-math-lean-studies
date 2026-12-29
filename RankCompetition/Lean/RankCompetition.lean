@@ -215,6 +215,28 @@ import RankCompetition.NR01.GaleTenFinish39
 import RankCompetition.NR01.GaleTenFinish40
 import RankCompetition.NR01.CapWideAll
 import RankCompetition.TR05.JetSegre
+import RankCompetition.NR01.TransferTenSpan110
+import RankCompetition.NR01.TransferTenSpan120
+import RankCompetition.NR01.TransferTenSpan130
+import RankCompetition.NR01.GaleTenFinish41
+import RankCompetition.NR01.GaleTenFinish42
+import RankCompetition.NR01.GaleTenFinish43
+import RankCompetition.NR01.GaleTenFinish44
+import RankCompetition.NR01.GaleTenFinish45
+import RankCompetition.NR01.GaleTenFinish46
+import RankCompetition.NR01.GaleTenFinish47
+import RankCompetition.NR01.GaleTenFinish48
+import RankCompetition.NR01.GaleTenFinish49
+import RankCompetition.NR01.GaleTenFinish50
+import RankCompetition.NR01.GaleTenFinish51
+import RankCompetition.NR01.GaleTenFinish52
+import RankCompetition.NR01.GaleTenFinish53
+import RankCompetition.NR01.GaleTenFinish54
+import RankCompetition.NR01.GaleTenFinish55
+import RankCompetition.NR01.GaleTenFinish56
+import RankCompetition.NR01.TransferTenComplete
+import RankCompetition.NR01.RegularForty
+import RankCompetition.NR01.ContactTrace
 
 /-!
 Research results for the two problem statements. The exact target
