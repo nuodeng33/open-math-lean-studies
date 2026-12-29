@@ -586,8 +586,15 @@ open Lean
 #print axioms RankCompetition.TR05.Jet.lifted
 #print axioms RankCompetition.TR05.Jet.of_columns
 #print axioms RankCompetition.TR05.Jet.of_combinations
+#print axioms RankCompetition.TR05.Jet.base_in
+#print axioms RankCompetition.TR05.Jet.bound_frame
+#print axioms RankCompetition.TR05.Jet.frame_iff
+#print axioms RankCompetition.TR05.Jet.FullFrame.restrict
+#print axioms RankCompetition.TR05.Jet.shrink
+#print axioms RankCompetition.TR05.Jet.below
+#print axioms RankCompetition.TR05.Jet.below_single
 
-private def expected : List (Name × List Name) := [
+private def expected0 : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
     ``RankCompetition.TR05.Pair.Layout.test,
     ``RankCompetition.TR05.Pencil.Frame.ordinary_zero,
@@ -1177,7 +1184,9 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Transfer.Spread.magnitude,
     ``RankCompetition.NR01.Transfer.Spread.ratio_count,
     ``RankCompetition.NR01.Transfer.Spread.threshold,
-    ``RankCompetition.NR01.Transfer.common_spread]),
+    ``RankCompetition.NR01.Transfer.common_spread])]
+
+private def expected1 : List (Name × List Name) := [
   (``RankCompetition.TR05.exponential_sizes, [
     ``RankCompetition.TR05.all_in_interval,
     ``RankCompetition.TR05.split_axis,
@@ -1577,7 +1586,9 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Odd.Nine.signed_cuts_of_occurs,
     ``RankCompetition.NR01.Odd.Nine.Signs.witness,
     ``RankCompetition.NR01.Odd.Nine.Signs.Batch.finish,
-    ``RankCompetition.NR01.Odd.Nine.Signs.all_batches]),
+    ``RankCompetition.NR01.Odd.Nine.Signs.all_batches])]
+
+private def expected2 : List (Name × List Name) := [
   (``RankCompetition.NR01.Odd.Nine.moves_complete, [
     ``RankCompetition.NR01.Odd.Nine.moves_iff,
     ``RankCompetition.NR01.Odd.Nine.MoveOps.order,
@@ -2229,7 +2240,9 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Odd.Ten.Verify.piece_valid]),
   (``RankCompetition.NR01.Odd.Ten.Verify.impossible40, [
     ``RankCompetition.NR01.Odd.Ten.Verify.remain40,
-    ``RankCompetition.NR01.Odd.Ten.Verify.CompleteBand.valid]),
+    ``RankCompetition.NR01.Odd.Ten.Verify.CompleteBand.valid])]
+
+private def expected3 : List (Name × List Name) := [
   (``RankCompetition.NR01.Odd.Ten.Verify.exact40_of_rows, [
     ``RankCompetition.NR01.Odd.Ten.Verify.impossible40,
     ``RankCompetition.NR01.upper,
@@ -2787,7 +2800,9 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Odd.Ten.Verify.Row056.closed,
     ``RankCompetition.NR01.Odd.Ten.Verify.Row057.closed,
     ``RankCompetition.NR01.Odd.Ten.Verify.Row058.closed,
-    ``RankCompetition.NR01.Odd.Ten.Verify.Row059.closed]),
+    ``RankCompetition.NR01.Odd.Ten.Verify.Row059.closed])]
+
+private def expected4 : List (Name × List Name) := [
   (``RankCompetition.NR01.Odd.Ten.Verify.band060, [
     ``RankCompetition.NR01.Odd.Ten.Verify.Rows42.single,
     ``RankCompetition.NR01.Odd.Ten.Verify.Rows42.merge,
@@ -3112,7 +3127,9 @@ private def expected : List (Name × List Name) := [
   (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan45.complete, [
     ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan45.prepared]),
   (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan46.complete, [
-    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan46.prepared]),
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan46.prepared])]
+
+private def expected5 : List (Name × List Name) := [
   (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan47.complete, [
     ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan47.prepared]),
   (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan48.complete, [
@@ -3301,7 +3318,9 @@ private def expected : List (Name × List Name) := [
   (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan86.complete, [
     ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan86.prepared]),
   (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan87.complete, [
-    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan87.prepared]),
+    ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan87.prepared])]
+
+private def expected6 : List (Name × List Name) := [
   (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan88.complete, [
     ``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan88.prepared]),
   (``RankCompetition.NR01.Odd.Ten.Verify.Triples.Plan89.complete, [
@@ -3573,7 +3592,10 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.NR01.Skew.System.contraction]),
   (``RankCompetition.NR01.Skew.System.pole, [
     ``RankCompetition.NR01.Skew.System.exact_norm,
-    ``RankCompetition.NR01.Skew.System.contraction]),
+    ``RankCompetition.NR01.Skew.System.contraction])]
+
+private def expected : List (Name × List Name) :=
+  expected0 ++ expected1 ++ expected2 ++ expected3 ++ expected4 ++ expected5 ++ expected6 ++ [
   (``RankCompetition.NR01.Skew.resolve, [
     ``RankCompetition.NR01.Skew.pencil_inj]),
   (``RankCompetition.NR01.Skew.of_factors, [
@@ -3633,7 +3655,32 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.TR05.Jet.lifted,
     ``RankCompetition.TR05.Jet.descend]),
   (``RankCompetition.TR05.Jet.of_combinations, [
-    ``RankCompetition.TR05.Jet.of_columns])]
+    ``RankCompetition.TR05.Jet.of_columns]),
+  (``RankCompetition.TR05.Jet.base_in, [
+    ``RankCompetition.TR05.Jet.coeff_mix,
+    ``RankCompetition.TR05.Jet.angle_in]),
+  (``RankCompetition.TR05.Jet.bound_frame, [
+    ``RankCompetition.TR05.Jet.base_in,
+    ``RankCompetition.TR05.Jet.fixed_base,
+    ``RankCompetition.TR05.Jet.fixed_angle]),
+  (``RankCompetition.TR05.Jet.frame_iff, [
+    ``RankCompetition.TR05.Jet.bound_frame,
+    ``RankCompetition.TR05.Jet.embed_frame,
+    ``RankCompetition.TR05.Jet.free_columns,
+    ``RankCompetition.TR05.Jet.tangent_columns]),
+  (``RankCompetition.TR05.Jet.FullFrame.restrict, [
+    ``RankCompetition.TR05.Jet.includeSlots_inj]),
+  (``RankCompetition.TR05.Jet.shrink, [
+    ``RankCompetition.TR05.Jet.frame_iff,
+    ``RankCompetition.TR05.Jet.FullFrame.restrict,
+    ``RankCompetition.TR05.Jet.keep,
+    ``RankCompetition.TR05.Jet.reserve]),
+  (``RankCompetition.TR05.Jet.below, [
+    ``RankCompetition.TR05.Jet.lifted,
+    ``RankCompetition.TR05.Jet.shrink,
+    ``RankCompetition.TR05.Jet.of_partition]),
+  (``RankCompetition.TR05.Jet.below_single, [
+    ``RankCompetition.TR05.Jet.below])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
