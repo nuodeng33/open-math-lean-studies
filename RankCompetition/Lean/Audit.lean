@@ -496,6 +496,11 @@ open Lean
 #print axioms RankCompetition.TR05.Jet.linearize
 #print axioms RankCompetition.TR05.Jet.capture_ray
 #print axioms RankCompetition.TR05.Jet.raise_rank
+#print axioms RankCompetition.TR05.Jet.split_step
+#print axioms RankCompetition.TR05.Jet.descend
+#print axioms RankCompetition.TR05.Jet.final_good
+#print axioms RankCompetition.TR05.Jet.of_partition
+#print axioms RankCompetition.TR05.Jet.of_one_path
 
 private def expected : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -3167,7 +3172,33 @@ private def expected : List (Name × List Name) := [
     ``RankCompetition.TR05.Jet.deform_center,
     ``RankCompetition.TR05.Jet.nonzero_time,
     ``RankCompetition.TR05.Jet.ratio_inj,
-    ``RankCompetition.TR05.Jet.zero_deform])]
+    ``RankCompetition.TR05.Jet.zero_deform]),
+  (``RankCompetition.TR05.Jet.split_step, [
+    ``RankCompetition.TR05.Jet.factor_ray,
+    ``RankCompetition.TR05.Jet.two_coefficients,
+    ``RankCompetition.TR05.Jet.moved_item,
+    ``RankCompetition.TR05.Jet.move_smooth,
+    ``RankCompetition.TR05.Jet.chain_range]),
+  (``RankCompetition.TR05.Jet.descend, [
+    ``RankCompetition.TR05.Jet.split_step,
+    ``RankCompetition.TR05.Jet.raise_rank]),
+  (``RankCompetition.TR05.Jet.final_good, [
+    ``RankCompetition.TR05.Jet.contains,
+    ``RankCompetition.TR05.Jet.landed,
+    ``RankCompetition.TR05.Jet.second_path,
+    ``RankCompetition.TR05.Jet.first_path,
+    ``RankCompetition.TR05.Jet.two_value,
+    ``RankCompetition.TR05.Jet.one_value]),
+  (``RankCompetition.TR05.Jet.of_partition, [
+    ``RankCompetition.TR05.Jet.descend,
+    ``RankCompetition.TR05.Jet.final_good,
+    ``RankCompetition.TR05.Jet.chart_regular,
+    ``RankCompetition.TR05.Pair.Block.unrestricted_tangents,
+    ``RankCompetition.TR05.Pair.Block.slot_test,
+    ``RankCompetition.TR05.Pair.infinite_of_test,
+    ``RankCompetition.TR05.Pair.angular]),
+  (``RankCompetition.TR05.Jet.of_one_path, [
+    ``RankCompetition.TR05.Jet.of_partition])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
