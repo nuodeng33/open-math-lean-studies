@@ -335,6 +335,7 @@ import RankCompetition.TR05.JetLiftMode
 import RankCompetition.TR05.JetEnrich
 import RankCompetition.TR05.JetEqual
 import RankCompetition.TR05.JetSquares
+import RankCompetition.TR05.JetMaximum
 
 /-!
 Research results for the two problem statements. The exact target

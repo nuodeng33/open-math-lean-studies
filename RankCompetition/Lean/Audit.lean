@@ -650,6 +650,14 @@ open Lean
 #print axioms RankCompetition.TR05.Jet.Plane.ordinary_four
 #print axioms RankCompetition.TR05.Jet.at_limit
 #print axioms RankCompetition.TR05.Jet.equal_sides
+#print axioms RankCompetition.TR05.Jet.MaxAxis.pair_estimate
+#print axioms RankCompetition.TR05.Jet.MaxAxis.triple
+#print axioms RankCompetition.TR05.Jet.MaxAxis.core
+#print axioms RankCompetition.TR05.Jet.MaxAxis.complement
+#print axioms RankCompetition.TR05.Jet.MaxAxis.boundary
+#print axioms RankCompetition.TR05.Jet.largest
+#print axioms RankCompetition.TR05.Jet.largest_range
+#print axioms RankCompetition.TR05.Jet.away_from_limit
 
 private def expected0 : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -3651,8 +3659,7 @@ private def expected6 : List (Name × List Name) := [
     ``RankCompetition.NR01.Skew.System.exact_norm,
     ``RankCompetition.NR01.Skew.System.contraction])]
 
-private def expected : List (Name × List Name) :=
-  expected0 ++ expected1 ++ expected2 ++ expected3 ++ expected4 ++ expected5 ++ expected6 ++ [
+private def expected7 : List (Name × List Name) := [
   (``RankCompetition.NR01.Skew.resolve, [
     ``RankCompetition.NR01.Skew.pencil_inj]),
   (``RankCompetition.NR01.Skew.of_factors, [
@@ -3916,7 +3923,10 @@ private def expected : List (Name × List Name) :=
     ``RankCompetition.TR05.Jet.isolate_direction,
     ``RankCompetition.TR05.Jet.reversed_at,
     ``RankCompetition.TR05.Jet.reversed_zero,
-    ``RankCompetition.TR05.Jet.assigned_partials]),
+    ``RankCompetition.TR05.Jet.assigned_partials])]
+
+private def expected : List (Name × List Name) :=
+  expected0 ++ expected1 ++ expected2 ++ expected3 ++ expected4 ++ expected5 ++ expected6 ++ expected7 ++ [
   (``RankCompetition.TR05.Jet.partial_row, [
     ``RankCompetition.TR05.Jet.at_home,
     ``RankCompetition.TR05.Jet.each_value,
@@ -4021,6 +4031,52 @@ private def expected : List (Name × List Name) :=
     ``RankCompetition.TR05.Jet.Plane.ordinary_four,
     ``RankCompetition.TR05.Jet.Plane.small_four,
     ``RankCompetition.TR05.Jet.Plane.small_five,
+    ``RankCompetition.TR05.Pair.infinite_of_test,
+    ``RankCompetition.TR05.Pair.angular]),
+  (``RankCompetition.TR05.Jet.MaxAxis.pair_estimate, [
+    ``RankCompetition.TR05.Jet.MaxAxis.lower_edge,
+    ``RankCompetition.TR05.Jet.MaxAxis.rounded_cost,
+    ``RankCompetition.TR05.Jet.MaxAxis.corners,
+    ``RankCompetition.TR05.Jet.MaxAxis.segment]),
+  (``RankCompetition.TR05.Jet.MaxAxis.triple, [
+    ``RankCompetition.TR05.Jet.MaxAxis.binary,
+    ``RankCompetition.TR05.Jet.MaxAxis.ternary,
+    ``RankCompetition.TR05.Jet.MaxAxis.short_table,
+    ``RankCompetition.TR05.Jet.MaxAxis.short,
+    ``RankCompetition.TR05.Jet.MaxAxis.pair_estimate,
+    ``RankCompetition.TR05.Jet.MaxAxis.even_ready]),
+  (``RankCompetition.TR05.Jet.MaxAxis.core, [
+    ``RankCompetition.TR05.Jet.MaxAxis.triple,
+    ``RankCompetition.TR05.Jet.MaxAxis.order,
+    ``RankCompetition.TR05.Jet.MaxAxis.three_dims,
+    ``RankCompetition.TR05.Jet.MaxAxis.three_ordinary,
+    ``RankCompetition.TR05.Jet.MaxAxis.from_ready,
+    ``RankCompetition.TR05.Jet.MaxAxis.box,
+    ``RankCompetition.TR05.Jet.Plane.Three.fit]),
+  (``RankCompetition.TR05.Jet.MaxAxis.complement, [
+    ``RankCompetition.TR05.Jet.MaxAxis.core,
+    ``RankCompetition.TR05.Jet.MaxAxis.Buffer.lift,
+    ``RankCompetition.TR05.Jet.MaxAxis.Buffer.split,
+    ``RankCompetition.TR05.Jet.ordinary_step]),
+  (``RankCompetition.TR05.Jet.MaxAxis.boundary, [
+    ``RankCompetition.TR05.Jet.MaxAxis.last_margin,
+    ``RankCompetition.TR05.Jet.MaxAxis.at_capacity,
+    ``RankCompetition.TR05.Jet.MaxAxis.vacancy,
+    ``RankCompetition.TR05.Jet.add_by_placement,
+    ``RankCompetition.TR05.Jet.MaxAxis.complement_bound]),
+  (``RankCompetition.TR05.Jet.largest, [
+    ``RankCompetition.TR05.Jet.MaxAxis.boundary,
+    ``RankCompetition.TR05.Jet.MaxAxis.complement,
+    ``RankCompetition.TR05.Jet.MaxAxis.core,
+    ``RankCompetition.TR05.Jet.transpose_axis,
+    ``RankCompetition.TR05.Jet.of_frame,
+    ``RankCompetition.TR05.four_all,
+    ``RankCompetition.TR05.one_large_dichotomy]),
+  (``RankCompetition.TR05.Jet.largest_range, [
+    ``RankCompetition.TR05.Jet.largest,
+    ``RankCompetition.TR05.Jet.MaxAxis.row_mul]),
+  (``RankCompetition.TR05.Jet.away_from_limit, [
+    ``RankCompetition.TR05.Jet.largest_range,
     ``RankCompetition.TR05.Pair.infinite_of_test,
     ``RankCompetition.TR05.Pair.angular])]
 
