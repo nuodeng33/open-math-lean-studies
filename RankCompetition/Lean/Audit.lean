@@ -804,6 +804,16 @@ open Lean
 #print axioms RankCompetition.TR05.Jet.of_clusters
 #print axioms RankCompetition.TR05.Jet.short_five_long
 #print axioms RankCompetition.TR05.Jet.short_five
+#print axioms RankCompetition.TR05.Jet.Cluster.edge_even_three
+#print axioms RankCompetition.TR05.Jet.Cluster.edge_odd_three
+#print axioms RankCompetition.TR05.Jet.Cluster.edge_wide
+#print axioms RankCompetition.TR05.Jet.wide_edge
+#print axioms RankCompetition.TR05.Jet.Cluster.Split.Blocks.ready
+#print axioms RankCompetition.TR05.Jet.Cluster.Split.cyclic
+#print axioms RankCompetition.TR05.Jet.Cluster.Split.realize
+#print axioms RankCompetition.TR05.Jet.split_rows
+#print axioms RankCompetition.TR05.Jet.split_quadratic
+#print axioms RankCompetition.TR05.Jet.first_layer
 
 private def expected0 : List (Name × List Name) := [
   (``RankCompetition.TR05.two_large_dichotomy, [
@@ -4949,7 +4959,59 @@ private def expected : List (Name × List Name) :=
     ``RankCompetition.TR05.Jet.Cluster.witness,
     ``RankCompetition.TR05.Jet.Terminal.Net.Flexible.witness,
     ``RankCompetition.TR05.Pair.infinite_of_test,
-    ``RankCompetition.TR05.Pair.angular])]
+    ``RankCompetition.TR05.Pair.angular]),
+  (``RankCompetition.TR05.Jet.Cluster.edge_even_three, [
+    ``RankCompetition.TR05.Jet.Cluster.EdgeEven.Limits.split,
+    ``RankCompetition.TR05.Jet.Cluster.EdgeEven.Limits.limits,
+    ``RankCompetition.TR05.Jet.Cluster.EdgeEven.Limits.item,
+    ``RankCompetition.TR05.Jet.Cluster.Batches.build]),
+  (``RankCompetition.TR05.Jet.Cluster.edge_odd_three, [
+    ``RankCompetition.TR05.Jet.Cluster.EdgeOdd.split,
+    ``RankCompetition.TR05.Jet.Cluster.EdgeOdd.Rows.routes,
+    ``RankCompetition.TR05.Jet.Cluster.EdgeOdd.Rows.bounds,
+    ``RankCompetition.TR05.Jet.Cluster.Batches.build]),
+  (``RankCompetition.TR05.Jet.Cluster.edge_wide, [
+    ``RankCompetition.TR05.Jet.Cluster.edge_bounds,
+    ``RankCompetition.TR05.Jet.Cluster.edge_even_three,
+    ``RankCompetition.TR05.Jet.Cluster.edge_odd_three]),
+  (``RankCompetition.TR05.Jet.wide_edge, [
+    ``RankCompetition.TR05.Jet.of_clusters,
+    ``RankCompetition.TR05.Jet.Cluster.edge_wide,
+    ``RankCompetition.TR05.Jet.short_five,
+    ``RankCompetition.TR05.Jet.triangle_three]),
+  (``RankCompetition.TR05.Jet.Cluster.Split.Blocks.ready, [
+    ``RankCompetition.TR05.Jet.Cluster.Split.Blocks.inward,
+    ``RankCompetition.TR05.Jet.Cluster.Split.Blocks.outgoing,
+    ``RankCompetition.TR05.Jet.Cluster.Batches.build]),
+  (``RankCompetition.TR05.Jet.Cluster.Split.cyclic, [
+    ``RankCompetition.TR05.Jet.Cluster.Split.two,
+    ``RankCompetition.TR05.Jet.Cluster.Split.consecutive,
+    ``RankCompetition.TR05.Jet.Cluster.Split.Blocks.ready,
+    ``RankCompetition.TR05.Jet.Cluster.Split.small_carry,
+    ``RankCompetition.TR05.Jet.Cluster.Split.pay,
+    ``RankCompetition.TR05.Jet.Duo.account,
+    ``RankCompetition.TR05.Jet.Duo.step]),
+  (``RankCompetition.TR05.Jet.Cluster.Split.realize, [
+    ``RankCompetition.TR05.Jet.Cluster.Split.room,
+    ``RankCompetition.TR05.Jet.Cluster.Split.cyclic]),
+  (``RankCompetition.TR05.Jet.split_rows, [
+    ``RankCompetition.TR05.Jet.of_clusters,
+    ``RankCompetition.TR05.Jet.Cluster.Split.realize,
+    ``RankCompetition.TR05.Jet.short_five,
+    ``RankCompetition.TR05.Jet.triangle_three]),
+  (``RankCompetition.TR05.Jet.split_quadratic, [
+    ``RankCompetition.TR05.Jet.split_rows,
+    ``RankCompetition.TR05.Jet.Cluster.Split.quadratic,
+    ``RankCompetition.TR05.Jet.Cluster.Split.scaled]),
+  (``RankCompetition.TR05.Jet.first_layer, [
+    ``RankCompetition.TR05.Jet.wide_edge,
+    ``RankCompetition.TR05.Jet.split_rows,
+    ``RankCompetition.TR05.Jet.Cluster.Split.middle,
+    ``RankCompetition.TR05.Jet.Cluster.edge_wide,
+    ``RankCompetition.TR05.Jet.Cluster.Split.cyclic,
+    ``RankCompetition.TR05.Jet.Cluster.witness,
+    ``RankCompetition.TR05.Pair.angular,
+    ``RankCompetition.TR05.Pair.infinite_of_test])]
 
 private def inProject (env : Environment) (n : Name) : Bool := Id.run do
   let some i := env.getModuleIdxFor? n | return false
