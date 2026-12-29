@@ -1,0 +1,53 @@
+import UnitFrameSix
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["UnitChart."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``UnitChart.conjugate ``UnitChart.numerator
+  proofChain env ``UnitChart.preserves ``UnitChart.invComm
+  proofChain env ``UnitChart.preserves ``UnitChart.commDenom
+  proofChain env ``UnitChart.north ``UnitChart.radStep
+  proofChain env ``UnitChart.positivePart ``UnitChart.gapPos
+  proofChain env ``UnitChart.positivePart ``UnitChart.radStep
+  proofChain env ``UnitChart.negativePart ``UnitChart.gapPos
+  proofChain env ``UnitChart.negativePart ``UnitChart.radStep
+  proofChain env ``UnitChart.rateScale ``UnitChart.rate
+  proofChain env ``UnitChart.sphericalTransport ``UnitChart.north
+  proofChain env ``UnitChart.sphericalTransport ``UnitChart.positivePart
+  proofChain env ``UnitChart.sphericalTransport ``UnitChart.negativePart
+  proofChain env ``UnitChart.sphericalTransport ``UnitChart.renorm
+  proofChain env ``UnitChart.sphericalTransport ``UnitChart.weightShift
+  proofChain env ``UnitChart.sphericalTransport ``UnitChart.radStep
+  proofChain env ``UnitChart.divisorPos ``UnitChart.lowerPos
+  proofChain env ``UnitChart.divisorPos ``UnitChart.succDivis
+  proofChain env ``UnitChart.recurrence ``UnitChart.lowerPos
+  proofChain env ``UnitChart.recurrence ``UnitChart.succDivis
+  proofChain env ``UnitChart.cancellation ``UnitChart.recurrence
+  proofChain env ``UnitChart.cancellation ``UnitChart.commSum
+  proofChain env ``UnitChart.cancellation ``UnitChart.lowerPos
+  proofChain env ``UnitChart.freeSupply ``UnitChart.staysFree
+  proofChain env ``UnitChart.wrongSign ``UnitChart.deletionBound

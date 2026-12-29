@@ -1,0 +1,82 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+UnitFrameConj 6cee39e9d3fe94b944c8b247ca70d1c7333db95ad35306933f46d071632a989e
+UnitFrameSphere d11b378fa5e8e1aecbff42f58482b9051b290b50dc3d2cdf3379fc4986ecf0c7
+UnitFrameFlow 3b01211195d0257789dd397667666781174daf3454c67ca3cf7b50f30adbebe8
+UnitFramePower 2a29de32837c5a7970d5a4a5f7d324f4955168123cdfed3dd8270004a51e20c6
+UnitFrameCuts 9026390dc3dc6da60d4a667dbf740b0d18ae522354d2be92226bdb11e6ec5e7c
+UnitFrameSix c5cabda836863c403977fda2f5d621826a6dac7537ffaef4e28cb4b77e0a9646
+UnitFrameAudit 41d872c4ee7a424fc0cc929a7ccab741f01a3001d8a4c6658e328caefdef8c98
+'UnitChart.numerator' depends on axioms: [propext]
+'UnitChart.conjugate' depends on axioms: [propext]
+'UnitChart.commDenom' does not depend on any axioms
+'UnitChart.invComm' depends on axioms: [propext]
+'UnitChart.preserves' depends on axioms: [propext]
+'UnitChart.adjointIdentity' depends on axioms: [propext]
+'UnitChart.skew' depends on axioms: [propext]
+'UnitChart.gapPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitChart.scaleCircle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitChart.flatCircle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitChart.radStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitChart.north' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitChart.positivePart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitChart.negativePart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitChart.weightShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitChart.testVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitChart.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitChart.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitChart.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitChart.rateScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitChart.renorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitChart.sphericalTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitChart.succDivis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitChart.lowerPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitChart.divisorPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitChart.commSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitChart.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitChart.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitChart.flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitChart.outgoing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitChart.incoming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitChart.staysFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitChart.freeSupply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitChart.deletionBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitChart.wrongSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitChart.crossBasis' depends on axioms: [propext]
+'UnitChart.twoRoutes' does not depend on any axioms
+'UnitChart.sameWay' does not depend on any axioms
+'UnitChart.sixCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitChart.sixCost' depends on axioms: [propext, Quot.sound]
+Axiom audit PASS: 40 declarations
+Clean build PASS (local files)
+Inspector 4cf33965906c72da793363e0810d10db0c0088718dda1dd44ede0da995825360
+UnitChart.conjugate -> UnitChart.numerator
+UnitChart.preserves -> UnitChart.invComm
+UnitChart.preserves -> UnitChart.commDenom
+UnitChart.north -> UnitChart.radStep
+UnitChart.positivePart -> UnitChart.gapPos
+UnitChart.positivePart -> UnitChart.radStep
+UnitChart.negativePart -> UnitChart.gapPos
+UnitChart.negativePart -> UnitChart.radStep
+UnitChart.rateScale -> UnitChart.rate
+UnitChart.sphericalTransport -> UnitChart.north
+UnitChart.sphericalTransport -> UnitChart.positivePart
+UnitChart.sphericalTransport -> UnitChart.negativePart
+UnitChart.sphericalTransport -> UnitChart.renorm
+UnitChart.sphericalTransport -> UnitChart.weightShift
+UnitChart.sphericalTransport -> UnitChart.weightShift -> UnitChart.radStep
+UnitChart.divisorPos -> UnitChart.lowerPos
+UnitChart.divisorPos -> UnitChart.succDivis
+UnitChart.recurrence -> UnitChart.lowerPos
+UnitChart.recurrence -> UnitChart.succDivis
+UnitChart.cancellation -> UnitChart.recurrence
+UnitChart.cancellation -> UnitChart.commSum
+UnitChart.cancellation -> UnitChart.recurrence -> UnitChart.lowerPos
+UnitChart.freeSupply -> UnitChart.staysFree
+UnitChart.wrongSign -> UnitChart.deletionBound
+Proof term paths PASS: 24
+Local module replay PASS 7
+leanchecker --fresh UnitFrameAudit
+replaying UnitFrameAudit with --fresh
+Kernel replay PASS
