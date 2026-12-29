@@ -1,0 +1,70 @@
+import NineMark
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["NineTable."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``NineTable.weakCut ``NineTable.incidence
+  proofChain env ``NineTable.zeroCut ``NineTable.incidence
+  proofChain env ``NineTable.zeroCut ``NineTable.connect
+  proofChain env ``NineTable.strictCut ``NineTable.weakCut
+  proofChain env ``NineTable.strictCut ``NineTable.zeroCut
+  proofChain env ``NineTable.strictCut ``NineTable.connect
+  proofChain env ``NineTable.strictCut ``NineTable.netFormula
+  proofChain env ``NineTable.allCuts ``NineTable.balance
+  proofChain env ``NineTable.allCuts ``NineTable.posL
+  proofChain env ``NineTable.allCuts ``NineTable.posR
+  proofChain env ``NineTable.allCuts ``NineTable.strictCut
+  proofChain env ``NineTable.allGood ``NineTable.row0
+  proofChain env ``NineTable.allGood ``NineTable.row1
+  proofChain env ``NineTable.allGood ``NineTable.row2
+  proofChain env ``NineTable.allGood ``NineTable.row3
+  proofChain env ``NineTable.allGood ``NineTable.row4
+  proofChain env ``NineTable.allGood ``NineTable.row5
+  proofChain env ``NineTable.allGood ``NineTable.row6
+  proofChain env ``NineTable.allGood ``NineTable.row7
+  proofChain env ``NineTable.both ``NineTable.allGood
+  proofChain env ``NineTable.normBound ``NineTable.both
+  proofChain env ``NineTable.masses ``NineTable.both
+  proofChain env ``NineTable.readings ``NineTable.both
+  proofChain env ``NineTable.strictFromMinors ``NineTable.allCuts
+  proofChain env ``NineTable.strictFromMinors ``NineTable.readings
+  proofChain env ``NineTable.strictFromMinors ``NineTable.balance
+  proofChain env ``NineTable.strictFromMinors ``NineTable.strictCut
+  proofChain env ``NineTable.strictFromMinors ``NineTable.incidence
+  proofChain env ``NineTable.strictFromMinors ``NineTable.connect
+  proofChain env ``NineTable.strictFromMinors ``NineTable.both
+  proofChain env ``NineTable.strictFromMinors ``NineTable.allGood
+  proofChain env ``NineTable.notZero ``NineTable.normBound
+  proofChain env ``NineTable.notZero ``NineTable.quadraticReal
+  proofChain env ``NineTable.unitMass ``NineTable.massTotal
+  proofChain env ``NineTable.unitProbe ``NineTable.probeTotal
+  proofChain env ``NineTable.unscaledRank ``NineTable.massTotal
+  proofChain env ``NineTable.nonzeroProbe ``NineTable.excludes
+  proofChain env ``NineTable.nonzeroProbe ``NineTable.blocked
+  proofChain env ``NineTable.nonzeroProbe ``NineTable.fourMoves
+  proofChain env ``NineTable.nonzeroProbe ``NineTable.unitProbe
+  proofChain env ``NineTable.nonzeroProbe ``NineTable.probeTotal
