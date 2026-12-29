@@ -1,0 +1,85 @@
+import BandSeven
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["Band."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``Band.forceIndependent ``Band.dominant
+  proofChain env ``Band.forceIndependent ``Band.strictRows
+  proofChain env ``Band.forceIndependent ``Band.offDiag
+  proofChain env ``Band.forceIndependent ``Band.absAvg
+  proofChain env ``Band.forceIndependent ``Band.avg_le
+  proofChain env ``Band.forceIndependent ``Band.signed_strict
+  proofChain env ``Band.forceIndependent ``Band.balance
+  proofChain env ``Band.forceIndependent ``Band.part_small
+  proofChain env ``Band.forceIndependent ``Band.part_pos
+  proofChain env ``Band.forceIndependent ``Band.active
+  proofChain env ``Band.forceIndependent ``Band.strictMean
+  proofChain env ``Band.forceIndependent ``Band.weighted_lt
+  proofChain env ``Band.forceIndependent ``Band.distance
+  proofChain env ``Band.forceIndependent ``Band.right_distribute
+  proofChain env ``Band.forceIndependent ``Band.distribute
+  proofChain env ``Band.quantitative ``Band.variance
+  proofChain env ``Band.quantitative ``Band.totalBalance
+  proofChain env ``Band.quantitative ``Band.dotBalance
+  proofChain env ``Band.quantitative ``Band.fluctExpansion
+  proofChain env ``Band.quantitative ``Band.rowSum
+  proofChain env ``Band.quantitative ``Band.pairSum
+  proofChain env ``Band.quantitative ``Band.partSum
+  proofChain env ``Band.quantitative ``Band.diffSq
+  proofChain env ``Band.quantitative ``Band.pairBound
+  proofChain env ``Band.quantitative ``Band.mass_nn
+  proofChain env ``Band.orientCritical ``Band.orient
+  proofChain env ``Band.orientCritical ``Band.critical
+  proofChain env ``Band.orientCritical ``Band.centRel
+  proofChain env ``Band.orientCritical ``Band.meanBound
+  proofChain env ``Band.orientCritical ``Band.rigid
+  proofChain env ``Band.orientCritical ``Band.quantitative
+  proofChain env ``Band.orientCritical ``Band.variance
+  proofChain env ``Band.orientCritical ``Band.square_zero
+  proofChain env ``Band.orientCritical ``Band.signedGram
+  proofChain env ``Band.orientCritical ``Band.sameDiag
+  proofChain env ``Band.orientCritical ``Band.sameAbs
+  proofChain env ``Band.orientCritical ``Band.slack_zero
+  proofChain env ``Band.orientCritical ``Band.slack_nn
+  proofChain env ``Band.orientCritical ``Band.slack_sum
+  proofChain env ``Band.orientCritical ``Band.offDiag
+  proofChain env ``Band.orientCritical ``Band.part_small
+  proofChain env ``Band.clash ``Band.halfOverlap
+  proofChain env ``Band.clash ``Band.zeroColumn
+  proofChain env ``Band.clash ``Band.simplexZero
+  proofChain env ``Band.clash ``Band.square_zero
+  proofChain env ``Band.uniformBound ``Band.anchor_dot
+  proofChain env ``Band.uniformBound ``Band.along_moving
+  proofChain env ``Band.uniformBound ``Band.unit_dot
+  proofChain env ``Band.uniformBound ``Band.move_dot
+  proofChain env ``Band.uniformBound ``Band.moving_sq
+  proofChain env ``Band.uniformBound ``Band.productBound
+  proofChain env ``Band.uniformBound ``Band.ratioBound
+  proofChain env ``Band.insideBall ``Band.anchor_dot
+  proofChain env ``Band.insideBall ``Band.moving_sq
+  proofChain env ``Band.seven ``Band.wordBound
+  proofChain env ``Band.seven ``Band.onto

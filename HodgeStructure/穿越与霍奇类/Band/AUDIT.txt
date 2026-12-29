@@ -1,0 +1,148 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+BandBase 206930ed90127db2612ab1027d50ade6f13174d1ba3d3d9f80e16392572d48ad
+BandWeights dec636e54a873b72f8ddb247f924d65779fa2ccf6d56038bf6764c4b40b36df2
+BandRows 4a000c5e2cc143cfff5cf98ab353afc875c3f6053648238ab43388f7baf87b92
+BandBlocks 91a09752b6e75d02630dfa26dafc97935db89c0a455761310731843ade965495
+BandEnergy 18b03e4714b4b525d9dc266b816f6489542e43eceb86b2f49e07f1130220ccc7
+BandVariance fb70b6e55ac311dd1e4469cf7c3e5575ce99d2120d8defe9032f6ec28fa1b74b
+BandTight f4196df0092c036fe9ed2164b717ea773b7aeaec651093740e392919def5fede
+BandGap 9935d264b887d716255f5e8ba0dc66ed7751ce8cb6775d4c196e7b1744b2d0ad
+BandSimplex 71c05755b5b441e5f5a461de6404ab740f13305b0a3e60f233774a3405267586
+BandCritical e61777b42b111e06e90bf4b003aff0b9d1721d6fb322479cdcfb27c24789dc84
+BandConstruct 49dbf6e884a576155686e59607f2a59542b398cadca95b0a058551e461e3e2a0
+BandCost 7b55179fe9b4280b113dfbca8167823e1455509011737a4024da7f28cbd6dbcb
+BandOriented 843515f30ab8f417044abcece8e64fd7fcb9851562113a03430ef6f5395955d0
+BandOverlap be999c0ac66c3d9c18fa1c8adaafa4f29ea55374b82653a94086119fe7e79e38
+BandWords a3870351b0f87af8c4a4918d9a95bf59adffb8c9f70a0a6428d5b636d77202ea
+BandSeven b283ec6efee8ac6f2be11b4dc6bb19c5cc4974c54ff21f2ed4d1b9fb7930c60a
+BandAudit 9814852c89beeb13c2ee4d6f89cc5818cc29b7886235947ff0f27927bea20c81
+'Band.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.distribute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.right_distribute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.weighted_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.strictMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.mass_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.part_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.part_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.part_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.signed_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.strictRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.dominant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.avg_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.absAvg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.offDiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.forceIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.square_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.square_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.diffSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.pairSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.partSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.rowSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.dotBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.totalBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.fluctExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.fluct_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.pairBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.meanBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.slack_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.slack_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.slack_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.sameAbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.sameDiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.signedGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.centRel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.dotTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.orientCritical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.simplexZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.zeroColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.halfOverlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.clash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.unit_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.along_moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.anchor_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.move_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.moving_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.productBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.ratioBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.uniformBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.insideBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.saturate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.onto' depends on axioms: [propext, Quot.sound]
+'Band.wordBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 64 declarations
+Clean build PASS (local files)
+Inspector 26d1ee25af38db37890596188529cc799c23e7d156a3dac4e55d45a4f47ca7ea
+Band.forceIndependent -> Band.dominant
+Band.forceIndependent -> Band.dominant -> Band.strictRows
+Band.forceIndependent -> Band.offDiag
+Band.forceIndependent -> Band.offDiag -> Band.absAvg
+Band.forceIndependent -> Band.offDiag -> Band.absAvg -> Band.avg_le
+Band.forceIndependent -> Band.signed_strict
+Band.forceIndependent -> Band.balance
+Band.forceIndependent -> Band.balance -> Band.part_small
+Band.forceIndependent -> Band.balance -> Band.part_pos
+Band.forceIndependent -> Band.active
+Band.forceIndependent -> Band.signed_strict -> Band.strictMean
+Band.forceIndependent -> Band.signed_strict -> Band.strictMean -> Band.weighted_lt
+Band.forceIndependent -> Band.signed_strict -> Band.strictMean -> Band.distance
+Band.forceIndependent -> Band.dominant -> Band.right_distribute
+Band.forceIndependent -> Band.offDiag -> Band.distribute
+Band.quantitative -> Band.variance
+Band.quantitative -> Band.variance -> Band.totalBalance
+Band.quantitative -> Band.variance -> Band.dotBalance
+Band.quantitative -> Band.variance -> Band.fluctExpansion
+Band.quantitative -> Band.variance -> Band.rowSum
+Band.quantitative -> Band.variance -> Band.rowSum -> Band.pairSum
+Band.quantitative -> Band.variance -> Band.dotBalance -> Band.partSum
+Band.quantitative -> Band.variance -> Band.diffSq
+Band.quantitative -> Band.pairBound
+Band.quantitative -> Band.part_pos -> Band.mass_nn
+Band.orientCritical -> Band.orient
+Band.orientCritical -> Band.critical
+Band.orientCritical -> Band.critical -> Band.centRel
+Band.orientCritical -> Band.critical -> Band.meanBound
+Band.orientCritical -> Band.critical -> Band.rigid
+Band.orientCritical -> Band.critical -> Band.meanBound -> Band.quantitative
+Band.orientCritical -> Band.critical -> Band.meanBound -> Band.quantitative -> Band.variance
+Band.orientCritical -> Band.critical -> Band.rigid -> Band.square_zero
+Band.orientCritical -> Band.critical -> Band.signedGram
+Band.orientCritical -> Band.critical -> Band.signedGram -> Band.sameDiag
+Band.orientCritical -> Band.critical -> Band.signedGram -> Band.sameAbs
+Band.orientCritical -> Band.critical -> Band.signedGram -> Band.slack_zero
+Band.orientCritical -> Band.critical -> Band.signedGram -> Band.slack_zero -> Band.slack_nn
+Band.orientCritical -> Band.critical -> Band.signedGram -> Band.slack_zero -> Band.slack_sum
+Band.orientCritical -> Band.critical -> Band.offDiag
+Band.orientCritical -> Band.critical -> Band.balance -> Band.part_small
+Band.clash -> Band.halfOverlap
+Band.clash -> Band.halfOverlap -> Band.zeroColumn
+Band.clash -> Band.halfOverlap -> Band.zeroColumn -> Band.simplexZero
+Band.clash -> Band.halfOverlap -> Band.zeroColumn -> Band.simplexZero -> Band.square_zero
+Band.uniformBound -> Band.anchor_dot
+Band.uniformBound -> Band.anchor_dot -> Band.along_moving
+Band.uniformBound -> Band.anchor_dot -> Band.along -> Band.unit_dot
+Band.uniformBound -> Band.move_dot
+Band.uniformBound -> Band.moving_sq
+Band.uniformBound -> Band.productBound
+Band.uniformBound -> Band.ratioBound
+Band.insideBall -> Band.anchor_dot
+Band.insideBall -> Band.moving_sq
+Band.seven -> Band.wordBound
+Band.seven -> Band.wordBound -> Band.onto
+Proof term paths PASS: 56
+Local module replay PASS 17
+leanchecker --fresh BandAudit
+replaying BandAudit with --fresh
+Kernel replay PASS
