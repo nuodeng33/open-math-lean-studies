@@ -1,0 +1,63 @@
+import SymbolExact
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["PeriodSymbols."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.left_natDegree
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.nu
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.degree
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.coprime
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.syzygy
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.rel
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.independent
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.loss_X
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.visible
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.low_linear
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.vanish_both
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.dim_small
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.bounded
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.inject
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.dim_comb
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.single
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.times_pow
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.multiplying
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.included
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.counted
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.step_full
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.all_full
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.upper
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.rise
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.fall
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.total
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.consumed
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.cutoff
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.formula
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.complete
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.early
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.exact_joint
+  proofChain env ``PeriodSymbols.two_parameter_K3 ``PeriodSymbols.final_order
+  proofChain env ``PeriodSymbols.exact_loss ``PeriodSymbols.exists_third

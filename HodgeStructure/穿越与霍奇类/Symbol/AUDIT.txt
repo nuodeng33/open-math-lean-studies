@@ -1,0 +1,91 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+SymbolBase 3cdbff996322c158d51f558cbcec52e738e32665508967c02b2aee837f5cfa7e
+SymbolThird b6b008d61998ca54c62f426837bfb5044f0068b7d2f8a4e2da4bb050131ae58f
+SymbolLoss 575dcd547ad24c3003381c4a38154138c4622c531ea2a5a427f7b592aaadec6a
+SymbolSpan 712d510a096648082caf00c7c3f2bd05bed746c1c7073b070c40859813f95138
+SymbolBound 43d802b4f729592b7192934bdc74f1817fc0da145f32d3de0bf6c53f5ea7aef4
+SymbolRanks 9cbe8574a4a0de8bf42fe3aaf73800e3bfbcba0e9bb5c072703c3dfdd955707f
+SymbolExact 494e23645067b65be14b7d7193549732821ac85fbdd442b58553407be94db579
+SymbolAudit 32017c8d1ea0023f5fdda24e032fa165cf49d89b8ff1457d547950d0cc339266
+'PeriodSymbols.left_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.nv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.nu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.syzygy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.exists_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.unique_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.loss_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.low_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.vanish_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.exact_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.dim_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.dim_comb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.times_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.multiplying' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.included' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.counted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.step_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.all_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.fall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.consumed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.exact_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.final_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodSymbols.two_parameter_K3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 38 declarations
+Clean build PASS (local files)
+Inspector 5a603fb52bf8f89d05880b323f71db76d7362296c7bc566cbcc154fc133179f4
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.exact_joint -> PeriodSymbols.visible -> PeriodSymbols.degree -> PeriodSymbols.left_natDegree
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.exact_joint -> PeriodSymbols.vanish_both -> PeriodSymbols.rel -> PeriodSymbols.syzygy -> PeriodSymbols.nu
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.exact_joint -> PeriodSymbols.visible -> PeriodSymbols.degree
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.exact_joint -> PeriodSymbols.vanish_both -> PeriodSymbols.rel -> PeriodSymbols.syzygy -> PeriodSymbols.coprime
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.exact_joint -> PeriodSymbols.vanish_both -> PeriodSymbols.rel -> PeriodSymbols.syzygy
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.exact_joint -> PeriodSymbols.vanish_both -> PeriodSymbols.rel
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.exact_joint -> PeriodSymbols.complete -> PeriodSymbols.dim_comb -> PeriodSymbols.inject -> PeriodSymbols.independent
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.exact_joint -> PeriodSymbols.visible -> PeriodSymbols.loss_X
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.exact_joint -> PeriodSymbols.visible
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.exact_joint -> PeriodSymbols.vanish_both -> PeriodSymbols.low_linear
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.exact_joint -> PeriodSymbols.vanish_both
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.final_order -> PeriodSymbols.cutoff -> PeriodSymbols.dim_small
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.exact_joint -> PeriodSymbols.bounded
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.exact_joint -> PeriodSymbols.complete -> PeriodSymbols.dim_comb -> PeriodSymbols.inject
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.exact_joint -> PeriodSymbols.complete -> PeriodSymbols.dim_comb
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.exact_joint -> PeriodSymbols.single
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.exact_joint -> PeriodSymbols.complete -> PeriodSymbols.included -> PeriodSymbols.times_pow
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.exact_joint -> PeriodSymbols.complete -> PeriodSymbols.included -> PeriodSymbols.multiplying
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.exact_joint -> PeriodSymbols.complete -> PeriodSymbols.included
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.formula -> PeriodSymbols.upper -> PeriodSymbols.counted
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.final_order -> PeriodSymbols.cutoff -> PeriodSymbols.all_full -> PeriodSymbols.step_full
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.final_order -> PeriodSymbols.cutoff -> PeriodSymbols.all_full
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.formula -> PeriodSymbols.upper
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.final_order -> PeriodSymbols.total -> PeriodSymbols.rise
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.final_order -> PeriodSymbols.total -> PeriodSymbols.fall
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.final_order -> PeriodSymbols.total
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.formula -> PeriodSymbols.consumed
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.final_order -> PeriodSymbols.cutoff
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.formula
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.exact_joint -> PeriodSymbols.complete
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.exact_joint -> PeriodSymbols.early
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.exact_joint
+PeriodSymbols.two_parameter_K3 -> PeriodSymbols.final_order
+PeriodSymbols.exact_loss -> PeriodSymbols.exists_third
+Proof term paths PASS: 34
+Local module replay PASS 8
+leanchecker --fresh SymbolAudit
+replaying SymbolAudit with --fresh
+Kernel replay PASS
