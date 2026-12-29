@@ -1,0 +1,106 @@
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompiling local files --trust=0 -j1 -DwarningAsError=true
+FiberSigns be7be92ae98270bd027786f364bde0a594c35fe26e625ca5d16680adeee466a3
+FiberJoin db678d75e61e615d02e5293c91c687d3600ba51b3860c8f07257c7ec35bc6cad
+FiberTrace 222d9cf492be631e361e9a02d64373e6e7966d96f87721f146e765f73aae5b71
+FiberOdd 3e7469ae7e02347545e1289c94825bf2af1d9be059ca93ae62ed91f66f5c9772
+FiberCounts 156d6326dc6b5559254ca370ca505af9df4d9d02d02929d1e4da2d4014312e55
+FiberBlocks 3ab56dadab160859d297e8b4a6e40edd7f332903e6c25e067526ca63c37b930d
+FiberSpectrum a564f090880739cb508caf94de022fe6d9a51fd3f898a47df1404a77a8ad35b1
+FiberLimit 7ea5e02a102aa466c7152e9269d99d11e8ef153806a4eecd251e84e47ac0765e
+FiberCoeff bc5ad69c72a2877519ef2fc5571a4dff21ef0729b15088ffb79051c7faead14e
+FiberPick 4e31130250f6ef0263b1c9e691c1b1bc166d645d91672d5ceffcfe7ac5169de5
+FiberExchange 62f613d526e0bd7500c70a672082e55f6cda5f77c3abe18c460c918b5b2f1405
+FiberIndependent aa695e3104c21576b7b5c43e7f511ed4e944cd3521b6c6b4969af303c51c4927
+FiberAudit c2624f5e5eaae89e6b67add51a7d9cce007ef2153f5ece03e41ad82efe2b3a4a
+'TraceLimit.straight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.allCycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.outside' depends on axioms: [propext]
+'TraceLimit.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.fuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.eraseMoved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.overSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.squareZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.antiPair' depends on axioms: [propext]
+'TraceLimit.plusOdd' depends on axioms: [propext]
+'TraceLimit.mixedOdd' depends on axioms: [propext]
+'TraceLimit.oddSquare' depends on axioms: [propext]
+'TraceLimit.oddTrace' depends on axioms: [propext]
+'TraceLimit.markedPow' depends on axioms: [propext]
+'TraceLimit.integralWeight' does not depend on any axioms
+'TraceLimit.markedNonzero' depends on axioms: [propext]
+'TraceLimit.rankBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.unitSlot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.pureSlot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.lowSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.neverZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.topBlock' depends on axioms: [propext]
+'TraceLimit.wholeRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.surfaceFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.fourEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.each' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.getLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.negativePartner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.allProbes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceLimit.totalDimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS: 38 declarations
+Clean build PASS (local files)
+Inspector 458606397d8248fa7d425990b915926bd06b28e5d67a4e62b4620c3a8cce9a4e
+TraceLimit.fuse -> TraceLimit.expand
+TraceLimit.fuse -> TraceLimit.join
+TraceLimit.eraseMoved -> TraceLimit.fuse
+TraceLimit.overSize -> TraceLimit.straight
+TraceLimit.overSize -> TraceLimit.allCycles
+TraceLimit.overSize -> TraceLimit.eraseMoved
+TraceLimit.squareZero -> TraceLimit.overSize
+TraceLimit.oddSquare -> TraceLimit.antiPair
+TraceLimit.oddSquare -> TraceLimit.plusOdd
+TraceLimit.oddSquare -> TraceLimit.mixedOdd
+TraceLimit.markedNonzero -> TraceLimit.integralWeight
+TraceLimit.markedNonzero -> TraceLimit.markedPow
+TraceLimit.rankBound -> TraceLimit.oddSquare
+TraceLimit.rankBound -> TraceLimit.oddTrace
+TraceLimit.rankBound -> TraceLimit.markedNonzero
+TraceLimit.rankBound -> TraceLimit.overSize
+TraceLimit.values -> TraceLimit.pureSlot
+TraceLimit.values -> TraceLimit.lowSlots
+TraceLimit.values -> TraceLimit.count
+TraceLimit.neverZero -> TraceLimit.values
+TraceLimit.closed -> TraceLimit.neverZero
+TraceLimit.closed -> TraceLimit.neverZero -> TraceLimit.values -> TraceLimit.pureSlot
+TraceLimit.closed -> TraceLimit.neverZero -> TraceLimit.values -> TraceLimit.lowSlots
+TraceLimit.topBlock -> TraceLimit.markedPow
+TraceLimit.topBlock -> TraceLimit.integralWeight
+TraceLimit.wholeRank -> TraceLimit.rankBound
+TraceLimit.wholeRank -> TraceLimit.topBlock
+TraceLimit.wholeRank -> TraceLimit.rankBound -> TraceLimit.overSize -> TraceLimit.allCycles
+TraceLimit.wholeRank -> TraceLimit.rankBound -> TraceLimit.overSize -> TraceLimit.eraseMoved -> TraceLimit.fuse -> TraceLimit.join
+TraceLimit.wholeRank -> TraceLimit.rankBound -> TraceLimit.oddSquare
+TraceLimit.wholeRank -> TraceLimit.rankBound -> TraceLimit.markedNonzero
+TraceLimit.ratio -> TraceLimit.fourEight
+TraceLimit.each -> TraceLimit.ratio
+TraceLimit.getLine -> TraceLimit.isolate
+TraceLimit.exchange -> TraceLimit.getLine
+TraceLimit.allProbes -> TraceLimit.exchange
+TraceLimit.allProbes -> TraceLimit.each
+TraceLimit.allProbes -> TraceLimit.negativePartner
+TraceLimit.totalDimension -> TraceLimit.disjoint
+TraceLimit.totalDimension -> TraceLimit.allProbes
+TraceLimit.totalDimension -> TraceLimit.allProbes -> TraceLimit.exchange -> TraceLimit.getLine -> TraceLimit.isolate
+TraceLimit.totalDimension -> TraceLimit.allProbes -> TraceLimit.each -> TraceLimit.ratio -> TraceLimit.fourEight
+TraceLimit.totalDimension -> TraceLimit.allProbes -> TraceLimit.each -> TraceLimit.ratio
+TraceLimit.totalDimension -> TraceLimit.allProbes -> TraceLimit.negativePartner
+Proof term paths PASS: 44
+Local module replay PASS 13
+leanchecker --fresh FiberAudit
+replaying FiberAudit with --fresh
+Kernel replay PASS
