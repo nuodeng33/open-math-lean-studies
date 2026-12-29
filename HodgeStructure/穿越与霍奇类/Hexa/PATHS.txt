@@ -1,0 +1,65 @@
+import HexaNew
+import Lean
+
+open Lean
+
+def proofChain (env : Environment) (src dst : Name) : IO Unit := do
+  let mut seen : NameSet := {}
+  let mut todo := #[[src]]
+  let mut pos := 0
+  while pos < todo.size do
+    let path := todo[pos]!
+    pos := pos + 1
+    let name := path.head!
+    if name == dst then
+      IO.println (String.intercalate " -> " (path.reverse.map (·.toString)))
+      return
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some info := env.find? name | continue
+    let .thmInfo _ := info | continue
+    let some value := info.value? true | continue
+    for n in value.getUsedConstants do
+      if ["HodgeSix."].any (fun pre => n.toString.startsWith pre)
+         && !seen.contains n then
+        todo := todo.push (n :: path)
+  throw (IO.userError s!"missing proof path {src} -> {dst}")
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  proofChain env ``HodgeSix.sevenBundle ``HodgeSix.sevenMatch
+  proofChain env ``HodgeSix.sevenBundle ``HodgeSix.purity
+  proofChain env ``HodgeSix.sevenBundle ``HodgeSix.spinSeven
+  proofChain env ``HodgeSix.sevenBundle ``HodgeSix.crossing
+  proofChain env ``HodgeSix.sevenBundle ``HodgeSix.sixVolume
+  proofChain env ``HodgeSix.sevenBundle ``HodgeSix.weight_square
+  proofChain env ``HodgeSix.sevenBundle ``HodgeSix.newSquare
+  proofChain env ``HodgeSix.sevenBundle ``HodgeSix.orthogonal
+  proofChain env ``HodgeSix.sevenBundle ``HodgeSix.gammaFive
+  proofChain env ``HodgeSix.sevenBundle ``HodgeSix.j_action
+  proofChain env ``HodgeSix.sevenBundle ``HodgeSix.actual
+  proofChain env ``HodgeSix.sevenBundle ``HodgeSix.pairing_scale
+  proofChain env ``HodgeSix.sevenBundle ``HodgeSix.basisMatch
+  proofChain env ``HodgeSix.sevenBundle ``HodgeSix.fullOutput
+  proofChain env ``HodgeSix.sevenBundle ``HodgeSix.perBlock
+  proofChain env ``HodgeSix.sevenBundle ``HodgeSix.normalized
+  proofChain env ``HodgeSix.sevenBundle ``HodgeSix.direct
+  proofChain env ``HodgeSix.sevenBundle ``HodgeSix.pulled
+  proofChain env ``HodgeSix.sevenBundle ``HodgeSix.swap
+  proofChain env ``HodgeSix.sevenBundle ``HodgeSix.dualized
+  proofChain env ``HodgeSix.sevenBundle ``HodgeSix.scale_scale
+  proofChain env ``HodgeSix.sevenBundle ``HodgeSix.axes
+  proofChain env ``HodgeSix.fullInj ``HodgeSix.distinguish
+  proofChain env ``HodgeSix.fullInj ``HodgeSix.scale_cancel
+  proofChain env ``HodgeSix.fullInj ``HodgeSix.coordinates
+  proofChain env ``HodgeSix.fullInj ``HodgeSix.read_back
+  proofChain env ``HodgeSix.fullInj ``HodgeSix.fullOutput
+  proofChain env ``HodgeSix.sameSquare ``HodgeSix.isometric
+  proofChain env ``HodgeSix.sameSquare ``HodgeSix.markFlip
+  proofChain env ``HodgeSix.sameSquare ``HodgeSix.intersection
+  proofChain env ``HodgeSix.four_eq ``HodgeSix.forced
+  proofChain env ``HodgeSix.four_eq ``HodgeSix.defect
+  proofChain env ``HodgeSix.noWall ``HodgeSix.bound
+  proofChain env ``HodgeSix.shiftChart ``HodgeSix.twistChart
+  proofChain env ``HodgeSix.twist ``HodgeSix.third_line
+  proofChain env ``HodgeSix.nonzero_volume_gap ``HodgeSix.isometric
