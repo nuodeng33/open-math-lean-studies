@@ -344,6 +344,7 @@ import RankCompetition.TR05.JetTwinResult
 import RankCompetition.TR05.JetTwinTriples
 import RankCompetition.TR05.JetTwinComplete
 import RankCompetition.TR05.JetTriangleResult
+import RankCompetition.TR05.JetTriangleLiftResult
 
 /-!
 Research results for the two problem statements. The exact target
